@@ -29,6 +29,18 @@ def hour_branch_from_hour(hour: int) -> str:
     return _HOUR_BRANCH_BY_HOUR[hour % 24]
 
 
+def _nam_can_chi(lunar_year: int) -> tuple[str, str]:
+    """Can-chi NĂM theo ÂM LỊCH (mốc mùng 1 Tết) — đúng chuẩn Tử Vi.
+
+    ⚠️ Bug-fix 2026-11-06 (đối chiếu engine Renhuai123/ziwei-doushu, 320/320 lá khớp):
+    Trước đây lấy can-năm từ `chronos.ganzhi.year` dùng mốc LẬP XUÂN (quy ước Bát Tự/Tứ Trụ).
+    SAI cho Tử Vi — người sinh trong cửa sổ Lập Xuân↔Tết (≈ đầu→giữa tháng 2) bị lệch can-năm
+    → sai Ngũ Hành Cục → sai vị trí Tử Vi → trôi cả 14 chính tinh. Tử Vi an sao theo NĂM ÂM LỊCH.
+    """
+    from core.chronos import STEMS, BRANCHES
+    return STEMS[(lunar_year - 4) % 10], BRANCHES[(lunar_year - 4) % 12]
+
+
 def cast_la_so_from_birth(*, birth_datetime_local: str,
                           timezone: str = "Asia/Ho_Chi_Minh",
                           gender: str = "nam",
@@ -36,25 +48,23 @@ def cast_la_so_from_birth(*, birth_datetime_local: str,
                           birth_province: Optional[str] = None) -> dict:
     """Cast lá số Tử Vi đầy đủ từ giờ sinh dương lịch (đã hiệu chỉnh giờ mặt trời thật).
     Lazy import để tránh chu trình import lúc nạp module."""
-    from core.chronos import calculate_chronos_state
     from core.true_solar_time import adjust_datetime, resolve_longitude
     from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
     from engine.tu_vi.an_sao import cast_la_so
 
     lon = resolve_longitude(birth_longitude=birth_longitude, birth_province=birth_province)
     bdt = adjust_datetime(birth_datetime_local, lon)        # true solar time
-    chronos = calculate_chronos_state(bdt, timezone)
     local_dt = _dt.fromisoformat(bdt)
     solar = SolarDateTime(year=local_dt.year, month=local_dt.month, day=local_dt.day,
                           hour=local_dt.hour, minute=local_dt.minute)
     lunar = solar_to_lunar(solar)                            # xử lý 早子時 (#13)
-    year_parts = chronos.ganzhi.year.split()
+    year_stem, year_branch = _nam_can_chi(lunar.lunar_year)  # Tử Vi: can-chi NĂM ÂM LỊCH (mùng 1 Tết)
     return cast_la_so(
         lunar_month=lunar.lunar_month,
         lunar_day=lunar.lunar_day,
         hour_branch=hour_branch_from_hour(local_dt.hour),
-        year_stem=year_parts[0],
-        year_branch=year_parts[1],
+        year_stem=year_stem,
+        year_branch=year_branch,
         gender=gender,
     )
 
@@ -66,22 +76,20 @@ def cast_chieu_dom_from_birth(*, birth_datetime_local: str,
                               birth_province: Optional[str] = None) -> dict:
     """Cast lá số Chiếu Đởm Kinh (Bắc phái / 18 Phi Tinh) từ giờ sinh dương lịch.
     Hệ PARALLEL với Tử Vi chính thống → namespace riêng cho sage chieu_dom."""
-    from core.chronos import calculate_chronos_state
     from core.true_solar_time import adjust_datetime, resolve_longitude
     from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
     from engine.tu_vi.chieu_dom_kinh_an_sao import cast_chieu_dom_kinh
 
     lon = resolve_longitude(birth_longitude=birth_longitude, birth_province=birth_province)
     bdt = adjust_datetime(birth_datetime_local, lon)
-    chronos = calculate_chronos_state(bdt, timezone)
     local_dt = _dt.fromisoformat(bdt)
     solar = SolarDateTime(year=local_dt.year, month=local_dt.month, day=local_dt.day,
                           hour=local_dt.hour, minute=local_dt.minute)
     lunar = solar_to_lunar(solar)
-    year_parts = chronos.ganzhi.year.split()
+    year_stem, year_branch = _nam_can_chi(lunar.lunar_year)  # Bắc phái cũng là Tử Vi → năm âm lịch
     return cast_chieu_dom_kinh(
-        year_stem=year_parts[0],
-        year_branch=year_parts[1],
+        year_stem=year_stem,
+        year_branch=year_branch,
         lunar_month=lunar.lunar_month,
         hour_branch=hour_branch_from_hour(local_dt.hour),
         gender=gender,
