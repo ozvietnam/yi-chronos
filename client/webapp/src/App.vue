@@ -5,6 +5,7 @@ import SchoolIcon from "./components/SchoolIcon.vue";
 import NavDropdown from "./components/NavDropdown.vue";
 import UserBadge from "./components/UserBadge.vue";
 import OnboardingModal from "./components/OnboardingModal.vue";
+import { rememberActiveTab, takeTabToRestore } from "./lib/chunkReload.js";
 const AdminPanel = defineAsyncComponent(() => import("./components/AdminPanel.vue"));
 const HermesAdminPanel = defineAsyncComponent(() => import("./components/HermesAdminPanel.vue"));
 const MyPublicationsPanel = defineAsyncComponent(() => import("./components/MyPublicationsPanel.vue"));
@@ -196,6 +197,26 @@ watch([isOwner, activeMainTab], () => {
     activeMainTab.value = "profiles";
   }
 }, { immediate: true });
+
+// Sau một lần TỰ tải lại vì đã có bản build mới (lib/chunkReload.js): đưa người dùng về đúng mục
+// họ vừa bấm thay vì mục mặc định. Chỉ nhận mục có trên thanh điều hướng của bản đang chạy; mục
+// chỉ-chủ thì chờ tới khi biết chắc là chủ (lớp chặn ở trên sẽ đẩy về Hồ sơ nếu đặt sớm).
+const NAV_TAB_IDS = [...NAV_GROUPS.flatMap((group) => group.tabs), ...NAV_DEV.tabs].map((t) => t.id);
+let tabToRestore = takeTabToRestore();
+if (!NAV_TAB_IDS.includes(tabToRestore)) tabToRestore = null;
+function restoreTabIfAllowed() {
+  if (!tabToRestore) return;
+  if (OWNER_ONLY_TABS.includes(tabToRestore) && !isOwner.value) return;
+  activeMainTab.value = tabToRestore;
+  tabToRestore = null;
+}
+restoreTabIfAllowed();
+watch(isOwner, restoreTabIfAllowed);
+rememberActiveTab(activeMainTab.value);
+watch(activeMainTab, (tab) => {
+  rememberActiveTab(tab);
+  if (tab !== tabToRestore) tabToRestore = null;   // người dùng đã tự sang mục khác → không kéo về nữa
+});
 // Chân Dung → bấm sản phẩm tốt nhất → nhảy tab tương ứng (deep tạm về Hội Đồng — luận sâu nhất hiện có)
 function onOpenProduct(key) {
   const map = { council: "hoi-hermes", deep: "deep-reading", duyen: "gieo-duyen" };

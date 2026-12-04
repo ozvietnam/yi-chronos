@@ -6,13 +6,14 @@
  * 2. Trắc nghiệm xác định giờ sinh
  * 3. Xem 2 người có hợp nhau trong hôn nhân
  */
-import { ref, computed, defineAsyncComponent, onMounted, watch } from "vue";
+import { ref, computed, onMounted, watch } from "vue";
+import { lazyPanel } from "../lib/lazyPanel.js";
 import PersonPicker from "./PersonPicker.vue";
 import { activePerson } from "../stores/userDataStore.js";
 import { CalendarCheck, Clock, HeartHandshake, ScrollText, Flower } from "lucide-vue-next";
 // 2 modal chỉ hiện sau khi bấm → tải riêng, không nằm trong chunk đầu.
-const LifeOverviewModal = defineAsyncComponent(() => import("./LifeOverviewModal.vue"));
-const BirthHourQuizV2 = defineAsyncComponent(() => import("./BirthHourQuizV2.vue"));
+const LifeOverviewModal = lazyPanel(() => import("./LifeOverviewModal.vue"));
+const BirthHourQuizV2 = lazyPanel(() => import("./BirthHourQuizV2.vue"));
 
 const emit = defineEmits(["open-tab"]);
 

@@ -407,6 +407,75 @@ textarea {
 }
 .spinning { animation: spin 1.2s linear infinite; }
 
+/* Trạng thái chờ / lỗi của phần tải-khi-cần (lib/lazyPanel.js). Một thẻ nổi ở đáy màn hình:
+   dùng được cả trong khung modal lẫn khi chính component là modal. Nằm trên mọi lớp phủ
+   (lớp phủ cao nhất của các modal là 3000). */
+.lazy-state {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: min(92vw, 560px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-card-strong);
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.lazy-state--error {
+  border-radius: 12px;
+  border-color: var(--accent-red);
+  color: var(--text-primary);
+}
+
+.lazy-state-btn {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-accent);
+  background: transparent;
+  color: var(--accent-gold);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lazy-state-btn:hover {
+  background: rgba(232, 201, 90, 0.12);
+}
+
+.lazy-state-close {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.lazy-state-close:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 560px) {
+  /* Trên điện thoại đáy màn hình có nút Hermes và khoảng đệm thanh điều hướng. */
+  .lazy-state {
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 .topbar-actions {
   display: inline-flex;
   align-items: center;

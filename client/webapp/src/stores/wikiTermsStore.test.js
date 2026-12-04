@@ -49,7 +49,7 @@ describe("wikiTermsStore", () => {
     await store.loadConcepts();
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(fetchMock).toHaveBeenCalledWith("/api/yi-publishing/wiki/all-tuvi");
+    expect(fetchMock.mock.calls[0][0]).toBe("/api/yi-publishing/wiki/all-tuvi");
     expect(store.loaded.value).toBe(true);
     expect(store.loading.value).toBe(false);
     expect(store.sortedByLength.value.map((c) => c.vi)).toEqual(["Hóa Lộc", "Lộc"]);
@@ -66,5 +66,33 @@ describe("wikiTermsStore", () => {
     expect(store.loaded.value).toBe(false);
     expect(store.loading.value).toBe(false);
     expect(store.sortedByLength.value).toEqual([]);
+  });
+
+  it("a hung request is cancelled at the deadline, so a later call can try again", async () => {
+    vi.useFakeTimers();
+    try {
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      // Lượt 1: máy chủ nhận yêu cầu rồi im lặng mãi — chỉ kết thúc khi bị huỷ.
+      fetchMock.mockImplementationOnce((url, options) => new Promise((resolve, reject) => {
+        options.signal.addEventListener("abort", () => reject(new DOMException("aborted", "AbortError")));
+      }));
+      fetchMock.mockResolvedValueOnce(okResponse([{ vi: "Lộc" }]));
+      const store = await freshStore();
+
+      const hung = store.loadConcepts();
+      await vi.advanceTimersByTimeAsync(store.WIKI_LOAD_TIMEOUT_MS - 1);
+      expect(store.loading.value).toBe(true);
+
+      await vi.advanceTimersByTimeAsync(1);
+      await hung;
+      expect(store.loading.value).toBe(false);
+      expect(store.loaded.value).toBe(false);
+
+      await store.loadConcepts();
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(store.loaded.value).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

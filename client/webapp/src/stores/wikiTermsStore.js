@@ -51,11 +51,17 @@ export const sortedByLength = computed(() => {
     .sort((a, b) => b.vi.length - a.vi.length);
 });
 
+// Hạn chờ cho một lượt tải. Không có hạn thì một yêu cầu treo giữ `loading = true` mãi và
+// không lượt nào sau đó được thử lại cho tới khi tải lại trang.
+export const WIKI_LOAD_TIMEOUT_MS = 20000;
+
 export async function loadConcepts() {
   if (loaded.value || loading.value) return;
   loading.value = true;
+  const controller = new AbortController();
+  const deadline = setTimeout(() => controller.abort(), WIKI_LOAD_TIMEOUT_MS);
   try {
-    const r = await fetch("/api/yi-publishing/wiki/all-tuvi");
+    const r = await fetch("/api/yi-publishing/wiki/all-tuvi", { signal: controller.signal });
     const d = await r.json();
     if (d.status === "ok") {
       concepts.value = d.concepts || [];
@@ -64,6 +70,7 @@ export async function loadConcepts() {
   } catch (e) {
     console.error("Failed to load wiki concepts:", e);
   } finally {
+    clearTimeout(deadline);
     loading.value = false;
   }
 }

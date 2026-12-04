@@ -9,7 +9,8 @@
  *     - Đăng xuất
  * - Owner sees extra "Quản lý user" item
  */
-import { ref, computed, defineAsyncComponent, onMounted, onBeforeUnmount, watch } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount, watch } from "vue";
+import { lazyPanel } from "../lib/lazyPanel.js";
 import {
   currentUser, currentPerson, isAuthenticated, isOwner, sessionToken,
   logout, listPersons, switchPerson, listUsers, changePassword, registerUser, login, signup,
@@ -24,7 +25,7 @@ import {
   loadMyPersons,
 } from "../stores/userDataStore.js";
 // Ví xu chỉ mở khi bấm → tải riêng, không nằm trong chunk đầu.
-const WalletModal = defineAsyncComponent(() => import("./WalletModal.vue"));
+const WalletModal = lazyPanel(() => import("./WalletModal.vue"));
 
 const showLogin = ref(false);
 const loginTab = ref("login"); // 'login' | 'signup' | 'forgot'
