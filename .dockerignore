@@ -34,6 +34,9 @@ data/
 # Engine mieu_vuong_ham, chinh_tinh, cach_cuc... đều load runtime
 !data/tu_vi/
 !data/tu_vi/**/*.json
+# ...nhưng KHÔNG lấy ảnh gốc bộ bài (449 MB PNG): `!data/tu_vi/` ở trên mở lại CẢ thư mục,
+# trong khi không đoạn code nào đọc oracle_cards lúc chạy (web dùng bản webp trong client/).
+data/tu_vi/oracle_cards/
 
 # Tử Vi Q1 master dicts (NGHĨA sao + cách cục) — concept_dict + cach_cuc_dict load runtime.
 # Chỉ 2 file (chuỗi dir re-include để Docker traverse, KHÔNG /** để khỏi kéo cả yi_publishing).
@@ -98,3 +101,6 @@ figures/
 *.bak
 *.tmp
 deep-research-report.md
+
+# Văn bản OCR thô từng trang — không đoạn code nào đọc lúc chạy (chỉ content.md + manifest.json)
+data/restored_books/**/pages/*.raw.txt
