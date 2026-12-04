@@ -32,6 +32,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import os
+import re
 import secrets
 import sqlite3
 import time
@@ -47,6 +48,51 @@ from sqlalchemy.exc import IntegrityError as _SAIntegrityError
 _INTEGRITY_ERRORS = (sqlite3.IntegrityError, _SAIntegrityError)
 
 logger = logging.getLogger(__name__)
+
+
+# ─── chốt của các endpoint công khai (đăng ký, đăng nhập, quên mật khẩu) ──────────────────────
+# Ba endpoint này không cần đăng nhập và đăng ký không xác thực email, nên mọi chuỗi gửi lên đều
+# là chữ do người ngoài đặt. Từ 2026-12-04 thư đặt-lại-mật-khẩu gửi được thật (trước đó hỏng
+# ngầm ở máy chủ), tức trang sẽ gửi thư tới bất kỳ địa chỉ nào được đưa vào: phải chặn chuỗi
+# không phải địa chỉ và chặn dội thư. Xem tests/test_auth_hardening.py.
+
+_MAX_DISPLAY_NAME_LEN = 80
+_MAX_EMAIL_LEN = 254   # độ dài tối đa của một địa chỉ email theo chuẩn
+
+# Địa chỉ "trơn": đúng một @, không khoảng trắng, không < > , ; : " ' ( ) hay ký tự điều khiển.
+# Hẹp hơn chuẩn RFC một cách CÓ CHỦ Ý — chuỗi kiểu `lời lừa http://… <nạn_nhân@…>` hay
+# `a@x.vn, b@y.vn` từng đăng ký được rồi đi thẳng vào trường "to" của thư. Dùng fullmatch (không
+# phải `$`, vốn chấp nhận một dấu xuống dòng ở cuối).
+_PLAIN_EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+
+# (số lượt, cửa sổ tính bằng giây)
+_SIGNUP_PER_IP = (5, 3600)          # tài khoản mới / giờ / địa chỉ mạng
+_FORGOT_PER_EMAIL = (3, 3600)       # thư đặt lại / giờ / một địa chỉ email
+_FORGOT_PER_IP = (10, 3600)         # yêu cầu quên-mật-khẩu / giờ / địa chỉ mạng
+_FORGOT_SITE_WIDE = (30, 3600)      # trần số thư đặt lại của CẢ TRANG mỗi giờ
+_LOGIN_FAILS_PER_IP = (20, 900)     # lần đăng nhập sai / 15 phút / địa chỉ mạng
+
+
+def _is_plain_email(email: str) -> bool:
+    return len(email) <= _MAX_EMAIL_LEN and _PLAIN_EMAIL_RE.fullmatch(email) is not None
+
+
+def client_ip(request: Optional[Request]) -> str:
+    """Địa chỉ mạng của khách ("" nếu không biết), dùng làm khoá giới hạn tần suất và ghi nhật ký.
+
+    Sau Traefik `request.client.host` chỉ là địa chỉ của proxy (mọi khách chung một giá trị), nên
+    lấy phần tử CUỐI của X-Forwarded-For: đó là phần do Traefik — chặng duy nhất đi vào — ghi;
+    các phần tử đứng trước do khách tự gửi nên không tin. Cắt 64 ký tự (IPv6 dài nhất 45) để
+    một tiêu đề dài bất thường không thành khoá bộ đếm dài bất thường.
+    """
+    if request is None:
+        return ""
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if forwarded:
+        last = forwarded.split(",")[-1].strip()
+        if last:
+            return last[:64]
+    return ((request.client.host if request.client else "") or "")[:64]
 
 # ─── storage paths ────────────────────────────────────────────────────────────
 # Auth là một phần TÍCH HỢP của YI-CHRONOS — cho phép nhiều user (gia đình,
@@ -326,11 +372,13 @@ def _record_audit(
 ) -> None:
     """Insert an audit_log row. Silently swallows errors — auditing must never break a request."""
     try:
-        ip = ""
+        ip = client_ip(request)
         ua = ""
         if request is not None:
-            ip = (request.client.host if request.client else "") or request.headers.get("x-forwarded-for", "")
             ua = (request.headers.get("user-agent") or "")[:200]
+        if target_email is not None:
+            # Endpoint công khai ghi nguyên chuỗi người ngoài gửi: không để một chuỗi 200 KB vào DB.
+            target_email = target_email[:_MAX_EMAIL_LEN]
         import json as _json
         db = _connect()
         try:
@@ -598,18 +646,34 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 @router.post("/login")
 def login(req: LoginRequest, request: Request, response: Response) -> dict:
+    from engine import ratelimit
+
     email = req.email.lower().strip()
-    db = _connect()
-    try:
-        row = db.execute("""
-            SELECT user_id, password_hash, password_salt, role,
-                   default_person_id, display_name, must_change_password,
-                   COALESCE(is_suspended, 0), suspend_reason
-            FROM users WHERE email = ?
-        """, (email,)).fetchone()
-    finally:
-        db.close()
+    # Chống dò mật khẩu: sau N lần sai trong cửa sổ, địa chỉ mạng đó không được thử tiếp (kể cả
+    # với mật khẩu đúng) cho tới khi cửa sổ trôi qua. Chỉ lần SAI mới bị đếm; khoá theo địa chỉ
+    # mạng chứ không theo tài khoản, để người ngoài không khoá được tài khoản của người khác.
+    fail_limit, fail_window = _LOGIN_FAILS_PER_IP
+    fail_key = f"login_fail_ip:{client_ip(request) or 'unknown'}"
+    if ratelimit.remaining(fail_key, fail_limit, fail_window) <= 0:
+        raise HTTPException(
+            status_code=429,
+            detail="Đăng nhập sai quá nhiều lần từ địa chỉ mạng này. Vui lòng thử lại sau 15 phút.",
+        )
+
+    row = None
+    if len(email) <= _MAX_EMAIL_LEN:   # dài hơn một địa chỉ email thì chắc chắn không có trong DB
+        db = _connect()
+        try:
+            row = db.execute("""
+                SELECT user_id, password_hash, password_salt, role,
+                       default_person_id, display_name, must_change_password,
+                       COALESCE(is_suspended, 0), suspend_reason
+                FROM users WHERE email = ?
+            """, (email,)).fetchone()
+        finally:
+            db.close()
     if not row or not _verify_password(req.password, row[1], row[2]):
+        ratelimit.allow(fail_key, limit=fail_limit, window_sec=fail_window)   # ghi một lần sai
         _record_audit("login_fail", target_email=email, request=request)
         # Avoid timing leak on missing email
         raise HTTPException(status_code=401, detail="Email hoặc mật khẩu không đúng")
@@ -765,10 +829,6 @@ def register(req: RegisterRequest, request: Request) -> dict:
     }
 
 
-_MAX_DISPLAY_NAME_LEN = 80
-_MAX_EMAIL_LEN = 254
-
-
 @router.post("/signup")
 def signup(req: SignupRequest, request: Request, response: Response) -> dict:
     """Public self-signup — bất kỳ ai cũng đăng ký được, không cần xác thực email.
@@ -778,8 +838,8 @@ def signup(req: SignupRequest, request: Request, response: Response) -> dict:
     name = (req.display_name or "").strip()
     pw = req.password or ""
     # Chặn trên: endpoint công khai, không xác thực email — trước 2026-12-04 nhận cả tên dài
-    # 200 KB. (Địa chỉ email hợp lệ dài tối đa 254 ký tự theo chuẩn.)
-    if "@" not in email or "." not in email.split("@")[-1] or len(email) > _MAX_EMAIL_LEN:
+    # 200 KB và "email" là một câu chữ bất kỳ có dấu @ (xem _PLAIN_EMAIL_RE).
+    if not _is_plain_email(email):
         raise HTTPException(status_code=400, detail="Email không hợp lệ")
     if len(name) < 2:
         raise HTTPException(status_code=400, detail="Tên hiển thị tối thiểu 2 ký tự")
@@ -789,6 +849,19 @@ def signup(req: SignupRequest, request: Request, response: Response) -> dict:
         )
     if len(pw) < 6:
         raise HTTPException(status_code=400, detail="Mật khẩu tối thiểu 6 ký tự")
+
+    # Giới hạn theo địa chỉ mạng, đếm SAU bước kiểm dữ liệu: gõ nhầm vài lần không làm hết lượt.
+    # Không có chốt này thì một máy tạo được vô hạn tài khoản mang địa chỉ của người khác (mỗi
+    # tài khoản là 3 thư đặt-lại/giờ gửi tới nạn nhân).
+    from engine import ratelimit
+    signup_limit, signup_window = _SIGNUP_PER_IP
+    if not ratelimit.allow(
+        f"signup_ip:{client_ip(request) or 'unknown'}", limit=signup_limit, window_sec=signup_window
+    ):
+        raise HTTPException(
+            status_code=429,
+            detail="Quá nhiều lượt đăng ký từ địa chỉ mạng này. Vui lòng thử lại sau một giờ.",
+        )
 
     pw_hash, salt = _hash_password(pw)
     db = _connect()
@@ -990,15 +1063,30 @@ def forgot_password(req: ForgotPasswordRequest, request: Request) -> dict:
     qua response liệu email có tồn tại trong hệ thống hay không (chống dò email)."""
     from engine import ratelimit
 
-    email = req.email.lower().strip()
+    email = (req.email or "").lower().strip()
+    generic = {"status": "ok", "message": _FORGOT_PASSWORD_GENERIC_MSG}
 
-    # Rate-limit theo email (không theo IP) — người dò email thay đổi IP dễ,
-    # nhưng phải cố định email mục tiêu, nên khoá theo email chặn đúng kiểu tấn
-    # công "spam gửi email tới 1 nạn nhân" hiệu quả hơn khoá theo IP.
-    if not ratelimit.allow(f"forgot_password:{email}", limit=3, window_sec=3600):
+    # Ba lớp giới hạn; lớp nào chặn cũng trả ĐÚNG thông điệp chung (không lộ có bị chặn hay không).
+    # (1) Theo địa chỉ mạng — đếm mọi yêu cầu. Lớp (2) theo từng email không chặn được kẻ dùng
+    #     nhiều tài khoản / biến thể `+tag` cùng trỏ về một nạn nhân. Bị chặn ở đây thì im lặng,
+    #     không ghi nhật ký: nhật ký không được phình theo số yêu cầu của kẻ dội.
+    ip_limit, ip_window = _FORGOT_PER_IP
+    if not ratelimit.allow(
+        f"forgot_password_ip:{client_ip(request) or 'unknown'}", limit=ip_limit, window_sec=ip_window
+    ):
+        return generic
+
+    # Chuỗi không phải địa chỉ trơn không bao giờ thành người nhận — kể cả khi một tài khoản tạo
+    # trước khi có bước kiểm ở /signup đang mang đúng chuỗi đó. Không tra DB.
+    if not _is_plain_email(email):
+        _record_audit("forgot_password_invalid_email", target_email=email, request=request)
+        return generic
+
+    # (2) Theo email: người dò đổi địa chỉ mạng dễ, nhưng phải cố định email mục tiêu.
+    email_limit, email_window = _FORGOT_PER_EMAIL
+    if not ratelimit.allow(f"forgot_password:{email}", limit=email_limit, window_sec=email_window):
         _record_audit("forgot_password_rate_limited", target_email=email, request=request)
-        # Vẫn trả message giống hệt case bình thường — không lộ có bị rate-limit hay không.
-        return {"status": "ok", "message": _FORGOT_PASSWORD_GENERIC_MSG}
+        return generic
 
     db = _connect()
     try:
@@ -1011,6 +1099,13 @@ def forgot_password(req: ForgotPasswordRequest, request: Request) -> dict:
 
     if row and not row[2]:  # tồn tại + chưa bị suspend
         user_id, display_name = row[0], row[1]
+        # (3) Trần chung của cả trang, chỉ đếm thư THẬT SỰ sắp gửi: kẻ đổi địa chỉ mạng liên tục
+        #     cũng không bắt trang gửi quá số này mỗi giờ (hạn mức Resend và uy tín tên miền gửi).
+        site_limit, site_window = _FORGOT_SITE_WIDE
+        if not ratelimit.allow("forgot_password_site", limit=site_limit, window_sec=site_window):
+            logger.warning("forgot-password: chạm trần %s thư/giờ của cả trang — không gửi", site_limit)
+            _record_audit("forgot_password_site_ceiling", user_id=user_id, target_email=email, request=request)
+            return generic
         token = secrets.token_urlsafe(32)
         now = int(time.time())
         db = _connect()
@@ -1036,7 +1131,7 @@ def forgot_password(req: ForgotPasswordRequest, request: Request) -> dict:
         # nhưng KHÔNG gửi email, KHÔNG tạo token.
         _record_audit("forgot_password_unknown_email", target_email=email, request=request)
 
-    return {"status": "ok", "message": _FORGOT_PASSWORD_GENERIC_MSG}
+    return generic
 
 
 @router.post("/reset-password")
@@ -1068,9 +1163,11 @@ def reset_password(req: ResetPasswordRequest, request: Request) -> dict:
             "UPDATE users SET password_hash=?, password_salt=?, must_change_password=0 WHERE user_id=?",
             (new_hash, new_salt, user_id),
         )
+        # Huỷ MỌI mã đặt lại còn hạn của tài khoản, không riêng mã vừa dùng: mã xin trước đó (nằm
+        # trong một thư cũ, thư bị chuyển tiếp…) không được còn đổi được mật khẩu sau lúc này.
         db.execute(
-            "UPDATE password_reset_tokens SET used=1, used_at=? WHERE token=?",
-            (now, req.token),
+            "UPDATE password_reset_tokens SET used=1, used_at=? WHERE user_id=? AND used=0",
+            (now, user_id),
         )
         db.execute("DELETE FROM sessions WHERE user_id=?", (user_id,))
         db.commit()

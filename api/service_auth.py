@@ -66,15 +66,9 @@ def require_caller(
 
 
 def _guest_ip(request: Request) -> str:
-    """IP khách để khoá rate-limit. Sau Traefik, request.client.host chỉ là IP proxy (mọi khách
-    chung 1 bucket) → ưu tiên phần tử CUỐI của X-Forwarded-For (do Traefik — hop duy nhất vào —
-    ghi thêm; các phần tử đứng trước có thể bị khách giả mạo nên bỏ qua)."""
-    xff = request.headers.get("x-forwarded-for", "")
-    if xff:
-        last = xff.split(",")[-1].strip()
-        if last:
-            return last
-    return (request.client.host if request.client else None) or "anon"
+    """IP khách để khoá rate-limit ("anon" nếu không biết). Cách lấy nằm ở `api.auth.client_ip`
+    (phần tử CUỐI của X-Forwarded-For do Traefik ghi) — một chỗ duy nhất cho cả trang."""
+    return _auth.client_ip(request) or "anon"
 
 
 def optional_caller(

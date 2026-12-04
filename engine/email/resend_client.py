@@ -83,7 +83,8 @@ def send_email(*, to: str, subject: str, html: str, from_email: Optional[str] = 
             json={"from": from_email or DEFAULT_FROM, "to": [to], "subject": subject, "html": html},
             timeout=10,
         )
-        if resp.status_code >= 400:
+        # Chỉ 2xx là đã gửi. httpx không tự đi theo chuyển hướng, nên 3xx cũng là CHƯA gửi.
+        if not 200 <= resp.status_code < 300:
             logger.warning("Resend gửi email lỗi %s: %s", resp.status_code, resp.text[:300])
             return {"ok": False, "error": f"resend_http_{resp.status_code}"}
         return {"ok": True, "error": None}
@@ -93,21 +94,22 @@ def send_email(*, to: str, subject: str, html: str, from_email: Optional[str] = 
 
 
 def send_password_reset_email(*, to_email: str, display_name: str = "", token: str) -> dict:
-    """Thư đặt lại mật khẩu. Thư KHÔNG chứa chữ nào do người ngoài tự đặt.
+    """Thư đặt lại mật khẩu. THÂN thư không chứa chữ nào do người ngoài tự đặt.
 
     `display_name` cố ý KHÔNG được chèn vào thư (tham số giữ lại để nơi gọi không phải đổi):
     đăng ký tài khoản không cần xác thực email, nên ai cũng đăng ký được bằng địa chỉ của
     NGƯỜI KHÁC với "tên hiển thị" là một đoạn tuỳ ý (kể cả HTML), rồi bấm quên-mật-khẩu để
     trang này gửi đoạn đó tới nạn nhân từ chính địa chỉ `noreply@` của trang — thư lừa đảo
-    mang chữ ký thật. Phần còn lại (địa chỉ người nhận, đường dẫn) đều được escape.
+    mang chữ ký thật. Địa chỉ người nhận cũng vậy (phần trước @ và `+tag` chứa được cả một
+    câu), nên thân thư không in địa chỉ; nó chỉ nằm ở trường người nhận. Nơi gọi
+    (api/auth.py) đã chặn mọi chuỗi không phải địa chỉ trơn trước khi tới đây.
     """
     reset_url = _esc(f"{PUBLIC_BASE_URL}/?reset_token={token}", quote=True)
-    to_shown = _esc(to_email, quote=True)
     html = f"""
     <div style="font-family: -apple-system, sans-serif; max-width: 480px; margin: 0 auto; color: #1e293b;">
       <h2 style="color:#0f172a;">🔑 Đặt lại mật khẩu YI-CHRONOS</h2>
       <p>Chào Anh/Chị,</p>
-      <p>Có yêu cầu đặt lại mật khẩu cho tài khoản <b>{to_shown}</b>. Nếu không phải Anh/Chị yêu cầu, bỏ qua email này — mật khẩu hiện tại vẫn giữ nguyên.</p>
+      <p>Có yêu cầu đặt lại mật khẩu cho tài khoản YI-CHRONOS đăng ký bằng địa chỉ thư này. Nếu không phải Anh/Chị yêu cầu, bỏ qua email này — mật khẩu hiện tại vẫn giữ nguyên.</p>
       <p style="margin: 24px 0;">
         <a href="{reset_url}" style="background:#2563eb;color:#fff;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:600;">Đặt lại mật khẩu</a>
       </p>

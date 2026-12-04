@@ -112,6 +112,44 @@ def _isolate_service_keys_file(tmp_path, monkeypatch):
     monkeypatch.setattr(resend_client, "_KEYS_PATH", tmp_path / "service_keys.json")
 
 
+@pytest.fixture
+def users_db(monkeypatch, tmp_path):
+    """DB người dùng TẠM cho một test: đủ bảng, có sẵn tài khoản chủ mặc định.
+
+    api/auth.py không có DB test riêng — mặc định nó mở data/yi_users/users.sqlite3 thật, nên
+    test nào tạo tài khoản / ghi nhật ký mà không dùng fixture này là đang ghi vào DB thật của
+    máy. Trả về đường dẫn tệp DB tạm.
+    """
+    import api.auth as auth
+    import engine.db as db_mod
+
+    path = tmp_path / "users.sqlite3"
+    monkeypatch.setattr(auth, "AUTH_DB", path)
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{path}")
+    db_mod.get_engine.cache_clear()
+    auth._ensure_initialized()
+    yield path
+    db_mod.get_engine.cache_clear()
+
+
+@pytest.fixture(autouse=True)
+def _ratelimit_in_memory(monkeypatch):
+    """Bộ giới hạn tần suất của mỗi test là của riêng test đó, và không nối Redis.
+
+    engine/ratelimit.py thử nối Redis theo REDIS_URL / CELERY_BROKER_URL / localhost:6379: máy nào
+    đang chạy Redis thì test đọc-ghi bộ đếm thật ở đó và kết quả phụ thuộc trạng thái Redis. Bộ
+    đếm trong bộ nhớ thì sống suốt phiên pytest: mọi yêu cầu của TestClient mang cùng một "địa chỉ
+    mạng", nên các giới hạn theo địa chỉ (đăng ký, quên mật khẩu, đăng nhập sai) của test trước
+    sẽ chặn nhầm test sau nếu không xoá.
+    """
+    from engine import ratelimit
+
+    monkeypatch.setattr(ratelimit, "_get_redis", lambda: None)
+    ratelimit.reset()
+    yield
+    ratelimit.reset()
+
+
 @pytest.fixture(autouse=True)
 def _collectors_offline(tmp_path, monkeypatch):
     """Không test nào gọi NOAA/NASA thật, cũng không đọc/ghi data/cache thật.

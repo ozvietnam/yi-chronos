@@ -86,6 +86,24 @@ def test_http_error_is_reported_not_raised(monkeypatch):
     }
 
 
+@pytest.mark.parametrize("status", [301, 302, 307, 308])
+def test_a_redirect_is_not_counted_as_sent(monkeypatch, status):
+    """httpx không tự đi theo chuyển hướng: 3xx nghĩa là thư CHƯA được gửi."""
+    monkeypatch.setenv("RESEND_API_KEY", "test-key-khong-that")
+    monkeypatch.setattr(resend_client.httpx, "post", lambda *_a, **_kw: _FakeResp(status, ""))
+    assert resend_client.send_email(to="a@example.com", subject="s", html="h") == {
+        "ok": False,
+        "error": f"resend_http_{status}",
+    }
+
+
+@pytest.mark.parametrize("status", [200, 201, 202])
+def test_any_2xx_counts_as_sent(monkeypatch, status):
+    monkeypatch.setenv("RESEND_API_KEY", "test-key-khong-that")
+    monkeypatch.setattr(resend_client.httpx, "post", lambda *_a, **_kw: _FakeResp(status, "{}"))
+    assert resend_client.send_email(to="a@example.com", subject="s", html="h") == {"ok": True, "error": None}
+
+
 def test_network_exception_is_reported_not_raised(monkeypatch):
     def fake_post(*_a, **_kw):
         raise resend_client.httpx.ConnectError("mất mạng")
@@ -127,7 +145,6 @@ def test_password_reset_email_contains_reset_link(sent):
     assert sent["subject"] == "Đặt lại mật khẩu YI-CHRONOS"
     link = f"{resend_client.PUBLIC_BASE_URL}/?reset_token=tok123"
     assert sent["html"].count(f'href="{link}"') == 2      # nút bấm + đường dẫn dự phòng
-    assert "a@example.com" in sent["html"]
 
 
 # Đăng ký không cần xác thực email → "tên hiển thị" của một tài khoản mang địa chỉ nạn nhân là
@@ -154,12 +171,26 @@ def test_password_reset_email_never_carries_the_display_name(sent, attacker_name
     assert html.count(f'href="{link}"') == 2              # liên kết thật vẫn nguyên vẹn
 
 
-def test_password_reset_email_escapes_the_recipient_address(sent):
-    resend_client.send_password_reset_email(
-        to_email='"><img src=x>@evil.example', display_name="", token="tok123"
-    )
-    assert "<img" not in sent["html"]
-    assert "&lt;img src=x&gt;@evil.example" in sent["html"]
+# Địa chỉ người nhận cũng là chữ do người ngoài đặt (đăng ký không xác thực email): phần trước
+# @ và phần `+tag` chứa được cả một câu kiểu `nan-nhan+tai.khoan.bi.khoa.vao.evil.example@…`.
+# Thân thư vì thế không in địa chỉ — người nhận biết mình đang đọc hộp thư nào.
+@pytest.mark.parametrize(
+    "address",
+    [
+        "nan-nhan+tai.khoan.bi.khoa.vao.evil.example@example.com",
+        '"><img src=x>@evil.example',
+        "nan-nhan@example.com",
+    ],
+)
+def test_password_reset_email_body_never_carries_the_recipient_address(sent, address):
+    resend_client.send_password_reset_email(to_email=address, display_name="", token="tok123")
+    html = sent["html"]
+    assert sent["to"] == address                          # vẫn gửi tới đúng địa chỉ đó
+    assert address not in html
+    for fragment in ("evil.example", "nan-nhan", "<img", "&lt;img", "bi.khoa"):
+        assert fragment not in html
+    link = f"{resend_client.PUBLIC_BASE_URL}/?reset_token=tok123"
+    assert html.count(f'href="{link}"') == 2
 
 
 def test_password_reset_link_cannot_break_out_of_its_attribute(sent, monkeypatch):

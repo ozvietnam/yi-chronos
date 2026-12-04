@@ -1,9 +1,9 @@
 """Tests for POST /api/auth/forgot-password + /api/auth/reset-password.
 
 Không dùng `as_owner` — 2 endpoint này PUBLIC (người quên mật khẩu chưa đăng
-nhập được). Test tự tạo 1 user tạm (email ngẫu nhiên) qua thẳng DB, dọn sạch ở
-cuối để không rác data/yi_users/users.sqlite3 thật (không có DB test cô lập
-riêng cho auth.py — xem tests/conftest.py).
+nhập được). Mọi test chạy trên DB người dùng TẠM (fixture `users_db` của
+tests/conftest.py): trước 2026-12-04 chúng ghi thẳng vào data/yi_users/users.sqlite3
+thật và để lại các dòng nhật ký không dọn được.
 """
 
 from __future__ import annotations
@@ -19,6 +19,8 @@ from api.main import app
 from engine import ratelimit
 
 client = TestClient(app)
+
+pytestmark = pytest.mark.usefixtures("users_db")
 
 
 @pytest.fixture
