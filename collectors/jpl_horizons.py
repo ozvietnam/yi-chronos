@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import copy
 import json
 import math
+import os
+import threading
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -97,26 +100,115 @@ def _fallback_positions(timestamp: datetime) -> dict[str, object]:
     }
 
 
-def get_planet_positions(timestamp: datetime | None = None) -> dict[str, object]:
-    timestamp = (timestamp or datetime.now(timezone.utc)).astimezone(timezone.utc).replace(second=0, microsecond=0)
+# ── Bộ nhớ đệm cho lời gọi "bây giờ" ─────────────────────────────────────────
+# Trước 2026-12-04 MỖI lượt gọi /api/planet-positions là 8 lời gọi nối tiếp sang NASA
+# (đo trên máy chủ thật: 5,2–5,7 giây/lượt), trong khi 10 phút Sao Thủy mới đi ~0,03°.
+_NOW_TTL_S = 600      # kết quả tốt: dùng lại 10 phút
+_FAIL_TTL_S = 60      # NASA đang lỗi: 1 phút sau mới thử lại, không dội thêm (timeout 10 s/lời gọi)
+_now_memo: tuple[float, dict[str, object]] | None = None   # (hạn theo time.monotonic, kết quả) — riêng từng worker
+_now_lock = threading.Lock()
+
+
+def _minute(timestamp: datetime) -> datetime:
+    return timestamp.astimezone(timezone.utc).replace(second=0, microsecond=0)
+
+
+def _write_cache(result: dict[str, object]) -> None:
+    """Ghi qua tệp tạm rồi đổi tên — worker khác không bao giờ đọc phải tệp ghi dở."""
+    CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    tmp = CACHE_PATH.with_name(f"{CACHE_PATH.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    tmp.write_text(json.dumps({**result, "cached_at": int(time.time())}, ensure_ascii=False, indent=2))
+    os.replace(tmp, CACHE_PATH)
+
+
+def _read_cache() -> dict[str, object] | None:
     try:
-      planets = []
-      for spec in PLANETS:
-          vector = _query_planet(spec["id"], timestamp)
-          planets.append({**spec, **vector})
-      result = {
-          "timestamp_utc": timestamp.isoformat().replace("+00:00", "Z"),
-          "source": "NASA/JPL Horizons",
-          "reference_frame": "heliocentric ecliptic J2000, geometric vectors, AU-D",
-          "stale": False,
-          "planets": planets,
-      }
-      CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-      CACHE_PATH.write_text(json.dumps({**result, "cached_at": int(time.time())}, ensure_ascii=False, indent=2))
-      return result
+        cached = json.loads(CACHE_PATH.read_text())
+    except (OSError, ValueError):
+        return None
+    return cached if isinstance(cached, dict) else None
+
+
+def _shared_now_cache(now: datetime) -> tuple[dict[str, object], float] | None:
+    """Kết quả "bây giờ" do worker khác vừa lấy (tệp dùng chung) + số giây còn hạn.
+
+    Chỉ tin khi là số liệu thật của NASA, chưa cũ, và MỐC THỜI GIAN CỦA CHÍNH NÓ nằm trong
+    hạn — không dựa vào `cached_at`, vì tệp do bản code cũ ghi có thể chứa vị trí của một
+    ngày sinh (xem ghi chú ở `get_planet_positions`).
+    """
+    cached = _read_cache()
+    if not cached or cached.get("stale") is not False or cached.get("source") != "NASA/JPL Horizons":
+        return None
+    try:
+        own_time = datetime.fromisoformat(str(cached["timestamp_utc"]).replace("Z", "+00:00"))
+        age = (now - own_time).total_seconds()
+    except (KeyError, ValueError, TypeError):
+        return None
+    if not 0 <= age < _NOW_TTL_S:
+        return None
+    cached.pop("cached_at", None)
+    return cached, _NOW_TTL_S - age
+
+
+def _query_all(timestamp: datetime) -> dict[str, object]:
+    planets = []
+    for spec in PLANETS:
+        vector = _query_planet(spec["id"], timestamp)
+        planets.append({**spec, **vector})
+    return {
+        "timestamp_utc": timestamp.isoformat().replace("+00:00", "Z"),
+        "source": "NASA/JPL Horizons",
+        "reference_frame": "heliocentric ecliptic J2000, geometric vectors, AU-D",
+        "stale": False,
+        "planets": planets,
+    }
+
+
+def _fetch_now(now: datetime) -> dict[str, object]:
+    try:
+        result = _query_all(now)
     except Exception:
-      if CACHE_PATH.exists():
-          cached = json.loads(CACHE_PATH.read_text())
-          cached["stale"] = True
-          return cached
-      return _fallback_positions(timestamp)
+        cached = _read_cache()
+        if cached and cached.get("planets"):
+            cached["stale"] = True
+            return cached
+        return _fallback_positions(now)
+    try:
+        _write_cache(result)
+    except OSError:
+        pass   # không ghi được tệp đệm thì vẫn trả kết quả; worker khác tự lấy
+    return result
+
+
+def get_planet_positions(timestamp: datetime | None = None) -> dict[str, object]:
+    """Vị trí 8 hành tinh. Không truyền `timestamp` = "bây giờ" (có đệm 10 phút).
+
+    Truyền `timestamp` (vd ngày sinh ở /api/compare-basic) thì hỏi thẳng NASA và KHÔNG đụng
+    tới bộ đệm: trước đây lời gọi kiểu này ghi đè tệp đệm bằng vị trí của ngày sinh, nên khi
+    NASA lỗi thì "bây giờ" có thể nhận nhầm bầu trời của một ngày khác. NASA lỗi → trả xấp xỉ
+    cục bộ đúng theo thời điểm được hỏi (`source: LOCAL_FALLBACK`, `stale: true`).
+    """
+    global _now_memo
+    if timestamp is not None:
+        moment = _minute(timestamp)
+        try:
+            return _query_all(moment)
+        except Exception:
+            return _fallback_positions(moment)
+
+    memo = _now_memo
+    if memo is not None and time.monotonic() < memo[0]:
+        return copy.deepcopy(memo[1])
+    with _now_lock:   # nhiều request cùng lúc trong 1 worker: chỉ 1 cái đi lấy, số còn lại chờ rồi dùng chung
+        memo = _now_memo
+        if memo is not None and time.monotonic() < memo[0]:
+            return copy.deepcopy(memo[1])
+        now = _minute(datetime.now(timezone.utc))
+        shared = _shared_now_cache(now)
+        if shared is not None:
+            result, ttl = shared
+        else:
+            result = _fetch_now(now)
+            ttl = _FAIL_TTL_S if result.get("stale") else _NOW_TTL_S
+        _now_memo = (time.monotonic() + ttl, result)
+        return copy.deepcopy(result)
