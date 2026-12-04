@@ -34,7 +34,8 @@ data/
 # Engine mieu_vuong_ham, chinh_tinh, cach_cuc... đều load runtime
 !data/tu_vi/
 !data/tu_vi/**/*.json
-# ...nhưng KHÔNG lấy ảnh gốc bộ bài (449 MB PNG): `!data/tu_vi/` ở trên mở lại CẢ thư mục,
+# ...nhưng KHÔNG lấy thư mục ảnh gốc bộ bài (344 tệp ≈ 428 MB trong kho, riêng 136 ảnh PNG đã
+# 413 MB): `!data/tu_vi/` ở trên mở lại CẢ thư mục,
 # trong khi không đoạn code nào đọc oracle_cards lúc chạy (web dùng bản webp trong client/).
 data/tu_vi/oracle_cards/
 

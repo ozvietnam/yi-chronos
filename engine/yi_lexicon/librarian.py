@@ -11,7 +11,7 @@ When anh uploads a new book, the librarian:
 Workflow:
     proposal = analyze_book("path/to/book.pdf")
     # anh edits & confirms via API → corpus row updated with status='queued'
-    # later: ingest_pdf_book() picks it up
+    # later: nạp phần thân sách là bước RIÊNG (pipeline restoration), không nằm trong module này
 
 The librarian does NOT auto-ingest the body — that's a separate step under
 anh's tuyên ngôn (he reviews tier classification before deep reading begins).
