@@ -73,23 +73,34 @@ _DIST = Path(main_module.__file__).resolve().parent.parent / "client" / "webapp"
 
 @pytest.mark.skipif(not (_DIST / "index.html").exists(), reason="chưa build webapp (không có dist)")
 @pytest.mark.parametrize(
-    "url",
+    "url, expected_status",
     [
-        "/..%2F..%2F..%2Frequirements.txt",
-        "/..%2F..%2F..%2Fapi%2F__init__.py",
-        "/%2Fetc%2Fhosts",
-        "/oracle-cards/..%2F..%2F..%2F..%2Frequirements.txt",
+        # Rơi vào SPA fallback → phải nhận trang chủ, không phải nội dung file bị nhắm tới.
+        ("/..%2F..%2F..%2Frequirements.txt", 200),
+        ("/..%2F..%2F..%2Fapi%2F__init__.py", 200),
+        ("/%2Fetc%2Fhosts", 200),
+        ("/videos/..%2F..%2F..%2F..%2Frequirements.txt", 200),
+        # Rơi vào một mount tệp tĩnh → StaticFiles tự chặn, trả 404.
+        ("/oracle-cards/..%2F..%2F..%2F..%2Frequirements.txt", 404),
+        ("/assets/..%2F..%2F..%2F..%2Frequirements.txt", 404),
+        ("/assets/..%2Findex.html", 404),
+        ("/assets/%2Fetc%2Fhosts", 404),
+        ("/que-images/..%2F..%2F..%2F..%2Frequirements.txt", 404),
+        ("/api/..%2F..%2Frequirements.txt", 404),
     ],
 )
-def test_spa_fallback_never_leaves_dist(url):
+def test_no_url_serves_a_file_from_outside_dist(url, expected_status):
     """Dạng mã hoá `%2F` sống sót qua httpx và tới handler dưới dạng `..`/`//`.
 
-    Hai kết cục hợp lệ: SPA fallback trả trang chủ (200 + HTML), hoặc — với đường dẫn rơi
-    vào một mount tệp tĩnh như `/oracle-cards` — StaticFiles tự chặn và trả 404.
+    Mỗi URL có đúng MỘT kết cục hợp lệ (ghi rõ ở trên) — nếu một mount đổi hành vi, hoặc một
+    URL chuyển từ mount sang SPA fallback, test phải báo chứ không âm thầm chấp nhận.
     """
     r = TestClient(app).get(url)
-    assert r.status_code in (200, 404)
+    assert r.status_code == expected_status, f"{url}: {r.status_code}, {r.text[:80]!r}"
     body = r.text.lstrip().lower()
-    if r.status_code == 200:
+    if expected_status == 200:
         assert body.startswith("<!doctype html"), f"{url} lọt ra ngoài dist: {r.text[:80]!r}"
+        assert r.headers["content-type"].startswith("text/html")
+    else:
+        assert r.json() == {"detail": "Not Found"}
     assert "fastapi" not in body and "host database" not in body

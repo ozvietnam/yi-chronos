@@ -64,7 +64,8 @@ def test_wire_bytes_are_real_gzip():
     ["image/png", "image/jpeg", "image/webp", "image/gif", "application/pdf",
      "application/zip", "application/epub+zip", "application/octet-stream",
      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-     "video/mp4", "audio/mpeg", "font/woff2", "text/event-stream", "IMAGE/PNG"],
+     "video/mp4", "audio/mpeg", "font/woff2", "text/event-stream", "application/x-ndjson",
+     "IMAGE/PNG"],
 )
 def test_already_compressed_or_streaming_types_pass_through(content_type):
     r = _client_for(content_type, BIN_4K).get("/x", headers=GZIP)
@@ -109,14 +110,23 @@ def test_streaming_text_response_round_trips():
     assert r.content == b"".join(chunks)
 
 
-def test_head_and_empty_bodies_do_not_break():
+def test_empty_body_response_passes_through():
     async def endpoint(_request):
         return Response(status_code=204)
 
     client = TestClient(_SelectiveGZip(Starlette(routes=[Route("/x", endpoint, methods=["GET"])])))
-    assert client.get("/x", headers=GZIP).status_code == 204
-    r = _client_for("application/json", TEXT_4K).head("/x", headers=GZIP)
-    assert r.status_code == 200 and r.content == b""
+    r = client.get("/x", headers=GZIP)
+    assert r.status_code == 204
+    assert "content-encoding" not in r.headers
+
+
+def test_head_reports_the_same_headers_as_get():
+    client = _client_for("application/json", TEXT_4K)
+    get = client.get("/x", headers=GZIP)
+    head = client.head("/x", headers=GZIP)
+    assert head.status_code == 200 and head.content == b""
+    assert head.headers.get("content-encoding") == "gzip"
+    assert head.headers["content-length"] == get.headers["content-length"]
 
 
 # ── _CachedStatic: Cache-Control theo loại tệp ───────────────────────────────
@@ -128,6 +138,7 @@ def static_client(tmp_path):
     (tmp_path / "pic.png").write_bytes(BIN_4K)
     (tmp_path / "cards.json").write_text('{"cards": []}', encoding="utf-8")
     (tmp_path / "page.html").write_text("<!doctype html><p>x</p>", encoding="utf-8")
+    (tmp_path / "BANG.JSON").write_text('{"bang": []}', encoding="utf-8")
     inner = Starlette(
         routes=[Mount("/s", _CachedStatic(directory=str(tmp_path), cache_control=_CACHE_IMMUTABLE))]
     )
@@ -146,7 +157,7 @@ def test_static_files_get_cache_control(static_client):
     assert "content-encoding" not in r.headers                  # ảnh: nhớ lâu, không nén lại
 
 
-@pytest.mark.parametrize("name", ["cards.json", "page.html"])
+@pytest.mark.parametrize("name", ["cards.json", "page.html", "BANG.JSON"])
 def test_json_and_html_always_revalidate(static_client, name):
     """Tên không đổi mà nội dung đổi được → trình duyệt phải hỏi lại, không dùng bản cũ."""
     r = static_client.get(f"/s/{name}")
@@ -173,6 +184,54 @@ def test_static_range_request_returns_exact_bytes(static_client):
     assert "content-encoding" not in r.headers
     assert r.content == (b"console.log('x');" * 400)[:10]
     assert r.headers["cache-control"] == _CACHE_IMMUTABLE
+
+
+# ── Bản nén ≠ bản gốc: không dùng chung ETag mạnh, không mời tải nối tiếp ───────
+# Request có `Range` luôn đi lối KHÔNG nén. Nếu bản nén cũng quảng cáo `Accept-Ranges` và
+# mang cùng ETag mạnh, trình khách nối tiếp một bản nén tải dở sẽ ghép byte chưa nén vào → tệp hỏng.
+
+JS_BODY = b"console.log('x');" * 400
+
+
+def test_gzipped_static_file_has_weak_etag_and_no_accept_ranges(static_client):
+    plain = static_client.get("/s/app-abc12345.js", headers={"Accept-Encoding": "identity"})
+    packed = static_client.get("/s/app-abc12345.js", headers=GZIP)
+
+    strong = plain.headers["etag"]
+    assert not strong.startswith("W/")
+    assert plain.headers.get("accept-ranges") == "bytes"     # bản gốc: vẫn tải nối tiếp được
+    assert "content-encoding" not in plain.headers
+
+    assert packed.headers.get("content-encoding") == "gzip"
+    assert packed.headers["etag"] == "W/" + strong
+    assert "accept-ranges" not in packed.headers
+    assert packed.content == JS_BODY
+
+
+def test_weak_etag_of_gzipped_copy_still_revalidates(static_client):
+    packed = static_client.get("/s/app-abc12345.js", headers=GZIP)
+    r = static_client.get(
+        "/s/app-abc12345.js", headers={**GZIP, "If-None-Match": packed.headers["etag"]}
+    )
+    assert r.status_code == 304
+    assert r.headers["cache-control"] == _CACHE_IMMUTABLE
+
+
+def test_resuming_a_gzipped_copy_gets_the_whole_file_not_a_slice(static_client):
+    packed = static_client.get("/s/app-abc12345.js", headers=GZIP)
+    r = static_client.get(
+        "/s/app-abc12345.js",
+        headers={**GZIP, "Range": "bytes=100-", "If-Range": packed.headers["etag"]},
+    )
+    assert r.status_code == 200          # không phải 206: ETag yếu không dùng để nối tiếp được
+    assert r.content == JS_BODY
+
+
+def test_uncompressed_types_keep_strong_etag_and_ranges(static_client):
+    r = static_client.get("/s/pic.png", headers=GZIP)
+    assert "content-encoding" not in r.headers
+    assert not r.headers["etag"].startswith("W/")
+    assert r.headers.get("accept-ranges") == "bytes"
 
 
 # ── App thật: middleware có được gắn không ───────────────────────────────────

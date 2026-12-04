@@ -135,6 +135,12 @@ def _init_db_startup(attempts: int = 5, pause_s: float = 0.25) -> None:
     thua cuộc nhận `table gps_prediction already exists` → lifespan hỏng → gunicorn master
     tắt hẳn → Docker phải dựng lại container (mỗi lần deploy đều sập 1 nhịp rồi mới lên).
     `create_all` kiểm-rồi-mới-tạo, nên thử lại là qua: bảng nào có rồi thì bỏ qua.
+
+    Vì sao DB lại trống sau MỖI lần deploy (gốc rễ, chưa sửa ở đây): docker-compose.prod.yml
+    đặt `YI_CHRONOS_DATABASE_URL=sqlite:///Users/...` — 3 dấu gạch chéo = đường dẫn TƯƠNG ĐỐI,
+    nên file DB nằm trong lớp ghi của container chứ không nằm trong volume `data/`, và mất theo
+    container cũ. Sửa thành 4 gạch (`sqlite:////Users/...`) thì DB về volume; hàm này vẫn cần
+    cho lần khởi động đầu và mỗi khi thêm bảng mới.
     """
     for attempt in range(1, attempts + 1):
         try:
@@ -209,7 +215,8 @@ app.add_middleware(
 from starlette.middleware.gzip import GZipMiddleware  # noqa: E402
 
 _GZIP_SKIP_TYPES = (
-    "text/event-stream",
+    # Luồng gửi dần từng mẩu: bộ nén gom mẩu nhỏ lại, không đẩy ra ngay → nhìn như bị treo.
+    "text/event-stream", "application/x-ndjson",
     "image/png", "image/jpeg", "image/webp", "image/gif", "image/avif",
     "video/", "audio/", "font/",
     "application/pdf", "application/zip", "application/gzip", "application/epub+zip",
@@ -221,7 +228,11 @@ class _SelectiveGZip:
     """GZipMiddleware của Starlette + hai lối đi thẳng (theo `Range` và theo loại nội dung).
 
     Chỉ dựa vào giao diện công khai của `GZipMiddleware` (hàm khởi tạo + lời gọi ASGI) nên
-    không phụ thuộc phiên bản Starlette — máy dev, CI và máy chủ thật đang chạy 3 bản khác nhau.
+    không phụ thuộc phiên bản Starlette (máy dev và máy chủ thật chạy hai bản khác nhau).
+
+    LƯU Ý khi thêm endpoint gửi dần từng mẩu (vd chữ của LLM hiện ra dần): phải dùng
+    `text/event-stream` hoặc `application/x-ndjson`. Loại khác (text/plain, application/json)
+    sẽ bị bộ nén giữ lại tới khi luồng kết thúc.
     """
 
     def __init__(self, app, minimum_size: int = 1024, compresslevel: int = 6) -> None:
@@ -251,10 +262,30 @@ class _SelectiveGZip:
 
             await app(scope_, receive_, route)
 
+        async def send_compressed(message) -> None:
+            # Bản đã nén và bản gốc là HAI dãy byte khác nhau, nên câu trả lời đã nén:
+            #  - không mời tải nối tiếp (`Accept-Ranges`): request có `Range` đi lối KHÔNG nén ở
+            #    trên, ghép phần đó vào một bản nén đang tải dở sẽ ra tệp hỏng;
+            #  - chỉ mang ETag yếu (`W/`): đủ để hỏi lại "còn mới không" (304), nhưng không được
+            #    dùng làm `If-Range` để nối tiếp.
+            if message["type"] == "http.response.start":
+                headers = list(message.get("headers") or ())
+                if any(k.lower() == b"content-encoding" and v.strip().lower() == b"gzip" for k, v in headers):
+                    fixed = []
+                    for key, value in headers:
+                        name = key.lower()
+                        if name == b"accept-ranges":
+                            continue
+                        if name == b"etag" and not value.startswith(b"W/"):
+                            value = b"W/" + value
+                        fixed.append((key, value))
+                    message = {**message, "headers": fixed}
+            await send(message)
+
         gzip_app = GZipMiddleware(
             routed_app, minimum_size=self.minimum_size, compresslevel=self.compresslevel
         )
-        await gzip_app(scope, receive, send)
+        await gzip_app(scope, receive, send_compressed)
 
 
 app.add_middleware(_SelectiveGZip, minimum_size=1024, compresslevel=6)
@@ -8871,7 +8902,8 @@ class _CachedStatic(StaticFiles):
     """StaticFiles kèm `Cache-Control` để trình duyệt khỏi tải lại tệp tĩnh mỗi lần mở trang.
 
     Tệp `.json`/`.html` luôn `no-cache` (trình duyệt hỏi lại, nhận 304 nếu chưa đổi) vì
-    nội dung đổi mà tên không đổi — vd `cards.json` của bộ bài.
+    nội dung đổi mà tên không đổi — vd `cards.json` của bộ bài. (Tệp lẻ ở gốc web đi qua
+    `_serve_spa` bên dưới thì KHÔNG có 304: `FileResponse` không xét `If-None-Match`.)
     """
 
     def __init__(self, *args, cache_control: str, **kwargs) -> None:
@@ -8881,7 +8913,7 @@ class _CachedStatic(StaticFiles):
     def file_response(self, full_path, *args, **kwargs):
         resp = super().file_response(full_path, *args, **kwargs)
         if resp.status_code in (200, 206, 304):
-            is_mutable = str(full_path).endswith((".json", ".html"))
+            is_mutable = str(full_path).lower().endswith((".json", ".html"))
             resp.headers["Cache-Control"] = "no-cache" if is_mutable else self._cache_control
         return resp
 
