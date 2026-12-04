@@ -128,9 +128,28 @@ from engine.transit_timeline import compute_transit_hits
 logger = logging.getLogger(__name__)
 
 
+def _init_db_startup(attempts: int = 5, pause_s: float = 0.25) -> None:
+    """`init_db()` chịu được cảnh nhiều worker cùng tạo bảng lúc khởi động.
+
+    Đo trên máy chủ thật 2026-12-04: 9 worker khởi động cùng lúc trên DB còn trống, worker
+    thua cuộc nhận `table gps_prediction already exists` → lifespan hỏng → gunicorn master
+    tắt hẳn → Docker phải dựng lại container (mỗi lần deploy đều sập 1 nhịp rồi mới lên).
+    `create_all` kiểm-rồi-mới-tạo, nên thử lại là qua: bảng nào có rồi thì bỏ qua.
+    """
+    for attempt in range(1, attempts + 1):
+        try:
+            init_db()
+            return
+        except Exception as exc:
+            if "already exists" not in str(exc).lower() or attempt == attempts:
+                raise
+            logger.warning("init_db() đụng worker khác đang tạo bảng (lần %d/%d) — thử lại", attempt, attempts)
+            time.sleep(pause_s * attempt)
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    init_db()
+    _init_db_startup()
     # P1 (review 2026-06-21): bật WAL mọi SQLite → reader + writer song song, giảm
     # 'database is locked' dưới tải đa-worker. WAL persistent → 1 lần lúc startup là đủ
     # cho MỌI connection (kể cả ~135 raw sqlite3.connect). Non-fatal nếu lỗi.
