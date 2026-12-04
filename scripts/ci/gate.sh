@@ -10,7 +10,7 @@ cd "$(dirname "$0")/../.."
 
 PY="${PYTHON:-python}"
 LIST="tests/gate_files.txt"
-# Danh sách hiện có 87 tệp. Con số dưới đây chỉ để bắt trường hợp tệp bị cắt cụt hay ghi đè
+# Danh sách hiện có 88 tệp. Con số dưới đây chỉ để bắt trường hợp tệp bị cắt cụt hay ghi đè
 # nhầm (khi đó pytest không nhận tệp nào và sẽ lặng lẽ chạy sai phạm vi) — không nhằm cấm bớt
 # một vài tệp có chủ đích.
 MIN_FILES=80

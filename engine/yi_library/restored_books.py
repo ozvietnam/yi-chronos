@@ -120,6 +120,35 @@ def _slug_to_title(slug: str) -> str:
     return " ".join(p.capitalize() for p in parts)
 
 
+def _is_count(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
+def _page_count(manifest: dict[str, Any], chars: int) -> int:
+    """Số trang để hiển thị.
+
+    Manifest do nhiều công cụ ghi nên `pages` có khi là danh sách trang (OCR), có khi chỉ là MỘT
+    CON SỐ (sách .doc/.docx không tách trang). Kiểu nào không đọc được thì ước lượng theo số ký
+    tự — một manifest lạ không được làm sập cả danh sách (sự cố 2026-12-04: `len(49)`).
+    """
+    pages = manifest.get("pages")
+    if _is_count(pages):
+        return pages
+    if isinstance(pages, (list, tuple, dict)) and pages:
+        total = manifest.get("total_pages")
+        return total if _is_count(total) else len(pages)
+    page_range = manifest.get("page_range")
+    if (
+        isinstance(page_range, (list, tuple))
+        and len(page_range) == 2
+        and all(isinstance(v, int) and not isinstance(v, bool) for v in page_range)
+        and page_range[1] >= page_range[0]
+    ):
+        return page_range[1] - page_range[0] + 1
+    # MarkItDown: no per-page split — estimate by char count / 2500
+    return max(1, chars // 2500)
+
+
 def list_books() -> list[dict[str, Any]]:
     """List all restored books with metadata."""
     root = _resolve_library_root()
@@ -140,15 +169,10 @@ def list_books() -> list[dict[str, Any]]:
                 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             except Exception:
                 manifest = {}
+            if not isinstance(manifest, dict):
+                manifest = {}
         chars = content.stat().st_size
-        # Pages — from manifest hoặc count h2 headers
-        if manifest.get("pages"):
-            pages = manifest.get("total_pages") or len(manifest["pages"])
-        elif manifest.get("page_range"):
-            pages = manifest["page_range"][1] - manifest["page_range"][0] + 1
-        else:
-            # MarkItDown: no per-page split — estimate by char count / 2500
-            pages = max(1, chars // 2500)
+        pages = _page_count(manifest, chars)
         books.append({
             "book_id": bid,
             "title": BOOK_TITLES.get(bid) or _slug_to_title(bid),

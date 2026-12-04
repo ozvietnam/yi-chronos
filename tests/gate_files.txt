@@ -62,6 +62,7 @@ tests/test_personal_quai.py
 tests/test_phac_hoa.py
 tests/test_phu_the_signals.py
 tests/test_resend_client.py
+tests/test_restored_books_list.py
 tests/test_route_inventory.py
 tests/test_runtime_mode.py
 tests/test_service_auth.py
