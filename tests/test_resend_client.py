@@ -105,18 +105,67 @@ def test_key_saved_from_settings_is_used_and_can_be_wiped():
     assert resend_client.get_api_key() is None
 
 
-def test_password_reset_email_contains_reset_link(monkeypatch):
-    sent = {}
+@pytest.fixture()
+def sent(monkeypatch):
+    """Bắt thư thay vì gửi: trả về dict chứa to/subject/html của thư cuối."""
+    box = {}
 
     def fake_send_email(*, to, subject, html, from_email=None):
-        sent.update(to=to, subject=subject, html=html)
+        box.update(to=to, subject=subject, html=html)
         return {"ok": True, "error": None}
 
     monkeypatch.setattr(resend_client, "send_email", fake_send_email)
+    return box
+
+
+def test_password_reset_email_contains_reset_link(sent):
     result = resend_client.send_password_reset_email(
         to_email="a@example.com", display_name="Anh A", token="tok123"
     )
     assert result == {"ok": True, "error": None}
     assert sent["to"] == "a@example.com"
-    assert f"{resend_client.PUBLIC_BASE_URL}/?reset_token=tok123" in sent["html"]
-    assert "Anh A" in sent["html"]
+    assert sent["subject"] == "Đặt lại mật khẩu YI-CHRONOS"
+    link = f"{resend_client.PUBLIC_BASE_URL}/?reset_token=tok123"
+    assert sent["html"].count(f'href="{link}"') == 2      # nút bấm + đường dẫn dự phòng
+    assert "a@example.com" in sent["html"]
+
+
+# Đăng ký không cần xác thực email → "tên hiển thị" của một tài khoản mang địa chỉ nạn nhân là
+# chữ do kẻ tấn công tự đặt. Thư đặt lại mật khẩu không được mang chữ đó đi (rà 2026-12-04).
+@pytest.mark.parametrize(
+    "attacker_name",
+    [
+        '</p><h1>Tài khoản bị khoá</h1><a href="https://evil.example/login">Bấm vào đây</a><p>',
+        "<!--",
+        "Tài khoản của bạn bị khoá, gọi ngay 0900 000 000",
+        "<img src=x onerror=alert(1)>",
+    ],
+)
+def test_password_reset_email_never_carries_the_display_name(sent, attacker_name):
+    resend_client.send_password_reset_email(
+        to_email="nan-nhan@example.com", display_name=attacker_name, token="tok123"
+    )
+    html = sent["html"]
+    assert attacker_name not in html
+    for fragment in ("evil.example", "<h1>", "<!--", "<img", "0900 000 000", "bị khoá"):
+        assert fragment not in html
+    assert "Chào Anh/Chị," in html
+    link = f"{resend_client.PUBLIC_BASE_URL}/?reset_token=tok123"
+    assert html.count(f'href="{link}"') == 2              # liên kết thật vẫn nguyên vẹn
+
+
+def test_password_reset_email_escapes_the_recipient_address(sent):
+    resend_client.send_password_reset_email(
+        to_email='"><img src=x>@evil.example', display_name="", token="tok123"
+    )
+    assert "<img" not in sent["html"]
+    assert "&lt;img src=x&gt;@evil.example" in sent["html"]
+
+
+def test_password_reset_link_cannot_break_out_of_its_attribute(sent, monkeypatch):
+    """Token do máy sinh (url-safe), nhưng đường dẫn vẫn được escape — phòng khi cấu hình
+    YI_CHRONOS_PUBLIC_URL có ký tự lạ."""
+    monkeypatch.setattr(resend_client, "PUBLIC_BASE_URL", 'https://kinhdich.online/"><b>x</b>')
+    resend_client.send_password_reset_email(to_email="a@example.com", token="tok123")
+    assert "<b>x</b>" not in sent["html"]
+    assert "&quot;&gt;&lt;b&gt;x&lt;/b&gt;/?reset_token=tok123" in sent["html"]

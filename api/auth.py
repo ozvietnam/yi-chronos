@@ -765,6 +765,10 @@ def register(req: RegisterRequest, request: Request) -> dict:
     }
 
 
+_MAX_DISPLAY_NAME_LEN = 80
+_MAX_EMAIL_LEN = 254
+
+
 @router.post("/signup")
 def signup(req: SignupRequest, request: Request, response: Response) -> dict:
     """Public self-signup — bất kỳ ai cũng đăng ký được, không cần xác thực email.
@@ -773,10 +777,16 @@ def signup(req: SignupRequest, request: Request, response: Response) -> dict:
     email = (req.email or "").strip().lower()
     name = (req.display_name or "").strip()
     pw = req.password or ""
-    if "@" not in email or "." not in email.split("@")[-1]:
+    # Chặn trên: endpoint công khai, không xác thực email — trước 2026-12-04 nhận cả tên dài
+    # 200 KB. (Địa chỉ email hợp lệ dài tối đa 254 ký tự theo chuẩn.)
+    if "@" not in email or "." not in email.split("@")[-1] or len(email) > _MAX_EMAIL_LEN:
         raise HTTPException(status_code=400, detail="Email không hợp lệ")
     if len(name) < 2:
         raise HTTPException(status_code=400, detail="Tên hiển thị tối thiểu 2 ký tự")
+    if len(name) > _MAX_DISPLAY_NAME_LEN:
+        raise HTTPException(
+            status_code=400, detail=f"Tên hiển thị tối đa {_MAX_DISPLAY_NAME_LEN} ký tự"
+        )
     if len(pw) < 6:
         raise HTTPException(status_code=400, detail="Mật khẩu tối thiểu 6 ký tự")
 
