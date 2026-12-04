@@ -528,7 +528,7 @@ def build_book(
 
 
 if __name__ == "__main__":
-    import argparse, sys
+    import argparse
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     parser = argparse.ArgumentParser()
     parser.add_argument("--book-id", required=True)

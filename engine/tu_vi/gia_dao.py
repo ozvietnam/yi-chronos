@@ -21,7 +21,6 @@ def _norm(c):
 # ════════ 1. GIA QUY ĂN Ở HỢP ĐẠO ════════
 def gia_quy_an_o(ls1, ls2, ten1="Vợ/Chồng 1", ten2="Vợ/Chồng 2") -> dict:
     """Nếp nhà rút từ trục cương–nhu của cặp + đạo Gia Nhân (mỗi người đúng vị) + Hằng (bền)."""
-    from engine.tu_vi.hop_hon import _truc_cuong_nhu, _bat_tu_compat, _gia_quy
     # cần pillars + quẻ? _truc_cuong_nhu cần pillars+que; ở đây chỉ có ls.
     # Dùng phiên bản nhẹ: cương–nhu từ chính tinh Mệnh (đủ cho gia quy).
     from engine.tu_vi.hop_hon import SAO_CUONG, SAO_NHU
@@ -111,7 +110,7 @@ HANH_TEN = {
 
 def dat_ten_con(pillars_con: dict) -> dict:
     """Bát Tự con → dụng thần (hành cần bổ) → gợi ý chữ/tên mang hành đó."""
-    from engine.tu_vi.hop_hon import _pillars_list, _dung_than, _element_counts, CAN_NH
+    from engine.tu_vi.hop_hon import _pillars_list, _dung_than, _element_counts
 
     pl = _pillars_list(pillars_con)
     if len(pl) < 4:

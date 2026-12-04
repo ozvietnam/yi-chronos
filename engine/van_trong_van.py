@@ -8,7 +8,7 @@ hexagram. Identify the best Vietnamese giờ within each day.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 
 from core.chronos import calculate_chronos_state
 

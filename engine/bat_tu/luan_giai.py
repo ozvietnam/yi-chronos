@@ -27,10 +27,8 @@ Reference: docs/design/bat-tu-thieu-vi-hoa-tham-nhuan.md (Phần C).
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import Any
 
-from .constants import FIVE_ELEMENTS, PILLAR_DOMAIN, STEM_ELEMENT, THAP_THAN_MEANING
+from .constants import STEM_ELEMENT, THAP_THAN_MEANING
 
 
 # ─── Reference tables for narrative composition ──────────────────────────────
@@ -1125,7 +1123,7 @@ def _build_paradigm_notes(state: dict) -> dict:
     if not pillars:
         return {"notes": notes}
     try:
-        from .luu_nien import LUC_HAI, TUONG_HINH
+        from .luu_nien import LUC_HAI
         branches = [p.get("branch") for pos in ("year", "month", "day", "hour")
                     for p in [pillars.get(pos, {})] if p.get("branch")]
         has_hinh = False

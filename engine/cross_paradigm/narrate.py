@@ -22,7 +22,6 @@ import concurrent.futures as _futures
 import json as _json
 import logging as _logging
 import re as _re
-from typing import Any
 
 _log = _logging.getLogger(__name__)
 

@@ -12,7 +12,7 @@ Output: 1 báo cáo TỔNG HỢP 8 sections cho người dùng.
 """
 
 from __future__ import annotations
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, asdict
 
 
 @dataclass
@@ -72,7 +72,6 @@ def build_health_synthesis(
 ) -> HealthSynthesisResult:
     """Engine TÍCH HỢP — gọi tất cả engines + tổng hợp."""
     from engine.bat_tu import extract_tu_tru
-    from engine.bat_tu.cast import cast_bat_tu
     from engine.bat_tu.constants import STEM_ELEMENT as SE
     from engine.bat_tu.phu_uc_route import route_phu_uc
     from engine.ha_lac import cast_ha_lac

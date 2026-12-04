@@ -10,7 +10,7 @@ from engine.hoang_cuc import METHOD_ID, SOURCE_REF
 from engine.hoang_cuc.cast import cast_hoang_cuc
 from engine.hoang_cuc.khoi_so import year_que_method
 from engine.hoang_cuc.nam_que_svg import nam_que_strip_svg
-from engine.hoang_cuc.nguyen_hoi_van_the import locate_year, timeline
+from engine.hoang_cuc.nguyen_hoi_van_the import timeline
 
 router = APIRouter(prefix="/api/hoang-cuc", tags=["hoang-cuc"])
 

@@ -42,8 +42,6 @@ from typing import Literal
 
 from .constants import (
     BRANCH_ELEMENT,
-    BRANCH_HIDDEN_STEMS,
-    EARTHLY_BRANCHES,
     ELEMENT_CONTROLS,
     ELEMENT_GENERATES,
     STEM_ELEMENT,

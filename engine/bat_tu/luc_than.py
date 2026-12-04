@@ -35,7 +35,6 @@ Algorithm:
 
 from __future__ import annotations
 
-from .constants import PILLAR_DOMAIN
 from .thap_than import thap_than_of
 
 

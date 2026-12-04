@@ -9,7 +9,7 @@ and produces a chart that is read alongside the natal chart.
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
 from engine.sky import (

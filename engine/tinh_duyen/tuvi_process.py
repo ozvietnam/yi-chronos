@@ -30,9 +30,9 @@ from __future__ import annotations
 
 import sqlite3
 from pathlib import Path
-from typing import Any, Optional
+from typing import Optional
 
-from engine.tu_vi.an_sao import BRANCHES_TVI, PALACE_NAMES
+from engine.tu_vi.an_sao import BRANCHES_TVI
 from engine.tu_vi.from_birth import cast_la_so_from_birth
 from engine.tu_vi.mieu_vuong_ham import level_at, level_label
 from engine.tu_vi import cach_cuc_dict

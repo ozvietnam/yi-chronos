@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import json
 import re
-import time
 from dataclasses import dataclass
 
 from .ingestion import _EXTRACTION_SYSTEM_PROMPT, _merge_extracted

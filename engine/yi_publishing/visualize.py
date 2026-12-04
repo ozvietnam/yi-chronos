@@ -7,7 +7,6 @@ Output: PNG với bbox đa màu + label region type.
 """
 from __future__ import annotations
 from pathlib import Path
-from typing import Optional
 
 from PIL import Image, ImageDraw, ImageFont
 

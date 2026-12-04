@@ -14,8 +14,6 @@ Output structured: list ngày với score + breakdown chi tiết cho UI hiển t
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime
-from typing import Optional
 
 
 # ─── Constants ──────────────────────────────────────────────────────────

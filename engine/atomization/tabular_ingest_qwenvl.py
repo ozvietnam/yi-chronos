@@ -23,7 +23,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from engine.atomization.tabular_ingest_model import (  # noqa: E402
-    CN_DIGIT, norm, parse_anchor, parse_unit, strip_leading_cn_num, build_zh2vi,
+    norm, parse_anchor, parse_unit, strip_leading_cn_num, build_zh2vi,
 )
 
 DB_PATH = PROJECT_ROOT / "data" / "yi_wiki" / "wiki.sqlite3"

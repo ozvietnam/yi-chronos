@@ -20,7 +20,7 @@ khi tháng vào áp lực.
 """
 
 from __future__ import annotations
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, asdict
 
 
 # ─── Element relations cho DM Mộc (founder) ─────────────────────────────────

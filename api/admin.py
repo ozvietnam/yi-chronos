@@ -18,17 +18,16 @@ import io
 import json
 import logging
 import secrets
-import sqlite3
 import time
 from pathlib import Path
 from typing import Optional
 
-from fastapi import APIRouter, HTTPException, Request, Response
+from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 from api.auth import (
-    AUTH_DB, _connect, _hash_password, _record_audit, require_owner,
+    _connect, _hash_password, _record_audit, require_owner,
 )
 
 logger = logging.getLogger(__name__)

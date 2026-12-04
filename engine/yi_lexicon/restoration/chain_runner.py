@@ -22,7 +22,7 @@ import sys
 import time
 from pathlib import Path
 
-from ..store import bootstrap_db, get_corpus
+from ..store import bootstrap_db
 from .pipeline import RestorationConfig, restore_book
 from .plan import load_plan, mark_batch, save_plan, append_log
 

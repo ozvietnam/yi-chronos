@@ -36,8 +36,6 @@ from .chiem_phu_the_v3 import (
     _palace_index,
     _fix,
 )
-from .chiem_phu_the_v2 import BRANCHES
-from .chiem_phu_the import _stars_at_branch_idx
 
 
 # ─── Helpers ───────────────────────────────────────────────────────────────

@@ -7,7 +7,7 @@ bản quái kiện with 5 / 9 / 13 không thời sự.
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 
 from .constants import METHOD_ID, SOURCE_REF, TRIGRAM_ELEMENT
 from .don import (

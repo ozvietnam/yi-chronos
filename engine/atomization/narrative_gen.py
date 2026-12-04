@@ -269,7 +269,7 @@ def _compose_chu_de_sau_prompt(cd_sau: dict, feedback: dict | None = None) -> st
 
     th = cd_sau.get("to_hop_chinh")
     if th and th.get("total_atoms"):
-        from engine.tu_vi.viet_names import vi_chi, vi_star
+        from engine.tu_vi.viet_names import vi_chi
         t = th["to_hop"]
         parts.append(f"\n## Tổ hợp tam phương tứ chính cung trọng tâm "
                      f"({', '.join(vi_chi(c) for c in t['tu_chinh']['tu_chinh'])}):")

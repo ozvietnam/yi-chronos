@@ -24,7 +24,7 @@ KHÔNG phải thuốc thay thế y học hiện đại. Cần đi khám bác sĩ
 """
 
 from __future__ import annotations
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, asdict
 
 
 # Số tiên thiên của 8 quẻ

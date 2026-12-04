@@ -570,7 +570,6 @@ def luan_toan_bo_cung(person, force: bool = False) -> dict:
 
     Returns: {status, results: {Tý: {...}, Sửu: {...}, ...}, total_time, fresh_calls, provider, tokens}
     """
-    import concurrent.futures
 
     # Cast CDK + load Nhập Cốt once
     try:

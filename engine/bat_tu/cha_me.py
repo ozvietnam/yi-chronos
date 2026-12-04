@@ -15,7 +15,6 @@ TÍN HIỆU cấu trúc → khuyên cách chăm sóc + sống có hiếu.
 
 from __future__ import annotations
 
-from .constants import BRANCH_ELEMENT
 
 
 def luan_cha_me(state: dict) -> dict:

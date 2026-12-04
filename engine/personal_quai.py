@@ -12,7 +12,6 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 
 from core.chronos import ChronosState, calculate_chronos_state
-from core.hexagram import TRIGRAM_BITS
 from core.yi64.derivations.derived_hexagrams import (
     compute_all_derived,
     derived_summary_dict,

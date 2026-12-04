@@ -241,7 +241,7 @@ def match_named_cach_cucs(la_so_input: dict) -> list[dict]:
 
 def atoms_for_cach_cuc(slug: str, aliases: list[str], limit_per_school: int = 2) -> dict:
     """Pull atoms về cách cục: ưu tiên tag cach_cuc, bù bằng tên trong text."""
-    from .cross_school import SCHOOL_MAP, SCHOOL_NAMES, _fetch_atom_details
+    from .cross_school import SCHOOL_MAP, _fetch_atom_details
 
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row

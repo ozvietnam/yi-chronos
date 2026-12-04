@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
-from .constants import BRANCH_ELEMENT, ELEMENT_CONTROLS, ELEMENT_GENERATES, FIVE_ELEMENTS
+from .constants import ELEMENT_CONTROLS, ELEMENT_GENERATES, FIVE_ELEMENTS
 
 
 # ─── Climate balance (Điều Hậu) ──────────────────────────────────────────────

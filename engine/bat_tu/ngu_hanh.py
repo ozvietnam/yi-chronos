@@ -13,8 +13,6 @@ we can layer on later.
 from __future__ import annotations
 
 from .constants import (
-    BRANCH_ELEMENT,
-    BRANCH_HIDDEN_STEMS,
     ELEMENT_CONTROLS,
     ELEMENT_GENERATES,
     FIVE_ELEMENTS,

@@ -38,8 +38,8 @@ import time
 from pathlib import Path
 from typing import Optional
 
-from fastapi import APIRouter, HTTPException, Request, Response, status
-from pydantic import BaseModel, EmailStr
+from fastapi import APIRouter, HTTPException, Request, Response
+from pydantic import BaseModel
 from sqlalchemy.exc import IntegrityError as _SAIntegrityError
 
 # Dual-driver: SQLite ném sqlite3.IntegrityError; Postgres (qua SQLAlchemy/psycopg)

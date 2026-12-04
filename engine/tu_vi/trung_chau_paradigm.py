@@ -13,7 +13,6 @@ Iron Rules (paradigm CỐT Trung Châu):
   3. HƯ TÂM LÃNH HỘI — không trình bày hết, tự suy ra
 """
 from __future__ import annotations
-from typing import Any
 
 from .chiem_phu_the import _find_palace, _stars_at_branch_idx
 

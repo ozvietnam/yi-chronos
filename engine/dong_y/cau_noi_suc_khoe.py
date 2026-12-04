@@ -15,7 +15,6 @@ CAO khi hai mắt CÙNG chỉ một tạng. Iron #9: đọc để DƯỠNG–PH�
 """
 from __future__ import annotations
 
-from typing import Optional
 
 
 def _norm_hanh(e: str) -> str:

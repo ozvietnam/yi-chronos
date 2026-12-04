@@ -15,9 +15,7 @@ from __future__ import annotations
 import json
 import time
 import logging
-import base64
 from pathlib import Path
-from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -73,9 +71,7 @@ def generate_redraw_gemini(
 
     Returns: dict with elapsed_seconds, output_path, prompt
     """
-    from google.genai import types
     from PIL import Image
-    import io
 
     client = get_client()
 

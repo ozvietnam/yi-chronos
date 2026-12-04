@@ -136,10 +136,6 @@ def luan_giai_tu_tru_soi_nhieu_sach(tu_tru: dict) -> dict:
     cach_dung_section = _build_cach_dung_than(day_master_stem, pillars)
 
     # ── E. Niên Mệnh + Đắc Thể (Hoàng Tuấn) ─────────────────────────────
-    from engine.ha_lac.nien_menh_dac_the import (
-        evaluate_nien_menh_vs_que_tien_thien,
-        evaluate_dac_the,
-    )
     can_chi_nam = f"{year['stem']} {year['branch']}"
     # Để biết Quẻ Tiên Thiên, cần derive từ Hà Lạc cast — đơn giản hóa: assume Khảm (founder)
     # Trong production sẽ pull từ ha_lac engine

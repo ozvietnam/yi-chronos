@@ -14,10 +14,7 @@ Output: data/user_publications/Bao_Menh_<sanitized_birth>.pdf
 
 from __future__ import annotations
 
-import io
 import re
-import subprocess
-import tempfile
 from datetime import datetime
 from pathlib import Path
 from typing import Any

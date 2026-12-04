@@ -15,7 +15,7 @@ PARADIGM CỐT:
 """
 
 from __future__ import annotations
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, asdict
 
 
 # ─── 1. KỲ THẦN nhập ngũ tạng (bệnh HUNG) ────────────────────────────────────

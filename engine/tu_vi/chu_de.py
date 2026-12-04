@@ -139,7 +139,7 @@ def gom_chu_de_sau(chu_de: str, la_so_input: dict, three_layer: dict,
     (sách/tác giả/thời đại/trang) + tách đồng-thuận / dị-biệt cho từng sao chính.
     """
     from engine.tu_vi.cross_school import luan_sao_cung
-    from engine.tu_vi.provenance import provenance, nhan_xuat_xu, TRU_CHINH
+    from engine.tu_vi.provenance import nhan_xuat_xu, TRU_CHINH
     from engine.tu_vi.viet_names import vi_star
 
     spec = CHU_DE.get(chu_de)

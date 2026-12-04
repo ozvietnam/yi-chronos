@@ -19,7 +19,7 @@ LÊ VĂN SỬU định lượng (chương 3, bảng 3-3):
 """
 
 from __future__ import annotations
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, asdict
 
 
 # ─── NGŨ VẬN — hợp hóa theo can năm ──────────────────────────────────────────

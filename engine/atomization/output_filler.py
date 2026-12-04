@@ -13,10 +13,8 @@ KHÔNG cần LLM khi data đã có. Chỉ cần LLM khi muốn personalize cho l
 from __future__ import annotations
 
 import json
-import sqlite3
 import sys
 from pathlib import Path
-from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:

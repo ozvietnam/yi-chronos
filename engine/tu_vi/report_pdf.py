@@ -14,12 +14,11 @@ If a section's cache is missing → skip with note.
 from __future__ import annotations
 
 import html as _html
-import json
 import time
 from pathlib import Path
 from typing import Optional
 
-from .analyzer import _cache_load, _cache_dir, _cast_chart, _chart_summary, Person, BRANCHES
+from .analyzer import _cache_load, _cache_dir, _cast_chart, Person, BRANCHES
 
 
 def _esc(s) -> str:

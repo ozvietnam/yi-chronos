@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from engine.tu_vi.cross_school import (
     luan_sao_cung, luan_to_hop_cung, detect_paradigm_warnings, SCHOOL_NAMES
 )
-from engine.tu_vi.viet_names import vi_star, vi_chi, vi_can, vi_palace
+from engine.tu_vi.viet_names import vi_star, vi_chi, vi_can
 
 
 def render_per_palace(palace: str, stars: list[str],
@@ -329,7 +329,6 @@ Anh sinh năm {vi_can(la_so['can'])} {vi_chi(la_so['chi'])} — {bac_tuoi_w['msg
 
 
 if __name__ == "__main__":
-    import json
 
     # E2E test với lá số founder
     la_so_founder = {

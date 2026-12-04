@@ -8,7 +8,6 @@ Bàn Kỳ Môn là bản đồ năng lượng thời-không tại thời điểm
 Người đọc trace ngược: Khí (bàn) → Tính (bản chất khoảnh khắc) → Đối ứng tâm cảnh.
 """
 
-from datetime import datetime
 from typing import Literal
 
 from .vendored.kinqimen import Qimen

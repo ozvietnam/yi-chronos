@@ -19,7 +19,6 @@ still try to extract `target`, `suggestion`, `priority`, `rationale`.
 
 from __future__ import annotations
 
-import json
 import re
 import sqlite3
 import time

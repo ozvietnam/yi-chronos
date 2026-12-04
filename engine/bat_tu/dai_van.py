@@ -20,7 +20,7 @@ Tiểu Vận (Lesser Cycle):
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from .constants import EARTHLY_BRANCHES, HEAVENLY_STEMS, STEM_POLARITY
 

@@ -19,7 +19,7 @@ from sqlalchemy import insert, select, update
 
 from core.config import ALGORITHM_VERSION, EXPERIMENTAL_MODE, gps_enabled_for
 from data.database import engine, gps_feedback, gps_prediction, init_db
-from engine.gps_engine import GPSDay, Trigger, hash_trigger
+from engine.gps_engine import GPSDay, hash_trigger
 
 
 class PredictionLogError(RuntimeError):

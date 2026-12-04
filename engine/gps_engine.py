@@ -13,16 +13,15 @@ The engine itself is pure (no I/O). Persistence lives in gps_storage.py.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from hashlib import sha256
 from zoneinfo import ZoneInfo
 
 from core.chronos import calculate_chronos_state
-from core.config import EXPERIMENTAL_MODE, runtime_mode_banner
+from core.config import runtime_mode_banner
 from engine.personal_quai import (
     NatalHexagram,
     TRIGRAM_ELEMENT,
-    compute_natal_hexagram,
     score_compatibility,
 )
 from engine.van_trong_van import HOUR_BRANCH_ORDER, VN_HOUR_MIDPOINTS

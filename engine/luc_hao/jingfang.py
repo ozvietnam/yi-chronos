@@ -12,7 +12,7 @@ Convention:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from functools import lru_cache
 
 from .constants import BRANCH_ELEMENT

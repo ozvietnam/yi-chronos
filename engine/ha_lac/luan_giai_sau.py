@@ -26,7 +26,6 @@ from .paradigm_quy_chieu import lookup_cases_for, lookup_iron_rule_link
 from .phuong_phap_doc_chan_dung import (
     PHUONG_PHAP_7_BUOC,
     CASE_STUDIES_PHAN_BA,
-    PARADIGM_CHO_LLM_LUAN_GIAI,
 )
 
 

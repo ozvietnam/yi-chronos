@@ -28,8 +28,7 @@ suggestions (we surface state only here; GPS layer handles prescription).
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
-from datetime import datetime
+from dataclasses import asdict, dataclass
 from typing import Optional
 
 from core.chronos import calculate_chronos_state
@@ -39,7 +38,6 @@ from engine.personal_quai import (
     CONTROLS,
     GENERATES,
     THREE_HARMONY_GROUPS,
-    TRIGRAM_ELEMENT,
     NatalHexagram,
     compute_natal_hexagram,
 )

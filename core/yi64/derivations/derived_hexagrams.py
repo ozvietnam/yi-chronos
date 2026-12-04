@@ -18,7 +18,7 @@ References:
 
 from __future__ import annotations
 
-from core.hexagram import flip_line, get_hexagram_by_binary
+from core.hexagram import flip_line
 
 from ..model import HexagramIdentity
 from ..transforms import binary_to_hexagram_identity

@@ -12,7 +12,7 @@ Mỗi tạng phủ map vào 1 quẻ + 1 hành + 1 bộ phận cơ thể:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, asdict
 
 
 # ─── Bảng Bát Quái ↔ Tạng Phủ ↔ Cơ thể ──────────────────────────────────────

@@ -26,11 +26,9 @@ Algorithm:
 from __future__ import annotations
 
 from .constants import (
-    BRANCH_ELEMENT,
     ELEMENT_CONTROLS,
     ELEMENT_GENERATES,
     STEM_ELEMENT,
-    STEM_POLARITY,
 )
 from .luu_nien import LUC_HAI, LUC_HOP, LUC_XUNG, TAM_HOP, TAM_HINH_GROUPS
 

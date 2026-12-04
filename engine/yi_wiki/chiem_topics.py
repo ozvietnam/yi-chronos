@@ -295,7 +295,6 @@ def list_all_topics() -> list[dict]:
 
 
 if __name__ == "__main__":
-    import json
     # Smoke test
     tests = [
         ("Anh có nên mua nhà mới năm nay không?", "Càn", "Khôn", "the_khac_dung", "cát"),

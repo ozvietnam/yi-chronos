@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Optional
 
 CACH_CUC_DATA_PATH = Path(__file__).resolve().parent.parent.parent / "data/tu_vi/chieu_dom_kinh_cach_cuc.json"
 

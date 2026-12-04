@@ -15,8 +15,6 @@ Architecture:
 
 from __future__ import annotations
 
-import json
-from typing import Any
 
 
 SYSTEM_PROMPT_TEMPLATE = """Anh là một trợ lý am hiểu **Bát Tự / Tử Bình** + **Bát Tự Hà Lạc** (paradigm Đông phương).

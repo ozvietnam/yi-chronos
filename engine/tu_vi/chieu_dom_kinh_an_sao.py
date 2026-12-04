@@ -33,7 +33,6 @@ Convention âm-dương ĐẢO của Chiếu Đởm Kinh (Q4 p0273): Giáp Bính 
 """
 from __future__ import annotations
 
-from typing import Optional
 
 BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
 

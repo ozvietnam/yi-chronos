@@ -13,12 +13,10 @@ Source: Trung Châu Tử Vi Đẩu Số 2 — Vương Đình Chỉ, section 5.3 
 Doc: docs/design/cung-phu-the-anh-doi-chieu-trung-chau.md
 """
 from __future__ import annotations
-import json
-from pathlib import Path
 from typing import Any
 
 from .chiem_phu_the import (
-    _STAR_KEY_MAP, _PAIR_KEY_BY_BRANCH, _PAIR_COMBO_MAP,
+    _PAIR_COMBO_MAP,
     _find_palace, _stars_at_branch_idx, _detect_luc_sat, _detect_hoa_ki,
     _load_seed,
 )
@@ -371,7 +369,6 @@ def chiem_phu_the_v2(la_so: dict) -> dict[str, Any]:
     from .dai_van_luu_nien_phu_the import cung_phu_the_dai_van, luu_nien_phu_the_markers
     dai_van_chain = cung_phu_the_dai_van(la_so)
     # Lưu niên markers cho 10 năm tới
-    import datetime
     cur_year = 2026  # fixed reference; UI có thể truyền year_range qua API
     markers = luu_nien_phu_the_markers(la_so, (cur_year - 2, cur_year + 10))
 

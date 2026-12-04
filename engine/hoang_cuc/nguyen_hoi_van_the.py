@@ -6,7 +6,7 @@ can chi, khoảng năm của từng tầng) — thuần số học từ mốc tr
 from __future__ import annotations
 
 from .constants import (
-    ANCHOR_CITATION, HOI_CHI, HOI_MOI_NGUYEN, HOI_NOTES, HOI_QUE,
+    ANCHOR_CITATION, HOI_CHI, HOI_NOTES, HOI_QUE,
     HOI_QUE_CITATION, NAM_MOI_HOI, NAM_MOI_NGUYEN, NAM_MOI_THE, NAM_MOI_VAN,
     NGUYEN_START_ASTRO, THE_MOI_VAN, VAN_MOI_HOI, can_chi_year,
 )

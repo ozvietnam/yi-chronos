@@ -12,7 +12,7 @@ Mỗi kinh hoạt động cao điểm 2 giờ trong ngày (12 thời thần × 2
 """
 
 from __future__ import annotations
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, asdict
 
 
 KINH_LAC_12: dict[str, dict] = {

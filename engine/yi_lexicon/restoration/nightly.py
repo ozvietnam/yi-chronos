@@ -29,10 +29,9 @@ import json
 import signal
 import sys
 import time
-from dataclasses import asdict
 from pathlib import Path
 
-from ..store import bootstrap_db, get_corpus, list_corpora, update_corpus
+from ..store import bootstrap_db, get_corpus, list_corpora
 from .pipeline import RestorationConfig, restore_book
 
 

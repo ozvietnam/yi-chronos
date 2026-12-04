@@ -16,14 +16,12 @@ quote-or-silence NGƯỜI-ĐỌC-ĐƯỢC (không lộ ghi chú dev, không bị
 """
 from __future__ import annotations
 
-import re
 import unicodedata
 from datetime import datetime
 from typing import Any, Callable, Optional
 
 from engine.cross_paradigm._common import (  # primitive liên-phái dùng chung
-    CONCORD_DI, CONCORD_DONG, CONCORD_MOT,
-    concord as _concord, norm as _norm, reframe_check as _reframe_check,
+    CONCORD_DI, concord as _concord, norm as _norm, reframe_check as _reframe_check,
 )
 
 # Engine con — import ở module level để test monkeypatch được (spec: "mock engine con").

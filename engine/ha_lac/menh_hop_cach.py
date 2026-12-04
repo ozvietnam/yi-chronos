@@ -30,7 +30,7 @@ Scoring: mỗi tiêu chuẩn đạt → +1. Tổng 0-10.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, asdict
 
 
 # -----------------------------------------------------------------------------

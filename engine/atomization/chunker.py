@@ -20,7 +20,6 @@ import json
 import re
 import sqlite3
 import sys
-import time
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]

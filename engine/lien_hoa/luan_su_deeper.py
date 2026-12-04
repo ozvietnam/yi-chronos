@@ -18,9 +18,7 @@ from dataclasses import asdict, dataclass
 from .constants import LUC_THAN_NAMES
 from .luan_su import (
     DomainReading,
-    chanh_dang_of,
     chu_su_distribution,
-    menh_cung_lt_of,
 )
 
 

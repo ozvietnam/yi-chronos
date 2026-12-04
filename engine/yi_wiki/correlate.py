@@ -18,7 +18,7 @@ from typing import Optional
 
 from engine.yi_wiki.cast import CastResult
 from engine.yi_wiki.interpret import (
-    InterpretationResult, analyze, QUAI_NGU_HANH, NGU_HANH_SINH, NGU_HANH_KHAC,
+    InterpretationResult, analyze,
 )
 
 

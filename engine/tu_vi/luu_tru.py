@@ -17,18 +17,12 @@ from dataclasses import asdict, dataclass
 
 from .an_sao import (
     BRANCHES_TVI,
-    _fix,
     da_la,
-    dai_van_direction,
-    dia_khong_kiep,
-    hoa_linh_tinh,
     kinh_duong,
     loc_ton,
     thien_khoi_viet,
     tieu_han_for_age,
     tu_hoa_assignments,
-    van_khuc,
-    van_xuong,
 )
 
 

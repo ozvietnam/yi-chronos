@@ -25,7 +25,7 @@ Quy tắc chọn cấp (theo cham_cap_do.json._meta.cach_dung_engine):
 """
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Optional
 
 from . import gender_lens as GL
 from . import knowledge_loader as kb

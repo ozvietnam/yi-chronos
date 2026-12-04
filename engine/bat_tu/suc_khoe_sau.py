@@ -24,7 +24,7 @@ Engine tích hợp:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, asdict
 
 
 # ─── Tạng phủ chuyên sâu cho từng element ────────────────────────────────────
@@ -303,7 +303,7 @@ def analyze_suc_khoe_sau(
 
     Returns: SucKhoeSauResult
     """
-    from .phu_uc_route import STEM_ELEMENT, route_phu_uc, _count_pressure, ELEMENT_RELATION
+    from .phu_uc_route import STEM_ELEMENT, _count_pressure, ELEMENT_RELATION
     from .nguyen_luu_trace import trace_nguyen_luu
     from .thong_can import summarize_day_master_thong_can
 

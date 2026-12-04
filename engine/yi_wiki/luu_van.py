@@ -18,8 +18,7 @@ paradigm này dựa trên Tam Tài (Anh × Vũ trụ × Thời gian).
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 from engine.yi_wiki.cast import (
     CHI_NUMBER,
@@ -435,7 +434,7 @@ def _build_tong_doc_narrative(vongs: dict, *casts) -> dict:
     4. Vũ trụ + cộng hưởng — giờ này anh × vũ trụ ra paradigm gì
     """
     from engine.yi_wiki.giao_thoa import (
-        BAT_QUAI_NGU_HANH, giao_thoa_2_quẻ, ngu_hanh_relation,
+        giao_thoa_2_quẻ,
     )
 
     v1, v2, v3, v4, v6, v7 = casts

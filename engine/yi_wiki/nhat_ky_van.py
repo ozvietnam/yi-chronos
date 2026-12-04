@@ -20,7 +20,6 @@ import sqlite3
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Optional
 
 DB_PATH = Path(__file__).resolve().parent.parent.parent / "data" / "yi_chronos.sqlite3"
 

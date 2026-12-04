@@ -12,7 +12,7 @@ cấu trúc năng lượng thời-không tại lúc user ra đời, theo Iron Ru
 Source: Đàm Liên Chương I phần IV-V (pages 36-50) + Iron Rule #4/#6.
 """
 
-from .constants import CAN_VN, CHI_VN, CUNG_VN, TIET_KHI_VN
+from .constants import CUNG_VN
 
 
 def _lookup_by_cung(items):

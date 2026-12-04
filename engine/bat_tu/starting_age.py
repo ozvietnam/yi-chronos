@@ -17,7 +17,7 @@ This v2 algorithm replaces the rough default (3 thuận / 7 nghịch) used in v1
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from math import floor as _floor
 
 from core.chronos import estimate_solar_longitude

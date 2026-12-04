@@ -16,17 +16,14 @@ import re
 import sqlite3
 import time
 from contextlib import contextmanager
-from dataclasses import asdict
 from pathlib import Path
 from typing import Iterator, Optional
 
 from engine.yi_wiki.models import (
     Author,
-    CaseStudy,
     ConceptIndex,
     Method,
     Passage,
-    Prediction,
     Work,
 )
 

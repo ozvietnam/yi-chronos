@@ -60,9 +60,7 @@ from collectors.noaa_swpc import get_current_kp
 from core.chronos import calculate_chronos_state, parse_local_datetime
 from core.config import ALGORITHM_VERSION, ZIWEI_RULESET_ID, ZIWEI_RULESET_LABEL, ZIWEI_SCHOOL
 from core.hexagram import (
-    apply_moving_lines,
     classify_moving_lines,
-    compose_hexagram_binary,
     get_hexagram_by_binary,
     hexagram_to_vector,
     list_hexagrams,
@@ -102,7 +100,7 @@ from engine.gps_storage import (
     submit_feedback,
 )
 from engine.family_system import FamilyMember, compute_family_resonance
-from engine.personal_quai import compute_natal_hexagram, score_compatibility
+from engine.personal_quai import compute_natal_hexagram
 from engine.van_trong_van import compute_van_trong_van
 from data.database import init_db, store_json
 from engine.personal import BirthProfile, build_personal_vector, generate_milestone_prompts
@@ -5248,7 +5246,6 @@ def yi_wiki_cast(req: MaiHoaCastRequest) -> dict:
     Khớp công thức trang 43-45 sách Mai Hoa Dịch Số.
     Nếu save_prediction=True → tạo entry Predictions table.
     """
-    import json, time
     from engine.yi_wiki.cast import cast_by_time
     from engine.yi_wiki import get_store
     from engine.yi_wiki.store import _enc
@@ -5366,7 +5363,6 @@ def yi_wiki_figures(corpus_id: str = "thieu-khang-tiet-tq") -> dict:
     Files đặt tại: data/yi_restored/{corpus_id}/figures/
     Served qua /figures/{corpus_id}/figures/{filename}
     """
-    from pathlib import Path as _P
     base = _YI_ROOT / "data" / "yi_restored" / corpus_id / "figures"
     if not base.exists():
         return {"status": "ok", "figures": []}
@@ -5953,7 +5949,7 @@ def yi_wiki_luu_van_snapshot(req: LuuVanSnapshotRequest, request: Request) -> di
     Authentication-aware: nếu `auto_load_user=True` + user đăng nhập → tự load
     birth từ profile DB. Guest user phải cấp `birth_solar`.
     """
-    from engine.yi_wiki.luu_van import BirthInfo, NowInfo, quan_sat_luu_van
+    from engine.yi_wiki.luu_van import BirthInfo, quan_sat_luu_van
 
     # Cấp 1: auto-load birth từ user profile (nếu logged in)
     birth: BirthInfo | None = None
@@ -6716,7 +6712,7 @@ def yi_wiki_lineage() -> dict:
 # Paradigm Shift #5 (2026-05-18): Layout-first OCR → MinerU
 # ═══════════════════════════════════════════════════════════════════════════
 
-from fastapi import UploadFile, File, Form
+from fastapi import UploadFile, File
 from fastapi.responses import FileResponse
 
 # Project root — overrideable via env for tests (YI_PROJECT_ROOT)
@@ -7883,7 +7879,6 @@ def yi_publishing_anh_deep(request: Request) -> dict:
 # ─── Serve built Vue webapp (production: SPA fallback) ─────────────────
 # In prod, the Vue dist is built into client/webapp/dist and served by
 # this FastAPI app. /api/* and /figures/* keep their existing handlers.
-import os as _os
 from fastapi.responses import FileResponse as _FileResponse
 
 @app.get("/api/yi-publishing/dai-van/founder")

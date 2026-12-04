@@ -623,7 +623,6 @@ def yi_tuvi_chieu_dom_cast(req: _AnalyzeRequest, request: Request) -> dict:
     Per Q4 p0272-p0273 — formula an sao riêng của CDK.
     """
     from engine.tu_vi.chieu_dom_kinh_an_sao import cast_chieu_dom_kinh
-    from engine.tu_vi.analyzer import TuViAnalyzer
     from core.chronos import calculate_chronos_state
     from datetime import datetime
 
@@ -1262,7 +1261,7 @@ def yi_tuvi_match_cach_cuc(req: dict) -> dict:
 @router.get("/concept-dict")
 def yi_tuvi_concept_dict(kind: str = "", limit: int = 100) -> dict:
     """Liệt kê concepts (320 thuật ngữ) cho WikiText highlight + lookup."""
-    from engine.tu_vi.concept_dict import load_concepts, by_kind, top_terms, stats as cstat
+    from engine.tu_vi.concept_dict import load_concepts, by_kind, stats as cstat
     if kind:
         entries = by_kind(kind)
     else:

@@ -21,7 +21,6 @@ from __future__ import annotations
 import json
 import logging
 from pathlib import Path
-from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -42,7 +41,6 @@ DEFAULT_JPEG_QUALITY = 80
 def _whitespace_ratio(img) -> float:
     """Fraction of near-white pixels (luminance > 240)."""
     import numpy as np
-    from PIL import Image
 
     gray = img.convert("L") if img.mode != "L" else img
     arr = np.asarray(gray)
