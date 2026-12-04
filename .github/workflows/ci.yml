@@ -7,32 +7,42 @@ on:
 
 jobs:
   test:
+    name: Webapp (test + build) + cổng kiểm tra API
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"   # 3.14 not yet in ubuntu-latest; 3.12 compat
-      - name: Install deps
-        run: pip install -r requirements.txt
-      - name: Smoke + core tests (BẮT BUỘC pass — không còn '|| true')
+          # Image chạy Python 3.14; ở đây dùng 3.12 vì sxtwl chưa có bản dựng sẵn cho 3.14
+          # (Dockerfile phải tự biên dịch + vá bằng patchelf). Thư viện thì CÙNG phiên bản
+          # với máy chủ thật nhờ requirements.lock — chỉ khác bản Python.
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
+      # Trước 2026-12-04 CI cài requirements.txt (không ghim) nên kiểm tra trên
+      # FastAPI/Starlette mới hơn bản đang chạy thật — xanh ở CI chưa chắc đúng với production.
+      - name: Install deps (requirements.lock)
+        run: pip install -r requirements.lock
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: client/webapp/package-lock.json
+      # Build TRƯỚC cổng kiểm tra: các test tích hợp về tệp tĩnh (nén, cache, chặn đọc tệp
+      # ngoài thư mục web) cần client/webapp/dist thật — thiếu dist là chúng tự bỏ qua.
+      - name: Webapp — cài, test, build
+        run: cd client/webapp && npm ci && npm test && npm run build
+      - name: Cache ephemeris (skyfield DE440s ~32 MB — khỏi tải lại từ NASA mỗi lần chạy)
+        uses: actions/cache@v4
+        with:
+          path: data/ephemeris
+          key: ephemeris-de440s-v1
+      - name: Smoke + gate tests (BẮT BUỘC pass — cùng một cổng với deploy.yml)
         env:
           YI_PROJECT_ROOT: ${{ github.workspace }}
-        run: |
-          python -c "from api.main import app; print('boot OK, routes =', len(app.routes))"
-          python -m pytest tests/test_luu_nguyet.py tests/test_douyin_research_text.py tests/test_ha_lac.py tests/test_tu_vi_paradigm_engine.py tests/test_yolo_e2e.py -q --tb=short
-      - name: Run pytest (toàn bộ — chỉ thông tin, chưa chặn vì ~35 test cần môi trường/dữ liệu riêng)
+        run: bash scripts/ci/gate.sh
+      - name: Run pytest (toàn bộ — chỉ thông tin, chưa chặn vì một số test cần môi trường/dữ liệu riêng)
         env:
           YI_PROJECT_ROOT: ${{ github.workspace }}
         run: python -m pytest tests/ -q --tb=short 2>&1 || true
         # '|| true' until Issue #4 path cleanup fully propagates to engine/core
-
-  webapp-build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      - name: Build webapp
-        run: cd client/webapp && npm ci && npm run build

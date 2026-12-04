@@ -14,30 +14,53 @@ on:
       - 'data/published/**'
   workflow_dispatch:
 
+# Mỗi lúc chỉ MỘT lượt deploy chạy: hai lượt chồng nhau từng cùng `docker compose up` trên
+# máy chủ (13/60 lượt gần nhất bị chồng). Lượt mới xếp hàng chờ lượt đang chạy xong; nếu có
+# nhiều lượt chờ thì GitHub chỉ giữ lượt mới nhất — đúng ý vì bản mới nhất là bản cần lên.
+# Khoá cả workflow chứ không riêng job `deploy`: máy chủ kéo image theo nhãn `:latest`, nên
+# nếu lượt sau được build trong lúc lượt trước đang deploy thì lượt trước sẽ kéo nhầm image
+# của lượt sau, ghép với docker-compose của chính nó.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}  # ozvietnam/yi-chronos
 
 jobs:
   gate:
-    name: Gate — API phải khởi động được + test lõi (chặn TRƯỚC khi build/deploy)
+    name: Gate — webapp test + build, API khởi động được, test lõi (chặn TRƯỚC khi build/deploy)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.12"   # image chạy 3.14 — lý do dùng 3.12 ở đây: xem ci.yml
           cache: pip
-      - name: Install deps
-        run: pip install -r requirements.txt
-      - name: Smoke — import api.main (bắt NameError/ImportError lúc boot, vd sự cố 31/07)
+          cache-dependency-path: requirements.lock
+      # Cùng phiên bản thư viện với image (Dockerfile cũng cài từ requirements.lock).
+      - name: Install deps (requirements.lock)
+        run: pip install -r requirements.lock
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: client/webapp/package-lock.json
+      # Build TRƯỚC cổng kiểm tra: các test tích hợp về tệp tĩnh (nén, cache, chặn đọc tệp
+      # ngoài thư mục web) cần client/webapp/dist thật — thiếu dist là chúng tự bỏ qua.
+      # Cũng là chỗ DUY NHẤT test của webapp chặn được deploy (ci.yml không chạy trên main).
+      - name: Webapp — cài, test, build
+        run: cd client/webapp && npm ci && npm test && npm run build
+      - name: Cache ephemeris (skyfield DE440s ~32 MB — khỏi tải lại từ NASA mỗi lần chạy)
+        uses: actions/cache@v4
+        with:
+          path: data/ephemeris
+          key: ephemeris-de440s-v1
+      - name: Smoke + gate tests (import api.main + bộ test không cần dữ liệu gitignore — bắt buộc pass)
         env:
           YI_PROJECT_ROOT: ${{ github.workspace }}
-        run: python -c "from api.main import app; print('boot OK, routes =', len(app.routes))"
-      - name: Core tests (không cần dữ liệu gitignore — bắt buộc pass)
-        env:
-          YI_PROJECT_ROOT: ${{ github.workspace }}
-        run: python -m pytest tests/test_luu_nguyet.py tests/test_douyin_research_text.py tests/test_ha_lac.py tests/test_tu_vi_paradigm_engine.py tests/test_yolo_e2e.py -q --tb=short
+        run: bash scripts/ci/gate.sh
 
   build-and-push:
     name: Build + push image to GHCR

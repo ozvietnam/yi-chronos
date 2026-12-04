@@ -85,13 +85,24 @@ def test_many_workers_creating_the_schema_at_once_all_succeed(tmp_path):
     ctx = multiprocessing.get_context("fork")
     db_url = f"sqlite:///{tmp_path / 'fresh.sqlite3'}"
     start, results = ctx.Event(), ctx.Queue()
-    workers = [ctx.Process(target=_create_schema_like_a_worker, args=(db_url, start, results)) for _ in range(9)]
-    for w in workers:
-        w.start()
-    start.set()
-    outcomes = [results.get(timeout=60) for _ in workers]
-    for w in workers:
-        w.join(timeout=30)
+    # daemon + dọn trong `finally`: một tiến trình con bị treo không được giữ cả lượt test
+    # (và cổng CI) đứng chờ — tiến trình con không-daemon còn sống sẽ bị chờ mãi lúc pytest thoát.
+    workers = [
+        ctx.Process(target=_create_schema_like_a_worker, args=(db_url, start, results), daemon=True)
+        for _ in range(9)
+    ]
+    try:
+        for w in workers:
+            w.start()
+        start.set()
+        outcomes = [results.get(timeout=60) for _ in workers]
+        for w in workers:
+            w.join(timeout=30)
+    finally:
+        for w in workers:
+            if w.is_alive():
+                w.terminate()
+                w.join(timeout=5)
     assert outcomes == ["ok"] * 9, outcomes
 
     tables = {row[0] for row in sqlite3.connect(tmp_path / "fresh.sqlite3").execute(
