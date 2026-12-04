@@ -8760,6 +8760,27 @@ def quiz_v2_save_result(req: BirthHourQuizV2SaveRequest, caller: dict = Depends(
         return {"status": "error", "message": str(e)}
 
 
+def _safe_dist_file(dist_root: _Path, full_path: str):
+    """File thật NẰM TRONG `dist_root` ứng với `full_path`, hoặc None.
+
+    Chặn path traversal ở SPA fallback (phát hiện 2026-12-04): đường dẫn có `..`
+    (kể cả dạng `..%2F` — uvicorn đã giải mã trước khi tới đây) hoặc một đoạn
+    tuyệt đối (`//etc/hosts` — pathlib bỏ luôn dist_root khi nối) từng đọc được
+    file NGOÀI thư mục web, gồm cả data/ai_keys.json. Luôn resolve rồi kiểm
+    `is_relative_to` trước khi trả file.
+    """
+    if not full_path:
+        return None
+    try:
+        root = dist_root.resolve()
+        candidate = (root / full_path).resolve()
+    except (OSError, ValueError):   # ValueError: byte NUL trong đường dẫn
+        return None
+    if candidate.is_relative_to(root) and candidate.is_file():
+        return candidate
+    return None
+
+
 _DIST_ROOT = _Path(__file__).resolve().parent.parent / "client" / "webapp" / "dist"
 if _DIST_ROOT.exists() and (_DIST_ROOT / "index.html").exists():
     _ASSETS_DIR = _DIST_ROOT / "assets"
@@ -8780,8 +8801,8 @@ if _DIST_ROOT.exists() and (_DIST_ROOT / "index.html").exists():
         if full_path.startswith(("api/", "figures/", "assets/", "que-images/")):
             from fastapi import HTTPException
             raise HTTPException(status_code=404)
-        candidate = _DIST_ROOT / full_path
-        if candidate.is_file() and full_path:
+        candidate = _safe_dist_file(_DIST_ROOT, full_path)
+        if candidate is not None:
             return _FileResponse(candidate)
         # SPA fallback (mọi route ảo) → index.html, KHÔNG cache
         return _FileResponse(_DIST_ROOT / "index.html", headers=_NO_CACHE)
