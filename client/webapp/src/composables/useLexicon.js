@@ -40,15 +40,6 @@ export async function getConcept(conceptId) {
   return jget(`/api/yi-lexicon/concepts/${conceptId}`);
 }
 
-export async function reverseLookup(dimType, dimValue, { limit = 50 } = {}) {
-  const params = new URLSearchParams({
-    dim_type: dimType,
-    dim_value: dimValue,
-    limit: String(limit)
-  });
-  return jget(`/api/yi-lexicon/reverse-lookup?${params.toString()}`);
-}
-
 // ─── Conflicts ──────────────────────────────────────────────────────────────
 
 export async function listConflicts(status = "open", limit = 50) {
@@ -80,18 +71,8 @@ export async function resolveDistillItem(itemId, { status, reviewerNote = "" }) 
 
 // ─── Tiers + Reading Plan ──────────────────────────────────────────────────
 
-export async function getTierManifest() {
-  return jget("/api/yi-lexicon/tiers/manifest");
-}
-
 export async function getCurrentReadingWeek() {
   return jget("/api/yi-lexicon/tiers/current-week");
-}
-
-// ─── Interpret observation (Mai Hoa quan vật) ───────────────────────────────
-
-export async function interpretObservation(text, schools = null) {
-  return jpost("/api/yi-lexicon/interpret", { text, schools });
 }
 
 // ─── Library / Thủ thư ─────────────────────────────────────────────────────
@@ -122,10 +103,6 @@ export async function getLibraryStats() {
   return jget("/api/yi-lexicon/library/stats");
 }
 
-export async function getBook(corpusId) {
-  return jget(`/api/yi-lexicon/library/books/${corpusId}`);
-}
-
 export async function updateBook(corpusId, patch) {
   return jpatch(`/api/yi-lexicon/library/books/${corpusId}`, patch);
 }
@@ -141,12 +118,6 @@ export async function analyzeBook(filePath, { ocrPages = 6, skipLlm = false, reg
 
 export async function syncLibrary({ skipLlm = true } = {}) {
   return jpost(`/api/yi-lexicon/library/sync?skip_llm=${skipLlm}`);
-}
-
-export async function scanLibrary({ skipLlm = true, limit = null } = {}) {
-  const params = new URLSearchParams({ skip_llm: String(skipLlm) });
-  if (limit) params.set("limit", String(limit));
-  return jget(`/api/yi-lexicon/library/scan?${params.toString()}`);
 }
 
 export async function listSchools() {
@@ -182,10 +153,6 @@ export async function getRestoredPage(corpusId, pageNo, { fmt = "html", lang = "
 
 export async function getTranslationStatus(corpusId) {
   return jget(`/api/yi-lexicon/restored/${corpusId}/translation-status`);
-}
-
-export async function getRestoredWikilinks(corpusId) {
-  return jget(`/api/yi-lexicon/restored/${corpusId}/wikilinks`);
 }
 
 export async function getRestoredFigures(corpusId, { status = null } = {}) {
@@ -324,10 +291,6 @@ export const RESTORE_METHOD_LABEL = {
 
 export async function scanLibraryTextLayers({ onlyUnprobed = false } = {}) {
   return jpost(`/api/yi-lexicon/library/scan-text-layers?only_unprobed=${onlyUnprobed}`);
-}
-
-export async function classifyBookTextLayer(corpusId) {
-  return jget(`/api/yi-lexicon/library/classify/${corpusId}`);
 }
 
 export const COPYRIGHT_LABEL = {

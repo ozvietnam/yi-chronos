@@ -556,23 +556,6 @@ export function batTuSucKhoe({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh"
   });
 }
 
-export function batTuBaoMenhPDF({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", gender = "nam" }) {
-  // Returns a PDF blob URL the caller can open / download
-  return fetch(`/api/bat-tu/bao-menh-pdf`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      birth_datetime_local: birthDatetimeLocal,
-      timezone,
-      gender,
-    }),
-  }).then(async (r) => {
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const blob = await r.blob();
-    return URL.createObjectURL(blob);
-  });
-}
-
 export function dongYMonthlyHealth({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", gender = "nam", year = 2026 }) {
   return request(`/api/dong-y/monthly-health`, {
     method: "POST",
@@ -674,14 +657,6 @@ export function haLacLuanGiaiSau({
       gender,
     }),
   });
-}
-
-export function getTuViChinhTinhList() {
-  return request("/api/tu-vi/chinh-tinh");
-}
-
-export function getTuViChinhTinh(starId) {
-  return request(`/api/tu-vi/chinh-tinh/${encodeURIComponent(starId)}`);
 }
 
 export function castTuViLaSo({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", gender = "nam" }) {
@@ -832,34 +807,5 @@ export function yiHermesChat({ userMessage, context = {}, history = [] }) {
       context,
       history,
     }),
-  });
-}
-
-export function yiHermesModules() {
-  return request(`/api/yi-hermes/modules`);
-}
-
-export function yiHermesGlossaryList(module = null) {
-  const qs = module ? `?module=${encodeURIComponent(module)}` : "";
-  return request(`/api/yi-hermes/glossary${qs}`);
-}
-
-export function yiHermesGlossarySearch(query) {
-  return request(`/api/yi-hermes/glossary/search?q=${encodeURIComponent(query)}`);
-}
-
-export function yiHermesGlossaryGet(termVi) {
-  return request(`/api/yi-hermes/glossary/term/${encodeURIComponent(termVi)}`);
-}
-
-/**
- * H6.0 — hỏi Hermes (trả lời nhanh 1-sage) cho user đang đăng nhập.
- * Đồng bộ: trả {status:"done", answer, sage, ...} | {status:"out_of_scope", reply}
- * | {status:"denied"|"budget_exceeded"|...}. Yêu cầu đăng nhập (cookie phiên same-origin).
- */
-export function hermesAsk({ question, personKey = "self" }) {
-  return request("/api/hermes/ask", {
-    method: "POST",
-    body: JSON.stringify({ question, person_key: personKey }),
   });
 }

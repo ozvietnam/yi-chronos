@@ -12,7 +12,7 @@
 
 const _SAFE_SCHEME = /^(?:https?:|mailto:)/i;
 
-export function escapeHtml(s) {
+function escapeHtml(s) {
   return String(s == null ? "" : s)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")

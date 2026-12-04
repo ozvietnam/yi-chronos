@@ -134,7 +134,7 @@ export function encodeBirthSlug({ birthDatetimeLocal, gender = null } = {}) {
 // URL helpers
 // -----------------------------------------------------------------------------
 
-export function readBirthFromUrl() {
+function readBirthFromUrl() {
   if (typeof window === "undefined") return null;
   const url = new URL(window.location.href);
   const raw = url.searchParams.get("birth");

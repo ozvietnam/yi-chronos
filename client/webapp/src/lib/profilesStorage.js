@@ -9,7 +9,7 @@ const STORAGE_KEY = "yi-chronos-demo-profiles";
  * vụ qua API auth-gated, không expose qua frontend hardcoded.
  * Giữ stub này tránh break import nhưng trả empty profile.
  */
-export function createDemoLaMinhThangProfile() {
+function createDemoLaMinhThangProfile() {
   return createEmptyProfile("Hồ sơ demo (cần điền)");
 }
 

@@ -268,10 +268,6 @@ export function removeEvent(id) {
   events.value = events.value.filter((e) => e.id !== id);
 }
 
-export function getEventById(id) {
-  return events.value.find((e) => e.id === id) || null;
-}
-
 // -----------------------------------------------------------------------------
 // Initialization — load from storage + migrate legacy.
 // -----------------------------------------------------------------------------
@@ -342,17 +338,4 @@ export function serializableFamilyMembers(familyId = null) {
       birth_datetime_local: p.birth_datetime_local || null,
       timezone: p.timezone || "Asia/Ho_Chi_Minh",
     }));
-}
-
-export function getActiveSelfBirthDatetime() {
-  if (activePerson.value?.birth_datetime_local) {
-    return activePerson.value.birth_datetime_local;
-  }
-  const selfPerson = persons.value.find((p) => p.role === "self");
-  return selfPerson?.birth_datetime_local || "";
-}
-
-export function getActiveFirstWeddingDatetime() {
-  const fam = families.value[0];
-  return fam?.wedding_datetime_local || "";
 }

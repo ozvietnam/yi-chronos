@@ -196,58 +196,6 @@ export async function saveCasting(req) {
   }
 }
 
-export async function listMyCastings({ method = null, limit = 50, offset = 0 } = {}) {
-  if (!isAuthenticated.value) return { castings: [], count: 0 };
-  const params = new URLSearchParams();
-  if (method) params.set("method", method);
-  params.set("limit", limit);
-  params.set("offset", offset);
-  const r = await fetch(`/api/auth/my/castings?${params}`, {
-    headers: _headers(),
-    credentials: "include",
-  });
-  if (!r.ok) throw new Error(`listMyCastings: ${r.status}`);
-  return r.json();
-}
-
-export async function deleteCasting(id) {
-  const r = await fetch(`/api/auth/my/castings/${id}`, {
-    method: "DELETE",
-    headers: _headers(),
-    credentials: "include",
-  });
-  if (!r.ok) throw new Error(`deleteCasting: ${r.status}`);
-}
-
-// ─── Favorites ───────────────────────────────────────────────────────────────
-
-export async function saveFavorite(kind, label, payload_json) {
-  if (!isAuthenticated.value) return null;
-  try {
-    const r = await fetch("/api/auth/my/favorites", {
-      method: "POST",
-      headers: _headers(),
-      credentials: "include",
-      body: JSON.stringify({ kind, label, payload_json }),
-    });
-    if (!r.ok) return null;
-    return await r.json();
-  } catch {
-    return null;
-  }
-}
-
-export async function listFavorites(kind = null) {
-  if (!isAuthenticated.value) return { favorites: [], count: 0 };
-  const params = kind ? `?kind=${encodeURIComponent(kind)}` : "";
-  const r = await fetch(`/api/auth/my/favorites${params}`, {
-    headers: _headers(),
-    credentials: "include",
-  });
-  if (!r.ok) throw new Error(`listFavorites: ${r.status}`);
-  return r.json();
-}
-
 // ─── Auto-load when login/logout ────────────────────────────────────────────
 
 watch(currentUser, (val) => {

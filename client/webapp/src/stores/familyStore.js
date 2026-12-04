@@ -98,11 +98,6 @@ export function clearFamily() {
   if (fam) removeFamily(fam.id);
 }
 
-export function getSelfBirthDatetime() {
-  const self = familyMembers.value.find((m) => m.role === "self");
-  return self?.birth_datetime_local || "";
-}
-
 export function serializableMembers() {
   return serializableFamilyMembers();
 }

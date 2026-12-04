@@ -13,8 +13,8 @@ const STORAGE_KEY = "yi-chronos-auth-v1";
 export const currentUser = ref(null);
 export const currentPerson = ref(null);
 export const sessionToken = ref(null);
-export const isLoadingAuth = ref(false);
-export const authError = ref("");
+const isLoadingAuth = ref(false);
+const authError = ref("");
 
 function _persist() {
   if (typeof window === "undefined") return;
@@ -44,7 +44,7 @@ function _authHeaders() {
   return h;
 }
 
-export async function loadCurrentUser() {
+async function loadCurrentUser() {
   isLoadingAuth.value = true;
   authError.value = "";
   try {
