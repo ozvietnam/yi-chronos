@@ -65,7 +65,7 @@ def test_wire_bytes_are_real_gzip():
      "application/zip", "application/epub+zip", "application/octet-stream",
      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
      "video/mp4", "audio/mpeg", "font/woff2", "text/event-stream", "application/x-ndjson",
-     "IMAGE/PNG"],
+     "application/jsonl", "IMAGE/PNG"],
 )
 def test_already_compressed_or_streaming_types_pass_through(content_type):
     r = _client_for(content_type, BIN_4K).get("/x", headers=GZIP)

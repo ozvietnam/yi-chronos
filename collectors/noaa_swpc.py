@@ -5,7 +5,7 @@ import math
 import os
 import threading
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -20,6 +20,10 @@ _LAST_GOOD_MAX_AGE_S = 24 * 3600   # NOAA lỗi kéo dài: số thật cũ quá 
 # Kp ra 3 giờ/lần. Dòng mới nhất mà đo từ hơn 12 giờ trước nghĩa là bảng của NOAA đang đứng yên
 # (NOAA vẫn trả HTTP 200) — vẫn là số của NOAA nhưng phải gắn nhãn cũ, không hiện như số hiện tại.
 _OBSERVED_MAX_AGE_S = 12 * 3600
+# Mốc đo của một dòng là giờ BẮT ĐẦU khung 3 giờ, nên dòng thật không bao giờ nằm ở tương lai. Cho
+# lệch tối đa một khung (đồng hồ máy chủ chậm); dòng vượt quá mức đó là dòng hỏng của nguồn, bỏ qua —
+# không thì nó thắng mọi dòng thật ("mới nhất") và còn được coi là số vừa đo (tuổi âm = "chưa cũ").
+_FUTURE_TOLERANCE_S = 3 * 3600
 _kp_memo: tuple[float, dict[str, object]] | None = None   # (hạn theo đồng hồ đơn điệu, kết quả) — riêng từng worker
 _kp_lock = threading.Lock()
 _monotonic = time.monotonic   # gọi qua tên riêng để test tua đồng hồ mà không đụng `time` của cả tiến trình
@@ -80,10 +84,12 @@ def _parse_latest(rows: object) -> tuple[float, str]:
     chủ thật chưa từng có tệp đệm nên luôn hiện 2.0 (phát hiện 2026-12-04).
 
     Chọn theo mốc đo chứ không tin thứ tự dòng (bảng xếp ngược vẫn ra đúng số mới nhất), và bỏ
-    qua dòng không đọc được: dòng tiêu đề, khung 3 giờ đang đo chưa có số, số ngoài thang 0–9.
+    qua dòng không đọc được: dòng tiêu đề, khung 3 giờ đang đo chưa có số, số ngoài thang 0–9,
+    dòng mang mốc ở tương lai (quá _FUTURE_TOLERANCE_S so với đồng hồ máy chủ).
     """
     if not isinstance(rows, list) or not rows:
         raise ValueError("bảng Kp của NOAA rỗng hoặc sai dạng")
+    newest_allowed = _utcnow() + timedelta(seconds=_FUTURE_TOLERANCE_S)
     best: tuple[datetime, int, float, str] | None = None
     for index, row in enumerate(rows):
         if isinstance(row, dict):
@@ -93,7 +99,7 @@ def _parse_latest(rows: object) -> tuple[float, str]:
         else:
             continue
         kp, observed = _valid_kp(raw_kp), _observed_time(raw_time)
-        if kp is None or observed is None:
+        if kp is None or observed is None or observed > newest_allowed:
             continue
         if best is None or (observed, index) > best[:2]:
             best = (observed, index, kp, str(raw_time))

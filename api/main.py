@@ -237,7 +237,8 @@ from starlette.middleware.gzip import GZipMiddleware  # noqa: E402
 
 _GZIP_SKIP_TYPES = (
     # Luồng gửi dần từng mẩu: bộ nén gom mẩu nhỏ lại, không đẩy ra ngay → nhìn như bị treo.
-    "text/event-stream", "application/x-ndjson",
+    # `application/jsonl` là kiểu FastAPI tự đặt cho endpoint viết bằng `yield` (từ bản 0.137).
+    "text/event-stream", "application/x-ndjson", "application/jsonl",
     "image/png", "image/jpeg", "image/webp", "image/gif", "image/avif",
     "video/", "audio/", "font/",
     "application/pdf", "application/zip", "application/gzip", "application/epub+zip",
@@ -252,8 +253,8 @@ class _SelectiveGZip:
     không phụ thuộc phiên bản Starlette (máy dev và máy chủ thật chạy hai bản khác nhau).
 
     LƯU Ý khi thêm endpoint gửi dần từng mẩu (vd chữ của LLM hiện ra dần): phải dùng
-    `text/event-stream` hoặc `application/x-ndjson`. Loại khác (text/plain, application/json)
-    sẽ bị bộ nén giữ lại tới khi luồng kết thúc.
+    `text/event-stream`, `application/x-ndjson` hoặc `application/jsonl`. Loại khác (text/plain,
+    application/json) sẽ bị bộ nén giữ lại tới khi luồng kết thúc.
     """
 
     def __init__(self, app, minimum_size: int = 1024, compresslevel: int = 6) -> None:

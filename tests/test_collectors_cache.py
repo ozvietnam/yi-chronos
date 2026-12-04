@@ -750,6 +750,62 @@ def test_noaa_stale_reading_is_not_handed_to_other_workers_as_fresh(noaa_env):
     assert noaa_env["calls"] == 2
 
 
+# Dòng mang mốc đo ở tương lai là dòng hỏng của nguồn (mốc đo = giờ BẮT ĐẦU khung 3 giờ nên dòng
+# thật không bao giờ đi trước đồng hồ): không được thắng dòng thật, không được hiện như số vừa đo.
+
+def _noaa_row(moment: datetime, kp: float) -> dict:
+    return {"time_tag": moment.isoformat(timespec="seconds"), "Kp": kp}
+
+
+@pytest.mark.parametrize(
+    "bogus_time",
+    ["2026-12-05T03:00:00", "2031-01-01T00:00:00", "9999-12-31T21:00:00", "2026-12-05T10:00:00+07:00"],
+    ids=["một ngày tới", "năm năm tới", "năm 9999", "ngày mai kèm múi giờ"],
+)
+def test_noaa_row_dated_in_the_future_never_beats_a_real_reading(noaa_env, bogus_time):
+    noaa_env["feed"] = [{"time_tag": bogus_time, "Kp": 9.0}] + _NOAA_DICT_FEED + [{"time_tag": bogus_time, "Kp": 9.0}]
+    kp = noaa.get_current_kp()
+    assert kp["kp_index"] == 3.33 and kp["observed_at"] == "2026-12-04T03:00:00"
+    assert kp["source"] == "NOAA_SWPC" and kp["stale"] is False
+
+
+def test_noaa_future_row_in_the_legacy_shape_is_ignored_too(noaa_env):
+    noaa_env["feed"] = _NOAA_LIST_FEED + [["2026-12-05 03:00:00.000", "9.00", "400", "8"]]
+    kp = noaa.get_current_kp()
+    assert kp["kp_index"] == 3.33 and kp["observed_at"] == "2026-12-04 03:00:00.000"
+
+
+def test_noaa_future_row_does_not_hide_that_the_table_stopped_moving(noaa_env):
+    """Bảng đứng yên 40 ngày + một dòng hỏng ở tương lai: số thật vẫn phải mang nhãn cũ."""
+    noaa_env["utcnow"] = _NOAA_LATEST_ROW_TIME + timedelta(days=40)
+    noaa_env["feed"] = _NOAA_DICT_FEED + [_noaa_row(noaa_env["utcnow"] + timedelta(days=2), 9.0)]
+    kp = noaa.get_current_kp()
+    assert kp["kp_index"] == 3.33 and kp["source"] == "NOAA_SWPC" and kp["stale"] is True
+
+
+def test_noaa_table_holding_only_future_rows_means_fallback(noaa_env):
+    noaa_env["feed"] = [_noaa_row(noaa_env["utcnow"] + timedelta(days=1), 9.0)]
+    kp = noaa.get_current_kp()
+    assert kp["source"] == "NOAA_SWPC_FALLBACK" and kp["stale"] is True and kp["kp_index"] == 2.0
+    assert not noaa.CACHE_PATH.exists()                  # số dự phòng không được ghi thành tệp đệm
+
+
+def test_noaa_future_tolerance_is_exactly_one_measurement_window(noaa_env):
+    """Đồng hồ máy chủ chậm tối đa một khung 3 giờ thì dòng mới nhất vẫn được nhận; quá 1 giây là bỏ."""
+    assert noaa._FUTURE_TOLERANCE_S == 3 * 3600
+    edge = noaa_env["utcnow"] + timedelta(seconds=noaa._FUTURE_TOLERANCE_S)
+
+    noaa_env["feed"] = _NOAA_DICT_FEED + [_noaa_row(edge, 5.0)]
+    kp = noaa.get_current_kp()
+    assert kp["kp_index"] == 5.0 and kp["stale"] is False
+
+    noaa.CACHE_PATH.unlink()                             # lượt sau phải hỏi lại NOAA, không dùng tệp đệm
+    noaa_env["new_worker"]()
+    noaa_env["feed"] = _NOAA_DICT_FEED + [_noaa_row(edge + timedelta(seconds=1), 5.0)]
+    assert noaa.get_current_kp()["kp_index"] == 3.33
+    assert noaa_env["calls"] == 2
+
+
 # ── NASA / JPL ──
 
 def test_jpl_query_asks_nasa_for_exactly_this(jpl_env, monkeypatch):
