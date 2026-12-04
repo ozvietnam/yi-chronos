@@ -116,6 +116,16 @@ _now_memo: tuple[float, dict[str, object]] | None = None   # (hạn theo đồng
 _now_lock = threading.Lock()
 _monotonic = time.monotonic   # gọi qua tên riêng để test tua đồng hồ mà không đụng `time` của cả tiến trình
 
+
+def _utcnow() -> datetime:
+    """Giờ UTC hiện tại — cũng gọi qua tên riêng, để test ghim được "bây giờ".
+
+    Mốc `timestamp_utc` của kết quả và tuổi của tệp dùng chung đều tính từ đây. Khi test để hàm này
+    đọc đồng hồ thật, hai lượt lấy số liền nhau mang hai mốc khác nhau mỗi khi đồng hồ vừa sang
+    phút mới giữa hai lượt — test so hai lượt đó đỏ ngẫu nhiên (đã làm đỏ cổng kiểm tra 2026-12-04).
+    """
+    return datetime.now(timezone.utc)
+
 # Giới hạn đã biết (chấp nhận ở mức tải hiện nay): mỗi worker tự làm mới khi tệp dùng chung hết
 # hạn — nếu nhiều worker cùng nhận request trong ~5 giây đó thì mỗi worker gọi NASA một lượt; và
 # trong lúc một luồng đang lấy số, các request khác của cùng worker chờ chứ không dùng tạm số cũ.
@@ -274,7 +284,7 @@ def get_planet_positions(timestamp: datetime | None = None) -> dict[str, object]
         memo = _now_memo
         if memo is not None and _monotonic() < memo[0]:
             return copy.deepcopy(memo[1])
-        now = _minute(datetime.now(timezone.utc))
+        now = _minute(_utcnow())
         shared = _shared_now_cache(now)
         if shared is not None:
             result, ttl = shared

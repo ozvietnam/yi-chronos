@@ -46,6 +46,10 @@ class _Clock:
 # ═════════════════════════════ NASA / JPL ═════════════════════════════
 
 _JPL_ROW = "header\n$$SOE\n2461378.5, A.D. 2026-Dec-04 00:00, 1.0, 2.0, 0.1, 0.01, 0.02, 0.0,\n$$EOE\nfooter"
+# "Bây giờ" của collector trong mọi test JPL. Cố ý nằm sát cuối một phút và có phần lẻ giây: phép
+# làm tròn xuống đầu phút luôn được chạy thật, và tua thêm 1 giây là sang phút mới.
+_JPL_NOW = datetime(2026, 12, 4, 10, 56, 59, 750000, tzinfo=timezone.utc)
+_JPL_THIS_MINUTE, _JPL_NEXT_MINUTE = "2026-12-04T10:56:00Z", "2026-12-04T10:57:00Z"
 
 
 @pytest.fixture()
@@ -63,6 +67,11 @@ def jpl_env(tmp_path, monkeypatch):
     monkeypatch.setattr(jpl, "CACHE_PATH", tmp_path / "cache" / "jpl_planets.json")
     monkeypatch.setattr(jpl, "_now_memo", None)
     monkeypatch.setattr(jpl, "_monotonic", clock)
+    # Ghim "bây giờ" của collector; test nào cần thời gian trôi thì tự tua `state["utcnow"]`.
+    # Trước 2026-12-04 fixture này để collector đọc đồng hồ thật: test so hai lượt lấy số liền nhau
+    # đỏ mỗi khi đồng hồ thật vừa sang phút mới giữa hai lượt (bắt được 2 lần trong 11 lượt chạy cổng).
+    state["utcnow"] = _JPL_NOW
+    monkeypatch.setattr(jpl, "_utcnow", lambda: state["utcnow"])
     state["clock"] = clock
     state["new_worker"] = lambda: monkeypatch.setattr(jpl, "_now_memo", None)
     return state
@@ -93,7 +102,7 @@ def test_jpl_memo_expires_after_ttl(jpl_env):
     assert jpl_env["calls"] == 8
     # hết hạn nhớ trong worker; tệp dùng chung cũng phải coi là cũ → lấy lại
     jpl_env["clock"].now += 2
-    stale_time = (datetime.now(timezone.utc) - timedelta(seconds=jpl._NOW_TTL_S + 120)).replace(microsecond=0)
+    stale_time = (jpl_env["utcnow"] - timedelta(seconds=jpl._NOW_TTL_S + 120)).replace(microsecond=0)
     cached = json.loads(jpl.CACHE_PATH.read_text())
     cached["timestamp_utc"] = stale_time.isoformat().replace("+00:00", "Z")
     jpl.CACHE_PATH.write_text(json.dumps(cached))
@@ -178,7 +187,7 @@ def test_jpl_outage_with_cache_serves_last_good_marked_stale(jpl_env):
     good = jpl.get_planet_positions()
     jpl_env["new_worker"]()
     cached = json.loads(jpl.CACHE_PATH.read_text())
-    old = (datetime.now(timezone.utc) - timedelta(hours=2)).replace(second=0, microsecond=0)
+    old = (jpl_env["utcnow"] - timedelta(hours=2)).replace(second=0, microsecond=0)
     cached["timestamp_utc"] = old.isoformat().replace("+00:00", "Z")   # quá hạn → không dùng thẳng
     jpl.CACHE_PATH.write_text(json.dumps(cached))
     jpl_env["down"] = True
@@ -858,6 +867,50 @@ def test_jpl_birth_moment_in_local_time_is_asked_in_utc_on_the_whole_minute(jpl_
 def test_jpl_now_is_asked_on_the_whole_minute(jpl_env):
     stamp = jpl.get_planet_positions()["timestamp_utc"]
     assert re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:00Z", stamp), stamp
+    assert stamp == _JPL_THIS_MINUTE                  # 10:56:59,75 → cắt xuống đầu phút, không làm tròn lên
+
+
+def test_jpl_collector_reads_the_real_utc_clock_unless_a_test_pins_it():
+    """Không dùng `jpl_env`: hàm thật phải trả giờ UTC có múi giờ, khớp đồng hồ máy."""
+    before = datetime.now(timezone.utc)
+    moment = jpl._utcnow()
+    assert moment.tzinfo is timezone.utc
+    assert abs((moment - before).total_seconds()) < 5
+
+
+def test_jpl_memo_outlives_the_wall_clock_minute(jpl_env):
+    """Đồng hồ sang phút mới không làm bộ nhớ của worker hết hạn sớm — hạn tính theo đồng hồ đơn điệu."""
+    first = jpl.get_planet_positions()
+    jpl_env["utcnow"] += timedelta(seconds=1)         # 10:56:59,75 → 10:57:00,75
+    assert jpl.get_planet_positions() == first
+    assert jpl_env["calls"] == 8
+
+
+def test_jpl_other_worker_reuses_a_file_from_the_previous_minute_under_its_own_stamp(jpl_env):
+    first = jpl.get_planet_positions()
+    jpl_env["utcnow"] += timedelta(seconds=1)
+    jpl_env["new_worker"]()
+    other = jpl.get_planet_positions()
+    assert jpl_env["calls"] == 8                      # tệp mới 1 phút tuổi → dùng lại, không hỏi NASA
+    assert other == first                             # mốc thời gian là mốc của chính số liệu…
+    assert other["timestamp_utc"] == _JPL_THIS_MINUTE  # …chứ không phải phút worker này đọc tệp
+
+
+def test_jpl_refetch_in_the_next_minute_is_stamped_with_that_minute(jpl_env):
+    """Đúng tình huống từng làm test chập chờn: tệp hỏng → lấy lại, và lượt lấy lại rơi vào phút sau.
+
+    Hai lượt mang hai mốc khác nhau là ĐÚNG (mỗi lượt hỏi NASA cho phút của nó); cái sai trước đây
+    là test để đồng hồ thật quyết định hai lượt có cùng phút hay không.
+    """
+    good = jpl.get_planet_positions()
+    jpl.CACHE_PATH.write_text("{ghi dở")
+    jpl_env["new_worker"]()
+    jpl_env["utcnow"] += timedelta(seconds=1)
+    again = jpl.get_planet_positions()
+    assert jpl_env["calls"] == 16
+    assert (good["timestamp_utc"], again["timestamp_utc"]) == (_JPL_THIS_MINUTE, _JPL_NEXT_MINUTE)
+    assert again["planets"] == good["planets"]
+    assert json.loads(jpl.CACHE_PATH.read_text())["timestamp_utc"] == _JPL_NEXT_MINUTE
 
 
 @pytest.mark.parametrize(
@@ -948,7 +1001,7 @@ def test_jpl_cache_file_that_is_not_an_object_never_crashes(jpl_env, content):
 def test_jpl_shared_file_from_the_future_is_not_trusted(jpl_env):
     jpl.get_planet_positions()
     cached = json.loads(jpl.CACHE_PATH.read_text())
-    ahead = (datetime.now(timezone.utc) + timedelta(hours=1)).replace(second=0, microsecond=0)
+    ahead = (jpl_env["utcnow"] + timedelta(hours=1)).replace(second=0, microsecond=0)
     cached["timestamp_utc"] = ahead.isoformat().replace("+00:00", "Z")
     jpl.CACHE_PATH.write_text(json.dumps(cached))
     jpl_env["new_worker"]()
@@ -959,7 +1012,7 @@ def test_jpl_shared_file_from_the_future_is_not_trusted(jpl_env):
 def test_jpl_shared_file_is_reused_only_for_its_remaining_lifetime(jpl_env):
     jpl.get_planet_positions()
     cached = json.loads(jpl.CACHE_PATH.read_text())
-    nearly_expired = (datetime.now(timezone.utc) - timedelta(seconds=jpl._NOW_TTL_S - 60)).replace(microsecond=0)
+    nearly_expired = (jpl_env["utcnow"] - timedelta(seconds=jpl._NOW_TTL_S - 60)).replace(microsecond=0)
     cached["timestamp_utc"] = nearly_expired.isoformat().replace("+00:00", "Z")
     jpl.CACHE_PATH.write_text(json.dumps(cached))
     jpl_env["new_worker"]()
@@ -1029,7 +1082,7 @@ def test_jpl_fresh_but_damaged_shared_file_is_refetched_not_served(jpl_env, dama
 def test_jpl_outage_serves_last_good_only_within_thirty_days(jpl_env, days_old, expected_source):
     jpl.get_planet_positions()
     cached = json.loads(jpl.CACHE_PATH.read_text())
-    old = (datetime.now(timezone.utc) - timedelta(days=days_old)).replace(second=0, microsecond=0)
+    old = (jpl_env["utcnow"] - timedelta(days=days_old)).replace(second=0, microsecond=0)
     cached["timestamp_utc"] = old.isoformat().replace("+00:00", "Z")
     jpl.CACHE_PATH.write_text(json.dumps(cached))
     jpl_env["new_worker"]()
@@ -1103,6 +1156,7 @@ def test_api_planet_positions_returns_the_eight_planets(api, jpl_env):
     body = response.json()
     assert body["source"] == "NASA/JPL Horizons" and body["stale"] is False
     assert [p["name_vi"] for p in body["planets"]] == [p["name_vi"] for p in jpl.PLANETS]
+    assert body["timestamp_utc"] == _JPL_THIS_MINUTE  # endpoint đi qua đúng "bây giờ" của collector
     assert "cached_at" not in body
     api.get("/api/planet-positions")
     assert jpl_env["calls"] == 8                      # lượt thứ hai dùng bộ nhớ
