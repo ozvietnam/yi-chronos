@@ -17,7 +17,7 @@ LIST="tests/gate_files.txt"
 # Số tệp trong danh sách — PHẢI khớp đúng. Thêm hay bớt một tệp thì sửa con số này trong cùng
 # commit: đổi con số là thao tác có chủ đích, còn danh sách bị cắt cụt hay rụng vài dòng do gộp
 # nhánh thì bị chặn ngay (trước đây để sàn 80 cho 88 tệp → rụng 8 tệp, 66 test, cổng vẫn xanh).
-EXPECTED_FILES=178
+EXPECTED_FILES=179
 
 # Trên CI bắt buộc đã build webapp: các test tích hợp về tệp tĩnh (trong đó có test chặn đọc
 # tệp ngoài thư mục web) tự bỏ qua khi thiếu dist — bỏ qua lặng lẽ trên CI nghĩa là không ai

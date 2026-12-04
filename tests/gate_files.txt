@@ -139,6 +139,7 @@ tests/test_spa_containment.py
 tests/test_sqlite_tune.py
 tests/test_startup_db_race.py
 tests/test_static_delivery.py
+tests/test_stepclock_tool.py
 tests/test_subscriptions_dual.py
 tests/test_sync_firebase.py
 tests/test_sync_history.py
