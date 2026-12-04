@@ -82,9 +82,14 @@ _DIST = Path(main_module.__file__).resolve().parent.parent / "client" / "webapp"
     ],
 )
 def test_spa_fallback_never_leaves_dist(url):
-    """Dạng mã hoá `%2F` sống sót qua httpx và tới handler dưới dạng `..`/`//`."""
+    """Dạng mã hoá `%2F` sống sót qua httpx và tới handler dưới dạng `..`/`//`.
+
+    Hai kết cục hợp lệ: SPA fallback trả trang chủ (200 + HTML), hoặc — với đường dẫn rơi
+    vào một mount tệp tĩnh như `/oracle-cards` — StaticFiles tự chặn và trả 404.
+    """
     r = TestClient(app).get(url)
-    assert r.status_code == 200
+    assert r.status_code in (200, 404)
     body = r.text.lstrip().lower()
-    assert body.startswith("<!doctype html"), f"{url} lọt ra ngoài dist: {r.text[:80]!r}"
+    if r.status_code == 200:
+        assert body.startswith("<!doctype html"), f"{url} lọt ra ngoài dist: {r.text[:80]!r}"
     assert "fastapi" not in body and "host database" not in body

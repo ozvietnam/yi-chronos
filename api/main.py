@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import time
 from contextlib import asynccontextmanager
@@ -122,6 +123,10 @@ from engine.natal_universe import build_natal
 from engine.solar_arc import compute_solar_arc_hits
 from engine.transit_timeline import compute_transit_hits
 
+# Trước 2026-12-04 file này dùng `logging`/`logger` ở 3 nhánh xử lý lỗi mà không import
+# ở cấp module → đúng lúc cần ghi cảnh báo thì lại nổ NameError (che mất lỗi thật).
+logger = logging.getLogger(__name__)
+
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
@@ -176,6 +181,64 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# ── Nén gzip ở tầng app ──────────────────────────────────────────────────────
+# Traefik phía trước KHÔNG nén (đo 2026-12-04: file JS chính 240 KB, JSON thuật ngữ
+# 703 KB đi nguyên khối). Chỉ nén nội dung dạng chữ; ảnh/PDF/font/EPUB vốn đã nén sẵn
+# nên đi thẳng, và request có `Range` (tua PDF/video, tải nối tiếp) cũng đi thẳng để
+# câu trả lời 206 Partial Content không bị vỡ.
+from starlette.middleware.gzip import GZipMiddleware  # noqa: E402
+
+_GZIP_SKIP_TYPES = (
+    "text/event-stream",
+    "image/png", "image/jpeg", "image/webp", "image/gif", "image/avif",
+    "video/", "audio/", "font/",
+    "application/pdf", "application/zip", "application/gzip", "application/epub+zip",
+    "application/vnd.openxmlformats", "application/octet-stream",
+)
+
+
+class _SelectiveGZip:
+    """GZipMiddleware của Starlette + hai lối đi thẳng (theo `Range` và theo loại nội dung).
+
+    Chỉ dựa vào giao diện công khai của `GZipMiddleware` (hàm khởi tạo + lời gọi ASGI) nên
+    không phụ thuộc phiên bản Starlette — máy dev, CI và máy chủ thật đang chạy 3 bản khác nhau.
+    """
+
+    def __init__(self, app, minimum_size: int = 1024, compresslevel: int = 6) -> None:
+        self.app = app
+        self.minimum_size = minimum_size
+        self.compresslevel = compresslevel
+
+    async def __call__(self, scope, receive, send) -> None:
+        if scope["type"] != "http" or any(k == b"range" for k, _ in scope["headers"]):
+            await self.app(scope, receive, send)
+            return
+        app = self.app
+
+        async def routed_app(scope_, receive_, gzip_send) -> None:
+            target = gzip_send
+
+            async def route(message) -> None:
+                nonlocal target
+                if message["type"] == "http.response.start":
+                    content_type = ""
+                    for key, value in message.get("headers") or ():
+                        if key.lower() == b"content-type":
+                            content_type = value.decode("latin-1").strip().lower()
+                            break
+                    target = send if content_type.startswith(_GZIP_SKIP_TYPES) else gzip_send
+                await target(message)
+
+            await app(scope_, receive_, route)
+
+        gzip_app = GZipMiddleware(
+            routed_app, minimum_size=self.minimum_size, compresslevel=self.compresslevel
+        )
+        await gzip_app(scope, receive, send)
+
+
+app.add_middleware(_SelectiveGZip, minimum_size=1024, compresslevel=6)
 
 # Multi-user auth (tính năng tích hợp của YI):
 # - Founder (anh) đăng nhập 1 lần, mọi panel dùng profile anh
@@ -297,7 +360,11 @@ def build_universe_snapshot(datetime_local: str | None = None, timezone_name: st
         "ziwei_ruleset_id": ZIWEI_RULESET_ID,
         "ziwei_ruleset_label": ZIWEI_RULESET_LABEL,
     }
-    store_json("universe_snapshot", "snapshot_id", payload, ALGORITHM_VERSION, key=f"u_{uuid4().hex}")
+    # Trước 2026-12-04 MỖI lượt gọi /api/universe-now và /api/personal-profile đều ghi ~14 KB
+    # vào bảng universe_snapshot, mà không đoạn code nào đọc lại bảng đó → mặc định tắt.
+    # Cần lưu vết thì bật YI_STORE_UNIVERSE_SNAPSHOT=1.
+    if os.environ.get("YI_STORE_UNIVERSE_SNAPSHOT", "").strip().lower() in ("1", "true", "yes"):
+        store_json("universe_snapshot", "snapshot_id", payload, ALGORITHM_VERSION, key=f"u_{uuid4().hex}")
     return payload
 
 
@@ -8781,14 +8848,57 @@ def _safe_dist_file(dist_root: _Path, full_path: str):
     return None
 
 
+class _CachedStatic(StaticFiles):
+    """StaticFiles kèm `Cache-Control` để trình duyệt khỏi tải lại tệp tĩnh mỗi lần mở trang.
+
+    Tệp `.json`/`.html` luôn `no-cache` (trình duyệt hỏi lại, nhận 304 nếu chưa đổi) vì
+    nội dung đổi mà tên không đổi — vd `cards.json` của bộ bài.
+    """
+
+    def __init__(self, *args, cache_control: str, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        self._cache_control = cache_control
+
+    def file_response(self, full_path, *args, **kwargs):
+        resp = super().file_response(full_path, *args, **kwargs)
+        if resp.status_code in (200, 206, 304):
+            is_mutable = str(full_path).endswith((".json", ".html"))
+            resp.headers["Cache-Control"] = "no-cache" if is_mutable else self._cache_control
+        return resp
+
+
+# `/assets`: Vite đặt mã băm nội dung vào TÊN file → đổi nội dung là đổi tên → giữ 1 năm.
+_CACHE_IMMUTABLE = "public, max-age=31536000, immutable"
+# Ảnh quẻ / ảnh bài: tên cố định, hiếm khi đổi → giữ 1 ngày.
+_CACHE_DAY = "public, max-age=86400"
+# Tệp lẻ ở gốc web (PDF, video...): giữ 1 giờ.
+_CACHE_HOUR = {"Cache-Control": "public, max-age=3600"}
+
 _DIST_ROOT = _Path(__file__).resolve().parent.parent / "client" / "webapp" / "dist"
 if _DIST_ROOT.exists() and (_DIST_ROOT / "index.html").exists():
     _ASSETS_DIR = _DIST_ROOT / "assets"
     if _ASSETS_DIR.exists():
-        app.mount("/assets", StaticFiles(directory=str(_ASSETS_DIR)), name="assets")
+        app.mount(
+            "/assets",
+            _CachedStatic(directory=str(_ASSETS_DIR), cache_control=_CACHE_IMMUTABLE),
+            name="assets",
+        )
     _QUE_IMAGES_DIR = _DIST_ROOT / "que-images"
     if _QUE_IMAGES_DIR.exists():
-        app.mount("/que-images", StaticFiles(directory=str(_QUE_IMAGES_DIR)), name="que-images")
+        app.mount(
+            "/que-images",
+            _CachedStatic(directory=str(_QUE_IMAGES_DIR), cache_control=_CACHE_DAY),
+            name="que-images",
+        )
+    # Bộ bài (ảnh webp/png + cards.json): trước đây đi qua SPA fallback bên dưới — không có
+    # Cache-Control, và ảnh thiếu thì lại nhận về trang chủ HTML thay vì 404.
+    _ORACLE_DIR = _DIST_ROOT / "oracle-cards"
+    if _ORACLE_DIR.exists():
+        app.mount(
+            "/oracle-cards",
+            _CachedStatic(directory=str(_ORACLE_DIR), cache_control=_CACHE_DAY),
+            name="oracle-cards",
+        )
 
     # index.html PHẢI no-cache: tên file asset đã băm (immutable), nhưng index.html
     # trỏ tới chúng — nếu browser cache index.html cũ thì user kẹt bundle cũ (stale).
@@ -8797,12 +8907,13 @@ if _DIST_ROOT.exists() and (_DIST_ROOT / "index.html").exists():
 
     @app.api_route("/{full_path:path}", methods=["GET", "HEAD"], include_in_schema=False)
     async def _serve_spa(full_path: str):
-        # Don't intercept api/figures/assets/que-images
-        if full_path.startswith(("api/", "figures/", "assets/", "que-images/")):
+        # Don't intercept api/figures/assets/que-images/oracle-cards
+        if full_path.startswith(("api/", "figures/", "assets/", "que-images/", "oracle-cards/")):
             from fastapi import HTTPException
             raise HTTPException(status_code=404)
         candidate = _safe_dist_file(_DIST_ROOT, full_path)
         if candidate is not None:
-            return _FileResponse(candidate)
+            is_mutable = candidate.suffix.lower() in (".html", ".json")
+            return _FileResponse(candidate, headers=_NO_CACHE if is_mutable else _CACHE_HOUR)
         # SPA fallback (mọi route ảo) → index.html, KHÔNG cache
         return _FileResponse(_DIST_ROOT / "index.html", headers=_NO_CACHE)
