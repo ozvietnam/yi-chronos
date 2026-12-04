@@ -20,6 +20,7 @@ import time
 
 import pytest
 from fastapi.testclient import TestClient
+from starlette.requests import Request
 
 import api.auth as auth
 from api.main import app
@@ -251,6 +252,101 @@ def test_a_spoofed_forwarded_header_does_not_get_a_fresh_allowance(env):
         assert _login(client, "chu-tai-khoan@example.com", password="sai", headers=spoofed).status_code == 401
     spoofed = {"X-Forwarded-For": "10.9.8.250, 203.0.113.10"}
     assert _login(client, "chu-tai-khoan@example.com", headers=spoofed).status_code == 429
+
+
+# ─── van an toàn: không phân biệt được khách thì KHÔNG giới hạn theo địa chỉ ────────────────
+# Nếu app chỉ nhìn thấy địa chỉ của proxy / mạng nội bộ thì mọi khách chung một ô đếm: 20 lần gõ
+# sai của một người sẽ khoá đăng nhập của cả trang. Trong cảnh đó bỏ lớp "theo địa chỉ" (các lớp
+# theo email và trần cả trang vẫn chạy) — như hành vi trước khi có các giới hạn này.
+
+def _request(forwarded: str | None, peer: str = "172.18.0.1") -> Request:
+    headers = [(b"x-forwarded-for", forwarded.encode())] if forwarded is not None else []
+    return Request({"type": "http", "headers": headers, "client": (peer, 40000)})
+
+
+@pytest.mark.parametrize(
+    "forwarded",
+    [
+        None,                                   # proxy không gửi X-Forwarded-For → chỉ còn địa chỉ của proxy
+        "127.0.0.1", "10.0.0.5", "172.16.0.1", "172.31.255.254", "192.168.1.10",
+        "100.64.0.9", "100.127.255.254",        # mạng riêng ảo / CGNAT nội bộ
+        "169.254.1.1", "0.0.0.0",
+        "::1", "::", "fd00::5", "fe80::1",
+        "::ffff:10.0.0.5",                      # địa chỉ nội bộ viết dạng IPv6
+        "khong-phai-dia-chi", "203.0.113.10:54321", "",
+    ],
+)
+def test_an_address_that_cannot_be_a_visitor_is_never_a_limit_key(forwarded):
+    assert auth.rate_limit_ip(_request(forwarded)) is None
+
+
+@pytest.mark.parametrize(
+    "forwarded, key",
+    [
+        ("203.0.113.10", "203.0.113.10"),
+        ("10.9.8.7, 203.0.113.10", "203.0.113.10"),                    # chỉ tin phần tử cuối
+        ("8.8.8.8", "8.8.8.8"),
+        # sát mép từng dải nội bộ — dải bị nới rộng nhầm sẽ nuốt mất khách thật:
+        ("9.255.255.255", "9.255.255.255"), ("11.0.0.0", "11.0.0.0"),
+        ("172.15.255.255", "172.15.255.255"), ("172.32.0.0", "172.32.0.0"),
+        ("192.167.255.255", "192.167.255.255"), ("192.169.0.0", "192.169.0.0"),
+        ("100.63.255.255", "100.63.255.255"), ("100.128.0.0", "100.128.0.0"),
+        ("126.255.255.255", "126.255.255.255"), ("128.0.0.0", "128.0.0.0"),
+        ("169.253.255.255", "169.253.255.255"), ("169.255.0.0", "169.255.0.0"),
+        ("1.0.0.0", "1.0.0.0"),
+        ("2001:db8::1", "2001:db8::1"),
+        ("2001:0DB8:0000:0000:0000:0000:0000:0001", "2001:db8::1"),    # cùng một máy, viết kiểu khác → cùng một ô
+        ("::ffff:203.0.113.10", "203.0.113.10"),
+        ("fbff::1", "fbff::1"), ("fe00::1", "fe00::1"), ("fec0::1", "fec0::1"), ("::2", "::2"),
+    ],
+)
+def test_a_visitor_address_becomes_the_limit_key(forwarded, key):
+    assert auth.rate_limit_ip(_request(forwarded)) == key
+
+
+def test_a_direct_visitor_without_any_proxy_is_keyed_by_the_connection_address():
+    assert auth.rate_limit_ip(_request(None, peer="203.0.113.9")) == "203.0.113.9"
+    assert auth.rate_limit_ip(None) is None
+
+
+def test_wrong_passwords_seen_from_the_proxy_address_never_lock_everyone_out(env):
+    client, _ = env
+    _add_user("chu-tai-khoan@example.com")
+    limit, _window = auth._LOGIN_FAILS_PER_IP
+    proxy = {"X-Forwarded-For": "172.18.0.1"}
+    for _ in range(limit + 3):
+        assert _login(client, "chu-tai-khoan@example.com", password="sai", headers=proxy).status_code == 401
+    assert _login(client, "chu-tai-khoan@example.com", headers=proxy).status_code == 200
+    assert _login(client, "chu-tai-khoan@example.com", headers={}).status_code == 200      # không có tiêu đề nào
+
+
+def test_signups_seen_from_the_proxy_address_do_not_share_one_allowance(env):
+    client, _ = env
+    limit, _window = auth._SIGNUP_PER_IP
+    for i in range(limit + 2):
+        assert _signup(client, f"nguoi{i}@example.com", headers={}).status_code == 200
+
+
+def test_forgot_password_seen_from_the_proxy_address_keeps_working_for_real_users(env):
+    client, outbox = env
+    _add_user("nguoi-that@example.com")
+    limit, _window = auth._FORGOT_PER_IP
+    proxy = {"X-Forwarded-For": "10.0.0.2"}
+    for i in range(limit + 2):
+        _forgot(client, f"khong-co-{i}@example.com", headers=proxy)
+    _forgot(client, "nguoi-that@example.com", headers=proxy)
+    assert [mail["to"] for mail in outbox] == ["nguoi-that@example.com"]
+
+
+def test_missing_visitor_address_is_reported_once_per_process(monkeypatch, caplog):
+    """Dòng cảnh báo là thứ để đọc trong `docker logs` sau deploy — không được lặp theo từng yêu cầu."""
+    monkeypatch.setattr(auth, "_warned_no_visitor_address", False)
+    with caplog.at_level("WARNING", logger=auth.logger.name):
+        auth.rate_limit_ip(_request("172.18.0.1"))
+        auth.rate_limit_ip(_request("172.18.0.1"))
+        auth.rate_limit_ip(_request("203.0.113.10"))
+    warnings = [r.getMessage() for r in caplog.records if "địa chỉ mạng của khách" in r.getMessage()]
+    assert len(warnings) == 1 and "172.18.0.1" in warnings[0] and "X-Forwarded-For" in warnings[0]
 
 
 # ─── nhật ký không phình, ghi đúng địa chỉ mạng của khách ───────────────────────────────────

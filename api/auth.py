@@ -30,6 +30,7 @@ Security:
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import logging
 import os
 import re
@@ -94,6 +95,50 @@ def client_ip(request: Optional[Request]) -> str:
             return last[:64]
     return ((request.client.host if request.client else "") or "")[:64]
 
+
+# Địa chỉ mà khách ngoài Internet không bao giờ mang: mạng nội bộ, máy chủ tự gọi mình, mạng riêng
+# ảo. "Địa chỉ khách" rơi vào đây nghĩa là app đang nhìn thấy proxy chứ không phải từng khách.
+_NOT_A_VISITOR_NETWORKS = tuple(
+    ipaddress.ip_network(network)
+    for network in (
+        "0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8", "169.254.0.0/16",
+        "172.16.0.0/12", "192.168.0.0/16",
+        "::/128", "::1/128", "fc00::/7", "fe80::/10",
+    )
+)
+_warned_no_visitor_address = False
+
+
+def rate_limit_ip(request: Optional[Request]) -> Optional[str]:
+    """Địa chỉ dùng làm khoá giới hạn tần suất THEO KHÁCH; None nếu không phân biệt được khách.
+
+    None khi địa chỉ nhìn thấy thuộc mạng nội bộ / proxy, hoặc không đọc được thành địa chỉ. Trong
+    cảnh đó mọi khách chung MỘT ô đếm: 20 lần gõ sai mật khẩu của một người sẽ khoá đăng nhập của
+    cả trang, 5 lượt đăng ký là hết lượt của mọi người. Thà không giới hạn theo địa chỉ (như trước
+    2026-12-04 — các lớp theo email và trần cả trang vẫn chạy) còn hơn khoá nhầm tất cả. Khách
+    ngoài Internet không tự biến mình thành địa chỉ nội bộ được: phần tử cuối của
+    X-Forwarded-For do Traefik ghi từ kết nối thật.
+    """
+    global _warned_no_visitor_address
+    try:
+        address = ipaddress.ip_address(client_ip(request))
+    except ValueError:
+        address = None
+    if address is not None and getattr(address, "ipv4_mapped", None) is not None:
+        address = address.ipv4_mapped                      # ::ffff:203.0.113.7 → 203.0.113.7
+    if address is None or any(
+        address.version == network.version and address in network for network in _NOT_A_VISITOR_NETWORKS
+    ):
+        if not _warned_no_visitor_address:                 # một lần mỗi tiến trình, không làm đầy log
+            _warned_no_visitor_address = True
+            logger.warning(
+                "auth: không xác định được địa chỉ mạng của khách (thấy %r) — bỏ giới hạn tần suất "
+                "theo địa chỉ. Trên máy chủ thật: kiểm X-Forwarded-For từ Traefik.",
+                client_ip(request),
+            )
+        return None
+    return str(address)
+
 # ─── storage paths ────────────────────────────────────────────────────────────
 # Auth là một phần TÍCH HỢP của YI-CHRONOS — cho phép nhiều user (gia đình,
 # bạn bè, khách hàng tương lai) đăng nhập và có namespace data riêng:
@@ -141,16 +186,36 @@ def _resolve_founder_bootstrap_password() -> str:
     if bootstrap_file.exists():
         return bootstrap_file.read_text().strip()
 
+    # Nhiều worker gunicorn import module này cùng lúc (preload_app = False). Trước đây mỗi worker
+    # tự sinh một mật khẩu rồi ghi đè lên tệp của nhau: tệp giữ mật khẩu của worker ghi SAU CÙNG,
+    # còn DB giữ mật khẩu của worker tạo được tài khoản → hai bên lệch nhau, founder không đăng
+    # nhập được. Nay: ghi ra tệp tạm riêng (quyền 600 ngay từ đầu) rồi `os.link` vào tên thật —
+    # thao tác nguyên tử và CHỈ worker đầu tiên thành công; mọi worker đều đọc lại tệp thật nên
+    # cùng dùng một mật khẩu.
     new_pwd = secrets.token_urlsafe(18)  # ~24 chars URL-safe
     bootstrap_file.parent.mkdir(parents=True, exist_ok=True)
-    bootstrap_file.write_text(new_pwd)
-    bootstrap_file.chmod(0o600)
-    logger.warning("─" * 60)
-    logger.warning("YI-CHRONOS FOUNDER BOOTSTRAP PASSWORD GENERATED")
-    logger.warning(f"  stored: {bootstrap_file}")
-    logger.warning("  read once + change immediately on first login")
-    logger.warning("─" * 60)
-    return new_pwd
+    tmp = bootstrap_file.with_name(f"{bootstrap_file.name}.{os.getpid()}.tmp")
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as handle:
+        handle.write(new_pwd)
+    created = False
+    try:
+        os.link(tmp, bootstrap_file)
+        created = True
+    except FileExistsError:
+        pass                                  # worker khác vừa tạo xong → dùng mật khẩu của nó
+    except OSError:
+        os.replace(tmp, bootstrap_file)       # hệ tệp không hỗ trợ hard link: ghi như trước
+        created = True
+    finally:
+        tmp.unlink(missing_ok=True)
+    if created:
+        logger.warning("─" * 60)
+        logger.warning("YI-CHRONOS FOUNDER BOOTSTRAP PASSWORD GENERATED")
+        logger.warning(f"  stored: {bootstrap_file}")
+        logger.warning("  read once + change immediately on first login")
+        logger.warning("─" * 60)
+    return bootstrap_file.read_text().strip()
 
 
 FOUNDER_DEFAULT_PASSWORD = _resolve_founder_bootstrap_password()
@@ -424,15 +489,21 @@ def _seed_founder(db: sqlite3.Connection) -> None:
     if n > 0:
         return
     pw_hash, salt = _hash_password(FOUNDER_DEFAULT_PASSWORD)
-    db.execute("""
+    # `ON CONFLICT DO NOTHING` (SQLite ≥ 3.24 và Postgres đều hiểu): nhiều worker cùng khởi động trên
+    # DB mới tinh đều đếm thấy bảng trống rồi cùng ghi. Trước đây worker thua nhận IntegrityError
+    # (trùng email) ngay lúc import → gunicorn báo "Worker failed to boot" và tắt cả master.
+    cur = db.execute("""
         INSERT INTO users (email, display_name, password_hash, password_salt,
                            role, default_person_id, created_at, must_change_password)
         VALUES (?, ?, ?, ?, 'owner', ?, ?, 1)
+        ON CONFLICT DO NOTHING
     """, (
         FOUNDER_EMAIL, FOUNDER_DISPLAY_NAME, pw_hash, salt,
         FOUNDER_PERSON_ID, int(time.time()),
     ))
     db.commit()
+    if getattr(cur, "rowcount", 1) == 0:
+        return        # worker khác vừa tạo founder giữa lúc mình đếm và lúc mình ghi
     logger.info(
         f"  🌱 Seeded founder user: email={FOUNDER_EMAIL!r}, "
         f"default password=<bootstrap>. user MUST change on first login."
@@ -653,8 +724,9 @@ def login(req: LoginRequest, request: Request, response: Response) -> dict:
     # với mật khẩu đúng) cho tới khi cửa sổ trôi qua. Chỉ lần SAI mới bị đếm; khoá theo địa chỉ
     # mạng chứ không theo tài khoản, để người ngoài không khoá được tài khoản của người khác.
     fail_limit, fail_window = _LOGIN_FAILS_PER_IP
-    fail_key = f"login_fail_ip:{client_ip(request) or 'unknown'}"
-    if ratelimit.remaining(fail_key, fail_limit, fail_window) <= 0:
+    visitor_ip = rate_limit_ip(request)
+    fail_key = f"login_fail_ip:{visitor_ip}" if visitor_ip else None   # None: không phân biệt được khách
+    if fail_key and ratelimit.remaining(fail_key, fail_limit, fail_window) <= 0:
         raise HTTPException(
             status_code=429,
             detail="Đăng nhập sai quá nhiều lần từ địa chỉ mạng này. Vui lòng thử lại sau 15 phút.",
@@ -673,7 +745,8 @@ def login(req: LoginRequest, request: Request, response: Response) -> dict:
         finally:
             db.close()
     if not row or not _verify_password(req.password, row[1], row[2]):
-        ratelimit.allow(fail_key, limit=fail_limit, window_sec=fail_window)   # ghi một lần sai
+        if fail_key:
+            ratelimit.allow(fail_key, limit=fail_limit, window_sec=fail_window)   # ghi một lần sai
         _record_audit("login_fail", target_email=email, request=request)
         # Avoid timing leak on missing email
         raise HTTPException(status_code=401, detail="Email hoặc mật khẩu không đúng")
@@ -855,8 +928,9 @@ def signup(req: SignupRequest, request: Request, response: Response) -> dict:
     # tài khoản là 3 thư đặt-lại/giờ gửi tới nạn nhân).
     from engine import ratelimit
     signup_limit, signup_window = _SIGNUP_PER_IP
-    if not ratelimit.allow(
-        f"signup_ip:{client_ip(request) or 'unknown'}", limit=signup_limit, window_sec=signup_window
+    visitor_ip = rate_limit_ip(request)
+    if visitor_ip and not ratelimit.allow(
+        f"signup_ip:{visitor_ip}", limit=signup_limit, window_sec=signup_window
     ):
         raise HTTPException(
             status_code=429,
@@ -1071,8 +1145,9 @@ def forgot_password(req: ForgotPasswordRequest, request: Request) -> dict:
     #     nhiều tài khoản / biến thể `+tag` cùng trỏ về một nạn nhân. Bị chặn ở đây thì im lặng,
     #     không ghi nhật ký: nhật ký không được phình theo số yêu cầu của kẻ dội.
     ip_limit, ip_window = _FORGOT_PER_IP
-    if not ratelimit.allow(
-        f"forgot_password_ip:{client_ip(request) or 'unknown'}", limit=ip_limit, window_sec=ip_window
+    visitor_ip = rate_limit_ip(request)
+    if visitor_ip and not ratelimit.allow(
+        f"forgot_password_ip:{visitor_ip}", limit=ip_limit, window_sec=ip_window
     ):
         return generic
 
