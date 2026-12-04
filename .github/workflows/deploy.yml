@@ -32,6 +32,9 @@ jobs:
   gate:
     name: Gate — webapp test + build, API khởi động được, test lõi (chặn TRƯỚC khi build/deploy)
     runs-on: ubuntu-latest
+    # Giới hạn thời gian cho TỪNG job: workflow này giữ khoá `deploy-production`, nên một job
+    # treo (mặc định GitHub cho chạy tới 6 giờ) sẽ chặn mọi lượt deploy sau nó.
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -53,10 +56,17 @@ jobs:
       - name: Webapp — cài, test, build
         run: cd client/webapp && npm ci && npm test && npm run build
       - name: Cache ephemeris (skyfield DE440s ~32 MB — khỏi tải lại từ NASA mỗi lần chạy)
+        id: ephemeris
         uses: actions/cache@v4
         with:
           path: data/ephemeris
-          key: ephemeris-de440s-v1
+          key: ephemeris-de440s-v2
+      # Kho đệm trống (lượt đầu trên một nhánh, hoặc sau 7 ngày không ai chạy) → tải ở đây, có
+      # thử lại và kiểm mã băm. Thiếu bước này thì skyfield tự tải GIỮA lúc chạy test, không
+      # giới hạn thời gian: NASA chậm là cổng đỏ với 4 test hỏng trông như lỗi code.
+      - name: Tải ephemeris khi kho đệm trống (thử lại + kiểm mã băm)
+        if: steps.ephemeris.outputs.cache-hit != 'true'
+        run: bash scripts/ci/fetch_ephemeris.sh
       - name: Smoke + gate tests (import api.main + bộ test không cần dữ liệu gitignore — bắt buộc pass)
         env:
           YI_PROJECT_ROOT: ${{ github.workspace }}
@@ -66,6 +76,7 @@ jobs:
     name: Build + push image to GHCR
     needs: gate
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       packages: write
@@ -110,6 +121,9 @@ jobs:
     name: Deploy to VPS (via Tailscale)
     needs: build-and-push
     runs-on: ubuntu-latest
+    # Tệ nhất theo cấu hình thử lại bên dưới: deploy 4 lần × 8 phút + kiểm sức khoẻ 3 lần × 5 phút
+    # ≈ 50 phút. Đặt 60 để không cắt ngang một lượt đang thử lại hợp lệ.
+    timeout-minutes: 60
     steps:
       - name: Checkout (need docker-compose.prod.yml + deploy/remote_deploy.sh)
         uses: actions/checkout@v4

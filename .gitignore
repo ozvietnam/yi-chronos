@@ -143,3 +143,27 @@ id_ed25519.*
 /data/research_external/PIKE-RAG/
 # ─── Bản luận giải sinh ra cho từng người dùng — dữ liệu cá nhân, KHÔNG vào kho công khai ───
 /data/user_publications/
+
+# ─── Loại tệp dễ mang dữ liệu thật hoặc khoá — chặn ở MỌI thư mục (soát 2026-12-04) ───
+# Trước đây chỉ `*.sqlite3` và `data/*.db` bị chặn: `foo.db`, `dump.sqlite`, `backup.sql`,
+# `secrets.zip`, `.env.production` đều lọt `git add -A` của auto-sync.
+# KHÔNG chặn `*.sql` nói chung: db/postgres/schema.sql và engine/atomization/schema*.sql là mã nguồn.
+*.db
+*.sqlite
+*.dump
+*.sql.gz
+*dump*.sql
+*backup*.sql
+/*.sql
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+**/keys.json
+# Tệp nén ở gốc repo (bản sao lưu, gói xuất tay)
+/*.zip
+/*.tar
+/*.tar.gz
+/*.tgz
+/*.7z
+/*.rar

@@ -1,3 +1,6 @@
+tests/test_auth_forgot_password.py
+tests/test_auth_hardening.py
+tests/test_autosync_guard.py
 tests/test_bat_tu_alpha_layers.py
 tests/test_bat_tu_auspicious_event.py
 tests/test_bat_tu_cach_cuc.py
@@ -38,6 +41,7 @@ tests/test_family_system.py
 tests/test_gender_lens.py
 tests/test_gia_dao_luan_con.py
 tests/test_gps_engine.py
+tests/test_guest_throttle.py
 tests/test_ha_lac.py
 tests/test_ha_lac_luan_giai.py
 tests/test_hermes_guard.py

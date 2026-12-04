@@ -19,6 +19,16 @@ REPO="/Users/ozvietnamdesktop/Desktop/yi"
 DEBOUNCE="${DEBOUNCE_SECONDS:-120}"
 LOG="${AUTO_SYNC_LOG:-$HOME/.local/state/yi-chronos-autosync.log}"
 
+# Tên tệp MỚI mà auto-sync không bao giờ tự đưa vào kho (tầng 2 — tầng 1 là .gitignore).
+# Hai biến này được tests/test_autosync_guard.py đọc và thử với `grep -iE`: sửa mẫu thì chạy test.
+#   - khoá/chứng thư, tệp tên có secret/credential/token, *_keys.json, keys.json, auth.json
+#   - cơ sở dữ liệu và bản kết xuất: .db .sqlite .sqlite3 (+ -wal/-shm/-journal) .dump .sql.gz,
+#     *dump*.sql, *backup*.sql, và .sql nằm ngay gốc repo (schema.sql trong thư mục con thì được)
+#   - .env và .env.<bất kỳ> (trừ các tệp mẫu ở AUTO_SYNC_ALLOW_RE)
+#   - tệp nén nằm ngay gốc repo
+AUTO_SYNC_BLOCK_RE='\.(pem|key|p12|pfx|keystore|jks)$|(^|/)(id_rsa|id_dsa|id_ecdsa|id_ed25519|\.htpasswd|\.netrc|auth\.json|keys\.json|.*secret.*\.(json|ya?ml|txt|env|ini|toml)|.*credential.*\.(json|ya?ml)|.*token.*\.(json|txt)|.*[_-]keys?\.json)|\.(db|sqlite|sqlite3)(-wal|-shm|-journal)?$|\.dump$|\.sql\.gz$|(^|/)[^/]*(dump|backup)[^/]*\.sql$|^[^/]+\.sql$|(^|/)\.env(\.[^/]+)?$|^[^/]+\.(zip|tar|tar\.gz|tgz|7z|rar)$'
+AUTO_SYNC_ALLOW_RE='(^|/)\.env\.(example|sample|template)$'
+
 mkdir -p "$(dirname "$LOG")"
 
 log() {
@@ -44,7 +54,7 @@ commit_and_push() {
   # khi sửa file code đã track (vd token_utils.py). Trúng → BỎ staged + STOP (để anh
   # xử tay: gitignore/xoá), KHÔNG commit/push. Tầng 2 = pattern trong .gitignore.
   local _secret_hits
-  _secret_hits=$(git diff --cached --name-only --diff-filter=A | grep -iE '\.(pem|key|p12|pfx|keystore|jks)$|(^|/)(id_rsa|id_dsa|id_ecdsa|id_ed25519|\.htpasswd|\.netrc|auth\.json|.*secret.*\.(json|ya?ml|txt|env|ini|toml)|.*credential.*\.(json|ya?ml)|.*token.*\.(json|txt)|.*[_-]keys?\.json)' || true)
+  _secret_hits=$(git diff --cached --name-only --diff-filter=A | grep -iE "$AUTO_SYNC_BLOCK_RE" | grep -ivE "$AUTO_SYNC_ALLOW_RE" || true)
   if [ -n "$_secret_hits" ]; then
     log "⛔ ABORT auto-sync: file NHẠY CẢM trong staging — KHÔNG commit/push:"
     printf '%s\n' "$_secret_hits" | while IFS= read -r _f; do [ -n "$_f" ] && log "      $_f"; done

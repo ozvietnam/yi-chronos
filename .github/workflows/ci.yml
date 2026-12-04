@@ -9,6 +9,7 @@ jobs:
   test:
     name: Webapp (test + build) + cổng kiểm tra API
     runs-on: ubuntu-latest
+    timeout-minutes: 25   # bình thường ~8 phút; mặc định của GitHub là 6 GIỜ
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,10 +34,17 @@ jobs:
       - name: Webapp — cài, test, build
         run: cd client/webapp && npm ci && npm test && npm run build
       - name: Cache ephemeris (skyfield DE440s ~32 MB — khỏi tải lại từ NASA mỗi lần chạy)
+        id: ephemeris
         uses: actions/cache@v4
         with:
           path: data/ephemeris
-          key: ephemeris-de440s-v1
+          key: ephemeris-de440s-v2
+      # Kho đệm trống (lượt đầu trên một nhánh, hoặc sau 7 ngày không ai chạy) → tải ở đây, có
+      # thử lại và kiểm mã băm. Thiếu bước này thì skyfield tự tải GIỮA lúc chạy test, không
+      # giới hạn thời gian: NASA chậm là cổng đỏ với 4 test hỏng trông như lỗi code.
+      - name: Tải ephemeris khi kho đệm trống (thử lại + kiểm mã băm)
+        if: steps.ephemeris.outputs.cache-hit != 'true'
+        run: bash scripts/ci/fetch_ephemeris.sh
       - name: Smoke + gate tests (BẮT BUỘC pass — cùng một cổng với deploy.yml)
         env:
           YI_PROJECT_ROOT: ${{ github.workspace }}

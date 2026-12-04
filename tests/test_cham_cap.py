@@ -173,9 +173,23 @@ def test_la_lanh_ra_cap_thap():
     assert r["cap_do"] <= 2
 
 
+# Lá ra cấp 4 (quét 352 lá 1980–1984, ngày 2026-12-04: 6 lá cấp 4 — 5 lá theo lõi Tử Vi, lá cuối
+# theo lõi Bát Tự). 5 lá mẫu trong `_BIRTHS` chỉ lên tới cấp 3, nên trước đó test bên dưới không
+# kiểm được lá nào.
+_HIGH_LEVEL_BIRTHS = [
+    "1980-02-04T00:00",
+    "1981-01-09T18:00",
+    "1981-05-08T00:00",
+    "1982-07-24T18:00",
+    "1982-09-30T06:00",
+    "1984-01-19T06:00",
+]
+
+
 def test_cap_cao_can_core_signal():
     """KHÔNG lá nào ra L4/L5 mà thiếu tín hiệu CORE cấu trúc (đọc qua _factors)."""
-    for birth in _BIRTHS:
+    checked = 0
+    for birth in _BIRTHS + _HIGH_LEVEL_BIRTHS:
         r = _run(birth)
         if r["cap_do"] >= 4:
             f = r["_factors"]
@@ -184,6 +198,11 @@ def test_cap_cao_can_core_signal():
                 f["tu_sat_o_phu_the"] and f["pt_hoa_ky"] and f["pt_so_sat"] >= 2)
             assert core_bt or core_tv, \
                 f"{birth}: L{r['cap_do']} nhưng thiếu core signal cấu trúc"
+            checked += 1
+    assert checked, (
+        "không lá mẫu nào còn ra cấp 4–5 nên test này không kiểm được gì — "
+        "thang chấm đã đổi? tìm lá mẫu cấp cao khác cho _HIGH_LEVEL_BIRTHS"
+    )
 
 
 # --------------------------------------------------------------------------- #

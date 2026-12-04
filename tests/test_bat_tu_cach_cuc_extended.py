@@ -180,10 +180,9 @@ def test_hoa_khi_blocked_by_khac():
     counts = {"mộc": 3.5, "hỏa": 0.5, "thổ": 4.5, "kim": 0.0, "thủy": 0.5}
     dist = {"visible": {}, "hidden": {}}
     result = detect_extreme_pattern(pillars, "Giáp", counts, dist, 0.0)
-    # mộc 3.5/9 = 39% > 20% → should NOT hóa
-    if result and result.get("pattern_type") == "hoa":
-        # If still detected, confidence should be low
-        assert result.get("confidence") in {"low", "medium"}
+    # mộc 3.5/9 = 39% > 20% → KHÔNG hóa. (Trước 2026-12-04 test chỉ assert bên trong một nhánh
+    # `if` không bao giờ xảy ra, nên bỏ hẳn điều kiện chặn này đi test vẫn xanh.)
+    assert result is None or result.get("pattern_type") != "hoa"
 
 
 # ─── Tòng cách tests ────────────────────────────────────────────────────────

@@ -5,8 +5,16 @@ từ FastAPI 0.137 mỗi `include_router` chỉ còn là MỘT nút trong `app.r
 phẳng từng route), nên cùng một bộ mã cho 526 trên máy dev (0.136.1) và 348 trên máy chủ thật
 (0.137.1) — đo 2026-12-04. Số đường dẫn trong OpenAPI thì giống nhau ở cả hai bản (485), và
 việc đối chiếu từng router với OpenAPI thì không cần con số nào cả.
+
+Bản kê từng endpoint nằm ở tests/api_route_inventory.txt (mỗi dòng: `PHƯƠNG-THỨC /đường-dẫn`).
+Thêm hoặc bỏ endpoint CÓ CHỦ ĐÍCH thì ghi lại bản kê rồi commit cùng thay đổi:
+
+    YI_UPDATE_ROUTE_INVENTORY=1 .venv/bin/python3 -m pytest tests/test_route_inventory.py -q
 """
 from __future__ import annotations
+
+import os
+from pathlib import Path
 
 import pytest
 from fastapi.routing import APIRoute
@@ -35,9 +43,12 @@ _ROUTERS = {
     "tu_vi_routes": api.tu_vi_routes.router,
 }
 
-# Sàn cho tổng số đường dẫn (hiện 485). Cố ý bỏ hơn chục endpoint thì hạ con số này trong
-# cùng commit — để lần mất endpoint NGOÀI ý muốn không lọt qua.
-_MIN_API_PATHS = 470
+_INVENTORY = Path(__file__).with_name("api_route_inventory.txt")
+_HTTP_METHODS = {"get", "post", "put", "patch", "delete", "head", "options"}
+_UPDATE_HINT = (
+    "Nếu là thay đổi CÓ CHỦ ĐÍCH, ghi lại bản kê rồi commit cùng thay đổi:\n"
+    "    YI_UPDATE_ROUTE_INVENTORY=1 .venv/bin/python3 -m pytest tests/test_route_inventory.py -q"
+)
 
 
 @pytest.fixture(scope="module")
@@ -45,9 +56,53 @@ def api_paths() -> dict:
     return app.openapi()["paths"]
 
 
-def test_api_did_not_lose_a_chunk_of_its_endpoints(api_paths):
-    assert len(api_paths) >= _MIN_API_PATHS, (
-        f"OpenAPI chỉ còn {len(api_paths)} đường dẫn (sàn {_MIN_API_PATHS}) — mất router hoặc một loạt endpoint?"
+def _served(api_paths: dict) -> set[str]:
+    return {
+        f"{method.upper()} {path}"
+        for path, operations in api_paths.items()
+        for method in operations
+        if method in _HTTP_METHODS
+    }
+
+
+def _listed() -> set[str]:
+    lines = (line.strip() for line in _INVENTORY.read_text(encoding="utf-8").splitlines())
+    return {line for line in lines if line and not line.startswith("#")}
+
+
+@pytest.fixture(scope="module")
+def inventory(api_paths) -> tuple[set[str], set[str]]:
+    """(endpoint app đang phục vụ, endpoint ghi trong bản kê)."""
+    served = _served(api_paths)
+    if os.environ.get("YI_UPDATE_ROUTE_INVENTORY") == "1":
+        if os.environ.get("CI") == "true":
+            pytest.fail("không ghi lại bản kê trên CI — bản kê phải được commit từ máy người sửa")
+        _INVENTORY.write_text(
+            "# Bản kê endpoint của API — do tests/test_route_inventory.py ghi, đừng sửa tay.\n"
+            "# Ghi lại: YI_UPDATE_ROUTE_INVENTORY=1 .venv/bin/python3 -m pytest tests/test_route_inventory.py -q\n"
+            + "".join(f"{line}\n" for line in sorted(served, key=lambda item: item.split(" ", 1)[::-1])),
+            encoding="utf-8",
+        )
+    return served, _listed()
+
+
+def test_no_endpoint_was_lost(inventory):
+    """Mất dù chỉ MỘT endpoint là đỏ — kể cả khi có endpoint mới bù vào cho đủ số."""
+    served, listed = inventory
+    lost = sorted(listed - served)
+    assert not lost, (
+        f"{len(lost)} endpoint có trong bản kê nhưng app không còn phục vụ:\n  "
+        + "\n  ".join(lost[:40]) + f"\n{_UPDATE_HINT}"
+    )
+
+
+def test_every_endpoint_is_listed(inventory):
+    """Endpoint mới phải vào bản kê ngay — không thì lần sau nó biến mất sẽ không ai hay."""
+    served, listed = inventory
+    unlisted = sorted(served - listed)
+    assert not unlisted, (
+        f"{len(unlisted)} endpoint mới chưa có trong bản kê:\n  "
+        + "\n  ".join(unlisted[:40]) + f"\n{_UPDATE_HINT}"
     )
 
 
@@ -69,7 +124,8 @@ def test_the_router_list_above_matches_what_main_mounts():
     from pathlib import Path
 
     source = Path(api.main.__file__).read_text(encoding="utf-8")
-    mounted = re.findall(r"^app\.include_router\((\w+)", source, flags=re.MULTILINE)
+    # cho phép thụt dòng (router gắn bên trong một khối `if`/`try` vẫn là gắn thật)
+    mounted = re.findall(r"^[ \t]*app\.include_router\((\w+)", source, flags=re.MULTILINE)
     assert len(mounted) == len(_ROUTERS), (
         f"api/main.py gắn {len(mounted)} router ({mounted}) nhưng test đang kê {len(_ROUTERS)}"
     )
