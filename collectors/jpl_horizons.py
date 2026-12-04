@@ -164,15 +164,34 @@ def _query_all(timestamp: datetime) -> dict[str, object]:
     }
 
 
+_STALE_MAX_AGE_S = 30 * 86400   # số thật cũ quá 30 ngày thì thà dùng xấp xỉ cục bộ
+
+
+def _last_good_now(now: datetime) -> dict[str, object] | None:
+    """Số thật lần gần nhất (gắn nhãn cũ) để dùng tạm khi NASA lỗi — nếu còn đủ gần "bây giờ".
+
+    Chặn theo mốc thời gian của chính dữ liệu: tệp do bản code trước 2026-12-04 ghi có thể là
+    bầu trời của một ngày sinh cách đây hàng chục năm.
+    """
+    cached = _read_cache()
+    if not cached or not cached.get("planets"):
+        return None
+    try:
+        own_time = datetime.fromisoformat(str(cached["timestamp_utc"]).replace("Z", "+00:00"))
+        if abs((now - own_time).total_seconds()) > _STALE_MAX_AGE_S:
+            return None
+    except (KeyError, ValueError, TypeError):
+        return None
+    cached.pop("cached_at", None)
+    cached["stale"] = True
+    return cached
+
+
 def _fetch_now(now: datetime) -> dict[str, object]:
     try:
         result = _query_all(now)
     except Exception:
-        cached = _read_cache()
-        if cached and cached.get("planets"):
-            cached["stale"] = True
-            return cached
-        return _fallback_positions(now)
+        return _last_good_now(now) or _fallback_positions(now)
     try:
         _write_cache(result)
     except OSError:

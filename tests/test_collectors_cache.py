@@ -185,6 +185,20 @@ def test_jpl_outage_with_cache_serves_last_good_marked_stale(jpl_env):
     assert result["stale"] is True
     assert result["source"] == "NASA/JPL Horizons"    # số thật lần trước, gắn nhãn cũ
     assert result["planets"] == good["planets"]
+    assert "cached_at" not in result                  # trường nội bộ của tệp đệm không lọt ra API
+
+
+def test_jpl_outage_ignores_cache_holding_a_far_away_date(jpl_env):
+    """Tệp do bản code cũ ghi có thể là bầu trời của một ngày sinh → không dùng làm "bây giờ"."""
+    jpl.get_planet_positions()
+    jpl_env["new_worker"]()
+    cached = json.loads(jpl.CACHE_PATH.read_text())
+    cached["timestamp_utc"] = "1988-06-05T16:30:00Z"
+    jpl.CACHE_PATH.write_text(json.dumps(cached))
+    jpl_env["down"] = True
+    result = jpl.get_planet_positions()
+    assert result["source"] == "LOCAL_FALLBACK" and result["stale"] is True
+    assert result["timestamp_utc"] != "1988-06-05T16:30:00Z"
 
 
 def test_jpl_outage_for_explicit_timestamp_never_returns_other_days_sky(jpl_env):
