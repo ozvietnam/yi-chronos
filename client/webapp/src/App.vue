@@ -6,6 +6,7 @@ import NavDropdown from "./components/NavDropdown.vue";
 import UserBadge from "./components/UserBadge.vue";
 import OnboardingModal from "./components/OnboardingModal.vue";
 import { rememberActiveTab, takeTabToRestore } from "./lib/chunkReload.js";
+import { shouldRefreshUniverse } from "./utils/universeRefresh.js";
 const AdminPanel = defineAsyncComponent(() => import("./components/AdminPanel.vue"));
 const HermesAdminPanel = defineAsyncComponent(() => import("./components/HermesAdminPanel.vue"));
 const MyPublicationsPanel = defineAsyncComponent(() => import("./components/MyPublicationsPanel.vue"));
@@ -240,6 +241,8 @@ let clockTimer;
 let universeRefreshTimer;
 // Mốc (ms) lần gần nhất gọi loadUniverse — để chỉ làm mới khi đang xem tab Vũ trụ và đã tới hạn.
 let lastUniverseLoadAt = 0;
+// Lượt gần nhất có hỏng không — hỏng thì thử lại ở mọi mục (xem utils/universeRefresh.js).
+let lastUniverseLoadFailed = false;
 const UNIVERSE_REFRESH_MS = 120000;
 const UNIVERSE_REFRESH_CHECK_MS = 30000;
 
@@ -300,7 +303,9 @@ async function loadUniverse() {
     ]);
     universe.value = universePayload;
     activeRuleset.value = rulesetPayload;
+    lastUniverseLoadFailed = false;
   } catch (err) {
+    lastUniverseLoadFailed = true;
     error.value = "Không thể tải Trạng thái vũ trụ. Hãy kiểm tra backend FastAPI.";
   } finally {
     loadingUniverse.value = false;
@@ -308,10 +313,17 @@ async function loadUniverse() {
 }
 
 // Chỉ làm mới dữ liệu vũ trụ khi người dùng đang xem tab Vũ trụ và trang đang hiện;
-// các tab khác không dùng dữ liệu này nên không cần gọi API nền suốt đời trang.
+// các tab khác không dùng dữ liệu này nên không cần gọi API nền suốt đời trang. Ngoại lệ: lượt
+// trước hỏng thì thử lại ở mọi mục, vì dòng báo lỗi và nhãn phái ở đầu trang hiện ở mọi mục.
 function refreshUniverseIfNeeded() {
-  if (activeMainTab.value !== "universe" || document.hidden) return;
-  if (Date.now() - lastUniverseLoadAt >= UNIVERSE_REFRESH_MS) loadUniverse();
+  const due = shouldRefreshUniverse({
+    onUniverseTab: activeMainTab.value === "universe",
+    pageHidden: document.hidden,
+    lastLoadFailed: lastUniverseLoadFailed,
+    msSinceLastLoad: Date.now() - lastUniverseLoadAt,
+    refreshMs: UNIVERSE_REFRESH_MS,
+  });
+  if (due) loadUniverse();
 }
 watch(activeMainTab, refreshUniverseIfNeeded);
 
