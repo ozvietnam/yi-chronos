@@ -6,9 +6,7 @@ import os
 import threading
 import time
 from datetime import datetime, timezone
-from http.client import HTTPException
 from pathlib import Path
-from urllib.error import URLError
 from urllib.request import urlopen
 
 NOAA_KP_URL = "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json"
@@ -19,9 +17,17 @@ CACHE_PATH = Path("data/cache/noaa_kp.json")
 _KP_TTL_S = 300       # kết quả tốt: dùng lại 5 phút
 _FAIL_TTL_S = 60      # NOAA đang lỗi: 1 phút sau mới thử lại
 _LAST_GOOD_MAX_AGE_S = 24 * 3600   # NOAA lỗi kéo dài: số thật cũ quá 1 ngày không còn là "hiện tại"
+# Kp ra 3 giờ/lần. Dòng mới nhất mà đo từ hơn 12 giờ trước nghĩa là bảng của NOAA đang đứng yên
+# (NOAA vẫn trả HTTP 200) — vẫn là số của NOAA nhưng phải gắn nhãn cũ, không hiện như số hiện tại.
+_OBSERVED_MAX_AGE_S = 12 * 3600
 _kp_memo: tuple[float, dict[str, object]] | None = None   # (hạn theo đồng hồ đơn điệu, kết quả) — riêng từng worker
 _kp_lock = threading.Lock()
 _monotonic = time.monotonic   # gọi qua tên riêng để test tua đồng hồ mà không đụng `time` của cả tiến trình
+
+
+def _utcnow() -> datetime:
+    """Giờ UTC hiện tại, không kèm múi giờ — cùng dạng với mốc đo trong bảng của NOAA."""
+    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
 def _read_cache() -> dict[str, object] | None:
@@ -46,7 +52,7 @@ def _valid_kp(value: object) -> float | None:
         return None
     try:
         kp = float(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):   # OverflowError: số nguyên quá lớn để đổi sang số thực
         return None
     return kp if math.isfinite(kp) and 0.0 <= kp <= 9.0 else None
 
@@ -57,10 +63,11 @@ def _observed_time(value: object) -> datetime | None:
         return None
     try:
         parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
-    except ValueError:
+        if parsed.tzinfo is not None:
+            # mốc sát năm 1 hoặc năm 9999 kèm múi giờ: đổi sang UTC ném OverflowError
+            parsed = parsed.astimezone(timezone.utc).replace(tzinfo=None)
+    except (ValueError, OverflowError):
         return None
-    if parsed.tzinfo is not None:
-        parsed = parsed.astimezone(timezone.utc).replace(tzinfo=None)
     return parsed
 
 
@@ -95,16 +102,27 @@ def _parse_latest(rows: object) -> tuple[float, str]:
     return best[2], best[3]
 
 
+def _age_seconds(cached: dict[str, object]) -> float | None:
+    """Tuổi của tệp đệm (giây) theo mốc `fetched_at` của nó; mốc thiếu hoặc hỏng → None.
+
+    Tệp đệm là dữ liệu đọc từ đĩa nên không được tin: số nguyên khổng lồ làm `float()` ném
+    OverflowError (trước đây thành lỗi 500 kéo dài tới khi có người xoá tệp), còn NaN thì lọt
+    qua mọi phép so sánh (số từ nhiều năm trước vẫn được coi là "chưa quá 1 ngày").
+    """
+    try:
+        fetched_at = float(cached.get("fetched_at"))
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return time.time() - fetched_at if math.isfinite(fetched_at) else None
+
+
 def _last_good() -> dict[str, object] | None:
     """Số thật lần gần nhất (gắn nhãn cũ) để dùng tạm khi NOAA lỗi — nếu chưa quá 1 ngày."""
     cached = _read_cache()
     if not cached or _valid_kp(cached.get("kp_index")) is None:
         return None
-    try:
-        age = time.time() - float(cached["fetched_at"])
-    except (KeyError, TypeError, ValueError):
-        return None
-    if abs(age) > _LAST_GOOD_MAX_AGE_S:
+    age = _age_seconds(cached)
+    if age is None or abs(age) > _LAST_GOOD_MAX_AGE_S:
         return None
     cached["stale"] = True
     return cached
@@ -115,8 +133,9 @@ def _fetch_current_kp(timeout: float) -> dict[str, object]:
         with urlopen(NOAA_KP_URL, timeout=timeout) as response:
             rows = json.loads(response.read().decode("utf-8"))
         kp_index, observed_at = _parse_latest(rows)
-    except (OSError, URLError, HTTPException, ValueError, IndexError, KeyError, TypeError):
-        # HTTPException: NOAA ngắt giữa chừng (IncompleteRead, BadStatusLine) — không thuộc OSError
+    except Exception:
+        # Bắt rộng có chủ ý: Kp chỉ là một ô phụ trên trang, không lỗi nào của nguồn ngoài (mạng,
+        # NOAA ngắt giữa chừng, JSON lồng quá sâu, dạng dữ liệu lạ…) được phép thành lỗi 500.
         return _last_good() or {
             "kp_index": 2.0,
             "observed_at": None,
@@ -124,11 +143,12 @@ def _fetch_current_kp(timeout: float) -> dict[str, object]:
             "stale": True,
             "fetched_at": int(time.time()),
         }
+    measured = _observed_time(observed_at)
     payload: dict[str, object] = {
         "kp_index": kp_index,
         "observed_at": observed_at,
         "source": "NOAA_SWPC",
-        "stale": False,
+        "stale": measured is not None and (_utcnow() - measured).total_seconds() > _OBSERVED_MAX_AGE_S,
         "fetched_at": int(time.time()),
     }
     try:
@@ -143,11 +163,8 @@ def _shared_cache() -> tuple[dict[str, object], float] | None:
     cached = _read_cache()
     if not cached or cached.get("stale") is not False or _valid_kp(cached.get("kp_index")) is None:
         return None
-    try:
-        age = time.time() - float(cached["fetched_at"])
-    except (KeyError, ValueError, TypeError):
-        return None
-    if not 0 <= age < _KP_TTL_S:
+    age = _age_seconds(cached)
+    if age is None or not 0 <= age < _KP_TTL_S:
         return None
     return cached, _KP_TTL_S - age
 

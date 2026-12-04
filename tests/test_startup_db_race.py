@@ -49,17 +49,82 @@ def test_other_errors_are_not_swallowed(monkeypatch):
     assert len(calls) == 1        # lỗi thật thì báo ngay, không thử lại
 
 
-def test_gives_up_after_the_last_attempt(monkeypatch):
+def _locked() -> OperationalError:
+    return OperationalError("CREATE TABLE gps_prediction (...)", {}, sqlite3.OperationalError("database is locked"))
+
+
+class _FakeTime:
+    """Đồng hồ + lệnh chờ giả: `sleep` chỉ tua đồng hồ, nên test "chờ" 20 giây mà không tốn giây nào."""
+
+    def __init__(self) -> None:
+        self.now = 500.0
+        self.sleeps: list[float] = []
+
+    def clock(self) -> float:
+        return self.now
+
+    def sleep(self, seconds: float) -> None:
+        self.sleeps.append(seconds)
+        self.now += seconds
+
+
+def test_database_is_locked_is_retried_too(monkeypatch):
+    """Worker khác đang giữ khoá ghi lúc tạo bảng: chờ rồi thử lại, không sập."""
     calls = []
 
     def fake_init_db():
         calls.append(1)
+        if len(calls) <= 2:
+            raise _locked()
+
+    monkeypatch.setattr(main_module, "init_db", fake_init_db)
+    main_module._init_db_startup(pause_s=0)
+    assert len(calls) == 3
+
+
+def test_keeps_trying_well_past_five_attempts(monkeypatch):
+    """Đo với đĩa chậm (mỗi CREATE TABLE ~0,6 s): 5 lần thử như trước là không đủ, 14/18 worker
+    vẫn chết. Nay thử theo tổng thời gian."""
+    fake, calls = _FakeTime(), []
+
+    def fake_init_db():
+        calls.append(1)
+        if len(calls) <= 11:
+            raise _already_exists()
+
+    monkeypatch.setattr(main_module, "init_db", fake_init_db)
+    main_module._init_db_startup(clock=fake.clock, sleep=fake.sleep)
+    assert len(calls) == 12
+    # nghỉ dài dần rồi dừng ở mức trần — không nghỉ mỗi lần một lâu hơn mãi
+    assert fake.sleeps == [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.0, 2.0, 2.0]
+
+
+def test_gives_up_when_the_time_budget_is_spent(monkeypatch):
+    fake, calls = _FakeTime(), []
+
+    def fake_init_db():
+        calls.append(1)
+        fake.now += 0.5                    # mỗi lượt tạo bảng hỏng cũng tốn thời gian thật
         raise _already_exists()
 
     monkeypatch.setattr(main_module, "init_db", fake_init_db)
+    started = fake.now
     with pytest.raises(OperationalError):
-        main_module._init_db_startup(attempts=4, pause_s=0)
-    assert len(calls) == 4
+        main_module._init_db_startup(budget_s=20.0, clock=fake.clock, sleep=fake.sleep)
+    assert len(calls) > 5
+    assert fake.now - started <= 20.0      # không bao giờ ngủ quá hạn
+    assert fake.now - started > 20.0 - 2.5 # …nhưng dùng gần hết hạn rồi mới bỏ cuộc
+
+
+def test_time_budget_stays_far_below_the_gunicorn_worker_timeout():
+    """Trong lúc chờ, worker không gửi nhịp tim cho gunicorn: chờ lâu hơn `timeout` là bị giết."""
+    import inspect
+    import runpy
+    from pathlib import Path
+
+    budget = inspect.signature(main_module._init_db_startup).parameters["budget_s"].default
+    gunicorn_conf = runpy.run_path(str(Path(main_module.__file__).resolve().parents[1] / "gunicorn.conf.py"))
+    assert 10 <= budget <= gunicorn_conf["timeout"] / 3
 
 
 def _create_schema_like_a_worker(db_url: str, start, results) -> None:

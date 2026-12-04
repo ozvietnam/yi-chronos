@@ -1,6 +1,8 @@
 <script setup>
 import { computed } from "vue";
 
+import { kpMetric } from "../utils/spaceWeather.js";
+
 const props = defineProps({
   universe: {
     type: Object,
@@ -13,11 +15,7 @@ const props = defineProps({
 });
 
 const headlineMetrics = computed(() => [
-  {
-    label: "Kp",
-    value: props.universe?.space_weather?.kp_index ?? "--",
-    note: "địa từ"
-  },
+  kpMetric(props.universe?.space_weather),
   {
     label: "Trăng",
     value: props.universe ? `${Math.round(props.universe.moon_phase.illumination * 100)}%` : "--",

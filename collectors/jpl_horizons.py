@@ -55,6 +55,8 @@ def _query_planet(planet_id: str, timestamp: datetime, timeout: float = 10.0) ->
     columns = [part.strip() for part in rows[0].split(",")]
     x, y, z = (float(columns[index]) for index in (2, 3, 4))
     vx, vy, vz = (float(columns[index]) for index in (5, 6, 7))
+    if not all(math.isfinite(value) for value in (x, y, z, vx, vy, vz)):
+        raise ValueError("NASA trả toạ độ không phải số hữu hạn")   # NaN/vô cực không ghi được ra JSON hợp lệ
     distance = math.sqrt(x * x + y * y + z * z)
     longitude = (math.degrees(math.atan2(y, x)) + 360) % 360
     latitude = math.degrees(math.atan2(z, math.sqrt(x * x + y * y)))
@@ -105,7 +107,11 @@ def _fallback_positions(timestamp: datetime) -> dict[str, object]:
 # (đo trên máy chủ thật: 5,2–5,7 giây/lượt), trong khi 10 phút Sao Thủy mới đi ~0,03°.
 _NOW_TTL_S = 600      # kết quả tốt: dùng lại 10 phút
 _FAIL_TTL_S = 60      # NASA đang lỗi: 1 phút sau mới thử lại, không dội thêm
-_ROUND_DEADLINE_S = 25.0   # cả lượt 8 lời gọi (bình thường ~5,5 s); trước đây 10 s MỖI lời gọi → tệ nhất 80 s giữ luồng
+# Hạn MỀM cho cả lượt 8 lời gọi (bình thường ~5,5 s): quá hạn thì KHÔNG bắt đầu lời gọi mới, và
+# lời gọi đang chạy chỉ được chờ phần hạn còn lại. Đây là hạn chờ của socket chứ không phải hạn
+# cứng theo đồng hồ — NASA nhỏ giọt từng gói vẫn có thể kéo một lời gọi dài hơn. Trước đây mỗi lời
+# gọi được chờ riêng 10 s → tệ nhất 80 s giữ luồng.
+_ROUND_DEADLINE_S = 25.0
 _now_memo: tuple[float, dict[str, object]] | None = None   # (hạn theo đồng hồ đơn điệu, kết quả) — riêng từng worker
 _now_lock = threading.Lock()
 _monotonic = time.monotonic   # gọi qua tên riêng để test tua đồng hồ mà không đụng `time` của cả tiến trình
@@ -137,6 +143,38 @@ def _read_cache() -> dict[str, object] | None:
     return cached if isinstance(cached, dict) else None
 
 
+_VECTOR_KEYS = (
+    "x_au", "y_au", "z_au", "vx_au_per_day", "vy_au_per_day", "vz_au_per_day",
+    "distance_au", "ecliptic_longitude_deg", "ecliptic_latitude_deg",
+)
+
+
+def _finite_number(value: object) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:   # số nguyên khổng lồ trong tệp JSON
+        return False
+
+
+def _has_all_planets(cached: dict[str, object]) -> bool:
+    """Tệp đệm là dữ liệu đọc từ đĩa: chỉ dùng khi đủ 8 hành tinh đúng thứ tự, mọi số đều hữu hạn.
+
+    Thiếu kiểm tra này thì một tệp hỏng (rỗng danh sách, thiếu toạ độ) vẫn được phát ra như số
+    thật của NASA trong suốt 10 phút nó còn "mới".
+    """
+    planets = cached.get("planets")
+    if not isinstance(planets, list) or len(planets) != len(PLANETS):
+        return False
+    return all(
+        isinstance(planet, dict)
+        and planet.get("id") == spec["id"]
+        and all(_finite_number(planet.get(key)) for key in _VECTOR_KEYS)
+        for planet, spec in zip(planets, PLANETS)
+    )
+
+
 def _shared_now_cache(now: datetime) -> tuple[dict[str, object], float] | None:
     """Kết quả "bây giờ" do worker khác vừa lấy (tệp dùng chung) + số giây còn hạn.
 
@@ -146,6 +184,8 @@ def _shared_now_cache(now: datetime) -> tuple[dict[str, object], float] | None:
     """
     cached = _read_cache()
     if not cached or cached.get("stale") is not False or cached.get("source") != "NASA/JPL Horizons":
+        return None
+    if not _has_all_planets(cached):
         return None
     try:
         own_time = datetime.fromisoformat(str(cached["timestamp_utc"]).replace("Z", "+00:00"))
@@ -186,7 +226,7 @@ def _last_good_now(now: datetime) -> dict[str, object] | None:
     bầu trời của một ngày sinh cách đây hàng chục năm.
     """
     cached = _read_cache()
-    if not cached or not cached.get("planets"):
+    if not cached or not _has_all_planets(cached):
         return None
     try:
         own_time = datetime.fromisoformat(str(cached["timestamp_utc"]).replace("Z", "+00:00"))

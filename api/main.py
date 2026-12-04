@@ -126,13 +126,29 @@ from engine.transit_timeline import compute_transit_hits
 logger = logging.getLogger(__name__)
 
 
-def _init_db_startup(attempts: int = 5, pause_s: float = 0.25) -> None:
+# Lỗi của `init_db()` mà chờ một chút rồi thử lại là qua (xem `_init_db_startup`).
+_DB_INIT_RETRIABLE = ("already exists", "database is locked")
+
+
+def _init_db_startup(
+    budget_s: float = 20.0,
+    pause_s: float = 0.25,
+    max_pause_s: float = 2.0,
+    *,
+    clock=time.monotonic,
+    sleep=time.sleep,
+) -> None:
     """`init_db()` chịu được cảnh nhiều worker cùng tạo bảng lúc khởi động.
 
     Đo trên máy chủ thật 2026-12-04: 9 worker khởi động cùng lúc trên DB còn trống, worker
     thua cuộc nhận `table gps_prediction already exists` → lifespan hỏng → gunicorn master
     tắt hẳn → Docker phải dựng lại container (mỗi lần deploy đều sập 1 nhịp rồi mới lên).
-    `create_all` kiểm-rồi-mới-tạo, nên thử lại là qua: bảng nào có rồi thì bỏ qua.
+    `create_all` kiểm-rồi-mới-tạo, nên thử lại là qua: bảng nào có rồi thì bỏ qua. Worker khác
+    đang giữ khoá ghi (`database is locked`) cũng vậy.
+
+    Thử lại theo TỔNG THỜI GIAN chứ không theo số lần: đo với đĩa chậm (mỗi CREATE TABLE ~0,6 s)
+    thì 5 lần thử là không đủ, 14/18 worker vẫn chết. `budget_s` phải nhỏ hơn hẳn `timeout` của
+    gunicorn (180 s) — trong lúc chờ, worker không gửi nhịp tim cho tiến trình chủ.
 
     Vì sao DB lại trống sau MỖI lần deploy (gốc rễ, chưa sửa ở đây): docker-compose.prod.yml
     đặt `YI_CHRONOS_DATABASE_URL=sqlite:///Users/...` — 3 dấu gạch chéo = đường dẫn TƯƠNG ĐỐI,
@@ -140,15 +156,22 @@ def _init_db_startup(attempts: int = 5, pause_s: float = 0.25) -> None:
     container cũ. Sửa thành 4 gạch (`sqlite:////Users/...`) thì DB về volume; hàm này vẫn cần
     cho lần khởi động đầu và mỗi khi thêm bảng mới.
     """
-    for attempt in range(1, attempts + 1):
+    deadline = clock() + budget_s
+    attempt = 0
+    while True:
+        attempt += 1
         try:
             init_db()
             return
         except Exception as exc:
-            if "already exists" not in str(exc).lower() or attempt == attempts:
-                raise
-            logger.warning("init_db() đụng worker khác đang tạo bảng (lần %d/%d) — thử lại", attempt, attempts)
-            time.sleep(pause_s * attempt)
+            message = str(exc).lower()
+            if not any(marker in message for marker in _DB_INIT_RETRIABLE):
+                raise                                  # lỗi thật (không mở được tệp, hết đĩa…): báo ngay
+            pause = min(pause_s * attempt, max_pause_s)
+            if clock() + pause > deadline:
+                raise                                  # hết hạn chờ: để gunicorn báo lỗi khởi động như cũ
+            logger.warning("init_db() đụng worker khác đang tạo bảng (lần %d) — thử lại sau %.2f giây", attempt, pause)
+            sleep(pause)
 
 
 @asynccontextmanager
@@ -1187,20 +1210,26 @@ def compare_basic(request: CompareBasicRequest) -> dict[str, object]:
     )
     score += 1 if moon_status == "matched" else 0
 
-    earth_status = "matched" if earth else "unknown"
+    # NASA lỗi → collector trả vị trí XẤP XỈ cục bộ (`stale`): Trái Đất lệch tới 13°, hành tinh
+    # khác lệch 67–157° so với lịch thiên văn. Số đó không được ghi "matched", không cộng điểm
+    # tin cậy, và không in ra như một số đo.
+    earth_measured = bool(earth) and not planets.get("stale")
+    earth_status = "matched" if earth_measured else "unknown"
+    if earth_measured:
+        earth_detail = f"r={earth['distance_au']:.4f} AU, lon={earth['ecliptic_longitude_deg']:.2f}°"
+    elif earth:
+        earth_detail = "Chưa lấy được số liệu NASA lúc này — chưa đối chiếu được"
+    else:
+        earth_detail = "Không có dữ liệu Trái Đất"
     checks.append(
         {
             "id": "earth_position",
             "label": "Vector Trái Đất",
             "status": earth_status,
-            "detail": (
-                f"r={earth['distance_au']:.4f} AU, lon={earth['ecliptic_longitude_deg']:.2f}°"
-                if earth
-                else "Không có dữ liệu Trái Đất"
-            ),
+            "detail": earth_detail,
         }
     )
-    score += 1 if earth else 0
+    score += 1 if earth_measured else 0
 
     checks.append(
         {

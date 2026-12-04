@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 from starlette.applications import Starlette
-from starlette.responses import JSONResponse, Response, StreamingResponse
+from starlette.responses import JSONResponse, PlainTextResponse, Response, StreamingResponse
 from starlette.routing import Mount, Route
 
 import api.main as main_module
@@ -258,6 +258,32 @@ def test_real_app_stack_gzips_large_json():
     assert r.status_code == 200
     assert r.headers.get("content-encoding") == "gzip"
     assert r.json() == payload
+
+
+@pytest.mark.parametrize("size, encoding", [(1023, None), (1024, "gzip")])
+def test_real_app_compression_threshold_is_one_kilobyte(size, encoding):
+    """Ngưỡng gắn trên app thật (không phải mặc định của lớp): dưới 1 KB nén chỉ tốn CPU mà
+    gói tin không nhỏ đi."""
+    body = "x" * size
+
+    async def endpoint(_request):
+        return PlainTextResponse(body)
+
+    probe = Route("/__probe_gzip_size__", endpoint)
+    app.router.routes.insert(0, probe)
+    try:
+        r = TestClient(app).get("/__probe_gzip_size__", headers=GZIP)
+    finally:
+        app.router.routes.remove(probe)
+    assert r.status_code == 200 and r.text == body
+    assert r.headers.get("content-encoding") == encoding
+
+
+def test_health_check_is_served_plain():
+    """Câu trả lời của /api/health chỉ vài chục byte — Docker và Traefik hỏi liên tục."""
+    r = TestClient(app).get("/api/health", headers=GZIP)
+    assert r.status_code == 200 and r.json()["status"] == "ok"
+    assert "content-encoding" not in r.headers
 
 
 # ── Bản build thật (bỏ qua khi chưa `npm run build`) ─────────────────────────
