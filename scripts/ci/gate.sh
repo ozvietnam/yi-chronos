@@ -17,7 +17,7 @@ LIST="tests/gate_files.txt"
 # Số tệp trong danh sách — PHẢI khớp đúng. Thêm hay bớt một tệp thì sửa con số này trong cùng
 # commit: đổi con số là thao tác có chủ đích, còn danh sách bị cắt cụt hay rụng vài dòng do gộp
 # nhánh thì bị chặn ngay (trước đây để sàn 80 cho 88 tệp → rụng 8 tệp, 66 test, cổng vẫn xanh).
-EXPECTED_FILES=92
+EXPECTED_FILES=178
 
 # Trên CI bắt buộc đã build webapp: các test tích hợp về tệp tĩnh (trong đó có test chặn đọc
 # tệp ngoài thư mục web) tự bỏ qua khi thiếu dist — bỏ qua lặng lẽ trên CI nghĩa là không ai
@@ -35,10 +35,29 @@ if [ ! -s "$LIST" ]; then
   echo "::error::$LIST không tồn tại hoặc rỗng"
   exit 1
 fi
+# Mỗi dòng phải là MỘT tệp test đang tồn tại, không lặp. Các dòng được đưa nguyên cho pytest, nên
+# một tuỳ chọn (`--co`, `-k …`, `--deselect=…`) hay một node-id (`tệp::test`) lọt vào đây sẽ làm
+# cổng xanh trong khi số test thực chạy co lại — có khi bằng không — mà phép đếm tệp vẫn qua.
 FILES=()
 while IFS= read -r line; do
+  case "$line" in
+    tests/test_*.py) ;;
+    *)
+      echo "::error::$LIST: dòng không phải một tệp test (tests/test_*.py): '$line'"
+      exit 1
+      ;;
+  esac
+  if [ ! -f "$line" ]; then
+    echo "::error::$LIST: không có tệp '$line'"
+    exit 1
+  fi
   FILES+=("$line")
 done < <(grep -vE '^[[:space:]]*(#|$)' "$LIST" || true)
+DUPLICATES="$(printf '%s\n' "${FILES[@]:-}" | sort | uniq -d)"
+if [ -n "$DUPLICATES" ]; then
+  echo "::error::$LIST có dòng lặp (pytest chỉ chạy một lần nhưng phép đếm tính hai): $DUPLICATES"
+  exit 1
+fi
 if [ "${#FILES[@]}" -ne "$EXPECTED_FILES" ]; then
   echo "::error::$LIST có ${#FILES[@]} tệp nhưng scripts/ci/gate.sh ghi EXPECTED_FILES=$EXPECTED_FILES — danh sách bị cắt nhầm? Nếu thêm/bớt tệp có chủ đích thì sửa EXPECTED_FILES trong cùng commit."
   exit 1
@@ -50,15 +69,33 @@ trap 'rm -rf "$REPORT_DIR"' EXIT
 REPORT="$REPORT_DIR/gate-junit.xml"
 "$PY" -m pytest -q --tb=short -rs --junitxml="$REPORT" "${FILES[@]}"
 
-# Test bị bỏ qua (skip) vẫn làm pytest "xanh". Trên CI mọi điều kiện đều có đủ (đã build webapp,
-# Linux có fork và symlink), nên một test bị bỏ qua ở đó nghĩa là một phần cổng không còn kiểm gì.
-"$PY" - "$REPORT" "${CI:-}" <<'PYEOF'
+# pytest "xanh" chưa đủ — đọc lại báo cáo để chặn hai kiểu xanh giả:
+#  * Tệp trong danh sách mà không chạy test nào (test bị đổi tên nên không được nhận, hoặc bị loại
+#    bằng `-k`/`--deselect` qua pytest.ini hay PYTEST_ADDOPTS): tệp đó coi như đã rời cổng.
+#  * Test bị bỏ qua (skip). Trên CI mọi điều kiện đều có đủ (đã build webapp, Linux có fork và
+#    symlink), nên một test bị bỏ qua ở đó nghĩa là một phần cổng không còn kiểm gì.
+"$PY" - "$REPORT" "${CI:-}" "${FILES[@]}" <<'PYEOF'
 import sys
 import xml.etree.ElementTree as ET
 
-report, on_ci = sys.argv[1], sys.argv[2] == "true"
+report, on_ci, files = sys.argv[1], sys.argv[2] == "true", sys.argv[3:]
 root = ET.parse(report).getroot()
 cases = list(root.iter("testcase"))
+ran_modules = {case.get("classname") or "" for case in cases}
+
+
+def ran_a_test(path):
+    module = path[: -len(".py")].replace("/", ".")      # tests/test_x.py → tests.test_x
+    return any(name == module or name.startswith(module + ".") for name in ran_modules)
+
+
+idle = [path for path in files if not ran_a_test(path)]
+if idle:
+    print(f"::error::{len(idle)} tệp trong danh sách cổng không chạy test nào:")
+    for path in idle:
+        print("  -", path)
+    sys.exit(1)
+
 skipped = [
     f"{case.get('classname')}::{case.get('name')} — {(node.get('message') or '').strip()}"
     for case in cases

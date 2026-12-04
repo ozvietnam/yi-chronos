@@ -52,5 +52,5 @@ jobs:
       - name: Run pytest (toàn bộ — chỉ thông tin, chưa chặn vì một số test cần môi trường/dữ liệu riêng)
         env:
           YI_PROJECT_ROOT: ${{ github.workspace }}
-        run: python -m pytest tests/ -q --tb=short 2>&1 || true
+        run: python -m pytest tests/ -q --tb=short -rs 2>&1 || true   # -rs: in lý do của từng test bị bỏ qua
         # '|| true' until Issue #4 path cleanup fully propagates to engine/core

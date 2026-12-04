@@ -15,6 +15,7 @@ def eager():
 
 
 def test_ping_runs_eager():
+    pytest.importorskip("redis")   # máy dev thiếu thư viện thì bỏ qua; trên CI cổng cấm bỏ qua nên vẫn buộc phải có
     from engine.tasks.jobs import ping
     r = ping.delay("hi").get()
     assert r == {"ok": True, "echo": "hi"}
@@ -53,6 +54,7 @@ def test_long_job_config_for_deepread():
 
 
 def test_stub_tasks_noop_eager():
+    pytest.importorskip("redis")   # máy dev thiếu thư viện thì bỏ qua; trên CI cổng cấm bỏ qua nên vẫn buộc phải có
     # nightly_compat vẫn plumbing (cụm D chưa làm). weekly_digest (H7) + deepread (H5)
     # đã chạy thật — kiểm ở tests/test_digest.py + test_deep_reading.py.
     from engine.tasks.jobs import nightly_compat_precompute

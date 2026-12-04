@@ -198,6 +198,7 @@ def test_endpoint_402_no_xu(client):
 
 
 def test_endpoint_enqueue_eager(client, monkeypatch):
+    pytest.importorskip("redis")   # máy dev thiếu thư viện thì bỏ qua; trên CI cổng cấm bỏ qua nên vẫn buộc phải có
     _seed(xu=500)
     from engine.tasks.celery_app import celery_app
     celery_app.conf.task_always_eager = True

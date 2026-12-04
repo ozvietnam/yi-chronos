@@ -250,6 +250,7 @@ def test_cast_includes_expression_audit():
 
 
 def test_generate_pdf_bytes():
+    pytest.importorskip("fpdf")    # máy dev thiếu thư viện thì bỏ qua; trên CI cổng cấm bỏ qua nên vẫn buộc phải có
     from engine.than_so.report_pdf import generate_than_so_pdf
 
     pdf = generate_than_so_pdf("Nguyễn Văn An", "1990-11-23", current_name="An", target_year=2026)
@@ -324,6 +325,7 @@ def test_analyze_compatibility_structure():
 
 
 def test_compatibility_pdf_bytes():
+    pytest.importorskip("fpdf")    # máy dev thiếu thư viện thì bỏ qua; trên CI cổng cấm bỏ qua nên vẫn buộc phải có
     from engine.than_so.compatibility import analyze_compatibility
     from engine.than_so.report_pdf import generate_compatibility_pdf
 
@@ -682,6 +684,7 @@ def test_than_so_master_dir_falls_back_when_volume_stale(tmp_path):
 
 
 def test_package_init_does_not_eager_import_report_pdf():
+    pytest.importorskip("fpdf")    # máy dev thiếu thư viện thì bỏ qua; trên CI cổng cấm bỏ qua nên vẫn buộc phải có
     """Cast must work even if fpdf2 missing — report_pdf is lazy (#71 follow-up)."""
     import importlib
     import sys

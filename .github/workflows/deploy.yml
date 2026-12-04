@@ -9,9 +9,13 @@ on:
       - '.gitignore'
       # Phi-runtime — KHÔNG vào image (tránh deploy no-op). LƯU Ý: KHÔNG ignore cả
       # data/** vì Dockerfile embed data/{tu_vi,seeds,restored_books,hermes_yi/skills}.
-      - 'scripts/**'
-      - 'tests/**'
       - 'data/published/**'
+      # KHÔNG bỏ qua tests/** và scripts/** (trước 2026-12-04 có bỏ qua): toàn bộ định nghĩa của
+      # cổng nằm ở đó (scripts/ci/gate.sh, tests/gate_files.txt, tests/api_route_inventory.txt,
+      # từng tệp test). Lượt đẩy A làm cổng đỏ → không deploy; lượt đẩy B sửa đúng chỗ nhưng chỉ
+      # đụng tests/ thì không kích hoạt workflow nào: main đã đúng mà máy chủ vẫn chạy bản cũ,
+      # không có lượt chạy đỏ/xanh nào để thấy. Giá phải trả: lượt đẩy chỉ-sửa-test cũng build +
+      # deploy (~10 phút, trang chớp ~25 giây) — chấp nhận, đổi lấy "main xanh = đã lên máy chủ".
   workflow_dispatch:
 
 # Mỗi lúc chỉ MỘT lượt deploy chạy: hai lượt chồng nhau từng cùng `docker compose up` trên
