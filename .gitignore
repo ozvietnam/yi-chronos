@@ -121,3 +121,25 @@ id_ed25519.*
 **/api_keys.json
 **/apikeys.json
 **/*_keys.json
+
+# ─── Rác ở gốc repo: ảnh chụp màn hình, script nháp, output công cụ (thêm 2026-12-04) ───
+# auto-sync (`git add -A`) từng quét hết những thứ này vào kho. Luật có `/` đầu = CHỈ ở gốc.
+/*.png
+/*.jpg
+/*.jpeg
+/scratch*.py
+/output/
+/logs/
+/scratchpad/
+/.playwright-cli/
+/.ruff_cache/
+# ─── Tệp phụ của SQLite (luật ở đầu file mới chỉ phủ *.sqlite3 / *.sqlite3-journal) ───
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-wal
+*.db-shm
+# ─── Repo người khác nằm lồng bên trong (từng bị track thành gitlink mồ côi) ───
+/tools/hyper-extract/
+/data/research_external/PIKE-RAG/
+# ─── Bản luận giải sinh ra cho từng người dùng — dữ liệu cá nhân, KHÔNG vào kho công khai ───
+/data/user_publications/
