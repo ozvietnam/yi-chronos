@@ -11,20 +11,22 @@
  * Center 2×2 holds metadata (Mệnh, Cục, Đại Vận, etc.).
  */
 
-import { computed, onMounted, ref } from "vue";
+import { computed, defineAsyncComponent, onMounted, ref } from "vue";
 import { castTuViLaSo } from "../lib/api";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import { saveCasting, activePerson } from "../stores/userDataStore.js";
 import { isAuthenticated } from "../stores/authStore.js";
 import PhuThaiViModal from "./PhuThaiViModal.vue";
-import CachCucPanel from "./CachCucPanel.vue";
-import DaiVanPanel from "./DaiVanPanel.vue";
-import LuuNienPanel from "./LuuNienPanel.vue";
-import VanHanPanel from "./VanHanPanel.vue";
-import TuViVsCDKCompare from "./TuViVsCDKCompare.vue";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import ChuDePanel from "./ChuDePanel.vue";
-import TuVi3LayerPanel from "./TuVi3LayerPanel.vue";
+// 6 panel con chỉ hiện sau khi bấm (v-if mặc định false) → tải riêng khi mở,
+// để tab Lá số nhẹ hơn. PhuThaiViModal + ChuDePanel luôn dựng nên giữ import tĩnh.
+const CachCucPanel = defineAsyncComponent(() => import("./CachCucPanel.vue"));
+const DaiVanPanel = defineAsyncComponent(() => import("./DaiVanPanel.vue"));
+const LuuNienPanel = defineAsyncComponent(() => import("./LuuNienPanel.vue"));
+const VanHanPanel = defineAsyncComponent(() => import("./VanHanPanel.vue"));
+const TuViVsCDKCompare = defineAsyncComponent(() => import("./TuViVsCDKCompare.vue"));
+const TuVi3LayerPanel = defineAsyncComponent(() => import("./TuVi3LayerPanel.vue"));
 // Nút "📖 xem sao" → CHUYỂN sang tab Thư viện + mở đúng sao (App xử lý). Hợp nhất
 // 1 nơi tra sao duy nhất (bỏ drawer nhúng cũ — kiến-thức-trên-chart, Anh chốt tách sạch).
 const emit = defineEmits(["open-library-star"]);

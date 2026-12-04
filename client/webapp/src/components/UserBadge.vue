@@ -9,7 +9,7 @@
  *     - Đăng xuất
  * - Owner sees extra "Quản lý user" item
  */
-import { ref, computed, onMounted, onBeforeUnmount, watch } from "vue";
+import { ref, computed, defineAsyncComponent, onMounted, onBeforeUnmount, watch } from "vue";
 import {
   currentUser, currentPerson, isAuthenticated, isOwner, sessionToken,
   logout, listPersons, switchPerson, listUsers, changePassword, registerUser, login, signup,
@@ -23,7 +23,8 @@ import {
   setActivePerson,
   loadMyPersons,
 } from "../stores/userDataStore.js";
-import WalletModal from "./WalletModal.vue";
+// Ví xu chỉ mở khi bấm → tải riêng, không nằm trong chunk đầu.
+const WalletModal = defineAsyncComponent(() => import("./WalletModal.vue"));
 
 const showLogin = ref(false);
 const loginTab = ref("login"); // 'login' | 'signup' | 'forgot'

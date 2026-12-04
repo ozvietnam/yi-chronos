@@ -3,10 +3,13 @@
  *
  * Concepts are loaded ONCE on first access. Sorted by length DESC so
  * longest matches win (e.g. "Hóa Lộc" wins over "Lộc").
+ *
+ * KHÔNG tự tải lúc import: store nằm trong chunk đầu (qua WikiPopup) nên
+ * tự tải = mọi khách đều kéo ~700 KB. WikiText gọi loadConcepts() khi cần.
  */
 import { ref, computed } from "vue";
 
-export const concepts = ref([]);
+const concepts = ref([]);
 export const loaded = ref(false);
 export const loading = ref(false);
 export const popupConcept = ref(null);  // currently shown concept in popup
@@ -72,6 +75,3 @@ export function showPopup(concept) {
 export function hidePopup() {
   popupConcept.value = null;
 }
-
-// Auto-load on first import
-loadConcepts();

@@ -69,9 +69,6 @@ const LuuVanDashboard = defineAsyncComponent(() => import("./components/wiki/Luu
 const NhatKyVanPanel = defineAsyncComponent(() => import("./components/wiki/NhatKyVanPanel.vue"));
 const LuuNguyetTimeline = defineAsyncComponent(() => import("./components/wiki/LuuNguyetTimeline.vue"));
 const RestoredLibrary = defineAsyncComponent(() => import("./components/library/RestoredLibrary.vue"));
-// DailyHexagramPanel: DEPRECATED 2026-05-27 đêm — paradigm SAI (horoscope-style).
-// Thay bằng LuuVanDashboard (7 vòng quẻ đúng paradigm Khang Tiết).
-// import DailyHexagramPanel from "./components/wiki/DailyHexagramPanel.vue";
 const CrossCastPanel = defineAsyncComponent(() => import("./components/wiki/CrossCastPanel.vue"));
 const PublishingWorkspace = defineAsyncComponent(() => import("./components/publishing/PublishingWorkspace.vue"));
 const LibraryView = defineAsyncComponent(() => import("./components/publishing/LibraryView.vue"));
@@ -220,6 +217,10 @@ const urlBirthBanner = ref(null);
 const urlBirthBannerDismissed = ref(false);
 let clockTimer;
 let universeRefreshTimer;
+// Mốc (ms) lần gần nhất gọi loadUniverse — để chỉ làm mới khi đang xem tab Vũ trụ và đã tới hạn.
+let lastUniverseLoadAt = 0;
+const UNIVERSE_REFRESH_MS = 120000;
+const UNIVERSE_REFRESH_CHECK_MS = 30000;
 
 const selectedPrompt = computed(() => personal.value?.milestone_prompts?.[0] || null);
 const activeUniverseProfile = computed(
@@ -261,16 +262,22 @@ const hanoiClock = computed(() => formatClock(now.value, "Asia/Ho_Chi_Minh"));
 const utcClock = computed(() => formatClock(now.value, "UTC"));
 
 async function loadUniverse() {
+  lastUniverseLoadAt = Date.now();
   loadingUniverse.value = true;
   error.value = "";
+  // Vị trí hành tinh có thể mất ~5 s (8 lượt gọi NASA) và chỉ tab Vũ trụ dùng → tải riêng,
+  // không chặn pill phái ở header lẫn bootstrapPersonalProfile. UniverseCore tự dựng lại khi dữ liệu tới.
+  getPlanetPositions()
+    .then((planetsPayload) => {
+      planetPositions.value = planetsPayload;
+    })
+    .catch(() => {});
   try {
-    const [universePayload, planetsPayload, rulesetPayload] = await Promise.all([
+    const [universePayload, rulesetPayload] = await Promise.all([
       getUniverseNow(),
-      getPlanetPositions(),
       getActiveRuleset()
     ]);
     universe.value = universePayload;
-    planetPositions.value = planetsPayload;
     activeRuleset.value = rulesetPayload;
   } catch (err) {
     error.value = "Không thể tải Trạng thái vũ trụ. Hãy kiểm tra backend FastAPI.";
@@ -278,6 +285,14 @@ async function loadUniverse() {
     loadingUniverse.value = false;
   }
 }
+
+// Chỉ làm mới dữ liệu vũ trụ khi người dùng đang xem tab Vũ trụ và trang đang hiện;
+// các tab khác không dùng dữ liệu này nên không cần gọi API nền suốt đời trang.
+function refreshUniverseIfNeeded() {
+  if (activeMainTab.value !== "universe" || document.hidden) return;
+  if (Date.now() - lastUniverseLoadAt >= UNIVERSE_REFRESH_MS) loadUniverse();
+}
+watch(activeMainTab, refreshUniverseIfNeeded);
 
 function persistProfiles() {
   persistProfilesState({
@@ -389,9 +404,9 @@ onMounted(() => {
   clockTimer = window.setInterval(() => {
     now.value = new Date();
   }, 1000);
-  universeRefreshTimer = window.setInterval(() => {
-    loadUniverse();
-  }, 120000);
+  // Kiểm tra mỗi 30 s (hạn làm mới vẫn là 2 phút) để lệch nhịp timer không làm lỡ một lượt tới hạn.
+  universeRefreshTimer = window.setInterval(refreshUniverseIfNeeded, UNIVERSE_REFRESH_CHECK_MS);
+  document.addEventListener("visibilitychange", refreshUniverseIfNeeded);
 
   // ?birth=YYYY-MM-DD-HH-{nam|nu} — kabala-compatible URL share contract.
   // If URL has a valid birth slug and no active person is set, create an
@@ -411,6 +426,7 @@ onBeforeUnmount(() => {
   window.removeEventListener("yi-nav-tab", onNavTab);
   window.clearInterval(clockTimer);
   window.clearInterval(universeRefreshTimer);
+  document.removeEventListener("visibilitychange", refreshUniverseIfNeeded);
 });
 </script>
 

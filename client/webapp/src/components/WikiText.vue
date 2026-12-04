@@ -10,7 +10,10 @@
  * - Avoid re-matching inside already-matched ranges
  */
 import { computed } from "vue";
-import { sortedByLength, showPopup, byCanonicalVi } from "../stores/wikiTermsStore.js";
+import { sortedByLength, showPopup, byCanonicalVi, loadConcepts } from "../stores/wikiTermsStore.js";
+
+// Tải danh sách thuật ngữ khi WikiText đầu tiên được dùng (store không còn tự tải lúc import).
+loadConcepts();
 
 const props = defineProps({
   text: { type: String, default: "" },
