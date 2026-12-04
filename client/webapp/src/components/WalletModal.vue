@@ -6,13 +6,15 @@
  * (login, session). Trước đây chỉ AdminPanel có UI xu (quản người khác) — user thường
  * không có chỗ xem ví mình (Anh phát hiện gap 2026-07-02).
  */
-import { ref, onMounted } from "vue";
+import { computed, ref, onMounted } from "vue";
 import { sessionToken } from "../stores/authStore.js";
+import { deepCostXu } from "../utils/walletCost.js";
 import RedeemCodeWidget from "./RedeemCodeWidget.vue";
 
 const emit = defineEmits(["close"]);
 
-const wallet = ref(null);      // {balance, xu_cost, free_quick_remaining, free_quick_per_day, daily_bonus_xu}
+const wallet = ref(null);      // {balance, xu_cost: {quick, council, deep}, free_quick_remaining, free_quick_per_day, daily_bonus_xu}
+const deepCost = computed(() => deepCostXu(wallet.value?.xu_cost));
 const tx = ref([]);
 const loading = ref(true);
 const claimBusy = ref(false);
@@ -97,7 +99,7 @@ onMounted(load);
         <!-- Free hôm nay -->
         <div class="wm-free" v-if="wallet.free_quick_per_day">
           Hỏi nhanh miễn phí hôm nay: <b>{{ wallet.free_quick_remaining ?? 0 }}/{{ wallet.free_quick_per_day }}</b>
-          <span class="wm-hint"> · luận sâu 1 lượt = {{ wallet.xu_cost ?? 30 }} xu</span>
+          <span v-if="deepCost !== null" class="wm-hint"> · luận sâu 1 lượt = {{ deepCost }} xu</span>
         </div>
 
         <!-- Điểm danh — chỉ hiện khi CÒN nhận được (tài khoản cũ hết cửa sổ welcome → ẩn) -->
