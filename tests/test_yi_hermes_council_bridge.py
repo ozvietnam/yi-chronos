@@ -7,8 +7,16 @@ import subprocess
 
 import pytest
 
+from engine.ai.kanban_council import HERMES_BIN
+
 # /api/yi-hermes/chat is login-gated; council routing also needs the hermes binary.
 pytestmark = pytest.mark.usefixtures("as_owner")
+
+# Chat → council spawn task qua CLI Hermes thật; không có binary thì bỏ qua thay vì đỏ giả.
+needs_hermes = pytest.mark.skipif(
+    not HERMES_BIN.exists(),
+    reason="thiếu binary Hermes (vendor/hermes-agent) — không có ở máy dev, CI hay image",
+)
 
 
 def _archive_session(session) -> None:
@@ -91,6 +99,7 @@ def test_extract_birth_returns_none_when_missing():
 # ─── Chat → council end-to-end ───────────────────────────────────────────────
 
 
+@needs_hermes
 def test_chat_route_to_council_spawns_session_with_birth():
     from engine.ai.kanban_council import load_session
     from engine.yi_hermes.chat import HermesChat, HermesContext
@@ -126,6 +135,7 @@ def test_chat_route_to_council_spawns_session_with_birth():
             _archive_session(session)
 
 
+@needs_hermes
 def test_chat_route_to_council_works_without_birth():
     """Chat must still spawn council even when birth is missing — sage will
     annotate engine_gap rather than fail."""
@@ -150,6 +160,7 @@ def test_chat_route_to_council_works_without_birth():
             _archive_session(session)
 
 
+@needs_hermes
 def test_poll_council_returns_snapshot():
     from engine.yi_hermes.chat import HermesChat, HermesContext
 
@@ -186,6 +197,7 @@ def test_poll_council_returns_not_found_for_bad_id():
 # ─── API integration: /api/yi-hermes/chat triggers council ──────────────────
 
 
+@needs_hermes
 def test_api_yi_hermes_chat_routes_deep_question():
     from fastapi.testclient import TestClient
 

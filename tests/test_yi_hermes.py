@@ -4,8 +4,35 @@ from __future__ import annotations
 
 import pytest
 
+from engine.ai.kanban_council import HERMES_BIN
+
 # /api/yi-hermes/chat + glossary write endpoints are login/owner gated.
 pytestmark = pytest.mark.usefixtures("as_owner")
+
+# Route sang council spawn task qua CLI Hermes thật; không có binary thì bỏ qua thay vì đỏ giả.
+needs_hermes = pytest.mark.skipif(
+    not HERMES_BIN.exists(),
+    reason="thiếu binary Hermes (vendor/hermes-agent) — không có ở máy dev, CI hay image",
+)
+
+
+@pytest.fixture
+def force_mock_hermes_provider(monkeypatch):
+    """Ép đường LLM của Hermes chat về Mock.
+
+    Hai test tra thuật ngữ bên dưới chỉ đi đường nhanh (glossary) khi DB thuật ngữ
+    đã có dữ liệu. Ở checkout sạch (glossary rỗng) chúng rơi xuống đường LLM, và vì
+    test_ai_council để lại key giả trong registry nên sẽ gọi thật ra
+    api.anthropic.com / api.deepseek.com. Ghim Mock để không bao giờ ra mạng.
+    """
+    import engine.yi_hermes.chat as chat_mod
+    from engine.ai.registry import get_registry
+
+    mock = get_registry().get("mock")
+    monkeypatch.setattr(
+        chat_mod, "_provider_for_hermes", lambda: (mock, "mock-v1"), raising=True,
+    )
+    return mock
 
 
 # ─── Librarian ────────────────────────────────────────────────────────────────
@@ -121,7 +148,7 @@ def test_chat_greeting_with_context():
     assert "Bát Tự" in r["content"]
 
 
-def test_chat_glossary_hit_for_known_term():
+def test_chat_glossary_hit_for_known_term(force_mock_hermes_provider):
     from engine.yi_hermes import HermesChat, HermesContext
 
     chat = HermesChat()
@@ -131,6 +158,7 @@ def test_chat_glossary_hit_for_known_term():
     assert "Nhật chủ" in r["content"]  # cross-ref
 
 
+@needs_hermes
 def test_chat_route_to_council_keyword():
     """Council-keyword triggers auto-spawn (legacy `suggest_council` flag removed
     after v2 wiring — now returns council_root_id directly).
@@ -240,7 +268,7 @@ def test_api_yi_hermes_chat_greeting():
     assert payload["response"]["intent"] == "greeting"
 
 
-def test_api_yi_hermes_chat_term_lookup():
+def test_api_yi_hermes_chat_term_lookup(force_mock_hermes_provider):
     from fastapi.testclient import TestClient
     from api.main import app
 

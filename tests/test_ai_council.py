@@ -64,15 +64,19 @@ def test_first_configured_falls_back_to_mock():
     assert p.name == "mock"
 
 
-def test_agent_provider_prefers_minimax_when_reasoning():
+def test_agent_provider_prefers_minimax_when_reasoning(monkeypatch):
     """Council premium (prefer_reasoning=True) → MiniMax-M3 chủ lực ở đầu chuỗi.
     Đường nhanh đồng bộ (False) KHÔNG dùng minimax (M3 ~45s sẽ phá UX 'trả ngay').
     Network-free: chỉ kiểm tra logic chọn provider."""
     from engine.ai.council import _get_agent_provider
     from engine.ai.registry import get_registry
 
-    if not get_registry().get("minimax").is_configured:
-        pytest.skip("minimax key not configured (CI: ai_keys.json gitignored)")
+    # Tự cấp key giả trong bộ nhớ (không ghi đĩa) thay vì skip khi thiếu key:
+    # conftest đã cô lập ai_keys.json nên kiểu skip cũ làm test này không bao giờ chạy.
+    reg = get_registry()
+    monkeypatch.setattr(reg.get("minimax"), "_api_key", "test-minimax-key")
+    # Test chạy trước có thể đã đánh dấu minimax "unhealthy" trên singleton dùng chung.
+    monkeypatch.setattr(reg, "_unhealthy", reg._unhealthy - {"minimax"})
     p_reason, _ = _get_agent_provider("tu_vi", prefer_reasoning=True)
     assert p_reason.name == "minimax"
     p_quick, _ = _get_agent_provider("tu_vi", prefer_reasoning=False)

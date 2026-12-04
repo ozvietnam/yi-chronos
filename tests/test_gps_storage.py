@@ -20,12 +20,18 @@ def isolated_db():
 
     tmp = tempfile.NamedTemporaryFile(suffix=".sqlite3", delete=False)
     tmp.close()
+    # Nhớ giá trị cũ (conftest đã trỏ sang DB tạm của phiên) để trả lại lúc teardown —
+    # pop thẳng sẽ đẩy các test chạy sau về file data/yi_chronos.sqlite3 thật.
+    previous_url = os.environ.get("YI_CHRONOS_DATABASE_URL")
     os.environ["YI_CHRONOS_DATABASE_URL"] = f"sqlite:///{tmp.name}"
     importlib.reload(db_mod)
     import engine.gps_storage as gs
     importlib.reload(gs)
     yield gs
-    os.environ.pop("YI_CHRONOS_DATABASE_URL", None)
+    if previous_url is None:
+        os.environ.pop("YI_CHRONOS_DATABASE_URL", None)
+    else:
+        os.environ["YI_CHRONOS_DATABASE_URL"] = previous_url
     importlib.reload(db_mod)
     importlib.reload(gs)
     try:

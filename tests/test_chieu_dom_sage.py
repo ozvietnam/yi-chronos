@@ -46,6 +46,16 @@ def test_luan_noi_tam_endpoint(monkeypatch, tmp_path, as_owner):
     from api import sync
     sync._ensure_schema()
 
+    # Endpoint lưu bản luận vào data/yi_publishing/analysis_cache thật — trỏ sang thư mục
+    # tạm để test không để lại file cdk_cung_adhoc_* trong repo.
+    from engine.tu_vi import cdk_cung_analyzer
+    monkeypatch.setattr(
+        cdk_cung_analyzer, "_cache_path",
+        lambda person_key, user_id, branch: (
+            tmp_path / "analysis_cache" / f"cdk_cung_{person_key}_{branch}" / "luan_cung.json"
+        ),
+    )
+
     from engine.ai import council
     from engine.ai.providers.base import LLMResponse
 

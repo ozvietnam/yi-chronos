@@ -15,6 +15,14 @@ import time
 
 import pytest
 
+from engine.ai.kanban_council import HERMES_BIN
+
+# consult() gọi CLI Hermes thật; không có binary thì bỏ qua thay vì đỏ giả.
+needs_hermes = pytest.mark.skipif(
+    not HERMES_BIN.exists(),
+    reason="thiếu binary Hermes (vendor/hermes-agent) — không có ở máy dev, CI hay image",
+)
+
 
 def _archive_session(session) -> None:
     from engine.ai import kanban_council as kc
@@ -100,6 +108,7 @@ def test_get_distill_status():
 # ─── Snapshot trigger logic ──────────────────────────────────────────────────
 
 
+@needs_hermes
 def test_snapshot_does_not_fire_when_incomplete():
     """If arbiter not done → auto_distill should NOT fire."""
     from engine.ai.kanban_council import (
@@ -188,6 +197,7 @@ def test_snapshot_fires_once_when_complete(monkeypatch):
     assert fired_count["n"] == 1  # still 1, no double-fire
 
 
+@needs_hermes
 def test_snapshot_auto_distill_can_be_disabled():
     """Caller can pass auto_distill=False to skip the trigger entirely."""
     from engine.ai.kanban_council import consult, save_session, session_snapshot
@@ -214,6 +224,7 @@ def test_distill_returns_error_for_unknown_session():
     assert "session not found" in (result.errors[0] if result.errors else "")
 
 
+@needs_hermes
 def test_distill_skips_incomplete_council():
     from engine.ai.kanban_council import consult, save_session
     from engine.yi_lexicon.distill import distill_from_council

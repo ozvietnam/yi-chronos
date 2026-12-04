@@ -10,6 +10,8 @@ Neo lá số founder (1988-06-05 23:30 +07): Mệnh Tỵ, sinh tháng 4 âm, gi�
 """
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from engine.tu_vi.analyzer import Person, TuViAnalyzer
 from engine.tu_vi.dau_quan import compute_dau_quan_for_months
 
@@ -19,6 +21,13 @@ FOUNDER = Person(
     birth_datetime_local="1988-06-05T23:30:00",
     gender="nam",
 )
+
+
+@pytest.fixture(autouse=True)
+def _cache_tam(tmp_path, monkeypatch):
+    """CACHE_ROOT của analyzer là đường dẫn tuyệt đối vào repo thật — trỏ sang thư mục
+    tạm để test không ghi file analysis_cache vào data/ thật."""
+    monkeypatch.setattr("engine.tu_vi.analyzer.CACHE_ROOT", tmp_path)
 
 
 def _stub_deepseek_client():
