@@ -9,6 +9,7 @@ trỏ vào thư mục tạm.
 """
 from __future__ import annotations
 
+import http.client
 import json
 from datetime import datetime, timedelta, timezone
 
@@ -33,7 +34,7 @@ class _Resp:
 
 
 class _Clock:
-    """Đồng hồ giả cho time.monotonic — tua thời gian mà không phải chờ."""
+    """Đồng hồ giả thay cho `_monotonic` của từng collector — tua thời gian mà không phải chờ."""
 
     def __init__(self) -> None:
         self.now = 1000.0
@@ -61,7 +62,7 @@ def jpl_env(tmp_path, monkeypatch):
     monkeypatch.setattr(jpl, "urlopen", fake_urlopen)
     monkeypatch.setattr(jpl, "CACHE_PATH", tmp_path / "cache" / "jpl_planets.json")
     monkeypatch.setattr(jpl, "_now_memo", None)
-    monkeypatch.setattr(jpl.time, "monotonic", clock)
+    monkeypatch.setattr(jpl, "_monotonic", clock)
     state["clock"] = clock
     state["new_worker"] = lambda: monkeypatch.setattr(jpl, "_now_memo", None)
     return state
@@ -218,6 +219,49 @@ def test_jpl_unwritable_cache_dir_still_returns_result(jpl_env, monkeypatch):
     assert jpl.get_planet_positions()["source"] == "NASA/JPL Horizons"
 
 
+def test_jpl_slow_nasa_gives_up_after_the_round_deadline(jpl_env, monkeypatch):
+    """Trước đây mỗi lời gọi được chờ 10 giây → NASA chậm thì một request giữ luồng tới 80 giây."""
+    timeouts = []
+
+    def slow_urlopen(_url, timeout=None):
+        timeouts.append(timeout)
+        jpl_env["clock"].now += 9.0                   # mỗi lời gọi mất 9 giây
+        return _Resp({"result": _JPL_ROW})
+
+    monkeypatch.setattr(jpl, "urlopen", slow_urlopen)
+    result = jpl.get_planet_positions()
+    assert result["source"] == "LOCAL_FALLBACK" and result["stale"] is True
+    # 25 giây cho cả lượt: lời gọi thứ 3 chỉ còn được chờ 7 giây, và không có lời gọi thứ 4
+    assert timeouts == [10.0, 10.0, 7.0]
+    assert not jpl.CACHE_PATH.exists()                # lượt bỏ dở không được ghi thành "số thật"
+    jpl.get_planet_positions()
+    assert len(timeouts) == 3                         # đang trong 1 phút nghỉ, không dội thêm
+
+
+def test_jpl_slow_nasa_for_explicit_timestamp_falls_back_to_that_moment(jpl_env, monkeypatch):
+    def slow_urlopen(_url, timeout=None):
+        jpl_env["clock"].now += 30.0
+        return _Resp({"result": _JPL_ROW})
+
+    monkeypatch.setattr(jpl, "urlopen", slow_urlopen)
+    birth = datetime(1988, 6, 5, 16, 30, tzinfo=timezone.utc)
+    result = jpl.get_planet_positions(birth)
+    assert result["source"] == "LOCAL_FALLBACK" and result["timestamp_utc"] == "1988-06-05T16:30:00Z"
+
+
+def test_jpl_normal_speed_round_gives_every_call_the_full_timeout(jpl_env, monkeypatch):
+    timeouts = []
+
+    def quick_urlopen(_url, timeout=None):
+        timeouts.append(timeout)
+        jpl_env["clock"].now += 0.7                   # tốc độ đo được trên máy chủ thật
+        return _Resp({"result": _JPL_ROW})
+
+    monkeypatch.setattr(jpl, "urlopen", quick_urlopen)
+    assert jpl.get_planet_positions()["source"] == "NASA/JPL Horizons"
+    assert timeouts == [10.0] * 8
+
+
 # ═════════════════════════════ NOAA / Kp ═════════════════════════════
 
 _NOAA_DICT_FEED = [
@@ -245,7 +289,7 @@ def noaa_env(tmp_path, monkeypatch):
     monkeypatch.setattr(noaa, "urlopen", fake_urlopen)
     monkeypatch.setattr(noaa, "CACHE_PATH", tmp_path / "cache" / "noaa_kp.json")
     monkeypatch.setattr(noaa, "_kp_memo", None)
-    monkeypatch.setattr(noaa.time, "monotonic", clock)
+    monkeypatch.setattr(noaa, "_monotonic", clock)
     state["clock"] = clock
     state["new_worker"] = lambda: monkeypatch.setattr(noaa, "_kp_memo", None)
     return state
@@ -333,3 +377,107 @@ def test_noaa_malformed_feed_never_raises(noaa_env, feed):
 def test_noaa_cache_write_leaves_no_temp_files(noaa_env):
     noaa.get_current_kp()
     assert [p.name for p in noaa.CACHE_PATH.parent.iterdir()] == ["noaa_kp.json"]
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), -1, 9.01, 42, "abc", "", True, None, [3.0]])
+def test_noaa_row_with_impossible_kp_is_skipped(noaa_env, bad):
+    """Kp chỉ có nghĩa trong thang 0–9 — số ngoài thang không được hiện lên trang như số thật."""
+    noaa_env["feed"] = _NOAA_DICT_FEED + [{"time_tag": "2026-12-04T06:00:00", "Kp": bad}]
+    kp = noaa.get_current_kp()
+    assert kp["kp_index"] == 3.33 and kp["observed_at"] == "2026-12-04T03:00:00"
+    assert kp["source"] == "NOAA_SWPC" and kp["stale"] is False
+
+
+@pytest.mark.parametrize("edge", [0, 9, "0.00", "9.00"])
+def test_noaa_both_ends_of_the_scale_are_real_values(noaa_env, edge):
+    noaa_env["feed"] = _NOAA_DICT_FEED + [{"time_tag": "2026-12-04T06:00:00", "Kp": edge}]
+    kp = noaa.get_current_kp()
+    assert kp["kp_index"] == float(edge) and kp["observed_at"] == "2026-12-04T06:00:00"
+
+
+def test_noaa_only_impossible_rows_means_fallback(noaa_env):
+    noaa_env["feed"] = [{"time_tag": "2026-12-04T03:00:00", "Kp": float("nan")}, {"time_tag": "x", "Kp": 3.0}]
+    kp = noaa.get_current_kp()
+    assert kp["source"] == "NOAA_SWPC_FALLBACK" and kp["kp_index"] == 2.0 and kp["stale"] is True
+    assert not noaa.CACHE_PATH.exists()
+
+
+@pytest.mark.parametrize("feed", [list(reversed(_NOAA_DICT_FEED)), [_NOAA_LIST_FEED[0], *reversed(_NOAA_LIST_FEED[1:])]])
+def test_noaa_newest_row_wins_whatever_the_row_order(noaa_env, feed):
+    """Chọn theo mốc đo — nếu NOAA xếp bảng mới-nhất-trước thì không được lấy nhầm dòng cũ nhất."""
+    noaa_env["feed"] = feed
+    kp = noaa.get_current_kp()
+    assert kp["kp_index"] == 3.33 and kp["observed_at"].replace(" ", "T").startswith("2026-12-04T03:00:00")
+
+
+def test_noaa_rows_with_and_without_timezone_are_compared_on_one_clock(noaa_env):
+    noaa_env["feed"] = [
+        {"time_tag": "2026-12-04T03:00:00Z", "Kp": 3.33},
+        {"time_tag": "2026-12-04T09:00:00+07:00", "Kp": 1.0},      # = 02:00 UTC → cũ hơn dòng trên
+        {"time_tag": "2026-12-04T00:00:00", "Kp": 2.33},
+    ]
+    kp = noaa.get_current_kp()
+    assert kp["kp_index"] == 3.33 and kp["observed_at"] == "2026-12-04T03:00:00Z"
+
+
+def test_noaa_row_without_a_readable_time_is_skipped(noaa_env):
+    noaa_env["feed"] = _NOAA_DICT_FEED + [{"time_tag": "hôm nay", "Kp": 7.0}, {"Kp": 8.0}, [None, 6.0], "rác", 5]
+    assert noaa.get_current_kp()["kp_index"] == 3.33
+
+
+def test_noaa_outage_with_day_old_cache_falls_back(noaa_env):
+    """Số thật cũ quá 1 ngày không còn là "hiện tại" → thà nói rõ là số dự phòng."""
+    noaa.get_current_kp()
+    noaa_env["new_worker"]()
+    cached = json.loads(noaa.CACHE_PATH.read_text())
+    cached["fetched_at"] -= noaa._LAST_GOOD_MAX_AGE_S + 60
+    noaa.CACHE_PATH.write_text(json.dumps(cached))
+    noaa_env["down"] = True
+    kp = noaa.get_current_kp()
+    assert kp["source"] == "NOAA_SWPC_FALLBACK" and kp["kp_index"] == 2.0 and kp["stale"] is True
+
+
+@pytest.mark.parametrize("field, bad", [("kp_index", 99), ("kp_index", -1), ("kp_index", "abc"), ("kp_index", None),
+                                        ("kp_index", float("nan")), ("fetched_at", "hôm qua"), ("fetched_at", None)])
+def test_noaa_untrustworthy_cache_file_is_never_served(noaa_env, field, bad):
+    """Tệp đệm hỏng/bị sửa: không dùng làm số thật lúc bình thường, cũng không dùng lúc NOAA lỗi."""
+    noaa.get_current_kp()
+
+    def corrupt():
+        cached = json.loads(noaa.CACHE_PATH.read_text())
+        cached[field] = bad
+        noaa.CACHE_PATH.write_text(json.dumps(cached))
+
+    corrupt()
+    noaa_env["new_worker"]()
+    assert noaa.get_current_kp()["kp_index"] == 3.33
+    assert noaa_env["calls"] == 2                     # không tin tệp → tự hỏi NOAA lại
+
+    corrupt()                                         # lượt hỏi lại vừa ghi đè tệp tốt → làm hỏng lần nữa
+    noaa_env["new_worker"]()
+    noaa_env["down"] = True
+    kp = noaa.get_current_kp()
+    assert kp["source"] == "NOAA_SWPC_FALLBACK" and kp["kp_index"] == 2.0
+
+
+@pytest.mark.parametrize(
+    "error",
+    [http.client.IncompleteRead(b"[{"), http.client.BadStatusLine("???"), TimeoutError("chậm"), ConnectionResetError()],
+)
+def test_noaa_connection_cut_mid_response_never_raises(noaa_env, monkeypatch, error):
+    """Lỗi tầng HTTP không thuộc OSError (đứt giữa chừng) từng lọt ra ngoài thành lỗi 500."""
+    def broken_urlopen(_url, timeout=None):
+        raise error
+
+    monkeypatch.setattr(noaa, "urlopen", broken_urlopen)
+    kp = noaa.get_current_kp()
+    assert kp["source"] == "NOAA_SWPC_FALLBACK" and kp["kp_index"] == 2.0 and kp["stale"] is True
+
+
+def test_noaa_unwritable_cache_dir_still_returns_result(noaa_env, monkeypatch):
+    def refuse(_payload):
+        raise OSError("đĩa chỉ-đọc")
+
+    monkeypatch.setattr(noaa, "_write_cache", refuse)
+    kp = noaa.get_current_kp()
+    assert kp["kp_index"] == 3.33 and kp["source"] == "NOAA_SWPC"

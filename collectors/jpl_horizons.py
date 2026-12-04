@@ -26,7 +26,7 @@ CACHE_PATH = Path("data/cache/jpl_planets.json")
 HORIZONS_URL = "https://ssd.jpl.nasa.gov/api/horizons.api"
 
 
-def _query_planet(planet_id: str, timestamp: datetime) -> dict[str, float | str]:
+def _query_planet(planet_id: str, timestamp: datetime, timeout: float = 10.0) -> dict[str, float | str]:
     start = timestamp.strftime("'%Y-%b-%d %H:%M'")
     stop = (timestamp + timedelta(days=1)).strftime("'%Y-%b-%d %H:%M'")
     params = {
@@ -46,7 +46,7 @@ def _query_planet(planet_id: str, timestamp: datetime) -> dict[str, float | str]
         "CSV_FORMAT": "YES",
         "VEC_LABELS": "YES",
     }
-    with urlopen(f"{HORIZONS_URL}?{urlencode(params)}", timeout=10) as response:
+    with urlopen(f"{HORIZONS_URL}?{urlencode(params)}", timeout=timeout) as response:
         payload = json.loads(response.read().decode("utf-8"))
     if "error" in payload:
         raise RuntimeError(str(payload["error"]))
@@ -104,9 +104,15 @@ def _fallback_positions(timestamp: datetime) -> dict[str, object]:
 # Trước 2026-12-04 MỖI lượt gọi /api/planet-positions là 8 lời gọi nối tiếp sang NASA
 # (đo trên máy chủ thật: 5,2–5,7 giây/lượt), trong khi 10 phút Sao Thủy mới đi ~0,03°.
 _NOW_TTL_S = 600      # kết quả tốt: dùng lại 10 phút
-_FAIL_TTL_S = 60      # NASA đang lỗi: 1 phút sau mới thử lại, không dội thêm (timeout 10 s/lời gọi)
-_now_memo: tuple[float, dict[str, object]] | None = None   # (hạn theo time.monotonic, kết quả) — riêng từng worker
+_FAIL_TTL_S = 60      # NASA đang lỗi: 1 phút sau mới thử lại, không dội thêm
+_ROUND_DEADLINE_S = 25.0   # cả lượt 8 lời gọi (bình thường ~5,5 s); trước đây 10 s MỖI lời gọi → tệ nhất 80 s giữ luồng
+_now_memo: tuple[float, dict[str, object]] | None = None   # (hạn theo đồng hồ đơn điệu, kết quả) — riêng từng worker
 _now_lock = threading.Lock()
+_monotonic = time.monotonic   # gọi qua tên riêng để test tua đồng hồ mà không đụng `time` của cả tiến trình
+
+# Giới hạn đã biết (chấp nhận ở mức tải hiện nay): mỗi worker tự làm mới khi tệp dùng chung hết
+# hạn — nếu nhiều worker cùng nhận request trong ~5 giây đó thì mỗi worker gọi NASA một lượt; và
+# trong lúc một luồng đang lấy số, các request khác của cùng worker chờ chứ không dùng tạm số cũ.
 
 
 def _minute(timestamp: datetime) -> datetime:
@@ -117,13 +123,15 @@ def _write_cache(result: dict[str, object]) -> None:
     """Ghi qua tệp tạm rồi đổi tên — worker khác không bao giờ đọc phải tệp ghi dở."""
     CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
     tmp = CACHE_PATH.with_name(f"{CACHE_PATH.name}.{os.getpid()}.{threading.get_ident()}.tmp")
-    tmp.write_text(json.dumps({**result, "cached_at": int(time.time())}, ensure_ascii=False, indent=2))
+    tmp.write_text(
+        json.dumps({**result, "cached_at": int(time.time())}, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     os.replace(tmp, CACHE_PATH)
 
 
 def _read_cache() -> dict[str, object] | None:
     try:
-        cached = json.loads(CACHE_PATH.read_text())
+        cached = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
     return cached if isinstance(cached, dict) else None
@@ -151,9 +159,13 @@ def _shared_now_cache(now: datetime) -> tuple[dict[str, object], float] | None:
 
 
 def _query_all(timestamp: datetime) -> dict[str, object]:
+    deadline = _monotonic() + _ROUND_DEADLINE_S
     planets = []
     for spec in PLANETS:
-        vector = _query_planet(spec["id"], timestamp)
+        remaining = deadline - _monotonic()
+        if remaining <= 0:
+            raise TimeoutError("NASA trả lời quá chậm — bỏ cả lượt, dùng số dự phòng")
+        vector = _query_planet(spec["id"], timestamp, timeout=min(10.0, remaining))
         planets.append({**spec, **vector})
     return {
         "timestamp_utc": timestamp.isoformat().replace("+00:00", "Z"),
@@ -194,7 +206,7 @@ def _fetch_now(now: datetime) -> dict[str, object]:
         return _last_good_now(now) or _fallback_positions(now)
     try:
         _write_cache(result)
-    except OSError:
+    except (OSError, ValueError):
         pass   # không ghi được tệp đệm thì vẫn trả kết quả; worker khác tự lấy
     return result
 
@@ -216,11 +228,11 @@ def get_planet_positions(timestamp: datetime | None = None) -> dict[str, object]
             return _fallback_positions(moment)
 
     memo = _now_memo
-    if memo is not None and time.monotonic() < memo[0]:
+    if memo is not None and _monotonic() < memo[0]:
         return copy.deepcopy(memo[1])
     with _now_lock:   # nhiều request cùng lúc trong 1 worker: chỉ 1 cái đi lấy, số còn lại chờ rồi dùng chung
         memo = _now_memo
-        if memo is not None and time.monotonic() < memo[0]:
+        if memo is not None and _monotonic() < memo[0]:
             return copy.deepcopy(memo[1])
         now = _minute(datetime.now(timezone.utc))
         shared = _shared_now_cache(now)
@@ -229,5 +241,5 @@ def get_planet_positions(timestamp: datetime | None = None) -> dict[str, object]
         else:
             result = _fetch_now(now)
             ttl = _FAIL_TTL_S if result.get("stale") else _NOW_TTL_S
-        _now_memo = (time.monotonic() + ttl, result)
+        _now_memo = (_monotonic() + ttl, result)
         return copy.deepcopy(result)
