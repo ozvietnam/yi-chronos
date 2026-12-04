@@ -306,6 +306,27 @@ textarea {
 .topbar-brand-text h1 { white-space: nowrap; }
 .topbar-brand-text p { overflow-wrap: anywhere; }
 
+/* Màn rộng (> 980px): ba cụm vẫn nằm một hàng khi đủ chỗ. Khi cụm tên không còn giữ được
+   ~280px (biểu tượng + tên "YI-CHRONOS" đầy đủ) thì cụm nút tự xuống hàng hai.
+   Lỗi cũ (lưới `minmax(0, 1fr) auto auto`): cột tên bị ép về 0 → phụ đề bẻ mỗi chữ một dòng,
+   đầu trang cao ~830px ở bề ngang 981–1150px khi đã đăng nhập (đo 2026-12-04). */
+@media (min-width: 981px) {
+  .topbar-v2 {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .topbar-brand {
+    flex: 1 1 280px;
+    min-width: 0;
+  }
+
+  .topbar-actions {
+    margin-left: auto;
+  }
+}
+
 .brand-glyph {
   width: 42px;
   height: 42px;
