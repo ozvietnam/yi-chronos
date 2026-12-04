@@ -12,7 +12,9 @@ import os
 from pathlib import Path
 from typing import Optional
 
-import requests
+# httpx thay cho requests: `requests` KHÔNG nằm trong requirements.lock nên trên máy chủ thật
+# import file này từng nổ ModuleNotFoundError → /api/auth/forgot-password trả 500 (rà 2026-12-04).
+import httpx
 
 logger = logging.getLogger(__name__)
 
@@ -74,7 +76,7 @@ def send_email(*, to: str, subject: str, html: str, from_email: Optional[str] = 
         logger.warning("Resend chưa cấu hình API key — bỏ qua gửi email tới %s", to)
         return {"ok": False, "error": "resend_not_configured"}
     try:
-        resp = requests.post(
+        resp = httpx.post(
             _RESEND_API_URL,
             headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
             json={"from": from_email or DEFAULT_FROM, "to": [to], "subject": subject, "html": html},
