@@ -1,0 +1,43 @@
+# 🗺️ Roadmap — YI-Chronos
+
+> Bản đồ tiến độ. **Cập nhật CUỐI mỗi phiên.** Trả lời "ta đang ở đâu, còn bao xa tới đích".
+> Bản đồ dựng lần đầu 2026-12-05 — phần "Đã xong" chỉ ghi các mốc lớn gần đây; lịch sử dài hơn ở `CLAUDE.md`
+> (mục "Project history") và `docs/HANH-TRINH-NHAP-DAO.md`.
+
+**Cập nhật lần cuối:** 2026-12-05 bởi Claude (phiên "tối ưu dự án", PR #79)
+
+## 🏁 Đích cuối (định nghĩa "về đích")
+1. Mỗi cuốn sách trong kho đi hết bookflow 6 bước và có **bản PDF xuất bản** ghi trong `docs/PUBLISHING-LEDGER.md`.
+2. Wiki tri thức có nguồn cho từng trường phái, được engine + sage trích dẫn (quote-or-silence).
+3. kinhdich.online chạy ổn định trên máy chủ: cổng kiểm tra xanh mới deploy, có số đo, có cách lùi phiên bản.
+
+## ✅ Đã xong (mốc lớn gần đây)
+- [x] Tối ưu dự án (PR #79): trang nhẹ ~12 lần, Kp/NASA thật + bộ đệm, cổng kiểm tra 5 → 179 tệp / 2.544 test — 2026-12-05 (đã lên máy chủ)
+- [x] Vá đọc tệp ngoài thư mục web ở SPA fallback (PR #78) — 2026-12-04
+- [x] Tử Vi dùng năm âm lịch, không Lập Xuân (đối chiếu 320/320 lá với engine mở) — 2026-11-06
+- [x] Nạp nguyên văn phái #7 Thiên Kỷ / Nghê Hải Hạ (1.848 trích) — 2026-11-06
+- [x] Hoàng Cực + Thiết Bản vào hệ (engine + UI + LIVE) — 2026-06
+
+## 🔄 Đang làm — MỐC HIỆN TẠI
+- [ ] Theo dõi máy chủ sau PR #79 (sáng 2026-12-06: container healthy, nhật ký không lỗi mới)
+- [ ] Chờ CEO quyết các việc trong `docs/design/TOI-UU-2026-12-04.md` mục 5 (16 việc)
+
+## ⏭️ Sắp tới (theo thứ tự ưu tiên)
+1. [ ] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — **chờ CEO**
+2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**
+3. [ ] Nhập khoá Resend qua ⚙️ Cài đặt để thư đặt lại mật khẩu tới được người dùng — **CEO làm**
+4. [ ] Gỡ 3 cron Mac đang chạy hụt mỗi đêm (macOS chặn đọc Desktop); dời việc còn cần lên máy chủ — **chờ CEO**
+5. [ ] PR sau của đợt tối ưu: một cửa mở DB người dùng; tệp khoá thư viện dựng trên Linux; Dockerfile sắp lại lớp;
+       bỏ `sleep 45` trong deploy; dọn 449 MB `oracle_cards` cũ trên ổ máy chủ (chi tiết mục 6 của bản ghi)
+6. [ ] Các điểm nhỏ còn lại sau lượt soát cuối (mục 3E bản ghi): đăng nhập sai song song vượt ngưỡng, Kp 2.0 giữ
+       chỗ vẫn vào điểm khi NOAA lỗi, lớp chặn thứ hai của auto-sync (nếu còn dùng script đó)
+7. [ ] Thiên Kỷ: embed bge-m3 + dịch + dựng sage — **chờ CEO sắp xếp máy**
+
+## 💡 Ý tưởng / để sau
+- Tách `api/main.py` (~9.000 dòng) theo nhóm, mỗi PR một nhóm.
+- Tính vị trí hành tinh tại chỗ (bỏ 5,5 giây gọi NASA), giữ NASA làm đối chiếu.
+- 117 ảnh PNG bộ bài → WebP chất lượng 90 (thử 5 ảnh cho CEO xem trước).
+
+## 🚧 Đang vướng / chờ
+- 16 việc chờ CEO quyết — `docs/design/TOI-UU-2026-12-04.md` mục 5.
+- Dữ liệu cá nhân còn trong lịch sử git công khai — CEO chọn: chấp nhận / chuyển kho riêng tư / viết lại lịch sử.
