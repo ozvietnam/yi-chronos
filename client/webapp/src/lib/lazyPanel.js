@@ -136,7 +136,10 @@ export function lazyPanel(loader) {
     loader: () => {
       const broken = takeBrokenStylesheets();
       // Bình thường (không stylesheet nào hỏng) gọi loader ngay, không thêm nhịp chờ nào.
-      return broken.length ? Promise.all(broken.map(reloadStylesheet)).then(loader) : loader();
+      // Xin lại xong (được hay hụt) thì VẪN gọi loader: stylesheet hỏng có thể là của một phần khác
+      // trên trang, và chỉ import() mới bật được cơ chế tự tải lại khi máy chủ đã có bản mới. Thẻ
+      // xin lại hụt vẫn nằm trong sổ → lần mở sau thử lại.
+      return broken.length ? Promise.allSettled(broken.map(reloadStylesheet)).then(loader) : loader();
     },
     loadingComponent: LazyLoading,
     delay: LAZY_DELAY_MS,

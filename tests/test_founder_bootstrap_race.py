@@ -182,6 +182,17 @@ def test_existing_password_file_is_reused_never_regenerated(fresh_data_dir):
     assert fresh_data_dir.read_text(encoding="utf-8") == "  mat-khau-da-co \n"
 
 
+@pytest.mark.parametrize("content", ["", "\n", "   \n"])
+def test_empty_password_file_stops_startup_instead_of_creating_an_owner_with_an_empty_password(
+    fresh_data_dir, content
+):
+    fresh_data_dir.parent.mkdir(parents=True, exist_ok=True)
+    fresh_data_dir.write_text(content, encoding="utf-8")
+    with pytest.raises(RuntimeError, match="rỗng"):
+        auth._resolve_founder_bootstrap_password()
+    assert fresh_data_dir.read_text(encoding="utf-8") == content   # không tự ghi đè
+
+
 def test_environment_password_wins_and_no_file_is_written(fresh_data_dir, monkeypatch):
     monkeypatch.setenv("YI_CHRONOS_FOUNDER_PASSWORD", "tu-bien-moi-truong")
     assert auth._resolve_founder_bootstrap_password() == "tu-bien-moi-truong"

@@ -137,6 +137,10 @@ def rate_limit_ip(request: Optional[Request]) -> Optional[str]:
                 client_ip(request),
             )
         return None
+    if address.version == 6:
+        # Mỗi khách IPv6 giữ ít nhất cả một dải /64 (2^64 địa chỉ): đếm theo từng /128 thì đổi địa chỉ
+        # là có ô đếm mới. Gom theo /64.
+        return str(ipaddress.ip_network(f"{address}/64", strict=False))
     return str(address)
 
 # ─── storage paths ────────────────────────────────────────────────────────────
@@ -184,7 +188,7 @@ def _resolve_founder_bootstrap_password() -> str:
 
     bootstrap_file = AUTH_DB.parent.parent / ".founder-bootstrap-pwd"
     if bootstrap_file.exists():
-        return bootstrap_file.read_text().strip()
+        return _read_bootstrap_password(bootstrap_file)
 
     # Nhiều worker gunicorn import module này cùng lúc (preload_app = False). Trước đây mỗi worker
     # tự sinh một mật khẩu rồi ghi đè lên tệp của nhau: tệp giữ mật khẩu của worker ghi SAU CÙNG,
@@ -215,7 +219,17 @@ def _resolve_founder_bootstrap_password() -> str:
         logger.warning(f"  stored: {bootstrap_file}")
         logger.warning("  read once + change immediately on first login")
         logger.warning("─" * 60)
-    return bootstrap_file.read_text().strip()
+    return _read_bootstrap_password(bootstrap_file)
+
+
+def _read_bootstrap_password(bootstrap_file: Path) -> str:
+    """Đọc mật khẩu khởi tạo; tệp rỗng thì DỪNG — không bao giờ tạo tài khoản chủ mật khẩu rỗng."""
+    password = bootstrap_file.read_text().strip()
+    if not password:
+        raise RuntimeError(
+            f"{bootstrap_file} rỗng — xoá tệp này (sẽ sinh mật khẩu mới) hoặc đặt YI_CHRONOS_FOUNDER_PASSWORD."
+        )
+    return password
 
 
 FOUNDER_DEFAULT_PASSWORD = _resolve_founder_bootstrap_password()
@@ -1159,7 +1173,12 @@ def forgot_password(req: ForgotPasswordRequest, request: Request) -> dict:
 
     # (2) Theo email: người dò đổi địa chỉ mạng dễ, nhưng phải cố định email mục tiêu.
     email_limit, email_window = _FORGOT_PER_EMAIL
-    if not ratelimit.allow(f"forgot_password:{email}", limit=email_limit, window_sec=email_window):
+    # remaining() trước: lượt bị TỪ CHỐI không được ghi vào ô đếm, nếu không người lạ gửi vài lượt
+    # mỗi giờ là giữ ô đầy mãi và chủ tài khoản không bao giờ nhận được thư.
+    email_key = f"forgot_password:{email}"
+    if ratelimit.remaining(email_key, email_limit, email_window) <= 0 or not ratelimit.allow(
+        email_key, limit=email_limit, window_sec=email_window
+    ):
         _record_audit("forgot_password_rate_limited", target_email=email, request=request)
         return generic
 
@@ -1177,7 +1196,9 @@ def forgot_password(req: ForgotPasswordRequest, request: Request) -> dict:
         # (3) Trần chung của cả trang, chỉ đếm thư THẬT SỰ sắp gửi: kẻ đổi địa chỉ mạng liên tục
         #     cũng không bắt trang gửi quá số này mỗi giờ (hạn mức Resend và uy tín tên miền gửi).
         site_limit, site_window = _FORGOT_SITE_WIDE
-        if not ratelimit.allow("forgot_password_site", limit=site_limit, window_sec=site_window):
+        if ratelimit.remaining("forgot_password_site", site_limit, site_window) <= 0 or not ratelimit.allow(
+            "forgot_password_site", limit=site_limit, window_sec=site_window
+        ):
             logger.warning("forgot-password: chạm trần %s thư/giờ của cả trang — không gửi", site_limit)
             _record_audit("forgot_password_site_ceiling", user_id=user_id, target_email=email, request=request)
             return generic

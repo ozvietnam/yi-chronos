@@ -64,8 +64,11 @@ def _run(tmp_path, mode, unit="60", k="1"):
 
 
 def test_count_mode_changes_nothing_and_counts_clock_reads(tmp_path):
-    passed, failed, reads = _run(tmp_path, "count")
-    assert (passed, failed) == (3, [])
+    _, failed, reads = _run(tmp_path, "count")
+    # Chế độ count để đồng hồ THẬT chạy: hai ca mẫu so hai lần đọc có thể đỏ nếu đồng hồ thật vừa sang
+    # giây/phút giữa hai lần đọc — đúng loại chập chờn công cụ này đi tìm. Chỉ khẳng định ca không đọc
+    # đồng hồ thì xanh, và số lần đọc đếm đúng.
+    assert "test_khong_doc_dong_ho" not in failed
     assert reads == {"test_hai_lan_doc_cung_phut": 2, "test_hai_lan_doc_cung_giay": 2, "test_khong_doc_dong_ho": 0}
 
 

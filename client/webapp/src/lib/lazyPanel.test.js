@@ -255,7 +255,7 @@ describe("lazyPanel — stylesheet tải hụt", () => {
     unmount();
   });
 
-  it("xin lại vẫn hỏng thì báo lỗi chứ không dựng component thiếu kiểu dáng; lần mở sau thử lại", async () => {
+  it("xin lại vẫn hỏng thì VẪN dựng component (stylesheet hỏng có thể của phần khác); lần mở sau thử lại", async () => {
     const broken = brokenStylesheet("/assets/X.css");
     const loader = vi.fn().mockResolvedValue(Real);
     const Panel = lazyPanel(loader);
@@ -264,20 +264,33 @@ describe("lazyPanel — stylesheet tải hụt", () => {
     await settle();
     stylesheets("/assets/X.css")[1].dispatchEvent(new Event("error"));
     await settle();
-    expect(document.querySelector(".lazy-state--error")).not.toBeNull();
-    expect(loader).not.toHaveBeenCalled();
+    expect(loader).toHaveBeenCalledTimes(1);                  // một stylesheet hỏng không chặn mọi bảng
+    expect(first.host.textContent).toBe("Nội dung thật");
+    expect(document.querySelector(".lazy-state--error")).toBeNull();
     expect(stylesheets("/assets/X.css")).toEqual([broken]);   // không để lại thẻ thừa
     first.unmount();
 
-    const second = mount(Panel);
+    const second = mount(lazyPanel(loader));
     await settle();
     const retry = stylesheets("/assets/X.css")[1];
-    expect(retry).toBeDefined();
+    expect(retry).toBeDefined();                              // thẻ hỏng còn trong sổ → thử lại
     retry.dispatchEvent(new Event("load"));
     await settle();
-    expect(loader).toHaveBeenCalledTimes(1);
-    expect(second.host.textContent).toBe("Nội dung thật");
+    expect(loader).toHaveBeenCalledTimes(2);
+    expect(stylesheets("/assets/X.css")).toEqual([retry]);
     second.unmount();
+  });
+
+  it("import hụt sau khi xin lại stylesheet hụt vẫn đi qua loader (để cơ chế tự tải lại bản mới chạy)", async () => {
+    brokenStylesheet("/assets/Y.css");
+    const loader = vi.fn().mockRejectedValue(new Error("Failed to fetch dynamically imported module"));
+    const { unmount } = mount(lazyPanel(loader));
+    await settle();
+    stylesheets("/assets/Y.css")[1].dispatchEvent(new Event("error"));
+    await settle();
+    expect(loader).toHaveBeenCalledTimes(1);
+    expect(document.querySelector(".lazy-state--error")).not.toBeNull();
+    unmount();
   });
 
   it("mọi stylesheet hỏng đều được xin lại, và phải xong hết mới dựng component", async () => {

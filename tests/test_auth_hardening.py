@@ -17,6 +17,7 @@ Mọi test chạy trên một DB người dùng tạm; không thư nào được
 from __future__ import annotations
 
 import time
+from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
@@ -24,6 +25,7 @@ from starlette.requests import Request
 
 import api.auth as auth
 from api.main import app
+from engine import ratelimit
 from engine.email import resend_client
 
 IP_A = {"X-Forwarded-For": "203.0.113.10"}
@@ -294,14 +296,66 @@ def test_an_address_that_cannot_be_a_visitor_is_never_a_limit_key(forwarded):
         ("126.255.255.255", "126.255.255.255"), ("128.0.0.0", "128.0.0.0"),
         ("169.253.255.255", "169.253.255.255"), ("169.255.0.0", "169.255.0.0"),
         ("1.0.0.0", "1.0.0.0"),
-        ("2001:db8::1", "2001:db8::1"),
-        ("2001:0DB8:0000:0000:0000:0000:0000:0001", "2001:db8::1"),    # cùng một máy, viết kiểu khác → cùng một ô
+        ("2001:db8::1", "2001:db8::/64"),                              # IPv6: gom theo /64
+        ("2001:0DB8:0000:0000:0000:0000:0000:0001", "2001:db8::/64"),    # cùng một máy, viết kiểu khác → cùng một ô
         ("::ffff:203.0.113.10", "203.0.113.10"),
-        ("fbff::1", "fbff::1"), ("fe00::1", "fe00::1"), ("fec0::1", "fec0::1"), ("::2", "::2"),
+        ("fbff::1", "fbff::/64"), ("fe00::1", "fe00::/64"), ("fec0::1", "fec0::/64"), ("::2", "::/64"),
     ],
 )
 def test_a_visitor_address_becomes_the_limit_key(forwarded, key):
     assert auth.rate_limit_ip(_request(forwarded)) == key
+
+
+def test_ipv6_visitors_share_one_allowance_per_64_block(env):
+    """Một khách IPv6 có cả dải /64: đổi địa chỉ trong dải không được ô đếm mới."""
+    client, _ = env
+    _add_user("chu-tai-khoan@example.com")
+    limit, _window = auth._LOGIN_FAILS_PER_IP
+    for i in range(limit):
+        headers = {"X-Forwarded-For": f"2001:db8:1:2::{i + 1:x}"}
+        assert _login(client, "chu-tai-khoan@example.com", password="sai", headers=headers).status_code == 401
+    assert _login(client, "chu-tai-khoan@example.com",
+                  headers={"X-Forwarded-For": "2001:db8:1:2:ffff::9"}).status_code == 429
+    # dải /64 khác là khách khác
+    assert _login(client, "chu-tai-khoan@example.com",
+                  headers={"X-Forwarded-For": "2001:db8:1:3::1"}).status_code == 200
+
+
+def test_a_stranger_repeating_forgot_password_cannot_keep_the_owner_from_ever_getting_mail(env, monkeypatch):
+    """Lượt bị từ chối không được ghi vào ô đếm theo email. Nếu không, người lạ gửi đều 4 lượt mỗi
+    giờ là ô luôn đầy: sau giờ đầu không thư nào tới chủ tài khoản nữa (đo được: 3, 0, 0, …)."""
+    client, outbox = env
+    _add_user("chu@example.com")
+    clock = {"t": 1_000_000.0}
+    monkeypatch.setattr(ratelimit, "time", SimpleNamespace(time=lambda: clock["t"]))
+    sent_per_hour = []
+    for _hour in range(4):
+        before = len(outbox)
+        for _ in range(4):                                     # 15 phút một lượt
+            _forgot(client, "chu@example.com", headers=IP_A)
+            clock["t"] += 15 * 60
+        sent_per_hour.append(len(outbox) - before)
+    assert sent_per_hour[0] == auth._FORGOT_PER_EMAIL[0]
+    assert all(n >= 1 for n in sent_per_hour[1:]), sent_per_hour
+
+
+def test_denied_requests_do_not_keep_the_site_wide_ceiling_full(env, monkeypatch):
+    client, outbox = env
+    monkeypatch.setattr(auth, "_FORGOT_SITE_WIDE", (2, 3600))
+    clock = {"t": 2_000_000.0}
+    monkeypatch.setattr(ratelimit, "time", SimpleNamespace(time=lambda: clock["t"]))
+    for i in range(16):
+        _add_user(f"nguoi{i}@example.com")
+    sent_per_hour = []
+    for hour in range(4):
+        before = len(outbox)
+        for k in range(4):                                     # mỗi 15 phút một người khác, mạng khác
+            n = hour * 4 + k
+            _forgot(client, f"nguoi{n}@example.com", headers={"X-Forwarded-For": f"198.51.100.{n + 1}"})
+            clock["t"] += 15 * 60
+        sent_per_hour.append(len(outbox) - before)
+    assert sent_per_hour[0] == 2
+    assert all(n >= 1 for n in sent_per_hour[1:]), sent_per_hour
 
 
 def test_a_direct_visitor_without_any_proxy_is_keyed_by_the_connection_address():
