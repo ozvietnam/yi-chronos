@@ -44,6 +44,7 @@ lối **đọc đồng dạng, không đoán vận** (Iron Rules #4/#6/#8/#9). C
 ## Runtime Execution Policy (User Preference)
 - Prefer external model APIs first for heavy processing and large-batch workloads.
 - Reserve Cursor model/token usage for hard reasoning, architecture decisions, and complex problem solving.
+- Keep API keys in `.env.local` only (never commit secrets into repository files).
 
 ## Bản đồ tài liệu (3 tầng tri thức)
 - 📐 **Blueprint** → `docs/projectbrief.md`
