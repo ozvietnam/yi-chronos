@@ -329,8 +329,21 @@ Auto-sync chạy `git add -A` (không `-f`) → các file vẫn ignored. Chỉ f
 ## 🧪 Test discipline
 
 - Mỗi feature mới → add tests trong `tests/test_<feature>.py`
-- Run: `python3 -m pytest tests/test_*.py -q`
-- Build webapp: `cd client/webapp && npm run build`
+- **Cổng kiểm tra** (bộ test phải xanh trước khi deploy — CI và deploy chạy đúng tệp này, ~90 giây):
+  `PYTHON=.venv/bin/python3 bash scripts/ci/gate.sh`
+  - Test nào BẮT BUỘC xanh → thêm vào `tests/gate_files.txt` (giữ thứ tự abc) + tăng `EXPECTED_FILES` trong
+    `scripts/ci/gate.sh` trong CÙNG commit. CI cấm test bị bỏ qua (skip) và có chạy khởi động thật.
+  - Thêm / bớt endpoint → cập nhật bản kê:
+    `YI_UPDATE_ROUTE_INVENTORY=1 .venv/bin/python3 -m pytest tests/test_route_inventory.py -q`
+  - `.venv` trên Mac thiếu `fpdf2` + `redis` → 6 test của cổng bị bỏ qua ở máy dev; CI dùng Python 3.12 +
+    `requirements.lock` nên chạy đủ.
+- Đổi `api/*.py` → `.venv/bin/python3 -c "from api.main import app"` rồi theo CI tới khi xong (sự cố 2026-07-31).
+- Test đụng tài khoản / DB người dùng PHẢI dùng fixture `users_db` (`tests/conftest.py`) — không ghi vào DB thật của máy.
+- Test KHÔNG được để đồng hồ thật quyết định kết quả: ghim "bây giờ" qua tên riêng của module (`_utcnow`, `_monotonic`).
+  Dò ca chập chờn vì đồng hồ: `scripts/ci/stepclock.py` (cách dùng ở đầu tệp).
+- Webapp: `cd client/webapp && npx vitest run` rồi `npm run build`. `vite build` KHÔNG bắt được tên chưa khai báo
+  trong template — `src/App.test.js` bắt.
+- Chạy cả bộ (ngoài cổng còn những test cần dữ liệu không nằm trong kho): `.venv/bin/python3 -m pytest tests/test_*.py -q`
 - API + Vite restart: `pkill -f 'uvicorn|vite' && cd <project> && .venv/bin/python3 -m uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload &`
 
 ## 💰 Cost-aware compute
@@ -378,6 +391,7 @@ Default chain: try free → escalate paid only when free fails.
 - **2026-05-27 chiều 🚨 GIT SAFETY INCIDENT**: em mở `.gitignore` quá rộng (xoá `data/hermes_yi/` catch-all) để track 1 sub-folder. Auto-sync hook commit 5221 files trong ~2 phút, gồm `auth.json` có `GLM_API_KEY` + kanban.db 4.3MB + session JSON. **Push origin trước khi em phát hiện**. Em force-push origin về commit pre-incident (`ab167d0`) + tạo commit sạch `f5e6aef`, anh rotate keys. GitHub blob cache ~90 ngày = keys phải coi như compromised. → **IRON RULE #7** ra đời (Git Safety): `git add -f` cho file specific thay vì nới gitignore + verify `--stat | wc -l` trước push.
 - **2026-06-10 → 11 🎓 HAI CUỐN THIỆU KHANG TIẾT vào hệ trọn vòng**: Thiết Bản Thần Số (588tr) + Hoàng Cực Kinh Thế Kim Thuyết Thượng (487tr): dịch 100% cả hai → bảng tra điều văn `tabular_verses` 10.907 điều (ensemble MinerU model.json × qwen2.5-VL local — phát hiện bug MinerU gộp trang dạng index ở bước model→middle, parse từ model.json; memory `mineru-index-merge-bug`) → 7.154 atoms Hoàng Cực → **engine/hoang_cuc** (Nguyên-Hội-Vận-Thế, mốc TỪ SÁCH tr.149+185: 1980 Canh Thân = hội Ngọ 7 vận 186 thế 2227, kiểm chứng kép Nghiêu Giáp Thìn cuối hội Tỵ) + **engine/thiet_ban** tầng A + UI tab 🌌 + LIVE. Lesson vận hành: data wiki.sqlite3 KHÔNG theo CI — auto-sync VPS gắn vào batch_atomize + cron 23:30. Điều văn = bảng tra, KHÔNG atomize Q&A (sai phép dùng sách — máy tưởng số điều là tuổi).
 - **2026-06-11 🎓 ĐỌC SÂU HOÀNG CỰC vòng 1 (tr.95-114) → IRON RULE #8**: 6 insights — gốc kinh điển của Thể-Dụng (Thiệu Tử TRỌNG DỤNG, khác Trình-Chu) + "1 tâm quán vạn tâm" (gốc Vận Pháp Thi/paradigm đồng dạng) + chuỗi 7 cấp người-thánh + khung Nguyên-Hội-Vận-Thế + vọng tri/vọng ngôn (gốc "bất nghi bất bói") + **"MỆNH LÀ ĐỘNG TỪ — việc xử lý tính"** → Anh chốt thành Iron Rule #8. Anh duyệt 4 quyết: vòng 2 nhảy phần số (mở v2 quẻ phối vận/thế), inject SOUL mai-hoa-sage, atoms bình-hiện-đại tag `diêm-bình`. Journal: `docs/design/hoang-cuc-tham-nhuan-vong-1-p95-114.md`.
+- **2026-12-04 🎓 TỐI ƯU DỰ ÁN (PR #79)**: lần mở trang đầu ~1,0 MB → ~87 KB; NASA/NOAA có bộ đệm dùng chung (Kp hết kẹt 2.0); gói Docker 872 → 422 MB; thư đặt lại mật khẩu từ hỏng ngầm → gửi được; cổng kiểm tra 5 → 179 tệp / 2.544 test + 149 test giao diện. Bài học: (1) cổng "xanh giả" → phá thử chính cái cổng; (2) test chập chờn vì đồng hồ thật → đồng hồ giả bước qua mốc `scripts/ci/stepclock.py`; (3) lỗi im lặng trên máy chủ thật chỉ lộ ra khi đo trên máy thật + nhiều lượt soát độc lập; (4) kiểm trên bản sao sạch (chỉ tệp git theo dõi, chặn mạng, đúng phiên bản thư viện). Chi tiết + 16 việc chờ CEO quyết: `docs/design/TOI-UU-2026-12-04.md`.
 
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
