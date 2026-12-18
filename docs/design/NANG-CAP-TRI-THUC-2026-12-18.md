@@ -93,7 +93,7 @@ Mỗi giai đoạn được đo bằng một ca đi trọn trước khi sang gia
 
 | GĐ | Việc | Cổng (đạt mới sang GĐ sau) | Ai chạy |
 |---|---|---|---|
-| 1 | **Ghim nguồn (K1).** Công cụ tất định ghi trạng thái ghim + toạ độ cho 67.503 ý (thêm cột, không xoá gì). Ý không ghim được không còn được bơm vào sage dưới dạng lời sách. | Dựng lại ra đúng số đếm của bảng mục 2a; 0 ý mới vào kho mà không ghim; test vào `gate_files.txt` | Máy, 0 AI |
+| 1 | **Ghim nguồn (K1).** Công cụ tất định ghi trạng thái ghim + toạ độ cho 67.503 ý (bảng riêng `atom_ghim`, không xoá gì). Ý không ghim được không còn được bơm vào sage dưới dạng lời sách. | Dựng lại ra đúng số đếm của bảng mục 2a; 0 ý mới vào kho mà không ghim; test vào `gate_files.txt` | Máy, 0 AI |
 | 2 | **Tìm chữ Hán (K3a).** Bảng tìm kiếm phụ tách từng chữ Hán cho `chunks_v2`, `passages`, `tabular_verses`. | 5 từ mẫu: số tìm ra = số có trong kho (150 / 407 / 15) | Máy, 0 AI |
 | 3 | **Kiểm vết đầu ra + nhãn căn cứ (K2, K5).** | 20 câu hỏi vàng: 0 câu trích không ghim lọt ra người dùng | Máy, 0 AI |
 | 4 | **Phản biện khi tách ý (K4).** Áp cho kết quả GPU #133/#134 khi nhập về; mở sổ tay "vì sao hay luận sai". | Lô #133/#134: báo N ý, mấy ý ghim được, mấy điểm mơ hồ | GPU nhà + mô hình miễn phí |

@@ -22,7 +22,9 @@
 ## 🔄 Đang làm — MỐC HIỆN TẠI
 - [ ] **Nâng cấp kho tri thức theo bài học hs-code-api** ([ADR-0004](decisions/0004-nang-cap-tri-thuc-ghim-nguon.md),
       kế hoạch `docs/design/NANG-CAP-TRI-THUC-2026-12-18.md`). Đi đúng thứ tự, đạt cổng mới sang bước sau:
-  - [ ] GĐ 1 — Ghim nguồn: cột ghim cho 67.503 ý, hạ dấu 3.433 ý (có sổ khôi phục), sage tách "lời sách" / "diễn giải"
+  - [ ] GĐ 1 — Ghim nguồn: **xong trên Mac 19/12** (bảng `atom_ghim` 67.503 ý, 0 ý chưa ghim; hạ dấu 3.423 ý lô
+        `ghim_v1-20261219`; sage + 2 bảng giao diện tách "lời sách" / "diễn giải"). Còn: gộp PR, deploy, chép 2 bảng
+        lên máy chủ + áp lô
   - [ ] GĐ 2 — Tìm chữ Hán (hiện `chunks_v2` 0/150, `passages` 144/407, `tabular_verses` 0/15)
   - [ ] GĐ 3 — Máy kiểm vết đầu ra sage + nhãn căn cứ
   - [ ] GĐ 4 — Phản biện khi tách ý; áp cho kết quả GPU #133/#134

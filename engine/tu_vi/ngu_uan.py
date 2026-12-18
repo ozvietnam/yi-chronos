@@ -248,13 +248,17 @@ def get_atoms_for_uan(sao_vi: str, per_lop: int = 3) -> dict | None:
     import os
     import sqlite3 as _sq
     db = os.path.join(os.path.dirname(__file__), "..", "..", "data", "yi_wiki", "wiki.sqlite3")
+    from engine.atomization.ghim import sql_ghim, thong_tin_ghim
     try:
         conn = _sq.connect(f"file:{os.path.abspath(db)}?mode=ro", uri=True)
+        ghim_cot, ghim_join = sql_ghim(conn)
+        if not ghim_cot:                       # DB chưa ghim → 2 cột rỗng, hành vi cũ
+            ghim_cot = ", NULL AS ghim, NULL AS ghim_van"
         rows = conn.execute(
-            """SELECT m.lop, m.atom_id, aq.source_quote, c2.book_corpus_id, m.do_tin
+            f"""SELECT m.lop, m.atom_id, aq.source_quote, c2.book_corpus_id, m.do_tin{ghim_cot}
                FROM atom_ngu_uan_map m
                JOIN atomic_questions aq ON aq.atom_id = m.atom_id AND aq.founder_verified >= 0
-               LEFT JOIN chunks_v2 c2 ON c2.chunk_id = aq.chunk_id
+               LEFT JOIN chunks_v2 c2 ON c2.chunk_id = aq.chunk_id{ghim_join}
                WHERE m.sao = ? AND m.founder_verified >= 0
                ORDER BY m.lop, m.do_tin DESC""", (sao_vi,)).fetchall()
         conn.close()
@@ -263,13 +267,17 @@ def get_atoms_for_uan(sao_vi: str, per_lop: int = 3) -> dict | None:
     if not rows:
         return None
     out: dict[str, list] = {}
-    for lop, aid, quote, book, do_tin in rows:
+    for lop, aid, quote, book, do_tin, ghim, ghim_van in rows:
         bucket = out.setdefault(lop, [])
         if len(bucket) >= per_lop or not (quote or "").strip():
             continue
-        bucket.append({"atom_id": aid, "quote": quote.strip()[:220],
+        g = thong_tin_ghim(ghim, ghim_van, quote)
+        # ADR-0004: ghim được → hiện CHỮ CẮT TỪ NGUỒN; không ghim được → la_loi_sach False
+        hien = g["nguyen_van"] if g["la_loi_sach"] else quote.strip()
+        bucket.append({"atom_id": aid, "quote": hien[:220],
                        "nguon": book, "do_tin": do_tin,
-                       "lop_label": _UAN_LOP_LABELS.get(lop, lop)})
+                       "lop_label": _UAN_LOP_LABELS.get(lop, lop),
+                       "la_loi_sach": g["la_loi_sach"]})
     return out or None
 
 

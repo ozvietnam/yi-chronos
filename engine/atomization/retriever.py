@@ -29,6 +29,17 @@ if str(PROJECT_ROOT) not in sys.path:
 
 DB_PATH = PROJECT_ROOT / "data" / "yi_wiki" / "wiki.sqlite3"
 
+from engine.atomization.ghim import sql_ghim, thong_tin_ghim  # noqa: E402
+
+
+def _truong_ghim(r) -> dict[str, Any]:
+    """Trường ghim từ một dòng (có hoặc không có cột ghim — DB chưa ghim thì để None)."""
+    keys = r.keys()
+    if "ghim" not in keys:
+        return {}
+    info = thong_tin_ghim(r["ghim"], r["ghim_van"], r["source_quote"])
+    return {"ghim": info["ghim"], "la_loi_sach": info["la_loi_sach"], "nguyen_van": info["nguyen_van"]}
+
 
 @dataclass
 class AtomRetrievalInfo:
@@ -53,6 +64,12 @@ class AtomRetrievalInfo:
     # GAP-1: luận giải SÂU (atom_commentaries) — chỉ điền khi atom CÓ commentary
     # founder_verified != -1 (Anh chưa bác). None nếu atom không có / bị bác.
     commentary: dict[str, Any] | None = None
+    # ADR-0004 ghim nguồn: ghim = trạng thái (engine/atomization/ghim.py); la_loi_sach =
+    # True được trình bày là lời nguồn / False diễn giải / None DB chưa ghim (hành vi cũ);
+    # nguyen_van = chữ cắt từ nguồn theo toạ độ (chỉ khi ghim được).
+    ghim: str | None = None
+    la_loi_sach: bool | None = None
+    nguyen_van: str | None = None
 
 
 def _open_db(db_path: Path | str = DB_PATH) -> sqlite3.Connection:
@@ -139,13 +156,13 @@ class ChunkAtomRetriever:
                 -- → atom vẫn ra (source_quote thô), chỉ commentary bị bác mới NULL.
                 ac.han_viet_explain, ac.viet_thuan, ac.nguyen_ly,
                 ac.vi_du_doi_song, ac.cross_school_notes, ac.iron_rule_warning,
-                bm25(atomic_questions_fts) AS score
+                bm25(atomic_questions_fts) AS score{ghim_cot}
             FROM atomic_questions_fts
             JOIN atomic_questions aq ON aq.atom_id = atomic_questions_fts.rowid
             JOIN chunks_v2 c ON c.chunk_id = aq.chunk_id
             LEFT JOIN chunk_classifications cc ON cc.cc_id = aq.cc_id
             LEFT JOIN atom_commentaries ac
-                   ON ac.atom_id = aq.atom_id AND ac.founder_verified >= 0
+                   ON ac.atom_id = aq.atom_id AND ac.founder_verified >= 0{ghim_join}
             WHERE atomic_questions_fts MATCH ?
               -- Iron #9 / M0-C: LOẠI atom Anh đã bác (founder_verified = -1) khỏi
               -- retrieval → council/sage KHÔNG dẫn tri thức đã bị bác. Giữ 0 (chưa
@@ -164,6 +181,8 @@ class ChunkAtomRetriever:
 
         conn = _open_db(self.db_path)
         try:
+            ghim_cot, ghim_join = sql_ghim(conn)
+            sql = sql.replace("{ghim_cot}", ghim_cot).replace("{ghim_join}", ghim_join)
             rows = conn.execute(sql, params).fetchall()
         except sqlite3.OperationalError as e:
             # FTS query syntax error — fallback empty
@@ -242,6 +261,7 @@ class ChunkAtomRetriever:
             archetype=archetype,
             format_style=r["format_style"],
             commentary=comm or None,
+            **_truong_ghim(r),
         )
 
     def search_chunk_fts(
@@ -345,12 +365,14 @@ class ChunkAtomRetriever:
         if not ids:
             return []
         ph = ",".join("?" * len(ids))
-        sql = f"SELECT {self._ATOM_COLS} {self._ATOM_JOINS} WHERE aq.atom_id IN ({ph}) AND aq.founder_verified >= 0"
+        conn = _open_db(self.db_path)
+        ghim_cot, ghim_join = sql_ghim(conn)
+        sql = (f"SELECT {self._ATOM_COLS}{ghim_cot} {self._ATOM_JOINS}{ghim_join}"
+               f" WHERE aq.atom_id IN ({ph}) AND aq.founder_verified >= 0")
         params: list[Any] = list(ids)
         if school:
             sql += " AND c.book_corpus_id LIKE ?"
             params.append(school)
-        conn = _open_db(self.db_path)
         try:
             rows = conn.execute(sql, params).fetchall()
         except sqlite3.OperationalError as e:

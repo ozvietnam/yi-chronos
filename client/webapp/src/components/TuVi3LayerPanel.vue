@@ -207,7 +207,7 @@
               <strong class="school-name">{{ result.lop_3_sach_co.schools_summary[school] }}:</strong>
               <ul>
                 <li v-for="atom in atoms" :key="atom.atom_id" class="atom">
-                  <div class="quote" v-html="'&quot;' + annotateTerms(atom.source_quote) + '&quot;'"></div>
+                  <div class="quote" v-html="quoteHtml(atom)"></div>
                   <div v-if="atom.viet_thuan" class="paraphrase" v-html="'→ ' + annotateTerms(atom.viet_thuan)"></div>
                   <div class="meta">📍 trang {{ atom.page_start }} · confidence {{ atom.confidence }}</div>
                 </li>
@@ -232,7 +232,7 @@
               <strong class="school-name">{{ result.lop_3_sach_co.schools_summary[school] }}:</strong>
               <ul>
                 <li v-for="atom in atoms" :key="atom.atom_id" class="atom">
-                  <div class="quote" v-html="'&quot;' + annotateTerms(atom.source_quote) + '&quot;'"></div>
+                  <div class="quote" v-html="quoteHtml(atom)"></div>
                   <div v-if="atom.viet_thuan" class="paraphrase" v-html="'→ ' + annotateTerms(atom.viet_thuan)"></div>
                   <div class="meta">📍 trang {{ atom.page_start }}</div>
                 </li>
@@ -267,7 +267,7 @@
               <ul>
                 <li v-for="atom in atoms" :key="atom.atom_id" class="atom">
                   <span v-for="rel in (atom.relations || [])" :key="rel" class="rel-tag">{{ formatRelation(rel) }}</span>
-                  <div class="quote" v-html="'&quot;' + annotateTerms(atom.source_quote) + '&quot;'"></div>
+                  <div class="quote" v-html="quoteHtml(atom)"></div>
                   <div v-if="atom.viet_thuan" class="paraphrase" v-html="'→ ' + annotateTerms(atom.viet_thuan)"></div>
                   <div class="meta">📍 trang {{ atom.page_start }} · confidence {{ atom.confidence }}</div>
                 </li>
@@ -290,7 +290,7 @@
               <ul>
                 <li v-for="atom in atoms" :key="atom.atom_id" :class="['atom', { 'atom-lech': atom.dieu_kien_khop === false }]">
                   <div v-if="atom.dieu_kien_note" class="dieu-kien-note">⚠ {{ atom.dieu_kien_note }}</div>
-                  <div class="quote" v-html="'&quot;' + annotateTerms(atom.source_quote) + '&quot;'"></div>
+                  <div class="quote" v-html="quoteHtml(atom)"></div>
                   <div v-if="atom.viet_thuan" class="paraphrase" v-html="'→ ' + annotateTerms(atom.viet_thuan)"></div>
                   <div class="meta">📍 trang {{ atom.page_start }} · confidence {{ atom.confidence }}</div>
                 </li>
@@ -307,7 +307,7 @@
               <strong class="school-name">{{ result.lop_3_sach_co.schools_summary[school] }}:</strong>
               <ul>
                 <li v-for="atom in atoms" :key="atom.atom_id" class="atom">
-                  <div class="quote" v-html="'&quot;' + annotateTerms(atom.source_quote) + '&quot;'"></div>
+                  <div class="quote" v-html="quoteHtml(atom)"></div>
                   <div v-if="atom.viet_thuan" class="paraphrase" v-html="'→ ' + annotateTerms(atom.viet_thuan)"></div>
                   <div class="meta">📍 trang {{ atom.page_start }} · confidence {{ atom.confidence }}</div>
                 </li>
@@ -634,6 +634,16 @@ function buildTermRegex() {
   return new RegExp(`(${escaped.join('|')})`, 'g')
 }
 
+// ADR-0004 ghim nguồn: chỉ đặt trong ngoặc kép khi máy đã ghim được câu trích vào
+// nguyên văn nguồn (hiện chữ cắt từ nguồn); câu không ghim được hiện nhãn "Diễn giải".
+function quoteHtml(atom) {
+  if (atom.la_loi_sach === false) {
+    return '<span class="dien-giai-tag">Diễn giải</span> ' + annotateTerms(atom.source_quote)
+  }
+  const text = atom.la_loi_sach ? (atom.nguyen_van || atom.source_quote) : atom.source_quote
+  return '&quot;' + annotateTerms(text) + '&quot;'
+}
+
 function annotateTerms(text) {
   const html = escapeHtml(text)
   if (!_termRegex) _termRegex = buildTermRegex()
@@ -782,6 +792,15 @@ h3 { margin-top: 0; }
 
 .atom { margin: 12px 0; }
 
+.quote :deep(.dien-giai-tag) {
+  font-style: normal;
+  font-size: 0.78em;
+  padding: 0 0.4em;
+  margin-right: 0.3em;
+  border: 1px solid var(--read-border, currentColor);
+  border-radius: 4px;
+  opacity: 0.8;
+}
 .quote {
   font-style: italic;
   background: var(--read-cite-bg);

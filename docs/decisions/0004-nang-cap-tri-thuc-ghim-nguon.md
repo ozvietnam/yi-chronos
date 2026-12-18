@@ -29,6 +29,12 @@ chỉ đọc):
 Con số 5.465 ý "đã duyệt mà không ghim được" báo CEO lúc hỏi = 2.032 + 1.896 + 741 + 796. Sau khi tách theo
 nguồn thật, **2.032 ý ghim được** vào bảng `sao_noi_dung`, nên số phải soát lại còn **3.433**.
 
+**Cập nhật 19/12 (khi thi hành):** lệnh `scripts/ghim_nguon.py` (bản `ghim_v1`) chốt **3.423 ý** bị hạ
+(2.632 diễn giải gồm cả đúc kết video + 791 không thấy), lô `ghim_v1-20261219`. Chênh 10 ý so với bản đo
+vì luật máy kỹ hơn: tìm lại được 20 ý neo lệch (câu trích nằm ở đoạn khác cùng sách), và câu trích chỉ sai
+một chữ so với đoạn neo ngắn được tính "gần đúng" thay vì "mất neo". Kết quả toàn kho: 57.739 nguyên văn,
+3.834 gần đúng, 2.864 diễn giải, 1.047 không thấy, 2.016 mất neo, 3 rỗng; 0 ý chưa có trạng thái.
+
 ## Các phương án đã cân nhắc
 
 - **A.** Giữ nguyên, chỉ dặn kỹ hơn trong prompt. Loại: đó chính là cách đang để 18% câu trích trôi.
@@ -40,7 +46,7 @@ nguồn thật, **2.032 ý ghim được** vào bảng `sao_noi_dung`, nên số
 
 1. **Đi đúng thứ tự 5 giai đoạn:** (1) ghim nguồn, (2) tìm chữ Hán, (3) máy kiểm vết đầu ra + nhãn căn cứ,
    (4) phản biện khi tách ý, (5) củng cố ban đêm + lan đồ thị nhiều bước. Đạt cổng mới sang giai đoạn sau.
-2. **Hạ về "cần soát lại"** (`founder_verified` 1 → 0) **3.433 ý** đã duyệt mà không ghim được (diễn giải, đúc
+2. **Hạ về "cần soát lại"** (`founder_verified` 1 → 0) **3.433 ý** (số máy chốt khi thi hành: 3.423) đã duyệt mà không ghim được (diễn giải, đúc
    kết video, không thấy). Mỗi lần hạ ghi một dòng vào bảng sổ để khôi phục được. Không xoá gì. Soát bằng máy GPU
    nhà trước, rồi đưa lên bàn Duyệt Atoms.
 3. **2.032 ý của kho nội-dung-sao giữ dấu duyệt**: ghim lại vào bảng nguồn thật `sao_noi_dung`.
@@ -60,8 +66,9 @@ nguồn thật, **2.032 ý ghim được** vào bảng `sao_noi_dung`, nên số
 
 - **Được:** người đọc biết câu nào là lời sách thật; sage không trích bịa lọt ra ngoài; số đo chạy lại được bằng
   một lệnh.
-- **Mất / đánh đổi:** 3.433 ý tạm rời bàn "đã duyệt", nên các tính năng chỉ đọc ý đã duyệt (ví dụ `than_cu.py`)
-  có thể ít trích hơn tới khi soát xong. Thêm cột và một bảng sổ vào `wiki.sqlite3`; máy chủ cần chạy bước nâng
+- **Mất / đánh đổi:** 3.423 ý tạm rời bàn "đã duyệt", nên các tính năng chỉ đọc ý đã duyệt (ví dụ `than_cu.py`)
+  có thể ít trích hơn tới khi soát xong. Thêm 2 bảng vào `wiki.sqlite3` (`atom_ghim` + sổ `atom_ghim_ha_dau`;
+  không thêm cột vào `atomic_questions` vì bảng đó có trigger dựng lại FTS mỗi lần sửa); máy chủ cần chạy bước nâng
   cấp DB sau khi deploy.
-- **Ảnh hưởng tới:** `atomic_questions` (cột ghim), bộ tìm `engine/atomization/retriever.py`, phần bơm tri thức cho
+- **Ảnh hưởng tới:** bảng mới `atom_ghim` + `atom_ghim_ha_dau`, bộ tìm `engine/atomization/retriever.py`, phần bơm tri thức cho
   sage `engine/ai/expert_context.py`, bước tách ý `engine/atomization/atomizer.py`, cổng kiểm tra.

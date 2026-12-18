@@ -41,20 +41,28 @@ SCHOOL_NAMES = {
 def _fetch_atom_details(conn: sqlite3.Connection, atom_ids: list[int]) -> list[dict]:
     if not atom_ids:
         return []
+    from engine.atomization.ghim import sql_ghim, thong_tin_ghim
     qs = ",".join("?" * len(atom_ids))
+    ghim_cot, ghim_join = sql_ghim(conn, bi_danh="a")
     rows = conn.execute(f"""
         SELECT
             a.atom_id, a.question_text, a.source_quote, a.confidence,
             a.founder_verified, a.section_id,
             c.book_corpus_id, c.page_start,
             cm.han_viet_explain, cm.viet_thuan, cm.nguyen_ly,
-            cm.vi_du_doi_song, cm.iron_rule_warning
+            cm.vi_du_doi_song, cm.iron_rule_warning{ghim_cot}
         FROM atomic_questions a
         JOIN chunks_v2 c ON c.chunk_id = a.chunk_id
-        LEFT JOIN atom_commentaries cm ON cm.atom_id = a.atom_id
+        LEFT JOIN atom_commentaries cm ON cm.atom_id = a.atom_id{ghim_join}
         WHERE a.atom_id IN ({qs})
     """, atom_ids).fetchall()
-    return [dict(r) for r in rows]
+    out = []
+    for r in rows:
+        d = dict(r)
+        # ADR-0004: la_loi_sach False → giao diện KHÔNG đặt source_quote trong ngoặc kép.
+        d.update(thong_tin_ghim(d.pop("ghim", None), d.pop("ghim_van", None), d.get("source_quote")))
+        out.append(d)
+    return out
 
 
 # ── Việc 2: lọc điều kiện miếu-hãm ─────────────────────────────────
