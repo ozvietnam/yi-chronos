@@ -1,7 +1,8 @@
 # Nâng cấp kho tri thức yi: học từ hs-code-api (18/12/2026)
 
-> **Trạng thái:** ĐỀ XUẤT, chờ CEO chốt thứ tự và một quyết định dữ liệu (mục 6). Khi chốt thì ghi thành
-> ADR trong `docs/decisions/` (thư mục này có sau khi gộp PR #80).
+> **Trạng thái:** **ĐÃ CHỐT 18/12** — CEO chọn cả hai phương án khuyên ở mục 6. Quyết định ghi tại
+> [`ADR-0004`](../decisions/0004-nang-cap-tri-thuc-ghim-nguon.md); ADR đó tách lại con số 5.465 theo nguồn thật
+> (2.032 ý ghim được vào bảng `sao_noi_dung`, còn 3.433 ý phải soát lại).
 > **Người soạn:** Claude, theo yêu cầu CEO ngày 18/12: *"học các dự án quản trị nhiều data để nâng cấp chính repo
 > của em lên tầng cao mới"*.
 > **Đo lại được:** `.venv/bin/python3 scripts/do_ghim_trich.py` (chỉ đọc, ~5 giây, không gọi mô hình AI).
