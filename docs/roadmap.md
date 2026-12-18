@@ -4,7 +4,7 @@
 > Bản đồ dựng lần đầu 2026-12-05 — phần "Đã xong" chỉ ghi các mốc lớn gần đây; lịch sử dài hơn ở `CLAUDE.md`
 > (mục "Project history") và `docs/HANH-TRINH-NHAP-DAO.md`.
 
-**Cập nhật lần cuối:** 2026-12-05 bởi Claude (phiên "tối ưu dự án", PR #79)
+**Cập nhật lần cuối:** 2026-12-18 bởi Claude (phiên "nâng cấp kho tri thức", ADR-0004)
 
 ## 🏁 Đích cuối (định nghĩa "về đích")
 1. Mỗi cuốn sách trong kho đi hết bookflow 6 bước và có **bản PDF xuất bản** ghi trong `docs/PUBLISHING-LEDGER.md`.
@@ -12,6 +12,7 @@
 3. kinhdich.online chạy ổn định trên máy chủ: cổng kiểm tra xanh mới deploy, có số đo, có cách lùi phiên bản.
 
 ## ✅ Đã xong (mốc lớn gần đây)
+- [x] Bản đồ tiến độ (PR #80) + kế hoạch nâng cấp kho tri thức (PR #81) — 2026-12-18
 - [x] Tối ưu dự án (PR #79): trang nhẹ ~12 lần, Kp/NASA thật + bộ đệm, cổng kiểm tra 5 → 179 tệp / 2.544 test — 2026-12-05 (đã lên máy chủ)
 - [x] Vá đọc tệp ngoài thư mục web ở SPA fallback (PR #78) — 2026-12-04
 - [x] Tử Vi dùng năm âm lịch, không Lập Xuân (đối chiếu 320/320 lá với engine mở) — 2026-11-06
@@ -19,6 +20,14 @@
 - [x] Hoàng Cực + Thiết Bản vào hệ (engine + UI + LIVE) — 2026-06
 
 ## 🔄 Đang làm — MỐC HIỆN TẠI
+- [ ] **Nâng cấp kho tri thức theo bài học hs-code-api** ([ADR-0004](decisions/0004-nang-cap-tri-thuc-ghim-nguon.md),
+      kế hoạch `docs/design/NANG-CAP-TRI-THUC-2026-12-18.md`). Đi đúng thứ tự, đạt cổng mới sang bước sau:
+  - [ ] GĐ 1 — Ghim nguồn: cột ghim cho 67.503 ý, hạ dấu 3.433 ý (có sổ khôi phục), sage tách "lời sách" / "diễn giải"
+  - [ ] GĐ 2 — Tìm chữ Hán (hiện `chunks_v2` 0/150, `passages` 144/407, `tabular_verses` 0/15)
+  - [ ] GĐ 3 — Máy kiểm vết đầu ra sage + nhãn căn cứ
+  - [ ] GĐ 4 — Phản biện khi tách ý; áp cho kết quả GPU #133/#134
+  - [ ] GĐ 5 — Củng cố ban đêm + lan đồ thị nhiều bước
+- [ ] Việc GPU #133/#134 (tách ý 286 đoạn Tử Vi còn tồn) — chờ quản trị .131 duyệt; về thì nhập qua bước ghim
 - [ ] Theo dõi máy chủ sau PR #79 (sáng 2026-12-06: container healthy, nhật ký không lỗi mới)
 - [ ] Chờ CEO quyết các việc trong `docs/design/TOI-UU-2026-12-04.md` mục 5 (16 việc)
 
