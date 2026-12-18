@@ -89,6 +89,11 @@ def _fmt(atoms, limit: int) -> str:
         # question_text → q luôn rỗng, block mất dòng câu hỏi dẫn đầu)
         q = (getattr(a, "atom_question", "") or "").strip()
         src = (getattr(a, "source_quote", None) or getattr(a, "chunk_text", "") or "").strip()
+        # ADR-0004: ghim được → đưa CHỮ CẮT TỪ NGUỒN (không đưa câu AI chép lại);
+        # không ghim được → vẫn cho đọc nhưng gắn nhãn diễn giải, cấm trích như lời sách.
+        la_loi_sach = getattr(a, "la_loi_sach", None)
+        if la_loi_sach and getattr(a, "nguyen_van", None):
+            src = a.nguyen_van.strip()
         deep = _fmt_commentary(getattr(a, "commentary", None) or {})
         # Bỏ atom rỗng hoàn toàn (không trích, không luận giải)
         if not src and not deep:
@@ -102,7 +107,10 @@ def _fmt(atoms, limit: int) -> str:
         head = f"- {q}" if q else "-"
         block = [head]
         if src:
-            block.append(f"  > {src}")
+            if la_loi_sach is False:
+                block.append(f"  ~ (diễn giải, KHÔNG phải nguyên văn sách) {src}")
+            else:
+                block.append(f"  > {src}")
         if deep:
             block.append(deep)
         out.append("\n".join(block))
@@ -163,7 +171,10 @@ def build_expert_context(question: str, agent_id: str, *, limit: int = 4) -> str
             body = body[:_MAX_BLOCK_CHARS].rsplit("\n", 1)[0]
         return ("## TRI THỨC SÂU TỪ SÁCH (trích nguyên văn + LUẬN GIẢI SÂU đã thẩm — "
                 "luận BÁM vào đây, DẪN tên cách/sao/nguyên lý cụ thể, vận dụng phần "
-                "'Việt thuần / Nguyên lý / Đối chiếu phái', KHÔNG nói chung chung)\n" + body)
+                "'Việt thuần / Nguyên lý / Đối chiếu phái', KHÔNG nói chung chung. "
+                "Dòng '>' = nguyên văn nguồn đã máy kiểm, được trích trong ngoặc kép; "
+                "dòng '~' = diễn giải, CHỈ được kể lại ý, KHÔNG đặt trong ngoặc kép, "
+                "KHÔNG gọi là lời sách)\n" + body)
     except Exception as e:
         logger.info("expert_context skip (%s): %s", agent_id, str(e)[:80])
         return ""

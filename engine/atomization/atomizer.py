@@ -446,7 +446,30 @@ class Atomizer:
                 )
                 atom_ids.append(int(cur.lastrowid))
             conn.commit()
+            self._ghim_atoms(conn, chunk_id, atom_ids, atoms)
         return atom_ids
+
+    @staticmethod
+    def _ghim_atoms(conn, chunk_id: int, atom_ids: list[int], atoms: list[dict]) -> None:
+        """ADR-0004: ý mới vào kho phải có trạng thái ghim ngay (không để trống).
+
+        Chỉ ghim vào đoạn neo; lệnh `scripts/ghim_nguon.py` chạy toàn kho sẽ tìm thêm ở
+        đoạn khác cùng sách. Lỗi ghim KHÔNG được chặn việc tách ý (ý đã lưu rồi).
+        """
+        try:
+            from engine.atomization import ghim as G
+            row = conn.execute(
+                "SELECT text, book_corpus_id FROM chunks_v2 WHERE chunk_id = ?", (chunk_id,)).fetchone()
+            text, book = (row[0], row[1]) if row else (None, None)
+            kq = {}
+            for aid, a in zip(atom_ids, atoms):
+                k = G.ghim_vao_van(a.get("source_quote", ""), text, la_video=G.la_sach_video(book))
+                if k.ghim in G.LA_LOI_SACH:
+                    k.nguon, k.nguon_id = "chunks_v2", chunk_id
+                kq[aid] = k
+            G.ghi_ghim(conn, kq, thay_het=False)
+        except Exception as e:  # noqa: BLE001
+            print(f"  ⚠ ghim nguồn lỗi (chunk {chunk_id}): {str(e)[:80]}")
 
     def _update_chunk_atom_str(self, chunk_id: int, atoms: list[dict]) -> None:
         atom_str = "\n".join(a.get("question", "") for a in atoms)

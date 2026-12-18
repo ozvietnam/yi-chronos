@@ -404,7 +404,8 @@ function openOracle(card) {
                         :key="'q' + q.atom_id"
                         class="ctl-quote"
                       >
-                        「{{ q.quote }}」
+                        <template v-if="q.la_loi_sach === false"><em class="ctl-dien-giai">Diễn giải:</em> {{ q.quote }}</template>
+                        <template v-else>「{{ q.quote }}」</template>
                         <small class="ctl-quote-src">— {{ tenNguon(q.nguon) }}</small>
                       </span>
                     </dd>
@@ -426,7 +427,8 @@ function openOracle(card) {
                           :key="'qf' + q.atom_id"
                           class="ctl-quote"
                         >
-                          「{{ q.quote }}」
+                          <template v-if="q.la_loi_sach === false"><em class="ctl-dien-giai">Diễn giải:</em> {{ q.quote }}</template>
+                          <template v-else>「{{ q.quote }}」</template>
                           <small class="ctl-quote-src">— {{ tenNguon(q.nguon) }}</small>
                         </span>
                       </dd>
@@ -862,6 +864,10 @@ function openOracle(card) {
   font-style: italic;
   color: var(--read-text-muted, rgba(230, 238, 245, 0.75));
   font-size: calc(12.5px * var(--reading-scale, 1));
+}
+.ctl-dien-giai {
+  font-style: normal;
+  opacity: 0.75;
 }
 .ctl-quote-src {
   display: block;
