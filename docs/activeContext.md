@@ -2,18 +2,28 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-18 bởi Claude (Opus 5.5)
+**Cập nhật lần cuối:** 2026-12-19 bởi Claude (Opus 5.5)
 
-## Phiên gần nhất (2026-12-18: "học hs-code-api, nâng cấp kho tri thức")
+## Phiên gần nhất (2026-12-19: GĐ 1 ghim nguồn)
+- **Đã làm:** gộp PR #81 (kế hoạch + ADR-0004). Dựng GĐ 1 trên nhánh `feat/ghim-nguon`, PR #82:
+  `engine/atomization/ghim.py` + bảng `atom_ghim` / sổ `atom_ghim_ha_dau`; sage tách `>` lời sách / `~` diễn giải;
+  2 bảng giao diện hiện nhãn "Diễn giải"; tách ý mới ghim ngay khi ghi; `test_ghim_nguon.py` vào cổng (180 tệp).
+  **Kho Mac đã ghi** (sao lưu `data/yi_wiki/wiki.sqlite3.bak-ghim-20261219-001347`): 67.503 ý có trạng thái,
+  hạ dấu 3.423 ý, lô `ghim_v1-20261219`.
+- **Dừng ở đâu:** chờ CI PR #82 → gộp → deploy.
+- **Việc tiếp theo:** sau deploy, đồng bộ máy chủ: sao lưu DB máy chủ → chép 2 bảng `atom_ghim` + `atom_ghim_ha_dau`
+  (dump từng bảng, KHÔNG chép cả DB vì bảng sqlite-vec) → trong container chạy
+  `engine.atomization.ghim.ap_dung_lo(conn, "ghim_v1-20261219")` (ảnh Docker không có `scripts/`) → kiểm số.
+  Rồi GĐ 2 theo ADR-0004.
+
+## Phiên trước (2026-12-18: "học hs-code-api, nâng cấp kho tri thức")
 - **Đã làm:** đọc hs-code-api (ADR-0002/0005/0011/0012/0013/0014/0017/0020, `lib/tri-thuc/`); đo kho yi bằng
   `scripts/do_ghim_trich.py` (chỉ đọc); CEO chốt [ADR-0004](decisions/0004-nang-cap-tri-thuc-ghim-nguon.md): đi 5 giai
   đoạn theo thứ tự, hạ dấu duyệt 3.433 ý không ghim được (có sổ khôi phục), giữ 2.032 ý kho nội-dung-sao.
   Gộp PR #80 (bản đồ tiến độ). Đăng ký việc GPU #133/#134 (tách ý 286 đoạn Tử Vi) trên bảng việc .131.
-- **Dừng ở đâu:** bắt đầu GĐ 1 (ghim nguồn) trên nhánh riêng.
-- **Việc tiếp theo:** GĐ 1 → chạy nâng cấp DB trên máy chủ sau deploy (sao lưu trước, chỉ thêm cột + bảng sổ);
-  khi QT duyệt và chạy xong #133/#134 thì nhập kết quả **qua bước ghim**, embed bge-m3, đồng bộ máy chủ.
+- **Còn treo:** khi QT duyệt và chạy xong GPU #133/#134 thì nhập kết quả **qua bước ghim**, embed bge-m3, đồng bộ máy chủ.
 
-## Phiên trước (2026-12-04 → 05: "tối ưu dự án")
+## Phiên trước nữa (2026-12-04 → 05: "tối ưu dự án")
 - **Đã làm:** PR #79 (34 commit) gộp vào `main` bằng fast-forward ở `d1e85c88`, deploy xanh. Kiểm trên trang
   thật: `/` no-cache; asset gzip + immutable; asset không có → 404; Kp `NOAA_SWPC` số thật (3.0), không stale;
   planet-positions 5,03 s → 0,18 s lần hai; khách bị chặn ở `/api/yi-hermes/context/founder` (403) và
