@@ -70,6 +70,7 @@ tests/test_founder_bootstrap_race.py
 tests/test_gate_script.py
 tests/test_gemini_openrouter.py
 tests/test_gender_lens.py
+tests/test_ghim_nguon.py
 tests/test_gia_dao_luan_con.py
 tests/test_gieo_duyen.py
 tests/test_gieo_duyen_content_quality.py

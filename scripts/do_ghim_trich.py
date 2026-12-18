@@ -20,9 +20,8 @@ from __future__ import annotations
 import argparse
 import collections
 import json
-import re
 import sqlite3
-import unicodedata
+import sys
 from pathlib import Path
 
 try:
@@ -31,15 +30,10 @@ except ImportError:  # vẫn đo được nguyên văn, chỉ thiếu hai dải 
     fuzz = None
 
 ROOT = Path(__file__).resolve().parents[1]
-_NGOAC = str.maketrans({c: '"' for c in "“”「」『』《》"} | {c: "'" for c in "‘’"})
+sys.path.insert(0, str(ROOT))
+from engine.atomization.ghim import chuan, co_bang_ghim  # noqa: E402  (một nguồn chuẩn hoá)
+
 TU_HAN_MAU = ["天府", "化忌", "紫微", "擎羊", "命宮"]
-
-
-def chuan(s: str | None) -> str:
-    s = unicodedata.normalize("NFC", s or "")
-    s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
-    s = re.sub(r"[*_#>`|\[\]]", "", s).translate(_NGOAC)
-    return re.sub(r"[\"'\s]", "", s).lower()
 
 
 def phan_loai(trich: str | None, doan_chuan: str | None) -> str:
@@ -80,8 +74,17 @@ def do(db: Path) -> dict:
             hit = c.execute(f"SELECT count(*) FROM {fts} WHERE {fts} MATCH ?", (f'"{tu}"',)).fetchone()[0]
             tim_han.append({"bang": bang, "tu": tu, "co_trong_kho": like, "fts_tim_duoc": hit})
 
+    # Cổng GĐ1 (ADR-0004): mọi ý phải có trạng thái ghim trong bảng atom_ghim.
+    trang_thai_ghim = None
+    if co_bang_ghim(c):
+        trang_thai_ghim = dict(c.execute("SELECT ghim, count(*) FROM atom_ghim GROUP BY ghim").fetchall())
+        trang_thai_ghim["chua_ghim"] = c.execute(
+            "SELECT count(*) FROM atomic_questions a LEFT JOIN atom_ghim g USING(atom_id)"
+            " WHERE g.atom_id IS NULL").fetchone()[0]
+
     return {
         "tong_y": sum(tong.values()),
+        "trang_thai_ghim": trang_thai_ghim,
         "phan_loai": dict(tong),
         "da_duyet_ma_khong_ghim_duoc": dict(da_duyet_khong_ghim),
         "theo_nguon": {k: dict(v) for k, v in sorted(theo_nguon.items(), key=lambda kv: -sum(kv[1].values()))},
