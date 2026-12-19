@@ -2,15 +2,33 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-19 bởi Claude (Opus 5.5)
+**Cập nhật lần cuối:** 2026-12-20 bởi Claude (Opus 5.5)
 
-## Phiên gần nhất (2026-12-19: GĐ 1 ghim nguồn)
+## Phiên gần nhất (2026-12-20: trang tinh hoa — ADR-0005)
+- **Bối cảnh:** CEO thấy luận giải các phái "rất khó hiểu", hỏi kho đã chiết được tinh hoa chưa. Đo: kho là mảnh
+  trích rời (~9% ý có giải nghĩa, 1,3% có "vì sao"). CEO chọn "Thử trang tinh hoa".
+- **Đã làm:** gộp PR #82 + deploy tay (CI deploy hỏng vì Tailscale máy chủ đăng xuất) + đồng bộ bảng ghim lên máy
+  chủ. Nhánh `feat/tinh-hoa-thu`: `engine/tinh_hoa/` (nguyên liệu → soạn bằng MiniMax → máy kiểm → trình bày),
+  `scripts/tinh_hoa_thu.py`, `tests/test_tinh_hoa.py` vào cổng (181 tệp). Máy kiểm điều kiện hai cách độc lập; chỉ
+  ✅/⬜ khi kiểm TRỌN lời "khi", điều kiện theo năm/vận ghi riêng. Nháp + báo cáo ở `data/tinh_hoa/` (gitignore).
+- **Kết quả thử** (chi tiết ADR-0005): 14/14 trang qua máy kiểm; 83 điều kiện → lá có 6 / không 63 / tùy vận 6 /
+  chưa kiểm 8. Sách gần như toàn nói theo tổ hợp sao → "Một câu" rút từ sách mỏng (lý do nên có phần Gốc). Thêm
+  mục "Riêng lá này" (`engine/tinh_hoa/rieng.py`, máy nhặt câu khớp đúng lá). Sửa 3 lỗi chấm điều kiện (miếu có dấu,
+  cặp sao, "nhóm sao sát"). Còn nợ: luật riêng cho "Một câu" ở cung nhạy cảm (Tật Ách / Tử Tức nêu lời sách như sự thật).
+- **Dừng ở đâu:** đã gửi CEO bản so trước/sau 14 trang lá founder (`data/tinh_hoa/bao_cao_truoc_sau.html`, không
+  vào git); chờ CEO quyết làm rộng hay chỉnh, và duyệt 2 đề xuất dưới.
+- **CEO hỏi thêm (20/12):** nguyên lý gốc, chín tháng trong bụng mẹ, vì sao giờ sinh nói nhiều. Đã trả lời; đề xuất
+  chờ duyệt: (1) thêm phần **Gốc** do máy suy (hành / âm dương / sinh khắc sao–cung) vào mỗi trang tinh hoa;
+  (2) thêm **Thai Nguyên** vào máy Bát Tự (công thức khớp 3 sách; hiện engine không tính). Phép dưỡng thai theo tháng
+  (Từ Chi Tài) chưa có trong kho — muốn đưa vào thì nạp 《千金要方》 quyển 2 / 《醫心方》 quyển 22.
+
+## Phiên trước (2026-12-19: GĐ 1 ghim nguồn)
 - **Đã làm:** gộp PR #81 (kế hoạch + ADR-0004). Dựng GĐ 1 trên nhánh `feat/ghim-nguon`, PR #82:
   `engine/atomization/ghim.py` + bảng `atom_ghim` / sổ `atom_ghim_ha_dau`; sage tách `>` lời sách / `~` diễn giải;
   2 bảng giao diện hiện nhãn "Diễn giải"; tách ý mới ghim ngay khi ghi; `test_ghim_nguon.py` vào cổng (180 tệp).
   **Kho Mac đã ghi** (sao lưu `data/yi_wiki/wiki.sqlite3.bak-ghim-20261219-001347`): 67.503 ý có trạng thái,
   hạ dấu 3.423 ý, lô `ghim_v1-20261219`.
-- **Dừng ở đâu:** chờ CI PR #82 → gộp → deploy.
+- **Dừng ở đâu:** (đã xong 20/12) gộp → deploy → đồng bộ máy chủ.
 - **Việc tiếp theo:** sau deploy, đồng bộ máy chủ: sao lưu DB máy chủ → chép 2 bảng `atom_ghim` + `atom_ghim_ha_dau`
   (dump từng bảng, KHÔNG chép cả DB vì bảng sqlite-vec) → trong container chạy
   `engine.atomization.ghim.ap_dung_lo(conn, "ghim_v1-20261219")` (ảnh Docker không có `scripts/`) → kiểm số.

@@ -1,0 +1,75 @@
+# ADR-0005: Lớp tinh hoa — mỗi cặp sao × cung có một trang soạn sẵn, máy kiểm, người duyệt
+
+- **Ngày:** 2026-12-20
+- **Người/AI quyết:** CEO chọn "Thử trang tinh hoa (Khuyên)" ngày 19/12; Claude soạn
+- **Trạng thái:** **đang thử** — chờ CEO đọc bản so trước/sau của lá số mẫu rồi mới quyết làm rộng
+- **Liên quan:** [ADR-0004](0004-nang-cap-tri-thuc-ghim-nguon.md) (ghim nguồn — trang tinh hoa đứng trên lớp ghim)
+
+## Bối cảnh
+
+CEO đọc phần luận giải các phái và thấy "rất khó hiểu", hỏi có phải kho chưa chiết ra được tinh hoa không.
+Đo ngày 19/12 trả lời: **cả hai** — cách trình bày khó đọc VÀ kho chưa chiết tinh hoa, gốc ở dữ liệu:
+
+- Kho giữ **mảnh trích rời**, không có trang chắt lọc. Trong 67.503 ý: chỉ ~9% có giải nghĩa dùng được,
+  1,3% có "vì sao" (nguyên lý), 0,5% có ví dụ đời sống. Nhiều sách lớn chưa có giải nghĩa nào.
+- Lúc đọc lá số, máy bê nguyên các mảnh theo thứ tự cung → sao → phái → câu trích; câu chỉ đúng khi
+  có điều kiện (đồng cung, giáp, hội chiếu, miếu hãm) bị trình bày như câu đúng cho mọi người.
+- Lời kể do AI viết thì chồng "Sách X trang Y viết…" nên vẫn khó theo.
+
+Học từ hs-code-api (đọc một lần mỗi chương rồi lưu lại, 97/97 chương), mẫu "LLM Wiki" (biên dịch nguồn thành
+trang theo chủ đề), RAPTOR/GraphRAG (tầng tóm tắt nhưng giữ lá gốc), và cảnh báo FaReBio (càng tóm càng dễ
+sai → trang phải trỏ về câu đã ghim).
+
+## Quyết định (đang thử)
+
+1. **Đơn vị = trang chung theo sao × cung** (14 chính tinh × 12 cung = 168 trang), không theo từng lá số.
+   Điều kiện riêng của mỗi lá do MÁY kiểm lúc đọc. Code: `engine/tinh_hoa/`.
+2. **Năm phần mỗi trang:** một câu (bản chất + vì sao) · các phái nói gì (gặp nhau / khác nhau) · tùy điều kiện ·
+   vận hành (mệnh là động từ) · câu tự soi.
+3. **Mọi ô trỏ về mã ý** có trong nguyên liệu; máy CHẶN trang khi: ô không trỏ về ý nào, trỏ mã lạ, đặt chữ trong
+   ngoặc trích mà không khớp chữ sách đã ghim, "một câu"/"vận hành" dựa vào ý chỉ đúng khi có điều kiện,
+   gán lời cho nhầm phái, câu cốt lõi quá ngắn. Cụm mang giọng đoán số / đoán họa → cờ cho người duyệt.
+4. **Nhãn do máy gắn, không lấy chữ AI viết:** tên phái lấy từ các ý được dẫn; "lời sách" chỉ khi ý ghim được
+   (ADR-0004), còn lại ghi "đúc kết / diễn giải".
+5. **Điều kiện kiểm bằng hai cách độc lập** — mô tả của người soạn và thẻ điều kiện đã gắn trên ý sách. Khớp thì
+   lấy; vênh thì "máy chưa kiểm được", không đoán thay người đọc.
+6. **Soạn bằng mô hình miễn phí / rẻ** (luật khẩu vị token): chuỗi Gemini Flash → DeepSeek → MiniMax; không gọi
+   Claude ở khâu sản xuất. Claude duyệt; CEO phán độ dễ đọc.
+7. **Người duyệt trước khi lên giao diện** (giống bàn Duyệt Atoms): trang máy soạn chưa phải lời của hệ.
+
+## Phương án đã cân nhắc
+
+- **A. Giữ mảnh, chỉ sửa giao diện** (gom theo chủ đề, ẩn trích dẫn): nhanh nhưng không chữa gốc — vẫn không
+  có câu "vì sao", vẫn lẫn câu có điều kiện.
+- **B. Viết giải nghĩa cho từng ý** (67.503 ý): tốn gấp hàng chục lần, người đọc vẫn phải ghép mảnh.
+- **C. Trang tinh hoa theo sao × cung, kiểm bằng máy** (chọn): 168 trang phủ phần lớn nhu cầu đọc lá số chính
+  tinh; giữ lá gốc để đối chiếu.
+
+## Hệ quả
+
+- Thêm `engine/tinh_hoa/` + `scripts/tinh_hoa_thu.py` + `tests/test_tinh_hoa.py` (vào cổng kiểm tra).
+- Nháp và báo cáo nằm ở `data/tinh_hoa/` (gitignore — có lá số người thật).
+- Chưa đụng giao diện và API. Nếu CEO duyệt làm rộng: soạn đủ 168 trang, bàn duyệt trang, nối vào Lớp 1 thay
+  cho lời kể chồng trích dẫn, rồi mở sang phụ tinh / Tứ Hóa.
+
+## Kết quả thử
+
+Bản thử 20/12/2026, lá founder, 14 cặp sao–cung, soạn bằng `minimax:MiniMax-M2.7-highspeed` (khoá Gemini /
+DeepSeek đang hỏng nên chuỗi chỉ còn MiniMax; mỗi trang 30 giây – 6 phút):
+
+- **14/14 trang qua máy kiểm**, dùng 172/333 ý nguyên liệu; mỗi ô đều dẫn về ý sách đã ghim.
+- **83 điều kiện**: lá này có 6 · không có 63 · tùy năm/vận 6 · máy chưa kiểm được 8.
+- **Phát hiện về dữ liệu:** sách nói gần như toàn bộ theo tổ hợp sao ("khi Tử Vi gặp X thì…"), rất ít câu đúng
+  cho mọi lá. Vì vậy "Một câu" rút từ sách thường mỏng, và có trang (Thiên Cơ ở Tử Tức, 23/23 ý đều có điều kiện)
+  phải để trống ô này. Đây là lý do nên có thêm phần **"Gốc"** do máy suy (hành, âm dương, sinh khắc sao–cung)
+  — chờ CEO duyệt.
+- **Lỗi thật tìm ra nhờ đối chiếu lá thật** (đã sửa, có test): độ sáng có dấu ("miếu") so với không dấu ("mieu")
+  → mọi điều kiện miếu hãm bị chấm "không có"; cặp sao (Hỏa Linh, Không Kiếp…) bị đòi đủ cả hai; cụm "nhóm sao
+  sát" bị hiểu thành Thất Sát; câu nhắc năm/vận bị chấm trên lá gốc.
+- **Mục "Riêng lá này"** (máy nhặt câu sách có thẻ điều kiện khớp đúng lá, thẻ phủ trọn lời câu): thêm sau vòng
+  duyệt đầu vì trang chung bỏ sót câu nói đúng cấu hình của lá (Tử Tham đồng cung). Bộ lọc chặt → chỉ còn 4 câu
+  trên 14 trang; câu đoán họa / bệnh / giàu sang bị giữ lại cho người duyệt.
+- **Còn phải sửa trước khi nhân rộng:** trang Tật Ách / Tử Tức có "Một câu" nêu lời sách về thân thể / con cái
+  như sự thật (không gọi tên phái) → cần luật riêng cho các cung nhạy cảm (Iron Rule #9).
+
+Quyết định nhân rộng: chờ CEO đọc bản so trước/sau.

@@ -7,6 +7,8 @@ __pycache__/
 **/*.sqlite3-journal
 data/cache/
 data/yi_users/
+# Trang tinh hoa thử (2026-12-20): nháp do máy soạn + báo cáo trước/sau có lá số người thật
+data/tinh_hoa/
 client/webapp/node_modules/
 client/webapp/dist/
 .env

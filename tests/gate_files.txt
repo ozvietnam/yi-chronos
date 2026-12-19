@@ -153,6 +153,7 @@ tests/test_than_so.py
 tests/test_than_so_master_wiring.py
 tests/test_thiet_ban_luan.py
 tests/test_tinh_duyen.py
+tests/test_tinh_hoa.py
 tests/test_transit_timeline.py
 tests/test_true_solar_time.py
 tests/test_tu_tuc_reader.py

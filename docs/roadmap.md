@@ -4,7 +4,7 @@
 > Bản đồ dựng lần đầu 2026-12-05 — phần "Đã xong" chỉ ghi các mốc lớn gần đây; lịch sử dài hơn ở `CLAUDE.md`
 > (mục "Project history") và `docs/HANH-TRINH-NHAP-DAO.md`.
 
-**Cập nhật lần cuối:** 2026-12-18 bởi Claude (phiên "nâng cấp kho tri thức", ADR-0004)
+**Cập nhật lần cuối:** 2026-12-20 bởi Claude (phiên "trang tinh hoa", ADR-0005)
 
 ## 🏁 Đích cuối (định nghĩa "về đích")
 1. Mỗi cuốn sách trong kho đi hết bookflow 6 bước và có **bản PDF xuất bản** ghi trong `docs/PUBLISHING-LEDGER.md`.
@@ -22,13 +22,15 @@
 ## 🔄 Đang làm — MỐC HIỆN TẠI
 - [ ] **Nâng cấp kho tri thức theo bài học hs-code-api** ([ADR-0004](decisions/0004-nang-cap-tri-thuc-ghim-nguon.md),
       kế hoạch `docs/design/NANG-CAP-TRI-THUC-2026-12-18.md`). Đi đúng thứ tự, đạt cổng mới sang bước sau:
-  - [ ] GĐ 1 — Ghim nguồn: **xong trên Mac 19/12** (bảng `atom_ghim` 67.503 ý, 0 ý chưa ghim; hạ dấu 3.423 ý lô
-        `ghim_v1-20261219`; sage + 2 bảng giao diện tách "lời sách" / "diễn giải"). Còn: gộp PR, deploy, chép 2 bảng
-        lên máy chủ + áp lô
+  - [x] GĐ 1 — Ghim nguồn (PR #82, deploy + đồng bộ máy chủ 20/12: `atom_ghim` 67.503 ý, sổ hạ dấu 3.423 ý,
+        sao lưu `/opt/yi-chronos/data/yi_wiki/wiki.sqlite3.bak-20261220-ghim`)
   - [ ] GĐ 2 — Tìm chữ Hán (hiện `chunks_v2` 0/150, `passages` 144/407, `tabular_verses` 0/15)
   - [ ] GĐ 3 — Máy kiểm vết đầu ra sage + nhãn căn cứ
   - [ ] GĐ 4 — Phản biện khi tách ý; áp cho kết quả GPU #133/#134
   - [ ] GĐ 5 — Củng cố ban đêm + lan đồ thị nhiều bước
+- [ ] **Thử trang tinh hoa** ([ADR-0005](decisions/0005-lop-tinh-hoa-trang-sao-cung.md), nhánh `feat/tinh-hoa-thu`):
+      mỗi cặp sao × cung một trang 5 phần, mọi ô trỏ về ý sách đã ghim, máy kiểm điều kiện trên lá số. Bản thử 14
+      trang trên lá founder → **chờ CEO đọc bản so trước/sau rồi quyết làm rộng** (168 trang + bàn duyệt + nối Lớp 1)
 - [ ] Việc GPU #133/#134 (tách ý 286 đoạn Tử Vi còn tồn) — chờ quản trị .131 duyệt; về thì nhập qua bước ghim
 - [ ] Theo dõi máy chủ sau PR #79 (sáng 2026-12-06: container healthy, nhật ký không lỗi mới)
 - [ ] Chờ CEO quyết các việc trong `docs/design/TOI-UU-2026-12-04.md` mục 5 (16 việc)
@@ -37,7 +39,10 @@
 1. [ ] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — **chờ CEO**
 2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**
 3. [ ] Nhập khoá Resend qua ⚙️ Cài đặt để thư đặt lại mật khẩu tới được người dùng — **CEO làm**
-4. [ ] Gỡ 3 cron Mac đang chạy hụt mỗi đêm (macOS chặn đọc Desktop); dời việc còn cần lên máy chủ — **chờ CEO**
+4. [ ] Đăng nhập lại Tailscale trên máy chủ (bước deploy CI qua Tailscale hỏng từ 20/12: "Logged out"; tạm đẩy tay
+       bằng SSH công khai) — **chờ CEO**
+5. [ ] Dán lại khoá Gemini (sai) + DeepSeek (khoá giữ chỗ) qua ⚙️ Cài đặt — chuỗi soạn rẻ đang chỉ còn MiniMax — **CEO làm**
+6. [ ] Gỡ 3 cron Mac đang chạy hụt mỗi đêm (macOS chặn đọc Desktop); dời việc còn cần lên máy chủ — **chờ CEO**
 5. [ ] PR sau của đợt tối ưu: một cửa mở DB người dùng; tệp khoá thư viện dựng trên Linux; Dockerfile sắp lại lớp;
        bỏ `sleep 45` trong deploy; dọn 449 MB `oracle_cards` cũ trên ổ máy chủ (chi tiết mục 6 của bản ghi)
 6. [ ] Các điểm nhỏ còn lại sau lượt soát cuối (mục 3E bản ghi): đăng nhập sai song song vượt ngưỡng, Kp 2.0 giữ
