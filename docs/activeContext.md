@@ -4,7 +4,7 @@
 
 **Cập nhật lần cuối:** 2026-12-21 bởi Claude (Fable 5.2)
 
-## Phiên gần nhất (2026-12-20 → 21: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 + 2)
+## Phiên gần nhất (2026-12-20 → 21: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 + 2 + 3)
 - **Bối cảnh:** CEO thấy luận giải các phái "rất khó hiểu", hỏi kho đã chiết được tinh hoa chưa. Đo: kho là mảnh
   trích rời (~9% ý có giải nghĩa, 1,3% có "vì sao"). CEO chọn "Thử trang tinh hoa".
 - **Đã làm:** gộp PR #82 + deploy tay (CI deploy hỏng vì Tailscale máy chủ đăng xuất) + đồng bộ bảng ghim lên máy
@@ -32,6 +32,14 @@
   phải nhớ:** trục ẩm của mô hình nhiệt × ẩm trong `engine/tu_vi/ngu_hanh_nen.py` không đúng theo mùa ở Hoàng Hà —
   CHƯA sửa máy, chờ CEO duyệt. Ba chỗ còn ở mức lưu truyền (trục lục hợp, lục hợp hóa theo thất chính, nạp âm theo
   âm luật) cần cổ thư — nạp sách do CEO quyết.
+- **CEO giao tiếp 21/12: "Tìm luật gốc trong kinh dịch xem."** Vòng 3 xong →
+  [`docs/design/NGUYEN-LY-GOC-vong-3-kinh-dich.md`](design/NGUYEN-LY-GOC-vong-3-kinh-dich.md) + hai hình
+  `nguyen-ly-goc-vong-3-*.svg`; chạy lại bằng `scripts/do_goc_kinh_dich.py` (phần lời hào cần bản phục dựng Ngô
+  Tất Tố, không nằm trong git). Lớp hình khớp 100%; lớp lời: cát dồn về hào 2–5, hung dồn về hào 3–6, "ở giữa"
+  có tác dụng còn "đúng ngôi" thì không. **Phải nhớ:** máy Mai Hoa lấy lời hào động từ bảng tra nhanh chỉ có
+  9/384 hào (`engine/yi_wiki/hexagrams_64.py`); tệp `data/seeds/hexagram_texts_ngotatto.json` không nằm trong
+  git và lẫn lời Văn Ngôn — CHƯA sửa, chờ CEO duyệt. Bản Ngô Tất Tố trong máy có lỗi chữ (2 chỗ nhầm âm dương,
+  7 nhãn hào hỏng) — chỉ ghi nhận, chưa sửa. Đây là phân tích cấu trúc + đếm, KHÔNG phải đọc thâm nhuần.
 
 ## Phiên trước (2026-12-19: GĐ 1 ghim nguồn)
 - **Đã làm:** gộp PR #81 (kế hoạch + ADR-0004). Dựng GĐ 1 trên nhánh `feat/ghim-nguon`, PR #82:

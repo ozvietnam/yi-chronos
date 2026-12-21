@@ -176,6 +176,9 @@ Tra các ý đã ghim (lời sách): "hợp hóa" 11 câu, "tam hình" 4, "lục
 
 ## Vòng 3 — đề xuất
 
+> **Cập nhật 21/12:** CEO giao "Tìm luật gốc trong kinh dịch xem." → đã làm mục 3 và rộng hơn, xem
+> [vòng 3 — luật gốc trong Kinh Dịch](NGUYEN-LY-GOC-vong-3-kinh-dich.md). Mục 1 và 2 vẫn chờ.
+
 1. Tìm cổ thư cho ba chỗ đang ở mức lưu truyền: trục lục hợp (tháng – cung Mặt Trời), lục hợp hóa theo thất
    chính, nạp âm theo âm luật. Cần nạp sách (*Hoài Nam Tử – Thiên Văn Huấn*, *Sử Ký – Luật Thư*, *Ngũ Hành Đại
    Nghĩa*, *Tam Mệnh Thông Hội*) — việc nạp sách do CEO quyết.

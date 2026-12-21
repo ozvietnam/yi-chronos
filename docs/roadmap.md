@@ -34,8 +34,12 @@
 - [ ] **Tìm hiểu nguyên lý gốc** (CEO giao 21/12): vòng 1 xong — [sáu gốc + một tiên đề](design/NGUYEN-LY-GOC-vong-1.md).
       Vòng 2 xong — [quy tắc sinh ra từng bảng](design/NGUYEN-LY-GOC-vong-2.md): xung / hợp / hại / tam hợp / hình /
       độn / hợp hóa / nạp âm đều do máy sinh lại được 100%; ngũ khí khớp khí hậu; trục ẩm của mô hình nhiệt × ẩm
-      không khớp theo mùa. **Chờ CEO:** (a) thêm phần "Gốc" vào trang tinh hoa, (b) sửa lời chú đồ hình
-      "Nhiệt · Ẩm", (c) nạp cổ thư thiên văn – âm luật cho vòng 3
+      không khớp theo mùa. Vòng 3 xong — [luật gốc trong Kinh Dịch](design/NGUYEN-LY-GOC-vong-3-kinh-dich.md):
+      lớp hình (64 quẻ, 32 đôi, quẻ hỗ, tám cung, Lạc Thư) máy dựng lại 100% từ "sáu vạch hai trạng thái"; lớp
+      lời (384 lời hào) đi theo ba nấc đáy "không lỗi" – giữa "cát" – đỉnh "hung"; chưa rút được thứ tự 32 đôi.
+      **Chờ CEO:** (a) thêm phần "Gốc" vào trang tinh hoa, (b) sửa lời chú đồ hình "Nhiệt · Ẩm", (c) nạp cổ
+      thư thiên văn – âm luật, (d) lấp lời hào cho máy Mai Hoa (đang chỉ có 9/384), (e) thêm dòng "chỗ đứng của
+      hào", (f) bảng đính chính bản Ngô Tất Tố
 - [ ] Việc GPU #133/#134 (tách ý 286 đoạn Tử Vi còn tồn) — chờ quản trị .131 duyệt; về thì nhập qua bước ghim
 - [ ] Theo dõi máy chủ sau PR #79 (sáng 2026-12-06: container healthy, nhật ký không lỗi mới)
 - [ ] Chờ CEO quyết các việc trong `docs/design/TOI-UU-2026-12-04.md` mục 5 (16 việc)
