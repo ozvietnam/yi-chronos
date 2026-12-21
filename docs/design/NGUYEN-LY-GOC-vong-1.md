@@ -95,6 +95,8 @@ bản này, chưa có lời sách.
 
 ## Vòng 2 — đề xuất (chờ CEO chọn)
 
+> Đã làm tiếp ở [vòng 2](NGUYEN-LY-GOC-vong-2.md): tìm quy tắc sinh ra từng bảng, không cần sách mới.
+
 1. **Lấp phần "trời"** (em khuyên): nạp và đọc sâu nguồn thiên văn – lịch pháp cổ: *Hoài Nam Tử – Thiên Văn Huấn*,
    *Sử Ký – Thiên Quan Thư / Lịch Thư*, *Tố Vấn* bảy thiên vận khí. Đọc theo luật 20 trang. Cần CEO duyệt thêm sách.
 2. **Đào phần "số"**: *Quan Vật Ngoại Thiên* của Thiệu Ung (vòng 11 Hoàng Cực đã quyết không đọc sâu phần này).

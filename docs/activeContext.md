@@ -4,7 +4,7 @@
 
 **Cập nhật lần cuối:** 2026-12-21 bởi Claude (Fable 5.2)
 
-## Phiên gần nhất (2026-12-20 → 21: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1)
+## Phiên gần nhất (2026-12-20 → 21: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 + 2)
 - **Bối cảnh:** CEO thấy luận giải các phái "rất khó hiểu", hỏi kho đã chiết được tinh hoa chưa. Đo: kho là mảnh
   trích rời (~9% ý có giải nghĩa, 1,3% có "vì sao"). CEO chọn "Thử trang tinh hoa".
 - **Đã làm:** gộp PR #82 + deploy tay (CI deploy hỏng vì Tailscale máy chủ đăng xuất) + đồng bộ bảng ghim lên máy
@@ -24,8 +24,14 @@
 
 - **CEO giao 21/12: "đi tìm hiểu nguyên lý gốc của vũ trụ".** Vòng 1 xong →
   [`docs/design/NGUYEN-LY-GOC-vong-1.md`](design/NGUYEN-LY-GOC-vong-1.md): sáu gốc + một tiên đề, số máy tự đo
-  (`scripts/do_goc_troi.py`, lịch thiên văn DE440s), kho dày "lý / số" nhưng trống phần "trời". Chờ CEO chọn hướng
-  vòng 2 (em khuyên: nạp + đọc sâu nguồn thiên văn – lịch pháp cổ theo luật 20 trang).
+  (`scripts/do_goc_troi.py`, lịch thiên văn DE440s), kho dày "lý / số" nhưng trống phần "trời".
+- **CEO giao tiếp 21/12: "Tiếp tục nghiên cứu các luật gốc mà em phát hiện ra".** Vòng 2 xong →
+  [`docs/design/NGUYEN-LY-GOC-vong-2.md`](design/NGUYEN-LY-GOC-vong-2.md) + hình
+  `docs/design/nguyen-ly-goc-vong-2-doi-xung-12-chi.svg`. Cách làm: đặt quy tắc ngắn, máy sinh lại bảng, so với bảng
+  đang chạy (`scripts/do_goc_luat.py`, khớp 100%); đo khí hậu ERA5 (`scripts/do_goc_khi_hau.py`). **Chỗ không khớp
+  phải nhớ:** trục ẩm của mô hình nhiệt × ẩm trong `engine/tu_vi/ngu_hanh_nen.py` không đúng theo mùa ở Hoàng Hà —
+  CHƯA sửa máy, chờ CEO duyệt. Ba chỗ còn ở mức lưu truyền (trục lục hợp, lục hợp hóa theo thất chính, nạp âm theo
+  âm luật) cần cổ thư — nạp sách do CEO quyết.
 
 ## Phiên trước (2026-12-19: GĐ 1 ghim nguồn)
 - **Đã làm:** gộp PR #81 (kế hoạch + ADR-0004). Dựng GĐ 1 trên nhánh `feat/ghim-nguon`, PR #82:
