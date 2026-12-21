@@ -31,6 +31,9 @@
 - [ ] **Thử trang tinh hoa** ([ADR-0005](decisions/0005-lop-tinh-hoa-trang-sao-cung.md), nhánh `feat/tinh-hoa-thu`):
       mỗi cặp sao × cung một trang 5 phần, mọi ô trỏ về ý sách đã ghim, máy kiểm điều kiện trên lá số. Bản thử 14
       trang trên lá founder → **chờ CEO đọc bản so trước/sau rồi quyết làm rộng** (168 trang + bàn duyệt + nối Lớp 1)
+- [ ] **Tìm hiểu nguyên lý gốc** (CEO giao 21/12): vòng 1 xong — [bản đúc kết](design/NGUYEN-LY-GOC-vong-1.md)
+      (sáu gốc + một tiên đề, số đo thiên văn thật). **Chờ CEO chọn hướng vòng 2** (lấp phần "trời" / đào
+      phần "số" / nối vật lý hiện đại / dùng ngay cho phần "Gốc" của trang tinh hoa)
 - [ ] Việc GPU #133/#134 (tách ý 286 đoạn Tử Vi còn tồn) — chờ quản trị .131 duyệt; về thì nhập qua bước ghim
 - [ ] Theo dõi máy chủ sau PR #79 (sáng 2026-12-06: container healthy, nhật ký không lỗi mới)
 - [ ] Chờ CEO quyết các việc trong `docs/design/TOI-UU-2026-12-04.md` mục 5 (16 việc)

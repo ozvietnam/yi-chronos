@@ -2,9 +2,9 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-20 bởi Claude (Opus 5.5)
+**Cập nhật lần cuối:** 2026-12-21 bởi Claude (Fable 5.2)
 
-## Phiên gần nhất (2026-12-20: trang tinh hoa — ADR-0005)
+## Phiên gần nhất (2026-12-20 → 21: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1)
 - **Bối cảnh:** CEO thấy luận giải các phái "rất khó hiểu", hỏi kho đã chiết được tinh hoa chưa. Đo: kho là mảnh
   trích rời (~9% ý có giải nghĩa, 1,3% có "vì sao"). CEO chọn "Thử trang tinh hoa".
 - **Đã làm:** gộp PR #82 + deploy tay (CI deploy hỏng vì Tailscale máy chủ đăng xuất) + đồng bộ bảng ghim lên máy
@@ -21,6 +21,11 @@
   chờ duyệt: (1) thêm phần **Gốc** do máy suy (hành / âm dương / sinh khắc sao–cung) vào mỗi trang tinh hoa;
   (2) thêm **Thai Nguyên** vào máy Bát Tự (công thức khớp 3 sách; hiện engine không tính). Phép dưỡng thai theo tháng
   (Từ Chi Tài) chưa có trong kho — muốn đưa vào thì nạp 《千金要方》 quyển 2 / 《醫心方》 quyển 22.
+
+- **CEO giao 21/12: "đi tìm hiểu nguyên lý gốc của vũ trụ".** Vòng 1 xong →
+  [`docs/design/NGUYEN-LY-GOC-vong-1.md`](design/NGUYEN-LY-GOC-vong-1.md): sáu gốc + một tiên đề, số máy tự đo
+  (`scripts/do_goc_troi.py`, lịch thiên văn DE440s), kho dày "lý / số" nhưng trống phần "trời". Chờ CEO chọn hướng
+  vòng 2 (em khuyên: nạp + đọc sâu nguồn thiên văn – lịch pháp cổ theo luật 20 trang).
 
 ## Phiên trước (2026-12-19: GĐ 1 ghim nguồn)
 - **Đã làm:** gộp PR #81 (kế hoạch + ADR-0004). Dựng GĐ 1 trên nhánh `feat/ghim-nguon`, PR #82:
