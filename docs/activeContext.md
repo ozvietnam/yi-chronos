@@ -4,7 +4,7 @@
 
 **Cập nhật lần cuối:** 2026-12-21 bởi Claude (Fable 5.2)
 
-## Phiên gần nhất (2026-12-20 → 21: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 → 4)
+## Phiên gần nhất (2026-12-20 → 21: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 → 4; đọc sâu 4 vòng)
 - **Bối cảnh:** CEO thấy luận giải các phái "rất khó hiểu", hỏi kho đã chiết được tinh hoa chưa. Đo: kho là mảnh
   trích rời (~9% ý có giải nghĩa, 1,3% có "vì sao"). CEO chọn "Thử trang tinh hoa".
 - **Đã làm:** gộp PR #82 + deploy tay (CI deploy hỏng vì Tailscale máy chủ đăng xuất) + đồng bộ bảng ghim lên máy
@@ -46,8 +46,18 @@
   [`docs/design/NGUYEN-LY-GOC-vong-4-vi-sao-doan-biet.md`](design/NGUYEN-LY-GOC-vong-4-vi-sao-doan-biet.md) + hình
   `nguyen-ly-goc-vong-4-tu-gieo-toi-biet.svg`: gieo = ghim khoảnh khắc lên lưới (gieo theo giờ là đọc đồng hồ); quẻ
   = bản đồ một việc; biết được nhờ bốn trụ (luật biến, mầm việc, bản đồ đủ mặt, gạt cái ta) + một tiên đề (cái nhỏ
-  mang hình cái lớn). Tổng hợp từ kho có số ý, CHƯA đọc thâm nhuần. Đề xuất chờ CEO: đọc sâu Tam Yếu – Thập Ứng
-  và Quan Vật; làm cùng mạch cho Tử Vi.
+  mang hình cái lớn). Tổng hợp từ kho có số ý, CHƯA đọc thâm nhuần. Còn đề xuất chờ CEO: làm cùng mạch cho Tử Vi.
+- **CEO chọn "1 đọc sâu" 21/12.** Bốn vòng xong, 82 trang đọc trọn theo lệ 20 trang →
+  [`docs/design/doc-sau-vi-sao-nguoi-xua-doan-biet-duc-ket.md`](design/doc-sau-vi-sao-nguoi-xua-doan-biet-duc-ket.md)
+  (gom) + bốn bản đúc kết `mai-hoa-q3-tam-yeu-thap-ung-vong-{1,2}-*.md`, `hoang-cuc-quan-vat-noi-thien-vong-{3,4}-*.md`
+  + ba hình `*.svg`. Câu trả lời của hai sách là sáu mắt xích (người xem → bỏ cái ta → có động → đặt vào khuôn →
+  so, không đọc thẳng → thấy vật ở đoạn nào của thịnh – suy) và bốn chỗ sách tự dừng. **Phải nhớ:**
+  (1) Hoàng Cực đã đối được với nguyên văn chữ Hán nằm sẵn trong kho
+  (`data/yi_publishing_mineru/hoang-cuc-kinh-the-kim-thuyet-thuong/auto/*_content_list.json`; tệp gộp trang, phải
+  lọc theo nội dung). Bản Việt của sách này do máy tại chỗ dịch, sai ở chính các câu then chốt; dấu ghim "nguyên
+  văn" chỉ có nghĩa là khớp bản Việt đang lưu. (2) Thiên Quan Vật Nội Thiên kết ở tr.296, lần đọc tháng 6 dừng ở
+  tr.294. (3) Máy Mai Hoa gọi sai tên "Tam Yếu" và cộng điểm dấu ngoài theo từ khóa — CHƯA sửa, chờ CEO.
+  (4) Nguyên văn chữ Hán của Mai Hoa quyển 3 không có dạng chữ trong kho. Chưa đọc lại: Nội Thiên tr.115–274.
 
 ## Phiên trước (2026-12-19: GĐ 1 ghim nguồn)
 - **Đã làm:** gộp PR #81 (kế hoạch + ADR-0004). Dựng GĐ 1 trên nhánh `feat/ghim-nguon`, PR #82:
@@ -86,5 +96,8 @@
 - Máy dev `.venv` thiếu `fpdf2` + `redis` → 6 test của cổng bị bỏ qua ở Mac; CI chạy đủ.
 
 ## Câu hỏi đang mở (cần người quyết)
+- Bốn việc sau đợt đọc sâu 21/12 (bảng ở cuối `docs/design/doc-sau-vi-sao-nguoi-xua-doan-biet-duc-ket.md`): đổi nhãn
+  "TAM YẾU" trên màn gieo quẻ; cho máy đọc dấu ngoài theo lối Thập Ứng; gắn cờ ý #1080239; dịch lại từ chữ Hán các
+  chương nêu nguyên lý của Hoàng Cực (khoảng 60 trang) rồi ghim lại ý.
 - 16 việc ở mục 5 của `docs/design/TOI-UU-2026-12-04.md` (DB path, xoay khoá, cron Mac, số worker, Vercel dựng trùng,
   dọn ~11 GB Mac, lịch sử git, bản wiki gốc, tách main.py…).

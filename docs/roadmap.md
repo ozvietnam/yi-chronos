@@ -42,6 +42,10 @@
       **Chờ CEO:** (a) thêm phần "Gốc" vào trang tinh hoa, (b) sửa lời chú đồ hình "Nhiệt · Ẩm", (c) nạp cổ
       thư thiên văn – âm luật, (d) lấp lời hào cho máy Mai Hoa (đang chỉ có 9/384), (e) thêm dòng "chỗ đứng của
       hào", (f) bảng đính chính bản Ngô Tất Tố
+      **CEO chọn "đọc sâu" 21/12:** bốn vòng xong (Mai Hoa quyển 3 tr.161–200; Hoàng Cực Quan Vật Nội Thiên
+      tr.95–114 và tr.275–296) → [đúc kết: vì sao người xưa đoán biết](design/doc-sau-vi-sao-nguoi-xua-doan-biet-duc-ket.md).
+      **Chờ CEO thêm:** (g) đổi nhãn "TAM YẾU", (h) máy đọc dấu ngoài theo lối Thập Ứng, (i) gắn cờ ý #1080239,
+      (k) dịch lại từ chữ Hán các chương nêu nguyên lý của Hoàng Cực rồi ghim lại ý
 - [ ] Việc GPU #133/#134 (tách ý 286 đoạn Tử Vi còn tồn) — chờ quản trị .131 duyệt; về thì nhập qua bước ghim
 - [ ] Theo dõi máy chủ sau PR #79 (sáng 2026-12-06: container healthy, nhật ký không lỗi mới)
 - [ ] Chờ CEO quyết các việc trong `docs/design/TOI-UU-2026-12-04.md` mục 5 (16 việc)
