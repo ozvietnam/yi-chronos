@@ -4,7 +4,7 @@
 
 **Cập nhật lần cuối:** 2026-12-21 bởi Claude (Fable 5.2)
 
-## Phiên gần nhất (2026-12-20 → 21: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 → 4; đọc sâu 4 vòng)
+## Phiên gần nhất (2026-12-20 → 21: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 → 4; đọc sâu 4 vòng; dịch lại từ chữ Hán — ADR-0006)
 - **Bối cảnh:** CEO thấy luận giải các phái "rất khó hiểu", hỏi kho đã chiết được tinh hoa chưa. Đo: kho là mảnh
   trích rời (~9% ý có giải nghĩa, 1,3% có "vì sao"). CEO chọn "Thử trang tinh hoa".
 - **Đã làm:** gộp PR #82 + deploy tay (CI deploy hỏng vì Tailscale máy chủ đăng xuất) + đồng bộ bảng ghim lên máy
@@ -58,6 +58,24 @@
   văn" chỉ có nghĩa là khớp bản Việt đang lưu. (2) Thiên Quan Vật Nội Thiên kết ở tr.296, lần đọc tháng 6 dừng ở
   tr.294. (3) Máy Mai Hoa gọi sai tên "Tam Yếu" và cộng điểm dấu ngoài theo từ khóa — CHƯA sửa, chờ CEO.
   (4) Nguyên văn chữ Hán của Mai Hoa quyển 3 không có dạng chữ trong kho. Chưa đọc lại: Nội Thiên tr.115–274.
+- **CEO ra lệnh 21/12: "dịch lại từ chữ Hán các chương nguyên lý đi".** Xong ở kho máy dev →
+  [ADR-0006](decisions/0006-dich-lai-tu-chu-han-chuong-nguyen-ly.md) (đủ số, cách soát, việc còn nợ) +
+  [hướng dẫn dịch](design/DICH-LAI-TU-CHU-HAN-huong-dan.md). 71 trang Hoàng Cực (tr.73–115, 269–296).
+  - **Đường làm:** `scripts/dich_lai_tu_chu_han.py` (tách chữ Hán theo trang thật → ghép song ngữ + cổng máy → xuất tệp
+    đọc) rồi `scripts/nap_ban_dich_lai.py` (đo → `--ghi` có sao lưu → `--tach-y` → `--xuat-goi` / `--ap-goi`;
+    `--khoi-phuc` trả lại theo lô). Bản dịch + sổ soát + gói nằm ở
+    `data/yi_publishing/dich_lai/hoang-cuc-kinh-the-kim-thuyet-thuong/` (không vào git, sách có bản quyền); tệp đọc ở
+    thư mục con `doc/`.
+  - **Kho máy dev đã ghi** (lô `dich_lai_hc-20261221`, sao lưu `data/yi_wiki/wiki.sqlite3.bak-dichlai-20261221-225205`):
+    1.070 ý cũ nghỉ, 1.525 ý mới "chờ duyệt". **Máy chủ CHƯA đổi**; gói đã kiểm khô trên máy chủ là áp được. Phải gộp
+    mã trước (bộ lọc ý đã bác trong `engine/hoang_cuc/cast.py` nằm ở nhánh này), rồi mới áp gói.
+  - **Phải nhớ:** (1) dịch cổ văn bằng MiniMax hỏng, phải Sonnet + đọc đối chiếu; cổng máy không bắt được lỗi nghĩa.
+    (2) Câu hỏi do máy tách ý viết còn lỗi (gán nhầm người nói, đảo chiều) → không duyệt mù lô ý mới.
+    (3) Câu gốc của Iron #8 có hai cách ngắt; ba nhà chú xưa đọc "mệnh là cái đặt để lý và tính" — chờ CEO quyết lời
+    Iron #8. (4) `-1` nay còn mang nghĩa "nghỉ vì trích từ bản dịch cũ"; xem sổ `atom_ghim_ha_dau` theo lô.
+    (5) Sao lưu kho đang chạy WAL phải dùng lối sao lưu của SQLite (`nap_ban_dich_lai.sao_luu`), không chép tệp trơn.
+    (6) Còn các bản sao kho ~620 MB trong thư mục nháp của phiên và một bản sao lưu trong `data/yi_wiki/`: giữ bản
+    sao lưu tới khi máy chủ áp xong.
 
 ## Phiên trước (2026-12-19: GĐ 1 ghim nguồn)
 - **Đã làm:** gộp PR #81 (kế hoạch + ADR-0004). Dựng GĐ 1 trên nhánh `feat/ghim-nguon`, PR #82:
@@ -96,8 +114,9 @@
 - Máy dev `.venv` thiếu `fpdf2` + `redis` → 6 test của cổng bị bỏ qua ở Mac; CI chạy đủ.
 
 ## Câu hỏi đang mở (cần người quyết)
-- Bốn việc sau đợt đọc sâu 21/12 (bảng ở cuối `docs/design/doc-sau-vi-sao-nguoi-xua-doan-biet-duc-ket.md`): đổi nhãn
-  "TAM YẾU" trên màn gieo quẻ; cho máy đọc dấu ngoài theo lối Thập Ứng; gắn cờ ý #1080239; dịch lại từ chữ Hán các
-  chương nêu nguyên lý của Hoàng Cực (khoảng 60 trang) rồi ghim lại ý.
+- Ba việc sau đợt đọc sâu 21/12 (bảng ở cuối `docs/design/doc-sau-vi-sao-nguoi-xua-doan-biet-duc-ket.md`): đổi nhãn
+  "TAM YẾU" trên màn gieo quẻ; cho máy đọc dấu ngoài theo lối Thập Ứng; gắn cờ ý #1080239. (Việc thứ tư, dịch lại từ
+  chữ Hán, CEO đã cho làm: ADR-0006.)
+- Sau ADR-0006: gộp PR #83 để đưa bản dịch lại lên máy chủ; có sửa lời Iron #8 không; có dịch tiếp 414 trang còn lại không.
 - 16 việc ở mục 5 của `docs/design/TOI-UU-2026-12-04.md` (DB path, xoay khoá, cron Mac, số worker, Vercel dựng trùng,
   dọn ~11 GB Mac, lịch sử git, bản wiki gốc, tách main.py…).

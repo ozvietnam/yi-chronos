@@ -4,7 +4,7 @@
 > Bản đồ dựng lần đầu 2026-12-05 — phần "Đã xong" chỉ ghi các mốc lớn gần đây; lịch sử dài hơn ở `CLAUDE.md`
 > (mục "Project history") và `docs/HANH-TRINH-NHAP-DAO.md`.
 
-**Cập nhật lần cuối:** 2026-12-20 bởi Claude (phiên "trang tinh hoa", ADR-0005)
+**Cập nhật lần cuối:** 2026-12-21 bởi Claude (phiên "dịch lại từ chữ Hán", ADR-0006)
 
 ## 🏁 Đích cuối (định nghĩa "về đích")
 1. Mỗi cuốn sách trong kho đi hết bookflow 6 bước và có **bản PDF xuất bản** ghi trong `docs/PUBLISHING-LEDGER.md`.
@@ -44,8 +44,18 @@
       hào", (f) bảng đính chính bản Ngô Tất Tố
       **CEO chọn "đọc sâu" 21/12:** bốn vòng xong (Mai Hoa quyển 3 tr.161–200; Hoàng Cực Quan Vật Nội Thiên
       tr.95–114 và tr.275–296) → [đúc kết: vì sao người xưa đoán biết](design/doc-sau-vi-sao-nguoi-xua-doan-biet-duc-ket.md).
-      **Chờ CEO thêm:** (g) đổi nhãn "TAM YẾU", (h) máy đọc dấu ngoài theo lối Thập Ứng, (i) gắn cờ ý #1080239,
-      (k) dịch lại từ chữ Hán các chương nêu nguyên lý của Hoàng Cực rồi ghim lại ý
+      **Chờ CEO thêm:** (g) đổi nhãn "TAM YẾU", (h) máy đọc dấu ngoài theo lối Thập Ứng, (i) gắn cờ ý #1080239
+- [ ] **Dịch lại từ chữ Hán các chương nêu nguyên lý của Hoàng Cực** (CEO ra lệnh 21/12,
+      [ADR-0006](decisions/0006-dich-lai-tu-chu-han-chuong-nguyen-ly.md)): 71 trang (Quan Vật Nội Thiên ch.1, 2, đầu ch.3,
+      ch.12) dịch theo đoạn từ chữ Hán, ba lượt soát, 80 chỗ sửa có sổ.
+  - [x] Kho máy dev: chữ trang mới + giữ bản cũ và nguyên văn chữ Hán (`chunk_ban`); 1.070 ý cũ cho nghỉ (có sổ),
+        1.525 ý mới "chờ duyệt" (1.460 trích đúng nguyên văn trang)
+  - [x] Diễn tập khôi phục + áp gói; kiểm khô trên máy chủ (chỉ đọc): áp được
+  - [ ] Máy chủ: gộp mã → deploy → áp gói (một lệnh, tự sao lưu) — **chờ CEO cho gộp PR #83**
+  - [ ] Phản biện ý mới rồi duyệt (GĐ 4 ADR-0004) · véc-tơ nhúng cho ý mới · màn "Dịch sách" còn bản cũ
+  - [ ] **Chờ CEO:** lời Iron #8 "việc XỬ LÝ tính" theo cách ngắt câu của người soạn hiện đại; ba nhà chú xưa ngắt
+        "mệnh là cái đặt để lý và tính" (ý "mệnh là động từ" đứng được ở cả hai)
+  - [ ] 414 trang còn lại của sách vẫn là bản dịch máy cũ (5.466 ý mang dấu "đã duyệt") — dịch tiếp hay không do CEO quyết
 - [ ] Việc GPU #133/#134 (tách ý 286 đoạn Tử Vi còn tồn) — chờ quản trị .131 duyệt; về thì nhập qua bước ghim
 - [ ] Theo dõi máy chủ sau PR #79 (sáng 2026-12-06: container healthy, nhật ký không lỗi mới)
 - [ ] Chờ CEO quyết các việc trong `docs/design/TOI-UU-2026-12-04.md` mục 5 (16 việc)

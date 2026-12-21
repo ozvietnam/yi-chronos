@@ -185,6 +185,21 @@ thì chính các nhà chú còn cãi nhau.
 « cái gọi là mệnh, là việc xử lý tính ». Người soạn: 「命字应作动词解」 « chữ mệnh nên hiểu là động từ ».
 (ý #13309)
 
+> **Đính chính 21/12, sau khi dịch lại cả trang từ chữ Hán (ADR-0006).** Câu trên em đã ngắt theo người soạn
+> hiện đại: 处理 | 性, «xử lý tính». Ba nhà chú xưa in ngay trong sách lại ngắt 处 | 理性: mệnh là cái *đặt để*
+> lý **và** tính.
+>
+> - Thiệu Bá Ôn (tr.114): 「至于命，即理、性之所处矣」 « đến chỗ mệnh, tức là chỗ lý và tính được đặt để ».
+> - Vương Thực (tr.114–115): 「若使之然，即处字意」 « như "khiến cho thế", tức là ý chữ xử »; người soạn thuật
+>   lại: 「处字的意思，同于'使之然'，是有主导之意」 « có ý chủ đạo, khiến nó làm như thế ».
+> - Lưu Tư Tổ (tr.115): 「命则处乎理性之赋受偏全」 « mệnh thì xử cái được phú nhận của lý và tính là lệch hay toàn ».
+>
+> Bản dịch mới vì vậy viết lời Thiệu Tử là « cái sở dĩ gọi là mệnh, là cái xử (处: đặt để) lý và tính vậy », và
+> giữ nguyên cách đọc «xử lý tính» ở đoạn của người soạn, vì đó là lời ông ấy. **Em nhận định:** cả hai cách ngắt
+> đều cho chữ mệnh là cái đang *làm* (đặt để, khiến cho thế), nên ý "mệnh là động từ" của Iron #8 đứng được trên
+> cả hai; riêng mấy chữ "việc XỬ LÝ tính" trong lời Iron #8 là theo cách ngắt của người soạn hiện đại, không
+> phải cách các nhà chú xưa đọc. Sửa lời Iron #8 hay không là việc của CEO.
+
 **So với lần đọc tháng 6.** Vòng 1 tháng 6 đọc từ bản dịch máy và đã nắm đúng năm ý lớn (thể – dụng, một
 tâm xem muôn tâm, bảy bậc, khung số, biết bừa nói bừa). Lần này thêm: đối chiếu chữ Hán; chỗ hai nhà bác
 câu "chỉ thánh nhân"; ba đường biết xa của Hoàng Kỳ; chỗ bảng ghép còn cãi.

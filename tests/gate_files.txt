@@ -57,6 +57,7 @@ tests/test_dang_son_truc.py
 tests/test_dang_son_verify.py
 tests/test_deep_cung_fv_filter.py
 tests/test_deep_reading.py
+tests/test_dich_lai_tu_chu_han.py
 tests/test_diep_granularity.py
 tests/test_digest.py
 tests/test_disclaimer_iron9.py

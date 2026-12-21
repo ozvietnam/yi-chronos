@@ -163,6 +163,15 @@ def parse_json(content: str) -> tuple[dict | None, str | None]:
             try:
                 return json.loads(candidate), None
             except json.JSONDecodeError as e2:
+                # Máy hay đổi ngoặc cong “ ” trong câu trích thành ngoặc thẳng không thoát → JSON vỡ.
+                # json_repair (đã dùng ở yi_publishing/translator.py) chữa được; không có thì báo lỗi như cũ.
+                try:
+                    import json_repair  # type: ignore
+                    sua = json_repair.loads(candidate)
+                except Exception:
+                    sua = None
+                if isinstance(sua, dict) and sua:
+                    return sua, None
                 return None, f"JSONDecodeError after repair: {e2}"
         return None, f"JSONDecodeError: {e}"
 

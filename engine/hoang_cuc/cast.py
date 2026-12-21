@@ -36,6 +36,7 @@ def _related_atoms(terms: list[str], limit: int = 6) -> list[dict]:
                    JOIN atomic_questions aq ON aq.atom_id = f.rowid
                    JOIN chunks_v2 c ON c.chunk_id = aq.chunk_id
                    WHERE atomic_questions_fts MATCH ? AND c.book_corpus_id = ?
+                     AND aq.founder_verified >= 0
                    ORDER BY rank LIMIT ?""",
                 (safe, CORPUS, limit)).fetchall()
         except sqlite3.OperationalError:
