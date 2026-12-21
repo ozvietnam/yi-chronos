@@ -8,6 +8,11 @@
 > lại, rồi so với bảng và lời kinh mà hệ thống đang giữ. Ba mức bằng chứng: **(A)** chứng minh được — máy dựng lại
 > đúng 100%; **(B)** đo được — có số liệu khớp; **(C)** chưa khớp hoặc chưa rút được.
 >
+> **CEO chỉnh hướng ngay sau vòng này (21/12):** nguyên lý gốc phải đi từ cách gieo quẻ, cấu trúc quẻ, tới vì sao
+> người xưa đoán biết — không phải soi từng chữ đo đúng sai. Câu trả lời theo hướng ấy ở
+> [vòng 4](NGUYEN-LY-GOC-vong-4-vi-sao-doan-biet.md). Bản này giữ lại làm phụ lục: luật 1–5 là cấu trúc quẻ; luật 6
+> (đếm chữ) chỉ là số đo bên lề.
+>
 > **Đây không phải đọc thâm nhuần.** Vòng này chỉ soi *cấu trúc* 64 quẻ và *đếm* 384 lời hào. Việc đọc sâu từng quẻ
 > vẫn ở nhật ký [Kinh Dịch Ngô Tất Tố tr.51–200](kinh-dich-ngo-tat-to-tham-nhuan-p51-200.md).
 

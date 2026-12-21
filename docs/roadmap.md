@@ -37,6 +37,8 @@
       không khớp theo mùa. Vòng 3 xong — [luật gốc trong Kinh Dịch](design/NGUYEN-LY-GOC-vong-3-kinh-dich.md):
       lớp hình (64 quẻ, 32 đôi, quẻ hỗ, tám cung, Lạc Thư) máy dựng lại 100% từ "sáu vạch hai trạng thái"; lớp
       lời (384 lời hào) đi theo ba nấc đáy "không lỗi" – giữa "cát" – đỉnh "hung"; chưa rút được thứ tự 32 đôi.
+      **CEO chỉnh hướng 21/12:** gốc là cơ chế (gieo → cấu trúc → vì sao biết), không phải đếm chữ → vòng 4 xong —
+      [từ cách gieo quẻ tới vì sao đoán biết](design/NGUYEN-LY-GOC-vong-4-vi-sao-doan-biet.md): bốn trụ + một tiên đề.
       **Chờ CEO:** (a) thêm phần "Gốc" vào trang tinh hoa, (b) sửa lời chú đồ hình "Nhiệt · Ẩm", (c) nạp cổ
       thư thiên văn – âm luật, (d) lấp lời hào cho máy Mai Hoa (đang chỉ có 9/384), (e) thêm dòng "chỗ đứng của
       hào", (f) bảng đính chính bản Ngô Tất Tố
