@@ -267,3 +267,76 @@ def test_neo_han_dem_ca_dang_gian_the_va_bo_dau_liet_ke():
     assert cap[1]["neo_han"] == {"so_lan": 2, "so_trang": 2, "trang_dau": 7, "dang_gian": "化禄"}  # cặp viết phồn thể, sách giản thể
     assert cap[2]["neo_han"] == {"so_lan": 0}  # không gặp thì ghi 0, không đoán
     assert tong == {"so_cap": 3, "gap": 2, "trong_do_qua_dang_gian": 1, "khong_gap": 1}
+
+
+# ─── Tứ Hóa theo can năm ───
+BAI_QUYET_HAN = ("甲廉破武阳为伴,乙机梁紫月交侵,\n丙同机昌廉贞位,丁月同机巨门寻,\n戊贪月弼机为主,己武贪梁曲最平,\n"
+                 "庚日武同阴为首,辛巨阳曲昌至临,\n壬梁紫府武宿是,癸破巨阴贪狼停。")
+
+
+def test_tu_hoa_rut_bai_quyet_chu_han_du_muoi_can_va_khong_lay_chu_dem():
+    ds = {r["can"]: r["sao"] for r in m.tu_hoa_trong_chu(BAI_QUYET_HAN)}
+    assert list(ds) == m.CAN
+    assert ds["Bính"] == ["Thiên Đồng", "Thiên Cơ", "Văn Xương", "Liêm Trinh"]      # «廉贞位»: chỉ lấy chữ 廉
+    assert ds["Quý"] == ["Phá Quân", "Cự Môn", "Thái Âm", "Tham Lang"]
+    assert ds["Canh"] == ["Thái Dương", "Vũ Khúc", "Thiên Đồng", "Thái Âm"]         # bản này: Khoa là Đồng, Kỵ là Âm
+    assert ds["Nhâm"][2] == "Thiên Phủ"
+    assert m.tu_hoa_trong_chu("壬梁紫左武，癸破巨阴贪。")[0]["sao"][2] == "Tả Phù"
+
+
+def test_tu_hoa_kieu_han_viet_ten_goi_khac_cua_cung_mot_sao_khong_tinh_hai_lan():
+    def doc(chu):
+        return [(r["can"], r["sao"]) for r in m.tu_hoa_trong_chu(chu)]
+    assert doc("Tuổi Canh : Nhật (Thái dương), Vũ, Âm, Đồng.") == [("Canh", ["Thái Dương", "Vũ Khúc", "Thái Âm", "Thiên Đồng"])]
+    assert doc("Canh Nhật Vũ Âm Đồng vi thủ") == [("Canh", ["Thái Dương", "Vũ Khúc", "Thái Âm", "Thiên Đồng"])]   # «vi» (為) không phải Tử Vi
+    assert doc("Nhâm Lương Tử Phủ Vũ-khúc tú thị") == [("Nhâm", ["Thiên Lương", "Tử Vi", "Thiên Phủ", "Vũ Khúc"])]
+    assert doc("Nhâm: Lương, Vi, Phụ, Vũ") == [("Nhâm", ["Thiên Lương", "Tử Vi", "Tả Phù", "Vũ Khúc"])]
+    assert doc("Mậu: Tham, Nguyệt, Bật (Hữu Bật), Cơ") == [("Mậu", ["Tham Lang", "Thái Âm", "Hữu Bật", "Thiên Cơ"])]
+    assert doc("Canh an theo Dương Vũ Đồng Âm (Việt)") == [("Canh", ["Thái Dương", "Vũ Khúc", "Thiên Đồng", "Thái Âm"])]
+    assert doc("Năm Canh Tý ông ấy dọn nhà. Người tuổi Tân thì khác.") == []
+    assert doc("Giáp: Liêm, Phá, Vũ, Giáng;") == []                                   # sách in sai một tên: không đoán
+
+
+def test_tu_hoa_bang_vat_hai_trang_duoc_gop_con_cho_nhac_le_thi_de_rieng():
+    dau = "Tuổi Giáp : Liêm, Phá, Vũ, Dương.\nTuổi Ất : Cơ, Lương, Vi, Nguyệt.\nTuổi Bính : Đồng, Cơ, Xương, Liêm.\nTuổi Đinh : Nguyệt, Đồng, Cơ, Cự.\nTuổi Mậu : Tham, Nguyệt, Bật, Cơ."
+    sau = "Tuổi Kỷ : Vũ, Tham, Lương, Khúc.\nTuổi Canh : Nhật, Vũ, Âm, Đồng.\nTuổi Tân : Cự, Dương, Khúc, Xương.\nTuổi Nhâm : Lương, Vi, Phủ, Vũ.\nTuổi Quý : Phá, Cự, Âm, Tham."
+    kq = m.tu_hoa_cua_sach([{"trang_pdf": 14, "chu": dau}, {"trang_pdf": 15, "chu": sau},
+                            {"trang_pdf": 90, "chu": "Có sách chép Canh Nhật Vũ Đồng Âm."}])
+    assert kq["bang"] == [{"trang_pdf": 14, "trang_cuoi": 15, "kieu": "viet", "so_can": 10}]
+    assert kq["doc"]["Mậu"][0]["trang_pdf"] == [14] and kq["doc"]["Nhâm"][0]["trang_pdf"] == [15]
+    assert kq["doc"]["Nhâm"][0]["sao"][2] == "Thiên Phủ"
+    assert [(r["trang_pdf"], r["can"], r["sao"][2:]) for r in kq["nhac_le"]] == [(90, "Canh", ["Thiên Đồng", "Thái Âm"])]
+    assert m.tu_hoa_cua_sach([{"trang_pdf": 1, "chu": dau}])["bang"] == []            # năm can một trang lẻ: chưa đủ gọi là bảng
+
+
+def test_tu_hoa_theo_sach_sau_can_moi_sach_nhu_nhau_bon_can_co_nhieu_cach_chep():
+    """Bản đã rút từ thư viện (data/tu_dien_co_nguon/tu_hoa_theo_sach.json). Con số đổi thì sửa cùng docs/design/TU-HOA-THEO-SACH.md."""
+    d = json.loads((GOC / "data/tu_dien_co_nguon/tu_hoa_theo_sach.json").read_text(encoding="utf-8"))
+    cach = {c: {tuple(y["sao"]): [x["sach"] for x in y["sach"]] for y in d["theo_can"][c]} for c in m.CAN}
+    assert d["tong"]["sach_co_chep_ca_bang"] == 22
+    assert [c for c in m.CAN if len(cach[c]) == 1] == ["Giáp", "Ất", "Bính", "Đinh", "Kỷ", "Quý"]
+    assert {c: len(cach[c]) for c in ("Mậu", "Canh", "Tân", "Nhâm")} == {"Mậu": 2, "Canh": 3, "Tân": 4, "Nhâm": 2}
+    am_dong, dong_am = ("Thái Dương", "Vũ Khúc", "Thái Âm", "Thiên Đồng"), ("Thái Dương", "Vũ Khúc", "Thiên Đồng", "Thái Âm")
+    assert (len(cach["Canh"][am_dong]), len(cach["Canh"][dong_am])) == (13, 7)
+    ta_phu, thien_phu = ("Thiên Lương", "Tử Vi", "Tả Phù", "Vũ Khúc"), ("Thiên Lương", "Tử Vi", "Thiên Phủ", "Vũ Khúc")
+    assert (len(cach["Nhâm"][ta_phu]), len(cach["Nhâm"][thien_phu])) == (11, 10)
+    # «Toàn Thư» bản chữ Hán giản thể (đã mở ảnh trang 85): Canh chép Đồng trước Âm, Nhâm chép Thiên Phủ
+    assert "tuvidauso-zh" in cach["Canh"][dong_am] and "tuvidauso-zh" in cach["Nhâm"][thien_phu]
+    assert any(x["sach"] == "tuvidauso-zh" and x["trang_pdf"] == 85 for x in d["da_xem_anh"])
+    # «Tân Biên» (bảng kẻ ô, chép bằng mắt): Canh chép Âm trước Đồng, Nhâm chép Tả Phụ
+    assert "tu-vi-dau-so-tan-bien-phan-1" in cach["Canh"][am_dong] and "tu-vi-dau-so-tan-bien-phan-1" in cach["Nhâm"][ta_phu]
+    assert d["sach"]["tu-vi-dau-so-tan-bien-phan-1"]["bang"][0]["kieu"] == "chep_tay"
+    # ba cách chép can Tân chỉ có ở một sách mỗi cách (nhiều phần là in sai), cách thứ tư là của số đông
+    assert sorted(len(set(v)) for v in cach["Tân"].values()) == [1, 1, 2, 16]
+    for s in d["sach"].values():                                                       # chỗ nhắc lẻ còn giữ phải trùng một cách chép đã gặp
+        assert all(tuple(r["sao"]) in cach[r["can"]] for r in s["nhac_le"])
+
+
+def test_bang_tu_hoa_cua_may_o_can_nao_cung_trung_mot_cach_chep_co_trong_sach():
+    """Máy theo phái nào là việc của phiên Tử Vi; ở đây chỉ canh một điều: máy không dùng cách chép nào mà không sách nào trong thư viện có."""
+    from engine.tu_vi.an_sao import TU_HOA_TABLE
+    d = json.loads((GOC / "data/tu_dien_co_nguon/tu_hoa_theo_sach.json").read_text(encoding="utf-8"))
+    for c in m.CAN:
+        may = [TU_HOA_TABLE[c][h] for h in m.HOA]
+        assert may in [y["sao"] for y in d["theo_can"][c]], (c, may)
+

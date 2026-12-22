@@ -87,6 +87,11 @@ và bản đọc lại có dùng được vào việc gì ngoài "có thêm ch�
   8. Kho chữ dùng để bỏ phiếu chưa dựng lại sau khi giải mã lại bộ mã cũ; dựng từ mọi tệp thì lẫn chữ Hán (đã thử, đã trả về bản cũ):
      phải lọc theo bảng chữ cái tiếng Việt rồi hợp nhất lại 35 cuốn.
 
+## Thêm sau khi chốt: bảng Tứ Hóa theo sách
+
+Rút từ kho chữ: 22 tệp sách chép cả bảng Tứ Hóa. Sáu can mọi sách chép như nhau và trùng máy; Canh, Nhâm, Mậu, Tân có hơn một cách chép.
+Ở can Nhâm máy ghi Tả Phù còn cả ba tệp «Toàn Thư» ghi Thiên Phủ. Chỉ ghi lại, không sửa máy: [báo cáo](../design/TU-HOA-THEO-SACH.md).
+
 ## Con số chốt (23/12, 18:00 UTC)
 
 | | |

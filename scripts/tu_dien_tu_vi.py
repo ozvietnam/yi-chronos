@@ -788,6 +788,185 @@ def lenh_neo_han(a) -> int:
     return 0
 
 
+# ─── Tứ Hóa theo can năm: mỗi sách chép thế nào ──────────────────────────────
+# Bài quyết mười câu («甲廉破武阳…») mỗi sách chép một kiểu ở vài can. Rút từ chữ theo trang, ghi trang, so với bảng máy đang dùng.
+CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"]
+CAN_HAN = dict(zip("甲乙丙丁戊己庚辛壬癸", CAN))
+CAN_VIET = {**{c.lower(): c for c in CAN}, "kỉ": "Kỷ", "quí": "Quý"}
+HOA = ["Lộc", "Quyền", "Khoa", "Kỵ"]
+SAO_TAT_HAN = {"廉": "Liêm Trinh", "破": "Phá Quân", "武": "Vũ Khúc", "阳": "Thái Dương", "陽": "Thái Dương", "日": "Thái Dương",
+               "机": "Thiên Cơ", "機": "Thiên Cơ", "梁": "Thiên Lương", "紫": "Tử Vi", "月": "Thái Âm", "阴": "Thái Âm", "陰": "Thái Âm",
+               "同": "Thiên Đồng", "昌": "Văn Xương", "巨": "Cự Môn", "贪": "Tham Lang", "貪": "Tham Lang", "弼": "Hữu Bật",
+               "右": "Hữu Bật", "曲": "Văn Khúc", "府": "Thiên Phủ", "左": "Tả Phù", "辅": "Tả Phù", "輔": "Tả Phù", "相": "Thiên Tướng"}
+_TEN_DU = ["Liêm Trinh", "Phá Quân", "Vũ Khúc", "Thái Dương", "Thiên Cơ", "Thiên Lương", "Tử Vi", "Thái Âm", "Thiên Đồng", "Văn Xương",
+           "Cự Môn", "Tham Lang", "Hữu Bật", "Văn Khúc", "Thiên Phủ", "Tả Phù", "Thiên Tướng"]
+SAO_TAT_VIET = {**{t.lower(): t for t in _TEN_DU}, "tử vy": "Tử Vi", "tả phụ": "Tả Phù",
+                "liêm": "Liêm Trinh", "phá": "Phá Quân", "vũ": "Vũ Khúc", "dương": "Thái Dương", "nhật": "Thái Dương", "cơ": "Thiên Cơ",
+                "lương": "Thiên Lương", "tử": "Tử Vi", "vi": "Tử Vi", "nguyệt": "Thái Âm", "âm": "Thái Âm", "đồng": "Thiên Đồng",
+                "xương": "Văn Xương", "cự": "Cự Môn", "tham": "Tham Lang", "bật": "Hữu Bật", "hữu": "Hữu Bật", "hựu": "Hữu Bật", "khúc": "Văn Khúc",
+                "phủ": "Thiên Phủ", "tả": "Tả Phù", "phụ": "Tả Phù", "phù": "Tả Phù", "tướng": "Thiên Tướng"}
+_SH = "".join(SAO_TAT_HAN)
+TU_HOA_HAN = re.compile(rf"([甲乙丙丁戊己庚辛壬癸])[\s:：干年]*([{_SH}])[\s、,，]?([{_SH}])[\s、,，]?([{_SH}])[\s、,，]?([{_SH}])")
+_SV = "(?:" + "|".join(re.escape(t) for t in sorted(SAO_TAT_VIET, key=len, reverse=True)) + ")"
+_NOI = r"[\s,;:.()/–—]*"
+# Sau tên can là một dãy tên sao liền nhau (bốn tới bảy): sách hay chua thêm tên gọi khác của cùng một sao, kiểu «Nguyệt (Âm)».
+TU_HOA_VIET = re.compile(rf"(?<![^\W\d_])({'|'.join(CAN_VIET)})(?:\s+(?:an theo|theo|có|là))?{_NOI}((?:{_SV}(?![^\W\d_]){_NOI}){{4,7}})", re.I)
+TEN_SAO_VIET = re.compile(rf"{_SV}(?![^\W\d_])", re.I)
+CAN_HAY_KHAC = ["Mậu", "Canh", "Nhâm"]   # ba can các sách hay chép khác nhau
+
+
+def tu_hoa_trong_chu(chu: str) -> list[dict]:
+    """Mọi chỗ trong một trang ghi «can + bốn sao hoá» (Lộc, Quyền, Khoa, Kỵ theo thứ tự), viết tắt kiểu chữ Hán hay kiểu Hán Việt."""
+    chu = re.sub(r"(?<=\w)[\-‐‑](?=\w)", " ", nfc(chu or ""))
+    ra = []
+    for m in TU_HOA_HAN.finditer(chu):
+        ra.append({"can": CAN_HAN[m.group(1)], "sao": [SAO_TAT_HAN[m.group(i)] for i in range(2, 6)], "kieu": "han",
+                   "chu": re.sub(r"\s+", "", m.group(0)), "cho": m.start()})
+    for m in TU_HOA_VIET.finditer(chu):
+        sao: list[str] = []
+        for ten in TEN_SAO_VIET.findall(m.group(2)):
+            ten = SAO_TAT_VIET[re.sub(r"\s+", " ", ten.lower())]
+            if not sao or sao[-1] != ten:      # hai tên liền nhau cùng chỉ một sao: tên gọi khác, không phải sao thứ hai
+                sao.append(ten)
+        if len(sao) >= 4:
+            ra.append({"can": CAN_VIET[m.group(1).lower()], "sao": sao[:4], "kieu": "viet",
+                       "chu": re.sub(r"\s+", " ", m.group(0)).strip()[:60], "cho": m.start()})
+    return sorted(ra, key=lambda r: r["cho"])
+
+
+def tu_hoa_cua_sach(trang: list[dict], it_nhat_can: int = 6) -> dict:
+    """Gom theo sách. Trang nêu từ `it_nhat_can` can trở lên (cùng một kiểu chữ) là một lần chép cả bảng; bảng vắt qua hai trang liền
+    nhau thì gộp hai trang. Còn lại là chỗ nhắc lẻ."""
+    theo_trang = []
+    for t in trang:
+        ds = tu_hoa_trong_chu(t.get("chu", ""))
+        for kieu in ("han", "viet"):
+            theo_can: dict[str, list] = {}
+            for r in ds:
+                if r["kieu"] == kieu and r["sao"] not in [x["sao"] for x in theo_can.setdefault(r["can"], [])]:
+                    theo_can[r["can"]].append({"sao": r["sao"], "chu": r["chu"]})
+            if theo_can:
+                theo_trang.append({"trang_pdf": t.get("trang_pdf"), "kieu": kieu, "can": theo_can})
+    bang, nhac, da_gop = [], [], set()
+    for i, b in enumerate(theo_trang):
+        if i in da_gop:
+            continue
+        if len(b["can"]) < it_nhat_can:
+            ke = next((j for j in range(i + 1, min(i + 3, len(theo_trang))) if theo_trang[j]["kieu"] == b["kieu"]
+                       and isinstance(b["trang_pdf"], int) and theo_trang[j]["trang_pdf"] == b["trang_pdf"] + 1
+                       and len(theo_trang[j]["can"]) < it_nhat_can and not set(theo_trang[j]["can"]) & set(b["can"])
+                       and len(theo_trang[j]["can"]) + len(b["can"]) >= it_nhat_can), None)
+            if ke is not None:
+                da_gop.add(ke)
+                b = {"trang_pdf": b["trang_pdf"], "trang_cuoi": theo_trang[ke]["trang_pdf"], "kieu": b["kieu"],
+                     "can": {**b["can"], **theo_trang[ke]["can"]}}
+        if len(b["can"]) >= it_nhat_can:
+            bang.append(b)
+        else:
+            nhac += [{"trang_pdf": b["trang_pdf"], "kieu": b["kieu"], "can": c, **x} for c, ds_c in b["can"].items() for x in ds_c]
+    doc: dict[str, list] = {}
+    for b in bang:
+        for c, ds_c in b["can"].items():
+            for x in ds_c:
+                muc = next((y for y in doc.setdefault(c, []) if y["sao"] == x["sao"]), None)
+                if muc is None:
+                    doc[c].append(muc := {"sao": x["sao"], "trang_pdf": [], "chu": x["chu"]})
+                tr = b["trang_pdf"] if c in theo_can_trang_dau(b, theo_trang) else b.get("trang_cuoi", b["trang_pdf"])
+                if tr not in muc["trang_pdf"]:
+                    muc["trang_pdf"].append(tr)
+    return {"bang": [{"trang_pdf": b["trang_pdf"], **({"trang_cuoi": b["trang_cuoi"]} if "trang_cuoi" in b else {}), "kieu": b["kieu"],
+                      "so_can": len(b["can"])} for b in bang],
+            "doc": {c: doc[c] for c in CAN if c in doc}, "nhac_le": [r for r in nhac if r["can"] in CAN_HAY_KHAC]}
+
+
+def theo_can_trang_dau(b: dict, theo_trang: list[dict]) -> set:
+    """Các can nằm ở trang đầu của một bảng (bảng vắt hai trang thì phần còn lại nằm ở trang cuối)."""
+    if "trang_cuoi" not in b:
+        return set(b["can"])
+    dau = next(x for x in theo_trang if x["trang_pdf"] == b["trang_pdf"] and x["kieu"] == b["kieu"])
+    return set(dau["can"])
+
+
+def gop_tu_hoa(sach: dict[str, dict], bang_may: dict[str, list[str]]) -> dict:
+    """Với mỗi can: các cách chép gặp được, sách nào chép cách nào (chỉ tính sách có chép cả bảng), cách nào trùng bảng máy."""
+    theo_can = {}
+    for c in CAN:
+        cach: list[dict] = []
+        for ma, s in sach.items():
+            for x in s["doc"].get(c, []):
+                muc = next((y for y in cach if y["sao"] == x["sao"]), None)
+                if muc is None:
+                    cach.append(muc := {"sao": x["sao"], "giong_may": x["sao"] == bang_may.get(c), "sach": []})
+                muc["sach"].append({"sach": ma, "trang_pdf": x["trang_pdf"]})
+        theo_can[c] = sorted(cach, key=lambda y: -len(y["sach"]))
+    return theo_can
+
+
+def nap_chep_tay(sach: dict[str, dict], chep_tay: dict) -> None:
+    """Thêm các bảng chép bằng mắt từ ảnh trang (sách kẻ bảng thành ô, lớp chữ xếp lại theo cột nên máy không rút được)."""
+    for ma, s in chep_tay.get("sach", {}).items():
+        muc = sach.setdefault(ma, {"ten": s["ten"], "nguon_chu": "chep_tay", "bang": [], "doc": {}, "nhac_le": []})
+        muc["ten"] = s["ten"]
+        muc["bang"].append({"trang_pdf": s["trang_pdf"][0], **({"trang_cuoi": s["trang_pdf"][-1]} if len(s["trang_pdf"]) > 1 else {}),
+                            "kieu": "chep_tay", "so_can": len(s["can"])})
+        muc["doc"] = {c: [{"sao": [SAO_TAT_VIET[x.lower()] for x in s["can"][c]], "trang_pdf": s["trang_pdf"], "chu": " ".join(s["can"][c])}]
+                      for c in CAN if c in s["can"]}
+        muc["nhac_le"] = []          # chỗ máy bắt lẻ trong bảng kẻ ô là đọc sai cột, bỏ
+        if s.get("ghi"):
+            muc["ghi"] = s["ghi"]
+
+
+def lenh_tu_hoa(a) -> int:
+    sys.path.insert(0, str(GOC))
+    from engine.tu_vi.an_sao import TU_HOA_TABLE   # chỉ đọc: bảng máy đang dùng
+    bang_may = {c: [TU_HOA_TABLE[c][h] for h in HOA] for c in CAN}
+    tep_tay = a.ra / "tu_hoa_chep_tay.json"
+    chep_tay = json.loads(tep_tay.read_text(encoding="utf-8")) if tep_tay.exists() else {}
+    sach = {}
+    for tep in sorted(a.kho.glob("*/trang.jsonl")):
+        trang = doc_trang(tep)
+        kq = tu_hoa_cua_sach(trang)
+        if not kq["bang"] and not kq["nhac_le"]:
+            continue
+        thong = json.loads((tep.parent / "sach.json").read_text(encoding="utf-8")) if (tep.parent / "sach.json").exists() else {}
+        nguon = collections.Counter(t.get("nguon") for t in trang).most_common(1)[0][0]
+        ten = re.sub(r"\s*[\(（][^\(（]*(?:V信|月入)[^\)）]*[\)）]", "", thong.get("ten") or tep.parent.name)   # bỏ dòng quảng cáo dính trong tên tệp
+        sach[tep.parent.name] = {"ten": ten, "nguon_chu": nguon, **kq}
+    nap_chep_tay(sach, chep_tay)
+    for ma, ghi in chep_tay.get("ghi_theo_sach", {}).items():
+        if ma in sach:
+            sach[ma]["ghi"] = ghi
+    co_bang = {ma: s for ma, s in sach.items() if s["bang"]}
+    theo_can = gop_tu_hoa(co_bang, bang_may)
+    da_biet = {c: [y["sao"] for y in theo_can[c]] for c in CAN}
+    bo = 0
+    for s in sach.values():       # chỗ nhắc lẻ chỉ giữ khi trùng một cách chép đã gặp trong bảng: còn lại phần lớn là máy bắt nhầm
+        giu = [r for r in s["nhac_le"] if r["sao"] in da_biet[r["can"]]]
+        bo += len(s["nhac_le"]) - len(giu)
+        s["nhac_le"] = giu
+    sach = {ma: s for ma, s in sach.items() if s["bang"] or s["nhac_le"]}
+    ra = {"khuon": "tu_hoa_theo_sach_v1",
+          "ghi_chu": "Máy rút từ chữ theo trang (scripts/tu_dien_tu_vi.py tu-hoa): chỗ nào ghi một can kèm bốn sao hoá theo thứ tự Lộc, Quyền, Khoa, Kỵ. "
+                     "Trang (hoặc hai trang liền nhau) nêu từ sáu can trở lên tính là một lần chép cả bảng. `chu` là đúng cụm chữ máy bắt được, để soát. "
+                     "Sách bản quét thì chữ là máy đọc: chỗ nào quan trọng phải mở ảnh trang; các chỗ đã mở ảnh ghi ở `da_xem_anh`. "
+                     "Bảng kẻ ô thì chép bằng mắt (`kieu` = chep_tay, nguồn ở tu_hoa_chep_tay.json). Sách không có tên ở đây chưa chắc là không chép bảng: "
+                     "có thể sách ghi tên sao đầy đủ thành câu văn, máy không bắt. Bảng máy chỉ để so, tệp này không sửa máy. "
+                     "Chỗ khác nhau có khi là hai phái nói khác nhau, có khi là sách in sai: tệp này chỉ ghi sách chép gì, không phân xử.",
+          "thu_tu_hoa": HOA, "bang_may": bang_may, "theo_can": theo_can,
+          "tong": {"sach_co_chep_ca_bang": len(co_bang), "sach_chi_nhac_le": len(sach) - len(co_bang), "nhac_le_bo_vi_khong_trung_cach_nao": bo,
+                   "can_moi_sach_chep_nhu_nhau": [c for c in CAN if len(theo_can[c]) == 1],
+                   "can_co_nhieu_cach_chep": {c: len(theo_can[c]) for c in CAN if len(theo_can[c]) > 1}},
+          "da_xem_anh": chep_tay.get("da_xem_anh", []),
+          "sach": sach}
+    a.ra.mkdir(parents=True, exist_ok=True)
+    (a.ra / "tu_hoa_theo_sach.json").write_text(json.dumps(ra, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps(ra["tong"], ensure_ascii=False))
+    for c in CAN:
+        for y in theo_can[c]:
+            print(c, " ".join(y["sao"]), "| máy" if y["giong_may"] else "|", len(y["sach"]), "cuốn")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     con = ap.add_subparsers(dest="viec", required=True)
@@ -818,6 +997,10 @@ def main() -> int:
     n.add_argument("--sach-han", default="tuvidauso-zh", help="tên thư mục cuốn chữ Hán")
     n.add_argument("--ra", type=Path, default=GOC / "data/tu_dien_co_nguon")
     n.set_defaults(ham=lenh_neo_han)
+    h = con.add_parser("tu-hoa", help="bảng Tứ Hóa theo can năm: mỗi sách chép thế nào, trang nào, so với bảng máy đang dùng")
+    h.add_argument("--kho", type=Path, default=GOC / "data/yi_publishing/doc_gg")
+    h.add_argument("--ra", type=Path, default=GOC / "data/tu_dien_co_nguon")
+    h.set_defaults(ham=lenh_tu_hoa)
     a = ap.parse_args()
     return a.ham(a)
 
