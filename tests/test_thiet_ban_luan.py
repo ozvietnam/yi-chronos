@@ -43,7 +43,24 @@ def test_translate_and_cache(monkeypatch, tmp_path):
     r2 = luan_dieu_van([{"so": 7348, "zh": "点灯照路，来往无疑。"}])
     assert r2["from_cache"] == 1 and r2["translated"] == 0
     assert calls["n"] == 1   # chỉ 1 LLM call tổng cộng
+
+    # Khác dấu câu vẫn là câu ấy; CÂU của số đó đổi (bảng được sửa) → lời dịch cũ không được hiện dưới câu mới
+    assert luan_dieu_van([{"so": 7348, "zh": "点灯照路来往无疑"}])["from_cache"] == 1 and calls["n"] == 1
+    assert luan_dieu_van([{"so": 7348, "zh": "翰墨流芳满胸才"}])["translated"] == 1 and calls["n"] == 2
+    assert luan_dieu_van([{"so": 7348, "zh": "点灯照路，来往无疑。"}])["from_cache"] == 1   # hai câu cùng số ở chung được
     get_engine.cache_clear()
+
+
+def test_tien_thien_menh_so_goi_du_vong_12():
+    """Trước 23/12/2026 vòng chỉ gói một đầu: chừng 2% ngày sinh (tháng 11 giờ Tý, tháng Chạp giờ Tý, Sửu) làm phép tính hỏng."""
+    from engine.thiet_ban.lap_so import CHI, NGU_AM_MAP, _tien_thien_menh_so as f
+    assert f(11, "子") == 1 and f(12, "子") == 2 and f(12, "丑") == 1      # ba ca từng hỏng
+    assert f(1, "子") == 3 and f(1, "寅") == 1 and f(1, "卯") == 12        # Giêng giờ Tý: Mệnh tại Dần
+    co = {k for cap in NGU_AM_MAP for k in cap}
+    for thang in range(1, 13):
+        for i, chi in enumerate(CHI):
+            cu = thang + 3 - (i + 1)                                      # công thức cũ, nơi nó còn nằm trong vòng thì không được đổi
+            assert f(thang, chi) in co and (f(thang, chi) - cu) % 12 == 0
 
 
 def test_provider_fail_surfaces_error(monkeypatch, tmp_path):

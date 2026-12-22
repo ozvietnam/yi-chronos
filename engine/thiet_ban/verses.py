@@ -23,6 +23,15 @@ def _conn() -> sqlite3.Connection:
     return conn
 
 
+# Độ tin của từng điều sau lần đánh lại số theo vị trí in (scripts/sua_dieu_van.py, ADR-0013)
+DO_TIN = {
+    "vi-tri-2": "đã đối với ảnh sách",
+    "vi-tri-1": "chữ in mờ, mới chắc một phần",
+    "di-ban": "sách để trống số này, chữ lấy từ bản khác",
+    "sach-de-trong": "sách để trống số này",
+}
+
+
 def _row_to_dict(r: sqlite3.Row) -> dict:
     return {
         "seq_no": r["seq_no"],
@@ -31,6 +40,7 @@ def _row_to_dict(r: sqlite3.Row) -> dict:
         "vi": r["vi"],
         "age_marks": r["age_marks_raw"],
         "confidence": r["seq_confidence"],
+        "do_tin": DO_TIN.get(r["seq_confidence"], r["seq_confidence"]),
         "page_pdf": r["page_pdf"],
     }
 

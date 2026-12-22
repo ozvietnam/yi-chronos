@@ -4,19 +4,29 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Fable 5.2)
 
-## Phiên 2026-12-22 → 23 (đêm, phiên đọc sách): đọc cả thư viện — ADR-0011 (chờ CEO cho gộp)
+## Phiên 2026-12-23 (sáng, phiên đọc sách): bảng điều văn Thiết Bản đánh lại số — ADR-0013
+- CEO: "Gộp đi em. Tiếp tục làm theo hướng em gợi ý. Và không cần dừng lại hỏi nhiều lần nhé." PR #91 đã gộp (`main` = `feaad1c3`).
+- **Nhánh `feat/thiet-ban-sua-dieu-van`.** Bảng tra trong kho từng mang câu của số khác ở 3.259 số; nay số lấy theo vị trí in trên trang.
+  Trình `scripts/sua_dieu_van.py`; phán quyết soi mắt `data/thiet_ban/phan_quyet_anh.json`; gói sửa (ngoài git)
+  `data/yi_publishing/doc_gg/thiet-ban-than-so-gg/goi_sua_dieu_van.json`.
+- **Kho trên máy dev:** đã áp; bản sao lưu `data/yi_wiki/wiki.sqlite3.bak-dieuvan-20261223-015356`; trả lại bằng `khoi-phuc --ghi`.
+- **Kho máy chủ:** CHƯA áp. Thứ tự bắt buộc: gộp PR (mã mới) trước, áp gói sau. Mã cũ gặp số để trống thì hiện câu rỗng thay vì tra bản khác, và còn
+  tra lời dịch theo số.
+- **Sửa kèm:** phép đếm 先天命数 gói thiếu một đầu vòng 12, chừng 2% ngày sinh mở Thiết Bản là hỏng.
+
+## Phiên 2026-12-22 → 23 (đêm, phiên đọc sách): đọc cả thư viện — ADR-0011 (PR #91, đã gộp 23/12)
 - **CEO giao trước khi nghỉ:** "Bật chế độ tự hành dùng google đọc sách cho hiệu quả nhé. 10 tiếng nữa báo cáo anh kết quả… Một dev
   khác đang nâng cấp mảng tử vi, em có thể làm cùng phần đọc sách và xây từ điển cùng với bạn ấy."
 - **Nhánh `feat/doc-sach-gg-dem-2212`** (xếp trên nhánh hình mẻ ba của PR #86; PR #91; đã gộp `main` có PR #90; cổng kiểm tra 192 tệp, xanh
-  trên máy dev: 2.812 đạt, 6 bỏ qua như cũ). **Chưa gộp, chưa lên máy chủ.** Không đụng `engine/`, `api/`, `client/`, `data/tu_vi/`, kho ý.
+  trên máy dev: 2.812 đạt, 6 bỏ qua như cũ). Không đụng `engine/`, `api/`, `client/`, `data/tu_vi/`, kho ý.
 - **Chữ theo trang:** 72 cuốn lấy từ lớp chữ (18.173 trang), 41 cuốn bản quét đọc bằng hai máy Google trên máy chủ (15.677 trang,
   không lô nào hỏng; sổ dùng: Document AI 15.960 trang, Vision 15.961 trang, ước 47–48 USD tín dụng theo giá niêm yết). Tất cả ở `data/yi_publishing/doc_gg/<sách>/trang.jsonl` (ngoài git; mục lục `doc_gg/MUC-LUC.md`). Bản thô của
   máy chủ nằm ở thư mục `yi-gg/doc/` trong nhà của tài khoản chạy việc.
 - **Công cụ:** `scripts/trich_lop_chu.py` (kiểm kê, trích, ghép, mục lục) · `scripts/doc_sach_gg.py` (đọc, hợp, thang độ đúng) ·
   `scripts/tu_dien_tu_vi.py` (độ sáng, thuật ngữ, song ngữ, neo chữ Hán) · `scripts/doi_chieu_dieu_van.py` ·
   `scripts/tim_trang_hinh.py` (thêm `--tho`, `--ten-hinh`) · `scripts/ve_hinh_tu_vi_toan_thu.py`.
-- **Phát hiện cần nhớ:** (1) bảng điều văn Thiết Bản trong kho sai chừng một phần mười (hai máy cùng đọc ra dòng khác ở 1.440 trên
-  12.009 điều); (2) trong «Toàn Thư», hình độ sáng quyển 2 và danh sách quyển 3 khác nhau 18 trên 123 ô; (3) 114 lá số mẫu: máy an
+- **Phát hiện cần nhớ:** (1) bảng điều văn Thiết Bản trong kho có lỗi (đêm ấy tưởng là một phần mười sai chữ; sự thật là trôi số,
+  xem ADR-0013); (2) trong «Toàn Thư», hình độ sáng quyển 2 và danh sách quyển 3 khác nhau 18 trên 123 ô; (3) 114 lá số mẫu: máy an
   Mệnh, định Cục, an Tử Vi không sai ở lá nào, còn bản in lỗi ở 23 trên 113 lá (nhãn Cục, dòng sinh, ngày, sót chữ 紫微);
   (4) máy đọc không định vị được từng sao trong ô lá số (chữ dọc bị gộp qua ô); (5) dựng lại kho chữ bỏ phiếu từ mọi tệp thì lẫn
   chữ Hán (101 nghìn "từ" thay vì 28 nghìn) → đã trả về bản cũ, muốn dựng lại phải lọc theo bảng chữ cái tiếng Việt.
@@ -24,7 +34,7 @@
   tệp «Toàn Thư» ghi Thiên Phủ; can Canh các bản «Toàn Thư» chép ngược nhau. Chưa sửa máy.
 - **Phối hợp với phiên Tử Vi:** bốn thư trong hộp thư dự án và tệp `doc_gg/TRAO-DOI.md` chưa có hồi âm; hai bên gặp nhau qua kho mã
   (bảng «Tân Biên» hai bên chép độc lập trùng 168/168 ô; test của phiên này đọc `data/tu_vi/do_sang_toan_thu_zh.json`).
-- **Chờ CEO:** gộp PR; sửa hay không bảng điều văn Thiết Bản; cuốn nào tách ý / thêm vào danh mục; bản quét khác cho hai cuốn xấu;
+- **Chờ CEO:** cuốn nào tách ý / thêm vào danh mục; bản quét khác cho hai cuốn xấu;
   vẽ lại hình sách nào kế tiếp.
 
 ## Phiên 2026-12-23 (đợt 5): bộ lọc câu sách và nhàn cung

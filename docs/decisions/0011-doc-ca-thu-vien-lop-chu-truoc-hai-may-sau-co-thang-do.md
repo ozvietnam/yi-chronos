@@ -58,7 +58,7 @@ và bản đọc lại có dùng được vào việc gì ngoài "có thêm ch�
 | Trang mờ nặng | Document AI 93–94%, Vision 82%: Document AI bền hơn hẳn, nên làm nền |
 | Trang rất xấu (mức 4, 5) | Document AI 35% và 16%; phải tìm bản quét khác, máy không cứu được |
 | Thang quy đổi | mức khớp 0,97–1,00 → đúng 98,2%; 0,90–0,97 → 97,3%; 0,80–0,90 → 94,0%; 0,70–0,80 → 90,8%; 0,60–0,70 → 87,1%; dưới 0,40 → dưới 60% |
-| Bảng điều văn Thiết Bản (12.009 điều) | 65,7% hai máy đọc ra đúng như kho; 1.440 điều (12,1%) hai máy cùng đọc ra một dòng khác. Xem bằng mắt 20 điều: ước 1.100–1.200 điều trong kho sai. Bản đồ giải (6.758 điều): 88,6% đúng, 250 điều (3,7%) đáng ngờ. Chi tiết: [`DOI-CHIEU-DIEU-VAN-THIET-BAN.md`](../design/DOI-CHIEU-DIEU-VAN-THIET-BAN.md) |
+| Bảng điều văn Thiết Bản (12.009 điều) | 65,7% hai máy đọc ra đúng như kho; 1.440 điều (12,1%) hai máy cùng đọc ra một dòng khác. **Đính chính 23/12:** ước "một phần mười sai" ghi ở đây là sai, lỗi thật lớn hơn và ở số điều (3.259 số mang câu của số khác), xem [ADR-0013](0013-thiet-ban-so-dieu-theo-vi-tri-in.md). Bản đồ giải (6.758 điều): 88,6% đúng, 250 điều (3,7%) đáng ngờ. Chi tiết: [`DOI-CHIEU-DIEU-VAN-THIET-BAN.md`](../design/DOI-CHIEU-DIEU-VAN-THIET-BAN.md) |
 | Bảng độ sáng | «Tân Biên» 168/168 ô; danh sách quyển 3 «Toàn Thư» 130 ô (phủ cả 7 ô hình quyển 2 in hỏng; 105/123 ô trùng hình). Bản «Tân Biên» chép ở đây và bản của phiên Tử Vi trùng nhau 168/168 ô |
 | Từ điển | 386 cặp chữ Hán – Hán Việt (228 cặp gặp trong «Toàn Thư» chữ Hán; 98 trên 128 từ chắc); 670 thuật ngữ gặp trong 106 cuốn, 400 thuật ngữ có câu định nghĩa kèm trang |
 | Năm hình an Tử Vi theo Cục | 150/150 ô trùng phép chia và trùng máy; Thiên Phủ đối Tử Vi 12/12 |
@@ -69,14 +69,14 @@ và bản đọc lại có dùng được vào việc gì ngoài "có thêm ch�
 
 - **Được:** chữ theo trang của gần cả thư viện trong một khuôn; biết cuốn nào, trang nào tin được bao nhiêu; một bộ thử
   114 lá số và 150 ô lấy từ chính sách gốc, chạy trong cổng kiểm tra, ai sửa máy an sao làm lệch là biết ngay; bảng độ sáng
-  và từ điển có trang nguồn; phát hiện bảng điều văn Thiết Bản sai chừng một phần mười.
+  và từ điển có trang nguồn; phát hiện bảng điều văn Thiết Bản có lỗi (mức độ thật: ADR-0013).
 - **Mất:** `data/yi_publishing/doc_gg/` nặng thêm và không vào git (chữ của sách còn bản quyền), máy khác muốn dùng phải
   chép; thang quy đổi đo trên trang làm mờ nhân tạo, trang hỏng kiểu khác (ố, nghiêng, chữ viết tay) có thể lệch thang.
 - **Còn nợ:**
   1. **Chưa có cuốn nào được "đọc sâu".** Đêm nay là máy đọc chữ, chép bảng và dựng từ điển; chưa tách ý, chưa nạp kho,
      chưa thêm cuốn nào vào danh mục sách. Ba việc ấy chờ CEO quyết.
   2. Hai cuốn Tử Vi tiếng Việt bản quét xấu («Tử vi nghiệm lí», «Tam Hợp Phái» quyển 1) cần bản quét khác.
-  3. Bảng điều văn Thiết Bản: mới báo cáo, chưa sửa. Muốn sửa phải xem ảnh từng điều đáng ngờ (1.440 + 250 điều).
+  3. ~~Bảng điều văn Thiết Bản: mới báo cáo, chưa sửa.~~ Đã sửa bảng «铁板神数» theo ADR-0013; bảng «图解» còn nợ.
   4. 114 lá số mới chép ô giữa và soát hai điều trong lá vẽ (nhãn Mệnh, chữ 紫微); các sao khác trong 12 ô chưa chép (đây mới là
      bộ thử cho toàn bộ phép an sao; máy đọc gộp chữ dọc qua ô nên phải chép bằng mắt). 3 lá chưa phân xử; 6 lá lệch ngày cần bản in khác để đối chiếu.
   5. Tên người trong lá số đọc ở 150 dpi, chữ hiếm có thể lầm; trang in 85–86 của «Toàn Thư» chưa vẽ lại.

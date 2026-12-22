@@ -73,9 +73,4 @@ def clean(dry_run: bool = True) -> dict:
 
 
 if __name__ == "__main__":
-    import sys
-    r = clean(dry_run="--apply" not in sys.argv)
-    print({k: v for k, v in r.items() if k != "samples"})
-    print("--- mẫu (seq: DB cũ → repo sạch) ---")
-    for seq, old, new in r["samples"]:
-        print(f"  {seq}: {old}  →  {new}")
+    raise SystemExit("ĐÃ NGỪNG DÙNG (ADR-0013): trình này ghi chữ bản số hoá đè lên chữ sách in. Dùng scripts/sua_dieu_van.py.")

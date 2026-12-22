@@ -1,6 +1,11 @@
 # Đối chiếu bảng điều văn Thiết Bản với hai máy Google đọc ảnh quét
 
-**Ngày:** 2026-12-23 · **Người làm:** Claude (phiên đọc sách đêm 22/12) · **Trạng thái:** chỉ báo cáo, CHƯA sửa gì trong kho.
+**Ngày:** 2026-12-23 · **Người làm:** Claude (phiên đọc sách đêm 22/12) · **Trạng thái:** báo cáo lần đầu, **kết luận đã bị thay**.
+
+> **Đính chính (23/12, sau khi soi kỹ).** Bản báo cáo này kết luận "bảng sai quãng một phần mười, do chép sai chữ". Kết luận ấy **sai
+> về cả con số lẫn nguyên nhân**. Phép so ở dưới chỉ hỏi "câu này có nằm đâu đó gần đấy không" mà không hỏi "câu này có đúng **số** không",
+> nên không thấy lỗi lớn nhất: 3.259 số mang câu của số khác. Bảng đã được đánh lại số theo vị trí in và sửa chữ; số liệu đúng, cách làm và
+> bằng chứng ở [ADR-0013](../decisions/0013-thiet-ban-so-dieu-theo-vi-tri-in.md). Các bảng dưới đây giữ lại làm hồ sơ của lần đo đầu, đừng trích làm kết luận.
 
 ## Vì sao làm
 
@@ -51,7 +56,7 @@ Hai máy cùng đọc khác bảng chưa chắc bảng sai, nên em mở ảnh t
 
 | Điều | Bảng trong kho | Ảnh quét in |
 |---|---|---|
-| 子集 1004 | 苦雨连宵，行人**为难** | 苦雨连宵行人**泥滑** (bảng lấy nhầm hai chữ của dòng trên, «独守为难») |
+| 子集 1004 | 苦雨连宵，行人**为难** | 苦雨连宵行人**泥滑** (lời giải thích đầu tiên, "lấy nhầm hai chữ của dòng trên", là sai: đây là chữ của bản số hoá, chép đè hồi tháng 6) |
 | 子集 1006 | 家室亨通，心安意稳 | 家室亨通心安**而**意稳 |
 | 申集 9711 | 眉尖开扬，事得施张闺中祥 | …闺中**吉**祥 |
 | 申集 9715 | 吉庆双临妻妾**全**生子 | 吉庆双临妻妾**仝**生子 |
@@ -81,11 +86,10 @@ bảng «铁板神数» có chừng 1.100–1.200 điều chép sai, quãng mộ
 - Trang bảng của «铁板神数» là loại khó với máy đọc (ba cột: số thứ tự, số tuổi, câu): mức hai máy khớp nhau theo chữ
   chỉ 0,83 trên trang, phần lớn do thứ tự đọc cột và các số tuổi chữ nhỏ.
 
-## Việc chờ CEO quyết
+## Đã làm gì sau báo cáo này
 
-Có sửa bảng trong kho theo kết quả này không, và sửa cách nào. Em đề xuất: soát bằng mắt hết 1.440 điều theo đúng cách đã
-làm với 16 điều (mỗi tấm 16 dòng, 90 tấm), ghi sổ từng điều, rồi mới sửa bảng bằng một gói có sao lưu. Tầng tra cứu của
-máy Thiết Bản (`engine/thiet_ban/lap_so.py`) lấy câu từ chính bảng này, nên một điều chép sai là một câu sai khi tra.
+CEO cho sửa (23/12). Bảng «铁板神数» đã đánh lại số và sửa chữ bằng một gói có sao lưu, trả lại được: [ADR-0013](../decisions/0013-thiet-ban-so-dieu-theo-vi-tri-in.md). Bảng «图解» đánh số tốt,
+còn chừng 120 câu dính chữ của ô bên cạnh, chưa sửa.
 
 ## Chạy lại
 
