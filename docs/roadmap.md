@@ -40,12 +40,14 @@
   - [x] Bảng độ sáng mặc định = «Tân Biên» (CEO chọn 23/12; đổi 101 ô, test buộc khớp bản chép có trang). Nhánh
         `feat/tu-vi-bang-do-sang-tan-bien`
   - [x] CEO quyết 23/12: trang Tử Tức GIỮ lời sách về số con (ADR-0005); chỉ bỏ khi phản biện được sách sai
-  - [x] Trang tinh hoa cung Tử Tức in đủ mọi ý sách, giữ đúng con số (ADR-0005). Nhánh `feat/tu-vi-dot-4`
+  - [x] Trang tinh hoa cung Tử Tức in đủ mọi ý sách, giữ đúng con số (ADR-0005). PR #92, đã gộp 23/12
   - [ ] **Chờ CEO quyết:** cung Tật Ách có in câu sách nêu bệnh nặng, tai nạn không (đang giữ lại theo Iron Rule #9)
+  - [x] Bộ lọc câu sách: hết gạt oan (Tí, Quí, "hợp với tuổi…"), nhàn cung có gốc chữ Hán, gỡ thẻ sao gắn nhầm tên cụ
+        Thiên Lương (ADR-0010, bổ sung đợt 5). Nhánh `feat/tu-vi-dot-5`
   - [ ] Chọn bảng độ sáng theo phái ngay trong lời luận (cần thêm mức "lợi", "bất đắc" vào thang điểm)
   - [x] Sổ nối thư viện với kho ý (báo cáo mục 11): 12 bộ trong kho, 8 bộ tới được bài luận
   - [ ] Ba bộ đã tách ý mà chưa tới bài luận (Toàn Thư bản Hán Q1-3-4, Tường Tế, Nguyệt Đồ) bị giữ lại vì thiếu thẻ
-        theo khuôn chặt, không phải do quên nối (ADR-0010, phần bổ sung): cần một đợt gắn lại thẻ + khử trùng; sửa lô ý còn mang chữ "nhân cung"; gộp 12 mục trùng trong danh mục sách
+        theo khuôn chặt, không phải do quên nối (ADR-0010, phần bổ sung): cần một đợt gắn lại thẻ + khử trùng; gộp 12 mục trùng trong danh mục sách
   - [ ] **Chờ CEO:** đăng nhập lại Tailscale trên máy chủ (từ 18/12 mỗi lần gộp phải deploy tay)
 - [ ] **Nâng cấp kho tri thức theo bài học hs-code-api** ([ADR-0004](decisions/0004-nang-cap-tri-thuc-ghim-nguon.md),
       kế hoạch `docs/design/NANG-CAP-TRI-THUC-2026-12-18.md`). Đi đúng thứ tự, đạt cổng mới sang bước sau:

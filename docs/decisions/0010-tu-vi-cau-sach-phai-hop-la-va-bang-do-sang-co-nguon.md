@@ -102,3 +102,22 @@ CEO: "Duyệt đề xuất và làm tiếp." Đề xuất là: bảng mặc đ�
 - Chưa làm: chọn bảng theo phái ngay trong lời luận (đọc theo Trần Đoàn thì dùng hình Toàn Thư); cần thêm mức "lợi" và
   "bất đắc" vào thang điểm trước.
 
+## Bổ sung 2026-12-23 (đợt 5): bộ lọc gạt oan, và nhàn cung có gốc trong Toàn Thư chữ Hán
+
+So câu khách thấy trước và sau trên 61 lá thì lộ ra bộ lọc (`khop_la.py`) còn gạt oan hoặc giữ nhầm. Luật thêm:
+
+1. **Lối viết khác của can chi:** Tí = Tý, Quí = Quý. "Mẹo" chỉ là chi Mão khi đứng cạnh chi khác hoặc sau chữ chỉ vị trí;
+   còn lại là "mẹo" (cách làm).
+2. **Tuổi nêu thêm không phải điều kiện:** "hợp với người tuổi…", "nhất là đối với tuổi…", "trừ… tuổi…",
+   "Hóa Lộc (tuổi Quý)" → giữ câu cho mọi lá. "Người tuổi…", "sinh năm…" vẫn là điều kiện.
+3. **Nhãn ca ví dụ** "a) Giáp Dần: Là tuổi…" chỉ đúng khi cả can lẫn chi năm sinh đều khớp.
+4. **Hai sao viết tắt ở một chi** ("Đồng Kỵ ở Tuất") là đồng cung; sao kia chỉ chiếu tới thì không khớp.
+5. **Trùng tên:** năm ý chỉ nhắc cụ Thiên Lương (soạn giả) bị gắn thẻ sao Thiên Lương → `cung_sao_mapping` bỏ thẻ đó.
+
+**Nhàn cung.** ADR-0009 ghi bảng này là "ghi nhận của một bản sách" (Vũ Tài Lục). Ghi vậy là hẹp quá: bảng nằm trong
+«Tử Vi Đẩu Số Toàn Thư» quyển 2, mục 定十二宫星辰落闲 (bản chữ Hán, trang in 76, đã xem ảnh). Bản Vũ Tài Lục chép sót Dậu
+của Thiên Lương (天梁在巳酉); bảng trong mã đã thêm. Lời giải "thất vị" vẫn ghi là của bản Vũ Tài Lục.
+Phần thân bản Vũ Tài Lục gõ "nhân cung": kho giữ nguyên chữ in, câu đưa ra cho khách sửa thành "nhàn cung" kèm
+"[bản in gõ “nhân cung”]" (`cross_school.sua_chu_in_sai`).
+
+Đo trên 61 lá: trả lại 15 lượt câu bị gạt oan; bớt 18 lượt, trong đó 15 là câu gắn nhầm tên cụ Thiên Lương.

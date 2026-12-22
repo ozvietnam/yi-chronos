@@ -300,9 +300,9 @@ def render_3_layer(la_so: dict) -> dict:
     lop_2_parts = ["## Vì sao\n"]
     if nhan_cung_warnings:
         lop_2_parts.append(
-            f"**Nhàn cung** — bản Vũ Tài Lục (Tử Vi Đẩu Số Toàn Thư, trang 63–64) ghi "
+            f"**Nhàn cung** — sách Tử Vi Đẩu Số Toàn Thư (quyển 2) ghi "
             f"{len(nhan_cung_warnings)} chính tinh của lá số này đứng ở «nhàn cung», "
-            f"sách giải là «thất vị» (sao không ở đúng chỗ của mình):\n"
+            f"bản Vũ Tài Lục giải là «thất vị» (sao không ở đúng chỗ của mình):\n"
         )
         for w in nhan_cung_warnings:
             lv = (star_levels.get(w["star"]) or {})
@@ -314,7 +314,7 @@ def render_3_layer(la_so: dict) -> dict:
             "không kết luận riêng từ dòng này."
         )
     else:
-        lop_2_parts.append("Không có chính tinh nào đứng ở nhàn cung (theo bảng 8 sao của bản Vũ Tài Lục).")
+        lop_2_parts.append("Không có chính tinh nào đứng ở nhàn cung (theo bảng 8 sao của Toàn Thư).")
     lop_2 = "\n".join(lop_2_parts)
 
     # Việc 3 — đại vận hiện tại (BIẾN): cung vận = "Mệnh của 10 năm" → pull atoms

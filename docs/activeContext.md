@@ -4,6 +4,12 @@
 
 **Cập nhật lần cuối:** 2026-12-22 bởi Claude (Fable 5.2)
 
+## Phiên 2026-12-23 (đợt 5): bộ lọc câu sách và nhàn cung
+- PR #92 đã gộp (`main` = `db876688`). Nhánh `feat/tu-vi-dot-5`: xem ADR-0010, bổ sung đợt 5.
+- Cách đo dùng lại được: chạy `render_from_birth` trên 61 lá ở bản cũ và bản mới, so mã ý từng lá. Nhờ vậy bắt được "Mẹo
+  cải thiện" bị hiểu thành chi Mão, thứ mà bài kiểm tra từng hàm không thấy.
+- Chưa làm: lời dặn máy viết "tận dụng MỌI trích sách" (`narrative_gen.py`) dễ làm bài dài, lặp; cần chạy thử bằng máy rẻ.
+
 ## Phiên 2026-12-23 (tiếp): Tử Vi đợt 4 — CEO nói "Gộp và tiếp tục"
 - PR #90 đã gộp (`main` = `f9d2e162`): bảng độ sáng mặc định = Tân Biên.
 - Nhánh `feat/tu-vi-dot-4`: trang Tử Tức in đủ lời sách (ADR-0005, mục cuối); hai trang Tử Tức của lá mẫu soạn lại bằng

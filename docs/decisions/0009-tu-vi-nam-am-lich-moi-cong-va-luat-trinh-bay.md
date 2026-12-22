@@ -30,6 +30,7 @@ Rà soát 22/12 tìm ra ba loại vấn đề trên đường khách đi (`/api/
    mớm cho AI viết; nó ở lại thư viện cùng nguồn.
 5. **Tên thuật ngữ lấy từ ảnh trang sách khi bản chữ tự mâu thuẫn.** Trường hợp này: tiêu đề in NHÀN CUNG, thân gõ
    "nhân cung", bước dọn chữ bằng máy đổi cả tiêu đề. Khoá trong mã giữ `nhan_cung` (không dấu).
+   *(23/12: tìm được gốc chữ Hán 闲宫 trong Toàn Thư quyển 2, trang in 76; xem bổ sung đợt 5 của ADR-0010.)*
 
 ## Lý do
 
