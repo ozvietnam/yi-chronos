@@ -155,6 +155,32 @@ def test_tu_kiem_bat_duoc_nap_giap_ve_sai(monkeypatch, sua):
     assert V.kiem_nap_giap() and V.tu_kiem()
 
 
+def test_que_chinh_que_bien_khop_loi_sach():
+    assert V.kiem_chinh_bien() == []
+    chinh, cap = V.chinh_bien_64()
+    assert (len(chinh), len(cap), (len(chinh) + len(cap)) * 6) == (8, 28, 216)             # tám chính, hai mươi tám biến, 216 hào (tr.422, 425)
+    assert sorted(k for c in cap for k in c) + chinh == sorted(set(range(64)) - set(chinh)) + chinh  # 56 quẻ biến, không quẻ nào lặp
+    ten = {(V.ten_64(a), V.ten_64(b)) for a, b in cap}
+    assert {("Thái", "Bĩ"), ("Truân", "Mông"), ("Quải", "Cấu"), ("Phục", "Bác")} <= ten    # mấy cặp ai học Dịch cũng biết
+    assert {(V.ten_64(a), V.ten_64(b)) for a, b in V.cap_lat_la_doi()} == {("Thái", "Bĩ"), ("Quy Muội", "Tiệm"), ("Ký Tế", "Vị Tế"), ("Tùy", "Cổ")}
+    svg = V.hinh_chinh_bien()
+    chu = " ".join(ET.fromstring(svg).itertext())
+    assert all(t in chu for t in V.BAN_IN_64), "64 tên quẻ đều phải có mặt: tám chính và hai mươi tám cặp"
+
+
+@pytest.mark.parametrize("sua", [
+    lambda: V.CHINH_6["trời"].__setitem__(3, "Đại Quá"),      # xếp nhầm một quẻ chính của đất sang trời
+    lambda: V.BIEN_3.__setitem__(0, ("Đoài", "Cấn")),         # ghép nhầm cặp biến của tám quẻ
+    lambda: V.MUOI_SAU_SACH_KE.append("Phục"),                # kể thêm một quẻ không thuộc mười sáu quẻ
+])
+def test_tu_kiem_bat_duoc_que_chinh_que_bien_sai(monkeypatch, sua):
+    monkeypatch.setattr(V, "CHINH_6", {k: list(v) for k, v in V.CHINH_6.items()})
+    monkeypatch.setattr(V, "BIEN_3", list(V.BIEN_3))
+    monkeypatch.setattr(V, "MUOI_SAU_SACH_KE", list(V.MUOI_SAU_SACH_KE))
+    sua()
+    assert V.kiem_chinh_bien() and V.tu_kiem()
+
+
 @pytest.mark.parametrize("muc", V.HINH, ids=[h[0] for h in V.HINH])
 def test_moi_hinh_la_svg_doc_duoc_va_co_ghi_trang_sach(muc):
     ten, gan, nhac, nhan, thay, ham = muc

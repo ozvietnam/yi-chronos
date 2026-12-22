@@ -10,14 +10,16 @@
   bằng Document AI và Vision (chạy trên máy chủ, chừng 0,8 USD tín dụng), hợp nhất có bỏ phiếu với chữ MinerU và luật chữ
   nghề: 275.114 chữ, còn 955 chỗ gắn cờ. Lệnh: `scripts/doc_sach_gg.py` (`doc` chạy trên máy chủ, `hop` chạy ở đâu cũng
   được), `scripts/tim_trang_hinh.py` (sàng trang có hình, ra tờ tổng để xem bằng mắt). Đã xem bằng mắt cả cuốn và lập
-  [danh mục hình](design/HOANG-CUC-DANH-MUC-HINH.md): 29 trang hình vẽ, 34 trang bảng. Vẽ thêm bốn hình: hình 8 (Hà Đồ, Lạc
+  [danh mục hình](design/HOANG-CUC-DANH-MUC-HINH.md): 29 trang hình vẽ, 34 trang bảng. Vẽ thêm năm hình: hình 8 (Hà Đồ, Lạc
   Thư, số cỏ thi và số quẻ; tr.306–308), hình 9 (tám quẻ Tiên Thiên: phép chẻ đôi và vòng phương vị; tr.389, 399), hình 10
   (64 quẻ Tiên Thiên: hoành đồ và vòng tròn một năm; tr.390, 397, 439), hình 11 (trăng tròn khuyết đọc bằng sáu quẻ, phép nạp
-  giáp; tr.413–414). Bản SVG mười một hình ở `docs/hinh/hoang-cuc/`.
+  giáp; tr.413–414), hình 12 (quẻ chính và quẻ biến: tám quẻ dùng sáu, 64 quẻ dùng 36; tr.422–425). Bản SVG mười hai hình ở
+  `docs/hinh/hoang-cuc/`.
   Dữ liệu (không vào git): `data/yi_publishing/doc_gg/hoang-cuc-kinh-the-kim-thuyet-thuong/` (`tho/`, `han/`,
   `bao_cao_hop.json`, `hinh/`), bản sao trên máy chủ ở `~/yi-gg/hoang-cuc-thuong/`.
-  **Dừng ở đâu:** còn 16 trang hình vẽ, 24 trang bảng; mẻ kế tiếp là phần còn lại của Ngoại Thiên chương 2 (Hình 2-7 và
-  2-10 đến 2-15, tr.410, 423–432: nữ phụ nam, dùng sáu, dùng ba mươi sáu, trái 56 phải 48); chữ Hán mới chưa thay chữ MinerU
+  **Dừng ở đâu:** còn 14 trang hình vẽ, 24 trang bảng; mẻ kế tiếp là phần còn lại của Ngoại Thiên chương 2 (Hình 2-7 ở
+  tr.410: nữ phụ nam; Hình 2-12 đến 2-15 ở tr.429–432: trái 56, phải 48). Hình 2-11 (tr.424) bản quét mờ, cách chia 18 / 18
+  chưa đọc được, cần ảnh quét tốt hơn hoặc bản «Thích nghĩa» mà sách dẫn; chữ Hán mới chưa thay chữ MinerU
   trong bước dịch lại; không chạy dịch máy cả cuốn (đã có bản dịch cũ, dịch máy chỉ là nháp).
 - **CEO chỉnh 22/12: sách có hình thì phải chăm hình trước, chỉ dịch chữ là phí công.** Đã vẽ lại bảy hình cho 71
   trang Hoàng Cực đã dịch lại ([ADR-0007](decisions/0007-sach-co-hinh-ve-lai-hinh-truoc.md)): mười hai thần (tr.77),

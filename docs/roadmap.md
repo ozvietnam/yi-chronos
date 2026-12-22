@@ -59,10 +59,10 @@
   - [x] **Chữ Hán cả cuốn bằng hai máy đọc của Google, có bỏ phiếu** (CEO giao 22/12;
         [ADR-0008](decisions/0008-chu-han-sach-quet-hai-may-doc-bo-phieu.md)): 487 trang, 275.114 chữ, 955 chỗ còn gắn cờ;
         bộ sàng trang có hình + [danh mục hình cả cuốn](design/HOANG-CUC-DANH-MUC-HINH.md); hình 8 (Hà Đồ, Lạc Thư), hình 9
-        (tám quẻ Tiên Thiên), hình 10 (64 quẻ Tiên Thiên: hoành đồ và vòng tròn), hình 11 (trăng tròn khuyết và nạp giáp); bản SVG của mười một hình ở
+        (tám quẻ Tiên Thiên), hình 10 (64 quẻ Tiên Thiên: hoành đồ và vòng tròn), hình 11 (trăng tròn khuyết và nạp giáp), hình 12 (quẻ chính, quẻ biến); bản SVG của mười hai hình ở
         `docs/hinh/hoang-cuc/`
-  - [ ] Còn 16 trang hình vẽ và 24 trang bảng của Hoàng Cực chưa vẽ lại (mẻ kế: phần còn lại của Ngoại Thiên chương 2:
-        tr.410, 423, 424, 429–432);
+  - [ ] Còn 14 trang hình vẽ và 24 trang bảng của Hoàng Cực chưa vẽ lại (mẻ kế: phần còn lại của Ngoại Thiên chương 2:
+        tr.410, 429–432);
         chữ Hán mới chưa thay chữ MinerU trong bước dịch lại
   - [ ] Hình vẽ lại chưa lên web và chưa vào sách xuất bản; các sách khác có hình chưa vẽ lại (thứ tự do CEO quyết)
   - [ ] Phản biện ý mới rồi duyệt (GĐ 4 ADR-0004) · véc-tơ nhúng cho ý mới · màn "Dịch sách" còn bản cũ

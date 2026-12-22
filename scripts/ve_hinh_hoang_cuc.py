@@ -1353,6 +1353,131 @@ def hinh_nap_giap() -> str:
 
 
 
+# ---------------------------------------------------------------- hình 12: quẻ chính, quẻ biến — tám quẻ dùng sáu, 64 quẻ dùng 36 (tr.422–425)
+CHINH_3 = {"trời": ["Càn", "Ly"], "đất": ["Khôn", "Khảm"]}                       # «trời có hai chính, đất có hai chính», tr.422
+BIEN_3 = [("Đoài", "Tốn"), ("Chấn", "Cấn")]                                      # (trời dùng, đất dùng), tr.422
+CHINH_6 = {"trời": ["Càn", "Ly", "Trung Phu", "Di"], "đất": ["Khôn", "Khảm", "Tiểu Quá", "Đại Quá"]}  # tr.422
+MUOI_SAU_SACH_KE = ["Càn", "Khôn", "Khảm", "Ly", "Bĩ", "Thái", "Ký Tế", "Vị Tế", "Đại Quá", "Tiểu Quá", "Trung Phu",
+                    "Tùy", "Cổ", "Tiệm", "Quy Muội"]  # tr.425 kể mười lăm tên rồi viết «v.v. mười sáu quẻ»
+
+
+def lat_nguoc(b: tuple) -> tuple:
+    return tuple(reversed(b))
+
+
+def doi_het(b: tuple) -> tuple:
+    return tuple(1 - x for x in b)
+
+
+def vi_tri_64(b: tuple) -> int:
+    """Sáu hào (từ dưới lên) là quẻ thứ mấy của thứ tự Tiên Thiên, đếm từ 0."""
+    return 63 - sum(x << (5 - i) for i, x in enumerate(b))
+
+
+def chinh_bien_64() -> tuple[list[int], list[tuple[int, int]]]:
+    """Tám quẻ lật ngược vẫn là mình, và hai mươi tám cặp lật ngược thành nhau (số nhỏ đứng trước)."""
+    chinh = [k for k in range(64) if lat_nguoc(hao_64(k)) == hao_64(k)]
+    cap = sorted({tuple(sorted((k, vi_tri_64(lat_nguoc(hao_64(k)))))) for k in range(64) if k not in chinh})
+    return chinh, cap
+
+
+def cap_lat_la_doi() -> list[tuple[int, int]]:
+    """Những cặp mà lật ngược cũng chính là đổi hết âm dương."""
+    return [c for c in chinh_bien_64()[1] if doi_het(hao_64(c[0])) == hao_64(c[1])]
+
+
+def kiem_chinh_bien() -> list[str]:
+    loi = []
+    b3 = {t: hao_duoi_len(t) for t in SINH}
+    chinh3 = {t for t in SINH if lat_nguoc(b3[t]) == b3[t]}
+    if chinh3 != set(CHINH_3["trời"] + CHINH_3["đất"]) or any(lat_nguoc(b3[a]) != b3[b] for a, b in BIEN_3) or len(chinh3) + len(BIEN_3) != 6:
+        loi.append("tám quẻ: bốn chính, hai biến tính ra không khớp lời sách tr.422")
+    chinh, cap = chinh_bien_64()
+    ten_chinh = [ten_64(k) for k in chinh]
+    if set(ten_chinh) != set(CHINH_6["trời"] + CHINH_6["đất"]):
+        loi.append(f"64 quẻ: tám quẻ chính tính ra là {ten_chinh}, không khớp tám quẻ sách nêu ở tr.422")
+    if (len(chinh), len(cap), len(chinh) + len(cap), (len(chinh) + len(cap)) * 6, len(chinh) + 2 * len(cap)) != (8, 28, 36, 216, 64):
+        loi.append("64 quẻ: không ra tám chính, hai mươi tám biến, ba mươi sáu hình, 216 hào")
+    for a, b in zip(CHINH_6["trời"], CHINH_6["đất"]):
+        ka, kb = BAN_IN_64.index(a), BAN_IN_64.index(b)
+        if not (ka < 32 <= kb) or doi_het(hao_64(ka)) != hao_64(kb):
+            loi.append(f"quẻ chính {a} của trời và {b} của đất không nằm hai nửa vòng, hoặc không trái nhau từng hào")
+    muoi_sau = {ten_64(k) for k in chinh} | {ten_64(k) for c in cap_lat_la_doi() for k in c}
+    if len(muoi_sau) != 16 or not set(MUOI_SAU_SACH_KE) <= muoi_sau or muoi_sau - set(MUOI_SAU_SACH_KE) != {"Di"}:
+        loi.append("mười sáu quẻ «Phục Hy và Văn Vương đều đối nhau» tính ra không khớp mười lăm tên sách kể ở tr.425")
+    return loi
+
+
+def hinh_chinh_bien() -> str:
+    W, H = 1500, 1408
+    VANG = "#9a6700"
+    chinh, cap = chinh_bien_64()
+    dac_biet = set(cap_lat_la_doi())
+    p = [chu(40, 52, "Quẻ chính và quẻ biến: tám quẻ chỉ có sáu hình, sáu mươi tư quẻ chỉ có ba mươi sáu hình", 27, 700, neo="start"),
+         chu(40, 82, "先天八卦用六图 · 先天六十四卦用三十六图 · theo lời sách tr.422–425 và Hình 2-10 (tr.423), 2-11 (tr.424), Quan Vật Ngoại Thiên chương 2", 15, 400, PHU, "start"),
+         chu(40, 106, "Quẻ chính: xoay ngược hình vẫn là quẻ ấy. Quẻ biến: xoay ngược thì thành một quẻ khác, nên hai quẻ dùng chung một hình.", 13.5, 400, PHU, "start")]
+    # ---- tám quẻ
+    p += [hop(40, 136, 520, 330, nen="#fafbfc", bo=14), chu(64, 172, "Tám quẻ: bốn chính, hai biến", 20, 700, neo="start")]
+    for i, (t, nhom) in enumerate([(t, n) for n in ("trời", "đất") for t in CHINH_3[n]]):
+        x = 40 + 520 * (i + 0.5) / 4
+        p += [hop(x - 54, 192, 108, 108, nen=TROI if nhom == "trời" else DAT, bo=10), vach(x - 23, 208, 46, 8, 5.5, QUAI[t][2]),
+              chu(x, 268, f"{t} {QUAI[t][1]}", 14.5, 700), chu(x, 288, f"chính của {nhom}", 11.5, 400, PHU)]
+    for i, (a, b) in enumerate(BIEN_3):
+        x = 40 + 520 * (i + 0.5) / 2
+        p += [hop(x - 118, 314, 236, 108, nen="#ffffff", vien=NET, bo=10), vach(x - 23, 350, 46, 8, 5.5, QUAI[a][2]),
+              chu(x, 338, f"{a} {QUAI[a][1]} · trời dùng", 13.5, 700), chu(x, 410, f"xoay ngược: {b} {QUAI[b][1]} · đất dùng", 13.5, 700, PHU)]
+    p.append(chu(300, 448, "4 chính + 2 biến = 6 hình · 4 + 2 × 2 = 8 quẻ", 13.5, 600))
+    # ---- tám quẻ chính của 64 quẻ
+    p += [hop(580, 136, 880, 330, nen="#fafbfc", bo=14), chu(604, 172, "Sáu mươi tư quẻ: tám quẻ chính", 20, 700, neo="start")]
+    for i, (t, nhom) in enumerate([(t, n) for n in ("trời", "đất") for t in CHINH_6[n]]):
+        x = 580 + 880 * (i + 0.5) / 8
+        k = BAN_IN_64.index(t)
+        p += [hop(x - 49, 192, 98, 152, nen=TROI if nhom == "trời" else DAT, bo=10), vach(x - 23, 208, 46, 7, 4.6, lat_nguoc(hao_64(k))),
+              chu(x, 300, t, 14.5, 700), chu(x, 320, f"chính của {nhom}", 11.5, 400, PHU), chu(x, 336, f"thứ {k + 1}", 11, 400, PHU)]
+    p += [chu(604, 376, "Đổi hết âm thành dương thì quẻ chính của trời ra quẻ chính của đất: Càn – Khôn, Ly – Khảm, Trung Phu – Tiểu Quá, Di – Đại Quá.", 13, 400, neo="start"),
+          chu(604, 402, "8 chính + 28 biến = 36 hình · 8 + 28 × 2 = 64 quẻ · 36 × 6 = 216 hào, sách gọi là số thẻ của số dùng (tr.425).", 13.5, 600, neo="start"),
+          chu(604, 428, "Bốn quẻ chính của trời đều ở nửa trái vòng tròn 64 quẻ (hình 10), bốn quẻ chính của đất đều ở nửa phải.", 13, 400, PHU, "start")]
+    # ---- hai mươi tám biến
+    yg, cot, hang, rc, cc = 486, 7, 4, 1372 / 7, 132
+    p += [hop(40, yg, 1420, 96 + hang * cc, nen="#fafbfc", bo=14), chu(64, yg + 36, "Hai mươi tám biến: mỗi hình đọc được hai quẻ", 20, 700, neo="start"),
+          chu(64, yg + 62, "Tên ở trên: đọc hình từ dưới lên như thường. Tên ở dưới: xoay ngược hình rồi đọc. Xếp theo thứ tự Tiên Thiên của quẻ ghi ở trên.", 13, 400, PHU, "start"),
+          hop(1030, yg + 18, 18, 18, nen="#ffffff", vien=VANG, day=2.4, bo=5),
+          chu(1056, yg + 32, "viền vàng: lật ngược cũng chính là đổi hết âm dương", 12.5, 600, VANG, "start")]
+    for i, (ka, kb) in enumerate(cap):
+        x, y = 64 + (i % cot) * rc + rc / 2, yg + 84 + (i // cot) * cc
+        db = (ka, kb) in dac_biet
+        p += [hop(x - rc / 2 + 6, y, rc - 12, cc - 12, nen="#ffffff", vien=VANG if db else NET, day=2.4 if db else 1, bo=10),
+              chu(x, y + 24, ten_64(ka), 14.5, 700), vach(x - 22, y + 34, 44, 6.2, 4.2, lat_nguoc(hao_64(ka))),
+              chu(x, y + 110, ten_64(kb), 14.5, 700, PHU),
+              chu(x - rc / 2 + 16, y + 24, str(ka + 1), 10.5, 400, PHU, "start"), chu(x - rc / 2 + 16, y + 110, str(kb + 1), 10.5, 400, PHU, "start")]
+    # ---- lời sách
+    yl = yg + 96 + hang * cc + 20
+    p.append(hop(40, yl, 1420, 122, nen="#fafbfc", bo=14))
+    y = yl + 32
+    for nguon, cau in (
+        ("Thiệu Tử, tr.422", "«Cho nên quẻ tiểu thành thì chính có bốn, biến có hai, cộng sáu quẻ; quẻ đại thành thì chính có tám, biến có hai mươi tám, cộng ba mươi sáu quẻ.»"),
+        ("Thiệu Tử, tr.423", "«Càn, Khôn, Khảm, Ly là tổ của ba mươi sáu quẻ; Đoài, Chấn, Tốn, Cấn là tổ của hai mươi tám quẻ.»"),
+        ("Lời chú, tr.425", "«Chính tức là quẻ không đổi, biến tức là quẻ lật ngược mà đổi.» · «Quẻ chính và quẻ biến cộng ba mươi sáu, mà hào thì có hai trăm mười sáu.»"),
+    ):
+        p.append(chu(64, y, nguon, 12.5, 700, neo="start"))
+        for d in ngat(cau, 168):
+            p.append(chu(214, y, d, 13, 400, neo="start", nghieng=True))
+            y += 20
+        y += 14
+    # ---- chân hình
+    yc = yl + 122 + 30
+    ghi = ["Sách vẽ ý này thành hai hình vòng (Hình 2-10, tr.423; Hình 2-11, tr.424). Bản vẽ này không chép lại hai vòng ấy mà xếp thành bảng theo lời sách tr.422–425. Hình 2-11 chia ba mươi sáu quẻ làm hai bên trời đất, mỗi bên mười tám; bản quét mờ, chưa đọc được bên nào giữ quẻ nào, nên bảng hai mươi tám biến ở đây không chia bên.",
+           "Tám quẻ chính, bốn chính của trời và của đất, hai cặp biến của tám quẻ: theo lời sách tr.422. Số nhỏ cạnh tên là thứ tự của quẻ trong vòng Tiên Thiên (hình 10).",
+           "Phần vẽ thêm: bốn cặp viền vàng. Sách (tr.425) nói có mười sáu quẻ mà cách đối của Phục Hy và cách đối của Văn Vương trùng nhau, kể mười lăm tên rồi viết «vân vân»; máy tính ra đủ mười sáu: tám quẻ chính và bốn cặp viền vàng, tên sách không kể là quẻ Di.",
+           "Máy tự kiểm: lật ngược từng quẻ thì ra đúng tám quẻ chính sách nêu và đúng hai mươi tám cặp; 8 + 28 = 36, 36 × 6 = 216; mỗi quẻ chính của trời đổi hết âm dương thì ra một quẻ chính của đất và nằm ở nửa vòng bên kia."]
+    for dong in ghi:
+        for d in ngat(dong, 222):
+            p.append(chu(40, yc, d, 12.5, 400, PHU, "start"))
+            yc += 19
+    return khung(W, H, "Quẻ chính và quẻ biến: tám quẻ dùng sáu, 64 quẻ dùng 36 (Hoàng Cực Kinh Thế, tr.422–425)", "".join(p))
+
+
+
 def _tron(s: str) -> str:
     s = unicodedata.normalize("NFD", s.replace("đ", "d").replace("Đ", "D"))
     return "".join(ch for ch in s if unicodedata.category(ch) != "Mn").lower().replace("y", "i")
@@ -1384,7 +1509,7 @@ def tu_kiem() -> list[str]:
         loi.append("mười sáu ngôi: số giá trị khác nhau không phải chín")
     if {N[k][2] for k in ((0, 0), (1, 0), (2, 0), (3, 0), (1, 3), (2, 3), (3, 3))} != {1, 12, 360, 4320, 51840, 1555200, 18662400}:
         loi.append("mười sáu ngôi: bảy số của tr.105 không khớp")
-    return loi + kiem_ha_lac() + kiem_tien_thien() + kiem_64_tien_thien() + kiem_nap_giap()
+    return loi + kiem_ha_lac() + kiem_tien_thien() + kiem_64_tien_thien() + kiem_nap_giap() + kiem_chinh_bien()
 
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -1420,6 +1545,8 @@ HINH = [  # theo thứ tự trang sách: (tên tệp, trang gắn hình, trang c
      "Chẻ đôi sáu lần thì đủ sáu mươi tư quẻ; cắt đôi rồi uốn lại thành vòng một năm, dương lớn dần bên trái, âm lớn dần bên phải.", hinh_64_que_tien_thien),
     ("h11-tr413-trang-tron-khuyet-nap-giap", [413], [414], "Trăng tròn khuyết đọc bằng sáu quẻ: phép nạp giáp",
      "Mồng 3 một dương là Chấn, rằm ba dương là Càn, ba mươi ba âm là Khôn; mỗi quẻ giữ một can, trăng tới hình nào thì hiện ở phương của can ấy.", hinh_nap_giap),
+    ("h12-tr423-que-chinh-que-bien", [423, 424], [422, 425], "Quẻ chính và quẻ biến: tám quẻ dùng sáu, 64 quẻ dùng 36",
+     "Tám quẻ xoay ngược vẫn là mình, hai mươi tám cặp xoay ngược thành nhau: 64 quẻ chỉ có 36 hình, 36 × 6 = 216 hào.", hinh_chinh_bien),
 ]
 SACH = "Hoàng Cực Kinh Thế Thư Kim Thuyết"
 TEP_PDF = "hoang-cuc-hinh-ve-lai.pdf"
