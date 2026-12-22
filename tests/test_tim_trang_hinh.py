@@ -83,3 +83,21 @@ def test_dong_ten_hinh_tieng_viet_phai_co_so_dau_hoac_dung_rieng():
     ten = m.dac_trung_chu(f"Hình 3\n{dai}\nBảng số 2\nLá số: ông Nguyễn Văn A\nSơ đồ\nHình như thế\nLá số này tốt\n{dai}")["ten"]
     assert ten == ["Hình 3", "Bảng số 2", "Lá số: ông Nguyễn Văn A", "Sơ đồ"]
     assert m.dac_trung_chu("图2-1\n先天八卦方位图说明文字比较长的一行用来做基准长度\n表一")["ten"] == ["图2-1", "表一"]  # sách chữ Hán không đổi
+
+
+def test_rut_ten_hinh_co_so_va_bat_cho_so_nhay_coc():
+    trang = [
+        {"trang_pdf": 10, "chu": "văn xuôi\nHình 1: Vòng sinh khắc của\nngũ hành.\ncâu khác không thuộc lời chú"},
+        {"trang_pdf": 12, "chu": "Hình 2: Hai vùng\nBảng 1: Tháng và giờ"},
+        {"trang_pdf": 15, "chu": "Hình 4: Hoàn cảnh của cặp"},      # sót Hình 3
+        {"trang_pdf": 30, "chu": "Hình 2: Chương mới bắt đầu ở hình hai"},  # sang chương mới, sót Hình 1
+        {"trang_pdf": 31, "chu": "Hình như ông ấy nói thế\nHình 3. Chấm thay hai chấm"},
+    ]
+    ds = m.ten_hinh(trang)
+    assert [(h["trang_pdf"], h["loai"], h["so"]) for h in ds] == [(10, "Hình", 1), (12, "Hình", 2), (12, "Bảng", 1), (15, "Hình", 4), (30, "Hình", 2), (31, "Hình", 3)]
+    assert ds[0]["loi"] == "Vòng sinh khắc của ngũ hành."  # nối dòng tới dấu chấm rồi dừng
+    assert ds[1]["loi"] == "Hai vùng"                       # gặp dòng tên khác thì dừng
+    assert m.so_thieu(ds) == [
+        {"loai": "Hình", "thieu": [3], "truoc_trang": 15, "sau_trang": 12},
+        {"loai": "Hình", "thieu": [1], "truoc_trang": 30, "sau_trang": None},
+    ]

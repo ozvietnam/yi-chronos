@@ -77,6 +77,42 @@ def dac_trung_chu(chu: str) -> dict:
     return {"ngan": round(sum(ngan) / len(dong), 2), "cum": cum, "ten": [d for d in dong if (len(d) <= 18 and TEN.search(d)) or (len(d) <= 40 and TEN_VIET.search(d))]}
 
 
+TEN_CO_SO = re.compile(r"^(Hình|Bảng)\s+(\d+)\s*[:.]\s*(.*)$")
+
+
+def ten_hinh(trang: list[dict]) -> list[dict]:
+    """Rút các dòng «Hình N: …», «Bảng N: …» từ chữ theo trang (sách tiếng Việt có đánh số hình). Lời chú nối tối đa ba dòng."""
+    ra = []
+    for t in trang:
+        dong = [d.strip() for d in (t.get("chu") or "").split("\n")]
+        for i, d in enumerate(dong):
+            m = TEN_CO_SO.match(d)
+            if not m:
+                continue
+            loi = m.group(3)
+            for sau in dong[i + 1:i + 3]:
+                if not sau or TEN_CO_SO.match(sau) or loi.endswith((".", "!", "?")):
+                    break
+                loi += " " + sau
+            ra.append({"trang_pdf": t["trang_pdf"], "loai": m.group(1), "so": int(m.group(2)), "loi": loi.strip()})
+    return ra
+
+
+def so_thieu(ds: list[dict]) -> list[dict]:
+    """Chỗ số hình nhảy cóc: sách đánh số lại từ 1 ở mỗi chương, nên trong một chương thấy Hình 2 rồi Hình 4 là máy sót Hình 3."""
+    ra = []
+    for loai in ("Hình", "Bảng"):
+        truoc = None
+        for h in (x for x in ds if x["loai"] == loai):
+            # số không tăng = sang chương mới: các số trước nó trong chương ấy (nếu có) là số sót
+            dau = truoc["so"] + 1 if truoc and h["so"] > truoc["so"] else 1
+            if h["so"] > dau:
+                ra.append({"loai": loai, "thieu": list(range(dau, h["so"])), "truoc_trang": h["trang_pdf"],
+                           "sau_trang": truoc["trang_pdf"] if truoc and h["so"] > truoc["so"] else None})
+            truoc = h
+    return ra
+
+
 def nghi(f: dict) -> list[str]:
     """Các dấu hiệu khiến một trang bị nghi có hình / bảng (rỗng = không nghi)."""
     ra = []
@@ -114,8 +150,9 @@ def to_tong(anh: dict[int, Path], dt: dict[int, dict], ra: Path, cot=8, hang=5, 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--pdf", type=Path, required=True)
-    nguon = ap.add_mutually_exclusive_group(required=True)
+    ap.add_argument("--ten-hinh", type=Path, help="chỉ rút dòng «Hình N: …» từ tệp trang.jsonl (không cần --pdf), ghi danh_muc_ten_hinh.json vào --ra")
+    ap.add_argument("--pdf", type=Path)
+    nguon = ap.add_mutually_exclusive_group()
     nguon.add_argument("--han", type=Path, help="thư mục han/pNNNN.json của doc_sach_gg.py hop (sách chữ Hán)")
     nguon.add_argument("--tho", type=Path, help="thư mục tho/tNNNN.docai.json của doc_sach_gg.py (sách tiếng Việt: bản hợp không giữ khung khối chữ)")
     ap.add_argument("--ra", type=Path, required=True)
@@ -123,6 +160,15 @@ def main() -> int:
     ap.add_argument("--dpi", type=int, default=100)
     a = ap.parse_args()
     a.ra.mkdir(parents=True, exist_ok=True)
+    if a.ten_hinh:
+        trang = [json.loads(d) for d in a.ten_hinh.read_text(encoding="utf-8").split("\n") if d.strip()]
+        ds = ten_hinh(trang)
+        thieu = so_thieu(ds)
+        (a.ra / "danh_muc_ten_hinh.json").write_text(json.dumps({"hinh": ds, "so_thieu": thieu}, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"{len(ds)} dòng tên hình / bảng trên {len({h['trang_pdf'] for h in ds})} trang; {sum(len(t['thieu']) for t in thieu)} số nhảy cóc")
+        return 0
+    if not a.pdf or not (a.han or a.tho):
+        ap.error("cần --pdf cùng --han hoặc --tho (hoặc dùng --ten-hinh)")
     with tempfile.TemporaryDirectory() as tam:
         subprocess.run(["pdftoppm", "-r", str(a.dpi), "-gray", "-png", str(a.pdf), f"{tam}/q"], check=True)
         anh = {int(f.stem.split("-")[-1]) - a.lech: f for f in sorted(Path(tam).glob("q-*.png"))}
