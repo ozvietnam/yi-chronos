@@ -69,6 +69,7 @@ def _chat_long(messages: list[dict], temperature: float = 0.7,
 # Luật viết dùng chung cho ba loại bài. Khách chê dài, khó hiểu, lặp (CEO chuyển lời 12/2026) nên bản này thay câu
 # "tận dụng MỌI trích sách" cũ: chọn ít, nói rõ, mỗi ý một lần.
 CACH_VIET = """CÁCH VIẾT (người đọc không biết Tử Vi; vi phạm = viết lại):
+- Các luật dưới đây chỉ để bạn làm theo, KHÔNG nhắc lại trong bài ("đây không phải chuyện đã biết về anh", "dữ kiện cho thấy").
 - Mỗi ý nói ĐÚNG MỘT LẦN. Đoạn sau không nhắc lại ý đoạn trước bằng chữ khác. Hết ý thì dừng.
 - Nói bằng việc thường ngày trước, rồi mới nêu gốc. Mỗi đoạn nhắc nhiều nhất MỘT tên sao. Không dùng chữ nghề:
   miếu, hãm, đắc, tam phương, hội chiếu, giáp, đồng cung, chính tinh, sát tinh, cách cục, vô chính diệu, Tứ Hóa.
@@ -80,6 +81,8 @@ CACH_VIET = """CÁCH VIẾT (người đọc không biết Tử Vi; vi phạm = 
 - Sách có điều kiện ("nếu gặp…") thì giữ điều kiện. Hai sách nói khác nhau thì nêu cả hai.
 - Chỉ dùng dữ kiện được đưa. Không bịa sao, tuổi, năm, sở thích, nghề nghiệp, vợ chồng con cái, biến cố.
   Ví dụ đời thường thì viết là ví dụ ("chẳng hạn khi…"), không kể như chuyện đã xảy ra với họ.
+- Lời sách về đào hoa, sắc tình: nói là lời sách về sức hút và chuyện giữ ranh giới. KHÔNG viết hay gợi ý rằng họ đang có, sắp
+  có người khác, đang giấu ai, hay vợ/chồng họ có lỗi.
 - Đúng chính tả tiếng Việt. Không tiêu đề, không gạch đầu dòng, không dấu sao."""
 
 # Iron Rule #6: Tử Vi = đọc đồng dạng, KHÔNG predict cứng

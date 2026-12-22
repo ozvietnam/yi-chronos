@@ -125,6 +125,7 @@ def test_ba_loi_dan_dung_chung_luat_viet():
         assert ng.CACH_VIET in loi and "{" not in loi
         assert "tận dụng MỌI" not in loi and "7 phần" not in loi
         assert "KHÔNG tiên tri" in loi
+        assert "sắp\n  có người khác" in loi  # máy từng viết như thể khách đang nhắn tin cho người thứ ba
 
 
 class _May:
