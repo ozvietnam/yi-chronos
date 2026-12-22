@@ -12,7 +12,7 @@ from engine.tinh_hoa.dieu_kien import (
 )
 from engine.tinh_hoa.kiem import CHAN, XEM, bi_chan, kiem_trang
 from engine.tinh_hoa.soan import doc_json, soan_trang
-from engine.tinh_hoa.rieng import y_rieng_la
+from engine.tinh_hoa.rieng import y_khop_the, y_rieng_la
 from engine.tinh_hoa.trinh_bay import ve_trang
 
 C = {c: i for i, c in enumerate(IDX_TO_CHI)}
@@ -330,3 +330,43 @@ def test_trang_cung_nhay_cam_co_loi_nhac_co_dinh_va_loi_dan_may_soan():
     assert "không phải chẩn đoán" in CUNG_NHAY_CAM["tat_ach"] and "thầy thuốc" in CUNG_NHAY_CAM["tat_ach"]
     assert "CUNG NHẠY CẢM" not in loi_nhac(S, "menh", NL)
     assert not any(v in ve_trang(trang_tot(), NL) for v in CUNG_NHAY_CAM.values())
+
+
+# ─── Sách ghi thì giữ (CEO quyết 23/12): cung Tử Tức không mất câu nào ────────
+
+def test_tu_tuc_khong_giu_lai_cau_sach_ve_con_cai():
+    nl = [y(30, can_dong_cung=["thien_tuong", "loc_ton"], giai_nghia="Tướng gặp Lộc Tồn thì nhận con nuôi.")]
+    hien, giu = y_rieng_la(nl, S, LA)                      # cung khác: vẫn để người duyệt xem
+    assert (hien, [a["atom_id"] for a in giu]) == ([], [30])
+    hien, giu = y_rieng_la(nl, S, LA, cung="tu_tuc")
+    assert ([a["atom_id"] for a in hien], giu) == ([30], [])
+
+
+def test_tu_tuc_in_du_y_sach_trang_chua_dung():
+    nl = NL + [y(31, van="Cung Dần thì có ba con, hai trai một gái."), y(32, van="Sách ghi con sinh thiếu tháng.")]
+    t = trang_tot(cung="tu_tuc", khong_dua_vao=[{"atom_id": 31, "ly_do": "chỉ áp dụng khi ở Dần"}])
+    md = ve_trang(t, nl, None, None, {32})
+    assert "ba con, hai trai một gái" in md and "Không đưa vào" not in md
+    assert md.index("#32") < md.index("#31")               # câu khớp lá đứng trước
+    for a in nl:
+        assert f"#{a['atom_id']}" in md                    # không ý nào biến mất
+    assert "Lời sách khác về cung này" not in ve_trang(trang_tot(), nl)
+
+
+def test_lac_va_ham_la_mot_muc():
+    assert danh_gia({"loai": "mieu_ham", "muc": ["lạc"]}, S, {**LA, "muc": {S: "hãm"}}) == DAT
+    assert danh_gia({"loai": "mieu_ham", "muc": ["hãm"]}, S, {**LA, "muc": {S: "lạc"}}) == DAT
+    assert danh_gia({"loai": "mieu_ham", "muc": ["hãm"]}, S, {**LA, "muc": {S: "bình"}}) == KHONG_DAT
+
+
+def test_chi_danh_dau_khop_khi_the_phu_tron_cau_sach():
+    the = {"can_hoi_chieu": ["thien_tuong", "loc_ton"]}
+    nl = [y(40, van="Tướng gặp Lộc Tồn thì đông con.", **the),
+          y(41, van="Tướng gặp Lộc Tồn Hóa Kỵ thì sinh khó.", **the)]
+    assert y_khop_the(nl, S, LA) == {40}
+
+
+def test_tu_tuc_rieng_la_in_nguyen_van_giu_con_so():
+    a = y(42, van="Có ba con, hai trai một gái.", giai_nghia="Con trai trội.")
+    md = ve_trang(trang_tot(cung="tu_tuc"), NL + [a], None, ([a], []))
+    assert "ba con, hai trai một gái" in md and "Con trai trội" not in md

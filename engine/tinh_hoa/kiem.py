@@ -32,6 +32,9 @@ CUNG_NHAY_CAM = {
     "tu_tuc": "Cung Tử Tức: sách cổ có nói về số con, con trai con gái. Đây là lời sách về một cấu hình sao, không "
               "phải điều sẽ xảy ra; phần đáng soi là cách mình ở bên con.",
 }
+# CEO quyết 23/12: sách ghi chuyện con cái (số con, trai gái, sinh nở, con nuôi) thì GIỮ, chỉ bỏ khi phản biện được
+# là sách sai. Ở các cung này máy không giữ lại câu nào, và trang liệt kê đủ mọi ý sách chưa dùng tới.
+CUNG_GIU_DU_LOI_SACH = ("tu_tuc",)
 O_NGUOI_SOAN_VIET = ("Một câu", "Vận hành", "Đồng thuận", "Khác biệt")
 _GHI_LOI_SACH = re.compile(r"(?<!\w)(sách|cổ thư|cổ nhân|người xưa|các phái|phái|theo cụ|cụ Thiên Lương|Trung Châu|"
                            r"Trần Đoàn|Hàm Số|Bôn Ba|Huy Tuấn|Nguyệt Đồ)(?!\w)", re.I)

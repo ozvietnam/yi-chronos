@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 
 from engine.tinh_hoa.dieu_kien import CHUA_KIEM, DAT, KHONG_DAT, TUY_VAN
-from engine.tinh_hoa.kiem import CUNG_NHAY_CAM
+from engine.tinh_hoa.kiem import CUNG_GIU_DU_LOI_SACH, CUNG_NHAY_CAM
 from engine.tu_vi.viet_names import vi_palace, vi_star
 
 TEN_NGAN = {
@@ -39,8 +39,9 @@ def _ten_phai(p: dict, theo_ma: dict) -> str:
 
 
 def ve_trang(trang: dict, nguyen_lieu: list[dict], ket_qua_dk: list[str] | None = None,
-             rieng: tuple[list[dict], list[dict]] | None = None) -> str:
-    """`rieng` = (hiện, giữ) từ `engine.tinh_hoa.rieng.y_rieng_la` — ý sách khớp đúng lá đang đọc."""
+             rieng: tuple[list[dict], list[dict]] | None = None, khop: set[int] | None = None) -> str:
+    """`rieng` = (hiện, giữ) từ `engine.tinh_hoa.rieng.y_rieng_la` — ý sách khớp đúng lá đang đọc.
+    `khop` = mã các ý có thẻ điều kiện đạt trên lá, để đánh dấu ở mục "Lời sách khác"."""
     theo_ma = {a["atom_id"]: a for a in nguyen_lieu}
     dong = [f"### {vi_star(trang['sao'])} ở cung {vi_palace(trang['cung'])}", ""]
     if any(x.get("muc_do") == "chan" for x in trang.get("kiem_may") or []):
@@ -81,7 +82,9 @@ def ve_trang(trang: dict, nguyen_lieu: list[dict], ket_qua_dk: list[str] | None 
             for a in hien:
                 loai = "lời sách" if a["la_loi_sach"] else "diễn giải"
                 nguon = f"{TEN_NGAN.get(a['phai'], a['phai'])}, tr.{a['trang_sach']} · #{a['atom_id']}, {loai}"
-                dong.append(f"- {(a.get('giai_nghia') or a['van']).strip()[:260]} *({nguon})*")
+                chu = a["van"].strip() if trang["cung"] in CUNG_GIU_DU_LOI_SACH else \
+                    (a.get("giai_nghia") or a["van"]).strip()[:260]   # Tử Tức: in nguyên văn, bản tóm làm mất con số
+                dong.append(f"- {chu} *({nguon})*")
             if giu:
                 dong.append(f"- *{len(giu)} câu khác khớp lá nhưng mang lời đoán họa / bệnh — để người duyệt xem, "
                             f"không hiện ({', '.join('#' + str(a['atom_id']) for a in giu[:6])})*")
@@ -111,6 +114,20 @@ def ve_trang(trang: dict, nguyen_lieu: list[dict], ket_qua_dk: list[str] | None 
             else:
                 dong.append(f"- *(diễn giải, không phải nguyên văn)* {a['van'][:300]} ({nguon})")
         dong += ["", "</details>", ""]
+    if trang["cung"] in CUNG_GIU_DU_LOI_SACH:   # sách ghi thì giữ: ý nào trang chưa dùng thì in nguyên văn ở đây
+        da_hien = set(da_dung) | {a["atom_id"] for a in (rieng[0] if rieng else [])}
+        con = sorted((a for a in nguyen_lieu if a["atom_id"] not in da_hien),
+                     key=lambda a: a["atom_id"] not in (khop or set()))
+        if con:
+            dong += ["**Lời sách khác về cung này** *(nguyên văn, chưa được tóm ở trên; mỗi câu đúng khi có điều kiện "
+                     "nêu trong câu)*"]
+            for a in con:
+                dau = "khớp lá này · " if a["atom_id"] in (khop or set()) else ""
+                loai = "lời sách" if a["la_loi_sach"] else "diễn giải"
+                dong.append(f"- {dau}{a['van'].strip()} *({TEN_NGAN.get(a['phai'], a['phai'])}, "
+                            f"tr.{a['trang_sach']} · #{a['atom_id']}, {loai})*")
+            dong.append("")
+        return "\n".join(dong)
     bo = trang.get("khong_dua_vao") or []
     if bo:
         dong += [f"*Không đưa vào {len(bo)} ý* (" + "; ".join(

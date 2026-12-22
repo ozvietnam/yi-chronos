@@ -7,7 +7,7 @@ Phu Thê). Mục này bù chỗ đó, bằng thẻ điều kiện đã gắn tr�
 - chỉ lấy ý mà thẻ điều kiện của nó ĐẠT trên lá (đồng cung / hội chiếu / chi / giới tính…);
 - chỉ lấy ý mà lời của nó được thẻ phủ TRỌN (bỏ ý nói theo năm / vận, nhắc sao khác, nhắc chi… thẻ không có);
 - giữ lại cho người duyệt (không hiện) ý mang lời đoán họa / đoán bệnh nặng (Iron Rule #9) — máy không viết
-  lại được lời đó, nên không đưa thẳng cho người đọc.
+  lại được lời đó, nên không đưa thẳng cho người đọc. Trừ cung Tử Tức: sách ghi thì giữ (CEO quyết 23/12).
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import re
 import unicodedata
 
 from engine.tinh_hoa.dieu_kien import _CHI_VN, DAT, danh_gia, kiem_tu_the, phu_het
-from engine.tinh_hoa.kiem import _CUM_DOAN_RE
+from engine.tinh_hoa.kiem import _CUM_DOAN_RE, CUNG_GIU_DU_LOI_SACH
 
 TOI_DA = 5
 
@@ -35,7 +35,7 @@ def _chu(a: dict) -> str:
 
 
 def y_rieng_la(nguyen_lieu: list[dict], sao_chinh: str, la: dict, da_dan: set[int] | None = None,
-               toi_da: int = TOI_DA) -> tuple[list[dict], list[dict]]:
+               toi_da: int = TOI_DA, cung: str | None = None) -> tuple[list[dict], list[dict]]:
     """Trả (hiện, giữ cho người duyệt). Bỏ các ý trang đã dẫn ở mục "Tùy điều kiện" (`da_dan`)."""
     da_dan = da_dan or set()
     hien: list[dict] = []
@@ -59,8 +59,19 @@ def y_rieng_la(nguyen_lieu: list[dict], sao_chinh: str, la: dict, da_dan: set[in
         if khoa in da_thay:
             continue
         da_thay.add(khoa)
-        if any(r.search(thap) for _, r in _CUM_DOAN_RE) or any(r.search(thap) for r in _BENH_RE):
+        doan = any(r.search(thap) for _, r in _CUM_DOAN_RE) or any(r.search(thap) for r in _BENH_RE)
+        if doan and cung not in CUNG_GIU_DU_LOI_SACH:
             giu.append(a)
         elif len(hien) < toi_da:
             hien.append(a)
     return hien, giu
+
+
+def y_khop_the(nguyen_lieu: list[dict], sao_chinh: str, la: dict) -> set[int]:
+    """Mã các ý có thẻ điều kiện ĐẠT trên lá VÀ thẻ phủ trọn nguyên văn.
+
+    Câu còn đòi thêm điều thẻ không mã hoá (vd "Thiên Đồng Hóa Kỵ" mà thẻ chỉ ghi Thiên Đồng) thì không được
+    đánh dấu là khớp: người đọc sẽ tưởng sách nói về mình."""
+    return {a["atom_id"] for a in nguyen_lieu
+            if (the := kiem_tu_the(a)) and danh_gia(the, sao_chinh, la) == DAT
+            and not phu_het(unicodedata.normalize("NFC", a.get("van") or ""), the, sao_chinh)}

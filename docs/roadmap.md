@@ -40,6 +40,8 @@
   - [x] Bảng độ sáng mặc định = «Tân Biên» (CEO chọn 23/12; đổi 101 ô, test buộc khớp bản chép có trang). Nhánh
         `feat/tu-vi-bang-do-sang-tan-bien`
   - [x] CEO quyết 23/12: trang Tử Tức GIỮ lời sách về số con (ADR-0005); chỉ bỏ khi phản biện được sách sai
+  - [x] Trang tinh hoa cung Tử Tức in đủ mọi ý sách, giữ đúng con số (ADR-0005). Nhánh `feat/tu-vi-dot-4`
+  - [ ] **Chờ CEO quyết:** cung Tật Ách có in câu sách nêu bệnh nặng, tai nạn không (đang giữ lại theo Iron Rule #9)
   - [ ] Chọn bảng độ sáng theo phái ngay trong lời luận (cần thêm mức "lợi", "bất đắc" vào thang điểm)
   - [x] Sổ nối thư viện với kho ý (báo cáo mục 11): 12 bộ trong kho, 8 bộ tới được bài luận
   - [ ] Ba bộ đã tách ý mà chưa tới bài luận (Toàn Thư bản Hán Q1-3-4, Tường Tế, Nguyệt Đồ) bị giữ lại vì thiếu thẻ

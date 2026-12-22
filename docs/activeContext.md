@@ -4,14 +4,20 @@
 
 **Cập nhật lần cuối:** 2026-12-22 bởi Claude (Fable 5.2)
 
+## Phiên 2026-12-23 (tiếp): Tử Vi đợt 4 — CEO nói "Gộp và tiếp tục"
+- PR #90 đã gộp (`main` = `f9d2e162`): bảng độ sáng mặc định = Tân Biên.
+- Nhánh `feat/tu-vi-dot-4`: trang Tử Tức in đủ lời sách (ADR-0005, mục cuối); hai trang Tử Tức của lá mẫu soạn lại bằng
+  MiniMax; 14 trang ghép lại theo bảng mới (chỉ nhãn mức đổi, không điều kiện nào đảo, không phải soạn lại).
+- `test_tinh_duyen_api`: bài hỏng do conftest xoá khoá nên narrate bỏ qua mọi nhà cung cấp; nay dùng registry giả. Bài "chặn
+  mock" bên cạnh trước đó xanh mà không kiểm gì, đã sửa cùng cách. Mã chạy cho khách không có lỗi.
+- **Chờ CEO:** cung Tật Ách có in câu sách nêu bệnh nặng, tai nạn không; đưa trang tinh hoa lên màn hình; Tailscale.
+
 ## Phiên 2026-12-23: bảng độ sáng mặc định = Tân Biên; giữ lời sách về số con
 - CEO: "Gộp đi. Duyệt đề xuất và làm tiếp." rồi chỉnh: "Chuyện số con cái, sách ghi sao em lại bỏ? Anh nghĩ là nên giữ lại,
   trừ khi sao này em phản biện được là sách sai." → **không bỏ** lời sách ở trang Tử Tức (ADR-0005, phần bổ sung 23/12).
 - Nhánh `feat/tu-vi-bang-do-sang-tan-bien`: `mieu_vuong_ham.json` nay là bản chép nguyên của «Tân Biên» (ADR-0010, phần bổ
   sung 23/12). Bốn chỗ ghi nguồn "Q2 p0102" hiện cho khách đã sửa. Kết luận Đằng Sơn về tương quan độ sáng đã chạy lại.
-- Nhánh này = PR #90, **chờ CEO cho gộp** (gộp là khách thấy nhãn độ sáng theo Tân Biên).
-- Việc hỏng sẵn, chưa sửa: `tests/test_tinh_duyen_api.py::test_narrate_passthrough_text_sach` (ngoài cổng; `narrate` trả
-  chuỗi rỗng trên máy dev, hỏng cả với bảng cũ).
+- Nhánh này = PR #90, đã gộp 23/12.
 - 14 trang tinh hoa của lá mẫu soạn theo bảng cũ: chữ "mức" trong đó cần soạn lại khi đưa lên màn hình.
 
 ## Phiên 2026-12-22 (đêm, tiếp): Tử Vi đợt 3 — sau khi CEO nói "Gộp. Và tiếp tục"

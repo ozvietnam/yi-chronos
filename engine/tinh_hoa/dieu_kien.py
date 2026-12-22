@@ -202,8 +202,9 @@ def danh_gia(kiem, sao_chinh: str, la: dict) -> str:
         dang = (la.get("muc") or {}).get(sao_chinh)
         if not dang:
             return CHUA_KIEM
-        can = {_bo_dau(m) for m in k["muc"]}
-        return DAT if _bo_dau(dang) in can else KHONG_DAT
+        # Sách nói "lạc hãm" như một mức; bảng Tân Biên (mặc định từ 23/12) chỉ có "hãm", câu sách có khi ghi "lạc".
+        mot = lambda m: "ham" if _bo_dau(m) == "lac" else _bo_dau(m)  # noqa: E731
+        return DAT if mot(dang) in {mot(m) for m in k["muc"]} else KHONG_DAT
     if loai == "cung_chi":
         return DAT if IDX_TO_CHI[goc] in {str(c).strip() for c in k["chi"]} else KHONG_DAT
 
