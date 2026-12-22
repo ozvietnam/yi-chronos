@@ -4,7 +4,7 @@
 > Bản đồ dựng lần đầu 2026-12-05 — phần "Đã xong" chỉ ghi các mốc lớn gần đây; lịch sử dài hơn ở `CLAUDE.md`
 > (mục "Project history") và `docs/HANH-TRINH-NHAP-DAO.md`.
 
-**Cập nhật lần cuối:** 2026-12-23 bởi Claude (Tử Vi: bảng độ sáng mặc định = Tân Biên; giữ lời sách về số con; ADR-0010 và ADR-0005 bổ sung)
+**Cập nhật lần cuối:** 2026-12-23 bởi Claude (đọc cả thư viện bằng lớp chữ và hai máy Google, từ điển có nguồn, 114 lá số mẫu làm bộ thử cho máy an sao, bảng Tứ Hóa theo sách; ADR-0011, chờ CEO cho gộp. Tử Vi, PR #90 đã gộp: bảng độ sáng mặc định = Tân Biên; giữ lời sách về số con; ADR-0010 và ADR-0005 bổ sung)
 
 ## 🏁 Đích cuối (định nghĩa "về đích")
 1. Mỗi cuốn sách trong kho đi hết bookflow 6 bước và có **bản PDF xuất bản** ghi trong `docs/PUBLISHING-LEDGER.md`.
@@ -88,16 +88,41 @@
   - [x] **Chữ Hán cả cuốn bằng hai máy đọc của Google, có bỏ phiếu** (CEO giao 22/12;
         [ADR-0008](decisions/0008-chu-han-sach-quet-hai-may-doc-bo-phieu.md)): 487 trang, 275.114 chữ, 955 chỗ còn gắn cờ;
         bộ sàng trang có hình + [danh mục hình cả cuốn](design/HOANG-CUC-DANH-MUC-HINH.md); hình 8 (Hà Đồ, Lạc Thư), hình 9
-        (tám quẻ Tiên Thiên), hình 10 (64 quẻ Tiên Thiên: hoành đồ và vòng tròn), hình 11 (trăng tròn khuyết và nạp giáp), hình 12 (quẻ chính, quẻ biến); bản SVG của mười hai hình ở
+        (tám quẻ Tiên Thiên), hình 10 (64 quẻ Tiên Thiên: hoành đồ và vòng tròn), hình 11 (trăng tròn khuyết và nạp giáp), hình 12 (quẻ chính, quẻ biến); đã gộp vào `main` 22/12 (PR #84, #85)
+  - [x] Mẻ hình thứ ba (CEO 22/12: "vẽ tiếp mẻ kế"): hình 13 (một nhà tám quẻ ở Tiên Thiên và Hậu Thiên; tr.409–410), hình 14
+        (vòng 56 quẻ đi trái, vòng 48 quẻ đi phải, bậc thang số 36, 32, 28, 24; tr.426–433); bản SVG của mười bốn hình ở
         `docs/hinh/hoang-cuc/`
-  - [ ] Còn 14 trang hình vẽ và 24 trang bảng của Hoàng Cực chưa vẽ lại (mẻ kế: phần còn lại của Ngoại Thiên chương 2:
-        tr.410, 429–432);
+  - [ ] Còn 9 trang hình vẽ và 24 trang bảng của Hoàng Cực chưa vẽ lại (mẻ kế: Hình 1-5 đến 1-7 ở tr.355–356; hình của lời
+        dẫn ở tr.43, 44, 62; Hình 4-1 đến 4-3 ở tr.470, 475; đối chiếu hai bản in ở tr.315 và tr.460);
         chữ Hán mới chưa thay chữ MinerU trong bước dịch lại
   - [ ] Hình vẽ lại chưa lên web và chưa vào sách xuất bản; các sách khác có hình chưa vẽ lại (thứ tự do CEO quyết)
   - [ ] Phản biện ý mới rồi duyệt (GĐ 4 ADR-0004) · véc-tơ nhúng cho ý mới · màn "Dịch sách" còn bản cũ
   - [ ] **Chờ CEO:** lời Iron #8 "việc XỬ LÝ tính" theo cách ngắt câu của người soạn hiện đại; ba nhà chú xưa ngắt
         "mệnh là cái đặt để lý và tính" (ý "mệnh là động từ" đứng được ở cả hai)
   - [ ] 414 trang còn lại của sách vẫn là bản dịch máy cũ (5.466 ý mang dấu "đã duyệt") — dịch tiếp hay không do CEO quyết
+- [ ] **Đọc cả thư viện: lớp chữ trước, hai máy Google sau; từ điển có nguồn** (CEO giao đêm 22/12, tự hành;
+      [ADR-0011](decisions/0011-doc-ca-thu-vien-lop-chu-truoc-hai-may-sau-co-thang-do.md)); nhánh `feat/doc-sach-gg-dem-2212`, **chờ CEO cho gộp**
+  - [x] Kiểm kê thư viện: 72 cuốn đã có chữ trong tệp (18.173 trang) lấy thẳng, sách gõ bộ mã VNI / TCVN3 giải về Unicode;
+        41 cuốn bản quét (15.677 trang) đọc bằng hai máy trên máy chủ, không lô nào hỏng; cả kho 114 cuốn, 34.142 trang về một khuôn
+        `data/yi_publishing/doc_gg/<sách>/trang.jsonl` (ngoài git), mục lục ở `doc_gg/MUC-LUC.md`
+  - [x] Đo độ đúng bằng bộ thử 330 trang có đáp án (trang sạch đúng chừng 98% số từ); thang quy đổi mức khớp → độ đúng;
+        mỗi cuốn có báo cáo trang sạch / dùng được / kém / hỏng
+  - [x] Từ điển có nguồn (`data/tu_dien_co_nguon/`): bảng độ sáng «Tân Biên» 168 ô, danh sách quyển 3 «Toàn Thư» 130 ô,
+        386 cặp chữ Hán – Hán Việt đã neo vào bản chữ Hán, 670 thuật ngữ gặp trong 106 cuốn, 400 thuật ngữ có câu định nghĩa kèm trang
+        ([so ba bảng độ sáng](design/BANG-DO-SANG-CO-NGUON.md))
+  - [x] «紫微斗数全书» bản chữ Hán ([báo cáo](design/TOAN-THU-HAN-HINH-VA-LA-SO-MAU.md)): 66 trang có hình; vẽ lại hai hình an
+        Tử Vi (`docs/hinh/tu-vi-toan-thu/`); 114 lá số mẫu và 150 ô của năm hình Cục thành **bộ thử cho máy an sao** trong cổng
+        kiểm tra: không lá nào cho thấy máy sai, còn bản in của sách có lỗi ở 23 trên 113 lá
+  - [x] Bảng Tứ Hóa theo can năm của 22 tệp sách, có trang ([báo cáo](design/TU-HOA-THEO-SACH.md)): sáu can mọi sách như nhau;
+        can Nhâm máy ghi Tả Phù, cả ba tệp «Toàn Thư» ghi Thiên Phủ. **Chờ CEO và phiên Tử Vi:** có cho máy chọn bảng theo phái không
+  - [x] Soát bảng điều văn Thiết Bản bằng bản đọc lại ([báo cáo](design/DOI-CHIEU-DIEU-VAN-THIET-BAN.md)): ước 1.100–1.200 trên
+        12.009 điều trong kho sai; mới báo cáo, chưa sửa
+  - [ ] **Chờ CEO:** (a) gộp PR; (b) có sửa bảng điều văn Thiết Bản không (phải xem ảnh 1.690 điều đáng ngờ); (c) cuốn nào
+        trong số vừa đọc thì tách ý và thêm vào danh mục sách; (d) tìm bản quét khác cho «Tử vi nghiệm lí» và «Tam Hợp Phái»
+        quyển 1; (e) vẽ lại hình sách nào kế tiếp (hai tập «Tử Vi hoàn toàn khoa học» có 113 hình và bảng đánh số, máy đã lập danh sách)
+  - [ ] Nợ: chép các sao trong 12 ô của 114 lá số (máy đọc gộp chữ dọc qua ô, phải chép bằng mắt); 3 lá chưa phân xử, 6 lá
+        ngày in không khớp lá vẽ; danh mục hình các cuốn Tử Vi tiếng Việt mới sàng bằng máy; kho chữ bỏ phiếu chưa dựng lại
+        sau khi giải mã lại bộ mã cũ
 - [ ] Việc GPU #133/#134 (tách ý 286 đoạn Tử Vi còn tồn) — chờ quản trị .131 duyệt; về thì nhập qua bước ghim
 - [ ] Theo dõi máy chủ sau PR #79 (sáng 2026-12-06: container healthy, nhật ký không lỗi mới)
 - [ ] Chờ CEO quyết các việc trong `docs/design/TOI-UU-2026-12-04.md` mục 5 (16 việc)

@@ -1478,6 +1478,398 @@ def hinh_chinh_bien() -> str:
 
 
 
+# ---------------------------------------------------------------- hình 13: một nhà tám quẻ ở Tiên Thiên và Hậu Thiên (tr.409, 410)
+HAU_THIEN = {"Ly": 0, "Khôn": 45, "Đoài": 90, "Càn": 135, "Khảm": 180, "Cấn": 225, "Chấn": 270, "Tốn": 315}  # độ, tính từ nam theo chiều kim như VI_TRI
+VONG_HAU_THIEN = ["Càn", "Khảm", "Cấn", "Chấn", "Tốn", "Ly", "Khôn", "Đoài"]  # «Càn Khảm Cấn Chấn, Tốn Ly Khôn Đoài», tr.410
+NHA = {  # vai trong nhà, tr.410 và hàng dưới của Hình 2-7
+    "Càn": ("cha", "父"), "Chấn": ("trưởng nam", "长男"), "Khảm": ("trung nam", "中男"), "Cấn": ("thiếu nam", "少男"),
+    "Khôn": ("mẹ", "母"), "Tốn": ("trưởng nữ", "长女"), "Ly": ("trung nữ", "中女"), "Đoài": ("thiếu nữ", "少女"),
+}
+CON_TRAI, CON_GAI = ["Chấn", "Khảm", "Cấn"], ["Tốn", "Ly", "Đoài"]
+
+
+def canh_nhau(vi_tri: dict, nhom: list[str]) -> bool:
+    """Bốn quẻ ấy có đứng liền nhau thành một cung trên vòng tám phương không."""
+    g = sorted(vi_tri[t] for t in nhom)
+    return any(all(((g[(i + j + 1) % 4] - g[(i + j) % 4]) % 360) == 45 for j in range(3)) for i in range(4))
+
+
+def kiem_nha_tam_que() -> list[str]:
+    loi = []
+    for nhom, loai in ((CON_TRAI, 1), (CON_GAI, 0)):
+        for cho, ten in enumerate(nhom):  # con trưởng: hào khác loại ở dưới cùng; con giữa: ở giữa; con út: ở trên cùng
+            b = hao_duoi_len(ten)
+            if b.count(loai) != 1 or b.index(loai) != cho:
+                loi.append(f"{ten}: không phải {NHA[ten][0]} theo chỗ của hào {'dương' if loai else 'âm'} duy nhất")
+    if not (canh_nhau(VI_TRI, ["Càn"] + CON_GAI) and canh_nhau(VI_TRI, ["Khôn"] + CON_TRAI)):
+        loi.append("Tiên Thiên: ba con gái không đứng liền với Càn, hoặc ba con trai không đứng liền với Khôn (tr.410)")
+    if not (canh_nhau(HAU_THIEN, ["Càn"] + CON_TRAI) and canh_nhau(HAU_THIEN, ["Khôn"] + CON_GAI)):
+        loi.append("Hậu Thiên: ba con trai không đứng liền với Càn, hoặc ba con gái không đứng liền với Khôn (tr.410)")
+    if sorted(HAU_THIEN.values()) != list(range(0, 360, 45)) or [(HAU_THIEN[t] - HAU_THIEN["Càn"]) % 360 for t in VONG_HAU_THIEN] != list(range(0, 360, 45)):
+        loi.append("Hậu Thiên: đi một vòng từ Càn không ra thứ tự Càn Khảm Cấn Chấn Tốn Ly Khôn Đoài của sách (tr.410)")
+    for a, b, duoi in (("Chấn", "Đoài", 1), ("Tốn", "Cấn", 0)):  # tr.409: gộp hai quẻ thì ba hào một loại ở dưới, ba hào loại kia ở trên
+        ha, hb = hao_duoi_len(a), hao_duoi_len(b)
+        if ha.count(duoi) + hb.count(duoi) != 3 or any(x != duoi for h in (ha, hb) for x in h[:h.count(duoi)]):
+            loi.append(f"{a} với {b}: gộp lại không ra ba hào {'dương' if duoi else 'âm'} ở dưới, ba hào kia ở trên (tr.409)")
+    return loi
+
+
+def _vong_nha(cx, cy, vi_tri: dict, nhom_cha: list[str], nhom_me: list[str], chu_cha: str, chu_me: str):
+    R, r = 150, 47
+    p = []
+    for nhom, mau, vien, nhan in ((nhom_cha, TROI, "#9a6700", chu_cha), (nhom_me, DAT, "#2f7d4f", chu_me)):
+        g = sorted(vi_tri[t] for t in nhom)
+        dau = next(a for a in g if (a - 45) % 360 not in g)  # đầu cung, đi theo chiều kim
+        p.append(_cung(cx, cy, R - r - 10, R + r + 10, dau - 22.5, dau + 157.5, mau, "none", 0))
+        giua = math.radians(dau + 67.5)
+        p.append(chu(cx + (R + r + 34) * math.sin(giua), cy - (R + r + 34) * math.cos(giua) + 4, nhan, 13, 700, vien))
+    p.append(f'<circle cx="{cx}" cy="{cy}" r="{R - r - 10}" fill="#fafbfc"/>')
+    for ten, g in vi_tri.items():
+        x, y = cx + R * math.sin(math.radians(g)), cy - R * math.cos(math.radians(g))
+        cha_me = ten in ("Càn", "Khôn")
+        p += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r - 6}" fill="#ffffff" stroke="{MUC if cha_me else NET}" stroke-width="{2.6 if cha_me else 1.2}"/>',
+              vach(x - 17, y - 30, 34, 5.8, 4, QUAI[ten][2]), chu(x, y + 11, f"{ten} {QUAI[ten][1]}", 13, 700), chu(x, y + 27, NHA[ten][0], 11.5, 400, PHU)]
+    for g, s in ((0, "NAM"), (90, "TÂY"), (180, "BẮC"), (270, "ĐÔNG")):
+        p.append(chu(cx + 62 * math.sin(math.radians(g)), cy - 62 * math.cos(math.radians(g)) + 4, s, 10.5, 700, PHU, gian=1.5))
+    return "".join(p)
+
+
+def hinh_nha_tam_que() -> str:
+    W, H = 1500, 1296
+    p = [chu(40, 52, "Một nhà tám quẻ: Tiên Thiên con gái đứng cạnh cha, Hậu Thiên con trai theo cha", 27, 700, neo="start"),
+         chu(40, 82, "先后天八卦女附男图 · vẽ lại theo Hình 2-7 và lời sách tr.409–410, Quan Vật Ngoại Thiên chương 2", 15, 400, PHU, "start"),
+         chu(40, 106, "Càn là cha, Khôn là mẹ, sáu quẻ còn lại là ba con trai và ba con gái. Hai cách xếp tám phương chỉ khác nhau ở chỗ ai đứng cạnh ai.", 13.5, 400, PHU, "start")]
+    for i, (ten, vi_tri, a, b, nha, nhb, y_nghia) in enumerate((
+        ("Tiên Thiên (Phục Hy): âm nương dương, dương nương âm", VI_TRI, ["Càn"] + CON_GAI, ["Khôn"] + CON_TRAI, "cha và ba con gái", "mẹ và ba con trai",
+         "«là lúc mới giao nhau» · giao nhau để ra công dụng"),
+        ("Hậu Thiên (Văn Vương): dương theo dương, âm theo âm", HAU_THIEN, ["Càn"] + CON_TRAI, ["Khôn"] + CON_GAI, "cha và ba con trai", "mẹ và ba con gái",
+         "«là sau khi đã phân biệt» · phân biệt để dựng thể"),
+    )):
+        x0 = 40 + i * 720
+        p += [hop(x0, 136, 700, 560, nen="#fafbfc", bo=14), chu(x0 + 24, 172, ten, 19, 700, neo="start"),
+              _vong_nha(x0 + 350, 420, vi_tri, a, b, nha, nhb), chu(x0 + 350, 672, y_nghia, 13.5, 600)]
+    # ---- bảng một nhà
+    yb = 716
+    p += [hop(40, yb, 1420, 236, nen="#fafbfc", bo=14), chu(64, yb + 36, "Nhận ra từng người trong nhà: xem hào khác loại duy nhất nằm ở đâu", 20, 700, neo="start")]
+    cho = ["dưới cùng", "giữa", "trên cùng"]
+    for i, ten in enumerate(["Càn"] + CON_TRAI + ["Khôn"] + CON_GAI):
+        x = 64 + 1372 * (i + 0.5) / 8
+        duong_ = i < 4
+        b = hao_duoi_len(ten)
+        mo_ta = ("ba hào dương" if ten == "Càn" else "ba hào âm") if i % 4 == 0 else f"một hào {'dương' if duong_ else 'âm'} ở {cho[b.index(1 if duong_ else 0)]}"
+        p += [hop(x - 82, yb + 58, 164, 156, nen=TROI if duong_ else DAT, bo=10), vach(x - 25, yb + 76, 50, 8.5, 6, QUAI[ten][2]),
+              chu(x, yb + 138, f"{ten} {QUAI[ten][1]}", 15, 700), chu(x, yb + 160, f"{NHA[ten][0]} {NHA[ten][1]}", 13, 600), chu(x, yb + 182, mo_ta, 11.5, 400, PHU)]
+    # ---- giao thái và tôn ti + lời sách
+    yl = yb + 256
+    p += [hop(40, yl, 520, 176, nen="#fafbfc", bo=14), chu(64, yl + 34, "Bốn quẻ ở bốn góc của Tiên Thiên", 17, 700, neo="start")]
+    for j, (a, b, ket, y_) in enumerate((("Chấn", "Đoài", "ba dương ở dưới, ba âm ở trên: nghĩa giao thái", yl + 58), ("Tốn", "Cấn", "ba âm ở dưới, ba dương ở trên: nghĩa tôn ti", yl + 116))):
+        p += [vach(72, y_, 36, 6.4, 4.4, QUAI[a][2]), chu(126, y_ + 20, f"{a} +", 13, 700, neo="start"), vach(184, y_, 36, 6.4, 4.4, QUAI[b][2]),
+              chu(232, y_ + 12, f"{b}", 13, 700, neo="start"), chu(232, y_ + 30, ket, 12.5, 400, PHU, "start")]
+    p.append(hop(580, yl, 880, 176, nen="#fafbfc", bo=14))
+    y = yl + 32
+    for nguon, cau, rong in (
+        ("Thiệu Tử, tr.409", "«Chấn, Đoài là âm ở trời; Tốn, Cấn là dương ở đất. Trời nói về lúc mới sinh, nên âm ở trên mà dương ở dưới, là nghĩa giao thái; đất nói về lúc đã thành, nên dương ở trên mà âm ở dưới, là nghĩa tôn ti.»", 98),
+        ("Lời chú, tr.410", "«Ngôi Tiên Thiên thì ba con gái nương vào Càn, ba con trai nương vào Khôn; ngôi Hậu Thiên thì ba con trai nương vào Càn, ba con gái nương vào Khôn. Âm nương dương, dương nương âm là lúc mới giao nhau; âm nương âm, dương nương dương là sau khi đã phân biệt.»", 98),
+    ):
+        p.append(chu(604, y, nguon, 12.5, 700, neo="start"))
+        for d in ngat(cau, rong):
+            p.append(chu(740, y, d, 13, 400, neo="start", nghieng=True))
+            y += 20
+        y += 12
+    # ---- chân hình
+    yc = yl + 176 + 30
+    ghi = ["Bản in (Hình 2-7, tr.410) chỉ xếp tên tám quẻ thành hai hàng: hàng trên là thứ tự Phục Hy, hàng dưới là cha với ba con trai, mẹ với ba con gái. Bản vẽ này đặt tám quẻ lên hai vòng tám phương theo lời sách cùng trang: Tiên Thiên «bên trái Càn là Đoài, Ly, bên phải là Tốn; bên trái Khôn là Chấn, bên phải là Cấn, Khảm»; Hậu Thiên đi một vòng là «Càn, Khảm, Cấn, Chấn, Tốn, Ly, Khôn, Đoài».",
+           "Phương của vòng Tiên Thiên như hình 9 (tr.389); phương của vòng Hậu Thiên theo cách xếp quen dùng (Ly nam, Khảm bắc, Chấn đông, Đoài tây), khớp thứ tự sách nêu ở tr.410. Phần vẽ thêm: hai dải màu, bảng nhận mặt từng quẻ theo chỗ của hào khác loại, hai phép gộp ở góc dưới.",
+           "Máy tự kiểm: con trưởng, con giữa, con út đúng với chỗ của hào khác loại; ở Tiên Thiên cha đứng liền ba con gái, ở Hậu Thiên cha đứng liền ba con trai; đi một vòng Hậu Thiên từ Càn ra đúng thứ tự sách nêu; Chấn gộp Đoài ra ba dương dưới ba âm trên, Tốn gộp Cấn thì ngược lại."]
+    for dong in ghi:
+        for d in ngat(dong, 222):
+            p.append(chu(40, yc, d, 12.5, 400, PHU, "start"))
+            yc += 19
+    return khung(W, H, "Một nhà tám quẻ ở Tiên Thiên và Hậu Thiên (Hoàng Cực Kinh Thế, tr.409, 410)", "".join(p))
+
+
+
+# ---------------------------------------------------------------- hình 14: vòng 56 quẻ đi trái, vòng 48 quẻ đi phải (tr.426–433)
+BAC_THANG = [  # (số ngôi, gấp đôi, bội của bốn, thẻ của hào nào, tên gọi) — lời Thiệu Tử tr.426–427, lời chú tr.426 và 433
+    (36, None, 9, "lão dương", "quẻ chính và quẻ biến"), (32, 64, 8, "thiếu âm", "số quẻ"),
+    (28, 56, 7, "thiếu dương", "số trời"), (24, 48, 6, "lão âm", "số đất"),
+]
+BOT_36 = [["Càn", "Khôn", "Khảm", "Ly"], ["Di", "Trung Phu", "Đại Quá", "Tiểu Quá"], ["Đoài", "Chấn", "Thái", "Ký Tế"]]  # «bốn là…, tám là gồm cả…, mười hai là…», tr.426
+TRONG_56 = {"trời": ["Truân", "Ích", "Chấn", "Phệ Hạp"], "đất": ["Đỉnh", "Hằng", "Tốn", "Tỉnh"]}  # chữ giữa Hình 2-12; lời tr.430, 431, 433
+CHANG_56 = [  # (từ, đến, ghi chú, sách có nói rõ «mười bốn quẻ» không) — tr.430–431
+    ("Tùy", "Trung Phu", "«dương thịnh»", True), ("Quy Muội", "Đại Quá", "qua Càn, sang Cấu", False),
+    ("Cổ", "Tiểu Quá", "«âm thịnh»", True), ("Tiệm", "Di", "qua Khôn, sang Phục", False),
+]
+TRONG_48 = [  # (từ, đến, lúc, hào nào, tiêu hay sinh, sách đếm mấy hào) — chữ giữa Hình 2-14; lời tr.432–433
+    ("Hằng", "Cấu", "sau lập hạ", 0, "tiêu", 8), ("Càn", "Đại Tráng", "sau hạ chí", 0, "sinh", 4),
+    ("Ích", "Phục", "sau lập đông", 1, "tiêu", 8), ("Khôn", "Quan", "sau đông chí", 1, "sinh", 4),
+]
+CHANG_48 = [("Tiểu Súc", "Lâm", True), ("Đồng Nhân", "Chấn", True), ("Sư", "Tốn", True), ("Dự", "Độn", False)]  # (từ, đến, sách có nói rõ «mười hai quẻ» không), tr.433
+DOC_48 = {  # «cách đọc hình này», tr.432
+    "dùng": ["Tốn", "Thăng", "Tụng", "Sư", "Độn", "Khiêm", "Bĩ", "Dự", "Chấn", "Phệ Hạp", "Vô Vọng", "Minh Di", "Đồng Nhân", "Lâm", "Lý", "Thái", "Tiểu Súc"],
+    "chưa dùng": ["Quan", "Tỷ", "Bác", "Khôn", "Đại Tráng", "Đại Hữu", "Quải", "Càn"],
+}
+BAN_IN_56 = ["11111111", "11111111", "11111111", "11000011", "11000011", "11111111", "11111111", "11111111"]  # Hình 2-13 đọc trên bản quét: 0 là ô để trống
+BAN_IN_48 = ["00001111", "11111111", "11111111", "11110000", "00001111", "11111111", "11111111", "11110000"]  # Hình 2-15
+BO_CHU = {  # Bổ Chú, tr.427: bớt cách khác trên cùng vòng ấy
+    28: ["Phục", "Di", "Truân", "Ích", "Khôn", "Bác", "Tỷ", "Quan"],
+    24: ["Phục", "Di", "Truân", "Ích", "Chấn", "Phệ Hạp", "Tùy", "Vô Vọng", "Khôn", "Bác", "Tỷ", "Quan", "Dự", "Tấn", "Tụy", "Bĩ"],
+}
+TIET_48 = [(45, "lập hạ"), (90, "xuân phân"), (135, "lập xuân"), (225, "lập đông"), (270, "thu phân"), (315, "lập thu")]  # nhãn quanh Hình 2-14 (đỉnh là hạ chí, đáy là đông chí)
+MAU_CHANG = ["#fff3d1", "#fbdc98", "#e9efe4", "#c9dfcd"]
+
+
+def di_trai() -> list[int]:
+    """Thứ tự đi trái (thuận chiều trời): Phục lên Càn, sang Cấu, xuống Khôn."""
+    return list(range(31, -1, -1)) + list(range(32, 64))
+
+
+def chang(tu: str, den: str, phai: bool = False) -> list[int]:
+    """Những quẻ gặp khi đi trên vòng từ quẻ `tu` tới quẻ `den`, đi trái hoặc đi phải."""
+    v = di_trai()[::-1] if phai else di_trai()
+    ten = [ten_64(k) for k in v]
+    i, j = ten.index(tu), ten.index(den)
+    return [v[(i + n) % 64] for n in range((j - i) % 64 + 1)]
+
+
+def trong_56() -> set[int]:
+    """Tám quẻ để trống của vòng đi trái: bốn ô giữa của cung Chấn và bốn ô giữa của cung Tốn."""
+    return {k for k in range(64) if que_64(k)[0] in ("Chấn", "Tốn") and que_64(k)[1] in ("Ly", "Chấn", "Tốn", "Khảm")}
+
+
+def trong_48() -> set[int]:
+    """Mười sáu quẻ để trống của vòng đi phải: bốn quẻ sát mỗi bên của hai điểm chí."""
+    return {k for k in range(64) if k % 32 < 4 or k % 32 >= 28}
+
+
+def o_vuong(k: int) -> tuple[int, int]:
+    """(hàng, cột) của quẻ thứ k trên hình vuông in trong sách: Khôn ở góc trên trái, Càn ở góc dưới phải."""
+    return 7 - k // 8, 7 - k % 8
+
+
+def kiem_56_48() -> list[str]:
+    ten = {ten_64(k): k for k in range(64)}
+    nhac = ([t for n in BOT_36 for t in n] + [t for n in TRONG_56.values() for t in n] + [t for c in CHANG_56 for t in c[:2]] + [t for c in TRONG_48 for t in c[:2]]
+            + [t for c in CHANG_48 for t in c[:2]] + [t for n in DOC_48.values() for t in n] + [t for n in BO_CHU.values() for t in n])
+    if la := sorted({t for t in nhac if t not in ten}):
+        return [f"hình 56 và 48 quẻ: tên quẻ lạ {la}"]
+    loi = []
+    so_ = [b[0] for b in BAC_THANG]
+    if so_ != [36, 32, 28, 24] or any(b[0] != 4 * b[2] for b in BAC_THANG) or [b[1] for b in BAC_THANG] != [None, 64, 56, 48] or any(b[1] != 2 * b[0] for b in BAC_THANG[1:]):
+        loi.append("bậc thang số: 36, 32, 28, 24 phải cách nhau 4, bằng bốn lần 9, 8, 7, 6, và gấp đôi ra 64, 56, 48 (tr.426, 433)")
+    bot = [t for n in BOT_36 for t in n]
+    if len(set(bot)) != 12 or set(bot[:8]) != set(CHINH_6["trời"] + CHINH_6["đất"]):
+        loi.append("mười hai quẻ Thiệu Tử bớt khỏi 36: tám quẻ đầu phải là tám quẻ chính của hình 12 (tr.422, 426)")
+    # ---- vòng 56 quẻ
+    t56 = trong_56()
+    if {ten_64(k) for k in t56 if k < 32} != set(TRONG_56["trời"]) or {ten_64(k) for k in t56 if k >= 32} != set(TRONG_56["đất"]):
+        loi.append("vòng 56 quẻ: tám quẻ để trống không khớp tên sách nêu (tr.430, 431, 433)")
+    if any(63 - k not in t56 for k in t56) or sum(k < 32 for k in t56) != 4:
+        loi.append("vòng 56 quẻ: mỗi nửa vòng phải còn đúng 28 quẻ và quẻ để trống phải đối nhau từng đôi")
+    if {k for k in range(64) if BAN_IN_56[o_vuong(k)[0]][o_vuong(k)[1]] == "0"} != t56:
+        loi.append("vòng 56 quẻ: ô trống của hình vuông in (Hình 2-13) không trùng tám quẻ để trống của vòng tròn")
+    cac = [chang(a, b) for a, b, _, _ in CHANG_56]
+    if any(len(c) != 14 or set(c) & t56 for c in cac) or sorted(k for c in cac for k in c) != sorted(set(range(64)) - t56):
+        loi.append("vòng 56 quẻ: bốn chặng phải mỗi chặng 14 quẻ, không lẫn quẻ để trống, gộp lại đủ 56 (tr.430–431)")
+    # ---- vòng 48 quẻ
+    t48, gom = trong_48(), set()
+    for a, b, _, hao, kieu, dem in TRONG_48:
+        c = chang(a, b, phai=True)
+        n = [hao_64(k).count(hao) for k in c]
+        gom |= set(c)
+        if len(c) != 4 or sum(n) != dem or n != sorted(n, reverse=(kieu == "tiêu")):
+            loi.append(f"vòng 48 quẻ: bốn quẻ {a} → {b} không ra {dem} hào {'dương' if hao else 'âm'}, hoặc không {kieu} dần theo chiều đi phải (tr.432–433)")
+    if gom != t48:
+        loi.append("vòng 48 quẻ: mười sáu quẻ để trống không khớp bốn nhóm sách nêu (tr.432)")
+    if {k for k in range(64) if BAN_IN_48[o_vuong(k)[0]][o_vuong(k)[1]] == "0"} != t48:
+        loi.append("vòng 48 quẻ: ô trống của hình vuông in (Hình 2-15) không trùng mười sáu quẻ để trống của vòng tròn")
+    cac = [chang(a, b, phai=True) for a, b, _ in CHANG_48]
+    if any(len(c) != 12 or set(c) & t48 for c in cac) or sorted(k for c in cac for k in c) != sorted(set(range(64)) - t48):
+        loi.append("vòng 48 quẻ: bốn chặng phải mỗi chặng 12 quẻ, không lẫn quẻ để trống, gộp lại đủ 48 (tr.433)")
+    if any(ten[t] in t48 for t in DOC_48["dùng"]) or any(ten[t] not in t48 for t in DOC_48["chưa dùng"]):
+        loi.append("vòng 48 quẻ: cách đọc hình ở tr.432 nhắc một quẻ đang dùng mà hình để trống, hoặc ngược lại")
+    if {ten[t] for t in BO_CHU[28]} != {k for k in range(64) if k % 32 >= 28} or {ten[t] for t in BO_CHU[24]} != {k for k in range(64) if k % 32 >= 24}:
+        loi.append("cách bớt của Bổ Chú (tr.427): tên quẻ không khớp bốn quẻ, tám quẻ sát đáy mỗi nửa vòng")
+    return loi
+
+
+def _mau_theo_chang(cac: list[list[int]], mau: list[int]) -> dict[int, str]:
+    return {k: MAU_CHANG[mau[i]] for i, c in enumerate(cac) for k in c}
+
+
+def _mui_ten_vong(cx, cy, r, a0, a1, mau=PHU, day=1.8):
+    """Một cung có mũi tên ở đầu a1 (độ tính từ đỉnh theo chiều kim; a1 < a0 là đi ngược chiều kim)."""
+    def d(a):
+        return cx + r * math.sin(math.radians(a)), cy - r * math.cos(math.radians(a))
+    (x0, y0), (x1, y1) = d(a0), d(a1)
+    s = 1 if a1 > a0 else -1
+    tx, ty = s * math.cos(math.radians(a1)), s * math.sin(math.radians(a1))
+    nx, ny = math.sin(math.radians(a1)), -math.cos(math.radians(a1))
+    dau = f"{x1 + 11 * tx:.1f},{y1 + 11 * ty:.1f} {x1 + 5.5 * nx:.1f},{y1 + 5.5 * ny:.1f} {x1 - 5.5 * nx:.1f},{y1 - 5.5 * ny:.1f}"
+    return (f'<path d="M{x0:.1f},{y0:.1f} A{r},{r} 0 {1 if abs(a1 - a0) > 180 else 0} {1 if s > 0 else 0} {x1:.1f},{y1:.1f}" fill="none" stroke="{mau}" stroke-width="{day}"/>'
+            f'<polygon points="{dau}" fill="{mau}"/>')
+
+
+def _vong_bot(cx, cy, r0, r1, trong: set[int], mau: dict[int, str], co=10.2):
+    """Vành 64 ô: ô dùng tô màu theo chặng, ô để trống nền trắng viền đứt; tên quẻ viết dọc theo bán kính."""
+    b = 360 / 64
+    dung, bo = [], []
+    for k in range(64):
+        g = goc_64(k)
+        if k in trong:
+            bo.append(_cung(cx, cy, r0, r1, g - b / 2, g + b / 2, "#ffffff", "#8c959f", 0.9).replace("/>", ' stroke-dasharray="3 2.4"/>'))
+        else:
+            dung.append(_cung(cx, cy, r0, r1, g - b / 2, g + b / 2, mau[k], "#ffffff", 0.9))
+    p, rm = dung + bo, (r0 + r1) / 2
+    for k in range(64):
+        g = goc_64(k)
+        x, y = cx + rm * math.sin(math.radians(g)), cy - rm * math.cos(math.radians(g))
+        p.append(f'<g transform="translate({x:.1f} {y:.1f}) rotate({g - 90 if g > 0 else g + 90:.2f})">'
+                 f'{chu(0, co * 0.36, ten_64(k), co, 400 if k in trong else 600, PHU if k in trong else MUC, nghieng=k in trong)}</g>')
+    return "".join(p)
+
+
+def _vong_nho(cx, cy, r, trong: set[int]):
+    b = 360 / 64
+    return "".join(_cung(cx, cy, r * 0.6, r, goc_64(k) - b / 2, goc_64(k) + b / 2, "#ffffff" if k in trong else (MAU_CHANG[1] if k < 32 else MAU_CHANG[3]),
+                         "#8c959f" if k in trong else "none", 0.5) for k in range(64))
+
+
+def _vuong_bot(x, y, rong, cao, trong: set[int], mau: dict[int, str], co=10):
+    """Hình vuông 64 ô xếp như bản in: hàng là quẻ dưới, cột là quẻ trên, Khôn ở góc trên trái."""
+    p = []
+    for i, t in enumerate(SINH[::-1]):
+        p += [chu(x + (i + 0.5) * rong, y - 7, t, 10.5, 600, PHU), chu(x - 8, y + (i + 0.5) * cao + 4, t, 10.5, 600, PHU, "end")]
+    for k in range(64):
+        h, c = o_vuong(k)
+        bo = k in trong
+        p += [hop(x + c * rong + 1, y + h * cao + 1, rong - 2, cao - 2, nen="#ffffff" if bo else mau[k], vien="#8c959f" if bo else "none", day=0.9, bo=4,
+                  them='stroke-dasharray="3 2.4"' if bo else ""),
+              chu(x + (c + 0.5) * rong, y + (h + 0.5) * cao + 3.6, ten_64(k), co, 400 if bo else 600, PHU if bo else MUC, nghieng=bo)]
+    return "".join(p)
+
+
+def _cot_chu(x, y, muc: list[tuple], n=47):
+    """Cột chữ bên phải: ("h", chữ) đề mục · ("p", chữ) đoạn · ("q", nguồn, chữ) lời sách · ("c", màu, chữ) chặng · ("c2", [(màu, chữ), …]) hai chặng một dòng · ("d", đậm, nhạt) dòng hai vế."""
+    p = []
+    for m in muc:
+        if m[0] == "h":
+            y += 8
+            p.append(chu(x, y, m[1], 15.5, 700, neo="start"))
+            y += 24
+        elif m[0] == "p":
+            for d in ngat(m[1], n):
+                p.append(chu(x, y, d, 13, 400, neo="start"))
+                y += 19
+            y += 6
+        elif m[0] == "q":
+            p.append(chu(x, y, m[1], 12, 700, PHU, "start"))
+            y += 19
+            for d in ngat(m[2], n):
+                p.append(chu(x, y, d, 13, 400, neo="start", nghieng=True))
+                y += 19
+            y += 6
+        elif m[0] == "c":
+            p += [hop(x, y - 11, 14, 14, nen=m[1], vien="#8c959f", day=0.6, bo=3), chu(x + 22, y, m[2], 13, 400, neo="start")]
+            y += 21
+        elif m[0] == "c2":
+            for i, (mau, s_) in enumerate(m[1]):
+                p += [hop(x + i * 164, y - 11, 14, 14, nen=mau, vien="#8c959f", day=0.6, bo=3), chu(x + i * 164 + 22, y, s_, 13, 400, neo="start")]
+            y += 21
+        elif m[0] == "d":
+            p += [chu(x, y, m[1], 13, 700, neo="start"), chu(x, y + 17, m[2], 12.5, 400, PHU, "start")]
+            y += 37
+    return "".join(p), y
+
+
+def hinh_56_48() -> str:
+    W, H = 1500, 1676
+    p = [chu(40, 52, "Vòng 64 quẻ không dùng hết: 56 quẻ đi trái, 48 quẻ đi phải", 27, 700, neo="start"),
+         chu(40, 82, "左行五十六卦图 · 右行四十八卦图 · vẽ lại theo Hình 2-12 đến 2-15 (tr.429–432) và lời sách tr.426–433, Quan Vật Ngoại Thiên chương 2", 15, 400, PHU, "start"),
+         chu(40, 106, "Thiệu Tử bớt dần từ 36 xuống 32, 28, 24. Gấp đôi lên là 64, 56, 48: trên vòng 64 quẻ của hình 10 có những chỗ để trống, không dùng.", 13.5, 400, PHU, "start")]
+    # ---- bậc thang số
+    yt = 124
+    p += [hop(40, yt, 1420, 218, nen="#fafbfc", bo=14), chu(64, yt + 36, "Bậc thang số: từ 36, mỗi lần bớt 4", 20, 700, neo="start")]
+    for i, (so_, doi, boi, the, goi) in enumerate(BAC_THANG):
+        x = 64 + i * 370
+        p += [hop(x, yt + 54, 262, 76, nen=["#ffffff", "#eef1f4", TROI, DAT][i], vien=NET, day=1, bo=10), chu(x + 42, yt + 105, str(so_), 36, 700),
+              chu(x + 86, yt + 86, goi + (f" · gấp đôi là {doi}" if doi else ""), 13.5, 700, neo="start"),
+              chu(x + 86, yt + 108, f"4 × {boi} · thẻ {the}", 12, 400, PHU, "start"),
+              chu(x + 131, yt + 150, ("bớt " if i == 1 else "bớt thêm ") + ", ".join(BOT_36[i - 1]) if i else "36 quẻ này ở hình 12", 12, 400, PHU)]
+        if i:
+            p += [duong(x - 96, yt + 92, x - 14, yt + 92, PHU, 1.8), f'<polygon points="{x - 4},{yt + 92} {x - 15},{yt + 86.5} {x - 15},{yt + 97.5}" fill="{PHU}"/>',
+                  chu(x - 54, yt + 83, "bớt 4", 12.5, 700)]
+    y = yt + 180
+    p.append(chu(64, y, "Thiệu Tử, tr.426–427", 12.5, 700, neo="start"))
+    for d in ngat("«Ba mươi sáu bớt bốn thì là ba mươi hai; lại bớt bốn thì là hai mươi tám; lại bớt bốn thì là hai mươi bốn. Cho nên số quẻ ba mươi hai ngôi là bớt bốn mà nói; "
+                  "số trời hai mươi tám ngôi là bớt tám mà nói; số đất hai mươi bốn ngôi là bớt mười hai mà nói.»", 172):
+        p.append(chu(214, y, d, 13, 400, neo="start", nghieng=True))
+        y += 20
+    # ---- hai vòng
+    cx, r0, r1, xv, xc = 320, 132, 196, 640, 1108
+    t56, t48 = trong_56(), trong_48()
+    m56 = _mau_theo_chang([chang(a, b) for a, b, _, _ in CHANG_56], [0, 1, 2, 3])
+    m48 = _mau_theo_chang([chang(a, b, phai=True) for a, b, _ in CHANG_48], [1, 0, 2, 3])
+    for y0, ten, trong, mau, so_lon, chang_, huong, mui, ben, hinh_vuong, loi_vuong in (
+        (362, "Năm mươi sáu quẻ đi trái: số trời, số sinh ra vật", t56, m56, "56", "4 chặng × 14 quẻ", "đi trái", (-140, -40), "xuân lên hạ ở bên trái",
+         "Hình 2-13, tr.430", ["Tám ô trống gom thành một khối ở chính giữa:", "«xem trên hình vuông thì vừa đúng ở giữa» (tr.429–430)."]),
+        (942, "Bốn mươi tám quẻ đi phải: số đất, số làm thành vật", t48, m48, "48", "4 chặng × 12 quẻ", "đi phải", (140, 40), "xuân lên hạ ở bên phải",
+         "Hình 2-15, tr.432", ["Mười sáu ô trống là bốn nửa hàng: nửa trái của hàng Khôn", "và hàng Chấn, nửa phải của hàng Tốn và hàng Càn."]),
+    ):
+        cy = y0 + 300
+        p += [hop(40, y0, 1420, 560, nen="#fafbfc", bo=14), chu(64, y0 + 38, ten, 20, 700, neo="start"),
+              f'<circle cx="{cx}" cy="{cy}" r="{r0 - 1}" fill="#ffffff"/>', _vong_bot(cx, cy, r0, r1, trong, mau), _mui_ten_vong(cx, cy, 108, *mui),
+              chu(cx, cy - 34, huong, 15, 700), chu(cx, cy + 20, so_lon, 46, 700), chu(cx, cy + 44, chang_, 12.5, 600, PHU), chu(cx, cy + 64, ben, 11.5, 400, PHU),
+              chu(xv, y0 + 128, "Cũng những quẻ ấy trên hình vuông", 15.5, 700, neo="start"),
+              chu(xv, y0 + 148, f"{hinh_vuong} · cột là quẻ trên, hàng là quẻ dưới", 12, 400, PHU, "start"), _vuong_bot(xv, y0 + 176, 55, 30, trong, mau)]
+        p += [chu(xv, y0 + 442 + 19 * i, d, 12.5, 400, PHU, "start") for i, d in enumerate(loi_vuong)]
+        if trong is t56:
+            p += [chu(cx, cy - r1 - 14, "NAM · hạ chí", 11.5, 700, PHU), chu(cx, cy + r1 + 24, "BẮC · đông chí", 11.5, 700, PHU),
+                  chu(cx + 84, cy - r1 - 4, "4 quẻ để trống", 11.5, 700, neo="start"), chu(cx + 84, cy - r1 + 10, "âm mới sinh: nuôi, chưa dùng", 11, 400, PHU, "start"),
+                  chu(cx - 84, cy + r1 + 2, "4 quẻ để trống", 11.5, 700, neo="end"), chu(cx - 84, cy + r1 + 16, "dương mới sinh: nuôi, chưa dùng", 11, 400, PHU, "end")]
+            cot = [("h", "Để trống 8 quẻ, còn 56"),
+                   ("p", f"Bên trời: {', '.join(TRONG_56['trời'])}. Bên đất: {', '.join(TRONG_56['đất'])}. Qua đông chí hai quẻ (Phục, Di) thì nghỉ bốn quẻ; qua hạ chí hai quẻ (Cấu, Đại Quá) cũng nghỉ bốn quẻ."),
+                   ("h", "Bốn chặng, mỗi chặng 14 quẻ")]
+            cot += [("c", MAU_CHANG[i], f"{a} → {b} · {ghi}") for i, (a, b, ghi, _) in enumerate(CHANG_56)]
+            cot += [("p", ""), ("q", "«Thông biến», sách dẫn ở tr.431",
+                                "«Dương mới sinh, thế ắt còn yếu… Dương đang yếu thì nên nuôi mà chớ dùng… dưới quẻ Di, bốn quẻ Truân, Ích, Chấn, Phệ Hạp không dùng, là vì Chấn không có thẻ.»")]
+            nho, loi_nho = {k for k in range(64) if k % 32 >= 28}, "Bổ Chú (tr.427) bớt cách khác: mỗi nửa vòng bỏ bốn quẻ sát đáy (Phục, Di, Truân, Ích; Khôn, Bác, Tỷ, Quan)."
+        else:
+            p += [chu(cx, cy - r1 - 34, "NAM · hạ chí", 11.5, 700, PHU), chu(cx, cy + r1 + 42, "BẮC · đông chí", 11.5, 700, PHU),
+                  chu(cx - 10, cy - r1 - 14, "âm sinh, chưa dùng", 11.5, 700, neo="end"), chu(cx + 10, cy - r1 - 14, "âm tiêu, không dùng", 11.5, 700, neo="start"),
+                  chu(cx - 10, cy + r1 + 22, "dương tiêu, không dùng", 11.5, 700, neo="end"), chu(cx + 10, cy + r1 + 22, "dương sinh, chưa dùng", 11.5, 700, neo="start")]
+            for g, tiet in TIET_48:
+                sx, sy = math.sin(math.radians(g)), -math.cos(math.radians(g))
+                p.append(chu(cx + (r1 + 12) * sx, cy + (r1 + 12) * sy + 4 + 6 * sy, tiet, 11.5, 600, PHU, "start" if sx > 0 else "end"))
+            cot = [("h", "Để trống 16 quẻ, còn 48"), ("p", "Hai bên mỗi điểm chí bỏ bốn quẻ. Đi phải: bốn quẻ đang tiêu trước, bốn quẻ mới sinh sau.")]
+            cot += [("d", f"{a} → {b}", f"{luc}: {'dương' if hao else 'âm'} {kieu}, {'không' if kieu == 'tiêu' else 'chưa'} dùng · {dem} hào {'dương' if hao else 'âm'}")
+                    for a, b, luc, hao, kieu, dem in TRONG_48]
+            cot += [("q", "Lời chú, tr.433", "«Tiêu mà không dùng, âm dương mỗi bên bốn quẻ, là tám quẻ vô số; sinh mà chưa dùng, âm dương cũng mỗi bên bốn quẻ, là tám quẻ giao số.»"),
+                    ("h", "Bốn chặng, mỗi chặng 12 quẻ")]
+            o = [(MAU_CHANG[[1, 0, 2, 3][i]], f"{a} → {b}") for i, (a, b, _) in enumerate(CHANG_48)]
+            cot += [("c2", o[:2]), ("c2", o[2:])]
+            nho, loi_nho = {k for k in range(64) if k % 32 >= 24}, "Bổ Chú (tr.427): mỗi nửa vòng bỏ tám quẻ sát đáy, tức trọn cung Chấn và trọn cung Khôn."
+        than, _ = _cot_chu(xc, y0 + 62, cot)
+        p += [than, _vong_nho(xc + 40, y0 + 504, 38, nho)]
+        p += [chu(xc + 92, y0 + 488 + 18 * i, d, 12.5, 400, PHU, "start") for i, d in enumerate(ngat(loi_nho, 36))]
+    # ---- chân hình
+    yc = 942 + 560 + 30
+    ghi = ["Bản in có bốn hình: hai vòng tròn (Hình 2-12, tr.429; Hình 2-14, tr.431) và hai hình vuông (Hình 2-13, tr.430; Hình 2-15, tr.432). Bản vẽ này đặt cả hai vòng theo hướng của hình 10 (Càn ở đỉnh, Khôn ở đáy); "
+           "vòng 56 quẻ của bản in bị xoay lệch và không ghi tiết khí. Tên sáu tiết quanh vòng 48 quẻ lấy theo bản in: vì đi phải nên xuân phân nằm bên phải, thu phân nằm bên trái, ngược với hình 10.",
+           "Sách nói về chỗ bớt theo ba cách: Thiệu Tử kể tên mười hai quẻ bớt khỏi 36 (tr.426); Bổ Chú bớt ở đáy vòng (tr.427); hai vòng in trong sách theo «Thông biến» (tr.429–433). "
+           "Vương Thực (王植), sách dẫn ở tr.428: «số tuy như nhau mà quẻ lại khác nhau… dường như không cần câu nệ vào một cách». Hai vòng 56 và 48 không lồng nhau: Chấn, Phệ Hạp, Tốn, Tỉnh có trong vòng 48 mà không có trong vòng 56.",
+           "Phần vẽ thêm: màu chia chặng, bậc thang số, hai vòng nhỏ của cách Bổ Chú, hai chặng Quy Muội → Đại Quá và Tiệm → Di, chặng Dự → Độn (sách chỉ nói rõ số quẻ của các chặng kia). "
+           "Bản in còn có những khuyên tròn nhỏ cạnh vòng; sách không giải nghĩa nên không vẽ lại.",
+           "Máy tự kiểm: bậc thang 36, 32, 28, 24 và ba số gấp đôi; tám quẻ để trống của vòng 56 trùng tên sách nêu và trùng ô trống của hình vuông in; bốn chặng 14 quẻ gộp đủ 56; "
+           "mười sáu quẻ để trống của vòng 48 trùng bốn nhóm sách nêu, đếm ra 8 và 4 hào như sách, trùng ô trống của hình vuông in; bốn chặng 12 quẻ gộp đủ 48; cách đọc hình ở tr.432 không trái với hình."]
+    for dong in ghi:
+        for d in ngat(dong, 222):
+            p.append(chu(40, yc, d, 12.5, 400, PHU, "start"))
+            yc += 19
+    return khung(W, H, "Vòng 56 quẻ đi trái và vòng 48 quẻ đi phải (Hoàng Cực Kinh Thế, tr.429–432)", "".join(p))
+
+
+
 def _tron(s: str) -> str:
     s = unicodedata.normalize("NFD", s.replace("đ", "d").replace("Đ", "D"))
     return "".join(ch for ch in s if unicodedata.category(ch) != "Mn").lower().replace("y", "i")
@@ -1509,7 +1901,7 @@ def tu_kiem() -> list[str]:
         loi.append("mười sáu ngôi: số giá trị khác nhau không phải chín")
     if {N[k][2] for k in ((0, 0), (1, 0), (2, 0), (3, 0), (1, 3), (2, 3), (3, 3))} != {1, 12, 360, 4320, 51840, 1555200, 18662400}:
         loi.append("mười sáu ngôi: bảy số của tr.105 không khớp")
-    return loi + kiem_ha_lac() + kiem_tien_thien() + kiem_64_tien_thien() + kiem_nap_giap() + kiem_chinh_bien()
+    return loi + kiem_ha_lac() + kiem_tien_thien() + kiem_64_tien_thien() + kiem_nap_giap() + kiem_chinh_bien() + kiem_nha_tam_que() + kiem_56_48()
 
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -1524,7 +1916,7 @@ def xuat_png(svg: Path, png: Path, ti_le: float = 1.5) -> None:
                     f"--window-size={w},{h}", f"--screenshot={png}", svg.as_uri()], check=True, capture_output=True, timeout=120)
 
 
-HINH = [  # theo thứ tự trang sách: (tên tệp, trang gắn hình, trang chỉ nhắc, tên, đọc hình để thấy gì, hàm vẽ)
+HINH = [  # số hình theo thứ tự vẽ, không đổi về sau: (tên tệp, trang gắn hình, trang chỉ nhắc, tên, đọc hình để thấy gì, hàm vẽ)
     ("h01-tr077-muoi-hai-than", [77], [], "Mười hai thần: hai dây, bốn duy, chuôi Đẩu chỉ tháng",
      "Vì sao Dần hợp Hợi: tháng chuôi Đẩu chỉ Dần thì nhật nguyệt hội ở Hợi; sáu cặp hợp là sáu đường song song.", hinh_muoi_hai_than),
     ("h02-tr080-vong-tu-tuong", [80], [], "Trời đất, mỗi bên bốn tượng",
@@ -1547,6 +1939,10 @@ HINH = [  # theo thứ tự trang sách: (tên tệp, trang gắn hình, trang c
      "Mồng 3 một dương là Chấn, rằm ba dương là Càn, ba mươi ba âm là Khôn; mỗi quẻ giữ một can, trăng tới hình nào thì hiện ở phương của can ấy.", hinh_nap_giap),
     ("h12-tr423-que-chinh-que-bien", [423, 424], [422, 425], "Quẻ chính và quẻ biến: tám quẻ dùng sáu, 64 quẻ dùng 36",
      "Tám quẻ xoay ngược vẫn là mình, hai mươi tám cặp xoay ngược thành nhau: 64 quẻ chỉ có 36 hình, 36 × 6 = 216 hào.", hinh_chinh_bien),
+    ("h13-tr410-mot-nha-tam-que", [410], [409], "Một nhà tám quẻ: Tiên Thiên và Hậu Thiên",
+     "Tiên Thiên thì ba con gái đứng cạnh cha, ba con trai đứng cạnh mẹ; Hậu Thiên thì con trai theo cha, con gái theo mẹ.", hinh_nha_tam_que),
+    ("h14-tr429-432-vong-56-que-va-48-que", [429, 430, 431, 432], [426, 427, 433], "Vòng 56 quẻ đi trái và vòng 48 quẻ đi phải",
+     "Từ 36 bớt dần xuống 32, 28, 24; gấp đôi lên thì vòng 64 quẻ còn 56 rồi 48, chỗ để trống nằm quanh hai điểm chí.", hinh_56_48),
 ]
 SACH = "Hoàng Cực Kinh Thế Thư Kim Thuyết"
 TEP_PDF = "hoang-cuc-hinh-ve-lai.pdf"
@@ -1564,32 +1960,36 @@ def trang_cua(gan: list[int], nhac: list[int]) -> str:
 
 def xuat_tap(ra: Path) -> None:
     """Trang xem chung index.html (dùng ảnh PNG) và một tệp PDF mỗi hình một trang (nét vẽ, nhúng phông)."""
-    muc = [(ten, gan, nhac, nhan, thay, (ra / f"{ten}.svg").read_text(encoding="utf-8")) for ten, gan, nhac, nhan, thay, _ in HINH]
-    dan = "Vẽ lại các hình và bảng in ở tr.77, 80, 81, 89, 91–93, 96, 104, 105, 273, 281–283. Chân mỗi hình ghi chỗ bản in sai đã sửa, phần vẽ thêm so với bản in, và trang sách của từng ý."
-    the = [f'<li><a href="#{ten}">{e(nhan)}</a> <span class="tr">({trang_cua(gan, nhac)})</span></li>' for ten, gan, nhac, nhan, _, _ in muc]
+    # tập để đọc xếp theo thứ tự trang sách; số hình vẫn là số trong tên tệp
+    muc = [(ten, gan, nhac, nhan, thay, (ra / f"{ten}.svg").read_text(encoding="utf-8"))
+           for ten, gan, nhac, nhan, thay, _ in sorted(HINH, key=lambda h: h[1][0])]
+    so = {m[0]: int(m[0][1:3]) for m in muc}
+    dan = "Vẽ lại các hình và bảng in trong sách, xếp theo thứ tự trang; số hình là số theo thứ tự vẽ. Chân mỗi hình ghi chỗ bản in sai đã sửa, phần vẽ thêm so với bản in, và trang sách của từng ý."
+    the = [f'<li value="{so[ten]}"><a href="#{ten}">{e(nhan)}</a> <span class="tr">({trang_cua(gan, nhac)})</span></li>' for ten, gan, nhac, nhan, _, _ in muc]
     khoi = [f'<section id="{ten}"><h2>Hình {k}. {e(nhan)}</h2><p class="tr">{trang_cua(gan, nhac)}</p><p class="thay">{e(thay)}</p>'
-            f'<a href="{ten}.png"><img src="{ten}.png" alt="{e(nhan)}"></a></section>' for k, (ten, gan, nhac, nhan, thay, _) in enumerate(muc, 1)]
+            f'<a href="{ten}.png"><img src="{ten}.png" alt="{e(nhan)}"></a></section>' for k, (ten, gan, nhac, nhan, thay, _) in ((so[m[0]], m) for m in muc)]
     (ra / "index.html").write_text(
         f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         f"<title>{SACH}: các hình vẽ lại</title><style>{CSS_XEM}</style></head><body><main><h1>{SACH}: các hình vẽ lại</h1>"
         f'<p class="dan">{dan} Bản in một tệp: <a href="{TEP_PDF}">{TEP_PDF}</a>.</p><ol class="ml">{"".join(the)}</ol>{"".join(khoi)}</main></body></html>',
         encoding="utf-8")
     # bản in: trang bìa rồi mỗi hình một trang, khổ trang đúng bằng khổ hình
-    le, kho, to = 24, ["@page bia{size:1123px 794px;margin:0}"], []
+    bia_cao = max(794, 240 + 92 * len(muc))  # mỗi dòng mục lục chừng 90 px: bìa cao theo số hình để không tràn sang trang sau
+    le, kho, to = 24, [f"@page bia{{size:1123px {bia_cao}px;margin:0}}"], []
     for k, (ten, gan, nhac, nhan, thay, svg) in enumerate(muc, 1):
         w, h = (int(x) for x in re.search(r'width="(\d+)" height="(\d+)"', svg).groups())
         kho.append(f"@page t{k}{{size:{w + 2 * le}px {h + 2 * le}px;margin:0}}.t{k}{{page:t{k};padding:{le}px}}")
         to.append(f'<div class="to t{k}">{svg}</div>')
     dong = "".join(f'<tr><td class="so">{k}</td><td><b>{e(nhan)}</b><br><span>{e(thay)}</span></td><td class="tr">{trang_cua(gan, nhac)}</td></tr>'
-                   for k, (ten, gan, nhac, nhan, thay, _) in enumerate(muc, 1))
+                   for k, (ten, gan, nhac, nhan, thay, _) in ((so[m[0]], m) for m in muc))
     tam = ra / "_ban_in.html"
     tam.write_text(
         f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>{"".join(kho)}'
         "html,body{margin:0}body{font-family:'Be Vietnam Pro',sans-serif;color:#1f2328}.to{break-after:page;box-sizing:border-box}.to svg{display:block}"
-        ".bia{page:bia;break-after:page;box-sizing:border-box;width:1123px;height:794px;padding:64px 72px}.bia h1{font-size:34px;margin:0 0 8px}"
+        ".bia{page:bia;break-after:page;box-sizing:border-box;width:1123px;padding:64px 72px}.bia h1{font-size:34px;margin:0 0 8px}"
         ".bia p{color:#59636e;font-size:15px;line-height:1.6;margin:0 0 24px}table{border-collapse:collapse;width:100%}td{padding:9px 10px;border-top:1px solid #d1d9e0;"
         "vertical-align:top;font-size:14.5px;line-height:1.5}td span{color:#59636e;font-size:13px}td.so{font-weight:700;width:28px}td.tr{color:#59636e;white-space:nowrap;text-align:right}"
-        f'</style></head><body><div class="bia"><h1>{SACH}</h1><p>Bảy hình vẽ lại · Quan Vật Nội Thiên, chương 1, 2 và 12<br>{dan}</p><table>{dong}</table></div>{"".join(to)}</body></html>',
+        f'</style></head><body><div class="bia"><h1>{SACH}</h1><p>{len(muc)} hình vẽ lại · Quan Vật Nội Thiên và Quan Vật Ngoại Thiên<br>{dan}</p><table>{dong}</table></div>{"".join(to)}</body></html>',
         encoding="utf-8")
     try:
         subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={ra / TEP_PDF}", tam.as_uri()],
