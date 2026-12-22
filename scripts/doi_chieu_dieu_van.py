@@ -128,7 +128,7 @@ def doc_may(tho: Path) -> dict[str, MayDoc]:
     return may
 
 
-def bao_cao(kq: list[dict], ten_bo: str, so_trang: int) -> str:
+def bao_cao(kq: list[dict], ten_bo: str, so_trang: int, liet_ke: int | None = None) -> str:
     dem = collections.Counter(x["ket_qua"] for x in kq)
     co = len(kq) - dem["qua_ngan"]
     d = [f"# Đối chiếu bảng điều văn `{ten_bo}` với hai máy Google đọc ảnh quét", "",
@@ -143,10 +143,12 @@ def bao_cao(kq: list[dict], ten_bo: str, so_trang: int) -> str:
     d += ["", f"Tổng {co} điều đem so (bỏ {dem['qua_ngan']} điều dưới bốn chữ).", "",
           "## Điều hai máy cùng đọc khác bảng", "",
           "Mỗi dòng: số điều · chữ trong bảng → chữ hai máy cùng đọc (trang ảnh). Đây là danh sách để người soát với ảnh, máy không tự sửa.", ""]
-    for x in kq:
-        if x["ket_qua"] == "hai_may_cung_khac":
-            g = next(iter(x["may_doc"].values()))
-            d.append(f"- {x.get('volume') or ''} {x.get('seq_no')}: {x['zh']} → {g['chu']} (trang {g['trang']}, lệch {g['lech']} chữ)")
+    khac = [x for x in kq if x["ket_qua"] == "hai_may_cung_khac"]
+    for x in khac[:liet_ke]:
+        g = next(iter(x["may_doc"].values()))
+        d.append(f"- {x.get('volume') or ''} {x.get('seq_no')}: {x['zh']} → {g['chu']} (trang {g['trang']}, lệch {g['lech']} chữ)")
+    if liet_ke is not None and len(khac) > liet_ke:
+        d += ["", f"(Còn {len(khac) - liet_ke} điều nữa trong tệp kết quả.)"]
     return "\n".join(d) + "\n"
 
 
@@ -158,6 +160,7 @@ def main() -> int:
     ap.add_argument("--xa", type=int, default=2, help="số chữ lệch tối đa để coi là cùng một điều")
     ap.add_argument("--ra", type=Path, required=True)
     ap.add_argument("--bao-cao", type=Path)
+    ap.add_argument("--liet-ke", type=int, help="chỉ liệt kê ngần này điều trong báo cáo (mặc định: tất cả)")
     a = ap.parse_args()
     con = sqlite3.connect(f"file:{a.kho}?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
@@ -173,7 +176,7 @@ def main() -> int:
     a.ra.write_text(json.dumps({"bo": a.bo, "dem": dict(dem), "dieu": [x for x in kq if x["ket_qua"] not in ("khop_hai_may", "qua_ngan")]},
                                ensure_ascii=False, indent=1), encoding="utf-8")
     if a.bao_cao:
-        a.bao_cao.write_text(bao_cao(kq, a.bo, len(may["docai"].lien)), encoding="utf-8")
+        a.bao_cao.write_text(bao_cao(kq, a.bo, len(may["docai"].lien), a.liet_ke), encoding="utf-8")
     print(json.dumps(dict(dem), ensure_ascii=False))
     return 0
 

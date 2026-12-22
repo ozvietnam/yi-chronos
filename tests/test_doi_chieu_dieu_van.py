@@ -54,3 +54,6 @@ def test_bao_cao_ghi_so_dem_va_liet_ke_dieu_hai_may_cung_khac():
     md = m.bao_cao(m.doi_chieu(dieu, _may()), "thu", 2)
     assert "| Cả hai máy có nguyên văn (ba bản như nhau) | 1 | 50.0% |" in md
     assert "- 子集 1004: 苦雨连宵，行人为难。 → 苦雨连宵行人泥滑 (trang 107, lệch 2 chữ)" in md
+    assert "(Còn" not in md
+    hai = dieu[:1] + [dict(dieu[0], verse_id=9, seq_no=1005)]
+    assert "(Còn 1 điều nữa trong tệp kết quả.)" in m.bao_cao(m.doi_chieu(hai, _may()), "thu", 2, liet_ke=1)

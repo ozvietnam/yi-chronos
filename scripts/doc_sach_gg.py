@@ -225,6 +225,25 @@ NGUONG_CAP = 1.0   # hai bên đều là chữ có thật: bên nào hợp chữ
 NGUONG_LA = 1      # chữ gặp trong kho dưới ngần này lần thì coi là chữ lạ
 NGUONG_TAN = 20    # không có cặp nào để so: bên nào gặp nhiều gấp chừng này lần thì thắng
 SO_TRANG = re.compile(r"^[-–—.\s]*(\d{1,4})[-–—.\s]*$")
+# Thang quy đổi (mức hai máy khớp nhau trên trang → phần từ bản hợp nhất đọc đúng), ĐO trên 330 trang thử có đáp án:
+# 60 trang sách có lớp chữ («Tân Biên» phần 2, «Bổ túc») kết xuất 104 dpi rồi làm nhoè bảy mức, chấm với lớp chữ.
+# Dùng để ước lượng, không phải số đo trên chính cuốn đang đọc: bản quét thật còn nghiêng, ố, chữ đánh máy.
+THANG_DUNG = [(0.10, 0.08), (0.25, 0.33), (0.35, 0.59), (0.45, 0.72), (0.65, 0.87), (0.75, 0.91), (0.85, 0.94), (0.935, 0.973), (0.985, 0.982)]
+HANG_TRANG = [("sach", 0.90), ("dung_duoc", 0.70), ("kem", 0.50), ("hong", 0.0)]  # ≥97% · 91–94% · 73–87% · dưới 73% từ đúng
+
+
+def uoc_dung(khop: float) -> float:
+    """Phần từ đọc đúng ước lượng cho một trang, nội suy thẳng giữa các điểm đã đo."""
+    if khop <= THANG_DUNG[0][0]:
+        return THANG_DUNG[0][1]
+    for (x0, y0), (x1, y1) in zip(THANG_DUNG, THANG_DUNG[1:]):
+        if khop <= x1:
+            return y0 + (y1 - y0) * (khop - x0) / (x1 - x0)
+    return THANG_DUNG[-1][1]
+
+
+def hang_trang(khop: float) -> str:
+    return next(ten for ten, san in HANG_TRANG if khop >= san)
 
 
 def goc_tu(t: str) -> str:
@@ -386,6 +405,9 @@ def lenh_hop_viet(a) -> int:
     tong["trang_khop_tu_97"] = sum(k >= 0.97 for k in khop)
     tong["trang_khop_90_97"] = sum(0.9 <= k < 0.97 for k in khop)
     tong["trang_khop_duoi_90"] = sum(k < 0.9 for k in khop)
+    do = [(t["so"]["khop"], t["so"]["tu"]) for t in trang.values() if t["so"]["khop"] is not None and t["so"]["tu"] >= 30]
+    tong["uoc_tu_dung"] = round(sum(uoc_dung(k) * n for k, n in do) / sum(n for _, n in do), 3) if do else None
+    tong["trang_theo_hang"] = {ten: sum(hang_trang(k) == ten for k, _ in do) for ten, _ in HANG_TRANG}
     (a.ra / "bao_cao_hop.json").write_text(json.dumps({"tong": tong, "can_xem": can_xem}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(tong, ensure_ascii=False))
     return 0

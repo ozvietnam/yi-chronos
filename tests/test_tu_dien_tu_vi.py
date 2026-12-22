@@ -235,3 +235,25 @@ def test_lenh_thuat_ngu_ban_vao_git_khong_co_nguyen_cau(tmp_path, monkeypatch):
     assert "Sao đã được an" not in chi_muc  # bản vào git không chép lời sách
     assert json.loads(chi_muc)["thuat_ngu"]["đơn thủ"] == {"so_lan": 2, "so_sach": 1, "sach_dung_nhieu": {"sach-thu": 2},
                                                           "cho_co_dinh_nghia": [{"sach": "sach-thu", "trang_pdf": 3, "kieu": "muc_tu"}]}
+
+
+def test_danh_sach_quyen_3_toan_thu_du_130_o_va_phu_het_7_o_hinh_in_hong():
+    """Hai nguồn trong cùng bộ «紫微斗数全书»: hình quyển 2 (data/tu_vi, bạn dev Tử Vi chép) và danh sách quyển 3 (chép ở đây).
+
+    Nếu bài này đỏ vì một trong hai tệp đổi: mở ảnh trang sách, sửa tệp sai, rồi sửa các con số dưới đây cho khớp."""
+    ds = json.loads((GOC / "data/tu_dien_co_nguon/do_sang_toan_thu_zh_quyen3.json").read_text(encoding="utf-8"))
+    hinh = json.loads((GOC / "data/tu_vi/do_sang_toan_thu_zh.json").read_text(encoding="utf-8"))
+    D, H = m.doc_khuon_v2(ds), m.doc_khuon_v2(hinh)
+    assert sum(len(v) for v in D.values()) == 130 and set(D) == set(m.CHINH_TINH)
+    assert {s: len(v) for s, v in D.items()}["Thiên Phủ"] == 12 and len(D["Vũ Khúc"]) == 7  # sách không nêu đủ 12 cung cho mọi sao
+    # mỗi sao, mỗi cung chỉ nằm ở một mức (khoá "o" ghi từng ô một lần)
+    o = [(x["sao"], x["chi"]) for x in ds["o"]]
+    assert len(o) == len(set(o))
+    # bảy ô hình in hỏng (ghi hai lần hoặc không ghi) đều có trong danh sách
+    chi_ten = {v: k for k, v in m.CHI_MA.items()}
+    hong = {(g["sao"], chi_ten[g["chi"]]): D[g["sao"]].get(chi_ten[g["chi"]]) for g in hinh["ghi_chu_ban_in"]}
+    assert hong == {("Phá Quân", "Mùi"): "vượng", ("Thất Sát", "Tý"): "vượng", ("Thất Sát", "Mùi"): "miếu", ("Thiên Cơ", "Mùi"): "hãm",
+                    ("Thái Dương", "Tỵ"): "vượng", ("Cự Môn", "Tỵ"): "bình", ("Phá Quân", "Thân"): "hãm"}
+    # 123 ô cả hai nguồn cùng ghi: 105 cùng mức, 18 khác mức
+    chung = [(s, c) for s in D for c in D[s] if c in H.get(s, {})]
+    assert len(chung) == 123 and sum(D[s][c] == H[s][c] for s, c in chung) == 105

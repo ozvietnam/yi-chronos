@@ -241,3 +241,11 @@ def test_tieng_viet_cum_chu_doi_cho_khong_tinh_la_lech_va_van_tinh_la_khop():
     # cụm chỉ một máy có (không có bản đối ở chỗ khác) vẫn là chỗ chưa rõ
     t2 = m.hop_trang_viet(docai, {"chu": than}, None)
     assert [v["phieu"] for v in t2["lech"]] == ["chua_ro"] and t2["so"]["khop"] < 1.0
+
+
+def test_thang_quy_doi_muc_khop_sang_phan_tu_dung():
+    assert m.uoc_dung(1.0) == 0.982 and m.uoc_dung(0.0) == 0.08  # ngoài hai đầu thang thì lấy điểm đo gần nhất, không kéo dài
+    assert abs(m.uoc_dung(0.85) - 0.94) < 1e-9 and 0.87 < m.uoc_dung(0.70) < 0.91
+    ds = [m.uoc_dung(k / 100) for k in range(0, 101)]
+    assert ds == sorted(ds)  # khớp càng cao thì ước càng cao
+    assert [m.hang_trang(k) for k in (0.95, 0.9, 0.8, 0.6, 0.2)] == ["sach", "sach", "dung_duoc", "kem", "hong"]

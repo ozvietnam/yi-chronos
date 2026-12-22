@@ -156,5 +156,7 @@ def test_ghep_trang_thieu_chu_lay_tu_ban_may_doc(tmp_path):
     assert trang[1]["chu"].startswith("máy đọc trang hai") and trang[1]["khop"] == 0.91
     sach = json.loads((lop / "sach.json").read_text(encoding="utf-8"))
     assert sach["ghep_may_doc"] == "sach-gg" and sach["trang_may_doc"] == 1
-    # chạy lần nữa không đổi gì
-    assert m.ghep_trang(trang, m.doc_jsonl(may / "trang.jsonl"))[1] == 0
+    # chạy lần nữa: vẫn đúng một trang lấy từ máy, và nếu bản máy đọc đã được hợp nhất lại thì trang ấy theo bản mới
+    assert m.ghep_trang(trang, m.doc_jsonl(may / "trang.jsonl")) == (trang, 1)
+    moi = [dict(t, chu="bản máy đọc mới " * 10) if t["trang_pdf"] == 2 else t for t in m.doc_jsonl(may / "trang.jsonl")]
+    assert m.ghep_trang(trang, moi)[0][1]["chu"].startswith("bản máy đọc mới")

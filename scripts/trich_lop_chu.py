@@ -299,29 +299,32 @@ def doc_jsonl(tep: Path) -> list[dict]:
 
 def ghep_trang(lop: list[dict], may: list[dict], it: int = 25) -> tuple[list[dict], int]:
     """Cuốn chỉ có lớp chữ ở một phần số trang, phần còn lại là ảnh quét: trang nào lớp chữ có dưới `it` từ mà máy đọc
-    ra từ `it` từ trở lên thì lấy chữ máy đọc (giữ nhãn nguồn của máy). Trả (các trang, số trang đã thay)."""
+    ra từ `it` từ trở lên thì lấy chữ máy đọc (giữ nhãn nguồn của máy). Trang đã lấy từ máy ở lần ghép trước thì làm tươi
+    theo bản máy đọc hiện có. Trả (các trang, số trang lấy từ máy đọc)."""
     theo_trang = {t.get("trang_pdf"): t for t in may}
-    ra, thay = [], 0
+    ra, tu_may = [], 0
     for t in lop:
         m = theo_trang.get(t.get("trang_pdf"))
-        if (t.get("nguon") == "lop_chu" and t.get("trang_pdf") is not None and m and len(TU.findall(t.get("chu", ""))) < it
-                and len(TU.findall(m.get("chu", ""))) >= it):
+        thieu = t.get("nguon") == "lop_chu" and len(TU.findall(t.get("chu", ""))) < it
+        da_ghep = str(t.get("nguon", "")).startswith("gg")
+        if t.get("trang_pdf") is not None and m and (da_ghep or (thieu and len(TU.findall(m.get("chu", ""))) >= it)):
             ra.append(dict(m))
-            thay += 1
+            tu_may += 1
         else:
             ra.append(t)
-    return ra, thay
+    return ra, tu_may
 
 
 def lenh_ghep(a) -> int:
-    trang, thay = ghep_trang(doc_jsonl(a.lop_chu / "trang.jsonl"), doc_jsonl(a.may / "trang.jsonl"), a.it)
-    if thay:
+    cu = doc_jsonl(a.lop_chu / "trang.jsonl")
+    trang, thay = ghep_trang(cu, doc_jsonl(a.may / "trang.jsonl"), a.it)
+    if trang != cu:
         (a.lop_chu / "trang.jsonl").write_text("\n".join(json.dumps(t, ensure_ascii=False) for t in trang) + "\n", encoding="utf-8")
         f = a.lop_chu / "sach.json"
         sach = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
         f.write_text(json.dumps({**sach, "ghep_may_doc": a.may.name, "trang_may_doc": sum(1 for t in trang if str(t.get("nguon", "")).startswith("gg"))},
                                 ensure_ascii=False, indent=1), encoding="utf-8")
-    print(json.dumps({"trang": len(trang), "thay_bang_may_doc": thay}, ensure_ascii=False))
+    print(json.dumps({"trang": len(trang), "trang_tu_may_doc": thay}, ensure_ascii=False))
     return 0
 
 
@@ -372,7 +375,8 @@ def lenh_muc_luc(a) -> int:
                     "trang": len(trang), "ky_tu": len(chu),
                     "chu_han": len(HAN.findall(chu)), "trang_trong": sum(not t.get("chu", "").strip() for t in trang),
                     "lech": bc.get("lech"), "da_sua": bc.get("da_sua"), "chua_ro": bc.get("chua_ro"),
-                    "khop_trung_vi": bc.get("khop_trung_vi"), "trang_khop_duoi_90": bc.get("trang_khop_duoi_90")})
+                    "khop_trung_vi": bc.get("khop_trung_vi"), "trang_khop_duoi_90": bc.get("trang_khop_duoi_90"),
+                    "uoc_tu_dung": bc.get("uoc_tu_dung"), "trang_hong": (bc.get("trang_theo_hang") or {}).get("hong")})
     trung = tim_trung(van_tay)
     for m in muc:
         m["trung_voi"], m["phan_trung"] = trung.get(m["thu_muc"], (None, None))
@@ -381,15 +385,18 @@ def lenh_muc_luc(a) -> int:
             "Máy sinh từ `scripts/trich_lop_chu.py muc-luc`. `lop_chu`: trích lớp chữ sẵn có của PDF / docx. `gg2may`: hai máy Google đọc "
             "ảnh quét rồi đối chiếu (`scripts/doc_sach_gg.py`); cột cờ là số chỗ hai máy lệch nhau mà chưa phân xử được. "
             "«Hai máy khớp»: phần chữ hai máy đọc giống nhau trên một trang; trang khớp dưới 90% là ảnh quét xấu, chữ chỉ để tra. "
+            "«Ước từ đọc đúng»: quy đổi từ mức khớp theo thang đo trên 330 trang thử có đáp án (sách tiếng Việt; là ước lượng, "
+            "không phải số đo trên chính cuốn ấy). «Trang hỏng»: trang hai máy khớp dưới 50%, chữ không dùng được. "
             "«Chính tinh / 1.000 từ»: số lần gặp tên 14 chính tinh trên một nghìn từ (sách bàn thẳng vào sao thì cao). "
             "«Trùng với»: cuốn khác chứa từ 30% dấu vân tay của cuốn này trở lên (cùng một sách hai tệp, hoặc chép của nhau).", "",
             "| Thư mục | Tên sách | Nguồn chữ | Trang | Ký tự | Chữ Hán | Trang trắng | Lệch | Đã sửa | Cờ | Hai máy khớp (trung vị) | Trang khớp dưới 90% | "
-            "Chính tinh / 1.000 từ | Trùng với |",
-            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
+            "Ước từ đọc đúng | Trang hỏng | Chính tinh / 1.000 từ | Trùng với |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for m in muc:
         dong.append(f"| `{m['thu_muc']}` | {m['ten']} | {m['nguon']} | {m['trang']} | {m['ky_tu']} | {m['chu_han']} | {m['trang_trong']} | "
                     f"{'' if m['lech'] is None else m['lech']} | {'' if m['da_sua'] is None else m['da_sua']} | {'' if m['chua_ro'] is None else m['chua_ro']} | "
                     f"{'' if m['khop_trung_vi'] is None else m['khop_trung_vi']} | {'' if m['trang_khop_duoi_90'] is None else m['trang_khop_duoi_90']} | "
+                    f"{'' if m['uoc_tu_dung'] is None else format(m['uoc_tu_dung'], '.1%')} | {'' if m['trang_hong'] is None else m['trang_hong']} | "
                     f"{m['chinh_tinh_moi_nghin_tu']} | {'' if not m['trung_voi'] else '`' + m['trung_voi'] + '` ' + str(int(m['phan_trung'] * 100)) + '%'} |")
     dong += ["", f"Tổng: {len(muc)} cuốn, {sum(m['trang'] for m in muc)} trang, {sum(m['ky_tu'] for m in muc)} ký tự."]
     (a.ra / "MUC-LUC.md").write_text("\n".join(dong) + "\n", encoding="utf-8")
