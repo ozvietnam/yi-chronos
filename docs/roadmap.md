@@ -4,7 +4,7 @@
 > Bản đồ dựng lần đầu 2026-12-05 — phần "Đã xong" chỉ ghi các mốc lớn gần đây; lịch sử dài hơn ở `CLAUDE.md`
 > (mục "Project history") và `docs/HANH-TRINH-NHAP-DAO.md`.
 
-**Cập nhật lần cuối:** 2026-12-22 (đêm) bởi Claude (Tử Vi đợt 3: đợt 2 đã gộp; luật cung nhạy cảm, bỏ nhãn phán, bảng độ sáng Tân Biên; ADR-0010 bổ sung)
+**Cập nhật lần cuối:** 2026-12-23 bởi Claude (Tử Vi: bảng độ sáng mặc định = Tân Biên; giữ lời sách về số con; ADR-0010 và ADR-0005 bổ sung)
 
 ## 🏁 Đích cuối (định nghĩa "về đích")
 1. Mỗi cuốn sách trong kho đi hết bookflow 6 bước và có **bản PDF xuất bản** ghi trong `docs/PUBLISHING-LEDGER.md`.
@@ -37,8 +37,10 @@
         kiểm: bảng đang dùng chỉ giống hình 66 ô, khác 95 ô
   - [x] Chép bảng độ sáng của «Tử Vi Đẩu Số Tân Biên» (trang 3–8) thành `data/tu_vi/do_sang_tan_bien.json`: bảng đang
         dùng giống Tân Biên 67 ô, giống Toàn Thư 66 ô; hai sách giống nhau 54/161 ô
-  - [ ] **Chờ CEO chọn:** bảng độ sáng mặc định theo Toàn Thư (cổ văn) hay Tân Biên (cách gọi của sách Việt); đổi
-        bảng là một PR riêng
+  - [x] Bảng độ sáng mặc định = «Tân Biên» (CEO chọn 23/12; đổi 101 ô, test buộc khớp bản chép có trang). Nhánh
+        `feat/tu-vi-bang-do-sang-tan-bien`
+  - [x] CEO quyết 23/12: trang Tử Tức GIỮ lời sách về số con (ADR-0005); chỉ bỏ khi phản biện được sách sai
+  - [ ] Chọn bảng độ sáng theo phái ngay trong lời luận (cần thêm mức "lợi", "bất đắc" vào thang điểm)
   - [x] Sổ nối thư viện với kho ý (báo cáo mục 11): 12 bộ trong kho, 8 bộ tới được bài luận
   - [ ] Ba bộ đã tách ý mà chưa tới bài luận (Toàn Thư bản Hán Q1-3-4, Tường Tế, Nguyệt Đồ) bị giữ lại vì thiếu thẻ
         theo khuôn chặt, không phải do quên nối (ADR-0010, phần bổ sung): cần một đợt gắn lại thẻ + khử trùng; sửa lô ý còn mang chữ "nhân cung"; gộp 12 mục trùng trong danh mục sách

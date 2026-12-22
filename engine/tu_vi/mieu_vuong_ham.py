@@ -1,8 +1,10 @@
 """Tử Vi — Miếu Vượng Hãm (sức mạnh sao tại cung).
 
-Theo Q2 p0102 "Thập nhị cung Miếu Vượng Lạc Hãm đồ" + Q2 p0103-p0125 diễn giải.
+Bảng mặc định (từ 2026-12-23, CEO chọn): «Tử Vi Đẩu Số Tân Biên» trang 3–8, năm mức miếu / vượng / đắc /
+bình / hãm; bản chép có trang nguồn ở `data/tu_vi/do_sang_tan_bien.json`. Hình "Thập nhị cung miếu vượng lạc
+hãm" của Toàn Thư quyển 2 giữ ở `do_sang_toan_thu_zh.json` để đối chiếu (`muc_theo_sach`). ADR-0010.
 
-Mỗi sao tại mỗi cung có 1 trong 6 mức:
+Thang điểm (mức "lạc" còn trong thang để đọc dữ liệu cũ; bảng mặc định không dùng):
   - Miếu (4 điểm): mạnh nhất
   - Vượng (3 điểm): mạnh
   - Đắc (2 điểm): khá

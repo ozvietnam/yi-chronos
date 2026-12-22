@@ -4,6 +4,15 @@
 
 **Cập nhật lần cuối:** 2026-12-22 bởi Claude (Fable 5.2)
 
+## Phiên 2026-12-23: bảng độ sáng mặc định = Tân Biên; giữ lời sách về số con
+- CEO: "Gộp đi. Duyệt đề xuất và làm tiếp." rồi chỉnh: "Chuyện số con cái, sách ghi sao em lại bỏ? Anh nghĩ là nên giữ lại,
+  trừ khi sao này em phản biện được là sách sai." → **không bỏ** lời sách ở trang Tử Tức (ADR-0005, phần bổ sung 23/12).
+- Nhánh `feat/tu-vi-bang-do-sang-tan-bien`: `mieu_vuong_ham.json` nay là bản chép nguyên của «Tân Biên» (ADR-0010, phần bổ
+  sung 23/12). Bốn chỗ ghi nguồn "Q2 p0102" hiện cho khách đã sửa. Kết luận Đằng Sơn về tương quan độ sáng đã chạy lại.
+- Việc hỏng sẵn, chưa sửa: `tests/test_tinh_duyen_api.py::test_narrate_passthrough_text_sach` (ngoài cổng; `narrate` trả
+  chuỗi rỗng trên máy dev, hỏng cả với bảng cũ).
+- 14 trang tinh hoa của lá mẫu soạn theo bảng cũ: chữ "mức" trong đó cần soạn lại khi đưa lên màn hình.
+
 ## Phiên 2026-12-22 (đêm, tiếp): Tử Vi đợt 3 — sau khi CEO nói "Gộp. Và tiếp tục"
 - **Đợt 2 đã gộp và đã lên máy chủ thật:** PR #88 → `main` = `313702ed`. Bước deploy của CI vẫn hỏng vì Tailscale trên máy
   chủ đăng xuất từ 18/12 → đẩy tay qua SSH địa chỉ công khai; kiểm trong container: nhãn bản = `313702ed…`, `khop_la` có,

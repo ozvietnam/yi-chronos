@@ -65,13 +65,15 @@ def test_hinh_khong_ghi_tu_vi_ham_o_cung_nao():
 
 
 def test_con_so_chenh_voi_bang_dang_dung_khong_troi_am_tham():
-    """Bảng đang dùng khác hình ở 95 ô. Ai sửa bảng (hoặc bản chép) thì con số này đổi và phải sửa ở đây có chủ ý."""
+    """Bảng mặc định (Tân Biên, từ 23/12) khác hình Toàn Thư ở 107 ô. Ai sửa bảng hoặc bản chép thì con số này
+    đổi và phải sửa ở đây có chủ ý. Trước 23/12 (bảng cũ không rõ nguồn): 66 giống, 95 khác, 7 không ghi."""
     r = mvh.so_voi_bang_dang_dung()
-    assert (r["giong"], r["khac"], r["hinh_khong_ghi"]) == (66, 95, 7)
+    assert (r["giong"], r["khac"], r["hinh_khong_ghi"]) == (54, 107, 7)
     assert r["giong"] + r["khac"] + r["hinh_khong_ghi"] == 14 * 12
     dao = {(d["sao"], d["chi"]) for d in r["dao_sang_toi"]}
     assert len(dao) == 14
-    assert ("Tử Vi", "Mão") in dao and ("Tham Lang", "Mão") in dao and ("Thiên Cơ", "Dần") in dao
+    # hai sách nói ngược nhau thật ở các ô này: lời luận phải nói rõ theo sách nào
+    assert ("Tham Lang", "Mão") in dao and ("Thiên Cơ", "Dần") in dao and ("Thất Sát", "Mão") in dao
 
 
 def test_nguon_hinh_ghi_du_sach_va_trang():
@@ -107,8 +109,19 @@ def test_doc_muc_theo_tung_sach():
         mvh.muc_theo_sach("Tử Vi", "Mão", "sach_chua_co")
 
 
-def test_bang_dang_dung_khong_trung_sach_nao_va_hai_sach_cung_khac_nhau():
-    """Ba con số này là lý do không sửa lẻ từng ô: phải chọn bảng theo sách. Đổi bảng thì sửa ở đây có chủ ý."""
+def test_bang_mac_dinh_la_ban_chep_nguyen_cua_tan_bien():
+    """CEO chọn 23/12: bảng mặc định = «Tử Vi Đẩu Số Tân Biên». Hai tệp phải khớp nhau từng ô; ai sửa một ô ở
+    bảng mặc định mà không sửa bản chép có trang nguồn thì test này đỏ."""
     tb = mvh.so_voi_bang_dang_dung("tan_bien")
-    assert (tb["giong"], tb["khac"], tb["hinh_khong_ghi"]) == (67, 101, 0)
+    assert (tb["giong"], tb["khac"], tb["hinh_khong_ghi"]) == (168, 0, 0)
     assert mvh.hai_sach_giong_nhau() == (54, 161)
+    bang = json.loads((GOC / "data/tu_vi/mieu_vuong_ham.json").read_text(encoding="utf-8"))
+    assert {m for s in bang["table"].values() for m in s.values()} == {"miếu", "vượng", "đắc", "bình", "hãm"}
+    assert "Tân Biên" in bang["source"]
+
+
+def test_la_mau_doc_theo_bang_moi():
+    assert mvh.level_at("Thiên Tướng", "Tỵ") == "đắc"
+    assert mvh.level_at("Tử Vi", "Mão") == "bình"
+    assert mvh.level_at("Thiên Phủ", "Sửu") == "bình"
+    assert mvh.level_at("Liêm Trinh", "Thìn") == "miếu"

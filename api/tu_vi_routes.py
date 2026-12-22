@@ -1109,7 +1109,7 @@ def yi_tuvi_safety_check(req: _AnalyzeRequest, request: Request) -> dict:
 
 @router.post("/chart-strength")
 def yi_tuvi_chart_strength(req: _AnalyzeRequest, request: Request) -> dict:
-    """Tính sức mạnh tổng thể lá số dựa trên Miếu Vượng Hãm (Q2 p0102).
+    """Tính sức mạnh tổng thể lá số dựa trên Miếu Vượng Hãm (bảng «Tử Vi Đẩu Số Tân Biên», ADR-0010).
 
     Mỗi chính tinh tại cung tương ứng có 1 level (miếu/vượng/đắc/bình/lạc/hãm).
     Tổng score = đánh giá tổng thể "khí thế" lá số.
