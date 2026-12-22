@@ -4,7 +4,7 @@
 
 **Cập nhật lần cuối:** 2026-12-21 bởi Claude (Fable 5.2)
 
-## Phiên gần nhất (2026-12-20 → 21: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 → 4; đọc sâu 4 vòng; dịch lại từ chữ Hán — ADR-0006)
+## Phiên gần nhất (2026-12-20 → 22: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 → 4; đọc sâu 4 vòng; dịch lại từ chữ Hán — ADR-0006, đã lên máy chủ)
 - **Bối cảnh:** CEO thấy luận giải các phái "rất khó hiểu", hỏi kho đã chiết được tinh hoa chưa. Đo: kho là mảnh
   trích rời (~9% ý có giải nghĩa, 1,3% có "vì sao"). CEO chọn "Thử trang tinh hoa".
 - **Đã làm:** gộp PR #82 + deploy tay (CI deploy hỏng vì Tailscale máy chủ đăng xuất) + đồng bộ bảng ghim lên máy
@@ -67,8 +67,11 @@
     `data/yi_publishing/dich_lai/hoang-cuc-kinh-the-kim-thuyet-thuong/` (không vào git, sách có bản quyền); tệp đọc ở
     thư mục con `doc/`.
   - **Kho máy dev đã ghi** (lô `dich_lai_hc-20261221`, sao lưu `data/yi_wiki/wiki.sqlite3.bak-dichlai-20261221-225205`):
-    1.070 ý cũ nghỉ, 1.525 ý mới "chờ duyệt". **Máy chủ CHƯA đổi**; gói đã kiểm khô trên máy chủ là áp được. Phải gộp
-    mã trước (bộ lọc ý đã bác trong `engine/hoang_cuc/cast.py` nằm ở nhánh này), rồi mới áp gói.
+    1.070 ý cũ nghỉ, 1.525 ý mới "chờ duyệt".
+  - **Máy chủ đã áp 22/12** (CEO: "Gộp"): PR #83 gộp, `main` = `f4791c56`, deploy tay (Tailscale máy chủ vẫn đăng
+    xuất), áp gói TRONG container `yi-chronos` (chép script + gói vào `/tmp` của container, chạy `--ap-goi`).
+    Sao lưu trên máy chủ: `/opt/yi-chronos/data/yi_wiki/wiki.sqlite3.bak-dichlai-20261222-070327`. Kho máy chủ
+    khớp kho máy dev ở mọi mục của lô (ADR-0006 mục "Đưa lên máy chủ"). Ảnh máy chủ không có `json_repair`.
   - **Phải nhớ:** (1) dịch cổ văn bằng MiniMax hỏng, phải Sonnet + đọc đối chiếu; cổng máy không bắt được lỗi nghĩa.
     (2) Câu hỏi do máy tách ý viết còn lỗi (gán nhầm người nói, đảo chiều) → không duyệt mù lô ý mới.
     (3) Câu gốc của Iron #8 có hai cách ngắt; ba nhà chú xưa đọc "mệnh là cái đặt để lý và tính" — chờ CEO quyết lời
@@ -117,6 +120,7 @@
 - Ba việc sau đợt đọc sâu 21/12 (bảng ở cuối `docs/design/doc-sau-vi-sao-nguoi-xua-doan-biet-duc-ket.md`): đổi nhãn
   "TAM YẾU" trên màn gieo quẻ; cho máy đọc dấu ngoài theo lối Thập Ứng; gắn cờ ý #1080239. (Việc thứ tư, dịch lại từ
   chữ Hán, CEO đã cho làm: ADR-0006.)
-- Sau ADR-0006: gộp PR #83 để đưa bản dịch lại lên máy chủ; có sửa lời Iron #8 không; có dịch tiếp 414 trang còn lại không.
+- Sau ADR-0006 (PR #83 đã gộp, máy chủ đã áp 22/12): có sửa lời Iron #8 không; có dịch tiếp 414 trang còn lại không;
+  phản biện rồi duyệt 1.525 ý mới; dọn hai bản sao lưu `bak-dichlai-*` (máy dev + máy chủ) khi CEO cho.
 - 16 việc ở mục 5 của `docs/design/TOI-UU-2026-12-04.md` (DB path, xoay khoá, cron Mac, số worker, Vercel dựng trùng,
   dọn ~11 GB Mac, lịch sử git, bản wiki gốc, tách main.py…).

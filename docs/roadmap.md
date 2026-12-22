@@ -4,7 +4,7 @@
 > Bản đồ dựng lần đầu 2026-12-05 — phần "Đã xong" chỉ ghi các mốc lớn gần đây; lịch sử dài hơn ở `CLAUDE.md`
 > (mục "Project history") và `docs/HANH-TRINH-NHAP-DAO.md`.
 
-**Cập nhật lần cuối:** 2026-12-21 bởi Claude (phiên "dịch lại từ chữ Hán", ADR-0006)
+**Cập nhật lần cuối:** 2026-12-22 bởi Claude (bản dịch lại từ chữ Hán đã lên máy chủ, ADR-0006)
 
 ## 🏁 Đích cuối (định nghĩa "về đích")
 1. Mỗi cuốn sách trong kho đi hết bookflow 6 bước và có **bản PDF xuất bản** ghi trong `docs/PUBLISHING-LEDGER.md`.
@@ -51,7 +51,8 @@
   - [x] Kho máy dev: chữ trang mới + giữ bản cũ và nguyên văn chữ Hán (`chunk_ban`); 1.070 ý cũ cho nghỉ (có sổ),
         1.525 ý mới "chờ duyệt" (1.460 trích đúng nguyên văn trang)
   - [x] Diễn tập khôi phục + áp gói; kiểm khô trên máy chủ (chỉ đọc): áp được
-  - [ ] Máy chủ: gộp mã → deploy → áp gói (một lệnh, tự sao lưu) — **chờ CEO cho gộp PR #83**
+  - [x] Máy chủ (22/12): CEO cho gộp PR #83 → `main` `f4791c56` → deploy tay (Tailscale máy chủ vẫn đăng xuất)
+        → áp gói trong container, có sao lưu `wiki.sqlite3.bak-dichlai-20261222-070327`; kho máy chủ khớp kho máy dev
   - [ ] Phản biện ý mới rồi duyệt (GĐ 4 ADR-0004) · véc-tơ nhúng cho ý mới · màn "Dịch sách" còn bản cũ
   - [ ] **Chờ CEO:** lời Iron #8 "việc XỬ LÝ tính" theo cách ngắt câu của người soạn hiện đại; ba nhà chú xưa ngắt
         "mệnh là cái đặt để lý và tính" (ý "mệnh là động từ" đứng được ở cả hai)
