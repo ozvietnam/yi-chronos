@@ -7,7 +7,7 @@
   "trang_tep": "201–257",
   "trang_in": "185–241",
   "cach_chep": "Document AI đọc cả cuốn làm bản nháp (ra được 103 trên 114 dòng sinh). Sau đó cắt dải tên và ô giữa của 57 trang ở 150 dpi, đọc bằng mắt từng lá, bù 10 dòng máy bỏ sót và các chỗ máy thiếu Cục, thiếu giới; sáu lá có Cục in lạ hoặc dòng khuyết thì phóng 260 dpi xem lại. Chép ngày 2026-12-23.",
-  "ghi_chu": "Chỉ chép ô giữa (âm dương – giới, năm tháng ngày giờ sinh, Cục). Vị trí các sao trong 12 ô CHƯA chép. Chữ giữ đúng như bản in (phồn thể), kể cả chỗ in lạ («木二局», «水三局»). Tên người đọc ở 150 dpi, chữ hiếm có thể còn sai; ngày sinh chưa có phép thử độc lập."
+  "ghi_chu": "Ô giữa (âm dương – giới, năm tháng ngày giờ sinh, Cục) chép trọn. Trong 12 ô chung quanh mới soát hai điều: nhãn cung Mệnh và hai chữ 紫微 (khoá «la_ve»); các sao khác CHƯA chép. Chữ giữ đúng như bản in (phồn thể), kể cả chỗ in lạ («木二局», «水三局»). Tên người đọc ở 150 dpi, chữ hiếm có thể còn sai."
  },
  "la": [
   {
@@ -27,6 +27,10 @@
    "phan_xu": {
     "loai": "nhan_cuc_in_sai",
     "can_cu": "Lá vẽ: ô 命宫 ở 子, 紫微 (cùng 貪狼) ở 酉, 天府 ở 未 — đúng như 火六局 ngày mồng một. Nhãn «土五局» ở ô giữa in sai."
+   },
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "酉"
    }
   },
   {
@@ -46,6 +50,10 @@
    "phan_xu": {
     "loai": "nhan_cuc_in_lam",
     "can_cu": "Sách in «木二局», không có Cục nào tên thế. Tính từ dòng sinh ra 木三局: chữ 木 đúng, chữ số in nhầm."
+   },
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "辰"
    }
   },
   {
@@ -61,7 +69,18 @@
    "thang": 4,
    "thang_nhuan": false,
    "ngay": 20,
-   "gio": "卯"
+   "gio": "卯",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "亥",
+    "lech_ngay": {
+     "theo_dong_in": "未",
+     "ngay_hop": [
+      22,
+      30
+     ]
+    }
+   }
   },
   {
    "trang_tep": 202,
@@ -76,7 +95,12 @@
    "thang": 3,
    "thang_nhuan": false,
    "ngay": 1,
-   "gio": "子"
+   "gio": "子",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "亥",
+    "ghi": "Ô Mệnh in mờ, đọc được «身命»."
+   }
   },
   {
    "trang_tep": 203,
@@ -91,7 +115,18 @@
    "thang": 3,
    "thang_nhuan": false,
    "ngay": 12,
-   "gio": "丑"
+   "gio": "丑",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "申",
+    "lech_ngay": {
+     "theo_dong_in": "丑",
+     "ngay_hop": [
+      11,
+      23
+     ]
+    }
+   }
   },
   {
    "trang_tep": 203,
@@ -106,7 +141,11 @@
    "thang": 12,
    "thang_nhuan": false,
    "ngay": 22,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "酉"
+   }
   },
   {
    "trang_tep": 204,
@@ -121,7 +160,11 @@
    "thang": 2,
    "thang_nhuan": false,
    "ngay": 6,
-   "gio": "子"
+   "gio": "子",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "未"
+   }
   },
   {
    "trang_tep": 204,
@@ -136,7 +179,11 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 28,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "申"
+   }
   },
   {
    "trang_tep": 205,
@@ -151,7 +198,11 @@
    "thang": 2,
    "thang_nhuan": false,
    "ngay": 21,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "戌"
+   }
   },
   {
    "trang_tep": 205,
@@ -166,7 +217,11 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 24,
-   "gio": "午"
+   "gio": "午",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "未"
+   }
   },
   {
    "trang_tep": 206,
@@ -181,7 +236,11 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 5,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "子"
+   }
   },
   {
    "trang_tep": 206,
@@ -196,7 +255,11 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 16,
-   "gio": "酉"
+   "gio": "酉",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "酉"
+   }
   },
   {
    "trang_tep": 207,
@@ -211,7 +274,11 @@
    "thang": 3,
    "thang_nhuan": false,
    "ngay": 18,
-   "gio": "辰"
+   "gio": "辰",
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "戌"
+   }
   },
   {
    "trang_tep": 207,
@@ -226,7 +293,11 @@
    "thang": 3,
    "thang_nhuan": false,
    "ngay": 22,
-   "gio": "辰"
+   "gio": "辰",
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "子"
+   }
   },
   {
    "trang_tep": 208,
@@ -245,6 +316,10 @@
    "phan_xu": {
     "loai": "nhan_cuc_in_sai",
     "can_cu": "Lá vẽ: 命垣 ở 子, 紫微 (cùng 天相) ở 辰 — đúng như 火六局 ngày 18. Nhãn «木三局» in sai."
+   },
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "辰"
    }
   },
   {
@@ -260,7 +335,11 @@
    "thang": 3,
    "thang_nhuan": false,
    "ngay": 4,
-   "gio": "辰"
+   "gio": "辰",
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "寅"
+   }
   },
   {
    "trang_tep": 209,
@@ -275,7 +354,11 @@
    "thang": 4,
    "thang_nhuan": false,
    "ngay": 27,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "戌"
+   }
   },
   {
    "trang_tep": 209,
@@ -290,7 +373,13 @@
    "thang": 8,
    "thang_nhuan": false,
    "ngay": 12,
-   "gio": "卯"
+   "gio": "卯",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": null,
+    "khuyet_chu_tu_vi": true,
+    "thien_phu": "酉"
+   }
   },
   {
    "trang_tep": 210,
@@ -305,7 +394,19 @@
    "thang": 5,
    "thang_nhuan": false,
    "ngay": 5,
-   "gio": "辰"
+   "gio": "辰",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "寅",
+    "lech_ngay": {
+     "theo_dong_in": "丑",
+     "ngay_hop": [
+      6,
+      11,
+      21
+     ]
+    }
+   }
   },
   {
    "trang_tep": 210,
@@ -320,7 +421,11 @@
    "thang": 11,
    "thang_nhuan": false,
    "ngay": 5,
-   "gio": "午"
+   "gio": "午",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "寅"
+   }
   },
   {
    "trang_tep": 211,
@@ -335,7 +440,11 @@
    "thang": 1,
    "thang_nhuan": false,
    "ngay": 21,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "戌"
+   }
   },
   {
    "trang_tep": 211,
@@ -350,7 +459,11 @@
    "thang": 10,
    "thang_nhuan": false,
    "ngay": 11,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "申"
+   }
   },
   {
    "trang_tep": 212,
@@ -365,7 +478,11 @@
    "thang": 11,
    "thang_nhuan": false,
    "ngay": 25,
-   "gio": "午"
+   "gio": "午",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "午"
+   }
   },
   {
    "trang_tep": 212,
@@ -380,7 +497,11 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 4,
-   "gio": "巳"
+   "gio": "巳",
+   "la_ve": {
+    "menh": "巳",
+    "tu_vi": "丑"
+   }
   },
   {
    "trang_tep": 213,
@@ -395,7 +516,11 @@
    "thang": 8,
    "thang_nhuan": false,
    "ngay": 3,
-   "gio": "卯"
+   "gio": "卯",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "丑"
+   }
   },
   {
    "trang_tep": 213,
@@ -410,7 +535,11 @@
    "thang": 5,
    "thang_nhuan": false,
    "ngay": 20,
-   "gio": "辰"
+   "gio": "辰",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "巳"
+   }
   },
   {
    "trang_tep": 214,
@@ -425,7 +554,11 @@
    "thang": 3,
    "thang_nhuan": false,
    "ngay": 15,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "辰"
+   }
   },
   {
    "trang_tep": 214,
@@ -440,7 +573,11 @@
    "thang": 2,
    "thang_nhuan": false,
    "ngay": 14,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "未"
+   }
   },
   {
    "trang_tep": 215,
@@ -455,7 +592,11 @@
    "thang": 10,
    "thang_nhuan": false,
    "ngay": 4,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "卯"
+   }
   },
   {
    "trang_tep": 215,
@@ -470,7 +611,11 @@
    "thang": 3,
    "thang_nhuan": false,
    "ngay": 15,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "申"
+   }
   },
   {
    "trang_tep": 216,
@@ -485,7 +630,11 @@
    "thang": 2,
    "thang_nhuan": false,
    "ngay": 1,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "亥"
+   }
   },
   {
    "trang_tep": 216,
@@ -500,7 +649,11 @@
    "thang": 3,
    "thang_nhuan": false,
    "ngay": 10,
-   "gio": "卯"
+   "gio": "卯",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "午"
+   }
   },
   {
    "trang_tep": 217,
@@ -515,7 +668,11 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 18,
-   "gio": "未"
+   "gio": "未",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "辰"
+   }
   },
   {
    "trang_tep": 217,
@@ -530,7 +687,11 @@
    "thang": 12,
    "thang_nhuan": false,
    "ngay": 24,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "巳"
+   }
   },
   {
    "trang_tep": 218,
@@ -545,7 +706,11 @@
    "thang": 7,
    "thang_nhuan": false,
    "ngay": 25,
-   "gio": "巳"
+   "gio": "巳",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "午"
+   }
   },
   {
    "trang_tep": 218,
@@ -560,7 +725,11 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 3,
-   "gio": "未"
+   "gio": "未",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "亥"
+   }
   },
   {
    "trang_tep": 219,
@@ -575,7 +744,11 @@
    "thang": 10,
    "thang_nhuan": false,
    "ngay": 5,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "寅"
+   }
   },
   {
    "trang_tep": 219,
@@ -594,6 +767,10 @@
    "phan_xu": {
     "loai": "nhan_cuc_in_lam",
     "can_cu": "Sách in «水三局», không có Cục nào tên thế. Tính ra 木三局: chữ 三 đúng, chữ hành in nhầm."
+   },
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "巳"
    }
   },
   {
@@ -609,7 +786,11 @@
    "thang": 10,
    "thang_nhuan": false,
    "ngay": 8,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "巳"
+   }
   },
   {
    "trang_tep": 220,
@@ -624,7 +805,11 @@
    "thang": 4,
    "thang_nhuan": false,
    "ngay": 3,
-   "gio": "辰"
+   "gio": "辰",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "丑"
+   }
   },
   {
    "trang_tep": 221,
@@ -639,7 +824,11 @@
    "thang": 2,
    "thang_nhuan": false,
    "ngay": 7,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "子"
+   }
   },
   {
    "trang_tep": 221,
@@ -654,7 +843,11 @@
    "thang": 1,
    "thang_nhuan": false,
    "ngay": 8,
-   "gio": "子"
+   "gio": "子",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "卯"
+   }
   },
   {
    "trang_tep": 222,
@@ -669,7 +862,11 @@
    "thang": 3,
    "thang_nhuan": false,
    "ngay": 7,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "辰"
+   }
   },
   {
    "trang_tep": 222,
@@ -684,7 +881,11 @@
    "thang": 3,
    "thang_nhuan": false,
    "ngay": 22,
-   "gio": "子"
+   "gio": "子",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "子"
+   }
   },
   {
    "trang_tep": 223,
@@ -706,6 +907,10 @@
     "sua_de_xuat": {
      "gio": "辰"
     }
+   },
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "卯"
    }
   },
   {
@@ -721,7 +926,11 @@
    "thang": 4,
    "thang_nhuan": false,
    "ngay": 6,
-   "gio": "子"
+   "gio": "子",
+   "la_ve": {
+    "menh": "巳",
+    "tu_vi": "未"
+   }
   },
   {
    "trang_tep": 224,
@@ -736,7 +945,11 @@
    "thang": 2,
    "thang_nhuan": false,
    "ngay": 13,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "巳",
+    "tu_vi": "亥"
+   }
   },
   {
    "trang_tep": 224,
@@ -751,7 +964,11 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 28,
-   "gio": "辰"
+   "gio": "辰",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "酉"
+   }
   },
   {
    "trang_tep": 225,
@@ -766,7 +983,11 @@
    "thang": 6,
    "thang_nhuan": false,
    "ngay": 1,
-   "gio": "丑"
+   "gio": "丑",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "亥"
+   }
   },
   {
    "trang_tep": 225,
@@ -781,7 +1002,11 @@
    "thang": 3,
    "thang_nhuan": false,
    "ngay": 9,
-   "gio": "子"
+   "gio": "子",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "辰"
+   }
   },
   {
    "trang_tep": 226,
@@ -796,7 +1021,11 @@
    "thang": 1,
    "thang_nhuan": false,
    "ngay": 7,
-   "gio": "未"
+   "gio": "未",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "子"
+   }
   },
   {
    "trang_tep": 226,
@@ -811,7 +1040,11 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 10,
-   "gio": "子"
+   "gio": "子",
+   "la_ve": {
+    "menh": "戌",
+    "tu_vi": "未"
+   }
   },
   {
    "trang_tep": 227,
@@ -826,7 +1059,11 @@
    "thang": 4,
    "thang_nhuan": false,
    "ngay": 26,
-   "gio": "卯"
+   "gio": "卯",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "寅"
+   }
   },
   {
    "trang_tep": 227,
@@ -841,7 +1078,13 @@
    "thang": 11,
    "thang_nhuan": false,
    "ngay": 14,
-   "gio": "子"
+   "gio": "子",
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": null,
+    "khuyet_chu_tu_vi": true,
+    "thien_phu": "酉"
+   }
   },
   {
    "trang_tep": 228,
@@ -856,7 +1099,11 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 18,
-   "gio": "辰"
+   "gio": "辰",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "戌"
+   }
   },
   {
    "trang_tep": 228,
@@ -871,7 +1118,11 @@
    "thang": 3,
    "thang_nhuan": false,
    "ngay": 22,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "子"
+   }
   },
   {
    "trang_tep": 229,
@@ -886,7 +1137,11 @@
    "thang": 7,
    "thang_nhuan": false,
    "ngay": 4,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "卯"
+   }
   },
   {
    "trang_tep": 229,
@@ -908,6 +1163,10 @@
     "sua_de_xuat": {
      "thang": 10
     }
+   },
+   "la_ve": {
+    "menh": "巳",
+    "tu_vi": "午"
    }
   },
   {
@@ -933,7 +1192,11 @@
    "thang": 11,
    "thang_nhuan": false,
    "ngay": 12,
-   "gio": "辰"
+   "gio": "辰",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "未"
+   }
   },
   {
    "trang_tep": 231,
@@ -948,7 +1211,11 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 26,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "戌"
+   }
   },
   {
    "trang_tep": 231,
@@ -963,7 +1230,11 @@
    "thang": 11,
    "thang_nhuan": false,
    "ngay": 20,
-   "gio": "辰"
+   "gio": "辰",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "亥"
+   }
   },
   {
    "trang_tep": 232,
@@ -978,7 +1249,11 @@
    "thang": 3,
    "thang_nhuan": false,
    "ngay": 28,
-   "gio": "申"
+   "gio": "申",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "卯"
+   }
   },
   {
    "trang_tep": 232,
@@ -993,7 +1268,11 @@
    "thang": 7,
    "thang_nhuan": false,
    "ngay": 21,
-   "gio": "辰"
+   "gio": "辰",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "申"
+   }
   },
   {
    "trang_tep": 233,
@@ -1008,7 +1287,11 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 1,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "丑"
+   }
   },
   {
    "trang_tep": 233,
@@ -1023,7 +1306,11 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 5,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "寅"
+   }
   },
   {
    "trang_tep": 234,
@@ -1038,7 +1325,11 @@
    "thang": 10,
    "thang_nhuan": false,
    "ngay": 30,
-   "gio": "辰"
+   "gio": "辰",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "未"
+   }
   },
   {
    "trang_tep": 234,
@@ -1053,7 +1344,11 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 14,
-   "gio": "子"
+   "gio": "子",
+   "la_ve": {
+    "menh": "戌",
+    "tu_vi": "申"
+   }
   },
   {
    "trang_tep": 235,
@@ -1068,7 +1363,11 @@
    "thang": 5,
    "thang_nhuan": false,
    "ngay": 14,
-   "gio": "亥"
+   "gio": "亥",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "申"
+   }
   },
   {
    "trang_tep": 235,
@@ -1083,7 +1382,11 @@
    "thang": 4,
    "thang_nhuan": false,
    "ngay": 24,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "酉"
+   }
   },
   {
    "trang_tep": 236,
@@ -1098,7 +1401,11 @@
    "thang": 3,
    "thang_nhuan": false,
    "ngay": 27,
-   "gio": "酉"
+   "gio": "酉",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "戌"
+   }
   },
   {
    "trang_tep": 236,
@@ -1113,7 +1420,11 @@
    "thang": 4,
    "thang_nhuan": false,
    "ngay": 20,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "亥"
+   }
   },
   {
    "trang_tep": 237,
@@ -1128,7 +1439,19 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 13,
-   "gio": "丑"
+   "gio": "丑",
+   "la_ve": {
+    "menh": "酉",
+    "tu_vi": "卯",
+    "lech_ngay": {
+     "theo_dong_in": "亥",
+     "ngay_hop": [
+      12,
+      17,
+      27
+     ]
+    }
+   }
   },
   {
    "trang_tep": 237,
@@ -1143,7 +1466,11 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 23,
-   "gio": "丑"
+   "gio": "丑",
+   "la_ve": {
+    "menh": "酉",
+    "tu_vi": "辰"
+   }
   },
   {
    "trang_tep": 238,
@@ -1162,6 +1489,11 @@
    "phan_xu": {
     "loai": "chua_phan_xu",
     "can_cu": "Lá vẽ: 命垣 ở 酉, 紫微 ở 丑 theo 水二局 ngày 24; dòng sinh (tháng năm, giờ 寅) cho Mệnh ở 辰. Ảnh 260 dpi chưa đủ để đọc chắc các sao nhỏ nên chưa chỉ ra được chữ nào in sai."
+   },
+   "la_ve": {
+    "menh": null,
+    "tu_vi": null,
+    "ghi": "Ô mà dòng in dẫn tới không có nhãn 命垣 và không có 紫微; lá chưa phân xử nên chưa chép vị trí."
    }
   },
   {
@@ -1177,7 +1509,11 @@
    "thang": 7,
    "thang_nhuan": false,
    "ngay": 4,
-   "gio": "辰"
+   "gio": "辰",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "丑"
+   }
   },
   {
    "trang_tep": 239,
@@ -1192,7 +1528,20 @@
    "thang": 6,
    "thang_nhuan": false,
    "ngay": 6,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "酉",
+    "tu_vi": "寅",
+    "lech_ngay": {
+     "theo_dong_in": "辰",
+     "ngay_hop": [
+      2,
+      3,
+      26,
+      27
+     ]
+    }
+   }
   },
   {
    "trang_tep": 239,
@@ -1207,7 +1556,11 @@
    "thang": 5,
    "thang_nhuan": false,
    "ngay": 3,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "寅"
+   }
   },
   {
    "trang_tep": 240,
@@ -1229,6 +1582,10 @@
     "sua_de_xuat": {
      "nam_can": "丙"
     }
+   },
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "卯"
    }
   },
   {
@@ -1248,6 +1605,11 @@
    "phan_xu": {
     "loai": "chua_phan_xu",
     "can_cu": "Lá vẽ: 命垣 ở 子, 紫微 ở 未 theo 金四局. Các sao an theo tháng và giờ (左輔 ở 巳, 右弼 ở 酉, 文昌 文曲 ở 丑) lại đúng tháng hai giờ 酉 như dòng sinh, mà tháng hai giờ 酉 thì Mệnh ở 午, Thân ở 子: lá đặt 命垣 vào đúng cung Thân. Lá và phép an Mệnh không khớp nhau ngay trong sách."
+   },
+   "la_ve": {
+    "menh": null,
+    "tu_vi": null,
+    "ghi": "Ô mà dòng in dẫn tới không có nhãn 命垣 và không có 紫微; lá chưa phân xử nên chưa chép vị trí."
    }
   },
   {
@@ -1263,7 +1625,11 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 18,
-   "gio": "丑"
+   "gio": "丑",
+   "la_ve": {
+    "menh": "酉",
+    "tu_vi": "戌"
+   }
   },
   {
    "trang_tep": 241,
@@ -1278,7 +1644,11 @@
    "thang": 2,
    "thang_nhuan": false,
    "ngay": 22,
-   "gio": "午"
+   "gio": "午",
+   "la_ve": {
+    "menh": "酉",
+    "tu_vi": "酉"
+   }
   },
   {
    "trang_tep": 242,
@@ -1293,7 +1663,11 @@
    "thang": 1,
    "thang_nhuan": false,
    "ngay": 8,
-   "gio": "亥"
+   "gio": "亥",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "卯"
+   }
   },
   {
    "trang_tep": 242,
@@ -1308,7 +1682,11 @@
    "thang": 2,
    "thang_nhuan": false,
    "ngay": 25,
-   "gio": "子"
+   "gio": "子",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "子"
+   }
   },
   {
    "trang_tep": 243,
@@ -1323,7 +1701,11 @@
    "thang": 10,
    "thang_nhuan": false,
    "ngay": 4,
-   "gio": "辰"
+   "gio": "辰",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "卯"
+   }
   },
   {
    "trang_tep": 243,
@@ -1338,7 +1720,11 @@
    "thang": 5,
    "thang_nhuan": false,
    "ngay": 13,
-   "gio": "午"
+   "gio": "午",
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "寅"
+   }
   },
   {
    "trang_tep": 244,
@@ -1353,7 +1739,11 @@
    "thang": 1,
    "thang_nhuan": false,
    "ngay": 22,
-   "gio": "酉"
+   "gio": "酉",
+   "la_ve": {
+    "menh": "巳",
+    "tu_vi": "酉"
+   }
   },
   {
    "trang_tep": 244,
@@ -1368,7 +1758,11 @@
    "thang": 8,
    "thang_nhuan": false,
    "ngay": 21,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "申"
+   }
   },
   {
    "trang_tep": 245,
@@ -1383,7 +1777,11 @@
    "thang": 10,
    "thang_nhuan": false,
    "ngay": 2,
-   "gio": "辰"
+   "gio": "辰",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "寅"
+   }
   },
   {
    "trang_tep": 245,
@@ -1398,7 +1796,11 @@
    "thang": 7,
    "thang_nhuan": false,
    "ngay": 21,
-   "gio": "午"
+   "gio": "午",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "戌"
+   }
   },
   {
    "trang_tep": 246,
@@ -1413,7 +1815,11 @@
    "thang": 1,
    "thang_nhuan": false,
    "ngay": 26,
-   "gio": "申"
+   "gio": "申",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "戌"
+   }
   },
   {
    "trang_tep": 246,
@@ -1428,7 +1834,11 @@
    "thang": 4,
    "thang_nhuan": false,
    "ngay": 29,
-   "gio": "亥"
+   "gio": "亥",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "卯"
+   }
   },
   {
    "trang_tep": 247,
@@ -1443,7 +1853,13 @@
    "thang": 8,
    "thang_nhuan": false,
    "ngay": 23,
-   "gio": "申"
+   "gio": "申",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": null,
+    "khuyet_chu_tu_vi": true,
+    "thien_phu": "辰"
+   }
   },
   {
    "trang_tep": 247,
@@ -1458,7 +1874,11 @@
    "thang": 4,
    "thang_nhuan": false,
    "ngay": 5,
-   "gio": "辰"
+   "gio": "辰",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "丑"
+   }
   },
   {
    "trang_tep": 248,
@@ -1477,6 +1897,11 @@
    "phan_xu": {
     "loai": "chua_phan_xu",
     "can_cu": "Lá vẽ: 命垣 ở 申 (ra 火六局 như nhãn), 左輔 右弼 文昌 文曲 chỉ tháng hai giờ 未, nhưng 天府 ở 丑 và 廉貞 ở 未 lại ứng với 紫微 ở 卯, tức 木三局 ngày mồng sáu như máy tính từ dòng sinh. Lá tự mâu thuẫn."
+   },
+   "la_ve": {
+    "menh": null,
+    "tu_vi": null,
+    "ghi": "Ô mà dòng in dẫn tới không có nhãn 命垣 và không có 紫微; lá chưa phân xử nên chưa chép vị trí."
    }
   },
   {
@@ -1496,6 +1921,10 @@
    "phan_xu": {
     "loai": "nhan_cuc_in_lam",
     "can_cu": "Sách in «水三局». Tính ra 木三局: chữ 三 đúng, chữ hành in nhầm."
+   },
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "卯"
    }
   },
   {
@@ -1511,7 +1940,13 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 18,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": null,
+    "khuyet_chu_tu_vi": true,
+    "thien_phu": "午"
+   }
   },
   {
    "trang_tep": 249,
@@ -1526,7 +1961,20 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 26,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "辰",
+    "lech_ngay": {
+     "theo_dong_in": "亥",
+     "ngay_hop": [
+      3,
+      15,
+      19,
+      27
+     ]
+    }
+   }
   },
   {
    "trang_tep": 250,
@@ -1541,7 +1989,11 @@
    "thang": 1,
    "thang_nhuan": false,
    "ngay": 21,
-   "gio": "卯"
+   "gio": "卯",
+   "la_ve": {
+    "menh": "亥",
+    "tu_vi": "辰"
+   }
   },
   {
    "trang_tep": 250,
@@ -1556,7 +2008,11 @@
    "thang": 10,
    "thang_nhuan": false,
    "ngay": 5,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "丑"
+   }
   },
   {
    "trang_tep": 251,
@@ -1571,7 +2027,11 @@
    "thang": 12,
    "thang_nhuan": true,
    "ngay": 10,
-   "gio": "亥"
+   "gio": "亥",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "未"
+   }
   },
   {
    "trang_tep": 251,
@@ -1590,6 +2050,10 @@
    "phan_xu": {
     "loai": "nhan_cuc_in_lam",
     "can_cu": "Sách in «水三局». Tính ra 木三局: chữ 三 đúng, chữ hành in nhầm."
+   },
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "未"
    }
   },
   {
@@ -1605,7 +2069,11 @@
    "thang": 4,
    "thang_nhuan": false,
    "ngay": 20,
-   "gio": "子"
+   "gio": "子",
+   "la_ve": {
+    "menh": "巳",
+    "tu_vi": "未"
+   }
   },
   {
    "trang_tep": 252,
@@ -1620,7 +2088,11 @@
    "thang": 11,
    "thang_nhuan": false,
    "ngay": 26,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "戌",
+    "tu_vi": "戌"
+   }
   },
   {
    "trang_tep": 253,
@@ -1635,7 +2107,11 @@
    "thang": 9,
    "thang_nhuan": false,
    "ngay": 10,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "午"
+   }
   },
   {
    "trang_tep": 253,
@@ -1650,7 +2126,11 @@
    "thang": 11,
    "thang_nhuan": false,
    "ngay": 18,
-   "gio": "丑"
+   "gio": "丑",
+   "la_ve": {
+    "menh": "亥",
+    "tu_vi": "未"
+   }
   },
   {
    "trang_tep": 254,
@@ -1665,7 +2145,11 @@
    "thang": 8,
    "thang_nhuan": false,
    "ngay": 2,
-   "gio": "巳"
+   "gio": "巳",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "丑"
+   }
   },
   {
    "trang_tep": 254,
@@ -1680,7 +2164,11 @@
    "thang": 11,
    "thang_nhuan": false,
    "ngay": 1,
-   "gio": "丑"
+   "gio": "丑",
+   "la_ve": {
+    "menh": "亥",
+    "tu_vi": "亥"
+   }
   },
   {
    "trang_tep": 255,
@@ -1695,7 +2183,11 @@
    "thang": 3,
    "thang_nhuan": false,
    "ngay": 7,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "戌"
+   }
   },
   {
    "trang_tep": 255,
@@ -1710,7 +2202,11 @@
    "thang": 8,
    "thang_nhuan": false,
    "ngay": 23,
-   "gio": "寅"
+   "gio": "寅",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "子"
+   }
   },
   {
    "trang_tep": 256,
@@ -1725,7 +2221,11 @@
    "thang": 4,
    "thang_nhuan": false,
    "ngay": 10,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "午"
+   }
   },
   {
    "trang_tep": 256,
@@ -1740,7 +2240,11 @@
    "thang": 5,
    "thang_nhuan": false,
    "ngay": 28,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "申"
+   }
   },
   {
    "trang_tep": 257,
@@ -1762,6 +2266,10 @@
     "sua_de_xuat": {
      "thang": 3
     }
+   },
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "未"
    }
   },
   {
@@ -1777,8 +2285,13 @@
    "thang": 7,
    "thang_nhuan": false,
    "ngay": 7,
-   "gio": "戌"
+   "gio": "戌",
+   "la_ve": {
+    "menh": "戌",
+    "tu_vi": "戌"
+   }
   }
  ],
- "phan_xu_ghi_chu": "Mục «phan_xu» chỉ có ở 13 lá mà Cục in khác Cục tính từ dòng sinh. «sua_de_xuat» là chữ nên đọc theo chính các sao vẽ trong lá; dòng sinh vẫn giữ nguyên như bản in. Phần xem lá làm ở 260 dpi, chỉ dựa vào nhãn 命垣/命宫, vị trí 紫微 và các sao lớn dễ đọc (祿存, 擎羊, 文昌, 文曲, 左輔, 右弼)."
+ "phan_xu_ghi_chu": "Mục «phan_xu» chỉ có ở 13 lá mà Cục in khác Cục tính từ dòng sinh. «sua_de_xuat» là chữ nên đọc theo chính các sao vẽ trong lá; dòng sinh vẫn giữ nguyên như bản in. Phần xem lá làm ở 260 dpi, chỉ dựa vào nhãn 命垣/命宫, vị trí 紫微 và các sao lớn dễ đọc (祿存, 擎羊, 文昌, 文曲, 左輔, 右弼).",
+ "la_ve_ghi_chu": "«la_ve» = điều thấy trong lá vẽ: «menh» là chi của ô có nhãn 命垣 / 命宫, «tu_vi» là chi của ô có hai chữ 紫微 (lá xếp theo lối thường: hàng trên 巳午未申, cột phải 酉戌, hàng dưới 亥子丑寅 từ phải sang, cột trái 卯辰). Cách soát: cắt đúng ô mà máy an sao chỉ ra từ dòng sinh, xem bằng mắt ô ấy có nhãn / có chữ hay không (226 ô ở 150 dpi); ô nào không thấy thì mở cả trang, 17 ô ngờ phóng 300 dpi. Đây là soát xác nhận, không phải chép mù: nếu một lá in 紫微 ở hai ô thì cách này không bắt được. «lech_ngay»: lá vẽ 紫微 ở một ô khác với ô mà ngày in dẫn tới («theo_dong_in»); «ngay_hop» là những ngày, với cùng Cục, đặt 紫微 đúng ô lá vẽ. «khuyet_chu_tu_vi»: ô ấy không in hai chữ 紫微, nhưng 天府 («thien_phu») và các chính tinh khác nằm đúng chỗ khi Tử Vi ở ô máy chỉ."
 }

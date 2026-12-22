@@ -113,23 +113,56 @@ không dòng nào khác bản mắt ngoài chuyện lẫn 己 / 巳 / 已), rồ
 | 251 trái | 納粟之命 | 甲申年八月十八日巳時生 | 水三局 | 木三局 | nhãn Cục in lầm chữ | Sách in «水三局». Tính ra 木三局: chữ 三 đúng, chữ hành in nhầm. |
 | 257 phải | 齊味道命 | 丁未年二月二十四日寅時生 | 金四局 | 木三局 | dòng sinh in sai, lá vẽ theo Cục in | Lá vẽ: 命垣 ở 寅, 紫微 ở 未 theo 金四局; 文曲 ở 午 và 文昌 ở 申 đúng giờ 寅, 左輔 ở 午 chỉ tháng ba. Dòng sinh in «二月». |
 
-**Đọc kết quả thế nào.** Trong 113 lá, không có lá nào cho thấy máy an Mệnh, định Cục hay an Tử Vi sai so với sách: 100 lá khớp thẳng; 10 lá lệch là do bản in
-(6 nhãn, 4 dòng sinh) và phép tính của máy đứng về phía lá số vẽ trong sách; 3 lá chưa phân xử được. Ngược lại, bộ lá này cho thấy **bản in của sách có lỗi ở khoảng một phần mười số lá**
-— ai dùng các lá mẫu này làm ví dụ thì phải đối chiếu lá vẽ với dòng sinh trước.
+### Soát lá vẽ: nhãn cung Mệnh và hai chữ 紫微 nằm ở ô nào
+
+Cục không phụ thuộc ngày sinh, nên phép thử Cục ở trên không nói gì về ngày. Phép thử thứ hai dùng chính lá vẽ: từ dòng sinh, máy chỉ ra ô cung Mệnh và ô sao
+Tử Vi; cắt đúng hai ô ấy của từng lá (226 ô) rồi xem bằng mắt ô có nhãn 命垣 / 命宫 và có hai chữ 紫微 hay không. Ô nào không thấy thì mở cả trang; 17 ô ngờ phóng 300 dpi.
+Kết quả ghi ở khoá `la_ve` của từng lá.
+
+| | Số lá | Ghi chú |
+|---|---|---|
+| Nhãn cung Mệnh nằm đúng ô máy chỉ, theo dòng in | **107 / 113** | |
+| … thêm sau khi đọc dòng sinh theo «sua_de_xuat» | 3 | trang tệp 223 phải, 229 trái, 257 phải: sửa giờ hoặc tháng thì nhãn về đúng ô |
+| Chưa phân xử | 3 | 238 phải, 240 trái, 248 phải (ba lá còn treo ở bảng trên) |
+| Hai chữ 紫微 nằm đúng ô máy chỉ, theo dòng in | **97 / 113** | |
+| … thêm sau khi đọc theo «sua_de_xuat» | 3 | 223 phải, 240 phải, 257 phải |
+| Ô ấy **không in** hai chữ 紫微 | 4 | 209 trái, 227 trái, 247 phải, 249 phải: 天府 và các chính tinh khác vẫn nằm đúng chỗ khi Tử Vi ở ô máy chỉ; bản khắc bỏ sót hai chữ |
+| **Lá vẽ 紫微 ở ô khác: ngày in không khớp lá** | **6** | bảng dưới |
+| Chưa phân xử | 3 | như trên |
+
+Sáu lá mà ngày in và lá vẽ không khớp nhau (đã phóng 300 dpi cả dòng sinh lẫn ô có 紫微; Cục in trùng Cục máy ở cả sáu lá):
+
+| Trang tệp | Lá | Dòng sinh in | Cục | Ngày in đặt 紫微 ở | Lá vẽ 紫微 ở | Ngày hợp với lá vẽ |
+|---|---|---|---|---|---|---|
+| 202 phải | 顏亞聖命 | 辛酉年四月二十卯時生 | 木三局 | 未 | 亥 (cùng 七殺; 天府 ở 巳) | 22, 30 |
+| 203 phải | 端木賜命 | 乙卯年三月十二日丑時 | 土五局 | 丑 | 申 (cùng 天府) | 11, 23 |
+| 210 phải | 張子房命 | 甲午年五月初五日辰時生 | 火六局 | 丑 | 寅 (cùng 天府, ngay ô Mệnh) | 6, 11, 21 |
+| 237 phải | 殷倫之命 | 丙申年九月十三日丑時生 | 火六局 | 亥 | 卯 (cùng 貪狼; 武曲 ở 亥) | 12, 17, 27 |
+| 239 phải | 杭寬之命 | 乙酉年六月初六日戌時生 | 水二局 | 辰 | 寅 (cùng 天府; 貪狼 ở 辰) | 2, 3, 26, 27 |
+| 249 trái | 胡總制命 | 壬申年九月二十六日寅時生 | 土五局 | 亥 | 辰 (cùng 天相; 廉貞 ở 申) | 3, 15, 19, 27 |
+
+Ở cả sáu lá, các chính tinh khác đọc được trong lá đều đi theo vị trí 紫微 **vẽ trong lá**, tức lá vẽ nhất quán với chính nó; chỗ không khớp là con số ngày ở dòng sinh
+(ví dụ 十二 với 十一, 二十六 với 二十七, 二十 với 二十二 chỉ khác một nét hoặc rơi một chữ). Sách không cho biết bên nào đúng; ở đây **không sửa**, chỉ ghi ngày nào hợp với lá vẽ.
+
+**Đọc kết quả thế nào.** Trong 113 lá, không có lá nào cho thấy máy an Mệnh, định Cục hay an Tử Vi sai so với phép của sách (phép ấy đã kiểm 150/150 ô ở năm hình Cục).
+Về Cục: 100 lá khớp thẳng, 10 lá lệch do bản in (6 nhãn, 4 dòng sinh), 3 lá chưa phân xử. Về vị trí Tử Vi: 97 lá khớp thẳng, 3 lá khớp sau khi sửa dòng sinh, 4 lá bản khắc
+sót hai chữ, 6 lá ngày in không khớp lá vẽ, 3 lá chưa phân xử. Gộp lại, **bản in của sách có chỗ lỗi ở 23 trên 113 lá** (13 lá về Cục hoặc dòng sinh, 6 lá về ngày, 4 lá sót chữ;
+tính cả 3 lá chưa phân xử) — ai dùng các lá mẫu này làm ví dụ thì phải đối chiếu lá vẽ với dòng sinh trước.
 
 Giới hạn, nói thẳng:
 
-- Mới chép **ô giữa**. Vị trí các sao trong 12 ô của 114 lá chưa chép; phần «căn cứ» ở bảng trên chỉ dựa vào nhãn Mệnh, sao Tử Vi và vài sao lớn dễ đọc.
-- **Ngày sinh** chưa có phép thử độc lập (Cục không phụ thuộc ngày); mới qua một lượt mắt và trùng bản máy ở 103 lá.
+- Ô giữa chép trọn; trong 12 ô chung quanh mới soát **nhãn cung Mệnh và hai chữ 紫微**. Các sao khác chưa chép; phần «căn cứ» chỉ dựa vào nhãn Mệnh, sao Tử Vi và vài sao lớn dễ đọc.
+- Phần soát lá vẽ là **soát xác nhận** (xem ô máy chỉ có chữ hay không), không phải chép mù cả lá: lá nào in 紫微 ở hai ô thì cách này không bắt được.
 - Tên người đọc ở 150 dpi, chữ hiếm có thể còn sai. Lá tháng nhuận (trang tệp 251, «閏十二月») tính như tháng mười hai.
 - Dòng «…歲…故» (năm mất) ở ô giữa chưa chép.
 - Các lá này là lá của người xưa do sách đời sau dựng lại; dùng để **thử phép an sao**, không dùng làm bằng chứng về đời người thật.
 
-Test: `tests/test_la_so_mau_toan_thu.py` (đủ 114 lá; 100/113; bốn nhãn lầm trùng một nửa; hai lá nhãn sai thì Tử Vi vẽ đúng chỗ máy an; bốn dòng sinh sửa theo sao thì ra Cục in)
+Test: `tests/test_la_so_mau_toan_thu.py` (đủ 114 lá; 100/113; bốn nhãn lầm trùng một nửa; hai lá nhãn sai thì Tử Vi vẽ đúng chỗ máy an; bốn dòng sinh sửa theo sao thì ra Cục in;
+nhãn Mệnh 107 + 3; hai chữ 紫微 97 + 3, bốn lá sót chữ thì 天府 đúng chỗ, sáu lá lệch ngày thì «ngày hợp» đúng là những ngày đặt 紫微 vào ô lá vẽ)
 và `tests/test_ve_hinh_tu_vi_toan_thu.py` (150 ô, 12 cặp, hình trong kho trùng bản mã vẽ ra). Cả hai đã vào cổng kiểm tra.
 
 ## 4. Việc còn lại
 
 - Vẽ lại hai hình trang in 85–86 (Thương Sứ; Lộc Quyền Khoa Kỵ): cần đọc kỹ lời trong từng ô trước khi vẽ.
 - Chép 12 ô sao của 114 lá số mẫu (việc lớn: mỗi lá chừng 40–60 tên sao chữ nhỏ; cần ảnh 300 dpi và hai lượt đọc). Có được thì thử máy an **từng sao** chứ không riêng Tử Vi.
-- Phân xử 3 lá còn treo.
+- Phân xử 3 lá còn treo; sáu lá lệch ngày thì tìm bản in khác của «Toàn Thư» để xem dòng sinh có khác không.
