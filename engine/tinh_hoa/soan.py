@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import re
 
-from engine.tinh_hoa.kiem import bi_chan, kiem_trang
+from engine.tinh_hoa.kiem import CUNG_NHAY_CAM, bi_chan, kiem_trang
 from engine.tinh_hoa.nguyen_lieu import cho_nguoi_soan
 from engine.tu_vi.viet_names import vi_palace, vi_star
 
@@ -52,6 +52,16 @@ def loi_nhac(sao: str, cung: str, nguyen_lieu: list[dict]) -> str:
     if nguyen_lieu and all(co_dieu_kien(a) for a in nguyen_lieu):
         luu_y = ("\n\nLƯU Ý: MỌI ý nguyên liệu đều có điều kiện → để TRỐNG \"mot_cau\" và \"van_hanh\" "
                  "(text \"\", atom_ids []); đưa các ý vào \"cac_phai\" và \"dieu_kien\".")
+    if cung in CUNG_NHAY_CAM:
+        luu_y += ("\n\nLƯU Ý CUNG NHẠY CẢM: cung này sách nói chuyện "
+                  + ("thân thể, bệnh tật" if cung == "tat_ach" else "con cái (số con, trai gái)")
+                  + ". KHÔNG viết như điều chắc chắn về người đọc. Mọi ô \"mot_cau\", \"van_hanh\", \"dong_thuan\", "
+                  "\"khac_biet\" và phần \"thi\" của mỗi điều kiện PHẢI mở bằng chữ ghi rõ là lời sách, ví dụ "
+                  "\"Sách gắn sao này với…\", \"Sách ghi rằng…\", \"Phái Trung Châu cho rằng…\". "
+                  + ("Nói về phần cơ thể sách nhắc tới như chỗ nên chăm sóc; không nêu tên bệnh nặng, không nói mức độ."
+                     if cung == "tat_ach" else
+                     "Ưu tiên cách người đọc ở bên con; số con, trai gái chỉ nhắc như điều sách ghi, không khẳng định.")
+                  + " \"cau_tu_soi\" hỏi về cách chăm sóc hoặc cách ở bên con, không hỏi triệu chứng.")
     return (dau + _LUAT.format(sao_chuan=", ".join(sorted(SAO_BIET))) + luu_y
             + "\n\nNGUYÊN LIỆU:\n" + cho_nguoi_soan(nguyen_lieu))
 
@@ -90,8 +100,9 @@ def soan_trang(sao: str, cung: str, nguyen_lieu: list[dict], chuoi: list[str] | 
                 hoi = hoi + [{"role": "assistant", "content": chu[:4000]},
                              {"role": "user", "content": "Chỉ trả về MỘT đối tượng JSON hợp lệ theo mẫu."}]
                 continue
+            trang.update({"sao": sao, "cung": cung})   # máy kiểm cần biết cung (luật cung nhạy cảm)
             loi = kiem_trang(trang, nguyen_lieu)
-            trang.update({"sao": sao, "cung": cung, "nguon_model": model, "kiem_may": loi})
+            trang.update({"nguon_model": model, "kiem_may": loi})
             if not bi_chan(loi):
                 return trang
             nhat_ky.append(f"{ten}: máy chặn {sum(x['muc_do'] == 'chan' for x in loi)} lỗi")

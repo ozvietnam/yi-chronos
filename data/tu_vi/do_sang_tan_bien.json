@@ -1,0 +1,351 @@
+{
+ "schema_version": "tu_vi_do_sang_theo_sach_v1",
+ "phai": "tan_bien",
+ "ten_bang": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang) — miếu địa, vượng địa, đắc địa, bình hòa, hãm địa của 14 chính tinh",
+ "nguon": {
+  "sach": "Tử Vi Đẩu Số Tân Biên, Vân Đằng Thái Thứ Lang",
+  "tep": "thư viện sách/TUVIFULL/TU VI DAU SO TAN BIENPHAN2.pdf",
+  "trang": "3–8 (số trang in trùng số trang của tệp)",
+  "cach_chep": "Tệp là bản gõ lại có lớp chữ (bảng mã VNI); đọc lớp chữ từng sao, các dòng «hãm địa» xuống hàng thì đọc tiếp theo thứ tự gốc; mở ảnh trang 6, 7, 8 để kiểm Tham Lang, Thất Sát, Thiên Lương. Chép ngày 2026-12-22.",
+  "ghi_chu": "Mỗi sao sách liệt kê đủ 12 cung, mỗi cung đúng một mức. Sách này không dùng mức «lợi» và «bất đắc» như hình trong Toàn Thư."
+ },
+ "muc": [
+  "miếu",
+  "vượng",
+  "đắc",
+  "bình",
+  "hãm"
+ ],
+ "trang_theo_sao": {
+  "Tử Vi": 3,
+  "Liêm Trinh": 4,
+  "Thiên Đồng": 4,
+  "Vũ Khúc": "4–5",
+  "Thái Dương": 5,
+  "Thiên Cơ": 5,
+  "Thiên Phủ": "5–6",
+  "Thái Âm": 6,
+  "Tham Lang": "6–7",
+  "Cự Môn": 7,
+  "Thiên Tướng": 7,
+  "Thiên Lương": "7–8",
+  "Thất Sát": 8,
+  "Phá Quân": 8
+ },
+ "theo_sao": {
+  "Tử Vi": {
+   "miếu": [
+    "Tỵ",
+    "Ngọ",
+    "Dần",
+    "Thân"
+   ],
+   "vượng": [
+    "Thìn",
+    "Tuất"
+   ],
+   "đắc": [
+    "Sửu",
+    "Mùi"
+   ],
+   "bình": [
+    "Hợi",
+    "Tý",
+    "Mão",
+    "Dậu"
+   ]
+  },
+  "Liêm Trinh": {
+   "miếu": [
+    "Thìn",
+    "Tuất"
+   ],
+   "vượng": [
+    "Tý",
+    "Ngọ",
+    "Dần",
+    "Thân"
+   ],
+   "đắc": [
+    "Sửu",
+    "Mùi"
+   ],
+   "hãm": [
+    "Tỵ",
+    "Hợi",
+    "Mão",
+    "Dậu"
+   ]
+  },
+  "Thiên Đồng": {
+   "miếu": [
+    "Dần",
+    "Thân"
+   ],
+   "vượng": [
+    "Tý"
+   ],
+   "đắc": [
+    "Mão",
+    "Tỵ",
+    "Hợi"
+   ],
+   "hãm": [
+    "Ngọ",
+    "Dậu",
+    "Thìn",
+    "Tuất",
+    "Sửu",
+    "Mùi"
+   ]
+  },
+  "Vũ Khúc": {
+   "miếu": [
+    "Thìn",
+    "Tuất",
+    "Sửu",
+    "Mùi"
+   ],
+   "vượng": [
+    "Dần",
+    "Thân",
+    "Tý",
+    "Ngọ"
+   ],
+   "đắc": [
+    "Mão",
+    "Dậu"
+   ],
+   "hãm": [
+    "Tỵ",
+    "Hợi"
+   ]
+  },
+  "Thái Dương": {
+   "miếu": [
+    "Tỵ",
+    "Ngọ"
+   ],
+   "vượng": [
+    "Dần",
+    "Mão",
+    "Thìn"
+   ],
+   "đắc": [
+    "Sửu",
+    "Mùi"
+   ],
+   "hãm": [
+    "Thân",
+    "Dậu",
+    "Tuất",
+    "Hợi",
+    "Tý"
+   ]
+  },
+  "Thiên Cơ": {
+   "miếu": [
+    "Thìn",
+    "Tuất",
+    "Mão",
+    "Dậu"
+   ],
+   "vượng": [
+    "Tỵ",
+    "Thân"
+   ],
+   "đắc": [
+    "Tý",
+    "Ngọ",
+    "Sửu",
+    "Mùi"
+   ],
+   "hãm": [
+    "Dần",
+    "Hợi"
+   ]
+  },
+  "Thiên Phủ": {
+   "miếu": [
+    "Dần",
+    "Thân",
+    "Tý",
+    "Ngọ"
+   ],
+   "vượng": [
+    "Thìn",
+    "Tuất"
+   ],
+   "đắc": [
+    "Tỵ",
+    "Hợi",
+    "Mùi"
+   ],
+   "bình": [
+    "Mão",
+    "Dậu",
+    "Sửu"
+   ]
+  },
+  "Thái Âm": {
+   "miếu": [
+    "Dậu",
+    "Tuất",
+    "Hợi"
+   ],
+   "vượng": [
+    "Thân",
+    "Tý"
+   ],
+   "đắc": [
+    "Sửu",
+    "Mùi"
+   ],
+   "hãm": [
+    "Dần",
+    "Mão",
+    "Thìn",
+    "Tỵ",
+    "Ngọ"
+   ]
+  },
+  "Tham Lang": {
+   "miếu": [
+    "Sửu",
+    "Mùi"
+   ],
+   "vượng": [
+    "Thìn",
+    "Tuất"
+   ],
+   "đắc": [
+    "Dần",
+    "Thân"
+   ],
+   "hãm": [
+    "Tỵ",
+    "Hợi",
+    "Tý",
+    "Ngọ",
+    "Mão",
+    "Dậu"
+   ]
+  },
+  "Cự Môn": {
+   "miếu": [
+    "Mão",
+    "Dậu"
+   ],
+   "vượng": [
+    "Tý",
+    "Ngọ",
+    "Dần"
+   ],
+   "đắc": [
+    "Thân",
+    "Hợi"
+   ],
+   "hãm": [
+    "Thìn",
+    "Tuất",
+    "Sửu",
+    "Mùi",
+    "Tỵ"
+   ]
+  },
+  "Thiên Tướng": {
+   "miếu": [
+    "Dần",
+    "Thân"
+   ],
+   "vượng": [
+    "Thìn",
+    "Tuất",
+    "Tý",
+    "Ngọ"
+   ],
+   "đắc": [
+    "Sửu",
+    "Mùi",
+    "Tỵ",
+    "Hợi"
+   ],
+   "hãm": [
+    "Mão",
+    "Dậu"
+   ]
+  },
+  "Thiên Lương": {
+   "miếu": [
+    "Ngọ",
+    "Thìn",
+    "Tuất"
+   ],
+   "vượng": [
+    "Tý",
+    "Mão",
+    "Dần",
+    "Thân"
+   ],
+   "đắc": [
+    "Sửu",
+    "Mùi"
+   ],
+   "hãm": [
+    "Dậu",
+    "Tỵ",
+    "Hợi"
+   ]
+  },
+  "Thất Sát": {
+   "miếu": [
+    "Dần",
+    "Thân",
+    "Tý",
+    "Ngọ"
+   ],
+   "vượng": [
+    "Tỵ",
+    "Hợi"
+   ],
+   "đắc": [
+    "Sửu",
+    "Mùi"
+   ],
+   "hãm": [
+    "Mão",
+    "Dậu",
+    "Thìn",
+    "Tuất"
+   ]
+  },
+  "Phá Quân": {
+   "miếu": [
+    "Tý",
+    "Ngọ"
+   ],
+   "vượng": [
+    "Sửu",
+    "Mùi"
+   ],
+   "đắc": [
+    "Thìn",
+    "Tuất"
+   ],
+   "hãm": [
+    "Mão",
+    "Dậu",
+    "Dần",
+    "Thân",
+    "Tỵ",
+    "Hợi"
+   ]
+  }
+ },
+ "ghi_chu_ban_go": [
+  {
+   "sao": "Thái Âm",
+   "chi_tiet": "Dòng hãm địa bản gõ ghi «Dần, mẫu, Thìn, Tỵ, Ngọ»; «mẫu» đọc là Mão (đứng giữa Dần và Thìn, và là cung duy nhất còn thiếu của sao này)."
+  }
+ ]
+}

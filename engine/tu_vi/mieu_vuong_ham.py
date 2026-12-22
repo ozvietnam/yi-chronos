@@ -221,6 +221,31 @@ def muc_theo_hinh(star: str, branch: str) -> str | None:
     return _bang_theo_hinh().get(star, {}).get(_CHI_MA.get(branch, branch))
 
 
+_TAN_BIEN_CANDIDATES = [
+    ROOT / "embedded_data/tu_vi/do_sang_tan_bien.json",
+    ROOT / "data/tu_vi/do_sang_tan_bien.json",
+]
+SACH_CO_BANG = ("toan_thu", "tan_bien")   # mỗi sách một bảng, có nguồn từng ô (ADR-0010)
+
+
+@lru_cache(maxsize=1)
+def _bang_tan_bien() -> dict:
+    """{sao: {mã chi: tên mức}} theo «Tử Vi Đẩu Số Tân Biên» (Vân Đằng Thái Thứ Lang), trang 3–8."""
+    duong = next((p for p in _TAN_BIEN_CANDIDATES if p.exists()), None)
+    if duong is None:
+        return {}
+    d = json.loads(duong.read_text(encoding="utf-8"))
+    return {sao: {_CHI_MA[c]: muc for muc, ds in theo.items() for c in ds} for sao, theo in d["theo_sao"].items()}
+
+
+def muc_theo_sach(star: str, branch: str, sach: str = "toan_thu") -> str | None:
+    """Mức sáng của sao ở cung theo MỘT cuốn sách có nguồn: "toan_thu" (hình quyển 2) hoặc "tan_bien"."""
+    if sach not in SACH_CO_BANG:
+        raise ValueError(f"chưa có bảng độ sáng của sách: {sach}")
+    bang = _bang_theo_hinh() if sach == "toan_thu" else _bang_tan_bien()
+    return bang.get(star, {}).get(_CHI_MA.get(branch, branch))
+
+
 def nguon_hinh() -> dict:
     """Nơi lấy hình (sách, trang in, trang tệp, cách chép) để hiện kèm khi cần dẫn nguồn."""
     return dict(_load_hinh().get("nguon", {}))
@@ -234,17 +259,17 @@ def _nhom(muc: str | None) -> str:
     return "giua"
 
 
-def so_voi_bang_dang_dung() -> dict:
-    """So bảng đang dùng với hình trong sách, từng ô (14 sao × 12 cung).
+def so_voi_bang_dang_dung(sach: str = "toan_thu") -> dict:
+    """So bảng đang dùng với bảng của một cuốn sách, từng ô (14 sao × 12 cung).
 
-    Trả về số ô giống, khác, hình không ghi, và danh sách ô đảo hẳn sáng ↔ tối.
+    Trả về số ô giống, khác, sách không ghi, và danh sách ô đảo hẳn sáng ↔ tối.
     """
     cu = _load_table().get("table", {})
     giong = khac = khong_ghi = 0
     dao: list[dict] = []
     for sao, hang in cu.items():
         for chi, muc_cu in hang.items():
-            muc_hinh = muc_theo_hinh(sao, chi)
+            muc_hinh = muc_theo_sach(sao, chi, sach)
             if muc_hinh is None:
                 khong_ghi += 1
             elif muc_hinh == muc_cu:
@@ -254,3 +279,10 @@ def so_voi_bang_dang_dung() -> dict:
                 if {_nhom(muc_cu), _nhom(muc_hinh)} == {"sang", "toi"}:
                     dao.append({"sao": sao, "chi": chi, "dang_dung": muc_cu, "hinh": muc_hinh})
     return {"giong": giong, "khac": khac, "hinh_khong_ghi": khong_ghi, "dao_sang_toi": dao}
+
+
+def hai_sach_giong_nhau() -> tuple[int, int]:
+    """(số ô hai sách ghi cùng một mức, số ô cả hai sách đều ghi)."""
+    tt, tb = _bang_theo_hinh(), _bang_tan_bien()
+    chung = [(s, c) for s in tt for c in tt[s] if c in tb.get(s, {})]
+    return sum(1 for s, c in chung if tt[s][c] == tb[s][c]), len(chung)

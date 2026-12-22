@@ -2,8 +2,8 @@
 
 - **Ngày:** 2026-12-22 (đêm)
 - **Người/AI quyết:** CEO: "Gộp và làm tiếp theo kế hoạch em đưa ra. Dùng lá số của anh test…" · Claude làm
-- **Trạng thái:** đã làm trên nhánh `feat/tu-vi-cau-sach-hop-la`, chờ CEO cho gộp. Mục 3 (bảng độ sáng) mới làm phần
-  chép và đối chiếu; **đổi bảng mặc định chờ CEO quyết**.
+- **Trạng thái:** mục 1–2 đã gộp và đã lên máy chủ thật 22/12 (PR #88, `main` = `313702ed`). Mục 3: đã chép hai bảng có nguồn (hình Toàn Thư và
+  «Tử Vi Đẩu Số Tân Biên»); **đổi bảng mặc định chờ CEO chọn sách**.
 - **Liên quan:** [ADR-0009](0009-tu-vi-nam-am-lich-moi-cong-va-luat-trinh-bay.md) (đợt 1, đã gộp và đã lên máy chủ) ·
   [ADR-0005](0005-lop-tinh-hoa-trang-sao-cung.md) (trang tinh hoa) · [ADR-0007](0007-sach-co-hinh-ve-lai-hinh-truoc.md)
   (hình trước, chữ sau) · [báo cáo rà soát](../design/RA-SOAT-TU-VI-2026-12-22.md) mục 9–11
@@ -69,3 +69,19 @@ Sau đợt 1 còn ba việc khách vẫn gặp:
   Ách và Tử Tức trước khi trang tinh hoa lên màn hình.
 - Chưa giải quyết: nhãn phán "(hung)", "điểm cần lưu tâm" ở mục điểm nhấn; lời nhắc cho AI viết bài còn câu "tận dụng
   MỌI trích sách"; các ý kho ghi sao = Thiên Lương chỉ vì tên tác giả.
+
+## Bổ sung 2026-12-22 (đêm, sau khi CEO cho gộp): bảng của sách Việt và ba bộ sách chưa nối
+
+- **Bảng thứ hai có nguồn:** `data/tu_vi/do_sang_tan_bien.json`, chép từ «Tử Vi Đẩu Số Tân Biên» (Vân Đằng Thái Thứ Lang)
+  trang 3–8: đủ 168 ô, năm mức (miếu, vượng, đắc, bình, hãm). Tệp sách có lớp chữ; các dòng xuống hàng đã kiểm trên ảnh
+  trang 6–8. `mieu_vuong_ham.muc_theo_sach(sao, chi, sach)` đọc theo từng sách.
+- **Ba phép so:** bảng đang dùng giống Tân Biên 67 trên 168 ô, giống hình Toàn Thư 66 ô; hai sách giống nhau 54 trên 161
+  ô cùng ghi. Tức là bảng đang dùng không phải bản chép của sách nào, và hai sách khác nhau thật.
+- **Vì sao chưa tự đổi bảng:** luật của CEO là cổ văn trước (→ hình Toàn Thư), nhưng hình này có 7 ô bản in hỏng và bảy
+  mức mà mã chưa biết; khách Việt và phần lớn câu sách tiếng Việt trong kho lại nói theo cách gọi của Tân Biên. Chọn sách
+  nào cũng đổi nhãn độ sáng của khoảng 100 ô cho mọi khách. Đổi bảng sẽ là một PR riêng sau khi CEO chọn.
+- **Ba bộ "đã tách ý mà chưa tới bài luận" không phải do quên nối.** `cung_sao_mapping.build_mapping` chỉ nhận ý tách
+  theo khuôn chặt (có thẻ sao chủ ngữ, phạm vi tổ hợp, vị trí chi). Bộ Toàn Thư chữ Hán Q1-3-4 do máy tại chỗ tách
+  (7.056 ý nhưng chỉ 1.541 câu trích khác nhau, 1.214 câu có đủ thẻ sao và cung), Nguyệt Đồ có 546 câu như vậy, Tường Tế
+  không có thẻ nào. Đưa thẳng vào sẽ mang câu lặp và câu thiếu điều kiện trở lại. Việc cần làm là gắn lại thẻ theo khuôn
+  chặt rồi khử trùng, không phải thêm một dòng vào `SCHOOL_MAP`.

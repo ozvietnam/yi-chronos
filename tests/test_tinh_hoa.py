@@ -293,3 +293,40 @@ def test_rieng_la_nay_may_chon_theo_the_dieu_kien():
     md = ve_trang(trang_tot(), NL, None, (hien, giu))
     assert "Riêng lá này" in md and "#10" in md and "Tướng gặp Lộc Tồn" in md
     assert "dễ tai nạn" not in md and "#12" in md
+
+
+# ─── Cung nhạy cảm: Tật Ách, Tử Tức (Iron #9) ────────────────────────────────
+
+def test_cung_nhay_cam_o_nguoi_soan_viet_phai_ghi_ro_la_loi_sach():
+    """Ở Tật Ách / Tử Tức, câu nói chuyện thân thể hay con cái mà không ghi là lời sách thì máy chặn."""
+    tran = trang_tot(cung="tat_ach",
+                     mot_cau={"text": "Thiên Tướng ở Tật Ách có lực thủy thịnh, vì vậy dễ đau đầu, choáng và ảnh hưởng tới "
+                                      "thận cùng bàng quang của người này.", "atom_ids": [1, 2]})
+    chan = chan_o(kiem_trang(tran, NL))
+    assert {"Một câu", "Vận hành", "Điều kiện #1"} <= chan
+
+    ghi_ro = trang_tot(
+        cung="tat_ach",
+        mot_cau={"text": "Sách gắn Thiên Tướng ở Tật Ách với thận và bàng quang, vì sao này thuộc thủy; đây là chỗ sách "
+                         "dặn nên chăm sóc, không phải lời chẩn đoán.", "atom_ids": [1, 2]},
+        van_hanh={"text": "Theo sách, cấu hình này vận hành êm khi giữ nhịp nghỉ ngơi đều.", "atom_ids": [1]},
+        dieu_kien=[{"khi": "Khi Thiên Phủ hội chiếu", "thi": "Sách ghi rằng phần nền thể lực vững hơn.", "atom_ids": [4],
+                    "kiem": {"loai": "hoi_chieu", "sao": ["thien_phu"]}}])
+    assert not bi_chan(kiem_trang(ghi_ro, NL)), kiem_trang(ghi_ro, NL)
+
+
+def test_cung_thuong_khong_bi_luat_cung_nhay_cam():
+    assert not bi_chan(kiem_trang(trang_tot(), NL))
+    assert not bi_chan(kiem_trang(trang_tot(cung="tai_bach"), NL))
+
+
+def test_trang_cung_nhay_cam_co_loi_nhac_co_dinh_va_loi_dan_may_soan():
+    from engine.tinh_hoa.kiem import CUNG_NHAY_CAM
+    from engine.tinh_hoa.soan import loi_nhac
+    from engine.tinh_hoa.trinh_bay import ve_trang
+    for cung in ("tat_ach", "tu_tuc"):
+        assert CUNG_NHAY_CAM[cung] in ve_trang(trang_tot(cung=cung), NL)
+        assert "CUNG NHẠY CẢM" in loi_nhac(S, cung, NL)
+    assert "không phải chẩn đoán" in CUNG_NHAY_CAM["tat_ach"] and "thầy thuốc" in CUNG_NHAY_CAM["tat_ach"]
+    assert "CUNG NHẠY CẢM" not in loi_nhac(S, "menh", NL)
+    assert not any(v in ve_trang(trang_tot(), NL) for v in CUNG_NHAY_CAM.values())
