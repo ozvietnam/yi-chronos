@@ -76,3 +76,10 @@ def test_dau_hieu_trong_chu_ten_hinh_va_cum_dong_ngan():
     bang = m.dac_trung_chu("\n".join([day] * 10 + ["乾一", "兑二", "离三", "震四", "巽五"] + [day] * 3))
     assert bang["cum"] == 5 and m.nghi(bang) == ["ngắn"]
     assert m.nghi(m.dac_trung_chu("")) == []
+
+
+def test_dong_ten_hinh_tieng_viet_phai_co_so_dau_hoac_dung_rieng():
+    dai = "một dòng văn xuôi bình thường đủ dài để làm mốc so sánh độ dài của các dòng trong trang"
+    ten = m.dac_trung_chu(f"Hình 3\n{dai}\nBảng số 2\nLá số: ông Nguyễn Văn A\nSơ đồ\nHình như thế\nLá số này tốt\n{dai}")["ten"]
+    assert ten == ["Hình 3", "Bảng số 2", "Lá số: ông Nguyễn Văn A", "Sơ đồ"]
+    assert m.dac_trung_chu("图2-1\n先天八卦方位图说明文字比较长的一行用来做基准长度\n表一")["ten"] == ["图2-1", "表一"]  # sách chữ Hán không đổi

@@ -737,6 +737,57 @@ def lenh_song_ngu(a) -> int:
 
 
 
+# ---------------------------------------------------------------- neo cặp Hán – Hán Việt vào một cuốn chữ Hán đã đọc theo trang
+# Chữ phồn thể hay gặp trong tên sao, tên cung → chữ giản thể (sách chữ Hán trong kho là bản giản thể). Không có thư viện đổi chữ trong
+# môi trường nên bảng này chỉ phủ chữ của nghề; chữ ngoài bảng thì cặp ấy được báo «không gặp», không đoán.
+PHON_GIAN = dict(zip("祿機陰陽貞貪門軍殺輔鈴羅馬傷壽權財遷僕宮廟龍鳳閣鸞歲喪貫弔氣書帶臨養長絕時無會見沖對與為則發貴賤災禍離鄉剋虛華蓋鉞"
+                     "陣將軍衝紅鸞處孫雙體開關應歸讀號萬與慶習專",
+                     "禄机阴阳贞贪门军杀辅铃罗马伤寿权财迁仆宫庙龙凤阁鸾岁丧贯吊气书带临养长绝时无会见冲对与为则发贵贱灾祸离乡克虚华盖钺"
+                     "阵将军冲红鸾处孙双体开关应归读号万与庆习专"))
+
+
+def neo_han(cap: list[dict], trang: list[dict]) -> dict:
+    """Ghi vào từng cặp chỗ gặp chữ Hán của nó trong một cuốn chữ Hán: số lần, số trang, trang đầu. Trả về con số tổng."""
+    # bỏ khoảng trắng và dấu liệt kê «、»: bản in ngày nay chấm «机、月、同、梁» giữa các tên sao viết tắt
+    chu = [(t["trang_pdf"], re.sub(r"[\s、､]+", "", t.get("chu") or "")) for t in trang]
+    gap = qua_gian = 0
+    for r in cap:
+        dang = [r["han"]]
+        gian = "".join(PHON_GIAN.get(c, c) for c in r["han"])
+        if gian != r["han"]:
+            dang.append(gian)
+        tot = None
+        for d in dang:
+            so = so_trang = 0
+            dau = None
+            for p, t in chu:
+                k = t.count(d)
+                if k:
+                    so, so_trang, dau = so + k, so_trang + 1, dau if dau is not None else p
+            if so and (tot is None or so > tot["so_lan"]):
+                tot = {"so_lan": so, "so_trang": so_trang, "trang_dau": dau, **({"dang_gian": d} if d != r["han"] else {})}
+        r["neo_han"] = tot or {"so_lan": 0}
+        gap += bool(tot)
+        qua_gian += bool(tot and "dang_gian" in tot)
+    return {"so_cap": len(cap), "gap": gap, "trong_do_qua_dang_gian": qua_gian, "khong_gap": len(cap) - gap}
+
+
+def lenh_neo_han(a) -> int:
+    tep = a.ra / "han_viet.json"
+    kq = json.loads(tep.read_text(encoding="utf-8"))
+    nguon = a.kho / a.sach_han / "trang.jsonl"
+    tong = neo_han(kq["cap"], doc_trang(nguon))
+    chac = [r for r in kq["cap"] if r["loai"] == "tu" and r["tu_kiem"] == "am_khop"]
+    tong["tu_chac_gap"] = sum(1 for r in chac if r["neo_han"]["so_lan"])
+    tong["tu_chac"] = len(chac)
+    kq["neo_han"] = {"sach": a.sach_han, "ghi_chu": "Mỗi cặp có khoá `neo_han`: số lần và trang đầu gặp chữ Hán ấy trong cuốn chữ Hán này "
+                     "(bản máy đọc theo trang, trang tính theo tệp PDF). Cặp viết phồn thể thì thử thêm dạng giản thể theo bảng chữ của nghề. "
+                     "«Không gặp» chưa có nghĩa là cặp sai: có thể chữ ấy không thuộc cuốn này hoặc nằm ngoài bảng đổi chữ.", **tong}
+    tep.write_text(json.dumps(kq, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps(kq["neo_han"] | {"ghi_chu": "…"}, ensure_ascii=False))
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     con = ap.add_subparsers(dest="viec", required=True)
@@ -762,6 +813,11 @@ def main() -> int:
     g.add_argument("--it-nhat", type=int, default=8)
     g.add_argument("--chat", type=float, default=0.5)
     g.set_defaults(ham=lenh_song_ngu)
+    n = con.add_parser("neo-han", help="ghi vào từng cặp Hán – Hán Việt chỗ gặp nó trong một cuốn chữ Hán đã đọc (chạy sau song-ngu)")
+    n.add_argument("--kho", type=Path, default=GOC / "data/yi_publishing/doc_gg")
+    n.add_argument("--sach-han", default="tuvidauso-zh", help="tên thư mục cuốn chữ Hán")
+    n.add_argument("--ra", type=Path, default=GOC / "data/tu_dien_co_nguon")
+    n.set_defaults(ham=lenh_neo_han)
     a = ap.parse_args()
     return a.ham(a)
 

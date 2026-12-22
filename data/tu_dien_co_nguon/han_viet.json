@@ -803,7 +803,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 18
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 39,
+    "so_trang": 27,
+    "trang_dau": 27
+   }
   },
   {
    "han": "紫微",
@@ -818,7 +823,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 26
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 444,
+    "so_trang": 230,
+    "trang_dau": 1
+   }
   },
   {
    "han": "夫妻",
@@ -832,6 +842,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 149
+   },
+   "neo_han": {
+    "so_lan": 21,
+    "so_trang": 15,
+    "trang_dau": 26
    }
   },
   {
@@ -846,6 +861,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 244
+   },
+   "neo_han": {
+    "so_lan": 74,
+    "so_trang": 49,
+    "trang_dau": 13
    }
   },
   {
@@ -861,7 +881,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 64
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 194,
+    "so_trang": 98,
+    "trang_dau": 18
+   }
   },
   {
    "han": "化权",
@@ -876,7 +901,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 64
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 19,
+    "so_trang": 18,
+    "trang_dau": 27
+   }
   },
   {
    "han": "父母",
@@ -890,6 +920,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 32
+   },
+   "neo_han": {
+    "so_lan": 159,
+    "so_trang": 94,
+    "trang_dau": 18
    }
   },
   {
@@ -904,6 +939,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 129
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -919,7 +957,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 102
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 134,
+    "so_trang": 73,
+    "trang_dau": 18
+   }
   },
   {
    "han": "贪狼",
@@ -934,7 +977,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 73
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 168,
+    "so_trang": 85,
+    "trang_dau": 18
+   }
   },
   {
    "han": "廉贞",
@@ -949,7 +997,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 84
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 172,
+    "so_trang": 79,
+    "trang_dau": 18
+   }
   },
   {
    "han": "疾厄",
@@ -963,6 +1016,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 55
+   },
+   "neo_han": {
+    "so_lan": 107,
+    "so_trang": 81,
+    "trang_dau": 13
    }
   },
   {
@@ -977,6 +1035,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 18
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 282
    }
   },
   {
@@ -992,7 +1055,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 223
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 13,
+    "so_trang": 12,
+    "trang_dau": 40
+   }
   },
   {
    "han": "太阴",
@@ -1007,7 +1075,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 55
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 156,
+    "so_trang": 72,
+    "trang_dau": 18
+   }
   },
   {
    "han": "昌曲",
@@ -1021,6 +1094,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 55
+   },
+   "neo_han": {
+    "so_lan": 156,
+    "so_trang": 93,
+    "trang_dau": 21
    }
   },
   {
@@ -1035,6 +1113,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 239
+   },
+   "neo_han": {
+    "so_lan": 104,
+    "so_trang": 73,
+    "trang_dau": 13
    }
   },
   {
@@ -1049,6 +1132,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 55
+   },
+   "neo_han": {
+    "so_lan": 175,
+    "so_trang": 48,
+    "trang_dau": 21
    }
   },
   {
@@ -1063,6 +1151,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 55
+   },
+   "neo_han": {
+    "so_lan": 117,
+    "so_trang": 74,
+    "trang_dau": 11
    }
   },
   {
@@ -1077,6 +1170,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 32
+   },
+   "neo_han": {
+    "so_lan": 117,
+    "so_trang": 82,
+    "trang_dau": 13
    }
   },
   {
@@ -1092,7 +1190,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 118
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 111,
+    "so_trang": 60,
+    "trang_dau": 18
+   }
   },
   {
    "han": "巨门",
@@ -1107,7 +1210,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 55
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 134,
+    "so_trang": 67,
+    "trang_dau": 19
+   }
   },
   {
    "han": "子女",
@@ -1121,6 +1229,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 222
+   },
+   "neo_han": {
+    "so_lan": 94,
+    "so_trang": 62,
+    "trang_dau": 13
    }
   },
   {
@@ -1135,6 +1248,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 248
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 1,
+    "trang_dau": 138
    }
   },
   {
@@ -1149,6 +1267,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 26
+   },
+   "neo_han": {
+    "so_lan": 175,
+    "so_trang": 93,
+    "trang_dau": 13
    }
   },
   {
@@ -1163,6 +1286,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 55
+   },
+   "neo_han": {
+    "so_lan": 179,
+    "so_trang": 112,
+    "trang_dau": 21
    }
   },
   {
@@ -1178,7 +1306,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 102
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 124,
+    "so_trang": 71,
+    "trang_dau": 19
+   }
   },
   {
    "han": "破军",
@@ -1193,7 +1326,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 84
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 153,
+    "so_trang": 87,
+    "trang_dau": 17
+   }
   },
   {
    "han": "天同",
@@ -1208,7 +1346,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 117
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 129,
+    "so_trang": 72,
+    "trang_dau": 18
+   }
   },
   {
    "han": "七杀",
@@ -1223,7 +1366,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 55
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 177,
+    "so_trang": 93,
+    "trang_dau": 14
+   }
   },
   {
    "han": "擎羊",
@@ -1238,7 +1386,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 192
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 118,
+    "so_trang": 79,
+    "trang_dau": 11
+   }
   },
   {
    "han": "例如",
@@ -1252,6 +1405,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 222
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -1267,7 +1423,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 125
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 133,
+    "so_trang": 82,
+    "trang_dau": 12
+   }
   },
   {
    "han": "福德",
@@ -1281,6 +1442,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 32
+   },
+   "neo_han": {
+    "so_lan": 92,
+    "so_trang": 69,
+    "trang_dau": 13
    }
   },
   {
@@ -1295,6 +1461,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 111
+   },
+   "neo_han": {
+    "so_lan": 65,
+    "so_trang": 49,
+    "trang_dau": 13
    }
   },
   {
@@ -1309,6 +1480,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 249
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -1323,6 +1497,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 64
+   },
+   "neo_han": {
+    "so_lan": 258,
+    "so_trang": 86,
+    "trang_dau": 11
    }
   },
   {
@@ -1338,7 +1517,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 470
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 48,
+    "so_trang": 32,
+    "trang_dau": 11
+   }
   },
   {
    "han": "化科入",
@@ -1352,6 +1536,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 249
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -1366,6 +1553,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 289
+   },
+   "neo_han": {
+    "so_lan": 163,
+    "so_trang": 104,
+    "trang_dau": 11
    }
   },
   {
@@ -1380,6 +1572,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 55
+   },
+   "neo_han": {
+    "so_lan": 52,
+    "so_trang": 38,
+    "trang_dau": 22
    }
   },
   {
@@ -1394,6 +1591,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 64
+   },
+   "neo_han": {
+    "so_lan": 88,
+    "so_trang": 59,
+    "trang_dau": 11
    }
   },
   {
@@ -1408,6 +1610,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 188
+   },
+   "neo_han": {
+    "so_lan": 43,
+    "so_trang": 33,
+    "trang_dau": 11
    }
   },
   {
@@ -1423,7 +1630,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 118
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 130,
+    "so_trang": 83,
+    "trang_dau": 19
+   }
   },
   {
    "han": "奴仆",
@@ -1437,6 +1649,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 243
+   },
+   "neo_han": {
+    "so_lan": 38,
+    "so_trang": 30,
+    "trang_dau": 13
    }
   },
   {
@@ -1451,6 +1668,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 120
+   },
+   "neo_han": {
+    "so_lan": 68,
+    "so_trang": 54,
+    "trang_dau": 35
    }
   },
   {
@@ -1465,6 +1687,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 222
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 268
    }
   },
   {
@@ -1480,7 +1707,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 141
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 28,
+    "so_trang": 20,
+    "trang_dau": 43
+   }
   },
   {
    "han": "权禄",
@@ -1494,6 +1726,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 248
+   },
+   "neo_han": {
+    "so_lan": 88,
+    "so_trang": 55,
+    "trang_dau": 19
    }
   },
   {
@@ -1508,6 +1745,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 398
+   },
+   "neo_han": {
+    "so_lan": 45,
+    "so_trang": 29,
+    "trang_dau": 11
    }
   },
   {
@@ -1522,6 +1764,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 16
+   },
+   "neo_han": {
+    "so_lan": 93,
+    "so_trang": 57,
+    "trang_dau": 5
    }
   },
   {
@@ -1536,6 +1783,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 516
+   },
+   "neo_han": {
+    "so_lan": 76,
+    "so_trang": 54,
+    "trang_dau": 24
    }
   },
   {
@@ -1550,6 +1802,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 516
+   },
+   "neo_han": {
+    "so_lan": 59,
+    "so_trang": 42,
+    "trang_dau": 23
    }
   },
   {
@@ -1564,6 +1821,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 256
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -1578,6 +1838,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 144
+   },
+   "neo_han": {
+    "so_lan": 23,
+    "so_trang": 14,
+    "trang_dau": 11
    }
   },
   {
@@ -1592,6 +1857,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 18
+   },
+   "neo_han": {
+    "so_lan": 26,
+    "so_trang": 23,
+    "trang_dau": 17
    }
   },
   {
@@ -1606,6 +1876,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 38
+   },
+   "neo_han": {
+    "so_lan": 111,
+    "so_trang": 49,
+    "trang_dau": 11
    }
   },
   {
@@ -1620,6 +1895,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 248
+   },
+   "neo_han": {
+    "so_lan": 37,
+    "so_trang": 27,
+    "trang_dau": 23
    }
   },
   {
@@ -1634,6 +1914,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 450
+   },
+   "neo_han": {
+    "so_lan": 32,
+    "so_trang": 30,
+    "trang_dau": 24
    }
   },
   {
@@ -1649,7 +1934,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 468
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 47,
+    "so_trang": 30,
+    "trang_dau": 12
+   }
   },
   {
    "han": "四煞空劫",
@@ -1663,6 +1953,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 1
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -1677,6 +1970,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 84
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 46
    }
   },
   {
@@ -1691,6 +1989,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 117
+   },
+   "neo_han": {
+    "so_lan": 46,
+    "so_trang": 16,
+    "trang_dau": 13
    }
   },
   {
@@ -1705,6 +2008,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 192
+   },
+   "neo_han": {
+    "so_lan": 9,
+    "so_trang": 6,
+    "trang_dau": 19
    }
   },
   {
@@ -1719,6 +2027,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 35
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -1733,6 +2044,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 35
+   },
+   "neo_han": {
+    "so_lan": 6,
+    "so_trang": 6,
+    "trang_dau": 28
    }
   },
   {
@@ -1748,7 +2064,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 84
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 31,
+    "so_trang": 18,
+    "trang_dau": 11
+   }
   },
   {
    "han": "天喜",
@@ -1763,7 +2084,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 192
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 8,
+    "so_trang": 7,
+    "trang_dau": 12
+   }
   },
   {
    "han": "武曲化",
@@ -1777,6 +2103,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 64
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 85
    }
   },
   {
@@ -1791,6 +2122,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 217
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 57
    }
   },
   {
@@ -1805,6 +2141,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 192
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -1819,6 +2158,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 248
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -1833,6 +2175,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 120
+   },
+   "neo_han": {
+    "so_lan": 3,
+    "so_trang": 3,
+    "trang_dau": 23
    }
   },
   {
@@ -1847,6 +2194,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 147
+   },
+   "neo_han": {
+    "so_lan": 4,
+    "so_trang": 4,
+    "trang_dau": 85
    }
   },
   {
@@ -1861,6 +2213,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 439
+   },
+   "neo_han": {
+    "so_lan": 8,
+    "so_trang": 7,
+    "trang_dau": 27
    }
   },
   {
@@ -1875,6 +2232,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 74
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -1889,6 +2249,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 55
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 30
    }
   },
   {
@@ -1904,7 +2269,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 111
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 1,
+    "trang_dau": 297
+   }
   },
   {
    "han": "破碎",
@@ -1918,6 +2288,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 192
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -1932,6 +2305,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 244
+   },
+   "neo_han": {
+    "so_lan": 7,
+    "so_trang": 4,
+    "trang_dau": 33
    }
   },
   {
@@ -1946,6 +2324,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 268
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -1960,6 +2341,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 500
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 56
    }
   },
   {
@@ -1974,6 +2360,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 70
+   },
+   "neo_han": {
+    "so_lan": 15,
+    "so_trang": 11,
+    "trang_dau": 11
    }
   },
   {
@@ -1988,6 +2379,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 55
+   },
+   "neo_han": {
+    "so_lan": 5,
+    "so_trang": 4,
+    "trang_dau": 48
    }
   },
   {
@@ -2002,6 +2398,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 399
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2016,6 +2415,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 70
+   },
+   "neo_han": {
+    "so_lan": 36,
+    "so_trang": 29,
+    "trang_dau": 11
    }
   },
   {
@@ -2030,6 +2434,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 102
+   },
+   "neo_han": {
+    "so_lan": 36,
+    "so_trang": 21,
+    "trang_dau": 11
    }
   },
   {
@@ -2044,6 +2453,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 248
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2059,7 +2471,12 @@
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 35
    },
-   "doi_chieu_tu_dien": "khac: Địa Không"
+   "doi_chieu_tu_dien": "khac: Địa Không",
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 213
+   }
   },
   {
    "han": "天虚",
@@ -2073,6 +2490,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 102
+   },
+   "neo_han": {
+    "so_lan": 34,
+    "so_trang": 22,
+    "trang_dau": 11
    }
   },
   {
@@ -2087,6 +2509,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 119
+   },
+   "neo_han": {
+    "so_lan": 3,
+    "so_trang": 3,
+    "trang_dau": 26
    }
   },
   {
@@ -2101,6 +2528,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 295
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2115,6 +2545,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 511
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 46
    }
   },
   {
@@ -2129,6 +2564,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 513
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2144,7 +2582,12 @@
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 6
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 61
+   }
   },
   {
    "han": "孤辰",
@@ -2159,7 +2602,12 @@
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 11
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 34
+   }
   },
   {
    "han": "庙旺而化",
@@ -2173,6 +2621,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 117
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2187,6 +2638,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 495
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 79
    }
   },
   {
@@ -2201,6 +2657,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 3
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2215,6 +2674,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 4
+   },
+   "neo_han": {
+    "so_lan": 5,
+    "so_trang": 5,
+    "trang_dau": 92
    }
   },
   {
@@ -2229,6 +2693,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 5
+   },
+   "neo_han": {
+    "so_lan": 6,
+    "so_trang": 6,
+    "trang_dau": 47
    }
   },
   {
@@ -2243,6 +2712,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 35
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2257,6 +2729,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 35
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2271,6 +2746,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 42
+   },
+   "neo_han": {
+    "so_lan": 27,
+    "so_trang": 17,
+    "trang_dau": 272
    }
   },
   {
@@ -2285,6 +2765,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 439
+   },
+   "neo_han": {
+    "so_lan": 12,
+    "so_trang": 6,
+    "trang_dau": 35
    }
   },
   {
@@ -2299,6 +2784,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 468
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 92
    }
   },
   {
@@ -2313,6 +2803,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 83
+   },
+   "neo_han": {
+    "so_lan": 3,
+    "so_trang": 3,
+    "trang_dau": 111
    }
   },
   {
@@ -2327,6 +2822,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 8
+   },
+   "neo_han": {
+    "so_lan": 15,
+    "so_trang": 13,
+    "trang_dau": 12
    }
   },
   {
@@ -2341,6 +2841,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 41
+   },
+   "neo_han": {
+    "so_lan": 3,
+    "so_trang": 3,
+    "trang_dau": 61
    }
   },
   {
@@ -2355,6 +2860,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 52
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 241
    }
   },
   {
@@ -2369,6 +2879,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 64
+   },
+   "neo_han": {
+    "so_lan": 7,
+    "so_trang": 6,
+    "trang_dau": 36
    }
   },
   {
@@ -2383,6 +2898,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 64
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 103
    }
   },
   {
@@ -2397,6 +2917,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 119
+   },
+   "neo_han": {
+    "so_lan": 6,
+    "so_trang": 4,
+    "trang_dau": 103
    }
   },
   {
@@ -2411,6 +2936,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 188
+   },
+   "neo_han": {
+    "so_lan": 3,
+    "so_trang": 3,
+    "trang_dau": 18
    }
   },
   {
@@ -2425,6 +2955,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 235
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 5
    }
   },
   {
@@ -2439,6 +2974,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 425
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2453,6 +2991,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 4
+   },
+   "neo_han": {
+    "so_lan": 4,
+    "so_trang": 4,
+    "trang_dau": 92
    }
   },
   {
@@ -2467,6 +3010,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 4
+   },
+   "neo_han": {
+    "so_lan": 4,
+    "so_trang": 4,
+    "trang_dau": 50
    }
   },
   {
@@ -2481,6 +3029,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 34
+   },
+   "neo_han": {
+    "so_lan": 175,
+    "so_trang": 44,
+    "trang_dau": 23
    }
   },
   {
@@ -2495,6 +3048,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 40
+   },
+   "neo_han": {
+    "so_lan": 4,
+    "so_trang": 4,
+    "trang_dau": 48
    }
   },
   {
@@ -2509,6 +3067,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 85
+   },
+   "neo_han": {
+    "so_lan": 5,
+    "so_trang": 3,
+    "trang_dau": 11
    }
   },
   {
@@ -2523,6 +3086,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 43
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2537,6 +3103,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 43
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 58
    }
   },
   {
@@ -2551,6 +3122,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 45
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 226
    }
   },
   {
@@ -2565,6 +3141,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 249
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2579,6 +3158,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 368
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2593,6 +3175,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 399
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2607,6 +3192,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 450
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 32
    }
   },
   {
@@ -2621,6 +3211,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 484
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 122
    }
   },
   {
@@ -2635,6 +3230,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 5
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 92
    }
   },
   {
@@ -2649,6 +3249,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 9
+   },
+   "neo_han": {
+    "so_lan": 5,
+    "so_trang": 4,
+    "trang_dau": 168
    }
   },
   {
@@ -2663,6 +3268,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 39
+   },
+   "neo_han": {
+    "so_lan": 20,
+    "so_trang": 13,
+    "trang_dau": 25
    }
   },
   {
@@ -2677,6 +3287,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 85
+   },
+   "neo_han": {
+    "so_lan": 6,
+    "so_trang": 4,
+    "trang_dau": 11
    }
   },
   {
@@ -2691,6 +3306,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 36
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2705,6 +3323,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 119
+   },
+   "neo_han": {
+    "so_lan": 7,
+    "so_trang": 7,
+    "trang_dau": 51
    }
   },
   {
@@ -2719,6 +3342,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 120
+   },
+   "neo_han": {
+    "so_lan": 3,
+    "so_trang": 3,
+    "trang_dau": 34
    }
   },
   {
@@ -2733,6 +3361,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 126
+   },
+   "neo_han": {
+    "so_lan": 6,
+    "so_trang": 6,
+    "trang_dau": 72
    }
   },
   {
@@ -2747,6 +3380,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 368
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2761,6 +3397,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 497
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2775,6 +3414,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 7
+   },
+   "neo_han": {
+    "so_lan": 5,
+    "so_trang": 4,
+    "trang_dau": 53
    }
   },
   {
@@ -2789,6 +3433,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 7
+   },
+   "neo_han": {
+    "so_lan": 3,
+    "so_trang": 3,
+    "trang_dau": 71
    }
   },
   {
@@ -2803,6 +3452,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 46
+   },
+   "neo_han": {
+    "so_lan": 5,
+    "so_trang": 4,
+    "trang_dau": 24
    }
   },
   {
@@ -2817,6 +3471,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 111
+   },
+   "neo_han": {
+    "so_lan": 13,
+    "so_trang": 8,
+    "trang_dau": 12
    }
   },
   {
@@ -2831,6 +3490,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 38
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2845,6 +3507,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 39
+   },
+   "neo_han": {
+    "so_lan": 23,
+    "so_trang": 17,
+    "trang_dau": 42
    }
   },
   {
@@ -2859,6 +3526,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 48
+   },
+   "neo_han": {
+    "so_lan": 23,
+    "so_trang": 15,
+    "trang_dau": 250
    }
   },
   {
@@ -2873,6 +3545,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 55
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 85
    }
   },
   {
@@ -2887,6 +3564,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 117
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2901,6 +3581,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 118
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2915,6 +3598,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 118
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2929,6 +3615,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 123
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 144
    }
   },
   {
@@ -2943,6 +3634,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 136
+   },
+   "neo_han": {
+    "so_lan": 4,
+    "so_trang": 3,
+    "trang_dau": 12
    }
   },
   {
@@ -2957,6 +3653,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 149
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 196
    }
   },
   {
@@ -2971,6 +3672,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 217
+   },
+   "neo_han": {
+    "so_lan": 3,
+    "so_trang": 2,
+    "trang_dau": 12
    }
   },
   {
@@ -2985,6 +3691,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 264
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -2999,6 +3708,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 393
+   },
+   "neo_han": {
+    "so_lan": 3,
+    "so_trang": 3,
+    "trang_dau": 210
    }
   },
   {
@@ -3013,6 +3727,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 426
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3027,6 +3744,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 486
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 46
    }
   },
   {
@@ -3041,6 +3763,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 1
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3055,6 +3780,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 5
+   },
+   "neo_han": {
+    "so_lan": 3,
+    "so_trang": 3,
+    "trang_dau": 23
    }
   },
   {
@@ -3069,6 +3799,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 8
+   },
+   "neo_han": {
+    "so_lan": 6,
+    "so_trang": 4,
+    "trang_dau": 71
    }
   },
   {
@@ -3083,6 +3818,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 8
+   },
+   "neo_han": {
+    "so_lan": 12,
+    "so_trang": 8,
+    "trang_dau": 20
    }
   },
   {
@@ -3097,6 +3837,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 10
+   },
+   "neo_han": {
+    "so_lan": 6,
+    "so_trang": 5,
+    "trang_dau": 47
    }
   },
   {
@@ -3111,6 +3856,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 10
+   },
+   "neo_han": {
+    "so_lan": 7,
+    "so_trang": 7,
+    "trang_dau": 58
    }
   },
   {
@@ -3125,6 +3875,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 46
+   },
+   "neo_han": {
+    "so_lan": 12,
+    "so_trang": 8,
+    "trang_dau": 145
    }
   },
   {
@@ -3139,6 +3894,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 71
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 120
    }
   },
   {
@@ -3153,6 +3913,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 1
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3167,6 +3930,9 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 131
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3182,7 +3948,12 @@
     "sach": "tvdstt2",
     "trang_pdf": 111
    },
-   "doi_chieu_tu_dien": "khop"
+   "doi_chieu_tu_dien": "khop",
+   "neo_han": {
+    "so_lan": 3,
+    "so_trang": 3,
+    "trang_dau": 12
+   }
   },
   {
    "han": "阳梁",
@@ -3196,6 +3967,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 121
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 125
    }
   },
   {
@@ -3210,6 +3986,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 138
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3224,6 +4003,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 225
+   },
+   "neo_han": {
+    "so_lan": 8,
+    "so_trang": 8,
+    "trang_dau": 5
    }
   },
   {
@@ -3238,6 +4022,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 266
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3252,6 +4039,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 411
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3266,6 +4056,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 614
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3280,6 +4073,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 1
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3294,6 +4090,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 8
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 173
    }
   },
   {
@@ -3308,6 +4109,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 28
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3322,6 +4126,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 83
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3336,6 +4143,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 98
+   },
+   "neo_han": {
+    "so_lan": 10,
+    "so_trang": 9,
+    "trang_dau": 28
    }
   },
   {
@@ -3350,6 +4162,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 31
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3364,6 +4179,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 37
+   },
+   "neo_han": {
+    "so_lan": 4,
+    "so_trang": 3,
+    "trang_dau": 12
    }
   },
   {
@@ -3378,6 +4198,11 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 237
+   },
+   "neo_han": {
+    "so_lan": 13,
+    "so_trang": 13,
+    "trang_dau": 29
    }
   },
   {
@@ -3392,6 +4217,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 118
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3406,6 +4234,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 119
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3420,6 +4251,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 121
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3434,6 +4268,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 127
+   },
+   "neo_han": {
+    "so_lan": 9,
+    "so_trang": 7,
+    "trang_dau": 58
    }
   },
   {
@@ -3448,6 +4287,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 225
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3462,6 +4304,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 257
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3476,6 +4321,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 264
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3490,6 +4338,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 269
+   },
+   "neo_han": {
+    "so_lan": 4,
+    "so_trang": 4,
+    "trang_dau": 137
    }
   },
   {
@@ -3504,6 +4357,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 407
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3518,6 +4374,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 415
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3532,6 +4391,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 476
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3546,6 +4408,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 484
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3560,6 +4425,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 500
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 56
    }
   },
   {
@@ -3574,6 +4444,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 573
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3588,6 +4461,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 4
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 57
    }
   },
   {
@@ -3602,6 +4480,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 9
+   },
+   "neo_han": {
+    "so_lan": 5,
+    "so_trang": 5,
+    "trang_dau": 63
    }
   },
   {
@@ -3616,6 +4499,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 9
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 174
    }
   },
   {
@@ -3630,6 +4518,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 13
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3644,6 +4535,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 50
+   },
+   "neo_han": {
+    "so_lan": 120,
+    "so_trang": 28,
+    "trang_dau": 39
    }
   },
   {
@@ -3658,6 +4554,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 68
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3672,6 +4571,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 74
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3686,6 +4588,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 74
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3700,6 +4605,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 91
+   },
+   "neo_han": {
+    "so_lan": 43,
+    "so_trang": 23,
+    "trang_dau": 26
    }
   },
   {
@@ -3714,6 +4624,11 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 97
+   },
+   "neo_han": {
+    "so_lan": 8,
+    "so_trang": 8,
+    "trang_dau": 55
    }
   },
   {
@@ -3728,6 +4643,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 18
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 147
    }
   },
   {
@@ -3742,6 +4662,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 131
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3756,6 +4679,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 225
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3770,6 +4696,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 225
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3784,6 +4713,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 225
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3798,6 +4730,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 251
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3812,6 +4747,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 259
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3826,6 +4764,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 264
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3840,6 +4781,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 290
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3854,6 +4798,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 300
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3868,6 +4815,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 408
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3882,6 +4832,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 413
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3896,6 +4849,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 429
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3910,6 +4866,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 439
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 35
    }
   },
   {
@@ -3924,6 +4885,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 497
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3938,6 +4902,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 1
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3952,6 +4919,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 5
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -3966,6 +4936,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 6
+   },
+   "neo_han": {
+    "so_lan": 4,
+    "so_trang": 4,
+    "trang_dau": 47
    }
   },
   {
@@ -3980,6 +4955,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 52
+   },
+   "neo_han": {
+    "so_lan": 10,
+    "so_trang": 7,
+    "trang_dau": 145
    }
   },
   {
@@ -3994,6 +4974,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 62
+   },
+   "neo_han": {
+    "so_lan": 8,
+    "so_trang": 8,
+    "trang_dau": 28
    }
   },
   {
@@ -4008,6 +4993,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 13
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 50
    }
   },
   {
@@ -4022,6 +5012,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 20
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4036,6 +5029,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 41
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4050,6 +5046,9 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 133
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4064,6 +5063,9 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 183
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4078,6 +5080,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 119
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4092,6 +5097,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 120
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4106,6 +5114,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 121
+   },
+   "neo_han": {
+    "so_lan": 13,
+    "so_trang": 8,
+    "trang_dau": 52
    }
   },
   {
@@ -4120,6 +5133,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 259
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4134,6 +5150,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 263
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4148,6 +5167,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 287
+   },
+   "neo_han": {
+    "so_lan": 4,
+    "so_trang": 2,
+    "trang_dau": 63
    }
   },
   {
@@ -4162,6 +5186,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 396
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4176,6 +5203,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 415
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4190,6 +5220,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 470
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 114
    }
   },
   {
@@ -4204,6 +5239,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 521
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4218,6 +5256,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 573
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4232,6 +5273,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 4
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 1,
+    "trang_dau": 180
    }
   },
   {
@@ -4246,6 +5292,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 5
+   },
+   "neo_han": {
+    "so_lan": 4,
+    "so_trang": 4,
+    "trang_dau": 146
    }
   },
   {
@@ -4260,6 +5311,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 6
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4274,6 +5328,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 7
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 173
    }
   },
   {
@@ -4288,6 +5347,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 7
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 53
    }
   },
   {
@@ -4302,6 +5366,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 9
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 175
    }
   },
   {
@@ -4316,6 +5385,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 22
+   },
+   "neo_han": {
+    "so_lan": 12,
+    "so_trang": 9,
+    "trang_dau": 107
    }
   },
   {
@@ -4330,6 +5404,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 30
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4344,6 +5421,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 58
+   },
+   "neo_han": {
+    "so_lan": 8,
+    "so_trang": 8,
+    "trang_dau": 37
    }
   },
   {
@@ -4358,6 +5440,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 91
+   },
+   "neo_han": {
+    "so_lan": 43,
+    "so_trang": 23,
+    "trang_dau": 26
    }
   },
   {
@@ -4372,6 +5459,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 106
+   },
+   "neo_han": {
+    "so_lan": 5,
+    "so_trang": 4,
+    "trang_dau": 19
    }
   },
   {
@@ -4386,6 +5478,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 48
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 169
    }
   },
   {
@@ -4400,6 +5497,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 51
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4414,6 +5514,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 52
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4428,6 +5531,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 53
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4442,6 +5548,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 53
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4456,6 +5565,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 54
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4470,6 +5582,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 54
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4484,6 +5599,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 55
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4498,6 +5616,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 56
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4512,6 +5633,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 56
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4526,6 +5650,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 57
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4540,6 +5667,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 58
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4554,6 +5684,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 58
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4568,6 +5701,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 59
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4582,6 +5718,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 60
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4596,6 +5735,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 60
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4610,6 +5752,11 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 2
+   },
+   "neo_han": {
+    "so_lan": 7,
+    "so_trang": 4,
+    "trang_dau": 4
    }
   },
   {
@@ -4624,6 +5771,11 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 87
+   },
+   "neo_han": {
+    "so_lan": 5,
+    "so_trang": 1,
+    "trang_dau": 165
    }
   },
   {
@@ -4638,6 +5790,11 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 87
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 165
    }
   },
   {
@@ -4652,6 +5809,9 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 195
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4666,6 +5826,9 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 240
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4680,6 +5843,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 26
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4694,6 +5860,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 55
+   },
+   "neo_han": {
+    "so_lan": 9,
+    "so_trang": 9,
+    "trang_dau": 40
    }
   },
   {
@@ -4708,6 +5879,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 64
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 154
    }
   },
   {
@@ -4722,6 +5898,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 119
+   },
+   "neo_han": {
+    "so_lan": 6,
+    "so_trang": 6,
+    "trang_dau": 48
    }
   },
   {
@@ -4736,6 +5917,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 120
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 1,
+    "trang_dau": 56
    }
   },
   {
@@ -4750,6 +5936,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 121
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 33
    }
   },
   {
@@ -4764,6 +5955,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 121
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4778,6 +5972,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 123
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4792,6 +5989,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 127
+   },
+   "neo_han": {
+    "so_lan": 6,
+    "so_trang": 5,
+    "trang_dau": 58
    }
   },
   {
@@ -4806,6 +6008,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 217
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 57
    }
   },
   {
@@ -4820,6 +6027,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 222
+   },
+   "neo_han": {
+    "so_lan": 6,
+    "so_trang": 5,
+    "trang_dau": 28
    }
   },
   {
@@ -4834,6 +6046,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 226
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 45
    }
   },
   {
@@ -4848,6 +6065,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 226
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 308
    }
   },
   {
@@ -4862,6 +6084,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 242
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4876,6 +6101,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 286
+   },
+   "neo_han": {
+    "so_lan": 3,
+    "so_trang": 3,
+    "trang_dau": 92
    }
   },
   {
@@ -4890,6 +6120,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 287
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4904,6 +6137,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 288
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 128
    }
   },
   {
@@ -4918,6 +6156,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 410
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4932,6 +6173,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 416
+   },
+   "neo_han": {
+    "so_lan": 4,
+    "so_trang": 4,
+    "trang_dau": 18
    }
   },
   {
@@ -4946,6 +6192,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 426
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 54
    }
   },
   {
@@ -4960,6 +6211,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 434
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 53
    }
   },
   {
@@ -4974,6 +6230,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 438
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -4988,6 +6247,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 449
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5002,6 +6264,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 461
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5016,6 +6281,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 539
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 22
    }
   },
   {
@@ -5030,6 +6300,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 547
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5044,6 +6317,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 616
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5058,6 +6334,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 2
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 151
    }
   },
   {
@@ -5072,6 +6353,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 4
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 157
    }
   },
   {
@@ -5086,6 +6372,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 6
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 34
    }
   },
   {
@@ -5100,6 +6391,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 12
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5114,6 +6408,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 13
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 114
    }
   },
   {
@@ -5128,6 +6427,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 15
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5142,6 +6444,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 49
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 46
    }
   },
   {
@@ -5156,6 +6463,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 56
+   },
+   "neo_han": {
+    "so_lan": 8,
+    "so_trang": 6,
+    "trang_dau": 52
    }
   },
   {
@@ -5170,6 +6482,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 76
+   },
+   "neo_han": {
+    "so_lan": 3,
+    "so_trang": 3,
+    "trang_dau": 46
    }
   },
   {
@@ -5184,6 +6501,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 77
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5198,6 +6518,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 85
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 30
    }
   },
   {
@@ -5212,6 +6537,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 85
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5226,6 +6554,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 98
+   },
+   "neo_han": {
+    "so_lan": 26,
+    "so_trang": 17,
+    "trang_dau": 28
    }
   },
   {
@@ -5240,6 +6573,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 101
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5254,6 +6590,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 14
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 184
    }
   },
   {
@@ -5268,6 +6609,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 16
+   },
+   "neo_han": {
+    "so_lan": 7,
+    "so_trang": 6,
+    "trang_dau": 18
    }
   },
   {
@@ -5282,6 +6628,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 18
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5296,6 +6645,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 31
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5310,6 +6662,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 83
+   },
+   "neo_han": {
+    "so_lan": 4,
+    "so_trang": 4,
+    "trang_dau": 18
    }
   },
   {
@@ -5324,6 +6681,11 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 71
+   },
+   "neo_han": {
+    "so_lan": 3,
+    "so_trang": 3,
+    "trang_dau": 32
    }
   },
   {
@@ -5338,6 +6700,11 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 98
+   },
+   "neo_han": {
+    "so_lan": 4,
+    "so_trang": 4,
+    "trang_dau": 121
    }
   },
   {
@@ -5352,6 +6719,9 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 110
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5366,6 +6736,9 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 179
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5380,6 +6753,9 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 240
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5394,6 +6770,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 64
+   },
+   "neo_han": {
+    "so_lan": 5,
+    "so_trang": 3,
+    "trang_dau": 35
    }
   },
   {
@@ -5408,6 +6789,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 118
+   },
+   "neo_han": {
+    "so_lan": 32,
+    "so_trang": 17,
+    "trang_dau": 8
    }
   },
   {
@@ -5422,6 +6808,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 119
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 8
    }
   },
   {
@@ -5436,6 +6827,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 119
+   },
+   "neo_han": {
+    "so_lan": 6,
+    "so_trang": 4,
+    "trang_dau": 8
    }
   },
   {
@@ -5450,6 +6846,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 120
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 191
    }
   },
   {
@@ -5464,6 +6865,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 121
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5478,6 +6882,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 122
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 73
    }
   },
   {
@@ -5492,6 +6901,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 122
+   },
+   "neo_han": {
+    "so_lan": 5,
+    "so_trang": 4,
+    "trang_dau": 56
    }
   },
   {
@@ -5506,6 +6920,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 148
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5520,6 +6937,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 156
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5534,6 +6954,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 160
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 280
    }
   },
   {
@@ -5548,6 +6973,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 184
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5562,6 +6990,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 235
+   },
+   "neo_han": {
+    "so_lan": 4,
+    "so_trang": 4,
+    "trang_dau": 4
    }
   },
   {
@@ -5576,6 +7009,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 235
+   },
+   "neo_han": {
+    "so_lan": 4,
+    "so_trang": 4,
+    "trang_dau": 4
    }
   },
   {
@@ -5590,6 +7028,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 248
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5604,6 +7045,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 259
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5618,6 +7062,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 260
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5632,6 +7079,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 265
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5646,6 +7096,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 283
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5660,6 +7113,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 286
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5674,6 +7130,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 287
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5688,6 +7147,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 287
+   },
+   "neo_han": {
+    "so_lan": 10,
+    "so_trang": 4,
+    "trang_dau": 147
    }
   },
   {
@@ -5702,6 +7166,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 289
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 196
    }
   },
   {
@@ -5716,6 +7185,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 300
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 23
    }
   },
   {
@@ -5730,6 +7204,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 300
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 58
    }
   },
   {
@@ -5744,6 +7223,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 308
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5758,6 +7240,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 346
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5772,6 +7257,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 369
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5786,6 +7274,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 384
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5800,6 +7291,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 408
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5814,6 +7308,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 408
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5828,6 +7325,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 429
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5842,6 +7342,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 430
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5856,6 +7359,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 439
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5870,6 +7376,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 439
+   },
+   "neo_han": {
+    "so_lan": 7,
+    "so_trang": 7,
+    "trang_dau": 31
    }
   },
   {
@@ -5884,6 +7395,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 453
+   },
+   "neo_han": {
+    "so_lan": 12,
+    "so_trang": 9,
+    "trang_dau": 70
    }
   },
   {
@@ -5898,6 +7414,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 495
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 140
    }
   },
   {
@@ -5912,6 +7433,11 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 513
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 2,
+    "trang_dau": 92
    }
   },
   {
@@ -5926,6 +7452,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 588
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5940,6 +7469,9 @@
    "vi_du": {
     "sach": "tvdstt2",
     "trang_pdf": 616
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -5954,6 +7486,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 2
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 54
    }
   },
   {
@@ -5968,6 +7505,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 4
+   },
+   "neo_han": {
+    "so_lan": 5,
+    "so_trang": 5,
+    "trang_dau": 171
    }
   },
   {
@@ -5982,6 +7524,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 5
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 178
    }
   },
   {
@@ -5996,6 +7543,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 40
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 115
    }
   },
   {
@@ -6010,6 +7562,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 50
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -6024,6 +7579,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 52
+   },
+   "neo_han": {
+    "so_lan": 2,
+    "so_trang": 1,
+    "trang_dau": 196
    }
   },
   {
@@ -6038,6 +7598,9 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 75
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -6052,6 +7615,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 85
+   },
+   "neo_han": {
+    "so_lan": 12,
+    "so_trang": 9,
+    "trang_dau": 70
    }
   },
   {
@@ -6066,6 +7634,11 @@
    "vi_du": {
     "sach": "tu-vi-dai-toan",
     "trang_pdf": 91
+   },
+   "neo_han": {
+    "so_lan": 1,
+    "so_trang": 1,
+    "trang_dau": 157
    }
   },
   {
@@ -6080,6 +7653,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 17
+   },
+   "neo_han": {
+    "so_lan": 3,
+    "so_trang": 3,
+    "trang_dau": 100
    }
   },
   {
@@ -6094,6 +7672,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 21
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -6108,6 +7689,9 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 25
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -6122,6 +7706,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 25
+   },
+   "neo_han": {
+    "so_lan": 3,
+    "so_trang": 3,
+    "trang_dau": 58
    }
   },
   {
@@ -6136,6 +7725,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 28
+   },
+   "neo_han": {
+    "so_lan": 6,
+    "so_trang": 6,
+    "trang_dau": 40
    }
   },
   {
@@ -6150,6 +7744,11 @@
    "vi_du": {
     "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
     "trang_pdf": 66
+   },
+   "neo_han": {
+    "so_lan": 3,
+    "so_trang": 3,
+    "trang_dau": 17
    }
   },
   {
@@ -6164,6 +7763,9 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 83
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -6178,6 +7780,9 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 90
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -6192,6 +7797,9 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 179
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -6206,6 +7814,9 @@
    "vi_du": {
     "sach": "dau-so-tinh-thanh-phan-1-tap-1",
     "trang_pdf": 233
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   },
   {
@@ -6220,7 +7831,20 @@
    "vi_du": {
     "sach": "tu-vi-dau-so-menh-van-phan-tich-tu-tang-sinh-4-2-2019-30-tet-ky-hoi-thien-hoa-dong-nhan-done",
     "trang_pdf": 277
+   },
+   "neo_han": {
+    "so_lan": 0
    }
   }
- ]
+ ],
+ "neo_han": {
+  "sach": "tuvidauso-zh",
+  "ghi_chu": "Mỗi cặp có khoá `neo_han`: số lần và trang đầu gặp chữ Hán ấy trong cuốn chữ Hán này (bản máy đọc theo trang, trang tính theo tệp PDF). Cặp viết phồn thể thì thử thêm dạng giản thể theo bảng chữ của nghề. «Không gặp» chưa có nghĩa là cặp sai: có thể chữ ấy không thuộc cuốn này hoặc nằm ngoài bảng đổi chữ.",
+  "so_cap": 386,
+  "gap": 228,
+  "trong_do_qua_dang_gian": 0,
+  "khong_gap": 158,
+  "tu_chac_gap": 98,
+  "tu_chac": 128
+ }
 }

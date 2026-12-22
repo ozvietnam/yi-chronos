@@ -257,3 +257,13 @@ def test_danh_sach_quyen_3_toan_thu_du_130_o_va_phu_het_7_o_hinh_in_hong():
     # 123 ô cả hai nguồn cùng ghi: 105 cùng mức, 18 khác mức
     chung = [(s, c) for s in D for c in D[s] if c in H.get(s, {})]
     assert len(chung) == 123 and sum(D[s][c] == H[s][c] for s, c in chung) == 105
+
+
+def test_neo_han_dem_ca_dang_gian_the_va_bo_dau_liet_ke():
+    cap = [{"han": "机月同梁", "han_viet": "Cơ Nguyệt Đồng Lương"}, {"han": "化祿", "han_viet": "Hóa Lộc"}, {"han": "四化", "han_viet": "Tứ Hóa"}]
+    trang = [{"trang_pdf": 7, "chu": "机、月、同、梁作吏人。\n化禄还为好"}, {"trang_pdf": 9, "chu": "化禄 化权"}]
+    tong = m.neo_han(cap, trang)
+    assert cap[0]["neo_han"] == {"so_lan": 1, "so_trang": 1, "trang_dau": 7}
+    assert cap[1]["neo_han"] == {"so_lan": 2, "so_trang": 2, "trang_dau": 7, "dang_gian": "化禄"}  # cặp viết phồn thể, sách giản thể
+    assert cap[2]["neo_han"] == {"so_lan": 0}  # không gặp thì ghi 0, không đoán
+    assert tong == {"so_cap": 3, "gap": 2, "trong_do_qua_dang_gian": 1, "khong_gap": 1}

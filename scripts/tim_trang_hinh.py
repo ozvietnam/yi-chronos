@@ -28,6 +28,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 Image.MAX_IMAGE_PIXELS = None
 TEN = re.compile(r"(图|表)[一二三四五六七八九十\d\-之上下]*$|^(图|表)\s*[\d一二三四五六七八九十]")
+TEN_VIET = re.compile(r"^(Hình|Bảng|Sơ đồ|Biểu đồ|Đồ hình|Đồ biểu|Lá số)(\s+(số\s+)?[\dIVX]+\b|\s*[:.\-–]|\s*$)")  # dòng tên hình của sách tiếng Việt: phải có số, dấu, hoặc đứng riêng một dòng
 RONG_CHUAN = 640  # mọi ngưỡng điểm ảnh dưới đây tính trên trang thu về bề ngang này
 
 
@@ -73,7 +74,7 @@ def dac_trung_chu(chu: str) -> dict:
     for x in ngan:
         dai = dai + 1 if x else 0
         cum = max(cum, dai)
-    return {"ngan": round(sum(ngan) / len(dong), 2), "cum": cum, "ten": [d for d in dong if len(d) <= 18 and TEN.search(d)]}
+    return {"ngan": round(sum(ngan) / len(dong), 2), "cum": cum, "ten": [d for d in dong if (len(d) <= 18 and TEN.search(d)) or (len(d) <= 40 and TEN_VIET.search(d))]}
 
 
 def nghi(f: dict) -> list[str]:
@@ -114,7 +115,9 @@ def to_tong(anh: dict[int, Path], dt: dict[int, dict], ra: Path, cot=8, hang=5, 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--pdf", type=Path, required=True)
-    ap.add_argument("--han", type=Path, required=True, help="thư mục han/pNNNN.json của doc_sach_gg.py hop")
+    nguon = ap.add_mutually_exclusive_group(required=True)
+    nguon.add_argument("--han", type=Path, help="thư mục han/pNNNN.json của doc_sach_gg.py hop (sách chữ Hán)")
+    nguon.add_argument("--tho", type=Path, help="thư mục tho/tNNNN.docai.json của doc_sach_gg.py (sách tiếng Việt: bản hợp không giữ khung khối chữ)")
     ap.add_argument("--ra", type=Path, required=True)
     ap.add_argument("--lech", type=int, default=1, help="số trang PDF trừ số trang sách")
     ap.add_argument("--dpi", type=int, default=100)
@@ -125,7 +128,7 @@ def main() -> int:
         anh = {int(f.stem.split("-")[-1]) - a.lech: f for f in sorted(Path(tam).glob("q-*.png"))}
         dt = {}
         for p, f in anh.items():
-            t = a.han / f"p{p:04d}.json"
+            t = a.han / f"p{p:04d}.json" if a.han else a.tho / f"t{p:04d}.docai.json"
             if not t.exists():
                 continue
             d = json.loads(t.read_text(encoding="utf-8"))
