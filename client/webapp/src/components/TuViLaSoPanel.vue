@@ -913,8 +913,8 @@ const grid = computed(() => {
         <!-- "📜 Phú Thái Vi" (sách học thuyết chung) DỜI khỏi header lá số — mở qua nút
              nối trong bung-cung / Thư viện (Anh chốt: lá số chỉ giữ kết quả). -->
         <button class="cach-cuc-btn" type="button" @click="showCachCuc = true"
-                title="Cách cục lá số anh + đối chiếu vợ chồng — phân tích đọc sâu">
-          🪐 Cách cục đọc sâu
+                title="Những cách cục mà lá số này đủ hình, theo Tử Vi Đẩu Số Toàn Thư quyển 1">
+          🪐 Cách cục theo sách
         </button>
         <button class="dai-van-btn" type="button" @click="showDaiVan = true"
                 title="12 Đại Vận của anh — từ 5 tuổi đến 124 tuổi, mỗi vận 10 năm">

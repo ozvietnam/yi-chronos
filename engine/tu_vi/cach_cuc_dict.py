@@ -12,14 +12,11 @@ Build từ Phú Thái Vi (Quyển 1 — Tử Vi Đẩu Số Toàn Thư của Tr�
    + cá-nhân-hóa (đại-thể→tiểu-thể, Iron #4/#6), KHÔNG áp thẳng làm bản án. Caller hiển
    thị cách cục NÊN kèm cờ cảnh báo này cho cách mang phán-đạo-đức.
 
-Sử dụng:
-    from engine.tu_vi.cach_cuc_dict import load_dictionary, lookup_by_name, match_cach_in_chart
+⚠️ Từ điển này dựng từ bản PHIÊN ÂM của Quyển 1, có chỗ hiểu ngược nghĩa (ví dụ «七杀破军专依羊铃之虐»). Chỉ dùng để tra tên.
+   Muốn biết một lá số có cách nào thì dùng `cach_cuc_sach.ghep` (điều kiện chép từ chữ Hán). Hàm `match_cach_in_chart`
+   từng ở đây đã bỏ ngày 2026-12-23: nó gom sao cả 12 cung rồi đếm tên trùng, nên lá nào cũng ra cùng 30 cách (ADR-0015).
 
-    # Lookup 1 cách theo tên
-    cach = lookup_by_name("Cự Nhật Đồng Cung")
-
-    # Match cách cục trong lá số (heuristic: tìm cách có chứa các sao chính có trong chart)
-    matches = match_cach_in_chart(stars_at_menh=["Thái Dương", "Cự Môn", "Lộc Tồn"])
+    from engine.tu_vi.cach_cuc_dict import load_dictionary, lookup_by_name
 """
 from __future__ import annotations
 
@@ -79,7 +76,7 @@ def top_n(n: int = 20) -> list[dict]:
     return all_entries()[:n]
 
 
-# ─── Match cách cục trong lá số ──────────────────────────────────────────────
+# ─── Tên sao ─────────────────────────────────────────────────────────────────
 
 # 14 chính tinh (canonical names)
 CHINH_TINH = (
@@ -102,74 +99,6 @@ HOA = ("Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Hóa Kỵ")
 ALL_STARS = CHINH_TINH + PHU_SAT_TINH + HOA
 
 
-def _normalize(s: str) -> str:
-    return (s or "").lower().strip()
-
-
-def _stars_mentioned_in(text: str) -> set[str]:
-    """Find which canonical stars appear in `text` (case-insensitive substring)."""
-    tlow = _normalize(text)
-    return {st for st in ALL_STARS if _normalize(st) in tlow}
-
-
-def match_cach_in_chart(
-    *,
-    stars_at_menh: list[str],
-    stars_in_palaces: Optional[dict[str, list[str]]] = None,
-    min_overlap: int = 2,
-    max_results: int = 30,
-) -> list[dict]:
-    """Match cách cục có trong dictionary với sao thực tế trong lá số.
-
-    Args:
-        stars_at_menh: sao tọa Mệnh (vd: ["Thái Dương", "Cự Môn", "Lộc Tồn"])
-        stars_in_palaces: optional, dict {palace_name: [stars]} — dùng cho cách
-            đa cung như "Nhật Nguyệt giáp Tài", "Tử Phủ Tương Hội"
-        min_overlap: số sao tối thiểu trùng giữa cách-cục.bang_chung và chart
-        max_results: cap số kết quả
-
-    Returns:
-        List of matched entries, sorted by (overlap count, occurrences) desc.
-    """
-    d = load_dictionary()
-    if not d:
-        return []
-
-    chart_stars: set[str] = set(stars_at_menh or [])
-    if stars_in_palaces:
-        for stars in stars_in_palaces.values():
-            chart_stars.update(stars)
-
-    if not chart_stars:
-        return []
-
-    matches: list[tuple[int, int, dict]] = []
-    for ten, entry in d.items():
-        # Build combined text to scan: name + dieu_kien + ý nghĩa + sources.bang_chung
-        text_parts = [
-            ten,
-            entry.get("dieu_kien", "") or "",
-            entry.get("y_nghia", "") or "",
-        ]
-        for src in entry.get("sources", []):
-            text_parts.append(src.get("bang_chung", "") or "")
-        combined = " ".join(text_parts)
-
-        mentioned = _stars_mentioned_in(combined)
-        overlap = chart_stars & mentioned
-        if len(overlap) >= min_overlap:
-            matches.append((len(overlap), entry.get("occurrences", 0), entry))
-
-    # Sort: high overlap first, then by occurrences (more important)
-    matches.sort(key=lambda x: (x[0], x[1]), reverse=True)
-    return [
-        {**entry, "_overlap_count": ov, "_overlap_stars": sorted(chart_stars & _stars_mentioned_in(
-            " ".join([entry.get("dieu_kien", ""), entry.get("y_nghia", "")] +
-                     [s.get("bang_chung", "") for s in entry.get("sources", [])])))}
-        for ov, occ, entry in matches[:max_results]
-    ]
-
-
 def stats() -> dict:
     """Quick stats về dictionary."""
     d = load_dictionary()
@@ -185,23 +114,3 @@ def stats() -> dict:
             for v in all_entries()[:5]
         ],
     }
-
-
-# ─── CLI smoke test ─────────────────────────────────────────────────────────
-
-if __name__ == "__main__":
-    import sys
-    print(json.dumps(stats(), ensure_ascii=False, indent=2))
-    if len(sys.argv) > 1:
-        # Test lookup + match
-        if sys.argv[1] == "match-founder":
-            # anh founder: Mệnh Tỵ với Thái Dương + Cự Môn + Lộc Tồn
-            matches = match_cach_in_chart(
-                stars_at_menh=["Thái Dương", "Cự Môn", "Lộc Tồn"],
-                stars_in_palaces={"Thiên Di": ["Thiên Cơ"], "Tài Bạch": ["Tử Vi", "Thất Sát"]},
-            )
-            print(f"\nMatched {len(matches)} cách for founder chart:")
-            for m in matches[:15]:
-                stars = ", ".join(m["_overlap_stars"][:5])
-                print(f"  [{m.get('cap_do','?'):>8}] overlap={m['_overlap_count']} occ={m.get('occurrences',0)} | {m['ten'][:50]}")
-                print(f"            stars: {stars}")

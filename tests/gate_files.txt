@@ -7,6 +7,7 @@ tests/test_auth_forgot_password.py
 tests/test_auth_hardening.py
 tests/test_auth_persona_gate.py
 tests/test_autosync_guard.py
+tests/test_bai_luu_tu_vi.py
 tests/test_bat_tu.py
 tests/test_bat_tu_ai_chat.py
 tests/test_bat_tu_alpha_layers.py
@@ -37,6 +38,7 @@ tests/test_birth_hour_quiz_v2_session.py
 tests/test_birth_hour_quiz_v2_stems.py
 tests/test_birth_hour_quiz_v2_tat_ach.py
 tests/test_birth_hour_quiz_v2_templates.py
+tests/test_cach_cuc_sach.py
 tests/test_catalog_sync.py
 tests/test_cau_hoi_router.py
 tests/test_celery_tasks.py

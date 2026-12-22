@@ -1,38 +1,46 @@
 <script setup>
 /**
- * CachCucPanel — hiển thị các cách cục phát hiện trong lá số anh
- * + synastry với vợ.
- *
- * Source: /api/yi-publishing/anh-deep-analysis (DeepSeek generated)
+ * CachCucPanel — cách cục mà lá số ĐỦ HÌNH theo điều kiện ghi trong Toàn Thư quyển 1 (dịch từ chữ Hán, ADR-0015),
+ * kèm phần đối chiếu vợ chồng nếu hồ sơ đã có bài ấy.
  */
 import { ref, onMounted, watch, computed } from "vue";
 import WikiText from "./WikiText.vue";
 import { tuviPersonKey, tuviPersonName, fetchCachedAnalysis, runAnalysis } from "../stores/tuviPersonStore.js";
 
 const data = ref(null);
+const synastry = ref(null);
 const loading = ref(false);
-const running = ref(false);
 const error = ref("");
 const expanded = ref({});
 const activeTab = ref("cach_cuc"); // 'cach_cuc' | 'synastry'
-const levelFilter = ref("");  // '' | 'thượng' | 'trung' | 'hạ' | 'phá cách' | 'tạp'
+const levelFilter = ref("");       // '' hoặc một trong LEVELS
+
+const LEVELS = ["cát", "hai mặt", "cần giữ", "phá cách"];
+const LEVEL_NOTE = {
+  "cát": "lời sách nghiêng về tốt",
+  "hai mặt": "lời sách có được có mất",
+  "cần giữ": "lời sách nặng, đọc như chỗ cần giữ gìn",
+  "phá cách": "có hình của cách nhưng gặp điều làm cách giảm hoặc mất",
+};
 
 async function load() {
+  const pk = tuviPersonKey.value;
   loading.value = true;
   error.value = "";
   data.value = null;
+  synastry.value = null;
+  expanded.value = {};
+  levelFilter.value = "";
+  activeTab.value = "cach_cuc";
   try {
-    const pk = tuviPersonKey.value;
-    // Try deep_analysis first (founder format with synastry), fall back to cach_cuc
-    let d = await fetchCachedAnalysis(pk, "deep_analysis");
-    if (d.status !== "ok") d = await fetchCachedAnalysis(pk, "cach_cuc");
-    if (d.status === "ok") {
-      data.value = d;
-    } else if (d.status === "not_cached") {
-      error.value = `Chưa có Cách Cục cho ${tuviPersonName.value}. Nhấn "Phân tích ngay" (~5s, ~$0.002).`;
-    } else {
-      error.value = d.message || "Lỗi tải data";
-    }
+    // Đối chiếu điều kiện là phép tính, có ngay và miễn phí: chưa lưu thì tính luôn, không bắt bấm nút.
+    let d = await fetchCachedAnalysis(pk, "cach_cuc");
+    if (d.status !== "ok") d = await runAnalysis(pk, "cach_cuc");
+    if (pk !== tuviPersonKey.value) return;      // đã chuyển sang người khác trong lúc chờ
+    if (d.status !== "ok") throw new Error(d.message || d.detail || "Chưa lấy được cách cục");
+    data.value = d;
+    const s = await fetchCachedAnalysis(pk, "deep_analysis").catch(() => ({}));
+    if (pk === tuviPersonKey.value && s.status === "ok") synastry.value = s.synastry || null;
   } catch (e) {
     error.value = e.message;
   } finally {
@@ -40,41 +48,14 @@ async function load() {
   }
 }
 
-async function runNow() {
-  if (running.value) return;
-  running.value = true; error.value = "";
-  try {
-    const d = await runAnalysis(tuviPersonKey.value, "cach_cuc");
-    if (d.status === "ok") { data.value = d; }
-    else { error.value = d.message || "Lỗi"; }
-  } catch (e) { error.value = e.message; }
-  finally { running.value = false; }
-}
-
 watch(tuviPersonKey, () => load());
 
-const filteredCachCucs = computed(() => {
-  const all = data.value?.cach_cucs || [];
-  if (!levelFilter.value) return all;
-  return all.filter(c => c.cap_do === levelFilter.value);
-});
+const cachs = computed(() => data.value?.cach_cucs || []);
+const filteredCachCucs = computed(() => cachs.value.filter(c => !levelFilter.value || c.cap_do === levelFilter.value));
+const demLevel = (lv) => cachs.value.filter(c => c.cap_do === lv).length;
 
 function levelColor(level) {
-  return {
-    thượng: "#10b981",
-    trung: "#fbbf24",
-    hạ: "#fca5a5",
-    "phá cách": "#ef4444",
-  }[level] || "#94a3b8";
-}
-
-function levelIcon(level) {
-  return {
-    thượng: "⭐",
-    trung: "🔆",
-    hạ: "⚠️",
-    "phá cách": "🚨",
-  }[level] || "•";
+  return { "cát": "#10b981", "hai mặt": "#fbbf24", "cần giữ": "#fb923c", "phá cách": "#94a3b8" }[level] || "#94a3b8";
 }
 
 onMounted(load);
@@ -84,155 +65,134 @@ onMounted(load);
   <div class="ccp-wrap">
     <header class="ccp-head">
       <div>
-        <h2>🪐 Cách cục — {{ tuviPersonName }}</h2>
-        <p>Phân tích cách cục phát hiện trong lá số + đối chiếu vợ chồng.<br/>
-           <small>Nguồn: Tử Vi Đẩu Số Toàn Thư · DeepSeek đọc sâu cá nhân hóa</small></p>
+        <h2>🪐 Cách cục: {{ tuviPersonName }}</h2>
+        <p>Cách cục là một thế sao mà sách đặt tên. Dưới đây chỉ ghi những thế lá số này thật sự có đủ.<br/>
+           <small>Nguồn: Tử Vi Đẩu Số Toàn Thư, quyển 1, dịch từ chữ Hán. Máy đối chiếu từng điều kiện trong sách, không dùng AI đoán.</small></p>
       </div>
-      <button class="ccp-refresh" @click="load" :disabled="loading">
+      <button class="ccp-refresh" @click="load" :disabled="loading" aria-label="Tải lại">
         {{ loading ? "⏳" : "🔄" }}
       </button>
     </header>
 
-    <div class="ccp-tabs">
+    <div v-if="synastry" class="ccp-tabs">
       <button :class="{ active: activeTab === 'cach_cuc' }" @click="activeTab = 'cach_cuc'">
-        🌌 Cách cục lá số ({{ data?.cach_cucs?.length || 0 }})
+        🌌 Cách cục lá số ({{ cachs.length }})
       </button>
       <button :class="{ active: activeTab === 'synastry' }" @click="activeTab = 'synastry'">
         💍 Đối chiếu vợ chồng
       </button>
     </div>
 
-    <div v-if="loading" class="ccp-loading">Đang tải...</div>
-    <div v-if="error" class="ccp-error">
-      <p>{{ error }}</p>
-      <button v-if="!data && !running" class="ccp-run-btn" @click="runNow">⚡ Phân tích ngay</button>
-      <p v-if="running" class="ccp-running">⏳ DeepSeek đang tìm cách cục (~5s)...</p>
-    </div>
+    <div v-if="loading" class="ccp-loading">Đang đối chiếu với sách...</div>
+    <div v-if="error" class="ccp-error"><p>{{ error }}</p></div>
 
     <!-- TAB 1: Cách cục -->
-    <div v-if="activeTab === 'cach_cuc' && data?.cach_cucs" class="ccp-cach-cucs">
-      <!-- Filter + stats bar -->
-      <div class="ccp-filter-bar">
-        <span class="ccp-count">{{ filteredCachCucs.length }}/{{ data.cach_cucs.length }} cách</span>
-        <button v-for="lv in ['', 'thượng', 'trung', 'hạ', 'phá cách', 'tạp']" :key="lv"
-                :class="['ccp-filter-btn', { active: levelFilter === lv }]"
-                :style="lv ? { borderColor: levelColor(lv) } : {}"
-                @click="levelFilter = lv">
-          {{ lv === '' ? 'Tất cả' : `${levelIcon(lv)} ${lv}` }}
-          <small>({{ lv === '' ? data.cach_cucs.length : data.cach_cucs.filter(c => c.cap_do === lv).length }})</small>
-        </button>
+    <div v-if="activeTab === 'cach_cuc' && data" class="ccp-cach-cucs">
+      <p v-if="!cachs.length" class="ccp-trong">
+        Lá này không đủ hình cách nào trong {{ data.tong_so_cach }} cách của quyển 1. Chuyện này bình thường: cứ khoảng 15 lá thì có 1 lá như vậy.
+        Không có cách đặt tên không phải là kém; khi đó đọc theo từng cung và sao đóng ở cung ấy.
+      </p>
+      <div v-else class="ccp-filter-bar">
+        <span class="ccp-count">{{ filteredCachCucs.length }}/{{ cachs.length }} cách</span>
+        <button :class="['ccp-filter-btn', { active: !levelFilter }]" @click="levelFilter = ''">Tất cả</button>
+        <template v-for="lv in LEVELS" :key="lv">
+          <button v-if="demLevel(lv)" :class="['ccp-filter-btn', { active: levelFilter === lv }]"
+                  :style="{ borderColor: levelColor(lv) }" :title="LEVEL_NOTE[lv]" @click="levelFilter = lv">
+            {{ lv }} <small>({{ demLevel(lv) }})</small>
+          </button>
+        </template>
       </div>
 
-      <div v-for="(cc, idx) in filteredCachCucs" :key="cc.ten + idx" class="ccp-card">
-        <div class="ccp-card-head" @click="expanded[idx] = !expanded[idx]">
-          <div class="ccp-title">
-            <span class="ccp-num">#{{ idx + 1 }}</span>
-            <h3>{{ cc.ten }}</h3>
-            <span class="ccp-level" :style="{ background: levelColor(cc.cap_do), color: '#fff' }">
-              {{ levelIcon(cc.cap_do) }} {{ cc.cap_do || 'không rõ' }}
-            </span>
-            <span v-if="cc.occurrences_in_sach >= 2" class="ccp-occ-badge"
-                  :title="`Trần Đoàn lặp lại ${cc.occurrences_in_sach} lần — cách quan trọng`">
-              📚 ×{{ cc.occurrences_in_sach }}
-            </span>
-            <span v-if="cc.overlap_count" class="ccp-overlap"
-                  :title="`${cc.overlap_count} sao của bạn khớp với cách này`">
-              ⭐ {{ cc.overlap_count }} sao
-            </span>
-          </div>
-          <span class="ccp-toggle">{{ expanded[idx] ? '▾' : '▸' }}</span>
-        </div>
+      <div v-for="cc in filteredCachCucs" :key="cc.ten" class="ccp-card">
+        <button type="button" class="ccp-card-head" :aria-expanded="!!expanded[cc.ten]" @click="expanded[cc.ten] = !expanded[cc.ten]">
+          <span class="ccp-title">
+            <b class="ccp-ten">{{ cc.ten }}</b>
+            <span class="ccp-level" :style="{ borderColor: levelColor(cc.cap_do), color: levelColor(cc.cap_do) }" :title="LEVEL_NOTE[cc.cap_do]">{{ cc.cap_do }}</span>
+            <span v-if="cc.do_hiem" class="ccp-hiem">{{ cc.do_hiem }}</span>
+          </span>
+          <span class="ccp-toggle">{{ expanded[cc.ten] ? '▾' : '▸' }}</span>
+        </button>
         <div class="ccp-card-body">
-          <p class="ccp-evidence">
-            <b>📍 Bằng chứng:</b> <WikiText :text="cc.bang_chung" />
-          </p>
-          <p class="ccp-meaning" v-if="expanded[idx]">
-            <b>📖 Ý nghĩa:</b> <WikiText :text="cc.y_nghia" />
-          </p>
-          <p v-if="expanded[idx] && cc.source_pages?.length" class="ccp-source">
-            <b>📜 Trang gốc:</b>
-            <span v-for="p in cc.source_pages.slice(0,5)" :key="p" class="ccp-src-pill">p{{ p }}</span>
-            <span v-if="cc.nguon" class="ccp-nguon">[{{ cc.nguon === 'phú_thái_vi_dict' ? '🏛 Phú Thái Vi' : '🤖 DeepSeek' }}]</span>
-          </p>
+          <p class="ccp-evidence"><b>{{ cc.la_nay }}</b> <WikiText :text="'Điều kiện của sách: ' + cc.bang_chung" /></p>
+          <p v-if="cc.bi_pha" class="ccp-luu-y">Có hình của cách, nhưng lá này cũng gặp điều mà theo sách thì cách giảm đi hoặc không còn tính nữa.</p>
+          <template v-if="expanded[cc.ten]">
+            <p v-if="cc.nang" class="ccp-luu-y">Lời xưa dưới đây rất nặng và nói theo thời của nó. Đọc như một chỗ cần giữ gìn, không phải điều sẽ xảy ra.</p>
+            <p class="ccp-meaning"><b>Sách ghi:</b> «{{ cc.loi_sach }}» <span class="ccp-han" lang="zh">{{ cc.cau_han }}</span></p>
+            <p v-if="cc.ghi_chu" class="ccp-meaning">{{ cc.ghi_chu }}</p>
+            <p class="ccp-source">{{ cc.nguon }}, trang {{ cc.source_pages.join(', ') }}</p>
+          </template>
         </div>
       </div>
+      <p v-if="cachs.length" class="ccp-chu-thich">Cách cục tả cấu trúc lúc sinh, không phải lời đoán. Cùng một cách, mỗi người vận hành một khác.</p>
     </div>
 
     <!-- TAB 2: Synastry -->
-    <div v-if="activeTab === 'synastry' && data?.synastry" class="ccp-synastry">
+    <div v-if="activeTab === 'synastry' && synastry" class="ccp-synastry">
       <section class="ccp-syn-block">
         <h4>🌐 Hợp Mệnh Cục</h4>
-        <p><WikiText :text="data.synastry.hop_menh_cuc" /></p>
+        <p><WikiText :text="synastry.hop_menh_cuc" /></p>
       </section>
 
       <section class="ccp-syn-block">
         <h4>⚖️ Mệnh chủ tương tác</h4>
-        <p><WikiText :text="data.synastry.menh_chu_tuong_tac" /></p>
+        <p><WikiText :text="synastry.menh_chu_tuong_tac" /></p>
       </section>
 
       <section class="ccp-syn-block">
         <h4>🏠 Cung Phu Thê anh ↔ Mệnh vợ</h4>
-        <p><WikiText :text="data.synastry.phu_the_vs_menh_vo" /></p>
+        <p><WikiText :text="synastry.phu_the_vs_menh_vo" /></p>
       </section>
 
-      <section v-if="data.synastry.phu_the_vo_vs_menh_anh" class="ccp-syn-block">
+      <section v-if="synastry.phu_the_vo_vs_menh_anh" class="ccp-syn-block">
         <h4>🏡 Cung Phu Thê vợ ↔ Mệnh anh</h4>
-        <p><WikiText :text="data.synastry.phu_the_vo_vs_menh_anh" /></p>
+        <p><WikiText :text="synastry.phu_the_vo_vs_menh_anh" /></p>
       </section>
 
-      <section v-if="data.synastry.than_chong_chap" class="ccp-syn-block ccp-special">
+      <section v-if="synastry.than_chong_chap" class="ccp-syn-block ccp-special">
         <h4>👫 Thân ↔ Thân (chồng chập)</h4>
-        <p><WikiText :text="data.synastry.than_chong_chap" /></p>
+        <p><WikiText :text="synastry.than_chong_chap" /></p>
       </section>
 
       <section class="ccp-syn-block">
         <h4>🔄 Hóa Lộc/Kỵ chéo</h4>
-        <p><WikiText :text="data.synastry.hoa_loc_ky_cheo" /></p>
+        <p><WikiText :text="synastry.hoa_loc_ky_cheo" /></p>
       </section>
 
-      <section v-if="data.synastry.tam_hop_luc_xung" class="ccp-syn-block">
+      <section v-if="synastry.tam_hop_luc_xung" class="ccp-syn-block">
         <h4>🔗 Tam hợp / Lục xung các cung</h4>
-        <p><WikiText :text="data.synastry.tam_hop_luc_xung" /></p>
+        <p><WikiText :text="synastry.tam_hop_luc_xung" /></p>
       </section>
 
       <section class="ccp-syn-block ccp-bright">
         <h4>✨ Điểm sáng</h4>
         <ul>
-          <li v-for="(item, i) in data.synastry.diem_sang" :key="i"><WikiText :text="item" /></li>
+          <li v-for="(item, i) in synastry.diem_sang" :key="i"><WikiText :text="item" /></li>
         </ul>
       </section>
 
       <section class="ccp-syn-block ccp-warning">
         <h4>⚠️ Điểm cần chú ý</h4>
         <ul>
-          <li v-for="(item, i) in data.synastry.diem_can_chu_y" :key="i"><WikiText :text="item" /></li>
+          <li v-for="(item, i) in synastry.diem_can_chu_y" :key="i"><WikiText :text="item" /></li>
         </ul>
       </section>
 
       <section class="ccp-syn-block ccp-apply">
         <h4>💡 Ứng dụng đời sống</h4>
-        <p><WikiText :text="data.synastry.ung_dung_doi_song" /></p>
+        <p><WikiText :text="synastry.ung_dung_doi_song" /></p>
       </section>
     </div>
-
-    <footer v-if="data" class="ccp-foot">
-      <small>
-        Generated: {{ new Date(data.generated_at * 1000).toLocaleString('vi') }} ·
-        Cost: ${{ data.cost_usd?.toFixed(4) }} ·
-        Anh sinh: {{ data.anh_birth }} · Vợ sinh: {{ data.wife_birth }}
-      </small>
-    </footer>
   </div>
 </template>
 
 <style scoped>
 .ccp-wrap {
   padding: 1rem 1.5rem; max-width: 920px; margin: 0 auto;
-  color: #e2e8f0; font-family: "Charter", "Iowan Old Style", Georgia, serif;
+  color: #e2e8f0;
 }
 .ccp-head {
   display: flex; justify-content: space-between; align-items: flex-start;
-  border-bottom: 1px solid #334155; padding-bottom: 0.7rem; margin-bottom: 1rem;
+  border-bottom: 1px solid #334155; padding: 0 2.4rem 0.7rem 0; margin-bottom: 1rem;  /* chừa chỗ cho nút đóng của khung */
 }
 .ccp-head h2 { margin: 0 0 0.2rem 0; color: #fde68a; font-size: 1.35rem; }
 .ccp-head p { margin: 0; font-size: 0.85rem; color: #94a3b8; line-height: 1.5; }
@@ -258,14 +218,6 @@ onMounted(load);
 
 .ccp-loading { text-align: center; padding: 2rem; color: #94a3b8; }
 .ccp-error { color: #fca5a5; padding: 0.6rem; background: rgba(239,68,68,0.1); border-radius: 4px; }
-.ccp-run-btn {
-  margin-top: 0.4rem; background: linear-gradient(135deg, #d97706, #f59e0b);
-  color: white; border: none; padding: 0.45rem 0.9rem; border-radius: 4px;
-  font-size: 0.85rem; cursor: pointer; font-weight: 600;
-}
-.ccp-run-btn:hover { background: linear-gradient(135deg, #b45309, #d97706); }
-.ccp-running { color: #fde68a; font-size: 0.85rem; margin-top: 0.4rem; }
-
 /* Cards */
 .ccp-card {
   background: #1e293b; border: 1px solid #334155; border-radius: 6px;
@@ -273,34 +225,18 @@ onMounted(load);
 }
 .ccp-card:hover { border-color: #475569; }
 .ccp-card-head {
-  display: flex; justify-content: space-between; align-items: center;
+  display: flex; justify-content: space-between; align-items: center; gap: 0.6rem;
+  width: 100%; text-align: left; border: none; font: inherit; color: inherit;
   padding: 0.7rem 0.9rem; cursor: pointer;
   background: linear-gradient(180deg, rgba(253,230,138,0.04), transparent);
 }
 .ccp-title { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
-.ccp-num {
-  background: #4a1a1a; color: #fde68a;
-  width: 24px; height: 24px; border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center;
-  font-size: 0.78rem; font-weight: 700;
-}
-.ccp-title h3 {
-  margin: 0; color: #fde68a; font-size: 1.05rem; font-weight: 600;
-}
+.ccp-ten { color: #fde68a; font-size: 1.05rem; font-weight: 600; }
 .ccp-level {
-  font-size: 0.72rem; padding: 2px 8px; border-radius: 3px;
-  font-weight: 600; font-family: ui-sans-serif, sans-serif;
+  font-size: 0.72rem; padding: 1px 8px; border-radius: 10px; border: 1px solid;
+  font-weight: 600; font-family: ui-sans-serif, sans-serif; white-space: nowrap;
 }
-.ccp-occ-badge {
-  font-size: 0.7rem; padding: 2px 6px; border-radius: 3px;
-  background: rgba(245,158,11,0.18); color: #fbbf24;
-  font-family: ui-sans-serif, sans-serif; font-weight: 600;
-}
-.ccp-overlap {
-  font-size: 0.7rem; padding: 2px 6px; border-radius: 3px;
-  background: rgba(96,165,250,0.18); color: #93c5fd;
-  font-family: ui-sans-serif, sans-serif; font-weight: 600;
-}
+.ccp-hiem { font-size: 0.78rem; color: #94a3b8; font-family: ui-sans-serif, sans-serif; }
 
 .ccp-filter-bar {
   display: flex; gap: 0.4rem; flex-wrap: wrap;
@@ -329,21 +265,16 @@ onMounted(load);
   border-top: 1px dashed #334155;
   font-size: 0.78rem; color: #94a3b8;
 }
-.ccp-src-pill {
-  display: inline-block; background: #1e293b; color: #cbd5e1;
-  padding: 1px 6px; margin: 0 2px; border-radius: 3px;
-  font-family: ui-sans-serif, sans-serif; font-size: 0.7rem;
-}
-.ccp-nguon {
-  margin-left: 0.4rem; font-size: 0.72rem; color: #64748b; font-style: italic;
-}
+.ccp-han { color: #94a3b8; margin-left: 0.35rem; }
+.ccp-luu-y { margin: 0.5rem 0 0; font-size: 0.88rem; line-height: 1.6; color: #fdba74; }
+.ccp-trong, .ccp-chu-thich { font-size: 0.92rem; line-height: 1.7; color: #cbd5e1; }
+.ccp-chu-thich { margin-top: 1rem; color: #94a3b8; font-size: 0.85rem; }
 .ccp-toggle { color: #94a3b8; font-size: 0.85rem; }
 .ccp-card-body { padding: 0.7rem 0.9rem; border-top: 1px solid #1e293b; }
 .ccp-evidence, .ccp-meaning {
   margin: 0; font-size: 0.88rem; line-height: 1.65; color: #cbd5e1;
 }
-.ccp-evidence { color: #94a3b8; font-style: italic; }
-.ccp-evidence b { color: #cbd5e1; font-style: normal; }
+.ccp-evidence b { color: #e2e8f0; }
 .ccp-meaning { margin-top: 0.5rem; }
 .ccp-meaning b { color: #fde68a; }
 
@@ -378,10 +309,4 @@ onMounted(load);
 }
 .ccp-special h4 { color: #c084fc; border-left-color: #c084fc; }
 
-.ccp-foot {
-  margin-top: 1.2rem; padding-top: 0.7rem;
-  border-top: 1px dashed #475569;
-  text-align: center;
-}
-.ccp-foot small { color: #64748b; font-size: 0.72rem; }
 </style>
