@@ -133,9 +133,9 @@
 
         <!-- Paradigm warnings detail -->
         <div class="warnings">
-          <h4>Cảnh báo paradigm</h4>
+          <h4>Ghi chú của máy về lá số này</h4>
           <div v-for="(w, i) in result.warnings" :key="i" :class="['warning', `severity-${w.severity}`]">
-            <strong>[{{ w.type }}]</strong> {{ w.msg }}
+            <strong>{{ nhanGhiChu(w.type) }}:</strong> {{ w.msg }}
             <div v-if="w.citation" class="citation">📜 {{ w.citation }}</div>
           </div>
         </div>
@@ -144,6 +144,10 @@
       <!-- Lớp 3: Sách cổ nói — DẪN CHỨNG, ẩn mặc định (atoms thô) -->
       <section class="lop-3">
         <h3>📚 Dẫn chứng từ sách cổ</h3>
+        <p v-if="soCauDaBo" class="to-hop-hint">
+          Máy chỉ giữ câu sách hợp với lá số này: đã bỏ {{ soCauDaBo }} câu nói về cấu hình sao mà lá này không có
+          (khác vị trí, khác sao đi kèm, khác tuổi, khác nam nữ) hoặc nói theo năm / vận.
+        </p>
 
         <!-- Điểm nổi bật toàn lá (engine quét — luôn hiện trước) -->
         <div v-if="highlights.length" class="hl-section">
@@ -200,7 +204,7 @@
           <div v-for="(cv, star) in (daiVan.cross_views || {})" :key="'dv-' + star" class="star-block">
             <h5>⭐ {{ formatStar(star) }} (tọa cung vận)
               <span v-if="cv.mieu_ham" :class="['mh-badge', mhClass(cv.mieu_ham)]">{{ cv.mieu_ham }} tại cung vận</span>
-              <span class="badge">{{ cv.total_atoms }} atoms</span>
+              <span class="badge">{{ cv.total_atoms }} câu sách</span>
             </h5>
             <template v-for="(atoms, school) in cv.schools" :key="school">
             <div v-if="atoms && atoms.length > 0" class="school-view">
@@ -209,7 +213,7 @@
                 <li v-for="atom in atoms" :key="atom.atom_id" class="atom">
                   <div class="quote" v-html="quoteHtml(atom)"></div>
                   <div v-if="atom.viet_thuan" class="paraphrase" v-html="'→ ' + annotateTerms(atom.viet_thuan)"></div>
-                  <div class="meta">📍 trang {{ atom.page_start }} · confidence {{ atom.confidence }}</div>
+                  <div class="meta">📍 trang {{ atom.page_start }}</div>
                 </li>
               </ul>
             </div>
@@ -224,7 +228,7 @@
             <h5>
               <span :class="['cc-loai', cc.loai]">{{ cc.loai === 'cat' ? 'CÁT' : cc.loai === 'hung' ? 'HUNG' : 'TÙY HÓA' }}</span>
               {{ cc.ten }}
-              <span class="badge">{{ cc.total_atoms }} atoms</span>
+              <span class="badge">{{ cc.total_atoms }} câu sách</span>
             </h5>
             <p class="cc-dieu-kien">{{ cc.dieu_kien }}</p>
             <template v-for="(atoms, school) in cc.schools" :key="school">
@@ -248,7 +252,7 @@
           <p class="to-hop-hint">Trung Châu dạy: chỉ xét 1 cung đơn lẻ = "luận đoán máy móc". Phần này gom sao hội chiếu từ tam hợp + xung chiếu rồi đối chiếu sách.</p>
           <div v-for="th in toHopList" :key="th.cung" class="to-hop-block">
             <h5>🏛 Cung {{ formatPalace(th.cung) }}
-              <span class="badge">{{ th.total_atoms }} atoms tổ hợp</span>
+              <span class="badge">{{ th.total_atoms }} câu về tổ hợp sao</span>
             </h5>
             <div class="to-hop-meta">
               Tứ chính: {{ th.to_hop.tu_chinh.tu_chinh.map(formatPalace).join(' · ') }}
@@ -269,7 +273,7 @@
                   <span v-for="rel in (atom.relations || [])" :key="rel" class="rel-tag">{{ formatRelation(rel) }}</span>
                   <div class="quote" v-html="quoteHtml(atom)"></div>
                   <div v-if="atom.viet_thuan" class="paraphrase" v-html="'→ ' + annotateTerms(atom.viet_thuan)"></div>
-                  <div class="meta">📍 trang {{ atom.page_start }} · confidence {{ atom.confidence }}</div>
+                  <div class="meta">📍 trang {{ atom.page_start }}</div>
                 </li>
               </ul>
             </div>
@@ -282,17 +286,20 @@
           <div v-for="(cv, star) in palace_data.cross_views" :key="star" class="star-block">
             <h5>⭐ {{ formatStar(star) }}
               <span v-if="cv.mieu_ham" :class="['mh-badge', mhClass(cv.mieu_ham)]">{{ cv.mieu_ham }}</span>
-              <span class="badge">{{ cv.total_atoms }} atoms</span>
+              <span class="badge">{{ cv.total_atoms }} câu sách</span>
             </h5>
+            <p v-if="daBo(cv)" class="to-hop-hint">Đã bỏ {{ daBo(cv) }} câu không hợp lá này.</p>
             <template v-for="(atoms, school) in cv.schools" :key="school">
             <div v-if="atoms && atoms.length > 0" class="school-view">
               <strong class="school-name">{{ result.lop_3_sach_co.schools_summary[school] }}:</strong>
               <ul>
                 <li v-for="atom in atoms" :key="atom.atom_id" :class="['atom', { 'atom-lech': atom.dieu_kien_khop === false }]">
+                  <div v-if="atom.khop_la === 'rieng'" class="rieng-la">Câu này nói đúng cấu hình sao của lá số này</div>
+                  <div v-if="atom.khop_ghi_chu" class="dieu-kien-note">Máy chưa chắc câu này hợp lá: {{ atom.khop_ghi_chu }}</div>
                   <div v-if="atom.dieu_kien_note" class="dieu-kien-note">⚠ {{ atom.dieu_kien_note }}</div>
                   <div class="quote" v-html="quoteHtml(atom)"></div>
                   <div v-if="atom.viet_thuan" class="paraphrase" v-html="'→ ' + annotateTerms(atom.viet_thuan)"></div>
-                  <div class="meta">📍 trang {{ atom.page_start }} · confidence {{ atom.confidence }}</div>
+                  <div class="meta">📍 trang {{ atom.page_start }}</div>
                 </li>
               </ul>
             </div>
@@ -301,7 +308,7 @@
 
           <!-- Phụ tinh / sát tinh / Tứ Hóa cùng cung -->
           <div v-for="(cv, star) in (palace_data.phu_tinh_views || {})" :key="'pt-' + star" class="star-block phu-tinh-block">
-            <h5>✦ {{ formatStar(star) }} <span class="badge badge-phu">{{ cv.total_atoms }} atoms phụ tinh</span></h5>
+            <h5>✦ {{ formatStar(star) }} <span class="badge badge-phu">{{ cv.total_atoms }} câu sách</span></h5>
             <template v-for="(atoms, school) in cv.schools" :key="school">
             <div v-if="atoms && atoms.length > 0" class="school-view">
               <strong class="school-name">{{ result.lop_3_sach_co.schools_summary[school] }}:</strong>
@@ -309,7 +316,7 @@
                 <li v-for="atom in atoms" :key="atom.atom_id" class="atom">
                   <div class="quote" v-html="quoteHtml(atom)"></div>
                   <div v-if="atom.viet_thuan" class="paraphrase" v-html="'→ ' + annotateTerms(atom.viet_thuan)"></div>
-                  <div class="meta">📍 trang {{ atom.page_start }} · confidence {{ atom.confidence }}</div>
+                  <div class="meta">📍 trang {{ atom.page_start }}</div>
                 </li>
               </ul>
             </div>
@@ -590,6 +597,26 @@ const RELATION_NAMES = {
 function formatRelation(r) {
   return RELATION_NAMES[r] || r
 }
+
+// Tên thường gọi của các ghi chú máy (trước đây hiện mã máy "[nhan_cung]").
+const NHAN_GHI_CHU = {
+  bac_tuoi: 'Bậc tuổi (cách xếp của cụ Thiên Lương)',
+  tam_hop_loc: 'Lộc Tồn theo tuổi',
+  ba_vong: 'Ba vòng sao lớn',
+  nhan_cung: 'Nhàn cung',
+}
+function nhanGhiChu(loai) {
+  return NHAN_GHI_CHU[loai] || 'Ghi chú'
+}
+// ADR-0010: số câu máy đã bỏ dưới một sao vì không hợp lá / nói theo năm-vận.
+function daBo(cv) {
+  const d = cv?.da_loc
+  return d ? (d.khong_khop || 0) + (d.tuy_van || 0) : 0
+}
+const soCauDaBo = computed(() => {
+  const m = result.value?.metadata || {}
+  return (m.cau_bo_khong_khop || 0) + (m.cau_bo_theo_van || 0) + (m.cau_to_hop_bo || 0)
+})
 
 function mhClass(level) {
   if (!level) return ''
@@ -918,6 +945,7 @@ h3 { margin-top: 0; }
   border: 1px dashed #8a6fc2;
 }
 .to-hop-hint { font-size: 0.85em; color: var(--read-text-dim); margin: 4px 0 12px; }
+.rieng-la { font-size: 0.8em; color: var(--read-text-dim); font-weight: 600; margin-bottom: 2px; }
 .to-hop-block { margin: 16px 0; padding-left: 12px; border-left: 2px solid var(--read-border); }
 .to-hop-meta { font-size: 0.88em; color: var(--read-text-dim); margin: 6px 0 10px; }
 .rel-tag {

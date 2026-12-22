@@ -20,14 +20,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from engine.tu_vi.cross_school import (
     luan_sao_cung, luan_to_hop_cung, detect_paradigm_warnings, SCHOOL_NAMES
 )
-from engine.tu_vi.viet_names import vi_star, vi_chi, vi_can
+from engine.tu_vi.viet_names import vi_star, vi_chi, vi_can, vi_palace
 
 
 def render_per_palace(palace: str, stars: list[str],
                       phu_tinh: list[str] | None = None,
                       chi: str | None = None, gender: str | None = None,
                       same_stars: set | None = None,
-                      tu_chinh_stars: set | None = None) -> dict:
+                      tu_chinh_stars: set | None = None, la: dict | None = None) -> dict:
     """Render 1 cung: chính tinh (3 atoms/hệ phái) + phụ tinh/Tứ Hóa (2 atoms/hệ phái).
 
     chi = vị trí địa chi thật của cung → đối chiếu miếu-hãm (Việc 2).
@@ -37,12 +37,12 @@ def render_per_palace(palace: str, stars: list[str],
     cross_views = {}
     for star in stars:
         cv = luan_sao_cung(star, palace, limit_per_school=3, chi=chi, gender=gender,
-                           same_stars=same_stars, tu_chinh_stars=tu_chinh_stars)
+                           same_stars=same_stars, tu_chinh_stars=tu_chinh_stars, la=la)
         cross_views[star] = cv
     phu_views = {}
     for star in (phu_tinh or []):
         cv = luan_sao_cung(star, palace, limit_per_school=2, chi=chi, gender=gender,
-                           same_stars=same_stars, tu_chinh_stars=tu_chinh_stars)
+                           same_stars=same_stars, tu_chinh_stars=tu_chinh_stars, la=la)
         if cv["total_atoms"]:
             phu_views[star] = cv
     # Một câu nhắc hai sao cùng cung sẽ được kéo ra dưới cả hai sao → chỉ giữ lần đầu.
@@ -125,6 +125,66 @@ def _annotate_mieu_ham(per_palace: dict, star_levels: dict) -> int:
     return lech
 
 
+# Nghĩa thường ngày của tên cung — chỉ là dịch tên, không phải lời luận.
+_CUNG_LA_GI = {
+    "menh": "con người mình", "phu_mau": "cha mẹ", "phuc_duc": "phúc phần, đời sống tinh thần",
+    "dien_trach": "nhà cửa", "quan_loc": "công việc", "no_boc": "bạn bè, người làm cùng",
+    "thien_di": "ra ngoài, giao tiếp", "tat_ach": "sức khỏe", "tai_bach": "tiền bạc", "tu_tuc": "con cái",
+    "phu_the": "vợ chồng", "huynh_de": "anh chị em",
+}
+_HOA_VI = {"hoa_loc": "hóa Lộc", "hoa_quyen": "hóa Quyền", "hoa_khoa": "hóa Khoa", "hoa_ky": "hóa Kỵ"}
+
+
+def _loi_mo_dau(la_so: dict, xung: str) -> str:
+    """Lớp 1 — bản đồ lá số bằng lời thường: Mệnh ở đâu, có sao gì, ba cung chiếu về, Tứ Hóa, đang ở vận nào.
+
+    Chỉ nêu CẤU TRÚC của lá (điều máy tính ra được), không luận tốt xấu. Trước 22/12 chỗ này là ba dòng
+    thuật ngữ của một phái ("Bậc tuổi 2: Can = Chi…", "KHÔNG thuộc tam hợp… → không hưởng Lộc Tồn") — khách
+    đọc không hiểu, và giọng phán. Ba ghi chú đó vẫn còn ở mục ghi chú của lớp 2, có tên sách đi kèm.
+    """
+    x = xung.lower()
+    ct = la_so.get("chinh_tinh_per_palace") or {}
+    fn_to_chi = la_so.get("fn_to_chi") or {}
+    chi_to_fn = {c: f for f, c in fn_to_chi.items()}
+
+    def sao_o(chi: str | None) -> str:
+        ds = [vi_star(s) for s in (ct.get(chi) or [])] if chi else []
+        return ", ".join(ds) if ds else "không có chính tinh"
+
+    dong = [f"## Chuyện về {x}", "",
+            f"{xung} sinh năm {vi_can(la_so['can'])} {vi_chi(la_so['chi'])} (tính theo năm âm lịch). "
+            "Lá số Tử Vi xếp các sao vào 12 cung; mỗi cung nói về một mặt của đời sống."]
+    menh, than = la_so.get("menh_palace"), la_so.get("than_palace")
+    if menh:
+        cau = f"**Cung Mệnh** ({_CUNG_LA_GI['menh']}) ở {vi_chi(menh)}: {sao_o(menh)}."
+        if than and than == menh:
+            cau += " **Cung Thân** cũng nằm ở đó — Mệnh và Thân cùng một cung."
+        elif than:
+            ten = chi_to_fn.get(than)
+            cau += (f" **Cung Thân** nằm ở {vi_chi(than)}"
+                    + (f", trùng với cung {vi_palace(ten)} ({_CUNG_LA_GI.get(ten, '')})" if ten else "")
+                    + f": {sao_o(than)}.")
+        dong += ["", cau]
+    ba = [(f, fn_to_chi.get(f)) for f in ("tai_bach", "quan_loc", "thien_di") if fn_to_chi.get(f)]
+    if ba:
+        dong += ["", "**Ba cung cùng nhìn về Mệnh** (sách gọi là tam phương tứ chính — phải đọc cùng với Mệnh):"]
+        dong += [f"- {vi_palace(f)} ({_CUNG_LA_GI[f]}) ở {vi_chi(c)}: {sao_o(c)}" for f, c in ba]
+    hoa = [h for h in (la_so.get("tu_hoa") or []) if isinstance(h, dict) and h.get("star")]
+    if hoa:
+        ds = [f"{vi_star(h['star'])} {_HOA_VI.get(h.get('hoa'), h.get('hoa'))}"
+              + (f" (ở cung {vi_palace(h['palace_fn'])})" if h.get("palace_fn") else "") for h in hoa]
+        dong += ["", f"**Bốn sao đổi tính theo năm sinh** (Tứ Hóa của năm {vi_can(la_so['can'])}): " + "; ".join(ds) + "."]
+    dv = la_so.get("dai_van_hien_tai") or {}
+    if dv.get("start_age") is not None and dv.get("age_mu"):
+        cung = dv.get("fn") or chi_to_fn.get(dv.get("chi"))
+        dong += ["", f"**Hiện nay** {x} {dv['age_mu']} tuổi (tuổi âm), đang ở đại vận {dv['start_age']}–{dv['end_age']} tuổi"
+                 + (f", đi qua cung {vi_palace(cung)} ({_CUNG_LA_GI.get(cung, '')})" if cung else "")
+                 + (f" ở {vi_chi(dv['chi'])}" if dv.get("chi") else "") + "."]
+    dong += ["", f"Lá số cho biết phần trời cho. Dùng phần đó thế nào là việc của {x} — các phần dưới để {x} soi lại mình, "
+             "không phải để đoán trước chuyện sẽ xảy ra."]
+    return "\n".join(dong)
+
+
 def render_3_layer(la_so: dict) -> dict:
     """Main entry — render 3-Layer cho cả lá số.
 
@@ -172,20 +232,22 @@ def render_3_layer(la_so: dict) -> dict:
         return same, tc
 
     gender = la_so.get("gender")  # "M" | "F"
+    from engine.tu_vi.khop_la import la_tu_input
+    la_may = la_tu_input(la_so)  # lá số dạng máy đối chiếu câu sách (ADR-0010)
     per_palace = {}
     for palace, stars in (la_so.get("chinh_tinh_per_palace") or {}).items():
         if stars:
             same, tc = _star_sets(palace)
             per_palace[palace] = render_per_palace(
                 palace, stars, phu_map.get(palace), chi=_chi_of(palace), gender=gender,
-                same_stars=same, tu_chinh_stars=tc)
+                same_stars=same, tu_chinh_stars=tc, la=la_may)
     # Cung chỉ có phụ tinh (vô chính diệu) vẫn render phần phụ tinh
     for palace, pstars in phu_map.items():
         if palace not in per_palace and pstars:
             same, tc = _star_sets(palace)
             per_palace[palace] = render_per_palace(
                 palace, [], pstars, chi=_chi_of(palace), gender=gender,
-                same_stars=same, tu_chinh_stars=tc)
+                same_stars=same, tu_chinh_stars=tc, la=la_may)
 
     # Việc 2 — đối chiếu miếu-hãm: annotate atoms khớp/lệch điều kiện
     star_levels = _build_star_levels(la_so.get("chinh_tinh_per_palace") or {})
@@ -207,7 +269,7 @@ def render_3_layer(la_so: dict) -> dict:
         if chi not in per_palace:
             continue
         try:
-            th_ = luan_to_hop_cung(chi, ct, bo_qua=da_neu_to_hop)
+            th_ = luan_to_hop_cung(chi, ct, bo_qua=da_neu_to_hop, la=la_may)
         except Exception:
             continue  # tổ hợp là lớp bổ sung — lỗi không được chặn render chính
         for atoms_ in th_["schools"].values():
@@ -215,21 +277,24 @@ def render_3_layer(la_so: dict) -> dict:
         to_hop_tam[chi] = th_
     to_hop_per_palace = {chi: to_hop_tam[chi] for chi in CHI_RING if chi in to_hop_tam}
 
+    # ADR-0010: gom mã các câu đã bỏ (một câu có thể bị bỏ ở nhiều cung → đếm không trùng), rồi gỡ khỏi kết quả.
+    bo_kk: set[int] = set()
+    bo_tv: set[int] = set()
+    bo_th: set[int] = set()
+    for v_ in per_palace.values():
+        for nhom_ in ("cross_views", "phu_tinh_views"):
+            for cv_ in (v_.get(nhom_) or {}).values():
+                ma_ = (cv_.get("da_loc") or {}).pop("ma", None) or {}
+                bo_kk.update(ma_.get("khong_khop") or [])
+                bo_tv.update(ma_.get("tuy_van") or [])
+    for th_ in to_hop_per_palace.values():
+        bo_th.update(th_.pop("da_loc_ma", None) or [])
+
     # Compose lớp 1 (narrative tổng — simple template)
-    bac_tuoi_w = next((w for w in warnings if w["type"] == "bac_tuoi"), None)
     nhan_cung_warnings = [w for w in warnings if w["type"] == "nhan_cung"]
-    tam_hop_w = next((w for w in warnings if w["type"] == "tam_hop_loc"), None)
-    ba_vong_w = next((w for w in warnings if w["type"] == "ba_vong"), None)
 
     xung = "Chị" if la_so.get("gender") == "F" else "Anh"
-    lop_1 = f"""## Chuyện về {xung.lower()}
-
-{xung} sinh năm {vi_can(la_so['can'])} {vi_chi(la_so['chi'])} — {bac_tuoi_w['msg'] if bac_tuoi_w else ''}.
-
-{tam_hop_w['msg'] if tam_hop_w else ''}
-
-{ba_vong_w['msg'] if ba_vong_w else ''}
-""".strip()
+    lop_1 = _loi_mo_dau(la_so, xung)
 
     # Compose lớp 2
     lop_2_parts = ["## Vì sao\n"]
@@ -349,6 +414,10 @@ def render_3_layer(la_so: dict) -> dict:
             ),
             "to_hop_atoms": sum(v["total_atoms"] for v in to_hop_per_palace.values()),
             "dieu_kien_lech_atoms": lech_count,
+            # ADR-0010: số câu (không đếm trùng) máy đã bỏ vì nói về cấu hình lá này không có / nói theo năm-vận.
+            "cau_bo_khong_khop": len(bo_kk),
+            "cau_bo_theo_van": len(bo_tv),
+            "cau_to_hop_bo": len(bo_th),
             "phu_tinh_atoms": sum(
                 cv["total_atoms"]
                 for v in per_palace.values()
