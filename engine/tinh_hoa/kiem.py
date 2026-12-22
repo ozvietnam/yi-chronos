@@ -24,6 +24,17 @@ _CUM_DOAN_RE = [(c, re.compile(r"(?<!\w)" + re.escape(c) + r"(?!\w)")) for c in 
 # Ô phải đúng cho MỌI lá có sao này ở cung này → không được dựa vào ý chỉ đúng khi có điều kiện.
 O_KHONG_DIEU_KIEN = ("Một câu", "Vận hành")
 CHU_TOI_THIEU_MOT_CAU = 20
+# Cung nhạy cảm (Iron #9; ADR-0005, phần bổ sung 22/12): sách nói chuyện thân thể và con cái. Trang không được viết những điều đó như
+# điều chắc chắn về người đọc; ô nào do người soạn viết thì phải ghi rõ là LỜI SÁCH.
+CUNG_NHAY_CAM = {
+    "tat_ach": "Cung Tật Ách: sách cổ gắn mỗi sao với một phần cơ thể. Đây là lời sách về một cấu hình sao, cho biết "
+               "chỗ nên chăm sóc; không phải chẩn đoán. Chuyện sức khoẻ thì hỏi thầy thuốc.",
+    "tu_tuc": "Cung Tử Tức: sách cổ có nói về số con, con trai con gái. Đây là lời sách về một cấu hình sao, không "
+              "phải điều sẽ xảy ra; phần đáng soi là cách mình ở bên con.",
+}
+O_NGUOI_SOAN_VIET = ("Một câu", "Vận hành", "Đồng thuận", "Khác biệt")
+_GHI_LOI_SACH = re.compile(r"(?<!\w)(sách|cổ thư|cổ nhân|người xưa|các phái|phái|theo cụ|cụ Thiên Lương|Trung Châu|"
+                           r"Trần Đoàn|Hàm Số|Bôn Ba|Huy Tuấn|Nguyệt Đồ)(?!\w)", re.I)
 _TRICH = re.compile(r"「([^」]{10,})」|“([^”]{10,})”|\"([^\"]{10,})\"")
 
 
@@ -87,6 +98,12 @@ def kiem_trang(trang: dict, nguyen_lieu: list[dict]) -> list[dict]:
             nguon = [theo_ma[x] for x in ma if x in theo_ma and theo_ma[x]["la_loi_sach"]]
             if not any(chuan(cau) and chuan(cau) in chuan(a["van"]) for a in nguon):
                 ghi(CHAN, o, f"đặt trong ngoặc trích nhưng không khớp chữ sách đã ghim: {cau[:40]}…")
+
+    if trang.get("cung") in CUNG_NHAY_CAM:
+        for o, chu, _ma, _bb in _cac_o(trang):
+            if (o in O_NGUOI_SOAN_VIET or o.startswith("Điều kiện")) and chu.strip() and not _GHI_LOI_SACH.search(chu):
+                ghi(CHAN, o, "cung nhạy cảm: phải ghi rõ đây là lời sách (\"sách ghi…\", \"phái … cho rằng…\"), "
+                             "không viết chuyện thân thể / con cái như điều chắc chắn về người đọc")
 
     so_chu = len(((trang.get("mot_cau") or {}).get("text") or "").split())
     if 0 < so_chu < CHU_TOI_THIEU_MOT_CAU:

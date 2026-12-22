@@ -4,7 +4,7 @@
 > Bản đồ dựng lần đầu 2026-12-05 — phần "Đã xong" chỉ ghi các mốc lớn gần đây; lịch sử dài hơn ở `CLAUDE.md`
 > (mục "Project history") và `docs/HANH-TRINH-NHAP-DAO.md`.
 
-**Cập nhật lần cuối:** 2026-12-22 (đêm) bởi Claude (Tử Vi đợt 2: đợt 1 đã gộp và lên máy chủ; câu sách phải hợp lá, lời mở đầu bằng lời thường, bảng độ sáng chép từ ảnh sách; ADR-0010. Hình 13 và 14 của Hoàng Cực: một nhà tám quẻ, vòng 56 quẻ và 48 quẻ)
+**Cập nhật lần cuối:** 2026-12-22 (đêm) bởi Claude (Tử Vi đợt 3: đợt 2 đã gộp; luật cung nhạy cảm, bỏ nhãn phán, bảng độ sáng Tân Biên; ADR-0010 bổ sung. Hình 13 và 14 của Hoàng Cực: một nhà tám quẻ, vòng 56 quẻ và 48 quẻ)
 
 ## 🏁 Đích cuối (định nghĩa "về đích")
 1. Mỗi cuốn sách trong kho đi hết bookflow 6 bước và có **bản PDF xuất bản** ghi trong `docs/PUBLISHING-LEDGER.md`.
@@ -29,16 +29,19 @@
         Tailscale máy chủ vẫn đăng xuất; kiểm trong container: sinh 10/02/1950 ra Kỷ Sửu, Kim Tứ Cục)
   - [x] Câu sách phải hợp lá mới hiện (`engine/tu_vi/khop_la.py`, đọc điều kiện trên chữ, không dùng AI): lá của CEO
         99 → 84 câu, hết 23 câu lạc; lớp 1 viết lại thành bản đồ lá số bằng lời thường. Nhánh
-        `feat/tu-vi-cau-sach-hop-la` → **chờ CEO cho gộp**
-  - [ ] Đưa trang tinh hoa lên màn hình luận (ADR-0005; CEO đọc 14 trang bản thử rồi quyết; cần luật riêng cho cung
-        Tật Ách và Tử Tức)
+        `feat/tu-vi-cau-sach-hop-la` → **đã gộp và đã lên máy chủ thật 22/12 (PR #88, `main` = `313702ed`)**
+  - [x] Luật cho cung nhạy cảm ở trang tinh hoa (Tật Ách, Tử Tức: phải ghi rõ là lời sách, có lời nhắc cố định); bỏ
+        nhãn phán "(hung)", "điểm cần lưu tâm" ở mục điểm nhấn. Nhánh `feat/tu-vi-dot-3`
+  - [ ] Đưa trang tinh hoa lên màn hình luận (ADR-0005; chờ CEO đọc 14 trang bản thử rồi quyết)
   - [x] Chép hình độ sáng của Toàn Thư (quyển 2, trang in 87) thành `data/tu_vi/do_sang_toan_thu_zh.json`, có test tự
         kiểm: bảng đang dùng chỉ giống hình 66 ô, khác 95 ô
-  - [ ] **Chờ CEO quyết:** bảng độ sáng mặc định theo sách nào (đề xuất: mỗi phái một bảng; chép tiếp bảng của
-        «Tử Vi Đẩu Số Tân Biên»)
+  - [x] Chép bảng độ sáng của «Tử Vi Đẩu Số Tân Biên» (trang 3–8) thành `data/tu_vi/do_sang_tan_bien.json`: bảng đang
+        dùng giống Tân Biên 67 ô, giống Toàn Thư 66 ô; hai sách giống nhau 54/161 ô
+  - [ ] **Chờ CEO chọn:** bảng độ sáng mặc định theo Toàn Thư (cổ văn) hay Tân Biên (cách gọi của sách Việt); đổi
+        bảng là một PR riêng
   - [x] Sổ nối thư viện với kho ý (báo cáo mục 11): 12 bộ trong kho, 8 bộ tới được bài luận
-  - [ ] Nối ba bộ đã tách ý mà chưa tới bài luận (Toàn Thư bản Hán Q1-3-4: 7.056 ý; Tường Tế: 1.259; Nguyệt Đồ: 1.535)
-        sau khi soát trùng; sửa lô ý còn mang chữ "nhân cung"; gộp 12 mục trùng trong danh mục sách
+  - [ ] Ba bộ đã tách ý mà chưa tới bài luận (Toàn Thư bản Hán Q1-3-4, Tường Tế, Nguyệt Đồ) bị giữ lại vì thiếu thẻ
+        theo khuôn chặt, không phải do quên nối (ADR-0010, phần bổ sung): cần một đợt gắn lại thẻ + khử trùng; sửa lô ý còn mang chữ "nhân cung"; gộp 12 mục trùng trong danh mục sách
   - [ ] **Chờ CEO:** đăng nhập lại Tailscale trên máy chủ (từ 18/12 mỗi lần gộp phải deploy tay)
 - [ ] **Nâng cấp kho tri thức theo bài học hs-code-api** ([ADR-0004](decisions/0004-nang-cap-tri-thuc-ghim-nguon.md),
       kế hoạch `docs/design/NANG-CAP-TRI-THUC-2026-12-18.md`). Đi đúng thứ tự, đạt cổng mới sang bước sau:
