@@ -63,6 +63,7 @@ tests/test_digest.py
 tests/test_disclaimer_iron9.py
 tests/test_display.py
 tests/test_doc_sach_gg.py
+tests/test_doi_chieu_dieu_van.py
 tests/test_douyin_research_text.py
 tests/test_eclipses.py
 tests/test_evolve_gate.py

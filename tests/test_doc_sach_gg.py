@@ -189,11 +189,14 @@ def test_lenh_hop_viet_ghi_trang_va_giu_trang_chi_mot_may_doc_duoc(tmp_path):
     assert p2["so"]["da_sua"] == 1 and p2["doan"][0]["vi"].startswith("Sao Thái Âm")
     bc = json.loads((tmp_path / "bao_cao_hop.json").read_text(encoding="utf-8"))["tong"]
     assert bc["trang"] == 6 and bc["thieu_may"] == [4] and bc["da_sua"] == 1 and bc["co_kho_chu"] is True
+    assert bc["khop_trung_vi"] is None and bc["trang_khop_duoi_90"] == 0  # trang thử quá ngắn (dưới 30 từ): không chấm mức khớp
+    assert "khop" in dong[0]
 
 
 def test_lenh_kho_chu_dem_chu_va_cap_chu_tu_trang_jsonl(tmp_path):
     f = tmp_path / "trang.jsonl"
-    f.write_text("\n".join(json.dumps({"trang_pdf": i, "chu": "Thái Âm miếu địa.\u2028Thái Âm hãm địa"}, ensure_ascii=False) for i in range(3)) + "\n", encoding="utf-8")
+    f.write_text("\n".join(json.dumps({"trang_pdf": i, "chu": "Thái Âm miếu địa.\u2028Thái Âm hãm địa"}, ensure_ascii=False) for i in range(3)) + "\n"
+                 + json.dumps({"trang_pdf": 9, "chu": "Thái Mĩ chữ máy đọc không vào kho", "nguon": "gg2may"}, ensure_ascii=False) + "\n", encoding="utf-8")
 
     class A:
         tu, ra = [f], tmp_path / "kho" / "kho.json"
@@ -201,6 +204,7 @@ def test_lenh_kho_chu_dem_chu_va_cap_chu_tu_trang_jsonl(tmp_path):
     assert m.lenh_kho_chu(A) == 0  # dấu ngắt dòng lạ (U+2028) nằm trong chữ không được làm vỡ việc đọc tệp
     kho = json.loads(A.ra.read_text(encoding="utf-8"))
     assert kho["mot"]["thái"] == 6 and kho["hai"]["thái âm"] == 6 and "địa" in kho["mot"]
+    assert "mĩ" not in kho["mot"]  # trang do máy đọc (nguon gg…) không được nuôi lại kho chữ dùng để chấm chính máy
 
 
 def test_lo_hong_thi_doc_lai_tung_trang_de_cuu_trang_lanh(tmp_path):
@@ -214,3 +218,26 @@ def test_lo_hong_thi_doc_lai_tung_trang_de_cuu_trang_lanh(tmp_path):
     ket = m.doc_lo(tmp_path / "sach.pdf", 1, 5, "vision", tho, "thu", str(lenh), "vi")
     assert sorted(f.name for f in tho.iterdir()) == ["t0001.vision.json", "t0002.vision.json", "t0004.vision.json", "t0005.vision.json"]
     assert ket.count("HỎNG") == 1 and "3-3" in ket
+
+
+def test_hai_may_khac_thu_tu_doc_thi_ghi_doi_cho_khong_chen_lap():
+    # Đầu trang «紫微斗数卷之一» máy nền đặt ở đầu, máy kia đặt ở cuối: cùng chữ, khác chỗ. Không phải chỗ lệch cần người xem,
+    # và dù bản thứ ba có cụm ấy ở cuối thì cũng không được chèn thêm lần nữa vào bản nền.
+    nen = "紫微斗数卷之一\n命坐空乡定出家文昌文曲福不全\n天机七杀破军同"
+    kia = "命坐空乡定出家文昌文曲福不全\n天机七杀破军同\n紫微斗数卷之一"
+    chu, lech = m.so_hai_may(nen, kia, "命坐空乡定出家文昌文曲福不全天机七杀破军同紫微斗数卷之一")
+    assert [v["phieu"] for v in lech] == ["doi_cho", "doi_cho"]
+    assert m.chi_han(chu) == m.chi_han(nen) and all("_cho" not in v for v in lech)
+
+
+def test_tieng_viet_cum_chu_doi_cho_khong_tinh_la_lech_va_van_tinh_la_khop():
+    than = "Cung Mệnh có Thái Âm miếu vượng đắc địa tọa thủ gặp nhiều cát tinh hội hợp là người suốt đời được sung sướng"
+    docai = {"chu": "TỬ VI NGHIỆM LÝ\n" + than}
+    vision = {"chu": than + "\nTỬ VI NGHIỆM LÝ"}
+    t = m.hop_trang_viet(docai, vision, None)
+    assert [v["phieu"] for v in t["lech"]] == ["doi_cho", "doi_cho"]
+    assert t["so"]["chua_ro"] == 0 and t["so"]["doi_cho"] == 2 and t["so"]["khop"] == 1.0
+    assert t["chu"] == docai["chu"]
+    # cụm chỉ một máy có (không có bản đối ở chỗ khác) vẫn là chỗ chưa rõ
+    t2 = m.hop_trang_viet(docai, {"chu": than}, None)
+    assert [v["phieu"] for v in t2["lech"]] == ["chua_ro"] and t2["so"]["khop"] < 1.0

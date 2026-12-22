@@ -25,6 +25,7 @@ Dùng:
 from __future__ import annotations
 
 import argparse
+import collections
 import json
 import re
 import subprocess
@@ -95,6 +96,18 @@ def giai_ma_vni(chu: str) -> str:
     return "".join(ra)
 
 
+# Chữ Latin có dấu mà tiếng Việt không dùng: còn sót sau khi giải mã nghĩa là giải nhầm bảng.
+CHU_LA = set("äåæçëîïñöøûüþÿðÄÅÆÇËÎÏÑÖØÛÜÞÐßµ¶¸¹¨¼½¾ª¬")
+
+
+def _chu_la(chu: str) -> int:
+    return sum(c in CHU_LA for c in chu)
+
+
+def _giai_theo(chu: str, ma: str) -> str:
+    return giai_ma_vni(chu) if ma == "vni" else "".join(TCVN3.get(c, c) for c in chu)
+
+
 def giai_ma(chu: str, ma_sach: str | None = None) -> tuple[str, str]:
     """Giải mã một trang theo bộ mã đoán được. Trả (chữ Unicode dựng sẵn, tên bộ mã).
 
@@ -103,10 +116,19 @@ def giai_ma(chu: str, ma_sach: str | None = None) -> tuple[str, str]:
     ma = doan_ma(chu)
     if ma == "unicode" and ma_sach and not any(c in CHI_UNICODE for c in chu.lower()):
         ma = ma_sach
-    if ma == "vni":
-        chu = giai_ma_vni(chu)
-    elif ma == "tcvn3":
-        chu = "".join(TCVN3.get(c, c) for c in chu)
+    if ma in ("vni", "tcvn3"):
+        # Một trang có thể in bằng hai phông: thân trang một bộ mã, dòng đầu trang bộ mã kia. Dòng nào giải theo bộ mã của
+        # trang mà còn sót từ hai chữ lạ trở lên, trong khi giải theo bộ mã kia thì sạch, là dòng của bộ mã kia.
+        kia = "tcvn3" if ma == "vni" else "vni"
+        dong = []
+        for d in chu.split("\n"):
+            a = _giai_theo(d, ma)
+            if _chu_la(a) >= 2:
+                b = _giai_theo(d, kia)
+                if _chu_la(b) == 0:
+                    a = b
+            dong.append(a)
+        chu = "\n".join(dong)
     return unicodedata.normalize("NFC", chu), ma
 
 HAN = re.compile(r"[\u3400-\u9fff]")
@@ -177,6 +199,15 @@ def chia_khoi(chu: str, co: int = CO_KHOI) -> list[str]:
     return khoi
 
 
+def xep_tep(duong: Path) -> tuple[int, str]:
+    """(số trang, loại) của một tệp sách: PDF thì đọc thử ba trang ở 1/5, 1/2, 4/5 cuốn; tệp khác là `khong_pdf`."""
+    if duong.suffix.lower() != ".pdf":
+        return 0, "khong_pdf"
+    n = so_trang(duong)
+    mau = "".join(chu_pdf(duong, t, t)[0] if chu_pdf(duong, t, t) else "" for t in sorted({max(1, n // 5), max(1, n // 2), max(1, 4 * n // 5)})) if n else ""
+    return n, xep_loai(mau)
+
+
 def lenh_kiem_ke(a) -> int:
     sach = json.loads(a.so_sach.read_text(encoding="utf-8"))["books"]
     ra, da_co = [], set()
@@ -190,18 +221,31 @@ def lenh_kiem_ke(a) -> int:
         muc["thu_muc"] = goc_ten if goc_ten not in da_co else f"{goc_ten}-{len(da_co)}"
         da_co.add(muc["thu_muc"])
         if s.get("pdf_path") and duong.exists():
-            if duong.suffix.lower() == ".pdf":
-                n = so_trang(duong)
-                mau = "".join(chu_pdf(duong, t, t)[0] if chu_pdf(duong, t, t) else "" for t in sorted({max(1, n // 5), max(1, n // 2), max(1, 4 * n // 5)})) if n else ""
-                muc.update(trang=n, loai=xep_loai(mau))
-            else:
-                muc["loai"] = "khong_pdf"
+            n, loai = xep_tep(duong)
+            muc.update(trang=n, loai=loai)
         ra.append(muc)
+    # Tệp có trên đĩa mà sổ sách chưa ghi: vẫn kiểm kê (ghi `ngoai_so`), để biết thư viện thật có gì.
+    trong_so = {unicodedata.normalize("NFC", m["tep"]) for m in ra if m["tep"]}
+    for thu_muc in getattr(a, "them_thu_muc", None) or []:
+        for duong in sorted(p for p in thu_muc.rglob("*") if p.suffix.lower() in (".pdf", ".docx", ".doc") and not p.name.startswith(".")):
+            tep = unicodedata.normalize("NFC", str(duong.relative_to(GOC)) if duong.is_relative_to(GOC) else str(duong))
+            if tep in trong_so:
+                continue
+            ten = unicodedata.normalize("NFC", duong.stem)
+            goc_ten = ten_tep(ten)
+            if len(goc_ten) < 4 or goc_ten == ten_tep(""):  # tên tệp toàn chữ Hán: không còn gì sau khi bỏ dấu
+                goc_ten = f"tep-{zlib.crc32(ten.encode('utf-8')):08x}"
+            n, loai = xep_tep(duong)
+            muc = {"book_id": None, "ten": ten, "tac_gia": "", "tep": tep, "ngon": "", "trang": n, "loai": loai, "ngoai_so": True,
+                   "thu_muc": goc_ten if goc_ten not in da_co else f"{goc_ten}-{len(da_co)}"}
+            da_co.add(muc["thu_muc"])
+            trong_so.add(tep)
+            ra.append(muc)
     a.ra.parent.mkdir(parents=True, exist_ok=True)
     a.ra.write_text(json.dumps(ra, ensure_ascii=False, indent=1), encoding="utf-8")
     dem = {}
     for m in ra:
-        d = dem.setdefault(m["loai"], [0, 0])
+        d = dem.setdefault(m["loai"] + ("_ngoai_so" if m.get("ngoai_so") else ""), [0, 0])
         d[0] += 1
         d[1] += m["trang"]
     print(json.dumps({k: {"cuon": v[0], "trang": v[1]} for k, v in sorted(dem.items())}, ensure_ascii=False))
@@ -213,6 +257,8 @@ def lenh_trich(a) -> int:
     tong = {"cuon": 0, "trang": 0, "ky_tu": 0, "bo_qua": 0}
     for m in kk:
         duong = GOC / m["tep"]
+        if getattr(a, "chi_moi", False) and (a.ra / m["thu_muc"] / "trang.jsonl").exists():
+            continue
         if m["loai"].startswith(("chu_viet", "chu_han", "it_chu")):
             trang = []
             tho = chu_pdf(duong)
@@ -244,6 +290,38 @@ def lenh_trich(a) -> int:
         tong["trang"] += len(trang)
         tong["ky_tu"] += sum(len(t["chu"]) for t in trang)
     print(json.dumps(tong, ensure_ascii=False))
+    return 0
+
+
+def doc_jsonl(tep: Path) -> list[dict]:
+    return [json.loads(d) for d in tep.read_text(encoding="utf-8").split("\n") if d.strip()]
+
+
+def ghep_trang(lop: list[dict], may: list[dict], it: int = 25) -> tuple[list[dict], int]:
+    """Cuốn chỉ có lớp chữ ở một phần số trang, phần còn lại là ảnh quét: trang nào lớp chữ có dưới `it` từ mà máy đọc
+    ra từ `it` từ trở lên thì lấy chữ máy đọc (giữ nhãn nguồn của máy). Trả (các trang, số trang đã thay)."""
+    theo_trang = {t.get("trang_pdf"): t for t in may}
+    ra, thay = [], 0
+    for t in lop:
+        m = theo_trang.get(t.get("trang_pdf"))
+        if (t.get("nguon") == "lop_chu" and t.get("trang_pdf") is not None and m and len(TU.findall(t.get("chu", ""))) < it
+                and len(TU.findall(m.get("chu", ""))) >= it):
+            ra.append(dict(m))
+            thay += 1
+        else:
+            ra.append(t)
+    return ra, thay
+
+
+def lenh_ghep(a) -> int:
+    trang, thay = ghep_trang(doc_jsonl(a.lop_chu / "trang.jsonl"), doc_jsonl(a.may / "trang.jsonl"), a.it)
+    if thay:
+        (a.lop_chu / "trang.jsonl").write_text("\n".join(json.dumps(t, ensure_ascii=False) for t in trang) + "\n", encoding="utf-8")
+        f = a.lop_chu / "sach.json"
+        sach = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        f.write_text(json.dumps({**sach, "ghep_may_doc": a.may.name, "trang_may_doc": sum(1 for t in trang if str(t.get("nguon", "")).startswith("gg"))},
+                                ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps({"trang": len(trang), "thay_bang_may_doc": thay}, ensure_ascii=False))
     return 0
 
 
@@ -284,14 +362,17 @@ def lenh_muc_luc(a) -> int:
         sach = json.loads((f.parent / "sach.json").read_text(encoding="utf-8")) if (f.parent / "sach.json").exists() else kk.get(f.parent.name, {})
         bc = json.loads((f.parent / "bao_cao_hop.json").read_text(encoding="utf-8"))["tong"] if (f.parent / "bao_cao_hop.json").exists() else {}
         chu = "\n".join(t.get("chu", "") for t in trang)
+        dem_nguon = collections.Counter(t.get("nguon", "") for t in trang)
         so_tu = len(TU.findall(chu))
         thap = chu.lower()
         van_tay[f.parent.name] = dau_van_tay(chu)
         muc.append({"so_tu": so_tu, "chinh_tinh_moi_nghin_tu": round(1000 * sum(thap.count(s) for s in CHINH_TINH) / so_tu, 1) if so_tu else 0.0,
                     "thu_muc": f.parent.name, "book_id": sach.get("book_id"), "ten": sach.get("ten") or f.parent.name, "tac_gia": sach.get("tac_gia", ""),
-                    "nguon": trang[0].get("nguon", "") if trang else "", "trang": len(trang), "ky_tu": len(chu),
+                    "nguon": " + ".join(f"{k} {v}" if len(dem_nguon) > 1 else k for k, v in dem_nguon.most_common()),
+                    "trang": len(trang), "ky_tu": len(chu),
                     "chu_han": len(HAN.findall(chu)), "trang_trong": sum(not t.get("chu", "").strip() for t in trang),
-                    "lech": bc.get("lech"), "da_sua": bc.get("da_sua"), "chua_ro": bc.get("chua_ro")})
+                    "lech": bc.get("lech"), "da_sua": bc.get("da_sua"), "chua_ro": bc.get("chua_ro"),
+                    "khop_trung_vi": bc.get("khop_trung_vi"), "trang_khop_duoi_90": bc.get("trang_khop_duoi_90")})
     trung = tim_trung(van_tay)
     for m in muc:
         m["trung_voi"], m["phan_trung"] = trung.get(m["thu_muc"], (None, None))
@@ -299,13 +380,16 @@ def lenh_muc_luc(a) -> int:
     dong = ["# Mục lục sách đã đọc thành chữ theo trang", "",
             "Máy sinh từ `scripts/trich_lop_chu.py muc-luc`. `lop_chu`: trích lớp chữ sẵn có của PDF / docx. `gg2may`: hai máy Google đọc "
             "ảnh quét rồi đối chiếu (`scripts/doc_sach_gg.py`); cột cờ là số chỗ hai máy lệch nhau mà chưa phân xử được. "
+            "«Hai máy khớp»: phần chữ hai máy đọc giống nhau trên một trang; trang khớp dưới 90% là ảnh quét xấu, chữ chỉ để tra. "
             "«Chính tinh / 1.000 từ»: số lần gặp tên 14 chính tinh trên một nghìn từ (sách bàn thẳng vào sao thì cao). "
             "«Trùng với»: cuốn khác chứa từ 30% dấu vân tay của cuốn này trở lên (cùng một sách hai tệp, hoặc chép của nhau).", "",
-            "| Thư mục | Tên sách | Nguồn chữ | Trang | Ký tự | Chữ Hán | Trang trắng | Lệch | Đã sửa | Cờ | Chính tinh / 1.000 từ | Trùng với |",
-            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
+            "| Thư mục | Tên sách | Nguồn chữ | Trang | Ký tự | Chữ Hán | Trang trắng | Lệch | Đã sửa | Cờ | Hai máy khớp (trung vị) | Trang khớp dưới 90% | "
+            "Chính tinh / 1.000 từ | Trùng với |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for m in muc:
         dong.append(f"| `{m['thu_muc']}` | {m['ten']} | {m['nguon']} | {m['trang']} | {m['ky_tu']} | {m['chu_han']} | {m['trang_trong']} | "
                     f"{'' if m['lech'] is None else m['lech']} | {'' if m['da_sua'] is None else m['da_sua']} | {'' if m['chua_ro'] is None else m['chua_ro']} | "
+                    f"{'' if m['khop_trung_vi'] is None else m['khop_trung_vi']} | {'' if m['trang_khop_duoi_90'] is None else m['trang_khop_duoi_90']} | "
                     f"{m['chinh_tinh_moi_nghin_tu']} | {'' if not m['trung_voi'] else '`' + m['trung_voi'] + '` ' + str(int(m['phan_trung'] * 100)) + '%'} |")
     dong += ["", f"Tổng: {len(muc)} cuốn, {sum(m['trang'] for m in muc)} trang, {sum(m['ky_tu'] for m in muc)} ký tự."]
     (a.ra / "MUC-LUC.md").write_text("\n".join(dong) + "\n", encoding="utf-8")
@@ -319,11 +403,18 @@ def main() -> int:
     k = con.add_parser("kiem-ke", help="xếp loại từng cuốn trong sổ sách")
     k.add_argument("--so-sach", type=Path, default=GOC / "data/yi_publishing/books.json")
     k.add_argument("--ra", type=Path, required=True)
+    k.add_argument("--them-thu-muc", type=Path, nargs="*", help="thư mục sách trên đĩa: tệp chưa có trong sổ cũng được kiểm kê (ghi ngoai_so)")
     k.set_defaults(ham=lenh_kiem_ke)
     t = con.add_parser("trich", help="trích lớp chữ các cuốn dùng được")
     t.add_argument("--kiem-ke", type=Path, required=True)
     t.add_argument("--ra", type=Path, required=True)
+    t.add_argument("--chi-moi", action="store_true", help="bỏ qua cuốn đã có trang.jsonl")
     t.set_defaults(ham=lenh_trich)
+    g = con.add_parser("ghep", help="cuốn nửa lớp chữ nửa ảnh quét: trang thiếu chữ lấy từ bản máy đọc")
+    g.add_argument("--lop-chu", type=Path, required=True, help="thư mục cuốn đã trích lớp chữ")
+    g.add_argument("--may", type=Path, required=True, help="thư mục cùng cuốn do hai máy đọc")
+    g.add_argument("--it", type=int, default=25, help="trang lớp chữ có dưới ngần này từ thì coi là trang ảnh")
+    g.set_defaults(ham=lenh_ghep)
     m = con.add_parser("muc-luc", help="gom mọi cuốn đã có trang.jsonl thành mục lục")
     m.add_argument("--ra", type=Path, required=True)
     m.set_defaults(ham=lenh_muc_luc)

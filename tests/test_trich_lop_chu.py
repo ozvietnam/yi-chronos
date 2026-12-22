@@ -96,3 +96,65 @@ def test_tim_sach_trung_nhau_bang_dau_van_tay():
     assert trung["ban-1"][0] == "ban-2" and trung["ban-1"][1] >= 0.95  # bản 1 nằm trọn trong bản 2
     assert trung["ban-2"][0] == "ban-1" and 0.3 <= trung["ban-2"][1] <= 0.6
     assert "sach-khac" not in trung and "mong" not in trung
+
+
+def test_kiem_ke_ghi_ca_tep_tren_dia_ma_so_sach_chua_co(tmp_path, monkeypatch):
+    monkeypatch.setattr(m, "GOC", tmp_path)
+    monkeypatch.setattr(m, "so_trang", lambda duong: 9)
+    monkeypatch.setattr(m, "chu_pdf", lambda duong, dau=None, cuoi=None: ["" if "quet" in duong.name else "Sao Thái Âm gặp Kình Dương Đà La thì nhân ly tài tán. " * 12])
+    kho = tmp_path / "thu-vien"
+    kho.mkdir()
+    for ten in ("Trong sổ.pdf", "Ngoài sổ quet.pdf", "图解铁板神数.pdf", "Ghi chép.docx", ".an.pdf", "anh.png"):
+        (kho / ten).write_bytes(b"x")
+    so = tmp_path / "books.json"
+    so.write_text(json.dumps({"version": 1, "books": [{"book_id": "b1", "title_vi": "Trong sổ", "pdf_path": "thu-vien/Trong sổ.pdf", "language": "vi"},
+                                                      {"book_id": "b2", "title_vi": "Đã xoá", "pdf_path": "x.pdf", "deleted": True}]}, ensure_ascii=False), encoding="utf-8")
+
+    class A:
+        so_sach, ra, them_thu_muc = so, tmp_path / "ra" / "kiem_ke.json", [kho]
+
+    assert m.lenh_kiem_ke(A) == 0
+    kk = {x["thu_muc"]: x for x in json.loads(A.ra.read_text(encoding="utf-8"))}
+    assert kk["trong-so"]["book_id"] == "b1" and kk["trong-so"]["loai"] == "chu_viet" and "ngoai_so" not in kk["trong-so"]
+    assert kk["ngoai-so-quet"]["loai"] == "quet" and kk["ngoai-so-quet"]["ngoai_so"] is True and kk["ngoai-so-quet"]["trang"] == 9
+    assert kk["ghi-chep"]["loai"] == "khong_pdf"
+    han = [x for x in kk.values() if x["ten"] == "图解铁板神数"]
+    assert len(han) == 1 and han[0]["thu_muc"].startswith("tep-")  # tên toàn chữ Hán vẫn có thư mục riêng
+    assert len(kk) == 4  # tệp ẩn, tệp ảnh, mục đã xoá không vào
+
+
+def test_dong_dau_trang_in_bang_bo_ma_khac_than_trang_duoc_giai_rieng():
+    # «Tử vi bổ túc»: thân trang TCVN3, dòng đầu trang VNI. Giải cả trang bằng một bảng thì đầu trang thành "TệÛ VI BOÅ TUÙC".
+    than = "26. MÖnh th©n cã Long Phông ë M·o dËu th× thÕ nµo còng ®−îc vinh hiÓn næi danh.\n" * 3
+    chu, ma = m.giai_ma("TÖÛ VI BOÅ TUÙC – Nguyeãn Maïnh Baûo\n\n" + than)
+    assert ma == "tcvn3"
+    dong = chu.split("\n")
+    assert dong[0] == "TỬ VI BỔ TÚC – Nguyễn Mạnh Bảo"
+    assert dong[2].startswith("26. Mệnh thân có Long Phụng ở Mão dậu thì thế nào cũng được vinh hiển nổi danh.")
+    # dòng có dấu ngoặc «» hợp lệ không bị coi là chữ lạ rồi giải nhầm sang bảng kia
+    chu2, _ = m.giai_ma("TÖÛ VI «BOÅ TUÙC» Nguyeãn Maïnh Baûo ñaõ vieát raèng\n" * 4)
+    assert chu2.split("\n")[0] == "TỬ VI «BỔ TÚC» Nguyễn Mạnh Bảo đã viết rằng"
+
+
+def test_ghep_trang_thieu_chu_lay_tu_ban_may_doc(tmp_path):
+    # «Tân Biên phần 2»: 76 trang đầu có lớp chữ, 208 trang sau là ảnh quét chỉ còn dòng chân trang.
+    day = "Sao Tử Vi thuộc Thổ chủ về quan lộc và uy quyền " * 6
+    lop, may = tmp_path / "sach", tmp_path / "sach-gg"
+    lop.mkdir(), may.mkdir()
+    (lop / "trang.jsonl").write_text("\n".join(json.dumps(t, ensure_ascii=False) for t in [
+        {"trang_pdf": 1, "chu": day, "nguon": "lop_chu", "ma": "vni"},
+        {"trang_pdf": 2, "chu": "www.tuvi.example", "nguon": "lop_chu"},
+        {"trang_pdf": 3, "chu": "", "nguon": "lop_chu"}]) + "\n", encoding="utf-8")
+    (lop / "sach.json").write_text(json.dumps({"ten": "Sách thử", "nguon": "lop_chu"}), encoding="utf-8")
+    (may / "trang.jsonl").write_text("\n".join(json.dumps(t, ensure_ascii=False) for t in [
+        {"trang_pdf": 1, "chu": "máy đọc trang một " * 10, "nguon": "gg2may", "chua_ro": 1, "khop": 0.98},
+        {"trang_pdf": 2, "chu": "máy đọc trang hai " * 10, "nguon": "gg2may", "chua_ro": 3, "khop": 0.91},
+        {"trang_pdf": 3, "chu": "hình", "nguon": "gg2may", "chua_ro": 0, "khop": None}]) + "\n", encoding="utf-8")
+    assert m.lenh_ghep(type("A", (), {"lop_chu": lop, "may": may, "it": 25})()) == 0
+    trang = m.doc_jsonl(lop / "trang.jsonl")
+    assert [t["nguon"] for t in trang] == ["lop_chu", "gg2may", "lop_chu"]  # trang 1 giữ lớp chữ; trang 3 máy cũng không ra chữ thì để yên
+    assert trang[1]["chu"].startswith("máy đọc trang hai") and trang[1]["khop"] == 0.91
+    sach = json.loads((lop / "sach.json").read_text(encoding="utf-8"))
+    assert sach["ghep_may_doc"] == "sach-gg" and sach["trang_may_doc"] == 1
+    # chạy lần nữa không đổi gì
+    assert m.ghep_trang(trang, m.doc_jsonl(may / "trang.jsonl"))[1] == 0

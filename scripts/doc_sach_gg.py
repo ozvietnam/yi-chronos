@@ -130,14 +130,37 @@ def so_hai_may(nen: str, kia: str, ba: str = "") -> tuple[str, list[dict]]:
         thay = CAP_DAU_HIEU.get((x, y)) if phieu == "chua_ro" else None
         if thay:
             phieu = "cap"
-        lech.append({"nen": x, "kia": y, "truoc": tr, "sau": sa, "phieu": phieu, **({"thanh": thay} if thay else {})})
-        if phieu in ("kia", "hiem", "cap"):
-            sua.append((i1, i2, thay or y))
+        lech.append({"nen": x, "kia": y, "truoc": tr, "sau": sa, "phieu": phieu, **({"thanh": thay} if thay else {}), "_cho": (i1, i2)})
+    danh_dau_doi_cho(lech, chi_han)
+    for v in lech:
+        i1, i2 = v.pop("_cho")
+        if v["phieu"] in ("kia", "hiem", "cap"):
+            sua.append((i1, i2, v.get("thanh") or v["kia"]))
     for i1, i2, y in reversed(sua):
         dau = ia[i1] if i1 < len(ia) else len(nen)
         cuoi = ia[i2 - 1] + 1 if i2 > i1 else dau
         nen = nen[:dau] + y + nen[cuoi:]
     return nen, lech
+
+
+def danh_dau_doi_cho(lech: list[dict], khoa) -> int:
+    """Hai máy đọc cùng một cụm chữ nhưng đặt ở hai chỗ khác nhau trên trang (đầu trang, chú thích, ô của hình): bản nền
+    thừa cụm ấy ở chỗ này, bản kia thừa đúng cụm ấy ở chỗ khác. Đó là khác thứ tự đọc, không phải khác chữ: ghi phiếu
+    "doi_cho", giữ nguyên thứ tự của bản nền, không chèn thêm lần nữa. Trả số cặp."""
+    chi_nen, chi_kia = collections.defaultdict(list), collections.defaultdict(list)
+    for v in lech:
+        kx, ky = khoa(v["nen"]), khoa(v["kia"])
+        if kx and not ky:
+            chi_nen[kx].append(v)
+        elif ky and not kx:
+            chi_kia[ky].append(v)
+    cap = 0
+    for k, ds in chi_nen.items():
+        for a, b in zip(ds, chi_kia.get(k, [])):
+            a["phieu"] = b["phieu"] = "doi_cho"
+            a.pop("thanh", None), b.pop("thanh", None)
+            cap += 1
+    return cap
 
 
 def trong_than(k: dict) -> bool:
@@ -190,6 +213,7 @@ def hop_trang(docai: dict, vision: dict, ba: str = "", bang=SUA_SACH_DICH) -> di
     return {"chu": chu, "doan": tach_doan(chu), "lech": lech, "sua_bang": sua_bang,
             "khoi": [{"khung": k["khung"], "chu": k["chu"]} for k in docai.get("khoi", []) if k.get("chu", "").strip()],
             "so": {"han": len(chi_han(chu)), "lech": len(lech), "chua_ro": sum(x["phieu"] == "chua_ro" for x in lech),
+                   "doi_cho": sum(x["phieu"] == "doi_cho" for x in lech),
                    "da_sua": sum(x["phieu"] in ("kia", "hiem", "cap") for x in lech), "sua_bang": len(sua_bang),
                    "khop": round(difflib.SequenceMatcher(None, chi_han(a), chi_han(b), autojunk=False).ratio(), 4) if a or b else 1.0}}
 
@@ -197,7 +221,8 @@ def hop_trang(docai: dict, vision: dict, ba: str = "", bang=SUA_SACH_DICH) -> di
 # ───────────────────────── tiếng Việt: so hai máy theo từ, bỏ phiếu bằng kho chữ ─────────────────────────
 DAU_CAU_VI = " \t\n.,;:!?()[]{}\"'“”‘’*…-–—/\\«»·•|_=+<>~`^"
 TU = re.compile(r"\S+")
-NGUONG_CAP = 0.7   # hai bên đều là chữ có thật: bên nào hợp chữ kề bên hơn chừng này (log trung bình) thì thắng
+NGUONG_CAP = 1.0   # hai bên đều là chữ có thật: bên nào hợp chữ kề bên hơn chừng này (log trung bình) thì thắng
+NGUONG_LA = 1      # chữ gặp trong kho dưới ngần này lần thì coi là chữ lạ
 NGUONG_TAN = 20    # không có cặp nào để so: bên nào gặp nhiều gấp chừng này lần thì thắng
 SO_TRANG = re.compile(r"^[-–—.\s]*(\d{1,4})[-–—.\s]*$")
 
@@ -235,9 +260,9 @@ def phieu_viet(kho: dict, x: list[str], y: list[str], trai: str, phai: str) -> s
     if not x or not y or not kho:
         return "chua_ro"  # một bên thừa hoặc thiếu chữ: giữ bản nền, gắn cờ
     (mx, hx, cx), (my, hy, cy) = diem_tu(kho, x, trai, phai), diem_tu(kho, y, trai, phai)
-    if (mx == 0) != (my == 0):
-        return "nen" if mx else "kia"  # một bên ra chữ không có trong kho
-    if mx == 0:
+    if (mx < NGUONG_LA) != (my < NGUONG_LA):
+        return "nen" if mx >= NGUONG_LA else "kia"  # một bên ra chữ kho chưa từng gặp (hoặc gặp quá ít lần)
+    if mx < NGUONG_LA:
         return "chua_ro"
     if cx and cy and abs(hx - hy) >= NGUONG_CAP:
         return "nen" if hx > hy else "kia"
@@ -260,9 +285,12 @@ def so_hai_may_viet(nen: str, kia: str, kho: dict | None = None) -> tuple[str, l
         phai = next((g for g in ga[i2:i2 + 3] if g), "")
         phieu = phieu_viet(kho or {}, x, y, trai, phai)
         lech.append({"nen": " ".join(x), "kia": " ".join(y), "truoc": " ".join(wa[max(0, i1 - 4):i1]),
-                     "sau": " ".join(wa[i2:i2 + 4]), "phieu": phieu})
-        if phieu == "kia":
-            sua.append((ta[i1].start(), ta[i2 - 1].end(), " ".join(y)))
+                     "sau": " ".join(wa[i2:i2 + 4]), "phieu": phieu, "_cho": (i1, i2)})
+    danh_dau_doi_cho(lech, lambda c: "".join(goc_tu(t) for t in TU.findall(c)))
+    for v in lech:
+        i1, i2 = v.pop("_cho")
+        if v["phieu"] == "kia":
+            sua.append((ta[i1].start(), ta[i2 - 1].end(), v["kia"]))
     for dau, cuoi, y in reversed(sua):
         nen = nen[:dau] + y + nen[cuoi:]
     return nen, lech
@@ -274,10 +302,13 @@ def hop_trang_viet(docai: dict, vision: dict, kho: dict | None = None) -> dict:
         nen, kia = kia, nen  # Document AI bỏ trắng trang mà Vision đọc được: lấy Vision làm nền
     chu, lech = so_hai_may_viet(nen, kia, kho)
     ga, gb = [goc_tu(t) for t in TU.findall(nen)], [goc_tu(t) for t in TU.findall(kia)]
+    # Mức khớp: từ hai máy đọc giống nhau, kể cả cụm giống hệt nhưng bị xếp ở chỗ khác trên trang (khác thứ tự đọc).
+    giong = sum(b.size for b in difflib.SequenceMatcher(None, ga, gb, autojunk=False).get_matching_blocks())
+    doi = sum(len(TU.findall(v["nen"])) for v in lech if v["phieu"] == "doi_cho" and v["nen"])
     return {"chu": chu, "lech": lech,
             "so": {"tu": len(TU.findall(chu)), "lech": len(lech), "chua_ro": sum(v["phieu"] == "chua_ro" for v in lech),
-                   "da_sua": sum(v["phieu"] == "kia" for v in lech),
-                   "khop": round(difflib.SequenceMatcher(None, ga, gb, autojunk=False).ratio(), 4) if ga or gb else 1.0}}
+                   "doi_cho": sum(v["phieu"] == "doi_cho" for v in lech), "da_sua": sum(v["phieu"] == "kia" for v in lech),
+                   "khop": round(min(1.0, 2 * (giong + doi) / (len(ga) + len(gb))), 4) if ga or gb else 1.0}}
 
 
 def khoa_dong(d: str) -> str:
@@ -323,7 +354,7 @@ def lenh_hop_viet(a) -> int:
     kho = json.loads(a.kho_chu.read_text(encoding="utf-8")) if getattr(a, "kho_chu", None) else None
     tho, ra = a.ra / "tho", a.ra / "viet"
     ra.mkdir(parents=True, exist_ok=True)
-    tong = {"trang": 0, "tu": 0, "lech": 0, "da_sua": 0, "chua_ro": 0, "trang_trong": 0, "thieu_may": [], "co_kho_chu": bool(kho)}
+    tong = {"trang": 0, "tu": 0, "lech": 0, "da_sua": 0, "chua_ro": 0, "doi_cho": 0, "trang_trong": 0, "thieu_may": [], "co_kho_chu": bool(kho)}
     trang = {}
     for n in sorted({int(f.name[1:5]) for f in tho.glob("t*.*.json")}):
         f, g = tho / f"t{n:04d}.docai.json", tho / f"t{n:04d}.vision.json"
@@ -331,7 +362,7 @@ def lenh_hop_viet(a) -> int:
             tong["thieu_may"].append(n)
             mot = json.loads((f if f.exists() else g).read_text(encoding="utf-8"))
             trang[n] = {"chu": mot.get("chu", ""), "lech": [], "mot_may": "docai" if f.exists() else "vision",
-                        "so": {"tu": len(TU.findall(mot.get("chu", ""))), "lech": 0, "chua_ro": 0, "da_sua": 0, "khop": None}}
+                        "so": {"tu": len(TU.findall(mot.get("chu", ""))), "lech": 0, "chua_ro": 0, "doi_cho": 0, "da_sua": 0, "khop": None}}
             continue
         trang[n] = hop_trang_viet(json.loads(f.read_text(encoding="utf-8")), json.loads(g.read_text(encoding="utf-8")), kho)
     than = bo_dau_cuoi_trang({n: t["chu"] for n, t in trang.items()})
@@ -342,13 +373,19 @@ def lenh_hop_viet(a) -> int:
             t.update({"trang_pdf": n, "trang_in": so_in, "chu": chu, "doan": tach_doan(chu, khoa="vi", noi=" ")})
             (ra / f"p{n:04d}.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
             tep.write(json.dumps({"trang_pdf": n, "trang_in": so_in, "chu": chu, "nguon": "gg1may" if t.get("mot_may") else "gg2may",
-                                  "chua_ro": t["so"]["chua_ro"]}, ensure_ascii=False) + "\n")
+                                  "chua_ro": t["so"]["chua_ro"], "khop": t["so"]["khop"]}, ensure_ascii=False) + "\n")
             tong["trang"] += 1
             tong["trang_trong"] += not chu.strip()
-            for k in ("tu", "lech", "da_sua", "chua_ro"):
+            for k in ("tu", "lech", "da_sua", "chua_ro", "doi_cho"):
                 tong[k] += t["so"][k]
             if t["so"]["chua_ro"]:
                 can_xem.append({"trang_pdf": n, "chua_ro": [v for v in t["lech"] if v["phieu"] == "chua_ro"]})
+    # Mức hai máy khớp nhau trên từng trang là thước đo ảnh quét: trang khớp dưới 90% thì chữ chỉ để tra, chưa đủ sạch để trích.
+    khop = sorted(t["so"]["khop"] for t in trang.values() if t["so"]["khop"] is not None and t["so"]["tu"] >= 30)
+    tong["khop_trung_vi"] = round(khop[len(khop) // 2], 3) if khop else None
+    tong["trang_khop_tu_97"] = sum(k >= 0.97 for k in khop)
+    tong["trang_khop_90_97"] = sum(0.9 <= k < 0.97 for k in khop)
+    tong["trang_khop_duoi_90"] = sum(k < 0.9 for k in khop)
     (a.ra / "bao_cao_hop.json").write_text(json.dumps({"tong": tong, "can_xem": can_xem}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(tong, ensure_ascii=False))
     return 0
@@ -359,7 +396,9 @@ def lenh_kho_chu(a) -> int:
         for f in a.tu:
             for dong in f.read_text(encoding="utf-8").split("\n"):
                 if dong.strip():
-                    yield json.loads(dong).get("chu", "")
+                    t = json.loads(dong)
+                    if not str(t.get("nguon", "")).startswith("gg"):  # kho chữ chỉ lấy chữ có sẵn, không lấy chữ máy đọc
+                        yield t.get("chu", "")
     kho = dem_kho_chu(cac_trang())
     a.ra.parent.mkdir(parents=True, exist_ok=True)
     a.ra.write_text(json.dumps(kho, ensure_ascii=False), encoding="utf-8")
@@ -378,8 +417,8 @@ def lenh_hop(a) -> int:
         ba = {p: "".join(x.get("zh") or x.get("text") or "" for x in ds) for p, ds in doc_trang(a.mineru).items()}
     tho, ra = a.ra / "tho", a.ra / "han"
     ra.mkdir(parents=True, exist_ok=True)
-    tong = {"trang": 0, "han": 0, "lech": 0, "da_sua": 0, "sua_bang": 0, "chua_ro": 0, "thieu_may": []}
-    can_xem, dong_trang = [], []
+    tong = {"trang": 0, "han": 0, "lech": 0, "da_sua": 0, "sua_bang": 0, "chua_ro": 0, "doi_cho": 0, "thieu_may": []}
+    can_xem, dong_trang, ds_khop = [], [], []
     for f in sorted(tho.glob("t*.docai.json")):
         n = int(f.name[1:5])
         g = tho / f"t{n:04d}.vision.json"
@@ -387,16 +426,26 @@ def lenh_hop(a) -> int:
             tong["thieu_may"].append(n)
             continue
         p = n - a.lech
-        t = hop_trang(json.loads(f.read_text(encoding="utf-8")), json.loads(g.read_text(encoding="utf-8")), ba.get(p, ""),
+        # Bản thứ ba lấy cả trang liền trước và liền sau: hai bộ đánh số trang lệch nhau một trang vẫn bỏ phiếu được
+        # (phép bỏ phiếu so cả cụm chữ kèm năm chữ hai bên, nên không khớp nhầm sang chỗ khác).
+        t = hop_trang(json.loads(f.read_text(encoding="utf-8")), json.loads(g.read_text(encoding="utf-8")),
+                      ba.get(p - 1, "") + ba.get(p, "") + ba.get(p + 1, ""),
                       [] if getattr(a, "khong_bang", False) else SUA_SACH_DICH)
         (ra / f"p{p:04d}.json").write_text(json.dumps({"trang": p, "trang_pdf": n, **t}, ensure_ascii=False, indent=1), encoding="utf-8")
         dong_trang.append(json.dumps({"trang_pdf": n, "trang_in": p, "chu": "\n".join(d["zh"] for d in t["doan"]), "nguon": "gg2may",
-                                      "chua_ro": t["so"]["chua_ro"]}, ensure_ascii=False))
+                                      "chua_ro": t["so"]["chua_ro"], "khop": t["so"]["khop"]}, ensure_ascii=False))
+        if t["so"]["han"] >= 30:
+            ds_khop.append(t["so"]["khop"])
         tong["trang"] += 1
-        for k in ("han", "lech", "da_sua", "sua_bang", "chua_ro"):
+        for k in ("han", "lech", "da_sua", "sua_bang", "chua_ro", "doi_cho"):
             tong[k] += t["so"][k]
         if t["so"]["chua_ro"]:
             can_xem.append({"trang": p, "chua_ro": [x for x in t["lech"] if x["phieu"] == "chua_ro"]})
+    ds_khop.sort()
+    tong["khop_trung_vi"] = round(ds_khop[len(ds_khop) // 2], 3) if ds_khop else None
+    tong["trang_khop_tu_97"] = sum(k >= 0.97 for k in ds_khop)
+    tong["trang_khop_90_97"] = sum(0.9 <= k < 0.97 for k in ds_khop)
+    tong["trang_khop_duoi_90"] = sum(k < 0.9 for k in ds_khop)
     (a.ra / "bao_cao_hop.json").write_text(json.dumps({"tong": tong, "can_xem": can_xem}, ensure_ascii=False, indent=1), encoding="utf-8")
     (a.ra / "trang.jsonl").write_text("\n".join(dong_trang) + "\n", encoding="utf-8")
     print(json.dumps(tong, ensure_ascii=False))
