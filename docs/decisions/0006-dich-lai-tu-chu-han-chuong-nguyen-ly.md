@@ -2,7 +2,7 @@
 
 - **Ngày:** 2026-12-21
 - **Người/AI quyết:** CEO ra lệnh "dịch lại từ chữ Hán các chương nguyên lý đi" (21/12), sau khi đọc bốn vòng đọc sâu; Claude làm
-- **Trạng thái:** **đã làm ở kho trên máy dev** cho «Hoàng Cực Kinh Thế Thư Kim Thuyết» (Quan Vật Nội Thiên chương 1, 2, mở đầu chương 3, chương 12; 71 trang). **Máy chủ chưa đổi**: gói đã đóng và đã kiểm khô trên máy chủ, chờ gộp mã (xem "Còn nợ")
+- **Trạng thái:** **đã làm ở kho máy dev (21/12) và đã lên máy chủ (22/12)** cho «Hoàng Cực Kinh Thế Thư Kim Thuyết» (Quan Vật Nội Thiên chương 1, 2, mở đầu chương 3, chương 12; 71 trang). Mã gộp qua PR #83; gói dữ liệu áp trên máy chủ có sao lưu (xem "Đưa lên máy chủ")
 - **Liên quan:** [ADR-0004](0004-nang-cap-tri-thuc-ghim-nguon.md) (ghim nguồn) · [đúc kết đọc sâu](../design/doc-sau-vi-sao-nguoi-xua-doan-biet-duc-ket.md) · [hướng dẫn dịch](../design/DICH-LAI-TU-CHU-HAN-huong-dan.md)
 
 ## Bối cảnh
@@ -120,20 +120,45 @@ của kho trước khi nạp cho ra đúng trạng thái kho thật (chữ trang
 tìm chữ); kiểm khô trên máy chủ (chỉ đọc): gói áp được, không vướng. Cổng kiểm tra: 182 tệp, 2.591 qua, 6 bỏ qua
 (máy dev thiếu `fpdf2` + `redis`, như mọi lần).
 
+## Đưa lên máy chủ (22/12)
+
+CEO trả lời "Gộp" cho câu "gộp PR #83 rồi đưa bản dịch lên máy chủ chứ?".
+
+- **Mã:** `main` tiến thẳng lên `f4791c56` (PR #83). Cổng kiểm tra và build ảnh trên GitHub xanh. Bước deploy tự động
+  vẫn hỏng vì Tailscale trên máy chủ đang đăng xuất, nên đẩy tay từ máy Mac như lần PR #82 (lần chạy đầu đứt kết nối
+  lúc đang kéo ảnh; chạy lại `deploy/remote_deploy.sh` là xong). Bốn container healthy, `/api/health` 200,
+  `engine/hoang_cuc/cast.py` trong container có bộ lọc ý đã bác.
+- **Gói dữ liệu:** chép script + gói vào container `yi-chronos` rồi chạy ở đó
+  `python3 nap_ban_dich_lai.py --db <thư mục làm việc>/data/yi_wiki/wiki.sqlite3 --ap-goi _goi_dich_lai_hc-20261221.json`
+  (kiểm khô trước, tự sao lưu, một giao dịch). Kết quả: 71 trang, 1.070 ý cũ nghỉ, 1.525 ý mới, 2.595 dấu ghim
+  (20 dấu ghim của 20 ý rỗng đã cho nghỉ ở máy dev không mang sang).
+- **Sao lưu trên máy chủ:** `/opt/yi-chronos/data/yi_wiki/wiki.sqlite3.bak-dichlai-20261222-070327`, đã mở ra kiểm:
+  giữ đúng trạng thái trước khi áp (dấu duyệt -1 / 0 / 1 = 2.937 / 3.866 / 59.489, chưa có bảng `chunk_ban`).
+- **Sau khi áp:** dấu duyệt toàn kho máy chủ = 4.007 / 5.323 / 58.487, `quick_check` ok. Đối chiếu máy dev ↔ máy chủ
+  bằng cùng một script băm, chỉ đọc: chữ 71 trang (186.261 ký tự), ba lớp chữ trong `chunk_ban`, sổ 1.070 dòng,
+  1.525 ý sống, 71 phân loại, số đếm ở chỉ mục tìm chữ đều khớp; 2.595 dấu ghim chung khớp từng cột.
+- **Chạy thật trong container:** tìm «lấy vật xem vật» trả 8 ý, cả 8 thuộc lô mới, chữ trang là bản dịch mới;
+  `_related_atoms` của Hoàng Cực chỉ trả ý mang dấu 0 hoặc 1.
+- Ảnh trên máy chủ không cài `json_repair`, nên `parse_json` ở đó chạy như trước. Không ảnh hưởng: máy chủ không tách ý.
+- Đã xoá script + gói khỏi thư mục tạm của máy chủ và của container.
+
 ## Còn nợ
 
-1. **Đưa lên máy chủ.** Thứ tự: gộp mã (để bộ lọc ở Hoàng Cực có mặt) → deploy → chép gói + script lên máy chủ →
-   `python3 nap_ban_dich_lai.py --db /opt/yi-chronos/data/yi_wiki/wiki.sqlite3 --ap-goi _goi_dich_lai_hc-20261221.json`
-   (tự kiểm điều kiện, tự sao lưu, một giao dịch). Gói nằm ở
-   `data/yi_publishing/dich_lai/hoang-cuc-kinh-the-kim-thuyet-thuong/_goi_dich_lai_hc-20261221.json` (không vào git).
+1. ~~Đưa lên máy chủ~~: xong 22/12 (mục trên). Còn lại của việc này: bản sao lưu trên máy chủ (598 MB) giữ tới khi
+   CEO cho dọn; Tailscale trên máy chủ vẫn đăng xuất nên lượt deploy tự động còn đỏ ở bước Deploy.
+   Gói vẫn nằm ở `data/yi_publishing/dich_lai/hoang-cuc-kinh-the-kim-thuyet-thuong/_goi_dich_lai_hc-20261221.json`
+   trên máy dev (không vào git).
 2. **Phản biện 1.525 ý mới** rồi mới duyệt (GĐ 4 của ADR-0004). Tới lúc đó chúng vẫn truy xuất được; xếp hạng tìm ý
    không phụ thuộc dấu duyệt.
 3. **Véc-tơ nhúng cho ý mới** (`scripts/backfill_atom_embeddings.py`, cần máy nhúng bật). Hiện tìm được qua chỉ mục chữ.
 4. **Màn "Dịch sách"** vẫn dùng bản dịch từng dòng cũ ở các trang này (`data/yi_publishing/translations/…`).
 5. **Phần còn lại của sách** (414 trang trong kho, gồm Nội Thiên chương 3–11) vẫn là bản cũ: 6.057 ý còn sống, trong đó
    5.466 ý mang dấu "đã duyệt" dù trích từ bản dịch cũ.
-6. **Bảng số bản quét hỏng** (tr.92, 104–105, 273, 282): dịch theo bảng dựng lại, cần đối với bản in. 8 ý hỏi về bảng
-   tr.92 không ghim được, đang để "chờ duyệt".
+6. **Bảng số bản quét hỏng** (tr.92, 104–105, 273, 282): dịch theo bảng dựng lại. 22/12 đã đọc lại 5 trang này bằng
+   Document AI và Vision (lệnh `oz-gg`) và xem ảnh quét hai chỗ: chữ 虫 ở ô giữa Thăng và Tỉnh (tr.92) và các dãy số
+   thiếu 万 (tr.104: 噬嗑 一五五五千二百, 离 一十二九千二百, 丰 一百五十五千二百) là **sách in vậy**; ba máy đọc đều ra
+   như nhau. Chỗ sai nằm ở bản in, nên bảng dựng lại theo phương đồ Tiên Thiên và theo phép nhân của hệ số vẫn là
+   căn cứ. Chưa xem ảnh: tr.105, 273, 282. 8 ý hỏi về bảng tr.92 không ghim được, đang để "chờ duyệt".
 7. **Lời Iron #8** (xem phát hiện ở trên): CEO quyết có sửa mấy chữ "việc XỬ LÝ tính" hay không.
 8. Dấu `-1` nay mang hai nghĩa ("CEO bác" và "nghỉ vì trích từ bản dịch cũ"); phân biệt bằng sổ theo lô. Bàn Duyệt
    Atoms sẽ thấy số "đã bác" tăng 1.090.
