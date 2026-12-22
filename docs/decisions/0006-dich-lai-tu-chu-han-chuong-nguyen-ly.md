@@ -154,8 +154,11 @@ CEO trả lời "Gộp" cho câu "gộp PR #83 rồi đưa bản dịch lên má
 4. **Màn "Dịch sách"** vẫn dùng bản dịch từng dòng cũ ở các trang này (`data/yi_publishing/translations/…`).
 5. **Phần còn lại của sách** (414 trang trong kho, gồm Nội Thiên chương 3–11) vẫn là bản cũ: 6.057 ý còn sống, trong đó
    5.466 ý mang dấu "đã duyệt" dù trích từ bản dịch cũ.
-6. **Bảng số bản quét hỏng** (tr.92, 104–105, 273, 282): dịch theo bảng dựng lại, cần đối với bản in. 8 ý hỏi về bảng
-   tr.92 không ghim được, đang để "chờ duyệt".
+6. **Bảng số bản quét hỏng** (tr.92, 104–105, 273, 282): dịch theo bảng dựng lại. 22/12 đã đọc lại 5 trang này bằng
+   Document AI và Vision (lệnh `oz-gg`) và xem ảnh quét hai chỗ: chữ 虫 ở ô giữa Thăng và Tỉnh (tr.92) và các dãy số
+   thiếu 万 (tr.104: 噬嗑 一五五五千二百, 离 一十二九千二百, 丰 一百五十五千二百) là **sách in vậy**; ba máy đọc đều ra
+   như nhau. Chỗ sai nằm ở bản in, nên bảng dựng lại theo phương đồ Tiên Thiên và theo phép nhân của hệ số vẫn là
+   căn cứ. Chưa xem ảnh: tr.105, 273, 282. 8 ý hỏi về bảng tr.92 không ghim được, đang để "chờ duyệt".
 7. **Lời Iron #8** (xem phát hiện ở trên): CEO quyết có sửa mấy chữ "việc XỬ LÝ tính" hay không.
 8. Dấu `-1` nay mang hai nghĩa ("CEO bác" và "nghỉ vì trích từ bản dịch cũ"); phân biệt bằng sổ theo lô. Bàn Duyệt
    Atoms sẽ thấy số "đã bác" tăng 1.090.

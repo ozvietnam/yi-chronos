@@ -2,7 +2,7 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-21 bởi Claude (Fable 5.2)
+**Cập nhật lần cuối:** 2026-12-22 bởi Claude (Fable 5.2)
 
 ## Phiên gần nhất (2026-12-20 → 22: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 → 4; đọc sâu 4 vòng; dịch lại từ chữ Hán — ADR-0006, đã lên máy chủ)
 - **Bối cảnh:** CEO thấy luận giải các phái "rất khó hiểu", hỏi kho đã chiết được tinh hoa chưa. Đo: kho là mảnh
@@ -72,6 +72,18 @@
     xuất), áp gói TRONG container `yi-chronos` (chép script + gói vào `/tmp` của container, chạy `--ap-goi`).
     Sao lưu trên máy chủ: `/opt/yi-chronos/data/yi_wiki/wiki.sqlite3.bak-dichlai-20261222-070327`. Kho máy chủ
     khớp kho máy dev ở mọi mục của lô (ADR-0006 mục "Đưa lên máy chủ"). Ảnh máy chủ không có `json_repair`.
+  - **Nguồn lực mới 22/12 (CEO giao cho dev):** lệnh `oz-gg` đọc sách quét và dịch máy bằng tín dụng Google Cloud
+    của công ty (hạn 23/03/2027). Bốn chế độ: `doc` (Vision), `dich` (dịch cơ bản), và hai chế độ chỉ chạy trên máy
+    chủ nội bộ: `doc --docai` (Document AI), `dich --llm` (Translation LLM). Hướng dẫn + giá: kho `oz-infra-codex`,
+    `tools/google-cloud/README.md`; thư của quản trị nằm trong hộp thư dự án (ai-memory, `oz` / `yi-chronos`).
+    Thử 22/12 trên 7 trang Hoàng Cực (≈ 0,08 USD): (a) `dich --llm` đọc trôi, giữ phần lớn thuật ngữ, nhưng tự chêm
+    chú thích sai nghĩa ("phản quan" = "quay nhìn lại chính mình", trái với lời sách ngay câu sau), đọc sai tên
+    (黄畿 → "Hoàng Cơ"), dịch một chữ 处 ba kiểu trong cùng trang, dồn thơ thành văn xuôi → chỉ làm bản nháp; các
+    chương nguyên lý vẫn phải Sonnet + đọc đối chiếu. (b) `doc --docai` và Vision đọc chữ Hán sạch hơn bản MinerU
+    (hết ô nhiễu, sửa đúng phần lớn chỗ đã ghi ngờ), mỗi máy sai một kiểu (Vision rớt chữ, Document AI nhầm
+    噬嗑 / 贲) → đọc bằng hai máy rồi so, chỗ lệch mới cần soát. Cả hai không trả cấu trúc bảng, chỉ trả khối chữ
+    kèm toạ độ. (c) Xem ảnh quét: chữ 虫 ở bảng tr.92 và các dãy số thiếu 万 ở tr.104 là **sách in vậy**, không phải
+    quét sai → sửa bằng phép tính của hệ số, không phải đọc lại.
   - **Phải nhớ:** (1) dịch cổ văn bằng MiniMax hỏng, phải Sonnet + đọc đối chiếu; cổng máy không bắt được lỗi nghĩa.
     (2) Câu hỏi do máy tách ý viết còn lỗi (gán nhầm người nói, đảo chiều) → không duyệt mù lô ý mới.
     (3) Câu gốc của Iron #8 có hai cách ngắt; ba nhà chú xưa đọc "mệnh là cái đặt để lý và tính" — chờ CEO quyết lời
@@ -121,6 +133,8 @@
   "TAM YẾU" trên màn gieo quẻ; cho máy đọc dấu ngoài theo lối Thập Ứng; gắn cờ ý #1080239. (Việc thứ tư, dịch lại từ
   chữ Hán, CEO đã cho làm: ADR-0006.)
 - Sau ADR-0006 (PR #83 đã gộp, máy chủ đã áp 22/12): có sửa lời Iron #8 không; có dịch tiếp 414 trang còn lại không;
+  nếu dịch tiếp: đọc lại chữ Hán cả cuốn bằng `oz-gg` (hai máy, ước dưới 1 USD) rồi nháp bằng `dich --llm` (ước ~16 USD
+  tín dụng) và soát bằng Sonnet, hay vẫn dịch thẳng bằng Sonnet như 71 trang đầu;
   phản biện rồi duyệt 1.525 ý mới; dọn hai bản sao lưu `bak-dichlai-*` (máy dev + máy chủ) khi CEO cho.
 - 16 việc ở mục 5 của `docs/design/TOI-UU-2026-12-04.md` (DB path, xoay khoá, cron Mac, số worker, Vercel dựng trùng,
   dọn ~11 GB Mac, lịch sử git, bản wiki gốc, tách main.py…).
