@@ -165,6 +165,7 @@ tests/test_tu_vi_advanced.py
 tests/test_tu_vi_an_sao.py
 tests/test_tu_vi_chinh_tinh.py
 tests/test_tu_vi_feedback.py
+tests/test_tu_vi_khop_la.py
 tests/test_tu_vi_lunar_year_boundary.py
 tests/test_tu_vi_ngu_hanh_nen.py
 tests/test_tu_vi_paradigm_engine.py

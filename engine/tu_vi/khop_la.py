@@ -1,0 +1,301 @@
+"""Câu sách này có nói về ĐÚNG lá số đang đọc không? Máy đọc điều kiện ngay trên CHỮ của câu. Không dùng AI.
+
+Vì sao có tệp này (rà soát 22/12/2026, ADR-0010): thẻ điều kiện gắn sẵn trên từng ý (`combo_need`, `pos_chi`,
+`gender`…) thiếu rất nhiều, nên câu "Tử Phá mệnh lâm ư Thìn Tuất Sửu Mùi" vẫn hiện cho người chỉ có Phá Quân,
+câu "Đàn bà có Thiên Tướng…" vẫn hiện cho nam. Sách Tử Vi nói gần như toàn bộ theo tổ hợp sao, nên bước
+"câu này có hợp lá không" phải làm trên chữ của câu, lúc đọc lá.
+
+Hai bước, tách rời để nhớ đệm được:
+- `doc_cau(chữ)`  — không phụ thuộc lá số: câu nhắc sao nào, chi nào, tuổi nào, nam hay nữ, có nói năm / vận không.
+- `khop(yêu cầu, lá, …)` — đối chiếu với lá: KHOP / KHONG_KHOP / TUY_VAN / CHUA_RO, kèm lý do bằng lời thường.
+
+Luật (cố ý NGHIÊNG VỀ GIỮ, chỉ bỏ khi chắc):
+1. Câu ghi rõ nữ mệnh mà lá là nam (hoặc ngược lại)                       → không khớp.
+2. Câu nói theo năm / vận / hạn                                           → tùy vận (không thuộc phần lá gốc).
+3. Câu ghi "tuổi Giáp, Kỷ…" mà năm sinh của lá không nằm trong đó         → không khớp.
+4. Câu ghi chi ("ở Dần, Thân") mà sao đang đọc không đứng ở các chi đó:
+   chi ấy cũng không nằm trong các cung chiếu                             → không khớp;
+   chi ấy là một cung chiếu (câu có thể đang nói cung đối / tam hợp)      → chưa rõ, vẫn giữ.
+5. Câu gọi sao đang đọc theo CẶP ("Tử Phá", "Vũ Tướng"): sao kia không ở cùng cung hay cung chiếu → không khớp;
+   cặp ấy vốn là cặp đồng cung mà trên lá sao kia chỉ ở cung chiếu → chưa rõ (giữ, xếp sau).
+   "<sao> Hóa Kỵ" mà trên lá Hóa Kỵ gắn với sao khác                      → không khớp.
+6. Câu nhắc các sao khác mà KHÔNG sao nào trong đó ở cùng cung / cung chiếu (có chữ "giáp" thì tính cả hai
+   cung kề)                                                               → không khớp.
+   Có ít nhất một sao trong đó → khớp (sách hay liệt kê nhiều trường hợp trong một câu).
+Độ sáng (miếu / hãm) KHÔNG dùng để bỏ câu: bảng độ sáng đang dùng chưa có nguồn từng ô.
+Sao ngoài nhóm máy biết vị trí (Đào Hoa, Thiên Hình, Tuần, Triệt…) không dùng để bỏ câu.
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+
+KHOP, KHONG_KHOP, TUY_VAN, CHUA_RO = "khop", "khong_khop", "tuy_van", "chua_ro"
+
+IDX_TO_CHI = ["ty", "suu", "dan", "mao", "thin", "ti", "ngo", "mui", "than", "dau", "tuat", "hoi"]
+CHI_VN = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
+_CHI_IDX = {t: i for i, t in enumerate(CHI_VN)} | {"Tị": 5}
+_CAN_MA = {"Giáp": "giap", "Ất": "at", "Bính": "binh", "Đinh": "dinh", "Mậu": "mau",
+           "Kỷ": "ky", "Canh": "canh", "Tân": "tan", "Nhâm": "nham", "Quý": "quy"}
+
+TEN_VN = {
+    "tu_vi": "Tử Vi", "thien_co": "Thiên Cơ", "thai_duong": "Thái Dương", "vu_khuc": "Vũ Khúc",
+    "thien_dong": "Thiên Đồng", "liem_trinh": "Liêm Trinh", "thien_phu": "Thiên Phủ", "thai_am": "Thái Âm",
+    "tham_lang": "Tham Lang", "cu_mon": "Cự Môn", "thien_tuong": "Thiên Tướng", "thien_luong": "Thiên Lương",
+    "that_sat": "Thất Sát", "pha_quan": "Phá Quân",
+    "ta_phu": "Tả Phù", "huu_bat": "Hữu Bật", "van_xuong": "Văn Xương", "van_khuc": "Văn Khúc",
+    "thien_khoi": "Thiên Khôi", "thien_viet": "Thiên Việt", "loc_ton": "Lộc Tồn", "kinh_duong": "Kình Dương",
+    "da_la": "Đà La", "hoa_tinh": "Hỏa Tinh", "linh_tinh": "Linh Tinh", "dia_khong": "Địa Không",
+    "dia_kiep": "Địa Kiếp", "hoa_loc": "Hóa Lộc", "hoa_quyen": "Hóa Quyền", "hoa_khoa": "Hóa Khoa",
+    "hoa_ky": "Hóa Kỵ",
+}
+# Tên đầy đủ (kể cả cách viết khác) → mã. Khớp tên dài trước.
+_TEN_DAY_DU: list[tuple[str, str]] = sorted(
+    [(ten, ma) for ma, ten in TEN_VN.items()] + [
+        ("Hoả Tinh", "hoa_tinh"), ("Hoá Lộc", "hoa_loc"), ("Hoá Quyền", "hoa_quyen"), ("Hoá Khoa", "hoa_khoa"),
+        ("Hoá Kỵ", "hoa_ky"), ("Hóa Kị", "hoa_ky"), ("Hoá Kị", "hoa_ky"), ("Tả Phụ", "ta_phu"),
+        ("Dương Nhận", "kinh_duong"),
+    ], key=lambda x: -len(x[0]))
+_TEN_RE = re.compile("|".join(re.escape(t) for t, _ in _TEN_DAY_DU), re.IGNORECASE)
+_TEN_MA = {unicodedata.normalize("NFC", t).lower(): m for t, m in _TEN_DAY_DU}
+# "<tên sao> Hóa Kỵ": Hóa gắn TRÊN sao đó — khác với "gặp Hóa Kỵ" (Hóa Kỵ ở cung chiếu).
+_SAO_HOA_RE = re.compile(
+    "(" + "|".join(re.escape(t) for t, m in _TEN_DAY_DU if not m.startswith("hoa_") or m == "hoa_tinh") + ")"
+    r"\s*,?\s*[Hh](?:óa|oá)\s+(Lộc|Quyền|Khoa|Kỵ|Kị)(?!\w)")
+
+# Tên tắt một chữ — CHỈ tính khi đứng thành dãy từ hai chữ trở lên ("Tử Phá", "Xương Khúc", "Sát Phá Tham").
+_TAT: dict[str, tuple[str, ...]] = {
+    "Tử": ("tu_vi",), "Cơ": ("thien_co",), "Nhật": ("thai_duong",), "Vũ": ("vu_khuc",), "Đồng": ("thien_dong",),
+    "Liêm": ("liem_trinh",), "Phủ": ("thien_phu",), "Nguyệt": ("thai_am",), "Âm": ("thai_am",),
+    "Tham": ("tham_lang",), "Lang": ("tham_lang",), "Cự": ("cu_mon",), "Tướng": ("thien_tuong",),
+    "Lương": ("thien_luong",), "Sát": ("that_sat",), "Phá": ("pha_quan",),
+    "Tả": ("ta_phu",), "Hữu": ("huu_bat",), "Phụ": ("ta_phu",), "Bật": ("huu_bat",),
+    "Xương": ("van_xuong",), "Khúc": ("van_khuc",), "Khôi": ("thien_khoi",), "Việt": ("thien_viet",),
+    "Kình": ("kinh_duong",), "Dương": ("kinh_duong", "thai_duong"), "Đà": ("da_la",), "Hỏa": ("hoa_tinh",),
+    "Hoả": ("hoa_tinh",), "Linh": ("linh_tinh",), "Không": ("dia_khong",), "Kiếp": ("dia_kiep",),
+    "Lộc": ("hoa_loc", "loc_ton"), "Quyền": ("hoa_quyen",), "Khoa": ("hoa_khoa",),
+    "Kỵ": ("hoa_ky",), "Kị": ("hoa_ky",),
+}
+_TAT_ALT = "|".join(sorted(_TAT, key=len, reverse=True))
+_DAY_TAT_RE = re.compile(rf"(?<![\w§])(?:{_TAT_ALT})(?:(?:,\s*|\s+|\s*[-–]\s*)(?:{_TAT_ALT}))+(?![\w§])")
+# Cặp phụ tinh sách hay gọi chung — gặp MỘT sao của cặp cũng tính.
+_CAP_MOT_LA_DU = {frozenset(c) for c in (
+    ("hoa_tinh", "linh_tinh"), ("van_xuong", "van_khuc"), ("ta_phu", "huu_bat"), ("thien_khoi", "thien_viet"),
+    ("kinh_duong", "da_la"), ("dia_khong", "dia_kiep"))}
+
+_CHINH = {"tu_vi", "thien_co", "thai_duong", "vu_khuc", "thien_dong", "liem_trinh", "thien_phu", "thai_am",
+          "tham_lang", "cu_mon", "thien_tuong", "thien_luong", "that_sat", "pha_quan"}
+# Cặp chính tinh CÓ THỂ đứng cùng một cung. Sách gọi tắt cặp này ("Tử Phá", "Vũ Tướng") gần như luôn là nói
+# lúc hai sao đồng cung. Riêng Nhật–Nguyệt hay được gọi chung cả khi chỉ chiếu nhau → không xếp vào đây.
+_CAP_DONG_CUNG = {frozenset(c) for c in (
+    ("tu_vi", "thien_phu"), ("tu_vi", "tham_lang"), ("tu_vi", "thien_tuong"), ("tu_vi", "that_sat"),
+    ("tu_vi", "pha_quan"), ("thien_co", "thai_am"), ("thien_co", "cu_mon"), ("thien_co", "thien_luong"),
+    ("thai_duong", "cu_mon"), ("thai_duong", "thien_luong"), ("vu_khuc", "thien_phu"), ("vu_khuc", "tham_lang"),
+    ("vu_khuc", "thien_tuong"), ("vu_khuc", "that_sat"), ("vu_khuc", "pha_quan"), ("thien_dong", "thai_am"),
+    ("thien_dong", "cu_mon"), ("thien_dong", "thien_luong"), ("liem_trinh", "thien_phu"),
+    ("liem_trinh", "tham_lang"), ("liem_trinh", "thien_tuong"), ("liem_trinh", "that_sat"),
+    ("liem_trinh", "pha_quan"))}
+
+# "Tử Vi" là tên môn / tên sách, không phải sao.
+_TU_VI_MON = re.compile(
+    r"(?:(?:khoa|môn|lá số|sách|phái|bộ|học|luận)\s+Tử\s+Vi)|(?:Tử\s+Vi\s+(?:Đẩu\s+Số|đẩu\s+số|Toàn\s+Thư|"
+    r"Hàm\s+Số|Nghiệm\s+Lý|Tinh\s+Điển|học|gia)\b)", re.IGNORECASE)
+_AM_DUONG = re.compile(r"(?<!\w)(?:Âm\s+Dương|Dương\s+Nam|Âm\s+Nữ|Dương\s+Nữ|Âm\s+Nam|Thái\s+Tuế|Âm\s+Sát|Kiếp\s+Sát)(?!\w)", re.IGNORECASE)
+# "Thiên Lương" là tên soạn giả (cụ Thiên Lương), không phải sao.
+_TAC_GIA = re.compile(r"(?<!\w)(?:học\s+phái|phái|cụ|ông|tác\s+giả|soạn\s+giả)\s+Thiên\s+Lương(?!\w)", re.IGNORECASE)
+_HOA_MA = {"lộc": "hoa_loc", "quyền": "hoa_quyen", "khoa": "hoa_khoa", "kỵ": "hoa_ky", "kị": "hoa_ky"}
+
+_CAN_ALT = "|".join(_CAN_MA)
+_CHI_ALT = "|".join(sorted(_CHI_IDX, key=len, reverse=True))
+_NOI = r"(?:\s*[,/\-–]\s*|\s+(?:hoặc|và|hay|với)\s+|\s+)"
+_DAY_CANCHI = rf"(?:{_CAN_ALT}|{_CHI_ALT})(?:{_NOI}(?:{_CAN_ALT}|{_CHI_ALT}))*"
+_TUOI_RE = re.compile(rf"(?<!\w)(?:[Nn]gười\s+)?(?:[Tt]uổi|[Ss]inh\s+năm|[Nn]ăm\s+sinh)\s+({_DAY_CANCHI})")
+_LICH_RE = re.compile(rf"(?<!\w)(?:[Gg]iờ|[Tt]háng|[Nn]gày|[Nn]ăm)\s+(?:{_DAY_CANCHI})")
+_DAY_CHI_RE = re.compile(rf"(?<![\w§])(?:{_CHI_ALT})(?:{_NOI}(?:{_CHI_ALT}))*(?![\w§])")
+_MOT_CHI_RE = re.compile(rf"{_CHI_ALT}")
+
+_THOI_GIAN_RE = re.compile(
+    r"(?<!\w)(?:lưu niên|lưu nguyệt|lưu nhật|lưu diệu|đại vận|đại hạn|tiểu hạn|tiểu vận|vận hạn|niên hạn"
+    r"|cung hạn|nhập hạn|hành vận|hạn (?:gặp|đến|tới|đi)|(?:đến|tới|gặp|vào) (?:hạn|vận|năm)"
+    r"|năm (?:nào|đó|ấy|hạn|xấu|tốt))(?!\w)", re.IGNORECASE)
+_NU_RE = re.compile(r"(?<!\w)(?:nữ mệnh|nữ mạng|đàn bà|phụ nữ|nữ nhân|người nữ|nữ giới|phái nữ|gái có)(?!\w)", re.IGNORECASE)
+_NAM_RE = re.compile(r"(?<!\w)(?:nam mệnh|nam mạng|đàn ông|nam nhân|nam giới|phái nam|trai có)(?!\w)", re.IGNORECASE)
+_GIAP_RE = re.compile(r"(?<!\w)(?:giáp|kẹp)(?!\w)")  # chữ thường — "Giáp" viết hoa là can
+
+
+def doc_cau(chu: str) -> dict:
+    """Điều kiện đọc được từ chữ của một câu sách (không phụ thuộc lá số)."""
+    t = unicodedata.normalize("NFC", chu or "")
+    yc: dict = {"sao": [], "hoa": [], "chi": set(), "gioi": None, "tuoi_can": set(), "tuoi_chi": set(),
+                "thoi_gian": False, "giap": False, "tac_gia": False}
+    if not t.strip():
+        return yc
+    yc["thoi_gian"] = bool(_THOI_GIAN_RE.search(t))
+    nu, nam = bool(_NU_RE.search(t)), bool(_NAM_RE.search(t))
+    yc["gioi"] = "F" if (nu and not nam) else "M" if (nam and not nu) else None
+    yc["giap"] = bool(_GIAP_RE.search(t))
+
+    t = _TU_VI_MON.sub("§", t)
+    t = _AM_DUONG.sub("§", t)
+    t, n_tg = _TAC_GIA.subn("§", t)
+    yc["tac_gia"] = n_tg > 0
+
+    def _tuoi(m: re.Match) -> str:
+        for tu in re.findall(rf"{_CAN_ALT}|{_CHI_ALT}", m.group(1)):
+            if tu in _CAN_MA:
+                yc["tuoi_can"].add(_CAN_MA[tu])
+            else:
+                yc["tuoi_chi"].add(IDX_TO_CHI[_CHI_IDX[tu]])
+        return "§"
+    t = _TUOI_RE.sub(_tuoi, t)
+    t = _LICH_RE.sub("§", t)
+
+    def _sao_hoa(m: re.Match) -> str:
+        yc["hoa"].append((_TEN_MA[m.group(1).lower()], _HOA_MA[m.group(2).lower()]))
+        return "§"
+    t = _SAO_HOA_RE.sub(_sao_hoa, t)
+
+    # Tên sao đầy đủ: chữ đầu phải viết hoa ("thái dương" thường là chữ thường khi nói mặt trời).
+    def _ten_day_du(m: re.Match) -> str:
+        g = m.group(0)
+        if not g[0].isupper():
+            return g
+        yc["sao"].append({"nhom": [(_TEN_MA[g.lower()],)], "day": False})
+        return "§"
+    t = _TEN_RE.sub(_ten_day_du, t)
+
+    def _day(m: re.Match) -> str:
+        tu = re.findall(_TAT_ALT, m.group(0))
+        yc["sao"].append({"nhom": [_TAT[x] for x in tu], "day": True})
+        return "§"
+    t = _DAY_TAT_RE.sub(_day, t)
+
+    for m in _DAY_CHI_RE.finditer(t):
+        tu = _MOT_CHI_RE.findall(m.group(0))
+        if len(tu) == 1 and tu[0] == "Thân":
+            continue  # "Thân" đứng một mình thường là cung Thân / thân mình, không phải chi
+        if len(tu) == 1 and tu[0] == "Dần" and t[m.end():m.end() + 4].lower() == " dần":
+            continue
+        yc["chi"].update(_CHI_IDX[x] for x in tu)
+    return yc
+
+
+def la_tu_input(inp: dict) -> dict:
+    """Lá số dạng máy đối chiếu cần, từ `la_so_input` của bộ ba lớp."""
+    vi_tri: dict[str, int] = {}
+    for bang in ("chinh_tinh_per_palace", "phu_tinh_per_palace"):
+        for khoa, ds in (inp.get(bang) or {}).items():
+            if khoa in IDX_TO_CHI:
+                for s in ds or []:
+                    vi_tri.setdefault(s, IDX_TO_CHI.index(khoa))
+    g = str(inp.get("gender") or "").strip().lower()
+    gioi = "F" if g in ("f", "nu", "nữ", "female") else "M" if g in ("m", "nam", "male") else None
+    tu_hoa = {x.get("hoa"): x.get("star") for x in (inp.get("tu_hoa") or []) if isinstance(x, dict)}
+    return {"vi_tri": vi_tri, "gioi": gioi, "can": inp.get("can"), "chi": inp.get("chi"), "tu_hoa": tu_hoa}
+
+
+def _ten(nhom: tuple[str, ...]) -> str:
+    return " / ".join(TEN_VN.get(m, m) for m in nhom)
+
+
+def khop(yc: dict, la: dict, sao_chinh: str | None = None, chi_goc: int | None = None) -> tuple[str, str]:
+    """Đối chiếu yêu cầu của câu với lá số. Trả (kết quả, lý do bằng lời thường).
+
+    sao_chinh: sao đang đọc (câu nằm dưới sao này). Không có thì dùng `chi_goc` (câu tổ hợp của một cung) —
+    khi đó không xét luật 5–6 vì câu đã được chọn theo đúng các sao hội chiếu.
+    """
+    g = la.get("gioi")
+    if yc["gioi"] and g and yc["gioi"] != g:
+        return KHONG_KHOP, "câu dành cho " + ("nữ mệnh" if yc["gioi"] == "F" else "nam mệnh")
+    if yc["thoi_gian"]:
+        return TUY_VAN, "câu nói theo năm / vận, không thuộc phần lá số gốc"
+    if yc["tuoi_can"]:
+        if la.get("can") and la["can"] not in yc["tuoi_can"]:
+            return KHONG_KHOP, "câu nói về người sinh năm có can khác"
+    elif yc["tuoi_chi"] and la.get("chi") and la["chi"] not in yc["tuoi_chi"]:
+        return KHONG_KHOP, "câu nói về người tuổi khác"
+
+    vi_tri = la.get("vi_tri") or {}
+    goc = vi_tri.get(sao_chinh) if sao_chinh else chi_goc
+    if goc is None:
+        return CHUA_RO, "máy không biết vị trí để đối chiếu"
+    goc %= 12
+    chieu = {goc, (goc + 4) % 12, (goc + 8) % 12, (goc + 6) % 12}
+    chua_ro = ""
+    if yc["chi"] and goc not in yc["chi"]:
+        ds = ", ".join(CHI_VN[i] for i in sorted(yc["chi"]))
+        if not (yc["chi"] & chieu):
+            return KHONG_KHOP, f"câu nói về vị trí {ds}; trên lá này là {CHI_VN[goc]}"
+        chua_ro = f"câu nhắc vị trí {ds} (một cung chiếu), máy không chắc câu nói về cung nào"
+    if not sao_chinh:
+        return (CHUA_RO, chua_ro) if chua_ro else (KHOP, "")
+
+    vung = chieu | ({(goc - 1) % 12, (goc + 1) % 12} if yc["giap"] else set())
+    co_mat = {s for s, p in vi_tri.items() if p % 12 in vung}
+    tu_hoa = la.get("tu_hoa") or {}
+    ten_chinh = TEN_VN.get(sao_chinh, sao_chinh)
+
+    def co(nhom: tuple[str, ...]) -> bool:
+        return any(m in co_mat for m in nhom)
+
+    nhac_chinh = any(sao_chinh in n for nh in yc["sao"] for n in nh["nhom"]) or any(s == sao_chinh for s, _ in yc["hoa"])
+    if yc.get("tac_gia") and sao_chinh == "thien_luong" and not nhac_chinh:
+        return KHONG_KHOP, "câu nhắc tên soạn giả Thiên Lương, không nói về sao Thiên Lương"
+
+    rieng = False  # câu nói đúng cấu hình riêng của lá (có sao đi kèm / Hóa mà câu nhắc)
+    khac: list[tuple[str, bool]] = []  # (tên để nêu lý do, lá có không)
+    # "<sao> Hóa X": Hóa phải gắn đúng trên sao đó.
+    if tu_hoa:
+        hoa_chinh = [h for s, h in yc["hoa"] if s == sao_chinh]
+        if hoa_chinh and not any(tu_hoa.get(h) == sao_chinh for h in hoa_chinh):
+            h = hoa_chinh[0]
+            dang = TEN_VN.get(tu_hoa.get(h), "sao khác")
+            return KHONG_KHOP, f"câu nói về khi {ten_chinh} {TEN_VN[h]}; trên lá này {TEN_VN[h]} đi với {dang}"
+        rieng = bool(hoa_chinh)
+        for s, h in yc["hoa"]:
+            if s != sao_chinh:
+                khac.append((f"{TEN_VN.get(s, s)} {TEN_VN[h]}", tu_hoa.get(h) == s and s in co_mat))
+    for nh in yc["sao"]:
+        cac = [n for n in nh["nhom"] if sao_chinh not in n]
+        la_cap_phu = len(nh["nhom"]) == 2 and frozenset(n[0] for n in nh["nhom"]) in _CAP_MOT_LA_DU
+        if len(cac) < len(nh["nhom"]) and nh["day"]:  # dãy tên tắt có sao đang đọc: "Tử Phá", "Phủ Tướng"…
+            if la_cap_phu or not any(all(m in _CHINH for m in n) for n in nh["nhom"]):
+                continue  # "Kình Đà", "Dương, Đà, Hỏa, Không, Kiếp": sách liệt kê, lá có một sao là đủ
+            thieu = [n for n in cac if not co(n)]
+            if thieu and len(nh["nhom"]) == 2:
+                return KHONG_KHOP, (f"câu nói về bộ {ten_chinh} – {_ten(thieu[0])} đi cùng nhau; "
+                                    f"lá này không có {_ten(thieu[0])} ở cùng cung hay cung chiếu")
+            if thieu:
+                chua_ro = chua_ro or "câu nói về một bộ nhiều sao, lá này chỉ có một phần"
+            elif len(nh["nhom"]) == 2 and frozenset((sao_chinh, cac[0][0])) in _CAP_DONG_CUNG \
+                    and not any(vi_tri.get(m, -1) % 12 == goc for m in cac[0] if m in vi_tri):
+                chua_ro = chua_ro or (f"câu nói về {ten_chinh} và {_ten(cac[0])} cùng một cung; "
+                                      f"trên lá này {_ten(cac[0])} chỉ ở cung chiếu")
+            else:
+                rieng = True
+            continue
+        if nh["day"] and la_cap_phu:
+            khac.append((" / ".join(_ten(n[:1]) for n in cac), any(co(n) for n in cac)))  # một trong hai là đủ
+        else:
+            khac.extend((_ten(n), co(n)) for n in cac)
+    if khac and not any(c for _, c in khac):
+        ten = ", ".join(dict.fromkeys(t for t, _ in khac))
+        return KHONG_KHOP, f"câu nói về khi gặp {ten}; lá này không có các sao đó ở cùng cung hay cung chiếu"
+    if chua_ro:
+        return CHUA_RO, chua_ro
+    return KHOP, ("rieng" if (khac or rieng) else "")
+
+
+_NHO: dict[int, dict] = {}
+
+
+def yeu_cau_cua_y(atom_id: int, chu: str) -> dict:
+    """`doc_cau` có nhớ đệm theo mã ý (chữ của một ý không đổi trong một lần chạy máy chủ)."""
+    yc = _NHO.get(atom_id)
+    if yc is None:
+        yc = _NHO[atom_id] = doc_cau(chu)
+    return yc
+
+
+def xoa_nho() -> None:
+    _NHO.clear()

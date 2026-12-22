@@ -149,7 +149,8 @@ def test_tam_hop_loc_giap_huong_via_dan_ngo_tuat():
     for chi in ("dan", "ngo", "tuat"):
         huong, msg, _ = tam_hop_loc_ton("giap", chi)
         assert huong is True, f"tuổi Giáp {chi} phải hưởng Lộc Tồn"
-        assert "HƯỞNG Lộc Tồn" in msg
+        assert "«hưởng Lộc Tồn»" in msg and "không tính" not in msg
+        assert "định mệnh" not in msg          # Iron #8: không nói giọng số phận an bài
 
 
 def test_tam_hop_loc_canh_huong_via_than_ty_thin():
@@ -168,7 +169,7 @@ def test_tam_hop_loc_outside_group_not_huong():
 
     huong, msg, _ = tam_hop_loc_ton("giap", "suu")   # Sửu không trong Dần-Ngọ-Tuất
     assert huong is False
-    assert "KHÔNG thuộc" in msg
+    assert "không thuộc" in msg and "KHÔNG" not in msg and "→" not in msg
 
 
 def test_tam_hop_loc_unknown_can():
@@ -373,6 +374,10 @@ def _gia_kho(monkeypatch):
     monkeypatch.setattr(cs, "_fetch_atom_details",
                         lambda conn, ids: [{"atom_id": i, "source_quote": f"câu {i}"} for i in ids])
     monkeypatch.setattr(cs, "DB_PATH", ":memory:")
+    # ADR-0010: máy đọc chữ của câu để đối chiếu lá số → kho giả cũng phải trả chữ.
+    from engine.tu_vi import khop_la
+    khop_la.xoa_nho()
+    monkeypatch.setattr(cs, "_lay_chu", lambda conn, ids: {i: f"câu {i}" for i in ids})
     return cs
 
 
@@ -467,3 +472,46 @@ def test_phai_chua_co_ten_hien_thi_thi_bo_qua_khong_vo(monkeypatch):
     assert [a["atom_id"] for a in r["schools"]["ham_so"]] == [2]
     assert r["total_atoms"] == 1
 
+
+
+def test_loi_mo_dau_la_ban_do_la_so_bang_loi_thuong(monkeypatch):
+    """Lớp 1 nêu cấu trúc của lá bằng lời thường; không còn thuật ngữ một phái, chữ hoa la lối, giọng phán.
+
+    Trước 22/12 lớp 1 là: "Bậc tuổi 2: Can = Chi — …", "KHÔNG thuộc tam hợp … → không hưởng Lộc Tồn".
+    """
+    _gia_kho(monkeypatch)
+    import engine.atomization.output_filler_v2 as of
+    monkeypatch.setattr(of, "luan_sao_cung", lambda star, palace, **kw: {
+        "star": star, "palace": palace, "mieu_ham": None, "schools": {}, "schools_present": [], "total_atoms": 0})
+    la = {
+        "can": "mau", "chi": "thin", "menh_palace": "ti", "than_palace": "ti", "cuc": "tho_ngu_cuc", "gender": "M",
+        "chinh_tinh_per_palace": {"ti": ["thien_tuong"], "suu": ["thien_phu"], "hoi": ["vu_khuc", "pha_quan"]},
+        "fn_to_chi": {"menh": "ti", "tai_bach": "suu", "quan_loc": "dau", "thien_di": "hoi", "dien_trach": "than"},
+        "tu_hoa": [{"hoa": "hoa_loc", "star": "tham_lang", "palace_chi": "mao", "palace_fn": "phu_the"}],
+        "dai_van_hien_tai": {"cycle_index": 4, "chi": "than", "fn": "dien_trach", "start_age": 35, "end_age": 44,
+                             "age_mu": 39, "stars": [], "phu_tinh": []},
+    }
+    l1 = of.render_3_layer(la)["lop_1_chuyen_ve_anh"]
+    assert l1.startswith("## Chuyện về anh")
+    assert "**Cung Mệnh** (con người mình) ở Tỵ: Thiên Tướng." in l1
+    assert "Mệnh và Thân cùng một cung" in l1
+    assert "- Tài Bạch (tiền bạc) ở Sửu: Thiên Phủ" in l1
+    assert "- Quan Lộc (công việc) ở Dậu: không có chính tinh" in l1
+    assert "- Thiên Di (ra ngoài, giao tiếp) ở Hợi: Vũ Khúc, Phá Quân" in l1
+    assert "Tham Lang hóa Lộc (ở cung Phu Thê)" in l1
+    assert "39 tuổi (tuổi âm), đang ở đại vận 35–44 tuổi, đi qua cung Điền Trạch (nhà cửa) ở Thân" in l1
+    assert "không phải để đoán trước" in l1
+    for cam in ("Bậc tuổi", "Can = Chi", "KHÔNG", "→", "vòng Thái Tuế", "định mệnh"):
+        assert cam not in l1, cam
+
+
+def test_loi_mo_dau_khi_than_khac_menh_va_thieu_du_lieu(monkeypatch):
+    import engine.atomization.output_filler_v2 as of
+    l1 = of._loi_mo_dau({"can": "nham", "chi": "than", "menh_palace": "tuat", "than_palace": "ngo", "gender": "F",
+                         "chinh_tinh_per_palace": {"tuat": ["thai_am"]},
+                         "fn_to_chi": {"menh": "tuat", "quan_loc": "ngo"}}, "Chị")
+    assert l1.startswith("## Chuyện về chị")
+    assert "**Cung Thân** nằm ở Ngọ, trùng với cung Quan Lộc (công việc): không có chính tinh." in l1
+    assert "Hiện nay" not in l1 and "Bốn sao đổi tính" not in l1      # thiếu dữ liệu thì bỏ dòng, không bịa
+    # lá tối thiểu (nơi gọi cũ chỉ đưa can, chi, sao) vẫn ra lời mở đầu
+    assert "sinh năm Giáp Tý" in of._loi_mo_dau({"can": "giap", "chi": "ty"}, "Anh")
