@@ -45,6 +45,16 @@ def render_per_palace(palace: str, stars: list[str],
                            same_stars=same_stars, tu_chinh_stars=tu_chinh_stars)
         if cv["total_atoms"]:
             phu_views[star] = cv
+    # Một câu nhắc hai sao cùng cung sẽ được kéo ra dưới cả hai sao → chỉ giữ lần đầu.
+    da_neu: set[int] = set()
+    for cv in list(cross_views.values()) + list(phu_views.values()):
+        for sc, atoms in cv["schools"].items():
+            giu = [a for a in atoms if a["atom_id"] not in da_neu]
+            da_neu.update(a["atom_id"] for a in giu)
+            cv["schools"][sc] = giu
+        cv["schools_present"] = [sc for sc, atoms in cv["schools"].items() if atoms]
+        cv["total_atoms"] = sum(len(a) for a in cv["schools"].values())
+    phu_views = {s: cv for s, cv in phu_views.items() if cv["total_atoms"]}
     return {
         "palace": palace,
         "stars": stars,
@@ -185,14 +195,25 @@ def render_3_layer(la_so: dict) -> dict:
     # Chỉ tính cho key là 12 chi (key chức năng menh/tai_bach không có vị trí vòng).
     from engine.tu_vi.paradigm.to_hop_cung import CHI_RING
     ct = la_so.get("chinh_tinh_per_palace") or {}
-    to_hop_per_palace = {}
-    for chi in CHI_RING:
+    # Mỗi câu tổ hợp chỉ nêu MỘT lần trên cả lá: cung Mệnh chọn trước, rồi đi tiếp theo vòng.
+    thu_tu = list(CHI_RING)
+    menh_chi_ = la_so.get("menh_palace")
+    if menh_chi_ in thu_tu:
+        i_ = thu_tu.index(menh_chi_)
+        thu_tu = thu_tu[i_:] + thu_tu[:i_]
+    da_neu_to_hop: set[int] = set()
+    to_hop_tam = {}
+    for chi in thu_tu:
         if chi not in per_palace:
             continue
         try:
-            to_hop_per_palace[chi] = luan_to_hop_cung(chi, ct)
+            th_ = luan_to_hop_cung(chi, ct, bo_qua=da_neu_to_hop)
         except Exception:
             continue  # tổ hợp là lớp bổ sung — lỗi không được chặn render chính
+        for atoms_ in th_["schools"].values():
+            da_neu_to_hop.update(a["atom_id"] for a in atoms_)
+        to_hop_tam[chi] = th_
+    to_hop_per_palace = {chi: to_hop_tam[chi] for chi in CHI_RING if chi in to_hop_tam}
 
     # Compose lớp 1 (narrative tổng — simple template)
     bac_tuoi_w = next((w for w in warnings if w["type"] == "bac_tuoi"), None)
@@ -200,9 +221,10 @@ def render_3_layer(la_so: dict) -> dict:
     tam_hop_w = next((w for w in warnings if w["type"] == "tam_hop_loc"), None)
     ba_vong_w = next((w for w in warnings if w["type"] == "ba_vong"), None)
 
-    lop_1 = f"""## Chuyện về anh
+    xung = "Chị" if la_so.get("gender") == "F" else "Anh"
+    lop_1 = f"""## Chuyện về {xung.lower()}
 
-Anh sinh năm {vi_can(la_so['can'])} {vi_chi(la_so['chi'])} — {bac_tuoi_w['msg'] if bac_tuoi_w else ''}.
+{xung} sinh năm {vi_can(la_so['can'])} {vi_chi(la_so['chi'])} — {bac_tuoi_w['msg'] if bac_tuoi_w else ''}.
 
 {tam_hop_w['msg'] if tam_hop_w else ''}
 
@@ -213,12 +235,21 @@ Anh sinh năm {vi_can(la_so['can'])} {vi_chi(la_so['chi'])} — {bac_tuoi_w['msg
     lop_2_parts = ["## Vì sao\n"]
     if nhan_cung_warnings:
         lop_2_parts.append(
-            f"⚠ **Cảnh báo Nhân Cung** — Trần Đoàn dạy có {len(nhan_cung_warnings)} chính tinh trong lá số anh rơi vào 'đất thất vị':\n"
+            f"**Nhàn cung** — bản Vũ Tài Lục (Tử Vi Đẩu Số Toàn Thư, trang 63–64) ghi "
+            f"{len(nhan_cung_warnings)} chính tinh của lá số này đứng ở «nhàn cung», "
+            f"sách giải là «thất vị» (sao không ở đúng chỗ của mình):\n"
         )
         for w in nhan_cung_warnings:
-            lop_2_parts.append(f"- **{vi_star(w['star'])}** ở **{vi_chi(w['palace'])}** — khả năng tốt giảm 80%")
+            lv = (star_levels.get(w["star"]) or {})
+            kem = (f" (bảng độ sáng đang dùng ghi: {lv['level']})"
+                   if lv.get("palace_chi") == w["palace"] and lv.get("level") else "")
+            lop_2_parts.append(f"- **{vi_star(w['star'])}** ở **{vi_chi(w['palace'])}**{kem}")
+        lop_2_parts.append(
+            "\nĐây là ghi nhận của một bản sách. Nên đọc cùng độ sáng và các sao hội chiếu, "
+            "không kết luận riêng từ dòng này."
+        )
     else:
-        lop_2_parts.append("✓ Không có chính tinh nào rơi vào Nhân Cung.")
+        lop_2_parts.append("Không có chính tinh nào đứng ở nhàn cung (theo bảng 8 sao của bản Vũ Tài Lục).")
     lop_2 = "\n".join(lop_2_parts)
 
     # Việc 3 — đại vận hiện tại (BIẾN): cung vận = "Mệnh của 10 năm" → pull atoms

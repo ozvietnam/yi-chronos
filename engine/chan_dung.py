@@ -99,7 +99,8 @@ def _tu_vi_menh(birth_iso: str, gender: str, tz: str) -> dict:
             from engine.tu_vi.cach_cuc_named import match_named_cach_cucs
             from engine.tu_vi.la_so_input_builder import build_la_so_input
             by = int(birth_iso[:4])
-            lsi = build_la_so_input(ls, gender, birth_year=by, now_year=datetime.datetime.now().year)
+            from engine.tu_vi.from_birth import tuoi_mu
+            lsi = build_la_so_input(ls, gender, birth_year=by, age_mu=tuoi_mu(birth_iso))
             matched = match_named_cach_cucs(lsi) or []
             for c in matched[:6]:
                 ten = c.get("ten")

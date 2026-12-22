@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from engine.atomization.output_filler_v2 import render_3_layer
 from api.service_auth import optional_caller, rate_limit_caller, require_caller
@@ -81,7 +81,19 @@ async def render_3_layer_api(la_so: LaSoInput) -> dict:
 class BirthInput(BaseModel):
     birth_datetime_local: str = Field(..., description="vd 1988-06-05T23:30")
     timezone: str = Field("Asia/Ho_Chi_Minh")
-    gender: str = Field("nam", description="nam | nu")
+    gender: str = Field("nam", description="nam | nữ (nhận cả 'nu', 'M', 'F')")
+
+    @field_validator("gender", mode="before")
+    @classmethod
+    def _chuan_gioi(cls, v):
+        # Trước đây mô tả ghi "nu" nhưng cổng lập lá số chỉ nhận "nữ" → gửi "nu" là lỗi 500.
+        import unicodedata
+        s = unicodedata.normalize("NFC", str(v if v is not None else "nam")).strip().lower()
+        if s in ("nam", "m", "male"):
+            return "nam"
+        if s in ("nữ", "nu", "f", "female"):
+            return "nữ"
+        raise ValueError("gender phải là 'nam' hoặc 'nữ'")
 
 
 # Index 0-11 → chi canonical
@@ -261,9 +273,9 @@ async def render_from_birth(birth: BirthInput) -> dict:
             vong_sao_per_palace[chi].append(sao)
 
     # Việc 3 — đại vận hiện tại (BIẾN): tuổi mụ → cycle đang đi, cung vận = "Mệnh 10 năm"
-    from datetime import datetime
+    from engine.tu_vi.from_birth import tuoi_mu as _tuoi_mu
     birth_year = int(birth.birth_datetime_local[:4])
-    age_mu = datetime.now().year - birth_year + 1
+    age_mu = _tuoi_mu(birth.birth_datetime_local)  # theo năm ÂM LỊCH, không theo năm dương
     dai_van_hien_tai = None
     cur = next((dv for dv in (ls.get("dai_van") or [])
                 if dv["start_age"] <= age_mu <= dv["end_age"]), None)
@@ -351,13 +363,12 @@ async def narrative_from_birth(birth: NarrativeBirthInput, request: Request,
         timezone=birth.timezone,
         gender=birth.gender,
     ))
-    # Vòng đời: tuổi mụ (năm xem − năm sinh + 1) → giai đoạn × giới → chủ đề + cung nhấn
-    from datetime import datetime
+    # Vòng đời: tuổi mụ (năm ÂM xem − năm ÂM sinh + 1) → giai đoạn × giới → chủ đề + cung nhấn
+    from engine.tu_vi.from_birth import nam_am_lich_hien_tai, tuoi_mu as _tuoi_mu
     from engine.tu_vi.vong_doi import giai_doan_song, buoc_ngoat_dai_van, tin_hieu_nam_xem
     ls_in = base["la_so_input"]
-    by = ls_in.get("birth_year") or int(birth.birth_datetime_local[:4])
-    nam_xem = datetime.now().year
-    tuoi_mu = nam_xem - by + 1
+    nam_xem = nam_am_lich_hien_tai()   # tháng 1–2 dương trước Tết vẫn là năm âm cũ
+    tuoi_mu = _tuoi_mu(birth.birth_datetime_local)
     gender_c = ls_in.get("gender", "M")
     ls_in["vong_doi"] = giai_doan_song(tuoi_mu, gender_c)
     ls_in["buoc_ngoat_nhac"] = buoc_ngoat_dai_van(ls_in.get("dai_van_hien_tai"))

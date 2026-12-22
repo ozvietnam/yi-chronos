@@ -4,7 +4,7 @@
 > Bản đồ dựng lần đầu 2026-12-05 — phần "Đã xong" chỉ ghi các mốc lớn gần đây; lịch sử dài hơn ở `CLAUDE.md`
 > (mục "Project history") và `docs/HANH-TRINH-NHAP-DAO.md`.
 
-**Cập nhật lần cuối:** 2026-12-22 bởi Claude (đọc lại cả cuốn Hoàng Cực bằng hai máy Google, danh mục hình cả cuốn, hình thứ tám; ADR-0008)
+**Cập nhật lần cuối:** 2026-12-22 bởi Claude (rà soát trường phái Tử Vi: vá lỗi năm sinh quanh Tết ở cổng lập lá số chính, bỏ câu lặp, sửa "nhàn cung"; ADR-0009)
 
 ## 🏁 Đích cuối (định nghĩa "về đích")
 1. Mỗi cuốn sách trong kho đi hết bookflow 6 bước và có **bản PDF xuất bản** ghi trong `docs/PUBLISHING-LEDGER.md`.
@@ -20,6 +20,14 @@
 - [x] Hoàng Cực + Thiết Bản vào hệ (engine + UI + LIVE) — 2026-06
 
 ## 🔄 Đang làm — MỐC HIỆN TẠI
+- [ ] **Rà soát và nâng cấp trường phái Tử Vi** (CEO giao 22/12; [báo cáo](design/RA-SOAT-TU-VI-2026-12-22.md),
+      [ADR-0009](decisions/0009-tu-vi-nam-am-lich-moi-cong-va-luat-trinh-bay.md)):
+  - [x] Vá lỗi năm sinh quanh Tết ở cổng `/api/tu-vi/cast` và chín chỗ khác (2,05% ngày sinh từng ra sai Cục);
+        tuổi mụ theo âm lịch; bỏ câu lặp giữa các cung (trung vị 6 lần → 2 lần); sửa "Nhân Cung" thành nhàn cung, ghi
+        đúng nguồn; xưng hô theo giới. Nhánh `fix/tu-vi-ra-soat-nam-am-lich` → **chờ CEO cho gộp** (gộp là lên máy chủ)
+  - [ ] Kiểm câu có điều kiện với lá số trước khi hiện (đi cùng trang tinh hoa, ADR-0005, chờ CEO quyết)
+  - [ ] Nhập lại bảng độ sáng của sao từ ảnh quét, có nguồn từng ô, mỗi phái một bảng
+  - [ ] Sổ chung nối thư viện (59 cuốn Tử Vi) với kho ý (7 cuốn đã tách); sửa lô ý còn mang chữ "nhân cung"
 - [ ] **Nâng cấp kho tri thức theo bài học hs-code-api** ([ADR-0004](decisions/0004-nang-cap-tri-thuc-ghim-nguon.md),
       kế hoạch `docs/design/NANG-CAP-TRI-THUC-2026-12-18.md`). Đi đúng thứ tự, đạt cổng mới sang bước sau:
   - [x] GĐ 1 — Ghim nguồn (PR #82, deploy + đồng bộ máy chủ 20/12: `atom_ghim` 67.503 ý, sổ hạ dấu 3.423 ý,
