@@ -114,7 +114,10 @@
         Tử Vi (`docs/hinh/tu-vi-toan-thu/`); 114 lá số mẫu và 150 ô của năm hình Cục thành **bộ thử cho máy an sao** trong cổng
         kiểm tra: không lá nào cho thấy máy sai, còn bản in của sách có lỗi ở 23 trên 113 lá
   - [x] Bảng Tứ Hóa theo can năm của 22 tệp sách, có trang ([báo cáo](design/TU-HOA-THEO-SACH.md)): sáu can mọi sách như nhau;
-        can Nhâm máy ghi Tả Phù, cả ba tệp «Toàn Thư» ghi Thiên Phủ. **Chờ CEO và phiên Tử Vi:** có cho máy chọn bảng theo phái không
+        can Nhâm máy ghi Tả Phù, cả ba tệp «Toàn Thư» ghi Thiên Phủ
+  - [x] Chọn bảng Tứ Hóa theo phái ở lá số và vận hạn, năm bảng, mặc định như cũ
+        ([ADR-0014](decisions/0014-tu-hoa-chon-bang-theo-phai.md), nhánh `feat/tu-vi-tu-hoa-theo-phai`, chờ gộp)
+  - [ ] Để ngỏ: bài luận ba tầng, chân dung, đọc sâu theo phái Tứ Hóa đã chọn (nay vẫn theo bảng mặc định)
   - [x] Soát bảng điều văn Thiết Bản bằng bản đọc lại ([báo cáo](design/DOI-CHIEU-DIEU-VAN-THIET-BAN.md)): ước 1.100–1.200 trên
         12.009 điều trong kho sai; mới báo cáo, chưa sửa
   - [ ] **Chờ CEO:** (a) gộp PR; (b) có sửa bảng điều văn Thiết Bản không (phải xem ảnh 1.690 điều đáng ngờ); (c) cuốn nào

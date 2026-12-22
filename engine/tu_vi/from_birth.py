@@ -83,7 +83,8 @@ def cast_la_so_from_birth(*, birth_datetime_local: str,
                           timezone: str = "Asia/Ho_Chi_Minh",
                           gender: str = "nam",
                           birth_longitude: Optional[float] = None,
-                          birth_province: Optional[str] = None) -> dict:
+                          birth_province: Optional[str] = None,
+                          tu_hoa_phai: Optional[str] = None) -> dict:
     """Cast lá số Tử Vi đầy đủ từ giờ sinh dương lịch (đã hiệu chỉnh giờ mặt trời thật).
     Lazy import để tránh chu trình import lúc nạp module."""
     from core.true_solar_time import adjust_datetime, resolve_longitude
@@ -104,6 +105,7 @@ def cast_la_so_from_birth(*, birth_datetime_local: str,
         year_stem=year_stem,
         year_branch=year_branch,
         gender=gender,
+        tu_hoa_phai=tu_hoa_phai,
     )
 
 

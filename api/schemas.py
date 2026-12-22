@@ -371,6 +371,8 @@ class TuViCastRequest(BaseModel):
     year_branch: str | None = None
     gender: Literal["nam", "nữ"] = "nam"
     target_year: int | None = None
+    # Bảng Tứ Hóa theo phái (engine/tu_vi/tu_hoa_phai.py). Bỏ trống = bảng mặc định.
+    tu_hoa_phai: str | None = None
     include_interpretation: bool = True
     # True-solar-time correction (#35, optional, backward-compatible).
     birth_province: str | None = None
