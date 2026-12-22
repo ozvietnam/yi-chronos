@@ -59,6 +59,10 @@ def test_nhan_cung_thien_luong_thien_co_pha_quan_at_ti_not_ty():
     """
     from engine.tu_vi.paradigm import is_nhan_cung
 
+    # Bản chữ Hán (trang in 76): 天梁在巳酉为闲宫 — bản Vũ Tài Lục sót Dậu.
+    assert is_nhan_cung("thien_luong", "dau")[0] is True
+    assert is_nhan_cung("thien_co", "dau")[0] is False
+
     for star in ("thien_luong", "thien_co", "pha_quan"):
         hit_ti, msg = is_nhan_cung(star, "ti")
         assert hit_ti is True, f"{star} ở Tỵ (ti) phải là Nhân Cung"
@@ -439,7 +443,7 @@ def test_ba_lop_xung_ho_theo_gioi_va_ghi_dung_nhan_cung(monkeypatch):
     nam = _render_gia(monkeypatch, "M")
     assert "Anh sinh năm Nhâm Thân" in nam["lop_1_chuyen_ve_anh"]
     l2 = nu["lop_2_vi_sao"]
-    assert "Nhàn cung" in l2 and "Vũ Tài Lục" in l2 and "**Tử Vi** ở **Thìn**" in l2
+    assert "Nhàn cung" in l2 and "Toàn Thư" in l2 and "Vũ Tài Lục" in l2 and "**Tử Vi** ở **Thìn**" in l2
     assert "80%" not in l2 and "Trần Đoàn dạy" not in l2 and "Nhân Cung" not in l2
     w = [x for x in nu["warnings"] if x["type"] == "nhan_cung"]
     assert w and all(x["severity"] == "info" for x in w)

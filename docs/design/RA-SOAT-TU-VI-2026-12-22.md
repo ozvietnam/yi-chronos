@@ -54,6 +54,8 @@ Máy luận cũ ghi: *"⚠ Cảnh báo Nhân Cung — Trần Đoàn dạy… kh�
 Ba chỗ sai: tên gọi; chữ "nghịch lý" là máy thêm; câu "giảm đến 80%" nằm trong đoạn bình của soạn giả Vũ Tài Lục,
 không phải lời Toàn Thư. Cảnh báo này lại hiện ở gần như mọi lá và trái với bảng độ sáng ngay bên cạnh.
 
+*(23/12: gốc chữ Hán là 闲宫, Toàn Thư quyển 2, trang in 76; bản Vũ Tài Lục sót Dậu của Thiên Lương.)*
+
 Sửa: gọi đúng là nhàn cung, ghi đúng nguồn (bản Vũ Tài Lục), bỏ con số 80% khỏi câu hiện cho khách và câu mớm cho AI
 viết, hạ từ "cảnh báo" xuống "ghi nhận", in kèm độ sáng mà bảng đang dùng để người đọc thấy hai nguồn chưa khớp.
 **Chưa sửa:** các ý trong kho còn mang chữ "nhân cung" (nhóm `tdts.S4`), cần một lô sửa có ghi sổ theo ADR-0004.

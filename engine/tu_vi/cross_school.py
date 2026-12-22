@@ -10,7 +10,9 @@ Logic: pull atoms từ mapping → group by school → detect agree/disagree.
 """
 from __future__ import annotations
 
+import re
 import sqlite3
+import unicodedata
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -38,6 +40,30 @@ SCHOOL_NAMES = {
 }
 
 
+# Bản in điện tử của Vũ Tài Lục gõ "nhân cung" ở phần thân; bản chữ Hán cùng sách in 闲宫 (nhàn cung), xem
+# paradigm/nhan_cung.py. Kho giữ nguyên chữ bản in; chỉ câu đưa ra ngoài mới sửa, và nói rõ là đã sửa.
+_NHAN_CUNG_IN_SAI = re.compile(r"(?<!\w)(?:([Nn])hân ([Cc])ung|NHÂN CUNG)(?!\w)")
+_CORPUS_VU_TAI_LUC = "tu-vi-dau-so-toan-thu-vu-tai-luc"
+_COT_CHU = ("question_text", "source_quote", "nguyen_van", "han_viet_explain", "viet_thuan", "nguyen_ly",
+            "vi_du_doi_song")
+
+
+def sua_chu_in_sai(d: dict) -> dict:
+    """Sửa "nhân cung" thành "nhàn cung" trong câu của bản Vũ Tài Lục; câu trích kèm lời ghi chú."""
+    if d.get("book_corpus_id") != _CORPUS_VU_TAI_LUC:
+        return d
+    for cot in _COT_CHU:
+        chu = d.get(cot)
+        if not chu:
+            continue
+        moi, n = _NHAN_CUNG_IN_SAI.subn(
+            lambda m: f"{m.group(1)}hàn {m.group(2)}ung" if m.group(1) else "NHÀN CUNG",
+            unicodedata.normalize("NFC", chu))
+        if n:
+            d[cot] = moi + (" [bản in gõ “nhân cung”]" if cot in ("source_quote", "nguyen_van") else "")
+    return d
+
+
 def _fetch_atom_details(conn: sqlite3.Connection, atom_ids: list[int]) -> list[dict]:
     if not atom_ids:
         return []
@@ -61,7 +87,7 @@ def _fetch_atom_details(conn: sqlite3.Connection, atom_ids: list[int]) -> list[d
         d = dict(r)
         # ADR-0004: la_loi_sach False → giao diện KHÔNG đặt source_quote trong ngoặc kép.
         d.update(thong_tin_ghim(d.pop("ghim", None), d.pop("ghim_van", None), d.get("source_quote")))
-        out.append(d)
+        out.append(sua_chu_in_sai(d))
     return out
 
 

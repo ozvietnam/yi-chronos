@@ -165,3 +165,84 @@ def test_bo_cau_lac_thi_lay_cau_ke_tiep_khong_de_cung_trong(monkeypatch):
     cs = _kho_gia(monkeypatch)
     cv = cs.luan_sao_cung("thien_tuong", "menh", limit_per_school=3, chi="ti", gender="M", la=LA)
     assert [a["atom_id"] for a in cv["schools"]["ham_so"]] == [3, 1, 7]   # vẫn đủ 3 câu, toàn câu hợp lá
+
+
+def test_nhan_tuoi_dau_cau_chi_dung_cho_dung_tuoi():
+    """Ca ví dụ "a) Giáp Dần: Là tuổi…" không được hiện cho người tuổi khác (kể cả cùng can hoặc cùng chi)."""
+    from engine.tu_vi.khop_la import KHONG_KHOP, doc_cau, khop
+
+    yc = doc_cau("a) Giáp Dần: Là tuổi có một căn bản vững vàng. Mệnh đóng ở Tuất, Phá Quân.")
+    assert yc["tuoi_cap"] == ("giap", "dan")
+    vi_tri = {"pha_quan": 10}
+    for can, chi, bo in (("giap", "dan", False), ("giap", "tuat", True), ("mau", "dan", True)):
+        kq, _ = khop(yc, {"can": can, "chi": chi, "gioi": "M", "vi_tri": vi_tri}, "pha_quan")
+        assert (kq == KHONG_KHOP) is bo, (can, chi, kq)
+    assert doc_cau("b) Đinh Ty: Cũng như Giáp Dần.")["tuoi_cap"] == ("dinh", "ti")
+    assert "tuoi_cap" not in doc_cau("Giáp Tí: Kim / Ất Dậu: Thủy; Bính Tí: Thủy")
+
+
+def test_ten_cu_thien_luong_khong_phai_sao_thien_luong():
+    from engine.tu_vi.cung_sao_mapping import nhac_sao_thien_luong
+
+    assert not nhac_sao_thien_luong("Nhưng nay học phái Thiên Lương lại chỉ căn cứ vào giờ sinh.")
+    assert not nhac_sao_thien_luong("Cụ Thiên Lương chủ trương môn Tử Vi Nghiệm Lý.")
+    assert nhac_sao_thien_luong("Theo cụ Thiên Lương, sao Thiên Lương ở Ngọ là nhập miếu.")
+    assert nhac_sao_thien_luong("Cơ Lương đồng cung ở Thìn Tuất.")
+
+
+def test_chu_in_sai_nhan_cung_duoc_sua_va_ghi_ro():
+    from engine.tu_vi.cross_school import sua_chu_in_sai
+
+    d = sua_chu_in_sai({"book_corpus_id": "tu-vi-dau-so-toan-thu-vu-tai-luc",
+                        "source_quote": "Hỏa Tinh thủ Mệnh vào Nhân cung, làm việc khó thành.",
+                        "viet_thuan": "Vũ Khúc-Thân = nhân cung.", "nguyen_van": None})
+    assert d["source_quote"] == "Hỏa Tinh thủ Mệnh vào Nhàn cung, làm việc khó thành. [bản in gõ “nhân cung”]"
+    assert d["viet_thuan"] == "Vũ Khúc-Thân = nhàn cung." and d["nguyen_van"] is None
+    khac = {"book_corpus_id": "tu-vi-ham-so", "source_quote": "hôn nhân cung", "viet_thuan": "nhân cung"}
+    assert sua_chu_in_sai(dict(khac)) == khac
+
+
+def test_loi_viet_khac_cua_can_chi_trong_sach():
+    """Sách viết "Tí", "Mẹo", "Quí": trước 23/12 máy bỏ qua, câu "ở Tí Sửu" bị coi là chỉ nói về Sửu."""
+    from engine.tu_vi.khop_la import KHONG_KHOP, doc_cau, khop
+
+    assert doc_cau("Tử Vi tại Tí, Thìn, Hợi là nhàn cung.")["chi"] == {0, 4, 11}
+    assert doc_cau("Tham Lang ở Mẹo Dậu")["chi"] == {3, 9}
+    assert doc_cau("người tuổi Quí")["tuoi_can"] == {"quy"}
+    kq, _ = khop(doc_cau("Thái Âm ở Tí Sửu thì đẹp."), {"vi_tri": {"thai_am": 0}}, "thai_am")
+    assert kq != KHONG_KHOP
+
+
+def test_meo_la_cach_lam_khong_phai_chi_mao():
+    from engine.tu_vi.khop_la import doc_cau
+
+    assert doc_cau("Mẹo cải thiện khi Cự Môn ở Nô Bộc?")["chi"] == set()
+    assert doc_cau("Thái Dương ở Mẹo thì rực rỡ")["chi"] == {3}
+    assert doc_cau("Tí Ngọ Mẹo Dậu")["chi"] == {0, 3, 6, 9}
+
+
+def test_tuoi_neu_them_khong_phai_dieu_kien():
+    """Câu nói chung, thêm "hợp với / nhất là / trừ… tuổi…" thì giữ cho mọi lá (sách ghi thì giữ)."""
+    from engine.tu_vi.khop_la import doc_cau
+
+    for cau in ("Thái Âm ở cung Hợi thì chức vị cao - hợp với người tuổi Tí sinh ban đêm.",
+                "Được phú quý, nhất là đối với bốn tuổi Giáp Canh Đinh Kỷ gặp Thất Sát thủ Mệnh.",
+                "Đồng Kỵ ở Tuất: rất xấu, trừ phi tuổi Đinh thì phú quý.",
+                "Bất đắc chí (trừ lệ đối với tuổi Bính Đinh thì giàu sang).",
+                "Ưa: Hóa Quyền (tuổi Quý), Hóa Lộc (tuổi Tân), Thái Dương miếu."):
+        yc = doc_cau(cau)
+        assert not yc["tuoi_can"] and not yc["tuoi_chi"], (cau, yc)
+    # câu hỏi và diễn nghĩa đi kèm lặp lại tuổi đã nêu thêm → vẫn không thành điều kiện
+    assert not doc_cau("Ở Hợi thì đẹp - hợp với người tuổi Tí. Thái Âm ở Hợi + tuổi Tí = quan lớn")["tuoi_chi"]
+    assert doc_cau("Thiên Đồng ở Tuất, người tuổi Đinh lại rất tốt.")["tuoi_can"] == {"dinh"}
+    assert doc_cau("Người tuổi Tân, Ất sinh nhân phúc khí long.")["tuoi_can"] == {"tan", "at"}
+
+
+def test_hai_sao_viet_tat_o_mot_chi_la_dong_cung():
+    from engine.tu_vi.khop_la import KHONG_KHOP, doc_cau, khop
+
+    yc = doc_cau("Đồng Kỵ ở Tuất: rất xấu trừ phi tuổi Đinh thì phú quý.")
+    chieu = {"vi_tri": {"thien_dong": 10, "hoa_ky": 2}}      # Hóa Kỵ ở Dần, chỉ chiếu về Tuất
+    cung = {"vi_tri": {"thien_dong": 10, "hoa_ky": 10}}
+    assert khop(yc, chieu, "thien_dong")[0] == KHONG_KHOP
+    assert khop(yc, cung, "thien_dong")[0] != KHONG_KHOP

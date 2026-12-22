@@ -34,9 +34,11 @@ KHOP, KHONG_KHOP, TUY_VAN, CHUA_RO = "khop", "khong_khop", "tuy_van", "chua_ro"
 
 IDX_TO_CHI = ["ty", "suu", "dan", "mao", "thin", "ti", "ngo", "mui", "than", "dau", "tuat", "hoi"]
 CHI_VN = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
-_CHI_IDX = {t: i for i, t in enumerate(CHI_VN)} | {"Tị": 5}
+# Lối viết khác trong sách miền Nam và bản in cũ: Tí = Tý, Tị = Tỵ, Quí = Quý ("Mẹo" xem _MEO_RE).
+_CHI_IDX = {t: i for i, t in enumerate(CHI_VN)} | {"Tí": 0, "Tị": 5}
 _CAN_MA = {"Giáp": "giap", "Ất": "at", "Bính": "binh", "Đinh": "dinh", "Mậu": "mau",
-           "Kỷ": "ky", "Canh": "canh", "Tân": "tan", "Nhâm": "nham", "Quý": "quy"}
+           "Kỷ": "ky", "Canh": "canh", "Tân": "tan", "Nhâm": "nham", "Quý": "quy",
+           "Quí": "quy"}
 
 TEN_VN = {
     "tu_vi": "Tử Vi", "thien_co": "Thiên Cơ", "thai_duong": "Thái Dương", "vu_khuc": "Vũ Khúc",
@@ -110,8 +112,21 @@ _CHI_ALT = "|".join(sorted(_CHI_IDX, key=len, reverse=True))
 _NOI = r"(?:\s*[,/\-–]\s*|\s+(?:hoặc|và|hay|với)\s+|\s+)"
 _DAY_CANCHI = rf"(?:{_CAN_ALT}|{_CHI_ALT})(?:{_NOI}(?:{_CAN_ALT}|{_CHI_ALT}))*"
 _TUOI_RE = re.compile(rf"(?<!\w)(?:[Nn]gười\s+)?(?:[Tt]uổi|[Ss]inh\s+năm|[Nn]ăm\s+sinh)\s+({_DAY_CANCHI})")
+# "Mẹo" chỉ là chi Mão khi đứng cạnh một chi khác hoặc sau chữ chỉ vị trí / tuổi; còn lại là "mẹo" (cách làm).
+_MEO_RE = re.compile(rf"(?:(?<=[Cc]ung )|(?<=[Ởở] )|(?<=[Tt]ại )|(?<=[Tt]uổi )|(?<=[Gg]iờ )|(?<=[Nn]ăm ))Mẹo(?!\w)"
+                     rf"|(?<!\w)Mẹo(?={_NOI}(?:{_CHI_ALT})(?!\w))"
+                     rf"|(?P<truoc>(?<!\w)(?:{_CHI_ALT}|{_CAN_ALT}){_NOI})Mẹo(?!\w)")
+# Tuổi nêu thêm vào một câu nói chung ("hợp với người tuổi…", "nhất là đối với tuổi…", "trừ… tuổi…",
+# "Hóa Lộc (tuổi Quý)") không phải điều kiện của câu: bỏ qua, không gạt câu.
+_TUOI_THEM_RE = re.compile(
+    r"(?:(?:hợp|tốt)\s+(?:với|cho)|nhất là|trừ(?:\s+(?:lệ|phi|phó))?|[Nn]goại lệ|\()\s*(?:đối với\s+)?(?:những\s+|các\s+)?"
+    r"(?:(?:hai|ba|bốn|[2-6])\s+)?" + _TUOI_RE.pattern.replace("(?<!\\w)", "", 1)
+    + rf"(?:\s*(?:,|và|hoặc)\s*tuổi\s+(?:{_DAY_CANCHI}))*")
+# Nhãn đầu câu của ca ví dụ: "a) Giáp Dần: Là tuổi…" (bản in có chỗ gõ "Đinh Ty"). Câu chỉ đúng cho đúng tuổi đó.
+_NHAN_TUOI_RE = re.compile(rf"\s*(?:[a-hđ]\)\s*)?({_CAN_ALT})\s+({_CHI_ALT}|Ty)\s*:")
 _LICH_RE = re.compile(rf"(?<!\w)(?:[Gg]iờ|[Tt]háng|[Nn]gày|[Nn]ăm)\s+(?:{_DAY_CANCHI})")
 _DAY_CHI_RE = re.compile(rf"(?<![\w§])(?:{_CHI_ALT})(?:{_NOI}(?:{_CHI_ALT}))*(?![\w§])")
+_O_CHI_RE = re.compile(rf"\s+(?:ở|tại|cư|đóng)\s+(?:cung\s+)?(?:{_CHI_ALT})(?!\w)")
 _MOT_CHI_RE = re.compile(rf"{_CHI_ALT}")
 
 _THOI_GIAN_RE = re.compile(
@@ -140,13 +155,29 @@ def doc_cau(chu: str) -> dict:
     t, n_tg = _TAC_GIA.subn("§", t)
     yc["tac_gia"] = n_tg > 0
 
+    them: set[str] = set()   # tuổi sách chỉ nêu thêm; câu hỏi / diễn nghĩa lặp lại "tuổi Tí" cũng không thành điều kiện
+
+    def _tuoi_them(m: re.Match) -> str:
+        them.update(re.findall(rf"{_CAN_ALT}|{_CHI_ALT}", m.group(0)))
+        return "§"
+
     def _tuoi(m: re.Match) -> str:
+        chac = re.match(r"[Nn]gười|[Ss]inh|[Nn]ăm", m.group(0))
         for tu in re.findall(rf"{_CAN_ALT}|{_CHI_ALT}", m.group(1)):
+            if tu in them and not chac:
+                continue
             if tu in _CAN_MA:
                 yc["tuoi_can"].add(_CAN_MA[tu])
             else:
                 yc["tuoi_chi"].add(IDX_TO_CHI[_CHI_IDX[tu]])
         return "§"
+    t = _MEO_RE.sub(lambda m: (m.group("truoc") or "") + "Mão", t)
+    nhan = _NHAN_TUOI_RE.match(t)
+    if nhan and not _NHAN_TUOI_RE.search(t, nhan.end()):   # nhiều nhãn trong một câu = bảng tra, không phải ca ví dụ
+        chi_nhan = "Tỵ" if nhan.group(2) == "Ty" else nhan.group(2)
+        yc["tuoi_cap"] = (_CAN_MA[nhan.group(1)], IDX_TO_CHI[_CHI_IDX[chi_nhan]])
+        t = "§" + t[nhan.end():]
+    t = _TUOI_THEM_RE.sub(_tuoi_them, t)
     t = _TUOI_RE.sub(_tuoi, t)
     t = _LICH_RE.sub("§", t)
 
@@ -166,7 +197,9 @@ def doc_cau(chu: str) -> dict:
 
     def _day(m: re.Match) -> str:
         tu = re.findall(_TAT_ALT, m.group(0))
-        yc["sao"].append({"nhom": [_TAT[x] for x in tu], "day": True})
+        # "Đồng Kỵ ở Tuất", "Sát Kình ở Ngọ": hai sao cùng đứng ở cung đó, không phải chiếu nhau.
+        yc["sao"].append({"nhom": [_TAT[x] for x in tu], "day": True,
+                          "mot_cung": len(tu) == 2 and bool(_O_CHI_RE.match(m.string, m.end()))})
         return "§"
     t = _DAY_TAT_RE.sub(_day, t)
 
@@ -209,6 +242,8 @@ def khop(yc: dict, la: dict, sao_chinh: str | None = None, chi_goc: int | None =
         return KHONG_KHOP, "câu dành cho " + ("nữ mệnh" if yc["gioi"] == "F" else "nam mệnh")
     if yc["thoi_gian"]:
         return TUY_VAN, "câu nói theo năm / vận, không thuộc phần lá số gốc"
+    if yc.get("tuoi_cap") and la.get("can") and la.get("chi") and (la["can"], la["chi"]) != yc["tuoi_cap"]:
+        return KHONG_KHOP, "câu nói về người tuổi khác"
     if yc["tuoi_can"]:
         if la.get("can") and la["can"] not in yc["tuoi_can"]:
             return KHONG_KHOP, "câu nói về người sinh năm có can khác"
@@ -265,6 +300,10 @@ def khop(yc: dict, la: dict, sao_chinh: str | None = None, chi_goc: int | None =
             if thieu and len(nh["nhom"]) == 2:
                 return KHONG_KHOP, (f"câu nói về bộ {ten_chinh} – {_ten(thieu[0])} đi cùng nhau; "
                                     f"lá này không có {_ten(thieu[0])} ở cùng cung hay cung chiếu")
+            if nh.get("mot_cung") and not any(m in _CHINH for m in cac[0]) \
+                    and not any(vi_tri.get(m, -1) % 12 == goc for m in cac[0] if m in vi_tri):
+                return KHONG_KHOP, (f"câu nói về {ten_chinh} và {_ten(cac[0])} cùng một cung; "
+                                    f"trên lá này {_ten(cac[0])} chỉ ở cung chiếu")
             if thieu:
                 chua_ro = chua_ro or "câu nói về một bộ nhiều sao, lá này chỉ có một phần"
             elif len(nh["nhom"]) == 2 and frozenset((sao_chinh, cac[0][0])) in _CAP_DONG_CUNG \

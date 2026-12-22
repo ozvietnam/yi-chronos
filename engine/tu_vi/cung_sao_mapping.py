@@ -10,7 +10,9 @@ Built 2026-06-10 Phase A2.
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -65,6 +67,15 @@ def invalidate_mapping_cache():
     _MAPPING_CACHE = None
 
 
+CORPUS_CU_THIEN_LUONG = "tu-vi-nghiem-ly-toan-thu-thien-luong"
+_TEN_CU = re.compile(r"(?:cụ|ông|thầy|tác giả|học phái|phái|theo)\s+Thiên Lương|Thiên Lương\s+tiên sinh", re.I)
+
+
+def nhac_sao_thien_luong(chu: str | None) -> bool:
+    """Câu có nhắc sao Thiên Lương không (bỏ các chỗ gọi tên cụ Thiên Lương). "Cơ Lương", "Dương Lương" vẫn tính."""
+    return "Lương" in _TEN_CU.sub("", unicodedata.normalize("NFC", chu or ""))
+
+
 def build_mapping() -> dict:
     """Build mapping: (star, palace) → list[(school, atom_id, section_id, confidence)].
 
@@ -78,7 +89,7 @@ def build_mapping() -> dict:
 
     rows = conn.execute("""
         SELECT
-            a.atom_id, a.section_id, a.subject_identifiers, a.confidence, a.founder_verified,
+            a.atom_id, a.section_id, a.subject_identifiers, a.confidence, a.founder_verified, a.source_quote,
             c.book_corpus_id as school
         FROM atomic_questions a
         JOIN chunks_v2 c ON c.chunk_id = a.chunk_id
@@ -115,6 +126,11 @@ def build_mapping() -> dict:
         else:
             stars, is_weak = (subj.get("star", []) or subj.get("sao", [])), 1
         palaces = subj.get("palace", []) or subj.get("cung", [])
+
+        # Cụ Thiên Lương (tác giả) trùng tên sao Thiên Lương: máy gắn thẻ sao cho câu chỉ nhắc tên cụ.
+        if r["school"] == CORPUS_CU_THIEN_LUONG and "thien_luong" in stars and not nhac_sao_thien_luong(r["source_quote"]):
+            stars = [x for x in stars if x != "thien_luong"]
+            primary = [x for x in (primary or []) if x != "thien_luong"]
 
         if not stars or not palaces:
             untagged += 1
