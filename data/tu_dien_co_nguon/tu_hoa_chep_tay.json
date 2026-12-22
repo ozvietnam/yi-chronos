@@ -1,0 +1,134 @@
+{
+ "ghi_chu": "Phần người chép bằng mắt từ ảnh trang cho lệnh `tu-hoa` (scripts/tu_dien_tu_vi.py). `sach`: bảng Tứ Hóa mà máy không rút được từ chữ theo trang. `da_xem_anh`: những chỗ máy rút được và đã mở ảnh trang để soát. `ghi_theo_sach`: điều cần biết khi dùng bản chép của một cuốn.",
+ "sach": {
+  "tu-vi-dau-so-tan-bien-phan-1": {
+   "ten": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang), phần 1",
+   "trang_pdf": [
+    16,
+    17
+   ],
+   "ly_do": "Sách kẻ bảng bốn cột Lộc, Quyền, Khoa, Kỵ; lớp chữ của tệp xếp lại theo cột nên máy đọc lẫn hàng.",
+   "can": {
+    "Giáp": [
+     "Liêm",
+     "Phá",
+     "Vũ",
+     "Dương"
+    ],
+    "Ất": [
+     "Cơ",
+     "Lương",
+     "Vi",
+     "Nguyệt"
+    ],
+    "Bính": [
+     "Đồng",
+     "Cơ",
+     "Xương",
+     "Liêm"
+    ],
+    "Đinh": [
+     "Nguyệt",
+     "Đồng",
+     "Cơ",
+     "Cự"
+    ],
+    "Mậu": [
+     "Tham",
+     "Nguyệt",
+     "Bật",
+     "Cơ"
+    ],
+    "Kỷ": [
+     "Vũ",
+     "Tham",
+     "Lương",
+     "Khúc"
+    ],
+    "Canh": [
+     "Nhật",
+     "Vũ",
+     "Âm",
+     "Đồng"
+    ],
+    "Tân": [
+     "Cự",
+     "Lương",
+     "Khúc",
+     "Xương"
+    ],
+    "Nhâm": [
+     "Lương",
+     "Vi",
+     "Phụ",
+     "Vũ"
+    ],
+    "Quý": [
+     "Phá",
+     "Cự",
+     "Âm",
+     "Tham"
+    ]
+   },
+   "ghi": "Can Tân: bản này in «Lương» ở cột Quyền, mọi cuốn khác ghi Thái Dương; nhiều phần là lỗi đánh máy của bản điện tử, chưa có bản in giấy để so. Hàng Nhâm và Quý nằm đầu trang 17."
+  }
+ },
+ "da_xem_anh": [
+  {
+   "sach": "tuvidauso-zh",
+   "trang_pdf": 85,
+   "do_phan_giai": 300,
+   "can": [
+    "Giáp",
+    "Ất",
+    "Bính",
+    "Đinh",
+    "Mậu",
+    "Kỷ",
+    "Canh",
+    "Tân",
+    "Nhâm",
+    "Quý"
+   ],
+   "ket_qua": "Máy đọc đúng cả mười câu. Bản này in «庚日武同阴» (Khoa là Thiên Đồng, Kỵ là Thái Âm) và «壬梁紫府武» (Khoa là Thiên Phủ)."
+  },
+  {
+   "sach": "tu-vi-dau-so-quyen-thuong-menh-ly",
+   "trang_pdf": 185,
+   "do_phan_giai": 130,
+   "can": [
+    "Giáp",
+    "Mậu",
+    "Tân",
+    "Canh",
+    "Nhâm"
+   ],
+   "ket_qua": "Máy đọc đúng chữ sách in. Sách in «Giáng» ở can Giáp (chỗ của Dương), «Hựu» ở can Mậu (Hữu Bật), «Vũ» ở cột Khoa của can Tân (các cuốn khác ghi Khúc)."
+  },
+  {
+   "sach": "tu-vi-dau-so-tan-bien-phan-1",
+   "trang_pdf": [
+    16,
+    17
+   ],
+   "do_phan_giai": 110,
+   "can": [
+    "Giáp",
+    "Ất",
+    "Bính",
+    "Đinh",
+    "Mậu",
+    "Kỷ",
+    "Canh",
+    "Tân",
+    "Nhâm",
+    "Quý"
+   ],
+   "ket_qua": "Chép cả bảng bằng mắt."
+  }
+ ],
+ "ghi_theo_sach": {
+  "tu-vi-dau-so-quyen-thuong-menh-ly": "Trang 185 có ba chỗ in lạ (đã xem ảnh): «Giáng» ở can Giáp nên máy không rút được can này; «Hựu» đọc là Hữu Bật; can Tân in «Vũ» ở cột Khoa.",
+  "thiet-ban-than-so-gg": "Sách Thiết Bản chép lại bài quyết của Tử Vi; chữ là máy đọc bản quét có nhiều chỗ nhòe, chỉ rút được 7 can, chưa xem ảnh."
+ }
+}

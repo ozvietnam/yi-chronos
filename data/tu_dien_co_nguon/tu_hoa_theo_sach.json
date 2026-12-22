@@ -1,0 +1,5385 @@
+{
+ "khuon": "tu_hoa_theo_sach_v1",
+ "ghi_chu": "Máy rút từ chữ theo trang (scripts/tu_dien_tu_vi.py tu-hoa): chỗ nào ghi một can kèm bốn sao hoá theo thứ tự Lộc, Quyền, Khoa, Kỵ. Trang (hoặc hai trang liền nhau) nêu từ sáu can trở lên tính là một lần chép cả bảng. `chu` là đúng cụm chữ máy bắt được, để soát. Sách bản quét thì chữ là máy đọc: chỗ nào quan trọng phải mở ảnh trang; các chỗ đã mở ảnh ghi ở `da_xem_anh`. Bảng kẻ ô thì chép bằng mắt (`kieu` = chep_tay, nguồn ở tu_hoa_chep_tay.json). Sách không có tên ở đây chưa chắc là không chép bảng: có thể sách ghi tên sao đầy đủ thành câu văn, máy không bắt. Bảng máy chỉ để so, tệp này không sửa máy. Chỗ khác nhau có khi là hai phái nói khác nhau, có khi là sách in sai: tệp này chỉ ghi sách chép gì, không phân xử.",
+ "thu_tu_hoa": [
+  "Lộc",
+  "Quyền",
+  "Khoa",
+  "Kỵ"
+ ],
+ "bang_may": {
+  "Giáp": [
+   "Liêm Trinh",
+   "Phá Quân",
+   "Vũ Khúc",
+   "Thái Dương"
+  ],
+  "Ất": [
+   "Thiên Cơ",
+   "Thiên Lương",
+   "Tử Vi",
+   "Thái Âm"
+  ],
+  "Bính": [
+   "Thiên Đồng",
+   "Thiên Cơ",
+   "Văn Xương",
+   "Liêm Trinh"
+  ],
+  "Đinh": [
+   "Thái Âm",
+   "Thiên Đồng",
+   "Thiên Cơ",
+   "Cự Môn"
+  ],
+  "Mậu": [
+   "Tham Lang",
+   "Thái Âm",
+   "Hữu Bật",
+   "Thiên Cơ"
+  ],
+  "Kỷ": [
+   "Vũ Khúc",
+   "Tham Lang",
+   "Thiên Lương",
+   "Văn Khúc"
+  ],
+  "Canh": [
+   "Thái Dương",
+   "Vũ Khúc",
+   "Thái Âm",
+   "Thiên Đồng"
+  ],
+  "Tân": [
+   "Cự Môn",
+   "Thái Dương",
+   "Văn Khúc",
+   "Văn Xương"
+  ],
+  "Nhâm": [
+   "Thiên Lương",
+   "Tử Vi",
+   "Tả Phù",
+   "Vũ Khúc"
+  ],
+  "Quý": [
+   "Phá Quân",
+   "Cự Môn",
+   "Thái Âm",
+   "Tham Lang"
+  ]
+ },
+ "theo_can": {
+  "Giáp": [
+   {
+    "sao": [
+     "Liêm Trinh",
+     "Phá Quân",
+     "Vũ Khúc",
+     "Thái Dương"
+    ],
+    "giong_may": true,
+    "sach": [
+     {
+      "sach": "10-v-f8688333",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+      "trang_pdf": [
+       37
+      ]
+     },
+     {
+      "sach": "kham-thien-tu-hoa-so-cap-chien-nguyen",
+      "trang_pdf": [
+       8
+      ]
+     },
+     {
+      "sach": "so-tu-vi-kinh-nghiem-thuong",
+      "trang_pdf": [
+       14
+      ]
+     },
+     {
+      "sach": "so-tu-vi-nghiem-quyen-thuong",
+      "trang_pdf": [
+       14
+      ]
+     },
+     {
+      "sach": "tam-hop-phai-quyen-1",
+      "trang_pdf": [
+       66
+      ]
+     },
+     {
+      "sach": "tap-chi-khhb-truoc-1975",
+      "trang_pdf": [
+       359
+      ]
+     },
+     {
+      "sach": "thiet-ban-than-so-gg",
+      "trang_pdf": [
+       12
+      ]
+     },
+     {
+      "sach": "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+      "trang_pdf": [
+       4
+      ]
+     },
+     {
+      "sach": "tu-vi-ao-bi",
+      "trang_pdf": [
+       86
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-tan-bien-phan-1",
+      "trang_pdf": [
+       16,
+       17
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-tinh-hoa-tap-thanh",
+      "trang_pdf": [
+       38
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-toan-thu-2-1",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-hoan-toan-khoa-hoc-tap-1",
+      "trang_pdf": [
+       214
+      ]
+     },
+     {
+      "sach": "tu-vi-hoan-toan-khoa-hoc-tap-2",
+      "trang_pdf": [
+       31
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-cuthienluong",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-tinh-dien",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-thuc-hanh",
+      "trang_pdf": [
+       20
+      ]
+     },
+     {
+      "sach": "tu-vi-tru-me-tin",
+      "trang_pdf": [
+       28
+      ]
+     },
+     {
+      "sach": "tuvidauso-zh",
+      "trang_pdf": [
+       85
+      ]
+     },
+     {
+      "sach": "tuvidausotoanthu-ban-full-dich",
+      "trang_pdf": [
+       143
+      ]
+     }
+    ]
+   }
+  ],
+  "Ất": [
+   {
+    "sao": [
+     "Thiên Cơ",
+     "Thiên Lương",
+     "Tử Vi",
+     "Thái Âm"
+    ],
+    "giong_may": true,
+    "sach": [
+     {
+      "sach": "10-v-f8688333",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+      "trang_pdf": [
+       37
+      ]
+     },
+     {
+      "sach": "kham-thien-tu-hoa-so-cap-chien-nguyen",
+      "trang_pdf": [
+       8
+      ]
+     },
+     {
+      "sach": "so-tu-vi-kinh-nghiem-thuong",
+      "trang_pdf": [
+       14
+      ]
+     },
+     {
+      "sach": "so-tu-vi-nghiem-quyen-thuong",
+      "trang_pdf": [
+       14
+      ]
+     },
+     {
+      "sach": "tam-hop-phai-quyen-1",
+      "trang_pdf": [
+       66
+      ]
+     },
+     {
+      "sach": "tap-chi-khhb-truoc-1975",
+      "trang_pdf": [
+       359
+      ]
+     },
+     {
+      "sach": "thiet-ban-than-so-gg",
+      "trang_pdf": [
+       12
+      ]
+     },
+     {
+      "sach": "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+      "trang_pdf": [
+       4
+      ]
+     },
+     {
+      "sach": "tu-vi-ao-bi",
+      "trang_pdf": [
+       86
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-quyen-thuong-menh-ly",
+      "trang_pdf": [
+       185
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-tan-bien-phan-1",
+      "trang_pdf": [
+       16,
+       17
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-tinh-hoa-tap-thanh",
+      "trang_pdf": [
+       38
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-toan-thu-2-1",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-cuthienluong",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-tinh-dien",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-tru-me-tin",
+      "trang_pdf": [
+       28
+      ]
+     },
+     {
+      "sach": "tuvidauso-zh",
+      "trang_pdf": [
+       85
+      ]
+     },
+     {
+      "sach": "tuvidausotoanthu-ban-full-dich",
+      "trang_pdf": [
+       143
+      ]
+     }
+    ]
+   }
+  ],
+  "Bính": [
+   {
+    "sao": [
+     "Thiên Đồng",
+     "Thiên Cơ",
+     "Văn Xương",
+     "Liêm Trinh"
+    ],
+    "giong_may": true,
+    "sach": [
+     {
+      "sach": "10-v-f8688333",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+      "trang_pdf": [
+       37
+      ]
+     },
+     {
+      "sach": "kham-thien-tu-hoa-so-cap-chien-nguyen",
+      "trang_pdf": [
+       8
+      ]
+     },
+     {
+      "sach": "so-tu-vi-kinh-nghiem-thuong",
+      "trang_pdf": [
+       14
+      ]
+     },
+     {
+      "sach": "so-tu-vi-nghiem-quyen-thuong",
+      "trang_pdf": [
+       14
+      ]
+     },
+     {
+      "sach": "tam-hop-phai-quyen-1",
+      "trang_pdf": [
+       66
+      ]
+     },
+     {
+      "sach": "tap-chi-khhb-truoc-1975",
+      "trang_pdf": [
+       359
+      ]
+     },
+     {
+      "sach": "thiet-ban-than-so-gg",
+      "trang_pdf": [
+       12
+      ]
+     },
+     {
+      "sach": "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+      "trang_pdf": [
+       4
+      ]
+     },
+     {
+      "sach": "tu-vi-ao-bi",
+      "trang_pdf": [
+       86
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-quyen-thuong-menh-ly",
+      "trang_pdf": [
+       185
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-tan-bien-phan-1",
+      "trang_pdf": [
+       16,
+       17
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-toan-thu-2-1",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-hoan-toan-khoa-hoc-tap-2",
+      "trang_pdf": [
+       31
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-cuthienluong",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-tinh-dien",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-thuc-hanh",
+      "trang_pdf": [
+       20
+      ]
+     },
+     {
+      "sach": "tu-vi-tru-me-tin",
+      "trang_pdf": [
+       28
+      ]
+     },
+     {
+      "sach": "tuvidauso-zh",
+      "trang_pdf": [
+       85
+      ]
+     },
+     {
+      "sach": "tuvidausotoanthu-ban-full-dich",
+      "trang_pdf": [
+       143
+      ]
+     }
+    ]
+   }
+  ],
+  "Đinh": [
+   {
+    "sao": [
+     "Thái Âm",
+     "Thiên Đồng",
+     "Thiên Cơ",
+     "Cự Môn"
+    ],
+    "giong_may": true,
+    "sach": [
+     {
+      "sach": "10-v-f8688333",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+      "trang_pdf": [
+       37
+      ]
+     },
+     {
+      "sach": "kham-thien-tu-hoa-so-cap-chien-nguyen",
+      "trang_pdf": [
+       8
+      ]
+     },
+     {
+      "sach": "so-tu-vi-kinh-nghiem-thuong",
+      "trang_pdf": [
+       14
+      ]
+     },
+     {
+      "sach": "so-tu-vi-nghiem-quyen-thuong",
+      "trang_pdf": [
+       14
+      ]
+     },
+     {
+      "sach": "tam-hop-phai-quyen-1",
+      "trang_pdf": [
+       66
+      ]
+     },
+     {
+      "sach": "tap-chi-khhb-truoc-1975",
+      "trang_pdf": [
+       359
+      ]
+     },
+     {
+      "sach": "thiet-ban-than-so-gg",
+      "trang_pdf": [
+       12
+      ]
+     },
+     {
+      "sach": "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+      "trang_pdf": [
+       4
+      ]
+     },
+     {
+      "sach": "tu-vi-ao-bi",
+      "trang_pdf": [
+       86
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-quyen-thuong-menh-ly",
+      "trang_pdf": [
+       185
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-tan-bien-phan-1",
+      "trang_pdf": [
+       16,
+       17
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-toan-thu-2-1",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-hoan-toan-khoa-hoc-tap-1",
+      "trang_pdf": [
+       214
+      ]
+     },
+     {
+      "sach": "tu-vi-hoan-toan-khoa-hoc-tap-2",
+      "trang_pdf": [
+       31
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-cuthienluong",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-tinh-dien",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-thuc-hanh",
+      "trang_pdf": [
+       20
+      ]
+     },
+     {
+      "sach": "tu-vi-tru-me-tin",
+      "trang_pdf": [
+       28
+      ]
+     },
+     {
+      "sach": "tuvidauso-zh",
+      "trang_pdf": [
+       85
+      ]
+     },
+     {
+      "sach": "tuvidausotoanthu-ban-full-dich",
+      "trang_pdf": [
+       143
+      ]
+     }
+    ]
+   }
+  ],
+  "Mậu": [
+   {
+    "sao": [
+     "Tham Lang",
+     "Thái Âm",
+     "Hữu Bật",
+     "Thiên Cơ"
+    ],
+    "giong_may": true,
+    "sach": [
+     {
+      "sach": "10-v-f8688333",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+      "trang_pdf": [
+       37
+      ]
+     },
+     {
+      "sach": "kham-thien-tu-hoa-so-cap-chien-nguyen",
+      "trang_pdf": [
+       8
+      ]
+     },
+     {
+      "sach": "so-tu-vi-kinh-nghiem-thuong",
+      "trang_pdf": [
+       14
+      ]
+     },
+     {
+      "sach": "so-tu-vi-nghiem-quyen-thuong",
+      "trang_pdf": [
+       14
+      ]
+     },
+     {
+      "sach": "tap-chi-khhb-truoc-1975",
+      "trang_pdf": [
+       359
+      ]
+     },
+     {
+      "sach": "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+      "trang_pdf": [
+       4
+      ]
+     },
+     {
+      "sach": "tu-vi-ao-bi",
+      "trang_pdf": [
+       86
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-quyen-thuong-menh-ly",
+      "trang_pdf": [
+       185
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-tan-bien-phan-1",
+      "trang_pdf": [
+       16,
+       17
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-tinh-hoa-tap-thanh",
+      "trang_pdf": [
+       38
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-toan-thu-2-1",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-hoan-toan-khoa-hoc-tap-1",
+      "trang_pdf": [
+       190
+      ]
+     },
+     {
+      "sach": "tu-vi-hoan-toan-khoa-hoc-tap-2",
+      "trang_pdf": [
+       31
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-cuthienluong",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-tinh-dien",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-tru-me-tin",
+      "trang_pdf": [
+       28
+      ]
+     },
+     {
+      "sach": "tuvidauso-zh",
+      "trang_pdf": [
+       85
+      ]
+     },
+     {
+      "sach": "tuvidausotoanthu-ban-full-dich",
+      "trang_pdf": [
+       143,
+       356
+      ]
+     }
+    ]
+   },
+   {
+    "sao": [
+     "Tham Lang",
+     "Thái Âm",
+     "Thái Dương",
+     "Thiên Cơ"
+    ],
+    "giong_may": false,
+    "sach": [
+     {
+      "sach": "tam-hop-phai-quyen-1",
+      "trang_pdf": [
+       66
+      ]
+     }
+    ]
+   }
+  ],
+  "Kỷ": [
+   {
+    "sao": [
+     "Vũ Khúc",
+     "Tham Lang",
+     "Thiên Lương",
+     "Văn Khúc"
+    ],
+    "giong_may": true,
+    "sach": [
+     {
+      "sach": "10-v-f8688333",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+      "trang_pdf": [
+       37
+      ]
+     },
+     {
+      "sach": "kham-thien-tu-hoa-so-cap-chien-nguyen",
+      "trang_pdf": [
+       8
+      ]
+     },
+     {
+      "sach": "so-tu-vi-kinh-nghiem-thuong",
+      "trang_pdf": [
+       15
+      ]
+     },
+     {
+      "sach": "so-tu-vi-nghiem-quyen-thuong",
+      "trang_pdf": [
+       15
+      ]
+     },
+     {
+      "sach": "tam-hop-phai-quyen-1",
+      "trang_pdf": [
+       66
+      ]
+     },
+     {
+      "sach": "tap-chi-khhb-truoc-1975",
+      "trang_pdf": [
+       359
+      ]
+     },
+     {
+      "sach": "thiet-ban-than-so-gg",
+      "trang_pdf": [
+       12
+      ]
+     },
+     {
+      "sach": "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+      "trang_pdf": [
+       4
+      ]
+     },
+     {
+      "sach": "tu-vi-ao-bi",
+      "trang_pdf": [
+       86
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-quyen-thuong-menh-ly",
+      "trang_pdf": [
+       185
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-tan-bien-phan-1",
+      "trang_pdf": [
+       16,
+       17
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-tinh-hoa-tap-thanh",
+      "trang_pdf": [
+       38
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-toan-thu-2-1",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-hoan-toan-khoa-hoc-tap-1",
+      "trang_pdf": [
+       190,
+       214
+      ]
+     },
+     {
+      "sach": "tu-vi-hoan-toan-khoa-hoc-tap-2",
+      "trang_pdf": [
+       31
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-cuthienluong",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-tinh-dien",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-thuc-hanh",
+      "trang_pdf": [
+       20
+      ]
+     },
+     {
+      "sach": "tu-vi-tru-me-tin",
+      "trang_pdf": [
+       28
+      ]
+     },
+     {
+      "sach": "tuvidauso-zh",
+      "trang_pdf": [
+       85
+      ]
+     },
+     {
+      "sach": "tuvidausotoanthu-ban-full-dich",
+      "trang_pdf": [
+       143,
+       356
+      ]
+     }
+    ]
+   }
+  ],
+  "Canh": [
+   {
+    "sao": [
+     "Thái Dương",
+     "Vũ Khúc",
+     "Thái Âm",
+     "Thiên Đồng"
+    ],
+    "giong_may": true,
+    "sach": [
+     {
+      "sach": "10-v-f8688333",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+      "trang_pdf": [
+       37
+      ]
+     },
+     {
+      "sach": "kham-thien-tu-hoa-so-cap-chien-nguyen",
+      "trang_pdf": [
+       8
+      ]
+     },
+     {
+      "sach": "so-tu-vi-kinh-nghiem-thuong",
+      "trang_pdf": [
+       15
+      ]
+     },
+     {
+      "sach": "so-tu-vi-nghiem-quyen-thuong",
+      "trang_pdf": [
+       15
+      ]
+     },
+     {
+      "sach": "tap-chi-khhb-truoc-1975",
+      "trang_pdf": [
+       359
+      ]
+     },
+     {
+      "sach": "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+      "trang_pdf": [
+       4
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-quyen-thuong-menh-ly",
+      "trang_pdf": [
+       185
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-tan-bien-phan-1",
+      "trang_pdf": [
+       16,
+       17
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-toan-thu-2-1",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-hoan-toan-khoa-hoc-tap-1",
+      "trang_pdf": [
+       190,
+       214
+      ]
+     },
+     {
+      "sach": "tu-vi-tru-me-tin",
+      "trang_pdf": [
+       28
+      ]
+     },
+     {
+      "sach": "tuvidausotoanthu-ban-full-dich",
+      "trang_pdf": [
+       143,
+       356
+      ]
+     }
+    ]
+   },
+   {
+    "sao": [
+     "Thái Dương",
+     "Vũ Khúc",
+     "Thiên Đồng",
+     "Thái Âm"
+    ],
+    "giong_may": false,
+    "sach": [
+     {
+      "sach": "thiet-ban-than-so-gg",
+      "trang_pdf": [
+       12
+      ]
+     },
+     {
+      "sach": "tu-vi-ao-bi",
+      "trang_pdf": [
+       86
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-cuthienluong",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-tinh-dien",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-thuc-hanh",
+      "trang_pdf": [
+       20
+      ]
+     },
+     {
+      "sach": "tu-vi-tru-me-tin",
+      "trang_pdf": [
+       28
+      ]
+     },
+     {
+      "sach": "tuvidauso-zh",
+      "trang_pdf": [
+       85
+      ]
+     }
+    ]
+   },
+   {
+    "sao": [
+     "Thái Dương",
+     "Vũ Khúc",
+     "Thiên Phủ",
+     "Thiên Đồng"
+    ],
+    "giong_may": false,
+    "sach": [
+     {
+      "sach": "tam-hop-phai-quyen-1",
+      "trang_pdf": [
+       66
+      ]
+     }
+    ]
+   }
+  ],
+  "Tân": [
+   {
+    "sao": [
+     "Cự Môn",
+     "Thái Dương",
+     "Văn Khúc",
+     "Văn Xương"
+    ],
+    "giong_may": true,
+    "sach": [
+     {
+      "sach": "10-v-f8688333",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+      "trang_pdf": [
+       37
+      ]
+     },
+     {
+      "sach": "kham-thien-tu-hoa-so-cap-chien-nguyen",
+      "trang_pdf": [
+       8
+      ]
+     },
+     {
+      "sach": "tam-hop-phai-quyen-1",
+      "trang_pdf": [
+       66
+      ]
+     },
+     {
+      "sach": "tap-chi-khhb-truoc-1975",
+      "trang_pdf": [
+       359
+      ]
+     },
+     {
+      "sach": "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+      "trang_pdf": [
+       4
+      ]
+     },
+     {
+      "sach": "tu-vi-ao-bi",
+      "trang_pdf": [
+       86
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-tinh-hoa-tap-thanh",
+      "trang_pdf": [
+       38
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-toan-thu-2-1",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-hoan-toan-khoa-hoc-tap-1",
+      "trang_pdf": [
+       190,
+       214
+      ]
+     },
+     {
+      "sach": "tu-vi-hoan-toan-khoa-hoc-tap-2",
+      "trang_pdf": [
+       31
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-cuthienluong",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-tinh-dien",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-tru-me-tin",
+      "trang_pdf": [
+       28
+      ]
+     },
+     {
+      "sach": "tuvidauso-zh",
+      "trang_pdf": [
+       85
+      ]
+     },
+     {
+      "sach": "tuvidausotoanthu-ban-full-dich",
+      "trang_pdf": [
+       143,
+       356
+      ]
+     }
+    ]
+   },
+   {
+    "sao": [
+     "Thiên Cơ",
+     "Thái Dương",
+     "Văn Khúc",
+     "Văn Xương"
+    ],
+    "giong_may": false,
+    "sach": [
+     {
+      "sach": "so-tu-vi-kinh-nghiem-thuong",
+      "trang_pdf": [
+       15
+      ]
+     },
+     {
+      "sach": "so-tu-vi-nghiem-quyen-thuong",
+      "trang_pdf": [
+       15
+      ]
+     }
+    ]
+   },
+   {
+    "sao": [
+     "Cự Môn",
+     "Thái Dương",
+     "Vũ Khúc",
+     "Văn Xương"
+    ],
+    "giong_may": false,
+    "sach": [
+     {
+      "sach": "tu-vi-dau-so-quyen-thuong-menh-ly",
+      "trang_pdf": [
+       185
+      ]
+     }
+    ]
+   },
+   {
+    "sao": [
+     "Cự Môn",
+     "Thiên Lương",
+     "Văn Khúc",
+     "Văn Xương"
+    ],
+    "giong_may": false,
+    "sach": [
+     {
+      "sach": "tu-vi-dau-so-tan-bien-phan-1",
+      "trang_pdf": [
+       16,
+       17
+      ]
+     }
+    ]
+   }
+  ],
+  "Nhâm": [
+   {
+    "sao": [
+     "Thiên Lương",
+     "Tử Vi",
+     "Tả Phù",
+     "Vũ Khúc"
+    ],
+    "giong_may": true,
+    "sach": [
+     {
+      "sach": "10-v-f8688333",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+      "trang_pdf": [
+       37
+      ]
+     },
+     {
+      "sach": "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+      "trang_pdf": [
+       4
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-quyen-thuong-menh-ly",
+      "trang_pdf": [
+       185
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-tan-bien-phan-1",
+      "trang_pdf": [
+       16,
+       17
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-tinh-hoa-tap-thanh",
+      "trang_pdf": [
+       38
+      ]
+     },
+     {
+      "sach": "tu-vi-hoan-toan-khoa-hoc-tap-1",
+      "trang_pdf": [
+       190,
+       214
+      ]
+     },
+     {
+      "sach": "tu-vi-hoan-toan-khoa-hoc-tap-2",
+      "trang_pdf": [
+       31
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-cuthienluong",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-tinh-dien",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-tru-me-tin",
+      "trang_pdf": [
+       28
+      ]
+     }
+    ]
+   },
+   {
+    "sao": [
+     "Thiên Lương",
+     "Tử Vi",
+     "Thiên Phủ",
+     "Vũ Khúc"
+    ],
+    "giong_may": false,
+    "sach": [
+     {
+      "sach": "so-tu-vi-kinh-nghiem-thuong",
+      "trang_pdf": [
+       15
+      ]
+     },
+     {
+      "sach": "so-tu-vi-nghiem-quyen-thuong",
+      "trang_pdf": [
+       15
+      ]
+     },
+     {
+      "sach": "tam-hop-phai-quyen-1",
+      "trang_pdf": [
+       66
+      ]
+     },
+     {
+      "sach": "tap-chi-khhb-truoc-1975",
+      "trang_pdf": [
+       359
+      ]
+     },
+     {
+      "sach": "thiet-ban-than-so-gg",
+      "trang_pdf": [
+       12
+      ]
+     },
+     {
+      "sach": "tu-vi-ao-bi",
+      "trang_pdf": [
+       86
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-toan-thu-2-1",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-thuc-hanh",
+      "trang_pdf": [
+       20
+      ]
+     },
+     {
+      "sach": "tuvidauso-zh",
+      "trang_pdf": [
+       85
+      ]
+     },
+     {
+      "sach": "tuvidausotoanthu-ban-full-dich",
+      "trang_pdf": [
+       143,
+       356
+      ]
+     }
+    ]
+   }
+  ],
+  "Quý": [
+   {
+    "sao": [
+     "Phá Quân",
+     "Cự Môn",
+     "Thái Âm",
+     "Tham Lang"
+    ],
+    "giong_may": true,
+    "sach": [
+     {
+      "sach": "10-v-f8688333",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+      "trang_pdf": [
+       37
+      ]
+     },
+     {
+      "sach": "tam-hop-phai-quyen-1",
+      "trang_pdf": [
+       66
+      ]
+     },
+     {
+      "sach": "tap-chi-khhb-truoc-1975",
+      "trang_pdf": [
+       359
+      ]
+     },
+     {
+      "sach": "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+      "trang_pdf": [
+       4
+      ]
+     },
+     {
+      "sach": "tu-vi-ao-bi",
+      "trang_pdf": [
+       86
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-quyen-thuong-menh-ly",
+      "trang_pdf": [
+       185
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-tan-bien-phan-1",
+      "trang_pdf": [
+       16,
+       17
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-tinh-hoa-tap-thanh",
+      "trang_pdf": [
+       38
+      ]
+     },
+     {
+      "sach": "tu-vi-dau-so-toan-thu-2-1",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-hoan-toan-khoa-hoc-tap-1",
+      "trang_pdf": [
+       190,
+       214
+      ]
+     },
+     {
+      "sach": "tu-vi-hoan-toan-khoa-hoc-tap-2",
+      "trang_pdf": [
+       31
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-cuthienluong",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-nghiem-ly-tinh-dien",
+      "trang_pdf": [
+       null
+      ]
+     },
+     {
+      "sach": "tu-vi-thuc-hanh",
+      "trang_pdf": [
+       20
+      ]
+     },
+     {
+      "sach": "tu-vi-tru-me-tin",
+      "trang_pdf": [
+       28
+      ]
+     },
+     {
+      "sach": "tuvidauso-zh",
+      "trang_pdf": [
+       85
+      ]
+     },
+     {
+      "sach": "tuvidausotoanthu-ban-full-dich",
+      "trang_pdf": [
+       143,
+       356
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tong": {
+  "sach_co_chep_ca_bang": 22,
+  "sach_chi_nhac_le": 4,
+  "nhac_le_bo_vi_khong_trung_cach_nao": 9,
+  "can_moi_sach_chep_nhu_nhau": [
+   "Giáp",
+   "Ất",
+   "Bính",
+   "Đinh",
+   "Kỷ",
+   "Quý"
+  ],
+  "can_co_nhieu_cach_chep": {
+   "Mậu": 2,
+   "Canh": 3,
+   "Tân": 4,
+   "Nhâm": 2
+  }
+ },
+ "da_xem_anh": [
+  {
+   "sach": "tuvidauso-zh",
+   "trang_pdf": 85,
+   "do_phan_giai": 300,
+   "can": [
+    "Giáp",
+    "Ất",
+    "Bính",
+    "Đinh",
+    "Mậu",
+    "Kỷ",
+    "Canh",
+    "Tân",
+    "Nhâm",
+    "Quý"
+   ],
+   "ket_qua": "Máy đọc đúng cả mười câu. Bản này in «庚日武同阴» (Khoa là Thiên Đồng, Kỵ là Thái Âm) và «壬梁紫府武» (Khoa là Thiên Phủ)."
+  },
+  {
+   "sach": "tu-vi-dau-so-quyen-thuong-menh-ly",
+   "trang_pdf": 185,
+   "do_phan_giai": 130,
+   "can": [
+    "Giáp",
+    "Mậu",
+    "Tân",
+    "Canh",
+    "Nhâm"
+   ],
+   "ket_qua": "Máy đọc đúng chữ sách in. Sách in «Giáng» ở can Giáp (chỗ của Dương), «Hựu» ở can Mậu (Hữu Bật), «Vũ» ở cột Khoa của can Tân (các cuốn khác ghi Khúc)."
+  },
+  {
+   "sach": "tu-vi-dau-so-tan-bien-phan-1",
+   "trang_pdf": [
+    16,
+    17
+   ],
+   "do_phan_giai": 110,
+   "can": [
+    "Giáp",
+    "Ất",
+    "Bính",
+    "Đinh",
+    "Mậu",
+    "Kỷ",
+    "Canh",
+    "Tân",
+    "Nhâm",
+    "Quý"
+   ],
+   "ket_qua": "Chép cả bảng bằng mắt."
+  }
+ ],
+ "sach": {
+  "10-v-f8688333": {
+   "ten": "大德山人-紫微斗数精成（上下编）",
+   "nguon_chu": "lop_chu",
+   "bang": [
+    {
+     "trang_pdf": null,
+     "kieu": "han",
+     "so_can": 10
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "甲廉破武阳"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "乙机梁紫阴"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "丙同机昌廉"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "丁阴同机巨"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "戊贪阴右机"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "己武贪梁曲"
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thái Âm",
+       "Thiên Đồng"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "庚阳武阴同"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "辛巨阳曲昌"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Tả Phù",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "壬梁紫左武"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "癸破巨阴贪"
+     }
+    ]
+   },
+   "nhac_le": []
+  },
+  "dau-so-tinh-thanh-phan-1-tap-1": {
+   "ten": "Dau so tinh thanh phan 1 (tap 1)",
+   "nguon_chu": "lop_chu",
+   "bang": [
+    {
+     "trang_pdf": 37,
+     "kieu": "han",
+     "so_can": 10
+    },
+    {
+     "trang_pdf": 37,
+     "kieu": "viet",
+     "so_can": 10
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       37
+      ],
+      "chu": "甲廉破武阳"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       37
+      ],
+      "chu": "乙机梁紫阴"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       37
+      ],
+      "chu": "丙同机昌廉"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       37
+      ],
+      "chu": "丁阴同机巨"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       37
+      ],
+      "chu": "戊贪阴右机"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       37
+      ],
+      "chu": "己武贪梁曲"
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thái Âm",
+       "Thiên Đồng"
+      ],
+      "trang_pdf": [
+       37
+      ],
+      "chu": "庚阳武阴同"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       37
+      ],
+      "chu": "辛巨阳曲昌"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Tả Phù",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       37
+      ],
+      "chu": "壬梁紫左武"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       37
+      ],
+      "chu": "癸破巨阴贪"
+     }
+    ]
+   },
+   "nhac_le": []
+  },
+  "kham-thien-tu-hoa-so-cap-chien-nguyen": {
+   "ten": "Khâm Thiên Tứ Hóa Sơ Cấp Chiến Nguyễn",
+   "nguon_chu": "lop_chu",
+   "bang": [
+    {
+     "trang_pdf": 8,
+     "kieu": "viet",
+     "so_can": 8
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       8
+      ],
+      "chu": "Giáp Liêm Phá vũ dương"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       8
+      ],
+      "chu": "Ất cơ lương tử âm"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       8
+      ],
+      "chu": "Bính đồng cơ xương liêm"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       8
+      ],
+      "chu": "Đinh âm đồng cơ cự"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       8
+      ],
+      "chu": "Mậu tham âm hữu cơ"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       8
+      ],
+      "chu": "Kỷ Vũ Tham lương khúc"
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thái Âm",
+       "Thiên Đồng"
+      ],
+      "trang_pdf": [
+       8
+      ],
+      "chu": "Canh dương vũ âm đồng"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       8
+      ],
+      "chu": "Tân cự dương khúc xương"
+     }
+    ]
+   },
+   "nhac_le": [
+    {
+     "trang_pdf": 9,
+     "kieu": "viet",
+     "can": "Nhâm",
+     "sao": [
+      "Thiên Lương",
+      "Tử Vi",
+      "Tả Phù",
+      "Vũ Khúc"
+     ],
+     "chu": "Nhâm lương tử Tả vũ"
+    }
+   ]
+  },
+  "so-tu-vi-kinh-nghiem-thuong": {
+   "ten": "SO TU VI kinh nghiem thuong",
+   "nguon_chu": "lop_chu",
+   "bang": [
+    {
+     "trang_pdf": 14,
+     "trang_cuoi": 15,
+     "kieu": "viet",
+     "so_can": 9
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       14
+      ],
+      "chu": "Giáp : Liêm, Phá, Vũ, Dương, (Thái Dương)"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       14
+      ],
+      "chu": "Ất : Cơ, Lương, Vi, Nguyệt (Thái Âm)"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       14
+      ],
+      "chu": "Bính : Đồng, Cơ, Xương, Liêm."
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       14
+      ],
+      "chu": "Đinh : Nguyệt, Đồng, Cơ, Cự."
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       14
+      ],
+      "chu": "Mậu : Tham, Nguyệt, Bật, Cơ."
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       15
+      ],
+      "chu": "Kỷ : Vũ, Tham, Lương, Khúc ("
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thái Âm",
+       "Thiên Đồng"
+      ],
+      "trang_pdf": [
+       15
+      ],
+      "chu": "Canh : Nhật, Vũ, Âm, Đồng."
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       15
+      ],
+      "chu": "Tân : Cơ, Dương, Khúc, Xương."
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Thiên Phủ",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       15
+      ],
+      "chu": "Nhâm : Lương, Vi, Phủ, Vũ."
+     }
+    ]
+   },
+   "nhac_le": []
+  },
+  "so-tu-vi-nghiem-quyen-thuong": {
+   "ten": "Sổ tử vi nghiệm quyển thượng",
+   "nguon_chu": "lop_chu",
+   "bang": [
+    {
+     "trang_pdf": 14,
+     "trang_cuoi": 15,
+     "kieu": "viet",
+     "so_can": 9
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       14
+      ],
+      "chu": "Giáp : Liêm, Phá, Vũ, Dương, (Thái Dương)"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       14
+      ],
+      "chu": "Ất : Cơ, Lương, Vi, Nguyệt (Thái Âm)"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       14
+      ],
+      "chu": "Bính : Đồng, Cơ, Xương, Liêm."
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       14
+      ],
+      "chu": "Đinh : Nguyệt, Đồng, Cơ, Cự."
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       14
+      ],
+      "chu": "Mậu : Tham, Nguyệt, Bật, Cơ."
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       15
+      ],
+      "chu": "Kỷ : Vũ, Tham, Lương, Khúc ("
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thái Âm",
+       "Thiên Đồng"
+      ],
+      "trang_pdf": [
+       15
+      ],
+      "chu": "Canh : Nhật, Vũ, Âm, Đồng."
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       15
+      ],
+      "chu": "Tân : Cơ, Dương, Khúc, Xương."
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Thiên Phủ",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       15
+      ],
+      "chu": "Nhâm : Lương, Vi, Phủ, Vũ."
+     }
+    ]
+   },
+   "nhac_le": []
+  },
+  "tam-hop-phai-quyen-1": {
+   "ten": "tam-hop-phai-quyen-1",
+   "nguon_chu": "gg2may",
+   "bang": [
+    {
+     "trang_pdf": 66,
+     "kieu": "han",
+     "so_can": 10
+    },
+    {
+     "trang_pdf": 66,
+     "kieu": "viet",
+     "so_can": 10
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       66
+      ],
+      "chu": "甲廉破武阳"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       66
+      ],
+      "chu": "乙机梁紫阴"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       66
+      ],
+      "chu": "丙同机昌廉"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       66
+      ],
+      "chu": "丁阴同机巨"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Thái Dương",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       66
+      ],
+      "chu": "戊贪阴阳机"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       66
+      ],
+      "chu": "己武贪梁曲"
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thiên Phủ",
+       "Thiên Đồng"
+      ],
+      "trang_pdf": [
+       66
+      ],
+      "chu": "庚阳武府同"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       66
+      ],
+      "chu": "辛巨阳曲昌"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Thiên Phủ",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       66
+      ],
+      "chu": "壬梁紫府武"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       66
+      ],
+      "chu": "癸破巨阴贪"
+     }
+    ]
+   },
+   "nhac_le": [
+    {
+     "trang_pdf": 67,
+     "kieu": "viet",
+     "can": "Nhâm",
+     "sao": [
+      "Thiên Lương",
+      "Tử Vi",
+      "Thiên Phủ",
+      "Vũ Khúc"
+     ],
+     "chu": "Nhâm Lương Tử Phủ Vũ"
+    },
+    {
+     "trang_pdf": 67,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Đồng",
+      "Thái Âm"
+     ],
+     "chu": "Canh Dương Vũ Đồng Âm"
+    }
+   ]
+  },
+  "tap-chi-khhb-truoc-1975": {
+   "ten": "Tap Chi Khhb Truoc 1975",
+   "nguon_chu": "lop_chu",
+   "bang": [
+    {
+     "trang_pdf": 359,
+     "kieu": "viet",
+     "so_can": 10
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       359
+      ],
+      "chu": "GiÁp Liêm PhÁ Vũ Dương"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       359
+      ],
+      "chu": "Ất Cơ Lương Vi Nguyệt"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       359
+      ],
+      "chu": "Bính Đồng Cơ Xương Liêm"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       359
+      ],
+      "chu": "Đinh Nguyệt Đồng Cơ Cự"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       359
+      ],
+      "chu": "Mậu Tham Nguyệt Bật Cơ"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       359
+      ],
+      "chu": "Kỷ Vũ Tham Lương Khúc"
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thái Âm",
+       "Thiên Đồng"
+      ],
+      "trang_pdf": [
+       359
+      ],
+      "chu": "Canh Nhật Vũ Nguyệt Đồng"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       359
+      ],
+      "chu": "Tân Cự Dương Khúc Xương"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Thiên Phủ",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       359
+      ],
+      "chu": "Nhâm Lương Vi Phủ Vũ"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       359
+      ],
+      "chu": "Quý PhÁ Cự âm Tham"
+     }
+    ]
+   },
+   "nhac_le": []
+  },
+  "thiet-ban-than-so-gg": {
+   "ten": "Thiết Bản Thần Số 铁板神数 (bản hai máy Google đọc, bỏ phiếu với bản MinerU)",
+   "nguon_chu": "gg2may",
+   "bang": [
+    {
+     "trang_pdf": 12,
+     "kieu": "han",
+     "so_can": 7
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       12
+      ],
+      "chu": "甲廉破武阳"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       12
+      ],
+      "chu": "乙机梁紫月"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       12
+      ],
+      "chu": "丙同机昌廉"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       12
+      ],
+      "chu": "丁月同机巨"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       12
+      ],
+      "chu": "己武贪梁曲"
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thiên Đồng",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       12
+      ],
+      "chu": "庚日武同阴"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Thiên Phủ",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       12
+      ],
+      "chu": "壬梁紫府武"
+     }
+    ]
+   },
+   "nhac_le": [],
+   "ghi": "Sách Thiết Bản chép lại bài quyết của Tử Vi; chữ là máy đọc bản quét có nhiều chỗ nhòe, chỉ rút được 7 can, chưa xem ảnh."
+  },
+  "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg": {
+   "ten": "Tứ hóa thực chiến sơ cấp (bản hai máy Google đọc)",
+   "nguon_chu": "gg2may",
+   "bang": [
+    {
+     "trang_pdf": 4,
+     "kieu": "viet",
+     "so_can": 10
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       4
+      ],
+      "chu": "Giáp Liêm Phá Vũ Dương"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       4
+      ],
+      "chu": "Ất Cơ Lương Tử Âm"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       4
+      ],
+      "chu": "Bính Đồng Cơ Xương Liêm"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       4
+      ],
+      "chu": "Đinh Âm Đồng Cơ Cự"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       4
+      ],
+      "chu": "Mậu Tham Âm Bật Cơ"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       4
+      ],
+      "chu": "Kỷ Vũ Tham Lương Khúc"
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thái Âm",
+       "Thiên Đồng"
+      ],
+      "trang_pdf": [
+       4
+      ],
+      "chu": "Canh Dương Vũ Âm Đồng"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       4
+      ],
+      "chu": "Tân Cự Dương Khúc Xương"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Tả Phù",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       4
+      ],
+      "chu": "Nhâm Lương Tử Phụ Vũ"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       4
+      ],
+      "chu": "Quý Phá Cự Âm Tham"
+     }
+    ]
+   },
+   "nhac_le": []
+  },
+  "tu-vi-ao-bi": {
+   "ten": "Tử vi ảo bí",
+   "nguon_chu": "lop_chu",
+   "bang": [
+    {
+     "trang_pdf": 86,
+     "kieu": "viet",
+     "so_can": 10
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       86
+      ],
+      "chu": "Giáp Liêm Phá Vũ Dương vi"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       86
+      ],
+      "chu": "Ất Cơ Lương Tử Nguyệt"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       86
+      ],
+      "chu": "Bính Đồng Cơ Xương Liêm trinh"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       86
+      ],
+      "chu": "Đinh Nguyệt Đồng Cơ Cự Môn"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       86
+      ],
+      "chu": "Mậu Tham Nguyệt Bật Cơ"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       86
+      ],
+      "chu": "Kỷ Vũ Tham Lương Văn khúc"
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thiên Đồng",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       86
+      ],
+      "chu": "Canh Nhật Vũ Đồng Âm vi"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       86
+      ],
+      "chu": "Tân Cự Nhật Khúc Xương"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Thiên Phủ",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       86
+      ],
+      "chu": "Nhâm Lương Tử Phủ Vũ khúc"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       86
+      ],
+      "chu": "Quý Phá Cự Nguyệt Tham Lang"
+     }
+    ]
+   },
+   "nhac_le": []
+  },
+  "tu-vi-dau-so-quyen-thuong-menh-ly": {
+   "ten": "tu-vi-dau-so-quyen-thuong-menh-ly",
+   "nguon_chu": "gg2may",
+   "bang": [
+    {
+     "trang_pdf": 185,
+     "kieu": "viet",
+     "so_can": 9
+    }
+   ],
+   "doc": {
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       185
+      ],
+      "chu": "Ất: Cơ, Lương, Tử, Âm;"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       185
+      ],
+      "chu": "Bính: Đồng, Cơ, Xương, Liêm;"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       185
+      ],
+      "chu": "Đinh: Âm, Đồng, Cơ, Cự;"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       185
+      ],
+      "chu": "Mậu: Tham, Âm, Hựu, Cơ;"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       185
+      ],
+      "chu": "Kỷ: Vũ, Tham, Lương, Khúc;"
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thái Âm",
+       "Thiên Đồng"
+      ],
+      "trang_pdf": [
+       185
+      ],
+      "chu": "Canh: Dương, Vũ, Âm, Đồng;"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thái Dương",
+       "Vũ Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       185
+      ],
+      "chu": "Tân: Cự, Dương, Vũ, Xương,"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Tả Phù",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       185
+      ],
+      "chu": "Nhâm: Lương, Tử, Tả, Vũ;"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       185
+      ],
+      "chu": "Quý: Phá, Cự, Âm, Tham. Tử Vi"
+     }
+    ]
+   },
+   "nhac_le": [],
+   "ghi": "Trang 185 có ba chỗ in lạ (đã xem ảnh): «Giáng» ở can Giáp nên máy không rút được can này; «Hựu» đọc là Hữu Bật; can Tân in «Vũ» ở cột Khoa."
+  },
+  "tu-vi-dau-so-tan-bien-phan-1": {
+   "ten": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang), phần 1",
+   "nguon_chu": "lop_chu",
+   "bang": [
+    {
+     "trang_pdf": 16,
+     "trang_cuoi": 17,
+     "kieu": "chep_tay",
+     "so_can": 10
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       16,
+       17
+      ],
+      "chu": "Liêm Phá Vũ Dương"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       16,
+       17
+      ],
+      "chu": "Cơ Lương Vi Nguyệt"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       16,
+       17
+      ],
+      "chu": "Đồng Cơ Xương Liêm"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       16,
+       17
+      ],
+      "chu": "Nguyệt Đồng Cơ Cự"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       16,
+       17
+      ],
+      "chu": "Tham Nguyệt Bật Cơ"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       16,
+       17
+      ],
+      "chu": "Vũ Tham Lương Khúc"
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thái Âm",
+       "Thiên Đồng"
+      ],
+      "trang_pdf": [
+       16,
+       17
+      ],
+      "chu": "Nhật Vũ Âm Đồng"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thiên Lương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       16,
+       17
+      ],
+      "chu": "Cự Lương Khúc Xương"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Tả Phù",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       16,
+       17
+      ],
+      "chu": "Lương Vi Phụ Vũ"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       16,
+       17
+      ],
+      "chu": "Phá Cự Âm Tham"
+     }
+    ]
+   },
+   "nhac_le": [],
+   "ghi": "Can Tân: bản này in «Lương» ở cột Quyền, mọi cuốn khác ghi Thái Dương; nhiều phần là lỗi đánh máy của bản điện tử, chưa có bản in giấy để so. Hàng Nhâm và Quý nằm đầu trang 17."
+  },
+  "tu-vi-dau-so-tinh-hoa-tap-thanh": {
+   "ten": "Tử vi đẩu số tinh hoa tập thành",
+   "nguon_chu": "lop_chu",
+   "bang": [
+    {
+     "trang_pdf": 38,
+     "kieu": "viet",
+     "so_can": 7
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       38
+      ],
+      "chu": "giáp liêm phá vũ dương,"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       38
+      ],
+      "chu": "ất cơ lương tử âm,"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       38
+      ],
+      "chu": "mậu tham âm hữu cơ,"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       38
+      ],
+      "chu": "kỷ vũ tham lương khúc,"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       38
+      ],
+      "chu": "tân cự dương khúc xương,"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Tả Phù",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       38
+      ],
+      "chu": "nhâm lương tử tả vũ,"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       38
+      ],
+      "chu": "quý phá cự âm tham."
+     }
+    ]
+   },
+   "nhac_le": []
+  },
+  "tu-vi-dau-so-toan-thu-2-1": {
+   "ten": "Tử Vi Đẩu Số Toàn Thư 2 1",
+   "nguon_chu": "lop_chu",
+   "bang": [
+    {
+     "trang_pdf": null,
+     "kieu": "han",
+     "so_can": 10
+    },
+    {
+     "trang_pdf": null,
+     "kieu": "viet",
+     "so_can": 6
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "甲廉破武阳"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "乙机梁紫月"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "丙同机昌廉"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "丁月同机巨"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "戊贪月弼机"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "己武贪梁曲"
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thái Âm",
+       "Thiên Đồng"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "庚日武阴同"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "辛巨阳曲昌"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Thiên Phủ",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "壬梁紫府武"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "癸破巨阴贪"
+     }
+    ]
+   },
+   "nhac_le": []
+  },
+  "tu-vi-hoan-toan-khoa-hoc-tap-1": {
+   "ten": "tu-vi-hoan-toan-khoa-hoc-tap-1",
+   "nguon_chu": "gg2may",
+   "bang": [
+    {
+     "trang_pdf": 190,
+     "kieu": "viet",
+     "so_can": 6
+    },
+    {
+     "trang_pdf": 214,
+     "kieu": "viet",
+     "so_can": 7
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       214
+      ],
+      "chu": "Giáp Liêm Phá Vũ Dương Lương Tử Nguyệt"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       214
+      ],
+      "chu": "Đinh Nguyệt Đồng Cơ Cự Tham Nguyệt Hữu"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       190
+      ],
+      "chu": "Mậu Tham Nguyệt Hữu Cơ"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       190,
+       214
+      ],
+      "chu": "Kỷ Vũ Tham Lương Khúc"
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thái Âm",
+       "Thiên Đồng"
+      ],
+      "trang_pdf": [
+       190,
+       214
+      ],
+      "chu": "Canh Nhật Vũ Âm Đồng"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       190,
+       214
+      ],
+      "chu": "Tân Cự Nhật Khúc Xương"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Tả Phù",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       190,
+       214
+      ],
+      "chu": "Nhâm Lương Vi Phụ Vũ"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       190,
+       214
+      ],
+      "chu": "Quý Phá Cự Âm Tham"
+     }
+    ]
+   },
+   "nhac_le": [
+    {
+     "trang_pdf": 189,
+     "kieu": "viet",
+     "can": "Mậu",
+     "sao": [
+      "Tham Lang",
+      "Thái Âm",
+      "Hữu Bật",
+      "Thiên Cơ"
+     ],
+     "chu": "Mậu Tham Nguyệt Hữu Cơ"
+    },
+    {
+     "trang_pdf": 215,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thái Âm",
+      "Thiên Đồng"
+     ],
+     "chu": "Canh Nhật Vũ Âm Đồng"
+    },
+    {
+     "trang_pdf": 216,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Đồng",
+      "Thái Âm"
+     ],
+     "chu": "Canh Nhật Vũ Đồng Âm"
+    }
+   ]
+  },
+  "tu-vi-hoan-toan-khoa-hoc-tap-2": {
+   "ten": "Tử Vi hoàn toàn khoa học, tập 2 (Đằng Sơn)",
+   "nguon_chu": "gg2may",
+   "bang": [
+    {
+     "trang_pdf": 31,
+     "kieu": "viet",
+     "so_can": 8
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       31
+      ],
+      "chu": "Giáp Liêm Phá Vũ Dương"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       31
+      ],
+      "chu": "Bính Đồng Cơ Xương Liêm"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       31
+      ],
+      "chu": "Đinh Nguyệt Đồng Cơ Cự"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       31
+      ],
+      "chu": "Mậu Tham Nguyệt Hữu Cơ"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       31
+      ],
+      "chu": "Kỷ Vũ Tham Lương Khúc"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       31
+      ],
+      "chu": "Tân Cự Nhật Khúc Xương :"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Tả Phù",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       31
+      ],
+      "chu": "Nhâm Lương Vi Phụ Vũ"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       31
+      ],
+      "chu": "Quý Phá Cự Âm Tham"
+     }
+    ]
+   },
+   "nhac_le": [
+    {
+     "trang_pdf": 13,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thái Âm",
+      "Thiên Đồng"
+     ],
+     "chu": "Canh Nhật Vũ Âm Đồng"
+    },
+    {
+     "trang_pdf": 13,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Đồng",
+      "Thái Âm"
+     ],
+     "chu": "Canh Nhật Vũ Đồng Âm"
+    },
+    {
+     "trang_pdf": 14,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thái Âm",
+      "Thiên Đồng"
+     ],
+     "chu": "Canh Nhật Vũ Âm Đồng"
+    },
+    {
+     "trang_pdf": 36,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thái Âm",
+      "Thiên Đồng"
+     ],
+     "chu": "Canh Nhật Vũ Âm Đồng ("
+    },
+    {
+     "trang_pdf": 36,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Đồng",
+      "Thái Âm"
+     ],
+     "chu": "Canh Nhật Vũ Đồng Âm"
+    },
+    {
+     "trang_pdf": 36,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Phủ",
+      "Thiên Đồng"
+     ],
+     "chu": "Canh Nhật Vũ Phủ Đồng."
+    },
+    {
+     "trang_pdf": 36,
+     "kieu": "viet",
+     "can": "Mậu",
+     "sao": [
+      "Tham Lang",
+      "Thái Âm",
+      "Thái Dương",
+      "Thiên Cơ"
+     ],
+     "chu": "Mậu Tham Nguyệt Nhật Cơ (Nhật"
+    },
+    {
+     "trang_pdf": 37,
+     "kieu": "viet",
+     "can": "Nhâm",
+     "sao": [
+      "Thiên Lương",
+      "Tử Vi",
+      "Thiên Phủ",
+      "Vũ Khúc"
+     ],
+     "chu": "Nhâm Lương Vi Phủ Vũ (Phủ"
+    },
+    {
+     "trang_pdf": 37,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thái Âm",
+      "Thiên Đồng"
+     ],
+     "chu": "Canh Nhật Vũ Âm Đồng"
+    },
+    {
+     "trang_pdf": 38,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Đồng",
+      "Thái Âm"
+     ],
+     "chu": "Canh Nhật Vũ Đồng Âm"
+    },
+    {
+     "trang_pdf": 38,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Phủ",
+      "Thiên Đồng"
+     ],
+     "chu": "Canh Nhật Vũ Phủ Đồng"
+    },
+    {
+     "trang_pdf": 38,
+     "kieu": "viet",
+     "can": "Mậu",
+     "sao": [
+      "Tham Lang",
+      "Thái Âm",
+      "Thái Dương",
+      "Thiên Cơ"
+     ],
+     "chu": "Mậu Tham Nguyệt Dương Cơ"
+    },
+    {
+     "trang_pdf": 38,
+     "kieu": "viet",
+     "can": "Nhâm",
+     "sao": [
+      "Thiên Lương",
+      "Tử Vi",
+      "Thiên Phủ",
+      "Vũ Khúc"
+     ],
+     "chu": "Nhâm Lương Vi Phủ Vũ"
+    },
+    {
+     "trang_pdf": 39,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thái Âm",
+      "Thiên Đồng"
+     ],
+     "chu": "Canh Nhật Vũ Âm Đồng"
+    },
+    {
+     "trang_pdf": 39,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Đồng",
+      "Thái Âm"
+     ],
+     "chu": "Canh Nhật Vũ Đồng Âm"
+    },
+    {
+     "trang_pdf": 39,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Phủ",
+      "Thiên Đồng"
+     ],
+     "chu": "Canh Nhật Vũ Phủ Đồng,"
+    },
+    {
+     "trang_pdf": 39,
+     "kieu": "viet",
+     "can": "Mậu",
+     "sao": [
+      "Tham Lang",
+      "Thái Âm",
+      "Thái Dương",
+      "Thiên Cơ"
+     ],
+     "chu": "Mậu Tham Nguyệt Dương Cơ,"
+    },
+    {
+     "trang_pdf": 39,
+     "kieu": "viet",
+     "can": "Nhâm",
+     "sao": [
+      "Thiên Lương",
+      "Tử Vi",
+      "Thiên Phủ",
+      "Vũ Khúc"
+     ],
+     "chu": "Nhâm Lương Vi Phủ Vũ"
+    },
+    {
+     "trang_pdf": 40,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thái Âm",
+      "Thiên Đồng"
+     ],
+     "chu": "Canh Nhật Vũ Âm Đồng,"
+    },
+    {
+     "trang_pdf": 40,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Đồng",
+      "Thái Âm"
+     ],
+     "chu": "Canh Nhật Vũ Đồng Âm,"
+    },
+    {
+     "trang_pdf": 41,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thái Âm",
+      "Thiên Đồng"
+     ],
+     "chu": "Canh Nhật Vũ Âm Đồng"
+    }
+   ]
+  },
+  "tu-vi-nghiem-li-toan-thu": {
+   "ten": "Tử vi nghiệm lí toàn thư",
+   "nguon_chu": "lop_chu",
+   "bang": [],
+   "doc": {},
+   "nhac_le": [
+    {
+     "trang_pdf": 156,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Đồng",
+      "Thái Âm"
+     ],
+     "chu": "Canh : Nhật Vũ Đồng Âm :"
+    },
+    {
+     "trang_pdf": 165,
+     "kieu": "viet",
+     "can": "Mậu",
+     "sao": [
+      "Tham Lang",
+      "Thái Âm",
+      "Hữu Bật",
+      "Thiên Cơ"
+     ],
+     "chu": "Mậu có Tham Âm Bật Cơ."
+    }
+   ]
+  },
+  "tu-vi-nghiem-ly-cuthienluong": {
+   "ten": "Tu vi nghiem ly CuThienLuong",
+   "nguon_chu": "lop_chu",
+   "bang": [
+    {
+     "trang_pdf": null,
+     "kieu": "viet",
+     "so_can": 10
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "GIÁP Liêm Trinh Phá Quân Vũ Khúc Thái Dương"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "ẤT Thiên Cơ Thiên Lương Tử Vi Thái Âm"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "BÍNH Thiên Đồng Thiên Cơ Văn Xương Liêm Trinh"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "ĐINH Thái Âm Thiên Đồng Thiên Cơ Cự Môn"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "MẬU Tham Lang Thái Âm Hữu Bật Thiên Cơ"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "KỶ Vũ Khúc Tham Lang Thiên Lương Văn Khúc"
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thiên Đồng",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "CANH Thái Dương Vũ Khúc Thiên Đồng Thái Âm"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "TÂN Cự môn Thái Dương Văn Khúc Văn Xương"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Tả Phù",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "NHÂM Thiên Lương Tử Vi Tả Phụ Vũ Khúc"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "QUÝ Phá Quân Cự Môn Thái Âm Tham Lang"
+     }
+    ]
+   },
+   "nhac_le": []
+  },
+  "tu-vi-nghiem-ly-tinh-dien": {
+   "ten": "Tu Vi Nghiem Ly Tinh Dien",
+   "nguon_chu": "lop_chu",
+   "bang": [
+    {
+     "trang_pdf": null,
+     "kieu": "viet",
+     "so_can": 10
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "Giáp Liêm Phá Vũ Dương"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "Ất Cơ Lương Tử Nguyệt"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "Bính Đồng Cơ Xương Liêm"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "Đinh Âm Đồng Cơ Cự"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "Mậu Tham Âm Bật Cơ"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "Kỷ Vũ Tham Lương Khúc"
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thiên Đồng",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "Canh Nhật Vũ Đồng Âm"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "Tân Cự Dương Khúc Xương"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Tả Phù",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "Nhâm Lương Vi Phụ Vũ"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       null
+      ],
+      "chu": "Quý Phá Cự Âm Tham"
+     }
+    ]
+   },
+   "nhac_le": [
+    {
+     "trang_pdf": null,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Đồng",
+      "Thái Âm"
+     ],
+     "chu": "Canh : Nhật Vũ Đồng Âm :"
+    },
+    {
+     "trang_pdf": null,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Đồng",
+      "Thái Âm"
+     ],
+     "chu": "Canh (Nhật Vũ Đồng Âm)"
+    },
+    {
+     "trang_pdf": null,
+     "kieu": "viet",
+     "can": "Mậu",
+     "sao": [
+      "Tham Lang",
+      "Thái Âm",
+      "Hữu Bật",
+      "Thiên Cơ"
+     ],
+     "chu": "Mậu có Tham Âm Bật Cơ."
+    },
+    {
+     "trang_pdf": null,
+     "kieu": "viet",
+     "can": "Nhâm",
+     "sao": [
+      "Thiên Lương",
+      "Tử Vi",
+      "Thiên Phủ",
+      "Vũ Khúc"
+     ],
+     "chu": "Nhâm có Lương Vi Phủ Vũ,"
+    }
+   ]
+  },
+  "tu-vi-nghiem-ly-toan-thu-thien-luong": {
+   "ten": "TỬ VI NGHIỆM LÝ TOAN THƯ THIÊN LƯƠNG",
+   "nguon_chu": "lop_chu",
+   "bang": [],
+   "doc": {},
+   "nhac_le": [
+    {
+     "trang_pdf": 164,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Đồng",
+      "Thái Âm"
+     ],
+     "chu": "Canh : Nhật Vũ Đồng Âm :"
+    },
+    {
+     "trang_pdf": 173,
+     "kieu": "viet",
+     "can": "Mậu",
+     "sao": [
+      "Tham Lang",
+      "Thái Âm",
+      "Hữu Bật",
+      "Thiên Cơ"
+     ],
+     "chu": "Mậu có Tham Âm Bật Cơ."
+    },
+    {
+     "trang_pdf": 173,
+     "kieu": "viet",
+     "can": "Nhâm",
+     "sao": [
+      "Thiên Lương",
+      "Tử Vi",
+      "Thiên Phủ",
+      "Vũ Khúc"
+     ],
+     "chu": "Nhâm có Lương Vi Phủ Vũ,"
+    },
+    {
+     "trang_pdf": 175,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Đồng",
+      "Thái Âm"
+     ],
+     "chu": "Canh (Nhật Vũ Đồng Âm)"
+    }
+   ]
+  },
+  "tu-vi-nghiem-ly-toan-thu-thien-luong-114": {
+   "ten": "TỬ-VI-NGHIỆM-LÝ-TOAN-THƯ-THIÊN_LƯƠNG",
+   "nguon_chu": "lop_chu",
+   "bang": [],
+   "doc": {},
+   "nhac_le": [
+    {
+     "trang_pdf": 164,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Đồng",
+      "Thái Âm"
+     ],
+     "chu": "Canh : Nhật Vũ Đồng Âm :"
+    },
+    {
+     "trang_pdf": 173,
+     "kieu": "viet",
+     "can": "Mậu",
+     "sao": [
+      "Tham Lang",
+      "Thái Âm",
+      "Hữu Bật",
+      "Thiên Cơ"
+     ],
+     "chu": "Mậu có Tham Âm Bật Cơ."
+    },
+    {
+     "trang_pdf": 173,
+     "kieu": "viet",
+     "can": "Nhâm",
+     "sao": [
+      "Thiên Lương",
+      "Tử Vi",
+      "Thiên Phủ",
+      "Vũ Khúc"
+     ],
+     "chu": "Nhâm có Lương Vi Phủ Vũ,"
+    },
+    {
+     "trang_pdf": 175,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Đồng",
+      "Thái Âm"
+     ],
+     "chu": "Canh (Nhật Vũ Đồng Âm)"
+    }
+   ]
+  },
+  "tu-vi-thuc-hanh": {
+   "ten": "Tử vi thức hành",
+   "nguon_chu": "lop_chu",
+   "bang": [
+    {
+     "trang_pdf": 20,
+     "kieu": "viet",
+     "so_can": 7
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       20
+      ],
+      "chu": "Giáp : Liêm, Phá, Vũ, Dương vi"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       20
+      ],
+      "chu": "Bính : Đồng, Cơ, Xương, Liêm Trinh"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       20
+      ],
+      "chu": "Đinh : Nguyệt, Đồng, Cơ, Cự môn"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       20
+      ],
+      "chu": "Kỷ : Vũ, Tham, Lương, Khúc ("
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thiên Đồng",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       20
+      ],
+      "chu": "Canh : Nhật, Vũ, Đồng, Âm, vi"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Thiên Phủ",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       20
+      ],
+      "chu": "Nhâm : Lương, Tử, Phủ, Vũ"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       20
+      ],
+      "chu": "Quý : Phá, Cự, Âm, Tham Lang"
+     }
+    ]
+   },
+   "nhac_le": []
+  },
+  "tu-vi-tinh-dien-vu-tai-luc": {
+   "ten": "tu-vi-tinh-dien-vu-tai-luc",
+   "nguon_chu": "gg2may",
+   "bang": [],
+   "doc": {},
+   "nhac_le": [
+    {
+     "trang_pdf": 43,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Đồng",
+      "Thái Âm"
+     ],
+     "chu": "Canh Nhật Vũ Đồng Âm vi"
+    }
+   ]
+  },
+  "tu-vi-tru-me-tin": {
+   "ten": "Tử vi trừ mê tín",
+   "nguon_chu": "lop_chu",
+   "bang": [
+    {
+     "trang_pdf": 28,
+     "kieu": "viet",
+     "so_can": 10
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       28
+      ],
+      "chu": "Giáp: Liêm Phá Vũ Dương vi"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       28
+      ],
+      "chu": "Ất: Cơ Lương Tử (Tử Vi) Nguyệt (Âm)"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       28
+      ],
+      "chu": "Bính: Đồng Cơ Xương Liêm Trinh"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       28
+      ],
+      "chu": "Đinh: Nguyệt (Âm) Đồng Cơ Cự Môn"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       28
+      ],
+      "chu": "Mậu: Tham Nguyệt (Âm) Bật (Hữu Bật) Cơ vi"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       28
+      ],
+      "chu": "Kỷ: Vũ Tham Lương Khúc"
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thái Âm",
+       "Thiên Đồng"
+      ],
+      "trang_pdf": [
+       28
+      ],
+      "chu": "Canh: Nhật (Dương) Vũ Âm Đồng vi"
+     },
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thiên Đồng",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       28
+      ],
+      "chu": "Canh theo Dương Vũ Đồng Âm"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       28
+      ],
+      "chu": "Tân: Cự Dương Khúc Xương"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Tả Phù",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       28
+      ],
+      "chu": "Nhâm: Lương Tử (Tử Vi, Vi) Phụ (Tả Phụ) Vũ"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       28
+      ],
+      "chu": "Quí: Phá Cự Âm Tham Lang"
+     }
+    ]
+   },
+   "nhac_le": [
+    {
+     "trang_pdf": 41,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thiên Đồng",
+      "Thái Âm"
+     ],
+     "chu": "Canh an theo Dương Vũ Đồng Âm ("
+    },
+    {
+     "trang_pdf": 42,
+     "kieu": "viet",
+     "can": "Nhâm",
+     "sao": [
+      "Thiên Lương",
+      "Tử Vi",
+      "Thiên Phủ",
+      "Vũ Khúc"
+     ],
+     "chu": "Nhâm an theo Lương Vi Phủ (Thiên Phủ) Vũ ("
+    },
+    {
+     "trang_pdf": 42,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thái Âm",
+      "Thiên Đồng"
+     ],
+     "chu": "Canh an theo Dương Vũ Âm Đồng"
+    },
+    {
+     "trang_pdf": 87,
+     "kieu": "viet",
+     "can": "Canh",
+     "sao": [
+      "Thái Dương",
+      "Vũ Khúc",
+      "Thái Âm",
+      "Thiên Đồng"
+     ],
+     "chu": "Canh an theo Dương Vũ Âm Đồng"
+    }
+   ]
+  },
+  "tuvidauso-zh": {
+   "ten": "紫微斗数全书 Tử Vi Đẩu Số Toàn Thư, bản chữ Hán giản thể (bản quét 347 trang)",
+   "nguon_chu": "gg2may",
+   "bang": [
+    {
+     "trang_pdf": 85,
+     "kieu": "han",
+     "so_can": 10
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       85
+      ],
+      "chu": "甲廉破武阳"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       85
+      ],
+      "chu": "乙机梁紫月"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       85
+      ],
+      "chu": "丙同机昌廉"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       85
+      ],
+      "chu": "丁月同机巨"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       85
+      ],
+      "chu": "戊贪月弼机"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       85
+      ],
+      "chu": "己武贪梁曲"
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thiên Đồng",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       85
+      ],
+      "chu": "庚日武同阴"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       85
+      ],
+      "chu": "辛巨阳曲昌"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Thiên Phủ",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       85
+      ],
+      "chu": "壬梁紫府武"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       85
+      ],
+      "chu": "癸破巨阴贪"
+     }
+    ]
+   },
+   "nhac_le": []
+  },
+  "tuvidausotoanthu-ban-full-dich": {
+   "ten": "TuviDauSoToanThu ban full Dich",
+   "nguon_chu": "lop_chu",
+   "bang": [
+    {
+     "trang_pdf": 143,
+     "kieu": "viet",
+     "so_can": 10
+    },
+    {
+     "trang_pdf": 356,
+     "kieu": "han",
+     "so_can": 6
+    }
+   ],
+   "doc": {
+    "Giáp": [
+     {
+      "sao": [
+       "Liêm Trinh",
+       "Phá Quân",
+       "Vũ Khúc",
+       "Thái Dương"
+      ],
+      "trang_pdf": [
+       143
+      ],
+      "chu": "Giáp, Liêm Phá Vũ Dương vi"
+     }
+    ],
+    "Ất": [
+     {
+      "sao": [
+       "Thiên Cơ",
+       "Thiên Lương",
+       "Tử Vi",
+       "Thái Âm"
+      ],
+      "trang_pdf": [
+       143
+      ],
+      "chu": "Ất, Cơ Lương Tử Nguyệt"
+     }
+    ],
+    "Bính": [
+     {
+      "sao": [
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Văn Xương",
+       "Liêm Trinh"
+      ],
+      "trang_pdf": [
+       143
+      ],
+      "chu": "Bính, Đồng Cơ Xương Liêm Trinh"
+     }
+    ],
+    "Đinh": [
+     {
+      "sao": [
+       "Thái Âm",
+       "Thiên Đồng",
+       "Thiên Cơ",
+       "Cự Môn"
+      ],
+      "trang_pdf": [
+       143
+      ],
+      "chu": "Đinh, Nguyệt Đồng Cơ Cự môn"
+     }
+    ],
+    "Mậu": [
+     {
+      "sao": [
+       "Tham Lang",
+       "Thái Âm",
+       "Hữu Bật",
+       "Thiên Cơ"
+      ],
+      "trang_pdf": [
+       143,
+       356
+      ],
+      "chu": "Mậu, Tham Nguyệt Bật Cơ vi"
+     }
+    ],
+    "Kỷ": [
+     {
+      "sao": [
+       "Vũ Khúc",
+       "Tham Lang",
+       "Thiên Lương",
+       "Văn Khúc"
+      ],
+      "trang_pdf": [
+       143,
+       356
+      ],
+      "chu": "Kỷ, Vũ Tham Lương Khúc"
+     }
+    ],
+    "Canh": [
+     {
+      "sao": [
+       "Thái Dương",
+       "Vũ Khúc",
+       "Thái Âm",
+       "Thiên Đồng"
+      ],
+      "trang_pdf": [
+       143,
+       356
+      ],
+      "chu": "Canh, Nhật Vũ Âm Đồng vi"
+     }
+    ],
+    "Tân": [
+     {
+      "sao": [
+       "Cự Môn",
+       "Thái Dương",
+       "Văn Khúc",
+       "Văn Xương"
+      ],
+      "trang_pdf": [
+       143,
+       356
+      ],
+      "chu": "Tân, Cự Dương Khúc Xương"
+     }
+    ],
+    "Nhâm": [
+     {
+      "sao": [
+       "Thiên Lương",
+       "Tử Vi",
+       "Thiên Phủ",
+       "Vũ Khúc"
+      ],
+      "trang_pdf": [
+       143,
+       356
+      ],
+      "chu": "Nhâm, Lương Tử Phủ Vũ"
+     }
+    ],
+    "Quý": [
+     {
+      "sao": [
+       "Phá Quân",
+       "Cự Môn",
+       "Thái Âm",
+       "Tham Lang"
+      ],
+      "trang_pdf": [
+       143,
+       356
+      ],
+      "chu": "Quý, Phá Cự Âm Tham lang"
+     }
+    ]
+   },
+   "nhac_le": []
+  }
+ }
+}

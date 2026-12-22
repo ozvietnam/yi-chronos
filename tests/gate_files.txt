@@ -63,6 +63,7 @@ tests/test_digest.py
 tests/test_disclaimer_iron9.py
 tests/test_display.py
 tests/test_doc_sach_gg.py
+tests/test_doi_chieu_dieu_van.py
 tests/test_douyin_research_text.py
 tests/test_eclipses.py
 tests/test_evolve_gate.py
@@ -91,6 +92,7 @@ tests/test_hoang_cuc.py
 tests/test_hon_nhan_song_phai.py
 tests/test_idor_cross_user.py
 tests/test_ky_mon.py
+tests/test_la_so_mau_toan_thu.py
 tests/test_lexicon_library.py
 tests/test_lexicon_restoration.py
 tests/test_lien_hoa_don.py
@@ -158,7 +160,9 @@ tests/test_tim_trang_hinh.py
 tests/test_tinh_duyen.py
 tests/test_tinh_hoa.py
 tests/test_transit_timeline.py
+tests/test_trich_lop_chu.py
 tests/test_true_solar_time.py
+tests/test_tu_dien_tu_vi.py
 tests/test_tu_tuc_reader.py
 tests/test_tu_vi_3layer_auth.py
 tests/test_tu_vi_advanced.py
@@ -176,6 +180,7 @@ tests/test_van_han_life_arc.py
 tests/test_van_han_thuong_su.py
 tests/test_van_trong_van.py
 tests/test_ve_hinh_hoang_cuc.py
+tests/test_ve_hinh_tu_vi_toan_thu.py
 tests/test_version_contract.py
 tests/test_vong_trang_sinh.py
 tests/test_xu_wallet.py

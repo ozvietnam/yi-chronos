@@ -6,8 +6,10 @@ bản đọc hai máy. Số trang là số trang sách (trang PDF trừ 1). Tên
 
 - **Hình vẽ lại** nằm ở [`docs/hinh/hoang-cuc/`](../hinh/hoang-cuc/) (SVG, mở trên GitHub là xem được); mã vẽ là
   `scripts/ve_hinh_hoang_cuc.py`, chạy lại là ra đúng các tệp ấy.
-- **Sách có:** 29 trang hình vẽ (36 hình có đánh số) và 34 trang bảng. **Đã vẽ:** 12 hình, phủ 25 trang (15 trang hình, 10 trang
-  bảng). **Chưa vẽ:** 14 trang hình vẽ, 24 trang bảng.
+- **Sách có:** 29 trang hình vẽ (36 hình có đánh số) và 34 trang bảng. **Đã vẽ:** 14 hình, phủ 30 trang (20 trang hình, 10 trang
+  bảng). **Chưa vẽ:** 9 trang hình vẽ, 24 trang bảng.
+- **Số hình** là số theo thứ tự vẽ và không đổi về sau (hình 13 vẽ sau hình 12 dù trang sách đứng trước); tập để đọc
+  (`index.html`, tệp PDF) thì xếp theo thứ tự trang sách.
 
 ## Lời tựa và dẫn nhập (tr.1–72, lời người soạn sách ngày nay)
 
@@ -53,14 +55,14 @@ bản đọc hai máy. Số trang là số trang sách (trang PDF trừ 1). Tên
 | 390 | 图2-2 八卦相错图 · 图2-3 经世六十四卦圆图 | hình vẽ | [hình 10](../hinh/hoang-cuc/h10-tr390-397-sau-muoi-tu-que-tien-thien.svg) · vòng 64 quẻ (Hình 2-3). Hình 2-2 chưa vẽ riêng: ý tám quẻ ghép tám quẻ đã nằm trong hình 5 và hình 10 |
 | 397 | 图2-4 伏羲六十四卦次序图 | hình vẽ | gộp vào hình 10 (hoành đồ 64 quẻ) |
 | 399 | 图2-5 伏羲始画八卦图 (tiểu hoành đồ) · 图2-6 《经世衍义》八卦图 | hình vẽ | gộp vào hình 9 (hai cách gọi tên đặt chung một hình) |
-| 410 | 图2-7 先后天八卦女附男图 | hình vẽ | chưa |
+| 410 | 图2-7 先后天八卦女附男图 | hình vẽ | [hình 13](../hinh/hoang-cuc/h13-tr410-mot-nha-tam-que.svg) · một nhà tám quẻ: Tiên Thiên con gái đứng cạnh cha, Hậu Thiên con trai theo cha (bản in chỉ có hai hàng tên quẻ; vẽ thành hai vòng tám phương theo lời sách cùng trang) |
 | 413 | 图2-8 日月晦朔弦望纳甲图 · 图2-9 纳甲对待图 | hình vẽ | [hình 11](../hinh/hoang-cuc/h11-tr413-trang-tron-khuyet-nap-giap.svg) · trăng tròn khuyết đọc bằng sáu quẻ, bánh xe nạp giáp |
 | 423 | 图2-10 先天八卦用六图 | hình vẽ | [hình 12](../hinh/hoang-cuc/h12-tr423-que-chinh-que-bien.svg) · quẻ chính và quẻ biến: tám quẻ dùng sáu, 64 quẻ dùng 36 (vẽ thành bảng theo lời sách, không chép vòng của bản in) |
 | 424 | 图2-11 先天六十四卦用三十六图 | hình vẽ | gộp vào hình 12. Cách bản in chia 36 quẻ làm hai bên, mỗi bên 18, chưa đọc được trên bản quét |
-| 429 | 图2-12 左行五十六卦图 | hình vẽ | chưa |
-| 430 | 图2-13 天数左行方图 | hình vẽ | chưa |
-| 431 | 图2-14 右行四十八卦图 | hình vẽ | chưa |
-| 432 | 图2-15 天数右行方图 | hình vẽ | chưa |
+| 429 | 图2-12 左行五十六卦图 | hình vẽ | [hình 14](../hinh/hoang-cuc/h14-tr429-432-vong-56-que-va-48-que.svg) · vòng 56 quẻ đi trái: để trống bốn ô giữa của cung Chấn và của cung Tốn; kèm bậc thang số 36, 32, 28, 24 (tr.426) |
+| 430 | 图2-13 天数左行方图 | hình vẽ | gộp vào hình 14 (hình vuông của vòng 56 quẻ; máy đối chiếu ô trống với vòng tròn) |
+| 431 | 图2-14 右行四十八卦图 | hình vẽ | gộp vào hình 14 · vòng 48 quẻ đi phải: quanh mỗi điểm chí để trống tám quẻ |
+| 432 | 图2-15 天数右行方图 | hình vẽ | gộp vào hình 14 (hình vuông của vòng 48 quẻ) |
 | 435 | 二十四卦图 · 六阴六阳反对卦图 | bảng | chưa |
 | 436 | 八、四阴阳对卦图 | bảng | chưa |
 | 438 | 图2-16 伏羲八卦横图 | hình vẽ | gộp vào hình 9 |

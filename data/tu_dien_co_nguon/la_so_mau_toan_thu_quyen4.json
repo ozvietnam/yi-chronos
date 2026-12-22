@@ -1,0 +1,2297 @@
+{
+ "schema_version": "la_so_mau_v1",
+ "ten": "Lá số mẫu trong «紫微斗数全书» quyển 4 (古今富贵贫贱夭寿命图): dòng sinh và Cục in ở ô giữa từng lá",
+ "nguon": {
+  "sach": "紫微斗数全书, bản chữ Hán (tủ sách «康节说易全书»), quyển 4 (卷之四)",
+  "tep": "thư viện sách/tử vi đẩu sô/tuvidauso-zh.pdf",
+  "trang_tep": "201–257",
+  "trang_in": "185–241",
+  "cach_chep": "Document AI đọc cả cuốn làm bản nháp (ra được 103 trên 114 dòng sinh). Sau đó cắt dải tên và ô giữa của 57 trang ở 150 dpi, đọc bằng mắt từng lá, bù 10 dòng máy bỏ sót và các chỗ máy thiếu Cục, thiếu giới; sáu lá có Cục in lạ hoặc dòng khuyết thì phóng 260 dpi xem lại. Chép ngày 2026-12-23.",
+  "ghi_chu": "Ô giữa (âm dương – giới, năm tháng ngày giờ sinh, Cục) chép trọn. Trong 12 ô chung quanh mới soát hai điều: nhãn cung Mệnh và hai chữ 紫微 (khoá «la_ve»); các sao khác CHƯA chép. Chữ giữ đúng như bản in (phồn thể), kể cả chỗ in lạ («木二局», «水三局»). Tên người đọc ở 150 dpi, chữ hiếm có thể còn sai."
+ },
+ "la": [
+  {
+   "trang_tep": 201,
+   "trang_in": 185,
+   "ben": "phai",
+   "ten": "孔仲尼命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "庚戌年十一月初一子時生",
+   "cuc_in": "土五局",
+   "nam_can": "庚",
+   "nam_chi": "戌",
+   "thang": 11,
+   "thang_nhuan": false,
+   "ngay": 1,
+   "gio": "子",
+   "phan_xu": {
+    "loai": "nhan_cuc_in_sai",
+    "can_cu": "Lá vẽ: ô 命宫 ở 子, 紫微 (cùng 貪狼) ở 酉, 天府 ở 未 — đúng như 火六局 ngày mồng một. Nhãn «土五局» ở ô giữa in sai."
+   },
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "酉"
+   }
+  },
+  {
+   "trang_tep": 201,
+   "trang_in": 185,
+   "ben": "trai",
+   "ten": "子路之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "癸丑年九月初九日寅時生",
+   "cuc_in": "木二局",
+   "nam_can": "癸",
+   "nam_chi": "丑",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 9,
+   "gio": "寅",
+   "phan_xu": {
+    "loai": "nhan_cuc_in_lam",
+    "can_cu": "Sách in «木二局», không có Cục nào tên thế. Tính từ dòng sinh ra 木三局: chữ 木 đúng, chữ số in nhầm."
+   },
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "辰"
+   }
+  },
+  {
+   "trang_tep": 202,
+   "trang_in": 186,
+   "ben": "phai",
+   "ten": "顏亞聖命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "辛酉年四月二十卯時生",
+   "cuc_in": "木三局",
+   "nam_can": "辛",
+   "nam_chi": "酉",
+   "thang": 4,
+   "thang_nhuan": false,
+   "ngay": 20,
+   "gio": "卯",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "亥",
+    "lech_ngay": {
+     "theo_dong_in": "未",
+     "ngay_hop": [
+      22,
+      30
+     ]
+    }
+   }
+  },
+  {
+   "trang_tep": 202,
+   "trang_in": 186,
+   "ben": "trai",
+   "ten": "孟軻之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "庚申年三月初一日子時生",
+   "cuc_in": "金四局",
+   "nam_can": "庚",
+   "nam_chi": "申",
+   "thang": 3,
+   "thang_nhuan": false,
+   "ngay": 1,
+   "gio": "子",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "亥",
+    "ghi": "Ô Mệnh in mờ, đọc được «身命»."
+   }
+  },
+  {
+   "trang_tep": 203,
+   "trang_in": 187,
+   "ben": "phai",
+   "ten": "端木賜命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "乙卯年三月十二日丑時",
+   "cuc_in": "土五局",
+   "nam_can": "乙",
+   "nam_chi": "卯",
+   "thang": 3,
+   "thang_nhuan": false,
+   "ngay": 12,
+   "gio": "丑",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "申",
+    "lech_ngay": {
+     "theo_dong_in": "丑",
+     "ngay_hop": [
+      11,
+      23
+     ]
+    }
+   }
+  },
+  {
+   "trang_tep": 203,
+   "trang_in": 187,
+   "ben": "trai",
+   "ten": "子羔之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "壬子年十二月二十二戌時",
+   "cuc_in": "金四局",
+   "nam_can": "壬",
+   "nam_chi": "子",
+   "thang": 12,
+   "thang_nhuan": false,
+   "ngay": 22,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "酉"
+   }
+  },
+  {
+   "trang_tep": 204,
+   "trang_in": 188,
+   "ben": "phai",
+   "ten": "冉求之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "乙卯年二月初六日子時生",
+   "cuc_in": "土五局",
+   "nam_can": "乙",
+   "nam_chi": "卯",
+   "thang": 2,
+   "thang_nhuan": false,
+   "ngay": 6,
+   "gio": "子",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "未"
+   }
+  },
+  {
+   "trang_tep": 204,
+   "trang_in": 188,
+   "ben": "trai",
+   "ten": "子產之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "癸丑年九月二十八日戌時生",
+   "cuc_in": "金四局",
+   "nam_can": "癸",
+   "nam_chi": "丑",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 28,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "申"
+   }
+  },
+  {
+   "trang_tep": 205,
+   "trang_in": 189,
+   "ben": "phai",
+   "ten": "蘇丞相命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "辛未年二月二十一日寅時",
+   "cuc_in": "土五局",
+   "nam_can": "辛",
+   "nam_chi": "未",
+   "thang": 2,
+   "thang_nhuan": false,
+   "ngay": 21,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "戌"
+   }
+  },
+  {
+   "trang_tep": 205,
+   "trang_in": 189,
+   "ben": "trai",
+   "ten": "晏平仲命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "庚申年九月二十四日午時",
+   "cuc_in": "金四局",
+   "nam_can": "庚",
+   "nam_chi": "申",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 24,
+   "gio": "午",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "未"
+   }
+  },
+  {
+   "trang_tep": 206,
+   "trang_in": 190,
+   "ben": "phai",
+   "ten": "孫臏之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "甲辰年九月初五寅時",
+   "cuc_in": "金四局",
+   "nam_can": "甲",
+   "nam_chi": "辰",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 5,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "子"
+   }
+  },
+  {
+   "trang_tep": 206,
+   "trang_in": 190,
+   "ben": "trai",
+   "ten": "龐涓之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "甲辰年九月十六日酉時",
+   "cuc_in": "水二局",
+   "nam_can": "甲",
+   "nam_chi": "辰",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 16,
+   "gio": "酉",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "酉"
+   }
+  },
+  {
+   "trang_tep": 207,
+   "trang_in": 191,
+   "ben": "phai",
+   "ten": "明輔之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "己酉年三月十八辰時生",
+   "cuc_in": "水二局",
+   "nam_can": "己",
+   "nam_chi": "酉",
+   "thang": 3,
+   "thang_nhuan": false,
+   "ngay": 18,
+   "gio": "辰",
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "戌"
+   }
+  },
+  {
+   "trang_tep": 207,
+   "trang_in": 191,
+   "ben": "trai",
+   "ten": "蕭何之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "己酉年三月二十二辰時生",
+   "cuc_in": "水二局",
+   "nam_can": "己",
+   "nam_chi": "酉",
+   "thang": 3,
+   "thang_nhuan": false,
+   "ngay": 22,
+   "gio": "辰",
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "子"
+   }
+  },
+  {
+   "trang_tep": 208,
+   "trang_in": 192,
+   "ben": "phai",
+   "ten": "陳平之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "庚戌年三月十八日辰時生",
+   "cuc_in": "木三局",
+   "nam_can": "庚",
+   "nam_chi": "戌",
+   "thang": 3,
+   "thang_nhuan": false,
+   "ngay": 18,
+   "gio": "辰",
+   "phan_xu": {
+    "loai": "nhan_cuc_in_sai",
+    "can_cu": "Lá vẽ: 命垣 ở 子, 紫微 (cùng 天相) ở 辰 — đúng như 火六局 ngày 18. Nhãn «木三局» in sai."
+   },
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "辰"
+   }
+  },
+  {
+   "trang_tep": 208,
+   "trang_in": 192,
+   "ben": "trai",
+   "ten": "耿弇之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "癸丑年三月初四日辰時生",
+   "cuc_in": "金四局",
+   "nam_can": "癸",
+   "nam_chi": "丑",
+   "thang": 3,
+   "thang_nhuan": false,
+   "ngay": 4,
+   "gio": "辰",
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "寅"
+   }
+  },
+  {
+   "trang_tep": 209,
+   "trang_in": 193,
+   "ben": "phai",
+   "ten": "蒯文通命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "辛巳年四月二十七日寅時生",
+   "cuc_in": "木三局",
+   "nam_can": "辛",
+   "nam_chi": "巳",
+   "thang": 4,
+   "thang_nhuan": false,
+   "ngay": 27,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "戌"
+   }
+  },
+  {
+   "trang_tep": 209,
+   "trang_in": 193,
+   "ben": "trai",
+   "ten": "項羽之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "丁卯年八月十二日卯時生",
+   "cuc_in": "水二局",
+   "nam_can": "丁",
+   "nam_chi": "卯",
+   "thang": 8,
+   "thang_nhuan": false,
+   "ngay": 12,
+   "gio": "卯",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": null,
+    "khuyet_chu_tu_vi": true,
+    "thien_phu": "酉"
+   }
+  },
+  {
+   "trang_tep": 210,
+   "trang_in": 194,
+   "ben": "phai",
+   "ten": "張子房命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "甲午年五月初五日辰時生",
+   "cuc_in": "火六局",
+   "nam_can": "甲",
+   "nam_chi": "午",
+   "thang": 5,
+   "thang_nhuan": false,
+   "ngay": 5,
+   "gio": "辰",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "寅",
+    "lech_ngay": {
+     "theo_dong_in": "丑",
+     "ngay_hop": [
+      6,
+      11,
+      21
+     ]
+    }
+   }
+  },
+  {
+   "trang_tep": 210,
+   "trang_in": 194,
+   "ben": "trai",
+   "ten": "韓信之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "甲戌年十一月初五日午時生",
+   "cuc_in": "土五局",
+   "nam_can": "甲",
+   "nam_chi": "戌",
+   "thang": 11,
+   "thang_nhuan": false,
+   "ngay": 5,
+   "gio": "午",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "寅"
+   }
+  },
+  {
+   "trang_tep": 211,
+   "trang_in": 195,
+   "ben": "phai",
+   "ten": "趙高之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "癸卯年正月二十一日戌時生",
+   "cuc_in": "土五局",
+   "nam_can": "癸",
+   "nam_chi": "卯",
+   "thang": 1,
+   "thang_nhuan": false,
+   "ngay": 21,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "戌"
+   }
+  },
+  {
+   "trang_tep": 211,
+   "trang_in": 195,
+   "ben": "trai",
+   "ten": "李斯之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "丙申年十月十一日戌時生",
+   "cuc_in": "土五局",
+   "nam_can": "丙",
+   "nam_chi": "申",
+   "thang": 10,
+   "thang_nhuan": false,
+   "ngay": 11,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "申"
+   }
+  },
+  {
+   "trang_tep": 212,
+   "trang_in": 196,
+   "ben": "phai",
+   "ten": "曹參之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "己酉年十一月二十五日午時",
+   "cuc_in": "土五局",
+   "nam_can": "己",
+   "nam_chi": "酉",
+   "thang": 11,
+   "thang_nhuan": false,
+   "ngay": 25,
+   "gio": "午",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "午"
+   }
+  },
+  {
+   "trang_tep": 212,
+   "trang_in": 196,
+   "ben": "trai",
+   "ten": "酈生之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "癸巳年九月初四日巳時生",
+   "cuc_in": "土五局",
+   "nam_can": "癸",
+   "nam_chi": "巳",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 4,
+   "gio": "巳",
+   "la_ve": {
+    "menh": "巳",
+    "tu_vi": "丑"
+   }
+  },
+  {
+   "trang_tep": 213,
+   "trang_in": 197,
+   "ben": "phai",
+   "ten": "慶忌之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "丙午年八月初三日卯時生",
+   "cuc_in": "金四局",
+   "nam_can": "丙",
+   "nam_chi": "午",
+   "thang": 8,
+   "thang_nhuan": false,
+   "ngay": 3,
+   "gio": "卯",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "丑"
+   }
+  },
+  {
+   "trang_tep": 213,
+   "trang_in": 197,
+   "ben": "trai",
+   "ten": "百里奚命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "庚戌年五月二十日辰時生",
+   "cuc_in": "土五局",
+   "nam_can": "庚",
+   "nam_chi": "戌",
+   "thang": 5,
+   "thang_nhuan": false,
+   "ngay": 20,
+   "gio": "辰",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "巳"
+   }
+  },
+  {
+   "trang_tep": 214,
+   "trang_in": 198,
+   "ben": "phai",
+   "ten": "廉頗之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "己丑年三月十五日戌時生",
+   "cuc_in": "土五局",
+   "nam_can": "己",
+   "nam_chi": "丑",
+   "thang": 3,
+   "thang_nhuan": false,
+   "ngay": 15,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "辰"
+   }
+  },
+  {
+   "trang_tep": 214,
+   "trang_in": 198,
+   "ben": "trai",
+   "ten": "藺相如命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "戊子年二月十四日寅時生",
+   "cuc_in": "金四局",
+   "nam_can": "戊",
+   "nam_chi": "子",
+   "thang": 2,
+   "thang_nhuan": false,
+   "ngay": 14,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "未"
+   }
+  },
+  {
+   "trang_tep": 215,
+   "trang_in": 199,
+   "ben": "phai",
+   "ten": "劉伶之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "甲辰年十月初四日戌時生",
+   "cuc_in": "水二局",
+   "nam_can": "甲",
+   "nam_chi": "辰",
+   "thang": 10,
+   "thang_nhuan": false,
+   "ngay": 4,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "卯"
+   }
+  },
+  {
+   "trang_tep": 215,
+   "trang_in": 199,
+   "ben": "trai",
+   "ten": "韓通之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "戊午年三月十五日寅時生",
+   "cuc_in": "水二局",
+   "nam_can": "戊",
+   "nam_chi": "午",
+   "thang": 3,
+   "thang_nhuan": false,
+   "ngay": 15,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "申"
+   }
+  },
+  {
+   "trang_tep": 216,
+   "trang_in": 200,
+   "ben": "phai",
+   "ten": "宋璟之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "戊辰年二月初一日寅時生",
+   "cuc_in": "金四局",
+   "nam_can": "戊",
+   "nam_chi": "辰",
+   "thang": 2,
+   "thang_nhuan": false,
+   "ngay": 1,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "亥"
+   }
+  },
+  {
+   "trang_tep": 216,
+   "trang_in": 200,
+   "ben": "trai",
+   "ten": "賈誼之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "癸卯年三月初十日卯時生",
+   "cuc_in": "金四局",
+   "nam_can": "癸",
+   "nam_chi": "卯",
+   "thang": 3,
+   "thang_nhuan": false,
+   "ngay": 10,
+   "gio": "卯",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "午"
+   }
+  },
+  {
+   "trang_tep": 217,
+   "trang_in": 201,
+   "ben": "phai",
+   "ten": "馬周之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "己卯年九月十八日未時生",
+   "cuc_in": "火六局",
+   "nam_can": "己",
+   "nam_chi": "卯",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 18,
+   "gio": "未",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "辰"
+   }
+  },
+  {
+   "trang_tep": 217,
+   "trang_in": 201,
+   "ben": "trai",
+   "ten": "傅毅之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "甲子年十二月二十四戌時生",
+   "cuc_in": "火六局",
+   "nam_can": "甲",
+   "nam_chi": "子",
+   "thang": 12,
+   "thang_nhuan": false,
+   "ngay": 24,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "巳"
+   }
+  },
+  {
+   "trang_tep": 218,
+   "trang_in": 202,
+   "ben": "phai",
+   "ten": "魏豹之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "庚申年七月二十五日巳時生",
+   "cuc_in": "土五局",
+   "nam_can": "庚",
+   "nam_chi": "申",
+   "thang": 7,
+   "thang_nhuan": false,
+   "ngay": 25,
+   "gio": "巳",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "午"
+   }
+  },
+  {
+   "trang_tep": 218,
+   "trang_in": 202,
+   "ben": "trai",
+   "ten": "劉都衙命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "甲午年九月初三日未時生",
+   "cuc_in": "火六局",
+   "nam_can": "甲",
+   "nam_chi": "午",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 3,
+   "gio": "未",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "亥"
+   }
+  },
+  {
+   "trang_tep": 219,
+   "trang_in": 203,
+   "ben": "phai",
+   "ten": "姜恒之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "丙子年十月初五日戌時生",
+   "cuc_in": "土五局",
+   "nam_can": "丙",
+   "nam_chi": "子",
+   "thang": 10,
+   "thang_nhuan": false,
+   "ngay": 5,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "寅"
+   }
+  },
+  {
+   "trang_tep": 219,
+   "trang_in": 203,
+   "ben": "trai",
+   "ten": "周勃之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "丁巳年正月十二日寅時生",
+   "cuc_in": "水三局",
+   "nam_can": "丁",
+   "nam_chi": "巳",
+   "thang": 1,
+   "thang_nhuan": false,
+   "ngay": 12,
+   "gio": "寅",
+   "phan_xu": {
+    "loai": "nhan_cuc_in_lam",
+    "can_cu": "Sách in «水三局», không có Cục nào tên thế. Tính ra 木三局: chữ 三 đúng, chữ hành in nhầm."
+   },
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "巳"
+   }
+  },
+  {
+   "trang_tep": 220,
+   "trang_in": 204,
+   "ben": "phai",
+   "ten": "樂毅之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "己酉年十月初八日戌時生",
+   "cuc_in": "水二局",
+   "nam_can": "己",
+   "nam_chi": "酉",
+   "thang": 10,
+   "thang_nhuan": false,
+   "ngay": 8,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "巳"
+   }
+  },
+  {
+   "trang_tep": 220,
+   "trang_in": 204,
+   "ben": "trai",
+   "ten": "趙奢之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "戊午年四月初三日辰時生",
+   "cuc_in": "金四局",
+   "nam_can": "戊",
+   "nam_chi": "午",
+   "thang": 4,
+   "thang_nhuan": false,
+   "ngay": 3,
+   "gio": "辰",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "丑"
+   }
+  },
+  {
+   "trang_tep": 221,
+   "trang_in": 205,
+   "ben": "phai",
+   "ten": "陸賈之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "丙戌年二月初七日寅時生",
+   "cuc_in": "土五局",
+   "nam_can": "丙",
+   "nam_chi": "戌",
+   "thang": 2,
+   "thang_nhuan": false,
+   "ngay": 7,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "子"
+   }
+  },
+  {
+   "trang_tep": 221,
+   "trang_in": 205,
+   "ben": "trai",
+   "ten": "楊孔目命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "丙申年正月初八日子時生",
+   "cuc_in": "木三局",
+   "nam_can": "丙",
+   "nam_chi": "申",
+   "thang": 1,
+   "thang_nhuan": false,
+   "ngay": 8,
+   "gio": "子",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "卯"
+   }
+  },
+  {
+   "trang_tep": 222,
+   "trang_in": 206,
+   "ben": "phai",
+   "ten": "郭恪之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "癸丑年三月初七日寅時生",
+   "cuc_in": "水二局",
+   "nam_can": "癸",
+   "nam_chi": "丑",
+   "thang": 3,
+   "thang_nhuan": false,
+   "ngay": 7,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "辰"
+   }
+  },
+  {
+   "trang_tep": 222,
+   "trang_in": 206,
+   "ben": "trai",
+   "ten": "葉英之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "丙辰年三月二十二日子時生",
+   "cuc_in": "水二局",
+   "nam_can": "丙",
+   "nam_chi": "辰",
+   "thang": 3,
+   "thang_nhuan": false,
+   "ngay": 22,
+   "gio": "子",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "子"
+   }
+  },
+  {
+   "trang_tep": 223,
+   "trang_in": 207,
+   "ben": "phai",
+   "ten": "王欽若命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "辛酉年七月初五日寅時生",
+   "cuc_in": "水二局",
+   "nam_can": "辛",
+   "nam_chi": "酉",
+   "thang": 7,
+   "thang_nhuan": false,
+   "ngay": 5,
+   "gio": "寅",
+   "phan_xu": {
+    "loai": "dong_sinh_in_sai",
+    "can_cu": "Lá vẽ: 命垣 ở 辰, 紫微 ở 卯, 文昌 ở 午 và 文曲 ở 申 (hai sao an theo giờ) đều chỉ giờ 辰. Dòng sinh in «寅時».",
+    "sua_de_xuat": {
+     "gio": "辰"
+    }
+   },
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "卯"
+   }
+  },
+  {
+   "trang_tep": 223,
+   "trang_in": 207,
+   "ben": "trai",
+   "ten": "楊國忠命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "戊戌年四月初六日子時生",
+   "cuc_in": "土五局",
+   "nam_can": "戊",
+   "nam_chi": "戌",
+   "thang": 4,
+   "thang_nhuan": false,
+   "ngay": 6,
+   "gio": "子",
+   "la_ve": {
+    "menh": "巳",
+    "tu_vi": "未"
+   }
+  },
+  {
+   "trang_tep": 224,
+   "trang_in": 208,
+   "ben": "phai",
+   "ten": "安慶禮命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "壬申年二月十三日戌時生",
+   "cuc_in": "火六局",
+   "nam_can": "壬",
+   "nam_chi": "申",
+   "thang": 2,
+   "thang_nhuan": false,
+   "ngay": 13,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "巳",
+    "tu_vi": "亥"
+   }
+  },
+  {
+   "trang_tep": 224,
+   "trang_in": 208,
+   "ben": "trai",
+   "ten": "嚴子陵命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "己亥年九月二十八日辰時生",
+   "cuc_in": "土五局",
+   "nam_can": "己",
+   "nam_chi": "亥",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 28,
+   "gio": "辰",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "酉"
+   }
+  },
+  {
+   "trang_tep": 225,
+   "trang_in": 209,
+   "ben": "phai",
+   "ten": "漢光武命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "丙辰年六月初一日丑時生",
+   "cuc_in": "金四局",
+   "nam_can": "丙",
+   "nam_chi": "辰",
+   "thang": 6,
+   "thang_nhuan": false,
+   "ngay": 1,
+   "gio": "丑",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "亥"
+   }
+  },
+  {
+   "trang_tep": 225,
+   "trang_in": 209,
+   "ben": "trai",
+   "ten": "王莽之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "甲申年三月初九日子時生",
+   "cuc_in": "木三局",
+   "nam_can": "甲",
+   "nam_chi": "申",
+   "thang": 3,
+   "thang_nhuan": false,
+   "ngay": 9,
+   "gio": "子",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "辰"
+   }
+  },
+  {
+   "trang_tep": 226,
+   "trang_in": 210,
+   "ben": "phai",
+   "ten": "楊貴妃命",
+   "am_duong_gioi": "陽女",
+   "dong_sinh": "甲子年正月初七日未時生",
+   "cuc_in": "土五局",
+   "nam_can": "甲",
+   "nam_chi": "子",
+   "thang": 1,
+   "thang_nhuan": false,
+   "ngay": 7,
+   "gio": "未",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "子"
+   }
+  },
+  {
+   "trang_tep": 226,
+   "trang_in": 210,
+   "ben": "trai",
+   "ten": "淫妖女命",
+   "am_duong_gioi": "陰女",
+   "dong_sinh": "辛酉年九月初十日子時生",
+   "cuc_in": "木三局",
+   "nam_can": "辛",
+   "nam_chi": "酉",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 10,
+   "gio": "子",
+   "la_ve": {
+    "menh": "戌",
+    "tu_vi": "未"
+   }
+  },
+  {
+   "trang_tep": 227,
+   "trang_in": 211,
+   "ben": "phai",
+   "ten": "娼婦之命",
+   "am_duong_gioi": "陰女",
+   "dong_sinh": "癸亥年四月二十六日卯時生",
+   "cuc_in": "水二局",
+   "nam_can": "癸",
+   "nam_chi": "亥",
+   "thang": 4,
+   "thang_nhuan": false,
+   "ngay": 26,
+   "gio": "卯",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "寅"
+   }
+  },
+  {
+   "trang_tep": 227,
+   "trang_in": 211,
+   "ben": "trai",
+   "ten": "張侍郎命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "癸巳年十一月十四日子時生",
+   "cuc_in": "金四局",
+   "nam_can": "癸",
+   "nam_chi": "巳",
+   "thang": 11,
+   "thang_nhuan": false,
+   "ngay": 14,
+   "gio": "子",
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": null,
+    "khuyet_chu_tu_vi": true,
+    "thien_phu": "酉"
+   }
+  },
+  {
+   "trang_tep": 228,
+   "trang_in": 212,
+   "ben": "phai",
+   "ten": "孔允夫命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "丁丑年九月十八日辰時生",
+   "cuc_in": "水二局",
+   "nam_can": "丁",
+   "nam_chi": "丑",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 18,
+   "gio": "辰",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "戌"
+   }
+  },
+  {
+   "trang_tep": 228,
+   "trang_in": 212,
+   "ben": "trai",
+   "ten": "郭子儀命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "丁酉年三月二十二日戌時生",
+   "cuc_in": "水二局",
+   "nam_can": "丁",
+   "nam_chi": "酉",
+   "thang": 3,
+   "thang_nhuan": false,
+   "ngay": 22,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "子"
+   }
+  },
+  {
+   "trang_tep": 229,
+   "trang_in": 213,
+   "ben": "phai",
+   "ten": "王珪之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "丁巳年七月初四日寅時生",
+   "cuc_in": "水二局",
+   "nam_can": "丁",
+   "nam_chi": "巳",
+   "thang": 7,
+   "thang_nhuan": false,
+   "ngay": 4,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "卯"
+   }
+  },
+  {
+   "trang_tep": 229,
+   "trang_in": 213,
+   "ben": "trai",
+   "ten": "李太白命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "丙辰年十一月初十日午時生",
+   "cuc_in": "水二局",
+   "nam_can": "丙",
+   "nam_chi": "辰",
+   "thang": 11,
+   "thang_nhuan": false,
+   "ngay": 10,
+   "gio": "午",
+   "phan_xu": {
+    "loai": "dong_sinh_in_sai",
+    "can_cu": "Lá vẽ: 命垣 ở 巳, 左輔 và 右弼 cùng ở 丑 (hai sao an theo tháng) chỉ tháng mười; 文昌 ở 辰 đúng giờ 午. Dòng sinh in «十一月».",
+    "sua_de_xuat": {
+     "thang": 10
+    }
+   },
+   "la_ve": {
+    "menh": "巳",
+    "tu_vi": "午"
+   }
+  },
+  {
+   "trang_tep": 230,
+   "trang_in": 214,
+   "ben": "phai",
+   "ten": "",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "□未年九月□",
+   "cuc_in": "土五局",
+   "khuyet": "Bản in mất chữ ở dòng sinh và để trống ô tên; không đủ dữ kiện lập lá."
+  },
+  {
+   "trang_tep": 230,
+   "trang_in": 214,
+   "ben": "trai",
+   "ten": "吳秉直命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "庚戌年十一月十二日辰時生",
+   "cuc_in": "水二局",
+   "nam_can": "庚",
+   "nam_chi": "戌",
+   "thang": 11,
+   "thang_nhuan": false,
+   "ngay": 12,
+   "gio": "辰",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "未"
+   }
+  },
+  {
+   "trang_tep": 231,
+   "trang_in": 215,
+   "ben": "phai",
+   "ten": "燕哲之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "甲戌年九月二十六日寅時生",
+   "cuc_in": "金四局",
+   "nam_can": "甲",
+   "nam_chi": "戌",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 26,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "戌"
+   }
+  },
+  {
+   "trang_tep": 231,
+   "trang_in": 215,
+   "ben": "trai",
+   "ten": "顧孟錫命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "庚申年十一月二十日辰時生",
+   "cuc_in": "水二局",
+   "nam_can": "庚",
+   "nam_chi": "申",
+   "thang": 11,
+   "thang_nhuan": false,
+   "ngay": 20,
+   "gio": "辰",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "亥"
+   }
+  },
+  {
+   "trang_tep": 232,
+   "trang_in": 216,
+   "ben": "phai",
+   "ten": "馬直節命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "庚午年三月二十八日申時生",
+   "cuc_in": "水二局",
+   "nam_can": "庚",
+   "nam_chi": "午",
+   "thang": 3,
+   "thang_nhuan": false,
+   "ngay": 28,
+   "gio": "申",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "卯"
+   }
+  },
+  {
+   "trang_tep": 232,
+   "trang_in": 216,
+   "ben": "trai",
+   "ten": "鄢王之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "甲申年七月二十一日辰時生",
+   "cuc_in": "木三局",
+   "nam_can": "甲",
+   "nam_chi": "申",
+   "thang": 7,
+   "thang_nhuan": false,
+   "ngay": 21,
+   "gio": "辰",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "申"
+   }
+  },
+  {
+   "trang_tep": 233,
+   "trang_in": 217,
+   "ben": "phai",
+   "ten": "甯萃之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "庚寅年九月初一日寅時生",
+   "cuc_in": "水二局",
+   "nam_can": "庚",
+   "nam_chi": "寅",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 1,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "丑"
+   }
+  },
+  {
+   "trang_tep": 233,
+   "trang_in": 217,
+   "ben": "trai",
+   "ten": "李嗣源命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "丁亥年九月初五日寅時生",
+   "cuc_in": "土五局",
+   "nam_can": "丁",
+   "nam_chi": "亥",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 5,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "寅"
+   }
+  },
+  {
+   "trang_tep": 234,
+   "trang_in": 218,
+   "ben": "phai",
+   "ten": "白起之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "己丑年十月三十日辰時生",
+   "cuc_in": "土五局",
+   "nam_can": "己",
+   "nam_chi": "丑",
+   "thang": 10,
+   "thang_nhuan": false,
+   "ngay": 30,
+   "gio": "辰",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "未"
+   }
+  },
+  {
+   "trang_tep": 234,
+   "trang_in": 218,
+   "ben": "trai",
+   "ten": "馬援之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "甲辰年九月十四日子時生",
+   "cuc_in": "火六局",
+   "nam_can": "甲",
+   "nam_chi": "辰",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 14,
+   "gio": "子",
+   "la_ve": {
+    "menh": "戌",
+    "tu_vi": "申"
+   }
+  },
+  {
+   "trang_tep": 235,
+   "trang_in": 219,
+   "ben": "phai",
+   "ten": "趙普之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "壬辰年五月十四日亥時生",
+   "cuc_in": "水二局",
+   "nam_can": "壬",
+   "nam_chi": "辰",
+   "thang": 5,
+   "thang_nhuan": false,
+   "ngay": 14,
+   "gio": "亥",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "申"
+   }
+  },
+  {
+   "trang_tep": 235,
+   "trang_in": 219,
+   "ben": "trai",
+   "ten": "皇雨安命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "乙未年四月二十四日戌時生",
+   "cuc_in": "木三局",
+   "nam_can": "乙",
+   "nam_chi": "未",
+   "thang": 4,
+   "thang_nhuan": false,
+   "ngay": 24,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "酉"
+   }
+  },
+  {
+   "trang_tep": 236,
+   "trang_in": 220,
+   "ben": "phai",
+   "ten": "白居易命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "乙亥年三月二十七日酉時生",
+   "cuc_in": "木三局",
+   "nam_can": "乙",
+   "nam_chi": "亥",
+   "thang": 3,
+   "thang_nhuan": false,
+   "ngay": 27,
+   "gio": "酉",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "戌"
+   }
+  },
+  {
+   "trang_tep": 236,
+   "trang_in": 220,
+   "ben": "trai",
+   "ten": "司馬弼命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "壬寅年四月二十日戌時生",
+   "cuc_in": "水二局",
+   "nam_can": "壬",
+   "nam_chi": "寅",
+   "thang": 4,
+   "thang_nhuan": false,
+   "ngay": 20,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "亥"
+   }
+  },
+  {
+   "trang_tep": 237,
+   "trang_in": 221,
+   "ben": "phai",
+   "ten": "殷倫之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "丙申年九月十三日丑時生",
+   "cuc_in": "火六局",
+   "nam_can": "丙",
+   "nam_chi": "申",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 13,
+   "gio": "丑",
+   "la_ve": {
+    "menh": "酉",
+    "tu_vi": "卯",
+    "lech_ngay": {
+     "theo_dong_in": "亥",
+     "ngay_hop": [
+      12,
+      17,
+      27
+     ]
+    }
+   }
+  },
+  {
+   "trang_tep": 237,
+   "trang_in": 221,
+   "ben": "trai",
+   "ten": "項濟川命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "辛卯年九月二十三日丑時生",
+   "cuc_in": "火六局",
+   "nam_can": "辛",
+   "nam_chi": "卯",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 23,
+   "gio": "丑",
+   "la_ve": {
+    "menh": "酉",
+    "tu_vi": "辰"
+   }
+  },
+  {
+   "trang_tep": 238,
+   "trang_in": 222,
+   "ben": "phai",
+   "ten": "呂蒙正命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "壬申年五月二十四日寅時生",
+   "cuc_in": "水二局",
+   "nam_can": "壬",
+   "nam_chi": "申",
+   "thang": 5,
+   "thang_nhuan": false,
+   "ngay": 24,
+   "gio": "寅",
+   "phan_xu": {
+    "loai": "chua_phan_xu",
+    "can_cu": "Lá vẽ: 命垣 ở 酉, 紫微 ở 丑 theo 水二局 ngày 24; dòng sinh (tháng năm, giờ 寅) cho Mệnh ở 辰. Ảnh 260 dpi chưa đủ để đọc chắc các sao nhỏ nên chưa chỉ ra được chữ nào in sai."
+   },
+   "la_ve": {
+    "menh": null,
+    "tu_vi": null,
+    "ghi": "Ô mà dòng in dẫn tới không có nhãn 命垣 và không có 紫微; lá chưa phân xử nên chưa chép vị trí."
+   }
+  },
+  {
+   "trang_tep": 238,
+   "trang_in": 222,
+   "ben": "trai",
+   "ten": "張温之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "癸丑年七月初四日辰時生",
+   "cuc_in": "土五局",
+   "nam_can": "癸",
+   "nam_chi": "丑",
+   "thang": 7,
+   "thang_nhuan": false,
+   "ngay": 4,
+   "gio": "辰",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "丑"
+   }
+  },
+  {
+   "trang_tep": 239,
+   "trang_in": 223,
+   "ben": "phai",
+   "ten": "杭寬之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "乙酉年六月初六日戌時生",
+   "cuc_in": "水二局",
+   "nam_can": "乙",
+   "nam_chi": "酉",
+   "thang": 6,
+   "thang_nhuan": false,
+   "ngay": 6,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "酉",
+    "tu_vi": "寅",
+    "lech_ngay": {
+     "theo_dong_in": "辰",
+     "ngay_hop": [
+      2,
+      3,
+      26,
+      27
+     ]
+    }
+   }
+  },
+  {
+   "trang_tep": 239,
+   "trang_in": 223,
+   "ben": "trai",
+   "ten": "石崇富命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "甲午年五月初三日寅時生",
+   "cuc_in": "木三局",
+   "nam_can": "甲",
+   "nam_chi": "午",
+   "thang": 5,
+   "thang_nhuan": false,
+   "ngay": 3,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "寅"
+   }
+  },
+  {
+   "trang_tep": 240,
+   "trang_in": 224,
+   "ben": "phai",
+   "ten": "范丹貧命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "甲午年二月初十日卯時生",
+   "cuc_in": "土五局",
+   "nam_can": "甲",
+   "nam_chi": "午",
+   "thang": 2,
+   "thang_nhuan": false,
+   "ngay": 10,
+   "gio": "卯",
+   "phan_xu": {
+    "loai": "dong_sinh_in_sai",
+    "can_cu": "Lá vẽ: 命垣 ở 子 (đúng như tính), 紫微 ở 卯 theo 土五局; 祿存 ở 巳 và 擎羊 ở 午 chỉ can năm 丙 (hoặc 戊), mà Mệnh ở 子 chỉ năm 丙 mới ra 土五局. Dòng sinh in «甲午年».",
+    "sua_de_xuat": {
+     "nam_can": "丙"
+    }
+   },
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "卯"
+   }
+  },
+  {
+   "trang_tep": 240,
+   "trang_in": 224,
+   "ben": "trai",
+   "ten": "車明貧命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "戊午年二月二十四日酉時生",
+   "cuc_in": "金四局",
+   "nam_can": "戊",
+   "nam_chi": "午",
+   "thang": 2,
+   "thang_nhuan": false,
+   "ngay": 24,
+   "gio": "酉",
+   "phan_xu": {
+    "loai": "chua_phan_xu",
+    "can_cu": "Lá vẽ: 命垣 ở 子, 紫微 ở 未 theo 金四局. Các sao an theo tháng và giờ (左輔 ở 巳, 右弼 ở 酉, 文昌 文曲 ở 丑) lại đúng tháng hai giờ 酉 như dòng sinh, mà tháng hai giờ 酉 thì Mệnh ở 午, Thân ở 子: lá đặt 命垣 vào đúng cung Thân. Lá và phép an Mệnh không khớp nhau ngay trong sách."
+   },
+   "la_ve": {
+    "menh": null,
+    "tu_vi": null,
+    "ghi": "Ô mà dòng in dẫn tới không có nhãn 命垣 và không có 紫微; lá chưa phân xử nên chưa chép vị trí."
+   }
+  },
+  {
+   "trang_tep": 241,
+   "trang_in": 225,
+   "ben": "phai",
+   "ten": "和尚之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "乙酉年九月十八日丑時生",
+   "cuc_in": "水二局",
+   "nam_can": "乙",
+   "nam_chi": "酉",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 18,
+   "gio": "丑",
+   "la_ve": {
+    "menh": "酉",
+    "tu_vi": "戌"
+   }
+  },
+  {
+   "trang_tep": 241,
+   "trang_in": 225,
+   "ben": "trai",
+   "ten": "和尚之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "己巳年二月二十二日午時生",
+   "cuc_in": "金四局",
+   "nam_can": "己",
+   "nam_chi": "巳",
+   "thang": 2,
+   "thang_nhuan": false,
+   "ngay": 22,
+   "gio": "午",
+   "la_ve": {
+    "menh": "酉",
+    "tu_vi": "酉"
+   }
+  },
+  {
+   "trang_tep": 242,
+   "trang_in": 226,
+   "ben": "phai",
+   "ten": "楊道人命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "壬子年正月初八日亥時生",
+   "cuc_in": "金四局",
+   "nam_can": "壬",
+   "nam_chi": "子",
+   "thang": 1,
+   "thang_nhuan": false,
+   "ngay": 8,
+   "gio": "亥",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "卯"
+   }
+  },
+  {
+   "trang_tep": 242,
+   "trang_in": 226,
+   "ben": "trai",
+   "ten": "古峯僧命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "辛亥年二月二十五日子時生",
+   "cuc_in": "木三局",
+   "nam_can": "辛",
+   "nam_chi": "亥",
+   "thang": 2,
+   "thang_nhuan": false,
+   "ngay": 25,
+   "gio": "子",
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "子"
+   }
+  },
+  {
+   "trang_tep": 243,
+   "trang_in": 227,
+   "ben": "phai",
+   "ten": "寶壇僧命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "壬申年十月初四日辰時生",
+   "cuc_in": "水二局",
+   "nam_can": "壬",
+   "nam_chi": "申",
+   "thang": 10,
+   "thang_nhuan": false,
+   "ngay": 4,
+   "gio": "辰",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "卯"
+   }
+  },
+  {
+   "trang_tep": 243,
+   "trang_in": 227,
+   "ben": "trai",
+   "ten": "武安王命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "戊午年五月十三日午時生",
+   "cuc_in": "金四局",
+   "nam_can": "戊",
+   "nam_chi": "午",
+   "thang": 5,
+   "thang_nhuan": false,
+   "ngay": 13,
+   "gio": "午",
+   "la_ve": {
+    "menh": "子",
+    "tu_vi": "寅"
+   }
+  },
+  {
+   "trang_tep": 244,
+   "trang_in": 228,
+   "ben": "phai",
+   "ten": "嚴介溪命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "庚子年正月二十二日酉時生",
+   "cuc_in": "金四局",
+   "nam_can": "庚",
+   "nam_chi": "子",
+   "thang": 1,
+   "thang_nhuan": false,
+   "ngay": 22,
+   "gio": "酉",
+   "la_ve": {
+    "menh": "巳",
+    "tu_vi": "酉"
+   }
+  },
+  {
+   "trang_tep": 244,
+   "trang_in": 228,
+   "ben": "trai",
+   "ten": "萬兩溪命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "乙亥年八月二十一日寅時生",
+   "cuc_in": "木三局",
+   "nam_can": "乙",
+   "nam_chi": "亥",
+   "thang": 8,
+   "thang_nhuan": false,
+   "ngay": 21,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "申"
+   }
+  },
+  {
+   "trang_tep": 245,
+   "trang_in": 229,
+   "ben": "phai",
+   "ten": "鄧鍊之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "壬子年十月初二日辰時生",
+   "cuc_in": "水二局",
+   "nam_can": "壬",
+   "nam_chi": "子",
+   "thang": 10,
+   "thang_nhuan": false,
+   "ngay": 2,
+   "gio": "辰",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "寅"
+   }
+  },
+  {
+   "trang_tep": 245,
+   "trang_in": 229,
+   "ben": "trai",
+   "ten": "譚二華命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "庚辰年七月二十一日午時生",
+   "cuc_in": "土五局",
+   "nam_can": "庚",
+   "nam_chi": "辰",
+   "thang": 7,
+   "thang_nhuan": false,
+   "ngay": 21,
+   "gio": "午",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "戌"
+   }
+  },
+  {
+   "trang_tep": 246,
+   "trang_in": 230,
+   "ben": "phai",
+   "ten": "李宗師命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "戊辰年正月二十六日申時生",
+   "cuc_in": "火六局",
+   "nam_can": "戊",
+   "nam_chi": "辰",
+   "thang": 1,
+   "thang_nhuan": false,
+   "ngay": 26,
+   "gio": "申",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "戌"
+   }
+  },
+  {
+   "trang_tep": 246,
+   "trang_in": 230,
+   "ben": "trai",
+   "ten": "裴應章命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "丁酉年四月二十九日亥時生",
+   "cuc_in": "水二局",
+   "nam_can": "丁",
+   "nam_chi": "酉",
+   "thang": 4,
+   "thang_nhuan": false,
+   "ngay": 29,
+   "gio": "亥",
+   "la_ve": {
+    "menh": "午",
+    "tu_vi": "卯"
+   }
+  },
+  {
+   "trang_tep": 247,
+   "trang_in": 231,
+   "ben": "phai",
+   "ten": "狀元命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "己巳年八月二十三日申時生",
+   "cuc_in": "水二局",
+   "nam_can": "己",
+   "nam_chi": "巳",
+   "thang": 8,
+   "thang_nhuan": false,
+   "ngay": 23,
+   "gio": "申",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": null,
+    "khuyet_chu_tu_vi": true,
+    "thien_phu": "辰"
+   }
+  },
+  {
+   "trang_tep": 247,
+   "trang_in": 231,
+   "ben": "trai",
+   "ten": "唐狀元命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "乙酉年四月初五日辰時生",
+   "cuc_in": "火六局",
+   "nam_can": "乙",
+   "nam_chi": "酉",
+   "thang": 4,
+   "thang_nhuan": false,
+   "ngay": 5,
+   "gio": "辰",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "丑"
+   }
+  },
+  {
+   "trang_tep": 248,
+   "trang_in": 232,
+   "ben": "phai",
+   "ten": "常國公命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "辛卯年正月初六日亥時生",
+   "cuc_in": "火六局",
+   "nam_can": "辛",
+   "nam_chi": "卯",
+   "thang": 1,
+   "thang_nhuan": false,
+   "ngay": 6,
+   "gio": "亥",
+   "phan_xu": {
+    "loai": "chua_phan_xu",
+    "can_cu": "Lá vẽ: 命垣 ở 申 (ra 火六局 như nhãn), 左輔 右弼 文昌 文曲 chỉ tháng hai giờ 未, nhưng 天府 ở 丑 và 廉貞 ở 未 lại ứng với 紫微 ở 卯, tức 木三局 ngày mồng sáu như máy tính từ dòng sinh. Lá tự mâu thuẫn."
+   },
+   "la_ve": {
+    "menh": null,
+    "tu_vi": null,
+    "ghi": "Ô mà dòng in dẫn tới không có nhãn 命垣 và không có 紫微; lá chưa phân xử nên chưa chép vị trí."
+   }
+  },
+  {
+   "trang_tep": 248,
+   "trang_in": 232,
+   "ben": "trai",
+   "ten": "暨太監命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "丙子年正月初六日亥時生",
+   "cuc_in": "水三局",
+   "nam_can": "丙",
+   "nam_chi": "子",
+   "thang": 1,
+   "thang_nhuan": false,
+   "ngay": 6,
+   "gio": "亥",
+   "phan_xu": {
+    "loai": "nhan_cuc_in_lam",
+    "can_cu": "Sách in «水三局». Tính ra 木三局: chữ 三 đúng, chữ hành in nhầm."
+   },
+   "la_ve": {
+    "menh": "卯",
+    "tu_vi": "卯"
+   }
+  },
+  {
+   "trang_tep": 249,
+   "trang_in": 233,
+   "ben": "phai",
+   "ten": "都督命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "乙亥年九月十八日寅時生",
+   "cuc_in": "水二局",
+   "nam_can": "乙",
+   "nam_chi": "亥",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 18,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": null,
+    "khuyet_chu_tu_vi": true,
+    "thien_phu": "午"
+   }
+  },
+  {
+   "trang_tep": 249,
+   "trang_in": 233,
+   "ben": "trai",
+   "ten": "胡總制命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "壬申年九月二十六日寅時生",
+   "cuc_in": "土五局",
+   "nam_can": "壬",
+   "nam_chi": "申",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 26,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "辰",
+    "lech_ngay": {
+     "theo_dong_in": "亥",
+     "ngay_hop": [
+      3,
+      15,
+      19,
+      27
+     ]
+    }
+   }
+  },
+  {
+   "trang_tep": 250,
+   "trang_in": 234,
+   "ben": "phai",
+   "ten": "進士之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "丁亥年正月二十一日卯時生",
+   "cuc_in": "金四局",
+   "nam_can": "丁",
+   "nam_chi": "亥",
+   "thang": 1,
+   "thang_nhuan": false,
+   "ngay": 21,
+   "gio": "卯",
+   "la_ve": {
+    "menh": "亥",
+    "tu_vi": "辰"
+   }
+  },
+  {
+   "trang_tep": 250,
+   "trang_in": 234,
+   "ben": "trai",
+   "ten": "舉人之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "庚寅年十月初五日戌時生",
+   "cuc_in": "火六局",
+   "nam_can": "庚",
+   "nam_chi": "寅",
+   "thang": 10,
+   "thang_nhuan": false,
+   "ngay": 5,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "丑",
+    "tu_vi": "丑"
+   }
+  },
+  {
+   "trang_tep": 251,
+   "trang_in": 235,
+   "ben": "phai",
+   "ten": "進士之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "丙申年閏十二月初十日亥時生",
+   "cuc_in": "木三局",
+   "nam_can": "丙",
+   "nam_chi": "申",
+   "thang": 12,
+   "thang_nhuan": true,
+   "ngay": 10,
+   "gio": "亥",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "未"
+   }
+  },
+  {
+   "trang_tep": 251,
+   "trang_in": 235,
+   "ben": "trai",
+   "ten": "納粟之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "甲申年八月十八日巳時生",
+   "cuc_in": "水三局",
+   "nam_can": "甲",
+   "nam_chi": "申",
+   "thang": 8,
+   "thang_nhuan": false,
+   "ngay": 18,
+   "gio": "巳",
+   "phan_xu": {
+    "loai": "nhan_cuc_in_lam",
+    "can_cu": "Sách in «水三局». Tính ra 木三局: chữ 三 đúng, chữ hành in nhầm."
+   },
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "未"
+   }
+  },
+  {
+   "trang_tep": 252,
+   "trang_in": 236,
+   "ben": "phai",
+   "ten": "廩生之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "甲午年四月二十日子時生",
+   "cuc_in": "木三局",
+   "nam_can": "甲",
+   "nam_chi": "午",
+   "thang": 4,
+   "thang_nhuan": false,
+   "ngay": 20,
+   "gio": "子",
+   "la_ve": {
+    "menh": "巳",
+    "tu_vi": "未"
+   }
+  },
+  {
+   "trang_tep": 252,
+   "trang_in": 236,
+   "ben": "trai",
+   "ten": "富商之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "壬申年十一月二十六寅時生",
+   "cuc_in": "金四局",
+   "nam_can": "壬",
+   "nam_chi": "申",
+   "thang": 11,
+   "thang_nhuan": false,
+   "ngay": 26,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "戌",
+    "tu_vi": "戌"
+   }
+  },
+  {
+   "trang_tep": 253,
+   "trang_in": 237,
+   "ben": "phai",
+   "ten": "秀才之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "庚申年九月初十日寅時生",
+   "cuc_in": "水二局",
+   "nam_can": "庚",
+   "nam_chi": "申",
+   "thang": 9,
+   "thang_nhuan": false,
+   "ngay": 10,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "午"
+   }
+  },
+  {
+   "trang_tep": 253,
+   "trang_in": 237,
+   "ben": "trai",
+   "ten": "孤妖之命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "丙午年十一月十八日丑時生",
+   "cuc_in": "木三局",
+   "nam_can": "丙",
+   "nam_chi": "午",
+   "thang": 11,
+   "thang_nhuan": false,
+   "ngay": 18,
+   "gio": "丑",
+   "la_ve": {
+    "menh": "亥",
+    "tu_vi": "未"
+   }
+  },
+  {
+   "trang_tep": 254,
+   "trang_in": 238,
+   "ben": "phai",
+   "ten": "小兒夭命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "己卯年八月初二日巳時生",
+   "cuc_in": "木三局",
+   "nam_can": "己",
+   "nam_chi": "卯",
+   "thang": 8,
+   "thang_nhuan": false,
+   "ngay": 2,
+   "gio": "巳",
+   "la_ve": {
+    "menh": "辰",
+    "tu_vi": "丑"
+   }
+  },
+  {
+   "trang_tep": 254,
+   "trang_in": 238,
+   "ben": "trai",
+   "ten": "小兒夭命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "壬申年十一月初一日丑時生",
+   "cuc_in": "金四局",
+   "nam_can": "壬",
+   "nam_chi": "申",
+   "thang": 11,
+   "thang_nhuan": false,
+   "ngay": 1,
+   "gio": "丑",
+   "la_ve": {
+    "menh": "亥",
+    "tu_vi": "亥"
+   }
+  },
+  {
+   "trang_tep": 255,
+   "trang_in": 239,
+   "ben": "phai",
+   "ten": "呂太后命",
+   "am_duong_gioi": "陽女",
+   "dong_sinh": "甲寅年三月初七日寅時生",
+   "cuc_in": "火六局",
+   "nam_can": "甲",
+   "nam_chi": "寅",
+   "thang": 3,
+   "thang_nhuan": false,
+   "ngay": 7,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "戌"
+   }
+  },
+  {
+   "trang_tep": 255,
+   "trang_in": 239,
+   "ben": "trai",
+   "ten": "貂蟬之命",
+   "am_duong_gioi": "陽女",
+   "dong_sinh": "壬戌年八月二十三日寅時生",
+   "cuc_in": "水二局",
+   "nam_can": "壬",
+   "nam_chi": "戌",
+   "thang": 8,
+   "thang_nhuan": false,
+   "ngay": 23,
+   "gio": "寅",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "子"
+   }
+  },
+  {
+   "trang_tep": 256,
+   "trang_in": 240,
+   "ben": "phai",
+   "ten": "孔明之命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "辛酉年四月初十日戌時生",
+   "cuc_in": "金四局",
+   "nam_can": "辛",
+   "nam_chi": "酉",
+   "thang": 4,
+   "thang_nhuan": false,
+   "ngay": 10,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "未",
+    "tu_vi": "午"
+   }
+  },
+  {
+   "trang_tep": 256,
+   "trang_in": 240,
+   "ben": "trai",
+   "ten": "林御史命",
+   "am_duong_gioi": "陽男",
+   "dong_sinh": "甲子年五月二十八日戌時生",
+   "cuc_in": "金四局",
+   "nam_can": "甲",
+   "nam_chi": "子",
+   "thang": 5,
+   "thang_nhuan": false,
+   "ngay": 28,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "申",
+    "tu_vi": "申"
+   }
+  },
+  {
+   "trang_tep": 257,
+   "trang_in": 241,
+   "ben": "phai",
+   "ten": "齊味道命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "丁未年二月二十四日寅時生",
+   "cuc_in": "金四局",
+   "nam_can": "丁",
+   "nam_chi": "未",
+   "thang": 2,
+   "thang_nhuan": false,
+   "ngay": 24,
+   "gio": "寅",
+   "phan_xu": {
+    "loai": "dong_sinh_in_sai",
+    "can_cu": "Lá vẽ: 命垣 ở 寅, 紫微 ở 未 theo 金四局; 文曲 ở 午 và 文昌 ở 申 đúng giờ 寅, 左輔 ở 午 chỉ tháng ba. Dòng sinh in «二月».",
+    "sua_de_xuat": {
+     "thang": 3
+    }
+   },
+   "la_ve": {
+    "menh": "寅",
+    "tu_vi": "未"
+   }
+  },
+  {
+   "trang_tep": 257,
+   "trang_in": 241,
+   "ben": "trai",
+   "ten": "安祿山命",
+   "am_duong_gioi": "陰男",
+   "dong_sinh": "己未年七月初七日戌時生",
+   "cuc_in": "火六局",
+   "nam_can": "己",
+   "nam_chi": "未",
+   "thang": 7,
+   "thang_nhuan": false,
+   "ngay": 7,
+   "gio": "戌",
+   "la_ve": {
+    "menh": "戌",
+    "tu_vi": "戌"
+   }
+  }
+ ],
+ "phan_xu_ghi_chu": "Mục «phan_xu» chỉ có ở 13 lá mà Cục in khác Cục tính từ dòng sinh. «sua_de_xuat» là chữ nên đọc theo chính các sao vẽ trong lá; dòng sinh vẫn giữ nguyên như bản in. Phần xem lá làm ở 260 dpi, chỉ dựa vào nhãn 命垣/命宫, vị trí 紫微 và các sao lớn dễ đọc (祿存, 擎羊, 文昌, 文曲, 左輔, 右弼).",
+ "la_ve_ghi_chu": "«la_ve» = điều thấy trong lá vẽ: «menh» là chi của ô có nhãn 命垣 / 命宫, «tu_vi» là chi của ô có hai chữ 紫微 (lá xếp theo lối thường: hàng trên 巳午未申, cột phải 酉戌, hàng dưới 亥子丑寅 từ phải sang, cột trái 卯辰). Cách soát: cắt đúng ô mà máy an sao chỉ ra từ dòng sinh, xem bằng mắt ô ấy có nhãn / có chữ hay không (226 ô ở 150 dpi); ô nào không thấy thì mở cả trang, 17 ô ngờ phóng 300 dpi. Đây là soát xác nhận, không phải chép mù: nếu một lá in 紫微 ở hai ô thì cách này không bắt được. «lech_ngay»: lá vẽ 紫微 ở một ô khác với ô mà ngày in dẫn tới («theo_dong_in»); «ngay_hop» là những ngày, với cùng Cục, đặt 紫微 đúng ô lá vẽ. «khuyet_chu_tu_vi»: ô ấy không in hai chữ 紫微, nhưng 天府 («thien_phu») và các chính tinh khác nằm đúng chỗ khi Tử Vi ở ô máy chỉ."
+}

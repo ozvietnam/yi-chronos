@@ -1,0 +1,1472 @@
+{
+ "schema_version": "tu_vi_do_sang_v2",
+ "phai": "toan_thu_quyen_3",
+ "ten_bang": "Danh sách độ sáng theo sao trong «紫微斗数全书» quyển 3 (论诸星同位垣各司所宜分别富贵贫贱夭寿)",
+ "nguon": {
+  "sach": "紫微斗数全书, bản chữ Hán giản thể (tủ sách «康节说易全书»), quyển 3 (卷之三)",
+  "tep": "thư viện sách/tử vi đẩu sô/tuvidauso-zh.pdf",
+  "trang_tep": "179–194",
+  "trang_in": "163–178",
+  "cach_chep": "Hai máy Google đọc cả cuốn (22/12); Document AI đọc được các chữ khoanh tròn 庙 旺 地 平 利 陷. Cắt 19 đoạn danh sách từ ảnh 160 dpi theo toạ độ khối chữ, đọc bằng mắt từng đoạn rồi chép. So lại với chữ Document AI đọc: 18 trên 19 dòng trùng tập cung; dòng Thiên Lương máy xếp lạc hai cung cuối (巳, 亥) xuống dòng khác, bản chép theo ảnh. Chép ngày 2026-12-23.",
+  "ghi_chu": "Danh sách của sách KHÔNG nêu đủ 12 cung cho mỗi sao (14 chính tinh: 130 trên 168 ô). Cung sách không nêu thì để trống, không lấy từ nguồn khác để trám. 地 trong danh sách là «đắc địa»."
+ },
+ "muc": [
+  {
+   "ma": "mieu",
+   "han": "庙",
+   "ten": "miếu",
+   "nhan": "Miếu (sáng nhất)",
+   "diem": 4,
+   "mau": "#10b981"
+  },
+  {
+   "ma": "vuong",
+   "han": "旺",
+   "ten": "vượng",
+   "nhan": "Vượng (sáng)",
+   "diem": 3,
+   "mau": "#5be5d3"
+  },
+  {
+   "ma": "dac",
+   "han": "得地",
+   "ten": "đắc",
+   "nhan": "Đắc địa (khá)",
+   "diem": 2,
+   "mau": "#94a3b8"
+  },
+  {
+   "ma": "loi",
+   "han": "利益",
+   "ten": "lợi",
+   "nhan": "Lợi ích (hơi thuận)",
+   "diem": 1,
+   "mau": "#b8c4d6"
+  },
+  {
+   "ma": "binh",
+   "han": "平和",
+   "ten": "bình",
+   "nhan": "Bình hòa (trung tính)",
+   "diem": 0,
+   "mau": "#cbd5e1"
+  },
+  {
+   "ma": "bat_dac",
+   "han": "不得地",
+   "ten": "bất đắc",
+   "nhan": "Bất đắc địa (yếu)",
+   "diem": -1,
+   "mau": "#fbbf24"
+  },
+  {
+   "ma": "ham",
+   "han": "落陷",
+   "ten": "hãm",
+   "nhan": "Lạc hãm (yếu nhất)",
+   "diem": -2,
+   "mau": "#d65a4a"
+  }
+ ],
+ "chu_viet_tat": {
+  "紫": "Tử Vi",
+  "机": "Thiên Cơ",
+  "日": "Thái Dương",
+  "武": "Vũ Khúc",
+  "同": "Thiên Đồng",
+  "贞": "Liêm Trinh",
+  "府": "Thiên Phủ",
+  "月": "Thái Âm",
+  "阴": "Thái Âm",
+  "贪": "Tham Lang",
+  "巨": "Cự Môn",
+  "相": "Thiên Tướng",
+  "梁": "Thiên Lương",
+  "杀": "Thất Sát",
+  "破": "Phá Quân",
+  "昌": "Văn Xương",
+  "曲": "Văn Khúc",
+  "存": "Lộc Tồn",
+  "羊": "Kình Dương",
+  "陀": "Đà La",
+  "火": "Hỏa Tinh",
+  "铃": "Linh Tinh",
+  "马": "Thiên Mã",
+  "禄": "Lộc (hình ghi 禄; không rõ là Lộc Tồn hay Hóa Lộc)"
+ },
+ "chinh_tinh": [
+  "Tử Vi",
+  "Thiên Cơ",
+  "Thái Dương",
+  "Vũ Khúc",
+  "Thiên Đồng",
+  "Liêm Trinh",
+  "Thiên Phủ",
+  "Thái Âm",
+  "Tham Lang",
+  "Cự Môn",
+  "Thiên Tướng",
+  "Thiên Lương",
+  "Thất Sát",
+  "Phá Quân"
+ ],
+ "hinh": {
+  "mieu": {
+   "ty": "府相梁机月曲破",
+   "suu": "紫府相月昌曲武杀陀",
+   "dan": "紫府相梁贞巨杀火铃",
+   "mao": "同日巨铃",
+   "thin": "梁机曲贪陀",
+   "ti": "同昌曲",
+   "ngo": "紫梁机日破火铃",
+   "mui": "紫府武贪杀陀",
+   "than": "相贞巨杀",
+   "dau": "昌曲巨",
+   "tuat": "机武贪杀陀火铃",
+   "hoi": "同月"
+  },
+  "vuong": {
+   "ty": "同武贪巨杀",
+   "suu": "梁巨破",
+   "dan": "日",
+   "mao": "紫机曲杀",
+   "thin": "府日破",
+   "ti": "紫日",
+   "ngo": "府武贪巨杀",
+   "mui": "梁曲破",
+   "than": "紫同",
+   "dau": "府机月杀",
+   "tuat": "府月破",
+   "hoi": "紫曲巨"
+  },
+  "dac": {
+   "ty": "昌陀",
+   "suu": "火",
+   "dan": "",
+   "mao": "府梁",
+   "thin": "昌铃",
+   "ti": "府相火铃",
+   "ngo": "",
+   "mui": "相铃",
+   "than": "府昌铃",
+   "dau": "火",
+   "tuat": "梁",
+   "hoi": "府相陀"
+  },
+  "loi": {
+   "ty": "",
+   "suu": "贞",
+   "dan": "",
+   "mao": "",
+   "thin": "贞",
+   "ti": "",
+   "ngo": "",
+   "mui": "贞",
+   "than": "",
+   "dau": "",
+   "tuat": "贞",
+   "hoi": ""
+  },
+  "binh": {
+   "ty": "紫",
+   "suu": "",
+   "dan": "",
+   "mao": "",
+   "thin": "巨",
+   "ti": "武巨杀",
+   "ngo": "",
+   "mui": "巨",
+   "than": "",
+   "dau": "",
+   "tuat": "巨",
+   "hoi": "武杀"
+  },
+  "bat_dac": {
+   "ty": "",
+   "suu": "",
+   "dan": "",
+   "mao": "",
+   "thin": "",
+   "ti": "",
+   "ngo": "",
+   "mui": "",
+   "than": "",
+   "dau": "",
+   "tuat": "",
+   "hoi": ""
+  },
+  "ham": {
+   "ty": "日铃",
+   "suu": "同机日",
+   "dan": "月昌破",
+   "mao": "相月陀",
+   "thin": "月",
+   "ti": "梁月贪贞",
+   "ngo": "同月昌曲",
+   "mui": "同机",
+   "than": "梁破",
+   "dau": "相同陀铃",
+   "tuat": "日昌曲",
+   "hoi": "梁日贪贞铃"
+  }
+ },
+ "ghi_chu_ban_in": [],
+ "ghi_chu_chu_in": [
+  {
+   "sao": "Thiên Tướng",
+   "chi": "ti",
+   "chi_tiet": "Bản in ghi «地 己、未、亥»: 己 là thiên can, ở đây là chữ 巳 in nhầm (đứng trong danh sách cung)."
+  },
+  {
+   "sao": "Liêm Trinh",
+   "chi": "than",
+   "chi_tiet": "Bản in ghi «庙 寅、甲»: 甲 là thiên can, ở đây là chữ 申 in nhầm (Dần – Thân đối nhau)."
+  },
+  {
+   "sao": "Hỏa Tinh",
+   "chi": null,
+   "chi_tiet": "Sau chữ 陷 bản in để trống, không nêu cung nào."
+  }
+ ],
+ "trang_theo_sao": {
+  "Tử Vi": 179,
+  "Thiên Phủ": 181,
+  "Thiên Tướng": 181,
+  "Thiên Lương": 182,
+  "Thiên Đồng": 183,
+  "Thiên Cơ": 183,
+  "Thái Dương": 184,
+  "Thái Âm": 184,
+  "Văn Xương": 185,
+  "Văn Khúc": 186,
+  "Vũ Khúc": 187,
+  "Tham Lang": 188,
+  "Liêm Trinh": 189,
+  "Cự Môn": 190,
+  "Thất Sát": 191,
+  "Phá Quân": 192,
+  "Đà La": 193,
+  "Hỏa Tinh": 194,
+  "Linh Tinh": 194
+ },
+ "o": [
+  {
+   "sao": "Tử Vi",
+   "han": "紫微",
+   "chi": "dan",
+   "muc": "mieu",
+   "trang_tep": 179
+  },
+  {
+   "sao": "Tử Vi",
+   "han": "紫微",
+   "chi": "ngo",
+   "muc": "mieu",
+   "trang_tep": 179
+  },
+  {
+   "sao": "Tử Vi",
+   "han": "紫微",
+   "chi": "suu",
+   "muc": "mieu",
+   "trang_tep": 179
+  },
+  {
+   "sao": "Tử Vi",
+   "han": "紫微",
+   "chi": "mui",
+   "muc": "mieu",
+   "trang_tep": 179
+  },
+  {
+   "sao": "Tử Vi",
+   "han": "紫微",
+   "chi": "than",
+   "muc": "vuong",
+   "trang_tep": 179
+  },
+  {
+   "sao": "Tử Vi",
+   "han": "紫微",
+   "chi": "hoi",
+   "muc": "vuong",
+   "trang_tep": 179
+  },
+  {
+   "sao": "Tử Vi",
+   "han": "紫微",
+   "chi": "mao",
+   "muc": "vuong",
+   "trang_tep": 179
+  },
+  {
+   "sao": "Tử Vi",
+   "han": "紫微",
+   "chi": "ti",
+   "muc": "vuong",
+   "trang_tep": 179
+  },
+  {
+   "sao": "Tử Vi",
+   "han": "紫微",
+   "chi": "ty",
+   "muc": "binh",
+   "trang_tep": 179
+  },
+  {
+   "sao": "Thiên Phủ",
+   "han": "天府",
+   "chi": "ty",
+   "muc": "mieu",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Phủ",
+   "han": "天府",
+   "chi": "suu",
+   "muc": "mieu",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Phủ",
+   "han": "天府",
+   "chi": "dan",
+   "muc": "mieu",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Phủ",
+   "han": "天府",
+   "chi": "mui",
+   "muc": "mieu",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Phủ",
+   "han": "天府",
+   "chi": "ngo",
+   "muc": "vuong",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Phủ",
+   "han": "天府",
+   "chi": "dau",
+   "muc": "vuong",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Phủ",
+   "han": "天府",
+   "chi": "thin",
+   "muc": "vuong",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Phủ",
+   "han": "天府",
+   "chi": "tuat",
+   "muc": "vuong",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Phủ",
+   "han": "天府",
+   "chi": "mao",
+   "muc": "dac",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Phủ",
+   "han": "天府",
+   "chi": "ti",
+   "muc": "dac",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Phủ",
+   "han": "天府",
+   "chi": "than",
+   "muc": "dac",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Phủ",
+   "han": "天府",
+   "chi": "hoi",
+   "muc": "dac",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Tướng",
+   "han": "天相",
+   "chi": "ty",
+   "muc": "mieu",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Tướng",
+   "han": "天相",
+   "chi": "suu",
+   "muc": "mieu",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Tướng",
+   "han": "天相",
+   "chi": "dan",
+   "muc": "mieu",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Tướng",
+   "han": "天相",
+   "chi": "than",
+   "muc": "mieu",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Tướng",
+   "han": "天相",
+   "chi": "ti",
+   "muc": "dac",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Tướng",
+   "han": "天相",
+   "chi": "mui",
+   "muc": "dac",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Tướng",
+   "han": "天相",
+   "chi": "hoi",
+   "muc": "dac",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Tướng",
+   "han": "天相",
+   "chi": "mao",
+   "muc": "ham",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Tướng",
+   "han": "天相",
+   "chi": "dau",
+   "muc": "ham",
+   "trang_tep": 181
+  },
+  {
+   "sao": "Thiên Lương",
+   "han": "天梁",
+   "chi": "ty",
+   "muc": "mieu",
+   "trang_tep": 182
+  },
+  {
+   "sao": "Thiên Lương",
+   "han": "天梁",
+   "chi": "dan",
+   "muc": "mieu",
+   "trang_tep": 182
+  },
+  {
+   "sao": "Thiên Lương",
+   "han": "天梁",
+   "chi": "thin",
+   "muc": "mieu",
+   "trang_tep": 182
+  },
+  {
+   "sao": "Thiên Lương",
+   "han": "天梁",
+   "chi": "ngo",
+   "muc": "mieu",
+   "trang_tep": 182
+  },
+  {
+   "sao": "Thiên Lương",
+   "han": "天梁",
+   "chi": "suu",
+   "muc": "vuong",
+   "trang_tep": 182
+  },
+  {
+   "sao": "Thiên Lương",
+   "han": "天梁",
+   "chi": "mui",
+   "muc": "vuong",
+   "trang_tep": 182
+  },
+  {
+   "sao": "Thiên Lương",
+   "han": "天梁",
+   "chi": "tuat",
+   "muc": "dac",
+   "trang_tep": 182
+  },
+  {
+   "sao": "Thiên Lương",
+   "han": "天梁",
+   "chi": "mao",
+   "muc": "dac",
+   "trang_tep": 182
+  },
+  {
+   "sao": "Thiên Lương",
+   "han": "天梁",
+   "chi": "than",
+   "muc": "ham",
+   "trang_tep": 182
+  },
+  {
+   "sao": "Thiên Lương",
+   "han": "天梁",
+   "chi": "ti",
+   "muc": "ham",
+   "trang_tep": 182
+  },
+  {
+   "sao": "Thiên Lương",
+   "han": "天梁",
+   "chi": "hoi",
+   "muc": "ham",
+   "trang_tep": 182
+  },
+  {
+   "sao": "Thiên Đồng",
+   "han": "天同",
+   "chi": "mao",
+   "muc": "mieu",
+   "trang_tep": 183
+  },
+  {
+   "sao": "Thiên Đồng",
+   "han": "天同",
+   "chi": "ti",
+   "muc": "mieu",
+   "trang_tep": 183
+  },
+  {
+   "sao": "Thiên Đồng",
+   "han": "天同",
+   "chi": "hoi",
+   "muc": "mieu",
+   "trang_tep": 183
+  },
+  {
+   "sao": "Thiên Đồng",
+   "han": "天同",
+   "chi": "ty",
+   "muc": "vuong",
+   "trang_tep": 183
+  },
+  {
+   "sao": "Thiên Đồng",
+   "han": "天同",
+   "chi": "than",
+   "muc": "vuong",
+   "trang_tep": 183
+  },
+  {
+   "sao": "Thiên Đồng",
+   "han": "天同",
+   "chi": "suu",
+   "muc": "ham",
+   "trang_tep": 183
+  },
+  {
+   "sao": "Thiên Đồng",
+   "han": "天同",
+   "chi": "mui",
+   "muc": "ham",
+   "trang_tep": 183
+  },
+  {
+   "sao": "Thiên Đồng",
+   "han": "天同",
+   "chi": "dau",
+   "muc": "ham",
+   "trang_tep": 183
+  },
+  {
+   "sao": "Thiên Đồng",
+   "han": "天同",
+   "chi": "ngo",
+   "muc": "ham",
+   "trang_tep": 183
+  },
+  {
+   "sao": "Thiên Cơ",
+   "han": "天机",
+   "chi": "ty",
+   "muc": "mieu",
+   "trang_tep": 183
+  },
+  {
+   "sao": "Thiên Cơ",
+   "han": "天机",
+   "chi": "ngo",
+   "muc": "mieu",
+   "trang_tep": 183
+  },
+  {
+   "sao": "Thiên Cơ",
+   "han": "天机",
+   "chi": "thin",
+   "muc": "mieu",
+   "trang_tep": 183
+  },
+  {
+   "sao": "Thiên Cơ",
+   "han": "天机",
+   "chi": "tuat",
+   "muc": "mieu",
+   "trang_tep": 183
+  },
+  {
+   "sao": "Thiên Cơ",
+   "han": "天机",
+   "chi": "mao",
+   "muc": "vuong",
+   "trang_tep": 183
+  },
+  {
+   "sao": "Thiên Cơ",
+   "han": "天机",
+   "chi": "dau",
+   "muc": "vuong",
+   "trang_tep": 183
+  },
+  {
+   "sao": "Thiên Cơ",
+   "han": "天机",
+   "chi": "suu",
+   "muc": "ham",
+   "trang_tep": 183
+  },
+  {
+   "sao": "Thiên Cơ",
+   "han": "天机",
+   "chi": "mui",
+   "muc": "ham",
+   "trang_tep": 183
+  },
+  {
+   "sao": "Thái Dương",
+   "han": "太阳",
+   "chi": "mao",
+   "muc": "mieu",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Dương",
+   "han": "太阳",
+   "chi": "ngo",
+   "muc": "mieu",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Dương",
+   "han": "太阳",
+   "chi": "dan",
+   "muc": "vuong",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Dương",
+   "han": "太阳",
+   "chi": "thin",
+   "muc": "vuong",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Dương",
+   "han": "太阳",
+   "chi": "ti",
+   "muc": "vuong",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Dương",
+   "han": "太阳",
+   "chi": "tuat",
+   "muc": "ham",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Dương",
+   "han": "太阳",
+   "chi": "hoi",
+   "muc": "ham",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Dương",
+   "han": "太阳",
+   "chi": "ty",
+   "muc": "ham",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Dương",
+   "han": "太阳",
+   "chi": "suu",
+   "muc": "ham",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Âm",
+   "han": "太阴",
+   "chi": "hoi",
+   "muc": "mieu",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Âm",
+   "han": "太阴",
+   "chi": "ty",
+   "muc": "mieu",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Âm",
+   "han": "太阴",
+   "chi": "suu",
+   "muc": "mieu",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Âm",
+   "han": "太阴",
+   "chi": "dau",
+   "muc": "vuong",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Âm",
+   "han": "太阴",
+   "chi": "tuat",
+   "muc": "vuong",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Âm",
+   "han": "太阴",
+   "chi": "ngo",
+   "muc": "ham",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Âm",
+   "han": "太阴",
+   "chi": "dan",
+   "muc": "ham",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Âm",
+   "han": "太阴",
+   "chi": "thin",
+   "muc": "ham",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Âm",
+   "han": "太阴",
+   "chi": "ti",
+   "muc": "ham",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Thái Âm",
+   "han": "太阴",
+   "chi": "mao",
+   "muc": "ham",
+   "trang_tep": 184
+  },
+  {
+   "sao": "Văn Xương",
+   "han": "文昌",
+   "chi": "suu",
+   "muc": "mieu",
+   "trang_tep": 185
+  },
+  {
+   "sao": "Văn Xương",
+   "han": "文昌",
+   "chi": "ti",
+   "muc": "mieu",
+   "trang_tep": 185
+  },
+  {
+   "sao": "Văn Xương",
+   "han": "文昌",
+   "chi": "dau",
+   "muc": "mieu",
+   "trang_tep": 185
+  },
+  {
+   "sao": "Văn Xương",
+   "han": "文昌",
+   "chi": "than",
+   "muc": "dac",
+   "trang_tep": 185
+  },
+  {
+   "sao": "Văn Xương",
+   "han": "文昌",
+   "chi": "ty",
+   "muc": "dac",
+   "trang_tep": 185
+  },
+  {
+   "sao": "Văn Xương",
+   "han": "文昌",
+   "chi": "thin",
+   "muc": "dac",
+   "trang_tep": 185
+  },
+  {
+   "sao": "Văn Xương",
+   "han": "文昌",
+   "chi": "dan",
+   "muc": "ham",
+   "trang_tep": 185
+  },
+  {
+   "sao": "Văn Xương",
+   "han": "文昌",
+   "chi": "ngo",
+   "muc": "ham",
+   "trang_tep": 185
+  },
+  {
+   "sao": "Văn Xương",
+   "han": "文昌",
+   "chi": "tuat",
+   "muc": "ham",
+   "trang_tep": 185
+  },
+  {
+   "sao": "Văn Khúc",
+   "han": "文曲",
+   "chi": "ty",
+   "muc": "mieu",
+   "trang_tep": 186
+  },
+  {
+   "sao": "Văn Khúc",
+   "han": "文曲",
+   "chi": "thin",
+   "muc": "mieu",
+   "trang_tep": 186
+  },
+  {
+   "sao": "Văn Khúc",
+   "han": "文曲",
+   "chi": "ti",
+   "muc": "mieu",
+   "trang_tep": 186
+  },
+  {
+   "sao": "Văn Khúc",
+   "han": "文曲",
+   "chi": "dau",
+   "muc": "mieu",
+   "trang_tep": 186
+  },
+  {
+   "sao": "Văn Khúc",
+   "han": "文曲",
+   "chi": "suu",
+   "muc": "mieu",
+   "trang_tep": 186
+  },
+  {
+   "sao": "Văn Khúc",
+   "han": "文曲",
+   "chi": "hoi",
+   "muc": "vuong",
+   "trang_tep": 186
+  },
+  {
+   "sao": "Văn Khúc",
+   "han": "文曲",
+   "chi": "mao",
+   "muc": "vuong",
+   "trang_tep": 186
+  },
+  {
+   "sao": "Văn Khúc",
+   "han": "文曲",
+   "chi": "mui",
+   "muc": "vuong",
+   "trang_tep": 186
+  },
+  {
+   "sao": "Văn Khúc",
+   "han": "文曲",
+   "chi": "ngo",
+   "muc": "ham",
+   "trang_tep": 186
+  },
+  {
+   "sao": "Văn Khúc",
+   "han": "文曲",
+   "chi": "tuat",
+   "muc": "ham",
+   "trang_tep": 186
+  },
+  {
+   "sao": "Vũ Khúc",
+   "han": "武曲",
+   "chi": "suu",
+   "muc": "mieu",
+   "trang_tep": 187
+  },
+  {
+   "sao": "Vũ Khúc",
+   "han": "武曲",
+   "chi": "mui",
+   "muc": "mieu",
+   "trang_tep": 187
+  },
+  {
+   "sao": "Vũ Khúc",
+   "han": "武曲",
+   "chi": "tuat",
+   "muc": "mieu",
+   "trang_tep": 187
+  },
+  {
+   "sao": "Vũ Khúc",
+   "han": "武曲",
+   "chi": "ty",
+   "muc": "vuong",
+   "trang_tep": 187
+  },
+  {
+   "sao": "Vũ Khúc",
+   "han": "武曲",
+   "chi": "ngo",
+   "muc": "vuong",
+   "trang_tep": 187
+  },
+  {
+   "sao": "Vũ Khúc",
+   "han": "武曲",
+   "chi": "ti",
+   "muc": "binh",
+   "trang_tep": 187
+  },
+  {
+   "sao": "Vũ Khúc",
+   "han": "武曲",
+   "chi": "hoi",
+   "muc": "binh",
+   "trang_tep": 187
+  },
+  {
+   "sao": "Tham Lang",
+   "han": "贪狼",
+   "chi": "thin",
+   "muc": "mieu",
+   "trang_tep": 188
+  },
+  {
+   "sao": "Tham Lang",
+   "han": "贪狼",
+   "chi": "mui",
+   "muc": "mieu",
+   "trang_tep": 188
+  },
+  {
+   "sao": "Tham Lang",
+   "han": "贪狼",
+   "chi": "tuat",
+   "muc": "mieu",
+   "trang_tep": 188
+  },
+  {
+   "sao": "Tham Lang",
+   "han": "贪狼",
+   "chi": "ty",
+   "muc": "vuong",
+   "trang_tep": 188
+  },
+  {
+   "sao": "Tham Lang",
+   "han": "贪狼",
+   "chi": "ngo",
+   "muc": "vuong",
+   "trang_tep": 188
+  },
+  {
+   "sao": "Tham Lang",
+   "han": "贪狼",
+   "chi": "ti",
+   "muc": "ham",
+   "trang_tep": 188
+  },
+  {
+   "sao": "Tham Lang",
+   "han": "贪狼",
+   "chi": "hoi",
+   "muc": "ham",
+   "trang_tep": 188
+  },
+  {
+   "sao": "Liêm Trinh",
+   "han": "廉贞",
+   "chi": "dan",
+   "muc": "mieu",
+   "trang_tep": 189
+  },
+  {
+   "sao": "Liêm Trinh",
+   "han": "廉贞",
+   "chi": "than",
+   "muc": "mieu",
+   "trang_tep": 189
+  },
+  {
+   "sao": "Liêm Trinh",
+   "han": "廉贞",
+   "chi": "thin",
+   "muc": "loi",
+   "trang_tep": 189
+  },
+  {
+   "sao": "Liêm Trinh",
+   "han": "廉贞",
+   "chi": "tuat",
+   "muc": "loi",
+   "trang_tep": 189
+  },
+  {
+   "sao": "Liêm Trinh",
+   "han": "廉贞",
+   "chi": "suu",
+   "muc": "loi",
+   "trang_tep": 189
+  },
+  {
+   "sao": "Liêm Trinh",
+   "han": "廉贞",
+   "chi": "mui",
+   "muc": "loi",
+   "trang_tep": 189
+  },
+  {
+   "sao": "Liêm Trinh",
+   "han": "廉贞",
+   "chi": "ti",
+   "muc": "ham",
+   "trang_tep": 189
+  },
+  {
+   "sao": "Liêm Trinh",
+   "han": "廉贞",
+   "chi": "hoi",
+   "muc": "ham",
+   "trang_tep": 189
+  },
+  {
+   "sao": "Cự Môn",
+   "han": "巨门",
+   "chi": "mao",
+   "muc": "mieu",
+   "trang_tep": 190
+  },
+  {
+   "sao": "Cự Môn",
+   "han": "巨门",
+   "chi": "dan",
+   "muc": "mieu",
+   "trang_tep": 190
+  },
+  {
+   "sao": "Cự Môn",
+   "han": "巨门",
+   "chi": "than",
+   "muc": "mieu",
+   "trang_tep": 190
+  },
+  {
+   "sao": "Cự Môn",
+   "han": "巨门",
+   "chi": "dau",
+   "muc": "mieu",
+   "trang_tep": 190
+  },
+  {
+   "sao": "Cự Môn",
+   "han": "巨门",
+   "chi": "ty",
+   "muc": "vuong",
+   "trang_tep": 190
+  },
+  {
+   "sao": "Cự Môn",
+   "han": "巨门",
+   "chi": "suu",
+   "muc": "vuong",
+   "trang_tep": 190
+  },
+  {
+   "sao": "Cự Môn",
+   "han": "巨门",
+   "chi": "ngo",
+   "muc": "vuong",
+   "trang_tep": 190
+  },
+  {
+   "sao": "Cự Môn",
+   "han": "巨门",
+   "chi": "hoi",
+   "muc": "vuong",
+   "trang_tep": 190
+  },
+  {
+   "sao": "Cự Môn",
+   "han": "巨门",
+   "chi": "thin",
+   "muc": "binh",
+   "trang_tep": 190
+  },
+  {
+   "sao": "Cự Môn",
+   "han": "巨门",
+   "chi": "ti",
+   "muc": "binh",
+   "trang_tep": 190
+  },
+  {
+   "sao": "Cự Môn",
+   "han": "巨门",
+   "chi": "mui",
+   "muc": "binh",
+   "trang_tep": 190
+  },
+  {
+   "sao": "Cự Môn",
+   "han": "巨门",
+   "chi": "tuat",
+   "muc": "binh",
+   "trang_tep": 190
+  },
+  {
+   "sao": "Thất Sát",
+   "han": "七杀",
+   "chi": "suu",
+   "muc": "mieu",
+   "trang_tep": 191
+  },
+  {
+   "sao": "Thất Sát",
+   "han": "七杀",
+   "chi": "dan",
+   "muc": "mieu",
+   "trang_tep": 191
+  },
+  {
+   "sao": "Thất Sát",
+   "han": "七杀",
+   "chi": "mui",
+   "muc": "mieu",
+   "trang_tep": 191
+  },
+  {
+   "sao": "Thất Sát",
+   "han": "七杀",
+   "chi": "than",
+   "muc": "mieu",
+   "trang_tep": 191
+  },
+  {
+   "sao": "Thất Sát",
+   "han": "七杀",
+   "chi": "tuat",
+   "muc": "mieu",
+   "trang_tep": 191
+  },
+  {
+   "sao": "Thất Sát",
+   "han": "七杀",
+   "chi": "ty",
+   "muc": "vuong",
+   "trang_tep": 191
+  },
+  {
+   "sao": "Thất Sát",
+   "han": "七杀",
+   "chi": "ngo",
+   "muc": "vuong",
+   "trang_tep": 191
+  },
+  {
+   "sao": "Thất Sát",
+   "han": "七杀",
+   "chi": "mao",
+   "muc": "vuong",
+   "trang_tep": 191
+  },
+  {
+   "sao": "Thất Sát",
+   "han": "七杀",
+   "chi": "dau",
+   "muc": "vuong",
+   "trang_tep": 191
+  },
+  {
+   "sao": "Thất Sát",
+   "han": "七杀",
+   "chi": "ti",
+   "muc": "binh",
+   "trang_tep": 191
+  },
+  {
+   "sao": "Thất Sát",
+   "han": "七杀",
+   "chi": "hoi",
+   "muc": "binh",
+   "trang_tep": 191
+  },
+  {
+   "sao": "Phá Quân",
+   "han": "破军",
+   "chi": "ty",
+   "muc": "mieu",
+   "trang_tep": 192
+  },
+  {
+   "sao": "Phá Quân",
+   "han": "破军",
+   "chi": "ngo",
+   "muc": "mieu",
+   "trang_tep": 192
+  },
+  {
+   "sao": "Phá Quân",
+   "han": "破军",
+   "chi": "thin",
+   "muc": "vuong",
+   "trang_tep": 192
+  },
+  {
+   "sao": "Phá Quân",
+   "han": "破军",
+   "chi": "tuat",
+   "muc": "vuong",
+   "trang_tep": 192
+  },
+  {
+   "sao": "Phá Quân",
+   "han": "破军",
+   "chi": "suu",
+   "muc": "vuong",
+   "trang_tep": 192
+  },
+  {
+   "sao": "Phá Quân",
+   "han": "破军",
+   "chi": "mui",
+   "muc": "vuong",
+   "trang_tep": 192
+  },
+  {
+   "sao": "Phá Quân",
+   "han": "破军",
+   "chi": "dan",
+   "muc": "ham",
+   "trang_tep": 192
+  },
+  {
+   "sao": "Phá Quân",
+   "han": "破军",
+   "chi": "than",
+   "muc": "ham",
+   "trang_tep": 192
+  },
+  {
+   "sao": "Đà La",
+   "han": "陀罗",
+   "chi": "thin",
+   "muc": "mieu",
+   "trang_tep": 193
+  },
+  {
+   "sao": "Đà La",
+   "han": "陀罗",
+   "chi": "tuat",
+   "muc": "mieu",
+   "trang_tep": 193
+  },
+  {
+   "sao": "Đà La",
+   "han": "陀罗",
+   "chi": "suu",
+   "muc": "mieu",
+   "trang_tep": 193
+  },
+  {
+   "sao": "Đà La",
+   "han": "陀罗",
+   "chi": "mui",
+   "muc": "mieu",
+   "trang_tep": 193
+  },
+  {
+   "sao": "Đà La",
+   "han": "陀罗",
+   "chi": "mao",
+   "muc": "ham",
+   "trang_tep": 193
+  },
+  {
+   "sao": "Đà La",
+   "han": "陀罗",
+   "chi": "dau",
+   "muc": "ham",
+   "trang_tep": 193
+  },
+  {
+   "sao": "Đà La",
+   "han": "陀罗",
+   "chi": "ty",
+   "muc": "dac",
+   "trang_tep": 193
+  },
+  {
+   "sao": "Đà La",
+   "han": "陀罗",
+   "chi": "hoi",
+   "muc": "dac",
+   "trang_tep": 193
+  },
+  {
+   "sao": "Hỏa Tinh",
+   "han": "火星",
+   "chi": "dan",
+   "muc": "mieu",
+   "trang_tep": 194
+  },
+  {
+   "sao": "Hỏa Tinh",
+   "han": "火星",
+   "chi": "ngo",
+   "muc": "mieu",
+   "trang_tep": 194
+  },
+  {
+   "sao": "Hỏa Tinh",
+   "han": "火星",
+   "chi": "tuat",
+   "muc": "mieu",
+   "trang_tep": 194
+  },
+  {
+   "sao": "Hỏa Tinh",
+   "han": "火星",
+   "chi": "ti",
+   "muc": "dac",
+   "trang_tep": 194
+  },
+  {
+   "sao": "Hỏa Tinh",
+   "han": "火星",
+   "chi": "dau",
+   "muc": "dac",
+   "trang_tep": 194
+  },
+  {
+   "sao": "Hỏa Tinh",
+   "han": "火星",
+   "chi": "suu",
+   "muc": "dac",
+   "trang_tep": 194
+  },
+  {
+   "sao": "Linh Tinh",
+   "han": "铃星",
+   "chi": "dan",
+   "muc": "mieu",
+   "trang_tep": 194
+  },
+  {
+   "sao": "Linh Tinh",
+   "han": "铃星",
+   "chi": "mao",
+   "muc": "mieu",
+   "trang_tep": 194
+  },
+  {
+   "sao": "Linh Tinh",
+   "han": "铃星",
+   "chi": "ngo",
+   "muc": "mieu",
+   "trang_tep": 194
+  },
+  {
+   "sao": "Linh Tinh",
+   "han": "铃星",
+   "chi": "tuat",
+   "muc": "mieu",
+   "trang_tep": 194
+  },
+  {
+   "sao": "Linh Tinh",
+   "han": "铃星",
+   "chi": "thin",
+   "muc": "dac",
+   "trang_tep": 194
+  },
+  {
+   "sao": "Linh Tinh",
+   "han": "铃星",
+   "chi": "ti",
+   "muc": "dac",
+   "trang_tep": 194
+  },
+  {
+   "sao": "Linh Tinh",
+   "han": "铃星",
+   "chi": "mui",
+   "muc": "dac",
+   "trang_tep": 194
+  },
+  {
+   "sao": "Linh Tinh",
+   "han": "铃星",
+   "chi": "than",
+   "muc": "dac",
+   "trang_tep": 194
+  },
+  {
+   "sao": "Linh Tinh",
+   "han": "铃星",
+   "chi": "ty",
+   "muc": "ham",
+   "trang_tep": 194
+  },
+  {
+   "sao": "Linh Tinh",
+   "han": "铃星",
+   "chi": "hoi",
+   "muc": "ham",
+   "trang_tep": 194
+  },
+  {
+   "sao": "Linh Tinh",
+   "han": "铃星",
+   "chi": "dau",
+   "muc": "ham",
+   "trang_tep": 194
+  }
+ ]
+}
