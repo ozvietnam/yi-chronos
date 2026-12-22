@@ -170,6 +170,7 @@ tests/test_tuvi_process.py
 tests/test_van_han_life_arc.py
 tests/test_van_han_thuong_su.py
 tests/test_van_trong_van.py
+tests/test_ve_hinh_hoang_cuc.py
 tests/test_version_contract.py
 tests/test_vong_trang_sinh.py
 tests/test_xu_wallet.py

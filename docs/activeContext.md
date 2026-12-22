@@ -4,7 +4,15 @@
 
 **Cập nhật lần cuối:** 2026-12-22 bởi Claude (Fable 5.2)
 
-## Phiên gần nhất (2026-12-20 → 22: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 → 4; đọc sâu 4 vòng; dịch lại từ chữ Hán — ADR-0006, đã lên máy chủ)
+## Phiên gần nhất (2026-12-20 → 22: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 → 4; đọc sâu 4 vòng; dịch lại từ chữ Hán — ADR-0006, đã lên máy chủ; vẽ lại hình — ADR-0007)
+- **CEO chỉnh 22/12: sách có hình thì phải chăm hình trước, chỉ dịch chữ là phí công.** Đã vẽ lại bảy hình cho 71
+  trang Hoàng Cực đã dịch lại ([ADR-0007](decisions/0007-sach-co-hinh-ve-lai-hinh-truoc.md)): mười hai thần (tr.77),
+  vòng và bảng tứ tượng (tr.80, 81), Thái Cực đồ (tr.89), phương đồ 64 quẻ (tr.92), mười sáu ngôi bảy bậc (tr.104–105,
+  281–283), mười sáu loại vật (tr.273). Bộ vẽ `scripts/ve_hinh_hoang_cuc.py` (tự kiểm với bảng 64 quẻ và phép nhân);
+  ảnh, `index.html`, tệp PDF ở `data/yi_publishing/dich_lai/hoang-cuc-kinh-the-kim-thuyet-thuong/hinh/` (không vào git);
+  ba tệp đọc song ngữ đã có hình ngay dưới số trang. Đã gửi CEO tệp PDF và ảnh.
+  **Dừng ở đâu:** nhánh `feat/ve-lai-hinh-hoang-cuc` (xếp trên nhánh của PR #84) chờ CEO xem hình và cho gộp. Cách làm
+  từ nay: trang có hình thì xem ảnh quét 300–400 dpi, hiểu rồi vẽ bằng mã, chân hình ghi nguồn và chỗ in sai.
 - **Bối cảnh:** CEO thấy luận giải các phái "rất khó hiểu", hỏi kho đã chiết được tinh hoa chưa. Đo: kho là mảnh
   trích rời (~9% ý có giải nghĩa, 1,3% có "vì sao"). CEO chọn "Thử trang tinh hoa".
 - **Đã làm:** gộp PR #82 + deploy tay (CI deploy hỏng vì Tailscale máy chủ đăng xuất) + đồng bộ bảng ghim lên máy
@@ -132,6 +140,8 @@
 - Ba việc sau đợt đọc sâu 21/12 (bảng ở cuối `docs/design/doc-sau-vi-sao-nguoi-xua-doan-biet-duc-ket.md`): đổi nhãn
   "TAM YẾU" trên màn gieo quẻ; cho máy đọc dấu ngoài theo lối Thập Ứng; gắn cờ ý #1080239. (Việc thứ tư, dịch lại từ
   chữ Hán, CEO đã cho làm: ADR-0006.)
+- Sau ADR-0007 (vẽ lại hình): CEO xem bảy hình rồi cho ý; có đưa hình lên web / vào sách xuất bản không; vẽ lại hình
+  cho sách nào tiếp (Mai Hoa quyển 3, Tử Vi quyển 1, Thiết Bản, phần còn lại của Hoàng Cực).
 - Sau ADR-0006 (PR #83 đã gộp, máy chủ đã áp 22/12): có sửa lời Iron #8 không; có dịch tiếp 414 trang còn lại không;
   nếu dịch tiếp: đọc lại chữ Hán cả cuốn bằng `oz-gg` (hai máy, ước dưới 1 USD) rồi nháp bằng `dich --llm` (ước ~16 USD
   tín dụng) và soát bằng Sonnet, hay vẫn dịch thẳng bằng Sonnet như 71 trang đầu;
