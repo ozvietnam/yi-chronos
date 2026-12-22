@@ -139,14 +139,12 @@ def _cast_chart(birth: str, gender: str, timezone: str = "Asia/Ho_Chi_Minh") -> 
 
     Uses lich_conversion.solar_to_lunar for lunar day/month (handles 早子時 rollover:
     hour ≥ 23 → lunar date of the NEXT day, matching project convention).
-    Uses core.chronos for year can-chi (UTC-boundary corrected in #12).
+    Year can-chi = NĂM ÂM LỊCH (from_birth.nam_can_chi_am_lich), không phải mốc Lập Xuân.
     """
     from .an_sao import cast_la_so
-    from core.chronos import calculate_chronos_state
     from datetime import datetime as _dt
     from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
 
-    chronos = calculate_chronos_state(birth, timezone)
     local_dt = _dt.fromisoformat(birth)
     # lich_conversion already applies 早子時: hour≥23 → rolls to next lunar day
     solar = SolarDateTime(
@@ -163,8 +161,9 @@ def _cast_chart(birth: str, gender: str, timezone: str = "Asia/Ho_Chi_Minh") -> 
     else:
         hour_idx = ((hour + 1) // 2) % 12
     hour_branch = BRANCHES[hour_idx]
-    year_parts = chronos.ganzhi.year.split()
-    year_stem, year_branch = year_parts[0], year_parts[1]
+    # Can-chi NĂM theo ÂM LỊCH (mùng 1 Tết) — không dùng chronos.ganzhi.year (Lập Xuân/Bát Tự)
+    from .from_birth import nam_can_chi_am_lich
+    year_stem, year_branch = nam_can_chi_am_lich(lunar.lunar_year)
 
     return cast_la_so(
         lunar_month=lunar_month,
@@ -928,9 +927,7 @@ OUTPUT JSON với 5 phần (mỗi phần là Markdown text, 6-12 câu phú thi 4
 
         try:
             from engine.tu_vi.psychological_safety import detect_safety_patterns
-            from core.chronos import calculate_chronos_state
-            chronos = calculate_chronos_state(self.person.birth_datetime_local, self.person.timezone)
-            year_stem = chronos.ganzhi.year.split()[0]
+            year_stem = self.la_so["year_stem"]  # can năm ÂM LỊCH của lá số đã lập
             safety = detect_safety_patterns(self.la_so, year_stem)
             if safety:
                 ctx_parts.append("\n=== Safety patterns (cần lưu ý nhẹ trong canh_bao) ===")
@@ -1453,9 +1450,7 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
         # Psych safety patterns
         try:
             from engine.tu_vi.psychological_safety import detect_safety_patterns
-            from core.chronos import calculate_chronos_state
-            chronos = calculate_chronos_state(self.person.birth_datetime_local, self.person.timezone)
-            year_stem = chronos.ganzhi.year.split()[0]
+            year_stem = self.la_so["year_stem"]  # can năm ÂM LỊCH của lá số đã lập
             safety = detect_safety_patterns(self.la_so, year_stem)
             if safety:
                 ctx_parts.append("\n━━━ SAFETY PATTERNS (Q3 p0186) ━━━")
@@ -1510,9 +1505,7 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
         # Q4 — Chiếu Đởm Kinh (parallel system)
         try:
             from engine.tu_vi.chieu_dom_kinh_an_sao import cast_chieu_dom_kinh
-            from core.chronos import calculate_chronos_state
-            chronos = calculate_chronos_state(self.person.birth_datetime_local, self.person.timezone)
-            ys, yb = chronos.ganzhi.year.split()
+            ys, yb = self.la_so["year_stem"], self.la_so["year_branch"]  # năm ÂM LỊCH
             cdk = cast_chieu_dom_kinh(
                 year_stem=ys,
                 year_branch=yb,

@@ -84,7 +84,8 @@ def _cdk_engine_cast(person) -> dict:
 
     chronos = calculate_chronos_state(person.birth_datetime_local, person.timezone or "Asia/Ho_Chi_Minh")
     _d, m_str, _y = chronos.almanac.lunar_date.split("/")
-    year_parts = chronos.ganzhi.year.split()
+    from engine.tu_vi.from_birth import nam_can_chi_am_lich
+    year_parts = nam_can_chi_am_lich(int(_y))  # năm ÂM LỊCH (mùng 1 Tết), không phải Lập Xuân
     dt = datetime.fromisoformat(person.birth_datetime_local)
     hour = dt.hour
     BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
@@ -1348,11 +1349,11 @@ def _compute_luu_nien_years(person, num_years: int = 10) -> list[dict]:
     years = []
     for offset in range(num_years):
         year = current_year + offset
+        # Can-chi của NĂM đó. Trước đây lấy chronos tại 1/1 dương → còn trước Tết nên ra
+        # can-chi của năm TRƯỚC (2026 bị ghi Ất Tỵ thay vì Bính Ngọ) → cả 10 năm lệch một năm.
         try:
-            c = calculate_chronos_state(f"{year}-01-01T12:00:00", person.timezone or "Asia/Ho_Chi_Minh")
-            parts = c.ganzhi.year.split()
-            can = parts[0] if parts else "?"
-            chi = parts[1] if len(parts) > 1 else "?"
+            from engine.tu_vi.luu_tru import year_to_ganzhi
+            can, chi = year_to_ganzhi(year)
         except Exception:
             can, chi = "?", "?"
         age = year - born_year
