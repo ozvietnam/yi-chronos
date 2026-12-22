@@ -2,13 +2,26 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-23 bởi Claude (Fable 5.2)
+**Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
-## Phiên 2026-12-22 → 23 (đêm, phiên đọc sách): đọc cả thư viện — ADR-0011 (chờ CEO cho gộp)
+## Phiên 2026-12-23: Toàn Thư quyển 1 từ chữ Hán, cách cục theo sách — ADR-0015 (chờ CEO cho gộp)
+- **CEO giao:** "Gộp đi em. Tiếp tục làm theo hướng em gợi ý. Và không cần dừng lại hỏi nhiều lần nhé". PR #91 đã gộp và đã lên máy
+  chủ (deploy tay, `main` = `feaad1c3`). Hai nhánh mở cùng đợt: PR #95 (điều văn Thiết Bản, ADR-0013), PR #96 (Tứ Hóa theo phái, ADR-0014).
+- **Nhánh `feat/toan-thu-han-quyen-1`:** cách cục mới (`engine/tu_vi/cach_cuc_sach.py`, `data/tu_vi/cach_cuc_toan_thu.json`),
+  bài lưu gắn dấu ngày sinh (`engine/tu_vi/analyzer.py`, `api/tu_vi_routes.py`), nạp sách mới vào kho (`scripts/nap_ban_dich_lai.py --sach-moi`).
+- **Hai lỗi đang chạy trên máy chủ thật tới khi gộp:** mọi khách nhận cùng 30 cách cục; bài phê mệnh ở thư mục chung `self/` hiện cho
+  tài khoản chưa có bài của mình và cho cả khách chưa đăng nhập.
+- **Kho trên máy phát triển** có thêm cuốn `tu-vi-toan-thu-han` (lô `toan_thu_han_q1-20261223`). Muốn đưa lên máy chủ: `--xuat-goi` rồi
+  `--ap-goi` (đã thử trên bản sao kho: 64 trang, 1.472 ý giống hệt kho nguồn). Lùi lại: `--khoi-phuc`.
+- **Khi gộp cùng PR #94, #95, #96:** vướng ở `docs/activeContext.md`, `docs/roadmap.md`, `tests/gate_files.txt`, `EXPECTED_FILES`.
+  Bài luận ba tầng dùng `cach_cuc_named.py` (máy riêng, PR #94 đang sửa): sau khi gộp thì đưa về một nguồn.
+- **Việc kế:** quyển 2 từ chữ Hán (trang tệp 81 trở đi, cùng quy trình trong `docs/design/DICH-LAI-TU-CHU-HAN-huong-dan.md`).
+
+## Phiên 2026-12-22 → 23 (đêm, phiên đọc sách): đọc cả thư viện — ADR-0011 (đã gộp 23/12, PR #91)
 - **CEO giao trước khi nghỉ:** "Bật chế độ tự hành dùng google đọc sách cho hiệu quả nhé. 10 tiếng nữa báo cáo anh kết quả… Một dev
   khác đang nâng cấp mảng tử vi, em có thể làm cùng phần đọc sách và xây từ điển cùng với bạn ấy."
 - **Nhánh `feat/doc-sach-gg-dem-2212`** (xếp trên nhánh hình mẻ ba của PR #86; PR #91; đã gộp `main` có PR #90; cổng kiểm tra 192 tệp, xanh
-  trên máy dev: 2.812 đạt, 6 bỏ qua như cũ). **Chưa gộp, chưa lên máy chủ.** Không đụng `engine/`, `api/`, `client/`, `data/tu_vi/`, kho ý.
+  trên máy dev: 2.812 đạt, 6 bỏ qua như cũ). **Đã gộp và lên máy chủ 23/12.** Không đụng `engine/`, `api/`, `client/`, `data/tu_vi/`, kho ý.
 - **Chữ theo trang:** 72 cuốn lấy từ lớp chữ (18.173 trang), 41 cuốn bản quét đọc bằng hai máy Google trên máy chủ (15.677 trang,
   không lô nào hỏng; sổ dùng: Document AI 15.960 trang, Vision 15.961 trang, ước 47–48 USD tín dụng theo giá niêm yết). Tất cả ở `data/yi_publishing/doc_gg/<sách>/trang.jsonl` (ngoài git; mục lục `doc_gg/MUC-LUC.md`). Bản thô của
   máy chủ nằm ở thư mục `yi-gg/doc/` trong nhà của tài khoản chạy việc.

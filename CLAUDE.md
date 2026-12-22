@@ -400,6 +400,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-23 🎓 SÁCH GHI THÌ GIỮ; ĐỔI BẢNG THÌ CHẠY LẠI KẾT LUẬN CŨ (ADR-0005, ADR-0010 bổ sung)**: em đề xuất bỏ khỏi trang Tử Tức các ý sách nói về số con vì ngại nhạy cảm; CEO bác: _"Chuyện số con cái, sách ghi sao em lại bỏ? Anh nghĩ là nên giữ lại, trừ khi sao này em phản biện được là sách sai."_ Bài học: (1) không nguồn thì im, CÓ nguồn thì giữ và trình bày rõ là lời sách; chỉ bỏ khi nêu được căn cứ sách sai; (2) bảng độ sáng mặc định nay là bản chép nguyên của «Tử Vi Đẩu Số Tân Biên», test buộc khớp từng ô; (3) đổi một bảng dữ liệu thì mọi kết luận "đã kiểm chứng" dựa trên bảng cũ phải chạy lại: tương quan của phái Đằng Sơn đảo thứ tự (0,20 và 0,18 thành 0,13 và 0,21).
 
+- **2026-12-23 🎓 KẾT QUẢ GIỐNG NHAU Ở MỌI NGƯỜI LÀ DẤU HIỆU MÁY KHÔNG ĐỌC GÌ (ADR-0015)**: máy tìm cách cục đưa cùng 30 mục cho 200 ngày sinh ngẫu nhiên suốt nhiều tháng mà không ai thấy, vì ai cũng chỉ xem lá của mình. Bài học: (1) phần nào "luận riêng cho từng lá" phải có test chạy nhiều lá và đòi kết quả KHÁC nhau; (2) đếm hết 518.400 lá thì ra độ hiếm thật của từng cách, và lộ sáu cách sách có tên mà không lá nào có; (3) tách câu phú khỏi điều kiện của nó thì sách thành tự mâu thuẫn; (4) bản phiên âm làm ta hiểu ngược "cát phùng hung dã cát" (cát gặp hung VẪN cát), phải về chữ Hán; (5) đường lùi "không có bài của mình thì lấy bài chung" biến thành lộ bài của người khác.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới

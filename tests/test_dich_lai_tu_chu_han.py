@@ -309,6 +309,54 @@ def test_goi_khong_ap_khi_kho_dich_khac_trang_thai_mong_doi(kho, tmp_path):
     assert _trang_thai(dich)["cc"] == truoc["cc"]
 
 
+def _them_cot(conn):
+    for cot in ("author_id INTEGER", "page_end INTEGER", "metadata_json TEXT"):
+        conn.execute(f"ALTER TABLE chunks_v2 ADD COLUMN {cot}")
+    conn.commit()
+
+
+def test_sach_moi_tao_trang_roi_nap_va_khong_dung_sach_khac(kho):
+    _them_cot(kho)
+    truoc, trang = _trang_thai(kho), {33: {"trang": 33, "doan": MOI}, 34: {"trang": 34, "doan": MOI}}
+    assert N.do(kho, "toan-thu-han", trang)["thieu_chunk"] == [33, 34]
+    assert N.do(kho, "toan-thu-han", trang, sach_moi=True)["trang_se_tao"] == 2
+    with pytest.raises(ValueError, match="trang 33"):
+        N.nap(kho, "toan-thu-han", trang, "lo-moi")                 # không nói rõ là sách mới thì thiếu trang vẫn là lỗi
+    tk = N.nap(kho, "toan-thu-han", trang, "lo-moi", tac_gia=135, lech_trang=16, nguon_han="hai máy đọc, người soi ảnh")
+    assert tk["trang_tao_moi"] == tk["trang"] == 2 and tk["y_cu_cho_nghi"] == 0
+    dong = kho.execute("SELECT chunk_id, author_id, page_start, page_end, metadata_json, text FROM chunks_v2 WHERE book_corpus_id='toan-thu-han' ORDER BY page_start").fetchall()
+    assert [d[1:5] for d in dong] == [(135, 33, 33, '{"trang_in": 17}'), (135, 34, 34, '{"trang_in": 18}')]
+    assert "Sao đủ để xét hết vật" in dong[0][5]
+    assert {g for (g,) in kho.execute("SELECT ghi_chu FROM chunk_ban WHERE loai='nguyen_van_han'")} == {"hai máy đọc, người soi ảnh"}
+    sau = _trang_thai(kho)
+    assert sau["van"][:2] == truoc["van"] and sau["fv"] == truoc["fv"]
+    N.khoi_phuc(kho, "lo-moi")                                      # về rỗng, giữ mã trang; nạp lại dùng lại mã cũ
+    assert {t for (t,) in kho.execute("SELECT text FROM chunks_v2 WHERE book_corpus_id='toan-thu-han'")} == {""}
+    assert N.nap(kho, "toan-thu-han", trang, "lo-moi", tac_gia=135).get("trang_tao_moi", 0) == 0
+    assert [c for (c,) in kho.execute("SELECT chunk_id FROM chunks_v2 WHERE book_corpus_id='toan-thu-han' ORDER BY page_start")] == [d[0] for d in dong]
+
+
+def test_goi_sach_moi_tao_dung_ma_trang_o_kho_dich_va_dung_lai_khi_trung(kho, tmp_path):
+    import shutil
+    _them_cot(kho)
+    dich_tep, trung_tep = tmp_path / "dich.sqlite3", tmp_path / "trung.sqlite3"
+    for t in (dich_tep, trung_tep):
+        shutil.copy2(kho.execute("PRAGMA database_list").fetchone()[2], t)
+    N.nap(kho, "toan-thu-han", {33: {"trang": 33, "doan": MOI}}, "lo-moi", tac_gia=135)
+    cid = kho.execute("SELECT chunk_id FROM chunks_v2 WHERE book_corpus_id='toan-thu-han'").fetchone()[0]
+    kho.execute("INSERT INTO chunk_classifications VALUES (6, ?, 0)", (cid,))
+    kho.execute("INSERT INTO atomic_questions VALUES (9, ?, 6, 'q mới', 'Sao đủ để xét hết vật trong thiên hạ', 0)", (cid,))
+    kho.commit()
+    goi = json.loads(json.dumps(N.xuat_goi(kho, "lo-moi"), ensure_ascii=False))
+    dich, trung = sqlite3.connect(dich_tep), sqlite3.connect(trung_tep)
+    assert N.kiem_goi(dich, goi) == [] and N.ap_goi(dich, goi)["y_moi"] == 1
+    a, b = _trang_thai(dich), _trang_thai(kho)
+    assert {k: a[k] for k in ("van", "fv", "cc")} == {k: b[k] for k in ("van", "fv", "cc")}
+    trung.execute("INSERT INTO chunks_v2 (chunk_id, book_corpus_id, page_start, text) VALUES (?, 'sách khác', 1, 'x')", (cid,))
+    trung.commit()
+    assert "đã có mã" in N.kiem_goi(trung, goi)[0]
+
+
 def test_xuat_doc_gom_trang_thanh_tep_doc_viet_tren_han_duoi(tmp_path):
     (tmp_path / "p0007.json").write_text(json.dumps({"trang": 7, "doan": MOI, "ngo_quet": ["đoạn 1: 鸟→乌"], "co": []}))
     tep = tmp_path / "doc" / "thu.md"
@@ -348,3 +396,53 @@ def test_sao_luu_lay_ca_phan_chua_gop_cua_kho_wal(kho):
     c = sqlite3.connect(ban)
     assert c.execute("SELECT founder_verified FROM atomic_questions WHERE atom_id = 1").fetchone() == (0,)
     assert c.execute("SELECT COUNT(*) FROM chunks_v2").fetchone() == kho.execute("SELECT COUNT(*) FROM chunks_v2").fetchone()
+
+
+# ── nguồn chữ là bản hai máy đọc (doc_gg), người dịch soi ảnh ──
+def test_doc_trang_gg_bo_dau_trang_so_trang_va_nhan_de_muc(tmp_path):
+    def d(p, chu):
+        return json.dumps({"trang_pdf": p, "trang_in": str(p - 16), "chu": chu}, ensure_ascii=False)
+    f = tmp_path / "trang.jsonl"
+    f.write_text("\n".join([d(17, "原书说明\n太微赋\n斗数至玄至微,理旨难明。\n1"), d(18, "原书说明\n命宫逢之,必主凶亡2"),
+                            d(19, "原书说明\n三方遇吉,富贵可期。\n3")]))
+    t = D.doc_trang_gg(f)
+    assert [(k["text"], k["de_muc"]) for k in t[17][:2]] == [("太微赋", True), ("斗数至玄至微,理旨难明。", False)]
+    assert [k["zh"] for k in D.lam_sach(t[17])] == ["太微赋", "斗数至玄至微,理旨难明。"]
+    assert [k["zh"] for k in D.lam_sach(t[18])] == ["命宫逢之,必主凶亡"]
+
+
+def _trang_may(ra, p, zh):
+    (ra / f"p{p:04d}.han.json").write_text(json.dumps({"trang": p, "doan": [{"loai": "doan", "zh": zh}]}, ensure_ascii=False))
+
+
+def _trang_ban(ra, p, zh, **them):
+    (ra / f"p{p:04d}.ban.json").write_text(json.dumps(
+        {"doan": [{"loai": "doan", "zh": zh, "vi": "Một câu tiếng Việt vừa đủ dài để qua cổng kiểm."}], "ngo_quet": [], **them}, ensure_ascii=False))
+
+
+def test_nhan_ban_ghi_so_cho_sua_chu_va_giu_ban_may(tmp_path):
+    cau = "辰戌丑未四宫安命值之是为入庙更得三方吉化拱照尤美" * 2
+    _trang_may(tmp_path, 46, cau + "绝地天年天似颜回")
+    _trang_ban(tmp_path, 46, cau + "绝地天年夭似颜回")
+    assert D.nhan_ban(tmp_path, [46]) == 0
+    so = [json.loads(x) for x in (tmp_path / "_sua_han.jsonl").read_text().splitlines()]
+    assert [(x["trang"], x["may"], x["nguoi"]) for x in so] == [(46, "天", "夭")] and "[夭]" in so[0]["quanh"]
+    assert "天似颜回" in (tmp_path / "p0046.may.json").read_text() and "夭似颜回" in (tmp_path / "p0046.han.json").read_text()
+    assert D.nhan_ban(tmp_path, [46]) == 0                      # chạy lại: vẫn so với bản máy đọc đầu tiên, không so với bản đã sửa
+    assert len((tmp_path / "_sua_han.jsonl").read_text().splitlines()) == 1
+
+
+def test_nhan_ban_khong_nhan_trang_rot_cau_tru_khi_da_doc_lai_tu_anh(tmp_path, capsys):
+    may, rot = "一二三四五六七八九十" * 5, "一二三四五六七八九十" * 3
+    _trang_may(tmp_path, 47, may)
+    _trang_ban(tmp_path, 47, rot)
+    assert D.nhan_ban(tmp_path, [47, 48]) == 2                  # 47 rớt câu, 48 chưa có
+    assert "KHÔNG NHẬN" in capsys.readouterr().out and not (tmp_path / "p0047.vi.json").exists()
+    _trang_ban(tmp_path, 47, rot, doc_lai_tu_anh=True)
+    assert D.nhan_ban(tmp_path, [47]) == 0
+
+
+@pytest.mark.parametrize("vi, co", [("Lông mày thanh, mày rộng, mắt đẹp mày thanh, tính tao nhã, phong tao, thanh tao.", False),
+                                    ("Mày phải nghe ta.", True), ("Tao nói cho mà biết.", True)])
+def test_giong_van_khong_bat_nham_long_may_va_tao_nha(vi, co):
+    assert any("sai giọng" in x for x in D.kiem([{"loai": "doan", "zh": "眉清目秀", "vi": vi}])) == co

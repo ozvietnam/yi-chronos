@@ -132,6 +132,50 @@ Tên ngoài bảng: phiên âm Hán–Việt chuẩn. Tên quẻ: Càn, Khôn, T
 | 反观 · 以物观物 | phản quan · lấy vật xem vật |
 | 妄知 · 妄言 | biết bừa · nói bừa |
 
+## Sách Tử Vi: «Tử Vi Đẩu Số Toàn Thư» 紫微斗数全书
+
+Luật chung ở trên vẫn áp. Phần này chỉ thêm cách đọc riêng của môn.
+
+**Sách viết tắt tên sao; bản Việt viết đủ tên thường gọi.** 紫 Tử Vi · 机 Thiên Cơ · 日, 阳 Thái Dương · 武 Vũ Khúc ·
+同 Thiên Đồng · 廉, 贞 Liêm Trinh · 府 Thiên Phủ · 月, 阴 Thái Âm · 贪 Tham Lang · 巨 Cự Môn · 相 Thiên Tướng ·
+梁 Thiên Lương · 破 Phá Quân · 昌 Văn Xương · 曲 Văn Khúc · 左, 右 (辅, 弼) Tả Phù, Hữu Bật · 魁, 钺 Thiên Khôi, Thiên Việt ·
+禄 Lộc Tồn hoặc Hóa Lộc (theo mạch; không rõ thì để «Lộc») · 马 Thiên Mã · 羊 (羊刃) Kình Dương · 陀 (罗) Đà La ·
+火 Hỏa Tinh · 铃 Linh Tinh · 空, 劫 Thiên Không, Địa Kiếp · 伤, 使 Thiên Thương, Thiên Sứ · 科, 权, 禄, 忌 bốn Hóa.
+Chuỗi dài thì viết gọn được: «Kình, Đà, Hỏa, Linh, Không, Kiếp».
+
+**Sách gọi sao bằng khí hóa; giữ chữ và mở ngoặc tên sao khi mạch cho biết chắc.** 帝 đế (Tử Vi) · 善 thiện (Thiên Cơ) ·
+贵 quý (Thái Dương) · 财 tài (Vũ Khúc) · 福 phúc (Thiên Đồng) · 囚 tù (Liêm Trinh) · 印 ấn (Thiên Tướng) · 荫 ấm (Thiên Lương) ·
+暗 ám (Cự Môn) · 耗 hao (Phá Quân; hoặc Đại Hao, Tiểu Hao) · 刑 hình (Kình Dương; hoặc Thiên Hình) · 忌 kỵ (Đà La; hoặc Hóa Kỵ).
+Không biết chắc là sao nào thì chỉ để chữ, đừng đoán. «杀» đứng một mình có hai nghĩa: Thất Sát, hoặc «sát tinh» nói chung
+(加杀 «thêm sát tinh», 四杀 «bốn sát tinh» = Kình, Đà, Hỏa, Linh).
+
+| Chữ Hán | Bản Việt |
+|---|---|
+| 身命 · 命宫 · 身宫 | Thân, Mệnh · cung Mệnh · cung Thân |
+| 兄弟 · 夫妻 (妻宫) · 子女 (男女宫, 子息) · 财帛 · 疾厄 · 迁移 | Huynh Đệ · Phu Thê · Tử Tức · Tài Bạch · Tật Ách · Thiên Di |
+| 奴仆 · 官禄 · 田宅 · 福德 · 父母 · 相貌 | Nô Bộc · Quan Lộc · Điền Trạch · Phúc Đức · Phụ Mẫu · Tướng Mạo (tên cũ của cung Phụ Mẫu) |
+| 限 · 大限 · 小限 · 二限 · 流年 · 太岁 | hạn · đại hạn · tiểu hạn · hai hạn · lưu niên · Thái Tuế |
+| 庙 · 旺 · 得地 · 得垣, 入垣 · 陷 · 失度 | miếu · vượng · đắc địa · đúng viên (cung của mình) · hãm · lạc độ |
+| 同宫, 同度, 同垣, 同躔 | cùng cung |
+| 三方四正 · 三合 · 对宫 · 拱 · 照 · 夹 · 朝 · 冲 | tam phương tứ chính · tam hợp · cung đối · củng · chiếu · giáp · chầu · xung |
+| 冲破 · 杀凑 · 守照 | xung phá · sát tinh tụ lại · thủ, chiếu |
+| 甲生人 (chữ là can) · 寅、午、戌生人 (chữ là chi) | người sinh năm Giáp · người sinh năm Dần, Ngọ, Tuất |
+| 合格, 入格 · 上格 · 下格 · 上局, 中局, 下局 | hợp cách · cách hạng trên · cách hạng dưới · cục hạng trên, giữa, dưới |
+| 化吉 · 化气曰贵 | hóa cát · khí hóa gọi là «quý» |
+| 假如 · 诀云, 秘云 · 主 | Ví như · Quyết nói · chủ về |
+| 封赠 · 命妇 · 公卿 · 胥吏, 公吏 | được phong tặng · mệnh phụ · công khanh · nha lại |
+| 九流术士 · 巧艺 | thuật sĩ cửu lưu · nghề khéo tay |
+
+- **Câu phú và lời chú là hai đoạn riêng.** Câu phú thường in đậm; lời chú mở đầu bằng 假如, 如, 此星… Máy đọc hay dính câu
+  phú kế vào cuối lời chú, hoặc rớt mấy chữ cuối câu phú xuống thành một dòng cụt: nhìn ảnh mà tách, ghép lại.
+- **Thơ** giữ mỗi câu một dòng, ngăn bằng xuống dòng trong cùng một đoạn; không gieo vần thêm, không dồn thành văn xuôi.
+- Số năm sinh, tên cung, tên can chi là điều kiện của phép: chép đúng từng chữ, không gộp, không «vân vân».
+- Lời cổ về nữ mệnh, về kẻ hèn người sang dịch thẳng như sách, không làm nhẹ đi, không bình thêm.
+- Tên người: Hi Di tiên sinh 希夷先生 · Bạch Ngọc Thiềm 白玉蟾 (玉蟾先生 Ngọc Thiềm tiên sinh) · Phan Hy Doãn 潘希尹 ·
+  Dương Nhất Vũ 杨一宇 · Nhan Hồi 颜回 · Bành Tổ 彭祖 · Thạch Sùng 石崇 · Đặng Thông 邓通 · Nguyễn Tịch 阮籍 ·
+  Khuất Nguyên 屈原 · Hạng Vũ 项羽 · Lã Hậu 吕后 · Dương Phi 杨妃 · Lý Quảng 李广 · Trọng Do 仲由 · Tử Vũ 子羽 ·
+  Công Dã Tràng 公冶长 · Lục Châu 绿珠 · Giả Nghị 贾谊 · An Lộc Sơn 安禄山 · Gia Cát Khổng Minh 诸葛孔明 · Hàn quân 韩君.
+
 ## Lệnh kiểm (chạy từ gốc kho)
 
 ```
