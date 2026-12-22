@@ -4,7 +4,18 @@
 
 **Cập nhật lần cuối:** 2026-12-22 bởi Claude (Fable 5.2)
 
-## Phiên gần nhất (2026-12-20 → 22: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 → 4; đọc sâu 4 vòng; dịch lại từ chữ Hán — ADR-0006, đã lên máy chủ; vẽ lại hình — ADR-0007)
+## Phiên gần nhất (2026-12-20 → 22: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 → 4; đọc sâu 4 vòng; dịch lại từ chữ Hán — ADR-0006, đã lên máy chủ; vẽ lại hình — ADR-0007; đọc cả cuốn bằng hai máy Google — ADR-0008)
+- **CEO giao 22/12: dùng công cụ Google cùng việc vẽ lại hình để tạo tài sản cho kho**
+  ([ADR-0008](decisions/0008-chu-han-sach-quet-hai-may-doc-bo-phieu.md)). Đã đọc trọn 487 trang Hoàng Cực quyển thượng
+  bằng Document AI và Vision (chạy trên máy chủ, chừng 0,8 USD tín dụng), hợp nhất có bỏ phiếu với chữ MinerU và luật chữ
+  nghề: 275.114 chữ, còn 955 chỗ gắn cờ. Lệnh: `scripts/doc_sach_gg.py` (`doc` chạy trên máy chủ, `hop` chạy ở đâu cũng
+  được), `scripts/tim_trang_hinh.py` (sàng trang có hình, ra tờ tổng để xem bằng mắt). Đã xem bằng mắt cả cuốn và lập
+  [danh mục hình](design/HOANG-CUC-DANH-MUC-HINH.md): 29 trang hình vẽ, 34 trang bảng. Vẽ thêm hình thứ tám (Hà Đồ, Lạc
+  Thư, số cỏ thi và số quẻ; tr.306–308). Bản SVG tám hình ở `docs/hinh/hoang-cuc/`.
+  Dữ liệu (không vào git): `data/yi_publishing/doc_gg/hoang-cuc-kinh-the-kim-thuyet-thuong/` (`tho/`, `han/`,
+  `bao_cao_hop.json`, `hinh/`), bản sao trên máy chủ ở `~/yi-gg/hoang-cuc-thuong/`.
+  **Dừng ở đâu:** mẻ kế tiếp là 17 hình Tiên Thiên của Ngoại Thiên chương 2 (tr.389–439); chữ Hán mới chưa thay chữ MinerU
+  trong bước dịch lại; không chạy dịch máy cả cuốn (đã có bản dịch cũ, dịch máy chỉ là nháp).
 - **CEO chỉnh 22/12: sách có hình thì phải chăm hình trước, chỉ dịch chữ là phí công.** Đã vẽ lại bảy hình cho 71
   trang Hoàng Cực đã dịch lại ([ADR-0007](decisions/0007-sach-co-hinh-ve-lai-hinh-truoc.md)): mười hai thần (tr.77),
   vòng và bảng tứ tượng (tr.80, 81), Thái Cực đồ (tr.89), phương đồ 64 quẻ (tr.92), mười sáu ngôi bảy bậc (tr.104–105,

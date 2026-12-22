@@ -661,6 +661,176 @@ def hinh_muoi_sau_loai(nguoi_soan: dict | None = None) -> str:
 
 
 # ---------------------------------------------------------------- tự kiểm
+# ---------------------------------------------------------------- hình 8: Hà Đồ, Lạc Thư, số cỏ thi và số quẻ (tr.306, 308)
+HA_DO = {"dưới": (1, 6), "trên": (2, 7), "trái": (3, 8), "phải": (4, 9), "giữa": (5, 10)}  # (số trong, số ngoài), lời sách tr.306
+LAC_THU = [[4, 9, 2], [3, 5, 7], [8, 1, 6]]  # «đội chín đạp một», trái 9-4-3-8, phải 2-7-6-1, giữa 5 (tr.307)
+SACH_SO = [  # (dùng, bỏ, ứng với, loại) — tiết «sách số», tr.305
+    (9, 3, "ba mươi sáu hào dương của Càn", "dương · số cùng cực nên biến"),
+    (7, 5, "hai mươi tám hào dương của Đoài, Ly", "dương"),
+    (8, 4, "hai mươi tư hào của Khảm, Cấn, thêm tám hào âm của quẻ trên", "âm"),
+    (6, 6, "hai mươi tư hào âm của Khôn", "âm · số cùng cực nên biến"),
+]
+
+
+def kiem_ha_lac() -> list[str]:
+    """Hà Đồ, Lạc Thư và sách số tự kiểm bằng phép cộng: sai một chấm là lộ."""
+    loi = []
+    so = [n for cap in HA_DO.values() for n in cap]
+    le, chan = [n for n in so if n % 2], [n for n in so if not n % 2]
+    if sorted(so) != list(range(1, 11)) or sum(le) != 25 or sum(chan) != 30:
+        loi.append("Hà Đồ: không đủ mười số, hoặc số trời không ra 25, số đất không ra 30")
+    if any(ngoai - trong != 5 for trong, ngoai in HA_DO.values()):
+        loi.append("Hà Đồ: có cặp không hơn kém nhau năm")
+    L = LAC_THU
+    hang = [sum(r) for r in L] + [sum(L[i][j] for i in range(3)) for j in range(3)] + [L[0][0] + L[1][1] + L[2][2], L[0][2] + L[1][1] + L[2][0]]
+    if sorted(n for r in L for n in r) != list(range(1, 10)) or set(hang) != {15}:
+        loi.append("Lạc Thư: không đủ chín số, hoặc có hàng, cột, đường chéo không ra 15")
+    if any(L[i][j] + L[2 - i][2 - j] != 10 for i in range(3) for j in range(3)) or any(L[i][j] % 2 for i in (0, 2) for j in (0, 2)):
+        loi.append("Lạc Thư: cặp đối nhau không ra 10, hoặc bốn góc không phải số chẵn")
+    if L[0][1] != 9 or L[2][1] != 1 or [L[0][1], L[0][0], L[1][0], L[2][0]] != [9, 4, 3, 8] or [L[0][2], L[1][2], L[2][2], L[2][1]] != [2, 7, 6, 1]:
+        loi.append("Lạc Thư: không khớp lời sách tr.307 (đội chín đạp một; trái 9-4-3-8; phải 2-7-6-1)")
+    if any(dung + bo != 12 or 4 * dung + 4 * bo != 48 for dung, bo, _, _ in SACH_SO) or sorted(d for d, *_ in SACH_SO) != [6, 7, 8, 9]:
+        loi.append("sách số: dùng cộng bỏ không ra mười hai, hoặc thiếu một trong bốn số 6, 7, 8, 9")
+    if 2 * sum(le) - 1 != 7 * 7 or 8 * 8 - 4 != 2 * sum(chan):
+        loi.append("số cỏ thi, số quẻ: 50 bớt 1 không ra 7 × 7, hoặc 8 × 8 bỏ 4 không ra 60")
+    return loi
+
+
+def _cham(x, y, trang: bool, r=8.5):
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{"#ffffff" if trang else MUC}" stroke="{MUC}" stroke-width="1.6"/>'
+
+
+def _day(diem, trang: bool, r=8.5):
+    """Một dãy chấm nối nhau bằng nét mảnh, như bản in."""
+    net = "".join(duong(x1, y1, x2, y2, MUC, 1.1) for (x1, y1), (x2, y2) in zip(diem, diem[1:]))
+    return net + "".join(_cham(x, y, trang, r) for x, y in diem)
+
+
+def _chu_thap(cx, cy, buoc):
+    """Năm chấm trắng xếp chữ thập (số năm ở giữa Hà Đồ và Lạc Thư): đúng năm chấm, chấm giữa không vẽ hai lần."""
+    net = duong(cx - buoc, cy, cx + buoc, cy, MUC, 1.1) + duong(cx, cy - buoc, cx, cy + buoc, MUC, 1.1)
+    return net + "".join(_cham(x, y, True) for x, y in ((cx, cy), (cx - buoc, cy), (cx + buoc, cy), (cx, cy - buoc), (cx, cy + buoc)))
+
+
+def _hang_cham(cx, cy, n, buoc, doc: bool):
+    return [(cx, cy + (i - (n - 1) / 2) * buoc) if doc else (cx + (i - (n - 1) / 2) * buoc, cy) for i in range(n)]
+
+
+def _khoi_cham(cx, cy, n, buoc=21.0, xoay=45):
+    """n chấm đen xếp hai hàng, xoay chéo như bốn góc của Lạc Thư."""
+    a = math.radians(xoay)
+    ra = []
+    for i in range(n):
+        u, v = (i // 2 - (n / 2 - 1) / 2) * buoc, (i % 2 - 0.5) * buoc
+        ra.append((cx + u * math.cos(a) - v * math.sin(a), cy + u * math.sin(a) + v * math.cos(a)))
+    return ra
+
+
+def hinh_ha_do_lac_thu() -> str:
+    W, H = 1500, 1292
+    p = [chu(40, 52, "Hà Đồ, Lạc Thư: mười con số, và vì sao cỏ thi năm mươi, quẻ sáu mươi", 27, 700, neo="start"),
+         chu(40, 82, "河图 · 洛书 · vẽ lại theo Hình 1-1, 1-2 (tr.306) và Hình 1-3 (tr.308), Quan Vật Ngoại Thiên chương 1", 15, 400, PHU, "start"),
+         chu(40, 106, "Chấm trắng là số trời (số lẻ), chấm đen là số đất (số chẵn). Hà Đồ xếp mười số thành năm cặp; Lạc Thư xếp chín số thành ô vuông.", 13.5, 400, PHU, "start")]
+    # ---- Hà Đồ
+    cx, cy = 290, 420
+    p += [hop(40, 136, 500, 560, nen="#fafbfc", bo=14), chu(64, 172, "Hà Đồ", 20, 700, neo="start"), chu(134, 172, "河圖", 17, 400, PHU, "start", han=True),
+          chu(516, 172, "năm cặp, mỗi cặp hơn kém nhau năm", 12.5, 400, PHU, "end")]
+    p.append(_chu_thap(cx, cy, 26))                                                                                   # 5
+    p.append(_day(_hang_cham(cx, cy - 60, 5, 30, False), False) + _day(_hang_cham(cx, cy + 60, 5, 30, False), False))  # 10
+    p += [_day(_hang_cham(cx, cy + 112, 1, 30, False), True), _day(_hang_cham(cx, cy - 112, 2, 36, False), False),   # 1, 2
+          _day(_hang_cham(cx - 112, cy, 3, 30, True), True), _day(_hang_cham(cx + 112, cy, 4, 30, True), False),     # 3, 4
+          _day(_hang_cham(cx, cy + 166, 6, 30, False), False), _day(_hang_cham(cx, cy - 166, 7, 30, False), True),   # 6, 7
+          _day(_hang_cham(cx - 166, cy, 8, 30, True), False), _day(_hang_cham(cx + 166, cy, 9, 30, True), True)]     # 8, 9
+    for s, x, y in (("7", cx + 122, cy - 161), ("2", cx + 40, cy - 107), ("1", cx + 22, cy + 117), ("6", cx + 107, cy + 171),
+                    ("3", cx - 112, cy - 50), ("8", cx - 166, cy - 124), ("4", cx + 112, cy - 64), ("9", cx + 166, cy - 139),
+                    ("5", cx + 40, cy + 31), ("10", cx + 89, cy + 5)):
+        p.append(chu(x, y, s, 15, 700, "#9a6700"))
+    p.append(f'<path d="M{cx + 70},{cy - 60} h7 v120 h-7" fill="none" stroke="#9a6700" stroke-width="1.2"/>')  # mười = hai hàng năm
+    p += [chu(cx, cy - 196, "TRÊN", 11, 700, PHU, gian=2), chu(cx, cy + 206, "DƯỚI", 11, 700, PHU, gian=2),
+          chu(cx - 212, cy + 4, "TRÁI", 11, 700, PHU, gian=2), chu(cx + 213, cy + 4, "PHẢI", 11, 700, PHU, gian=2),
+          chu(cx, 656, "dưới 1–6 · trên 2–7 · trái 3–8 · phải 4–9 · giữa 5–10", 13.5, 600),
+          chu(cx, 678, "«một được năm thành sáu, hai được năm thành bảy… năm được năm thành mười»", 12.5, 400, PHU, nghieng=True)]
+    # ---- Lạc Thư (chấm)
+    lx, ly, d = 800, 420, 150
+    p += [hop(560, 136, 480, 560, nen="#fafbfc", bo=14), chu(584, 172, "Lạc Thư", 20, 700, neo="start"), chu(672, 172, "洛書", 17, 400, PHU, "start", han=True),
+          chu(1016, 172, "đội chín, đạp một", 12.5, 400, PHU, "end")]
+    p.append(_chu_thap(lx, ly, 34))  # 5
+    p += [_day(_hang_cham(lx, ly - d, 9, 21, False), True, 7.5), _day(_hang_cham(lx, ly + d, 1, 21, False), True),
+          _day(_hang_cham(lx - d, ly, 3, 36, True), True), _day(_hang_cham(lx + d, ly, 7, 26, True), True)]
+    for n, gx, gy, xoay in ((4, -1, -1, 45), (2, 1, -1, -45), (8, -1, 1, -45), (6, 1, 1, 45)):
+        diem = _khoi_cham(lx + gx * d, ly + gy * d, n) if n > 2 else [(lx + d - 15, ly - d + 15), (lx + d + 15, ly - d - 15)]
+        if n > 2:
+            diem = _khoi_cham(lx + gx * d, ly + gy * d, n, xoay=xoay)
+            vong = [q for q in diem[0::2]] + [q for q in diem[1::2]][::-1]
+            p.append("".join(duong(*a, *b, MUC, 1.1) for a, b in zip(vong, vong[1:] + vong[:1])) + "".join(_cham(x, y, False, 7.5) for x, y in diem))
+        else:
+            p.append(_day(diem, False, 7.5))
+    for s, x, y in (("9", lx, ly - d - 18), ("1", lx + 24, ly + d + 5), ("3", lx - d, ly - 58), ("7", lx + d, ly - 100), ("5", lx + 50, ly + 39),
+                    ("4", lx - d - 40, ly - d + 5), ("2", lx + d + 40, ly - d + 5), ("8", lx - d - 62, ly + d + 5), ("6", lx + d + 52, ly + d + 5)):
+        p.append(chu(x, y, s, 15, 700, "#9a6700"))
+    p += [chu(lx, 656, "số lẻ ở bốn cạnh và ở giữa, số chẵn ở bốn góc", 13.5, 600),
+          chu(lx, 678, "trái 9-4-3-8 · phải 2-7-6-1 · giữa 5", 12.5, 400, PHU)]
+    # ---- Lạc Thư (ô số)
+    ox, oy, o = 1126, 276, 96
+    p += [hop(1060, 136, 400, 560, nen="#fafbfc", bo=14), chu(1084, 172, "Lạc Thư đọc thành ô số", 20, 700, neo="start")]
+    for i in range(3):
+        for j in range(3):
+            n = LAC_THU[i][j]
+            p += [hop(ox + j * o, oy + i * o, o, o, nen=TROI if n % 2 else DAT, vien="#aab2bd", day=0.9),
+                  chu(ox + j * o + o / 2, oy + i * o + o / 2 + 14, str(n), 40, 700)]
+        p += [chu(ox + 3 * o + 26, oy + i * o + o / 2 + 5, "15", 14, 600, PHU), chu(ox + i * o + o / 2, oy + 3 * o + 26, "15", 14, 600, PHU)]
+    p += [chu(ox + 3 * o + 26, oy + 3 * o + 26, "15", 14, 600, PHU), chu(ox + 3 * o + 26, oy - 14, "15", 14, 600, PHU),
+          hop(ox, oy, 3 * o, 3 * o, vien=MUC, day=1.4),
+          chu(ox + 1.5 * o, oy - 44, "hàng, cột, đường chéo: cộng lại đều ra 15", 13, 400, PHU),
+          chu(1260, 634, "đối nhau qua tâm cộng ra 10:", 13.5, 600), chu(1260, 656, "1–9 · 2–8 · 3–7 · 4–6", 13.5, 600),
+          chu(1260, 678, "mỗi cặp nhân năm rồi cộng lại: 5 + 45 = 50", 12.5, 400, PHU)]
+    # ---- từ mười số ra 50 và 60
+    y0 = 722
+    p += [hop(40, y0, 1420, 214, nen="#fafbfc", bo=14), chu(64, y0 + 36, "Từ mười số ra số cỏ thi và số quẻ", 20, 700, neo="start")]
+    hang = [("TRỜI", [1, 3, 5, 7, 9], 25, 50, "số cỏ thi", "蓍数", "để lại một thẻ, dùng 49 = 7 × 7", TROI),
+            ("ĐẤT", [2, 4, 6, 8, 10], 30, 60, "số quẻ", "卦数", "tám lần tám là 64, bỏ bốn còn 60", DAT)]
+    for k, (ten, ds, tong, doi, nghia, han, cuoi, nen) in enumerate(hang):
+        y = y0 + 62 + k * 50
+        p += [hop(64, y, 800, 40, nen=nen, bo=8), chu(84, y + 26, ten, 13, 700, neo="start", gian=2)]
+        for i, n in enumerate(ds):
+            x = 176 + i * 54
+            p += [_cham(x, y + 20, ten == "TRỜI", 15), chu(x, y + 25, str(n), 13.5, 700, MUC if ten == "TRỜI" else "#ffffff")]
+            if i:
+                p.append(chu(x - 27, y + 25, "+", 14, 400, PHU))
+        p += [chu(446, y + 26, f"= {tong}", 17, 700, neo="start"), chu(520, y + 26, "gộp đôi", 13, 400, PHU, "start"),
+              chu(590, y + 27, f"= {doi}", 21, 700, neo="start"), chu(662, y + 26, nghia, 15, 700, neo="start"),
+              chu(848, y + 26, han, 15, 400, PHU, "end", han=True), chu(884, y + 26, cuoi, 14, 400, neo="start")]
+    loi = ["«Số trời hai mươi lăm, hợp lại thành năm mươi; số đất ba mươi, hợp lại thành sáu mươi… Năm mươi là số cỏ thi, sáu mươi là số quẻ.» (tr.304)",
+           "«Đức của cỏ thi là tròn, ví với số của trời, nên bảy bảy bốn mươi chín; nói năm mươi là kể cả một thẻ giữ lại. Đức của quẻ là vuông, ví với số của đất,",
+           "nên tám tám sáu mươi tư; nói sáu mươi là đã bỏ đi bốn.» (tr.305)"]
+    p += [chu(64, y0 + 180, loi[0], 12.5, 400, PHU, "start", nghieng=True), chu(64, y0 + 200, loi[1] + " " + loi[2], 12.5, 400, PHU, "start", nghieng=True)]
+    # ---- sách số: 48 thẻ = 4 × 12
+    y1 = y0 + 232
+    p += [hop(40, y1, 1420, 214, nen="#fafbfc", bo=14), chu(64, y1 + 36, "Bốn mươi tám thẻ là bốn lần mười hai: bỏ mấy, dùng mấy", 20, 700, neo="start"),
+          chu(1436, y1 + 36, "«Treo một thẻ để tượng cho ba, còn bốn mươi tám là số thẻ của một quẻ.» (tr.305)", 12.5, 400, PHU, "end", nghieng=True)]
+    for k, (dung, bo, ung, loai) in enumerate(SACH_SO):
+        x, y, r = 64 + k * 346, y1 + 56, 330
+        duong_ = dung in (7, 9)
+        p += [hop(x, y, r, 142, nen=TROI if duong_ else DAT, bo=10), chu(x + 18, y + 40, str(dung), 34, 700, neo="start"),
+              chu(x + 50, y + 26, loai, 12.5, 600, neo="start"), chu(x + 50, y + 44, f"bỏ {bo}, dùng {dung}", 12.5, 400, PHU, "start")]
+        for i in range(12):
+            p.append(hop(x + 18 + i * 24.6, y + 58, 22, 16, nen=MUC if i < dung else "#ffffff", vien=MUC, day=0.9, bo=3))
+        p += [chu(x + 18, y + 96, f"dùng 4 × {dung} = {4 * dung} thẻ · bỏ 4 × {bo} = {4 * bo} thẻ", 13, 600, neo="start")]
+        for i, dong in enumerate(ngat("ứng với " + ung, 46)):
+            p.append(chu(x + 18, y + 115 + i * 16, dong, 12, 400, PHU, "start"))
+    # ---- chân hình
+    yc = y1 + 214 + 30
+    ghi = ["Sách in hai bản Hà Đồ: Hình 1-1 (tr.306) và Hình 1-3 (tr.308, có ghi số bằng chữ, mười chấm đen xếp thành vòng quanh năm chấm giữa); sách nói hai bản nội dung như nhau, chỉ khác cách thể hiện.",
+           "Bản vẽ này gộp làm một, giữ cách xếp của Hình 1-1 và ghi thêm số. Vị trí các số theo lời sách (tr.306, 307) và đã đếm lại từng chấm trên ảnh quét: khớp.",
+           "Câu trong «» ở hai khung dưới là lời Thiệu Tử, dịch từ chữ Hán của sách. «Hợp lại thành năm mươi»: lời bàn trong sách hiểu là gấp đôi hai mươi lăm (tr.306). Câu «một được năm thành sáu…»",
+           "là của Giang Thận Tu (đời Thanh), «Hà Lạc tinh uẩn» quyển 1, sách dẫn ở tr.301. «Mỗi cặp nhân năm rồi cộng lại ra năm mươi» là thuyết thứ tám trong mười thuyết về số năm mươi (tr.307).",
+           "Phần vẽ thêm: ô số của Lạc Thư và các tổng 15 (sách ở các trang này không nói con số 15, người vẽ tính và máy tự kiểm), hai hàng phép cộng, bốn thanh mười hai nấc (nấc đen là dùng, nấc trắng là bỏ)."]
+    for k, dong in enumerate(ghi):
+        p.append(chu(40, yc + k * 20, dong, 12.5, 400, PHU, "start"))
+    return khung(W, H, "Hà Đồ, Lạc Thư, số cỏ thi và số quẻ (Hoàng Cực Kinh Thế, tr.306)", "".join(p))
+
+
+
 def _tron(s: str) -> str:
     s = unicodedata.normalize("NFD", s.replace("đ", "d").replace("Đ", "D"))
     return "".join(ch for ch in s if unicodedata.category(ch) != "Mn").lower().replace("y", "i")
@@ -692,7 +862,7 @@ def tu_kiem() -> list[str]:
         loi.append("mười sáu ngôi: số giá trị khác nhau không phải chín")
     if {N[k][2] for k in ((0, 0), (1, 0), (2, 0), (3, 0), (1, 3), (2, 3), (3, 3))} != {1, 12, 360, 4320, 51840, 1555200, 18662400}:
         loi.append("mười sáu ngôi: bảy số của tr.105 không khớp")
-    return loi
+    return loi + kiem_ha_lac()
 
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -721,10 +891,11 @@ HINH = [  # theo thứ tự trang sách: (tên tệp, trang gắn hình, trang c
     ("h06-tr104-281-muoi-sau-ngoi-bay-bac", [104, 281], [105, 282, 283], "Mười sáu ngôi lớn, bảy bậc của người và vật",
      "Bốn đơn vị 1, 12, 360, 4.320 nhân chéo thành mười sáu ngôi; số càng nhỏ thì mỗi cái càng đáng nhiều, gom lại còn bảy bậc.", hinh_muoi_sau_ngoi),
     ("h07-tr273-muoi-sau-loai-vat", [273], [], "Mười sáu loại vật: bay, chạy, cây, cỏ nhân chéo",
-     "Bay, chạy, cây, cỏ nhân chéo thành mười sáu loại; đường chéo là loại thuần, còn lại là loại lai.", hinh_muoi_sau_loai),
+     "Bay, chạy, cây, cỏ nhân chéo thành mười sáu loại; đường chéo là loại thuần, còn lại là loại lai.", hinh_muoi_sau_loai),    ("h08-tr306-ha-do-lac-thu", [306], [308], "Hà Đồ, Lạc Thư: mười con số, số cỏ thi và số quẻ",
+     "Mười số chia trời 25, đất 30; gộp đôi thành 50 thẻ cỏ thi và 60 quẻ; 48 thẻ là bốn lần mười hai nên mới có 9, 7, 8, 6.", hinh_ha_do_lac_thu),
 ]
 SACH = "Hoàng Cực Kinh Thế Thư Kim Thuyết"
-TEP_PDF = "hoang-cuc-bay-hinh-ve-lai.pdf"
+TEP_PDF = "hoang-cuc-hinh-ve-lai.pdf"
 CSS_XEM = """body{font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;color:#1f2328;background:#f6f8fa;margin:0}
 main{max-width:1180px;margin:0 auto;padding:32px 20px 64px}h1{font-size:26px;margin:0 0 6px}
 .dan{color:#59636e;margin:0 0 20px;line-height:1.6}ol.ml{margin:0 0 28px;padding-left:22px;line-height:1.8}a{color:#2b6cb0}
@@ -746,7 +917,7 @@ def xuat_tap(ra: Path) -> None:
             f'<a href="{ten}.png"><img src="{ten}.png" alt="{e(nhan)}"></a></section>' for k, (ten, gan, nhac, nhan, thay, _) in enumerate(muc, 1)]
     (ra / "index.html").write_text(
         f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-        f"<title>{SACH}: bảy hình vẽ lại</title><style>{CSS_XEM}</style></head><body><main><h1>{SACH}: bảy hình vẽ lại</h1>"
+        f"<title>{SACH}: các hình vẽ lại</title><style>{CSS_XEM}</style></head><body><main><h1>{SACH}: các hình vẽ lại</h1>"
         f'<p class="dan">{dan} Bản in một tệp: <a href="{TEP_PDF}">{TEP_PDF}</a>.</p><ol class="ml">{"".join(the)}</ol>{"".join(khoi)}</main></body></html>',
         encoding="utf-8")
     # bản in: trang bìa rồi mỗi hình một trang, khổ trang đúng bằng khổ hình
@@ -778,6 +949,7 @@ def main() -> int:
     ap.add_argument("--ra", type=Path, default=RA)
     ap.add_argument("--png", action="store_true", help="xuất thêm PNG để soát bằng mắt")
     ap.add_argument("--tap", action="store_true", help="dựng trang xem chung index.html và tệp PDF mỗi hình một trang (kèm --png)")
+    ap.add_argument("--kho", type=Path, help="ghi thêm bản SVG vào thư mục này trong kho mã (không kèm cột của người soạn sách ngày nay)")
     a = ap.parse_args()
     loi = tu_kiem()
     if loi:
@@ -789,6 +961,9 @@ def main() -> int:
     for ten, gan, nhac, nhan, thay, ham in HINH:
         svg = ham(nguoi_soan) if ham is hinh_muoi_sau_loai else ham()
         (a.ra / f"{ten}.svg").write_text(svg, encoding="utf-8")
+        if a.kho:
+            a.kho.mkdir(parents=True, exist_ok=True)
+            (a.kho / f"{ten}.svg").write_text(ham(None) if ham is hinh_muoi_sau_loai else svg, encoding="utf-8")
         if a.png or a.tap:
             xuat_png(a.ra / f"{ten}.svg", a.ra / f"{ten}.png")
         print(f"đã vẽ {trang_cua(gan, nhac)}: {nhan} → {ten}.svg")
@@ -799,7 +974,7 @@ def main() -> int:
     if a.tap:
         xuat_tap(a.ra)
         print(f"đã dựng index.html và {TEP_PDF}")
-    print(f"tự kiểm: phương đồ khớp bảng 64 quẻ của máy, mười sáu ngôi khớp phép nhân ({len(HINH)} hình)")
+    print(f"tự kiểm: phương đồ khớp bảng 64 quẻ của máy, mười sáu ngôi khớp phép nhân, Hà Đồ và Lạc Thư khớp phép cộng ({len(HINH)} hình)")
     return 0
 
 

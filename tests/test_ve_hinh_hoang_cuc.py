@@ -60,6 +60,28 @@ def test_muoi_sau_loai_vat_du_o_va_tach_thuan_lai():
     assert set(V.LOAI_THUAN) | set(V.LOAI_HA) == set(ten) and not set(V.LOAI_THUAN) & set(V.LOAI_HA)
 
 
+def test_ha_do_lac_thu_khop_phep_cong_va_loi_sach():
+    assert V.kiem_ha_lac() == []
+    assert sum(n for cap in V.HA_DO.values() for n in cap if n % 2) == 25      # số trời, tr.304
+    assert sum(n for cap in V.HA_DO.values() for n in cap if not n % 2) == 30  # số đất, tr.304
+    assert [d * 4 for d, *_ in V.SACH_SO] == [36, 28, 32, 24]                  # số thẻ dùng, tr.305
+    svg = V.hinh_ha_do_lac_thu()
+    assert svg.count("<circle") == 55 + 45 + 10  # Hà Đồ 55 chấm, Lạc Thư 45 chấm, mười chấm số ở hai hàng trời đất
+
+
+@pytest.mark.parametrize("sua", [
+    lambda: V.HA_DO.__setitem__("trên", (2, 9)),          # đặt nhầm 9 lên trên
+    lambda: V.LAC_THU.__setitem__(0, [2, 9, 4]),          # lật trái phải hàng trên
+    lambda: V.SACH_SO.__setitem__(1, (7, 4, "", "dương")),  # dùng bảy mà chỉ bỏ bốn
+])
+def test_tu_kiem_bat_duoc_ha_do_lac_thu_ve_sai(monkeypatch, sua):
+    monkeypatch.setattr(V, "HA_DO", dict(V.HA_DO))
+    monkeypatch.setattr(V, "LAC_THU", [list(r) for r in V.LAC_THU])
+    monkeypatch.setattr(V, "SACH_SO", list(V.SACH_SO))
+    sua()
+    assert V.kiem_ha_lac() and V.tu_kiem()
+
+
 @pytest.mark.parametrize("muc", V.HINH, ids=[h[0] for h in V.HINH])
 def test_moi_hinh_la_svg_doc_duoc_va_co_ghi_trang_sach(muc):
     ten, gan, nhac, nhan, thay, ham = muc
