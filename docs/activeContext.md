@@ -2,13 +2,20 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-22 bởi Claude (Fable 5.2)
+**Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
+
+## Phiên 2026-12-23 (đợt 6): bài luận do máy viết
+- PR #93 đã gộp (`main` = `2af86a70`). Nhánh `feat/tu-vi-dot-6`: ADR-0012.
+- Máy viết hỏng im lặng từ khoảng tháng 7: khóa Gemini + DeepSeek hết hiệu lực, OpenRouter bỏ bản miễn phí, MiniMax M3 quá giờ.
+  Nay chạy bằng MiniMax-M2.7-highspeed. Khóa mới chỉ CEO nhập được.
+- Bẫy đã gặp: `vi_star` trả tên thiếu dấu cho nhiều phụ tinh ("Long Tri") → đừng dùng nó để dò chữ trong câu sách.
+- Test quét mã `test_khong_cho_nao_lay_cau_sach_ma_quen_loc_theo_la`: ai gọi hàm lấy câu sách mà quên `la=` thì đỏ.
+- Đẩy lên máy chủ: phải đẩy tay sau khi GitHub dựng ảnh xong (Tailscale trên máy chủ hết phiên từ 18/12).
 
 ## Phiên 2026-12-23 (đợt 5): bộ lọc câu sách và nhàn cung
 - PR #92 đã gộp (`main` = `db876688`). Nhánh `feat/tu-vi-dot-5`: xem ADR-0010, bổ sung đợt 5.
 - Cách đo dùng lại được: chạy `render_from_birth` trên 61 lá ở bản cũ và bản mới, so mã ý từng lá. Nhờ vậy bắt được "Mẹo
   cải thiện" bị hiểu thành chi Mão, thứ mà bài kiểm tra từng hàm không thấy.
-- Chưa làm: lời dặn máy viết "tận dụng MỌI trích sách" (`narrative_gen.py`) dễ làm bài dài, lặp; cần chạy thử bằng máy rẻ.
 
 ## Phiên 2026-12-23 (tiếp): Tử Vi đợt 4 — CEO nói "Gộp và tiếp tục"
 - PR #90 đã gộp (`main` = `f9d2e162`): bảng độ sáng mặc định = Tân Biên.

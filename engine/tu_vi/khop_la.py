@@ -98,6 +98,21 @@ _CAP_DONG_CUNG = {frozenset(c) for c in (
     ("liem_trinh", "tham_lang"), ("liem_trinh", "thien_tuong"), ("liem_trinh", "that_sat"),
     ("liem_trinh", "pha_quan"))}
 
+# "<sao> thủ Mệnh", "giáp <sao>": sao phải đứng đúng cung Mệnh / đúng cung bị giáp (dùng ở `hop_cung`).
+_CUM_SAO = rf"(?:{'|'.join(re.escape(t) for t, _ in _TEN_DAY_DU)}|(?:{_TAT_ALT})(?:(?:,\s*|\s+|\s*[-–]\s*)(?:{_TAT_ALT}))+)"
+_THU_MENH_RE = re.compile(
+    rf"(?<!\w)({_CUM_SAO}(?:\s*(?:,|và|[-–])\s*{_CUM_SAO})*)\s+(?:(?:tọa|toạ)\s+thủ|thủ|(?:tọa|toạ|đóng|nhập|cư)(?:\s+(?:tại|ở))?)"
+    r"\s+(?:cung\s+)?[Mm]ệnh(?!\w)")
+_GIAP_SAO_RE = re.compile(rf"(?<!\w)(?:[Gg]iáp|[Kk]ẹp)\s+({_CUM_SAO})")
+_CUNG_KHAC_RE = re.compile(r"[Cc]ung\s+(?:Tử\s+(?:Nữ|Tức)|Phu\s+Thê|Phu|Thê|Tài\s+Bạch|Tật\s+Ách|Thiên\s+Di|Nô\s+Bộc|Giao\s+Hữu"
+                           r"|Quan\s+Lộc|Sự\s+Nghiệp|Điền\s+Trạch|Phúc\s+Đức|Phụ\s+Mẫu|Huynh\s+Đệ)(?!\w)")
+
+
+def _ma_trong_cum(cum: str) -> list[tuple[str, ...]]:
+    ra = [(_TEN_MA[m.group(0).lower()],) for m in _TEN_RE.finditer(cum)]
+    return ra + [_TAT[x] for x in re.findall(rf"(?<!\w)(?:{_TAT_ALT})(?!\w)", _TEN_RE.sub(" ", cum))]
+
+
 # "Tử Vi" là tên môn / tên sách, không phải sao.
 _TU_VI_MON = re.compile(
     r"(?:(?:khoa|môn|lá số|sách|phái|bộ|học|luận)\s+Tử\s+Vi)|(?:Tử\s+Vi\s+(?:Đẩu\s+Số|đẩu\s+số|Toàn\s+Thư|"
@@ -133,7 +148,7 @@ _THOI_GIAN_RE = re.compile(
     r"(?<!\w)(?:lưu niên|lưu nguyệt|lưu nhật|lưu diệu|đại vận|đại hạn|tiểu hạn|tiểu vận|vận hạn|niên hạn"
     r"|cung hạn|nhập hạn|hành vận|hạn (?:gặp|đến|tới|đi)|(?:đến|tới|gặp|vào) (?:hạn|vận|năm)"
     r"|năm (?:nào|đó|ấy|hạn|xấu|tốt))(?!\w)", re.IGNORECASE)
-_NU_RE = re.compile(r"(?<!\w)(?:nữ mệnh|nữ mạng|đàn bà|phụ nữ|nữ nhân|người nữ|nữ giới|phái nữ|gái có)(?!\w)", re.IGNORECASE)
+_NU_RE = re.compile(r"(?<!\w)(?:nữ mệnh|nữ mạng|đàn bà|phụ nữ|vượng phu|nữ nhân|người nữ|nữ giới|phái nữ|gái có)(?!\w)", re.IGNORECASE)
 _NAM_RE = re.compile(r"(?<!\w)(?:nam mệnh|nam mạng|đàn ông|nam nhân|nam giới|phái nam|trai có)(?!\w)", re.IGNORECASE)
 _GIAP_RE = re.compile(r"(?<!\w)(?:giáp|kẹp)(?!\w)")  # chữ thường — "Giáp" viết hoa là can
 
@@ -149,6 +164,9 @@ def doc_cau(chu: str) -> dict:
     nu, nam = bool(_NU_RE.search(t)), bool(_NAM_RE.search(t))
     yc["gioi"] = "F" if (nu and not nam) else "M" if (nam and not nu) else None
     yc["giap"] = bool(_GIAP_RE.search(t))
+    yc["thu_menh"] = [n for m in _THU_MENH_RE.finditer(t) for n in _ma_trong_cum(m.group(1))]
+    yc["giap_sao"] = [n for m in _GIAP_SAO_RE.finditer(t) for n in _ma_trong_cum(m.group(1))]
+    yc["cung_khac"] = bool(_CUNG_KHAC_RE.search(t)) and not re.search(r"(?<!\w)[Mm]ệnh(?!\s+tạo)(?!\w)", t)
 
     t = _TU_VI_MON.sub("§", t)
     t = _AM_DUONG.sub("§", t)
@@ -224,7 +242,8 @@ def la_tu_input(inp: dict) -> dict:
     g = str(inp.get("gender") or "").strip().lower()
     gioi = "F" if g in ("f", "nu", "nữ", "female") else "M" if g in ("m", "nam", "male") else None
     tu_hoa = {x.get("hoa"): x.get("star") for x in (inp.get("tu_hoa") or []) if isinstance(x, dict)}
-    return {"vi_tri": vi_tri, "gioi": gioi, "can": inp.get("can"), "chi": inp.get("chi"), "tu_hoa": tu_hoa}
+    return {"vi_tri": vi_tri, "gioi": gioi, "can": inp.get("can"), "chi": inp.get("chi"), "tu_hoa": tu_hoa,
+            "menh": IDX_TO_CHI.index(inp["menh_palace"]) if inp.get("menh_palace") in IDX_TO_CHI else None}
 
 
 def _ten(nhom: tuple[str, ...]) -> str:
@@ -323,6 +342,68 @@ def khop(yc: dict, la: dict, sao_chinh: str | None = None, chi_goc: int | None =
     if chua_ro:
         return CHUA_RO, chua_ro
     return KHOP, ("rieng" if (khac or rieng) else "")
+
+
+def hop_cung(yc: dict, la: dict, goc: int | None) -> bool:
+    """Câu của một BỘ phụ tinh hay một CÁCH CỤC có nói về lá này không (không có "sao đang đọc" để so).
+
+    goc: cung của bộ sao (0–11); None = cách cục, không neo cung, so với cả lá. Luật chặt hơn `khop`: câu nhắc
+    chính tinh nào thì chính tinh ấy phải có mặt trong vùng, vì các câu này được lấy theo tên bộ chứ không theo sao thủ cung
+    ("Người Tử Vi – Phá Quân thủ mệnh gặp Kình Đà…" không nói về người có Thiên Tướng thủ mệnh).
+    """
+    if khop(yc, la, chi_goc=goc)[0] in (KHONG_KHOP, TUY_VAN):
+        return False
+    vung = set(range(12)) if goc is None else {goc % 12, (goc + 4) % 12, (goc + 8) % 12, (goc + 6) % 12}
+    vi_tri, menh = la.get("vi_tri") or {}, la.get("menh")
+    co_mat = {s for s, p in vi_tri.items() if p % 12 in vung}
+    if menh is not None and not all(any(vi_tri.get(m) == menh for m in n) for n in yc.get("thu_menh", ())):
+        return False
+    if goc is not None:
+        if yc.get("cung_khac") and goc == menh:
+            return False
+        if not all(any(vi_tri.get(m) == goc % 12 for m in n) for n in yc.get("giap_sao", ()) if any(m in _CHINH for m in n)):
+            return False
+    for nh in yc["sao"]:
+        for n in nh["nhom"]:
+            if all(m in _CHINH for m in n) and not any(m in co_mat for m in n):
+                return False
+    tu_hoa = la.get("tu_hoa") or {}
+    return all(tu_hoa.get(h) == s and s in co_mat for s, h in yc["hoa"]) if tu_hoa else True
+
+
+_DONG_RE = re.compile(r"(?<!\w)đồng\s+(?:cung|độ|bài|tọa|toạ)(?!\w)", re.IGNORECASE)
+
+
+# "không có sao Lộc", "kho trống" (Thiên Phủ không gặp Lộc): câu đòi lá VẮNG Lộc.
+_VANG_LOC_RE = re.compile(r"(?<!\w)(?:không\s+(?:có|gặp|thấy|được)\s+(?:các\s+)?(?:sao\s+)?[Ll]ộc|vô\s+[Ll]ộc|kho\s+trống)(?!\w)")
+
+
+def sat_la(a: dict, la: dict, goc: int | None, the: str | None = None) -> bool:
+    """Câu có tả ĐÚNG lá này không, mức chặt nhất: mọi sao, mọi Hóa câu nhắc đều phải có trên lá.
+
+    Dùng để CHỌN câu đưa cho máy viết bài (máy không phân biệt được đâu là trường hợp của khách) và để xếp câu nào hiện
+    trước. Không dùng để bỏ câu khỏi màn hình trích sách: ở đó dùng `khop` / `hop_cung`, nghiêng về giữ.
+    a: ý đã lấy từ kho (có atom_id, source_quote). the: thế của bộ phụ tinh với cung (dong_cung / giap / …) nếu đọc theo bộ.
+    """
+    chu = a.get("source_quote") or a.get("viet_thuan") or ""
+    yc = _NHO.get(a.get("atom_id")) or doc_cau(chu)
+    if not hop_cung(yc, la, goc):
+        return False
+    vung = set(range(12)) if goc is None else {(goc + k) % 12 for k in (0, 4, 8, 6)}
+    if yc.get("giap") and goc is not None:
+        vung |= {(goc + 1) % 12, (goc - 1) % 12}
+    if the == "giap":
+        vung |= {(goc + 1) % 12, (goc - 1) % 12}
+    co_mat = {s for s, p in (la.get("vi_tri") or {}).items() if p % 12 in vung}
+    if not all(any(m in co_mat for m in n) for nh in yc["sao"] for n in nh["nhom"]):
+        return False
+    if not all((la.get("tu_hoa") or {}).get(h) == s for s, h in yc["hoa"]):
+        return False
+    if _VANG_LOC_RE.search(chu) and co_mat & {"loc_ton", (la.get("tu_hoa") or {}).get("hoa_loc")}:
+        return False
+    if the and the != "dong_cung" and _DONG_RE.search(chu):
+        return False
+    return not (the and the != "giap" and yc.get("giap"))
 
 
 _NHO: dict[int, dict] = {}

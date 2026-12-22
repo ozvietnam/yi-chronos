@@ -239,9 +239,10 @@ def match_named_cach_cucs(la_so_input: dict) -> list[dict]:
     return matched
 
 
-def atoms_for_cach_cuc(slug: str, aliases: list[str], limit_per_school: int = 2) -> dict:
-    """Pull atoms về cách cục: ưu tiên tag cach_cuc, bù bằng tên trong text."""
-    from .cross_school import SCHOOL_MAP, _fetch_atom_details
+def atoms_for_cach_cuc(slug: str, aliases: list[str], limit_per_school: int = 2, la: dict | None = None) -> dict:
+    """Pull atoms về cách cục: ưu tiên tag cach_cuc, bù bằng tên trong text. la: bỏ câu không hợp lá."""
+    from .cross_school import SCHOOL_MAP, _fetch_atom_details, _lay_chu
+    from .khop_la import hop_cung, yeu_cau_cua_y
 
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
@@ -256,8 +257,13 @@ def atoms_for_cach_cuc(slug: str, aliases: list[str], limit_per_school: int = 2)
         SELECT a.atom_id, c.book_corpus_id, a.confidence
         FROM atomic_questions a JOIN chunks_v2 c ON c.chunk_id = a.chunk_id
         WHERE ({name_conds}) AND a.founder_verified >= 0
-        ORDER BY a.confidence DESC LIMIT 40
+          AND a.subject_identifiers NOT LIKE '%"anti_paradigm"%'
+          AND a.subject_identifiers NOT LIKE '%"quan_diem"%'
+        ORDER BY a.confidence DESC, a.atom_id LIMIT 80
     """, params).fetchall()
+    if la is not None:
+        chu = _lay_chu(conn, [r["atom_id"] for r in rows])
+        rows = [r for r in rows if hop_cung(yeu_cau_cua_y(r["atom_id"], chu.get(r["atom_id"], "")), la, None)]
 
     by_school: dict[str, list[int]] = {}
     for r in rows:

@@ -43,7 +43,10 @@
   - [x] Trang tinh hoa cung Tử Tức in đủ mọi ý sách, giữ đúng con số (ADR-0005). PR #92, đã gộp 23/12
   - [ ] **Chờ CEO quyết:** cung Tật Ách có in câu sách nêu bệnh nặng, tai nạn không (đang giữ lại theo Iron Rule #9)
   - [x] Bộ lọc câu sách: hết gạt oan (Tí, Quí, "hợp với tuổi…"), nhàn cung có gốc chữ Hán, gỡ thẻ sao gắn nhầm tên cụ
-        Thiên Lương (ADR-0010, bổ sung đợt 5). Nhánh `feat/tu-vi-dot-5`
+        Thiên Lương (ADR-0010, bổ sung đợt 5). PR #93, đã gộp 23/12
+  - [x] Bài luận do máy viết: hỏng từ khoảng 07/2026, nay viết được; ngắn còn một nửa, chỉ dùng câu tả đúng lá (ADR-0012).
+        Nhánh `feat/tu-vi-dot-6`
+  - [ ] **Chờ CEO:** nhập lại khóa Gemini / DeepSeek ở ⚙️ Cài đặt (khóa cũ hết hiệu lực) để bài viết tốt hơn
   - [ ] Chọn bảng độ sáng theo phái ngay trong lời luận (cần thêm mức "lợi", "bất đắc" vào thang điểm)
   - [x] Sổ nối thư viện với kho ý (báo cáo mục 11): 12 bộ trong kho, 8 bộ tới được bài luận
   - [ ] Ba bộ đã tách ý mà chưa tới bài luận (Toàn Thư bản Hán Q1-3-4, Tường Tế, Nguyệt Đồ) bị giữ lại vì thiếu thẻ
