@@ -10,7 +10,9 @@
   Nay chạy bằng MiniMax-M2.7-highspeed. Khóa mới chỉ CEO nhập được.
 - Bẫy đã gặp: `vi_star` trả tên thiếu dấu cho nhiều phụ tinh ("Long Tri") → đừng dùng nó để dò chữ trong câu sách.
 - Test quét mã `test_khong_cho_nao_lay_cau_sach_ma_quen_loc_theo_la`: ai gọi hàm lấy câu sách mà quên `la=` thì đỏ.
-- Đẩy lên máy chủ: phải đẩy tay sau khi GitHub dựng ảnh xong (Tailscale trên máy chủ hết phiên từ 18/12).
+- Máy chủ chạy `feaad1c3` (PR #90–#93) từ 02:20 ngày 23/12. Vẫn phải đẩy tay vì Tailscale trên máy chủ hết phiên từ 18/12.
+- Hai phiên cùng đẩy một lúc làm trang gián đoạn chừng một phút (hai lệnh `compose up` giành nhau container). Trước khi đẩy tay:
+  `pgrep -fx "bash -s"` trên máy chủ, có thì chờ.
 
 ## Phiên 2026-12-22 → 23 (đêm, phiên đọc sách): đọc cả thư viện — ADR-0011 (PR #91, đã gộp 23/12)
 - **CEO giao trước khi nghỉ:** "Bật chế độ tự hành dùng google đọc sách cho hiệu quả nhé. 10 tiếng nữa báo cáo anh kết quả… Một dev
