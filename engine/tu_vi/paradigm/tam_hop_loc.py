@@ -68,13 +68,11 @@ def tam_hop_loc_ton(can: str, chi: str) -> tuple[bool, str, str]:
     tam_hop_vi = "-".join(vi_chi(c) for c in tam_hop)
     if chi_norm in tam_hop:
         return True, (
-            f"✓ Tuổi {vi_can(can)} {vi_chi(chi)} thuộc tam hợp {tam_hop_vi} "
-            f"→ HƯỞNG Lộc Tồn (an Lộc Tồn tại {vi_chi(loc_ton_chi)}). "
-            f"Hạnh phúc do định mệnh phác hoạ."
+            f"Tuổi {vi_can(can)} {vi_chi(chi)} thuộc tam hợp {tam_hop_vi} của Lộc Tồn "
+            f"(Lộc Tồn an ở {vi_chi(loc_ton_chi)}). Cụ Thiên Lương xếp đây là tuổi «hưởng Lộc Tồn»."
         ), CITATION
 
     return False, (
-        f"Tuổi {vi_can(can)} {vi_chi(chi)} KHÔNG thuộc tam hợp {tam_hop_vi} "
-        f"→ không hưởng Lộc Tồn tự nhiên. "
-        f"Cần luận thêm vòng Thái Tuế + Tràng Sinh."
+        f"Tuổi {vi_can(can)} {vi_chi(chi)} không thuộc tam hợp {tam_hop_vi} của Lộc Tồn; theo cụ Thiên Lương "
+        f"thì không tính là tuổi «hưởng Lộc Tồn», nên đọc thêm vòng Thái Tuế và vòng Tràng Sinh."
     ), CITATION

@@ -91,9 +91,42 @@ def _mieu_ham_level(star: str, chi: str) -> str | None:
 #  1 nguồn duy nhất, tránh 2 bộ field. Ở đây chỉ gắn LEVEL cho cross_view.)
 
 
+def _lay_chu(conn: sqlite3.Connection, atom_ids: list[int]) -> dict[int, str]:
+    """Chữ của từng ý (câu hỏi + lời sách + diễn nghĩa) để máy đọc điều kiện (`khop_la`)."""
+    out: dict[int, str] = {}
+    for i in range(0, len(atom_ids), 800):
+        lo = atom_ids[i:i + 800]
+        for r in conn.execute(f"""
+            SELECT a.atom_id, a.question_text, a.source_quote, cm.viet_thuan
+            FROM atomic_questions a LEFT JOIN atom_commentaries cm ON cm.atom_id = a.atom_id
+            WHERE a.atom_id IN ({",".join("?" * len(lo))})""", lo):
+            out[r[0]] = " ".join(x for x in (out.get(r[0]), r[1], r[2], r[3]) if x)
+    return out
+
+
+def _doi_chieu_la(atom_ids: list[int], la: dict, sao_chinh: str | None = None,
+                  chi_goc: int | None = None) -> dict[int, tuple[str, str]]:
+    """{mã ý: (kết quả, lý do)} — câu sách có nói về đúng lá đang đọc không (ADR-0010)."""
+    from . import khop_la
+    thieu = [i for i in dict.fromkeys(atom_ids) if i not in khop_la._NHO]
+    if thieu:
+        conn = sqlite3.connect(DB_PATH)
+        try:
+            chu = _lay_chu(conn, thieu)
+        finally:
+            conn.close()
+        for i in thieu:
+            khop_la.yeu_cau_cua_y(i, chu.get(i, ""))
+    return {i: khop_la.khop(khop_la._NHO[i], la, sao_chinh=sao_chinh, chi_goc=chi_goc) for i in atom_ids}
+
+
+_THU_TU_KHOP = {"rieng": 0, "": 1, "chua_ro": 2}
+
+
 def luan_sao_cung(star: str, palace: str, limit_per_school: int = 5,
                   chi: str | None = None, gender: str | None = None,
-                  same_stars: set | None = None, tu_chinh_stars: set | None = None) -> dict:
+                  same_stars: set | None = None, tu_chinh_stars: set | None = None,
+                  la: dict | None = None) -> dict:
     """Luận giải sao × cung qua 4 hệ phái.
 
     Returns dict:
@@ -149,6 +182,28 @@ def luan_sao_cung(star: str, palace: str, limit_per_school: int = 5,
         filtered.append(it)
     items = filtered
 
+    # ADR-0010: đọc điều kiện ngay trên CHỮ của câu, đối chiếu lá. Bỏ câu nói về cấu hình lá không có
+    # và câu nói theo năm / vận; câu nói đúng cấu hình riêng của lá được xếp trước.
+    da_loc = {"khong_khop": 0, "tuy_van": 0, "vi_du": [], "ma": {"khong_khop": [], "tuy_van": []}}
+    nhan_khop: dict[int, tuple[str, str]] = {}
+    if la is not None and items:
+        from .khop_la import KHONG_KHOP, TUY_VAN, CHUA_RO
+        kq = _doi_chieu_la([it["atom_id"] for it in items], la, sao_chinh=s)
+        giu = []
+        for it in items:
+            k, ly_do = kq[it["atom_id"]]
+            if k in (KHONG_KHOP, TUY_VAN):
+                if it["atom_id"] not in nhan_khop:
+                    da_loc[k] += 1
+                    da_loc["ma"][k].append(it["atom_id"])
+                    if len(da_loc["vi_du"]) < 5:
+                        da_loc["vi_du"].append({"atom_id": it["atom_id"], "ly_do": ly_do})
+                nhan_khop[it["atom_id"]] = (k, ly_do)
+                continue
+            nhan_khop[it["atom_id"]] = ("chua_ro", ly_do) if k == CHUA_RO else (ly_do, "")
+            giu.append(it)
+        items = sorted(giu, key=lambda it: _THU_TU_KHOP.get(nhan_khop[it["atom_id"]][0], 1))
+
     # Strong (sao chủ ngữ) ưu tiên; weak (sao nhắc-kèm) chỉ bù khi thiếu.
     strong = [it for it in items if not it.get("is_weak")]
     weak = [it for it in items if it.get("is_weak")]
@@ -171,12 +226,22 @@ def luan_sao_cung(star: str, palace: str, limit_per_school: int = 5,
     conn.row_factory = sqlite3.Row
     schools_atoms = {}
     for sc, ids in by_school.items():
-        schools_atoms[sc] = _fetch_atom_details(conn, ids)
+        chi_tiet = _fetch_atom_details(conn, ids)
+        thu_tu = {i: n for n, i in enumerate(ids)}
+        chi_tiet.sort(key=lambda d: thu_tu.get(d["atom_id"], 99))  # giữ thứ tự đã xếp (riêng lá trước)
+        for d in chi_tiet:
+            nk = nhan_khop.get(d["atom_id"])
+            if nk:
+                d["khop_la"] = nk[0] or "chung"
+                if nk[0] == "chua_ro":
+                    d["khop_ghi_chu"] = nk[1]
+        schools_atoms[sc] = chi_tiet
     conn.close()
 
     return {
         "star": s,
         "palace": p,
+        "da_loc": da_loc,
         "mieu_ham": level,
         "schools": schools_atoms,
         "schools_present": [sc for sc, atoms in schools_atoms.items() if atoms],
@@ -235,7 +300,8 @@ def _load_relation_atoms() -> list[dict]:
 
 
 def luan_to_hop_cung(chi: str, chinh_tinh_per_palace: dict[str, list[str]],
-                     limit_per_school: int = 3, bo_qua: set[int] | None = None) -> dict:
+                     limit_per_school: int = 3, bo_qua: set[int] | None = None,
+                     la: dict | None = None) -> dict:
     """Luận tổ hợp cung: pull atoms quan hệ cung-cung KHỚP với sao hội chiếu
     thật của lá số (việc D — chống 'luận đoán máy móc' theo Trung Châu).
 
@@ -267,6 +333,20 @@ def luan_to_hop_cung(chi: str, chinh_tinh_per_palace: dict[str, list[str]],
         if "giap" in rels and atom["stars"] <= giap_set:
             by_school[atom["school"]].append(atom)
 
+    # ADR-0010: câu tổ hợp cũng phải hợp lá (nam / nữ, tuổi, vị trí chi, không nói theo năm / vận).
+    da_loc = 0
+    da_loc_ma: list[int] = []
+    if la is not None:
+        from .khop_la import KHONG_KHOP, TUY_VAN, IDX_TO_CHI
+        if chi in IDX_TO_CHI:
+            kq = _doi_chieu_la([a["atom_id"] for ds in by_school.values() for a in ds], la,
+                               chi_goc=IDX_TO_CHI.index(chi))
+            for sc, ds in by_school.items():
+                giu = [a for a in ds if kq[a["atom_id"]][0] not in (KHONG_KHOP, TUY_VAN)]
+                da_loc += len(ds) - len(giu)
+                da_loc_ma += [a["atom_id"] for a in ds if kq[a["atom_id"]][0] in (KHONG_KHOP, TUY_VAN)]
+                by_school[sc] = giu
+
     # Fetch details, sort confidence cao trước
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
@@ -286,6 +366,8 @@ def luan_to_hop_cung(chi: str, chinh_tinh_per_palace: dict[str, list[str]],
 
     return {
         "cung": chi,
+        "da_loc": da_loc,
+        "da_loc_ma": da_loc_ma,
         "to_hop": th,
         "schools": schools_atoms,
         "schools_present": [sc for sc, a in schools_atoms.items() if a],

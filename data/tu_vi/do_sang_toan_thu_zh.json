@@ -1,0 +1,257 @@
+{
+ "schema_version": "tu_vi_do_sang_v2",
+ "phai": "toan_thu",
+ "ten_bang": "Tử Vi Đẩu Số Toàn Thư — hình «Thập nhị cung miếu vượng lạc hãm» (十二宫庙旺落陷图)",
+ "nguon": {
+  "sach": "紫微斗数全书, bản chữ Hán giản thể (tủ sách «康节说易全书»), quyển 2 (卷之二)",
+  "tep": "thư viện sách/tử vi đẩu sô/tuvidauso-zh.pdf",
+  "trang_in": 87,
+  "trang_tep": 103,
+  "cach_chep": "Xem ảnh quét 400 dpi, chép đúng các chữ in trong từng ô (84 ô = 7 mức × 12 cung); phóng to đọc lại các cột Tý, Tỵ, Mùi, Thân. Chép ngày 2026-12-22.",
+  "ghi_chu": "Mỗi ô của bảng là một ô của hình này. Ô nào hình không ghi thì để trống, không lấy từ nguồn khác để trám."
+ },
+ "muc": [
+  {
+   "ma": "mieu",
+   "han": "庙",
+   "ten": "miếu",
+   "nhan": "Miếu (sáng nhất)",
+   "diem": 4,
+   "mau": "#10b981"
+  },
+  {
+   "ma": "vuong",
+   "han": "旺",
+   "ten": "vượng",
+   "nhan": "Vượng (sáng)",
+   "diem": 3,
+   "mau": "#5be5d3"
+  },
+  {
+   "ma": "dac",
+   "han": "得地",
+   "ten": "đắc",
+   "nhan": "Đắc địa (khá)",
+   "diem": 2,
+   "mau": "#94a3b8"
+  },
+  {
+   "ma": "loi",
+   "han": "利益",
+   "ten": "lợi",
+   "nhan": "Lợi ích (hơi thuận)",
+   "diem": 1,
+   "mau": "#b8c4d6"
+  },
+  {
+   "ma": "binh",
+   "han": "平和",
+   "ten": "bình",
+   "nhan": "Bình hòa (trung tính)",
+   "diem": 0,
+   "mau": "#cbd5e1"
+  },
+  {
+   "ma": "bat_dac",
+   "han": "不得地",
+   "ten": "bất đắc",
+   "nhan": "Bất đắc địa (yếu)",
+   "diem": -1,
+   "mau": "#fbbf24"
+  },
+  {
+   "ma": "ham",
+   "han": "落陷",
+   "ten": "hãm",
+   "nhan": "Lạc hãm (yếu nhất)",
+   "diem": -2,
+   "mau": "#d65a4a"
+  }
+ ],
+ "chu_viet_tat": {
+  "紫": "Tử Vi",
+  "机": "Thiên Cơ",
+  "日": "Thái Dương",
+  "武": "Vũ Khúc",
+  "同": "Thiên Đồng",
+  "贞": "Liêm Trinh",
+  "府": "Thiên Phủ",
+  "月": "Thái Âm",
+  "阴": "Thái Âm",
+  "贪": "Tham Lang",
+  "巨": "Cự Môn",
+  "相": "Thiên Tướng",
+  "梁": "Thiên Lương",
+  "杀": "Thất Sát",
+  "破": "Phá Quân",
+  "昌": "Văn Xương",
+  "曲": "Văn Khúc",
+  "存": "Lộc Tồn",
+  "羊": "Kình Dương",
+  "陀": "Đà La",
+  "火": "Hỏa Tinh",
+  "铃": "Linh Tinh",
+  "马": "Thiên Mã",
+  "禄": "Lộc (hình ghi 禄; không rõ là Lộc Tồn hay Hóa Lộc)"
+ },
+ "chinh_tinh": [
+  "Tử Vi",
+  "Thiên Cơ",
+  "Thái Dương",
+  "Vũ Khúc",
+  "Thiên Đồng",
+  "Liêm Trinh",
+  "Thiên Phủ",
+  "Thái Âm",
+  "Tham Lang",
+  "Cự Môn",
+  "Thiên Tướng",
+  "Thiên Lương",
+  "Thất Sát",
+  "Phá Quân"
+ ],
+ "hinh": {
+  "mieu": {
+   "ty": "破曲梁存阴相府机",
+   "suu": "紫相杀昌府月曲武羊",
+   "dan": "紫相巨府梁杀禄马",
+   "mao": "日梁同巨存铃",
+   "thin": "府梁贪武羊",
+   "ti": "同昌曲",
+   "ngo": "紫机破梁存",
+   "mui": "紫武破府贪羊陀",
+   "than": "相贞巨杀",
+   "dau": "巨昌机曲",
+   "tuat": "府梁贪杀武铃羊陀",
+   "hoi": "月同"
+  },
+  "vuong": {
+   "ty": "同武巨贪羊",
+   "suu": "梁破",
+   "dan": "日",
+   "mao": "紫机昌杀",
+   "thin": "日破",
+   "ti": "紫",
+   "ngo": "府日武贪巨杀",
+   "mui": "梁曲破",
+   "than": "紫同",
+   "dau": "紫羊月府杀",
+   "tuat": "月破",
+   "hoi": "紫曲巨"
+  },
+  "dac": {
+   "ty": "昌",
+   "suu": "火",
+   "dan": "机武破存",
+   "mao": "府贪",
+   "thin": "紫昌曲杀",
+   "ti": "府相存",
+   "ngo": "相",
+   "mui": "相日月",
+   "than": "府昌曲武日机",
+   "dau": "梁",
+   "tuat": "紫相",
+   "hoi": "府存相"
+  },
+  "loi": {
+   "ty": "",
+   "suu": "贞贪",
+   "dan": "同",
+   "mao": "曲武火",
+   "thin": "机贞",
+   "ti": "",
+   "ngo": "",
+   "mui": "贞昌",
+   "than": "月",
+   "dau": "武贪",
+   "tuat": "机贞",
+   "hoi": "昌"
+  },
+  "binh": {
+   "ty": "紫贞",
+   "suu": "",
+   "dan": "曲贪贞",
+   "mao": "贞",
+   "thin": "相同巨",
+   "ti": "机武杀破梁",
+   "ngo": "贞",
+   "mui": "巨",
+   "than": "贪陀",
+   "dau": "日同贞",
+   "tuat": "巨同",
+   "hoi": "机杀武破"
+  },
+  "bat_dac": {
+   "ty": "",
+   "suu": "同日巨",
+   "dan": "陀",
+   "mao": "",
+   "thin": "",
+   "ti": "",
+   "ngo": "月",
+   "mui": "同",
+   "than": "",
+   "dau": "",
+   "tuat": "日",
+   "hoi": ""
+  },
+  "ham": {
+   "ty": "日火铃",
+   "suu": "机",
+   "dan": "昌月",
+   "mao": "相月破羊",
+   "thin": "月",
+   "ti": "月贞贪陀",
+   "ngo": "同昌曲羊",
+   "mui": "",
+   "than": "梁",
+   "dau": "破相",
+   "tuat": "昌曲",
+   "hoi": "日贪贞梁"
+  }
+ },
+ "ghi_chu_ban_in": [
+  {
+   "sao": "Phá Quân",
+   "chi": "mui",
+   "loai": "ghi_hai_lan",
+   "chi_tiet": "Cột Mùi: chữ 破 có ở cả hàng 庙 (紫武破府) và hàng 旺 (梁曲破). Không phân xử được từ hình → để trống."
+  },
+  {
+   "sao": "Thất Sát",
+   "chi": "ty",
+   "loai": "khong_ghi",
+   "chi_tiet": "Cột Tý không có chữ 杀 ở hàng nào."
+  },
+  {
+   "sao": "Thất Sát",
+   "chi": "mui",
+   "loai": "khong_ghi",
+   "chi_tiet": "Cột Mùi không có chữ 杀 ở hàng nào (có thể một trong hai chữ 破 vốn là 杀, nhưng máy không đoán)."
+  },
+  {
+   "sao": "Thiên Cơ",
+   "chi": "mui",
+   "loai": "khong_ghi",
+   "chi_tiet": "Cột Mùi không có chữ 机 ở hàng nào."
+  },
+  {
+   "sao": "Thái Dương",
+   "chi": "ti",
+   "loai": "khong_ghi",
+   "chi_tiet": "Cột Tỵ không có chữ 日 ở hàng nào."
+  },
+  {
+   "sao": "Cự Môn",
+   "chi": "ti",
+   "loai": "khong_ghi",
+   "chi_tiet": "Cột Tỵ không có chữ 巨 ở hàng nào."
+  },
+  {
+   "sao": "Phá Quân",
+   "chi": "than",
+   "loai": "khong_ghi",
+   "chi_tiet": "Cột Thân không có chữ 破 ở hàng nào."
+  }
+ ]
+}

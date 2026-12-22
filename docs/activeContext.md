@@ -4,7 +4,26 @@
 
 **Cập nhật lần cuối:** 2026-12-22 bởi Claude (Fable 5.2)
 
-## Phiên 2026-12-22 (tối): rà soát trường phái Tử Vi — ADR-0009
+## Phiên 2026-12-22 (đêm): Tử Vi đợt 2 — ADR-0010
+- **CEO giao trước khi đi ngủ:** "Gộp và làm tiếp theo kế hoạch em đưa ra. Dùng lá số của anh test ghim thẳng vào art."
+- **Đợt 1 đã lên máy chủ:** PR #87 gộp (`main` = `858a6651`); CI dựng ảnh xong, bước deploy hỏng vì Tailscale máy chủ
+  vẫn đăng xuất → deploy tay bằng khoá `~/.ssh/yi_chronos_deploy` qua IP công khai. Kiểm trong container: nhãn bản =
+  `858a6651`, sinh 10/02/1950 ra Kỷ Sửu, Kim Tứ Cục. Cổng `/api/tu-vi/cast` đòi đăng nhập nên không gọi được từ ngoài.
+- **Đợt 2 trên nhánh `feat/tu-vi-cau-sach-hop-la` (chờ CEO cho gộp, CHƯA lên máy chủ):**
+  (a) `engine/tu_vi/khop_la.py`: câu sách phải hợp lá mới hiện, đọc điều kiện trên chữ, không dùng AI; màn hình ghi
+  "Đã bỏ N câu không hợp lá này"; (b) lớp 1 thành bản đồ lá số bằng lời thường (`_loi_mo_dau`); (c) chép hình độ sáng
+  của Toàn Thư từ ảnh 400 dpi thành `data/tu_vi/do_sang_toan_thu_zh.json` + `mieu_vuong_ham.muc_theo_hinh` /
+  `so_voi_bang_dang_dung`. **Bảng độ sáng đang dùng CHƯA đổi** (66 ô giống hình, 95 ô khác): chờ CEO chọn theo phái.
+- **Test khoá:** `tests/test_tu_vi_khop_la.py`, `tests/test_tu_vi_do_sang_hinh.py` (cả hai trong cổng; cổng nay 187 tệp).
+- **Trang theo dõi cho CEO** (artifact "Rà soát trường phái Tử Vi") có lá số của CEO chạy trên bản mới: lời mở đầu
+  trước/sau, câu bị gạt kèm lý do, bảng độ sáng 14 sao, 14 trang tinh hoa. Kịch bản dựng trang nằm ở thư mục tạm của
+  phiên, không trong kho.
+- **Chờ CEO quyết:** gộp nhánh đợt 2; bảng độ sáng theo sách nào; đăng nhập lại Tailscale trên máy chủ; đưa trang tinh
+  hoa lên màn hình; nối ba bộ đã tách ý mà chưa tới bài luận.
+- **Chưa làm, đừng tưởng đã xong:** luật riêng cho cung Tật Ách / Tử Tức ở trang tinh hoa; nhãn phán "(hung)" ở mục
+  điểm nhấn; câu dặn AI "tận dụng MỌI trích sách"; chữ «mức» trong 14 trang tinh hoa còn theo bảng độ sáng cũ.
+
+## Phiên 2026-12-22 (tối): rà soát trường phái Tử Vi — ADR-0009 (đã gộp, đã lên máy chủ)
 - **CEO giao:** nghiên cứu sâu trường phái Tử Vi, tìm sai sót, tìm vì sao khách chê khó hiểu và lặp, đo xem sách đã
   thành tri thức chưa, rồi nâng cấp. Báo cáo đầy đủ: [RA-SOAT-TU-VI-2026-12-22](design/RA-SOAT-TU-VI-2026-12-22.md).
 - **Đã sửa** (nhánh `fix/tu-vi-ra-soat-nam-am-lich`, cổng kiểm tra xanh):
