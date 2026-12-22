@@ -158,7 +158,9 @@ def luan_sao_cung(star: str, palace: str, limit_per_school: int = 5,
     for pool in (strong, weak):
         for item in pool:
             school_code = SCHOOL_MAP.get(item["school"])
-            if school_code and len(by_school[school_code]) < limit_per_school:
+            # `in by_school`: phái có trong SCHOOL_MAP mà chưa có tên hiển thị (Nguyệt Đồ, chờ CEO
+            # duyệt nối) thì bỏ qua — trước 22/12 chỗ này văng KeyError.
+            if school_code in by_school and len(by_school[school_code]) < limit_per_school:
                 by_school[school_code].append(item["atom_id"])
 
     # Trạng thái miếu-hãm tại chi thật (nếu biết) — badge cho UI
@@ -219,7 +221,7 @@ def _load_relation_atoms() -> list[dict]:
         except json.JSONDecodeError:
             continue
         school = SCHOOL_MAP.get(r["book_corpus_id"])
-        if not school:
+        if school not in SCHOOL_NAMES:
             continue
         out.append({
             "atom_id": r["atom_id"],
@@ -233,13 +235,17 @@ def _load_relation_atoms() -> list[dict]:
 
 
 def luan_to_hop_cung(chi: str, chinh_tinh_per_palace: dict[str, list[str]],
-                     limit_per_school: int = 3) -> dict:
+                     limit_per_school: int = 3, bo_qua: set[int] | None = None) -> dict:
     """Luận tổ hợp cung: pull atoms quan hệ cung-cung KHỚP với sao hội chiếu
     thật của lá số (việc D — chống 'luận đoán máy móc' theo Trung Châu).
 
     Match rule: atom relation-tagged + tag ≥2 sao + toàn bộ sao của atom
     nằm trong tập sao hội chiếu của tứ chính (tức tổ hợp đó lá số CÓ thật).
     Atoms giáp: sao atom ⊆ (sao cung + sao 2 cung giáp).
+
+    bo_qua: các atom_id đã nêu ở cung khác của cùng lá số. Một tổ hợp hội chiếu khớp với
+    6–8 cung cùng lúc; không loại thì cùng một câu hiện 6–8 lần (đo 22/12: 1 câu hiện 10 lần).
+    Loại xong lấy câu KẾ TIẾP trong hàng, nên cung sau vẫn đủ câu và kho được dùng rộng hơn.
     """
     from .paradigm import to_hop_cung as compute_to_hop
 
@@ -267,6 +273,8 @@ def luan_to_hop_cung(chi: str, chinh_tinh_per_palace: dict[str, list[str]],
     schools_atoms: dict[str, list[dict]] = {}
     for sc, atoms in by_school.items():
         atoms.sort(key=lambda a: -(a["confidence"] or 0))
+        if bo_qua:
+            atoms = [a for a in atoms if a["atom_id"] not in bo_qua]
         ids = [a["atom_id"] for a in atoms[:limit_per_school]]
         details = _fetch_atom_details(conn, ids)
         # Gắn relations vào detail để UI hiển thị loại quan hệ
@@ -324,14 +332,14 @@ def detect_paradigm_warnings(la_so: dict) -> list[dict]:
         "citation": cit,
     })
 
-    # 3. Nhân Cung check ALL chính tinh trong lá số
+    # 3. Nhàn cung (bảng 8 sao, bản Vũ Tài Lục) — ghi nhận của MỘT bản sách → mức "info"
     for palace, stars in (la_so.get("chinh_tinh_per_palace") or {}).items():
         for star in stars:
             hit, info_msg = is_nhan_cung(star, palace)
             if hit:
                 warnings.append({
                     "type": "nhan_cung",
-                    "severity": "warning",
+                    "severity": "info",
                     "msg": info_msg,
                     "star": star,
                     "palace": palace,

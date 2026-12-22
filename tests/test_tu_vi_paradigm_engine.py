@@ -10,7 +10,7 @@ from __future__ import annotations
 import pytest
 
 
-# ─── nhan_cung — Trần Đoàn Toàn Thư p63-64 ───────────────────────────────────
+# ─── nhàn cung — bản Vũ Tài Lục, mục Nhàn Cung (trang 63–64 của tệp) ─────────
 
 
 def test_nhan_cung_tu_vi_hits_ty_thin_hoi():
@@ -19,7 +19,12 @@ def test_nhan_cung_tu_vi_hits_ty_thin_hoi():
     for chi in ("ty", "thin", "hoi"):
         hit, msg = is_nhan_cung("tu_vi", chi)
         assert hit is True
-        assert "NHÂN CUNG" in msg and "Trần Đoàn" in msg
+        assert "Nhàn cung" in msg and "Vũ Tài Lục" in msg
+        # Sửa 2026-12-22: tên đúng là NHÀN cung; câu "80%" là lời bình của soạn giả, không
+        # phải lời Trần Đoàn → không đưa vào câu hiện cho khách / câu mớm cho AI viết.
+        assert "nhân cung" not in msg.lower() and "Trần Đoàn" not in msg
+        assert "80%" not in msg and "nghịch lý" not in msg
+        assert "tu_vi" not in msg and "Tử Vi" in msg, "câu hiện cho khách phải dùng tên Việt"
 
 
 def test_nhan_cung_tu_vi_misses_other_chi():
@@ -27,7 +32,7 @@ def test_nhan_cung_tu_vi_misses_other_chi():
 
     hit, msg = is_nhan_cung("tu_vi", "dan")
     assert hit is False
-    assert msg == "không phải Nhân Cung"
+    assert msg == "không ở nhàn cung"
 
 
 def test_nhan_cung_case_insensitive_and_whitespace():
@@ -353,3 +358,112 @@ def test_to_hop_cung_non_thien_tuong_no_giap_note():
 
     r = to_hop_cung("dan", {"dan": ["tu_vi"]})
     assert r["giap"]["thien_tuong_note"] is None
+
+
+# ─── Trình bày luận ba lớp (rà 2026-12-22) ──────────────────────────────────
+
+def _gia_kho(monkeypatch):
+    """Thay kho ý bằng dữ liệu giả — test không cần wiki.sqlite3 (không có trên CI)."""
+    import engine.tu_vi.cross_school as cs
+
+    # 6 câu tổ hợp cùng nhắc Thái Dương + Thái Âm (hai sao này hội chiếu về nhiều cung)
+    gia = [{"atom_id": 100 + i, "stars": {"thai_duong", "thai_am"}, "relations": ["hoi_chieu"],
+            "school": "ham_so", "confidence": 0.9 - i * 0.01} for i in range(6)]
+    monkeypatch.setattr(cs, "_load_relation_atoms", lambda: gia)
+    monkeypatch.setattr(cs, "_fetch_atom_details",
+                        lambda conn, ids: [{"atom_id": i, "source_quote": f"câu {i}"} for i in ids])
+    monkeypatch.setattr(cs, "DB_PATH", ":memory:")
+    return cs
+
+
+def test_to_hop_moi_cau_chi_neu_mot_lan(monkeypatch):
+    cs = _gia_kho(monkeypatch)
+    ct = {"thin": ["thai_duong"], "tuat": ["thai_am"]}     # xung chiếu nhau
+    a = cs.luan_to_hop_cung("thin", ct)
+    ids_a = [x["atom_id"] for x in a["schools"]["ham_so"]]
+    assert ids_a == [100, 101, 102]
+    # Không loại: cung đối diện nhận lại ĐÚNG ba câu đó (đây là chỗ khách thấy lặp)
+    assert [x["atom_id"] for x in cs.luan_to_hop_cung("tuat", ct)["schools"]["ham_so"]] == ids_a
+    # Có loại: cung sau nhận ba câu KẾ TIẾP, không rỗng
+    b = cs.luan_to_hop_cung("tuat", ct, bo_qua=set(ids_a))
+    assert [x["atom_id"] for x in b["schools"]["ham_so"]] == [103, 104, 105]
+
+
+def _la_so_gia(gender: str) -> dict:
+    return {"can": "nham", "chi": "than", "menh_palace": "tuat", "than_palace": "than",
+            "cuc": "kim_tu_cuc", "gender": gender,
+            "chinh_tinh_per_palace": {"thin": ["thai_duong", "tu_vi"], "tuat": ["thai_am"]}}
+
+
+def _render_gia(monkeypatch, gender: str) -> dict:
+    cs = _gia_kho(monkeypatch)
+    import engine.atomization.output_filler_v2 as of
+
+    def _sao_cung(star, palace, **kw):
+        # câu 7 được kéo ra dưới CẢ HAI sao của cung Thìn
+        atoms = [{"atom_id": 7, "source_quote": "câu chung"}, {"atom_id": hash(star) % 1000 + 1000}]
+        return {"star": star, "palace": palace, "mieu_ham": None, "schools": {"ham_so": atoms},
+                "schools_present": ["ham_so"], "total_atoms": len(atoms)}
+
+    monkeypatch.setattr(of, "luan_sao_cung", _sao_cung)
+    monkeypatch.setattr(of, "luan_to_hop_cung", cs.luan_to_hop_cung)
+    return of.render_3_layer(_la_so_gia(gender))
+
+
+def test_ba_lop_khong_lap_cau_giua_cac_cung(monkeypatch):
+    out = _render_gia(monkeypatch, "F")
+    l3 = out["lop_3_sach_co"]
+    to_hop = [a["atom_id"] for th in l3["to_hop_per_palace"].values()
+              for atoms in th["schools"].values() for a in atoms]
+    assert len(to_hop) == len(set(to_hop)) == 6, to_hop
+    # cung Mệnh (Tuất) được chọn trước → giữ ba câu đứng đầu hàng
+    assert [a["atom_id"] for a in l3["to_hop_per_palace"]["tuat"]["schools"]["ham_so"]] == [100, 101, 102]
+    # trong một cung: câu nhắc hai sao chỉ hiện dưới sao đầu
+    thin = l3["per_palace"]["thin"]["cross_views"]
+    dem = sum(1 for cv in thin.values() for atoms in cv["schools"].values()
+              for a in atoms if a["atom_id"] == 7)
+    assert dem == 1
+    assert thin["tu_vi"]["total_atoms"] == 1
+
+
+def test_ba_lop_xung_ho_theo_gioi_va_ghi_dung_nhan_cung(monkeypatch):
+    nu = _render_gia(monkeypatch, "F")
+    assert nu["lop_1_chuyen_ve_anh"].startswith("## Chuyện về chị")
+    assert "Chị sinh năm Nhâm Thân" in nu["lop_1_chuyen_ve_anh"]
+    assert "Anh sinh năm" not in nu["lop_1_chuyen_ve_anh"]
+    nam = _render_gia(monkeypatch, "M")
+    assert "Anh sinh năm Nhâm Thân" in nam["lop_1_chuyen_ve_anh"]
+    l2 = nu["lop_2_vi_sao"]
+    assert "Nhàn cung" in l2 and "Vũ Tài Lục" in l2 and "**Tử Vi** ở **Thìn**" in l2
+    assert "80%" not in l2 and "Trần Đoàn dạy" not in l2 and "Nhân Cung" not in l2
+    w = [x for x in nu["warnings"] if x["type"] == "nhan_cung"]
+    assert w and all(x["severity"] == "info" for x in w)
+
+
+def test_o_gioi_tinh_nhan_nu_khong_dau():
+    """Trước 22/12: mô tả ghi "nam | nu" nhưng gửi "nu" là lỗi 500 (cổng trong chỉ nhận "nữ")."""
+    from pydantic import ValidationError
+    from api.tu_vi_3layer import BirthInput, NarrativeBirthInput
+
+    for v in ("nu", "nữ", "Nữ", "F", "nu\u031b\u0303"):
+        assert BirthInput(birth_datetime_local="1992-03-15T09:20", gender=v).gender == "nữ", v
+    assert BirthInput(birth_datetime_local="1992-03-15T09:20", gender="M").gender == "nam"
+    assert NarrativeBirthInput(birth_datetime_local="1992-03-15T09:20", gender="nu").gender == "nữ"
+    with pytest.raises(ValidationError):
+        BirthInput(birth_datetime_local="1992-03-15T09:20", gender="khac")
+
+
+def test_phai_chua_co_ten_hien_thi_thi_bo_qua_khong_vo(monkeypatch):
+    """Kênh Nguyệt Đồ có trong SCHOOL_MAP nhưng chưa có trong SCHOOL_NAMES (chờ CEO duyệt nối).
+    Trước 22/12: gặp một ý của kênh này là `luan_sao_cung` văng KeyError."""
+    cs = _gia_kho(monkeypatch)
+    import engine.tu_vi.cung_sao_mapping as cm
+
+    assert cs.SCHOOL_MAP["nguyet-do-so-menh-tiktok"] not in cs.SCHOOL_NAMES
+    gia = {("tu_vi", "menh"): [{"atom_id": 1, "school": "nguyet-do-so-menh-tiktok"},
+                               {"atom_id": 2, "school": "tu-vi-ham-so"}]}
+    monkeypatch.setattr(cm, "build_mapping", lambda: (gia, {}))
+    r = cs.luan_sao_cung("tu_vi", "menh")
+    assert [a["atom_id"] for a in r["schools"]["ham_so"]] == [2]
+    assert r["total_atoms"] == 1
+

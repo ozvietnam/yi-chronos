@@ -84,10 +84,12 @@ def _precast_tu_vi(birth: dict) -> dict | None:
                 birth.get("timezone", "Asia/Ho_Chi_Minh"),
             )
             # ganzhi entries are space-joined "Stem Branch" strings (e.g. "Ất Sửu")
-            year_parts = cs.ganzhi.year.split()
             hour_parts = cs.ganzhi.hour.split()
-            # lunar_date is "DD/MM/YYYY"
+            # lunar_date is "DD/MM/YYYY" (năm ÂM LỊCH)
             ld = cs.almanac.lunar_date.split("/")
+            # Tử Vi: can-chi năm theo ÂM LỊCH (mùng 1 Tết), không theo Lập Xuân
+            from engine.tu_vi.from_birth import nam_can_chi_am_lich
+            year_parts = nam_can_chi_am_lich(int(ld[2]))
             return _safe_cast(
                 cast_la_so,
                 lunar_month=int(ld[1]),

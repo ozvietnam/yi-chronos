@@ -4,7 +4,26 @@
 
 **Cập nhật lần cuối:** 2026-12-22 bởi Claude (Fable 5.2)
 
-## Phiên gần nhất (2026-12-20 → 22: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 → 4; đọc sâu 4 vòng; dịch lại từ chữ Hán — ADR-0006, đã lên máy chủ; vẽ lại hình — ADR-0007; đọc cả cuốn bằng hai máy Google — ADR-0008)
+## Phiên 2026-12-22 (tối): rà soát trường phái Tử Vi — ADR-0009
+- **CEO giao:** nghiên cứu sâu trường phái Tử Vi, tìm sai sót, tìm vì sao khách chê khó hiểu và lặp, đo xem sách đã
+  thành tri thức chưa, rồi nâng cấp. Báo cáo đầy đủ: [RA-SOAT-TU-VI-2026-12-22](design/RA-SOAT-TU-VI-2026-12-22.md).
+- **Đã sửa** (nhánh `fix/tu-vi-ra-soat-nam-am-lich`, cổng kiểm tra xanh):
+  lỗi năm sinh quanh Tết ở cổng `/api/tu-vi/cast` và chín chỗ khác (bản vá 06/11 mới sửa một hàm; 471 trên 23.011 ngày
+  sinh ra sai Cục); tuổi mụ theo năm âm lịch (`from_birth.tuoi_mu`); nhãn 10 năm lưu niên của Chiếu Đởm Kinh lệch một
+  năm; mỗi câu sách chỉ nêu một lần trên một lá; "Nhân Cung" sửa thành nhàn cung và ghi đúng nguồn (đã xem tệp PDF gốc
+  trang 63–64); xưng hô theo giới; ô giới tính nhận "nu".
+- **Test khoá:** `tests/test_tu_vi_lunar_year_boundary.py` (có test QUÉT MÃ: phần Tử Vi không được dùng `ganzhi.year`),
+  `tests/test_tu_vi_paradigm_engine.py`. Đã chạy bộ test mới trên mã cũ: 20 ca đỏ; trên mã mới: xanh.
+- **Dừng ở đâu / chờ CEO:** (1) cho gộp nhánh; (2) có làm rộng trang tinh hoa không, vì đó là chỗ xử lý câu có điều
+  kiện, phần sách cổ còn dài chừng 250 nghìn ký tự mỗi lá, và lời mở đầu còn thuật ngữ; (3) nhập lại bảng độ sáng từ
+  ảnh quét; (4) sổ nối thư viện với kho ý.
+- **Chưa làm, đừng tưởng đã xong:** chưa đụng giao diện (nhãn `[nhan_cung]` vẫn hiện khoá thô); chưa sửa câu dặn AI viết
+  "tận dụng MỌI trích sách"; chưa sửa các ý trong kho còn chữ "nhân cung"; kênh Nguyệt Đồ chưa tới được bài luận (khoá
+  có dấu); máy chủ thật chưa có bản sửa.
+- **Dụng cụ đo:** chạy `render_from_birth` trên nhiều ngày sinh rồi đếm `atom_id` trong `lop_3_sach_co`. Trong worktree,
+  `data/yi_wiki` là đường dẫn tắt tới một bản sao chỉ-đọc ở thư mục tạm (đã ghi vào `.git/info/exclude`), không phải kho thật.
+
+## Phiên trước đó (2026-12-20 → 22: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 → 4; đọc sâu 4 vòng; dịch lại từ chữ Hán — ADR-0006, đã lên máy chủ; vẽ lại hình — ADR-0007; đọc cả cuốn bằng hai máy Google — ADR-0008)
 - **CEO giao 22/12: dùng công cụ Google cùng việc vẽ lại hình để tạo tài sản cho kho**
   ([ADR-0008](decisions/0008-chu-han-sach-quet-hai-may-doc-bo-phieu.md)). Đã đọc trọn 487 trang Hoàng Cực quyển thượng
   bằng Document AI và Vision (chạy trên máy chủ, chừng 0,8 USD tín dụng), hợp nhất có bỏ phiếu với chữ MinerU và luật chữ
