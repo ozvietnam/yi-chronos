@@ -31,7 +31,7 @@
         99 → 84 câu, hết 23 câu lạc; lớp 1 viết lại thành bản đồ lá số bằng lời thường. Nhánh
         `feat/tu-vi-cau-sach-hop-la` → **đã gộp và đã lên máy chủ thật 22/12 (PR #88, `main` = `313702ed`)**
   - [x] Luật cho cung nhạy cảm ở trang tinh hoa (Tật Ách, Tử Tức: phải ghi rõ là lời sách, có lời nhắc cố định); bỏ
-        nhãn phán "(hung)", "điểm cần lưu tâm" ở mục điểm nhấn. Nhánh `feat/tu-vi-dot-3`
+        nhãn phán "(hung)", "điểm cần lưu tâm" ở mục điểm nhấn. PR #89, đã gộp và lên máy chủ 23/12
   - [ ] Đưa trang tinh hoa lên màn hình luận (ADR-0005; chờ CEO đọc 14 trang bản thử rồi quyết)
   - [x] Chép hình độ sáng của Toàn Thư (quyển 2, trang in 87) thành `data/tu_vi/do_sang_toan_thu_zh.json`, có test tự
         kiểm: bảng đang dùng chỉ giống hình 66 ô, khác 95 ô
