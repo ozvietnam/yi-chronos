@@ -2,7 +2,28 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-22 bởi Claude (Fable 5.2)
+**Cập nhật lần cuối:** 2026-12-23 bởi Claude (Fable 5.2)
+
+## Phiên 2026-12-22 → 23 (đêm, phiên đọc sách): đọc cả thư viện — ADR-0011 (chờ CEO cho gộp)
+- **CEO giao trước khi nghỉ:** "Bật chế độ tự hành dùng google đọc sách cho hiệu quả nhé. 10 tiếng nữa báo cáo anh kết quả… Một dev
+  khác đang nâng cấp mảng tử vi, em có thể làm cùng phần đọc sách và xây từ điển cùng với bạn ấy."
+- **Nhánh `feat/doc-sach-gg-dem-2212`** (xếp trên nhánh hình mẻ ba của PR #86; đã gộp `main` có PR #89; cổng kiểm tra 192 tệp, xanh
+  trên máy dev: 2.805 đạt, 6 bỏ qua như cũ). **Chưa gộp, chưa lên máy chủ.** Không đụng `engine/`, `api/`, `client/`, `data/tu_vi/`, kho ý.
+- **Chữ theo trang:** 72 cuốn lấy từ lớp chữ (18.173 trang), 41 cuốn bản quét đọc bằng hai máy Google trên máy chủ (15.677 trang,
+  không lô nào hỏng; sổ dùng: Document AI 15.960 trang, Vision 15.961 trang, ước 47–48 USD tín dụng theo giá niêm yết). Tất cả ở `data/yi_publishing/doc_gg/<sách>/trang.jsonl` (ngoài git; mục lục `doc_gg/MUC-LUC.md`). Bản thô của
+  máy chủ nằm ở thư mục `yi-gg/doc/` trong nhà của tài khoản chạy việc.
+- **Công cụ:** `scripts/trich_lop_chu.py` (kiểm kê, trích, ghép, mục lục) · `scripts/doc_sach_gg.py` (đọc, hợp, thang độ đúng) ·
+  `scripts/tu_dien_tu_vi.py` (độ sáng, thuật ngữ, song ngữ, neo chữ Hán) · `scripts/doi_chieu_dieu_van.py` ·
+  `scripts/tim_trang_hinh.py` (thêm `--tho`, `--ten-hinh`) · `scripts/ve_hinh_tu_vi_toan_thu.py`.
+- **Phát hiện cần nhớ:** (1) bảng điều văn Thiết Bản trong kho sai chừng một phần mười (hai máy cùng đọc ra dòng khác ở 1.440 trên
+  12.009 điều); (2) trong «Toàn Thư», hình độ sáng quyển 2 và danh sách quyển 3 khác nhau 18 trên 123 ô; (3) 114 lá số mẫu: máy an
+  Mệnh, định Cục, an Tử Vi không sai ở lá nào, còn bản in lỗi ở 23 trên 113 lá (nhãn Cục, dòng sinh, ngày, sót chữ 紫微);
+  (4) máy đọc không định vị được từng sao trong ô lá số (chữ dọc bị gộp qua ô); (5) dựng lại kho chữ bỏ phiếu từ mọi tệp thì lẫn
+  chữ Hán (101 nghìn "từ" thay vì 28 nghìn) → đã trả về bản cũ, muốn dựng lại phải lọc theo bảng chữ cái tiếng Việt.
+- **Phối hợp với phiên Tử Vi:** ba thư trong hộp thư dự án và tệp `doc_gg/TRAO-DOI.md` chưa có hồi âm; hai bên gặp nhau qua kho mã
+  (bảng «Tân Biên» hai bên chép độc lập trùng 168/168 ô; test của phiên này đọc `data/tu_vi/do_sang_toan_thu_zh.json`).
+- **Chờ CEO:** gộp PR; sửa hay không bảng điều văn Thiết Bản; cuốn nào tách ý / thêm vào danh mục; bản quét khác cho hai cuốn xấu;
+  vẽ lại hình sách nào kế tiếp.
 
 ## Phiên 2026-12-22 (đêm, tiếp): Tử Vi đợt 3 — sau khi CEO nói "Gộp. Và tiếp tục"
 - **Đợt 2 đã gộp và đã lên máy chủ thật:** PR #88 → `main` = `313702ed`. Bước deploy của CI vẫn hỏng vì Tailscale trên máy
