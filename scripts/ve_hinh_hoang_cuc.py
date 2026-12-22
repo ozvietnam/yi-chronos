@@ -524,7 +524,7 @@ def hinh_muoi_sau_ngoi() -> str:
     o_r, o_c, gx, gy = 196, 150, 232, 286
     G_r, G_c = 4 * o_r, 4 * o_c
     xp = gx + G_r + 44
-    W, H = xp + 372 + 40, gy + G_c + 276
+    W, H = xp + 372 + 40, gy + G_c + 296
     N = ngoi_lon()
     p = [chu(40, 50, "Mười sáu ngôi lớn, bảy bậc của người và vật", 26, 700, neo="start"),
          chu(40, 80, "人物七等之数图 · 十六大位图 · 人物统于太极图 · gộp năm bảng ở tr.104, 105, 281, 282, 283", 15, 400, PHU, "start"),
@@ -565,6 +565,7 @@ def hinh_muoi_sau_ngoi() -> str:
     ghi = [(MUC, "«Số nhỏ là cái lớn của vật, số lớn là cái nhỏ của vật.» (tr.280)   «Có vật đáng một vật … có vật đáng triệu vật. Sinh ra là vật một-một mà sánh ngang vật đáng triệu vật, há chẳng phải là người sao?"),
            (MUC, "Có người đáng một người … có người đáng triệu người. Sinh ra là người một-một mà sánh ngang người đáng triệu người, há chẳng phải là thánh sao?» (tr.103)"),
            (PHU, "Người soạn sách chú thêm (tr.283): cái «một người, một vật» của Càn không phải một người, một vật thông thường, mà chỉ người lớn, vật lớn."),
+           (PHU, "Cùng bảng này sách dùng cho loài vật (bay, chạy, cây, cỏ = một, mười, trăm, nghìn; tr.279, xem hình «mười sáu loại vật») và cho hạng dân (sĩ, nông, công, thương; tr.280)."),
            (PHU, "Cùng bốn con số dùng cho ba cỡ thời gian (tr.282): 1 là một nguyên, một năm, một ngày; 12 là mười hai hội của nguyên, mười hai tháng của năm, mười hai giờ của ngày;"),
            (PHU, "360 là số vận của nguyên, số ngày của năm; 4.320 là số thế của nguyên, số giờ của năm. Bảy số sách kể ở tr.105 (1, 12, 360, 4.320, 51.840, 1.555.200, 18.662.400) nằm mỗi số một bậc."),
            (PHU, "Mọi số trong hình đều tính lại bằng phép nhân. Bản in lệch ở: tr.104 (Cách và Đại Tráng in 4.360; Phệ Hạp, Ly, Phong, Quy Muội in thiếu chữ số), tr.105 (Tùy, Phệ Hạp, Chấn),"),
@@ -572,7 +573,7 @@ def hinh_muoi_sau_ngoi() -> str:
            (PHU, "Tên ngôi kiểu «hội của nguyên» (元之会): ô bảng tr.282–283 gán cho quẻ Lý, hai lời chú ở tr.282 lại gán cho quẻ Quải. Hai quẻ cùng một số, nên hình này không ghi tên kiểu ấy vào ô."),
            (PHU, "Tính theo số đúng thì mười sáu ngôi có chín giá trị: Càn, bảy giá trị ở giữa, rồi Chấn. Sách gọi đó là «từ Càn một, bảy lần biến mà đến Chấn» (tr.281). Tính theo số tròn thì còn đúng bảy.")]
     for k, (mau, dong) in enumerate(ghi):
-        p.append(chu(40, yb + k * 21 + (8 if k >= 2 else 0) + (8 if k >= 3 else 0) + (8 if k >= 5 else 0), dong, 12.5, 400, mau, "start", nghieng=k < 2))
+        p.append(chu(40, yb + k * 21 + (8 if k >= 2 else 0) + (8 if k >= 3 else 0) + (8 if k >= 6 else 0), dong, 12.5, 400, mau, "start", nghieng=k < 2))
     return khung(W, H, "Mười sáu ngôi lớn, bảy bậc của người và vật (Hoàng Cực Kinh Thế, tr.104–105, 281–283)", "".join(p))
 
 
@@ -610,7 +611,7 @@ def hinh_muoi_sau_loai(nguoi_soan: dict | None = None) -> str:
     nguoi_soan = nguoi_soan or {}
     o_r, o_c, gx, gy = 276, 176, 236, 250
     G_r, G_c = 4 * o_r, 4 * o_c
-    W, H = gx + G_r + 40, gy + G_c + 172
+    W, H = gx + G_r + 40, gy + G_c + 192
     p = [chu(40, 50, "Mười sáu loại vật: bay, chạy, cây, cỏ nhân chéo", 26, 700, neo="start"),
          chu(40, 80, "天地阴阳飞走木草之类表 · vẽ lại theo bảng tr.273 (Nội Thiên chương 12 tiết 2, tr.271–273)", 15, 400, PHU, "start"),
          chu(40, 106, "Bảng in là mười sáu hàng xếp dọc. Vẽ lại thành ô vuông 4 × 4 thì thấy ngay: đường chéo là bốn loại thuần, mười hai ô còn lại là loại lai.", 13.5, 400, PHU, "start"),
@@ -651,7 +652,8 @@ def hinh_muoi_sau_loai(nguoi_soan: dict | None = None) -> str:
            "Cách đọc tên: «bay-chạy» là vật nhật-nguyệt, tức «Thái Âm của Thái Dương»: gốc là loài bay, có thêm nết của loài chạy. Hàng cho chữ đầu, cột cho chữ sau.",
            "Bản in có ba chữ lệch so với lời Hà Mộng Dao ở tr.272: ô bay-cây in 鹏鹗 (lời văn: 雕鹗, điêu ngạc), ô cỏ-bay in 华蓬 (萍蓬, bèo bồng), ô cây-cỏ in 根簧 (根荄, rễ). Hình theo lời văn.",
            "Phần trong ngoặc ở bốn ô thuần là lời người soạn sách chú vào câu của Thiệu Tử. «Rễ buông lỏng» dịch 根之逸者, sách dùng cùng một chữ cho bèo bồng và phục linh.",
-           "Cùng một phép «mỗi loại lấy một mà chia ra bốn» (tr.272), Thiệu Tử chia dân thành mười sáu hạng Hoàng, Đế, Vương, Bá (tr.273–274), sĩ nông công thương (tr.280), và mười sáu ngôi số (tr.281)."]
+           "Bảng này cũng chính là bảng số của hình «mười sáu ngôi lớn»: sách gán bay = một, chạy = mười, cây = trăm, cỏ = nghìn (tr.279). Bay-bay là «một của một», một vật gồm cả triệu vật; cỏ-cỏ là «nghìn của nghìn».",
+           "Cùng một phép «mỗi loại lấy một mà chia ra bốn» (tr.272), Thiệu Tử chia dân thành mười sáu hạng Hoàng, Đế, Vương, Bá (tr.273–274) và sĩ, nông, công, thương (tr.280: sĩ = một … thương = nghìn)."]
     for k, dong in enumerate(ghi):
         p.append(chu(40, yb + k * 21, dong, 12.5, 400, PHU, "start"))
     return khung(W, H, "Mười sáu loại vật: bay, chạy, cây, cỏ nhân chéo (Hoàng Cực Kinh Thế, tr.273)", "".join(p))
