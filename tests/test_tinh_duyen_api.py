@@ -85,6 +85,34 @@ def test_run_tinh_duyen_gioi_tinh_khac_co_note(monkeypatch):
 
 
 # ── 2) narrate (provider mock) ───────────────────────────────────────────────
+def _nha_cung_cap_gia(monkeypatch, tra_loi: str) -> list:
+    """Thay registry + run_agent bằng bản giả ĐÃ cài khoá; trả về sổ các lần gọi.
+
+    conftest xoá hết khoá thật, nên nếu không thay registry thì narrate bỏ qua mọi nhà cung cấp và trả ''
+    trước khi tới guard: bài "chặn mock" xanh mà không kiểm gì, bài "cho qua text sạch" thì đỏ."""
+    from types import SimpleNamespace
+
+    import engine.ai.agents as A
+    import engine.ai.registry as R
+
+    goi = []
+
+    class _Registry:
+        def get(self, name):
+            return SimpleNamespace(name=name, is_configured=True, default_model="stub-v1")
+
+        def is_unhealthy(self, name):
+            return False
+
+    def _run_agent(**kw):
+        goi.append(kw["provider"].name)
+        return SimpleNamespace(content=tra_loi, provider="stub", model="stub-v1")
+
+    monkeypatch.setattr(R, "get_registry", lambda: _Registry())
+    monkeypatch.setattr(A, "run_agent", _run_agent)
+    return goi
+
+
 def test_narrate_chan_mock_khong_ro_ra_user(monkeypatch):
     """Provider mock-fallback (thiếu key/lỗi tạm) KHÔNG được lộ '[MOCK…]' cho user trả phí.
     MỌI provider trong chuỗi trả mock-content → bị chặn → '' (UX fallback bản cấu trúc).
@@ -92,16 +120,10 @@ def test_narrate_chan_mock_khong_ro_ra_user(monkeypatch):
     Pha A: narrate đi qua CHUỖI fallback [deepseek, minimax, gemini] + import run_agent
     bên trong (from engine.ai.agents import run_agent) → patch tại NGUỒN. Mock-content ở
     mọi provider → guard mock-leak chặn từng cái → hết chuỗi → ''."""
-    import engine.ai.agents as A
     from engine.cross_paradigm import narrate as N
     from engine.tinh_duyen.reading import read_tinh_duyen
 
-    class _MockResp:
-        content = "[MOCK] Mock response — please paste api key in Settings."
-        provider = "mock"
-        model = "mock-v1"
-
-    monkeypatch.setattr(A, "run_agent", lambda **kw: _MockResp())
+    goi = _nha_cung_cap_gia(monkeypatch, "[MOCK] Mock response — please paste api key in Settings.")
 
     td = read_tinh_duyen(birth_datetime_local=_BIRTH_NU, gender="nữ")
     profs = td["personality"]["profiles"]
@@ -109,30 +131,24 @@ def test_narrate_chan_mock_khong_ro_ra_user(monkeypatch):
 
     txt = N.narrate_tinh_duyen(_PERSON, td)
     assert txt == "", "narrate PHẢI chặn mock (không rò '[MOCK]' cho user) → trả ''"
+    assert goi == N._NARRATE_PROVIDER_CHAIN, "phải thử hết chuỗi nhà cung cấp rồi mới trả rỗng"
 
 
 def test_narrate_passthrough_text_sach(monkeypatch):
     """LLM trả text SẠCH (paradigm-safe) → narrate cho qua nguyên văn (qua guard)."""
-    import engine.ai.agents as A
     from engine.cross_paradigm import narrate as N
     from engine.tinh_duyen.reading import read_tinh_duyen
 
     clean = ("Cấu trúc của em vận hành tốt nhất khi em chủ động chọn người tôn trọng "
              "sự độc lập của mình. Đây là khí mạnh để em tự quyết, không phải bản án.")
 
-    class _Resp:
-        content = clean
-        provider = "stub"
-        model = "stub-v1"
-
-    # run_agent được import BÊN TRONG narrate (from engine.ai.agents import run_agent)
-    # → patch tại NGUỒN engine.ai.agents.run_agent.
-    monkeypatch.setattr(A, "run_agent", lambda **kw: _Resp())
+    goi = _nha_cung_cap_gia(monkeypatch, clean)
     td = read_tinh_duyen(birth_datetime_local=_BIRTH_NU, gender="nữ")
     txt = N.narrate_tinh_duyen(_PERSON, td)
     # Text sạch giữ NGUYÊN VĂN phần đầu; narrate ĐƯỢC PHÉP nối disclaimer Iron #9
     # ("...không thay tu học hay y tế") — hành vi đúng đạo, test cũ viết trước disclaimer.
     assert txt.startswith(clean), "text LLM sạch phải được narrate giữ nguyên văn phần đầu"
+    assert goi == N._NARRATE_PROVIDER_CHAIN[:1], "text sạch ngay lần đầu thì không gọi thêm ai"
     assert txt == clean or "tu học" in txt or "y tế" in txt, \
         "phần nối thêm (nếu có) phải là disclaimer Iron #9"
 

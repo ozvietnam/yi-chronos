@@ -89,4 +89,18 @@ CEO: "Gộp. Và tiếp tục." Việc "còn phải sửa" ở trên đã làm:
   (có tên phái, có lời nhắc đầu trang). Chỉ được bỏ hay sửa một ý khi nêu được căn cứ là sách sai (bản in hỏng, bản dịch
   lệch, hai phái trái nhau thì ghi cả hai), và phải ghi căn cứ đó ra. "Nhạy cảm" không phải lý do để bỏ.
 
+### Làm cho quyết định trên có hiệu lực trong mã (2026-12-23, nhánh `feat/tu-vi-dot-4`)
+
+Soát lại thì thấy máy vẫn lặng lẽ bỏ lời sách về con cái dù không ai chủ ý: trang Thái Âm × Tử Tức chỉ dùng 8 trên 26 ý,
+gạt cả câu hợp đúng lá mẫu; `rieng.py` giữ lại câu có chữ "con nuôi", "giàu". Đã sửa:
+
+- `kiem.CUNG_GIU_DU_LOI_SACH` = Tử Tức. Ở cung này `y_rieng_la` không giữ lại câu nào; `ve_trang` in **nguyên văn mọi ý
+  trang chưa dùng** ở mục "Lời sách khác về cung này". Test buộc không mã ý nào biến mất khỏi trang.
+- Lời dặn máy soạn: nêu đúng số con, trai gái, sinh nở như sách ghi; ý có điều kiện thì vào "dieu_kien".
+- "Riêng lá này" ở cung này in nguyên văn (bản tóm từng làm mất con số "ba con, hai trai một gái").
+- Dấu "khớp lá này" chỉ gắn khi thẻ điều kiện phủ trọn câu, để không gán cho người đọc câu đòi thêm sao hoá họ không có.
+- Điều kiện miếu hãm coi "lạc" và "hãm" là một mức (bảng Tân Biên chỉ dùng "hãm").
+- **Chưa đổi, chờ CEO quyết:** cung Tật Ách. Ở đó máy còn bỏ hoặc giữ lại các câu nêu bệnh nặng, tai nạn (Iron Rule #9).
+  Lời CEO ngày 23/12 nói về chuyện con cái, nên chưa tự suy rộng sang bệnh tật.
+
 Quyết định nhân rộng: chờ CEO đọc bản so trước/sau.

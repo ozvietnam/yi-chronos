@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from engine.tinh_hoa.dieu_kien import CHINH_TINH, DAT, IDX_TO_CHI, KHONG_DAT, TUY_VAN, danh_gia_trang  # noqa: E402
-from engine.tinh_hoa.rieng import y_rieng_la  # noqa: E402
+from engine.tinh_hoa.rieng import y_khop_the, y_rieng_la  # noqa: E402
 from engine.tinh_hoa.kiem import CHAN, bi_chan  # noqa: E402
 from engine.tinh_hoa.nguyen_lieu import lay_nguyen_lieu  # noqa: E402
 from engine.tinh_hoa.soan import CHUOI_MAC_DINH, soan_trang  # noqa: E402
@@ -126,7 +126,7 @@ def main() -> None:
         trang, nl, _ = ket[(s, c)]
         kq = danh_gia_trang(trang, la, nl)
         da_dan = {m for dk in trang.get("dieu_kien") or [] for m in dk.get("atom_ids") or []}
-        rieng = y_rieng_la(nl, s, la, da_dan)
+        rieng = y_rieng_la(nl, s, la, da_dan, cung=c)
         tong["rieng"] += len(rieng[0])
         tong["rieng_giu"] += len(rieng[1])
         tong["trang"] += 1
@@ -142,7 +142,7 @@ def main() -> None:
         cv = ((per_palace.get(chi) or per_palace.get(c) or {}).get("cross_views") or {}).get(s) or {}
         than += ["---", "", f"## {s} × {c} (chi {chi}, mức {la['muc'].get(s, '?')})", "",
                  "#### Trước", "", ve_hien_nay(cv) if cv else "*(hôm nay không có dẫn chứng)*", "",
-                 "#### Sau", "", ve_trang(trang, nl, kq, rieng)]
+                 "#### Sau", "", ve_trang(trang, nl, kq, rieng, y_khop_the(nl, s, la))]
         xem = [x for x in trang.get("kiem_may") or [] if x["muc_do"] != CHAN]
         if xem:
             than += ["<details><summary>Máy kiểm — cần người duyệt xem</summary>", ""] + \

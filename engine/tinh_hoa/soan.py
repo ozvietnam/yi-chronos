@@ -60,7 +60,9 @@ def loi_nhac(sao: str, cung: str, nguyen_lieu: list[dict]) -> str:
                   "\"Sách gắn sao này với…\", \"Sách ghi rằng…\", \"Phái Trung Châu cho rằng…\". "
                   + ("Nói về phần cơ thể sách nhắc tới như chỗ nên chăm sóc; không nêu tên bệnh nặng, không nói mức độ."
                      if cung == "tat_ach" else
-                     "Ưu tiên cách người đọc ở bên con; số con, trai gái chỉ nhắc như điều sách ghi, không khẳng định.")
+                     "Sách ghi thì GIỮ: nêu đúng số con, trai gái, chuyện sinh nở như sách ghi, kèm tên phái; không nói chung "
+                     "chung kiểu \"phân bố khác nhau\", không bỏ vì thấy nhạy cảm. Ý chỉ đúng khi có điều kiện thì đưa vào "
+                     "\"dieu_kien\", không đưa vào \"khong_dua_vao\"; ở cung này được viết tới 10 điều kiện.")
                   + " \"cau_tu_soi\" hỏi về cách chăm sóc hoặc cách ở bên con, không hỏi triệu chứng.")
     return (dau + _LUAT.format(sao_chuan=", ".join(sorted(SAO_BIET))) + luu_y
             + "\n\nNGUYÊN LIỆU:\n" + cho_nguoi_soan(nguyen_lieu))
