@@ -82,6 +82,56 @@ def test_tu_kiem_bat_duoc_ha_do_lac_thu_ve_sai(monkeypatch, sua):
     assert V.kiem_ha_lac() and V.tu_kiem()
 
 
+def test_tam_que_tien_thien_khop_phep_che_doi_va_vong_phuong_vi():
+    assert V.kiem_tien_thien() == []
+    assert [V.QUAI[t][0] for t in V.SINH] == list(range(1, 9))                       # Càn 1 … Khôn 8, Hình 2-5 tr.399
+    assert V.hao_duoi_len("Ly") == (1, 0, 1) and V.hao_duoi_len("Chấn") == (1, 0, 0)  # cột ví dụ của hình
+    assert sorted(V.VI_TRI.values()) == list(range(0, 360, 45))                      # tám quẻ đứng đủ tám phương
+    assert (V.VI_TRI["Càn"], V.VI_TRI["Khôn"], V.VI_TRI["Ly"], V.VI_TRI["Khảm"]) == (0, 180, 270, 90)  # nam, bắc, đông, tây (tr.389)
+
+
+@pytest.mark.parametrize("sua", [
+    lambda: V.SINH.__setitem__(slice(1, 3), ["Ly", "Đoài"]),             # đổi chỗ Đoài với Ly trong thứ tự sinh
+    lambda: V.VI_TRI.update({"Chấn": 45, "Tốn": 225}),                   # đặt Chấn với Tốn nhầm bên
+    lambda: V.TRUC.__setitem__(0, ("Càn", "Đoài", "", "", "#000000")),   # ghép trục không phải hai quẻ đối nhau
+])
+def test_tu_kiem_bat_duoc_tam_que_tien_thien_ve_sai(monkeypatch, sua):
+    monkeypatch.setattr(V, "SINH", list(V.SINH))
+    monkeypatch.setattr(V, "VI_TRI", dict(V.VI_TRI))
+    monkeypatch.setattr(V, "TRUC", list(V.TRUC))
+    sua()
+    assert V.kiem_tien_thien() and V.tu_kiem()
+
+
+def test_sau_muoi_tu_que_tien_thien_khop_ban_in_va_loi_sach():
+    assert V.kiem_64_tien_thien() == []
+    ten = [V.ten_64(k) for k in range(64)]
+    assert ten == V.BAN_IN_64 and len(set(ten)) == 64
+    assert (ten[0], ten[31], ten[32], ten[63]) == ("Càn", "Phục", "Cấu", "Khôn")
+    assert sum(sum(V.hao_64(k)) for k in range(32)) == 112      # Phục đến Càn: 112 hào dương (tr.439)
+    assert sum(sum(V.hao_64(k)) for k in range(32, 64)) == 80   # Cấu đến Khôn: 80 hào dương (tr.439)
+    assert [len(V._doan_lien(h)) for h in range(6)] == [2, 4, 8, 16, 32, 64]  # một biến hai … sáu biến sáu mươi tư (tr.437)
+    svg = V.hinh_64_que_tien_thien()
+    assert svg.count("<path") == 2 + 4 + 8 + 16 + 32 + 64 + 2   # sáu vành của vòng tròn + hai nửa của hình con
+    chu = " ".join(ET.fromstring(svg).itertext())
+    assert all(chu.count(t) >= 2 for t in ten), "mỗi tên quẻ phải có ở cả hoành đồ lẫn vòng tròn"
+
+
+@pytest.mark.parametrize("sua", [
+    lambda: V.BAN_IN_64.__setitem__(slice(8, 10), ["Đoài", "Lý"]),      # chép nhầm thứ tự hai quẻ của bản in
+    lambda: V.SINH.__setitem__(slice(4, 6), ["Khảm", "Tốn"]),           # đổi chỗ Tốn với Khảm trong thứ tự sinh
+    lambda: V.TIET_8.__setitem__(2, (("Lâm", "Cách"), "xuân phân")),    # đặt xuân phân lệch một quẻ
+    lambda: V.DUONG_LON.__setitem__(2, "Đại Súc"),                      # nhận nhầm quẻ ba dương
+])
+def test_tu_kiem_bat_duoc_sau_muoi_tu_que_ve_sai(monkeypatch, sua):
+    monkeypatch.setattr(V, "BAN_IN_64", list(V.BAN_IN_64))
+    monkeypatch.setattr(V, "SINH", list(V.SINH))
+    monkeypatch.setattr(V, "TIET_8", list(V.TIET_8))
+    monkeypatch.setattr(V, "DUONG_LON", list(V.DUONG_LON))
+    sua()
+    assert V.kiem_64_tien_thien() and V.tu_kiem()
+
+
 @pytest.mark.parametrize("muc", V.HINH, ids=[h[0] for h in V.HINH])
 def test_moi_hinh_la_svg_doc_duoc_va_co_ghi_trang_sach(muc):
     ten, gan, nhac, nhan, thay, ham = muc

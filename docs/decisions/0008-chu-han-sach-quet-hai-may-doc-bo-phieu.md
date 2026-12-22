@@ -63,6 +63,6 @@ sách quét bằng Vision và Document AI, tiền trừ vào tín dụng dùng t
   2. Ký hiệu quẻ in lẫn trong dòng chữ bị đọc thành 三, 兰, 鑫: chưa lọc.
   3. `han/pNNNN.json` mới chưa thay chữ MinerU trong bước dịch lại (ADR-0006); 71 trang đã dịch chưa đối chiếu lại với
      chữ mới.
-  4. Còn 23 trang có hình vẽ và 24 trang bảng chưa vẽ lại (xem danh mục); mẻ kế tiếp nên là 17 hình Tiên Thiên của Ngoại
-     Thiên chương 2.
+  4. Lúc lập quyết định này còn 23 trang có hình vẽ và 24 trang bảng chưa vẽ lại; con số hiện hành xem ở danh mục. Thứ tự vẽ:
+     Ngoại Thiên chương 2 (17 hình Tiên Thiên) trước.
   5. Bộ sàng hình sót bảng xếp bằng chữ; hiện phải nhờ mắt.

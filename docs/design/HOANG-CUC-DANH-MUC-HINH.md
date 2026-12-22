@@ -6,8 +6,8 @@ bản đọc hai máy. Số trang là số trang sách (trang PDF trừ 1). Tên
 
 - **Hình vẽ lại** nằm ở [`docs/hinh/hoang-cuc/`](../hinh/hoang-cuc/) (SVG, mở trên GitHub là xem được); mã vẽ là
   `scripts/ve_hinh_hoang_cuc.py`, chạy lại là ra đúng các tệp ấy.
-- **Sách có:** 29 trang hình vẽ (36 hình có đánh số) và 34 trang bảng. **Đã vẽ:** 8 hình, phủ 16 trang (6 trang hình, 10 trang
-  bảng). **Chưa vẽ:** 23 trang hình vẽ, 24 trang bảng.
+- **Sách có:** 29 trang hình vẽ (36 hình có đánh số) và 34 trang bảng. **Đã vẽ:** 10 hình, phủ 22 trang (12 trang hình, 10 trang
+  bảng). **Chưa vẽ:** 17 trang hình vẽ, 24 trang bảng.
 
 ## Lời tựa và dẫn nhập (tr.1–72, lời người soạn sách ngày nay)
 
@@ -44,15 +44,15 @@ bản đọc hai máy. Số trang là số trang sách (trang PDF trừ 1). Tên
 |---|---|---|---|
 | 306 | 图1-1 河图 · 图1-2 洛书 | hình vẽ | [hình 8](../hinh/hoang-cuc/h08-tr306-ha-do-lac-thu.svg) · Hà Đồ, Lạc Thư, số cỏ thi và số quẻ |
 | 308 | 图1-3 河图 (bản thứ hai) | hình vẽ | gộp vào hình 8 |
-| 315 | 图1-4 经世六十四卦圆图 | hình vẽ | chưa |
+| 315 | 图1-4 经世六十四卦圆图 | hình vẽ | cùng tên với Hình 2-3 (đã vẽ ở hình 10); chưa đối chiếu hai bản in |
 | 318 | 天地四象各卦位上、下卦阴阳爻数表 | bảng | chưa |
 | 330–332 | (các dãy phép tính của phép đếm cỏ thi, không tên) | bảng xếp bằng chữ | chưa |
 | 355 | 图1-5 八卦相交曲行乾一位图 · 图1-6 乾长数图 | hình vẽ | chưa |
 | 356 | 图1-7 坤消数图 | hình vẽ | chưa |
-| 389 | 图2-1 先天八卦方位图 | hình vẽ, bản khắc gỗ | chưa |
-| 390 | 图2-2 八卦相错图 · 图2-3 经世六十四卦圆图 | hình vẽ | chưa |
-| 397 | 图2-4 伏羲六十四卦次序图 | hình vẽ | chưa |
-| 399 | 图2-5 伏羲始画八卦图 (tiểu hoành đồ) · 图2-6 《经世衍义》八卦图 | hình vẽ | chưa |
+| 389 | 图2-1 先天八卦方位图 | hình vẽ, bản khắc gỗ | [hình 9](../hinh/hoang-cuc/h09-tr389-399-tam-que-tien-thien.svg) · tám quẻ Tiên Thiên: phép chẻ đôi và vòng phương vị |
+| 390 | 图2-2 八卦相错图 · 图2-3 经世六十四卦圆图 | hình vẽ | [hình 10](../hinh/hoang-cuc/h10-tr390-397-sau-muoi-tu-que-tien-thien.svg) · vòng 64 quẻ (Hình 2-3). Hình 2-2 chưa vẽ riêng: ý tám quẻ ghép tám quẻ đã nằm trong hình 5 và hình 10 |
+| 397 | 图2-4 伏羲六十四卦次序图 | hình vẽ | gộp vào hình 10 (hoành đồ 64 quẻ) |
+| 399 | 图2-5 伏羲始画八卦图 (tiểu hoành đồ) · 图2-6 《经世衍义》八卦图 | hình vẽ | gộp vào hình 9 (hai cách gọi tên đặt chung một hình) |
 | 410 | 图2-7 先后天八卦女附男图 | hình vẽ | chưa |
 | 413 | 图2-8 日月晦朔弦望纳甲图 · 图2-9 纳甲对待图 | hình vẽ | chưa |
 | 423 | 图2-10 先天八卦用六图 | hình vẽ | chưa |
@@ -63,8 +63,8 @@ bản đọc hai máy. Số trang là số trang sách (trang PDF trừ 1). Tên
 | 432 | 图2-15 天数右行方图 | hình vẽ | chưa |
 | 435 | 二十四卦图 · 六阴六阳反对卦图 | bảng | chưa |
 | 436 | 八、四阴阳对卦图 | bảng | chưa |
-| 438 | 图2-16 伏羲八卦横图 | hình vẽ | chưa |
-| 439 | 图2-17 伏羲六十四卦横图 | hình vẽ, bản khắc gỗ | chưa |
+| 438 | 图2-16 伏羲八卦横图 | hình vẽ | gộp vào hình 9 |
+| 439 | 图2-17 伏羲六十四卦横图 | hình vẽ, bản khắc gỗ | gộp vào hình 10 |
 | 446 | (không tên) | bảng xếp bằng chữ | chưa |
 | 460 | (phương đồ 64 quẻ, in lại) | hình vẽ | đã có ở hình 5; chưa đối chiếu hai bản in |
 | 461 | 六十四卦卦数方图 | bảng số | chưa |

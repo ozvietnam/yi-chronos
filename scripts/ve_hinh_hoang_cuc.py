@@ -831,6 +831,359 @@ def hinh_ha_do_lac_thu() -> str:
 
 
 
+# ---------------------------------------------------------------- hình 9: tám quẻ Tiên Thiên sinh ra và đứng ở đâu (tr.389, 399)
+SINH = ["Càn", "Đoài", "Ly", "Chấn", "Tốn", "Khảm", "Cấn", "Khôn"]  # thứ tự sinh, số 1 → 8 (Hình 2-5, tr.399)
+VI_TRI = {"Càn": 0, "Tốn": 45, "Khảm": 90, "Cấn": 135, "Khôn": 180, "Chấn": 225, "Ly": 270, "Đoài": 315}  # độ, tính từ nam, theo chiều kim (Hình 2-1, tr.389)
+TUONG_25 = [("Thái Dương", "太阳"), ("Thiếu Âm", "少阴"), ("Thiếu Dương", "少阳"), ("Thái Âm", "太阴")]  # tứ tượng của Hình 2-5
+TUONG_26 = [("dương", "阳"), ("âm", "阴"), ("cương", "刚"), ("nhu", "柔")]                               # tầng hai của Hình 2-6
+TRUC = [  # bốn cặp đối nhau, lời Thuyết Quái chương 3 (sách dẫn tr.389)
+    ("Càn", "Khôn", "trời đất định vị", "天地定位", "#9a6700"), ("Đoài", "Cấn", "núi đầm thông khí", "山泽通气", "#2f7d4f"),
+    ("Ly", "Khảm", "nước lửa không hại nhau", "水火不相射", "#c2410c"), ("Chấn", "Tốn", "sấm gió xô nhau", "雷风相搏", "#2b6cb0"),
+]
+
+
+def hao_duoi_len(ten: str) -> tuple:
+    return tuple(reversed(QUAI[ten][2]))
+
+
+def kiem_tien_thien() -> list[str]:
+    """Hoành đồ và vòng Tiên Thiên tự kiểm: chẻ đôi ba lần phải ra đúng ba hào; đối nhau qua tâm thì trái nhau từng hào."""
+    loi = []
+    for i, ten in enumerate(SINH):
+        b = hao_duoi_len(ten)
+        if QUAI[ten][0] != i + 1 or b[0] * 4 + b[1] * 2 + b[2] != 7 - i:
+            loi.append(f"hoành đồ: {ten} không đứng ở vị trí thứ {i + 1} của phép chẻ đôi")
+        if (b[0], b[1]) != [(1, 1), (1, 0), (0, 1), (0, 0)][i // 2] or b[0] != (1 if i < 4 else 0):
+            loi.append(f"hoành đồ: {ten} không nằm dưới đúng tượng, đúng nghi")
+    if [TT[t][0] for t in SINH] != ["Thái Dương", "Thái Âm", "Thiếu Dương", "Thiếu Âm", "Thiếu Cương", "Thiếu Nhu", "Thái Cương", "Thái Nhu"]:
+        loi.append("tên gọi của Thiệu Tử (Hình 2-6, tr.399) không khớp bảng tứ tượng tr.81")
+    ten_theo_goc = {g: t for t, g in VI_TRI.items()}
+    for ten, g in VI_TRI.items():
+        doi = ten_theo_goc[(g + 180) % 360]
+        if QUAI[ten][0] + QUAI[doi][0] != 9 or any(x == y for x, y in zip(QUAI[ten][2], QUAI[doi][2])):
+            loi.append(f"vòng Tiên Thiên: {ten} và {doi} đối nhau mà không trái nhau từng hào, hoặc số không cộng ra 9")
+    if {t for t, g in VI_TRI.items() if g == 0 or g > 180} != set(SINH[:4]) or {frozenset(c[:2]) for c in TRUC} != {frozenset((t, ten_theo_goc[(g + 180) % 360])) for t, g in VI_TRI.items()}:
+        loi.append("vòng Tiên Thiên: nửa trái không phải bốn quẻ sinh trước, hoặc bốn trục không phải bốn cặp đối nhau")
+    return loi
+
+
+def _o_hao(x, y, r, c, duong_: bool, ten, phu="", co=14.5):
+    nen, muc, mo = ("#ffffff", MUC, PHU) if duong_ else (MUC, "#ffffff", "#c9d1d9")
+    ra = hop(x + 2, y, r - 4, c, nen=nen, vien=MUC, day=1.4, bo=7) + chu(x + r / 2, y + (c / 2 - 2 if phu else c / 2 + 5), ten, co, 700, muc)
+    return ra + (chu(x + r / 2, y + c / 2 + 16, phu, 12, 400, mo, nghieng=True) if phu else "")
+
+
+def hinh_tien_thien_bat_quai() -> str:
+    W, H = 1500, 1172
+    p = [chu(40, 52, "Tám quẻ Tiên Thiên: chẻ đôi ba lần mà thành, xếp vòng bằng bốn cặp đối nhau", 27, 700, neo="start"),
+         chu(40, 82, "伏羲始画八卦图 · 先天八卦方位图 · vẽ lại theo Hình 2-1 (tr.389), 2-5 và 2-6 (tr.399), 2-16 (tr.438), Quan Vật Ngoại Thiên chương 2", 15, 400, PHU, "start"),
+         chu(40, 106, "Bên trái: tám quẻ sinh ra thế nào. Bên phải: tám quẻ đứng ở đâu. Ô trắng là hào dương, ô đen là hào âm.", 13.5, 400, PHU, "start")]
+    # ---- hoành đồ: ba tầng ô
+    x0, cw, ch = 58, 82, 62
+    y3, y2, y1, y0 = 318, 398, 478, 558
+    p += [hop(40, 136, 700, 640, nen="#fafbfc", bo=14), chu(64, 172, "Sinh ra thế nào: một chia làm hai, hai làm bốn, bốn làm tám", 20, 700, neo="start")]
+    trai_phai = SINH[::-1]  # sách vẽ Càn ở bên phải
+    for j, ten in enumerate(trai_phai):
+        so, han, bits = QUAI[ten]
+        xc = x0 + j * cw + cw / 2
+        p += [vach(xc - 20, 196, 40, 7.5, 5, bits), chu(xc, 258, ten, 15.5, 700), chu(xc, 277, han, 14, 400, PHU, han=True),
+              chu(xc, 302, str(so), 17, 700, "#9a6700")]
+        p.append(_o_hao(x0 + j * cw, y3, cw, ch, bool(hao_duoi_len(ten)[2]), TT[ten][0].lower(), co=12))
+    for k in range(4):  # tứ tượng, k = 0 ở bên phải
+        x = x0 + (3 - k) * 2 * cw
+        p.append(_o_hao(x, y2, 2 * cw, ch, k % 2 == 0, f"{TUONG_25[k][0]} · {k + 1}", f"Thiệu Tử gọi: {TUONG_26[k][0]} {TUONG_26[k][1]}"))
+    p += [_o_hao(x0 + 4 * cw, y1, 4 * cw, ch, True, "DƯƠNG", "Thiệu Tử gọi: động 动"), _o_hao(x0, y1, 4 * cw, ch, False, "ÂM", "Thiệu Tử gọi: tĩnh 静"),
+          hop(x0 + 2, y0, 8 * cw - 4, ch - 8, nen="#eef1f4", vien=MUC, day=1.4, bo=7),
+          chu(x0 + 4 * cw, y0 + 24, "THÁI CỰC 太极", 14.5, 700), chu(x0 + 4 * cw, y0 + 43, "Thiệu Tử gọi: khoảng giữa một động một tĩnh 一动一静之间", 12, 400, PHU, nghieng=True)]
+    for y, s in ((y3, "tám quẻ"), (y2, "tứ tượng"), (y1, "lưỡng nghi")):
+        p.append(f'<text x="52" y="{y + ch / 2:.1f}" font-family="{PHONG}" font-size="9.5" font-weight="700" fill="{PHU}" text-anchor="middle" '
+                 f'transform="rotate(-90 52 {y + ch / 2:.1f})">{s.upper()}</text>')
+    # ví dụ đọc một cột: Ly
+    j_ly = trai_phai.index("Ly")
+    p += [hop(x0 + j_ly * cw - 3, 188, cw + 6, y1 + ch - 188 + 5, vien="#c2410c", day=2, bo=10, them='stroke-dasharray="6 4"'),
+          chu(64, 664, "Cách đọc: nhìn dọc một cột, từ dưới lên, ba ô là ba hào. Cột viền đỏ: dương, âm, dương = quẻ Ly.", 13.5, 600, neo="start"),
+          chu(64, 690, "Thứ tự sinh đi từ phải sang trái như trong sách: Càn 1, Đoài 2, Ly 3, Chấn 4, Tốn 5, Khảm 6, Cấn 7, Khôn 8.", 13, 400, PHU, "start"),
+          chu(64, 712, "Chẻ thêm ba lần nữa theo đúng cách ấy thì thành 16, 32, rồi 64 quẻ.", 13, 400, PHU, "start"),
+          chu(64, 738, "Tên trong tám ô trên cùng và các dòng chữ nghiêng là cách gọi của Thiệu Tử (Hình 2-6); dòng đậm ở tầng tứ tượng là tên quen dùng (Hình 2-5).", 12.5, 400, PHU, "start")]
+    # ---- vòng phương vị
+    cx, cy, R = 1110, 448, 150
+    p += [hop(760, 136, 700, 640, nen="#fafbfc", bo=14), chu(784, 172, "Đứng ở đâu: bốn cặp đối nhau, số nào cũng cộng ra chín", 20, 700, neo="start")]
+    toa = {t: (cx + R * math.sin(math.radians(g)), cy - R * math.cos(math.radians(g))) for t, g in VI_TRI.items()}
+    for a, b, viet, han, mau in TRUC:
+        (xa, ya), (xb, yb) = toa[a], toa[b]
+        p.append(duong(xa, ya, xb, yb, mau, 2.2, 'stroke-linecap="round" opacity="0.55"'))
+    p.append(f'<circle cx="{cx}" cy="{cy}" r="{R + 68}" fill="none" stroke="{NET}" stroke-width="1.2" stroke-dasharray="3 5"/>')
+    # hai nửa: đã sinh (trái, đi lên) và chưa sinh (phải, đi xuống)
+    for dau, cuoi, mau, quet in ((225, 360, "#57606a", 1), (45, 180, "#57606a", 1)):
+        ra_ = R + 68
+        x1, y1_ = cx + ra_ * math.sin(math.radians(dau + 14)), cy - ra_ * math.cos(math.radians(dau + 14))
+        x2, y2_ = cx + ra_ * math.sin(math.radians(cuoi - 14)), cy - ra_ * math.cos(math.radians(cuoi - 14))
+        p.append(f'<path d="M{x1:.1f},{y1_:.1f} A{ra_},{ra_} 0 0 {quet} {x2:.1f},{y2_:.1f}" fill="none" stroke="{mau}" stroke-width="1.6" marker-end="url(#mt)"/>')
+    p.append(f'<defs><marker id="mt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">'
+             f'<path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>')
+    for ten, g in VI_TRI.items():
+        so, han, bits = QUAI[ten]
+        x, y = toa[ten]
+        p += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="42" fill="{TROI if ten in SINH[:4] else DAT}" stroke="{NET}" stroke-width="1.2"/>',
+              vach(x - 17, y - 31, 34, 5.8, 4, bits), chu(x, y + 12, f"{ten} {han}", 13, 700), chu(x, y + 30, str(so), 14, 700, "#9a6700")]
+    p.append(f'<circle cx="{cx}" cy="{cy}" r="36" fill="#fafbfc" stroke="{NET}"/>' + chu(cx, cy - 3, "đối nhau", 11.5, 700) + chu(cx, cy + 13, "cộng ra 9", 11.5, 700))
+    xt, xp = 778, 1442
+    p += [chu(cx, cy - R - 62, "NAM", 11, 700, PHU, gian=2), chu(cx, cy + R + 70, "BẮC", 11, 700, PHU, gian=2),
+          chu(xt, cy - 44, "ĐÔNG", 11, 700, PHU, "start", gian=2), chu(xp, cy - 44, "TÂY", 11, 700, PHU, "end", gian=2),
+          chu(xt, cy - 20, "đếm cái đã qua", 12.5, 700, neo="start"), chu(xt, cy - 2, "4 → 3 → 2 → 1", 12.5, 400, PHU, "start"),
+          chu(xt, cy + 16, "xoay trái,", 12, 400, PHU, "start"), chu(xt, cy + 32, "quẻ đã sinh", 12, 400, PHU, "start"),
+          chu(xp, cy - 20, "biết cái sắp tới", 12.5, 700, neo="end"), chu(xp, cy - 2, "5 → 6 → 7 → 8", 12.5, 400, PHU, "end"),
+          chu(xp, cy + 16, "đi về bên phải,", 12, 400, PHU, "end"), chu(xp, cy + 32, "quẻ chưa sinh", 12, 400, PHU, "end")]
+    for g, s, dx, dy, neo in ((202.5, "đông chí", -10, 20, "end"), (292.5, "xuân phân", -12, -6, "end"), (22.5, "hạ chí", 10, -6, "start"), (112.5, "thu phân", 12, 14, "start")):
+        rr = R + 68
+        x, y = cx + rr * math.sin(math.radians(g)), cy - rr * math.cos(math.radians(g))
+        p += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="#9a6700" stroke="#fafbfc" stroke-width="2"/>', chu(x + dx, y + dy, s, 12, 700, "#9a6700", neo)]
+    for k, (a, b, viet, han, mau) in enumerate(TRUC):
+        x, y = 784 + (k % 2) * 340, 712 + (k // 2) * 38
+        p += [duong(x, y - 4, x + 26, y - 4, mau, 3, 'stroke-linecap="round"'), chu(x + 36, y, f"{a} – {b}: {viet}", 13, 600, neo="start"),
+              chu(x + 36, y + 17, han, 12, 400, PHU, "start", han=True)]
+    # ---- lời sách
+    yl = 796
+    loi = [("Thiệu Tử, tr.396", "«Thái Cực đã chia thì lưỡng nghi lập… Cho nên một chia làm hai, hai chia làm bốn, bốn chia làm tám, tám chia làm mười sáu, mười sáu chia làm ba mươi hai, ba mươi hai chia làm sáu mươi tư.»"),
+           ("Thiệu Tử, tr.388", "«Đếm cái đã qua là thuận: như thuận theo trời mà đi, ấy là xoay trái, đều là quẻ đã sinh, nên gọi là đếm cái đã qua. Biết cái sắp tới là nghịch: như ngược trời mà đi, ấy là đi về bên phải, đều là quẻ chưa sinh, nên nói là biết cái sắp tới. Số của Dịch do nghịch mà thành.»"),
+           ("Thuyết Quái, tr.389", "«Trời đất định vị, núi đầm thông khí, sấm gió xô nhau, nước lửa không hại nhau, tám quẻ đan xen. Đếm cái đã qua là thuận, biết cái sắp tới là nghịch. Vì thế Dịch là phép đếm ngược.»")]
+    p.append(hop(40, yl, 1420, 196, nen="#fafbfc", bo=14))
+    y = yl + 32
+    for nguon, cau in loi:
+        p.append(chu(64, y, nguon, 12.5, 700, neo="start"))
+        for dong in ngat(cau, 168):
+            p.append(chu(214, y, dong, 13, 400, neo="start", nghieng=True))
+            y += 20
+        y += 12
+    # ---- chân hình
+    yc = yl + 196 + 30
+    ghi = ["Bản in vẽ phép sinh quẻ thành cây chẻ nhánh (Hình 2-5, tr.399; in lại là Hình 2-16, tr.438). Bản vẽ này đổi cây thành ba tầng ô để nhìn dọc là ra ba hào, và giữ Càn ở bên phải như sách: «hình thứ tự sinh thành của tám quẻ và sáu mươi tư quẻ thì dương bên phải mà âm bên trái» (tr.399).",
+           "Hai cách gọi dùng chữ giống nhau cho những thứ khác nhau: «thiếu âm» của Hình 2-5 là cả cặp Ly, Chấn; «thiếu âm» của Thiệu Tử là riêng quẻ Chấn. Tên của Thiệu Tử theo Hình 2-6 và lời chú tr.399, khớp bảng tứ tượng tr.81.",
+           "Vòng bên phải theo Hình 2-1 (tr.389): «Càn nam, Khôn bắc, Khảm tây, Ly đông, Đoài đông nam, Chấn đông bắc, Tốn tây nam, Cấn tây bắc»; nam ở trên như bản in. Hai nửa đã sinh, chưa sinh theo lời bàn tr.391, 393; bốn mốc theo tr.393–394 (đông chí ở đầu Chấn, xuân phân giữa Ly và Đoài, hạ chí ở cuối Càn, thu phân giữa Khảm và Cấn), đặt theo thứ tự quẻ chứ không theo phương.",
+           "Phần vẽ thêm: bốn trục màu, nền vàng cho bốn quẻ sinh trước và nền xanh cho bốn quẻ sinh sau, vòng chấm với hai mũi tên, cột ví dụ. Máy tự kiểm: ba ô của mỗi cột khớp ba hào của quẻ; hai quẻ đối nhau thì hào nào cũng trái nhau và số cộng ra chín."]
+    for dong in ghi:
+        for d in ngat(dong, 222):
+            p.append(chu(40, yc, d, 12.5, 400, PHU, "start"))
+            yc += 19
+    return khung(W, H, "Tám quẻ Tiên Thiên: phép chẻ đôi và vòng phương vị (Hoàng Cực Kinh Thế, tr.389, 399)", "".join(p))
+
+
+
+# ---------------------------------------------------------------- hình 10: sáu mươi tư quẻ Tiên Thiên, hoành đồ và vòng tròn (tr.390, 397, 439)
+# Thứ tự đọc từ bản in: hàng trên cùng của Hình 2-4 (tr.397) từ phải sang trái, cũng là vòng Hình 2-3 (tr.390)
+# đi từ Càn xuống bên trái tới Phục rồi từ Cấu xuống bên phải tới Khôn.
+BAN_IN_64 = (
+    "Càn|Quải|Đại Hữu|Đại Tráng|Tiểu Súc|Nhu|Đại Súc|Thái|Lý|Đoài|Khuê|Quy Muội|Trung Phu|Tiết|Tổn|Lâm|"
+    "Đồng Nhân|Cách|Ly|Phong|Gia Nhân|Ký Tế|Bí|Minh Di|Vô Vọng|Tùy|Phệ Hạp|Chấn|Ích|Truân|Di|Phục|"
+    "Cấu|Đại Quá|Đỉnh|Hằng|Tốn|Tỉnh|Cổ|Thăng|Tụng|Khốn|Vị Tế|Giải|Hoán|Khảm|Mông|Sư|"
+    "Độn|Hàm|Lữ|Tiểu Quá|Tiệm|Kiển|Cấn|Khiêm|Bĩ|Tụy|Tấn|Dự|Quan|Tỷ|Bác|Khôn").split("|")
+DUONG_LON = ["Phục", "Lâm", "Thái", "Đại Tráng", "Quải", "Càn"]  # một dương → sáu dương, tr.392
+AM_LON = ["Cấu", "Độn", "Bĩ", "Quan", "Bác", "Khôn"]              # một âm → sáu âm, tr.392
+TIET_8 = [  # (hai quẻ giáp nhau, tiết) — lời Vạn Niên Thuần sách dẫn ở tr.394
+    (("Càn", "Cấu"), "hạ chí"), (("Thái", "Lý"), "lập hạ"), (("Lâm", "Đồng Nhân"), "xuân phân"), (("Minh Di", "Vô Vọng"), "lập xuân"),
+    (("Khôn", "Phục"), "đông chí"), (("Thăng", "Tụng"), "lập thu"), (("Sư", "Độn"), "thu phân"), (("Khiêm", "Bĩ"), "lập đông"),
+]
+
+
+def que_64(k: int) -> tuple[str, str]:
+    """Quẻ thứ k + 1 của thứ tự Tiên Thiên: (quẻ dưới, quẻ trên)."""
+    return SINH[k // 8], SINH[k % 8]
+
+
+def ten_64(k: int) -> str:
+    duoi, tren = que_64(k)
+    return PD_VIET[THU_TU.index(duoi)][THU_TU.index(tren)]
+
+
+def hao_64(k: int) -> tuple:
+    """Sáu hào từ dưới lên, 1 là dương."""
+    duoi, tren = que_64(k)
+    return hao_duoi_len(duoi) + hao_duoi_len(tren)
+
+
+def goc_64(k: int) -> float:
+    """Chỗ đứng trên vòng, độ tính từ đỉnh theo chiều kim: nửa dương ở bên trái (âm độ), nửa âm ở bên phải."""
+    buoc = 360 / 64
+    return -(k + 0.5) * buoc if k < 32 else (k - 32 + 0.5) * buoc
+
+
+def kiem_64_tien_thien() -> list[str]:
+    loi = []
+    ten = [ten_64(k) for k in range(64)]
+    if ten != BAN_IN_64:
+        sai = [f"{k + 1}: {a} / {b}" for k, (a, b) in enumerate(zip(ten, BAN_IN_64)) if a != b]
+        loi.append("thứ tự 64 quẻ tính từ phép chẻ đôi không khớp thứ tự đọc từ bản in: " + ", ".join(sai[:6]))
+    for k in range(64):
+        b = hao_64(k)
+        if sum(x << (5 - i) for i, x in enumerate(b)) != 63 - k:
+            loi.append(f"{ten[k]}: sáu hào không phải là số {63 - k} viết bằng hai ký hiệu")
+        if any(x == y for x, y in zip(b, hao_64(63 - k))) or abs(abs(goc_64(k) - goc_64(63 - k)) - 180) > 1e-9:
+            loi.append(f"{ten[k]} và {ten[63 - k]} không đối nhau qua tâm, hoặc không trái nhau từng hào")
+    trai, phai = [hao_64(k) for k in range(32)], [hao_64(k) for k in range(32, 64)]
+    dem = (sum(map(sum, trai)), 192 - sum(map(sum, trai)), 192 - sum(map(sum, phai)), sum(map(sum, phai)))
+    if dem != (112, 80, 112, 80):
+        loi.append(f"đếm hào hai nửa vòng ra {dem}, sách ghi 112 dương 80 âm và 112 âm 80 dương (tr.439)")
+    if [ten[2 ** (6 - n) - 1] for n in range(1, 7)] != DUONG_LON or [ten[64 - 2 ** (6 - n)] for n in range(1, 7)] != AM_LON:
+        loi.append("mười hai quẻ dương lớn dần, âm lớn dần không đứng ở chỗ thứ 1, 2, 4, 8, 16, 32 (tr.438)")
+    for n in range(1, 7):
+        if hao_64(2 ** (6 - n) - 1) != (1,) * n + (0,) * (6 - n) or hao_64(64 - 2 ** (6 - n)) != (0,) * n + (1,) * (6 - n):
+            loi.append(f"quẻ {n} dương hoặc quẻ {n} âm vẽ sai hào")
+    moc = {0: (0, 32), 1: (7, 8), 2: (15, 16), 3: (23, 24), 4: (63, 31), 5: (39, 40), 6: (47, 48), 7: (55, 56)}
+    for i, (cap, tiet) in enumerate(TIET_8):
+        if (ten[moc[i][0]], ten[moc[i][1]]) != cap:
+            loi.append(f"{tiet}: sách ghi ở chỗ {cap[0]} giáp {cap[1]}, hình đặt ở {ten[moc[i][0]]} giáp {ten[moc[i][1]]}")
+    return loi
+
+
+def _cung(cx, cy, r0, r1, a0, a1, nen, vien=MUC, day=0.7):
+    """Một khúc vành khăn từ góc a0 tới a1 (độ, tính từ đỉnh theo chiều kim, a1 > a0)."""
+    def d(r, a):
+        return f"{cx + r * math.sin(math.radians(a)):.2f},{cy - r * math.cos(math.radians(a)):.2f}"
+    lon = 1 if a1 - a0 > 180 else 0
+    return (f'<path d="M{d(r1, a0)} A{r1},{r1} 0 {lon} 1 {d(r1, a1)} L{d(r0, a1)} A{r0},{r0} 0 {lon} 0 {d(r0, a0)} Z" '
+            f'fill="{nen}" stroke="{vien}" stroke-width="{day}"/>')
+
+
+def _doan_lien(h: int) -> list[tuple[int, int, int]]:
+    """Hào thứ h + 1 dọc theo thứ tự 64 quẻ, gộp các quẻ liền nhau cùng một loại hào: (quẻ đầu, quẻ cuối, loại hào)."""
+    ra, dau = [], 0
+    for k in range(1, 65):
+        if k == 64 or hao_64(k)[h] != hao_64(dau)[h] or k == 32:
+            ra.append((dau, k - 1, hao_64(dau)[h]))
+            dau = k
+    return ra
+
+
+def hinh_64_que_tien_thien() -> str:
+    W, H = 1500, 1518
+    VANG = "#9a6700"
+    lon = set(DUONG_LON + AM_LON)
+    p = [chu(40, 52, "Sáu mươi tư quẻ Tiên Thiên: chẻ đôi sáu lần, rồi uốn thành vòng một năm", 27, 700, neo="start"),
+         chu(40, 82, "伏羲六十四卦次序图 · 经世六十四卦圆图 · vẽ lại theo Hình 2-4 (tr.397), 2-17 (tr.439) và 2-3 (tr.390), Quan Vật Ngoại Thiên chương 2", 15, 400, PHU, "start"),
+         chu(40, 106, "Ô trắng là hào dương, ô đen là hào âm. Mười hai quẻ in đậm màu vàng là mười hai quẻ dương lớn dần, âm lớn dần.", 13.5, 400, PHU, "start")]
+    # ---- hoành đồ
+    x0, cw, ct, kh = 78.0, 21.5, 30, 4
+    yt = 308  # mép trên của tầng hào 6
+    p += [hop(40, 136, 1420, 474, nen="#fafbfc", bo=14), chu(64, 172, "Hoành đồ: mỗi lần chẻ đôi thêm một hào, sáu lần thì đủ sáu mươi tư quẻ", 20, 700, neo="start")]
+    for k in range(64):
+        x = x0 + (63 - k) * cw
+        duoi, tren = que_64(k)
+        dam = ten_64(k) in lon
+        p.append(f'<text x="{x + cw / 2 + 3.6:.1f}" y="262" font-family="{PHONG}" font-size="10.5" font-weight="{700 if dam else 400}" '
+                 f'fill="{VANG if dam else MUC}" transform="rotate(-90 {x + cw / 2 + 3.6:.1f} 262)">{e(ten_64(k))}</text>')
+        p.append(vach(x + 3.5, 270, cw - 7, 2.6, 2.0, que_kep(tren, duoi)))
+    for h in range(6):
+        y = yt + (5 - h) * (ct + kh)
+        p.append(chu(x0 - 8, y + ct / 2 + 4, f"hào {h + 1}", 11, 600, PHU, "end"))
+        for dau, cuoi, b in _doan_lien(h):
+            xa, r = x0 + (63 - cuoi) * cw, (cuoi - dau + 1) * cw
+            p.append(hop(xa + 0.8, y, r - 1.6, ct, nen="#ffffff" if b else MUC, vien=MUC, day=1.1, bo=4 if h < 5 else 2.5))
+            muc, mo = (MUC, PHU) if b else ("#ffffff", "#c9d1d9")
+            if h == 0:
+                p.append(chu(xa + r / 2, y + 20, "DƯƠNG" if b else "ÂM", 14, 700, muc))
+            elif h == 1:
+                p.append(chu(xa + r / 2, y + 20, TUONG_25[dau // 16][0], 13.5, 700, muc))
+            elif h == 2:
+                p.append(chu(xa + r / 2, y + 20, f"{SINH[dau // 8]} · {dau // 8 + 1}", 13, 700, muc))
+    yb = yt + 6 * (ct + kh)
+    p += [hop(x0 + 0.8, yb, 64 * cw - 1.6, 26, nen="#eef1f4", vien=MUC, day=1.1, bo=4), chu(x0 + 32 * cw, yb + 18, "THÁI CỰC 太极", 13, 700),
+          hop(x0 + (63 - 7) * cw - 2.5, 188, cw + 5, yb - 188 - 2, vien="#c2410c", day=2, bo=7, them='stroke-dasharray="6 4"'),
+          chu(64, 566, "Cách đọc: nhìn dọc một cột từ dưới lên là sáu hào. Cột viền đỏ: ba dương ở dưới, ba âm ở trên = quẻ Thái. Thứ tự đi từ phải sang trái như sách: Càn thứ nhất, Khôn thứ sáu mươi tư.", 13.5, 600, neo="start"),
+          chu(64, 590, "Đọc ô trắng là 1, ô đen là 0, từ hào 1 lên hào 6, thì Càn là 111111 = 63 và Khôn là 000000 = 0: thứ tự của hoành đồ chính là đếm lùi từ 63 về 0 bằng hai ký hiệu.", 13, 400, PHU, "start")]
+    # ---- vòng tròn
+    yv = 628
+    cx, cy, r0, dr = 400, yv + 404, 128, 24
+    p += [hop(40, yv, 720, 760, nen="#fafbfc", bo=14), chu(64, yv + 36, "Vòng tròn: sáu vành là sáu hào, vành trong cùng là hào 1", 20, 700, neo="start")]
+    buoc = 360 / 64
+    for h in range(6):
+        for dau, cuoi, b in _doan_lien(h):
+            a = sorted((goc_64(dau) - buoc / 2 * (1 if dau >= 32 else -1), goc_64(cuoi) + buoc / 2 * (1 if cuoi >= 32 else -1)))
+            p.append(_cung(cx, cy, r0 + h * dr, r0 + (h + 1) * dr, a[0], a[1], "#ffffff" if b else MUC))
+    rn = r0 + 6 * dr + 7
+    for k in range(64):
+        a = goc_64(k)
+        x, y = cx + rn * math.sin(math.radians(a)), cy - rn * math.cos(math.radians(a))
+        dam = ten_64(k) in lon
+        xoay, neo = (a - 90, "start") if k >= 32 else (a + 90, "end")
+        p.append(f'<text x="{x:.1f}" y="{y:.1f}" dy="3.6" font-family="{PHONG}" font-size="10.5" font-weight="{700 if dam else 400}" '
+                 f'fill="{VANG if dam else MUC}" text-anchor="{neo}" transform="rotate({xoay:.2f} {x:.1f} {y:.1f})">{e(ten_64(k))}</text>')
+    for i in range(8):  # tám cung theo quẻ dưới
+        a = -(i * 45 + 22.5) if i < 4 else ((i - 4) * 45 + 22.5)
+        p.append(chu(cx + 103 * math.sin(math.radians(a)), cy - 103 * math.cos(math.radians(a)) + 4, f"{SINH[i]} {i + 1}", 12.5, 700))
+    for i, (cap, tiet) in enumerate(TIET_8):
+        a = -i * 45 if i <= 4 else (i - 4) * 45
+        sn, cs = math.sin(math.radians(a)), math.cos(math.radians(a))
+        p += [duong(cx + 115 * sn, cy - 115 * cs, cx + r0 * sn, cy - r0 * cs, VANG, 2.2, 'stroke-linecap="round"'),
+              chu(cx + 62 * sn, cy - 62 * cs + 4, tiet, 11.5, 700, VANG)]
+    p += [chu(cx, cy - 3, "một vòng", 11, 600, PHU), chu(cx, cy + 11, "một năm", 11, 600, PHU)]
+    # ---- đọc vòng tròn
+    xt = 804
+    p += [hop(780, yv, 680, 760, nen="#fafbfc", bo=14), chu(xt, yv + 36, "Đọc vòng tròn", 20, 700, neo="start")]
+    y = yv + 70
+    doan = [
+        ("Uốn thế nào", "Cắt hoành đồ ở chính giữa. Nửa dương (Càn … Phục, quẻ dưới là Càn, Đoài, Ly, Chấn) đặt bên trái, Càn ở đỉnh, Phục ở đáy. Nửa âm (Cấu … Khôn, quẻ dưới là Tốn, Khảm, Cấn, Khôn) đặt bên phải, Cấu ở đỉnh, Khôn ở đáy (tr.391)."),
+        ("Một năm", "Đi theo chiều kim đồng hồ từ đáy: Phục một dương, Lâm hai, Thái ba, Đại Tráng bốn, Quải năm, Càn sáu dương. Qua đỉnh sang phải: Cấu một âm, Độn hai, Bĩ ba, Quan bốn, Bác năm, Khôn sáu âm (tr.392)."),
+        ("Gấp đôi", "Tính từ Càn đi về bên trái, sáu quẻ dương ấy đứng ở chỗ thứ 1, 2, 4, 8, 16, 32 (tr.438). Bên phải cũng vậy, tính từ Khôn ngược lên."),
+        ("Tám mốc", "Hai chí, hai phân và bốn lập nằm đúng ở tám chỗ giáp nhau của tám cung: hạ chí ở Càn giáp Cấu, xuân phân ở Lâm giáp Đồng Nhân, đông chí ở Khôn giáp Phục, thu phân ở Độn giáp Sư (tr.394)."),
+        ("Đối nhau", "Hai quẻ đối nhau qua tâm thì hào nào cũng trái nhau: Càn với Khôn, Phục với Cấu, Thái với Bĩ."),
+    ]
+    for dau_, noi in doan:
+        p.append(chu(xt, y, dau_, 13.5, 700, neo="start"))
+        for d in ngat(noi, 76):
+            p.append(chu(xt + 96, y, d, 13.5, 400, neo="start"))
+            y += 20
+        y += 9
+    # hai thanh đếm hào
+    y += 4
+    p.append(chu(xt, y, "Đếm hào", 13.5, 700, neo="start"))
+    for ten_, a_, b_, trai_trang in (("Phục → Càn", 112, 80, True), ("Cấu → Khôn", 80, 112, True)):
+        dv = 2.2
+        p += [chu(xt + 96, y, ten_, 13, 600, neo="start"),
+              hop(xt + 196, y - 13, a_ * dv, 18, nen="#ffffff", vien=MUC, day=1.1, bo=3), hop(xt + 196 + a_ * dv, y - 13, b_ * dv, 18, nen=MUC, vien=MUC, day=1.1, bo=3),
+              chu(xt + 196 + a_ * dv / 2, y + 1, f"{a_} dương", 12, 700), chu(xt + 196 + a_ * dv + b_ * dv / 2, y + 1, f"{b_} âm", 12, 700, "#ffffff")]
+        y += 28
+    y += 8
+    for nguon, cau in (
+        ("Thiệu Tử, tr.437", "«Một biến thành hai, hai biến thành bốn, ba biến thì tám quẻ thành; bốn biến thành mười sáu, năm biến thành ba mươi hai, sáu biến thì sáu mươi tư quẻ đủ.»"),
+        ("Thiệu Tử, tr.439", "«Từ Phục đến Càn có một trăm mười hai hào dương, từ Cấu đến Khôn có một trăm mười hai hào âm; từ Cấu đến Khôn có tám mươi hào dương, từ Phục đến Càn có tám mươi hào âm.»"),
+    ):
+        p.append(chu(xt, y, nguon, 12.5, 700, neo="start"))
+        y += 20
+        for d in ngat(cau, 92):
+            p.append(chu(xt, y, d, 13, 400, neo="start", nghieng=True))
+            y += 20
+        y += 8
+    # cắt rồi uốn: hình con cho thấy hai nửa hoành đồ về đâu trên vòng
+    ys = yv + 612
+    bx, by, bw = xt + 96, ys + 14, 140
+    vx, vy = bx + 2 * bw + 150, by + 44
+    p += [chu(xt, ys + 28, "Cắt rồi uốn", 13.5, 700, neo="start"),
+          hop(bx, by, bw, 20, nen=MUC, vien=MUC, day=1.1, bo=3), hop(bx + bw, by, bw, 20, nen="#ffffff", vien=MUC, day=1.1, bo=3),
+          duong(bx + bw, by - 9, bx + bw, by + 29, "#c2410c", 2, 'stroke-dasharray="5 3"'),
+          chu(bx, by - 6, "Khôn", 11.5, 600, neo="start"), chu(bx + bw - 6, by - 6, "Cấu", 11.5, 600, neo="end"),
+          chu(bx + bw + 6, by - 6, "Phục", 11.5, 600, neo="start"), chu(bx + 2 * bw, by - 6, "Càn", 11.5, 600, neo="end"),
+          chu(bx + bw / 2, by + 14.5, "nửa âm", 11.5, 700, "#ffffff"), chu(bx + 1.5 * bw, by + 14.5, "nửa dương", 11.5, 700),
+          chu(bx, by + 50, "Nửa dương uốn lên bên trái, Càn về đỉnh.", 12, 400, PHU, "start"),
+          chu(bx, by + 68, "Nửa âm lật sang bên phải, Cấu về đỉnh.", 12, 400, PHU, "start"),
+          chu(bx + 2 * bw + 30, by + 17, "→", 20, 400, PHU),
+          _nua_vanh(vx, vy, 44, 26, False, "#ffffff"), _nua_vanh(vx, vy, 44, 26, True, MUC),
+          f'<circle cx="{vx}" cy="{vy}" r="44" fill="none" stroke="{MUC}" stroke-width="1.1"/>',
+          f'<circle cx="{vx}" cy="{vy}" r="26" fill="#fafbfc" stroke="{MUC}" stroke-width="1.1"/>',
+          chu(vx - 7, vy - 50, "Càn", 11.5, 600, neo="end"), chu(vx + 7, vy - 50, "Cấu", 11.5, 600, neo="start"),
+          chu(vx - 7, vy + 60, "Phục", 11.5, 600, neo="end"), chu(vx + 7, vy + 60, "Khôn", 11.5, 600, neo="start")]
+    # ---- chân hình
+    yc = yv + 760 + 30
+    ghi = ["Bản in vẽ hoành đồ thành sáu hàng ô kẻ (Hình 2-4, tr.397; in lại là Hình 2-17, tr.439) và vẽ vòng tròn bằng sáu mươi tư quẻ sáu vạch xếp quanh tâm (Hình 2-3, tr.390). Bản vẽ này giữ thứ tự và chỗ đứng của từng quẻ, đổi vạch thành ô trắng đen để thấy vòng tròn chính là hoành đồ uốn lại.",
+           "Tên tám cung ở trong vòng (Càn 1 … Khôn 8) như bản in. Tám mốc thời tiết theo lời Vạn Niên Thuần sách dẫn ở tr.394; bản in của vòng không ghi các mốc này. Mười hai quẻ in đậm theo lời bàn tr.392.",
+           "Phần vẽ thêm: cột ví dụ, hai thanh đếm hào, hình con «cắt rồi uốn», cách đọc thành số 63 về 0 (sách không nói tới cách đọc này). Máy tự kiểm: thứ tự tính từ phép chẻ đôi khớp sáu mươi tư tên đọc từ bản in; hai nửa vòng đếm ra đúng 112 và 80; quẻ đối nhau trái nhau từng hào; sáu quẻ dương lớn dần đứng ở chỗ 1, 2, 4, 8, 16, 32; tám mốc nằm đúng chỗ hai quẻ sách nêu."]
+    for dong in ghi:
+        for d in ngat(dong, 222):
+            p.append(chu(40, yc, d, 12.5, 400, PHU, "start"))
+            yc += 19
+    return khung(W, H, "Sáu mươi tư quẻ Tiên Thiên: hoành đồ và vòng tròn (Hoàng Cực Kinh Thế, tr.390, 397, 439)", "".join(p))
+
+
+
 def _tron(s: str) -> str:
     s = unicodedata.normalize("NFD", s.replace("đ", "d").replace("Đ", "D"))
     return "".join(ch for ch in s if unicodedata.category(ch) != "Mn").lower().replace("y", "i")
@@ -862,7 +1215,7 @@ def tu_kiem() -> list[str]:
         loi.append("mười sáu ngôi: số giá trị khác nhau không phải chín")
     if {N[k][2] for k in ((0, 0), (1, 0), (2, 0), (3, 0), (1, 3), (2, 3), (3, 3))} != {1, 12, 360, 4320, 51840, 1555200, 18662400}:
         loi.append("mười sáu ngôi: bảy số của tr.105 không khớp")
-    return loi + kiem_ha_lac()
+    return loi + kiem_ha_lac() + kiem_tien_thien() + kiem_64_tien_thien()
 
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -892,7 +1245,10 @@ HINH = [  # theo thứ tự trang sách: (tên tệp, trang gắn hình, trang c
      "Bốn đơn vị 1, 12, 360, 4.320 nhân chéo thành mười sáu ngôi; số càng nhỏ thì mỗi cái càng đáng nhiều, gom lại còn bảy bậc.", hinh_muoi_sau_ngoi),
     ("h07-tr273-muoi-sau-loai-vat", [273], [], "Mười sáu loại vật: bay, chạy, cây, cỏ nhân chéo",
      "Bay, chạy, cây, cỏ nhân chéo thành mười sáu loại; đường chéo là loại thuần, còn lại là loại lai.", hinh_muoi_sau_loai),    ("h08-tr306-ha-do-lac-thu", [306], [308], "Hà Đồ, Lạc Thư: mười con số, số cỏ thi và số quẻ",
-     "Mười số chia trời 25, đất 30; gộp đôi thành 50 thẻ cỏ thi và 60 quẻ; 48 thẻ là bốn lần mười hai nên mới có 9, 7, 8, 6.", hinh_ha_do_lac_thu),
+     "Mười số chia trời 25, đất 30; gộp đôi thành 50 thẻ cỏ thi và 60 quẻ; 48 thẻ là bốn lần mười hai nên mới có 9, 7, 8, 6.", hinh_ha_do_lac_thu),    ("h09-tr389-399-tam-que-tien-thien", [389, 399], [438], "Tám quẻ Tiên Thiên: chẻ đôi ba lần, bốn cặp đối nhau",
+     "Một chia hai, hai chia bốn, bốn chia tám: nhìn dọc một cột là ra ba hào; xếp vòng thì hai quẻ đối nhau trái nhau từng hào, số cộng ra chín.", hinh_tien_thien_bat_quai),
+    ("h10-tr390-397-sau-muoi-tu-que-tien-thien", [390, 397], [439], "Sáu mươi tư quẻ Tiên Thiên: hoành đồ và vòng tròn",
+     "Chẻ đôi sáu lần thì đủ sáu mươi tư quẻ; cắt đôi rồi uốn lại thành vòng một năm, dương lớn dần bên trái, âm lớn dần bên phải.", hinh_64_que_tien_thien),
 ]
 SACH = "Hoàng Cực Kinh Thế Thư Kim Thuyết"
 TEP_PDF = "hoang-cuc-hinh-ve-lai.pdf"
@@ -974,7 +1330,7 @@ def main() -> int:
     if a.tap:
         xuat_tap(a.ra)
         print(f"đã dựng index.html và {TEP_PDF}")
-    print(f"tự kiểm: phương đồ khớp bảng 64 quẻ của máy, mười sáu ngôi khớp phép nhân, Hà Đồ và Lạc Thư khớp phép cộng ({len(HINH)} hình)")
+    print(f"tự kiểm: phương đồ khớp bảng 64 quẻ của máy, mười sáu ngôi khớp phép nhân, Hà Đồ và Lạc Thư khớp phép cộng, tám quẻ và sáu mươi tư quẻ Tiên Thiên khớp phép chẻ đôi ({len(HINH)} hình)")
     return 0
 
 
