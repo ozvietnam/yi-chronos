@@ -4,7 +4,7 @@
 > Bản đồ dựng lần đầu 2026-12-05 — phần "Đã xong" chỉ ghi các mốc lớn gần đây; lịch sử dài hơn ở `CLAUDE.md`
 > (mục "Project history") và `docs/HANH-TRINH-NHAP-DAO.md`.
 
-**Cập nhật lần cuối:** 2026-12-22 bởi Claude (bản dịch lại từ chữ Hán đã lên máy chủ, ADR-0006)
+**Cập nhật lần cuối:** 2026-12-22 bởi Claude (đọc lại cả cuốn Hoàng Cực bằng hai máy Google, danh mục hình cả cuốn, hình thứ tám; ADR-0008)
 
 ## 🏁 Đích cuối (định nghĩa "về đích")
 1. Mỗi cuốn sách trong kho đi hết bookflow 6 bước và có **bản PDF xuất bản** ghi trong `docs/PUBLISHING-LEDGER.md`.
@@ -53,6 +53,18 @@
   - [x] Diễn tập khôi phục + áp gói; kiểm khô trên máy chủ (chỉ đọc): áp được
   - [x] Máy chủ (22/12): CEO cho gộp PR #83 → `main` `f4791c56` → deploy tay (Tailscale máy chủ vẫn đăng xuất)
         → áp gói trong container, có sao lưu `wiki.sqlite3.bak-dichlai-20261222-070327`; kho máy chủ khớp kho máy dev
+  - [x] **Vẽ lại hình** (CEO chỉnh 22/12: sách có hình thì hình trước, chữ sau;
+        [ADR-0007](decisions/0007-sach-co-hinh-ve-lai-hinh-truoc.md)): bảy hình thay cho hình và bảng ở 14 trang,
+        có tự kiểm, gắn vào tệp đọc song ngữ, có tệp PDF; tìm ra chỗ in sai ở tr.89, 92, 104, 105, 273, 281–283
+  - [x] **Chữ Hán cả cuốn bằng hai máy đọc của Google, có bỏ phiếu** (CEO giao 22/12;
+        [ADR-0008](decisions/0008-chu-han-sach-quet-hai-may-doc-bo-phieu.md)): 487 trang, 275.114 chữ, 955 chỗ còn gắn cờ;
+        bộ sàng trang có hình + [danh mục hình cả cuốn](design/HOANG-CUC-DANH-MUC-HINH.md); hình 8 (Hà Đồ, Lạc Thư), hình 9
+        (tám quẻ Tiên Thiên), hình 10 (64 quẻ Tiên Thiên: hoành đồ và vòng tròn), hình 11 (trăng tròn khuyết và nạp giáp), hình 12 (quẻ chính, quẻ biến); bản SVG của mười hai hình ở
+        `docs/hinh/hoang-cuc/`
+  - [ ] Còn 14 trang hình vẽ và 24 trang bảng của Hoàng Cực chưa vẽ lại (mẻ kế: phần còn lại của Ngoại Thiên chương 2:
+        tr.410, 429–432);
+        chữ Hán mới chưa thay chữ MinerU trong bước dịch lại
+  - [ ] Hình vẽ lại chưa lên web và chưa vào sách xuất bản; các sách khác có hình chưa vẽ lại (thứ tự do CEO quyết)
   - [ ] Phản biện ý mới rồi duyệt (GĐ 4 ADR-0004) · véc-tơ nhúng cho ý mới · màn "Dịch sách" còn bản cũ
   - [ ] **Chờ CEO:** lời Iron #8 "việc XỬ LÝ tính" theo cách ngắt câu của người soạn hiện đại; ba nhà chú xưa ngắt
         "mệnh là cái đặt để lý và tính" (ý "mệnh là động từ" đứng được ở cả hai)

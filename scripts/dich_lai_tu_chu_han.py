@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -251,18 +252,36 @@ def ghep(ra: Path, can: list[int]) -> int:
     return xau
 
 
+def hinh_theo_trang(ra: Path, tu: Path) -> dict[int, list[str]]:
+    """Hình vẽ lại của từng trang, lấy từ <ra>/hinh/muc_luc.json (do scripts/ve_hinh_hoang_cuc.py ghi); chưa vẽ thì rỗng.
+
+    Trang có hình thì người đọc phải gặp hình trước chữ: hình gắn ngay dưới số trang, đường dẫn tính từ thư mục `tu`."""
+    f = ra / "hinh" / "muc_luc.json"
+    if not f.exists():
+        return {}
+    ra_hinh: dict[int, list[str]] = {}
+    for k, h in enumerate(json.loads(f.read_text(encoding="utf-8")), 1):
+        duong = os.path.relpath(f.parent / f"{h['tep']}.png", tu)
+        for p in h["trang"]:
+            ra_hinh.setdefault(p, []).extend([f"![Hình {k}. {h['ten']}]({duong})", "", f"*Hình vẽ lại {k}: {h['ten']}. {h['thay_gi']}*", ""])
+        for p in h.get("nhac", []):
+            ra_hinh.setdefault(p, []).extend([f"*Hình và bảng ở trang này đã vẽ lại trong hình {k}: [{h['ten']}]({duong}).*", ""])
+    return ra_hinh
+
+
 def xuat_doc(ra: Path, can: list[int], tep: Path, tieu_de: str) -> int:
     """Gom các trang song ngữ thành MỘT tệp Markdown để đọc: đoạn Việt, ngay dưới là nguyên văn chữ Hán."""
     khoi = [f"# {tieu_de}", "",
             "Bản Việt dịch thẳng từ chữ Hán, theo đoạn. Dưới mỗi đoạn là nguyên văn để đối chiếu.",
             "Dòng «ngờ bản quét» ghi những chữ bản quét in sai mà bản dịch đã đọc theo chữ đúng.", ""]
+    hinh = hinh_theo_trang(ra, tep.parent)
     n = 0
     for p in can:
         f = ra / f"p{p:04d}.json"
         if not f.exists():
             continue
         d = json.loads(f.read_text())
-        khoi += [f"---", f"**tr.{p}**", ""]
+        khoi += [f"---", f"**tr.{p}**", ""] + hinh.get(p, [])
         for x in d["doan"]:
             vi, zh = x["vi"].strip(), x["zh"].strip()
             if x["loai"] == "de_muc":

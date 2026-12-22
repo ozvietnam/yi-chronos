@@ -4,7 +4,31 @@
 
 **Cập nhật lần cuối:** 2026-12-22 bởi Claude (Fable 5.2)
 
-## Phiên gần nhất (2026-12-20 → 22: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 → 4; đọc sâu 4 vòng; dịch lại từ chữ Hán — ADR-0006, đã lên máy chủ)
+## Phiên gần nhất (2026-12-20 → 22: trang tinh hoa — ADR-0005; nguyên lý gốc vòng 1 → 4; đọc sâu 4 vòng; dịch lại từ chữ Hán — ADR-0006, đã lên máy chủ; vẽ lại hình — ADR-0007; đọc cả cuốn bằng hai máy Google — ADR-0008)
+- **CEO giao 22/12: dùng công cụ Google cùng việc vẽ lại hình để tạo tài sản cho kho**
+  ([ADR-0008](decisions/0008-chu-han-sach-quet-hai-may-doc-bo-phieu.md)). Đã đọc trọn 487 trang Hoàng Cực quyển thượng
+  bằng Document AI và Vision (chạy trên máy chủ, chừng 0,8 USD tín dụng), hợp nhất có bỏ phiếu với chữ MinerU và luật chữ
+  nghề: 275.114 chữ, còn 955 chỗ gắn cờ. Lệnh: `scripts/doc_sach_gg.py` (`doc` chạy trên máy chủ, `hop` chạy ở đâu cũng
+  được), `scripts/tim_trang_hinh.py` (sàng trang có hình, ra tờ tổng để xem bằng mắt). Đã xem bằng mắt cả cuốn và lập
+  [danh mục hình](design/HOANG-CUC-DANH-MUC-HINH.md): 29 trang hình vẽ, 34 trang bảng. Vẽ thêm năm hình: hình 8 (Hà Đồ, Lạc
+  Thư, số cỏ thi và số quẻ; tr.306–308), hình 9 (tám quẻ Tiên Thiên: phép chẻ đôi và vòng phương vị; tr.389, 399), hình 10
+  (64 quẻ Tiên Thiên: hoành đồ và vòng tròn một năm; tr.390, 397, 439), hình 11 (trăng tròn khuyết đọc bằng sáu quẻ, phép nạp
+  giáp; tr.413–414), hình 12 (quẻ chính và quẻ biến: tám quẻ dùng sáu, 64 quẻ dùng 36; tr.422–425). Bản SVG mười hai hình ở
+  `docs/hinh/hoang-cuc/`.
+  Dữ liệu (không vào git): `data/yi_publishing/doc_gg/hoang-cuc-kinh-the-kim-thuyet-thuong/` (`tho/`, `han/`,
+  `bao_cao_hop.json`, `hinh/`), bản sao trên máy chủ ở `~/yi-gg/hoang-cuc-thuong/`.
+  **Dừng ở đâu:** còn 14 trang hình vẽ, 24 trang bảng; mẻ kế tiếp là phần còn lại của Ngoại Thiên chương 2 (Hình 2-7 ở
+  tr.410: nữ phụ nam; Hình 2-12 đến 2-15 ở tr.429–432: trái 56, phải 48). Hình 2-11 (tr.424) bản quét mờ, cách chia 18 / 18
+  chưa đọc được, cần ảnh quét tốt hơn hoặc bản «Thích nghĩa» mà sách dẫn; chữ Hán mới chưa thay chữ MinerU
+  trong bước dịch lại; không chạy dịch máy cả cuốn (đã có bản dịch cũ, dịch máy chỉ là nháp).
+- **CEO chỉnh 22/12: sách có hình thì phải chăm hình trước, chỉ dịch chữ là phí công.** Đã vẽ lại bảy hình cho 71
+  trang Hoàng Cực đã dịch lại ([ADR-0007](decisions/0007-sach-co-hinh-ve-lai-hinh-truoc.md)): mười hai thần (tr.77),
+  vòng và bảng tứ tượng (tr.80, 81), Thái Cực đồ (tr.89), phương đồ 64 quẻ (tr.92), mười sáu ngôi bảy bậc (tr.104–105,
+  281–283), mười sáu loại vật (tr.273). Bộ vẽ `scripts/ve_hinh_hoang_cuc.py` (tự kiểm với bảng 64 quẻ và phép nhân);
+  ảnh, `index.html`, tệp PDF ở `data/yi_publishing/dich_lai/hoang-cuc-kinh-the-kim-thuyet-thuong/hinh/` (không vào git);
+  ba tệp đọc song ngữ đã có hình ngay dưới số trang. Đã gửi CEO tệp PDF và ảnh.
+  **Dừng ở đâu:** nhánh `feat/ve-lai-hinh-hoang-cuc` (xếp trên nhánh của PR #84) chờ CEO xem hình và cho gộp. Cách làm
+  từ nay: trang có hình thì xem ảnh quét 300–400 dpi, hiểu rồi vẽ bằng mã, chân hình ghi nguồn và chỗ in sai.
 - **Bối cảnh:** CEO thấy luận giải các phái "rất khó hiểu", hỏi kho đã chiết được tinh hoa chưa. Đo: kho là mảnh
   trích rời (~9% ý có giải nghĩa, 1,3% có "vì sao"). CEO chọn "Thử trang tinh hoa".
 - **Đã làm:** gộp PR #82 + deploy tay (CI deploy hỏng vì Tailscale máy chủ đăng xuất) + đồng bộ bảng ghim lên máy
@@ -132,6 +156,8 @@
 - Ba việc sau đợt đọc sâu 21/12 (bảng ở cuối `docs/design/doc-sau-vi-sao-nguoi-xua-doan-biet-duc-ket.md`): đổi nhãn
   "TAM YẾU" trên màn gieo quẻ; cho máy đọc dấu ngoài theo lối Thập Ứng; gắn cờ ý #1080239. (Việc thứ tư, dịch lại từ
   chữ Hán, CEO đã cho làm: ADR-0006.)
+- Sau ADR-0007 (vẽ lại hình): CEO xem bảy hình rồi cho ý; có đưa hình lên web / vào sách xuất bản không; vẽ lại hình
+  cho sách nào tiếp (Mai Hoa quyển 3, Tử Vi quyển 1, Thiết Bản, phần còn lại của Hoàng Cực).
 - Sau ADR-0006 (PR #83 đã gộp, máy chủ đã áp 22/12): có sửa lời Iron #8 không; có dịch tiếp 414 trang còn lại không;
   nếu dịch tiếp: đọc lại chữ Hán cả cuốn bằng `oz-gg` (hai máy, ước dưới 1 USD) rồi nháp bằng `dich --llm` (ước ~16 USD
   tín dụng) và soát bằng Sonnet, hay vẫn dịch thẳng bằng Sonnet như 71 trang đầu;

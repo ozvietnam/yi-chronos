@@ -319,6 +319,24 @@ def test_xuat_doc_gom_trang_thanh_tep_doc_viet_tren_han_duoi(tmp_path):
     assert "**tr.7**" in van and "*Ngờ bản quét:* đoạn 1: 鸟→乌" in van
 
 
+def test_xuat_doc_gan_hinh_ve_lai_ngay_duoi_so_trang(tmp_path):
+    """Trang có hình thì hình đứng trước chữ; trang chỉ có bảng đã gộp vào hình khác thì có dòng dẫn tới hình ấy."""
+    ra = tmp_path / "ra"
+    (ra / "hinh").mkdir(parents=True)
+    for p in (80, 81, 82):
+        (ra / f"p{p:04d}.json").write_text(json.dumps({"doan": [{"loai": "doan", "vi": f"Đoạn trang {p}.", "zh": "天地"}]}, ensure_ascii=False))
+    (ra / "hinh" / "muc_luc.json").write_text(json.dumps(
+        [{"tep": "h01-vong", "trang": [80], "nhac": [81], "ten": "Vòng tứ tượng", "thay_gi": "Tám quẻ chia hai nửa."}], ensure_ascii=False))
+    tep = ra / "doc" / "thu.md"
+    assert D.xuat_doc(ra, [80, 81, 82], tep, "Thử") == 3
+    dong = tep.read_text().split("\n")
+    i80, i81, i82 = dong.index("**tr.80**"), dong.index("**tr.81**"), dong.index("**tr.82**")
+    assert dong[i80 + 2] == "![Hình 1. Vòng tứ tượng](../hinh/h01-vong.png)"
+    assert dong.index("Đoạn trang 80.") > i80 + 2, "hình phải đứng trước chữ của trang"
+    assert "hình 1" in dong[i81 + 2] and "(../hinh/h01-vong.png)" in dong[i81 + 2]
+    assert dong[i82 + 2] == "Đoạn trang 82.", "trang không có hình thì không thêm gì"
+
+
 def test_sao_luu_lay_ca_phan_chua_gop_cua_kho_wal(kho):
     """Kho thật chạy chế độ WAL: bản sao lưu phải có cả những dòng còn nằm trong tệp -wal."""
     db = Path(kho.execute("PRAGMA database_list").fetchone()[2])
