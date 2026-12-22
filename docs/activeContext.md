@@ -7,8 +7,8 @@
 ## Phiên 2026-12-22 → 23 (đêm, phiên đọc sách): đọc cả thư viện — ADR-0011 (chờ CEO cho gộp)
 - **CEO giao trước khi nghỉ:** "Bật chế độ tự hành dùng google đọc sách cho hiệu quả nhé. 10 tiếng nữa báo cáo anh kết quả… Một dev
   khác đang nâng cấp mảng tử vi, em có thể làm cùng phần đọc sách và xây từ điển cùng với bạn ấy."
-- **Nhánh `feat/doc-sach-gg-dem-2212`** (xếp trên nhánh hình mẻ ba của PR #86; đã gộp `main` có PR #89; cổng kiểm tra 192 tệp, xanh
-  trên máy dev: 2.805 đạt, 6 bỏ qua như cũ). **Chưa gộp, chưa lên máy chủ.** Không đụng `engine/`, `api/`, `client/`, `data/tu_vi/`, kho ý.
+- **Nhánh `feat/doc-sach-gg-dem-2212`** (xếp trên nhánh hình mẻ ba của PR #86; PR #91; đã gộp `main` có PR #90; cổng kiểm tra 192 tệp, xanh
+  trên máy dev: 2.812 đạt, 6 bỏ qua như cũ). **Chưa gộp, chưa lên máy chủ.** Không đụng `engine/`, `api/`, `client/`, `data/tu_vi/`, kho ý.
 - **Chữ theo trang:** 72 cuốn lấy từ lớp chữ (18.173 trang), 41 cuốn bản quét đọc bằng hai máy Google trên máy chủ (15.677 trang,
   không lô nào hỏng; sổ dùng: Document AI 15.960 trang, Vision 15.961 trang, ước 47–48 USD tín dụng theo giá niêm yết). Tất cả ở `data/yi_publishing/doc_gg/<sách>/trang.jsonl` (ngoài git; mục lục `doc_gg/MUC-LUC.md`). Bản thô của
   máy chủ nằm ở thư mục `yi-gg/doc/` trong nhà của tài khoản chạy việc.
@@ -20,16 +20,29 @@
   Mệnh, định Cục, an Tử Vi không sai ở lá nào, còn bản in lỗi ở 23 trên 113 lá (nhãn Cục, dòng sinh, ngày, sót chữ 紫微);
   (4) máy đọc không định vị được từng sao trong ô lá số (chữ dọc bị gộp qua ô); (5) dựng lại kho chữ bỏ phiếu từ mọi tệp thì lẫn
   chữ Hán (101 nghìn "từ" thay vì 28 nghìn) → đã trả về bản cũ, muốn dựng lại phải lọc theo bảng chữ cái tiếng Việt.
-- **Phối hợp với phiên Tử Vi:** ba thư trong hộp thư dự án và tệp `doc_gg/TRAO-DOI.md` chưa có hồi âm; hai bên gặp nhau qua kho mã
+- **Bảng Tứ Hóa theo sách** (`docs/design/TU-HOA-THEO-SACH.md`): 22 tệp sách, sáu can như nhau và trùng máy; can Nhâm máy ghi Tả Phù, cả ba
+  tệp «Toàn Thư» ghi Thiên Phủ; can Canh các bản «Toàn Thư» chép ngược nhau. Chưa sửa máy.
+- **Phối hợp với phiên Tử Vi:** bốn thư trong hộp thư dự án và tệp `doc_gg/TRAO-DOI.md` chưa có hồi âm; hai bên gặp nhau qua kho mã
   (bảng «Tân Biên» hai bên chép độc lập trùng 168/168 ô; test của phiên này đọc `data/tu_vi/do_sang_toan_thu_zh.json`).
 - **Chờ CEO:** gộp PR; sửa hay không bảng điều văn Thiết Bản; cuốn nào tách ý / thêm vào danh mục; bản quét khác cho hai cuốn xấu;
   vẽ lại hình sách nào kế tiếp.
+
+## Phiên 2026-12-23: bảng độ sáng mặc định = Tân Biên; giữ lời sách về số con
+- CEO: "Gộp đi. Duyệt đề xuất và làm tiếp." rồi chỉnh: "Chuyện số con cái, sách ghi sao em lại bỏ? Anh nghĩ là nên giữ lại,
+  trừ khi sao này em phản biện được là sách sai." → **không bỏ** lời sách ở trang Tử Tức (ADR-0005, phần bổ sung 23/12).
+- Nhánh `feat/tu-vi-bang-do-sang-tan-bien`: `mieu_vuong_ham.json` nay là bản chép nguyên của «Tân Biên» (ADR-0010, phần bổ
+  sung 23/12). Bốn chỗ ghi nguồn "Q2 p0102" hiện cho khách đã sửa. Kết luận Đằng Sơn về tương quan độ sáng đã chạy lại.
+- Nhánh này = PR #90, **chờ CEO cho gộp** (gộp là khách thấy nhãn độ sáng theo Tân Biên).
+- Việc hỏng sẵn, chưa sửa: `tests/test_tinh_duyen_api.py::test_narrate_passthrough_text_sach` (ngoài cổng; `narrate` trả
+  chuỗi rỗng trên máy dev, hỏng cả với bảng cũ).
+- 14 trang tinh hoa của lá mẫu soạn theo bảng cũ: chữ "mức" trong đó cần soạn lại khi đưa lên màn hình.
 
 ## Phiên 2026-12-22 (đêm, tiếp): Tử Vi đợt 3 — sau khi CEO nói "Gộp. Và tiếp tục"
 - **Đợt 2 đã gộp và đã lên máy chủ thật:** PR #88 → `main` = `313702ed`. Bước deploy của CI vẫn hỏng vì Tailscale trên máy
   chủ đăng xuất từ 18/12 → đẩy tay qua SSH địa chỉ công khai; kiểm trong container: nhãn bản = `313702ed…`, `khop_la` có,
   `muc_theo_hinh('Tử Vi','Mão')` = vượng; trang chủ 200, `/api/health` ok.
-- **Đợt 3 trên nhánh `feat/tu-vi-dot-3` (chờ CEO cho gộp):** (a) mục điểm nhấn bỏ nhãn phán "(hung)", "điểm cần lưu tâm",
+- **Đợt 3 (PR #89) đã gộp và đã lên máy chủ thật 23/12** (`main` = `c65f4b65`; đẩy tay, kiểm trong container: nhãn bản đúng,
+  `CUNG_NHAY_CAM` có, `muc_theo_sach` chạy): (a) mục điểm nhấn bỏ nhãn phán "(hung)", "điểm cần lưu tâm",
   "nhất trong đời", ghi "sách xếp vào nhóm…"; (b) trang tinh hoa có luật cung nhạy cảm (`kiem.CUNG_NHAY_CAM`), ba trang
   Tật Ách / Tử Tức của lá mẫu đã soạn lại bằng MiniMax; (c) bảng độ sáng của «Tân Biên» đã chép
   (`data/tu_vi/do_sang_tan_bien.json`, `mieu_vuong_ham.muc_theo_sach`).

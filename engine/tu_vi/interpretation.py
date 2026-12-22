@@ -334,7 +334,7 @@ def interpret_la_so(la_so: dict) -> dict:
             "lựa chọn lặp lại hàng ngày và mức độ tỉnh thức của chính mình."
         ),
         "note": (
-            "Diễn giải v2: độ khó bài học tính theo bảng Miếu-Vượng-Lạc-Hãm (Q2) + Tứ Hóa; "
+            "Diễn giải v2: độ khó bài học tính theo bảng Miếu-Vượng-Đắc-Hãm (sách Tử Vi Đẩu Số Tân Biên) + Tứ Hóa; "
             "khối Ngũ Uẩn theo trường phái Tử Vi Bôn Ba (hiện đại VN). "
             "Phiên bản sau sẽ thêm tổng lực cụm phụ tinh + liên hệ tam hợp/xung chiếu "
             "(diễn đạt 'liên hệ giữa các bối cảnh' thay cho 'sao chiếu')."

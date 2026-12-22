@@ -48,10 +48,12 @@ def test_brightness_relation_nourish_brighter_than_deplete():
     # khí) ở thế thiệt. → độ sáng TB nhóm "cung sinh sao" phải CAO HƠN "sao sinh cung".
     g = dsv.verify_brightness_relation()["group_means"]
     assert g["cung sinh sao"] > g["sao sinh cung"]
-    # và mô hình quan-hệ (Ch.8) khá hơn Trường Sinh đơn (Vòng 1)
+    # Hai mô hình đều chỉ cho tín hiệu thuận mà YẾU. Mô hình nào nhỉnh hơn tùy bảng độ sáng: bảng cũ (không rõ
+    # nguồn) cho quan-hệ 0.20 > Trường Sinh 0.18; bảng Tân Biên (mặc định từ 23/12) cho Trường Sinh 0.21 > quan-hệ
+    # 0.13. Vì vậy không khẳng định mô hình nào hơn, chỉ ghim: cùng dương, cùng yếu.
     r_rel = dsv.verify_brightness_relation()["correlation"]
     r_ts = dsv.verify_brightness()["correlation"]
-    assert r_rel >= r_ts
+    assert 0 < r_rel < 0.3 and 0 < r_ts < 0.3
 
 
 def test_hoa_ky_duong_can_is_tu_vi_chum_minus_tu_vi():

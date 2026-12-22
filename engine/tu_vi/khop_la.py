@@ -22,7 +22,7 @@ Luật (cố ý NGHIÊNG VỀ GIỮ, chỉ bỏ khi chắc):
 6. Câu nhắc các sao khác mà KHÔNG sao nào trong đó ở cùng cung / cung chiếu (có chữ "giáp" thì tính cả hai
    cung kề)                                                               → không khớp.
    Có ít nhất một sao trong đó → khớp (sách hay liệt kê nhiều trường hợp trong một câu).
-Độ sáng (miếu / hãm) KHÔNG dùng để bỏ câu: bảng độ sáng đang dùng chưa có nguồn từng ô.
+Độ sáng (miếu / hãm) KHÔNG dùng để bỏ câu: hai sách có bảng (Tân Biên, Toàn Thư) nói khác nhau ở 107 ô.
 Sao ngoài nhóm máy biết vị trí (Đào Hoa, Thiên Hình, Tuần, Triệt…) không dùng để bỏ câu.
 """
 from __future__ import annotations
