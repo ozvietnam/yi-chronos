@@ -67,9 +67,10 @@ _PALACE_NAME_TO_CANON = {
 
 
 def build_la_so_input(ls: dict, gender: str, birth_year: int | None = None,
-                      now_year: int | None = None) -> dict:
+                      now_year: int | None = None, age_mu: int | None = None) -> dict:
     """ls = output cast_la_so(_from_birth); gender 'nam'|'nữ'. Trả la_so_input (per-palace canonical)
-    + dai_van_hien_tai (cần birth_year + now_year). Dùng cho match_named_cach_cucs + render_3_layer."""
+    + dai_van_hien_tai (cần age_mu — nên lấy từ from_birth.tuoi_mu, tính theo năm ÂM LỊCH;
+    birth_year + now_year là đường cũ theo năm dương, lệch một tuổi quanh Tết). Dùng cho match_named_cach_cucs + render_3_layer."""
     idx_to_function: dict[int, str] = {}
     for p in (ls.get("palaces") or []):
         fn = _PALACE_NAME_TO_CANON.get(p.get("name", ""))
@@ -139,8 +140,9 @@ def build_la_so_input(ls: dict, gender: str, birth_year: int | None = None,
     triet_chi = [IDX_TO_CHI[i % 12] for i in (ls.get("triet") or [])]
 
     dai_van_hien_tai = None
-    if now_year is not None and birth_year is not None:
+    if age_mu is None and now_year is not None and birth_year is not None:
         age_mu = now_year - int(birth_year) + 1
+    if age_mu is not None:
         cur = next((dv for dv in (ls.get("dai_van") or [])
                     if dv.get("start_age", 0) <= age_mu <= dv.get("end_age", 0)), None)
         if cur:

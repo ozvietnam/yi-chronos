@@ -41,6 +41,44 @@ def _nam_can_chi(lunar_year: int) -> tuple[str, str]:
     return STEMS[(lunar_year - 4) % 10], BRANCHES[(lunar_year - 4) % 12]
 
 
+# Tên công khai — MỌI chỗ lập lá số Tử Vi phải lấy can-chi năm qua hàm này, không qua
+# `chronos.ganzhi.year` (mốc Lập Xuân). Rà 2026-12-22: bản vá 06/11 chỉ sửa tệp này, cổng
+# `/api/tu-vi/cast` và ~10 chỗ khác còn sót → 2,05% ngày sinh (471/23.011 ngày 1950–2012)
+# ra sai Cục + Tứ Hóa ở màn hình chính. Test khoá: tests/test_tu_vi_nam_am_lich_moi_cong.py.
+nam_can_chi_am_lich = _nam_can_chi
+
+
+def nam_am_lich(thoi_diem_local: str) -> int:
+    """Năm ÂM LỊCH của một thời điểm dương lịch (đổi năm vào mùng 1 Tết).
+    Cùng quy ước với lá số: từ 23h tính sang ngày âm kế tiếp (早子時)."""
+    from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
+    d = _dt.fromisoformat(thoi_diem_local)
+    return solar_to_lunar(SolarDateTime(year=d.year, month=d.month, day=d.day,
+                                        hour=d.hour, minute=d.minute)).lunar_year
+
+
+def _bay_gio_vn() -> _dt:
+    """'Bây giờ' theo giờ Việt Nam (máy chủ chạy UTC). Tên riêng để test ghim được."""
+    from zoneinfo import ZoneInfo
+    return _dt.now(ZoneInfo("Asia/Ho_Chi_Minh")).replace(tzinfo=None)
+
+
+def nam_am_lich_hien_tai() -> int:
+    """Năm âm lịch đang đi (giờ Việt Nam) — tháng 1, tháng 2 dương trước Tết vẫn là năm cũ."""
+    return nam_am_lich(_bay_gio_vn().isoformat(timespec="minutes"))
+
+
+def tuoi_mu(birth_datetime_local: str, luc_xem: Optional[str] = None) -> int:
+    """Tuổi mụ (tuổi âm) = năm âm lịch lúc xem − năm âm lịch lúc sinh + 1.
+
+    KHÔNG dùng `năm dương hiện tại − năm dương sinh + 1`: lệch một tuổi cho người sinh
+    tháng 1–2 dương trước Tết (cả đời) và cho mọi người trong khoảng 1/1 dương → Tết
+    (mỗi năm) → có năm rơi sang đại vận khác.
+    """
+    xem = luc_xem or _bay_gio_vn().isoformat(timespec="minutes")
+    return nam_am_lich(xem) - nam_am_lich(birth_datetime_local) + 1
+
+
 def cast_la_so_from_birth(*, birth_datetime_local: str,
                           timezone: str = "Asia/Ho_Chi_Minh",
                           gender: str = "nam",

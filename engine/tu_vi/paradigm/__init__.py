@@ -1,7 +1,7 @@
 """Paradigm engine — 6 paradigm functions wired từ 4 hệ phái Tử Vi.
 
 Sources:
-- Trần Đoàn (Toàn Thư - Vũ Tài Lục): Nhân Cung, Bát Pháp, Thập Dụ
+- Trần Đoàn (Toàn Thư - Vũ Tài Lục): Nhàn cung, Bát Pháp, Thập Dụ
 - Thiên Lương (Nghiệm Lý Toàn Thư): 5 Bậc Tuổi Can-Chi, 3 Vòng Lớn, Tam Hợp Lộc
 - Trung Châu (Vương Đình Chỉ Q2): paradigm cốt, cách cục
 - Nguyễn Phát Lộc (Hàm Số): khoa học nhân văn, phương pháp hàm số

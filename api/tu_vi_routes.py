@@ -327,7 +327,6 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
         )
         _bdt = adjust_datetime(request.birth_datetime_local, _lon)
 
-        chronos = calculate_chronos_state(_bdt, request.timezone)
         from datetime import datetime as _dt
         local_dt = _dt.fromisoformat(_bdt)
         # lich_conversion handles 早子時: hour≥23 → lunar day of next day (#13 fix)
@@ -340,10 +339,11 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
         lunar_day = lunar.lunar_day
         # Hour branch from local datetime hour.
         hour_branch = _hour_branch_from_hour(local_dt.hour)
-        # Year stem/branch from chronos.ganzhi.
-        year_parts = chronos.ganzhi.year.split()
-        year_stem = year_parts[0]
-        year_branch = year_parts[1]
+        # Can-chi NĂM theo ÂM LỊCH (mùng 1 Tết). KHÔNG lấy chronos.ganzhi.year — đó là mốc
+        # Lập Xuân của Bát Tự; người sinh giữa Lập Xuân và Tết sẽ sai Cục → trôi 14 chính tinh.
+        from engine.tu_vi.from_birth import nam_can_chi_am_lich
+        lunar_year = lunar.lunar_year
+        year_stem, year_branch = nam_can_chi_am_lich(lunar_year)
     else:
         # Direct mode — require all fields.
         missing = [k for k, v in {
@@ -360,6 +360,7 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
         hour_branch = request.hour_branch
         year_stem = request.year_stem
         year_branch = request.year_branch
+        lunar_year = None
 
     result = cast_la_so(
         lunar_month=lunar_month,
@@ -379,6 +380,7 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
             "hour_branch": hour_branch,
             "year_stem": year_stem,
             "year_branch": year_branch,
+            "lunar_year": lunar_year,
             "gender": request.gender,
         },
         "la_so": result,
@@ -394,8 +396,8 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
         from datetime import datetime as _dt
         from engine.tu_vi import luu_tru_for_year
 
-        local_dt = _dt.fromisoformat(request.birth_datetime_local)
-        birth_year = local_dt.year
+        # Tuổi trong luu_tru tính theo năm ÂM LỊCH (sinh tháng 1–2 dương trước Tết = năm trước)
+        birth_year = lunar_year or _dt.fromisoformat(request.birth_datetime_local).year
         response["luu_tru_year"] = luu_tru_for_year(
             la_so=result,
             target_year=request.target_year,
@@ -629,7 +631,8 @@ def yi_tuvi_chieu_dom_cast(req: _AnalyzeRequest, request: Request) -> dict:
     person = _resolve_person_from_request(req, request)
     chronos = calculate_chronos_state(person.birth_datetime_local, person.timezone)
     d_str, m_str, _ = chronos.almanac.lunar_date.split("/")
-    year_parts = chronos.ganzhi.year.split()
+    from engine.tu_vi.from_birth import nam_can_chi_am_lich
+    year_parts = nam_can_chi_am_lich(int(chronos.almanac.lunar_date.split("/")[2]))  # năm ÂM LỊCH
     dt = datetime.fromisoformat(person.birth_datetime_local)
     hour = dt.hour
     BRANCHES = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"]
@@ -937,7 +940,8 @@ def yi_tuvi_cdk_eval_cach_cuc(req: _AnalyzeRequest, request: Request) -> dict:
     person = _resolve_person_from_request(req, request)
     chronos = calculate_chronos_state(person.birth_datetime_local, person.timezone)
     _d, m_str, _y = chronos.almanac.lunar_date.split("/")
-    year_parts = chronos.ganzhi.year.split()
+    from engine.tu_vi.from_birth import nam_can_chi_am_lich
+    year_parts = nam_can_chi_am_lich(int(chronos.almanac.lunar_date.split("/")[2]))  # năm ÂM LỊCH
     dt = datetime.fromisoformat(person.birth_datetime_local)
     hour = dt.hour
     BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
@@ -1087,11 +1091,9 @@ def yi_tuvi_safety_check(req: _AnalyzeRequest, request: Request) -> dict:
     """
     from engine.tu_vi.psychological_safety import detect_safety_patterns
     from engine.tu_vi.analyzer import TuViAnalyzer
-    from core.chronos import calculate_chronos_state
     person = _resolve_person_from_request(req, request)
     analyzer = TuViAnalyzer(person)
-    chronos = calculate_chronos_state(person.birth_datetime_local, person.timezone)
-    year_stem = chronos.ganzhi.year.split()[0]
+    year_stem = analyzer.la_so["year_stem"]  # can năm ÂM LỊCH, đúng với lá số đã lập
     patterns = detect_safety_patterns(analyzer.la_so, year_stem)
     return {
         "status": "ok",
