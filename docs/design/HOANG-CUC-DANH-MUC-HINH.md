@@ -6,8 +6,8 @@ bản đọc hai máy. Số trang là số trang sách (trang PDF trừ 1). Tên
 
 - **Hình vẽ lại** nằm ở [`docs/hinh/hoang-cuc/`](../hinh/hoang-cuc/) (SVG, mở trên GitHub là xem được); mã vẽ là
   `scripts/ve_hinh_hoang_cuc.py`, chạy lại là ra đúng các tệp ấy.
-- **Sách có:** 29 trang hình vẽ (36 hình có đánh số) và 34 trang bảng. **Đã vẽ:** 10 hình, phủ 22 trang (12 trang hình, 10 trang
-  bảng). **Chưa vẽ:** 17 trang hình vẽ, 24 trang bảng.
+- **Sách có:** 29 trang hình vẽ (36 hình có đánh số) và 34 trang bảng. **Đã vẽ:** 11 hình, phủ 23 trang (13 trang hình, 10 trang
+  bảng). **Chưa vẽ:** 16 trang hình vẽ, 24 trang bảng.
 
 ## Lời tựa và dẫn nhập (tr.1–72, lời người soạn sách ngày nay)
 
@@ -54,7 +54,7 @@ bản đọc hai máy. Số trang là số trang sách (trang PDF trừ 1). Tên
 | 397 | 图2-4 伏羲六十四卦次序图 | hình vẽ | gộp vào hình 10 (hoành đồ 64 quẻ) |
 | 399 | 图2-5 伏羲始画八卦图 (tiểu hoành đồ) · 图2-6 《经世衍义》八卦图 | hình vẽ | gộp vào hình 9 (hai cách gọi tên đặt chung một hình) |
 | 410 | 图2-7 先后天八卦女附男图 | hình vẽ | chưa |
-| 413 | 图2-8 日月晦朔弦望纳甲图 · 图2-9 纳甲对待图 | hình vẽ | chưa |
+| 413 | 图2-8 日月晦朔弦望纳甲图 · 图2-9 纳甲对待图 | hình vẽ | [hình 11](../hinh/hoang-cuc/h11-tr413-trang-tron-khuyet-nap-giap.svg) · trăng tròn khuyết đọc bằng sáu quẻ, bánh xe nạp giáp |
 | 423 | 图2-10 先天八卦用六图 | hình vẽ | chưa |
 | 424 | 图2-11 先天六十四卦用三十六图 | hình vẽ | chưa |
 | 429 | 图2-12 左行五十六卦图 | hình vẽ | chưa |

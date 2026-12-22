@@ -132,6 +132,29 @@ def test_tu_kiem_bat_duoc_sau_muoi_tu_que_ve_sai(monkeypatch, sua):
     assert V.kiem_64_tien_thien() and V.tu_kiem()
 
 
+def test_nap_giap_khop_banh_xe_loi_sach_va_bau_troi():
+    assert V.kiem_nap_giap() == []
+    assert [V.phuong_trang(n, luc) for n, luc, *_ in V.TRANG] == ["tây", "nam", "đông", "tây", "nam", "đông"]  # trăng non chiều tối ở tây … trăng tàn sáng sớm ở đông
+    assert [sum(V.QUAI[q][2]) for _, _, q, *_ in V.TRANG] == [1, 2, 3, 2, 1, 0]                          # số hào dương đi theo phần sáng
+    assert V.phan_sang(15) > 0.99 > V.phan_sang(8) > 0.4 > V.phan_sang(3) > V.phan_sang(30)
+    assert {q for q in V.NAP_GIAP if len(V.NAP_GIAP[q]) == 2} == {"Càn", "Khôn"}                       # chỉ Càn, Khôn giữ hai can (tr.414)
+    assert V.hinh_nap_giap().count("<path") == 10 + 4  # mười ô của bánh xe + bốn hình trăng có phần sáng không trọn
+
+
+@pytest.mark.parametrize("sua", [
+    lambda: V.NAP_GIAP.update({"Cấn": ["Đinh"], "Đoài": ["Bính"]}),                  # đổi nhầm can của Cấn với Đoài
+    lambda: V.BANH_XE.__setitem__(slice(1, 3), ["Mậu", "Tân"]),                      # đặt nhầm hai ô liền nhau của bánh xe
+    lambda: V.TRANG.__setitem__(0, (3, "sáng sớm", "Chấn", "Canh", "ra ở Canh", True)),  # trăng mồng ba mà xem lúc sáng sớm
+    lambda: V.TRANG.__setitem__(1, (8, "chiều tối", "Cấn", "Bính", "", False)),      # thượng huyền mà gán quẻ của hạ huyền
+])
+def test_tu_kiem_bat_duoc_nap_giap_ve_sai(monkeypatch, sua):
+    monkeypatch.setattr(V, "NAP_GIAP", {k: list(v) for k, v in V.NAP_GIAP.items()})
+    monkeypatch.setattr(V, "BANH_XE", list(V.BANH_XE))
+    monkeypatch.setattr(V, "TRANG", list(V.TRANG))
+    sua()
+    assert V.kiem_nap_giap() and V.tu_kiem()
+
+
 @pytest.mark.parametrize("muc", V.HINH, ids=[h[0] for h in V.HINH])
 def test_moi_hinh_la_svg_doc_duoc_va_co_ghi_trang_sach(muc):
     ten, gan, nhac, nhan, thay, ham = muc

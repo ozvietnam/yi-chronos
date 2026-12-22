@@ -1184,6 +1184,175 @@ def hinh_64_que_tien_thien() -> str:
 
 
 
+# ---------------------------------------------------------------- hình 11: trăng tròn khuyết và phép nạp giáp (tr.413, 414)
+CAN = [("Giáp", "甲", "Mộc"), ("Ất", "乙", "Mộc"), ("Bính", "丙", "Hỏa"), ("Đinh", "丁", "Hỏa"), ("Mậu", "戊", "Thổ"),
+       ("Kỷ", "己", "Thổ"), ("Canh", "庚", "Kim"), ("Tân", "辛", "Kim"), ("Nhâm", "壬", "Thủy"), ("Quý", "癸", "Thủy")]
+NAP_GIAP = {"Càn": ["Giáp", "Nhâm"], "Khôn": ["Ất", "Quý"], "Chấn": ["Canh"], "Tốn": ["Tân"],
+            "Khảm": ["Mậu"], "Ly": ["Kỷ"], "Cấn": ["Bính"], "Đoài": ["Đinh"]}  # Hình 2-9 và lời sách tr.414
+BANH_XE = ["Nhâm", "Tân", "Mậu", "Bính", "Ất", "Quý", "Canh", "Kỷ", "Đinh", "Giáp"]  # mười ô của Hình 2-9, theo chiều kim từ ô bên phải đỉnh
+QUE_BANH_XE = {"Càn": 0, "Tốn": 54, "Khảm": 90, "Cấn": 126, "Khôn": 180, "Chấn": 234, "Ly": 270, "Đoài": 306}  # chỗ ghi tên quẻ quanh bánh xe
+TRANG = [  # (ngày âm, lúc xem, quẻ, can, lời sách tr.413, sách có ghi lúc xem không)
+    (3, "chiều tối", "Chấn", "Canh", "ra ở Canh", True), (8, "chiều tối", "Đoài", "Đinh", "hiện ở Đinh", False),
+    (15, "chiều tối", "Càn", "Giáp", "đầy ở Giáp, Nhâm", False), (16, "sáng sớm", "Tốn", "Tân", "lui ở Tân", True),
+    (23, "sáng sớm", "Cấn", "Bính", "tiêu ở Bính", True), (30, "sáng sớm", "Khôn", "Ất", "tắt ở Ất", False),
+]
+PHUONG_CAN = {"Giáp": "đông", "Ất": "đông", "Bính": "nam", "Đinh": "nam", "Canh": "tây", "Tân": "tây", "Nhâm": "bắc", "Quý": "bắc"}  # lệ thường, sách không ghi ở trang này
+MAU_HANH = {"Mộc": "#dcefd9", "Hỏa": "#fbd9d3", "Thổ": "#fff3d1", "Kim": "#eceff3", "Thủy": "#d6e4f6"}
+THANG_TRANG = 29.53  # số ngày của một tuần trăng
+
+
+def phan_sang(ngay: int) -> float:
+    """Phần mặt trăng được chiếu sáng vào ngày âm lịch ấy (0 → 1), tính thô từ tuổi trăng."""
+    return (1 - math.cos(2 * math.pi * (ngay - 0.5) / THANG_TRANG)) / 2
+
+
+def phuong_trang(ngay: int, luc: str) -> str:
+    """Phương thấy trăng lúc mặt trời vừa lặn (chiều tối) hoặc sắp mọc (sáng sớm): phép tính thô, coi trăng đi cùng đường với mặt trời."""
+    lech = (ngay - 0.5) * 360 / THANG_TRANG                 # trăng đứng về phía đông của mặt trời bấy nhiêu độ
+    goc = ((270 if luc == "chiều tối" else 90) - lech) % 360  # mặt trời lặn ở tây (270°), mọc ở đông (90°)
+    return min((("bắc", 0), ("đông", 90), ("nam", 180), ("tây", 270), ("bắc", 360)), key=lambda t: abs(t[1] - goc))[0]
+
+
+def kiem_nap_giap() -> list[str]:
+    loi = []
+    ten_can = [c[0] for c in CAN]
+    hanh = {c[0]: c[2] for c in CAN}
+    da_chia = [c for ds in NAP_GIAP.values() for c in ds]
+    if sorted(da_chia) != sorted(ten_can) or sorted(BANH_XE) != sorted(ten_can):
+        loi.append("nạp giáp: mười can không được chia đủ, mỗi can một lần")
+    cua_que = {c: q for q, ds in NAP_GIAP.items() for c in ds}
+    for can in ten_can:
+        if (ten_can.index(can) % 2 == 0) != (sum(QUAI[cua_que[can]][2]) % 2 == 1):  # quẻ dương: số hào dương lẻ (Càn, Chấn, Khảm, Cấn)
+            loi.append(f"nạp giáp: can {can} không cùng loại âm dương với quẻ {cua_que[can]}")
+    doi_sach = {frozenset(c) for c in (("Giáp", "Ất"), ("Nhâm", "Quý"), ("Bính", "Đinh"), ("Mậu", "Kỷ"), ("Canh", "Tân"))}  # tr.414
+    for i in range(5):
+        a, b = BANH_XE[i], BANH_XE[i + 5]
+        qa, qb = cua_que[a], cua_que[b]
+        if frozenset((a, b)) not in doi_sach or hanh[a] != hanh[b] or any(x == y for x, y in zip(QUAI[qa][2], QUAI[qb][2])):
+            loi.append(f"bánh xe nạp giáp: {a} và {b} đối nhau mà không phải một cặp sách nêu, hoặc hai quẻ không trái nhau")
+    for q, g in QUE_BANH_XE.items():
+        o = [18 + 36 * i for i, c in enumerate(BANH_XE) if c in NAP_GIAP[q]]
+        if abs(sum(o) / len(o) - (g if g else 180 * (len(o) - 1) % 360)) > 1e-9 and not (q == "Càn" and sorted(o) == [18, 342]):
+            loi.append(f"bánh xe nạp giáp: tên quẻ {q} không nằm ngay ngoài ô can của nó")
+    if [(n, q) for n, _, q, *_ in TRANG] != [(3, "Chấn"), (8, "Đoài"), (15, "Càn"), (16, "Tốn"), (23, "Cấn"), (30, "Khôn")]:
+        loi.append("trăng: sáu ngày và sáu quẻ không khớp lời sách tr.413")
+    for i, (ngay, luc, q, can, _, _) in enumerate(TRANG):
+        b, n = hao_duoi_len(q), i % 3 + 1
+        if can not in NAP_GIAP[q]:
+            loi.append(f"trăng ngày {ngay}: can {can} không phải can của quẻ {q} trên bánh xe")
+        if b != ((1,) * n + (0,) * (3 - n) if i < 3 else (0,) * n + (1,) * (3 - n)):
+            loi.append(f"trăng ngày {ngay}: quẻ {q} không phải {n} hào {'dương' if i < 3 else 'âm'} sinh từ dưới lên")
+        if phuong_trang(ngay, luc) != PHUONG_CAN[can]:
+            loi.append(f"trăng ngày {ngay} {luc}: tính thô thấy trăng ở phương {phuong_trang(ngay, luc)}, can {can} lại thuộc phương {PHUONG_CAN[can]}")
+    sang = [phan_sang(n) for n, *_ in TRANG]
+    if not (sang[0] < sang[1] < sang[2] and sang[3] > sang[4] > sang[5] and abs(sang[1] - 0.5) < 0.05 and abs(sang[4] - 0.5) < 0.1 and sang[2] > 0.99):
+        loi.append("trăng: phần sáng tính ra không lớn dần tới rằm rồi khuyết dần")
+    for nua in (TRANG[:3], TRANG[3:]):
+        if {hanh[c] for _, _, q, _, _, _ in nua for c in NAP_GIAP[q]} != {"Kim", "Hỏa", "Mộc", "Thủy"}:
+            loi.append("trăng: mỗi nửa tháng phải đi đủ bốn hành Kim, Hỏa, Mộc, Thủy (tr.414)")
+    return loi
+
+
+def _trang(cx, cy, r, f, lon_dan: bool):
+    """Mặt trăng: đĩa tối, phần sáng f (0 → 1) nằm bên phải khi trăng lớn dần, bên trái khi trăng khuyết dần."""
+    ra = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{MUC}"/>']
+    if f > 0.995:
+        ra.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff8e1"/>')
+    elif f > 0.005:
+        rx = r * abs(1 - 2 * f)
+        d = f"M{cx},{cy - r} A{r},{r} 0 0 1 {cx},{cy + r} A{rx:.2f},{r} 0 0 {1 if f > 0.5 else 0} {cx},{cy - r} Z"
+        ra.append(f'<path d="{d}" fill="#fff8e1"' + ("" if lon_dan else f' transform="translate({2 * cx} 0) scale(-1 1)"') + "/>")
+    ra.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{MUC}" stroke-width="1.6"/>')
+    return "".join(ra)
+
+
+def hinh_nap_giap() -> str:
+    W, H = 1500, 1230
+    VANG = "#9a6700"
+    hanh = {c[0]: c[2] for c in CAN}
+    han_can = {c[0]: c[1] for c in CAN}
+    p = [chu(40, 52, "Trăng tròn khuyết đọc bằng sáu quẻ: phép nạp giáp", 27, 700, neo="start"),
+         chu(40, 82, "日月晦朔弦望纳甲图 · 纳甲对待图 · vẽ lại theo Hình 2-8 và 2-9 (tr.413), lời sách tr.413–414, Quan Vật Ngoại Thiên chương 2 tiết 8", 15, 400, PHU, "start"),
+         chu(40, 106, "Sách dẫn phép này từ «Tham Đồng Khế» của Ngụy Bá Dương đời Hán. Mỗi quẻ giữ một can; trăng tới hình nào thì hiện ở phương của can ấy.", 13.5, 400, PHU, "start")]
+    # ---- một tháng
+    p += [hop(40, 136, 1420, 452, nen="#fafbfc", bo=14), chu(64, 172, "Một tháng của mặt trăng: dương sinh từ dưới lên tới rằm, rồi âm sinh từ dưới lên", 20, 700, neo="start")]
+    rc = 1372 / 6
+    so_chu = ["một", "hai", "ba"]
+    for i, (ngay, luc, q, can, loi_sach, co_ghi) in enumerate(TRANG):
+        x = 64 + rc * (i + 0.5)
+        n = i % 3 + 1
+        p += [chu(x, 208, ("Mồng " if ngay <= 10 else "Ngày ") + str(ngay) + (" (rằm)" if ngay == 15 else ""), 16, 700),
+              chu(x, 228, luc + ("" if co_ghi else " *"), 12.5, 400, PHU),
+              _trang(x, 288, 44, phan_sang(ngay), i < 3),
+              vach(x - 27, 350, 54, 9, 6, QUAI[q][2]),
+              chu(x, 418, f"{q} {QUAI[q][1]}", 16, 700),
+              chu(x, 439, f"{so_chu[n - 1]} {'dương' if i < 3 else 'âm'} " + ("ở dưới" if n < 3 else "đủ cả"), 13, 400, PHU),
+              hop(x - 86, 454, 172, 30, nen=MAU_HANH[hanh[can]], vien=NET, bo=15), chu(x, 474, f"trăng {loi_sach}", 13.5, 700),
+              chu(x, 503, f"can {can} {han_can[can]} · phương {PHUONG_CAN[can]}", 12.5, 400, PHU)]
+        if i < 5:
+            p.append(chu(x + rc / 2, 294, "→", 22, 400, NET))
+    for a, b, s in ((0, 3, "TRĂNG LỚN DẦN · tượng là mở"), (3, 6, "TRĂNG KHUYẾT DẦN · tượng là khép")):
+        xa, xb = 64 + rc * a + 14, 64 + rc * b - 14
+        p += [duong(xa, 528, xb, 528, VANG, 2.2, 'stroke-linecap="round"'), duong(xa, 528, xa, 520, VANG, 2.2), duong(xb, 528, xb, 520, VANG, 2.2),
+              chu((xa + xb) / 2, 548, s, 11.5, 700, VANG, gian=1)]
+    p.append(chu(64, 574, "* Sách không ghi lúc xem cho ngày này; lấy theo nửa tháng: nửa đầu xem lúc chiều tối, nửa sau xem lúc sáng sớm. Hình trăng vẽ theo quy ước: phần sáng ở bên phải khi trăng lớn dần.", 12, 400, PHU, "start"))
+    # ---- bánh xe
+    yb = 606
+    cx, cy, r0, r1 = 372, yb + 272, 48, 146
+    p += [hop(40, yb, 664, 494, nen="#fafbfc", bo=14), chu(64, yb + 36, "Bánh xe nạp giáp: can nào đối can nấy", 20, 700, neo="start")]
+    for i, can in enumerate(BANH_XE):
+        g = 18 + 36 * i
+        sn, cs = math.sin(math.radians(g)), math.cos(math.radians(g))
+        p += [_cung(cx, cy, r0, r1, g - 18, g + 18, MAU_HANH[hanh[can]], MUC, 1.1),
+              chu(cx + 104 * sn, cy - 104 * cs + 2, can, 15, 700), chu(cx + 104 * sn, cy - 104 * cs + 19, f"{han_can[can]} · {hanh[can]}", 11.5, 400, PHU)]
+    p += [f'<circle cx="{cx}" cy="{cy}" r="{r0}" fill="#fafbfc" stroke="{MUC}" stroke-width="1.1"/>',
+          chu(cx, cy - 6, "đối nhau", 11.5, 700), chu(cx, cy + 9, "cùng một", 11.5, 700), chu(cx, cy + 24, "hành", 11.5, 700)]
+    for q, g in QUE_BANH_XE.items():
+        sn, cs = math.sin(math.radians(g)), math.cos(math.radians(g))
+        x, y = cx + 186 * sn, cy - 186 * cs
+        p += [vach(x - 16, y - 24, 32, 5.6, 3.8, QUAI[q][2]), chu(x, y + 18, f"{q} {QUAI[q][1]}", 13, 700)]
+    # ---- bảng và lời sách
+    xt = 748
+    p += [hop(724, yb, 736, 494, nen="#fafbfc", bo=14), chu(xt, yb + 36, "Mười can chia cho tám quẻ", 20, 700, neo="start")]
+    y = yb + 72
+    for cot, xx in (("Hai quẻ đối nhau", xt), ("Can giữ", xt + 200), ("Hành", xt + 420), ("Ứng với", xt + 520)):
+        p.append(chu(xx, y, cot, 12, 700, PHU, "start"))
+    y += 8
+    for qa, qb, ung in (("Càn", "Khôn", "rằm và ba mươi"), ("Đoài", "Cấn", "mồng 8 và 23"), ("Chấn", "Tốn", "mồng 3 và 16"), ("Ly", "Khảm", "thân mặt trời, mặt trăng")):
+        p.append(duong(xt, y, 1436, y, NET, 1))
+        y += 24
+        cap = " · ".join(f"{a} – {b}" for a, b in zip(NAP_GIAP[qa], NAP_GIAP[qb]))
+        hs = ", ".join(dict.fromkeys(hanh[c] for c in NAP_GIAP[qa]))
+        p += [chu(xt, y, f"{qa} – {qb}", 14, 700, neo="start"), chu(xt + 200, y, cap, 14, 400, neo="start"),
+              hop(xt + 412, y - 16, 96, 22, nen=MAU_HANH[hanh[NAP_GIAP[qa][0]]], bo=11), chu(xt + 460, y, hs, 12.5, 600),
+              chu(xt + 520, y, ung, 13, 400, PHU, "start")]
+        y += 12
+    p.append(duong(xt, y, 1436, y, NET, 1))
+    y += 30
+    for nguon, cau in (
+        ("Thiệu Tử, tr.411", "«Càn Khôn định ngôi trên dưới, Khảm Ly bày cửa trái phải; trời đất đóng mở ở đó, mặt trời mặt trăng ra vào ở đó. Cho nên xuân hạ thu đông, hối sóc huyền vọng, ngày đêm dài ngắn, đường đi nhanh chậm, không gì không do đó.»"),
+        ("Lời sách dẫn, tr.414", "«Càn đối Khôn nên Giáp đối Ất, Nhâm đối Quý; Đoài đối Cấn nên Bính đối Đinh; Khảm đối Ly nên Mậu đối Kỷ; Chấn đối Tốn nên Canh đối Tân.»"),
+        ("Sách dẫn «Tham Đồng Khế», tr.414", "«Canh, Đinh, Giáp, Nhâm: năm hành đi một vòng; Tân, Bính, Ất, Quý: năm hành lại đi một vòng.»"),
+    ):
+        p.append(chu(xt, y, nguon, 12.5, 700, neo="start"))
+        y += 20
+        for d in ngat(cau, 100):
+            p.append(chu(xt, y, d, 13, 400, neo="start", nghieng=True))
+            y += 20
+        y += 8
+    # ---- chân hình
+    yc = yb + 494 + 30
+    ghi = ["Bản in xếp tám hình trăng thành vòng (Hình 2-8): Khôn tối ở trên, Càn tròn ở dưới, Ly ghi «thân mặt trời», Khảm ghi «thân mặt trăng» ở hai bên. Bản vẽ này trải sáu hình trăng ra theo ngày. Sáu ngày, sáu quẻ, sáu can theo lời sách tr.413; bánh xe mười ô theo Hình 2-9 (tr.413), tên quẻ đứng ngoài ô can của nó như bản in.",
+           "Phần vẽ thêm: phương của can theo lệ thường (Giáp Ất đông, Bính Đinh nam, Canh Tân tây, Nhâm Quý bắc; sách không ghi ở trang này), màu năm hành, cách đếm hào dương hào âm, cột «ứng với».",
+           "Máy tự kiểm: mười can chia đủ, can dương về quẻ dương, can âm về quẻ âm; hai ô đối nhau trên bánh xe đúng là cặp sách nêu, cùng một hành, hai quẻ trái nhau từng hào; sáu quẻ của trăng đúng là một, hai, ba hào sinh từ dưới lên; phương của can khớp phương thấy trăng tính thô từ tuổi trăng (coi trăng đi cùng đường với mặt trời)."]
+    for dong in ghi:
+        for d in ngat(dong, 222):
+            p.append(chu(40, yc, d, 12.5, 400, PHU, "start"))
+            yc += 19
+    return khung(W, H, "Trăng tròn khuyết và phép nạp giáp (Hoàng Cực Kinh Thế, tr.413, 414)", "".join(p))
+
+
+
 def _tron(s: str) -> str:
     s = unicodedata.normalize("NFD", s.replace("đ", "d").replace("Đ", "D"))
     return "".join(ch for ch in s if unicodedata.category(ch) != "Mn").lower().replace("y", "i")
@@ -1215,7 +1384,7 @@ def tu_kiem() -> list[str]:
         loi.append("mười sáu ngôi: số giá trị khác nhau không phải chín")
     if {N[k][2] for k in ((0, 0), (1, 0), (2, 0), (3, 0), (1, 3), (2, 3), (3, 3))} != {1, 12, 360, 4320, 51840, 1555200, 18662400}:
         loi.append("mười sáu ngôi: bảy số của tr.105 không khớp")
-    return loi + kiem_ha_lac() + kiem_tien_thien() + kiem_64_tien_thien()
+    return loi + kiem_ha_lac() + kiem_tien_thien() + kiem_64_tien_thien() + kiem_nap_giap()
 
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -1249,6 +1418,8 @@ HINH = [  # theo thứ tự trang sách: (tên tệp, trang gắn hình, trang c
      "Một chia hai, hai chia bốn, bốn chia tám: nhìn dọc một cột là ra ba hào; xếp vòng thì hai quẻ đối nhau trái nhau từng hào, số cộng ra chín.", hinh_tien_thien_bat_quai),
     ("h10-tr390-397-sau-muoi-tu-que-tien-thien", [390, 397], [439], "Sáu mươi tư quẻ Tiên Thiên: hoành đồ và vòng tròn",
      "Chẻ đôi sáu lần thì đủ sáu mươi tư quẻ; cắt đôi rồi uốn lại thành vòng một năm, dương lớn dần bên trái, âm lớn dần bên phải.", hinh_64_que_tien_thien),
+    ("h11-tr413-trang-tron-khuyet-nap-giap", [413], [414], "Trăng tròn khuyết đọc bằng sáu quẻ: phép nạp giáp",
+     "Mồng 3 một dương là Chấn, rằm ba dương là Càn, ba mươi ba âm là Khôn; mỗi quẻ giữ một can, trăng tới hình nào thì hiện ở phương của can ấy.", hinh_nap_giap),
 ]
 SACH = "Hoàng Cực Kinh Thế Thư Kim Thuyết"
 TEP_PDF = "hoang-cuc-hinh-ve-lai.pdf"
