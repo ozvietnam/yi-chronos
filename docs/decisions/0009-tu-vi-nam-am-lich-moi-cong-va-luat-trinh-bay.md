@@ -2,7 +2,7 @@
 
 - **Ngày:** 2026-12-22
 - **Người/AI quyết:** CEO giao rà soát và nâng cấp trường phái Tử Vi (22/12) · Claude làm
-- **Trạng thái:** đã làm trên nhánh `fix/tu-vi-ra-soat-nam-am-lich`, chờ CEO cho gộp
+- **Trạng thái:** đã gộp (PR #87, `main` = `858a6651`) và đã lên máy chủ 22/12. Việc "chưa giải quyết" ở cuối: xem [ADR-0010](0010-tu-vi-cau-sach-phai-hop-la-va-bang-do-sang-co-nguon.md)
 - **Liên quan:** [báo cáo rà soát](../design/RA-SOAT-TU-VI-2026-12-22.md) · [ADR-0004](0004-nang-cap-tri-thuc-ghim-nguon.md) (ghim nguồn) · [ADR-0005](0005-lop-tinh-hoa-trang-sao-cung.md) (trang tinh hoa) · `CLAUDE.md` Iron #6, #8, #9
 
 ## Bối cảnh

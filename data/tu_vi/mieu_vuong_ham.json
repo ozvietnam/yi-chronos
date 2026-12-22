@@ -1,6 +1,6 @@
 {
   "schema_version": "tu_vi_mieu_vuong_ham_v1",
-  "source": "Q2 p0102 đồ + Q2 p0103-p0125 diễn giải (verified) + classical Tử Vi tradition",
+  "source": "Bảng tổng hợp, CHƯA có nguồn từng ô. Soát ngày 2026-12-22 với hình 十二宫庙旺落陷图 (Toàn Thư quyển 2, trang in 87; bản chép ở do_sang_toan_thu_zh.json): 66 ô giống, 95 ô khác, 7 ô hình không ghi hoặc ghi hai lần. 21 ô trong q2_verified_entries là đối chiếu với phần lời (p0103-p0125), không phải với hình.",
   "levels": {
     "miếu": {"score": 4, "label": "Miếu (đắc địa nhất)", "color": "#10b981"},
     "vượng": {"score": 3, "label": "Vượng (mạnh)", "color": "#5be5d3"},

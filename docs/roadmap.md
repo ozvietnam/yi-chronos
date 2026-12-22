@@ -4,7 +4,7 @@
 > Bản đồ dựng lần đầu 2026-12-05 — phần "Đã xong" chỉ ghi các mốc lớn gần đây; lịch sử dài hơn ở `CLAUDE.md`
 > (mục "Project history") và `docs/HANH-TRINH-NHAP-DAO.md`.
 
-**Cập nhật lần cuối:** 2026-12-22 bởi Claude (rà soát trường phái Tử Vi: vá lỗi năm sinh quanh Tết ở cổng lập lá số chính, bỏ câu lặp, sửa "nhàn cung"; ADR-0009)
+**Cập nhật lần cuối:** 2026-12-22 (đêm) bởi Claude (Tử Vi đợt 2: đợt 1 đã gộp và lên máy chủ; câu sách phải hợp lá, lời mở đầu bằng lời thường, bảng độ sáng chép từ ảnh sách; ADR-0010)
 
 ## 🏁 Đích cuối (định nghĩa "về đích")
 1. Mỗi cuốn sách trong kho đi hết bookflow 6 bước và có **bản PDF xuất bản** ghi trong `docs/PUBLISHING-LEDGER.md`.
@@ -21,13 +21,25 @@
 
 ## 🔄 Đang làm — MỐC HIỆN TẠI
 - [ ] **Rà soát và nâng cấp trường phái Tử Vi** (CEO giao 22/12; [báo cáo](design/RA-SOAT-TU-VI-2026-12-22.md),
-      [ADR-0009](decisions/0009-tu-vi-nam-am-lich-moi-cong-va-luat-trinh-bay.md)):
+      [ADR-0009](decisions/0009-tu-vi-nam-am-lich-moi-cong-va-luat-trinh-bay.md),
+      [ADR-0010](decisions/0010-tu-vi-cau-sach-phai-hop-la-va-bang-do-sang-co-nguon.md)):
   - [x] Vá lỗi năm sinh quanh Tết ở cổng `/api/tu-vi/cast` và chín chỗ khác (2,05% ngày sinh từng ra sai Cục);
         tuổi mụ theo âm lịch; bỏ câu lặp giữa các cung (trung vị 6 lần → 2 lần); sửa "Nhân Cung" thành nhàn cung, ghi
-        đúng nguồn; xưng hô theo giới. Nhánh `fix/tu-vi-ra-soat-nam-am-lich` → **chờ CEO cho gộp** (gộp là lên máy chủ)
-  - [ ] Kiểm câu có điều kiện với lá số trước khi hiện (đi cùng trang tinh hoa, ADR-0005, chờ CEO quyết)
-  - [ ] Nhập lại bảng độ sáng của sao từ ảnh quét, có nguồn từng ô, mỗi phái một bảng
-  - [ ] Sổ chung nối thư viện (59 cuốn Tử Vi) với kho ý (7 cuốn đã tách); sửa lô ý còn mang chữ "nhân cung"
+        đúng nguồn; xưng hô theo giới. **Đã gộp (PR #87, `main` = `858a6651`) và đã lên máy chủ 22/12** (deploy tay vì
+        Tailscale máy chủ vẫn đăng xuất; kiểm trong container: sinh 10/02/1950 ra Kỷ Sửu, Kim Tứ Cục)
+  - [x] Câu sách phải hợp lá mới hiện (`engine/tu_vi/khop_la.py`, đọc điều kiện trên chữ, không dùng AI): lá của CEO
+        99 → 84 câu, hết 23 câu lạc; lớp 1 viết lại thành bản đồ lá số bằng lời thường. Nhánh
+        `feat/tu-vi-cau-sach-hop-la` → **chờ CEO cho gộp**
+  - [ ] Đưa trang tinh hoa lên màn hình luận (ADR-0005; CEO đọc 14 trang bản thử rồi quyết; cần luật riêng cho cung
+        Tật Ách và Tử Tức)
+  - [x] Chép hình độ sáng của Toàn Thư (quyển 2, trang in 87) thành `data/tu_vi/do_sang_toan_thu_zh.json`, có test tự
+        kiểm: bảng đang dùng chỉ giống hình 66 ô, khác 95 ô
+  - [ ] **Chờ CEO quyết:** bảng độ sáng mặc định theo sách nào (đề xuất: mỗi phái một bảng; chép tiếp bảng của
+        «Tử Vi Đẩu Số Tân Biên»)
+  - [x] Sổ nối thư viện với kho ý (báo cáo mục 11): 12 bộ trong kho, 8 bộ tới được bài luận
+  - [ ] Nối ba bộ đã tách ý mà chưa tới bài luận (Toàn Thư bản Hán Q1-3-4: 7.056 ý; Tường Tế: 1.259; Nguyệt Đồ: 1.535)
+        sau khi soát trùng; sửa lô ý còn mang chữ "nhân cung"; gộp 12 mục trùng trong danh mục sách
+  - [ ] **Chờ CEO:** đăng nhập lại Tailscale trên máy chủ (từ 18/12 mỗi lần gộp phải deploy tay)
 - [ ] **Nâng cấp kho tri thức theo bài học hs-code-api** ([ADR-0004](decisions/0004-nang-cap-tri-thuc-ghim-nguon.md),
       kế hoạch `docs/design/NANG-CAP-TRI-THUC-2026-12-18.md`). Đi đúng thứ tự, đạt cổng mới sang bước sau:
   - [x] GĐ 1 — Ghim nguồn (PR #82, deploy + đồng bộ máy chủ 20/12: `atom_ghim` 67.503 ý, sổ hạ dấu 3.423 ý,

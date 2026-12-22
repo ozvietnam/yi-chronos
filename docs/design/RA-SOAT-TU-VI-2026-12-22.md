@@ -150,3 +150,90 @@ Thiếu:
 
 Các phép đo trên kho (số câu lặp, độ phủ) cần `data/yi_wiki/wiki.sqlite3`; chạy `render_from_birth` trên một loạt ngày
 sinh rồi đếm `atom_id` trong `lop_3_sach_co`.
+
+---
+
+# Phần bổ sung — đợt 2 (đêm 22/12, [ADR-0010](../decisions/0010-tu-vi-cau-sach-phai-hop-la-va-bang-do-sang-co-nguon.md))
+
+CEO: "Gộp và làm tiếp theo kế hoạch em đưa ra. Dùng lá số của anh test." Đợt 1 (PR #87) đã gộp và đã lên máy chủ; kiểm
+ngay trong container máy chủ: sinh 10/02/1950 ra Kỷ Sửu, Kim Tứ Cục.
+
+## 9. Câu sách phải hợp lá; lời mở đầu bằng lời thường
+
+Đo trên lá của CEO (sinh 05/06/1988 23:30, nam), qua `render_from_birth`:
+
+| Số đo | Trước | Sau |
+|---|---|---|
+| Câu sách hiện dưới các chính tinh | 99 | 84 |
+| Trong đó câu nói về cấu hình sao lá không có | 23 | 0 |
+| Câu nói theo năm, theo vận lẫn vào lá gốc | 2 | 0 |
+| Câu máy chưa rõ (giữ lại) | 3 | 4 |
+| Câu bị gạt khỏi nguồn (không trùng) | — | 40 không hợp lá + 11 tùy vận + 91 câu tổ hợp |
+
+40 lá ngẫu nhiên: trung vị 79,5 câu hiện (49 câu nói đúng cấu hình của lá), gạt 41,5 + 13 câu; số chính tinh bị trống
+câu: trung vị 0, nhiều nhất 2; thời gian một lá trung vị 0,61 giây. Lý do gạt nhiều nhất: câu theo năm/vận, câu nói vị
+trí khác, câu "sao X Hóa Kỵ/Lộc" trong khi Hóa đó đi với sao khác, câu cho tuổi khác.
+
+Lớp 1 cũ là ba dòng thuật ngữ của cụ Thiên Lương. Lớp 1 mới là bản đồ lá số: năm sinh, cung Mệnh, cung Thân, ba cung
+nhìn về Mệnh, Tứ Hóa, đại vận hiện tại, mỗi tên cung có chú nghĩa.
+
+## 10. Bảng độ sáng: bảng đang dùng không trùng hình trong sách
+
+Nguồn: hình 十二宫庙旺落陷图, 紫微斗数全书 quyển 2, trang in 87 (trang 103 của `tuvidauso-zh.pdf`). Xem ảnh 400 dpi,
+chép đủ 84 ô (7 mức × 12 cung) vào `data/tu_vi/do_sang_toan_thu_zh.json`.
+
+| So 14 chính tinh × 12 cung | Số ô |
+|---|---|
+| Bảng đang dùng giống hình | 66 |
+| Khác mức | 95 |
+| — trong đó đảo hẳn sáng ↔ tối | 14 |
+| Hình không ghi, hoặc ghi hai lần | 7 |
+
+- Hình có bảy mức; bảng đang dùng có sáu và dùng chữ "lạc" cho nhiều ô hình ghi "bình hòa" hay "đắc địa".
+- Bảy chỗ bản in có vấn đề (đã ghi trong tệp): cột Mùi chữ 破 ở cả hàng miếu và hàng vượng, không có chữ 杀; cột Tý
+  không có 杀; cột Mùi không có 机; cột Tỵ không có 日 và 巨; cột Thân không có 破. Máy để trống, không đoán.
+- Có ô bảng đang dùng không phái nào đỡ (Tử Vi "hãm" ở Hợi). Có ô khác vì phái khác nhau thật (Tham Lang ở Mão: hình ghi
+  đắc địa; sách Việt quen gọi hãm). Vì vậy **chưa đổi bảng**; chờ CEO chọn bảng theo phái.
+- Trên lá của CEO: 8 trong 14 sao lệch, 3 sao đảo hẳn (Tử Vi và Tham Lang ở Mão, Thiên Cơ ở Dần: đang hiện "lạc", hình
+  ghi vượng / đắc / đắc).
+
+## 11. Sổ nối thư viện với kho ý (Tử Vi)
+
+Kho có 39.143 ý Tử Vi trong 12 bộ. Cột cuối cho biết bộ đó có tới được bài luận của khách không (`SCHOOL_MAP` trong
+`engine/tu_vi/cross_school.py`).
+
+| Bộ trong kho | Sách trong thư viện | Số ý | Phần sách đã tách | Tới bài luận |
+|---|---|---|---|---|
+| `trung-chau-tu-vi-dau-so-2` | Trung Châu Tử Vi Đẩu Số, quyển 2 (Vương Đình Chi) | 13.961 | tr. 5–900 | có |
+| `tuvidauso-zh-q1q3q4` | 紫微斗数全书 bản chữ Hán, quyển 1, 3, 4 | 7.056 | tr. 16–299 | **chưa** |
+| `tu-vi-ham-so` | Tử Vi Hàm Số (Nguyễn Phát Lộc) | 4.398 | tr. 2–238 | có |
+| `tu-vi-dau-so-toan-thu-vu-tai-luc` | Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục dịch) | 3.096 | tr. 3–170 | có |
+| `tu-vi-nghiem-ly-toan-thu-thien-luong` | Tử Vi Nghiệm Lý Toàn Thư (Thiên Lương) | 2.793 | tr. 2–185 | có |
+| `tu-vi-dau-so-toan-thu-zh` | 紫微斗数全书 bản chữ Hán, phú quyển 1 và sao × cung quyển 3 | 1.999 | tr. 16–198 | có |
+| `tuvi-bon-ba-tiktok` | kênh Tử Vi Bôn Ba (98 bài nói) | 1.962 | đủ | có |
+| `nguyet-do-so-menh-tiktok` | kênh Nguyệt Đồ Số Mệnh | 1.535 | đủ | **chưa** (thiếu tên hiển thị) |
+| `tuvifull-tu-vi-dau-so-tuong-te` | Tử Vi Đẩu Số Tường Tế | 1.259 | tr. 1–103 trên 1.378 | **chưa** |
+| `tu-vi-huy-tuan-tiktok` | kênh Huy Tuấn Tử Vi | 1.063 | đủ | có |
+| `tuvi-toan-thu-lht-zh` | 紫微斗数全书 (bản khác) | 15 | 1 trang | chưa |
+| `tu_vi_tianji` | Thiên Kỷ (Nghê Hải Hạ), 169 đoạn nguyên văn | 6 | chờ tách ý | chưa |
+
+Cộng lại: 29.272 ý (75%) nằm trong bộ tới được bài luận; 9.871 ý (25%) đã tách mà chưa tới.
+
+**Danh mục thư viện (`books.json`) lệch với kho:**
+
+- 60 mục Tử Vi, 15.581 trang; 59 mục ghi "bước 1" dù 5 cuốn trong số đó đã vào kho.
+- Khoảng 12 mục trùng nhau: sáu mục "Tử Vi Đẩu Số Toàn Thư 1-1 … 3" và ba mục "Đạo Tạng" ghi 0 trang; Nghiệm Lý có bốn
+  mục; Toàn Thư bản Việt có hai mục. Số đầu sách thật vào khoảng 48.
+- Trung Châu quyển 2 và Hàm Số có trong kho nhưng không có mục trong danh mục. Mục "Tam Hợp Phái quyển 2" cũng 900
+  trang như Trung Châu quyển 2: cần mở tệp xem có phải cùng một cuốn đặt nhầm tên.
+
+**Thứ tự đọc đề xuất** (cổ văn trước, lấp chỗ bài luận đang mỏng; chờ CEO duyệt):
+
+1. Nối `tuvidauso-zh-q1q3q4` vào bài luận sau khi soát trùng với `tu-vi-dau-so-toan-thu-zh`: đây là nguyên văn chữ Hán
+   của sách gốc, đã tách sẵn 7.056 ý.
+2. Tách nốt Tường Tế (mới 103 trên 1.378 trang).
+3. «Cách xem vận hạn hàng năm» (352 trang) và hai cuốn Tứ Hóa của Chiến Nguyễn (134 + 55 trang): phần vận hạn và Tứ Hóa
+   của bài luận đang mỏng nhất.
+4. «Trung Châu Phái Thâm Tạo Giảng Nghĩa» bản chữ Hán (595 trang): đã có kế hoạch dùng cho phần hôn nhân nữ mệnh.
+5. «Tử Vi Đẩu Số Tân Biên» (hai phần): cần cho bảng độ sáng theo cách gọi của sách Việt (mục 10).
+6. «Tử Vi Đẩu Số Phú Giải» (114 trang) và «Tử Vi Hoàn Toàn Khoa Học» tập 1 (380 trang; đã đọc sâu, chưa tách ý).

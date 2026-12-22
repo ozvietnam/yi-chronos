@@ -173,3 +173,84 @@ if __name__ == "__main__":
         print(f"  {s['star']:12s} tại {s['branch']:5s} = {s['level']:8s} ({s['score']:+d})")
     print(f"\nStrongest: {[(s['star'], s['level']) for s in result['strongest']]}")
     print(f"Weakest:   {[(s['star'], s['level']) for s in result['weakest']]}")
+
+
+# ─── Hình trong sách (có nguồn từng ô) ─────────────────────────────────────────
+# Bản chép hình 十二宫庙旺落陷图 của Tử Vi Đẩu Số Toàn Thư, quyển 2 (trang in 87),
+# chép từ ảnh quét 400 dpi ngày 2026-12-22. Bảng `mieu_vuong_ham.json` đang dùng
+# KHÔNG trùng hình này (xem `so_voi_bang_dang_dung`); đổi bảng mặc định là việc
+# chờ CEO quyết, nên ở đây chỉ đọc và so, không thay kết quả luận.
+_HINH_CANDIDATES = [
+    ROOT / "embedded_data/tu_vi/do_sang_toan_thu_zh.json",
+    ROOT / "data/tu_vi/do_sang_toan_thu_zh.json",
+]
+_CHI_MA = {"Tý": "ty", "Sửu": "suu", "Dần": "dan", "Mão": "mao", "Thìn": "thin", "Tỵ": "ti",
+           "Ngọ": "ngo", "Mùi": "mui", "Thân": "than", "Dậu": "dau", "Tuất": "tuat", "Hợi": "hoi"}
+
+
+@lru_cache(maxsize=1)
+def _load_hinh() -> dict:
+    duong = next((p for p in _HINH_CANDIDATES if p.exists()), None)
+    if duong is None:
+        return {}
+    return json.loads(duong.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def _bang_theo_hinh() -> dict:
+    """{sao: {mã chi: tên mức}} dựng từ hình. Ô bản in ghi hai lần hoặc không ghi thì bỏ trống."""
+    d = _load_hinh()
+    if not d:
+        return {}
+    ten_muc = {m["ma"]: m["ten"] for m in d["muc"]}
+    chu = d["chu_viet_tat"]
+    chinh = set(d["chinh_tinh"])
+    bo = {(g["sao"], g["chi"]) for g in d.get("ghi_chu_ban_in", [])}
+    bang: dict = {}
+    for ma_muc, cot in d["hinh"].items():
+        for chi, cac_chu in cot.items():
+            for c in cac_chu:
+                sao = chu.get(c)
+                if sao in chinh and (sao, chi) not in bo:
+                    bang.setdefault(sao, {})[chi] = ten_muc[ma_muc]
+    return bang
+
+
+def muc_theo_hinh(star: str, branch: str) -> str | None:
+    """Mức sáng của sao ở cung theo hình trong Toàn Thư; None khi hình không ghi (hoặc ghi hai lần)."""
+    return _bang_theo_hinh().get(star, {}).get(_CHI_MA.get(branch, branch))
+
+
+def nguon_hinh() -> dict:
+    """Nơi lấy hình (sách, trang in, trang tệp, cách chép) để hiện kèm khi cần dẫn nguồn."""
+    return dict(_load_hinh().get("nguon", {}))
+
+
+def _nhom(muc: str | None) -> str:
+    if muc in ("miếu", "vượng", "đắc"):
+        return "sang"
+    if muc in ("hãm", "lạc", "bất đắc"):
+        return "toi"
+    return "giua"
+
+
+def so_voi_bang_dang_dung() -> dict:
+    """So bảng đang dùng với hình trong sách, từng ô (14 sao × 12 cung).
+
+    Trả về số ô giống, khác, hình không ghi, và danh sách ô đảo hẳn sáng ↔ tối.
+    """
+    cu = _load_table().get("table", {})
+    giong = khac = khong_ghi = 0
+    dao: list[dict] = []
+    for sao, hang in cu.items():
+        for chi, muc_cu in hang.items():
+            muc_hinh = muc_theo_hinh(sao, chi)
+            if muc_hinh is None:
+                khong_ghi += 1
+            elif muc_hinh == muc_cu:
+                giong += 1
+            else:
+                khac += 1
+                if {_nhom(muc_cu), _nhom(muc_hinh)} == {"sang", "toi"}:
+                    dao.append({"sao": sao, "chi": chi, "dang_dung": muc_cu, "hinh": muc_hinh})
+    return {"giong": giong, "khac": khac, "hinh_khong_ghi": khong_ghi, "dao_sang_toi": dao}
