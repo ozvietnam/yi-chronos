@@ -101,3 +101,116 @@ def test_hop_trang_va_lenh_hop_ghi_tep_theo_so_trang_sach(tmp_path):
     assert p["so"]["da_sua"] == 1 and p["so"]["sua_bang"] == 1 and p["so"]["chua_ro"] == 0
     bc = json.loads((tmp_path / "bao_cao_hop.json").read_text(encoding="utf-8"))
     assert bc["tong"]["trang"] == 1 and bc["tong"]["thieu_may"] == [119]
+
+
+# ───────────────────────── sách tiếng Việt: so theo từ, bỏ phiếu bằng kho chữ ─────────────────────────
+KHO = m.dem_kho_chu(["Sao Thái Âm gặp Kình Dương Đà La thì nhân ly tài tán."] * 6 + ["Hỏa khắc kim, thủy khắc hỏa, bàn về sao Hóa Kỵ."] * 6
+                    + ["Kinh sách xưa viết rằng chỗ này phải đọc cho kỹ."] * 30)
+
+
+def test_viet_ben_kia_ra_chu_hop_ngu_canh_thi_sua_ban_nen():
+    chu, lech = m.so_hai_may_viet("Sao Thái Âm gặp Kinh Dương Đà La", "Sao Thái Âm gặp Kình Dương Đà La", KHO)
+    assert [x["phieu"] for x in lech] == ["kia"]  # "Kinh" là chữ có thật, nhưng "gặp kình" / "kình dương" mới là cặp sách hay viết
+    assert chu == "Sao Thái Âm gặp Kình Dương Đà La"
+
+
+def test_viet_ban_nen_dung_thi_giu_nguyen():
+    chu, lech = m.so_hai_may_viet("thủy khắc hỏa, bàn về sao", "thủy khắc hóa, bàn về sao", KHO)
+    assert [x["phieu"] for x in lech] == ["nen"]
+    assert chu == "thủy khắc hỏa, bàn về sao"
+
+
+def test_viet_chu_khong_co_trong_kho_thi_thua():
+    chu, lech = m.so_hai_may_viet("nhân ly tài tánn.", "nhân ly tài tán.", KHO)
+    assert [(x["nen"], x["kia"], x["phieu"]) for x in lech] == [("tánn.", "tán.", "kia")]
+    assert chu == "nhân ly tài tán."
+
+
+def test_viet_lech_ve_con_so_thi_khong_doan():
+    chu, lech = m.so_hai_may_viet("gặp Kình Dương năm 12 tuổi", "gặp Kình Dương năm 72 tuổi", KHO)
+    assert [x["phieu"] for x in lech] == ["chua_ro"]
+    assert "12" in chu  # giữ bản nền, gắn cờ cho người xem ảnh
+
+
+def test_viet_chi_lech_dau_cau_chu_hoa_cho_ngat_thi_bo_qua():
+    chu, lech = m.so_hai_may_viet("*Âm Dương lạc hãm,\nthêm Hình Kỵ", "* âm dương lạc hãm thêm Hình Kỵ.", KHO)
+    assert lech == []
+    assert chu == "*Âm Dương lạc hãm,\nthêm Hình Kỵ"
+
+
+def test_viet_khong_co_kho_chu_hoac_thua_thieu_chu_thi_gan_co():
+    _, lech = m.so_hai_may_viet("gặp Kinh Dương", "gặp Kình Dương", None)
+    assert [x["phieu"] for x in lech] == ["chua_ro"]
+    chu, lech = m.so_hai_may_viet("Sao Thái Âm gặp Dương", "Sao Thái Âm gặp Kình Dương", KHO)
+    assert [x["phieu"] for x in lech] == ["chua_ro"] and chu == "Sao Thái Âm gặp Dương"
+
+
+SAO_THU = ["Tử Vi", "Thiên Cơ", "Thái Dương", "Vũ Khúc", "Thiên Đồng", "Liêm Trinh", "Thiên Phủ", "Thái Âm", "Tham Lang", "Cự Môn", "Thiên Tướng",
+           "Thiên Lương", "Thất Sát", "Phá Quân", "Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh", "Văn Xương", "Văn Khúc", "Tả Phù", "Hữu Bật"]
+
+
+def test_bo_so_trang_va_ten_sach_chay_dau_trang_ke_ca_khi_may_doc_sai_dau():
+    trang_sach = {n: f"{n - 1}\nTỬ VI TINH {'ĐIỀN' if n % 3 == 0 else 'ĐIỂN'}\nBàn về sao {SAO_THU[n]}.\nHết phần {SAO_THU[n]}" for n in range(2, 22)}
+    ra = m.bo_dau_cuoi_trang(trang_sach)
+    assert ra[5] == ("Bàn về sao Liêm Trinh.\nHết phần Liêm Trinh", 4)
+    assert all("TINH" not in chu for chu, _ in ra.values())  # cả dạng đọc sai dấu cũng bị bỏ
+    assert [so for _, so in ra.values()] == list(range(1, 21))
+
+
+def test_khong_bo_nham_dong_than_trang_chi_gap_mot_lan():
+    trang_sach = {n: f"Luận về sao {SAO_THU[n]}\n{SAO_THU[n]} thuộc hành gì.\n{n}" for n in range(1, 13)}
+    ra = m.bo_dau_cuoi_trang(trang_sach)
+    assert ra[3] == ("Luận về sao Vũ Khúc\nVũ Khúc thuộc hành gì.", 3)
+    # dòng chỉ khác nhau ở con số mà lặp ở đầu hầu hết các trang ("Chương 3", "Chương 5"…) thì đúng là đầu trang: bị bỏ
+    lap = m.bo_dau_cuoi_trang({n: f"Quyển thượng trang {n}\nBàn về sao {SAO_THU[n]}." for n in range(1, 13)})
+    assert lap[3] == ("Bàn về sao Vũ Khúc.", None)
+
+
+def test_lenh_hop_viet_ghi_trang_va_giu_trang_chi_mot_may_doc_duoc(tmp_path):
+    tho = tmp_path / "tho"
+    tho.mkdir()
+    for n in range(1, 7):
+        than = f"{n}\nSÁCH THỬ\nSao Thái Âm gặp Kình Dương Đà La thì nhân ly tài tán.\nRiêng trang {n}."
+        (tho / f"t{n:04d}.vision.json").write_text(json.dumps({"chu": than}, ensure_ascii=False), encoding="utf-8")
+        if n != 4:  # trang 4 Document AI không đọc được
+            (tho / f"t{n:04d}.docai.json").write_text(json.dumps({"chu": than.replace("Kình", "Kinh") if n == 2 else than}, ensure_ascii=False), encoding="utf-8")
+    kho = tmp_path / "kho.json"
+    kho.write_text(json.dumps(KHO, ensure_ascii=False), encoding="utf-8")
+
+    class A:
+        ra, ngon, kho_chu = tmp_path, "vi", kho
+
+    assert m.lenh_hop(A) == 0
+    dong = [json.loads(d) for d in (tmp_path / "trang.jsonl").read_text(encoding="utf-8").split("\n") if d]
+    assert [d["trang_pdf"] for d in dong] == [1, 2, 3, 4, 5, 6]
+    assert [d["nguon"] for d in dong] == ["gg2may", "gg2may", "gg2may", "gg1may", "gg2may", "gg2may"]
+    assert dong[1]["chu"].startswith("Sao Thái Âm gặp Kình Dương") and dong[1]["trang_in"] == 2  # đã sửa theo phiếu, đã bỏ đầu trang
+    p2 = json.loads((tmp_path / "viet" / "p0002.json").read_text(encoding="utf-8"))
+    assert p2["so"]["da_sua"] == 1 and p2["doan"][0]["vi"].startswith("Sao Thái Âm")
+    bc = json.loads((tmp_path / "bao_cao_hop.json").read_text(encoding="utf-8"))["tong"]
+    assert bc["trang"] == 6 and bc["thieu_may"] == [4] and bc["da_sua"] == 1 and bc["co_kho_chu"] is True
+
+
+def test_lenh_kho_chu_dem_chu_va_cap_chu_tu_trang_jsonl(tmp_path):
+    f = tmp_path / "trang.jsonl"
+    f.write_text("\n".join(json.dumps({"trang_pdf": i, "chu": "Thái Âm miếu địa.\u2028Thái Âm hãm địa"}, ensure_ascii=False) for i in range(3)) + "\n", encoding="utf-8")
+
+    class A:
+        tu, ra = [f], tmp_path / "kho" / "kho.json"
+
+    assert m.lenh_kho_chu(A) == 0  # dấu ngắt dòng lạ (U+2028) nằm trong chữ không được làm vỡ việc đọc tệp
+    kho = json.loads(A.ra.read_text(encoding="utf-8"))
+    assert kho["mot"]["thái"] == 6 and kho["hai"]["thái âm"] == 6 and "địa" in kho["mot"]
+
+
+def test_lo_hong_thi_doc_lai_tung_trang_de_cuu_trang_lanh(tmp_path):
+    lenh = tmp_path / "may_gia.py"  # máy giả: hỏng khi lô có trang 3, kể cả khi đọc riêng trang 3
+    lenh.write_text("#!/usr/bin/env python3\nimport json, sys\na = sys.argv\ndau, cuoi = (int(x) for x in a[a.index('--trang') + 1].split('-'))\n"
+                    "if dau <= 3 <= cuoi:\n    sys.exit('KeyError: endIndex')\n"
+                    "json.dump({str(p): {'chu': f'trang {p}', 'khoi': []} for p in range(dau, cuoi + 1)}, open(a[a.index('--ra') + 1], 'w'))\n", encoding="utf-8")
+    lenh.chmod(0o755)
+    tho = tmp_path / "tho"
+    tho.mkdir()
+    ket = m.doc_lo(tmp_path / "sach.pdf", 1, 5, "vision", tho, "thu", str(lenh), "vi")
+    assert sorted(f.name for f in tho.iterdir()) == ["t0001.vision.json", "t0002.vision.json", "t0004.vision.json", "t0005.vision.json"]
+    assert ket.count("HỎNG") == 1 and "3-3" in ket

@@ -1,0 +1,6226 @@
+{
+ "_ghi_chu": "Máy rút từ sách song ngữ bằng cách đếm cùng xuất hiện (scripts/tu_dien_tu_vi.py song-ngu). Chưa người duyệt. `tu_kiem`: am_khop = âm từng chữ trùng âm mà các cặp khác bỏ phiếu; am_lech = ghép lệch hoặc sách dịch nghĩa; it_doi_chung = chưa đủ cặp khác để kiểm. `loai`: tu = một thuật ngữ; ghep = ghép từ cặp ngắn hơn; cum = cụm có động từ; manh_cau = mảnh câu. Dùng làm từ điển thì lấy loai = tu và tu_kiem = am_khop. `doi_chieu_tu_dien` so với cặp đã có trong engine/yi_lexicon/tu_dien_thuan_viet.json.",
+ "so_cap_doan": {
+  "tvdstt2": 2313,
+  "tu-vi-dai-toan": 378,
+  "tuvidausotoanthu-ban-full-dich": 1988,
+  "tu-van-tien-sinh-luan-tinh-tinh-dieu-1": 763,
+  "dau-so-tinh-thanh-phan-1-tap-1": 1372,
+  "tu-vi-dau-so-menh-van-phan-tich-tu-tang-sinh-4-2-2019-30-tet-ky-hoi-thien-hoa-dong-nhan-done": 872
+ },
+ "doi_chieu": {
+  "khop": 27,
+  "khac": 1
+ },
+ "tu_kiem": {
+  "am_khop": 259,
+  "it_doi_chung": 68,
+  "am_lech": 59
+ },
+ "loai": {
+  "tu": 203,
+  "manh_cau": 125,
+  "ghep": 46,
+  "cum": 12
+ },
+ "so_tu_chac": 128,
+ "am_tung_chu": {
+  "天": {
+   "am": "thiên",
+   "so_cap": 50,
+   "phieu": {
+    "thiên": 1150
+   }
+  },
+  "化": {
+   "am": "hóa",
+   "so_cap": 44,
+   "phieu": {
+    "hóa": 1641
+   }
+  },
+  "同": {
+   "am": "đồng",
+   "so_cap": 32,
+   "phieu": {
+    "đồng": 394
+   }
+  },
+  "禄": {
+   "am": "lộc",
+   "so_cap": 25,
+   "phieu": {
+    "lộc": 998
+   }
+  },
+  "曲": {
+   "am": "khúc",
+   "so_cap": 25,
+   "phieu": {
+    "khúc": 699
+   }
+  },
+  "太": {
+   "am": "thái",
+   "so_cap": 24,
+   "phieu": {
+    "thái": 575
+   }
+  },
+  "廉": {
+   "am": "liêm",
+   "so_cap": 21,
+   "phieu": {
+    "liêm": 394
+   }
+  },
+  "阴": {
+   "am": "âm",
+   "so_cap": 19,
+   "phieu": {
+    "âm": 331
+   }
+  },
+  "贪": {
+   "am": "tham",
+   "so_cap": 17,
+   "phieu": {
+    "tham": 335
+   }
+  },
+  "宫": {
+   "am": "cung",
+   "so_cap": 17,
+   "phieu": {
+    "cung": 182
+   }
+  },
+  "武": {
+   "am": "vũ",
+   "so_cap": 16,
+   "phieu": {
+    "vũ": 339
+   }
+  },
+  "机": {
+   "am": "cơ",
+   "so_cap": 15,
+   "phieu": {
+    "cơ": 273
+   }
+  },
+  "入": {
+   "am": "nhập",
+   "so_cap": 15,
+   "phieu": {
+    "nhập": 418
+   }
+  },
+  "阳": {
+   "am": "dương",
+   "so_cap": 14,
+   "phieu": {
+    "dương": 293
+   }
+  },
+  "破": {
+   "am": "phá",
+   "so_cap": 14,
+   "phieu": {
+    "phá": 284
+   }
+  },
+  "加": {
+   "am": "gia",
+   "so_cap": 13,
+   "phieu": {
+    "gia": 91
+   }
+  },
+  "会": {
+   "am": "hội",
+   "so_cap": 13,
+   "phieu": {
+    "hội": 91
+   }
+  },
+  "紫": {
+   "am": "tử",
+   "so_cap": 12,
+   "phieu": {
+    "tử": 316
+   }
+  },
+  "贞": {
+   "am": "trinh",
+   "so_cap": 12,
+   "phieu": {
+    "trinh": 300
+   }
+  },
+  "巨": {
+   "am": "cự",
+   "so_cap": 12,
+   "phieu": {
+    "cự": 255
+   }
+  },
+  "梁": {
+   "am": "lương",
+   "so_cap": 12,
+   "phieu": {
+    "lương": 230
+   }
+  },
+  "权": {
+   "am": "quyền",
+   "so_cap": 11,
+   "phieu": {
+    "quyền": 440
+   }
+  },
+  "劫": {
+   "am": "kiếp",
+   "so_cap": 10,
+   "phieu": {
+    "kiếp": 257
+   }
+  },
+  "在": {
+   "am": "tại",
+   "so_cap": 10,
+   "phieu": {
+    "tại": 127
+   }
+  },
+  "狼": {
+   "am": "lang",
+   "so_cap": 9,
+   "phieu": {
+    "lang": 260
+   }
+  },
+  "昌": {
+   "am": "xương",
+   "so_cap": 9,
+   "phieu": {
+    "xương": 349
+   }
+  },
+  "空": {
+   "am": "không",
+   "so_cap": 9,
+   "phieu": {
+    "không": 246
+   }
+  },
+  "军": {
+   "am": "quân",
+   "so_cap": 9,
+   "phieu": {
+    "quân": 198
+   }
+  },
+  "杀": {
+   "am": "sát",
+   "so_cap": 9,
+   "phieu": {
+    "sát": 243
+   }
+  },
+  "府": {
+   "am": "phủ",
+   "so_cap": 9,
+   "phieu": {
+    "phủ": 177
+   }
+  },
+  "命": {
+   "am": "mệnh",
+   "so_cap": 9,
+   "phieu": {
+    "mệnh": 139
+   }
+  },
+  "为": {
+   "am": "là",
+   "so_cap": 9,
+   "phieu": {
+    "là": 64
+   }
+  },
+  "微": {
+   "am": "vi",
+   "so_cap": 8,
+   "phieu": {
+    "vi": 291
+   }
+  },
+  "科": {
+   "am": "khoa",
+   "so_cap": 8,
+   "phieu": {
+    "khoa": 341
+   }
+  },
+  "煞": {
+   "am": "sát",
+   "so_cap": 7,
+   "phieu": {
+    "sát": 260
+   }
+  },
+  "铃": {
+   "am": "linh",
+   "so_cap": 7,
+   "phieu": {
+    "linh": 203
+   }
+  },
+  "星": {
+   "am": "tinh",
+   "so_cap": 7,
+   "phieu": {
+    "tinh": 106
+   }
+  },
+  "四": {
+   "am": "tứ",
+   "so_cap": 6,
+   "phieu": {
+    "tứ": 419
+   }
+  },
+  "羊": {
+   "am": "dương",
+   "so_cap": 6,
+   "phieu": {
+    "dương": 168
+   }
+  },
+  "刑": {
+   "am": "hình",
+   "so_cap": 6,
+   "phieu": {
+    "hình": 121
+   }
+  },
+  "月": {
+   "am": "nguyệt",
+   "so_cap": 6,
+   "phieu": {
+    "nguyệt": 100
+   }
+  },
+  "门": {
+   "am": "môn",
+   "so_cap": 5,
+   "phieu": {
+    "môn": 195
+   }
+  },
+  "兄": {
+   "am": "huynh",
+   "so_cap": 5,
+   "phieu": {
+    "huynh": 174
+   }
+  },
+  "左": {
+   "am": "tả",
+   "so_cap": 5,
+   "phieu": {
+    "tả": 202
+   }
+  },
+  "右": {
+   "am": "hữu",
+   "so_cap": 5,
+   "phieu": {
+    "hữu": 202
+   }
+  },
+  "七": {
+   "am": "thất",
+   "so_cap": 5,
+   "phieu": {
+    "thất": 165
+   }
+  },
+  "火": {
+   "am": "hỏa",
+   "so_cap": 5,
+   "phieu": {
+    "hỏa": 137
+   }
+  },
+  "相": {
+   "am": "tướng",
+   "so_cap": 5,
+   "phieu": {
+    "tướng": 111
+   }
+  },
+  "主": {
+   "am": "chủ",
+   "so_cap": 5,
+   "phieu": {
+    "chủ": 41
+   }
+  },
+  "忌": {
+   "am": "kỵ",
+   "so_cap": 5,
+   "phieu": {
+    "kỵ": 40
+   }
+  },
+  "官": {
+   "am": "quan",
+   "so_cap": 4,
+   "phieu": {
+    "quan": 206
+   }
+  },
+  "福": {
+   "am": "phúc",
+   "so_cap": 4,
+   "phieu": {
+    "phúc": 146
+   }
+  },
+  "德": {
+   "am": "đức",
+   "so_cap": 4,
+   "phieu": {
+    "đức": 134
+   }
+  },
+  "陀": {
+   "am": "đà",
+   "so_cap": 4,
+   "phieu": {
+    "đà": 122
+   }
+  },
+  "钺": {
+   "am": "việt",
+   "so_cap": 4,
+   "phieu": {
+    "việt": 158
+   }
+  },
+  "财": {
+   "am": "tài",
+   "so_cap": 4,
+   "phieu": {
+    "tài": 69
+   }
+  },
+  "耗": {
+   "am": "hao",
+   "so_cap": 4,
+   "phieu": {
+    "hao": 31
+   }
+  },
+  "擎": {
+   "am": "kình",
+   "so_cap": 3,
+   "phieu": {
+    "kình": 141
+   }
+  },
+  "魁": {
+   "am": "khôi",
+   "so_cap": 3,
+   "phieu": {
+    "khôi": 126
+   }
+  },
+  "而": {
+   "am": "nhi",
+   "so_cap": 3,
+   "phieu": {
+    "nhi": 32
+   }
+  },
+  "凶": {
+   "am": "hung",
+   "so_cap": 3,
+   "phieu": {
+    "hung": 30
+   }
+  },
+  "照": {
+   "am": "chiếu",
+   "so_cap": 3,
+   "phieu": {
+    "chiếu": 23
+   }
+  },
+  "居": {
+   "am": "cư",
+   "so_cap": 3,
+   "phieu": {
+    "cư": 16
+   }
+  },
+  "疾": {
+   "am": "tật",
+   "so_cap": 2,
+   "phieu": {
+    "tật": 187
+   }
+  },
+  "存": {
+   "am": "tồn",
+   "so_cap": 2,
+   "phieu": {
+    "tồn": 163
+   }
+  },
+  "弟": {
+   "am": "đệ",
+   "so_cap": 2,
+   "phieu": {
+    "đệ": 144
+   }
+  },
+  "罗": {
+   "am": "la",
+   "so_cap": 2,
+   "phieu": {
+    "la": 102
+   }
+  },
+  "文": {
+   "am": "văn",
+   "so_cap": 2,
+   "phieu": {
+    "văn": 170
+   }
+  },
+  "奴": {
+   "am": "nô",
+   "so_cap": 2,
+   "phieu": {
+    "nô": 77
+   }
+  },
+  "仆": {
+   "am": "bộc",
+   "so_cap": 2,
+   "phieu": {
+    "bộc": 77
+   }
+  },
+  "日": {
+   "am": "nhật",
+   "so_cap": 2,
+   "phieu": {
+    "nhật": 60
+   }
+  },
+  "红": {
+   "am": "hồng",
+   "so_cap": 2,
+   "phieu": {
+    "hồng": 47
+   }
+  },
+  "鸾": {
+   "am": "loan",
+   "so_cap": 2,
+   "phieu": {
+    "loan": 47
+   }
+  },
+  "喜": {
+   "am": "hỉ",
+   "so_cap": 2,
+   "phieu": {
+    "hỉ": 36
+   }
+  },
+  "哭": {
+   "am": "khốc",
+   "so_cap": 2,
+   "phieu": {
+    "khốc": 26
+   }
+  },
+  "虚": {
+   "am": "hư",
+   "so_cap": 2,
+   "phieu": {
+    "hư": 25
+   }
+  },
+  "寡": {
+   "am": "quả",
+   "so_cap": 2,
+   "phieu": {
+    "quả": 24
+   }
+  },
+  "宿": {
+   "am": "tú",
+   "so_cap": 2,
+   "phieu": {
+    "tú": 24
+   }
+  },
+  "孤": {
+   "am": "cô",
+   "so_cap": 2,
+   "phieu": {
+    "cô": 24
+   }
+  },
+  "辰": {
+   "am": "thần",
+   "so_cap": 2,
+   "phieu": {
+    "thần": 24
+   }
+  },
+  "庙": {
+   "am": "miếu",
+   "so_cap": 2,
+   "phieu": {
+    "miếu": 22
+   }
+  },
+  "旺": {
+   "am": "vượng",
+   "so_cap": 2,
+   "phieu": {
+    "vượng": 22
+   }
+  },
+  "台": {
+   "am": "thai",
+   "so_cap": 2,
+   "phieu": {
+    "thai": 22
+   }
+  },
+  "辅": {
+   "am": "phụ",
+   "so_cap": 2,
+   "phieu": {
+    "phụ": 22
+   }
+  },
+  "巫": {
+   "am": "vu",
+   "so_cap": 2,
+   "phieu": {
+    "vu": 21
+   }
+  },
+  "龙": {
+   "am": "long",
+   "so_cap": 2,
+   "phieu": {
+    "long": 21
+   }
+  },
+  "池": {
+   "am": "trì",
+   "so_cap": 2,
+   "phieu": {
+    "trì": 21
+   }
+  },
+  "凤": {
+   "am": "phượng",
+   "so_cap": 2,
+   "phieu": {
+    "phượng": 20
+   }
+  },
+  "阁": {
+   "am": "các",
+   "so_cap": 2,
+   "phieu": {
+    "các": 20
+   }
+  },
+  "时": {
+   "am": "thời",
+   "so_cap": 2,
+   "phieu": {
+    "thời": 22
+   }
+  },
+  "或": {
+   "am": "hoặc",
+   "so_cap": 2,
+   "phieu": {
+    "hoặc": 15
+   }
+  },
+  "象": {
+   "am": "tượng",
+   "so_cap": 2,
+   "phieu": {
+    "tượng": 16
+   }
+  },
+  "原": {
+   "am": "nguyên",
+   "so_cap": 2,
+   "phieu": {
+    "nguyên": 13
+   }
+  },
+  "守": {
+   "am": "thủ",
+   "so_cap": 2,
+   "phieu": {
+    "thủ": 14
+   }
+  },
+  "夹": {
+   "am": "giáp",
+   "so_cap": 2,
+   "phieu": {
+    "giáp": 11
+   }
+  },
+  "厄": {
+   "am": "ách",
+   "so_cap": 1,
+   "phieu": {
+    "ách": 173
+   }
+  },
+  "岁": {
+   "am": "tuế",
+   "so_cap": 1,
+   "phieu": {
+    "tuế": 44
+   }
+  },
+  "河": {
+   "am": "hà",
+   "so_cap": 1,
+   "phieu": {
+    "hà": 14
+   }
+  },
+  "洛": {
+   "am": "lạc",
+   "so_cap": 1,
+   "phieu": {
+    "lạc": 14
+   }
+  },
+  "之": {
+   "am": "tính",
+   "so_cap": 1,
+   "phieu": {
+    "tính": 14
+   }
+  },
+  "性": {
+   "am": "chất",
+   "so_cap": 1,
+   "phieu": {
+    "chất": 14
+   }
+  },
+  "田": {
+   "am": "điền",
+   "so_cap": 1,
+   "phieu": {
+    "điền": 13
+   }
+  },
+  "吉": {
+   "am": "cát",
+   "so_cap": 1,
+   "phieu": {
+    "cát": 8
+   }
+  },
+  "大": {
+   "am": "đại",
+   "so_cap": 1,
+   "phieu": {
+    "đại": 7
+   }
+  },
+  "禅": {
+   "am": "thiền",
+   "so_cap": 1,
+   "phieu": {
+    "thiền": 6
+   }
+  },
+  "师": {
+   "am": "sư",
+   "so_cap": 1,
+   "phieu": {
+    "sư": 6
+   }
+  },
+  "陷": {
+   "am": "hãm",
+   "so_cap": 1,
+   "phieu": {
+    "hãm": 5
+   }
+  },
+  "冲": {
+   "am": "xung",
+   "so_cap": 1,
+   "phieu": {
+    "xung": 5
+   }
+  },
+  "流": {
+   "am": "lưu",
+   "so_cap": 1,
+   "phieu": {
+    "lưu": 5
+   }
+  }
+ },
+ "cap": [
+  {
+   "han": "化禄",
+   "han_viet": "Hóa Lộc",
+   "cung_gap": 280,
+   "do_chat": 0.56,
+   "so_lan_han": 667,
+   "so_lan_viet": 333,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 18
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "紫微",
+   "han_viet": "Tử Vi",
+   "cung_gap": 235,
+   "do_chat": 0.506,
+   "so_lan_han": 615,
+   "so_lan_viet": 314,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 26
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "夫妻",
+   "han_viet": "Phu thê",
+   "cung_gap": 208,
+   "do_chat": 0.509,
+   "so_lan_han": 546,
+   "so_lan_viet": 272,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 149
+   }
+  },
+  {
+   "han": "财帛",
+   "han_viet": "Tài Bạch",
+   "cung_gap": 204,
+   "do_chat": 0.658,
+   "so_lan_han": 380,
+   "so_lan_viet": 240,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 244
+   }
+  },
+  {
+   "han": "武曲",
+   "han_viet": "Vũ Khúc",
+   "cung_gap": 195,
+   "do_chat": 0.637,
+   "so_lan_han": 378,
+   "so_lan_viet": 234,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 64
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "化权",
+   "han_viet": "Hóa Quyền",
+   "cung_gap": 191,
+   "do_chat": 0.632,
+   "so_lan_han": 385,
+   "so_lan_viet": 219,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 64
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "父母",
+   "han_viet": "Phụ mẫu",
+   "cung_gap": 190,
+   "do_chat": 0.545,
+   "so_lan_han": 473,
+   "so_lan_viet": 224,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 32
+   }
+  },
+  {
+   "han": "四化",
+   "han_viet": "Tứ Hóa",
+   "cung_gap": 190,
+   "do_chat": 0.58,
+   "so_lan_han": 432,
+   "so_lan_viet": 223,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 129
+   }
+  },
+  {
+   "han": "太阳",
+   "han_viet": "Thái Dương",
+   "cung_gap": 181,
+   "do_chat": 0.736,
+   "so_lan_han": 273,
+   "so_lan_viet": 219,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 102
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "贪狼",
+   "han_viet": "Tham Lang",
+   "cung_gap": 178,
+   "do_chat": 0.743,
+   "so_lan_han": 246,
+   "so_lan_viet": 233,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 73
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "廉贞",
+   "han_viet": "Liêm Trinh",
+   "cung_gap": 177,
+   "do_chat": 0.765,
+   "so_lan_han": 240,
+   "so_lan_viet": 223,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 84
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "疾厄",
+   "han_viet": "Tật ách",
+   "cung_gap": 173,
+   "do_chat": 0.631,
+   "so_lan_han": 326,
+   "so_lan_viet": 222,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 55
+   }
+  },
+  {
+   "han": "四煞",
+   "han_viet": "Tứ Sát",
+   "cung_gap": 172,
+   "do_chat": 0.829,
+   "so_lan_han": 235,
+   "so_lan_viet": 180,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 18
+   }
+  },
+  {
+   "han": "化科",
+   "han_viet": "Hóa Khoa",
+   "cung_gap": 169,
+   "do_chat": 0.617,
+   "so_lan_han": 357,
+   "so_lan_viet": 191,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 223
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "太阴",
+   "han_viet": "Thái Âm",
+   "cung_gap": 167,
+   "do_chat": 0.728,
+   "so_lan_han": 256,
+   "so_lan_viet": 203,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 55
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "昌曲",
+   "han_viet": "Xương Khúc",
+   "cung_gap": 161,
+   "do_chat": 0.571,
+   "so_lan_han": 355,
+   "so_lan_viet": 209,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 55
+   }
+  },
+  {
+   "han": "官禄",
+   "han_viet": "Quan Lộc",
+   "cung_gap": 160,
+   "do_chat": 0.641,
+   "so_lan_han": 253,
+   "so_lan_viet": 246,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 239
+   }
+  },
+  {
+   "han": "空劫",
+   "han_viet": "Không Kiếp",
+   "cung_gap": 154,
+   "do_chat": 0.569,
+   "so_lan_han": 313,
+   "so_lan_viet": 228,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 55
+   }
+  },
+  {
+   "han": "禄存",
+   "han_viet": "Lộc Tồn",
+   "cung_gap": 151,
+   "do_chat": 0.706,
+   "so_lan_han": 236,
+   "so_lan_viet": 192,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 55
+   }
+  },
+  {
+   "han": "田宅",
+   "han_viet": "Điền trạch",
+   "cung_gap": 147,
+   "do_chat": 0.62,
+   "so_lan_han": 292,
+   "so_lan_viet": 182,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 32
+   }
+  },
+  {
+   "han": "天机",
+   "han_viet": "Thiên Cơ",
+   "cung_gap": 146,
+   "do_chat": 0.741,
+   "so_lan_han": 210,
+   "so_lan_viet": 184,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 118
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "巨门",
+   "han_viet": "Cự Môn",
+   "cung_gap": 145,
+   "do_chat": 0.67,
+   "so_lan_han": 234,
+   "so_lan_viet": 199,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 55
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "子女",
+   "han_viet": "Tử Tức",
+   "cung_gap": 138,
+   "do_chat": 0.544,
+   "so_lan_han": 346,
+   "so_lan_viet": 161,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 222
+   }
+  },
+  {
+   "han": "化禄入",
+   "han_viet": "Hóa Lộc nhập",
+   "cung_gap": 138,
+   "do_chat": 0.627,
+   "so_lan_han": 279,
+   "so_lan_viet": 161,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 248
+   }
+  },
+  {
+   "han": "兄弟",
+   "han_viet": "Huynh đệ",
+   "cung_gap": 135,
+   "do_chat": 0.528,
+   "so_lan_han": 346,
+   "so_lan_viet": 165,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 26
+   }
+  },
+  {
+   "han": "左右",
+   "han_viet": "Tả Hữu",
+   "cung_gap": 128,
+   "do_chat": 0.5,
+   "so_lan_han": 360,
+   "so_lan_viet": 152,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 55
+   }
+  },
+  {
+   "han": "天梁",
+   "han_viet": "Thiên Lương",
+   "cung_gap": 124,
+   "do_chat": 0.611,
+   "so_lan_han": 248,
+   "so_lan_viet": 158,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 102
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "破军",
+   "han_viet": "Phá Quân",
+   "cung_gap": 123,
+   "do_chat": 0.737,
+   "so_lan_han": 178,
+   "so_lan_viet": 156,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 84
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "天同",
+   "han_viet": "Thiên Đồng",
+   "cung_gap": 123,
+   "do_chat": 0.575,
+   "so_lan_han": 270,
+   "so_lan_viet": 158,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 117
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "七杀",
+   "han_viet": "Thất Sát",
+   "cung_gap": 121,
+   "do_chat": 0.693,
+   "so_lan_han": 185,
+   "so_lan_viet": 164,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 55
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "擎羊",
+   "han_viet": "Kình Dương",
+   "cung_gap": 116,
+   "do_chat": 0.513,
+   "so_lan_han": 302,
+   "so_lan_viet": 150,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 192
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "例如",
+   "han_viet": "Ví dụ",
+   "cung_gap": 114,
+   "do_chat": 0.547,
+   "so_lan_han": 242,
+   "so_lan_viet": 175,
+   "tu_kiem": "it_doi_chung",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 222
+   }
+  },
+  {
+   "han": "天府",
+   "han_viet": "Thiên Phủ",
+   "cung_gap": 112,
+   "do_chat": 0.602,
+   "so_lan_han": 211,
+   "so_lan_viet": 161,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 125
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "福德",
+   "han_viet": "Phúc Đức",
+   "cung_gap": 107,
+   "do_chat": 0.546,
+   "so_lan_han": 255,
+   "so_lan_viet": 137,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 32
+   }
+  },
+  {
+   "han": "迁移",
+   "han_viet": "Thiên Di",
+   "cung_gap": 106,
+   "do_chat": 0.576,
+   "so_lan_han": 219,
+   "so_lan_viet": 149,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 111
+   }
+  },
+  {
+   "han": "化权入",
+   "han_viet": "Hóa Quyền nhập",
+   "cung_gap": 99,
+   "do_chat": 0.805,
+   "so_lan_han": 137,
+   "so_lan_viet": 109,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 249
+   }
+  },
+  {
+   "han": "火铃",
+   "han_viet": "Hỏa Linh",
+   "cung_gap": 98,
+   "do_chat": 0.549,
+   "so_lan_han": 172,
+   "so_lan_viet": 185,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 64
+   }
+  },
+  {
+   "han": "陀罗",
+   "han_viet": "Đà La",
+   "cung_gap": 94,
+   "do_chat": 0.566,
+   "so_lan_han": 204,
+   "so_lan_viet": 128,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 470
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "化科入",
+   "han_viet": "Hóa Khoa nhập",
+   "cung_gap": 92,
+   "do_chat": 0.79,
+   "so_lan_han": 132,
+   "so_lan_viet": 101,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 249
+   }
+  },
+  {
+   "han": "文昌",
+   "han_viet": "Văn Xương",
+   "cung_gap": 87,
+   "do_chat": 0.501,
+   "so_lan_han": 237,
+   "so_lan_viet": 110,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 289
+   }
+  },
+  {
+   "han": "魁钺",
+   "han_viet": "Khôi Việt",
+   "cung_gap": 83,
+   "do_chat": 0.661,
+   "so_lan_han": 134,
+   "so_lan_viet": 117,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 55
+   }
+  },
+  {
+   "han": "文曲",
+   "han_viet": "Văn Khúc",
+   "cung_gap": 83,
+   "do_chat": 0.519,
+   "so_lan_han": 216,
+   "so_lan_viet": 104,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 64
+   }
+  },
+  {
+   "han": "天刑",
+   "han_viet": "Thiên Hình",
+   "cung_gap": 82,
+   "do_chat": 0.651,
+   "so_lan_han": 151,
+   "so_lan_viet": 101,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 188
+   }
+  },
+  {
+   "han": "天相",
+   "han_viet": "Thiên Tướng",
+   "cung_gap": 78,
+   "do_chat": 0.527,
+   "so_lan_han": 188,
+   "so_lan_viet": 108,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 118
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "奴仆",
+   "han_viet": "Nô bộc",
+   "cung_gap": 70,
+   "do_chat": 0.5,
+   "so_lan_han": 125,
+   "so_lan_viet": 155,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 243
+   }
+  },
+  {
+   "han": "寅申",
+   "han_viet": "Dần Thân",
+   "cung_gap": 69,
+   "do_chat": 0.59,
+   "so_lan_han": 145,
+   "so_lan_viet": 89,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 120
+   }
+  },
+  {
+   "han": "天干",
+   "han_viet": "Thiên can",
+   "cung_gap": 60,
+   "do_chat": 0.529,
+   "so_lan_han": 141,
+   "so_lan_viet": 86,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 222
+   }
+  },
+  {
+   "han": "铃星",
+   "han_viet": "Linh Tinh",
+   "cung_gap": 59,
+   "do_chat": 0.544,
+   "so_lan_han": 140,
+   "so_lan_viet": 77,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 141
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "权禄",
+   "han_viet": "Quyền Lộc",
+   "cung_gap": 59,
+   "do_chat": 0.621,
+   "so_lan_han": 110,
+   "so_lan_viet": 80,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 248
+   }
+  },
+  {
+   "han": "右弼",
+   "han_viet": "Hữu Bật",
+   "cung_gap": 59,
+   "do_chat": 0.587,
+   "so_lan_han": 124,
+   "so_lan_viet": 77,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 398
+   }
+  },
+  {
+   "han": "日月",
+   "han_viet": "Nhật Nguyệt",
+   "cung_gap": 54,
+   "do_chat": 0.519,
+   "so_lan_han": 137,
+   "so_lan_viet": 71,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 16
+   }
+  },
+  {
+   "han": "丑未",
+   "han_viet": "Sửu Mùi",
+   "cung_gap": 53,
+   "do_chat": 0.505,
+   "so_lan_han": 146,
+   "so_lan_viet": 64,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 516
+   }
+  },
+  {
+   "han": "卯酉",
+   "han_viet": "Mão Dậu",
+   "cung_gap": 48,
+   "do_chat": 0.527,
+   "so_lan_han": 120,
+   "so_lan_viet": 62,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 516
+   }
+  },
+  {
+   "han": "命宫化",
+   "han_viet": "Mệnh cung Hóa",
+   "cung_gap": 47,
+   "do_chat": 0.556,
+   "so_lan_han": 110,
+   "so_lan_viet": 59,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 256
+   }
+  },
+  {
+   "han": "天马",
+   "han_viet": "Thiên Mã",
+   "cung_gap": 46,
+   "do_chat": 0.648,
+   "so_lan_han": 72,
+   "so_lan_viet": 70,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 144
+   }
+  },
+  {
+   "han": "杀破",
+   "han_viet": "Sát Phá",
+   "cung_gap": 45,
+   "do_chat": 0.6,
+   "so_lan_han": 66,
+   "so_lan_viet": 84,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 18
+   }
+  },
+  {
+   "han": "太岁",
+   "han_viet": "Thái Tuế",
+   "cung_gap": 44,
+   "do_chat": 0.603,
+   "so_lan_han": 86,
+   "so_lan_viet": 60,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 38
+   }
+  },
+  {
+   "han": "科权禄",
+   "han_viet": "Khoa Quyền Lộc",
+   "cung_gap": 44,
+   "do_chat": 0.677,
+   "so_lan_han": 72,
+   "so_lan_viet": 58,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 248
+   }
+  },
+  {
+   "han": "左右昌曲",
+   "han_viet": "Tả Hữu Xương Khúc",
+   "cung_gap": 40,
+   "do_chat": 0.62,
+   "so_lan_han": 74,
+   "so_lan_viet": 55,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 450
+   }
+  },
+  {
+   "han": "红鸾",
+   "han_viet": "Hồng Loan",
+   "cung_gap": 40,
+   "do_chat": 0.714,
+   "so_lan_han": 60,
+   "so_lan_viet": 52,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 468
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "四煞空劫",
+   "han_viet": "Tứ Sát Không Kiếp",
+   "cung_gap": 37,
+   "do_chat": 0.813,
+   "so_lan_han": 41,
+   "so_lan_viet": 50,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 1
+   }
+  },
+  {
+   "han": "廉贞化",
+   "han_viet": "Liêm Trinh hóa",
+   "cung_gap": 33,
+   "do_chat": 0.688,
+   "so_lan_han": 54,
+   "so_lan_viet": 42,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 84
+   }
+  },
+  {
+   "han": "年太岁",
+   "han_viet": "NIÊN THÁI TUẾ",
+   "cung_gap": 32,
+   "do_chat": 0.744,
+   "so_lan_han": 49,
+   "so_lan_viet": 37,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 117
+   }
+  },
+  {
+   "han": "天钺",
+   "han_viet": "Thiên Việt",
+   "cung_gap": 32,
+   "do_chat": 0.64,
+   "so_lan_han": 60,
+   "so_lan_viet": 40,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 192
+   }
+  },
+  {
+   "han": "加会禄",
+   "han_viet": "Lộc Quyền Khoa",
+   "cung_gap": 31,
+   "do_chat": 0.713,
+   "so_lan_han": 39,
+   "so_lan_viet": 48,
+   "tu_kiem": "am_lech",
+   "loai": "cum",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 35
+   }
+  },
+  {
+   "han": "会禄",
+   "han_viet": "Quyền Khoa",
+   "cung_gap": 31,
+   "do_chat": 0.534,
+   "so_lan_han": 59,
+   "so_lan_viet": 57,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 35
+   }
+  },
+  {
+   "han": "天姚",
+   "han_viet": "Thiên Diêu",
+   "cung_gap": 29,
+   "do_chat": 0.644,
+   "so_lan_han": 55,
+   "so_lan_viet": 35,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 84
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "天喜",
+   "han_viet": "Thiên Hỉ",
+   "cung_gap": 29,
+   "do_chat": 0.637,
+   "so_lan_han": 52,
+   "so_lan_viet": 39,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 192
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "武曲化",
+   "han_viet": "Vũ Khúc Hóa",
+   "cung_gap": 25,
+   "do_chat": 0.526,
+   "so_lan_han": 57,
+   "so_lan_viet": 38,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 64
+   }
+  },
+  {
+   "han": "巨门化",
+   "han_viet": "Cự môn hóa",
+   "cung_gap": 25,
+   "do_chat": 0.581,
+   "so_lan_han": 53,
+   "so_lan_viet": 33,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 217
+   }
+  },
+  {
+   "han": "阴煞",
+   "han_viet": "Âm Sát",
+   "cung_gap": 24,
+   "do_chat": 0.522,
+   "so_lan_han": 54,
+   "so_lan_viet": 38,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 192
+   }
+  },
+  {
+   "han": "命财",
+   "han_viet": "Mệnh Tài",
+   "cung_gap": 24,
+   "do_chat": 0.527,
+   "so_lan_han": 51,
+   "so_lan_viet": 40,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 248
+   }
+  },
+  {
+   "han": "廉贪",
+   "han_viet": "Liêm Tham",
+   "cung_gap": 23,
+   "do_chat": 0.708,
+   "so_lan_han": 34,
+   "so_lan_viet": 31,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 120
+   }
+  },
+  {
+   "han": "太阳化",
+   "han_viet": "Thái Dương hóa",
+   "cung_gap": 23,
+   "do_chat": 0.561,
+   "so_lan_han": 50,
+   "so_lan_viet": 32,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 147
+   }
+  },
+  {
+   "han": "昌曲魁钺",
+   "han_viet": "Xương Khúc Khôi Việt",
+   "cung_gap": 23,
+   "do_chat": 0.667,
+   "so_lan_han": 37,
+   "so_lan_viet": 32,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 439
+   }
+  },
+  {
+   "han": "天机化",
+   "han_viet": "Thiên Cơ hóa",
+   "cung_gap": 23,
+   "do_chat": 0.676,
+   "so_lan_han": 40,
+   "so_lan_viet": 28,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 74
+   }
+  },
+  {
+   "han": "太阴化",
+   "han_viet": "Thái Âm hóa",
+   "cung_gap": 22,
+   "do_chat": 0.55,
+   "so_lan_han": 51,
+   "so_lan_viet": 29,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 55
+   }
+  },
+  {
+   "han": "咸池",
+   "han_viet": "Hàm Trì",
+   "cung_gap": 22,
+   "do_chat": 0.647,
+   "so_lan_han": 36,
+   "so_lan_viet": 32,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 111
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "破碎",
+   "han_viet": "Phá Toái",
+   "cung_gap": 22,
+   "do_chat": 0.518,
+   "so_lan_han": 49,
+   "so_lan_viet": 36,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 192
+   }
+  },
+  {
+   "han": "财福",
+   "han_viet": "Tài Phúc",
+   "cung_gap": 21,
+   "do_chat": 0.84,
+   "so_lan_han": 26,
+   "so_lan_viet": 24,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 244
+   }
+  },
+  {
+   "han": "表象",
+   "han_viet": "Biểu tượng",
+   "cung_gap": 21,
+   "do_chat": 0.656,
+   "so_lan_han": 42,
+   "so_lan_viet": 22,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 268
+   }
+  },
+  {
+   "han": "贪狼化",
+   "han_viet": "Tham Lang hóa",
+   "cung_gap": 21,
+   "do_chat": 0.568,
+   "so_lan_han": 40,
+   "so_lan_viet": 34,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 500
+   }
+  },
+  {
+   "han": "八座",
+   "han_viet": "Bát tọa",
+   "cung_gap": 21,
+   "do_chat": 0.6,
+   "so_lan_han": 45,
+   "so_lan_viet": 25,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 70
+   }
+  },
+  {
+   "han": "左右魁钺",
+   "han_viet": "Tả Hữu Khôi Việt",
+   "cung_gap": 20,
+   "do_chat": 0.667,
+   "so_lan_han": 31,
+   "so_lan_viet": 29,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 55
+   }
+  },
+  {
+   "han": "曲同宫",
+   "han_viet": "Khúc đồng cung",
+   "cung_gap": 20,
+   "do_chat": 0.541,
+   "so_lan_han": 48,
+   "so_lan_viet": 26,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 399
+   }
+  },
+  {
+   "han": "三台",
+   "han_viet": "Tam Thai",
+   "cung_gap": 20,
+   "do_chat": 0.563,
+   "so_lan_han": 45,
+   "so_lan_viet": 26,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 70
+   }
+  },
+  {
+   "han": "天哭",
+   "han_viet": "Thiên Khốc",
+   "cung_gap": 19,
+   "do_chat": 0.585,
+   "so_lan_han": 39,
+   "so_lan_viet": 26,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 102
+   }
+  },
+  {
+   "han": "命财官",
+   "han_viet": "Mệnh Tài Quan",
+   "cung_gap": 19,
+   "do_chat": 0.731,
+   "so_lan_han": 24,
+   "so_lan_viet": 28,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 248
+   }
+  },
+  {
+   "han": "地空",
+   "han_viet": "Linh Kình",
+   "cung_gap": 19,
+   "do_chat": 0.613,
+   "so_lan_han": 39,
+   "so_lan_viet": 23,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 35
+   },
+   "doi_chieu_tu_dien": "khac: Địa Không"
+  },
+  {
+   "han": "天虚",
+   "han_viet": "Thiên Hư",
+   "cung_gap": 18,
+   "do_chat": 0.643,
+   "so_lan_han": 31,
+   "so_lan_viet": 25,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 102
+   }
+  },
+  {
+   "han": "廉破",
+   "han_viet": "Liêm Phá",
+   "cung_gap": 17,
+   "do_chat": 0.586,
+   "so_lan_han": 36,
+   "so_lan_viet": 22,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 119
+   }
+  },
+  {
+   "han": "为子之",
+   "han_viet": "Tử Tức biểu",
+   "cung_gap": 17,
+   "do_chat": 0.667,
+   "so_lan_han": 28,
+   "so_lan_viet": 23,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 295
+   }
+  },
+  {
+   "han": "廉贞化禄",
+   "han_viet": "Liêm Trinh Hóa Lộc",
+   "cung_gap": 17,
+   "do_chat": 0.756,
+   "so_lan_han": 25,
+   "so_lan_viet": 20,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 511
+   }
+  },
+  {
+   "han": "天同化",
+   "han_viet": "Thiên Đồng hóa",
+   "cung_gap": 17,
+   "do_chat": 0.531,
+   "so_lan_han": 43,
+   "so_lan_viet": 21,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 513
+   }
+  },
+  {
+   "han": "寡宿",
+   "han_viet": "Quả Tú",
+   "cung_gap": 17,
+   "do_chat": 0.548,
+   "so_lan_han": 37,
+   "so_lan_viet": 25,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 6
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "孤辰",
+   "han_viet": "Cô Thần",
+   "cung_gap": 17,
+   "do_chat": 0.694,
+   "so_lan_han": 26,
+   "so_lan_viet": 23,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 11
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "庙旺而化",
+   "han_viet": "MIẾU VƯỢNG NHI HÓA",
+   "cung_gap": 16,
+   "do_chat": 0.941,
+   "so_lan_han": 18,
+   "so_lan_viet": 16,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 117
+   }
+  },
+  {
+   "han": "华盖",
+   "han_viet": "Hoa Cái",
+   "cung_gap": 16,
+   "do_chat": 0.615,
+   "so_lan_han": 27,
+   "so_lan_viet": 25,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 495
+   }
+  },
+  {
+   "han": "天府在",
+   "han_viet": "Thiên Phủ tại",
+   "cung_gap": 16,
+   "do_chat": 0.842,
+   "so_lan_han": 20,
+   "so_lan_viet": 18,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 3
+   }
+  },
+  {
+   "han": "破军在",
+   "han_viet": "Phá Quân tại",
+   "cung_gap": 16,
+   "do_chat": 0.889,
+   "so_lan_han": 18,
+   "so_lan_viet": 18,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 4
+   }
+  },
+  {
+   "han": "太阴在",
+   "han_viet": "Thái Âm tại",
+   "cung_gap": 16,
+   "do_chat": 0.615,
+   "so_lan_han": 32,
+   "so_lan_viet": 20,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 5
+   }
+  },
+  {
+   "han": "加会左辅",
+   "han_viet": "Tả Phù Hữu Bật",
+   "cung_gap": 16,
+   "do_chat": 0.525,
+   "so_lan_han": 32,
+   "so_lan_viet": 29,
+   "tu_kiem": "am_lech",
+   "loai": "cum",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 35
+   }
+  },
+  {
+   "han": "加会天魁",
+   "han_viet": "Thiên Khôi Thiên Việt",
+   "cung_gap": 16,
+   "do_chat": 0.508,
+   "so_lan_han": 31,
+   "so_lan_viet": 32,
+   "tu_kiem": "am_lech",
+   "loai": "cum",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 35
+   }
+  },
+  {
+   "han": "天贵",
+   "han_viet": "Thiên Quý",
+   "cung_gap": 16,
+   "do_chat": 0.711,
+   "so_lan_han": 25,
+   "so_lan_viet": 20,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 42
+   }
+  },
+  {
+   "han": "曲入",
+   "han_viet": "Khúc nhập",
+   "cung_gap": 15,
+   "do_chat": 0.638,
+   "so_lan_han": 29,
+   "so_lan_viet": 18,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 439
+   }
+  },
+  {
+   "han": "天相在",
+   "han_viet": "Thiên Tướng tại",
+   "cung_gap": 15,
+   "do_chat": 0.75,
+   "so_lan_han": 23,
+   "so_lan_viet": 17,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 468
+   }
+  },
+  {
+   "han": "擎羊同",
+   "han_viet": "Kình Dương đồng",
+   "cung_gap": 15,
+   "do_chat": 0.612,
+   "so_lan_han": 27,
+   "so_lan_viet": 22,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 83
+   }
+  },
+  {
+   "han": "台辅",
+   "han_viet": "Thai Phụ",
+   "cung_gap": 15,
+   "do_chat": 0.682,
+   "so_lan_han": 23,
+   "so_lan_viet": 21,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 8
+   }
+  },
+  {
+   "han": "恩光",
+   "han_viet": "Ân Quang",
+   "cung_gap": 15,
+   "do_chat": 0.625,
+   "so_lan_han": 29,
+   "so_lan_viet": 19,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 41
+   }
+  },
+  {
+   "han": "天月",
+   "han_viet": "Thiên Nguyệt",
+   "cung_gap": 15,
+   "do_chat": 0.811,
+   "so_lan_han": 18,
+   "so_lan_viet": 19,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 52
+   }
+  },
+  {
+   "han": "武贪",
+   "han_viet": "Vũ Tham",
+   "cung_gap": 14,
+   "do_chat": 0.683,
+   "so_lan_han": 16,
+   "so_lan_viet": 25,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 64
+   }
+  },
+  {
+   "han": "武杀",
+   "han_viet": "Vũ Sát",
+   "cung_gap": 14,
+   "do_chat": 0.718,
+   "so_lan_han": 18,
+   "so_lan_viet": 21,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 64
+   }
+  },
+  {
+   "han": "同巨",
+   "han_viet": "Đồng Cự",
+   "cung_gap": 14,
+   "do_chat": 0.596,
+   "so_lan_han": 26,
+   "so_lan_viet": 21,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 119
+   }
+  },
+  {
+   "han": "命疾",
+   "han_viet": "Mệnh Tật",
+   "cung_gap": 14,
+   "do_chat": 0.528,
+   "so_lan_han": 33,
+   "so_lan_viet": 20,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 188
+   }
+  },
+  {
+   "han": "河洛",
+   "han_viet": "Hà Lạc",
+   "cung_gap": 14,
+   "do_chat": 0.757,
+   "so_lan_han": 19,
+   "so_lan_viet": 18,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 235
+   }
+  },
+  {
+   "han": "天巫",
+   "han_viet": "Thiên Vu",
+   "cung_gap": 14,
+   "do_chat": 0.583,
+   "so_lan_han": 25,
+   "so_lan_viet": 23,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 425
+   }
+  },
+  {
+   "han": "贪狼在",
+   "han_viet": "Tham Lang tại",
+   "cung_gap": 14,
+   "do_chat": 0.718,
+   "so_lan_han": 20,
+   "so_lan_viet": 19,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 4
+   }
+  },
+  {
+   "han": "七杀在",
+   "han_viet": "Thất Sát tại",
+   "cung_gap": 14,
+   "do_chat": 0.778,
+   "so_lan_han": 19,
+   "so_lan_viet": 17,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 4
+   }
+  },
+  {
+   "han": "羊陀火铃",
+   "han_viet": "Dương Đà Hỏa Linh",
+   "cung_gap": 14,
+   "do_chat": 0.622,
+   "so_lan_han": 26,
+   "so_lan_viet": 19,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 34
+   }
+  },
+  {
+   "han": "太阳在",
+   "han_viet": "Thái Dương ở",
+   "cung_gap": 14,
+   "do_chat": 0.538,
+   "so_lan_han": 31,
+   "so_lan_viet": 21,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 40
+   }
+  },
+  {
+   "han": "龙池",
+   "han_viet": "Long Trì",
+   "cung_gap": 14,
+   "do_chat": 0.528,
+   "so_lan_han": 30,
+   "so_lan_viet": 23,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 85
+   }
+  },
+  {
+   "han": "之性格",
+   "han_viet": "Tính chất của",
+   "cung_gap": 14,
+   "do_chat": 0.848,
+   "so_lan_han": 15,
+   "so_lan_viet": 18,
+   "tu_kiem": "it_doi_chung",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 43
+   }
+  },
+  {
+   "han": "之性",
+   "han_viet": "Tính chất",
+   "cung_gap": 14,
+   "do_chat": 0.528,
+   "so_lan_han": 26,
+   "so_lan_viet": 27,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 43
+   }
+  },
+  {
+   "han": "天官",
+   "han_viet": "Thiên Quan",
+   "cung_gap": 14,
+   "do_chat": 0.651,
+   "so_lan_han": 26,
+   "so_lan_viet": 17,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 45
+   }
+  },
+  {
+   "han": "官田",
+   "han_viet": "Quan Điền",
+   "cung_gap": 13,
+   "do_chat": 0.788,
+   "so_lan_han": 16,
+   "so_lan_viet": 17,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 249
+   }
+  },
+  {
+   "han": "大限财帛",
+   "han_viet": "Tài Bạch đại hạn",
+   "cung_gap": 13,
+   "do_chat": 0.605,
+   "so_lan_han": 25,
+   "so_lan_viet": 18,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 368
+   }
+  },
+  {
+   "han": "昌曲同宫",
+   "han_viet": "Xương Khúc đồng cung",
+   "cung_gap": 13,
+   "do_chat": 0.565,
+   "so_lan_han": 28,
+   "so_lan_viet": 18,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 399
+   }
+  },
+  {
+   "han": "巨门在",
+   "han_viet": "Cự Môn tại",
+   "cung_gap": 13,
+   "do_chat": 0.703,
+   "so_lan_han": 19,
+   "so_lan_viet": 18,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 450
+   }
+  },
+  {
+   "han": "天梁化",
+   "han_viet": "Thiên Lương hóa",
+   "cung_gap": 13,
+   "do_chat": 0.52,
+   "so_lan_han": 32,
+   "so_lan_viet": 18,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 484
+   }
+  },
+  {
+   "han": "天梁在",
+   "han_viet": "Thiên Lương tại",
+   "cung_gap": 13,
+   "do_chat": 0.765,
+   "so_lan_han": 18,
+   "so_lan_viet": 16,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 5
+   }
+  },
+  {
+   "han": "廉贞天",
+   "han_viet": "Liêm Trinh Thiên",
+   "cung_gap": 13,
+   "do_chat": 0.684,
+   "so_lan_han": 13,
+   "so_lan_viet": 25,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 9
+   }
+  },
+  {
+   "han": "机梁",
+   "han_viet": "Cơ Lương",
+   "cung_gap": 13,
+   "do_chat": 0.634,
+   "so_lan_han": 19,
+   "so_lan_viet": 22,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 39
+   }
+  },
+  {
+   "han": "凤阁",
+   "han_viet": "Phượng Các",
+   "cung_gap": 13,
+   "do_chat": 0.591,
+   "so_lan_han": 24,
+   "so_lan_viet": 20,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 85
+   }
+  },
+  {
+   "han": "大小限遇",
+   "han_viet": "Đại tiểu hạn có",
+   "cung_gap": 13,
+   "do_chat": 0.605,
+   "so_lan_han": 30,
+   "so_lan_viet": 13,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 36
+   }
+  },
+  {
+   "han": "甲乙",
+   "han_viet": "Giáp Ất",
+   "cung_gap": 12,
+   "do_chat": 0.522,
+   "so_lan_han": 24,
+   "so_lan_viet": 22,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 119
+   }
+  },
+  {
+   "han": "阳巨",
+   "han_viet": "Dương Cự",
+   "cung_gap": 12,
+   "do_chat": 0.686,
+   "so_lan_han": 19,
+   "so_lan_viet": 16,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 120
+   }
+  },
+  {
+   "han": "机巨",
+   "han_viet": "Cơ Cự",
+   "cung_gap": 12,
+   "do_chat": 0.632,
+   "so_lan_han": 17,
+   "so_lan_viet": 21,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 126
+   }
+  },
+  {
+   "han": "大限事业",
+   "han_viet": "Quan Lộc đại hạn",
+   "cung_gap": 12,
+   "do_chat": 0.706,
+   "so_lan_han": 19,
+   "so_lan_viet": 15,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 368
+   }
+  },
+  {
+   "han": "紫微化",
+   "han_viet": "Tử vi hóa",
+   "cung_gap": 12,
+   "do_chat": 0.889,
+   "so_lan_han": 14,
+   "so_lan_viet": 13,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 497
+   }
+  },
+  {
+   "han": "武曲贪狼",
+   "han_viet": "Vũ Khúc Tham Lang",
+   "cung_gap": 12,
+   "do_chat": 0.774,
+   "so_lan_han": 14,
+   "so_lan_viet": 17,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 7
+   }
+  },
+  {
+   "han": "武曲七杀",
+   "han_viet": "Vũ Khúc Thất Sát",
+   "cung_gap": 12,
+   "do_chat": 0.686,
+   "so_lan_han": 15,
+   "so_lan_viet": 20,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 7
+   }
+  },
+  {
+   "han": "禄存同宫",
+   "han_viet": "Lộc Tồn đồng cung",
+   "cung_gap": 12,
+   "do_chat": 0.571,
+   "so_lan_han": 26,
+   "so_lan_viet": 16,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 46
+   }
+  },
+  {
+   "han": "长生",
+   "han_viet": "Trường Sinh",
+   "cung_gap": 12,
+   "do_chat": 0.558,
+   "so_lan_han": 28,
+   "so_lan_viet": 15,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 111
+   }
+  },
+  {
+   "han": "天才",
+   "han_viet": "Thiên Tài",
+   "cung_gap": 12,
+   "do_chat": 0.774,
+   "so_lan_han": 17,
+   "so_lan_viet": 14,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 38
+   }
+  },
+  {
+   "han": "天寿",
+   "han_viet": "Thiên Thọ",
+   "cung_gap": 12,
+   "do_chat": 0.8,
+   "so_lan_han": 16,
+   "so_lan_viet": 14,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 39
+   }
+  },
+  {
+   "han": "天福",
+   "han_viet": "Thiên Phúc",
+   "cung_gap": 12,
+   "do_chat": 0.615,
+   "so_lan_han": 24,
+   "so_lan_viet": 15,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 48
+   }
+  },
+  {
+   "han": "同阴",
+   "han_viet": "Đồng Âm",
+   "cung_gap": 11,
+   "do_chat": 0.759,
+   "so_lan_han": 16,
+   "so_lan_viet": 13,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 55
+   }
+  },
+  {
+   "han": "主星为天",
+   "han_viet": "Chủ tinh là Thiên",
+   "cung_gap": 11,
+   "do_chat": 0.917,
+   "so_lan_han": 13,
+   "so_lan_viet": 11,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 117
+   }
+  },
+  {
+   "han": "而化凶时",
+   "han_viet": "NHI HÓA HUNG THỜI",
+   "cung_gap": 11,
+   "do_chat": 0.917,
+   "so_lan_han": 12,
+   "so_lan_viet": 12,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 118
+   }
+  },
+  {
+   "han": "凶时",
+   "han_viet": "HUNG THỜI",
+   "cung_gap": 11,
+   "do_chat": 0.667,
+   "so_lan_han": 21,
+   "so_lan_viet": 12,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 118
+   }
+  },
+  {
+   "han": "廉杀",
+   "han_viet": "Liêm Sát",
+   "cung_gap": 11,
+   "do_chat": 0.579,
+   "so_lan_han": 19,
+   "so_lan_viet": 19,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 123
+   }
+  },
+  {
+   "han": "天德",
+   "han_viet": "Thiên Đức",
+   "cung_gap": 11,
+   "do_chat": 0.564,
+   "so_lan_han": 20,
+   "so_lan_viet": 19,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 136
+   }
+  },
+  {
+   "han": "太阳化禄",
+   "han_viet": "Thái dương hóa lộc",
+   "cung_gap": 11,
+   "do_chat": 0.733,
+   "so_lan_han": 17,
+   "so_lan_viet": 13,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 149
+   }
+  },
+  {
+   "han": "解神",
+   "han_viet": "Giải thần",
+   "cung_gap": 11,
+   "do_chat": 0.5,
+   "so_lan_han": 24,
+   "so_lan_viet": 20,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 217
+   }
+  },
+  {
+   "han": "禄入兄",
+   "han_viet": "Lộc nhập Huynh",
+   "cung_gap": 11,
+   "do_chat": 0.524,
+   "so_lan_han": 28,
+   "so_lan_viet": 14,
+   "tu_kiem": "am_khop",
+   "loai": "cum",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 264
+   }
+  },
+  {
+   "han": "命兄",
+   "han_viet": "Mệnh Huynh",
+   "cung_gap": 11,
+   "do_chat": 0.733,
+   "so_lan_han": 16,
+   "so_lan_viet": 14,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 393
+   }
+  },
+  {
+   "han": "原禄入",
+   "han_viet": "Lang tự Hoá",
+   "cung_gap": 11,
+   "do_chat": 0.667,
+   "so_lan_han": 19,
+   "so_lan_viet": 14,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 426
+   }
+  },
+  {
+   "han": "破军化",
+   "han_viet": "Phá Quân hóa",
+   "cung_gap": 11,
+   "do_chat": 0.595,
+   "so_lan_han": 20,
+   "so_lan_viet": 17,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 486
+   }
+  },
+  {
+   "han": "劫刑",
+   "han_viet": "Kiếp Hình",
+   "cung_gap": 11,
+   "do_chat": 0.647,
+   "so_lan_han": 20,
+   "so_lan_viet": 14,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 1
+   }
+  },
+  {
+   "han": "天机天梁",
+   "han_viet": "Thiên Cơ Thiên Lương",
+   "cung_gap": 11,
+   "do_chat": 0.759,
+   "so_lan_han": 11,
+   "so_lan_viet": 18,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 5
+   }
+  },
+  {
+   "han": "武曲破军",
+   "han_viet": "Vũ Khúc Phá Quân",
+   "cung_gap": 11,
+   "do_chat": 0.815,
+   "so_lan_han": 12,
+   "so_lan_viet": 15,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 8
+   }
+  },
+  {
+   "han": "曲破",
+   "han_viet": "Khúc Phá",
+   "cung_gap": 11,
+   "do_chat": 0.579,
+   "so_lan_han": 23,
+   "so_lan_viet": 15,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 8
+   }
+  },
+  {
+   "han": "廉贞七杀",
+   "han_viet": "Liêm Trinh Thất Sát",
+   "cung_gap": 11,
+   "do_chat": 0.815,
+   "so_lan_han": 12,
+   "so_lan_viet": 15,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 10
+   }
+  },
+  {
+   "han": "廉贞破军",
+   "han_viet": "Liêm Trinh Phá Quân",
+   "cung_gap": 11,
+   "do_chat": 0.88,
+   "so_lan_han": 12,
+   "so_lan_viet": 13,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 10
+   }
+  },
+  {
+   "han": "耗忌",
+   "han_viet": "Hao Kỵ",
+   "cung_gap": 11,
+   "do_chat": 0.629,
+   "so_lan_han": 23,
+   "so_lan_viet": 12,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 46
+   }
+  },
+  {
+   "han": "宫必",
+   "han_viet": "Mệnh tất",
+   "cung_gap": 11,
+   "do_chat": 0.537,
+   "so_lan_han": 30,
+   "so_lan_viet": 11,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 71
+   }
+  },
+  {
+   "han": "笔者",
+   "han_viet": "Người viết",
+   "cung_gap": 11,
+   "do_chat": 0.524,
+   "so_lan_han": 29,
+   "so_lan_viet": 13,
+   "tu_kiem": "it_doi_chung",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 1
+   }
+  },
+  {
+   "han": "星的男性",
+   "han_viet": "Người Nam có sao",
+   "cung_gap": 11,
+   "do_chat": 0.88,
+   "so_lan_han": 13,
+   "so_lan_viet": 12,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 131
+   }
+  },
+  {
+   "han": "沐浴",
+   "han_viet": "Mộc Dục",
+   "cung_gap": 10,
+   "do_chat": 0.513,
+   "so_lan_han": 26,
+   "so_lan_viet": 13,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 111
+   },
+   "doi_chieu_tu_dien": "khop"
+  },
+  {
+   "han": "阳梁",
+   "han_viet": "Dương Lương",
+   "cung_gap": 10,
+   "do_chat": 0.541,
+   "so_lan_han": 20,
+   "so_lan_viet": 17,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 121
+   }
+  },
+  {
+   "han": "其实",
+   "han_viet": "Kỳ thực",
+   "cung_gap": 10,
+   "do_chat": 0.541,
+   "so_lan_han": 27,
+   "so_lan_viet": 10,
+   "tu_kiem": "it_doi_chung",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 138
+   }
+  },
+  {
+   "han": "人物",
+   "han_viet": "Nhân vật",
+   "cung_gap": 10,
+   "do_chat": 0.513,
+   "so_lan_han": 27,
+   "so_lan_viet": 12,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 225
+   }
+  },
+  {
+   "han": "化禄或",
+   "han_viet": "Hóa Lộc hoặc",
+   "cung_gap": 10,
+   "do_chat": 0.513,
+   "so_lan_han": 24,
+   "so_lan_viet": 15,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 266
+   }
+  },
+  {
+   "han": "疾厄化",
+   "han_viet": "Tật ách phi",
+   "cung_gap": 10,
+   "do_chat": 0.5,
+   "so_lan_han": 20,
+   "so_lan_viet": 20,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 411
+   }
+  },
+  {
+   "han": "孔先生",
+   "han_viet": "Khổng tiên sinh",
+   "cung_gap": 10,
+   "do_chat": 1.0,
+   "so_lan_han": 10,
+   "so_lan_viet": 10,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 614
+   }
+  },
+  {
+   "han": "空劫刑",
+   "han_viet": "Không Kiếp Hình",
+   "cung_gap": 10,
+   "do_chat": 0.833,
+   "so_lan_han": 12,
+   "so_lan_viet": 12,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 1
+   }
+  },
+  {
+   "han": "天同太阴",
+   "han_viet": "Thiên Đồng Thái Âm",
+   "cung_gap": 10,
+   "do_chat": 0.87,
+   "so_lan_han": 11,
+   "so_lan_viet": 12,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 8
+   }
+  },
+  {
+   "han": "火铃同宫",
+   "han_viet": "Hỏa Linh đồng cung",
+   "cung_gap": 10,
+   "do_chat": 0.5,
+   "so_lan_han": 24,
+   "so_lan_viet": 16,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 28
+   }
+  },
+  {
+   "han": "擎羊同宫",
+   "han_viet": "Kình Dương đồng cung",
+   "cung_gap": 10,
+   "do_chat": 0.588,
+   "so_lan_han": 15,
+   "so_lan_viet": 19,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 83
+   }
+  },
+  {
+   "han": "府同宫",
+   "han_viet": "Phủ đồng cung",
+   "cung_gap": 10,
+   "do_chat": 0.526,
+   "so_lan_han": 22,
+   "so_lan_viet": 16,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 98
+   }
+  },
+  {
+   "han": "夫妻宫有",
+   "han_viet": "Cung phu thê có",
+   "cung_gap": 10,
+   "do_chat": 0.5,
+   "so_lan_han": 25,
+   "so_lan_viet": 15,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 31
+   }
+  },
+  {
+   "han": "月德",
+   "han_viet": "Nguyệt Đức",
+   "cung_gap": 10,
+   "do_chat": 0.87,
+   "so_lan_han": 11,
+   "so_lan_viet": 12,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 37
+   }
+  },
+  {
+   "han": "巳亥宫",
+   "han_viet": "Tỵ Hợi cung",
+   "cung_gap": 10,
+   "do_chat": 0.571,
+   "so_lan_han": 23,
+   "so_lan_viet": 12,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 237
+   }
+  },
+  {
+   "han": "主星为紫",
+   "han_viet": "Chủ tinh là Tử",
+   "cung_gap": 9,
+   "do_chat": 0.9,
+   "so_lan_han": 11,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 118
+   }
+  },
+  {
+   "han": "主星为廉",
+   "han_viet": "Chủ tinh là Liêm",
+   "cung_gap": 9,
+   "do_chat": 0.9,
+   "so_lan_han": 10,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 119
+   }
+  },
+  {
+   "han": "廉府",
+   "han_viet": "Liêm Phủ",
+   "cung_gap": 9,
+   "do_chat": 0.621,
+   "so_lan_han": 14,
+   "so_lan_viet": 15,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 121
+   }
+  },
+  {
+   "han": "曲禄",
+   "han_viet": "Khúc Lộc",
+   "cung_gap": 9,
+   "do_chat": 0.75,
+   "so_lan_han": 12,
+   "so_lan_viet": 12,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 127
+   }
+  },
+  {
+   "han": "动物",
+   "han_viet": "Động vật",
+   "cung_gap": 9,
+   "do_chat": 0.621,
+   "so_lan_han": 19,
+   "so_lan_viet": 10,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 225
+   }
+  },
+  {
+   "han": "忌出",
+   "han_viet": "Kị xuất",
+   "cung_gap": 9,
+   "do_chat": 0.643,
+   "so_lan_han": 18,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 257
+   }
+  },
+  {
+   "han": "禄入兄弟",
+   "han_viet": "Lộc nhập Huynh đệ",
+   "cung_gap": 9,
+   "do_chat": 0.581,
+   "so_lan_han": 18,
+   "so_lan_viet": 13,
+   "tu_kiem": "am_khop",
+   "loai": "cum",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 264
+   }
+  },
+  {
+   "han": "禄照",
+   "han_viet": "Lộc chiếu",
+   "cung_gap": 9,
+   "do_chat": 0.72,
+   "so_lan_han": 13,
+   "so_lan_viet": 12,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 269
+   }
+  },
+  {
+   "han": "配偶宫化",
+   "han_viet": "Cung Phu thê phi",
+   "cung_gap": 9,
+   "do_chat": 0.947,
+   "so_lan_han": 9,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 407
+   }
+  },
+  {
+   "han": "疾化忌",
+   "han_viet": "Tật phi Hoá",
+   "cung_gap": 9,
+   "do_chat": 0.947,
+   "so_lan_han": 10,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 415
+   }
+  },
+  {
+   "han": "武曲化禄",
+   "han_viet": "Vũ khúc hóa lộc",
+   "cung_gap": 9,
+   "do_chat": 0.562,
+   "so_lan_han": 18,
+   "so_lan_viet": 14,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 476
+   }
+  },
+  {
+   "han": "天梁化禄",
+   "han_viet": "Thiên Lương Hóa Lộc",
+   "cung_gap": 9,
+   "do_chat": 0.621,
+   "so_lan_han": 18,
+   "so_lan_viet": 11,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 484
+   }
+  },
+  {
+   "han": "贪狼化禄",
+   "han_viet": "Tham Lang Hóa Lộc",
+   "cung_gap": 9,
+   "do_chat": 0.643,
+   "so_lan_han": 13,
+   "so_lan_viet": 15,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 500
+   }
+  },
+  {
+   "han": "旺吉则",
+   "han_viet": "Vượng cát thì",
+   "cung_gap": 9,
+   "do_chat": 0.9,
+   "so_lan_han": 11,
+   "so_lan_viet": 9,
+   "tu_kiem": "it_doi_chung",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 573
+   }
+  },
+  {
+   "han": "紫微破军",
+   "han_viet": "Tử Vi Phá Quân",
+   "cung_gap": 9,
+   "do_chat": 0.75,
+   "so_lan_han": 10,
+   "so_lan_viet": 14,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 4
+   }
+  },
+  {
+   "han": "天同天梁",
+   "han_viet": "Thiên Đồng Thiên Lương",
+   "cung_gap": 9,
+   "do_chat": 0.514,
+   "so_lan_han": 16,
+   "so_lan_viet": 19,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 9
+   }
+  },
+  {
+   "han": "廉贞贪狼",
+   "han_viet": "Liêm Trinh Tham Lang",
+   "cung_gap": 9,
+   "do_chat": 0.75,
+   "so_lan_han": 10,
+   "so_lan_viet": 14,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 9
+   }
+  },
+  {
+   "han": "平闲",
+   "han_viet": "Bình hòa",
+   "cung_gap": 9,
+   "do_chat": 0.562,
+   "so_lan_han": 15,
+   "so_lan_viet": 17,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 13
+   }
+  },
+  {
+   "han": "火铃空劫",
+   "han_viet": "Hỏa Linh Không Kiếp",
+   "cung_gap": 9,
+   "do_chat": 0.514,
+   "so_lan_han": 13,
+   "so_lan_viet": 22,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 50
+   }
+  },
+  {
+   "han": "紫微化权",
+   "han_viet": "Tử vi hóa quyền",
+   "cung_gap": 9,
+   "do_chat": 1.0,
+   "so_lan_han": 9,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 68
+   }
+  },
+  {
+   "han": "天机化科",
+   "han_viet": "Thiên Cơ hóa Khoa",
+   "cung_gap": 9,
+   "do_chat": 0.818,
+   "so_lan_han": 12,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 74
+   }
+  },
+  {
+   "han": "天机化权",
+   "han_viet": "Thiên cơ hóa quyền",
+   "cung_gap": 9,
+   "do_chat": 0.75,
+   "so_lan_han": 14,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 74
+   }
+  },
+  {
+   "han": "阴同",
+   "han_viet": "Âm đồng",
+   "cung_gap": 9,
+   "do_chat": 0.545,
+   "so_lan_han": 15,
+   "so_lan_viet": 18,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 91
+   }
+  },
+  {
+   "han": "羊刃",
+   "han_viet": "Dương Nhận",
+   "cung_gap": 9,
+   "do_chat": 0.562,
+   "so_lan_han": 22,
+   "so_lan_viet": 10,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 97
+   }
+  },
+  {
+   "han": "南斗星",
+   "han_viet": "Nam Đẩu tinh",
+   "cung_gap": 8,
+   "do_chat": 0.593,
+   "so_lan_han": 15,
+   "so_lan_viet": 12,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 18
+   }
+  },
+  {
+   "han": "杀破廉贪",
+   "han_viet": "Sát phá Liêm Tham",
+   "cung_gap": 8,
+   "do_chat": 0.889,
+   "so_lan_han": 9,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 131
+   }
+  },
+  {
+   "han": "吉象",
+   "han_viet": "Cát tượng",
+   "cung_gap": 8,
+   "do_chat": 0.842,
+   "so_lan_han": 10,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 225
+   }
+  },
+  {
+   "han": "凶象",
+   "han_viet": "Hung tượng",
+   "cung_gap": 8,
+   "do_chat": 0.552,
+   "so_lan_han": 20,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 225
+   }
+  },
+  {
+   "han": "静物",
+   "han_viet": "Tĩnh vật",
+   "cung_gap": 8,
+   "do_chat": 1.0,
+   "so_lan_han": 8,
+   "so_lan_viet": 8,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 225
+   }
+  },
+  {
+   "han": "四化飞星",
+   "han_viet": "Tứ Hóa phi tinh",
+   "cung_gap": 8,
+   "do_chat": 0.762,
+   "so_lan_han": 12,
+   "so_lan_viet": 9,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 251
+   }
+  },
+  {
+   "han": "生年四化",
+   "han_viet": "Tứ hóa năm sinh",
+   "cung_gap": 8,
+   "do_chat": 0.552,
+   "so_lan_han": 19,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 259
+   }
+  },
+  {
+   "han": "化禄入兄",
+   "han_viet": "Hóa Lộc nhập Huynh",
+   "cung_gap": 8,
+   "do_chat": 0.516,
+   "so_lan_han": 21,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_khop",
+   "loai": "cum",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 264
+   }
+  },
+  {
+   "han": "命宫化科",
+   "han_viet": "Mệnh cung Hóa Khoa",
+   "cung_gap": 8,
+   "do_chat": 0.8,
+   "so_lan_han": 12,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 290
+   }
+  },
+  {
+   "han": "为兄之",
+   "han_viet": "Đệ biểu thị",
+   "cung_gap": 8,
+   "do_chat": 0.64,
+   "so_lan_han": 15,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 300
+   }
+  },
+  {
+   "han": "财化",
+   "han_viet": "Tài phi",
+   "cung_gap": 8,
+   "do_chat": 0.842,
+   "so_lan_han": 10,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 408
+   }
+  },
+  {
+   "han": "另外",
+   "han_viet": "Mặt khác",
+   "cung_gap": 8,
+   "do_chat": 0.64,
+   "so_lan_han": 15,
+   "so_lan_viet": 10,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 413
+   }
+  },
+  {
+   "han": "原忌",
+   "han_viet": "Nguyên Kỵ",
+   "cung_gap": 8,
+   "do_chat": 0.762,
+   "so_lan_han": 11,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 429
+   }
+  },
+  {
+   "han": "昌曲入",
+   "han_viet": "Xương Khúc nhập",
+   "cung_gap": 8,
+   "do_chat": 0.842,
+   "so_lan_han": 10,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 439
+   }
+  },
+  {
+   "han": "紫微化科",
+   "han_viet": "Tử vi hóa khoa",
+   "cung_gap": 8,
+   "do_chat": 0.889,
+   "so_lan_han": 10,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 497
+   }
+  },
+  {
+   "han": "空劫刑忌",
+   "han_viet": "Không Kiếp Hình Kỵ",
+   "cung_gap": 8,
+   "do_chat": 0.842,
+   "so_lan_han": 8,
+   "so_lan_viet": 11,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 1
+   }
+  },
+  {
+   "han": "四煞守照",
+   "han_viet": "Tứ Sát thủ chiếu",
+   "cung_gap": 8,
+   "do_chat": 0.941,
+   "so_lan_han": 9,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 5
+   }
+  },
+  {
+   "han": "太阳太阴",
+   "han_viet": "Thái Dương Thái Âm",
+   "cung_gap": 8,
+   "do_chat": 0.516,
+   "so_lan_han": 8,
+   "so_lan_viet": 23,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 6
+   }
+  },
+  {
+   "han": "空劫耗忌",
+   "han_viet": "Không Kiếp Hao Kỵ",
+   "cung_gap": 8,
+   "do_chat": 0.667,
+   "so_lan_han": 15,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 52
+   }
+  },
+  {
+   "han": "左右同宫",
+   "han_viet": "Tả Hữu đồng cung",
+   "cung_gap": 8,
+   "do_chat": 0.64,
+   "so_lan_han": 12,
+   "so_lan_viet": 13,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 62
+   }
+  },
+  {
+   "han": "机月同梁",
+   "han_viet": "Cơ Nguyệt Đồng Lương",
+   "cung_gap": 8,
+   "do_chat": 0.64,
+   "so_lan_han": 13,
+   "so_lan_viet": 12,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 13
+   }
+  },
+  {
+   "han": "陀罗同",
+   "han_viet": "Đà la đồng",
+   "cung_gap": 8,
+   "do_chat": 0.64,
+   "so_lan_han": 15,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 20
+   }
+  },
+  {
+   "han": "机运多",
+   "han_viet": "Việt nhiều cơ",
+   "cung_gap": 8,
+   "do_chat": 0.727,
+   "so_lan_han": 13,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 41
+   }
+  },
+  {
+   "han": "星的女性",
+   "han_viet": "Người nữ có sao",
+   "cung_gap": 8,
+   "do_chat": 0.727,
+   "so_lan_han": 14,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 133
+   }
+  },
+  {
+   "han": "事业宜",
+   "han_viet": "Sự nghiệp nên",
+   "cung_gap": 8,
+   "do_chat": 0.533,
+   "so_lan_han": 17,
+   "so_lan_viet": 13,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 183
+   }
+  },
+  {
+   "han": "主星为太",
+   "han_viet": "Chủ tinh là Thái",
+   "cung_gap": 7,
+   "do_chat": 0.933,
+   "so_lan_han": 7,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 119
+   }
+  },
+  {
+   "han": "机阴",
+   "han_viet": "Cơ Âm",
+   "cung_gap": 7,
+   "do_chat": 0.519,
+   "so_lan_han": 16,
+   "so_lan_viet": 11,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 120
+   }
+  },
+  {
+   "han": "贪武",
+   "han_viet": "Tham Vũ",
+   "cung_gap": 7,
+   "do_chat": 0.7,
+   "so_lan_han": 9,
+   "so_lan_viet": 11,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 121
+   }
+  },
+  {
+   "han": "本命疾厄",
+   "han_viet": "Tật Ách bản mệnh",
+   "cung_gap": 7,
+   "do_chat": 0.824,
+   "so_lan_han": 9,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 259
+   }
+  },
+  {
+   "han": "奴仆化",
+   "han_viet": "Nô Bộc Hóa",
+   "cung_gap": 7,
+   "do_chat": 0.875,
+   "so_lan_han": 7,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 263
+   }
+  },
+  {
+   "han": "之奴",
+   "han_viet": "Bộc của",
+   "cung_gap": 7,
+   "do_chat": 0.636,
+   "so_lan_han": 13,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 287
+   }
+  },
+  {
+   "han": "梁同宫",
+   "han_viet": "Lương đồng cung",
+   "cung_gap": 7,
+   "do_chat": 0.583,
+   "so_lan_han": 13,
+   "so_lan_viet": 11,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 396
+   }
+  },
+  {
+   "han": "化忌冲流",
+   "han_viet": "Hoá kỵ xung lưu",
+   "cung_gap": 7,
+   "do_chat": 0.636,
+   "so_lan_han": 14,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_lech",
+   "loai": "cum",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 415
+   }
+  },
+  {
+   "han": "劫同",
+   "han_viet": "Kiếp đồng",
+   "cung_gap": 7,
+   "do_chat": 0.5,
+   "so_lan_han": 18,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 470
+   }
+  },
+  {
+   "han": "此外",
+   "han_viet": "Ngoài ra",
+   "cung_gap": 7,
+   "do_chat": 0.609,
+   "so_lan_han": 7,
+   "so_lan_viet": 16,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 521
+   }
+  },
+  {
+   "han": "陷凶",
+   "han_viet": "Vượng cát",
+   "cung_gap": 7,
+   "do_chat": 0.538,
+   "so_lan_han": 16,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 573
+   }
+  },
+  {
+   "han": "紫微七杀",
+   "han_viet": "Tử Vi Thất Sát",
+   "cung_gap": 7,
+   "do_chat": 0.737,
+   "so_lan_han": 10,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 4
+   }
+  },
+  {
+   "han": "天机太阴",
+   "han_viet": "Thiên Cơ Thái Âm",
+   "cung_gap": 7,
+   "do_chat": 0.737,
+   "so_lan_han": 8,
+   "so_lan_viet": 11,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 5
+   }
+  },
+  {
+   "han": "太阳天梁",
+   "han_viet": "Thái Dương Thiên Lương",
+   "cung_gap": 7,
+   "do_chat": 0.824,
+   "so_lan_han": 7,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 6
+   }
+  },
+  {
+   "han": "武曲天府",
+   "han_viet": "Vũ Khúc Thiên Phủ",
+   "cung_gap": 7,
+   "do_chat": 0.56,
+   "so_lan_han": 8,
+   "so_lan_viet": 17,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 7
+   }
+  },
+  {
+   "han": "武曲天相",
+   "han_viet": "Vũ Khúc Thiên Tướng",
+   "cung_gap": 7,
+   "do_chat": 0.824,
+   "so_lan_han": 9,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 7
+   }
+  },
+  {
+   "han": "廉贞天府",
+   "han_viet": "Liêm Trinh Thiên Phủ",
+   "cung_gap": 7,
+   "do_chat": 0.875,
+   "so_lan_han": 7,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 9
+   }
+  },
+  {
+   "han": "太阳入",
+   "han_viet": "Thái Dương nhập",
+   "cung_gap": 7,
+   "do_chat": 0.56,
+   "so_lan_han": 14,
+   "so_lan_viet": 11,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 22
+   }
+  },
+  {
+   "han": "空劫大耗",
+   "han_viet": "Không Kiếp Đại Hao",
+   "cung_gap": 7,
+   "do_chat": 0.667,
+   "so_lan_han": 11,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 30
+   }
+  },
+  {
+   "han": "铃羊",
+   "han_viet": "Linh Dương",
+   "cung_gap": 7,
+   "do_chat": 0.609,
+   "so_lan_han": 10,
+   "so_lan_viet": 13,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 58
+   }
+  },
+  {
+   "han": "太阴同",
+   "han_viet": "Âm đồng cung",
+   "cung_gap": 7,
+   "do_chat": 0.7,
+   "so_lan_han": 10,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 91
+   }
+  },
+  {
+   "han": "死绝",
+   "han_viet": "Tử Tuyệt",
+   "cung_gap": 7,
+   "do_chat": 0.609,
+   "so_lan_han": 16,
+   "so_lan_viet": 7,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 106
+   }
+  },
+  {
+   "han": "官加",
+   "han_viet": "Quan cùng",
+   "cung_gap": 7,
+   "do_chat": 0.875,
+   "so_lan_han": 9,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 48
+   }
+  },
+  {
+   "han": "天巫加会",
+   "han_viet": "Thiên Vu gia hội",
+   "cung_gap": 7,
+   "do_chat": 0.933,
+   "so_lan_han": 8,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 51
+   }
+  },
+  {
+   "han": "天月加会",
+   "han_viet": "Thiên Nguyệt gia hội",
+   "cung_gap": 7,
+   "do_chat": 0.933,
+   "so_lan_han": 8,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 52
+   }
+  },
+  {
+   "han": "阴煞加会",
+   "han_viet": "Âm Sát gia hội",
+   "cung_gap": 7,
+   "do_chat": 1.0,
+   "so_lan_han": 7,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 53
+   }
+  },
+  {
+   "han": "台辅加会",
+   "han_viet": "Thai Phụ gia hội",
+   "cung_gap": 7,
+   "do_chat": 0.933,
+   "so_lan_han": 8,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 53
+   }
+  },
+  {
+   "han": "封诰加会",
+   "han_viet": "Phong Cáo gia hội",
+   "cung_gap": 7,
+   "do_chat": 0.933,
+   "so_lan_han": 8,
+   "so_lan_viet": 7,
+   "tu_kiem": "it_doi_chung",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 54
+   }
+  },
+  {
+   "han": "天空加会",
+   "han_viet": "Thiên Không gia hội",
+   "cung_gap": 7,
+   "do_chat": 1.0,
+   "so_lan_han": 7,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 54
+   }
+  },
+  {
+   "han": "天哭加会",
+   "han_viet": "Thiên Khốc gia hội",
+   "cung_gap": 7,
+   "do_chat": 0.933,
+   "so_lan_han": 8,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 55
+   }
+  },
+  {
+   "han": "天虚加会",
+   "han_viet": "Thiên Hư gia hội",
+   "cung_gap": 7,
+   "do_chat": 0.933,
+   "so_lan_han": 8,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 56
+   }
+  },
+  {
+   "han": "龙池加会",
+   "han_viet": "Long Trì gia hội",
+   "cung_gap": 7,
+   "do_chat": 1.0,
+   "so_lan_han": 7,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 56
+   }
+  },
+  {
+   "han": "凤阁加会",
+   "han_viet": "Phượng Các gia hội",
+   "cung_gap": 7,
+   "do_chat": 1.0,
+   "so_lan_han": 7,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 57
+   }
+  },
+  {
+   "han": "红鸾加会",
+   "han_viet": "Hồng Loan gia hội",
+   "cung_gap": 7,
+   "do_chat": 1.0,
+   "so_lan_han": 7,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 58
+   }
+  },
+  {
+   "han": "天喜加会",
+   "han_viet": "Thiên Hỉ gia hội",
+   "cung_gap": 7,
+   "do_chat": 1.0,
+   "so_lan_han": 7,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 58
+   }
+  },
+  {
+   "han": "孤辰加会",
+   "han_viet": "Cô Thần gia hội",
+   "cung_gap": 7,
+   "do_chat": 0.933,
+   "so_lan_han": 8,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 59
+   }
+  },
+  {
+   "han": "寡宿加会",
+   "han_viet": "Quả Tú gia hội",
+   "cung_gap": 7,
+   "do_chat": 0.933,
+   "so_lan_han": 8,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 60
+   }
+  },
+  {
+   "han": "蜚廉加会",
+   "han_viet": "Phi Liêm gia hội",
+   "cung_gap": 7,
+   "do_chat": 0.933,
+   "so_lan_han": 8,
+   "so_lan_viet": 7,
+   "tu_kiem": "it_doi_chung",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 60
+   }
+  },
+  {
+   "han": "中国",
+   "han_viet": "Trung Quốc",
+   "cung_gap": 7,
+   "do_chat": 0.583,
+   "so_lan_han": 12,
+   "so_lan_viet": 12,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 2
+   }
+  },
+  {
+   "han": "数得",
+   "han_viet": "Phàm lá",
+   "cung_gap": 7,
+   "do_chat": 0.875,
+   "so_lan_han": 9,
+   "so_lan_viet": 7,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 87
+   }
+  },
+  {
+   "han": "凡星得",
+   "han_viet": "Phàm lá số",
+   "cung_gap": 7,
+   "do_chat": 0.824,
+   "so_lan_han": 10,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 87
+   }
+  },
+  {
+   "han": "天机化禄",
+   "han_viet": "Thiên cơ hóa lộc",
+   "cung_gap": 7,
+   "do_chat": 0.7,
+   "so_lan_han": 12,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 195
+   }
+  },
+  {
+   "han": "天同化禄",
+   "han_viet": "Thiên Đồng hóa lộc",
+   "cung_gap": 7,
+   "do_chat": 0.56,
+   "so_lan_han": 16,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 240
+   }
+  },
+  {
+   "han": "这就是",
+   "han_viet": "Đây chính là",
+   "cung_gap": 6,
+   "do_chat": 0.522,
+   "so_lan_han": 16,
+   "so_lan_viet": 7,
+   "tu_kiem": "it_doi_chung",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 26
+   }
+  },
+  {
+   "han": "府昌曲",
+   "han_viet": "Phủ Xương Khúc",
+   "cung_gap": 6,
+   "do_chat": 0.545,
+   "so_lan_han": 13,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 55
+   }
+  },
+  {
+   "han": "铃陀",
+   "han_viet": "Linh Đà",
+   "cung_gap": 6,
+   "do_chat": 0.706,
+   "so_lan_han": 9,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 64
+   }
+  },
+  {
+   "han": "左右禄",
+   "han_viet": "Tả Hữu Lộc",
+   "cung_gap": 6,
+   "do_chat": 0.522,
+   "so_lan_han": 10,
+   "so_lan_viet": 13,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 119
+   }
+  },
+  {
+   "han": "巨梁",
+   "han_viet": "Cự Lương",
+   "cung_gap": 6,
+   "do_chat": 0.8,
+   "so_lan_han": 9,
+   "so_lan_viet": 6,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 120
+   }
+  },
+  {
+   "han": "贪巨",
+   "han_viet": "Tham Cự",
+   "cung_gap": 6,
+   "do_chat": 0.632,
+   "so_lan_han": 6,
+   "so_lan_viet": 13,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 121
+   }
+  },
+  {
+   "han": "紫贪",
+   "han_viet": "Tử Tham",
+   "cung_gap": 6,
+   "do_chat": 0.75,
+   "so_lan_han": 8,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 121
+   }
+  },
+  {
+   "han": "廉相",
+   "han_viet": "Liêm Tướng",
+   "cung_gap": 6,
+   "do_chat": 0.857,
+   "so_lan_han": 8,
+   "so_lan_viet": 6,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 123
+   }
+  },
+  {
+   "han": "昌曲禄",
+   "han_viet": "Xương Khúc Lộc",
+   "cung_gap": 6,
+   "do_chat": 0.75,
+   "so_lan_han": 7,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 127
+   }
+  },
+  {
+   "han": "巨门化禄",
+   "han_viet": "Cự Môn hóa lộc",
+   "cung_gap": 6,
+   "do_chat": 0.5,
+   "so_lan_han": 17,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 217
+   }
+  },
+  {
+   "han": "东南",
+   "han_viet": "Đông Nam",
+   "cung_gap": 6,
+   "do_chat": 0.571,
+   "so_lan_han": 12,
+   "so_lan_viet": 9,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 222
+   }
+  },
+  {
+   "han": "颜色",
+   "han_viet": "Mầu sắc",
+   "cung_gap": 6,
+   "do_chat": 0.75,
+   "so_lan_han": 10,
+   "so_lan_viet": 6,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 226
+   }
+  },
+  {
+   "han": "天时",
+   "han_viet": "Khí hậu",
+   "cung_gap": 6,
+   "do_chat": 0.571,
+   "so_lan_han": 15,
+   "so_lan_viet": 6,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 226
+   }
+  },
+  {
+   "han": "太极点",
+   "han_viet": "Thái cực điểm",
+   "cung_gap": 6,
+   "do_chat": 0.522,
+   "so_lan_han": 17,
+   "so_lan_viet": 6,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 242
+   }
+  },
+  {
+   "han": "福德为",
+   "han_viet": "Phúc Đức là",
+   "cung_gap": 6,
+   "do_chat": 0.5,
+   "so_lan_han": 10,
+   "so_lan_viet": 14,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 286
+   }
+  },
+  {
+   "han": "迁为",
+   "han_viet": "Di là",
+   "cung_gap": 6,
+   "do_chat": 0.545,
+   "so_lan_han": 9,
+   "so_lan_viet": 13,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 287
+   }
+  },
+  {
+   "han": "权照",
+   "han_viet": "Quyền chiếu",
+   "cung_gap": 6,
+   "do_chat": 0.706,
+   "so_lan_han": 10,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 288
+   }
+  },
+  {
+   "han": "以上是",
+   "han_viet": "Ở trên là",
+   "cung_gap": 6,
+   "do_chat": 0.545,
+   "so_lan_han": 10,
+   "so_lan_viet": 12,
+   "tu_kiem": "it_doi_chung",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 410
+   }
+  },
+  {
+   "han": "天机为",
+   "han_viet": "Thiên Cơ là",
+   "cung_gap": 6,
+   "do_chat": 0.522,
+   "so_lan_han": 13,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 416
+   }
+  },
+  {
+   "han": "太阳为",
+   "han_viet": "Thái Dương là",
+   "cung_gap": 6,
+   "do_chat": 0.522,
+   "so_lan_han": 14,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 426
+   }
+  },
+  {
+   "han": "财官迁",
+   "han_viet": "Tài Quan Di",
+   "cung_gap": 6,
+   "do_chat": 0.522,
+   "so_lan_han": 16,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 434
+   }
+  },
+  {
+   "han": "交友化",
+   "han_viet": "Nô bộc phi",
+   "cung_gap": 6,
+   "do_chat": 0.5,
+   "so_lan_han": 9,
+   "so_lan_viet": 15,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 438
+   }
+  },
+  {
+   "han": "化忌入流",
+   "han_viet": "Hoá kỵ nhập lưu",
+   "cung_gap": 6,
+   "do_chat": 0.706,
+   "so_lan_han": 11,
+   "so_lan_viet": 6,
+   "tu_kiem": "am_lech",
+   "loai": "cum",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 449
+   }
+  },
+  {
+   "han": "大疾化忌",
+   "han_viet": "Tật phi Hoá kỵ",
+   "cung_gap": 6,
+   "do_chat": 0.75,
+   "so_lan_han": 7,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 461
+   }
+  },
+  {
+   "han": "紫微坐",
+   "han_viet": "Tử Vi tọa",
+   "cung_gap": 6,
+   "do_chat": 0.706,
+   "so_lan_han": 8,
+   "so_lan_viet": 9,
+   "tu_kiem": "it_doi_chung",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 539
+   }
+  },
+  {
+   "han": "择吉",
+   "han_viet": "Chọn ngày",
+   "cung_gap": 6,
+   "do_chat": 0.5,
+   "so_lan_han": 17,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 547
+   }
+  },
+  {
+   "han": "禅师",
+   "han_viet": "Thiền sư",
+   "cung_gap": 6,
+   "do_chat": 0.632,
+   "so_lan_han": 12,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 616
+   }
+  },
+  {
+   "han": "太阴庙旺",
+   "han_viet": "Thái Âm miếu vượng",
+   "cung_gap": 6,
+   "do_chat": 0.706,
+   "so_lan_han": 7,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 2
+   }
+  },
+  {
+   "han": "紫微贪狼",
+   "han_viet": "Tử Vi Tham Lang",
+   "cung_gap": 6,
+   "do_chat": 0.706,
+   "so_lan_han": 9,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 4
+   }
+  },
+  {
+   "han": "太阳巨门",
+   "han_viet": "Thái Dương Cự Môn",
+   "cung_gap": 6,
+   "do_chat": 0.522,
+   "so_lan_han": 11,
+   "so_lan_viet": 12,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 6
+   }
+  },
+  {
+   "han": "四煞同",
+   "han_viet": "Tứ Sát đồng",
+   "cung_gap": 6,
+   "do_chat": 0.8,
+   "so_lan_han": 8,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 12
+   }
+  },
+  {
+   "han": "空劫同",
+   "han_viet": "Không Kiếp đồng",
+   "cung_gap": 6,
+   "do_chat": 0.522,
+   "so_lan_han": 14,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 13
+   }
+  },
+  {
+   "han": "廉贞同宫",
+   "han_viet": "Liêm Trinh đồng cung",
+   "cung_gap": 6,
+   "do_chat": 0.667,
+   "so_lan_han": 9,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 15
+   }
+  },
+  {
+   "han": "破军化权",
+   "han_viet": "Phá Quân hóa quyền",
+   "cung_gap": 6,
+   "do_chat": 0.75,
+   "so_lan_han": 9,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 49
+   }
+  },
+  {
+   "han": "廉贞入",
+   "han_viet": "Liêm Trinh nhập",
+   "cung_gap": 6,
+   "do_chat": 0.706,
+   "so_lan_han": 7,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 56
+   }
+  },
+  {
+   "han": "命无正曜",
+   "han_viet": "Mệnh vô chính diệu",
+   "cung_gap": 6,
+   "do_chat": 0.5,
+   "so_lan_han": 12,
+   "so_lan_viet": 12,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 76
+   }
+  },
+  {
+   "han": "武曲化权",
+   "han_viet": "Vũ Khúc Hóa Quyền",
+   "cung_gap": 6,
+   "do_chat": 0.8,
+   "so_lan_han": 8,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 77
+   }
+  },
+  {
+   "han": "太阴化禄",
+   "han_viet": "Thái Âm hóa Lộc",
+   "cung_gap": 6,
+   "do_chat": 0.632,
+   "so_lan_han": 12,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 85
+   }
+  },
+  {
+   "han": "太阴化科",
+   "han_viet": "Thái Âm hóa khoa",
+   "cung_gap": 6,
+   "do_chat": 0.706,
+   "so_lan_han": 11,
+   "so_lan_viet": 6,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 85
+   }
+  },
+  {
+   "han": "破军同",
+   "han_viet": "Phá Quân đồng",
+   "cung_gap": 6,
+   "do_chat": 0.632,
+   "so_lan_han": 10,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 98
+   }
+  },
+  {
+   "han": "贪狼同宫",
+   "han_viet": "Tham Lang đồng cung",
+   "cung_gap": 6,
+   "do_chat": 0.706,
+   "so_lan_han": 7,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 101
+   }
+  },
+  {
+   "han": "太阳守命",
+   "han_viet": "Thái Dương thủ mệnh",
+   "cung_gap": 6,
+   "do_chat": 0.667,
+   "so_lan_han": 11,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "cum",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 14
+   }
+  },
+  {
+   "han": "日月夹",
+   "han_viet": "Nhật Nguyệt giáp",
+   "cung_gap": 6,
+   "do_chat": 0.6,
+   "so_lan_han": 10,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 16
+   }
+  },
+  {
+   "han": "武曲与",
+   "han_viet": "Vũ Khúc cùng",
+   "cung_gap": 6,
+   "do_chat": 0.75,
+   "so_lan_han": 8,
+   "so_lan_viet": 8,
+   "tu_kiem": "it_doi_chung",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 18
+   }
+  },
+  {
+   "han": "女命太",
+   "han_viet": "Nữ mệnh Thái",
+   "cung_gap": 6,
+   "do_chat": 0.75,
+   "so_lan_han": 9,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 31
+   }
+  },
+  {
+   "han": "太阳居",
+   "han_viet": "Thái Dương cư",
+   "cung_gap": 6,
+   "do_chat": 0.545,
+   "so_lan_han": 13,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 83
+   }
+  },
+  {
+   "han": "贪廉",
+   "han_viet": "Tham Liêm",
+   "cung_gap": 6,
+   "do_chat": 0.667,
+   "so_lan_han": 7,
+   "so_lan_viet": 11,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 71
+   }
+  },
+  {
+   "han": "火羊",
+   "han_viet": "Hỏa Dương",
+   "cung_gap": 6,
+   "do_chat": 0.632,
+   "so_lan_han": 10,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 98
+   }
+  },
+  {
+   "han": "四煞星",
+   "han_viet": "Tứ Sát tinh",
+   "cung_gap": 6,
+   "do_chat": 0.6,
+   "so_lan_han": 13,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 110
+   }
+  },
+  {
+   "han": "加六",
+   "han_viet": "Gia lục",
+   "cung_gap": 6,
+   "do_chat": 0.522,
+   "so_lan_han": 15,
+   "so_lan_viet": 8,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 179
+   }
+  },
+  {
+   "han": "天同化权",
+   "han_viet": "Thiên Đồng hóa Quyền",
+   "cung_gap": 6,
+   "do_chat": 0.522,
+   "so_lan_han": 14,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 240
+   }
+  },
+  {
+   "han": "武曲入",
+   "han_viet": "Vũ Khúc nhập",
+   "cung_gap": 5,
+   "do_chat": 0.526,
+   "so_lan_han": 12,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 64
+   }
+  },
+  {
+   "han": "机同",
+   "han_viet": "Cơ đồng",
+   "cung_gap": 5,
+   "do_chat": 0.625,
+   "so_lan_han": 6,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 118
+   }
+  },
+  {
+   "han": "紫阳",
+   "han_viet": "Tử Dương",
+   "cung_gap": 5,
+   "do_chat": 0.769,
+   "so_lan_han": 8,
+   "so_lan_viet": 5,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 119
+   }
+  },
+  {
+   "han": "阳武",
+   "han_viet": "Dương Vũ",
+   "cung_gap": 5,
+   "do_chat": 0.556,
+   "so_lan_han": 6,
+   "so_lan_viet": 12,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 119
+   }
+  },
+  {
+   "han": "陷而",
+   "han_viet": "HÃM NHI",
+   "cung_gap": 5,
+   "do_chat": 0.526,
+   "so_lan_han": 13,
+   "so_lan_viet": 6,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 120
+   }
+  },
+  {
+   "han": "主星为巨",
+   "han_viet": "Chủ tinh là Cự",
+   "cung_gap": 5,
+   "do_chat": 0.769,
+   "so_lan_han": 8,
+   "so_lan_viet": 5,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 121
+   }
+  },
+  {
+   "han": "武廉",
+   "han_viet": "Vũ Liêm",
+   "cung_gap": 5,
+   "do_chat": 0.769,
+   "so_lan_han": 7,
+   "so_lan_viet": 6,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 122
+   }
+  },
+  {
+   "han": "阴贪",
+   "han_viet": "Âm Tham",
+   "cung_gap": 5,
+   "do_chat": 0.556,
+   "so_lan_han": 6,
+   "so_lan_viet": 12,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 122
+   }
+  },
+  {
+   "han": "破同",
+   "han_viet": "Phá đồng",
+   "cung_gap": 5,
+   "do_chat": 0.556,
+   "so_lan_han": 9,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 148
+   }
+  },
+  {
+   "han": "夫妻宫天",
+   "han_viet": "Cung phu thê Thiên",
+   "cung_gap": 5,
+   "do_chat": 0.769,
+   "so_lan_han": 7,
+   "so_lan_viet": 6,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 156
+   }
+  },
+  {
+   "han": "刑耗",
+   "han_viet": "Hình Hao",
+   "cung_gap": 5,
+   "do_chat": 0.625,
+   "so_lan_han": 10,
+   "so_lan_viet": 6,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 160
+   }
+  },
+  {
+   "han": "港台",
+   "han_viet": "Hương Cảng",
+   "cung_gap": 5,
+   "do_chat": 0.833,
+   "so_lan_han": 6,
+   "so_lan_viet": 6,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 184
+   }
+  },
+  {
+   "han": "洛书",
+   "han_viet": "Lạc Thư",
+   "cung_gap": 5,
+   "do_chat": 0.909,
+   "so_lan_han": 6,
+   "so_lan_viet": 5,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 235
+   }
+  },
+  {
+   "han": "河图",
+   "han_viet": "Hà Đồ",
+   "cung_gap": 5,
+   "do_chat": 1.0,
+   "so_lan_han": 5,
+   "so_lan_viet": 5,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 235
+   }
+  },
+  {
+   "han": "禄是情",
+   "han_viet": "Lộc là tình",
+   "cung_gap": 5,
+   "do_chat": 1.0,
+   "so_lan_han": 5,
+   "so_lan_viet": 5,
+   "tu_kiem": "it_doi_chung",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 248
+   }
+  },
+  {
+   "han": "大限疾厄",
+   "han_viet": "Tật Ách đại hạn",
+   "cung_gap": 5,
+   "do_chat": 0.5,
+   "so_lan_han": 11,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 259
+   }
+  },
+  {
+   "han": "为合",
+   "han_viet": "Là hợp",
+   "cung_gap": 5,
+   "do_chat": 0.526,
+   "so_lan_han": 13,
+   "so_lan_viet": 6,
+   "tu_kiem": "it_doi_chung",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 260
+   }
+  },
+  {
+   "han": "我化",
+   "han_viet": "Ta Hóa",
+   "cung_gap": 5,
+   "do_chat": 0.769,
+   "so_lan_han": 8,
+   "so_lan_viet": 5,
+   "tu_kiem": "it_doi_chung",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 265
+   }
+  },
+  {
+   "han": "若化忌冲",
+   "han_viet": "Nếu Hóa Kị xung",
+   "cung_gap": 5,
+   "do_chat": 0.833,
+   "so_lan_han": 7,
+   "so_lan_viet": 5,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 283
+   }
+  },
+  {
+   "han": "为夫之",
+   "han_viet": "Thê biểu thị",
+   "cung_gap": 5,
+   "do_chat": 0.5,
+   "so_lan_han": 12,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 286
+   }
+  },
+  {
+   "han": "为迁之",
+   "han_viet": "Điền Trạch của",
+   "cung_gap": 5,
+   "do_chat": 0.5,
+   "so_lan_han": 5,
+   "so_lan_viet": 15,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 287
+   }
+  },
+  {
+   "han": "之子",
+   "han_viet": "Tức của",
+   "cung_gap": 5,
+   "do_chat": 0.526,
+   "so_lan_han": 8,
+   "so_lan_viet": 11,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 287
+   }
+  },
+  {
+   "han": "权或",
+   "han_viet": "Quyền hoặc",
+   "cung_gap": 5,
+   "do_chat": 0.556,
+   "so_lan_han": 10,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 289
+   }
+  },
+  {
+   "han": "财为",
+   "han_viet": "Bạch là",
+   "cung_gap": 5,
+   "do_chat": 0.526,
+   "so_lan_han": 6,
+   "so_lan_viet": 13,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 300
+   }
+  },
+  {
+   "han": "之兄",
+   "han_viet": "Đệ của",
+   "cung_gap": 5,
+   "do_chat": 0.526,
+   "so_lan_han": 11,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 300
+   }
+  },
+  {
+   "han": "化科入财",
+   "han_viet": "Hóa Khoa nhập Tài",
+   "cung_gap": 5,
+   "do_chat": 0.667,
+   "so_lan_han": 10,
+   "so_lan_viet": 5,
+   "tu_kiem": "am_khop",
+   "loai": "cum",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 308
+   }
+  },
+  {
+   "han": "线和",
+   "han_viet": "Tật và",
+   "cung_gap": 5,
+   "do_chat": 0.5,
+   "so_lan_han": 12,
+   "so_lan_viet": 8,
+   "tu_kiem": "it_doi_chung",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 346
+   }
+  },
+  {
+   "han": "总之",
+   "han_viet": "Tóm lại",
+   "cung_gap": 5,
+   "do_chat": 0.588,
+   "so_lan_han": 12,
+   "so_lan_viet": 5,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 369
+   }
+  },
+  {
+   "han": "本命财帛",
+   "han_viet": "Tài bạch bản mệnh",
+   "cung_gap": 5,
+   "do_chat": 0.526,
+   "so_lan_han": 13,
+   "so_lan_viet": 6,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 384
+   }
+  },
+  {
+   "han": "大财化忌",
+   "han_viet": "Tài phi Hoá kỵ",
+   "cung_gap": 5,
+   "do_chat": 0.909,
+   "so_lan_han": 6,
+   "so_lan_viet": 5,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 408
+   }
+  },
+  {
+   "han": "田化",
+   "han_viet": "Điền phi",
+   "cung_gap": 5,
+   "do_chat": 0.769,
+   "so_lan_han": 7,
+   "so_lan_viet": 6,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 408
+   }
+  },
+  {
+   "han": "如果是",
+   "han_viet": "Nếu như là",
+   "cung_gap": 5,
+   "do_chat": 0.833,
+   "so_lan_han": 7,
+   "so_lan_viet": 5,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 429
+   }
+  },
+  {
+   "han": "原忌冲流",
+   "han_viet": "Nguyên Kỵ xung lưu",
+   "cung_gap": 5,
+   "do_chat": 0.769,
+   "so_lan_han": 8,
+   "so_lan_viet": 5,
+   "tu_kiem": "am_khop",
+   "loai": "cum",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 430
+   }
+  },
+  {
+   "han": "曲入命",
+   "han_viet": "Khúc nhập mệnh",
+   "cung_gap": 5,
+   "do_chat": 1.0,
+   "so_lan_han": 5,
+   "so_lan_viet": 5,
+   "tu_kiem": "am_khop",
+   "loai": "cum",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 439
+   }
+  },
+  {
+   "han": "昌曲夹",
+   "han_viet": "Xương Khúc giáp",
+   "cung_gap": 5,
+   "do_chat": 0.714,
+   "so_lan_han": 7,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 439
+   }
+  },
+  {
+   "han": "太阴入",
+   "han_viet": "Thái Âm nhập",
+   "cung_gap": 5,
+   "do_chat": 0.526,
+   "so_lan_han": 7,
+   "so_lan_viet": 12,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 453
+   }
+  },
+  {
+   "han": "廉贞在",
+   "han_viet": "Liêm Trinh tại",
+   "cung_gap": 5,
+   "do_chat": 0.526,
+   "so_lan_han": 11,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 495
+   }
+  },
+  {
+   "han": "天机在",
+   "han_viet": "Thiên Cơ tại",
+   "cung_gap": 5,
+   "do_chat": 0.5,
+   "so_lan_han": 12,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 513
+   }
+  },
+  {
+   "han": "专辅",
+   "han_viet": "Chuyên phụ",
+   "cung_gap": 5,
+   "do_chat": 0.625,
+   "so_lan_han": 11,
+   "so_lan_viet": 5,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 588
+   }
+  },
+  {
+   "han": "云谷禅师",
+   "han_viet": "Vân cốc thiền sư",
+   "cung_gap": 5,
+   "do_chat": 1.0,
+   "so_lan_han": 5,
+   "so_lan_viet": 5,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tvdstt2",
+    "trang_pdf": 616
+   }
+  },
+  {
+   "han": "太阴为",
+   "han_viet": "Thái Âm là",
+   "cung_gap": 5,
+   "do_chat": 0.526,
+   "so_lan_han": 11,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 2
+   }
+  },
+  {
+   "han": "紫微天相",
+   "han_viet": "Tử Vi Thiên Tướng",
+   "cung_gap": 5,
+   "do_chat": 0.556,
+   "so_lan_han": 10,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 4
+   }
+  },
+  {
+   "han": "天机巨",
+   "han_viet": "Thiên Cơ Cự",
+   "cung_gap": 5,
+   "do_chat": 0.714,
+   "so_lan_han": 5,
+   "so_lan_viet": 9,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 5
+   }
+  },
+  {
+   "han": "太阳陷地",
+   "han_viet": "Thái Dương hãm địa",
+   "cung_gap": 5,
+   "do_chat": 0.714,
+   "so_lan_han": 8,
+   "so_lan_viet": 6,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 40
+   }
+  },
+  {
+   "han": "大吉之",
+   "han_viet": "Là điềm đại",
+   "cung_gap": 5,
+   "do_chat": 0.833,
+   "so_lan_han": 7,
+   "so_lan_viet": 5,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 50
+   }
+  },
+  {
+   "han": "双禄",
+   "han_viet": "Song Lộc",
+   "cung_gap": 5,
+   "do_chat": 0.556,
+   "so_lan_han": 12,
+   "so_lan_viet": 6,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 52
+   }
+  },
+  {
+   "han": "天刑同宫",
+   "han_viet": "Thiên Hình đồng cung",
+   "cung_gap": 5,
+   "do_chat": 0.667,
+   "so_lan_han": 7,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 75
+   }
+  },
+  {
+   "han": "阴入",
+   "han_viet": "Âm nhập",
+   "cung_gap": 5,
+   "do_chat": 0.526,
+   "so_lan_han": 9,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 85
+   }
+  },
+  {
+   "han": "太阴同宫",
+   "han_viet": "Thái Âm đồng cung",
+   "cung_gap": 5,
+   "do_chat": 0.714,
+   "so_lan_han": 7,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dai-toan",
+    "trang_pdf": 91
+   }
+  },
+  {
+   "han": "府居",
+   "han_viet": "Phủ cư",
+   "cung_gap": 5,
+   "do_chat": 0.714,
+   "so_lan_han": 8,
+   "so_lan_viet": 6,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 17
+   }
+  },
+  {
+   "han": "廉贞遇",
+   "han_viet": "Liêm trinh ngộ",
+   "cung_gap": 5,
+   "do_chat": 0.909,
+   "so_lan_han": 5,
+   "so_lan_viet": 6,
+   "tu_kiem": "am_lech",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 21
+   }
+  },
+  {
+   "han": "武曲同宫",
+   "han_viet": "Vũ Khúc đồng cung",
+   "cung_gap": 5,
+   "do_chat": 0.588,
+   "so_lan_han": 9,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 25
+   }
+  },
+  {
+   "han": "贪狼廉贞",
+   "han_viet": "Tham Lang Liêm Trinh",
+   "cung_gap": 5,
+   "do_chat": 0.667,
+   "so_lan_han": 5,
+   "so_lan_viet": 10,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 25
+   }
+  },
+  {
+   "han": "紫府同宫",
+   "han_viet": "Tử Phủ đồng cung",
+   "cung_gap": 5,
+   "do_chat": 0.588,
+   "so_lan_han": 10,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_khop",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 28
+   }
+  },
+  {
+   "han": "太微赋",
+   "han_viet": "Thái Vi Phú",
+   "cung_gap": 5,
+   "do_chat": 0.667,
+   "so_lan_han": 7,
+   "so_lan_viet": 8,
+   "tu_kiem": "it_doi_chung",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+    "trang_pdf": 66
+   }
+  },
+  {
+   "han": "身宫入",
+   "han_viet": "Thân cung nhập",
+   "cung_gap": 5,
+   "do_chat": 0.588,
+   "so_lan_han": 8,
+   "so_lan_viet": 9,
+   "tu_kiem": "it_doi_chung",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 83
+   }
+  },
+  {
+   "han": "命宫居",
+   "han_viet": "Mệnh cung cư",
+   "cung_gap": 5,
+   "do_chat": 0.769,
+   "so_lan_han": 8,
+   "so_lan_viet": 5,
+   "tu_kiem": "am_khop",
+   "loai": "manh_cau",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 90
+   }
+  },
+  {
+   "han": "破军化禄",
+   "han_viet": "Phá quân hóa lộc",
+   "cung_gap": 5,
+   "do_chat": 0.526,
+   "so_lan_han": 11,
+   "so_lan_viet": 8,
+   "tu_kiem": "am_khop",
+   "loai": "ghep",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 179
+   }
+  },
+  {
+   "han": "年面",
+   "han_viet": "Dung mạo",
+   "cung_gap": 5,
+   "do_chat": 0.5,
+   "so_lan_han": 13,
+   "so_lan_viet": 7,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "dau-so-tinh-thanh-phan-1-tap-1",
+    "trang_pdf": 233
+   }
+  },
+  {
+   "han": "本命事业",
+   "han_viet": "Quan Lộc bản mệnh",
+   "cung_gap": 5,
+   "do_chat": 0.556,
+   "so_lan_han": 12,
+   "so_lan_viet": 6,
+   "tu_kiem": "am_lech",
+   "loai": "tu",
+   "vi_du": {
+    "sach": "tu-vi-dau-so-menh-van-phan-tich-tu-tang-sinh-4-2-2019-30-tet-ky-hoi-thien-hoa-dong-nhan-done",
+    "trang_pdf": 277
+   }
+  }
+ ]
+}

@@ -1,0 +1,1044 @@
+{
+ "schema_version": "tu_vi_do_sang_v2",
+ "phai": "tan_bien",
+ "ten_bang": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang), phần 2 — danh sách cung theo từng mức sáng ở đề mục mỗi sao",
+ "nguon": {
+  "sach": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang), phần 2",
+  "tep": "thư viện sách/TUVIFULL/TU VI DAU SO TAN BIENPHAN2.pdf",
+  "cach_chep": "Máy đọc lớp chữ của tệp theo trang (scripts/tu_dien_tu_vi.py do-sang); mỗi ô kèm số trang của tệp và nguyên dòng sách. Ô ghi cach_biet = loai_tru là suy ra từ chữ in sai, không phải đọc thẳng.",
+  "ghi_chu": "Sách chia năm mức (miếu, vượng, đắc, bình hòa, hãm); không có mức «lợi» và «bất đắc» của hình Toàn Thư."
+ },
+ "muc": [
+  {
+   "ma": "mieu",
+   "ten": "miếu",
+   "nhan": "Miếu địa (sáng nhất)",
+   "diem": 4
+  },
+  {
+   "ma": "vuong",
+   "ten": "vượng",
+   "nhan": "Vượng địa (sáng)",
+   "diem": 3
+  },
+  {
+   "ma": "dac",
+   "ten": "đắc",
+   "nhan": "Đắc địa (khá)",
+   "diem": 2
+  },
+  {
+   "ma": "binh",
+   "ten": "bình",
+   "nhan": "Bình hòa (trung tính)",
+   "diem": 0
+  },
+  {
+   "ma": "ham",
+   "ten": "hãm",
+   "nhan": "Hãm địa (tối)",
+   "diem": -2
+  }
+ ],
+ "chu_viet_tat": {
+  "紫": "Tử Vi",
+  "机": "Thiên Cơ",
+  "日": "Thái Dương",
+  "武": "Vũ Khúc",
+  "同": "Thiên Đồng",
+  "贞": "Liêm Trinh",
+  "府": "Thiên Phủ",
+  "月": "Thái Âm",
+  "贪": "Tham Lang",
+  "巨": "Cự Môn",
+  "相": "Thiên Tướng",
+  "梁": "Thiên Lương",
+  "杀": "Thất Sát",
+  "破": "Phá Quân"
+ },
+ "chinh_tinh": [
+  "Tử Vi",
+  "Thiên Cơ",
+  "Thái Dương",
+  "Vũ Khúc",
+  "Thiên Đồng",
+  "Liêm Trinh",
+  "Thiên Phủ",
+  "Thái Âm",
+  "Tham Lang",
+  "Cự Môn",
+  "Thiên Tướng",
+  "Thiên Lương",
+  "Thất Sát",
+  "Phá Quân"
+ ],
+ "hinh": {
+  "mieu": {
+   "ty": "府杀破",
+   "suu": "武贪",
+   "dan": "紫同府相杀",
+   "mao": "机巨",
+   "thin": "机武贞梁",
+   "ti": "紫日",
+   "ngo": "紫日府梁杀破",
+   "mui": "武贪",
+   "than": "紫同府相杀",
+   "dau": "机月巨",
+   "tuat": "机武贞月梁",
+   "hoi": "月"
+  },
+  "vuong": {
+   "ty": "武同贞月巨相梁",
+   "suu": "破",
+   "dan": "日武贞巨梁",
+   "mao": "日梁",
+   "thin": "紫日府贪相",
+   "ti": "机杀",
+   "ngo": "武贞巨相",
+   "mui": "破",
+   "than": "机武贞月梁",
+   "dau": "",
+   "tuat": "紫府贪相",
+   "hoi": "杀"
+  },
+  "dac": {
+   "ty": "机",
+   "suu": "紫机日贞月相梁杀",
+   "dan": "贪",
+   "mao": "武同",
+   "thin": "破",
+   "ti": "同府相",
+   "ngo": "机",
+   "mui": "紫机日贞府月相梁杀",
+   "than": "贪巨",
+   "dau": "武",
+   "tuat": "破",
+   "hoi": "同府巨相"
+  },
+  "binh": {
+   "ty": "紫",
+   "suu": "府",
+   "dan": "",
+   "mao": "紫府",
+   "thin": "",
+   "ti": "",
+   "ngo": "",
+   "mui": "",
+   "than": "",
+   "dau": "紫府",
+   "tuat": "",
+   "hoi": "紫"
+  },
+  "ham": {
+   "ty": "日贪",
+   "suu": "同巨",
+   "dan": "机月破",
+   "mao": "贞月贪相杀破",
+   "thin": "同月巨杀",
+   "ti": "武贞月贪巨梁破",
+   "ngo": "同月贪",
+   "mui": "同巨",
+   "than": "日破",
+   "dau": "日同贞贪相梁杀破",
+   "tuat": "日同巨杀",
+   "hoi": "机日武贞贪梁破"
+  }
+ },
+ "o": {
+  "Tử Vi": {
+   "ty": {
+    "muc": "bình",
+    "trang_tep": 3,
+    "cau": "− Bình hòa: Hợi, Tý, Mão, Dậu: kém thông minh, nhân hậu."
+   },
+   "suu": {
+    "muc": "đắc",
+    "trang_tep": 3,
+    "cau": "− Đắc địa: Sửu, Mùi: thông minh, thao lược hay liều lĩnh."
+   },
+   "dan": {
+    "muc": "miếu",
+    "trang_tep": 3,
+    "cau": "− Miếu địa: Tỵ, Ngọ, Dần, Thân: thông minh, trung hậu, nghiêm cẩn, uy nghi."
+   },
+   "mao": {
+    "muc": "bình",
+    "trang_tep": 3,
+    "cau": "− Bình hòa: Hợi, Tý, Mão, Dậu: kém thông minh, nhân hậu."
+   },
+   "thin": {
+    "muc": "vượng",
+    "trang_tep": 3,
+    "cau": "− Vượng địa: Thìn, Tuất: thông minh, đa mưu túc trí, bất nghĩa, có oai phong."
+   },
+   "ti": {
+    "muc": "miếu",
+    "trang_tep": 3,
+    "cau": "− Miếu địa: Tỵ, Ngọ, Dần, Thân: thông minh, trung hậu, nghiêm cẩn, uy nghi."
+   },
+   "ngo": {
+    "muc": "miếu",
+    "trang_tep": 3,
+    "cau": "− Miếu địa: Tỵ, Ngọ, Dần, Thân: thông minh, trung hậu, nghiêm cẩn, uy nghi."
+   },
+   "mui": {
+    "muc": "đắc",
+    "trang_tep": 3,
+    "cau": "− Đắc địa: Sửu, Mùi: thông minh, thao lược hay liều lĩnh."
+   },
+   "than": {
+    "muc": "miếu",
+    "trang_tep": 3,
+    "cau": "− Miếu địa: Tỵ, Ngọ, Dần, Thân: thông minh, trung hậu, nghiêm cẩn, uy nghi."
+   },
+   "dau": {
+    "muc": "bình",
+    "trang_tep": 3,
+    "cau": "− Bình hòa: Hợi, Tý, Mão, Dậu: kém thông minh, nhân hậu."
+   },
+   "tuat": {
+    "muc": "vượng",
+    "trang_tep": 3,
+    "cau": "− Vượng địa: Thìn, Tuất: thông minh, đa mưu túc trí, bất nghĩa, có oai phong."
+   },
+   "hoi": {
+    "muc": "bình",
+    "trang_tep": 3,
+    "cau": "− Bình hòa: Hợi, Tý, Mão, Dậu: kém thông minh, nhân hậu."
+   }
+  },
+  "Thiên Cơ": {
+   "ty": {
+    "muc": "đắc",
+    "trang_tep": 5,
+    "cau": "− Đắc địa: Tý, Ngọ, Sửu, Mùi"
+   },
+   "suu": {
+    "muc": "đắc",
+    "trang_tep": 5,
+    "cau": "− Đắc địa: Tý, Ngọ, Sửu, Mùi"
+   },
+   "dan": {
+    "muc": "hãm",
+    "trang_tep": 5,
+    "cau": "− Hãm địa: Dần, Hợi: kém sáng suốt, từ thiện"
+   },
+   "mao": {
+    "muc": "miếu",
+    "trang_tep": 5,
+    "cau": "− Miếu địa: Thìn, Tuất, Mão, Dậu"
+   },
+   "thin": {
+    "muc": "miếu",
+    "trang_tep": 5,
+    "cau": "− Miếu địa: Thìn, Tuất, Mão, Dậu"
+   },
+   "ti": {
+    "muc": "vượng",
+    "trang_tep": 5,
+    "cau": "− Vượng địa: Tỵ, Thân"
+   },
+   "ngo": {
+    "muc": "đắc",
+    "trang_tep": 5,
+    "cau": "− Đắc địa: Tý, Ngọ, Sửu, Mùi"
+   },
+   "mui": {
+    "muc": "đắc",
+    "trang_tep": 5,
+    "cau": "− Đắc địa: Tý, Ngọ, Sửu, Mùi"
+   },
+   "than": {
+    "muc": "vượng",
+    "trang_tep": 5,
+    "cau": "− Vượng địa: Tỵ, Thân"
+   },
+   "dau": {
+    "muc": "miếu",
+    "trang_tep": 5,
+    "cau": "− Miếu địa: Thìn, Tuất, Mão, Dậu"
+   },
+   "tuat": {
+    "muc": "miếu",
+    "trang_tep": 5,
+    "cau": "− Miếu địa: Thìn, Tuất, Mão, Dậu"
+   },
+   "hoi": {
+    "muc": "hãm",
+    "trang_tep": 5,
+    "cau": "− Hãm địa: Dần, Hợi: kém sáng suốt, từ thiện"
+   }
+  },
+  "Thái Dương": {
+   "ty": {
+    "muc": "hãm",
+    "trang_tep": 5,
+    "cau": "− Hãm địa: Thân, Dậu, Tuất, Hợi, Tý"
+   },
+   "suu": {
+    "muc": "đắc",
+    "trang_tep": 5,
+    "cau": "− Đắc địa: Sửu, Mùi"
+   },
+   "dan": {
+    "muc": "vượng",
+    "trang_tep": 5,
+    "cau": "− Vượng địa: Dần, Mão, Thìn"
+   },
+   "mao": {
+    "muc": "vượng",
+    "trang_tep": 5,
+    "cau": "− Vượng địa: Dần, Mão, Thìn"
+   },
+   "thin": {
+    "muc": "vượng",
+    "trang_tep": 5,
+    "cau": "− Vượng địa: Dần, Mão, Thìn"
+   },
+   "ti": {
+    "muc": "miếu",
+    "trang_tep": 5,
+    "cau": "− Miếu địa: Tỵ, Ngọ"
+   },
+   "ngo": {
+    "muc": "miếu",
+    "trang_tep": 5,
+    "cau": "− Miếu địa: Tỵ, Ngọ"
+   },
+   "mui": {
+    "muc": "đắc",
+    "trang_tep": 5,
+    "cau": "− Đắc địa: Sửu, Mùi"
+   },
+   "than": {
+    "muc": "hãm",
+    "trang_tep": 5,
+    "cau": "− Hãm địa: Thân, Dậu, Tuất, Hợi, Tý"
+   },
+   "dau": {
+    "muc": "hãm",
+    "trang_tep": 5,
+    "cau": "− Hãm địa: Thân, Dậu, Tuất, Hợi, Tý"
+   },
+   "tuat": {
+    "muc": "hãm",
+    "trang_tep": 5,
+    "cau": "− Hãm địa: Thân, Dậu, Tuất, Hợi, Tý"
+   },
+   "hoi": {
+    "muc": "hãm",
+    "trang_tep": 5,
+    "cau": "− Hãm địa: Thân, Dậu, Tuất, Hợi, Tý"
+   }
+  },
+  "Vũ Khúc": {
+   "ty": {
+    "muc": "vượng",
+    "trang_tep": 5,
+    "cau": "− Vượng địa: Dần, Thân, Tý, Ngọ"
+   },
+   "suu": {
+    "muc": "miếu",
+    "trang_tep": 4,
+    "cau": "− Miếu địa: Thìn, Tuất, Sửu, Mùi"
+   },
+   "dan": {
+    "muc": "vượng",
+    "trang_tep": 5,
+    "cau": "− Vượng địa: Dần, Thân, Tý, Ngọ"
+   },
+   "mao": {
+    "muc": "đắc",
+    "trang_tep": 5,
+    "cau": "− Đắc địa: Mão, Dậu"
+   },
+   "thin": {
+    "muc": "miếu",
+    "trang_tep": 4,
+    "cau": "− Miếu địa: Thìn, Tuất, Sửu, Mùi"
+   },
+   "ti": {
+    "muc": "hãm",
+    "trang_tep": 5,
+    "cau": "− Hãm địa: Tỵ, Hợi: tham lam, ương ngạnh, phá tán."
+   },
+   "ngo": {
+    "muc": "vượng",
+    "trang_tep": 5,
+    "cau": "− Vượng địa: Dần, Thân, Tý, Ngọ"
+   },
+   "mui": {
+    "muc": "miếu",
+    "trang_tep": 4,
+    "cau": "− Miếu địa: Thìn, Tuất, Sửu, Mùi"
+   },
+   "than": {
+    "muc": "vượng",
+    "trang_tep": 5,
+    "cau": "− Vượng địa: Dần, Thân, Tý, Ngọ"
+   },
+   "dau": {
+    "muc": "đắc",
+    "trang_tep": 5,
+    "cau": "− Đắc địa: Mão, Dậu"
+   },
+   "tuat": {
+    "muc": "miếu",
+    "trang_tep": 4,
+    "cau": "− Miếu địa: Thìn, Tuất, Sửu, Mùi"
+   },
+   "hoi": {
+    "muc": "hãm",
+    "trang_tep": 5,
+    "cau": "− Hãm địa: Tỵ, Hợi: tham lam, ương ngạnh, phá tán."
+   }
+  },
+  "Thiên Đồng": {
+   "ty": {
+    "muc": "vượng",
+    "trang_tep": 4,
+    "cau": "− Vượng địa: Tý"
+   },
+   "suu": {
+    "muc": "hãm",
+    "trang_tep": 4,
+    "cau": "− Hãm địa: Ngọ, Dậu, Thìn, Tuất, Sửu, Mùi"
+   },
+   "dan": {
+    "muc": "miếu",
+    "trang_tep": 4,
+    "cau": "− Miếu địa: Dần, Thân"
+   },
+   "mao": {
+    "muc": "đắc",
+    "trang_tep": 4,
+    "cau": "− Đắc địa: Mão, Tỵ, Hợi"
+   },
+   "thin": {
+    "muc": "hãm",
+    "trang_tep": 4,
+    "cau": "− Hãm địa: Ngọ, Dậu, Thìn, Tuất, Sửu, Mùi"
+   },
+   "ti": {
+    "muc": "đắc",
+    "trang_tep": 4,
+    "cau": "− Đắc địa: Mão, Tỵ, Hợi"
+   },
+   "ngo": {
+    "muc": "hãm",
+    "trang_tep": 4,
+    "cau": "− Hãm địa: Ngọ, Dậu, Thìn, Tuất, Sửu, Mùi"
+   },
+   "mui": {
+    "muc": "hãm",
+    "trang_tep": 4,
+    "cau": "− Hãm địa: Ngọ, Dậu, Thìn, Tuất, Sửu, Mùi"
+   },
+   "than": {
+    "muc": "miếu",
+    "trang_tep": 4,
+    "cau": "− Miếu địa: Dần, Thân"
+   },
+   "dau": {
+    "muc": "hãm",
+    "trang_tep": 4,
+    "cau": "− Hãm địa: Ngọ, Dậu, Thìn, Tuất, Sửu, Mùi"
+   },
+   "tuat": {
+    "muc": "hãm",
+    "trang_tep": 4,
+    "cau": "− Hãm địa: Ngọ, Dậu, Thìn, Tuất, Sửu, Mùi"
+   },
+   "hoi": {
+    "muc": "đắc",
+    "trang_tep": 4,
+    "cau": "− Đắc địa: Mão, Tỵ, Hợi"
+   }
+  },
+  "Liêm Trinh": {
+   "ty": {
+    "muc": "vượng",
+    "trang_tep": 4,
+    "cau": "− Vượng địa: Tý, Ngọ, Dần, Thân"
+   },
+   "suu": {
+    "muc": "đắc",
+    "trang_tep": 4,
+    "cau": "− Đắc địa: Sửu, Mùi"
+   },
+   "dan": {
+    "muc": "vượng",
+    "trang_tep": 4,
+    "cau": "− Vượng địa: Tý, Ngọ, Dần, Thân"
+   },
+   "mao": {
+    "muc": "hãm",
+    "trang_tep": 4,
+    "cau": "− Hãm địa: Tỵ, Hợi, Mão, Dậu: khắc nghiệt"
+   },
+   "thin": {
+    "muc": "miếu",
+    "trang_tep": 4,
+    "cau": "− Miếu địa: Thìn, Tuất"
+   },
+   "ti": {
+    "muc": "hãm",
+    "trang_tep": 4,
+    "cau": "− Hãm địa: Tỵ, Hợi, Mão, Dậu: khắc nghiệt"
+   },
+   "ngo": {
+    "muc": "vượng",
+    "trang_tep": 4,
+    "cau": "− Vượng địa: Tý, Ngọ, Dần, Thân"
+   },
+   "mui": {
+    "muc": "đắc",
+    "trang_tep": 4,
+    "cau": "− Đắc địa: Sửu, Mùi"
+   },
+   "than": {
+    "muc": "vượng",
+    "trang_tep": 4,
+    "cau": "− Vượng địa: Tý, Ngọ, Dần, Thân"
+   },
+   "dau": {
+    "muc": "hãm",
+    "trang_tep": 4,
+    "cau": "− Hãm địa: Tỵ, Hợi, Mão, Dậu: khắc nghiệt"
+   },
+   "tuat": {
+    "muc": "miếu",
+    "trang_tep": 4,
+    "cau": "− Miếu địa: Thìn, Tuất"
+   },
+   "hoi": {
+    "muc": "hãm",
+    "trang_tep": 4,
+    "cau": "− Hãm địa: Tỵ, Hợi, Mão, Dậu: khắc nghiệt"
+   }
+  },
+  "Thiên Phủ": {
+   "ty": {
+    "muc": "miếu",
+    "trang_tep": 5,
+    "cau": "− Miếu địa: Dần, Thân, Tý, Ngọ"
+   },
+   "suu": {
+    "muc": "bình",
+    "trang_tep": 6,
+    "cau": "− Bình hòa: Mão, Dậu, Sửu"
+   },
+   "dan": {
+    "muc": "miếu",
+    "trang_tep": 5,
+    "cau": "− Miếu địa: Dần, Thân, Tý, Ngọ"
+   },
+   "mao": {
+    "muc": "bình",
+    "trang_tep": 6,
+    "cau": "− Bình hòa: Mão, Dậu, Sửu"
+   },
+   "thin": {
+    "muc": "vượng",
+    "trang_tep": 6,
+    "cau": "− Vượng địa: Thìn, Tuất"
+   },
+   "ti": {
+    "muc": "đắc",
+    "trang_tep": 6,
+    "cau": "− Đắc địa: Tỵ, Hợi, Mùi"
+   },
+   "ngo": {
+    "muc": "miếu",
+    "trang_tep": 5,
+    "cau": "− Miếu địa: Dần, Thân, Tý, Ngọ"
+   },
+   "mui": {
+    "muc": "đắc",
+    "trang_tep": 6,
+    "cau": "− Đắc địa: Tỵ, Hợi, Mùi"
+   },
+   "than": {
+    "muc": "miếu",
+    "trang_tep": 5,
+    "cau": "− Miếu địa: Dần, Thân, Tý, Ngọ"
+   },
+   "dau": {
+    "muc": "bình",
+    "trang_tep": 6,
+    "cau": "− Bình hòa: Mão, Dậu, Sửu"
+   },
+   "tuat": {
+    "muc": "vượng",
+    "trang_tep": 6,
+    "cau": "− Vượng địa: Thìn, Tuất"
+   },
+   "hoi": {
+    "muc": "đắc",
+    "trang_tep": 6,
+    "cau": "− Đắc địa: Tỵ, Hợi, Mùi"
+   }
+  },
+  "Thái Âm": {
+   "ty": {
+    "muc": "vượng",
+    "trang_tep": 6,
+    "cau": "− Vượng địa: Thân, Tý"
+   },
+   "suu": {
+    "muc": "đắc",
+    "trang_tep": 6,
+    "cau": "− Đắc địa: Sửu, Mùi"
+   },
+   "dan": {
+    "muc": "hãm",
+    "trang_tep": 6,
+    "cau": "− Hãm địa: Dần, mẫu"
+   },
+   "mao": {
+    "muc": "hãm",
+    "trang_tep": 6,
+    "cau": "− Hãm địa: Dần, mẫu",
+    "cach_biet": "loai_tru",
+    "chu_in": "mẫu"
+   },
+   "thin": {
+    "muc": "hãm",
+    "trang_tep": 6,
+    "cau": "− Hãm địa: Dần, mẫu / Thìn, Tỵ, Ngọ"
+   },
+   "ti": {
+    "muc": "hãm",
+    "trang_tep": 6,
+    "cau": "− Hãm địa: Dần, mẫu / Thìn, Tỵ, Ngọ"
+   },
+   "ngo": {
+    "muc": "hãm",
+    "trang_tep": 6,
+    "cau": "− Hãm địa: Dần, mẫu / Thìn, Tỵ, Ngọ"
+   },
+   "mui": {
+    "muc": "đắc",
+    "trang_tep": 6,
+    "cau": "− Đắc địa: Sửu, Mùi"
+   },
+   "than": {
+    "muc": "vượng",
+    "trang_tep": 6,
+    "cau": "− Vượng địa: Thân, Tý"
+   },
+   "dau": {
+    "muc": "miếu",
+    "trang_tep": 6,
+    "cau": "− Miếu địa: Dậu, Tuất, Hợi"
+   },
+   "tuat": {
+    "muc": "miếu",
+    "trang_tep": 6,
+    "cau": "− Miếu địa: Dậu, Tuất, Hợi"
+   },
+   "hoi": {
+    "muc": "miếu",
+    "trang_tep": 6,
+    "cau": "− Miếu địa: Dậu, Tuất, Hợi"
+   }
+  },
+  "Tham Lang": {
+   "ty": {
+    "muc": "hãm",
+    "trang_tep": 6,
+    "cau": "− Hãm địa: Tỵ, Hợi, Tý"
+   },
+   "suu": {
+    "muc": "miếu",
+    "trang_tep": 6,
+    "cau": "− Miếu địa: Sửu, Mùi"
+   },
+   "dan": {
+    "muc": "đắc",
+    "trang_tep": 6,
+    "cau": "− Đắc địa: Dần, Thân"
+   },
+   "mao": {
+    "muc": "hãm",
+    "trang_tep": 7,
+    "cau": "− Hãm địa: Tỵ, Hợi, Tý / Ngọ, Mão, Dậu"
+   },
+   "thin": {
+    "muc": "vượng",
+    "trang_tep": 6,
+    "cau": "− Vượng địa: Thìn, Tuất"
+   },
+   "ti": {
+    "muc": "hãm",
+    "trang_tep": 6,
+    "cau": "− Hãm địa: Tỵ, Hợi, Tý"
+   },
+   "ngo": {
+    "muc": "hãm",
+    "trang_tep": 7,
+    "cau": "− Hãm địa: Tỵ, Hợi, Tý / Ngọ, Mão, Dậu"
+   },
+   "mui": {
+    "muc": "miếu",
+    "trang_tep": 6,
+    "cau": "− Miếu địa: Sửu, Mùi"
+   },
+   "than": {
+    "muc": "đắc",
+    "trang_tep": 6,
+    "cau": "− Đắc địa: Dần, Thân"
+   },
+   "dau": {
+    "muc": "hãm",
+    "trang_tep": 7,
+    "cau": "− Hãm địa: Tỵ, Hợi, Tý / Ngọ, Mão, Dậu"
+   },
+   "tuat": {
+    "muc": "vượng",
+    "trang_tep": 6,
+    "cau": "− Vượng địa: Thìn, Tuất"
+   },
+   "hoi": {
+    "muc": "hãm",
+    "trang_tep": 6,
+    "cau": "− Hãm địa: Tỵ, Hợi, Tý"
+   }
+  },
+  "Cự Môn": {
+   "ty": {
+    "muc": "vượng",
+    "trang_tep": 7,
+    "cau": "− Vượng địa: Tý, Ngọ, Dần"
+   },
+   "suu": {
+    "muc": "hãm",
+    "trang_tep": 7,
+    "cau": "− Hãm địa: Thìn, Tuất, Sửu"
+   },
+   "dan": {
+    "muc": "vượng",
+    "trang_tep": 7,
+    "cau": "− Vượng địa: Tý, Ngọ, Dần"
+   },
+   "mao": {
+    "muc": "miếu",
+    "trang_tep": 7,
+    "cau": "− Miếu địa: Mão, Dậu"
+   },
+   "thin": {
+    "muc": "hãm",
+    "trang_tep": 7,
+    "cau": "− Hãm địa: Thìn, Tuất, Sửu"
+   },
+   "ti": {
+    "muc": "hãm",
+    "trang_tep": 7,
+    "cau": "− Hãm địa: Thìn, Tuất, Sửu / Mùi, Tỵ"
+   },
+   "ngo": {
+    "muc": "vượng",
+    "trang_tep": 7,
+    "cau": "− Vượng địa: Tý, Ngọ, Dần"
+   },
+   "mui": {
+    "muc": "hãm",
+    "trang_tep": 7,
+    "cau": "− Hãm địa: Thìn, Tuất, Sửu / Mùi, Tỵ"
+   },
+   "than": {
+    "muc": "đắc",
+    "trang_tep": 7,
+    "cau": "− Đắc địa: Thân, Hợi"
+   },
+   "dau": {
+    "muc": "miếu",
+    "trang_tep": 7,
+    "cau": "− Miếu địa: Mão, Dậu"
+   },
+   "tuat": {
+    "muc": "hãm",
+    "trang_tep": 7,
+    "cau": "− Hãm địa: Thìn, Tuất, Sửu"
+   },
+   "hoi": {
+    "muc": "đắc",
+    "trang_tep": 7,
+    "cau": "− Đắc địa: Thân, Hợi"
+   }
+  },
+  "Thiên Tướng": {
+   "ty": {
+    "muc": "vượng",
+    "trang_tep": 7,
+    "cau": "− Vượng địa: Thìn, Tuất, Tý, Ngọ"
+   },
+   "suu": {
+    "muc": "đắc",
+    "trang_tep": 7,
+    "cau": "− Đắc địa: Sửu, Mùi, Tỵ, Hợi"
+   },
+   "dan": {
+    "muc": "miếu",
+    "trang_tep": 7,
+    "cau": "− Miếu địa: Dần, Thân"
+   },
+   "mao": {
+    "muc": "hãm",
+    "trang_tep": 7,
+    "cau": "− Hãm địa: Mão, Dậu"
+   },
+   "thin": {
+    "muc": "vượng",
+    "trang_tep": 7,
+    "cau": "− Vượng địa: Thìn, Tuất, Tý, Ngọ"
+   },
+   "ti": {
+    "muc": "đắc",
+    "trang_tep": 7,
+    "cau": "− Đắc địa: Sửu, Mùi, Tỵ, Hợi"
+   },
+   "ngo": {
+    "muc": "vượng",
+    "trang_tep": 7,
+    "cau": "− Vượng địa: Thìn, Tuất, Tý, Ngọ"
+   },
+   "mui": {
+    "muc": "đắc",
+    "trang_tep": 7,
+    "cau": "− Đắc địa: Sửu, Mùi, Tỵ, Hợi"
+   },
+   "than": {
+    "muc": "miếu",
+    "trang_tep": 7,
+    "cau": "− Miếu địa: Dần, Thân"
+   },
+   "dau": {
+    "muc": "hãm",
+    "trang_tep": 7,
+    "cau": "− Hãm địa: Mão, Dậu"
+   },
+   "tuat": {
+    "muc": "vượng",
+    "trang_tep": 7,
+    "cau": "− Vượng địa: Thìn, Tuất, Tý, Ngọ"
+   },
+   "hoi": {
+    "muc": "đắc",
+    "trang_tep": 7,
+    "cau": "− Đắc địa: Sửu, Mùi, Tỵ, Hợi"
+   }
+  },
+  "Thiên Lương": {
+   "ty": {
+    "muc": "vượng",
+    "trang_tep": 7,
+    "cau": "− Vượng địa: Tý, Mão, Dần, Thân"
+   },
+   "suu": {
+    "muc": "đắc",
+    "trang_tep": 8,
+    "cau": "− Đắc địa: Sửu, Mùi"
+   },
+   "dan": {
+    "muc": "vượng",
+    "trang_tep": 7,
+    "cau": "− Vượng địa: Tý, Mão, Dần, Thân"
+   },
+   "mao": {
+    "muc": "vượng",
+    "trang_tep": 7,
+    "cau": "− Vượng địa: Tý, Mão, Dần, Thân"
+   },
+   "thin": {
+    "muc": "miếu",
+    "trang_tep": 7,
+    "cau": "− Miếu địa: Ngọ, Thìn, Tuất"
+   },
+   "ti": {
+    "muc": "hãm",
+    "trang_tep": 8,
+    "cau": "− Hãm địa: Dậu / Tỵ, Hợi"
+   },
+   "ngo": {
+    "muc": "miếu",
+    "trang_tep": 7,
+    "cau": "− Miếu địa: Ngọ, Thìn, Tuất"
+   },
+   "mui": {
+    "muc": "đắc",
+    "trang_tep": 8,
+    "cau": "− Đắc địa: Sửu, Mùi"
+   },
+   "than": {
+    "muc": "vượng",
+    "trang_tep": 7,
+    "cau": "− Vượng địa: Tý, Mão, Dần, Thân"
+   },
+   "dau": {
+    "muc": "hãm",
+    "trang_tep": 8,
+    "cau": "− Hãm địa: Dậu"
+   },
+   "tuat": {
+    "muc": "miếu",
+    "trang_tep": 7,
+    "cau": "− Miếu địa: Ngọ, Thìn, Tuất"
+   },
+   "hoi": {
+    "muc": "hãm",
+    "trang_tep": 8,
+    "cau": "− Hãm địa: Dậu / Tỵ, Hợi"
+   }
+  },
+  "Thất Sát": {
+   "ty": {
+    "muc": "miếu",
+    "trang_tep": 8,
+    "cau": "− Miếu địa: Dần, Thân, Tý, Ngọ"
+   },
+   "suu": {
+    "muc": "đắc",
+    "trang_tep": 8,
+    "cau": "− Đắc địa: Sửu, Mùi"
+   },
+   "dan": {
+    "muc": "miếu",
+    "trang_tep": 8,
+    "cau": "− Miếu địa: Dần, Thân, Tý, Ngọ"
+   },
+   "mao": {
+    "muc": "hãm",
+    "trang_tep": 8,
+    "cau": "− Hãm địa: Mão, Dậu"
+   },
+   "thin": {
+    "muc": "hãm",
+    "trang_tep": 8,
+    "cau": "− Hãm địa: Mão, Dậu / Thìn, Tuất"
+   },
+   "ti": {
+    "muc": "vượng",
+    "trang_tep": 8,
+    "cau": "− Vượng địa: Tỵ, Hợi"
+   },
+   "ngo": {
+    "muc": "miếu",
+    "trang_tep": 8,
+    "cau": "− Miếu địa: Dần, Thân, Tý, Ngọ"
+   },
+   "mui": {
+    "muc": "đắc",
+    "trang_tep": 8,
+    "cau": "− Đắc địa: Sửu, Mùi"
+   },
+   "than": {
+    "muc": "miếu",
+    "trang_tep": 8,
+    "cau": "− Miếu địa: Dần, Thân, Tý, Ngọ"
+   },
+   "dau": {
+    "muc": "hãm",
+    "trang_tep": 8,
+    "cau": "− Hãm địa: Mão, Dậu"
+   },
+   "tuat": {
+    "muc": "hãm",
+    "trang_tep": 8,
+    "cau": "− Hãm địa: Mão, Dậu / Thìn, Tuất"
+   },
+   "hoi": {
+    "muc": "vượng",
+    "trang_tep": 8,
+    "cau": "− Vượng địa: Tỵ, Hợi"
+   }
+  },
+  "Phá Quân": {
+   "ty": {
+    "muc": "miếu",
+    "trang_tep": 8,
+    "cau": "− Miếu địa: Tý, Ngọ"
+   },
+   "suu": {
+    "muc": "vượng",
+    "trang_tep": 8,
+    "cau": "− Vượng địa: Sửu, Mùi"
+   },
+   "dan": {
+    "muc": "hãm",
+    "trang_tep": 8,
+    "cau": "− Hãm địa: Mão, Dậu, Dần"
+   },
+   "mao": {
+    "muc": "hãm",
+    "trang_tep": 8,
+    "cau": "− Hãm địa: Mão, Dậu, Dần"
+   },
+   "thin": {
+    "muc": "đắc",
+    "trang_tep": 8,
+    "cau": "− Đắc địa: Thìn, Tuất"
+   },
+   "ti": {
+    "muc": "hãm",
+    "trang_tep": 8,
+    "cau": "− Hãm địa: Mão, Dậu, Dần / Thân, Tỵ, Hợi"
+   },
+   "ngo": {
+    "muc": "miếu",
+    "trang_tep": 8,
+    "cau": "− Miếu địa: Tý, Ngọ"
+   },
+   "mui": {
+    "muc": "vượng",
+    "trang_tep": 8,
+    "cau": "− Vượng địa: Sửu, Mùi"
+   },
+   "than": {
+    "muc": "hãm",
+    "trang_tep": 8,
+    "cau": "− Hãm địa: Mão, Dậu, Dần / Thân, Tỵ, Hợi"
+   },
+   "dau": {
+    "muc": "hãm",
+    "trang_tep": 8,
+    "cau": "− Hãm địa: Mão, Dậu, Dần"
+   },
+   "tuat": {
+    "muc": "đắc",
+    "trang_tep": 8,
+    "cau": "− Đắc địa: Thìn, Tuất"
+   },
+   "hoi": {
+    "muc": "hãm",
+    "trang_tep": 8,
+    "cau": "− Hãm địa: Mão, Dậu, Dần / Thân, Tỵ, Hợi"
+   }
+  }
+ },
+ "suy_ra_loai_tru": [
+  {
+   "sao": "Thái Âm",
+   "chi": "Mão",
+   "muc": "hãm",
+   "chu_in": "mẫu",
+   "trang_pdf": 6
+  }
+ ],
+ "ghi_chu_ban_in": [],
+ "can_nguoi_xem": [
+  {
+   "trang_pdf": 6,
+   "sao": "Thái Âm",
+   "dong": "− Hãm địa: Dần, mẫu",
+   "vi_sao": "chữ lạ trong danh sách cung: ['mẫu']",
+   "da_dien": "Mão"
+  },
+  {
+   "trang_pdf": 12,
+   "sao": "Thiên Riêu",
+   "dong": "− Đắc địa: Dần, Mão, Mậu, Tuất",
+   "vi_sao": "chữ lạ trong danh sách cung: ['Mậu']"
+  }
+ ]
+}
