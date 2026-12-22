@@ -72,4 +72,18 @@ DeepSeek đang hỏng nên chuỗi chỉ còn MiniMax; mỗi trang 30 giây – 
 - **Còn phải sửa trước khi nhân rộng:** trang Tật Ách / Tử Tức có "Một câu" nêu lời sách về thân thể / con cái
   như sự thật (không gọi tên phái) → cần luật riêng cho các cung nhạy cảm (Iron Rule #9).
 
+## Bổ sung 2026-12-22 (đêm): luật cho cung nhạy cảm
+
+CEO: "Gộp. Và tiếp tục." Việc "còn phải sửa" ở trên đã làm:
+
+- `engine/tinh_hoa/kiem.py` có `CUNG_NHAY_CAM` = Tật Ách, Tử Tức. Ở hai cung này, mọi ô do người soạn viết ("Một câu",
+  "Vận hành", "Đồng thuận", "Khác biệt", phần "thì" của từng điều kiện) phải có chữ ghi rõ là lời sách ("Sách ghi…",
+  "Phái … cho rằng…"); thiếu thì máy **chặn** trang.
+- Đầu trang có một lời nhắc cố định do mã viết, không để máy soạn tự viết: lời sách về một cấu hình sao, không phải chẩn
+  đoán; chuyện sức khoẻ hỏi thầy thuốc.
+- Lời dặn máy soạn có thêm đoạn riêng cho hai cung này (nói phần cơ thể như chỗ nên chăm sóc; ưu tiên cách ở bên con).
+- Ba trang của lá mẫu đã soạn lại bằng MiniMax-M2.7 (không dùng Claude): 0 trang bị chặn.
+- **Chưa hết:** trang Tử Tức vẫn nhắc số con, con trai con gái, "sinh thiếu tháng", nay đã ghi là lời sách. Có nên bỏ hẳn
+  các ý đó khỏi trang hay không là việc CEO quyết khi đọc bản thử.
+
 Quyết định nhân rộng: chờ CEO đọc bản so trước/sau.

@@ -7,6 +7,7 @@ from __future__ import annotations
 import re
 
 from engine.tinh_hoa.dieu_kien import CHUA_KIEM, DAT, KHONG_DAT, TUY_VAN
+from engine.tinh_hoa.kiem import CUNG_NHAY_CAM
 from engine.tu_vi.viet_names import vi_palace, vi_star
 
 TEN_NGAN = {
@@ -44,6 +45,8 @@ def ve_trang(trang: dict, nguyen_lieu: list[dict], ket_qua_dk: list[str] | None 
     dong = [f"### {vi_star(trang['sao'])} ở cung {vi_palace(trang['cung'])}", ""]
     if any(x.get("muc_do") == "chan" for x in trang.get("kiem_may") or []):
         dong += ["> ⚠ Trang này CHƯA qua máy kiểm, không dùng cho người đọc.", ""]
+    if trang["cung"] in CUNG_NHAY_CAM:   # lời nhắc cố định, không để máy soạn tự viết
+        dong += [f"> {CUNG_NHAY_CAM[trang['cung']]}", ""]
 
     mc = (trang.get("mot_cau") or {}).get("text", "").strip()
     dong += [f"**Một câu.** {mc}" if mc else

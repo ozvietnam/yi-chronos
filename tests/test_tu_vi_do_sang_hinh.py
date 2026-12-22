@@ -78,3 +78,37 @@ def test_nguon_hinh_ghi_du_sach_va_trang():
     n = mvh.nguon_hinh()
     assert n["trang_in"] == 87 and n["trang_tep"] == 103
     assert "紫微斗数全书" in n["sach"]
+
+
+# ─── Bảng của «Tử Vi Đẩu Số Tân Biên» (sách Việt) ────────────────────────────
+
+CHI_VN = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
+
+
+def test_tan_bien_moi_sao_du_12_cung_moi_cung_mot_muc():
+    tb = json.loads((GOC / "data/tu_vi/do_sang_tan_bien.json").read_text(encoding="utf-8"))
+    assert sorted(tb["theo_sao"]) == sorted(HINH["chinh_tinh"])
+    for sao, theo in tb["theo_sao"].items():
+        assert set(theo) <= set(tb["muc"])
+        cac_chi = [c for ds in theo.values() for c in ds]
+        assert sorted(cac_chi) == sorted(CHI_VN), sao
+        assert sao in tb["trang_theo_sao"]
+
+
+def test_doc_muc_theo_tung_sach():
+    assert mvh.muc_theo_sach("Tử Vi", "Mão", "tan_bien") == "bình"
+    assert mvh.muc_theo_sach("Tử Vi", "Mão", "toan_thu") == "vượng"
+    assert mvh.muc_theo_sach("Tham Lang", "Mão", "tan_bien") == "hãm"     # sách Việt quen gọi hãm
+    assert mvh.muc_theo_sach("Tham Lang", "Mão", "toan_thu") == "đắc"     # hình Toàn Thư ghi 得地
+    assert mvh.muc_theo_sach("Thất Sát", "Thìn", "tan_bien") == "hãm"     # dòng xuống hàng, đã kiểm trên ảnh trang 8
+    assert mvh.muc_theo_sach("Thái Âm", "Mão", "tan_bien") == "hãm"       # bản gõ ghi "mẫu"
+    import pytest
+    with pytest.raises(ValueError):
+        mvh.muc_theo_sach("Tử Vi", "Mão", "sach_chua_co")
+
+
+def test_bang_dang_dung_khong_trung_sach_nao_va_hai_sach_cung_khac_nhau():
+    """Ba con số này là lý do không sửa lẻ từng ô: phải chọn bảng theo sách. Đổi bảng thì sửa ở đây có chủ ý."""
+    tb = mvh.so_voi_bang_dang_dung("tan_bien")
+    assert (tb["giong"], tb["khac"], tb["hinh_khong_ghi"]) == (67, 101, 0)
+    assert mvh.hai_sach_giong_nhau() == (54, 161)

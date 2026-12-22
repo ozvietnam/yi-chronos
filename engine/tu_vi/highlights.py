@@ -62,7 +62,7 @@ def quet_diem_noi_bat(la_so_input: dict, three_layer: dict, top_n: int = 5) -> l
         base = 78 if cc.get("loai") == "cat" else 74 if cc.get("loai") == "hung" else 70
         base += min((cc.get("total_atoms") or 0) // 10, 8)  # cách phổ biến trong sách → nhỉnh
         hl.append({"loai": "cach_cuc", "diem": base, "vi_tri": "toàn lá",
-                   "mo_ta": f"Cách '{cc['ten']}' ({_loai_vi(cc.get('loai'))}): {cc.get('dieu_kien','')}"})
+                   "mo_ta": f"Cách «{cc['ten']}»: {cc.get('dieu_kien','')}{_nhom_sach(cc.get('loai'))}"})
 
     # ── 3. TỨ HÓA đặc biệt ──
     for t in (la_so_input.get("tu_hoa") or []):
@@ -70,7 +70,7 @@ def quet_diem_noi_bat(la_so_input: dict, three_layer: dict, top_n: int = 5) -> l
         if hoa == "hoa_ky" and fn in ("menh", "phu_the", "tai_bach", "tat_ach"):
             hl.append({"loai": "tu_hoa", "diem": 76, "vi_tri": _FN_VI.get(fn, fn),
                        "mo_ta": f"Hóa Kỵ ({vi_star(t.get('star',''))}) đóng cung {_FN_VI.get(fn,fn)} — "
-                                "điểm cần giữ gìn, nơi dễ vướng mắc/trăn trở nhất trong đời."})
+                                "mảng dễ vướng mắc, trăn trở; đáng để tâm giữ gìn."})
         elif hoa in ("hoa_loc", "hoa_quyen", "hoa_khoa") and fn == "menh":
             hl.append({"loai": "tu_hoa", "diem": 72, "vi_tri": "Mệnh",
                        "mo_ta": f"{_hoa_vi(hoa)} ({vi_star(t.get('star',''))}) ngay tại Mệnh — "
@@ -85,7 +85,7 @@ def quet_diem_noi_bat(la_so_input: dict, three_layer: dict, top_n: int = 5) -> l
             if b.get("loai") in ("sat", "hung") and b.get("the") in ("dong_cung", "giap", "xung_chieu"):
                 d = 70 if chi == menh_chi else 58
                 hl.append({"loai": "bo_phu_tinh", "diem": d, "vi_tri": cung_vi,
-                           "mo_ta": f"Bộ {b['ten']} {b['the_vi']} tại {cung_vi} — điểm cần lưu tâm."})
+                           "mo_ta": f"Bộ {b['ten']} {b['the_vi']} tại {cung_vi} — sách cổ dặn nên để ý mảng này."})
 
     # ── 5. CUNG RỰC / NẶNG nhất trong 12 cung ──
     sang, toi = _cung_sang_toi(la_so_input)
@@ -94,7 +94,7 @@ def quet_diem_noi_bat(la_so_input: dict, three_layer: dict, top_n: int = 5) -> l
                    "mo_ta": f"Cung {sang[1]} tụ nhiều sao tốt nhất lá số — mảng đời được trời ưu ái, nên dồn sức."})
     if toi:
         hl.append({"loai": "cung_nang", "diem": 54, "vi_tri": toi[1],
-                   "mo_ta": f"Cung {toi[1]} nặng sát tinh nhất — mảng đời cần cẩn trọng, gia cố."})
+                   "mo_ta": f"Cung {toi[1]} tụ nhiều sát tinh nhất lá số — mảng nên đi chậm và chắc."})
 
     hl.sort(key=lambda x: -x["diem"])
     # Khử trùng vị-trí+loại để khỏi lặp
@@ -130,8 +130,12 @@ def _cung_sang_toi(la_so_input: dict):
     return sang, toi
 
 
-def _loai_vi(l):
-    return {"cat": "cát", "hung": "hung", "hung_hoa_cat": "tùy hóa", "dao_hoa": "đào hoa"}.get(l, l or "")
+def _nhom_sach(l):
+    """Ghi nhóm mà SÁCH xếp cách cục, thay cho nhãn phán "(hung)" / "(cát)" (Iron #6, #9: không phán cát hung)."""
+    return {"cat": " — sách xếp vào nhóm thuận.", "hung": " — sách xếp vào nhóm cần giữ gìn.",
+            "hung_hoa_cat": " — sách ghi là tùy cách hóa giải."}.get(l, "")
+
+
 
 
 def _hoa_vi(h):

@@ -4,7 +4,22 @@
 
 **Cập nhật lần cuối:** 2026-12-22 bởi Claude (Fable 5.2)
 
-## Phiên 2026-12-22 (đêm): Tử Vi đợt 2 — ADR-0010
+## Phiên 2026-12-22 (đêm, tiếp): Tử Vi đợt 3 — sau khi CEO nói "Gộp. Và tiếp tục"
+- **Đợt 2 đã gộp và đã lên máy chủ thật:** PR #88 → `main` = `313702ed`. Bước deploy của CI vẫn hỏng vì Tailscale trên máy
+  chủ đăng xuất từ 18/12 → đẩy tay qua SSH địa chỉ công khai; kiểm trong container: nhãn bản = `313702ed…`, `khop_la` có,
+  `muc_theo_hinh('Tử Vi','Mão')` = vượng; trang chủ 200, `/api/health` ok.
+- **Đợt 3 trên nhánh `feat/tu-vi-dot-3` (chờ CEO cho gộp):** (a) mục điểm nhấn bỏ nhãn phán "(hung)", "điểm cần lưu tâm",
+  "nhất trong đời", ghi "sách xếp vào nhóm…"; (b) trang tinh hoa có luật cung nhạy cảm (`kiem.CUNG_NHAY_CAM`), ba trang
+  Tật Ách / Tử Tức của lá mẫu đã soạn lại bằng MiniMax; (c) bảng độ sáng của «Tân Biên» đã chép
+  (`data/tu_vi/do_sang_tan_bien.json`, `mieu_vuong_ham.muc_theo_sach`).
+- **Phát hiện cần nhớ:** bảng độ sáng đang dùng không trùng sách nào (67/168 với Tân Biên, 66 với Toàn Thư), hai sách
+  giống nhau 54/161. Ba bộ sách "chưa tới bài luận" bị giữ lại bởi bộ lọc khuôn chặt trong `build_mapping`
+  (`extracted_by LIKE 'sub-agent%'`), không phải do thiếu dòng trong `SCHOOL_MAP`.
+- **Chờ CEO:** chọn sách cho bảng độ sáng mặc định (đổi bảng = PR riêng, cần thêm mức "lợi" / "bất đắc" nếu chọn Toàn
+  Thư, và sửa chỗ dò chữ `"đắc" in lv` ở `output_filler_v2` kẻo "bất đắc" bị tính là sáng); đọc 14 trang tinh hoa; đăng
+  nhập lại Tailscale trên máy chủ.
+
+## Phiên 2026-12-22 (đêm): Tử Vi đợt 2 — ADR-0010 (đã gộp)
 - **CEO giao trước khi đi ngủ:** "Gộp và làm tiếp theo kế hoạch em đưa ra. Dùng lá số của anh test ghim thẳng vào art."
 - **Đợt 1 đã lên máy chủ:** PR #87 gộp (`main` = `858a6651`); CI dựng ảnh xong, bước deploy hỏng vì Tailscale máy chủ
   vẫn đăng xuất → deploy tay bằng khoá `~/.ssh/yi_chronos_deploy` qua IP công khai. Kiểm trong container: nhãn bản =

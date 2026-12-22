@@ -515,3 +515,21 @@ def test_loi_mo_dau_khi_than_khac_menh_va_thieu_du_lieu(monkeypatch):
     assert "Hiện nay" not in l1 and "Bốn sao đổi tính" not in l1      # thiếu dữ liệu thì bỏ dòng, không bịa
     # lá tối thiểu (nơi gọi cũ chỉ đưa can, chi, sao) vẫn ra lời mở đầu
     assert "sinh năm Giáp Tý" in of._loi_mo_dau({"can": "giap", "chi": "ty"}, "Anh")
+
+
+def test_diem_nhan_khong_mang_nhan_phan_cat_hung():
+    """Mục điểm nhấn ghi "sách xếp vào nhóm…", không gắn nhãn phán (hung)/(cát) hay lời tuyệt đối (Iron #6, #9)."""
+    from engine.tu_vi.highlights import quet_diem_noi_bat
+    la = {"menh_palace": "ti", "than_palace": "ngo", "chinh_tinh_per_palace": {"ti": ["thien_tuong"]},
+          "fn_to_chi": {"menh": "ti", "phu_the": "mao"},
+          "tu_hoa": [{"hoa": "hoa_ky", "star": "thien_co", "palace_fn": "phu_the"}]}
+    ba_lop = {"lop_3_sach_co": {
+        "cach_cuc_named": [{"ten": "Đào hoa phạm chủ", "loai": "hung", "dieu_kien": "Tham Lang + Tử Vi đồng cung",
+                            "total_atoms": 3}],
+        "bo_phu_tinh_per_palace": {"ti": [{"ten": "Cô Thần – Quả Tú", "du_cap": True, "loai": "sat",
+                                           "the": "dong_cung", "the_vi": "đồng cung"}]}}}
+    chu = " | ".join(h["mo_ta"] for h in quet_diem_noi_bat(la, ba_lop, top_n=10))
+    assert "Đào hoa phạm chủ" in chu and "sách xếp vào nhóm cần giữ gìn" in chu
+    assert "Cô Thần – Quả Tú" in chu and "Hóa Kỵ" in chu
+    for cam in ("(hung)", "(cát)", "nhất trong đời", "điểm cần lưu tâm"):
+        assert cam not in chu
