@@ -192,9 +192,35 @@ def test_moi_hinh_la_svg_doc_duoc_va_co_ghi_trang_sach(muc):
     assert gan and nhan and thay.endswith(".")
 
 
-def test_ten_tep_hinh_theo_thu_tu_trang_sach():
+def test_so_hinh_lien_tuc_va_khong_doi_ve_sau():
+    """Số hình là số theo thứ tự vẽ: hình vẽ sau không được chen vào giữa làm đổi tên những hình đã có."""
     assert [h[0][:3] for h in V.HINH] == [f"h{k:02d}" for k in range(1, len(V.HINH) + 1)]
-    assert [h[1][0] for h in V.HINH] == sorted(h[1][0] for h in V.HINH)
+    assert [h[0] for h in V.HINH[:12]] == [
+        "h01-tr077-muoi-hai-than", "h02-tr080-vong-tu-tuong", "h03-tr081-bang-tu-tuong", "h04-tr089-thai-cuc-do", "h05-tr092-phuong-do-64-que",
+        "h06-tr104-281-muoi-sau-ngoi-bay-bac", "h07-tr273-muoi-sau-loai-vat", "h08-tr306-ha-do-lac-thu", "h09-tr389-399-tam-que-tien-thien",
+        "h10-tr390-397-sau-muoi-tu-que-tien-thien", "h11-tr413-trang-tron-khuyet-nap-giap", "h12-tr423-que-chinh-que-bien"]
+    assert all(f"tr{h[1][0]:03d}" in h[0] for h in V.HINH), "tên tệp phải mang số trang đầu mà hình vẽ theo"
+
+
+def test_mot_nha_tam_que_khop_loi_sach():
+    assert V.kiem_nha_tam_que() == []
+    assert V.canh_nhau(V.VI_TRI, ["Càn"] + V.CON_GAI) and not V.canh_nhau(V.VI_TRI, ["Càn"] + V.CON_TRAI)          # Tiên Thiên: con gái cạnh cha
+    assert V.canh_nhau(V.HAU_THIEN, ["Càn"] + V.CON_TRAI) and not V.canh_nhau(V.HAU_THIEN, ["Càn"] + V.CON_GAI)    # Hậu Thiên: con trai theo cha
+    assert (V.HAU_THIEN["Ly"], V.HAU_THIEN["Khảm"], V.HAU_THIEN["Chấn"], V.HAU_THIEN["Đoài"]) == (0, 180, 270, 90)  # nam, bắc, đông, tây
+    assert [V.NHA[t][0] for t in V.CON_TRAI + V.CON_GAI] == ["trưởng nam", "trung nam", "thiếu nam", "trưởng nữ", "trung nữ", "thiếu nữ"]
+
+
+@pytest.mark.parametrize("sua", [
+    lambda: V.HAU_THIEN.update({"Khảm": 0, "Ly": 180}),          # lật nhầm Khảm với Ly ở Hậu Thiên
+    lambda: V.CON_TRAI.__setitem__(slice(0, 2), ["Khảm", "Chấn"]),  # nhận nhầm con trưởng với con giữa
+    lambda: V.VONG_HAU_THIEN.reverse(),                           # chép ngược thứ tự một vòng của sách
+])
+def test_tu_kiem_bat_duoc_mot_nha_tam_que_sai(monkeypatch, sua):
+    monkeypatch.setattr(V, "HAU_THIEN", dict(V.HAU_THIEN))
+    monkeypatch.setattr(V, "CON_TRAI", list(V.CON_TRAI))
+    monkeypatch.setattr(V, "VONG_HAU_THIEN", list(V.VONG_HAU_THIEN))
+    sua()
+    assert V.kiem_nha_tam_que() and V.tu_kiem()
 
 
 def test_cot_cua_nguoi_soan_sach_khong_nam_trong_ma(tmp_path):
@@ -204,3 +230,38 @@ def test_cot_cua_nguoi_soan_sach_khong_nam_trong_ma(tmp_path):
     assert "Người soạn sách" not in " ".join(ET.fromstring(khong).itertext())
     assert "loại chim thử nghiệm" in " ".join(ET.fromstring(co).itertext())
     json.dumps(V.HINH[0][:5], ensure_ascii=False)  # mục lục ghi ra tệp phải tuần tự hoá được
+
+
+def test_vong_56_va_48_que_khop_loi_sach_va_hinh_vuong_in():
+    assert V.kiem_56_48() == []
+    assert [V.ten_64(k) for k in sorted(V.trong_56())] == ["Phệ Hạp", "Chấn", "Ích", "Truân", "Đỉnh", "Hằng", "Tốn", "Tỉnh"]
+    assert len(V.trong_48()) == 16 and sum(r.count("0") for r in V.BAN_IN_56) == 8 and sum(r.count("0") for r in V.BAN_IN_48) == 16
+    assert [len(V.chang(a, b)) for a, b, _, _ in V.CHANG_56] == [14] * 4                 # «nhị thất» hai lần mỗi nửa vòng, tr.430–431
+    assert [len(V.chang(a, b, phai=True)) for a, b, _ in V.CHANG_48] == [12] * 4         # «mười hai quẻ», tr.433
+    assert V.chang("Hằng", "Cấu", phai=True) == [35, 34, 33, 32] and V.chang("Di", "Tùy") == [30, 29, 28, 27, 26, 25]
+    assert {V.ten_64(k) for k in V.trong_56() - V.trong_48()} == {"Chấn", "Phệ Hạp", "Tốn", "Tỉnh"}   # hai vòng không lồng nhau
+    assert V.o_vuong(63) == (0, 0) and V.o_vuong(0) == (7, 7)                             # Khôn góc trên trái, Càn góc dưới phải
+    svg = V.hinh_56_48()
+    assert svg.count("<path") == 2 * 64 + 2 * 64 + 2                 # hai vành lớn, hai vành nhỏ, hai mũi tên chỉ chiều đi
+    assert svg.count('stroke-dasharray="3 2.4"') == 2 * (8 + 16)     # ô để trống hiện cả trên vành lẫn trên hình vuông
+    for chuoi in ("đi trái", "đi phải", "4 chặng × 14 quẻ", "4 chặng × 12 quẻ", "xuân phân", "tr.427"):
+        assert chuoi in svg
+
+
+@pytest.mark.parametrize("ten, gia_tri", [
+    ("TRONG_56", {"trời": ["Truân", "Ích", "Chấn", "Phệ Hạp"], "đất": ["Đỉnh", "Hằng", "Tốn", "Cổ"]}),             # chép nhầm Tỉnh thành Cổ
+    ("BAN_IN_48", ["00011111", "11111111", "11111111", "11110000", "00001111", "11111111", "11111111", "11110000"]),  # đọc sót một ô trống của Hình 2-15
+    ("TRONG_48", [("Hằng", "Cấu", "sau lập hạ", 0, "tiêu", 7), ("Càn", "Đại Tráng", "sau hạ chí", 0, "sinh", 4),
+                  ("Ích", "Phục", "sau lập đông", 1, "tiêu", 8), ("Khôn", "Quan", "sau đông chí", 1, "sinh", 4)]),     # đếm sai số hào âm
+    ("CHANG_56", [("Tùy", "Tiết", "", True), ("Quy Muội", "Đại Quá", "", False), ("Cổ", "Tiểu Quá", "", True), ("Tiệm", "Di", "", False)]),  # chặng đầu hụt một quẻ
+    ("BAC_THANG", [(36, None, 9, "lão dương", ""), (32, 64, 8, "thiếu âm", ""), (28, 54, 7, "thiếu dương", ""), (24, 48, 6, "lão âm", "")]),   # gấp đôi 28 ra 54
+    ("BO_CHU", {28: ["Phục", "Di", "Truân", "Ích", "Khôn", "Bác", "Tỷ", "Dự"], 24: []}),                              # chép sai cách bớt của Bổ Chú
+])
+def test_tu_kiem_bat_duoc_vong_56_va_48_sai(monkeypatch, ten, gia_tri):
+    monkeypatch.setattr(V, ten, gia_tri)
+    assert V.kiem_56_48() and V.tu_kiem()
+
+
+def test_ten_que_la_trong_hinh_56_48_khong_lam_sap_phep_kiem(monkeypatch):
+    monkeypatch.setattr(V, "CHANG_48", [("Tiểu Súc", "Lâm", True), ("Đồng Nhân", "Chấn", True), ("Sư", "Tốn", True), ("Dự", "Đôn", False)])
+    assert V.kiem_56_48() == ["hình 56 và 48 quẻ: tên quẻ lạ ['Đôn']"]

@@ -13,12 +13,18 @@
   [danh mục hình](design/HOANG-CUC-DANH-MUC-HINH.md): 29 trang hình vẽ, 34 trang bảng. Vẽ thêm năm hình: hình 8 (Hà Đồ, Lạc
   Thư, số cỏ thi và số quẻ; tr.306–308), hình 9 (tám quẻ Tiên Thiên: phép chẻ đôi và vòng phương vị; tr.389, 399), hình 10
   (64 quẻ Tiên Thiên: hoành đồ và vòng tròn một năm; tr.390, 397, 439), hình 11 (trăng tròn khuyết đọc bằng sáu quẻ, phép nạp
-  giáp; tr.413–414), hình 12 (quẻ chính và quẻ biến: tám quẻ dùng sáu, 64 quẻ dùng 36; tr.422–425). Bản SVG mười hai hình ở
-  `docs/hinh/hoang-cuc/`.
+  giáp; tr.413–414), hình 12 (quẻ chính và quẻ biến: tám quẻ dùng sáu, 64 quẻ dùng 36; tr.422–425).
+  **CEO 22/12: "Gộp cả hai rồi vẽ tiếp mẻ kế".** PR #84 và PR #85 đã gộp vào `main` (`bc2e475a`); lượt deploy tự động
+  hỏng ở bước đẩy lên máy chủ qua Tailscale như các lần trước, không cần đẩy tay vì hai PR chỉ đổi tài liệu, `scripts/`,
+  `tests/` (không nằm trong ảnh Docker). Mẻ thứ ba (nhánh `feat/hinh-hoang-cuc-me-3`): hình 13 (một nhà tám quẻ: Tiên Thiên
+  con gái đứng cạnh cha, Hậu Thiên con trai theo cha; tr.409–410), hình 14 (vòng 56 quẻ đi trái và vòng 48 quẻ đi phải,
+  bậc thang số 36, 32, 28, 24, máy đối chiếu vòng tròn với hai hình vuông in; tr.426–433). Số hình từ nay là số theo thứ
+  tự vẽ, không đổi về sau; tập để đọc xếp theo trang sách. Bản SVG mười bốn hình ở `docs/hinh/hoang-cuc/`.
   Dữ liệu (không vào git): `data/yi_publishing/doc_gg/hoang-cuc-kinh-the-kim-thuyet-thuong/` (`tho/`, `han/`,
   `bao_cao_hop.json`, `hinh/`), bản sao trên máy chủ ở `~/yi-gg/hoang-cuc-thuong/`.
-  **Dừng ở đâu:** còn 14 trang hình vẽ, 24 trang bảng; mẻ kế tiếp là phần còn lại của Ngoại Thiên chương 2 (Hình 2-7 ở
-  tr.410: nữ phụ nam; Hình 2-12 đến 2-15 ở tr.429–432: trái 56, phải 48). Hình 2-11 (tr.424) bản quét mờ, cách chia 18 / 18
+  **Dừng ở đâu:** còn 9 trang hình vẽ, 24 trang bảng; mẻ kế tiếp: Hình 1-5 đến 1-7 (tr.355–356), hình của lời dẫn
+  (tr.43, 44, 62), Hình 4-1 đến 4-3 (tr.470, 475), đối chiếu hai bản in ở tr.315 và tr.460. Những khuyên tròn nhỏ quanh
+  Hình 2-12 chưa rõ nghĩa nên chưa vẽ. Hình 2-11 (tr.424) bản quét mờ, cách chia 18 / 18
   chưa đọc được, cần ảnh quét tốt hơn hoặc bản «Thích nghĩa» mà sách dẫn; chữ Hán mới chưa thay chữ MinerU
   trong bước dịch lại; không chạy dịch máy cả cuốn (đã có bản dịch cũ, dịch máy chỉ là nháp).
 - **CEO chỉnh 22/12: sách có hình thì phải chăm hình trước, chỉ dịch chữ là phí công.** Đã vẽ lại bảy hình cho 71
@@ -27,7 +33,7 @@
   281–283), mười sáu loại vật (tr.273). Bộ vẽ `scripts/ve_hinh_hoang_cuc.py` (tự kiểm với bảng 64 quẻ và phép nhân);
   ảnh, `index.html`, tệp PDF ở `data/yi_publishing/dich_lai/hoang-cuc-kinh-the-kim-thuyet-thuong/hinh/` (không vào git);
   ba tệp đọc song ngữ đã có hình ngay dưới số trang. Đã gửi CEO tệp PDF và ảnh.
-  **Dừng ở đâu:** nhánh `feat/ve-lai-hinh-hoang-cuc` (xếp trên nhánh của PR #84) chờ CEO xem hình và cho gộp. Cách làm
+  **Dừng ở đâu:** CEO đã xem hình và cho gộp 22/12 (PR #84, #85). Cách làm
   từ nay: trang có hình thì xem ảnh quét 300–400 dpi, hiểu rồi vẽ bằng mã, chân hình ghi nguồn và chỗ in sai.
 - **Bối cảnh:** CEO thấy luận giải các phái "rất khó hiểu", hỏi kho đã chiết được tinh hoa chưa. Đo: kho là mảnh
   trích rời (~9% ý có giải nghĩa, 1,3% có "vì sao"). CEO chọn "Thử trang tinh hoa".
