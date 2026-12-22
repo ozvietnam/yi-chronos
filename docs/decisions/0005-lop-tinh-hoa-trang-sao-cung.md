@@ -83,7 +83,10 @@ CEO: "Gộp. Và tiếp tục." Việc "còn phải sửa" ở trên đã làm:
   đoán; chuyện sức khoẻ hỏi thầy thuốc.
 - Lời dặn máy soạn có thêm đoạn riêng cho hai cung này (nói phần cơ thể như chỗ nên chăm sóc; ưu tiên cách ở bên con).
 - Ba trang của lá mẫu đã soạn lại bằng MiniMax-M2.7 (không dùng Claude): 0 trang bị chặn.
-- **Chưa hết:** trang Tử Tức vẫn nhắc số con, con trai con gái, "sinh thiếu tháng", nay đã ghi là lời sách. Có nên bỏ hẳn
-  các ý đó khỏi trang hay không là việc CEO quyết khi đọc bản thử.
+- **CEO quyết 2026-12-23: GIỮ lời sách về số con, con trai con gái.** Nguyên văn CEO: "Chuyện số con cái, sách ghi sao em
+  lại bỏ? Anh nghĩ là nên giữ lại, trừ khi sao này em phản biện được là sách sai." Em từng đề xuất bỏ các ý đó khỏi trang
+  cho khách vì ngại người đọc coi là lời đoán; đề xuất ấy bị bác. Luật: **sách ghi thì trang giữ**, trình bày là lời sách
+  (có tên phái, có lời nhắc đầu trang). Chỉ được bỏ hay sửa một ý khi nêu được căn cứ là sách sai (bản in hỏng, bản dịch
+  lệch, hai phái trái nhau thì ghi cả hai), và phải ghi căn cứ đó ra. "Nhạy cảm" không phải lý do để bỏ.
 
 Quyết định nhân rộng: chờ CEO đọc bản so trước/sau.

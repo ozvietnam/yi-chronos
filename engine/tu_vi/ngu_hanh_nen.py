@@ -308,13 +308,13 @@ def sao_tai_cung(star_vi: str, chi_vi: str) -> dict | None:
     nghich_codes = {"b_khac_a", "a_sinh_b"}
     if level in ("miếu", "vượng") and qh["code"] in nghich_codes:
         ghi_chu_lech = (
-            f"Bảng cổ truyền (Q2) xếp {star_vi} {level.upper()} tại {chi_vi} dù hành đơn "
+            f"Bảng độ sáng (sách Tử Vi Đẩu Số Tân Biên) xếp {star_vi} {level.upper()} tại {chi_vi} dù hành đơn "
             f"không thuận — cổ nhân xét thêm tổ hợp sao, thế nhật nguyệt và cách cục, "
             "không chỉ một cặp hành. Hai tầng cùng được giữ để đối chiếu."
         )
     elif level in ("hãm", "lạc") and qh["code"] in thuan_codes:
         ghi_chu_lech = (
-            f"Hành đơn thuận nhưng bảng cổ truyền (Q2) xếp {star_vi} {level.upper()} tại "
+            f"Hành đơn thuận nhưng bảng độ sáng (sách Tử Vi Đẩu Số Tân Biên) xếp {star_vi} {level.upper()} tại "
             f"{chi_vi} — cổ nhân xét thêm nhiều yếu tố ngoài một cặp hành. "
             "Hai tầng cùng được giữ để đối chiếu."
         )

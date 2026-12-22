@@ -26,12 +26,13 @@ def test_quan_he_cac_truong_hop():
 
 
 def test_sao_tai_cung_thien_dong_ty():
-    """Thiên Đồng (thủy) tại Tỵ (hỏa) — sao khắc đất, bảng Q2 vẫn miếu."""
+    """Thiên Đồng (thủy) tại Tỵ (hỏa) — sao khắc đất; bảng mặc định (Tân Biên, từ 23/12) ghi đắc địa
+    (bảng cũ không rõ nguồn ghi miếu)."""
     r = sao_tai_cung("Thiên Đồng", "Tỵ")
     assert r is not None
     assert r["hanh_sao"] == "thủy" and r["hanh_cung"] == "hỏa"
     assert r["quan_he"]["code"] == "a_khac_b"
-    assert r["mieu_ham"] == "miếu"
+    assert r["mieu_ham"] == "đắc"
     assert r["nhan_dinh"]  # luôn có nhận định cơ chế
     assert r["hoa_khi"] == "phúc"
 

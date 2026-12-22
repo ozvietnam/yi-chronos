@@ -3,7 +3,7 @@
 - **Ngày:** 2026-12-22 (đêm)
 - **Người/AI quyết:** CEO: "Gộp và làm tiếp theo kế hoạch em đưa ra. Dùng lá số của anh test…" · Claude làm
 - **Trạng thái:** mục 1–2 đã gộp và đã lên máy chủ thật 22/12 (PR #88, `main` = `313702ed`). Mục 3: đã chép hai bảng có nguồn (hình Toàn Thư và
-  «Tử Vi Đẩu Số Tân Biên»); **đổi bảng mặc định chờ CEO chọn sách**.
+  «Tử Vi Đẩu Số Tân Biên»); CEO chọn «Tân Biên» làm bảng mặc định ngày 23/12 (xem phần bổ sung cuối).
 - **Liên quan:** [ADR-0009](0009-tu-vi-nam-am-lich-moi-cong-va-luat-trinh-bay.md) (đợt 1, đã gộp và đã lên máy chủ) ·
   [ADR-0005](0005-lop-tinh-hoa-trang-sao-cung.md) (trang tinh hoa) · [ADR-0007](0007-sach-co-hinh-ve-lai-hinh-truoc.md)
   (hình trước, chữ sau) · [báo cáo rà soát](../design/RA-SOAT-TU-VI-2026-12-22.md) mục 9–11
@@ -85,3 +85,20 @@ Sau đợt 1 còn ba việc khách vẫn gặp:
   (7.056 ý nhưng chỉ 1.541 câu trích khác nhau, 1.214 câu có đủ thẻ sao và cung), Nguyệt Đồ có 546 câu như vậy, Tường Tế
   không có thẻ nào. Đưa thẳng vào sẽ mang câu lặp và câu thiếu điều kiện trở lại. Việc cần làm là gắn lại thẻ theo khuôn
   chặt rồi khử trùng, không phải thêm một dòng vào `SCHOOL_MAP`.
+
+## Bổ sung 2026-12-23: CEO chọn bảng «Tân Biên» làm mặc định
+
+CEO: "Duyệt đề xuất và làm tiếp." Đề xuất là: bảng mặc định theo «Tử Vi Đẩu Số Tân Biên»; hình Toàn Thư giữ để đối chiếu.
+
+- `data/tu_vi/mieu_vuong_ham.json` → `table` nay là bản chép nguyên của Tân Biên (đổi 101 trên 168 ô). Test buộc bảng mặc
+  định khớp `do_sang_tan_bien.json` từng ô, nên ai sửa một ô mà không có trang sách thì test đỏ.
+- Mức "lạc" không còn trong bảng (sách này chỉ dùng miếu, vượng, đắc, bình, hãm); thang điểm vẫn giữ "lạc" để đọc dữ
+  liệu cũ. Mọi chỗ đọc bảng đã hiểu đủ năm mức, không phải sửa.
+- So với hình Toàn Thư: 54 ô giống, 107 ô khác, 14 ô hai sách nói ngược hẳn nhau (ví dụ Tham Lang ở Mão: Tân Biên hãm,
+  Toàn Thư đắc). Vì vậy độ sáng vẫn KHÔNG dùng để gạt câu sách (`khop_la`).
+- **Kết luận cũ dựa trên bảng cũ phải chạy lại.** Phần kiểm chứng phái Đằng Sơn từng ghi "mô hình quan hệ ngũ hành
+  (r≈0,20) khá hơn Trường Sinh (r≈0,18)". Trên bảng Tân Biên thì ngược lại (0,13 và 0,21). Điều còn đứng vững với cả hai
+  bảng: tín hiệu thuận mà yếu, nhóm "cung sinh sao" sáng hơn "sao sinh cung". Test và ghi chú đã sửa theo đó.
+- Chưa làm: chọn bảng theo phái ngay trong lời luận (đọc theo Trần Đoàn thì dùng hình Toàn Thư); cần thêm mức "lợi" và
+  "bất đắc" vào thang điểm trước.
+

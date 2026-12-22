@@ -14,7 +14,7 @@ giữ gìn", không phải lời tiên tri.
 GROUNDING (vượt free-AI vốn chỉ trích web): mỗi luận điểm bám nguồn cổ THẬT —
   - kho tri thức tinh_duyen/knowledge/tuvi_phuthe.json (mỗi mục có _nguon trỏ về
     tc7.txt = 《王亭之 中州派紫微斗數 深造講義》 + 女命骨髓賦 + design doc),
-  - bảng Miếu-Vượng-Hãm (Phú Thái Vi Q2 p0102),
+  - bảng Miếu-Vượng-Hãm (Tử Vi Đẩu Số Tân Biên trang 3–8, mặc định từ 2026-12-23),
   - dict cách cục Phú Thái Vi (545 cách),
   - wiki passages_fts (data/yi_wiki/wiki.sqlite3) khi cần câu cổ văn bổ trợ.
 
@@ -247,7 +247,7 @@ def doc_tuvi_12_buoc(
          "phu_tinh": pt_stars["phu"]},
         luan1, TRUC_TIEP,
         ["tuvi_phuthe.json:chinh_tinh_phu_the (王亭之 深造講義/tc7.txt)",
-         "mieu_vuong_ham.json (Phú Thái Vi Q2 p0102)"],
+         "mieu_vuong_ham.json (Tử Vi Đẩu Số Tân Biên, trang 3–8)"],
     ))
 
     # ── BƯỚC 2 — Tam chiếu Phu Thê ↔ Phúc Đức ↔ Thiên Di ──────────────────────

@@ -165,9 +165,11 @@ _REL_STRENGTH = {"đồng hành": 2, "cung sinh sao": 2, "sao khắc cung": 0,
 
 def verify_brightness_relation():
     """Mô hình ngũ-hành-quan-hệ (Ch.8): độ sáng theo sinh-khắc sao↔chi.
-    Vòng 2 cho thấy mô hình này (r≈0.20) > Trường Sinh (r≈0.18), và độ sáng trung
-    bình mỗi nhóm xếp ĐÚNG hướng — nhưng vẫn yếu: bảng miếu-hãm giữ nội dung
-    truyền-thống bất-khả-suy ngoài luật ngũ hành thuần.
+    Vòng 2 (trên bảng độ sáng cũ, không rõ nguồn) cho mô hình này r≈0.20 > Trường Sinh
+    r≈0.18. Từ 23/12 bảng mặc định là «Tân Biên»: mô hình này r≈0.13, Trường Sinh r≈0.21;
+    nhóm "cung sinh sao" vẫn sáng hơn "sao sinh cung". Kết luận đứng vững với cả hai bảng:
+    tín hiệu thuận mà yếu — bảng miếu-hãm giữ nội dung truyền-thống bất-khả-suy ngoài luật
+    ngũ hành thuần; còn mô hình nào nhỉnh hơn thì tùy bảng, không khẳng định.
 
     📖 BẢN FULL xác nhận (Đằng Sơn Tập 1 tr.18, đọc 2026-06-23): "ngũ hành là một
     phép tính GẦN ĐÚNG của bài toán âm dương" (ngũ giác ≈ vòng tròn). → r≈0.20 yếu
