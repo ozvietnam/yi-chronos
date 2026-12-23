@@ -44,9 +44,9 @@
               <b>{{ hoaDau(d.y) }}</b> <span class="mhc-phai">{{ aiNoi(d.phai) }}</span>
               <span v-if="d.khac" class="mhc-khacy">Nói khác: {{ d.khac.y }} <span class="mhc-phai">{{ aiNoi(d.khac.phai) }}</span></span>
             </summary>
-            <p v-for="t in d.trich" :key="t.phai + t.loi"><span v-if="t.nhan" class="mhc-nhan">{{ t.nhan }}</span> {{ t.loi }} <small>({{ t.nguon }})</small></p>
+            <p v-for="t in d.trich" :key="t.phai + t.loi"><span v-if="t.nhan" class="mhc-nhan">{{ t.nhan }}</span>{{ t.loi }} <small>({{ t.nguon }})</small></p>
             <p v-for="v in d.vi_sao || []" :key="v.loi" class="mhc-vs"><b>Vì sao:</b> {{ v.loi }} <small>({{ nguonVs(v) }})</small></p>
-            <p v-for="t in d.khac?.trich || []" :key="'khac' + t.phai + t.loi"><span class="mhc-phai">Nói khác:</span> <span v-if="t.nhan" class="mhc-nhan">{{ t.nhan }}</span> {{ t.loi }} <small>({{ t.nguon }})</small></p>
+            <p v-for="t in d.khac?.trich || []" :key="'khac' + t.phai + t.loi"><span class="mhc-phai">Nói khác:</span> <span v-if="t.nhan" class="mhc-nhan">{{ t.nhan }}</span>{{ t.loi }} <small>({{ t.nguon }})</small></p>
             <p v-for="v in d.khac?.vi_sao || []" :key="'khac' + v.loi" class="mhc-vs"><b>Vì sao có lời khác ấy:</b> {{ v.loi }} <small>({{ nguonVs(v) }})</small></p>
           </details>
         </div>
@@ -73,7 +73,7 @@
           <summary>{{ c.khac.length }} câu khác, để nguyên văn</summary>
           <template v-for="n in nhomKhac(c)" :key="n.vi">
             <p>{{ n.ten }}</p>
-            <blockquote v-for="k in n.cau" :key="k.atom_id"><span v-if="k.nhan" class="mhc-nhan">{{ k.nhan }}</span> {{ k.nguyen_van }} <small>({{ k.nguon }})</small></blockquote>
+            <blockquote v-for="k in n.cau" :key="k.atom_id"><span v-if="k.nhan" class="mhc-nhan">{{ k.nhan }}</span>{{ k.nguyen_van }} <small>({{ k.nguon }})</small></blockquote>
           </template>
         </details>
         <p class="mhc-soi">Tự soi: {{ c.tu_soi }}</p>
@@ -83,7 +83,7 @@
     <p class="mhc-phu">
       Tử Vi mượn khung chẩn, nhân, dứt, đạo của nhà Phật để soi tâm, không phải giáo lý Phật giáo chính thống; lá số không
       thay tu học hay y tế. Câu ở đây là câu sách đã thay chữ nghề theo một bảng cố định; chỗ nào lệch thì theo nguyên văn. Câu có nhãn “Diễn giải”
-      là lời người soạn tóm lại ý sách, không phải nguyên văn.
+      là lời tóm lại ý của sách hoặc của video, không phải nguyên văn.
     </p>
   </section>
 </template>

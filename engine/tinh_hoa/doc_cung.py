@@ -40,7 +40,7 @@ NHAC = {
 }
 PHIEN_AM = "tu-vi-dau-so-toan-thu-zh"
 SO_CAU_HIEN = 5
-LAY_MOI_PHAI = 8
+LAY_MOI_PHAI = 10
 _CHU = re.compile(r"\w+")
 _TEN_SAO = re.compile(r"(?<!\w)(" + "|".join(sorted({*TEN_VN.values(), *_SAO_NHO}, key=len, reverse=True)) + r")(?!\w)")
 
@@ -83,8 +83,9 @@ def _noi_ve_sao(loi: str, sao: str, cung: str) -> bool:
     return (not ten or ten.group(1) == sao) and not any(re.search(rf"(?<!\w){vi_palace(c)}(?!\w)", loi) for c, *_ in CUNG if c != cung)
 
 
-def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict]]:
-    ra, thay = [], []
+def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict], list[dict]]:
+    """(câu chính, câu để riêng, câu phiên âm chỉ dùng làm chứng cho ý nhiều sách cùng nói)."""
+    ra, thay, lam_chung = [], [], []
     khac: list[dict] = []
     da: set[int] = set()
     for a, phai, sao, muon in cac:
@@ -97,8 +98,12 @@ def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict]]:
             khac.append({"vi": "benh_nang", "nguyen_van": goc, "nguon": _nguon(a, phai), "nhan": nhan_loi(a), "atom_id": a["atom_id"]})
             continue
         ve = nhan(a["atom_id"], a.get("source_quote") or "")
-        if ve != "nguoi":               # chỉ nói cách xem, hay phú cổ: người ngoài nghề không rút ra được gì về mình
-            khac.append({"vi": "cach_xem" if ve == "nghe" else "phu_co", "nguyen_van": goc, "nguon": _nguon(a, phai), "nhan": nhan_loi(a), "atom_id": a["atom_id"]})
+        phien_am = a.get("book_corpus_id") == PHIEN_AM      # âm Hán Việt: với người đọc hôm nay câu nào cũng là phú cổ
+        if phien_am and ve == "nguoi":                      # vẫn làm chứng cho ý nhiều sách cùng nói (ADR-0019)
+            lam_chung.append({"loi": de_doc(a.get("source_quote") or ""), "nguon": [_nguon(a, phai)], "chua_chac": a.get("khop_ghi_chu") or "",
+                              "muon": muon, "sao": vi_star(sao), "atom_id": a["atom_id"], "nhan": nhan_loi(a)})
+        if phien_am or ve != "nguoi":               # chỉ nói cách xem, hay phú cổ: người ngoài nghề không rút ra được gì về mình
+            khac.append({"vi": "phu_co" if phien_am or ve != "nghe" else "cach_xem", "nguyen_van": goc, "nguon": _nguon(a, phai), "nhan": nhan_loi(a), "atom_id": a["atom_id"]})
             continue
         loi = de_doc(a.get("source_quote") or "")
         tu = _tu(loi)
@@ -107,7 +112,7 @@ def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict]]:
             if (n := _nguon(a, phai)) not in trung["nguon"]:
                 trung["nguon"].append(n)
             continue
-        c = {"loi": loi, "nguon": [_nguon(a, phai)], "nhan": nhan_loi(a), "nguyen_van": goc,
+        c = {"loi": loi, "nguon": [_nguon(a, phai)], "la_loi_sach": a.get("la_loi_sach") is not False, "nhan": nhan_loi(a), "nguyen_van": goc,
              "rieng": a.get("khop_la") == "rieng", "chua_chac": a.get("khop_ghi_chu") or "", "sao": vi_star(sao) if sao else f"Cả cung {vi_palace(cung)}", "atom_id": a["atom_id"],
              "muon": muon, "chinh": sao in _CHINH_TINH, "benh_nang": benh and cung == "tat_ach"}
         ra.append(c)
@@ -121,7 +126,7 @@ def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict]]:
         mo = max(chung, key=lambda c: len(c["loi"]))
         ra.remove(mo)
         ra.insert(0, mo)
-    return ra, khac
+    return ra, khac, lam_chung
 
 
 def muoi_hai_cung(per_palace: dict, la_so: dict, la: dict, nguyet_do: dict | None = None) -> list[dict]:
@@ -158,9 +163,9 @@ def muoi_hai_cung(per_palace: dict, la_so: dict, la: dict, nguyet_do: dict | Non
                 sao = sao_muon
         # Nguyệt Đồ là lời thời nay, để sau các sách; câu nói về cả cung thì lấy tên cung làm nhãn.
         cac += [(y, "nguyet_do_so_menh", s, False) for s, y in (nguyet_do or {}).get(cung) or []]
-        cau, khac = _gom_cau(cac, cung)
+        cau, khac, lam_chung = _gom_cau(cac, cung)
         ra.append({"cung": cung, "ten": vi_palace(cung), "noi_ve": noi_ve, "chi": chi, "sao": [vi_star(s) for s in sao],
-                   "muon_sao": bool(muon_tu), "nhac": NHAC.get(cung, ""), "dong_dang": gom(cau, cung, la, chi),
+                   "muon_sao": bool(muon_tu), "nhac": NHAC.get(cung, ""), "dong_dang": gom(cau + lam_chung, cung, la, chi),
                    "cau": cau, "hien": SO_CAU_HIEN,
                    "tu_soi": tu_soi, "khac": khac, **({"khung": khung(la)} if cung == "menh" else {})})
     return ra

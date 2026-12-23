@@ -4,7 +4,7 @@ CEO giao 23/12/2026: *"Soi việc, thư viện, kho tri thức, kho luật gốc
 
 Nối tiếp [báo cáo rà soát 22/12](RA-SOAT-TU-VI-2026-12-22.md); thay cho phần "thứ tự đọc đề xuất" ở mục 11 của báo cáo ấy.
 
-Trạng thái: **chờ CEO duyệt**. Số đo lấy ngày 23/12, chỉ đọc, chưa sửa gì; kho máy phát triển, đã đếm lại cửa vào
+Trạng thái: **CEO chốt 23/12** ("Chốt kết hoạch 5 đợt. Triển khai luôn."). Kết quả đợt 1: [ADR-0022](../decisions/0022-tu-vi-cua-vao-bai-luan.md). Số đo lấy ngày 23/12, chỉ đọc, chưa sửa gì; kho máy phát triển, đã đếm lại cửa vào
 bài luận trên kho máy chủ và thấy cùng tình trạng. "180 lá" là 180 ngày sinh mẫu đã
 dùng để thử phần Mười hai cung ở đợt 8.
 

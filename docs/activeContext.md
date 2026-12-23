@@ -4,14 +4,14 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
-## Phiên 2026-12-23 (chiều): soi toàn mảng, kế hoạch dọn sạch Tử Vi
-- **CEO giao:** "Soi việc, thư viện, kho tri thức, kho luật gốc xem. Còn việc gì, lập kết hoạch dọn sạch mảng tử vi giúp anh."
-- PR #102 (đợt 9) đã gộp và lên máy chủ (`main` = `96436517`, đẩy tay), đã thử hai lá trên trang thật.
-- [Kế hoạch năm đợt](design/KE-HOACH-DON-SACH-TU-VI-2026-12-23.md), **chờ CEO duyệt**. Điều đáng nhớ nhất: cửa `cung_sao_mapping.py` không xét dấu
-  duyệt và chỉ nhận hai loại máy tách ý cũ, nên 21.685 ý đã duyệt đứng ngoài; 980 ý `legacy-q1q3-ingest` bị loại oan (913 câu khớp chữ sách).
-- **Phiên song song:** nhánh `feat/doc-sau-cau-sach-that` (ở thư mục chính) đang viết lại bài đọc sâu, đụng `analyzer.py`, `TuViLaSoPanel.vue`,
-  `psychological_safety.py`. Đừng sửa các tệp đó trước khi nhánh ấy gộp.
-- **Việc kế:** đợt 1 của kế hoạch, khi CEO duyệt.
+## Phiên 2026-12-23 (tối): dọn sạch Tử Vi, đợt 1 — ADR-0022
+- **CEO giao:** "Chốt kết hoạch 5 đợt. Triển khai luôn." ([kế hoạch](design/KE-HOACH-DON-SACH-TU-VI-2026-12-23.md))
+- **Xong mã đợt 1** ở nhánh `feat/tu-vi-dot-1-cua-bai-luan`: ý đã loại không vào bài; 555 câu «Toàn Thư» bị loại oan được trả lại; 411 ý đã duyệt được
+  mở cửa theo mục sách Trung Châu; nhãn "Diễn giải" đứng cạnh câu. **Chờ CEO gộp.**
+- **Thứ tự khi lên máy chủ:** sao lưu kho → `ghim_nguon.py --tra-lai data/tu_vi/y_tra_lai_toan_thu.json --lo toan_thu_loai_oan-20261223` → chép
+  `data/tu_vi/*.json` mới → đẩy mã. Làm y như vậy với kho máy phát triển.
+- **Điều đáng nhớ:** 21.685 ý "đã duyệt" phần lớn là mẩu câu đọc riêng không hiểu; đừng lấy con số ấy làm đích.
+- **Việc kế:** đợt 2, sổ luật gốc cho phép an sao và các bảng.
 
 ## Phiên 2026-12-23 (tối): bài đọc sâu dẫn câu sách thật — ADR-0021
 - **CEO duyệt** ba việc. Hai việc kho đã xong: Toàn Thư quyển 2 lên máy chủ (126 trang, 2.799 ý, trùng dấu vân với máy phát triển); 6.998 ý

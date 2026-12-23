@@ -101,11 +101,12 @@ def _them_y_mo_cua(conn: sqlite3.Connection, mapping: dict) -> None:
             t = the[r["atom_id"]]
             if van_tay(r["source_quote"] or "") != t["van"]:
                 continue
-            for sao in t["sao"]:
+            # Mỗi cặp sao sách nêu là một lối vào riêng: lá phải có ĐỦ cặp ấy trong cùng cung.
+            for sao, can in [(s, c) for s in t["sao"] for c in t.get("cap") or [t["sao"] if len(t["sao"]) > 1 else None]]:
                 mapping[(sao, t["cung"])].append({
                     "atom_id": r["atom_id"], "section_id": r["section_id"], "school": r["school"], "confidence": r["confidence"],
                     "founder_verified": 1, "is_case_study": 0, "gender": None, "menh_chi_ref": None, "is_weak": 0,
-                    "combo_need": t["sao"] if len(t["sao"]) > 1 else None, "combo_scope": "same", "pos_chi": t.get("chi"), "phu_only": 0})
+                    "combo_need": can, "combo_scope": "same", "pos_chi": t.get("chi"), "phu_only": 0})
 
 
 def build_mapping() -> dict:

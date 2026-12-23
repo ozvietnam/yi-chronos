@@ -59,7 +59,7 @@ _NOI_NGUOI = re.compile(r"(?<!\w)(?:chủ về|người|có thể|dễ|nên|thí
 _IN_HONG = re.compile(r"Tử Vị|Lộc Tổn|có Tinh,|Linh Tỉnh|(?<!\w)cẩn (?:phải|chú)|nghỉ kị")
 # Đọc tay ba cuốn sau (23/12): câu chỉ nói một lá số cụ thể, câu nói về môn Tử Vi chứ không về sao Tử Vi, câu cắt cụt,
 # câu mất điều kiện đứng trước nó (1050350: sách nói riêng về cách «Mệnh Không, Thân Kiếp»).
-BO_TAY = {6685, 1050350, 1049114, 1049258, 1049909, 1051622, 1051825, 1051919, 1052141, 1052559, 1052567, 1052581, 1052622, 1052666, 1052690, 1054678,
+BO_TAY = {6685, 1043926, 1044891, 1050350, 1049114, 1049258, 1049909, 1051622, 1051825, 1051919, 1052141, 1052559, 1052567, 1052581, 1052622, 1052666, 1052690, 1054678,
           1054816, 1055096}
 # Chương 4 «Trung Châu» (60 thế sao) viết chủ yếu để đọc vận và xếp loại; đọc tay cả 101 câu qua được luật, chỉ giữ các câu này.
 GIU_CHUONG_4 = {953, 1518, 2393, 2463, 2515, 2874, 3138, 3144, 1040958, 1040959, 1041055, 1041193, 1041398, 1041416, 1041634, 1041638, 1041724,
@@ -100,6 +100,15 @@ def _dau_cau(q: str) -> list[str]:
     return list(dict.fromkeys(ra))
 
 
+def _cap_cung_cung(q: str, sao: str) -> list[list[str]]:
+    """Câu mở đầu bằng CẶP sao ("“Liêm Trinh, Thiên Tướng” thủ cung…") là nói hai sao cùng một cung. Trả các cặp có `sao`."""
+    dau = _dau_cau(q)
+    if len(dau) < 2:
+        return []
+    cap = [dau] + [[_MA[x] for x in _CHINH.findall(m)] for m in re.findall(r"[“\"']([^”\"']{8,60})[”\"']", q)]
+    return [list(x) for x in dict.fromkeys(tuple(sorted(c)) for c in cap if len(c) > 1 and sao in c)]
+
+
 def the_trung_chau(q: str, trang: int, muc: list[dict], het: int) -> dict | None:
     if trang > het:
         return None
@@ -113,7 +122,8 @@ def the_trung_chau(q: str, trang: int, muc: list[dict], het: int) -> dict | None
         if "cung" in m:
             khac = [c for c in cung_trong(q) if c != m["cung"]]
             if m["sao"][0] in dau and not khac:
-                return {"sao": m["sao"], "cung": m["cung"], "muc": m["muc"]}
+                cap = _cap_cung_cung(q, m["sao"][0])
+                return {"sao": m["sao"], "cung": m["cung"], "muc": m["muc"], **({"cap": cap} if cap else {})}
         elif set(m["sao"]) == set(dau) and not [c for c in cung_trong(q) if c != "menh"]:
             return {"sao": m["sao"], "cung": "menh", "chi": m["chi"], "muc": m["muc"]}
     return None
