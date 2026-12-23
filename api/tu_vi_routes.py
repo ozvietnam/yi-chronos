@@ -446,6 +446,7 @@ class _AnalyzeRequest(BaseModel):
     luu_nguyet_year: int = 2026
     phu_top_n: int = 5
     force: bool = False  # bypass cache
+    tu_hoa_phai: Optional[str] = None   # bảng Tứ Hóa khách chọn; chỉ bài đọc sâu và đọc theo chủ đề dùng
 
 
 def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
@@ -728,7 +729,6 @@ def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dic
 
 class _ChuDeRequest(_AnalyzeRequest):
     chu_de: str = "su_nghiep"
-    tu_hoa_phai: Optional[str] = None
 
 
 @router.post("/chu-de/doi-tam")
@@ -1015,7 +1015,7 @@ def yi_tuvi_chieu_dom_cach_cuc() -> dict:
     p = Path(__file__).resolve().parents[1] / "data/tu_vi/chieu_dom_kinh_cach_cuc.json"
     return {"status": "ok", **json.loads(p.read_text())}
 
-def _nguoi_doc_sau(person_key: Optional[str], request: Request):
+def _nguoi_doc_sau(person_key: Optional[str], request: Request, tu_hoa_phai: Optional[str] = None):
     """(tài khoản, hồ sơ đã lưu của chính tài khoản ấy). Bài viết ở nền nên phải gắn với một hồ sơ để còn quay lại tìm."""
     from api.auth import get_current_user
     user = get_current_user(request)
@@ -1026,6 +1026,11 @@ def _nguoi_doc_sau(person_key: Optional[str], request: Request):
     person = _resolve_person_from_request(_AnalyzeRequest(person_key=person_key), request)
     if not person.birth_datetime_local:
         raise HTTPException(422, "Hồ sơ này chưa có ngày giờ sinh")
+    from engine.tu_vi.tu_hoa_phai import chuan_phai
+    try:
+        person.tu_hoa_phai = chuan_phai(tu_hoa_phai)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
     return user, person
 
 
@@ -1038,7 +1043,7 @@ def yi_tuvi_phe_menh_sau(req: _AnalyzeRequest, request: Request) -> dict:
     from engine import xu_wallet
     from engine.tu_vi import doc_sau_nen
 
-    user, person = _nguoi_doc_sau(req.person_key, request)
+    user, person = _nguoi_doc_sau(req.person_key, request, req.tu_hoa_phai)
     hien = doc_sau_nen.tinh_trang(person)
     if hien["status"] == "processing" or (hien["status"] == "ok" and not req.force):
         return hien
@@ -1054,10 +1059,10 @@ def yi_tuvi_phe_menh_sau(req: _AnalyzeRequest, request: Request) -> dict:
 
 
 @router.get("/phe-menh-sau/tinh-trang")
-def yi_tuvi_phe_menh_sau_tinh_trang(person_key: str, request: Request) -> dict:
+def yi_tuvi_phe_menh_sau_tinh_trang(person_key: str, request: Request, tu_hoa_phai: Optional[str] = None) -> dict:
     """Bài đọc sâu của hồ sơ này đang ở đâu: ok (kèm bài) · processing · error · empty. Chỉ đọc, không trừ xu."""
     from engine.tu_vi import doc_sau_nen
-    return doc_sau_nen.tinh_trang(_nguoi_doc_sau(person_key, request)[1])
+    return doc_sau_nen.tinh_trang(_nguoi_doc_sau(person_key, request, tu_hoa_phai)[1])
 
 
 @router.post("/safety-check")

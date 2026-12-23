@@ -22,7 +22,7 @@ import BaiDocSau from './BaiDocSau.vue';
 import ActivePersonBar from "./ActivePersonBar.vue";
 import ChuDePanel from "./ChuDePanel.vue";
 import TuHoaPhaiChon from "./TuHoaPhaiChon.vue";
-import { kemTuHoaPhai, nhanLuaChon } from "../composables/useTuHoaPhai.js";
+import { kemTuHoaPhai, nhanLuaChon, phaiTuHoa, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
 import { useBaiDocSau } from "../composables/useBaiDocSau.js";
 import { thangAmHienThi as ghiThangAm } from "../utils/thangAm.js";
 // 6 panel con chỉ hiện sau khi bấm (v-if mặc định false) → tải riêng khi mở,
@@ -62,7 +62,7 @@ const safetyCheck = ref(null);    // ⭐ Psychological safety patterns
 const pheMenh = ref(null);        // ⭐ Bài đọc sâu 5 phần (câu sách + lời giải)
 const pheMenhLoading = ref(false);
 // ⭐ Luận giải sâu, trả bằng XU, viết ở nền: đóng trang được, mở lại tự thấy bài
-const { bai: pheMenhSau, dangViet: pheMenhSauLoading, giay: pheMenhSauGiay, xem: xemBaiDocSau, viet: vietBaiDocSau, dung: dungHoiBaiDocSau } = useBaiDocSau();
+const { bai: pheMenhSau, dangViet: pheMenhSauLoading, giay: pheMenhSauGiay, bangKhac: pheMenhSauBangKhac, xem: xemBaiDocSau, viet: vietBaiDocSau, dung: dungHoiBaiDocSau } = useBaiDocSau();
 onUnmounted(dungHoiBaiDocSau);
 const collapsedSections = ref(new Set());  // ⭐ collapsible 10 sections phê mệnh sâu
 const PHE_MENH_SAU_XU = 99;       // 💰 giá xu (owner miễn · đã có bản lưu → xem lại miễn phí)
@@ -545,7 +545,13 @@ async function loadPheMenh(force = false) {
 function peekPheMenhSau() {
   return xemBaiDocSau(isAuthenticated.value ? activePerson.value?.person_key : null);
 }
-watch(() => activePerson.value?.person_key, () => { if (data.value) peekPheMenhSau(); });
+watch([() => activePerson.value?.person_key, phaiTuHoa], () => { if (data.value) peekPheMenhSau(); });
+
+// Bài đã mua nằm ở bảng Tứ Hóa khác: chuyển sang bảng ấy, lá số vẽ lại, bài tự hiện.
+function xemBaiBangKhac(ma) {
+  phaiTuHoa.value = ma;
+  return castChart({ luu: false });
+}
 
 function loadPheMenhSau(force = false) {
   return vietBaiDocSau(activePerson.value?.person_key, force);
@@ -1426,6 +1432,14 @@ const grid = computed(() => {
             Có thể đóng trang; mở lại lá số này sẽ thấy bài.
           </p>
 
+          <p v-for="b in pheMenhSauBangKhac" :key="b.ma" class="pms-cache-note">
+            Lá này đã có bài viết theo bảng Tứ Hóa «{{ b.ten }}».
+            <button class="pms-btn pms-regen" @click="xemBaiBangKhac(b.ma)">Xem bài ấy (miễn phí)</button>
+          </p>
+          <p v-if="tenPhaiDangChon && !pheMenhSauLoading && !pheMenhSau?.phe_menh_sau" class="pms-cache-note">
+            Bài sẽ viết theo bảng Tứ Hóa «{{ tenPhaiDangChon }}» đang chọn ở lá số.
+          </p>
+          <p v-if="pheMenhSau?.tu_hoa_bang" class="pms-cache-note">Bài này viết theo bảng Tứ Hóa «{{ pheMenhSau.tu_hoa_bang }}».</p>
           <p v-if="pheMenhSau?.from_cache" class="pms-cache-note">
             ✅ Bản đã lưu — xem lại miễn phí
           </p>

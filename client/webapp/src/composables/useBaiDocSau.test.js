@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useBaiDocSau } from "./useBaiDocSau.js";
 import { lanViDoi } from "../stores/viXu.js";
+import { phaiTuHoa } from "./useTuHoaPhai.js";
 
 const XONG = { status: "ok", from_cache: true, phe_menh_sau: { ket_tam_an: "Bài." } };
 let tra, goi;
@@ -101,5 +102,19 @@ describe("useBaiDocSau", () => {
     await b.viet("self");
     await cho(6000);
     expect([b.dangViet.value, b.bai.value.error]).toEqual([false, "Bài thiếu phần. Chưa trừ xu."]);
+  });
+
+  it("gửi bảng Tứ Hóa đang chọn; bài đã mua ở bảng khác thì báo cho khách", async () => {
+    phaiTuHoa.value = "trung_chau";
+    try {
+      const b = useBaiDocSau();
+      tra = [[200, { status: "empty", bai_bang_khac: [{ ma: "mac_dinh", ten: "Số đông sách" }] }]];
+      await b.xem("self");
+      expect(goi[0][1]).toContain("person_key=self&tu_hoa_phai=trung_chau");
+      expect(b.bangKhac.value).toEqual([{ ma: "mac_dinh", ten: "Số đông sách" }]);
+      tra = [[200, XONG]];
+      await b.xem("self");
+      expect(b.bangKhac.value).toEqual([]);
+    } finally { phaiTuHoa.value = "mac_dinh"; }
   });
 });

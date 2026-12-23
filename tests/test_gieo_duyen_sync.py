@@ -121,3 +121,30 @@ def test_so_sanh_request_accepts_app_shape():
     r2 = SoSanhSyncRequest(firebase_uid="x", others=[
         {"birth": "1995-06-15 10:30", "gender": "nu", "ten": "A"}])
     assert len(r2.others) == 1 and r2.others[0].birth.datetime_local == "1995-06-15 10:30"
+
+
+def test_tinh_duyen_theo_bang_tu_hoa_khach_chon():
+    """Đợt 5: hợp tuổi, duyên, so nhiều người lập lá theo bảng Tứ Hóa khách chọn; mã lạ thì báo lỗi."""
+    import pytest
+    from pydantic import ValidationError
+
+    from api import tu_vi_3layer as L
+    nhan = []
+    goc = L.render_from_birth
+
+    async def ghi(b):
+        nhan.append(b.tu_hoa_phai)
+        return await goc(b)
+
+    L.render_from_birth = ghi
+    try:
+        hai = dict(birth1="1990-08-15T09:00", birth2="1992-03-02T07:00")
+        assert "error" not in asyncio.run(L.hop_hon(L.HopHonInput(**hai, tu_hoa_phai="trung_chau")))
+        assert "error" not in asyncio.run(L.duyen_ca_nhan_endpoint(L.DuyenInput(birth="1990-08-15T09:00", tu_hoa_phai="trung_chau")))
+        so = L.SoSanhInput(me={"birth": "1990-08-15T09:00"}, others=[{"birth": "1992-03-02T07:00"}], tu_hoa_phai="trung_chau")
+        assert asyncio.run(L._so_sanh_duyen_core(so))["xep_hang"]
+    finally:
+        L.render_from_birth = goc
+    assert nhan == ["trung_chau"] * 5
+    with pytest.raises(ValidationError):
+        L.HopHonInput(**hai, tu_hoa_phai="khong_co")
