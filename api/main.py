@@ -5070,6 +5070,8 @@ def yi_wiki_glossary_tuvi_full() -> dict:
             WHERE (school LIKE '%tu_vi%' OR school IS NULL)
               AND short_note IS NOT NULL AND short_note != ''
               AND length(canonical_vi) >= 2
+              -- câu "phú" do máy tự chế, ghi chú còn kèm tên người (ADR-0021)
+              AND COALESCE(first_seen_corpus, '') != 'luan-giai-deepseek-v4-pro'
         """).fetchall()
         terms = {}
         for vi, zh, note, aliases in rows:

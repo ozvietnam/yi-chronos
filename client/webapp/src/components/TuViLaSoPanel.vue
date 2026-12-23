@@ -18,6 +18,7 @@ import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import { saveCasting, activePerson } from "../stores/userDataStore.js";
 import { isAuthenticated } from "../stores/authStore.js";
 import PhuThaiViModal from "./PhuThaiViModal.vue";
+import BaiDocSau from './BaiDocSau.vue';
 import ActivePersonBar from "./ActivePersonBar.vue";
 import ChuDePanel from "./ChuDePanel.vue";
 import TuHoaPhaiChon from "./TuHoaPhaiChon.vue";
@@ -57,9 +58,9 @@ const caseStudies = ref(null);   // ⭐ Lá số mẫu lịch sử Q3+Q4
 const caseLoading = ref(false);
 const chartStrength = ref(null);  // ⭐ Miếu Vượng Hãm score (Q2 p0102)
 const safetyCheck = ref(null);    // ⭐ Psychological safety patterns
-const pheMenh = ref(null);        // ⭐ Phê mệnh phú thi (Q4 Khang Tiết)
+const pheMenh = ref(null);        // ⭐ Bài đọc sâu 5 phần (câu sách + lời giải)
 const pheMenhLoading = ref(false);
-const pheMenhSau = ref(null);     // ⭐ Luận giải sâu (DeepSeek Pro) — trả bằng XU
+const pheMenhSau = ref(null);     // ⭐ Luận giải sâu — trả bằng XU
 const pheMenhSauLoading = ref(false);
 const collapsedSections = ref(new Set());  // ⭐ collapsible 10 sections phê mệnh sâu
 const PHE_MENH_SAU_XU = 99;       // 💰 giá xu (owner miễn · đã có bản lưu → xem lại miễn phí)
@@ -616,57 +617,6 @@ async function copyPmsSection(key, content) {
   } catch (e) {
     console.warn("Copy failed", e);
   }
-}
-
-function escapeHtml(str) {
-  if (!str) return "";
-  return str
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-}
-
-/** Format markdown 3-layer cho phê mệnh sâu output.
- * - Lines bắt đầu "📜 Cổ huấn" hoặc "📜 ..." → blockquote class pms-classical
- * - Lines bắt đầu "📜 Dịch nghĩa" → italic translation
- * - "**...**" → <strong>
- * - "_..._" → <em>
- * - Hán-Việt term in (...) → highlight
- * - Paragraph breaks on \n\n
- */
-function formatPmsContent(text) {
-  if (!text || typeof text !== "string") return "";
-  let html = escapeHtml(text);
-  // Bold **...**
-  html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-  // Italic _..._
-  html = html.replace(/(^|\s)_([^_\n]+)_/g, "$1<em>$2</em>");
-  // Highlight giải nghĩa Hán-Việt: pattern (Xxx — yyy) hoặc (Xxx, yyy)
-  html = html.replace(/\(([A-ZÀ-Ỹ][^()]{2,80})\)/g, '<span class="pms-gloss">($1)</span>');
-  // Split into paragraphs
-  const paragraphs = html.split(/\n\n+/);
-  const out = [];
-  for (const para of paragraphs) {
-    const trimmed = para.trim();
-    if (!trimmed) continue;
-    // Check if paragraph is "📜 ..." — classical block
-    if (trimmed.startsWith("📜")) {
-      // Detect Dịch nghĩa vs Cổ huấn
-      const isDichNghia = trimmed.includes("Dịch nghĩa") || trimmed.includes("dịch nghĩa");
-      out.push(`<blockquote class="${isDichNghia ? 'pms-translation' : 'pms-classical'}">${trimmed.replace(/\n/g, "<br/>")}</blockquote>`);
-    } else if (/^[A-ZÀ-Ỹ][^\n]{2,40}:?$/m.test(trimmed.split("\n")[0]) && trimmed.split("\n")[0].length < 60) {
-      // Possible heading-like line
-      const lines = trimmed.split("\n");
-      const head = lines[0];
-      const rest = lines.slice(1).join("\n");
-      out.push(`<p class="pms-subhead"><strong>${head}</strong></p>`);
-      if (rest.trim()) {
-        out.push(`<p>${rest.replace(/\n/g, "<br/>")}</p>`);
-      }
-    } else {
-      out.push(`<p>${trimmed.replace(/\n/g, "<br/>")}</p>`);
-    }
-  }
-  return out.join("\n");
 }
 
 async function loadThienQuanArchetype() {
@@ -1425,10 +1375,10 @@ const grid = computed(() => {
         <span v-else>▴ Thu gọn phần đọc sâu</span>
       </button>
 
-      <!-- ── Phê Mệnh (Q4 Khang Tiết Edition — phú thi + "mỗ" pattern) ── -->
+      <!-- ── Đọc sâu 5 phần: câu sách thật do máy chủ in, lời giải do máy viết (ADR-0021) ── -->
       <section v-show="showDeepRead" class="phe-menh-block">
         <header class="pm-head">
-          <h4>📜 Phê mệnh phú thi (Q4 Khang Tiết Edition)</h4>
+          <h4>📜 Đọc sâu lá số: câu sách và lời giải</h4>
           <div class="pm-actions">
             <small v-if="pheMenh?.provider" class="pm-meta">via {{ pheMenh.provider }} · {{ (pheMenh.tokens?.prompt + pheMenh.tokens?.completion).toLocaleString() }} tokens</small>
             <button v-if="!pheMenh && !pheMenhLoading" class="pm-btn" @click="loadPheMenh(false)">
@@ -1441,45 +1391,45 @@ const grid = computed(() => {
         </header>
 
         <p v-if="!pheMenh && !pheMenhLoading" class="pm-intro">
-          Phê mệnh viết theo phong cách Q4 Tử Vi Đẩu Số Toàn Thư — phú thi 4-7 chữ + ẩn dụ + <b>"mỗ" pattern</b>
-          (gợi mở, KHÔNG predict). Tổ sư Trần Đoàn + Khang Tiết đồng tác. ~26 giây + miễn phí qua MiniMax.
+          Mỗi phần mở bằng câu sách thật hợp với lá số này, có tên sách và số trang, rồi giải nghĩa bằng lời thường.
+          Để soi mình, không để đoán trước. Khoảng một phút, miễn phí.
         </p>
 
         <p v-if="pheMenhLoading" class="pm-loading">
-          ⏳ Đang viết phê mệnh... (~30 giây, em đang gọi Tổ sư)
+          ⏳ Đang chọn câu sách và viết lời giải... (khoảng một phút)
         </p>
 
         <p v-if="pheMenh?.error" class="pm-error">⚠ {{ pheMenh.error }}</p>
 
         <div v-if="pheMenh?.phe_menh && !pheMenh.error" class="pm-content">
           <article v-if="pheMenh.phe_menh.khai_de" class="pm-section pm-khai-de">
-            <h5>🌅 Khai đề</h5>
-            <p>{{ pheMenh.phe_menh.khai_de }}</p>
+            <h5>🌅 Mở bài</h5>
+            <BaiDocSau :text="pheMenh.phe_menh.khai_de" />
           </article>
           <article v-if="pheMenh.phe_menh.menh_than" class="pm-section pm-menh-than">
-            <h5>🪞 Mệnh & Thân (CƠ — Trần Đoàn)</h5>
-            <p>{{ pheMenh.phe_menh.menh_than }}</p>
+            <h5>🪞 Con người: Mệnh và Thân</h5>
+            <BaiDocSau :text="pheMenh.phe_menh.menh_than" />
           </article>
           <article v-if="pheMenh.phe_menh.dai_van" class="pm-section pm-dai-van">
-            <h5>🌊 Đại Vận biến hoá (BIẾN — Khang Tiết, "mỗ" pattern)</h5>
-            <p>{{ pheMenh.phe_menh.dai_van }}</p>
+            <h5>🌊 Mười năm đang đi</h5>
+            <BaiDocSau :text="pheMenh.phe_menh.dai_van" />
           </article>
           <article v-if="pheMenh.phe_menh.canh_bao" class="pm-section pm-canh-bao">
-            <h5>💚 Lưu ý chăm sóc (Q3 safety)</h5>
-            <p>{{ pheMenh.phe_menh.canh_bao }}</p>
+            <h5>💚 Chỗ dễ vướng</h5>
+            <BaiDocSau :text="pheMenh.phe_menh.canh_bao" />
           </article>
           <article v-if="pheMenh.phe_menh.ket_tam_an" class="pm-section pm-tam-an">
-            <h5>🌸 Kết — Tâm an</h5>
-            <p>{{ pheMenh.phe_menh.ket_tam_an }}</p>
+            <h5>🌸 Khép lại</h5>
+            <BaiDocSau :text="pheMenh.phe_menh.ket_tam_an" />
           </article>
           <p v-if="pheMenh.paradigm_note" class="pm-paradigm">💡 {{ pheMenh.paradigm_note }}</p>
         </div>
       </section>
 
-      <!-- ── Luận giải SÂU (DeepSeek Pro — 10 sections theo 10 bước · trả bằng XU) ── -->
+      <!-- ── Luận giải SÂU (10 phần theo 10 bước · trả bằng XU) ── -->
       <section v-show="showDeepRead" class="phe-menh-sau-block">
         <header class="pms-head">
-          <h4>🌟 Luận giải SÂU — DeepSeek Pro · 10 bước Trần Đoàn</h4>
+          <h4>🌟 Luận giải SÂU · 10 phần</h4>
           <div class="pms-status">
             <span class="pms-badge pms-price">{{ PHE_MENH_SAU_XU }} xu</span>
             <small class="pms-remaining">Đã luận rồi → xem lại miễn phí</small>
@@ -1487,9 +1437,9 @@ const grid = computed(() => {
         </header>
 
         <p class="pms-intro">
-          Phê mệnh SÂU theo <b>10 bước methodology Trần Đoàn</b> (Q4 p0266) — depth gấp 3 lần phê mệnh free tier.
-          Dùng <b>DeepSeek Pro</b> với context đầy đủ Q1+Q2+Q3+Q4 + cách cục + case lịch sử + Chiếu Đởm Kinh.
-          ~60 giây · <b>{{ PHE_MENH_SAU_XU }} xu</b> mỗi lần sinh mới.
+          Đọc lá số theo <b>10 bước trong sách Toàn Thư</b>, dài hơn bản thường nhiều lần.
+          Câu sách ở đầu mỗi phần là câu thật, có tên sách và số trang; phần nào không có câu hợp lá thì để trống.
+          Mất chừng 2–4 phút, xin giữ trang mở · <b>{{ PHE_MENH_SAU_XU }} xu</b> mỗi lần sinh mới.
         </p>
 
         <template v-if="!isAuthenticated">
@@ -1509,7 +1459,7 @@ const grid = computed(() => {
           </div>
 
           <p v-if="pheMenhSauLoading" class="pms-loading">
-            ⏳ Đang viết phê mệnh SÂU... (~60s — DeepSeek đọc cả Q1+Q2+Q3+Q4 + lá số anh)
+            ⏳ Đang viết bài, chừng 2–4 phút. Xin giữ trang mở.
           </p>
 
           <p v-if="pheMenhSau?.from_cache || pheMenhSau?.xu_spent === 0" class="pms-cache-note">
@@ -1524,17 +1474,6 @@ const grid = computed(() => {
           </p>
 
           <div v-if="pheMenhSau?.phe_menh_sau && !pheMenhSau.error" class="pms-content">
-            <div class="pms-meta">
-              <small>
-                via {{ pheMenhSau.provider }}
-                · {{ (pheMenhSau.tokens?.total || (pheMenhSau.tokens?.prompt + pheMenhSau.tokens?.completion) || 0).toLocaleString() }} tokens
-                · ${{ (pheMenhSau.cost_usd || 0).toFixed(4) }}
-                · {{ Math.round(pheMenhSau.avg_length_chars || 0).toLocaleString() }} chars/section avg
-                · <span v-if="pheMenhSau.wiki_extracted?.added_quotes >= 0">
-                    📚 +{{ pheMenhSau.wiki_extracted.added_quotes }} phú, +{{ pheMenhSau.wiki_extracted.added_cach_cuc }} cách → wiki
-                  </span>
-              </small>
-            </div>
             <article v-for="(content, key) in pheMenhSau.phe_menh_sau" :key="key"
                      v-show="!key.startsWith('_')"
                      class="pms-section" :class="{ 'pms-collapsed': collapsedSections.has(key) }">
@@ -1552,12 +1491,12 @@ const grid = computed(() => {
                   ket_tam_an: '🔟 Kết tâm an'
                 }[key] || key }}</h5>
                 <div class="pms-section-controls">
-                  <small class="pms-section-len">{{ (content?.length || 0).toLocaleString() }} chữ</small>
+                  <small class="pms-section-len">{{ (content?.length || 0).toLocaleString() }} ký tự</small>
                   <button class="pms-copy-btn" @click.stop="copyPmsSection(key, content)" :title="'Copy section'">📋</button>
                   <span class="pms-toggle">{{ collapsedSections.has(key) ? '▸' : '▾' }}</span>
                 </div>
               </header>
-              <div v-if="!collapsedSections.has(key)" class="pms-section-body" v-html="formatPmsContent(content)"></div>
+              <div v-if="!collapsedSections.has(key)" class="pms-section-body"><BaiDocSau :text="content" /></div>
             </article>
             <p class="pms-paradigm">💡 {{ pheMenhSau.paradigm_note }}</p>
           </div>
@@ -3146,7 +3085,6 @@ const grid = computed(() => {
 .pms-loading { font-size: 13px; color: #fbbf24; font-style: italic; padding: 12px; }
 .pms-error { font-size: 12.5px; color: #f5b08c; padding: 10px; background: rgba(214, 90, 74, 0.08); border-radius: 4px; }
 .pms-content { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-.pms-meta { font-size: 10.5px; color: rgba(230, 238, 245, 0.5); font-style: italic; }
 .pms-section {
   padding: 12px 14px;
   background: rgba(0, 0, 0, 0.22);
@@ -3178,34 +3116,6 @@ const grid = computed(() => {
 }
 .pms-section-body p {
   margin: 0 0 10px;
-}
-.pms-section-body p.pms-subhead {
-  margin-top: 12px; margin-bottom: 4px;
-  color: #fcd34d; font-size: 13px; font-weight: 600;
-}
-.pms-section-body blockquote.pms-classical {
-  margin: 8px 0 6px; padding: 10px 14px;
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(251, 191, 36, 0.02));
-  border-left: 3px solid #fbbf24;
-  font-family: "Palatino", "Garamond", serif;
-  color: #fde68a; font-size: 13.5px; font-style: italic;
-  line-height: 1.65; letter-spacing: 0.2px;
-  border-radius: 0 4px 4px 0;
-}
-.pms-section-body blockquote.pms-translation {
-  margin: 4px 0 12px; padding: 6px 14px;
-  background: rgba(91, 229, 211, 0.05);
-  border-left: 2px solid #5be5d3;
-  color: rgba(230, 238, 245, 0.82);
-  font-size: 12.5px; font-style: italic;
-  line-height: 1.6;
-  border-radius: 0 3px 3px 0;
-}
-.pms-section-body .pms-gloss {
-  color: rgba(91, 229, 211, 0.95);
-  font-size: 0.9em; font-style: italic;
-  background: rgba(91, 229, 211, 0.06);
-  padding: 0 4px; border-radius: 2px;
 }
 .pms-section-body strong { color: #fde68a; font-weight: 700; }
 .pms-section-body em { color: rgba(252, 211, 77, 0.85); }
@@ -3263,7 +3173,7 @@ const grid = computed(() => {
   border-radius: 0 3px 3px 0;
 }
 
-/* ━━━━━━━━ Phê Mệnh phú thi (Q4 Khang Tiết) ━━━━━━━━ */
+/* ━━━━━━━━ Đọc sâu 5 phần ━━━━━━━━ */
 .phe-menh-block {
   margin: 18px 0;
   padding: 16px 18px;
@@ -3349,15 +3259,6 @@ const grid = computed(() => {
 .pm-canh-bao h5 { color: #88d39e; }
 .pm-tam-an h5 { color: #f9a8d4; }
 
-.pm-section p {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.88));
-  white-space: pre-wrap;
-  font-family: "Times New Roman", "Palatino", serif;
-  font-style: italic;
-}
 .pm-paradigm {
   margin: 10px 0 0;
   padding: 8px 12px;

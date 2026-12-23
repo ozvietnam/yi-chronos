@@ -1,12 +1,13 @@
 <script setup>
 /**
  * DeepReadingPanel — "Luận Sâu Trọn Đời" (99 xu) cho người đang xem.
- * Phê mệnh DeepSeek async (mirror Hội Đồng nhưng KHÔNG câu hỏi/sage): bấm → chạy ngầm
+ * Bài đọc sâu chạy ngầm (mirror Hội Đồng nhưng KHÔNG câu hỏi/sage): bấm → chạy ngầm
  * 30-90s → poll → hiện bản văn xuôi đầy đủ. Login-gated; trừ 99 xu (hoàn nếu lỗi).
  */
 import { ref, computed, onMounted, onUnmounted, watch } from "vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { sessionToken } from "../stores/authStore.js";
+import BaiDocSau from "./BaiDocSau.vue";
 
 const result = ref(null);
 const loading = ref(false);
@@ -25,11 +26,11 @@ const personKey = computed(() => activePerson.value?.person_key || "self");
 const hasBirth = computed(() => !!activePerson.value?.birth_datetime_local);
 
 const LABELS = {
-  khai_de: "Khai đề", dan_nhap: "Dẫn nhập", tong_quan: "Tổng quan", menh_cuc: "Mệnh cục",
+  khai_de: "Mở bài", menh_than: "Con người: Mệnh và Thân", canh_bao: "Chỗ dễ vướng", ket_tam_an: "Khép lại", dan_nhap: "Dẫn nhập", tong_quan: "Tổng quan", menh_cuc: "Mệnh cục",
   tinh_cach: "Tính cách", ban_menh: "Bản mệnh", su_nghiep: "Sự nghiệp", quan_loc: "Quan lộc",
   tai_loc: "Tài lộc", tai_bach: "Tài bạch", tinh_duyen: "Tình duyên", phu_the: "Phu thê",
   gia_dao: "Gia đạo", tu_tuc: "Tử tức", suc_khoe: "Sức khỏe", tat_ach: "Tật ách",
-  phuc_duc: "Phúc đức", dai_van: "Đại vận", luu_nien: "Lưu niên", loi_khuyen: "Lời khuyên",
+  phuc_duc: "Phúc đức", dai_van: "Mười năm đang đi", luu_nien: "Lưu niên", loi_khuyen: "Lời khuyên",
   ket: "Lời kết", ket_luan: "Lời kết",
 };
 function humanize(k) {
@@ -131,8 +132,8 @@ onUnmounted(stopTimers);
   <div class="deep-reading">
     <header class="dr-head">
       <h2>💎 Luận Sâu Trọn Đời — Tử Vi Đẩu Số</h2>
-      <p class="dr-sub">Luận sâu trọn lá số của <b>{{ personName }}</b> — phê mệnh theo phong cách Khang Tiết
-        (gợi mở, đọc đồng dạng, <b>không tiên tri</b>). Bản văn xuôi đầy đủ, chạy ngầm 30-90 giây.</p>
+      <p class="dr-sub">Luận sâu trọn lá số của <b>{{ personName }}</b> — câu sách thật có tên sách và số trang,
+        kèm lời giải bằng lời thường. Để soi mình, <b>không tiên tri</b>. Chạy ngầm 30-90 giây.</p>
     </header>
 
     <div v-if="!(result && result.status === 'done')" class="dr-actions">
@@ -165,7 +166,7 @@ onUnmounted(stopTimers);
       <template v-else>
         <section v-for="(s, i) in sections" :key="i" class="dr-sec reading-surface">
           <h3>{{ s.label }}</h3>
-          <div class="dr-sec-body reading-prose">{{ s.text }}</div>
+          <BaiDocSau class="reading-prose" :text="s.text" />
         </section>
         <p v-if="!sections.length" class="dr-note">Đã luận xong nhưng nội dung trống — thử luận lại.</p>
         <p v-if="result.paradigm_note" class="dr-paradigm">{{ result.paradigm_note }}</p>
@@ -200,7 +201,6 @@ onUnmounted(stopTimers);
 .dr-sec { border: 1px solid var(--read-border, #ddd); border-left: 3px solid #b45309;
   border-radius: 0 8px 8px 0; padding: .7rem 1rem; margin-bottom: .7rem; background: var(--read-bg, transparent); }
 .dr-sec h3 { margin: 0 0 .45rem; font-size: 1.05rem; }
-.dr-sec-body { white-space: pre-wrap; line-height: var(--reading-line-height, 1.78); font-size: calc(1rem * var(--reading-scale)); }
 .dr-paradigm { margin-top: .8rem; font-size: calc(0.82rem * var(--reading-scale)); font-style: italic; color: var(--read-muted, #999);
   line-height: var(--reading-line-height, 1.78); border-top: 1px solid var(--read-border, #eee); padding-top: .6rem; }
 
@@ -209,6 +209,5 @@ onUnmounted(stopTimers);
   .dr-run { width: 100%; min-height: 48px; }
   .dr-sec { padding: 0.85rem 0.9rem; }
   .dr-sec h3 { font-size: calc(1.02rem * var(--reading-scale)); }
-  .dr-sec-body { font-size: calc(17px * var(--reading-scale)); }
 }
 </style>

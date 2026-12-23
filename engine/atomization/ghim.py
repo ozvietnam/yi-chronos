@@ -361,6 +361,27 @@ def tra_lai(conn: sqlite3.Connection, ds: dict[int, str], lo: str, ly_do: str) -
     return ma
 
 
+def ha_dau_theo_sach(conn: sqlite3.Connection, sach: str, lo: str, ly_do: str) -> list[int]:
+    """Hạ 1 → 0 mọi ý đã duyệt của một cuốn (vd cuốn chỉ có bản phiên âm, nghĩa có chỗ ngược chữ Hán). Ghi sổ để khôi phục.
+
+    Như `ha_dau`: ý đã từng có trong sổ mà nay lại mang dấu duyệt là do người duyệt lại, nên giữ nguyên.
+    """
+    dam_bao_bang(conn)
+    rows = conn.execute(
+        """SELECT a.atom_id, g.ghim FROM atomic_questions a JOIN chunks_v2 c ON c.chunk_id = a.chunk_id
+             LEFT JOIN atom_ghim g ON g.atom_id = a.atom_id
+            WHERE c.book_corpus_id = ? AND a.founder_verified = 1
+              AND a.atom_id NOT IN (SELECT atom_id FROM atom_ghim_ha_dau)
+            ORDER BY a.atom_id""", (sach,)).fetchall()
+    luc = _bay_gio()
+    with conn:
+        conn.executemany(
+            "INSERT INTO atom_ghim_ha_dau (lo, atom_id, fv_cu, fv_moi, ghim, ly_do, luc) VALUES (?, ?, 1, 0, ?, ?, ?)",
+            [(lo, aid, g, ly_do, luc) for aid, g in rows])
+        conn.executemany("UPDATE atomic_questions SET founder_verified = 0 WHERE atom_id = ?", [(aid,) for aid, _ in rows])
+    return [aid for aid, _ in rows]
+
+
 _SQL_DOI_THEO_SO = """
     UPDATE atomic_questions SET founder_verified = (
         SELECT {moi} FROM atom_ghim_ha_dau s WHERE s.lo = :lo AND s.atom_id = atomic_questions.atom_id)

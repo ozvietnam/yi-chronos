@@ -410,6 +410,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-23 🎓 DẪN ĐƯỢC TỚI ĐÂU NÓI TỚI ĐÓ (ADR-0020)**: tìm nguyên lý gốc của Tử Vi: mỗi sao là một chữ ("hao", "ám", "ấm"…), mỗi cung là một câu hỏi, 14 sao nằm trên hai vòng cứng nên cả thảy chỉ có 144 khuôn. Bài học: (1) đọc lời hỏi đáp trong sách gốc trước khi tự nghĩ ra thuyết: Toàn Thư đã tự đem chữ "ám", "hao" đi hết mười hai cung; (2) tách "sách nói thẳng" với "suy ra", và để trống chỗ chưa dẫn được (56 trên 114 ý); (3) một chữ như "hao" giải thích gì cũng nghe xuôi, nên phải tráo chữ giữa các sao xem có hơn ngẫu nhiên không (65% so với 47%); (4) các phái học nhau, nên trùng nhau chỉ chứng tỏ truyền thống nhất quán, chưa chứng tỏ lá số đúng với đời người.
 
+- **2026-12-23 🎓 LỜI NHẮC ĐÒI THỨ KHÔNG CÓ DỮ LIỆU THÌ MÁY PHẢI BỊA (ADR-0021)**: thơ giả cổ trong bài đọc sâu chỉ là ngọn. Lời nhắc đòi "phú thi", đòi bốn trụ, đòi năm năm tới mà không đưa bảng, nên máy chế thơ, bịa ba trên bốn trụ Bát Tự, xếp sai năm, trong bài khách trả 99 xu. Bài học: (1) mỗi phần lời nhắc đòi phải chỉ ra được dòng dữ liệu tương ứng, mã tính sẵn thì đừng để máy tính; (2) mã chọn và in câu sách, máy chỉ giải nghĩa; (3) lời cảnh báo cũng phải đo trên nhiều lá: một câu nhắc về mắt đã hiện cho 100% khách, vì chỉ hỏi "sao ấy có trên lá không" mà lá nào cũng có; (4) bài máy viết không được nạp ngược vào kho tri thức; (5) phải ĐỌC trọn bài thật với nhiều ngày sinh giả, test xanh không thấy được các lỗi này.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới

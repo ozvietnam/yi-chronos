@@ -349,13 +349,10 @@ Bảng đúng (Q2 Phú Thái Vi, source `project_menh_chu_validated.md`):
 - Tý → Tham Lang | Sửu/Hợi → Cự Môn | Dần/Tuất → Lộc Tồn | Mão/Dậu → Văn Khúc
 - Thìn/Thân → Liêm Trinh | **Tỵ/Mùi → Vũ Khúc** | Ngọ → Phá Quân
 
-### 7. Pipeline tự học từ phê mệnh sâu (auto-learning sage)
+### 7. Bài máy viết KHÔNG phải nguồn (ADR-0021, 23/12/2026)
 
-Mỗi phê mệnh DeepSeek V4 Pro → auto extract (script `engine/tu_vi/wiki_extractor.py` + cron 3am) → wiki concept_index. Hiện có **112 phú + cách cục mới** từ corpus `luan-giai-deepseek-v4-pro`.
-
-Sage giờ "đọc lại bài học của chính mình" — paradigm self-improving. Càng nhiều VIP user luận giải, sage càng giàu thêm.
-
-_Update 2026-05-21 sau test V4 với founder. Cron crontab: `0 3 * * * /Users/ozvietnamdesktop/Desktop/yi/scripts/cron_wiki_extract.sh`._
+Kho khái niệm từng nhận "phú" trích từ bài máy viết (corpus `luan-giai-deepseek-v4-pro`). Đó là câu máy tự chế: không trích,
+không coi là lời sách. Muốn dẫn câu thì chỉ dẫn câu có tên sách và số trang.
 
 ## 🌊 Kế thừa Kinh Dịch — route to citations
 

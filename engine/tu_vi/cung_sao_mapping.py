@@ -80,7 +80,7 @@ Y_MO_CUA = PROJECT_ROOT / "data" / "tu_vi" / "y_mo_cua.json"
 
 
 def y_mo_cua() -> dict[int, dict]:
-    """{mã ý: thẻ} các ý ĐÃ DUYỆT được mở cửa thêm, thẻ sao × cung lấy theo mục sách (ADR-0021)."""
+    """{mã ý: thẻ} các ý ĐÃ DUYỆT được mở cửa thêm, thẻ sao × cung lấy theo mục sách (ADR-0022)."""
     try:
         return {int(k): v for k, v in json.loads(Y_MO_CUA.read_text(encoding="utf-8"))["y"].items()}
     except (OSError, KeyError, ValueError):
@@ -136,7 +136,7 @@ def build_mapping() -> dict:
             'nguyet-do-so-menh-tiktok'
         )
         AND (a.extracted_by LIKE 'sub-agent%' OR a.extracted_by = 'legacy-q1q3-ingest')
-        AND a.founder_verified >= 0  -- ý đã loại thì không vào bài (ADR-0021)
+        AND a.founder_verified >= 0  -- ý đã loại thì không vào bài (ADR-0022)
         -- Kênh #2 Huy Tuấn: LOẠI vùng lá chắn đạo đức (anti_paradigm) + quan điểm chưa kiểm chứng
         -- khỏi luận sao×cung tích cực — chúng chỉ là ví dụ-để-TRÁNH cho sage, không phải tri thức luận.
         AND a.subject_identifiers NOT LIKE '%"anti_paradigm"%'

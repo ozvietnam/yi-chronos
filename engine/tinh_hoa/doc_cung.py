@@ -60,7 +60,7 @@ def _nguon(a: dict, phai: str) -> str:
 
 
 def nhan_loi(a: dict) -> str:
-    """Nhãn đứng ngay cạnh câu KHÔNG chắc là nguyên văn sách (ADR-0021). Rỗng: là lời sách, hoặc kho chưa ghim."""
+    """Nhãn đứng ngay cạnh câu KHÔNG chắc là nguyên văn sách (ADR-0022). Rỗng: là lời sách, hoặc kho chưa ghim."""
     if a.get("la_loi_sach") is not False or a.get("book_corpus_id") == PHIEN_AM:   # bản phiên âm đã nói rõ ở tên nguồn
         return ""
     return "Diễn giải" if a.get("ghim") == "dien_giai" else "Chưa đối chiếu được với trang sách"
