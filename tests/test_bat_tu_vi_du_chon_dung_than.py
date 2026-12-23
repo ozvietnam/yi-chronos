@@ -94,3 +94,84 @@ def test_cach_doc_thu_hai_dung_cho_va_khac_cach_thu_nhat(kq):
     st = lap_la("Nhâm Dần|Nhâm Tý|Đinh Dậu|Tân Sửu", "nữ")
     assert st.get("extreme_pattern") is None
     assert "tr. 415" in st["ngu_hanh"]["day_master_assessment"]["loi_doi_hanh"]
+
+
+# ─── Chương 23 «Ví dụ có giải»: sáu lá mới ──────────────────────────────────
+
+def test_sau_la_moi_cua_chuong_23():
+    t = VD.doi_chieu(lap_la, VD.VI_DU_CHUONG_23)["tong"]
+    assert {k: t[k] for k in VD.KET_QUA_CHUONG_23} == VD.KET_QUA_CHUONG_23
+    k = VD.KET_QUA_CHUONG_23
+    assert f"cả {k['trung_vuong_nhuoc']} lá, về hành dụng thần ở {k['trung_dung']} lá" in VD.LOI_DOI_CHIEU
+    assert k["trung_vuong_nhuoc"] == k["so_la"], "lời nói «cả 6 lá» thì số phải trùng cả"
+    assert not {x[3] for x in VD.VI_DU_CHUONG_23} & {x[3] for x in VD.VI_DU}, "sáu lá này phải là lá mới"
+
+
+# ─── Các mục đời sống xét lại theo cách đọc thứ hai ─────────────────────────
+
+def _la_ngau_nhien(so_la: int, hat: int = 20261224):
+    import random
+    from datetime import datetime, timedelta
+
+    from engine.bat_tu import cast_bat_tu
+    rd = random.Random(hat)
+    for _ in range(so_la):
+        dt = datetime(1940, 1, 1) + timedelta(minutes=rd.randrange(0, int(70 * 365.25 * 24 * 60)))
+        yield cast_bat_tu(birth_datetime_local=dt.isoformat(timespec="minutes"), gender=rd.choice(["nam", "nữ"]))
+
+
+def test_muc_doi_song_xet_lai_theo_cach_doc_thu_hai():
+    from engine.bat_tu.doc_hai import la_theo_cach_doc_thu_hai
+    from engine.bat_tu.luu_nien import analyze_luu_nien
+    from engine.bat_tu.so_doi_song import CAC_MUC, goi_muc, xet_muc
+    from engine.bat_tu.su_nghiep import analyze_su_nghiep
+
+    co_hai = mot = so_bo = so_them = nghe_khac = nam_khac = 0
+    for st in _la_ngau_nhien(160):
+        hai = st["dung_than"]["cach_doc_thu_hai"]
+        st2 = la_theo_cach_doc_thu_hai(st)
+        sn = analyze_su_nghiep(st)
+        ln = analyze_luu_nien(st, target_year=2027, current_age=30, include_luu_nguyet=False)
+        if not hai:
+            mot += 1
+            assert st2 is None and sn["nghe_cach_doc_thu_hai"] is None and ln["nam_cach_doc_thu_hai"] is None
+            for muc in CAC_MUC:
+                g = goi_muc(st, muc)
+                assert g["cach_doc_thu_hai"] is None
+                assert not any("chi_cach_doc_mot" in x for x in g["loi_sach"] + g["loi_sach_rong"])
+            continue
+        co_hai += 1
+        # Lá dựng lại phải mang đúng kết luận của bản tóm tắt in ở phần dụng thần, và không tự đẻ thêm cách đọc thứ ba.
+        d2 = st2["dung_than"]
+        assert (d2["dung_than_element"], d2["hy_than_element"], d2["ky_than_element"]) == (
+            hai["dung_than_element"], hai["hy_than_element"], hai["ky_than_element"])
+        assert d2["cach_doc_thu_hai"] is None and la_theo_cach_doc_thu_hai(st2) is None
+        assert st2["extreme_pattern"] is None
+        assert st2["tu_tru"] is st["tu_tru"], "cách đọc thứ hai không đổi bốn trụ"
+        for muc in CAC_MUC:
+            g = goi_muc(st, muc)
+            h = g["cach_doc_thu_hai"]
+            ma1 = {x["ma"] for x in g["loi_sach"] + g["loi_sach_rong"]}
+            ma2 = {x["ma"] for x in xet_muc(st2, muc)}
+            assert set(h["bo"]) == ma1 - ma2 and {x["ma"] for x in h["them"]} == ma2 - ma1
+            assert {x["ma"] for x in g["loi_sach"] + g["loi_sach_rong"] if x["chi_cach_doc_mot"]} == set(h["bo"])
+            assert h["ten"] in h["narrative"]
+            for x in h["them"]:
+                # Dòng khớp thêm không được nói «vượng», «nhược» như thể đó là kết quả phép chấm điểm của lá.
+                assert x["vi_sao"].startswith("Theo cách đọc thứ hai: ") and x["vi_sao"] in x["narrative"]
+                assert "theo phép chấm điểm (tr. 331–355)" not in x["vi_sao"], x["ma"]
+                assert "Nhật chủ vượng" not in x["vi_sao"] and "Nhật chủ nhược" not in x["vi_sao"], x["ma"]
+            so_bo += len(h["bo"])
+            so_them += len(h["them"])
+        n2 = sn["nghe_cach_doc_thu_hai"]
+        assert n2["by_dung_than"]["element"] == hai["dung_than_element"] and n2["by_dung_than"]["trang"] == 26
+        assert n2["trung_dung_than"] == hai["trung_dung_than"]
+        nghe_khac += not n2["trung_dung_than"]
+        y2 = ln["nam_cach_doc_thu_hai"]
+        assert f"dụng thần {hai['dung_than_element']}" in y2["narrative"]
+        assert y2["khac_cach_mot"] == (y2["narrative"] != ln["overall_verdict"]["narrative"])
+        nam_khac += y2["khac_cach_mot"]
+    # Phép này phải thật sự làm đổi kết quả ở nhiều lá, không phải một khối trang trí.
+    assert co_hai >= 35 and mot >= 70, (co_hai, mot)
+    assert so_bo >= co_hai and so_them >= co_hai // 2, (so_bo, so_them)
+    assert nghe_khac >= co_hai * 0.8 and nam_khac >= co_hai * 0.5, (nghe_khac, nam_khac)

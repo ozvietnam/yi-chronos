@@ -125,6 +125,28 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
 
+  it("các mục đời sống xét lại theo cách đọc thứ hai: câu chỉ khớp một cách, nghề theo hành, lời xét năm", async () => {
+    const hn = MAU.tai_van.cach_doc_thu_hai;
+    expect(hn && hn.bo.length, "lá mẫu phải có câu tài vận chỉ khớp theo cách đọc thứ nhất").toBeGreaterThan(0);
+    for (const lop of [".ln-trigger-btn", ".sn-trigger-btn", ".tv-trigger-btn"]) await bam(lop);
+    const chu = host.textContent.replace(/\s+/g, " ");
+    expect(chu).toContain(hn.narrative);
+    expect(chu).toContain("Chỉ khớp theo cách đọc thứ nhất của lá");
+    const sn = MAU.su_nghiep.nghe_cach_doc_thu_hai;
+    const khoiNghe = host.querySelector('[data-test="su-nghiep-doc-hai"]').textContent.replace(/\s+/g, " ");
+    expect(khoiNghe).toContain(`Theo cách đọc thứ hai (${sn.ten})`);
+    expect(khoiNghe).toContain(sn.trung_dung_than ? "nghề và phương không đổi" : `dụng thần là hành ${sn.by_dung_than.element}`);
+    if (!sn.trung_dung_than) expect(khoiNghe).toContain(sn.by_dung_than.narrative);
+    // Mục Công danh (chương 20) đứng trong phần Sự nghiệp, có phép đếm riêng.
+    expect(chu).toContain("Câu của chương «Công danh»");
+    expect(chu).toContain(MAU.su_nghiep.cong_danh.tom_dem.narrative);
+    const ln = MAU.luu_nien.nam_cach_doc_thu_hai;
+    const khoiNam = host.querySelector('[data-test="luu-nien-doc-hai"]').textContent.replace(/\s+/g, " ");
+    expect(khoiNam).toContain(ln.narrative);
+    expect(chu).not.toMatch(/undefined|\[object Object\]/);
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+
   it("bài luận: có cách đọc thứ hai của dụng thần và mục Tính cách với lời tác giả dặn", async () => {
     await bam(".lg-trigger-btn");
     const chu = host.textContent.replace(/\s+/g, " ");

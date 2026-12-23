@@ -36,7 +36,7 @@ XUNG_HO = (" Anh ", "của Anh", "cho Anh", "của bạn", "cho bạn", "bạn s
            "anh sẽ", "Anh sẽ")
 TRANG_THEO_MUC = {"hon_nhan": (462, 479), "tai_van": (467, 531), "quan_van": (531, 545), "benh_tat": (557, 572),
                   "cha_me": (432, 446), "to_nghiep": (448, 453), "anh_em": (454, 461), "con_cai": (500, 514),
-                  "tinh_cach": (573, 582)}
+                  "tinh_cach": (573, 582), "cong_danh": (545, 556)}
 
 
 # ─── Dựng lá ────────────────────────────────────────────────────────────────
@@ -108,18 +108,20 @@ def test_so_nguyen_ven():
         assert a <= l.trang <= b, (l.ma, l.trang)
         assert len(l.cau) >= 20 and "«" not in l.cau, l.ma
     assert Counter(l.muc for l in SO) == {"hon_nhan": 45, "tai_van": 25, "quan_van": 12, "benh_tat": 13,
-                                          "cha_me": 8, "to_nghiep": 16, "anh_em": 6, "con_cai": 22, "tinh_cach": 38}
+                                          "cha_me": 8, "to_nghiep": 16, "anh_em": 6, "con_cai": 22, "tinh_cach": 38,
+                                          "cong_danh": 28}
 
 
 def test_cau_de_lai_co_ly_do():
     """Những loại câu sách có mà sổ không chép phải được kê ra, kèm lý do và một câu làm ví dụ."""
     assert set(CAU_DE_LAI) == {"song_chet", "che_hanh_kiem", "nhieu_vo", "benh_nang", "chuc_quan_xua",
-                               "luc_than_song_chet", "trai_gai", "cha_me_tai_hon", "theo_ten_dung_than"}
+                               "luc_than_song_chet", "trai_gai", "cha_me_tai_hon", "theo_ten_dung_than", "di_tu"}
     for v in CAU_DE_LAI.values():
         assert v["ly_do"] and re.search(r"«.{20,}» \(tr\. \d+\)", v["vi_du"]), v
         assert "so_cau" not in v, "chưa đếm chắc được thì không ghi số"
     assert len(SO) < so_doi_song.TONG_CAU_CAC_TRANG_DA_DOC / 5, "sổ mới chép một phần nhỏ các chương"
-    chu = " ".join(l.cau.lower() for l in SO)
+    # «song toàn» bị cấm là nghĩa «cha mẹ song toàn» (còn đủ cả hai); «văn, võ song toàn» (tr. 547) là nghĩa khác.
+    chu = " ".join(l.cau.lower() for l in SO).replace("văn, võ song toàn", "")
     for tu in ("chết", "dâm", "vợ lẽ", "tì thiếp", "bệnh lao", "mù ", "điếc", "câm", "tàn tật", "tự sát",
                "mồ côi", "mẹ kế", "con trai", "con gái", "trường thọ", "song toàn", "yểu"):
         assert tu not in chu, tu
@@ -164,6 +166,16 @@ VI_DU_SACH = [
      ["hn_thuong_quan", "hn_ti_kiep", "hn_kinh_duong", "hn_chi_ngay_xung_hinh"], 473),
     ("Quý Tỵ|Giáp Tý|Tân Hợi|Đinh Dậu", "nữ", "tai_van", ["tv_tai_ngay_van_tai"], 523),
     ("Đinh Sửu|Nhâm Tý|Nhâm Ngọ|Canh Tý", "nam", "tai_van", ["tv_tai_ngay_van_tai"], 524),
+    # Chương 20 «Công danh»: tám lá sách tự dẫn câu.
+    ("Giáp Tuất|Kỷ Tỵ|Canh Tý|Đinh Hợi", "nữ", "cong_danh", ["cd_tai_quan_an"], 549),
+    ("Giáp Thìn|Mậu Thìn|Canh Tuất|Quý Mùi", "nam", "cong_danh", ["cd_an_hoa_cai"], 550),
+    ("Nhâm Tý|Quý Mão|Tân Dậu|Quý Tỵ", "nam", "cong_danh", ["cd_nhuoc_thuc_thuong"], 551),
+    ("Nhâm Ngọ|Canh Tuất|Đinh Mùi|Nhâm Dần", "nam", "cong_danh", ["cd_dinh_nham_dan"], 554),
+    ("Ất Hợi|Đinh Hợi|Quý Mùi|Tân Dậu", "nữ", "cong_danh", ["cd_kinh_duong_sat"], 555),
+    ("Tân Tỵ|Bính Thân|Ất Mão|Kỷ Mão", "nam", "cong_danh", ["cd_thuong_quan_hop_sat"], 555),
+    # Bản in ghi giờ «Giáp tuất»; ngày Mậu không có giờ Giáp Tuất, giờ mang can Giáp của ngày Mậu là Giáp Dần.
+    ("Kỷ Mão|Đinh Mão|Mậu Thìn|Giáp Dần", "nam", "cong_danh", ["cd_sat_an_tuong_sinh"], 555),
+    ("Nhâm Thìn|Kỷ Dậu|Tân Mão|Mậu Tuất", "nam", "cong_danh", ["cd_thuong_quan_an"], 556),
 ]
 
 

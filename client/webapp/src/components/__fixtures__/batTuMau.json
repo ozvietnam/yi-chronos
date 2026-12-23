@@ -2267,7 +2267,7 @@
     "loi_doc_hai": "Phe mình được 50,3% tổng số độ, nằm giữa 40% và 55%. Theo phép tính điểm (tr. 352) lá này là vượng. Nhưng ở mục «Các ví dụ về chọn dụng thần» (tr. 397–431) sách luận bằng lời 40 lá: mười lá rơi vào khoảng này thì bốn lá sách gọi là vượng, sáu lá sách gọi là nhược. Vì vậy trang bày cả hai cách đọc.",
     "nhat_chu_doi_hanh": false,
     "loi_doi_hanh": null,
-    "doi_chieu_vi_du": "Sách có hai lối: tính điểm theo bảng (tr. 331–355, 377–386) và luận bằng lời ở 40 lá ví dụ (tr. 397–431). Trang làm theo lối thứ nhất. Đem 40 lá ấy cho máy của trang chạy: trong 30 lá sách nói rõ vượng hay nhược, máy trùng 20 lá. Chỗ lệch dồn về các lá phe mình được 40–55% số độ (10 lá, trùng 4); từ 55% trở lên thì trùng cả 9 lá. Về dụng thần, hành máy chọn trùng hành sách chọn ở 16 trên 40 lá; tính cả hỉ thần và cách đọc thứ hai mà trang bày ra thì hành sách chọn có mặt ở 35 lá. Còn 3 lá (tr. 399, 404, 415) máy gọi là kỵ đúng hành sách lấy làm dụng thần.",
+    "doi_chieu_vi_du": "Sách có hai lối: tính điểm theo bảng (tr. 331–355, 377–386) và luận bằng lời ở 40 lá ví dụ (tr. 397–431). Trang làm theo lối thứ nhất. Đem 40 lá ấy cho máy của trang chạy: trong 30 lá sách nói rõ vượng hay nhược, máy trùng 20 lá. Chỗ lệch dồn về các lá phe mình được 40–55% số độ (10 lá, trùng 4); từ 55% trở lên thì trùng cả 9 lá. Về dụng thần, hành máy chọn trùng hành sách chọn ở 16 trên 40 lá; tính cả hỉ thần và cách đọc thứ hai mà trang bày ra thì hành sách chọn có mặt ở 35 lá. Còn 3 lá (tr. 399, 404, 415) máy gọi là kỵ đúng hành sách lấy làm dụng thần. Chương 23 (tr. 583–629) có thêm sáu lá sách luận trọn: máy trùng sách về vượng nhược ở cả 6 lá, về hành dụng thần ở 3 lá.",
     "breakdown": {
      "ti_kiep_support": 84.0,
      "an_seal": 21.0,
@@ -4385,6 +4385,26 @@
    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 24, 26, 557"
   },
   "tinh_cach": {
+   "cach_doc_thu_hai": {
+    "ten": "coi nhật chủ là nhược",
+    "bo": [],
+    "them": [
+     {
+      "ma": "tc_nu_than_nhuoc",
+      "loai": "ta",
+      "cau": "Mệnh nữ thân nhược là người thuần tuý mà ôn nhu, kính trọng cha mẹ, giúp chồng.",
+      "trang": 573,
+      "vi_sao": "Theo cách đọc thứ hai: nhật chủ coi là nhược. Câu này đi cặp với một câu về mệnh nữ thân mạnh (tr. 575), là câu chê nên sổ chưa chép.",
+      "ty_le": 36.0,
+      "chia_nhom": true,
+      "rong": false,
+      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 573",
+      "name": "Sách mô tả (tr. 573)",
+      "narrative": "«Mệnh nữ thân nhược là người thuần tuý mà ôn nhu, kính trọng cha mẹ, giúp chồng.» Theo cách đọc thứ hai: nhật chủ coi là nhược. Câu này đi cặp với một câu về mệnh nữ thân mạnh (tr. 575), là câu chê nên sổ chưa chép."
+     }
+    ],
+    "narrative": "Lá này có cách đọc thứ hai (coi nhật chủ là nhược; xem phần dụng thần). Theo cách ấy, mọi câu ở trên vẫn khớp, và có 1 câu khớp thêm."
+   },
    "loi_sach": [
     {
      "ma": "tc_tho_moc_vuong",
@@ -4397,7 +4417,8 @@
      "rong": false,
      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 574",
      "name": "Sách mô tả (tr. 574)",
-     "narrative": "«Thổ vượng là người có chữ tín, mộc vượng thì nhân từ.» Theo phép chấm điểm (tr. 331–355), thổ là hành nhiều độ nhất của lá (84 độ; kế đó là mộc, 83 độ). Tức vế «thổ vượng» của câu."
+     "narrative": "«Thổ vượng là người có chữ tín, mộc vượng thì nhân từ.» Theo phép chấm điểm (tr. 331–355), thổ là hành nhiều độ nhất của lá (84 độ; kế đó là mộc, 83 độ). Tức vế «thổ vượng» của câu.",
+     "chi_cach_doc_mot": false
     },
     {
      "ma": "tc_thuong_quan_tai_nghe",
@@ -4410,7 +4431,8 @@
      "rong": false,
      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 575",
      "name": "Sách mô tả (tr. 575)",
-     "narrative": "«Trụ có thương quan là người nhiều tài nghệ, thích làm to, bị quan trên không ưa, người dưới đố kị.» Thương quan lộ: can năm Canh (thương quan). Khoảng 27% lá số có dấu hiệu này."
+     "narrative": "«Trụ có thương quan là người nhiều tài nghệ, thích làm to, bị quan trên không ưa, người dưới đố kị.» Thương quan lộ: can năm Canh (thương quan). Khoảng 27% lá số có dấu hiệu này.",
+     "chi_cach_doc_mot": false
     },
     {
      "ma": "tc_thuong_quan_kieu",
@@ -4423,7 +4445,8 @@
      "rong": false,
      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 578",
      "name": "Sách mô tả (tr. 578)",
-     "narrative": "«Người có thương quan phần nhiều tính kiêu ngạo.» Thương quan lộ: can năm Canh (thương quan). Khoảng 27% lá số có dấu hiệu này."
+     "narrative": "«Người có thương quan phần nhiều tính kiêu ngạo.» Thương quan lộ: can năm Canh (thương quan). Khoảng 27% lá số có dấu hiệu này.",
+     "chi_cach_doc_mot": false
     },
     {
      "ma": "tc_mau_ky_nhieu",
@@ -4436,7 +4459,8 @@
      "rong": false,
      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 576",
      "name": "Sách mô tả (tr. 576)",
-     "narrative": "«Trong trụ mậu, kỉ nhiều là người kĩ tính, nhỏ nhen không khoáng đạt.» 3 trong bốn can là Mậu, Kỷ: can tháng Kỷ, can ngày Kỷ, can giờ Mậu. Khoảng 17% lá số có dấu hiệu này."
+     "narrative": "«Trong trụ mậu, kỉ nhiều là người kĩ tính, nhỏ nhen không khoáng đạt.» 3 trong bốn can là Mậu, Kỷ: can tháng Kỷ, can ngày Kỷ, can giờ Mậu. Khoảng 17% lá số có dấu hiệu này.",
+     "chi_cach_doc_mot": false
     }
    ],
    "loi_sach_rong": [
@@ -4451,7 +4475,8 @@
      "rong": true,
      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 574",
      "name": "Sách mô tả (tr. 574)",
-     "narrative": "«tài tàng ẩn là người nhỏ nhen, biển lận.» Tài không lộ trên can nào, chỉ tàng trong chi giờ Thìn: vế sau của câu «tài thấu…, tài tàng ẩn…». Khoảng 47% lá số có dấu hiệu này."
+     "narrative": "«tài tàng ẩn là người nhỏ nhen, biển lận.» Tài không lộ trên can nào, chỉ tàng trong chi giờ Thìn: vế sau của câu «tài thấu…, tài tàng ẩn…». Khoảng 47% lá số có dấu hiệu này.",
+     "chi_cach_doc_mot": false
     },
     {
      "ma": "tc_ti_kiep",
@@ -4464,7 +4489,8 @@
      "rong": true,
      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 576",
      "name": "Sách mô tả (tr. 576)",
-     "narrative": "«Người có tỉ kiếp thì nhát gan, tính không thuần, không nhận ra sai sót.» Tỉ kiếp lộ: can tháng Kỷ (tỷ kiên), can giờ Mậu (kiếp tài). Khoảng 48% lá số có dấu hiệu này."
+     "narrative": "«Người có tỉ kiếp thì nhát gan, tính không thuần, không nhận ra sai sót.» Tỉ kiếp lộ: can tháng Kỷ (tỷ kiên), can giờ Mậu (kiếp tài). Khoảng 48% lá số có dấu hiệu này.",
+     "chi_cach_doc_mot": false
     }
    ],
    "tom_dem": {
@@ -4786,6 +4812,16 @@
     "thap_than": "Thực Thần"
    }
   ],
+  "nam_cach_doc_thu_hai": {
+   "ten": "coi nhật chủ là nhược",
+   "dung_than_element": "hỏa",
+   "hy_than_element": "mộc",
+   "ky_than_element": "thủy",
+   "narrative": "Năm Bính Ngọ: can thuộc hỏa, chi thuộc hỏa. Lá có dụng thần hỏa, hỉ thần mộc, kỵ thần thủy. Năm này mang hành dụng thần (hỏa). Sách viết: «Đại vận lưu niên hành đến vận dụng thần thì cuộc đời vinh hoa phú quý mọi việc như ý; hành đến vận kỵ thần thì tai hoạ khó tránh, phải đặc biệt cẩn thận.» (tr. 382).",
+   "khac_cach_mot": true,
+   "nam_han_bo": [],
+   "nam_han_them": []
+  },
   "bo_huong_nam": {
    "narrative": "Năm 2026 (Bính Ngọ); lá có dụng thần mộc, hỉ thần thủy, kỵ thần kim. Tháng có can hoặc chi thuộc hành dụng thần, không dính hành kỵ thần: tháng 5 (Giáp Ngọ), tháng 6 (Ất Mùi). Tháng có hành kỵ thần, không có hành dụng thần: tháng 7 (Bính Thân), tháng 8 (Đinh Dậu), tháng 11 (Canh Tý), tháng 12 (Tân Sửu).",
    "dung_than_element": "mộc",
@@ -4992,7 +5028,7 @@
  "su_nghiep": {
   "method_id": "bat_tu_su_nghiep_v2",
   "source_ref": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»: ngành nghề theo ngũ hành tr. 26, mười thần tr. 83–88, chương 19 «Quan vận» tr. 531–545, câu về vận tr. 382.",
-  "paradigm_guard": "Mục này không đoán sẽ thành công nghề nào, lên chức năm nào. Máy tra nghề và phương theo hành của dụng thần như cách sách làm trong các ví dụ, kê mười thần lộ trên can cùng việc sách nói chúng đại biểu, rồi chép ra những câu của chương «Quan vận» có điều kiện khớp với lá. Câu trong ngoặc «» là lời sách.",
+  "paradigm_guard": "Mục này không đoán sẽ thành công nghề nào, lên chức năm nào. Máy tra nghề và phương theo hành của dụng thần như cách sách làm trong các ví dụ, kê mười thần lộ trên can cùng việc sách nói chúng đại biểu, rồi chép ra những câu của chương «Quan vận» và chương «Công danh» có điều kiện khớp với lá. Câu trong ngoặc «» là lời sách.",
   "cach_cuc_summary": {
    "name": "Thất Sát cách (七殺格)",
    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 362",
@@ -5071,6 +5107,68 @@
     "narrative": "Sách viết: «Thuộc thủy. Hợp với phương Bắc. Có thể theo các nghề hàng hải, buôn bán những dung dịch không cháy, nước đá, các loại cá, thủy sản, thủy lợi, những đồ ướp lạnh, đánh lưới, chỗ nước chảy, cảng vịnh, bể bơi, ao hồ, bể tắm.» (tr. 26)."
    }
   ],
+  "nghe_cach_doc_thu_hai": {
+   "ten": "coi nhật chủ là nhược",
+   "by_dung_than": {
+    "vai": "dụng thần",
+    "element": "hỏa",
+    "loi_sach": "Thuộc hỏa. Hợp với phương Nam. Có thể làm các nghề chiếu sáng, quang học, nhiệt độ cao, các dung dịch nóng, các chất dễ cháy, các loại dầu, rượu, thực phẩm, thức ăn nóng, nghề cắt tóc hay các đồ hóa trang, đồ trang sức, công tác văn nghệ, văn học, văn phòng phẩm, văn hóa, văn nhân, nhà sáng tác, biên soạn, nghề giáo viên, thư kí, xuất bản, công vụ và công việc kinh doanh về những mặt đó.",
+    "trang": 26,
+    "nghe_nghiep": [
+     "chiếu sáng, quang học",
+     "nhiệt độ cao",
+     "dầu, rượu",
+     "thực phẩm, thức ăn nóng",
+     "cắt tóc",
+     "đồ hóa trang, trang sức",
+     "văn nghệ, văn học",
+     "văn phòng phẩm",
+     "sáng tác, biên soạn",
+     "giáo viên",
+     "thư kí",
+     "xuất bản",
+     "công vụ"
+    ],
+    "phuong_vi": "Nam",
+    "name": "Dụng thần: hành hỏa",
+    "narrative": "Sách viết: «Thuộc hỏa. Hợp với phương Nam. Có thể làm các nghề chiếu sáng, quang học, nhiệt độ cao, các dung dịch nóng, các chất dễ cháy, các loại dầu, rượu, thực phẩm, thức ăn nóng, nghề cắt tóc hay các đồ hóa trang, đồ trang sức, công tác văn nghệ, văn học, văn phòng phẩm, văn hóa, văn nhân, nhà sáng tác, biên soạn, nghề giáo viên, thư kí, xuất bản, công vụ và công việc kinh doanh về những mặt đó.» (tr. 26)."
+   },
+   "by_hy_than": {
+    "vai": "hỉ thần",
+    "element": "mộc",
+    "loi_sach": "Thuộc mộc. Hợp với phương Đông. Có thể làm nghề mộc, nghề giấy, nghề trồng cây, trồng hoa, chăm sóc cây non hay các phẩm vật tế lễ, hương liệu hoặc các nghề kinh doanh về các mặt hàng đó.",
+    "trang": 26,
+    "nghe_nghiep": [
+     "nghề mộc",
+     "nghề giấy",
+     "trồng cây, trồng hoa",
+     "chăm sóc cây non",
+     "phẩm vật tế lễ",
+     "hương liệu"
+    ],
+    "phuong_vi": "Đông",
+    "name": "Hỉ thần: hành mộc",
+    "narrative": "Sách viết: «Thuộc mộc. Hợp với phương Đông. Có thể làm nghề mộc, nghề giấy, nghề trồng cây, trồng hoa, chăm sóc cây non hay các phẩm vật tế lễ, hương liệu hoặc các nghề kinh doanh về các mặt hàng đó.» (tr. 26)."
+   },
+   "from_ky_than": {
+    "vai": "kỵ thần",
+    "element": "thủy",
+    "loi_sach": "Thuộc thủy. Hợp với phương Bắc. Có thể theo các nghề hàng hải, buôn bán những dung dịch không cháy, nước đá, các loại cá, thủy sản, thủy lợi, những đồ ướp lạnh, đánh lưới, chỗ nước chảy, cảng vịnh, bể bơi, ao hồ, bể tắm.",
+    "trang": 26,
+    "nghe_nghiep": [
+     "hàng hải",
+     "nước đá, đồ ướp lạnh",
+     "cá, thủy sản",
+     "thủy lợi",
+     "cảng vịnh",
+     "bể bơi, ao hồ"
+    ],
+    "phuong_vi": "Bắc",
+    "name": "Kỵ thần: hành thủy",
+    "narrative": "Sách viết: «Thuộc thủy. Hợp với phương Bắc. Có thể theo các nghề hàng hải, buôn bán những dung dịch không cháy, nước đá, các loại cá, thủy sản, thủy lợi, những đồ ướp lạnh, đánh lưới, chỗ nước chảy, cảng vịnh, bể bơi, ao hồ, bể tắm.» (tr. 26)."
+   },
+   "trung_dung_than": false
+  },
   "avoid": {
    "from_ky_than": {
     "vai": "kỵ thần",
@@ -5124,6 +5222,14 @@
    }
   ],
   "loi_dan_muoi_than": "«Các thiên can thấu ra mười thần, trong dự đoán còn được hiểu là thiên tính lộ ra giống như các tính chất của ngũ hành, đại biểu cho tính tình của con người.» (tr. 85)",
+  "cach_doc_thu_hai": {
+   "ten": "coi nhật chủ là nhược",
+   "bo": [
+    "qv_thang_sat_than_manh"
+   ],
+   "them": [],
+   "narrative": "Lá này có cách đọc thứ hai (coi nhật chủ là nhược; xem phần dụng thần). Theo cách ấy, 1 câu ở trên không còn khớp, và không có câu nào khớp thêm."
+  },
   "loi_sach": [
    {
     "ma": "qv_thang_sat_than_manh",
@@ -5136,7 +5242,8 @@
     "rong": false,
     "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 533",
     "name": "Sách khen (tr. 533)",
-    "narrative": "«Trụ tháng có thất sát, nhật nguyên mạnh là bậc tướng.» Nhật chủ vượng; thất sát ở bản khí chi tháng Mão. Khoảng 8,4% lá số có dấu hiệu này."
+    "narrative": "«Trụ tháng có thất sát, nhật nguyên mạnh là bậc tướng.» Nhật chủ vượng; thất sát ở bản khí chi tháng Mão. Khoảng 8,4% lá số có dấu hiệu này.",
+    "chi_cach_doc_mot": true
    }
   ],
   "loi_sach_rong": [],
@@ -5146,6 +5253,38 @@
    "so_ta": 0,
    "so_cau_trong_so": 12,
    "narrative": "Sổ có 12 câu của chương 19 «Quan vận» mà máy xét được. Lá này khớp 1 câu sách khen, 0 câu sách dặn dè chừng và 0 câu mô tả. Đây là phép đếm, không phải lời kết luận."
+  },
+  "cong_danh": {
+   "cach_doc_thu_hai": {
+    "ten": "coi nhật chủ là nhược",
+    "bo": [],
+    "them": [],
+    "narrative": "Lá này có cách đọc thứ hai (coi nhật chủ là nhược; xem phần dụng thần). Theo cách ấy, mọi câu ở trên vẫn khớp, và không có câu nào khớp thêm."
+   },
+   "loi_sach": [],
+   "loi_sach_rong": [
+    {
+     "ma": "cd_ti_kiep_nhieu",
+     "loai": "dan",
+     "cau": "Tỉ kiếp nhiều tất có sự tranh giành ngôi thứ trong thi cử.",
+     "trang": 548,
+     "vi_sao": "Tỉ kiếp lộ ở 2 can: can tháng Kỷ (tỷ kiên), can giờ Mậu (kiếp tài).",
+     "ty_le": 43.4,
+     "chia_nhom": false,
+     "rong": true,
+     "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 548",
+     "name": "Sách dặn dè chừng (tr. 548)",
+     "narrative": "«Tỉ kiếp nhiều tất có sự tranh giành ngôi thứ trong thi cử.» Tỉ kiếp lộ ở 2 can: can tháng Kỷ (tỷ kiên), can giờ Mậu (kiếp tài). Khoảng 43% lá số có dấu hiệu này.",
+     "chi_cach_doc_mot": false
+    }
+   ],
+   "tom_dem": {
+    "so_khen": 0,
+    "so_dan": 0,
+    "so_ta": 0,
+    "so_cau_trong_so": 28,
+    "narrative": "Sổ có 28 câu của chương 20 «Công danh» mà máy xét được. Lá này khớp 0 câu sách khen, 0 câu sách dặn dè chừng và 0 câu mô tả. Đây là phép đếm, không phải lời kết luận."
+   }
   },
   "timing_by_dai_van": [
    {
@@ -5321,6 +5460,14 @@
    "nhom_nhieu_nhat": "ti_kiep",
    "narrative": "Theo phép chấm điểm của sách (tr. 331–355), nhật chủ vượng: phe mình (tỉ kiếp và ấn) được 50,3% tổng số độ, mốc là 40%. Tài có 3 độ; tỉ kiếp 84, ấn 21, thực thương 18, quan sát 83."
   },
+  "cach_doc_thu_hai": {
+   "ten": "coi nhật chủ là nhược",
+   "bo": [
+    "tv_vuong_tai_nhuoc"
+   ],
+   "them": [],
+   "narrative": "Lá này có cách đọc thứ hai (coi nhật chủ là nhược; xem phần dụng thần). Theo cách ấy, 1 câu ở trên không còn khớp, và không có câu nào khớp thêm."
+  },
   "loi_sach": [
    {
     "ma": "tv_tai_tang",
@@ -5333,7 +5480,8 @@
     "rong": false,
     "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 520",
     "name": "Sách khen (tr. 520)",
-    "narrative": "«Tài nên tàng ẩn, tàng thì phong phú hùng hậu. Tài có kho, phát tài thì có thể giữ được.» Tài không lộ trên can, chỉ tàng trong chi giờ."
+    "narrative": "«Tài nên tàng ẩn, tàng thì phong phú hùng hậu. Tài có kho, phát tài thì có thể giữ được.» Tài không lộ trên can, chỉ tàng trong chi giờ.",
+    "chi_cach_doc_mot": false
    },
    {
     "ma": "tv_vuong_tai_nhuoc",
@@ -5346,7 +5494,8 @@
     "rong": false,
     "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 520",
     "name": "Sách mô tả (tr. 520)",
-    "narrative": "«Thân vượng, tài nhược, nếu được thực thương sinh tài thì mới giàu.» Nhật chủ vượng, tài là nhóm ít độ nhất (3 độ). Thực thương có 18 độ, lộ ở can năm Canh (thương quan). Khoảng 25% lá số có dấu hiệu này."
+    "narrative": "«Thân vượng, tài nhược, nếu được thực thương sinh tài thì mới giàu.» Nhật chủ vượng, tài là nhóm ít độ nhất (3 độ). Thực thương có 18 độ, lộ ở can năm Canh (thương quan). Khoảng 25% lá số có dấu hiệu này.",
+    "chi_cach_doc_mot": true
    },
    {
     "ma": "tv_thuong_quan_kiep",
@@ -5359,7 +5508,8 @@
     "rong": false,
     "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 521",
     "name": "Sách khen (tr. 521)",
-    "narrative": "«Thương quan gặp kiếp thì sẽ gặp của.» Thương quan và kiếp tài cùng lộ: can năm Canh (thương quan), can giờ Mậu (kiếp tài). Khoảng 5,2% lá số có dấu hiệu này."
+    "narrative": "«Thương quan gặp kiếp thì sẽ gặp của.» Thương quan và kiếp tài cùng lộ: can năm Canh (thương quan), can giờ Mậu (kiếp tài). Khoảng 5,2% lá số có dấu hiệu này.",
+    "chi_cach_doc_mot": false
    },
    {
     "ma": "tv_gio_tai_kho",
@@ -5372,7 +5522,8 @@
     "rong": false,
     "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 523",
     "name": "Sách khen (tr. 523)",
-    "narrative": "«Trụ giờ gặp tài kho, hành đến tài vận là cuối đời phát giàu.» Chi giờ Thìn là kho (mộ) của hành thủy, hành tài của can ngày Kỷ. Các đại vận có can hoặc chi thuộc hành thủy: Bính Tý (23–32 tuổi), Ất Hợi (33–42 tuổi), Quý Dậu (53–62 tuổi), Nhâm Thân (63–72 tuổi). Khoảng 6,7% lá số có dấu hiệu này."
+    "narrative": "«Trụ giờ gặp tài kho, hành đến tài vận là cuối đời phát giàu.» Chi giờ Thìn là kho (mộ) của hành thủy, hành tài của can ngày Kỷ. Các đại vận có can hoặc chi thuộc hành thủy: Bính Tý (23–32 tuổi), Ất Hợi (33–42 tuổi), Quý Dậu (53–62 tuổi), Nhâm Thân (63–72 tuổi). Khoảng 6,7% lá số có dấu hiệu này.",
+    "chi_cach_doc_mot": false
    }
   ],
   "loi_sach_rong": [],
@@ -5606,6 +5757,12 @@
    "primary_tang": "lá lách và dạ dày",
    "narrative": "Can ngày Kỷ thuộc thổ, nhật chủ vượng. Sách xếp: «Thổ: Tương ứng với lá lách và dạ dày. Thuộc ruột và cả hệ thống tiêu hóa.» (tr. 27)."
   },
+  "cach_doc_thu_hai": {
+   "ten": "coi nhật chủ là nhược",
+   "bo": [],
+   "them": [],
+   "narrative": "Lá này có cách đọc thứ hai (coi nhật chủ là nhược; xem phần dụng thần). Theo cách ấy, mọi câu ở trên vẫn khớp, và không có câu nào khớp thêm."
+  },
   "loi_sach": [
    {
     "ma": "bt_tho_khac_thuy",
@@ -5618,7 +5775,8 @@
     "rong": false,
     "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 558",
     "name": "Sách dặn dè chừng (tr. 558)",
-    "narrative": "«Thổ khắc thuỷ thì các tạng vùng bụng bị bệnh.» Theo phép chấm điểm, thổ là hành nhiều độ nhất (84 độ), thủy là hành ít độ nhất (3 độ), và thổ khắc thủy. Khoảng 6,1% lá số có dấu hiệu này."
+    "narrative": "«Thổ khắc thuỷ thì các tạng vùng bụng bị bệnh.» Theo phép chấm điểm, thổ là hành nhiều độ nhất (84 độ), thủy là hành ít độ nhất (3 độ), và thổ khắc thủy. Khoảng 6,1% lá số có dấu hiệu này.",
+    "chi_cach_doc_mot": false
    }
   ],
   "loi_sach_rong": [],
@@ -5830,6 +5988,12 @@
    }
   ],
   "cha_me": {
+   "cach_doc_thu_hai": {
+    "ten": "coi nhật chủ là nhược",
+    "bo": [],
+    "them": [],
+    "narrative": "Lá này có cách đọc thứ hai (coi nhật chủ là nhược; xem phần dụng thần). Theo cách ấy, mọi câu ở trên vẫn khớp, và không có câu nào khớp thêm."
+   },
    "loi_sach": [],
    "loi_sach_rong": [],
    "tom_dem": {
@@ -5841,6 +6005,14 @@
    }
   },
   "to_nghiep": {
+   "cach_doc_thu_hai": {
+    "ten": "coi nhật chủ là nhược",
+    "bo": [
+     "tn_tru_nam_ky_than"
+    ],
+    "them": [],
+    "narrative": "Lá này có cách đọc thứ hai (coi nhật chủ là nhược; xem phần dụng thần). Theo cách ấy, 1 câu ở trên không còn khớp, và không có câu nào khớp thêm."
+   },
    "loi_sach": [
     {
      "ma": "tn_kieu_tru_nam",
@@ -5853,7 +6025,8 @@
      "rong": false,
      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 451",
      "name": "Sách mô tả (tr. 451)",
-     "narrative": "«Kiêu thần đóng ở trụ năm là rời bỏ quê hương.» Chi năm Ngọ có bản khí Đinh, là thiên ấn (kiêu thần là tên khác của thiên ấn). Khoảng 19% lá số có dấu hiệu này."
+     "narrative": "«Kiêu thần đóng ở trụ năm là rời bỏ quê hương.» Chi năm Ngọ có bản khí Đinh, là thiên ấn (kiêu thần là tên khác của thiên ấn). Khoảng 19% lá số có dấu hiệu này.",
+     "chi_cach_doc_mot": false
     },
     {
      "ma": "tn_tru_nam_ky_than",
@@ -5866,7 +6039,8 @@
      "rong": false,
      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 451",
      "name": "Sách dặn dè chừng (tr. 451)",
-     "narrative": "«Trụ năm là kị thần thì ông cha nghèo đói rách nát.» Can năm Canh thuộc hành kim, là kỵ thần của lá. Khoảng 22% lá số có dấu hiệu này."
+     "narrative": "«Trụ năm là kị thần thì ông cha nghèo đói rách nát.» Can năm Canh thuộc hành kim, là kỵ thần của lá. Khoảng 22% lá số có dấu hiệu này.",
+     "chi_cach_doc_mot": true
     }
    ],
    "loi_sach_rong": [
@@ -5881,7 +6055,8 @@
      "rong": true,
      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 451",
      "name": "Sách dặn dè chừng (tr. 451)",
-     "narrative": "«Trụ năm là thất sát, tỉ kiếp, thương quan là ông cha đói rách.» Can năm Canh là thương quan. Khoảng 39% lá số có dấu hiệu này."
+     "narrative": "«Trụ năm là thất sát, tỉ kiếp, thương quan là ông cha đói rách.» Can năm Canh là thương quan. Khoảng 39% lá số có dấu hiệu này.",
+     "chi_cach_doc_mot": false
     }
    ],
    "tom_dem": {
@@ -5897,6 +6072,14 @@
    "trang": 448
   },
   "anh_em": {
+   "cach_doc_thu_hai": {
+    "ten": "coi nhật chủ là nhược",
+    "bo": [
+     "ae_than_vuong_ti_kiep_nhieu"
+    ],
+    "them": [],
+    "narrative": "Lá này có cách đọc thứ hai (coi nhật chủ là nhược; xem phần dụng thần). Theo cách ấy, 1 câu ở trên không còn khớp, và không có câu nào khớp thêm."
+   },
    "loi_sach": [
     {
      "ma": "ae_than_vuong_ti_kiep_nhieu",
@@ -5909,7 +6092,8 @@
      "rong": false,
      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 459",
      "name": "Sách dặn dè chừng (tr. 459)",
-     "narrative": "«Trụ ngày vượng, tỉ kiếp nhiều là anh em bất hòa hoặc gia đình chia lìa.» Nhật chủ vượng; tỉ kiếp là nhóm nhiều độ nhất (84 độ) và lộ ở hai can trở lên: can tháng Kỷ (tỷ kiên), can giờ Mậu (kiếp tài). Khoảng 7,9% lá số có dấu hiệu này."
+     "narrative": "«Trụ ngày vượng, tỉ kiếp nhiều là anh em bất hòa hoặc gia đình chia lìa.» Nhật chủ vượng; tỉ kiếp là nhóm nhiều độ nhất (84 độ) và lộ ở hai can trở lên: can tháng Kỷ (tỷ kiên), can giờ Mậu (kiếp tài). Khoảng 7,9% lá số có dấu hiệu này.",
+     "chi_cach_doc_mot": true
     }
    ],
    "loi_sach_rong": [],
@@ -5922,6 +6106,12 @@
    }
   },
   "con_cai": {
+   "cach_doc_thu_hai": {
+    "ten": "coi nhật chủ là nhược",
+    "bo": [],
+    "them": [],
+    "narrative": "Lá này có cách đọc thứ hai (coi nhật chủ là nhược; xem phần dụng thần). Theo cách ấy, mọi câu ở trên vẫn khớp, và không có câu nào khớp thêm."
+   },
    "loi_sach": [],
    "loi_sach_rong": [],
    "tom_dem": {

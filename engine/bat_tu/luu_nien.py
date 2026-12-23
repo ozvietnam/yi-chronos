@@ -678,6 +678,25 @@ def analyze_luu_nien(
 
     # 7. Mười hai tháng so với dụng thần, kỵ thần
     nam_han = dau_hieu_nam_han(bat_tu_state, luu_nien, current_cycle, current_age)
+
+    # 8. Lá có cách đọc thứ hai: xét lại năm này theo dụng thần, kỵ thần của cách đọc ấy.
+    from .doc_hai import la_theo_cach_doc_thu_hai, ten_cach_doc_thu_hai
+    st2 = la_theo_cach_doc_thu_hai(bat_tu_state)
+    nam_doc_hai = None
+    if st2 is not None:
+        dt2 = st2["dung_than"]
+        o2 = _evaluate_vs_dung_than(luu_nien, dt2)
+        han2 = dau_hieu_nam_han(st2, luu_nien, current_cycle, current_age)
+        ma1, ma2 = {x["ma"] for x in nam_han}, {x["ma"] for x in han2}
+        nam_doc_hai = {
+            "ten": ten_cach_doc_thu_hai(bat_tu_state),
+            "dung_than_element": dt2["dung_than_element"], "hy_than_element": dt2["hy_than_element"],
+            "ky_than_element": dt2["ky_than_element"],
+            "narrative": o2["narrative"],
+            "khac_cach_mot": o2["narrative"] != overall["narrative"],
+            "nam_han_bo": sorted(ma1 - ma2),
+            "nam_han_them": [x for x in han2 if x["ma"] not in ma1],
+        }
     bo_narrative = (
         f"Năm {target_year} ({luu_nien['stem']} {luu_nien['branch']}); lá có dụng thần "
         f"{dung_than.get('dung_than_element', '')}, hỉ thần {dung_than.get('hy_than_element', '')}, "
@@ -716,6 +735,7 @@ def analyze_luu_nien(
                else f"Năm này có {len(nam_han)} dòng khớp. Sách dặn: «Năm ứng hạn thường tự mình giải lấy, chủ yếu là "
                     "căn cứ hỉ, kị thần để lợi dụng hay để tránh» (tr. 652).")),
         "luu_nguyet": months,
+        "nam_cach_doc_thu_hai": nam_doc_hai,
         "bo_huong_nam": {
             "narrative": bo_narrative,
             "dung_than_element": dung_than.get("dung_than_element"),

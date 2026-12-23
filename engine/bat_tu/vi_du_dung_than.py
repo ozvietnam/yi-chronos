@@ -63,13 +63,39 @@ VI_DU: list[tuple] = [
 ]
 
 
-def doi_chieu(lap_la) -> dict:
-    """Chạy 40 lá qua máy của trang rồi đếm. `lap_la(bon_tru, gioi)` trả về lá số (kết quả `cast_bat_tu`).
+# Chương 23 «Ví dụ có giải» (tr. 583–629) luận trọn mười lá. Bốn lá là lá đã có ở bảng trên: ví dụ 6 (tr. 605) là
+# ví dụ 31, ví dụ 7 (tr. 609) là ví dụ 32, ví dụ 8 (tr. 614) là ví dụ 37, ví dụ 9 (tr. 618) là ví dụ 22. Riêng ví dụ 8
+# sách tự nói hai kiểu về cùng một lá: tr. 428 «lấy hỏa làm dụng thần… lấy mộc làm hỉ thần», tr. 614 «chọn mộc làm
+# dụng thần… hỏa là hỉ thần». Sáu lá còn lại là lá mới, chép ở đây; bản in đánh số «Ví dụ 3» hai lần (tr. 591, 595),
+# lá sau là ví dụ thứ tư.
+VI_DU_CHUONG_23: list[tuple] = [
+ (1, 583, "nam", "Đinh Mùi|Đinh Mùi|Tân Mão|Canh Dần", "nhuoc", ("thủy",), (), "chọn thực thương để chế quan sát; mục hỉ kị: thêm chữ thuỷ hoặc kim"),
+ (2, 587, "nam", "Nhâm Dần|Bính Ngọ|Kỷ Sửu|Giáp Tuất", "vuong", ("thủy",), ("thổ",), "hỉ kim"),
+ (3, 591, "nam", "Quý Mão|Giáp Tý|Giáp Thìn|Giáp Tý", "vuong", ("kim",), (), "chọn quan sát chế thân; hỉ hỏa"),
+ (4, 595, "nam", "Canh Tuất|Nhâm Ngọ|Canh Thân|Đinh Sửu", "vuong", ("thủy",), (), "lấy thực thần Nhâm thủy của can tháng, kiêm điều hầu"),
+ (5, 600, "nữ", "Giáp Ngọ|Mậu Thìn|Quý Mão|Ất Mão", "nhuoc", ("kim",), (), "lấy ấn; hỉ tỉ kiếp"),
+ (10, 623, "nam", "Bính Thân|Đinh Dậu|Nhâm Thìn|Tân Hợi", "vuong", ("mộc",), (), "hỉ thủy"),
+]
 
+# Số đo ngày 24/12/2026 cho sáu lá mới của chương 23.
+KET_QUA_CHUONG_23 = {
+    "so_la": 6,
+    "trung_vuong_nhuoc": 6,
+    "trung_dung": 3,
+    "trung_dung_hoac_hy": 4,
+    "trung_ca_hai_cach_doc": 5,
+    "nguoc": 0,
+}
+
+
+def doi_chieu(lap_la, bang: list[tuple] | None = None) -> dict:
+    """Chạy các lá của bảng (mặc định 40 lá tr. 397–431) qua máy của trang rồi đếm.
+
+    `lap_la(bon_tru, gioi)` trả về lá số (kết quả `cast_bat_tu`).
     Trả về: `tung_la` (từng lá: máy nói gì, sách nói gì) và `tong` (các con số trang in ra).
     """
     tung_la = []
-    for so, trang, gioi, bon_tru, sach_goi, dung, ky, ghi_chu in VI_DU:
+    for so, trang, gioi, bon_tru, sach_goi, dung, ky, ghi_chu in (VI_DU if bang is None else bang):
         st = lap_la(bon_tru, gioi)
         dg = st["ngu_hanh"]["day_master_assessment"]
         d = st["dung_than"]
@@ -155,5 +181,6 @@ LOI_DOI_CHIEU = (
     "máy trùng 20 lá. Chỗ lệch dồn về các lá phe mình được 40–55% số độ (10 lá, trùng 4); từ 55% trở lên thì "
     "trùng cả 9 lá. Về dụng thần, hành máy chọn trùng hành sách chọn ở 16 trên 40 lá; tính cả hỉ thần và cách "
     "đọc thứ hai mà trang bày ra thì hành sách chọn có mặt ở 35 lá. Còn 3 lá (tr. 399, 404, 415) máy gọi là kỵ "
-    "đúng hành sách lấy làm dụng thần."
+    "đúng hành sách lấy làm dụng thần. Chương 23 (tr. 583–629) có thêm sáu lá sách luận trọn: máy trùng sách về "
+    "vượng nhược ở cả 6 lá, về hành dụng thần ở 3 lá."
 )

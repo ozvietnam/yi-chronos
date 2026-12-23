@@ -44,7 +44,13 @@
   bằng suy luận riêng: chạy `tests/test_bat_tu_cach_cuc.py` trước, lá mẫu của sách sẽ nói có được hay không.
 - **Khi thay chuỗi trong tệp bằng kịch bản:** kiểm chuỗi cũ khác rỗng và xuất hiện đúng một lần trước khi ghi. Đợt năm, một lệnh
   `replace` nhận chuỗi rỗng đã chèn đoạn mới vào giữa từng ký tự của `so_doi_song.py` (đã khôi phục nguyên vẹn, chưa lưu vào git).
-- **Việc kế của Tứ Trụ:** tính lại các mục đời sống theo cách đọc thứ hai; so chương 23 «Ví dụ có giải» (tr. 583–629); mười chương còn lại; đối chiếu phần lời luận của các sách khác; nơi sinh (sửa cả hai trang Tử Vi, Tứ Trụ một
+- **Đợt sáu (24/12, cùng nhánh, PR #121):** lá có cách đọc thứ hai thì mọi mục đời sống xét lại theo cách ấy (`engine/bat_tu/doc_hai.py`;
+  `goi_muc` trả thêm `cach_doc_thu_hai`, Sự nghiệp có `nghe_cach_doc_thu_hai`, Lưu niên có `nam_cach_doc_thu_hai`); chương 23 có bảng
+  `VI_DU_CHUONG_23` (sáu lá mới); chương 20 «Công danh» là mục `cong_danh` của sổ (28 câu), hiện trong phần Sự nghiệp; chương 17 để ngoài
+  sổ (`CAU_DE_LAI["di_tu"]`). Tệp PDF Thiệu Vĩ Hoa gồm HAI phần: nhập môn 14 chương (tr. 7–216) và phần chính 24 chương (tr. 217–663).
+- **Khi thêm một khoá vào kết quả `goi_muc`:** sửa cả bài kiểm đếm khoá ở `tests/test_bat_tu_luc_than.py`; chạy cả cổng, đừng chỉ chạy
+  bài kiểm của tệp vừa sửa (đợt sáu cổng đỏ đúng chỗ này).
+- **Việc kế của Tứ Trụ:** phép chọn dụng thần theo điều hầu (ba lá chương 23 máy còn lệch); nửa sau chương 21; ba chương luận của phần nhập môn; đối chiếu phần lời luận của các sách khác; nơi sinh (sửa cả hai trang Tử Vi, Tứ Trụ một
   lượt, đi cùng ADR-0033); lịch ngày: mười hai trực, hai mươi tám sao; Hà Lạc: lời hào đã soát, vận ngày.
 
 ## Phiên 2026-12-23 (đêm, sau cùng): dựng lại "Tìm lại giờ sinh" — ADR-0033

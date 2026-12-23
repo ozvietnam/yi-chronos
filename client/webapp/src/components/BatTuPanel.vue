@@ -1163,6 +1163,18 @@ function formatSolarDateTime(iso) {
           </small>
         </div>
         <p v-html="renderMd(luuNienData.overall_verdict.narrative)"></p>
+        <p class="ts-hai-cach" v-if="luuNienData.nam_cach_doc_thu_hai" data-test="luu-nien-doc-hai">
+          <strong>Theo cách đọc thứ hai</strong> ({{ luuNienData.nam_cach_doc_thu_hai.ten }}):
+          {{ luuNienData.nam_cach_doc_thu_hai.narrative }}
+          <template v-if="!luuNienData.nam_cach_doc_thu_hai.khac_cach_mot"> Hai cách đọc cho cùng một nhận xét về năm này.</template>
+          <template v-if="luuNienData.nam_cach_doc_thu_hai.nam_han_them.length">
+            Dấu hiệu «năm hạn» khớp thêm theo cách đọc này:
+            <span v-for="x in luuNienData.nam_cach_doc_thu_hai.nam_han_them" :key="x.ma"> «{{ x.cau }}» (tr. {{ x.trang }}). {{ x.vi_sao }}</span>
+          </template>
+          <template v-if="luuNienData.nam_cach_doc_thu_hai.nam_han_bo.length">
+            Có {{ luuNienData.nam_cach_doc_thu_hai.nam_han_bo.length }} dấu hiệu «năm hạn» bên dưới chỉ khớp theo cách đọc thứ nhất.
+          </template>
+        </p>
       </div>
 
       <!-- Dấu hiệu «năm hạn» theo sách (tr. 652–657) -->
@@ -1361,6 +1373,17 @@ function formatSolarDateTime(iso) {
           <p>{{ n.narrative }}</p>
         </article>
         <p v-if="suNghiepData.avoid.narrative" class="lg-loi-dan">{{ suNghiepData.avoid.narrative }}</p>
+        <div class="ts-hai-cach" v-if="suNghiepData.nghe_cach_doc_thu_hai" data-test="su-nghiep-doc-hai">
+          <strong>Theo cách đọc thứ hai</strong> ({{ suNghiepData.nghe_cach_doc_thu_hai.ten }}):
+          <template v-if="suNghiepData.nghe_cach_doc_thu_hai.trung_dung_than">dụng thần vẫn là hành ấy, nghề và phương không đổi.</template>
+          <template v-else>
+            dụng thần là hành {{ suNghiepData.nghe_cach_doc_thu_hai.by_dung_than.element }}.
+            {{ suNghiepData.nghe_cach_doc_thu_hai.by_dung_than.narrative }}
+            <template v-if="suNghiepData.nghe_cach_doc_thu_hai.from_ky_than">
+              Kỵ thần khi ấy là hành {{ suNghiepData.nghe_cach_doc_thu_hai.from_ky_than.element }}.
+            </template>
+          </template>
+        </div>
         <p>{{ suNghiepData.cach_cuc_summary.narrative }}</p>
       </div>
 
@@ -1375,6 +1398,8 @@ function formatSolarDateTime(iso) {
       </div>
 
       <LoiSachList :goi="suNghiepData" tieu-de="Câu của chương «Quan vận» khớp với lá này" />
+      <LoiSachList v-if="suNghiepData.cong_danh" :goi="suNghiepData.cong_danh"
+        tieu-de="Câu của chương «Công danh» (học tập, thi cử, danh tiếng) khớp với lá này" data-test="cong-danh" />
 
       <div v-if="suNghiepData.timing_by_dai_van?.length" class="lg-block sn-timing">
         <h5 class="lg-section-title">⏳ Đại vận mang hành gì</h5>

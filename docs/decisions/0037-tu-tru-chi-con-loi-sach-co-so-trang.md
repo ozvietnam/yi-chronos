@@ -103,5 +103,20 @@ Test cũ vẫn xanh vì chúng so máy với chính máy.
 29. **Câu sách mà điều kiện là một kết luận máy chưa chắc thì để ngoài sổ, ghi số đo làm lý do** (mười câu tính cách theo tên dụng
     thần, tr. 581). Câu có hai vế trái nghĩa thì mỗi vế một dòng sổ, mỗi vế một tỉ lệ.
 
+30. **Lá có cách đọc thứ hai thì mọi mục đời sống xét lại theo cách ấy** (`engine/bat_tu/doc_hai.py`). Không có phép mới: dựng
+    lại lá với kết luận vượng nhược kia rồi gọi lại đúng các hàm cũ. Sổ ghi câu nào chỉ khớp theo cách thứ nhất, câu nào khớp
+    thêm; Sự nghiệp và Lưu niên bày thêm nghề, phương, lời xét năm theo cách thứ hai. Lời «vì sao khớp» của câu khớp thêm phải
+    nói «coi là», không nói như kết quả phép chấm điểm.
+
+31. **Chương 23 là mốc thứ hai cho vượng nhược và dụng thần** (`VI_DU_CHUONG_23`, sáu lá mới; bốn lá kia đã nằm trong bảng 40 lá).
+    Số đo (6 trên 6 về vượng nhược, 3 trên 6 về dụng thần) in trong lời đối chiếu của trang, có bài kiểm giữ.
+
+32. **Điều kiện của một câu đọc theo lá ví dụ sách tự dẫn câu ấy** (chương 20 «Công danh», 28 câu, tám lá ví dụ tr. 549–556).
+    Hai nơi trong sách in một câu theo hai nghĩa trái nhau (tr. 548 «học tốt», tr. 551 «sợ đi học») thì chép câu có lá ví dụ đi
+    kèm và ghi chỗ kia ra trang.
+
+33. **Số đo là căn cứ để nói sách nói quá.** Chương 17 «Tu hành» gắn «mệnh đi tu» vào dấu hiệu 5–17% số lá có; cả chương để ngoài
+    sổ, ghi trong `CAU_DE_LAI["di_tu"]` kèm số đo, chờ CEO quyết.
+
 ## Việc để lại
 Xem báo cáo [RA-SOAT-TU-TRU-2026-12-24](../design/RA-SOAT-TU-TRU-2026-12-24.md), mục 6 và 7.

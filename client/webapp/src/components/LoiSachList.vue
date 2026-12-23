@@ -27,6 +27,7 @@ function phanTram(x) {
       </header>
       <blockquote>«{{ c.cau }}»</blockquote>
       <p class="sg-vi-sao">{{ c.vi_sao }}</p>
+      <p v-if="c.chi_cach_doc_mot" class="sg-mot-cach">Chỉ khớp theo cách đọc thứ nhất của lá ({{ goi.cach_doc_thu_hai.ten }} thì câu này không khớp).</p>
       <p v-if="c.ty_le !== null && c.ty_le !== undefined" class="sg-ty-le">
         <template v-if="c.chia_nhom">Câu này xếp mọi lá số vào từng nhóm; khoảng {{ phanTram(c.ty_le) }} lá số ở cùng nhóm với lá này.</template>
         <template v-else>Khoảng {{ phanTram(c.ty_le) }} lá số cũng có dấu hiệu này.</template>
@@ -43,8 +44,20 @@ function phanTram(x) {
         </header>
         <blockquote>«{{ c.cau }}»</blockquote>
         <p class="sg-vi-sao">{{ c.vi_sao }}</p>
+        <p v-if="c.chi_cach_doc_mot" class="sg-mot-cach">Chỉ khớp theo cách đọc thứ nhất của lá.</p>
       </article>
     </details>
+    <div v-if="goi.cach_doc_thu_hai && (goi.cach_doc_thu_hai.bo.length || goi.cach_doc_thu_hai.them.length)" class="sg-doc-hai">
+      <p class="sg-dem">{{ goi.cach_doc_thu_hai.narrative }}</p>
+      <article v-for="c in goi.cach_doc_thu_hai.them" :key="'hai-' + c.ma" class="sg-cau sg-cau-hai" :data-loai="c.loai">
+        <header>
+          <span class="sg-loai">{{ TEN_LOAI[c.loai] || c.loai }} · theo cách đọc thứ hai</span>
+          <small>tr. {{ c.trang }}</small>
+        </header>
+        <blockquote>«{{ c.cau }}»</blockquote>
+        <p class="sg-vi-sao">{{ c.vi_sao }}</p>
+      </article>
+    </div>
   </div>
 </template>
 
@@ -73,6 +86,9 @@ function phanTram(x) {
 .sg-vi-sao { margin: 2px 0 0; font-size: 12.5px; color: var(--read-text-soft, rgba(230, 238, 245, 0.72)); }
 .sg-ty-le { margin: 2px 0 0; font-size: 11.5px; color: var(--read-text-dim, rgba(230, 238, 245, 0.55)); }
 .sg-rong { margin-top: 10px; }
+.sg-mot-cach { margin: 2px 0 0; font-size: 11.5px; font-style: italic; color: var(--read-text-dim, rgba(230, 238, 245, 0.55)); }
+.sg-doc-hai { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--read-border, rgba(148, 163, 184, 0.35)); }
+.sg-cau-hai { border-left-style: dashed; }
 .sg-rong summary { cursor: pointer; font-size: 12.5px; color: var(--read-text-soft, rgba(230, 238, 245, 0.72)); }
 .sg-cau-rong { opacity: 0.85; }
 </style>

@@ -21,7 +21,7 @@ SOURCE_REF = (f"{SACH}: ngành nghề theo ngũ hành tr. 26, mười thần tr.
 PARADIGM_GUARD = (
     "Mục này không đoán sẽ thành công nghề nào, lên chức năm nào. Máy tra nghề và phương theo hành của dụng thần "
     "như cách sách làm trong các ví dụ, kê mười thần lộ trên can cùng việc sách nói chúng đại biểu, rồi chép ra "
-    "những câu của chương «Quan vận» có điều kiện khớp với lá. Câu trong ngoặc «» là lời sách."
+    "những câu của chương «Quan vận» và chương «Công danh» có điều kiện khớp với lá. Câu trong ngoặc «» là lời sách."
 )
 
 
@@ -43,6 +43,19 @@ def analyze_su_nghiep(bat_tu_state: dict) -> dict:
     cc = bat_tu_state.get("cach_cuc") or {}
     dung, hi, ky = (_nghe_theo_hanh(b.dung, "dụng thần"), _nghe_theo_hanh(b.hi, "hỉ thần"),
                     _nghe_theo_hanh(b.ky, "kỵ thần"))
+    # Lá có cách đọc thứ hai thì tra thêm nghề, phương theo hành dụng thần của cách đọc ấy.
+    from .doc_hai import la_theo_cach_doc_thu_hai, ten_cach_doc_thu_hai
+    st2 = la_theo_cach_doc_thu_hai(bat_tu_state)
+    nghe_hai = None
+    if st2 is not None:
+        d2 = st2["dung_than"]
+        nghe_hai = {
+            "ten": ten_cach_doc_thu_hai(bat_tu_state),
+            "by_dung_than": _nghe_theo_hanh(d2["dung_than_element"], "dụng thần"),
+            "by_hy_than": _nghe_theo_hanh(d2["hy_than_element"], "hỉ thần"),
+            "from_ky_than": _nghe_theo_hanh(d2["ky_than_element"], "kỵ thần"),
+            "trung_dung_than": d2["dung_than_element"] == b.dung,
+        }
     tt = luan_thap_than_pattern(bat_tu_state)
     goi = goi_muc(bat_tu_state, "quan_van", b, "chương 19 «Quan vận»")
     return {
@@ -60,6 +73,7 @@ def analyze_su_nghiep(bat_tu_state: dict) -> dict:
                           "phương của hành ấy ở tr. 26."),
         },
         "nghe_theo_hanh": [x for x in (dung, hi) if x],
+        "nghe_cach_doc_thu_hai": nghe_hai,
         "avoid": {
             "from_ky_than": ky,
             "narrative": (f"Kỵ thần của lá là hành {b.ky}. Sách xếp các nghề sau vào hành này: «{ky['loi_sach']}» "
@@ -73,6 +87,7 @@ def analyze_su_nghiep(bat_tu_state: dict) -> dict:
             for p in tt["profiles"]],
         "loi_dan_muoi_than": tt.get("loi_dan", ""),
         **goi,
+        "cong_danh": goi_muc(bat_tu_state, "cong_danh", b, "chương 20 «Công danh»"),
         "timing_by_dai_van": bang_dai_van(b, b.hanh_nhom["quan_sat"], "quan sát"),
         "loi_van": {"cau": LOI_VAN_DUNG_KY, "trang": TRANG_VAN_DUNG_KY,
                     "narrative": f"Về vận, sách viết: «{LOI_VAN_DUNG_KY}» (tr. {TRANG_VAN_DUNG_KY}). Bảng bên dưới chỉ "

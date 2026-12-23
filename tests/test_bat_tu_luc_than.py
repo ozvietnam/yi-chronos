@@ -34,7 +34,7 @@ def test_cac_muc(lt):
     assert "chưa được chép" in lt["chua_doi_chieu"] and lt["loi_mo_to_nghiep"]["trang"] == 448
     for muc, chuong in (("cha_me", "chương 12"), ("to_nghiep", "chương 13"), ("anh_em", "chương 14"),
                         ("con_cai", "chương 16")):
-        assert set(lt[muc]) == {"loi_sach", "loi_sach_rong", "tom_dem"} and chuong in lt[muc]["tom_dem"]["narrative"]
+        assert set(lt[muc]) == {"loi_sach", "loi_sach_rong", "tom_dem", "cach_doc_thu_hai"} and chuong in lt[muc]["tom_dem"]["narrative"]
         for c in lt[muc]["loi_sach"] + lt[muc]["loi_sach_rong"]:
             assert c["cau"] and c["trang"] and c["vi_sao"] and c["ty_le"] is not None, c
 
