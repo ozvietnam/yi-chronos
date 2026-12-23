@@ -2,7 +2,19 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-23 bởi Claude (Fable 5.2)
+**Cập nhật lần cuối:** 2026-12-24 bởi Claude (Fable 5.2)
+
+## Phiên 2026-12-24: rà soát trang Tứ Trụ theo sách — ADR-0037
+- **CEO:** "rà soát sách vở, thư viện, làm thật kỹ kết quả trang tứ trụ giúp anh nhé."
+- **Nhánh `fix/tu-tru-ra-soat-theo-sach`** (đã gộp `origin/main` `0b58e9fa` vào): lịch theo giờ giao tiết; thần sát, vượng suy, cách cục,
+  dụng thần theo «Dự đoán theo Tứ trụ»; bài luận và năm mục đời sống (hôn nhân, sự nghiệp, tài vận, sức khỏe, lưu niên) chỉ còn câu
+  sách có số trang, khớp lá mới hiện, kèm tỉ lệ. [Báo cáo](design/RA-SOAT-TU-TRU-2026-12-24.md).
+- **Chờ CEO:** duyệt gộp; quyết năm loại câu để ngoài sổ (báo cáo, mục 6). Chưa đưa lên máy chủ.
+- **Khi thêm một câu sách Tứ Trụ:** thêm dòng vào `engine/bat_tu/so_doi_song.py` (câu nguyên văn, trang, điều kiện, lời "vì sao khớp"),
+  rồi chạy `scripts/do_ty_le_so_doi_song.py` và `scripts/xuat_mau_giao_dien_bat_tu.py`; không thì cổng đỏ.
+- **Khi đọc câu sách thành điều kiện:** tìm lá ví dụ sách tự luận cho câu ấy và chép thành test (`VI_DU_SACH`). Quy ước "đóng ở ngày",
+  "gặp" đã chọn theo ví dụ sách, ghi ở `so_doi_song.QUY_UOC`.
+- **Việc kế của Tứ Trụ:** chép chương lục thân (12–14, 16); đối chiếu các sách Tứ Trụ khác trong thư viện; soát "Soi 4 Sách" và Hà Lạc.
 
 ## Phiên 2026-12-23 (đêm, sau cùng): dựng lại "Tìm lại giờ sinh" — ADR-0033
 - **CEO:** "nghiên cứu làm kỹ cho anh tính năng tìm lại giờ sinh trong hệ thống em nhé."

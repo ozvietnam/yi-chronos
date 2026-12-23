@@ -112,7 +112,9 @@ def test_cau_de_lai_co_ly_do():
     """Những loại câu sách có mà sổ không chép phải được kê ra, kèm lý do và một câu làm ví dụ."""
     assert set(CAU_DE_LAI) == {"song_chet", "che_hanh_kiem", "nhieu_vo", "benh_nang", "chuc_quan_xua"}
     for v in CAU_DE_LAI.values():
-        assert v["so_cau"] > 0 and v["ly_do"] and "tr." in v["vi_du"]
+        assert v["ly_do"] and re.search(r"«.{20,}» \(tr\. \d+\)", v["vi_du"]), v
+        assert "so_cau" not in v, "chưa đếm chắc được thì không ghi số"
+    assert len(SO) < so_doi_song.TONG_CAU_CAC_TRANG_DA_DOC / 5, "sổ mới chép một phần nhỏ các chương"
     chu = " ".join(l.cau.lower() for l in SO)
     for tu in ("chết", "dâm", "vợ lẽ", "tì thiếp", "bệnh lao", "mù ", "điếc", "câm", "tàn tật", "tự sát"):
         assert tu not in chu, tu

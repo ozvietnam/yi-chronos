@@ -8,7 +8,7 @@ ra khi lá có đúng điều kiện ấy, và nói rõ vì sao khớp. Máy kh�
 Chỗ sách dùng chữ rộng («gặp», «nhiều», «đóng ở») thì điều kiện máy dùng được ghi ngay trong hàm xét và
 trong `QUY_UOC`; mỗi quy ước dựa vào ví dụ có lá của chính sách (xem test).
 
-Sổ KHÔNG chép các câu thuộc ba loại sau (đếm ở `CAU_DE_LAI`, chờ CEO quyết):
+Sổ KHÔNG chép các câu thuộc mấy loại sau (kê ở `CAU_DE_LAI`, chờ CEO quyết):
   1. câu nói về sống chết của người thân (vợ mất, mất chồng, tử vong);
   2. câu chê hạnh kiểm («dâm loạn», «theo trai», «ngu», «hung bạo»);
   3. câu theo nếp nhiều vợ ngày xưa (vợ lẽ, tì thiếp).
@@ -63,20 +63,23 @@ TANG_PHU: dict[str, dict[str, str]] = {
                      "âm hộ, phần thắt lưng, tai, tử cung."},
 }
 
-# Những câu sách có trong các chương này mà sổ KHÔNG chép, chờ CEO quyết (đếm khi đọc tr. 462–479, 519–528,
-# 531–542, 557–561). Con số là số câu đã gặp, để biết sổ còn thiếu bao nhiêu chứ không phải để hiện cho khách.
+# Những LOẠI câu sách có trong các chương này mà sổ KHÔNG chép, chờ CEO quyết. Mỗi loại một câu ví dụ đã đối
+# chiếu với trang sách. Chưa đếm chắc được mỗi loại bao nhiêu câu (đếm bằng từ khoá lẫn nhiều), nên không ghi số.
 CAU_DE_LAI = {
-    "song_chet": {"so_cau": 14, "vi_du": "«Tỉ kiếp, nguyệt kiến vượng là tuổi trẻ đã chết vợ» (tr. 470)",
+    "song_chet": {"vi_du": "«Tỉ kiếp, nguyệt kiến vượng là tuổi trẻ đã chết vợ» (tr. 470)",
                   "ly_do": "Iron Rule #9: không đoán sống chết."},
-    "che_hanh_kiem": {"so_cau": 21, "vi_du": "«Nữ tài phải ít, nếu tài nhiều thì dâm loạn» (tr. 476)",
+    "che_hanh_kiem": {"vi_du": "«Nữ tài phải ít, nếu tài nhiều thì dâm loạn» (tr. 476)",
                       "ly_do": "Câu chê hạnh kiểm của người trong cuộc hoặc của vợ, chồng họ."},
-    "nhieu_vo": {"so_cau": 12, "vi_du": "«Trong Tứ trụ có thiên tài là yêu vợ lẽ hơn vợ cả» (tr. 464)",
+    "nhieu_vo": {"vi_du": "«Trong Tứ trụ có thiên tài là yêu vợ lẽ hơn vợ cả» (tr. 464)",
                  "ly_do": "Nếp nhiều vợ ngày xưa, không còn ứng với đời sống nay."},
-    "benh_nang": {"so_cau": 17, "vi_du": "«Tứ trụ kiêu thần nhiều, thân lại nhược thì bị bệnh lao» (tr. 558)",
+    "benh_nang": {"vi_du": "«Tứ trụ kiêu thần nhiều, thân lại nhược thì bị bệnh lao» (tr. 558)",
                   "ly_do": "Gọi tên bệnh nặng, thương tật; lá số không thay thầy thuốc."},
-    "chuc_quan_xua": {"so_cau": 40, "vi_du": "«Củng lộc, củng quý thuần tuý là bậc vương hầu» (tr. 533)",
+    "chuc_quan_xua": {"vi_du": "«Củng lộc, củng quý thuần tuý là bậc vương hầu» (tr. 533)",
                       "ly_do": "Phẩm hàm triều đình xưa; phần lớn điều kiện cũng không xét được bằng phép tính."},
 }
+# Các trang đã đọc (tr. 462–479, 519–528, 531–542, 557–561) có chừng 930 câu, máy tách theo dấu chấm.
+# Phần lớn số câu không vào sổ là vì điều kiện không xét được bằng phép tính, không phải vì thuộc năm loại trên.
+TONG_CAU_CAC_TRANG_DA_DOC = 930
 
 QUY_UOC = {
     "đóng ở ngày": "thần của bản khí chi ngày (nhân nguyên nhiều độ nhất, bảng tr. 342), hoặc thần của một nhân "

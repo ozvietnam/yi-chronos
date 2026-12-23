@@ -192,6 +192,12 @@
    - [ ] Có tự lùi giờ đồng hồ cho mọi lá số của người sinh 1943–1975 không — **chờ CEO quyết** (ADR-0033, mục việc để lại)
    - [x] Ứng dụng chat chưa gọi cổng `birth-hour-quiz-v2` (CEO xác nhận 23/12); khi làm thì gọi thẳng `POST /api/gio-sinh/tim`
    - [ ] Mục riêng cho nữ mệnh trong bài Bát Tự: soát lời theo sách rồi mới bật
+   - [x] **Rà soát trang Tứ Trụ theo sách** (CEO giao 24/12): lịch theo giờ giao tiết, thần sát, vượng suy, cách cục, dụng thần,
+         bài luận và năm mục đời sống chỉ còn câu sách có số trang, khớp lá mới hiện, kèm tỉ lệ
+         ([báo cáo](design/RA-SOAT-TU-TRU-2026-12-24.md), [ADR-0037](decisions/0037-tu-tru-chi-con-loi-sach-co-so-trang.md)) — nhánh
+         `fix/tu-tru-ra-soat-theo-sach`, **chờ CEO duyệt gộp**
+   - [ ] Năm loại câu sách Tứ Trụ để ngoài sổ (sống chết, chê hạnh kiểm, nhiều vợ, bệnh nặng, chức quan xưa) — **chờ CEO quyết** (báo cáo, mục 6)
+   - [ ] Tứ Trụ, bước kế: chép các chương lục thân (12–14, 16) thành sổ; đối chiếu «Dự báo theo Tử Bình», «Trích Thiên Tủy»; soát mục "Soi 4 Sách"
 1. [x] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — CEO đồng ý 23/12, [ADR-0027](decisions/0027-kho-chinh-nam-trong-o-luu-ben.md)
 2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**
    - [x] Thử bài thật sau PR #105 và sửa các bài trả xu và hội đồng — [ADR-0028](decisions/0028-bai-tra-xu-chi-noi-lai-cau-hop-la.md), PR #108, đã gộp và lên máy chủ 23/12 (`2c6fda4c`)
