@@ -9,6 +9,8 @@ Mặc định CHỈ ĐO. Với `--ghi` (có sao lưu DB trước), làm trong M�
      ghi sổ `atom_ghim_ha_dau` theo lô để khôi phục; ghim của ý cũ tính lại trên chữ trang mới.
 Với `--tach-y`: tách ý mới từ chữ trang mới bằng bộ tách ý sẵn có; ý mới tự ghim lúc vào kho.
 Với `--khoi-phuc`: trả mọi thứ của lô về như trước.
+Với `--sach-moi MÃ_TÁC_GIẢ`: sách chưa có trong kho (ví dụ bản chữ Hán của Toàn Thư) thì tạo trang trước rồi nạp như trên;
+trang tạo mới được đánh dấu trong `chunk_ban` để gói mang sang kho khác tạo lại đúng mã trang.
 Với `--xuat-goi` / `--ap-goi`: mang lô sang kho khác (máy chủ). `--ap-goi` chỉ cần thư viện chuẩn của Python.
 
     .venv/bin/python3 scripts/nap_ban_dich_lai.py hoang-cuc-kinh-the-thuong \
@@ -39,6 +41,8 @@ class _G:
 
 G = _G()
 
+TRANG_MOI = "trang mới: kho chưa có chữ nào của trang này trước lô"
+NGUON_HAN = "MinerU content_list, đã bỏ đầu trang và nối câu qua trang"
 LY_DO = "ADR-0006: ý trích từ bản dịch máy cũ; trang đã được dịch lại từ nguyên văn chữ Hán"
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS chunk_ban (
@@ -83,11 +87,15 @@ def _ghim_lai(conn: sqlite3.Connection, chunk_ids: list[int], luc: int) -> colle
     return dem
 
 
-def do(conn: sqlite3.Connection, sach: str, trang: dict[int, dict]) -> dict:
+def do(conn: sqlite3.Connection, sach: str, trang: dict[int, dict], sach_moi: bool = False) -> dict:
     tk = {"trang": len(trang), "trang_con_co": sorted(p for p, d in trang.items() if d.get("co")),
           "thieu_chunk": [], "y_dang_song": 0, "chu_cu": 0, "chu_moi": 0}
     for p, d in sorted(trang.items()):
         r = conn.execute("SELECT chunk_id, text FROM chunks_v2 WHERE book_corpus_id=? AND page_start=?", (sach, p)).fetchall()
+        if not r and sach_moi:
+            tk["trang_se_tao"] = tk.get("trang_se_tao", 0) + 1
+            tk["chu_moi"] += len(van_trang(p, d["doan"])[0])
+            continue
         if len(r) != 1:
             tk["thieu_chunk"].append(p)
             continue
@@ -98,8 +106,12 @@ def do(conn: sqlite3.Connection, sach: str, trang: dict[int, dict]) -> dict:
     return tk
 
 
-def nap(conn: sqlite3.Connection, sach: str, trang: dict[int, dict], lo: str, ghi_chu: str = "") -> dict:
-    """Thay chữ trang + cho ý cũ nghỉ. Một giao dịch: hỏng giữa chừng thì không đổi gì."""
+def nap(conn: sqlite3.Connection, sach: str, trang: dict[int, dict], lo: str, ghi_chu: str = "",
+        tac_gia: int | None = None, lech_trang: int = 0, nguon_han: str = NGUON_HAN) -> dict:
+    """Thay chữ trang + cho ý cũ nghỉ. Một giao dịch: hỏng giữa chừng thì không đổi gì.
+
+    `tac_gia` (author_id): cho phép tạo trang chưa có trong kho. Không truyền thì thiếu trang là lỗi, như trước.
+    """
     conn.executescript(SCHEMA)
     G.dam_bao_bang(conn)
     if conn.execute("SELECT 1 FROM chunk_ban WHERE lo=? LIMIT 1", (lo,)).fetchone():
@@ -109,14 +121,21 @@ def nap(conn: sqlite3.Connection, sach: str, trang: dict[int, dict], lo: str, gh
         for p, d in sorted(trang.items()):
             r = conn.execute("SELECT chunk_id, text, atom_q_str FROM chunks_v2 WHERE book_corpus_id=? AND page_start=?",
                              (sach, p)).fetchall()
+            tao = not r and tac_gia is not None
+            if tao:
+                meta = json.dumps({"trang_in": p - lech_trang}) if lech_trang else None
+                cid = conn.execute("INSERT INTO chunks_v2 (book_corpus_id, author_id, page_start, page_end, text, metadata_json) VALUES (?,?,?,?,'',?)",
+                                   (sach, tac_gia, p, p, meta)).lastrowid
+                r = [(cid, "", None)]
+                tk["trang_tao_moi"] += 1
             if len(r) != 1:
                 raise ValueError(f"trang {p}: cần đúng 1 chunk trong kho, đang có {len(r)}")
             cid, cu, q_cu = r[0]
             vi, zh = van_trang(p, d["doan"])
             pl = conn.execute("SELECT cc_id, founder_verified FROM chunk_classifications WHERE chunk_id=?", (cid,)).fetchall()
             conn.executemany("INSERT INTO chunk_ban (lo, chunk_id, loai, van, ghi_chu, luc) VALUES (?,?,?,?,?,?)", [
-                (lo, cid, "ban_viet_cu", cu or "", "bản dịch máy từng dòng (trước ADR-0006)", luc),
-                (lo, cid, "nguyen_van_han", zh, "MinerU content_list, đã bỏ đầu trang và nối câu qua trang", luc),
+                (lo, cid, "ban_viet_cu", cu or "", TRANG_MOI if tao else "bản dịch máy từng dòng (trước ADR-0006)", luc),
+                (lo, cid, "nguyen_van_han", zh, nguon_han, luc),
                 (lo, cid, "phan_loai_cu", json.dumps({"cc": dict(pl), "atom_q_str": q_cu}, ensure_ascii=False), ghi_chu or d.get("may", ""), luc)])
             conn.execute("UPDATE chunk_classifications SET founder_verified = -1 WHERE chunk_id=? AND founder_verified >= 0", (cid,))
             conn.execute("UPDATE chunks_v2 SET text=?, atom_q_str='' WHERE chunk_id=?", (vi, cid))
@@ -135,7 +154,9 @@ def nap(conn: sqlite3.Connection, sach: str, trang: dict[int, dict], lo: str, gh
 
 
 def khoi_phuc(conn: sqlite3.Connection, lo: str) -> dict:
-    """Trả chữ trang, phân loại, dấu duyệt và ghim về như trước lô; ý sinh sau lô thì cho nghỉ."""
+    """Trả chữ trang, phân loại, dấu duyệt và ghim về như trước lô; ý sinh sau lô thì cho nghỉ.
+
+    Trang do lô tạo mới thì về rỗng chứ không xoá dòng: ý đã cho nghỉ vẫn trỏ vào mã trang ấy, và nạp lại dùng lại mã cũ."""
     cu = conn.execute("SELECT chunk_id, loai, van FROM chunk_ban WHERE lo=?", (lo,)).fetchall()
     if not cu:
         raise ValueError(f"không thấy lô {lo} trong chunk_ban")
@@ -247,7 +268,10 @@ def xuat_goi(conn: sqlite3.Connection, lo: str) -> dict:
     # Ý mới đã cho nghỉ không nằm trong `y_moi`; bên nhận bỏ qua ghim của ý nào không có mặt ở kho đích.
     ghim = _dong(conn, f"SELECT g.* FROM atom_ghim g JOIN atomic_questions a ON a.atom_id = g.atom_id WHERE a.chunk_id IN ({ph}) ORDER BY g.atom_id", tuple(cids))
     cu = {b["chunk_id"]: b["van"] for b in ban if b["loai"] == "ban_viet_cu"}
+    moi = [b["chunk_id"] for b in ban if b["loai"] == "ban_viet_cu" and b["ghi_chu"] == TRANG_MOI]
     return {
+        "trang_tao": [{**t, "text": "", "atom_q_str": None} for t in
+                      _dong(conn, f"SELECT * FROM chunks_v2 WHERE chunk_id IN ({','.join('?' * len(moi)) or 'NULL'}) ORDER BY chunk_id", tuple(moi))],
         "lo": lo, "ban": ban, "so": so, "y_moi": y_moi, "ghim": ghim,
         "trang": [{**t, "bam_cu": _bam(cu[t["chunk_id"]])} for t in
                   _dong(conn, f"SELECT chunk_id, page_start, text, atom_q_str FROM chunks_v2 WHERE chunk_id IN ({ph}) ORDER BY chunk_id", tuple(cids))],
@@ -273,7 +297,14 @@ def kiem_goi(conn: sqlite3.Connection, goi: dict) -> list[str]:
     co_bang = conn.execute("SELECT 1 FROM sqlite_master WHERE name='chunk_ban'").fetchone()
     if co_bang and conn.execute("SELECT 1 FROM chunk_ban WHERE lo=? LIMIT 1", (goi["lo"],)).fetchone():
         return [f"lô {goi['lo']} đã có ở kho đích"]
+    tao = {t["chunk_id"]: t for t in goi.get("trang_tao") or []}
+    for t in tao.values():
+        if conn.execute("SELECT 1 FROM chunks_v2 WHERE chunk_id=? OR (book_corpus_id=? AND page_start=?)",
+                        (t["chunk_id"], t["book_corpus_id"], t["page_start"])).fetchone():
+            v.append(f"tr.{t['page_start']}: gói định tạo trang này (mã {t['chunk_id']}) nhưng kho đích đã có mã hoặc có trang ấy")
     for t in goi["trang"]:
+        if t["chunk_id"] in tao:
+            continue
         r = conn.execute("SELECT text FROM chunks_v2 WHERE chunk_id=?", (t["chunk_id"],)).fetchone()
         if r is None or _bam(r[0]) != t["bam_cu"]:
             v.append(f"tr.{t['page_start']} (chunk {t['chunk_id']}): chữ ở kho đích {'không có' if r is None else 'khác bản mà lô này thay'}")
@@ -297,6 +328,7 @@ def ap_goi(conn: sqlite3.Connection, goi: dict) -> dict:
     lo = goi["lo"]
     conn.executescript(SCHEMA)
     with conn:
+        _chen(conn, "chunks_v2", goi.get("trang_tao") or [])
         _chen(conn, "chunk_ban", [{"lo": lo, **b} for b in goi["ban"]])
         for t in goi["trang"]:
             conn.execute("UPDATE chunk_classifications SET founder_verified = -1 WHERE chunk_id=? AND founder_verified >= 0", (t["chunk_id"],))
@@ -340,6 +372,9 @@ def main() -> int:
     ap.add_argument("--gioi-han", type=int, default=0, help="chỉ tách ý N trang đầu còn dở (để thử)")
     ap.add_argument("--luong", type=int, default=3, help="số trang tách ý cùng lúc")
     ap.add_argument("--khoi-phuc", action="store_true")
+    ap.add_argument("--sach-moi", type=int, metavar="MÃ_TÁC_GIẢ", help="sách chưa có trong kho: tạo trang với author_id này")
+    ap.add_argument("--lech-trang", type=int, default=0, help="với --sach-moi: số trang tệp trừ số trang in")
+    ap.add_argument("--nguon-han", default=NGUON_HAN, help="ghi chú chữ Hán lấy từ đâu")
     ap.add_argument("--xuat-goi", help="đóng lô (đã nạp + đã tách ý) thành tệp JSON để mang sang kho khác")
     ap.add_argument("--ap-goi", help="áp tệp gói vào --db (kiểm điều kiện trước; tự sao lưu)")
     ap.add_argument("--chi-kiem", action="store_true", help="với --ap-goi: chỉ kiểm điều kiện, không ghi")
@@ -369,7 +404,7 @@ def main() -> int:
         return 0
     if a.tu:
         trang = doc_thu_muc(Path(a.tu))
-        tk = do(conn, a.sach, trang)
+        tk = do(conn, a.sach, trang, a.sach_moi is not None)
         print(json.dumps(tk, ensure_ascii=False))
         if a.ghi:
             if tk["thieu_chunk"] or (tk["trang_con_co"] and not a.cho_phep_co):
@@ -378,7 +413,7 @@ def main() -> int:
             conn.close()
             print(f"đã sao lưu → {sao_luu(db).name}")
             conn = sqlite3.connect(db)
-            print(json.dumps(nap(conn, a.sach, trang, a.lo), ensure_ascii=False))
+            print(json.dumps(nap(conn, a.sach, trang, a.lo, tac_gia=a.sach_moi, lech_trang=a.lech_trang, nguon_han=a.nguon_han), ensure_ascii=False))
     conn.close()
     if a.tach_y:
         print(json.dumps(tach_y(db, a.sach, a.lo, a.may, luong=a.luong, gioi_han=a.gioi_han), ensure_ascii=False))

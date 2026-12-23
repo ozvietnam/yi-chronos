@@ -46,7 +46,7 @@ const PALACE_VI = {
   dien_trach: "Điền Trạch", phuc_duc: "Phúc Đức", phu_mau: "Phụ Mẫu",
 };
 function fnLabel(fn) { return PALACE_VI[fn] || fn || ""; }
-function loaiLabel(l) { return l === "hung" ? "cần lưu tâm" : (l === "cat" || l === "cát") ? "lợi thế" : (l || ""); }
+function loaiLabel(l) { return l === "hung" ? "cần lưu tâm" : (l === "cat" || l === "cát") ? "lợi thế" : l === "trung" ? "hai mặt" : (l || ""); }
 
 function authHeaders() {
   const h = { "Content-Type": "application/json" };
@@ -145,9 +145,9 @@ onMounted(load);
           <p class="cd-cc-label">Cách cục nổi bật:</p>
           <details v-for="c in cd.menh.cach_cuc" :key="c.ten" class="cd-cc">
             <summary><b>{{ c.ten }}</b> <span class="cd-cc-loai" :class="c.loai">{{ loaiLabel(c.loai) }}</span></summary>
-            <p v-if="c.dieu_kien" class="cd-cc-dk">{{ c.dieu_kien }}</p>
+            <p v-if="c.do_hiem" class="cd-cc-dk">Độ hiếm: {{ c.do_hiem }}</p>
             <p v-if="c.y_nghia" class="cd-cc-nghia">{{ c.y_nghia }}
-              <span class="cd-cc-note">— nguyên văn sách cổ, đọc đồng dạng (không phải lời phán định)</span></p>
+              <span class="cd-cc-note">— lời sách cổ (Toàn Thư, quyển 1), đọc đồng dạng, không phải lời phán định</span></p>
           </details>
         </div>
         <button class="cd-detail" @click="emit('open-page', 'tu-vi')">Xem chi tiết ở trang Tử Vi →</button>

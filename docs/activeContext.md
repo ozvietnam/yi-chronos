@@ -4,6 +4,19 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23: Toàn Thư quyển 1 từ chữ Hán, cách cục theo sách — ADR-0015 (CEO duyệt gộp 23/12)
+- **CEO giao:** "Gộp đi em. Tiếp tục làm theo hướng em gợi ý. Và không cần dừng lại hỏi nhiều lần nhé". PR #91 đã gộp và đã lên máy
+  chủ (deploy tay, `main` = `feaad1c3`). Hai nhánh mở cùng đợt: PR #95 (điều văn Thiết Bản, ADR-0013), PR #96 (Tứ Hóa theo phái, ADR-0014).
+- **Nhánh `feat/toan-thu-han-quyen-1`:** cách cục mới (`engine/tu_vi/cach_cuc_sach.py`, `data/tu_vi/cach_cuc_toan_thu.json`),
+  bài lưu gắn dấu ngày sinh (`engine/tu_vi/analyzer.py`, `api/tu_vi_routes.py`), nạp sách mới vào kho (`scripts/nap_ban_dich_lai.py --sach-moi`).
+- **Hai lỗi đang chạy trên máy chủ thật tới khi gộp:** mọi khách nhận cùng 30 cách cục; bài phê mệnh ở thư mục chung `self/` hiện cho
+  tài khoản chưa có bài của mình và cho cả khách chưa đăng nhập.
+- **Kho trên máy phát triển** có thêm cuốn `tu-vi-toan-thu-han` (lô `toan_thu_han_q1-20261223`). Muốn đưa lên máy chủ: `--xuat-goi` rồi
+  `--ap-goi` (đã thử trên bản sao kho: 64 trang, 1.472 ý giống hệt kho nguồn). Lùi lại: `--khoi-phuc`.
+- **Khi gộp cùng PR #94, #95, #96:** vướng ở `docs/activeContext.md`, `docs/roadmap.md`, `tests/gate_files.txt`, `EXPECTED_FILES`.
+  Bài luận ba tầng dùng `cach_cuc_named.py` (máy riêng, PR #94 đang sửa): sau khi gộp thì đưa về một nguồn.
+- **Việc kế:** quyển 2 từ chữ Hán (trang tệp 81 trở đi, cùng quy trình trong `docs/design/DICH-LAI-TU-CHU-HAN-huong-dan.md`).
+
 ## Phiên 2026-12-23 (sáng, phiên đọc sách): bảng điều văn Thiết Bản đánh lại số — ADR-0013
 - CEO: "Gộp đi em. Tiếp tục làm theo hướng em gợi ý. Và không cần dừng lại hỏi nhiều lần nhé." PR #91 đã gộp (`main` = `feaad1c3`).
 - **Nhánh `feat/thiet-ban-sua-dieu-van`.** Bảng tra trong kho từng mang câu của số khác ở 3.259 số; nay số lấy theo vị trí in trên trang.

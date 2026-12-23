@@ -11,6 +11,7 @@ tránh chậm startup).
 from __future__ import annotations
 
 import logging
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from typing import Optional
@@ -477,8 +478,12 @@ def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
     uid = user["user_id"] if user else None
 
     if req.birth_datetime_local and req.gender:
+        from engine.tu_vi.analyzer import _chu_ky
+        # Khách chưa đăng nhập không có chỗ lưu riêng: đặt khoá theo chính lá số, nếu không hai khách cùng khoá "self"
+        # sẽ nhận bài của nhau.
+        khach = f"khach_{_chu_ky(req.birth_datetime_local, req.gender)}" if uid is None else None
         return Person(
-            person_key=req.person_key or f"adhoc_{int(time.time())}",
+            person_key=khach or req.person_key or f"adhoc_{int(time.time())}",
             name=req.name or "Người",
             birth_datetime_local=req.birth_datetime_local,
             gender=req.gender,
@@ -574,13 +579,27 @@ def yi_tuvi_analyze_get(person_key: str, kind: str, request: Request) -> dict:
     Scoped per-user: each logged-in user only sees cache from their own namespace.
     `_founder` cache (special prefix) is owner-only.
     """
-    from engine.tu_vi.analyzer import _cache_load
-    from api.auth import get_current_user
+    from engine.tu_vi.analyzer import _cache_load, _chu_ky
+    from api.auth import AUTH_DB, get_current_user
+    if not re.fullmatch(r"[\w-]{1,120}", person_key) or not re.fullmatch(r"[\w-]{1,80}", kind):
+        raise HTTPException(404, "not found")       # khoá thành tên thư mục: chặn «..» và dấu «/»
     user = get_current_user(request)
     if person_key.startswith("_") and (not user or user.get("role") != "owner"):
         raise HTTPException(403, "owner-only for special person keys")
+    if not user and not person_key.startswith("khach_"):
+        return {"status": "not_cached", "kind": kind, "message": "Đăng nhập để xem lại bài đã lưu"}
     uid = user["user_id"] if user else None
-    cached = _cache_load(person_key, kind, uid)
+    ky = None
+    if user:
+        import sqlite3
+        db = sqlite3.connect(AUTH_DB)
+        try:
+            row = db.execute("SELECT birth_datetime_local, gender FROM user_persons WHERE user_id=? AND person_key=?",
+                             (uid, person_key)).fetchone()
+        finally:
+            db.close()
+        ky = _chu_ky(row[0], row[1]) if row and row[0] else None
+    cached = _cache_load(person_key, kind, uid, ky)
     if cached:
         return {"status": "ok", "cached": True, "kind": kind, **cached}
     return {"status": "not_cached", "kind": kind, "message": f"No cached '{kind}' for {person_key}"}
@@ -1253,24 +1272,17 @@ def yi_tuvi_cach_cuc_pho_bien_detail(name: str) -> dict:
 
 @router.post("/match-cach-cuc")
 def yi_tuvi_match_cach_cuc(req: dict) -> dict:
-    """Match cách cục cho lá số CỤ THỂ (deterministic, không cần DeepSeek runtime).
+    """Cách cục mà một lá số đủ hình, theo điều kiện ghi trong Toàn Thư quyển 1 (ADR-0015).
 
-    Body: {
-        "person_key": "self" (optional, sẽ tự cast lá số),
-        "stars_at_menh": [...] (optional override),
-        "stars_in_palaces": {palace: [stars]} (optional),
-        "min_overlap": 2,
-        "max_results": 30
-    }
-    """
-    from engine.tu_vi.cach_cuc_dict import match_cach_in_chart
-    matches = match_cach_in_chart(
-        stars_at_menh=req.get("stars_at_menh", []),
-        stars_in_palaces=req.get("stars_in_palaces", {}),
-        min_overlap=req.get("min_overlap", 2),
-        max_results=req.get("max_results", 30),
-    )
-    return {"status": "ok", "match_count": len(matches), "matches": matches}
+    Body: {birth_datetime_local, gender}."""
+    from engine.tu_vi import cach_cuc_sach as S
+    from engine.tu_vi.from_birth import cast_la_so_from_birth
+    try:
+        la_so = cast_la_so_from_birth(birth_datetime_local=str(req.get("birth_datetime_local") or ""), gender=req.get("gender") or "nam")
+    except ValueError as e:
+        raise HTTPException(422, "Cần `birth_datetime_local` (YYYY-MM-DDTHH:MM) và `gender` (nam / nữ)") from e
+    ra = [{**k, "loi_doc": S.loi_doc(k), "do_hiem": S.do_hiem(k["tan_suat"])} for k in S.ghep(la_so)]
+    return {"status": "ok", "match_count": len(ra), "tong_so_cach": len(S.tai()["cach"]), "matches": ra}
 
 
 @router.get("/concept-dict")
