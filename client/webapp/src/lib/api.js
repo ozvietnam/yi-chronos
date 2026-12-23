@@ -545,6 +545,17 @@ export function batTuTaiVan({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh",
   });
 }
 
+export function batTuLucThan({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", gender = "nam" }) {
+  return request(`/api/bat-tu/luc-than`, {
+    method: "POST",
+    body: JSON.stringify({
+      birth_datetime_local: birthDatetimeLocal,
+      timezone,
+      gender,
+    }),
+  });
+}
+
 export function batTuSucKhoe({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", gender = "nam" }) {
   return request(`/api/bat-tu/suc-khoe`, {
     method: "POST",

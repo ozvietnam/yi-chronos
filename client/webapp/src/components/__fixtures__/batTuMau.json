@@ -3454,5 +3454,253 @@
    "narrative": "Sổ có 13 câu của chương 21 «Bệnh tật» mà máy xét được. Lá này khớp 0 câu sách khen, 1 câu sách dặn dè chừng và 0 câu mô tả. Đây là phép đếm, không phải lời kết luận."
   },
   "closing": "Sách coi bệnh là chỗ ngũ hành mất cân; biết hành nào lệch thì giữ gìn phần cơ thể ứng với nó. Đây là cách nhìn của sách Tứ Trụ, không phải chẩn đoán y khoa."
+ },
+ "luc_than": {
+  "method_id": "bat_tu_luc_than_v3",
+  "source_ref": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»: cha mẹ tr. 433, anh chị em và bốn cung tr. 454, vợ tr. 463, chồng tr. 464, con cái tr. 501–502.",
+  "paradigm_guard": "Mục này không đoán chuyện của người thân. Máy kê sách lấy sao nào, cung nào cho từng người thân, sao ấy đứng ở đâu trong lá, rồi chép những câu sách có điều kiện khớp với lá. Câu trong ngoặc «» là lời sách, viết cho nếp nhà thời xưa; con số phần trăm cho biết bao nhiêu lá số cũng có dấu hiệu ấy.",
+  "gender": "nữ",
+  "loi_bon_cung": {
+   "cau": "Căn cứ theo phương pháp cổ: trụ năm là tổ tiên, trụ tháng là cha mẹ, trụ ngày là mình và vợ, trụ giờ là con cái.",
+   "trang": 454,
+   "cau_anh_em": "Trong thực tế ứng dụng, tôi lấy trụ tháng làm cung anh chị em"
+  },
+  "pillar_overview": [
+   {
+    "pillar": "year",
+    "label": "Trụ năm",
+    "stem": "Canh",
+    "branch": "Ngọ",
+    "represents": [
+     "tổ tiên"
+    ]
+   },
+   {
+    "pillar": "month",
+    "label": "Trụ tháng",
+    "stem": "Kỷ",
+    "branch": "Mão",
+    "represents": [
+     "cha mẹ",
+     "anh chị em"
+    ]
+   },
+   {
+    "pillar": "day",
+    "label": "Trụ ngày",
+    "stem": "Kỷ",
+    "branch": "Mão",
+    "represents": [
+     "mình",
+     "vợ hoặc chồng"
+    ]
+   },
+   {
+    "pillar": "hour",
+    "label": "Trụ giờ",
+    "stem": "Mậu",
+    "branch": "Thìn",
+    "represents": [
+     "con cái"
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "name": "Cha",
+    "target_thap_than": [
+     "Thiên Tài"
+    ],
+    "positions": [
+     {
+      "pillar": "hour",
+      "type": "tang",
+      "stem": "Quý",
+      "branch": "Thìn",
+      "thap_than": "Thiên Tài",
+      "mo_ta": "Quý tàng trong chi giờ Thìn (thiên tài)"
+     }
+    ],
+    "so_lo": 0,
+    "so_tang": 1,
+    "strength": "chỉ tàng trong chi",
+    "afflictions": [],
+    "loi_sach": "Thiên tài là cha, chính ấn là mẹ, trong dự đoán ứng nghiệm rất chuẩn.",
+    "trang": 433,
+    "narrative": "**Cha**: sách xét qua thiên tài («Thiên tài là cha, chính ấn là mẹ, trong dự đoán ứng nghiệm rất chuẩn.», tr. 433). Trong lá: Quý tàng trong chi giờ Thìn (thiên tài)."
+   },
+   {
+    "name": "Mẹ",
+    "target_thap_than": [
+     "Chính Ấn"
+    ],
+    "positions": [],
+    "so_lo": 0,
+    "so_tang": 0,
+    "strength": "không có trong lá",
+    "afflictions": [],
+    "loi_sach": "Thiên tài là cha, chính ấn là mẹ, trong dự đoán ứng nghiệm rất chuẩn.",
+    "trang": 433,
+    "narrative": "**Mẹ**: sách xét qua chính ấn («Thiên tài là cha, chính ấn là mẹ, trong dự đoán ứng nghiệm rất chuẩn.», tr. 433). Trong lá: không có sao này, cả trên can lẫn trong chi."
+   },
+   {
+    "name": "Anh chị em",
+    "target_thap_than": [
+     "Tỷ Kiên",
+     "Kiếp Tài"
+    ],
+    "positions": [
+     {
+      "pillar": "year",
+      "type": "tang",
+      "stem": "Kỷ",
+      "branch": "Ngọ",
+      "thap_than": "Tỷ Kiên",
+      "mo_ta": "Kỷ tàng trong chi năm Ngọ (tỷ kiên)"
+     },
+     {
+      "pillar": "month",
+      "type": "lo",
+      "stem": "Kỷ",
+      "thap_than": "Tỷ Kiên",
+      "mo_ta": "can tháng Kỷ (tỷ kiên)"
+     },
+     {
+      "pillar": "hour",
+      "type": "lo",
+      "stem": "Mậu",
+      "thap_than": "Kiếp Tài",
+      "mo_ta": "can giờ Mậu (kiếp tài)"
+     },
+     {
+      "pillar": "hour",
+      "type": "tang",
+      "stem": "Mậu",
+      "branch": "Thìn",
+      "thap_than": "Kiếp Tài",
+      "mo_ta": "Mậu tàng trong chi giờ Thìn (kiếp tài)"
+     }
+    ],
+    "so_lo": 2,
+    "so_tang": 2,
+    "strength": "lộ trên can",
+    "afflictions": [],
+    "loi_sach": "có người lấy ngang vai, kiếp tài, kình dương là anh em",
+    "trang": 454,
+    "narrative": "**Anh chị em**: sách xét qua tỷ kiên, kiếp tài («có người lấy ngang vai, kiếp tài, kình dương là anh em», tr. 454). Trong lá: Kỷ tàng trong chi năm Ngọ (tỷ kiên); can tháng Kỷ (tỷ kiên); can giờ Mậu (kiếp tài); Mậu tàng trong chi giờ Thìn (kiếp tài)."
+   },
+   {
+    "name": "Chồng",
+    "target_thap_than": [
+     "Chính Quan",
+     "Thất Sát"
+    ],
+    "positions": [
+     {
+      "pillar": "month",
+      "type": "tang",
+      "stem": "Ất",
+      "branch": "Mão",
+      "thap_than": "Thất Sát",
+      "mo_ta": "Ất tàng trong chi tháng Mão (thất sát)"
+     },
+     {
+      "pillar": "day",
+      "type": "tang",
+      "stem": "Ất",
+      "branch": "Mão",
+      "thap_than": "Thất Sát",
+      "mo_ta": "Ất tàng trong chi ngày Mão (thất sát)"
+     },
+     {
+      "pillar": "hour",
+      "type": "tang",
+      "stem": "Ất",
+      "branch": "Thìn",
+      "thap_than": "Thất Sát",
+      "mo_ta": "Ất tàng trong chi giờ Thìn (thất sát)"
+     }
+    ],
+    "so_lo": 0,
+    "so_tang": 3,
+    "strength": "chỉ tàng trong chi",
+    "afflictions": [],
+    "loi_sach": "Chính quan hoặc thất sát là chồng, chi ngày là sao chồng.",
+    "trang": 464,
+    "narrative": "**Chồng**: sách xét qua chính quan, thất sát («Chính quan hoặc thất sát là chồng, chi ngày là sao chồng.», tr. 464). Trong lá: Ất tàng trong chi tháng Mão (thất sát); Ất tàng trong chi ngày Mão (thất sát); Ất tàng trong chi giờ Thìn (thất sát)."
+   },
+   {
+    "name": "Con",
+    "target_thap_than": [
+     "Thực Thần",
+     "Thương Quan"
+    ],
+    "positions": [
+     {
+      "pillar": "year",
+      "type": "lo",
+      "stem": "Canh",
+      "thap_than": "Thương Quan",
+      "mo_ta": "can năm Canh (thương quan)"
+     }
+    ],
+    "so_lo": 1,
+    "so_tang": 0,
+    "strength": "lộ trên can",
+    "afflictions": [],
+    "loi_sach": "Nữ mà thực nhiều, quan ít là chồng suy, con vượng.",
+    "trang": 502,
+    "narrative": "**Con**: sách xét qua thực thần, thương quan («Nữ mà thực nhiều, quan ít là chồng suy, con vượng.», tr. 502). Trong lá: can năm Canh (thương quan)."
+   }
+  ],
+  "cha_me": {
+   "loi_sach": [],
+   "loi_sach_rong": [],
+   "tom_dem": {
+    "so_khen": 0,
+    "so_dan": 0,
+    "so_ta": 0,
+    "so_cau_trong_so": 8,
+    "narrative": "Sổ có 8 câu của chương 12 «Cha mẹ» mà máy xét được. Lá này khớp 0 câu sách khen, 0 câu sách dặn dè chừng và 0 câu mô tả. Đây là phép đếm, không phải lời kết luận."
+   }
+  },
+  "anh_em": {
+   "loi_sach": [
+    {
+     "ma": "ae_than_vuong_ti_kiep_nhieu",
+     "loai": "dan",
+     "cau": "Trụ ngày vượng, tỉ kiếp nhiều là anh em bất hòa hoặc gia đình chia lìa.",
+     "trang": 459,
+     "vi_sao": "Nhật chủ vượng; tỉ kiếp là nhóm nhiều độ nhất (84 độ) và lộ ở hai can trở lên: can tháng Kỷ (tỷ kiên), can giờ Mậu (kiếp tài).",
+     "ty_le": 7.9,
+     "chia_nhom": false,
+     "rong": false,
+     "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 459",
+     "name": "Sách dặn dè chừng (tr. 459)",
+     "narrative": "«Trụ ngày vượng, tỉ kiếp nhiều là anh em bất hòa hoặc gia đình chia lìa.» Nhật chủ vượng; tỉ kiếp là nhóm nhiều độ nhất (84 độ) và lộ ở hai can trở lên: can tháng Kỷ (tỷ kiên), can giờ Mậu (kiếp tài). Khoảng 7,9% lá số có dấu hiệu này."
+    }
+   ],
+   "loi_sach_rong": [],
+   "tom_dem": {
+    "so_khen": 0,
+    "so_dan": 1,
+    "so_ta": 0,
+    "so_cau_trong_so": 6,
+    "narrative": "Sổ có 6 câu của chương 14 «Anh chị em» mà máy xét được. Lá này khớp 0 câu sách khen, 1 câu sách dặn dè chừng và 0 câu mô tả. Đây là phép đếm, không phải lời kết luận."
+   }
+  },
+  "con_cai": {
+   "loi_sach": [],
+   "loi_sach_rong": [],
+   "tom_dem": {
+    "so_khen": 0,
+    "so_dan": 0,
+    "so_ta": 0,
+    "so_cau_trong_so": 22,
+    "narrative": "Sổ có 22 câu của chương 16 «Con cái» mà máy xét được. Lá này khớp 0 câu sách khen, 0 câu sách dặn dè chừng và 0 câu mô tả. Đây là phép đếm, không phải lời kết luận."
+   }
+  },
+  "chua_doi_chieu": "Chương 13 của sách (sản nghiệp ông cha, tr. 447–453) chưa được chép vào sổ. Sổ cũng không chép các câu đoán người thân sống chết, thọ yểu, mồ côi, câu đoán sinh trai hay gái, câu về mẹ kế và cha mẹ tái hôn.",
+  "closing": "Sách viết: «Căn cứ theo phương pháp cổ: trụ năm là tổ tiên, trụ tháng là cha mẹ, trụ ngày là mình và vợ, trụ giờ là con cái.» (tr. 454). Sao và cung cho biết nên nhìn vào đâu trong lá khi nghĩ về từng người thân; quan hệ thật thì do người trong cuộc vun đắp."
  }
 }

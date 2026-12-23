@@ -3,22 +3,24 @@
 Nguồn: Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»: cha mẹ tr. 433, anh chị em và bốn cung tr. 454, vợ tr. 463,
 chồng tr. 464, con cái tr. 501–502.
 
-Mục này CHỈ kê: sách lấy mười thần nào làm sao của người thân ấy (kèm câu sách), và các sao đó lộ trên can
-nào, tàng trong chi nào của lá. Máy không luận người thân mạnh yếu, thọ yểu, hoà hay khắc: các chương 12–14 và
-16 của sách (cha mẹ, tổ nghiệp, anh chị em, con cái) chưa được chép thành sổ câu có điều kiện như chương hôn
-nhân (`so_doi_song`). Bản trước của tệp này có những lời tự đặt không trang sách nào; đã bỏ.
+Mục này kê: sách lấy mười thần nào làm sao của người thân ấy (kèm câu sách), các sao đó lộ trên can nào, tàng
+trong chi nào của lá; rồi chép những câu của chương 12 (cha mẹ), 14 (anh chị em), 16 (con cái) có điều kiện khớp
+với lá, lấy từ sổ `so_doi_song` (mỗi câu một dòng, có trang, có tỉ lệ số lá cùng khớp). Máy không tự viết lời
+luận. Chương 13 (sản nghiệp ông cha, tr. 447–453) chưa chép. Sổ không chép câu đoán sống chết, thọ yểu, mồ côi,
+câu đoán sinh trai hay gái, câu về mẹ kế và cha mẹ tái hôn (`so_doi_song.CAU_DE_LAI`).
 """
 
 from __future__ import annotations
 
-from .so_doi_song import SACH, TEN_TRU
+from .so_doi_song import SACH, TEN_TRU, BoiCanh, goi_muc
 from .thap_than import thap_than_of
 
-METHOD_ID = "bat_tu_luc_than_v2"
+METHOD_ID = "bat_tu_luc_than_v3"
 SOURCE_REF = f"{SACH}: cha mẹ tr. 433, anh chị em và bốn cung tr. 454, vợ tr. 463, chồng tr. 464, con cái tr. 501–502."
 PARADIGM_GUARD = (
-    "Mục này không đoán chuyện của người thân. Máy chỉ kê sách lấy sao nào, cung nào cho từng người thân và "
-    "sao ấy đứng ở đâu trong lá. Câu trong ngoặc «» là lời sách."
+    "Mục này không đoán chuyện của người thân. Máy kê sách lấy sao nào, cung nào cho từng người thân, sao ấy đứng "
+    "ở đâu trong lá, rồi chép những câu sách có điều kiện khớp với lá. Câu trong ngoặc «» là lời sách, viết cho nếp "
+    "nhà thời xưa; con số phần trăm cho biết bao nhiêu lá số cũng có dấu hiệu ấy."
 )
 
 # (tên, mười thần sách lấy làm sao, câu sách, trang)
@@ -70,6 +72,7 @@ def analyze_luc_than(bat_tu_state: dict) -> dict:
     pillars = bat_tu_state["tu_tru"]["pillars"]
     nc = bat_tu_state["tu_tru"]["day_master"]["stem"]
 
+    bc = BoiCanh(bat_tu_state)
     relations = []
     for ten, cac_than, cau, trang in (LUC_THAN_NAM if gender == "nam" else LUC_THAN_NU):
         vt = _vi_tri(pillars, nc, cac_than)
@@ -95,9 +98,12 @@ def analyze_luc_than(bat_tu_state: dict) -> dict:
             {"pillar": pos, "label": f"Trụ {TEN_TRU[pos]}", "stem": pillars[pos]["stem"], "branch": pillars[pos]["branch"],
              "represents": BON_CUNG[pos]} for pos in ("year", "month", "day", "hour")],
         "relations": relations,
+        "cha_me": goi_muc(bat_tu_state, "cha_me", bc, "chương 12 «Cha mẹ»"),
+        "anh_em": goi_muc(bat_tu_state, "anh_em", bc, "chương 14 «Anh chị em»"),
+        "con_cai": goi_muc(bat_tu_state, "con_cai", bc, "chương 16 «Con cái»"),
         "chua_doi_chieu": (
-            "Các chương 12–14 và 16 của sách (cha mẹ, tổ nghiệp, anh chị em, con cái; tr. 432–461, 500–515) chưa "
-            "được chép thành sổ câu có điều kiện. Vì vậy mục này chỉ kê vị trí, không luận."),
+            "Chương 13 của sách (sản nghiệp ông cha, tr. 447–453) chưa được chép vào sổ. Sổ cũng không chép các câu "
+            "đoán người thân sống chết, thọ yểu, mồ côi, câu đoán sinh trai hay gái, câu về mẹ kế và cha mẹ tái hôn."),
         "closing": (
             f"Sách viết: «{LOI_BON_CUNG}» (tr. {TRANG_BON_CUNG}). Sao và cung cho biết nên nhìn vào đâu trong lá khi "
             "nghĩ về từng người thân; quan hệ thật thì do người trong cuộc vun đắp."),

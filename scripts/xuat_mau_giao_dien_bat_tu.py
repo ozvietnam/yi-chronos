@@ -19,8 +19,8 @@ TEP = GOC / "client" / "webapp" / "src" / "components" / "__fixtures__" / "batTu
 
 
 def dung() -> dict:
-    from engine.bat_tu import (analyze_hon_nhan, analyze_luu_nien, analyze_su_nghiep, analyze_suc_khoe,
-                               analyze_tai_van, cast_bat_tu)
+    from engine.bat_tu import (analyze_hon_nhan, analyze_luc_than, analyze_luu_nien, analyze_su_nghiep,
+                               analyze_suc_khoe, analyze_tai_van, cast_bat_tu)
 
     # Lá số có ghi tuổi đang đi tính theo "bây giờ": ghim mốc để tệp mẫu không đổi theo ngày chạy.
     from datetime import datetime
@@ -47,6 +47,7 @@ def dung() -> dict:
         "su_nghiep": analyze_su_nghiep(st),
         "tai_van": analyze_tai_van(st),
         "suc_khoe": analyze_suc_khoe(st),
+        "luc_than": analyze_luc_than(st),
     }
 
 

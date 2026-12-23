@@ -27,6 +27,7 @@ const DUONG = {
   "/api/bat-tu/su-nghiep": () => ({ su_nghiep: MAU.su_nghiep }),
   "/api/bat-tu/tai-van": () => ({ tai_van: MAU.tai_van }),
   "/api/bat-tu/suc-khoe": () => ({ suc_khoe: MAU.suc_khoe }),
+  "/api/bat-tu/luc-than": () => ({ luc_than: MAU.luc_than }),
 };
 
 describe("BatTuPanel: năm mục đời sống", () => {
@@ -98,6 +99,29 @@ describe("BatTuPanel: năm mục đời sống", () => {
     for (const cu of ["điểm cấu hình", "Main star", "Star vợ", "polarity", "Recommend", "Career style", "Đánh giá cấu trúc", "THỬ THÁCH", "Dietary"]) {
       expect(tatCa, cu).not.toContain(cu);
     }
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+
+  it("mục Lục thân: sao của từng người thân và câu sách ba chương, kèm trang", async () => {
+    await bam(".lt-trigger-btn");
+    const chu = chuSau("Lục thân:");
+    const lt = MAU.luc_than;
+    if (process.env.IN_TRANG) console.log(chu);
+    for (const xau of ["undefined", "NaN", "[object Object]", "null", "{{"]) expect(chu, xau).not.toContain(xau);
+    expect(chu).toContain(lt.paradigm_guard);
+    expect(chu).toContain(`«${lt.loi_bon_cung.cau}» (tr. ${lt.loi_bon_cung.trang})`);
+    for (const r of lt.relations) expect(chu).toContain(`«${r.loi_sach}», tr. ${r.trang}`);
+    let soCau = 0;
+    for (const muc of [lt.cha_me, lt.anh_em, lt.con_cai]) {
+      expect(chu).toContain(muc.tom_dem.narrative);
+      for (const c of [...muc.loi_sach, ...muc.loi_sach_rong]) {
+        soCau += 1;
+        expect(chu, c.ma).toContain(`«${c.cau}»`);
+        expect(chu).toContain(c.vi_sao);
+      }
+    }
+    expect(soCau, "lá mẫu phải khớp ít nhất một câu lục thân").toBeGreaterThan(0);
+    expect(chu).toContain(lt.chua_doi_chieu);
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
 

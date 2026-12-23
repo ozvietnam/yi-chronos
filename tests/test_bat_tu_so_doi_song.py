@@ -34,7 +34,8 @@ CHU_CAM = ("Day Master", "DM ", "DM-", "Support", "Drain", "verdict", "paradigm"
            "timing", "Timing", "balance", "Balance", "Dietary", "lifestyle", "KHÔNG ")
 XUNG_HO = (" Anh ", "của Anh", "cho Anh", "của bạn", "cho bạn", "bạn sẽ", "Bạn sẽ", "của chị", " chị ", "Chị ",
            "anh sẽ", "Anh sẽ")
-TRANG_THEO_MUC = {"hon_nhan": (462, 479), "tai_van": (467, 531), "quan_van": (531, 545), "benh_tat": (557, 572)}
+TRANG_THEO_MUC = {"hon_nhan": (462, 479), "tai_van": (467, 531), "quan_van": (531, 545), "benh_tat": (557, 572),
+                  "cha_me": (432, 446), "anh_em": (454, 461), "con_cai": (500, 514)}
 
 
 # ─── Dựng lá ────────────────────────────────────────────────────────────────
@@ -105,18 +106,21 @@ def test_so_nguyen_ven():
         a, b = TRANG_THEO_MUC[l.muc]
         assert a <= l.trang <= b, (l.ma, l.trang)
         assert len(l.cau) >= 20 and "«" not in l.cau, l.ma
-    assert Counter(l.muc for l in SO) == {"hon_nhan": 45, "tai_van": 25, "quan_van": 12, "benh_tat": 13}
+    assert Counter(l.muc for l in SO) == {"hon_nhan": 45, "tai_van": 25, "quan_van": 12, "benh_tat": 13,
+                                          "cha_me": 8, "anh_em": 6, "con_cai": 22}
 
 
 def test_cau_de_lai_co_ly_do():
     """Những loại câu sách có mà sổ không chép phải được kê ra, kèm lý do và một câu làm ví dụ."""
-    assert set(CAU_DE_LAI) == {"song_chet", "che_hanh_kiem", "nhieu_vo", "benh_nang", "chuc_quan_xua"}
+    assert set(CAU_DE_LAI) == {"song_chet", "che_hanh_kiem", "nhieu_vo", "benh_nang", "chuc_quan_xua",
+                               "luc_than_song_chet", "trai_gai", "cha_me_tai_hon"}
     for v in CAU_DE_LAI.values():
         assert v["ly_do"] and re.search(r"«.{20,}» \(tr\. \d+\)", v["vi_du"]), v
         assert "so_cau" not in v, "chưa đếm chắc được thì không ghi số"
     assert len(SO) < so_doi_song.TONG_CAU_CAC_TRANG_DA_DOC / 5, "sổ mới chép một phần nhỏ các chương"
     chu = " ".join(l.cau.lower() for l in SO)
-    for tu in ("chết", "dâm", "vợ lẽ", "tì thiếp", "bệnh lao", "mù ", "điếc", "câm", "tàn tật", "tự sát"):
+    for tu in ("chết", "dâm", "vợ lẽ", "tì thiếp", "bệnh lao", "mù ", "điếc", "câm", "tàn tật", "tự sát",
+               "mồ côi", "mẹ kế", "con trai", "con gái", "trường thọ", "song toàn", "yểu"):
         assert tu not in chu, tu
 
 
@@ -397,3 +401,45 @@ def test_du_lieu_mau_cua_test_giao_dien_khop_voi_may():
     spec.loader.exec_module(mod)
     assert mod.TEP.read_text(encoding="utf-8") == mod.chuoi(), (
         "dữ liệu mẫu đã cũ: chạy .venv/bin/python3 scripts/xuat_mau_giao_dien_bat_tu.py rồi commit tệp JSON")
+
+
+# ─── Lục thân: ba ví dụ có lá của chính sách ─────────────────
+
+def _khop(st: dict, muc: str) -> dict:
+    return {x["ma"]: x for x in so_doi_song.xet_muc(st, muc)}
+
+
+def test_vi_du_sach_chinh_an_lam_trach_ma_trang_436():
+    """Ví dụ 3, tr. 436 (nam): Quý Mão, Ất Mão, Kỷ Tỵ, Quý Dậu. Sách: «chính ấn lâm trạch mã cho nên đoán mẹ lập
+    nghiệp ở phương xa». Chính ấn của Kỷ là Bính, bản khí của chi ngày Tỵ; Tỵ là dịch mã của chi năm Mão."""
+    k = _khop(_tim_la("Quý Mão|Ất Mão|Kỷ Tỵ|Quý Dậu", "nam"), "cha_me")
+    assert "cm_an_dich_ma" in k and k["cm_an_dich_ma"]["trang"] == 435
+    assert "Tỵ" in k["cm_an_dich_ma"]["vi_sao"] and "chính ấn" in k["cm_an_dich_ma"]["vi_sao"]
+
+
+def test_vi_du_sach_lenh_thang_gap_xung_trang_461():
+    """Ví dụ 3, tr. 460–461 (nữ): Kỷ Mão, Bính Tý, Bính Ngọ, Canh Dần. Sách: «ngày tháng tương xung cho nên anh em
+    kẻ nam người bắc»."""
+    k = _khop(_tim_la("Kỷ Mão|Bính Tý|Bính Ngọ|Canh Dần", "nữ"), "anh_em")
+    assert "ae_lenh_thang_xung" in k and "Tý xung chi ngày Ngọ" in k["ae_lenh_thang_xung"]["vi_sao"]
+
+
+def test_vi_du_sach_ti_kiep_kinh_duong_deu_co_trang_461():
+    """Ví dụ 4, tr. 461 (nữ): Quý Mão, Ất Sửu, Giáp Tý, Quý Dậu. Sách: «Tứ trụ này tỉ kiếp, kình dương đều có nên
+    không những anh em không hòa thuận mà thường cãi vã nhau». Kiếp tài Ất lộ ở can tháng; kình dương của Giáp là Mão."""
+    k = _khop(_tim_la("Quý Mão|Ất Sửu|Giáp Tý|Quý Dậu", "nữ"), "anh_em")
+    assert "ae_ti_kiep_kinh_duong" in k
+    assert "can tháng Ất" in k["ae_ti_kiep_kinh_duong"]["vi_sao"] and "trụ năm" in k["ae_ti_kiep_kinh_duong"]["vi_sao"]
+
+
+def test_cau_ve_sao_con_cua_nam_khong_hien_cho_nu():
+    """Ba câu tr. 507 nói thương quan, thực thần làm khó đường con: với nữ, thực thương lại chính là sao con (tr. 502)."""
+    for l in SO:
+        if l.ma.startswith("cc_nam_"):
+            assert l.gioi == "nam", l.ma
+    so_nu = 0
+    for _, gioi, st in _la_ngau_nhien(60, 5):
+        if gioi == "nữ":
+            so_nu += 1
+            assert not any(x["ma"].startswith("cc_nam_") for x in so_doi_song.xet_muc(st, "con_cai"))
+    assert so_nu >= 15

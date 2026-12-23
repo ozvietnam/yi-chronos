@@ -30,8 +30,12 @@ def test_cac_muc(lt):
     for k in ("method_id", "source_ref", "paradigm_guard", "gender", "loi_bon_cung", "pillar_overview", "relations",
               "chua_doi_chieu", "closing"):
         assert k in lt, k
-    assert lt["method_id"] == "bat_tu_luc_than_v2" and "không đoán" in lt["paradigm_guard"]
-    assert "chưa được chép" in lt["chua_doi_chieu"]
+    assert lt["method_id"] == "bat_tu_luc_than_v3" and "không đoán" in lt["paradigm_guard"]
+    assert "Chương 13" in lt["chua_doi_chieu"] and "chưa được chép" in lt["chua_doi_chieu"]
+    for muc, chuong in (("cha_me", "chương 12"), ("anh_em", "chương 14"), ("con_cai", "chương 16")):
+        assert set(lt[muc]) == {"loi_sach", "loi_sach_rong", "tom_dem"} and chuong in lt[muc]["tom_dem"]["narrative"]
+        for c in lt[muc]["loi_sach"] + lt[muc]["loi_sach_rong"]:
+            assert c["cau"] and c["trang"] and c["vi_sao"] and c["ty_le"] is not None, c
 
 
 def test_nam_co_nam_quan_he_moi_cai_co_cau_sach(lt):

@@ -74,6 +74,12 @@ CAU_DE_LAI = {
                  "ly_do": "Nếp nhiều vợ ngày xưa, không còn ứng với đời sống nay."},
     "benh_nang": {"vi_du": "«Tứ trụ kiêu thần nhiều, thân lại nhược thì bị bệnh lao» (tr. 558)",
                   "ly_do": "Gọi tên bệnh nặng, thương tật; lá số không thay thầy thuốc."},
+    "luc_than_song_chet": {"vi_du": "«Trụ năm gặp thất sát, kình dương thì mồ côi cha mẹ từ bé» (tr. 439)",
+                           "ly_do": "Đoán cha mẹ, anh em, con cái sống chết, thọ yểu, mồ côi (Iron Rule #9)."},
+    "trai_gai": {"vi_du": "«Can giờ vượng là sinh con trai, suy là sinh con gái» (tr. 503)",
+                 "ly_do": "Đoán sinh trai hay gái."},
+    "cha_me_tai_hon": {"vi_du": "«Trong Tứ trụ đều có chính ấn và thiên ấn thì nhất định là có mẹ kế» (tr. 440)",
+                       "ly_do": "Nói chuyện riêng của cha mẹ (mẹ kế, hai đời vợ, hai đời chồng) từ dấu hiệu rất nhiều lá cùng có."},
     "chuc_quan_xua": {"vi_du": "«Củng lộc, củng quý thuần tuý là bậc vương hầu» (tr. 533)",
                       "ly_do": "Phẩm hàm triều đình xưa; phần lớn điều kiện cũng không xét được bằng phép tính."},
 }
@@ -869,6 +875,287 @@ def _(b):
         STEM_ELEMENT[c] == "hỏa" for t in CAC_TRU for c, _ in TANG_CAN_DO[b.chi[t]])
     if b.chi["month"] in ("Hợi", "Tý", "Sửu") and not co_hoa:
         return f"Sinh tháng {b.chi['month']} (mùa đông); không can nào và không nhân nguyên nào trong lá thuộc hỏa."
+
+
+# ═══ LỤC THÂN: CHA MẸ (chương 12, tr. 432–446), ANH CHỊ EM (chương 14, tr. 454–461), CON CÁI (chương 16, tr. 500–514) ═══
+#
+# Quy ước riêng của phần này:
+#   «đóng ở trụ giờ», «ở trụ giờ», «ngôi con»: can giờ mang thần ấy, hoặc bản khí của chi giờ là thần ấy.
+#   «ấn gặp (đóng ở) một thần sát»: trụ có thần sát ấy mà can của trụ, hoặc bản khí của chi trụ, là ấn.
+#   «nắm quyền»: bản khí của chi tháng (lệnh tháng) là thần ấy.
+#   «vượng», «nhiều», «mạnh»: nhóm nhiều độ nhất; «nhược», «suy», «ít», «yếu»: nhóm ít độ nhất (phép chấm điểm tr. 331–355).
+# Sổ không chép các câu đoán cha mẹ, anh em, con cái sống chết, thọ yểu, mồ côi; câu đoán sinh trai hay gái;
+# câu về mẹ kế, cha mẹ tái hôn (xem `CAU_DE_LAI`).
+
+def _tru_mang(b, tru: str, *than: str) -> str | None:
+    """Can của trụ (trừ trụ ngày) hoặc bản khí của chi trụ là một trong các thần này."""
+    if tru != "day" and b.than_can[tru] in than:
+        return f"can {TEN_TRU[tru]} {b.can[tru]} là {b.than_can[tru].lower()}"
+    if b.than_chi[tru] in than:
+        return f"chi {TEN_TRU[tru]} {b.chi[tru]} có bản khí {b.ban_khi[tru]}, là {b.than_chi[tru].lower()}"
+    return None
+
+
+def _an_gap_sao(b, *ma: str, chi_thoi: bool = False) -> str | None:
+    ten = {"hoa_cai": "hoa cái", "dich_ma": "dịch mã", "co_than": "cô thần", "qua_tu": "quả tú"}
+    for t in CAC_TRU:
+        for m in ma:
+            if not b.co_sao(m, t):
+                continue
+            o = (None if b.than_chi[t] not in ("Chính Ấn",) + (AN if chi_thoi else ()) else
+                 f"chi {TEN_TRU[t]} {b.chi[t]} có bản khí {b.ban_khi[t]}, là {b.than_chi[t].lower()}") if chi_thoi else _tru_mang(b, t, "Chính Ấn")
+            if o:
+                return f"Trụ {TEN_TRU[t]} có {ten[m]}; {o}."
+    return None
+
+
+def _it_nhat(b) -> str:
+    return min(b.do, key=lambda k: b.do[k])
+
+
+@_them("cm_an_hoa_cai", "cha_me", "", "khen", 435, "Chính ấn đóng ở hoa cái là cha mẹ thông minh.")
+def _(b):
+    return _an_gap_sao(b, "hoa_cai")
+
+
+@_them("cm_an_dich_ma", "cha_me", "", "ta", 435, "Chính ấn gặp trạch mã thì cha mẹ lập nghiệp ở phương xa.")
+def _(b):
+    return _an_gap_sao(b, "dich_ma")
+
+
+@_them("cm_an_co_qua", "cha_me", "", "dan", 439,
+       "Chi ấn gặp cô thần, quả tú là chủ về cha mẹ cô độc, lục thân không có chỗ nương tựa.")
+def _(b):
+    return _an_gap_sao(b, "co_than", "qua_tu", chi_thoi=True)
+
+
+@_them("cm_an_quan_sat_nhieu", "cha_me", "", "dan", 440, "Ấn gặp quan sát nhiều là cha mẹ yếu, kém.")
+def _(b):
+    if b.lo(*AN) and b.nhom_nhieu_nhat() == "quan_sat":
+        return f"Ấn lộ: {b.ke_lo(*AN)}. Quan sát là nhóm nhiều độ nhất ({b.do['quan_sat']:.0f} độ)."
+
+
+@_them("cm_an_pha_dung", "cha_me", "", "dan", 440, "Ấn thụ phá dụng thần là cha mẹ vất vả, bản thân cũng vất vả.")
+def _(b):
+    h = b.hanh_nhom["an"]
+    if b.lo(*AN) and b.dung and ELEMENT_CONTROLS[h] == b.dung:
+        return f"Ấn lộ: {b.ke_lo(*AN)}. Ấn thuộc hành {h}, khắc hành {b.dung} là dụng thần của lá."
+
+
+@_them("cm_an_khong_vong", "cha_me", "", "dan", 440, "Ấn rơi vào tuần không, vong là mẹ bệnh tật nhiều.")
+def _(b):
+    kv = (b.state.get("khong_vong") or {}).get("chi") or []
+    ds = [t for t in ("year", "month", "hour") if b.chi[t] in kv and b.than_chi[t] in AN]
+    if ds:
+        t = ds[0]
+        return (f"Chi {TEN_TRU[t]} {b.chi[t]} có bản khí {b.ban_khi[t]}, là {b.than_chi[t].lower()}, "
+                f"và {b.chi[t]} thuộc tuần không của ngày sinh ({', '.join(kv)}).")
+
+
+@_them("cm_quan_nam_thuong_thang", "cha_me", "", "ta", 440,
+       "Trụ năm gặp chính quan, trụ tháng gặp thương quan là ông mạnh, cha yếu.")
+def _(b):
+    if b.than_can["year"] == "Chính Quan" and b.than_can["month"] == "Thương Quan":
+        return f"Can năm {b.can['year']} là chính quan, can tháng {b.can['month']} là thương quan."
+
+
+@_them("cm_quan_vuong_an_suy", "cha_me", "", "dan", 440,
+       "Trong Tứ trụ quan vượng, ấn suy là cha mẹ anh em chia lìa, phân tán.")
+def _(b):
+    if b.nhom_nhieu_nhat() == "quan_sat" and _it_nhat(b) == "an":
+        return (f"Quan sát là nhóm nhiều độ nhất ({b.do['quan_sat']:.0f} độ), ấn là nhóm ít độ nhất "
+                f"({b.do['an']:.0f} độ).")
+
+
+@_them("ae_lenh_thang_xung", "anh_em", "", "ta", 459, "Lệnh tháng gặp xung là anh em mỗi người một phương.")
+def _(b):
+    # tr. 461: «Lệnh tháng gặp xung, chủ yếu là chi tháng và chi ngày xung nhau, vì cạnh nhau nên lực xung lớn.»
+    if b.xung(b.chi["month"], b.chi["day"]):
+        return (f"Chi tháng {b.chi['month']} xung chi ngày {b.chi['day']}. Sách giải thích ở tr. 461: «Lệnh tháng gặp "
+                "xung, chủ yếu là chi tháng và chi ngày xung nhau, vì cạnh nhau nên lực xung lớn.»")
+
+
+@_them("ae_thuc_thuong_manh_ti_kiep", "anh_em", "", "dan", 459,
+       "Quan nhược, thực, thương mạnh lại gặp tỷ kiếp là vì anh em mà liên lụy.")
+def _(b):
+    if b.nhom_nhieu_nhat() == "thuc_thuong" and b.do["quan_sat"] < b.do["thuc_thuong"] / 2 and b.lo(*TI_KIEP):
+        return (f"Thực thương là nhóm nhiều độ nhất ({b.do['thuc_thuong']:.0f} độ), quan sát chưa bằng một nửa "
+                f"({b.do['quan_sat']:.0f} độ); tỉ kiếp lộ: {b.ke_lo(*TI_KIEP)}.")
+
+
+@_them("ae_tai_nhuoc_ti_kiep_vuong_an", "anh_em", "", "dan", 459,
+       "Tài nhược, tỉ kiếp vượng lại còn gặp ấn là anh em bất hoà.")
+def _(b):
+    if b.nhom_nhieu_nhat() == "ti_kiep" and _it_nhat(b) == "tai" and b.lo(*AN):
+        return (f"Tỉ kiếp là nhóm nhiều độ nhất ({b.do['ti_kiep']:.0f} độ), tài là nhóm ít độ nhất "
+                f"({b.do['tai']:.0f} độ); ấn lộ: {b.ke_lo(*AN)}.")
+
+
+@_them("ae_than_vuong_ti_kiep_nhieu", "anh_em", "", "dan", 459,
+       "Trụ ngày vượng, tỉ kiếp nhiều là anh em bất hòa hoặc gia đình chia lìa.")
+def _(b):
+    if b.vuong and b.nhom_nhieu_nhat() == "ti_kiep" and len(b.lo(*TI_KIEP)) >= 2:
+        return (f"Nhật chủ vượng; tỉ kiếp là nhóm nhiều độ nhất ({b.do['ti_kiep']:.0f} độ) và lộ ở hai can trở lên: "
+                f"{b.ke_lo(*TI_KIEP)}.")
+
+
+@_them("ae_ti_kiep_kinh_duong", "anh_em", "", "dan", 460,
+       "Trong Tứ trụ có tỉ kiếp, kình dương là anh em bất hoà, thường hay cãi nhau.")
+def _(b):
+    if b.lo(*TI_KIEP) and b.co_sao("kinh_duong"):
+        return f"Tỉ kiếp lộ: {b.ke_lo(*TI_KIEP)}. Kình dương ở {b.tru_co_sao('kinh_duong')}."
+
+
+@_them("ae_ti_kiep_ky_than", "anh_em", "", "dan", 460, "Tỉ kiếp làm kỵ thần là bị anh em làm hại.")
+def _(b):
+    if b.ky == b.hanh_nc and b.lo(*TI_KIEP):
+        return f"Kỵ thần của lá là hành {b.ky}, cũng là hành của tỉ kiếp; tỉ kiếp lộ: {b.ke_lo(*TI_KIEP)}."
+
+
+@_them("cc_quan_ro_than_vuong", "con_cai", "", "khen", 502, "Quan tinh rõ mà thân vượng là người nhiều con.")
+def _(b):
+    if b.vuong and b.lo("Chính Quan"):
+        return f"Nhật chủ vượng; chính quan lộ: {b.ke_lo('Chính Quan')}."
+
+
+@_them("cc_an_nhieu", "con_cai", "", "dan", 502, "Ấn thụ nhiều là con ít.")
+def _(b):
+    if b.nhom_nhieu_nhat() == "an":
+        return f"Ấn là nhóm nhiều độ nhất ({b.do['an']:.0f} độ)."
+
+
+@_them("cc_thuong_quan_gap_tai", "con_cai", "", "khen", 502, "Thương quan gặp tài là có con.")
+def _(b):
+    if b.lo("Thương Quan") and b.lo(*TAI):
+        return f"Thương quan và tài cùng lộ: {b.ke_lo('Thương Quan')}, {b.ke_lo(*TAI)}."
+
+
+@_them("cc_nu_thuc_nhieu_quan_it", "con_cai", "nữ", "ta", 502, "Nữ mà thực nhiều, quan ít là chồng suy, con vượng.")
+def _(b):
+    if b.nhom_nhieu_nhat() == "thuc_thuong" and _it_nhat(b) == "quan_sat":
+        return (f"Thực thương là nhóm nhiều độ nhất ({b.do['thuc_thuong']:.0f} độ), quan sát là nhóm ít độ nhất "
+                f"({b.do['quan_sat']:.0f} độ).")
+
+
+@_them("cc_thuc_thuong_dung_than", "con_cai", "", "khen", 502,
+       "Thương quan, thực thần làm dụng thần là chủ về con cái hiếu đễ.")
+def _(b):
+    if b.dung and b.hanh_nhom["thuc_thuong"] == b.dung and b.co(*THUC_THUONG):
+        return f"Dụng thần của lá là hành {b.dung}, cũng là hành của thực thương, và lá có thực thương."
+
+
+@_them("cc_dung_than_tru_gio", "con_cai", "", "khen", 502, "Dụng thần ở trụ giờ là con cái giúp đỡ được cha mẹ.")
+def _(b):
+    if b.dung and STEM_ELEMENT[b.can["hour"]] == b.dung:
+        return f"Can giờ {b.can['hour']} thuộc hành {b.dung}, là dụng thần của lá."
+    if b.dung and STEM_ELEMENT[b.ban_khi["hour"]] == b.dung:
+        return f"Chi giờ {b.chi['hour']} có bản khí {b.ban_khi['hour']}, thuộc hành {b.dung}, là dụng thần của lá."
+
+
+@_them("cc_nam_quan_sat_vuong", "con_cai", "nam", "ta", 503, "Đối với nam trong Tứ trụ quan sát vượng là người có con sớm.")
+def _(b):
+    if b.nhom_nhieu_nhat() == "quan_sat":
+        return f"Quan sát là nhóm nhiều độ nhất ({b.do['quan_sat']:.0f} độ)."
+
+
+@_them("cc_thuc_ti_nam_quyen", "con_cai", "", "khen", 503, "Trong Tứ trụ thực, tỉ nắm quyền là sinh con hiếu đễ.")
+def _(b):
+    if b.than_chi["month"] in ("Thực Thần", "Tỷ Kiên"):
+        return (f"Chi tháng {b.chi['month']} có bản khí {b.ban_khi['month']}, là {b.than_chi['month'].lower()} "
+                "(lệnh tháng nắm quyền).")
+
+
+@_them("cc_an_ngoi_con", "con_cai", "", "khen", 503, "Ấn gặp ngôi con là được vinh hiển nhờ con.")
+def _(b):
+    o = _tru_mang(b, "hour", *AN)
+    return o and f"Trụ giờ là ngôi con (tr. 454); {o}."
+
+
+@_them("cc_sat_gio_co_thuc", "con_cai", "", "khen", 503,
+       "Thất sát ở trụ giờ, trong Tứ trụ lại có thực thần là con cái giàu sang.")
+def _(b):
+    o = _tru_mang(b, "hour", "Thất Sát")
+    if o and b.co("Thực Thần"):
+        return f"{o[0].upper()}{o[1:]}; lá có thực thần."
+
+
+@_them("cc_thuong_quan_ma_gio", "con_cai", "", "ta", 503,
+       "Trụ giờ gặp thương quan mã tinh, là sinh con xa quê và phần nhiều con phải đi xa.")
+def _(b):
+    o = _tru_mang(b, "hour", "Thương Quan")
+    if o and b.co_sao("dich_ma", "hour"):
+        return f"{o[0].upper()}{o[1:]}; trụ giờ có dịch mã."
+
+
+@_them("cc_tai_tru_gio", "con_cai", "", "khen", 503, "Tài tinh đóng ở trụ giờ là con cái sau thành gia thất, chúng sẽ giàu.")
+def _(b):
+    o = _tru_mang(b, "hour", *TAI)
+    return o and f"{o[0].upper()}{o[1:]}."
+
+
+@_them("cc_thuc_than_tru_gio", "con_cai", "", "khen", 503, "Thực thần đóng ở trụ giờ là con cái béo khoẻ, đẹp.")
+def _(b):
+    o = _tru_mang(b, "hour", "Thực Thần")
+    return o and f"{o[0].upper()}{o[1:]}."
+
+
+@_them("cc_quan_tru_gio", "con_cai", "", "khen", 503, "Quan tinh đóng ở trụ giờ là con cái tháo vát, thăng tiến.")
+def _(b):
+    o = _tru_mang(b, "hour", "Chính Quan")
+    return o and f"{o[0].upper()}{o[1:]}."
+
+
+@_them("cc_dao_hoa_tru_gio", "con_cai", "", "khen", 503, "Đào hoa đóng ở trụ giờ là con cái đẹp, thông minh, phong lưu.")
+def _(b):
+    if b.co_sao("dao_hoa", "hour"):
+        return f"Trụ giờ ({b.chi['hour']}) có đào hoa."
+
+
+@_them("cc_nam_thuong_quan_gio", "con_cai", "nam", "dan", 507, "Trụ giờ có thương quan là hào con cái khó khăn.")
+def _(b):
+    o = _tru_mang(b, "hour", "Thương Quan")
+    return o and f"{o[0].upper()}{o[1:]}. Với nam, sách lấy quan sát làm sao con (tr. 501), thương quan khắc quan."
+
+
+@_them("cc_nam_thuong_thuc_nhieu", "con_cai", "nam", "dan", 507, "Trong Tứ trụ thương, thực nhiều là khó có con.")
+def _(b):
+    if b.nhom_nhieu_nhat() == "thuc_thuong":
+        return (f"Thực thương là nhóm nhiều độ nhất ({b.do['thuc_thuong']:.0f} độ). Với nam, sách lấy quan sát làm "
+                "sao con (tr. 501), thực thương khắc quan sát.")
+
+
+@_them("cc_nam_thuong_quan_gap_quan", "con_cai", "nam", "dan", 507, "Tứ trụ có thương quan gặp quan là hào con cái khó khăn.")
+def _(b):
+    if b.lo("Thương Quan") and b.lo("Chính Quan"):
+        return f"Thương quan và chính quan cùng lộ: {b.ke_lo('Thương Quan')}, {b.ke_lo('Chính Quan')}."
+
+
+@_them("cc_ngay_gio_hinh", "con_cai", "", "dan", 509,
+       "Ngày giờ tương hình nhau thì tuổi trẻ chưa có con, nếu trụ giờ được quý nhân của trụ ngày phù trợ thì về già vẫn có thêm con.")
+def _(b):
+    if b.hinh(b.chi["day"], b.chi["hour"]):
+        qn = b.chi["hour"] in THIEN_AT_QUY_NHAN[b.nc]
+        return (f"Chi ngày {b.chi['day']} hình chi giờ {b.chi['hour']}. Chi giờ "
+                + ("là" if qn else "không phải") + f" thiên ất quý nhân của can ngày {b.nc} (bảng tra tr. 294).")
+
+
+@_them("cc_thuong_kieu_deu_co", "con_cai", "", "dan", 509, "Trong trụ thương, kiêu đều có là con cái nhu nhược.")
+def _(b):
+    if b.lo("Thương Quan") and b.lo("Thiên Ấn"):
+        return f"Thương quan và thiên ấn (kiêu) cùng lộ: {b.ke_lo('Thương Quan')}, {b.ke_lo('Thiên Ấn')}."
+
+
+@_them("cc_tai_ngay_kiep_gio", "con_cai", "", "dan", 511, "Trụ ngày gặp tài, trụ giờ gặp kiếp thì cha hưng con nhược.")
+def _(b):
+    n, g = b.ngay_dong(*TAI), _tru_mang(b, "hour", "Kiếp Tài")
+    if n and g:
+        return f"{n} {g[0].upper()}{g[1:]}."
+
+
+@_them("cc_tai_nhieu", "con_cai", "", "dan", 511, "Tứ trụ tài tinh nhiều là khó có con.")
+def _(b):
+    if b.nhom_nhieu_nhat() == "tai":
+        return f"Tài là nhóm nhiều độ nhất ({b.do['tai']:.0f} độ)."
 
 
 # ═══ Xét ═════════════════════════════════════════════════════════════════════

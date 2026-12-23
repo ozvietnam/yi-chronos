@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, watch } from "vue";
-import { castBatTu, castHaLac, batTuLuanGiai, batTuLuuNien, batTuHonNhan, batTuSuNghiep, batTuTaiVan, batTuSucKhoe, haLacLuanGiai } from "../lib/api";
+import { castBatTu, castHaLac, batTuLuanGiai, batTuLuuNien, batTuHonNhan, batTuSuNghiep, batTuTaiVan, batTuSucKhoe, batTuLucThan, haLacLuanGiai } from "../lib/api";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { saveCasting, activePerson } from "../stores/userDataStore.js";
@@ -39,6 +39,9 @@ const taiVanData = ref(null);
 const taiVanLoading = ref(false);
 const taiVanError = ref("");
 const sucKhoeData = ref(null);
+const lucThanData = ref(null);
+const lucThanLoading = ref(false);
+const lucThanError = ref("");
 const sucKhoeLoading = ref(false);
 const sucKhoeError = ref("");
 const haLacLuanData = ref(null);
@@ -146,6 +149,7 @@ function reset() {
   taiVanData.value = null;
   taiVanError.value = "";
   sucKhoeData.value = null;
+  lucThanData.value = null;
   sucKhoeError.value = "";
   haLacLuanData.value = null;
   haLacLuanError.value = "";
@@ -257,6 +261,24 @@ async function loadSucKhoe() {
     sucKhoeError.value = err?.message || String(err);
   } finally {
     sucKhoeLoading.value = false;
+  }
+}
+
+async function loadLucThan() {
+  if (!inputBirth.value) return;
+  lucThanLoading.value = true;
+  lucThanError.value = "";
+  try {
+    const r = await batTuLucThan({
+      birthDatetimeLocal: inputBirth.value,
+      timezone: inputTimezone.value,
+      gender: inputGender.value,
+    });
+    lucThanData.value = r.luc_than;
+  } catch (err) {
+    lucThanError.value = err?.message || String(err);
+  } finally {
+    lucThanLoading.value = false;
   }
 }
 
@@ -1376,6 +1398,42 @@ function formatSolarDateTime(iso) {
       <LoiSachList :goi="sucKhoeData" tieu-de="Câu của chương «Bệnh tật» khớp với lá này" />
 
       <div class="lg-block lg-closing" v-html="renderMd(sucKhoeData.closing)"></div>
+    </template>
+
+    <!-- ── Lục thân: cha mẹ, anh chị em, con cái (chương 12, 14, 16) ───────────────── -->
+    <div v-if="batTuData" class="sk-trigger-section">
+      <button v-if="!lucThanData" class="apply-btn lt-trigger-btn"
+        @click="loadLucThan" :disabled="lucThanLoading">
+        {{ lucThanLoading ? "Đang dò câu sách..." : "👪 Lục thân: cha mẹ, anh chị em, con cái" }}
+      </button>
+      <p v-if="lucThanError" class="status-message error">{{ lucThanError }}</p>
+    </div>
+
+    <template v-if="lucThanData">
+      <h4 class="section-h sk-h">👪 Lục thân: cha mẹ, anh chị em, con cái</h4>
+      <p class="lg-paradigm">{{ lucThanData.paradigm_guard }}</p>
+
+      <div class="lg-block">
+        <h5 class="lg-section-title">🏛 Bốn trụ là bốn cung</h5>
+        <p>Sách viết: «{{ lucThanData.loi_bon_cung.cau }}» (tr. {{ lucThanData.loi_bon_cung.trang }}).</p>
+        <ul class="hn-stars">
+          <li v-for="c in lucThanData.pillar_overview" :key="c.pillar">
+            <b>{{ c.label }}</b> ({{ c.stem }} {{ c.branch }}): {{ c.represents.join(", ") }}
+          </li>
+        </ul>
+      </div>
+
+      <div class="lg-block">
+        <h5 class="lg-section-title">⭐ Sao của từng người thân đứng ở đâu trong lá</h5>
+        <p v-for="r in lucThanData.relations" :key="r.name" v-html="renderMd(r.narrative)"></p>
+      </div>
+
+      <LoiSachList :goi="lucThanData.cha_me" tieu-de="Câu của chương «Cha mẹ» khớp với lá này" />
+      <LoiSachList :goi="lucThanData.anh_em" tieu-de="Câu của chương «Anh chị em» khớp với lá này" />
+      <LoiSachList :goi="lucThanData.con_cai" tieu-de="Câu của chương «Con cái» khớp với lá này" />
+
+      <p class="ts-nguon">{{ lucThanData.chua_doi_chieu }}</p>
+      <div class="lg-block lg-closing" v-html="renderMd(lucThanData.closing)"></div>
     </template>
 
     <!-- ── Bát Tự Hà Lạc Luận Giải ─────────────────────────────────────────
