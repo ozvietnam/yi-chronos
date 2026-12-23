@@ -9,7 +9,7 @@
   Tailscale vẫn hết phiên). Kiểm trên trang thật: ba ngày sinh khác nhau ra ba danh sách cách cục khác nhau; khách không đăng nhập nhận 401.
 - **Kho máy chủ:** đã áp hai gói (điều văn Thiết Bản, Toàn Thư quyển 1); dấu vân khớp bản diễn tập; 58.487 ý đã duyệt không đổi. Sao lưu:
   `/opt/yi-chronos/data/yi_wiki/wiki.sqlite3.bak-20261223-thietban-toanthu`.
-- **Nhánh mở:** `fix/tu-vi-phep-an-theo-quyen-2` (ADR-0016, cổng 197 tệp), **chờ CEO cho gộp**. Đổi cung của mọi bài vận tháng đã đọc; đổi lá số
+- **Nhánh mở:** `fix/tu-vi-phep-an-theo-quyen-2` (ADR-0016, cổng 198 tệp), **chờ CEO cho gộp**. Đổi cung của mọi bài vận tháng đã đọc; đổi lá số
   của người sinh từ ngày 16 trở đi trong tháng nhuận; sao Giải Thần đổi chỗ ở phần lớn lá.
 - **Kho máy dev** có thêm lô `toan_thu_han_q2-20261223` (62 trang quyển 2, thay chữ 20 trang quyển 1). Lùi lại: `--khoi-phuc`. Gói mang lên máy chủ:
   `data/yi_publishing/dich_lai/tuvidauso-zh/goi_toan_thu_han_q2.json`, áp sau gói quyển 1.
@@ -19,7 +19,17 @@
 ## Phiên 2026-12-23: Toàn Thư quyển 1 từ chữ Hán, cách cục theo sách — ADR-0015 (đã gộp PR #97, 23/12)
 - **Mã:** `engine/tu_vi/cach_cuc_sach.py`, `data/tu_vi/cach_cuc_toan_thu.json`; bài lưu gắn dấu ngày sinh (`engine/tu_vi/analyzer.py`,
   `api/tu_vi_routes.py`); nạp sách mới vào kho (`scripts/nap_ban_dich_lai.py --sach-moi`). Lô `toan_thu_han_q1-20261223`: 64 trang, 1.472 ý.
-- **Còn nợ:** bài luận ba tầng dùng `cach_cuc_named.py` (máy riêng), nên đưa về một nguồn.
+- Bài luận ba tầng từng dùng máy cách cục riêng; PR #99 đã đưa về một nguồn (`cach_cuc_named.THEO_SACH`).
+
+## Phiên 2026-12-23 (đợt 7): phần "Mười hai cung"
+- PR #94 đã gộp và đã lên máy chủ (`51b1f847`, đẩy tay 08:03, không gián đoạn); đã thử viết bài dài ngay trong container.
+- Nhánh `feat/tu-vi-dot-7`: ADR-0017. `engine/tinh_hoa/loi_de.py` (bảng đổi chữ nghề), `doc_cung.py` (gom câu theo cung),
+  `MuoiHaiCung.vue`; nhãn câu ở `data/tu_vi/nhan_cau_sach.json`, nạp sách mới thì chạy lại `scripts/phan_loai_cau_sach.py`.
+- Cách cục ở trang luận ba tầng và `doc_tien_trinh` nay lấy theo `cach_cuc_sach` (`cach_cuc_named.THEO_SACH`): hết hai máy nói hai kiểu.
+- **Đừng cho máy rẻ viết lại câu sách:** đã đo, sau ba lớp soát vẫn sai chừng 8 trên 26 câu. Đổi chữ theo bảng thì không bịa được.
+- **MiniMax dùng chung hạn mức với trang thật:** chạy hàng loạt tối đa 3 lượt cùng lúc; 12 lượt là bị chặn (lỗi 429) và khách
+  cũng không viết được bài trong lúc đó.
+- PR #95, #96, #97 của phiên đọc sách đã gộp (`main` = `949b979d`) và đã ghép vào nhánh này.
 
 ## Phiên 2026-12-23 (sáng, phiên đọc sách): bảng điều văn Thiết Bản đánh lại số — ADR-0013
 - CEO: "Gộp đi em. Tiếp tục làm theo hướng em gợi ý. Và không cần dừng lại hỏi nhiều lần nhé." PR #91 đã gộp (`main` = `feaad1c3`).

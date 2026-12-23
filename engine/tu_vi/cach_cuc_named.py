@@ -200,12 +200,40 @@ def _eval_condition(cond: dict, ctx: dict) -> bool:
     return False  # condition type lạ → không match (an toàn)
 
 
-def match_named_cach_cucs(la_so_input: dict) -> list[dict]:
+# Cách nào «Toàn Thư» quyển 1 có điều kiện rõ thì lấy theo sách (`cach_cuc_sach`), bỏ luật máy tự đặt ở tệp này. Đo 1.200 lá:
+# "Đào hoa phạm chủ" luật cũ báo 210 lá, theo sách 33, vì luật cũ tính cả khi hai sao ở cung bất kỳ. slug cũ → mã trong sách.
+THEO_SACH = {
+    "dao_hoa_pham_chu": "dao_hoa_pham_chu", "quan_than_khanh_hoi": "quan_than_khanh_hoi", "phiem_thuy_dao_hoa": "phiem_thuy_dao_hoa",
+    "hoa_tham_cach": "tham_hoa", "linh_tham_cach": "tham_linh", "ma_dau_doi_kiem": "ma_dau_doi_kiem", "phan_boi": "thien_dong_tuat_dinh",
+    "thach_trung_an_ngoc": "thach_trung_an_ngoc", "anh_tinh_nhap_mieu": "pha_quan_ty_ngo", "nguyet_lang_thien_mon": "nguyet_lang_thien_mon",
+    "minh_chau_xuat_hai": "minh_chau_xuat_hai", "that_sat_trieu_dau": "that_sat_trieu_dau", "loc_ma_giao_tri": "loc_ma_giao_tri",
+    "linh_xuong_da_vu": "linh_xuong_da_vu", "co_cu_dong_lam": "co_cu_mao", "vong_ma": "ma_ngo_khong_vong",
+    "phong_luu_thai_truong": "phong_luu_thai_truong",
+}
+# Hai thế này theo định nghĩa ở Trung Châu quyển 2, trang 537 (`khop_la.giap_an`).
+THEO_KHOP_LA = {"tai_am_giap_an": "tai_am", "hinh_ky_giap_an": "hinh_ky"}
+
+
+def cach_theo_sach(la_so: dict) -> list[dict]:
+    """Các cách theo điều kiện của sách, dạng dùng chung với `match_named_cach_cucs`. la_so: lá số thô từ `an_sao`."""
+    from .cach_cuc_sach import SACH, do_hiem, ghep, loi_doc
+    cu = {ma: next(c for c in load_named_cach_cucs() if c["slug"] == slug) for slug, ma in THEO_SACH.items()}
+    return [{"slug": k["ma"], "ten": k["ten"], "loai": "trung_tinh" if k["loai"] == "trung" else k["loai"], "dieu_kien": k["dieu_kien"],
+             "aliases": (cu.get(k["ma"]) or {}).get("aliases") or [], "tag": (cu.get(k["ma"]) or {}).get("slug"),
+             "loi_sach": k["vi"], "loi_doc": loi_doc(k), "do_hiem": do_hiem(k["tan_suat"]), "nguon": f"{SACH}, trang {k['trang_in']}",
+             "bi_pha": k["bi_pha"], "o_cung": k["o_cung"]} for k in ghep(la_so)]
+
+
+def match_named_cach_cucs(la_so_input: dict, sach: list[dict] | None = None) -> list[dict]:
     """Match cách cục có tên với lá số.
 
     la_so_input cần: chinh_tinh_per_palace + phu_tinh_per_palace (key 12 chi),
     menh_palace, tu_hoa (list {hoa, star, palace_chi}).
+    sach: kết quả `cach_theo_sach` (mặc định lấy `la_so_input["cach_sach"]`). Không có thì các cách trong THEO_SACH để trống,
+    không quay về luật cũ.
     """
+    from .khop_la import giap_an, la_tu_input
+    the_giap = giap_an(la_tu_input(la_so_input))
     # Gộp chính tinh + phụ tinh + vòng sao theo chi (bỏ key chức năng)
     all_stars: dict[str, list[str]] = {}
     for src in ("chinh_tinh_per_palace", "phu_tinh_per_palace", "vong_sao_per_palace"):
@@ -226,8 +254,14 @@ def match_named_cach_cucs(la_so_input: dict) -> list[dict]:
         "triet_chi": la_so_input.get("triet_chi") or [],
     }
 
-    matched = []
+    matched = sorted(sach if sach is not None else la_so_input.get("cach_sach") or [], key=lambda c: c["bi_pha"])
     for cc in load_named_cach_cucs():
+        if cc["slug"] in THEO_SACH:
+            continue
+        if cc["slug"] in THEO_KHOP_LA:
+            if THEO_KHOP_LA[cc["slug"]] in the_giap:
+                matched.append(cc)
+            continue
         rule = cc.get("match_rule")
         if not rule:
             continue

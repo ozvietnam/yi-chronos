@@ -1,8 +1,8 @@
 <script setup>
 /**
- * CungPhuTheBacPhaiPanel — Luận cung Phu Thê theo BẮC PHÁI Trung Châu (Vương Đình Chỉ).
+ * CungPhuTheBacPhaiPanel — Luận cung Phu Thê theo BẮC PHÁI Trung Châu (Vương Đình Chi).
  *
- * Source: Trung Châu Tử Vi Đẩu Số 2, section 5.3 (Vương Đình Chỉ)
+ * Source: Trung Châu Tử Vi Đẩu Số 2, section 5.3 (Vương Đình Chi)
  * Engine: engine/tu_vi/chiem_phu_the.py
  * API: POST /api/tu-vi/cung-phu-the/bac-phai
  *
@@ -207,7 +207,7 @@ function mieuHamLine(reading) {
   <div class="phu-the-panel">
     <header class="panel-header">
       <h2>💑 Cung Phu Thê — Bắc Phái</h2>
-      <div class="school-tag">Trung Châu · Vương Đình Chỉ</div>
+      <div class="school-tag">Trung Châu · Vương Đình Chi</div>
     </header>
 
     <div v-if="!canFetch" class="no-chart-hint">

@@ -684,14 +684,14 @@ def yi_tuvi_chieu_dom_cast(req: _AnalyzeRequest, request: Request) -> dict:
     return {"status": "ok", **result}
 
 
-# ─── Cung Phu Thê — Bắc phái Trung Châu (Vương Đình Chỉ) ────────────────────
+# ─── Cung Phu Thê — Bắc phái Trung Châu (Vương Đình Chi) ────────────────────
 
 
 @router.post("/cung-phu-the/bac-phai")
 def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dict:
     """Luận cung Phu Thê theo BẮC PHÁI Trung Châu.
 
-    Paradigm: Trung Châu Tử Vi Đẩu Số 2 (Vương Đình Chỉ, section 5.3).
+    Paradigm: Trung Châu Tử Vi Đẩu Số 2 (Vương Đình Chi, section 5.3).
     14 chính tinh × 12 cung Địa Chi + 24 tổ hợp đôi.
 
     Output: structured paradigm + markdown summary.

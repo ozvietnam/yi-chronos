@@ -3,7 +3,7 @@
 Sources:
 - Trần Đoàn (Toàn Thư - Vũ Tài Lục): Nhàn cung, Bát Pháp, Thập Dụ
 - Thiên Lương (Nghiệm Lý Toàn Thư): 5 Bậc Tuổi Can-Chi, 3 Vòng Lớn, Tam Hợp Lộc
-- Trung Châu (Vương Đình Chỉ Q2): paradigm cốt, cách cục
+- Trung Châu (Vương Đình Chi Q2): paradigm cốt, cách cục
 - Nguyễn Phát Lộc (Hàm Số): khoa học nhân văn, phương pháp hàm số
 
 Built 2026-06-10 Phase A1.

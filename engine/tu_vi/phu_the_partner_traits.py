@@ -1,6 +1,6 @@
 """Đặc điểm BẠN ĐỜI (vợ/chồng) qua sao chính diệu cung Phu Thê.
 
-Kết tinh từ 32 vòng thâm nhuần Trung Châu Tử Vi Đẩu Số Q2 — Vương Đình Chỉ.
+Kết tinh từ 32 vòng thâm nhuần Trung Châu Tử Vi Đẩu Số Q2 — Vương Đình Chi.
 Section §5.3 (Cung Phu Thê) + §4.x (60 tinh hệ tại Phu Thê).
 
 Output: build_partner_traits(la_so, gender) → list[dict]
@@ -861,6 +861,6 @@ def build_partner_traits(la_so: dict, gender: str = "nam") -> dict[str, Any]:
         ),
         "note": (
             f"Đặc điểm bạn đời ({role} của mệnh tạo) trích từ Trung Châu Tử Vi Đẩu Số Q2 "
-            f"(Vương Đình Chỉ) — §5.3 Cung Phu Thê. Paradigm 'đọc đồng dạng' không predict cứng."
+            f"(Vương Đình Chi) — §5.3 Cung Phu Thê. Paradigm 'đọc đồng dạng' không predict cứng."
         ),
     }

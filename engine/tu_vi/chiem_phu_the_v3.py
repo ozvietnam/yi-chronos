@@ -7,7 +7,7 @@ Q11: Văn Xương-Văn Khúc giáp Phu Thê → quấy rối
 Q12: Xương-Khúc CHIA RA (Mệnh+Phu Thê hoặc Phúc Đức+Phu Thê) → vợ chồng HỢP Ý
 Q13: Địa Không ở Phúc Đức → đả kích tinh thần cross Phu Thê
 
-Source: Trung Châu Tử Vi Đẩu Số 2 — Vương Đình Chỉ, section 5.3 + 3.x
+Source: Trung Châu Tử Vi Đẩu Số 2 — Vương Đình Chi, section 5.3 + 3.x
 Doc: docs/design/PLAN-CUNG-PHU-THE-FULL-CROSS.md
 """
 from __future__ import annotations
@@ -348,7 +348,7 @@ def _Q19_tu_vi_phu_the_tai_da_co_quan(la_so: dict) -> dict[str, Any]:
     """Q19: Tử Vi tọa Phu Thê + KHÔNG có Phủ-Tướng / Tả-Hữu / Khôi-Việt / Xương-Khúc
     → "Tại dã cô quân Phu Thê" — bạn đời độc đoán, thiếu trợ lực.
 
-    Sách Trung Châu Q2 p10 — Vương Đình Chỉ:
+    Sách Trung Châu Q2 p10 — Vương Đình Chi:
     'Tử Vi nhập miếu không có Bách Quan Triều Củng thì còn khá, nếu lạc hãm mà
     còn không có Bách Quan Triều Củng, là Tại Dã Cô Quân'.
 
@@ -530,7 +530,7 @@ def _Q21_thien_co_thai_am_tu_tuc(la_so: dict) -> dict[str, Any]:
 
 # ─── Q22-Q24: từ thâm nhuần vòng 2 Trung Châu Q2 (Anh confirm 2026-06-08) ──
 
-# 6 cặp sao đôi cát (Trung Châu Q2 p30 — Vương Đình Chỉ)
+# 6 cặp sao đôi cát (Trung Châu Q2 p30 — Vương Đình Chi)
 _PAIRS_CAT = [
     ("Tả Phù", "Hữu Bật"),
     ("Văn Xương", "Văn Khúc"),
@@ -676,7 +676,7 @@ def _Q24_vu_pha_sat_thien_di_tai_nan(la_so: dict) -> dict[str, Any]:
     """Q24: Vũ Khúc + Phá Quân + sát (Đà La/Hỏa-Linh/Không-Kiếp) tại Thiên Di
     → cảnh báo tai nạn xa nhà.
 
-    Sách Trung Châu Q2 p36 case Vương Đình Chỉ: ngã vực Úc Châu 3 tháng bệnh
+    Sách Trung Châu Q2 p36 case Vương Đình Chi: ngã vực Úc Châu 3 tháng bệnh
     viện + phá tướng, do Thiên Di lưu niên Vũ Khúc + Đà La. May có Thiên
     Tướng đồng cung + đại vận tốt → không chết.
 
@@ -712,7 +712,7 @@ def _Q24_vu_pha_sat_thien_di_tai_nan(la_so: dict) -> dict[str, Any]:
         "sat_stars": sorted(sat_in_pal),
         "paradigm": (
             f"⚠ Thiên Di có Vũ Khúc + Phá Quân + sát ({', '.join(sorted(sat_in_pal))}) "
-            f"— sách Trung Châu Q2 p36 case Vương Đình Chỉ ngã vực Úc Châu vì "
+            f"— sách Trung Châu Q2 p36 case Vương Đình Chi ngã vực Úc Châu vì "
             f"Vũ-Đà Thiên Di lưu niên. Cảnh báo TAI NẠN khi đi xa nhà (công "
             f"tác, du lịch, di chuyển dài). Lời khuyên: khi đại vận / lưu "
             f"niên đi qua cung này, đặc biệt cẩn trọng giao thông + sức khoẻ; "
@@ -724,7 +724,7 @@ def _Q24_vu_pha_sat_thien_di_tai_nan(la_so: dict) -> dict[str, Any]:
 
 # ─── Q29 + Q35 + Q40: từ thâm nhuần vòng 3-5 Trung Châu Q2 (2026-06-08) ──
 
-# Bảng tam hợp chi năm → cung Mệnh (Vương Đình Chỉ p64)
+# Bảng tam hợp chi năm → cung Mệnh (Vương Đình Chi p64)
 _TAM_HOP_CUNG_MENH = {
     "Mão": {"Hợi", "Mão", "Mùi"},   # tam hợp Mộc
     "Ngọ": {"Dần", "Ngọ", "Tuất"},  # tam hợp Hỏa
@@ -737,7 +737,7 @@ def _Q29_tham_lang_vuong_chi_nam_tam_hop(la_so: dict) -> dict[str, Any]:
     """Q29: Tham Lang ở 4 cung VƯỢNG (Tý/Ngọ/Mão/Dậu) — phân biệt 'ham muốn
     vật chất' vs 'đào hoa phạm chủ dục tình' theo CHI NĂM tam hợp.
 
-    Sách Trung Châu Q2 p64 — Vương Đình Chỉ:
+    Sách Trung Châu Q2 p64 — Vương Đình Chi:
     'Tham Lang ở 4 cung vượng... PHẢI là người sinh năm tam hợp với cung
     Mệnh, mới chủ về ham muốn vật chất. NẾU KHÔNG, là Đào hoa phạm chủ —
     chủ về DỤC TÌNH.'
@@ -810,7 +810,7 @@ def _Q29_tham_lang_vuong_chi_nam_tam_hop(la_so: dict) -> dict[str, Any]:
 def _Q35_thien_tuong_menh_giap_cuc(la_so: dict) -> dict[str, Any]:
     """Q35: Thiên Tướng tọa Mệnh + giáp cục — Tài Ấm Giáp Ấn vs Hình Kỵ Giáp Ấn.
 
-    Sách Trung Châu Q2 p77-p78 — Vương Đình Chỉ:
+    Sách Trung Châu Q2 p77-p78 — Vương Đình Chi:
     'Thiên Tướng = ấn tinh, không có tính chất riêng, HOÀN TOÀN bị hoàn cảnh
     chi phối. Phải xem HAI CUNG GIÁP TRƯỚC, rồi mới xem tam phương tứ chính.'
 
@@ -923,7 +923,7 @@ def _Q35_thien_tuong_menh_giap_cuc(la_so: dict) -> dict[str, Any]:
 def _Q40_phung_phu_khan_tuong(la_so: dict) -> dict[str, Any]:
     """Q40: 'Phùng Phủ khán Tướng' / 'Phùng Tướng khán Phủ' — bí mật Trung Châu.
 
-    Sách Trung Châu Q2 p81 — Vương Đình Chỉ:
+    Sách Trung Châu Q2 p81 — Vương Đình Chi:
     'Thiên Phủ-Thiên Tướng luôn tương hội tam phương. Khi Phủ XẤU (gặp tứ
     sát, hình kỵ, ác tinh), DÙ Tướng bản thân không gặp sát, Tướng vẫn bị
     KÉO XẤU → tham lam ti tiện, không chủ kiến, phản ứng sai lầm.'
@@ -1032,7 +1032,7 @@ def _Q54_khong_kiep_doi_xung_menh(la_so: dict) -> dict[str, Any]:
     """Q54: Địa Không + Địa Kiếp đối xung Mệnh (Thiên Di) HOẶC đồng cung Mệnh
     → lúc nhỏ tuổi bất lợi, không được cha mẹ che chở, đau yếu/nghèo khó.
 
-    Sách Trung Châu Q2 p133 — Vương Đình Chỉ:
+    Sách Trung Châu Q2 p133 — Vương Đình Chi:
     'Địa Không, Địa Kiếp đồng độ thủ Mệnh, hoặc ĐỐI XUNG, phần nhiều chủ về
     lúc còn nhỏ tuổi bất lợi, không được cha mẹ che chở, hay đau yếu, nghèo
     khó, hoặc nhiều tai ách.'
@@ -1088,7 +1088,7 @@ def _Q54_khong_kiep_doi_xung_menh(la_so: dict) -> dict[str, Any]:
 def _Q57_da_la_cung_luc_than(la_so: dict) -> dict[str, Any]:
     """Q57: Đà La tại cung lục thân → tính chất ÂM Ỉ KÉO DÀI của Đà La.
 
-    Sách Trung Châu Q2 p126-p127 — Vương Đình Chỉ:
+    Sách Trung Châu Q2 p126-p127 — Vương Đình Chi:
     - Đà La thủ cung Phu Thê → kết hôn MUỘN
     - Đà La thủ cung Tử Tức → CHẬM CÓ CON
     - Đà La (mở rộng) thủ Huynh Đệ → bất hòa hoặc xa cách anh chị em
@@ -1293,7 +1293,7 @@ def _Q72_phuong_cac_menh(la_so: dict) -> dict[str, Any]:
 def _Q101_thien_tuong_ty_hoi_menh(la_so: dict) -> dict[str, Any]:
     """Q101 ⭐⭐⭐: Thiên Tướng độc tọa Mệnh Tỵ HOẶC Hợi = "ỔN NHẤT trong 12 cung".
 
-    Sách Trung Châu Q2 p347 — Vương Đình Chỉ:
+    Sách Trung Châu Q2 p347 — Vương Đình Chi:
     'Thiên Tướng độc tọa ở hai cung Tỵ hoặc Hợi, là ỔN NHẤT trong 12 cung.
     Có tính rất kiên nhẫn, lại giàu sức khai sáng; chỉ cần Thiên Tướng
     KHÔNG thuộc Hình Kỵ Giáp Ấn, thông thường đều có tính chất tốt lành.'
@@ -1375,7 +1375,7 @@ def _Q101_thien_tuong_ty_hoi_menh(la_so: dict) -> dict[str, Any]:
 def _Q103_tu_tham_mao_dau_phu_the(la_so: dict) -> dict[str, Any]:
     """Q103 ⭐⭐⭐: Tử-Tham Phu Thê Mão/Dậu = TINH HỆ THUẦN DỤC VỌNG.
 
-    Sách Trung Châu Q2 p336 — Vương Đình Chỉ:
+    Sách Trung Châu Q2 p336 — Vương Đình Chi:
     'Tử-Tham đồng độ Mão/Dậu thuộc loại THUẦN DỤC VỌNG. Bản thân Tử-Tham
     có dục vọng + Vũ-Phá hội (Thiên Di) cũng ham muốn vật chất mạnh, chỉ
     có Liêm-Thất hội (Phúc Đức) đôi khi thiên về tình cảm.'
@@ -1480,7 +1480,7 @@ def _Q105_liem_that_phuc_duc_hung_tu(la_so: dict) -> dict[str, Any]:
     """Q105 ⭐⭐: Liêm-Thất tại Phúc Đức Mùi/Sửu → "Hùng Tú Kiển Nguyên Cách"
     phấn chấn vs cương bạo.
 
-    Sách Trung Châu Q2 p358 — Vương Đình Chỉ:
+    Sách Trung Châu Q2 p358 — Vương Đình Chi:
     "Liêm-Thất ở MÙI + cát tinh (Văn Xương, Văn Khúc) + Lộc Tồn/Hóa Lộc +
     KHÔNG tứ sát (Tử/Phủ/Không/Kiếp) → 'PHẤN CHẤN' — trải qua gian khổ
     thành đại nghiệp. Ngược lại 'CƯƠNG BẠO' — lục thân lạnh nhạt, nạn tai,
@@ -1580,7 +1580,7 @@ def _Q105_liem_that_phuc_duc_hung_tu(la_so: dict) -> dict[str, Any]:
 def _Q106_thien_luong_ngo_phu_mau(la_so: dict) -> dict[str, Any]:
     """Q106 ⭐: Thiên Lương Phụ Mẫu Ngọ → "lục thân khắc nhẹ" (refined).
 
-    Sách Trung Châu Q2 p352 — Vương Đình Chỉ:
+    Sách Trung Châu Q2 p352 — Vương Đình Chi:
     "Thiên Lương Ngọ tất sẽ mang tính 'cô độc và hình khắc' vì Thái Dương
     đối cung Tý lạc hãm. Quan hệ lục thân không cát tường."
 

@@ -1,4 +1,4 @@
-"""Chiêm Cung Phu Thê v2 — Bắc Phái Trung Châu (Vương Đình Chỉ).
+"""Chiêm Cung Phu Thê v2 — Bắc Phái Trung Châu (Vương Đình Chi).
 
 Engine v2 thêm 6 quy luật chưa có trong v1:
 
@@ -9,7 +9,7 @@ Engine v2 thêm 6 quy luật chưa có trong v1:
 5. Đối cung Phu Thê (= Quan Lộc) — đặc biệt vô chính diệu
 6. Mệnh chủ effect lên hôn nhân
 
-Source: Trung Châu Tử Vi Đẩu Số 2 — Vương Đình Chỉ, section 5.3 + 3.x (luận hệ)
+Source: Trung Châu Tử Vi Đẩu Số 2 — Vương Đình Chi, section 5.3 + 3.x (luận hệ)
 Doc: docs/design/cung-phu-the-anh-doi-chieu-trung-chau.md
 """
 from __future__ import annotations
@@ -420,7 +420,7 @@ def chiem_phu_the_v2(la_so: dict) -> dict[str, Any]:
         },
         "tu_tham_bias": bias_result,
         "iron_rule": (
-            "Paradigm Bắc Phái Trung Châu (Vương Đình Chỉ) — đọc ĐỒNG DẠNG, "
+            "Paradigm Bắc Phái Trung Châu (Vương Đình Chi) — đọc ĐỒNG DẠNG, "
             "KHÔNG predict tuyệt đối. 6 quy luật v2 tổng hợp từ section 5.3 + 3.x."
         ),
         "school": "bac_phai_trung_chau",
