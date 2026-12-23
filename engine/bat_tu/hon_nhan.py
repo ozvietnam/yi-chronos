@@ -1,4 +1,4 @@
-"""Hôn Nhân (婚姻) — marriage / partnership analysis from Bát Tự chart.
+"""Hôn Nhân (婚姻) — marriage / hùn vốn analysis from Bát Tự chart.
 
 Paradigm (Iron Rule #4+6): Phân tích Hôn nhân KHÔNG dự đoán "anh sẽ lấy người
 giàu / chia tay năm X". Phân tích đọc **cấu trúc khí của Cung Phối + Tài/Quan
@@ -154,8 +154,8 @@ def _check_warning_patterns(pillars: dict, day_master: str, gender: str,
                 "polarity": "cẩn trọng",
                 "narrative": (
                     "Tài tinh quá nhiều (≥3) — nam có thể có nhiều quan hệ, "
-                    "tình duyên đa dạng. Cần Day Master vượng để 'gánh' được Tài. "
-                    "Nếu Day Master nhược → quan hệ mệt mỏi, khó duy trì."
+                    "tình duyên đa dạng. Cần nhật chủ vượng để 'gánh' được Tài. "
+                    "Nếu nhật chủ nhược → quan hệ mệt mỏi, khó duy trì."
                 ),
             })
     else:  # nữ
@@ -364,7 +364,7 @@ def analyze_hon_nhan(bat_tu_state: dict) -> dict:
         "paradigm_guard": (
             "Phân tích Hôn nhân KHÔNG dự đoán anh sẽ lấy ai / năm nào. "
             "Đọc cấu trúc khí của Cung Phối + Tài/Quan tinh → mô tả XU HƯỚNG + "
-            "khí mà partner mang đến + thời điểm khả thi (suggestion, không cứng)."
+            "khí mà người bạn đời mang đến + thời điểm khả thi (gợi ý, không cứng)."
         ),
         "gender": gender,
         "cung_phoi": {
@@ -387,7 +387,7 @@ def analyze_hon_nhan(bat_tu_state: dict) -> dict:
         },
         "closing": (
             "Hôn nhân là dòng khí giữa 2 người. Tử Bình chỉ cho thấy CẤU HÌNH khí "
-            "phía mình + xu hướng partner. Chất lượng quan hệ là sự gặp gỡ + chăm sóc "
+            "phía mình + xu hướng của người bạn đời. Chất lượng quan hệ là sự gặp gỡ + chăm sóc "
             "có ý thức — không định sẵn."
         ),
     }

@@ -12,7 +12,7 @@ biết năm nay đang ở đâu trong tổng thể → cân bằng (Bổ) phù h
 
 Algorithm:
 1. Lưu Niên Trụ (Can-Chi năm hiện tại) — qua chronos (Lập Xuân boundary)
-2. Thập Thần của Lưu Niên Can vs Day Master → "năm nay là năm Thần gì"
+2. Thập Thần của Lưu Niên Can vs nhật chủ → "năm nay là năm Thần gì"
 3. Tương tác Chi Lưu Niên với 4 trụ gốc (lục hợp/lục xung/tam hợp/hình/hại)
 4. Tương tác Lưu Niên với Đại Vận hiện tại (cùng cấu hình hay đối lập)
 5. Đánh giá Lưu Niên vs Dụng/Hỷ/Kỵ Thần (thuận/nghịch/trung tính)

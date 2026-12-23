@@ -14,8 +14,8 @@ Algorithm:
 3. **Thập Thần dominant**:
    - Quan vượng + có Ấn hộ → công chức / chức vụ chính thống
    - Thực Thương vượng → sáng tạo / nghệ thuật / kinh doanh tự do
-   - Tài vượng + Day Master vượng → thương mại / kinh doanh
-   - Sát + có chế (Thực Thần) → quân đội / công an / leadership áp lực cao
+   - Tài vượng + nhật chủ vượng → thương mại / kinh doanh
+   - Sát + có chế (Thực Thần) → quân đội / công an / dẫn dắt áp lực cao
    - Ấn vượng → học thuật / nghiên cứu / giáo dục
    - Tỉ/Kiếp vượng → khởi nghiệp + đối tác / lao động độc lập
 4. **Recommend** top 5 ngành nghề từ Dụng + Hỷ Thần.
@@ -46,7 +46,7 @@ CACH_CUC_TO_NGHE: dict[str, dict] = {
         ),
     },
     "Thất Sát cách (七殺格)": {
-        "career_style": "quyền lực + áp lực cao / leadership / chế đối thủ",
+        "career_style": "quyền lực + áp lực cao / dẫn dắt / chế đối thủ",
         "industries": [
             "Quân đội / công an / an ninh",
             "Kinh doanh mạo hiểm / khởi nghiệp đột phá",
@@ -69,7 +69,7 @@ CACH_CUC_TO_NGHE: dict[str, dict] = {
             "Quản lý vốn + tích lũy",
         ],
         "narrative": (
-            "Chính Tài cách → tài lộc ỔN ĐỊNH. Day Master vượng + Tài vượng → đại phú. "
+            "Chính Tài cách → tài lộc ỔN ĐỊNH. nhật chủ vượng + Tài vượng → đại phú. "
             "Cần Thực Thương sinh Tài. Kỵ Kiếp Tài cướp đoạt."
         ),
     },
@@ -113,7 +113,7 @@ CACH_CUC_TO_NGHE: dict[str, dict] = {
         "narrative": (
             "Thương Quan cách → tài năng VƯỢT KHUÔN KHỔ. Cần Chính Ấn để "
             "'Thương Quan phối Ấn' → tài năng có khuôn. "
-            "Kỵ 'Thương Quan kiến Quan' khi Day Master nhược → đại hung."
+            "Kỵ 'Thương Quan kiến Quan' khi nhật chủ nhược → đại hung."
         ),
     },
     "Chính Ấn cách (正印格)": {
@@ -153,14 +153,14 @@ CACH_CUC_TO_NGHE: dict[str, dict] = {
             "Tư vấn cá nhân / cố vấn",
         ],
         "narrative": (
-            "Kiến Lộc → Day Master đắc lệnh tại Trụ Tháng. Tự lập, có sức + chuyên môn. "
+            "Kiến Lộc → nhật chủ đắc lệnh tại Trụ Tháng. Tự lập, có sức + chuyên môn. "
             "Cần Tài hoặc Quan để hóa khí — không thì cô đơn vô dụng."
         ),
     },
     "Kình Dương cách (羊刃格)": {
         "career_style": "tướng quân + nghề mạo hiểm / áp lực cao",
         "industries": [
-            "Tướng quân / leadership chiến đấu",
+            "Tướng quân / dẫn dắt chiến đấu",
             "Phẫu thuật / cấp cứu",
             "Kinh doanh mạo hiểm cao",
             "Thể thao + sức mạnh",
@@ -221,7 +221,7 @@ THAP_THAN_CAREER_STYLE: dict[str, str] = {
     "Thương Quan": "Tài năng đột phá + phá cách. Hợp startup, công nghệ, sáng tạo độc đáo.",
     "Thiên Tài": "Kinh doanh đa lĩnh vực + môi giới + tài lộc bất ngờ.",
     "Chính Tài": "Tài chính ổn định + kinh doanh truyền thống.",
-    "Thất Sát": "Quyền lực + áp lực cao. Hợp quân đội, leadership, mạo hiểm.",
+    "Thất Sát": "Quyền lực + áp lực cao. Hợp quân đội, dẫn dắt, mạo hiểm.",
     "Chính Quan": "Chức vụ chính thống + công chức + danh tiếng.",
     "Thiên Ấn": "Trí tuệ phi truyền thống + tâm linh + nghiên cứu lập dị.",
     "Chính Ấn": "Học thuật + giáo dục + từ thiện + danh tiếng học giả.",
@@ -250,7 +250,7 @@ def _detect_career_pattern(thap_than_dist: dict, day_master_tag: str) -> list[di
         patterns.append({
             "name": "Quan Ấn tương sinh",
             "narrative": "Quan tinh + Ấn hộ → cấu hình QUÝ HIỂN, hợp chức vụ chính thống. "
-                        "Day Master được Ấn bảo + Quan dẫn → leadership chính danh.",
+                        "nhật chủ được Ấn bảo + Quan dẫn → dẫn dắt chính danh.",
             "career_hint": "công chức cấp cao / quản lý / chính trị / học thuật + danh tiếng",
         })
 
@@ -274,21 +274,21 @@ def _detect_career_pattern(thap_than_dist: dict, day_master_tag: str) -> list[di
             "career_hint": "quân đội / công an / kinh doanh mạo hiểm + có chiến lược",
         })
 
-    # Pattern 4: Tỷ Kiếp vượng + Day Master nhược → khởi nghiệp nhờ đối tác
+    # Pattern 4: Tỷ Kiếp vượng + nhật chủ nhược → khởi nghiệp nhờ đối tác
     ty_kiep = combined.get("Tỷ Kiên", 0) + combined.get("Kiếp Tài", 0)
     if ty_kiep >= 2 and day_master_tag == "weak":
         patterns.append({
             "name": "Tỷ Kiếp trợ thân",
-            "narrative": "Day Master nhược + Tỷ Kiếp vượng → cần đối tác / cộng sự cùng vai. "
-                        "Khó làm 1 mình — hợp khởi nghiệp nhóm, partnership.",
-            "career_hint": "khởi nghiệp nhóm / partnership / co-founder",
+            "narrative": "nhật chủ nhược + Tỷ Kiếp vượng → cần đối tác / cộng sự cùng vai. "
+                        "Khó làm 1 mình — hợp khởi nghiệp nhóm, hùn vốn.",
+            "career_hint": "khởi nghiệp nhóm / hùn vốn / co-founder",
         })
 
-    # Pattern 5: Tài vượng + Day Master nhược → KHÔNG hợp commerce trực tiếp
+    # Pattern 5: Tài vượng + nhật chủ nhược → KHÔNG hợp commerce trực tiếp
     if tai >= 3 and day_master_tag == "weak":
         patterns.append({
             "name": "Tài đa thân nhược",
-            "narrative": "Tài quá vượng + Day Master nhược → CÓ Tài cũng không gánh nổi. "
+            "narrative": "Tài quá vượng + nhật chủ nhược → CÓ Tài cũng không gánh nổi. "
                         "Tránh tự kinh doanh áp lực cao, ưu tiên lương cứng + xây nội lực.",
             "career_hint": "tránh: tự kinh doanh áp lực cao. Nên: lương cứng + tích nội lực",
         })

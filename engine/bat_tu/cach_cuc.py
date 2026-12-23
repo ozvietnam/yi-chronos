@@ -34,6 +34,19 @@ TRANG_PHEP_LAY_CACH = 356
 LOI_UU_TIEN = ("nếu phù hợp với cách cục đặc biệt thì trước hết chọn cách cục đặc biệt, nếu không thì xếp "
                "vào loại cách cục phổ thông")
 
+LOI_KHONG_THAU = "nếu không thấu thì tùy đó mà chọn"      # câu lặp lại ở cuối nhiều ô, tr. 356–367
+# Dụng thần của cách đặc biệt, chép từ tr. 381–382 (sách in «hoả», «thuỷ», «hóa»).
+SO_DUNG_THAN_DAC_BIET = (
+    "Đối vai những cách nhật chủ chuyên vượng đều lấy theo thế vượng của nó là tốt nhất, cho nên đều lấy theo "
+    "sự tụ hội của thế vượng làm dụng thần.",
+    "Cách khúc trực: Lấy mộc làm dụng thần.", "Cách viêm thượng: Lấy hỏa làm dụng thần.",
+    "Cách gia tường: Lấy thổ làm dụng thần.", "Cách tòng cách: Lấy kim làm dụng thần.",
+    "Cách nhuận hạ: Lấy thủy làm dụng thần.", "Cách tòng tài: Lấy thực thương sinh tài làm dụng thần.",
+    "Cách tòng quan sát: Lấy tài làm dụng thần.", "Cách tòng nhi: Lấy thực thương làm dụng thần.",
+    "Cách hóa mộc: Lấy mộc làm dụng thần.", "Cách hóa thổ: Lấy thổ làm dụng thần.",
+    "Cách hóa kim: Lấy kim làm dụng thần.", "Cách hóa thủy: Lấy thủy làm dụng thần.",
+    "Cách hóa hỏa: Lấy hỏa làm dụng thần.",
+)
 KIEN_LOC = "Kiến Lộc cách (建祿格)"
 KINH_DUONG = "Kình Dương cách (羊刃格)"
 THAP_THAN_TO_CACH: dict[str, str] = {
@@ -233,7 +246,7 @@ def classify_cach_cuc(pillars: dict, day_master_stem: str) -> dict:
             dua_tren = f"{can_lay} (nhân nguyên nhiều độ nhất của chi tháng {chi_thang}, không lộ lên can)"
             cach_lay = (f"Ngày {day_master_stem} sinh tháng {chi_thang}: {chi_thang} tàng "
                         f"{', '.join(c for c, _ in TANG_CAN_DO[chi_thang])}, không can nào lộ lên can năm, tháng, giờ. "
-                        "Sách viết «nếu không thấu thì tùy đó mà chọn», tức để người luận tự chọn. "
+                        f"Sách viết «{LOI_KHONG_THAU}», tức để người luận tự chọn. "
                         f"Máy lấy {can_lay}, nhân nguyên nhiều độ nhất không cùng hành với can ngày, "
                         f"là {thap_than.lower()}: {ten.split(' (')[0].lower()}.")
 
@@ -292,6 +305,27 @@ MOC_NHIEU = 50.0  # mốc MÁY đặt cho chữ "nhiều, thế vượng" của 
 # suy gọi là độc vượng khi «toàn bộ ngũ hành đều thuộc phe mình» (tr. 353); 25 lá ví dụ của chương
 # cách cục (tr. 369–373), tính bằng phép tính điểm của chính sách, thấp nhất được 88% về phe mình.
 MOC_DOC_VUONG = 85.0
+
+# Nguyên văn sách về vận của từng cách đặc biệt (tr. 385–386). Khúc trực (mộc) và tòng cách (kim) sách không
+# kê riêng: dùng câu chung của «cách tòng vượng».
+LOI_VAN_DAC_BIET: dict[str, str] = {
+    "tong_vuong": ("Cách tòng vượng: Đối với cách tòng vượng thì gặp các vận ấn, tỉ, kiếp, thực thương là tốt, "
+                   "gặp các vận tài quan ngược lại với vượng khí của nó là xấu."),
+    "tong_sat": "Cách tòng sát: Gặp các vận quan sát là tốt, gặp các vận ấn, tỉ phù thân là xấu nhất.",
+    "tong_nhi": ("Cách tòng nhi: Gặp các vận thực, thương, tài là tốt, gặp ấn vận là xấu. Gặp vận tỉ kiếp thì "
+                 "không có trở ngại gì."),
+    "tong_tai": "Cách tòng tài: Gặp các vận thực thương và tài vượng là tốt, gặp các vận quan sát, ấn kiếp là xấu.",
+    "chuyen_vuong_hỏa": ("Cách viêm thượng: Gặp các vận có ngũ hành thuộc mộc, hoả thổ là tốt, gặp các vận kim, "
+                         "thuỷ đi ngược lại khí của nó là xấu."),
+    "chuyen_vuong_thổ": ("Cách gia tường: Gặp các vận có ngũ hành thổ, kim, thuỷ là tốt gặp các vận ngũ hành mộc, "
+                         "hoả là xấu."),
+    "chuyen_vuong_thủy": "Cách nhuận hạ: Gặp các vận có ngũ hành kim, thuỷ, mộc là tốt gặp các vận hoả, thổ là xấu.",
+    "hoa_thủy": "Cách hoá thuỷ: Gặp các vận kim, thuỷ, mộc là tốt, gặp các vận hoả, thổ là xấu.",
+    "hoa_kim": "Cách hoá kim: Gặp các vận thổ, kim, thuỷ là tốt, gặp các vận hoả là xấu.",
+    "hoa_hỏa": "Cách hóa hoả: Gặp các vận mộc, hoả, thổ là tốt, gặp các vận thuỷ là xấu.",
+    "hoa_mộc": "Cách hóa mộc: Gặp các vận thuỷ, mộc, hoả là tốt, gặp các vận kim là xấu.",
+    "hoa_thổ": "Cách hóa thổ: Gặp các vận hỏa, thổ, kim là tốt, gặp vận mộc là xấu.",
+}
 
 # Vận tốt, vận xấu của các cách đặc biệt (tr. 385–386), chép theo hành; None = sách không kê riêng.
 VAN_CHUYEN_VUONG: dict[str, tuple[tuple[str, ...], tuple[str, ...]] | None] = {
@@ -420,12 +454,11 @@ def _chuyen_vuong(hanh: str, ds: list[dict], ten_khac: list[str] | None) -> dict
     van = VAN_CHUYEN_VUONG[hanh]
     if van:
         tot, xau = van
-        loi_van = f"Gặp các vận {', '.join(tot)} là tốt, gặp các vận {', '.join(xau)} là xấu."
+        loi_van = LOI_VAN_DAC_BIET[f"chuyen_vuong_{hanh}"]
     else:
         tot = (sinh[hanh], hanh, ELEMENT_GENERATES[hanh])
         xau = (ELEMENT_CONTROLS[hanh], khac[hanh])
-        loi_van = ("Cách tòng vượng: gặp các vận ấn, tỉ, kiếp, thực thương là tốt, gặp các vận tài quan "
-                   "ngược lại với vượng khí của nó là xấu.")
+        loi_van = LOI_VAN_DAC_BIET["tong_vuong"]
     ten = TEN_CHUYEN_VUONG[hanh]
     return _ket("special", f"Cách {ten.lower()} ({hanh} độc vượng)", hanh,
                 next(h for h in tot if h != hanh), khac[hanh] if khac[hanh] in xau else xau[0], tot, xau, ds,
@@ -472,7 +505,7 @@ def nhan_cach_dac_biet(pillars: dict, danh_gia: dict) -> dict | None:
                 return _chuyen_vuong(hoa, ds_cv, [f"Cách hoá {hoa}"])
             return _ket("hoa", f"Cách hoá {hoa}", hoa, next(h for h in tot if h != hoa), xau[0], tot, xau, ds, 375,
                         f"Cách hóa {hoa}: Lấy {hoa} làm dụng thần.",
-                        f"Gặp các vận {', '.join(tot)} là tốt, gặp các vận {', '.join(xau)} là xấu.",
+                        LOI_VAN_DAC_BIET[f"hoa_{hoa}"],
                         f"{can_ngay} hợp {can[i]} hoá {hoa}, sinh tháng {thang} là lúc {hoa} đang vượng: "
                         f"cả lá đi theo hành {hoa}.",
                         [f"Cách {TEN_CHUYEN_VUONG[hoa].lower()}"] if la_cv else None)
@@ -507,7 +540,7 @@ def nhan_cach_dac_biet(pillars: dict, danh_gia: dict) -> dict | None:
             tot, xau = (nhom["thuc_thuong"], nhom["tai"]), (nhom["quan_sat"], nhom["an"], nhom["ti_kiep"])
             return _ket("tong", "Cách tòng tài", nhom["thuc_thuong"], nhom["tai"], nhom["an"], tot, xau, ds, 373,
                         "Cách tòng tài: Lấy thực thương sinh tài làm dụng thần.",
-                        "Cách tòng tài: Gặp các vận thực thương và tài vượng là tốt, gặp các vận quan sát, ấn kiếp là xấu.",
+                        LOI_VAN_DAC_BIET["tong_tai"],
                         f"Nhật chủ {can_ngay} không có gốc, cả lá nghiêng về tài ({nhom['tai']}): đi theo tài.")
     if lon_nhat == "quan_sat":
         ds = [khong_goc,
@@ -519,7 +552,7 @@ def nhan_cach_dac_biet(pillars: dict, danh_gia: dict) -> dict | None:
             tot, xau = (nhom["quan_sat"], nhom["tai"]), (nhom["an"], nhom["ti_kiep"])
             return _ket("tong", "Cách tòng sát", nhom["tai"], nhom["quan_sat"], nhom["an"], tot, xau, ds, 374,
                         "Cách tòng quan sát: Lấy tài làm dụng thần.",
-                        "Cách tòng sát: Gặp các vận quan sát là tốt, gặp các vận ấn, tỉ phù thân là xấu nhất.",
+                        LOI_VAN_DAC_BIET["tong_sat"],
                         f"Nhật chủ {can_ngay} không có gốc, cả lá nghiêng về quan sát ({nhom['quan_sat']}): đi theo quan sát.")
     if lon_nhat == "thuc_thuong":
         thang = chi[1]
@@ -540,6 +573,6 @@ def nhan_cach_dac_biet(pillars: dict, danh_gia: dict) -> dict | None:
             tot, xau = (nhom["thuc_thuong"], nhom["tai"]), (nhom["an"],)
             return _ket("tong", "Cách tòng nhi", nhom["thuc_thuong"], nhom["tai"], nhom["an"], tot, xau, ds, 374,
                         "Cách tòng nhi: Lấy thực thương làm dụng thần.",
-                        "Cách tòng nhi: Gặp các vận thực, thương, tài là tốt, gặp ấn vận là xấu. Gặp vận tỉ kiếp thì không có trở ngại gì.",
+                        LOI_VAN_DAC_BIET["tong_nhi"],
                         f"Cả lá nghiêng về thực thương ({nhom['thuc_thuong']}) rồi sinh tài: đi theo thực thương.")
     return None

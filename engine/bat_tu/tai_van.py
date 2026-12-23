@@ -1,14 +1,14 @@
 """Tài Vận (財運) — wealth analysis from Bát Tự chart.
 
 Paradigm (Iron Rule #4+6): Phân tích Tài Vận KHÔNG dự đoán "anh sẽ giàu năm X".
-Đọc **cấu trúc Tài tinh + Day Master balance + patterns kinh điển** → mô tả
+Đọc **cấu trúc Tài tinh + nhật chủ balance + patterns kinh điển** → mô tả
 XU HƯỚNG tài lộc + thời điểm thuận + cảnh báo phá tài.
 
 Source: Thiệu Vĩ Hoa & Trần Viên — Dự đoán theo Tứ trụ (Q. 4-6 về Tài + Lục Thân).
 
 3 nguyên tắc cốt yếu (từ Chương 3-4 sách):
 
-1. **Day Master vượng đủ gánh Tài** — DM weak + Tài vượng = "Tài đa thân nhược",
+1. **nhật chủ vượng đủ gánh Tài** — DM weak + Tài vượng = "Tài đa thân nhược",
    có tài cũng khó giữ. Cần Tỷ/Kiếp hoặc Ấn cứu thân trước.
 
 2. **Tài tinh cần được "sinh"** — Thực Thương sinh Tài là cấu hình PHÚ kinh điển.
@@ -39,13 +39,13 @@ from .thap_than import thap_than_of
 TAI_SOURCE_TRAITS: dict[str, dict[str, str]] = {
     "Chính Tài": {
         "essence": "Tài chính ỔN ĐỊNH — lương cứng, tích lũy bền vững, vợ chính (nam).",
-        "favorable": "Day Master vượng + Tài vượng → đại phú. Cần Thực Thương sinh Tài.",
-        "kỵ": "Kiếp Tài cướp đoạt. Day Master nhược không gánh nổi Tài.",
+        "favorable": "nhật chủ vượng + Tài vượng → đại phú. Cần Thực Thương sinh Tài.",
+        "kỵ": "Kiếp Tài cướp đoạt. nhật chủ nhược không gánh nổi Tài.",
         "career": "tài chính/kế toán, kinh doanh truyền thống, bất động sản cho thuê",
     },
     "Thiên Tài": {
         "essence": "Tài lộc BẤT NGỜ + đào hoa + đầu cơ. Cha (nam) + tài phụ.",
-        "favorable": "Day Master vượng → kinh doanh đa lĩnh vực, có sức hút thu hút khách.",
+        "favorable": "nhật chủ vượng → kinh doanh đa lĩnh vực, có sức hút thu hút khách.",
         "kỵ": "Tỉ Kiếp cướp Tài. Quá nhiều → tiền đến nhanh đi nhanh.",
         "career": "kinh doanh đa lĩnh vực, môi giới, đầu cơ, marketing có sức hút",
     },
@@ -93,23 +93,23 @@ def _map_tai_positions(pillars: dict, day_master: str) -> dict:
 
 
 def _dm_tai_balance(dm_tag: str, total_tai: int, dm_diff: float) -> dict:
-    """Đánh giá Day Master vs Tài balance — 4 trạng thái cốt yếu."""
+    """Đánh giá nhật chủ vs Tài balance — 4 trạng thái cốt yếu."""
     if dm_tag in ("strong", "balanced") and total_tai >= 2:
         return {
             "status": "ưu — Thân vượng Tài vượng",
             "polarity": "lành",
             "narrative": (
-                "Day Master VƯỢNG + Tài tinh VƯỢNG → cấu hình PHÚ. "
+                "nhật chủ VƯỢNG + Tài tinh VƯỢNG → cấu hình PHÚ. "
                 "Có khả năng 'gánh' Tài tốt. Cần Thực Thương sinh Tài để tài lộc bền vững."
             ),
-            "recommend": "Khởi nghiệp / kinh doanh / tích lũy. Day Master đủ sức chịu áp lực tài.",
+            "recommend": "Khởi nghiệp / kinh doanh / tích lũy. nhật chủ đủ sức chịu áp lực tài.",
         }
     if dm_tag in ("strong", "balanced") and total_tai < 2:
         return {
             "status": "trung — Thân vượng Tài nhược",
             "polarity": "trung tính",
             "narrative": (
-                "Day Master vượng + Tài tinh nhược → có sức nhưng thiếu nguồn tài. "
+                "nhật chủ vượng + Tài tinh nhược → có sức nhưng thiếu nguồn tài. "
                 "Cần Thực Thương sinh Tài hoặc Đại Vận tài vượng để kích hoạt."
             ),
             "recommend": "Bồi dưỡng kỹ năng tạo Tài (Thực Thương — sáng tạo + lao động). "
@@ -120,7 +120,7 @@ def _dm_tai_balance(dm_tag: str, total_tai: int, dm_diff: float) -> dict:
             "status": "hung — Tài đa thân nhược",
             "polarity": "cảnh báo cao",
             "narrative": (
-                "Day Master nhược + Tài tinh quá vượng → 'Tài đa thân nhược', "
+                "nhật chủ nhược + Tài tinh quá vượng → 'Tài đa thân nhược', "
                 "có tài cũng không gánh nổi. Khó giữ, dễ phá."
             ),
             "recommend": "Ưu tiên BỒI THÂN trước (Ấn + Tỷ/Kiếp). KHÔNG vội khởi nghiệp + "
@@ -131,7 +131,7 @@ def _dm_tai_balance(dm_tag: str, total_tai: int, dm_diff: float) -> dict:
             "status": "nhược — Cần cứu thân trước",
             "polarity": "trung tính",
             "narrative": (
-                "Day Master nhược + Tài tinh không nhiều → trước tiên bồi thân. "
+                "nhật chủ nhược + Tài tinh không nhiều → trước tiên bồi thân. "
                 "Đại Vận đi vào Ấn / Tỷ Kiếp → tích nội lực."
             ),
             "recommend": "Ưu tiên học vấn (Chính Ấn) + đối tác (Tỷ/Kiếp). "
@@ -177,8 +177,8 @@ def _detect_tai_patterns(thap_than_dist: dict, dm_tag: str) -> list[dict]:
                 "đầu tư rủi ro cao, hoặc cạnh tranh trực diện cướp khách. "
                 "Đặc biệt nguy hiểm khi Đại Vận Kiếp Tài vào."
             ),
-            "actionable": "Cẩn trọng partnership tài chính. Tránh cho mượn tiền nhóm bạn. "
-                          "Diversify, không bỏ trứng vào 1 giỏ.",
+            "actionable": "Cẩn trọng hùn vốn tài chính. Tránh cho mượn tiền nhóm bạn. "
+                          "Chia nhỏ, không bỏ trứng vào 1 giỏ.",
         })
 
     # Pattern 3: Quan-Tài hỗ trợ
@@ -213,7 +213,7 @@ def _detect_tai_patterns(thap_than_dist: dict, dm_tag: str) -> list[dict]:
             "name": "Tài đa thân nhược",
             "polarity": "cảnh báo cao — có tài không giữ được",
             "narrative": (
-                "Day Master yếu mà Tài tinh quá nhiều → có tiền cũng khó giữ, "
+                "nhật chủ yếu mà Tài tinh quá nhiều → có tiền cũng khó giữ, "
                 "dễ vướng nợ, đầu tư mất. Cần Tỷ/Kiếp hoặc Ấn cứu thân TRƯỚC."
             ),
             "actionable": "Hạn chế áp lực tài chính. Ưu tiên xây sức khỏe + đối tác + học vấn. "
@@ -226,7 +226,7 @@ def _detect_tai_patterns(thap_than_dist: dict, dm_tag: str) -> list[dict]:
             "name": "Thân vượng Tài nhược",
             "polarity": "trung tính — thiếu kích hoạt",
             "narrative": (
-                "Day Master vượng nhưng Tài tinh quá nhược → có sức nhưng thiếu nguồn tài. "
+                "nhật chủ vượng nhưng Tài tinh quá nhược → có sức nhưng thiếu nguồn tài. "
                 "Cần Đại Vận / Lưu Niên đi vào Tài + Thực Thương để kích hoạt."
             ),
             "actionable": "Bồi dưỡng Thực/Thương (sáng tạo, kỹ năng) để 'sinh' Tài. "
@@ -303,7 +303,7 @@ def _suggest_strategy(dm_tag: str, balance: dict, patterns: list[dict]) -> list[
     if "Thực Thương sinh Tài" in pattern_names:
         out.append("✦ Khai thác cấu hình Thực Thương sinh Tài: chọn nghề sáng tạo + thương mại.")
     if "Kiếp Tài đoạt Tài" in pattern_names:
-        out.append("⚠ Cẩn trọng partnership tài chính, tránh đầu tư nhóm bạn cùng giới.")
+        out.append("⚠ Cẩn trọng hùn vốn tài chính, tránh đầu tư nhóm bạn cùng giới.")
     if "Tài-Quan tương sinh" in pattern_names:
         out.append("✦ Quý + Phú kép — kết hợp công chức + side hustle, hoặc kinh doanh + danh tiếng.")
     if "Tài đoạt Ấn" in pattern_names:
@@ -398,7 +398,7 @@ def analyze_tai_van(bat_tu_state: dict) -> dict:
         "strategy": strategy,
         "closing": (
             "Tài lộc KHÔNG cố định bởi số mệnh. Lá số chỉ cho thấy CẤU HÌNH KHÍ tài "
-            "(tài tinh + Day Master + patterns) → bản đồ thuận-nghịch. "
+            "(tài tinh + nhật chủ + patterns) → bản đồ thuận-nghịch. "
             "Tri mệnh để chọn cách đi: khi nào tích, khi nào phá, khi nào đợi."
         ),
     }

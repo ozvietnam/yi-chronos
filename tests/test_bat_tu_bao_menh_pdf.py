@@ -30,7 +30,7 @@ def test_html_contains_all_sections():
         gender="nam",
     )
     expected_sections = [
-        "Luận Giải Tổng Hợp",
+        "Bài luận theo sách của Thiệu Vĩ Hoa",
         "Lưu Niên",
         "Hôn Nhân",
         "Sự Nghiệp",

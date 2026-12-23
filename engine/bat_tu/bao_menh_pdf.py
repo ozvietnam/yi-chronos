@@ -262,23 +262,21 @@ def _compose_cover(birth: str, gender: str, tu_tru: dict) -> str:
 
 def _compose_luan_giai_section(luan: dict) -> str:
     """Compose luận giải tổng hợp section."""
-    parts = ["<h2>I. Luận Giải Tổng Hợp</h2>"]
+    parts = ["<h2>I. Bài luận theo sách của Thiệu Vĩ Hoa</h2>"]
     parts.append(f'<div class="paradigm-note">{_render_md_bold(luan["paradigm_guard"])}</div>')
     parts.append(f'<p>{_render_md_bold(luan["overview"])}</p>')
 
     # Cường độ
     c = luan["cuong_do_nhat_chu"]
-    parts.append(f'<h3>Cường độ Nhật Chủ</h3>')
+    parts.append(f'<h3>Nhật chủ vượng hay nhược</h3>')
     parts.append(f'<p><span class="tag">{_safe_text(c["label"].upper())}</span> '
-                 f'Support {c["support_score"]} · Drain {c["drain_score"]} · Δ {c["diff"]:.1f}</p>')
+                 f'Phe mình {c["ty_le_phe_minh"]}% · mốc của sách 40%</p>')
     parts.append(f'<p>{_render_md_bold(c["narrative"])}</p>')
 
     # Ngũ hành
     n = luan["ngu_hanh_balance"]
-    parts.append(f'<h3>Ngũ Hành Balance</h3>')
+    parts.append(f'<h3>Ngũ hành theo số độ</h3>')
     parts.append(f'<p>{_render_md_bold(n["narrative"])}</p>')
-    if n.get("can_bo"):
-        parts.append(f'<p>🎯 <b>Cần Bổ</b>: {", ".join(n["can_bo"])}</p>')
 
     # Cách Cục
     cc = luan["cach_cuc_luan"]
@@ -289,53 +287,51 @@ def _compose_luan_giai_section(luan: dict) -> str:
     # Extreme pattern (nếu có)
     ext = luan.get("extreme_pattern_luan")
     if ext:
-        parts.append(f'<h3>{_safe_text(ext["type_label"])} — PARADIGM ĐẢO NGƯỢC</h3>')
+        parts.append(f'<h3>{_safe_text(ext["type_label"])}</h3>')
         parts.append(f'<div class="section-block warning">'
                      f'<p>{_render_md_bold(ext["narrative"])}</p></div>')
 
     # Dụng Thần
     dt = luan["dung_than_luan"]
-    parts.append(f'<h3>Dụng Thần — thuốc cứu mệnh</h3>')
+    parts.append(f'<h3>Dụng thần, hỉ thần, kỵ thần</h3>')
     parts.append(f'<p>{_render_md_bold(dt["narrative"])}</p>')
 
     # Thập Thần dominant
     tt = luan["thap_than_pattern"]
     if tt.get("profiles"):
-        parts.append(f'<h3>Thập Thần nổi bật</h3>')
+        parts.append(f'<h3>Mười thần lộ trên can</h3>')
         for p in tt["profiles"]:
-            parts.append(f'<h4>{_safe_text(p["name"])} (trọng số {p["weight"]:.0f})</h4>')
-            parts.append(f'<p><b>Tích cực</b>: {_safe_text(p["tich_cuc"])}</p>')
-            parts.append(f'<p><b>Tiêu cực</b>: {_safe_text(p["tieu_cuc"])}</p>')
-            parts.append(f'<p>{_render_md_bold(p["cong_nang"])}</p>')
+            parts.append(f'<h4>{_safe_text(p["name"])} ({_safe_text(", ".join(p["positions"]))})</h4>')
+            parts.append(f'<p>{_render_md_bold(p["narrative"])}</p>')
 
     # Favorable + warnings
     if luan.get("favorable_combinations"):
-        parts.append(f'<h3>Cấu hình thuận lợi</h3>')
+        parts.append(f'<h3>Tổ hợp mười thần sách khen</h3>')
         for fc in luan["favorable_combinations"]:
             parts.append(f'<div class="section-block favorable">'
                          f'<b>✦ {_safe_text(fc["name"])}</b><br>{_safe_text(fc["narrative"])}</div>')
     if luan.get("warnings"):
-        parts.append(f'<h3>Cảnh báo</h3>')
+        parts.append(f'<h3>Tổ hợp mười thần sách dặn dè chừng</h3>')
         for w in luan["warnings"]:
             parts.append(f'<div class="section-block warning">'
                          f'<b>⚠ {_safe_text(w["name"])}</b><br>{_safe_text(w["narrative"])}</div>')
 
     # Đại Vận current
     dv = luan["dai_van_current"]
-    parts.append(f'<h3>Đại Vận hiện tại</h3>')
+    parts.append(f'<h3>Đại vận đang đi</h3>')
     parts.append(f'<p>{_render_md_bold(dv["narrative"])}</p>')
 
     # Bổ Hướng
     bh = luan["bo_huong"]
-    parts.append(f'<h3>🎯 Bổ Hướng (actionable)</h3>')
+    parts.append(f'<h3>Bổ theo dụng thần</h3>')
     parts.append(f'<p>{_render_md_bold(bh["narrative"])}</p>')
     if bh.get("recommend"):
         parts.append('<table><tr><th>Loại</th><th>Hành</th><th>Nghề</th><th>Màu</th><th>Phương</th></tr>')
         for key, rec in bh["recommend"].items():
             parts.append(
-                f'<tr><td>{"★ Dụng" if key=="dung" else "Hỷ"}</td>'
-                f'<td>{_safe_text(rec["element"].title())}</td>'
-                f'<td>{_safe_text(", ".join(rec["nghe_nghiep"][:3]))}</td>'
+                f'<tr><td>{"★ Dụng thần" if key=="dung" else "Hỉ thần"}</td>'
+                f'<td>{_safe_text(rec["element"])}</td>'
+                f'<td>{_safe_text(", ".join(rec["nghe_nghiep"]))}</td>'
                 f'<td>{_safe_text(", ".join(rec["mau_sac"]))}</td>'
                 f'<td>{_safe_text(", ".join(rec["phuong_vi"]))}</td></tr>'
             )

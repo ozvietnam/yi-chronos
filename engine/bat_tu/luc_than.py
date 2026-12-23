@@ -108,7 +108,7 @@ LUC_THAN_TRAITS: dict[str, dict] = {
         "strong": "Chính Tài là vợ chính — vợ ổn định, biết chăm nom tài chính. "
                   "Chính Tài ở Trụ Ngày chi: vợ hợp tính nết bản thân.",
         "weak": "Chính Tài nhược: hôn nhân muộn, hoặc vợ ít có sức ảnh hưởng. "
-                "Day Master nhược + Tài vượng: không gánh nổi → vợ áp đảo.",
+                "nhật chủ nhược + Tài vượng: không gánh nổi → vợ áp đảo.",
         "afflicted": "Chính Tài bị Kiếp Tài đoạt: vợ bị kẻ khác cướp, hoặc hôn nhân đổ vỡ.",
     },
     "Vợ lẽ / tình cảm phụ": {
@@ -211,7 +211,7 @@ def _detect_afflictions(luc_than_name: str, thap_than_dist: dict,
     if luc_than_name == "Vợ chính" and has("Chính Tài") and has("Kiếp Tài"):
         out.append("Kiếp Tài đoạt Chính Tài → vợ bị cản trở / hôn nhân biến động.")
     if luc_than_name == "Chồng" and has("Chính Quan") and has("Thương Quan"):
-        out.append("Thương Quan kiến Chính Quan → khắc chồng (Nữ), nhất là khi Day Master nhược.")
+        out.append("Thương Quan kiến Chính Quan → khắc chồng (Nữ), nhất là khi nhật chủ nhược.")
     # Sát quá mạnh
     if luc_than_name == "Tình cảm phụ / kẻ cường":
         sat_count = visible.get("Thất Sát", 0) + hidden.get("Thất Sát", 0)

@@ -1044,13 +1044,13 @@ function formatSolarDateTime(iso) {
     <div v-if="batTuData" class="luan-giai-trigger">
       <button v-if="!luanGiaiData" class="apply-btn lg-trigger-btn"
         @click="loadLuanGiai" :disabled="luanGiaiLoading">
-        {{ luanGiaiLoading ? "Đang luận giải tổng hợp..." : "📜 Luận Giải Tổng Hợp (Thiệu Vĩ Hoa)" }}
+        {{ luanGiaiLoading ? "Đang ghép bài luận..." : "📜 Bài luận theo sách Thiệu Vĩ Hoa" }}
       </button>
       <p v-if="luanGiaiError" class="status-message error">{{ luanGiaiError }}</p>
     </div>
 
     <template v-if="luanGiaiData">
-      <h4 class="section-h lg-h">📜 Luận Giải Tổng Hợp — paradigm Thiệu Vĩ Hoa</h4>
+      <h4 class="section-h lg-h">📜 Bài luận theo sách của Thiệu Vĩ Hoa</h4>
       <p class="lg-paradigm">{{ luanGiaiData.paradigm_guard }}</p>
 
       <!-- Overview -->
@@ -1058,28 +1058,23 @@ function formatSolarDateTime(iso) {
 
       <!-- Cường độ Nhật Chủ -->
       <div class="lg-block">
-        <h5 class="lg-section-title">⚖ Cường độ Nhật Chủ</h5>
+        <h5 class="lg-section-title">⚖ Nhật chủ vượng hay nhược</h5>
         <div class="lg-strength-row" :data-tag="luanGiaiData.cuong_do_nhat_chu.tag">
           <span class="lg-tag">{{ luanGiaiData.cuong_do_nhat_chu.label }}</span>
-          <small>Support {{ luanGiaiData.cuong_do_nhat_chu.support_score }} ·
-            Drain {{ luanGiaiData.cuong_do_nhat_chu.drain_score }} ·
-            Δ {{ luanGiaiData.cuong_do_nhat_chu.diff.toFixed(1) }}</small>
+          <small>Phe mình {{ luanGiaiData.cuong_do_nhat_chu.ty_le_phe_minh }}% · mốc của sách 40%</small>
         </div>
         <p v-html="renderMd(luanGiaiData.cuong_do_nhat_chu.narrative)"></p>
       </div>
 
       <!-- Ngũ Hành Balance -->
       <div class="lg-block">
-        <h5 class="lg-section-title">🌳🔥🌍⚒️💧 Ngũ Hành Balance</h5>
+        <h5 class="lg-section-title">🌳🔥🌍⚒️💧 Ngũ hành theo số độ</h5>
         <p v-html="renderMd(luanGiaiData.ngu_hanh_balance.narrative)"></p>
-        <p v-if="luanGiaiData.ngu_hanh_balance.can_bo?.length" class="lg-can-bo">
-          🎯 <b>Cần BỔ</b>: {{ luanGiaiData.ngu_hanh_balance.can_bo.join(", ") }}
-        </p>
       </div>
 
       <!-- Cách Cục -->
       <div v-if="luanGiaiData.cach_cuc_luan.present" class="lg-block lg-cach-cuc">
-        <h5 class="lg-section-title">🎴 Cách Cục</h5>
+        <h5 class="lg-section-title">🎴 Cách cục</h5>
         <p v-html="renderMd(luanGiaiData.cach_cuc_luan.narrative)"></p>
       </div>
 
@@ -1087,40 +1082,42 @@ function formatSolarDateTime(iso) {
       <div v-if="luanGiaiData.extreme_pattern_luan" class="lg-block lg-extreme"
         :data-type="luanGiaiData.extreme_pattern_luan.type">
         <h5 class="lg-section-title">
-          {{ luanGiaiData.extreme_pattern_luan.type_label }} — paradigm ĐẢO NGƯỢC
+          {{ luanGiaiData.extreme_pattern_luan.type_label }}
         </h5>
         <p v-html="renderMd(luanGiaiData.extreme_pattern_luan.narrative)"></p>
         <div class="lg-extreme-trio">
           <span class="lg-ext-cell lg-ext-dung">★ Dụng: <b>{{ luanGiaiData.extreme_pattern_luan.dung_than_element.toUpperCase() }}</b></span>
-          <span class="lg-ext-cell lg-ext-hy">Hỷ: <b>{{ luanGiaiData.extreme_pattern_luan.hy_than_element.toUpperCase() }}</b></span>
+          <span class="lg-ext-cell lg-ext-hy">Hỉ: <b>{{ luanGiaiData.extreme_pattern_luan.hy_than_element.toUpperCase() }}</b></span>
           <span class="lg-ext-cell lg-ext-ky">⚠ Kỵ: <b>{{ luanGiaiData.extreme_pattern_luan.ky_than_element.toUpperCase() }}</b></span>
         </div>
-        <small class="lg-ext-conf">Confidence: {{ luanGiaiData.extreme_pattern_luan.confidence }} · {{ luanGiaiData.extreme_pattern_luan.notes }}</small>
+        <small class="lg-ext-conf">{{ luanGiaiData.extreme_pattern_luan.nguon }}. {{ luanGiaiData.extreme_pattern_luan.notes }}</small>
       </div>
 
       <!-- Dụng Thần -->
       <div class="lg-block lg-dung-than">
-        <h5 class="lg-section-title">★ Dụng Thần — thuốc cứu mệnh</h5>
+        <h5 class="lg-section-title">★ Dụng thần, hỉ thần, kỵ thần</h5>
         <p v-html="renderMd(luanGiaiData.dung_than_luan.narrative)"></p>
       </div>
 
       <!-- Thập Thần dominant -->
       <div v-if="luanGiaiData.thap_than_pattern.profiles?.length" class="lg-block">
-        <h5 class="lg-section-title">🌟 Thập Thần nổi bật — tâm tính + công năng</h5>
+        <h5 class="lg-section-title">🌟 Mười thần lộ trên can: tâm tính và công năng</h5>
+        <p class="lg-loi-dan">Sách: {{ luanGiaiData.thap_than_pattern.loi_dan }}</p>
         <article v-for="p in luanGiaiData.thap_than_pattern.profiles" :key="p.name" class="lg-tt-profile">
           <header>
             <strong class="wiki-link" @click="openConcept(p.name)">{{ p.name }}</strong>
-            <span class="lg-tt-weight">trọng số {{ p.weight.toFixed(0) }}</span>
+            <span class="lg-tt-weight">{{ p.positions.join(", ") }} · {{ Math.round(p.weight) }} độ</span>
           </header>
-          <p><b>Tích cực</b>: {{ p.tich_cuc }}</p>
-          <p><b>Tiêu cực</b>: {{ p.tieu_cuc }}</p>
+          <p><b>Sách kê các việc thần này đại biểu</b>: «{{ p.dai_bieu }}»</p>
+          <p><b>Tâm tính sách ghi</b>: «{{ p.tich_cuc }}»<template v-if="p.tieu_cuc">; mặt dễ lệch: «{{ p.tieu_cuc }}»</template> (tr. {{ p.trang }})</p>
           <p class="lg-tt-cong-nang" v-html="renderMd(p.cong_nang)"></p>
+          <p v-if="p.pha_thi_lap" class="lg-tt-cong-nang">{{ p.pha_thi_lap }}</p>
         </article>
       </div>
 
       <!-- Favorable combinations -->
       <div v-if="luanGiaiData.favorable_combinations?.length" class="lg-block lg-favorable">
-        <h5 class="lg-section-title">✦ Cấu hình thuận lợi (cổ điển)</h5>
+        <h5 class="lg-section-title">✦ Tổ hợp mười thần sách khen</h5>
         <article v-for="fc in luanGiaiData.favorable_combinations" :key="fc.name" class="lg-fc">
           <strong>✦ {{ fc.name }}</strong>
           <p>{{ fc.narrative }}</p>
@@ -1129,28 +1126,22 @@ function formatSolarDateTime(iso) {
 
       <!-- Warnings -->
       <div v-if="luanGiaiData.warnings?.length" class="lg-block lg-warnings">
-        <h5 class="lg-section-title">⚠ Cảnh báo (cấu hình cần đề phòng)</h5>
+        <h5 class="lg-section-title">⚠ Tổ hợp mười thần sách dặn dè chừng</h5>
         <article v-for="w in luanGiaiData.warnings" :key="w.name" class="lg-warn">
           <strong>⚠ {{ w.name }}</strong>
           <p>{{ w.narrative }}</p>
         </article>
       </div>
 
-      <!-- Thông quan -->
-      <div v-if="luanGiaiData.thong_quan" class="lg-block lg-thong-quan">
-        <h5 class="lg-section-title">🌉 Thông Quan</h5>
-        <p v-html="renderMd(luanGiaiData.thong_quan.narrative)"></p>
-      </div>
-
       <!-- Trường Sinh -->
       <div class="lg-block">
-        <h5 class="lg-section-title">⏳ Vòng Trường Sinh — sức sống tổng thể</h5>
+        <h5 class="lg-section-title">⏳ Vòng trường sinh của can ngày</h5>
         <p v-html="renderMd(luanGiaiData.truong_sinh_luan.narrative)"></p>
       </div>
 
       <!-- Thần Sát Highlights -->
       <div v-if="luanGiaiData.than_sat_highlights.present" class="lg-block">
-        <h5 class="lg-section-title">✨ Thần Sát nổi bật</h5>
+        <h5 class="lg-section-title">✨ Thần sát</h5>
         <p v-html="renderMd(luanGiaiData.than_sat_highlights.narrative)"></p>
         <ul class="lg-stars">
           <li v-for="s in luanGiaiData.than_sat_highlights.highlights" :key="s.name"
@@ -1164,23 +1155,23 @@ function formatSolarDateTime(iso) {
 
       <!-- Đại Vận hiện tại -->
       <div class="lg-block lg-dv-current">
-        <h5 class="lg-section-title">🌀 Đại Vận hiện tại</h5>
+        <h5 class="lg-section-title">🌀 Đại vận đang đi</h5>
         <p v-html="renderMd(luanGiaiData.dai_van_current.narrative)"></p>
       </div>
 
       <!-- Bổ hướng (actionable) -->
       <div class="lg-block lg-bo-huong">
-        <h5 class="lg-section-title">🎯 Bổ Hướng — chìa khóa vàng (actionable)</h5>
+        <h5 class="lg-section-title">🎯 Bổ theo dụng thần</h5>
         <p v-html="renderMd(luanGiaiData.bo_huong.narrative)"></p>
         <div class="lg-bo-grid">
           <article v-for="(rec, key) in luanGiaiData.bo_huong.recommend" :key="key" class="lg-bo-cell"
             :data-role="key">
             <header>
-              <strong>{{ key === 'dung' ? '★ Dụng Thần' : 'Hỷ Thần' }}: {{ rec.element.toUpperCase() }}</strong>
+              <strong>{{ key === 'dung' ? '★ Dụng thần' : 'Hỉ thần' }}: {{ rec.element }}</strong>
             </header>
             <div class="lg-bo-cat">
               <small>💼 Nghề</small>
-              <span>{{ rec.nghe_nghiep.slice(0, 5).join(" · ") }}{{ rec.nghe_nghiep.length > 5 ? '...' : '' }}</span>
+              <span>{{ rec.nghe_nghiep.join(" · ") }}</span>
             </div>
             <div class="lg-bo-cat">
               <small>🎨 Màu</small>
@@ -1190,17 +1181,16 @@ function formatSolarDateTime(iso) {
               <small>🧭 Phương</small>
               <span>{{ rec.phuong_vi.join(" · ") }}</span>
             </div>
-            <div class="lg-bo-cat">
-              <small>🍲 Ẩm thực</small>
-              <span>{{ rec.am_thuc.join(" · ") }}</span>
-            </div>
+            <details class="ts-sach">
+              <summary>Nguyên văn sách · tr. {{ rec.trang }}</summary>
+              <p class="ts-cach-tra">«{{ rec.loi_sach }}»</p>
+            </details>
           </article>
         </div>
         <div v-if="luanGiaiData.bo_huong.tranh" class="lg-bo-tranh">
-          <strong>⚠ Tránh (Kỵ Thần: {{ luanGiaiData.bo_huong.tranh.element.toUpperCase() }})</strong>
-          — không phải tránh hoàn toàn, mà giảm liều lượng.
-          Phương: {{ luanGiaiData.bo_huong.tranh.phuong_vi.join(", ") }}.
-          Màu: {{ luanGiaiData.bo_huong.tranh.mau_sac.join(", ") }}.
+          <strong>Kỵ thần: {{ luanGiaiData.bo_huong.tranh.element }}</strong>.
+          Phương sách xếp vào hành này: {{ luanGiaiData.bo_huong.tranh.phuong_vi.join(", ") }};
+          màu: {{ luanGiaiData.bo_huong.tranh.mau_sac.join(", ") }}.
         </div>
       </div>
 
@@ -4026,6 +4016,7 @@ function formatSolarDateTime(iso) {
 }
 .ts-nguon { font-style: italic; }
 .ts-sach { margin-top: 6px; }
+.lg-loi-dan { font-size: 0.92em; font-style: italic; opacity: 0.85; margin: 2px 0 8px; }
 .dv-buoc { margin: 6px 0 6px 18px; padding: 0; font-size: 0.92em; line-height: 1.55; color: var(--read-fg-soft, inherit); }
 .dv-buoc li { margin-bottom: 4px; }
 .ts-sach summary {

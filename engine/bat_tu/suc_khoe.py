@@ -15,7 +15,7 @@ Source: Thiệu Vĩ Hoa Q1 ch.1 ("Trung y + chiêm bốc cùng paradigm âm dư�
 Algorithm:
 1. Ngũ hành count → identify thừa/thiếu
 2. Map thừa/thiếu → tạng phủ + symptoms tiềm ẩn
-3. Day Master strength → tinh khí thần overall
+3. nhật chủ strength → tinh khí thần overall
 4. Đại Vận → cảnh báo tạng phủ khi vào Kỵ element
 5. Dietary recommendations theo Dụng Thần (5 flavors + 5 colors)
 6. Lifestyle recommendations theo cấu hình
@@ -253,25 +253,25 @@ def _dai_van_health_warnings(dai_van_cycles: list[dict],
 
 
 def _day_master_constitution(dm_tag: str, dm_element: str) -> dict:
-    """Tinh khí thần overall theo Day Master strength + element."""
+    """Tinh khí thần overall theo nhật chủ strength + element."""
     tp = ELEMENT_TANG_PHU[dm_element]
     if dm_tag == "strong":
         narrative = (
-            f"Day Master {dm_element.title()} VƯỢNG → tinh khí thần dồi dào, "
+            f"nhật chủ {dm_element.title()} VƯỢNG → tinh khí thần dồi dào, "
             f"sức bền tốt. Tạng chủ ({tp['tang']}) hoạt động mạnh. "
             f"Cảnh báo: nếu vượng quá → cần tiết khí ra (tập thể thao, "
             f"sáng tạo) để tránh nội nhiệt."
         )
     elif dm_tag == "weak":
         narrative = (
-            f"Day Master {dm_element.title()} NHƯỢC → tinh khí thần thiếu hụt, "
+            f"nhật chủ {dm_element.title()} NHƯỢC → tinh khí thần thiếu hụt, "
             f"dễ mệt mỏi. Tạng chủ ({tp['tang']}) yếu. "
             f"Bồi dưỡng: nghỉ ngơi đủ, dinh dưỡng đủ chất {tp['vi']}, "
             f"tránh stress kéo dài."
         )
     else:
         narrative = (
-            f"Day Master {dm_element.title()} TRUNG HÒA → tinh khí thần "
+            f"nhật chủ {dm_element.title()} TRUNG HÒA → tinh khí thần "
             f"cân bằng. Tạng chủ ({tp['tang']}) ổn định. Duy trì lối sống "
             f"điều độ, tránh extremes."
         )
@@ -338,7 +338,7 @@ def _lifestyle_recommendations(imbalance: dict, dm_element: str) -> str:
     if not points:
         rec = LIFESTYLE_RECOMMENDATIONS.get(dm_element, "")
         if rec:
-            points.append(f"(Day Master {dm_element.title()}) {rec}")
+            points.append(f"(nhật chủ {dm_element.title()}) {rec}")
     return " ".join(points) if points else "Lối sống điều độ, ngủ đủ, ăn đúng giờ, vận động nhẹ hằng ngày."
 
 
