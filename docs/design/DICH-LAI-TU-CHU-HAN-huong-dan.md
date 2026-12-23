@@ -141,6 +141,13 @@ Luật chung ở trên vẫn áp. Phần này chỉ thêm cách đọc riêng c�
 梁 Thiên Lương · 破 Phá Quân · 昌 Văn Xương · 曲 Văn Khúc · 左, 右 (辅, 弼) Tả Phù, Hữu Bật · 魁, 钺 Thiên Khôi, Thiên Việt ·
 禄 Lộc Tồn hoặc Hóa Lộc (theo mạch; không rõ thì để «Lộc») · 马 Thiên Mã · 羊 (羊刃) Kình Dương · 陀 (罗) Đà La ·
 火 Hỏa Tinh · 铃 Linh Tinh · 空, 劫 Thiên Không, Địa Kiếp · 伤, 使 Thiên Thương, Thiên Sứ · 科, 权, 禄, 忌 bốn Hóa.
+
+«Toàn Thư» gọi 天空 là sao kẹp cùng 地劫 theo giờ sinh, tức **Địa Không** của sách Việt, không phải Thiên Không theo chi năm. Dịch giữ chữ
+"Thiên Không" như in, và ghi chú một lần ở đầu mục.
+
+**Đối chiếu bản in khác trước khi nhờ người soát.** Cuốn nào có hai bản trong thư viện (xem `data/yi_publishing/doc_gg/`) thì so từng chữ
+trước: lỗi in của mỗi bản khác nhau nên bản kia phân xử được. Chữ Hán giữ như bản đang dịch in, lời Việt theo chữ đã phân xử, ghi vào bảng dị
+bản (mẫu: `data/tu_vi/di_ban_toan_thu.json`). Các cặp hay lẫn: 戊/戌, 申/甲, 福/祸, 陷/限, 机/无.
 Chuỗi dài thì viết gọn được: «Kình, Đà, Hỏa, Linh, Không, Kiếp».
 
 **Sách gọi sao bằng khí hóa; giữ chữ và mở ngoặc tên sao khi mạch cho biết chắc.** 帝 đế (Tử Vi) · 善 thiện (Thiên Cơ) ·
