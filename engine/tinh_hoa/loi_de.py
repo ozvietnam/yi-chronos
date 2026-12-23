@@ -87,7 +87,8 @@ CON_NGHE = re.compile(r"(?<!\w)(chủ về|đồng độ|hội hợp|tam hợp|m
 # Chữ bản in gõ sai, thấy nhiều lần trong kho; nguyên văn mở ra vẫn giữ như bản in.
 IN_SAI = {"Thiên Tường": "Thiên Tướng", "Linh Tỉnh": "Linh Tinh", "Hỏa Tỉnh": "Hỏa Tinh", "Hóa Quyển": "Hóa Quyền",
           "Hóa Kị": "Hóa Kỵ", "Hoá Kỵ": "Hóa Kỵ", "Hóa Kỷ": "Hóa Kỵ", "chính điệu": "chính diệu", "đông độ": "đồng độ", "đồng đô": "đồng độ", "đổng độ": "đồng độ", "sát tính": "sát tinh", "cát tính": "cát tinh",
-          "Tài Ất giáp ấn": "Tài Ấm giáp ấn", "Vương Đình " + "Chỉ": "Vương Đình Chi", "Vương Đình " + "Chị": "Vương Đình Chi"}
+          "Tài Ất giáp ấn": "Tài Ấm giáp ấn", "Tử Vị": "Tử Vi", "Hỏa Tình": "Hỏa Tinh", "Hỏa Tượng": "Hỏa Tinh",
+          "Có nhân nói": "Cổ nhân nói", "đính tới": "dính tới", "tạp điệu": "tạp diệu", "Vương Đình " + "Chỉ": "Vương Đình Chi", "Vương Đình " + "Chị": "Vương Đình Chi"}
 _IN_SAI_RE = re.compile(r"(?<!\w)(" + "|".join(IN_SAI) + r")(?!\w)")
 _TEN = sorted({*STAR_VI.values(), *PALACE_VI.values(), "Tả Phụ", "Nguyệt Đức", "Thiên Nguyệt", "Âm Dương", "Dương Nhận", "Hình Tinh"}, key=len, reverse=True)
 _TEN_RE = re.compile(r"(?<!\w)(" + "|".join(map(re.escape, _TEN)) + r")(?!\w)")
@@ -132,6 +133,7 @@ def de_doc(cau: str) -> str:
     """Câu sách với chữ nghề đã đổi thành lời thường. Không thêm, không bớt ý."""
     chu = " ".join(_nfc(cau).replace("**", "").split())
     chu = re.sub(r"(?<!\w)Kinh Dương(?! Minh)(?!\w)", "Kình Dương", chu)   # "Kinh Dương Minh" là đường kinh trong y học
+    chu = re.sub(r"(?<!quấy )(?<!\w)nhiễu(?!\w| loạn)", "nhiều", re.sub(r"(?<!\w)tính thần(?!\w| kinh)", "tinh thần", chu))   # lỗi quét chữ
     chu = _mo_ten(_IN_SAI_RE.sub(lambda m: IN_SAI[m.group(1)], chu))
     for r, thay in BANG:
         chu = r.sub(lambda m, t=thay: t[0].upper() + t[1:] if m.group(0)[:1].isupper() and (m.start() == 0 or m.string[:m.start()].rstrip()[-1:] in ".!?") else t, chu)

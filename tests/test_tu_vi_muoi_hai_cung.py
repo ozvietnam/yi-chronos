@@ -172,3 +172,9 @@ def test_cach_cuc_trang_luan_lay_theo_sach():
     assert "dao_hoa_pham_chu" not in ten and "hinh_ky_giap_an" in ten and "tai_am_giap_an" not in ten
     # Không có kết quả đọc theo sách thì im, không quay về luật cũ
     assert not {c["slug"] for c in N.match_named_cach_cucs(build_la_so_input(la, "nam"))} & set(N.THEO_SACH)
+
+
+def test_sua_loi_quet_chu_ma_khong_sua_oan():
+    from engine.tinh_hoa.loi_de import de_doc
+    assert de_doc("Tử Vị có tính thần trách nhiệm, sinh nhiễu con trai.") == "Tử Vi có tinh thần trách nhiệm, sinh nhiều con trai."
+    assert "tính thần kinh" in de_doc("Bệnh thường có tính thần kinh.") and "quấy nhiễu" in de_doc("Hay bị quấy nhiễu.")
