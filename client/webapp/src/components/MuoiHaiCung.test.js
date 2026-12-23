@@ -1,0 +1,66 @@
+import { afterEach, describe, expect, it } from 'vitest'
+import { createApp, h, nextTick, reactive } from 'vue'
+import MuoiHaiCung from './MuoiHaiCung.vue'
+
+const cau = (i, them = {}) => ({
+  loi: `Lời thường số ${i}.`, nguyen_van: `Nguyên văn ${i}`, nguon: [`Trung Châu, trang ${i}`], sao: 'Thiên Tướng',
+  rieng: false, chua_chac: '', la_loi_sach: true, atom_id: i, ...them,
+})
+const cung = (them = {}) => ({
+  cung: 'menh', ten: 'Mệnh', noi_ve: 'tính cách', sao: ['Thiên Tướng'], muon_sao: false, nhac: '', hien: 5,
+  tu_soi: 'Mình dựa vào điều gì?', cau: [1, 2, 3, 4, 5, 6, 7].map(i => cau(i)), khac: [], ...them,
+})
+
+let app
+function dung(ds) {
+  const props = reactive({ cung: ds })
+  const el = document.createElement('div')
+  app = createApp({ render: () => h(MuoiHaiCung, props) })
+  app.mount(el)
+  return { el, props }
+}
+afterEach(() => app?.unmount())
+
+describe('Mười hai cung', () => {
+  it('mở sẵn cung đầu, hiện vài câu rồi mới cho xem thêm; nguyên văn mở ra được', async () => {
+    const { el } = dung([cung(), cung({ cung: 'phu_the', ten: 'Phu Thê' })])
+    const [mot, hai] = el.querySelectorAll('.mhc-cung')
+    expect(mot.open).toBe(true)
+    expect(hai.open).toBe(false)
+    expect(mot.querySelectorAll('li')).toHaveLength(5)
+    expect(mot.textContent).toContain('Nguyên văn 1')
+    mot.querySelector('.mhc-them').click()
+    await nextTick()
+    expect(mot.querySelectorAll('li')).toHaveLength(7)
+  })
+
+  it('đổi lá số thì thu gọn lại như lúc đầu', async () => {
+    const { el, props } = dung([cung()])
+    el.querySelector('.mhc-them').click()
+    await nextTick()
+    props.cung = [cung()]
+    await nextTick()
+    await nextTick()
+    expect(el.querySelectorAll('li')).toHaveLength(5)
+  })
+
+  it('câu để riêng có nói lý do, câu chưa chắc có ghi chú, câu riêng của lá có nhãn', () => {
+    const { el } = dung([cung({
+      cau: [cau(1, { rieng: true }), cau(2, { chua_chac: 'thiếu một sao' })],
+      khac: [{ vi: 'benh_nang', nguyen_van: 'Lời cổ về bệnh nặng', nguon: 'Hàm Số, trang 9', atom_id: 9 }],
+    })])
+    expect(el.textContent).toContain('đúng thế sao của lá này')
+    expect(el.textContent).toContain('Máy chưa chắc câu này hợp lá: thiếu một sao')
+    expect(el.textContent).toContain('không phải chẩn đoán')
+    expect(el.textContent).toContain('Lời cổ về bệnh nặng')
+  })
+
+  it('chữ trong sách hiện như chữ, không thành thẻ', () => {
+    const { el } = dung([cung({ cau: [cau(1, { loi: '<img src=x onerror=alert(1)>' })] })])
+    expect(el.querySelector('img')).toBeNull()
+  })
+
+  it('chưa có dữ liệu thì không hiện khung trống', () => {
+    expect(dung([]).el.querySelector('section')).toBeNull()
+  })
+})

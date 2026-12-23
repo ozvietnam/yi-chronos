@@ -65,7 +65,7 @@ def main():
         "# ATOMS REVIEW — CUNG MỆNH v2 (sub-agent bám sách)",
         "",
         "**Ngày**: 2026-06-09",
-        "**Sách**: Trung Châu Tử Vi Đẩu Số Q2 (Vương Đình Chỉ)",
+        "**Sách**: Trung Châu Tử Vi Đẩu Số Q2 (Vương Đình Chi)",
         "**Quy trình**: 7 sub-agents parallel đọc text → JSON → ingest DB",
         "**Quality**: `viet_thuan` 100% PARAPHRASE source_quote, `nguyen_ly`/`vi_du` NULL nếu sách không nói",
         "",

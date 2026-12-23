@@ -11,7 +11,7 @@ tại, Thái Dương/Thái Âm miếu hãm" bằng panel RENDER THỰC với dat
 4. thai_duong_thai_am — miếu/hãm + ý nghĩa (nam mệnh: Thái Âm = vợ;
                           nữ mệnh: Thái Dương = chồng)
 
-Source: Trung Châu Tử Vi Đẩu Số 2 (Vương Đình Chỉ) §5.3 + Quyển 4 phụ lục
+Source: Trung Châu Tử Vi Đẩu Số 2 (Vương Đình Chi) §5.3 + Quyển 4 phụ lục
 """
 from __future__ import annotations
 from datetime import date

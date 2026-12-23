@@ -75,8 +75,9 @@ def _cach_per_cung(la_so: dict, cachs: list[dict]) -> dict:
         for s in d["sao"]:
             star_to_cung[s] = cung
     out = {}
+    cung_than = next((p["name"] for p in la_so["palaces"] if p["branch_index"] == la_so.get("than_index")), "Mệnh")
     for c in cachs:
-        cungs = set()
+        cungs = {cung_than if c["o_cung"] == "Thân" else "Mệnh"} if c.get("o_cung") else set()   # cách theo sách: xét từ Mệnh hoặc Thân
         for rule in (c.get("match_rule") or []):
             for key in ("stars", "any_of"):
                 for s in (rule.get(key) or []):
@@ -138,7 +139,7 @@ def doc_la_so_tien_trinh(birth_datetime_local: str, gender: str,
                                           province=province) if province else \
          from_birth.cast_la_so_from_birth(birth_datetime_local=birth_datetime_local, gender=gender)
     inp = la_so_input_builder.build_la_so_input(la, gender, birth_year=by)
-    cachs = cach_cuc_named.match_named_cach_cucs(inp) or []
+    cachs = [c for c in cach_cuc_named.match_named_cach_cucs(inp, cach_cuc_named.cach_theo_sach(la)) if not c.get("bi_pha")]
 
     spc = _stars_per_cung(la)
     spc_by_idx = {}
@@ -209,7 +210,7 @@ def doc_mot_cung(birth_datetime_local: str, gender: str, cung_name: str,
         return {"ok": False, "error": f"cung không hợp lệ: {cung_name}",
                 "cung_hop_le": sorted(spc.keys())}
     inp = la_so_input_builder.build_la_so_input(la, gender, birth_year=by)
-    cachs = cach_cuc_named.match_named_cach_cucs(inp) or []
+    cachs = [c for c in cach_cuc_named.match_named_cach_cucs(inp, cach_cuc_named.cach_theo_sach(la)) if not c.get("bi_pha")]
     spc_by_idx = {p["branch_index"]: {"name": p["name"], "sao": spc[p["name"]]["sao"]}
                   for p in la["palaces"]}
     cach_map = _cach_per_cung(la, cachs)

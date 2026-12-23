@@ -227,7 +227,7 @@ def luan_so_doi(*, person_a: dict, person_b: dict) -> dict[str, Any]:
     cheo_parts = [c["reading"] for c in (cheo_ab, cheo_ba) if c]
     tv_reading = " ⇄ ".join(cheo_parts) if cheo_parts else _phu_the_reading(tv_a, tv_b)
     tv_dir = _dir_phu_the(tv_a, tv_b)
-    tv_src = [("Tử Vi Bắc phái Trung Châu (Vương Đình Chỉ) — chiêm Phu Thê v4 + "
+    tv_src = [("Tử Vi Bắc phái Trung Châu (Vương Đình Chi) — chiêm Phu Thê v4 + "
                "kho chân dung chính tinh (dùng chung món Duyên)")] if cheo_parts else []
 
     # ── factors + score + recommendations (spec AppChat 3.3) ─────────────────────

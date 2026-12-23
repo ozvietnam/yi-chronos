@@ -1,6 +1,6 @@
 <template>
   <div class="tu-vi-3layer-panel">
-    <h2>🌌 Luận giải Tử Vi 3-Layer × 4 hệ phái</h2>
+    <h2>🌌 Luận giải Tử Vi theo sách</h2>
 
     <div v-if="loading" class="loading">Đang luận giải lá số...</div>
 
@@ -9,27 +9,30 @@
     <div v-else-if="result">
       <!-- Lớp 1: Chuyện về anh — bài luận mượt là MẶC ĐỊNH (tự chạy) -->
       <section class="lop-1">
-        <h3>💬 Chuyện về anh
+        <h3>💬 Chuyện về {{ xung }}
           <button v-if="narrative" class="narrative-btn" :disabled="narrativeLoading" @click="loadNarrative">
             {{ narrativeLoading ? '⏳ Đang viết...' : '🔄 Viết lại' }}
           </button>
         </h3>
         <div v-if="narrativeLoading && !narrative" class="content narrative-loading">
-          ✍️ Đang luận lá số của anh từ kho sách 5 hệ phái... (thường 20-40 giây)
+          ✍️ Đang viết bài từ câu sách trong lá số của {{ xung }}… (thường nửa phút tới một phút)
         </div>
         <div v-else-if="narrative" class="content narrative-text" v-html="renderMarkdown(narrative)"></div>
         <template v-else>
           <p v-if="narrativeErr" class="narrative-err">{{ narrativeErr }}
             <button class="narrative-btn" @click="loadNarrative">Thử lại</button></p>
-          <div class="content" v-html="renderMarkdown(result.lop_1_chuyen_ve_anh)"></div>
+          <div class="content" v-html="renderMarkdown(boTieuDe(result.lop_1_chuyen_ve_anh))"></div>
         </template>
-        <small v-if="narrative" class="narrative-meta">✨ AI luận theo paradigm đọc đồng dạng — mệnh 7 phần, người 3 phần · bám {{ result.metadata.atoms_pulled }} trích sách</small>
+        <small v-if="narrative" class="narrative-meta">✨ Bài do máy viết, dựa trên câu sách trong lá số này</small>
       </section>
+
+      <!-- Phần đọc chính: 12 cung bằng lời thường (ADR-0017), không gọi AI -->
+      <MuoiHaiCung :cung="result.muoi_hai_cung || []" />
 
       <!-- Món chính: luận theo CHỦ ĐỀ ĐỜI SỐNG — bấm món nào nấu món đó -->
       <section class="mon-chinh">
         <h3>🍽️ Luận sâu theo chủ đề</h3>
-        <p class="mc-hint">Chọn một mảng đời anh muốn nghe kỹ — thầy sẽ luận riêng từng món.</p>
+        <p class="mc-hint">Chọn một mảng đời {{ xung }} muốn nghe kỹ — thầy sẽ luận riêng từng món.</p>
         <div class="mc-cards">
           <button v-for="m in chuDeList" :key="m.slug"
                   :class="['mc-card', { active: chuDeActive === m.slug }]"
@@ -44,7 +47,7 @@
         </div>
         <div v-else-if="chuDeText" class="content narrative-text mc-text" v-html="renderMarkdown(chuDeText)"></div>
         <p v-else-if="chuDeErr" class="narrative-err">{{ chuDeErr }}</p>
-        <small v-if="chuDeText" class="narrative-meta">✨ Luận gộp các mảng liên quan — mệnh là động từ: cấu trúc này vận hành mạnh nhất khi anh chủ động</small>
+        <small v-if="chuDeText" class="narrative-meta">✨ Luận gộp các mảng liên quan — mệnh là động từ: cấu trúc này vận hành mạnh nhất khi {{ xung }} chủ động</small>
 
         <!-- Bài đọc DETERMINISTIC: Con cái (phương pháp nam-đẩu/bắc-đẩu cổ điển) -->
         <div v-if="tuTucReading" class="mc-det-card">
@@ -79,7 +82,7 @@
             🔍 Đào sâu — 2 trụ kinh điển + trích nguồn
           </button>
           <button class="mc-quiz-btn" :disabled="giaViLoading" @click="loadGiaVi(chuDeActive)">
-            💬 Soi mình — vài câu hỏi để thầy hiểu anh hơn
+            💬 Soi mình — vài câu hỏi để thầy hiểu {{ xung }} hơn
           </button>
         </div>
 
@@ -101,7 +104,7 @@
         <!-- Soi mình: câu hỏi gia vị → lưu phản hồi -->
         <div v-if="giaViLoading" class="content narrative-loading">💭 Đang chuẩn bị vài câu hỏi...</div>
         <div v-else-if="giaViList.length" class="mc-quiz">
-          <p class="quiz-hint">Trả lời giúp thầy biết đúng/sai để lần sau luận chuẩn hơn cho riêng anh:</p>
+          <p class="quiz-hint">Trả lời giúp thầy biết đúng/sai để lần sau luận chuẩn hơn cho riêng {{ xung }}:</p>
           <div v-for="(q, i) in giaViList" :key="i" class="quiz-row" :class="{ done: feedbackSent[q.atom_id] }">
             <div class="quiz-q">{{ q.cau_hoi }}</div>
             <div v-if="!feedbackSent[q.atom_id]" class="quiz-opts">
@@ -109,13 +112,13 @@
               <button @click="sendFeedback(q, 'chua')">Chưa rõ</button>
               <button @click="sendFeedback(q, 'khong')">Không</button>
             </div>
-            <div v-else class="quiz-thanks">✓ Cảm ơn anh — đã ghi nhận</div>
+            <div v-else class="quiz-thanks">✓ Cảm ơn {{ xung }}, đã ghi nhận</div>
           </div>
           <div class="quiz-tn">
             <textarea v-model="traiNghiem" placeholder="Anh muốn kể thêm trải nghiệm của mình? (công việc, biến cố, điều đang trăn trở...) — thầy sẽ nhớ để luận sát hơn" rows="2"></textarea>
             <button :disabled="!traiNghiem.trim()" @click="sendTraiNghiem">Gửi</button>
           </div>
-          <p v-if="feedbackNeedLogin" class="quiz-login">💡 Đăng nhập để thầy lưu phản hồi và nhớ anh giữa các lần xem.</p>
+          <p v-if="feedbackNeedLogin" class="quiz-login">💡 Đăng nhập để thầy lưu phản hồi và nhớ {{ xung }} giữa các lần xem.</p>
         </div>
       </section>
 
@@ -133,8 +136,8 @@
 
       <!-- Lớp 2: Vì sao -->
       <section class="lop-2">
-        <h3>💡 Lớp 2 — Vì sao</h3>
-        <div class="content" v-html="renderMarkdown(result.lop_2_vi_sao)"></div>
+        <h3>💡 Vì sao</h3>
+        <div class="content" v-html="renderMarkdown(boTieuDe(result.lop_2_vi_sao))"></div>
 
         <!-- Paradigm warnings detail -->
         <div class="warnings">
@@ -166,7 +169,7 @@
         <!-- Tóm tắt + tên cách cục (luôn hiện, súc tích) -->
         <div v-if="cachCucNamed.length" class="cc-summary">
           🏆 Cách cục trong lá số:
-          <span v-for="cc in cachCucNamed" :key="cc.slug" :class="['cc-chip', cc.loai]">{{ cc.ten }}</span>
+          <span v-for="cc in cachCucNamed.filter(c => !c.bi_pha)" :key="cc.slug" :class="['cc-chip', cc.loai]">{{ cc.ten }}</span>
         </div>
 
         <!-- Tứ Hóa năm sinh (trục động — luôn hiện) -->
@@ -191,7 +194,7 @@
         </div>
 
         <button class="atoms-toggle" @click="showAtoms = !showAtoms">
-          {{ showAtoms ? '▲ Thu gọn dẫn chứng' : `📖 Xem dẫn chứng chi tiết từ sách (${result.metadata.atoms_pulled} trích dẫn, 5 hệ phái)` }}
+          {{ showAtoms ? '▲ Thu gọn dẫn chứng' : `📖 Xem dẫn chứng chi tiết từ sách (${result.metadata.atoms_pulled} trích dẫn, ${result.metadata.schools_count} hệ phái)` }}
         </button>
 
         <div v-show="showAtoms">
@@ -231,11 +234,13 @@
           <h4>🏆 Cách cục có tên trong lá số</h4>
           <div v-for="cc in cachCucNamed" :key="cc.slug" class="cc-named-block">
             <h5>
-              <span :class="['cc-loai', cc.loai]">{{ cc.loai === 'cat' ? 'CÁT' : cc.loai === 'hung' ? 'HUNG' : 'TÙY HÓA' }}</span>
+              <span :class="['cc-loai', cc.loai]">{{ cc.loai === 'cat' ? 'thuận' : cc.loai === 'hung' ? 'cần giữ' : 'hai mặt' }}</span>
               {{ cc.ten }}
-              <span class="badge">{{ cc.total_atoms }} câu sách</span>
+              <span v-if="cc.total_atoms" class="badge">{{ cc.total_atoms }} câu sách</span>
+              <span v-if="cc.do_hiem" class="badge">{{ cc.do_hiem }}</span>
             </h5>
-            <p class="cc-dieu-kien">{{ cc.dieu_kien }}</p>
+            <p class="cc-dieu-kien">{{ cc.loi_doc || cc.dieu_kien }}</p>
+            <div v-if="cc.nguon" class="meta">📍 {{ cc.nguon }}</div>
             <template v-for="(atoms, school) in cc.schools" :key="school">
             <div v-if="atoms && atoms.length > 0" class="school-view">
               <strong class="school-name">{{ result.lop_3_sach_co.schools_summary[school] }}:</strong>
@@ -287,7 +292,7 @@
         </div>
 
         <div v-for="(palace_data, palace) in result.lop_3_sach_co.per_palace" :key="palace" class="palace-block">
-          <h4>🏛 Cung {{ formatPalace(palace) }}</h4>
+          <h4>🏛 {{ tenMucCung(palace) }}</h4>
           <div v-for="(cv, star) in palace_data.cross_views" :key="star" class="star-block">
             <h5>⭐ {{ formatStar(star) }}
               <span v-if="cv.mieu_ham" :class="['mh-badge', mhClass(cv.mieu_ham)]">{{ cv.mieu_ham }}</span>
@@ -333,7 +338,7 @@
 
       <!-- Metadata footer -->
       <footer class="metadata">
-        <p>📊 {{ result.metadata.atoms_pulled }} atoms pulled từ {{ result.metadata.schools_count }} hệ phái</p>
+        <p>📊 {{ result.metadata.atoms_pulled }} câu sách, từ {{ result.metadata.schools_count }} hệ phái</p>
       </footer>
     </div>
   </div>
@@ -342,6 +347,7 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import { renderMarkdown, escapeHtml } from '../utils/tuviMarkdown.js'  // XSS-safe (escape-first)
+import MuoiHaiCung from './MuoiHaiCung.vue'
 
 const props = defineProps({
   // "1988-06-05T23:30" — nếu có thì gọi from-birth, không thì founder-demo
@@ -369,7 +375,7 @@ async function loadThienLuong() {
       body: JSON.stringify({ birth: props.birthDatetimeLocal, gender: props.gender }),
     })
     const d = await r.json()
-    if (!d.error) thienLuong.value = d
+    if (r.ok && d.bac_tuoi) thienLuong.value = d   // trả lời lỗi mà gán vào thì cả trang ngừng vẽ
   } catch { /* để trống nếu lỗi */ }
 }
 
@@ -425,7 +431,7 @@ async function loadChuDeSau(slug) {
       sauText.value = data.narrative; sauNguyenLieu.value = data.nguyen_lieu || []
       sauCache[slug] = { t: data.narrative, n: sauNguyenLieu.value }
     } else {
-      sauErr.value = data.error || 'Chưa luận sâu được, anh thử lại sau giây lát.'
+      sauErr.value = data.error || 'Chưa luận sâu được, anh/chị thử lại sau giây lát.'
     }
   } catch { sauErr.value = 'Lỗi kết nối, thử lại.' } finally { sauLoading.value = false }
 }
@@ -589,6 +595,18 @@ const BO_PHU_TINH_ART = {
 
 function boPhuTinhImage(b) {
   return BO_PHU_TINH_ART[`${b?.slug}:${b?.the}`] || null
+}
+
+// Khách nữ từng thấy "Chuyện về anh" nằm ngay trên "Chuyện về chị"
+const xung = computed(() => (['nữ', 'nu', 'f'].includes(String(props.gender).toLowerCase()) ? 'chị' : 'anh'))
+const boTieuDe = (md) => String(md || '').replace(/^\s*##? [^\n]*\n/, '')   // đầu đề đã có ở khung ngoài
+
+// Dẫn chứng có hai loại: câu nói theo cung (Mệnh, Tài Bạch…) và câu nói theo vị trí (Tý, Sửu…)
+function tenMucCung(p) {
+  const chiCua = result.value?.la_so_input?.fn_to_chi || {}
+  if (FN_NAMES[p]) return `Cung ${FN_NAMES[p]}${chiCua[p] ? ` (ở ${formatPalace(chiCua[p])})` : ''}`
+  const fn = Object.keys(chiCua).find((k) => chiCua[k] === p)
+  return `Các sao khi đứng ở ${formatPalace(p)}${fn ? ` (cung ${FN_NAMES[fn] || fn})` : ''}`
 }
 
 function formatPalace(p) {
@@ -891,12 +909,12 @@ h3 { margin-top: 0; }
 .cc-named-section {
   margin: 20px 0;
   padding: 12px;
-  background: #fff;
+  background: var(--read-bg-soft);
   border-radius: 6px;
   border: 1px solid #d4af37;
 }
 .cc-named-block { margin: 14px 0; padding-left: 12px; border-left: 2px solid #e8d48a; }
-.cc-dieu-kien { font-size: 0.88em; color: #555; margin: 4px 0 8px; }
+.cc-dieu-kien { font-size: 0.88em; color: var(--read-text-dim); margin: 4px 0 8px; }
 .cc-loai {
   display: inline-block;
   padding: 1px 8px;
@@ -904,9 +922,9 @@ h3 { margin-top: 0; }
   font-size: 0.7em;
   vertical-align: middle;
 }
-.cc-loai.cat { background: #e8f5e9; color: #1b5e20; }
-.cc-loai.hung { background: #ffebee; color: #b71c1c; }
-.cc-loai.hung_hoa_cat, .cc-loai.trung_tinh { background: #fff3e0; color: #b35900; }
+.cc-loai.cat { background: rgba(76, 175, 80, 0.18); color: var(--read-text); }
+.cc-loai.hung { background: rgba(229, 57, 53, 0.16); color: var(--read-text); }
+.cc-loai.hung_hoa_cat, .cc-loai.trung_tinh { background: rgba(255, 152, 0, 0.16); color: var(--read-text); }
 
 .tu-hoa-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
 .tu-hoa-chip {
@@ -983,10 +1001,10 @@ h3 { margin-top: 0; }
 .narrative-text { white-space: pre-wrap; line-height: 1.8; }
 .narrative-meta { display: block; margin-top: 8px; color: var(--read-text-faint); }
 .narrative-err { margin: 0 0 8px; color: var(--read-text-faint); font-size: calc(0.92em * var(--reading-scale, 1)); }
-.narrative-loading { color: #6a4c93; font-style: italic; padding: 16px 0; }
+.narrative-loading { color: var(--read-cite-accent); font-style: italic; padding: 16px 0; }
 
 /* Bộ phụ tinh */
-.bo-pt-section { margin: 16px 0; padding: 12px; background: #fff; border-radius: 6px; border: 1px solid #b8a5d8; }
+.bo-pt-section { margin: 16px 0; padding: 12px; background: var(--read-bg-soft); border-radius: 6px; border: 1px solid var(--read-border); }
 .bo-pt-cung { margin: 8px 0; line-height: 1.9; }
 .bo-pt-chip {
   display: inline-flex; align-items: center; gap: 5px; margin: 2px 4px; padding: 1px 9px;
@@ -1001,11 +1019,11 @@ h3 { margin-top: 0; }
   flex: 0 0 auto;
 }
 .bo-pt-chip em { font-style: normal; opacity: 0.7; font-size: 0.9em; }
-.bo-pt-chip.sat { background: #ffebee; color: #b71c1c; }
-.bo-pt-chip.hung { background: #fff3e0; color: #b35900; }
-.bo-pt-chip.cat { background: #e8f5e9; color: #1b5e20; }
-.bo-pt-chip.dao_hoa { background: #fce4ec; color: #ad1457; }
-.bo-pt-note { font-size: 0.8em; color: #777; margin-top: 8px; }
+.bo-pt-chip.sat { background: rgba(229, 57, 53, 0.16); color: var(--read-text); }
+.bo-pt-chip.hung { background: rgba(255, 152, 0, 0.16); color: var(--read-text); }
+.bo-pt-chip.cat { background: rgba(76, 175, 80, 0.18); color: var(--read-text); }
+.bo-pt-chip.dao_hoa { background: rgba(233, 30, 99, 0.16); color: var(--read-text); }
+.bo-pt-note { font-size: 0.8em; color: var(--read-text-faint); margin-top: 8px; }
 
 /* Đảo sân khấu: dẫn chứng thô ẩn sau nút */
 .atoms-toggle {
@@ -1013,20 +1031,20 @@ h3 { margin-top: 0; }
   padding: 10px 16px;
   margin: 8px 0 4px;
   border: 1px dashed #6a4c93;
-  background: #faf8ff;
-  color: #5a3d80;
+  background: var(--read-bg-soft);
+  color: var(--read-cite-accent);
   border-radius: 8px;
   cursor: pointer;
   font-size: 0.9em;
   text-align: left;
 }
-.atoms-toggle:hover { background: #f0ebfa; }
-.thien-luong { margin: 18px 0; padding: 16px 18px; background: #f3f9f3; border: 1px solid #c9e0c9; border-radius: 12px; }
-.thien-luong h3 { margin: 0 0 10px; color: #2e7d32; }
-.thien-luong h3 small { color: #6a8a6a; font-weight: 400; font-size: 0.62em; }
+.atoms-toggle:hover { background: var(--read-cite-bg); }
+.thien-luong { margin: 18px 0; padding: 16px 18px; background: var(--read-note-bg); border: 1px solid var(--read-border); border-radius: 12px; }
+.thien-luong h3 { margin: 0 0 10px; color: var(--read-note-accent); }
+.thien-luong h3 small { color: var(--read-text-faint); font-weight: 400; font-size: 0.62em; }
 .tl-row { margin: 7px 0; font-size: 0.92em; color: var(--read-text,#333); line-height: 1.55; }
-.tl-row b { color: #2e7d32; }
-.tl-row em { color: #1b5e20; font-style: normal; font-weight: 600; }
+.tl-row b { color: var(--read-note-accent); }
+.tl-row em { color: var(--read-text); font-style: normal; font-weight: 600; }
 .tl-sub { margin: 3px 0 0 8px; font-size: 0.9em; color: var(--read-text-faint,#667); }
 .tl-note { display: block; margin-top: 10px; font-size: 0.8em; font-style: italic; color: var(--read-text-faint,#888); line-height: 1.5; }
 .mon-chinh { margin: 18px 0; }
@@ -1034,11 +1052,11 @@ h3 { margin-top: 0; }
 .mc-cards { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 .mc-card { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 110px; padding: 12px 14px; background: var(--read-surface, #fff); border: 1.5px solid var(--read-border, #d8d8d8); border-radius: 12px; cursor: pointer; transition: all .15s; font: inherit; color: var(--read-text, #333); }
 .mc-card:hover:not(:disabled) { border-color: #b8860b; transform: translateY(-2px); box-shadow: 0 3px 10px rgba(0,0,0,.08); }
-.mc-card.active { border-color: #b8860b; background: #fffaf0; box-shadow: 0 2px 8px rgba(184,134,11,.18); }
+.mc-card.active { border-color: #b8860b; background: var(--read-cite-bg); box-shadow: 0 2px 8px rgba(184,134,11,.18); }
 .mc-card:disabled { opacity: .55; cursor: wait; }
 .mc-icon { font-size: 1.6em; }
 .mc-ten { font-size: 0.84em; font-weight: 500; text-align: center; line-height: 1.25; }
-.mc-text { background: #fffdf7; border-left: 3px solid #b8860b; padding: 14px 16px; border-radius: 6px; }
+.mc-text { background: var(--read-cite-bg); border-left: 3px solid #b8860b; padding: 14px 16px; border-radius: 6px; }
 .mc-det-card { margin: 12px 0; padding: 12px 14px; border-radius: 8px;
   background: var(--read-surface, #faf7ef); border: 1px solid var(--read-border, #e6ddc4);
   border-left: 3px solid #6b8e5a; }
@@ -1049,43 +1067,43 @@ h3 { margin-top: 0; }
 .mc-det-caveat { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--read-border, #e6ddc4);
   font-size: 12.5px; font-style: italic; color: var(--read-text-faint, #8a7f60); }
 .mc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
-.mc-deep-btn, .mc-quiz-btn { padding: 9px 16px; border-radius: 20px; border: 1.5px solid #b8860b; background: transparent; color: #8a6d1a; font: inherit; font-size: 0.9em; cursor: pointer; transition: all .15s; }
+.mc-deep-btn, .mc-quiz-btn { padding: 9px 16px; border-radius: 20px; border: 1.5px solid #b8860b; background: transparent; color: var(--read-cite-accent); font: inherit; font-size: 0.9em; cursor: pointer; transition: all .15s; }
 .mc-deep-btn:hover:not(:disabled), .mc-quiz-btn:hover:not(:disabled) { background: #b8860b; color: #fff; }
 .mc-deep-btn:disabled, .mc-quiz-btn:disabled { opacity: .55; cursor: wait; }
 .mc-sau { margin-top: 12px; }
 .mc-nguyenlieu { margin-top: 10px; font-size: 0.86em; }
-.mc-nguyenlieu summary { cursor: pointer; color: #8a6d1a; font-weight: 500; padding: 6px 0; }
+.mc-nguyenlieu summary { cursor: pointer; color: var(--read-cite-accent); font-weight: 500; padding: 6px 0; }
 .nl-row { padding: 8px 0; border-top: 1px dashed var(--read-border, #e0e0e0); }
 .nl-badge { margin-left: 8px; font-size: 0.85em; }
-.nl-badge.hoi { color: #2e7d32; } .nl-badge.don { color: #999; }
+.nl-badge.hoi { color: var(--read-note-accent); } .nl-badge.don { color: var(--read-text-faint); }
 .nl-row ul { margin: 4px 0 0; padding-left: 18px; color: var(--read-text-faint, #777); }
 .nl-row li { margin: 2px 0; }
-.mc-quiz { margin-top: 14px; padding: 14px 16px; background: #f7faff; border: 1px solid #cdd9ee; border-radius: 10px; }
-.quiz-hint { margin: 0 0 10px; font-size: 0.9em; color: #45607f; }
-.quiz-row { padding: 8px 0; border-top: 1px solid #e6edf7; }
+.mc-quiz { margin-top: 14px; padding: 14px 16px; background: var(--read-bg-soft); border: 1px solid var(--read-border); border-radius: 10px; }
+.quiz-hint { margin: 0 0 10px; font-size: 0.9em; color: var(--read-text-dim); }
+.quiz-row { padding: 8px 0; border-top: 1px solid var(--read-border); }
 .quiz-row:first-of-type { border-top: none; }
 .quiz-q { font-size: 0.95em; margin-bottom: 6px; color: var(--read-text, #333); }
 .quiz-opts { display: flex; gap: 8px; }
-.quiz-opts button { padding: 4px 14px; border-radius: 14px; border: 1px solid #b0c4de; background: #fff; color: #3a5070; font: inherit; font-size: 0.85em; cursor: pointer; }
+.quiz-opts button { padding: 4px 14px; border-radius: 14px; border: 1px solid var(--read-border); background: var(--read-bg-soft); color: var(--read-text); font: inherit; font-size: 0.85em; cursor: pointer; }
 .quiz-opts button:hover { background: #4a6fa5; color: #fff; border-color: #4a6fa5; }
-.quiz-thanks { font-size: 0.85em; color: #2e7d32; }
+.quiz-thanks { font-size: 0.85em; color: var(--read-note-accent); }
 .quiz-row.done { opacity: 0.7; }
 .quiz-tn { margin-top: 12px; display: flex; gap: 8px; align-items: flex-end; }
-.quiz-tn textarea { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #cdd9ee; font: inherit; font-size: 0.88em; resize: vertical; }
+.quiz-tn textarea { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--read-border); font: inherit; font-size: 0.88em; resize: vertical; }
 .quiz-tn button { padding: 8px 16px; border-radius: 8px; border: none; background: #4a6fa5; color: #fff; font: inherit; cursor: pointer; }
 .quiz-tn button:disabled { opacity: .5; cursor: not-allowed; }
-.quiz-login { margin: 10px 0 0; font-size: 0.85em; color: #8a6d1a; }
-.hl-section { margin: 12px 0; padding: 12px 14px; background: #fffdf5; border: 1px solid #d4af37; border-radius: 8px; }
-.hl-section h4 { margin: 0 0 8px; color: #8a6d1a; }
+.quiz-login { margin: 10px 0 0; font-size: 0.85em; color: var(--read-cite-accent); }
+.hl-section { margin: 12px 0; padding: 12px 14px; background: var(--read-cite-bg); border: 1px solid #d4af37; border-radius: 8px; }
+.hl-section h4 { margin: 0 0 8px; color: var(--read-cite-accent); }
 .hl-row { margin: 6px 0; font-size: 0.92em; line-height: 1.5; }
-.hl-vitri { display: inline-block; min-width: 64px; padding: 1px 8px; margin-right: 8px; background: #f0e6c0; color: #6a5212; border-radius: 8px; font-size: 0.85em; font-weight: 500; }
-.hl-mota { color: #3a3a38; }
-.cc-summary { margin: 6px 0 4px; font-size: 0.92em; color: #444; }
+.hl-vitri { display: inline-block; min-width: 64px; padding: 1px 8px; margin-right: 8px; background: var(--read-cite-bg); color: var(--read-cite-accent); border-radius: 8px; font-size: 0.85em; font-weight: 500; }
+.hl-mota { color: var(--read-text); }
+.cc-summary { margin: 6px 0 4px; font-size: 0.92em; color: var(--read-text-dim); }
 .cc-chip {
   display: inline-block; margin: 0 4px; padding: 2px 10px;
   border-radius: 10px; font-size: 0.85em;
 }
-.cc-chip.cat { background: #e8f5e9; color: #1b5e20; }
-.cc-chip.hung { background: #ffebee; color: #b71c1c; }
-.cc-chip.hung_hoa_cat, .cc-chip.trung_tinh { background: #fff3e0; color: #b35900; }
+.cc-chip.cat { background: rgba(76, 175, 80, 0.18); color: var(--read-text); }
+.cc-chip.hung { background: rgba(229, 57, 53, 0.16); color: var(--read-text); }
+.cc-chip.hung_hoa_cat, .cc-chip.trung_tinh { background: rgba(255, 152, 0, 0.16); color: var(--read-text); }
 </style>

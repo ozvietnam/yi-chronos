@@ -1,7 +1,7 @@
 """Cross-school orchestrator — luận giải sao×cung qua 4 hệ phái độc lập.
 
 4 hệ phái:
-- **Trung Châu** (Vương Đình Chỉ Q2) — `school_code = "trung_chau"`
+- **Trung Châu** (Vương Đình Chi Q2) — `school_code = "trung_chau"`
 - **Trần Đoàn** (Toàn Thư - Vũ Tài Lục) — `school_code = "tran_doan"`
 - **Thiên Lương** (Nghiệm Lý Toàn Thư) — `school_code = "thien_luong"`
 - **Hàm Số** (Nguyễn Phát Lộc 1972) — `school_code = "ham_so"`
@@ -278,7 +278,7 @@ def luan_sao_cung(star: str, palace: str, limit_per_school: int = 5,
 
 
 _BENH_NANG_RE = re.compile(r"(?<!\w)(?:liệt|bất toại|tai biến|trúng phong|đau thắt|xơ vữa|ung thư|ung bướu|sẩy thai|mù|điếc"
-                           r"|tàn tật|đột quỵ|nhồi máu|angina|chết|tử vong|trúng độc|dùng độc|lầm thuốc)(?!\w)", re.IGNORECASE)
+                           r"|tàn tật|đột quỵ|nhồi máu|angina|chết|chết non|yểu|đoản thọ|giảm thọ|tử vong|trúng độc|dùng độc|lầm thuốc)(?!\w)", re.IGNORECASE)
 
 
 def co_benh_nang(chu: str) -> bool:
