@@ -87,7 +87,7 @@ def _cdk_engine_cast(person) -> dict:
 
     chronos = calculate_chronos_state(person.birth_datetime_local, person.timezone or "Asia/Ho_Chi_Minh")
     _d, m_str, _y = chronos.almanac.lunar_date.split("/")
-    from engine.tu_vi.from_birth import nam_can_chi_am_lich
+    from engine.tu_vi.from_birth import nam_can_chi_am_lich, thang_an_sao
     year_parts = nam_can_chi_am_lich(int(_y))  # năm ÂM LỊCH (mùng 1 Tết), không phải Lập Xuân
     dt = datetime.fromisoformat(person.birth_datetime_local)
     hour = dt.hour
@@ -96,7 +96,7 @@ def _cdk_engine_cast(person) -> dict:
     return cast_chieu_dom_kinh(
         year_stem=year_parts[0],
         year_branch=year_parts[1],
-        lunar_month=int(m_str),
+        lunar_month=thang_an_sao(int(m_str), int(_d), chronos.almanac.lunar_is_leap_month),
         hour_branch=hour_branch,
         gender=person.gender,
     )

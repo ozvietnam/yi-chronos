@@ -346,8 +346,9 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
             hour=local_dt.hour, minute=local_dt.minute,
         )
         lunar = solar_to_lunar(solar)
-        lunar_month = lunar.lunar_month
+        from engine.tu_vi.from_birth import thang_an_sao
         lunar_day = lunar.lunar_day
+        lunar_month = thang_an_sao(lunar.lunar_month, lunar_day, lunar.is_leap_month)
         # Hour branch from local datetime hour.
         hour_branch = _hour_branch_from_hour(local_dt.hour)
         # Can-chi NĂM theo ÂM LỊCH (mùng 1 Tết). KHÔNG lấy chronos.ganzhi.year — đó là mốc
@@ -382,6 +383,9 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
         gender=request.gender,
         tu_hoa_phai=tu_hoa_phai,
     )
+    if request.birth_datetime_local:
+        from engine.tu_vi.from_birth import ghi_thang_nhuan
+        ghi_thang_nhuan(result, lunar.lunar_month, lunar.is_leap_month)
 
     # Optional layers.
     response: dict[str, object] = {
@@ -422,10 +426,10 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
     # Lưu nguyệt cần 1 lưu niên → mặc định NĂM HIỆN TẠI (target_year ghi đè). Tháng 1
     # khởi Đẩu Quân lưu niên, thuận. Hiện "T.x" mỗi ô như giáo cụ địa bàn.
     try:
-        from datetime import datetime as _dt2
         from engine.tu_vi.an_sao import nguyet_van_per_cung
+        from engine.tu_vi.from_birth import nam_am_lich_hien_tai
         from engine.tu_vi.luu_tru import year_to_ganzhi
-        _nv_year = request.target_year or _dt2.now().year
+        _nv_year = request.target_year or nam_am_lich_hien_tai()
         _, _ln_branch = year_to_ganzhi(_nv_year)
         result["nguyet_van"] = nguyet_van_per_cung(
             _ln_branch, result["lunar_month"], result["hour_branch"])
@@ -663,7 +667,7 @@ def yi_tuvi_chieu_dom_cast(req: _AnalyzeRequest, request: Request) -> dict:
     person = _resolve_person_from_request(req, request)
     chronos = calculate_chronos_state(person.birth_datetime_local, person.timezone)
     d_str, m_str, _ = chronos.almanac.lunar_date.split("/")
-    from engine.tu_vi.from_birth import nam_can_chi_am_lich
+    from engine.tu_vi.from_birth import nam_can_chi_am_lich, thang_an_sao
     year_parts = nam_can_chi_am_lich(int(chronos.almanac.lunar_date.split("/")[2]))  # năm ÂM LỊCH
     dt = datetime.fromisoformat(person.birth_datetime_local)
     hour = dt.hour
@@ -673,7 +677,7 @@ def yi_tuvi_chieu_dom_cast(req: _AnalyzeRequest, request: Request) -> dict:
     result = cast_chieu_dom_kinh(
         year_stem=year_parts[0],
         year_branch=year_parts[1],
-        lunar_month=int(m_str),
+        lunar_month=thang_an_sao(int(m_str), int(d_str), chronos.almanac.lunar_is_leap_month),
         hour_branch=hour_branch,
         gender=person.gender,
     )
@@ -972,7 +976,7 @@ def yi_tuvi_cdk_eval_cach_cuc(req: _AnalyzeRequest, request: Request) -> dict:
     person = _resolve_person_from_request(req, request)
     chronos = calculate_chronos_state(person.birth_datetime_local, person.timezone)
     _d, m_str, _y = chronos.almanac.lunar_date.split("/")
-    from engine.tu_vi.from_birth import nam_can_chi_am_lich
+    from engine.tu_vi.from_birth import nam_can_chi_am_lich, thang_an_sao
     year_parts = nam_can_chi_am_lich(int(chronos.almanac.lunar_date.split("/")[2]))  # năm ÂM LỊCH
     dt = datetime.fromisoformat(person.birth_datetime_local)
     hour = dt.hour
@@ -980,7 +984,8 @@ def yi_tuvi_cdk_eval_cach_cuc(req: _AnalyzeRequest, request: Request) -> dict:
     hour_branch = "Tý" if hour >= 23 or hour < 1 else BRANCHES[((hour + 1) // 2) % 12]
     chart = cast_chieu_dom_kinh(
         year_stem=year_parts[0], year_branch=year_parts[1],
-        lunar_month=int(m_str), hour_branch=hour_branch, gender=person.gender,
+        lunar_month=thang_an_sao(int(m_str), int(_d), chronos.almanac.lunar_is_leap_month),
+        hour_branch=hour_branch, gender=person.gender,
     )
     return evaluate_cdk_cach_cuc(chart, hour_branch)
 
@@ -1176,7 +1181,8 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
     # Need lunar_month + hour_branch from birth
     chronos = calculate_chronos_state(person.birth_datetime_local, person.timezone)
     d_str, m_str, _ = chronos.almanac.lunar_date.split("/")
-    lunar_month = int(m_str)
+    from engine.tu_vi.from_birth import thang_an_sao
+    lunar_month = thang_an_sao(int(m_str), int(d_str), chronos.almanac.lunar_is_leap_month)
 
     from datetime import datetime
     dt = datetime.fromisoformat(person.birth_datetime_local)

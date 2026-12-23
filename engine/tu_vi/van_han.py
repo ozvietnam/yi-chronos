@@ -546,15 +546,26 @@ def _solar_month_to_lunar(solar_year: int, solar_month: int, anchor_day: int = 1
     return ly, lm, d.isLunarLeap(), y_can, y_chi
 
 
+def cung_thang(la_so: dict, chi_nam: str, thang_am: int) -> int:
+    """Cung (chỉ số chi) của một THÁNG ÂM trong năm có chi `chi_nam`.
+
+    Tháng Giêng ở Đẩu Quân của năm ấy: từ cung chi năm đếm nghịch tới tháng sinh, rồi thuận tới giờ sinh
+    («Toàn Thư» quyển 2, tr. in 72–73); mỗi tháng sau thuận một cung. Cùng hàm với huy hiệu "T.x" trên lá số và
+    bài lưu nguyệt. Trước 2026-12-23 tệp này dẫn đúng trang ấy nhưng đặt thẳng tháng Giêng ở cung chi năm, nên
+    hai màn hình chỉ hai cung khác nhau cho cùng một tháng («Tử Vi Áo Bí» tr. 154 có chép lối đặt thẳng, là
+    cách thứ hai; ứng dụng chỉ dùng một cách)."""
+    from .dau_quan import compute_dau_quan
+    gieng = compute_dau_quan(chi_nam, la_so["lunar_month"], la_so["hour_branch"])["dau_quan_branch_index"]
+    return (gieng + thang_am - 1) % 12
+
+
 def luu_nguyet_block(la_so: dict, year: int, month: int) -> dict:
     """Khối grounded 1 Lưu Nguyệt. NHẬP DƯƠNG LỊCH (year, month) → tự đổi ÂM (sxtwl).
-    Lưu nguyệt Mệnh khởi Đẩu Quân lưu niên (Q2 p88): cung tại chi năm ÂM → tháng Giêng,
-    thuận 1 cung/tháng âm."""
+    Cung tháng theo Đẩu Quân lưu niên, xem `cung_thang`."""
     if not 1 <= month <= 12:
         raise ValueError("month 1..12")
     ly, lmonth, is_leap, y_can, y_chi = _solar_month_to_lunar(year, month)
-    dau_quan_bi = BRANCHES_TVI.index(y_chi)                 # Đẩu Quân lưu niên tại chi năm ÂM
-    lnm_bi = (dau_quan_bi + (lmonth - 1)) % 12              # lưu nguyệt Mệnh, thuận theo tháng ÂM
+    lnm_bi = cung_thang(la_so, y_chi, lmonth)
     m_can = _month_can(y_can, lmonth)
     block = _the_dung_block(la_so, lnm_bi, "Lưu Nguyệt")
     leap = _leap_month_of(ly)
@@ -659,8 +670,7 @@ def luu_nguyet_overview(la_so: dict, year: int) -> dict:
     months = []
     for m in range(1, 13):
         ly, lmonth, is_leap, y_can, y_chi = _solar_month_to_lunar(year, m)
-        dau_quan_bi = BRANCHES_TVI.index(y_chi)
-        bi = (dau_quan_bi + (lmonth - 1)) % 12
+        bi = cung_thang(la_so, y_chi, lmonth)
         p = _palace_at(la_so, bi)
         stars = _stars_at(la_so, bi)
         borrowed = False
@@ -723,8 +733,7 @@ def luu_nhat_block(la_so: dict, solar_year: int, solar_month: int, solar_day: in
     lmonth, lday, day_can, lyear = _lunar_of(solar_year, solar_month, solar_day)
     # lưu nguyệt Mệnh của tháng âm chứa ngày này (Đẩu Quân lưu niên theo NĂM ÂM + thuận tháng)
     y_can, y_chi = _year_stem_branch(lyear)
-    dau_quan_bi = BRANCHES_TVI.index(y_chi)
-    lnm_bi = (dau_quan_bi + (lmonth - 1)) % 12
+    lnm_bi = cung_thang(la_so, y_chi, lmonth)
     lnhat_bi = (lnm_bi + (lday - 1)) % 12
     block = _the_dung_block(la_so, lnhat_bi, "Lưu Nhật")
     return {
