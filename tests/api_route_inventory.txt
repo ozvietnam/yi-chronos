@@ -90,7 +90,6 @@ POST /api/auth/signup
 POST /api/auth/switch-person
 GET /api/auth/users
 POST /api/bat-tu/ai-chat
-POST /api/bat-tu/auspicious-event
 POST /api/bat-tu/bao-menh-pdf
 POST /api/bat-tu/benh-thuoc
 POST /api/bat-tu/cast
@@ -450,7 +449,6 @@ POST /api/yi-research/jobs/{job_id}/catalog-apply
 GET /api/yi-research/reports/{job_id}
 POST /api/yi-research/run
 POST /api/yi-wiki/auspicious-day
-GET /api/yi-wiki/auspicious-intents
 GET /api/yi-wiki/authors
 GET /api/yi-wiki/authors/{author_id}
 GET /api/yi-wiki/case-studies

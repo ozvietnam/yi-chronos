@@ -1913,41 +1913,6 @@ def bat_tu_ai_chat(request: BatTuAIChatRequest) -> dict[str, object]:
     }
 
 
-class BatTuAuspiciousEventRequest(BaseModel):
-    birth_datetime_local: str
-    timezone: str = "Asia/Ho_Chi_Minh"
-    gender: str = "nam"
-    event_type: str = "general"  # wedding / business_opening / moving_house / signing_contract / travel / general
-    start_date: str  # YYYY-MM-DD
-    end_date: str
-    top_n: int = 10
-
-
-@app.post("/api/bat-tu/auspicious-event")
-def bat_tu_auspicious_event(request: BatTuAuspiciousEventRequest) -> dict[str, object]:
-    """Chọn ngày tốt cho event cụ thể dựa trên Bát Tự + nature of event."""
-    from engine.bat_tu import cast_bat_tu, pick_auspicious_dates
-
-    user_chart = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
-    result = pick_auspicious_dates(
-        user_chart,
-        event_type=request.event_type,
-        start_date=request.start_date,
-        end_date=request.end_date,
-        timezone=request.timezone,
-        top_n=request.top_n,
-    )
-    return {
-        "algorithm_version": ALGORITHM_VERSION,
-        "user_chart": user_chart,
-        "auspicious_event": result,
-    }
-
-
 class HaLacLuanGiaiRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
@@ -5429,30 +5394,21 @@ class AuspiciousDayRequest(BaseModel):
     birth_iso: str           # "1988-05-02T08:00:00"
     target_year: int
     target_month: int
-    intent: str = "chuyen_nha"
-    direction: str = ""      # "đông", "tây bắc"...
-    location_zone: str = ""  # "bac" cho Lạng Sơn
     timezone: str = "Asia/Ho_Chi_Minh"
 
 
 @app.post("/api/yi-wiki/auspicious-day")
 def yi_wiki_auspicious_day(req: AuspiciousDayRequest) -> dict:
-    """⭐ Chọn ngày tốt cho 1 đệ tử — tích hợp Bát Tự + Tam Sát + Hoàng Đạo + Quý Nhân + Intent."""
+    """Lịch ngày của một tháng theo sách: hoàng đạo, hắc đạo, giờ hoàng đạo, ngày sách dặn tuổi ấy tránh.
+    Không chấm điểm, không xếp hạng (ADR-0037, bổ sung 20)."""
     from engine.yi_wiki.auspicious_day import analyze_full
     try:
-        r = analyze_full(
-            birth_iso=req.birth_iso,
-            target_year=req.target_year,
-            target_month=req.target_month,
-            intent=req.intent,
-            direction=req.direction,
-            location_zone=req.location_zone,
-            timezone=req.timezone,
-        )
+        r = analyze_full(birth_iso=req.birth_iso, target_year=req.target_year, target_month=req.target_month,
+                         timezone=req.timezone)
         return {"status": "ok", **r}
     except Exception:
-        logging.getLogger("yi.auspicious_day").exception("không chọn được ngày")
-        return {"status": "error", "message": "Chưa chọn được ngày. Bạn kiểm tra lại ngày giờ sinh và tháng cần xem."}
+        logging.getLogger("yi.auspicious_day").exception("không lập được lịch tháng")
+        return {"status": "error", "message": "Chưa lập được lịch tháng. Bạn kiểm tra lại ngày giờ sinh và tháng cần xem."}
 
 
 class LifeOverviewRequest(BaseModel):
@@ -5513,19 +5469,6 @@ def yi_wiki_marriage_compat(req: MarriageCompatRequest, caller: dict = Depends(r
         }
     except Exception as e:
         return {"status": "error", "message": str(e)}
-
-
-@app.get("/api/yi-wiki/auspicious-intents")
-def yi_wiki_auspicious_intents() -> dict:
-    """Danh sách intent cho việc chọn ngày."""
-    from engine.yi_wiki.auspicious_day import INTENT_WEIGHTS
-    return {
-        "status": "ok",
-        "intents": [
-            {"key": k, "label": v["label"], "needs": v["needs"]}
-            for k, v in INTENT_WEIGHTS.items()
-        ],
-    }
 
 
 @app.get("/api/yi-wiki/cau-chu")

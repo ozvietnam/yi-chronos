@@ -12,7 +12,6 @@ tests/test_bao_cao_bat_tu.py
 tests/test_bat_tu.py
 tests/test_bat_tu_ai_chat.py
 tests/test_bat_tu_alpha_layers.py
-tests/test_bat_tu_auspicious_event.py
 tests/test_bat_tu_bao_menh_pdf.py
 tests/test_bat_tu_cach_cuc.py
 tests/test_bat_tu_compatibility.py
@@ -101,6 +100,7 @@ tests/test_la_cho_sage.py
 tests/test_la_so_mau_toan_thu.py
 tests/test_lexicon_library.py
 tests/test_lexicon_restoration.py
+tests/test_lich_ngay_theo_sach.py
 tests/test_lien_hoa_don.py
 tests/test_lien_hoa_luan_su.py
 tests/test_lien_hoa_luan_su_deeper.py
