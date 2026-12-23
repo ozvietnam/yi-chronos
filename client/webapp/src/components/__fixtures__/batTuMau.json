@@ -1914,7 +1914,7 @@
      }
     ]
    },
-   "current_narrative": "Tuổi 37: bạn đang ở **đại vận thứ 6 trong 12**, hào 1 của quẻ Tiên thiên (hào dương, 9 năm), tuổi 37–45.",
+   "current_narrative": "Tuổi 37 (tuổi ta, năm sinh tính là một tuổi): bạn đang ở **đại vận thứ 6 trong 12**, hào 1 của quẻ Tiên thiên (hào dương, 9 năm), tuổi 37–45.",
    "van_nam": {
     "nguon": "Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người», tr. 41–46",
     "loi_van_nam": {
@@ -2090,7 +2090,7 @@
     "year": {
      "position": "year",
      "position_vi": "Trụ Năm",
-     "domain_vi": "Tổ tiên / vận sơ ấu (0-15 tuổi)",
+     "domain_vi": "Cung tổ tiên, cha mẹ · thời niên thiếu",
      "stem": "Canh",
      "branch": "Ngọ",
      "stem_element": "kim",
@@ -2117,7 +2117,7 @@
     "month": {
      "position": "month",
      "position_vi": "Trụ Tháng",
-     "domain_vi": "Cha mẹ / vận thanh xuân (16-30 tuổi)",
+     "domain_vi": "Cung anh chị em (phép cổ: cha mẹ) · thời trung niên",
      "stem": "Kỷ",
      "branch": "Mão",
      "stem_element": "thổ",
@@ -2139,7 +2139,7 @@
     "day": {
      "position": "day",
      "position_vi": "Trụ Ngày",
-     "domain_vi": "Bản thân + vợ chồng (31-45 tuổi)",
+     "domain_vi": "Mình; chi ngày là cung vợ, chồng · thời trung niên",
      "stem": "Kỷ",
      "branch": "Mão",
      "stem_element": "thổ",
@@ -2161,7 +2161,7 @@
     "hour": {
      "position": "hour",
      "position_vi": "Trụ Giờ",
-     "domain_vi": "Con cái / hậu vận (46+ tuổi)",
+     "domain_vi": "Cung con cái · tuổi già",
      "stem": "Mậu",
      "branch": "Thìn",
      "stem_element": "thổ",
@@ -2906,6 +2906,14 @@
     "Dậu"
    ],
    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 321–322"
+  },
+  "nguon_bon_tru": {
+   "cau": "trụ năm là cung tổ tiên, cha mẹ; trụ tháng là cung anh chị em; trụ ngày là mình, chi ngày là vợ (chi ngày của nữ là cung chồng); trụ giờ là con cái",
+   "trang": 149,
+   "cau_thoi": "Ngoài ra trụ năm còn chủ về thời niên thiếu, trụ tháng, trụ ngày chủ thời trung niên, trụ giờ chỉ về tuổi già.",
+   "trang_thoi": 149,
+   "cau_phep_co": "trụ năm là tổ tiên, trụ tháng là cha mẹ, trụ ngày là mình và vợ, trụ giờ là con cái",
+   "trang_phep_co": 454
   },
   "lay_cung": {
    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 260–264, 290–292",
@@ -4207,7 +4215,7 @@
    }
   ],
   "bo_huong_nam": {
-   "narrative": "Năm 2026 (Bính Ngọ); lá có dụng thần mộc, hỉ thần thủy, kỵ thần kim. Tháng có can hoặc chi thuộc hành dụng thần, không dính hành kỵ thần: tháng 5 (Ngọ), tháng 6 (Mùi). Tháng có hành kỵ thần, không có hành dụng thần: tháng 7 (Thân), tháng 8 (Dậu), tháng 11 (Tý), tháng 12 (Sửu).",
+   "narrative": "Năm 2026 (Bính Ngọ); lá có dụng thần mộc, hỉ thần thủy, kỵ thần kim. Tháng có can hoặc chi thuộc hành dụng thần, không dính hành kỵ thần: tháng 5 (Giáp Ngọ), tháng 6 (Ất Mùi). Tháng có hành kỵ thần, không có hành dụng thần: tháng 7 (Bính Thân), tháng 8 (Đinh Dậu), tháng 11 (Canh Tý), tháng 12 (Tân Sửu).",
    "dung_than_element": "mộc",
    "hy_than_element": "thủy",
    "ky_than_element": "kim"

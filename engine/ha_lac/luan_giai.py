@@ -177,7 +177,8 @@ def _luan_trajectory(ha_lac_state: dict, current_age: int | None, address: str =
         cur_label_set = TIEN_PHASE_LABELS if current["hexagram"] == "tien" else HAU_PHASE_LABELS
         current_phase_label = cur_label_set.get((current["stage_index"] - 1) % 6 + 1, "")
         current_narrative = (
-            f"Tuổi {current_age}: {address} đang ở **đại vận thứ {current['stage_index']} trong 12**, "
+            f"Tuổi {current_age} (tuổi ta, năm sinh tính là một tuổi): {address} đang ở "
+            f"**đại vận thứ {current['stage_index']} trong 12**, "
             f"hào {current['line_position']} của quẻ {'Tiên thiên' if current['hexagram'] == 'tien' else 'Hậu thiên'} "
             f"({'hào dương, 9 năm' if current['polarity'] == 'yang' else 'hào âm, 6 năm'}), "
             f"tuổi {current['age_start']}–{current['age_end']}"

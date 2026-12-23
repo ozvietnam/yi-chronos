@@ -122,6 +122,20 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
 
+  it("trang không in mã máy ra cho khách; nhãn bốn trụ và dòng khởi vận có nguồn sách", () => {
+    const chu = host.textContent.replace(/\s+/g, " ");
+    // Chữ kiểu tiet_khi_3day_rule là tên biến của máy, từng hiện ngay cạnh tuổi khởi vận.
+    expect(chu.match(/[a-z0-9]+(?:_[a-z0-9]+)+/g) || []).toEqual([]);
+    const st = MAU.bat_tu_state;
+    expect(chu).toContain(`«${st.nguon_bon_tru.cau}»`);
+    expect(chu).toContain(`(tr. ${st.nguon_bon_tru.trang})`);
+    expect(chu).toContain(`«${st.nguon_bon_tru.cau_phep_co}» (tr. ${st.nguon_bon_tru.trang_phep_co})`);
+    for (const p of Object.values(st.tu_tru.pillars)) expect(p.domain_vi).not.toMatch(/\d/);
+    const kv = st.dai_van.khoi_van_chinh_xac;
+    expect(chu).toContain(`tính kỹ: ${kv.tuoi} tuổi ${kv.thang} tháng ${kv.ngay} ngày`);
+    expect(chu).toContain(`cách tiết ${st.dai_van.reference_tiet_khi_name}`);
+  });
+
   it("chỗ sách khác nói khác đứng cạnh kết quả của sách làm chuẩn, có câu và trang của cả hai", () => {
     const chu = host.textContent.replace(/\s+/g, " ");
     const ds = MAU.bat_tu_state.di_biet_sach;

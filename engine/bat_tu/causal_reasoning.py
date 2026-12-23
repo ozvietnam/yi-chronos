@@ -248,7 +248,7 @@ def _trace_dai_van_polarity_cause(state: dict, current_age: int | None) -> dict 
             interactions.append({
                 "type": "lục xung",
                 "with": f"{p.get('position_vi', pos)} ({p['branch']})",
-                "effect": f"biến động lĩnh vực {p.get('domain_vi', pos)}",
+                "effect": f"biến động ở {p.get('position_vi', pos)}",
             })
         if pair in LUC_HAI:
             interactions.append({

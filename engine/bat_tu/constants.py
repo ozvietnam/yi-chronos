@@ -163,10 +163,22 @@ PILLAR_NAMES_VI: dict[str, str] = {
     "hour": "Trụ Giờ",
 }
 
-# Pillar life-domain interpretation (子平 tradition).
+# Bốn trụ ứng với ai, thời nào của đời người: Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 149. Sách không chia tuổi
+# (bản cũ của tệp này ghi 0–15, 16–30, 31–45, 46+ mà không có nguồn). Tr. 454 chép «phương pháp cổ», xếp trụ tháng
+# là cha mẹ; hai chỗ của cùng một cuốn sách nói khác nhau nên nhãn ghi cả hai.
 PILLAR_DOMAIN: dict[str, str] = {
-    "year": "Tổ tiên / vận sơ ấu (0-15 tuổi)",
-    "month": "Cha mẹ / vận thanh xuân (16-30 tuổi)",
-    "day": "Bản thân + vợ chồng (31-45 tuổi)",
-    "hour": "Con cái / hậu vận (46+ tuổi)",
+    "year": "Cung tổ tiên, cha mẹ · thời niên thiếu",
+    "month": "Cung anh chị em (phép cổ: cha mẹ) · thời trung niên",
+    "day": "Mình; chi ngày là cung vợ, chồng · thời trung niên",
+    "hour": "Cung con cái · tuổi già",
+}
+PILLAR_DOMAIN_NGUON: dict = {
+    "cau": "trụ năm là cung tổ tiên, cha mẹ; trụ tháng là cung anh chị em; trụ ngày là mình, chi ngày là vợ "
+           "(chi ngày của nữ là cung chồng); trụ giờ là con cái",
+    "trang": 149,
+    # Bản chữ máy đọc ghi «niên thiểu»; ảnh trang in «niên thiếu».
+    "cau_thoi": "Ngoài ra trụ năm còn chủ về thời niên thiếu, trụ tháng, trụ ngày chủ thời trung niên, trụ giờ chỉ về tuổi già.",
+    "trang_thoi": 149,
+    "cau_phep_co": "trụ năm là tổ tiên, trụ tháng là cha mẹ, trụ ngày là mình và vợ, trụ giờ là con cái",
+    "trang_phep_co": 454,
 }

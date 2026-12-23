@@ -6,7 +6,7 @@ Public function: cast_bat_tu(birth_datetime_local, timezone='Asia/Ho_Chi_Minh', 
 from __future__ import annotations
 
 from .cach_cuc import classify_cach_cuc, nhan_cach_dac_biet
-from .constants import THAP_THAN_MEANING, THAP_THAN_SHORT
+from .constants import PILLAR_DOMAIN_NGUON, THAP_THAN_MEANING, THAP_THAN_SHORT
 from .dai_van import build_dai_van_chart
 from .dung_than import chon_dung_than
 from .ngu_hanh import count_elements
@@ -175,6 +175,7 @@ def cast_bat_tu(
         "than_sat_loi_dan": LOI_DAN_THAN_SAT,
         "than_sat_theo_sao": gom_theo_sao(than_sat),
         "khong_vong": {"chi": list(khong_vong), "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 321–322"},
+        "nguon_bon_tru": PILLAR_DOMAIN_NGUON,
         "lay_cung": lay_cung(base["pillars"]),
         "di_biet_sach": di_biet_cua_la(base["pillars"]),
         "dai_van": dai_van,

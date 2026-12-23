@@ -145,3 +145,20 @@ def test_di_biet_thien_at_can_canh_chi_hien_cho_la_co_can_canh():
                 assert (f"{chi}" in d["sach_khac"]["ket_qua"].split(":")[1].split(".")[0]) == (chi in ("Sửu", "Mùi")), (t, chi)
             assert ("chỉ tra theo can ngày" in d["sach_khac"]["ket_qua"]) == (p["day"]["stem"] != "Canh")
     assert 50 <= co <= 110 and khong > 250, (co, khong)
+
+
+# ─── Nhãn bốn trụ: theo tr. 149, không chia tuổi ───────────────
+
+def test_nhan_bon_tru_theo_sach_khong_tu_dat_khoang_tuoi():
+    """Bản cũ ghi «0-15 tuổi», «16-30 tuổi»… dưới mỗi trụ; sách (tr. 149) chỉ nói niên thiếu, trung niên, tuổi già."""
+    from engine.bat_tu.constants import PILLAR_DOMAIN, PILLAR_DOMAIN_NGUON
+
+    for vi_tri, nhan in PILLAR_DOMAIN.items():
+        assert not any(ch.isdigit() for ch in nhan), (vi_tri, nhan)
+    assert "tổ tiên" in PILLAR_DOMAIN["year"] and "niên thiếu" in PILLAR_DOMAIN["year"]
+    assert "anh chị em" in PILLAR_DOMAIN["month"] and "cha mẹ" in PILLAR_DOMAIN["month"]
+    assert "vợ, chồng" in PILLAR_DOMAIN["day"] and "con cái" in PILLAR_DOMAIN["hour"] and "tuổi già" in PILLAR_DOMAIN["hour"]
+    assert PILLAR_DOMAIN_NGUON["trang"] == 149 and PILLAR_DOMAIN_NGUON["trang_phep_co"] == 454
+    st = cast_bat_tu(birth_datetime_local="1990-03-15T08:20", gender="nữ")
+    assert st["nguon_bon_tru"] == PILLAR_DOMAIN_NGUON
+    assert st["tu_tru"]["pillars"]["year"]["domain_vi"] == PILLAR_DOMAIN["year"]

@@ -41,15 +41,16 @@ describe("LoiSachList", () => {
     expect(host.querySelector("details")).toBeNull();
   });
 
-  it("câu chia nhóm không in tỉ lệ; câu rộng nằm trong mục gập", async () => {
+  it("câu chia nhóm nói rõ bao nhiêu lá cùng nhóm; câu rộng nằm trong mục gập", async () => {
     await dung({
-      loi_sach: [CAU("nhom", "ta", 100, { chia_nhom: true, rong: false })],
+      loi_sach: [CAU("nhom", "ta", 47.1, { chia_nhom: true, rong: false })],
       loi_sach_rong: [CAU("rong", "dan", 51.8)],
       tom_dem: null,
     });
     const chinh = host.querySelector(".sg-khoi > article.sg-cau");
     expect(chinh.textContent).toContain("«Câu sách nhom.»");
-    expect(chinh.textContent).not.toContain("% lá số");
+    expect(chinh.textContent).toContain("khoảng 47% lá số ở cùng nhóm với lá này");
+    expect(chinh.textContent).not.toContain("cũng có dấu hiệu này");
     const gap = host.querySelector("details.sg-rong");
     expect(gap.querySelector("summary").textContent).toContain("1 câu khớp với hơn một phần ba số lá");
     expect(gap.textContent).toContain("«Câu sách rong.»");

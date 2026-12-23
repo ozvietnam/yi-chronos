@@ -690,13 +690,13 @@ def analyze_luu_nien(
         if good_months:
             bo_narrative += (
                 f"Tháng có can hoặc chi thuộc hành dụng thần, không dính hành kỵ thần: "
-                + ", ".join(f"tháng {m['month_index']} ({m['branch']})" for m in good_months[:4])
+                + ", ".join(f"tháng {m['month_index']} ({m['stem']} {m['branch']})" for m in good_months)
                 + ". "
             )
         if bad_months:
             bo_narrative += (
                 f"Tháng có hành kỵ thần, không có hành dụng thần: "
-                + ", ".join(f"tháng {m['month_index']} ({m['branch']})" for m in bad_months[:4])
+                + ", ".join(f"tháng {m['month_index']} ({m['stem']} {m['branch']})" for m in bad_months)
                 + "."
             )
 

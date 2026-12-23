@@ -314,6 +314,11 @@ const NHOM_THAP_THAN = [
 ];
 const TEN_TRU_VI = { year: 'trụ năm', month: 'trụ tháng', day: 'trụ ngày', hour: 'trụ giờ' };
 const lamTron = (x) => Math.round(Number(x) * 10) / 10;
+// "1990-03-06T03:19…" thành "06/03/1990".
+const ngayViet = (iso) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : "";
+};
 const tenVan = (v) => `${v.ten_nhom || ''} ${v.element ? '(' + v.element + ')' : ''}`.trim();
 const doNhomMax = computed(() => Math.max(...Object.values(vuongSuy.value?.do_theo_nhom || { x: 1 }), 1));
 const nguHanhDo = computed(() => {
@@ -466,6 +471,11 @@ function formatSolarDateTime(iso) {
       </div>
 
       <h4 class="section-h">Tứ Trụ — 4 trụ</h4>
+      <p v-if="batTuData.nguon_bon_tru" class="ts-nguon">
+        Mỗi trụ ứng với ai, thời nào, sách ghi: «{{ batTuData.nguon_bon_tru.cau }}»; «{{ batTuData.nguon_bon_tru.cau_thoi }}»
+        (tr. {{ batTuData.nguon_bon_tru.trang }}). Chỗ khác sách chép phép cổ: «{{ batTuData.nguon_bon_tru.cau_phep_co }}»
+        (tr. {{ batTuData.nguon_bon_tru.trang_phep_co }}).
+      </p>
       <div class="pillar-grid">
         <article v-for="p in orderedPillars" :key="p.position"
           class="pillar-card" :class="{ 'is-day-master': p.position === 'day' }">
@@ -784,12 +794,15 @@ function formatSolarDateTime(iso) {
       <p class="dv-meta">
         Hướng: <b>{{ batTuData.dai_van.direction_label }}</b> ·
         Tuổi bắt đầu vận: <b>{{ batTuData.dai_van.starting_age }}</b>
-        <small>({{ batTuData.dai_van.starting_age_estimation }})</small>
+        <small v-if="batTuData.dai_van.starting_age_estimation !== 'tiet_khi_3day_rule'">(lấy tạm, vì chưa có giờ sinh)</small>
         <span v-if="batTuData.dai_van.distance_days_to_reference_tiet_khi !== null && batTuData.dai_van.distance_days_to_reference_tiet_khi !== undefined" class="dv-distance">
-          · {{ batTuData.dai_van.distance_days_to_reference_tiet_khi }} ngày từ tiết khí gần nhất
-          <small v-if="batTuData.dai_van.reference_tiet_khi_date">
-            ({{ batTuData.dai_van.reference_tiet_khi_date.slice(0, 10) }})
-          </small>
+          · lúc sinh cách tiết {{ batTuData.dai_van.reference_tiet_khi_name || 'lệnh' }}<small v-if="batTuData.dai_van.reference_tiet_khi_date"> ({{ ngayViet(batTuData.dai_van.reference_tiet_khi_date) }})</small>
+          {{ String(batTuData.dai_van.distance_days_to_reference_tiet_khi).replace('.', ',') }} ngày
+        </span>
+        <span v-if="batTuData.dai_van.khoi_van_chinh_xac" class="dv-distance">
+          · tính kỹ: {{ batTuData.dai_van.khoi_van_chinh_xac.tuoi }} tuổi {{ batTuData.dai_van.khoi_van_chinh_xac.thang }} tháng
+          {{ batTuData.dai_van.khoi_van_chinh_xac.ngay }} ngày, tức vào vận từ {{ ngayViet(batTuData.dai_van.khoi_van_chinh_xac.bat_dau_tu) }}
+          <small>({{ batTuData.dai_van.khoi_van_chinh_xac.cach_tinh }})</small>
         </span>
       </p>
       <ol class="dai-van-list">
@@ -994,7 +1007,7 @@ function formatSolarDateTime(iso) {
             <strong class="wiki-link" @click="openConcept(p.name)">{{ p.name }}</strong>
             <span class="lg-tt-weight">{{ p.positions.join(", ") }} · {{ Math.round(p.weight) }} độ</span>
           </header>
-          <p><b>Sách kê các việc thần này đại biểu</b>: «{{ p.dai_bieu }}»</p>
+          <p><b>Sách kê các việc thần này đại biểu</b>: «{{ p.dai_bieu }}» (tr. {{ p.trang }})</p>
           <p><b>Tâm tính sách ghi</b>: «{{ p.tich_cuc }}»<template v-if="p.tieu_cuc">; mặt dễ lệch: «{{ p.tieu_cuc }}»</template> (tr. {{ p.trang }})</p>
           <p class="lg-tt-cong-nang" v-html="renderMd(p.cong_nang)"></p>
           <p v-if="p.pha_thi_lap" class="lg-tt-cong-nang">{{ p.pha_thi_lap }}</p>

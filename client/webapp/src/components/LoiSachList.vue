@@ -27,8 +27,9 @@ function phanTram(x) {
       </header>
       <blockquote>«{{ c.cau }}»</blockquote>
       <p class="sg-vi-sao">{{ c.vi_sao }}</p>
-      <p v-if="!c.chia_nhom && c.ty_le !== null && c.ty_le !== undefined" class="sg-ty-le">
-        Khoảng {{ phanTram(c.ty_le) }} lá số cũng có dấu hiệu này.
+      <p v-if="c.ty_le !== null && c.ty_le !== undefined" class="sg-ty-le">
+        <template v-if="c.chia_nhom">Câu này xếp mọi lá số vào từng nhóm; khoảng {{ phanTram(c.ty_le) }} lá số ở cùng nhóm với lá này.</template>
+        <template v-else>Khoảng {{ phanTram(c.ty_le) }} lá số cũng có dấu hiệu này.</template>
       </p>
     </article>
     <details v-if="goi.loi_sach_rong?.length" class="sg-rong">
