@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field, field_validator
 
 from engine.atomization.output_filler_v2 import render_3_layer
@@ -394,7 +395,8 @@ async def narrative_from_birth(birth: NarrativeBirthInput, request: Request,
     ls_in["tin_hieu_nam"] = tin_hieu_nam_xem(_chi_vi, nam_xem, tuoi_mu, gender_c) if _chi_vi else []
     # Điểm nổi bật toàn lá — render_from_birth đã quét, dùng lại (top 5 cho khai vị)
     ls_in["highlights"] = (base.get("highlights") or [])[:5]
-    result = generate_narrative(base, ls_in, force=birth.force, feedback=_load_feedback(request))
+    result = await run_in_threadpool(generate_narrative, base, ls_in, force=birth.force,
+                                       feedback=_load_feedback(request))
     return {
         "narrative": result["narrative"],
         "cached": result["cached"],
@@ -441,7 +443,8 @@ async def chu_de_from_birth(birth: ChuDeBirthInput, request: Request,
     det = {"tu_tuc_reading": cd.get("tu_tuc_reading"),    # con cái (nam-đẩu/bắc-đẩu) — Gia đạo
            "phu_the_signals": cd.get("phu_the_signals")}  # tình duyên (đào hoa/độc thân/duyên xa)
     try:
-        result = generate_chu_de_narrative(cd, ls_in, force=birth.force, feedback=_load_feedback(request))
+        result = await run_in_threadpool(generate_chu_de_narrative, cd, ls_in, force=birth.force,
+                                           feedback=_load_feedback(request))
         narrative, cached, model = result["narrative"], result["cached"], result["model"]
     except Exception as e:
         # LLM down/timeout → KHÔNG để mất bài đọc deterministic nếu chủ đề có (Gia đạo/Tình duyên).
@@ -475,7 +478,8 @@ async def chu_de_sau_from_birth(birth: ChuDeBirthInput, request: Request,
     if not cd:
         return {"error": f"Chủ đề không hợp lệ: {birth.chu_de}"}
     try:
-        result = generate_chu_de_sau_narrative(cd, ls_in, force=birth.force, feedback=_load_feedback(request))
+        result = await run_in_threadpool(generate_chu_de_sau_narrative, cd, ls_in, force=birth.force,
+                                           feedback=_load_feedback(request))
     except Exception as e:
         # LLM rỗng/timeout → trả lỗi mềm cho UI (KHÔNG để 500 vỡ trang)
         return {"error": f"Thầy đang bận, chưa luận sâu được — anh thử lại sau giây lát. ({e})",
@@ -504,7 +508,7 @@ async def gia_vi_from_birth(birth: ChuDeBirthInput,
         birth_datetime_local=birth.birth_datetime_local,
         timezone=birth.timezone, gender=birth.gender))
     atoms = gom_gia_vi(birth.chu_de, base["la_so_input"], base)
-    questions = generate_gia_vi_questions(atoms)
+    questions = await run_in_threadpool(generate_gia_vi_questions, atoms)
     return {"chu_de": birth.chu_de, "cau_hoi": questions}
 
 
@@ -797,7 +801,7 @@ async def duyen_tho(inp: DuyenInput,
     if base.get("error"):
         return base
     try:
-        out = generate_duyen_narrative(base)
+        out = await run_in_threadpool(generate_duyen_narrative, base)
     except Exception as e:
         return {"error": f"Lỗi sinh lời: {e}"}
     return out

@@ -239,3 +239,9 @@ Cộng lại: 29.272 ý (75%) nằm trong bộ tới được bài luận; 9.871
 4. «Trung Châu Phái Thâm Tạo Giảng Nghĩa» bản chữ Hán (595 trang): đã có kế hoạch dùng cho phần hôn nhân nữ mệnh.
 5. «Tử Vi Đẩu Số Tân Biên» (hai phần): cần cho bảng độ sáng theo cách gọi của sách Việt (mục 10).
 6. «Tử Vi Đẩu Số Phú Giải» (114 trang) và «Tử Vi Hoàn Toàn Khoa Học» tập 1 (380 trang; đã đọc sâu, chưa tách ý).
+
+## 12. Bài luận do máy viết (23/12, đợt 6)
+
+Phần khách chê "dài, khó hiểu, lặp" chủ yếu nằm ở đây. Khi đo thì bài đã không viết được từ khoảng tháng 7 (khóa của các
+nhà cung cấp hết hiệu lực, màn hình không báo). Đã sửa cho viết được, rút còn khoảng một nửa, bỏ chữ nghề, chỉ đưa cho máy
+câu sách tả đúng lá. Chi tiết và số đo: ADR-0012.

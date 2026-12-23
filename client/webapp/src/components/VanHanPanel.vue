@@ -9,6 +9,7 @@
  */
 import { computed, ref, watch } from "vue";
 import { tuviPersonBirth, tuviPersonGender, tuviPersonName } from "../stores/tuviPersonStore.js";
+import { kemTuHoaPhai, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
 
 // Ngày sinh: ưu tiên props (chart VỪA AN SAO ở panel cha) → fallback store (người đang chọn).
 // Bảo đảm "nhập ngày sinh → an sao → vận hạn" luôn khớp đúng lá số user vừa lập, không lệ thuộc
@@ -61,12 +62,12 @@ const litHoa = computed(() =>
 );
 
 function body() {
-  const b = {
+  const b = kemTuHoaPhai({
     birth_datetime_local: birthVal.value,
     gender: genderVal.value,
     tang: tang.value,
     want_llm: false,
-  };
+  });
   if (tang.value === "dai_van") b.cycle_index = cycle.value;
   if (["luu_nien", "luu_nguyet", "tuan", "luu_nhat"].includes(tang.value)) b.year = year.value;
   if (["luu_nguyet", "tuan", "luu_nhat"].includes(tang.value)) b.month = month.value;
@@ -82,12 +83,12 @@ async function loadArc() {
   try {
     const resp = await fetch("/api/tu-vi/van-han", {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
-      body: JSON.stringify({
+      body: JSON.stringify(kemTuHoaPhai({
         birth_datetime_local: birthVal.value,
         gender: genderVal.value,
         tang: "life_arc", buoc: arcBuoc.value,
         tu_nam: arcTuNam.value, den_nam: arcDenNam.value,
-      }),
+      })),
     });
     const d = await resp.json();
     if (d.status !== "ok") throw new Error(d.reason || d.status || "lỗi");
@@ -194,6 +195,7 @@ async function toggle() {
     </button>
 
     <div v-if="open" class="vh-body">
+      <p v-if="tenPhaiDangChon" class="vh-phai">Tứ Hóa theo bảng: <b>{{ tenPhaiDangChon }}</b></p>
       <!-- Chọn tầng -->
       <nav class="vh-tangs">
         <button v-for="t in TANG_TABS" :key="t.key" type="button"
@@ -443,6 +445,7 @@ async function toggle() {
 .vh-body { padding: 12px 4px 4px; }
 .vh-note, .vh-error { color: var(--read-text-muted, rgba(230, 238, 245, 0.7)); font-size: calc(13px * var(--reading-scale, 1)); }
 .vh-error { color: #f5a08c; }
+.vh-phai { margin: 8px 0; font-size: calc(12.5px * var(--reading-scale, 1)); color: var(--read-text-dim); }
 .vh-tangs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .vh-tang {
   display: inline-flex; flex-direction: column; align-items: center; cursor: pointer;

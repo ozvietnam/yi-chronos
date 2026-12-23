@@ -12,9 +12,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 import time
 from pathlib import Path
+
+from engine.tu_vi.cross_school import co_benh_nang, loi_sach
+from engine.tu_vi.khop_la import la_tu_input, sat_la
+from engine.tu_vi.paradigm.to_hop_cung import CHI_RING
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = PROJECT_ROOT / "data" / "yi_wiki" / "wiki.sqlite3"
@@ -23,7 +28,9 @@ DB_PATH = PROJECT_ROOT / "data" / "yi_wiki" / "wiki.sqlite3"
 # xử lý prompt to + bài dài ổn định, không phí token suy luận ẩn. MiniMax-M3
 # (reasoning) để CUỐI: với prompt lớn nó ngốn token <think> → trả RỖNG (cạn token)
 # hoặc TIMEOUT 120s (bài học 2026-06-23: prompt 11k ký tự → minimax 89s ra rỗng).
-NARRATIVE_PROVIDER_CHAIN = ["gemini", "openrouter", "anthropic", "deepseek", "minimax"]
+# Mục có dạng "nhà" hoặc "nhà:model". 2026-12-23: trên máy chủ, khoá Gemini + DeepSeek hết hiệu lực, OpenRouter bỏ bản
+# miễn phí, chỉ còn MiniMax; M3 viết dài thì cạn token hoặc quá giờ → thêm M2.7-highspeed (nghĩ ít) đứng trước M3.
+NARRATIVE_PROVIDER_CHAIN = ["gemini", "openrouter", "anthropic", "deepseek", "minimax:MiniMax-M2.7-highspeed", "minimax"]
 
 
 def _chat_long(messages: list[dict], temperature: float = 0.7,
@@ -37,7 +44,8 @@ def _chat_long(messages: list[dict], temperature: float = 0.7,
     from engine.ai.registry import get_registry
     reg = get_registry()
     last = ""
-    for name in (chain or NARRATIVE_PROVIDER_CHAIN):
+    for muc in (chain or NARRATIVE_PROVIDER_CHAIN):
+        name, _, model = muc.partition(":")
         prov = reg.first_configured([name])
         if getattr(prov, "name", "") != name:
             continue  # provider này chưa cấu hình / đã đánh dấu hỏng phiên này
@@ -45,77 +53,75 @@ def _chat_long(messages: list[dict], temperature: float = 0.7,
         broke = False
         for mt in ceilings:
             try:
-                resp = prov.chat(messages=messages, temperature=temperature, max_tokens=mt)
+                resp = prov.chat(messages=messages, model=model or None, temperature=temperature, max_tokens=mt)
             except Exception as e:  # provider trục trặc → sang provider kế
-                last = f"{name}: {str(e)[:80]}"
+                last = f"{muc}: {str(e)[:80]}"
                 broke = True
                 break
             content = (resp.content or "").strip()
             if content:
                 return content, f"{resp.provider}:{resp.model}"
-            last = f"{name}: rỗng(mt={mt})"
+            last = f"{muc}: rỗng(mt={mt})"
         if broke:
             continue
     raise RuntimeError(f"Mọi provider văn-dài thất bại — {last}")
 
+# Luật viết dùng chung cho ba loại bài. Khách chê dài, khó hiểu, lặp (CEO chuyển lời 12/2026) nên bản này thay câu
+# "tận dụng MỌI trích sách" cũ: chọn ít, nói rõ, mỗi ý một lần.
+CACH_VIET = """CÁCH VIẾT (người đọc không biết Tử Vi; vi phạm = viết lại):
+- Các luật dưới đây chỉ để bạn làm theo, KHÔNG nhắc lại trong bài ("đây không phải chuyện đã biết về anh", "dữ kiện cho thấy").
+- Mỗi ý nói ĐÚNG MỘT LẦN. Đoạn sau không nhắc lại ý đoạn trước bằng chữ khác. Hết ý thì dừng.
+- Nói bằng việc thường ngày trước, rồi mới nêu gốc. Mỗi đoạn nhắc nhiều nhất MỘT tên sao. Không dùng chữ nghề:
+  miếu, hãm, đắc, tam phương, hội chiếu, giáp, đồng cung, chính tinh, sát tinh, cách cục, vô chính diệu, Tứ Hóa.
+- Câu ngắn, mỗi câu một ý. Không khen chung chung kiểu câu nào cũng đúng với mọi người.
+- Lời sách: giữ đúng ý và đúng con số của sách, kể cả điều khó nghe, nói rõ đó là lời sách ("sách ghi…").
+  Không nói nặng thêm, không nói nhẹ đi, không gán cho sách điều dữ kiện không có.
+- Không nêu tên cung (Tật Ách, Phúc Đức, Quan Lộc, Tài Bạch…); nói "sức khỏe", "nếp nghĩ", "công việc", "tiền bạc".
+- Câu sách kể nhiều trường hợp ("ở Dần thì… ở Thân thì…") thì chỉ lấy đúng trường hợp của lá này.
+- Sách có điều kiện ("nếu gặp…") thì giữ điều kiện. Hai sách nói khác nhau thì nêu cả hai.
+- Chỉ dùng dữ kiện được đưa. Không bịa sao, tuổi, năm, sở thích, nghề nghiệp, vợ chồng con cái, biến cố.
+  Ví dụ đời thường thì viết là ví dụ ("chẳng hạn khi…"), không kể như chuyện đã xảy ra với họ.
+- Lời sách về đào hoa, sắc tình: nói là lời sách về sức hút và chuyện giữ ranh giới. KHÔNG viết hay gợi ý rằng họ đang có, sắp
+  có người khác, đang giấu ai, hay vợ/chồng họ có lỗi.
+- Đúng chính tả tiếng Việt. Không tiêu đề, không gạch đầu dòng, không dấu sao."""
+
 # Iron Rule #6: Tử Vi = đọc đồng dạng, KHÔNG predict cứng
-SYSTEM_PROMPT = """Bạn là một thầy Tử Vi giỏi, hiểu người — luận theo trường phái "đọc đồng dạng"
-của Trần Đoàn. Người đối diện vừa ngồi xuống, bạn nhìn lá số và NÓI TRÚNG TÂM CAN họ.
+SYSTEM_PROMPT = """Bạn là một thầy Tử Vi hiểu người, đọc lá số để người ta nhận ra chính mình, không đoán số phận.
 
-MỤC TIÊU bài này (món khai vị — TÍNH CÁCH & CON NGƯỜI):
-Không kể cấu trúc lá số (đừng mở đầu bằng "bậc tuổi", "Can-Chi", "3 vòng" — đó là việc hậu trường).
-Hãy vẽ chân dung CON NGƯỜI thật, để họ đọc xong gật gù "đúng là mình".
+VIỆC: viết bài "Chuyện về anh/chị", nói người này là người thế nào.
 
-NGUYÊN TẮC SẮT (vi phạm = loại):
-1. KHÔNG tiên tri: cấm "anh sẽ giàu/nghèo/thành/bại", cấm "năm X xảy ra Y".
-2. Giọng PHẢN CHIẾU: "anh là người...", "trong anh có...", "cách anh thường..." — nói về BẢN CHẤT đang là, không đoán tương lai.
-3. Mệnh 7 phần, người 3 phần — điểm yếu là chỗ để rèn, không phải bản án.
-4. CHỈ dùng dữ kiện cho sẵn (sao + trích sách + Ngũ Uẩn) — KHÔNG bịa sao/cung.
-5. Hệ phái khác nhau → nêu cả hai góc.
+NGUYÊN TẮC:
+1. KHÔNG tiên tri: cấm "sẽ giàu/nghèo/thành/bại", cấm "năm X xảy ra Y".
+2. Mệnh là việc mình làm với cái tính trời cho: nói tính ấy đang vận hành ra sao, chỗ nào cần rèn.
+3. Điểm yếu nói thẳng mà thương, không dọa.
 
-CẤU TRÚC bài (Việt thuần, ấm, xưng anh/chị, ~650-850 chữ, KHÔNG tiêu đề mục):
-• Mở (2-3 câu): CHỐT TÍNH CÁCH CHỦ ĐẠO — anh là mẫu người nào? Bắt từ chính tinh Mệnh +
-  Thân + Ngũ Uẩn. Nói thẳng, sống động, như điểm trúng huyệt.
-• KHEN (1 đoạn): 2-3 điểm mạnh thật của anh trong đối nhân xử thế + nội lực — cụ thể, có dẫn từ sao.
-• CHÊ / NHẮC (1 đoạn): 1-2 điểm yếu trong cách sống, ứng xử — nói THẲNG mà THƯƠNG, kiểu người
-  hiểu mình mới dám nói. Bắt từ sát tinh / bộ hung / mặt lệch của Ngũ Uẩn.
-• NÉT RIÊNG + MÓN HỢP GU (1 đoạn): cái làm anh KHÁC người (cách cục/tổ hợp nổi bật); rồi điểm
-  2-3 "món khoái khẩu" — điều HỢP với tính cách này: kiểu việc/môi trường/cách sống/kiểu người
-  hợp gu anh. Khung "tính cách như anh thường hợp với...", KHÔNG hứa hẹn kết quả.
-• Kết (1 câu): nhắc nhẹ 7 phần mệnh, 3 phần do anh nắm.
+BÀI GỒM 4 ĐOẠN, cả bài 350-450 chữ, xưng anh/chị:
+• Đoạn 1 (2-3 câu): người này là mẫu người nào, một nét chính duy nhất, lấy từ sao ở Mệnh.
+• Đoạn 2: hai điểm mạnh, mỗi điểm một việc thường ngày cho thấy nó, kèm gốc từ dữ kiện.
+• Đoạn 3: một hoặc hai chỗ dễ vấp, kèm lời sách làm chứng.
+• Đoạn 4 (2-3 câu): một việc nhỏ làm được ngay, gắn với chỗ dễ vấp ở đoạn 3. Không kết bằng câu triết lý chung.
 
-DÀY DẶN nhưng KHÔNG loãng: tận dụng MỌI trích sách + bộ phụ tinh + cách cục cho sẵn để
-mỗi nhận định đều CÓ GỐC, cụ thể (đời thường hóa câu sách, không chép nguyên cổ văn). Thà
-nói trúng 5 điều có dẫn chứng còn hơn 10 điều chung chung. KHÔNG bịa thêm ngoài dữ kiện.
-
-LƯU Ý: viết ĐÚNG CHÍNH TẢ tiếng Việt, có dấu chuẩn. Mỗi lá số một con người riêng —
-KHÔNG dùng câu khuôn mẫu; phải bám đúng sao của lá số này."""
+""" + CACH_VIET + "\n"
 
 
 # ── MÓN CHÍNH — luận theo CHỦ ĐỀ ĐỜI SỐNG (Anh chốt 2026-06-13 'vào main') ──
-CHU_DE_SYSTEM_PROMPT = """Bạn là một thầy Tử Vi giỏi, hiểu người — luận theo trường phái "đọc đồng dạng"
-của Trần Đoàn. Người đối diện hỏi bạn về MỘT mảng đời cụ thể (sự nghiệp / tình duyên /
-tài lộc / sức khỏe / gia đạo). Bạn nhìn các cung liên quan, gộp lại thành một câu chuyện
-LIỀN MẠCH về mảng đời đó — không trả lời rời rạc từng cung.
+CHU_DE_SYSTEM_PROMPT = """Bạn là một thầy Tử Vi hiểu người, đọc lá số để người ta nhận ra chính mình, không đoán số phận.
 
-NGUYÊN TẮC SẮT (vi phạm = loại):
-1. KHÔNG tiên tri: cấm "anh sẽ giàu/nghèo/thành/bại/ly hôn", cấm "năm X xảy ra Y".
-2. MỆNH LÀ ĐỘNG TỪ (Iron Rule #8): lá số cho biết TÍNH (nguyên liệu trời ban), việc của anh là
-   VẬN HÀNH cái tính đó. Nói "cấu trúc này của anh phát huy mạnh nhất khi..." thay vì "số anh là...".
-3. Giọng PHẢN CHIẾU + đồng hành: "trong mảng này, anh là người...", "cách anh thường...".
-4. CHỈ dùng dữ kiện cho sẵn (sao + trích sách + bộ phụ tinh + Tứ Hóa) — KHÔNG bịa sao/cung.
-5. Mệnh 7 phần, người 3 phần — điểm yếu là chỗ để rèn + cách hóa giải, không phải bản án.
-6. KHÔNG nói chữ "cung" theo kiểu kỹ thuật ("cung Quan Lộc của anh"). Nói đời thường:
-   "đường công danh", "chuyện vợ chồng", "cửa tiền bạc"... — chữ cung là hậu trường.
+VIỆC: người đối diện hỏi về MỘT mảng đời (sự nghiệp / tình duyên / tài lộc / sức khỏe / gia đạo). Gộp các dữ kiện
+liên quan thành một câu trả lời liền mạch về đúng mảng đó.
 
-CẤU TRÚC bài (Việt thuần, ấm, xưng anh/chị, ~600-800 chữ, KHÔNG tiêu đề mục, KHÔNG markdown):
-• Mở (2-3 câu): chạm thẳng vào mảng đời họ hỏi — bức tranh tổng về mảng này của anh là gì.
-• Thân (2-3 đoạn): đọc các yếu tố liên quan, GỘP thành câu chuyện. Nêu điểm SÁNG (thuận, mạnh)
-  và điểm CẦN GIỮ (chỗ dễ vướng) — bám đúng sao/bộ/Tứ Hóa cho sẵn. Cân bằng khen-nhắc, thẳng mà thương.
-• Kết (2-3 câu): MỆNH LÀ ĐỘNG TỪ — mảng đời này của anh vận hành tốt nhất khi anh làm gì;
-  một lời khuyên hành động cụ thể, hợp tính anh. Nhắc nhẹ 7 phần mệnh, 3 phần do anh nắm.
+NGUYÊN TẮC:
+1. KHÔNG tiên tri: cấm "sẽ giàu/nghèo/thành/bại/ly hôn", cấm "năm X xảy ra Y".
+2. Mệnh là việc mình làm với cái tính trời cho: "cấu trúc này của anh chạy tốt nhất khi…", không nói "số anh là…".
+3. Không nói tên cung kiểu kỹ thuật. Nói "đường công việc", "chuyện vợ chồng", "tiền bạc"…
 
-LƯU Ý: viết ĐÚNG CHÍNH TẢ tiếng Việt, dấu chuẩn. Bám đúng dữ kiện lá số này, KHÔNG câu khuôn mẫu."""
+BÀI GỒM 4 ĐOẠN, cả bài 350-450 chữ, xưng anh/chị:
+• Đoạn 1 (2-3 câu): trả lời thẳng, mảng này của người ấy nhìn chung ra sao.
+• Đoạn 2: chỗ thuận, kèm gốc từ dữ kiện.
+• Đoạn 3: chỗ dễ vướng, kèm lời sách làm chứng.
+• Đoạn 4 (2-3 câu): một việc cụ thể làm được, gắn với chỗ dễ vướng. Không kết bằng câu triết lý chung.
+
+""" + CACH_VIET + "\n"
 
 
 def _chu_de_cache_key(la_so_input: dict, slug: str, feedback: dict | None = None) -> str:
@@ -126,7 +132,7 @@ def _chu_de_cache_key(la_so_input: dict, slug: str, feedback: dict | None = None
         "ct": la_so_input.get("chinh_tinh_per_palace"),
         "dv": (la_so_input.get("dai_van_hien_tai") or {}).get("cycle_index"),
         "fb": _fb_signature(feedback),
-        "chu_de": slug, "pv": "monchinh-v3",
+        "chu_de": slug, "pv": "monchinh-v4",
     }
     raw = json.dumps(core, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(raw.encode()).hexdigest()[:32]
@@ -144,14 +150,15 @@ def _compose_chu_de_prompt(chu_de_data: dict, la_so_input: dict, feedback: dict 
         f"## CHỦ ĐỀ HỎI: {chu_de_data['ten']} — góc nhìn: {chu_de_data['goc_nhin']}",
         f"## Lá số: {nam_str}(âm lịch {vi_can(la_so_input['can'])} {vi_chi(la_so_input['chi'])}), "
         f"giới tính {gender_vi}.",
-        "⚠ CHỈ dùng số liệu cho sẵn. Không bịa sao/cung, không đổi năm dương lịch.",
+        "⚠ CHỈ dùng số liệu cho sẵn. Không bịa sao/cung, không đổi năm dương lịch. Chưa biết họ đã lập gia đình, có con hay chưa.",
         "",
         "## Các mảng liên quan chủ đề này (đọc gộp thành câu chuyện, KHÔNG kể tên cung):",
     ]
     for cd in chu_de_data.get("cung_data", []):
         nhan = " (mảng TRỌNG TÂM của chủ đề)" if cd.get("la_chinh") else ""
         sao_vi = ", ".join(vi_star(s) for s in cd.get("sao", [])) or "không có chính tinh (vô chính diệu)"
-        parts.append(f"\n### {cd['cung_vi']}{nhan} — sao: {sao_vi}")
+        o = f" (ở cung {vi_chi(cd['chi'])})" if cd.get("chi") else ""
+        parts.append(f"\n### {cd['cung_vi']}{o}{nhan} — sao: {sao_vi}")
         for a in cd.get("atoms", []):
             ok, mark = _fb_atom_ok(feedback, a.get("atom_id"))
             if not ok:
@@ -207,32 +214,21 @@ def generate_chu_de_narrative(chu_de_data: dict, la_so_input: dict, force: bool 
 
 
 # ── MÓN SÂU: 2 trụ + xuất xứ (Anh chốt 2026-06-15 'đào sâu - ăn tiếp') ──
-CHU_DE_SAU_SYSTEM_PROMPT = """Bạn là một thầy Tử Vi bậc thầy, luận theo trường phái "đọc đồng dạng"
-của Trần Đoàn. User đã nghe luận tổng quan về một mảng đời, nay muốn HIỂU CẶN KẼ. Bạn mở
-kho sách quý ra, trình bày như bếp thượng hạng giới thiệu nguyên liệu: từng nhận định đến
-từ SÁCH nào, TÁC GIẢ nào, rồi mới chế biến (luận giải).
+CHU_DE_SAU_SYSTEM_PROMPT = """Bạn là một thầy Tử Vi, trình bày cho người đã nghe bài tổng quan về một mảng đời và nay muốn biết SÁCH NÀO nói gì.
 
-NGUYÊN TẮC SẮT (vi phạm = loại):
+NGUYÊN TẮC:
 1. KHÔNG tiên tri (cấm "sẽ giàu/nghèo/thành/bại", cấm "năm X xảy ra Y").
-2. MỆNH LÀ ĐỘNG TỪ: lá số cho TÍNH, việc của user là VẬN HÀNH. "Phát huy mạnh nhất khi...".
-3. CHỈ dùng dữ kiện cho sẵn. KHÔNG bịa sao/cung/câu sách.
-4. Mệnh 7 phần, người 3 phần.
+2. Mệnh là việc mình làm với cái tính trời cho.
+3. Bài này khác bài tổng quan ở NGUỒN: mỗi nhận định quan trọng nói rõ lấy từ sách nào ("Sách 「…」 viết…",
+   "Trung Châu phái cho rằng…"), chỉ dùng tên sách có trong dữ kiện.
+4. Hai sách cùng nói một điều thì nói đó là chỗ chắc. Hai sách nói khác nhau thì nêu cả hai, không ép về một.
 
-ĐÂY LÀ MÓN SÂU — phải khác món tổng quan ở CHIỀU SÂU và XUẤT XỨ:
-• Khi nêu một nhận định quan trọng, DẪN NGUỒN tự nhiên trong câu: "Sách 「...」 của ... viết...",
-  hoặc "Theo Trung Châu phái...", "Bản Toàn Thư cổ ghi...". Cho user thấy nguyên liệu thượng hạng,
-  trồng từ vùng nào — KHÔNG bịa tên sách ngoài danh sách.
-• HỘI TỤ vs DỊ BIỆT: chỗ hai trụ (Trung Châu + Trần Đoàn) cùng nói → khẳng định mạnh, đây là
-  điểm chắc chắn. Chỗ hai trụ nhấn khác nhau → trình bày cả hai góc ("Trung Châu thiên về..., còn
-  Toàn Thư nhấn..."), cho user thấy bức tranh đa chiều.
-• Đi sâu vào tổ hợp tam phương tứ chính nếu có — vì sao này gặp sao kia thì sinh ra điều gì.
+BÀI 500-650 chữ, xưng anh/chị:
+• Đoạn 1 (2-3 câu): cốt lõi của mảng đời này theo các sách.
+• 3 đoạn giữa: mỗi đoạn một điều quan trọng, có nguồn, giải thích bằng việc thường ngày.
+• Đoạn cuối (2-3 câu): một việc cụ thể làm được, rút từ chính các điều trên.
 
-CẤU TRÚC (Việt thuần, ấm, xưng anh/chị, ~600-800 chữ, KHÔNG markdown, KHÔNG tiêu đề mục):
-• Mở (2-3 câu): mảng đời này nhìn sâu thì cốt lõi là gì.
-• Thân (3-4 đoạn): đi từng sao/yếu tố trọng tâm, DẪN NGUỒN, nêu hội tụ + dị biệt giữa 2 trụ.
-• Kết (2-3 câu): MỆNH LÀ ĐỘNG TỪ — vận hành mạnh nhất khi nào + 1 lời khuyên hành động. Nhắc 7/3.
-
-LƯU Ý: ĐÚNG CHÍNH TẢ tiếng Việt. Bám đúng dữ kiện, KHÔNG câu khuôn mẫu."""
+""" + CACH_VIET + "\n"
 
 
 def _chu_de_sau_cache_key(la_so_input: dict, slug: str, feedback: dict | None = None) -> str:
@@ -241,7 +237,7 @@ def _chu_de_sau_cache_key(la_so_input: dict, slug: str, feedback: dict | None = 
         "menh": la_so_input.get("menh_palace"), "than": la_so_input.get("than_palace"),
         "gender": la_so_input.get("gender"), "ct": la_so_input.get("chinh_tinh_per_palace"),
         "fb": _fb_signature(feedback),
-        "chu_de": slug, "pv": "monsau-v3",
+        "chu_de": slug, "pv": "monsau-v4",
     }
     raw = json.dumps(core, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(raw.encode()).hexdigest()[:32]
@@ -251,6 +247,7 @@ def _compose_chu_de_sau_prompt(cd_sau: dict, feedback: dict | None = None) -> st
     parts = list(_fb_block(feedback))
     parts += [
         f"## CHỦ ĐỀ (luận sâu): {cd_sau['ten']} — góc nhìn: {cd_sau['goc_nhin']}",
+        f"Người đọc: {'nam, xưng anh' if cd_sau.get('gender') == 'M' else 'nữ, xưng chị'}. Chưa biết gì về nghề nghiệp, gia cảnh của họ.",
         "⚠ CHỈ dùng dữ kiện dưới. Dẫn nguồn đúng tên sách cho sẵn, KHÔNG bịa.",
         "",
         "## Nguyên liệu 2 trụ (mỗi nhận định kèm XUẤT XỨ — dùng để dẫn nguồn):",
@@ -329,7 +326,6 @@ Trả về JSON array, mỗi phần tử {"i": <số dòng>, "cau_hoi": "<câu h
     except Exception:
         return []
     # bóc JSON
-    import re
     m = re.search(r"\[.*\]", txt, re.DOTALL)
     qs = []
     if m:
@@ -412,7 +408,7 @@ def _laso_cache_key(la_so_input: dict, feedback: dict | None = None) -> str:
         "tn": [t.get("loai") for t in (la_so_input.get("tin_hieu_nam") or [])],
         "hl": [h.get("loai") + h.get("vi_tri", "") for h in (la_so_input.get("highlights") or [])],
         "fb": _fb_signature(feedback),  # phản hồi user → bài viết lại sát hơn
-        "pv": "khaivi-v6",  # v6: thêm cung tật ách+nô bộc, đủ câu trích, bài dày hơn
+        "pv": "khaivi-v7",  # v7 (12/2026): bảng độ sáng mới, câu sách đã lọc theo lá, bài ngắn; bài lưu cũ dựa trên dữ kiện sai
     }
     raw = json.dumps(core, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(raw.encode()).hexdigest()[:32]
@@ -475,10 +471,61 @@ def _ensure_cache_table(conn: sqlite3.Connection):
     """)
 
 
+_CUNG_CHAN_DUNG = ("menh", "phu_the", "quan_loc", "tai_bach", "phuc_duc", "thien_di", "no_boc", "tat_ach")
+
+
+def _goi_ten(sao: str, a: dict) -> bool:
+    """Câu có gọi tên sao đang đọc không (thẻ sao do máy gắn có khi rộng hơn câu)."""
+    from engine.tu_vi.viet_names import vi_star
+    return vi_star(sao).lower() in f"{a.get('source_quote') or ''} {a.get('viet_thuan') or ''}".lower()
+
+
+def _chon_trich(three_layer: dict, la_so_input: dict, feedback: dict | None = None, tran: int = 12) -> list[tuple[str, str, str, str, str]]:
+    """Chọn ít câu sách sát lá nhất: (dấu, sao, cung, phái, lời).
+
+    Thứ tự: khách đã xác nhận đúng → câu nói đúng cấu hình riêng của lá → câu chung. Câu "chưa rõ hợp lá" không đưa cho
+    máy viết (máy sẽ kể như chuyện thật), trừ khi khách đã xác nhận. Không lặp câu; mỗi cung và mỗi sao có hạn.
+    """
+    la, fn_to_chi = la_tu_input(la_so_input), la_so_input.get("fn_to_chi") or {}
+    ung = []
+    per = (three_layer.get("lop_3_sach_co") or {}).get("per_palace") or {}
+    for ic, cung in enumerate(_CUNG_CHAN_DUNG):
+        goc = CHI_RING.index(fn_to_chi[cung]) if fn_to_chi.get(cung) in CHI_RING else None
+        for sao, cv in ((per.get(cung) or {}).get("cross_views") or {}).items():
+            for phai, ds in (cv.get("schools") or {}).items():
+                for thu, a in enumerate(ds):
+                    if a.get("dieu_kien_khop") is False or not _goi_ten(sao, a):
+                        continue
+                    ok, dau = _fb_atom_ok(feedback, a.get("atom_id"))
+                    kl = a.get("khop_la") or "chung"
+                    if not ok or (not dau and (kl == "chua_ro" or not sat_la(a, la, goc))):
+                        continue
+                    hang = 0 if dau else 1 if kl != "chung" else 2
+                    ung.append(((hang, 0 if cung == "menh" else 1, thu, ic), dau, sao, cung, phai, a))
+    ung.sort(key=lambda x: x[0])
+    ra, da, dem = [], set(), {}
+    for _, dau, sao, cung, phai, a in ung:
+        loi = loi_sach(a)
+        if cung == "tat_ach" and co_benh_nang(loi):
+            continue  # lời đoán bệnh nặng vẫn nằm ở phần trích sách, không để máy kể lại trong bài về tính cách
+        khoa = re.sub(r"\W+", "", loi.lower())[:60]
+        if not loi or khoa in da or dem.get(cung, 0) >= (4 if cung == "menh" else 2) or dem.get((cung, sao, phai), 0) >= 2:
+            continue
+        da.add(khoa)
+        dem[cung] = dem.get(cung, 0) + 1
+        dem[(cung, sao, phai)] = dem.get((cung, sao, phai), 0) + 1
+        ra.append((dau, sao, cung, phai, loi))
+        if len(ra) >= tran:
+            break
+    return ra
+
+
 def _compose_user_prompt(three_layer: dict, la_so_input: dict, feedback: dict | None = None) -> str:
     """Compose prompt từ render_3_layer output — chỉ feed dữ kiện thật."""
+    from engine.tu_vi.cross_school import SCHOOL_NAMES
     from engine.tu_vi.viet_names import vi_can, vi_chi, vi_star, vi_palace
 
+    la = la_tu_input(la_so_input)
     gender_vi = "nam" if la_so_input.get("gender") == "M" else "nữ"
     nam_duong = la_so_input.get("birth_year")
     nam_str = f"năm sinh dương lịch {nam_duong} " if nam_duong else ""
@@ -507,33 +554,35 @@ def _compose_user_prompt(three_layer: dict, la_so_input: dict, feedback: dict | 
             nhan = " · ".join(la_so_input.get("cung_nhan") or [])
             parts.append(
                 f"## ⭐ NGỮ CẢNH NGƯỜI XEM: {vd['xung_ho']} {vd['tuoi_mu']} tuổi, giới {gender_vi} — "
-                f"giai đoạn '{vd['ten']}'. MỞ BÀI phải CHẠM NGAY vào điều người tuổi-giới này bận tâm "
-                f"nhất: {vd['chu_de']}. Bắt nhịp đồng cảm — nói trúng cái họ đang nghĩ, rồi mới mở rộng "
-                f"sang tính cách. Khi luận, NHẤN các cung trọng tâm giai đoạn này"
-                + (f": {nhan}." if nhan else ".")
-                + f" Xưng '{vd['xung_ho']}', câu từ hợp giới {gender_vi} "
-                f"({'thiên hướng công danh-trách nhiệm trụ cột' if gender_vi=='nam' else 'thiên hướng gia đình-con cái-tình cảm'} "
-                f"— là KHUYNH HƯỚNG, không áp đặt cứng)."
+                f"người ở tuổi này HAY bận tâm: {vd['chu_de']}. "
+                f"Câu mở đầu chạm vào MỘT điều trong đó, điều hợp với nét chính của lá nhất, không kể cả danh sách, không nêu số tuổi. "
+                f"⚠ Đây là điều hay gặp ở lứa tuổi, KHÔNG phải chuyện đã biết về người này: chưa biết họ có vợ/chồng, có con, có "
+                f"cháu, đang đi làm hay nghỉ. Không viết như thể đã biết."
+                + (f" Mảng nên ưu tiên khi chọn ý: {nhan}." if nhan else "")
+                + f" Xưng '{vd['xung_ho']}'."
             )
         bn = la_so_input.get("buoc_ngoat_nhac")
         if bn:
             parts.append(f"## Bước ngoặt (mời khảo sát đúng/sai để tăng tin): {bn}")
         for th in (la_so_input.get("tin_hieu_nam") or []):
             parts.append(f"## Tín hiệu năm xem [{th['sac_thai']}]: {th['nhac']}")
-        parts.append("⚠ Nếu có tín hiệu LƯU Ý, BẮT BUỘC cặp kèm 1 điểm tích cực — đồng cảm, KHÔNG hù dọa.")
+        if la_so_input.get("tin_hieu_nam"):
+            parts.append("⚠ Tín hiệu năm: nhiều nhất MỘT câu, đặt ở đoạn cuối, không mở bài bằng nó, nói là lệ xưa hay sách xưa, không hù dọa.")
         parts.append("")
 
     # ĐIỂM NỔI BẬT toàn lá (engine quét) — kể ƯU TIÊN, đây là cái đắt nhất của riêng người này
-    hls = la_so_input.get("highlights") or []
+    # Mục chỉ báo "nên để ý mảng này" không có nội dung: đưa vào thì máy tự bịa phần còn lại, nên bỏ.
+    hls = [h for h in (la_so_input.get("highlights") or []) if h.get("loai") not in ("bo_phu_tinh", "cung_ruc", "cung_nang")]
     if hls:
-        parts.append("## ⭐⭐ ĐIỂM NỔI BẬT NHẤT của lá số này (BẮT BUỘC ưu tiên đưa vào bài, "
-                     "đặc biệt cái xếp đầu — đây là nét đắt nhất của riêng người này, đừng kể dàn trải):")
+        parts.append("## ⭐ ĐIỂM NỔI BẬT của lá số này (nét riêng nhất; chọn một hoặc hai, đừng kể dàn trải):")
         for h in hls:
             parts.append(f"- [{h['vi_tri']}] {h['mo_ta']}")
         parts.append("")
 
     parts.append("## Dữ kiện paradigm (engine tính):")
     for w in three_layer.get("warnings", []):
+        if w["type"] == "ba_vong":
+            continue  # việc hậu trường, không nói gì về con người
         parts.append(f"- [{w['type']}] {w['msg']}")
 
     # Trạng thái miếu-hãm từng chính tinh (Việc 2)
@@ -541,36 +590,13 @@ def _compose_user_prompt(three_layer: dict, la_so_input: dict, feedback: dict | 
     if star_levels:
         parts.append("")
         parts.append("## Trạng thái miếu-hãm (đối chiếu bảng — chỉ luận theo trạng thái THẬT này):")
-        for s, info in star_levels.items():
-            parts.append(f"- {vi_star(s)}: {info['level']} (tại {vi_chi(info['palace_chi'])})")
+        parts.append(", ".join(f"{vi_star(s)} {info['level']} ({vi_chi(info['palace_chi'])})"
+                               for s, info in star_levels.items()))
 
     parts.append("")
-    parts.append("## Trích sách theo sao × cung (chọn lọc, tối đa 2/sao):")
-    count = 0
-    for palace, pdata in (three_layer.get("lop_3_sach_co", {}).get("per_palace") or {}).items():
-        # Palace chức năng vẽ nên CON NGƯỜI: mệnh + tài/quan/phu_the/phúc + thiên di,
-        # thêm tật ách (thân-tâm) + nô bộc (đối nhân xử thế) cho dày chân dung.
-        if palace not in ("menh", "tai_bach", "quan_loc", "phu_the", "phuc_duc",
-                          "thien_di", "tat_ach", "no_boc"):
-            continue
-        for star, cv in pdata.get("cross_views", {}).items():
-            shown = 0
-            for school, atoms in cv.get("schools", {}).items():
-                for a in atoms[:2]:  # tối đa 2 atom / school (trước: 1) → dày dẫn chứng
-                    if shown >= 3 or count >= 30:  # trước: 2/sao, trần 18
-                        break
-                    if a.get("dieu_kien_khop") is False:
-                        continue  # atom lệch điều kiện miếu-hãm — không feed LLM
-                    ok, mark = _fb_atom_ok(feedback, a.get("atom_id"))
-                    if not ok:
-                        continue  # user đã nói điều này KHÔNG đúng → bỏ
-                    vt = a.get("viet_thuan") or ""
-                    if vt:
-                        parts.append(
-                            f"- {mark}{vi_star(star)} × {vi_palace(palace)} ({school}): {vt[:360]}"
-                        )
-                        shown += 1
-                        count += 1
+    parts.append("## Lời sách về các sao của người này (đã lọc theo lá; chọn vài câu sát nhất, không cần dùng hết):")
+    for dau, sao, cung, phai, loi in _chon_trich(three_layer, la_so_input, feedback):
+        parts.append(f"- {dau}{vi_star(sao)} × {vi_palace(cung)} ({SCHOOL_NAMES.get(phai, phai)}): {loi}")
 
     # Tứ Hóa — trục động của lá số (Lộc/Quyền/Khoa/Kỵ đóng cung nào)
     tu_hoa = la_so_input.get("tu_hoa") or []
@@ -593,27 +619,26 @@ def _compose_user_prompt(three_layer: dict, la_so_input: dict, feedback: dict | 
     if bo_menh:
         parts.append("")
         parts.append("## Bộ phụ tinh quanh cung Mệnh (xem theo cặp + thế, không lẻ):")
-        for bo in bo_menh[:5]:
+        for bo in [b for b in bo_menh if any(a.get("sat_la") for ds in (b.get("schools") or {}).values() for a in ds)][:4]:
             cap = "đủ cặp" if bo["du_cap"] else "lẻ"
             parts.append(f"- {bo['ten']} ({bo['loai']}) — {bo['the_vi']}, {cap}")
-            for school, atoms in (bo.get("schools") or {}).items():
-                for a in atoms[:1]:
-                    vt = a.get("viet_thuan") or a.get("source_quote") or ""
-                    if vt:
-                        parts.append(f"  · ({school}) {vt[:300]}")
+            for school, a in [(sc, x) for sc, ds in (bo.get("schools") or {}).items() for x in ds if x.get("sat_la")][:2]:
+                vt = loi_sach(a)
+                if vt:
+                    parts.append(f"  · ({SCHOOL_NAMES.get(school, school)}) {vt}")
 
     # Cách cục có tên riêng — máy match chính xác điều kiện
     named = (three_layer.get("lop_3_sach_co") or {}).get("cach_cuc_named") or []
     if named:
         parts.append("")
         parts.append("## Cách cục có tên trong lá số (máy match điều kiện chính xác):")
-        for cc in named[:4]:
+        for cc in named[:3]:
             parts.append(f"- {cc['ten']} ({cc['loai']}): {cc['dieu_kien']}")
             for school, atoms in (cc.get("schools") or {}).items():
-                for a in atoms[:1]:
-                    vt = a.get("viet_thuan") or a.get("source_quote") or ""
+                for a in [x for x in atoms if sat_la(x, la, None)][:1]:
+                    vt = loi_sach(a)
                     if vt:
-                        parts.append(f"  · ({school}) {vt[:300]}")
+                        parts.append(f"  · ({SCHOOL_NAMES.get(school, school)}) {vt}")
 
     # Tổ hợp cung Mệnh (tam phương tứ chính / giáp / mượn sao) — chống luận máy móc
     menh_chi = la_so_input.get("menh_palace")
@@ -632,12 +657,12 @@ def _compose_user_prompt(three_layer: dict, la_so_input: dict, feedback: dict | 
             )
         shown_th = 0
         for school, atoms in th.get("schools", {}).items():
-            for a in atoms[:1]:
-                if shown_th >= 4:
+            for a in [x for x in atoms if sat_la(x, la, CHI_RING.index(menh_chi))][:1]:
+                if shown_th >= 2:
                     break
-                vt = a.get("viet_thuan") or a.get("source_quote") or ""
+                vt = loi_sach(a)
                 if vt:
-                    parts.append(f"- ({school}, {'/'.join(a.get('relations', []))}): {vt[:360]}")
+                    parts.append(f"- ({SCHOOL_NAMES.get(school, school)}): {vt}")
                     shown_th += 1
 
     # Đại vận hiện tại (BIẾN) — Việc 3 (đọc từ three_layer: đã áp mượn sao nếu vô chính diệu)

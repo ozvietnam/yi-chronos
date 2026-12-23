@@ -8,6 +8,10 @@ Tầng này chạy cho cả 12 cung, bồi vào luận giải + narrative.
 """
 from __future__ import annotations
 
+import re
+import unicodedata
+from functools import lru_cache
+
 CHI_RING = ["ty", "suu", "dan", "mao", "thin", "ti",
             "ngo", "mui", "than", "dau", "tuat", "hoi"]
 
@@ -97,27 +101,80 @@ def luan_bo_phu_tinh(target_chi: str, all_stars: dict[str, list[str]]) -> list[d
     return out
 
 
-def atoms_for_bo(sao_a: str, sao_b: str, limit_per_school: int = 1) -> dict:
-    """Pull atoms nói về CẢ 2 sao của bộ (star tag chứa cả a lẫn b)."""
+def _chuan(chu: str) -> str:
+    """Gộp các lối viết khác nhau của cùng một tên sao: Hỷ/Hỉ, Quí/Quý, Hoả/Hỏa, Thân/Thần do bản in."""
+    chu = unicodedata.normalize("NFC", chu or "").lower()
+    for cu, moi in (("hỷ", "hỉ"), ("quí", "quý"), ("hoả", "hỏa"), ("toạ", "tọa"), ("cô thân", "cô thần"), ("thái phụ", "thai phụ")):
+        chu = chu.replace(cu, moi)
+    return chu
+
+
+@lru_cache(maxsize=64)
+def _mau_ten_bo(sao_a: str, sao_b: str) -> re.Pattern:
+    """Mẫu tìm tên bộ: tên đủ của một trong hai sao, hoặc lối gọi tắt hai chữ ("Kình Đà", "Khốc Hư", "Cô Quả", "Hỉ Hồng")."""
+    ten = next((_chuan(t).split(" – ") for _, a, b, t, _ in BO_PHU_TINH if {a, b} == {sao_a, sao_b}), None)
+    if ten is None:
+        raise ValueError(f"không có bộ {sao_a} – {sao_b} trong BO_PHU_TINH")
+    tat = []
+    for x in ten[0].split():
+        for y in ten[1].split():
+            if x != y:
+                tat += [rf"{x}[\s,/–-]+{y}", rf"{y}[\s,/–-]+{x}"]
+    return re.compile(rf"(?<!\w)(?:{'|'.join([*map(re.escape, ten), *tat])})(?!\w)")
+
+
+def _nhac_bo(chu: str, sao_a: str, sao_b: str) -> bool:
+    """Nguyên văn có gọi tên bộ sao không; thẻ sao do máy gắn hay rộng hơn câu.
+
+    Tên lấy từ BO_PHU_TINH chứ không từ `vi_star`: bảng tên của `vi_star` thiếu dấu ở nhiều phụ tinh ("Long Tri").
+    """
+    from .khop_la import doc_cau
+
+    if _mau_ten_bo(sao_a, sao_b).search(_chuan(chu)):
+        return True
+    return any(m in (sao_a, sao_b) for nh in doc_cau(chu)["sao"] for n in nh["nhom"] for m in n)
+
+
+def atoms_for_bo(sao_a: str, sao_b: str, limit_per_school: int = 1, la: dict | None = None,
+                 chi: str | None = None, the: str | None = None) -> dict:
+    """Pull atoms nói về CẢ 2 sao của bộ (star tag chứa cả a lẫn b).
+
+    la + chi: lá đang đọc và cung của bộ → chỉ giữ câu gọi đúng tên bộ và hợp lá (`khop_la.hop_cung`).
+    """
     import sqlite3
     from pathlib import Path
-    from .cross_school import SCHOOL_MAP, _fetch_atom_details
+    from .cross_school import SCHOOL_MAP, _fetch_atom_details, _lay_chu
+    from .khop_la import hop_cung, sat_la, yeu_cau_cua_y
     db = Path(__file__).resolve().parents[2] / "data" / "yi_wiki" / "wiki.sqlite3"
     conn = sqlite3.connect(db)
     conn.row_factory = sqlite3.Row
     rows = conn.execute(
-        """SELECT a.atom_id, a.subject_identifiers, a.confidence, c.book_corpus_id
+        """SELECT a.atom_id, a.source_quote, a.confidence, c.book_corpus_id
            FROM atomic_questions a JOIN chunks_v2 c ON c.chunk_id=a.chunk_id
            WHERE a.subject_identifiers LIKE ? AND a.subject_identifiers LIKE ?
-             AND a.founder_verified >= 0 ORDER BY a.confidence DESC LIMIT 30""",
+             AND a.founder_verified >= 0
+             AND a.subject_identifiers NOT LIKE '%"anti_paradigm"%'
+             AND a.subject_identifiers NOT LIKE '%"quan_diem"%'
+           ORDER BY a.confidence DESC, a.atom_id LIMIT 200""",
         (f"%{sao_a}%", f"%{sao_b}%"),
     ).fetchall()
+    if la is not None:
+        goc = CHI_RING.index(chi) if chi in CHI_RING else None
+        rows = [r for r in rows if _nhac_bo(r["source_quote"], sao_a, sao_b)]
+        chu = _lay_chu(conn, [r["atom_id"] for r in rows])
+        rows = [r for r in rows if hop_cung(yeu_cau_cua_y(r["atom_id"], chu.get(r["atom_id"], "")), la, goc)]
+        rows = [{**dict(r), "sat": sat_la(dict(r), la, goc, the)} for r in rows]
+        rows.sort(key=lambda r: not r["sat"])  # câu tả đúng thế của lá đứng trước
     by_school: dict[str, list[int]] = {}
     for r in rows:
         sc = SCHOOL_MAP.get(r["book_corpus_id"])
         if sc and len(by_school.setdefault(sc, [])) < limit_per_school:
             by_school[sc].append(r["atom_id"])
     schools = {sc: _fetch_atom_details(conn, ids) for sc, ids in by_school.items()}
+    sat = {r["atom_id"] for r in rows if la is not None and r["sat"]}
+    for ds in schools.values():
+        for a in ds:
+            a["sat_la"] = a["atom_id"] in sat
     conn.close()
     return {"schools": schools, "total_atoms": sum(len(v) for v in schools.values())}
 

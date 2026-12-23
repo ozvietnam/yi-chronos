@@ -147,6 +147,7 @@ tests/test_sqlite_tune.py
 tests/test_startup_db_race.py
 tests/test_static_delivery.py
 tests/test_stepclock_tool.py
+tests/test_sua_dieu_van.py
 tests/test_subscriptions_dual.py
 tests/test_sync_firebase.py
 tests/test_sync_history.py
@@ -169,6 +170,7 @@ tests/test_tu_tuc_reader.py
 tests/test_tu_vi_3layer_auth.py
 tests/test_tu_vi_advanced.py
 tests/test_tu_vi_an_sao.py
+tests/test_tu_vi_bai_may_viet.py
 tests/test_tu_vi_chinh_tinh.py
 tests/test_tu_vi_do_sang_hinh.py
 tests/test_tu_vi_feedback.py

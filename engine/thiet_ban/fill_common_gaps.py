@@ -57,5 +57,4 @@ def fill(dry_run: bool = False) -> dict:
 
 
 if __name__ == "__main__":
-    import sys
-    print(fill(dry_run="--dry" in sys.argv))
+    raise SystemExit("ĐÃ NGỪNG DÙNG (ADR-0013): trình này ghi chữ bản số hoá đè lên chữ sách in. Dùng scripts/sua_dieu_van.py.")

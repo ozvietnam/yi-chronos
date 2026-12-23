@@ -101,7 +101,7 @@ def luu_tru_for_year(
     tieu_han_branch = _BRANCHES[tieu_han_idx]
 
     # Transit Tứ Hóa from target year's stem.
-    luu_tu_hoa = tu_hoa_assignments(target_stem)
+    luu_tu_hoa = tu_hoa_assignments(target_stem, la_so.get("tu_hoa_phai"))
 
     # Transit sát tinh + phụ tinh from target stem.
     luu_loc_ton = _BRANCHES[loc_ton(target_stem)]

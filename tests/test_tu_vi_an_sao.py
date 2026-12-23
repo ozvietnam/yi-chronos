@@ -204,6 +204,86 @@ def test_tu_hoa_all_10_stems_have_4_assignments():
         assert set(h.keys()) == {"Lộc", "Quyền", "Khoa", "Kỵ"}
 
 
+# ─── Tứ Hóa theo phái ─────────────────────────────────────────────────────────
+
+_LA = dict(lunar_month=7, lunar_day=10, hour_branch="Mão", year_branch="Ngọ", gender="nữ")
+
+
+def test_bang_theo_phai_khop_tung_o_voi_sach_neu_o_nguon():
+    """Mỗi phái: đủ mười can, từng ô đúng như sách ghi trong tu_hoa_theo_sach.json."""
+    import json
+    from pathlib import Path
+    from engine.tu_vi.tu_hoa_phai import PHAI, THU_TU_HOA, bang_tu_hoa
+    tep = Path(__file__).resolve().parents[1] / "data/tu_dien_co_nguon/tu_hoa_theo_sach.json"
+    sach = json.loads(tep.read_text(encoding="utf-8"))["sach"]
+    for ma, phai in PHAI.items():
+        doc = sach[phai["sach"]]["doc"]
+        assert len(doc) == 10, ma
+        for can, hoa in bang_tu_hoa(ma).items():
+            assert [hoa[h] for h in THU_TU_HOA] in [d["sao"] for d in doc[can]], (ma, can)
+
+
+def test_moi_o_ghi_khac_deu_khac_that_va_khong_sua_bang_mac_dinh():
+    from copy import deepcopy
+    from engine.tu_vi.tu_hoa_phai import PHAI, bang_tu_hoa
+    truoc = deepcopy(TU_HOA_TABLE)
+    for ma, phai in PHAI.items():
+        bang_tu_hoa(ma)
+        for can, o in phai["khac"].items():
+            for hoa, sao in o.items():
+                assert TU_HOA_TABLE[can][hoa] != sao, (ma, can, hoa)
+    assert TU_HOA_TABLE == truoc
+    assert bang_tu_hoa() == bang_tu_hoa("") == bang_tu_hoa("mac_dinh") == TU_HOA_TABLE
+
+
+@pytest.mark.parametrize("can", ["Mậu", "Canh", "Nhâm"])
+def test_chon_phai_chi_doi_tu_hoa_cua_la_so(can):
+    from engine.tu_vi.tu_hoa_phai import bang_tu_hoa
+    goc = cast_la_so(year_stem=can, **_LA)
+    assert cast_la_so(year_stem=can, tu_hoa_phai="mac_dinh", **_LA) == goc
+    assert "tu_hoa_phai" not in goc
+    la = cast_la_so(year_stem=can, tu_hoa_phai="trung_chau", **_LA)
+    assert la.pop("tu_hoa_phai") == "trung_chau"
+    assert la.pop("tu_hoa") == bang_tu_hoa("trung_chau")[can] != goc["tu_hoa"]
+    goc.pop("tu_hoa")
+    assert la == goc
+
+
+def test_phai_la_thi_bao_loi_khong_roi_ve_mac_dinh():
+    with pytest.raises(ValueError, match="khong_co"):
+        cast_la_so(year_stem="Canh", tu_hoa_phai="khong_co", **_LA)
+
+
+def test_van_han_va_luu_tru_dung_cung_bang_voi_la_so():
+    from engine.tu_vi.luu_tru import luu_tru_for_year
+    from engine.tu_vi.van_han import _hoa_lit, phi_hoa
+    la = cast_la_so(year_stem="Mậu", tu_hoa_phai="trung_chau", **_LA)
+    goc = cast_la_so(year_stem="Mậu", **_LA)
+
+    def khoa(la_so):
+        return next(h["sao"] for h in _hoa_lit("Canh", la_so) if h["hoa"] == "Khoa")
+    assert (khoa(goc), khoa(la)) == ("Thái Âm", "Thiên Phủ")
+
+    def nam_2030(la_so):                       # 2030 = Canh Tuất
+        return luu_tru_for_year(la_so=la_so, target_year=2030, birth_year=1978)["luu_tu_hoa"]
+    assert (nam_2030(goc)["Khoa"], nam_2030(la)["Khoa"]) == ("Thái Âm", "Thiên Phủ")
+
+    # Hai tầng cùng can Canh: sao hoá Khoa trùng phùng phải là sao của bảng đang chọn.
+    tang = [("đại vận", "Canh"), ("lưu niên", "Canh")]
+    trung = {t["sao"] for t in phi_hoa(la, tang, with_rules=False)["trung_phung"]}
+    assert "Thiên Phủ" in trung and "Thái Âm" not in trung
+
+
+def test_lua_chon_cho_man_hinh():
+    from engine.tu_vi.tu_hoa_phai import PHAI, lua_chon
+    khac = {can for can in TU_HOA_TABLE if lua_chon(can)["khac_nhau"]}
+    assert khac == {"Mậu", "Canh", "Nhâm"}
+    chon = lua_chon("Canh", "thien_luong")
+    assert chon["dang_dung"] == "thien_luong"
+    assert [p["ma"] for p in chon["cac_phai"]] == list(PHAI)
+    assert all(p["nguon"] and p["ten"] for p in chon["cac_phai"])
+
+
 # ─── 6 phụ tinh ───────────────────────────────────────────────────────────────
 
 
@@ -348,6 +428,39 @@ def test_cast_la_so_rejects_invalid_gender():
             lunar_month=6, lunar_day=30, hour_branch="Tỵ",
             year_stem="Ất", year_branch="Sửu", gender="other",
         )
+
+
+def test_api_doi_phai_tu_hoa_tu_ngay_sinh_toi_van_han():
+    """Đường khách đi: ngày sinh → /cast → /van-han, chọn phái nào thì cả ba tầng cùng theo phái ấy."""
+    from fastapi.testclient import TestClient
+
+    from api.main import app
+
+    client = TestClient(app)
+    sinh = {"birth_datetime_local": "1990-08-15T10:00", "gender": "nữ"}      # năm Canh Ngọ
+
+    def goi(duong, **them):
+        tra = client.post(f"/api/tu-vi/{duong}", json={**sinh, **them})
+        assert tra.status_code == 200
+        return tra.json()
+
+    goc, chon = goi("cast"), goi("cast", tu_hoa_phai="trung_chau")
+    assert goc["la_so"]["tu_hoa"]["Khoa"] == "Thái Âm"
+    assert chon["la_so"]["tu_hoa"]["Khoa"] == "Thiên Phủ"
+    assert goc["tu_hoa_lua_chon"]["dang_dung"] == "mac_dinh" and goc["tu_hoa_lua_chon"]["khac_nhau"]
+    assert chon["tu_hoa_lua_chon"]["dang_dung"] == "trung_chau"
+    assert goi("cast", tu_hoa_phai="khong_co")["status"] == "error"
+
+    def khoa_nam_2030(**them):                                              # 2030 = Canh Tuất
+        khoi = goi("van-han", tang="luu_nien", year=2030, want_llm=False, **them)["block"]
+        return next(h["sao"] for h in khoi["tu_hoa_van"] if h["hoa"] == "Khoa")
+    assert khoa_nam_2030() == "Thái Âm"
+    assert khoa_nam_2030(tu_hoa_phai="trung_chau") == "Thiên Phủ"
+
+    def buc_tranh(**them):
+        return goi("van-han", tang="life_arc", buoc="nam", tu_nam=2026, den_nam=2036, **them)
+    assert buc_tranh() == buc_tranh(tu_hoa_phai="mac_dinh")
+    assert buc_tranh() != buc_tranh(tu_hoa_phai="trung_chau")
 
 
 def test_api_tu_vi_cast_direct_mode():

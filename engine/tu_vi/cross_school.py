@@ -30,7 +30,7 @@ SCHOOL_MAP = {
 }
 
 SCHOOL_NAMES = {
-    "trung_chau":    "Trung Châu (Vương Đình Chỉ)",
+    "trung_chau":    "Trung Châu (Vương Đình Chi)",
     "tran_doan":     "Trần Đoàn (Toàn Thư — Vũ Tài Lục)",
     "tran_doan_zh":  "Trần Đoàn (TVDSTT bản dịch Trung — Q1 Phú + Q3)",
     "thien_luong":   "Cụ Thiên Lương (Nghiệm Lý)",
@@ -152,8 +152,10 @@ _THU_TU_KHOP = {"rieng": 0, "": 1, "chua_ro": 2}
 def luan_sao_cung(star: str, palace: str, limit_per_school: int = 5,
                   chi: str | None = None, gender: str | None = None,
                   same_stars: set | None = None, tu_chinh_stars: set | None = None,
-                  la: dict | None = None) -> dict:
+                  la: dict | None = None, giu_cau_van: bool = False) -> dict:
     """Luận giải sao × cung qua 4 hệ phái.
+
+    giu_cau_van: đang đọc cung ĐẠI VẬN, nên câu nói theo năm / vận / hạn là câu đúng chỗ, không bỏ.
 
     Returns dict:
       {
@@ -218,7 +220,7 @@ def luan_sao_cung(star: str, palace: str, limit_per_school: int = 5,
         giu = []
         for it in items:
             k, ly_do = kq[it["atom_id"]]
-            if k in (KHONG_KHOP, TUY_VAN):
+            if k == KHONG_KHOP or (k == TUY_VAN and not giu_cau_van):
                 if it["atom_id"] not in nhan_khop:
                     da_loc[k] += 1
                     da_loc["ma"][k].append(it["atom_id"])
@@ -226,7 +228,7 @@ def luan_sao_cung(star: str, palace: str, limit_per_school: int = 5,
                         da_loc["vi_du"].append({"atom_id": it["atom_id"], "ly_do": ly_do})
                 nhan_khop[it["atom_id"]] = (k, ly_do)
                 continue
-            nhan_khop[it["atom_id"]] = ("chua_ro", ly_do) if k == CHUA_RO else (ly_do, "")
+            nhan_khop[it["atom_id"]] = ("chua_ro", ly_do) if k in (CHUA_RO, TUY_VAN) else (ly_do, "")
             giu.append(it)
         items = sorted(giu, key=lambda it: _THU_TU_KHOP.get(nhan_khop[it["atom_id"]][0], 1))
 
@@ -273,6 +275,27 @@ def luan_sao_cung(star: str, palace: str, limit_per_school: int = 5,
         "schools_present": [sc for sc, atoms in schools_atoms.items() if atoms],
         "total_atoms": sum(len(a) for a in schools_atoms.values()),
     }
+
+
+_BENH_NANG_RE = re.compile(r"(?<!\w)(?:liệt|bất toại|tai biến|trúng phong|đau thắt|xơ vữa|ung thư|ung bướu|sẩy thai|mù|điếc"
+                           r"|tàn tật|đột quỵ|nhồi máu|angina|chết|tử vong|trúng độc|dùng độc|lầm thuốc)(?!\w)", re.IGNORECASE)
+
+
+def co_benh_nang(chu: str) -> bool:
+    """Lời đoán bệnh nặng / tai họa thân thể: vẫn hiện nguyên văn ở phần trích sách, nhưng không đưa cho máy viết kể lại."""
+    return bool(_BENH_NANG_RE.search(chu or ""))
+
+
+def loi_sach(a: dict, tran: int = 320) -> str:
+    """Lời đưa cho máy viết: ưu tiên NGUYÊN VĂN; phú cổ hoặc chữ Hán thì dùng lời diễn. Dài quá thì cắt ở cuối câu."""
+    goc = " ".join((a.get("source_quote") or "").replace("**", "").split())
+    dien = " ".join((a.get("viet_thuan") or "").split())
+    kho = not goc or " / " in goc or bool(re.search(r"[\u4e00-\u9fff]", goc))
+    chu = (dien or goc) if kho or len(goc) < 25 else goc
+    if len(chu) <= tran:
+        return chu
+    cat = max(chu.rfind(d, 0, tran) for d in (". ", "; ", ".", ";"))
+    return chu[:cat + 1].strip() if cat > 60 else ""
 
 
 # ── Retrieval v2: atoms tổ hợp cung (tam phương / hội chiếu / giáp / mượn sao) ──

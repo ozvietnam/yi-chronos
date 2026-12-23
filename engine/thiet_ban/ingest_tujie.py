@@ -8,7 +8,7 @@ NEO bằng số OCR đọc được, gán số theo SEGMENT giữa 2 anchor:
   - segment DRIFT (anchor lệch số hàng) → BỎ phần trong (chỉ giữ anchor) = không bịa.
 Số 条文 cũng nằm ở text-block (vd 3142 ngoài bảng) → lấp `anchored`.
 
-Bản 图解 ≠ bản DB cũ (邵乙) ~38% → giữ corpus RIÊNG, engine ưu tiên 图解, fallback DB.
+Bản 图解 khác bản DB (邵乙) ở chừng 10% số (từng ghi ~38%, đó là do bảng cũ trôi số, xem ADR-0013) → giữ corpus RIÊNG, engine ưu tiên 图解, fallback DB.
 MinerU pass này chỉ phủ ~57% (table-detect sót ~88 trang 下篇) → phần còn lại chờ
 re-OCR vision (bookflow Stage 5). KHÔNG bịa phần thiếu.
 """
