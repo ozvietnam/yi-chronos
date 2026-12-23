@@ -1,6 +1,7 @@
 <template>
   <div class="tu-vi-3layer-panel">
     <h2>🌌 Luận giải Tử Vi theo sách</h2>
+    <p v-if="tenPhaiDangChon">Tứ Hóa theo bảng: <b>{{ tenPhaiDangChon }}</b></p>
 
     <div v-if="loading" class="loading">Đang luận giải lá số...</div>
 
@@ -240,6 +241,7 @@
               <span v-if="cc.do_hiem" class="badge">{{ cc.do_hiem }}</span>
             </h5>
             <p class="cc-dieu-kien">{{ cc.loi_doc || cc.dieu_kien }}</p>
+            <p v-if="cc.di_biet" class="cc-dieu-kien">Sách khác nói: {{ cc.di_biet }}</p>
             <div v-if="cc.nguon" class="meta">📍 {{ cc.nguon }}</div>
             <template v-for="(atoms, school) in cc.schools" :key="school">
             <div v-if="atoms && atoms.length > 0" class="school-view">
@@ -348,6 +350,7 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import { renderMarkdown, escapeHtml } from '../utils/tuviMarkdown.js'  // XSS-safe (escape-first)
 import MuoiHaiCung from './MuoiHaiCung.vue'
+import { kemTuHoaPhai, phaiTuHoa, tenPhaiDangChon } from '../composables/useTuHoaPhai.js'
 
 const props = defineProps({
   // "1988-06-05T23:30" — nếu có thì gọi from-birth, không thì founder-demo
@@ -368,6 +371,7 @@ const showAtoms = ref(false)  // dẫn chứng thô ẩn mặc định — atoms
 // Góc nhìn Thiên Lương (lazy theo lá số)
 const thienLuong = ref(null)
 async function loadThienLuong() {
+  const cuaLuot = luot
   if (!props.birthDatetimeLocal) return
   try {
     const r = await fetch('/api/tu-vi/thien-luong', {
@@ -375,6 +379,7 @@ async function loadThienLuong() {
       body: JSON.stringify({ birth: props.birthDatetimeLocal, gender: props.gender }),
     })
     const d = await r.json()
+    if (cuaLuot !== luot) return
     if (r.ok && d.bac_tuoi) thienLuong.value = d   // trả lời lỗi mà gán vào thì cả trang ngừng vẽ
   } catch { /* để trống nếu lỗi */ }
 }
@@ -411,14 +416,18 @@ const feedbackSent = ref({})
 const feedbackNeedLogin = ref(false)
 const traiNghiem = ref('')
 
+// Mỗi lần đổi lá số là một lượt mới. Câu trả lời về trễ của lượt trước bị bỏ, không rơi vào trang của người sau.
+let luot = 0
+
 function _birthBody(extra) {
-  return JSON.stringify({
+  return JSON.stringify(kemTuHoaPhai({
     birth_datetime_local: props.birthDatetimeLocal,
     timezone: props.timezone, gender: props.gender, ...extra,
-  })
+  }))
 }
 
 async function loadChuDeSau(slug) {
+  const cuaLuot = luot, conXem = () => cuaLuot === luot && chuDeActive.value === slug   // còn đúng người, đúng chủ đề
   if (!props.birthDatetimeLocal || !slug) return
   if (sauCache[slug]) { sauText.value = sauCache[slug].t; sauNguyenLieu.value = sauCache[slug].n; return }
   sauLoading.value = true; sauText.value = null; sauNguyenLieu.value = []; sauErr.value = ''
@@ -427,16 +436,18 @@ async function loadChuDeSau(slug) {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: _birthBody({ chu_de: slug }),
     })
     const data = await res.json()
+    if (!conXem()) return
     if (data.narrative) {
       sauText.value = data.narrative; sauNguyenLieu.value = data.nguyen_lieu || []
       sauCache[slug] = { t: data.narrative, n: sauNguyenLieu.value }
     } else {
       sauErr.value = data.error || 'Chưa luận sâu được, anh/chị thử lại sau giây lát.'
     }
-  } catch { sauErr.value = 'Lỗi kết nối, thử lại.' } finally { sauLoading.value = false }
+  } catch { if (conXem()) sauErr.value = 'Lỗi kết nối, thử lại.' } finally { if (conXem()) sauLoading.value = false }
 }
 
 async function loadGiaVi(slug) {
+  const cuaLuot = luot, conXem = () => cuaLuot === luot && chuDeActive.value === slug   // còn đúng người, đúng chủ đề
   if (!props.birthDatetimeLocal || !slug) return
   if (giaViCache[slug]) { giaViList.value = giaViCache[slug]; return }
   giaViLoading.value = true; giaViList.value = []
@@ -445,8 +456,9 @@ async function loadGiaVi(slug) {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: _birthBody({ chu_de: slug }),
     })
     const data = await res.json()
+    if (!conXem()) return
     giaViList.value = data.cau_hoi || []; giaViCache[slug] = giaViList.value
-  } catch { /* lỗi */ } finally { giaViLoading.value = false }
+  } catch { /* lỗi */ } finally { if (conXem()) giaViLoading.value = false }
 }
 
 async function sendFeedback(q, answer) {
@@ -473,6 +485,7 @@ async function sendTraiNghiem() {
 }
 
 async function loadChuDe(slug) {
+  const cuaLuot = luot, conXem = () => cuaLuot === luot && chuDeActive.value === slug   // còn đúng người, đúng chủ đề
   if (!props.birthDatetimeLocal) return
   chuDeActive.value = slug
   chuDeErr.value = ''
@@ -480,6 +493,7 @@ async function loadChuDe(slug) {
   chuDeTen.value = m ? m.ten : ''
   // reset món sâu + gia vị khi đổi món
   sauText.value = null; sauNguyenLieu.value = []; giaViList.value = []
+  sauErr.value = ''; sauLoading.value = false; giaViLoading.value = false; chuDeLoading.value = false
   feedbackSent.value = {}; feedbackNeedLogin.value = false; traiNghiem.value = ''
   tuTucReading.value = null; phuTheSignals.value = null
   if (chuDeCache[slug]) {
@@ -493,14 +507,10 @@ async function loadChuDe(slug) {
     const res = await fetch('/api/tu-vi/3-layer/chu-de', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        birth_datetime_local: props.birthDatetimeLocal,
-        timezone: props.timezone,
-        gender: props.gender,
-        chu_de: slug,
-      }),
+      body: _birthBody({ chu_de: slug }),
     })
     const data = await res.json()
+    if (!conXem()) return
     // Bài đọc deterministic hiện độc lập với narrative LLM (kể cả khi LLM lỗi/rate-limit).
     tuTucReading.value = data.tu_tuc_reading || null
     phuTheSignals.value = data.phu_the_signals || null
@@ -509,30 +519,27 @@ async function loadChuDe(slug) {
     if (data.narrative) {  // chỉ nhớ khi có bài, để bấm lại còn viết lại được
       chuDeCache[slug] = { narrative: data.narrative || null, tuTuc: tuTucReading.value, phuThe: phuTheSignals.value }
     }
-  } catch { chuDeErr.value = 'Bài viết riêng cho mục này chưa soạn được lúc này, anh/chị bấm lại sau ít phút.' } finally {
-    chuDeLoading.value = false
+  } catch { if (conXem()) chuDeErr.value = 'Bài viết riêng cho mục này chưa soạn được lúc này, anh/chị bấm lại sau ít phút.' } finally {
+    if (conXem()) chuDeLoading.value = false
   }
 }
 
 async function loadNarrative() {
+  const cuaLuot = luot
   if (!props.birthDatetimeLocal) return
   narrativeLoading.value = true; narrativeErr.value = ''
   try {
     const res = await fetch('/api/tu-vi/3-layer/narrative', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        birth_datetime_local: props.birthDatetimeLocal,
-        timezone: props.timezone,
-        gender: props.gender,
-        force: !!narrative.value,  // đã có → user bấm lại = viết lại
-      }),
+      body: _birthBody({ force: !!narrative.value }),  // đã có → user bấm lại = viết lại
     })
     const data = await res.json()
+    if (cuaLuot !== luot) return
     if (data.narrative) narrative.value = data.narrative
     else narrativeErr.value = 'Bài viết riêng chưa soạn được lúc này. Dưới đây là phần đọc lá số cơ bản.'
-  } catch { narrativeErr.value = 'Bài viết riêng chưa soạn được lúc này. Dưới đây là phần đọc lá số cơ bản.' } finally {
-    narrativeLoading.value = false
+  } catch { if (cuaLuot === luot) narrativeErr.value = 'Bài viết riêng chưa soạn được lúc này. Dưới đây là phần đọc lá số cơ bản.' } finally {
+    if (cuaLuot === luot) narrativeLoading.value = false
   }
 }
 
@@ -710,6 +717,15 @@ function annotateTerms(text) {
 }
 
 async function load() {
+  const cuaLuot = ++luot
+  narrative.value = null  // reset khi đổi lá số
+  // Reset món chính khi đổi lá số (cache theo phiên giữ riêng, nhưng UI về trạng thái chọn)
+  chuDeActive.value = null; chuDeText.value = null; narrativeErr.value = ''; chuDeErr.value = ''; sauErr.value = ''
+  // Quên hết bài của lá trước: bài đào sâu và câu gia vị từng ở lại, người sau thấy bài của người trước.
+  for (const nho of [chuDeCache, sauCache, giaViCache]) Object.keys(nho).forEach(k => delete nho[k])
+  sauText.value = null; sauNguyenLieu.value = []; giaViList.value = []; tuTucReading.value = null; phuTheSignals.value = null
+  thienLuong.value = null
+  for (const co of [sauLoading, giaViLoading, chuDeLoading, narrativeLoading]) co.value = false
   loading.value = true
   error.value = null
   try {
@@ -718,34 +734,26 @@ async function load() {
       res = await fetch('/api/tu-vi/3-layer/from-birth', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          birth_datetime_local: props.birthDatetimeLocal,
-          timezone: props.timezone,
-          gender: props.gender,
-        }),
+        body: _birthBody(),
       })
     } else {
       res = await fetch('/api/tu-vi/3-layer/founder-demo')
     }
     const data = await res.json()
+    if (cuaLuot !== luot) return
     if (data.detail) throw new Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail))
     result.value = data
-    narrative.value = null  // reset khi đổi lá số
-    // Reset món chính khi đổi lá số (cache theo phiên giữ riêng, nhưng UI về trạng thái chọn)
-    chuDeActive.value = null; chuDeText.value = null; narrativeErr.value = ''; chuDeErr.value = ''
-    Object.keys(chuDeCache).forEach(k => delete chuDeCache[k])
-    thienLuong.value = null
     // Bài luận mượt là MẶC ĐỊNH — tự chạy ngay sau khi có lá số
     if (props.birthDatetimeLocal) { loadNarrative(); loadThienLuong() }
   } catch (e) {
-    error.value = `Lỗi: ${e.message}`
+    if (cuaLuot === luot) error.value = `Lỗi: ${e.message}`
   } finally {
-    loading.value = false
+    if (cuaLuot === luot) loading.value = false
   }
 }
 
 onMounted(() => { loadGlossary(); loadChuDeList(); load(); })
-watch(() => props.birthDatetimeLocal, load)
+watch([() => props.birthDatetimeLocal, () => props.gender, phaiTuHoa], load)
 </script>
 
 <style scoped>

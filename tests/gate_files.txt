@@ -187,6 +187,8 @@ tests/test_tu_vi_muoi_hai_cung.py
 tests/test_tu_vi_ngu_hanh_nen.py
 tests/test_tu_vi_paradigm_engine.py
 tests/test_tu_vi_phep_an_quyen_2.py
+tests/test_tu_vi_so_luat_goc.py
+tests/test_tu_vi_theo_phai_da_chon.py
 tests/test_tuvi_process.py
 tests/test_van_han_life_arc.py
 tests/test_van_han_thuong_su.py

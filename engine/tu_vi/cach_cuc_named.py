@@ -2,9 +2,9 @@
 
 Từ truy quét thuật ngữ 2026-06-11 (Anh duyệt): 38 cách cục có tên trong sách
 (Phiếm thủy đào hoa, Thạch trung ẩn ngọc, Hỏa Tham, Lộc Mã giao trì...).
-- 18 cách có match_rule rõ → máy tự phát hiện trong lá số
-- Còn lại match_rule=null → chỉ tra atoms khi user search (điều kiện cần
-  sao vòng phụ chưa truyền, hoặc đa phái định nghĩa lệch nhau)
+- Cách nào «Toàn Thư» quyển 1 có điều kiện thì lấy theo sách ấy (THEO_SACH)
+- Các cách còn lại: điều kiện, trang sách (`nguon`) và chỗ sách khác nói khác (`di_biet`) ghi trong tệp dữ liệu;
+  đối chiếu từng trang ngày 2026-12-23. match_rule=null → chỉ để tra cứu, lý do ghi ở `di_biet`
 
 Khác cach_cuc_dict (545 cách match mờ theo overlap sao): lớp này match
 CHÍNH XÁC điều kiện sao × chi × tứ hóa.
@@ -12,6 +12,7 @@ CHÍNH XÁC điều kiện sao × chi × tứ hóa.
 from __future__ import annotations
 
 import json
+import logging
 import sqlite3
 from pathlib import Path
 
@@ -24,6 +25,8 @@ _CANDIDATES = [
 ]
 DATA_PATH = next((p for p in _CANDIDATES if p.exists()), _CANDIDATES[0])
 DB_PATH = PROJECT_ROOT / "data" / "yi_wiki" / "wiki.sqlite3"
+
+_log = logging.getLogger(__name__)
 
 CHI_RING = ["ty", "suu", "dan", "mao", "thin", "ti",
             "ngo", "mui", "than", "dau", "tuat", "hoi"]
@@ -78,6 +81,28 @@ def _eval_condition(cond: dict, ctx: dict) -> bool:
         opposite_of_a = {CHI_RING[(CHI_RING.index(c) + 6) % 12] for c in ca}
         return bool(opposite_of_a & cb)
 
+    if t == "any":
+        return any(_eval_condition(c, ctx) for c in cond["of"])
+
+    if t == "menh_or_than_has":
+        return any(cond["star"] in (all_stars.get(ctx.get(k)) or []) for k in ("menh_chi", "than_chi"))
+
+    if t == "menh_than_co_hoa":
+        return any(th.get("hoa") in cond["hoa_in"] and th.get("palace_chi") in (ctx.get("menh_chi"), ctx.get("than_chi"))
+                   for th in ctx.get("tu_hoa") or [])
+
+    if t in ("star_tu_chinh_has_all", "star_giap_lacks_all"):
+        chis = _star_chis(cond["star"], all_stars)
+        if not chis:
+            return False
+        if t == "star_giap_lacks_all":
+            i = CHI_RING.index(chis[0])
+            ke = {CHI_RING[(i - 1) % 12], CHI_RING[(i + 1) % 12]}
+            return not any(set(_star_chis(s, all_stars)) & ke for s in cond["all_of"])
+        from .paradigm.to_hop_cung import tam_phuong_tu_chinh
+        tu_chinh = set(tam_phuong_tu_chinh(chis[0])["tu_chinh"])
+        return all(set(_star_chis(s, all_stars)) & tu_chinh for s in cond["all_of"])
+
     if t == "menh_has":
         menh = ctx.get("menh_chi")
         return menh is not None and cond["star"] in (all_stars.get(menh) or [])
@@ -100,6 +125,9 @@ def _eval_condition(cond: dict, ctx: dict) -> bool:
         # Sao bị Tuần/Triệt án ngữ (cung sao đó nằm trong vùng tuần/triệt)
         tt = set(ctx.get("tuan_chi") or []) | set(ctx.get("triet_chi") or [])
         return bool(set(_star_chis(cond["star"], all_stars)) & tt)
+
+    if t == "tuan_triet_at_menh":
+        return ctx.get("menh_chi") in set(ctx.get("tuan_chi") or []) | set(ctx.get("triet_chi") or [])
 
     if t == "menh_vo_chinh_dieu":
         menh = ctx.get("menh_chi")
@@ -197,7 +225,7 @@ def _eval_condition(cond: dict, ctx: dict) -> bool:
         spans = [chis[2] - chis[0], 12 - chis[2] + chis[1], 12 - chis[1] + chis[0]]
         return min(spans) == 2
 
-    return False  # condition type lạ → không match (an toàn)
+    raise ValueError(f"loại điều kiện chưa có trong máy: {t}")   # trước 2026-12-23 trả False: hai cách cục im lặng suốt nhiều tháng
 
 
 # Cách nào «Toàn Thư» quyển 1 có điều kiện rõ thì lấy theo sách (`cach_cuc_sach`), bỏ luật máy tự đặt ở tệp này. Đo 1.200 lá:
@@ -210,7 +238,7 @@ THEO_SACH = {
     "linh_xuong_da_vu": "linh_xuong_da_vu", "co_cu_dong_lam": "co_cu_mao", "vong_ma": "ma_ngo_khong_vong",
     "phong_luu_thai_truong": "phong_luu_thai_truong",
 }
-# Hai thế này theo định nghĩa ở Trung Châu quyển 2, trang 537 (`khop_la.giap_an`).
+# Hai thế này theo định nghĩa ở Trung Châu quyển 2, trang 539 (`khop_la.giap_an`).
 THEO_KHOP_LA = {"tai_am_giap_an": "tai_am", "hinh_ky_giap_an": "hinh_ky"}
 
 
@@ -249,6 +277,7 @@ def match_named_cach_cucs(la_so_input: dict, sach: list[dict] | None = None) -> 
         "all_stars": all_stars,
         "chinh_tinh": chinh_tinh_chi,
         "menh_chi": la_so_input.get("menh_palace"),
+        "than_chi": la_so_input.get("than_palace"),
         "tu_hoa": la_so_input.get("tu_hoa") or [],
         "tuan_chi": la_so_input.get("tuan_chi") or [],
         "triet_chi": la_so_input.get("triet_chi") or [],
@@ -269,7 +298,7 @@ def match_named_cach_cucs(la_so_input: dict, sach: list[dict] | None = None) -> 
             if all(_eval_condition(c, ctx) for c in rule):
                 matched.append(cc)
         except Exception:
-            continue
+            _log.exception("lỗi xét cách cục %s", cc["slug"])
     return matched
 
 

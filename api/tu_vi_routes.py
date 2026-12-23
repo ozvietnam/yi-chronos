@@ -779,6 +779,7 @@ def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dic
 
 class _ChuDeRequest(_AnalyzeRequest):
     chu_de: str = "su_nghiep"
+    tu_hoa_phai: Optional[str] = None
 
 
 @router.post("/chu-de/doi-tam")
@@ -796,7 +797,7 @@ def tu_vi_chu_de_doi_tam(req: _ChuDeRequest, request: Request) -> dict:
     person = _resolve_person_from_request(req, request)
     try:
         la_so = cast_la_so_from_birth(birth_datetime_local=person.birth_datetime_local,
-                                      gender=person.gender, timezone=person.timezone)
+                                      gender=person.gender, timezone=person.timezone, tu_hoa_phai=req.tu_hoa_phai)
     except (ValueError, KeyError) as e:
         return {"status": "error", "message": str(e)}
     blk = doc_doi_tam(la_so, req.chu_de)

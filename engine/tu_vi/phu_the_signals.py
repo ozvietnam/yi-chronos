@@ -19,7 +19,7 @@ tuan_chi, triet_chi, tu_hoa, than_palace.
 from __future__ import annotations
 
 # Đào-hồng phụ tinh (Thiên Diêu = thien_rieu là sao đào hoa CHÍNH)
-DAO_HONG_PHU = {"thien_rieu", "dai_hao", "hong_loan", "hoa_cai"}
+DAO_HONG_PHU = {"thien_rieu", "dai_hao_nien", "hong_loan", "hoa_cai"}
 DAO_HONG_TANG = {"ta_phu", "huu_bat", "dia_khong", "dia_kiep", "dieu_khach"}
 # Nhóm chính tinh khuynh hướng đào hoa (theo kênh #3, trừ Thái Dương trọng danh dự)
 DAO_HOA_CHINH = {"liem_trinh", "tham_lang", "thien_dong", "thien_phu"}

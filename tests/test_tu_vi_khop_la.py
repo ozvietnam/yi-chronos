@@ -82,7 +82,7 @@ def test_cau_rieng_la_duoc_danh_dau():
 
 
 def test_the_giap_an_theo_dung_dinh_nghia_cua_sach():
-    """Trung Châu quyển 2 trang 537. Trước 23/12 máy đánh dấu "đúng lá này" cho cả hai thế, ở mọi lá có Thiên Tướng."""
+    """Trung Châu quyển 2 trang 539. Trước 23/12 máy đánh dấu "đúng lá này" cho cả hai thế, ở mọi lá có Thiên Tướng."""
     tai_am = doc_cau("Thiên Tướng được “Tài ấm giáp ấn” thì phú quý.")
     hinh_ky = doc_cau("Thiên Tướng bị “Hình kị giáp ấn” thì bị cô lập.")
     ca_hai = doc_cau("Thiên Tướng ưa “Tài ấm giáp ấn”, ngại “Hình kỵ giáp ấn”.")

@@ -57,7 +57,7 @@ VONG_VI_TO_CANON = {
     "Thiên Đức": "thien_duc", "Nguyệt Đức": "nguyet_duc", "Thiên Giải": "thien_giai",
     "Giải Thần": "giai_than", "Ân Quang": "an_quang", "Thai Phụ": "thai_phu",
     "Phong Cáo": "phong_cao", "Thiên Quan": "thien_quan", "Thiên Phúc": "thien_phuc",
-    "Thiên Trù": "thien_tru", "Thiên Không": "thien_khong",
+    "Thiên Trù": "thien_tru", "Thiên Không": "thien_khong", "Đại Hao đào hoa": "dai_hao_nien",
 }
 # Sao nhỏ không thuộc bảng cách cục nhưng máy đối chiếu câu sách (khop_la) cần biết chỗ đứng.
 SAO_NHO_THEM = {"Thiên Thương": "thien_thuong", "Thiên Sứ": "thien_su", "Thiên Tài": "thien_tai", "Thiên Thọ": "thien_tho",

@@ -4,18 +4,29 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23 (khuya): dọn sạch Tử Vi, đợt 2 — ADR-0025
+- **Đợt 1 đã gộp (PR #104) và lên máy chủ** (`9eb230e8`, đẩy tay); thử ba lá trên trang thật, không còn ý đã loại lọt ra.
+- **Đợt 2 ở nhánh `feat/tu-vi-dot-2-so-luat-goc`:** sổ luật gốc `data/tu_vi/so_luat_goc.json` (86 dòng, máy so với công thức của sách); sửa bốn bảng an sai;
+  40 cách cục có trang sách, 14 cách sửa điều kiện; phái Tứ Hóa tới trang luận, chủ đề, chân dung; lời Hóa Kỵ xét chỗ sao đứng
+  (`engine/tu_vi/hoa_ky.py`); khoá bài lưu sẵn thêm phụ tinh. **Đã gộp (PR #106) 23/12.**
+- **Khi thêm sao, thêm cách cục:** thêm dòng vào sổ (hoặc `nguon` trong `cach_cuc_named.json`) cùng lúc, không thì cổng đỏ.
+- **Lên máy chủ:** chép tay `data/tu_vi/so_luat_goc.json`, `cach_cuc_named.json` như các đợt trước. Kho không đổi.
+- **Việc kế:** nối phái Tứ Hóa vào bài 99 xu sau khi PR #105 gộp; rồi đợt 3, dọn kho và thư viện.
+
 ## Phiên 2026-12-23 (đêm): hội đồng tra bản chữ Hán, bài 99 xu viết ở nền — ADR-0023, ADR-0024
 - **CEO:** "Duyệt 1-4". (1) PR #103 đã gộp, đã lên máy chủ (`1c9e3066`, đẩy tay). (2) Đã xoá các dòng máy chế trong `concept_index`: 177 ở máy
   chủ, 127 ở máy phát triển. Sao lưu: `data/yi_wiki/wiki.sqlite3.bak-mayche-20261223*` ở mỗi máy (có tên người xem, không đưa vào git).
   Còn 182 đường nối mồ côi trong `atom_relations`, vô hại, chưa xoá.
 - (3) và (4) ở nhánh `feat/hoi-dong-ban-han-bai-chay-nen`: `retriever.py` (`tim_ban_han`, `CHU_DE`, lan cạnh qua khái niệm), `doc_sau_nen.py`,
-  `useBaiDocSau.js`. **Chờ CEO gộp.** Lên máy chủ thì phải thay cả `docker-compose.yml` (máy viết chờ 5 phút trước khi tắt).
+  `useBaiDocSau.js`. CEO đồng ý gộp 23/12 ("đồng ý nhé"). Lên máy chủ thì phải thay cả `docker-compose.yml` (máy viết chờ 5 phút trước khi tắt).
+- **Kho dữ liệu chính (ADR-0027), cùng PR #105:** `docker-compose.prod.yml` ghi ba gạch nên trang web dùng một kho trống trong container, mất sau mỗi lần
+  đưa bản mới lên; nay bốn gạch, dùng lại kho 283 MB ở `/opt/yi-chronos/data`. Sao lưu kho ấy trước khi đổi. Lùi lại = tệp compose cũ.
 - **Chưa thử:** câu trả lời thật của hội đồng với bộ câu mới; bài 99 xu đi qua hàng đợi thật trên máy chủ (mới thử trên trang thật với máy viết giả).
 
 ## Phiên 2026-12-23 (tối): dọn sạch Tử Vi, đợt 1 — ADR-0022
 - **CEO giao:** "Chốt kết hoạch 5 đợt. Triển khai luôn." ([kế hoạch](design/KE-HOACH-DON-SACH-TU-VI-2026-12-23.md))
 - **Xong mã đợt 1** ở nhánh `feat/tu-vi-dot-1-cua-bai-luan`: ý đã loại không vào bài; 555 câu «Toàn Thư» bị loại oan được trả lại; 411 ý đã duyệt được
-  mở cửa theo mục sách Trung Châu; nhãn "Diễn giải" đứng cạnh câu. **Chờ CEO gộp.**
+  mở cửa theo mục sách Trung Châu; nhãn "Diễn giải" đứng cạnh câu. Đã gộp, đã lên máy chủ.
 - **Thứ tự khi lên máy chủ:** sao lưu kho → `ghim_nguon.py --tra-lai data/tu_vi/y_tra_lai_toan_thu.json --lo toan_thu_loai_oan-20261223` → chép
   `data/tu_vi/*.json` mới → đẩy mã. Làm y như vậy với kho máy phát triển.
 - **Điều đáng nhớ:** 21.685 ý "đã duyệt" phần lớn là mẩu câu đọc riêng không hiểu; đừng lấy con số ấy làm đích.

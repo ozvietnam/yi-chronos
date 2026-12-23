@@ -45,7 +45,7 @@ _SAO_VI = {"tu_vi": "Tử Vi", "thien_co": "Thiên Cơ", "thai_duong": "Thái D�
            "thien_dong": "Thiên Đồng", "liem_trinh": "Liêm Trinh", "thien_phu": "Thiên Phủ",
            "thai_am": "Thái Âm", "tham_lang": "Tham Lang", "cu_mon": "Cự Môn", "thien_tuong": "Thiên Tướng",
            "thien_luong": "Thiên Lương", "that_sat": "Thất Sát", "pha_quan": "Phá Quân"}
-DAO_HOA_TINH = {"hong_loan", "thien_hy", "ham_tri", "thien_rieu", "dao_hoa", "dai_hao"}
+DAO_HOA_TINH = {"hong_loan", "thien_hy", "ham_tri", "thien_rieu", "dao_hoa", "dai_hao_nien"}
 CO_QUA = {"co_than", "qua_tu"}
 
 
@@ -124,9 +124,14 @@ def duyen_ca_nhan(ls: dict, tuoi_mu: int | None = None, gender: str = "M") -> di
         tin_hieu.append(("vcd", "Phu Thê vô chính diệu — duyên cần thời gian định hình; đừng vội, "
                          "người phù hợp thường xuất hiện khi bạn đã rõ mình muốn gì."))
     # Hóa Kỵ Phu Thê
-    if any(t.get("hoa") == "hoa_ky" and t.get("palace_fn") == "phu_the" for t in (ls.get("tu_hoa") or [])):
-        tin_hieu.append(("vuong", "Có Hóa Kỵ ở Phu Thê — chuyện tình dễ vướng mắc, trăn trở; "
-                         "cần học buông cái 'phải hoàn hảo' và giao tiếp thẳng."))
+    ky = next((t for t in (ls.get("tu_hoa") or []) if t.get("hoa") == "hoa_ky" and t.get("palace_fn") == "phu_the"), None)
+    if ky:
+        from engine.tu_vi.hoa_ky import o_la_goc
+        from engine.tu_vi.viet_names import vi_chi, vi_star
+        rieng = o_la_goc(vi_star(ky.get("star", "")), vi_chi(ky.get("palace_chi") or ""))
+        tin_hieu.append(("vuong", "Có Hóa Kỵ ở Phu Thê. " + (rieng["loi"] if rieng else "")
+                         + ("" if rieng and rieng["nhe"] else " Chuyện tình dễ vướng mắc, trăn trở; "
+                            "cần học buông cái 'phải hoàn hảo' và giao tiếp thẳng.")))
     # tổng kết sớm/muộn
     muon = bool(cq) or any(s in ("tu_vi", "that_sat", "pha_quan") for s in sao) or not sao
     return {

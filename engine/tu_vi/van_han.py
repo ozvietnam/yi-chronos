@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Optional
 
 from engine.tu_vi.an_sao import BRANCHES_TVI
+from engine.tu_vi.hoa_ky import o_van_han
 from engine.tu_vi.tu_hoa_phai import bang_tu_hoa
 
 _WIKI_DB = "data/yi_wiki/wiki.sqlite3"
@@ -234,10 +235,11 @@ def _hoa_lit(hoa_stem: str, la_so: dict) -> list[dict]:
     for hoa, star in bang_tu_hoa(la_so.get("tu_hoa_phai")).get(hoa_stem, {}).items():
         bi = star_to_branch.get(star)
         palace = branch_to_palace.get(bi) if bi is not None else None
+        them = o_van_han(star, BRANCHES_TVI[bi]) if hoa == "Kỵ" and bi is not None else None
         out.append({
             "hoa": hoa, "sao": star,
             "cung": palace or "(phụ tinh — ngoài 14 chính tinh)",
-            "nghia": _HOA_NGHIA[hoa],
+            "nghia": _HOA_NGHIA[hoa] + (f"; nhưng {them}" if them else ""),
         })
     return out
 

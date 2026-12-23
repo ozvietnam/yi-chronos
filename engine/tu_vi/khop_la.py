@@ -165,7 +165,7 @@ _THOI_GIAN_RE = re.compile(
     r"|năm (?:nào|đó|ấy|hạn|xấu|tốt))(?!\w)", re.IGNORECASE)
 _NU_RE = re.compile(r"(?<!\w)(?:nữ mệnh|nữ mạng|đàn bà|phụ nữ|vượng phu|nữ nhân|người nữ|nữ giới|phái nữ|gái có)(?!\w)", re.IGNORECASE)
 _NAM_RE = re.compile(r"(?<!\w)(?:nam mệnh|nam mạng|đàn ông|nam nhân|nam giới|phái nam|trai có)(?!\w)", re.IGNORECASE)
-# Hai thế của Thiên Tướng, định nghĩa ở Trung Châu Tử Vi Đẩu Số quyển 2 (trang 537 và mục "Hình Kị Giáp Ấn"):
+# Hai thế của Thiên Tướng, định nghĩa ở Trung Châu Tử Vi Đẩu Số quyển 2 (trang 539 và mục "Hình Kị Giáp Ấn"):
 # Tài Ấm = Cự Môn hoặc Thiên Đồng Hóa Lộc cùng Thiên Lương kẹp hai bên. Hình Kỵ = một bên có Hóa Kỵ, hoặc Kình Dương
 # và Đà La kẹp (Lộc Tồn đứng cùng Thiên Tướng), hoặc Hỏa Tinh và Linh Tinh kẹp.
 _TAI_AM_RE = re.compile(r"tài ấm (?:giáp|hiệp) ấn", re.IGNORECASE)
@@ -220,6 +220,8 @@ def doc_cau(chu: str) -> dict:
 
     # Sao nhỏ: nêu trong câu, và sao nhỏ làm CHỦ THỂ (đứng trước mọi tên sao khác: "Thiên Riêu ở cung nào cũng…").
     nho = [(m.start(), _SAO_NHO[m.group(1)]) for m in _SAO_NHO_RE.finditer(t)]
+    if any(ma == "ham_tri" for _, ma in nho):      # đi với Hàm Trì là Đại Hao theo chi năm, không phải Đại Hao vòng Bác Sĩ
+        nho = [(i, "dai_hao_nien" if ma == "dai_hao" else ma) for i, ma in nho]
     yc["sao_nho"] = list(dict.fromkeys(ma for _, ma in nho))
     lon = min((m.start() for m in _TEN_RE.finditer(t) if m.group(0)[0].isupper()), default=len(t))
     yc["chu_the_nho"] = nho[0][1] if nho and nho[0][0] < lon else None
@@ -428,7 +430,7 @@ def khop(yc: dict, la: dict, sao_chinh: str | None = None, chi_goc: int | None =
             khac.extend((_ten(n), co(n)) for n in cac)
     # Sao nhỏ (lá không ghi vị trí của sao nào thì bỏ qua sao đó, không kết luận).
     vt_nho = la.get("sao_nho") or {}
-    ten_nho = {ma: ten for ten, ma in _SAO_NHO.items()}
+    ten_nho = {ma: ten for ten, ma in _SAO_NHO.items()} | {"dai_hao_nien": "Đại Hao"}
     chu_the = yc.get("chu_the_nho")
     if chu_the in vt_nho and vt_nho[chu_the] % 12 != goc:
         return KHONG_KHOP, f"câu nói về sao {ten_nho[chu_the]}; trên lá này {ten_nho[chu_the]} không ở cung đang đọc"

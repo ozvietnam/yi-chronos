@@ -124,6 +124,12 @@ BÀI GỒM 4 ĐOẠN, cả bài 350-450 chữ, xưng anh/chị:
 """ + CACH_VIET + "\n"
 
 
+def _sao_phu(la_so_input: dict) -> dict:
+    """Phần còn lại của lá số trong khoá bộ nhớ đệm. Trước 2026-12-23 khoá chỉ có chính tinh, nên hai người sinh cùng năm
+    mà lệch nhau sáu tháng, sáu giờ (Mệnh, Thân trùng nhau) nhận chung một bài dù phụ tinh khác hẳn."""
+    return {k: la_so_input.get(k) for k in ("phu_tinh_per_palace", "tu_hoa", "sao_nho")}
+
+
 def _chu_de_cache_key(la_so_input: dict, slug: str, feedback: dict | None = None) -> str:
     core = {
         "can": la_so_input.get("can"), "chi": la_so_input.get("chi"),
@@ -132,7 +138,7 @@ def _chu_de_cache_key(la_so_input: dict, slug: str, feedback: dict | None = None
         "ct": la_so_input.get("chinh_tinh_per_palace"),
         "dv": (la_so_input.get("dai_van_hien_tai") or {}).get("cycle_index"),
         "fb": _fb_signature(feedback),
-        "chu_de": slug, "pv": "monchinh-v4",
+        "chu_de": slug, "pv": "monchinh-v4", "phu": _sao_phu(la_so_input),
     }
     raw = json.dumps(core, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(raw.encode()).hexdigest()[:32]
@@ -237,7 +243,7 @@ def _chu_de_sau_cache_key(la_so_input: dict, slug: str, feedback: dict | None = 
         "menh": la_so_input.get("menh_palace"), "than": la_so_input.get("than_palace"),
         "gender": la_so_input.get("gender"), "ct": la_so_input.get("chinh_tinh_per_palace"),
         "fb": _fb_signature(feedback),
-        "chu_de": slug, "pv": "monsau-v4",
+        "chu_de": slug, "pv": "monsau-v4", "phu": _sao_phu(la_so_input),
     }
     raw = json.dumps(core, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(raw.encode()).hexdigest()[:32]
@@ -399,7 +405,7 @@ def _laso_cache_key(la_so_input: dict, feedback: dict | None = None) -> str:
         "than": la_so_input.get("than_palace"),
         "cuc": la_so_input.get("cuc"),
         "gender": la_so_input.get("gender"),
-        "ct": la_so_input.get("chinh_tinh_per_palace"),
+        "ct": la_so_input.get("chinh_tinh_per_palace"), "phu": _sao_phu(la_so_input),
         # Đại vận đổi → narrative phải viết lại (BIẾN)
         "dv": (la_so_input.get("dai_van_hien_tai") or {}).get("cycle_index"),
         # Vòng đời: tuổi/giai đoạn + tín hiệu năm xem đổi → bài khai vị đổi

@@ -9,6 +9,7 @@
  *
  * UI theo ý Anh: TẬP TRUNG LUẬN GIẢI, dẫn sách gấp vào "📚 Chi tiết & dẫn sách".
  */
+import { kemTuHoaPhai, phaiTuHoa } from "../composables/useTuHoaPhai.js";
 import { computed, onMounted, ref, watch } from "vue";
 import { activePerson } from "../stores/userDataStore.js";
 
@@ -33,27 +34,30 @@ async function loadList() {
   } catch { /* im lặng */ }
 }
 
+let luot = 0;   // câu trả lời về trễ của người trước thì bỏ
 async function pick(slug) {
+  const cuaLuot = ++luot;
   if (!birth.value) { err.value = "Chưa có ngày giờ sinh — thêm/chọn hồ sơ ở tab Hồ sơ."; return; }
   chosen.value = slug;
   loading.value = true; err.value = ""; blk.value = null;
   try {
     const d = await fetch("/api/tu-vi/chu-de/doi-tam", {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
-      body: JSON.stringify({
+      body: JSON.stringify(kemTuHoaPhai({
         birth_datetime_local: birth.value, gender: gioiTinh.value,
         person_key: activePerson.value?.person_key || undefined, chu_de: slug,
-      }),
+      })),
     }).then((r) => r.json());
+    if (cuaLuot !== luot) return;
     if (d.status !== "ok") throw new Error(d.message || "Không đọc được");
     blk.value = d;
   } catch (e) {
-    err.value = String(e.message || e);
-  } finally { loading.value = false; }
+    if (cuaLuot === luot) err.value = String(e.message || e);
+  } finally { if (cuaLuot === luot) loading.value = false; }
 }
 
 // Đổi người → xoá kết quả cũ, đọc lại chủ đề đang chọn
-watch(() => activePerson.value?.person_key, () => { if (chosen.value) pick(chosen.value); else blk.value = null; });
+watch([() => activePerson.value?.person_key, phaiTuHoa], () => { if (chosen.value) pick(chosen.value); else blk.value = null; });
 onMounted(loadList);
 
 const tam = computed(() => blk.value?.tam || null);
