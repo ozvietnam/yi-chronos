@@ -43,7 +43,10 @@
   - [x] Trang tinh hoa cung Tử Tức in đủ mọi ý sách, giữ đúng con số (ADR-0005). PR #92, đã gộp 23/12
   - [ ] **Chờ CEO quyết:** cung Tật Ách có in câu sách nêu bệnh nặng, tai nạn không (đang giữ lại theo Iron Rule #9)
   - [x] Bộ lọc câu sách: hết gạt oan (Tí, Quí, "hợp với tuổi…"), nhàn cung có gốc chữ Hán, gỡ thẻ sao gắn nhầm tên cụ
-        Thiên Lương (ADR-0010, bổ sung đợt 5). Nhánh `feat/tu-vi-dot-5`
+        Thiên Lương (ADR-0010, bổ sung đợt 5). PR #93, đã gộp 23/12
+  - [x] Bài luận do máy viết: hỏng từ khoảng 07/2026, nay viết được; ngắn còn một nửa, chỉ dùng câu tả đúng lá (ADR-0012).
+        Nhánh `feat/tu-vi-dot-6`
+  - [ ] **Chờ CEO:** nhập lại khóa Gemini / DeepSeek ở ⚙️ Cài đặt (khóa cũ hết hiệu lực) để bài viết tốt hơn
   - [ ] Chọn bảng độ sáng theo phái ngay trong lời luận (cần thêm mức "lợi", "bất đắc" vào thang điểm)
   - [x] Sổ nối thư viện với kho ý (báo cáo mục 11): 12 bộ trong kho, 8 bộ tới được bài luận
   - [ ] Ba bộ đã tách ý mà chưa tới bài luận (Toàn Thư bản Hán Q1-3-4, Tường Tế, Nguyệt Đồ) bị giữ lại vì thiếu thẻ
@@ -101,7 +104,7 @@
         "mệnh là cái đặt để lý và tính" (ý "mệnh là động từ" đứng được ở cả hai)
   - [ ] 414 trang còn lại của sách vẫn là bản dịch máy cũ (5.466 ý mang dấu "đã duyệt") — dịch tiếp hay không do CEO quyết
 - [ ] **Đọc cả thư viện: lớp chữ trước, hai máy Google sau; từ điển có nguồn** (CEO giao đêm 22/12, tự hành;
-      [ADR-0011](decisions/0011-doc-ca-thu-vien-lop-chu-truoc-hai-may-sau-co-thang-do.md)); nhánh `feat/doc-sach-gg-dem-2212`, **chờ CEO cho gộp**
+      [ADR-0011](decisions/0011-doc-ca-thu-vien-lop-chu-truoc-hai-may-sau-co-thang-do.md)); PR #91 **đã gộp 23/12**
   - [x] Kiểm kê thư viện: 72 cuốn đã có chữ trong tệp (18.173 trang) lấy thẳng, sách gõ bộ mã VNI / TCVN3 giải về Unicode;
         41 cuốn bản quét (15.677 trang) đọc bằng hai máy trên máy chủ, không lô nào hỏng; cả kho 114 cuốn, 34.142 trang về một khuôn
         `data/yi_publishing/doc_gg/<sách>/trang.jsonl` (ngoài git), mục lục ở `doc_gg/MUC-LUC.md`
@@ -116,11 +119,15 @@
   - [x] Bảng Tứ Hóa theo can năm của 22 tệp sách, có trang ([báo cáo](design/TU-HOA-THEO-SACH.md)): sáu can mọi sách như nhau;
         can Nhâm máy ghi Tả Phù, cả ba tệp «Toàn Thư» ghi Thiên Phủ
   - [x] Chọn bảng Tứ Hóa theo phái ở lá số và vận hạn, năm bảng, mặc định như cũ
-        ([ADR-0014](decisions/0014-tu-hoa-chon-bang-theo-phai.md), nhánh `feat/tu-vi-tu-hoa-theo-phai`, chờ gộp)
+        ([ADR-0014](decisions/0014-tu-hoa-chon-bang-theo-phai.md), nhánh `feat/tu-vi-tu-hoa-theo-phai`)
   - [ ] Để ngỏ: bài luận ba tầng, chân dung, đọc sâu theo phái Tứ Hóa đã chọn (nay vẫn theo bảng mặc định)
-  - [x] Soát bảng điều văn Thiết Bản bằng bản đọc lại ([báo cáo](design/DOI-CHIEU-DIEU-VAN-THIET-BAN.md)): ước 1.100–1.200 trên
-        12.009 điều trong kho sai; mới báo cáo, chưa sửa
-  - [ ] **Chờ CEO:** (a) gộp PR; (b) có sửa bảng điều văn Thiết Bản không (phải xem ảnh 1.690 điều đáng ngờ); (c) cuốn nào
+  - [x] Soát bảng điều văn Thiết Bản bằng bản đọc lại ([báo cáo](design/DOI-CHIEU-DIEU-VAN-THIET-BAN.md)): lần đo đầu kết luận
+        sai, đã đính chính
+  - [x] **Đánh lại số và sửa chữ bảng điều văn Thiết Bản** (CEO cho làm 23/12; [ADR-0013](decisions/0013-thiet-ban-so-dieu-theo-vi-tri-in.md)):
+        3.259 số mang câu của số khác, 1.930 số sai chữ, 1.035 số sách để trống. Đo lại bằng tuổi in cạnh câu: số chỗ khớp từ 145 lên 446
+  - [ ] Nợ của bảng này: 4.361 câu chưa có lời dịch, lời dịch cũ phần lớn dịch máy kém; bảng tra tuổi (`luu_nien_by_letter_age`) còn
+        chừng một phần ba chỗ lệch tuổi in trong sách
+  - [ ] **Chờ CEO:** (c) cuốn nào
         trong số vừa đọc thì tách ý và thêm vào danh mục sách; (d) tìm bản quét khác cho «Tử vi nghiệm lí» và «Tam Hợp Phái»
         quyển 1; (e) vẽ lại hình sách nào kế tiếp (hai tập «Tử Vi hoàn toàn khoa học» có 113 hình và bảng đánh số, máy đã lập danh sách)
   - [ ] Nợ: chép các sao trong 12 ô của 114 lá số (máy đọc gộp chữ dọc qua ô, phải chép bằng mắt); 3 lá chưa phân xử, 6 lá
