@@ -11,7 +11,8 @@
 - **Còn nợ:** đọc một bài 99 xu theo bảng Tứ Hóa khác mặc định do máy viết thật; đêm 23/12 MiniMax hết lượt nên chưa thử được.
 - **Sửa sau khi đọc lá thật:** câu mở đầu "Nếu Vũ Khúc Hóa Kỵ…" từng hiện cho lá Vũ Khúc không hóa Kỵ (`khop_la.neu_hoa`).
 - **Thêm cổng `/api/tu-vi`:** phải có màn hình gọi, hoặc ghi lý do trong `tests/test_cong_tu_vi_co_nguoi_goi.py`.
-- **Chờ CEO:** chọn chỗ cất ảnh lá bài gốc; chọn phái cho cách an Hỏa Tinh, Linh Tinh.
+- **CEO chốt:** "Giữ Trung Châu, ảnh gốc cất ở máy chủ công ty" → ADR-0025 bổ sung, ADR-0035 (nhánh `feat/hoa-linh-ghi-chu-va-anh-la-bai`).
+- **Chờ CEO:** khoá máy viết riêng cho trang (trang và máy dev đang chung một khoá MiniMax).
 
 ## Phiên 2026-12-23 (đêm): dọn sạch Tử Vi, đợt 4 — ADR-0030
 - **CEO:** "/goal làm hết kế hoạch đã định." Mỗi đợt một yêu cầu gộp, xếp chồng nhau; gộp vẫn chờ CEO.
@@ -58,7 +59,7 @@
 - **CEO:** "đồng ý nhé" (gộp #105 và thử bài thật; nối lại kho chính có sao lưu; dùng Google thêm tối đa 500 nghìn). Đã tiêu chừng 18 USD.
 - **Hoàng Cực quyển hạ:** 442 trang có bản dịch nháp, ngoài git ([bản đồ quyển hạ](design/HOANG-CUC-QUYEN-HA-BAN-NHAP.md)). Dịch kỹ thì bắt đầu từ chương 12.
 - **114 lá số mẫu:** máy đọc 2.609 chỗ sao ([mục 3b](design/TOAN-THU-HAN-HINH-VA-LA-SO-MAU.md)). Máy an 23 sao trùng sách 99%.
-  **Hỏa, Linh trong sách an theo chi năm, không đếm giờ (147/147 chỗ)**; máy đang theo lối Trung Châu, sổ luật gốc lại dẫn «Toàn Thư». Chờ quyết ở mảng Tử Vi.
+  **Hỏa, Linh trong sách an theo chi năm, không đếm giờ (147/147 chỗ)**; máy đang theo lối Trung Châu, sổ luật gốc lại dẫn «Toàn Thư». CEO chốt giữ Trung Châu; đã sửa sổ và thêm ghi chú.
 
 ## Phiên 2026-12-23 (khuya): dọn sạch Tử Vi, đợt 2 — ADR-0025
 - **Đợt 1 đã gộp (PR #104) và lên máy chủ** (`9eb230e8`, đẩy tay); thử ba lá trên trang thật, không còn ý đã loại lọt ra.

@@ -296,6 +296,7 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
     - Convenient (birth_datetime_local — auto-converts via core.chronos)
     """
     from engine.tu_vi import cast_la_so
+    from engine.tu_vi.hoa_linh_phai import cac_loi as hoa_linh_cac_loi
     from engine.tu_vi.tu_hoa_phai import chuan_phai, lua_chon
 
     try:
@@ -380,6 +381,8 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
         "la_so": result,
         # Các phái chép Tứ Hóa của can năm sinh thế nào, đang theo phái nào (màn hình cho chọn).
         "tu_hoa_lua_chon": lua_chon(year_stem, tu_hoa_phai),
+        # Hỏa Tinh, Linh Tinh: lá an theo Trung Châu; kèm chỗ hai sao đứng theo sách khác để màn hình ghi chú.
+        "hoa_linh_cac_loi": hoa_linh_cac_loi(year_stem, year_branch, hour_branch, request.gender),
     }
 
     if request.include_interpretation:

@@ -56,3 +56,13 @@ Ba cách chỉ còn để tra cứu, lý do ghi trong tệp: Lộc trùng điệ
   `cach_cuc_dict` (545 mục) chỉ là từ điển tra cứu.
 - **Chưa làm:** bài luận sâu 99 xu và mục hợp tuổi vẫn theo bảng Tứ Hóa mặc định. Bài 99 xu đang được sửa ở nhánh kia, đợi gộp rồi nối.
 - **Chưa hiểu chắc:** câu "天同在戌化忌，丁人遇吉；巨門在辰化忌，辛人反佳" (năm Đinh, Tân thì hai sao ấy không hóa Kỵ), nên chưa đưa vào máy.
+
+## Bổ sung 23/12/2026: Hỏa Tinh, Linh Tinh giữ theo Trung Châu
+
+CEO chốt: "Giữ Trung Châu". Lá số không đổi. Hai việc đi kèm:
+
+- **Sổ luật thôi dẫn «Toàn Thư» cho phép này.** Trang 69 chỉ nêu cung theo chi năm, không nhắc giờ sinh; nay nằm ở mục sách nói khác, cùng «Tân Biên», «Thực Hành», «Áo Bí».
+- **Dưới lá số có một dòng ghi chú** (`HoaLinhGhiChu.vue`, số liệu từ `engine/tu_vi/hoa_linh_phai.py`): lá này an theo Trung Châu, và ở chính lá này thì
+  «Toàn Thư», phần lớn sách Việt sẽ đặt hai sao ở cung nào.
+
+Bản «Tân Biên» gõ lại trên mạng chép tuổi Hợi, Mão, Mùi khởi Hỏa ở Dần; mười sách khác trong thư viện đều là Dậu, nên coi là lỗi gõ và dùng Dậu.

@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp, h, nextTick, ref } from "vue";
 import { currentUser } from "../../stores/authStore.js";
 import { apiActivePersonKey, apiPersons } from "../../stores/userDataStore.js";
+import HoaLinhGhiChu from "./HoaLinhGhiChu.vue";
 import PheMenhNgan from "./PheMenhNgan.vue";
 import { hoiTheoNguoi, useTheoLaSo } from "./useTheoLaSo.js";
 
@@ -48,5 +49,21 @@ describe("các khối lá số không giữ bài của người trước", () =>
     await cho();
     expect(kq.ketQua.value.cua).toBe("b");
     expect(kq.dangTai.value).toBe(false);
+  });
+});
+
+describe("ghi chú Hỏa Tinh, Linh Tinh", () => {
+  it("nói lá an theo sách nào và sách khác đặt ở đâu", async () => {
+    const o = document.createElement("div");
+    const loi = (ten, hoa, linh, dang_dung = false) => ({ ten, hoa, linh, dang_dung, phep: "p", nguon: "n" });
+    const cacLoi = ref([loi("Trung Châu", "Tỵ", "Sửu", true), loi("Toàn Thư", "Dần", "Tuất"), loi("Sách Việt", "Tỵ", "Sửu")]);
+    app = createApp({ render: () => h(HoaLinhGhiChu, { cacLoi: cacLoi.value }) });
+    app.mount(o);
+    expect(o.querySelector("summary").textContent).toContain("Trung Châu");
+    expect(o.textContent).toContain("Hỏa ở Dần, Linh ở Tuất");
+    expect(o.textContent).toContain("Sách Việt: cũng ở hai cung ấy");
+    cacLoi.value = [];
+    await nextTick();
+    expect(o.textContent).toBe("");
   });
 });
