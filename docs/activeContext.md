@@ -4,6 +4,16 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23 (khuya, tiếp): thử bài thật trên máy chủ, sửa năm bài trả xu — ADR-0028
+- **CEO:** "đồng ý nhé" cho ba việc. (1) PR #105 đã gộp, `edf94899` đang chạy trên máy chủ. (2) Kho dữ liệu chính đã nối lại, có sao lưu. (3) Google: dịch
+  nháp Hoàng Cực quyển hạ và đọc ô 114 lá số mẫu, ở PR #107 (đã gộp).
+- **Thử bài thật** lộ ra sáu lỗi mà test không thấy (bảng ở ADR-0028). Sửa ở PR #108, CEO duyệt gộp 23/12
+  ("Cả 2"). Bản nào trên máy chủ cũ hơn PR này thì hội đồng còn hỏng.
+- **Cách thử lại:** chạy hàm với ngày sinh giả rồi ĐỌC trọn bài, ít nhất hai lá; test xanh không thay được việc này.
+- **Khi thêm một môn vào hội đồng:** viết hàm dựng bảng trong `engine/ai/la_cho_sage.py` trước; không có bảng thì môn ấy không được mời.
+- **Khi thêm bài mới cho khách:** gọi `bien_tap.viet`, đừng gọi `run_agent`; câu sách đi qua `bien_tap.loc_y` trước.
+- **Lên máy chủ:** không cần chép tệp dữ liệu, kho không đổi. Lần khởi động đầu, mã tự gỡ lời nhắc sai của vai trọng tài.
+
 ## Phiên 2026-12-23 (khuya): PR #105 gộp, dùng nốt phần tiền Google CEO cho
 - **CEO:** "đồng ý nhé" (gộp #105 và thử bài thật; nối lại kho chính có sao lưu; dùng Google thêm tối đa 500 nghìn). Đã tiêu chừng 18 USD.
 - **Hoàng Cực quyển hạ:** 442 trang có bản dịch nháp, ngoài git ([bản đồ quyển hạ](design/HOANG-CUC-QUYEN-HA-BAN-NHAP.md)). Dịch kỹ thì bắt đầu từ chương 12.

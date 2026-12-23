@@ -108,10 +108,10 @@ def _format_dai_van(data: dict) -> str:
           </div>
           <p><strong>Tổng quan:</strong> {_esc(a.get('tong_quan'))}</p>
           <div class="dv-grid">
-            <div><h4>✨ Cơ hội</h4><ul>{co_hoi}</ul></div>
-            <div><h4>⚠️ Thách thức</h4><ul>{thach_thuc}</ul></div>
+            <div><h4>✨ Chỗ thuận</h4><ul>{co_hoi}</ul></div>
+            <div><h4>⚠️ Chỗ nên để ý</h4><ul>{thach_thuc}</ul></div>
           </div>
-          <p class="dv-loi"><strong>💡 Lời khuyên:</strong> {_esc(a.get('loi_khuyen'))}</p>
+          <p class="dv-loi"><strong>💡 Tự hỏi mình:</strong> {_esc(a.get('loi_khuyen'))}</p>
         </div>
         """)
     return f'<section><h2>III. 12 Đại Vận</h2>{"".join(rows)}</section>'
@@ -133,7 +133,7 @@ def _format_luu_nien(data: dict) -> str:
           </div>
           <p><em>{_esc(an.get('chu_de',''))}</em></p>
           <p>{_esc(an.get('tong_quan',''))}</p>
-          <p><strong>Lời khuyên:</strong> {_esc(an.get('loi_khuyen',''))}</p>
+          <p><strong>Tự hỏi mình:</strong> {_esc(an.get('loi_khuyen',''))}</p>
         </div>
         """)
     return f'<section><h2>IV. Lưu Niên {data.get("year_range",[""])[0]}-{data.get("year_range",["",""])[-1]}</h2>{"".join(rows)}</section>'
@@ -157,8 +157,8 @@ def _format_luu_nguyet(data: dict) -> str:
           <p><em>{_esc(an.get('chu_de',''))}</em></p>
           <p>{_esc(an.get('tinh_chat',''))}</p>
           <div class="lng-grid">
-            <div><h4>Nên làm</h4><ul>{viec_lam}</ul></div>
-            <div><h4>Nên tránh</h4><ul>{viec_tranh}</ul></div>
+            <div><h4>Chỗ thuận</h4><ul>{viec_lam}</ul></div>
+            <div><h4>Chỗ nên để ý</h4><ul>{viec_tranh}</ul></div>
           </div>
         </div>
         """)

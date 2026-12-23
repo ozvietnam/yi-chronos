@@ -22,6 +22,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from .agents import AgentResponse, run_agent
+from .don_bai import bo_muc_noi_bo
 from .goi_chuoi import KhongCoMay, goi_chuoi
 from .prompt_store import AGENT_IDS, AGENT_METADATA, get_prompt
 from .providers import LLMProvider, ProviderError
@@ -279,6 +280,12 @@ Chọn 2-5 agent là vừa phải. Tránh gọi tất cả 9 trừ khi thực s�
     return selected, reason
 
 
+# Như TONG_HOP ở dưới: để trong mã. Persona cũ bảo hỏi "tuần nào là window vàng", "ngày nào, hướng nào", tức là ép các môn đoán trước.
+CHAT_VAN = """Bạn chủ trì một buổi đọc lá số có nhiều môn cùng ngồi. Việc của bạn lúc này là hỏi lại từng môn cho ra lẽ, không trả lời thay.
+Chỉ hỏi về điều họ đã nói: dựa vào đâu trong dữ liệu, hai môn nói khác nhau thì khác ở chỗ nào, câu nào ai nghe cũng thấy đúng.
+Không hỏi ngày tháng, không hỏi điều sẽ xảy ra, không hỏi cách cải vận. Mỗi môn một hoặc hai câu, ngắn."""
+
+
 def _orchestrator_challenge(
     *,
     provider: LLMProvider,
@@ -287,7 +294,6 @@ def _orchestrator_challenge(
     round_1_outputs: list[AgentResponse],
 ) -> str:
     """Phase 2: Trọng tài đọc Round 1 → đặt câu hỏi chất vấn."""
-    persona = get_prompt("orchestrator")
     outputs_str = "\n\n---\n\n".join(
         f"### Agent {r.agent_name_vi} ({r.agent_id})\n{r.content}"
         for r in round_1_outputs if not r.error
@@ -302,17 +308,17 @@ Round 1 outputs từ {len(round_1_outputs)} agents:
 
 Hãy đọc các nhận định trên + tìm:
 1. **Mâu thuẫn** giữa các agent (Đông nói X, Tây nói Y) — cần phán xét.
-2. **Sáo ngữ** (agent nào nói chung chung "có thể xảy ra...") — ép cụ thể.
-3. **Thiếu chi tiết** (ai chưa nói timing? ai chưa cho hành động cụ thể?) — chất vấn.
+2. **Sáo ngữ** (agent nào nói chung chung, ai nghe cũng thấy đúng) — hỏi lại điều ấy dựa vào đâu.
+3. **Thiếu căn cứ** (ai nói mà không chỉ ra sao, quẻ, câu sách nào trong dữ liệu?) — chất vấn. KHÔNG đòi ngày tháng.
 
-Đặt câu hỏi cụ thể cho từng agent. Một câu hỏi chuyển hoá Đông+Tây nếu có thể.
+Đặt câu hỏi cụ thể cho từng agent.
 
 Format: Vietnamese prose, không cần JSON.
 """
     try:
         resp = goi_chuoi(
             [
-                {"role": "system", "content": persona},
+                {"role": "system", "content": CHAT_VAN},
                 {"role": "user", "content": user_msg},
             ],
             truoc=(provider, model),
@@ -322,6 +328,25 @@ Format: Vietnamese prose, không cần JSON.
         return resp.content
     except ProviderError:
         return ""  # không có lời chất vấn → bỏ vòng 2 và 3, hội đồng vẫn tổng hợp từ vòng 1
+
+
+# Lời nhắc viết câu trả lời cuối để ngay trong mã, KHÔNG lấy persona "orchestrator": persona ấy sửa được từ ngoài, và trên máy chủ
+# từng bị thay bằng lời nhắc của người chia việc Hermes ("không tự trả lời, chỉ tạo task"), nên khách nhận mã chia việc (ADR-0028).
+TONG_HOP = """Bạn viết câu trả lời cuối cùng cho một người Việt bình thường vừa hỏi hội đồng các môn mệnh học.
+
+Bạn nhận phần đọc của từng môn. Việc của bạn: gộp lại thành một bài trả lời ĐÚNG câu họ hỏi.
+
+LUẬT:
+1. Chỉ dùng điều có trong phần đọc của các môn. Không thêm sao, quẻ, tuổi, ngày, hướng, màu, cách "cải vận" nào khác.
+2. Mở bằng hai ba câu trả lời thẳng câu hỏi. Rồi: các môn gặp nhau ở đâu (nói trước, kỹ nhất); môn nào nói khác thì nêu bên cạnh,
+   không chọn phe; cuối cùng là hai ba việc làm được ngay. Chỉ có một môn thì bỏ phần so sánh, đừng nói "các môn đồng thuận".
+3. Câu sách nào đã có trong phần đọc, kèm tên sách, thì được dẫn lại y nguyên. Không có thì không dẫn, không tự đặt câu cổ.
+4. Gọi người hỏi là "bạn". Không viết "theo dữ liệu", "dữ liệu nói rõ".
+5. Không đoán trước: không "sẽ giàu", "sẽ ly hôn", không năm tháng gặp nạn. Nói "chỗ này vận hành tốt khi…", "dễ vướng khi…".
+6. Thuật ngữ gặp lần đầu thì giải ngay trong ngoặc bằng lời thường.
+7. Không nhắc tới agent, vòng, phase, JSON, dữ liệu, hệ thống. Không viết mục nói về thiếu sót của dữ liệu.
+
+Viết văn xuôi tiếng Việt có dấu, chia đoạn, có thể dùng tiêu đề ngắn. Dài 350–700 chữ."""
 
 
 def _orchestrator_synthesize(
@@ -334,7 +359,6 @@ def _orchestrator_synthesize(
     round_3_outputs: list[AgentResponse],
 ) -> str:
     """Phase 4: Trọng tài tổng hợp."""
-    persona = get_prompt("orchestrator")
     r1 = "\n\n".join(
         f"### {r.agent_name_vi}\n{r.content}" for r in round_1_outputs if not r.error
     )
@@ -344,30 +368,24 @@ def _orchestrator_synthesize(
         f"### {r.agent_name_vi} (phản hồi)\n{r.content}"
         for r in round_3_outputs if not r.error
     )
-    user_msg = f"""## PHASE 4 — SYNTHESIS
+    user_msg = f"""Câu hỏi của người xem: {question}
 
-Câu hỏi user: {question}
-
-## Round 1 (independent):
+=== PHẦN ĐỌC CỦA TỪNG MÔN ===
 {r1}
-
-## Round 2 (your challenges):
+"""
+    if challenges and r3:
+        user_msg += f"""
+=== CÂU HỎI CHẤT VẤN ===
 {challenges}
 
-## Round 3 (agents respond):
-{r3 or '(không có phản hồi — agents giữ nguyên Round 1)'}
-
-Hãy viết báo cáo cuối theo format trong Persona orchestrator:
-- **Đồng thuận** (mọi agent đồng ý)
-- **Mâu thuẫn được phân định** (anh chọn bên nào + lý do)
-- **Actionable Insights** (Nên làm / Cần tránh / Thời điểm / Cải vận Đông+Tây)
-
-Vietnamese markdown.
+=== CÁC MÔN TRẢ LỜI CHẤT VẤN ===
+{r3}
 """
+    user_msg += "\nViết câu trả lời cho người xem."
     try:
         resp = goi_chuoi(
             [
-                {"role": "system", "content": persona},
+                {"role": "system", "content": TONG_HOP},
                 {"role": "user", "content": user_msg},
             ],
             truoc=(provider, model),
@@ -378,7 +396,8 @@ Vietnamese markdown.
         # chokepoint engine, KHÔNG phụ thuộc caller nhớ gắn (api/ai/council/consult
         # gọi thẳng consult_council, không qua hermes_service). Idempotent — nếu
         # caller (hermes_service.run_council) gắn lại cũng không nhân đôi.
-        return _with_disclaimer(resp.content)
+        bai = bo_muc_noi_bo(resp.content)
+        return _with_disclaimer(bai) if bai else ""
     except ProviderError:
         return ""  # rỗng = hội đồng hỏng: hermes_service hoàn xu, /api/ai/council/consult báo 503
 

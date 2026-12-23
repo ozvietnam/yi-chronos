@@ -134,8 +134,11 @@ SAGE_PROFILE = {
 _SOUL_SYNC = {
     "tu_vi": "tu-vi-sage", "bat_tu": "bat-tu-sage", "mai_hoa": "mai-hoa-sage",
     "luc_hao": "luc-hao-sage", "ha_lac": "ha-lac-sage", "lien_hoa": "lien-hoa-sage",
-    "western": "chiem-tinh-sage", "than_so": "than-so-sage", "orchestrator": "yi-orchestrator",
+    "western": "chiem-tinh-sage", "than_so": "than-so-sage",
 }
+# KHÔNG đồng bộ "orchestrator": SOUL yi-orchestrator là lời nhắc của người CHIA VIỆC trên bảng Hermes ("không tự trả lời, chỉ tạo
+# task"). Đưa nó vào vai Trọng tài thì câu trả lời của hội đồng thành mã chia việc (đo trên máy chủ thật 23/12, ADR-0028).
+_SOUL_CHIA_VIEC = "yi-orchestrator"
 _PROFILES_DIR = Path(__file__).resolve().parent.parent / "data" / "hermes_yi" / "profiles"
 
 
@@ -152,6 +155,12 @@ def sync_souls_from_profiles() -> dict:
             if content:
                 prompt_store.set_prompt(agent_id, content)
                 synced[agent_id] = len(content)
+    # Kho của máy đang chạy còn giữ bản đồng bộ nhầm từ trước: gỡ đúng bản ấy, bản người dùng tự sửa thì giữ.
+    f = _PROFILES_DIR / _SOUL_CHIA_VIEC / "SOUL.md"
+    if prompt_store.is_overridden("orchestrator"):
+        dang_dung = prompt_store.get_prompt("orchestrator").strip()
+        if (f.exists() and dang_dung == f.read_text(encoding="utf-8").strip()) or "You are a dispatcher, not a worker" in dang_dung:
+            prompt_store.reset_prompt("orchestrator")
     return synced
 
 
@@ -180,7 +189,20 @@ def _build_chart_data(person: dict) -> dict:
         chart["chieu_dom"] = cast_chieu_dom_from_birth(birth_datetime_local=birth, timezone=tz, gender=gender)
     except Exception:
         pass
+    try:
+        from engine.ha_lac.cast import cast_ha_lac
+        chart["ha_lac"] = cast_ha_lac(birth_datetime_local=birth, timezone=tz, gender=gender)
+    except Exception:
+        pass
     return chart
+
+
+def _chon_mon(question: str, chart: dict, chi_dinh: Optional[list] = None) -> list[str]:
+    """Môn nào lên tiếng: chỉ môn có dữ liệu từ giờ sinh và đang bật (ADR-0028)."""
+    from engine.admin_hermes import is_sage_enabled
+    from engine.ai.la_cho_sage import chon_mon
+    mon = [m for m in chon_mon(question, chart, chi_dinh) if is_sage_enabled(m)]
+    return mon or [m for m in chon_mon(question, chart) if is_sage_enabled(m)]
 
 
 def build_user_context(uid: int, person: Optional[dict] = None, query_hint: str = "") -> str:
@@ -214,8 +236,11 @@ def _real_consult(question: str, person: dict, uid: int,
         chart["user_context"] = ctx       # sage thấy bối cảnh riêng user (đã pseudonymize)
     # LUẬN SÂU TỐI ĐA (Anh chốt 2026-06-24): council chạy ngầm async → KHÔNG tiếc thời gian,
     # cần CHI TIẾT nhất có thể. Bật đủ 3 vòng Socratic (phản biện + bảo vệ) → tổng hợp sâu.
+    mon = _chon_mon(question, chart, explicit_agents)
+    if not mon:                                # không môn nào có gì để đọc → bài rỗng → hoàn xu
+        return {"synthesis": "", "agents": [], "provider": "", "cost_usd": 0.0, "raw": {}}
     res = consult_council(question=question, chart_data=chart, persist=False,
-                          explicit_agents=explicit_agents, skip_challenge=False)
+                          explicit_agents=mon, skip_challenge=False)
     pu = res.get("providers_used") or {}     # dict {agent: provider} | đôi khi list
     if isinstance(pu, dict):
         provider = pu.get("orchestrator") or next(iter(pu.values()), "deepseek")
@@ -373,9 +398,8 @@ def _real_quick(question: str, person: dict, uid: int) -> dict:
     bối cảnh user (pseudonymized). Rẻ hơn council nhiều."""
     from engine.ai.agents import run_agent
     from engine.ai.council import _get_agent_provider, sage_model
-    from engine.ai.kanban_council import select_sages
-    sage = (select_sages(question) or ["tu_vi"])[0]
     chart = _build_chart_data(person)
+    sage = (_chon_mon(question, chart) or ["tu_vi"])[0]
     ctx = build_user_context(uid, person, query_hint=question)
     if ctx:
         chart["user_context"] = ctx
