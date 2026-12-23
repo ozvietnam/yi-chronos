@@ -299,3 +299,20 @@ def test_hai_sao_viet_tat_o_mot_chi_la_dong_cung():
 def test_cau_doi_cung_cung_va_cau_danh_cho_menh_khong_co_sao_chinh(cau, sao, mong):
     la = {**la_tu_input(INP), "menh": 5}
     assert khop(doc_cau(cau), la, sao)[0] == mong
+
+
+@pytest.mark.parametrize("cau, ky, mong", [
+    # Vũ Khúc đứng cùng Thiên Phủ. Câu cả nói về lúc Vũ Khúc hóa Kỵ (chồng bệnh, chia lìa) từng hiện cho lá Vũ Khúc hóa Quyền.
+    ("Vũ Khúc, Thiên Phủ mà Vũ Khúc Hóa Kỵ thì sao? nếu Vũ Khúc Hóa Kỵ, chủ về hôn nhân giữa chừng đứt đoạn.", "thien_dong", KHONG_KHOP),
+    ("Vũ Khúc, Thiên Phủ mà Vũ Khúc Hóa Kỵ thì sao? nếu Vũ Khúc Hóa Kỵ, chủ về hôn nhân giữa chừng đứt đoạn.", "vu_khuc", KHOP),
+    ("Vũ Khúc, Thiên Phủ thì hòa thuận; nhưng nếu Vũ Khúc Hóa Kỵ thì hay cãi nhau.", "thien_dong", KHOP),       # phần đầu vẫn đúng
+    ("Vũ Khúc, Thiên Phủ thế nào? Nếu Vũ Khúc Hóa Kỵ thì hao; Thiên Đồng Hóa Kỵ thì phải lao tâm.", "thien_dong", KHOP),  # một trường hợp hợp lá
+])
+def test_cau_mo_dau_bang_neu_sao_hoa_thi_sao_phai_mang_dung_hoa(cau, ky, mong):
+    la = {"vi_tri": {"vu_khuc": 0, "thien_phu": 0, "thien_dong": 8}, "tu_hoa": {"hoa_ky": ky, "hoa_quyen": "pha_quan"}}
+    assert khop(doc_cau(cau), la, "thien_phu")[0] == mong
+
+
+def test_vo_hai_va_vo_sau_khong_thanh_hai_chu_giong_nhau():
+    from engine.tinh_hoa.loi_de import de_doc
+    assert "vợ hai, vợ sau" in de_doc("nữ mệnh chủ về làm nhị phòng hay kế thất.")

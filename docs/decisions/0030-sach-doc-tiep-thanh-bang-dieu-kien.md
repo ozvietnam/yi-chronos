@@ -1,7 +1,7 @@
 # ADR-0030: Đọc tiếp sáu cuốn sách, mỗi cuốn thành bảng "cung, sao, thế, lời"
 
 - **Ngày:** 2026-12-23
-- **Trạng thái:** chờ CEO gộp
+- **Trạng thái:** có hiệu lực (PR #111, đã gộp và lên máy chủ 23/12)
 - **Người quyết:** CEO chốt kế hoạch năm đợt; cách làm đợt 4 do Claude chọn
 
 ## Bối cảnh

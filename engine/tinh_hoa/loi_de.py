@@ -77,7 +77,7 @@ _BANG = [
     (r"tình hình hung", "tình hình xấu"), (r"rất hung", "rất xấu"),
     # lời đoán
     (r"không chủ về", "không phải là dấu hiệu"), (r"chủ về", "là dấu hiệu"),
-    (r"hình khắc", "xung khắc, chia lìa"), (r"lục thân", "người thân"), (r"nhị phòng|kế thất", "vợ sau"), (r"chính thất", "vợ cả"),
+    (r"hình khắc", "xung khắc, chia lìa"), (r"lục thân", "người thân"), (r"nhị phòng (?:hay|hoặc) kế thất", "vợ hai, vợ sau"), (r"nhị phòng|kế thất", "vợ sau"), (r"chính thất", "vợ cả"),
     (r"tổ nghiệp", "cơ nghiệp cha ông"), (r"khuynh bại", "sụp đổ"), (r"hoành phát", "phát nhanh"), (r"hậu bối", "người kế tục"),
 ]
 BANG = [(re.compile(rf"(?<!\w)(?:{a})(?!\w)" if not a.startswith("[") and not a.endswith(" )?") else a, re.I), b) for a, b in _BANG]

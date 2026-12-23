@@ -1,7 +1,7 @@
 # ADR-0029: Lời «Toàn Thư» dịch từ chữ Hán vào bài luận; danh mục sách tự đếm; ý trùng để nguyên
 
 - **Ngày:** 2026-12-23
-- **Trạng thái:** chờ CEO gộp
+- **Trạng thái:** có hiệu lực (PR #110, đã gộp và lên máy chủ 23/12)
 - **Người quyết:** CEO chốt kế hoạch năm đợt; chi tiết đợt 3 do Claude chọn
 
 ## Bối cảnh

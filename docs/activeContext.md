@@ -5,12 +5,13 @@
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
 ## Phiên 2026-12-23 (đêm): dọn sạch Tử Vi, đợt 5 — ADR-0032
-- **CEO:** "/goal làm hết kế hoạch đã định." Cả năm đợt đã xong phần mã. Gộp theo thứ tự PR #110 (đợt 3) → #111 (đợt 4) → đợt 5; ba nhánh đã có sẵn PR #109, #112 của nhánh chính.
+- **CEO:** "/goal làm hết kế hoạch đã định.", rồi "Gộp cả ba". PR #110, #111, #113 đã gộp; bản `4606ca55` lên máy chủ 23/12 lúc 23:14, thử ba lá đúng.
 - **Đợt 5 ở nhánh `feat/tu-vi-dot-5-nguyen-ly-don-ma`:** lời vì sao (`data/tu_vi/goc_khi.json`), gói `engine/tu_vi/phu_the/`, trang lá số ở
   `client/webapp/src/components/laso/`, bài 99 xu lưu riêng theo bảng Tứ Hóa (`analyzer._loai_theo_phai`).
-- **Lên máy chủ:** chép tay `data/tu_vi/goc_khi.json` cùng các tệp của đợt 3 và 4. Kho không đổi.
+- **Còn nợ:** đọc một bài 99 xu theo bảng Tứ Hóa khác mặc định do máy viết thật; đêm 23/12 MiniMax hết lượt nên chưa thử được.
+- **Sửa sau khi đọc lá thật:** câu mở đầu "Nếu Vũ Khúc Hóa Kỵ…" từng hiện cho lá Vũ Khúc không hóa Kỵ (`khop_la.neu_hoa`).
 - **Thêm cổng `/api/tu-vi`:** phải có màn hình gọi, hoặc ghi lý do trong `tests/test_cong_tu_vi_co_nguoi_goi.py`.
-- **Chờ CEO:** gộp ba yêu cầu; chọn chỗ cất ảnh lá bài gốc; chọn phái cho cách an Hỏa Tinh, Linh Tinh.
+- **Chờ CEO:** chọn chỗ cất ảnh lá bài gốc; chọn phái cho cách an Hỏa Tinh, Linh Tinh.
 
 ## Phiên 2026-12-23 (đêm): dọn sạch Tử Vi, đợt 4 — ADR-0030
 - **CEO:** "/goal làm hết kế hoạch đã định." Mỗi đợt một yêu cầu gộp, xếp chồng nhau; gộp vẫn chờ CEO.
