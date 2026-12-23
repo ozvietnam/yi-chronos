@@ -262,7 +262,8 @@ def test_bai_doc_sau_co_dai_van_dang_di(kho_may, monkeypatch):
     kho_may(mm)
     nguoi = az.Person(person_key="_thu", name="Thử", birth_datetime_local="1990-03-14T08:30:00", gender="nam")
     ra = az.TuViAnalyzer(nguoi, force=True).phe_menh()
-    assert ra["phe_menh"] == {"khai_de": "a", "dai_van": "b"} and ra["provider"] == "minimax"
+    # Câu sách (nếu kho có câu hợp lá) đứng trước, lời giải của máy đứng cuối.
+    assert {k: v.split("\n\n")[-1] for k, v in ra["phe_menh"].items()} == {"khai_de": "a", "dai_van": "b"} and ra["provider"] == "minimax"
     loi_nhac = mm.goi[0]["messages"][1]["content"]
     assert "năm âm lịch 2026, tuổi mụ 37" in loi_nhac
     assert "- tuổi 35–44: cung Điền Trạch (Dần), Thiên Đồng, Thiên Lương ← ĐANG ĐI" in loi_nhac

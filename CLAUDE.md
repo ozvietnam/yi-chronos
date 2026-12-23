@@ -408,6 +408,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-23 🎓 DẪN ĐÚNG TRANG SÁCH CHƯA CHẮC LÀM ĐÚNG ĐIỀU TRANG ẤY DẠY (ADR-0016)**: hàm Đẩu Quân ghi nguồn «Toàn Thư» quyển 2 mà phép tính bên trong là phép an cung Mệnh, trùng nhau ở mọi lá suốt mấy tháng. Bài học: (1) test phép an sao phải chép phép của SÁCH thành phép tính rồi so với máy, không so máy với chính nó; (2) đừng dò công thức từ một hai lá trên mạng, hai phép khác nhau có thể tình cờ trùng (Giải Thần); (3) một tên gõ sai ("Đầu Quân") làm 18 câu có nguồn không bao giờ hiện, mà không báo lỗi; (4) sách có hai bản in trong thư viện thì so từng chữ trước khi nhờ người soát: lỗi in của mỗi bản khác nhau; (5) danh sách dài mà sách không giải thích ("người năm X ở cung Y") thì hỏi nó được TÍNH từ gì: phần lớn do Lộc Tồn và Kình Dương của can năm chiếu tới, và kiểm lại trên bản in thứ hai vẫn đúng.
 
+- **2026-12-23 🎓 LỜI NHẮC ĐÒI THỨ KHÔNG CÓ DỮ LIỆU THÌ MÁY PHẢI BỊA (ADR-0021)**: thơ giả cổ trong bài đọc sâu chỉ là ngọn. Lời nhắc đòi "phú thi", đòi bốn trụ, đòi năm năm tới mà không đưa bảng, nên máy chế thơ, bịa ba trên bốn trụ Bát Tự, xếp sai năm, trong bài khách trả 99 xu. Bài học: (1) mỗi phần lời nhắc đòi phải chỉ ra được dòng dữ liệu tương ứng, mã tính sẵn thì đừng để máy tính; (2) mã chọn và in câu sách, máy chỉ giải nghĩa; (3) lời cảnh báo cũng phải đo trên nhiều lá: một câu nhắc về mắt đã hiện cho 100% khách, vì chỉ hỏi "sao ấy có trên lá không" mà lá nào cũng có; (4) bài máy viết không được nạp ngược vào kho tri thức; (5) phải ĐỌC trọn bài thật với nhiều ngày sinh giả, test xanh không thấy được các lỗi này.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới

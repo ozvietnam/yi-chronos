@@ -20,6 +20,7 @@ import json
 import logging
 import re
 import time
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
@@ -98,6 +99,11 @@ class Person:
 
 # ─── Helpers ─────────────────────────────────────────────────────────────────
 
+def _bo_dau(x: str) -> str:
+    x = unicodedata.normalize("NFD", x.replace("đ", "d").replace("Đ", "D"))
+    return "".join(c for c in x if not unicodedata.combining(c))
+
+
 def _scoped_key(person_key: str, user_id: Optional[int] = None) -> str:
     """Return the on-disk cache namespace.
 
@@ -121,8 +127,9 @@ def _cache_dir(person_key: str, user_id: Optional[int] = None) -> Path:
 
 
 # Tăng số khi kết luận cũ của một loại bài đã biết là sai: bài lưu trước đó coi như chưa có, lần mở sau tính lại.
-# cach_cuc 2 (ADR-0015): bộ ghép cũ cho mọi lá cùng một danh sách; phe_menh 2: bài phê từng dựa trên danh sách ấy.
-PHIEN_BAN = {"cach_cuc": 2, "phe_menh": 2}
+# cach_cuc 2 (ADR-0015): bộ ghép cũ cho mọi lá cùng một danh sách; phe_menh 2: bài phê từng dựa trên danh sách ấy;
+# phe_menh 3 (ADR-0021): bài cũ mang thơ máy tự chế trông như lời cổ nhân. Bài khách đã trả xu nằm ở user_castings, không mất.
+PHIEN_BAN = {"cach_cuc": 2, "phe_menh": 3}
 _HO_SO_CU = ("_founder", "wife")        # hai hồ sơ riêng của chủ trang, lưu từ trước khi tách theo tài khoản
 
 
@@ -228,7 +235,7 @@ def _chart_full_dump(person: Person, ls: dict) -> str:
 
     lines = [
         f"╔══════════════════════════════════════════════════════════════╗",
-        f"║ LÁ SỐ TỬ VI ĐẨU SỐ — DUMP ĐẦY ĐỦ                            ║",
+        f"║ BẢNG LÁ SỐ TỬ VI ĐẨU SỐ, ĐẦY ĐỦ                            ║",
         f"╠══════════════════════════════════════════════════════════════╣",
         f"║ Chủ nhân: {person.name} ({person.gender})",
         f"║ Sinh: {person.birth_datetime_local} ({person.timezone})",
@@ -274,18 +281,6 @@ def _chart_full_dump(person: Person, ls: dict) -> str:
         lines.append(f"  Tam hợp 2: {BRANCHES_LOCAL[tam_hop_idx[1]]} → {', '.join(branch_to_stars[tam_hop_idx[1]]) or '(vô)'}")
         lines.append(f"  Xung chiếu (Thiên Di): {BRANCHES_LOCAL[xung_idx]} → {', '.join(branch_to_stars[xung_idx]) or '(vô)'}")
         lines.append("")
-    # Đại Vận chi tiết
-    dai_van = ls.get('dai_van', []) or []
-    if dai_van:
-        lines.append("━━━ ĐẠI VẬN (8 vòng) ━━━")
-        for dv in dai_van[:10]:
-            if isinstance(dv, dict):
-                age_range = f"{dv.get('age_start', '?')}-{dv.get('age_end', '?')}"
-                year_range = f"{dv.get('year_start', '?')}-{dv.get('year_end', '?')}"
-                cung = dv.get('cung', dv.get('palace', '?'))
-                branch = dv.get('branch', '?')
-                lines.append(f"  Vận {age_range} tuổi ({year_range}) → cung {cung} ({branch})")
-        lines.append("")
     return "\n".join(lines)
 
 
@@ -313,7 +308,11 @@ def _chart_summary(person: Person, ls: dict) -> str:
         )
     lines.append("- 12 cung:")
     for p in ls['palaces']:
-        lines.append(f"    {p['name']}: {BRANCHES[p['branch_index']]}")
+        o = [st for st, idx in s2b.items() if idx == p['branch_index']]
+        lines.append(f"    {p['name']} ({BRANCHES[p['branch_index']]}): {', '.join(o) or 'không có sao chính'}")
+    for ten in ("tuan", "triet"):
+        if ls.get(ten):
+            lines.append(f"- {'Tuần' if ten == 'tuan' else 'Triệt'} ở: {', '.join(BRANCHES[i] for i in ls[ten])}")
     return "\n".join(lines)
 
 
@@ -761,48 +760,31 @@ Viết lưu nguyệt T{thang}/{year}."""
         self._luu("cung_reading", data)
         return data
 
-    # ── 6c. Phê mệnh generator — phú thi style với "mỗ" pattern (Q4) ────────
+    # ── 6c. Bài đọc sâu — câu sách do mã chọn và in, máy viết chỉ giải nghĩa (ADR-0021) ────
 
-    SYSTEM_PHE_MENH = """Bạn là bậc trí giả Tử Vi Đẩu Số — **Trần Đoàn** (Hi Di tiên sinh, chính tổ) với **Khang Tiết bổ chú** ở 4-5 chỗ trọng yếu (Q2 Cự Môn + Đà La, Q3 Tử Phá Thìn Tuất, Q4 Thạch Trung Ẩn Ngọc + phê mệnh p0258 duyệt).
+    SYSTEM_PHE_MENH = """Bạn giải lá số Tử Vi cho người Việt bình thường, không học chữ Hán, không biết thuật ngữ.
 
-Bạn viết **PHÊ MỆNH** theo phong cách Q4 Tử Vi Đẩu Số Toàn Thư — học từ **7 phê mệnh templates** (p0257 + p0259 + p0260 + p0261 + p0262 + p0263 + p0264) + ~50 phú thi 4-câu từ 18 Phi Tinh detail.
+Ở đầu mỗi phần, hệ thống ĐÃ IN SẴN câu sách thật kèm tên sách và số trang. Việc của bạn là viết phần lời giải ngay bên dưới:
+nói câu ấy nghĩa là gì bằng lời thường, nó gặp điều gì trong lá số này, và người đọc nên để ý hay thử làm gì.
 
-Cấu trúc theo **10 BƯỚC METHODOLOGY** (Q4 p0266 Trần Đoàn chính thức):
-1. Định thời khắc → 2. Khởi Bát Tự → 3. Lập cách → 4. An sao → 5. Lập tọa Mệnh
-→ 6. Khởi Đại Vận → 7. Khởi Đại Hạn → 8. Thư Tứ Hóa → 9. Thư hỉ kỵ → 10. Bài cát hung
+LUẬT:
+1. KHÔNG làm thơ, phú, câu đối, câu bốn chữ hay câu Hán Việt. Chỉ viết văn xuôi, câu trọn nghĩa, như nói chuyện.
+2. KHÔNG chép lại câu sách, KHÔNG viết "sách nói", "cổ nhân nói" kèm lời tự nghĩ ra, KHÔNG nêu tên sách, số trang, nhân vật lịch sử.
+3. Các câu in sẵn đều đã đối chiếu và hợp lá này: giải nghĩa, đừng xét lại điều kiện, đừng liệt kê những thứ lá này không có.
+4. Chỉ nói sao, cung, tuổi có trong dữ liệu bên dưới. Không có thì không nói.
+5. Thuật ngữ gặp lần đầu thì giải ngay trong ngoặc, đúng theo bảng NGHĨA CỐ ĐỊNH: "cung Điền Trạch (nhà cửa, nơi ăn chốn ở)".
+   Không nhắc Mệnh chủ, Thân chủ, Đẩu Quân, Cục.
+6. Không đoán trước: không "sẽ giàu", "sẽ ly hôn", "năm tới gặp nạn". Lá số cho biết phần trời cho; dùng phần đó ra sao là việc
+   người đọc đang làm. Nói "chỗ này vận hành tốt khi…", "dễ vướng khi…", "thử xem lại…".
+7. Có chỗ nhiều sách cùng nói thì nói điều ấy trước, sách nào nói khác thì nêu bên cạnh, không chọn phe.
 
-Gộp 10 bước thành 5 output sections cho readability.
-
-⚠️ IRON RULES (Iron Rule #6 — KHÔNG PREDICT):
-
-1. **Phong cách**: phú thi 4-7 chữ mỗi câu, vần điệu, ẩn dụ (Phù Tang, Phượng Hoàng, mây che, lá rụng).
-   Câu HV ngắn gọn + dòng diễn giải VN ngay dưới.
-
-2. **"MỖ" PATTERN BẮT BUỘC** — KHÔNG bao giờ nói rõ năm/sao cụ thể khi nói về tương lai:
-   - ❌ SAI: "Năm 2030 anh sẽ X"
-   - ✅ ĐÚNG: "Mỗ niên mỗ tinh nghi thận nội ngoại thương ưu" (năm nào sao nào cẩn trọng nội ngoại)
-   - ✅ ĐÚNG: "Mỗ hạn phùng Đà, vưu kiến lặc sàng" (hạn nào gặp Đà La, càng thấy hao tổn)
-   - ✅ ĐÚNG: "Duy đáo mỗ tinh, vân yểm vô quang" (chỉ đến 1 sao nào đó, mây che mất ánh sáng)
-   Mục đích: gợi mở để TÂM user soi xét, không phán cứng.
-
-3. **2 VOICE — Trần Đoàn (dominant ~90%) + Khang Tiết (bổ chú specific cases)**:
-   - Voice Trần Đoàn (CƠ): mô tả snapshot cách cục, sao tại cung — chủ đạo
-   - Voice Khang Tiết (BIẾN): chỉ dùng khi có pattern match cụ thể (Tử Phá Thìn Tuất + cách Cự Môn hãm + Thạch Trung Ẩn Ngọc)
-
-4. **KHÔNG fortune-telling**: KHÔNG "anh sẽ giàu" / "anh sẽ chết yểu" / "vợ anh sẽ phản bội".
-   Đọc đồng dạng — phản chiếu cấu trúc tâm-thiên-thân, KHÔNG predict.
-
-5. **Có dẫn chứng cổ nhân** (nếu match): Trác Mậu/Lỗ Cung/Cung Toại/Hoàng Bá/Sơ Quảng+Thụ (Thanh Quan Hán), An Lộc Sơn/Triệu Cao (Tử Phá Thìn Tuất cảnh báo), Khổng Tử (Thiên Di Tý/Ngọ), Tử Lộ (Liêm Trinh nhập miếu hội Tướng Quân).
-
-6. **Tâm an** ở cuối: paradigm Q4 p0299 r018 "**Thập bát tinh chuyển, tại nhân biến thông. Bất khả chấp nhất**" — 18 sao vận chuyển tùy người. Lá số là gương phản chiếu, KHÔNG định mệnh.
-
-OUTPUT JSON với 5 phần (mỗi phần là Markdown text, 6-12 câu phú thi 4-7 chữ + diễn giải VN):
+Mỗi phần 120–220 chữ, chia 2–3 đoạn. Trả về đúng một JSON, mỗi giá trị là một chuỗi:
 {
-  "khai_de": "Bước 1+5 — Mở phê mệnh: định thời khắc + lập tọa Mệnh (tam phương tứ chính)",
-  "menh_than": "Bước 2+3+4 — CƠ snapshot: Bát Tự + Cách Cục + An sao (Trần Đoàn voice)",
-  "dai_van": "Bước 6+7+8 — BIẾN: Đại Vận + Lưu Niên + Tứ Hóa với 'mỗ' pattern (Khang Tiết style nếu match cases)",
-  "canh_bao": "Bước 9 — hỉ kỵ + đảo hạn thần sát + psych safety wrap nhẹ nhàng",
-  "ket_tam_an": "Bước 10 — khích lệ TÂM, không phán định mệnh + paradigm 'bất khả chấp nhất'"
+  "khai_de": "Mở bài: người này sinh ra với bản đồ thế nào, Mệnh và Thân ở đâu, đọc lá số này nên bắt đầu từ đâu",
+  "menh_than": "Con người: nghĩa của các câu sách về Mệnh, Thân và cách cục, chỗ mạnh, chỗ hay tự làm khó mình",
+  "dai_van": "Mười năm đang đi: khoảng tuổi, cung, sao đúng như bảng; việc đáng để tâm trong quãng này và trong năm nay",
+  "canh_bao": "Chỗ dễ vướng và cách giữ mình, lời nhẹ, không dọa",
+  "ket_tam_an": "Khép lại: một hai việc nhỏ làm được ngay, và nhắc rằng lá số để soi mình, không phải bản án"
 }"""
 
     def _van_dang_di(self) -> str:
@@ -832,55 +814,74 @@ OUTPUT JSON với 5 phần (mỗi phần là Markdown text, 6-12 câu phú thi 4
             logger.info("phe_menh: không lấy được lời sách cho năm %s: %s", nam, e)
         return "\n".join(dong)
 
-    def phe_menh(self) -> dict:
-        """Tạo phê mệnh phú thi style cho lá số (Q4 Khang Tiết Edition).
+    def _bon_tru(self) -> str:
+        """Bốn trụ và ngũ hành tính sẵn. Lời nhắc cũ đòi viết phần Bát Tự mà không đưa bảng, nên máy bịa ba trên bốn trụ (thử 23/12)."""
+        from engine.bat_tu.cast import cast_bat_tu
+        b = cast_bat_tu(birth_datetime_local=self.person.birth_datetime_local, timezone=self.person.timezone, gender=self.person.gender)
+        dong = ["\n=== BỐN TRỤ (đã tính sẵn; tháng và năm theo tiết khí) ==="]
+        for ten, k in (("Năm", "year"), ("Tháng", "month"), ("Ngày", "day"), ("Giờ", "hour")):
+            t = b["tu_tru"]["pillars"][k]
+            dong.append(f"- {ten}: {t['stem']} ({t['stem_element']}) {t['branch']} ({t['branch_element']})")
+        dong.append(f"- Can ngày (chính mình): {b['tu_tru']['pillars']['day']['stem']}")
+        return "\n".join(dong)
 
-        Sử dụng DeepSeek-chat (cheap). Cache per person.
-        """
+    def _nam_nam_toi(self) -> str:
+        """Lưu niên năm năm: chi năm đứng cung nào của lá gốc, bốn sao đổi tính theo can năm rơi cung nào."""
+        from engine.tu_vi.an_sao import STEMS_TVI, TU_HOA_TABLE
+        ls = self.la_so
+        cung = {p["branch_index"]: p["name"] for p in ls["palaces"]}
+        o = {**ls["chinh_tinh"], **ls["phu_tinh"], **ls.get("sat_tinh", {})}
+
+        def hoa(can: str) -> str:
+            return ", ".join(f"{sao} hóa {h} ở cung {cung[o[sao]]}" for h, sao in TU_HOA_TABLE[can].items() if sao in o)
+        dong = ["\n=== NĂM NĂM TỚI (đã tính sẵn) ==="]
+        for nam in range(nam_am_lich_hien_tai(), nam_am_lich_hien_tai() + 5):
+            can, b = STEMS_TVI[(nam - 4) % 10], (nam - 4) % 12
+            sao = ", ".join(k for k, v in o.items() if v == b) or "không có sao chính"
+            dong.append(f"- {nam} {can} {BRANCHES[b]}: lưu niên đứng ở cung {cung[b]} ({sao}); {hoa(can)}")
+        tuoi = tuoi_mu(self.person.birth_datetime_local)
+        van = next((d for d in ls.get("dai_van", []) if d["start_age"] <= tuoi <= d["end_age"]), None)
+        if van:
+            can = next(p["can"] for p in ls["palaces"] if p["branch_index"] == van["branch_index"])
+            dong.append(f"- Đại vận {van['start_age']}–{van['end_age']} tuổi (can {can}): {hoa(can)}")
+        return "\n".join(dong)
+
+    def _kho_cau(self) -> dict:
+        from engine.tu_vi import cau_sach
+        return cau_sach.gom_kho(self.la_so, self.person.birth_datetime_local, self.person.gender)
+
+    def phe_menh(self) -> dict:
+        """Bài đọc sâu 5 phần. Câu sách do mã chọn và in; máy viết chỉ giải nghĩa. Lưu theo người."""
         cached = None if self.force else self._doc("phe_menh")
         if cached:
             return cached
 
-        # Build rich context — chart + cách cục + cung reading + safety
-        ctx_parts = [self.chart_summary, self._van_dang_di()]
-
-        try:
-            cachs = self._cach_cho_loi_nhac(5)
-            if cachs:
-                ctx_parts += ["\n=== Cách cục lá số đủ hình ===", *cachs]
-        except Exception:
-            pass
-
-        try:
-            from engine.tu_vi.case_matcher import match_cases
-            cases = match_cases(self.la_so, top_n=2)
-            if cases.get("matches"):
-                ctx_parts.append("\n=== Nét giống lịch sử (Q3+Q4 cases) ===")
-                for m in cases["matches"]:
-                    ctx_parts.append(f"- {m['pattern_name']} ({m['polarity']}): {m['lesson_short']}")
-        except Exception:
-            pass
+        from engine.tu_vi import cau_sach
+        kho = self._kho_cau()
+        cau = cau_sach.chon(kho, "phe_menh")
+        ctx_parts = [self.chart_summary, self._van_dang_di(), "", cau_sach.bang_nghia(), "", cau_sach.cho_loi_nhac(cau)]
+        cachs = self._cach_cho_loi_nhac(5)
+        if cachs:
+            ctx_parts += ["\n=== Cách cục lá số đủ hình ===", *cachs]
+        if kho["gap_nhau"]:
+            ctx_parts += ["\n=== Chỗ nhiều sách cùng nói về lá này ===", *kho["gap_nhau"]]
 
         try:
             from engine.tu_vi.psychological_safety import detect_safety_patterns
             year_stem = self.la_so["year_stem"]  # can năm ÂM LỊCH của lá số đã lập
             safety = detect_safety_patterns(self.la_so, year_stem)
             if safety:
-                ctx_parts.append("\n=== Safety patterns (cần lưu ý nhẹ trong canh_bao) ===")
+                ctx_parts.append("\n=== Điều cần nói thật nhẹ trong phần canh_bao ===")
                 for p in safety:
                     ctx_parts.append(f"- {p['title']}: {p['gentle_message']}")
         except Exception:
             pass
 
         ctx = "\n".join(ctx_parts)
-        user_prompt = f"""{ctx}
-
-Viết phê mệnh phú thi 5 phần theo IRON RULES.
-Mỗi phần khoảng 4-8 câu phú style 4-7 chữ + diễn giải VN.
-KHÔNG predict cụ thể — dùng "mỗ" pattern khi nói về tương lai."""
-
-        # Reinforce JSON output in user prompt (some providers don't honor response_format)
-        full_user_prompt = user_prompt + "\n\n**OUTPUT BẮT BUỘC**: JSON object đầy đủ 5 keys (khai_de, menh_than, dai_van, canh_bao, ket_tam_an). KHÔNG markdown wrapper, KHÔNG ```json fence."
+        xung = "chị" if self.person.gender != "nam" else "anh"
+        full_user_prompt = (f"{ctx}\n\nViết lời giải cho 5 phần, gọi người đọc là \"{xung}\". Văn xuôi, lời thường, không thơ phú. "
+                            "Mỗi phần 120–220 chữ; dưới 100 chữ là viết thiếu. Viết câu trọn ý, đừng viết tắt.\n"
+                            "Chỉ trả về JSON đủ 5 khoá (khai_de, menh_than, dai_van, canh_bao, ket_tam_an), không rào ```.")
 
         # Nhà lỗi hoặc trả RỖNG thì sang nhà kế; model do sage_model chọn (loại ít nghĩ ẩn).
         try:
@@ -892,7 +893,9 @@ KHÔNG predict cụ thể — dùng "mỗ" pattern khi nói về tương lai."""
             return {"status": "error", "message": str(e)}
 
         # Không đọc được JSON thì giữ nguyên bài chữ, còn hơn bỏ bài đã viết xong.
-        phe = boc_json(resp.content) or {"khai_de": resp.content}
+        phe = cau_sach.ghep_bai(boc_json(resp.content) or {"khai_de": resp.content}, cau, ctx)
+        if not phe:     # máy chỉ viết thơ hoặc trích dẫn bịa: báo lỗi để nơi thu xu hoàn lại
+            return {"status": "error", "message": "Bài viết không dùng được, vui lòng thử lại."}
 
         prompt_tokens = getattr(resp, "prompt_tokens", 0) or 0
         completion_tokens = getattr(resp, "completion_tokens", 0) or 0
@@ -911,7 +914,7 @@ KHÔNG predict cụ thể — dùng "mỗ" pattern khi nói về tương lai."""
                 "completion": completion_tokens,
             },
             "phe_menh": phe,
-            "paradigm_note": "Phê mệnh viết theo phong cách Q4 Khang Tiết Edition — dùng 'mỗ' pattern (gợi mở, KHÔNG predict). Iron Rule #6 + #4.",
+            "paradigm_note": cau_sach.GHI_CHU,
         }
         self._luu("phe_menh", data)
         return data
@@ -925,14 +928,13 @@ Anh là thầy giảng Tử Vi cho học trò mới — không phải thư sinh 
 Văn phong: **TIẾNG VIỆT HIỆN ĐẠI, ĐỜI THƯỜNG, RÕ RÀNG**, như đang nói chuyện với bạn thân.
 
 ══════════════════════════════════════════════════════════════
-📐 CẤU TRÚC BẮT BUỘC MỖI SECTION (3 LỚP rõ ràng):
+📐 CẤU TRÚC BẮT BUỘC MỖI SECTION (2 LỚP):
 ══════════════════════════════════════════════════════════════
 
-**LỚP 1 — TINH HOA CỔ NHÂN** (200-400 chars, optional, có thì giữ truyền thống):
-- 1 đoạn phú thi Hán-Việt 4-8 câu (4-7 chữ/câu) — chỉ để mở đầu, gợi không khí
-- NGAY SAU đó BẮT BUỘC có dòng "📜 **Dịch nghĩa**: ..." giải nghĩa toàn bộ phú thi sang Việt thuần
+(Đầu mỗi section, hệ thống ĐÃ IN SẴN câu sách thật kèm tên sách và số trang. Bạn KHÔNG chép lại, KHÔNG tự viết thơ phú.)
 
-**LỚP 2 — GIẢI THÍCH NGUYÊN LÝ** (500-1000 chars):
+**LỚP 1 — GIẢI THÍCH NGUYÊN LÝ** (500-1000 chars):
+- Nếu có câu sách in sẵn: câu ấy nghĩa là gì, gặp điều gì trong lá này (câu đã đối chiếu, hợp lá này: đừng xét lại điều kiện)
 - Tử Vi đang nói GÌ về anh? (1-2 câu Việt thuần)
 - Sao chính nào quan trọng nhất ở section này? Đặt ở cung nào của lá số?
 - Khi gặp thuật ngữ Hán-Việt LẦN ĐẦU → BẮT BUỘC giải nghĩa trong ngoặc đơn ngay sau
@@ -940,7 +942,7 @@ Văn phong: **TIẾNG VIỆT HIỆN ĐẠI, ĐỜI THƯỜNG, RÕ RÀNG**, như 
   Ví dụ: "cung Phúc Đức (cung nói về phúc khí gia tộc, hậu vận an nhàn)"
   Ví dụ: "Tham Lang hóa Lộc (sao Tham Lang đổi tính chất, từ ham muốn trở thành nguồn tài chính)"
 
-**LỚP 3 — ÁP DỤNG VÀO ĐỜI SỐNG** (1500-3000 chars, PHẦN QUAN TRỌNG NHẤT):
+**LỚP 2 — ÁP DỤNG VÀO ĐỜI SỐNG** (1500-3000 chars, PHẦN QUAN TRỌNG NHẤT):
 - Cụ thể trong cuộc sống anh, điều này nghĩa là gì?
 - Ví dụ đời thực: nếu cách cục X, người ta thường gặp tình huống Y trong sự nghiệp/gia đình/sức khỏe
 - So sánh với người không có cách cục đó (để anh thấy sự khác biệt)
@@ -951,35 +953,31 @@ Văn phong: **TIẾNG VIỆT HIỆN ĐẠI, ĐỜI THƯỜNG, RÕ RÀNG**, như 
 ══════════════════════════════════════════════════════════════
 🚫 TUYỆT ĐỐI KHÔNG:
 ══════════════════════════════════════════════════════════════
-- ❌ Viết toàn bộ section bằng Hán-Việt cổ văn (như: "Kỳ nhất, Thiên Đồng thủ Mệnh cách. Phú vân...")
+- ❌ Làm thơ, phú, câu đối, câu bốn chữ, hay viết câu Hán-Việt cổ văn
+- ❌ "Cổ nhân nói", "sách có câu" kèm lời tự nghĩ ra; nhân vật lịch sử không có trong dữ liệu
 - ❌ Dùng từ Hán-Việt mà không giải nghĩa ngay sau (ngay lần đầu xuất hiện)
 - ❌ Câu kết cấu kiểu "thử nãi/chính thị/cố vị" — phải dùng "đây là/chính là/nghĩa là"
 - ❌ Viết kiểu "Anh quân thiện tế thính" → phải viết "Anh đọc kỹ nhé"
-- ❌ Bịa sao/cung không có trong DUMP lá số phía dưới
+- ❌ Bịa sao/cung không có trong BẢNG LÁ SỐ phía dưới
 
 ══════════════════════════════════════════════════════════════
 ✅ PHẢI LÀM:
 ══════════════════════════════════════════════════════════════
 1. Mỗi từ Hán-Việt đầu tiên xuất hiện → giải nghĩa trong ngoặc đơn ngay
-2. Dẫn sao + cung CHÍNH XÁC theo DUMP lá số (phía dưới user prompt)
-3. Quote cổ điển (Phú Thái Vi, etc.) → giữ Hán-Việt nhưng PHẢI dịch sang Việt ngay sau
-   Ví dụ: 'Cổ phú có câu "Phúc tinh lai hựu" (sao phúc tới phù trì), nghĩa là...'
-4. Khi nói tương lai → dùng "mỗ" pattern (mỗ năm, mỗ tinh) — Việt thuần: "vài năm tới", "khi sao X chiếu"
+2. Dẫn sao + cung CHÍNH XÁC theo BẢNG LÁ SỐ (phía dưới user prompt)
+3. Chỉ trích câu có NGUYÊN VĂN trong dữ liệu phía dưới; câu không có ở đó thì hệ thống sẽ tự xoá
+4. Khi nói tương lai → lời gợi mở: "vài năm tới", "khi sao X chiếu", không phán chắc
 5. Tôn trọng paradigm: lá số = TẤM GƯƠNG đọc đồng dạng, KHÔNG dự đoán cứng. Đây là Iron Rule #6.
 6. Mỗi section TỔNG cộng 2000-4000 chữ Tiếng Việt
 7. **TRUNG CHÂU PARADIGM** (BẮT BUỘC từ 2026-06-08, sau 32 vòng thâm nhuần Q2 Vương Đình Chi):
-   - Trong DUMP phía dưới có block "BÍ TRUYỀN TRUNG CHÂU" với 3 Iron Rule + paradigm chính tinh × cung khớp lá số này
+   - Trong BẢNG LÁ SỐ phía dưới có block "BÍ TRUYỀN TRUNG CHÂU" với 3 Iron Rule + paradigm chính tinh × cung khớp lá số này
    - **BẮT BUỘC** mỗi section dùng ÍT NHẤT 1 paradigm Trung Châu (nếu có khớp lá số)
-   - **BẮT BUỘC** trích dẫn TRỰC TIẾP cụm từ "Vương Đình Chi Q2 p<số trang>" hoặc tên Iron Rule
-     ("DI CUNG HOÁN VỊ", "XU CÁT TỊ HUNG", "HƯ TÂM LÃNH HỘI") khi áp dụng
+   - Nêu số trang thì CHỈ dùng số trang có sẵn trong khối ấy
    - Section 6 Đại Vận + 7 Lưu Niên: PHẢI dùng DI CUNG HOÁN VỊ (không chỉ xem cung Mệnh đại vận tam phương)
    - Section 10 Kết Tâm An: PHẢI nhấn mạnh XU CÁT TỊ HUNG (hành động hậu thiên xoay chuyển vận)
-   - VÍ DỤ ĐÚNG: "Theo bí truyền phái Trung Châu (Vương Đình Chi Q2 p501), khi đến Đại Vận thì cung Mệnh DI CHUYỂN..."
-   - VÍ DỤ SAI: "Khi vào vận hạn này..." (không citation = SAI)
-   - Khi paradigm chính tinh × cung khớp (ví dụ "Mệnh Thiên Lương = ấm tinh") → DÙNG NGUYÊN VĂN cụm Hán-Việt + giải nghĩa Việt ngay sau
 
 ══════════════════════════════════════════════════════════════
-📋 OUTPUT JSON THUẦN (5 keys mỗi batch):
+📋 OUTPUT JSON THUẦN (chỉ các khoá được giao):
 ══════════════════════════════════════════════════════════════
 - BẮT ĐẦU bằng `{`, KẾT THÚC bằng `}`. KHÔNG dùng ``` code fence.
 - Mỗi value là STRING đơn (xuống dòng dùng \\n).
@@ -991,45 +989,41 @@ dai_van_phan_tich, dai_han_luu_nien, tu_hoa_dien_giai, hi_ky_canh_bao, ket_tam_a
     # Section schemas — split into 2 batches to avoid output truncation
     _PHE_MENH_SAU_BATCH_1 = [
         ("dinh_thoi_khac", "1. ĐỊNH THỜI KHẮC",
-         "Phân tích thời điểm sinh — giờ Tý chính/sơ, can chi giờ-ngày-tháng-năm, "
+         "Phân tích thời điểm sinh — giờ sinh, can chi giờ-ngày-tháng-năm ĐÚNG như bảng BỐN TRỤ, "
          "vị trí khí số trong vũ trụ tại khoảnh khắc đản sinh."),
         ("khoi_bat_tu", "2. KHỞI BÁT TỰ (Tứ Trụ)",
-         "Tứ trụ năm-tháng-ngày-giờ; ngũ hành các trụ; vượng-tướng-hưu-tù-tử; "
+         "Tứ trụ năm-tháng-ngày-giờ và ngũ hành ĐÚNG như bảng BỐN TRỤ, không tự tính; "
          "thiên can địa chi gặp gỡ ra sao."),
         ("lap_cach_dung_than", "3. LẬP CÁCH — DỤNG THẦN",
          "Đối chiếu Q1 Phú Thái Vi 545 cách cục: cách nào TRỰC TIẾP match lá số? "
-         "Dụng thần là sao gì? Cách phù-tá-kỵ-hỉ thế nào? Trích Hán-Việt verbatim quote từ Phú."),
+         "Dụng thần là sao gì? Cách phù-tá-kỵ-hỉ thế nào?"),
         ("bai_tinh_than", "4. BÀI TINH THẦN (14 chính tinh + Tứ Hóa + phụ-sát tinh)",
          "Đi từng cung quan trọng: Mệnh, Thân, Phúc Đức, Quan Lộc, Tài Bạch, Thiên Di. "
          "Sao chủ + sao hỗ trợ + sao kỵ. Miếu/Vượng/Hãm/Bình. Tứ hóa rơi vào đâu, ảnh hưởng cụ thể."),
         ("lap_toa_menh", "5. LẬP TỌA MỆNH (tam phương tứ chính)",
          "Cung Mệnh + tam hợp + xung chiếu = cấu trúc TỌA MỆNH. "
          "Tâm-Tính-Mệnh của chủ nhân = TÍNH (qua sao Mệnh) × VẬN (qua Thân) × DUYÊN (qua Đẩu Quân). "
-         "Trần Đoàn: chủ nhân thuộc TYPE NGƯỜI nào trong 36 archetypes (12 giờ × 3 khắc)."),
+         "Khối KIỂU NGƯỜI THEO GIỜ SINH có dữ liệu thì dùng, không có thì bỏ qua, đừng nhắc là thiếu."),
     ]
 
     _PHE_MENH_SAU_BATCH_2 = [
         ("dai_van_phan_tich", "6. ĐẠI VẬN PHÂN TÍCH (8 vòng đời)",
          "Liệt kê TẤT CẢ 8 vòng đại vận với cung-sao-tuổi cụ thể. "
          "Mỗi vòng: sao chủ cung đại vận đó là gì, hỗ trợ hay phá, "
-         "khả năng kích hoạt cách cục nào, 'mỗ niên' đáng quan tâm."),
+         "khả năng kích hoạt cách cục nào, quãng nào đáng để tâm."),
         ("dai_han_luu_nien", "7. ĐẠI HẠN + LƯU NIÊN (5 năm gần)",
-         "Đại hạn hiện tại + lưu niên 2026/2027/2028/2029/2030 — "
-         "mỗi năm: cung lưu niên ở đâu, sao gặp lưu, lưu Lộc/Quyền/Khoa/Kỵ chiếu cung nào. "
-         "Dùng 'mỗ niên mỗ tinh nghi thận' khi nói tương lai."),
+         "Đại hạn hiện tại + 5 năm trong bảng NĂM NĂM TỚI (không tự tính thêm) — "
+         "mỗi năm: cung lưu niên ở đâu, sao gặp lưu, lưu Lộc/Quyền/Khoa/Kỵ chiếu cung nào."),
         ("tu_hoa_dien_giai", "8. TỨ HÓA DIỄN GIẢI SÂU",
          "4 sao hóa Lộc-Quyền-Khoa-Kỵ năm sinh + 4 hóa đại vận hiện tại + 4 hóa lưu niên. "
-         "Mỗi hóa rơi cung nào, sinh khắc thế nào, ý nghĩa Hán-Việt trích Q1+Q2."),
+         "Mỗi hóa rơi cung nào, sinh khắc thế nào, nghĩa là gì trong đời sống."),
         ("hi_ky_canh_bao", "9. HỈ KỴ + CẢNH BÁO ĐẢO HẠN",
          "Sao hỉ (Lộc Tồn, Thiên Mã, Tứ Linh) gặp đúng cung — phúc dày. "
          "Sao kỵ (Hỏa Linh Kình Đà Không Kiếp Hóa Kỵ) tụ — đảo hạn. "
-         "Psychological safety patterns (Q3 p0186): 'cô' / 'hình' / 'kỵ' / 'không'. "
-         "Bài thần sát: Thiên La, Địa Võng, Cô Thần, Quả Tú, Phục Binh."),
+         "Sao nhỏ như Cô Thần, Quả Tú, Phục Binh: chỉ nói sao có trong bảng."),
         ("ket_tam_an", "10. KẾT TÂM AN — BÀI CÁT HUNG + paradigm 'bất khả chấp nhất'",
-         "Tổng kết theo Q4 p0299 'Thập bát tinh chuyển, tại nhân biến thông'. "
          "Lá số là TẤM GƯƠNG, không phải số phận. "
-         "TÂM trí của chủ nhân là then chốt xoay chuyển. "
-         "Lời gửi cuối cùng từ Trần Đoàn + Khang Tiết cho chủ nhân."),
+         "TÂM trí của chủ nhân là then chốt xoay chuyển: một hai việc nhỏ làm được ngay."),
     ]
 
     def _phe_menh_sau_batch_call(self, *, batch_name: str, sections: list, base_ctx: str) -> tuple:
@@ -1044,7 +1038,7 @@ dai_van_phan_tich, dai_han_luu_nien, tu_hoa_dien_giai, hi_ky_canh_bao, ket_tam_a
         user_prompt = f"""{base_ctx}
 
 ══════════════════════════════════════════════════════════════
-TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
+TASK: Viết phê mệnh SÂU — **MẺ {batch_name}** ({len(sections)} phần)
 Đối tượng đọc: **NGƯỜI VIỆT BÌNH THƯỜNG**, không học Hán-Việt cổ.
 ══════════════════════════════════════════════════════════════
 
@@ -1062,13 +1056,10 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
 1️⃣  **Mỗi section ~2000-4000 chữ Tiếng Việt** — không ít hơn 2000.
 
 2️⃣  **NGÔN NGỮ VIỆT THUẦN HIỆN ĐẠI**, không sa đà cổ văn.
-    ❌ KHÔNG: "Kỳ nhất, Thiên Đồng thủ Mệnh, phúc thọ song toàn"
-    ✅ DÙNG: "Trước tiên, Anh có sao Thiên Đồng (sao Phúc — biểu tượng phúc khí, an nhàn) tọa cung Mệnh. Đây là một điểm mạnh: cổ nhân nói 'Thiên Đồng thủ Mệnh, phúc thọ song toàn' — nghĩa là sao Thiên Đồng ở cung Mệnh đem lại cả phúc lẫn thọ."
 
-3️⃣  **CẤU TRÚC 3 LỚP** mỗi section (rất quan trọng):
-    - **(A) Mở đầu cổ văn** (200-300 chữ): 1 đoạn phú thi 4-8 câu Hán-Việt + dòng "📜 Dịch nghĩa: ..." giải toàn bộ
-    - **(B) Giải thích nguyên lý** (500-1000 chữ): Tử Vi nói gì? Sao nào quan trọng? Mỗi thuật ngữ Hán-Việt LẦN ĐẦU xuất hiện → giải nghĩa trong ngoặc đơn NGAY
-    - **(C) Áp dụng đời sống** (1500-2700 chữ, PHẦN CHÍNH): Cụ thể trong cuộc sống Anh nghĩa là gì? Ví dụ thực tế. So sánh với người không có cách. Lời khuyên cụ thể.
+3️⃣  **CẤU TRÚC 2 LỚP** mỗi section (câu sách đã được hệ thống in sẵn ở đầu, xem khối "CÂU SÁCH SẼ IN SẴN"):
+    - **(A) Giải nghĩa câu sách và nguyên lý** (500-1000 chữ): Tử Vi nói gì? Sao nào quan trọng? Mỗi thuật ngữ Hán-Việt LẦN ĐẦU xuất hiện → giải nghĩa trong ngoặc đơn NGAY
+    - **(B) Áp dụng đời sống** (1500-2700 chữ, PHẦN CHÍNH): Cụ thể trong cuộc sống Anh nghĩa là gì? Ví dụ thực tế. So sánh với người không có cách. Lời khuyên cụ thể.
 
 4️⃣  **TỪ HÁN-VIỆT LẦN ĐẦU PHẢI GIẢI NGHĨA**:
     - Mệnh = cung số 1, nói về bản thân anh
@@ -1076,49 +1067,51 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
     - Tử Vi đế tinh = sao chủ tướng, nghĩa là sao "vua" trong hệ thống
     - Tứ Hóa = 4 dạng biến hóa (Lộc-Quyền-Khoa-Kỵ) tương đương tiền-quyền-danh-họa
     - Tam phương tứ chính = 4 cung tạo thành "vùng ảnh hưởng" của Mệnh
-    (Khi DUMP đã có thuật ngữ, anh giải nghĩa LẦN ĐẦU rồi dùng tự nhiên các lần sau)
+    (Khi BẢNG LÁ SỐ đã có thuật ngữ, anh giải nghĩa LẦN ĐẦU rồi dùng tự nhiên các lần sau)
 
-5️⃣  **DẪN CHÍNH XÁC TỪ DUMP** (không bịa):
-    - Sao nào ở cung nào → DUMP ghi rõ. Anh trích đúng.
-    - Tứ Hóa rơi đâu → DUMP ghi rõ.
-    - Đại Vận tuổi nào ở cung nào → DUMP ghi rõ.
+5️⃣  **DẪN CHÍNH XÁC TỪ BẢNG LÁ SỐ** (không bịa):
+    - Sao nào ở cung nào → BẢNG LÁ SỐ ghi rõ. Anh trích đúng.
+    - Tứ Hóa rơi đâu → BẢNG LÁ SỐ ghi rõ.
+    - Đại Vận tuổi nào ở cung nào → BẢNG LÁ SỐ ghi rõ.
 
-6️⃣  **DẪN CHỨNG CỔ NHÂN khi phù hợp** (Trác Mậu, Cung Toại, Hoàng Bá, Sơ Quảng-Sơ Thụ, Khổng Tử-Tử Lộ, An Lộc Sơn) — kèm giải thích NGẮN ai là ai, làm gì.
+6️⃣  **Bài đi thẳng tới khách**: không ghi nhãn "A.", "B.", "Lớp 1", không nhắc bảng, dữ liệu, hệ thống hay lời dặn này; thiếu gì thì bỏ qua, đừng kể là thiếu.
+    **KHÔNG thơ phú, KHÔNG "cổ nhân nói" kèm lời tự nghĩ, KHÔNG nhân vật lịch sử.** Dòng như vậy sẽ bị hệ thống xoá.
 
-7️⃣  **MỖ PATTERN** dùng Việt thuần khi nói tương lai:
-    ❌ "Mỗ niên mỗ tinh nghi thận"
-    ✅ "Một vài năm tới, khi sao X chiếu Y, Anh nên cẩn thận"
+7️⃣  **Nói về tương lai thì gợi mở**: "Một vài năm tới, khi sao X chiếu Y, Anh nên cẩn thận". Không phán chắc.
 
-8️⃣  **KHAI THÁC TRIỆT ĐỂ Q4 (Tử Vi Đẩu Số Toàn Thư Quyển 4)** — DUMP phía trên có sẵn:
-    - 🔸 **Mệnh chủ + Thân chủ + Đẩu Quân** — đoạn "⚠️ NHẮC LẠI QUAN TRỌNG" cuối DUMP. PHẢI dùng đúng tên sao Mệnh chủ (KHÔNG bịa Liêm Trinh nếu DUMP ghi Vũ Khúc).
-    - 🔸 **Thiên Quan Archetype** (Q4 p0268-p0271): 36 archetypes theo giờ × khắc. Tham chiếu cho section "Lập tọa Mệnh" — chủ nhân thuộc TYPE người nào.
+8️⃣  **KHAI THÁC TRIỆT ĐỂ Q4 (Tử Vi Đẩu Số Toàn Thư Quyển 4)** — BẢNG LÁ SỐ phía trên có sẵn:
+    - 🔸 **Mệnh chủ + Thân chủ + Đẩu Quân** — đoạn "⚠️ NHẮC LẠI QUAN TRỌNG" cuối BẢNG LÁ SỐ. PHẢI dùng đúng tên sao Mệnh chủ (KHÔNG bịa Liêm Trinh nếu BẢNG LÁ SỐ ghi Vũ Khúc).
+    - 🔸 **Kiểu người theo giờ sinh** (Thiên Quan, quyển 4): 36 kiểu theo giờ × khắc. Tham chiếu cho section "Lập tọa Mệnh" — chủ nhân thuộc TYPE người nào.
     - 🔸 **Chiếu Đởm Kinh** (Q4 p0269-p0299): hệ thống PARALLEL với 18 Phi Tinh. Dùng làm reference song song khi luận sao Tử Vi — nếu cách cục match Chiếu Đởm Kinh, có thể trích đối chiếu.
     - 🔸 **Palace Weights** (Q4 p0276): cung nào quan trọng nhất (tier 1: Mệnh-Thân-Phúc-Quan-Tài; tier 2: Thiên Di-Phụ Mẫu-Tử Tức...). Tỷ trọng phân tích theo tier.
-    - 🔸 **Phú thi Q4 corpus** (786 lines từ p0257-p0300): các quote Hán-Việt verbatim được pre-filter cho sao của Anh. PHẢI quote 2-3 câu Hán-Việt + dịch nghĩa Việt thuần.
-    - 🔸 **Nhập Cốt Tiên Kinh** (Q4 p0297-p0298): 18 verdict templates 4-character (vd "phú quý song toàn", "thanh nhàn tự tại"). Dùng cho section "Kết tâm an" như câu kết tinh.
     - 🔸 **10 BƯỚC Trần Đoàn** (Q4 p0266 — methodology pháp): 10 sections của output CHÍNH LÀ 10 bước này. Tuân thủ thứ tự + ý nghĩa từng bước.
 
-9️⃣  **KIỂM TRA CHỐNG NHẦM** — đọc lại DUMP trước khi viết section:
-    - Vũ Khúc ở cung nào? (Anh KHÔNG được nói "Vũ Khúc chủ mệnh" nếu trong DUMP Vũ Khúc ở Phụ Mẫu)
+9️⃣  **KIỂM TRA CHỐNG NHẦM** — đọc lại BẢNG LÁ SỐ trước khi viết section:
+    - Vũ Khúc ở cung nào? (Anh KHÔNG được nói "Vũ Khúc chủ mệnh" nếu trong BẢNG LÁ SỐ Vũ Khúc ở Phụ Mẫu)
     - Mệnh chủ (theo Phú Thái Vi Q.2) là sao nào? Trích chính xác.
-    - Tứ Hóa năm sinh (Lộc-Quyền-Khoa-Kỵ) rơi vào sao nào, ở cung nào? Tra DUMP.
+    - Tứ Hóa năm sinh (Lộc-Quyền-Khoa-Kỵ) rơi vào sao nào, ở cung nào? Tra BẢNG LÁ SỐ.
 
-5 SECTIONS CỦA BATCH NÀY:
+{len(sections)} PHẦN CỦA MẺ NÀY:
 {sections_block}
 
 ══════════════════════════════════════════════════════════════
-📤 OUTPUT JSON THUẦN (5 keys):
+📤 OUTPUT JSON THUẦN ({len(sections)} keys):
 ══════════════════════════════════════════════════════════════
 - BẮT ĐẦU `{{`, KẾT THÚC `}}`. KHÔNG ``` fence.
 - Mỗi value = string xuống dòng dùng \\n, quote " escape thành \\"
 
 {{
-{chr(10).join(f'  "{k}": "string 2000-4000 chữ Tiếng Việt theo cấu trúc 3 lớp"' + ("," if i < len(section_keys)-1 else "") for i, k in enumerate(section_keys))}
+{chr(10).join(f'  "{k}": "string 2000-4000 chữ Tiếng Việt theo cấu trúc 2 lớp"' + ("," if i < len(section_keys)-1 else "") for i, k in enumerate(section_keys))}
 }}"""
 
+        he_thong = self.SYSTEM_PHE_MENH_SAU
+        if self.person.gender != "nam":      # lời dặn viết sẵn chữ "anh", nên khách nữ từng bị gọi là anh suốt bài
+            he_thong, dan = (re.sub(r"(?<!\w)[Aa]nh(?!\w)", lambda m: "Chị" if m.group(0)[0] == "A" else "chị", x)
+                             for x in (he_thong, user_prompt[len(base_ctx):]))
+            user_prompt = base_ctx + dan + '\n\nNgười đọc là nữ: gọi là "chị" suốt bài, không gọi "anh".'
         try:
             resp = goi_chuoi(
-                [{"role": "system", "content": self.SYSTEM_PHE_MENH_SAU},
+                [{"role": "system", "content": he_thong},
                  {"role": "user", "content": user_prompt}],
                 temperature=0.5, max_tokens=32000)  # 5 phần × 4000 chữ ≈ 12 nghìn đơn vị, cộng phần nghĩ ẩn
         except Exception as e:  # mọi nhà hỏng hoặc trả rỗng
@@ -1150,6 +1143,8 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
                 parsed = {section_keys[0]: content, "_parse_error_batch": batch_name}
             else:
                 parsed["_partial_recovered"] = batch_name
+        # Máy có khi trả khóa thêm dấu ("lap_toa_mệnh"): không sửa thì phần ấy không ghép được câu sách và màn hình không hiện.
+        parsed = {_bo_dau(k): v for k, v in parsed.items()}
 
         prompt_tokens = getattr(resp, "prompt_tokens", 0) or 0
         completion_tokens = getattr(resp, "completion_tokens", 0) or 0
@@ -1244,11 +1239,7 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
     def phe_menh_sau(self) -> dict:
         """Phê mệnh SÂU v2 (VIP) — 2-call split, 10 sections × 2000-4000 chars/section.
 
-        Strategy:
-        - Batch 1 (sections 1-5): định thời khắc → lập tọa mệnh
-        - Batch 2 (sections 6-10): đại vận → kết tâm an
-        - Each call: max_tokens=16000, ~25-50k chars VN per batch
-        - Full la_so dump fed into both calls (LLM thấy chính xác sao ở cung nào)
+        Mười phần chia ba mẻ viết cùng lúc, mẻ nào cũng nhận đủ bảng lá số, bốn trụ, năm năm tới và câu sách đã chọn.
 
         ⚠️ Endpoint caller PHẢI check VIP permission TRƯỚC khi gọi.
         """
@@ -1264,17 +1255,6 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
             cachs = self._cach_cho_loi_nhac(10)
             if cachs:
                 ctx_parts += ["\n━━━ CÁCH CỤC LÁ SỐ ĐỦ HÌNH ━━━", *cachs]
-        except Exception:
-            pass
-
-        # Case studies (nét giống lịch sử)
-        try:
-            from engine.tu_vi.case_matcher import match_cases
-            cases = match_cases(self.la_so, top_n=3)
-            if cases.get("matches"):
-                ctx_parts.append("\n━━━ NÉT GIỐNG LỊCH SỬ Q3+Q4 (top 3) ━━━")
-                for m in cases["matches"]:
-                    ctx_parts.append(f"  • {m['pattern_name']} ({m.get('polarity', '?')}): {m.get('lesson_short', '')[:300]}")
         except Exception:
             pass
 
@@ -1307,29 +1287,12 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
         try:
             from engine.tu_vi.thien_quan_typology import get_archetype
             hour = self.la_so.get('hour_branch', '')
-            # Khắc: thượng/trung/hạ (anh sinh 23:30 = Tý thượng khắc, 11:00 = Ngọ thượng v.v.)
-            # Đơn giản: dùng minute để chia
             from datetime import datetime
-            try:
-                dt = datetime.fromisoformat(self.person.birth_datetime_local)
-                minute = dt.hour * 60 + dt.minute
-                # Giờ Tý 23-01, 2 giờ × 60 = 120 phút. Chia 3 khắc:
-                # Đơn giản hóa: chỉ dùng minute trong giờ hiện tại
-                m_in_hour = dt.minute
-                if m_in_hour < 20:
-                    khac = "thuong"
-                elif m_in_hour < 40:
-                    khac = "trung"
-                else:
-                    khac = "ha"
-            except Exception:
-                khac = "thuong"
+            dt = datetime.fromisoformat(self.person.birth_datetime_local)
+            khac = ("thuong", "trung", "ha")[(dt.hour * 60 + dt.minute + 60) % 120 // 40]     # một giờ 120 phút, giờ Tý bắt đầu 23:00
             arch = get_archetype(hour, khac)
-            if arch:
-                ctx_parts.append(f"\n━━━ THIÊN QUAN ARCHETYPE (Q4 p0268-p0271) ━━━")
-                ctx_parts.append(f"  Giờ {hour} - khắc {khac}: {arch.get('name_vi', '?')}")
-                ctx_parts.append(f"  Tính cách: {(arch.get('tinh_cach') or '')[:300]}")
-                ctx_parts.append(f"  Vận mệnh tổng: {(arch.get('van_menh_tong') or '')[:400]}")
+            if arch and arch.get("tinh_cach"):
+                ctx_parts.append(f"\n━━━ KIỂU NGƯỜI THEO GIỜ SINH (Toàn Thư quyển 4, Thiên Quan) ━━━\n  Tính cách: {arch['tinh_cach'][:300]}")
         except Exception as e:
             pass
 
@@ -1369,56 +1332,6 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
         except Exception:
             pass
 
-        # Q4 — Phú thi corpus (top 3 lines related to user stars)
-        try:
-            import json as _json
-            with open('/Users/ozvietnamdesktop/Desktop/yi/data/tu_vi/q4_phu_thi_corpus.json') as f:
-                phu = _json.load(f)
-            lines = phu.get('lines', [])
-            # Filter lines mentioning user's key stars
-            user_stars = set(list(self.la_so.get('chinh_tinh', {}).keys())[:8])
-            matched = []
-            for ln in lines:
-                txt = ln.get('hv', '') or ln.get('text_hv', '') or str(ln)
-                if any(s in txt for s in user_stars):
-                    matched.append(ln)
-                    if len(matched) >= 5:
-                        break
-            if matched:
-                ctx_parts.append(f"\n━━━ PHÚ THI Q4 LIÊN QUAN (top 5) ━━━")
-                for ln in matched:
-                    hv = ln.get('hv', '') or ln.get('text_hv', '')[:120]
-                    nghia = (ln.get('nghia', '') or ln.get('y_nghia', ''))[:150]
-                    ctx_parts.append(f"  • \"{hv}\" — {nghia}")
-        except Exception:
-            pass
-
-        # Q4 — Nhập Cốt Tiên Kinh tổng đoán (18 verdicts)
-        try:
-            import json as _json
-            with open('/Users/ozvietnamdesktop/Desktop/yi/data/tu_vi/nhap_cot_tien_kinh_tong_doan.json') as f:
-                nck = _json.load(f)
-            verdicts = nck.get('verdicts', nck.get('tong_doan', []))
-            if isinstance(verdicts, list) and verdicts:
-                ctx_parts.append(f"\n━━━ NHẬP CỐT TIÊN KINH (Q4 p0297-p0298) — verdict templates ━━━")
-                ctx_parts.append(f"  {len(verdicts)} 4-character verdicts có sẵn (vd: {verdicts[0].get('verdict', verdicts[0]) if isinstance(verdicts[0], dict) else verdicts[0]})")
-        except Exception:
-            pass
-
-        # Q4 — 10 bước Trần Đoàn methodology header
-        try:
-            import json as _json
-            with open('/Users/ozvietnamdesktop/Desktop/yi/data/tu_vi/10_buoc_luan.json') as f:
-                muoi_buoc = _json.load(f)
-            steps = muoi_buoc.get('steps', muoi_buoc.get('buoc', []))
-            if steps:
-                ctx_parts.append(f"\n━━━ 10 BƯỚC TRẦN ĐOÀN (Q4 p0266 — methodology pháp) ━━━")
-                quote_hv = muoi_buoc.get('source_quote_hv', '')[:150]
-                if quote_hv:
-                    ctx_parts.append(f"  Quote: \"{quote_hv}\"")
-        except Exception:
-            pass
-
         # ⚠️ EMPHASIZE Mệnh chủ — anh complain LLM hay nhầm
         ctx_parts.append(f"\n━━━ ⚠️ NHẮC LẠI QUAN TRỌNG ━━━")
         ctx_parts.append(f"  • Mệnh chủ (sao chủ mệnh đời) = **{self.la_so.get('menh_chu', '?')}** — KHÔNG phải sao gì khác.")
@@ -1447,46 +1360,42 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
         except Exception:
             pass
 
+        from engine.tu_vi import cau_sach
+        kho = self._kho_cau()
+        cau = cau_sach.chon(kho, "phe_menh_sau")
+        if kho["gap_nhau"]:
+            ctx_parts += ["\n━━━ CHỖ NHIỀU SÁCH CÙNG NÓI VỀ LÁ NÀY (nói trước; sách nói khác thì nêu bên cạnh) ━━━", *kho["gap_nhau"]]
+        ctx_parts += [self._bon_tru(), self._van_dang_di(), self._nam_nam_toi(), "", cau_sach.bang_nghia(), "", cau_sach.cho_loi_nhac(cau)]
         base_ctx = "\n".join(ctx_parts)
 
-        # === BATCH 1 (sections 1-5) ===
-        b1, prov1, tok1, cost1, err1 = self._phe_menh_sau_batch_call(
-            batch_name="1/2 (sections 1-5: Định thời khắc → Lập tọa mệnh)",
-            sections=self._PHE_MENH_SAU_BATCH_1,
-            base_ctx=base_ctx,
-        )
-        if b1 is None:
-            return {
-                "status": "error",
-                "message": f"Chưa viết được bài: {err1}",
-                "batch_failed": 1,
-            }
+        # Ba mẻ viết CÙNG LÚC (song_song): viết nối đuôi nhau mất gần bốn phút. Mẻ nào hỏng thì viết lại một lần; vẫn hỏng thì báo
+        # lỗi để hoàn xu, không lưu bài thiếu phần.
+        phan = self._PHE_MENH_SAU_BATCH_1 + self._PHE_MENH_SAU_BATCH_2
+        me = [phan[:4], phan[4:7], phan[7:]]
 
-        # === BATCH 2 (sections 6-10) ===
-        # Pass result of batch 1 as additional context (LLM tránh lặp)
-        b1_summary = "\n".join(
-            f"  [{k}] đã viết xong, ~{len(v) if isinstance(v, str) else '?'} chars"
-            for k, v in b1.items() if not k.startswith("_")
-        )
-        ctx_for_b2 = base_ctx + f"\n\n━━━ BATCH 1 ĐÃ HOÀN THÀNH (KHÔNG LẶP LẠI) ━━━\n{b1_summary}\n"
+        def _viet(so: int) -> tuple:
+            kia = ", ".join(label for k, m in enumerate(me) if k != so for _, label, _ in m)
+            loi_nhac = f"{base_ctx}\n\n━━━ CÁC PHẦN KHÁC ĐANG ĐƯỢC VIẾT RIÊNG, ĐỪNG LẤN SANG ━━━\n{kia}\n"
+            for _ in range(2):
+                ra = self._phe_menh_sau_batch_call(batch_name=f"{so + 1}/{len(me)}", sections=me[so], base_ctx=loi_nhac)
+                if ra[0] is not None and all(isinstance(ra[0].get(k), str) and ra[0][k].strip() for k, _, _ in me[so]):
+                    return ra
+            return ra if ra[0] is None else (None, *ra[1:4], "bài thiếu phần")
 
-        b2, prov2, tok2, cost2, err2 = self._phe_menh_sau_batch_call(
-            batch_name="2/2 (sections 6-10: Đại Vận → Kết tâm an)",
-            sections=self._PHE_MENH_SAU_BATCH_2,
-            base_ctx=ctx_for_b2,
-        )
-        if b2 is None:
-            # Salvage: return batch 1 alone
-            phe = b1
-            phe["_batch_2_failed"] = True
-            phe["_batch_2_error"] = err2
-        else:
-            phe = {**b1, **b2}
+        xong = song_song(_viet, [0, 1, 2])
+        hong = next((x for x in xong if x[0] is None), None)
+        if hong:
+            return {"status": "error", "message": f"Chưa viết được bài: {hong[4]}"}
+        phe = {k: x[0][k] for x, m in zip(xong, me) for k, _, _ in m}
+
+        phe = cau_sach.ghep_bai(phe, cau, base_ctx)
+        if not phe:
+            return {"status": "error", "message": "Bài viết không dùng được, vui lòng thử lại."}
 
         # Compute totals
-        provider_name = f"{prov1}+{prov2}" if prov2 and prov2 != prov1 else (prov1 or "unknown")
-        total_tokens = tok1 + tok2
-        total_cost = cost1 + cost2
+        provider_name = "+".join(dict.fromkeys(x[1] or "unknown" for x in xong))
+        total_tokens = sum(x[2] for x in xong)
+        total_cost = sum(x[3] for x in xong)
 
         # Length stats per section
         section_lengths = {}
@@ -1504,25 +1413,14 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
             "person_name": self.person.name,
             "generated_at": int(time.time()),
             "provider": provider_name,
-            "model": "pro_tier_split_2call",
             "cost_usd": round(total_cost, 6),
-            "tokens": {"total": total_tokens, "batch_1": tok1, "batch_2": tok2},
+            "tokens": {"total": total_tokens},
             "section_lengths": section_lengths,
             "avg_length_chars": avg_len,
             "phe_menh_sau": phe,
-            "paradigm_note": "Phê mệnh SÂU v2 — 2-call split, 10 sections × 2000-4000 chars. "
-                              "10 BƯỚC Trần Đoàn (Q4 p0266) + paradigm 'bất khả chấp nhất' (Q4 p0299). "
-                              "Iron Rule #6: đọc đồng dạng, không predict.",
+            "paradigm_note": cau_sach.GHI_CHU,
         }
         self._luu("phe_menh_sau", data)
-
-        # AUTO-EXTRACT to wiki (post-gen hook) — anh đốt tiền DeepSeek = tích lũy tri thức
-        try:
-            from engine.tu_vi.wiki_extractor import extract_phe_menh_to_wiki
-            extract_result = extract_phe_menh_to_wiki(data, verbose=False)
-            data["wiki_extracted"] = extract_result
-        except Exception as e:
-            data["wiki_extracted"] = {"error": str(e)}
 
         return data
 

@@ -4,6 +4,15 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23 (tối): bài đọc sâu dẫn câu sách thật — ADR-0021
+- **CEO duyệt** ba việc. Hai việc kho đã xong: Toàn Thư quyển 2 lên máy chủ (126 trang, 2.799 ý, trùng dấu vân với máy phát triển); 6.998 ý
+  phiên âm hạ về "cần soát lại" (lô `phien_am-20261223`, `scripts/ghim_nguon.py --ha-sach`). Sao lưu máy chủ:
+  `wiki.sqlite3.bak-20261223-q2-hadau`.
+- **Việc thứ ba** ở nhánh `feat/doc-sau-cau-sach-that`: `engine/tu_vi/cau_sach.py` chọn câu; `analyzer.py` tính sẵn bốn trụ và năm năm tới;
+  `psychological_safety.py` hết báo động giả; `BaiDocSau.vue` hiện câu sách kèm nguồn. **Chờ CEO gộp.**
+- **Đọc gì trước khi làm tiếp:** bảng "lời nhắc đòi / máy viết ra" ở ADR-0021. Các bài còn lại nên soát theo đúng bảng ấy.
+- **Chờ CEO:** xoá 177 dòng máy chế trong `concept_index` (nguồn `luan-giai-deepseek-v4-pro`); ưu tiên bản dịch từ chữ Hán khi hội đồng tìm.
+
 ## Phiên 2026-12-23 (đợt 8): chỗ các sách gặp nhau, bộ Nguyệt Đồ, câu bệnh nặng — ADR-0019
 - **CEO giao:** "Đưa cả vào. Tinh thần của anh là học đồng dạng. Ý kiến di biệt thì bổ sung. Sau tìm nguyên lý gốc."
 - Nhánh `feat/tu-vi-dot-8`: `engine/tinh_hoa/dong_dang.py` + `data/tu_vi/dong_dang.json` (1.008 mệnh đề đọc tay, xếp ý);
@@ -21,7 +30,7 @@
 - **PR #98, #100: CEO duyệt gộp 23/12** ("dong y"). #98 (ADR-0016, cổng 198 tệp) đổi cung của mọi bài vận tháng đã đọc; đổi lá số
   của người sinh từ ngày 16 trở đi trong tháng nhuận; sao Giải Thần đổi chỗ ở phần lớn lá.
 - **Kho máy dev** có thêm lô `toan_thu_han_q2-20261223` (62 trang quyển 2, thay chữ 20 trang quyển 1). Lùi lại: `--khoi-phuc`. Gói mang lên máy chủ:
-  `data/yi_publishing/dich_lai/tuvidauso-zh/goi_toan_thu_han_q2.json`, áp sau gói quyển 1, **chưa áp, chờ CEO**.
+  `data/yi_publishing/dich_lai/tuvidauso-zh/goi_toan_thu_han_q2.json`, áp sau gói quyển 1, **đã áp 23/12**.
 - **Đọc gì trước khi làm tiếp:** [nhật ký quyển 2](design/tu-vi-toan-thu-quyen-2-tu-chu-han.md) mục 2 (can năm sinh) và mục 6 (bản in thứ hai).
 - **Việc kế:** quyển 3 (trang tệp 143 trở đi); so bản in thứ hai trước khi nhờ người soát.
 

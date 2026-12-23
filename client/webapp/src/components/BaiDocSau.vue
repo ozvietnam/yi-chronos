@@ -1,0 +1,41 @@
+<script setup>
+/**
+ * Một phần của bài đọc sâu (ADR-0021). Câu sách do máy chủ chọn và in, dạng hai dòng:
+ *   📜 «lời sách» (chữ Hán)
+ *   — tên sách, trang · câu này nói về gì
+ * hiện trong khung trích; phần còn lại là lời giải. Bài cũ không có dạng ấy thì hiện như văn thường,
+ * để thơ máy viết ngày trước không bị đóng khung thành lời sách.
+ */
+import { computed } from "vue";
+
+const props = defineProps({ text: { type: String, default: "" } });
+const CAU = /^📜 «([\s\S]+)»(?: \(([^)]*)\))?\n— (.+)$/;
+const khoi = computed(() => (props.text || "").split(/\n{2,}/).map((x) => x.trim()).filter(Boolean).map((x) => {
+  const m = CAU.exec(x);
+  return m ? { cau: m[1], han: m[2] || "", nguon: m[3] } : { van: x };
+}));
+</script>
+
+<template>
+  <div class="bds">
+    <template v-for="(k, i) in khoi" :key="i">
+      <blockquote v-if="k.cau" class="bds-cau">
+        <span>«{{ k.cau }}»</span>
+        <span v-if="k.han" class="bds-han" lang="zh">{{ k.han }}</span>
+        <cite>{{ k.nguon }}</cite>
+      </blockquote>
+      <p v-else>{{ k.van }}</p>
+    </template>
+  </div>
+</template>
+
+<style scoped>
+.bds { line-height: var(--reading-line-height, 1.78); font-size: calc(1rem * var(--reading-scale, 1)); }
+.bds p { margin: 0 0 .7rem; white-space: pre-wrap; }
+.bds p:last-child { margin-bottom: 0; }
+.bds-cau { margin: 0 0 .8rem; padding: .5rem .85rem; border-left: 3px solid var(--read-border, #b45309);
+  background: rgba(180, 83, 9, .06); border-radius: 0 6px 6px 0; }
+.bds-cau > span { display: block; }
+.bds-han { opacity: .8; font-size: .92em; }
+.bds-cau cite { display: block; margin-top: .25rem; font-style: normal; font-size: .82em; color: var(--read-muted, #888); }
+</style>

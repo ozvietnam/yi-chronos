@@ -6,16 +6,13 @@ chết đuối, tự thắt cổ). Engine phát hiện pattern → KHÔNG hù d�
 2. Gợi ý self-care + bạn bè + chuyên gia
 3. KHÔNG predict, dùng "mỗ" pattern (gợi mở)
 
-3 patterns chính rút từ thâm nhuần:
+Các mẫu:
 
 Pattern 1 — Văn Xương Văn Khúc + năm sinh + Đại Hạn Thìn/Tuất (Q3 p0186)
   "Xương Khúc kỷ tân nhâm sinh nhân, hạn phùng Thìn Tuất lự đầu hà."
 
-Pattern 2 — Cự Môn tại Tý + hung tinh (Q1 p0027)
-  "Cự Môn cung Tý, tất chủ đầu hà nị thủy."
-
-Pattern 3 — Phá Quân + Nhật Nguyệt + hạn (Q1 p0028)
-  "Phá Quân dữ nhật nguyệt dĩ tế hành... hạn phùng chí thử, tai bất khả nhương"
+Pattern 2 — Cự Môn gặp Hỏa Tinh, Kình Dương hoặc Đà La (quyển 3, trang tệp 191)
+  "Cự, Hỏa, Kình Dương, Đà phùng ác hạn, phòng ải tử đầu hà."
 
 Iron Rule #6 — chỉ là **dấu hiệu kích hoạt nhận thức**, KHÔNG fortune-telling.
 """
@@ -55,8 +52,9 @@ SAFETY_PATTERNS = [
         "key_phrase_hv": "Xương Khúc kỷ tân nhâm sinh nhân, hạn phùng Thìn Tuất lự đầu hà",
         "key_phrase_zh": "昌曲己辛壬生人 限逢辰戌 虑投河",
         "trigger": {
-            "stars_required": ["Văn Xương", "Văn Khúc"],
-            "stars_anywhere": True,
+            # Sách nói về người có Xương Khúc thủ Mệnh (Vũ Tài Lục, trang 45 giải câu này). Bản cũ chỉ hỏi hai sao có mặt trên lá,
+            # lá nào cũng có, nên cứ sinh năm Kỷ, Tân, Nhâm là bị nhắc.
+            "any_star_at_menh": ["Văn Xương", "Văn Khúc"],
             "year_stems_any": ["Kỷ", "Tân", "Nhâm"],
             "dai_van_branch_any": ["Thìn", "Tuất"],
         },
@@ -70,42 +68,25 @@ SAFETY_PATTERNS = [
         ],
     },
     {
-        "id": "cu_mon_ty_hung",
-        "title": "Cự Môn tại Tý + sát tinh hung",
-        "source": "Q1 p0027",
-        "key_phrase_hv": "Cự Môn cung Tý, tất chủ đầu hà nị thủy",
-        "key_phrase_zh": "巨门子宫 必主投河溺水",
-        "trigger": {
-            "star_at_palace": {"star": "Cự Môn", "branch": "Tý"},
-            "additional_required_any": ["Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh", "Hóa Kỵ"],
-        },
-        "raw_concern": "đầu hà nị thủy (nhảy sông chết đuối)",
-        "gentle_message": "Cự Môn tại Tý kết hợp với sát tinh — cổ nhân coi là cấu trúc nhạy cảm. Trong các Đại Vận đi qua cung này, lưu ý chăm sóc nội tâm.",
+        # Bản cũ ghi «巨门子宫必主投河溺水» và bật khi Cự Môn ở Tý. Dò cả bốn quyển bản khắc không có câu ấy: câu có thật là
+        # «破军、贪狼会于坎宫,必主投河溺水» (trang tệp 28), nói về Phá Quân, Tham Lang. Lời sách về Cự Môn là câu dưới đây.
+        "id": "cu_mon_hoa_kinh_da",
+        "title": "Cự Môn gặp Hỏa Tinh và Kình Dương hoặc Đà La",
+        "source": "Tử Vi Đẩu Số Toàn Thư, quyển 3 (trang tệp 191); Vũ Tài Lục, trang 36",
+        "key_phrase_hv": "Cự, Hỏa, Kình Dương, Đà phùng ác hạn, phòng ải tử đầu hà",
+        "key_phrase_zh": "巨、火、擎羊、陀逢恶限,防缢死投河",
+        "trigger": {"star_meets": {"star": "Cự Môn", "all": ["Hỏa Tinh"], "any": ["Kình Dương", "Đà La"]}},
+        "raw_concern": "ải tử đầu hà (tự hại khi gặp vận khó)",
+        "gentle_message": "Sách dặn người có Cự Môn gặp các sao gắt này nên giữ mình khi vào quãng khó: lòng đang căng thì đừng ôm một mình, nói với người mình tin.",
         "self_care_tips": [
-            "Cẩn thận với hoạt động dưới nước trong DV qua Tý",
+            "Chia sẻ áp lực với người tin cậy, đừng để dồn lâu",
             "Tránh quyết định lớn khi tâm trạng đang căng",
-            "Chia sẻ áp lực với người tin cậy",
+            "Nếu có ý nghĩ tự hại, gọi ngay cho người thân hoặc cơ sở y tế gần nhất",
         ],
     },
-    {
-        "id": "pha_quan_nhat_nguyet",
-        "title": "Phá Quân + Nhật Nguyệt + Đại Hạn về cung này",
-        "source": "Q1 p0028",
-        "key_phrase_hv": "Phá Quân dữ nhật nguyệt dĩ tế hành, hạn phùng chí thử, tai bất khả nhương",
-        "key_phrase_zh": "破军与日月以济行 限逢至此 灾不可禳",
-        "trigger": {
-            "stars_required": ["Phá Quân", "Thái Dương", "Thái Âm"],
-            "stars_anywhere": True,
-            "additional_condition": "Đại Hạn về cung có Phá Quân + Nhật + Nguyệt",
-        },
-        "raw_concern": "tai bất khả nhương (tai họa khó tránh khi hạn tới — thị lực + tinh thần)",
-        "gentle_message": "Phá Quân + Nhật + Nguyệt gặp nhau trong Đại Vận — cổ nhân nói cần thận trọng đặc biệt về thị giác + áp lực tinh thần.",
-        "self_care_tips": [
-            "Khám mắt định kỳ trong DV đi qua cung này",
-            "Đề phòng burnout — giữ work-life balance",
-            "Tránh lái xe đêm khuya quá nhiều",
-        ],
-    },
+    # Đã bỏ (23/12/2026) mẫu "Phá Quân + Nhật Nguyệt" («破军与日月以济行,目疾而不免», quyển 1 trang tệp 29): bản cũ chỉ hỏi ba sao có mặt
+    # trên lá, mà lá nào cũng có, nên 100% khách bị nhắc về mắt và tinh thần. Trên lá gốc Phá Quân không bao giờ cùng cung, tam hợp
+    # hay đối cung với Thái Dương, Thái Âm (thử đủ 12 thế), nên điều sách nói không gặp được ở đây.
 ]
 
 
@@ -142,6 +123,9 @@ def detect_safety_patterns(la_so: dict, year_stem: str = "") -> list[dict]:
                     break
             if not matched:
                 continue
+
+        if "any_star_at_menh" in trigger and la_so.get("menh_index") not in [all_stars.get(s, -1) for s in trigger["any_star_at_menh"]]:
+            continue
 
         # Year stem
         if "year_stems_any" in trigger:
@@ -180,6 +164,14 @@ def detect_safety_patterns(la_so: dict, year_stem: str = "") -> list[dict]:
                 if palace_at_star not in palace_any:
                     matched = False
                     continue
+
+        # Gặp nhau = cùng cung, tam hợp hoặc đối cung
+        if "star_meets" in trigger:
+            m = trigger["star_meets"]
+            o = all_stars.get(m["star"], -1)
+            gap = {s for s in (*m["all"], *m["any"]) if all_stars.get(s, -1) >= 0 and (all_stars[s] - o) % 12 in (0, 4, 6, 8)}
+            if o < 0 or not set(m["all"]) <= gap or not gap & set(m["any"]):
+                continue
 
         # Star at specific palace
         if "star_at_palace" in trigger:

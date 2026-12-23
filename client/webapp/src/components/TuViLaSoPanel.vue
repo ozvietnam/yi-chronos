@@ -18,6 +18,7 @@ import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import { saveCasting, activePerson } from "../stores/userDataStore.js";
 import { isAuthenticated } from "../stores/authStore.js";
 import PhuThaiViModal from "./PhuThaiViModal.vue";
+import BaiDocSau from './BaiDocSau.vue';
 import ActivePersonBar from "./ActivePersonBar.vue";
 import ChuDePanel from "./ChuDePanel.vue";
 import TuHoaPhaiChon from "./TuHoaPhaiChon.vue";
@@ -57,7 +58,7 @@ const caseStudies = ref(null);   // ⭐ Lá số mẫu lịch sử Q3+Q4
 const caseLoading = ref(false);
 const chartStrength = ref(null);  // ⭐ Miếu Vượng Hãm score (Q2 p0102)
 const safetyCheck = ref(null);    // ⭐ Psychological safety patterns
-const pheMenh = ref(null);        // ⭐ Phê mệnh phú thi (Q4 Khang Tiết)
+const pheMenh = ref(null);        // ⭐ Bài đọc sâu 5 phần (câu sách + lời giải)
 const pheMenhLoading = ref(false);
 const pheMenhSau = ref(null);     // ⭐ Luận giải sâu (DeepSeek Pro) — trả bằng XU
 const pheMenhSauLoading = ref(false);
@@ -1425,10 +1426,10 @@ const grid = computed(() => {
         <span v-else>▴ Thu gọn phần đọc sâu</span>
       </button>
 
-      <!-- ── Phê Mệnh (Q4 Khang Tiết Edition — phú thi + "mỗ" pattern) ── -->
+      <!-- ── Đọc sâu 5 phần: câu sách thật do máy chủ in, lời giải do máy viết (ADR-0021) ── -->
       <section v-show="showDeepRead" class="phe-menh-block">
         <header class="pm-head">
-          <h4>📜 Phê mệnh phú thi (Q4 Khang Tiết Edition)</h4>
+          <h4>📜 Đọc sâu lá số: câu sách và lời giải</h4>
           <div class="pm-actions">
             <small v-if="pheMenh?.provider" class="pm-meta">via {{ pheMenh.provider }} · {{ (pheMenh.tokens?.prompt + pheMenh.tokens?.completion).toLocaleString() }} tokens</small>
             <button v-if="!pheMenh && !pheMenhLoading" class="pm-btn" @click="loadPheMenh(false)">
@@ -1441,36 +1442,36 @@ const grid = computed(() => {
         </header>
 
         <p v-if="!pheMenh && !pheMenhLoading" class="pm-intro">
-          Phê mệnh viết theo phong cách Q4 Tử Vi Đẩu Số Toàn Thư — phú thi 4-7 chữ + ẩn dụ + <b>"mỗ" pattern</b>
-          (gợi mở, KHÔNG predict). Tổ sư Trần Đoàn + Khang Tiết đồng tác. ~26 giây + miễn phí qua MiniMax.
+          Mỗi phần mở bằng câu sách thật hợp với lá số này, có tên sách và số trang, rồi giải nghĩa bằng lời thường.
+          Để soi mình, không để đoán trước. Khoảng một phút, miễn phí.
         </p>
 
         <p v-if="pheMenhLoading" class="pm-loading">
-          ⏳ Đang viết phê mệnh... (~30 giây, em đang gọi Tổ sư)
+          ⏳ Đang chọn câu sách và viết lời giải... (khoảng một phút)
         </p>
 
         <p v-if="pheMenh?.error" class="pm-error">⚠ {{ pheMenh.error }}</p>
 
         <div v-if="pheMenh?.phe_menh && !pheMenh.error" class="pm-content">
           <article v-if="pheMenh.phe_menh.khai_de" class="pm-section pm-khai-de">
-            <h5>🌅 Khai đề</h5>
-            <p>{{ pheMenh.phe_menh.khai_de }}</p>
+            <h5>🌅 Mở bài</h5>
+            <BaiDocSau :text="pheMenh.phe_menh.khai_de" />
           </article>
           <article v-if="pheMenh.phe_menh.menh_than" class="pm-section pm-menh-than">
-            <h5>🪞 Mệnh & Thân (CƠ — Trần Đoàn)</h5>
-            <p>{{ pheMenh.phe_menh.menh_than }}</p>
+            <h5>🪞 Con người: Mệnh và Thân</h5>
+            <BaiDocSau :text="pheMenh.phe_menh.menh_than" />
           </article>
           <article v-if="pheMenh.phe_menh.dai_van" class="pm-section pm-dai-van">
-            <h5>🌊 Đại Vận biến hoá (BIẾN — Khang Tiết, "mỗ" pattern)</h5>
-            <p>{{ pheMenh.phe_menh.dai_van }}</p>
+            <h5>🌊 Mười năm đang đi</h5>
+            <BaiDocSau :text="pheMenh.phe_menh.dai_van" />
           </article>
           <article v-if="pheMenh.phe_menh.canh_bao" class="pm-section pm-canh-bao">
-            <h5>💚 Lưu ý chăm sóc (Q3 safety)</h5>
-            <p>{{ pheMenh.phe_menh.canh_bao }}</p>
+            <h5>💚 Chỗ dễ vướng</h5>
+            <BaiDocSau :text="pheMenh.phe_menh.canh_bao" />
           </article>
           <article v-if="pheMenh.phe_menh.ket_tam_an" class="pm-section pm-tam-an">
-            <h5>🌸 Kết — Tâm an</h5>
-            <p>{{ pheMenh.phe_menh.ket_tam_an }}</p>
+            <h5>🌸 Khép lại</h5>
+            <BaiDocSau :text="pheMenh.phe_menh.ket_tam_an" />
           </article>
           <p v-if="pheMenh.paradigm_note" class="pm-paradigm">💡 {{ pheMenh.paradigm_note }}</p>
         </div>
@@ -1488,7 +1489,7 @@ const grid = computed(() => {
 
         <p class="pms-intro">
           Phê mệnh SÂU theo <b>10 bước methodology Trần Đoàn</b> (Q4 p0266) — depth gấp 3 lần phê mệnh free tier.
-          Dùng <b>DeepSeek Pro</b> với context đầy đủ Q1+Q2+Q3+Q4 + cách cục + case lịch sử + Chiếu Đởm Kinh.
+          Câu sách ở đầu mỗi phần là câu thật, có tên sách và số trang; phần nào không có câu hợp lá thì để trống.
           ~60 giây · <b>{{ PHE_MENH_SAU_XU }} xu</b> mỗi lần sinh mới.
         </p>
 
@@ -1530,9 +1531,6 @@ const grid = computed(() => {
                 · {{ (pheMenhSau.tokens?.total || (pheMenhSau.tokens?.prompt + pheMenhSau.tokens?.completion) || 0).toLocaleString() }} tokens
                 · ${{ (pheMenhSau.cost_usd || 0).toFixed(4) }}
                 · {{ Math.round(pheMenhSau.avg_length_chars || 0).toLocaleString() }} chars/section avg
-                · <span v-if="pheMenhSau.wiki_extracted?.added_quotes >= 0">
-                    📚 +{{ pheMenhSau.wiki_extracted.added_quotes }} phú, +{{ pheMenhSau.wiki_extracted.added_cach_cuc }} cách → wiki
-                  </span>
               </small>
             </div>
             <article v-for="(content, key) in pheMenhSau.phe_menh_sau" :key="key"
@@ -3263,7 +3261,7 @@ const grid = computed(() => {
   border-radius: 0 3px 3px 0;
 }
 
-/* ━━━━━━━━ Phê Mệnh phú thi (Q4 Khang Tiết) ━━━━━━━━ */
+/* ━━━━━━━━ Đọc sâu 5 phần ━━━━━━━━ */
 .phe-menh-block {
   margin: 18px 0;
   padding: 16px 18px;
@@ -3349,15 +3347,6 @@ const grid = computed(() => {
 .pm-canh-bao h5 { color: #88d39e; }
 .pm-tam-an h5 { color: #f9a8d4; }
 
-.pm-section p {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.88));
-  white-space: pre-wrap;
-  font-family: "Times New Roman", "Palatino", serif;
-  font-style: italic;
-}
 .pm-paradigm {
   margin: 10px 0 0;
   padding: 8px 12px;

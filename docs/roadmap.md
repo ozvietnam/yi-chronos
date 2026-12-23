@@ -77,7 +77,16 @@
   - [ ] Nói "vì sao" cho câu "người năm X ở cung Y": phần lớn do Lộc Tồn, Kình Dương của can năm chiếu tới (nhật ký quyển 2 mục 2)
   - [ ] Lời dẫn về Hóa Kỵ xét thêm độ sáng của sao mang Kỵ (nhật ký quyển 2 mục 4)
   - [ ] Quyển 3, 4 (trang tệp 143 trở đi)
-  - [ ] **Chờ CEO:** hạ 6.998 ý "đã duyệt" tách từ bản phiên âm về "cần soát lại"
+  - [x] Quyển 2 đã lên kho máy chủ; 6.998 ý tách từ bản phiên âm đã về "cần soát lại" ở cả hai kho (CEO duyệt 23/12). Khôi phục:
+        `scripts/ghim_nguon.py --khoi-phuc phien_am-20261223`
+  - [ ] **Chờ CEO:** ý "cần soát lại" vẫn được hội đồng dẫn (bộ tìm chỉ bỏ ý bị bác). Đề xuất ưu tiên bản dịch từ chữ Hán
+- [ ] **Bài đọc sâu dẫn câu sách thật** ([ADR-0021](decisions/0021-bai-doc-sau-cau-sach-that-so-lieu-tinh-san.md)), nhánh
+      `feat/doc-sau-cau-sach-that`:
+  - [x] Mã chọn câu sách có trang, máy viết chỉ giải nghĩa; lưới chặn thơ và lời trích bịa
+  - [x] Bốn trụ, đại vận, năm năm tới do mã tính (trước đây máy tự chế)
+  - [x] Lời nhắc giữ mình chỉ bật khi lá có đúng điều sách nói (trước đây 100% khách bị nhắc về mắt)
+  - [ ] **Chờ CEO:** gộp PR; xoá 177 dòng máy chế khỏi kho khái niệm trên máy chủ (127 dòng ở máy phát triển)
+  - [ ] Bốn bài đọc sâu khác (luận cung, Chiếu Đởm, vận năm, vận tháng) soát cùng cách: lời nhắc đòi gì thì phải có dữ liệu ấy
 - [ ] **Nâng cấp kho tri thức theo bài học hs-code-api** ([ADR-0004](decisions/0004-nang-cap-tri-thuc-ghim-nguon.md),
       kế hoạch `docs/design/NANG-CAP-TRI-THUC-2026-12-18.md`). Đi đúng thứ tự, đạt cổng mới sang bước sau:
   - [x] GĐ 1 — Ghim nguồn (PR #82, deploy + đồng bộ máy chủ 20/12: `atom_ghim` 67.503 ý, sổ hạ dấu 3.423 ý,
