@@ -18,7 +18,7 @@ Cả cuốn có **66 trang hình**: 9 trang hình an sao ở quyển 2 và 57 tr
 | 102 | 86 | 禄权科忌图 | Lộc, Quyền, Khoa, Kỵ đắc địa hay không | chưa |
 | 103 | 87 | 十二宫庙旺落陷图 | độ sáng của sao theo 12 cung | đã chép từ PR #88 (`data/tu_vi/do_sang_toan_thu_zh.json`) |
 | 200 | 184 | 古今富贵贫贱夭寿命图 (trang tên quyển 4) | mở đầu phần lá số mẫu | — |
-| 201–257 | 185–241 | 114 lá số, mỗi trang hai lá | lá số của người xưa kèm lời bình | chép ô giữa của cả 114 lá (mục 3); 12 ô sao chưa chép |
+| 201–257 | 185–241 | 114 lá số, mỗi trang hai lá | lá số của người xưa kèm lời bình | chép ô giữa của cả 114 lá (mục 3); 12 ô sao: máy đọc 2.609 chỗ (mục 3b) |
 
 Không phải hình nhưng in theo kiểu bảng: trang tệp 179–194 (quyển 3) có danh sách độ sáng từng sao với chữ khoanh tròn 庙 旺 地 平 利 陷 (mục 2).
 Phần còn lại: bìa (1–3), quyển 1 đến quyển 3 là chữ (4–94, 104–199), lời phê mẫu 批命 (258–265), phụ lục một «续道藏» 三卷本《紫微斗数》(266–345),
@@ -151,7 +151,7 @@ tính cả 3 lá chưa phân xử) — ai dùng các lá mẫu này làm ví d�
 
 Giới hạn, nói thẳng:
 
-- Ô giữa chép trọn; trong 12 ô chung quanh mới soát **nhãn cung Mệnh và hai chữ 紫微**. Các sao khác chưa chép; phần «căn cứ» chỉ dựa vào nhãn Mệnh, sao Tử Vi và vài sao lớn dễ đọc.
+- Ô giữa chép trọn bằng mắt; trong 12 ô chung quanh, mắt mới soát **nhãn cung Mệnh và hai chữ 紫微**, các sao khác do máy đọc (mục 3b); phần «căn cứ» chỉ dựa vào nhãn Mệnh, sao Tử Vi và vài sao lớn dễ đọc.
 - Phần soát lá vẽ là **soát xác nhận** (xem ô máy chỉ có chữ hay không), không phải chép mù cả lá: lá nào in 紫微 ở hai ô thì cách này không bắt được.
 - Tên người đọc ở 150 dpi, chữ hiếm có thể còn sai. Lá tháng nhuận (trang tệp 251, «閏十二月») tính như tháng mười hai.
 - Dòng «…歲…故» (năm mất) ở ô giữa chưa chép.
@@ -161,8 +161,48 @@ Test: `tests/test_la_so_mau_toan_thu.py` (đủ 114 lá; 100/113; bốn nhãn l�
 nhãn Mệnh 107 + 3; hai chữ 紫微 97 + 3, bốn lá sót chữ thì 天府 đúng chỗ, sáu lá lệch ngày thì «ngày hợp» đúng là những ngày đặt 紫微 vào ô lá vẽ)
 và `tests/test_ve_hinh_tu_vi_toan_thu.py` (150 ô, 12 cặp, hình trong kho trùng bản mã vẽ ra). Cả hai đã vào cổng kiểm tra.
 
+## 3b. Sao trong 12 ô: máy đọc, rồi so với phép an của máy (23/12/2026)
+
+Chữ trong ô nhỏ và xếp dọc: cho Google đọc thẳng trang thì chỉ ra 45% tên sao. `scripts/doc_o_la_so.py` tách từng cột chữ, xếp thành hàng ngang phóng to
+(mỗi ô một hàng, mỗi lá một tờ) rồi mới cho đọc: được **2.609 chỗ sao**, tốn 0,2 USD. Dữ liệu: `data/tu_dien_co_nguon/la_so_mau_12_o_toan_thu_quyen4.json`.
+Sao vắng mặt trong dữ liệu là máy **chưa đọc ra**, không phải sách không in.
+
+**14 chính tinh và 9 phụ tinh** (Tả Hữu, Xương Khúc, Khôi Việt, Lộc Tồn, Kình Đà), trên 110 lá có dòng sinh dùng được: máy an trùng sách ở **1.773 trên 1.790 chỗ (99%)**.
+17 chỗ lệch nằm rải ở 13 lá, mười lăm ô đã mở ảnh xem: sách in thật như thế (ví dụ lá 林御史 đặt 祿存 天鉞 天機 chung một ô), không sao nào lệch theo một luật.
+Đây là phép thử độc lập đầu tiên cho chín phụ tinh.
+
+### Hỏa Tinh, Linh Tinh: sách này không đếm giờ sinh
+
+Đọc được 147 chỗ Hỏa, Linh. **Cả 147 chỗ đều đặt ngay ở cung mà bài quyết nêu theo chi năm**; máy của ta đếm thêm từ cung ấy tới giờ sinh nên chỉ trùng 15 chỗ.
+Bài quyết ở trang in 69 cũng chỉ có bốn câu theo chi năm (寅午戌人丑卯方，申子辰人寅戌揚，巳酉丑人卯戌位，亥卯未人酉戌房), không một chữ nào nói tới giờ;
+người dịch bản Việt của «Toàn Thư» đã ghi chú đúng điều này (`tuvidausotoanthu-ban-full-dich`, trang tệp 143).
+
+| Lối an | Sách |
+|---|---|
+| Theo chi năm, dừng ở đó | «Toàn Thư»: bài quyết và 114 lá mẫu; Nguyễn Mạnh Long (dẫn trong «Tử Vi, Trừ Mê Tín», trang tệp 43) |
+| Từ cung ấy đếm **thuận** tới giờ sinh, cả hai sao (**máy đang dùng**) | «Tam Hợp Phái» quyển 1 (trang tệp 69–70); «Đẩu Số Tinh Thành» tập 1 (30) cho Hỏa Tinh |
+| Dương nam âm nữ: Hỏa thuận, Linh nghịch; âm nam dương nữ thì đảo lại | «Tân Biên» (12–13), «Tử Vi Chân Thuyên» (180), «Giảng Minh» (24), «Kim Chỉ Nam» (19), «Thực Hành» (25) và phần lớn sách Việt |
+
+Cả ba lối dùng chung bốn câu quyết, khác nhau ở phần thêm vào sau. Ở đây **không đổi máy**: đây là chuyện chọn lối theo phái, như đã làm với Tứ Hóa.
+Điều cần sửa là lời dẫn: `data/tu_vi/so_luat_goc.json` ghi «rồi thuận tới giờ sinh» với nguồn «Toàn Thư» trang 69, mà trang ấy không nói vậy.
+
+### Đẩu Quân: lá mẫu tính theo năm đang xem
+
+Lá mẫu vẽ cho năm mất của chủ lá (có ghi 太歲, 大限, 小限). Tám lá đọc được cả 斗君 lẫn 太歲: cả tám đếm từ ô 太歲 của năm ấy, đúng câu «於流年太歲宮起正月»
+và đúng công thức máy đang dùng cho vận tháng (ADR-0016). Sách không dùng Đẩu Quân của năm sinh.
+
+### Ba lá còn treo
+
+- **238 phải, 呂蒙正**: lá vẽ là của người sinh **庚申年十月二十四日寅時**, không phải 壬申年五月. Căn cứ: 博士 ở 申 (đi theo 祿存, chỉ can 庚), 陀羅 天鉞 ở 未, 天魁 ở 丑,
+  左輔 右弼 cùng ở 丑 và 天刑 ở 午 (tháng mười), 文曲 ở 午 và 地劫 ở 丑 (giờ 寅), Mệnh ở 酉 ra 水二局, 紫微 ở 丑 là ngày 24. Sao ở ba ô 申 酉 戌 bị khắc lệch một ô.
+  Nhưng dòng mất «甲寅年四十三歲» lại đúng với 壬申: dòng sinh và lá vẽ là của hai năm khác nhau, sách không cho biết bên nào đúng.
+- **248 phải, 常國公**: lá vẽ tự nhất quán (17 trên 17 sao) nếu sinh **tháng hai, giờ 未, ngày 12, 17 hoặc 27**, 火六局 như nhãn. Trước đây ghi «lá tự mâu thuẫn» là vì giữ ngày mồng sáu.
+- **240 trái, 車明**: giữ kết luận cũ (sách đặt 命垣 vào cung Thân). Máy dò từng báo «đổi can 戊 thành 丙 thì khớp 20 trên 20», nhưng 貪狼 hóa Lộc, 天機 hóa Kỵ in trong lá
+  và dòng «庚申年六十三歲» đều chỉ can 戊: **khớp nhiều sao chưa đủ, phải xem cả chỗ máy không so**.
+
 ## 4. Việc còn lại
 
 - Vẽ lại hai hình trang in 85–86 (Thương Sứ; Lộc Quyền Khoa Kỵ): cần đọc kỹ lời trong từng ô trước khi vẽ.
-- Chép 12 ô sao của 114 lá số mẫu (việc lớn: mỗi lá chừng 40–60 tên sao chữ nhỏ; cần ảnh 300 dpi và hai lượt đọc). Có được thì thử máy an **từng sao** chứ không riêng Tử Vi.
-- Phân xử 3 lá còn treo; sáu lá lệch ngày thì tìm bản in khác của «Toàn Thư» để xem dòng sinh có khác không.
+- 12 ô sao: còn chừng ba phần mười tên sao máy chưa đọc ra, chủ yếu ở các lá in nhòe; muốn đủ thì đọc bằng mắt trên tờ đã xếp ngang.
+- Hỏa, Linh theo phái: chờ quyết ở mảng Tử Vi.
+- Sáu lá lệch ngày: tìm bản in khác của «Toàn Thư» để xem dòng sinh có khác không.

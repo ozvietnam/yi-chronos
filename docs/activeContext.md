@@ -4,6 +4,12 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23 (khuya): PR #105 gộp, dùng nốt phần tiền Google CEO cho
+- **CEO:** "đồng ý nhé" (gộp #105 và thử bài thật; nối lại kho chính có sao lưu; dùng Google thêm tối đa 500 nghìn). Đã tiêu chừng 18 USD.
+- **Hoàng Cực quyển hạ:** 442 trang có bản dịch nháp, ngoài git ([bản đồ quyển hạ](design/HOANG-CUC-QUYEN-HA-BAN-NHAP.md)). Dịch kỹ thì bắt đầu từ chương 12.
+- **114 lá số mẫu:** máy đọc 2.609 chỗ sao ([mục 3b](design/TOAN-THU-HAN-HINH-VA-LA-SO-MAU.md)). Máy an 23 sao trùng sách 99%.
+  **Hỏa, Linh trong sách an theo chi năm, không đếm giờ (147/147 chỗ)**; máy đang theo lối Trung Châu, sổ luật gốc lại dẫn «Toàn Thư». Chờ quyết ở mảng Tử Vi.
+
 ## Phiên 2026-12-23 (khuya): dọn sạch Tử Vi, đợt 2 — ADR-0025
 - **Đợt 1 đã gộp (PR #104) và lên máy chủ** (`9eb230e8`, đẩy tay); thử ba lá trên trang thật, không còn ý đã loại lọt ra.
 - **Đợt 2 ở nhánh `feat/tu-vi-dot-2-so-luat-goc`:** sổ luật gốc `data/tu_vi/so_luat_goc.json` (86 dòng, máy so với công thức của sách); sửa bốn bảng an sai;
