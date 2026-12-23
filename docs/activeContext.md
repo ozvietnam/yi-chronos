@@ -8,7 +8,9 @@
 - **CEO:** "đồng ý nhé" cho ba việc. (1) PR #105 đã gộp, `edf94899` đang chạy trên máy chủ. (2) Kho dữ liệu chính đã nối lại, có sao lưu. (3) Google: dịch
   nháp Hoàng Cực quyển hạ và đọc ô 114 lá số mẫu, ở PR #107 (đã gộp).
 - **Thử bài thật** lộ ra sáu lỗi mà test không thấy (bảng ở ADR-0028). Sửa ở PR #108, CEO duyệt gộp 23/12
-  ("Cả 2"). Bản nào trên máy chủ cũ hơn PR này thì hội đồng còn hỏng.
+  ("Cả 2"), lên máy chủ `2c6fda4c`. Đọc lại sáu bài thật trên máy chủ: đúng lá, hết mục nội bộ; 14 bài khách đã mua mở ra sạch.
+- **Đo người dùng 23/12:** 21 tài khoản, 90 ngày qua 2 tài khoản đăng nhập, 5 lượt lập lá (3 của quản trị); bài trả xu cuối 06/07, hội đồng cuối 24/06.
+  Em đề xuất CEO ngừng thêm sách và tính năng, dồn cho người dùng thật đầu tiên. **Chờ CEO trả lời.**
 - **Cách thử lại:** chạy hàm với ngày sinh giả rồi ĐỌC trọn bài, ít nhất hai lá; test xanh không thay được việc này.
 - **Khi thêm một môn vào hội đồng:** viết hàm dựng bảng trong `engine/ai/la_cho_sage.py` trước; không có bảng thì môn ấy không được mời.
 - **Khi thêm bài mới cho khách:** gọi `bien_tap.viet`, đừng gọi `run_agent`; câu sách đi qua `bien_tap.loc_y` trước.

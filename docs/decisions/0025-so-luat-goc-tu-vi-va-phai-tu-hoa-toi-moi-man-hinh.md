@@ -1,7 +1,7 @@
 # ADR-0025: Sổ luật gốc Tử Vi; phái Tứ Hóa khách chọn tới mọi bài đọc
 
 - **Ngày:** 2026-12-23
-- **Trạng thái:** chờ CEO gộp
+- **Trạng thái:** có hiệu lực (đã gộp và lên máy chủ 23/12)
 - **Người quyết:** CEO chốt kế hoạch năm đợt ("Chốt kết hoạch 5 đợt. Triển khai luôn."); chi tiết đợt 2 do Claude chọn
 - **Số 0023, 0024** do nhánh `feat/hoi-dong-ban-han-bai-chay-nen` dùng
 

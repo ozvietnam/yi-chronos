@@ -1,6 +1,6 @@
 # ADR-0023: Hội đồng ưu tiên bản dịch từ chữ Hán, tìm đúng chuyện đang hỏi
 
-**Ngày:** 2026-12-23 · **Trạng thái:** đề xuất, chờ CEO gộp · **Liên quan:** ADR-0004, ADR-0016
+**Ngày:** 2026-12-23 · **Trạng thái:** có hiệu lực (đã gộp và lên máy chủ 23/12) · **Liên quan:** ADR-0004, ADR-0016
 
 ## Bối cảnh
 

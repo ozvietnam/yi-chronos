@@ -14,8 +14,15 @@ _CHO_NGUOI_XEM = re.compile(r"^\W*(?:improve[_ ]user|ADVICE)\W*$", re.IGNORECASE
 _DONG_NOI_BO = re.compile(r"^\W*(?:chart|engine|context|data)_gap\b|^\W*(?:target|priority|rationale)\s*:\s|\bengine\.[a-z_]+\.", re.IGNORECASE)
 
 
+def _bo_chu_vo(dong: str) -> str:
+    """Máy viết đôi khi nhả chữ vỡ mã ("bên ngo\ufffd"): bỏ câu có chữ ấy, giữ các câu còn lại của đoạn."""
+    if "\ufffd" not in dong:
+        return dong
+    return " ".join(c for c in re.split(r"(?<=[.!?…])\s+", dong) if "\ufffd" not in c)
+
+
 def bo_muc_noi_bo(van: str) -> str:
-    """Bỏ trọn mục GAP / CRITIQUE / improve_system; gỡ tiêu đề kỹ thuật; lời khuyên cho người xem thì giữ, đổi tên mục."""
+    """Bỏ trọn mục GAP / CRITIQUE / improve_system và câu có chữ vỡ mã; gỡ tiêu đề kỹ thuật; lời khuyên cho người xem thì giữ, đổi tên mục."""
     ra: list[str] = []
     dang_bo = 0                                   # cấp tiêu đề của mục đang bỏ, 0 = đang giữ
     for d in (van or "").split("\n"):
@@ -35,5 +42,5 @@ def bo_muc_noi_bo(van: str) -> str:
                 continue
         if dang_bo or _DONG_NOI_BO.search(d):
             continue
-        ra.append(d)
+        ra.append(_bo_chu_vo(d))
     return re.sub(r"\n{3,}", "\n\n", "\n".join(ra)).strip()
