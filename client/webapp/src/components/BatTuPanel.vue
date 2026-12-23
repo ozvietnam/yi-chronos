@@ -738,11 +738,11 @@ function formatSolarDateTime(iso) {
       <!-- ── Vòng Trường Sinh ────────────────────────────────────── -->
       <h4 class="section-h">
         <span class="wiki-link" @click="openConcept('Vòng Trường Sinh')">Vòng Trường Sinh</span>
-        — sức sống Day Master tại mỗi trụ
+: can ngày ở giai đoạn nào tại mỗi chi
       </h4>
       <div class="truongsinh-grid">
         <article v-for="(p, pos) in batTuData.truong_sinh.pillars" :key="pos"
-          class="ts-cell wiki-link" :data-score="p.strength_score >= 2 ? 'high' : p.strength_score <= -2 ? 'low' : 'mid'"
+          class="ts-cell wiki-link" data-score="mid"
           @click="openConcept(p.phase)"
           :title="`Xem giải nghĩa giai đoạn: ${p.phase}`">
           <header>
@@ -750,14 +750,12 @@ function formatSolarDateTime(iso) {
             <small>{{ p.branch }}</small>
           </header>
           <strong>{{ p.phase }}</strong>
-          <span class="ts-score" :data-positive="p.strength_score > 0">
-            {{ p.strength_score >= 0 ? '+' : '' }}{{ p.strength_score }}
-          </span>
         </article>
       </div>
       <p class="ts-total">
-        Tổng điểm sức sống: <b>{{ batTuData.truong_sinh.total_strength_score }}</b>
-        — Trường Sinh khởi tại {{ batTuData.truong_sinh.truong_sinh_start_branch }}.
+        Trường sinh của can ngày khởi tại {{ batTuData.truong_sinh.truong_sinh_start_branch }}.
+        Sách kê mười hai giai đoạn theo thứ tự: trường sinh, mộc dục, quan đái, lâm quan, đế vượng, suy, bệnh,
+        tử, mộ, tuyệt, thai, dưỡng (tr. 34).
       </p>
 
       <!-- ── Thần Sát ─────────────────────────────────────────────── -->
@@ -973,7 +971,7 @@ function formatSolarDateTime(iso) {
         <div class="lgs-trigger">
           <button v-if="!haLacLuanSauData" class="apply-btn lgs-btn"
             @click="loadHaLacLuanSau" :disabled="haLacLuanSauLoading">
-            {{ haLacLuanSauLoading ? "Đang luận giải sâu Hà Lạc..." : "📖 Luận Giải Sâu — paradigm Xuân Cang (mới)" }}
+            {{ haLacLuanSauLoading ? "Đang luận giải sâu Hà Lạc..." : "📖 Luận giải sâu theo Xuân Cang" }}
           </button>
           <p v-if="haLacLuanSauError" class="status-message error">{{ haLacLuanSauError }}</p>
         </div>
@@ -1683,7 +1681,7 @@ function formatSolarDateTime(iso) {
           <p>
             <b>Path:</b>
             <code>{{ soiNhieuSachData.luan_giai_soi_nhieu_sach.phu_uc.result.path_id }}</code>
-            · <b>Day Master:</b> {{ soiNhieuSachData.luan_giai_soi_nhieu_sach.phu_uc.result.day_master_stem }}
+            · <b>Nhật chủ:</b> {{ soiNhieuSachData.luan_giai_soi_nhieu_sach.phu_uc.result.day_master_stem }}
             ({{ soiNhieuSachData.luan_giai_soi_nhieu_sach.phu_uc.result.day_master_element }})
             · <b>{{ soiNhieuSachData.luan_giai_soi_nhieu_sach.phu_uc.result.strength_tag.toUpperCase() }}</b>
           </p>
@@ -1711,7 +1709,7 @@ function formatSolarDateTime(iso) {
           <p>{{ soiNhieuSachData.luan_giai_soi_nhieu_sach.tong_cach.result.ly_do_sach }}</p>
         </div>
         <div class="sn-card sn-tong-none" v-else>
-          <h5>🚫 KHÔNG phải Tòng Cách</h5>
+          <h5>Không phải Tòng cách</h5>
           <p>{{ soiNhieuSachData.luan_giai_soi_nhieu_sach.tong_cach.result.not_tong_reason }}</p>
         </div>
 
@@ -1722,7 +1720,7 @@ function formatSolarDateTime(iso) {
             <b>Nguyên:</b> {{ soiNhieuSachData.luan_giai_soi_nhieu_sach.nguyen_luu.result.nguyen_element }}
             · <b>Dòng:</b>
             <code>{{ soiNhieuSachData.luan_giai_soi_nhieu_sach.nguyen_luu.result.luu_chain.join(' → ') }}</code>
-            · <b>Score:</b> {{ soiNhieuSachData.luan_giai_soi_nhieu_sach.nguyen_luu.result.cat_hung_score }}/10
+            · <b>Điểm:</b> {{ soiNhieuSachData.luan_giai_soi_nhieu_sach.nguyen_luu.result.cat_hung_score }}/10
           </p>
           <p><em>{{ soiNhieuSachData.luan_giai_soi_nhieu_sach.nguyen_luu.result.y_nghia }}</em></p>
         </div>
@@ -1769,12 +1767,11 @@ function formatSolarDateTime(iso) {
       <RefBlock kind="cite">
         Thiệu Vĩ Hoa &amp; Trần Viên —
         <em>Dự đoán theo Tứ trụ</em> (NXB Văn hóa Thông tin, dịch giả Nguyễn Văn Mậu, tái bản lần 4).
-        Engine <code>engine/bat_tu/*</code>. Wiki: 66 concepts đã seed
-        (Thập Thần · Cách Cục · Dụng Thần · 12 Trường Sinh · Thần Sát · Đại Vận).
+        Mỗi mục trên trang ghi số trang sách của phép tính và của câu được chép.
       </RefBlock>
       <RefBlock kind="note">
-        🪷 <b>Paradigm</b>: <em>"Mệnh cố kết, vận lưu biến. Biết mệnh để cân bằng — Bổ —
-        không phải để biết kết quả."</em> (Thiệu Vĩ Hoa Q1 ch.1-2)
+        🪷 Sách viết: <em>«Những mặt thiếu khuyết trong Tứ trụ có thể được bổ sung tương ứng để hướng tới cái tốt,
+        tránh được cái xấu.»</em> (tr. 24)
       </RefBlock>
     </template>
 
