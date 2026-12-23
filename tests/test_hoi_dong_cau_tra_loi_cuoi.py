@@ -92,6 +92,13 @@ def test_cau_tra_loi_cuoi_dung_loi_nhac_trong_ma(monkeypatch):
     assert bai.startswith("Bạn nghĩ nhanh.") and "GAP" not in bai
 
 
+def test_bo_cau_co_chu_vo_giu_cau_ben_canh():
+    """Bài hội đồng thử trên máy chủ 23/12 có "vững bền bên ngo\ufffd" ngay giữa đoạn."""
+    from engine.ai.don_bai import bo_muc_noi_bo
+    van = "**Chính Quan** trọng kỷ luật. Vì thế “vững bền bên ngo\ufffd, động bên trong” không trái nhau. Tang Môn chỉ nói có lúc khép mình.\n\n1. Viết lại."
+    assert bo_muc_noi_bo(van) == "**Chính Quan** trọng kỷ luật. Tang Môn chỉ nói có lúc khép mình.\n\n1. Viết lại."
+
+
 def test_chi_con_muc_noi_bo_thi_coi_la_rong(monkeypatch):
     assert _tong_hop(monkeypatch, "## GAP\n- thiếu giờ sinh")[0] == ""      # rỗng → hermes_service hoàn xu
 

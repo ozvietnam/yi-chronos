@@ -128,6 +128,8 @@ def test_viet_dung_luat_chung_va_loc_dau_ra(monkeypatch):
     he, nguoi = gui["m"][0]["content"], gui["m"][1]["content"]
     assert he.startswith(B.LUAT) and "Giọng trầm." in he and NGUON in nguoi
     assert "GAP" not in he and "Persona" not in he
+    B.viet("- Quan Phù: dễ bị phản bội / lường gạt vì tiền", "Viết ngắn.")
+    assert "lừa gạt" in gui["m"][1]["content"] and "lường" not in gui["m"][1]["content"]
 
 
 def _cung(cau, **kw):
