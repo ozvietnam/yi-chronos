@@ -4,8 +4,9 @@ import { computed } from "vue";
 
 const props = defineProps({ cung: { type: Array, default: () => [] }, than: { type: String, default: "" }, ten: { type: String, default: "" }, sinh: { type: String, default: "" } });
 defineEmits(["chon"]);
-const O = { ty: [1, 1], ngo: [1, 2], mui: [1, 3], than: [1, 4], dau: [2, 4], tuat: [3, 4], hoi: [4, 4], ti: [4, 3], suu: [4, 2], dan: [4, 1], mao: [3, 1], thin: [2, 1] };
-const CHI = { ty: "Tỵ", ngo: "Ngọ", mui: "Mùi", than: "Thân", dau: "Dậu", tuat: "Tuất", hoi: "Hợi", ti: "Tý", suu: "Sửu", dan: "Dần", mao: "Mão", thin: "Thìn" };
+// Mã chi theo máy chủ (engine/tu_vi/viet_names.py): ty = Tý, ti = Tỵ. Từng ghi ngược, hai cung đổi chỗ ở mọi lá.
+const O = { ti: [1, 1], ngo: [1, 2], mui: [1, 3], than: [1, 4], dau: [2, 4], tuat: [3, 4], hoi: [4, 4], ty: [4, 3], suu: [4, 2], dan: [4, 1], mao: [3, 1], thin: [2, 1] };
+const CHI = { ti: "Tỵ", ngo: "Ngọ", mui: "Mùi", than: "Thân", dau: "Dậu", tuat: "Tuất", hoi: "Hợi", ty: "Tý", suu: "Sửu", dan: "Dần", mao: "Mão", thin: "Thìn" };
 const o = computed(() => props.cung.filter((c) => O[c.chi]).map((c) => ({ ...c, dat: { gridRow: O[c.chi][0], gridColumn: O[c.chi][1] } })));
 </script>
 
