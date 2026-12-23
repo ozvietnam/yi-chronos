@@ -147,14 +147,19 @@ def loc(van: str, nguon: str) -> str:
     """Lưới chặn sau khi viết. Lọc xong không còn chữ nào thì trả rỗng để nơi gọi báo lỗi và hoàn xu."""
     van = bo_muc_noi_bo(van)
     van = re.sub(r"^\s*#{1,6}\s+.*$", "", van, flags=re.M)
-    van = "\n".join("".join(c for c in cau_sach._tach_cau(d) if "\ufffd" not in c).strip() for d in van.split("\n"))   # chữ vỡ mã
     van = re.sub(r"([Dd])ữ liệu (?:cũng |còn )?(?:lưu ý|cho biết|cho thấy|ghi|nói|nhắc)(?: rằng| là)?", lambda m: "Sách ghi" if m.group(1) == "D" else "sách ghi", van)
     van = _bot_lap(cau_sach._dung_nghia_cung(bo_hoa_la(cau_sach.loc_bai(van, nguon), nguon)))
     return re.sub(r"\n{3,}", "\n\n", van).strip()
 
 
+def chu_de_chep(nguon: str) -> str:
+    """Đổi chữ máy viết hay chép hỏng sang chữ cùng nghĩa: "lường gạt" hai lần thử 23/12 đều thành "lười gạt"."""
+    return nguon.replace("lường gạt", "lừa gạt")
+
+
 def viet(nguon: str, de_bai: str, *, them_luat: str = "", max_tokens: int = 2500, temperature: float = 0.6) -> str:
     """Một bài văn xuôi viết từ `nguon`. Mọi nhà cung cấp hỏng thì ném ProviderError (không bao giờ trả bài mẫu)."""
+    nguon = chu_de_chep(nguon)
     r = goi_chuoi([{"role": "system", "content": LUAT + (f"\n\n{them_luat}" if them_luat else "")},
                    {"role": "user", "content": f"=== DỮ LIỆU ===\n{nguon}\n\n=== VIỆC CẦN VIẾT ===\n{de_bai}"}],
                   temperature=temperature, max_tokens=max_tokens)

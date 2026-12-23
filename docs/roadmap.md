@@ -45,7 +45,7 @@
         ([ADR-0020](decisions/0020-tu-vi-nguyen-ly-goc-khi-va-khung-sao.md), [vòng 5](design/NGUYEN-LY-GOC-vong-5-tu-vi.md)). PR #102, đã gộp và lên máy chủ 23/12
   - [ ] **Dọn sạch mảng Tử Vi** (CEO giao 23/12): [kế hoạch năm đợt](design/KE-HOACH-DON-SACH-TU-VI-2026-12-23.md), CEO chốt 23/12
     - [x] Đợt 1, cửa vào bài luận ([ADR-0022](decisions/0022-tu-vi-cua-vao-bai-luan.md)): PR #104, đã gộp và lên máy chủ 23/12
-    - [x] Đợt 2, sổ luật gốc ([ADR-0025](decisions/0025-so-luat-goc-tu-vi-va-phai-tu-hoa-toi-moi-man-hinh.md)): PR #106, đã gộp 23/12.
+    - [x] Đợt 2, sổ luật gốc ([ADR-0025](decisions/0025-so-luat-goc-tu-vi-va-phai-tu-hoa-toi-moi-man-hinh.md)): PR #106, đã gộp và lên máy chủ 23/12.
           Còn nợ: bài 99 xu và mục hợp tuổi chưa theo phái Tứ Hóa khách chọn (đợi PR #105)
     - [ ] Đợt 3, kho và thư viện ([ADR-0029](decisions/0029-toan-thu-chu-han-vao-bai-va-danh-muc-tu-dem.md)): mã xong ở nhánh `feat/tu-vi-dot-3-kho-thu-vien`, **chờ CEO gộp**.
       Còn nợ: lời Toàn Thư quyển 1 (phú, vấn đáp) chưa vào bài.
@@ -90,9 +90,9 @@
   - [x] Hội đồng ưu tiên bản dịch từ chữ Hán, ý phiên âm xếp sau (CEO duyệt 23/12): xem ADR-0023
 - [x] **Bài đọc sâu dẫn câu sách thật** ([ADR-0021](decisions/0021-bai-doc-sau-cau-sach-that-so-lieu-tinh-san.md)): PR #103 đã gộp, đã lên máy chủ 23/12;
       dòng máy chế trong kho đã xoá. Còn lại: soát các bài luận khác (luận cung, Chiếu Đởm, vận năm, vận tháng) theo cùng bảng
-- [ ] **Hội đồng ưu tiên bản dịch từ chữ Hán, tìm đúng chuyện đang hỏi** ([ADR-0023](decisions/0023-hoi-dong-uu-tien-ban-dich-tu-chu-han.md)): 42 câu hỏi mẫu,
-      ý phiên âm 12 → 0, bản chữ Hán 0 → 32. Nhánh `feat/hoi-dong-ban-han-bai-chay-nen`, chờ CEO gộp
-- [ ] **Bài 99 xu viết ở nền** ([ADR-0024](decisions/0024-bai-doc-sau-viet-o-nen.md)): khách đóng trang được, viết xong mới trừ xu. Cùng nhánh, chờ CEO gộp
+- [x] **Hội đồng ưu tiên bản dịch từ chữ Hán, tìm đúng chuyện đang hỏi** ([ADR-0023](decisions/0023-hoi-dong-uu-tien-ban-dich-tu-chu-han.md)): 42 câu hỏi mẫu,
+      ý phiên âm 12 → 0, bản chữ Hán 0 → 32. PR #105, đã gộp và lên máy chủ 23/12
+- [x] **Bài 99 xu viết ở nền** ([ADR-0024](decisions/0024-bai-doc-sau-viet-o-nen.md)): khách đóng trang được, viết xong mới trừ xu. PR #105, đã gộp và lên máy chủ 23/12
 - [ ] **Nâng cấp kho tri thức theo bài học hs-code-api** ([ADR-0004](decisions/0004-nang-cap-tri-thuc-ghim-nguon.md),
       kế hoạch `docs/design/NANG-CAP-TRI-THUC-2026-12-18.md`). Đi đúng thứ tự, đạt cổng mới sang bước sau:
   - [x] GĐ 1 — Ghim nguồn (PR #82, deploy + đồng bộ máy chủ 20/12: `atom_ghim` 67.503 ý, sổ hạ dấu 3.423 ý,
@@ -181,7 +181,7 @@
 ## ⏭️ Sắp tới (theo thứ tự ưu tiên)
 1. [x] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — CEO đồng ý 23/12, [ADR-0027](decisions/0027-kho-chinh-nam-trong-o-luu-ben.md)
 2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**
-   - [x] Thử bài thật sau PR #105 và sửa các bài trả xu và hội đồng — [ADR-0028](decisions/0028-bai-tra-xu-chi-noi-lai-cau-hop-la.md), chờ gộp
+   - [x] Thử bài thật sau PR #105 và sửa các bài trả xu và hội đồng — [ADR-0028](decisions/0028-bai-tra-xu-chi-noi-lai-cau-hop-la.md), PR #108, đã gộp và lên máy chủ 23/12 (`2c6fda4c`)
    - [ ] Các bài Chiếu Đởm còn lại (từng cung, toàn bộ, đại hạn, lưu niên): đổi sang `bien_tap` như bài nội tâm
    - [ ] Hội đồng: nối dữ liệu cho Chiêm tinh, Thần số, Mai Hoa (gieo một quẻ ngay lúc hỏi) rồi mới mời lại
 3. [ ] Nhập khoá Resend qua ⚙️ Cài đặt để thư đặt lại mật khẩu tới được người dùng — **CEO làm**

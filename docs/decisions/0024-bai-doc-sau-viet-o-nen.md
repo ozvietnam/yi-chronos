@@ -1,6 +1,6 @@
 # ADR-0024: Bài đọc sâu 99 xu viết ở nền
 
-**Ngày:** 2026-12-23 · **Trạng thái:** đề xuất, chờ CEO gộp · **Liên quan:** ADR-0018, ADR-0021
+**Ngày:** 2026-12-23 · **Trạng thái:** có hiệu lực (đã gộp và lên máy chủ 23/12) · **Liên quan:** ADR-0018, ADR-0021
 
 ## Bối cảnh
 

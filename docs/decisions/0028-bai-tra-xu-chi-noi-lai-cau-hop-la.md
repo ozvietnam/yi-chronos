@@ -1,7 +1,7 @@
 # ADR-0028: Mọi bài khách trả xu chỉ nói lại câu sách hợp lá; persona hội đồng không viết bài lẻ
 
 - Ngày: 2026-12-23
-- Trạng thái: làm theo hướng CEO đã duyệt ("đưa lên máy chủ và thử bài thật"); chờ gộp
+- Trạng thái: làm theo hướng CEO đã duyệt ("đưa lên máy chủ và thử bài thật"); PR #108, CEO duyệt gộp 23/12, đã lên máy chủ
 
 ## Bối cảnh
 Sau khi PR #105 lên máy chủ, thử bài thật bằng ngày sinh giả thì ra sáu lỗi. Test vẫn xanh, vì test dùng máy viết giả.
