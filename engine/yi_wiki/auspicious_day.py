@@ -83,14 +83,9 @@ HINH_CHI = {  # Tương hình (đơn giản hoá)
 TU_HINH = {"Thìn", "Ngọ", "Dậu", "Hợi"}  # Tự hình (trùng chi)
 
 
-# Thiên Ất Quý Nhân theo Nhật Can hoặc Năm Can
-THIEN_AT_QUY_NHAN = {
-    "Giáp": ("Sửu", "Mùi"), "Mậu": ("Sửu", "Mùi"),
-    "Ất": ("Tý", "Thân"), "Kỷ": ("Tý", "Thân"),
-    "Bính": ("Hợi", "Dậu"), "Đinh": ("Hợi", "Dậu"),
-    "Nhâm": ("Mão", "Tỵ"), "Quý": ("Mão", "Tỵ"),
-    "Canh": ("Sửu", "Mùi"), "Tân": ("Dần", "Ngọ"),
-}
+# Thiên Ất Quý Nhân theo can ngày hoặc can năm — một nguồn với lá Tứ Trụ
+# (Thiệu Vĩ Hoa «Dự đoán theo Tứ trụ» tr. 294; bản cũ ở đây ghi Canh → Sửu Mùi, lẫn hai bảng).
+from engine.bat_tu.than_sat import THIEN_AT_QUY_NHAN  # noqa: E402
 
 
 # Tam Sát theo mùa (4 tiết khí)

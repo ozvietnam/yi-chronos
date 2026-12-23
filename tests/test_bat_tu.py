@@ -177,10 +177,9 @@ def test_cast_bat_tu_alpha_layers_no_longer_deferred():
     assert "than_sat" in r
     assert "dai_van" in r
     assert "dung_than" in r
-    deferred = r.get("deferred_layers", [])
-    # Only advanced layers remain deferred
-    deferred_text = " ".join(deferred)
-    assert "Cách cục" in deferred_text or "Điều hậu" in deferred_text or "Thần Sát mở rộng" in deferred_text
+    # Thần sát nay theo sổ có số trang sách: sao nào hiện cũng phải kèm nguồn.
+    assert r["than_sat_loi_dan"]
+    assert all("tr. " in s["nguon"] and "Sách ghi" in s["description"] for s in r["than_sat"])
 
 
 def test_api_bat_tu_endpoint():

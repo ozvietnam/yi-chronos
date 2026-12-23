@@ -686,23 +686,39 @@ function formatSolarDateTime(iso) {
       <!-- ── Thần Sát ─────────────────────────────────────────────── -->
       <h4 class="section-h">
         <span class="wiki-link" @click="openConcept('Thần Sát')">Thần Sát</span>
-        — sao phụ trong lá số
+        — sao phụ trong lá số, tra theo sách
       </h4>
+      <p v-if="batTuData.than_sat_loi_dan" class="ts-loi-dan">{{ batTuData.than_sat_loi_dan }}</p>
       <div v-if="!batTuData.than_sat.length" class="ts-empty">
-        Lá số này không có sao Thần Sát nào trong 15 sao cốt lõi đang sàng.
+        Lá số này không có thần sát nào trong các sao sách có dạy cách tra.
       </div>
       <ul v-else class="than-sat-list">
-        <li v-for="(s, i) in batTuData.than_sat" :key="i" class="ts-star" :data-polarity="s.polarity">
+        <li v-for="s in (batTuData.than_sat_theo_sao || [])" :key="s.ma" class="ts-star" :data-polarity="s.polarity">
           <div class="ts-star-head">
             <strong class="wiki-link" @click="openConcept(s.name)"
               :title="`Xem giải nghĩa sao: ${s.name}`">{{ s.name }}</strong>
-            <span class="ts-tag">{{ s.short_tag }}</span>
             <span class="ts-polarity">{{ s.polarity }}</span>
-            <small class="ts-where">tại trụ {{ s.found_at_pillar }} ({{ s.branch_or_stem }})</small>
           </div>
-          <p class="ts-desc">{{ s.description }}</p>
+          <p class="ts-where">
+            <span v-for="(v, j) in s.vi_tri" :key="j">
+              <template v-if="j"> · </template>trụ {{ v.ten_tru }} ({{ v.thay }}), tra từ {{ v.tra_tu }}
+            </span>
+          </p>
+          <p v-for="(g, j) in [...new Set(s.vi_tri.map(v => v.ghi_them).filter(Boolean))]" :key="'g' + j"
+            class="ts-ghi-them">{{ g }}</p>
+          <details class="ts-sach">
+            <summary>Sách ghi gì · tr. {{ s.trang }}</summary>
+            <p class="ts-desc">{{ s.loi_sach }}</p>
+            <p class="ts-cach-tra"><b>Cách tra:</b> {{ s.cach_tra }}</p>
+            <p v-if="s.in_sai" class="ts-cach-tra"><b>Chỗ sách in sai:</b> {{ s.in_sai }}</p>
+            <p class="ts-nguon">{{ s.nguon }}</p>
+          </details>
         </li>
       </ul>
+      <p v-if="batTuData.khong_vong" class="ts-khong-vong">
+        Không vong của ngày sinh: <b>{{ batTuData.khong_vong.chi.join(', ') }}</b>
+        <small> ({{ batTuData.khong_vong.nguon }})</small>
+      </p>
 
       <!-- ── Đại Vận ──────────────────────────────────────────────── -->
       <h4 class="section-h">
@@ -3917,6 +3933,26 @@ function formatSolarDateTime(iso) {
   border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
   border-radius: 5px;
   padding: 10px 12px;
+}
+.ts-loi-dan, .ts-khong-vong {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--read-text-soft, var(--text-soft, #b9b3a3));
+  margin: 0 0 10px;
+}
+.ts-khong-vong { margin-top: 10px; }
+.ts-ghi-them, .ts-cach-tra, .ts-nguon {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 4px 0 0;
+  color: var(--read-text-soft, var(--text-soft, #b9b3a3));
+}
+.ts-nguon { font-style: italic; }
+.ts-sach { margin-top: 6px; }
+.ts-sach summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--accent-teal, #5be5d3);
 }
 .ts-star[data-polarity="lành"] { border-left: 3px solid #5ab07a; }
 .ts-star[data-polarity="dữ"] { border-left: 3px solid #d65a4a; }

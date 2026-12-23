@@ -11,7 +11,7 @@ from .constants import BRANCH_ELEMENT, THAP_THAN_MEANING, THAP_THAN_SHORT
 from .dai_van import build_dai_van_chart
 from .dung_than import determine_dung_than
 from .ngu_hanh import count_elements, day_master_strength
-from .than_sat import detect_than_sat
+from .than_sat import LOI_DAN_THAN_SAT, detect_than_sat, gom_theo_sao, khong_vong_cua_ngay
 from .thap_than import THAP_THAN_FAMILY, thap_than_of
 from .truong_sinh import compute_truong_sinh_chart
 from .tu_tru import extract_tu_tru
@@ -110,7 +110,8 @@ def cast_bat_tu(
 
     # ─── α layers: Vòng Trường Sinh + Thần Sát + Đại Vận ────────────────────
     truong_sinh = compute_truong_sinh_chart(base["pillars"], day_master)
-    than_sat = detect_than_sat(base["pillars"], day_master)
+    than_sat = detect_than_sat(base["pillars"], day_master, gender)
+    khong_vong = khong_vong_cua_ngay(base["pillars"]["day"]["stem"], base["pillars"]["day"]["branch"])
     year_stem = base["pillars"]["year"]["stem"]
 
     # Tuổi khởi vận đếm từ giờ sinh theo đồng hồ thường tới giờ giao tiết.
@@ -180,6 +181,9 @@ def cast_bat_tu(
         },
         "truong_sinh": truong_sinh,
         "than_sat": than_sat,
+        "than_sat_loi_dan": LOI_DAN_THAN_SAT,
+        "than_sat_theo_sao": gom_theo_sao(than_sat),
+        "khong_vong": {"chi": list(khong_vong), "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 321–322"},
         "dai_van": dai_van,
         "dung_than": dung_than.to_dict(),
         # cach_cuc is already a dict (classify_cach_cuc returns CachCucResult.to_dict())
@@ -187,9 +191,4 @@ def cast_bat_tu(
         "cach_cuc": cach_cuc,
         # v2: extreme cách cục (Five Special / Hóa Khí / Tòng) — None when chart is normal
         "extreme_pattern": extreme_pattern,
-        "deferred_layers": [
-            "Thần Sát mở rộng (hiện ship 15 sao cốt lõi) — full set ~80 sao",
-            # Tòng + Hóa Khí: shipped in cach_cuc_extended (2026-05-27)
-            # Điều hậu: shipped in dung_than v2 (2026-05-12)
-        ],
     }

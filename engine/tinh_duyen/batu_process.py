@@ -772,16 +772,14 @@ def _buoc_8_ngu_hanh_thieu(state: dict, gl: dict) -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# BƯỚC 9 — Thần sát (đào hoa / hồng loan / cô thần quả tú)
+# BƯỚC 9 — Thần sát (đào hoa / cô thần quả tú / cô loan / âm dương lệch)
 # --------------------------------------------------------------------------- #
 _THAN_SAT_DUYEN = {
     "Đào Hoa": ("duyên", "sức hút giới khác, duyên rộng — vận hành tốt khi đi cùng chính khí; hợp nghề giao tiếp/nghệ thuật."),
-    "Hồng Loan": ("duyên", "sao hôn nhân/hỉ sự — duyên lành, năm gặp dễ khởi chuyện vui đôi lứa."),
-    "Thiên Hỷ": ("duyên", "sao hỉ sự — vui mừng, sinh nở, lễ tốt."),
-    "Hồng Diễm": ("duyên", "sức hấp dẫn nồng — duyên tình đậm."),
     "Cô Thần": ("co", "sao cô đơn (nam) — khí lẻ loi; đọc đồng dạng là cần chủ động kết nối, KHÔNG phải án cô độc."),
     "Quả Tú": ("co", "sao cô đơn (nữ) — khí đơn lẻ; vận hành tốt khi mở lòng + vun quan hệ chủ động, KHÔNG phải số góa."),
-    "Âm Dương Xô Lệch": ("canh_bao", "ngày Âm Dương Xô Lệch (Thiệu Vĩ Hoa tr.144) — khí trường vợ chồng nghịch, cần đầu tư cao vào giao tiếp + chọn đối tác bù đắp; KHÔNG predict ly hôn."),
+    "Âm Dương Xô Lệch": ("canh_bao", "ngày Âm Dương Xô Lệch (Thiệu Vĩ Hoa tr. 144, 326) — khí trường vợ chồng nghịch, cần đầu tư cao vào giao tiếp + chọn đối tác bù đắp; KHÔNG predict ly hôn."),
+    "Cô Loan": ("canh_bao", "trụ ngày và trụ giờ cùng thuộc nhóm Cô Loan (Thiệu Vĩ Hoa tr. 325: «chủ yếu nói về việc hôn nhân không thuận»; cũng trang ấy: «có người thích dùng cô loan, có người không thích dùng») — đọc là chỗ cần vun, KHÔNG phải án."),
     "Khôi Cương": ("canh_bao", "trụ ngày Khôi Cương — cá tính sắc bén, độc lập; duyên hợp người tôn trọng sự độc lập đó."),
 }
 
@@ -833,7 +831,7 @@ def _buoc_9_than_sat(state: dict, gl: dict) -> dict:
             "sao_canh_bao": canh_bao,
         },
         "luan": GL.apply_gender(" ".join(parts), "nu" if not gl["is_male"] else "nam"),
-        "_nguon": _kb_nguon("dao_hoa") + ["engine.bat_tu.than_sat (三命通會 + 滴天髓 + 子平真詮; 男孤辰女寡宿; Thiệu Vĩ Hoa tr.144 Âm Dương Xô Lệch)"],
+        "_nguon": _kb_nguon("dao_hoa") + ["engine.bat_tu.than_sat (Thiệu Vĩ Hoa «Dự đoán theo Tứ trụ»: đào hoa tr. 324–325, cô thần quả tú tr. 318–319, cô loan tr. 325, âm dương lệch tr. 326, khôi cương tr. 301)"],
         "muc_do_anh_huong": "tiem_an",
     }
 

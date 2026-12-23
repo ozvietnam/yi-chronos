@@ -182,8 +182,11 @@ def _check_warning_patterns(pillars: dict, day_master: str, gender: str,
 
 
 def _detect_special_stars(than_sat: list[dict]) -> dict:
-    """Tìm sao Đào hoa / Hồng Diễm / Cô Thần / Quả Tú / Thiên Hỉ trong lá số."""
-    relevant_names = {"Đào Hoa", "Hồng Diễm", "Cô Thần", "Quả Tú", "Thiên Hỷ", "Long Đức"}
+    """Tìm các sao sách xếp vào chuyện hôn nhân: Đào Hoa, Cô Thần, Quả Tú, Cô Loan, Âm Dương Xô Lệch.
+
+    (Hồng Diễm, Thiên Hỷ, Long Đức từng nằm ở đây nhưng máy không có phép tra có nguồn nên
+    chưa bao giờ hiện — xem `than_sat.SAO_DA_GO`.)"""
+    relevant_names = {"Đào Hoa", "Cô Thần", "Quả Tú", "Cô Loan", "Âm Dương Xô Lệch"}
     found = {}
     for s in than_sat:
         name = s.get("name", "")
@@ -191,7 +194,8 @@ def _detect_special_stars(than_sat: list[dict]) -> dict:
             found[name] = {
                 "polarity": s.get("polarity"),
                 "pillar": s.get("found_at_pillar"),
-                "description": s.get("description", "")[:200],
+                "description": s.get("loi_sach") or s.get("description", ""),
+                "nguon": s.get("nguon", ""),
             }
     return found
 

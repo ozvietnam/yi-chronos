@@ -87,8 +87,8 @@ def test_than_sat_returns_list():
     }
     stars = detect_than_sat(pillars, "Kỷ")
     assert isinstance(stars, list)
-    # Should detect Dương Nhận twice (Tỵ in day + hour) for Kỷ stem.
-    duong_nhan = [s for s in stars if s["name"] == "Dương Nhận"]
+    # Kình Dương của can Kỷ ở Tỵ (sách tr. 315): có ở trụ ngày và trụ giờ.
+    duong_nhan = [s for s in stars if s["name"] == "Kình Dương"]
     assert len(duong_nhan) == 2
 
 

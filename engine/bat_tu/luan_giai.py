@@ -775,12 +775,12 @@ def _luan_than_sat(state: dict) -> dict:
     """Thần Sát — chọn 3-5 sao quan trọng nhất."""
     stars = state.get("than_sat", [])
     if not stars:
-        return {"present": False, "highlights": [], "narrative": "Lá số không có sao Thần Sát đặc biệt trong 15 sao đang sàng."}
+        return {"present": False, "highlights": [], "narrative": "Lá số không có thần sát nào trong các sao sách có dạy cách tra."}
     # Priority: Thiên Ất Quý Nhân > Văn Xương > Lộc Thần > Dịch Mã > Đào Hoa > others
     priority = {
         "Thiên Ất Quý Nhân": 10, "Văn Xương": 9, "Lộc Thần": 8,
         "Dịch Mã": 7, "Đào Hoa": 6, "Hồng Diễm": 5,
-        "Dương Nhận": 4, "Kiếp Sát": 3, "Vong Thần": 3,
+        "Kình Dương": 4, "Kiếp Sát": 3, "Vong Thần": 3,
         "Cô Thần": 2, "Quả Tú": 2,
     }
     sorted_stars = sorted(stars, key=lambda s: priority.get(s.get("name", ""), 1), reverse=True)
