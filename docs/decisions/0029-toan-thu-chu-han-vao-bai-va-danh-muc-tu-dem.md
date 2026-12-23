@@ -3,7 +3,6 @@
 - **Ngày:** 2026-12-23
 - **Trạng thái:** chờ CEO gộp
 - **Người quyết:** CEO chốt kế hoạch năm đợt; chi tiết đợt 3 do Claude chọn
-- **Số 0026** do nhánh `feat/hoi-dong-ban-han-bai-chay-nen` dùng
 
 ## Bối cảnh
 
