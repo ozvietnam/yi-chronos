@@ -12,6 +12,7 @@ Built 2026-06-10 Phase B.
 """
 from __future__ import annotations
 
+import logging
 import sys
 from pathlib import Path
 
@@ -21,6 +22,8 @@ from engine.tu_vi.cross_school import (
     luan_sao_cung, luan_to_hop_cung, detect_paradigm_warnings, SCHOOL_NAMES
 )
 from engine.tu_vi.viet_names import vi_star, vi_chi, vi_can, vi_palace
+
+_log = logging.getLogger(__name__)
 
 
 def render_per_palace(palace: str, stars: list[str],
@@ -337,7 +340,7 @@ def render_3_layer(la_so: dict) -> dict:
         dv = {**dv, "stars": van_stars, "muon_sao": muon_info}
         van_views = {}
         for star in van_stars:
-            cv = luan_sao_cung(star, "menh", limit_per_school=2)
+            cv = luan_sao_cung(star, "menh", limit_per_school=2, la=la_may, giu_cau_van=True)
             if cv["total_atoms"]:
                 lv = level_at(_vs(star), _vc(dv["chi"]))
                 if lv:
@@ -358,14 +361,14 @@ def render_3_layer(la_so: dict) -> dict:
     try:
         from engine.tu_vi.cach_cuc_named import match_named_cach_cucs, atoms_for_cach_cuc
         for cc in match_named_cach_cucs(la_so):
-            atoms = atoms_for_cach_cuc(cc["slug"], cc["aliases"])
+            atoms = atoms_for_cach_cuc(cc["slug"], cc["aliases"], la=la_may)
             cach_cuc_named.append({
                 "slug": cc["slug"], "ten": cc["ten"], "loai": cc["loai"],
                 "dieu_kien": cc["dieu_kien"], "aliases": cc["aliases"],
                 **atoms,
             })
-    except Exception:
-        pass  # lớp bổ sung — không chặn render chính
+    except Exception:  # lớp bổ sung: không chặn render chính, nhưng phải để lại dấu
+        _log.exception("lỗi lấy cách cục có tên")
 
     # Bộ phụ tinh + THẾ (đồng/giáp/hội/xung chiếu) cho 12 cung — Anh chốt 2026-06-13
     bo_phu_tinh_per_palace = {}
@@ -382,10 +385,10 @@ def render_3_layer(la_so: dict) -> dict:
             if chi == menh_chi:
                 for bo in bos[:5]:
                     a, b = _bo_map[bo["slug"]]
-                    bo.update(atoms_for_bo(a, b))
+                    bo.update(atoms_for_bo(a, b, la=la_may, chi=chi, the=bo["the"]))
             bo_phu_tinh_per_palace[chi] = bos
     except Exception:
-        pass
+        _log.exception("lỗi lấy bộ phụ tinh")
 
     # Compose lớp 3 (per palace cross-school + tổ hợp cung)
     lop_3 = {
