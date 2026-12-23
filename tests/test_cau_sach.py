@@ -250,3 +250,16 @@ def test_khong_con_duong_nap_bai_may_viet_vao_kho():
     assert not (GOC / "engine/tu_vi/wiki_extractor.py").exists()
     for f in (*(GOC / "engine").rglob("*.py"), *(GOC / "api").rglob("*.py"), *(GOC / "scripts").rglob("*.py")):
         assert "extract_phe_menh_to_wiki" not in f.read_text(encoding="utf-8"), f
+
+
+def test_dan_sai_so_trang_thi_bo_cau_ay():
+    """Bài thật ngày 23/12: máy gán câu của Toàn Thư trang 1 cho Trung Châu trang 762."""
+    cau = {"a": [{"loi": "Nếu không xét cái cơ ấy, lại quên sự biến hóa của nó, thì tạo hóa của số còn xa vời lắm.", "han": "", "nguon": "Tử Vi Đẩu Số Toàn Thư, quyển 1, trang 1", "ve": "lời dặn"},
+                 {"loi": "Nếu cung Mệnh có Hỏa Tinh, Linh Tinh thì chủ về tha hương lại là cố hương.", "han": "", "nguon": "Trung Châu, trang 735", "ve": "cung Thiên Di"}],
+           "b": [{"loi": "Vũ Khúc Hóa Kị đồng độ với Hỏa Tinh, Linh Tinh, chủ về bị bạn bè bán đứng.", "han": "", "nguon": "Trung Châu, trang 762", "ve": "cung Nô Bộc"}]}
+    dung = ["Trung Châu (trang 762) cảnh báo Vũ Khúc hóa Kỵ đồng độ Hỏa Tinh, Linh Tinh thì dễ bị bạn bè bán đứng.",
+            "Toàn Thư, trang 1, dặn: không xét cái cơ ấy lại quên sự biến hóa của nó thì còn xa vời.", "Nguyên tắc ở trang 501 là xét cung trước."]
+    sai = ["Trung Châu phái (trang 762) có câu dặn: nếu không xét cái cơ ấy lại quên sự biến hóa của nó thì tạo hóa còn xa vời.",
+           "Trung Châu, trang 999, nói chị nên đi xa."]
+    ra = C.ghep_bai({"a": " ".join([dung[0], sai[0], dung[1], sai[1], dung[2]])}, cau, "phái Trung Châu, tr. 501")["a"]
+    assert all(d in ra for d in dung) and not any(x in ra for x in sai)

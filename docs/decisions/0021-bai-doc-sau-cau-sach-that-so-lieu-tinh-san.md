@@ -28,13 +28,16 @@ Hai điều nữa lộ ra trong lúc thử trên máy chủ thật:
    cách cục và vận đang đi. Phần nào không có câu hợp lá thì để trống. Ba câu dùng chung cho mọi lá chỉ dạy cách đọc, không nói về người xem.
 2. **Câu không chọn không phải câu bị bỏ.** Câu quá nặng, cụt đầu, còn phiên âm, nói về sao khác hay lỗi chữ thì không in đứng một mình;
    chúng vẫn nằm đủ ở mục "Mười hai cung" (ADR-0005).
-3. **Số liệu do mã tính:** bốn trụ, bảng đại vận, năm năm tới, nghĩa của cung và sao. Máy không được tự tính.
-4. **Lưới chặn sau khi viết:** bỏ khối dòng vần, bỏ câu gán lời cho cổ nhân mà không có trong dữ liệu, thay nghĩa tên cung theo bảng cố
-   định. Lọc xong không còn gì, hay thiếu phần, thì báo lỗi để hoàn xu.
+3. **Số liệu do mã tính:** bốn trụ, bảng đại vận, năm năm tới, nghĩa của cung và sao. Máy không được tự tính. Bảng bốn trụ và bảng năm năm
+   tới do **mã in thẳng** ở đầu phần: có bảng rồi máy vẫn chép sai một sao (2026 Bính Ngọ: viết Thái Dương hóa Lộc, đúng là Thiên Đồng).
+   Khối nào chỉ có tên sao mà không có nghĩa thì không đưa vào lời nhắc (khối Chiếu Đởm Kinh trong bài dài đã bỏ vì máy ghép bừa).
+4. **Lưới chặn sau khi viết:** bỏ khối dòng vần, bỏ câu gán lời cho cổ nhân mà không có trong dữ liệu, bỏ câu dẫn sai số trang (bài thử có
+   18 chỗ dẫn trang, một chỗ gán câu của Toàn Thư cho Trung Châu), thay nghĩa tên cung theo bảng cố định. Lọc xong không còn gì, hay thiếu phần, thì báo lỗi để hoàn xu.
 5. **Bài máy viết không phải nguồn.** Gỡ mọi đường nạp ngược; bảng thuật ngữ không còn đưa 177 dòng kia ra. Xoá hẳn khỏi kho: chờ CEO.
 6. **Lời nhắc giữ mình phải do chính lá ấy bật.** Bỏ mẫu Phá Quân; mẫu Xương Khúc đòi Xương hoặc Khúc ở Mệnh; mẫu Cự Môn theo câu có thật
    (quyển 3, trang tệp 191). Còn khoảng 1 trên 10 lá có lời nhắc.
-7. **Bài dài chia ba mẻ viết cùng lúc**, mẻ hỏng được viết lại một lần.
+7. **Bài dài chia ba mẻ viết cùng lúc**, mẻ hỏng được viết lại một lần. Độ dài mỗi phần ghi bằng ký tự (2.000–3.500): bản cũ ghi lẫn "chữ"
+   với "ký tự" nên máy viết gấp đôi và quá giờ. Đo trên máy chủ thật: 158 giây, bản cũ 233 giây.
 
 ## Hệ quả
 

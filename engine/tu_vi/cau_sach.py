@@ -283,14 +283,36 @@ def _dung_nghia_cung(x: str) -> str:
     return _CUNG_NGOAC.sub(thay, x)
 
 
+def _sai_nguon(van: str, trang: dict[str, str], nguon_that: str) -> bool:
+    """Câu có dẫn số trang mà số ấy không có trong dữ liệu, hoặc lời (từ sáu chữ liền) lại là của một trang khác."""
+    so = re.findall(r"(?:trang|tr\.)\s*(\d+)", van, re.I)
+    if not so:
+        return False
+    if any(n not in trang and not re.search(rf"(?<!\d){n}(?!\d)", nguon_that) for n in so):
+        return True
+    chu = _chuan(van).split()
+
+    def dai(loi: str) -> int:               # đoạn dài nhất chép liền từ `loi`
+        return max((j - i for i in range(len(chu)) for j in range(i + 1, len(chu) + 1) if f" {' '.join(chu[i:j])} " in loi), default=0)
+    khac = max((dai(loi) for n, loi in trang.items() if n not in so), default=0)
+    return khac >= 6 and khac > max((dai(trang[n]) for n in so if n in trang), default=0)
+
+
+def _bo_sai_nguon(van: str, trang: dict[str, str], nguon_that: str) -> str:
+    return "\n".join("".join(c for c in _tach_cau(d) if not _sai_nguon(c, trang, nguon_that)).strip() for d in van.split("\n"))
+
+
 def ghep_bai(bai: dict, cau: dict[str, list[dict]], nguon_that: str) -> dict:
     """Mỗi phần = câu sách (mã in) + lời giải (máy viết, đã lọc). Trả {} khi lọc xong không còn chữ nào của lời giải."""
-    ra, con = {}, 0
+    ra, con, trang = {}, 0, {}
+    for c in (c for ds in cau.values() for c in ds or []):
+        for n in re.findall(r"trang (\d+)", c["nguon"]):
+            trang[n] = f"{trang.get(n, '')} {_chuan(c['loi'])} "
     for k, v in bai.items():
         if k.startswith("_") or not isinstance(v, str):
             ra[k] = v
             continue
-        loi = _dung_nghia_cung(loc_bai(v, nguon_that))
+        loi = _dung_nghia_cung(re.sub(r"\n{3,}", "\n\n", _bo_sai_nguon(loc_bai(v, nguon_that), trang, nguon_that)).strip())
         con += len(loi)
         ra[k] = "\n\n".join([*map(in_cau, cau.get(k) or []), loi]).strip()
     return ra if con else {}
