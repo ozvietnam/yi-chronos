@@ -40,6 +40,10 @@ def dk(nguoi):
     "Tài Bạch đứng ở thứ cường, nhưng Phúc Đức cũng cần dẫn đầu.",
     "Hãy ưu tiên gia thếết, công việc và học tập.",
     "Cung này có Thiên Khôc và Thiên Hư.",
+    "Chị dễ được đưa vào vị trí dẫn dắt nhừng không chịu nghe ai.",
+    "Lưu niên 2026 an Mệnh tại Mùi, nên chị để ý chuyện nhà.",
+    "Năm 2026, Thiên Cơ hóa Khoa giúp chị được tiếng.",             # của vận, không phải của năm 2026
+    "Bốn biến hóa chính là Thái Dương hóa Lộc, Vũ Khúc hóa Quyền, Thiên Cơ hóa Khoa và Thái Âm hóa Kỵ.",       # ba của năm sinh, một của vận
 ])
 def test_cau_trai_voi_la_thi_bo(dk, cau):
     assert B.tim_loi(cau, dk), cau
@@ -59,10 +63,16 @@ def test_cau_trai_voi_la_thi_bo(dk, cau):
     "Thất Sát miếu, Vũ Khúc sáng vượng; nếu Tham Lang hãm thì lời sách đã khác.",
     "Chi Dần của ngày xung chi Thân của tháng, hai can Giáp đều hợp Kỷ.",
     "Thân và Tỵ hợp nhưng cũng hình nhau; Giáp với Kỷ hợp.",
+    "Lưu niên 2026 an Mệnh tại Ngọ, nơi có Thất Sát.",
+    "Đại vận 35–44 tuổi đang an Mệnh tại {VAN}, chị nên đi từng bước.",
+    "Trong năm 2026, đại vận vẫn có Thiên Cơ hóa Khoa đỡ chị.",
+    "Năm 2026 có Thiên Đồng hóa Lộc, Liêm Trinh hóa Kỵ, gặp Thái Dương hóa Lộc của năm sinh.",
     "Tám chữ có hai kim, ba mộc, hai hỏa, một thổ.",
     "Chị nên làm một việc thật chắc, mua ít gạo, uống nước lọc, đọc sách, tiếc gì một buổi nghỉ.",
 ])
 def test_cau_dung_thi_giu_nguyen(dk, cau):
+    van = next((v for v in dk.ls["dai_van"] if v["start_age"] == 35), dk.ls["dai_van"][3])
+    cau = cau.replace("35–44", f"{van['start_age']}–{van['end_age']}").replace("{VAN}", B.CHI_VN[van["branch_index"]])
     assert B.tim_loi(cau, dk) == []
     assert B.bo_cau_sai(cau, dk) == cau
 
@@ -75,6 +85,24 @@ def test_cau_khong_neu_nam_thi_theo_nam_vua_noi(dk):
 
 def test_chu_go_hong_quen_mat_thi_sua(dk):
     assert B.bo_cau_sai("Đầu Quân ở Ngọ. Biết thời sế, cần cẩn trọn.", dk) == "Đẩu Quân ở Ngọ. Biết thời thế, cần cẩn trọng."
+
+
+def test_dia_la_la_da_la(dk):
+    """Không có sao nào tên Địa La. Sửa tên rồi mới so chỗ đứng; "Thiên La, Địa Võng" thì để nguyên."""
+    da_la = B.CHI_VN[B.vi_tri(dk.ls)["Đà La"]]
+    assert B.bo_cau_sai(f"Địa La ở {da_la}.", dk) == f"Đà La ở {da_la}."
+    assert B.sua_go_hong("Thiên La, Địa Võng; Thiên Địa La Võng.") == "Thiên La, Địa Võng; Thiên Địa La Võng."
+
+
+def test_menh_cua_van_sai_cho_thi_bao(dk):
+    van = dk.ls["dai_van"][3]
+    khac = B.CHI_VN[(van["branch_index"] + 1) % 12]
+    assert B.tim_loi(f"Đại vận {van['start_age']}–{van['end_age']} tuổi đang an Mệnh tại {khac}.", dk)
+
+
+def test_danh_sach_tieng_viet_du_dung():
+    assert len(B._tieng_viet()) > 4000
+    assert B.chu_vo("Xoay xở, xuề xòa, nháp, tệp, séc, thuở, khuỷu, ngoằn ngoèo, hoà thuận, thuỷ chung.") == []
 
 
 def test_chia_doan_khong_mat_chu():

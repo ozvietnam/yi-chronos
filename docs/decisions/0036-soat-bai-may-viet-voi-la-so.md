@@ -34,7 +34,20 @@ Lời nhắc đã dặn "chép đúng bảng". Dặn không đủ.
 | Câu trái với lá, theo bộ soát cuối cùng | 15 trên 348, gồm cả câu lộ chữ nội bộ | lượt một 2 trên 243; lượt hai 4 trên 417; lượt cuối 0 trên 458 |
 | Câu sách in kèm mỗi bài (120 lá) | 9,0 | 8,56 |
 
-Luật "tiếng không có trong tiếng Việt" chạy trên 90.229 tiếng câu sách đã duyệt: không báo nhầm lần nào.
+Luật "tiếng không có trong tiếng Việt" chạy trên 90.229 tiếng câu sách đã duyệt: báo nhầm một tiếng, và đó là chữ Pháp.
+
+**Lần đo thứ hai (03:05 ngày 24/12).** Phiên "tối ưu / khách mới" đem bộ soát chạy trên một bài khác viết thật trên trang (nam, 14/03/1990 08:30, 406 câu):
+bắt 4 câu thì nhầm 3, và để lọt bốn lỗi. Đã sửa:
+
+- "Đại vận 35–44 an Mệnh tại Dần" là Mệnh của vận, không phải cung Mệnh gốc: nay so với cung của vận hay của năm ấy.
+- Kê từ ba sao đổi tính khác loại trở lên thì phải lấy trọn từ một dòng của bảng; câu chỉ nêu một năm thì sao đổi tính phải là của năm đó (máy từng ghi
+  Tham Lang hóa Lộc cho năm 2026, thật ra là của đại vận).
+- "Địa La" không phải tên sao: đổi thành Đà La trước khi so chỗ đứng.
+- Chữ hỏng mà vẫn đúng luật ghép vần ("nhừng", "cặng"): so với `engine/tu_vi/tieng_viet.txt`, các tiếng gặp ở ít nhất năm cuốn trong 34.142 trang thư viện,
+  thêm chừng hai trăm tiếng đời thường đọc tay.
+
+Chạy lại: 4 câu bị bắt đều sai thật, không câu đúng nào bị bắt. Trên các bài cũ, luật mới còn thấy thêm hai câu trước đây lọt (sao đổi tính năm 2028 lấy
+của năm 2027; "phần lớt chính").
 
 ## Đã cân nhắc và bỏ
 
@@ -43,6 +56,7 @@ Luật "tiếng không có trong tiếng Việt" chạy trên 90.229 tiếng câ
 
 ## Điều chưa làm được
 
-- Bộ soát chỉ bắt điều mã biết chắc. Lời suy diễn, câu lủng củng, gán nhầm tên sách vẫn lọt (ví dụ "mười năm 2026–2030"). Máy viết mạnh hơn sẽ đỡ, cần khoá mới.
+- Bộ soát chỉ bắt điều mã biết chắc. Lời suy diễn, câu lủng củng, gán nhầm tên sách vẫn lọt (ví dụ "mười năm 2026–2030"),
+  cũng như chữ hỏng thành một tiếng có thật ("dòng tiều đền"). Máy viết mạnh hơn sẽ đỡ, cần khoá mới.
 - Bài đã lưu trước bản này không tự viết lại.
 - Mới đọc trên máy dev; sau khi lên máy chủ phải đọc lại một bài trên trang thật.
