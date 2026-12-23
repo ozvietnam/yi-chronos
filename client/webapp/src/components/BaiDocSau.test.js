@@ -25,6 +25,13 @@ describe('BaiDocSau', () => {
     expect(w.el.textContent).toContain('Diễn giải.')
   })
 
+  it('chữ đậm của máy viết hiện đậm, thẻ HTML thì hiện thành chữ', () => {
+    const w = ve('**1. Đại hạn**\nQuãng này <img src=x onerror=alert(1)> nên đi chậm.')
+    expect(w.tat('strong')).toEqual(['1. Đại hạn'])
+    expect(w.tat('img')).toEqual([])
+    expect(w.el.textContent).toContain('<img src=x')
+  })
+
   it('câu không có chữ Hán và bài rỗng đều không vỡ', () => {
     const w = ve('📜 «Cự Môn ở Tý (hoặc Ngọ) là cách tốt.»\n— Trung Châu, trang 535 · nói về cung Mệnh')
     expect(w.tat('.bds-han')).toEqual([])

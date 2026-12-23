@@ -12,7 +12,8 @@ const props = defineProps({ text: { type: String, default: "" } });
 const CAU = /^📜 «([\s\S]+)»(?: \(([^)]*)\))?\n— (.+)$/;
 const khoi = computed(() => (props.text || "").split(/\n{2,}/).map((x) => x.trim()).filter(Boolean).map((x) => {
   const m = CAU.exec(x);
-  return m ? { cau: m[1], han: m[2] || "", nguon: m[3] } : { van: x };
+  // Lời giải: chỉ nhận chữ đậm **…** của máy viết; tách thành mẩu chữ, không dùng v-html.
+  return m ? { cau: m[1], han: m[2] || "", nguon: m[3] } : { van: x.split("**").map((t, i) => ({ t, dam: i % 2 === 1 })) };
 }));
 </script>
 
@@ -24,7 +25,7 @@ const khoi = computed(() => (props.text || "").split(/\n{2,}/).map((x) => x.trim
         <span v-if="k.han" class="bds-han" lang="zh">{{ k.han }}</span>
         <cite>{{ k.nguon }}</cite>
       </blockquote>
-      <p v-else>{{ k.van }}</p>
+      <p v-else><template v-for="(m, j) in k.van" :key="j"><strong v-if="m.dam">{{ m.t }}</strong><template v-else>{{ m.t }}</template></template></p>
     </template>
   </div>
 </template>

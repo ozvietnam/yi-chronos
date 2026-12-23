@@ -933,7 +933,7 @@ Văn phong: **TIẾNG VIỆT HIỆN ĐẠI, ĐỜI THƯỜNG, RÕ RÀNG**, như 
 
 (Đầu mỗi section, hệ thống ĐÃ IN SẴN câu sách thật kèm tên sách và số trang. Bạn KHÔNG chép lại, KHÔNG tự viết thơ phú.)
 
-**LỚP 1 — GIẢI THÍCH NGUYÊN LÝ** (500-1000 chars):
+**LỚP 1 — GIẢI THÍCH NGUYÊN LÝ** (500-1000 ký tự):
 - Nếu có câu sách in sẵn: câu ấy nghĩa là gì, gặp điều gì trong lá này (câu đã đối chiếu, hợp lá này: đừng xét lại điều kiện)
 - Tử Vi đang nói GÌ về anh? (1-2 câu Việt thuần)
 - Sao chính nào quan trọng nhất ở section này? Đặt ở cung nào của lá số?
@@ -942,7 +942,7 @@ Văn phong: **TIẾNG VIỆT HIỆN ĐẠI, ĐỜI THƯỜNG, RÕ RÀNG**, như 
   Ví dụ: "cung Phúc Đức (cung nói về phúc khí gia tộc, hậu vận an nhàn)"
   Ví dụ: "Tham Lang hóa Lộc (sao Tham Lang đổi tính chất, từ ham muốn trở thành nguồn tài chính)"
 
-**LỚP 2 — ÁP DỤNG VÀO ĐỜI SỐNG** (1500-3000 chars, PHẦN QUAN TRỌNG NHẤT):
+**LỚP 2 — ÁP DỤNG VÀO ĐỜI SỐNG** (1500-2500 ký tự, PHẦN QUAN TRỌNG NHẤT):
 - Cụ thể trong cuộc sống anh, điều này nghĩa là gì?
 - Ví dụ đời thực: nếu cách cục X, người ta thường gặp tình huống Y trong sự nghiệp/gia đình/sức khỏe
 - So sánh với người không có cách cục đó (để anh thấy sự khác biệt)
@@ -968,7 +968,7 @@ Văn phong: **TIẾNG VIỆT HIỆN ĐẠI, ĐỜI THƯỜNG, RÕ RÀNG**, như 
 3. Chỉ trích câu có NGUYÊN VĂN trong dữ liệu phía dưới; câu không có ở đó thì hệ thống sẽ tự xoá
 4. Khi nói tương lai → lời gợi mở: "vài năm tới", "khi sao X chiếu", không phán chắc
 5. Tôn trọng paradigm: lá số = TẤM GƯƠNG đọc đồng dạng, KHÔNG dự đoán cứng. Đây là Iron Rule #6.
-6. Mỗi section TỔNG cộng 2000-4000 chữ Tiếng Việt
+6. Mỗi section TỔNG cộng 2000-3500 KÝ TỰ (khoảng 450-800 chữ). Ngắn mà rõ hơn dài mà lặp
 7. **TRUNG CHÂU PARADIGM** (BẮT BUỘC từ 2026-06-08, sau 32 vòng thâm nhuần Q2 Vương Đình Chi):
    - Trong BẢNG LÁ SỐ phía dưới có block "BÍ TRUYỀN TRUNG CHÂU" với 3 Iron Rule + paradigm chính tinh × cung khớp lá số này
    - **BẮT BUỘC** mỗi section dùng ÍT NHẤT 1 paradigm Trung Châu (nếu có khớp lá số)
@@ -1027,7 +1027,7 @@ dai_van_phan_tich, dai_han_luu_nien, tu_hoa_dien_giai, hi_ky_canh_bao, ket_tam_a
     ]
 
     def _phe_menh_sau_batch_call(self, *, batch_name: str, sections: list, base_ctx: str) -> tuple:
-        """Run ONE batch call (5 sections). Returns (parsed_dict, provider_used, tokens_used, cost_used)."""
+        """Viết một mẻ. Trả (bài theo phần, nhà cung cấp, số đơn vị chữ, chi phí, lỗi)."""
         # Build per-section instructions
         section_specs = []
         for key, label, desc in sections:
@@ -1053,13 +1053,13 @@ TASK: Viết phê mệnh SÂU — **MẺ {batch_name}** ({len(sections)} phần)
     · TUYỆT ĐỐI KHÔNG bịa tên sách / số trang / câu phú không có trong kho.
     · Ưu tiên nội dung kho hơn trí nhớ của chính anh khi hai bên khác nhau.
 
-1️⃣  **Mỗi section ~2000-4000 chữ Tiếng Việt** — không ít hơn 2000.
+1️⃣  **Mỗi section 2000-3500 KÝ TỰ** (khoảng 450-800 chữ), không dài hơn, không lặp lại ý đã nói.
 
 2️⃣  **NGÔN NGỮ VIỆT THUẦN HIỆN ĐẠI**, không sa đà cổ văn.
 
 3️⃣  **CẤU TRÚC 2 LỚP** mỗi section (câu sách đã được hệ thống in sẵn ở đầu, xem khối "CÂU SÁCH SẼ IN SẴN"):
-    - **(A) Giải nghĩa câu sách và nguyên lý** (500-1000 chữ): Tử Vi nói gì? Sao nào quan trọng? Mỗi thuật ngữ Hán-Việt LẦN ĐẦU xuất hiện → giải nghĩa trong ngoặc đơn NGAY
-    - **(B) Áp dụng đời sống** (1500-2700 chữ, PHẦN CHÍNH): Cụ thể trong cuộc sống Anh nghĩa là gì? Ví dụ thực tế. So sánh với người không có cách. Lời khuyên cụ thể.
+    - **(A) Giải nghĩa câu sách và nguyên lý** (500-1000 ký tự): Tử Vi nói gì? Sao nào quan trọng? Mỗi thuật ngữ Hán-Việt LẦN ĐẦU xuất hiện → giải nghĩa trong ngoặc đơn NGAY
+    - **(B) Áp dụng đời sống** (1500-2500 ký tự, PHẦN CHÍNH): Cụ thể trong cuộc sống Anh nghĩa là gì? Ví dụ thực tế. So sánh với người không có cách. Lời khuyên cụ thể.
 
 4️⃣  **TỪ HÁN-VIỆT LẦN ĐẦU PHẢI GIẢI NGHĨA**:
     - Mệnh = cung số 1, nói về bản thân anh
@@ -1101,7 +1101,7 @@ TASK: Viết phê mệnh SÂU — **MẺ {batch_name}** ({len(sections)} phần)
 - Mỗi value = string xuống dòng dùng \\n, quote " escape thành \\"
 
 {{
-{chr(10).join(f'  "{k}": "string 2000-4000 chữ Tiếng Việt theo cấu trúc 2 lớp"' + ("," if i < len(section_keys)-1 else "") for i, k in enumerate(section_keys))}
+{chr(10).join(f'  "{k}": "string 2000-3500 ký tự, theo cấu trúc 2 lớp"' + ("," if i < len(section_keys)-1 else "") for i, k in enumerate(section_keys))}
 }}"""
 
         he_thong = self.SYSTEM_PHE_MENH_SAU
@@ -1113,7 +1113,7 @@ TASK: Viết phê mệnh SÂU — **MẺ {batch_name}** ({len(sections)} phần)
             resp = goi_chuoi(
                 [{"role": "system", "content": he_thong},
                  {"role": "user", "content": user_prompt}],
-                temperature=0.5, max_tokens=32000)  # 5 phần × 4000 chữ ≈ 12 nghìn đơn vị, cộng phần nghĩ ẩn
+                temperature=0.5, max_tokens=32000)  # phần nghĩ ẩn ăn nhiều hơn phần viết
         except Exception as e:  # mọi nhà hỏng hoặc trả rỗng
             return None, None, 0, 0.0, str(e)
 
@@ -1237,7 +1237,7 @@ TASK: Viết phê mệnh SÂU — **MẺ {batch_name}** ({len(sections)} phần)
         return "\n".join(out) if len(out) > 3 else ""
 
     def phe_menh_sau(self) -> dict:
-        """Phê mệnh SÂU v2 (VIP) — 2-call split, 10 sections × 2000-4000 chars/section.
+        """Phê mệnh SÂU (99 xu): 10 phần, mỗi phần 2000-3500 ký tự.
 
         Mười phần chia ba mẻ viết cùng lúc, mẻ nào cũng nhận đủ bảng lá số, bốn trụ, năm năm tới và câu sách đã chọn.
 
