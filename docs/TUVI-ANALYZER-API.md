@@ -88,19 +88,9 @@ GET /api/tu-vi/analyze/{person_key}/{kind}
 
 `{kind}` ∈ `cach_cuc | dai_van | luu_nien | luu_nguyet | synastry | phu_match | phu_reading`
 
-### Legacy (founder-only — vẫn giữ để Vue panels cũ chạy được)
+### Cổng riêng của chủ trang
 
-| Path | Tương đương generic |
-|---|---|
-| `GET /api/yi-publishing/dai-van/founder` | `GET /api/tu-vi/analyze/_founder/dai_van` |
-| `GET /api/yi-publishing/luu-nien/founder` | `GET /api/tu-vi/analyze/_founder/luu_nien` |
-| `GET /api/yi-publishing/luu-nguyet-2026/founder` | `GET /api/tu-vi/analyze/_founder/luu_nguyet` |
-| `GET /api/yi-publishing/phu/founder-reading` | `GET /api/tu-vi/analyze/_founder/phu_reading` |
-| `GET /api/yi-publishing/anh-deep-analysis` | `GET /api/tu-vi/analyze/_founder/deep_analysis` |
-
-Tất cả legacy endpoints **đã refactor đọc cache mới** (`analysis_cache/_founder/<kind>.json`)
-với fallback sang đường cũ nếu chưa migrate. Nghĩa là `DaiVanPanel.vue`, `LuuNienPanel.vue`
-chạy bình thường, không cần đổi gì.
+Đã bỏ 23/12/2026 vì không màn hình nào gọi ([ADR-0032](decisions/0032-goc-tu-hoa-va-don-ma-tu-vi.md)). Dùng `GET /api/tu-vi/analyze/_founder/{kind}`.
 
 ---
 

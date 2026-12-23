@@ -424,6 +424,10 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-23 🎓 ĐI THỬ NHƯ NGƯỜI MỚI (ADR-0031)**: 21 tài khoản mà 90 ngày chỉ 2 người đăng nhập. Vào trang thật như khách lạ mới thấy: không có chỗ nhập ngày sinh, bấm đâu cũng gặp "HTTP 401", báo cáo miễn phí "30 trang" có ba trên mười mục luôn rỗng. Bài học: (1) mỗi đợt lớn phải đi hết đường của khách CHƯA có tài khoản, trên điện thoại, và chụp hình mà xem; (2) `except: pass` quanh một phép tính là mục rỗng vĩnh viễn, test phải đòi mọi mục có nội dung ở nhiều ngày sinh, và nam phải khác nữ; (3) sách có ví dụ làm trọn thì chép nguyên ví dụ thành test: đại vận Hà Lạc khởi sai hào ở 310 trên 400 lá mà 27 test cũ vẫn xanh, vì test chép lại luật sai của mã; (4) đo xong mới ghi số vào sổ.
 
+- **2026-12-23 🎓 TÁC GIẢ ĐÃ SOẠN SẴN THÌ CHÉP THÀNH BẢNG, ĐỪNG NHỜ MÁY TÁCH (ADR-0030)**: sáu cuốn, 2.165 dòng "cung, sao, thế, lời, trang". Bài học: (1) câu tự nói rõ nó hiện vì thế sao nào thì khách tin và mình kiểm được; (2) trước khi đọc cuốn thứ hai, dò xem nó có chép cuốn thứ nhất không: chép nhau thì tính một nguồn; (3) bản quét hỏng thì ghi "rút gọn", chỗ không đọc nổi để trống.
+
+- **2026-12-23 🎓 MÃ KHÔNG AI GỌI VẪN CÓ THỂ TRẢ LỜI SAI (ADR-0032)**: soát 26 cổng mồ côi mới thấy một cổng trả lá gõ tay sai, đang làm đường lùi cho trang luận. Bài học: (1) có test buộc cổng nào cũng có người gọi, hoặc ghi lý do giữ; (2) gộp nhiều đời máy thì chạy bản cũ và bản mới trên vài trăm lá, cùng hạt ngẫu nhiên, đòi giống hệt; (3) tách giao diện thì so từng phần tử và từng thuộc tính hiển thị của hai bản: nhờ vậy lộ lỗi bài của người trước nằm dưới lá người sau; (4) danh sách phải học thuộc ("người năm X ở cung Y") thì hỏi nó được TÍNH từ gì; (5) sách nói "chỉ có một cách" thì cho máy đếm hết các cách: có bốn cách khác còn hợp luật hơn; (6) phiên khác cũng đang lấy số quyết định: xem nhánh chính trước khi đặt số.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới

@@ -137,8 +137,7 @@ Response trả `auto_pipeline_started: true` → frontend hiển thị banner "�
 
 - `POST /api/tu-vi/analyze/{kind}` — `_resolve_person_from_request` set `user_id` từ `get_current_user(request)`
 - `GET /api/tu-vi/analyze/{person_key}/{kind}` — `_cache_load(person_key, kind, uid)`
-- `POST /api/tu-vi/run-all/{person_key}` — Person có user_id
-- `GET /api/tu-vi/report-pdf/{person_key}` — `generate_pdf(person_key, user_id=uid)`
+- `run-all` và `report-pdf` đã bỏ 23/12/2026 vì không màn hình nào gọi ([ADR-0032](decisions/0032-goc-tu-hoa-va-don-ma-tu-vi.md))
 
 ---
 

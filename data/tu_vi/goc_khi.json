@@ -716,7 +716,7 @@
     {"cung": "dien_trach", "y": "nhà cửa hay đổi, khó giữ", "bac": "suy", "ly": "lửa đặt vào nhà cửa thì nhà cửa khó yên"},
     {"cung": "tai_bach", "y": "tiền đến bất ngờ, nhanh", "bac": "suy", "ly": "lửa bốc nhanh; đặt vào tiền bạc thì đến nhanh"},
     {"cung": "tai_bach", "y": "tiền vào rồi ra, khó giữ", "bac": "suy", "ly": "lửa bốc nhanh, tàn cũng nhanh"},
-    {"cung": "thien_di", "y": "ra ngoài nhiều việc, bôn ba", "bac": "sach", "loi": "Tăng đạo phần nhiều trôi dạt", "trang": 42},
+    {"cung": "thien_di", "y": "ra ngoài nhiều việc, bôn ba", "bac": "suy", "ly": "Lửa bốc thì không đứng yên; đặt vào cung ra ngoài thì hay phải đi"},
     {"cung": "quan_loc", "y": "công danh trắc trở, lên xuống", "bac": "sach", "loi": "từ trung niên về sau mới hưng", "trang": 42}
    ]
   },
@@ -731,7 +731,7 @@
    "dan": [
     {"cung": "phu_mau", "y": "khó gần hoặc xa cha mẹ sớm", "bac": "sach", "loi": "Cô đơn lại bỏ tổ", "trang": 43},
     {"cung": "dien_trach", "y": "nhà cửa hay đổi, khó giữ", "bac": "sach", "loi": "Cô đơn lại bỏ tổ", "trang": 43, "ly": "bỏ tổ là rời nhà đất ông cha"},
-    {"cung": "thien_di", "y": "ra ngoài nhiều việc, bôn ba", "bac": "sach", "loi": "Tăng đạo phần nhiều trôi dạt", "trang": 43}
+    {"cung": "thien_di", "y": "ra ngoài nhiều việc, bôn ba", "bac": "suy", "ly": "Nóng ngầm thì khó ngồi yên; đặt vào cung ra ngoài thì hay phải đi"}
    ]
   },
   "dia_khong": {
