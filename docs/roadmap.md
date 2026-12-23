@@ -42,7 +42,11 @@
   - [x] Mỗi cung mở đầu bằng "Các sách gặp nhau, và chỗ nói khác" (bảng 1.008 mệnh đề đọc tay), nối bộ Nguyệt Đồ (139 trên 180 ý)
         ([ADR-0019](decisions/0019-tu-vi-dong-dang-giua-cac-sach-va-nguyet-do.md)). PR #101 đã gộp và lên máy chủ 23/12
   - [x] **Tìm nguyên lý gốc** (CEO giao 23/12): mỗi sao một chữ, 14 sao trên hai vòng cứng, 144 khuôn; bảng 141 lối dẫn, mục "Vì sao" trong bài
-        ([ADR-0020](decisions/0020-tu-vi-nguyen-ly-goc-khi-va-khung-sao.md), [vòng 5](design/NGUYEN-LY-GOC-vong-5-tu-vi.md)). Nhánh `feat/tu-vi-nguyen-ly-goc`, chờ CEO gộp
+        ([ADR-0020](decisions/0020-tu-vi-nguyen-ly-goc-khi-va-khung-sao.md), [vòng 5](design/NGUYEN-LY-GOC-vong-5-tu-vi.md)). PR #102, đã gộp và lên máy chủ 23/12
+  - [ ] **Dọn sạch mảng Tử Vi** (CEO giao 23/12): [kế hoạch năm đợt](design/KE-HOACH-DON-SACH-TU-VI-2026-12-23.md), CEO chốt 23/12
+    - [ ] Đợt 1, cửa vào bài luận ([ADR-0022](decisions/0022-tu-vi-cua-vao-bai-luan.md)): mã xong ở nhánh `feat/tu-vi-dot-1-cua-bai-luan`, **chờ CEO gộp**; trước khi mã lên
+          máy chủ phải chạy `scripts/ghim_nguon.py --tra-lai` trên kho máy chủ
+    - [ ] Đợt 2 sổ luật gốc · Đợt 3 dọn kho và thư viện · Đợt 4 sách đọc tiếp · Đợt 5 nguyên lý gốc và dọn mã
   - [ ] Đọc kỹ 56 ý nhiều sách cùng nói mà chưa dẫn được từ chữ của sao, bắt đầu từ cung Phu Thê; rồi tới gốc của Tứ Hóa
   - [x] Chép hình độ sáng của Toàn Thư (quyển 2, trang in 87) thành `data/tu_vi/do_sang_toan_thu_zh.json`, có test tự
         kiểm: bảng đang dùng chỉ giống hình 66 ô, khác 95 ô

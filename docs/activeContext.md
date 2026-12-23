@@ -4,6 +4,15 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23 (tối): dọn sạch Tử Vi, đợt 1 — ADR-0022
+- **CEO giao:** "Chốt kết hoạch 5 đợt. Triển khai luôn." ([kế hoạch](design/KE-HOACH-DON-SACH-TU-VI-2026-12-23.md))
+- **Xong mã đợt 1** ở nhánh `feat/tu-vi-dot-1-cua-bai-luan`: ý đã loại không vào bài; 555 câu «Toàn Thư» bị loại oan được trả lại; 411 ý đã duyệt được
+  mở cửa theo mục sách Trung Châu; nhãn "Diễn giải" đứng cạnh câu. **Chờ CEO gộp.**
+- **Thứ tự khi lên máy chủ:** sao lưu kho → `ghim_nguon.py --tra-lai data/tu_vi/y_tra_lai_toan_thu.json --lo toan_thu_loai_oan-20261223` → chép
+  `data/tu_vi/*.json` mới → đẩy mã. Làm y như vậy với kho máy phát triển.
+- **Điều đáng nhớ:** 21.685 ý "đã duyệt" phần lớn là mẩu câu đọc riêng không hiểu; đừng lấy con số ấy làm đích.
+- **Việc kế:** đợt 2, sổ luật gốc cho phép an sao và các bảng.
+
 ## Phiên 2026-12-23 (tối): bài đọc sâu dẫn câu sách thật — ADR-0021
 - **CEO duyệt** ba việc. Hai việc kho đã xong: Toàn Thư quyển 2 lên máy chủ (126 trang, 2.799 ý, trùng dấu vân với máy phát triển); 6.998 ý
   phiên âm hạ về "cần soát lại" (lô `phien_am-20261223`, `scripts/ghim_nguon.py --ha-sach`). Sao lưu máy chủ:

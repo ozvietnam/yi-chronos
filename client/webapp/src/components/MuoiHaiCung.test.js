@@ -4,7 +4,7 @@ import MuoiHaiCung from './MuoiHaiCung.vue'
 
 const cau = (i, them = {}) => ({
   loi: `Lời thường số ${i}.`, nguyen_van: `Nguyên văn ${i}`, nguon: [`Trung Châu, trang ${i}`], sao: 'Thiên Tướng',
-  rieng: false, chua_chac: '', la_loi_sach: true, atom_id: i, ...them,
+  rieng: false, chua_chac: '', nhan: '', atom_id: i, ...them,
 })
 const cung = (them = {}) => ({
   cung: 'menh', ten: 'Mệnh', noi_ve: 'tính cách', sao: ['Thiên Tướng'], muon_sao: false, nhac: '', hien: 5,
@@ -46,10 +46,12 @@ describe('Mười hai cung', () => {
 
   it('câu để riêng có nói lý do, câu chưa chắc có ghi chú, câu riêng của lá có nhãn', () => {
     const { el } = dung([cung({
-      cau: [cau(1, { rieng: true }), cau(2, { chua_chac: 'thiếu một sao' })],
-      khac: [{ vi: 'benh_nang', nguyen_van: 'Lời cổ về bệnh nặng', nguon: 'Hàm Số, trang 9', atom_id: 9 }],
+      cau: [cau(1, { rieng: true, nhan: 'Diễn giải' }), cau(2, { chua_chac: 'thiếu một sao' })],
+      khac: [{ vi: 'benh_nang', nguyen_van: 'Lời cổ về bệnh nặng', nguon: 'Hàm Số, trang 9', nhan: 'Chưa đối chiếu được với trang sách', atom_id: 9 }],
     })])
     expect(el.textContent).toContain('đúng thế sao của lá này')
+    const nhan = [...el.querySelectorAll('.mhc-nhan')].map(x => [x.textContent, x.closest('li, blockquote').tagName])
+    expect(nhan).toEqual([['Diễn giải', 'LI'], ['Chưa đối chiếu được với trang sách', 'BLOCKQUOTE']])
     expect(el.textContent).toContain('Máy chưa chắc câu này hợp lá: thiếu một sao')
     expect(el.textContent).toContain('không phải chẩn đoán')
     expect(el.textContent).toContain('Lời cổ về bệnh nặng')

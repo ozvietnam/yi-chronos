@@ -412,6 +412,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-23 🎓 LỜI NHẮC ĐÒI THỨ KHÔNG CÓ DỮ LIỆU THÌ MÁY PHẢI BỊA (ADR-0021)**: thơ giả cổ trong bài đọc sâu chỉ là ngọn. Lời nhắc đòi "phú thi", đòi bốn trụ, đòi năm năm tới mà không đưa bảng, nên máy chế thơ, bịa ba trên bốn trụ Bát Tự, xếp sai năm, trong bài khách trả 99 xu. Bài học: (1) mỗi phần lời nhắc đòi phải chỉ ra được dòng dữ liệu tương ứng, mã tính sẵn thì đừng để máy tính; (2) mã chọn và in câu sách, máy chỉ giải nghĩa; (3) lời cảnh báo cũng phải đo trên nhiều lá: một câu nhắc về mắt đã hiện cho 100% khách, vì chỉ hỏi "sao ấy có trên lá không" mà lá nào cũng có; (4) bài máy viết không được nạp ngược vào kho tri thức; (5) phải ĐỌC trọn bài thật với nhiều ngày sinh giả, test xanh không thấy được các lỗi này.
 
+- **2026-12-23 🎓 "ĐÃ DUYỆT" CHƯA CHẮC DÙNG ĐƯỢC, "ĐÃ LOẠI" CHƯA CHẮC SAI (ADR-0022)**: 21.685 ý đã duyệt đứng ngoài bài luận nghe như kho báu bỏ quên; soát ra chỉ 411 câu đọc riêng mà hiểu và chưa có sẵn. Ngược lại 555 câu Toàn Thư mang dấu loại thì đúng là lời sách. Bài học: (1) dấu duyệt trả lời một câu hỏi, phải biết đó là câu hỏi nào ("câu có trong sách" khác "khách đọc hiểu"); (2) mục lục do tác giả chia là thẻ tốt nhất, hơn thẻ máy gắn; (3) đọc câu trong danh sách chưa đủ, phải đọc nó NGAY TRÊN LÁ khách: lỗi "cặp sao" chỉ lộ ở đó; (4) thêm câu mới có thể đẩy câu cũ khỏi giới hạn, nên đo cả thứ bị mất.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới
