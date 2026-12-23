@@ -68,7 +68,7 @@
   - [x] Ba bộ đã tách ý mà chưa tới bài luận: đã soát, **không nối bản hiện có**. Toàn Thư bản Hán chỉ thêm 111 câu dùng được
         và chưa có nghĩa Việt; Tường Tế là bản dịch máy hỏng; Nguyệt Đồ: CEO cho nối 23/12 (ADR-0019)
   - [ ] Gộp 12 mục trùng trong danh mục sách (việc của phiên đọc sách)
-  - [ ] **Chờ CEO:** đăng nhập lại Tailscale trên máy chủ (từ 18/12 mỗi lần gộp phải deploy tay)
+  - [x] Bỏ hẳn Tailscale khỏi dự án (CEO 23/12), không cần đăng nhập lại: [ADR-0026](decisions/0026-bo-tailscale-khoi-buoc-dua-len-may-chu.md)
 - [ ] **Đọc «Tử Vi Đẩu Số Toàn Thư» từ chữ Hán** ([ADR-0015](decisions/0015-tu-vi-cach-cuc-theo-dieu-kien-sach-va-bai-luu-khong-dung-chung.md),
       nhật ký [quyển 1](design/tu-vi-toan-thu-quyen-1-tu-chu-han.md) · [quyển 2](design/tu-vi-toan-thu-quyen-2-tu-chu-han.md)); quyển 1 đã gộp
       (PR #97, 23/12):
@@ -85,14 +85,12 @@
   - [ ] Quyển 3, 4 (trang tệp 143 trở đi)
   - [x] Quyển 2 đã lên kho máy chủ; 6.998 ý tách từ bản phiên âm đã về "cần soát lại" ở cả hai kho (CEO duyệt 23/12). Khôi phục:
         `scripts/ghim_nguon.py --khoi-phuc phien_am-20261223`
-  - [ ] **Chờ CEO:** ý "cần soát lại" vẫn được hội đồng dẫn (bộ tìm chỉ bỏ ý bị bác). Đề xuất ưu tiên bản dịch từ chữ Hán
-- [ ] **Bài đọc sâu dẫn câu sách thật** ([ADR-0021](decisions/0021-bai-doc-sau-cau-sach-that-so-lieu-tinh-san.md)), nhánh
-      `feat/doc-sau-cau-sach-that`:
-  - [x] Mã chọn câu sách có trang, máy viết chỉ giải nghĩa; lưới chặn thơ và lời trích bịa
-  - [x] Bốn trụ, đại vận, năm năm tới do mã tính (trước đây máy tự chế)
-  - [x] Lời nhắc giữ mình chỉ bật khi lá có đúng điều sách nói (trước đây 100% khách bị nhắc về mắt)
-  - [ ] **Chờ CEO:** gộp PR; xoá 177 dòng máy chế khỏi kho khái niệm trên máy chủ (127 dòng ở máy phát triển)
-  - [ ] Bốn bài đọc sâu khác (luận cung, Chiếu Đởm, vận năm, vận tháng) soát cùng cách: lời nhắc đòi gì thì phải có dữ liệu ấy
+  - [x] Hội đồng ưu tiên bản dịch từ chữ Hán, ý phiên âm xếp sau (CEO duyệt 23/12): xem ADR-0023
+- [x] **Bài đọc sâu dẫn câu sách thật** ([ADR-0021](decisions/0021-bai-doc-sau-cau-sach-that-so-lieu-tinh-san.md)): PR #103 đã gộp, đã lên máy chủ 23/12;
+      dòng máy chế trong kho đã xoá. Còn lại: soát các bài luận khác (luận cung, Chiếu Đởm, vận năm, vận tháng) theo cùng bảng
+- [ ] **Hội đồng ưu tiên bản dịch từ chữ Hán, tìm đúng chuyện đang hỏi** ([ADR-0023](decisions/0023-hoi-dong-uu-tien-ban-dich-tu-chu-han.md)): 42 câu hỏi mẫu,
+      ý phiên âm 12 → 0, bản chữ Hán 0 → 32. Nhánh `feat/hoi-dong-ban-han-bai-chay-nen`, chờ CEO gộp
+- [ ] **Bài 99 xu viết ở nền** ([ADR-0024](decisions/0024-bai-doc-sau-viet-o-nen.md)): khách đóng trang được, viết xong mới trừ xu. Cùng nhánh, chờ CEO gộp
 - [ ] **Nâng cấp kho tri thức theo bài học hs-code-api** ([ADR-0004](decisions/0004-nang-cap-tri-thuc-ghim-nguon.md),
       kế hoạch `docs/design/NANG-CAP-TRI-THUC-2026-12-18.md`). Đi đúng thứ tự, đạt cổng mới sang bước sau:
   - [x] GĐ 1 — Ghim nguồn (PR #82, deploy + đồng bộ máy chủ 20/12: `atom_ghim` 67.503 ý, sổ hạ dấu 3.423 ý,
@@ -179,10 +177,10 @@
 - [ ] Chờ CEO quyết các việc trong `docs/design/TOI-UU-2026-12-04.md` mục 5 (16 việc)
 
 ## ⏭️ Sắp tới (theo thứ tự ưu tiên)
-1. [ ] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — **chờ CEO**
+1. [x] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — CEO đồng ý 23/12, [ADR-0027](decisions/0027-kho-chinh-nam-trong-o-luu-ben.md)
 2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**
 3. [ ] Nhập khoá Resend qua ⚙️ Cài đặt để thư đặt lại mật khẩu tới được người dùng — **CEO làm**
-4. [ ] Đăng nhập lại Tailscale trên máy chủ (bước deploy CI qua Tailscale hỏng từ 20/12: "Logged out"; tạm đẩy tay
+4. [x] (Bỏ, xem ADR-0026) Đăng nhập lại Tailscale trên máy chủ (bước deploy CI qua Tailscale hỏng từ 20/12: "Logged out"; tạm đẩy tay
        bằng SSH công khai) — **chờ CEO**
 5. [ ] Dán lại khoá Gemini (sai) + DeepSeek (khoá giữ chỗ) qua ⚙️ Cài đặt — chuỗi soạn rẻ đang chỉ còn MiniMax — **CEO làm**
 6. [ ] Gỡ 3 cron Mac đang chạy hụt mỗi đêm (macOS chặn đọc Desktop); dời việc còn cần lên máy chủ — **chờ CEO**

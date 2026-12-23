@@ -55,6 +55,7 @@ def as_owner(monkeypatch):
         "display_name": "Founder",
     }
     import api.auth as auth
+    import api.main  # noqa: F401  # nạp trang TRƯỚC khi thay hàm: nạp sau thì api/admin.py giữ luôn hàm giả, mọi test sau thành chủ trang
 
     monkeypatch.setattr(auth, "get_current_user", lambda request: owner, raising=True)
     monkeypatch.setattr(auth, "require_user", lambda request: owner, raising=True)

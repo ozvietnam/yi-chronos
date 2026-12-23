@@ -17,6 +17,7 @@ Fallback: nếu không có OpenAI key → BM25-like FTS5 only.
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import sys
 from dataclasses import dataclass, field
@@ -30,6 +31,38 @@ if str(PROJECT_ROOT) not in sys.path:
 DB_PATH = PROJECT_ROOT / "data" / "yi_wiki" / "wiki.sqlite3"
 
 from engine.atomization.ghim import sql_ghim, thong_tin_ghim  # noqa: E402
+
+# Ý tách từ bản PHIÊN ÂM Hán Việt của Toàn Thư (chưa dịch, nhiều câu hiểu ngược). CEO duyệt 23/12/2026: hạ về "cần soát lại", và khi
+# tìm thì xếp sau mọi sách khác. Bản dịch từ chữ Hán của cùng bộ sách là cuốn `tu-vi-toan-thu-han`.
+SACH_PHIEN_AM = ("tuvidauso-zh-q1q3q4",)
+SACH_BAN_HAN = "tu-vi-toan-thu-han"
+_XEP_SAU = "(c.book_corpus_id IN (" + ",".join(f"'{b}'" for b in SACH_PHIEN_AM) + "))"
+
+# Chuyện đang hỏi → chữ sách hay dùng. Trước 23/12 phần tìm chỉ nhìn tên sao: hỏi tính cách hay hỏi tiền bạc đều ra cùng một bộ câu.
+CHU_DE = {
+    "menh": ("cung Mệnh", "thủ Mệnh", "ở Mệnh", "tính cách", "tính tình"),
+    "quan_loc": ("Quan Lộc", "sự nghiệp", "công danh", "nghề nghiệp", "công việc", "đổi việc", "thăng chức"),
+    "tai_bach": ("Tài Bạch", "tiền bạc", "tiền tài", "tài lộc", "làm ăn", "kinh doanh", "giàu có"),
+    "phu_the": ("Phu Thê", "hôn nhân", "vợ chồng", "tình duyên", "kết hôn", "lấy vợ", "lấy chồng"),
+    "tu_tuc": ("Tử Tức", "Tử Nữ", "con cái", "sinh con"),
+    "tat_ach": ("Tật Ách", "sức khỏe", "bệnh tật"),
+    "thien_di": ("Thiên Di", "đi xa", "xuất ngoại", "ra ngoài", "xa quê", "nước ngoài"),
+    "no_boc": ("Nô Bộc", "Giao Hữu", "bạn bè", "cấp dưới", "đồng nghiệp"),
+    "dien_trach": ("Điền Trạch", "nhà cửa", "nhà đất", "mua nhà", "đất đai"),
+    "phuc_duc": ("Phúc Đức", "phúc phần"),
+    "phu_mau": ("Phụ Mẫu", "cha mẹ", "bố mẹ"),
+    "huynh_de": ("Huynh Đệ", "anh em", "chị em"),
+}
+
+
+def chu_de_cua(query: str) -> list[str]:
+    """Các chữ để tìm theo chuyện đang hỏi; [] khi câu hỏi không nêu chuyện nào."""
+    q = f" {query.lower()} "
+    return [t for ds in CHU_DE.values() if any(re.search(rf"(?<!\w){re.escape(t.lower())}(?!\w)", q) for t in ds) for t in ds]
+
+
+def _cum(terms) -> str:
+    return " OR ".join(f'"{c}"' for t in terms if (c := t.replace('"', " ").strip()))
 
 
 def _truong_ghim(r) -> dict[str, Any]:
@@ -133,17 +166,54 @@ class ChunkAtomRetriever:
             terms = expand_search_terms(query)
         except Exception:
             terms = [query]
-        if len(terms) > 1:
-            # Mỗi term là 1 phrase (giữ nguyên cụm "Đế tinh"), strip quote nội bộ
-            phrases = []
-            for t in terms[:12]:
-                clean = t.replace('"', " ").strip()
-                if clean:
-                    phrases.append(f'"{clean}"')
-            safe_query = " OR ".join(phrases) if phrases else self._sanitize_fts_query(query)
-        else:
-            # Sanitize query — FTS5 cần escape special chars
-            safe_query = self._sanitize_fts_query(query)
+        # Mỗi term là 1 phrase (giữ nguyên cụm "Đế tinh"); câu không nhắc sao nào thì tìm theo từng chữ.
+        rong = _cum(terms[:12]) if len(terms) > 1 else self._sanitize_fts_query(query)
+        chu_de = chu_de_cua(query) if len(terms) > 1 or "vi" in (school or "") else []
+        if not chu_de:
+            return self._tim_fts(rong, query, k, school, require_commentary)
+        # Đúng sao và đúng chuyện đang hỏi trước; thiếu mới lấy thêm câu chỉ đúng sao.
+        hep = f"({_cum(terms[1:12])}) AND ({_cum(chu_de)})" if len(terms) > 1 else _cum(chu_de)
+        ra = self._tim_fts(hep, query, k, school, require_commentary)
+        if sum(a.source_book not in SACH_PHIEN_AM for a in ra) < k:
+            co = {a.atom_id for a in ra}
+            ra += [a for a in self._tim_fts(rong, query, k + len(ra), school, require_commentary) if a.atom_id not in co]
+            ra.sort(key=lambda a: a.source_book in SACH_PHIEN_AM)
+        return ra[:k]
+
+    def tim_ban_han(self, query: str, limit: int = 1) -> list[AtomRetrievalInfo]:
+        """Đoạn của bản dịch từ chữ Hán nói đúng sao và đúng chuyện đang hỏi; không có thì trả rỗng, không lấy đoạn gần đúng thế vào.
+
+        Nhận khi: là lời sách đã ghim được, trong câu có chữ của chuyện đang hỏi, và câu gọi tên sao ấy. Câu không gọi tên chính tinh
+        nào ("ở Phu Thê thì chủ cách trở") thì câu hỏi đi kèm phải gọi tên đúng một mình sao ấy. Bỏ câu chỉ liệt kê tên các cung."""
+        try:
+            from engine.tu_vi.cross_school import co_benh_nang
+            from engine.tu_vi.star_aliases import _VI_TO_CANON
+        except Exception:
+            return []
+        co = lambda ds, van: any(re.search(rf"(?<!\w){re.escape(t.lower())}(?!\w)", van.lower()) for t in ds)  # noqa: E731
+        # Chỉ dùng tên chính của sao: biệt danh như "sát tinh", "phúc tinh" còn chỉ nhiều sao khác.
+        chinh = list(_VI_TO_CANON)[:14]
+        ten = [t for t in _VI_TO_CANON if co([t], query)]
+        khac = [t for t in chinh if t not in ten]
+        chu_de = chu_de_cua(query)
+        if not ten or not chu_de:
+            return []
+        ra, da = [], set()
+        for a in self._tim_fts(f"({_cum(ten)}) AND ({_cum(chu_de)})", query, 40, SACH_BAN_HAN, False):
+            cau = (a.nguyen_van or "").strip()
+            if not a.la_loi_sach or not cau or cau in da or not co(chu_de, cau) or sum(co([d[0]], cau) for d in CHU_DE.values()) > 4:
+                continue
+            if co_benh_nang(cau) or (co(khac, a.atom_question) and not co(ten, a.atom_question)):
+                continue            # câu bệnh nặng không đứng đầu; câu nói về sao khác, chỉ nhắc ghé sao này, thì thôi
+            if co(ten, cau) or (co(ten, a.atom_question) and not co(khac, cau + " " + a.atom_question)):
+                da.add(cau)
+                ra.append(a)
+        # Câu gọi thẳng tên cung đang hỏi thì hơn câu chỉ nhắc chuyện ấy.
+        cung = [t for ds in CHU_DE.values() if ds[0] in chu_de for t in ds[:1]]
+        return sorted(ra, key=lambda a: not co(cung + ["Mệnh"] * ("cung Mệnh" in cung), a.nguyen_van))[:limit]
+
+    def _tim_fts(self, match: str, query: str, k: int, school: str | None, require_commentary: bool) -> list[AtomRetrievalInfo]:
+        """Một lượt FTS5. Bản phiên âm luôn xếp sau các sách khác."""
         sql = """
             SELECT
                 aq.atom_id, aq.question_text, aq.chunk_id,
@@ -169,14 +239,14 @@ class ChunkAtomRetriever:
               -- duyệt) + 1 (duyệt dương) vì hiện 0 atom duyệt dương → require dương = rỗng.
               AND aq.founder_verified >= 0
         """
-        params: list[Any] = [safe_query]
+        params: list[Any] = [match]
         if school:
             sql += " AND c.book_corpus_id LIKE ?"
             params.append(f"%{school}%")
         if require_commentary:
             # viet_thuan là field lõi (6.456/6.458 commentary có) → proxy "có luận sâu"
             sql += " AND ac.viet_thuan IS NOT NULL"
-        sql += " ORDER BY score LIMIT ?"
+        sql += f" ORDER BY {_XEP_SAU}, score LIMIT ?"
         params.append(k)
 
         conn = _open_db(self.db_path)
@@ -410,34 +480,32 @@ class ChunkAtomRetriever:
             conn.close()
         scores = {r["atom_id"]: 1.0 / (1.0 + float(r["distance"])) for r in rows}  # gần→điểm cao
         infos = self._fetch_by_ids([r["atom_id"] for r in rows], query, scores, school=school)
-        return infos[:k]
+        return sorted(infos, key=lambda a: a.source_book in SACH_PHIEN_AM)[:k]      # sorted giữ nguyên thứ tự gần xa trong mỗi nhóm
 
     def expand_via_relations(self, seed_atom_ids, query, limit=4, school=None):
-        """Lan 1 bước theo cạnh MẠNH (2 chiều) từ seed atoms → atoms liên đới có ngữ nghĩa."""
+        """Từ ý gốc lan sang ý khác cùng gắn với một KHÁI NIỆM bằng cạnh MẠNH.
+
+        `atom_relations.to_atom_id` ghi số của khái niệm (bằng `to_concept_id`), không phải số của ý; `from_atom_id` là ý chỉ khi
+        `from_concept_id` trống. Bản cũ đọc thẳng hai cột ấy như số của ý nên lấy nhầm ý không liên quan."""
         seeds = [i for i in seed_atom_ids if i and i > 0][:12]
         if not seeds:
             return []
-        sph = ",".join("?" * len(seeds))
-        rph = ",".join("?" * len(self._STRONG_RELS))
-        sql = (
-            f"SELECT to_atom_id AS nb FROM atom_relations "
-            f"WHERE from_atom_id IN ({sph}) AND relation_type IN ({rph}) "
-            f"UNION SELECT from_atom_id AS nb FROM atom_relations "
-            f"WHERE to_atom_id IN ({sph}) AND relation_type IN ({rph})"
-        )
+        sph, rph = ",".join("?" * len(seeds)), ",".join("?" * len(self._STRONG_RELS))
+        sql = (f"SELECT b.from_atom_id AS nb, COUNT(DISTINCT b.to_concept_id) AS chung FROM atom_relations a "
+               f"JOIN atom_relations b ON b.to_concept_id = a.to_concept_id AND b.from_concept_id IS NULL AND b.relation_type IN ({rph}) "
+               f"WHERE a.from_concept_id IS NULL AND a.from_atom_id IN ({sph}) AND a.relation_type IN ({rph}) "
+               f"GROUP BY nb ORDER BY chung DESC, nb")
         conn = _open_db(self.db_path)
         try:
-            rows = conn.execute(
-                sql, seeds + list(self._STRONG_RELS) + seeds + list(self._STRONG_RELS)
-            ).fetchall()
+            rows = conn.execute(sql, [*self._STRONG_RELS, *seeds, *self._STRONG_RELS]).fetchall()
         except sqlite3.OperationalError as e:
             print(f"  ⚠ expand error: {e}")
             return []
         finally:
             conn.close()
-        seed_set = set(seeds)
-        nb_ids = [r["nb"] for r in rows if r["nb"] and r["nb"] not in seed_set][: limit * 3]
-        return self._fetch_by_ids(nb_ids, query, school=school)[:limit]
+        nb_ids = [r["nb"] for r in rows if r["nb"] not in set(seeds)][: limit * 3]
+        ra = self._fetch_by_ids(nb_ids, query, school=school)
+        return sorted(ra, key=lambda a: a.source_book in SACH_PHIEN_AM)[:limit]
 
     def search_atom_hybrid(self, query, limit=None, school=None, expand=True):
         """FTS + vector KNN hợp nhất (RRF) + lan-cạnh. RỚT về FTS nếu vector không sẵn (prod)."""
@@ -458,7 +526,7 @@ class ChunkAtomRetriever:
                     continue
                 rrf[a.atom_id] = rrf.get(a.atom_id, 0.0) + 1.0 / (C + rank)
                 info_by_id.setdefault(a.atom_id, a)
-        ranked = sorted(rrf, key=lambda i: rrf[i], reverse=True)
+        ranked = sorted(rrf, key=lambda i: (info_by_id[i].source_book in SACH_PHIEN_AM, -rrf[i]))
         fused = []
         for i in ranked:
             a = info_by_id[i]

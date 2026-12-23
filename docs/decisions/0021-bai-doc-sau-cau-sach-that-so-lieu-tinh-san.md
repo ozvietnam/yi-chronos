@@ -1,6 +1,6 @@
 # ADR-0021: Bài đọc sâu dẫn câu sách thật, số liệu do mã tính; máy viết chỉ giải nghĩa
 
-**Ngày:** 2026-12-23 · **Trạng thái:** đề xuất, chờ CEO gộp · **Liên quan:** ADR-0005, ADR-0017, ADR-0018, ADR-0019
+**Ngày:** 2026-12-23 · **Trạng thái:** CEO duyệt gộp 23/12 (PR #103), đã lên máy chủ · **Liên quan:** ADR-0005, ADR-0017, ADR-0018, ADR-0019
 
 ## Bối cảnh
 
@@ -35,7 +35,7 @@ Hai điều nữa lộ ra trong lúc thử trên máy chủ thật:
    Khối nào chỉ có tên sao mà không có nghĩa thì không đưa vào lời nhắc (khối Chiếu Đởm Kinh trong bài dài đã bỏ vì máy ghép bừa).
 4. **Lưới chặn sau khi viết:** bỏ khối dòng vần, bỏ câu gán lời cho cổ nhân mà không có trong dữ liệu, bỏ câu dẫn sai số trang (bài thử có
    18 chỗ dẫn trang, một chỗ gán câu của Toàn Thư cho Trung Châu), thay nghĩa tên cung theo bảng cố định. Lọc xong không còn gì, hay thiếu phần, thì báo lỗi để hoàn xu.
-5. **Bài máy viết không phải nguồn.** Gỡ mọi đường nạp ngược; bảng thuật ngữ không còn đưa 177 dòng kia ra. Xoá hẳn khỏi kho: chờ CEO.
+5. **Bài máy viết không phải nguồn.** Gỡ mọi đường nạp ngược; bảng thuật ngữ không còn đưa 177 dòng kia ra. CEO duyệt xoá 23/12: đã xoá ở cả hai kho, có sao lưu.
 6. **Lời nhắc giữ mình phải do chính lá ấy bật.** Bỏ mẫu Phá Quân; mẫu Xương Khúc đòi Xương hoặc Khúc ở Mệnh; mẫu Cự Môn theo câu có thật
    (quyển 3, trang tệp 191). Còn khoảng 1 trên 10 lá có lời nhắc.
 7. **Bài dài chia ba mẻ viết cùng lúc**, mẻ hỏng được viết lại một lần. Độ dài mỗi phần ghi bằng ký tự (2.000–3.500): bản cũ ghi lẫn "chữ"

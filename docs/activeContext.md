@@ -8,10 +8,20 @@
 - **Đợt 1 đã gộp (PR #104) và lên máy chủ** (`9eb230e8`, đẩy tay); thử ba lá trên trang thật, không còn ý đã loại lọt ra.
 - **Đợt 2 ở nhánh `feat/tu-vi-dot-2-so-luat-goc`:** sổ luật gốc `data/tu_vi/so_luat_goc.json` (86 dòng, máy so với công thức của sách); sửa bốn bảng an sai;
   40 cách cục có trang sách, 14 cách sửa điều kiện; phái Tứ Hóa tới trang luận, chủ đề, chân dung; lời Hóa Kỵ xét chỗ sao đứng
-  (`engine/tu_vi/hoa_ky.py`); khoá bài lưu sẵn thêm phụ tinh. **Chờ CEO gộp.**
+  (`engine/tu_vi/hoa_ky.py`); khoá bài lưu sẵn thêm phụ tinh. **Đã gộp (PR #106) 23/12.**
 - **Khi thêm sao, thêm cách cục:** thêm dòng vào sổ (hoặc `nguon` trong `cach_cuc_named.json`) cùng lúc, không thì cổng đỏ.
 - **Lên máy chủ:** chép tay `data/tu_vi/so_luat_goc.json`, `cach_cuc_named.json` như các đợt trước. Kho không đổi.
 - **Việc kế:** nối phái Tứ Hóa vào bài 99 xu sau khi PR #105 gộp; rồi đợt 3, dọn kho và thư viện.
+
+## Phiên 2026-12-23 (đêm): hội đồng tra bản chữ Hán, bài 99 xu viết ở nền — ADR-0023, ADR-0024
+- **CEO:** "Duyệt 1-4". (1) PR #103 đã gộp, đã lên máy chủ (`1c9e3066`, đẩy tay). (2) Đã xoá các dòng máy chế trong `concept_index`: 177 ở máy
+  chủ, 127 ở máy phát triển. Sao lưu: `data/yi_wiki/wiki.sqlite3.bak-mayche-20261223*` ở mỗi máy (có tên người xem, không đưa vào git).
+  Còn 182 đường nối mồ côi trong `atom_relations`, vô hại, chưa xoá.
+- (3) và (4) ở nhánh `feat/hoi-dong-ban-han-bai-chay-nen`: `retriever.py` (`tim_ban_han`, `CHU_DE`, lan cạnh qua khái niệm), `doc_sau_nen.py`,
+  `useBaiDocSau.js`. CEO đồng ý gộp 23/12 ("đồng ý nhé"). Lên máy chủ thì phải thay cả `docker-compose.yml` (máy viết chờ 5 phút trước khi tắt).
+- **Kho dữ liệu chính (ADR-0027), cùng PR #105:** `docker-compose.prod.yml` ghi ba gạch nên trang web dùng một kho trống trong container, mất sau mỗi lần
+  đưa bản mới lên; nay bốn gạch, dùng lại kho 283 MB ở `/opt/yi-chronos/data`. Sao lưu kho ấy trước khi đổi. Lùi lại = tệp compose cũ.
+- **Chưa thử:** câu trả lời thật của hội đồng với bộ câu mới; bài 99 xu đi qua hàng đợi thật trên máy chủ (mới thử trên trang thật với máy viết giả).
 
 ## Phiên 2026-12-23 (tối): dọn sạch Tử Vi, đợt 1 — ADR-0022
 - **CEO giao:** "Chốt kết hoạch 5 đợt. Triển khai luôn." ([kế hoạch](design/KE-HOACH-DON-SACH-TU-VI-2026-12-23.md))
@@ -27,11 +37,8 @@
   phiên âm hạ về "cần soát lại" (lô `phien_am-20261223`, `scripts/ghim_nguon.py --ha-sach`). Sao lưu máy chủ:
   `wiki.sqlite3.bak-20261223-q2-hadau`.
 - **Việc thứ ba** ở nhánh `feat/doc-sau-cau-sach-that`: `engine/tu_vi/cau_sach.py` chọn câu; `analyzer.py` tính sẵn bốn trụ và năm năm tới;
-  `psychological_safety.py` hết báo động giả; `BaiDocSau.vue` hiện câu sách kèm nguồn. **Chờ CEO gộp.**
-- **Nợ:** bài 99 xu mất 158–177 giây, sát mốc chờ 200 giây của một lượt gọi. Nên chuyển `/api/tu-vi/phe-menh-sau` sang hàng đợi chạy nền
-  như `/api/hermes/deep-reading/enqueue`. Quá giờ thì báo lỗi, không trừ xu.
+  `psychological_safety.py` hết báo động giả; `BaiDocSau.vue` hiện câu sách kèm nguồn. **Đã gộp** (PR #103).
 - **Đọc gì trước khi làm tiếp:** bảng "lời nhắc đòi / máy viết ra" ở ADR-0021. Các bài còn lại nên soát theo đúng bảng ấy.
-- **Chờ CEO:** xoá 177 dòng máy chế trong `concept_index` (nguồn `luan-giai-deepseek-v4-pro`); ưu tiên bản dịch từ chữ Hán khi hội đồng tìm.
 
 ## Phiên 2026-12-23 (đợt 9): nguyên lý gốc của Tử Vi — ADR-0020
 - **PR #101 (đợt 8) đã gộp và lên máy chủ** (`6af427ed`, đẩy tay; Tailscale vẫn hết phiên), đã thử trên trang thật.
@@ -145,7 +152,7 @@
   MiniMax; 14 trang ghép lại theo bảng mới (chỉ nhãn mức đổi, không điều kiện nào đảo, không phải soạn lại).
 - `test_tinh_duyen_api`: bài hỏng do conftest xoá khoá nên narrate bỏ qua mọi nhà cung cấp; nay dùng registry giả. Bài "chặn
   mock" bên cạnh trước đó xanh mà không kiểm gì, đã sửa cùng cách. Mã chạy cho khách không có lỗi.
-- **Chờ CEO:** cung Tật Ách có in câu sách nêu bệnh nặng, tai nạn không; đưa trang tinh hoa lên màn hình; Tailscale.
+- **Chờ CEO:** cung Tật Ách có in câu sách nêu bệnh nặng, tai nạn không; đưa trang tinh hoa lên màn hình.
 
 ## Phiên 2026-12-23: bảng độ sáng mặc định = Tân Biên; giữ lời sách về số con
 - CEO: "Gộp đi. Duyệt đề xuất và làm tiếp." rồi chỉnh: "Chuyện số con cái, sách ghi sao em lại bỏ? Anh nghĩ là nên giữ lại,
@@ -168,8 +175,7 @@
   giống nhau 54/161. Ba bộ sách "chưa tới bài luận" bị giữ lại bởi bộ lọc khuôn chặt trong `build_mapping`
   (`extracted_by LIKE 'sub-agent%'`), không phải do thiếu dòng trong `SCHOOL_MAP`.
 - **Chờ CEO:** chọn sách cho bảng độ sáng mặc định (đổi bảng = PR riêng, cần thêm mức "lợi" / "bất đắc" nếu chọn Toàn
-  Thư, và sửa chỗ dò chữ `"đắc" in lv` ở `output_filler_v2` kẻo "bất đắc" bị tính là sáng); đọc 14 trang tinh hoa; đăng
-  nhập lại Tailscale trên máy chủ.
+  Thư, và sửa chỗ dò chữ `"đắc" in lv` ở `output_filler_v2` kẻo "bất đắc" bị tính là sáng); đọc 14 trang tinh hoa.
 
 ## Phiên 2026-12-22 (đêm): Tử Vi đợt 2 — ADR-0010 (đã gộp)
 - **CEO giao trước khi đi ngủ:** "Gộp và làm tiếp theo kế hoạch em đưa ra. Dùng lá số của anh test ghim thẳng vào art."
@@ -185,7 +191,7 @@
 - **Trang theo dõi cho CEO** (artifact "Rà soát trường phái Tử Vi") có lá số của CEO chạy trên bản mới: lời mở đầu
   trước/sau, câu bị gạt kèm lý do, bảng độ sáng 14 sao, 14 trang tinh hoa. Kịch bản dựng trang nằm ở thư mục tạm của
   phiên, không trong kho.
-- **Chờ CEO quyết:** gộp nhánh đợt 2; bảng độ sáng theo sách nào; đăng nhập lại Tailscale trên máy chủ; đưa trang tinh
+- **Chờ CEO quyết:** gộp nhánh đợt 2; bảng độ sáng theo sách nào; đưa trang tinh
   hoa lên màn hình; nối ba bộ đã tách ý mà chưa tới bài luận.
 - **Chưa làm, đừng tưởng đã xong:** luật riêng cho cung Tật Ách / Tử Tức ở trang tinh hoa; nhãn phán "(hung)" ở mục
   điểm nhấn; câu dặn AI "tận dụng MỌI trích sách"; chữ «mức» trong 14 trang tinh hoa còn theo bảng độ sáng cũ.

@@ -10,7 +10,9 @@ services:
     environment:
       - TZ=Asia/Ho_Chi_Minh
       - PYTHONPATH=/Users/ozvietnamdesktop/Desktop/yi
-      - YI_CHRONOS_DATABASE_URL=sqlite:///Users/ozvietnamdesktop/Desktop/yi/data/yi_chronos.sqlite3
+      # BỐN gạch = đường dẫn tuyệt đối, nằm trong ổ lưu bền bên dưới. Ba gạch là tương đối: kho nằm trong
+      # container và mất sạch sau mỗi lần đưa bản mới lên (sửa 2026-12-23, ADR-0027).
+      - YI_CHRONOS_DATABASE_URL=sqlite:////Users/ozvietnamdesktop/Desktop/yi/data/yi_chronos.sqlite3
       - YI_CHRONOS_CORS_ORIGINS=${YI_CHRONOS_CORS_ORIGINS:-https://kinhdich.online,https://www.kinhdich.online}
       # #41 — Redis broker/backend cho Celery (.delay enqueue) + ratelimit shared.
       # Khi redis service chạy, hermes-quick/deep-reading/council enqueue THẬT (async)
@@ -81,6 +83,8 @@ services:
     container_name: yi-worker
     restart: unless-stopped
     mem_limit: 1g
+    # Đưa bản mới lên thì chờ bài đang viết xong rồi mới tắt (celery nhận SIGTERM, không nhận việc mới). Đang rảnh thì tắt ngay.
+    stop_grace_period: 5m
     # Override HEALTHCHECK của image (curl :8000 — sai cho worker celery). Dùng
     # celery inspect ping → chứng thực worker ready + đã nối broker.
     healthcheck:
@@ -103,7 +107,7 @@ services:
     environment:
       - TZ=Asia/Ho_Chi_Minh
       - PYTHONPATH=/Users/ozvietnamdesktop/Desktop/yi
-      - YI_CHRONOS_DATABASE_URL=sqlite:///Users/ozvietnamdesktop/Desktop/yi/data/yi_chronos.sqlite3
+      - YI_CHRONOS_DATABASE_URL=sqlite:////Users/ozvietnamdesktop/Desktop/yi/data/yi_chronos.sqlite3
       - CELERY_BROKER_URL=redis://redis:6379/0
       - CELERY_RESULT_BACKEND=redis://redis:6379/0
       - REDIS_URL=redis://redis:6379/0
@@ -138,7 +142,7 @@ services:
     environment:
       - TZ=Asia/Ho_Chi_Minh
       - PYTHONPATH=/Users/ozvietnamdesktop/Desktop/yi
-      - YI_CHRONOS_DATABASE_URL=sqlite:///Users/ozvietnamdesktop/Desktop/yi/data/yi_chronos.sqlite3
+      - YI_CHRONOS_DATABASE_URL=sqlite:////Users/ozvietnamdesktop/Desktop/yi/data/yi_chronos.sqlite3
       - CELERY_BROKER_URL=redis://redis:6379/0
       - CELERY_RESULT_BACKEND=redis://redis:6379/0
       - REDIS_URL=redis://redis:6379/0
