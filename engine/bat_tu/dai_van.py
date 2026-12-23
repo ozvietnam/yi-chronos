@@ -116,19 +116,14 @@ def estimate_starting_age(
     direction: int,
     solar_term_dates_around_birth: list[datetime] | None = None,
 ) -> int:
-    """Estimate Đại Vận starting age via the "3 days = 1 year" rule.
+    """Tuổi khởi đại vận theo phép "ba ngày một tuổi" (tr. 274–278).
 
-    Args:
-        birth_datetime: native birth.
-        direction: +1 → count days to next tiết khí; -1 → count days to previous.
-        solar_term_dates_around_birth: list of nearby tiết khí dates. If None,
-            use a rough fallback (default starting age 3 for forward, 7 for backward).
-
-    Returns the integer age (1..10) when Đại Vận first cycle begins.
+    Không truyền danh sách ngày tiết thì tính trên lịch tiết khí thật
+    (`starting_age.compute_starting_age`). Trước đây chỗ này trả mặc định 3 hoặc 7 tuổi.
     """
     if not solar_term_dates_around_birth:
-        # Defensive fallback — typical values per Vietnamese popular tradition.
-        return 3 if direction > 0 else 7
+        from .starting_age import compute_starting_age
+        return compute_starting_age(birth_datetime, direction)["starting_age"]
 
     if direction > 0:
         future = [d for d in solar_term_dates_around_birth if d > birth_datetime]
@@ -141,37 +136,61 @@ def estimate_starting_age(
             return 7
         delta_days = (birth_datetime - max(past)).total_seconds() / 86400
 
-    age = round(delta_days / 3)
+    age = int(delta_days / 3 + 0.5)
     return max(1, min(10, age))   # clamp to 1..10
 
 
-def compute_tieu_van(year_branch: str, gender: str, span: int = 96) -> list[dict]:
-    """Compute Tiểu Vận (yearly cycle).
+def compute_tieu_van(
+    hour_stem: str,
+    hour_branch: str,
+    direction: int,
+    span: int = 96,
+) -> list[dict]:
+    """Tiểu vận — mỗi năm một can chi, khởi từ TRỤ GIỜ.
 
-    Convention: starts at Tỵ for boys (dương) and Thân for girls (âm),
-    advances by 1 each year. Cycle repeats every 12 years.
+    Sách (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 278–279, theo «Mệnh lý thám nguyên»):
+    «Tiểu vận … lấy trụ giờ làm chuẩn. Nam sinh năm dương, nữ sinh năm âm thì tính thuận;
+    nam sinh năm âm, nữ sinh năm dương thì tính ngược.» Ví dụ của sách: nam sinh năm Canh Ngọ
+    giờ Kỷ Tỵ thì 1 tuổi tiểu vận Canh Ngọ, 2 tuổi Tân Mùi; nữ cùng giờ ấy thì 1 tuổi Mậu Thìn,
+    2 tuổi Đinh Mão.
 
-    v2 (2026-05-12, critique #9): span extended 12 → 96 so adult ages are covered.
+    Tuổi ở đây là tuổi mụ (năm sinh tính 1 tuổi). `direction` cùng chiều với đại vận.
+
+    Bản trước lấy "nam khởi Tỵ, nữ khởi Thân", chỉ có chi, không khớp phép nào trong sách.
     """
-    start_branch = "Tỵ" if gender == "nam" else "Thân"
-    start_idx = EARTHLY_BRANCHES.index(start_branch)
+    stem, branch = hour_stem, hour_branch
     out: list[dict] = []
     for i in range(span):
-        idx = (start_idx + i) % 12
+        stem, branch = _next_jiazi(stem, branch, direction)
         out.append({
             "year_index": i + 1,
-            "branch": EARTHLY_BRANCHES[idx],
-            "age": i + 1,
+            "age": i + 1,          # tuổi mụ
+            "stem": stem,
+            "branch": branch,
+            "can_chi": f"{stem} {branch}",
         })
     return out
 
 
 def get_tieu_van_for_age(tieu_van: list[dict], age: int) -> dict | None:
-    """Return the Tiểu Vận entry for a specific age, or None if out of range."""
+    """Return the Tiểu Vận entry for a specific age (tuổi mụ), or None if out of range."""
     for entry in tieu_van:
         if entry["age"] == age:
             return entry
     return None
+
+
+def _tuoi_tron(sinh: datetime, luc: datetime) -> int:
+    """Số tuổi tròn (đã qua sinh nhật thì mới thêm một tuổi)."""
+    tuoi = luc.year - sinh.year
+    if (luc.month, luc.day, luc.hour, luc.minute) < (sinh.month, sinh.day, sinh.hour, sinh.minute):
+        tuoi -= 1
+    return max(0, tuoi)
+
+
+def _bay_gio() -> datetime:
+    from zoneinfo import ZoneInfo as _ZI
+    return datetime.now(_ZI("Asia/Ho_Chi_Minh"))
 
 
 def build_dai_van_chart(
@@ -198,7 +217,11 @@ def build_dai_van_chart(
         distance_days = sa_info["distance_days"]
         reference_tiet_khi_date = sa_info["reference_tiet_khi_date"]
         reference_tiet_khi_longitude = sa_info["reference_tiet_khi_longitude"]
+        reference_tiet_khi_name = sa_info["reference_tiet_khi_name"]
+        khoi_van_chinh_xac = sa_info["khoi_van_chinh_xac"]
     else:
+        reference_tiet_khi_name = None
+        khoi_van_chinh_xac = None
         starting_age = 3 if direction > 0 else 7
         estimation_method = "rough_default"
         distance_days = None
@@ -213,7 +236,7 @@ def build_dai_van_chart(
         starting_age=starting_age,
     )
 
-    tieu_van = compute_tieu_van(pillars["year"]["branch"], gender)
+    tieu_van = compute_tieu_van(pillars["hour"]["stem"], pillars["hour"]["branch"], direction)
 
     # ─── v2: current Đại Vận pointer (critique #17 from bat_tu sage) ────────
     # Compute current age (in completed years) from birth → today.
@@ -221,17 +244,20 @@ def build_dai_van_chart(
     next_dai_van: dict | None = None
     second_next_dai_van: dict | None = None
     current_age: int | None = None
+    tuoi_mu: int | None = None
     if birth_datetime is not None:
-        from datetime import datetime as _dt
         from zoneinfo import ZoneInfo as _ZI
 
-        now = _dt.now(_ZI("Asia/Ho_Chi_Minh"))
+        from core.tiet_khi import nam_lap_xuan
+
+        now = _bay_gio()
         # birth_datetime may be naive — make aware
         b = birth_datetime
         if b.tzinfo is None:
             b = b.replace(tzinfo=_ZI("Asia/Ho_Chi_Minh"))
-        years_elapsed = (now - b).days / 365.25
-        current_age = int(years_elapsed)
+        # Đại vận tính theo tuổi tròn; tiểu vận tính theo tuổi mụ, năm đổi ở lập xuân.
+        current_age = _tuoi_tron(b, now.astimezone(b.tzinfo))
+        tuoi_mu = nam_lap_xuan(now) - nam_lap_xuan(b) + 1
 
         for i, c in enumerate(cycles):
             if c["start_age"] <= current_age <= c["end_age"]:
@@ -257,11 +283,15 @@ def build_dai_van_chart(
         "current_dai_van": current_dai_van,
         "next_dai_van": next_dai_van,
         "second_next_dai_van": second_next_dai_van,
-        "current_tieu_van": get_tieu_van_for_age(tieu_van, current_age) if current_age else None,
+        "tuoi_mu": tuoi_mu,
+        "current_tieu_van": get_tieu_van_for_age(tieu_van, tuoi_mu) if tuoi_mu else None,
+        "khoi_van_chinh_xac": khoi_van_chinh_xac,
+        "reference_tiet_khi_name": reference_tiet_khi_name,
         "starting_age_note": (
-            "Tuổi bắt đầu vận = số ngày từ sinh đến tiết khí kế tiếp (thuận) hoặc "
-            "tiết khí trước (nghịch), chia 3 (quy tắc 3 ngày = 1 năm), kết quả ∈ [1,10]."
+            "Tuổi khởi vận: đếm số ngày từ lúc sinh tới tiết lệnh kế sau (vận thuận) hoặc "
+            "tiết lệnh liền trước (vận nghịch), cứ ba ngày tính một tuổi, làm tròn tới tuổi gần nhất "
+            "(Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 274–278)."
             if estimation_method == "tiet_khi_3day_rule"
-            else "Tuổi bắt đầu vận dùng mặc định (3 thuận / 7 nghịch) — cần truyền birth_datetime để tính chính xác."
+            else "Chưa có giờ sinh nên tuổi khởi vận lấy tạm (3 tuổi vận thuận, 7 tuổi vận nghịch)."
         ),
     }

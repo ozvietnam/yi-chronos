@@ -189,30 +189,36 @@ def _cycle_index_from_gz(tg: int, dz: int) -> int:
     return (6 * tg - 5 * dz) % 60
 
 
-def _ganzhi_via_sxtwl(local_dt: datetime, early_zi: bool = _EARLY_ZI) -> tuple[int, int, int, int, int]:
-    """Compute (year_idx, month_idx, day_idx, hour_idx, day_stem) as 60-cycle indices
-    using sxtwl — astronomically correct can-chi.
+def _ganzhi_via_sxtwl(
+    local_dt: datetime,
+    early_zi: bool = _EARLY_ZI,
+    thoi_diem_giao_tiet: datetime | None = None,
+) -> tuple[int, int, int, int, int]:
+    """Compute (year_idx, month_idx, day_idx, hour_idx, day_stem) as 60-cycle indices.
 
-    - Year boundary = 立春 (Lập Xuân), month boundary = 節 (12 tiết lệnh) — both via
-      sxtwl getYearGZ()/getMonthGZ(). Fixes the old solar-calendar-month bug (#17).
-    - Day boundary = continuous 60-day cycle via sxtwl getDayGZ() — fixes the old
-      wrong-epoch bug (engine wrongly assumed 1970-01-01 = Giáp Tý).
-    - 早子時: hour ≥ 23 rolls to the next civil day for the day/hour pillar.
-    - Hour stem via 五鼠遁 (five-rat) from the (possibly rolled) day stem.
+    - Trụ năm đổi ở ĐÚNG GIỜ lập xuân, trụ tháng đổi ở ĐÚNG GIỜ của mười hai tiết
+      (`core.tiet_khi`; Thiệu Vĩ Hoa «Dự đoán theo Tứ trụ» tr. 268–269). Trước đây lấy theo cả
+      ngày giao tiết của `sxtwl`, nên người sinh trước giờ giao tiết trong ngày ấy bị xếp nhầm
+      sang tháng sau (chừng 1,6% ngày sinh), và sinh sau 23 giờ đêm hôm trước cũng bị kéo theo.
+    - Trụ ngày = vòng 60 ngày liên tục của `sxtwl` getDayGZ().
+    - 早子時: hour ≥ 23 rolls to the next civil day for the day/hour pillar (tr. 45–46).
+    - Hour stem via 五鼠遁 (five-rat) from the (possibly rolled) day stem (tr. 47).
+
+    `thoi_diem_giao_tiet`: thời điểm theo đồng hồ thường dùng để so với giờ giao tiết, khi
+    `local_dt` đã bị dời sang giờ mặt trời thật. Bỏ trống thì so bằng chính `local_dt`.
     """
     import sxtwl
+
+    from core.tiet_khi import can_chi_nam_thang
 
     eff_date = local_dt.date()
     if early_zi and local_dt.hour >= 23:
         eff_date = eff_date + timedelta(days=1)
 
     day_obj = sxtwl.fromSolar(eff_date.year, eff_date.month, eff_date.day)
-    ygz = day_obj.getYearGZ()
-    mgz = day_obj.getMonthGZ()
     dgz = day_obj.getDayGZ()
 
-    year_idx = _cycle_index_from_gz(ygz.tg, ygz.dz)
-    month_idx = _cycle_index_from_gz(mgz.tg, mgz.dz)
+    year_idx, month_idx = can_chi_nam_thang(thoi_diem_giao_tiet or local_dt)
     day_idx = _cycle_index_from_gz(dgz.tg, dgz.dz)
 
     # Hour branch: 23-1→Tý(0), 1-3→Sửu(1), …, 21-23→Hợi(11).
@@ -223,14 +229,25 @@ def _ganzhi_via_sxtwl(local_dt: datetime, early_zi: bool = _EARLY_ZI) -> tuple[i
     return year_idx, month_idx, day_idx, hour_idx, dgz.tg
 
 
-def calculate_chronos_state(datetime_local: str | None = None, timezone_name: str = "Asia/Ho_Chi_Minh") -> ChronosState:
+def calculate_chronos_state(
+    datetime_local: str | None = None,
+    timezone_name: str = "Asia/Ho_Chi_Minh",
+    thoi_diem_giao_tiet: datetime | None = None,
+) -> ChronosState:
     local_dt = parse_local_datetime(datetime_local, timezone_name)
-    # Can-chi (year/month/day/hour) computed via sxtwl — astronomically correct
-    # (立春 year boundary, 節 month boundary, continuous day cycle, 早子時 day-roll).
-    year_idx, month_idx, cycle_idx, hour_idx, _day_stem = _ganzhi_via_sxtwl(local_dt)
-    # Solar-term display still uses the linear estimate (cosmetic; does NOT feed can-chi).
+    moc_tiet = thoi_diem_giao_tiet or local_dt
+    # Can-chi (year/month/day/hour): năm, tháng theo đúng giờ giao tiết; ngày theo vòng 60 ngày
+    # của sxtwl; giờ Tý từ 23 giờ tính sang ngày sau.
+    year_idx, month_idx, cycle_idx, hour_idx, _day_stem = _ganzhi_via_sxtwl(
+        local_dt, thoi_diem_giao_tiet=moc_tiet
+    )
+    # Tên tiết khí lấy theo giờ giao tiết thật, để khỏi lệch với trụ tháng ở sát ranh giới.
+    # Con số kinh độ vẫn là ước lượng tuyến tính (chỉ dùng cho điểm số, không nuôi can chi).
+    from core.tiet_khi import kinh_do_dau_tiet, tiet_khi_hien_tai
+
     solar_longitude = estimate_solar_longitude(local_dt)
-    solar_term_id = int(solar_longitude // 15) + 1
+    so_tiet_khi, _ = tiet_khi_hien_tai(moc_tiet)
+    solar_term_id = kinh_do_dau_tiet(so_tiet_khi) // 15 + 1
 
     return ChronosState(
         timestamp_utc=to_utc_string(local_dt),

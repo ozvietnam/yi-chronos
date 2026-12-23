@@ -1,166 +1,117 @@
-"""Accurate Đại Vận starting-age via real tiết khí dates.
+"""Tuổi khởi đại vận — đếm từ giờ sinh tới ĐÚNG GIỜ giao tiết, ba ngày một tuổi.
 
-Classical 子平 rule (起運法):
-- For thuận (forward) direction: count days from BIRTH to the NEXT 節 (tiết lệnh).
-- For nghịch (backward) direction: count days from PREVIOUS 節 to BIRTH.
-- 3 days = 1 year; final result clamped to [1, 10].
+Sách: Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 274–278.
 
-Implementation:
-- Uses `core.chronos.estimate_solar_longitude` as the inverse-solvable model.
-- 節 (tiết lệnh — the 12 "establishment" solar terms) are at longitude 15 + 30k
-  (k=0..11): 15,45,75,105,135,165,195,225,255,285,315,345°.
-- 中氣 (trung khí — the 12 secondary terms) are at 0+30k: 0,30,60,90,…,330°.
-- Khởi vận uses ONLY 節, NOT 中氣 (step = 30°, origin = 15°).
+- Vận thuận (nam sinh năm dương, nữ sinh năm âm): đếm từ ngày sinh tới tiết lệnh SAU.
+- Vận nghịch (nam sinh năm âm, nữ sinh năm dương): đếm ngược tới tiết lệnh TRƯỚC.
+- «Số ngày chia cho 3 tức là cứ 3 ngày được tính thành 1 tuổi.»
+- «Nếu thừa 1 ngày thì bỏ đi, thiếu một ngày trợ thêm vào cho chẵn» (23 ngày tính 8 tuổi)
+  → làm tròn tới tuổi gần nhất.
+- Sinh sát giờ giao tiết (chưa đủ một ngày, hoặc chỉ một ngày): phép cổ vẫn tính 1 tuổi.
+- Cách tính kỹ hơn (tr. 278): «1 ngày quy đổi thành bốn tháng, một giờ quy đổi thành 10 ngày»
+  (một giờ ở đây là một canh giờ, tức hai tiếng đồng hồ) → `khoi_van_chinh_xac`.
 
-This v2 algorithm replaces the rough default (3 thuận / 7 nghịch) used in v1.
+Chỉ dùng mười hai "tiết" (節: lập xuân, kinh trập, thanh minh, …), không dùng trung khí.
+Giờ giao tiết lấy từ `core.tiet_khi` (lịch thiên văn `sxtwl`), cùng nguồn với trụ tháng.
+
+Bản trước dùng công thức mặt trời chạy đều (`estimate_solar_longitude`), lệch ngày tiết tới
+hai ngày rưỡi: đo trên 8.000 trường hợp thì 63% ra tuổi khởi vận khác lịch thật, hơn 7% lệch
+tám, chín tuổi (người sinh sát tiết bị tính sang tiết bên kia).
 """
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta
-from math import floor as _floor
+import calendar
+from datetime import datetime
+from math import floor
 
-from core.chronos import estimate_solar_longitude
+from core.tiet_khi import TEN_TIET_KHI, kinh_do_dau_tiet, tiet_sau, tiet_truoc
 
-
-# Tropical year (used inside estimate_solar_longitude as well).
-TROPICAL_YEAR_DAYS = 365.2422
-
-
-def _normalize_longitude(deg: float) -> float:
-    """Wrap to [0, 360)."""
-    return deg % 360.0
-
-
-def _date_when_longitude_is(target_longitude: float, near_dt: datetime) -> datetime:
-    """Solve for the datetime within a few days of `near_dt` where solar longitude
-    equals `target_longitude`.
-
-    Uses bisection: solar longitude advances ~0.985° per day.
-    """
-    # Search window: ±30 days from near_dt.
-    low = near_dt - timedelta(days=30)
-    high = near_dt + timedelta(days=30)
-
-    def diff(dt: datetime) -> float:
-        """Return signed angular distance from current longitude to target,
-        wrapped to (-180, 180]."""
-        cur = estimate_solar_longitude(dt)
-        d = (target_longitude - cur) % 360
-        if d > 180:
-            d -= 360
-        return d
-
-    # If target is far from search window, expand once.
-    if diff(low) * diff(high) > 0:
-        # Same sign across whole window — expand.
-        low = near_dt - timedelta(days=180)
-        high = near_dt + timedelta(days=180)
-        if diff(low) * diff(high) > 0:
-            # Still no crossing → fall back to direct algebraic estimate.
-            return _algebraic_estimate(target_longitude, near_dt)
-
-    # Bisect.
-    for _ in range(60):    # 60 iterations → microsecond precision
-        mid = low + (high - low) / 2
-        if diff(low) * diff(mid) <= 0:
-            high = mid
-        else:
-            low = mid
-        if (high - low).total_seconds() < 60:   # ~1 minute precision
-            break
-    return low + (high - low) / 2
-
-
-def _algebraic_estimate(target_longitude: float, near_dt: datetime) -> datetime:
-    """Fallback: use the closed-form inverse of estimate_solar_longitude.
-
-    Formula:
-        longitude = ((elapsed_days_in_year - 79) / 365.2422 * 360) % 360
-        → elapsed_days = (longitude / 360 * 365.2422) + 79
-    """
-    # Find the year that gives the closest result.
-    base = datetime(near_dt.year, 1, 1, tzinfo=near_dt.tzinfo)
-    elapsed = (target_longitude / 360.0) * TROPICAL_YEAR_DAYS + 79.0
-    if elapsed >= TROPICAL_YEAR_DAYS:
-        elapsed -= TROPICAL_YEAR_DAYS
-    candidate = base + timedelta(days=elapsed)
-    # If candidate is far from near_dt, try adjusting year ±1.
-    if (candidate - near_dt).days > 200:
-        candidate -= timedelta(days=int(TROPICAL_YEAR_DAYS))
-    elif (near_dt - candidate).days > 200:
-        candidate += timedelta(days=int(TROPICAL_YEAR_DAYS))
-    return candidate
+NGAY_MOT_TUOI = 3          # ba ngày một tuổi
+THANG_MOT_NGAY = 4         # một ngày bốn tháng
+NGAY_MOT_CANH_GIO = 10     # một canh giờ (hai tiếng) mười ngày
 
 
 def next_tiet_khi_date(birth_dt: datetime) -> datetime:
-    """Find the next 節 (tiết lệnh, longitude 15+30k) AFTER birth.
-
-    節 are at 15,45,75,105,...,345° (step 30°, NOT 15°).
-    中氣 at 0,30,60,...,330° are excluded from khởi vận calculation.
-    """
-    cur_lon = estimate_solar_longitude(birth_dt)
-    # Smallest 節 longitude strictly greater than cur_lon.
-    # 節 = 15 + 30k → k = floor((cur_lon - 15) / 30) + 1
-    k = _floor((cur_lon - 15) / 30) + 1
-    next_boundary = (15 + 30 * k) % 360
-    candidate = _date_when_longitude_is(next_boundary, birth_dt + timedelta(days=15))
-    if candidate <= birth_dt:
-        next_boundary = (next_boundary + 30) % 360
-        candidate = _date_when_longitude_is(next_boundary, birth_dt + timedelta(days=35))
-    return candidate
+    """Thời điểm giao "tiết" (節) kế tiếp SAU giờ sinh."""
+    return tiet_sau(birth_dt)[1].astimezone(birth_dt.tzinfo) if birth_dt.tzinfo else tiet_sau(birth_dt)[1]
 
 
 def prev_tiet_khi_date(birth_dt: datetime) -> datetime:
-    """Find the previous 節 BEFORE birth.
+    """Thời điểm giao "tiết" (節) gần nhất TRƯỚC (hoặc đúng) giờ sinh."""
+    return tiet_truoc(birth_dt)[1].astimezone(birth_dt.tzinfo) if birth_dt.tzinfo else tiet_truoc(birth_dt)[1]
 
-    節 are at 15,45,75,105,...,345° (step 30°).
-    """
-    cur_lon = estimate_solar_longitude(birth_dt)
-    # Largest 節 longitude strictly less than cur_lon.
-    # 節 = 15 + 30k → k = floor((cur_lon - 15) / 30)
-    k = _floor((cur_lon - 15) / 30)
-    prev_boundary = (15 + 30 * k) % 360
-    if abs(cur_lon - prev_boundary) < 0.001:
-        # Birth IS exactly on a 節 → use the one before.
-        prev_boundary = (prev_boundary - 30) % 360
-    candidate = _date_when_longitude_is(prev_boundary, birth_dt - timedelta(days=15))
-    if candidate >= birth_dt:
-        prev_boundary = (prev_boundary - 30) % 360
-        candidate = _date_when_longitude_is(prev_boundary, birth_dt - timedelta(days=35))
-    return candidate
+
+def _cong_thang(dt: datetime, so_thang: int) -> datetime:
+    thang0 = dt.month - 1 + so_thang
+    nam = dt.year + thang0 // 12
+    thang = thang0 % 12 + 1
+    ngay = min(dt.day, calendar.monthrange(nam, thang)[1])
+    return dt.replace(year=nam, month=thang, day=ngay)
+
+
+def quy_doi_chinh_xac(distance_days: float) -> dict:
+    """Đổi quãng ngày tới tiết thành tuổi – tháng – ngày theo tr. 278 (không làm tròn tuổi)."""
+    ngay_tron = floor(distance_days)
+    canh_gio = (distance_days - ngay_tron) * 12            # 12 canh giờ một ngày
+    tuoi = ngay_tron // NGAY_MOT_TUOI
+    thang = (ngay_tron % NGAY_MOT_TUOI) * THANG_MOT_NGAY
+    ngay = round(canh_gio * NGAY_MOT_CANH_GIO)
+    thang += ngay // 30
+    ngay = ngay % 30
+    tuoi += thang // 12
+    thang = thang % 12
+    return {"tuoi": int(tuoi), "thang": int(thang), "ngay": int(ngay)}
 
 
 def compute_starting_age(birth_dt: datetime, direction: int) -> dict:
-    """Compute Đại Vận starting age using the canonical 3-day-1-year rule.
+    """Tuổi khởi đại vận theo phép "ba ngày một tuổi" trên lịch tiết khí thật.
 
     Args:
-        birth_dt: birth datetime (timezone-aware).
-        direction: +1 for thuận (forward), -1 for nghịch (backward).
+        birth_dt: giờ sinh có múi giờ (không có thì coi là giờ Việt Nam).
+        direction: +1 vận thuận, -1 vận nghịch.
 
-    Returns:
-        {
-            'starting_age': int (clamped to 1..10),
-            'distance_days': float,
-            'reference_tiet_khi_date': ISO string,
-            'estimation_method': 'tiet_khi_3day_rule',
-        }
+    Returns: tuổi tròn (1..10), quãng ngày tới tiết, tiết làm mốc, và phép quy đổi kỹ.
     """
     if direction > 0:
-        ref = next_tiet_khi_date(birth_dt)
-        delta_seconds = (ref - birth_dt).total_seconds()
+        so_tiet, ref = tiet_sau(birth_dt)
+        ref_local = next_tiet_khi_date(birth_dt)
+        delta_seconds = (ref - _aware(birth_dt)).total_seconds()
     else:
-        ref = prev_tiet_khi_date(birth_dt)
-        delta_seconds = (birth_dt - ref).total_seconds()
+        so_tiet, ref = tiet_truoc(birth_dt)
+        ref_local = prev_tiet_khi_date(birth_dt)
+        delta_seconds = (_aware(birth_dt) - ref).total_seconds()
 
     distance_days = delta_seconds / 86400
-    age = round(distance_days / 3)
+    # Thừa một ngày thì bỏ, thiếu một ngày thì thêm → tuổi gần nhất; sát tiết vẫn tính 1 tuổi.
+    age = floor(distance_days / NGAY_MOT_TUOI + 0.5)
     age = max(1, min(10, age))
+
+    chinh_xac = quy_doi_chinh_xac(distance_days)
+    bat_dau = _cong_thang(birth_dt, chinh_xac["tuoi"] * 12 + chinh_xac["thang"])
+    try:
+        from datetime import timedelta
+        bat_dau = bat_dau + timedelta(days=chinh_xac["ngay"])
+    except OverflowError:  # pragma: no cover
+        pass
 
     return {
         "starting_age": age,
         "distance_days": round(distance_days, 2),
-        "reference_tiet_khi_date": ref.isoformat() if ref else None,
-        "reference_tiet_khi_longitude": round(estimate_solar_longitude(ref), 2) if ref else None,
+        "reference_tiet_khi_date": ref_local.isoformat(),
+        "reference_tiet_khi_name": TEN_TIET_KHI[so_tiet],
+        "reference_tiet_khi_longitude": float(kinh_do_dau_tiet(so_tiet)),
         "estimation_method": "tiet_khi_3day_rule",
+        "khoi_van_chinh_xac": {
+            **chinh_xac,
+            "bat_dau_tu": bat_dau.date().isoformat(),
+            "cach_tinh": "3 ngày = 1 tuổi, 1 ngày = 4 tháng, 1 canh giờ = 10 ngày (tr. 278)",
+        },
     }
+
+
+def _aware(dt: datetime) -> datetime:
+    if dt.tzinfo is not None:
+        return dt
+    from zoneinfo import ZoneInfo
+    return dt.replace(tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))

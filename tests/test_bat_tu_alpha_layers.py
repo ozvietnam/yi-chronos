@@ -180,16 +180,17 @@ def test_compute_dai_van_forward_direction():
     assert cycles[0]["branch"] == "Mão"
 
 
-def test_compute_tieu_van_starts_at_ty_for_male():
-    """Tiểu Vận for nam starts at Tỵ."""
-    tv = compute_tieu_van("Sửu", "nam")
-    assert tv[0]["branch"] == "Tỵ"
-    assert tv[0]["age"] == 1
+def test_compute_tieu_van_khoi_tu_tru_gio_thuan():
+    """Tiểu vận khởi từ trụ giờ, đi thuận (sách tr. 279: nam giờ Kỷ Tỵ năm 1990)."""
+    tv = compute_tieu_van("Kỷ", "Tỵ", +1)
+    assert (tv[0]["stem"], tv[0]["branch"], tv[0]["age"]) == ("Canh", "Ngọ", 1)
+    assert tv[1]["can_chi"] == "Tân Mùi"
 
 
-def test_compute_tieu_van_starts_at_than_for_female():
-    tv = compute_tieu_van("Sửu", "nữ")
-    assert tv[0]["branch"] == "Thân"
+def test_compute_tieu_van_khoi_tu_tru_gio_nghich():
+    """Cùng giờ ấy mà là nữ thì đi nghịch: Mậu Thìn, Đinh Mão (sách tr. 279)."""
+    tv = compute_tieu_van("Kỷ", "Tỵ", -1)
+    assert [t["can_chi"] for t in tv[:2]] == ["Mậu Thìn", "Đinh Mão"]
 
 
 # ─── Top-level cast integration ───────────────────────────────────────────────

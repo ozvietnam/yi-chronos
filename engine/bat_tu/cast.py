@@ -71,11 +71,23 @@ def cast_bat_tu(
     if gender not in ("nam", "nữ"):
         raise ValueError("gender must be 'nam' or 'nữ'")
 
+    # Giờ sinh theo đồng hồ thường: mốc để so với giờ giao tiết (trụ tháng, trụ năm, khởi vận).
+    # Giờ mặt trời thật chỉ dùng cho trụ giờ và trụ ngày.
+    gio_dong_ho = None
+    try:
+        from datetime import datetime as _dt
+        from zoneinfo import ZoneInfo as _ZI
+        gio_dong_ho = _dt.fromisoformat(birth_datetime_local)
+        if gio_dong_ho.tzinfo is None:
+            gio_dong_ho = gio_dong_ho.replace(tzinfo=_ZI(timezone))
+    except (ValueError, ImportError):
+        gio_dong_ho = None
+
     if birth_longitude is not None:
         from core.true_solar_time import adjust_datetime
         birth_datetime_local = adjust_datetime(birth_datetime_local, birth_longitude)
 
-    base = extract_tu_tru(birth_datetime_local, timezone)
+    base = extract_tu_tru(birth_datetime_local, timezone, thoi_diem_giao_tiet=gio_dong_ho)
     day_master = base["day_master"]["stem"]
 
     pillars_annotated = _annotate_pillars_with_thap_than(base["pillars"], day_master)
@@ -101,17 +113,8 @@ def cast_bat_tu(
     than_sat = detect_than_sat(base["pillars"], day_master)
     year_stem = base["pillars"]["year"]["stem"]
 
-    # Parse birth_datetime for accurate starting-age computation.
-    parsed_birth_dt = None
-    try:
-        from datetime import datetime
-        from zoneinfo import ZoneInfo
-        local_dt_naive = datetime.fromisoformat(birth_datetime_local)
-        if local_dt_naive.tzinfo is None:
-            local_dt_naive = local_dt_naive.replace(tzinfo=ZoneInfo(timezone))
-        parsed_birth_dt = local_dt_naive
-    except (ValueError, ImportError):
-        parsed_birth_dt = None
+    # Tuổi khởi vận đếm từ giờ sinh theo đồng hồ thường tới giờ giao tiết.
+    parsed_birth_dt = gio_dong_ho
 
     dai_van = build_dai_van_chart(
         pillars=base["pillars"],
