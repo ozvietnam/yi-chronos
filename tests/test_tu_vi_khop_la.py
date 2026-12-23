@@ -58,7 +58,7 @@ def _kq(sao: str, cau: str, la: dict = LA) -> str:
     ("liem_trinh", "Liêm Trinh Hóa Kỵ, chủ về hay lo lắng.", KHONG_KHOP),               # Hóa Kỵ đi với Thiên Cơ
     # 6. sao khác được nhắc
     ("thien_tuong", "Thiên Tướng gặp Hỏa Tinh, Linh Tinh thì hay nóng nảy.", KHONG_KHOP),
-    ("thien_tuong", "Thiên Phủ hội Thiên Tướng là “Tài ấm giáp ấn”.", KHOP),
+    ("thien_tuong", "Thiên Phủ hội Thiên Tướng thì sự nghiệp vững.", KHOP),
     ("thien_tuong", "Thiên Tướng có Thiên Lương giáp cung thì được che chở.", KHOP),     # chữ "giáp" → tính cung kề
     ("thien_tuong", "Thiên Tướng có Thiên Lương hội chiếu thì được che chở.", KHONG_KHOP),
     ("thien_phu", "Thấy Dương Đà, Hỏa Linh, Không Kiếp thì thành bại vô thường.", KHONG_KHOP),
@@ -77,8 +77,45 @@ def test_doi_chieu_cau_voi_la(sao, cau, mong):
 
 
 def test_cau_rieng_la_duoc_danh_dau():
-    assert khop(doc_cau("Thiên Phủ hội Thiên Tướng là “Tài ấm giáp ấn”."), LA, sao_chinh="thien_tuong") == (KHOP, "rieng")
+    assert khop(doc_cau("Thiên Phủ hội Thiên Tướng thì sự nghiệp vững."), LA, sao_chinh="thien_tuong") == (KHOP, "rieng")
     assert khop(doc_cau("Thiên Tướng thuộc hành Thủy."), LA, sao_chinh="thien_tuong") == (KHOP, "")
+
+
+def test_the_giap_an_theo_dung_dinh_nghia_cua_sach():
+    """Trung Châu quyển 2 trang 537. Trước 23/12 máy đánh dấu "đúng lá này" cho cả hai thế, ở mọi lá có Thiên Tướng."""
+    tai_am = doc_cau("Thiên Tướng được “Tài ấm giáp ấn” thì phú quý.")
+    hinh_ky = doc_cau("Thiên Tướng bị “Hình kị giáp ấn” thì bị cô lập.")
+    ca_hai = doc_cau("Thiên Tướng ưa “Tài ấm giáp ấn”, ngại “Hình kỵ giáp ấn”.")
+
+    def la(vi_tri: dict, **hoa) -> dict:
+        return {"vi_tri": {"thien_tuong": 5, "cu_mon": 4, "thien_luong": 6, **vi_tri}, "tu_hoa": hoa}
+
+    def kq(l: dict) -> list[str]:
+        return [khop(c, l, sao_chinh="thien_tuong")[0] for c in (tai_am, hinh_ky)]
+
+    assert kq(la({}, hoa_loc="cu_mon")) == [KHOP, KHONG_KHOP]
+    assert kq(la({}, hoa_ky="cu_mon")) == [KHONG_KHOP, KHOP]
+    assert kq(la({"loc_ton": 5, "kinh_duong": 6, "da_la": 4})) == [KHONG_KHOP, KHOP]   # Lộc Tồn cùng cung thì Kình Đà kẹp
+    assert kq(la({"hoa_tinh": 4, "linh_tinh": 6})) == [KHONG_KHOP, KHOP]
+    assert kq(la({"kinh_duong": 6})) == [KHONG_KHOP, KHONG_KHOP]
+    assert khop(ca_hai, la({}), sao_chinh="thien_tuong")[0] == KHOP                    # câu so sánh thì đúng với mọi lá
+
+
+def test_sao_nho_cung_phai_co_that_tren_la():
+    """Trước 23/12 máy chỉ biết 14 chính tinh và phụ tinh lớn: câu về Thiên Riêu ("vợ chồng đều dâm đãng") hiện cho cả
+    lá không có Thiên Riêu ở cung ấy."""
+    la = {**LA, "sao_nho": {"thien_rieu": 11, "dai_hao": 5, "co_than": 0}}   # Thiên Tướng ở Tỵ (5), đối diện là Hợi (11)
+
+    def kq(cau: str, l: dict = la) -> str:
+        return khop(doc_cau(cau), l, sao_chinh="thien_tuong")[0]
+
+    chu_the = "Thiên Riêu ở cung nào cũng mang nghĩa sinh lý; gặp Thiên Tướng thì nhẹ hơn."
+    assert kq(chu_the) == KHONG_KHOP                                          # chỉ chiếu tới, không ở cung đang đọc
+    assert kq(chu_the, {**la, "sao_nho": {"thien_rieu": 5}}) == KHOP
+    assert kq("Thiên Tướng gặp Thiên Diêu thì phong lưu.") == KHOP            # được nhắc kèm: chiếu tới là đủ
+    assert kq("Thiên Tướng gặp Cô Thần thì một mình.") == KHONG_KHOP
+    assert kq("Thiên Tướng gặp Cô Thần, Đại Hao thì hao của.") == KHOP        # có một trong các sao sách kể
+    assert kq("Thiên Tướng gặp Cô Thần thì một mình.", LA) == KHOP            # lá không ghi vị trí sao nhỏ: không kết luận
 
 
 def test_ly_do_noi_bang_loi_thuong():
@@ -118,7 +155,7 @@ def test_khong_co_gioi_thi_khong_bo_cau_theo_gioi():
 CAU = {
     1: "Thiên Tướng thuộc hành Thủy, hóa khí là Ấn.",
     2: "Đàn bà có Thiên Tướng ở Mệnh thì có nam tính.",
-    3: "Thiên Phủ hội Thiên Tướng là Tài ấm giáp ấn.",
+    3: "Thiên Phủ hội Thiên Tướng thì sự nghiệp vững.",
     4: "Vũ Khúc, Thiên Tướng thủ mệnh ở Dần hoặc Thân chỉ nên làm chức phó.",
     5: "Thiên Tướng ở cung Mệnh của lưu niên thì mẫn cảm.",
     6: "Thiên Tướng thủ mệnh, đối cung ở Hợi có Phá Quân.",

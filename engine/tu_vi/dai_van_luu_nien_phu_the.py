@@ -5,7 +5,7 @@ Trả lời:
 - Năm lưu niên nào có Hồng Loan/Thiên Hỉ bay đến Phu Thê (= năm cát cho hôn nhân)?
 - Năm lưu niên nào cung Phu Thê có Hóa Kỵ trùng điệp (= cảnh báo)?
 
-Source paradigm: Trung Châu Tử Vi Đẩu Số 2 (Vương Đình Chỉ, section 5.3 + 3.x)
+Source paradigm: Trung Châu Tử Vi Đẩu Số 2 (Vương Đình Chi, section 5.3 + 3.x)
 """
 from __future__ import annotations
 from typing import Any

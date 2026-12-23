@@ -400,6 +400,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-23 🎓 SÁCH GHI THÌ GIỮ; ĐỔI BẢNG THÌ CHẠY LẠI KẾT LUẬN CŨ (ADR-0005, ADR-0010 bổ sung)**: em đề xuất bỏ khỏi trang Tử Tức các ý sách nói về số con vì ngại nhạy cảm; CEO bác: _"Chuyện số con cái, sách ghi sao em lại bỏ? Anh nghĩ là nên giữ lại, trừ khi sao này em phản biện được là sách sai."_ Bài học: (1) không nguồn thì im, CÓ nguồn thì giữ và trình bày rõ là lời sách; chỉ bỏ khi nêu được căn cứ sách sai; (2) bảng độ sáng mặc định nay là bản chép nguyên của «Tử Vi Đẩu Số Tân Biên», test buộc khớp từng ô; (3) đổi một bảng dữ liệu thì mọi kết luận "đã kiểm chứng" dựa trên bảng cũ phải chạy lại: tương quan của phái Đằng Sơn đảo thứ tự (0,20 và 0,18 thành 0,13 và 0,21).
 
+- **2026-12-23 🎓 MÁY YẾU VIẾT LẠI THÌ SAI, LỚP CHẤM CÙNG LOẠI MÁY CŨNG MÙ (ADR-0016)**: khách chê khó hiểu, em cho máy rẻ viết lại 2.422 câu sách thành lời thường. Qua ba lớp soát vẫn sai chừng 8 trên 26 câu đọc tay ("tài ăn nói" thành "tài lẻu lỏn"). Nhìn lại thì câu sách vốn đọc được, chỉ vướng vài chục chữ nghề → đổi chữ theo bảng cố định: không bịa được, kiểm được bằng test, chạy ngay. Bài học: (1) trước khi cho máy VIẾT, hỏi xem có cần viết không hay chỉ cần THAY; (2) đọc tay các câu ĐÃ ĐẠT, đừng tin tỉ lệ đạt; (3) sửa luật đối chiếu thì tra định nghĩa trong sách trước: suýt gạt câu "Hình Kỵ giáp Ấn" khỏi đúng lá có thế ấy; (4) việc chạy hàng loạt dùng chung hạn mức với trang thật thì gọi ít lượt, thấy 429 là dừng.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới

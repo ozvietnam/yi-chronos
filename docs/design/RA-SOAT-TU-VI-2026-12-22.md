@@ -245,3 +245,11 @@ Cộng lại: 29.272 ý (75%) nằm trong bộ tới được bài luận; 9.871
 Phần khách chê "dài, khó hiểu, lặp" chủ yếu nằm ở đây. Khi đo thì bài đã không viết được từ khoảng tháng 7 (khóa của các
 nhà cung cấp hết hiệu lực, màn hình không báo). Đã sửa cho viết được, rút còn khoảng một nửa, bỏ chữ nghề, chỉ đưa cho máy
 câu sách tả đúng lá. Chi tiết và số đo: ADR-0012.
+
+## 13. Phần "Mười hai cung" (23/12, đợt 7)
+
+Đo trên 72 lá bất kỳ: 854 trên 864 cung có câu để đọc (10 cung trống ở Huynh Đệ, Nô Bộc, Phụ Mẫu, nơi sách nói ít); 66 trên 72
+lá ra năm câu đầu của cung Mệnh khác nhau, các lá trùng là cùng thế sao; 2,4% câu còn chữ nghề nặng, xếp cuối. Mỗi lần mở
+trang không gọi AI. Lỗi tìm được khi đọc trên lá thật: mọi lá có Thiên Tướng đều bị gắn "đúng lá này" cho hai thế trái
+ngược nhau; đã đối chiếu theo định nghĩa của Trung Châu quyển 2, trang 537. Câu về sao nhỏ (Thiên Riêu, Cô Thần…) hiện cả
+khi lá không có sao ấy ở cung đang đọc; nay máy đối chiếu thêm 32 sao nhỏ. Chi tiết: ADR-0016.

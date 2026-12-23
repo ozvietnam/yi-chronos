@@ -4,6 +4,15 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23 (đợt 7): phần "Mười hai cung"
+- PR #94 đã gộp và đã lên máy chủ (`51b1f847`, đẩy tay 08:03, không gián đoạn); đã thử viết bài dài ngay trong container.
+- Nhánh `feat/tu-vi-dot-7`: ADR-0016. `engine/tinh_hoa/loi_de.py` (bảng đổi chữ nghề), `doc_cung.py` (gom câu theo cung),
+  `MuoiHaiCung.vue`; nhãn câu ở `data/tu_vi/nhan_cau_sach.json`, nạp sách mới thì chạy lại `scripts/phan_loai_cau_sach.py`.
+- **Đừng cho máy rẻ viết lại câu sách:** đã đo, sau ba lớp soát vẫn sai chừng 8 trên 26 câu. Đổi chữ theo bảng thì không bịa được.
+- **MiniMax dùng chung hạn mức với trang thật:** chạy hàng loạt tối đa 3 lượt cùng lúc; 12 lượt là bị chặn (lỗi 429) và khách
+  cũng không viết được bài trong lúc đó.
+- PR #95, #96, #97 của phiên đọc sách đang chờ; sẽ trùng chỗ ở `gate.sh` (số tệp), `gate_files.txt`, sổ này và lộ trình.
+
 ## Phiên 2026-12-23 (đợt 6): bài luận do máy viết
 - PR #93 đã gộp (`main` = `2af86a70`). Nhánh `feat/tu-vi-dot-6`: ADR-0012.
 - Máy viết hỏng im lặng từ khoảng tháng 7: khóa Gemini + DeepSeek hết hiệu lực, OpenRouter bỏ bản miễn phí, MiniMax M3 quá giờ.

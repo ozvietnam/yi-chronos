@@ -26,6 +26,9 @@
         <small v-if="narrative" class="narrative-meta">✨ AI luận theo paradigm đọc đồng dạng — mệnh 7 phần, người 3 phần · bám {{ result.metadata.atoms_pulled }} trích sách</small>
       </section>
 
+      <!-- Phần đọc chính: 12 cung bằng lời thường (ADR-0016), không gọi AI -->
+      <MuoiHaiCung :cung="result.muoi_hai_cung || []" />
+
       <!-- Món chính: luận theo CHỦ ĐỀ ĐỜI SỐNG — bấm món nào nấu món đó -->
       <section class="mon-chinh">
         <h3>🍽️ Luận sâu theo chủ đề</h3>
@@ -342,6 +345,7 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import { renderMarkdown, escapeHtml } from '../utils/tuviMarkdown.js'  // XSS-safe (escape-first)
+import MuoiHaiCung from './MuoiHaiCung.vue'
 
 const props = defineProps({
   // "1988-06-05T23:30" — nếu có thì gọi from-birth, không thì founder-demo

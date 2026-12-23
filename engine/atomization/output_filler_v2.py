@@ -403,7 +403,16 @@ def render_3_layer(la_so: dict) -> dict:
         }
     }
 
+    # Phần đọc chính theo 12 cung, bằng lời thường (ADR-0016). Hỏng thì phần dẫn chứng bên dưới vẫn còn.
+    try:
+        from engine.tinh_hoa.doc_cung import muoi_hai_cung
+        muoi_hai = muoi_hai_cung(per_palace, la_so, la_may)
+    except Exception:
+        _log.exception("lỗi dựng phần mười hai cung")
+        muoi_hai = []
+
     return {
+        "muoi_hai_cung": muoi_hai,
         "lop_1_chuyen_ve_anh": lop_1,
         "lop_2_vi_sao": lop_2,
         "lop_3_sach_co": lop_3,

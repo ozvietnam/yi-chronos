@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data/yi_wiki/wiki.sqlite3"
 
 SCHOOL_LABEL = {
-    "trung-chau-tu-vi-dau-so-2": "Trung Châu (Vương Đình Chỉ)",
+    "trung-chau-tu-vi-dau-so-2": "Trung Châu (Vương Đình Chi)",
     "tu-vi-dau-so-toan-thu-vu-tai-luc": "Trần Đoàn — Toàn Thư (Vũ Tài Lục dịch)",
     "tu-vi-dau-so-toan-thu-zh": "Trần Đoàn — Toàn Thư bản Trung (Q1 Phú + Q3 sao×cung)",
     "tu-vi-nghiem-ly-toan-thu-thien-luong": "Thiên Lương (Nghiệm Lý)",

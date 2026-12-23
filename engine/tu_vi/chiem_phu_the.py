@@ -1,11 +1,11 @@
-"""Chiêm Cung Phu Thê — Bắc phái Trung Châu (Vương Đình Chỉ)
+"""Chiêm Cung Phu Thê — Bắc phái Trung Châu (Vương Đình Chi)
 
 Input: la_so dict từ engine.tu_vi.analyzer.TuViAnalyzer
 Output: luận giải cung Phu Thê có cấu trúc + raw paradigm
 
 Paradigm: data/seeds/tuvi_cung_phu_the_trung_chau.json
 Source: data/restored_books/trung-chau-tu-vi-dau-so-2/content.md section 5.3
-School: Bắc phái Trung Châu — Vương Đình Chỉ
+School: Bắc phái Trung Châu — Vương Đình Chi
 
 Iron Rule #6 (Tử Vi đồng dạng, không predict):
 - KHÔNG trả lời "anh/chị sẽ ly hôn" — paradigm chỉ phản chiếu khuynh hướng
@@ -280,7 +280,7 @@ def chiem_phu_the(
                 "matched": personalized.get("matched", []),
                 "unmatched": personalized.get("unmatched", []),
                 "citation": {
-                    "book": "Trung Châu Tử Vi Đẩu Số 2 — Vương Đình Chỉ",
+                    "book": "Trung Châu Tử Vi Đẩu Số 2 — Vương Đình Chi",
                     "section": f"§5.3 · Chính tinh {star} tại {branch}",
                     "source_file": "data/restored_books/trung-chau-tu-vi-dau-so-2/content.md",
                 },
@@ -348,7 +348,7 @@ def chiem_phu_the_summary_text(la_so: dict) -> str:
     cpt = result["cung_phu_the"]
     lines.append(f"# Cung Phu Thê — {cpt['branch']}")
     lines.append("")
-    lines.append(f"**Trường phái**: Bắc phái Trung Châu (Vương Đình Chỉ, Trương Khai Quyển, Lục Bân Triệu)")
+    lines.append(f"**Trường phái**: Bắc phái Trung Châu (Vương Đình Chi, Trương Khai Quyển, Lục Bân Triệu)")
     lines.append("")
 
     if result["chinh_tinh"]:

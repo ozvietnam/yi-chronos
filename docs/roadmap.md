@@ -32,7 +32,11 @@
         `feat/tu-vi-cau-sach-hop-la` → **đã gộp và đã lên máy chủ thật 22/12 (PR #88, `main` = `313702ed`)**
   - [x] Luật cho cung nhạy cảm ở trang tinh hoa (Tật Ách, Tử Tức: phải ghi rõ là lời sách, có lời nhắc cố định); bỏ
         nhãn phán "(hung)", "điểm cần lưu tâm" ở mục điểm nhấn. PR #89, đã gộp và lên máy chủ 23/12
-  - [ ] Đưa trang tinh hoa lên màn hình luận (ADR-0005; chờ CEO đọc 14 trang bản thử rồi quyết)
+  - [ ] Đưa trang tinh hoa lên màn hình luận (ADR-0005): **tạm dừng**, máy rẻ soạn 168 trang sẽ lặp lại loại lỗi đo được ở
+        ADR-0016. Phần "Mười hai cung" (dưới đây) lo việc dễ đọc trước
+  - [x] Phần "Mười hai cung" mở sẵn: mỗi cung vài câu sách đã đổi chữ nghề thành lời thường theo bảng cố định, bấm là ra nguyên
+        văn, không gọi AI ([ADR-0016](decisions/0016-tu-vi-muoi-hai-cung-doi-chu-nghe-khong-viet-lai.md)). Hai thế "giáp Ấn" của
+        Thiên Tướng đối chiếu theo định nghĩa trong sách. Nhánh `feat/tu-vi-dot-7`, chờ CEO gộp
   - [x] Chép hình độ sáng của Toàn Thư (quyển 2, trang in 87) thành `data/tu_vi/do_sang_toan_thu_zh.json`, có test tự
         kiểm: bảng đang dùng chỉ giống hình 66 ô, khác 95 ô
   - [x] Chép bảng độ sáng của «Tử Vi Đẩu Số Tân Biên» (trang 3–8) thành `data/tu_vi/do_sang_tan_bien.json`: bảng đang
@@ -45,12 +49,13 @@
   - [x] Bộ lọc câu sách: hết gạt oan (Tí, Quí, "hợp với tuổi…"), nhàn cung có gốc chữ Hán, gỡ thẻ sao gắn nhầm tên cụ
         Thiên Lương (ADR-0010, bổ sung đợt 5). PR #93, đã gộp 23/12
   - [x] Bài luận do máy viết: hỏng từ khoảng 07/2026, nay viết được; ngắn còn một nửa, chỉ dùng câu tả đúng lá (ADR-0012).
-        Nhánh `feat/tu-vi-dot-6`
+        PR #94, đã gộp và lên máy chủ 23/12 (`main` = `51b1f847`); thử trên máy chủ: bài mở đầu 46 giây, bài chủ đề 27 giây
   - [ ] **Chờ CEO:** nhập lại khóa Gemini / DeepSeek ở ⚙️ Cài đặt (khóa cũ hết hiệu lực) để bài viết tốt hơn
   - [ ] Chọn bảng độ sáng theo phái ngay trong lời luận (cần thêm mức "lợi", "bất đắc" vào thang điểm)
   - [x] Sổ nối thư viện với kho ý (báo cáo mục 11): 12 bộ trong kho, 8 bộ tới được bài luận
-  - [ ] Ba bộ đã tách ý mà chưa tới bài luận (Toàn Thư bản Hán Q1-3-4, Tường Tế, Nguyệt Đồ) bị giữ lại vì thiếu thẻ
-        theo khuôn chặt, không phải do quên nối (ADR-0010, phần bổ sung): cần một đợt gắn lại thẻ + khử trùng; gộp 12 mục trùng trong danh mục sách
+  - [x] Ba bộ đã tách ý mà chưa tới bài luận: đã soát, **không nối bản hiện có**. Toàn Thư bản Hán chỉ thêm 111 câu dùng được
+        và chưa có nghĩa Việt; Tường Tế là bản dịch máy hỏng; Nguyệt Đồ (180 ý) nối hay không chờ CEO (ADR-0016)
+  - [ ] Gộp 12 mục trùng trong danh mục sách (việc của phiên đọc sách)
   - [ ] **Chờ CEO:** đăng nhập lại Tailscale trên máy chủ (từ 18/12 mỗi lần gộp phải deploy tay)
 - [ ] **Nâng cấp kho tri thức theo bài học hs-code-api** ([ADR-0004](decisions/0004-nang-cap-tri-thuc-ghim-nguon.md),
       kế hoạch `docs/design/NANG-CAP-TRI-THUC-2026-12-18.md`). Đi đúng thứ tự, đạt cổng mới sang bước sau:

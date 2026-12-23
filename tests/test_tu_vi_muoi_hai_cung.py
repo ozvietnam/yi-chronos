@@ -1,0 +1,142 @@
+"""ADR-0016: phần "Mười hai cung". Câu sách chỉ đổi chữ nghề thành lời thường, không mất câu nào, không lạc cung."""
+import json
+
+import pytest
+
+from engine.tinh_hoa import doc_cung, loi_de
+from engine.tinh_hoa.loi_de import de_doc
+from engine.tu_vi.khop_la import IDX_TO_CHI
+
+
+@pytest.mark.parametrize("cau, mong", [
+    ("Thái Dương, Cự Môn ở hai cung này, do tam phương đều vô chính diệu, nên chủ về bị cô lập.",
+     "Thái Dương, Cự Môn ở hai cung này, do các cung chiếu tới đều không có sao chính, nên là dấu hiệu bị cô lập."),
+    ("“Thiên Cơ, Thái Âm” đồng độ ở hai cung Dần hoặc Thân. Cung Dần thì có ba con, hai trai một gái.",
+     "“Thiên Cơ, Thái Âm” cùng đứng ở hai cung Dần hoặc Thân. Cung Dần thì có ba con, hai trai một gái."),
+    ("Thất Sát thủ cung Quan Lộc mà có sát tinh.", "Thất Sát ở cung Quan Lộc mà có sao dữ."),
+    ("Mệnh có Nhật ở Hợi gặp Cự ở Tỵ xung chiếu: về già mới khá giả.",
+     "Mệnh có Thái Dương ở Hợi gặp Cự Môn ở Tỵ chiếu thẳng từ cung đối diện: về già mới khá giả."),
+    ("Gặp Xương Khúc, Không Kiếp thì hay lo.", "Gặp Văn Xương, Văn Khúc, Địa Không, Địa Kiếp thì hay lo."),
+    # tên đủ không bị cắt ngang thành tên tắt; đường kinh trong y học không phải sao
+    ("Thái Dương Đà La đồng cung.", "Thái Dương Đà La ở cùng cung."),
+    ("Thái Dương thuộc hỏa, là Kinh Dương Minh.", "Thái Dương thuộc hỏa, là Kinh Dương Minh."),
+    ("Thái Âm hội Thiên Cơ Hóa Kỵ, tình hình cát hung thất thường.", "Thái Âm gặp Thiên Cơ Hóa Kỵ, tình hình tốt xấu thất thường."),
+    ("Nói về quan hệ xã hội thì có cơ hội tốt.", "Nói về quan hệ xã hội thì có cơ hội tốt."),
+    # chữ in sai trong bản quét
+    ("Có sao Thiên Tường đông độ.", "Có sao Thiên Tướng ở cùng cung."),
+    # câu đã dễ đọc thì để nguyên
+    ("Làm việc thích rõ ràng, công khai, có kết quả cụ thể.", "Làm việc thích rõ ràng, công khai, có kết quả cụ thể."),
+    ("", ""),
+])
+def test_doi_chu_nghe_thanh_loi_thuong(cau, mong):
+    assert de_doc(cau) == mong
+
+
+def test_khong_lam_nhe_loi_sach():
+    """Sách ghi thì giữ (CEO 23/12): số con, chữ "không", lời nặng còn nguyên sau khi đổi chữ."""
+    cau = ("Cự Môn thủ cung Tử Nữ, chủ về không có con trai, hoặc có 2 con mà hình khắc; miếu vượng thì một con, "
+           "hội hợp sát tinh thì cô độc.")
+    ra = de_doc(cau)
+    for chu in ("không có con trai", "2 con", "một con", "cô độc", "khắc", "Cự Môn"):
+        assert chu in ra, (chu, ra)
+    assert ra.count("không") == cau.count("không")
+
+
+def _atom(i, chu, khop="chung", **them):
+    return {"atom_id": i, "source_quote": chu, "khop_la": khop, "la_loi_sach": True, "page_start": 10 + i, **them}
+
+
+# Lá giả: Mệnh ở Tỵ có Thiên Tướng; Quan Lộc ở Dậu không có sao chính, đối diện là Tử Vi, Tham Lang ở Mão.
+_FN = dict(zip(("menh", "huynh_de", "phu_the", "tu_tuc", "tai_bach", "tat_ach", "thien_di", "no_boc", "quan_loc", "dien_trach",
+                "phuc_duc", "phu_mau"), ("ti", "thin", "mao", "dan", "suu", "ty", "hoi", "tuat", "dau", "than", "mui", "ngo")))
+_SAO = {"ti": ["thien_tuong"], "mao": ["tu_vi", "tham_lang"], "ty": ["thai_duong"], "dan": ["thien_co", "thai_am"]}
+
+
+@pytest.fixture
+def doc(monkeypatch):
+    kho, goi = {}, []
+
+    def gia(sao, cung, **kw):
+        goi.append((sao, cung, kw["chi"], kw["la"]["vi_tri"].get(sao)))
+        return {"schools": {"trung_chau": kho.get((sao, cung), [])}}
+
+    monkeypatch.setattr(doc_cung, "luan_sao_cung", gia)
+    monkeypatch.setattr(loi_de, "_bang", lambda: {})
+    vi_tri = {s: IDX_TO_CHI.index(c) for c, ds in _SAO.items() for s in ds}
+
+    def chay():
+        ra = doc_cung.muoi_hai_cung({}, {"fn_to_chi": _FN, "chinh_tinh_per_palace": _SAO, "gender": "M"}, {"vi_tri": vi_tri})
+        return {c["cung"]: c for c in ra}
+    chay.kho, chay.goi = kho, goi
+    return chay
+
+
+def test_du_muoi_hai_cung_menh_dung_dau(doc):
+    ra = doc()
+    assert len(ra) == 12 and next(iter(ra)) == "menh"
+    assert all(c["noi_ve"] and c["tu_soi"].endswith("?") for c in ra.values())
+
+
+def test_cau_theo_vi_tri_chi_doc_o_cung_menh(doc):
+    """"Nhật ở Tý: người tài giỏi" nói về người có Thái Dương ở Mệnh; để ở cung Tật Ách thì lạc đề."""
+    doc()
+    assert ("thien_tuong", "ti", "ti", 5) in doc.goi
+    assert not [g for g in doc.goi if g[1] in IDX_TO_CHI and g[1] != "ti"]
+
+
+def test_cung_khong_co_sao_chinh_thi_muon_sao_cung_doi_dien(doc):
+    doc.kho[("tu_vi", "quan_loc")] = [_atom(1, "Tử Vi ở cung Quan Lộc thì hợp việc quản lý.")]
+    c = doc()["quan_loc"]
+    assert c["muon_sao"] and c["sao"] == ["Tử Vi", "Tham Lang"] and c["cau"][0]["muon"]
+    assert ("tu_vi", "quan_loc", "dau", IDX_TO_CHI.index("dau")) in doc.goi   # đối chiếu như thể sao đứng ở cung này
+
+
+def test_khong_mat_cau_nao_va_noi_ro_vi_sao_de_rieng(doc, monkeypatch):
+    cau = {1: "Thái Dương ở cung Tật Ách hay đau đầu.", 2: "Thái Dương ở cung Tật Ách dễ mù.", 3: "Thái Dương đối cung là Cự Môn."}
+    doc.kho[("thai_duong", "tat_ach")] = [_atom(i, t) for i, t in cau.items()]
+    monkeypatch.setattr(loi_de, "_bang", lambda: {"3": {"van": loi_de.van_tay(cau[3]), "ve": "nghe"}})
+    c = doc()["tat_ach"]
+    assert [x["atom_id"] for x in c["cau"]] == [1]
+    assert {x["atom_id"]: x["vi"] for x in c["khac"]} == {2: "benh_nang", 3: "cach_xem"}
+    assert [x["nguyen_van"] for x in c["khac"]] == [cau[2], cau[3]]
+    assert "không phải chẩn đoán" in c["nhac"]
+
+
+def test_loi_sach_ve_con_cai_duoc_giu_o_phan_chinh(doc):
+    doc.kho[("thien_co", "tu_tuc")] = [_atom(1, "Thiên Cơ ở cung Tử Nữ có hai con, dễ sẩy thai.")]
+    c = doc()["tu_tuc"]
+    assert c["cau"][0]["loi"] == "Thiên Cơ ở cung Tử Tức có hai con, dễ sẩy thai." and not c["khac"]
+
+
+def test_cau_ta_chung_mo_dau_roi_toi_cau_rieng_cau_chua_chac_cuoi(doc):
+    dai = "Thiên Tướng là người chỉn chu, hiền lành, giữ chữ tín, " + "thích giúp người và hay lo việc chung, " * 3 + "ít khi nóng giận."
+    doc.kho[("thien_tuong", "menh")] = [
+        _atom(1, "Thiên Tướng gặp Lộc Tồn thì có của.", "rieng"), _atom(2, "Thiên Tướng ở Mệnh thì hay lo xa.", "chua_ro", khop_ghi_chu="thiếu một sao"),
+        _atom(3, "Thiên Tướng ở Mệnh thì thật thà."), _atom(4, dai)]
+    assert [x["atom_id"] for x in doc()["menh"]["cau"]] == [4, 1, 3, 2]
+
+
+def test_cau_mo_dau_phai_noi_ve_chinh_sao_ay(doc):
+    dem = " và nhiều việc khác nữa cần kể ra cho rõ ràng" * 3
+    doc.kho[("thien_tuong", "menh")] = [
+        _atom(1, "Phá Quân gặp Thiên Tướng thì hay đổi nghề" + dem + dem), _atom(2, "Thiên Tướng ở Mệnh thật thà, ở cung Tài Bạch thì rộng rãi" + dem),
+        _atom(3, "Thiên Tướng là người giữ lời" + dem), _atom(4, "Thiên Tướng hiền.")]
+    assert doc()["menh"]["cau"][0]["atom_id"] == 3
+
+
+def test_hai_sach_noi_gan_nhu_mot_cau_thi_gop_nguon(doc):
+    doc.kho[("thien_tuong", "menh")] = [_atom(1, "Thiên Tướng ở cung Mệnh thì thật thà, hay giúp người."),
+                                        _atom(2, "Thiên Tướng ở cung Mệnh thì thật thà và hay giúp người.")]
+    (c,) = doc()["menh"]["cau"]
+    assert c["nguon"] == ["Trung Châu, trang 11", "Trung Châu, trang 12"]
+
+
+def test_nhan_het_hieu_luc_khi_cau_goc_doi(monkeypatch):
+    monkeypatch.setattr(loi_de, "_bang", lambda: {"7": {"van": loi_de.van_tay("câu cũ"), "ve": "nghe"}})
+    assert loi_de.nhan(7, "câu  cũ") == "nghe" and loi_de.nhan(7, "câu mới") == "nguoi" and loi_de.nhan(8, "x") == "nguoi"
+
+
+def test_tep_nhan_dung_dang():
+    y = json.loads(loi_de.TEP.read_text(encoding="utf-8"))["y"]
+    assert len(y) > 2500 and {m["ve"] for m in y.values()} == {"nguoi", "nghe", "phu"}
+    assert all(len(m["van"]) == 10 for m in y.values())

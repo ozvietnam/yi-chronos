@@ -1,6 +1,6 @@
 """Trung Châu Tử Vi Đẩu Số — paradigm kết tinh từ 32 vòng thâm nhuần Q2 (2026-06-08).
 
-Sau khi đọc xuyên 900 trang Q2 (Vương Đình Chỉ), em chốt 3 IRON RULE
+Sau khi đọc xuyên 900 trang Q2 (Vương Đình Chi), em chốt 3 IRON RULE
 + 14 paradigm chính tinh × cung trọng yếu vào module này.
 
 Output: build_trung_chau_context(la_so, gender) → str
@@ -21,7 +21,7 @@ from .chiem_phu_the import _find_palace, _stars_at_branch_idx
 # IRON RULES CỐT TRUNG CHÂU (luôn inject)
 # ════════════════════════════════════════════════════════════════
 
-IRON_RULES_HEADER = """━━━ 🔑 BÍ TRUYỀN TRUNG CHÂU (Vương Đình Chỉ Q2 — paradigm CỐT) ━━━
+IRON_RULES_HEADER = """━━━ 🔑 BÍ TRUYỀN TRUNG CHÂU (Vương Đình Chi Q2 — paradigm CỐT) ━━━
 
 **3 Iron Rule khi luận giải lá số** (KHÔNG được vi phạm):
 
@@ -351,7 +351,7 @@ def build_trung_chau_context(la_so: dict, gender: str = "nam") -> str:
         "- Áp dụng 3 Iron Rule TRUNG CHÂU vào tất cả 10 sections\n"
         "- Đặc biệt section 6 ĐẠI VẬN, section 7 LƯU NIÊN, section 10 KẾT TÂM AN:\n"
         "  PHẢI dùng nguyên tắc DI CUNG HOÁN VỊ — không chỉ xem cung Mệnh đại vận\n"
-        "- Trích quote Hán-Việt từ Vương Đình Chỉ Q2 khi phù hợp + DỊCH SANG VIỆT NGAY SAU\n"
+        "- Trích quote Hán-Việt từ Vương Đình Chi Q2 khi phù hợp + DỊCH SANG VIỆT NGAY SAU\n"
         "- KHÔNG predict tuyệt đối — dùng paradigm phản chiếu"
     )
 
