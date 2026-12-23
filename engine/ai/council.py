@@ -89,7 +89,7 @@ def sage_model(provider: "LLMProvider", fallback: str | None = None) -> str:
     (deepseek-v4-pro, MiniMax-M3, R1) đốt sạch max_tokens vào <think> → content RỖNG
     (đo prod 2026-06-24). Map mỗi provider sang biến thể non-reasoning, nhanh + tin cậy.
 
-    Provider ngoài map (gemini-flash, openrouter glm-air) → default đã non-reasoning →
+    Provider ngoài map (gemini-flash, openrouter gemma) → default đã non-reasoning →
     trả `fallback` (nếu caller có model riêng) hoặc `provider.default_model`.
     """
     return _SAGE_FAST_MODEL.get(provider.name) or fallback or provider.default_model

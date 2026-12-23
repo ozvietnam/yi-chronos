@@ -7,11 +7,15 @@
 ## Phiên 2026-12-23 (đêm muộn): dồn cho người dùng thật đầu tiên — ADR-0031
 - **CEO:** "Duyệt kết hoạch em đề xuất. Triển khai luôn, tự hành , không hỏi." Kế hoạch ba việc: đi thử như người mới; sửa chỗ làm người ta bỏ
   đi và gắn số đo; CEO gửi cho chừng 10 người quen. Tạm gác: thêm sách, trang tinh hoa, phái Thiên Kỷ, Tử Vi đợt 4–5.
-- **Nhánh `feat/nguoi-dung-dau-tien`:** trang đầu mới (`TrangChu.vue`, `LaSoLuoi.vue`, `ONgaySinh.vue`), lời mời thay cho lỗi 401 (`MoiDangKy.vue`),
+- **Đã gộp (PR #112) và lên máy chủ 23/12** (`2c5982e1`): đi lại đường khách lạ trên trang thật, điện thoại và máy tính, không vướng.
+- **Bài 99 xu tối 23/12 không viết được** (không trừ xu): MiniMax, khoá sống duy nhất, hết lượt khung 22:00–03:00 chỉ sau 41 phút; tuần còn 53%.
+  Máy chủ và máy dev dùng chung khoá này (đã so dấu băm); chưa rõ việc nào đã rút hết. Xem còn bao nhiêu: `GET https://api.minimax.io/v1/api/openplatform/coding_plan/remains` kèm khoá.
+  Máy miễn phí của OpenRouter không gánh được bài dài (nghẽn, hoặc quá 6 phút). **Nên có khoá riêng cho trang này trước khi mời khách.**
+- **Phần đã làm:** trang đầu mới (`TrangChu.vue`, `LaSoLuoi.vue`, `ONgaySinh.vue`), lời mời thay cho lỗi 401 (`MoiDangKy.vue`),
   sổ đếm chín bước (`engine/buoc_di.py`, Admin → "Khách dừng ở đâu"), ô góp ý, lời thường ở mọi mục, ảnh chia sẻ.
 - **Hai lỗi thật lộ ra khi đi thử:** báo cáo Bát Tự miễn phí có ba trên mười mục luôn rỗng; đại vận Hà Lạc khởi sai hào (310 trên 400 lá thử).
 - **Việc kế:** sau khi có vài chục lượt ghé, mở bảng "Khách dừng ở đâu" và đọc ô góp ý, sửa đúng bước rơi nhiều nhất. Link gửi bạn bè:
-  `https://kinhdich.online/?tu=ban-be` (bảng tách được lượt đến từ link này).
+  `https://kinhdich.online/?tu=ban-be` (bảng tách được lượt đến từ link này). Lời mời soạn sẵn: [LOI-MOI-BAN-BE](design/LOI-MOI-BAN-BE-2026-12-23.md).
 - **Khi thêm lời cho khách:** lỗi đi qua `lib/loiDeHieu.js`, không in chữ của máy chủ; phần cần tài khoản dùng `MoiDangKy`.
 
 ## Phiên 2026-12-23 (khuya, tiếp): thử bài thật trên máy chủ, sửa năm bài trả xu — ADR-0028
