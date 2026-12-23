@@ -188,9 +188,9 @@
    - [ ] Khoá máy viết riêng cho trang (DeepSeek hoặc gói MiniMax khác), trước khi mời khách — **CEO làm**
    - [ ] CEO gửi link cho chừng 10 người quen; đọc bảng "Khách dừng ở đâu" và góp ý, sửa bước rơi nhiều nhất
    - [ ] Mục riêng cho nữ mệnh trong bài Bát Tự: soát lời theo sách rồi mới bật
-   - [ ] Trang "Vũ trụ hiện tại" cho người mới ([ADR-0033](decisions/0033-vu-tru-hien-tai-ba-vong-quay.md)): ba vòng quay thật → bốn trụ →
+   - [ ] Trang "Vũ trụ hiện tại" cho người mới ([ADR-0034](decisions/0034-vu-tru-hien-tai-ba-vong-quay.md)): ba vòng quay thật → bốn trụ →
          mười hai quẻ → từng môn → lúc bạn sinh. Mã xong ở nhánh `feat/vu-tru-hien-tai-ba-vong-quay`, **chờ CEO xem và duyệt gộp**
-   - [ ] Sáu việc lộ ra khi làm trang ấy (mục "Việc lộ ra" của ADR-0033); việc đầu là tuổi khởi đại vận Bát Tự còn dùng phép ước tiết khí
+   - [ ] Sáu việc lộ ra khi làm trang ấy (mục "Việc lộ ra" của ADR-0034); việc đầu là tuổi khởi đại vận Bát Tự còn dùng phép ước tiết khí
 1. [x] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — CEO đồng ý 23/12, [ADR-0027](decisions/0027-kho-chinh-nam-trong-o-luu-ben.md)
 2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**
    - [x] Thử bài thật sau PR #105 và sửa các bài trả xu và hội đồng — [ADR-0028](decisions/0028-bai-tra-xu-chi-noi-lai-cau-hop-la.md), PR #108, đã gộp và lên máy chủ 23/12 (`2c6fda4c`)

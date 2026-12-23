@@ -4,13 +4,13 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Fable 5.2)
 
-## Phiên 2026-12-23 (nửa đêm): trang "Vũ trụ hiện tại" cho người mới — ADR-0033
+## Phiên 2026-12-23 (nửa đêm): trang "Vũ trụ hiện tại" cho người mới — ADR-0034
 - **CEO:** "học tập nghiên cứu, nâng cấp tối đa trang " vũ trụ hiện tại" làm sao để người mới vào thấy được mối liên hệ, hữu ích, trình bày thật đẹp nhé."
 - **Nhánh `feat/vu-tru-hien-tai-ba-vong-quay`** (đã cập nhật lên `main` = `a68b7b87`): trang mới ở `client/webapp/src/components/vutru/`,
   số đo ở `engine/vu_tru_luc.py`, câu sách kèm trang ở `engine/vu_tru_can_cu.py`, cổng `POST /api/vu-tru/luc`. Chờ CEO xem và duyệt gộp.
 - **Bỏ khỏi trang:** nhãn Cát / Bình / Hung (lấy số dư chia ba), vòng sao Tử Vi mô phỏng, câu gợi ý viết sẵn, bảng điểm Thiên / Địa.
 - **Sửa số đo:** tiết khí theo thời khắc chuyển tiết thật (phép cũ sai tiết ở 11,7% thời điểm thử), độ sáng trăng, Trực của ngày.
-- **Việc kế:** sáu việc ở mục "Việc lộ ra" của ADR-0033. Nên làm trước: tuổi khởi đại vận Bát Tự (`engine/bat_tu/starting_age.py`) còn dùng phép ước cũ.
+- **Việc kế:** sáu việc ở mục "Việc lộ ra" của ADR-0034. Nên làm trước: tuổi khởi đại vận Bát Tự (`engine/bat_tu/starting_age.py`) còn dùng phép ước cũ.
 - **Khi thêm câu sách vào trang này:** thêm vào `engine/vu_tru_can_cu.py` kèm sách và số trang. Đổi hình dạng dữ liệu thì chép lại mẫu:
   `YI_UPDATE_MAU_VU_TRU=1 .venv/bin/python3 -m pytest tests/test_vu_tru_luc.py -q -k mau_cua_test`.
 - **Lên máy chủ:** không cần chép tệp dữ liệu, kho không đổi.

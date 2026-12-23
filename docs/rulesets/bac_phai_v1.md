@@ -174,7 +174,7 @@ Mục tiêu: chuẩn hóa rule để backend/frontend/test dùng cùng một ngu
 - **Logic**:
   - Chuyển đổi âm lịch cơ bản theo lịch VN.
   - Suy ra thứ trong tuần và trực ngày (chi ngày so với chi tháng). Nhãn vận hạn Cát / Bình / Hung đã bỏ ngày 2026-12-23
-    (ADR-0033): nó lấy số dư chia ba, không dựa sách nào.
+    (ADR-0034): nó lấy số dư chia ba, không dựa sách nào.
 - **Output**:
   - `almanac.lunar_date`
   - `almanac.weekday_vi`

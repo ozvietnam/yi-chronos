@@ -1,7 +1,7 @@
-# ADR-0033: Trang "Vũ trụ hiện tại" kể một mạch từ ba vòng quay thật tới lá số
+# ADR-0034: Trang "Vũ trụ hiện tại" kể một mạch từ ba vòng quay thật tới lá số
 
 - Ngày: 2026-12-23
-- Trạng thái: mã xong, chờ CEO xem và duyệt gộp
+- Trạng thái: mã xong, chờ CEO xem và duyệt gộp (PR #117). Số 0033 thuộc PR #116 của phiên khác, mở trước
 - CEO giao: "học tập nghiên cứu, nâng cấp tối đa trang " vũ trụ hiện tại" làm sao để người mới vào thấy được mối liên hệ, hữu ích,
   trình bày thật đẹp nhé."
 
