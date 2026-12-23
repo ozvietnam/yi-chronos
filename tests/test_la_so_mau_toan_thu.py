@@ -14,6 +14,9 @@ D = json.loads((GOC / "data/tu_dien_co_nguon/la_so_mau_toan_thu_quyen4.json").re
 CAN = dict(zip("甲乙丙丁戊己庚辛壬癸", A.STEMS_TVI))
 CHI_HAN = "子丑寅卯辰巳午未申酉戌亥"
 CHI = dict(zip(CHI_HAN, A.BRANCHES_TVI))
+HAN_SAO = dict(zip(("Tử Vi", "Thiên Cơ", "Thái Dương", "Vũ Khúc", "Thiên Đồng", "Liêm Trinh", "Thiên Phủ", "Thái Âm", "Tham Lang",
+                    "Cự Môn", "Thiên Tướng", "Thiên Lương", "Thất Sát", "Phá Quân"),
+                   "紫微 天機 太陽 武曲 天同 廉貞 天府 太陰 貪狼 巨門 天相 天梁 七殺 破軍".split()))
 TEN_CUC = {2: "水二局", 3: "木三局", 4: "金四局", 5: "土五局", 6: "火六局"}
 
 
@@ -128,3 +131,63 @@ def test_hai_chu_tu_vi_ve_trong_la_so_voi_o_may_an():
     # sáu lá lệch ngày: Cục in vẫn trùng Cục máy, nên phép thử Cục không thấy được chỗ lệch này
     assert sorted((r["trang_tep"], r["ben"]) for r in du if "lech_ngay" in r["la_ve"]) == [
         (202, "phai"), (203, "phai"), (210, "phai"), (237, "phai"), (239, "phai"), (249, "trai")]
+
+
+# ── Sao trong 12 ô (scripts/doc_o_la_so.py, 23/12/2026) ─────────────────────────────────────────────────────────────
+
+O12 = {(r["trang_tep"], r["ben"]): r["sao"] for r in json.loads(
+    (GOC / "data/tu_dien_co_nguon/la_so_mau_12_o_toan_thu_quyen4.json").read_text(encoding="utf-8"))["la"]}
+
+
+def _la_sach() -> list[tuple[dict, dict]]:
+    """(lá, sao đọc được) của các lá có dòng sinh hợp với hình; lá sách in lệch ngày thì lấy ngày hợp với hình."""
+    ra = []
+    for r in D["la"]:
+        if "khuyet" in r or r.get("phan_xu", {}).get("loai") == "chua_phan_xu":
+            continue
+        r = {**r, **r.get("phan_xu", {}).get("sua_de_xuat", {})}
+        if "lech_ngay" in r["la_ve"]:
+            r["ngay"] = r["la_ve"]["lech_ngay"]["ngay_hop"][0]
+        ra.append((r, O12[r["trang_tep"], r["ben"]]))
+    return ra
+
+
+def test_23_sao_may_an_dung_o_sach_ve():
+    """14 chính tinh và 9 phụ tinh: 1.800 chỗ đọc được, máy đặt cùng ô ở hơn 98%; chỗ lệch là lỗi khắc lẻ tẻ, không sao nào lệch theo luật."""
+    dung, lech = collections.Counter(), collections.Counter()
+    for r, sao in _la_sach():
+        tv = CHI_HAN.index(_may(r)[1])
+        can, gio = CAN[r["nam_can"]], A.hour_index_from_branch(CHI[r["gio"]])
+        khoi, viet = A.thien_khoi_viet(can)
+        o = {HAN_SAO[k]: v for k, v in A.place_14_chinh_tinh(tv).items()} | {
+            "左輔": A.ta_phu(r["thang"]), "右弼": A.huu_bat(r["thang"]), "文昌": A.van_xuong(gio), "文曲": A.van_khuc(gio),
+            "天魁": khoi, "天鉞": viet, "祿存": A.loc_ton(can), "擎羊": A.kinh_duong(can), "陀羅": A.da_la(can)}
+        for s, i in o.items():
+            if s in sao:
+                (dung if CHI_HAN[i] in sao[s] else lech)[s] += 1
+    assert len(dung) == 23 and min(dung.values()) >= 45, dung
+    assert sum(dung.values()) >= 1750 and sum(lech.values()) <= 0.02 * sum(dung.values()), lech
+    assert max(lech.values()) <= 3, lech
+
+
+def test_hoa_linh_trong_la_sach_an_theo_chi_nam_khong_dem_gio():
+    """Cả 114 lá đặt Hỏa, Linh ngay ở cung mà bài quyết nêu theo chi năm. Máy đang đếm thêm giờ sinh (lối của Trung Châu), nên chỉ
+    trùng ở những lá sinh giờ Tý. Test này giữ SỰ THẬT TRONG SÁCH; đổi lối của máy hay không là việc của ADR."""
+    theo_nam, co_gio, tong = 0, 0, 0
+    for r, sao in _la_sach():
+        chi, gio = CHI[r["nam_chi"]], A.hour_index_from_branch(CHI[r["gio"]])
+        for s, khoi, may in zip(("火星", "鈴星"), A.hoa_linh_tinh(chi, 1), A.hoa_linh_tinh(chi, gio), strict=True):
+            if s in sao:
+                tong += 1
+                theo_nam += CHI_HAN[khoi] in sao[s]
+                co_gio += CHI_HAN[may] in sao[s]
+    assert theo_nam == tong >= 130
+    assert co_gio <= 0.15 * tong
+
+
+def test_dau_quan_trong_la_sach_tinh_theo_nam_dang_xem():
+    """Lá mẫu vẽ cho NĂM MẤT của chủ lá: 斗君 đếm từ ô có chữ 太歲 của năm ấy, đúng câu «於流年太歲宮起正月» (trang in 72)."""
+    co = [(r, s) for r, s in _la_sach() if len(s.get("斗君", "")) == 1 and len(s.get("太歲", "")) == 1]
+    assert len(co) >= 6
+    for r, s in co:
+        assert CHI_HAN[A.dau_quan(CHI[s["太歲"]], r["thang"], CHI[r["gio"]])] == s["斗君"], r["ten"]

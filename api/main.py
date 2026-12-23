@@ -150,11 +150,9 @@ def _init_db_startup(
     thì 5 lần thử là không đủ, 14/18 worker vẫn chết. `budget_s` phải nhỏ hơn hẳn `timeout` của
     gunicorn (180 s) — trong lúc chờ, worker không gửi nhịp tim cho tiến trình chủ.
 
-    Vì sao DB lại trống sau MỖI lần deploy (gốc rễ, chưa sửa ở đây): docker-compose.prod.yml
-    đặt `YI_CHRONOS_DATABASE_URL=sqlite:///Users/...` — 3 dấu gạch chéo = đường dẫn TƯƠNG ĐỐI,
-    nên file DB nằm trong lớp ghi của container chứ không nằm trong volume `data/`, và mất theo
-    container cũ. Sửa thành 4 gạch (`sqlite:////Users/...`) thì DB về volume; hàm này vẫn cần
-    cho lần khởi động đầu và mỗi khi thêm bảng mới.
+    Trước 2026-12-23 DB trống lại sau MỖI lần deploy vì docker-compose.prod.yml ghi 3 gạch
+    (`sqlite:///Users/...` = đường dẫn tương đối, nằm trong container). Nay 4 gạch, DB nằm ở ổ
+    lưu bền (ADR-0027); hàm này vẫn cần cho lần khởi động đầu và mỗi khi thêm bảng mới.
     """
     deadline = clock() + budget_s
     attempt = 0
@@ -3200,10 +3198,11 @@ def hermes_sages(http_request: Request) -> dict:
     """Danh sách sage cho picker trang Hỏi Hermes (login). Metadata công khai, không nhạy cảm."""
     from api.auth import require_user
     require_user(http_request)
-    from engine.ai.prompt_store import AGENT_IDS, AGENT_METADATA
+    from engine.ai.la_cho_sage import CAC_MON
+    from engine.ai.prompt_store import AGENT_METADATA
     from engine.admin_hermes import is_sage_enabled
-    sages = [{"tag": t, **AGENT_METADATA.get(t, {})}
-             for t in AGENT_IDS if is_sage_enabled(t)]
+    # Chỉ các môn đọc được từ giờ sinh. Môn gieo quẻ cần một lần gieo riêng: mời vào đây thì sage phải tự đặt ra quẻ (ADR-0028).
+    sages = [{"tag": t, **AGENT_METADATA.get(t, {})} for t in CAC_MON if is_sage_enabled(t)]
     return {"status": "ok", "sages": sages}
 
 

@@ -298,6 +298,7 @@ POST /api/tu-vi/luan-con
 GET /api/tu-vi/luu-nguyet
 POST /api/tu-vi/match-cach-cuc
 POST /api/tu-vi/phe-menh-sau
+GET /api/tu-vi/phe-menh-sau/tinh-trang
 GET /api/tu-vi/q4/10-buoc-luan
 POST /api/tu-vi/q4/cdk/eval-cach-cuc
 POST /api/tu-vi/q4/cdk/luan-cung

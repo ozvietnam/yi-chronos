@@ -164,6 +164,15 @@ def build_expert_context(question: str, agent_id: str, *, limit: int = 4) -> str
             except Exception:
                 pass   # pass 2 best-effort — lỗi thì giữ nguyên pass 1
 
+        # CEO duyệt 23/12/2026: hội đồng ưu tiên bản dịch từ chữ Hán của Toàn Thư. Có đoạn đúng sao, đúng chuyện thì đứng đầu.
+        if corpus == _CORPUS_BY_AGENT["tu_vi"]:
+            try:
+                han = r.tim_ban_han(question)
+                co = {a.atom_id for a in han}
+                atoms = han + [a for a in atoms if a.atom_id not in co]
+            except Exception as e:
+                logger.info("expert_context: bỏ qua bản chữ Hán: %s", str(e)[:80])
+
         body = _fmt(atoms, limit)
         if not body:
             return ""

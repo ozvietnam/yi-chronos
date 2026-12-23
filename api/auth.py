@@ -1044,9 +1044,8 @@ def setup_profile(req: SetupProfileRequest, request: Request) -> dict:
     _record_audit("setup_profile", user_id=user["user_id"], target_email=user["email"],
                   request=request, details={"birth": req.birth_datetime_local, "gender": req.gender})
 
-    # 🚀 Auto-trigger full Tử Vi pipeline (background) — user không phải chờ + tự click 4 lần
-    # Đường dẫn: TuViAnalyzer → engine.yi_publishing.translator.get_deepseek_client()
-    # → https://api.deepseek.com/v1 (DeepSeek native chính chủ, key in data/ai_keys.json)
+    # Tính sẵn cách cục ở nền (mã tính, không hỏi máy viết). Đại vận, năm, tháng từng chạy theo ở đây: 29 lượt hỏi máy cho mỗi người
+    # đăng ký, mà không màn hình nào đọc; nay tính ngay lúc trang quản trị xuất bản PDF (ADR-0028).
     auto_job_id = None
     try:
         from engine.tu_vi.analyzer import TuViAnalyzer, Person
@@ -1064,9 +1063,6 @@ def setup_profile(req: SetupProfileRequest, request: Request) -> dict:
             try:
                 analyzer = TuViAnalyzer(analyzer_person)
                 analyzer.discover_cach_cuc()
-                analyzer.dai_van_annotate()
-                analyzer.luu_nien(2026, 2030)
-                analyzer.luu_nguyet(2026)
                 logger.info(f"auto-pipeline done for user_id={user['user_id']}")
             except Exception as e:
                 logger.warning(f"auto-pipeline failed for user_id={user['user_id']}: {e}")

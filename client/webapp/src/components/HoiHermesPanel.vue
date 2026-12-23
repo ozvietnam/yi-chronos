@@ -120,6 +120,7 @@ onUnmounted(stopTimers);
         <span>{{ s.icon }}</span> {{ s.name_vi }}
       </button>
       <span v-if="!picked.size" class="hh-auto">↳ đang để Trọng tài tự chọn</span>
+      <span class="hh-auto">Mai Hoa, Lục Hào, Liên Hoa cần gieo một quẻ riêng cho câu hỏi: mời vào mục của từng môn.</span>
     </div>
 
     <!-- Câu hỏi -->

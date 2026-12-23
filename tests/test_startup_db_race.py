@@ -174,3 +174,17 @@ def test_many_workers_creating_the_schema_at_once_all_succeed(tmp_path):
         "SELECT name FROM sqlite_master WHERE type='table'"
     )}
     assert "gps_prediction" in tables and "universe_snapshot" in tables
+
+
+def test_kho_chinh_tren_may_chu_nam_trong_o_luu_ben():
+    """Ba gạch (`sqlite:///Users/...`) là đường dẫn tương đối: kho nằm trong container, mất sạch sau mỗi lần deploy
+    (bị vậy từ tháng 5 tới 23/12/2026 mà không ai thấy, vì trang vẫn chạy). Kho phải nằm dưới ổ `data` gắn từ ngoài."""
+    import re
+    from pathlib import Path, PurePosixPath
+
+    compose = (Path(__file__).resolve().parents[1] / "docker-compose.prod.yml").read_text(encoding="utf-8")
+    kho = re.findall(r"^\s*- YI_CHRONOS_DATABASE_URL=sqlite:///(\S+)$", compose, re.M)
+    o_ben = re.findall(r"^\s*- /opt/yi-chronos/data:(\S+)$", compose, re.M)
+    assert len(kho) == compose.count("YI_CHRONOS_DATABASE_URL=") == len(o_ben) == 3
+    for duong, o in zip(kho, o_ben, strict=True):
+        assert PurePosixPath(duong).parent == PurePosixPath(o), f"kho {duong!r} nằm ngoài ổ lưu bền {o!r}"

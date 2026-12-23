@@ -126,12 +126,11 @@ Các cuốn còn lại để tra, chưa tách. «Tường Tế» bản hiện c�
 
 *Xong khi:* mỗi ý trong 56 ý có lời dẫn, hoặc ghi rõ đã đọc mà không dẫn được; không còn mã Tử Vi nào không ai gọi mà thiếu lý do giữ.
 
-## 3. Ba việc chỉ CEO làm được
+## 3. Hai việc chỉ CEO làm được
 
 | Việc | Vì sao cần |
 |---|---|
 | Nhập khóa Gemini hoặc DeepSeek ở ⚙️ Cài đặt | Đợt 4 tách ý nhanh hơn, không giành hạn mức với trang thật (nay chỉ còn MiniMax chạy) |
-| Đăng nhập lại Tailscale (mạng riêng nối GitHub với máy chủ) trên máy chủ | Từ 18/12 mỗi lần gộp phải đưa lên máy chủ bằng tay |
 | Duyệt thứ tự sách ở đợt 4 | Tách ý là phần tốn máy nhất |
 
 ## 4. Chưa soi được

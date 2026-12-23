@@ -75,6 +75,9 @@ data/tu_vi/oracle_cards/
 docs/
 **/*.md
 !README.md
+# Lời nhắc của sage, trọng tài và trợ lý: mã ĐỌC các tệp này lúc chạy. Thiếu dòng dưới thì máy chủ chạy với lời nhắc rỗng
+# mà không báo lỗi (đo 23/12/2026: ba sage và trợ lý chat rỗng từ ngày có mặt). Test: tests/test_loi_nhac_len_may_chu.py
+!engine/**/prompts/*.md
 # Knowledge citations - keep these .md files for RAG luận sâu
 !data/hermes_yi/skills/kinh-dich/**/*.md
 !data/hermes_yi/skills/kinh-dich/INDEX.md
