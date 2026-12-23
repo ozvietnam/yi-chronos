@@ -22,6 +22,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from .agents import AgentResponse, run_agent
+from .goi_chuoi import KhongCoMay, goi_chuoi
 from .prompt_store import AGENT_IDS, AGENT_METADATA, get_prompt
 from .providers import LLMProvider, ProviderError
 from .registry import get_registry
@@ -41,24 +42,24 @@ def _with_disclaimer(text: str) -> str:
 # Anh có thể override per-agent runtime. Mặc định:
 DEFAULT_AGENT_PROVIDER: dict[str, list[str]] = {
     # Đông agents — DeepSeek R1 best for Eastern reasoning, fallback ZAI
-    "mai_hoa":  ["deepseek", "zai", "anthropic", "mock"],
-    "luc_hao":  ["deepseek", "zai", "anthropic", "mock"],
-    "lien_hoa": ["deepseek", "zai", "anthropic", "mock"],
-    "tu_vi":    ["deepseek", "zai", "anthropic", "mock"],
-    "bat_tu":   ["deepseek", "zai", "anthropic", "mock"],
-    "ha_lac":   ["deepseek", "zai", "anthropic", "mock"],
+    "mai_hoa":  ["deepseek", "zai", "anthropic", "minimax"],
+    "luc_hao":  ["deepseek", "zai", "anthropic", "minimax"],
+    "lien_hoa": ["deepseek", "zai", "anthropic", "minimax"],
+    "tu_vi":    ["deepseek", "zai", "anthropic", "minimax"],
+    "bat_tu":   ["deepseek", "zai", "anthropic", "minimax"],
+    "ha_lac":   ["deepseek", "zai", "anthropic", "minimax"],
     # Tây agent — Anthropic preferred for psychology, fallback ZAI
-    "western":  ["anthropic", "zai", "deepseek", "mock"],
-    "than_so":  ["deepseek", "zai", "anthropic", "mock"],
-    "chieu_dom": ["deepseek", "zai", "anthropic", "mock"],   # Bắc phái nội tâm (council prefer_reasoning→M3)
-    "thiet_ban": ["deepseek", "zai", "anthropic", "mock"],   # dịch cổ văn điều văn → DeepSeek-Reasoner
+    "western":  ["anthropic", "zai", "deepseek", "minimax"],
+    "than_so":  ["deepseek", "zai", "anthropic", "minimax"],
+    "chieu_dom": ["deepseek", "zai", "anthropic", "minimax"],   # Bắc phái nội tâm (council prefer_reasoning→M3)
+    "thiet_ban": ["deepseek", "zai", "anthropic", "minimax"],   # dịch cổ văn điều văn → DeepSeek-Reasoner
 }
 
 # Orchestrator (Trọng tài tổng hợp) — MiniMax-M3 chủ lực 2026-06 (reasoning sâu cho
 # bước synthesis là output quan trọng nhất user đọc). Anthropic/DeepSeek fallback.
 # Orchestrator (Trọng tài: triage + chất vấn + tổng hợp) — deepseek-chat ƯU TIÊN: TIN CẬY +
 # chi tiết, KHÔNG flaky như M3 (M3 prompt lớn → <think> ăn token → rỗng/timeout 120s → mock rác).
-ORCHESTRATOR_PROVIDER_ORDER: list[str] = ["deepseek", "minimax", "anthropic", "zai", "mock"]
+ORCHESTRATOR_PROVIDER_ORDER: list[str] = ["deepseek", "minimax", "anthropic", "zai"]
 ORCHESTRATOR_PREFERRED_MODEL: dict[str, str] = {
     "minimax":   "MiniMax-M3",      # chủ lực — reasoning model, token floor lo <think>
     "anthropic": "claude-opus-4-5-20250929",
@@ -174,11 +175,12 @@ def _get_orchestrator_provider() -> tuple[LLMProvider, str]:
     for name in ORCHESTRATOR_PROVIDER_ORDER:
         try:
             p = reg.get(name)
-            if p.is_configured:
+            if p.is_configured and not reg.is_unhealthy(name):
                 return p, ORCHESTRATOR_PREFERRED_MODEL.get(name, p.default_model)
         except KeyError:
             continue
-    return reg.get("mock"), "mock-v1"
+    may = KhongCoMay()
+    return may, may.default_model
 
 
 def _get_agent_provider(agent_id: str, prefer_reasoning: bool = False) -> tuple[LLMProvider, str]:
@@ -189,10 +191,12 @@ def _get_agent_provider(agent_id: str, prefer_reasoning: bool = False) -> tuple[
     M3 (~30-45s) phá UX "trả ngay" / timeout gunicorn.
     """
     reg = get_registry()
-    order = DEFAULT_AGENT_PROVIDER.get(agent_id, ["zai", "deepseek", "anthropic", "mock"])
+    order = DEFAULT_AGENT_PROVIDER.get(agent_id, ["zai", "deepseek", "anthropic", "minimax"])
     if prefer_reasoning:
         order = ["minimax", *[p for p in order if p != "minimax"]]
     p = reg.first_configured(order)
+    if p.name == "mock":  # registry hết nhà thật thì đưa bài mẫu; đường của khách phải báo lỗi
+        p = KhongCoMay()
     return p, p.default_model
 
 
@@ -239,12 +243,12 @@ Chọn 2-5 agent là vừa phải. Tránh gọi tất cả 9 trừ khi thực s�
 """
 
     try:
-        resp = provider.chat(
-            messages=[
+        resp = goi_chuoi(
+            [
                 {"role": "system", "content": persona},
                 {"role": "user", "content": user_msg},
             ],
-            model=model,
+            truoc=(provider, model),
             temperature=0.3,
             max_tokens=400,
         )
@@ -306,31 +310,18 @@ Hãy đọc các nhận định trên + tìm:
 Format: Vietnamese prose, không cần JSON.
 """
     try:
-        resp = provider.chat(
-            messages=[
+        resp = goi_chuoi(
+            [
                 {"role": "system", "content": persona},
                 {"role": "user", "content": user_msg},
             ],
-            model=model,
+            truoc=(provider, model),
             temperature=0.5,
             max_tokens=1500,   # phản biện kỹ hơn (luận sâu)
         )
         return resp.content
-    except ProviderError as e:
-        # Mark unhealthy + fall back to Mock so flow doesn't break.
-        get_registry().mark_unhealthy(provider.name, str(e))
-        try:
-            mock = get_registry().get("mock")
-            resp = mock.chat(
-                messages=[
-                    {"role": "system", "content": persona},
-                    {"role": "user", "content": user_msg},
-                ],
-                model="mock-v1", temperature=0.5, max_tokens=800,
-            )
-            return f"[Trọng tài rơi vào Mock — {provider.name} lỗi: {e}]\n\n{resp.content}"
-        except Exception:
-            return f"(Trọng tài lỗi: {e})"
+    except ProviderError:
+        return ""  # không có lời chất vấn → bỏ vòng 2 và 3, hội đồng vẫn tổng hợp từ vòng 1
 
 
 def _orchestrator_synthesize(
@@ -347,6 +338,8 @@ def _orchestrator_synthesize(
     r1 = "\n\n".join(
         f"### {r.agent_name_vi}\n{r.content}" for r in round_1_outputs if not r.error
     )
+    if not r1:
+        return ""  # không sage nào trả lời được thì không có gì để tổng hợp, đừng để Trọng tài tự bịa
     r3 = "\n\n".join(
         f"### {r.agent_name_vi} (phản hồi)\n{r.content}"
         for r in round_3_outputs if not r.error
@@ -372,12 +365,12 @@ Hãy viết báo cáo cuối theo format trong Persona orchestrator:
 Vietnamese markdown.
 """
     try:
-        resp = provider.chat(
-            messages=[
+        resp = goi_chuoi(
+            [
                 {"role": "system", "content": persona},
                 {"role": "user", "content": user_msg},
             ],
-            model=model,
+            truoc=(provider, model),
             temperature=0.5,
             max_tokens=4000,   # LUẬN SÂU: tổng hợp DÀI, CHI TIẾT (async — không tiếc thời gian)
         )
@@ -386,22 +379,8 @@ Vietnamese markdown.
         # gọi thẳng consult_council, không qua hermes_service). Idempotent — nếu
         # caller (hermes_service.run_council) gắn lại cũng không nhân đôi.
         return _with_disclaimer(resp.content)
-    except ProviderError as e:
-        get_registry().mark_unhealthy(provider.name, str(e))
-        try:
-            mock = get_registry().get("mock")
-            resp = mock.chat(
-                messages=[
-                    {"role": "system", "content": persona},
-                    {"role": "user", "content": user_msg},
-                ],
-                model="mock-v1", temperature=0.5, max_tokens=1500,
-            )
-            return _with_disclaimer(
-                f"[Trọng tài fallback Mock — {provider.name} lỗi: {e}]\n\n{resp.content}"
-            )
-        except Exception:
-            return f"(Trọng tài lỗi giai đoạn tổng hợp: {e})"
+    except ProviderError:
+        return ""  # rỗng = hội đồng hỏng: hermes_service hoàn xu, /api/ai/council/consult báo 503
 
 
 # ─── Parallel round runner (bounded — KHÔNG treo theo sage chậm) ─────────────
@@ -515,7 +494,9 @@ def consult_council(
         )
         session.round_2_challenges = challenges
 
-        if parallel and len(selected_agents) > 1:
+        if not challenges:
+            round_3 = []
+        elif parallel and len(selected_agents) > 1:
             round_3 = _run_round_parallel(selected_agents, _run_one, "3", challenges)
         else:
             round_3 = [_run_one(aid, "3", challenges) for aid in selected_agents]

@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 from dataclasses import asdict, dataclass
 
+from .goi_chuoi import goi_chuoi
 from .prompt_store import AGENT_IDS, AGENT_METADATA, get_prompt
 from .providers import LLMProvider, ProviderError
 
@@ -131,12 +132,14 @@ def run_agent(
 
     meta = AGENT_METADATA[agent_id]
     try:
-        resp = provider.chat(
-            messages=[
+        # Nhà được chọn hỏng hoặc trả rỗng → nhà kế trong chuỗi. KHÔNG lùi về bài mẫu
+        # "[MOCK]": nơi thu xu chỉ kiểm bài có rỗng không, nên bài mẫu cũng bị tính tiền.
+        resp = goi_chuoi(
+            [
                 {"role": "system", "content": persona},
                 {"role": "user", "content": user_msg},
             ],
-            model=model,
+            truoc=(provider, model),
             temperature=temperature,
             max_tokens=max_tokens,
         )
@@ -151,45 +154,12 @@ def run_agent(
             total_tokens=resp.total_tokens,
         )
     except ProviderError as e:
-        # Mark unhealthy + retry with mock so user sees output instead of empty.
-        from .registry import get_registry
-
-        reg = get_registry()
-        reg.mark_unhealthy(provider.name, str(e))
-        original_error = f"{provider.name}: {e}"
-
-        # Retry with Mock so the council flow doesn't break.
-        if provider.name != "mock":
-            try:
-                mock = reg.get("mock")
-                resp = mock.chat(
-                    messages=[
-                        {"role": "system", "content": persona},
-                        {"role": "user", "content": user_msg},
-                    ],
-                    model="mock-v1",
-                    temperature=temperature,
-                    max_tokens=max_tokens,
-                )
-                return AgentResponse(
-                    agent_id=agent_id,
-                    agent_name_vi=meta["name_vi"],
-                    provider="mock",
-                    model="mock-v1",
-                    content=resp.content,
-                    error=f"Fell back to Mock ({original_error})",
-                    prompt_tokens=resp.prompt_tokens,
-                    completion_tokens=resp.completion_tokens,
-                    total_tokens=resp.total_tokens,
-                )
-            except Exception:
-                pass
-
+        # Bài RỖNG + error: nơi thu xu thấy rỗng thì báo lỗi và hoàn xu.
         return AgentResponse(
             agent_id=agent_id,
             agent_name_vi=meta["name_vi"],
-            provider=provider.name,
-            model=model or provider.default_model,
+            provider=getattr(provider, "name", ""),
+            model=model or getattr(provider, "default_model", ""),
             content="",
-            error=original_error,
+            error=str(e),
         )

@@ -77,6 +77,7 @@ class ProviderRegistry:
         self._unhealthy_reasons: dict[str, str] = {}
         self._notes: dict[str, dict] = self._load_notes()
         # Load persisted keys & inject into providers
+        self._dau_tep_khoa: tuple | None = None
         self._load_persisted_keys()
 
     # ─── Provider notes (persists) ──────────────────────────────────────
@@ -103,6 +104,7 @@ class ProviderRegistry:
 
     def _load_persisted_keys(self) -> None:
         """Load saved API keys from disk → inject into provider instances."""
+        self._dau_tep_khoa = self._dau_tep()
         try:
             if _KEYS_PATH.exists():
                 keys = json.loads(_KEYS_PATH.read_text(encoding="utf-8"))
@@ -114,6 +116,27 @@ class ProviderRegistry:
                             pass
         except Exception:
             pass
+
+    @staticmethod
+    def _dau_tep() -> tuple | None:
+        """Dấu của tệp khoá trên đĩa: (đường dẫn, lúc sửa, cỡ). None = chưa có tệp."""
+        try:
+            st = _KEYS_PATH.stat()
+            return (str(_KEYS_PATH), st.st_mtime_ns, st.st_size)
+        except OSError:
+            return None
+
+    def _nap_lai_neu_doi(self) -> None:
+        """Khoá vừa dán ở MỘT tiến trình web phải tới được các tiến trình khác (web còn lại, máy chạy nền viết bài sâu).
+
+        Trước đây chỉ tiến trình nhận lệnh có khoá mới, chỗ khác giữ khoá cũ tới lần khởi động lại. Có tệp mới thì nạp lại
+        và xoá dấu "hỏng" của những nhà đã bị gạt vì khoá cũ.
+        """
+        dau = self._dau_tep()
+        if dau is None or dau == self._dau_tep_khoa:
+            return
+        self._load_persisted_keys()
+        self.reset_health()
 
     def _save_persisted_keys(self, name: str, key: str) -> None:
         """Persist key to disk (chmod 600). Wipes if key is empty."""
@@ -137,6 +160,7 @@ class ProviderRegistry:
                 _KEYS_PATH.chmod(0o600)
             except Exception:
                 pass
+            self._dau_tep_khoa = self._dau_tep()  # chính mình vừa ghi: khỏi nạp lại
         except Exception:
             pass
 
@@ -174,6 +198,7 @@ class ProviderRegistry:
     def get(self, name: str) -> LLMProvider:
         if name not in self._providers:
             raise KeyError(f"Unknown provider: {name!r}")
+        self._nap_lai_neu_doi()
         return self._providers[name]
 
     def set_api_key(self, name: str, key: str) -> dict:
@@ -191,6 +216,7 @@ class ProviderRegistry:
         Skips providers marked as "unhealthy" this session (e.g. 1113 no balance,
         401 invalid key) — tracked via `_unhealthy` set.
         """
+        self._nap_lai_neu_doi()
         for name in preferred_order:
             if name in self._providers and self._providers[name].is_configured:
                 if name in self._unhealthy:

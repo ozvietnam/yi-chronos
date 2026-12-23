@@ -132,3 +132,157 @@ def test_phe_menh_falls_through_on_empty_content(monkeypatch):
     out = az.TuViAnalyzer(_founder_person(az), force=True).phe_menh()
     assert out.get("status") == "ok" and out.get("provider") == "gemini"   # đã fallback khỏi rỗng
     assert empty.calls and good.calls                                       # cả hai được thử
+
+
+# ── T6: khách KHÔNG BAO GIỜ nhận bài mẫu (đo trên máy chủ thật 2026-12-23) ───────
+# Khoá DeepSeek chết → run_agent lấy bài "[MOCK • …]" thế vào, nơi thu xu thấy bài không rỗng nên vẫn tính tiền.
+
+import pytest  # noqa: E402
+
+from engine.ai.providers import LLMResponse, ProviderError  # noqa: E402
+
+NGUOI_THU = {"birth_datetime_local": "1990-03-14T08:30:00", "gender": "nam", "timezone": "Asia/Ho_Chi_Minh"}
+
+
+class _May:
+    """Nhà cung cấp giả: `tra` là chữ trả về, hoặc một lỗi để ném."""
+    is_configured = True
+
+    def __init__(self, name, tra):
+        self.name, self.default_model, self._tra, self.goi = name, f"{name}-mac-dinh", tra, []
+
+    def chat(self, *, messages, model=None, temperature=0.6, max_tokens=1500):
+        self.goi.append({"model": model, "messages": messages, "max_tokens": max_tokens})
+        if isinstance(self._tra, Exception):
+            raise self._tra
+        return LLMResponse(self._tra, self.name, model or "", 1, 1, 2)
+
+
+@pytest.fixture
+def kho_may(monkeypatch):
+    """Registry chỉ gồm những nhà test đưa vào (cùng MockProvider thật ở cuối, như lúc chạy thật)."""
+    import engine.ai.agents as agents
+    import engine.ai.council as council
+    import engine.ai.registry as reg_mod
+
+    def dung(*may):
+        reg = reg_mod.ProviderRegistry()
+        reg._providers = {**{m.name: m for m in may}, "mock": reg._providers["mock"]}
+        # council giữ get_registry và run_agent nhập lúc nạp tệp, có thể là bản giả của test chạy trước → trỏ lại bản thật.
+        monkeypatch.setattr(council, "run_agent", agents.run_agent)
+        monkeypatch.setattr(reg_mod, "get_registry", lambda: reg)
+        monkeypatch.setattr(council, "get_registry", lambda: reg)
+        return reg
+    return dung
+
+
+def _hoi_sage():
+    from engine.ai.agents import run_agent
+    from engine.ai.council import _get_agent_provider, sage_model
+    p, m = _get_agent_provider("tu_vi")
+    return run_agent(agent_id="tu_vi", provider=p, model=sage_model(p, m), question="Hỏi thử", chart_data=NGUOI_THU)
+
+
+def test_khoa_deepseek_chet_thi_sang_minimax(kho_may):
+    ds, mm = _May("deepseek", ProviderError("DeepSeek HTTP 401: invalid key")), _May("minimax", "Bài thật")
+    reg = kho_may(ds, mm)
+    r = _hoi_sage()
+    assert (r.content, r.provider, r.error) == ("Bài thật", "minimax", None)
+    assert mm.goi[0]["model"] == "MiniMax-M2.7-highspeed"
+    assert reg.is_unhealthy("deepseek")          # khoá chết: lượt sau khỏi thử lại
+    assert _hoi_sage().content == "Bài thật" and len(ds.goi) == 1
+
+
+@pytest.mark.parametrize("may", [
+    [], [_May("deepseek", ProviderError("DeepSeek HTTP 401"))],
+    [_May("deepseek", ""), _May("minimax", "   ")], [_May("minimax", ProviderError("MiniMax HTTP 429: busy"))]])
+def test_het_may_thi_bai_rong_kem_loi_khong_bao_gio_bai_mau(kho_may, may):
+    kho_may(*may)
+    r = _hoi_sage()
+    assert r.content == "" and r.error
+    assert "HTTP" not in r.error and "deepseek" not in r.error.lower()   # câu lỗi có thể hiện cho khách
+
+
+def test_loi_nhat_thoi_khong_gat_nha_cung_cap(kho_may):
+    """Chỉ còn một nhà sống mà gạt nó vì một lần 429 thì mọi mục luận chết tới lần khởi động sau."""
+    reg = kho_may(_May("minimax", ProviderError("MiniMax HTTP 429: busy")))
+    _hoi_sage()
+    assert not reg.is_unhealthy("minimax")
+
+
+def test_luan_cung_het_may_thi_hoan_xu_khong_luu(kho_may, monkeypatch):
+    import engine.tu_vi.deep_cung as dc
+    from engine import xu_wallet
+    kho_may(_May("deepseek", ProviderError("DeepSeek HTTP 401")))
+    so = []
+    monkeypatch.setattr(dc, "_cached", lambda *a: None)
+    monkeypatch.setattr(dc, "_grounded_block", lambda *a: ("lời sách", 3))
+    monkeypatch.setattr(dc, "_store", lambda *a: pytest.fail("lưu bài hỏng"))
+    monkeypatch.setattr(xu_wallet, "spend", lambda u, x, r: so.append(-x) or {"ok": True, "balance": 0})
+    monkeypatch.setattr(xu_wallet, "grant", lambda u, x, r: so.append(x))
+    r = dc.deep_cung_reading(1, NGUOI_THU, "menh")
+    assert "error" in r and "interpretation" not in r
+    assert len(so) == 2 and sum(so) == 0
+
+
+def test_hoi_dong_het_may_thi_tong_hop_rong(kho_may):
+    """hermes_service hoàn xu khi synthesis rỗng, nên hội đồng hỏng phải trả rỗng chứ không trả chữ báo lỗi."""
+    from engine.ai.council import consult_council
+    kho_may(_May("deepseek", ProviderError("DeepSeek HTTP 401")))
+    r = consult_council(question="Hỏi thử", chart_data=NGUOI_THU, explicit_agents=["tu_vi", "bat_tu"], persist=False)
+    assert r["final_synthesis"] == ""
+
+
+def test_duong_cua_khach_khong_lay_bai_mau():
+    """Quét mã: không chỗ nào trên đường của khách lấy MockProvider hay gọi thẳng riêng DeepSeek."""
+    import re
+    from pathlib import Path
+    goc = Path(__file__).resolve().parent.parent / "engine"
+    xau = re.compile(r"""get\(["']mock["']\)|get_deepseek_client\(""")
+    tep = [p for d in ("ai", "tu_vi", "bat_tu", "yi_hermes", "tinh_duyen", "cross_paradigm") for p in (goc / d).rglob("*.py")]
+    assert len(tep) > 50
+    assert [str(p.relative_to(goc)) for p in tep if xau.search(p.read_text(encoding="utf-8"))] == []
+
+
+def test_minimax_du_cho_bai_doc_sau():
+    """Bài đọc sâu cần 9.023 đơn vị ra (đo 2026-12-23); sàn 4.000 cũ làm bài rỗng với mọi khách."""
+    from engine.ai.providers.minimax import MiniMaxProvider
+    assert MiniMaxProvider._REASONING_MIN_TOKENS >= 12000
+
+
+def test_bai_doc_sau_co_dai_van_dang_di(kho_may, monkeypatch):
+    from datetime import datetime
+
+    import engine.tu_vi.analyzer as az
+    import engine.tu_vi.from_birth as fb
+    monkeypatch.setattr(fb, "_bay_gio_vn", lambda: datetime(2026, 12, 23, 9, 0))
+    monkeypatch.setattr(az, "_cache_load", lambda *a, **k: None)
+    monkeypatch.setattr(az, "_cache_save", lambda *a, **k: None)
+    mm = _May("minimax", '```json\n{"khai_de": "a", "dai_van": "b"}\n```')
+    kho_may(mm)
+    nguoi = az.Person(person_key="_thu", name="Thử", birth_datetime_local="1990-03-14T08:30:00", gender="nam")
+    ra = az.TuViAnalyzer(nguoi, force=True).phe_menh()
+    assert ra["phe_menh"] == {"khai_de": "a", "dai_van": "b"} and ra["provider"] == "minimax"
+    loi_nhac = mm.goi[0]["messages"][1]["content"]
+    assert "năm âm lịch 2026, tuổi mụ 37" in loi_nhac
+    assert "- tuổi 35–44: cung Điền Trạch (Dần), Thiên Đồng, Thiên Lương ← ĐANG ĐI" in loi_nhac
+    assert loi_nhac.count("ĐANG ĐI\n") == 1
+
+
+@pytest.mark.parametrize("chu,ra", [
+    ('{"a": 1}', {"a": 1}), ('Đây ạ:\n```json\n{"a": "x",}\n```', {"a": "x"}), ('{"a": "dòng 1\ndòng 2"}', {"a": "dòng 1\ndòng 2"}),
+    ("{“a”: “x”}", {"a": "x"}), ("không có gì", None), ('{"a": ', None), ("", None)])
+def test_boc_json(chu, ra):
+    from engine.ai.goi_chuoi import boc_json
+    assert boc_json(chu) == ra
+
+
+def test_khoa_moi_toi_moi_tien_trinh(tmp_path, monkeypatch):
+    """Khoá dán ở một tiến trình web phải tới tiến trình khác (máy chạy nền viết bài sâu) mà không cần khởi động lại."""
+    import engine.ai.registry as reg_mod
+    monkeypatch.setattr(reg_mod, "_KEYS_PATH", tmp_path / "khoa.json")
+    web, nen = reg_mod.ProviderRegistry(), reg_mod.ProviderRegistry()
+    nen.mark_unhealthy("deepseek", "HTTP 401")
+    web.set_api_key("deepseek", "khoa-thu-moi")
+    assert nen.get("deepseek")._api_key == "khoa-thu-moi"
+    assert not nen.is_unhealthy("deepseek")

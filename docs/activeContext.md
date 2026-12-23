@@ -4,6 +4,13 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23 (trưa): bài khách trả tiền không bao giờ là bài mẫu — ADR-0017
+- **PR #95, #96, #97 đã gộp và lên máy chủ** (`949b979d`, đẩy tay); hai gói dữ liệu (điều văn Thiết Bản, Toàn Thư quyển 1) đã áp vào kho máy chủ.
+- **Nhánh `fix/doc-sau-het-han-muc-viet`:** một chuỗi gọi máy viết chung `engine/ai/goi_chuoi.py`. Lỗi đang chạy trên máy chủ tới khi gộp: khóa DeepSeek
+  chết nên luận cung và vận hạn trả bài "[MOCK]"; bài đọc sâu 99 xu báo lỗi với mọi khách. Chưa khách nào bị tính tiền cho bài mẫu.
+- **Chỉ CEO làm được:** dán khóa DeepSeek hoặc Gemini mới ở ⚙️. Máy chủ hiện chỉ có MiniMax sống.
+- **Còn yếu:** MiniMax tự chế câu phú nghe như cổ văn mà vô nghĩa trong bài đọc sâu; nên thay bằng câu sách thật (chờ CEO).
+
 ## Phiên 2026-12-23: Toàn Thư quyển 1 từ chữ Hán, cách cục theo sách — ADR-0015 (CEO duyệt gộp 23/12)
 - **CEO giao:** "Gộp đi em. Tiếp tục làm theo hướng em gợi ý. Và không cần dừng lại hỏi nhiều lần nhé". PR #91 đã gộp và đã lên máy
   chủ (deploy tay, `main` = `feaad1c3`). Hai nhánh mở cùng đợt: PR #95 (điều văn Thiết Bản, ADR-0013), PR #96 (Tứ Hóa theo phái, ADR-0014).

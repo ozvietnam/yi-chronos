@@ -544,48 +544,22 @@ LƯU Ý CRITICAL:
 
 
 def call_llm_luan_sau(prompt: str) -> dict:
-    """Gọi LLM (chain DeepSeek → MiniMax → Ollama → Mock fallback).
+    """Gọi LLM (chuỗi chung engine/ai/goi_chuoi.py, cuối cùng là Ollama; không bao giờ trả bài mẫu).
 
     Returns:
         {"narrative": str, "provider": str, "model": str, "tokens_used": int}
     """
-    from engine.ai.registry import get_registry
+    from engine.ai.goi_chuoi import CHUOI, goi_chuoi
 
-    registry = get_registry()
-    last_error: Optional[Exception] = None
-    # Provider chain: deepseek (paid quality) → minimax (fast cloud) → ollama (free local) → mock
-    for provider_id in ("deepseek", "minimax", "ollama"):
-        try:
-            provider = registry.get(provider_id)
-        except KeyError:
-            continue
-        # `is_configured` là @property, không phải method
-        if not provider.is_configured:
-            continue
-        try:
-            # Dùng default_model của provider — deepseek mặc định = deepseek-chat (non-reasoning,
-            # tin cậy). KHÔNG dùng v4-pro: reasoning ăn sạch token → content RỖNG; và
-            # reasoning_effort='none' KHÔNG tắt được (đã đo prod 2026-06-24, là no-op).
-            response = provider.chat(
-                messages=[{"role": "user", "content": prompt}],
-                temperature=0.65,
-                max_tokens=2000,
-            )
-            # response là LLMResponse dataclass (content, provider, model,
-            # prompt_tokens, completion_tokens, total_tokens, raw)
-            return {
-                "narrative": (response.content or "").strip(),
-                "provider": response.provider,
-                "model": response.model,
-                "tokens_used": response.total_tokens,
-            }
-        except Exception as exc:
-            last_error = exc
-            registry.mark_unhealthy(provider_id, str(exc))
-            continue
-    raise RuntimeError(
-        f"Tất cả provider thất bại. Last error: {last_error or 'no provider configured'}"
-    )
+    # Hết nhà cung cấp → ProviderError (là RuntimeError), nơi gọi trả 503. Model do sage_model chọn: loại ít nghĩ ẩn, vì
+    # loại suy luận ăn sạch token → bài RỖNG (đo prod 2026-06-24).
+    r = goi_chuoi([{"role": "user", "content": prompt}], chuoi=[*CHUOI, "ollama"], temperature=0.65, max_tokens=2000)
+    return {
+        "narrative": r.content.strip(),
+        "provider": r.provider,
+        "model": r.model,
+        "tokens_used": r.total_tokens,
+    }
 
 
 # ============================================================================
