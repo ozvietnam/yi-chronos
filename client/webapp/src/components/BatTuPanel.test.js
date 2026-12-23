@@ -102,6 +102,26 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
 
+  it("lá số có nạp âm, thai nguyên, cung mệnh kèm cách lấy và trang sách", () => {
+    const chu = host.textContent.replace(/\s+/g, " ");
+    const lc = MAU.bat_tu_state.lay_cung;
+    expect(chu).toContain("Nạp âm, thai nguyên, cung mệnh");
+    expect(chu).toContain(lc.menh_nam.ten);
+    expect(chu).toContain(`«${lc.menh_nam.loi_sach}» (tr. ${lc.menh_nam.trang})`);
+    for (const n of Object.values(lc.nap_am)) expect(chu).toContain(`${n.can} ${n.chi}: ${n.ten}`);
+    for (const k of ["thai_nguyen", "cung_menh"]) {
+      expect(chu).toContain(`${lc[k].can} ${lc[k].chi} (${lc[k].ten})`);
+      expect(chu).toContain(`«${lc[k].cach_lay}» (tr. ${lc[k].trang})`);
+      for (const c of lc[k].loi_sach) {
+        expect(chu).toContain(`«${c.cau}» (tr. ${c.trang})`);
+        expect(chu).toContain(c.vi_sao);
+      }
+    }
+    expect(chu).toContain(`«${lc.cung_menh.loi_cung.cau}» (tr. ${lc.cung_menh.loi_cung.trang})`);
+    expect(chu).toContain(lc.quy_uoc);
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+
   it("mục Lục thân: sao của từng người thân và câu sách ba chương, kèm trang", async () => {
     await bam(".lt-trigger-btn");
     const chu = chuSau("Lục thân:");

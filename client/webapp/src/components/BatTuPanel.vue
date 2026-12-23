@@ -694,6 +694,37 @@ function formatSolarDateTime(iso) {
         tử, mộ, tuyệt, thai, dưỡng (tr. 34).
       </p>
 
+      <!-- ── Nạp âm, thai nguyên, cung mệnh (chương 5 và 8 của sách) ─────────── -->
+      <template v-if="batTuData.lay_cung">
+        <h4 class="section-h">Nạp âm, thai nguyên, cung mệnh</h4>
+        <div class="lc-khoi">
+          <p class="tn-narr">
+            Mệnh năm: <b>{{ batTuData.lay_cung.menh_nam.ten }}</b> (nạp âm của trụ năm
+            {{ batTuData.lay_cung.menh_nam.can }} {{ batTuData.lay_cung.menh_nam.chi }}, hành {{ batTuData.lay_cung.menh_nam.hanh }}).
+            <span class="tn-loi-sach">«{{ batTuData.lay_cung.menh_nam.loi_sach }}» <small>(tr. {{ batTuData.lay_cung.menh_nam.trang }})</small></span>
+          </p>
+          <p class="tn-narr">
+            Nạp âm bốn trụ (bảng tr. {{ batTuData.lay_cung.trang_nap_am }}):
+            <span v-for="(n, pos, i) in batTuData.lay_cung.nap_am" :key="pos">{{ i ? " · " : "" }}{{ n.can }} {{ n.chi }}: {{ n.ten }}</span>.
+          </p>
+          <article v-for="k in ['thai_nguyen', 'cung_menh']" :key="k" class="lc-cung">
+            <h6>
+              {{ k === 'thai_nguyen' ? 'Thai nguyên' : 'Cung mệnh' }}:
+              <b>{{ batTuData.lay_cung[k].can }} {{ batTuData.lay_cung[k].chi }}</b> <small>({{ batTuData.lay_cung[k].ten }})</small>
+            </h6>
+            <p class="ts-nguon">Cách lấy, theo sách: «{{ batTuData.lay_cung[k].cach_lay }}» (tr. {{ batTuData.lay_cung[k].trang }})</p>
+            <p v-if="batTuData.lay_cung[k].loi_cung" class="tn-narr">
+              Sách ghi cho cung này: «{{ batTuData.lay_cung[k].loi_cung.cau }}» <small>(tr. {{ batTuData.lay_cung[k].loi_cung.trang }})</small> <small>Mỗi cung ứng với khoảng một phần mười hai số lá.</small>
+            </p>
+            <p v-for="c in batTuData.lay_cung[k].loi_sach" :key="c.ma" class="tn-narr">
+              «{{ c.cau }}» <small>(tr. {{ c.trang }})</small>
+              <span class="tn-loi-sach">{{ c.vi_sao }} <small>Khoảng {{ Math.round(c.ty_le) }}% lá số cũng có dấu hiệu này.</small></span>
+            </p>
+          </article>
+          <p class="ts-nguon">{{ batTuData.lay_cung.quy_uoc }}</p>
+        </div>
+      </template>
+
       <!-- ── Thần Sát ─────────────────────────────────────────────── -->
       <h4 class="section-h">
         <span class="wiki-link" @click="openConcept('Thần Sát')">Thần Sát</span>
@@ -3208,6 +3239,8 @@ function formatSolarDateTime(iso) {
   border-top: 1px dashed rgba(255, 255, 255, 0.08);
   padding-top: 8px;
 }
+.lc-cung { margin: 10px 0; padding: 8px 12px; border-left: 2px solid var(--read-border, rgba(255, 255, 255, 0.15)); }
+.lc-cung h6 { margin: 0 0 4px; font-size: 14px; }
 .tn-narr { font-size: 13px; line-height: 1.6; color: var(--read-fg-2, var(--text-secondary, rgba(230, 238, 245, 0.75))); margin: 6px 0; }
 .tn-loi-sach { display: block; margin-top: 4px; font-style: italic; color: var(--read-fg-2, var(--text-secondary, rgba(230, 238, 245, 0.75))); }
 .tn-loi-sach small { font-style: normal; opacity: 0.8; }

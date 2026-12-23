@@ -18,6 +18,7 @@ tests/test_bat_tu_cach_cuc.py
 tests/test_bat_tu_compatibility.py
 tests/test_bat_tu_do_vuong_theo_sach.py
 tests/test_bat_tu_dung_than_theo_sach.py
+tests/test_bat_tu_lay_cung.py
 tests/test_bat_tu_lich_van_theo_sach.py
 tests/test_bat_tu_life_domains.py
 tests/test_bat_tu_luan_giai.py

@@ -1435,6 +1435,107 @@
    ],
    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 321–322"
   },
+  "lay_cung": {
+   "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 260–264, 290–292",
+   "nap_am": {
+    "year": {
+     "can": "Canh",
+     "chi": "Ngọ",
+     "hanh": "thổ",
+     "ten": "Thổ bên đường"
+    },
+    "month": {
+     "can": "Kỷ",
+     "chi": "Mão",
+     "hanh": "thổ",
+     "ten": "Thổ tường thành"
+    },
+    "day": {
+     "can": "Kỷ",
+     "chi": "Mão",
+     "hanh": "thổ",
+     "ten": "Thổ tường thành"
+    },
+    "hour": {
+     "can": "Mậu",
+     "chi": "Thìn",
+     "hanh": "mộc",
+     "ten": "Mộc rừng xanh"
+    }
+   },
+   "trang_nap_am": 264,
+   "menh_nam": {
+    "can": "Canh",
+    "chi": "Ngọ",
+    "hanh": "thổ",
+    "ten": "Thổ bên đường",
+    "loi_sach": "Người sinh năm kim là mệnh kim, sinh năm hoả là mệnh hoả.",
+    "trang": 260
+   },
+   "thai_nguyen": {
+    "can": "Canh",
+    "chi": "Ngọ",
+    "hanh": "thổ",
+    "ten": "Thổ bên đường",
+    "cach_lay": "lấy thiên can của tháng liền sau tháng sinh (cũng là tháng thứ hai) phối với chi của tháng thứ ba sau tháng sinh, đó là thai nguyên.",
+    "trang": 290,
+    "loi_sach": [
+     {
+      "ma": "tn_quy_nhan",
+      "cau": "Có người trong Tứ trụ không có quý nhân nhưng địa chi của thai nguyên gặp quý nhân thì không những bổ sung được những chỗ còn thiếu trong Tứ trụ mà thai nguyên gặp quý nhân tất sẽ có âm phúc.",
+      "trang": 290,
+      "loai": "khen",
+      "vi_sao": "Chi thai nguyên Ngọ là thiên ất quý nhân của can năm Canh. Bốn trụ của lá cũng đã có quý nhân.",
+      "ty_le": 29.8
+     }
+    ]
+   },
+   "cung_menh": {
+    "can": "Bính",
+    "chi": "Tuất",
+    "hanh": "thổ",
+    "ten": "Thổ nền nhà",
+    "cach_lay": "lấy tí làm tháng giêng, hợi tháng hai, tuất tháng ba đếm ngược đến sửu là tháng 12. Sau đó cho giờ sinh rơi vào chi của tháng sinh đếm thuận đến mão, mão là cung mệnh.",
+    "trang": 291,
+    "loi_cung": {
+     "cau": "Cung tuất: Sao thiên ất, tâm tính ôn hoà, nghệ thuật nổi tiếng.",
+     "trang": 292
+    },
+    "loi_sach": [
+     {
+      "ma": "cm_xung",
+      "cau": "Như sao mã chủ về động, có Tứ trụ không có sao mã, nhưng khi địa chi của cung mệnh tương xung với một chi nào đó của Tứ trụ thì cung mệnh bị xung, trong cuộc đời phải đi nhiều.",
+      "trang": 290,
+      "loai": "ta",
+      "vi_sao": "Chi cung mệnh Tuất xung chi giờ Thìn.",
+      "ty_le": 31.3
+     }
+    ]
+   },
+   "quy_uoc": "Tháng sinh lấy theo chi của trụ tháng (tháng tính theo tiết, như cả cuốn sách); ví dụ tr. 291 «tháng 11» là tháng Tý. «Mệnh» trong câu «thai nguyên sinh cho mệnh» là nạp âm của trụ năm, theo hai ví dụ tr. 290–291. Quý nhân của thai nguyên tra thiên ất quý nhân theo can năm và can ngày, như sách tra cho bốn trụ (tr. 294).",
+   "de_lai": [
+    {
+     "cau": "Thai nguyên gặp đế vượng tất sẽ thọ lâu.",
+     "trang": 291,
+     "ly_do": "Đoán thọ yểu (Iron Rule #9)."
+    },
+    {
+     "cau": "Trong thai nguyên có lộc là sinh vào nhà giàu sang, còn nếu gặp tuần không, vong là rơi vào nhà đói khổ",
+     "trang": 291,
+     "ly_do": "Đoán nhà sinh ra giàu hay nghèo."
+    },
+    {
+     "cau": "Thai nguyên bị hình, xung, khắc, hại là cuộc đời gian khổ.",
+     "trang": 291,
+     "ly_do": "Sách không nói thai nguyên bị cái gì hình, xung, khắc, hại, nên máy chưa xét được."
+    },
+    {
+     "cau": "Nó là hỉ thần, dụng thần thì tốt, là kị thần thì xấu.",
+     "trang": 291,
+     "ly_do": "Sách không nói lấy hành của can, của chi hay của nạp âm cung mệnh để so với dụng thần."
+    }
+   ]
+  },
   "dai_van": {
    "direction": -1,
    "direction_label": "nghịch",
