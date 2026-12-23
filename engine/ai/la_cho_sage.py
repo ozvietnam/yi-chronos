@@ -220,7 +220,8 @@ def cho_sage(agent_id: str, chart: dict, cau_hoi: str = "") -> str:
     if not ham or not isinstance(chart, dict):
         return ""
     try:
-        return ham(chart, cau_hoi)
+        from engine.tu_vi.bien_tap import chu_de_chep
+        return chu_de_chep(ham(chart, cau_hoi))
     except Exception as e:
         logger.warning("la_cho_sage: %s: %s", agent_id, str(e)[:160])
         return ""

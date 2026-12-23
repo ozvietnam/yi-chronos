@@ -1,6 +1,6 @@
 # ADR-0018: Bài khách trả tiền không bao giờ là bài mẫu; mọi lượt gọi máy viết đi chung một chuỗi
 
-**Ngày:** 2026-12-23 · **Trạng thái:** đề xuất, chờ CEO gộp · **Liên quan:** ADR-0009, ADR-0012
+**Ngày:** 2026-12-23 · **Trạng thái:** có hiệu lực (đã gộp và lên máy chủ 23/12) · **Liên quan:** ADR-0009, ADR-0012
 
 ## Bối cảnh
 
