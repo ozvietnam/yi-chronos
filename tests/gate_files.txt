@@ -175,6 +175,7 @@ tests/test_tu_vi_an_sao.py
 tests/test_tu_vi_bai_may_viet.py
 tests/test_tu_vi_chinh_tinh.py
 tests/test_tu_vi_cua_bai_luan.py
+tests/test_tu_vi_danh_muc.py
 tests/test_tu_vi_do_sang_hinh.py
 tests/test_tu_vi_dong_dang.py
 tests/test_tu_vi_feedback.py
@@ -187,6 +188,7 @@ tests/test_tu_vi_paradigm_engine.py
 tests/test_tu_vi_phep_an_quyen_2.py
 tests/test_tu_vi_so_luat_goc.py
 tests/test_tu_vi_theo_phai_da_chon.py
+tests/test_tu_vi_toan_thu_q2.py
 tests/test_tuvi_process.py
 tests/test_van_han_life_arc.py
 tests/test_van_han_thuong_su.py

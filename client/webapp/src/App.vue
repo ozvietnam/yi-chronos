@@ -71,6 +71,7 @@ const LuuVanDashboard = defineAsyncComponent(() => import("./components/wiki/Luu
 const NhatKyVanPanel = defineAsyncComponent(() => import("./components/wiki/NhatKyVanPanel.vue"));
 const LuuNguyetTimeline = defineAsyncComponent(() => import("./components/wiki/LuuNguyetTimeline.vue"));
 const RestoredLibrary = defineAsyncComponent(() => import("./components/library/RestoredLibrary.vue"));
+const SachDungToiDau = defineAsyncComponent(() => import("./components/library/SachDungToiDau.vue"));
 const CrossCastPanel = defineAsyncComponent(() => import("./components/wiki/CrossCastPanel.vue"));
 const PublishingWorkspace = defineAsyncComponent(() => import("./components/publishing/PublishingWorkspace.vue"));
 const LibraryView = defineAsyncComponent(() => import("./components/publishing/LibraryView.vue"));
@@ -1021,6 +1022,7 @@ onBeforeUnmount(() => {
               'Mỗi đêm sau khi pipeline phục chế xong thêm sách → CI deploy → auto hiện trên đây.'
             ]"
           />
+          <SachDungToiDau v-if="isOwner && libSubTab === 'sach'" />
           <RestoredLibrary />
         </div>
       </section>

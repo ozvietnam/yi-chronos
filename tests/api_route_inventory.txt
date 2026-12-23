@@ -284,6 +284,7 @@ GET /api/tu-vi/concept-dict
 GET /api/tu-vi/cuc-list
 POST /api/tu-vi/cung-phu-the/bac-phai
 POST /api/tu-vi/cung-sau
+GET /api/tu-vi/danh-muc-sach
 POST /api/tu-vi/dat-ten
 POST /api/tu-vi/dau-quan
 GET /api/tu-vi/do-hinh-co

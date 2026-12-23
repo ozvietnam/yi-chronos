@@ -88,6 +88,41 @@ def _them_nguyet_do(per_palace: dict, la_so: dict) -> dict[str, list]:
     return ra
 
 
+def _them_toan_thu(per_palace: dict, la_so: dict) -> list:
+    """Lời Toàn Thư quyển 2 về các sao đứng ở Mệnh: đặt lên đầu ô của từng sao (ADR-0029). Lời nặng không vào đây, để máy viết
+    khỏi kể lại; phần "Mười hai cung" nhận đủ và xếp lời nặng vào mục để riêng."""
+    from engine.tu_vi.nguyet_do import La
+    from engine.tu_vi.toan_thu_q2 import PHAI, y_menh
+    ds = y_menh(La(la_so))
+    menh = (la_so.get("fn_to_chi") or {}).get("menh")
+    o = per_palace.get("menh") or per_palace.get(menh)
+    for sao, y in ds:
+        cv = o and (o["cross_views"].get(sao) or o["phu_tinh_views"].get(sao))
+        if not cv or y["vi_rieng"]:
+            continue
+        cv["schools"] = {PHAI: [y], **cv["schools"]}
+        cv["schools_present"] = [sc for sc, a in cv["schools"].items() if a]
+        cv["total_atoms"] += 1
+    return ds
+
+
+def _van_theo_toan_thu(van_views: dict, la_so: dict, chi: str) -> list[dict]:
+    """Lời Toàn Thư nói riêng cho sao gặp trong hạn, thêm vào ô của sao; trả về lời nặng để màn hình đặt ở mục riêng."""
+    from engine.tu_vi.khop_la import IDX_TO_CHI
+    from engine.tu_vi.nguyet_do import La
+    from engine.tu_vi.toan_thu_q2 import PHAI, y_han
+    nang = []
+    for sao, y in y_han(La(la_so), IDX_TO_CHI.index(chi)):
+        if y["vi_rieng"]:
+            nang.append({"sao": sao, **y})
+            continue
+        cv = van_views.setdefault(sao, {"schools": {}, "schools_present": [], "total_atoms": 0})
+        cv["schools"] = {PHAI: [y], **cv["schools"]}
+        cv["schools_present"] = [PHAI, *cv["schools_present"]]
+        cv["total_atoms"] += 1
+    return nang
+
+
 # Việc 2 — lọc điều kiện miếu-hãm: sách nói "nhập miếu thì X / hãm thì Y",
 # phải đối chiếu trạng thái sao THẬT của lá số. KHÔNG xóa atom (giữ đủ 2 vế
 # bám sách) — chỉ annotate khớp/lệch + đẩy atom lệch điều kiện xuống cuối.
@@ -278,6 +313,11 @@ def render_3_layer(la_so: dict) -> dict:
     except Exception:  # một phái hỏng thì các phái khác vẫn phải hiện
         _log.exception("lỗi nối bộ Nguyệt Đồ")
         nguyet_do = {}
+    try:
+        toan_thu = _them_toan_thu(per_palace, la_so)
+    except Exception:
+        _log.exception("lỗi nối Toàn Thư quyển 2")
+        toan_thu = []
 
     # Việc 2 — đối chiếu miếu-hãm: annotate atoms khớp/lệch điều kiện
     star_levels = _build_star_levels(la_so.get("chinh_tinh_per_palace") or {})
@@ -373,8 +413,14 @@ def render_3_layer(la_so: dict) -> dict:
                 if lv:
                     cv["mieu_ham"] = lv
                 van_views[star] = cv
+        loi_nang = []
+        try:
+            loi_nang = _van_theo_toan_thu(van_views, la_so, dv["chi"])
+        except Exception:
+            _log.exception("lỗi nối lời Toàn Thư về hạn")
         dai_van_view = {
             **dv,
+            "loi_nang": loi_nang,
             "cross_views": van_views,
             "total_atoms": sum(cv["total_atoms"] for cv in van_views.values()),
             "vo_chinh_dieu": muon_info is not None,
@@ -435,7 +481,7 @@ def render_3_layer(la_so: dict) -> dict:
     # Phần đọc chính theo 12 cung, bằng lời thường (ADR-0017). Hỏng thì phần dẫn chứng bên dưới vẫn còn.
     try:
         from engine.tinh_hoa.doc_cung import muoi_hai_cung
-        muoi_hai = muoi_hai_cung(per_palace, la_so, la_may, nguyet_do)
+        muoi_hai = muoi_hai_cung(per_palace, la_so, la_may, nguyet_do, toan_thu)
     except Exception:
         _log.exception("lỗi dựng phần mười hai cung")
         muoi_hai = []

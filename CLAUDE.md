@@ -416,6 +416,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-23 🎓 LUẬT KHÔNG GHI TRANG SÁCH THÌ SAI MÀ KHÔNG AI BIẾT (ADR-0025)**: kê hết phép an sao và 40 cách cục rồi mở từng trang sách: bốn bảng an sai, 14 cách cục đặt sai điều kiện ("ngựa què" lấy sao Tuyệt thay vì Đà La, báo cho nửa số lá). Bài học: (1) phép nào cũng phải có dòng trong sổ, chép phép của SÁCH thành công thức cho máy so, thiếu dòng thì cổng đỏ; (2) một cách báo cho nửa số lá, hay không lá nào, đều là dấu hiệu chép sai điều kiện; (3) gặp điều kiện lạ phải báo lỗi: trả "không khớp" đã làm hai cách im lặng nhiều tháng; (4) khoá của bài lưu sẵn phải gồm mọi thứ bài ấy dựa vào, không thì hai người nhận chung một bài; (5) đổi người xem thì bỏ cả câu trả lời về trễ của người trước.
 
+- **2026-12-23 🎓 KẾ HOẠCH CŨNG PHẢI ĐO LẠI TRƯỚC KHI LÀM (ADR-0029)**: kế hoạch định gom 14.958 ý trùng; đo ra không câu nào lặp tới khách, nên bỏ việc ấy thay vì dựng một bảng không ai đọc. Bài học: (1) tác giả đã soạn sẵn "sao này ở cung này, người sinh năm này" thì chép thành bảng điều kiện, đừng bắt máy gắn thẻ; (2) bản dịch có thể thừa một chữ can mà đọc không thấy: dò từng dòng với chữ Hán, lệch thì mở ảnh trang; (3) bài kiểm thoát sớm vì sai tên bảng vẫn xanh: thiếu dữ liệu thì phải đỏ; (4) tên tệp không phải tên sách, mở trang đầu mà đọc.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới

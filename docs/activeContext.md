@@ -4,11 +4,20 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23 (khuya, tiếp): dọn sạch Tử Vi, đợt 3 — ADR-0029
+- **Đợt 2 đã gộp (PR #106, `007a15e6`).**
+- **Đợt 3 ở nhánh `feat/tu-vi-dot-3-kho-thu-vien`:** lời Toàn Thư quyển 2 dịch từ chữ Hán vào cung Mệnh và vận 10 năm (`engine/tu_vi/toan_thu_q2.py`,
+  bảng `data/tu_vi/toan_thu_q2.json`); danh mục sách tự đếm (`engine/tu_vi/danh_muc.py`, `data/tu_vi/thu_vien.json`, tab Thư viện, chỉ chủ hệ thống xem).
+  **Chờ CEO gộp.**
+- **Thêm một cuốn vào kho:** thêm dòng ở `scripts/lap_danh_muc_tu_vi.py` rồi chạy lại; quên thì cổng đỏ.
+- **Lên máy chủ:** chép tay `data/tu_vi/toan_thu_q2.json`, `thu_vien.json`. Kho không đổi.
+- **Việc kế:** đợt 4, sách đọc tiếp: Toàn Thư quyển 3 từ chữ Hán, Trung Châu quyển 1.
+
 ## Phiên 2026-12-23 (khuya): dọn sạch Tử Vi, đợt 2 — ADR-0025
 - **Đợt 1 đã gộp (PR #104) và lên máy chủ** (`9eb230e8`, đẩy tay); thử ba lá trên trang thật, không còn ý đã loại lọt ra.
 - **Đợt 2 ở nhánh `feat/tu-vi-dot-2-so-luat-goc`:** sổ luật gốc `data/tu_vi/so_luat_goc.json` (86 dòng, máy so với công thức của sách); sửa bốn bảng an sai;
   40 cách cục có trang sách, 14 cách sửa điều kiện; phái Tứ Hóa tới trang luận, chủ đề, chân dung; lời Hóa Kỵ xét chỗ sao đứng
-  (`engine/tu_vi/hoa_ky.py`); khoá bài lưu sẵn thêm phụ tinh. **Chờ CEO gộp.**
+  (`engine/tu_vi/hoa_ky.py`); khoá bài lưu sẵn thêm phụ tinh. Đã gộp (PR #106).
 - **Khi thêm sao, thêm cách cục:** thêm dòng vào sổ (hoặc `nguon` trong `cach_cuc_named.json`) cùng lúc, không thì cổng đỏ.
 - **Lên máy chủ:** chép tay `data/tu_vi/so_luat_goc.json`, `cach_cuc_named.json` như các đợt trước. Kho không đổi.
 - **Việc kế:** nối phái Tứ Hóa vào bài 99 xu sau khi PR #105 gộp; rồi đợt 3, dọn kho và thư viện.

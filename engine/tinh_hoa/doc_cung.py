@@ -93,9 +93,12 @@ def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict], list[dict]]:
             continue
         da.add(a["atom_id"])
         goc = a.get("nguyen_van") or a.get("source_quote") or ""
-        benh = co_benh_nang(f"{goc} {a.get('viet_thuan') or ''}")
+        benh = a.get("vi_rieng") == "benh_nang" or co_benh_nang(f"{goc} {a.get('viet_thuan') or ''}")
         if benh and cung not in CUNG_GIU_DU_LOI_SACH:
             khac.append({"vi": "benh_nang", "nguyen_van": goc, "nguon": _nguon(a, phai), "nhan": nhan_loi(a), "atom_id": a["atom_id"]})
+            continue
+        if a.get("vi_rieng") == "loi_che":       # lời xưa chê thân phận: giữ, để riêng, không trộn vào lời tả người (ADR-0029)
+            khac.append({"vi": "loi_che", "nguyen_van": goc, "nguon": _nguon(a, phai), "nhan": nhan_loi(a), "atom_id": a["atom_id"]})
             continue
         ve = nhan(a["atom_id"], a.get("source_quote") or "")
         phien_am = a.get("book_corpus_id") == PHIEN_AM      # âm Hán Việt: với người đọc hôm nay câu nào cũng là phú cổ
@@ -129,9 +132,10 @@ def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict], list[dict]]:
     return ra, khac, lam_chung
 
 
-def muoi_hai_cung(per_palace: dict, la_so: dict, la: dict, nguyet_do: dict | None = None) -> list[dict]:
+def muoi_hai_cung(per_palace: dict, la_so: dict, la: dict, nguyet_do: dict | None = None, toan_thu: list | None = None) -> list[dict]:
     """`per_palace` của lớp 3 (đã lọc theo lá), `la_so` = la_so_input, `la` = lá dạng máy đối chiếu,
-    `nguyet_do` = {cung: [(sao, ý)]} các ý Nguyệt Đồ đúng lá (ADR-0019)."""
+    `nguyet_do` = {cung: [(sao, ý)]} các ý Nguyệt Đồ đúng lá (ADR-0019),
+    `toan_thu` = [(sao, ý)] lời Toàn Thư quyển 2 về các sao ở Mệnh (ADR-0029)."""
     fn_to_chi = la_so.get("fn_to_chi") or {}
     chinh = la_so.get("chinh_tinh_per_palace") or {}
     ra = []
@@ -140,7 +144,7 @@ def muoi_hai_cung(per_palace: dict, la_so: dict, la: dict, nguyet_do: dict | Non
         if chi not in IDX_TO_CHI:
             continue
         sao = [s for s in chinh.get(chi) or [] if s in _CHINH_TINH]
-        cac, muon_tu = [], None
+        cac, muon_tu = [(y, "toan_thu_han", s, False) for s, y in toan_thu or []] if cung == "menh" else [], None
         cung_cho = {s for s, i in la["vi_tri"].items() if i == IDX_TO_CHI.index(chi)}
         # Sách gắn thẻ theo tên cung hoặc theo vị trí ("Nhật ở Tý: người tài giỏi…"). Câu theo vị trí nói về người có
         # sao ấy ở cung MỆNH, nên chỉ đọc ở cung Mệnh; để ở cung Tật Ách thì thành lạc đề.

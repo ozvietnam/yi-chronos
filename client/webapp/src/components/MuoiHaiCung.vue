@@ -108,6 +108,7 @@ const VI_SAO = {
   cach_xem: 'Chỉ nói cách xem sao, chưa nói gì về người:',
   phu_co: 'Phú cổ, khó đọc nếu chưa học:',
   benh_nang: 'Lời sách về bệnh nặng, sống chết. Đây là lời cổ về một cấu hình sao, không phải chẩn đoán:',
+  loi_che: 'Lời xưa chê nặng về tính nết, thân phận, theo nếp nghĩ thời ấy. Giữ lại cho đủ sách, không phải lời nhận xét về mình:',
 }
 const nhomKhac = c => Object.entries(VI_SAO)
   .map(([vi, ten]) => ({ vi, ten, cau: c.khac.filter(k => k.vi === vi) }))
