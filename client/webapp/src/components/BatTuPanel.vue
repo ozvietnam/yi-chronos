@@ -8,6 +8,7 @@ import { isAuthenticated } from "../stores/authStore.js";
 import HexagramImage from "./HexagramImage.vue";
 import HexagramDetailModal from "./HexagramDetailModal.vue";
 import RefBlock from "./RefBlock.vue";
+import LoiSachList from "./LoiSachList.vue";
 import AuspiciousDayPanel from "./wiki/AuspiciousDayPanel.vue";
 import BirthHourQuizV2 from "./BirthHourQuizV2.vue";
 import { useHexagramModal } from "../composables/useHexagramModal";
@@ -473,11 +474,10 @@ function formatSolarDateTime(iso) {
 
     <!-- Paradigm guard — Iron Rule #4 + #6: đọc đồng dạng, KHÔNG predict-tool -->
     <p class="bt-paradigm-note">
-      🪷 <b>Lưu ý paradigm</b> (Thiệu Vĩ Hoa, Q1 ch.1):
-      Tứ Trụ KHÔNG dự đoán anh sẽ giàu/nghèo. Tứ Trụ phản chiếu <b>cấu trúc khí bẩm sinh</b>
-      tại điểm sinh + <b>lưu biến</b> theo Đại Vận. Mục đích là <em>tri mệnh</em> (biết
-      mình ở đâu trong tổng thể) → cân bằng (<em>"Bổ"</em> — chìa khóa vàng Chương 2)
-      → thuận tự nhiên. <small>Click các tag bên dưới để xem giải nghĩa từ wiki.</small>
+      🪷 <b>Cách đọc trang này</b>:
+      Tứ Trụ ở đây không dùng để đoán giàu nghèo, được mất. Máy tính bốn trụ, vượng suy, dụng thần và
+      đại vận theo sách «Dự đoán theo Tứ trụ» của Thiệu Vĩ Hoa, rồi chép lời sách kèm số trang. Biết lá số
+      thừa gì, thiếu gì là để liệu cách sống cho cân. <small>Bấm vào các thẻ bên dưới để xem giải nghĩa.</small>
     </p>
 
     <div class="bt-hour-uncertain">
@@ -1204,37 +1204,48 @@ function formatSolarDateTime(iso) {
     <div v-if="batTuData" class="luu-nien-trigger">
       <button v-if="!luuNienData" class="apply-btn ln-trigger-btn"
         @click="loadLuuNien" :disabled="luuNienLoading">
-        {{ luuNienLoading ? "Đang phân tích Lưu Niên..." : "🌀 Lưu Niên — Năm hiện tại" }}
+        {{ luuNienLoading ? "Đang tính lưu niên..." : "🌀 Lưu niên: năm nay đặt cạnh lá số" }}
       </button>
       <p v-if="luuNienError" class="status-message error">{{ luuNienError }}</p>
     </div>
 
     <template v-if="luuNienData">
       <h4 class="section-h ln-h">
-        🌀 Lưu Niên {{ luuNienData.target_year }} — Năm
+        🌀 Lưu niên {{ luuNienData.target_year }}: năm
         <b class="ln-ganzhi">{{ luuNienData.luu_nien.stem }} {{ luuNienData.luu_nien.branch }}</b>
-        đi qua lá số
+        đặt cạnh lá số
       </h4>
       <p class="lg-paradigm">{{ luuNienData.paradigm_guard }}</p>
 
       <!-- Overall verdict header -->
       <div class="lg-block ln-overall" :data-verdict="luuNienData.overall_verdict.verdict">
-        <h5 class="lg-section-title">📊 Đánh giá tổng năm</h5>
+        <h5 class="lg-section-title">📊 Hành của năm so với dụng thần của lá</h5>
         <div class="ln-verdict-row">
-          <span class="ln-verdict-tag">{{ luuNienData.overall_verdict.verdict.toUpperCase() }}</span>
-          <small>Thập Thần năm:
+          <span class="ln-verdict-tag">{{ luuNienData.overall_verdict.nhan }}</span>
+          <small>Can năm là
             <span class="wiki-link" @click="openConcept(luuNienData.luu_nien.thap_than_vs_dm)">
               {{ luuNienData.luu_nien.thap_than_vs_dm }}
             </span>
-            · Hành {{ luuNienData.luu_nien.stem_element.toUpperCase() }}/{{ luuNienData.luu_nien.branch_element.toUpperCase() }}
+            của nhật chủ · can {{ luuNienData.luu_nien.stem_element }}, chi {{ luuNienData.luu_nien.branch_element }}
           </small>
         </div>
         <p v-html="renderMd(luuNienData.overall_verdict.narrative)"></p>
       </div>
 
+      <!-- Dấu hiệu «năm hạn» theo sách (tr. 652–657) -->
+      <div class="lg-block">
+        <h5 class="lg-section-title">📖 Dấu hiệu «năm hạn» sách kê</h5>
+        <p>{{ luuNienData.nam_han_ghi_chu }}</p>
+        <article v-for="h in luuNienData.nam_han" :key="h.ma" class="lg-warn">
+          <strong>tr. {{ h.trang }}</strong>
+          <p>«{{ h.cau }}»</p>
+          <p>{{ h.vi_sao }}</p>
+        </article>
+      </div>
+
       <!-- Tương tác Lưu Niên vs 4 trụ gốc -->
       <div class="lg-block">
-        <h5 class="lg-section-title">⚖ Tương tác với 4 Trụ gốc</h5>
+        <h5 class="lg-section-title">⚖ Can chi của năm với bốn trụ</h5>
         <div class="ln-pillars-grid">
           <article v-for="(info, pos) in luuNienData.vs_chart.vs_pillars" :key="pos" class="ln-pillar-cell">
             <header>
@@ -1243,36 +1254,36 @@ function formatSolarDateTime(iso) {
             </header>
             <div class="ln-inter-row" :data-polarity="info.stem_interaction.polarity">
               <small>Can</small>
-              <span>{{ info.stem_interaction.type }}</span>
+              <span>{{ info.stem_interaction.narrative }}</span>
             </div>
             <div v-for="(ci, i) in info.chi_interactions" :key="i" class="ln-inter-row" :data-polarity="ci.polarity">
               <small>Chi</small>
-              <span>{{ ci.type }}</span>
+              <span>{{ ci.narrative }}</span>
             </div>
             <div v-if="!info.chi_interactions.length" class="ln-inter-row" data-polarity="trung">
               <small>Chi</small>
-              <span style="opacity:0.5">không tương tác</span>
+              <span style="opacity:0.5">không hợp, xung, hình, hại</span>
             </div>
           </article>
         </div>
         <div v-if="luuNienData.vs_chart.tam_hop_detected.length" class="ln-tam-hop">
-          <h6>🌀 Tam Hợp / Bán Hợp với Lưu Niên</h6>
+          <h6>🌀 Tam hợp, bán hợp với chi năm</h6>
           <p v-for="(th, i) in luuNienData.vs_chart.tam_hop_detected" :key="i">{{ th.narrative }}</p>
         </div>
       </div>
 
       <!-- Vs Đại Vận hiện tại -->
       <div v-if="luuNienData.vs_dai_van.current_dai_van" class="lg-block ln-vs-dv">
-        <h5 class="lg-section-title">🌊 Lưu Niên vs Đại Vận hiện tại</h5>
+        <h5 class="lg-section-title">🌊 Năm này trong đại vận đang đi</h5>
         <p v-html="renderMd(luuNienData.vs_dai_van.narrative)"></p>
       </div>
 
       <!-- 12 tháng Lưu Nguyệt -->
       <div v-if="luuNienData.luu_nguyet?.length" class="lg-block ln-luu-nguyet">
-        <h5 class="lg-section-title">🗓 12 Tháng — Lưu Nguyệt theo Tiết khí</h5>
+        <h5 class="lg-section-title">🗓 Mười hai tháng theo tiết khí</h5>
         <p class="ln-month-legend">
           <small>
-            ✦ <b>thuận</b> · ⚖ <b>hỗn tạp</b> · ⚠ <b>thử thách</b> · · <b>trung tính</b>
+            ✦ tháng mang hành <b>dụng thần</b> · ⚠ mang hành <b>kỵ thần</b> · ⚖ mang <b>cả hai</b> · · không mang hành nào trong hai
           </small>
         </p>
         <div class="ln-month-grid">
@@ -1284,14 +1295,14 @@ function formatSolarDateTime(iso) {
             </header>
             <div class="ln-month-gz">{{ m.stem }} {{ m.branch }}</div>
             <div class="ln-month-tt wiki-link" @click="openConcept(m.thap_than)">{{ m.thap_than }}</div>
-            <div class="ln-month-marker">{{ m.short_marker }} {{ m.verdict }}</div>
+            <div class="ln-month-marker" :title="m.nhan">{{ m.short_marker }}</div>
           </article>
         </div>
       </div>
 
       <!-- Bổ Hướng năm -->
       <div class="lg-block lg-bo-huong ln-bo">
-        <h5 class="lg-section-title">🎯 Bổ Hướng cho năm {{ luuNienData.target_year }}</h5>
+        <h5 class="lg-section-title">🎯 Tháng nào mang hành dụng thần, kỵ thần</h5>
         <p v-html="renderMd(luuNienData.bo_huong_nam.narrative)"></p>
       </div>
 
@@ -1305,103 +1316,76 @@ function formatSolarDateTime(iso) {
     <div v-if="batTuData" class="hn-trigger-section">
       <button v-if="!honNhanData" class="apply-btn hn-trigger-btn"
         @click="loadHonNhan" :disabled="honNhanLoading">
-        {{ honNhanLoading ? "Đang phân tích Hôn nhân..." : "💞 Hôn Nhân — Cung Phối + Tài/Quan" }}
+        {{ honNhanLoading ? "Đang tính mục hôn nhân..." : "💞 Hôn nhân: cung phối hôn, sao vợ, sao chồng" }}
       </button>
       <p v-if="honNhanError" class="status-message error">{{ honNhanError }}</p>
     </div>
 
     <template v-if="honNhanData">
-      <h4 class="section-h hn-h">💞 Hôn Nhân — đọc cấu trúc Cung Phối</h4>
+      <h4 class="section-h hn-h">💞 Hôn nhân: cung phối hôn và sao vợ, sao chồng</h4>
       <p class="lg-paradigm">{{ honNhanData.paradigm_guard }}</p>
 
-      <!-- Overall verdict -->
-      <div class="lg-block hn-overall" :data-label="honNhanData.overall.label">
-        <h5 class="lg-section-title">📊 Đánh giá cấu trúc</h5>
-        <div class="hn-verdict-row">
-          <span class="hn-verdict-tag">{{ honNhanData.overall.label.toUpperCase() }}</span>
-          <small>điểm cấu hình: {{ honNhanData.overall.score }}</small>
-        </div>
-        <p>{{ honNhanData.overall.narrative }}</p>
-      </div>
-
-      <!-- Cung Phối -->
-      <div class="lg-block">
-        <h5 class="lg-section-title">🏠 Cung Phối — Trụ Ngày
+      <div class="lg-block hn-cung-phoi">
+        <h5 class="lg-section-title">
+          🏠 Cung phối hôn:
           <span class="wiki-link" @click="openConcept(honNhanData.cung_phoi.branch)">
-            chi {{ honNhanData.cung_phoi.branch }}
+            chi ngày {{ honNhanData.cung_phoi.branch }}
           </span>
           ({{ honNhanData.cung_phoi.branch_element }})
         </h5>
         <p>{{ honNhanData.cung_phoi.trait_narrative }}</p>
         <div v-if="honNhanData.cung_phoi.tang_can?.length" class="hn-tang-can">
-          <small><b>Tàng can</b>:</small>
+          <small>Can tàng trong chi ngày:</small>
           <span v-for="t in honNhanData.cung_phoi.tang_can" :key="t.stem" class="hn-tang-item">
-            <em>{{ t.stem }}</em> →
-            <span class="wiki-link" @click="openConcept(t.thap_than)">{{ t.thap_than }}</span>
+            {{ t.stem }} (<span class="wiki-link" @click="openConcept(t.thap_than)">{{ t.thap_than }}</span>)
           </span>
         </div>
         <div v-if="honNhanData.cung_phoi.interactions_with_other_pillars?.length" class="hn-interactions">
-          <small><b>Tương tác với 3 trụ khác</b>:</small>
+          <small>Chi ngày với ba chi còn lại:</small>
           <ul>
-            <li v-for="(inter, i) in honNhanData.cung_phoi.interactions_with_other_pillars" :key="i"
-              :data-polarity="inter.polarity">{{ inter.narrative }}</li>
+            <li v-for="(inter, i) in honNhanData.cung_phoi.interactions_with_other_pillars" :key="i">
+              {{ inter.narrative }}
+            </li>
           </ul>
         </div>
-        <p v-if="honNhanData.cung_phoi.dao_hoa_chi" class="hn-dao-hoa">
-          🌸 <b>Đào hoa</b> của lá số: chi {{ honNhanData.cung_phoi.dao_hoa_chi }}
-          ({{ honNhanData.cung_phoi.has_dao_hoa_in_chart ? "✓ XUẤT HIỆN trong Tứ Trụ" : "không xuất hiện trong Tứ Trụ" }})
-        </p>
       </div>
 
-      <!-- Partner Star -->
-      <div class="lg-block">
-        <h5 class="lg-section-title">⭐ Star vợ/chồng
-          ({{ honNhanData.gender === "nam" ? "Tài tinh" : "Quan tinh" }})
-        </h5>
-        <p>
-          Tổng số đếm: <b>{{ honNhanData.partner_star.total_count }}</b>.
-          Main star: <span class="wiki-link" @click="openConcept(honNhanData.partner_star.main_star)">{{ honNhanData.partner_star.main_star }}</span>,
-          phụ: <span class="wiki-link" @click="openConcept(honNhanData.partner_star.secondary_star)">{{ honNhanData.partner_star.secondary_star }}</span>.
-        </p>
+      <div class="lg-block hn-partner-star">
+        <h5 class="lg-section-title">⭐ {{ honNhanData.gender === "nam" ? "Sao vợ: tài" : "Sao chồng: quan, sát" }}</h5>
+        <p class="lg-loi-dan">Sách viết: «{{ honNhanData.partner_star.loi_sach }}» (tr. {{ honNhanData.partner_star.trang }}).</p>
         <div v-if="honNhanData.partner_star.visible_positions?.length" class="hn-star-list">
-          <small><b>Hiện rõ</b>:</small>
+          <small>Lộ trên can:</small>
           <ul><li v-for="(pos, i) in honNhanData.partner_star.visible_positions" :key="i">{{ pos }}</li></ul>
         </div>
         <div v-if="honNhanData.partner_star.hidden_positions?.length" class="hn-star-list">
-          <small><b>Ẩn (tàng can)</b>:</small>
+          <small>Tàng trong chi:</small>
           <ul><li v-for="(pos, i) in honNhanData.partner_star.hidden_positions" :key="i">{{ pos }}</li></ul>
         </div>
+        <p v-if="!honNhanData.partner_star.total_count">Lá không có sao này, cả trên can lẫn trong chi.</p>
       </div>
 
-      <!-- Warnings -->
-      <div v-if="honNhanData.warnings?.length" class="lg-block lg-warnings">
-        <h5 class="lg-section-title">⚠ Cảnh báo cấu hình</h5>
-        <article v-for="w in honNhanData.warnings" :key="w.name" class="lg-warn">
-          <strong>⚠ {{ w.name }}</strong>
-          <p>{{ w.narrative }}</p>
-        </article>
-      </div>
+      <LoiSachList
+        :goi="{ loi_sach: honNhanData.loi_sach, loi_sach_rong: honNhanData.loi_sach_rong, tom_dem: honNhanData.overall }"
+        tieu-de="Câu của chương «Hôn nhân» khớp với lá này" />
 
-      <!-- Special stars -->
       <div v-if="Object.keys(honNhanData.special_stars).length" class="lg-block">
-        <h5 class="lg-section-title">✨ Sao đặc biệt</h5>
+        <h5 class="lg-section-title">✨ Thần sát liên quan hôn nhân có trong lá</h5>
         <ul class="hn-stars">
-          <li v-for="(info, name) in honNhanData.special_stars" :key="name" :data-polarity="info.polarity">
+          <li v-for="(info, name) in honNhanData.special_stars" :key="name">
             <strong class="wiki-link" @click="openConcept(name)">{{ name }}</strong>
-            <span>({{ info.polarity }}) tại {{ info.pillar }}</span>
+            <span> ở trụ {{ info.pillar_vi }}. {{ info.description }} <small>({{ info.nguon }})</small></span>
           </li>
         </ul>
       </div>
 
-      <!-- Timing suggestions -->
       <div class="lg-block hn-timing">
-        <h5 class="lg-section-title">⏳ Thời điểm khả thi (theo Đại Vận)</h5>
+        <h5 class="lg-section-title">⏳ Vận cưới hỏi theo sách</h5>
         <p>{{ honNhanData.timing_suggestions.narrative }}</p>
         <div v-if="honNhanData.timing_suggestions.favorable_cycles?.length" class="hn-fav-cycles">
           <article v-for="c in honNhanData.timing_suggestions.favorable_cycles" :key="c.cycle_index" class="hn-cycle-cell">
             <header>
-              <strong>V{{ c.cycle_index }} {{ c.stem }} {{ c.branch }}</strong>
-              <small>{{ c.start_age }}-{{ c.end_age }}t · điểm {{ c.score }}</small>
+              <strong>{{ c.stem }} {{ c.branch }}</strong>
+              <small>{{ c.start_age }}–{{ c.end_age }} tuổi</small>
             </header>
             <ul>
               <li v-for="(r, i) in c.reasons" :key="i">{{ r }}</li>
@@ -1410,7 +1394,13 @@ function formatSolarDateTime(iso) {
         </div>
       </div>
 
-      <!-- Closing -->
+      <details v-if="honNhanData.cho_sach_lech?.length" class="lg-block">
+        <summary>Chỗ bản in có vẻ lệch ({{ honNhanData.cho_sach_lech.length }})</summary>
+        <p v-for="(l, i) in honNhanData.cho_sach_lech" :key="i">
+          Tr. {{ l.trang }}, bản in ghi «{{ l.ban_in }}»; nên đọc là «{{ l.nen_doc }}». {{ l.ly_do }}
+        </p>
+      </details>
+
       <div class="lg-block lg-closing" v-html="renderMd(honNhanData.closing)"></div>
     </template>
 
@@ -1420,104 +1410,56 @@ function formatSolarDateTime(iso) {
     <div v-if="batTuData" class="sn-trigger-section">
       <button v-if="!suNghiepData" class="apply-btn sn-trigger-btn"
         @click="loadSuNghiep" :disabled="suNghiepLoading">
-        {{ suNghiepLoading ? "Đang phân tích Sự nghiệp..." : "💼 Sự Nghiệp — Cách Cục + Dụng Thần" }}
+        {{ suNghiepLoading ? "Đang tính mục sự nghiệp..." : "💼 Sự nghiệp: nghề theo dụng thần, quan vận" }}
       </button>
       <p v-if="suNghiepError" class="status-message error">{{ suNghiepError }}</p>
     </div>
 
     <template v-if="suNghiepData">
-      <h4 class="section-h sn-h">💼 Sự Nghiệp — đọc hành thuận + cách cục</h4>
+      <h4 class="section-h sn-h">💼 Sự nghiệp: nghề theo hành của dụng thần, mười thần lộ trên can</h4>
       <p class="lg-paradigm">{{ suNghiepData.paradigm_guard }}</p>
 
-      <!-- Cách Cục summary -->
-      <div class="lg-block sn-cach">
-        <h5 class="lg-section-title">🎴 Cách Cục
-          <span class="wiki-link" @click="openConcept(suNghiepData.cach_cuc_summary.name)">
-            {{ suNghiepData.cach_cuc_summary.name }}
-          </span>
-        </h5>
-        <p><b>Career style</b>: {{ suNghiepData.cach_cuc_summary.career_style }}</p>
+      <div class="lg-block sn-rec">
+        <h5 class="lg-section-title">🎯 Nghề và phương theo hành của dụng thần, hỉ thần</h5>
+        <p>{{ suNghiepData.recommendations.narrative }}</p>
+        <article v-for="n in suNghiepData.nghe_theo_hanh" :key="n.vai" class="sn-rec-cell"
+          :data-role="n.vai === 'dụng thần' ? 'dung' : 'hy'">
+          <header><strong>{{ n.name }}</strong></header>
+          <p>{{ n.narrative }}</p>
+        </article>
+        <p v-if="suNghiepData.avoid.narrative" class="lg-loi-dan">{{ suNghiepData.avoid.narrative }}</p>
         <p>{{ suNghiepData.cach_cuc_summary.narrative }}</p>
       </div>
 
-      <!-- Career patterns -->
-      <div v-if="suNghiepData.career_patterns?.length" class="lg-block">
-        <h5 class="lg-section-title">🌀 Patterns phát hiện</h5>
-        <article v-for="p in suNghiepData.career_patterns" :key="p.name" class="sn-pattern">
-          <strong>✦ {{ p.name }}</strong>
-          <p>{{ p.narrative }}</p>
-          <p class="sn-hint">💡 <em>Hint</em>: {{ p.career_hint }}</p>
-        </article>
-      </div>
-
-      <!-- Dominant Thập Thần styles -->
       <div v-if="suNghiepData.dominant_thap_than_styles?.length" class="lg-block">
-        <h5 class="lg-section-title">🌟 Thập Thần nổi bật — career style</h5>
-        <ul class="sn-styles">
+        <h5 class="lg-section-title">🔟 Mười thần lộ trên can và việc sách nói chúng đại biểu</h5>
+        <p v-if="suNghiepData.loi_dan_muoi_than" class="lg-loi-dan">{{ suNghiepData.loi_dan_muoi_than }}</p>
+        <ul>
           <li v-for="d in suNghiepData.dominant_thap_than_styles" :key="d.name">
-            <strong class="wiki-link" @click="openConcept(d.name)">{{ d.name }}</strong>:
-            {{ d.style }}
+            <strong class="wiki-link" @click="openConcept(d.name)">{{ d.name }}</strong>: {{ d.narrative }}
           </li>
         </ul>
       </div>
 
-      <!-- Recommendations -->
-      <div class="lg-block sn-rec">
-        <h5 class="lg-section-title">🎯 Recommend ngành nghề</h5>
-        <div class="sn-rec-grid">
-          <article class="sn-rec-cell" data-role="dung">
-            <header>
-              <strong>★ Dụng Thần: {{ suNghiepData.recommendations.by_dung_than.element.toUpperCase() }}</strong>
-            </header>
-            <div v-for="ind in suNghiepData.recommendations.by_dung_than.industries" :key="ind.category" class="sn-ind">
-              <strong>{{ ind.category }}</strong>
-              <small>{{ ind.examples }}</small>
-            </div>
-          </article>
-          <article class="sn-rec-cell" data-role="hy">
-            <header>
-              <strong>Hỷ Thần: {{ suNghiepData.recommendations.by_hy_than.element.toUpperCase() }}</strong>
-            </header>
-            <div v-for="ind in suNghiepData.recommendations.by_hy_than.industries" :key="ind.category" class="sn-ind">
-              <strong>{{ ind.category }}</strong>
-              <small>{{ ind.examples }}</small>
-            </div>
-          </article>
-        </div>
-        <div class="sn-cach-list">
-          <h6>Theo Cách Cục:</h6>
-          <ul>
-            <li v-for="ind in suNghiepData.recommendations.by_cach_cuc" :key="ind">{{ ind }}</li>
-          </ul>
-        </div>
-      </div>
+      <LoiSachList :goi="suNghiepData" tieu-de="Câu của chương «Quan vận» khớp với lá này" />
 
-      <!-- Avoid -->
-      <div class="lg-block sn-avoid">
-        <h5 class="lg-section-title">⚠ Giảm liều lượng (Kỵ Thần)</h5>
-        <p>{{ suNghiepData.avoid.narrative }}</p>
-        <ul class="sn-avoid-list">
-          <li v-for="ind in suNghiepData.avoid.from_ky_than" :key="ind.category">{{ ind.category }}</li>
-        </ul>
-      </div>
-
-      <!-- Timing by Đại Vận -->
       <div v-if="suNghiepData.timing_by_dai_van?.length" class="lg-block sn-timing">
-        <h5 class="lg-section-title">⏳ Thời điểm phát triển (Đại Vận)</h5>
-        <div class="sn-dv-grid">
-          <article v-for="c in suNghiepData.timing_by_dai_van" :key="c.cycle_index"
-            class="sn-dv-cell" :data-verdict="c.verdict">
+        <h5 class="lg-section-title">⏳ Đại vận mang hành gì</h5>
+        <p>{{ suNghiepData.loi_van.narrative }}</p>
+        <div class="hn-fav-cycles">
+          <article v-for="c in suNghiepData.timing_by_dai_van" :key="c.cycle_index" class="hn-cycle-cell">
             <header>
-              <strong>V{{ c.cycle_index }}</strong>
-              <small>{{ c.start_age }}-{{ c.end_age }}t</small>
+              <strong>{{ c.stem }} {{ c.branch }}</strong>
+              <small>{{ c.start_age }}–{{ c.end_age }} tuổi · can {{ c.stem_element }}, chi {{ c.branch_element }}</small>
             </header>
-            <div class="sn-dv-gz">{{ c.stem }} {{ c.branch }}</div>
-            <div class="sn-dv-mark">{{ c.mark }} {{ c.verdict }}</div>
+            <ul v-if="c.reasons.length">
+              <li v-for="(r, i) in c.reasons" :key="i">{{ r }}</li>
+            </ul>
+            <ul v-else><li>không trùng hành nào đang xét</li></ul>
           </article>
         </div>
       </div>
 
-      <!-- Closing -->
       <div class="lg-block lg-closing" v-html="renderMd(suNghiepData.closing)"></div>
     </template>
 
@@ -1527,108 +1469,48 @@ function formatSolarDateTime(iso) {
     <div v-if="batTuData" class="tv-trigger-section">
       <button v-if="!taiVanData" class="apply-btn tv-trigger-btn"
         @click="loadTaiVan" :disabled="taiVanLoading">
-        {{ taiVanLoading ? "Đang phân tích Tài Vận..." : "💰 Tài Vận — Tài tinh + Đại Vận tài" }}
+        {{ taiVanLoading ? "Đang tính mục tài vận..." : "💰 Tài vận: tài trong lá và trong đại vận" }}
       </button>
       <p v-if="taiVanError" class="status-message error">{{ taiVanError }}</p>
     </div>
 
     <template v-if="taiVanData">
-      <h4 class="section-h tv-h">💰 Tài Vận — đọc cấu hình khí tài</h4>
+      <h4 class="section-h tv-h">💰 Tài vận: tài đứng ở đâu, nhật chủ có đủ sức với tài không</h4>
       <p class="lg-paradigm">{{ taiVanData.paradigm_guard }}</p>
 
-      <!-- DM-Tài Balance (header verdict) -->
-      <div class="lg-block tv-balance" :data-polarity="taiVanData.dm_tai_balance.polarity">
-        <h5 class="lg-section-title">⚖ Day Master vs Tài tinh</h5>
-        <div class="tv-balance-row">
-          <span class="tv-balance-tag">{{ taiVanData.dm_tai_balance.status.toUpperCase() }}</span>
-          <small>polarity: {{ taiVanData.dm_tai_balance.polarity }}</small>
-        </div>
-        <p>{{ taiVanData.dm_tai_balance.narrative }}</p>
-        <p class="tv-recommend">💡 <b>Recommend</b>: {{ taiVanData.dm_tai_balance.recommend }}</p>
-      </div>
-
-      <!-- Tài Map (positions) -->
       <div class="lg-block">
-        <h5 class="lg-section-title">📍 Tài Tinh Map (vị trí trong lá số)</h5>
+        <h5 class="lg-section-title">🗺 Tài trong lá</h5>
+        <p>{{ taiVanData.tai_map.narrative }}</p>
         <div class="tv-map-row">
-          <span class="tv-map-stat"><b>Chính Tài</b>: {{ taiVanData.tai_map.total_chinh_tai }}</span>
-          <span class="tv-map-stat"><b>Thiên Tài</b>: {{ taiVanData.tai_map.total_thien_tai }}</span>
-          <span class="tv-map-stat">Tổng: <b>{{ taiVanData.tai_map.total_count }}</b></span>
+          <span class="tv-map-stat"><b>Chính tài</b>: {{ taiVanData.tai_map.total_chinh_tai }}</span>
+          <span class="tv-map-stat"><b>Thiên tài</b>: {{ taiVanData.tai_map.total_thien_tai }}</span>
         </div>
-        <ul v-if="taiVanData.tai_map.chinh_tai_positions.length || taiVanData.tai_map.thien_tai_positions.length" class="tv-positions">
-          <li v-for="(p, i) in taiVanData.tai_map.chinh_tai_positions" :key="'c'+i" data-type="chinh">
-            <strong class="wiki-link" @click="openConcept('Chính Tài')">Chính Tài</strong>
-            tại <em>{{ p.position_vi }}</em> ({{ p.type === 'visible_stem' ? 'thiên can' : 'tàng can ' + p.branch }}: {{ p.stem }})
-          </li>
-          <li v-for="(p, i) in taiVanData.tai_map.thien_tai_positions" :key="'t'+i" data-type="thien">
-            <strong class="wiki-link" @click="openConcept('Thiên Tài')">Thiên Tài</strong>
-            tại <em>{{ p.position_vi }}</em> ({{ p.type === 'visible_stem' ? 'thiên can' : 'tàng can ' + p.branch }}: {{ p.stem }})
-          </li>
-        </ul>
       </div>
 
-      <!-- Sources -->
       <div class="lg-block">
-        <h5 class="lg-section-title">🎯 Nguồn Tài (Chính / Thiên)</h5>
-        <article v-for="s in taiVanData.sources" :key="s.type" class="tv-source">
-          <header>
-            <strong>{{ s.type }}</strong>
-            <small>x{{ s.count }}</small>
-          </header>
-          <p><b>Bản chất</b>: {{ s.essence }}</p>
-          <p><b>Hợp</b>: {{ s.favorable }}</p>
-          <p class="tv-source-ky"><b>Kỵ</b>: {{ s.kỵ || s["kỵ"] }}</p>
-          <p><b>Nghề</b>: {{ s.career }}</p>
-        </article>
+        <h5 class="lg-section-title">⚖ Nhật chủ so với tài</h5>
+        <p>{{ taiVanData.dm_tai_balance.narrative }}</p>
       </div>
 
-      <!-- Patterns -->
-      <div v-if="taiVanData.patterns?.length" class="lg-block">
-        <h5 class="lg-section-title">🌀 Patterns phát hiện</h5>
-        <article v-for="p in taiVanData.patterns" :key="p.name" class="tv-pattern"
-          :data-polarity="p.polarity.includes('lành') || p.polarity.includes('quý') ? 'positive' : (p.polarity.includes('cảnh') ? 'warning' : 'neutral')">
-          <header>
-            <strong>{{ p.name }}</strong>
-            <span class="tv-pattern-polarity">{{ p.polarity }}</span>
-          </header>
-          <p>{{ p.narrative }}</p>
-          <p class="tv-actionable">💡 <em>Actionable</em>: {{ p.actionable }}</p>
-        </article>
-      </div>
+      <LoiSachList :goi="taiVanData" tieu-de="Câu của chương «Tài vận» khớp với lá này" />
 
-      <!-- Đại Vận Tài Timing -->
       <div v-if="taiVanData.dai_van_tai_timing?.length" class="lg-block tv-timing">
-        <h5 class="lg-section-title">⏳ Thời điểm Tài kích hoạt (Đại Vận)</h5>
-        <p class="tv-legend">
-          <small>✦ <b>kích hoạt</b> · · <b>bình</b> · ○ <b>yên</b></small>
-        </p>
-        <div class="tv-dv-grid">
-          <article v-for="c in taiVanData.dai_van_tai_timing" :key="c.cycle_index"
-            class="tv-dv-cell" :data-verdict="c.verdict">
+        <h5 class="lg-section-title">⏳ Đại vận mang hành gì</h5>
+        <p>{{ taiVanData.loi_van.narrative }}</p>
+        <div class="hn-fav-cycles">
+          <article v-for="c in taiVanData.dai_van_tai_timing" :key="c.cycle_index" class="hn-cycle-cell">
             <header>
-              <strong>V{{ c.cycle_index }}</strong>
-              <small>{{ c.start_age }}-{{ c.end_age }}t</small>
+              <strong>{{ c.stem }} {{ c.branch }}</strong>
+              <small>{{ c.start_age }}–{{ c.end_age }} tuổi · can {{ c.stem_element }}, chi {{ c.branch_element }}</small>
             </header>
-            <div class="tv-dv-gz">{{ c.stem }} {{ c.branch }}</div>
-            <div class="tv-dv-verdict">{{ c.mark }} {{ c.verdict }}</div>
-            <ul v-if="c.reasons.length" class="tv-dv-reasons">
+            <ul v-if="c.reasons.length">
               <li v-for="(r, i) in c.reasons" :key="i">{{ r }}</li>
             </ul>
+            <ul v-else><li>không trùng hành nào đang xét</li></ul>
           </article>
         </div>
       </div>
 
-      <!-- Strategy -->
-      <div class="lg-block tv-strategy">
-        <h5 class="lg-section-title">🎯 Chiến lược (Strategy)</h5>
-        <ul>
-          <li v-for="(s, i) in taiVanData.strategy" :key="i" :data-polarity="s.startsWith('✦') ? 'positive' : (s.startsWith('⚠') ? 'warning' : 'neutral')">
-            {{ s }}
-          </li>
-        </ul>
-      </div>
-
-      <!-- Closing -->
       <div class="lg-block lg-closing" v-html="renderMd(taiVanData.closing)"></div>
     </template>
 
@@ -1638,97 +1520,42 @@ function formatSolarDateTime(iso) {
     <div v-if="batTuData" class="sk-trigger-section">
       <button v-if="!sucKhoeData" class="apply-btn sk-trigger-btn"
         @click="loadSucKhoe" :disabled="sucKhoeLoading">
-        {{ sucKhoeLoading ? "Đang phân tích Sức Khỏe..." : "❤️‍🩹 Sức Khỏe — Trung y cross-ref" }}
+        {{ sucKhoeLoading ? "Đang tính mục sức khỏe..." : "❤️‍🩹 Sức khỏe: ngũ hành và tạng phủ" }}
       </button>
       <p v-if="sucKhoeError" class="status-message error">{{ sucKhoeError }}</p>
     </div>
 
     <template v-if="sucKhoeData">
-      <h4 class="section-h sk-h">❤️‍🩹 Sức Khỏe — đọc tạng phủ qua ngũ hành</h4>
+      <h4 class="section-h sk-h">❤️‍🩹 Sức khỏe: ngũ hành của lá và tạng phủ sách xếp</h4>
       <p class="lg-paradigm">{{ sucKhoeData.paradigm_guard }}</p>
 
-      <!-- Ngũ hành ↔ Tạng phủ table -->
       <div class="lg-block">
-        <h5 class="lg-section-title">📊 Ngũ Hành ↔ Tạng Phủ (Trung y)</h5>
+        <h5 class="lg-section-title">📊 Số độ từng hành và tạng phủ ứng với nó</h5>
+        <p>{{ sucKhoeData.imbalance.narrative }}</p>
         <table class="sk-table">
-          <thead>
-            <tr>
-              <th>Hành</th><th>Count</th><th>Tạng</th><th>Phủ</th><th>Khiếu</th><th>Vị</th><th>Cảm xúc</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Hành</th><th>Số độ</th><th>Phần</th><th>Sách xếp (tr. 27)</th></tr></thead>
           <tbody>
-            <tr v-for="row in sucKhoeData.ngu_hanh_table" :key="row.element">
-              <td><b>{{ row.element.toUpperCase() }}</b></td>
-              <td>{{ row.count.toFixed(1) }}</td>
-              <td>{{ row.tang }}</td>
-              <td>{{ row.phu }}</td>
-              <td>{{ row.khieu }}</td>
-              <td>{{ row.vi }}</td>
-              <td><small>{{ row.emotion }}</small></td>
+            <tr v-for="h in sucKhoeData.ngu_hanh_table" :key="h.element">
+              <td><b>{{ h.element }}</b><small v-if="h.vai"> ({{ h.vai }})</small></td>
+              <td>{{ h.do }}</td>
+              <td>{{ h.ty_le }}%</td>
+              <td>{{ h.loi_sach }}</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <!-- Constitution -->
-      <div class="lg-block sk-constitution">
-        <h5 class="lg-section-title">🌱 Tinh khí thần (Day Master {{ sucKhoeData.constitution.element.toUpperCase() }})</h5>
-        <p>Tạng chủ: <b>{{ sucKhoeData.constitution.primary_tang }}</b> · Phủ: {{ sucKhoeData.constitution.primary_phu }}
-          · Khiếu: {{ sucKhoeData.constitution.khieu }} · Thể: {{ sucKhoeData.constitution.the }}
-        </p>
+      <div class="lg-block">
+        <h5 class="lg-section-title">🫀 Hai hành lệch nhất của lá</h5>
+        <article v-for="w in sucKhoeData.tang_phu_warnings" :key="w.element" class="lg-warn">
+          <strong>{{ w.name }}</strong>
+          <p>{{ w.narrative }}</p>
+        </article>
         <p>{{ sucKhoeData.constitution.narrative }}</p>
       </div>
 
-      <!-- Tạng phủ warnings -->
-      <div v-if="sucKhoeData.tang_phu_warnings.length" class="lg-block">
-        <h5 class="lg-section-title">⚠ Cảnh báo Tạng Phủ</h5>
-        <article v-for="(w, i) in sucKhoeData.tang_phu_warnings" :key="i" class="sk-warning"
-          :data-type="w.type">
-          <header>
-            <strong>{{ w.element.toUpperCase() }} {{ w.type === 'excess' ? 'THỪA' : 'THIẾU' }}</strong>
-            <small>{{ w.tang }} / {{ w.phu }}</small>
-          </header>
-          <p>{{ w.symptoms }}</p>
-        </article>
-      </div>
+      <LoiSachList :goi="sucKhoeData" tieu-de="Câu của chương «Bệnh tật» khớp với lá này" />
 
-      <!-- Đại Vận warnings -->
-      <div v-if="sucKhoeData.dai_van_health_warnings.length" class="lg-block sk-dv-warn">
-        <h5 class="lg-section-title">🌀 Đại Vận cần đề phòng (vào Kỵ Thần)</h5>
-        <ul>
-          <li v-for="w in sucKhoeData.dai_van_health_warnings" :key="w.cycle_index">
-            <b>V{{ w.cycle_index }}</b> ({{ w.stem }} {{ w.branch }}, tuổi {{ w.age_range }}):
-            đề phòng <em>{{ w.tang_at_risk }}</em>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Dietary -->
-      <div class="lg-block sk-diet">
-        <h5 class="lg-section-title">🍲 Dietary (Dụng + Hỷ Thần)</h5>
-        <p>{{ sucKhoeData.dietary.narrative }}</p>
-        <div class="sk-diet-grid">
-          <article class="sk-diet-cell" data-role="dung">
-            <header><strong>★ Dụng: {{ sucKhoeData.dietary.by_dung_than.element.toUpperCase() }}</strong></header>
-            <small>Vị: {{ sucKhoeData.dietary.by_dung_than.vi }}</small>
-            <ul><li v-for="f in sucKhoeData.dietary.by_dung_than.thuc_pham" :key="f">{{ f }}</li></ul>
-            <small class="sk-diet-avoid">⚠ Tránh: {{ sucKhoeData.dietary.by_dung_than.tranh }}</small>
-          </article>
-          <article class="sk-diet-cell" data-role="hy">
-            <header><strong>Hỷ: {{ sucKhoeData.dietary.by_hy_than.element.toUpperCase() }}</strong></header>
-            <small>Vị: {{ sucKhoeData.dietary.by_hy_than.vi }}</small>
-            <ul><li v-for="f in sucKhoeData.dietary.by_hy_than.thuc_pham" :key="f">{{ f }}</li></ul>
-          </article>
-        </div>
-      </div>
-
-      <!-- Lifestyle -->
-      <div class="lg-block sk-lifestyle">
-        <h5 class="lg-section-title">🧘 Lifestyle</h5>
-        <p>{{ sucKhoeData.lifestyle_narrative }}</p>
-      </div>
-
-      <!-- Closing -->
       <div class="lg-block lg-closing" v-html="renderMd(sucKhoeData.closing)"></div>
     </template>
 

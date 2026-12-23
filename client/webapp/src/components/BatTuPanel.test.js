@@ -1,0 +1,102 @@
+/**
+ * Trang Tứ Trụ, năm mục đời sống (lưu niên, hôn nhân, sự nghiệp, tài vận, sức khỏe), dựng bằng DỮ LIỆU THẬT
+ * của máy cho một lá mẫu (`__fixtures__/batTuMau.json`, do scripts/xuat_mau_giao_dien_bat_tu.py xuất; test
+ * Python đòi tệp ấy khớp với máy). `vite build` không bắt được tên chưa khai báo trong khuôn; test này bắt:
+ * không cảnh báo của Vue, không chữ "undefined", và mỗi mục có đủ câu sách kèm số trang.
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createApp, nextTick } from "vue";
+import MAU from "./__fixtures__/batTuMau.json";
+
+vi.mock("../stores/userDataStore.js", async (goc) => {
+  const that = await goc();
+  const { ref } = await import("vue");
+  return {
+    ...that,
+    activePerson: ref({ person_key: "self", relationship: "self", display_name: "Lá mẫu", birth_datetime_local: "1990-03-15T08:20", gender: "nữ" }),
+    saveCasting: vi.fn(),
+  };
+});
+
+const DUONG = {
+  "/api/bat-tu/cast": () => ({ bat_tu_state: MAU.bat_tu_state }),
+  "/api/ha-lac/cast": () => ({ ha_lac_state: null }),
+  "/api/bat-tu/luu-nien": () => ({ luu_nien: MAU.luu_nien }),
+  "/api/bat-tu/hon-nhan": () => ({ hon_nhan: MAU.hon_nhan }),
+  "/api/bat-tu/su-nghiep": () => ({ su_nghiep: MAU.su_nghiep }),
+  "/api/bat-tu/tai-van": () => ({ tai_van: MAU.tai_van }),
+  "/api/bat-tu/suc-khoe": () => ({ suc_khoe: MAU.suc_khoe }),
+};
+
+describe("BatTuPanel: năm mục đời sống", () => {
+  let app, host, canhBao, goi;
+  const cho = async () => { for (let i = 0; i < 10; i += 1) { await new Promise((r) => setTimeout(r, 0)); await nextTick(); } };
+  const bam = async (lop) => { host.querySelector(lop).click(); await cho(); };
+  const chuSau = (tieuDe) => {
+    const h = [...host.querySelectorAll("h4.section-h")].find((x) => x.textContent.includes(tieuDe));
+    expect(h, `không thấy mục ${tieuDe}`).toBeTruthy();
+    let chu = h.textContent;
+    for (let n = h.nextElementSibling; n && n.tagName !== "H4" && !n.querySelector?.(".apply-btn"); n = n.nextElementSibling) chu += `\n${n.textContent}`;
+    return chu.replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n");
+  };
+
+  beforeEach(async () => {
+    localStorage.clear(); sessionStorage.clear(); document.body.innerHTML = "";
+    canhBao = []; goi = [];
+    Element.prototype.scrollIntoView = vi.fn();
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const duong = Object.keys(DUONG).find((d) => String(url).endsWith(d));
+      goi.push({ url: String(url), body: opt.body });
+      return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }),
+               json: async () => (duong ? DUONG[duong]() : {}), text: async () => JSON.stringify(duong ? DUONG[duong]() : {}) };
+    }));
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(BatTuPanel);
+    app.config.warnHandler = (msg) => canhBao.push(msg);
+    app.config.errorHandler = (err) => canhBao.push(String(err));
+    app.mount(host);
+    await cho();
+  });
+  afterEach(() => { app?.unmount(); host?.remove(); vi.unstubAllGlobals(); });
+
+  it("lập lá bằng ngày sinh và giới tính của người đang xem", () => {
+    const than = JSON.parse(goi.find((g) => g.url.endsWith("/api/bat-tu/cast")).body);
+    expect(than.birth_datetime_local).toBe("1990-03-15T08:20");
+    expect(than.gender).toBe("nữ");
+  });
+
+  it("năm mục dựng được từ dữ liệu thật: có câu sách, số trang, không chữ rỗng", async () => {
+    for (const lop of [".ln-trigger-btn", ".hn-trigger-btn", ".sn-trigger-btn", ".tv-trigger-btn", ".sk-trigger-btn"]) await bam(lop);
+    const muc = {
+      luuNien: chuSau("Lưu niên"), honNhan: chuSau("Hôn nhân:"), suNghiep: chuSau("Sự nghiệp:"),
+      taiVan: chuSau("Tài vận:"), sucKhoe: chuSau("Sức khỏe:"),
+    };
+    if (process.env.IN_TRANG) console.log(Object.entries(muc).map(([k, v]) => `═════ ${k}\n${v}`).join("\n"));
+    for (const [ten, chu] of Object.entries(muc)) {
+      for (const xau of ["undefined", "NaN", "[object Object]", "null", "{{"]) expect(chu, `${ten} có chữ ${xau}`).not.toContain(xau);
+      expect(chu, ten).toMatch(/tr\. \d+/);
+      expect(chu.length, ten).toBeGreaterThan(400);
+    }
+    // Câu sách của từng mục có mặt nguyên văn, kèm lý do khớp
+    for (const [ten, du] of [["honNhan", MAU.hon_nhan], ["suNghiep", MAU.su_nghiep], ["taiVan", MAU.tai_van], ["sucKhoe", MAU.suc_khoe]]) {
+      for (const c of [...du.loi_sach, ...du.loi_sach_rong]) {
+        expect(muc[ten], `${ten} thiếu câu ${c.ma}`).toContain(`«${c.cau}»`);
+        expect(muc[ten]).toContain(c.vi_sao);
+      }
+      expect(muc[ten]).toContain(du.paradigm_guard);
+    }
+    for (const h of MAU.luu_nien.nam_han) expect(muc.luuNien).toContain(`«${h.cau}»`);
+    expect(muc.luuNien).toContain(MAU.luu_nien.overall_verdict.nhan);
+    expect(muc.luuNien).toContain(MAU.luu_nien.nam_han_ghi_chu);
+    expect(muc.sucKhoe).toContain(MAU.suc_khoe.tang_phu_warnings[0].narrative);
+    expect(muc.suNghiep).toContain(MAU.su_nghiep.nghe_theo_hanh[0].narrative);
+    // Không còn điểm số, nhãn phán, chữ tiếng Anh của bản cũ
+    const tatCa = Object.values(muc).join("\n");
+    for (const cu of ["điểm cấu hình", "Main star", "Star vợ", "polarity", "Recommend", "Career style", "Đánh giá cấu trúc", "THỬ THÁCH", "Dietary"]) {
+      expect(tatCa, cu).not.toContain(cu);
+    }
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+});

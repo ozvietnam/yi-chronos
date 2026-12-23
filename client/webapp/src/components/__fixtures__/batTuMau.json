@@ -1,0 +1,2858 @@
+{
+ "ngay_sinh": "1990-03-15T08:20",
+ "gioi": "nữ",
+ "bat_tu_state": {
+  "method_id": "bat_tu_tu_tru_v1",
+  "source_ref": "子平真詮 + 滴天髓 + 三命通會 (canonical Tử Bình tradition)",
+  "birth_datetime_local": "1990-03-15T08:20",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "gender": "nữ",
+  "tu_tru": {
+   "ganzhi_raw": {
+    "year": "Canh Ngọ",
+    "month": "Kỷ Mão",
+    "day": "Kỷ Mão",
+    "hour": "Mậu Thìn"
+   },
+   "pillars": {
+    "year": {
+     "position": "year",
+     "position_vi": "Trụ Năm",
+     "domain_vi": "Tổ tiên / vận sơ ấu (0-15 tuổi)",
+     "stem": "Canh",
+     "branch": "Ngọ",
+     "stem_element": "kim",
+     "branch_element": "hỏa",
+     "stem_polarity": "dương",
+     "branch_polarity": "dương",
+     "hidden_stems": [
+      "Đinh",
+      "Kỷ"
+     ],
+     "stem_thap_than": "Thương Quan",
+     "stem_thap_than_short": "傷",
+     "hidden_stems_with_thap_than": [
+      {
+       "stem": "Đinh",
+       "thap_than": "Thiên Ấn"
+      },
+      {
+       "stem": "Kỷ",
+       "thap_than": "Tỷ Kiên"
+      }
+     ]
+    },
+    "month": {
+     "position": "month",
+     "position_vi": "Trụ Tháng",
+     "domain_vi": "Cha mẹ / vận thanh xuân (16-30 tuổi)",
+     "stem": "Kỷ",
+     "branch": "Mão",
+     "stem_element": "thổ",
+     "branch_element": "mộc",
+     "stem_polarity": "âm",
+     "branch_polarity": "âm",
+     "hidden_stems": [
+      "Ất"
+     ],
+     "stem_thap_than": "Tỷ Kiên",
+     "stem_thap_than_short": "比",
+     "hidden_stems_with_thap_than": [
+      {
+       "stem": "Ất",
+       "thap_than": "Thất Sát"
+      }
+     ]
+    },
+    "day": {
+     "position": "day",
+     "position_vi": "Trụ Ngày",
+     "domain_vi": "Bản thân + vợ chồng (31-45 tuổi)",
+     "stem": "Kỷ",
+     "branch": "Mão",
+     "stem_element": "thổ",
+     "branch_element": "mộc",
+     "stem_polarity": "âm",
+     "branch_polarity": "âm",
+     "hidden_stems": [
+      "Ất"
+     ],
+     "stem_thap_than": "Bản thân",
+     "stem_thap_than_short": "TA",
+     "hidden_stems_with_thap_than": [
+      {
+       "stem": "Ất",
+       "thap_than": "Thất Sát"
+      }
+     ]
+    },
+    "hour": {
+     "position": "hour",
+     "position_vi": "Trụ Giờ",
+     "domain_vi": "Con cái / hậu vận (46+ tuổi)",
+     "stem": "Mậu",
+     "branch": "Thìn",
+     "stem_element": "thổ",
+     "branch_element": "thổ",
+     "stem_polarity": "dương",
+     "branch_polarity": "dương",
+     "hidden_stems": [
+      "Mậu",
+      "Ất",
+      "Quý"
+     ],
+     "stem_thap_than": "Kiếp Tài",
+     "stem_thap_than_short": "劫",
+     "hidden_stems_with_thap_than": [
+      {
+       "stem": "Mậu",
+       "thap_than": "Kiếp Tài"
+      },
+      {
+       "stem": "Ất",
+       "thap_than": "Thất Sát"
+      },
+      {
+       "stem": "Quý",
+       "thap_than": "Thiên Tài"
+      }
+     ]
+    }
+   },
+   "day_master": {
+    "stem": "Kỷ",
+    "element": "thổ",
+    "polarity": "âm"
+   },
+   "solar_term": {
+    "id": 24,
+    "name_vi": "Kinh trập"
+   },
+   "lunar": {
+    "date_str": "19/02/1990",
+    "day": 19,
+    "month": 2,
+    "year": 1990,
+    "is_leap_month": false,
+    "weekday_vi": "Thứ Năm"
+   }
+  },
+  "thap_than_meanings": {
+   "Tỷ Kiên": "Anh em ngang vai, đồng nghiệp, cạnh tranh trực diện",
+   "Kiếp Tài": "Người cướp của, đối thủ ngầm, hao tổn tài lộc",
+   "Thực Thần": "Tài năng sáng tạo, hưởng thụ, nuôi dưỡng",
+   "Thương Quan": "Phá cách, nổi loạn, tài năng vượt khuôn khổ",
+   "Thiên Tài": "Tài lộc bất ngờ, đầu cơ, đào hoa",
+   "Chính Tài": "Tài chính ổn định, lương cứng, vợ chính (Nam)",
+   "Thất Sát": "Quyền lực, áp lực dữ dội, tướng quân, đối thủ mạnh",
+   "Chính Quan": "Chức tước chính thống, kỷ luật, chồng (Nữ)",
+   "Thiên Ấn": "Quý nhân ngầm, mẹ kế, trí tuệ phi truyền thống",
+   "Chính Ấn": "Mẹ ruột, học vấn chính quy, ấn tín bảo hộ"
+  },
+  "thap_than_family_map": {
+   "Tỷ Kiên": "Huynh đệ",
+   "Kiếp Tài": "Huynh đệ",
+   "Thực Thần": "Con cái / cấp dưới",
+   "Thương Quan": "Con cái / cấp dưới",
+   "Thiên Tài": "Cha / tài phụ",
+   "Chính Tài": "Vợ chính / tài chính ổn định",
+   "Thất Sát": "Quyền / kẻ địch",
+   "Chính Quan": "Chồng / cấp trên",
+   "Thiên Ấn": "Mẹ kế / quý nhân",
+   "Chính Ấn": "Mẹ ruột / học vấn"
+  },
+  "thap_than_distribution": {
+   "visible": {
+    "Thương Quan": 1,
+    "Tỷ Kiên": 1,
+    "Kiếp Tài": 1
+   },
+   "hidden": {
+    "Thiên Ấn": 1,
+    "Tỷ Kiên": 1,
+    "Thất Sát": 3,
+    "Kiếp Tài": 1,
+    "Thiên Tài": 1
+   }
+  },
+  "ngu_hanh": {
+   "counts": {
+    "kim": 1.0,
+    "mộc": 2.9,
+    "thủy": 0.3,
+    "hỏa": 1.3,
+    "thổ": 4.6
+   },
+   "day_master_assessment": {
+    "day_master_element": "thổ",
+    "strength_tag": "strong",
+    "strength_label": "Vượng",
+    "support_score": 105.0,
+    "drain_score": 103.8,
+    "ty_le_phe_minh": 50.3,
+    "breakdown": {
+     "ti_kiep_support": 84.0,
+     "an_seal": 21.0,
+     "thuc_thuong_output": 18.0,
+     "tai_wealth": 3.0,
+     "quan_sat_pressure": 82.8
+    },
+    "do_theo_nhom": {
+     "ti_kiep": 84.0,
+     "an": 21.0,
+     "thuc_thuong": 18.0,
+     "tai": 3.0,
+     "quan_sat": 82.8
+    },
+    "hanh_theo_nhom": {
+     "ti_kiep": "thổ",
+     "an": "hỏa",
+     "thuc_thuong": "kim",
+     "tai": "thủy",
+     "quan_sat": "mộc"
+    },
+    "loi_ket": "Nhật chủ hành thổ; phe mình là thổ và hỏa, được 105 trên 209 độ, tức 50.3%. Sách lấy mốc 40%: từ 40% trở lên là vượng, dưới 40% là nhược (tr. 352). Lá này vượng.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 331–355",
+    "do_vuong": {
+     "phuong_phap": "Tính điểm 360 độ",
+     "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 331–355",
+     "can": [
+      {
+       "tru": "year",
+       "can": "Canh",
+       "hanh": "kim",
+       "da_hoa": false,
+       "co_cho_dua": true,
+       "do": 18.0,
+       "cac_buoc": [
+        "Có chỗ dựa trong nhân nguyên các chi: 36 độ.",
+        "Canh bị chi Ngọ khắc: mất 18 độ, còn 18."
+       ]
+      },
+      {
+       "tru": "month",
+       "can": "Kỷ",
+       "hanh": "thổ",
+       "da_hoa": false,
+       "co_cho_dua": true,
+       "do": 18.0,
+       "cac_buoc": [
+        "Có chỗ dựa trong nhân nguyên các chi: 36 độ.",
+        "Kỷ bị chi Mão khắc: mất 18 độ, còn 18."
+       ]
+      },
+      {
+       "tru": "day",
+       "can": "Kỷ",
+       "hanh": "thổ",
+       "da_hoa": false,
+       "co_cho_dua": true,
+       "do": 18.0,
+       "cac_buoc": [
+        "Có chỗ dựa trong nhân nguyên các chi: 36 độ.",
+        "Kỷ bị chi Mão khắc: mất 18 độ, còn 18."
+       ]
+      },
+      {
+       "tru": "hour",
+       "can": "Mậu",
+       "hanh": "thổ",
+       "da_hoa": false,
+       "co_cho_dua": true,
+       "do": 36.0,
+       "cac_buoc": [
+        "Có chỗ dựa trong nhân nguyên các chi: 36 độ."
+       ]
+      }
+     ],
+     "chi": [
+      {
+       "tru": "year",
+       "chi": "Ngọ",
+       "cuc": null,
+       "nhan_nguyen": [
+        {
+         "can": "Đinh",
+         "hanh": "hỏa",
+         "do": 21.0
+        },
+        {
+         "can": "Kỷ",
+         "hanh": "thổ",
+         "do": 9.0
+        }
+       ],
+       "cac_buoc": []
+      },
+      {
+       "tru": "month",
+       "chi": "Mão",
+       "cuc": null,
+       "nhan_nguyen": [
+        {
+         "can": "Ất",
+         "hanh": "mộc",
+         "do": 30.0
+        }
+       ],
+       "cac_buoc": []
+      },
+      {
+       "tru": "day",
+       "chi": "Mão",
+       "cuc": null,
+       "nhan_nguyen": [
+        {
+         "can": "Ất",
+         "hanh": "mộc",
+         "do": 30.0
+        }
+       ],
+       "cac_buoc": []
+      },
+      {
+       "tru": "hour",
+       "chi": "Thìn",
+       "cuc": null,
+       "nhan_nguyen": [
+        {
+         "can": "Mậu",
+         "hanh": "thổ",
+         "do": 24.0
+        },
+        {
+         "can": "Ất",
+         "hanh": "mộc",
+         "do": 9.0
+        },
+        {
+         "can": "Quý",
+         "hanh": "thủy",
+         "do": 3.0
+        }
+       ],
+       "cac_buoc": [
+        "Cùng hành với can Mậu cùng trụ: bản khí thêm 6 độ."
+       ]
+      }
+     ],
+     "cuc_chi": [],
+     "hop_can": [],
+     "lenh": {
+      "hanh": "mộc",
+      "ly_do": "Tháng Mão: mộc nắm lệnh (tr. 346)."
+     },
+     "theo_hanh": {
+      "kim": {
+       "can": 18.0,
+       "chi": 0.0,
+       "he_so": "",
+       "tong": 18.0
+      },
+      "mộc": {
+       "can": 0.0,
+       "chi": 69.0,
+       "he_so": "+1/5",
+       "tong": 82.8
+      },
+      "thủy": {
+       "can": 0.0,
+       "chi": 3.0,
+       "he_so": "",
+       "tong": 3.0
+      },
+      "hỏa": {
+       "can": 0.0,
+       "chi": 21.0,
+       "he_so": "",
+       "tong": 21.0
+      },
+      "thổ": {
+       "can": 72.0,
+       "chi": 33.0,
+       "he_so": "−1/5",
+       "tong": 84.0
+      }
+     },
+     "tong": 208.8,
+     "nhat_chu": {
+      "can": "Kỷ",
+      "hanh": "thổ",
+      "da_hoa": false
+     },
+     "phe_minh": {
+      "hanh": [
+       "thổ",
+       "hỏa"
+      ],
+      "do": 105.0
+     },
+     "phe_khac": {
+      "do": 103.8
+     },
+     "ty_le_phe_minh": 50.3,
+     "nguong": 40.0,
+     "vuong": true,
+     "doc_vuong": false,
+     "sat_nguong": false,
+     "ket_luan": "vượng",
+     "loi_ket": "Nhật chủ hành thổ; phe mình là thổ và hỏa, được 105 trên 209 độ, tức 50.3%. Sách lấy mốc 40%: từ 40% trở lên là vượng, dưới 40% là nhược (tr. 352). Lá này vượng."
+    }
+   }
+  },
+  "truong_sinh": {
+   "day_master_stem": "Kỷ",
+   "truong_sinh_start_branch": "Dậu",
+   "pillars": {
+    "year": {
+     "pillar_position": "year",
+     "pillar_position_vi": "Trụ Năm",
+     "branch": "Ngọ",
+     "phase": "Lâm Quan",
+     "phase_tag": "LQ",
+     "strength_score": 3
+    },
+    "month": {
+     "pillar_position": "month",
+     "pillar_position_vi": "Trụ Tháng",
+     "branch": "Mão",
+     "phase": "Bệnh",
+     "phase_tag": "Bệnh",
+     "strength_score": -2
+    },
+    "day": {
+     "pillar_position": "day",
+     "pillar_position_vi": "Trụ Ngày",
+     "branch": "Mão",
+     "phase": "Bệnh",
+     "phase_tag": "Bệnh",
+     "strength_score": -2
+    },
+    "hour": {
+     "pillar_position": "hour",
+     "pillar_position_vi": "Trụ Giờ",
+     "branch": "Thìn",
+     "phase": "Suy",
+     "phase_tag": "Suy",
+     "strength_score": 0
+    }
+   },
+   "total_strength_score": -1
+  },
+  "than_sat": [
+   {
+    "ma": "thien_at",
+    "name": "Thiên Ất Quý Nhân",
+    "short_tag": "Quý nhân",
+    "polarity": "lành",
+    "found_at_pillar": "year",
+    "branch_or_stem": "Ngọ",
+    "tra_tu": "can năm",
+    "ghi_them": "Sách gọi quý nhân theo can năm là to, theo can ngày là nhỏ.",
+    "loi_sach": "«Trong Tứ trụ có quý nhân gặp việc có người giúp, gặp tai ách có người giải cứu, là sao gặp hung hoá thành cát.» Sách cũng ghi: «kị nhất là gặp hình xung khắc hại hoặc đất không, vong, tử, tuyệt».",
+    "cach_tra": "Lấy can năm rồi can ngày tra bốn chi của Tứ trụ. Quý nhân theo can năm «to hơn», theo can ngày «nhỏ hơn». Bảng theo «Uyên hải tử bình», là bảng soạn giả dùng.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 294–296",
+    "trang": "294–296",
+    "description": "Tra từ can năm. Sách gọi quý nhân theo can năm là to, theo can ngày là nhỏ. Sách ghi: «Trong Tứ trụ có quý nhân gặp việc có người giúp, gặp tai ách có người giải cứu, là sao gặp hung hoá thành cát.» Sách cũng ghi: «kị nhất là gặp hình xung khắc hại hoặc đất không, vong, tử, tuyệt». (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 294–296)"
+   },
+   {
+    "ma": "thai_cuc",
+    "name": "Thái Cực Quý Nhân",
+    "short_tag": "Thái Cực",
+    "polarity": "lành",
+    "found_at_pillar": "hour",
+    "branch_or_stem": "Thìn",
+    "tra_tu": "can ngày",
+    "ghi_them": "",
+    "loi_sach": "«Mệnh người gặp được thái cực quý nhân là chủ về thông minh hiếu học»; người gặp nó «làm việc chuyên chú, có đầu có đuôi».",
+    "cach_tra": "Tra như Thiên Ất: lấy can năm, can ngày tra bốn chi.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 296–297",
+    "trang": "296–297",
+    "description": "Tra từ can ngày. Sách ghi: «Mệnh người gặp được thái cực quý nhân là chủ về thông minh hiếu học»; người gặp nó «làm việc chuyên chú, có đầu có đuôi». (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 296–297)"
+   },
+   {
+    "ma": "phuc_tinh",
+    "name": "Phúc Tinh Quý Nhân",
+    "short_tag": "Phúc Tinh",
+    "polarity": "lành",
+    "found_at_pillar": "year",
+    "branch_or_stem": "Ngọ",
+    "tra_tu": "can năm",
+    "ghi_them": "",
+    "loi_sach": "«Sao này phần nhiều chỉ về bình an, có phúc chứ không chỉ sự giàu sang.»",
+    "cach_tra": "Lấy can năm hoặc can ngày làm chủ: Giáp, Bính gặp Dần hoặc Tý; Ất, Quý gặp Mão hay Sửu; Mậu gặp Thân; Kỷ gặp Mùi; Đinh gặp Hợi; Canh gặp Ngọ; Tân gặp Tỵ; Nhâm gặp Thìn.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 300",
+    "trang": "300",
+    "description": "Tra từ can năm. Sách ghi: «Sao này phần nhiều chỉ về bình an, có phúc chứ không chỉ sự giàu sang.» (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 300)"
+   },
+   {
+    "ma": "quoc_an",
+    "name": "Quốc Ấn",
+    "short_tag": "Quốc Ấn",
+    "polarity": "lành",
+    "found_at_pillar": "hour",
+    "branch_or_stem": "Thìn",
+    "tra_tu": "can năm",
+    "ghi_them": "",
+    "loi_sach": "«Người Tứ trụ có quốc ấn, chủ về thành thực đáng tin, nghiêm túc thanh liêm».",
+    "cach_tra": "Lấy can năm hoặc can ngày: Giáp thấy Tuất, Ất Hợi, Bính Sửu, Đinh Dần, Mậu Sửu, Kỷ Dần, Canh Thìn, Tân Tỵ, Nhâm Mùi, Quý Thân (ngôi thứ chín tính từ lộc).",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 302",
+    "trang": "302",
+    "description": "Tra từ can năm. Sách ghi: «Người Tứ trụ có quốc ấn, chủ về thành thực đáng tin, nghiêm túc thanh liêm». (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 302)"
+   },
+   {
+    "ma": "tu_quan",
+    "name": "Từ Quán",
+    "short_tag": "Từ Quán",
+    "polarity": "lành",
+    "found_at_pillar": "year",
+    "branch_or_stem": "Canh Ngọ",
+    "tra_tu": "can ngày",
+    "ghi_them": "",
+    "loi_sach": "«Là những người học vấn tinh thông, văn chương giỏi.»",
+    "cach_tra": "Lấy can năm và can ngày làm chủ, trong Tứ trụ có đúng trụ: Giáp thấy Canh Dần, Bính thấy Ất Tỵ, Đinh thấy Mậu Ngọ, Mậu thấy Đinh Tỵ, Kỷ thấy Canh Ngọ, Canh thấy Nhâm Thân, Tân thấy Quý Dậu, Nhâm thấy Quý Hợi, Quý thấy Nhâm Tuất.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 302–303",
+    "trang": "302–303",
+    "description": "Tra từ can ngày. Sách ghi: «Là những người học vấn tinh thông, văn chương giỏi.» (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 302–303)"
+   },
+   {
+    "ma": "tuong_tinh",
+    "name": "Tướng Tinh",
+    "short_tag": "Tướng Tinh",
+    "polarity": "lành",
+    "found_at_pillar": "month",
+    "branch_or_stem": "Mão",
+    "tra_tu": "chi ngày",
+    "ghi_them": "",
+    "loi_sach": "«Tướng tinh là ngôi sao quyền lực, có tài tổ chức lãnh đạo, chỉ huy, có uy trong quần chúng.» Sách cũng ghi: «nếu bị tử tuyệt xung phá thì bất lợi».",
+    "cach_tra": "Lấy chi năm hoặc chi ngày để tra các chi còn lại: Dần Ngọ Tuất thấy Ngọ, Tỵ Dậu Sửu thấy Dậu, Thân Tý Thìn thấy Tý, Hợi Mão Mùi thấy Mão.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 305–306",
+    "trang": "305–306",
+    "description": "Tra từ chi ngày. Sách ghi: «Tướng tinh là ngôi sao quyền lực, có tài tổ chức lãnh đạo, chỉ huy, có uy trong quần chúng.» Sách cũng ghi: «nếu bị tử tuyệt xung phá thì bất lợi». (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 305–306)"
+   },
+   {
+    "ma": "loc_than",
+    "name": "Lộc Thần",
+    "short_tag": "Lộc",
+    "polarity": "lành",
+    "found_at_pillar": "year",
+    "branch_or_stem": "Ngọ",
+    "tra_tu": "can ngày",
+    "ghi_them": "Ở chi năm gọi là tuế lộc.",
+    "loi_sach": "«Lộc là nguồn dưỡng mệnh.» Sách cũng ghi: «Lộc sợ nhất là nhập không vong hoặc bị xung».",
+    "cach_tra": "Lấy can ngày làm chủ, tra chi của Tứ trụ: Giáp lộc ở Dần, Ất ở Mão, Bính Mậu ở Tỵ, Đinh Kỷ ở Ngọ, Canh ở Thân, Tân ở Dậu, Nhâm ở Hợi, Quý ở Tý. Ở chi năm gọi tuế lộc, chi tháng gọi kiến lộc, chi ngày gọi chuyên lộc, chi giờ gọi quy lộc.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 308–309",
+    "trang": "308–309",
+    "description": "Tra từ can ngày. Ở chi năm gọi là tuế lộc. Sách ghi: «Lộc là nguồn dưỡng mệnh.» Sách cũng ghi: «Lộc sợ nhất là nhập không vong hoặc bị xung». (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 308–309)"
+   },
+   {
+    "ma": "cau",
+    "name": "Cấu",
+    "short_tag": "Cấu",
+    "polarity": "dữ",
+    "found_at_pillar": "month",
+    "branch_or_stem": "Mão",
+    "tra_tu": "chi năm",
+    "ghi_them": "",
+    "loi_sach": "«Cấu nghĩa là liên luỵ, giảo nghĩa là trói buộc». Mệnh gặp hai sát ấy «nhiều cơ mưu».",
+    "cach_tra": "Lấy chi năm làm chủ. Nam sinh năm dương, nữ sinh năm âm: ngôi thứ ba sau chi năm là cấu, ngôi thứ ba trước là giảo. Nam âm, nữ dương thì ngược lại. (Ví dụ sách: nam năm Canh Ngọ, Dậu là cấu, Mão là giảo.)",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 318",
+    "trang": "318",
+    "description": "Tra từ chi năm. Sách ghi: «Cấu nghĩa là liên luỵ, giảo nghĩa là trói buộc». Mệnh gặp hai sát ấy «nhiều cơ mưu». (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 318)"
+   },
+   {
+    "ma": "cau",
+    "name": "Cấu",
+    "short_tag": "Cấu",
+    "polarity": "dữ",
+    "found_at_pillar": "day",
+    "branch_or_stem": "Mão",
+    "tra_tu": "chi năm",
+    "ghi_them": "",
+    "loi_sach": "«Cấu nghĩa là liên luỵ, giảo nghĩa là trói buộc». Mệnh gặp hai sát ấy «nhiều cơ mưu».",
+    "cach_tra": "Lấy chi năm làm chủ. Nam sinh năm dương, nữ sinh năm âm: ngôi thứ ba sau chi năm là cấu, ngôi thứ ba trước là giảo. Nam âm, nữ dương thì ngược lại. (Ví dụ sách: nam năm Canh Ngọ, Dậu là cấu, Mão là giảo.)",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 318",
+    "trang": "318",
+    "description": "Tra từ chi năm. Sách ghi: «Cấu nghĩa là liên luỵ, giảo nghĩa là trói buộc». Mệnh gặp hai sát ấy «nhiều cơ mưu». (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 318)"
+   },
+   {
+    "ma": "qua_tu",
+    "name": "Quả Tú",
+    "short_tag": "Quả Tú",
+    "polarity": "dữ",
+    "found_at_pillar": "hour",
+    "branch_or_stem": "Thìn",
+    "tra_tu": "chi năm",
+    "ghi_them": "",
+    "loi_sach": "Cô thần, quả tú «chủ về nam nữ hôn nhân không thuận». Sách cũng ghi: «nếu trong Tứ trụ phối hợp được tốt, còn có quý thần tương phù thì không đến nỗi nguy hại».",
+    "cach_tra": "Lấy chi năm làm chuẩn: năm Hợi Tý Sửu thấy Tuất, Dần Mão Thìn thấy Sửu, Tỵ Ngọ Mùi thấy Thìn, Thân Dậu Tuất thấy Mùi.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 318–319",
+    "trang": "318–319",
+    "description": "Tra từ chi năm. Sách ghi: Cô thần, quả tú «chủ về nam nữ hôn nhân không thuận». Sách cũng ghi: «nếu trong Tứ trụ phối hợp được tốt, còn có quý thần tương phù thì không đến nỗi nguy hại». (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 318–319)"
+   },
+   {
+    "ma": "dao_hoa",
+    "name": "Đào Hoa",
+    "short_tag": "Đào Hoa",
+    "polarity": "trung tính",
+    "found_at_pillar": "month",
+    "branch_or_stem": "Mão",
+    "tra_tu": "chi năm",
+    "ghi_them": "",
+    "loi_sach": "«Phàm người hàm trì thì khéo tay, phong lưu, đẹp, tính nóng nhưng giỏi nhiều nghề». «Vì vậy không nên nói hàm trì là điềm xấu của nam nữ.»",
+    "cach_tra": "Còn gọi hàm trì. Tra cả chi năm và chi ngày sang các chi còn lại: Thân Tý Thìn ở Dậu, Tỵ Dậu Sửu ở Ngọ, Dần Ngọ Tuất ở Mão, Hợi Mão Mùi ở Tý.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 324–325",
+    "trang": "324–325",
+    "description": "Tra từ chi năm. Sách ghi: «Phàm người hàm trì thì khéo tay, phong lưu, đẹp, tính nóng nhưng giỏi nhiều nghề». «Vì vậy không nên nói hàm trì là điềm xấu của nam nữ.» (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 324–325)"
+   },
+   {
+    "ma": "dao_hoa",
+    "name": "Đào Hoa",
+    "short_tag": "Đào Hoa",
+    "polarity": "trung tính",
+    "found_at_pillar": "day",
+    "branch_or_stem": "Mão",
+    "tra_tu": "chi năm",
+    "ghi_them": "",
+    "loi_sach": "«Phàm người hàm trì thì khéo tay, phong lưu, đẹp, tính nóng nhưng giỏi nhiều nghề». «Vì vậy không nên nói hàm trì là điềm xấu của nam nữ.»",
+    "cach_tra": "Còn gọi hàm trì. Tra cả chi năm và chi ngày sang các chi còn lại: Thân Tý Thìn ở Dậu, Tỵ Dậu Sửu ở Ngọ, Dần Ngọ Tuất ở Mão, Hợi Mão Mùi ở Tý.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 324–325",
+    "trang": "324–325",
+    "description": "Tra từ chi năm. Sách ghi: «Phàm người hàm trì thì khéo tay, phong lưu, đẹp, tính nóng nhưng giỏi nhiều nghề». «Vì vậy không nên nói hàm trì là điềm xấu của nam nữ.» (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 324–325)"
+   }
+  ],
+  "than_sat_loi_dan": "Sách dặn (tr. 294): thần sát «là tiêu chí thể hiện một mặt sự việc nào đó trong thông tin của con người… nhưng nó không phải là cái quyết định vận mệnh hay thay cho vận mệnh». Về hung sát (tr. 312): «Hung sát không phải toàn là xấu».",
+  "than_sat_theo_sao": [
+   {
+    "ma": "thien_at",
+    "name": "Thiên Ất Quý Nhân",
+    "polarity": "lành",
+    "loi_sach": "«Trong Tứ trụ có quý nhân gặp việc có người giúp, gặp tai ách có người giải cứu, là sao gặp hung hoá thành cát.» Sách cũng ghi: «kị nhất là gặp hình xung khắc hại hoặc đất không, vong, tử, tuyệt».",
+    "cach_tra": "Lấy can năm rồi can ngày tra bốn chi của Tứ trụ. Quý nhân theo can năm «to hơn», theo can ngày «nhỏ hơn». Bảng theo «Uyên hải tử bình», là bảng soạn giả dùng.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 294–296",
+    "trang": "294–296",
+    "in_sai": "",
+    "vi_tri": [
+     {
+      "tru": "year",
+      "ten_tru": "năm",
+      "thay": "Ngọ",
+      "tra_tu": "can năm",
+      "ghi_them": "Sách gọi quý nhân theo can năm là to, theo can ngày là nhỏ."
+     }
+    ]
+   },
+   {
+    "ma": "thai_cuc",
+    "name": "Thái Cực Quý Nhân",
+    "polarity": "lành",
+    "loi_sach": "«Mệnh người gặp được thái cực quý nhân là chủ về thông minh hiếu học»; người gặp nó «làm việc chuyên chú, có đầu có đuôi».",
+    "cach_tra": "Tra như Thiên Ất: lấy can năm, can ngày tra bốn chi.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 296–297",
+    "trang": "296–297",
+    "in_sai": "",
+    "vi_tri": [
+     {
+      "tru": "hour",
+      "ten_tru": "giờ",
+      "thay": "Thìn",
+      "tra_tu": "can ngày",
+      "ghi_them": ""
+     }
+    ]
+   },
+   {
+    "ma": "phuc_tinh",
+    "name": "Phúc Tinh Quý Nhân",
+    "polarity": "lành",
+    "loi_sach": "«Sao này phần nhiều chỉ về bình an, có phúc chứ không chỉ sự giàu sang.»",
+    "cach_tra": "Lấy can năm hoặc can ngày làm chủ: Giáp, Bính gặp Dần hoặc Tý; Ất, Quý gặp Mão hay Sửu; Mậu gặp Thân; Kỷ gặp Mùi; Đinh gặp Hợi; Canh gặp Ngọ; Tân gặp Tỵ; Nhâm gặp Thìn.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 300",
+    "trang": "300",
+    "in_sai": "",
+    "vi_tri": [
+     {
+      "tru": "year",
+      "ten_tru": "năm",
+      "thay": "Ngọ",
+      "tra_tu": "can năm",
+      "ghi_them": ""
+     }
+    ]
+   },
+   {
+    "ma": "quoc_an",
+    "name": "Quốc Ấn",
+    "polarity": "lành",
+    "loi_sach": "«Người Tứ trụ có quốc ấn, chủ về thành thực đáng tin, nghiêm túc thanh liêm».",
+    "cach_tra": "Lấy can năm hoặc can ngày: Giáp thấy Tuất, Ất Hợi, Bính Sửu, Đinh Dần, Mậu Sửu, Kỷ Dần, Canh Thìn, Tân Tỵ, Nhâm Mùi, Quý Thân (ngôi thứ chín tính từ lộc).",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 302",
+    "trang": "302",
+    "in_sai": "",
+    "vi_tri": [
+     {
+      "tru": "hour",
+      "ten_tru": "giờ",
+      "thay": "Thìn",
+      "tra_tu": "can năm",
+      "ghi_them": ""
+     }
+    ]
+   },
+   {
+    "ma": "tu_quan",
+    "name": "Từ Quán",
+    "polarity": "lành",
+    "loi_sach": "«Là những người học vấn tinh thông, văn chương giỏi.»",
+    "cach_tra": "Lấy can năm và can ngày làm chủ, trong Tứ trụ có đúng trụ: Giáp thấy Canh Dần, Bính thấy Ất Tỵ, Đinh thấy Mậu Ngọ, Mậu thấy Đinh Tỵ, Kỷ thấy Canh Ngọ, Canh thấy Nhâm Thân, Tân thấy Quý Dậu, Nhâm thấy Quý Hợi, Quý thấy Nhâm Tuất.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 302–303",
+    "trang": "302–303",
+    "in_sai": "Tr. 302 in «ất thấy tân hợi», lệch với phép của chính trang ấy (từ quán nằm ở chỗ lâm quan, Ất lâm quan ở Mão). Chưa phân xử được bằng sách nên can Ất để trống.",
+    "vi_tri": [
+     {
+      "tru": "year",
+      "ten_tru": "năm",
+      "thay": "Canh Ngọ",
+      "tra_tu": "can ngày",
+      "ghi_them": ""
+     }
+    ]
+   },
+   {
+    "ma": "tuong_tinh",
+    "name": "Tướng Tinh",
+    "polarity": "lành",
+    "loi_sach": "«Tướng tinh là ngôi sao quyền lực, có tài tổ chức lãnh đạo, chỉ huy, có uy trong quần chúng.» Sách cũng ghi: «nếu bị tử tuyệt xung phá thì bất lợi».",
+    "cach_tra": "Lấy chi năm hoặc chi ngày để tra các chi còn lại: Dần Ngọ Tuất thấy Ngọ, Tỵ Dậu Sửu thấy Dậu, Thân Tý Thìn thấy Tý, Hợi Mão Mùi thấy Mão.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 305–306",
+    "trang": "305–306",
+    "in_sai": "Tr. 305 in «tân mão mùi thấy mão»; là hợi mão mùi.",
+    "vi_tri": [
+     {
+      "tru": "month",
+      "ten_tru": "tháng",
+      "thay": "Mão",
+      "tra_tu": "chi ngày",
+      "ghi_them": ""
+     }
+    ]
+   },
+   {
+    "ma": "loc_than",
+    "name": "Lộc Thần",
+    "polarity": "lành",
+    "loi_sach": "«Lộc là nguồn dưỡng mệnh.» Sách cũng ghi: «Lộc sợ nhất là nhập không vong hoặc bị xung».",
+    "cach_tra": "Lấy can ngày làm chủ, tra chi của Tứ trụ: Giáp lộc ở Dần, Ất ở Mão, Bính Mậu ở Tỵ, Đinh Kỷ ở Ngọ, Canh ở Thân, Tân ở Dậu, Nhâm ở Hợi, Quý ở Tý. Ở chi năm gọi tuế lộc, chi tháng gọi kiến lộc, chi ngày gọi chuyên lộc, chi giờ gọi quy lộc.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 308–309",
+    "trang": "308–309",
+    "in_sai": "",
+    "vi_tri": [
+     {
+      "tru": "year",
+      "ten_tru": "năm",
+      "thay": "Ngọ",
+      "tra_tu": "can ngày",
+      "ghi_them": "Ở chi năm gọi là tuế lộc."
+     }
+    ]
+   },
+   {
+    "ma": "cau",
+    "name": "Cấu",
+    "polarity": "dữ",
+    "loi_sach": "«Cấu nghĩa là liên luỵ, giảo nghĩa là trói buộc». Mệnh gặp hai sát ấy «nhiều cơ mưu».",
+    "cach_tra": "Lấy chi năm làm chủ. Nam sinh năm dương, nữ sinh năm âm: ngôi thứ ba sau chi năm là cấu, ngôi thứ ba trước là giảo. Nam âm, nữ dương thì ngược lại. (Ví dụ sách: nam năm Canh Ngọ, Dậu là cấu, Mão là giảo.)",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 318",
+    "trang": "318",
+    "in_sai": "",
+    "vi_tri": [
+     {
+      "tru": "month",
+      "ten_tru": "tháng",
+      "thay": "Mão",
+      "tra_tu": "chi năm",
+      "ghi_them": ""
+     },
+     {
+      "tru": "day",
+      "ten_tru": "ngày",
+      "thay": "Mão",
+      "tra_tu": "chi năm",
+      "ghi_them": ""
+     }
+    ]
+   },
+   {
+    "ma": "qua_tu",
+    "name": "Quả Tú",
+    "polarity": "dữ",
+    "loi_sach": "Cô thần, quả tú «chủ về nam nữ hôn nhân không thuận». Sách cũng ghi: «nếu trong Tứ trụ phối hợp được tốt, còn có quý thần tương phù thì không đến nỗi nguy hại».",
+    "cach_tra": "Lấy chi năm làm chuẩn: năm Hợi Tý Sửu thấy Tuất, Dần Mão Thìn thấy Sửu, Tỵ Ngọ Mùi thấy Thìn, Thân Dậu Tuất thấy Mùi.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 318–319",
+    "trang": "318–319",
+    "in_sai": "",
+    "vi_tri": [
+     {
+      "tru": "hour",
+      "ten_tru": "giờ",
+      "thay": "Thìn",
+      "tra_tu": "chi năm",
+      "ghi_them": ""
+     }
+    ]
+   },
+   {
+    "ma": "dao_hoa",
+    "name": "Đào Hoa",
+    "polarity": "trung tính",
+    "loi_sach": "«Phàm người hàm trì thì khéo tay, phong lưu, đẹp, tính nóng nhưng giỏi nhiều nghề». «Vì vậy không nên nói hàm trì là điềm xấu của nam nữ.»",
+    "cach_tra": "Còn gọi hàm trì. Tra cả chi năm và chi ngày sang các chi còn lại: Thân Tý Thìn ở Dậu, Tỵ Dậu Sửu ở Ngọ, Dần Ngọ Tuất ở Mão, Hợi Mão Mùi ở Tý.",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 324–325",
+    "trang": "324–325",
+    "in_sai": "Tr. 324 dòng đầu in «hợi mão mùi ở tị»; cùng trang giải «mộc cục hợi mão mùi… tí là mộc dục, nên lấy tí làm hàm trì» và tr. 144 ghi «hợi, mão, mùi gặp tí».",
+    "vi_tri": [
+     {
+      "tru": "month",
+      "ten_tru": "tháng",
+      "thay": "Mão",
+      "tra_tu": "chi năm",
+      "ghi_them": ""
+     },
+     {
+      "tru": "day",
+      "ten_tru": "ngày",
+      "thay": "Mão",
+      "tra_tu": "chi năm",
+      "ghi_them": ""
+     }
+    ]
+   }
+  ],
+  "khong_vong": {
+   "chi": [
+    "Thân",
+    "Dậu"
+   ],
+   "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 321–322"
+  },
+  "dai_van": {
+   "direction": -1,
+   "direction_label": "nghịch",
+   "starting_age": 3,
+   "starting_age_estimation": "tiet_khi_3day_rule",
+   "distance_days_to_reference_tiet_khi": 9.21,
+   "reference_tiet_khi_date": "1990-03-06T03:19:17.840538+07:00",
+   "reference_tiet_khi_longitude": 345.0,
+   "cycles": [
+    {
+     "cycle_index": 1,
+     "stem": "Mậu",
+     "branch": "Dần",
+     "start_age": 3,
+     "end_age": 12
+    },
+    {
+     "cycle_index": 2,
+     "stem": "Đinh",
+     "branch": "Sửu",
+     "start_age": 13,
+     "end_age": 22
+    },
+    {
+     "cycle_index": 3,
+     "stem": "Bính",
+     "branch": "Tý",
+     "start_age": 23,
+     "end_age": 32
+    },
+    {
+     "cycle_index": 4,
+     "stem": "Ất",
+     "branch": "Hợi",
+     "start_age": 33,
+     "end_age": 42
+    },
+    {
+     "cycle_index": 5,
+     "stem": "Giáp",
+     "branch": "Tuất",
+     "start_age": 43,
+     "end_age": 52
+    },
+    {
+     "cycle_index": 6,
+     "stem": "Quý",
+     "branch": "Dậu",
+     "start_age": 53,
+     "end_age": 62
+    },
+    {
+     "cycle_index": 7,
+     "stem": "Nhâm",
+     "branch": "Thân",
+     "start_age": 63,
+     "end_age": 72
+    },
+    {
+     "cycle_index": 8,
+     "stem": "Tân",
+     "branch": "Mùi",
+     "start_age": 73,
+     "end_age": 82
+    }
+   ],
+   "tieu_van": [
+    {
+     "year_index": 1,
+     "age": 1,
+     "stem": "Đinh",
+     "branch": "Mão",
+     "can_chi": "Đinh Mão"
+    },
+    {
+     "year_index": 2,
+     "age": 2,
+     "stem": "Bính",
+     "branch": "Dần",
+     "can_chi": "Bính Dần"
+    },
+    {
+     "year_index": 3,
+     "age": 3,
+     "stem": "Ất",
+     "branch": "Sửu",
+     "can_chi": "Ất Sửu"
+    },
+    {
+     "year_index": 4,
+     "age": 4,
+     "stem": "Giáp",
+     "branch": "Tý",
+     "can_chi": "Giáp Tý"
+    },
+    {
+     "year_index": 5,
+     "age": 5,
+     "stem": "Quý",
+     "branch": "Hợi",
+     "can_chi": "Quý Hợi"
+    },
+    {
+     "year_index": 6,
+     "age": 6,
+     "stem": "Nhâm",
+     "branch": "Tuất",
+     "can_chi": "Nhâm Tuất"
+    },
+    {
+     "year_index": 7,
+     "age": 7,
+     "stem": "Tân",
+     "branch": "Dậu",
+     "can_chi": "Tân Dậu"
+    },
+    {
+     "year_index": 8,
+     "age": 8,
+     "stem": "Canh",
+     "branch": "Thân",
+     "can_chi": "Canh Thân"
+    },
+    {
+     "year_index": 9,
+     "age": 9,
+     "stem": "Kỷ",
+     "branch": "Mùi",
+     "can_chi": "Kỷ Mùi"
+    },
+    {
+     "year_index": 10,
+     "age": 10,
+     "stem": "Mậu",
+     "branch": "Ngọ",
+     "can_chi": "Mậu Ngọ"
+    },
+    {
+     "year_index": 11,
+     "age": 11,
+     "stem": "Đinh",
+     "branch": "Tỵ",
+     "can_chi": "Đinh Tỵ"
+    },
+    {
+     "year_index": 12,
+     "age": 12,
+     "stem": "Bính",
+     "branch": "Thìn",
+     "can_chi": "Bính Thìn"
+    },
+    {
+     "year_index": 13,
+     "age": 13,
+     "stem": "Ất",
+     "branch": "Mão",
+     "can_chi": "Ất Mão"
+    },
+    {
+     "year_index": 14,
+     "age": 14,
+     "stem": "Giáp",
+     "branch": "Dần",
+     "can_chi": "Giáp Dần"
+    },
+    {
+     "year_index": 15,
+     "age": 15,
+     "stem": "Quý",
+     "branch": "Sửu",
+     "can_chi": "Quý Sửu"
+    },
+    {
+     "year_index": 16,
+     "age": 16,
+     "stem": "Nhâm",
+     "branch": "Tý",
+     "can_chi": "Nhâm Tý"
+    },
+    {
+     "year_index": 17,
+     "age": 17,
+     "stem": "Tân",
+     "branch": "Hợi",
+     "can_chi": "Tân Hợi"
+    },
+    {
+     "year_index": 18,
+     "age": 18,
+     "stem": "Canh",
+     "branch": "Tuất",
+     "can_chi": "Canh Tuất"
+    },
+    {
+     "year_index": 19,
+     "age": 19,
+     "stem": "Kỷ",
+     "branch": "Dậu",
+     "can_chi": "Kỷ Dậu"
+    },
+    {
+     "year_index": 20,
+     "age": 20,
+     "stem": "Mậu",
+     "branch": "Thân",
+     "can_chi": "Mậu Thân"
+    },
+    {
+     "year_index": 21,
+     "age": 21,
+     "stem": "Đinh",
+     "branch": "Mùi",
+     "can_chi": "Đinh Mùi"
+    },
+    {
+     "year_index": 22,
+     "age": 22,
+     "stem": "Bính",
+     "branch": "Ngọ",
+     "can_chi": "Bính Ngọ"
+    },
+    {
+     "year_index": 23,
+     "age": 23,
+     "stem": "Ất",
+     "branch": "Tỵ",
+     "can_chi": "Ất Tỵ"
+    },
+    {
+     "year_index": 24,
+     "age": 24,
+     "stem": "Giáp",
+     "branch": "Thìn",
+     "can_chi": "Giáp Thìn"
+    },
+    {
+     "year_index": 25,
+     "age": 25,
+     "stem": "Quý",
+     "branch": "Mão",
+     "can_chi": "Quý Mão"
+    },
+    {
+     "year_index": 26,
+     "age": 26,
+     "stem": "Nhâm",
+     "branch": "Dần",
+     "can_chi": "Nhâm Dần"
+    },
+    {
+     "year_index": 27,
+     "age": 27,
+     "stem": "Tân",
+     "branch": "Sửu",
+     "can_chi": "Tân Sửu"
+    },
+    {
+     "year_index": 28,
+     "age": 28,
+     "stem": "Canh",
+     "branch": "Tý",
+     "can_chi": "Canh Tý"
+    },
+    {
+     "year_index": 29,
+     "age": 29,
+     "stem": "Kỷ",
+     "branch": "Hợi",
+     "can_chi": "Kỷ Hợi"
+    },
+    {
+     "year_index": 30,
+     "age": 30,
+     "stem": "Mậu",
+     "branch": "Tuất",
+     "can_chi": "Mậu Tuất"
+    },
+    {
+     "year_index": 31,
+     "age": 31,
+     "stem": "Đinh",
+     "branch": "Dậu",
+     "can_chi": "Đinh Dậu"
+    },
+    {
+     "year_index": 32,
+     "age": 32,
+     "stem": "Bính",
+     "branch": "Thân",
+     "can_chi": "Bính Thân"
+    },
+    {
+     "year_index": 33,
+     "age": 33,
+     "stem": "Ất",
+     "branch": "Mùi",
+     "can_chi": "Ất Mùi"
+    },
+    {
+     "year_index": 34,
+     "age": 34,
+     "stem": "Giáp",
+     "branch": "Ngọ",
+     "can_chi": "Giáp Ngọ"
+    },
+    {
+     "year_index": 35,
+     "age": 35,
+     "stem": "Quý",
+     "branch": "Tỵ",
+     "can_chi": "Quý Tỵ"
+    },
+    {
+     "year_index": 36,
+     "age": 36,
+     "stem": "Nhâm",
+     "branch": "Thìn",
+     "can_chi": "Nhâm Thìn"
+    },
+    {
+     "year_index": 37,
+     "age": 37,
+     "stem": "Tân",
+     "branch": "Mão",
+     "can_chi": "Tân Mão"
+    },
+    {
+     "year_index": 38,
+     "age": 38,
+     "stem": "Canh",
+     "branch": "Dần",
+     "can_chi": "Canh Dần"
+    },
+    {
+     "year_index": 39,
+     "age": 39,
+     "stem": "Kỷ",
+     "branch": "Sửu",
+     "can_chi": "Kỷ Sửu"
+    },
+    {
+     "year_index": 40,
+     "age": 40,
+     "stem": "Mậu",
+     "branch": "Tý",
+     "can_chi": "Mậu Tý"
+    },
+    {
+     "year_index": 41,
+     "age": 41,
+     "stem": "Đinh",
+     "branch": "Hợi",
+     "can_chi": "Đinh Hợi"
+    },
+    {
+     "year_index": 42,
+     "age": 42,
+     "stem": "Bính",
+     "branch": "Tuất",
+     "can_chi": "Bính Tuất"
+    },
+    {
+     "year_index": 43,
+     "age": 43,
+     "stem": "Ất",
+     "branch": "Dậu",
+     "can_chi": "Ất Dậu"
+    },
+    {
+     "year_index": 44,
+     "age": 44,
+     "stem": "Giáp",
+     "branch": "Thân",
+     "can_chi": "Giáp Thân"
+    },
+    {
+     "year_index": 45,
+     "age": 45,
+     "stem": "Quý",
+     "branch": "Mùi",
+     "can_chi": "Quý Mùi"
+    },
+    {
+     "year_index": 46,
+     "age": 46,
+     "stem": "Nhâm",
+     "branch": "Ngọ",
+     "can_chi": "Nhâm Ngọ"
+    },
+    {
+     "year_index": 47,
+     "age": 47,
+     "stem": "Tân",
+     "branch": "Tỵ",
+     "can_chi": "Tân Tỵ"
+    },
+    {
+     "year_index": 48,
+     "age": 48,
+     "stem": "Canh",
+     "branch": "Thìn",
+     "can_chi": "Canh Thìn"
+    },
+    {
+     "year_index": 49,
+     "age": 49,
+     "stem": "Kỷ",
+     "branch": "Mão",
+     "can_chi": "Kỷ Mão"
+    },
+    {
+     "year_index": 50,
+     "age": 50,
+     "stem": "Mậu",
+     "branch": "Dần",
+     "can_chi": "Mậu Dần"
+    },
+    {
+     "year_index": 51,
+     "age": 51,
+     "stem": "Đinh",
+     "branch": "Sửu",
+     "can_chi": "Đinh Sửu"
+    },
+    {
+     "year_index": 52,
+     "age": 52,
+     "stem": "Bính",
+     "branch": "Tý",
+     "can_chi": "Bính Tý"
+    },
+    {
+     "year_index": 53,
+     "age": 53,
+     "stem": "Ất",
+     "branch": "Hợi",
+     "can_chi": "Ất Hợi"
+    },
+    {
+     "year_index": 54,
+     "age": 54,
+     "stem": "Giáp",
+     "branch": "Tuất",
+     "can_chi": "Giáp Tuất"
+    },
+    {
+     "year_index": 55,
+     "age": 55,
+     "stem": "Quý",
+     "branch": "Dậu",
+     "can_chi": "Quý Dậu"
+    },
+    {
+     "year_index": 56,
+     "age": 56,
+     "stem": "Nhâm",
+     "branch": "Thân",
+     "can_chi": "Nhâm Thân"
+    },
+    {
+     "year_index": 57,
+     "age": 57,
+     "stem": "Tân",
+     "branch": "Mùi",
+     "can_chi": "Tân Mùi"
+    },
+    {
+     "year_index": 58,
+     "age": 58,
+     "stem": "Canh",
+     "branch": "Ngọ",
+     "can_chi": "Canh Ngọ"
+    },
+    {
+     "year_index": 59,
+     "age": 59,
+     "stem": "Kỷ",
+     "branch": "Tỵ",
+     "can_chi": "Kỷ Tỵ"
+    },
+    {
+     "year_index": 60,
+     "age": 60,
+     "stem": "Mậu",
+     "branch": "Thìn",
+     "can_chi": "Mậu Thìn"
+    },
+    {
+     "year_index": 61,
+     "age": 61,
+     "stem": "Đinh",
+     "branch": "Mão",
+     "can_chi": "Đinh Mão"
+    },
+    {
+     "year_index": 62,
+     "age": 62,
+     "stem": "Bính",
+     "branch": "Dần",
+     "can_chi": "Bính Dần"
+    },
+    {
+     "year_index": 63,
+     "age": 63,
+     "stem": "Ất",
+     "branch": "Sửu",
+     "can_chi": "Ất Sửu"
+    },
+    {
+     "year_index": 64,
+     "age": 64,
+     "stem": "Giáp",
+     "branch": "Tý",
+     "can_chi": "Giáp Tý"
+    },
+    {
+     "year_index": 65,
+     "age": 65,
+     "stem": "Quý",
+     "branch": "Hợi",
+     "can_chi": "Quý Hợi"
+    },
+    {
+     "year_index": 66,
+     "age": 66,
+     "stem": "Nhâm",
+     "branch": "Tuất",
+     "can_chi": "Nhâm Tuất"
+    },
+    {
+     "year_index": 67,
+     "age": 67,
+     "stem": "Tân",
+     "branch": "Dậu",
+     "can_chi": "Tân Dậu"
+    },
+    {
+     "year_index": 68,
+     "age": 68,
+     "stem": "Canh",
+     "branch": "Thân",
+     "can_chi": "Canh Thân"
+    },
+    {
+     "year_index": 69,
+     "age": 69,
+     "stem": "Kỷ",
+     "branch": "Mùi",
+     "can_chi": "Kỷ Mùi"
+    },
+    {
+     "year_index": 70,
+     "age": 70,
+     "stem": "Mậu",
+     "branch": "Ngọ",
+     "can_chi": "Mậu Ngọ"
+    },
+    {
+     "year_index": 71,
+     "age": 71,
+     "stem": "Đinh",
+     "branch": "Tỵ",
+     "can_chi": "Đinh Tỵ"
+    },
+    {
+     "year_index": 72,
+     "age": 72,
+     "stem": "Bính",
+     "branch": "Thìn",
+     "can_chi": "Bính Thìn"
+    },
+    {
+     "year_index": 73,
+     "age": 73,
+     "stem": "Ất",
+     "branch": "Mão",
+     "can_chi": "Ất Mão"
+    },
+    {
+     "year_index": 74,
+     "age": 74,
+     "stem": "Giáp",
+     "branch": "Dần",
+     "can_chi": "Giáp Dần"
+    },
+    {
+     "year_index": 75,
+     "age": 75,
+     "stem": "Quý",
+     "branch": "Sửu",
+     "can_chi": "Quý Sửu"
+    },
+    {
+     "year_index": 76,
+     "age": 76,
+     "stem": "Nhâm",
+     "branch": "Tý",
+     "can_chi": "Nhâm Tý"
+    },
+    {
+     "year_index": 77,
+     "age": 77,
+     "stem": "Tân",
+     "branch": "Hợi",
+     "can_chi": "Tân Hợi"
+    },
+    {
+     "year_index": 78,
+     "age": 78,
+     "stem": "Canh",
+     "branch": "Tuất",
+     "can_chi": "Canh Tuất"
+    },
+    {
+     "year_index": 79,
+     "age": 79,
+     "stem": "Kỷ",
+     "branch": "Dậu",
+     "can_chi": "Kỷ Dậu"
+    },
+    {
+     "year_index": 80,
+     "age": 80,
+     "stem": "Mậu",
+     "branch": "Thân",
+     "can_chi": "Mậu Thân"
+    },
+    {
+     "year_index": 81,
+     "age": 81,
+     "stem": "Đinh",
+     "branch": "Mùi",
+     "can_chi": "Đinh Mùi"
+    },
+    {
+     "year_index": 82,
+     "age": 82,
+     "stem": "Bính",
+     "branch": "Ngọ",
+     "can_chi": "Bính Ngọ"
+    },
+    {
+     "year_index": 83,
+     "age": 83,
+     "stem": "Ất",
+     "branch": "Tỵ",
+     "can_chi": "Ất Tỵ"
+    },
+    {
+     "year_index": 84,
+     "age": 84,
+     "stem": "Giáp",
+     "branch": "Thìn",
+     "can_chi": "Giáp Thìn"
+    },
+    {
+     "year_index": 85,
+     "age": 85,
+     "stem": "Quý",
+     "branch": "Mão",
+     "can_chi": "Quý Mão"
+    },
+    {
+     "year_index": 86,
+     "age": 86,
+     "stem": "Nhâm",
+     "branch": "Dần",
+     "can_chi": "Nhâm Dần"
+    },
+    {
+     "year_index": 87,
+     "age": 87,
+     "stem": "Tân",
+     "branch": "Sửu",
+     "can_chi": "Tân Sửu"
+    },
+    {
+     "year_index": 88,
+     "age": 88,
+     "stem": "Canh",
+     "branch": "Tý",
+     "can_chi": "Canh Tý"
+    },
+    {
+     "year_index": 89,
+     "age": 89,
+     "stem": "Kỷ",
+     "branch": "Hợi",
+     "can_chi": "Kỷ Hợi"
+    },
+    {
+     "year_index": 90,
+     "age": 90,
+     "stem": "Mậu",
+     "branch": "Tuất",
+     "can_chi": "Mậu Tuất"
+    },
+    {
+     "year_index": 91,
+     "age": 91,
+     "stem": "Đinh",
+     "branch": "Dậu",
+     "can_chi": "Đinh Dậu"
+    },
+    {
+     "year_index": 92,
+     "age": 92,
+     "stem": "Bính",
+     "branch": "Thân",
+     "can_chi": "Bính Thân"
+    },
+    {
+     "year_index": 93,
+     "age": 93,
+     "stem": "Ất",
+     "branch": "Mùi",
+     "can_chi": "Ất Mùi"
+    },
+    {
+     "year_index": 94,
+     "age": 94,
+     "stem": "Giáp",
+     "branch": "Ngọ",
+     "can_chi": "Giáp Ngọ"
+    },
+    {
+     "year_index": 95,
+     "age": 95,
+     "stem": "Quý",
+     "branch": "Tỵ",
+     "can_chi": "Quý Tỵ"
+    },
+    {
+     "year_index": 96,
+     "age": 96,
+     "stem": "Nhâm",
+     "branch": "Thìn",
+     "can_chi": "Nhâm Thìn"
+    }
+   ],
+   "current_age": 36,
+   "current_dai_van": {
+    "cycle_index": 4,
+    "stem": "Ất",
+    "branch": "Hợi",
+    "start_age": 33,
+    "end_age": 42,
+    "tuổi_hiện_tại": 36
+   },
+   "next_dai_van": {
+    "cycle_index": 5,
+    "stem": "Giáp",
+    "branch": "Tuất",
+    "start_age": 43,
+    "end_age": 52
+   },
+   "second_next_dai_van": {
+    "cycle_index": 6,
+    "stem": "Quý",
+    "branch": "Dậu",
+    "start_age": 53,
+    "end_age": 62
+   },
+   "tuoi_mu": 37,
+   "current_tieu_van": {
+    "year_index": 37,
+    "age": 37,
+    "stem": "Tân",
+    "branch": "Mão",
+    "can_chi": "Tân Mão"
+   },
+   "khoi_van_chinh_xac": {
+    "tuoi": 3,
+    "thang": 0,
+    "ngay": 25,
+    "bat_dau_tu": "1993-04-09",
+    "cach_tinh": "3 ngày = 1 tuổi, 1 ngày = 4 tháng, 1 canh giờ = 10 ngày (tr. 278)"
+   },
+   "reference_tiet_khi_name": "Kinh trập",
+   "starting_age_note": "Tuổi khởi vận: đếm số ngày từ lúc sinh tới tiết lệnh kế sau (vận thuận) hoặc tiết lệnh liền trước (vận nghịch), cứ ba ngày tính một tuổi, làm tròn tới tuổi gần nhất (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 274–278)."
+  },
+  "dung_than": {
+   "strength_tag": "strong",
+   "dung_than_element": "mộc",
+   "dung_than_role": "pressure",
+   "dung_than_role_vi": "Quan sát (khắc nhật chủ)",
+   "dung_than_reason": "Lá thuộc cách thất sát, nhật chủ vượng, nhóm nhiều nhất là tỉ kiếp (84 độ). Sách: «Nhật chủ vượng, tỉ kiếp nhiều thì chọn quan sát làm dụng thần. Nếu không có quan sát thì chọn tài tinh.» (tr. 380). Dụng thần: quan sát, hành mộc.",
+   "hy_than_element": "thủy",
+   "hy_than_role": "wealth",
+   "hy_than_role_vi": "Tài (nhật chủ khắc)",
+   "ky_than_element": "kim",
+   "ky_than_role": "output",
+   "ky_than_role_vi": "Thực thương (nhật chủ sinh ra)",
+   "all_roles": {
+    "thổ": "self",
+    "hỏa": "seal",
+    "kim": "output",
+    "thủy": "wealth",
+    "mộc": "pressure"
+   },
+   "thu_tu": [
+    {
+     "rank": 1,
+     "nhom": "quan_sat",
+     "ten_nhom": "quan sát",
+     "role": "pressure",
+     "role_vi": "Quan sát (khắc nhật chủ)",
+     "element": "mộc",
+     "do": 82.8,
+     "co_trong_la": true,
+     "bac": 1,
+     "paradigm": "Nhật chủ vượng, tỉ kiếp nhiều thì chọn quan sát làm dụng thần. Nếu không có quan sát thì chọn tài tinh.",
+     "duoc_chon": true,
+     "element_count_in_chart": 82.8
+    },
+    {
+     "rank": 2,
+     "nhom": "tai",
+     "ten_nhom": "tài",
+     "role": "wealth",
+     "role_vi": "Tài (nhật chủ khắc)",
+     "element": "thủy",
+     "do": 3.0,
+     "co_trong_la": true,
+     "bac": 2,
+     "paradigm": "",
+     "duoc_chon": false,
+     "element_count_in_chart": 3.0
+    }
+   ],
+   "van_tot": [],
+   "van_xau": [],
+   "dinh_nghia_hy_ky": "những can chi có thể sinh trợ, giải cứu dụng thần, hoặc khắc chế kị thần là hỷ thần. Những can chi khắc, xung, hợp dụng thần hoặc làm hại hỷ thần thì gọi là kỵ thần.",
+   "trang_dinh_nghia_hy_ky": 382,
+   "dieu_hau": {
+    "can_ngay": "Kỷ",
+    "thang": 2,
+    "chi_thang": "Mão",
+    "cac_can": [
+     "Giáp",
+     "Quý",
+     "Bính"
+    ],
+    "loi_sach": "giáp, quý, bính. Kị giáp kỉ hợp thành thổ cục.",
+    "trang": 394,
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 391–397",
+    "cac_hanh": [
+     "mộc",
+     "thủy",
+     "hỏa"
+    ],
+    "loi_tac_gia": "tôi xin giới thiệu bảng dụng thần điều hầu do một độc giả tặng tôi vào hồi tháng 3 năm 1991 khi tôi giảng bài ở Xingapo để độc giả tham khảo. Rất đáng tiếc là tôi đã quên không hỏi bảng này lấy ở sách nào ra.",
+    "trang_loi_tac_gia": 388,
+    "ghi_chu": "Bảng tham khảo: tác giả nói không rõ bảng lấy từ sách nào. Tháng tính theo tiết lệnh, tháng giêng là tháng Dần."
+   },
+   "climate_dung_than": "mộc",
+   "climate_secondary": "thủy",
+   "climate_reason": "Bảng dụng thần điều hầu, ngày Kỷ tháng Mão: giáp, quý, bính. Kị giáp kỉ hợp thành thổ cục. (tr. 394)",
+   "strength_climate_agree": true,
+   "confidence": "high",
+   "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 376–398",
+   "note": "Chọn theo Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»: cách cục, nhật chủ vượng hay nhược, nhóm thập thần nào nhiều (tr. 378–386). Số độ lấy từ phép tính điểm tr. 331–355.",
+   "phuong_phap": "cách phổ thông",
+   "truong_hop": {
+    "cach": "Thất Sát cách (七殺格)",
+    "nhom_cach": "sat",
+    "than": "vuong",
+    "nhieu": "ti_kiep",
+    "ten_nhieu": "tỉ kiếp",
+    "nhieu_do": 84.0,
+    "sach_co_ke": true,
+    "dong_ap_dung": "ti_kiep"
+   },
+   "loi_sach": "Nhật chủ vượng, tỉ kiếp nhiều thì chọn quan sát làm dụng thần. Nếu không có quan sát thì chọn tài tinh.",
+   "trang": 380,
+   "van_loi_sach": null,
+   "van_trang": null,
+   "hy_ky_cach_lay": "sách không kê đủ; hỉ thần và kỵ thần suy từ định nghĩa tr. 382",
+   "dung_khong_co_trong_la": false
+  },
+  "cach_cuc": {
+   "cach_name": "Thất Sát cách (七殺格)",
+   "cach_cuc_label": "Thất Sát cách (七殺格)",
+   "nhom_cach": "sat",
+   "based_on": "Ất (nhân nguyên nhiều độ nhất của chi tháng Mão, không lộ lên can)",
+   "based_on_thap_than": "Thất Sát",
+   "can_lay_cach": "Ất",
+   "thau": false,
+   "cung_lo": [],
+   "polarity": "",
+   "essence": "Ngày Kỷ sinh tháng Mão: Mão tàng Ất, không can nào lộ lên can năm, tháng, giờ. Sách viết «nếu không thấu thì tùy đó mà chọn», tức để người luận tự chọn. Máy lấy Ất, nhân nguyên nhiều độ nhất không cùng hành với can ngày, là thất sát: thất sát cách.",
+   "favorable": "Nhật chủ vượng, cách thất sát là tốt. Nhật chủ vượng mà thất sát mạnh quá, có thực thần chế ngự là tốt. Nhật chủ nhược, sát vượng, có ấn sinh cho nhật chủ là tốt.",
+   "ky": "Nhật chủ nhược, cách thất sát là mệnh xấu. Nhật chủ vượng, cách thất sát gặp hình xung thì bị phá hại.",
+   "tot": [
+    "Nhật chủ vượng, cách thất sát là tốt.",
+    "Nhật chủ vượng mà thất sát mạnh quá, có thực thần chế ngự là tốt.",
+    "Nhật chủ nhược, sát vượng, có ấn sinh cho nhật chủ là tốt."
+   ],
+   "xau": [
+    "Nhật chủ nhược, cách thất sát là mệnh xấu.",
+    "Nhật chủ vượng, cách thất sát gặp hình xung thì bị phá hại."
+   ],
+   "trang_danh_gia": 367,
+   "confidence": "medium",
+   "trang": 362,
+   "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 362",
+   "note": "Lấy cách theo can ngày và chi tháng. Cách lấy cách cục hiện đại lấy tháng lệnh làm chính, hoặc lấy nhân nguyên do chi tháng tàng chứa lộ ra, còn khi nhân nguyên không lộ ra thì lấy cái gì mà thấy cần lấy. (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 356)"
+  },
+  "extreme_pattern": null
+ },
+ "luu_nien": {
+  "method_id": "bat_tu_luu_nien_v2",
+  "source_ref": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»: hỉ thần, kỵ thần của vận tr. 382; «Xếp loại những biểu hiện năm hạn của Tứ trụ» tr. 652–653; phản ngâm, phục ngâm tr. 657–658. Can chi của năm và của mười hai tháng tính theo lịch tiết khí.",
+  "paradigm_guard": "Mục này không đoán năm nay được hay mất. Máy tính can chi của năm, đặt cạnh bốn trụ và đại vận để chỉ ra chỗ hợp, xung, hình, hại; so hành của năm với dụng thần, hỉ thần, kỵ thần; rồi chép ra những dấu hiệu mà sách xếp vào loại «năm hạn» nếu năm ấy có. Câu trong ngoặc «» là lời sách.",
+  "target_year": 2026,
+  "luu_nien": {
+   "year_solar": 2026,
+   "stem": "Bính",
+   "branch": "Ngọ",
+   "stem_element": "hỏa",
+   "branch_element": "hỏa",
+   "stem_polarity": "dương",
+   "thap_than_vs_dm": "Chính Ấn"
+  },
+  "vs_chart": {
+   "vs_pillars": {
+    "year": {
+     "pillar_position_vi": "Trụ Năm",
+     "natal_stem": "Canh",
+     "natal_branch": "Ngọ",
+     "chi_interactions": [
+      {
+       "type": "tự hình",
+       "polarity": "hung",
+       "narrative": "Ngọ gặp Ngọ: cùng một chi, thuộc bốn chi tự hình."
+      }
+     ],
+     "stem_interaction": {
+      "type": "ta khắc",
+      "polarity": "trung",
+      "narrative": "Bính (hỏa) khắc Canh (kim)."
+     }
+    },
+    "month": {
+     "pillar_position_vi": "Trụ Tháng",
+     "natal_stem": "Kỷ",
+     "natal_branch": "Mão",
+     "chi_interactions": [],
+     "stem_interaction": {
+      "type": "ta sinh",
+      "polarity": "lành",
+      "narrative": "Bính (hỏa) sinh Kỷ (thổ)."
+     }
+    },
+    "day": {
+     "pillar_position_vi": "Trụ Ngày",
+     "natal_stem": "Kỷ",
+     "natal_branch": "Mão",
+     "chi_interactions": [],
+     "stem_interaction": {
+      "type": "ta sinh",
+      "polarity": "lành",
+      "narrative": "Bính (hỏa) sinh Kỷ (thổ)."
+     }
+    },
+    "hour": {
+     "pillar_position_vi": "Trụ Giờ",
+     "natal_stem": "Mậu",
+     "natal_branch": "Thìn",
+     "chi_interactions": [],
+     "stem_interaction": {
+      "type": "ta sinh",
+      "polarity": "lành",
+      "narrative": "Bính (hỏa) sinh Mậu (thổ)."
+     }
+    }
+   },
+   "tam_hop_detected": []
+  },
+  "vs_dai_van": {
+   "current_dai_van": {
+    "stem": "Ất",
+    "branch": "Hợi",
+    "stem_element": "mộc",
+    "branch_element": "thủy",
+    "start_age": 33,
+    "end_age": 42
+   },
+   "stem_interaction": {
+    "type": "sinh ta",
+    "polarity": "lành",
+    "narrative": "Ất (mộc) sinh Bính (hỏa)."
+   },
+   "chi_interactions": [],
+   "narrative": "Năm **Bính Ngọ** đi trong đại vận **Ất Hợi** (33–42 tuổi). Can: Ất (mộc) sinh Bính (hỏa)."
+  },
+  "overall_verdict": {
+   "verdict": "trung tính",
+   "matches_dung_than": false,
+   "matches_hy_than": false,
+   "matches_ky_than": false,
+   "nhan": "không mang hành dụng, hỉ, kỵ thần",
+   "narrative": "Năm Bính Ngọ: can thuộc hỏa, chi thuộc hỏa. Lá có dụng thần mộc, hỉ thần thủy, kỵ thần kim. Năm này không mang hành dụng thần, hỉ thần hay kỵ thần. Sách viết: «Đại vận lưu niên hành đến vận dụng thần thì cuộc đời vinh hoa phú quý mọi việc như ý; hành đến vận kỵ thần thì tai hoạ khó tránh, phải đặc biệt cẩn thận.» (tr. 382).",
+   "loi_sach": "Đại vận lưu niên hành đến vận dụng thần thì cuộc đời vinh hoa phú quý mọi việc như ý; hành đến vận kỵ thần thì tai hoạ khó tránh, phải đặc biệt cẩn thận.",
+   "trang": 382
+  },
+  "nam_han": [
+   {
+    "ma": "ban_menh",
+    "cau": "Năm bản mệnh, ví dụ sinh năm mão gặp lưu niên là mão.",
+    "trang": 652,
+    "vi_sao": "Chi năm sinh là Ngọ, năm đang xét cũng là năm Ngọ.",
+    "name": "Sách xếp vào dấu hiệu năm hạn (tr. 652)",
+    "narrative": "«Năm bản mệnh, ví dụ sinh năm mão gặp lưu niên là mão.» Chi năm sinh là Ngọ, năm đang xét cũng là năm Ngọ."
+   }
+  ],
+  "nam_han_ghi_chu": "Sách kê mười lăm dấu hiệu «năm hạn» (tr. 652–653); máy xét được chín dấu hiệu tính bằng can chi. Năm này có 1 dòng khớp. Sách dặn: «Năm ứng hạn thường tự mình giải lấy, chủ yếu là căn cứ hỉ, kị thần để lợi dụng hay để tránh» (tr. 652).",
+  "luu_nguyet": [
+   {
+    "month_solar": 2,
+    "month_index": 1,
+    "stem": "Canh",
+    "branch": "Dần",
+    "stem_element": "kim",
+    "branch_element": "mộc",
+    "tiet_khi": "Lập Xuân",
+    "verdict": "hỗn tạp",
+    "nhan": "mang cả hành dụng thần lẫn kỵ thần",
+    "short_marker": "⚖",
+    "thap_than": "Thương Quan"
+   },
+   {
+    "month_solar": 3,
+    "month_index": 2,
+    "stem": "Tân",
+    "branch": "Mão",
+    "stem_element": "kim",
+    "branch_element": "mộc",
+    "tiet_khi": "Kinh Trập",
+    "verdict": "hỗn tạp",
+    "nhan": "mang cả hành dụng thần lẫn kỵ thần",
+    "short_marker": "⚖",
+    "thap_than": "Thực Thần"
+   },
+   {
+    "month_solar": 4,
+    "month_index": 3,
+    "stem": "Nhâm",
+    "branch": "Thìn",
+    "stem_element": "thủy",
+    "branch_element": "thổ",
+    "tiet_khi": "Thanh Minh",
+    "verdict": "trung",
+    "nhan": "không mang hành dụng thần hay kỵ thần",
+    "short_marker": "·",
+    "thap_than": "Chính Tài"
+   },
+   {
+    "month_solar": 5,
+    "month_index": 4,
+    "stem": "Quý",
+    "branch": "Tỵ",
+    "stem_element": "thủy",
+    "branch_element": "hỏa",
+    "tiet_khi": "Lập Hạ",
+    "verdict": "trung",
+    "nhan": "không mang hành dụng thần hay kỵ thần",
+    "short_marker": "·",
+    "thap_than": "Thiên Tài"
+   },
+   {
+    "month_solar": 6,
+    "month_index": 5,
+    "stem": "Giáp",
+    "branch": "Ngọ",
+    "stem_element": "mộc",
+    "branch_element": "hỏa",
+    "tiet_khi": "Mang Chủng",
+    "verdict": "thuận",
+    "nhan": "mang hành dụng thần",
+    "short_marker": "✦",
+    "thap_than": "Chính Quan"
+   },
+   {
+    "month_solar": 7,
+    "month_index": 6,
+    "stem": "Ất",
+    "branch": "Mùi",
+    "stem_element": "mộc",
+    "branch_element": "thổ",
+    "tiet_khi": "Tiểu Thử",
+    "verdict": "thuận",
+    "nhan": "mang hành dụng thần",
+    "short_marker": "✦",
+    "thap_than": "Thất Sát"
+   },
+   {
+    "month_solar": 8,
+    "month_index": 7,
+    "stem": "Bính",
+    "branch": "Thân",
+    "stem_element": "hỏa",
+    "branch_element": "kim",
+    "tiet_khi": "Lập Thu",
+    "verdict": "thử thách",
+    "nhan": "mang hành kỵ thần",
+    "short_marker": "⚠",
+    "thap_than": "Chính Ấn"
+   },
+   {
+    "month_solar": 9,
+    "month_index": 8,
+    "stem": "Đinh",
+    "branch": "Dậu",
+    "stem_element": "hỏa",
+    "branch_element": "kim",
+    "tiet_khi": "Bạch Lộ",
+    "verdict": "thử thách",
+    "nhan": "mang hành kỵ thần",
+    "short_marker": "⚠",
+    "thap_than": "Thiên Ấn"
+   },
+   {
+    "month_solar": 10,
+    "month_index": 9,
+    "stem": "Mậu",
+    "branch": "Tuất",
+    "stem_element": "thổ",
+    "branch_element": "thổ",
+    "tiet_khi": "Hàn Lộ",
+    "verdict": "trung",
+    "nhan": "không mang hành dụng thần hay kỵ thần",
+    "short_marker": "·",
+    "thap_than": "Kiếp Tài"
+   },
+   {
+    "month_solar": 11,
+    "month_index": 10,
+    "stem": "Kỷ",
+    "branch": "Hợi",
+    "stem_element": "thổ",
+    "branch_element": "thủy",
+    "tiet_khi": "Lập Đông",
+    "verdict": "trung",
+    "nhan": "không mang hành dụng thần hay kỵ thần",
+    "short_marker": "·",
+    "thap_than": "Tỷ Kiên"
+   },
+   {
+    "month_solar": 12,
+    "month_index": 11,
+    "stem": "Canh",
+    "branch": "Tý",
+    "stem_element": "kim",
+    "branch_element": "thủy",
+    "tiet_khi": "Đại Tuyết",
+    "verdict": "thử thách",
+    "nhan": "mang hành kỵ thần",
+    "short_marker": "⚠",
+    "thap_than": "Thương Quan"
+   },
+   {
+    "month_solar": 1,
+    "month_index": 12,
+    "stem": "Tân",
+    "branch": "Sửu",
+    "stem_element": "kim",
+    "branch_element": "thổ",
+    "tiet_khi": "Tiểu Hàn",
+    "verdict": "thử thách",
+    "nhan": "mang hành kỵ thần",
+    "short_marker": "⚠",
+    "thap_than": "Thực Thần"
+   }
+  ],
+  "bo_huong_nam": {
+   "narrative": "Năm 2026 (Bính Ngọ); lá có dụng thần mộc, hỉ thần thủy, kỵ thần kim. Tháng có can hoặc chi thuộc hành dụng thần, không dính hành kỵ thần: tháng 5 (Ngọ), tháng 6 (Mùi). Tháng có hành kỵ thần, không có hành dụng thần: tháng 7 (Thân), tháng 8 (Dậu), tháng 11 (Tý), tháng 12 (Sửu).",
+   "dung_than_element": "mộc",
+   "hy_than_element": "thủy",
+   "ky_than_element": "kim"
+  },
+  "closing": "Năm 2026 là một năm trong đại vận mười năm; sách xét năm trong vận, vận trong cả lá, không xét riêng một năm. Các dòng trên cho biết năm này chạm vào chỗ nào của lá, để liệu việc mà làm."
+ },
+ "hon_nhan": {
+  "method_id": "bat_tu_hon_nhan_v2",
+  "source_ref": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», chương 15 «Hôn nhân», tr. 462–487.",
+  "paradigm_guard": "Mục này không đoán sẽ lấy ai, năm nào, bền hay không. Máy chỉ tính chi ngày và sao vợ, sao chồng theo cách sách dạy, rồi chép ra những câu sách có điều kiện khớp với lá. Câu trong ngoặc «» là lời sách, viết cho nếp sống thời xưa; con số phần trăm bên cạnh cho biết bao nhiêu lá số cũng có dấu hiệu ấy.",
+  "gender": "nữ",
+  "cung_phoi": {
+   "branch": "Mão",
+   "branch_element": "mộc",
+   "trait_narrative": "Sách lấy chi ngày làm cung phối hôn («ngày là cung phối hôn», tr. 463). Chi ngày của lá là Mão (hành mộc), bản khí Ất là thất sát của can ngày Kỷ.",
+   "narrative": "Sách lấy chi ngày làm cung phối hôn («ngày là cung phối hôn», tr. 463). Chi ngày của lá là Mão (hành mộc), bản khí Ất là thất sát của can ngày Kỷ.",
+   "tang_can": [
+    {
+     "stem": "Ất",
+     "thap_than": "Thất Sát"
+    }
+   ],
+   "interactions_with_other_pillars": [
+    {
+     "with": "Thìn",
+     "type": "lục hại",
+     "polarity": "hung",
+     "narrative": "Mão lục hại với Thìn."
+    }
+   ],
+   "has_dao_hoa_in_chart": false,
+   "dao_hoa_chi": "Tý"
+  },
+  "partner_star": {
+   "gender": "nữ",
+   "main_star": "Chính Quan",
+   "secondary_star": "Thất Sát",
+   "visible_positions": [],
+   "hidden_positions": [
+    "Ất tàng trong chi tháng Mão (thất sát)",
+    "Ất tàng trong chi ngày Mão (thất sát)",
+    "Ất tàng trong chi giờ Thìn (thất sát)"
+   ],
+   "total_count": 3,
+   "ten": "quan sát (sao chồng)",
+   "loi_sach": "Chính quan hoặc thất sát là chồng, chi ngày là sao chồng.",
+   "trang": 464,
+   "narrative": "Sách viết: «Chính quan hoặc thất sát là chồng, chi ngày là sao chồng.» (tr. 464). Lộ trên can: không có. Tàng trong chi: Ất tàng trong chi tháng Mão (thất sát); Ất tàng trong chi ngày Mão (thất sát); Ất tàng trong chi giờ Thìn (thất sát)."
+  },
+  "loi_sach": [
+   {
+    "ma": "hn_dao_hoa_ngay",
+    "loai": "khen",
+    "cau": "Nhật đóng ở đào hoa là vợ chồng đều đẹp, phong lưu, tài nghệ.",
+    "trang": 467,
+    "vi_sao": "Chi ngày Mão là đào hoa của lá này.",
+    "ty_le": 8.7,
+    "chia_nhom": false,
+    "rong": false,
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 467",
+    "name": "Sách khen (tr. 467)",
+    "narrative": "«Nhật đóng ở đào hoa là vợ chồng đều đẹp, phong lưu, tài nghệ.» Chi ngày Mão là đào hoa của lá này. Khoảng 8,7% lá số có dấu hiệu này."
+   },
+   {
+    "ma": "hn_sat_ngay",
+    "loai": "dan",
+    "cau": "Thất sát đóng ở trụ ngày thì vợ chồng bất hoà, không chia tay nhau sẽ gặp điều xấu.",
+    "trang": 471,
+    "vi_sao": "Chi ngày Mão có bản khí Ất, là thất sát của can ngày Kỷ.",
+    "ty_le": 15.4,
+    "chia_nhom": false,
+    "rong": false,
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 471",
+    "name": "Sách dặn dè chừng (tr. 471)",
+    "narrative": "«Thất sát đóng ở trụ ngày thì vợ chồng bất hoà, không chia tay nhau sẽ gặp điều xấu.» Chi ngày Mão có bản khí Ất, là thất sát của can ngày Kỷ. Khoảng 15% lá số có dấu hiệu này."
+   },
+   {
+    "ma": "hn_thuong_quan",
+    "loai": "dan",
+    "cau": "Nam gặp thương quan là có hai lần kết hôn, nữ gặp thương quan là có tái giá.",
+    "trang": 470,
+    "vi_sao": "Thương quan lộ trên can: can năm Canh (thương quan).",
+    "ty_le": 27.2,
+    "chia_nhom": false,
+    "rong": false,
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 470",
+    "name": "Sách dặn dè chừng (tr. 470)",
+    "narrative": "«Nam gặp thương quan là có hai lần kết hôn, nữ gặp thương quan là có tái giá.» Thương quan lộ trên can: can năm Canh (thương quan). Khoảng 27% lá số có dấu hiệu này."
+   },
+   {
+    "ma": "hn_nu_sao_chong_ngay_dung",
+    "loai": "khen",
+    "cau": "Sao chồng đóng ở ngày làm dụng thần, chủ về chồng đại quý, vợ chồng hòa thuận.",
+    "trang": 464,
+    "vi_sao": "Chi ngày Mão có bản khí Ất, là thất sát của can ngày Kỷ. Dụng thần của lá cũng là hành mộc.",
+    "ty_le": 6.1,
+    "chia_nhom": false,
+    "rong": false,
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 464",
+    "name": "Sách khen (tr. 464)",
+    "narrative": "«Sao chồng đóng ở ngày làm dụng thần, chủ về chồng đại quý, vợ chồng hòa thuận.» Chi ngày Mão có bản khí Ất, là thất sát của can ngày Kỷ. Dụng thần của lá cũng là hành mộc. Khoảng 6,1% lá số có dấu hiệu này."
+   },
+   {
+    "ma": "hn_nu_nam_tu_chinh",
+    "loai": "ta",
+    "cau": "Mệnh nữ sinh vào tý, ngọ, mão, dậu thì lấy chồng tý, ngọ, mão dậu là tốt.",
+    "trang": 465,
+    "vi_sao": "Chi năm sinh của lá này là Ngọ.",
+    "ty_le": 33.9,
+    "chia_nhom": false,
+    "rong": false,
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 465",
+    "name": "Sách mô tả (tr. 465)",
+    "narrative": "«Mệnh nữ sinh vào tý, ngọ, mão, dậu thì lấy chồng tý, ngọ, mão dậu là tốt.» Chi năm sinh của lá này là Ngọ. Khoảng 34% lá số có dấu hiệu này."
+   }
+  ],
+  "loi_sach_rong": [
+   {
+    "ma": "hn_ti_kiep",
+    "loai": "dan",
+    "cau": "Nam gặp tỉ kiếp tất sẽ tranh vợ, nữ gặp tỉ kiếp tất sẽ tranh chồng.",
+    "trang": 471,
+    "vi_sao": "Tỉ kiếp lộ trên can: can tháng Kỷ (tỷ kiên), can giờ Mậu (kiếp tài).",
+    "ty_le": 48.4,
+    "chia_nhom": false,
+    "rong": true,
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 471",
+    "name": "Sách dặn dè chừng (tr. 471)",
+    "narrative": "«Nam gặp tỉ kiếp tất sẽ tranh vợ, nữ gặp tỉ kiếp tất sẽ tranh chồng.» Tỉ kiếp lộ trên can: can tháng Kỷ (tỷ kiên), can giờ Mậu (kiếp tài). Khoảng 48% lá số có dấu hiệu này."
+   },
+   {
+    "ma": "hn_nu_quan_sat_dung",
+    "loai": "khen",
+    "cau": "Quan, sát vượng làm dụng thần là chủ về chồng phú quý.",
+    "trang": 466,
+    "vi_sao": "Dụng thần của lá là hành mộc, tức hành quan sát (83 độ).",
+    "ty_le": 36.0,
+    "chia_nhom": false,
+    "rong": true,
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 466",
+    "name": "Sách khen (tr. 466)",
+    "narrative": "«Quan, sát vượng làm dụng thần là chủ về chồng phú quý.» Dụng thần của lá là hành mộc, tức hành quan sát (83 độ). Khoảng 36% lá số có dấu hiệu này."
+   }
+  ],
+  "warnings": [
+   {
+    "name": "Sách dặn (tr. 471)",
+    "polarity": "cẩn trọng",
+    "narrative": "«Thất sát đóng ở trụ ngày thì vợ chồng bất hoà, không chia tay nhau sẽ gặp điều xấu.» Chi ngày Mão có bản khí Ất, là thất sát của can ngày Kỷ.",
+    "ma": "hn_sat_ngay",
+    "trang": 471
+   },
+   {
+    "name": "Sách dặn (tr. 470)",
+    "polarity": "cẩn trọng",
+    "narrative": "«Nam gặp thương quan là có hai lần kết hôn, nữ gặp thương quan là có tái giá.» Thương quan lộ trên can: can năm Canh (thương quan).",
+    "ma": "hn_thuong_quan",
+    "trang": 470
+   }
+  ],
+  "special_stars": {
+   "Quả Tú": {
+    "polarity": "dữ",
+    "pillar": "hour",
+    "pillar_vi": "giờ",
+    "description": "Cô thần, quả tú «chủ về nam nữ hôn nhân không thuận». Sách cũng ghi: «nếu trong Tứ trụ phối hợp được tốt, còn có quý thần tương phù thì không đến nỗi nguy hại».",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 318–319"
+   },
+   "Đào Hoa": {
+    "polarity": "trung tính",
+    "pillar": "day",
+    "pillar_vi": "ngày",
+    "description": "«Phàm người hàm trì thì khéo tay, phong lưu, đẹp, tính nóng nhưng giỏi nhiều nghề». «Vì vậy không nên nói hàm trì là điềm xấu của nam nữ.»",
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 324–325"
+   }
+  },
+  "timing_suggestions": {
+   "partner_element": "mộc",
+   "favorable_cycles": [],
+   "loi_sach": "",
+   "trang": null,
+   "narrative": "Chương 15 không có câu nào nói về vận cưới hỏi của mệnh nữ theo kiểu xét được bằng phép tính; sách chỉ có «Bảng chọn năm phối hôn» (tr. 487–494)."
+  },
+  "overall": {
+   "label": "trung bình",
+   "score": 0,
+   "so_khen": 2,
+   "so_dan": 2,
+   "so_ta": 1,
+   "narrative": "Trong các câu của chương 15 mà máy xét được, lá này khớp 2 câu sách khen, 2 câu sách dặn dè chừng và 1 câu mô tả. Đây là phép đếm, không phải lời kết luận về hôn nhân."
+  },
+  "cho_sach_lech": [
+   {
+    "trang": 463,
+    "ban_in": "Kiếp tài của nam là vợ, chi ngày là sao vợ",
+    "nen_doc": "Thê tài của nam là vợ…",
+    "ly_do": "Các câu kế tiếp trong cùng trang đều lấy tài làm vợ («Tài tinh đóng ở ngày là vợ đảm đang»), và tr. 83 ghi tài «đại biểu cho… vợ». Hai câu mở đầu bằng «Kiếp tài» ở tr. 463 vì vậy không đưa vào sổ."
+   }
+  ],
+  "closing": "Các câu trên là dấu hiệu sách ghi lại, mỗi câu chỉ nhìn một góc của lá; sách cũng dặn phải xét cả lá rồi mới luận. Hôn nhân còn là việc hai người cùng làm, lá số của một người không nói hết được."
+ },
+ "su_nghiep": {
+  "method_id": "bat_tu_su_nghiep_v2",
+  "source_ref": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»: ngành nghề theo ngũ hành tr. 26, mười thần tr. 83–88, chương 19 «Quan vận» tr. 531–545, câu về vận tr. 382.",
+  "paradigm_guard": "Mục này không đoán sẽ thành công nghề nào, lên chức năm nào. Máy tra nghề và phương theo hành của dụng thần như cách sách làm trong các ví dụ, kê mười thần lộ trên can cùng việc sách nói chúng đại biểu, rồi chép ra những câu của chương «Quan vận» có điều kiện khớp với lá. Câu trong ngoặc «» là lời sách.",
+  "cach_cuc_summary": {
+   "name": "Thất Sát cách (七殺格)",
+   "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 362",
+   "narrative": "Lá thuộc Thất Sát cách (七殺格) (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 362). Sách không gắn từng cách với một nghề; nghề được tra theo hành của dụng thần, như bên dưới."
+  },
+  "recommendations": {
+   "by_dung_than": {
+    "vai": "dụng thần",
+    "element": "mộc",
+    "loi_sach": "Thuộc mộc. Hợp với phương Đông. Có thể làm nghề mộc, nghề giấy, nghề trồng cây, trồng hoa, chăm sóc cây non hay các phẩm vật tế lễ, hương liệu hoặc các nghề kinh doanh về các mặt hàng đó.",
+    "trang": 26,
+    "nghe_nghiep": [
+     "nghề mộc",
+     "nghề giấy",
+     "trồng cây, trồng hoa",
+     "chăm sóc cây non",
+     "phẩm vật tế lễ",
+     "hương liệu"
+    ],
+    "phuong_vi": "Đông",
+    "name": "Dụng thần: hành mộc",
+    "narrative": "Sách viết: «Thuộc mộc. Hợp với phương Đông. Có thể làm nghề mộc, nghề giấy, nghề trồng cây, trồng hoa, chăm sóc cây non hay các phẩm vật tế lễ, hương liệu hoặc các nghề kinh doanh về các mặt hàng đó.» (tr. 26)."
+   },
+   "by_hy_than": {
+    "vai": "hỉ thần",
+    "element": "thủy",
+    "loi_sach": "Thuộc thủy. Hợp với phương Bắc. Có thể theo các nghề hàng hải, buôn bán những dung dịch không cháy, nước đá, các loại cá, thủy sản, thủy lợi, những đồ ướp lạnh, đánh lưới, chỗ nước chảy, cảng vịnh, bể bơi, ao hồ, bể tắm.",
+    "trang": 26,
+    "nghe_nghiep": [
+     "hàng hải",
+     "nước đá, đồ ướp lạnh",
+     "cá, thủy sản",
+     "thủy lợi",
+     "cảng vịnh",
+     "bể bơi, ao hồ"
+    ],
+    "phuong_vi": "Bắc",
+    "name": "Hỉ thần: hành thủy",
+    "narrative": "Sách viết: «Thuộc thủy. Hợp với phương Bắc. Có thể theo các nghề hàng hải, buôn bán những dung dịch không cháy, nước đá, các loại cá, thủy sản, thủy lợi, những đồ ướp lạnh, đánh lưới, chỗ nước chảy, cảng vịnh, bể bơi, ao hồ, bể tắm.» (tr. 26)."
+   },
+   "narrative": "Trong các ví dụ luận trọn lá (chương 23), sách lấy hành của dụng thần rồi tra nghề và phương của hành ấy ở tr. 26."
+  },
+  "nghe_theo_hanh": [
+   {
+    "vai": "dụng thần",
+    "element": "mộc",
+    "loi_sach": "Thuộc mộc. Hợp với phương Đông. Có thể làm nghề mộc, nghề giấy, nghề trồng cây, trồng hoa, chăm sóc cây non hay các phẩm vật tế lễ, hương liệu hoặc các nghề kinh doanh về các mặt hàng đó.",
+    "trang": 26,
+    "nghe_nghiep": [
+     "nghề mộc",
+     "nghề giấy",
+     "trồng cây, trồng hoa",
+     "chăm sóc cây non",
+     "phẩm vật tế lễ",
+     "hương liệu"
+    ],
+    "phuong_vi": "Đông",
+    "name": "Dụng thần: hành mộc",
+    "narrative": "Sách viết: «Thuộc mộc. Hợp với phương Đông. Có thể làm nghề mộc, nghề giấy, nghề trồng cây, trồng hoa, chăm sóc cây non hay các phẩm vật tế lễ, hương liệu hoặc các nghề kinh doanh về các mặt hàng đó.» (tr. 26)."
+   },
+   {
+    "vai": "hỉ thần",
+    "element": "thủy",
+    "loi_sach": "Thuộc thủy. Hợp với phương Bắc. Có thể theo các nghề hàng hải, buôn bán những dung dịch không cháy, nước đá, các loại cá, thủy sản, thủy lợi, những đồ ướp lạnh, đánh lưới, chỗ nước chảy, cảng vịnh, bể bơi, ao hồ, bể tắm.",
+    "trang": 26,
+    "nghe_nghiep": [
+     "hàng hải",
+     "nước đá, đồ ướp lạnh",
+     "cá, thủy sản",
+     "thủy lợi",
+     "cảng vịnh",
+     "bể bơi, ao hồ"
+    ],
+    "phuong_vi": "Bắc",
+    "name": "Hỉ thần: hành thủy",
+    "narrative": "Sách viết: «Thuộc thủy. Hợp với phương Bắc. Có thể theo các nghề hàng hải, buôn bán những dung dịch không cháy, nước đá, các loại cá, thủy sản, thủy lợi, những đồ ướp lạnh, đánh lưới, chỗ nước chảy, cảng vịnh, bể bơi, ao hồ, bể tắm.» (tr. 26)."
+   }
+  ],
+  "avoid": {
+   "from_ky_than": {
+    "vai": "kỵ thần",
+    "element": "kim",
+    "loi_sach": "Thuộc kim. Hợp với phương Tây. Có thể theo đuổi các nghề hoặc kinh doanh có liên quan với vật liệu kim loại, tính cách cứng rắn, quyết đoán, biết võ thuật, giám định, là quan thanh liêm, tổng quản; làm các nghề về ô tô, giao thông, kim hoàn, công trình, trồng cây; khai thác mỏ, khai thác gỗ, nghề về cơ khí.",
+    "trang": 26,
+    "nghe_nghiep": [
+     "vật liệu kim loại",
+     "võ thuật",
+     "giám định",
+     "ô tô, giao thông",
+     "kim hoàn",
+     "công trình",
+     "khai thác mỏ",
+     "khai thác gỗ",
+     "cơ khí"
+    ],
+    "phuong_vi": "Tây",
+    "name": "Kỵ thần: hành kim",
+    "narrative": "Sách viết: «Thuộc kim. Hợp với phương Tây. Có thể theo đuổi các nghề hoặc kinh doanh có liên quan với vật liệu kim loại, tính cách cứng rắn, quyết đoán, biết võ thuật, giám định, là quan thanh liêm, tổng quản; làm các nghề về ô tô, giao thông, kim hoàn, công trình, trồng cây; khai thác mỏ, khai thác gỗ, nghề về cơ khí.» (tr. 26)."
+   },
+   "narrative": "Kỵ thần của lá là hành kim. Sách xếp các nghề sau vào hành này: «Thuộc kim. Hợp với phương Tây. Có thể theo đuổi các nghề hoặc kinh doanh có liên quan với vật liệu kim loại, tính cách cứng rắn, quyết đoán, biết võ thuật, giám định, là quan thanh liêm, tổng quản; làm các nghề về ô tô, giao thông, kim hoàn, công trình, trồng cây; khai thác mỏ, khai thác gỗ, nghề về cơ khí.» (tr. 26). Sách không cấm các nghề ấy; đây chỉ là hành mà lá đã có thừa."
+  },
+  "dominant_thap_than_styles": [
+   {
+    "name": "Kiếp Tài",
+    "positions": [
+     "can giờ Mậu"
+    ],
+    "dai_bieu": "Đại biểu cho tay chân cấp dưới, bạn bè, v.v...",
+    "trang": 88,
+    "narrative": "Lộ ở can giờ Mậu. Sách kê các việc thần này đại biểu: «Đại biểu cho tay chân cấp dưới, bạn bè, v.v...» (tr. 88)."
+   },
+   {
+    "name": "Thương Quan",
+    "positions": [
+     "can năm Canh"
+    ],
+    "dai_bieu": "Không lợi cho người nhà, cho chồng, bị mất chức, bỏ học, thôi học, mất quyền, mất ngôi, không trúng tuyển, không thi đỗ.",
+    "trang": 88,
+    "narrative": "Lộ ở can năm Canh. Sách kê các việc thần này đại biểu: «Không lợi cho người nhà, cho chồng, bị mất chức, bỏ học, thôi học, mất quyền, mất ngôi, không trúng tuyển, không thi đỗ.» (tr. 88)."
+   },
+   {
+    "name": "Tỷ Kiên",
+    "positions": [
+     "can tháng Kỷ"
+    ],
+    "dai_bieu": "Đại biểu cho tay chân cấp dưới, bạn bè, đồng nghiệp, cùng phe phái, tranh lợi đoạt tài",
+    "trang": 88,
+    "narrative": "Lộ ở can tháng Kỷ. Sách kê các việc thần này đại biểu: «Đại biểu cho tay chân cấp dưới, bạn bè, đồng nghiệp, cùng phe phái, tranh lợi đoạt tài» (tr. 88)."
+   }
+  ],
+  "loi_dan_muoi_than": "«Các thiên can thấu ra mười thần, trong dự đoán còn được hiểu là thiên tính lộ ra giống như các tính chất của ngũ hành, đại biểu cho tính tình của con người.» (tr. 85)",
+  "loi_sach": [
+   {
+    "ma": "qv_thang_sat_than_manh",
+    "loai": "khen",
+    "cau": "Trụ tháng có thất sát, nhật nguyên mạnh là bậc tướng.",
+    "trang": 533,
+    "vi_sao": "Nhật chủ vượng; thất sát ở bản khí chi tháng Mão.",
+    "ty_le": 8.4,
+    "chia_nhom": false,
+    "rong": false,
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 533",
+    "name": "Sách khen (tr. 533)",
+    "narrative": "«Trụ tháng có thất sát, nhật nguyên mạnh là bậc tướng.» Nhật chủ vượng; thất sát ở bản khí chi tháng Mão. Khoảng 8,4% lá số có dấu hiệu này."
+   }
+  ],
+  "loi_sach_rong": [],
+  "tom_dem": {
+   "so_khen": 1,
+   "so_dan": 0,
+   "so_ta": 0,
+   "so_cau_trong_so": 12,
+   "narrative": "Sổ có 12 câu của chương 19 «Quan vận» mà máy xét được. Lá này khớp 1 câu sách khen, 0 câu sách dặn dè chừng và 0 câu mô tả. Đây là phép đếm, không phải lời kết luận."
+  },
+  "timing_by_dai_van": [
+   {
+    "cycle_index": 1,
+    "stem": "Mậu",
+    "branch": "Dần",
+    "start_age": 3,
+    "end_age": 12,
+    "stem_element": "thổ",
+    "branch_element": "mộc",
+    "la_van_xet": true,
+    "trung_dung": true,
+    "trung_hi": false,
+    "trung_ky": false,
+    "reasons": [
+     "chi thuộc hành dụng thần (mộc)",
+     "chi thuộc hành quan sát (mộc)"
+    ]
+   },
+   {
+    "cycle_index": 2,
+    "stem": "Đinh",
+    "branch": "Sửu",
+    "start_age": 13,
+    "end_age": 22,
+    "stem_element": "hỏa",
+    "branch_element": "thổ",
+    "la_van_xet": false,
+    "trung_dung": false,
+    "trung_hi": false,
+    "trung_ky": false,
+    "reasons": []
+   },
+   {
+    "cycle_index": 3,
+    "stem": "Bính",
+    "branch": "Tý",
+    "start_age": 23,
+    "end_age": 32,
+    "stem_element": "hỏa",
+    "branch_element": "thủy",
+    "la_van_xet": false,
+    "trung_dung": false,
+    "trung_hi": true,
+    "trung_ky": false,
+    "reasons": [
+     "chi thuộc hành hỉ thần (thủy)"
+    ]
+   },
+   {
+    "cycle_index": 4,
+    "stem": "Ất",
+    "branch": "Hợi",
+    "start_age": 33,
+    "end_age": 42,
+    "stem_element": "mộc",
+    "branch_element": "thủy",
+    "la_van_xet": true,
+    "trung_dung": true,
+    "trung_hi": true,
+    "trung_ky": false,
+    "reasons": [
+     "can thuộc hành dụng thần (mộc)",
+     "chi thuộc hành hỉ thần (thủy)",
+     "can thuộc hành quan sát (mộc)"
+    ]
+   },
+   {
+    "cycle_index": 5,
+    "stem": "Giáp",
+    "branch": "Tuất",
+    "start_age": 43,
+    "end_age": 52,
+    "stem_element": "mộc",
+    "branch_element": "thổ",
+    "la_van_xet": true,
+    "trung_dung": true,
+    "trung_hi": false,
+    "trung_ky": false,
+    "reasons": [
+     "can thuộc hành dụng thần (mộc)",
+     "can thuộc hành quan sát (mộc)"
+    ]
+   },
+   {
+    "cycle_index": 6,
+    "stem": "Quý",
+    "branch": "Dậu",
+    "start_age": 53,
+    "end_age": 62,
+    "stem_element": "thủy",
+    "branch_element": "kim",
+    "la_van_xet": false,
+    "trung_dung": false,
+    "trung_hi": true,
+    "trung_ky": true,
+    "reasons": [
+     "can thuộc hành hỉ thần (thủy)",
+     "chi thuộc hành kỵ thần (kim)"
+    ]
+   },
+   {
+    "cycle_index": 7,
+    "stem": "Nhâm",
+    "branch": "Thân",
+    "start_age": 63,
+    "end_age": 72,
+    "stem_element": "thủy",
+    "branch_element": "kim",
+    "la_van_xet": false,
+    "trung_dung": false,
+    "trung_hi": true,
+    "trung_ky": true,
+    "reasons": [
+     "can thuộc hành hỉ thần (thủy)",
+     "chi thuộc hành kỵ thần (kim)"
+    ]
+   },
+   {
+    "cycle_index": 8,
+    "stem": "Tân",
+    "branch": "Mùi",
+    "start_age": 73,
+    "end_age": 82,
+    "stem_element": "kim",
+    "branch_element": "thổ",
+    "la_van_xet": false,
+    "trung_dung": false,
+    "trung_hi": false,
+    "trung_ky": true,
+    "reasons": [
+     "can thuộc hành kỵ thần (kim)"
+    ]
+   }
+  ],
+  "loi_van": {
+   "cau": "Đại vận lưu niên hành đến vận dụng thần thì cuộc đời vinh hoa phú quý mọi việc như ý; hành đến vận kỵ thần thì tai hoạ khó tránh, phải đặc biệt cẩn thận.",
+   "trang": 382,
+   "narrative": "Về vận, sách viết: «Đại vận lưu niên hành đến vận dụng thần thì cuộc đời vinh hoa phú quý mọi việc như ý; hành đến vận kỵ thần thì tai hoạ khó tránh, phải đặc biệt cẩn thận.» (tr. 382). Bảng bên dưới chỉ ghi mỗi đại vận mang hành gì."
+  },
+  "closing": "Sách tra nghề theo hành mà lá đang cần, coi đó là chỗ dễ thuận tay hơn, không coi là nghề duy nhất làm được. Chọn nghề còn tuỳ sức học, hoàn cảnh và điều mình muốn."
+ },
+ "tai_van": {
+  "method_id": "bat_tu_tai_van_v2",
+  "source_ref": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», chương 18 «Tài vận», tr. 519–531; câu về vận tr. 382.",
+  "paradigm_guard": "Mục này không đoán giàu hay nghèo, không hẹn năm nào có tiền. Máy tính tài đứng ở đâu trong lá, nhật chủ có đủ sức với tài không, đại vận nào mang hành tài, rồi chép ra những câu sách có điều kiện khớp với lá. Câu trong ngoặc «» là lời sách; con số phần trăm cho biết bao nhiêu lá số cũng có dấu hiệu ấy.",
+  "tai_map": {
+   "hanh_tai": "thủy",
+   "chinh_tai_positions": [],
+   "thien_tai_positions": [
+    {
+     "position": "hour",
+     "position_vi": "chi giờ",
+     "type": "tang",
+     "stem": "Quý",
+     "branch": "Thìn",
+     "mo_ta": "Quý tàng trong chi giờ Thìn"
+    }
+   ],
+   "total_chinh_tai": 0,
+   "total_thien_tai": 1,
+   "total_count": 1,
+   "narrative": "Can ngày Kỷ thuộc thổ; hành bị nó khắc là thủy, tức tài. Chính tài: không có. Thiên tài: Quý tàng trong chi giờ Thìn."
+  },
+  "dm_tai_balance": {
+   "nhat_chu": "vượng",
+   "ty_le_phe_minh": 50.3,
+   "do_tai": 3.0,
+   "do_ti_kiep": 84.0,
+   "do_an": 21.0,
+   "do_thuc_thuong": 18.0,
+   "do_quan_sat": 82.8,
+   "nhom_nhieu_nhat": "ti_kiep",
+   "narrative": "Theo phép chấm điểm của sách (tr. 331–355), nhật chủ vượng: phe mình (tỉ kiếp và ấn) được 50,3% tổng số độ, mốc là 40%. Tài có 3 độ; tỉ kiếp 84, ấn 21, thực thương 18, quan sát 83."
+  },
+  "loi_sach": [
+   {
+    "ma": "tv_tai_tang",
+    "loai": "khen",
+    "cau": "Tài nên tàng ẩn, tàng thì phong phú hùng hậu. Tài có kho, phát tài thì có thể giữ được.",
+    "trang": 520,
+    "vi_sao": "Tài không lộ trên can, chỉ tàng trong chi giờ.",
+    "ty_le": 47.1,
+    "chia_nhom": true,
+    "rong": false,
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 520",
+    "name": "Sách khen (tr. 520)",
+    "narrative": "«Tài nên tàng ẩn, tàng thì phong phú hùng hậu. Tài có kho, phát tài thì có thể giữ được.» Tài không lộ trên can, chỉ tàng trong chi giờ."
+   },
+   {
+    "ma": "tv_vuong_tai_nhuoc",
+    "loai": "ta",
+    "cau": "Thân vượng, tài nhược, nếu được thực thương sinh tài thì mới giàu.",
+    "trang": 520,
+    "vi_sao": "Nhật chủ vượng, tài là nhóm ít độ nhất (3 độ). Thực thương có 18 độ, lộ ở can năm Canh (thương quan).",
+    "ty_le": 25.0,
+    "chia_nhom": false,
+    "rong": false,
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 520",
+    "name": "Sách mô tả (tr. 520)",
+    "narrative": "«Thân vượng, tài nhược, nếu được thực thương sinh tài thì mới giàu.» Nhật chủ vượng, tài là nhóm ít độ nhất (3 độ). Thực thương có 18 độ, lộ ở can năm Canh (thương quan). Khoảng 25% lá số có dấu hiệu này."
+   },
+   {
+    "ma": "tv_thuong_quan_kiep",
+    "loai": "khen",
+    "cau": "Thương quan gặp kiếp thì sẽ gặp của.",
+    "trang": 521,
+    "vi_sao": "Thương quan và kiếp tài cùng lộ: can năm Canh (thương quan), can giờ Mậu (kiếp tài).",
+    "ty_le": 5.2,
+    "chia_nhom": false,
+    "rong": false,
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 521",
+    "name": "Sách khen (tr. 521)",
+    "narrative": "«Thương quan gặp kiếp thì sẽ gặp của.» Thương quan và kiếp tài cùng lộ: can năm Canh (thương quan), can giờ Mậu (kiếp tài). Khoảng 5,2% lá số có dấu hiệu này."
+   },
+   {
+    "ma": "tv_gio_tai_kho",
+    "loai": "khen",
+    "cau": "Trụ giờ gặp tài kho, hành đến tài vận là cuối đời phát giàu.",
+    "trang": 523,
+    "vi_sao": "Chi giờ Thìn là kho (mộ) của hành thủy, hành tài của can ngày Kỷ. Các đại vận có can hoặc chi thuộc hành thủy: Bính Tý (23–32 tuổi), Ất Hợi (33–42 tuổi), Quý Dậu (53–62 tuổi), Nhâm Thân (63–72 tuổi).",
+    "ty_le": 6.7,
+    "chia_nhom": false,
+    "rong": false,
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 523",
+    "name": "Sách khen (tr. 523)",
+    "narrative": "«Trụ giờ gặp tài kho, hành đến tài vận là cuối đời phát giàu.» Chi giờ Thìn là kho (mộ) của hành thủy, hành tài của can ngày Kỷ. Các đại vận có can hoặc chi thuộc hành thủy: Bính Tý (23–32 tuổi), Ất Hợi (33–42 tuổi), Quý Dậu (53–62 tuổi), Nhâm Thân (63–72 tuổi). Khoảng 6,7% lá số có dấu hiệu này."
+   }
+  ],
+  "loi_sach_rong": [],
+  "tom_dem": {
+   "so_khen": 3,
+   "so_dan": 0,
+   "so_ta": 1,
+   "so_cau_trong_so": 25,
+   "narrative": "Sổ có 25 câu của chương 18 «Tài vận» mà máy xét được. Lá này khớp 3 câu sách khen, 0 câu sách dặn dè chừng và 1 câu mô tả. Đây là phép đếm, không phải lời kết luận."
+  },
+  "dai_van_tai_timing": [
+   {
+    "cycle_index": 1,
+    "stem": "Mậu",
+    "branch": "Dần",
+    "start_age": 3,
+    "end_age": 12,
+    "stem_element": "thổ",
+    "branch_element": "mộc",
+    "la_van_xet": false,
+    "trung_dung": true,
+    "trung_hi": false,
+    "trung_ky": false,
+    "reasons": [
+     "chi thuộc hành dụng thần (mộc)"
+    ]
+   },
+   {
+    "cycle_index": 2,
+    "stem": "Đinh",
+    "branch": "Sửu",
+    "start_age": 13,
+    "end_age": 22,
+    "stem_element": "hỏa",
+    "branch_element": "thổ",
+    "la_van_xet": false,
+    "trung_dung": false,
+    "trung_hi": false,
+    "trung_ky": false,
+    "reasons": []
+   },
+   {
+    "cycle_index": 3,
+    "stem": "Bính",
+    "branch": "Tý",
+    "start_age": 23,
+    "end_age": 32,
+    "stem_element": "hỏa",
+    "branch_element": "thủy",
+    "la_van_xet": true,
+    "trung_dung": false,
+    "trung_hi": true,
+    "trung_ky": false,
+    "reasons": [
+     "chi thuộc hành hỉ thần (thủy)",
+     "chi thuộc hành tài (thủy)"
+    ]
+   },
+   {
+    "cycle_index": 4,
+    "stem": "Ất",
+    "branch": "Hợi",
+    "start_age": 33,
+    "end_age": 42,
+    "stem_element": "mộc",
+    "branch_element": "thủy",
+    "la_van_xet": true,
+    "trung_dung": true,
+    "trung_hi": true,
+    "trung_ky": false,
+    "reasons": [
+     "can thuộc hành dụng thần (mộc)",
+     "chi thuộc hành hỉ thần (thủy)",
+     "chi thuộc hành tài (thủy)"
+    ]
+   },
+   {
+    "cycle_index": 5,
+    "stem": "Giáp",
+    "branch": "Tuất",
+    "start_age": 43,
+    "end_age": 52,
+    "stem_element": "mộc",
+    "branch_element": "thổ",
+    "la_van_xet": false,
+    "trung_dung": true,
+    "trung_hi": false,
+    "trung_ky": false,
+    "reasons": [
+     "can thuộc hành dụng thần (mộc)"
+    ]
+   },
+   {
+    "cycle_index": 6,
+    "stem": "Quý",
+    "branch": "Dậu",
+    "start_age": 53,
+    "end_age": 62,
+    "stem_element": "thủy",
+    "branch_element": "kim",
+    "la_van_xet": true,
+    "trung_dung": false,
+    "trung_hi": true,
+    "trung_ky": true,
+    "reasons": [
+     "can thuộc hành hỉ thần (thủy)",
+     "chi thuộc hành kỵ thần (kim)",
+     "can thuộc hành tài (thủy)"
+    ]
+   },
+   {
+    "cycle_index": 7,
+    "stem": "Nhâm",
+    "branch": "Thân",
+    "start_age": 63,
+    "end_age": 72,
+    "stem_element": "thủy",
+    "branch_element": "kim",
+    "la_van_xet": true,
+    "trung_dung": false,
+    "trung_hi": true,
+    "trung_ky": true,
+    "reasons": [
+     "can thuộc hành hỉ thần (thủy)",
+     "chi thuộc hành kỵ thần (kim)",
+     "can thuộc hành tài (thủy)"
+    ]
+   },
+   {
+    "cycle_index": 8,
+    "stem": "Tân",
+    "branch": "Mùi",
+    "start_age": 73,
+    "end_age": 82,
+    "stem_element": "kim",
+    "branch_element": "thổ",
+    "la_van_xet": false,
+    "trung_dung": false,
+    "trung_hi": false,
+    "trung_ky": true,
+    "reasons": [
+     "can thuộc hành kỵ thần (kim)"
+    ]
+   }
+  ],
+  "loi_van": {
+   "cau": "Đại vận lưu niên hành đến vận dụng thần thì cuộc đời vinh hoa phú quý mọi việc như ý; hành đến vận kỵ thần thì tai hoạ khó tránh, phải đặc biệt cẩn thận.",
+   "trang": 382,
+   "narrative": "Về vận, sách viết: «Đại vận lưu niên hành đến vận dụng thần thì cuộc đời vinh hoa phú quý mọi việc như ý; hành đến vận kỵ thần thì tai hoạ khó tránh, phải đặc biệt cẩn thận.» (tr. 382). Bảng bên dưới chỉ ghi mỗi đại vận mang hành gì; sách còn dặn can quản năm năm đầu, chi quản năm năm sau (tr. 284)."
+  },
+  "closing": "Tài trong lá số là một thế cân bằng giữa mình và của: sách bàn thân có đủ sức giữ tài hay không, chứ không cho con số. Làm ra và giữ được bao nhiêu còn do việc mình làm."
+ },
+ "suc_khoe": {
+  "method_id": "bat_tu_suc_khoe_v2",
+  "source_ref": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»: ngũ hành ứng với tạng phủ tr. 27, chương 21 «Bệnh tật, tai hoạ» tr. 557–561.",
+  "paradigm_guard": "Mục này không chẩn bệnh và không đoán sẽ mắc bệnh gì. Máy chỉ ra hành nào trong lá nhiều nhất, ít nhất theo phép chấm điểm của sách, rồi chép câu sách nói hành ấy ứng với tạng phủ nào. Có triệu chứng thì đi khám; lá số không thay cho thầy thuốc.",
+  "ngu_hanh_table": [
+   {
+    "element": "mộc",
+    "do": 82.8,
+    "ty_le": 39.7,
+    "tang": "gan và mật",
+    "loi_sach": "Mộc: Tương ứng với gan và mật, gân cốt và tứ chi.",
+    "vai": ""
+   },
+   {
+    "element": "hỏa",
+    "do": 21.0,
+    "ty_le": 10.1,
+    "tang": "tim và ruột non",
+    "loi_sach": "Hỏa: Tương ứng với các tạng phủ tim và ruột non. Thuộc mạch máu và các hệ thống tuần hoàn.",
+    "vai": ""
+   },
+   {
+    "element": "thổ",
+    "do": 84.0,
+    "ty_le": 40.2,
+    "tang": "lá lách và dạ dày",
+    "loi_sach": "Thổ: Tương ứng với lá lách và dạ dày. Thuộc ruột và cả hệ thống tiêu hóa.",
+    "vai": "nhiều nhất"
+   },
+   {
+    "element": "kim",
+    "do": 18.0,
+    "ty_le": 8.6,
+    "tang": "phổi và ruột già",
+    "loi_sach": "Kim: Tương ứng với phổi và ruột già. Thuộc khí quản và cả hệ thống hô hấp.",
+    "vai": ""
+   },
+   {
+    "element": "thủy",
+    "do": 3.0,
+    "ty_le": 1.4,
+    "tang": "thận và bàng quang",
+    "loi_sach": "Thủy: Tương ứng với thận và bàng quang. Thuộc não và hệ thống tiết niệu.",
+    "vai": "ít nhất"
+   }
+  ],
+  "imbalance": {
+   "excess": [
+    "thổ"
+   ],
+   "deficient": [
+    "thủy"
+   ],
+   "narrative": "Số độ từng hành theo phép chấm điểm (tr. 331–355): mộc 83, hỏa 21, thổ 84, kim 18, thủy 3. Nhiều nhất là thổ, ít nhất là thủy. Sách nói một hành «quá vượng hay quá suy» thì dễ bệnh ở tạng phủ ứng với hành ấy (tr. 27); sách không cho mốc bao nhiêu độ là «quá», nên máy chỉ nêu hai hành đứng đầu và đứng cuối."
+  },
+  "tang_phu_warnings": [
+   {
+    "element": "thổ",
+    "kieu": "nhiều nhất",
+    "tang": "lá lách và dạ dày",
+    "trang": 27,
+    "loi_sach": "Thổ quá vượng hay quá suy dễ mắc các bệnh lá lách, dạ dày, sườn, vùng bụng, lưng, ngực, phổi.",
+    "name": "Hành thổ: nhiều nhất trong lá (84 độ, 40%)",
+    "narrative": "Sách viết: «Thổ: Tương ứng với lá lách và dạ dày. Thuộc ruột và cả hệ thống tiêu hóa. Thổ quá vượng hay quá suy dễ mắc các bệnh lá lách, dạ dày, sườn, vùng bụng, lưng, ngực, phổi.» (tr. 27)."
+   },
+   {
+    "element": "thủy",
+    "kieu": "ít nhất",
+    "tang": "thận và bàng quang",
+    "trang": 27,
+    "loi_sach": "Thủy quá vượng hay quá suy dễ mắc các bệnh về thận, bàng quang, bắp đùi, chân, đầu, gan, tiết niệu, âm hộ, phần thắt lưng, tai, tử cung.",
+    "name": "Hành thủy: ít nhất trong lá (3 độ, 1%)",
+    "narrative": "Sách viết: «Thủy: Tương ứng với thận và bàng quang. Thuộc não và hệ thống tiết niệu. Thủy quá vượng hay quá suy dễ mắc các bệnh về thận, bàng quang, bắp đùi, chân, đầu, gan, tiết niệu, âm hộ, phần thắt lưng, tai, tử cung.» (tr. 27)."
+   }
+  ],
+  "constitution": {
+   "element": "thổ",
+   "tag": "vượng",
+   "primary_tang": "lá lách và dạ dày",
+   "narrative": "Can ngày Kỷ thuộc thổ, nhật chủ vượng. Sách xếp: «Thổ: Tương ứng với lá lách và dạ dày. Thuộc ruột và cả hệ thống tiêu hóa.» (tr. 27)."
+  },
+  "loi_sach": [
+   {
+    "ma": "bt_tho_khac_thuy",
+    "loai": "dan",
+    "cau": "Thổ khắc thuỷ thì các tạng vùng bụng bị bệnh.",
+    "trang": 558,
+    "vi_sao": "Theo phép chấm điểm, thổ là hành nhiều độ nhất (84 độ), thủy là hành ít độ nhất (3 độ), và thổ khắc thủy.",
+    "ty_le": 6.1,
+    "chia_nhom": false,
+    "rong": false,
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 558",
+    "name": "Sách dặn dè chừng (tr. 558)",
+    "narrative": "«Thổ khắc thuỷ thì các tạng vùng bụng bị bệnh.» Theo phép chấm điểm, thổ là hành nhiều độ nhất (84 độ), thủy là hành ít độ nhất (3 độ), và thổ khắc thủy. Khoảng 6,1% lá số có dấu hiệu này."
+   }
+  ],
+  "loi_sach_rong": [],
+  "tom_dem": {
+   "so_khen": 0,
+   "so_dan": 1,
+   "so_ta": 0,
+   "so_cau_trong_so": 13,
+   "narrative": "Sổ có 13 câu của chương 21 «Bệnh tật» mà máy xét được. Lá này khớp 0 câu sách khen, 1 câu sách dặn dè chừng và 0 câu mô tả. Đây là phép đếm, không phải lời kết luận."
+  },
+  "closing": "Sách coi bệnh là chỗ ngũ hành mất cân; biết hành nào lệch thì giữ gìn phần cơ thể ứng với nó. Đây là cách nhìn của sách Tứ Trụ, không phải chẩn đoán y khoa."
+ }
+}

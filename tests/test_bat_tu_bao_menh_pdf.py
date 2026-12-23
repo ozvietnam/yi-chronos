@@ -31,11 +31,13 @@ def test_html_contains_all_sections():
     )
     expected_sections = [
         "Bài luận theo sách của Thiệu Vĩ Hoa",
-        "Lưu Niên",
-        "Hôn Nhân",
-        "Sự Nghiệp",
-        "Tài Vận",
-        "Sức Khỏe",
+        "II. Lưu niên",
+        "III. Hôn nhân",
+        "IV. Sự nghiệp",
+        "V. Tài vận",
+        "VI. Sức khỏe",
+        "Dấu hiệu «năm hạn» sách kê",
+        "Câu của chương «Hôn nhân» khớp với lá",
         "Hà Lạc",
     ]
     for sec in expected_sections:

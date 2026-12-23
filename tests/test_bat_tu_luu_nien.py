@@ -119,7 +119,7 @@ def test_founder_2026_thuan_months(founder_luu_2026):
 
 def test_paradigm_guard_no_predict(founder_luu_2026):
     guard = founder_luu_2026["paradigm_guard"]
-    assert "KHÔNG dự đoán" in guard or "KHÔNG predict" in guard
+    assert "không đoán năm nay được hay mất" in guard
 
 
 def test_no_predict_phrases(founder_luu_2026):

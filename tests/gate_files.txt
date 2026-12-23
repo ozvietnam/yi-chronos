@@ -24,6 +24,7 @@ tests/test_bat_tu_luan_giai.py
 tests/test_bat_tu_luc_than.py
 tests/test_bat_tu_luu_nien.py
 tests/test_bat_tu_refinement.py
+tests/test_bat_tu_so_doi_song.py
 tests/test_bat_tu_suc_khoe.py
 tests/test_bat_tu_tai_van.py
 tests/test_bat_tu_than_sat_theo_sach.py

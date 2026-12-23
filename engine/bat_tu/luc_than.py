@@ -1,326 +1,104 @@
-"""Lục Thân (六親) — family relations analysis from Bát Tự chart.
+"""Lục thân trong lá Tứ Trụ: sách lấy sao nào, cung nào cho từng người thân, và sao ấy đứng ở đâu trong lá.
 
-Lục Thân = 6 quan hệ thân thuộc: Cha + Mẹ + Anh chị em + Vợ/Chồng + Con cái.
-Phân tích qua Thập Thần + vị trí trụ + cường độ.
+Nguồn: Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»: cha mẹ tr. 433, anh chị em và bốn cung tr. 454, vợ tr. 463,
+chồng tr. 464, con cái tr. 501–502.
 
-Paradigm (Iron Rule #4+6): KHÔNG dự đoán "anh sẽ mất cha năm X". Đọc cấu trúc
-khí liên quan đến Lục Thân → mô tả quan hệ + ảnh hưởng hai chiều.
-
-Lục Thân map (cổ điển Tử Bình):
-
-| Quan hệ | Nam | Nữ |
-|---|---|---|
-| Cha | Thiên Tài | Thiên Tài |
-| Mẹ | Chính Ấn | Chính Ấn |
-| Anh chị em | Tỷ Kiên + Kiếp Tài | Tỷ Kiên + Kiếp Tài |
-| Vợ chính | Chính Tài | — |
-| Vợ lẽ / tình cảm thứ | Thiên Tài | — |
-| Chồng | — | Chính Quan |
-| Tình cảm mạnh / kẻ cường | — | Thất Sát |
-| Con trai | Thất Sát | Thực Thần |
-| Con gái | Chính Quan | Thương Quan |
-
-Vị trí trụ (cổ điển):
-- Trụ Năm: tổ tiên + cha mẹ (sơ ấu)
-- Trụ Tháng: cha mẹ (chính) + anh chị em
-- Trụ Ngày: bản thân + vợ/chồng (chi)
-- Trụ Giờ: con cái
-
-Algorithm:
-1. Identify Thập Thần positions cho mỗi Lục Thân category
-2. Strength + Vị trí + interactions
-3. Specific patterns: Cha mất sớm, Mẹ quý hiển, ...
-4. Quan hệ + ảnh hưởng narrative
+Mục này CHỈ kê: sách lấy mười thần nào làm sao của người thân ấy (kèm câu sách), và các sao đó lộ trên can
+nào, tàng trong chi nào của lá. Máy không luận người thân mạnh yếu, thọ yểu, hoà hay khắc: các chương 12–14 và
+16 của sách (cha mẹ, tổ nghiệp, anh chị em, con cái) chưa được chép thành sổ câu có điều kiện như chương hôn
+nhân (`so_doi_song`). Bản trước của tệp này có những lời tự đặt không trang sách nào; đã bỏ.
 """
 
 from __future__ import annotations
 
+from .so_doi_song import SACH, TEN_TRU
 from .thap_than import thap_than_of
 
+METHOD_ID = "bat_tu_luc_than_v2"
+SOURCE_REF = f"{SACH}: cha mẹ tr. 433, anh chị em và bốn cung tr. 454, vợ tr. 463, chồng tr. 464, con cái tr. 501–502."
+PARADIGM_GUARD = (
+    "Mục này không đoán chuyện của người thân. Máy chỉ kê sách lấy sao nào, cung nào cho từng người thân và "
+    "sao ấy đứng ở đâu trong lá. Câu trong ngoặc «» là lời sách."
+)
 
-# ─── Lục Thân mapping (gender-aware) ────────────────────────────────────────
+# (tên, mười thần sách lấy làm sao, câu sách, trang)
+_CHA = ("Cha", ["Thiên Tài"], "Thiên tài là cha, chính ấn là mẹ, trong dự đoán ứng nghiệm rất chuẩn.", 433)
+_ME = ("Mẹ", ["Chính Ấn"], "Thiên tài là cha, chính ấn là mẹ, trong dự đoán ứng nghiệm rất chuẩn.", 433)
+_ANH_EM = ("Anh chị em", ["Tỷ Kiên", "Kiếp Tài"],
+           "có người lấy ngang vai, kiếp tài, kình dương là anh em", 454)
+LUC_THAN_NAM = (
+    _CHA, _ME, _ANH_EM,
+    ("Vợ", ["Chính Tài", "Thiên Tài"], "Tài tinh đóng ở ngày là vợ đảm đang", 463),
+    ("Con", ["Chính Quan", "Thất Sát"],
+     "Quan tinh sinh vượng lại gặp được giờ trường sinh là con cái thông minh tuấn tú.", 501),
+)
+LUC_THAN_NU = (
+    _CHA, _ME, _ANH_EM,
+    ("Chồng", ["Chính Quan", "Thất Sát"], "Chính quan hoặc thất sát là chồng, chi ngày là sao chồng.", 464),
+    ("Con", ["Thực Thần", "Thương Quan"], "Nữ mà thực nhiều, quan ít là chồng suy, con vượng.", 502),
+)
 
-LUC_THAN_MAP_NAM: dict[str, list[str]] = {
-    "Cha": ["Thiên Tài"],
-    "Mẹ": ["Chính Ấn"],
-    "Anh chị em": ["Tỷ Kiên", "Kiếp Tài"],
-    "Vợ chính": ["Chính Tài"],
-    "Vợ lẽ / tình cảm phụ": ["Thiên Tài"],
-    "Con trai": ["Thất Sát"],
-    "Con gái": ["Chính Quan"],
-}
-
-LUC_THAN_MAP_NU: dict[str, list[str]] = {
-    "Cha": ["Thiên Tài"],
-    "Mẹ": ["Chính Ấn"],
-    "Anh chị em": ["Tỷ Kiên", "Kiếp Tài"],
-    "Chồng": ["Chính Quan"],
-    "Tình cảm phụ / kẻ cường": ["Thất Sát"],
-    "Con trai": ["Thực Thần"],
-    "Con gái": ["Thương Quan"],
-}
-
-# Vị trí trụ (theo cổ điển)
-PILLAR_RELATIONS: dict[str, dict] = {
-    "year": {
-        "label": "Trụ Năm",
-        "represents": ["tổ tiên", "cha mẹ (sơ ấu)", "vận 0-15 tuổi"],
-    },
-    "month": {
-        "label": "Trụ Tháng",
-        "represents": ["cha mẹ (chính)", "anh chị em", "vận 16-30 tuổi"],
-    },
-    "day": {
-        "label": "Trụ Ngày",
-        "represents": ["bản thân (can)", "vợ/chồng (chi)", "vận 31-45 tuổi"],
-    },
-    "hour": {
-        "label": "Trụ Giờ",
-        "represents": ["con cái", "hậu vận 46+ tuổi"],
-    },
-}
+LOI_BON_CUNG = ("Căn cứ theo phương pháp cổ: trụ năm là tổ tiên, trụ tháng là cha mẹ, trụ ngày là mình và vợ, "
+                "trụ giờ là con cái.")
+TRANG_BON_CUNG = 454
+LOI_CUNG_ANH_EM = "Trong thực tế ứng dụng, tôi lấy trụ tháng làm cung anh chị em"
+BON_CUNG = {"year": ["tổ tiên"], "month": ["cha mẹ", "anh chị em"], "day": ["mình", "vợ hoặc chồng"], "hour": ["con cái"]}
 
 
-# Tính chất từng Lục Thân (when Thập Thần is present + strong)
-LUC_THAN_TRAITS: dict[str, dict] = {
-    "Cha": {
-        "strong": "Cha là Tài tinh — bố vững vàng, có tài chính, ảnh hưởng tích cực. "
-                  "Khi Thiên Tài vượng + ở Trụ Năm: cha bản thân có khí lực mạnh.",
-        "weak": "Thiên Tài nhược / vắng: ít gắn kết cha hoặc cha không ảnh hưởng lớn. "
-                "Cha có thể mất sớm, đi xa, hoặc tình cảm nhạt.",
-        "afflicted": "Thiên Tài bị khắc (vd Tỷ/Kiếp đoạt) → cha gặp khó khăn, sức khỏe, tài chính.",
-    },
-    "Mẹ": {
-        "strong": "Mẹ là Chính Ấn — mẹ nuôi dưỡng, học vấn từ mẹ, gắn kết tinh thần. "
-                  "Ấn vượng + ở Trụ Tháng: mẹ đóng vai trò chính dìu dắt.",
-        "weak": "Chính Ấn nhược / vắng: ít sinh khí từ mẹ, hoặc mẹ ít ảnh hưởng. "
-                "Có thể mẹ mất sớm, đi xa, hoặc tinh thần xa cách.",
-        "afflicted": "Chính Ấn bị Tài đoạt (Chính Tài khắc Chính Ấn) → "
-                     "Tài → Ấn xung đột: vợ ↔ mẹ khó hòa, hoặc tiền tài làm xa mẹ.",
-    },
-    "Anh chị em": {
-        "strong": "Tỷ Kiên / Kiếp Tài là anh chị em — có người đồng hành cùng vai. "
-                  "Nhiều Tỷ Kiếp: gia đình đông anh chị em, đối tác bạn bè nhiều.",
-        "weak": "Tỷ Kiếp ít / vắng: ít anh chị em hoặc ít gắn kết. Cô độc hơn.",
-        "afflicted": "Kiếp Tài quá mạnh: anh chị em tranh tài, đoạt vợ/chồng, cướp đoạt.",
-    },
-    "Vợ chính": {
-        "strong": "Chính Tài là vợ chính — vợ ổn định, biết chăm nom tài chính. "
-                  "Chính Tài ở Trụ Ngày chi: vợ hợp tính nết bản thân.",
-        "weak": "Chính Tài nhược: hôn nhân muộn, hoặc vợ ít có sức ảnh hưởng. "
-                "nhật chủ nhược + Tài vượng: không gánh nổi → vợ áp đảo.",
-        "afflicted": "Chính Tài bị Kiếp Tài đoạt: vợ bị kẻ khác cướp, hoặc hôn nhân đổ vỡ.",
-    },
-    "Vợ lẽ / tình cảm phụ": {
-        "strong": "Thiên Tài là tình cảm phụ + đào hoa — có sức hút phụ nữ.",
-        "weak": "Thiên Tài nhược: ít tình cảm bên ngoài, hoặc đào hoa nhẹ.",
-        "afflicted": "Thiên Tài + Kiếp Tài: tình cảm phụ vướng bí mật, scandal.",
-    },
-    "Chồng": {
-        "strong": "Chính Quan là chồng — chồng chính danh, có chức tước, đáng tin. "
-                  "Chính Quan ở Trụ Ngày chi: chồng hợp tính nết, gắn kết.",
-        "weak": "Chính Quan nhược: hôn nhân muộn, hoặc chồng ít có sức ảnh hưởng.",
-        "afflicted": "Chính Quan + Thương Quan: 'Thương Quan kiến Quan' → khắc chồng, "
-                     "hôn nhân biến động, ly hôn nguy cơ.",
-    },
-    "Tình cảm phụ / kẻ cường": {
-        "strong": "Thất Sát mạnh: dễ vướng đối tượng cường, áp lực, hấp dẫn nguy hiểm.",
-        "weak": "Thất Sát yếu: tình cảm phụ ít. Nếu thân vượng, Sát cũng không ảnh hưởng nhiều.",
-        "afflicted": "Thất Sát quá mạnh + không có chế hóa: kẻ áp đảo, mối nguy hiểm.",
-    },
-    "Con trai": {
-        "strong": "Con trai ở vị trí Thực Thần (Nữ) / Thất Sát (Nam) tại Trụ Giờ. "
-                  "Nếu mạnh: con trai có tài + sức.",
-        "weak": "Vắng mặt / yếu: ít con trai, hoặc xa cách.",
-        "afflicted": "Bị khắc / hỗn tạp: con trai gặp khó khăn, hoặc quan hệ xa cách.",
-    },
-    "Con gái": {
-        "strong": "Con gái ở vị trí Thương Quan (Nữ) / Chính Quan (Nam). "
-                  "Nếu mạnh: con gái thông minh, có tài năng.",
-        "weak": "Vắng mặt / yếu: ít con gái, hoặc xa cách.",
-        "afflicted": "Bị khắc: con gái gặp khó khăn về sức khỏe / hôn nhân.",
-    },
-}
-
-
-# ─── Helpers ────────────────────────────────────────────────────────────────
-
-
-def _find_thap_than_positions(pillars: dict, day_master: str,
-                                 target_thap_than: list[str]) -> list[dict]:
-    """Tìm tất cả positions của 1 (hoặc nhiều) Thập Thần loại."""
-    out = []
+def _vi_tri(pillars: dict, nc: str, cac_than: list[str]) -> list[dict]:
+    ra = []
     for pos in ("year", "month", "day", "hour"):
         p = pillars[pos]
-        # Visible stem (skip day's own stem)
         if pos != "day":
-            stem_tt = thap_than_of(day_master, p["stem"])
-            if stem_tt in target_thap_than:
-                out.append({
-                    "pillar": pos,
-                    "pillar_vi": p.get("position_vi"),
-                    "type": "visible_stem",
-                    "stem": p["stem"],
-                    "thap_than": stem_tt,
-                })
-        # Hidden stems
+            tt = thap_than_of(nc, p["stem"])
+            if tt in cac_than:
+                ra.append({"pillar": pos, "type": "lo", "stem": p["stem"], "thap_than": tt,
+                           "mo_ta": f"can {TEN_TRU[pos]} {p['stem']} ({tt.lower()})"})
         for hs in p["hidden_stems"]:
-            if hs == day_master and pos == "day":
-                continue
-            tt = thap_than_of(day_master, hs)
-            if tt in target_thap_than:
-                out.append({
-                    "pillar": pos,
-                    "pillar_vi": p.get("position_vi"),
-                    "type": "hidden_stem",
-                    "stem": hs,
-                    "branch": p["branch"],
-                    "thap_than": tt,
-                })
-    return out
-
-
-def _assess_luc_than_strength(positions: list[dict],
-                                 thap_than_dist: dict,
-                                 target_thap_than: list[str]) -> str:
-    """Assess strength: strong / weak / afflicted / absent."""
-    if not positions:
-        return "absent"
-    visible = thap_than_dist.get("visible", {})
-    hidden = thap_than_dist.get("hidden", {})
-    total_count = sum(visible.get(tt, 0) + hidden.get(tt, 0) for tt in target_thap_than)
-    visible_count = sum(visible.get(tt, 0) for tt in target_thap_than)
-    if visible_count >= 1 and total_count >= 2:
-        return "strong"
-    elif total_count >= 1:
-        return "moderate"
-    return "weak"
-
-
-def _detect_afflictions(luc_than_name: str, thap_than_dist: dict,
-                          dm_tag: str) -> list[str]:
-    """Detect specific afflictions cho 1 quan hệ."""
-    visible = thap_than_dist.get("visible", {})
-    hidden = thap_than_dist.get("hidden", {})
-    has = lambda tt: visible.get(tt, 0) + hidden.get(tt, 0) > 0
-    out = []
-    # "Mẹ" Chính Ấn bị Chính Tài đoạt
-    if luc_than_name == "Mẹ" and has("Chính Ấn") and has("Chính Tài"):
-        out.append("Chính Tài đoạt Chính Ấn → Tài ↔ Ấn xung đột: vợ-mẹ khó hòa.")
-    # "Vợ chính" / "Chồng" bị khắc
-    if luc_than_name == "Vợ chính" and has("Chính Tài") and has("Kiếp Tài"):
-        out.append("Kiếp Tài đoạt Chính Tài → vợ bị cản trở / hôn nhân biến động.")
-    if luc_than_name == "Chồng" and has("Chính Quan") and has("Thương Quan"):
-        out.append("Thương Quan kiến Chính Quan → khắc chồng (Nữ), nhất là khi nhật chủ nhược.")
-    # Sát quá mạnh
-    if luc_than_name == "Tình cảm phụ / kẻ cường":
-        sat_count = visible.get("Thất Sát", 0) + hidden.get("Thất Sát", 0)
-        if sat_count >= 2 and not has("Thực Thần") and not has("Chính Ấn") and not has("Thiên Ấn"):
-            out.append("Thất Sát mạnh + không có chế hóa: cần đề phòng quan hệ nguy hiểm.")
-    return out
-
-
-def _analyze_one_relation(name: str, target_thap_than: list[str],
-                            pillars: dict, day_master: str,
-                            thap_than_dist: dict, dm_tag: str) -> dict:
-    """Phân tích 1 quan hệ Lục Thân."""
-    positions = _find_thap_than_positions(pillars, day_master, target_thap_than)
-    strength = _assess_luc_than_strength(positions, thap_than_dist, target_thap_than)
-    afflictions = _detect_afflictions(name, thap_than_dist, dm_tag)
-    traits = LUC_THAN_TRAITS.get(name, {})
-
-    # Compose narrative
-    if strength == "absent":
-        narrative = (
-            f"**{name}** ({', '.join(target_thap_than)}): VẮNG MẶT trong lá số. "
-            f"{traits.get('weak', '')}"
-        )
-    elif strength == "strong":
-        narrative = (
-            f"**{name}** ({', '.join(target_thap_than)}): MẠNH ({len(positions)} vị trí). "
-            f"{traits.get('strong', '')}"
-        )
-    elif strength == "moderate":
-        narrative = (
-            f"**{name}** ({', '.join(target_thap_than)}): TRUNG BÌNH "
-            f"({len(positions)} vị trí, đa số ẩn). {traits.get('strong', '')[:100]}..."
-        )
-    else:
-        narrative = (
-            f"**{name}** ({', '.join(target_thap_than)}): YẾU. {traits.get('weak', '')}"
-        )
-    if afflictions:
-        narrative += f" Cảnh báo: {' | '.join(afflictions)}"
-
-    return {
-        "name": name,
-        "target_thap_than": target_thap_than,
-        "positions": positions,
-        "strength": strength,
-        "afflictions": afflictions,
-        "narrative": narrative,
-    }
-
-
-# ─── Public API ─────────────────────────────────────────────────────────────
-
-
-METHOD_ID = "bat_tu_luc_than_v1"
-SOURCE_REF = "Thiệu Vĩ Hoa Q. 5-6 + Tử Bình Chân Thuyên về Lục Thân."
+            tt = thap_than_of(nc, hs)
+            if tt in cac_than:
+                ra.append({"pillar": pos, "type": "tang", "stem": hs, "branch": p["branch"], "thap_than": tt,
+                           "mo_ta": f"{hs} tàng trong chi {TEN_TRU[pos]} {p['branch']} ({tt.lower()})"})
+    return ra
 
 
 def analyze_luc_than(bat_tu_state: dict) -> dict:
-    """Phân tích Lục Thân chi tiết: Cha + Mẹ + Anh chị em + Vợ/Chồng + Con cái.
-
-    Args:
-        bat_tu_state: Output of `cast_bat_tu(...)`.
-
-    Returns:
-        Dict structured by relation.
-    """
+    """Kê sao và cung của từng người thân theo sách, cùng chỗ đứng của sao ấy trong lá."""
     if "tu_tru" not in bat_tu_state:
         raise ValueError("bat_tu_state must contain 'tu_tru' key")
-
     gender = bat_tu_state.get("gender", "nam")
     pillars = bat_tu_state["tu_tru"]["pillars"]
-    day_master = bat_tu_state["tu_tru"]["day_master"]["stem"]
-    thap_than_dist = bat_tu_state.get("thap_than_distribution", {})
-    dm_tag = bat_tu_state["ngu_hanh"]["day_master_assessment"]["strength_tag"]
-
-    luc_than_map = LUC_THAN_MAP_NAM if gender == "nam" else LUC_THAN_MAP_NU
+    nc = bat_tu_state["tu_tru"]["day_master"]["stem"]
 
     relations = []
-    for name, target_tt in luc_than_map.items():
-        relations.append(_analyze_one_relation(
-            name, target_tt, pillars, day_master, thap_than_dist, dm_tag
-        ))
-
-    # Pillar overview
-    pillar_overview = []
-    for pos, info in PILLAR_RELATIONS.items():
-        p = pillars[pos]
-        pillar_overview.append({
-            "pillar": pos,
-            "label": info["label"],
-            "stem": p["stem"],
-            "branch": p["branch"],
-            "represents": info["represents"],
+    for ten, cac_than, cau, trang in (LUC_THAN_NAM if gender == "nam" else LUC_THAN_NU):
+        vt = _vi_tri(pillars, nc, cac_than)
+        lo = [v for v in vt if v["type"] == "lo"]
+        tinh_trang = "lộ trên can" if lo else "chỉ tàng trong chi" if vt else "không có trong lá"
+        relations.append({
+            "name": ten, "target_thap_than": cac_than, "positions": vt,
+            "so_lo": len(lo), "so_tang": len(vt) - len(lo), "strength": tinh_trang,
+            "afflictions": [],
+            "loi_sach": cau, "trang": trang,
+            "narrative": (
+                f"**{ten}**: sách xét qua {', '.join(t.lower() for t in cac_than)} («{cau}», tr. {trang}). Trong lá: "
+                + ("; ".join(v["mo_ta"] for v in vt) if vt else "không có sao này, cả trên can lẫn trong chi") + "."),
         })
 
     return {
         "method_id": METHOD_ID,
         "source_ref": SOURCE_REF,
-        "paradigm_guard": (
-            "Lục Thân KHÔNG dự đoán \"anh sẽ mất X năm Y\". "
-            "Đọc cấu trúc khí Thập Thần liên quan → mô tả quan hệ + xu hướng ảnh hưởng. "
-            "Quan hệ là dòng chảy động — phụ thuộc thực hành có ý thức của cả 2 bên."
-        ),
+        "paradigm_guard": PARADIGM_GUARD,
         "gender": gender,
-        "pillar_overview": pillar_overview,
+        "loi_bon_cung": {"cau": LOI_BON_CUNG, "trang": TRANG_BON_CUNG, "cau_anh_em": LOI_CUNG_ANH_EM},
+        "pillar_overview": [
+            {"pillar": pos, "label": f"Trụ {TEN_TRU[pos]}", "stem": pillars[pos]["stem"], "branch": pillars[pos]["branch"],
+             "represents": BON_CUNG[pos]} for pos in ("year", "month", "day", "hour")],
         "relations": relations,
+        "chua_doi_chieu": (
+            "Các chương 12–14 và 16 của sách (cha mẹ, tổ nghiệp, anh chị em, con cái; tr. 432–461, 500–515) chưa "
+            "được chép thành sổ câu có điều kiện. Vì vậy mục này chỉ kê vị trí, không luận."),
         "closing": (
-            "Lục Thân (6 thân) cho thấy cấu trúc gia đình tiềm ẩn. "
-            "Nhưng chất lượng quan hệ phụ thuộc CHÚ TÂM + CHĂM SÓC + GIAO TIẾP có ý thức. "
-            "Bát Tự chỉ cho bản đồ — đi đường là do mình."
-        ),
+            f"Sách viết: «{LOI_BON_CUNG}» (tr. {TRANG_BON_CUNG}). Sao và cung cho biết nên nhìn vào đâu trong lá khi "
+            "nghĩ về từng người thân; quan hệ thật thì do người trong cuộc vun đắp."),
     }
