@@ -8,7 +8,7 @@ predict (Iron #4/#6) — mọi prose qua `hermes_guard.paradigm_violations`.
 
 v1 (2026-07-02, "đổ thịt"): mỗi khía cạnh trích TÍN HIỆU RIÊNG từ output thật của
 2 engine con — Bát Tự `analyze_hon_nhan` (cung_phoi/partner_star/special_stars/
-timing_suggestions) + Tử Vi `chiem_phu_the_v4` (56 quy luật Trung Châu có trích trang,
+timing_suggestions) + Tử Vi `quy_luat_phu_the` (56 quy luật Trung Châu có trích trang,
 lưu niên markers, cross-bind Phúc Đức, panorama) + lá số (sao theo cung) + thập thần.
 Thiếu tín hiệu riêng → degrade về hướng TỔNG của engine (v0); vẫn trống → câu
 quote-or-silence NGƯỜI-ĐỌC-ĐƯỢC (không lộ ghi chú dev, không bịa — Iron feedback
@@ -26,7 +26,7 @@ from engine.cross_paradigm._common import (  # primitive liên-phái dùng chung
 
 # Engine con — import ở module level để test monkeypatch được (spec: "mock engine con").
 from engine.bat_tu.hon_nhan import analyze_hon_nhan
-from engine.tu_vi.chiem_phu_the_v4 import chiem_phu_the_v4
+from engine.tu_vi.phu_the import quy_luat_phu_the
 
 # Ma trận 12 khía cạnh (issue #55). lead = phái DẪN luận chính; phái kia cross-check.
 ASPECTS: list[dict] = [
@@ -578,7 +578,7 @@ def luan_hon_nhan_song_phai(*, bat_tu_state: dict, la_so: dict) -> dict[str, Any
     except Exception as e:  # noqa: BLE001 — engine con lỗi không được làm sập orchestrator
         bt_out, _ = None, engine_errors.append(f"bat_tu: {e}")
     try:
-        tv_out = chiem_phu_the_v4(la_so)
+        tv_out = quy_luat_phu_the(la_so)
     except Exception as e:  # noqa: BLE001
         tv_out, _ = None, engine_errors.append(f"tu_vi: {e}")
 

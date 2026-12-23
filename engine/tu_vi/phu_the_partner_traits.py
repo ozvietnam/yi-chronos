@@ -17,7 +17,7 @@ Paradigm gender-aware: nam mệnh xem vợ; nữ mệnh xem chồng.
 from __future__ import annotations
 from typing import Any
 
-from .chiem_phu_the import _find_palace, _stars_at_branch_idx
+from .phu_the import _find_palace, _stars_at_branch_idx
 
 
 # ════════════════════════════════════════════════════════════════

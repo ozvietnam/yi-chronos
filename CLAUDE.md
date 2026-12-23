@@ -137,14 +137,14 @@ Phú Thái Vi: phải kết hợp 2 lớp:
 ### 4 BƯỚC luận giải Tử Vi
 
 1. Lập lá số an sao chính xác (CƠ) — `engine/tu_vi/an_sao.py`
-2. Match cách cục kinh điển từ Phú Thái Vi (545 cách) — `engine/tu_vi/cach_cuc_dict.py` (DICT TRƯỚC, DeepSeek SAU)
+2. Match cách cục theo điều kiện chép từ sách — `engine/tu_vi/cach_cuc_sach.py` (ADR-0015, 0025; bảng 545 tên cũ chỉ còn là dữ liệu)
 3. Xét sinh khắc + biến hóa: Đại Vận đi qua cung → "Chư tinh cát phùng hung dã cát, chư tinh hung phùng cát dã hung"
 4. TÂM (lý chỉ dị minh): luận theo nguyên lý đồng dạng, KHÔNG predict
 
 ### 📚 Detail
 - Journal: `docs/design/tu-vi-tham-nhuan-quyen-1.md` (thâm nhuần 64 trang Q1, 5 insights)
 - Dict: `data/yi_publishing/q1_tuvi/master/cach_cuc_index.json` (545 cách)
-- Engine: `engine/tu_vi/cach_cuc_dict.py` + `concept_dict.py`
+- Engine: `engine/tu_vi/cach_cuc_sach.py` + `concept_dict.py`
 - Wiki: 320 concepts + 545 cách vào `data/yi_wiki/wiki.sqlite3` (corpus `tuvidauso-zh-q1`)
 - Author: Trần Đoàn (author_id=135, tier_in_lineage=1)
 

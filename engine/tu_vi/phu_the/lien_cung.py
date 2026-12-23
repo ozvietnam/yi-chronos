@@ -13,8 +13,8 @@ Doc: docs/design/PLAN-CUNG-PHU-THE-FULL-CROSS.md
 from __future__ import annotations
 from typing import Any
 
-from .chiem_phu_the_v2 import chiem_phu_the_v2, BRANCHES
-from .chiem_phu_the import _find_palace, _stars_at_branch_idx
+from .trong_cung import luat_trong_cung, BRANCHES
+from .nen import _find_palace, _stars_at_branch_idx
 
 
 def _fix(x: int) -> int:
@@ -228,7 +228,7 @@ def _Q14_phuc_duc_combo_canh_bao(la_so: dict) -> dict[str, Any]:
         if combo.issubset(chinh):
             return {
                 "detected": True,
-                "combo": list(combo),
+                "combo": sorted(combo),
                 "paradigm": paradigm,
             }
     return {
@@ -386,7 +386,7 @@ def _Q19_tu_vi_phu_the_tai_da_co_quan(la_so: dict) -> dict[str, Any]:
             "detected": True,
             "is_cat": True,
             "paradigm": (
-                f"✅ Tử Vi tọa Phu Thê có lục cát ({', '.join(luc_cat_present)}) "
+                f"✅ Tử Vi tọa Phu Thê có lục cát ({', '.join(sorted(luc_cat_present))}) "
                 "→ KHÔNG rơi vào 'Tại dã cô quân' — có trợ lực hôn nhân"
             ),
         }
@@ -423,7 +423,7 @@ def _Q20_thai_duong_ham_sinh_dem(la_so: dict) -> dict[str, Any]:
     td_branch = BR[td_idx]
     # Check miếu hãm
     try:
-        from .mieu_vuong_ham import level_at
+        from ..mieu_vuong_ham import level_at
         level = (level_at("Thái Dương", td_branch) or "").lower()
     except Exception:
         level = ""
@@ -989,7 +989,7 @@ def _Q40_phung_phu_khan_tuong(la_so: dict) -> dict[str, Any]:
             "has_ki": has_ki_in_target,
             "paradigm": (
                 f"⚠ '{quy_tac}' — {menh_star} tọa Mệnh + {target_star} "
-                f"({target_palace}) XẤU (có {', '.join(sat_in_target) or 'Hóa Kỵ'}). "
+                f"({target_palace}) XẤU (có {', '.join(sorted(sat_in_target)) or 'Hóa Kỵ'}). "
                 f"Sách Trung Châu Q2 p81: dù {menh_star} bản thân không gặp "
                 f"sát, vẫn bị {target_star} kéo xấu → tham lam ti tiện, "
                 f"không chủ kiến, phản ứng sai lầm."
@@ -1005,7 +1005,7 @@ def _Q40_phung_phu_khan_tuong(la_so: dict) -> dict[str, Any]:
             "cat_in_target": sorted(cat_in_target),
             "paradigm": (
                 f"✅ '{quy_tac}' — {menh_star} tọa Mệnh + {target_star} "
-                f"({target_palace}) TỐT (có cát: {', '.join(cat_in_target)}). "
+                f"({target_palace}) TỐT (có cát: {', '.join(sorted(cat_in_target))}). "
                 f"Sách Trung Châu Q2 p81: hai sao cộng hưởng → quản lý tài "
                 f"chính tốt + công minh trợ giúp tha nhân + uy lực phát huy."
             ),
@@ -1428,11 +1428,11 @@ def _Q103_tu_tham_mao_dau_phu_the(la_so: dict) -> dict[str, Any]:
     if has_tham_hoa_loc:
         vat_chat_factors.append("Tham Lang Hóa Lộc")
     if dao_hoa_dong:
-        duc_tinh_factors.append(f"đào hoa đồng cung ({', '.join(dao_hoa_dong)})")
+        duc_tinh_factors.append(f"đào hoa đồng cung ({', '.join(sorted(dao_hoa_dong))})")
     if dao_hoa_doi:
-        duc_tinh_factors.append(f"đào hoa đối cung Tam Phương hội ({', '.join(dao_hoa_doi)})")
+        duc_tinh_factors.append(f"đào hoa đối cung Tam Phương hội ({', '.join(sorted(dao_hoa_doi))})")
     if xuong_khuc_dong:
-        duc_tinh_factors.append(f"Xương-Khúc đồng cung ({', '.join(xuong_khuc_dong)})")
+        duc_tinh_factors.append(f"Xương-Khúc đồng cung ({', '.join(sorted(xuong_khuc_dong))})")
 
     # Mức độ
     score_vat_chat = len(vat_chat_factors)
@@ -1517,7 +1517,7 @@ def _Q105_liem_that_phuc_duc_hung_tu(la_so: dict) -> dict[str, Any]:
     # 2. Xương-Khúc tại Phúc Đức
     has_xuong_khuc = bool({"Văn Xương", "Văn Khúc"} & phu_tinh)
     if has_xuong_khuc:
-        pos.append(f"Văn Xương/Khúc tại Phúc Đức ({', '.join({'Văn Xương','Văn Khúc'} & phu_tinh)})")
+        pos.append(f"Văn Xương/Khúc tại Phúc Đức ({', '.join(sorted({'Văn Xương','Văn Khúc'} & phu_tinh))})")
     else:
         neg.append("THIẾU Văn Xương/Khúc")
 
@@ -1945,7 +1945,7 @@ def _Q139_thien_di_di_xa_khong_dinh_cu(la_so: dict) -> dict[str, Any]:
     }
 
 
-def chiem_phu_the_v3(la_so: dict) -> dict[str, Any]:
+def luat_lien_cung(la_so: dict) -> dict[str, Any]:
     """Engine v3 — v2 (9 quy luật) + Q10-Q106 (15→26 quy luật).
 
     Q10-Q13: detect Xương-Khúc + Văn Khúc Hóa Kỵ + Địa Không (cấu trúc giáp)
@@ -1954,7 +1954,7 @@ def chiem_phu_the_v3(la_so: dict) -> dict[str, Any]:
 
     Output structure: backward-compat với v2, thêm field `quy_luat_v3`.
     """
-    result = chiem_phu_the_v2(la_so)
+    result = luat_trong_cung(la_so)
 
     # Cross-bind Phúc Đức + Mệnh + Phu Thê + Tử Tức — 12 quy luật
     cross = {

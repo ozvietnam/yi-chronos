@@ -5022,40 +5022,7 @@ def yi_wiki_stats() -> dict:
     return {"status": "ok", "stats": get_store().stats()}
 
 
-# ─── Tử Vi glossary endpoints (tooltip data + on-demand search) ───────────────
-
-_GLOSSARY_CACHE: dict = {}
-_GLOSSARY_MTIME: float = 0.0
-
-
-def _load_glossary() -> dict:
-    """Load + cache glossary JSON (reload if file mtime changes)."""
-    global _GLOSSARY_CACHE, _GLOSSARY_MTIME
-    from pathlib import Path
-    import json as _json
-    p = Path(__file__).resolve().parent.parent / "data/yi_wiki/glossary_tu_vi.json"
-    if not p.exists():
-        return {}
-    mtime = p.stat().st_mtime
-    if not _GLOSSARY_CACHE or mtime != _GLOSSARY_MTIME:
-        with p.open() as f:
-            _GLOSSARY_CACHE = _json.load(f)
-        _GLOSSARY_MTIME = mtime
-    return _GLOSSARY_CACHE
-
-
-@app.get("/api/yi-wiki/glossary/tu-vi")
-def yi_wiki_glossary_tuvi() -> dict:
-    """Trả full glossary Tử Vi (sao + cung + hóa + cách cục) cho frontend tooltip.
-
-    Frontend load 1 lần khi mount TuViLaSoPanel, cache in-memory để hover tooltip.
-    """
-    g = _load_glossary()
-    if not g:
-        return {"status": "error", "message": "Glossary not built. Run scripts/build_glossary_json.py"}
-    return {"status": "ok", "glossary": g}
-
-
+# ─── Tử Vi glossary (tooltip) ───────────────
 @app.get("/api/yi-wiki/glossary/tu-vi-full")
 def yi_wiki_glossary_tuvi_full() -> dict:
     """Glossary Tử Vi FULL từ concept_index wiki (787+ concepts school=tu_vi).
@@ -7866,81 +7833,10 @@ def yi_publishing_phu_thai_vi() -> dict:
         return {"status": "error", "message": str(e)}
 
 
-def _founder_cache_read(kind: str, legacy_filename: str) -> dict:
-    """Read founder cache: new structure first, fall back to legacy path."""
-    _pub_data = PUBLISHING_PROJECT_ROOT / "data" / "yi_publishing"
-    new_p = _pub_data / "analysis_cache" / "_founder" / f"{kind}.json"
-    if new_p.exists():
-        try:
-            return {"status": "ok", **json.loads(new_p.read_text())}
-        except Exception as e:
-            return {"status": "error", "message": str(e)}
-    legacy = _pub_data / "translations" / "tuvidauso-zh" / legacy_filename
-    if not legacy.exists():
-        return {"status": "error", "message": "Not generated yet"}
-    try:
-        return {"status": "ok", **json.loads(legacy.read_text())}
-    except Exception as e:
-        return {"status": "error", "message": str(e)}
-
-
-@app.get("/api/yi-publishing/phu/founder-reading")
-def yi_publishing_phu_founder_reading(request: Request) -> dict:
-    """Return personalized Phú Thái Vi readings for founder chart. Owner-only."""
-    from api.auth import require_owner
-    require_owner(request)
-    return _founder_cache_read("phu_reading", "_phu_reading_founder.json")
-
-
-@app.get("/api/yi-publishing/cach-cuc/founder/{cach_id}")
-def yi_publishing_cach_cuc_founder(cach_id: str, request: Request) -> dict:
-    """Return founder's deep reading for a specific cách cục. Owner-only."""
-    from api.auth import require_owner
-    require_owner(request)
-    p = PUBLISHING_PROJECT_ROOT / "data" / "yi_publishing" / "translations" / "tuvidauso-zh" / f"_cach_{cach_id}_founder.json"
-    if not p.exists():
-        return {"status": "error", "message": f"Cách cục '{cach_id}' chưa có deep reading"}
-    try:
-        return {"status": "ok", **json.loads(p.read_text())}
-    except Exception as e:
-        return {"status": "error", "message": str(e)}
-
-
-@app.get("/api/yi-publishing/anh-deep-analysis")
-def yi_publishing_anh_deep(request: Request) -> dict:
-    """Return anh's deep analysis (cách cục discovery + synastry with wife). Owner-only."""
-    from api.auth import require_owner
-    require_owner(request)
-    return _founder_cache_read("deep_analysis", "_anh_deep_analysis.json")
-
-
 # ─── Serve built Vue webapp (production: SPA fallback) ─────────────────
 # In prod, the Vue dist is built into client/webapp/dist and served by
 # this FastAPI app. /api/* and /figures/* keep their existing handlers.
 from fastapi.responses import FileResponse as _FileResponse
-
-@app.get("/api/yi-publishing/dai-van/founder")
-def yi_publishing_dai_van_founder(request: Request) -> dict:
-    """Return anh's 12 Đại Vận annotations. Owner-only."""
-    from api.auth import require_owner
-    require_owner(request)
-    return _founder_cache_read("dai_van", "_dai_van_founder.json")
-
-
-@app.get("/api/yi-publishing/luu-nien/founder")
-def yi_publishing_luu_nien_founder(request: Request) -> dict:
-    """Return anh's Lưu Niên 2026-2030. Owner-only."""
-    from api.auth import require_owner
-    require_owner(request)
-    return _founder_cache_read("luu_nien", "_luu_nien_founder.json")
-
-
-@app.get("/api/yi-publishing/luu-nguyet-2026/founder")
-def yi_publishing_luu_nguyet_2026_founder(request: Request) -> dict:
-    """Return anh's Lưu Nguyệt 12 tháng âm năm 2026. Owner-only."""
-    from api.auth import require_owner
-    require_owner(request)
-    return _founder_cache_read("luu_nguyet", "_luu_nguyet_2026_founder.json")
 
 
 # ═══════════════════════════════════════════════════════════════════════════

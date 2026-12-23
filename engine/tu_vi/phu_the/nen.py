@@ -16,7 +16,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-_ROOT = Path(__file__).resolve().parent.parent.parent
+_ROOT = Path(__file__).resolve().parents[3]
 # Volume mount /opt/yi-chronos/data shadows data/ in Docker — check embedded first
 _SEED_CANDIDATES = [
     _ROOT / "embedded_data" / "seeds" / "tuvi_cung_phu_the_trung_chau.json",
@@ -267,7 +267,7 @@ def chiem_phu_the(
         if pair_key and pair_key in vi_tri:
             vi_tri_data = vi_tri[pair_key]
             try:
-                from .chiem_phu_the_personalize import personalize_vi_tri_paradigm
+                from .dieu_kien import personalize_vi_tri_paradigm
                 personalized = personalize_vi_tri_paradigm(
                     vi_tri_data, la_so, gender=gender, palace_name="Phu Thê"
                 )

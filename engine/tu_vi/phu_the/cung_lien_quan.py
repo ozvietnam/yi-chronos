@@ -17,7 +17,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
-from .chiem_phu_the import _find_palace, _stars_at_branch_idx
+from .nen import _find_palace, _stars_at_branch_idx
 
 _BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ",
              "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
@@ -139,7 +139,7 @@ def build_cross_reference(
             "thai_duong_thai_am": {td: {...}, ta: {...}, paradigm},
         }
     """
-    from .mieu_vuong_ham import level_at, level_label
+    from ..mieu_vuong_ham import level_at, level_label
 
     out: dict[str, Any] = {}
 
@@ -248,7 +248,7 @@ def build_cross_reference(
 
     # ─── 3. Đại vận hiện tại ─────────────────────────────────
     try:
-        from .dai_van_luu_nien_phu_the import cung_phu_the_dai_van
+        from ..dai_van_luu_nien_phu_the import cung_phu_the_dai_van
         dv_list = cung_phu_the_dai_van(la_so)
         current_age = _compute_current_age(la_so, birth_year=birth_year)
         current_dv = _find_current_dai_van(dv_list, current_age)

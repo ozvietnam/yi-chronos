@@ -358,7 +358,7 @@ import MuoiHaiCung from './MuoiHaiCung.vue'
 import { kemTuHoaPhai, phaiTuHoa, tenPhaiDangChon } from '../composables/useTuHoaPhai.js'
 
 const props = defineProps({
-  // "1988-06-05T23:30" — nếu có thì gọi from-birth, không thì founder-demo
+  // "1988-06-05T23:30"; bỏ trống thì báo chưa có ngày giờ sinh
   birthDatetimeLocal: { type: String, default: null },
   timezone: { type: String, default: 'Asia/Ho_Chi_Minh' },
   gender: { type: String, default: 'nam' },
@@ -734,22 +734,18 @@ async function load() {
   loading.value = true
   error.value = null
   try {
-    let res
-    if (props.birthDatetimeLocal) {
-      res = await fetch('/api/tu-vi/3-layer/from-birth', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: _birthBody(),
-      })
-    } else {
-      res = await fetch('/api/tu-vi/3-layer/founder-demo')
-    }
+    if (!props.birthDatetimeLocal) throw new Error('chưa có ngày giờ sinh. Chọn một hồ sơ có ngày giờ sinh rồi mở lại.')
+    const res = await fetch('/api/tu-vi/3-layer/from-birth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: _birthBody(),
+    })
     const data = await res.json()
     if (cuaLuot !== luot) return
     if (data.detail) throw new Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail))
     result.value = data
     // Bài luận mượt là MẶC ĐỊNH — tự chạy ngay sau khi có lá số
-    if (props.birthDatetimeLocal) { loadNarrative(); loadThienLuong() }
+    loadNarrative(); loadThienLuong()
   } catch (e) {
     if (cuaLuot === luot) error.value = `Lỗi: ${e.message}`
   } finally {

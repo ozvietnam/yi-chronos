@@ -102,6 +102,3 @@ def nhan_xuat_xu(corpus_id: str | None, page: int | None = None) -> str:
         s += f", {cho_trong(corpus_id, page)}"
     return s
 
-
-def la_tru(phai_code: str | None) -> bool:
-    return phai_code in TRU_CHINH

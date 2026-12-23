@@ -309,9 +309,8 @@ print("═" * 60)
 
 # Check engine v3/v4 vẫn import được
 try:
-    from engine.tu_vi import chiem_phu_the_v3, chiem_phu_the_v4
-    check("engine.tu_vi.chiem_phu_the_v3 import OK", True)
-    check("engine.tu_vi.chiem_phu_the_v4 import OK", True)
+    from engine.tu_vi.phu_the import quy_luat_phu_the
+    check("engine.tu_vi.phu_the import OK", True)
 except Exception as e:
     check("engine v3/v4 import", False, str(e))
 

@@ -20,12 +20,9 @@ Built 2026-06-10 Phase C.
 """
 from __future__ import annotations
 
-import sqlite3
-import time
-from pathlib import Path
 from typing import Optional
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Request
+from fastapi import APIRouter, Depends, Request
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field, field_validator
 
@@ -49,34 +46,6 @@ CAST_BUCKET, CAST_LIMIT, CAST_WINDOW = "tuvi_cast", 120, 3600
 
 def cast_throttle(caller: dict = Depends(optional_caller)) -> None:
     rate_limit_caller(caller, bucket=CAST_BUCKET, limit=CAST_LIMIT, window_sec=CAST_WINDOW)
-
-# Phản hồi độ khớp chân dung (cuối mỗi phần: khai vị + từng món chính) — lưu cạnh
-# users. KHÔNG để chung wiki.sqlite3 (đó là content db, ngoài CI). Đây là dữ liệu
-# vận hành theo user (X-User-Id = Firebase UID do AppChat xác thực).
-_PROJECT_ROOT = Path(__file__).resolve().parents[1]
-FEEDBACK_DB = _PROJECT_ROOT / "data/yi_users/tuvi_feedback.sqlite3"
-
-# verdict: mức độ khớp CHÂN DUNG (để soát dữ liệu sinh) — KHÔNG phải "bói đúng/sai".
-VALID_VERDICTS = {"correct", "close", "wrong", "vague"}
-
-
-class LaSoInput(BaseModel):
-    can: str = Field(..., description="Can năm sinh canonical lowercase (vd: mau, giap)")
-    chi: str = Field(..., description="Chi năm sinh canonical (vd: thin, ngo)")
-    menh_palace: str = Field(..., description="Cung Mệnh (chi canonical, vd: ty)")
-    than_palace: str = Field(..., description="Cung Thân (chi canonical)")
-    cuc: str = Field("thuy_nhi_cuc", description="Cục Mệnh canonical")
-    gender: str = Field("M", description="M or F")
-    chinh_tinh_per_palace: dict[str, list[str]] = Field(
-        default_factory=dict,
-        description="Map cung chi → list chính tinh canonical (snake_case)"
-    )
-
-
-@router.post("/3-layer")
-async def render_3_layer_api(la_so: LaSoInput) -> dict:
-    """Render 3-Layer output cho 1 lá số bất kỳ."""
-    return render_3_layer(la_so.dict())
 
 
 class BirthInput(BaseModel):
@@ -542,15 +511,6 @@ async def save_user_feedback(fb: FeedbackInput, request: Request) -> dict:
     return {"ok": True, "id": fid}
 
 
-@router.get("/3-layer/khau-vi")
-async def get_khau_vi(request: Request) -> dict:
-    """Khẩu vị + phản hồi của CHÍNH user (gated self)."""
-    from api.auth import require_user
-    from engine.tu_vi.feedback_store import khau_vi
-    user = require_user(request)
-    return khau_vi(user["user_id"])
-
-
 class HopHonInput(BaseModel):
     birth1: str = Field(..., description="Ngày giờ sinh người 1 (ISO local, vd 1988-06-05T23:30)")
     gender1: str = Field("nam", description="nam | nữ")
@@ -867,31 +827,6 @@ async def so_sanh_duyen(inp: SoSanhInput,
     return await _so_sanh_duyen_core(inp)
 
 
-# 12 cung CHỨC NĂNG — lọc khỏi chinh_tinh_per_palace để KHÔNG đếm trùng (map có cả
-# chi-key 'ty/mao...' lẫn function-key 'menh/tai_bach...').
-_FUNCTION_PALACES = frozenset({
-    "menh", "huynh_de", "phu_the", "tu_tuc", "tai_bach", "tat_ach",
-    "thien_di", "no_boc", "quan_loc", "dien_trach", "phuc_duc", "phu_mau",
-})
-
-
-@router.post("/3-layer/thai-do-so-phan")
-async def thai_do_so_phan_from_birth(birth: BirthInput, request: Request,
-                                     caller: dict = Depends(require_caller)) -> dict:
-    """Hồ sơ THÁI ĐỘ SỐ PHẬN — Phần II 《Tử Vi Tính Được》 (phái tu_vi_dang_son).
-
-    Embedding 14 chính tinh → không-gian-thái-độ (Định-Biến/Thụ-Tác/Nội-Ngoại). Đọc
-    THẾ ĐỨNG vận hành cái tính (đọc đồng dạng), KHÔNG predict (Iron #4/#6/#8).
-    """
-    rate_limit_caller(caller, bucket=_LLM_BUCKET, limit=_LLM_LIMIT, window_sec=_LLM_WINDOW)
-    from engine.tu_vi.thai_do_so_phan import ho_so_thai_do
-    base = await render_from_birth(birth)
-    ls_in = base["la_so_input"]
-    by_function = {k: v for k, v in (ls_in.get("chinh_tinh_per_palace") or {}).items()
-                   if k in _FUNCTION_PALACES}
-    return {"thai_do_so_phan": ho_so_thai_do(by_function), "phai": "tu_vi_dang_son"}
-
-
 @router.get("/danh-muc-sach")
 def danh_muc_sach(request: Request) -> dict:
     """Cuốn này dùng tới đâu: đã đọc, đã tách ý, đã vào bài luận. Đếm thẳng từ kho (ADR-0029). Chỉ chủ hệ thống xem."""
@@ -899,100 +834,3 @@ def danh_muc_sach(request: Request) -> dict:
     require_owner(request)
     from engine.tu_vi.danh_muc import danh_muc
     return danh_muc()
-
-
-@router.get("/3-layer/founder-demo")
-async def founder_demo(request: Request) -> dict:
-    """Lá số founder Mậu Thìn — OWNER-ONLY (dữ liệu cá nhân founder, review 2026-06-21)."""
-    from api.auth import require_owner  # inline → tôn trọng monkeypatch as_owner (như main.py)
-    require_owner(request)
-    la_so = {
-        "can": "mau",
-        "chi": "thin",
-        "menh_palace": "ty",
-        "than_palace": "than",
-        "cuc": "thuy_nhi_cuc",
-        "gender": "M",
-        "chinh_tinh_per_palace": {
-            "ty": ["thien_dong"],
-            "than": ["vu_khuc"],
-            "thin": ["tu_vi"],
-            "hoi": ["thien_co"],
-            "dau": ["thai_am"],
-            "mao": ["thai_duong"],
-            "ngo": ["lien_trinh"],
-            "tuat": ["that_sat"],
-            "dan": ["thien_phu"],
-            "mui": ["thien_luong"],
-            "suu": ["thien_tuong"],
-            "ti": ["pha_quan"],
-        }
-    }
-    return render_3_layer(la_so)
-
-
-# ── Phản hồi độ khớp (cuối mỗi phần luận) ────────────────────────────────────
-
-def _ensure_feedback_table(conn: sqlite3.Connection) -> None:
-    conn.execute("""
-        CREATE TABLE IF NOT EXISTS tuvi_feedback (
-            id          INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id     TEXT,                -- X-User-Id (Firebase UID), nullable
-            person_key  TEXT,                -- hồ sơ mệnh lý (nếu app gửi)
-            section     TEXT NOT NULL,       -- 'khai_vi' | slug món chính
-            verdict     TEXT NOT NULL,       -- correct|close|wrong|vague
-            note        TEXT,
-            model       TEXT,                -- bài luận do model nào sinh (truy vết)
-            created_at  INTEGER NOT NULL
-        )
-    """)
-    conn.execute(
-        "CREATE INDEX IF NOT EXISTS idx_tuvi_feedback_user "
-        "ON tuvi_feedback (user_id, section)"
-    )
-
-
-class FeedbackInput(BaseModel):
-    section: str = Field(..., description="'khai_vi' hoặc slug món chính (vd 'su-nghiep')")
-    verdict: str = Field(..., description="correct | close | wrong | vague")
-    note: Optional[str] = Field(None, description="ghi chú tự do của user (tùy chọn)")
-    person_key: Optional[str] = None
-    model: Optional[str] = Field(None, description="model đã sinh bài (truy vết, tùy chọn)")
-
-
-@router.post("/feedback")
-async def submit_feedback(
-    fb: FeedbackInput,
-    x_user_id: Optional[str] = Header(default=None),
-) -> dict:
-    """Nhận phản hồi độ KHỚP CHÂN DUNG cuối mỗi phần luận (khai vị + món chính).
-
-    Mục đích: (1) đo độ khớp để cải thiện luận giải; (2) cờ NGHI NGỜ DỮ LIỆU SINH
-    khi verdict ∈ {wrong, vague} → AppChat mời user soát lại ngày/giờ sinh (lẫn
-    âm-dương, không nhớ giờ) hoặc chạy quiz tìm giờ. KHÔNG phải "bói đúng/sai".
-    """
-    verdict = (fb.verdict or "").strip().lower()
-    if verdict not in VALID_VERDICTS:
-        raise HTTPException(422, f"verdict không hợp lệ: {fb.verdict!r} (cho phép: {sorted(VALID_VERDICTS)})")
-    if not (fb.section or "").strip():
-        raise HTTPException(422, "thiếu section")
-
-    FEEDBACK_DB.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(FEEDBACK_DB)
-    try:
-        _ensure_feedback_table(conn)
-        conn.execute(
-            "INSERT INTO tuvi_feedback "
-            "(user_id, person_key, section, verdict, note, model, created_at) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (x_user_id, fb.person_key, fb.section.strip(), verdict,
-             fb.note, fb.model, int(time.time())),
-        )
-        conn.commit()
-    finally:
-        conn.close()
-
-    # wrong/vague = tín hiệu dữ liệu sinh có thể sai → AppChat gợi ý soát lại.
-    birth_doubt = verdict in ("wrong", "vague")
-    return {"status": "ok", "stored": True, "section": fb.section.strip(),
-            "verdict": verdict, "birth_doubt": birth_doubt}
