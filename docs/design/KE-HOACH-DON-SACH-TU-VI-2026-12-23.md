@@ -99,6 +99,9 @@ Mỗi đợt một yêu cầu gộp riêng, đợt trước xong mới sang đ�
 
 *Xong khi:* hỏi "cuốn này dùng tới đâu" thì có một chỗ trả lời, khớp với kho.
 
+**Kết quả 23/12 (ADR-0029):** danh mục 59 bộ ở tab Thư viện, máy tự đếm; quyển 2 phần cung Mệnh và vận 10 năm đã vào bài (464 mục đọc tay). Ý trùng: đo
+ra không câu nào lặp tới khách, nên để nguyên, không ghi gì vào kho. Còn nợ: quyển 1 (phú, vấn đáp) và phần "các cung khác" của quyển 2.
+
 ### Đợt 4. Sách đáng đọc tiếp
 
 Thứ tự em nhận định, cổ văn trước, rồi tới chỗ bài đang mỏng:

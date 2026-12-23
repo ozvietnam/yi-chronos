@@ -892,6 +892,15 @@ async def thai_do_so_phan_from_birth(birth: BirthInput, request: Request,
     return {"thai_do_so_phan": ho_so_thai_do(by_function), "phai": "tu_vi_dang_son"}
 
 
+@router.get("/danh-muc-sach")
+def danh_muc_sach(request: Request) -> dict:
+    """Cuốn này dùng tới đâu: đã đọc, đã tách ý, đã vào bài luận. Đếm thẳng từ kho (ADR-0029). Chỉ chủ hệ thống xem."""
+    from api.auth import require_owner
+    require_owner(request)
+    from engine.tu_vi.danh_muc import danh_muc
+    return danh_muc()
+
+
 @router.get("/3-layer/founder-demo")
 async def founder_demo(request: Request) -> dict:
     """Lá số founder Mậu Thìn — OWNER-ONLY (dữ liệu cá nhân founder, review 2026-06-21)."""

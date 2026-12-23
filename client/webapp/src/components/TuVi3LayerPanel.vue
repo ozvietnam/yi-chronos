@@ -228,6 +228,11 @@
             </div>
             </template>
           </div>
+          <details v-if="daiVan.loi_nang?.length" class="to-hop-hint">
+            <summary>{{ daiVan.loi_nang.length }} lời xưa nói nặng về hạn này, để riêng</summary>
+            <p>Lời sách cổ về một thế sao, không phải điều sẽ xảy ra.</p>
+            <blockquote v-for="k in daiVan.loi_nang" :key="k.atom_id">{{ k.nguyen_van }} <small>({{ formatStar(k.sao) }}, Toàn Thư {{ k.cho_trong }})</small></blockquote>
+          </details>
         </div>
 
         <!-- Cách cục có tên riêng — máy match điều kiện chính xác -->

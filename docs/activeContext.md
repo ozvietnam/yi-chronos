@@ -4,6 +4,15 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23 (khuya, tiếp): dọn sạch Tử Vi, đợt 3 — ADR-0029
+- **Đợt 2 đã gộp (PR #106, `007a15e6`).**
+- **Đợt 3 ở nhánh `feat/tu-vi-dot-3-kho-thu-vien`:** lời Toàn Thư quyển 2 dịch từ chữ Hán vào cung Mệnh và vận 10 năm (`engine/tu_vi/toan_thu_q2.py`,
+  bảng `data/tu_vi/toan_thu_q2.json`); danh mục sách tự đếm (`engine/tu_vi/danh_muc.py`, `data/tu_vi/thu_vien.json`, tab Thư viện, chỉ chủ hệ thống xem).
+  **Chờ CEO gộp.**
+- **Thêm một cuốn vào kho:** thêm dòng ở `scripts/lap_danh_muc_tu_vi.py` rồi chạy lại; quên thì cổng đỏ.
+- **Lên máy chủ:** chép tay `data/tu_vi/toan_thu_q2.json`, `thu_vien.json`. Kho không đổi.
+- **Việc kế:** đợt 4, sách đọc tiếp: Toàn Thư quyển 3 từ chữ Hán, Trung Châu quyển 1.
+
 ## Phiên 2026-12-23 (đêm muộn): dồn cho người dùng thật đầu tiên — ADR-0031
 - **CEO:** "Duyệt kết hoạch em đề xuất. Triển khai luôn, tự hành , không hỏi." Kế hoạch ba việc: đi thử như người mới; sửa chỗ làm người ta bỏ
   đi và gắn số đo; CEO gửi cho chừng 10 người quen. Tạm gác: thêm sách, trang tinh hoa, phái Thiên Kỷ, Tử Vi đợt 4–5.

@@ -45,9 +45,11 @@
         ([ADR-0020](decisions/0020-tu-vi-nguyen-ly-goc-khi-va-khung-sao.md), [vòng 5](design/NGUYEN-LY-GOC-vong-5-tu-vi.md)). PR #102, đã gộp và lên máy chủ 23/12
   - [ ] **Dọn sạch mảng Tử Vi** (CEO giao 23/12): [kế hoạch năm đợt](design/KE-HOACH-DON-SACH-TU-VI-2026-12-23.md), CEO chốt 23/12
     - [x] Đợt 1, cửa vào bài luận ([ADR-0022](decisions/0022-tu-vi-cua-vao-bai-luan.md)): PR #104, đã gộp và lên máy chủ 23/12
-    - [ ] Đợt 2, sổ luật gốc ([ADR-0025](decisions/0025-so-luat-goc-tu-vi-va-phai-tu-hoa-toi-moi-man-hinh.md)): PR #106, đã gộp và lên máy chủ 23/12.
-          Còn nợ: bài 99 xu và mục hợp tuổi chưa theo phái Tứ Hóa khách chọn
-    - [ ] Đợt 3 dọn kho và thư viện · Đợt 4 sách đọc tiếp · Đợt 5 nguyên lý gốc và dọn mã
+    - [x] Đợt 2, sổ luật gốc ([ADR-0025](decisions/0025-so-luat-goc-tu-vi-va-phai-tu-hoa-toi-moi-man-hinh.md)): PR #106, đã gộp và lên máy chủ 23/12.
+          Còn nợ: bài 99 xu và mục hợp tuổi chưa theo phái Tứ Hóa khách chọn (đợi PR #105)
+    - [ ] Đợt 3, kho và thư viện ([ADR-0029](decisions/0029-toan-thu-chu-han-vao-bai-va-danh-muc-tu-dem.md)): mã xong ở nhánh `feat/tu-vi-dot-3-kho-thu-vien`, **chờ CEO gộp**.
+      Còn nợ: lời Toàn Thư quyển 1 (phú, vấn đáp) chưa vào bài.
+    - [ ] Đợt 4 sách đọc tiếp · Đợt 5 nguyên lý gốc và dọn mã
   - [ ] Đọc kỹ 56 ý nhiều sách cùng nói mà chưa dẫn được từ chữ của sao, bắt đầu từ cung Phu Thê; rồi tới gốc của Tứ Hóa
   - [x] Chép hình độ sáng của Toàn Thư (quyển 2, trang in 87) thành `data/tu_vi/do_sang_toan_thu_zh.json`, có test tự
         kiểm: bảng đang dùng chỉ giống hình 66 ô, khác 95 ô
