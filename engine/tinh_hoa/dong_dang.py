@@ -14,8 +14,9 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+from engine.tinh_hoa.goc_khi import _MA as _MA_SAO
 from engine.tinh_hoa.goc_khi import vi_sao
-from engine.tu_vi.khop_la import _CHINH, IDX_TO_CHI, KHOP, TEN_VN, doc_cau, khop
+from engine.tu_vi.khop_la import _CHINH, IDX_TO_CHI, KHOP, doc_cau, khop
 
 TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "dong_dang.json"
 # cung → [(ý, ý trái lại hoặc None)]
@@ -153,7 +154,6 @@ _NOI_TIEP = re.compile(r"(?:Thì|Nhưng|Mà|Cũng|Đều|Do đó|Vì vậy|Cho n
 _DAU_SAO = re.compile(r"((?:[A-ZĐ]\w+ ?){1,2}(?:, (?:[A-ZĐ]\w+ ?){1,2})*):")
 _VO_CHONG = re.compile(r"vợ chồng|(?:vợ|chồng) (?:hay|hoặc) (?:vợ|chồng)", re.I)
 _VO = re.compile(r"(?<!\w)(?:vợ|thê|bà nội trợ)(?!\w)", re.I)
-_MA_SAO = {v: k for k, v in TEN_VN.items()}
 
 
 @lru_cache(maxsize=1)
@@ -242,7 +242,7 @@ def gom(cau: list[dict], cung: str, la: dict, chi: str) -> list[dict]:
                 for n in c["nguon"]:
                     theo.setdefault(y, {}).setdefault(_goc_phai(n), {"loi": ca_doan, "nguon": n, "atom_id": c["atom_id"], "sao": c["sao"], "nhan": c.get("nhan", "")})
     def goc(y: str, ben: dict) -> list[dict]:       # vì sao: một lời cho mỗi sao đã nói ra ý này (ADR-0020)
-        return [v for s in dict.fromkeys(t["sao"] for t in ben.values()) if (v := vi_sao(s, cung, y))]
+        return [v for s in dict.fromkeys(t["sao"] for t in ben.values()) if (v := vi_sao(s, cung, y, la, IDX_TO_CHI.index(chi)))]
 
     ra, da = [], set()
     for y in sorted(theo, key=lambda y: -len(theo[y])):      # sorted giữ thứ tự gặp khi bằng nhau

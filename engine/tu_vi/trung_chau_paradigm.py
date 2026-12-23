@@ -14,7 +14,7 @@ Iron Rules (paradigm CỐT Trung Châu):
 """
 from __future__ import annotations
 
-from .chiem_phu_the import _find_palace, _stars_at_branch_idx
+from .phu_the import _find_palace, _stars_at_branch_idx
 
 
 # ════════════════════════════════════════════════════════════════

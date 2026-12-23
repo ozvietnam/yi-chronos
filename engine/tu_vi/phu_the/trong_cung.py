@@ -15,7 +15,7 @@ Doc: docs/design/cung-phu-the-anh-doi-chieu-trung-chau.md
 from __future__ import annotations
 from typing import Any
 
-from .chiem_phu_the import (
+from .nen import (
     _PAIR_COMBO_MAP,
     _find_palace, _stars_at_branch_idx, _detect_luc_sat, _detect_hoa_ki,
     _load_seed,
@@ -27,7 +27,7 @@ BRANCHES = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', '
 _DAO_HOA_STARS = {"Hồng Loan", "Thiên Hỉ", "Hàm Trì", "Đại Hao", "Thiên Diêu", "Mộc Dục"}
 
 # Sao đôi cát (sách: cần có cặp; lẻ = tái hôn / người thứ ba)
-_SAO_DOI_CAT = {"Tả Phù", "Hữu Bật", "Văn Xương", "Văn Khúc", "Thiên Khôi", "Thiên Việt"}
+
 
 # Sao Hóa
 _HOA_KEYS = ["Lộc", "Quyền", "Khoa", "Kỵ"]
@@ -54,11 +54,6 @@ def _tam_phuong_tu_chinh(branch_idx: int) -> dict[str, int]:
         "tam_hop_1": (branch_idx + 4) % 12,
         "tam_hop_2": (branch_idx + 8) % 12,
     }
-
-
-def _giap_cung(branch_idx: int) -> list[int]:
-    """2 cung giáp 2 bên cung này."""
-    return [(branch_idx - 1) % 12, (branch_idx + 1) % 12]
 
 
 def _stars_at_indices(la_so: dict, indices: list[int]) -> dict[int, dict[str, list[str]]]:
@@ -188,43 +183,6 @@ def _classify_tu_tham_bias(
     }
 
 
-def _detect_sao_doi_hoi_chieu(
-    la_so: dict, phu_the_idx: int, star_name: str
-) -> dict[str, Any]:
-    """Detect sao có ĐÔI (cùng cặp) hội chiếu vào Phu Thê (cung + tam phương).
-
-    Ví dụ: 'Tả Phù' + 'Hữu Bật' đều xuất hiện ở Phu Thê + tam phương → đôi.
-    """
-    PAIR_MAP = {
-        "Tả Phù": "Hữu Bật",
-        "Hữu Bật": "Tả Phù",
-        "Văn Xương": "Văn Khúc",
-        "Văn Khúc": "Văn Xương",
-        "Thiên Khôi": "Thiên Việt",
-        "Thiên Việt": "Thiên Khôi",
-    }
-    if star_name not in PAIR_MAP:
-        return {"is_pair": False}
-
-    tptc = _tam_phuong_tu_chinh(phu_the_idx)
-    target_indices = [phu_the_idx] + list(tptc.values())
-    all_stars = _flatten_stars(_stars_at_indices(la_so, target_indices))
-
-    pair_partner = PAIR_MAP[star_name]
-    is_pair = star_name in all_stars and pair_partner in all_stars
-    return {
-        "is_pair": is_pair,
-        "this_star": star_name,
-        "partner": pair_partner,
-        "where": [
-            i for i in target_indices
-            if _stars_at_branch_idx(la_so, i)
-            and (star_name in _flatten_stars({i: _stars_at_branch_idx(la_so, i)})
-                 or pair_partner in _flatten_stars({i: _stars_at_branch_idx(la_so, i)}))
-        ],
-    }
-
-
 def _check_xuong_khuc_in_palace_or_tam_phuong(la_so: dict, phu_the_idx: int) -> bool:
     """Có Văn Xương hoặc Văn Khúc trong Phu Thê HOẶC tam phương không?"""
     tptc = _tam_phuong_tu_chinh(phu_the_idx)
@@ -278,7 +236,7 @@ def _detect_thai_duong_thai_am_for_phu_the(la_so: dict, gender: str) -> dict[str
         "paradigm": "...",
     }
     """
-    from .mieu_vuong_ham import level_at
+    from ..mieu_vuong_ham import level_at
 
     key_star = "Thái Âm" if gender.startswith("nam") else "Thái Dương"
     chinh_tinh = la_so.get("chinh_tinh", {})
@@ -328,7 +286,7 @@ def _detect_thai_duong_thai_am_for_phu_the(la_so: dict, gender: str) -> dict[str
     }
 
 
-def chiem_phu_the_v2(la_so: dict) -> dict[str, Any]:
+def luat_trong_cung(la_so: dict) -> dict[str, Any]:
     """Engine v2 — paradigm Bắc Phái Trung Châu, 6 quy luật mới."""
     seed = _load_seed()
 
@@ -366,7 +324,7 @@ def chiem_phu_the_v2(la_so: dict) -> dict[str, Any]:
     thai_duong_am = _detect_thai_duong_thai_am_for_phu_the(la_so, gender)
 
     # Quy luật 8: Đại Vận + Lưu Niên Phu Thê
-    from .dai_van_luu_nien_phu_the import cung_phu_the_dai_van, luu_nien_phu_the_markers
+    from ..dai_van_luu_nien_phu_the import cung_phu_the_dai_van, luu_nien_phu_the_markers
     dai_van_chain = cung_phu_the_dai_van(la_so)
     # Lưu niên markers cho 10 năm tới
     cur_year = 2026  # fixed reference; UI có thể truyền year_range qua API

@@ -30,8 +30,8 @@ Doc: docs/design/PLAN-CUNG-PHU-THE-FULL-CROSS.md
 from __future__ import annotations
 from typing import Any
 
-from .chiem_phu_the_v3 import (
-    chiem_phu_the_v3,
+from .lien_cung import (
+    luat_lien_cung,
     _stars_at_named_palace,
     _palace_index,
     _fix,
@@ -59,12 +59,6 @@ def _has_hoa_at_palace(la_so: dict, star: str, palace_name: str, hoa_key: str) -
     if hoa_star != star:
         return False
     return _has_star_at_palace(la_so, star, palace_name)
-
-
-def _palace_has_chinh_tinh(la_so: dict, palace_name: str, target_stars: set[str]) -> set[str]:
-    """Cung có chính tinh nào trong target_stars (intersection)?"""
-    pal_stars = _stars_at_named_palace(la_so, palace_name)
-    return set(pal_stars["chinh_tinh"]) & target_stars
 
 
 # ─── PHASE 2 ───────────────────────────────────────────────────────────────
@@ -598,9 +592,9 @@ def _Q27_meta_aggregate(v3_result: dict, v4_rules: dict) -> dict[str, Any]:
 
 # ─── MAIN v4 ENGINE ────────────────────────────────────────────────────────
 
-def chiem_phu_the_v4(la_so: dict) -> dict[str, Any]:
+def quy_luat_phu_the(la_so: dict) -> dict[str, Any]:
     """Engine v4 — Full cross-bind paradigm Bắc phái (26 quy luật + meta)."""
-    base = chiem_phu_the_v3(la_so)
+    base = luat_lien_cung(la_so)
     gender = la_so.get("gender", "nam")
 
     # Phase 2-5 rules

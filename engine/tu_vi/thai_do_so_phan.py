@@ -6,6 +6,8 @@ Embedding 14 chính tinh vào không-gian-thái-độ 3 trục (Đằng Sơn →
   • noi_ngoai : Nội (+1, số từ tính bên trong) ↔ Ngoại (−1, số từ hoàn cảnh ngoài)
 (Trục 4 Cá-nhân↔Siêu cho Tả/Hữu để ở AUX, không vào profile chính.)
 
+Chưa màn hình nào gọi (cổng cũ bỏ 23/12/2026, ADR-0032). Giữ vì là phép tính đi kèm sách, có bộ kiểm.
+
 ⚠️ ĐỌC ĐỒNG DẠNG, KHÔNG PREDICT (Iron #4/#6/#8): hồ sơ mô tả *thế đứng VẬN HÀNH* cái
 tính — KHÔNG dự báo sự kiện. Hàm thuần (tất định): cùng lá → cùng hồ sơ.
 """

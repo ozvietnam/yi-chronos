@@ -1,6 +1,6 @@
 # 0017. Phần "Mười hai cung": đổi chữ nghề theo bảng, không cho máy viết lại câu sách
 
-- **Trạng thái:** chờ CEO duyệt gộp
+- **Trạng thái:** có hiệu lực (đã gộp và lên máy chủ 23/12), PR #99
 - **Ngày:** 2026-12-23
 - **Người quyết:** Claude, theo việc CEO giao "tiếp cho tới khi xong phần Tử Vi"
 

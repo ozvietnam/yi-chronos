@@ -286,15 +286,6 @@ def get_palace_profile(palace_vi: str) -> dict | None:
     return _index()["by_palace"].get(_canon(palace_vi))
 
 
-def get_nguyen_ly(ten_substr: str) -> dict | None:
-    """Tìm record nguyên lý theo tên gần đúng (substring, không dấu)."""
-    needle = _canon(ten_substr)
-    for ten, rec in _index()["nguyen_ly"].items():
-        if needle in _canon(ten):
-            return rec
-    return None
-
-
 def sao_o_dau_thi(star_vi: str) -> str | None:
     """Câu 'sao X đóng ở đâu thì nơi đó là nơi ta...' từ mẹo nhìn nhanh."""
     hit = _index()["meo_sao_o_dau"].get(_canon(star_vi))

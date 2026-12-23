@@ -137,14 +137,14 @@ Phú Thái Vi: phải kết hợp 2 lớp:
 ### 4 BƯỚC luận giải Tử Vi
 
 1. Lập lá số an sao chính xác (CƠ) — `engine/tu_vi/an_sao.py`
-2. Match cách cục kinh điển từ Phú Thái Vi (545 cách) — `engine/tu_vi/cach_cuc_dict.py` (DICT TRƯỚC, DeepSeek SAU)
+2. Match cách cục theo điều kiện chép từ sách — `engine/tu_vi/cach_cuc_sach.py` (ADR-0015, 0025; bảng 545 tên cũ chỉ còn là dữ liệu)
 3. Xét sinh khắc + biến hóa: Đại Vận đi qua cung → "Chư tinh cát phùng hung dã cát, chư tinh hung phùng cát dã hung"
 4. TÂM (lý chỉ dị minh): luận theo nguyên lý đồng dạng, KHÔNG predict
 
 ### 📚 Detail
 - Journal: `docs/design/tu-vi-tham-nhuan-quyen-1.md` (thâm nhuần 64 trang Q1, 5 insights)
 - Dict: `data/yi_publishing/q1_tuvi/master/cach_cuc_index.json` (545 cách)
-- Engine: `engine/tu_vi/cach_cuc_dict.py` + `concept_dict.py`
+- Engine: `engine/tu_vi/cach_cuc_sach.py` + `concept_dict.py`
 - Wiki: 320 concepts + 545 cách vào `data/yi_wiki/wiki.sqlite3` (corpus `tuvidauso-zh-q1`)
 - Author: Trần Đoàn (author_id=135, tier_in_lineage=1)
 
@@ -423,6 +423,10 @@ Default chain: try free → escalate paid only when free fails.
 - **2026-12-23 🎓 TEST XANH, KHÁCH VẪN NHẬN BÀI HỎNG (ADR-0028)**: đưa bản mới lên rồi thử bài thật bằng ngày sinh giả mới thấy hội đồng trả về mã chia việc, 14 bài khách đã mua kèm mục "GAP" của máy, và ba sage chạy với lời nhắc rỗng nhiều tháng vì gói Docker bỏ mọi tệp `.md`. Bài học: (1) test dùng máy viết giả không thấy được bài thật, nên sau mỗi lần đưa lên phải đọc trọn vài bài thật; (2) hàm đọc tệp trả chuỗi rỗng khi thiếu tệp là lỗi câm, phải có test cho gói; (3) đừng dặn máy viết "bỏ câu chưa đủ điều kiện", hãy bỏ câu ấy khỏi nguồn; (4) chỗ bắt lỗi rộng nuốt cả lỗi gõ nhầm tên trường của chính mình; (5) cắt dữ liệu theo số ký tự là cắt mù: sage Tử Vi của hội đồng chưa bao giờ thấy lá của khách vì bốn trụ đứng trước đã chiếm hết chỗ, và bài vẫn đọc xuôi tai vì máy tự đặt sao → lấy từng sao trong bài so lại với lá thật.
 
 - **2026-12-23 🎓 ĐI THỬ NHƯ NGƯỜI MỚI (ADR-0031)**: 21 tài khoản mà 90 ngày chỉ 2 người đăng nhập. Vào trang thật như khách lạ mới thấy: không có chỗ nhập ngày sinh, bấm đâu cũng gặp "HTTP 401", báo cáo miễn phí "30 trang" có ba trên mười mục luôn rỗng. Bài học: (1) mỗi đợt lớn phải đi hết đường của khách CHƯA có tài khoản, trên điện thoại, và chụp hình mà xem; (2) `except: pass` quanh một phép tính là mục rỗng vĩnh viễn, test phải đòi mọi mục có nội dung ở nhiều ngày sinh, và nam phải khác nữ; (3) sách có ví dụ làm trọn thì chép nguyên ví dụ thành test: đại vận Hà Lạc khởi sai hào ở 310 trên 400 lá mà 27 test cũ vẫn xanh, vì test chép lại luật sai của mã; (4) đo xong mới ghi số vào sổ.
+
+- **2026-12-23 🎓 TÁC GIẢ ĐÃ SOẠN SẴN THÌ CHÉP THÀNH BẢNG, ĐỪNG NHỜ MÁY TÁCH (ADR-0030)**: sáu cuốn, 2.165 dòng "cung, sao, thế, lời, trang". Bài học: (1) câu tự nói rõ nó hiện vì thế sao nào thì khách tin và mình kiểm được; (2) trước khi đọc cuốn thứ hai, dò xem nó có chép cuốn thứ nhất không: chép nhau thì tính một nguồn; (3) bản quét hỏng thì ghi "rút gọn", chỗ không đọc nổi để trống.
+
+- **2026-12-23 🎓 MÃ KHÔNG AI GỌI VẪN CÓ THỂ TRẢ LỜI SAI (ADR-0032)**: soát 26 cổng mồ côi mới thấy một cổng trả lá gõ tay sai, đang làm đường lùi cho trang luận. Bài học: (1) có test buộc cổng nào cũng có người gọi, hoặc ghi lý do giữ; (2) gộp nhiều đời máy thì chạy bản cũ và bản mới trên vài trăm lá, cùng hạt ngẫu nhiên, đòi giống hệt; (3) tách giao diện thì so từng phần tử và từng thuộc tính hiển thị của hai bản: nhờ vậy lộ lỗi bài của người trước nằm dưới lá người sau; (4) danh sách phải học thuộc ("người năm X ở cung Y") thì hỏi nó được TÍNH từ gì; (5) sách nói "chỉ có một cách" thì cho máy đếm hết các cách: có bốn cách khác còn hợp luật hơn; (6) phiên khác cũng đang lấy số quyết định: xem nhánh chính trước khi đặt số.
 
 Mỗi lesson kéo theo skill / discipline update trong file này.
 

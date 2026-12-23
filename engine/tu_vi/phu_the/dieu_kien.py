@@ -34,8 +34,6 @@ LOC_TON = "Lộc Tồn"
 THIEN_MA = "Thiên Mã"
 THIEN_HINH = "Thiên Hình"
 
-CAT_HOA = {"Hóa Lộc", "Hóa Quyền", "Hóa Khoa"}  # 3 hoá cát
-TU_HOA_ALL = {"Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Hóa Kỵ"}
 
 # ─── Keys luôn áp dụng (không phụ thuộc sao phụ) ──────────────
 ALWAYS_APPLY: set[str] = {
@@ -86,7 +84,7 @@ GENDER_FEMALE_KEYS = {
 
 def _stars_in(la_so: dict, palace_name: str) -> dict[str, set[str]]:
     """Lookup tất cả sao trong 1 cung tên — return dict các set."""
-    from .chiem_phu_the import _find_palace, _stars_at_branch_idx
+    from .nen import _find_palace, _stars_at_branch_idx
     pal = _find_palace(la_so, palace_name)
     if not pal:
         return {"chinh_tinh": set(), "phu_tinh": set(), "sat_tinh": set(), "sao_q2": set()}
@@ -163,7 +161,7 @@ def check_condition(
     # voi_xuong_khuc: cần Văn Xương HOẶC Văn Khúc trong cung
     if key in ("voi_xuong_khuc",):
         if XUONG_KHUC & in_pal:
-            return True, f"cung {palace_name} có {', '.join(XUONG_KHUC & in_pal)}"
+            return True, f"cung {palace_name} có {', '.join(sorted(XUONG_KHUC & in_pal))}"
         return False, f"cung {palace_name} không có Văn Xương/Văn Khúc"
 
     if key == "voi_xuong_khuc_dao_hoa":
@@ -179,7 +177,7 @@ def check_condition(
     # voi_phu_ta: Tả-Hữu
     if key in ("voi_phu_ta",):
         if TA_HUU & in_pal:
-            return True, f"cung có {', '.join(TA_HUU & in_pal)}"
+            return True, f"cung có {', '.join(sorted(TA_HUU & in_pal))}"
         return False, "không có Tả Phù/Hữu Bật trong cung"
 
     if key == "voi_sao_le_phu_ta":
@@ -197,7 +195,7 @@ def check_condition(
     # voi_cat_tinh / voi_cat / cat_voi_cat_tinh: cát tinh trong cung
     if key in ("voi_cat_tinh", "voi_cat", "cat_voi_cat_tinh"):
         if LUC_CAT & in_pal:
-            return True, f"có lục cát: {', '.join(LUC_CAT & in_pal)}"
+            return True, f"có lục cát: {', '.join(sorted(LUC_CAT & in_pal))}"
         return False, "không có lục cát trong cung"
 
     # voi_cat_hoa: Hóa Lộc/Quyền/Khoa của sao chính
@@ -219,7 +217,7 @@ def check_condition(
     # voi_sat: lục sát
     if key in ("voi_sat",):
         if LUC_SAT & in_pal:
-            return True, f"có lục sát: {', '.join(LUC_SAT & in_pal)}"
+            return True, f"có lục sát: {', '.join(sorted(LUC_SAT & in_pal))}"
         return False, "không có lục sát trong cung"
 
     if key == "voi_sat_HOAC_sao_le":
@@ -248,7 +246,7 @@ def check_condition(
     # voi_kinh_da: Kình Dương + Đà La
     if key == "voi_kinh_da":
         if KINH_DA & in_pal:
-            return True, f"có {', '.join(KINH_DA & in_pal)}"
+            return True, f"có {', '.join(sorted(KINH_DA & in_pal))}"
         return False, "không có Kình Dương/Đà La"
     if key == "voi_da_la":
         return ("Đà La" in in_pal,
@@ -262,24 +260,24 @@ def check_condition(
         return cond, ("có Hỏa Tinh + Đà La" if cond else "thiếu 1 trong 2")
     if key == "voi_hoa_linh":
         if HOA_LINH & in_pal:
-            return True, f"có {', '.join(HOA_LINH & in_pal)}"
+            return True, f"có {', '.join(sorted(HOA_LINH & in_pal))}"
         return False, "không có Hỏa Tinh/Linh Tinh"
     if key == "voi_khong_kiep":
         if KHONG_KIEP & in_pal:
-            return True, f"có {', '.join(KHONG_KIEP & in_pal)}"
+            return True, f"có {', '.join(sorted(KHONG_KIEP & in_pal))}"
         return False, "không có Địa Không/Địa Kiếp"
     if key == "voi_kinh_duong_hoa_linh_khong_kiep":
         bad = LUC_SAT & in_pal
         # cần ≥1 trong tập (Kình Dương, Hỏa, Linh, Không, Kiếp)
         target = {"Kình Dương", "Hỏa Tinh", "Linh Tinh", "Địa Không", "Địa Kiếp"} & in_pal
         if target:
-            return True, f"có {', '.join(target)}"
+            return True, f"có {', '.join(sorted(target))}"
         return False, "không có Kình/Hỏa/Linh/Không/Kiếp"
 
     # voi_dao_hoa
     if key in ("voi_dao_hoa",):
         if DAO_HOA & in_pal:
-            return True, f"có đào hoa: {', '.join(DAO_HOA & in_pal)}"
+            return True, f"có đào hoa: {', '.join(sorted(DAO_HOA & in_pal))}"
         return False, "không có đào hoa trong cung"
     if key == "voi_dao_hoa_+_kho_lo":
         cond = bool(DAO_HOA & in_pal) and (LOC_TON in in_pal)

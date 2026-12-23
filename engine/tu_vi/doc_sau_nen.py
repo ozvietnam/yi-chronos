@@ -14,10 +14,11 @@ import os
 import threading
 import time
 import uuid
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 from engine.tu_vi import analyzer as A
+from engine.tu_vi.tu_hoa_phai import PHAI, chuan_phai
 
 logger = logging.getLogger("yi.doc_sau_nen")
 KIND = "phe_menh_sau"
@@ -70,8 +71,14 @@ def _ky(p: A.Person) -> str:
     return A._chu_ky(p.birth_datetime_local, p.gender)
 
 
+def _cung_bai(d: dict, p: A.Person) -> bool:
+    """Phiếu này viết đúng lá này, theo đúng bảng Tứ Hóa đang xem."""
+    n = d["nguoi"]
+    return n["person_key"] == p.person_key and d["ky"] == _ky(p) and chuan_phai(n.get("tu_hoa_phai")) == chuan_phai(p.tu_hoa_phai)
+
+
 def bai_da_co(p: A.Person) -> dict | None:
-    return A._cache_load(p.person_key, KIND, p.user_id, _ky(p))
+    return A._cache_load(p.person_key, A._loai_theo_phai(KIND, p.tu_hoa_phai), p.user_id, _ky(p))
 
 
 def _gui(viec: str, uid: int) -> None:
@@ -88,7 +95,7 @@ def _dang(d: dict) -> dict:
 def tinh_trang(p: A.Person) -> dict:
     """Bài của đúng lá số này đang ở đâu: ok (kèm bài) · processing · error · empty. Chỉ đọc, không trừ xu."""
     d = _doc(p.user_id)
-    cua_la = bool(d and d["nguoi"]["person_key"] == p.person_key and d["ky"] == _ky(p))
+    cua_la = bool(d and _cung_bai(d, p))
     if cua_la and _con_song(d):
         return _dang(d)
     loi = None
@@ -97,7 +104,10 @@ def tinh_trang(p: A.Person) -> dict:
     bai = bai_da_co(p)
     if bai:
         return {**bai, "status": "ok", "from_cache": True, **({"luu_y": loi} if loi else {})}
-    return {"status": "error", "message": loi} if loi else {"status": "empty"}
+    ra = {"status": "error", "message": loi} if loi else {"status": "empty"}
+    # Lựa chọn bảng Tứ Hóa không nhớ qua lần mở trang: phải nói cho khách biết bài đã mua nằm ở bảng nào, kẻo tưởng mất.
+    khac = [{"ma": m, "ten": PHAI[m]["ten"]} for m in PHAI if m != chuan_phai(p.tu_hoa_phai) and bai_da_co(replace(p, tu_hoa_phai=m))]
+    return {**ra, **({"bai_bang_khac": khac} if khac else {})}
 
 
 def xep(p: A.Person, *, gia: int, viet_lai: bool = False) -> dict:
@@ -105,7 +115,7 @@ def xep(p: A.Person, *, gia: int, viet_lai: bool = False) -> dict:
     with _khoa(p.user_id):
         cu = _doc(p.user_id)
         if _con_song(cu):
-            if cu["nguoi"]["person_key"] == p.person_key and cu["ky"] == _ky(p):
+            if _cung_bai(cu, p):
                 return _dang(cu)
             return {"status": "error", "reason": "busy",
                     "message": f"Đang viết bài cho {cu['nguoi']['name']}. Xong bài ấy rồi bấm lại."}

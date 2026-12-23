@@ -2,7 +2,7 @@
 
 - **Ngày:** 2026-12-23
 - **Người/AI quyết:** CEO: "Đọc sâu lại theo gợi ý của em" (gợi ý: đọc tiếp quyển 2 từ chữ Hán) · Claude làm
-- **Trạng thái:** đã làm trên nhánh `fix/tu-vi-phep-an-theo-quyen-2`, chờ CEO cho gộp. Máy chủ thật còn chạy phép cũ.
+- **Trạng thái:** có hiệu lực (đã gộp và lên máy chủ 23/12)
 - **Liên quan:** [ADR-0009](0009-tu-vi-nam-am-lich-moi-cong-va-luat-trinh-bay.md) (năm âm lịch) ·
   [ADR-0015](0015-tu-vi-cach-cuc-theo-dieu-kien-sach-va-bai-luu-khong-dung-chung.md) (cách cục theo điều kiện sách) ·
   [nhật ký đọc quyển 2](../design/tu-vi-toan-thu-quyen-2-tu-chu-han.md)

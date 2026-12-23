@@ -16,7 +16,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel
 
 from api.schemas import TuViCastRequest
@@ -56,28 +56,6 @@ def tu_vi_luu_nguyet(
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone(timedelta(hours=tz_hours)))
     return luu_nguyet_rhythm(dt, lat, lon, year_start, year_end)
-
-@router.get("/chinh-tinh")
-def tu_vi_chinh_tinh_list() -> dict[str, object]:
-    """Return all 14 chính tinh metadata + interpretation templates."""
-    from engine.tu_vi import list_chinh_tinh
-
-    return {
-        "status": "ok",
-        "stars": [s.to_dict() for s in list_chinh_tinh()],
-    }
-
-
-@router.get("/chinh-tinh/{star_id}")
-def tu_vi_chinh_tinh_detail(star_id: str) -> dict[str, object]:
-    """Return one chính tinh by id slug."""
-    from engine.tu_vi import get_chinh_tinh
-
-    try:
-        s = get_chinh_tinh(star_id)
-    except ValueError:
-        return {"status": "not_found", "id": star_id}
-    return {"status": "ok", "star": s.to_dict()}
 
 
 @router.get("/cuc-list")
@@ -468,6 +446,7 @@ class _AnalyzeRequest(BaseModel):
     luu_nguyet_year: int = 2026
     phu_top_n: int = 5
     force: bool = False  # bypass cache
+    tu_hoa_phai: Optional[str] = None   # bảng Tứ Hóa khách chọn; chỉ bài đọc sâu và đọc theo chủ đề dùng
 
 
 def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
@@ -610,13 +589,6 @@ def yi_tuvi_analyze_get(person_key: str, kind: str, request: Request) -> dict:
 
 
 # ─── Cách cục dictionary (từ thâm nhuần Q1) ──────────────────────────────────
-@router.get("/q4/10-buoc-luan")
-def yi_tuvi_10_buoc_luan() -> dict:
-    """10 bước luận Tử Vi chính thức của Trần Đoàn (Q4 p0266)."""
-    import json
-    from pathlib import Path
-    p = Path(__file__).resolve().parents[1] / "data/tu_vi/10_buoc_luan.json"
-    return {"status": "ok", **json.loads(p.read_text())}
 
 
 @router.get("/q4/thien-quan-archetype/{hour}/{khac}")
@@ -627,22 +599,6 @@ def yi_tuvi_thien_quan_archetype(hour: str, khac: str) -> dict:
     if not a:
         return {"status": "error", "message": f"No archetype for ({hour}, {khac})"}
     return {"status": "ok", "archetype": a}
-
-
-@router.get("/q4/thien-quan-archetypes-all")
-def yi_tuvi_thien_quan_all() -> dict:
-    """List all 36 archetypes."""
-    from engine.tu_vi.thien_quan_typology import list_all_archetypes
-    return {"status": "ok", "total": 36, "archetypes": list_all_archetypes()}
-
-
-@router.get("/q4/rectification-rules")
-def yi_tuvi_rectification() -> dict:
-    """Định thời khắc rules + Tiểu nhi thời khắc patterns (Q4 p0267)."""
-    import json
-    from pathlib import Path
-    p = Path(__file__).resolve().parents[1] / "data/tu_vi/rectification_rules.json"
-    return {"status": "ok", **json.loads(p.read_text())}
 
 
 @router.get("/q4/chieu-dom-kinh-phi-tinh")
@@ -697,7 +653,7 @@ def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dic
     Output: structured paradigm + markdown summary.
     Public access — không gate VIP (paradigm = lookup từ seed JSON).
     """
-    from engine.tu_vi.chiem_phu_the import chiem_phu_the, chiem_phu_the_summary_text
+    from engine.tu_vi.phu_the import chiem_phu_the, cung_lien_quan, quy_luat_phu_the, tom_tat
     from engine.tu_vi.analyzer import TuViAnalyzer
 
     person = _resolve_person_from_request(req, request)
@@ -712,23 +668,19 @@ def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dic
     if "error" in result:
         return {"status": "error", "message": result["error"]}
 
-    summary_md = chiem_phu_the_summary_text(la_so)
+    summary_md = tom_tat(la_so)
 
-    # Engine v4 — Full 26 quy luật + meta panorama:
-    #   v2 (Q1-9) + v3 cross-bind (Q10-13) + v4 phase 2-5 (Q14-26) + Q27 meta
-    from engine.tu_vi.chiem_phu_the_v4 import chiem_phu_the_v4
-    v4_result = chiem_phu_the_v4(la_so)
+    quy_luat = quy_luat_phu_the(la_so)
 
     # Cross-reference panel (replace placeholder "Cần xem kèm: ..."):
     # render thật Mệnh + Phúc Đức + Đại vận hiện tại + Thái Dương/Thái Âm miếu hãm
-    from engine.tu_vi.chiem_phu_the_cross_reference import build_cross_reference
     birth_year = None
     try:
         # person.birth_datetime_local thường dạng "1988-06-05 23:30"
         birth_year = int(str(person.birth_datetime_local)[:4])
     except Exception:
         pass
-    cross_ref = build_cross_reference(la_so, gender=gender, birth_year=birth_year)
+    cross_ref = cung_lien_quan(la_so, gender=gender, birth_year=birth_year)
 
     # Đặc điểm BẠN ĐỜI qua sao chính diệu Phu Thê (mới 2026-06-08)
     try:
@@ -767,9 +719,7 @@ def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dic
         "thay_to_su": result["thay_to_su"],
         "data": result,
         "summary_markdown": summary_md,
-        "v2": v4_result,  # backward field name
-        "v3": v4_result,
-        "v4": v4_result,
+        "quy_luat": quy_luat,
         "cross_reference": cross_ref,
         "partner_traits": partner_traits,
         "ngu_uan_focus": ngu_uan_focus,
@@ -779,7 +729,6 @@ def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dic
 
 class _ChuDeRequest(_AnalyzeRequest):
     chu_de: str = "su_nghiep"
-    tu_hoa_phai: Optional[str] = None
 
 
 @router.post("/chu-de/doi-tam")
@@ -1049,24 +998,6 @@ def yi_tuvi_cdk_luan_toan_bo(req: _AnalyzeRequest, request: Request) -> dict:
     return _xu_charge(user, price, "cdk_toan_bo", result)
 
 
-@router.get("/q4/chieu-dom-12cung-matrix")
-def yi_tuvi_chieu_dom_12cung() -> dict:
-    """12 cung × 18 sao matrix từ Chiếu Đởm Kinh (Q4 p0279-p0286). ~203 rules."""
-    import json
-    from pathlib import Path
-    p = Path(__file__).resolve().parents[1] / "data/tu_vi/chieu_dom_kinh_12cung_x_18sao.json"
-    return {"status": "ok", **json.loads(p.read_text())}
-
-
-@router.get("/q4/phu-thi-corpus")
-def yi_tuvi_phu_thi_corpus() -> dict:
-    """Phú thi corpus — 786 lines từ Q4 dense band p0257-p0300 (training data phê mệnh)."""
-    import json
-    from pathlib import Path
-    p = Path(__file__).resolve().parents[1] / "data/tu_vi/q4_phu_thi_corpus.json"
-    return {"status": "ok", **json.loads(p.read_text())}
-
-
 @router.get("/q4/nhap-cot-tien-kinh")
 def yi_tuvi_nhap_cot_tien() -> dict:
     """Nhập Cốt Tiên Kinh tổng đoán 4-chữ per 18 Phi Tinh."""
@@ -1084,7 +1015,7 @@ def yi_tuvi_chieu_dom_cach_cuc() -> dict:
     p = Path(__file__).resolve().parents[1] / "data/tu_vi/chieu_dom_kinh_cach_cuc.json"
     return {"status": "ok", **json.loads(p.read_text())}
 
-def _nguoi_doc_sau(person_key: Optional[str], request: Request):
+def _nguoi_doc_sau(person_key: Optional[str], request: Request, tu_hoa_phai: Optional[str] = None):
     """(tài khoản, hồ sơ đã lưu của chính tài khoản ấy). Bài viết ở nền nên phải gắn với một hồ sơ để còn quay lại tìm."""
     from api.auth import get_current_user
     user = get_current_user(request)
@@ -1095,6 +1026,11 @@ def _nguoi_doc_sau(person_key: Optional[str], request: Request):
     person = _resolve_person_from_request(_AnalyzeRequest(person_key=person_key), request)
     if not person.birth_datetime_local:
         raise HTTPException(422, "Hồ sơ này chưa có ngày giờ sinh")
+    from engine.tu_vi.tu_hoa_phai import chuan_phai
+    try:
+        person.tu_hoa_phai = chuan_phai(tu_hoa_phai)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
     return user, person
 
 
@@ -1107,7 +1043,7 @@ def yi_tuvi_phe_menh_sau(req: _AnalyzeRequest, request: Request) -> dict:
     from engine import xu_wallet
     from engine.tu_vi import doc_sau_nen
 
-    user, person = _nguoi_doc_sau(req.person_key, request)
+    user, person = _nguoi_doc_sau(req.person_key, request, req.tu_hoa_phai)
     hien = doc_sau_nen.tinh_trang(person)
     if hien["status"] == "processing" or (hien["status"] == "ok" and not req.force):
         return hien
@@ -1123,10 +1059,10 @@ def yi_tuvi_phe_menh_sau(req: _AnalyzeRequest, request: Request) -> dict:
 
 
 @router.get("/phe-menh-sau/tinh-trang")
-def yi_tuvi_phe_menh_sau_tinh_trang(person_key: str, request: Request) -> dict:
+def yi_tuvi_phe_menh_sau_tinh_trang(person_key: str, request: Request, tu_hoa_phai: Optional[str] = None) -> dict:
     """Bài đọc sâu của hồ sơ này đang ở đâu: ok (kèm bài) · processing · error · empty. Chỉ đọc, không trừ xu."""
     from engine.tu_vi import doc_sau_nen
-    return doc_sau_nen.tinh_trang(_nguoi_doc_sau(person_key, request)[1])
+    return doc_sau_nen.tinh_trang(_nguoi_doc_sau(person_key, request, tu_hoa_phai)[1])
 
 
 @router.post("/safety-check")
@@ -1253,186 +1189,3 @@ def yi_tuvi_case_studies_match(req: _AnalyzeRequest, request: Request) -> dict:
     la_so = analyzer.la_so
     result = match_cases(la_so, top_n=3)
     return {"status": "ok", **result}
-
-
-@router.get("/cach-cuc-pho-bien")
-def yi_tuvi_cach_cuc_pho_bien(limit: int = 50, cap_do: str = "") -> dict:
-    """Liệt kê 545 cách cục kinh điển từ Phú Thái Vi (Q1).
-
-    Query params:
-        limit: số kết quả (default 50)
-        cap_do: filter 'thượng' | 'trung' | 'hạ' | 'phá cách' | 'tạp' | '' (all)
-    """
-    from engine.tu_vi.cach_cuc_dict import all_entries, by_level, stats
-    entries = by_level(cap_do) if cap_do else all_entries()
-    # Sort by occurrences desc
-    entries = sorted(entries, key=lambda x: x.get("occurrences", 0), reverse=True)[:limit]
-    return {
-        "status": "ok",
-        "stats": stats(),
-        "filter": {"cap_do": cap_do or "all", "limit": limit},
-        "entries": entries,
-    }
-
-
-@router.get("/cach-cuc-pho-bien/{name}")
-def yi_tuvi_cach_cuc_pho_bien_detail(name: str) -> dict:
-    """Lookup 1 cách cục theo tên."""
-    from engine.tu_vi.cach_cuc_dict import lookup_by_name
-    entry = lookup_by_name(name)
-    if not entry:
-        raise HTTPException(404, f"Cách cục '{name}' không có trong dictionary 545 cách")
-    return {"status": "ok", "entry": entry}
-
-
-@router.post("/match-cach-cuc")
-def yi_tuvi_match_cach_cuc(req: dict) -> dict:
-    """Cách cục mà một lá số đủ hình, theo điều kiện ghi trong Toàn Thư quyển 1 (ADR-0015).
-
-    Body: {birth_datetime_local, gender}."""
-    from engine.tu_vi import cach_cuc_sach as S
-    from engine.tu_vi.from_birth import cast_la_so_from_birth
-    try:
-        la_so = cast_la_so_from_birth(birth_datetime_local=str(req.get("birth_datetime_local") or ""), gender=req.get("gender") or "nam")
-    except ValueError as e:
-        raise HTTPException(422, "Cần `birth_datetime_local` (YYYY-MM-DDTHH:MM) và `gender` (nam / nữ)") from e
-    ra = [{**k, "loi_doc": S.loi_doc(k), "do_hiem": S.do_hiem(k["tan_suat"])} for k in S.ghep(la_so)]
-    return {"status": "ok", "match_count": len(ra), "tong_so_cach": len(S.tai()["cach"]), "matches": ra}
-
-
-@router.get("/concept-dict")
-def yi_tuvi_concept_dict(kind: str = "", limit: int = 100) -> dict:
-    """Liệt kê concepts (320 thuật ngữ) cho WikiText highlight + lookup."""
-    from engine.tu_vi.concept_dict import load_concepts, by_kind, stats as cstat
-    if kind:
-        entries = by_kind(kind)
-    else:
-        entries = list(load_concepts().values())
-    entries = sorted(entries, key=lambda x: x.get("occurrences", 0), reverse=True)[:limit]
-    return {
-        "status": "ok",
-        "stats": cstat(),
-        "filter": {"kind": kind or "all", "limit": limit},
-        "entries": entries,
-    }
-
-# ─── Job tracker (in-memory, simple) ──────────────────────────────────────────
-_TUVI_JOBS: dict[str, dict] = {}
-
-
-@router.post("/run-all/{person_key}")
-def yi_tuvi_run_all(person_key: str, request: Request, background_tasks: BackgroundTasks) -> dict:
-    """Trigger background full pipeline (cach_cuc + dai_van + luu_nien + luu_nguyet) for a person.
-
-    Returns job_id immediately; UI polls /api/tu-vi/job-status/{job_id}.
-    """
-    from engine.tu_vi.analyzer import TuViAnalyzer, Person
-    from api.auth import get_current_user, AUTH_DB
-    import sqlite3, uuid
-
-    # Resolve person (scoped per-user)
-    user = get_current_user(request)
-    uid = user["user_id"] if user else None
-    if person_key == "_founder":
-        # Owner-only: legacy founder profile was returning anh's hardcoded
-        # birth to ANY caller (used to be a guest-mode oracle). Now any
-        # non-owner triggering pipeline against _founder gets 404.
-        if not user or user.get("role") != "owner":
-            raise HTTPException(404, "person not found")
-        person = Person(person_key="_founder", name="anh (Founder)",
-                        birth_datetime_local="1988-06-05T23:30:00", gender="nam",
-                        user_id=uid)
-    else:
-        if not user:
-            raise HTTPException(401, "Login required")
-        db = sqlite3.connect(AUTH_DB)
-        row = db.execute(
-            "SELECT name, gender, birth_datetime_local, timezone FROM user_persons WHERE user_id=? AND person_key=?",
-            (user["user_id"], person_key),
-        ).fetchone()
-        db.close()
-        if not row:
-            raise HTTPException(404, f"person_key '{person_key}' not found")
-        person = Person(person_key=person_key, name=row[0],
-                        gender=row[1] or "nam",
-                        birth_datetime_local=row[2] or "",
-                        timezone=row[3] or "Asia/Ho_Chi_Minh",
-                        user_id=user["user_id"])
-
-    job_id = f"tuvi_{person_key}_{uuid.uuid4().hex[:8]}"
-    _TUVI_JOBS[job_id] = {
-        "job_id": job_id,
-        "person_key": person_key,
-        "person_name": person.name,
-        "status": "queued",
-        "progress": 0,
-        "total_steps": 4,
-        "current_step": "",
-        "started_at": time.time(),
-        "finished_at": None,
-        "error": None,
-        "cost_usd": 0.0,
-    }
-
-    def _run():
-        job = _TUVI_JOBS[job_id]
-        try:
-            analyzer = TuViAnalyzer(person)
-            total_cost = 0.0
-            steps = [
-                ("cach_cuc", lambda: analyzer.discover_cach_cuc()),
-                ("dai_van", lambda: analyzer.dai_van_annotate()),
-                ("luu_nien", lambda: analyzer.luu_nien(2026, 2030)),
-                ("luu_nguyet", lambda: analyzer.luu_nguyet(2026)),
-            ]
-            job["status"] = "running"
-            for i, (name, fn) in enumerate(steps, 1):
-                job["current_step"] = name
-                job["progress"] = i - 1
-                try:
-                    result = fn()
-                    total_cost += result.get("cost_usd", 0) or 0
-                except Exception as step_err:
-                    logger.exception(f"step {name} failed: {step_err}")
-                    job["error"] = f"{name}: {step_err}"
-                job["progress"] = i
-                job["cost_usd"] = round(total_cost, 6)
-            job["status"] = "done"
-            job["finished_at"] = time.time()
-            job["current_step"] = ""
-        except Exception as e:
-            logger.exception("run_all background failed")
-            job["status"] = "error"
-            job["error"] = str(e)
-            job["finished_at"] = time.time()
-
-    background_tasks.add_task(_run)
-    return {"status": "queued", "job_id": job_id, "person_key": person_key}
-
-
-@router.get("/job-status/{job_id}")
-def yi_tuvi_job_status(job_id: str) -> dict:
-    job = _TUVI_JOBS.get(job_id)
-    if not job:
-        return {"status": "not_found", "job_id": job_id}
-    return {"status": "ok", **job}
-
-
-# ─── PDF Report ──────────────────────────────────────────────────────────────
-@router.get("/report-pdf/{person_key}")
-def yi_tuvi_report_pdf(person_key: str, request: Request):
-    """Generate "Báo cáo Lá Số" PDF for a person. Special (_) keys are owner-only."""
-    from fastapi.responses import FileResponse
-    from engine.tu_vi.report_pdf import generate_pdf
-    from api.auth import get_current_user
-    user = get_current_user(request)
-    if person_key.startswith("_") and (not user or user.get("role") != "owner"):
-        raise HTTPException(403, "owner-only for special person keys")
-    uid = user["user_id"] if user else None
-    try:
-        pdf_path = generate_pdf(person_key, user_id=uid)
-    except Exception as e:
-        logger.exception("PDF generation failed")
-        raise HTTPException(500, f"PDF gen failed: {e}")
-    filename = f"bao-cao-la-so-{person_key}.pdf"
-    return FileResponse(str(pdf_path), media_type="application/pdf", filename=filename)

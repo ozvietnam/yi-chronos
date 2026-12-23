@@ -114,9 +114,3 @@ def test_loi_nhac_cho_ai_khong_mang_cach_nang_va_cach_bi_pha(monkeypatch):
         {**goc, "ten": "Nặng", "bi_pha": False, "nang": True}]})
     ds = a._cach_cho_loi_nhac(5)
     assert len(ds) == 1 and "Trọn" in ds[0] and "«Lời.»" in ds[0]
-
-
-def test_dia_chi_doi_chieu_cach_cuc():
-    r = client.post("/api/tu-vi/match-cach-cuc", json={"birth_datetime_local": SINH_1, "gender": "nam"}).json()
-    assert r["status"] == "ok" and r["match_count"] == len(r["matches"]) and r["tong_so_cach"] >= 130
-    assert client.post("/api/tu-vi/match-cach-cuc", json={}).status_code == 422

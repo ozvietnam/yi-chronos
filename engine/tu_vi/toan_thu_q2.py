@@ -65,6 +65,29 @@ def _doc(chu: str) -> str:
     return re.sub(r"(^|[.!?] )(\w)", lambda m: m.group(1) + m.group(2).upper(), chu)
 
 
+_CHE_NAM = re.compile(r"khốn|không (?:bền|ưa|giàu|lâu)|chẳng bền|kém|cô (?:đơn|quả)|thành (?:có )?bại|có bại|mang bệnh|hối tiếc|hạng dưới|phá|yểu|thị phi|ân hận")
+
+
+def vi_nam(chu: str, sao: str, la: La, i: int) -> str:
+    """Vì sao sách nhắc riêng người sinh năm này: sao đặt theo can năm chiếu về đúng cung đang xét (nhật ký quyển 2, mục 2; ADR-0032).
+
+    Lời khen: Lộc Tồn chiếu tới, hoặc chính sao ấy hóa Lộc, Quyền, Khoa. Lời chê: Kình Dương ở ngay cung hay cung đối, hoặc chính sao
+    ấy hóa Kỵ. Không thấy thì để trống: đo từng cặp năm và cung, 19% lời khen và 38% lời chê chưa giải được."""
+    from engine.tu_vi.khop_la import IDX_TO_CHI
+    from engine.tu_vi.viet_names import vi_can, vi_chi, vi_star
+    che = bool(_CHE_NAM.search(chu))
+    doi = {0: "ngay ở cung này", 6: "chiếu thẳng từ cung đối", 4: "chiếu tới từ tam hợp", 8: "chiếu tới từ tam hợp"}
+    dau = f"người sinh năm {vi_can(la.can)}" if la.can else ""
+    if not dau:
+        return ""
+    for k in ((0, 6) if che else (0, 6, 4, 8)):
+        if ("kinh_duong" if che else "loc_ton") in la.cho[(i + k) % 12]:
+            return f"{dau} có {'Kình Dương' if che else 'Lộc Tồn'} đứng ở {vi_chi(IDX_TO_CHI[(i + k) % 12])}, {doi[k]}"
+    from engine.tu_vi.an_sao import TU_HOA_TABLE
+    hoa = next((h for h, ten in (TU_HOA_TABLE.get(vi_can(la.can)) or {}).items() if ten == vi_star(sao)), None)
+    return f"{dau} thì {vi_star(sao)} hóa {hoa}" if hoa and (hoa == "Kỵ") == che else ""
+
+
 def _y(loai: str, sao: str, la: La, i: int) -> list[dict]:
     """Các đoạn đúng lá của một sao, ghép lại thành một lời theo thứ tự trong sách; lời nặng tách thành mục riêng."""
     dung = [d for d in _bang().get((loai, sao), []) if la.dung(d["dk"], i) is not None]
@@ -74,7 +97,8 @@ def _y(loai: str, sao: str, la: La, i: int) -> list[dict]:
         if not ds:
             continue
         goc = " ".join(dict.fromkeys(_cau(d) for d in ds))
-        ra.append({"atom_id": -(ds[0]["ma"]), "book_corpus_id": CORPUS, "page_start": ds[0]["trang"], "cho_trong": f"quyển 2, trang in {ds[0]['trang']}",
+        nam = next((v for d in ds if any(m == "can" for _, m, _ in d["dk"]) and (v := vi_nam(_cau(d), sao, la, i))), "")
+        ra.append({**({"vi_nam": nam} if nam else {}), "atom_id": -(ds[0]["ma"]), "book_corpus_id": CORPUS, "page_start": ds[0]["trang"], "cho_trong": f"quyển 2, trang in {ds[0]['trang']}",
                    "source_quote": _doc(goc), "nguyen_van": goc, "viet_thuan": "", "la_loi_sach": True, "vi_rieng": muc,
                    "khop_la": "rieng" if any(muc_ not in ("gioi",) for d in ds for _, muc_, _ in d["dk"]) else "chung"})
     return ra

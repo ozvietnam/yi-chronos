@@ -57,6 +57,7 @@ class Person:
     timezone: str = "Asia/Ho_Chi_Minh"
     notes: str = ""
     user_id: Optional[int] = None   # owning user — None means legacy/founder fallback
+    tu_hoa_phai: Optional[str] = None   # bảng Tứ Hóa khách chọn (`tu_hoa_phai.PHAI`); bỏ trống = mặc định
 
 
 # ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -98,7 +99,14 @@ _HO_SO_CU = ("_founder", "wife")        # hai hồ sơ riêng của chủ trang,
 
 def _ban(kind: str) -> int:
     """Số bản đang dùng của một loại bài ("luu_nien_2026_2030" thuộc loại "luu_nien")."""
-    return PHIEN_BAN.get(re.sub(r"(_\d{4})+$", "", kind), 1)
+    return PHIEN_BAN.get(re.sub(r"(_\d{4})+$", "", kind.split("__")[0]), 1)
+
+
+def _loai_theo_phai(kind: str, phai: Optional[str]) -> str:
+    """Tên chỗ lưu của một loại bài: mỗi bảng Tứ Hóa một tệp riêng, để viết theo phái khác không đè lên bài khách đã mua."""
+    from engine.tu_vi.tu_hoa_phai import MAC_DINH, chuan_phai
+    ma = chuan_phai(phai)
+    return kind if ma == MAC_DINH else f"{kind}__{ma}"
 
 
 def _chu_ky(birth: str, gender: str) -> str:
@@ -157,7 +165,7 @@ def _doan_van(ls: dict, branch: str, hoa: list[dict]) -> dict:
             "thuan": [x for h, x in roi if h != "Kỵ"], "ke": [x for h, x in roi if h == "Kỵ"]}
 
 
-def _cast_chart(birth: str, gender: str, timezone: str = "Asia/Ho_Chi_Minh") -> dict:
+def _cast_chart(birth: str, gender: str, timezone: str = "Asia/Ho_Chi_Minh", tu_hoa_phai: Optional[str] = None) -> dict:
     """Cast Tử Vi lá số.
 
     Uses lich_conversion.solar_to_lunar for lunar day/month (handles 早子時 rollover:
@@ -195,6 +203,7 @@ def _cast_chart(birth: str, gender: str, timezone: str = "Asia/Ho_Chi_Minh") -> 
         year_stem=year_stem,
         year_branch=year_branch,
         gender=gender,
+        tu_hoa_phai=tu_hoa_phai,
     ), lunar.lunar_month, lunar.is_leap_month)
 
 
@@ -317,17 +326,17 @@ class TuViAnalyzer:
     @property
     def la_so(self) -> dict:
         if self._la_so is None:
-            self._la_so = _cast_chart(self.person.birth_datetime_local, self.person.gender)
+            self._la_so = _cast_chart(self.person.birth_datetime_local, self.person.gender, tu_hoa_phai=self.person.tu_hoa_phai)
         return self._la_so
 
     def _doc(self, kind: str) -> Optional[dict]:
         p = self.person
-        return _cache_load(p.person_key, kind, p.user_id, _chu_ky(p.birth_datetime_local, p.gender))
+        return _cache_load(p.person_key, _loai_theo_phai(kind, p.tu_hoa_phai), p.user_id, _chu_ky(p.birth_datetime_local, p.gender))
 
     def _luu(self, kind: str, data: dict) -> Path:
         p = self.person
         data["ky"] = _chu_ky(p.birth_datetime_local, p.gender)
-        return _cache_save(p.person_key, kind, data, p.user_id)
+        return _cache_save(p.person_key, _loai_theo_phai(kind, p.tu_hoa_phai), data, p.user_id)
 
     @property
     def chart_summary(self) -> str:
@@ -721,16 +730,25 @@ Mỗi phần 120–220 chữ, chia 2–3 đoạn. Trả về đúng một JSON, 
         dong.append(f"- Can ngày (chính mình): {b['tu_tru']['pillars']['day']['stem']}")
         return "\n".join(dong)
 
+    def _ten_bang(self) -> str:
+        """Tên bảng Tứ Hóa bài này theo; rỗng khi là bảng mặc định."""
+        from engine.tu_vi.tu_hoa_phai import MAC_DINH, PHAI, chuan_phai
+        ma = chuan_phai(self.person.tu_hoa_phai)
+        return "" if ma == MAC_DINH else PHAI[ma]["ten"]
+
     def _nam_nam_toi(self) -> str:
         """Lưu niên năm năm: chi năm đứng cung nào của lá gốc, bốn sao đổi tính theo can năm rơi cung nào."""
-        from engine.tu_vi.an_sao import STEMS_TVI, TU_HOA_TABLE
+        from engine.tu_vi.an_sao import STEMS_TVI
+        from engine.tu_vi.tu_hoa_phai import bang_tu_hoa
+        bang = bang_tu_hoa(self.person.tu_hoa_phai)     # cùng bảng với lá số
         ls = self.la_so
         cung = {p["branch_index"]: p["name"] for p in ls["palaces"]}
         o = {**ls["chinh_tinh"], **ls["phu_tinh"], **ls.get("sat_tinh", {})}
 
         def hoa(can: str) -> str:
-            return ", ".join(f"{sao} hóa {h} ở cung {cung[o[sao]]}" for h, sao in TU_HOA_TABLE[can].items() if sao in o)
-        dong = ["\n=== NĂM NĂM TỚI (đã tính sẵn) ==="]
+            return ", ".join(f"{sao} hóa {h} ở cung {cung[o[sao]]}" for h, sao in bang[can].items() if sao in o)
+        ten = self._ten_bang()
+        dong = ["\n=== NĂM NĂM TỚI (đã tính sẵn) ===" + (f"\nTứ Hóa theo bảng: {ten}." if ten else "")]
         for nam in range(nam_am_lich_hien_tai(), nam_am_lich_hien_tai() + 5):
             can, b = STEMS_TVI[(nam - 4) % 10], (nam - 4) % 12
             sao = ", ".join(k for k, v in o.items() if v == b) or "không có sao chính"
@@ -1297,6 +1315,7 @@ TASK: Viết phê mệnh SÂU — **MẺ {batch_name}** ({len(sections)} phần)
             "section_lengths": section_lengths,
             "avg_length_chars": avg_len,
             "phe_menh_sau": phe,
+            "tu_hoa_bang": self._ten_bang(),
             "paradigm_note": cau_sach.GHI_CHU,
         }
         self._luu("phe_menh_sau", data)

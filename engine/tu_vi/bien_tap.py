@@ -108,7 +108,7 @@ def chu_cua_sao(sao: list[str], cung_ma: str | None = None) -> list[str]:
             continue
         if cung_ma == "tat_ach" and not any(d["cung"] == cung_ma for d in s["dan"]):
             continue                              # tính nết của sao không nói gì về thân thể
-        y = [d["y"] for d in s["dan"] if d["cung"] == cung_ma]
+        y = [d["y"] + (f" ({d['khi']})" if d.get("khi") else "") for d in s["dan"] if d["cung"] == cung_ma]
         ra.append(f"- {ten}: chất của sao là {s['nghia']}." + (f" Ở cung này thường thấy: {'; '.join(y)}." if y else ""))
     return ra
 
