@@ -90,7 +90,7 @@ def test_nam_sinh_va_cung_phai_dung():
 
 
 def test_vi_sao_sach_nhac_toi_nam_sinh():
-    """ADR-0031: phần lớn câu "người năm X ở cung Y" giải được bằng Lộc Tồn, Kình Dương của can năm. Đo trên mọi cặp năm và cung."""
+    """ADR-0032: phần lớn câu "người năm X ở cung Y" giải được bằng Lộc Tồn, Kình Dương của can năm. Đo trên mọi cặp năm và cung."""
     from engine.tu_vi.an_sao import kinh_duong, loc_ton
     from engine.tu_vi.toan_thu_q2 import _CHE_NAM, _cau, vi_nam
     from engine.tu_vi.viet_names import vi_can

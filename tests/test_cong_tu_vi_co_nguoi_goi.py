@@ -1,4 +1,4 @@
-"""ADR-0031: cổng Tử Vi nào cũng phải có người gọi, hoặc ghi rõ vì sao giữ. Ngày 23/12/2026 bỏ 26 cổng không màn hình nào gọi."""
+"""ADR-0032: cổng Tử Vi nào cũng phải có người gọi, hoặc ghi rõ vì sao giữ. Ngày 23/12/2026 bỏ 26 cổng không màn hình nào gọi."""
 from __future__ import annotations
 
 import re

@@ -69,7 +69,7 @@ _CHE_NAM = re.compile(r"khốn|không (?:bền|ưa|giàu|lâu)|chẳng bền|ké
 
 
 def vi_nam(chu: str, sao: str, la: La, i: int) -> str:
-    """Vì sao sách nhắc riêng người sinh năm này: sao đặt theo can năm chiếu về đúng cung đang xét (nhật ký quyển 2, mục 2; ADR-0031).
+    """Vì sao sách nhắc riêng người sinh năm này: sao đặt theo can năm chiếu về đúng cung đang xét (nhật ký quyển 2, mục 2; ADR-0032).
 
     Lời khen: Lộc Tồn chiếu tới, hoặc chính sao ấy hóa Lộc, Quyền, Khoa. Lời chê: Kình Dương ở ngay cung hay cung đối, hoặc chính sao
     ấy hóa Kỵ. Không thấy thì để trống: đo từng cặp năm và cung, 19% lời khen và 38% lời chê chưa giải được."""

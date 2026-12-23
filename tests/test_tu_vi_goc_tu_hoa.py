@@ -1,4 +1,4 @@
-"""ADR-0031: phép suy ra bảng Tứ Hóa khớp với bảng an sao đang dùng, và nói đúng chỗ nào là chọn tay. Không cần kho."""
+"""ADR-0032: phép suy ra bảng Tứ Hóa khớp với bảng an sao đang dùng, và nói đúng chỗ nào là chọn tay. Không cần kho."""
 from __future__ import annotations
 
 from engine.tu_vi.an_sao import TU_HOA_TABLE

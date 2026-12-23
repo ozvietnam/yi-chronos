@@ -3,7 +3,7 @@
 CEO: "Sau tìm nguyên lý gốc." Gốc của một ý trong bài gồm hai lớp:
 - KHÍ: «Toàn Thư» quyển 1 gọi mỗi sao chính bằng một chữ (Phá Quân là "hao", Cự Môn là "ám"…). Cung là câu hỏi, khí là câu
   trả lời. Bảng `data/tu_vi/goc_khi.json` ghi từng lối dẫn, tách bậc `sach` (sách nói thẳng) với `suy` (suy ra từ khí).
-  Thêm hai lối (ADR-0031): ngũ hành của sao cho cung Tật Ách, Nam Đẩu và Bắc Đẩu cho con trai, con gái.
+  Thêm hai lối (ADR-0032): ngũ hành của sao cho cung Tật Ách, Nam Đẩu và Bắc Đẩu cho con trai, con gái.
 - BIẾN: một sao dẫn ra hai ý trái nhau được, nếu sách nói rõ mỗi ý thuộc thế nào (sáng hay tối, đi với sao gì). Trường `dk` ghi
   thế ấy, máy xét trên lá rồi mới hiện.
 - KHUNG: 14 sao nằm trên hai vòng cứng, nên sao ở cung Mệnh kéo theo sao ở nhiều cung khác. Tính từ phép an sao, không chép tay.

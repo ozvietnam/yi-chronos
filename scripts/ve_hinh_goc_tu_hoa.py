@@ -1,4 +1,4 @@
-"""Gốc bảng Tứ Hóa: dựng lại phép suy của Tạ Phồn Trị và Đằng Sơn, đo xem nó chắc tới đâu, rồi vẽ hình (ADR-0031).
+"""Gốc bảng Tứ Hóa: dựng lại phép suy của Tạ Phồn Trị và Đằng Sơn, đo xem nó chắc tới đâu, rồi vẽ hình (ADR-0032).
 
     PYTHONPATH=. python scripts/ve_hinh_goc_tu_hoa.py          # vẽ docs/design/nguyen-ly-goc-vong-6-tu-hoa.svg
     PYTHONPATH=. python scripts/ve_hinh_goc_tu_hoa.py --do     # thêm: so với bảng tráo ngẫu nhiên, và đếm các chuỗi khác cũng thỏa luật

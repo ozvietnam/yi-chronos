@@ -1,4 +1,4 @@
-"""ADR-0020, ADR-0031: phần "vì sao" dẫn từ khí của sao và khung cứng của 14 sao. Không cần wiki.sqlite3."""
+"""ADR-0020, ADR-0032: phần "vì sao" dẫn từ khí của sao và khung cứng của 14 sao. Không cần wiki.sqlite3."""
 from __future__ import annotations
 
 import json

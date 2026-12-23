@@ -1,5 +1,5 @@
 <script setup>
-/** Bài đọc sâu mười phần, trả bằng xu, viết ở nền (ADR-0024). Mỗi bảng Tứ Hóa một bài riêng (ADR-0031). */
+/** Bài đọc sâu mười phần, trả bằng xu, viết ở nền (ADR-0024). Mỗi bảng Tứ Hóa một bài riêng (ADR-0032). */
 import { onUnmounted, ref, watch } from "vue";
 import BaiDocSau from "../BaiDocSau.vue";
 import { useBaiDocSau } from "../../composables/useBaiDocSau.js";
