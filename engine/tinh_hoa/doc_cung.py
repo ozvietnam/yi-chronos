@@ -38,6 +38,7 @@ NHAC = {
                "chuyện sức khỏe thì hỏi thầy thuốc.",
     "tu_tuc": "Sách cổ có nói về số con, con trai con gái. Đây là lời sách về một cấu hình sao, không phải điều sẽ xảy ra.",
 }
+PHIEN_AM = "tu-vi-dau-so-toan-thu-zh"
 SO_CAU_HIEN = 5
 LAY_MOI_PHAI = 8
 _CHU = re.compile(r"\w+")
@@ -56,6 +57,13 @@ def _nguon(a: dict, phai: str) -> str:
     ten = TEN_NGAN.get(phai, phai)
     cho = cho_trong(a.get("book_corpus_id"), a.get("page_start"))
     return f"{ten}, {cho}" if cho else ten
+
+
+def nhan_loi(a: dict) -> str:
+    """Nhãn đứng ngay cạnh câu KHÔNG chắc là nguyên văn sách (ADR-0021). Rỗng: là lời sách, hoặc kho chưa ghim."""
+    if a.get("la_loi_sach") is not False or a.get("book_corpus_id") == PHIEN_AM:   # bản phiên âm đã nói rõ ở tên nguồn
+        return ""
+    return "Diễn giải" if a.get("ghim") == "dien_giai" else "Chưa đối chiếu được với trang sách"
 
 
 def _cau(cv: dict, sao: str, muon: bool = False):
@@ -86,11 +94,11 @@ def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict]]:
         goc = a.get("nguyen_van") or a.get("source_quote") or ""
         benh = co_benh_nang(f"{goc} {a.get('viet_thuan') or ''}")
         if benh and cung not in CUNG_GIU_DU_LOI_SACH:
-            khac.append({"vi": "benh_nang", "nguyen_van": goc, "nguon": _nguon(a, phai), "atom_id": a["atom_id"]})
+            khac.append({"vi": "benh_nang", "nguyen_van": goc, "nguon": _nguon(a, phai), "nhan": nhan_loi(a), "atom_id": a["atom_id"]})
             continue
         ve = nhan(a["atom_id"], a.get("source_quote") or "")
         if ve != "nguoi":               # chỉ nói cách xem, hay phú cổ: người ngoài nghề không rút ra được gì về mình
-            khac.append({"vi": "cach_xem" if ve == "nghe" else "phu_co", "nguyen_van": goc, "nguon": _nguon(a, phai), "atom_id": a["atom_id"]})
+            khac.append({"vi": "cach_xem" if ve == "nghe" else "phu_co", "nguyen_van": goc, "nguon": _nguon(a, phai), "nhan": nhan_loi(a), "atom_id": a["atom_id"]})
             continue
         loi = de_doc(a.get("source_quote") or "")
         tu = _tu(loi)
@@ -99,7 +107,7 @@ def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict]]:
             if (n := _nguon(a, phai)) not in trung["nguon"]:
                 trung["nguon"].append(n)
             continue
-        c = {"loi": loi, "nguon": [_nguon(a, phai)], "la_loi_sach": a.get("la_loi_sach") is not False, "nguyen_van": goc,
+        c = {"loi": loi, "nguon": [_nguon(a, phai)], "nhan": nhan_loi(a), "nguyen_van": goc,
              "rieng": a.get("khop_la") == "rieng", "chua_chac": a.get("khop_ghi_chu") or "", "sao": vi_star(sao) if sao else f"Cả cung {vi_palace(cung)}", "atom_id": a["atom_id"],
              "muon": muon, "chinh": sao in _CHINH_TINH, "benh_nang": benh and cung == "tat_ach"}
         ra.append(c)

@@ -237,7 +237,7 @@ def gom(cau: list[dict], cung: str, la: dict, chi: str) -> list[dict]:
                 if not (c["nguon"][0].startswith("Nguyệt Đồ") or _hop(ca_doan, _MA_SAO.get(c["sao"]), la, chi, chac)):
                     continue
                 for n in c["nguon"]:
-                    theo.setdefault(y, {}).setdefault(_goc_phai(n), {"loi": ca_doan, "nguon": n, "atom_id": c["atom_id"], "sao": c["sao"]})
+                    theo.setdefault(y, {}).setdefault(_goc_phai(n), {"loi": ca_doan, "nguon": n, "atom_id": c["atom_id"], "sao": c["sao"], "nhan": c.get("nhan", "")})
     def goc(y: str, ben: dict) -> list[dict]:       # vì sao: một lời cho mỗi sao đã nói ra ý này (ADR-0020)
         return [v for s in dict.fromkeys(t["sao"] for t in ben.values()) if (v := vi_sao(s, cung, y))]
 

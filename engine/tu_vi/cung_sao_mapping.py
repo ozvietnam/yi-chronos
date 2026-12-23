@@ -76,6 +76,38 @@ def nhac_sao_thien_luong(chu: str | None) -> bool:
     return "Lương" in _TEN_CU.sub("", unicodedata.normalize("NFC", chu or ""))
 
 
+Y_MO_CUA = PROJECT_ROOT / "data" / "tu_vi" / "y_mo_cua.json"
+
+
+def y_mo_cua() -> dict[int, dict]:
+    """{mã ý: thẻ} các ý ĐÃ DUYỆT được mở cửa thêm, thẻ sao × cung lấy theo mục sách (ADR-0021)."""
+    try:
+        return {int(k): v for k, v in json.loads(Y_MO_CUA.read_text(encoding="utf-8"))["y"].items()}
+    except (OSError, KeyError, ValueError):
+        return {}
+
+
+def _them_y_mo_cua(conn: sqlite3.Connection, mapping: dict) -> None:
+    """Thêm sau các ý cũ. Câu gốc đã đổi (lệch dấu vân) hoặc không còn dấu duyệt thì bỏ qua."""
+    from engine.tinh_hoa.loi_de import van_tay
+    the = y_mo_cua()
+    ma = sorted(the)
+    for k in range(0, len(ma), 800):
+        lo = ma[k:k + 800]
+        for r in conn.execute(f"""
+            SELECT a.atom_id, a.section_id, a.confidence, a.founder_verified, a.source_quote, c.book_corpus_id AS school
+              FROM atomic_questions a JOIN chunks_v2 c ON c.chunk_id = a.chunk_id
+             WHERE a.founder_verified = 1 AND a.atom_id IN ({",".join("?" * len(lo))}) ORDER BY a.atom_id""", lo):
+            t = the[r["atom_id"]]
+            if van_tay(r["source_quote"] or "") != t["van"]:
+                continue
+            for sao in t["sao"]:
+                mapping[(sao, t["cung"])].append({
+                    "atom_id": r["atom_id"], "section_id": r["section_id"], "school": r["school"], "confidence": r["confidence"],
+                    "founder_verified": 1, "is_case_study": 0, "gender": None, "menh_chi_ref": None, "is_weak": 0,
+                    "combo_need": t["sao"] if len(t["sao"]) > 1 else None, "combo_scope": "same", "pos_chi": t.get("chi"), "phu_only": 0})
+
+
 def build_mapping() -> dict:
     """Build mapping: (star, palace) → list[(school, atom_id, section_id, confidence)].
 
@@ -104,13 +136,12 @@ def build_mapping() -> dict:
             'nguyet-do-so-menh-tiktok'
         )
         AND (a.extracted_by LIKE 'sub-agent%' OR a.extracted_by = 'legacy-q1q3-ingest')
+        AND a.founder_verified >= 0  -- ý đã loại thì không vào bài (ADR-0021)
         -- Kênh #2 Huy Tuấn: LOẠI vùng lá chắn đạo đức (anti_paradigm) + quan điểm chưa kiểm chứng
         -- khỏi luận sao×cung tích cực — chúng chỉ là ví dụ-để-TRÁNH cho sage, không phải tri thức luận.
         AND a.subject_identifiers NOT LIKE '%"anti_paradigm"%'
         AND a.subject_identifiers NOT LIKE '%"quan_diem"%'
     """).fetchall()
-
-    conn.close()
 
     mapping: dict[tuple[str, str], list[dict]] = defaultdict(list)
     untagged = 0
@@ -164,6 +195,8 @@ def build_mapping() -> dict:
                     "phu_only": phu_only,
                 })
 
+    _them_y_mo_cua(conn, mapping)
+    conn.close()
     _MAPPING_CACHE = (dict(mapping), untagged)
     return _MAPPING_CACHE
 
