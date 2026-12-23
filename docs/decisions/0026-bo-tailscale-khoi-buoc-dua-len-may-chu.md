@@ -1,4 +1,4 @@
-# ADR-0025: Bỏ Tailscale khỏi bước đưa bản mới lên máy chủ
+# ADR-0026: Bỏ Tailscale khỏi bước đưa bản mới lên máy chủ
 
 - Ngày: 2026-12-23
 - Trạng thái: CEO yêu cầu bỏ ("xóa thông tin của cái tailscales này đi, lần nào cũng hỏi")

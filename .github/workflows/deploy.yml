@@ -121,5 +121,5 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  # KHÔNG có bước đưa lên máy chủ ở đây (bỏ 2026-12-23, ADR-0025): nhà cung cấp máy chủ chặn IP của GitHub.
-  # Đưa bản mới lên bằng một máy vào thẳng được máy chủ, các lệnh ở docs/decisions/0025-*.md.
+  # KHÔNG có bước đưa lên máy chủ ở đây (bỏ 2026-12-23, ADR-0026): nhà cung cấp máy chủ chặn IP của GitHub.
+  # Đưa bản mới lên bằng một máy vào thẳng được máy chủ, các lệnh ở docs/decisions/0026-*.md.
