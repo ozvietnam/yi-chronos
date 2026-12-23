@@ -56,7 +56,7 @@ def _fake_tu_vi(tense=False):
 
 def test_luan_song_phai_tra_12_khia_canh_co_concord(monkeypatch):
     monkeypatch.setattr(M, "analyze_hon_nhan", lambda st: _fake_bat_tu("thuận"))
-    monkeypatch.setattr(M, "chiem_phu_the_v4", lambda ls: _fake_tu_vi(tense=False))
+    monkeypatch.setattr(M, "quy_luat_phu_the", lambda ls: _fake_tu_vi(tense=False))
     out = M.luan_hon_nhan_song_phai(bat_tu_state={"tu_tru": {}}, la_so={})
     kc = out["khia_canh"]
     assert len(kc) == 12
@@ -70,7 +70,7 @@ def test_luan_song_phai_tra_12_khia_canh_co_concord(monkeypatch):
 def test_di_tham_giu_ca_hai_khong_chon_phai(monkeypatch):
     """Bát Tự 'thuận' nhưng Tử Vi báo 'căng' → dị_tham PHẢI giữ cả hai reading (kept_all)."""
     monkeypatch.setattr(M, "analyze_hon_nhan", lambda st: _fake_bat_tu("thuận"))
-    monkeypatch.setattr(M, "chiem_phu_the_v4", lambda ls: _fake_tu_vi(tense=True))
+    monkeypatch.setattr(M, "quy_luat_phu_the", lambda ls: _fake_tu_vi(tense=True))
     out = M.luan_hon_nhan_song_phai(bat_tu_state={"tu_tru": {}}, la_so={})
     di = [a for a in out["khia_canh"] if a["concord"] == "dị_tham"]
     assert di, "phải có ít nhất 1 khía cạnh dị_tham khi 2 phái lệch hướng"
@@ -83,7 +83,7 @@ def test_engine_loi_khong_lam_sap_tra_unsourced(monkeypatch):
     def boom(_):
         raise RuntimeError("engine lỗi")
     monkeypatch.setattr(M, "analyze_hon_nhan", boom)
-    monkeypatch.setattr(M, "chiem_phu_the_v4", lambda ls: _fake_tu_vi(tense=False))
+    monkeypatch.setattr(M, "quy_luat_phu_the", lambda ls: _fake_tu_vi(tense=False))
     out = M.luan_hon_nhan_song_phai(bat_tu_state={"tu_tru": {}}, la_so={})
     assert len(out["khia_canh"]) == 12  # vẫn đủ 12, không sập
     assert out.get("engine_errors"), "phải ghi nhận engine lỗi (minh bạch)"

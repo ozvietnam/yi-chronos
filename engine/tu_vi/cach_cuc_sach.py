@@ -3,7 +3,7 @@
 Dữ liệu `data/tu_vi/cach_cuc_toan_thu.json` rút từ chữ Hán «紫微斗数全书» quyển 1: hai bài phú có chú (骨髓赋, 太微赋),
 phần thơ và bốn mục 定富局, 定贵局, 定贫贱局, 定杂局 (ADR-0015).
 
-Vì sao có tệp này: `cach_cuc_dict.match_cach_in_chart` gom sao cả 12 cung rồi đếm tên trùng. Lá nào cũng đủ 14 chính tinh
+Vì sao có tệp này: `cach_cuc_dict.match_cach_in_chart` (đã bỏ) gom sao cả 12 cung rồi đếm tên trùng. Lá nào cũng đủ 14 chính tinh
 nên mọi khách nhận cùng một danh sách, có cả "Đại phú quý cách" lẫn "Bần tiện cách". Ở đây một cách chỉ được nêu khi lá
 thật sự đủ hình mà sách tả.
 

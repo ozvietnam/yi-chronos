@@ -2,7 +2,7 @@
 
 - **Ngày:** 2026-12-23
 - **Người/AI quyết:** CEO: "Tiếp tục làm theo hướng em gợi ý. Và không cần dừng lại hỏi nhiều lần nhé" · Claude làm
-- **Trạng thái:** đã làm trên nhánh `feat/toan-thu-han-quyen-1`, chờ CEO cho gộp. Máy chủ thật vẫn chạy bản cũ.
+- **Trạng thái:** có hiệu lực (đã gộp và lên máy chủ 23/12), PR #97
 - **Liên quan:** [ADR-0010](0010-tu-vi-cau-sach-phai-hop-la-va-bang-do-sang-co-nguon.md) (câu sách phải hợp lá) ·
   [ADR-0006](0006-dich-lai-tu-chu-han-chuong-nguyen-ly.md) (dịch lại từ chữ Hán) ·
   [ADR-0011](0011-doc-ca-thu-vien-lop-chu-truoc-hai-may-sau-co-thang-do.md) (nguồn chữ Hán) ·

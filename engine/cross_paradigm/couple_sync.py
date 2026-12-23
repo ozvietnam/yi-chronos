@@ -24,7 +24,7 @@ from engine.cross_paradigm._common import (
 
 # Engine con — module-level để test monkeypatch được.
 from engine.bat_tu.compatibility import analyze_compatibility
-from engine.tu_vi.chiem_phu_the_v4 import chiem_phu_the_v4
+from engine.tu_vi.phu_the import quy_luat_phu_the
 
 GIA_XU = 30  # giá đã chốt (issue #56) — luận 2 lá số
 
@@ -205,8 +205,8 @@ def luan_so_doi(*, person_a: dict, person_b: dict) -> dict[str, Any]:
     except Exception as e:  # noqa: BLE001
         bt, _ = None, errs.append(f"bat_tu: {e}")
     try:
-        tv_a = chiem_phu_the_v4(person_a.get("la_so"))
-        tv_b = chiem_phu_the_v4(person_b.get("la_so"))
+        tv_a = quy_luat_phu_the(person_a.get("la_so"))
+        tv_b = quy_luat_phu_the(person_b.get("la_so"))
     except Exception as e:  # noqa: BLE001
         tv_a, tv_b, _ = None, None, errs.append(f"tu_vi: {e}")
 

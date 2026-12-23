@@ -9,6 +9,8 @@ hoi / hoimot / khonghoi = như trên nhưng tính cả ba cung chiếu · it2 = 
 sang / sangmot / toi / toimot = sao chính trong cung đang sáng / tối (* = bất kỳ) · hoisang = sao sáng ở vùng chiếu ·
 chi, gioi, tai (sao@chi) · than = cung Thân đóng ở đây · vcd / cochinh / don / hai = không / có / một / từ hai sao chính ·
 menh.<mục> = xét ở cung Mệnh · luon = lúc nào cũng đúng. Tuần, Triệt tính như sao.
+Ba mục thêm cho bảng Toàn Thư (`toan_thu_q2.py`): can, chinam = can, chi năm sinh · ky:tot / ky:xau = sao hóa Kỵ trong cung
+đang đứng chỗ sách tính là phúc / chỗ khác.
 """
 from __future__ import annotations
 
@@ -22,7 +24,7 @@ from engine.tu_vi.viet_names import vi_chi, vi_star
 TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "nguyet_do_dieu_kien.json"
 PHAI = "nguyet_do_so_menh"
 MUC = {"co", "mot", "khong", "hoi", "hoimot", "khonghoi", "it2", "sang", "sangmot", "toi", "toimot", "hoisang", "chi", "gioi",
-       "tai", "than", "vcd", "cochinh", "don", "hai", "luon"}
+       "tai", "than", "vcd", "cochinh", "don", "hai", "luon", "can", "chinam", "ky"}
 
 
 def doc_dieu_kien(chu: str) -> list[tuple[str, str, list[str]]]:
@@ -69,12 +71,18 @@ class La:
         for o in self.cho:
             if "ham_tri" in o:      # Đào Hoa và Hàm Trì là một sao (Tử Vi Tinh Điển; Đẩu Số Quyền Thượng Mệnh Lý)
                 o.add("dao_hoa")
+        self.can, self.chi_nam = inp.get("can"), inp.get("chi")
+        self.hoa_ky = next((h["star"] for h in inp.get("tu_hoa") or [] if isinstance(h, dict) and h.get("hoa") == "hoa_ky"), None)
         self.gioi = "F" if str(inp.get("gender")) in ("F", "nữ", "nu") else "M"
         self.cung = {k: IDX_TO_CHI.index(c) for k, c in (inp.get("fn_to_chi") or {}).items() if c in IDX_TO_CHI}
         self.than = IDX_TO_CHI.index(inp["than_palace"]) if inp.get("than_palace") in IDX_TO_CHI else None
 
     def _sang(self, i: int, ds: list[str], muc: str) -> list[str]:
         return [s for s in (self.cho[i] & _CHINH if ds == ["*"] else ds) if s in self.cho[i] and _do_sang(s, i) == muc]
+
+    def _ky_tot(self, i: int) -> bool:
+        from engine.tu_vi.hoa_ky import CHO_SANG
+        return vi_chi(IDX_TO_CHI[i]) in CHO_SANG.get(vi_star(self.hoa_ky or ""), ())
 
     def dung(self, dk: list, i: int) -> set[str] | None:
         """Tập sao làm nên điều kiện, hoặc None nếu lá không có thế ấy."""
@@ -101,6 +109,7 @@ class La:
                   "mot": bool(thay), "hoimot": bool(thay), "sangmot": bool(thay), "toimot": bool(thay), "hoisang": bool(thay),
                   "khong": not thay, "khonghoi": not thay, "it2": len(thay) >= 2, "luon": True,
                   "chi": IDX_TO_CHI[g] in ds, "gioi": self.gioi in ds, "than": self.than == g,
+                  "can": self.can in ds, "chinam": self.chi_nam in ds, "ky": self._ky_tot(g) == ("tot" in ds),
                   "vcd": not chinh, "cochinh": bool(chinh), "don": len(chinh) == 1, "hai": len(chinh) >= 2,
                   "tai": muc == "tai" and all(s in self.cho[IDX_TO_CHI.index(c)] for s, c in (x.split("@") for x in ds))}[muc]
             if not ok:

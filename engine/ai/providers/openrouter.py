@@ -31,21 +31,14 @@ _ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
 class OpenRouterProvider(LLMProvider):
     """OpenRouter — universal LLM gateway với free tier."""
 
-    # Live free models (probed 2026-05-12). Most need anh accept Privacy policy
-    # at https://openrouter.ai/settings/privacy first.
+    # Mẫu miễn phí bị gỡ không báo trước ("z-ai/glm-4.5-air:free" trả 404, phát hiện 23/12/2026). Danh sách đang sống:
+    # https://openrouter.ai/api/v1/models, lọc giá 0. Thử câu tiếng Việt về sao: gemma-4-26b trả lời đúng trong 5 giây;
+    # nemotron-3-ultra 47 giây và nói sai nghĩa sao; glm-5.3 bị nghẽn, lại bắt buộc nghĩ ẩn.
+    _MIEN_PHI: tuple[str, ...] = ("google/gemma-4-26b-a4b-it:free", "google/gemma-4-31b-it:free")
     _MODELS: tuple[str, ...] = (
-        # Free tier — verified working without privacy config
-        "z-ai/glm-4.5-air:free",
-        # Free tier — need privacy config first
-        "meta-llama/llama-3.3-70b-instruct:free",
-        "meta-llama/llama-3.2-3b-instruct:free",
-        "qwen/qwen3-coder:free",
-        "qwen/qwen3-next-80b-a3b-instruct:free",
-        "nousresearch/hermes-3-llama-3.1-405b:free",
-        "openai/gpt-oss-120b:free",
-        "openai/gpt-oss-20b:free",
-        "google/gemma-4-31b-it:free",
-        "nvidia/nemotron-3-super-120b-a12b:free",
+        *_MIEN_PHI,
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "z-ai/glm-5.3:free",
         # Paid models (anh có thể chuyển khi free hết quota)
         "anthropic/claude-3.5-sonnet",
         "anthropic/claude-3.5-haiku",
@@ -77,8 +70,7 @@ class OpenRouterProvider(LLMProvider):
 
     @property
     def default_model(self) -> str:
-        # Free + verified working without anh phải config privacy
-        return "z-ai/glm-4.5-air:free"
+        return self._MIEN_PHI[0]
 
     @property
     def available_models(self) -> list[str]:
@@ -111,6 +103,8 @@ class OpenRouterProvider(LLMProvider):
             "temperature": temperature,
             "max_tokens": max_tokens,
         }
+        if target_model in self._MIEN_PHI:      # mẫu này nghẽn thì OpenRouter tự sang mẫu kế trong danh sách
+            body["models"] = [target_model, *(m for m in self._MIEN_PHI if m != target_model)]
         req = urllib.request.Request(
             self._endpoint,
             data=json.dumps(body).encode("utf-8"),

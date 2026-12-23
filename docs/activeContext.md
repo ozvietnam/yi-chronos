@@ -2,16 +2,55 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
+**Cập nhật lần cuối:** 2026-12-23 bởi Claude (Fable 5.2)
+
+## Phiên 2026-12-23 (đêm, sau cùng): dựng lại "Tìm lại giờ sinh" — ADR-0033
+- **CEO:** "nghiên cứu làm kỹ cho anh tính năng tìm lại giờ sinh trong hệ thống em nhé."
+- **Thấy gì ở bản cũ:** các bảng không có nguồn sách; phải có máy viết mới chạy (theo mã thì máy chủ hiện không chạy được, chưa đo trên máy chủ
+  vì SSH bị từ chối); khách bấm ở trang đầu gặp 401; cổng lưu kết quả không kiểm chủ hồ sơ.
+- **PR #116, CEO duyệt gộp 23/12 ("Chưa gọi, gộp được"):** lõi `engine/gio_sinh/tim_gio.py`, cổng `POST /api/gio-sinh/tim` mở cho khách,
+  giao diện `TimGioSinh.vue` (trang đầu và mục Bát Tự), bảng đổi giờ `core/doi_gio.py`. Hai bản cũ và sáu cổng cũ đã gỡ.
+- **Lỗi thật lộ ra thêm:** phép chỉnh giờ mặt trời thật lệch đúng một tiếng với người sinh miền Nam 1960–1975; đã sửa, Tử Vi và Bát Tự lùi như nhau.
+- **Chờ CEO quyết:** (1) có tự lùi giờ đồng hồ cho mọi lá số 1943–1975 không; (2) đã rõ: ứng dụng chat chưa gọi cổng cũ, hợp đồng mục 4 đã viết lại theo cổng mới.
+- **Khi thêm dấu hiệu tìm giờ:** phải có sách, trang, câu trích; sách có ví dụ làm trọn thì chép thành test (đã chép ví dụ tuổi Kỷ Mùi của «Tử Vi Giảng Minh»).
+- **Thử trên trang:** thư mục làm việc phụ không có kho sách nên bước mở lá số báo lỗi ở máy thử; phần ấy không đổi trong đợt này.
+
+## Phiên 2026-12-23 (đêm): dọn sạch Tử Vi, đợt 5 — ADR-0032
+- **CEO:** "/goal làm hết kế hoạch đã định.", rồi "Gộp cả ba". PR #110, #111, #113 đã gộp; bản `4606ca55` lên máy chủ 23/12 lúc 23:14, thử ba lá đúng.
+- **Đợt 5 ở nhánh `feat/tu-vi-dot-5-nguyen-ly-don-ma`:** lời vì sao (`data/tu_vi/goc_khi.json`), gói `engine/tu_vi/phu_the/`, trang lá số ở
+  `client/webapp/src/components/laso/`, bài 99 xu lưu riêng theo bảng Tứ Hóa (`analyzer._loai_theo_phai`).
+- **Còn nợ:** đọc một bài 99 xu theo bảng Tứ Hóa khác mặc định do máy viết thật; đêm 23/12 MiniMax hết lượt nên chưa thử được.
+- **Sửa sau khi đọc lá thật:** câu mở đầu "Nếu Vũ Khúc Hóa Kỵ…" từng hiện cho lá Vũ Khúc không hóa Kỵ (`khop_la.neu_hoa`).
+- **Thêm cổng `/api/tu-vi`:** phải có màn hình gọi, hoặc ghi lý do trong `tests/test_cong_tu_vi_co_nguoi_goi.py`.
+- **Chờ CEO:** chọn chỗ cất ảnh lá bài gốc; chọn phái cho cách an Hỏa Tinh, Linh Tinh.
+
+## Phiên 2026-12-23 (đêm): dọn sạch Tử Vi, đợt 4 — ADR-0030
+- **CEO:** "/goal làm hết kế hoạch đã định." Mỗi đợt một yêu cầu gộp, xếp chồng nhau; gộp vẫn chờ CEO.
+- **Đợt 4 ở nhánh `feat/tu-vi-dot-4-sach-doc-tiep`** (đi từ đợt 3): sáu bảng chép tay từ sách, mã đọc ở `engine/tu_vi/{toan_thu_q3,toan_thu_q3_sau,tan_bien,loi_han,hoa_dieu}.py`.
+- **Lên máy chủ:** ngoài hai tệp của đợt 3, chép tay `data/tu_vi/{toan_thu_q3,toan_thu_q3_sau,tan_bien_cung,ham_so_han,trung_chau_hoa_dieu}.json`. Kho không đổi.
+- **Thêm sách mới:** soạn bảng `cung, sao, khi, loi, trang`, đọc bằng `toan_thu_q3.doc_bang`; bài kiểm phải dò chữ với trang sách.
+
+## Phiên 2026-12-23 (khuya, tiếp): dọn sạch Tử Vi, đợt 3 — ADR-0029
+- **Đợt 2 đã gộp (PR #106, `007a15e6`).**
+- **Đợt 3 ở nhánh `feat/tu-vi-dot-3-kho-thu-vien`:** lời Toàn Thư quyển 2 dịch từ chữ Hán vào cung Mệnh và vận 10 năm (`engine/tu_vi/toan_thu_q2.py`,
+  bảng `data/tu_vi/toan_thu_q2.json`); danh mục sách tự đếm (`engine/tu_vi/danh_muc.py`, `data/tu_vi/thu_vien.json`, tab Thư viện, chỉ chủ hệ thống xem).
+  **Chờ CEO gộp.**
+- **Thêm một cuốn vào kho:** thêm dòng ở `scripts/lap_danh_muc_tu_vi.py` rồi chạy lại; quên thì cổng đỏ.
+- **Lên máy chủ:** chép tay `data/tu_vi/toan_thu_q2.json`, `thu_vien.json`. Kho không đổi.
+- **Việc kế:** đợt 4, sách đọc tiếp: Toàn Thư quyển 3 từ chữ Hán, Trung Châu quyển 1.
 
 ## Phiên 2026-12-23 (đêm muộn): dồn cho người dùng thật đầu tiên — ADR-0031
 - **CEO:** "Duyệt kết hoạch em đề xuất. Triển khai luôn, tự hành , không hỏi." Kế hoạch ba việc: đi thử như người mới; sửa chỗ làm người ta bỏ
   đi và gắn số đo; CEO gửi cho chừng 10 người quen. Tạm gác: thêm sách, trang tinh hoa, phái Thiên Kỷ, Tử Vi đợt 4–5.
-- **Nhánh `feat/nguoi-dung-dau-tien`:** trang đầu mới (`TrangChu.vue`, `LaSoLuoi.vue`, `ONgaySinh.vue`), lời mời thay cho lỗi 401 (`MoiDangKy.vue`),
+- **Đã gộp (PR #112) và lên máy chủ 23/12** (`2c5982e1`): đi lại đường khách lạ trên trang thật, điện thoại và máy tính, không vướng.
+- **Bài 99 xu tối 23/12 không viết được** (không trừ xu): MiniMax, khoá sống duy nhất, hết lượt khung 22:00–03:00 chỉ sau 41 phút; tuần còn 53%.
+  Máy chủ và máy dev dùng chung khoá này (đã so dấu băm); chưa rõ việc nào đã rút hết. Xem còn bao nhiêu: `GET https://api.minimax.io/v1/api/openplatform/coding_plan/remains` kèm khoá.
+  Máy miễn phí của OpenRouter không gánh được bài dài (nghẽn, hoặc quá 6 phút). **Nên có khoá riêng cho trang này trước khi mời khách.**
+- **Phần đã làm:** trang đầu mới (`TrangChu.vue`, `LaSoLuoi.vue`, `ONgaySinh.vue`), lời mời thay cho lỗi 401 (`MoiDangKy.vue`),
   sổ đếm chín bước (`engine/buoc_di.py`, Admin → "Khách dừng ở đâu"), ô góp ý, lời thường ở mọi mục, ảnh chia sẻ.
 - **Hai lỗi thật lộ ra khi đi thử:** báo cáo Bát Tự miễn phí có ba trên mười mục luôn rỗng; đại vận Hà Lạc khởi sai hào (310 trên 400 lá thử).
 - **Việc kế:** sau khi có vài chục lượt ghé, mở bảng "Khách dừng ở đâu" và đọc ô góp ý, sửa đúng bước rơi nhiều nhất. Link gửi bạn bè:
-  `https://kinhdich.online/?tu=ban-be` (bảng tách được lượt đến từ link này).
+  `https://kinhdich.online/?tu=ban-be` (bảng tách được lượt đến từ link này). Lời mời soạn sẵn: [LOI-MOI-BAN-BE](design/LOI-MOI-BAN-BE-2026-12-23.md).
 - **Khi thêm lời cho khách:** lỗi đi qua `lib/loiDeHieu.js`, không in chữ của máy chủ; phần cần tài khoản dùng `MoiDangKy`.
 
 ## Phiên 2026-12-23 (khuya, tiếp): thử bài thật trên máy chủ, sửa năm bài trả xu — ADR-0028

@@ -2,7 +2,7 @@
 
 - **Ngày:** 2026-12-23
 - **Người/AI quyết:** CEO: "Tiếp tục làm theo hướng em gợi ý" (gợi ý trong báo cáo sáng 23/12: cho máy chọn bảng theo phái, mặc định giữ nguyên) · Claude làm
-- **Trạng thái:** xong trên nhánh `feat/tu-vi-tu-hoa-theo-phai`, chờ gộp
+- **Trạng thái:** có hiệu lực (đã gộp và lên máy chủ 23/12). Bài 99 xu và mục hợp tuổi nối ở [ADR-0032](0032-goc-tu-hoa-va-don-ma-tu-vi.md)
 - **Liên quan:** [bảng Tứ Hóa theo sách](../design/TU-HOA-THEO-SACH.md) · [ADR-0010](0010-tu-vi-cau-sach-phai-hop-la-va-bang-do-sang-co-nguon.md)
   (bảng độ sáng chọn theo phái) · [ADR-0011](0011-doc-ca-thu-vien-lop-chu-truoc-hai-may-sau-co-thang-do.md) (đọc cả thư viện)
 

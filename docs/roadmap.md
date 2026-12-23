@@ -43,12 +43,17 @@
         ([ADR-0019](decisions/0019-tu-vi-dong-dang-giua-cac-sach-va-nguyet-do.md)). PR #101 đã gộp và lên máy chủ 23/12
   - [x] **Tìm nguyên lý gốc** (CEO giao 23/12): mỗi sao một chữ, 14 sao trên hai vòng cứng, 144 khuôn; bảng 141 lối dẫn, mục "Vì sao" trong bài
         ([ADR-0020](decisions/0020-tu-vi-nguyen-ly-goc-khi-va-khung-sao.md), [vòng 5](design/NGUYEN-LY-GOC-vong-5-tu-vi.md)). PR #102, đã gộp và lên máy chủ 23/12
-  - [ ] **Dọn sạch mảng Tử Vi** (CEO giao 23/12): [kế hoạch năm đợt](design/KE-HOACH-DON-SACH-TU-VI-2026-12-23.md), CEO chốt 23/12
+  - [x] **Dọn sạch mảng Tử Vi** (CEO giao 23/12): [kế hoạch năm đợt](design/KE-HOACH-DON-SACH-TU-VI-2026-12-23.md), CEO chốt 23/12
     - [x] Đợt 1, cửa vào bài luận ([ADR-0022](decisions/0022-tu-vi-cua-vao-bai-luan.md)): PR #104, đã gộp và lên máy chủ 23/12
-    - [ ] Đợt 2, sổ luật gốc ([ADR-0025](decisions/0025-so-luat-goc-tu-vi-va-phai-tu-hoa-toi-moi-man-hinh.md)): PR #106, đã gộp và lên máy chủ 23/12.
-          Còn nợ: bài 99 xu và mục hợp tuổi chưa theo phái Tứ Hóa khách chọn
-    - [ ] Đợt 3 dọn kho và thư viện · Đợt 4 sách đọc tiếp · Đợt 5 nguyên lý gốc và dọn mã
-  - [ ] Đọc kỹ 56 ý nhiều sách cùng nói mà chưa dẫn được từ chữ của sao, bắt đầu từ cung Phu Thê; rồi tới gốc của Tứ Hóa
+    - [x] Đợt 2, sổ luật gốc ([ADR-0025](decisions/0025-so-luat-goc-tu-vi-va-phai-tu-hoa-toi-moi-man-hinh.md)): PR #106, đã gộp và lên máy chủ 23/12.
+          Phần còn nợ (bài 99 xu, hợp tuổi theo phái Tứ Hóa khách chọn) đã làm ở đợt 5
+    - [x] Đợt 3, kho và thư viện ([ADR-0029](decisions/0029-toan-thu-chu-han-vao-bai-va-danh-muc-tu-dem.md)): PR #110, đã gộp và lên máy chủ 23/12.
+    - [x] Đợt 4, sách đọc tiếp ([ADR-0030](decisions/0030-sach-doc-tiep-thanh-bang-dieu-kien.md)): PR #111, đã gộp và lên máy chủ 23/12.
+      Còn nợ: lời Toàn Thư quyển 1 (phú, vấn đáp) chưa vào bài.
+    - [x] Đợt 5, nguyên lý gốc và dọn mã ([ADR-0032](decisions/0032-goc-tu-hoa-va-don-ma-tu-vi.md)): PR #113, đã gộp và lên máy chủ 23/12.
+      Còn nợ: ảnh lá bài 752 MB ([đề xuất](design/DE-XUAT-ANH-LA-BAI-2026-12-23.md)), chờ CEO chọn chỗ cất bản gốc.
+  - [x] Đọc kỹ các ý nhiều sách cùng nói mà chưa dẫn được, tìm gốc của Tứ Hóa ([vòng 6](design/NGUYEN-LY-GOC-vong-6-tu-hoa-va-sao-phu.md)) — 23/12
+  - [ ] Dẫn theo cặp sao cho 61 ý "chỉ đúng khi có sao khác đi cùng"
   - [x] Chép hình độ sáng của Toàn Thư (quyển 2, trang in 87) thành `data/tu_vi/do_sang_toan_thu_zh.json`, có test tự
         kiểm: bảng đang dùng chỉ giống hình 66 ô, khác 95 ô
   - [x] Chép bảng độ sáng của «Tử Vi Đẩu Số Tân Biên» (trang 3–8) thành `data/tu_vi/do_sang_tan_bien.json`: bảng đang
@@ -180,7 +185,12 @@
 0. **Người dùng thật đầu tiên** (CEO duyệt 23/12, [ADR-0031](decisions/0031-dem-buoc-khach-di-va-trang-dau-cho-nguoi-moi.md)) — làm trước mọi việc dưới đây
    - [x] Đi thử như người mới trên trang thật, ghi chỗ vướng
    - [x] Trang đầu mới, lời mời thay cho báo lỗi, đếm chín bước, ô góp ý; sửa báo cáo Bát Tự và đại vận Hà Lạc
+   - [ ] Khoá máy viết riêng cho trang (DeepSeek hoặc gói MiniMax khác), trước khi mời khách — **CEO làm**
    - [ ] CEO gửi link cho chừng 10 người quen; đọc bảng "Khách dừng ở đâu" và góp ý, sửa bước rơi nhiều nhất
+   - [x] **Tìm lại giờ sinh** dựng lại theo phép phối kiểm của sách, mở cho khách, không cần máy viết; bảng đổi giờ đồng hồ 1943–1975
+         ([ADR-0033](decisions/0033-tim-gio-sinh-theo-sach-va-gio-dong-ho-1943-1975.md)) — PR #116, **CEO duyệt gộp 23/12** ("Chưa gọi, gộp được")
+   - [ ] Có tự lùi giờ đồng hồ cho mọi lá số của người sinh 1943–1975 không — **chờ CEO quyết** (ADR-0033, mục việc để lại)
+   - [x] Ứng dụng chat chưa gọi cổng `birth-hour-quiz-v2` (CEO xác nhận 23/12); khi làm thì gọi thẳng `POST /api/gio-sinh/tim`
    - [ ] Mục riêng cho nữ mệnh trong bài Bát Tự: soát lời theo sách rồi mới bật
 1. [x] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — CEO đồng ý 23/12, [ADR-0027](decisions/0027-kho-chinh-nam-trong-o-luu-ben.md)
 2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**

@@ -88,6 +88,55 @@ def _them_nguyet_do(per_palace: dict, la_so: dict) -> dict[str, list]:
     return ra
 
 
+def _them_sach_bang(per_palace: dict, la_so: dict) -> dict[str, list]:
+    """Lời các sách đã chép thành bảng điều kiện, đặt lên đầu ô của từng sao: Toàn Thư dịch từ chữ Hán (Mệnh ở quyển 2, ADR-0029; các cung
+    kia ở quyển 3, ADR-0030), Tân Biên, và lời Trung Châu về bốn sao đổi tính (ADR-0030). Lời nặng không vào đây, để máy viết
+    khỏi kể lại; phần "Mười hai cung" nhận đủ và xếp lời nặng vào mục để riêng."""
+    from engine.tu_vi.nguyet_do import La
+    from engine.tu_vi import hoa_dieu, tan_bien, toan_thu_q3, toan_thu_q3_sau
+    from engine.tu_vi.toan_thu_q2 import PHAI, y_menh
+    la = La(la_so)
+    ra = {"menh": y_menh(la)}
+    for cung in toan_thu_q3.DONG:
+        ra[cung] = [(s, {**y, "phai": phai, "muon": muon}) for sach, phai in ((toan_thu_q3, PHAI), (tan_bien, tan_bien.PHAI))
+                    for muon in (False, True) for s, y in sach.y_cung(la, cung, muon=muon)]
+    for cung in ra:
+        ra[cung] = [*ra[cung], *((s, {**y, "phai": PHAI}) for s, y in toan_thu_q3_sau.y_the(la, cung))]
+    for cung, ds in hoa_dieu.cac_y(la_so, la).items():
+        ra.setdefault(cung, []).extend((s, {**y, "phai": hoa_dieu.PHAI}) for s, y in ds)
+    for cung, ds in ra.items():
+        o = per_palace.get(cung) or per_palace.get((la_so.get("fn_to_chi") or {}).get(cung))
+        for sao, y in reversed(ds):            # xếp ngược để Toàn Thư đứng đầu ô
+            cv = o and (o["cross_views"].get(sao) or o["phu_tinh_views"].get(sao))
+            if not cv or y["vi_rieng"] or y.get("muon"):
+                continue
+            phai = y.get("phai", PHAI)
+            cv["schools"] = {phai: [y, *cv["schools"].get(phai, [])], **{k: a for k, a in cv["schools"].items() if k != phai}}
+            cv["schools_present"] = [sc for sc, a in cv["schools"].items() if a]
+            cv["total_atoms"] += 1
+    return ra
+
+
+TEN_SACH_HAN = {"toan_thu_han": "Toàn Thư", "ham_so": "Hàm Số"}
+
+
+def _van_theo_sach(van_views: dict, la_so: dict, chi: str) -> list[dict]:
+    """Lời Toàn Thư và Hàm Số nói riêng cho sao gặp trong hạn, thêm vào ô của sao; trả về lời nặng để màn hình đặt ở mục riêng."""
+    from engine.tu_vi.khop_la import IDX_TO_CHI
+    from engine.tu_vi.nguyet_do import La
+    from engine.tu_vi.loi_han import cac_loi
+    nang = []
+    for phai, sao, y in reversed(cac_loi(La(la_so), IDX_TO_CHI.index(chi))):      # xếp ngược để cổ văn đứng đầu ô
+        if y["vi_rieng"]:
+            nang.insert(0, {"sao": sao, "sach": TEN_SACH_HAN[phai], **y})
+            continue
+        cv = van_views.setdefault(sao, {"schools": {}, "schools_present": [], "total_atoms": 0})
+        cv["schools"] = {phai: [y, *cv["schools"].pop(phai, [])], **cv["schools"]}
+        cv["schools_present"] = list(cv["schools"])
+        cv["total_atoms"] += 1
+    return nang
+
+
 # Việc 2 — lọc điều kiện miếu-hãm: sách nói "nhập miếu thì X / hãm thì Y",
 # phải đối chiếu trạng thái sao THẬT của lá số. KHÔNG xóa atom (giữ đủ 2 vế
 # bám sách) — chỉ annotate khớp/lệch + đẩy atom lệch điều kiện xuống cuối.
@@ -278,6 +327,11 @@ def render_3_layer(la_so: dict) -> dict:
     except Exception:  # một phái hỏng thì các phái khác vẫn phải hiện
         _log.exception("lỗi nối bộ Nguyệt Đồ")
         nguyet_do = {}
+    try:
+        sach_bang = _them_sach_bang(per_palace, la_so)
+    except Exception:
+        _log.exception("lỗi nối các sách đã chép thành bảng")
+        sach_bang = {}
 
     # Việc 2 — đối chiếu miếu-hãm: annotate atoms khớp/lệch điều kiện
     star_levels = _build_star_levels(la_so.get("chinh_tinh_per_palace") or {})
@@ -373,8 +427,14 @@ def render_3_layer(la_so: dict) -> dict:
                 if lv:
                     cv["mieu_ham"] = lv
                 van_views[star] = cv
+        loi_nang = []
+        try:
+            loi_nang = _van_theo_sach(van_views, la_so, dv["chi"])
+        except Exception:
+            _log.exception("lỗi nối lời sách về hạn")
         dai_van_view = {
             **dv,
+            "loi_nang": loi_nang,
             "cross_views": van_views,
             "total_atoms": sum(cv["total_atoms"] for cv in van_views.values()),
             "vo_chinh_dieu": muon_info is not None,
@@ -435,7 +495,7 @@ def render_3_layer(la_so: dict) -> dict:
     # Phần đọc chính theo 12 cung, bằng lời thường (ADR-0017). Hỏng thì phần dẫn chứng bên dưới vẫn còn.
     try:
         from engine.tinh_hoa.doc_cung import muoi_hai_cung
-        muoi_hai = muoi_hai_cung(per_palace, la_so, la_may, nguyet_do)
+        muoi_hai = muoi_hai_cung(per_palace, la_so, la_may, nguyet_do, sach_bang)
     except Exception:
         _log.exception("lỗi dựng phần mười hai cung")
         muoi_hai = []

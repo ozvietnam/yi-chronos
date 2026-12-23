@@ -10,6 +10,7 @@ import { activePerson, loadMyPersons, personLabel, persons, setActivePerson } fr
 import { addPerson, updatePerson } from "../stores/profileStore.js";
 import { kemTuHoaPhai, phaiTuHoa } from "../composables/useTuHoaPhai.js";
 import { ghiBuoc } from "../lib/buoc.js";
+import { gioSinhCho } from "../lib/gioSinhChon.js";
 import { loiDeHieu, moDangKy, sangMuc } from "../lib/loiDeHieu.js";
 import { renderMarkdown } from "../utils/tuviMarkdown.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
@@ -27,6 +28,8 @@ const ketQua = ref(null);
 const dangTai = ref(false);
 const hong = ref("");
 const viecNhanh = ref(null);
+const ngayDangGo = ref("");   // ngày đã gõ dù chưa chọn giờ, đưa sang "Không nhớ giờ sinh?"
+const vuaDien = ref("");      // giờ vừa nhận về từ "Tìm lại giờ sinh"
 const oKetQua = ref(null);
 let luot = 0;
 
@@ -59,6 +62,7 @@ async function xem() {
       setActivePerson(cu ? cu.id : addPerson(hoSo).id);
     }
     nhapLai.value = false;
+    vuaDien.value = "";
   } catch (e) {
     baoLoi.value = e.message || loiDeHieu(0);
   }
@@ -92,6 +96,18 @@ async function tai() {
 watch([() => activePerson.value?.birth_datetime_local, () => activePerson.value?.gender, () => activePerson.value?.person_key, phaiTuHoa], tai, { immediate: true });
 watch(hienO, async (hien) => { if (hien) moO(); else { await nextTick(); oKetQua.value?.scrollIntoView?.({ block: "start" }); } });
 
+// Chọn xong một giờ ở "Tìm lại giờ sinh" (ở trang này hay mục khác): mở ô nhập, điền sẵn, để người dùng tự bấm xem.
+watch(gioSinhCho, async (c) => {
+  if (!c) return;
+  gioSinhCho.value = null;
+  nhapLai.value = true;
+  await nextTick();
+  await nextTick();   // chờ lượt `moO()` của watch(hienO) xong rồi mới điền đè
+  Object.assign(nhap, { sinh: c.sinh, gioi: c.gioi });
+  vuaDien.value = `giờ ${c.gio}${c.daLui ? " (giờ đã lùi lại so với đồng hồ năm ấy)" : ""}`;
+  baoLoi.value = "";
+}, { immediate: true });
+
 const chuyen = computed(() => renderMarkdown(String(ketQua.value?.lop_1_chuyen_ve_anh || "").replace(/^\s*##? [^\n]*\n+/, "")));
 
 async function docCung(cung) {
@@ -119,12 +135,13 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           </fieldset>
         </div>
         <p class="tc-nhan">Ngày giờ sinh, theo dương lịch</p>
-        <ONgaySinh v-model="nhap.sinh" @loi="(l) => (loiSinh = l)" />
+        <ONgaySinh v-model="nhap.sinh" @loi="(l) => (loiSinh = l)" @ngay="(n) => (ngayDangGo = n)" />
+        <p v-if="vuaDien" class="tc-phu" role="status">Đã điền {{ vuaDien }} theo kết quả tìm giờ sinh. Bấm “Xem lá số” để mở lá số giờ này.</p>
         <p v-if="baoLoi" role="alert" class="tc-loi">{{ baoLoi }}</p>
         <div class="tc-nut">
           <button type="submit" class="chinh">Xem lá số</button>
           <button v-if="nhapLai" type="button" @click="nhapLai = false">Thôi</button>
-          <button type="button" class="link" @click="viecNhanh?.openTask('quiz')">Không nhớ giờ sinh?</button>
+          <button type="button" class="link" @click="viecNhanh?.openTask('quiz', { ngay: ngayDangGo, gioi: nhap.gioi })">Không nhớ giờ sinh?</button>
         </div>
         <p v-if="!isAuthenticated" class="tc-phu">Ngày sinh được gửi lên máy chủ để tính rồi thôi, không lưu lại. Hồ sơ chỉ nằm trên máy của bạn.</p>
       </form>

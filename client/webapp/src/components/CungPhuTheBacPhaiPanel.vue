@@ -76,17 +76,17 @@ const nguUanPhuThe = computed(() => nguUanFocus.value?.phu_the || null);
 const laSoFull = computed(() => result.value?.la_so || null);
 
 // Engine v2 — 6 quy luật mới (Tứ Hóa, đào hoa phạm chủ, Tả-Hữu hội, đối cung, Mệnh chủ)
-const v2 = computed(() => result.value?.v2 || null);
+const v2 = computed(() => result.value?.quy_luat || null);
 const v2Bias = computed(() => v2.value?.tu_tham_bias || null);
 const v2Rules = computed(() => v2.value?.quy_luat_v2 || null);
 
 // Engine v3 — cross-bind Phúc Đức + Mệnh
-const v3Rules = computed(() => result.value?.v3?.quy_luat_v3 || null);
-const v3CrossBind = computed(() => result.value?.v3?.cross_bind_phuc_duc || null);
+const v3Rules = computed(() => result.value?.quy_luat?.quy_luat_v3 || null);
+const v3CrossBind = computed(() => result.value?.quy_luat?.cross_bind_phuc_duc || null);
 
 // Engine v4 — Phase 2-5 (13 quy luật cross-bind 12 cung) + meta panorama
-const v4Rules = computed(() => result.value?.v4?.quy_luat_v4 || null);
-const v4Panorama = computed(() => result.value?.v4?.panorama_hon_nhan || null);
+const v4Rules = computed(() => result.value?.quy_luat?.quy_luat_v4 || null);
+const v4Panorama = computed(() => result.value?.quy_luat?.panorama_hon_nhan || null);
 const v4DetectedRules = computed(() => {
   const rules = v4Rules.value || {};
   return Object.entries(rules)

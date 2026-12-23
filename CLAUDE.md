@@ -137,14 +137,14 @@ Phú Thái Vi: phải kết hợp 2 lớp:
 ### 4 BƯỚC luận giải Tử Vi
 
 1. Lập lá số an sao chính xác (CƠ) — `engine/tu_vi/an_sao.py`
-2. Match cách cục kinh điển từ Phú Thái Vi (545 cách) — `engine/tu_vi/cach_cuc_dict.py` (DICT TRƯỚC, DeepSeek SAU)
+2. Match cách cục theo điều kiện chép từ sách — `engine/tu_vi/cach_cuc_sach.py` (ADR-0015, 0025; bảng 545 tên cũ chỉ còn là dữ liệu)
 3. Xét sinh khắc + biến hóa: Đại Vận đi qua cung → "Chư tinh cát phùng hung dã cát, chư tinh hung phùng cát dã hung"
 4. TÂM (lý chỉ dị minh): luận theo nguyên lý đồng dạng, KHÔNG predict
 
 ### 📚 Detail
 - Journal: `docs/design/tu-vi-tham-nhuan-quyen-1.md` (thâm nhuần 64 trang Q1, 5 insights)
 - Dict: `data/yi_publishing/q1_tuvi/master/cach_cuc_index.json` (545 cách)
-- Engine: `engine/tu_vi/cach_cuc_dict.py` + `concept_dict.py`
+- Engine: `engine/tu_vi/cach_cuc_sach.py` + `concept_dict.py`
 - Wiki: 320 concepts + 545 cách vào `data/yi_wiki/wiki.sqlite3` (corpus `tuvidauso-zh-q1`)
 - Author: Trần Đoàn (author_id=135, tier_in_lineage=1)
 
@@ -418,9 +418,17 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-23 🎓 LUẬT KHÔNG GHI TRANG SÁCH THÌ SAI MÀ KHÔNG AI BIẾT (ADR-0025)**: kê hết phép an sao và 40 cách cục rồi mở từng trang sách: bốn bảng an sai, 14 cách cục đặt sai điều kiện ("ngựa què" lấy sao Tuyệt thay vì Đà La, báo cho nửa số lá). Bài học: (1) phép nào cũng phải có dòng trong sổ, chép phép của SÁCH thành công thức cho máy so, thiếu dòng thì cổng đỏ; (2) một cách báo cho nửa số lá, hay không lá nào, đều là dấu hiệu chép sai điều kiện; (3) gặp điều kiện lạ phải báo lỗi: trả "không khớp" đã làm hai cách im lặng nhiều tháng; (4) khoá của bài lưu sẵn phải gồm mọi thứ bài ấy dựa vào, không thì hai người nhận chung một bài; (5) đổi người xem thì bỏ cả câu trả lời về trễ của người trước.
 
+- **2026-12-23 🎓 KẾ HOẠCH CŨNG PHẢI ĐO LẠI TRƯỚC KHI LÀM (ADR-0029)**: kế hoạch định gom 14.958 ý trùng; đo ra không câu nào lặp tới khách, nên bỏ việc ấy thay vì dựng một bảng không ai đọc. Bài học: (1) tác giả đã soạn sẵn "sao này ở cung này, người sinh năm này" thì chép thành bảng điều kiện, đừng bắt máy gắn thẻ; (2) bản dịch có thể thừa một chữ can mà đọc không thấy: dò từng dòng với chữ Hán, lệch thì mở ảnh trang; (3) bài kiểm thoát sớm vì sai tên bảng vẫn xanh: thiếu dữ liệu thì phải đỏ; (4) tên tệp không phải tên sách, mở trang đầu mà đọc.
+
 - **2026-12-23 🎓 TEST XANH, KHÁCH VẪN NHẬN BÀI HỎNG (ADR-0028)**: đưa bản mới lên rồi thử bài thật bằng ngày sinh giả mới thấy hội đồng trả về mã chia việc, 14 bài khách đã mua kèm mục "GAP" của máy, và ba sage chạy với lời nhắc rỗng nhiều tháng vì gói Docker bỏ mọi tệp `.md`. Bài học: (1) test dùng máy viết giả không thấy được bài thật, nên sau mỗi lần đưa lên phải đọc trọn vài bài thật; (2) hàm đọc tệp trả chuỗi rỗng khi thiếu tệp là lỗi câm, phải có test cho gói; (3) đừng dặn máy viết "bỏ câu chưa đủ điều kiện", hãy bỏ câu ấy khỏi nguồn; (4) chỗ bắt lỗi rộng nuốt cả lỗi gõ nhầm tên trường của chính mình; (5) cắt dữ liệu theo số ký tự là cắt mù: sage Tử Vi của hội đồng chưa bao giờ thấy lá của khách vì bốn trụ đứng trước đã chiếm hết chỗ, và bài vẫn đọc xuôi tai vì máy tự đặt sao → lấy từng sao trong bài so lại với lá thật.
 
 - **2026-12-23 🎓 ĐI THỬ NHƯ NGƯỜI MỚI (ADR-0031)**: 21 tài khoản mà 90 ngày chỉ 2 người đăng nhập. Vào trang thật như khách lạ mới thấy: không có chỗ nhập ngày sinh, bấm đâu cũng gặp "HTTP 401", báo cáo miễn phí "30 trang" có ba trên mười mục luôn rỗng. Bài học: (1) mỗi đợt lớn phải đi hết đường của khách CHƯA có tài khoản, trên điện thoại, và chụp hình mà xem; (2) `except: pass` quanh một phép tính là mục rỗng vĩnh viễn, test phải đòi mọi mục có nội dung ở nhiều ngày sinh, và nam phải khác nữ; (3) sách có ví dụ làm trọn thì chép nguyên ví dụ thành test: đại vận Hà Lạc khởi sai hào ở 310 trên 400 lá mà 27 test cũ vẫn xanh, vì test chép lại luật sai của mã; (4) đo xong mới ghi số vào sổ.
+
+- **2026-12-23 🎓 TÁC GIẢ ĐÃ SOẠN SẴN THÌ CHÉP THÀNH BẢNG, ĐỪNG NHỜ MÁY TÁCH (ADR-0030)**: sáu cuốn, 2.165 dòng "cung, sao, thế, lời, trang". Bài học: (1) câu tự nói rõ nó hiện vì thế sao nào thì khách tin và mình kiểm được; (2) trước khi đọc cuốn thứ hai, dò xem nó có chép cuốn thứ nhất không: chép nhau thì tính một nguồn; (3) bản quét hỏng thì ghi "rút gọn", chỗ không đọc nổi để trống.
+
+- **2026-12-23 🎓 MÃ KHÔNG AI GỌI VẪN CÓ THỂ TRẢ LỜI SAI (ADR-0032)**: soát 26 cổng mồ côi mới thấy một cổng trả lá gõ tay sai, đang làm đường lùi cho trang luận. Bài học: (1) có test buộc cổng nào cũng có người gọi, hoặc ghi lý do giữ; (2) gộp nhiều đời máy thì chạy bản cũ và bản mới trên vài trăm lá, cùng hạt ngẫu nhiên, đòi giống hệt; (3) tách giao diện thì so từng phần tử và từng thuộc tính hiển thị của hai bản: nhờ vậy lộ lỗi bài của người trước nằm dưới lá người sau; (4) danh sách phải học thuộc ("người năm X ở cung Y") thì hỏi nó được TÍNH từ gì; (5) sách nói "chỉ có một cách" thì cho máy đếm hết các cách: có bốn cách khác còn hợp luật hơn; (6) phiên khác cũng đang lấy số quyết định: xem nhánh chính trước khi đặt số.
+
+- **2026-12-23 🎓 TEST XANH TRÊN BẢNG TỰ ĐẶT LÀ MÁY TỰ KHEN MÌNH (ADR-0033)**: máy tìm giờ sinh cũ có 74 test xanh, giả lập ra đúng 87%, nhưng "đúng" là so với chính các bảng không nguồn của nó (giờ thức dậy, xoáy đầu), năm nét không đổi theo giờ, và hết khoá máy viết thì cả tính năng chết. Dựng lại theo phép phối kiểm của «Tử Vi Nghiệm Lý» và «Tử Vi Giảng Minh». Bài học: (1) đo độ đúng thì phải có mốc ở NGOÀI mã: ví dụ làm trọn của sách, sổ múi giờ, bản in thứ hai; (2) việc tính được bằng lá số thì không giao cho máy viết; (3) hai bản sách nói trái nhau thì đừng chọn một bên cho gọn: câu xoáy đầu chỉ tính khi có hai xoáy, ngôi thứ của nữ tuổi âm thì không hỏi; (4) giờ trên giấy khai sinh là giờ ĐỒNG HỒ: 1943–1975 đồng hồ Việt Nam chạy sớm một, hai tiếng, mỗi miền một khác, và phép chỉnh giờ mặt trời thật đã lệch đúng một tiếng vì coi đồng hồ luôn ở múi 7; (5) sửa một đường tính giờ thì soát cả đường bên cạnh: Tử Vi lùi mà Bát Tự không lùi là hai lá của một người lệch nhau; (6) nói trước giới hạn: phép này chỉ tách được hai giờ liền nhau, không biết gì thì thường còn hai giờ.
 
 Mỗi lesson kéo theo skill / discipline update trong file này.
 

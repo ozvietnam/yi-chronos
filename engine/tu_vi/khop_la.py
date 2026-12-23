@@ -22,6 +22,8 @@ Luật (cố ý NGHIÊNG VỀ GIỮ, chỉ bỏ khi chắc):
 6. Câu nhắc các sao khác mà KHÔNG sao nào trong đó ở cùng cung / cung chiếu (có chữ "giáp" thì tính cả hai
    cung kề)                                                               → không khớp.
    Có ít nhất một sao trong đó → khớp (sách hay liệt kê nhiều trường hợp trong một câu).
+   Riêng câu mở đầu thẳng bằng "Nếu <sao khác> Hóa X": có mặt sao ấy chưa đủ, nó phải mang đúng Hóa ấy. Vế "nhưng nếu…"
+   ở giữa câu thì không tính, vì phần đầu câu vẫn đúng với lá.
 7. Câu đòi sao khác "ở cùng cung" (không kèm "hoặc chiếu") mà các sao ấy chỉ ở cung chiếu, và câu không có
    trường hợp nào khác hợp lá                                             → không khớp.
 8. Câu mở đầu bằng "Mệnh vô chính diệu" mà cung Mệnh của lá có sao chính  → không khớp.
@@ -260,6 +262,12 @@ def doc_cau(chu: str) -> dict:
     def _sao_hoa(m: re.Match) -> str:
         yc["hoa"].append((_TEN_MA[m.group(1).lower()], _HOA_MA[m.group(2).lower()]))
         return "§"
+    # Câu trích mở đầu thẳng bằng điều kiện và không có vế "nếu" nào khác. Vế "nhưng nếu…" ở giữa câu thì không tính: phần đầu vẫn đúng.
+    trich = re.split(r"[?\n]", t)[-1].strip(" \"“'‘:.-")
+    dau = re.match(r"(?:[Nn]ếu|[Kk]hi|[Hh]ễ|[Gg]ặp)\s+(?:gặp\s+)?", trich)
+    m = _SAO_HOA_RE.match(trich, dau.end()) if dau else None
+    if m and not re.search(r"(?<!\w)(?:hoặc|hay)\s|(?<!\w)[Nn]ếu(?!\w)", trich[m.end():].split(",")[0]) and len(re.findall(r"(?<!\w)[Nn]ếu(?!\w)", trich)) < 2:
+        yc["neu_hoa"] = (_TEN_MA[m.group(1).lower()], _HOA_MA[m.group(2).lower()])
     t = _SAO_HOA_RE.sub(_sao_hoa, t)
 
     # Tên sao đầy đủ: chữ đầu phải viết hoa ("thái dương" thường là chữ thường khi nói mặt trời).
@@ -401,6 +409,10 @@ def khop(yc: dict, la: dict, sao_chinh: str | None = None, chi_goc: int | None =
         for s, h in yc["hoa"]:
             if s != sao_chinh:
                 khac.append((f"{TEN_VN.get(s, s)} {TEN_VN[h]}", tu_hoa.get(h) == s and s in co_mat))
+        # Cả câu đứng sau "Nếu <sao khác> Hóa X": có mặt sao ấy chưa đủ, nó phải đang mang đúng Hóa ấy.
+        if yc.get("neu_hoa") and yc["neu_hoa"][0] != sao_chinh and not any(tu_hoa.get(h) == s for s, h in yc["hoa"]):
+            s, h = yc["neu_hoa"]
+            return KHONG_KHOP, f"câu nói về khi {TEN_VN.get(s, s)} {TEN_VN[h]}; trên lá này thì không"
     for nh in yc["sao"]:
         cac = [n for n in nh["nhom"] if sao_chinh not in n]
         la_cap_phu = len(nh["nhom"]) == 2 and frozenset(n[0] for n in nh["nhom"]) in _CAP_MOT_LA_DU

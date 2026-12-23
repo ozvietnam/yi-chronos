@@ -340,6 +340,7 @@ from api.sync import router as sync_router  # noqa: E402
 from api.cross_paradigm import router as cross_paradigm_router  # noqa: E402  (#55/#56)
 from api.tu_vi_routes import router as tu_vi_router  # noqa: E402  (tách domain Tử Vi khỏi main)
 from api.buoc_di import router as buoc_di_router
+from api.gio_sinh import router as gio_sinh_router
 app.include_router(auth_router)
 app.include_router(sync_router)
 app.include_router(admin_router)
@@ -350,6 +351,7 @@ app.include_router(hoang_cuc_router)
 app.include_router(cross_paradigm_router)
 app.include_router(tu_vi_router)
 app.include_router(buoc_di_router)
+app.include_router(gio_sinh_router)
 
 # ⭐ Serve figures from restored books — cho UI hiển thị ảnh minh hoạ
 from fastapi.staticfiles import StaticFiles
@@ -1519,7 +1521,7 @@ def than_so_compatibility_pdf(request: ThanSoCompatRequest):
 def bat_tu_cast(request: BatTuCastRequest, caller: dict = Depends(require_caller)) -> dict[str, object]:
     """Cast a Bát Tự chart (Tứ trụ + Thập thần + Ngũ hành balance)."""
     from engine.bat_tu import cast_bat_tu
-    from core.true_solar_time import resolve_longitude
+    from core.true_solar_time import province_mien, resolve_longitude
 
     result = cast_bat_tu(
         birth_datetime_local=request.birth_datetime_local,
@@ -1528,6 +1530,7 @@ def bat_tu_cast(request: BatTuCastRequest, caller: dict = Depends(require_caller
         birth_longitude=resolve_longitude(
             birth_longitude=request.birth_longitude, birth_province=request.birth_province
         ),
+        birth_mien=province_mien(request.birth_province),
     )
     return {
         "algorithm_version": ALGORITHM_VERSION,
@@ -5039,40 +5042,7 @@ def yi_wiki_stats() -> dict:
     return {"status": "ok", "stats": get_store().stats()}
 
 
-# ─── Tử Vi glossary endpoints (tooltip data + on-demand search) ───────────────
-
-_GLOSSARY_CACHE: dict = {}
-_GLOSSARY_MTIME: float = 0.0
-
-
-def _load_glossary() -> dict:
-    """Load + cache glossary JSON (reload if file mtime changes)."""
-    global _GLOSSARY_CACHE, _GLOSSARY_MTIME
-    from pathlib import Path
-    import json as _json
-    p = Path(__file__).resolve().parent.parent / "data/yi_wiki/glossary_tu_vi.json"
-    if not p.exists():
-        return {}
-    mtime = p.stat().st_mtime
-    if not _GLOSSARY_CACHE or mtime != _GLOSSARY_MTIME:
-        with p.open() as f:
-            _GLOSSARY_CACHE = _json.load(f)
-        _GLOSSARY_MTIME = mtime
-    return _GLOSSARY_CACHE
-
-
-@app.get("/api/yi-wiki/glossary/tu-vi")
-def yi_wiki_glossary_tuvi() -> dict:
-    """Trả full glossary Tử Vi (sao + cung + hóa + cách cục) cho frontend tooltip.
-
-    Frontend load 1 lần khi mount TuViLaSoPanel, cache in-memory để hover tooltip.
-    """
-    g = _load_glossary()
-    if not g:
-        return {"status": "error", "message": "Glossary not built. Run scripts/build_glossary_json.py"}
-    return {"status": "ok", "glossary": g}
-
-
+# ─── Tử Vi glossary (tooltip) ───────────────
 @app.get("/api/yi-wiki/glossary/tu-vi-full")
 def yi_wiki_glossary_tuvi_full() -> dict:
     """Glossary Tử Vi FULL từ concept_index wiki (787+ concepts school=tu_vi).
@@ -5526,34 +5496,6 @@ def yi_wiki_life_overview(req: LifeOverviewRequest) -> dict:
     except Exception:
         logging.getLogger("yi.life_overview").exception("không lập được báo cáo Bát Tự")
         return {"status": "error", "message": "Chưa lập được báo cáo. Bạn kiểm tra lại ngày giờ sinh rồi thử lại."}
-
-
-@app.get("/api/yi-wiki/birth-hour-quiz/questions")
-def yi_wiki_quiz_questions() -> dict:
-    from engine.yi_wiki.birth_hour_quiz import get_questions
-    return {"status": "ok", "questions": get_questions()}
-
-
-class BirthHourQuizRequest(BaseModel):
-    answers: dict
-
-
-@app.post("/api/yi-wiki/birth-hour-quiz/analyze")
-def yi_wiki_quiz_analyze(req: BirthHourQuizRequest) -> dict:
-    from engine.yi_wiki.birth_hour_quiz import analyze_quiz, CHI_HOURS
-    r = analyze_quiz(req.answers)
-    return {
-        "status": "ok",
-        "most_likely": r.most_likely,
-        "confidence": r.confidence,
-        "interpretation": r.interpretation,
-        "top3": [
-            {"chi": c, "score": s, "range": CHI_HOURS[c]["range"],
-             "label": CHI_HOURS[c]["label"], "trait": CHI_HOURS[c]["trait"]}
-            for c, s in r.top3
-        ],
-        "all_scores": r.scores,
-    }
 
 
 class MarriageCompatRequest(BaseModel):
@@ -7883,81 +7825,10 @@ def yi_publishing_phu_thai_vi() -> dict:
         return {"status": "error", "message": str(e)}
 
 
-def _founder_cache_read(kind: str, legacy_filename: str) -> dict:
-    """Read founder cache: new structure first, fall back to legacy path."""
-    _pub_data = PUBLISHING_PROJECT_ROOT / "data" / "yi_publishing"
-    new_p = _pub_data / "analysis_cache" / "_founder" / f"{kind}.json"
-    if new_p.exists():
-        try:
-            return {"status": "ok", **json.loads(new_p.read_text())}
-        except Exception as e:
-            return {"status": "error", "message": str(e)}
-    legacy = _pub_data / "translations" / "tuvidauso-zh" / legacy_filename
-    if not legacy.exists():
-        return {"status": "error", "message": "Not generated yet"}
-    try:
-        return {"status": "ok", **json.loads(legacy.read_text())}
-    except Exception as e:
-        return {"status": "error", "message": str(e)}
-
-
-@app.get("/api/yi-publishing/phu/founder-reading")
-def yi_publishing_phu_founder_reading(request: Request) -> dict:
-    """Return personalized Phú Thái Vi readings for founder chart. Owner-only."""
-    from api.auth import require_owner
-    require_owner(request)
-    return _founder_cache_read("phu_reading", "_phu_reading_founder.json")
-
-
-@app.get("/api/yi-publishing/cach-cuc/founder/{cach_id}")
-def yi_publishing_cach_cuc_founder(cach_id: str, request: Request) -> dict:
-    """Return founder's deep reading for a specific cách cục. Owner-only."""
-    from api.auth import require_owner
-    require_owner(request)
-    p = PUBLISHING_PROJECT_ROOT / "data" / "yi_publishing" / "translations" / "tuvidauso-zh" / f"_cach_{cach_id}_founder.json"
-    if not p.exists():
-        return {"status": "error", "message": f"Cách cục '{cach_id}' chưa có deep reading"}
-    try:
-        return {"status": "ok", **json.loads(p.read_text())}
-    except Exception as e:
-        return {"status": "error", "message": str(e)}
-
-
-@app.get("/api/yi-publishing/anh-deep-analysis")
-def yi_publishing_anh_deep(request: Request) -> dict:
-    """Return anh's deep analysis (cách cục discovery + synastry with wife). Owner-only."""
-    from api.auth import require_owner
-    require_owner(request)
-    return _founder_cache_read("deep_analysis", "_anh_deep_analysis.json")
-
-
 # ─── Serve built Vue webapp (production: SPA fallback) ─────────────────
 # In prod, the Vue dist is built into client/webapp/dist and served by
 # this FastAPI app. /api/* and /figures/* keep their existing handlers.
 from fastapi.responses import FileResponse as _FileResponse
-
-@app.get("/api/yi-publishing/dai-van/founder")
-def yi_publishing_dai_van_founder(request: Request) -> dict:
-    """Return anh's 12 Đại Vận annotations. Owner-only."""
-    from api.auth import require_owner
-    require_owner(request)
-    return _founder_cache_read("dai_van", "_dai_van_founder.json")
-
-
-@app.get("/api/yi-publishing/luu-nien/founder")
-def yi_publishing_luu_nien_founder(request: Request) -> dict:
-    """Return anh's Lưu Niên 2026-2030. Owner-only."""
-    from api.auth import require_owner
-    require_owner(request)
-    return _founder_cache_read("luu_nien", "_luu_nien_founder.json")
-
-
-@app.get("/api/yi-publishing/luu-nguyet-2026/founder")
-def yi_publishing_luu_nguyet_2026_founder(request: Request) -> dict:
-    """Return anh's Lưu Nguyệt 12 tháng âm năm 2026. Owner-only."""
-    from api.auth import require_owner
-    require_owner(request)
-    return _founder_cache_read("luu_nguyet", "_luu_nguyet_2026_founder.json")
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -8681,250 +8552,6 @@ def yi_admin_users_list_for_vip(request: Request) -> dict:
 
 
 
-
-
-# ════════════════════════════════════════════════════════════════════════
-# Birth Hour Quiz v2 — multi-round adaptive trait-based hour inference
-# ════════════════════════════════════════════════════════════════════════
-from api.schemas import (
-    BirthHourQuizV2StartRequest,
-    BirthHourQuizV2SubmitRequest,
-    BirthHourQuizV2SaveRequest,
-)
-
-_QUIZ_V2_DB = str(PUBLISHING_PROJECT_ROOT / "data" / "yi_users" / "users.sqlite3")
-
-_QUIZ_V2_MAX_ROUNDS = {"single_round": 1, "two_round": 2, "three_round": 3}
-
-
-def _quiz_v2_build_final_result(sess: dict, scores: dict, result, status: str) -> dict:
-    """Construct human-readable final result with per-candidate reasoning hints."""
-    from engine.yi_wiki.birth_hour_quiz_v2.rules.branches import HOUR_RANGES
-    top_candidates = [result] if isinstance(result, str) else list(result)
-    sorted_scores = sorted(scores.items(), key=lambda kv: -kv[1])
-    top_score = sorted_scores[0][1] if sorted_scores else 0
-    second = sorted_scores[1][1] if len(sorted_scores) > 1 else 0
-    if top_score - second >= 5:
-        confidence = "Cao"
-    elif top_score - second >= 2:
-        confidence = "Vừa"
-    else:
-        confidence = "Thấp"
-    return {
-        "status": status,
-        "top_chi": top_candidates[0] if top_candidates else None,
-        "top_candidates": top_candidates,
-        "confidence": confidence,
-        "scores": scores,
-        "hour_ranges": {
-            chi: f"{HOUR_RANGES[chi][0]}h-{HOUR_RANGES[chi][1]}h"
-            for chi in top_candidates if chi in HOUR_RANGES
-        },
-    }
-
-
-@app.post("/api/yi-wiki/birth-hour-quiz-v2/start")
-def quiz_v2_start(req: BirthHourQuizV2StartRequest, caller: dict = Depends(require_caller)):
-    """Start a new birth-hour quiz session: build candidates, derive traits, return round 1."""
-    from engine.yi_wiki.birth_hour_quiz_v2 import session_store
-    from engine.yi_wiki.birth_hour_quiz_v2.pillars import build_candidates
-    from engine.yi_wiki.birth_hour_quiz_v2.derivation import derive_all_traits
-    from engine.yi_wiki.birth_hour_quiz_v2.engine import detect_strategy, generate_questions
-
-    # Quiz start tốn LLM (derive traits) → siết: 10 session/ngày/user (#34).
-    rate_limit_caller(caller, bucket="quiz_start", limit=10, window_sec=86400)
-    try:
-        session_store.init_schema(_QUIZ_V2_DB)
-
-        hour_range = (req.hour_range.start, req.hour_range.end) if req.hour_range else None
-        candidates_list = build_candidates(
-            req.birth_date, req.timezone, hour_range, gender=req.gender,
-        )
-        if not candidates_list:
-            return {"status": "error", "message": "Không có candidate nào trong khoảng giờ này"}
-
-        strategy = detect_strategy([c["chi"] for c in candidates_list])
-        predictions = derive_all_traits(candidates_list)
-
-        questions = generate_questions(
-            strategy=strategy,
-            candidates=[c["chi"] for c in candidates_list],
-            predictions=predictions,
-            used_dimensions=set(),
-        )
-    except Exception as e:
-        import logging
-        logging.getLogger(__name__).exception("quiz_v2_start failed")
-        return {
-            "status": "error",
-            "message": f"Engine lỗi khi tạo quiz: {type(e).__name__}: {str(e)[:200]}",
-            "hint": ("Nếu Anh chọn 'Không nhớ gì' (12 candidates) có thể LLM overload. "
-                     "Thử range hẹp hơn: vd 6h-12h, 19h-24h, 12h-18h."),
-        }
-
-    sid = session_store.create_session(
-        _QUIZ_V2_DB,
-        user_id=None,
-        birth_date=req.birth_date,
-        timezone=req.timezone,
-        hour_range=hour_range,
-        gender=req.gender,
-        candidates_initial=[c["chi"] for c in candidates_list],
-        strategy=strategy,
-    )
-    session_store.update_session(
-        _QUIZ_V2_DB, sid,
-        rounds_data=[{
-            "round_num": 1,
-            "predictions": predictions,
-            "questions": questions,
-            "answers": None,
-        }],
-    )
-
-    return {
-        "status": "ok",
-        "session_id": sid,
-        "candidates": [c["chi"] for c in candidates_list],
-        "strategy": strategy,
-        "round_1": {
-            "round_num": 1,
-            "total_rounds": _QUIZ_V2_MAX_ROUNDS[strategy],
-            "questions": questions,
-        },
-    }
-
-
-@app.post("/api/yi-wiki/birth-hour-quiz-v2/submit-round")
-def quiz_v2_submit_round(req: BirthHourQuizV2SubmitRequest, caller: dict = Depends(require_caller)):
-    """Score a round's answers; return next round OR final result."""
-    from engine.yi_wiki.birth_hour_quiz_v2 import session_store
-    from engine.yi_wiki.birth_hour_quiz_v2.scoring import score_answer, after_round
-    from engine.yi_wiki.birth_hour_quiz_v2.engine import generate_questions
-
-    sess = session_store.get_session(_QUIZ_V2_DB, req.session_id)
-    if not sess:
-        return {"status": "error", "message": "session not found"}
-
-    rd = sess["rounds_data"]
-    round_entry = next((r for r in rd if r["round_num"] == req.round_num), None)
-    if not round_entry:
-        return {"status": "error", "message": "round not found"}
-
-    candidates = sess["candidates_remaining"]
-    scores = dict(sess["accumulated_scores"])
-    used = set()
-    # All used dimensions across all rounds (so next round won't repeat)
-    for r in rd:
-        for q in r["questions"]:
-            used.add(q["id"])
-
-    for q in round_entry["questions"]:
-        ans = req.answers.get(q["id"])
-        if not ans:
-            continue
-        delta = score_answer(candidates, q, ans)
-        for c, v in delta.items():
-            scores[c] = scores.get(c, 0) + v
-
-    round_entry["answers"] = req.answers
-    round_entry["round_scores_after"] = dict(scores)
-
-    max_rounds = _QUIZ_V2_MAX_ROUNDS[sess["strategy"]]
-    status, result = after_round(scores, candidates, req.round_num, max_rounds)
-
-    if status in {"FINAL", "FINAL_UNCERTAIN"}:
-        final_result = _quiz_v2_build_final_result(sess, scores, result, status)
-        session_store.update_session(
-            _QUIZ_V2_DB, req.session_id,
-            accumulated_scores=scores, rounds_data=rd,
-        )
-        session_store.mark_final(_QUIZ_V2_DB, req.session_id, final_result=final_result)
-        return {
-            "status": status,
-            "scores": scores,
-            "candidates_remaining": result if isinstance(result, list) else [result],
-            "next_round": None,
-            "final_result": final_result,
-        }
-
-    # CONTINUE: build next round
-    survivors = result
-    predictions = round_entry["predictions"]
-    next_round_num = req.round_num + 1
-    next_questions = generate_questions(
-        strategy=sess["strategy"],
-        candidates=survivors,
-        predictions=predictions,
-        used_dimensions=used,
-    )
-    rd.append({
-        "round_num": next_round_num,
-        "predictions": predictions,
-        "questions": next_questions,
-        "answers": None,
-    })
-    session_store.update_session(
-        _QUIZ_V2_DB, req.session_id,
-        candidates_remaining=survivors,
-        accumulated_scores=scores,
-        rounds_data=rd,
-    )
-    return {
-        "status": "CONTINUE",
-        "scores": scores,
-        "candidates_remaining": survivors,
-        "next_round": {
-            "round_num": next_round_num,
-            "total_rounds": max_rounds,
-            "questions": next_questions,
-        },
-        "final_result": None,
-    }
-
-
-@app.get("/api/yi-wiki/birth-hour-quiz-v2/session/{session_id}")
-def quiz_v2_get_session(session_id: str, caller: dict = Depends(require_caller)):
-    from engine.yi_wiki.birth_hour_quiz_v2 import session_store
-    sess = session_store.get_session(_QUIZ_V2_DB, session_id)
-    if not sess:
-        return {"api_status": "error", "message": "session not found"}
-    return {"api_status": "ok", "session": sess}
-
-
-@app.post("/api/yi-wiki/birth-hour-quiz-v2/save-result")
-def quiz_v2_save_result(req: BirthHourQuizV2SaveRequest, caller: dict = Depends(require_caller)):
-    """Save inferred hour to a person's profile (via engine.yi_hermes.persons)."""
-    from engine.yi_wiki.birth_hour_quiz_v2 import session_store
-    from engine.yi_wiki.birth_hour_quiz_v2.rules.branches import HOUR_RANGES
-
-    sess = session_store.get_session(_QUIZ_V2_DB, req.session_id)
-    if not sess or sess["status"] != "final":
-        return {"status": "error", "message": "session not finalized"}
-    fr = sess.get("final_result") or {}
-    top_chi = fr.get("top_chi")
-    if not top_chi:
-        return {"status": "error", "message": "no top candidate"}
-
-    chi_start, chi_end = HOUR_RANGES[top_chi]
-    midpoint_hour = (chi_start + 1) % 24 if chi_start <= chi_end else 0
-    new_birth_dt = f"{sess['birth_date']}T{midpoint_hour:02d}:00:00"
-
-    try:
-        from engine.yi_hermes.persons import update_person
-        update_person(req.person_id, {
-            "birth_datetime_local": new_birth_dt,
-            "birth_confidence": "approx_hour",
-            "source": f"birth_hour_quiz_v2:{req.session_id}",
-        })
-        return {
-            "status": "ok",
-            "person_id": req.person_id,
-            "birth_datetime_local": new_birth_dt,
-            "inferred_chi": top_chi,
-        }
-    except Exception as e:
-        return {"status": "error", "message": str(e)}
 
 
 def _safe_dist_file(dist_root: _Path, full_path: str):

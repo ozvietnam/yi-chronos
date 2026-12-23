@@ -8,6 +8,24 @@ from __future__ import annotations
 
 # corpus_id → metadata "vùng trồng"
 CORPUS_PROVENANCE = {
+    "tam-hop-phai-quyen-1": {
+        "ten_sach": "Trung Châu Tử Vi Đẩu Số, Tam Hợp Phái, quyển 1", "ten_han": "中州派紫微斗數",
+        "tac_gia": "Vương Đình Chi (Nguyễn Anh Vũ soạn)", "thoi_dai": "hiện đại (Hồng Kông)",
+        "phai": "Trung Châu", "phai_code": "trung_chau", "tru": True,
+        "vung": "Trung Châu phái, phụ lục bốn mươi Hóa diệu",
+    },
+    "tu-vi-dau-so-tan-bien": {
+        "ten_sach": "Tử Vi Đẩu Số Tân Biên", "ten_han": "",
+        "tac_gia": "Vân Đằng Thái Thứ Lang", "thoi_dai": "thế kỷ 20 (Sài Gòn)",
+        "phai": "Tân Biên", "phai_code": "tan_bien", "tru": False,
+        "vung": "Tân Biên: sách Việt soạn theo từng sao, từng cung, từng thế đi cùng",
+    },
+    "tu-vi-toan-thu-han": {
+        "ten_sach": "Tử Vi Đẩu Số Toàn Thư (dịch từ chữ Hán)", "ten_han": "紫微斗數全書",
+        "tac_gia": "Trần Đoàn (Hi Di)", "thoi_dai": "đời Tống (cổ văn)",
+        "phai": "Toàn Thư (chữ Hán)", "phai_code": "toan_thu_han", "tru": True,
+        "vung": "Toàn Thư: kinh điển gốc của Tử Vi, dịch thẳng từ bản chữ Hán",
+    },
     "trung-chau-tu-vi-dau-so-2": {
         "ten_sach": "Tử Vi Đẩu Số (Trung Châu phái)", "ten_han": "中州派紫微斗數",
         "tac_gia": "Vương Đình Chi", "thoi_dai": "hiện đại (Hồng Kông)",
@@ -53,7 +71,7 @@ CORPUS_PROVENANCE = {
 }
 
 # Hai trụ chính (dày + đối chiếu được trên mọi sao)
-TRU_CHINH = {"trung_chau", "tran_doan", "tran_doan_zh"}
+TRU_CHINH = {"toan_thu_han", "trung_chau", "tran_doan", "tran_doan_zh"}
 # Gia vị (mỏng → lật thành câu hỏi thay vì khẳng định)
 GIA_VI = {"ham_so", "thien_luong", "tu_vi_bon_ba"}
 
@@ -69,6 +87,8 @@ def cho_trong(corpus_id: str | None, so: int | None) -> str:
     """Chỗ trong nguồn. Kho video ghi SỐ VIDEO vào cột trang, nên phải nói là video, không phải trang."""
     if not so:
         return ""
+    if corpus_id == "tu-vi-toan-thu-han":       # số trang in của bản khắc: quyển 2 bắt đầu từ trang 65, quyển 3 từ trang 127
+        return f"quyển {1 if so < 65 else 2 if so < 127 else 3}, trang {so}"
     return f"video số {so}" if (corpus_id or "").endswith("-tiktok") else f"trang {so}"
 
 
@@ -82,6 +102,3 @@ def nhan_xuat_xu(corpus_id: str | None, page: int | None = None) -> str:
         s += f", {cho_trong(corpus_id, page)}"
     return s
 
-
-def la_tru(phai_code: str | None) -> bool:
-    return phai_code in TRU_CHINH

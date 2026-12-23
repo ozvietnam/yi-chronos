@@ -55,13 +55,6 @@ def list_all_archetypes() -> list[dict]:
     return _load_data().get("archetypes", [])
 
 
-def get_archetypes_by_hour(hour: str) -> list[dict]:
-    """Get all 3 archetypes (thượng/trung/hạ) for a specific hour."""
-    if hour not in HOUR_BRANCHES:
-        return []
-    return [a for a in _load_data().get("archetypes", []) if a.get("hour") == hour]
-
-
 if __name__ == "__main__":
     # Test với anh — giờ Tý (anh sinh 23:30 giờ Tý)
     # 23:00-23:14 = thượng; 23:15-23:44 = trung; 23:45-00:59 = hạ? (heuristic)

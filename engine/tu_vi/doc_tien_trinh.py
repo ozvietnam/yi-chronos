@@ -130,7 +130,9 @@ def doc_la_so_tien_trinh(birth_datetime_local: str, gender: str,
                          birth_year: Optional[int] = None,
                          db_path: Optional[str] = None,
                          province: Optional[str] = None) -> dict:
-    """Đọc TRỌN lá số theo trình tự đất-trước-hạt. Tất định, có nguồn, khai trống chỗ thiếu.
+    """(Giữ dù chưa màn hình nào gọi: đây là trình tự đọc CEO chốt 28/06/2026; bài một cung đi qua `doc_mot_cung`.)
+
+    Đọc TRỌN lá số theo trình tự đất-trước-hạt. Tất định, có nguồn, khai trống chỗ thiếu.
 
     Trả: {meta, tien_trinh:[phuc_duc, phu_mau, dien_trach, menh], moi_truong_summary, gap_list}
     """

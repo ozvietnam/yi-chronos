@@ -10,7 +10,7 @@ import HexagramDetailModal from "./HexagramDetailModal.vue";
 import RefBlock from "./RefBlock.vue";
 import LoiSachList from "./LoiSachList.vue";
 import AuspiciousDayPanel from "./wiki/AuspiciousDayPanel.vue";
-import BirthHourQuizV2 from "./BirthHourQuizV2.vue";
+import TimGioSinh from "./TimGioSinh.vue";
 import { useHexagramModal } from "../composables/useHexagramModal";
 import { openConceptPopup } from "../composables/useBatTuConceptPopup.js";
 
@@ -482,7 +482,7 @@ function formatSolarDateTime(iso) {
 
     <div class="bt-hour-uncertain">
       <button class="bt-find-hour" type="button" @click="showHourQuiz = true">
-        🔍 Không nhớ giờ sinh? Tìm lại qua trắc nghiệm bát tự
+        Không chắc giờ sinh? Tìm lại theo phép của sách
       </button>
     </div>
 
@@ -1781,11 +1781,11 @@ function formatSolarDateTime(iso) {
       <AuspiciousDayPanel />
     </div>
 
-    <!-- 🔍 Birth Hour Quiz v2 modal -->
+    <!-- Tìm lại giờ sinh (ADR-0033). Chọn một giờ thì sang trang đầu, điền sẵn vào ô ngày sinh. -->
     <div v-if="showHourQuiz" class="bt-modal-backdrop" @click.self="showHourQuiz = false">
       <div class="bt-modal">
-        <button class="bt-modal-close" @click="showHourQuiz = false">✕</button>
-        <BirthHourQuizV2 />
+        <button class="bt-modal-close" aria-label="Đóng" @click="showHourQuiz = false">✕</button>
+        <TimGioSinh :ngay="(inputBirth || '').slice(0, 10)" :gioi="inputGender" @chon="showHourQuiz = false" />
       </div>
     </div>
 
