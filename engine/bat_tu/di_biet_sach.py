@@ -5,7 +5,7 @@ theo sách làm chuẩn (Thiệu Vĩ Hoa); tệp này chỉ cho biết: với l�
 
 Đã đối chiếu (24/12/2026) các bảng tra của «Dự báo theo Tử Bình» (tr. 65, 95–106) và «Tự xem vận mệnh theo Tứ trụ»
 (tr. 65–69, 91–103 của bản in) với bảng máy đang dùng: lộc, kình dương, văn xương, dịch mã, đào hoa, phép lấy thai
-nguyên, cung mệnh đều giống. Hai cuốn ấy chép lại nhiều đoạn của Thiệu Vĩ Hoa (cùng ví dụ tháng Canh Tý năm Tân Mùi),
+nguyên, cung mệnh đều giống (mỗi bảng so được ở ít nhất một trong hai cuốn). Hai cuốn ấy chép lại nhiều đoạn của Thiệu Vĩ Hoa (cùng ví dụ tháng Canh Tý năm Tân Mùi),
 nên chỗ giống không tính là nguồn độc lập. Chỗ khác tìm được: thiên ất quý nhân của can Canh.
 """
 from __future__ import annotations

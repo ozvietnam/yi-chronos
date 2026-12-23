@@ -114,7 +114,8 @@ xét can năm tại lệnh tháng; xét như thế thì lá ví dụ 4 tr. 449 c
 **Đối chiếu với sách Tứ Trụ khác trong thư viện.** Em so bảng tra của «Dự báo theo Tử Bình» (tr. 65, 95–106) và «Tự xem
 vận mệnh theo Tứ trụ» (tr. 65–69, 91–103 của bản in) với bảng máy đang dùng:
 
-- **Giống:** lộc, kình dương, văn xương, dịch mã, đào hoa, phép lấy thai nguyên, cung mệnh. Hai cuốn này chép lại nhiều đoạn
+- **Giống:** lộc, kình dương, văn xương, dịch mã, đào hoa, phép lấy thai nguyên, cung mệnh (mỗi bảng em so được ở ít nhất
+  một trong hai cuốn; chưa so đủ từng bảng ở cả hai). Hai cuốn này chép lại nhiều đoạn
   của Thiệu Vĩ Hoa (cùng ví dụ tháng Canh Tý năm Tân Mùi, cùng câu chữ), nên chỗ giống **không tính là nguồn độc lập**.
   Có một cái lợi: chỗ bản in Thiệu Vĩ Hoa in «Thai nguyên thấy quý (nhâm)», cả hai cuốn kia ghi «quý nhân».
 - **Khác:** thiên ất quý nhân của can Canh. Thiệu Vĩ Hoa (tr. 294, theo «Uyên hải tử bình») xếp Canh cùng Tân ở Dần, Ngọ và
