@@ -150,11 +150,9 @@ def _init_db_startup(
     thì 5 lần thử là không đủ, 14/18 worker vẫn chết. `budget_s` phải nhỏ hơn hẳn `timeout` của
     gunicorn (180 s) — trong lúc chờ, worker không gửi nhịp tim cho tiến trình chủ.
 
-    Vì sao DB lại trống sau MỖI lần deploy (gốc rễ, chưa sửa ở đây): docker-compose.prod.yml
-    đặt `YI_CHRONOS_DATABASE_URL=sqlite:///Users/...` — 3 dấu gạch chéo = đường dẫn TƯƠNG ĐỐI,
-    nên file DB nằm trong lớp ghi của container chứ không nằm trong volume `data/`, và mất theo
-    container cũ. Sửa thành 4 gạch (`sqlite:////Users/...`) thì DB về volume; hàm này vẫn cần
-    cho lần khởi động đầu và mỗi khi thêm bảng mới.
+    Trước 2026-12-23 DB trống lại sau MỖI lần deploy vì docker-compose.prod.yml ghi 3 gạch
+    (`sqlite:///Users/...` = đường dẫn tương đối, nằm trong container). Nay 4 gạch, DB nằm ở ổ
+    lưu bền (ADR-0027); hàm này vẫn cần cho lần khởi động đầu và mỗi khi thêm bảng mới.
     """
     deadline = clock() + budget_s
     attempt = 0
