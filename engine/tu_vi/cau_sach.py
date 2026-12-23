@@ -201,7 +201,9 @@ def bang_nghia() -> str:
         e = tra_thuan_viet(s)
         if e and e.get("loai") == "sao":     # Thất Sát trong từ điển là chữ của Bát Tự, không dùng cho sao
             sao.append(f"- {s}: {e['thuan_viet']}")
-    return "\n".join(["=== NGHĨA CỐ ĐỊNH (giải nghĩa thì dùng đúng bảng này) ===", *(f"- cung {t}: {n}" for t, n in NGHIA_CUNG.items()), *sao])
+    return "\n".join(["=== NGHĨA CỐ ĐỊNH (giải nghĩa thì dùng đúng bảng này) ===", *(f"- cung {t}: {n}" for t, n in NGHIA_CUNG.items()),
+                      "- Cục (Thủy Nhị, Mộc Tam, Kim Tứ, Thổ Ngũ, Hỏa Lục): con số dùng để an sao Tử Vi và tính tuổi vào vận đầu; không nói gì về tính người",
+                      *sao])
 
 
 # ─── Lưới chặn: bài của máy viết không được mang thơ tự chế hay câu trích không có thật ──────────────────────────────

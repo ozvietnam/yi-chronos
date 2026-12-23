@@ -1018,7 +1018,7 @@ dai_van_phan_tich, dai_han_luu_nien, tu_hoa_dien_giai, hi_ky_canh_bao, ket_tam_a
          "4 sao hóa Lộc-Quyền-Khoa-Kỵ năm sinh + 4 hóa đại vận hiện tại + 4 hóa lưu niên. "
          "Mỗi hóa rơi cung nào, sinh khắc thế nào, nghĩa là gì trong đời sống."),
         ("hi_ky_canh_bao", "9. HỈ KỴ + CẢNH BÁO ĐẢO HẠN",
-         "Sao hỉ (Lộc Tồn, Thiên Mã, Tứ Linh) gặp đúng cung — phúc dày. "
+         "Sao hỉ (Lộc Tồn, Thiên Mã) gặp đúng cung — phúc dày. "
          "Sao kỵ (Hỏa Linh Kình Đà Không Kiếp Hóa Kỵ) tụ — đảo hạn. "
          "Sao nhỏ như Cô Thần, Quả Tú, Phục Binh: chỉ nói sao có trong bảng."),
         ("ket_tam_an", "10. KẾT TÂM AN — BÀI CÁT HUNG + paradigm 'bất khả chấp nhất'",
@@ -1082,7 +1082,6 @@ TASK: Viết phê mệnh SÂU — **MẺ {batch_name}** ({len(sections)} phần)
 8️⃣  **KHAI THÁC TRIỆT ĐỂ Q4 (Tử Vi Đẩu Số Toàn Thư Quyển 4)** — BẢNG LÁ SỐ phía trên có sẵn:
     - 🔸 **Mệnh chủ + Thân chủ + Đẩu Quân** — đoạn "⚠️ NHẮC LẠI QUAN TRỌNG" cuối BẢNG LÁ SỐ. PHẢI dùng đúng tên sao Mệnh chủ (KHÔNG bịa Liêm Trinh nếu BẢNG LÁ SỐ ghi Vũ Khúc).
     - 🔸 **Kiểu người theo giờ sinh** (Thiên Quan, quyển 4): 36 kiểu theo giờ × khắc. Tham chiếu cho section "Lập tọa Mệnh" — chủ nhân thuộc TYPE người nào.
-    - 🔸 **Chiếu Đởm Kinh** (Q4 p0269-p0299): hệ thống PARALLEL với 18 Phi Tinh. Dùng làm reference song song khi luận sao Tử Vi — nếu cách cục match Chiếu Đởm Kinh, có thể trích đối chiếu.
     - 🔸 **Palace Weights** (Q4 p0276): cung nào quan trọng nhất (tier 1: Mệnh-Thân-Phúc-Quan-Tài; tier 2: Thiên Di-Phụ Mẫu-Tử Tức...). Tỷ trọng phân tích theo tier.
     - 🔸 **10 BƯỚC Trần Đoàn** (Q4 p0266 — methodology pháp): 10 sections của output CHÍNH LÀ 10 bước này. Tuân thủ thứ tự + ý nghĩa từng bước.
 
@@ -1296,25 +1295,6 @@ TASK: Viết phê mệnh SÂU — **MẺ {batch_name}** ({len(sections)} phần)
         except Exception as e:
             pass
 
-        # Q4 — Chiếu Đởm Kinh (parallel system)
-        try:
-            from engine.tu_vi.chieu_dom_kinh_an_sao import cast_chieu_dom_kinh
-            ys, yb = self.la_so["year_stem"], self.la_so["year_branch"]  # năm ÂM LỊCH
-            cdk = cast_chieu_dom_kinh(
-                year_stem=ys,
-                year_branch=yb,
-                lunar_month=self.la_so.get('lunar_month', 1),
-                hour_branch=self.la_so.get('hour_branch', 'Tý'),
-                gender=self.person.gender,
-            )
-            if cdk and cdk.get('stars'):
-                ctx_parts.append(f"\n━━━ CHIẾU ĐỞM KINH (Q4 p0269-p0299 — parallel system) ━━━")
-                ctx_parts.append(f"  Mệnh CĐK: cung {cdk.get('menh_branch', '?')} (khác Tử Vi: {self.la_so['menh_branch']})")
-                stars_str = ", ".join(f"{s}={b}" for s, b in list(cdk['stars'].items())[:10])
-                ctx_parts.append(f"  10 Phi Tinh đầu: {stars_str}")
-        except Exception:
-            pass
-
         # Q4 — Palace weights (tiers)
         try:
             import json as _json
@@ -1391,6 +1371,9 @@ TASK: Viết phê mệnh SÂU — **MẺ {batch_name}** ({len(sections)} phần)
         phe = cau_sach.ghep_bai(phe, cau, base_ctx)
         if not phe:
             return {"status": "error", "message": "Bài viết không dùng được, vui lòng thử lại."}
+        # Bảng do mã tính thì mã in: máy viết vẫn có lúc chép sai một sao, người đọc nhìn bảng là biết.
+        for k, bang in (("khoi_bat_tu", self._bon_tru()), ("dai_han_luu_nien", self._nam_nam_toi())):
+            phe[k] = "\n".join(d for d in bang.splitlines() if d.startswith("- ")) + "\n\n" + phe[k]
 
         # Compute totals
         provider_name = "+".join(dict.fromkeys(x[1] or "unknown" for x in xong))

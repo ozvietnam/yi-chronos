@@ -210,7 +210,9 @@ def test_bai_dai_dung_bang_tinh_san(may, monkeypatch):
     """Máy từng tự chế ba trên bốn trụ, gọi khách nữ là anh, và xếp sai thứ tự các năm tới."""
     monkeypatch.setattr(az, "nam_am_lich_hien_tai", lambda: 2026)
     hoi = may(_bai_sau)
-    _nguoi("nữ", "1982-07-19T10:30:00").phe_menh_sau()
+    phe = _nguoi("nữ", "1982-07-19T10:30:00").phe_menh_sau()["phe_menh_sau"]
+    assert phe["khoi_bat_tu"].startswith("- Năm: Nhâm (thủy) Tuất (thổ)\n- Tháng: Đinh (hỏa) Mùi (thổ)")     # bảng do mã in, không qua máy viết
+    assert phe["dai_han_luu_nien"].startswith("- 2026 Bính Ngọ: lưu niên đứng ở cung Nô Bộc") and "Thiên Đồng hóa Lộc ở cung Quan Lộc" in phe["dai_han_luu_nien"]
     for he, nguoi in ((h[0]["content"], h[1]["content"]) for h in hoi):
         for dong in ("Tháng: Đinh (hỏa) Mùi (thổ)", "Ngày: Quý (thủy) Mão (mộc)", "Giờ: Đinh (hỏa) Tỵ (hỏa)",
                      "2026 Bính Ngọ: lưu niên đứng ở cung Nô Bộc", "2027 Đinh Mùi: lưu niên đứng ở cung Thiên Di", 'gọi là "chị" suốt bài'):
