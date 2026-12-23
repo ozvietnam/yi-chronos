@@ -55,6 +55,28 @@ describe('Mười hai cung', () => {
     expect(el.textContent).toContain('Lời cổ về bệnh nặng')
   })
 
+  it('nêu ý nhiều phái cùng nói, để ý nói khác ngay bên cạnh, mở ra có lời trích', () => {
+    const { el } = dung([cung({ dong_dang: [{
+      y: 'hiền hòa', phai: ['Trung Châu', 'Hàm Số'],
+      trich: [{ phai: 'Trung Châu', loi: 'Tính hiền.', nguon: 'Trung Châu, trang 1' }, { phai: 'Hàm Số', loi: 'Hiền.', nguon: 'Hàm Số, trang 2' }],
+      khac: { y: 'cứng cỏi', phai: ['Nguyệt Đồ'], trich: [{ phai: 'Nguyệt Đồ', loi: 'Cứng rắn.', nguon: 'Nguyệt Đồ, video số 3' }] },
+    }] })])
+    const khoi = el.querySelector('.mhc-dd').textContent
+    expect(khoi).toContain('Hiền hòa')
+    expect(khoi).toContain('2 phái cùng nói: Trung Châu, Hàm Số')
+    expect(khoi).toContain('Nói khác: cứng cỏi')
+    expect(khoi).toContain('theo Nguyệt Đồ')
+    expect(khoi).toContain('Nói khác: Cứng rắn. (Nguyệt Đồ, video số 3)')
+    expect(el.textContent).toContain('Cùng nói chưa chắc đã đúng')
+  })
+
+  it('không có chỗ gặp nhau thì không hiện khối; câu bệnh nặng có lời nhắc', () => {
+    const { el } = dung([cung({ dong_dang: [], cau: [cau(1, { benh_nang: true }), cau(2)] })])
+    expect(el.querySelector('.mhc-dd')).toBeNull()
+    expect(el.querySelectorAll('.mhc-dong')).toHaveLength(1)
+    expect(el.querySelector('.mhc-dong').textContent).toContain('không phải chẩn đoán')
+  })
+
   it('chữ trong sách hiện như chữ, không thành thẻ', () => {
     const { el } = dung([cung({ cau: [cau(1, { loi: '<img src=x onerror=alert(1)>' })] })])
     expect(el.querySelector('img')).toBeNull()

@@ -8,11 +8,13 @@ from __future__ import annotations
 
 import re
 
+from engine.tinh_hoa.dong_dang import gom
 from engine.tinh_hoa.kiem import CUNG_GIU_DU_LOI_SACH
 from engine.tinh_hoa.loi_de import CON_NGHE, de_doc, nhan
 from engine.tinh_hoa.trinh_bay import TEN_NGAN
 from engine.tu_vi.cross_school import _CHINH_TINH, co_benh_nang, luan_sao_cung
 from engine.tu_vi.khop_la import _SAO_NHO, IDX_TO_CHI, TEN_VN
+from engine.tu_vi.provenance import cho_trong
 from engine.tu_vi.viet_names import vi_palace, vi_star
 
 # Thứ tự đọc: mình trước, rồi nền nhà, người thân, việc ngoài đời. Mỗi cung: nói về gì, và một câu để tự soi.
@@ -51,7 +53,8 @@ def _gan_trung(a: set[str], b: set[str]) -> bool:
 
 def _nguon(a: dict, phai: str) -> str:
     ten = TEN_NGAN.get(phai, phai)
-    return f"{ten}, trang {a['page_start']}" if a.get("page_start") else ten
+    cho = cho_trong(a.get("book_corpus_id"), a.get("page_start"))
+    return f"{ten}, {cho}" if cho else ten
 
 
 def _cau(cv: dict, sao: str, muon: bool = False):
@@ -80,7 +83,8 @@ def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict]]:
             continue
         da.add(a["atom_id"])
         goc = a.get("nguyen_van") or a.get("source_quote") or ""
-        if cung not in CUNG_GIU_DU_LOI_SACH and co_benh_nang(f"{goc} {a.get('viet_thuan') or ''}"):
+        benh = co_benh_nang(f"{goc} {a.get('viet_thuan') or ''}")
+        if benh and cung not in CUNG_GIU_DU_LOI_SACH:
             khac.append({"vi": "benh_nang", "nguyen_van": goc, "nguon": _nguon(a, phai), "atom_id": a["atom_id"]})
             continue
         ve = nhan(a["atom_id"], a.get("source_quote") or "")
@@ -95,14 +99,14 @@ def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict]]:
                 trung["nguon"].append(n)
             continue
         c = {"loi": loi, "nguon": [_nguon(a, phai)], "la_loi_sach": a.get("la_loi_sach") is not False, "nguyen_van": goc,
-             "rieng": a.get("khop_la") == "rieng", "chua_chac": a.get("khop_ghi_chu") or "", "sao": vi_star(sao), "atom_id": a["atom_id"],
-             "muon": muon, "chinh": sao in _CHINH_TINH}
+             "rieng": a.get("khop_la") == "rieng", "chua_chac": a.get("khop_ghi_chu") or "", "sao": vi_star(sao) if sao else f"Cả cung {vi_palace(cung)}", "atom_id": a["atom_id"],
+             "muon": muon, "chinh": sao in _CHINH_TINH, "benh_nang": benh and cung == "tat_ach"}
         ra.append(c)
         thay.append((c, tu))
     # Sao chính trước; trong đó câu đúng cấu hình của lá, rồi câu chung, rồi câu máy chưa chắc.
     ra.sort(key=lambda c: (not c["chinh"], bool(c["chua_chac"]), bool(CON_NGHE.search(c["loi"])), not c["rieng"], c["sao"] not in c["loi"], len(c["loi"]) > 320))
     # Mở đầu bằng một câu tả chung về sao, để người đọc biết đang nói về kiểu người nào, rồi mới tới câu riêng của lá.
-    chung = [c for c in ra if c["chinh"] and not c["rieng"] and not c["chua_chac"] and not CON_NGHE.search(c["loi"])
+    chung = [c for c in ra if c["chinh"] and not c["rieng"] and not c["chua_chac"] and not c["benh_nang"] and not CON_NGHE.search(c["loi"])
              and 120 <= len(c["loi"]) <= 900 and _noi_ve_sao(c["loi"], c["sao"], cung)]
     if chung:
         mo = max(chung, key=lambda c: len(c["loi"]))
@@ -111,8 +115,9 @@ def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict]]:
     return ra, khac
 
 
-def muoi_hai_cung(per_palace: dict, la_so: dict, la: dict) -> list[dict]:
-    """`per_palace` của lớp 3 (đã lọc theo lá), `la_so` = la_so_input, `la` = lá dạng máy đối chiếu."""
+def muoi_hai_cung(per_palace: dict, la_so: dict, la: dict, nguyet_do: dict | None = None) -> list[dict]:
+    """`per_palace` của lớp 3 (đã lọc theo lá), `la_so` = la_so_input, `la` = lá dạng máy đối chiếu,
+    `nguyet_do` = {cung: [(sao, ý)]} các ý Nguyệt Đồ đúng lá (ADR-0019)."""
     fn_to_chi = la_so.get("fn_to_chi") or {}
     chinh = la_so.get("chinh_tinh_per_palace") or {}
     ra = []
@@ -142,8 +147,11 @@ def muoi_hai_cung(per_palace: dict, la_so: dict, la: dict) -> list[dict]:
                                                   same_stars=cung_cho | set(sao_muon), tu_chinh_stars=_chieu_toi(la_muon, chi),
                                                   la=la_muon), s, True)) + cac
                 sao = sao_muon
+        # Nguyệt Đồ là lời thời nay, để sau các sách; câu nói về cả cung thì lấy tên cung làm nhãn.
+        cac += [(y, "nguyet_do_so_menh", s, False) for s, y in (nguyet_do or {}).get(cung) or []]
         cau, khac = _gom_cau(cac, cung)
         ra.append({"cung": cung, "ten": vi_palace(cung), "noi_ve": noi_ve, "chi": chi, "sao": [vi_star(s) for s in sao],
-                   "muon_sao": bool(muon_tu), "nhac": NHAC.get(cung, ""), "cau": cau, "hien": SO_CAU_HIEN,
+                   "muon_sao": bool(muon_tu), "nhac": NHAC.get(cung, ""), "dong_dang": gom(cau, cung, la, chi),
+                   "cau": cau, "hien": SO_CAU_HIEN,
                    "tu_soi": tu_soi, "khac": khac})
     return ra

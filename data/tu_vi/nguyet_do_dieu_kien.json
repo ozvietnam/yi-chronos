@@ -1,0 +1,4153 @@
+{
+"_ghi_chu": "Dựng bằng scripts/dung_bang_nguyet_do.py, đừng sửa tay. Cú pháp điều kiện: engine/tu_vi/nguyet_do.py.",
+"y": [
+{
+"id": 1083244,
+"video": 413,
+"cung": [
+"menh"
+],
+"khi": "co:thien_co",
+"trich": [
+"Thiên Cơ thủ Mệnh: dáng dấp thư sinh (nam thanh mảnh, nữ hơi cao), thân hình thường gầy dễ lộ xương, không gây ấn tượng mạnh ban đầu nhưng càng tiếp xúc lâu càng lộ chiều sâu. Tính nết khó đoán (vui buồn thuận nghịch không để lộ), không quen phơi bày nội tâm, chọn im lặng để giữ an toàn. Đa phần thiện tâm, thông minh, mưu trí — nhưng mưu để tính đường dài/dự liệu/sắp xếp chứ không hại người. Khéo léo trong giao tiếp, dễ tạo cảm tình mà không phô diễn, luôn giữ một khoảng mở vừa đủ. Sở trường lớn nhất: khả năng giữ bí mật (giấu cảm xúc, suy tính, ý đồ)."
+]
+},
+{
+"id": 1083245,
+"video": 413,
+"cung": [
+"menh"
+],
+"khi": "co:thien_co mot:phuc_binh,qua_tu",
+"trich": [
+"khả năng mưu lược (giỏi tính đường dài, dự liệu, đưa phương án/chiến lược) càng rõ ràng, đặc biệt phát huy khi đứng ở vai trò tư vấn hoặc đứng sau đưa ra chiến lược."
+]
+},
+{
+"id": 1083246,
+"video": 414,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:F co:thien_ma mot:loc_ton,hoa_loc",
+"trich": [
+"Báo hiệu người chồng vừa có tiền vừa có động lực làm ăn, càng về sau càng khá giả. Là dấu hiệu nổi bật của lá số nữ dễ được nhờ chồng, cuộc sống sau cưới nhẹ gánh về tiền bạc."
+]
+},
+{
+"id": 1083247,
+"video": 414,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:F khong:tuan,triet,co_than,qua_tu,dia_khong,dia_kiep sangmot:vu_khuc,thien_phu,thai_am",
+"trich": [
+"có chính tinh chủ tài/chủ phú như Vũ Khúc, Thiên Phủ, Thái Âm và đặc biệt phải ở trạng thái miếu vượng (cho thấy chồng có năng lực kiếm tiền, biết tích lũy)"
+]
+},
+{
+"id": 1083248,
+"video": 415,
+"cung": [
+"menh"
+],
+"khi": "co:tuan",
+"trich": [
+"TUẦN giống chất liệu/sự sắp đặt khiến đường đi bị vướng, bị chậm, khó — không đánh ngã ngay mà khiến loay hoay; chỉ khi hiểu ra vấn đề, đổi cách nhìn cách làm thì ảnh hưởng mới được tháo dỡ dần."
+]
+},
+{
+"id": 1083248,
+"video": 415,
+"cung": [
+"menh"
+],
+"khi": "co:triet",
+"trich": [
+"TRIỆT giống vật cản lớn chắn ngay trước mặt, vẫn phải đi nhưng không có lối tắt, phải bước chậm và vượt qua cẩn trọng, không nóng vội.",
+"càng về sau ngã đủ thì biết sợ, biết cân nhắc, đi chậm lại nên ảnh hưởng nhẹ dần — 'Triệt không tự mất mà là con người trưởng thành hơn'."
+]
+},
+{
+"id": 1083250,
+"video": 416,
+"cung": [
+"menh"
+],
+"khi": "gioi:F co:that_sat",
+"trich": [
+"Nữ mệnh Thất Sát: kiểu người rất thực tế, nghiêm túc, bản lĩnh, cực kỳ thông minh và rõ ràng trong suy nghĩ; yêu ghét phân minh (đúng là đúng, sai là sai); nói chuyện thẳng thắn không vòng vo; ghét người nói hay làm dở, nói một đằng làm một nẻo, ghét người thiếu ý chí. Là nữ mệnh có tiêu chuẩn chọn chồng cao nhất trong Tử Vi."
+]
+},
+{
+"id": 1083251,
+"video": 416,
+"cung": [
+"menh"
+],
+"khi": "gioi:F co:that_sat",
+"trich": [
+"Theo tác giả, người đàn ông hợp nữ mệnh Thất Sát cần hội đủ: năng lực thật sự (giỏi hơn cả người vợ), đủ mạnh mẽ bản lĩnh, có khả năng kiếm tiền ổn định, đồng thời nhân hậu, bao dung, biết nói năng và tôn trọng nữ nhân."
+]
+},
+{
+"id": 1083252,
+"video": 417,
+"cung": [
+"menh"
+],
+"khi": "co:tham_lang",
+"trich": [
+"Tham Lang dù đắc hay hãm đa phần đều rất có sức hút, nhìn vào dễ mến (đẹp trai/xinh gái hoặc ít nhất có duyên riêng). Bản chất: ham vui, ham trải nghiệm; kiểu 'đầu voi đuôi chuột' — việc gì mới thì hăng hái nhiệt tình nhưng được một thời gian thì chán dần. Làm việc theo cảm xúc/tâm trạng, tâm trạng không ổn thì gạt mọi thứ ra sau (kể cả tiền/cơ hội). Hiếu thắng, đặc biệt khi hãm; thực dụng, thấy cơ hội là muốn nắm ngay vì bản chất tham vọng (tham trong tham-sân-si). Là sao đào hoa (sao 'hồng thủy') nên nhu cầu cảm xúc/thân mật cao, nhưng khi yêu thường chỉ dồn vào MỘT người, tập trung sâu, không kiểu đứng núi này trông núi nọ — đây là điểm Tham Lang hơn nhiều sao khác."
+]
+},
+{
+"id": 1083253,
+"video": 417,
+"cung": [
+"menh"
+],
+"khi": "co:tham_lang,kinh_duong toi:tham_lang",
+"trich": [
+"khi Tham Lang HÃM mà đi kèm với Kình Dương thì máu hơn thua rất nặng, dễ làm quá lên chỉ vì không chịu thua."
+]
+},
+{
+"id": 1083254,
+"video": 418,
+"cung": [
+"menh",
+"quan_loc"
+],
+"khi": "co:hoa_khoa",
+"trich": [
+"Người Mệnh có Hóa Khoa hoặc Hóa Khoa ở cung Quan Lộc đa phần ham học, tiếp thu nhanh, càng học càng mở đường mới, có khả năng đi sâu một lĩnh vực để thành chuyên gia (không hiểu biết hời hợt). Khí chất nho nhã, suy nghĩ chín chắn, xử lý tình huống linh hoạt, biết lựa lời, khi gặp chuyện khó thường tìm ra cách gỡ — nên gọi là sao giải thần. Điểm yếu: hơi lười, kiểu 'nước đến chân mới nhảy'; nếu xây được kỷ luật, ép bản thân làm đều đặn thì tiềm năng phát huy cực mạnh (vừa có trí tuệ vừa có chiều sâu, dễ thành công bền lâu)."
+]
+},
+{
+"id": 1083255,
+"video": 419,
+"cung": [
+"menh"
+],
+"khi": "co:thien_phu",
+"trich": [
+"Nếu Tử Vi là vua thì Thiên Phủ là hoàng hậu — quyền lực không nhỏ, tính nắm quyền/quyết định/chuyên quyền cao, không thích bị áp đặt hay quản quá chặt. Mẫu người điềm đạm chậm rãi nhưng không chậm chạp, 'biết mình biết người' (tri kỷ tri bỉ, bách chiến bất đãi). Biết hưởng thụ (ăn, chơi) nhưng có chừng mực, không bốc đồng. Có năng lực lãnh đạo nên hay muốn lãnh đạo người khác, khó chấp nhận bị sai khiến; nhận việc thì làm tới nơi tới chốn. Thiên Phủ là 'kho của nhà trời' — nhắc đến là nghĩ ngay tiền bạc, tài sản, kinh tế; là người biết dùng tiền và tạo tiền (kiếm tiền khéo, nhìn ra cơ hội)."
+]
+},
+{
+"id": 1083256,
+"video": 419,
+"cung": [
+"menh"
+],
+"khi": "co:thien_phu",
+"trich": [
+"Cổ nhân ví: Thiên Tướng là ẤN, Thiên Phủ là LỆNH. Có ấn mà không có lệnh thì quyền không trọn; có lệnh mà không có ấn thì khó thi hành."
+]
+},
+{
+"id": 1083257,
+"video": 419,
+"cung": [
+"menh",
+"tai_bach"
+],
+"khi": "co:thien_phu hoimot:hoa_loc,loc_ton",
+"trich": [
+"Thiên Phủ gặp Hóa Lộc hoặc Lộc Tồn thì rất tốt (kiếm tiền khéo, nhìn ra cơ hội)"
+]
+},
+{
+"id": 1083257,
+"video": 419,
+"cung": [
+"menh",
+"tai_bach"
+],
+"khi": "co:thien_phu hoimot:hoa_khoa",
+"trich": [
+"gặp Hóa Khoa thì học hành tri thức thuận, gặp may, được người đời mến"
+]
+},
+{
+"id": 1083257,
+"video": 419,
+"cung": [
+"menh",
+"tai_bach"
+],
+"khi": "co:thien_phu hoimot:van_xuong,van_khuc",
+"trich": [
+"gặp Xương Khúc thì công danh sự nghiệp ổn, dễ có vị trí và tiền nong tập thể."
+]
+},
+{
+"id": 1083257,
+"video": 419,
+"cung": [
+"menh",
+"tai_bach"
+],
+"khi": "co:thien_phu hoimot:dia_khong,thien_khong",
+"trich": [
+"Thiên Phủ SỢ NHẤT là bộ Không Kiếp — đặc biệt Thiên Không và Địa Không: kho tiền mà gặp Không thì như bị thủng, công danh tiền bạc trắc trở, làm nhiều giữ không được bao nhiêu ('thủ tài bất thiện', núi vàng cũng vơi)."
+]
+},
+{
+"id": 1083257,
+"video": 419,
+"cung": [
+"menh",
+"tai_bach"
+],
+"khi": "co:thien_phu hoimot:dieu_khach",
+"trich": [
+"Sợ Điếu Khách (Thiên Phủ vốn biết hưởng thụ, gặp thêm Điếu Khách dễ sa đỏ đen, hao tài)"
+]
+},
+{
+"id": 1083257,
+"video": 419,
+"cung": [
+"menh",
+"tai_bach"
+],
+"khi": "co:thien_phu hoimot:thien_rieu,dao_hoa,hong_loan",
+"trich": [
+"gặp Riêu/Đào Hồng thì mệt mỏi chuyện tình cảm, dễ tự đẩy mình vào quan hệ rắc rối."
+]
+},
+{
+"id": 1083258,
+"video": 420,
+"cung": [
+"phuc_duc",
+"phu_the"
+],
+"khi": "co:nguyet_duc",
+"trich": [
+"Sao Nguyệt Đức ví như ông Tơ bà Nguyệt xe duyên. Khi đóng ở cung Phúc Đức hoặc cung Phu Thê, báo hiệu nhân duyên đến với đương số là do người khác giới thiệu (mai mối) khả năng rất cao."
+]
+},
+{
+"id": 1083259,
+"video": 420,
+"cung": [
+"phuc_duc",
+"phu_the"
+],
+"khi": "co:hong_loan hoi:nguyet_duc",
+"trich": [
+"Sao Hồng Loan chủ về duyên ngầm, nhân duyên gián tiếp mà đến với đương số. Khi đóng ở cung Phúc Đức hoặc Phu Thê, cùng với Nguyệt Đức, báo hiệu duyên do người khác giới thiệu (mai mối)."
+]
+},
+{
+"id": 1083260,
+"video": 421,
+"cung": [
+"menh"
+],
+"khi": "co:thien_dong",
+"trich": [
+"Thiên Đồng vẻ ngoài vô tư nhưng thực chất nghĩ rất nhiều, chọn không nói ra (tâm sự bất khả ngộ). Ngoại hình đầy đặn có da có thịt, nhất là mông và đùi, khuôn mặt phúc hậu tròn trịa hiền lành dễ gần, có duyên tự nhiên. Tính cách thích vui vẻ đông đúc, sợ trống trải, không chịu được cô đơn, cần người bên cạnh. Điểm yếu: thiếu quyết đoán đặc biệt trong tình cảm (thương nhiều nhưng dứt không nổi), dễ mủi lòng, không nhớ lâu điều xấu nhưng nhớ kỹ điều tốt. Mê ăn ngủ - mời ăn ngon là chìa khóa lấy lòng. Sống thiên về cảm xúc, cần điểm tựa tinh thần."
+]
+},
+{
+"id": 1083261,
+"video": 422,
+"cung": [
+"phu_the"
+],
+"khi": "chi:dan",
+"trich": [
+"Hôn nhân dễ rơi vào thế yêu xa, lấy người khác quê, hoặc sau khi cưới hai vợ chồng phải đi xa làm ăn lập nghiệp, ít khi an vận vào một chỗ cố định.",
+"Dần = nhanh nhẹn lanh lợi năng lượng tích cực nói khéo"
+]
+},
+{
+"id": 1083261,
+"video": 422,
+"cung": [
+"phu_the"
+],
+"khi": "chi:than",
+"trich": [
+"Hôn nhân dễ rơi vào thế yêu xa, lấy người khác quê, hoặc sau khi cưới hai vợ chồng phải đi xa làm ăn lập nghiệp, ít khi an vận vào một chỗ cố định.",
+"Thân = cá tính mạnh cứng rắn gan dạ ít nói nhưng nói có trọng lượng (ngôn tất hữu lực)"
+]
+},
+{
+"id": 1083261,
+"video": 422,
+"cung": [
+"phu_the"
+],
+"khi": "chi:ti",
+"trich": [
+"Hôn nhân dễ rơi vào thế yêu xa, lấy người khác quê, hoặc sau khi cưới hai vợ chồng phải đi xa làm ăn lập nghiệp, ít khi an vận vào một chỗ cố định.",
+"Tỵ = xông xáo nhiệt tình chịu khó nhưng nóng tính bốc đồng cảm xúc lên xuống rõ"
+]
+},
+{
+"id": 1083261,
+"video": 422,
+"cung": [
+"phu_the"
+],
+"khi": "chi:hoi",
+"trich": [
+"Hôn nhân dễ rơi vào thế yêu xa, lấy người khác quê, hoặc sau khi cưới hai vợ chồng phải đi xa làm ăn lập nghiệp, ít khi an vận vào một chỗ cố định.",
+"Hợi = nhiều trải nghiệm trầm lắng nghĩ trước sau khéo ứng xử, ngoài mềm trong cứng càng sống lâu càng bộc lộ bản lĩnh."
+]
+},
+{
+"id": 1083262,
+"video": 423,
+"cung": [
+"menh"
+],
+"khi": "co:thien_tuong",
+"trich": [
+"Thiên Tướng mang khí chất quyền tinh - không phải kiểu xông pha trận mạc mà là quyền của người giữ trật tự, giữ thế cân bằng. Ngoại hình giống Thiên Đồng: mặt hơi tròn, dáng đầy đặn, ăn không nhiều mà dễ béo, khó giữ dáng mảnh mai (ngay cả khi đi cùng Vũ Khúc vốn gầy gò kỷ luật). Nhược điểm: hay đổi ý vào phút chót, càng gần deadline càng dễ quay xe vì bản năng sợ gánh trách nhiệm lớn; chần chừ do dự, thiếu kỷ luật. Việc nhỏ làm chỉn chu trách nhiệm nhưng việc quá lớn vượt sức thì rút lui. Ưu điểm: rất coi trọng tổ ấm, nữ mệnh Thiên Tướng là mẫu vợ hiền mẹ đảm biết quán xuyến. Sự nghiệp: mẫu tham mưu giỏi, lên kế hoạch, cố vấn, giữ thế ổn định, hợp đứng phía sau điều phối hỗ trợ - không phải kiểu xông pha ra trận như Thất Sát."
+]
+},
+{
+"id": 1083263,
+"video": 423,
+"cung": [
+"menh"
+],
+"khi": "co:thien_tuong hoi:phuc_binh,thien_hinh,tuong_quan,quoc_an",
+"trich": [
+"Cách rất đẹp cho các ngành công an, cảnh sát, quân đội. Bộ sao này giúp khắc chế tính thiếu kỷ luật của Thiên Tướng, rèn sự quyết đoán và làm bật lên khí chất quyền lực đúng nghĩa của Thiên Tướng."
+]
+},
+{
+"id": 1083267,
+"video": 427,
+"cung": [
+"phu_the"
+],
+"khi": "co:tu_vi,thien_tuong",
+"trich": [
+"Người bạn đời giỏi giang, có năng lực, quán xuyến công việc tốt. Tử Vi là đế tinh (hình ảnh vua) nên người này khí chất uy nghiêm tự tin bản lĩnh hơn người, đôi khi có khoảng cách tâm lý nhỏ, có cái tôi và vị thế riêng khó hoàn toàn mềm mỏng. Thiên Tướng (chính trực đàng hoàng truyền thống) trung hòa lại khiến hôn phối điềm đạm hơn, nhân hậu hơn, đặc biệt quan tâm gia đình, ý thức trách nhiệm cao. Người bạn đời là điểm tựa vững chắc, có đạo đức và vị thế xã hội."
+]
+},
+{
+"id": 1083268,
+"video": 427,
+"cung": [
+"phu_the"
+],
+"khi": "co:tu_vi,thien_tuong hoi:kinh_duong",
+"trich": [
+"hôn phối có thể làm trong lực lượng vũ trang (công an, quân đội) hoặc ngành nghề kỷ luật cao."
+]
+},
+{
+"id": 1083268,
+"video": 427,
+"cung": [
+"phu_the"
+],
+"khi": "co:tu_vi,thien_tuong hoi:thien_ma",
+"trich": [
+"hôn phối phát triển trong lĩnh vực kỹ thuật (xây dựng, vận tải, thiết kế, công nghệ thông tin), tăng tính năng động di chuyển mở rộng môi trường."
+]
+},
+{
+"id": 1083268,
+"video": 427,
+"cung": [
+"phu_the"
+],
+"khi": "co:tu_vi,thien_tuong hoi:hong_loan",
+"trich": [
+"hôn nhân dễ phát sinh biến cố tình cảm, can thiệp từ bên ngoài, giai đoạn lận đận thử thách."
+]
+},
+{
+"id": 1083269,
+"video": 428,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_tuong",
+"trich": [
+"Thiên Tướng lành tính, mang lại hình mẫu bạn đời đàng hoàng chuẩn mực có trách nhiệm (hình tượng vị tướng / thầy giáo / bác sĩ - nền tảng đạo đức tốt, sống nguyên tắc, bảo vệ gia đình). Dù nam hay nữ, hôn phối chững chạc trưởng thành giàu tính truyền thống biết lo toan tổ ấm, hội tụ tương đối đủ công dung ngôn hạnh, sống chung thủy, cư xử hài hòa hai bên nội ngoại, hiếu thảo biết trước biết sau.",
+"kinh tế bạn đời ở mức ổn định/khá chứ không bùng nổ giàu sang (muốn vượt trội cần thêm Hóa Lộc hoặc Lộc Tồn)."
+]
+},
+{
+"id": 1083269,
+"video": 428,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_tuong mot:tuan,triet,tang_mon",
+"trich": [
+"khi gặp Tuần Triệt hoặc Tang Môn thì nên kết hôn muộn để đảm bảo bền vững."
+]
+},
+{
+"id": 1083270,
+"video": 428,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_tuong hoi:an_quang,thien_quy",
+"trich": [
+"đi cùng bộ Quang Quý (Ân Quang - Thiên Quý) → tình cảm vợ chồng đầm ấm sâu nặng trân trọng nhau"
+]
+},
+{
+"id": 1083270,
+"video": 428,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_tuong hoi:thien_khong",
+"trich": [
+"hội Thiên Không theo cách đẹp → bạn đời thông minh linh hoạt biết ứng xử"
+]
+},
+{
+"id": 1083270,
+"video": 428,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_tuong hoi:thien_hinh,hoa_ky",
+"trich": [
+"gặp sao xấu Hình - Kỵ hoặc Không - Kiếp → hôn nhân dễ xung đột khắc khẩu, nguy cơ rạn nứt nếu không nhường nhịn"
+]
+},
+{
+"id": 1083270,
+"video": 428,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_tuong hoi:dia_khong,dia_kiep",
+"trich": [
+"gặp sao xấu Hình - Kỵ hoặc Không - Kiếp → hôn nhân dễ xung đột khắc khẩu, nguy cơ rạn nứt nếu không nhường nhịn"
+]
+},
+{
+"id": 1083270,
+"video": 428,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_tuong,liem_trinh hoimot:thien_rieu,hong_loan",
+"trich": [
+"Thiên Tướng đi cùng Liêm Trinh lại thêm đào hoa (Thiên Diêu, Hồng Loan) → cần đặc biệt giữ gìn tình cảm tránh người thứ ba xen vào."
+]
+},
+{
+"id": 1083271,
+"video": 429,
+"cung": [
+"menh"
+],
+"khi": "co:cu_mon chi:ty tai:thai_duong@thin",
+"trich": [
+"Ngọc quý ẩn trong đá. Người có cách cục này thường rất thông minh, có chiều sâu, ban đầu âm thầm nhưng càng về sau càng lộ rõ tài năng, dễ giàu lớn nhờ trí tuệ và khả năng sử dụng ngôn ngữ."
+]
+},
+{
+"id": 1083272,
+"video": 429,
+"cung": [
+"menh"
+],
+"khi": "co:cu_mon chi:dan",
+"trich": [
+"Vị trí đắc cách thứ hai của Cự Môn nhưng mang tính nửa tốt nửa xấu. Nếu thiếu sao Hóa hoặc thiếu trợ lực thì Cự Môn dễ bị kích hoạt theo hướng tiêu cực; khi gặp Hóa Kỵ, Đà La hay Thiên Diêu thì cuộc sống xuất hiện nhiều bất ổn, thị phi, tranh chấp. Muốn phát mạnh bắt buộc phải có cát tinh nâng đỡ, nếu không thành tựu sẽ không trọn vẹn."
+]
+},
+{
+"id": 1083273,
+"video": 429,
+"cung": [
+"menh"
+],
+"khi": "co:cu_mon chi:tuat tai:thai_duong@ngo",
+"trich": [
+"Nếu Thái Dương tại Ngọ miếu vượng sáng sủa thì người sở hữu vẫn có thể đạt thành công vang dội, đặc biệt trong lĩnh vực truyền thông, chính trị, kinh doanh hoặc các ngành cần tiếng nói và sức ảnh hưởng."
+]
+},
+{
+"id": 1083274,
+"video": 430,
+"cung": [
+"phu_the"
+],
+"khi": "than",
+"trich": [
+"với Thân cư Phu Thê thì toàn bộ sự quan tâm, gắn bó và chuyển biến quan trọng về sau đều xoay quanh hôn nhân; người bạn đời ảnh hưởng trực tiếp đến thành bại và hạnh phúc.",
+"Khi hôn nhân thuận lợi gặp người tử tế có năng lực đạo đức thì hậu vận nâng lên rõ rệt; ngược lại lấy người kém cỏi thiếu trách nhiệm thì hậu vận vất vả, kéo theo sa sút cung Quan Lộc và suy yếu cung Phúc Đức.",
+"tiêu chuẩn quan trọng nhất là đạo đức và sự đàng hoàng"
+]
+},
+{
+"id": 1083276,
+"video": 431,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_dong toi:thien_dong",
+"trich": [
+"Phu Thê gặp Thiên Đồng hãm địa (thiếu ổn định, dễ dựa dẫm, thiếu nền tảng) thì bạn đời không mạnh kinh tế, không giỏi xoay sở, mình phải gánh nhiều hơn."
+]
+},
+{
+"id": 1083276,
+"video": 431,
+"cung": [
+"phu_the"
+],
+"khi": "mot:dia_khong,dia_kiep chi:ty,suu,mao,thin,ngo,mui,dau,tuat",
+"trich": [
+"bạn đời khó giữ tiền, làm ăn thất thoát, dính nợ nần, tài sản hao hụt, hậu vận bấp bênh"
+]
+},
+{
+"id": 1083278,
+"video": 432,
+"cung": [
+"menh"
+],
+"khi": "vcd khonghoi:thai_duong,thai_am,kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+"trich": [
+"nền tảng thấp nhất, thiếu trụ chính, dễ bị hoàn cảnh tác động, phải dựa vào đại vận và các cung khác."
+]
+},
+{
+"id": 1083278,
+"video": 432,
+"cung": [
+"menh"
+],
+"khi": "toimot:* khonghoi:hoa_loc,hoa_quyen,hoa_khoa",
+"trich": [
+"có năng lực gốc nhưng khó phát huy, đường đời vất vả hơn, phải tự rèn."
+]
+},
+{
+"id": 1083278,
+"video": 432,
+"cung": [
+"menh"
+],
+"khi": "vcd hoisang:thai_duong,thai_am",
+"trich": [
+"Vô chính diệu nhưng có lực chiếu (sát tinh đắc địa hoặc Thái Dương Thái Âm sáng chiếu về): linh hoạt, xoay chuyển giỏi, thích nghi tốt với môi trường biến động, thăng trầm nhưng không yếu."
+]
+},
+{
+"id": 1083278,
+"video": 432,
+"cung": [
+"menh"
+],
+"khi": "sangmot:thien_co,vu_khuc,thien_dong,liem_trinh,tham_lang,cu_mon,thien_tuong,thien_luong,that_sat,pha_quan khong:thai_duong,thai_am,tu_vi,thien_phu",
+"trich": [
+"Chính tinh miếu vượng: nền tảng vững, nội lực mạnh, cá tính rõ, ổn định, nhưng nếu không phải đế tinh thì chưa đạt mức khí chất nổi bật nhất."
+]
+},
+{
+"id": 1083278,
+"video": 432,
+"cung": [
+"menh"
+],
+"khi": "sangmot:thai_duong,thai_am,tu_vi,thien_phu",
+"trich": [
+"Đế tinh miếu vượng (Thái Dương sáng, Thái Âm sáng, Tử Vi, Thiên Phủ miếu địa): cấp cao nhất, khí chất lãnh đạo tự chủ cao, dễ làm trụ cột nắm quyền có vị thế."
+]
+},
+{
+"id": 1083279,
+"video": 433,
+"cung": [
+"menh"
+],
+"khi": "mot:dia_khong,dia_kiep hoimot:ta_phu,huu_bat",
+"trich": [
+"dễ gặp rắc rối pháp luật, bị lừa gạt, mất tiền lớn."
+]
+},
+{
+"id": 1083279,
+"video": 433,
+"cung": [
+"phu_the"
+],
+"khi": "mot:dia_khong,dia_kiep",
+"trich": [
+"dễ hai lần hôn nhân hoặc tình cảm phức tạp"
+]
+},
+{
+"id": 1083279,
+"video": 433,
+"cung": [
+"tu_tuc"
+],
+"khi": "mot:dia_khong,dia_kiep",
+"trich": [
+"dễ có con hai dòng"
+]
+},
+{
+"id": 1083279,
+"video": 433,
+"cung": [
+"no_boc"
+],
+"khi": "mot:dia_khong,dia_kiep",
+"trich": [
+"dễ bị bạn bè hãm hại"
+]
+},
+{
+"id": 1083279,
+"video": 433,
+"cung": [
+"tat_ach"
+],
+"khi": "mot:dia_khong,dia_kiep",
+"trich": [
+"dễ gia tăng bệnh tật."
+]
+},
+{
+"id": 1083280,
+"video": 433,
+"cung": [
+"menh"
+],
+"khi": "mot:that_sat,pha_quan,tham_lang hoimot:dia_khong,dia_kiep",
+"trich": [
+"Sát Phá Tham gặp Không Kiếp có thể biến tính phá thành sự mạnh mẽ dám bứt phá"
+]
+},
+{
+"id": 1083280,
+"video": 433,
+"cung": [
+"menh"
+],
+"khi": "sang:thai_duong hoimot:dia_khong,dia_kiep",
+"trich": [
+"Thái Dương miếu vượng - tuy vẫn vất vả nhưng thường không phá hỏng hoàn toàn cách cục"
+]
+},
+{
+"id": 1083280,
+"video": 433,
+"cung": [
+"menh"
+],
+"khi": "hoimot:dia_khong,dia_kiep hoimot:hoa_khoa,an_quang,thien_quy,thien_quan,thien_phuc",
+"trich": [
+"Các cát tinh như Hóa Khoa, Quang Quý (Ân Quang Thiên Quý), Thiên Quan, Thiên Phúc giúp giảm nhẹ phần nào"
+]
+},
+{
+"id": 1083281,
+"video": 434,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:thien_co",
+"trich": [
+"Người vợ hiền lành, thông minh, có nét trí thức, phong thái nhẹ nhàng thanh thoát biết suy nghĩ. Thiên Cơ không mạnh về tiền bạc nên điều kiện tài chính của vợ ở mức ổn định không nổi bật.",
+"Vợ thường có nghề nghiệp ổn định thiên về trí óc/chuyên môn nhưng ít khi đạt địa vị quá cao, bù lại quan tâm gia đình giữ nề nếp truyền thống."
+]
+},
+{
+"id": 1083281,
+"video": 434,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:thien_co hoimot:kinh_duong,da_la",
+"trich": [
+"dễ ảnh hưởng sức khỏe hôn phối"
+]
+},
+{
+"id": 1083281,
+"video": 434,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:thien_co hoi:cu_mon,hoa_ky",
+"trich": [
+"gặp Cự Môn Hóa Kỵ chiếu dễ phát sinh bất hòa."
+]
+},
+{
+"id": 1083282,
+"video": 435,
+"cung": [
+"phu_the"
+],
+"khi": "co:hoa_quyen",
+"trich": [
+"Phu Thê có Hóa Quyền → hôn phối mạnh mẽ dễ can thiệp điều hành"
+]
+},
+{
+"id": 1083282,
+"video": 435,
+"cung": [
+"phu_the"
+],
+"khi": "vcd menh.cochinh",
+"trich": [
+"Mệnh có chính tinh / Phu Thê vô chính diệu → bản thân là trụ cột quyết định"
+]
+},
+{
+"id": 1083282,
+"video": 435,
+"cung": [
+"phu_the"
+],
+"khi": "cochinh menh.vcd",
+"trich": [
+"Mệnh vô chính diệu / Phu Thê có chính tinh → sau hôn nhân dễ nghe theo bạn đời"
+]
+},
+{
+"id": 1083282,
+"video": 435,
+"cung": [
+"menh"
+],
+"khi": "sang:thai_duong",
+"trich": [
+"Mệnh có Thái Dương sáng thì dù Phu Thê có Hóa Quyền đa phần bản thân vẫn chủ đạo"
+]
+},
+{
+"id": 1083283,
+"video": 436,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M sang:thai_duong",
+"trich": [
+"vợ khí chất sang trọng, tự tin, quý phái"
+]
+},
+{
+"id": 1083283,
+"video": 436,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:vu_khuc",
+"trich": [
+"vợ giỏi quản lý tiền, tiết kiệm, phong thái không quá sang dù kinh tế khá."
+]
+},
+{
+"id": 1083283,
+"video": 436,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:pha_quan",
+"trich": [
+"vợ mạnh mẽ độc lập, cá tính, không sang không hèn."
+]
+},
+{
+"id": 1083283,
+"video": 436,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:thien_dong",
+"trich": [
+"vợ dễ thương vui vẻ"
+]
+},
+{
+"id": 1083283,
+"video": 436,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:liem_trinh",
+"trich": [
+"vợ đẹp sành điệu, sang nhưng thích hưởng thụ chi tiêu nhiều."
+]
+},
+{
+"id": 1083283,
+"video": 436,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:that_sat",
+"trich": [
+"vợ mạnh mẽ bản lĩnh quyết đoán, cá tính cứng rắn."
+]
+},
+{
+"id": 1083283,
+"video": 436,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:thien_luong",
+"trich": [
+"vợ hiền, trách nhiệm, thiên gia đình, sang kiểu truyền thống không phô trương."
+]
+},
+{
+"id": 1083283,
+"video": 436,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:thien_tuong",
+"trich": [
+"vợ chỉnh chu đoan trang đạo đức khiêm tốn, sang nhẹ nhàng chuẩn mực."
+]
+},
+{
+"id": 1083283,
+"video": 436,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:cu_mon",
+"trich": [
+"vợ thông minh nói nhiều nhưng sang không rõ, dễ bất đồng cãi vã."
+]
+},
+{
+"id": 1083283,
+"video": 436,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:tu_vi",
+"trich": [
+"vợ chững chạc quý phái, sang theo kiểu quyền quý có thần thái."
+]
+},
+{
+"id": 1083283,
+"video": 436,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:tham_lang",
+"trich": [
+"vợ đẹp biết trang điểm thu hút, sang thiên ngoại hình."
+]
+},
+{
+"id": 1083283,
+"video": 436,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:thien_co",
+"trich": [
+"vợ thông minh giản dị tinh tế, sang kiểu thanh cao trí thức."
+]
+},
+{
+"id": 1083283,
+"video": 436,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:thai_am",
+"trich": [
+"vợ thanh lịch dịu dàng sang trọng, nếu đẹp thì vừa có nhan sắc vừa tinh tế."
+]
+},
+{
+"id": 1083284,
+"video": 436,
+"cung": [
+"phu_the"
+],
+"khi": "mot:long_tri,phuong_cac,an_quang,thien_quy,thien_quan,thien_phuc,tam_thai,bat_toa",
+"trich": [
+"Tăng khí chất sang trọng cho người hôn phối"
+]
+},
+{
+"id": 1083285,
+"video": 437,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:that_sat",
+"trich": [
+"Người vợ tính cách mạnh mẽ, thẳng thắn, gan dạ, quyết đoán, cá tính, nhanh nhẹn, độc lập. Vì Thất Sát cứng và sắc nên hôn nhân đôi khi dễ tranh cãi/khắc khẩu. Vợ thường liên quan ngành kỷ luật hoặc kỹ thuật (quân đội, công an, kỹ thuật, xây dựng, công nghệ).",
+"trong hôn nhân nên quan tâm chia sẻ và tạo thời gian vui vẻ để giảm khô cứng."
+]
+},
+{
+"id": 1083285,
+"video": 437,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:that_sat,tu_vi",
+"trich": [
+"tính cách mềm lại, tăng khí chất"
+]
+},
+{
+"id": 1083285,
+"video": 437,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:that_sat,vu_khuc",
+"trich": [
+"kinh tế khá nhưng dễ khô khan"
+]
+},
+{
+"id": 1083285,
+"video": 437,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:that_sat,liem_trinh",
+"trich": [
+"dễ cãi vã"
+]
+},
+{
+"id": 1083285,
+"video": 437,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:that_sat hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,thien_hinh",
+"trich": [
+"xung đột mạnh hơn"
+]
+},
+{
+"id": 1083286,
+"video": 438,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_dong,thien_luong",
+"trich": [
+"đồng lương ở Phu Thê KHÔNG nghĩa là chắc chắn 2 lần; thực tế nhiều người chỉ 1 lần, đặc biệt khi Phu Thê ít sát tinh và kết hôn muộn (sau 30) thì tính Thiên Lương ứng mạnh hơn Thiên Đồng."
+]
+},
+{
+"id": 1083286,
+"video": 438,
+"cung": [
+"phu_the"
+],
+"khi": "hai",
+"trich": [
+"Nhận định phổ biến 'Phu Thê có 2 chính tinh → 2 lần đò' KHÔNG thể kết luận đơn giản, phải xét Ngũ Hành, tính chất sao và toàn bộ lá số."
+]
+},
+{
+"id": 1083289,
+"video": 440,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:thai_duong",
+"trich": [
+"Thái Dương mang hình tượng nam tính, ở Phu Thê → người hôn phối mạnh mẽ, quyết đoán, đôi khi cứng rắn, ít nữ tính; nhiều trường hợp vợ là người nắm quyền quyết định trong gia đình.",
+"Nam mệnh có Thái Dương ở Phu Thê nên kết hôn muộn để hôn nhân ổn định hơn."
+]
+},
+{
+"id": 1083289,
+"video": 440,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:thai_duong hoi:cu_mon hoimot:hoa_ky,da_la,thien_rieu",
+"trich": [
+"Tổ hợp Cự Kỵ / Cự Đà / Cự Diêu dễ làm hôn nhân bất ổn, tăng nguy cơ ly thân/ly dị."
+]
+},
+{
+"id": 1083289,
+"video": 440,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:thai_duong hoimot:hoa_quyen,phong_cao",
+"trich": [
+"2 vợ chồng dễ tranh quyền."
+]
+},
+{
+"id": 1083289,
+"video": 440,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:thai_duong mot:tang_mon,co_than",
+"trich": [
+"cảm giác xa cách cô đơn."
+]
+},
+{
+"id": 1083290,
+"video": 441,
+"cung": [
+"phuc_duc"
+],
+"khi": "mot:thien_dong,thien_quan,thien_phuc,an_quang,thien_quy",
+"trich": [
+"Cát tinh tăng phúc: Thiên Đồng, Thiên Quan, Thiên Phúc, Ân Quang, Thiên Quý (xuất hiện ở Mệnh hoặc Phúc Đức)."
+]
+},
+{
+"id": 1083290,
+"video": 441,
+"cung": [
+"phuc_duc"
+],
+"khi": "mot:kinh_duong,da_la,dia_khong,dia_kiep,cu_mon,hoa_ky,thien_rieu",
+"trich": [
+"dễ trắc trở, thị phi, thử thách; phúc đức tiêu hao để hóa giải.",
+"Quan trọng nhất là tự bồi dưỡng phúc đức: sống ngay thẳng, đối xử tốt, hạn chế tranh chấp thị phi, chăm sóc sức khỏe, làm việc thiện tự nhiên."
+]
+},
+{
+"id": 1083292,
+"video": 442,
+"cung": [
+"phu_the"
+],
+"khi": "mot:an_quang,thien_quy hoi:an_quang,thien_quy",
+"trich": [
+"hôn nhân có tình cảm chân thành, ít bị lợi dụng."
+]
+},
+{
+"id": 1083292,
+"video": 442,
+"cung": [
+"menh"
+],
+"khi": "it2:tham_lang,liem_trinh,dao_hoa,hong_loan,thien_rieu,hoa_cai",
+"trich": [
+"có sức hút, người đến vì hấp dẫn."
+]
+},
+{
+"id": 1083292,
+"video": 442,
+"cung": [
+"menh"
+],
+"khi": "hoimot:hoa_loc,loc_ton hoimot:tu_vi,thien_phu,vu_khuc,thai_duong",
+"trich": [
+"kinh tế tốt, dễ thu hút người quan tâm vật chất."
+]
+},
+{
+"id": 1083292,
+"video": 442,
+"cung": [
+"phu_the"
+],
+"khi": "co:phuc_binh khonghoi:dia_khong,dia_kiep",
+"trich": [
+"Phục Binh đơn lẻ → bị lừa gạt nhẹ/gặp người không thật lòng"
+]
+},
+{
+"id": 1083292,
+"video": 442,
+"cung": [
+"phu_the"
+],
+"khi": "co:phuc_binh hoimot:dia_khong,dia_kiep",
+"trich": [
+"nguy cơ bị lừa nặng về tình cảm, tiền bạc, lợi dụng ngoại hình."
+]
+},
+{
+"id": 1083293,
+"video": 446,
+"cung": [
+"menh"
+],
+"khi": "co:phuc_binh",
+"trich": [
+"dễ bị người khác lừa/lợi dụng trong cuộc sống"
+]
+},
+{
+"id": 1083293,
+"video": 446,
+"cung": [
+"tai_bach"
+],
+"khi": "co:phuc_binh",
+"trich": [
+"dễ thiệt hại tiền bạc, đặc biệt khi hợp tác/đầu tư"
+]
+},
+{
+"id": 1083293,
+"video": 446,
+"cung": [
+"quan_loc"
+],
+"khi": "co:phuc_binh",
+"trich": [
+"dễ gặp người không thật lòng trong công việc"
+]
+},
+{
+"id": 1083294,
+"video": 443,
+"cung": [
+"menh"
+],
+"khi": "chi:ty,dan,thin,ngo,than,tuat",
+"trich": [
+"khí chất chủ động mạnh mẽ, dễ nắm quyền hơn cung Âm; đi cùng chính tinh mạnh thì khả năng phát triển công danh và làm lãnh đạo cao hơn."
+]
+},
+{
+"id": 1083294,
+"video": 443,
+"cung": [
+"menh"
+],
+"khi": "chi:ngo",
+"trich": [
+"vị trí nổi bật nhất về tố chất lãnh đạo"
+]
+},
+{
+"id": 1083294,
+"video": 443,
+"cung": [
+"menh"
+],
+"khi": "chi:ty,ngo",
+"trich": [
+"thường xuất hiện người có vị trí, tiếng nói xã hội."
+]
+},
+{
+"id": 1083294,
+"video": 443,
+"cung": [
+"menh"
+],
+"khi": "chi:thin,tuat",
+"trich": [
+"vẫn thành công lớn được nhưng gian nan hơn vì liên quan La Võng → đời nhiều thử thách, nỗ lực nhiều mới đạt."
+]
+},
+{
+"id": 1083295,
+"video": 444,
+"cung": [
+"tai_bach"
+],
+"khi": "gioi:M co:thien_tuong",
+"trich": [
+"cách kiếm tiền ổn định và thận trọng. Tiền đến từ năng lực và công sức cá nhân, kiểu chậm nhưng chắc, làm bao nhiêu hưởng bấy nhiêu, ít chọn đầu tư mạo hiểm. Buôn bán không đặt lợi nhuận quá cao (mua 4 bán 5 đã thấy hợp lý) vì quan niệm lợi nhuận vừa phải bền lâu. Biết giữ tiền, thiên tiết kiệm tích lũy, thích gửi tiền/giữ tài sản dự phòng → tài chính đi lên đều đặn, ít biến động lớn"
+]
+},
+{
+"id": 1083295,
+"video": 444,
+"cung": [
+"tai_bach"
+],
+"khi": "gioi:M co:thien_tuong hoimot:loc_ton,hoa_loc,thien_khong",
+"trich": [
+"kiếm tiền mạnh hơn, dễ phát sinh tham vọng làm ăn/mở rộng kinh doanh."
+]
+},
+{
+"id": 1083296,
+"video": 445,
+"cung": [
+"menh"
+],
+"khi": "co:thien_co",
+"trich": [
+"thông minh linh hoạt xoay sở tốt, dễ đạt mức sống ổn định kinh tế khá nhưng GIÀU LỚN thì không dễ vì là sao trí tuệ thiên tính toán."
+]
+},
+{
+"id": 1083296,
+"video": 445,
+"cung": [
+"menh"
+],
+"khi": "co:thien_co chi:ty,ngo",
+"trich": [
+"Chỉ vài cách cục đặc biệt như Cự Cơ Tý Ngọ (Thạch Trung Ẩn Ngọc) mới dễ giàu."
+]
+},
+{
+"id": 1083296,
+"video": 445,
+"cung": [
+"menh"
+],
+"khi": "co:thien_co,thien_luong",
+"trich": [
+"chỉ ổn định không nổi trội"
+]
+},
+{
+"id": 1083296,
+"video": 445,
+"cung": [
+"menh"
+],
+"khi": "co:thien_co,cu_mon chi:mao,dau",
+"trich": [
+"có thu nhập tích lũy nhưng chưa tới giàu"
+]
+},
+{
+"id": 1083296,
+"video": 445,
+"cung": [
+"menh"
+],
+"khi": "co:thien_co,cu_mon hoimot:dai_hao,tieu_hao",
+"trich": [
+"Cự Cơ gặp Song Hao thì tiền vào nhiều (vào đều) nhưng vấn đề là giữ và tích lũy được bao nhiêu mới quyết định giàu hay không."
+]
+},
+{
+"id": 1083297,
+"video": 447,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:that_sat",
+"trich": [
+"Con cái hợp 2 nhóm nghề: khối lực lượng (công an, quân đội, ngành kỷ luật cao) và kỹ thuật (xây dựng, cơ khí, công nghiệp, công nghệ, y tế, vận tải); càng hợp nếu lá số con nằm trong bộ Sát Phá Tham. Con tính cách mạnh thiên hành động, ít thiên tình cảm nên gắn bó gia đình ở mức bình thường; hôn nhân con có thể va chạm cãi vã do tính nóng/biến động của Sát Phá Tham nhưng thường không quá nặng."
+]
+},
+{
+"id": 1083298,
+"video": 447,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:that_sat mot:thien_khoi,thien_viet",
+"trich": [
+"dễ có con trai"
+]
+},
+{
+"id": 1083298,
+"video": 447,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:that_sat mot:dao_hoa,hong_loan",
+"trich": [
+"thiên về con gái"
+]
+},
+{
+"id": 1083298,
+"video": 447,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:that_sat mot:co_than,qua_tu",
+"trich": [
+"giảm số lượng con"
+]
+},
+{
+"id": 1083298,
+"video": 447,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:that_sat hoi:loc_ton",
+"trich": [
+"giảm số lượng con"
+]
+},
+{
+"id": 1083298,
+"video": 447,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:that_sat mot:tuan,triet",
+"trich": [
+"muộn con"
+]
+},
+{
+"id": 1083298,
+"video": 447,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:that_sat mot:ts_trang_sinh,ts_de_vuong",
+"trich": [
+"tăng số lượng con"
+]
+},
+{
+"id": 1083298,
+"video": 447,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:that_sat hoi:ta_phu,huu_bat khonghoi:dia_khong,dia_kiep",
+"trich": [
+"con cái ổn định ít trục trặc"
+]
+},
+{
+"id": 1083298,
+"video": 447,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:that_sat hoimot:ta_phu,huu_bat hoimot:dia_khong,dia_kiep",
+"trich": [
+"có khả năng con 2 dòng"
+]
+},
+{
+"id": 1083298,
+"video": 447,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:that_sat mot:hoa_tinh,linh_tinh",
+"trich": [
+"con nóng tính khó hòa hợp với cha mẹ"
+]
+},
+{
+"id": 1083298,
+"video": 447,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:that_sat hoimot:van_xuong,van_khuc",
+"trich": [
+"con học hành tốt"
+]
+},
+{
+"id": 1083298,
+"video": 447,
+"cung": [
+"tu_tuc"
+],
+"khi": "gioi:F co:that_sat chi:than,dau hoimot:kinh_duong,da_la,thien_hinh",
+"trich": [
+"dấu hiệu dễ sinh mổ."
+]
+},
+{
+"id": 1083300,
+"video": 448,
+"cung": [
+"menh"
+],
+"khi": "hoi:thien_co,thai_am,thien_dong,thien_luong",
+"trich": [
+"ổn định đi chậm, khó phát nhanh."
+]
+},
+{
+"id": 1083300,
+"video": 448,
+"cung": [
+"menh"
+],
+"khi": "mot:that_sat,pha_quan,tham_lang",
+"trich": [
+"phát rất nhanh nhưng cũng dễ mất nhanh, không phải dạng giàu sớm bền."
+]
+},
+{
+"id": 1083301,
+"video": 448,
+"cung": [
+"menh"
+],
+"khi": "mot:thai_am,thai_duong hoi:thai_am,thai_duong",
+"trich": [
+"Bản chất Âm Dương là đứng ở vị trí cao nhìn xa, thấy được cơ hội, biết chỗ nào có tiền là lao vào nhanh. Thái Dương đại diện công danh, Thái Âm đại diện tiền bạc → khi đi cùng dễ có một người vừa có công việc chính ổn định vừa có nguồn thu bên ngoài (kinh doanh / nghề tay trái) nên tiền đến khá nhanh.",
+"Thường bắt đầu phát rõ từ khoảng 27 tuổi, trước đó là giai đoạn tích lũy."
+]
+},
+{
+"id": 1083302,
+"video": 448,
+"cung": [
+"menh"
+],
+"khi": "co:tu_vi",
+"trich": [
+"Tử Vi thiên về ổn định nên không phát nhanh kiểu bùng nổ như Thái Dương, bù lại đi rất chắc. Người Tử Vi đa năng, biết phân chia công việc → vẫn có khả năng giàu sớm nhưng thường rơi vào khoảng 29-30 tuổi trở lên. Mạnh ở chỗ tổ chức và phân công (nhờ trong hệ có Vũ Khúc, Thiên Phủ, Thiên Tướng) nên đi theo hướng quản lý nhiều hơn."
+]
+},
+{
+"id": 1083303,
+"video": 448,
+"cung": [
+"menh"
+],
+"khi": "mot:vu_khuc,thien_phu",
+"trich": [
+"Vũ Khúc và Thiên Phủ thiên về tiền bạc nhưng tự thân xoay sở không mạnh, cần trợ tinh mới giàu sớm. Vũ Khúc thể hiện tính tự lập rõ hơn. Thiên Phủ nhiều trường hợp xuất phát từ gia đình đã ổn nên yếu tố tự thân bứt lên sớm không quá rõ ràng."
+]
+},
+{
+"id": 1083304,
+"video": 448,
+"cung": [
+"menh",
+"tai_bach",
+"quan_loc"
+],
+"khi": "it2:ta_phu,huu_bat,thien_khoi,thien_viet mot:ta_phu,huu_bat,thien_khoi,thien_viet",
+"trich": [
+"Bộ trợ tinh then chốt giúp tăng năng lực và khả năng quản lý công việc; giúp một người làm cùng lúc 2-3 việc, tạo nhiều nguồn thu → tốc độ tích lũy tài chính nhanh hơn rất nhiều."
+]
+},
+{
+"id": 1083305,
+"video": 449,
+"cung": [
+"phu_the"
+],
+"khi": "sangmot:thai_duong,thai_am,tu_vi,thien_phu,thien_dong,thien_luong,vu_khuc",
+"trich": [
+"hôn phối có năng lực kiếm tiền, tài chính ổn định"
+]
+},
+{
+"id": 1083305,
+"video": 449,
+"cung": [
+"phu_the"
+],
+"khi": "toimot:*",
+"trich": [
+"lạc hãm thì tài chính yếu."
+]
+},
+{
+"id": 1083305,
+"video": 449,
+"cung": [
+"phu_the"
+],
+"khi": "hoi:hoa_loc,loc_ton",
+"trich": [
+"có tài tinh như Song Lộc, Lộc Quyền, hoặc Khoa Lộc → tài chính tăng rõ rệt"
+]
+},
+{
+"id": 1083305,
+"video": 449,
+"cung": [
+"phu_the"
+],
+"khi": "it2:hoa_ky,tang_mon,bach_ho,thien_hinh,dai_hao khonghoi:hoa_loc,loc_ton",
+"trich": [
+"hôn phối tài chính yếu, làm ăn không ổn, dễ trục trặc mâu thuẫn."
+]
+},
+{
+"id": 1083306,
+"video": 450,
+"cung": [
+"menh",
+"phu_the"
+],
+"khi": "mot:co_than,qua_tu",
+"trich": [
+"nhóm sao tạo cảm giác cô đơn, khó kết nối, khó duy trì mối quan hệ."
+]
+},
+{
+"id": 1083306,
+"video": 450,
+"cung": [
+"phu_the"
+],
+"khi": "mot:tuan,triet",
+"trich": [
+"Tuần/Triệt ở Phu Thê làm đường tình duyên khó bắt đầu, dễ gián đoạn hoặc kéo dài không kết quả."
+]
+},
+{
+"id": 1083306,
+"video": 450,
+"cung": [
+"thien_di"
+],
+"khi": "co:hoa_ky",
+"trich": [
+"Hóa Kỵ ở Thiên Di gây lưu luyến quá khứ/ảnh hưởng tâm lý từ mối cũ khiến khó bắt đầu mối mới."
+]
+},
+{
+"id": 1083306,
+"video": 450,
+"cung": [
+"menh",
+"phu_the"
+],
+"khi": "mot:vu_khuc,loc_ton",
+"trich": [
+"Vũ Khúc - Lộc Tồn - Đẩu Quân tạo xu hướng sống độc lập, ít phụ thuộc tình cảm."
+]
+},
+{
+"id": 1083307,
+"video": 451,
+"cung": [
+"menh"
+],
+"khi": "mot:tuan,triet",
+"trich": [
+"Tuần/Triệt mang tính cản trở ngăn chặn, làm con đường phát triển chậm lại, khó tiếp cận cơ hội, dễ bế tắc không thuận lợi từ đầu.",
+"Nếu cung Thân hoặc Tài-Quan đẹp và có điều kiện phát triển tốt thì vẫn có thể có bước ngoặt/bứt phá về sau"
+]
+},
+{
+"id": 1083307,
+"video": 451,
+"cung": [
+"menh"
+],
+"khi": "vcd mot:tuan,triet",
+"trich": [
+"Mệnh vô chính diệu gặp Tuần Triệt → đỡ xấu hơn một chút nhưng chỉ ở mức ổn, bản chất vẫn cản trở."
+]
+},
+{
+"id": 1083307,
+"video": 451,
+"cung": [
+"menh"
+],
+"khi": "vcd khong:tuan,triet hoisang:thai_duong,thai_am",
+"trich": [
+"nhận năng lượng tích cực"
+]
+},
+{
+"id": 1083310,
+"video": 452,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_luong",
+"trich": [
+"Thiên Lương - truyền thống rõ nhất, sống thiên nguyên tắc và trách nhiệm, giữ gìn duy trì quan hệ, rất hiếm khi chủ động ly thân/ly dị trừ khi vượt sức chịu đựng."
+]
+},
+{
+"id": 1083310,
+"video": 452,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_tuong",
+"trich": [
+"Thiên Tướng - truyền thống, đề cao ổn định và trách nhiệm, gắn bó và tìm cách giải quyết vấn đề thay vì bỏ cuộc."
+]
+},
+{
+"id": 1083310,
+"video": 452,
+"cung": [
+"phu_the"
+],
+"khi": "co:thai_am,thai_duong",
+"trich": [
+"ổn định và chung thủy nhưng mang yếu tố thực tế, tiếp xúc nhiều môi trường xã hội/công việc nên có cơ hội gặp gỡ so sánh → chung thủy có nhưng không mạnh bằng Thiên Lương/Thiên Tướng."
+]
+},
+{
+"id": 1083310,
+"video": 452,
+"cung": [
+"phu_the"
+],
+"khi": "co:tu_vi,thien_phu",
+"trich": [
+"bao dung điềm đạm, có xu hướng giữ gìn, chấp nhận và dung hòa, cơ bản ổn định nhưng do tính thực tế và môi trường tác động nên không cao nhất."
+]
+},
+{
+"id": 1083310,
+"video": 452,
+"cung": [
+"phu_the"
+],
+"khi": "mot:liem_trinh,tham_lang,cu_mon,thien_co",
+"trich": [
+"Liêm Trinh, Tham Lang, Cự Môn, Thiên Cơ dễ bị ảnh hưởng bởi hoàn cảnh, khi gặp trục trặc lớn có khả năng dẫn đến ly thân/ly dị cao hơn."
+]
+},
+{
+"id": 1083311,
+"video": 453,
+"cung": [
+"menh"
+],
+"khi": "mot:thai_duong,tu_vi,that_sat",
+"trich": [
+"hợp môi trường kỷ luật, hệ thống (nhà nước) hoặc tự làm chủ, cần ý chí phấn đấu mới phát huy."
+]
+},
+{
+"id": 1083311,
+"video": 453,
+"cung": [
+"menh"
+],
+"khi": "mot:vu_khuc,thai_am,thien_phu",
+"trich": [
+"hợp kinh doanh, buôn bán, tài chính; làm nhà nước vẫn được nhưng kém hơn, làm công văn phòng đơn thuần thì hiệu quả thấp."
+]
+},
+{
+"id": 1083311,
+"video": 453,
+"cung": [
+"menh"
+],
+"khi": "mot:thien_co,thien_luong,cu_mon,thien_tuong,pha_quan,liem_trinh,tham_lang",
+"trich": [
+"hợp công việc ổn định quy mô vừa và nhỏ, không nên cố làm quá lớn hay lên lãnh đạo cao."
+]
+},
+{
+"id": 1083311,
+"video": 453,
+"cung": [
+"menh"
+],
+"khi": "mot:tham_lang,liem_trinh,cu_mon,thien_tuong",
+"trich": [
+"hợp giao tiếp, làm đẹp, tư vấn, truyền thông, hình ảnh."
+]
+},
+{
+"id": 1083313,
+"video": 454,
+"cung": [
+"menh"
+],
+"khi": "hoimot:van_xuong,van_khuc,hoa_khoa khong:tuan,triet khonghoi:hoa_ky",
+"trich": [
+"Để THI tốt cần thêm Văn Xương, Văn Khúc và Hóa Khoa, không bị Tuần Triệt hay Hóa Kỵ ảnh hưởng."
+]
+},
+{
+"id": 1083314,
+"video": 455,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_phu",
+"trich": [
+"người biết quán xuyến, lo toan, có tư duy tài chính."
+]
+},
+{
+"id": 1083314,
+"video": 455,
+"cung": [
+"phu_the"
+],
+"khi": "co:thai_am",
+"trich": [
+"ngoại hình ưa nhìn, nhẹ nhàng, khéo léo, biết kiếm tiền, kiểu thư sinh điềm đạm."
+]
+},
+{
+"id": 1083314,
+"video": 455,
+"cung": [
+"phu_the"
+],
+"khi": "co:liem_trinh,tham_lang",
+"trich": [
+"ngoại hình nổi bật, có sức hút, ăn nói ga-lăng chiều chuộng."
+]
+},
+{
+"id": 1083314,
+"video": 455,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_tuong",
+"trich": [
+"đàng hoàng, đạo đức, sống nguyên tắc, truyền thống."
+]
+},
+{
+"id": 1083314,
+"video": 455,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_dong",
+"trich": [
+"vui vẻ, dễ thương, trẻ trung, hòa đồng."
+]
+},
+{
+"id": 1083314,
+"video": 455,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_luong",
+"trich": [
+"chuẩn mực, đạo đức, hay giúp người, ổn định mẫu mực."
+]
+},
+{
+"id": 1083314,
+"video": 455,
+"cung": [
+"phu_the"
+],
+"khi": "co:thai_duong",
+"trich": [
+"trụ cột, có chính kiến, dẫn dắt."
+]
+},
+{
+"id": 1083314,
+"video": 455,
+"cung": [
+"phu_the"
+],
+"khi": "co:tu_vi",
+"trich": [
+"khí chất, vị thế, năng lực lãnh đạo, có uy."
+]
+},
+{
+"id": 1083317,
+"video": 457,
+"cung": [
+"menh"
+],
+"khi": "chi:ti,dau,suu",
+"trich": [
+"Mệnh ở Tỵ-Dậu-Sửu vừa thiếu Thổ sinh Kim vừa thuộc nhóm âm nên vất vả rõ hơn, nhất là an tại cung Dậu — phải tự thân vận động nhiều, ít được đỡ lực, do đó thường có duyên với tâm linh/tôn giáo/hướng nội."
+]
+},
+{
+"id": 1083317,
+"video": 457,
+"cung": [
+"menh"
+],
+"khi": "chi:dan,ngo,tuat,than,ty,thin",
+"trich": [
+"Dần-Ngọ-Tuất và Thân-Tý-Thìn là cung Dương (mạnh, dễ phát triển)"
+]
+},
+{
+"id": 1083317,
+"video": 457,
+"cung": [
+"menh"
+],
+"khi": "chi:hoi,mao,mui",
+"trich": [
+"Tỵ-Dậu-Sửu và Hợi-Mão-Mùi là cung âm (nền yếu hơn)"
+]
+},
+{
+"id": 1083319,
+"video": 458,
+"cung": [
+"menh"
+],
+"khi": "co:cu_mon,thai_duong chi:dan,than",
+"trich": [
+"Cự Môn muốn giàu rõ rệt gần như bắt buộc phải đi với Thái Dương; tại Dần-Thân rất dễ làm nên, có tài chính và địa vị."
+]
+},
+{
+"id": 1083320,
+"video": 458,
+"cung": [
+"menh"
+],
+"khi": "co:cu_mon chi:tuat tai:thai_duong@ngo",
+"trich": [
+"Một cách cục dễ có tài chính và địa vị"
+]
+},
+{
+"id": 1083321,
+"video": 458,
+"cung": [
+"menh"
+],
+"khi": "co:cu_mon chi:ty",
+"trich": [
+"Tài năng ban đầu bị che lấp (ngọc trong đá) nhưng về sau vẫn bật lên được."
+]
+},
+{
+"id": 1083322,
+"video": 459,
+"cung": [
+"menh"
+],
+"khi": "gioi:F sang:thai_am",
+"trich": [
+"Một trong những mệnh đẹp nhất Tử Vi cho nữ: phú quý, tài năng cao, khả năng kinh doanh/đầu tư điền sản mạnh, thích nhà to đất rộng, giọng nói hay cuốn hút, vừa có công dung ngôn hạnh vừa hỗ trợ chồng trong kinh doanh."
+]
+},
+{
+"id": 1083323,
+"video": 459,
+"cung": [
+"menh"
+],
+"khi": "gioi:M co:thai_am",
+"trich": [
+"Thái Âm mang yếu tố nữ tính + Thủy, khi nhập nam mệnh làm nam giới mềm mỏng, thư sinh, đôi lúc hơi yếu đuối. Gặp sao tốt nam vẫn thành công giàu có nhưng mức độ nam tính không cao."
+]
+},
+{
+"id": 1083324,
+"video": 460,
+"cung": [
+"menh"
+],
+"khi": "sangmot:tu_vi,thai_duong,that_sat hoimot:thien_khoi,thien_viet,an_quang,thien_quy khong:tuan,triet",
+"trich": [
+"quyền lực cao, dễ chức vụ cao."
+]
+},
+{
+"id": 1083324,
+"video": 460,
+"cung": [
+"menh"
+],
+"khi": "mot:thai_am,thien_phu,vu_khuc",
+"trich": [
+"hợp người vừa quản lý vừa kinh doanh/quản lý tài chính."
+]
+},
+{
+"id": 1083324,
+"video": 460,
+"cung": [
+"menh"
+],
+"khi": "mot:cu_mon,thien_tuong",
+"trich": [
+"có công danh nhưng hiếm đạt vị trí cao."
+]
+},
+{
+"id": 1083325,
+"video": 460,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_dong,thai_am chi:dan,than,ty",
+"trich": [
+"vẫn có công danh khá ổn dù gốc là tổ hợp Cơ Nguyệt Đồng Lương (vốn thường công danh trung bình)."
+]
+},
+{
+"id": 1083326,
+"video": 461,
+"cung": [
+"menh"
+],
+"khi": "sang:thien_luong khong:tuan,triet",
+"trich": [
+"Thiên Lương là sao thọ tinh, giúp tăng tuổi thọ. Khi miếu vượng và không bị sát tinh/Tuần Triệt xâm phạm, dù đóng cung nào tuổi thọ cũng khá tốt."
+]
+},
+{
+"id": 1083326,
+"video": 461,
+"cung": [
+"menh"
+],
+"khi": "co:thien_luong mot:tuan,triet",
+"trich": [
+"gặp sát/bại tinh, Tuần Triệt → tuổi thọ không cao."
+]
+},
+{
+"id": 1083326,
+"video": 461,
+"cung": [
+"menh"
+],
+"khi": "toi:thien_luong",
+"trich": [
+"Bị hãm địa hoặc gặp sát/bại tinh, Tuần Triệt → tuổi thọ không cao."
+]
+},
+{
+"id": 1083326,
+"video": 461,
+"cung": [
+"tat_ach"
+],
+"khi": "co:thien_luong it2:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+"trich": [
+"nếu tam hợp tụ nhiều sát tinh, sức khỏe giảm thì tuổi thọ thấp hơn."
+]
+},
+{
+"id": 1083327,
+"video": 462,
+"cung": [
+"phu_the"
+],
+"khi": "vcd menh.vcd",
+"trich": [
+"bạn và người hôn phối khá ít quan tâm lẫn nhau, sống xa nhau một thời gian cũng ổn, thậm chí tạm ly thân không ảnh hưởng lớn (do cả Mệnh và Phu Thê không chính tinh nên sự quan tâm không nhiều)."
+]
+},
+{
+"id": 1083327,
+"video": 462,
+"cung": [
+"phu_the"
+],
+"khi": "vcd",
+"trich": [
+"khi có sát tinh/sao xấu đóng đây thì tác động nhẹ hơn các cung khác → người hôn phối ít phá phách, ít đào hoa ăn chơi"
+]
+},
+{
+"id": 1083329,
+"video": 464,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_rieu",
+"trich": [
+"Thiên Diêu = đẹp ma mị hút mắt"
+]
+},
+{
+"id": 1083329,
+"video": 464,
+"cung": [
+"phu_the"
+],
+"khi": "mot:dao_hoa,hong_loan",
+"trich": [
+"Đào Hồng = duyên dáng, cười duyên"
+]
+},
+{
+"id": 1083329,
+"video": 464,
+"cung": [
+"phu_the"
+],
+"khi": "co:hoa_cai",
+"trich": [
+"Hoa Cái = nét huyền bí hơi tâm linh, biết chăm sóc bản thân"
+]
+},
+{
+"id": 1083329,
+"video": 464,
+"cung": [
+"phu_the"
+],
+"khi": "mot:hoa_khoa,hoa_loc",
+"trich": [
+"Hóa Khoa, Hóa Lộc = dịu dàng tinh tế"
+]
+},
+{
+"id": 1083329,
+"video": 464,
+"cung": [
+"phu_the"
+],
+"khi": "mot:van_xuong,van_khuc",
+"trich": [
+"Xương Khúc = thanh nhã nhẹ nhàng."
+]
+},
+{
+"id": 1083330,
+"video": 464,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_rieu mot:thien_dong,thien_phu",
+"trich": [
+"Thiên Đồng + Thiên Diêu, Thiên Phủ + Thiên Diêu cũng dễ đào hoa."
+]
+},
+{
+"id": 1083330,
+"video": 464,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_rieu,liem_trinh,tham_lang",
+"trich": [
+"Các cặp Liêm Tham + Thiên Diêu, Thiên Đồng + Thiên Diêu, Thiên Phủ + Thiên Diêu cũng dễ đào hoa."
+]
+},
+{
+"id": 1083330,
+"video": 464,
+"cung": [
+"phu_the"
+],
+"khi": "sang:thai_duong",
+"trich": [
+"Riêng Thái Dương nguy cơ thấp (trọng danh dự, tôn trọng hôn nhân)"
+]
+},
+{
+"id": 1083331,
+"video": 465,
+"cung": [
+"phu_the"
+],
+"khi": "co:tu_vi",
+"trich": [
+"người có Tử Vi ở Phu Thê thường có suy nghĩ hơn người khác, tạo khoảng cách nhất định; mình phải tôn trọng nể nang họ.",
+"khi tham gia quyết định gia đình thì từ tốn, ôn hòa, khéo léo"
+]
+},
+{
+"id": 1083331,
+"video": 465,
+"cung": [
+"phu_the"
+],
+"khi": "co:tu_vi hoimot:hoa_quyen,hoa_loc,thien_khoi,thien_viet",
+"trich": [
+"hôn phối trội hơn, lãnh đạo trong gia đình."
+]
+},
+{
+"id": 1083333,
+"video": 466,
+"cung": [
+"tu_tuc",
+"phu_mau"
+],
+"khi": "mot:co_than,qua_tu",
+"trich": [
+"hai bên vẫn ở chung được nhưng không quá gắn bó, mức độ tình cảm thiên về bình thường (tính cô độc, ít gắn kết)."
+]
+},
+{
+"id": 1083334,
+"video": 467,
+"cung": [
+"menh"
+],
+"khi": "co:cu_mon",
+"trich": [
+"thông minh nhưng vướng thị phi khẩu thiệt, dễ hiểu lầm, khó hòa hợp trong gia đình/hôn nhân; tiết chế lời nói thì nhẹ hơn."
+]
+},
+{
+"id": 1083334,
+"video": 467,
+"cung": [
+"menh"
+],
+"khi": "co:thien_co",
+"trich": [
+"giỏi tính toán, chi tiết nhưng tài năng không được công nhận xứng đáng, đóng vai hậu phương tham mưu, bị đánh giá thấp hơn thực lực."
+]
+},
+{
+"id": 1083334,
+"video": 467,
+"cung": [
+"menh"
+],
+"khi": "co:vu_khuc",
+"trich": [
+"kiếm tiền tốt nhưng không tận hưởng được, quản tiền chặt/keo, cô đơn áp lực, thiếu yếu tố 'sang'."
+]
+},
+{
+"id": 1083334,
+"video": 467,
+"cung": [
+"menh"
+],
+"khi": "co:that_sat",
+"trich": [
+"làm nhiều hưởng ít, nghĩa khí giúp người nhưng không được ghi nhận, tính thẳng cứng thiếu mềm mỏng nên bị đánh giá thấp công sức."
+]
+},
+{
+"id": 1083334,
+"video": 467,
+"cung": [
+"menh"
+],
+"khi": "co:thien_tuong",
+"trich": [
+"đàng hoàng chuẩn mực nhưng thiếu linh hoạt mưu lược, quá ngay thẳng nên dễ bị lợi dụng, khó bứt phá tiền bạc/công danh."
+]
+},
+{
+"id": 1083334,
+"video": 467,
+"cung": [
+"menh"
+],
+"khi": "co:tham_lang",
+"trich": [
+"thiệt ở tình cảm/hôn nhân do đào hoa mạnh, dễ nảy ý thay đổi khi hôn nhân có vấn đề, ham hưởng thụ làm hôn nhân bất ổn."
+]
+},
+{
+"id": 1083334,
+"video": 467,
+"cung": [
+"menh"
+],
+"khi": "co:pha_quan",
+"trich": [
+"sáng tạo thích đổi mới nhưng dễ bị môi trường/tư duy cũ kìm hãm"
+]
+},
+{
+"id": 1083334,
+"video": 467,
+"cung": [
+"menh"
+],
+"khi": "co:pha_quan khonghoi:dia_khong,dia_kiep,kinh_duong,da_la,hoa_tinh,linh_tinh",
+"trich": [
+"nếu không có Không Kiếp, Kình Đà, Hỏa Linh kích hoạt thì 'muốn làm nhưng không dám làm', dồn nén bất mãn."
+]
+},
+{
+"id": 1083336,
+"video": 468,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_ma",
+"trich": [
+"Dấu hiệu dễ thấy nhất của việc lấy vợ/lấy chồng ở xa quê, xa nơi mình sinh sống."
+]
+},
+{
+"id": 1083337,
+"video": 468,
+"cung": [
+"thien_di"
+],
+"khi": "than",
+"trich": [
+"Hay đi ra ngoài, gắn bó môi trường bên ngoài nhiều hơn ở nhà → chuyện tình cảm/hôn nhân thường phát sinh ở nơi xa hoặc với người ở xa, dễ lập gia đình xa quê."
+]
+},
+{
+"id": 1083337,
+"video": 468,
+"cung": [
+"thien_di",
+"phu_the"
+],
+"khi": "mot:thai_am,thai_duong,thien_dong,pha_quan",
+"trich": [
+"chuyện tình cảm/hôn nhân thường phát sinh ở nơi xa hoặc với người ở xa, dễ lập gia đình xa quê."
+]
+},
+{
+"id": 1083338,
+"video": 469,
+"cung": [
+"phu_the"
+],
+"khi": "mot:tuan,triet,hoa_ky,tang_mon,bach_ho",
+"trich": [
+"biết vậy có thể làm việc thiện tích phúc để cải thiện đôi chút."
+]
+},
+{
+"id": 1083343,
+"video": 470,
+"cung": [
+"phu_the"
+],
+"khi": "co:tham_lang khong:tu_vi",
+"trich": [
+"phức tạp nhất, dễ trục trặc ngay cả khi cung bình thường, càng nặng nếu thêm sao đào hoa (Đào Hoa, Hồng Loan, Thiên Diêu, Hoa Cái) hoặc Hóa Lộc - Xương Khúc"
+]
+},
+{
+"id": 1083343,
+"video": 470,
+"cung": [
+"phu_the"
+],
+"khi": "co:tham_lang,tu_vi",
+"trich": [
+"Tử Vi đi với Tham Lang thì hôn nhân vẫn ổn."
+]
+},
+{
+"id": 1083343,
+"video": 470,
+"cung": [
+"phu_the"
+],
+"khi": "co:liem_trinh khong:tham_lang",
+"trich": [
+"ngũ hành Hỏa nên dễ xung đột cãi vã."
+]
+},
+{
+"id": 1083343,
+"video": 470,
+"cung": [
+"phu_the"
+],
+"khi": "co:vu_khuc",
+"trich": [
+"dẫn tới kết hôn muộn, khó kiếm người yêu, cô đơn xa cách hoặc tranh chấp tiền bạc do tính tài chính chặt chẽ."
+]
+},
+{
+"id": 1083343,
+"video": 470,
+"cung": [
+"phu_the"
+],
+"khi": "co:cu_mon",
+"trich": [
+"áp lực gia đình, hai người dễ đa nghi nghi ngờ nhau"
+]
+},
+{
+"id": 1083343,
+"video": 470,
+"cung": [
+"phu_the"
+],
+"khi": "co:pha_quan",
+"trich": [
+"mức nhẹ hơn, chủ hao tán nên liên quan ly thân ly dị, nặng hơn nếu đi cùng Vũ Khúc hoặc Đào Hồng Kình Đà Không Kiếp thì xung đột nhanh."
+]
+},
+{
+"id": 1083344,
+"video": 471,
+"cung": [
+"menh"
+],
+"khi": "co:cu_mon chi:ty,ngo",
+"trich": [
+"thời trẻ phải trải qua giai đoạn vất vả thử thách rèn luyện (đúng ý 'ngọc nằm trong đá phải mài giũa mới phát'), qua giai đoạn đó gặp đúng vận thì bứt lên rất mạnh."
+]
+},
+{
+"id": 1083344,
+"video": 471,
+"cung": [
+"menh"
+],
+"khi": "co:cu_mon chi:ty,ngo hoi:hoa_loc",
+"trich": [
+"Cách cục của người rất giàu, giàu lên mạnh nhờ đất đai nhà cửa bất động sản"
+]
+},
+{
+"id": 1083345,
+"video": 472,
+"cung": [
+"menh"
+],
+"khi": "gioi:F co:thai_am",
+"trich": [
+"nữ Thái Âm nói chuyện dễ nghe nhẹ nhàng, thích cuộc sống ổn định, tham vọng bất động sản, có duyên buôn bán đầu tư và cơ duyên với người nước ngoài, biết chăm lo nuôi dạy con cái"
+]
+},
+{
+"id": 1083345,
+"video": 472,
+"cung": [
+"menh"
+],
+"khi": "gioi:M co:thai_am",
+"trich": [
+"Nam Thái Âm yếu hơn nữ — thư sinh hiền lành nhưng thiếu quyết đoán cứng rắn, bù lại dễ tính sống tình cảm hay giúp người."
+]
+},
+{
+"id": 1083345,
+"video": 472,
+"cung": [
+"dien_trach"
+],
+"khi": "co:thai_am",
+"trich": [
+"rất tốt về nhà đất, dồn tiền vào bất động sản (điều kiện cung Điền phải ổn)"
+]
+},
+{
+"id": 1083345,
+"video": 472,
+"cung": [
+"quan_loc"
+],
+"khi": "sang:thai_am",
+"trich": [
+"công danh tốt, quản lý/làm chủ"
+]
+},
+{
+"id": 1083345,
+"video": 472,
+"cung": [
+"no_boc"
+],
+"khi": "sang:thai_am",
+"trich": [
+"bạn bè đối tác có điều kiện"
+]
+},
+{
+"id": 1083345,
+"video": 472,
+"cung": [
+"thien_di"
+],
+"khi": "co:thai_am",
+"trich": [
+"duyên đi xa, nước ngoài, định cư"
+]
+},
+{
+"id": 1083345,
+"video": 472,
+"cung": [
+"tat_ach"
+],
+"khi": "co:thai_am",
+"trich": [
+"giảm bệnh nặng nhưng dễ vấn đề mắt-máu huyết-gan thận (hành Thủy)"
+]
+},
+{
+"id": 1083345,
+"video": 472,
+"cung": [
+"tai_bach"
+],
+"khi": "co:thai_am",
+"trich": [
+"rất hợp vì là tài tinh"
+]
+},
+{
+"id": 1083345,
+"video": 472,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:thai_am",
+"trich": [
+"dễ có con gái, con học xa/nước ngoài"
+]
+},
+{
+"id": 1083345,
+"video": 472,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:thai_am",
+"trich": [
+"vợ đẹp dịu dàng"
+]
+},
+{
+"id": 1083345,
+"video": 472,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:F co:thai_am",
+"trich": [
+"chồng hiền quá mềm quá thiếu bảo vệ"
+]
+},
+{
+"id": 1083345,
+"video": 472,
+"cung": [
+"huynh_de"
+],
+"khi": "co:thai_am",
+"trich": [
+"có chị em gái hòa thuận"
+]
+},
+{
+"id": 1083345,
+"video": 472,
+"cung": [
+"phu_mau",
+"phuc_duc"
+],
+"khi": "sang:thai_am",
+"trich": [
+"dòng họ có người kinh doanh khá giả."
+]
+},
+{
+"id": 1083347,
+"video": 473,
+"cung": [
+"menh",
+"phu_the"
+],
+"khi": "hoimot:dao_hoa,hong_loan hoimot:dia_khong,dia_kiep",
+"trich": [
+"Chủ về bị lừa gạt trong tình cảm",
+"có thể né được nếu biết sớm (về sớm, không cho mượn tiền khi đã được cảnh báo)."
+]
+},
+{
+"id": 1083352,
+"video": 475,
+"cung": [
+"menh",
+"thien_di",
+"phu_the",
+"quan_loc"
+],
+"khi": "co:tang_mon",
+"trich": [
+"Bản chất liên quan đến duyên xấu và những vấn đề phải trả giá/khắc phục trong đời, thể hiện rõ trong quá trình yêu đương.",
+"kết hôn muộn (đặc biệt nữ) để tư duy chín chắn, tài chính ổn, nhìn người tốt hơn, tránh duyên xấu."
+]
+},
+{
+"id": 1083352,
+"video": 475,
+"cung": [
+"menh",
+"thien_di",
+"phu_the",
+"quan_loc"
+],
+"khi": "co:tang_mon mot:tuan,triet",
+"trich": [
+"đi cùng Tuần/Triệt thì giảm xuống mức trung bình"
+]
+},
+{
+"id": 1083354,
+"video": 476,
+"cung": [
+"menh"
+],
+"khi": "co:vu_khuc",
+"trich": [
+"Tài tinh chủ tiền bạc, năng lực kinh doanh, quản lý tài chính rất chặt; tính cách cô độc ít chia sẻ, cứng, hơi cố chấp, dễ làm tổn thương người khác do hành Kim sắc."
+]
+},
+{
+"id": 1083354,
+"video": 476,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:vu_khuc",
+"trich": [
+"con cái sau này thiên về làm kinh tế (kinh doanh, đầu tư, tài chính ngân hàng, có yếu tố nước ngoài); quan hệ cha mẹ - con cái có xung đột mức trung bình, khó ở chung lâu dài, dễ mỗi người một hướng",
+"có xu hướng ít con (~1-2 con, thấp hơn mức trung bình ~2 con của một cung Tử Tức bình thường)."
+]
+},
+{
+"id": 1083354,
+"video": 476,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:vu_khuc hoimot:ta_phu,huu_bat",
+"trich": [
+"gặp Tả Hữu tăng số con nhưng nếu xấu thì con hai dòng"
+]
+},
+{
+"id": 1083354,
+"video": 476,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:vu_khuc hoimot:kinh_duong,da_la",
+"trich": [
+"gặp Kình Đà dễ sinh mổ"
+]
+},
+{
+"id": 1083354,
+"video": 476,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:vu_khuc hoimot:hoa_tinh,linh_tinh",
+"trich": [
+"gặp Hỏa Linh con nóng tính dễ xung đột"
+]
+},
+{
+"id": 1083354,
+"video": 476,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:vu_khuc hoi:thien_hinh,hoa_ky",
+"trich": [
+"gặp Hình Kỵ khắc khẩu"
+]
+},
+{
+"id": 1083354,
+"video": 476,
+"cung": [
+"menh",
+"tai_bach"
+],
+"khi": "co:vu_khuc,pha_quan hoimot:hoa_loc,loc_ton",
+"trich": [
+"Vũ Khúc + Phá Quân gặp Lộc vẫn là tổ hợp kiếm tiền rất mạnh."
+]
+},
+{
+"id": 1083355,
+"video": 477,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_dong don",
+"trich": [
+"hiền lành ôn hòa, sống tình cảm dễ gần, hay giúp người, vui vẻ nhẹ nhàng, nhưng không quá siêng, đôi khi dễ dành quan tâm cho người khác (do tốt bụng chứ không hẳn đào hoa)."
+]
+},
+{
+"id": 1083355,
+"video": 477,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_dong,cu_mon",
+"trich": [
+"gặp Cự Môn dễ cãi vã"
+]
+},
+{
+"id": 1083355,
+"video": 477,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_dong hoimot:ta_phu,huu_bat",
+"trich": [
+"gặp Tả Hữu có thể có người thứ ba"
+]
+},
+{
+"id": 1083355,
+"video": 477,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_dong hoi:an_quang,thien_quy",
+"trich": [
+"gặp Quang Quý thì tốt (tăng phúc khí, giảm xung đột)."
+]
+},
+{
+"id": 1083355,
+"video": 477,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:thien_dong menh.sang:thai_duong",
+"trich": [
+"Thái Dương miếu vượng sáng mạnh thì Thiên Đồng ở Phu Thê cho kết quả tích cực, hôn nhân ổn"
+]
+},
+{
+"id": 1083355,
+"video": 477,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:thien_dong menh.toi:thai_duong",
+"trich": [
+"Thái Dương hãm thì hôn nhân vất vả."
+]
+},
+{
+"id": 1083355,
+"video": 477,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:F co:thien_dong menh.co:thai_duong",
+"trich": [
+"vợ phải gánh thêm kinh tế và quán xuyến gia đình trong khi chồng ỷ lại"
+]
+},
+{
+"id": 1083356,
+"video": 478,
+"cung": [
+"menh"
+],
+"khi": "co:thien_luong",
+"trich": [
+"thiên về phúc, may mắn, sự bền vững, tính truyền thống; người có Thiên Lương sống ổn định, có phúc, dễ được che chở, sống lâu, chứ không phải kiểu bứt phá làm giàu mạnh.",
+"Giá trị thật: có phúc, sống an ổn, ít sóng gió lớn."
+]
+},
+{
+"id": 1083356,
+"video": 478,
+"cung": [
+"menh"
+],
+"khi": "co:thien_luong chi:ngo",
+"trich": [
+"Thiên Lương đóng Ngọ = kinh tế ổn định đủ dùng, không nổi bật"
+]
+},
+{
+"id": 1083356,
+"video": 478,
+"cung": [
+"menh"
+],
+"khi": "co:thien_luong,thien_dong chi:dan,than",
+"trich": [
+"tổ hợp làm kinh tế tốt, có thể đi lên rõ rệt — đây là trường hợp đẹp nhất của Thiên Lương."
+]
+},
+{
+"id": 1083357,
+"video": 479,
+"cung": [
+"menh"
+],
+"khi": "sang:thai_duong",
+"trich": [
+"năng lực mạnh, tư duy tốt, tính toán xa, biết quán xuyến gánh vác."
+]
+},
+{
+"id": 1083357,
+"video": 479,
+"cung": [
+"menh"
+],
+"khi": "gioi:F co:thai_duong",
+"trich": [
+"đẩy nữ vào thế vừa lo việc xã hội vừa gánh việc gia đình; cung Phu Thê của Thái Dương thường đi với Thiên Đồng (sao hiền, thiên hưởng phúc, không mạnh gánh vác) nên nữ phải lo nhiều hơn, vừa làm vai người vợ vừa gánh phần người chồng; lại tự lập, cái gì cũng muốn tự làm ít nhờ vả nên vất vả vì ôm đồm chứ không phải vì kém.",
+"biết chia việc gia đình, phối hợp với bạn đời, chăm sóc sức khỏe (Thái Dương hao tâm hao lực nhiều)."
+]
+},
+{
+"id": 1083357,
+"video": 479,
+"cung": [
+"menh"
+],
+"khi": "co:thai_duong hoimot:ta_phu,huu_bat",
+"trich": [
+"Gặp Tả Hữu thì năng lực càng mạnh, làm nhiều việc nhưng càng mệt."
+]
+},
+{
+"id": 1083358,
+"video": 480,
+"cung": [
+"phu_the"
+],
+"khi": "co:liem_trinh,tham_lang",
+"trich": [
+"Về tài chính ở mức ổn định, không nổi trội",
+"Người phối ngẫu thường có ngoại hình, sức hút; chăm sóc quan tâm bạn đời khá tốt, có phần chiều chuộng.",
+"giữ ranh giới rõ ràng trong các mối quan hệ, kiểm soát cảm xúc, kết hôn muộn để giảm rủi ro."
+]
+},
+{
+"id": 1083358,
+"video": 480,
+"cung": [
+"phu_the"
+],
+"khi": "co:liem_trinh,tham_lang hoimot:dao_hoa,hong_loan,thien_rieu",
+"trich": [
+"chỉ cần gặp thêm Đào Hoa, Hồng Loan, Thiên Diêu là dễ phát sinh tình cảm bên ngoài"
+]
+},
+{
+"id": 1083358,
+"video": 480,
+"cung": [
+"phu_the"
+],
+"khi": "co:liem_trinh,tham_lang hoi:thien_hinh,hoa_ky",
+"trich": [
+"Gặp Hình Kỵ → tranh chấp kiện tụng/pháp lý dẫn tới ly thân ly hôn"
+]
+},
+{
+"id": 1083358,
+"video": 480,
+"cung": [
+"phu_the"
+],
+"khi": "co:liem_trinh,tham_lang hoimot:hoa_khoa,an_quang,thien_quy,thien_khoi,thien_viet",
+"trich": [
+"Gặp sao tốt (Hóa Khoa, Quang Quý, Khôi Việt) thì đỡ sóng gió, giữ ổn định."
+]
+},
+{
+"id": 1083359,
+"video": 481,
+"cung": [
+"quan_loc"
+],
+"khi": "co:that_sat",
+"trich": [
+"Thất Sát là sao giỏi, có năng lực, hình tượng thanh kiếm — đóng Quan Lộc thì đi thẳng vào mục tiêu, quyết đoán, có kế hoạch rõ ràng."
+]
+},
+{
+"id": 1083359,
+"video": 481,
+"cung": [
+"quan_loc"
+],
+"khi": "sang:that_sat khong:tuan,triet",
+"trich": [
+"tốt khi miếu địa đứng độc lập không gặp Tuần Triệt (cách khá đẹp, dễ có công danh vị trí)"
+]
+},
+{
+"id": 1083359,
+"video": 481,
+"cung": [
+"quan_loc"
+],
+"khi": "co:that_sat mot:tuan,triet",
+"trich": [
+"công danh chỉ ổn định không bứt phá."
+]
+},
+{
+"id": 1083359,
+"video": 481,
+"cung": [
+"quan_loc"
+],
+"khi": "gioi:M co:that_sat",
+"trich": [
+"Nam hợp công an, quân đội, lực lượng vũ trang, kỹ thuật, xây dựng, vận tải, cơ khí, công nghệ (cần quyết đoán, xử lý nhanh)"
+]
+},
+{
+"id": 1083359,
+"video": 481,
+"cung": [
+"quan_loc"
+],
+"khi": "gioi:F co:that_sat",
+"trich": [
+"Nữ hợp lĩnh vực ổn định hơn (công chức, giáo dục, tài chính ngân hàng, kế toán) theo hướng chắc chắn."
+]
+},
+{
+"id": 1083359,
+"video": 481,
+"cung": [
+"quan_loc"
+],
+"khi": "co:that_sat hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh",
+"trich": [
+"khi đi với Kình Đà Hỏa Linh thường nhanh-mạnh-thích đi đầu, dễ ẩu thiếu chi tiết, thiếu kiểm soát rủi ro.",
+"giữ quyết đoán nhưng thêm mềm mỏng, cẩn trọng, chậm lại một chút để bền hơn."
+]
+},
+{
+"id": 1083359,
+"video": 481,
+"cung": [
+"quan_loc"
+],
+"khi": "co:that_sat hoimot:thien_khoi,thien_viet,ta_phu,huu_bat",
+"trich": [
+"gặp Khôi Việt Tả Hữu thì thành công lớn hơn, lên quản lý lãnh đạo tầm trung."
+]
+},
+{
+"id": 1083360,
+"video": 482,
+"cung": [
+"tu_tuc"
+],
+"khi": "luon",
+"trich": [
+"Cung Tử Tức không chỉ nói về con cái mà còn phản ánh cuộc sống về già: có sống chung với con không, con cái có chăm sóc hỗ trợ lúc già/bệnh không.",
+"Cung Tử Tức không cần quá đẹp, chỉ cần ổn là tốt."
+]
+},
+{
+"id": 1083360,
+"video": 482,
+"cung": [
+"tu_tuc"
+],
+"khi": "mot:thien_co,thai_am,thien_dong,thien_luong,tu_vi,thai_duong,thien_tuong,thien_phu",
+"trich": [
+"quan hệ con cái hài hòa, dễ dựa nhau về sau"
+]
+},
+{
+"id": 1083360,
+"video": 482,
+"cung": [
+"tu_tuc"
+],
+"khi": "mot:co_than,qua_tu,cu_mon,hoa_ky,da_la,thien_rieu",
+"trich": [
+"buồn phiền lo lắng, quan hệ con cái không như ý"
+]
+},
+{
+"id": 1083360,
+"video": 482,
+"cung": [
+"tu_tuc"
+],
+"khi": "mot:tang_mon,bach_ho",
+"trich": [
+"làm bận tâm về con"
+]
+},
+{
+"id": 1083360,
+"video": 482,
+"cung": [
+"tu_tuc"
+],
+"khi": "mot:dia_khong,dia_kiep,dieu_khach,thien_rieu",
+"trich": [
+"khiến con khó ổn định"
+]
+},
+{
+"id": 1083360,
+"video": 482,
+"cung": [
+"tu_tuc"
+],
+"khi": "hoimot:an_quang,thien_quy,thien_khoi,thien_viet,thien_quan,thien_phuc",
+"trich": [
+"sao tốt cải thiện (Quang Quý, Khôi Việt, Thiên Quan, Thiên Phúc)."
+]
+},
+{
+"id": 1083361,
+"video": 483,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:thai_duong",
+"trich": [
+"thiên con trai",
+"lá số chỉ phản ánh ~30%, 30% từ người hôn phối, 40% từ nhân duyên của chính đứa trẻ — không quyết định hoàn toàn."
+]
+},
+{
+"id": 1083361,
+"video": 483,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:thai_am",
+"trich": [
+"thiên con gái",
+"lá số chỉ phản ánh ~30%, 30% từ người hôn phối, 40% từ nhân duyên của chính đứa trẻ — không quyết định hoàn toàn."
+]
+},
+{
+"id": 1083361,
+"video": 483,
+"cung": [
+"tu_tuc"
+],
+"khi": "mot:thien_phu,thien_tuong,thien_luong,that_sat,thien_dong,thai_duong,thien_co khong:thai_am,tham_lang,cu_mon,liem_trinh,vu_khuc,pha_quan",
+"trich": [
+"con trai nhiều hơn",
+"lá số chỉ phản ánh ~30%, 30% từ người hôn phối, 40% từ nhân duyên của chính đứa trẻ — không quyết định hoàn toàn."
+]
+},
+{
+"id": 1083361,
+"video": 483,
+"cung": [
+"tu_tuc"
+],
+"khi": "mot:thai_am,tham_lang,cu_mon,liem_trinh,vu_khuc,pha_quan khong:thien_phu,thien_tuong,thien_luong,that_sat,thien_dong,thai_duong,thien_co",
+"trich": [
+"con gái nhiều hơn",
+"lá số chỉ phản ánh ~30%, 30% từ người hôn phối, 40% từ nhân duyên của chính đứa trẻ — không quyết định hoàn toàn."
+]
+},
+{
+"id": 1083361,
+"video": 483,
+"cung": [
+"tu_tuc"
+],
+"khi": "mot:thien_phu,thien_tuong,thien_luong,that_sat,thien_dong,thai_duong,thien_co mot:thai_am,tham_lang,cu_mon,liem_trinh,vu_khuc,pha_quan",
+"trich": [
+"Hai chính tinh một nam-đẩu một bắc-đẩu → cân bằng.",
+"lá số chỉ phản ánh ~30%, 30% từ người hôn phối, 40% từ nhân duyên của chính đứa trẻ — không quyết định hoàn toàn."
+]
+},
+{
+"id": 1083362,
+"video": 484,
+"cung": [
+"phu_the"
+],
+"khi": "sang:thai_duong",
+"trich": [
+"chuyên quyền, ít bàn bạc, 'đã nói là phải làm'"
+]
+},
+{
+"id": 1083362,
+"video": 484,
+"cung": [
+"phu_the"
+],
+"khi": "co:hoa_quyen mot:cu_mon,thai_duong",
+"trich": [
+"áp đặt rất mạnh"
+]
+},
+{
+"id": 1083362,
+"video": 484,
+"cung": [
+"phu_the"
+],
+"khi": "co:hoa_quyen mot:thien_co,thai_am,thien_dong,thien_luong",
+"trich": [
+"nhẹ dễ thương lượng"
+]
+},
+{
+"id": 1083362,
+"video": 484,
+"cung": [
+"phu_the"
+],
+"khi": "co:hoa_quyen mot:that_sat,pha_quan,tham_lang",
+"trich": [
+"Sát Phá Tham → cứng rắn"
+]
+},
+{
+"id": 1083362,
+"video": 484,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_viet",
+"trich": [
+"quyết đoán, dứt khoát"
+]
+},
+{
+"id": 1083363,
+"video": 485,
+"cung": [
+"phu_the"
+],
+"khi": "mot:co_than,qua_tu",
+"trich": [
+"Đường tình duyên không thuận: bị gia đình ngăn cản, yêu xa, vì học tập/công việc mà xa cách; tình cảm không liền mạch, có đoạn gián đoạn/chia xa tạm thời. Thường tác động mạnh ở giai đoạn đầu (mối quan hệ thứ nhất/thứ hai), về sau khi trưởng thành ảnh hưởng giảm dần. Ý chí và hành động bản thân có thể giữ lại mối quan hệ."
+]
+},
+{
+"id": 1083363,
+"video": 485,
+"cung": [
+"phu_the"
+],
+"khi": "mot:co_than,qua_tu mot:thien_dong,thai_am,thai_duong,pha_quan,thien_ma",
+"trich": [
+"Hóa giải/giảm nhẹ bằng sao động: Thiên Đồng, Thái Âm, Thái Dương, Phá Quân, Thiên Mã (sao di chuyển/kết nối lại)"
+]
+},
+{
+"id": 1083364,
+"video": 486,
+"cung": [
+"phu_the"
+],
+"khi": "co:cu_mon",
+"trich": [
+"Hôn phối khôn ngoan, tinh ý, quan sát tốt, giỏi xử lý việc, biết lo toan; đặc trưng lớn nhất là KHẮC KHẨU (bất đồng, cãi vã, tranh luận) — tình cảm có thể tốt nhưng lời nói dễ va chạm; nói nhiều, đa nghi dễ hiểu lầm."
+]
+},
+{
+"id": 1083364,
+"video": 486,
+"cung": [
+"phu_the"
+],
+"khi": "co:cu_mon hoisang:thai_duong",
+"trich": [
+"Đắc cách khi có Thái Dương miếu vượng chiếu về → giảm tiêu cực, chuyển thành giao tiếp/hỗ trợ tốt."
+]
+},
+{
+"id": 1083364,
+"video": 486,
+"cung": [
+"phu_the"
+],
+"khi": "co:cu_mon,hoa_loc",
+"trich": [
+"Cự Môn + Hóa Lộc = cách 'miệng nói ra tiền'."
+]
+},
+{
+"id": 1083365,
+"video": 487,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_co",
+"trich": [
+"Hôn phối hiền lành, ôn hòa, có đạo đức, không cực đoan; hôn nhân ổn định bình dị, ít sóng gió lớn. Điểm yếu: không mạnh về tài lộc (kinh tế đủ dùng), thiếu quyết đoán.",
+"Rất tốt về trí tuệ, học hành, quán xuyến gia đình, nuôi dạy con"
+]
+},
+{
+"id": 1083365,
+"video": 487,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_co,thien_luong",
+"trich": [
+"Cơ-Lương đẹp nhất (ổn định + trí tuệ rõ)"
+]
+},
+{
+"id": 1083365,
+"video": 487,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_co hoimot:dia_khong,dia_kiep",
+"trich": [
+"Không-Kiếp → biến động hôn nhân"
+]
+},
+{
+"id": 1083365,
+"video": 487,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_co mot:tang_mon,bach_ho",
+"trich": [
+"Tang-Hổ → nên kết hôn muộn"
+]
+},
+{
+"id": 1083365,
+"video": 487,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_co mot:co_than,qua_tu,tuan,triet",
+"trich": [
+"Cô Quả/Tuần-Triệt → tình duyên chậm."
+]
+},
+{
+"id": 1083366,
+"video": 488,
+"cung": [
+"dien_trach"
+],
+"khi": "co:pha_quan",
+"trich": [
+"Nhà cửa, đất đai không ổn định, dễ thay đổi nhiều lần trong đời (chuyển nhà do công việc, hoặc mua bán sang nhượng liên tục)."
+]
+},
+{
+"id": 1083366,
+"video": 488,
+"cung": [
+"dien_trach"
+],
+"khi": "co:pha_quan,tu_vi",
+"trich": [
+"giảm biến động, ổn định hơn, nhà thoáng rộng có sân vườn."
+]
+},
+{
+"id": 1083366,
+"video": 488,
+"cung": [
+"dien_trach"
+],
+"khi": "co:pha_quan,vu_khuc",
+"trich": [
+"kinh doanh/đầu tư nhà đất."
+]
+},
+{
+"id": 1083366,
+"video": 488,
+"cung": [
+"dien_trach"
+],
+"khi": "co:pha_quan mot:tuan,triet",
+"trich": [
+"hạn chế thay đổi nhưng dễ kẹt khó chuyển nhượng."
+]
+},
+{
+"id": 1083366,
+"video": 488,
+"cung": [
+"dien_trach"
+],
+"khi": "co:pha_quan hoimot:hoa_loc,loc_ton",
+"trich": [
+"mua bán đất sinh lời."
+]
+},
+{
+"id": 1083366,
+"video": 488,
+"cung": [
+"dien_trach"
+],
+"khi": "co:pha_quan hoi:hoa_khoa",
+"trich": [
+"biến động tích cực (nhà nhỏ lên nhà lớn), giữ giá trị, tài sản bền."
+]
+},
+{
+"id": 1083367,
+"video": 489,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_dong",
+"trich": [
+"Hôn phối hiền lành, dễ thương, mềm mỏng, dễ hòa hợp, ít xung đột lớn; sau kết hôn cuộc sống dễ thở, công việc tài lộc ổn định/đi lên. Chăm sóc gia đình, nội trợ quán xuyến tốt."
+]
+},
+{
+"id": 1083367,
+"video": 489,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:thien_dong",
+"trich": [
+"vợ hiền, hôn nhân êm ấm có phúc"
+]
+},
+{
+"id": 1083367,
+"video": 489,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:F co:thien_dong",
+"trich": [
+"chồng hiền hơi mềm, thiếu quyết đoán, thư sinh."
+]
+},
+{
+"id": 1083367,
+"video": 489,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_dong,thien_luong",
+"trich": [
+"Đồng-Lương → kinh tế khá/giàu"
+]
+},
+{
+"id": 1083367,
+"video": 489,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_dong it2:dao_hoa,hong_loan,thien_rieu,dieu_khach,hoa_cai",
+"trich": [
+"tình cảm phức tạp, rung động bên ngoài"
+]
+},
+{
+"id": 1083368,
+"video": 490,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_luong",
+"trich": [
+"đời sống ổn định hơn, sức khỏe/tuổi thọ tốt hơn, phúc khí bền nâng đỡ lâu dài."
+]
+},
+{
+"id": 1083368,
+"video": 490,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_co",
+"trich": [
+"đương số thông minh hơn, tính toán xa, cẩn trọng có kế hoạch ('tỉnh và khôn ra')."
+]
+},
+{
+"id": 1083368,
+"video": 490,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_tuong",
+"trich": [
+"đàng hoàng, chín chắn, trách nhiệm, sống có khuôn khổ nguyên tắc."
+]
+},
+{
+"id": 1083368,
+"video": 490,
+"cung": [
+"phu_the"
+],
+"khi": "co:thai_am",
+"trich": [
+"dễ làm ăn chung với hôn phối (kinh doanh, buôn bán, quản lý tài chính)."
+]
+},
+{
+"id": 1083368,
+"video": 490,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_dong",
+"trich": [
+"cuộc sống nhẹ nhàng, tinh thần vui vẻ, vận may phúc khí tăng, bớt áp lực."
+]
+},
+{
+"id": 1083368,
+"video": 490,
+"cung": [
+"phu_the"
+],
+"khi": "co:tu_vi",
+"trich": [
+"công danh, tiền bạc, vị thế đi lên ('lên đời')."
+]
+},
+{
+"id": 1083368,
+"video": 490,
+"cung": [
+"phu_the"
+],
+"khi": "co:thai_duong",
+"trich": [
+"mạnh mẽ, tự tin, danh tiếng uy tín vị thế xã hội."
+]
+},
+{
+"id": 1083368,
+"video": 490,
+"cung": [
+"phu_the"
+],
+"khi": "co:cu_mon",
+"trich": [
+"dễ phát sinh thị phi, hiểu lầm, tranh cãi trong lời nói (cần lưu ý cách giao tiếp)."
+]
+},
+{
+"id": 1083368,
+"video": 490,
+"cung": [
+"phu_the"
+],
+"khi": "co:vu_khuc",
+"trich": [
+"hôn phối sống nội tâm, đôi khi cô đơn ít chia sẻ cảm xúc, dù giỏi tài chính/công việc."
+]
+},
+{
+"id": 1083369,
+"video": 491,
+"cung": [
+"quan_loc"
+],
+"khi": "co:tu_vi,that_sat",
+"trich": [
+"một ông vua đứng chung với một ông tướng'. Công danh thường lên xuống thất thường, khó ổn định lâu dài, khó đạt đỉnh cao lớn, đa phần dừng ở mức khá. Có năng lực nhưng khó ổn định, có cơ hội nhưng khó giữ lâu."
+]
+},
+{
+"id": 1083369,
+"video": 491,
+"cung": [
+"quan_loc"
+],
+"khi": "co:tu_vi,that_sat hoimot:ta_phu,huu_bat,hoa_loc,hoa_quyen",
+"trich": [
+"Giữ được quyền khi có Tả-Hữu, Lộc-Quyền, Ấn-Tướng (Tử Vi 'có đội ngũ')."
+]
+},
+{
+"id": 1083369,
+"video": 491,
+"cung": [
+"quan_loc"
+],
+"khi": "co:tu_vi,that_sat it2:kinh_duong,da_la,dia_khong,dia_kiep,hoa_tinh,linh_tinh",
+"trich": [
+"Thất Sát lấn át, Tử Vi yếu thế → 'nội chiến trong chính con người mình'."
+]
+},
+{
+"id": 1083370,
+"video": 492,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:thien_dong",
+"trich": [
+"sinh con ra thì vận khí đương số thường tốt lên theo GIAI ĐOẠN (1-2 năm) — công việc thuận, dễ gặp may, dễ được quý nhân/cấp trên nâng đỡ; không kéo dài mãi, còn tùy Tử Tức đẹp/xấu và lá số đứa con."
+]
+},
+{
+"id": 1083371,
+"video": 492,
+"cung": [
+"tu_tuc"
+],
+"khi": "co:thien_dong",
+"trich": [
+"Có phúc, có may mắn, dễ thuận lợi trong giai đoạn sinh con. Nhưng dễ lười, dễ hưởng thụ, dễ sa vào ăn chơi nếu không kiểm soát; sợ con hư/ham chơi hơn là sợ thiếu con.",
+"phải siêng năng + làm việc thiện để giữ phúc, dạy con phải kỹ (tránh ăn chơi)"
+]
+},
+{
+"id": 1083373,
+"video": 493,
+"cung": [
+"phu_the"
+],
+"khi": "co:liem_trinh,thien_phu",
+"trich": [
+"Liêm-Phủ dù miếu vượng vẫn có yếu tố hưởng thụ thích vui chơi → không phải bộ dễ giữ hôn nhân; dễ xung đột cãi vã, chăm sóc gia đình mức trung bình. Bù lại kinh tế/công danh không thiếu nhưng khó giữ ổn định tình cảm."
+]
+},
+{
+"id": 1083373,
+"video": 493,
+"cung": [
+"phu_the"
+],
+"khi": "co:liem_trinh,thien_phu hoi:thien_hinh,hoa_ky",
+"trich": [
+"Hình-Kỵ → khắc khẩu"
+]
+},
+{
+"id": 1083374,
+"video": 494,
+"cung": [
+"menh"
+],
+"khi": "it2:liem_trinh,tham_lang,dao_hoa,hong_loan,thien_rieu,hoa_cai mot:tang_mon,bach_ho",
+"trich": [
+"đường tình duyên trắc trở.",
+"NÊN KẾT HÔN MUỘN (kinh tế vững, tư duy trưởng thành, xử lý quan hệ tốt hơn) để giảm nguy cơ đổ vỡ."
+]
+},
+{
+"id": 1083376,
+"video": 495,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_dong,thai_am",
+"trich": [
+"hôn phối giỏi kinh doanh/tài chính/đầu tư, khéo giao tiếp, không lười, thích tích lũy tài sản (nhất là bất động sản); hai vợ chồng dễ làm ăn chung."
+]
+},
+{
+"id": 1083376,
+"video": 495,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_dong,thai_am menh.co:cu_mon,thai_duong",
+"trich": [
+"mệnh Cự Nhật có tâm lý đa nghi (Thái Dương trọng danh + Cự Môn suy nghĩ nhiều, dễ thị phi) → trục trặc hôn nhân thường đến từ chính đương số.",
+"hôn nhân ảnh hưởng TRỰC TIẾP tới công danh"
+]
+},
+{
+"id": 1083377,
+"video": 496,
+"cung": [
+"phu_the"
+],
+"khi": "co:tang_mon",
+"trich": [
+"hôn nhân dễ có nhiều nỗi buồn, áp lực, phải suy nghĩ nhiều."
+]
+},
+{
+"id": 1083377,
+"video": 496,
+"cung": [
+"phu_the"
+],
+"khi": "co:tang_mon sangmot:*",
+"trich": [
+"nếu Tang Môn ở cung mạnh (chính tinh sáng sủa, có cát tinh hỗ trợ) → tính xấu giảm nhiều, chuyển thành người sống tình cảm sâu sắc, nội tâm, trưởng thành."
+]
+},
+{
+"id": 1083378,
+"video": 497,
+"cung": [
+"phu_the"
+],
+"khi": "chi:thin",
+"trich": [
+"khó dứt khoát, dây dưa kéo dài; chia tay rồi quay lại, mắc kẹt trong vòng lặp cảm xúc."
+]
+},
+{
+"id": 1083379,
+"video": 497,
+"cung": [
+"phu_the"
+],
+"khi": "co:da_la",
+"trich": [
+"Chuyện tình cảm thường bị vướng mắc, khó dứt; ngay cả khi yêu cũng khó chia tay, kéo dài dai dẳng."
+]
+},
+{
+"id": 1083380,
+"video": 497,
+"cung": [
+"phu_the"
+],
+"khi": "mot:tuan,triet",
+"trich": [
+"Hôn nhân rơi vào trạng thái đứng giữa — nửa muốn đi nửa muốn ở; ly hôn không ra ly hôn, ly thân không ra ly thân."
+]
+},
+{
+"id": 1083381,
+"video": 497,
+"cung": [
+"phu_the"
+],
+"khi": "mot:an_quang,thien_quy hoi:an_quang,thien_quy hoimot:ta_phu,huu_bat,dia_khong,dia_kiep",
+"trich": [
+"Hôn nhân trục trặc nhưng quan quý (Ân Quang Thiên Quý) lại khiến hai bên cứ dây dưa về tình cảm, không biết đâu là lối thoát"
+]
+},
+{
+"id": 1083382,
+"video": 498,
+"cung": [
+"phu_mau"
+],
+"khi": "mot:cu_mon,hoa_ky",
+"trich": [
+"Bất đồng với cha mẹ (khắc khẩu, khác quan điểm sống); khi yêu, cách cục ứng sang quan hệ với cha mẹ người yêu — khó hòa hợp, dễ bị phản đối; nhiều cặp còn thương nhau nhưng áp lực gia đình quá lớn nên không đi đến hôn nhân."
+]
+},
+{
+"id": 1083383,
+"video": 498,
+"cung": [
+"thien_di"
+],
+"khi": "co:hoa_ky",
+"trich": [
+"Tình đầu thường rất khó thành; dù chia tay rồi cảm xúc với mối tình đầu vẫn còn sâu, nên khi quen người mới luôn so sánh hiện tại với quá khứ, khó mở lòng — yêu lâu nhưng tới sát hôn nhân lại chần chừ, tự từ chối."
+]
+},
+{
+"id": 1083384,
+"video": 498,
+"cung": [
+"phu_the"
+],
+"khi": "mot:an_quang,thien_quy hoi:an_quang,thien_quy",
+"trich": [
+"Hôn nhân mang tính duyên nghiệp rất mạnh — gặp đúng người có duyên tiền định thì rất quen thuộc, dễ đồng điệu, kết nối sâu không cần cố gắng. Mặt khác mang tính chọn lọc duyên: yêu sâu gắn bó lâu nhưng nếu không đúng người có duyên hôn phối thì hoàn cảnh tự phát sinh cản trở (gia đình phản đối, khoảng cách, công việc, thời điểm) khiến không tiến tới hôn nhân được. Vẫn là bộ sao tốt nhưng chỉ thật sự kết hôn được với đúng người có duyên sâu."
+]
+},
+{
+"id": 1083385,
+"video": 499,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:F co:that_sat",
+"trich": [
+"hôn nhân dễ mâu thuẫn, vợ chồng không hợp tính, nói chuyện dễ thành cãi vã"
+]
+},
+{
+"id": 1083385,
+"video": 499,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:F co:that_sat hoimot:dia_khong,dia_kiep hoimot:kinh_duong,da_la",
+"trich": [
+"hôn nhân đầu khó bền, dễ tan vỡ — phải qua một lần đò rồi mới tìm được hạnh phúc sau"
+]
+},
+{
+"id": 1083386,
+"video": 499,
+"cung": [
+"menh"
+],
+"khi": "co:tham_lang it2:hoa_tinh,linh_tinh,kinh_duong,da_la",
+"trich": [
+"Tính cách mạnh, nhiều nội lực nhưng cuộc sống không dễ dàng; từ nhỏ phải tự lo tự bươn chải, ít nhận giúp đỡ thật sự từ gia đình; muốn bình yên mà không được, vừa ổn một chút là lại có chuyện."
+]
+},
+{
+"id": 1083388,
+"video": 500,
+"cung": [
+"phuc_duc"
+],
+"khi": "mot:tuan,triet",
+"trich": [
+"lực bất tòng tâm, duyên với họ hàng mỏng, khó tìm tiếng nói chung (rõ nhất khi còn trẻ sống chung dễ va chạm, và khi lớn muốn khởi nghiệp mượn vốn người thân rất khó)"
+]
+},
+{
+"id": 1083388,
+"video": 500,
+"cung": [
+"phuc_duc"
+],
+"khi": "it2:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+"trich": [
+"độ may mắn trong đời giảm đáng kể."
+]
+},
+{
+"id": 1083388,
+"video": 500,
+"cung": [
+"phuc_duc"
+],
+"khi": "mot:an_quang,thien_quy",
+"trich": [
+"phao cứu sinh, dù nát vẫn có người thương giúp."
+]
+},
+{
+"id": 1083388,
+"video": 500,
+"cung": [
+"phuc_duc"
+],
+"khi": "co:cu_mon,hoa_ky",
+"trich": [
+"mở miệng ra là thị phi cãi vã"
+]
+},
+{
+"id": 1083389,
+"video": 501,
+"cung": [
+"phu_the"
+],
+"khi": "mot:cu_mon,da_la,hoa_ky menh.mot:cu_mon,da_la,hoa_ky",
+"trich": [
+"Sự chung khắc và nghi ngờ lẫn nhau khó tránh; ghen tuông tạo cộng hưởng tiêu cực, áp lực tâm lý nặng nề trong hôn nhân."
+]
+},
+{
+"id": 1083390,
+"video": 501,
+"cung": [
+"phu_the"
+],
+"khi": "mot:thien_rieu,tham_lang menh.mot:thien_rieu,tham_lang",
+"trich": [
+"Thiên Diêu là ám tinh về tình cảm, khi đóng cả hai cung thì mức độ ghen tuông khủng khiếp, mang màu sắc chiếm hữu và ám ảnh, không chỉ ghen tuông thông thường."
+]
+},
+{
+"id": 1083392,
+"video": 502,
+"cung": [
+"tu_tuc"
+],
+"khi": "hoi:ta_phu,dia_kiep",
+"trich": [
+"dễ có con hai dòng (đi bước nữa hoặc người phối ngẫu mang con riêng về).",
+"nếu Phu Thê đẹp vững thì không sao."
+]
+},
+{
+"id": 1083392,
+"video": 502,
+"cung": [
+"tu_tuc"
+],
+"khi": "hoi:huu_bat,dia_khong",
+"trich": [
+"dễ có con hai dòng (đi bước nữa hoặc người phối ngẫu mang con riêng về).",
+"nếu Phu Thê đẹp vững thì không sao."
+]
+},
+{
+"id": 1083393,
+"video": 503,
+"cung": [
+"menh",
+"tat_ach"
+],
+"khi": "menh.vcd menh.chi:mao,dau",
+"trich": [
+"Cuộc đời dính dáng quá mật thiết với bệnh tật; sức khỏe bẩm sinh thường không tốt — cần đặc biệt giữ gìn."
+]
+},
+{
+"id": 1083395,
+"video": 504,
+"cung": [
+"menh",
+"phu_the"
+],
+"khi": "mot:tang_mon,bach_ho",
+"trich": [
+"tình cảm mệt mỏi, lo âu nước mắt, yêu như đi trả nợ."
+]
+},
+{
+"id": 1083395,
+"video": 504,
+"cung": [
+"phu_the"
+],
+"khi": "mot:an_quang,thien_quy hoi:an_quang,thien_quy khong:tang_mon,bach_ho",
+"trich": [
+"duyên trời ban, vợ chồng nhẹ nhàng trân trọng."
+]
+},
+{
+"id": 1083395,
+"video": 504,
+"cung": [
+"phu_the"
+],
+"khi": "vcd",
+"trich": [
+"tâm thế 'sao cũng được', vận tốt thì ở, vận xấu thì buông, không níu kéo"
+]
+},
+{
+"id": 1083395,
+"video": 504,
+"cung": [
+"phu_the"
+],
+"khi": "khong:tang_mon,bach_ho,an_quang,thien_quy menh.khong:tang_mon,bach_ho,an_quang,thien_quy",
+"trich": [
+"'mây tầng nào gặp mây tầng đó', sướng khổ do mình."
+]
+},
+{
+"id": 1083396,
+"video": 505,
+"cung": [
+"phu_the"
+],
+"khi": "co:tham_lang",
+"trich": [
+"đào hoa không điểm dừng, dễ có người thứ ba/đứt gánh giữa đường."
+]
+},
+{
+"id": 1083396,
+"video": 505,
+"cung": [
+"phu_the"
+],
+"khi": "co:cu_mon",
+"trich": [
+"cãi vã và nghi kị, mất tự do bị kiểm soát tra khảo."
+]
+},
+{
+"id": 1083396,
+"video": 505,
+"cung": [
+"phu_the"
+],
+"khi": "co:liem_trinh",
+"trich": [
+"vợ chồng lúc nóng lúc lạnh, khó giữ bền."
+]
+},
+{
+"id": 1083396,
+"video": 505,
+"cung": [
+"phu_the"
+],
+"khi": "co:vu_khuc",
+"trich": [
+"đối phương giỏi kiếm tiền nhưng thực dụng khô khan, siết tiền từng đồng — giàu mà cô đơn."
+]
+},
+{
+"id": 1083397,
+"video": 506,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:F co:thai_am sang:thai_duong",
+"trich": [
+"Bộ sao cực phẩm cho hôn nhân — vừa ổn định vừa bền vững."
+]
+},
+{
+"id": 1083397,
+"video": 506,
+"cung": [
+"phu_the"
+],
+"khi": "gioi:M co:thai_duong sang:thai_am",
+"trich": [
+"Bộ sao cực phẩm cho hôn nhân — vừa ổn định vừa bền vững."
+]
+},
+{
+"id": 1083398,
+"video": 506,
+"cung": [
+"phu_the"
+],
+"khi": "mot:an_quang,thien_quy hoi:an_quang,thien_quy",
+"trich": [
+"Tình cảm vợ chồng thắm thiết, đến với nhau bằng tình nghĩa sâu nặng, khó bỏ nhau, khó ly thân ly dị — sao bảo chứng cho sự gắn kết."
+]
+},
+{
+"id": 1083399,
+"video": 506,
+"cung": [
+"phu_the"
+],
+"khi": "mot:thien_khoi,thien_viet hoi:thien_khoi,thien_viet",
+"trich": [
+"Người phối ngẫu thường tài năng giỏi giang, đóng vai trò quý nhân trong cuộc đời — vừa hỗ trợ vừa định hướng đường đi nước bước, hôn nhân thêm êm ấm."
+]
+},
+{
+"id": 1083400,
+"video": 506,
+"cung": [
+"phu_the"
+],
+"khi": "mot:thien_quan,thien_phuc",
+"trich": [
+"Hôn nhân bình yên ổn định"
+]
+},
+{
+"id": 1083400,
+"video": 506,
+"cung": [
+"phu_the"
+],
+"khi": "mot:thien_quan,thien_phuc hoi:hoa_loc,loc_ton",
+"trich": [
+"có song lộc thì tài chính vợ chồng cực vượng"
+]
+},
+{
+"id": 1083401,
+"video": 506,
+"cung": [
+"phu_the"
+],
+"khi": "co:tu_vi,thien_phu",
+"trich": [
+"phối ngẫu có quyền uy, công danh, tài lãnh đạo."
+]
+},
+{
+"id": 1083401,
+"video": 506,
+"cung": [
+"phu_the"
+],
+"khi": "co:thien_co,thien_luong",
+"trich": [
+"lấy được người hiền lành thiện lương, gia đình nhẹ nhàng đầm ấm."
+]
+},
+{
+"id": 1083401,
+"video": 506,
+"cung": [
+"phu_the"
+],
+"khi": "than",
+"trich": [
+"sướng khổ hậu vận phụ thuộc rất nhiều vào người vợ/chồng; cung này đẹp thì nhờ, xấu thì hậu vận nặng nề"
+]
+},
+{
+"id": 1083404,
+"video": 509,
+"cung": [
+"menh"
+],
+"khi": "co:thai_am chi:than,dau,tuat,hoi,ty",
+"trich": [
+"Khả năng làm giàu cực mạnh; tiền bạc đến từ kinh doanh buôn bán và đặc biệt mát tay trong mảng đất đai điền sản"
+]
+},
+{
+"id": 1083405,
+"video": 509,
+"cung": [
+"menh"
+],
+"khi": "co:thai_duong chi:dan,mao,thin,ti,ngo",
+"trich": [
+"Con đường công danh rất rộng mở; giàu có đến từ uy tín, chức vụ, vị thế xã hội — tiền bạc tự tìm đến."
+]
+},
+{
+"id": 1083406,
+"video": 509,
+"cung": [
+"menh"
+],
+"khi": "co:vu_khuc,thien_phu chi:ty,ngo",
+"trich": [
+"Bản chất rất nhạy bén với tiền bạc. Nhưng Vũ Khúc tính cô quả tiết kiệm, đôi khi keo kiệt — làm ăn lớn cần dòng tiền lưu thông; không có sao Lộc chiếu thì chỉ là người giữ tiền giỏi, ăn chắc mặc bền, khó bùng nổ thành đại gia."
+]
+},
+{
+"id": 1083406,
+"video": 509,
+"cung": [
+"menh"
+],
+"khi": "co:vu_khuc don",
+"trich": [
+"Bản chất rất nhạy bén với tiền bạc. Nhưng Vũ Khúc tính cô quả tiết kiệm, đôi khi keo kiệt — làm ăn lớn cần dòng tiền lưu thông; không có sao Lộc chiếu thì chỉ là người giữ tiền giỏi, ăn chắc mặc bền, khó bùng nổ thành đại gia."
+]
+},
+{
+"id": 1083407,
+"video": 509,
+"cung": [
+"menh"
+],
+"khi": "co:tu_vi don chi:ty,ngo",
+"trich": [
+"Mẫu người lãnh đạo bẩm sinh; giống Thái Dương — dùng cái danh và tài năng quản lý để tạo ra tiền."
+]
+},
+{
+"id": 1083410,
+"video": 510,
+"cung": [
+"phu_the"
+],
+"khi": "mot:thien_co,thai_am,thien_dong,thien_luong hoi:thien_co,thai_am,thien_dong,thien_luong",
+"trich": [
+"Người yêu (hoặc chính mình) thuộc kiểu rất thụ động, dề dà, tính toán, không quyết đoán → khó đi đến hôn nhân. Lời khuyên: nữ có bộ này phải chủ động cưới hoặc tỏ tình trước, chứ chờ thì rất lâu."
+]
+},
+{
+"id": 1083411,
+"video": 510,
+"cung": [
+"phu_the"
+],
+"khi": "hoi:ta_phu,huu_bat",
+"trich": [
+"sắp cưới tự nhiên lòi ra hai ba mối khác để lựa chọn, đứng núi này trông núi nọ nên lỡ thời cơ"
+]
+},
+{
+"id": 1083411,
+"video": 510,
+"cung": [
+"phu_the"
+],
+"khi": "mot:dao_hoa,hong_loan,tham_lang,liem_trinh,thien_rieu",
+"trich": [
+"phối ngẫu đào hoa nhiều vệ tinh, ngại trói buộc"
+]
+},
+{
+"id": 1083412,
+"video": 511,
+"cung": [
+"menh"
+],
+"khi": "mot:dao_hoa,hong_loan",
+"trich": [
+"có ngoại hình và duyên, người ta tự tìm đến, mình ngồi im mà chọn"
+]
+},
+{
+"id": 1083412,
+"video": 511,
+"cung": [
+"quan_loc",
+"tai_bach"
+],
+"khi": "mot:dao_hoa,hong_loan",
+"trich": [
+"duyên đến lúc đi làm/kiếm tiền, ký hợp đồng hay trao đổi tiền bạc dễ va định mệnh"
+]
+},
+{
+"id": 1083412,
+"video": 511,
+"cung": [
+"thien_di"
+],
+"khi": "mot:dao_hoa,hong_loan",
+"trich": [
+"gặp ở bên ngoài (du lịch, công tác, siêu thị, xe buýt), cứ ra khỏi nhà là có"
+]
+},
+{
+"id": 1083412,
+"video": 511,
+"cung": [
+"phu_mau",
+"phuc_duc"
+],
+"khi": "mot:dao_hoa,hong_loan",
+"trich": [
+"mai mối, cha mẹ cô dì chú bác sốt sắng tìm mối"
+]
+},
+{
+"id": 1083412,
+"video": 511,
+"cung": [
+"dien_trach"
+],
+"khi": "mot:dao_hoa,hong_loan",
+"trich": [
+"gặp ở nơi lưu trú (khách sạn, nhà hàng) hoặc người yêu ở gần nhà cùng xóm cùng quê"
+]
+},
+{
+"id": 1083412,
+"video": 511,
+"cung": [
+"phu_the"
+],
+"khi": "mot:dao_hoa,hong_loan",
+"trich": [
+"vợ/chồng tương lai cực đẹp nhưng vì đẹp nên mình phải chủ động theo đuổi"
+]
+},
+{
+"id": 1083414,
+"video": 512,
+"cung": [
+"phu_the"
+],
+"khi": "co:triet",
+"trich": [
+"Kết hôn sớm khi bản lĩnh chưa vững + tác động sao Triệt + áp lực bên ngoài (kinh tế chưa ổn, tâm lý ham chơi, gia đình) → vợ chồng dễ xung đột, nguy cơ hai lần đò cao. Nên đợi qua tuổi 30, khi tác động Triệt giảm và bản thân chín chắn hơn."
+]
+},
+{
+"id": 1083415,
+"video": 512,
+"cung": [
+"menh"
+],
+"khi": "gioi:F co:thien_tuong hoimot:dao_hoa,hong_loan hoimot:tam_thai,bat_toa hoimot:ta_phu,huu_bat",
+"trich": [
+"Mẫu người khiêm cung, đạo đức, sống tình cảm; từ khi sinh ra cha mẹ được hưởng phúc tăng thọ.",
+"dáng người đầy đặn phúc hậu, nhiều thiện cảm; Tả Hữu ở Mệnh → tài năng tháo vát, quán xuyến công việc đâu ra đó."
+]
+},
+{
+"id": 1083416,
+"video": 512,
+"cung": [
+"phu_the"
+],
+"khi": "co:vu_khuc,tham_lang hoi:dao_hoa",
+"trich": [
+"phối ngẫu ngoại hình rất sáng, đẹp, thậm chí khá đào hoa; thông minh khôn ngoan, cực kỳ tham vọng, muốn vươn lên hơn người; tính cách hơi thâm trầm kín đáo. Sau kết hôn hai vợ chồng kết hợp làm ăn rất phất, tài lộc dồi dào — nhưng khó tránh khắc khẩu thị phi (do Hóa Kỵ + Đà La); cần thời gian tìm hiểu lâu dài trước khi về chung nhà."
+]
+},
+{
+"id": 1083417,
+"video": 513,
+"cung": [
+"phu_the"
+],
+"khi": "mot:dao_hoa,hong_loan hoi:thien_rieu",
+"trich": [
+"Người hôn phối tương lai có sức hút và dễ dính chuyện đào hoa"
+]
+},
+{
+"id": 1083417,
+"video": 513,
+"cung": [
+"phu_the"
+],
+"khi": "mot:dao_hoa,hong_loan hoi:thien_rieu hoimot:dia_khong,dia_kiep",
+"trich": [
+"tình cảm cực kỳ phức tạp và sóng gió."
+]
+},
+{
+"id": 1083418,
+"video": 514,
+"cung": [
+"menh",
+"phu_the"
+],
+"khi": "co:hong_loan hoimot:co_than,qua_tu hoimot:dia_khong,dia_kiep",
+"trich": [
+"duyên nợ cực kỳ trắc trở, mãi không có người yêu hoặc yêu ai cũng không thành."
+]
+},
+{
+"id": 1083419,
+"video": 514,
+"cung": [
+"menh",
+"phu_the"
+],
+"khi": "co:vu_khuc mot:co_than,qua_tu,tuan,triet",
+"trich": [
+"Báo hiệu kết hôn rất muộn."
+]
+},
+{
+"id": 1083420,
+"video": 514,
+"cung": [
+"menh",
+"phu_the"
+],
+"khi": "mot:co_than,qua_tu",
+"trich": [
+"tình duyên lận đận, dù có người yêu vẫn thấy bức tường vô hình, khó chia sẻ đồng cảm, ngại về chung nhà."
+]
+},
+{
+"id": 1083420,
+"video": 514,
+"cung": [
+"phuc_duc"
+],
+"khi": "mot:co_than,qua_tu",
+"trich": [
+"dòng họ neo người, thân ai nấy lo."
+]
+}
+]
+}
