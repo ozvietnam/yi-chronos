@@ -156,6 +156,9 @@ VONG_VI_TO_CANON = {
     "Thiên Trù": "thien_tru", "Thiên Không": "thien_khong",
 }
 
+SAO_NHO_THEM = {"Thiên Mã": "thien_ma", "Thiên Thương": "thien_thuong", "Thiên Sứ": "thien_su", "Thiên Tài": "thien_tai",
+                "Thiên Thọ": "thien_tho", "Thiên Quý": "thien_quy"}
+
 CAN_VI_TO_CANON = {
     "Giáp": "giap", "Ất": "at", "Bính": "binh", "Đinh": "dinh", "Mậu": "mau",
     "Kỷ": "ky", "Canh": "canh", "Tân": "tan", "Nhâm": "nham", "Quý": "quy",
@@ -262,6 +265,9 @@ async def render_from_birth(birth: BirthInput) -> dict:
             chi = IDX_TO_CHI[idx % 12]
             if star not in vong_sao_per_palace.setdefault(chi, []):
                 vong_sao_per_palace[chi].append(star)
+    # Vị trí sao nhỏ cho máy đối chiếu câu sách (khop_la); gồm cả mấy sao không thuộc bảng cách cục ở trên.
+    sao_nho = {ma: idx % 12 for k in ("thai_tue_belt", "tuong_tinh_belt", "bac_si_belt", "sao_q2", "sao_le")
+               for ten, idx in (ls.get(k) or {}).items() if (ma := VONG_VI_TO_CANON.get(ten) or SAO_NHO_THEM.get(ten))}
     tuan_chi = [IDX_TO_CHI[i % 12] for i in (ls.get("tuan") or [])]
     triet_chi = [IDX_TO_CHI[i % 12] for i in (ls.get("triet") or [])]
 
@@ -295,6 +301,7 @@ async def render_from_birth(birth: BirthInput) -> dict:
         }
 
     la_so_input = {
+        "sao_nho": sao_nho,
         "can": CAN_VI_TO_CANON.get(ls["year_stem"], ls["year_stem"].lower()),
         "chi": CHI_VI_TO_CANON.get(ls["year_branch"], ls["year_branch"].lower()),
         "menh_palace": CHI_VI_TO_CANON.get(ls["menh_branch"], ls["menh_branch"].lower()),
@@ -313,6 +320,8 @@ async def render_from_birth(birth: BirthInput) -> dict:
         # lọc atom "mệnh ở chi khác" (lỗ #4 precision 2026-06-13)
         "fn_to_chi": {fn: IDX_TO_CHI[idx] for idx, fn in idx_to_function.items()},
     }
+    from engine.tu_vi.cach_cuc_named import cach_theo_sach
+    la_so_input["cach_sach"] = cach_theo_sach(ls)
     result = render_3_layer(la_so_input)
     result["la_so_input"] = la_so_input
     # Quét điểm nổi bật toàn lá (cho cả UI lẫn narrative dùng chung)

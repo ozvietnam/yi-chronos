@@ -48,7 +48,7 @@ ASPECTS: list[dict] = [
 FALLBACK_USER = ("Lá của bạn không kích hoạt tín hiệu riêng cho khía cạnh này — "
                  "hệ chỉ luận khi có nguồn, không suy đoán thêm.")
 
-SRC_TRUNG_CHAU = ("Tử Vi Bắc phái Trung Châu (Vương Đình Chỉ) — bộ 56 quy luật chiêm "
+SRC_TRUNG_CHAU = ("Tử Vi Bắc phái Trung Châu (Vương Đình Chi) — bộ 56 quy luật chiêm "
                   "Phu Thê v4; trích trang ghi ngay trong từng luận điểm")
 SRC_NUA_KIA = ("Kho chân dung chính tinh cung Phu Thê (YI tổng hợp Toàn Thư + Trung "
                "Châu — dùng chung món Duyên)")

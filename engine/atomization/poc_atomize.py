@@ -29,7 +29,7 @@ from engine.ai.providers.base import ProviderError  # noqa: E402
 
 # ── PROMPT — Atomic Tagging port tiếng Việt Tử Vi (paradigm bottom-up) ──
 ATOMIZE_PROMPT = """# Nhiệm vụ
-Đọc đoạn văn dưới đây trích từ sách Tử Vi Đẩu Số (Trung Châu phái — Vương Đình Chỉ).
+Đọc đoạn văn dưới đây trích từ sách Tử Vi Đẩu Số (Trung Châu phái — Vương Đình Chi).
 Phân tích đoạn này theo paradigm BOTTOM-UP — KHÔNG khóa cứng trước.
 
 # Bước 1 — Phân loại ARCHETYPE (đoạn này thuộc loại gì, có thể overlap)

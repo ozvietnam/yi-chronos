@@ -65,6 +65,18 @@ _SAO_HOA_RE = re.compile(
     "(" + "|".join(re.escape(t) for t, m in _TEN_DAY_DU if not m.startswith("hoa_") or m == "hoa_tinh") + ")"
     r"\s*,?\s*[Hh](?:óa|oá)\s+(Lộc|Quyền|Khoa|Kỵ|Kị)(?!\w)")
 
+# Sao nhỏ mà lá số có an vị trí. Chưa liệt kê ở đây (Đào Hoa, Thiên Nguyệt, Âm Sát…) nghĩa là máy không đối chiếu được.
+_SAO_NHO = {
+    "Thiên Hình": "thien_hinh", "Thiên Mã": "thien_ma", "Đại Hao": "dai_hao", "Tiểu Hao": "tieu_hao", "Thiên Riêu": "thien_rieu",
+    "Thiên Diêu": "thien_rieu", "Thiên Hư": "thien_hu", "Thiên Khốc": "thien_khoc", "Hồng Loan": "hong_loan", "Thiên Hỷ": "thien_hy",
+    "Thiên Hỉ": "thien_hy", "Cô Thần": "co_than", "Quả Tú": "qua_tu", "Long Trì": "long_tri", "Phượng Các": "phuong_cac",
+    "Hoa Cái": "hoa_cai", "Phá Toái": "pha_toai", "Tang Môn": "tang_mon", "Bạch Hổ": "bach_ho", "Thiên Phúc": "thien_phuc",
+    "Thiên Quan": "thien_quan", "Thiên Thọ": "thien_tho", "Thiên Tài": "thien_tai", "Ân Quang": "an_quang", "Thiên Quý": "thien_quy",
+    "Tam Thai": "tam_thai", "Bát Tọa": "bat_toa", "Lưu Hà": "luu_ha", "Thiên Trù": "thien_tru", "Thiên Y": "thien_y",
+    "Thiên Giải": "thien_giai", "Quốc Ấn": "quoc_an", "Thiên Thương": "thien_thuong", "Thiên Sứ": "thien_su",
+}
+_SAO_NHO_RE = re.compile(r"(?<!\w)(" + "|".join(_SAO_NHO) + r")(?!\w)")
+
 # Tên tắt một chữ — CHỈ tính khi đứng thành dãy từ hai chữ trở lên ("Tử Phá", "Xương Khúc", "Sát Phá Tham").
 _TAT: dict[str, tuple[str, ...]] = {
     "Tử": ("tu_vi",), "Cơ": ("thien_co",), "Nhật": ("thai_duong",), "Vũ": ("vu_khuc",), "Đồng": ("thien_dong",),
@@ -150,6 +162,11 @@ _THOI_GIAN_RE = re.compile(
     r"|năm (?:nào|đó|ấy|hạn|xấu|tốt))(?!\w)", re.IGNORECASE)
 _NU_RE = re.compile(r"(?<!\w)(?:nữ mệnh|nữ mạng|đàn bà|phụ nữ|vượng phu|nữ nhân|người nữ|nữ giới|phái nữ|gái có)(?!\w)", re.IGNORECASE)
 _NAM_RE = re.compile(r"(?<!\w)(?:nam mệnh|nam mạng|đàn ông|nam nhân|nam giới|phái nam|trai có)(?!\w)", re.IGNORECASE)
+# Hai thế của Thiên Tướng, định nghĩa ở Trung Châu Tử Vi Đẩu Số quyển 2 (trang 537 và mục "Hình Kị Giáp Ấn"):
+# Tài Ấm = Cự Môn hoặc Thiên Đồng Hóa Lộc cùng Thiên Lương kẹp hai bên. Hình Kỵ = một bên có Hóa Kỵ, hoặc Kình Dương
+# và Đà La kẹp (Lộc Tồn đứng cùng Thiên Tướng), hoặc Hỏa Tinh và Linh Tinh kẹp.
+_TAI_AM_RE = re.compile(r"tài ấm (?:giáp|hiệp) ấn", re.IGNORECASE)
+_HINH_KY_RE = re.compile(r"hình (?:k[ỵị]|khí) (?:giáp|hiệp) ấn", re.IGNORECASE)
 _GIAP_RE = re.compile(r"(?<!\w)(?:giáp|kẹp)(?!\w)")  # chữ thường — "Giáp" viết hoa là can
 
 
@@ -164,9 +181,17 @@ def doc_cau(chu: str) -> dict:
     nu, nam = bool(_NU_RE.search(t)), bool(_NAM_RE.search(t))
     yc["gioi"] = "F" if (nu and not nam) else "M" if (nam and not nu) else None
     yc["giap"] = bool(_GIAP_RE.search(t))
+    tai_am, hinh_ky = bool(_TAI_AM_RE.search(t)), bool(_HINH_KY_RE.search(t))
+    yc["giap_an"] = None if tai_am == hinh_ky else "tai_am" if tai_am else "hinh_ky"   # nêu cả hai: câu so sánh
     yc["thu_menh"] = [n for m in _THU_MENH_RE.finditer(t) for n in _ma_trong_cum(m.group(1))]
     yc["giap_sao"] = [n for m in _GIAP_SAO_RE.finditer(t) for n in _ma_trong_cum(m.group(1))]
     yc["cung_khac"] = bool(_CUNG_KHAC_RE.search(t)) and not re.search(r"(?<!\w)[Mm]ệnh(?!\s+tạo)(?!\w)", t)
+
+    # Sao nhỏ: nêu trong câu, và sao nhỏ làm CHỦ THỂ (đứng trước mọi tên sao khác: "Thiên Riêu ở cung nào cũng…").
+    nho = [(m.start(), _SAO_NHO[m.group(1)]) for m in _SAO_NHO_RE.finditer(t)]
+    yc["sao_nho"] = list(dict.fromkeys(ma for _, ma in nho))
+    lon = min((m.start() for m in _TEN_RE.finditer(t) if m.group(0)[0].isupper()), default=len(t))
+    yc["chu_the_nho"] = nho[0][1] if nho and nho[0][0] < lon else None
 
     t = _TU_VI_MON.sub("§", t)
     t = _AM_DUONG.sub("§", t)
@@ -242,12 +267,31 @@ def la_tu_input(inp: dict) -> dict:
     g = str(inp.get("gender") or "").strip().lower()
     gioi = "F" if g in ("f", "nu", "nữ", "female") else "M" if g in ("m", "nam", "male") else None
     tu_hoa = {x.get("hoa"): x.get("star") for x in (inp.get("tu_hoa") or []) if isinstance(x, dict)}
-    return {"vi_tri": vi_tri, "gioi": gioi, "can": inp.get("can"), "chi": inp.get("chi"), "tu_hoa": tu_hoa,
+    return {"vi_tri": vi_tri, "gioi": gioi, "can": inp.get("can"), "chi": inp.get("chi"), "tu_hoa": tu_hoa, "sao_nho": inp.get("sao_nho") or {},
             "menh": IDX_TO_CHI.index(inp["menh_palace"]) if inp.get("menh_palace") in IDX_TO_CHI else None}
 
 
 def _ten(nhom: tuple[str, ...]) -> str:
     return " / ".join(TEN_VN.get(m, m) for m in nhom)
+
+
+def giap_an(la: dict) -> set[str]:
+    """Các thế "giáp Ấn" có thật trên lá: "tai_am", "hinh_ky"."""
+    vi_tri, tu_hoa = la.get("vi_tri") or {}, la.get("tu_hoa") or {}
+    an = vi_tri.get("thien_tuong")
+    if an is None:
+        return set()
+    canh = [{s for s, p in vi_tri.items() if p % 12 == (an + d) % 12} for d in (-1, 1)]
+
+    def kep(a: str, b: str) -> bool:
+        return (a in canh[0] and b in canh[1]) or (b in canh[0] and a in canh[1])
+
+    ra = set()
+    if any(tu_hoa.get("hoa_loc") in c for c in canh):
+        ra.add("tai_am")
+    if any(tu_hoa.get("hoa_ky") in c for c in canh) or kep("kinh_duong", "da_la") or kep("hoa_tinh", "linh_tinh"):
+        ra.add("hinh_ky")
+    return ra
 
 
 def khop(yc: dict, la: dict, sao_chinh: str | None = None, chi_goc: int | None = None) -> tuple[str, str]:
@@ -270,6 +314,9 @@ def khop(yc: dict, la: dict, sao_chinh: str | None = None, chi_goc: int | None =
         return KHONG_KHOP, "câu nói về người tuổi khác"
 
     vi_tri = la.get("vi_tri") or {}
+    if yc.get("giap_an") and "thien_tuong" in vi_tri and yc["giap_an"] not in giap_an(la):
+        ten = "Tài Ấm giáp Ấn" if yc["giap_an"] == "tai_am" else "Hình Kỵ giáp Ấn"
+        return KHONG_KHOP, f"câu nói về thế “{ten}”; lá này không có thế đó"
     goc = vi_tri.get(sao_chinh) if sao_chinh else chi_goc
     if goc is None:
         return CHUA_RO, "máy không biết vị trí để đối chiếu"
@@ -336,6 +383,14 @@ def khop(yc: dict, la: dict, sao_chinh: str | None = None, chi_goc: int | None =
             khac.append((" / ".join(_ten(n[:1]) for n in cac), any(co(n) for n in cac)))  # một trong hai là đủ
         else:
             khac.extend((_ten(n), co(n)) for n in cac)
+    # Sao nhỏ (lá không ghi vị trí của sao nào thì bỏ qua sao đó, không kết luận).
+    vt_nho = la.get("sao_nho") or {}
+    ten_nho = {ma: ten for ten, ma in _SAO_NHO.items()}
+    chu_the = yc.get("chu_the_nho")
+    if chu_the in vt_nho and vt_nho[chu_the] % 12 != goc:
+        return KHONG_KHOP, f"câu nói về sao {ten_nho[chu_the]}; trên lá này {ten_nho[chu_the]} không ở cung đang đọc"
+    if not khac and not rieng and (biet := [ma for ma in yc.get("sao_nho", ()) if ma in vt_nho]):
+        khac = [(ten_nho[ma], vt_nho[ma] % 12 in vung) for ma in biet]
     if khac and not any(c for _, c in khac):
         ten = ", ".join(dict.fromkeys(t for t, _ in khac))
         return KHONG_KHOP, f"câu nói về khi gặp {ten}; lá này không có các sao đó ở cùng cung hay cung chiếu"

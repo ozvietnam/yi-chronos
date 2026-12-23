@@ -1,6 +1,6 @@
 """Tổ hợp cung — Tam Phương Tứ Chính + Giáp Cung + Mượn Sao An Cung.
 
-Trung Châu (Vương Đình Chỉ Q2) dạy rõ:
+Trung Châu (Vương Đình Chi Q2) dạy rõ:
 - "Chỉ biết phương pháp Tam Phương Tứ Chính kiểu đơn giản... sẽ trở thành
   luận đoán máy móc" — xem 1 cung PHẢI gom cả tam hợp + xung chiếu.
 - "Luận Thiên Tướng phải xem cung giáp TRƯỚC cả Tam Phương Tứ Chính" —

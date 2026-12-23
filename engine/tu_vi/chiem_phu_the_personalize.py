@@ -11,7 +11,7 @@ Module này provide `personalize_paradigm()` trả về `matched` + `unmatched`:
 - matched: list dòng đã pass điều kiện + reason + sách citation
 - unmatched: list dòng KHÔNG pass (giữ lại để UI show "paradigm chung")
 
-Source paradigm: Trung Châu Tử Vi Đẩu Số 2 (Vương Đình Chỉ), section 5.3
+Source paradigm: Trung Châu Tử Vi Đẩu Số 2 (Vương Đình Chi), section 5.3
 """
 from __future__ import annotations
 from typing import Any

@@ -24,7 +24,7 @@ PHASE 5 — Lục thân (Huynh/Phụ/Tật/Điền):
   Q26: Sát tinh nặng ở Tật Ách (Bạch Hổ + Phi Xà + Đà La...) → cảnh báo sức khỏe bạn đời
   Q27: Meta — đếm tổng số cảnh báo + điểm cát toàn bộ 27 quy luật
 
-Source: Trung Châu Tử Vi Đẩu Số 2 (Vương Đình Chỉ) — section 5.x + 3.x
+Source: Trung Châu Tử Vi Đẩu Số 2 (Vương Đình Chi) — section 5.x + 3.x
 Doc: docs/design/PLAN-CUNG-PHU-THE-FULL-CROSS.md
 """
 from __future__ import annotations
