@@ -15,10 +15,14 @@
           </button>
         </h3>
         <div v-if="narrativeLoading && !narrative" class="content narrative-loading">
-          ✍️ Đang luận lá số của anh từ kho sách 5 hệ phái... (10-15 giây)
+          ✍️ Đang luận lá số của anh từ kho sách 5 hệ phái... (thường 20-40 giây)
         </div>
         <div v-else-if="narrative" class="content narrative-text" v-html="renderMarkdown(narrative)"></div>
-        <div v-else class="content" v-html="renderMarkdown(result.lop_1_chuyen_ve_anh)"></div>
+        <template v-else>
+          <p v-if="narrativeErr" class="narrative-err">{{ narrativeErr }}
+            <button class="narrative-btn" @click="loadNarrative">Thử lại</button></p>
+          <div class="content" v-html="renderMarkdown(result.lop_1_chuyen_ve_anh)"></div>
+        </template>
         <small v-if="narrative" class="narrative-meta">✨ AI luận theo paradigm đọc đồng dạng — mệnh 7 phần, người 3 phần · bám {{ result.metadata.atoms_pulled }} trích sách</small>
       </section>
 
@@ -36,9 +40,10 @@
           </button>
         </div>
         <div v-if="chuDeLoading" class="content narrative-loading">
-          ✍️ Đang luận món "{{ chuDeTen }}" từ kho sách... (10-15 giây)
+          ✍️ Đang luận món "{{ chuDeTen }}" từ kho sách... (20-40 giây)
         </div>
         <div v-else-if="chuDeText" class="content narrative-text mc-text" v-html="renderMarkdown(chuDeText)"></div>
+        <p v-else-if="chuDeErr" class="narrative-err">{{ chuDeErr }}</p>
         <small v-if="chuDeText" class="narrative-meta">✨ Luận gộp các mảng liên quan — mệnh là động từ: cấu trúc này vận hành mạnh nhất khi anh chủ động</small>
 
         <!-- Bài đọc DETERMINISTIC: Con cái (phương pháp nam-đẩu/bắc-đẩu cổ điển) -->
@@ -350,6 +355,8 @@ const error = ref(null)
 const result = ref(null)
 const narrative = ref(null)
 const narrativeLoading = ref(false)
+const narrativeErr = ref('')  // máy viết hỏng thì nói ra, đừng im lặng
+const chuDeErr = ref('')
 const showAtoms = ref(false)  // dẫn chứng thô ẩn mặc định — atoms là hậu trường
 
 // Góc nhìn Thiên Lương (lazy theo lá số)
@@ -462,6 +469,7 @@ async function sendTraiNghiem() {
 async function loadChuDe(slug) {
   if (!props.birthDatetimeLocal) return
   chuDeActive.value = slug
+  chuDeErr.value = ''
   const m = chuDeList.value.find(x => x.slug === slug)
   chuDeTen.value = m ? m.ten : ''
   // reset món sâu + gia vị khi đổi món
@@ -473,7 +481,7 @@ async function loadChuDe(slug) {
     chuDeText.value = c.narrative; tuTucReading.value = c.tuTuc; phuTheSignals.value = c.phuThe
     return
   }
-  chuDeLoading.value = true
+  chuDeLoading.value = true; chuDeErr.value = ''
   chuDeText.value = null
   try {
     const res = await fetch('/api/tu-vi/3-layer/chu-de', {
@@ -491,17 +499,18 @@ async function loadChuDe(slug) {
     tuTucReading.value = data.tu_tuc_reading || null
     phuTheSignals.value = data.phu_the_signals || null
     if (data.narrative) chuDeText.value = data.narrative
-    if (data.narrative || tuTucReading.value || phuTheSignals.value) {
+    else chuDeErr.value = 'Bài viết riêng cho mục này chưa soạn được lúc này, anh/chị bấm lại sau ít phút.'
+    if (data.narrative) {  // chỉ nhớ khi có bài, để bấm lại còn viết lại được
       chuDeCache[slug] = { narrative: data.narrative || null, tuTuc: tuTucReading.value, phuThe: phuTheSignals.value }
     }
-  } catch { /* lỗi → để trống */ } finally {
+  } catch { chuDeErr.value = 'Bài viết riêng cho mục này chưa soạn được lúc này, anh/chị bấm lại sau ít phút.' } finally {
     chuDeLoading.value = false
   }
 }
 
 async function loadNarrative() {
   if (!props.birthDatetimeLocal) return
-  narrativeLoading.value = true
+  narrativeLoading.value = true; narrativeErr.value = ''
   try {
     const res = await fetch('/api/tu-vi/3-layer/narrative', {
       method: 'POST',
@@ -515,7 +524,8 @@ async function loadNarrative() {
     })
     const data = await res.json()
     if (data.narrative) narrative.value = data.narrative
-  } catch { /* giữ template nếu lỗi */ } finally {
+    else narrativeErr.value = 'Bài viết riêng chưa soạn được lúc này. Dưới đây là phần đọc lá số cơ bản.'
+  } catch { narrativeErr.value = 'Bài viết riêng chưa soạn được lúc này. Dưới đây là phần đọc lá số cơ bản.' } finally {
     narrativeLoading.value = false
   }
 }
@@ -704,7 +714,7 @@ async function load() {
     result.value = data
     narrative.value = null  // reset khi đổi lá số
     // Reset món chính khi đổi lá số (cache theo phiên giữ riêng, nhưng UI về trạng thái chọn)
-    chuDeActive.value = null; chuDeText.value = null
+    chuDeActive.value = null; chuDeText.value = null; narrativeErr.value = ''; chuDeErr.value = ''
     Object.keys(chuDeCache).forEach(k => delete chuDeCache[k])
     thienLuong.value = null
     // Bài luận mượt là MẶC ĐỊNH — tự chạy ngay sau khi có lá số
@@ -972,6 +982,7 @@ h3 { margin-top: 0; }
 .narrative-btn:disabled { opacity: 0.6; cursor: wait; }
 .narrative-text { white-space: pre-wrap; line-height: 1.8; }
 .narrative-meta { display: block; margin-top: 8px; color: var(--read-text-faint); }
+.narrative-err { margin: 0 0 8px; color: var(--read-text-faint); font-size: calc(0.92em * var(--reading-scale, 1)); }
 .narrative-loading { color: #6a4c93; font-style: italic; padding: 16px 0; }
 
 /* Bộ phụ tinh */

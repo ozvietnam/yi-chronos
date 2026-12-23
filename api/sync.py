@@ -23,6 +23,7 @@ import time
 from typing import Optional
 
 from fastapi import APIRouter, Header, HTTPException, status
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from pydantic import AliasChoices, BaseModel, Field, model_validator
 from sqlalchemy import text
@@ -1257,7 +1258,7 @@ async def duyen_tho_bridge(
     if base.get("error"):
         return base
     try:
-        return generate_duyen_narrative(base)
+        return await run_in_threadpool(generate_duyen_narrative, base)
     except Exception as e:  # noqa: BLE001
         return {"error": f"Lỗi sinh lời: {e}"}
 

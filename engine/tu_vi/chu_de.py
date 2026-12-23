@@ -9,6 +9,12 @@ cách cục + Tứ Hóa của chúng → LLM luận 1 bài.
 """
 from __future__ import annotations
 
+import re
+
+from engine.tu_vi.cross_school import co_benh_nang, loi_sach
+from engine.tu_vi.khop_la import la_tu_input, sat_la
+from engine.tu_vi.paradigm.to_hop_cung import CHI_RING
+
 # slug → {tên hiển thị, icon, cung chính, cung phụ (liên quan), mô tả khách}
 CHU_DE = {
     "su_nghiep": {
@@ -63,23 +69,33 @@ def gom_chu_de(chu_de: str, la_so_input: dict, three_layer: dict) -> dict | None
     bo_all = lop3.get("bo_phu_tinh_per_palace", {})
     fn_to_chi = la_so_input.get("fn_to_chi") or {}
     lq = spec["cung_lien_quan"]
+    la = la_tu_input(la_so_input)
 
-    cung_data = []
+    cung_data, da_dung = [], set()
     for cung in lq:
         pd = per.get(cung)
         if not pd:
             continue
         sao = list(pd.get("stars") or [])
-        atoms = []
+        atoms, goc = [], CHI_RING.index(fn_to_chi[cung]) if fn_to_chi.get(cung) in CHI_RING else None
         for star, cv in (pd.get("cross_views") or {}).items():
             for school, ats in (cv.get("schools") or {}).items():
-                for a in ats[:2]:  # 2 atom/phái/sao (trước: 1) → dày dẫn chứng
-                    vt = a.get("viet_thuan") or a.get("source_quote")
-                    if vt:
-                        atoms.append({"sao": star, "school": school,
-                                      "atom_id": a.get("atom_id"), "text": vt[:360]})
+                giu = 0
+                for a in ats:
+                    kl = a.get("khop_la") or "chung"
+                    if kl == "chua_ro" or a.get("dieu_kien_khop") is False or not sat_la(a, la, goc):
+                        continue  # chưa chắc hợp lá → máy viết sẽ kể như chuyện thật, nên không đưa
+                    vt = loi_sach(a)
+                    khoa = re.sub(r"\W+", "", vt.lower())[:60]
+                    if not vt or khoa in da_dung or giu >= 2 or (cung == "tat_ach" and co_benh_nang(vt)):
+                        continue
+                    da_dung.add(khoa)
+                    giu += 1
+                    atoms.append({"sao": star, "school": school, "rieng": kl != "chung",
+                                  "atom_id": a.get("atom_id"), "text": vt})
+        atoms.sort(key=lambda a: not a["rieng"])  # câu nói đúng cấu hình riêng của lá đứng trước
         cung_data.append({"cung": cung, "cung_vi": _CUNG_VI.get(cung, cung),
-                          "la_chinh": cung == spec["cung_chinh"], "sao": sao, "atoms": atoms[:10]})
+                          "la_chinh": cung == spec["cung_chinh"], "sao": sao, "chi": fn_to_chi.get(cung), "atoms": atoms[:6 if cung == spec["cung_chinh"] else 3]})
 
     # Bộ phụ tinh của các cung liên quan (qua chi)
     bo_lq = []
@@ -149,6 +165,7 @@ def gom_chu_de_sau(chu_de: str, la_so_input: dict, three_layer: dict,
     per = lop3.get("per_palace", {})
     fn_to_chi = la_so_input.get("fn_to_chi") or {}
     gender = la_so_input.get("gender")
+    la = la_tu_input(la_so_input)  # lọc câu sách theo lá (ADR-0010); thiếu dòng này thì câu không hợp lá lọt vào
 
     sao_blocks = []
     for cung in spec["cung_lien_quan"]:
@@ -159,16 +176,18 @@ def gom_chu_de_sau(chu_de: str, la_so_input: dict, three_layer: dict,
         same, tc = _star_sets_for_chi(chi, la_so_input) if chi else (None, None)
         for star in (pd.get("stars") or []):
             cv = luan_sao_cung(star, cung, limit_per_school=cap_tru, chi=chi,
-                               gender=gender, same_stars=same, tu_chinh_stars=tc)
+                               gender=gender, same_stars=same, tu_chinh_stars=tc, la=la)
             schs = cv.get("schools") or {}
             # chỉ giữ 2 trụ, kèm xuất xứ
             tru_views = []
             for code in TRU_CHINH:
                 atoms = schs.get(code) or []
                 for a in atoms:
+                    if a.get("khop_la") == "chua_ro" or not sat_la(a, la, CHI_RING.index(chi) if chi in CHI_RING else None):
+                        continue
                     xx = nhan_xuat_xu(a.get("book_corpus_id"), a.get("page_start"))
                     vt = a.get("viet_thuan") or a.get("source_quote")
-                    if vt:
+                    if vt and not (cung == "tat_ach" and co_benh_nang(vt)):
                         tru_views.append({
                             "phai_code": code, "xuat_xu": xx, "atom_id": a.get("atom_id"),
                             "text": vt[:480], "page": a.get("page_start"),
@@ -191,7 +210,7 @@ def gom_chu_de_sau(chu_de: str, la_so_input: dict, three_layer: dict,
 
     return {
         "slug": chu_de, "ten": spec["ten"], "icon": spec["icon"],
-        "goc_nhin": spec["goc_nhin"],
+        "goc_nhin": spec["goc_nhin"], "gender": gender,
         "sao_blocks": sao_blocks,
         "to_hop_chinh": to_hop,
     }
@@ -214,6 +233,7 @@ def gom_gia_vi(chu_de: str, la_so_input: dict, three_layer: dict,
     per = (three_layer.get("lop_3_sach_co", {})).get("per_palace", {})
     fn_to_chi = la_so_input.get("fn_to_chi") or {}
     gender = la_so_input.get("gender")
+    la = la_tu_input(la_so_input)  # lọc câu sách theo lá (ADR-0010); thiếu dòng này thì câu không hợp lá lọt vào
     # corpus_id của mỗi phái gia vị (để nhãn)
     code_to_corpus = {v["phai_code"]: (k, v) for k, v in CORPUS_PROVENANCE.items()}
 
@@ -226,7 +246,7 @@ def gom_gia_vi(chu_de: str, la_so_input: dict, three_layer: dict,
         same, tc = _star_sets_for_chi(chi, la_so_input) if chi else (None, None)
         for star in (pd.get("stars") or []):
             cv = luan_sao_cung(star, cung, limit_per_school=3, chi=chi,
-                               gender=gender, same_stars=same, tu_chinh_stars=tc)
+                               gender=gender, same_stars=same, tu_chinh_stars=tc, la=la)
             schs = cv.get("schools") or {}
             for code in GIA_VI:
                 for a in (schs.get(code) or [])[:1]:  # 1 atom/phái/sao — đủ làm câu hỏi
