@@ -42,7 +42,8 @@
   - [x] Mỗi cung mở đầu bằng "Các sách gặp nhau, và chỗ nói khác" (bảng 1.008 mệnh đề đọc tay), nối bộ Nguyệt Đồ (139 trên 180 ý)
         ([ADR-0019](decisions/0019-tu-vi-dong-dang-giua-cac-sach-va-nguyet-do.md)). PR #101 đã gộp và lên máy chủ 23/12
   - [x] **Tìm nguyên lý gốc** (CEO giao 23/12): mỗi sao một chữ, 14 sao trên hai vòng cứng, 144 khuôn; bảng 141 lối dẫn, mục "Vì sao" trong bài
-        ([ADR-0020](decisions/0020-tu-vi-nguyen-ly-goc-khi-va-khung-sao.md), [vòng 5](design/NGUYEN-LY-GOC-vong-5-tu-vi.md)). Nhánh `feat/tu-vi-nguyen-ly-goc`, chờ CEO gộp
+        ([ADR-0020](decisions/0020-tu-vi-nguyen-ly-goc-khi-va-khung-sao.md), [vòng 5](design/NGUYEN-LY-GOC-vong-5-tu-vi.md)). PR #102, đã gộp 23/12
+  - [ ] **Dọn sạch mảng Tử Vi** (CEO giao 23/12): [kế hoạch năm đợt](design/KE-HOACH-DON-SACH-TU-VI-2026-12-23.md), chờ CEO duyệt
   - [ ] Đọc kỹ 56 ý nhiều sách cùng nói mà chưa dẫn được từ chữ của sao, bắt đầu từ cung Phu Thê; rồi tới gốc của Tứ Hóa
   - [x] Chép hình độ sáng của Toàn Thư (quyển 2, trang in 87) thành `data/tu_vi/do_sang_toan_thu_zh.json`, có test tự
         kiểm: bảng đang dùng chỉ giống hình 66 ô, khác 95 ô
@@ -78,7 +79,8 @@
   - [ ] Nói "vì sao" cho câu "người năm X ở cung Y": phần lớn do Lộc Tồn, Kình Dương của can năm chiếu tới (nhật ký quyển 2 mục 2)
   - [ ] Lời dẫn về Hóa Kỵ xét thêm độ sáng của sao mang Kỵ (nhật ký quyển 2 mục 4)
   - [ ] Quyển 3, 4 (trang tệp 143 trở đi)
-  - [ ] **Chờ CEO:** hạ 6.998 ý "đã duyệt" tách từ bản phiên âm về "cần soát lại"
+  - [x] Hạ 6.998 ý "đã duyệt" tách từ bản phiên âm về "cần soát lại" (CEO duyệt; lô `phien_am-20261223`, cả hai kho); gói quyển 2 đã áp lên
+        kho máy chủ 23/12
 - [ ] **Nâng cấp kho tri thức theo bài học hs-code-api** ([ADR-0004](decisions/0004-nang-cap-tri-thuc-ghim-nguon.md),
       kế hoạch `docs/design/NANG-CAP-TRI-THUC-2026-12-18.md`). Đi đúng thứ tự, đạt cổng mới sang bước sau:
   - [x] GĐ 1 — Ghim nguồn (PR #82, deploy + đồng bộ máy chủ 20/12: `atom_ghim` 67.503 ý, sổ hạ dấu 3.423 ý,

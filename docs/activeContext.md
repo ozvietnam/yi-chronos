@@ -4,6 +4,15 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23 (chiều): soi toàn mảng, kế hoạch dọn sạch Tử Vi
+- **CEO giao:** "Soi việc, thư viện, kho tri thức, kho luật gốc xem. Còn việc gì, lập kết hoạch dọn sạch mảng tử vi giúp anh."
+- PR #102 (đợt 9) đã gộp (`main` = `96436517`).
+- [Kế hoạch năm đợt](design/KE-HOACH-DON-SACH-TU-VI-2026-12-23.md), **chờ CEO duyệt**. Điều đáng nhớ nhất: cửa `cung_sao_mapping.py` không xét dấu
+  duyệt và chỉ nhận hai loại máy tách ý cũ, nên 21.685 ý đã duyệt đứng ngoài; 980 ý `legacy-q1q3-ingest` bị loại oan (913 câu khớp chữ sách).
+- **Phiên song song:** nhánh `feat/doc-sau-cau-sach-that` (ở thư mục chính) đang viết lại bài đọc sâu, đụng `analyzer.py`, `TuViLaSoPanel.vue`,
+  `psychological_safety.py`. Đừng sửa các tệp đó trước khi nhánh ấy gộp.
+- **Việc kế:** đợt 1 của kế hoạch, khi CEO duyệt.
+
 ## Phiên 2026-12-23 (đợt 9): nguyên lý gốc của Tử Vi — ADR-0020
 - **PR #101 (đợt 8) đã gộp và lên máy chủ** (`6af427ed`, đẩy tay; Tailscale vẫn hết phiên), đã thử trên trang thật.
 - Nhánh `feat/tu-vi-nguyen-ly-goc`: `engine/tinh_hoa/goc_khi.py` + `data/tu_vi/goc_khi.json` (141 lối dẫn, 93 lối có câu sách); mục "Vì sao" trong
@@ -29,7 +38,7 @@
 - **PR #98, #100: CEO duyệt gộp 23/12** ("dong y"). #98 (ADR-0016, cổng 198 tệp) đổi cung của mọi bài vận tháng đã đọc; đổi lá số
   của người sinh từ ngày 16 trở đi trong tháng nhuận; sao Giải Thần đổi chỗ ở phần lớn lá.
 - **Kho máy dev** có thêm lô `toan_thu_han_q2-20261223` (62 trang quyển 2, thay chữ 20 trang quyển 1). Lùi lại: `--khoi-phuc`. Gói mang lên máy chủ:
-  `data/yi_publishing/dich_lai/tuvidauso-zh/goi_toan_thu_han_q2.json`, áp sau gói quyển 1, **chưa áp, chờ CEO**.
+  `data/yi_publishing/dich_lai/tuvidauso-zh/goi_toan_thu_han_q2.json`, áp sau gói quyển 1, đã áp 23/12 (12:28).
 - **Đọc gì trước khi làm tiếp:** [nhật ký quyển 2](design/tu-vi-toan-thu-quyen-2-tu-chu-han.md) mục 2 (can năm sinh) và mục 6 (bản in thứ hai).
 - **Việc kế:** quyển 3 (trang tệp 143 trở đi); so bản in thứ hai trước khi nhờ người soát.
 
