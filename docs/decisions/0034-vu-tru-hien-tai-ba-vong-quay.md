@@ -93,3 +93,27 @@ Trang 45 của bản Mai Hoa này in "trừ đi 8" cho hào động; phép đún
 - `GET /api/universe-now` thêm khối `luc`; bỏ `reflection_prompt` và bốn trường `*_fortune` trong `almanac`.
 - Gỡ `EnergyWeatherPanel.vue`, `ZiweiOrbitPanel.vue`, `utils/spaceWeather.js`. Việc "số điền chỗ không phải số đo" chuyển về máy chủ.
 - Thêm câu sách vào trang này: thêm vào `engine/vu_tru_can_cu.py` kèm sách và trang; test đòi câu nào cũng có trang.
+
+## Bổ sung 23/12 (khuya): vẽ lại cảnh 3D
+CEO: "ve lai cho dep hon di em che do 3D ma nhin xau the". Cảnh cũ là mấy quả cầu trơn một màu trên các vòng tròn đều, chữ dán trong
+ô đen, và còn một lỗi không ai thấy: phép đổi trục là phép soi gương, nên bầu trời bị lật, hành tinh chạy ngược chiều thật.
+
+**Không thêm thư viện, không tải ảnh.** Vẫn là three.js đang dùng; nhãn dùng `CSS2DRenderer` có sẵn trong three (chữ HTML, nét ở mọi
+cỡ). Vân bề mặt hành tinh do mã vẽ ra (`vutru/canh3d.js`), khỏi phải tải ảnh và khỏi lo bản quyền ảnh.
+
+| Trên hình | Thật hay minh hoạ |
+|---|---|
+| Hướng của từng hành tinh quanh Mặt trời, mặt phẳng quỹ đạo, chiều chạy | Thật, từ vị trí và vận tốc của NASA/JPL |
+| Vệt sáng trên quỹ đạo | Thật về hướng: phần sáng là đoạn hành tinh vừa đi qua |
+| Trái đất: trục nghiêng 23,44°, nửa sáng nửa tối, chỗ Việt Nam | Thật theo giờ đang xem (góc sao Greenwich) |
+| Mặt trăng quanh Trái đất | Hướng thật (kinh độ từ `luc.mat_trang`); khoảng cách thu lại |
+| Vành Sao Thổ | Hướng cực và tỉ lệ các vành là thật |
+| Vành mười hai cung, tia ngắm khi lấy Trái đất làm tâm | Thật: tia chỉ đúng cung ghi ở bảng bên dưới |
+| Khoảng cách, kích cỡ | Thu lại (thang logarit) cho vừa khung; trang ghi rõ ngay trên hình |
+| Vân bề mặt, mây, vành đai đá, nền sao | Minh hoạ; dải Ngân hà đặt đúng mặt phẳng thật |
+| Chế độ lá số | Hành tinh lúc sinh là thật; mười hai cung Tử Vi là ký hiệu, trang nói rõ |
+
+Phần toán nằm riêng ở `canh3d.js` để test được mà không cần màn hình: 16 test, trong đó có "giữa trưa thật ở Hà Nội thì Hà Nội
+quay về phía Mặt trời", "phép đổi trục là phép quay chứ không phải soi gương", "độ nghiêng quỹ đạo Sao Mộc tính từ số NASA ra 1,3°".
+
+Chưa làm: hình trên máy yếu chưa đo tốc độ; phần nhìn mới xem trên Chrome, khung máy tính và khung điện thoại.

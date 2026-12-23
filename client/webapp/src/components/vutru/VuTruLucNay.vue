@@ -391,7 +391,7 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
       <section class="khoi" aria-labelledby="vt-6">
         <p class="buoc">6 · Nhìn tận mắt</p>
         <h3 id="vt-6">Hệ Mặt trời lúc này</h3>
-        <p class="dan">Vị trí thật của các hành tinh, lấy từ bảng tính của NASA. Giữ chuột để xoay, cuộn để phóng to, bấm vào một hành tinh để lấy nó làm tâm.</p>
+        <p class="dan">Hướng thật của các hành tinh, lấy từ bảng tính của NASA; vệt sáng trên mỗi quỹ đạo là đoạn hành tinh vừa đi qua. Kéo để xoay, cuộn để phóng to, bấm vào một hành tinh để lại gần. Chọn "Trái đất ở giữa" để thấy từ đây mỗi hành tinh rơi vào cung nào.</p>
         <div class="bau-troi">
           <div class="khong-gian"><slot name="khong-gian" /></div>
           <aside class="hanh-tinh" aria-label="Các hành tinh đang ở cung nào">
@@ -963,9 +963,8 @@ button.nut-chinh:hover {
 /* Bầu trời thật */
 .bau-troi {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(250px, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
-  align-items: start;
 }
 .khong-gian {
   min-width: 0;
@@ -985,17 +984,17 @@ button.nut-chinh:hover {
   margin: 0;
   padding: 0;
   list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  column-gap: 28px;
 }
 .hanh-tinh li {
   display: flex;
   align-items: baseline;
   gap: 8px;
   padding: 7px 0;
-  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
   font-size: 0.92rem;
-}
-.hanh-tinh li:first-child {
-  border-top: 0;
 }
 .hanh-tinh li span {
   flex: 1;
