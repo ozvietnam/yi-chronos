@@ -1,6 +1,6 @@
 # 0019. Chỗ các sách gặp nhau đứng đầu mỗi cung, chỗ nói khác đứng kèm; nối bộ Nguyệt Đồ; câu bệnh nặng lên phần chính
 
-- **Trạng thái:** chờ CEO duyệt gộp
+- **Trạng thái:** đã gộp (PR #101) và lên máy chủ 23/12
 - **Ngày:** 2026-12-23
 - **Người quyết:** CEO: *"Đưa cả vào. Tinh thần của anh là học đồng dạng. Ý kiến di biệt thì bổ sung. Sau tìm nguyên lý gốc."*
 
