@@ -59,6 +59,10 @@ VONG_VI_TO_CANON = {
     "Phong Cáo": "phong_cao", "Thiên Quan": "thien_quan", "Thiên Phúc": "thien_phuc",
     "Thiên Trù": "thien_tru", "Thiên Không": "thien_khong",
 }
+# Sao nhỏ không thuộc bảng cách cục nhưng máy đối chiếu câu sách (khop_la) cần biết chỗ đứng.
+SAO_NHO_THEM = {"Thiên Thương": "thien_thuong", "Thiên Sứ": "thien_su", "Thiên Tài": "thien_tai", "Thiên Thọ": "thien_tho",
+                "Thiên Quý": "thien_quy"}
+_KHOA_VONG = ("thai_tue_belt", "tuong_tinh_belt", "bac_si_belt", "sao_q2", "sao_le")
 _PALACE_NAME_TO_CANON = {
     "Mệnh": "menh", "Huynh Đệ": "huynh_de", "Phu Thê": "phu_the", "Tử Tức": "tu_tuc",
     "Tài Bạch": "tai_bach", "Tật Ách": "tat_ach", "Thiên Di": "thien_di", "Nô Bộc": "no_boc",
@@ -118,7 +122,7 @@ def build_la_so_input(ls: dict, gender: str, birth_year: int | None = None,
         tu_hoa_summary.append({"hoa": hoa, "star": base, "palace_chi": chi, "palace_fn": fn})
 
     vong_sao_per_palace: dict[str, list[str]] = {}
-    for src_key in ("thai_tue_belt", "tuong_tinh_belt", "bac_si_belt", "sao_q2", "sao_le"):
+    for src_key in _KHOA_VONG:
         for star_vi, idx in (ls.get(src_key) or {}).items():
             star = VONG_VI_TO_CANON.get(star_vi)
             if star is None:
@@ -156,7 +160,14 @@ def build_la_so_input(ls: dict, gender: str, birth_year: int | None = None,
                 "phu_tinh": list(phu_tinh_per_palace.get(van_chi, [])),
             }
 
+    can, chi = ls.get("year_stem") or "", ls.get("year_branch") or ""
     return {
+        "can": CAN_VI_TO_CANON.get(can, can.lower()),
+        "chi": CHI_VI_TO_CANON.get(chi, chi.lower()),
+        "gender": "M" if gender == "nam" else "F",
+        "birth_year": birth_year,
+        "sao_nho": {ma: idx % 12 for k in _KHOA_VONG for ten, idx in (ls.get(k) or {}).items()
+                    if (ma := VONG_VI_TO_CANON.get(ten) or SAO_NHO_THEM.get(ten))},
         "menh_palace": CHI_VI_TO_CANON.get(ls.get("menh_branch", ""), str(ls.get("menh_branch", "")).lower()),
         "than_palace": CHI_VI_TO_CANON.get(ls.get("than_branch", ""), str(ls.get("than_branch", "")).lower()),
         "chinh_tinh_per_palace": chinh_tinh_per_palace,

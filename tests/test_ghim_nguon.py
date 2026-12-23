@@ -179,6 +179,25 @@ def test_ha_dau_co_so_ap_dung_lai_va_khoi_phuc(tmp_path):
     assert conn.execute("SELECT count(*) FROM atom_ghim_ha_dau").fetchone()[0] == 0
 
 
+def test_ha_dau_ca_mot_cuon_khong_dung_cuon_khac(tmp_path):
+    conn = _kho_thu(tmp_path / "kho.sqlite3")
+
+    def fv():
+        return dict(conn.execute("SELECT atom_id, founder_verified FROM atomic_questions"))
+
+    truoc = fv()
+    assert G.ha_dau_theo_sach(conn, "tu-vi-sach-a", "phien_am", "bản phiên âm") == [1, 2, 3, 7]
+    assert {a for a, v in fv().items() if v != truoc[a]} == {1, 2, 3, 7}      # sách khác (4, 5) và ý chưa duyệt (6, 8) giữ nguyên
+    assert G.ha_dau_theo_sach(conn, "tu-vi-sach-a", "phien_am_2", "thu") == []
+
+    # CEO đọc lại và duyệt ý 1: lần chạy sau không hạ nữa, khôi phục cũng không đụng
+    conn.execute("UPDATE atomic_questions SET founder_verified=1 WHERE atom_id=1")
+    conn.commit()
+    assert G.ha_dau_theo_sach(conn, "tu-vi-sach-a", "phien_am_3", "thu") == []
+    assert G.khoi_phuc(conn, "phien_am") == 3
+    assert fv() == truoc
+
+
 # ─────────────────────────────────────────────────────────────
 # Đường truy xuất: sage + giao diện
 # ─────────────────────────────────────────────────────────────

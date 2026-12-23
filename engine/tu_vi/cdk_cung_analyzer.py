@@ -302,25 +302,6 @@ Schema bắt buộc:
     except Exception as e:
         print(f"⚠ Cache save failed: {e}")
 
-    # Auto-extract → wiki (in-process hook, reuse existing extractor)
-    try:
-        from engine.tu_vi.wiki_extractor import extract_phe_menh_to_wiki
-        adapter = {
-            "status": "ok",
-            "person_name": person.name,
-            "person_key": person.person_key,
-            "generated_at": data["generated_at"],
-            "provider": data["provider"],
-            "phe_menh_sau": luan_cung,  # extractor checks this key
-        }
-        result = extract_phe_menh_to_wiki(adapter, verbose=False)
-        data["wiki_extracted"] = {
-            "added_quotes": result.get("added_quotes", 0),
-            "added_cach_cuc": result.get("added_cach_cuc", 0),
-        }
-    except Exception as e:
-        data["wiki_extracted"] = {"error": str(e)}
-
     return data
 
 
@@ -588,27 +569,6 @@ def luan_toan_bo_cung(person, force: bool = False) -> dict:
                     else:
                         results[b] = {"_parse_error": True}
 
-    # Auto-extract wiki (use combined text)
-    try:
-        from engine.tu_vi.wiki_extractor import extract_phe_menh_to_wiki
-        combined = {}
-        for b, sections in results.items():
-            if isinstance(sections, dict):
-                combined[f"cung_{b}"] = " ".join(
-                    str(v) for k, v in sections.items() if not k.startswith("_") and isinstance(v, str)
-                )
-        adapter = {
-            "status": "ok",
-            "person_name": person.name,
-            "person_key": person.person_key,
-            "generated_at": int(time.time()),
-            "provider": provider_used or "?",
-            "phe_menh_sau": combined,
-        }
-        extract_phe_menh_to_wiki(adapter, verbose=False)
-    except Exception as e:
-        print(f"⚠ Wiki extract failed: {e}")
-
     return {
         "status": "ok",
         "person_key": person.person_key,
@@ -827,25 +787,6 @@ QUAN TRỌNG:
     except Exception as e:
         print(f"⚠ Cache save failed: {e}")
 
-    # Auto-extract wiki
-    try:
-        from engine.tu_vi.wiki_extractor import extract_phe_menh_to_wiki
-        adapter = {
-            "status": "ok",
-            "person_name": person.name,
-            "person_key": person.person_key,
-            "generated_at": data["generated_at"],
-            "provider": data["provider"],
-            "phe_menh_sau": parsed,
-        }
-        result = extract_phe_menh_to_wiki(adapter, verbose=False)
-        data["wiki_extracted"] = {
-            "added_quotes": result.get("added_quotes", 0),
-            "added_cach_cuc": result.get("added_cach_cuc", 0),
-        }
-    except Exception as e:
-        data["wiki_extracted"] = {"error": str(e)}
-
     return data
 
 
@@ -1050,25 +991,6 @@ QUAN TRỌNG:
             json.dump(data, f, ensure_ascii=False, indent=2)
     except Exception as e:
         print(f"⚠ Cache save failed: {e}")
-
-    # Auto wiki extract
-    try:
-        from engine.tu_vi.wiki_extractor import extract_phe_menh_to_wiki
-        adapter = {
-            "status": "ok",
-            "person_name": person.name,
-            "person_key": person.person_key,
-            "generated_at": data["generated_at"],
-            "provider": data["provider"],
-            "phe_menh_sau": parsed,
-        }
-        result = extract_phe_menh_to_wiki(adapter, verbose=False)
-        data["wiki_extracted"] = {
-            "added_quotes": result.get("added_quotes", 0),
-            "added_cach_cuc": result.get("added_cach_cuc", 0),
-        }
-    except Exception as e:
-        data["wiki_extracted"] = {"error": str(e)}
 
     return data
 
@@ -1281,24 +1203,5 @@ QUAN TRỌNG:
             json.dump(data, f, ensure_ascii=False, indent=2)
     except Exception as e:
         print(f"⚠ Cache save failed: {e}")
-
-    # Auto wiki extract
-    try:
-        from engine.tu_vi.wiki_extractor import extract_phe_menh_to_wiki
-        adapter = {
-            "status": "ok",
-            "person_name": person.name,
-            "person_key": person.person_key,
-            "generated_at": data["generated_at"],
-            "provider": data["provider"],
-            "phe_menh_sau": parsed,
-        }
-        result = extract_phe_menh_to_wiki(adapter, verbose=False)
-        data["wiki_extracted"] = {
-            "added_quotes": result.get("added_quotes", 0),
-            "added_cach_cuc": result.get("added_cach_cuc", 0),
-        }
-    except Exception as e:
-        data["wiki_extracted"] = {"error": str(e)}
 
     return data

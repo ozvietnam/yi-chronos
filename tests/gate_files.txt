@@ -41,6 +41,7 @@ tests/test_birth_hour_quiz_v2_templates.py
 tests/test_cach_cuc_sach.py
 tests/test_catalog_sync.py
 tests/test_cau_hoi_router.py
+tests/test_cau_sach.py
 tests/test_celery_tasks.py
 tests/test_cham_cap.py
 tests/test_chan_dung.py
@@ -102,6 +103,7 @@ tests/test_lien_hoa_luan_su.py
 tests/test_lien_hoa_luan_su_deeper.py
 tests/test_life_timeline.py
 tests/test_llm_spend_ratelimit.py
+tests/test_loi_nhac_giu_minh.py
 tests/test_luc_hao_advanced_timing.py
 tests/test_luc_hao_jingfang.py
 tests/test_luc_hao_selector.py
