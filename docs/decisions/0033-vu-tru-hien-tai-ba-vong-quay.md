@@ -1,0 +1,95 @@
+# ADR-0033: Trang "Vũ trụ hiện tại" kể một mạch từ ba vòng quay thật tới lá số
+
+- Ngày: 2026-12-23
+- Trạng thái: mã xong, chờ CEO xem và duyệt gộp
+- CEO giao: "học tập nghiên cứu, nâng cấp tối đa trang " vũ trụ hiện tại" làm sao để người mới vào thấy được mối liên hệ, hữu ích,
+  trình bày thật đẹp nhé."
+
+## Bối cảnh
+Đóng vai người mới mở trang cũ (chụp hình ở 1024 × 768) thì thấy bốn tấm đặt cạnh nhau: hình hệ Mặt trời, bảng "thời tiết năng lượng",
+bản đồ sao phương Tây, vòng sao Tử Vi. Không tấm nào nói nó liên quan gì tới tấm kia, hay tới người đang xem. Chữ thì nhiều tiếng Anh và
+chữ nghề ("CHART WHEEL", "16 ASPECT", "LIVE NASA/JPL", dãy `011101`). Nút "Lá số trên nền vũ trụ" nằm đè lên hai ô đồng hồ.
+
+Đọc mã và dữ liệu trang ấy trả về thì gặp chuyện nặng hơn chuyện trình bày:
+
+| Thứ trang cũ hiện | Thật ra là gì |
+|---|---|
+| Tiết khí và "Mặt trời ở X°" | phép ước chia đều 360° cho 365 ngày. Thử 2.000 thời điểm ngẫu nhiên 1950–2050: sai tiết ở 233 thời điểm (11,7%), lệch trung bình 1,85°, có lúc 4,44° |
+| Độ sáng của trăng | đường gấp khúc theo ngày âm. Đêm rằm 23/12 báo 96%, đo thật là 99,7% |
+| "Vận hạn vạn niên" Cát / Bình / Hung của năm, tháng, ngày, giờ | `FORTUNE_LABELS[số thứ tự % 3]`, không dựa sách nào. Nhãn này còn đi vào một dòng của `/api/compare-basic` |
+| Trực của ngày | lấy chi ngày, bỏ qua chi tháng. Chỉ đúng trong tháng Tý |
+| Vòng sao Tử Vi | tự ghi là "MVP mô phỏng": sao Tử Vi đứng yên ở Tý, Lộc Tồn "lưu" đặt ở chỗ phép an không bao giờ cho |
+| Câu gợi ý chiêm nghiệm | một câu viết sẵn, ai xem lúc nào cũng thế |
+| Kp khi NOAA lỗi | con số 2.0 điền chỗ |
+
+Thứ thật trên trang cũ: vị trí hành tinh (JPL), bản đồ sao phương Tây (JPL), quẻ theo phép năm-tháng-ngày-giờ của Mai Hoa.
+
+## Quyết định
+1. **Trang kể một mạch, sáu phần theo thứ tự:** ba vòng quay có thật → bốn trụ của phút này → mười hai quẻ đi theo Mặt trời → mỗi môn
+   đọc phút này theo cách riêng → lúc bạn sinh và lúc này → hệ Mặt trời nhìn tận mắt. Ý xuyên suốt: lịch âm và can chi là cuốn sổ ghi
+   ba vòng quay; lá số là bức ảnh của ba vòng ấy chụp lúc sinh.
+2. **Mỗi con số là số đo.** Vị trí Mặt trời, Mặt trăng, trăng non, trăng tròn, giờ mọc lặn: bảng JPL DE440s qua skyfield. Thời khắc
+   chuyển tiết, ngày âm, can chi: lịch thiên văn sxtwl. Hai nguồn độc lập được test so với nhau.
+3. **Mỗi câu nói về nghĩa phải có sách và số trang**, đã mở trang đối chiếu. Chỗ nào không có câu sách thì để trống nguồn (trụ ngày,
+   nghĩa của Trực). Phần chúng ta vẽ thêm (đường cong độ dài ngày) ghi rõ là vẽ thêm.
+4. **Bỏ hẳn** nhãn Cát / Bình / Hung, vòng sao Tử Vi mô phỏng, câu gợi ý viết sẵn, bảng điểm Thiên / Địa / Độ nhiễu trên màn hình, các
+   vạch quẻ trôi trong hình hệ Mặt trời, đồng hồ trùng với đầu trang. Kp điền chỗ không còn hiện.
+5. **Phần "với bạn" chỉ nêu điều đo được:** Mặt trời còn bao nhiêu ngày thì về chỗ cũ, Sao Mộc và Sao Thổ đã đi mấy vòng, tuổi mụ, năm
+   tuổi. Không luận. Muốn đọc lời sách thì có nút sang Tử Vi và Bát Tự.
+6. **Phần Mai Hoa viết phép tính ra từng dòng** để người xem tự cộng lại được, kèm lời dặn của sách: không có việc thì không xem.
+7. **Sau 23 giờ nói rõ hai cách tính ngày.** Lối can chi coi giờ Tý mở đầu ngày mới, tờ lịch treo tường đổi ngày lúc nửa đêm. Trang
+   hiện ngày theo lối can chi (khớp với Tử Vi và Mai Hoa trong hệ) và ghi một dòng cho biết tờ lịch còn ghi ngày nào.
+
+## Các cách đã xem (Iron Rule #1)
+| Cách | Kết luận |
+|---|---|
+| Thư viện thiên văn mới (astronomy-engine, ephem, swisseph) | không cần. skyfield 1.54 và sxtwl 2.0.7 đã có sẵn trong dự án, `skyfield.almanac` có đủ pha trăng và mọc lặn |
+| Thư viện vẽ biểu đồ (D3, ECharts) | không cần. Ba vòng là hình tròn chia ô, vẽ SVG bằng tay trong Vue, chừng 150 dòng mỗi vòng, không thêm gì vào gói tải |
+| Giữ vòng sao Tử Vi, sửa cho đúng | bỏ. Lá số Tử Vi cần ngày giờ sinh của một người; "vòng sao của phút này" không phải thứ sách dạy. Trang Tử Vi đã có lá số thật |
+| **Dùng lại skyfield + sxtwl, vẽ SVG tay** (chọn) | không thêm thư viện, hai nguồn kiểm nhau được |
+
+Quy tắc lịch đã đối chiếu: Đài thiên văn Hồng Kông (hai mươi bốn tiết khí là hai mươi bốn chặng 15° của Mặt trời), trang quy tắc lịch
+của ytliu0 (tháng âm bắt đầu ngày trăng non, tháng Mười một chứa Đông chí).
+
+## Nguồn của từng câu trên trang
+Số trang là số trang trong tệp đọc sẵn `data/yi_publishing/doc_gg/<sách>/trang.jsonl`.
+
+| Câu | Sách | Trang |
+|---|---|---|
+| Mười hai quẻ ứng mười hai tháng (Phục tháng Mười một … Khôn tháng Mười) | «Kinh Dịch trọn bộ», Ngô Tất Tố dịch và chú giải | 260, 274, 360, 371, 408, 419, 420, 535, 546, 669, 685 |
+| Năm đổi ở Lập xuân | «Dự đoán theo Tứ trụ», Thiệu Vĩ Hoa | 37 |
+| Tháng đổi theo tiết | như trên | 41 |
+| Giờ chia mười hai, mỗi giờ hai tiếng | như trên | 46 |
+| Phép lập quẻ theo năm, tháng, ngày, giờ | «Mai Hoa Dịch Số», Thiệu Khang Tiết | 641 |
+| "Bất động bất chiêm, bất nhân sự bất chiêm." | như trên | 64 |
+
+Trang 45 của bản Mai Hoa này in "trừ đi 8" cho hào động; phép đúng là chia 6 (trang 641 và các ví dụ trong sách). Trang không dẫn trang 45.
+
+## Đã kiểm thế nào
+- Thời khắc chuyển tiết của sxtwl rơi đúng lúc Mặt trời (JPL) tới bội số 15°, lệch dưới 0,01°.
+- 300 thời điểm ngẫu nhiên: tiết khí trang báo trùng với vị trí Mặt trời thật ở cả 300.
+- Trăng non và trăng tròn của JPL khớp với mồng Một và giữa tháng của sxtwl.
+- Hà Nội: ngày ngắn nhất quanh Đông chí, dài nhất quanh Hạ chí; sau Đông chí ngày dài ra và quẻ tháng là Phục.
+- Trực Kiến rơi vào ngày cùng chi với tháng; mười hai ngày chuyển tiết của năm 2026 Trực lặp lại đúng luật.
+- Phép Mai Hoa cộng tay ra đúng quẻ máy tính.
+- 50 thời điểm khác nhau cho 50 bức ảnh khác nhau (bài học ADR-0015).
+- Tệp mẫu của test giao diện (`components/vutru/mau_luc.json`) được một test máy chủ giữ cho khớp với thứ máy chủ trả thật.
+- Phá thử ba chỗ trong trang (hai tên trường gõ sai, bỏ chỗ chống trả lời trễ): test giao diện đỏ đúng ở các chỗ ấy.
+- Mở trang thật ở 1280 × 900 và 375 × 812, đọc từng phần, có và không có ngày sinh.
+
+## Việc lộ ra, chưa làm trong đợt này
+1. `engine/bat_tu/starting_age.py` còn dùng phép ước chia đều để tính tuổi khởi đại vận. Phép ấy có lúc lệch hơn 4°, tức hơn bốn ngày
+   đường đi của Mặt trời. Chưa đo ảnh hưởng lên tuổi khởi vận; cần đổi sang thời khắc chuyển tiết thật rồi đo trên nhiều lá.
+2. Phép năm-tháng-ngày-giờ của Mai Hoa lấy chi năm từ trụ năm (đổi ở Lập xuân). Quãng giữa Tết và Lập xuân nó có thể lệch một chi so
+   với năm âm lịch. Cần mở sách xem Thiệu Khang Tiết dùng năm nào.
+3. sxtwl là lịch Trung Quốc (múi giờ +8). Lịch Việt Nam (+7) đôi khi lệch một ngày ở mồng Một, hiếm khi lệch một tháng (Tết 1985).
+4. `Asia/Ho_Chi_Minh` có giai đoạn 1960–1975 ghi +8. Ai sinh quãng ấy ở nơi dùng giờ +7 sẽ bị tính lệch một tiếng.
+5. Bảng điểm Thiên / Địa / Độ nhiễu vẫn nằm trong dữ liệu `/api/universe-now` (hai mô-đun khác đang đọc); chỉ gỡ khỏi màn hình.
+6. Luật Trực (kiến trừ thập nhị thần) chưa có sách trong thư viện để dẫn. Máy tính theo luật phổ thông, trang chỉ ghi tên Trực ở
+   dòng nguồn, không nói nghĩa.
+
+## Hệ quả
+- Cổng mới `POST /api/vu-tru/luc` (ngày giờ, múi giờ, có thể kèm vĩ độ kinh độ). Không lưu gì, không cần tài khoản.
+- `GET /api/universe-now` thêm khối `luc`; bỏ `reflection_prompt` và bốn trường `*_fortune` trong `almanac`.
+- Gỡ `EnergyWeatherPanel.vue`, `ZiweiOrbitPanel.vue`, `utils/spaceWeather.js`. Việc "số điền chỗ không phải số đo" chuyển về máy chủ.
+- Thêm câu sách vào trang này: thêm vào `engine/vu_tru_can_cu.py` kèm sách và trang; test đòi câu nào cũng có trang.
