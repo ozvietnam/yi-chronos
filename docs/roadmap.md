@@ -104,7 +104,7 @@
         "mệnh là cái đặt để lý và tính" (ý "mệnh là động từ" đứng được ở cả hai)
   - [ ] 414 trang còn lại của sách vẫn là bản dịch máy cũ (5.466 ý mang dấu "đã duyệt") — dịch tiếp hay không do CEO quyết
 - [ ] **Đọc cả thư viện: lớp chữ trước, hai máy Google sau; từ điển có nguồn** (CEO giao đêm 22/12, tự hành;
-      [ADR-0011](decisions/0011-doc-ca-thu-vien-lop-chu-truoc-hai-may-sau-co-thang-do.md)); nhánh `feat/doc-sach-gg-dem-2212`, **chờ CEO cho gộp**
+      [ADR-0011](decisions/0011-doc-ca-thu-vien-lop-chu-truoc-hai-may-sau-co-thang-do.md)); PR #91 **đã gộp 23/12**
   - [x] Kiểm kê thư viện: 72 cuốn đã có chữ trong tệp (18.173 trang) lấy thẳng, sách gõ bộ mã VNI / TCVN3 giải về Unicode;
         41 cuốn bản quét (15.677 trang) đọc bằng hai máy trên máy chủ, không lô nào hỏng; cả kho 114 cuốn, 34.142 trang về một khuôn
         `data/yi_publishing/doc_gg/<sách>/trang.jsonl` (ngoài git), mục lục ở `doc_gg/MUC-LUC.md`
@@ -118,9 +118,13 @@
         kiểm tra: không lá nào cho thấy máy sai, còn bản in của sách có lỗi ở 23 trên 113 lá
   - [x] Bảng Tứ Hóa theo can năm của 22 tệp sách, có trang ([báo cáo](design/TU-HOA-THEO-SACH.md)): sáu can mọi sách như nhau;
         can Nhâm máy ghi Tả Phù, cả ba tệp «Toàn Thư» ghi Thiên Phủ. **Chờ CEO và phiên Tử Vi:** có cho máy chọn bảng theo phái không
-  - [x] Soát bảng điều văn Thiết Bản bằng bản đọc lại ([báo cáo](design/DOI-CHIEU-DIEU-VAN-THIET-BAN.md)): ước 1.100–1.200 trên
-        12.009 điều trong kho sai; mới báo cáo, chưa sửa
-  - [ ] **Chờ CEO:** (a) gộp PR; (b) có sửa bảng điều văn Thiết Bản không (phải xem ảnh 1.690 điều đáng ngờ); (c) cuốn nào
+  - [x] Soát bảng điều văn Thiết Bản bằng bản đọc lại ([báo cáo](design/DOI-CHIEU-DIEU-VAN-THIET-BAN.md)): lần đo đầu kết luận
+        sai, đã đính chính
+  - [x] **Đánh lại số và sửa chữ bảng điều văn Thiết Bản** (CEO cho làm 23/12; [ADR-0013](decisions/0013-thiet-ban-so-dieu-theo-vi-tri-in.md)):
+        3.259 số mang câu của số khác, 1.930 số sai chữ, 1.035 số sách để trống. Đo lại bằng tuổi in cạnh câu: số chỗ khớp từ 145 lên 446
+  - [ ] Nợ của bảng này: 4.361 câu chưa có lời dịch, lời dịch cũ phần lớn dịch máy kém; bảng tra tuổi (`luu_nien_by_letter_age`) còn
+        chừng một phần ba chỗ lệch tuổi in trong sách
+  - [ ] **Chờ CEO:** (c) cuốn nào
         trong số vừa đọc thì tách ý và thêm vào danh mục sách; (d) tìm bản quét khác cho «Tử vi nghiệm lí» và «Tam Hợp Phái»
         quyển 1; (e) vẽ lại hình sách nào kế tiếp (hai tập «Tử Vi hoàn toàn khoa học» có 113 hình và bảng đánh số, máy đã lập danh sách)
   - [ ] Nợ: chép các sao trong 12 ô của 114 lá số (máy đọc gộp chữ dọc qua ô, phải chép bằng mắt); 3 lá chưa phân xử, 6 lá
