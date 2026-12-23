@@ -68,5 +68,19 @@ Test cũ vẫn xanh vì chúng so máy với chính máy.
 19. **Chỗ sách khác nói khác thì bày cạnh, không thay bảng** (`engine/bat_tu/di_biet_sach.py`), đúng nếp ADR-0019. Sách chép
     lại sách làm chuẩn không tính là nguồn độc lập.
 
+## Bổ sung 24/12/2026 (đợt bốn): mở trang thật, lịch ngày theo sách
+20. **Mục chọn ngày chỉ còn là lịch chép theo sách, không chấm điểm, không xếp hạng** (`engine/yi_wiki/auspicious_day.py`).
+    Nguồn: «Chọn việc theo lịch âm» (Nguyễn Văn Chính hiệu đính): thần của ngày theo tháng âm lịch (tr. 39–40), giờ hoàng đạo
+    theo chi ngày (tr. 38), lời về mười hai thần (tr. 36–38), bảng ngày kỵ theo tuổi (tr. 22–23). Điểm số, cờ, trọng số theo
+    loại việc, hướng cửa, khu vực sống của bản cũ bỏ hẳn. Lời sách tự dặn về hắc đạo (tr. 37) và nhận xét của Hoàng Tuấn về cả
+    phép này (tr. 149) đứng ngay dưới bảng: trang không nhân danh sách để khuyên làm hay kiêng việc gì.
+21. **Bảng của sách chép nguyên vào test, kể cả dòng in sai.** Máy tính bốn ngày kỵ bằng quy luật đọc ra từ bảng; test so với
+    60 dòng chép từ sách và chỉ cho lệch đúng một dòng (tuổi Ất Tỵ, sách in sai chi), trang ghi rõ chỗ ấy.
+22. **Máy chấm điểm không nguồn, không nơi gọi thì gỡ** (`engine/bat_tu/auspicious_event.py`, cổng
+    `/api/bat-tu/auspicious-event`, cổng `/api/yi-wiki/auspicious-intents`), theo nếp ADR-0032.
+23. **Chữ hiện trên trang không được chứa mã máy**; nhãn bốn trụ lấy từ sách (tr. 149, tr. 454), không tự đặt khoảng tuổi.
+    Có test giao diện giữ.
+24. **Nơi sinh chưa dùng ở cả hai trang Tử Vi và Tứ Trụ; không sửa riêng một trang.** Chờ quyết định ở ADR-0033.
+
 ## Việc để lại
 Xem báo cáo [RA-SOAT-TU-TRU-2026-12-24](../design/RA-SOAT-TU-TRU-2026-12-24.md), mục 6 và 7.

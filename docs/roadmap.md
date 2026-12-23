@@ -198,9 +198,10 @@
          `fix/tu-tru-ra-soat-theo-sach`, **chờ CEO duyệt gộp**
    - [x] **Hà Lạc lập quẻ đúng sách Xuân Cang** (24/12, đợt hai): mười một cấu trúc mẫu của sách ra đúng; gỡ khỏi trang "mệnh hợp cách", "thời quẻ", "luận giải sâu", "Soi 4 Sách"; mục Lục thân có 36 câu sách (ADR-0037, bổ sung)
    - [x] **Tứ Trụ đợt ba** (24/12): nạp âm, thai nguyên, cung mệnh; chương 13 vào sổ; bảy cổng luận lập lá chung một hàm, tuổi đếm theo sách; vận năm, vận tháng Hà Lạc; bày chỗ «Dự báo theo Tử Bình» nói khác về quý nhân của can Canh (ADR-0037, bổ sung 14–19)
+   - [x] **Tứ Trụ đợt bốn** (24/12): mở trang thật bằng tài khoản thử, sửa bảy chỗ đọc thấy (mã máy lộ ra trang, nhãn bốn trụ không nguồn…); mục chọn ngày dựng lại thành lịch ngày chép theo «Chọn việc theo lịch âm» (hoàng đạo, hắc đạo, ngày kỵ tuổi), bỏ điểm số; gỡ máy chọn ngày thứ hai không nguồn, không nơi gọi (ADR-0037, bổ sung 20–24)
    - [ ] Tám loại câu sách Tứ Trụ để ngoài sổ (sống chết, chê hạnh kiểm, nhiều vợ, bệnh nặng, chức quan xưa, người thân sống chết, sinh trai gái, cha mẹ tái hôn) — **chờ CEO quyết** (báo cáo, mục 6)
    - [ ] "Soi 4 Sách" dựng lại hay bỏ; "mệnh hợp cách" dựng đủ mười tiêu chuẩn; lời 384 hào cho đại vận Hà Lạc — **chờ CEO quyết** (báo cáo, mục 6)
-   - [ ] Tứ Trụ, bước kế: mười chương còn lại; đối chiếu phần lời luận của «Dự báo theo Tử Bình», «Trích Thiên Tủy»; trang hỏi nơi sinh; Hà Lạc: lời 384 hào, vận ngày, máy tật ách
+   - [ ] Tứ Trụ, bước kế: mười chương còn lại; đối chiếu phần lời luận của «Dự báo theo Tử Bình», «Trích Thiên Tủy»; nơi sinh cho cả hai trang Tử Vi, Tứ Trụ (đi cùng ADR-0033); lịch ngày: mười hai trực, hai mươi tám sao, sách Hoàng Tuấn; Hà Lạc: lời 384 hào, vận ngày, máy tật ách
 1. [x] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — CEO đồng ý 23/12, [ADR-0027](decisions/0027-kho-chinh-nam-trong-o-luu-ben.md)
 2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**
    - [x] Thử bài thật sau PR #105 và sửa các bài trả xu và hội đồng — [ADR-0028](decisions/0028-bai-tra-xu-chi-noi-lai-cau-hop-la.md), PR #108, đã gộp và lên máy chủ 23/12 (`2c6fda4c`)

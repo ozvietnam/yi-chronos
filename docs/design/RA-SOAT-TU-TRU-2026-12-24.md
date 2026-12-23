@@ -17,6 +17,8 @@ Trước đợt này, trang Tứ Trụ tính sai một phần lá số và luậ
 - **Có mục Lục thân** với câu sách của bốn chương cha mẹ, tổ nghiệp, anh chị em, con cái (mục 2c, 2d).
 - **Lá số có thêm nạp âm, thai nguyên, cung mệnh**; khối Hà Lạc có quẻ năm, quẻ tháng; chỗ sách khác nói khác được bày
   cạnh kết quả của sách làm chuẩn (đợt ba, mục 2d).
+- **Mục chọn ngày ở cuối trang nay là lịch ngày chép theo sách**: ngày và giờ hoàng đạo, hắc đạo, ngày sách dặn tuổi ấy tránh,
+  kèm số trang; bỏ điểm số, cờ «xuất sắc», «cấm tuyệt đối» và bảng hoàng đạo sai của máy cũ (đợt bốn, mục 2e).
 
 Sách làm chuẩn cho Tứ Trụ: Thiệu Vĩ Hoa, Trần Viên, «Dự đoán theo Tứ trụ» (Nguyễn Văn Mậu dịch, NXB Văn hoá Thông tin, tái bản lần 4),
 681 trang. Sách làm chuẩn cho Hà Lạc: Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người», 608 trang. Cả hai đã có bản chữ theo
@@ -124,6 +126,53 @@ vận mệnh theo Tứ trụ» (tr. 65–69, 91–103 của bản in) với bả
   trên chính lá ấy. Trang vẫn tính theo sách làm chuẩn; máy không phân xử.
 - Hai bản «Trích Thiên Tủy» là dòng khác (không dùng thần sát), em chưa đối chiếu phần vượng suy, dụng thần của hai bản ấy.
 
+## 2e. Đợt bốn: mở trang thật bằng một tài khoản thử
+
+Em dựng trang trên máy dev với một kho người dùng tạm, đăng ký một tài khoản thử (nữ, sinh 15/3/1990, 8 giờ 20), mở hết tám
+mục gập của trang Tứ Trụ và đọc trọn trang, chừng 42 nghìn chữ. Các khối của ba đợt trước hiện đúng; em dò tay chín quẻ năm,
+sáu quẻ tháng Hà Lạc và phép tính tuổi khởi vận trên chính lá ấy, đều khớp phép của sách. Đọc cả trang thì thấy thêm:
+
+| Thấy trên trang | Sửa |
+|---|---|
+| Dòng đại vận in mã máy `(tiet_khi_3day_rule)` | Bỏ mã; ghi «lúc sinh cách tiết … mấy ngày», «tính kỹ: mấy tuổi mấy tháng mấy ngày, vào vận từ ngày …» |
+| Dưới bốn trụ ghi «0–15 tuổi», «16–30 tuổi», «31–45 tuổi», «46+ tuổi», không có nguồn | Thay bằng lời sách tr. 149 (trụ năm: tổ tiên, cha mẹ, thời niên thiếu; trụ tháng: anh chị em, trung niên; trụ ngày: mình, chi ngày là vợ chồng; trụ giờ: con cái, tuổi già), kèm phép cổ tr. 454; dòng nguồn hiện ngay dưới bảng |
+| Tóm tắt tháng trong mục lưu niên gọi tháng bằng một chữ chi và cắt còn bốn tháng | Ghi «tháng 3 (Canh Thìn)», đủ các tháng |
+| Câu sách thuộc loại «xếp mọi lá vào từng nhóm» không ghi tỉ lệ | Ghi «khoảng X% lá số ở cùng nhóm với lá này» |
+| Câu «đại biểu» của mười thần thiếu số trang | Thêm số trang |
+| Hà Lạc ghi «Tuổi 37» không nói tuổi ta hay tuổi tây | Ghi rõ tuổi ta |
+| Một câu luận ẩn dùng tên trụ bằng mã | Dùng tên tiếng Việt |
+
+Có test giao diện mới: chữ hiện trên trang không được chứa mã máy dạng `chu_thuong_co_gach_duoi`.
+
+**Mục «Chọn ngày cho việc lớn» ở cuối trang.** Mục này chưa đợt nào soát. Nó chấm điểm từng ngày rồi gắn cờ «xuất sắc»,
+«cấm tuyệt đối»; điểm, trọng số theo loại việc, «tam sát theo mùa», điểm cộng cho hướng cửa, khu vực sống, ngày cuối tuần, giờ
+gợi ý đều do máy đặt. Bảng hoàng đạo của nó sai hai chi mỗi tháng: tháng Giêng ghi Hợi là hoàng đạo, Thìn là hắc đạo, trong
+khi sách ghi Thìn là Kim quỹ (hoàng đạo), Hợi là Câu trần (hắc đạo). Em dựng lại theo sách có trong thư viện, «Chọn việc
+theo lịch âm» (bộ «Văn hoá thời gian phương Đông», Nguyễn Văn Chính hiệu đính, 198 trang):
+
+- **Thần của ngày** tra theo tháng âm lịch (tr. 39–40: «Tháng Giêng và tháng Bảy: khởi ngày Tý là ngày Thanh long.»), đi thuận
+  mười hai thần theo thứ tự sách kê (tr. 38). **Giờ hoàng đạo** tra theo chi ngày (tr. 38).
+- **Lời sách về từng thần** (tr. 36–38) hiện khi bấm vào ngày, chữ đã soát trên ảnh trang.
+- **Ngày sách dặn tuổi ấy tránh**: bảng «những ngày kỵ cho các tuổi» (tr. 22–23), mỗi tuổi bốn ngày. Em chép đủ 60 dòng vào
+  test. Đọc cả bảng thì ra quy luật (can của tuổi và can khắc nó, ghép với chi của tuổi và chi xung); 59 dòng khớp, dòng tuổi
+  Ất Tỵ sách in «Ất Mão, Tân Mão» thay vì Hợi, trang ghi rõ chỗ in sai.
+- **Lời dặn đứng ngay dưới bảng**: sách tự viết «ngày hay giờ Hắc đạo không phải lúc nào cũng xấu, có khi lại có lợi nhưng
+  phải tuỳ theo việc gì.» (tr. 37); Hoàng Tuấn, «Nguyên lý chọn ngày theo lịch can chi», kê cùng mười hai thần (tr. 148) và
+  nhận xét «Dù sao thì vấn đề này cũng mang nhiều yếu tố chủ quan, gán ghép, không đáng để chúng ta bận tâm quá nhiều.»
+  (tr. 149, chữ soát trên ảnh trang).
+- **Không chấm điểm, không xếp hạng.** Khách tự lọc «ngày hoàng đạo không kỵ tuổi» nếu muốn. Ngày sinh lấy từ hồ sơ đang xem;
+  ba ô «việc định làm», «hướng cửa», «khu vực sống» bỏ hẳn vì không còn phép nào dùng tới.
+
+Test chép ví dụ sách làm sẵn: năm ngày Tết Đinh Hợi 2007 (tr. 8: Bạch hổ, Ngọc đường, Thiên lao, Huyền vũ, Tư mệnh), sáu giờ
+hoàng đạo của ngày Nhâm Ngọ (tr. 8), bốn ngày tháng Chạp in trong phần lịch của sách. Em mở lại trang thật để nhìn mục mới.
+
+**Máy chọn ngày thứ hai** (`engine/bat_tu/auspicious_event.py`, cổng `/api/bat-tu/auspicious-event`) cũng chấm điểm, xếp hạng
+ngày theo dụng thần, không có nguồn, và không nơi nào gọi. Em gỡ cả máy lẫn cổng; bản cũ còn trong lịch sử git.
+
+**Nơi sinh.** Hồ sơ có lưu nơi sinh, nhưng không trang nào (Tử Vi lẫn Tứ Trụ) gửi nơi sinh khi lập lá, nên hai trang đang
+nhất quán với nhau: cùng tính theo giờ đồng hồ. Nếu chỉ sửa trang Tứ Trụ thì hai lá của một người lệch nhau. Em để nguyên;
+việc này đi cùng câu CEO còn để ngỏ ở ADR-0033.
+
 ## 3. Cách làm một câu sách thành một dòng trên trang
 
 1. Chép nguyên câu, ghi trang. Một kịch bản so từng câu với chữ của trang sách: 110 câu của năm mục đời sống và 11 câu
@@ -147,7 +196,11 @@ Vài quy ước phải chọn khi đọc sách, đều ghi trong mã (`so_doi_so
   Em cũng mở trang trong trình duyệt, cỡ máy tính và cỡ điện thoại, để nhìn bố cục.
 - **Hà Lạc:** mười một cấu trúc làm sẵn của sách, phép đếm nguyên đường viết lại độc lập rồi so trên cả 62 quẻ × 12 giờ, bảng 13,
   Luật Tam nguyên, hai lá lập trọn từ ngày giờ sinh; tỉ lệ ghi cạnh câu sách phải khớp số đo lại.
-- Cổng kiểm tra (bộ test bắt buộc xanh trước khi đưa lên máy chủ): 214 tệp, 3.723 test đạt. Test giao diện: 224 đạt.
+- **Mở trang thật bằng một tài khoản thử** trên máy dev (đợt bốn): đọc trọn trang, bấm hết các mục gập, xem cả mục lịch ngày.
+- **Lịch ngày:** bảng 60 tuổi của sách chép nguyên vào test; các ví dụ sách làm sẵn (Tết Đinh Hợi 2007, giờ hoàng đạo ngày
+  Nhâm Ngọ, bốn ngày tháng Chạp trong phần lịch) ra đúng.
+- Cổng kiểm tra (bộ test bắt buộc xanh trước khi đưa lên máy chủ): 214 tệp, 3.718 test đạt (đợt bốn thêm một tệp, bớt một
+  tệp của máy đã gỡ). Test giao diện: 228 đạt.
   Trong các lần chạy đợt hai có một lần bộ test sập giữa chừng ở một thư viện ngoài (lỗi bộ nhớ); chạy lại hai lần đều đạt,
   em không tái hiện được.
 
@@ -156,6 +209,9 @@ Vài quy ước phải chọn khi đọc sách, đều ghi trong mã (`so_doi_so
 - Thần sát: 9 chỗ. Cách cục: 9 ô. Dụng thần: 5 chỗ. Phép chấm điểm: 2 lá ví dụ cộng lệch.
 - Hà Lạc, vận tháng: ví dụ tr. 45 lấy quẻ năm 1969 của chủ thể Hoàng Hoa Cúc là Đại Súc, hào chủ 2; hình tr. 43 của chính chủ
   thể ấy (tuổi âm) ghi 1968 là Đại Súc, 1969 là Bí. Đại Súc ở năm 1969 là hình của người tuổi dương (tr. 44). Máy theo hình tr. 43.
+- «Chọn việc theo lịch âm»: bảng ngày kỵ, dòng tuổi Ất Tỵ (tr. 22) in «Ất Tỵ, Ất Mão, Tân Tỵ, Tân Mão», bốn dòng tuổi Tỵ
+  khác đều lấy Hợi. Ví dụ tr. 8 (sách dẫn «Hoàng Lịch») ghi ngày Nhâm Ngọ kỵ tuổi Mậu Ngọ, Mậu Tý, ngược chiều với bảng
+  tr. 22–23 (tuổi Mậu tránh ngày Giáp). Trang tra theo bảng và ghi cả hai chỗ này ra.
 - Hôn nhân tr. 463: bản in ghi "**Kiếp tài** của nam là vợ". Các câu kế tiếp cùng trang và tr. 83 đều lấy **tài** làm vợ,
   nên nhiều khả năng là "Thê tài". Hai câu mở đầu bằng "Kiếp tài" vì vậy chưa đưa vào sổ. Trang có mục gập nói rõ chỗ này.
 
@@ -200,8 +256,12 @@ không vào sổ là vì điều kiện không xét được bằng phép tính 
 - **Ba cổng không còn nơi gọi** sau khi gỡ mục: `/api/bat-tu/luan-giai-soi-nhieu-sach`, `/api/ha-lac/luan-giai-sau`, hai cổng
   tra từ của "Soi 4 Sách". Em để nguyên, chờ quyết ở mục 6.
 - **Mục ẩn của bài luận** (cha mẹ, hoá giải, thông căn…): mã vẫn trả về nhưng trang không hiện, chưa có nguồn.
-- **Trang Tứ Trụ chưa hỏi nơi sinh**: các cổng đã nhận nơi sinh, nhưng trang chưa gửi, nên giờ sinh vẫn tính theo đồng hồ.
-  Việc này dính tới câu CEO còn để ngỏ ở ADR-0033 (có lùi giờ cho mọi lá 1943–1975 không).
+- **Trang Tứ Trụ chưa dùng nơi sinh**: hồ sơ có lưu nơi sinh, các cổng đã nhận, nhưng cả trang Tử Vi lẫn Tứ Trụ đều chưa gửi,
+  nên hai trang cùng tính theo giờ đồng hồ (mục 2e). Việc này đi cùng câu CEO còn để ngỏ ở ADR-0033 (có lùi giờ cho mọi lá
+  1943–1975 không); sửa thì sửa cả hai trang một lượt.
+- **Lịch ngày** mới có hoàng đạo, hắc đạo và ngày kỵ tuổi. Sách còn mười hai trực, hai mươi tám sao, ngày tam nương, nguyệt
+  kỵ, sát chủ…; chưa chép. Sách Hoàng Tuấn (dựa vào sinh khắc can chi và cửu tinh) chưa chép thành phép; bản chữ máy đọc của
+  cuốn này hỏng nhiều trang, phải đọc ảnh.
 - **Mười chương còn lại của sách** (tính cách, công danh, tai hoạ, các ví dụ luận trọn lá) chưa chép thành sổ.
 - **Các sách Tứ Trụ khác trong thư viện**: mới so các bảng tra của hai cuốn (mục 2d). Phần lời luận của «Dự báo theo Tử
   Bình» (424 trang), «Tự xem vận mệnh theo Tứ trụ» (188 trang) và hai bản «Trích Thiên Tủy» (119 và 202 trang) chưa đối chiếu.
@@ -212,6 +272,7 @@ không vào sổ là vì điều kiện không xét được bằng phép tính 
 - Sổ lời sách: `engine/bat_tu/so_luan.py`, `so_doi_song.py`, `than_sat.py`, `cach_cuc.py`, `dung_than.py`, `do_vuong.py`
 - Hà Lạc: `engine/ha_lac/` (`number_pools.py`, `quai_assembly.py`, `nguyen_duong.py`, `hau_thien.py`, `hoa_cong.py`, `cast.py`); test `tests/test_ha_lac_theo_sach.py`
 - Đo tỉ lệ: `scripts/do_ty_le_so_doi_song.py` → `engine/bat_tu/so_doi_song_ty_le.py` (chạy lại mỗi khi sửa điều kiện một câu)
+- Lịch ngày: `engine/yi_wiki/auspicious_day.py`, `client/webapp/src/components/wiki/AuspiciousDayPanel.vue`; test `tests/test_lich_ngay_theo_sach.py`
 - Dữ liệu mẫu cho test giao diện: `scripts/xuat_mau_giao_dien_bat_tu.py`
 - Test chép phép của sách: `tests/test_bat_tu_*_theo_sach.py`, `tests/test_bat_tu_so_doi_song.py`
 - Giao diện: `client/webapp/src/components/BatTuPanel.vue`, `LoiSachList.vue`

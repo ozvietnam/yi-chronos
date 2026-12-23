@@ -14,7 +14,19 @@
 - **Đợt ba, cùng PR #121:** lá số có nạp âm, thai nguyên, cung mệnh (`engine/bat_tu/lay_cung.py`); chương 13 vào sổ; bảy cổng luận lập
   lá bằng `_lap_la_bat_tu`, tuổi không còn tính ở cổng; vận năm, vận tháng Hà Lạc (`engine/ha_lac/van_nam.py`); chỗ sách khác nói khác
   (`engine/bat_tu/di_biet_sach.py`). Cổng 214 tệp, 3.723 test; giao diện 224 test.
+- **Đợt bốn, cùng PR #121:** mở trang thật trên máy dev bằng một tài khoản thử, đọc trọn trang, sửa bảy chỗ (mã máy
+  `tiet_khi_3day_rule` lộ ra trang, khoảng tuổi dưới bốn trụ không nguồn, tháng lưu niên gọi bằng một chữ chi…). Mục chọn ngày ở
+  cuối trang dựng lại thành lịch ngày chép theo «Chọn việc theo lịch âm» (`engine/yi_wiki/auspicious_day.py`; bảng hoàng đạo cũ
+  sai hai chi mỗi tháng, điểm số và cờ do máy đặt đã bỏ). Gỡ `engine/bat_tu/auspicious_event.py` và hai cổng không nơi gọi.
+  Cổng 214 tệp, 3.718 test; giao diện 228 test.
 - **Chờ CEO:** duyệt gộp; quyết tám loại câu để ngoài sổ và ba việc của Hà Lạc, "Soi 4 Sách" (báo cáo, mục 6). Chưa đưa lên máy chủ.
+- **Khi muốn nhìn trang thật trên máy dev:** chạy `uvicorn api.main:app` từ nhánh với `DATABASE_URL` và `YI_CHRONOS_DATABASE_URL` trỏ
+  vào một thư mục tạm, để trống mọi khoá máy viết, dựng `client/webapp/dist` trước; đăng ký một tài khoản thử rồi đọc trọn trang. Trang
+  Tử Vi báo lỗi ở môi trường này vì bản làm việc không có kho wiki, không phải lỗi của nhánh. Đừng chạy cổng kiểm tra cùng lúc với
+  `npm run build`: mười một test sẽ bị bỏ qua vì `dist` đang dựng dở.
+- **Khi đụng lịch ngày:** sách «Chọn việc theo lịch âm» số trang in = số trang PDF trừ 1; bảng 60 tuổi và ví dụ của sách nằm ở
+  `tests/test_lich_ngay_theo_sach.py`. Sách Hoàng Tuấn bản chữ máy đọc hỏng nhiều trang, bản quét là `thư viện sách/Nguyen ly chon ngay
+  theo lich Can Chi.pdf` (số trang in = PDF trừ 2 quanh tr. 150).
 - **Khi cần mở ảnh trang sách:** bản quét ở `thư viện sách/bát tự/` của thư mục chính; `pdftoppm -r 100 -f <trang> -l <trang> -png`. Số
   trang PDF trùng số trang in ở cả hai cuốn (Thiệu Vĩ Hoa, Xuân Cang).
 - **Khi đụng Hà Lạc:** phép nào cũng có trang sách ghi ngay trong hàm; mười một cấu trúc mẫu ở `tests/test_ha_lac_theo_sach.py`. Bảng trong
@@ -23,7 +35,8 @@
   rồi chạy `scripts/do_ty_le_so_doi_song.py` và `scripts/xuat_mau_giao_dien_bat_tu.py`; không thì cổng đỏ.
 - **Khi đọc câu sách thành điều kiện:** tìm lá ví dụ sách tự luận cho câu ấy và chép thành test (`VI_DU_SACH`). Quy ước "đóng ở ngày",
   "gặp" đã chọn theo ví dụ sách, ghi ở `so_doi_song.QUY_UOC`.
-- **Việc kế của Tứ Trụ:** mười chương còn lại; đối chiếu phần lời luận của các sách khác; trang hỏi nơi sinh; Hà Lạc: lời hào đã soát, vận ngày.
+- **Việc kế của Tứ Trụ:** mười chương còn lại; đối chiếu phần lời luận của các sách khác; nơi sinh (sửa cả hai trang Tử Vi, Tứ Trụ một
+  lượt, đi cùng ADR-0033); lịch ngày: mười hai trực, hai mươi tám sao; Hà Lạc: lời hào đã soát, vận ngày.
 
 ## Phiên 2026-12-23 (đêm, sau cùng): dựng lại "Tìm lại giờ sinh" — ADR-0033
 - **CEO:** "nghiên cứu làm kỹ cho anh tính năng tìm lại giờ sinh trong hệ thống em nhé."
