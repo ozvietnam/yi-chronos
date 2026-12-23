@@ -21,6 +21,7 @@ METHOD_ID = "bat_tu_tu_tru_v1"
 SOURCE_REF = "子平真詮 + 滴天髓 + 三命通會 (canonical Tử Bình tradition)"
 
 
+from .di_biet_sach import di_biet_cua_la  # noqa: E402
 from .lay_cung import lay_cung  # noqa: E402
 
 def _annotate_pillars_with_thap_than(pillars: dict, day_master: str) -> dict:
@@ -175,6 +176,7 @@ def cast_bat_tu(
         "than_sat_theo_sao": gom_theo_sao(than_sat),
         "khong_vong": {"chi": list(khong_vong), "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 321–322"},
         "lay_cung": lay_cung(base["pillars"]),
+        "di_biet_sach": di_biet_cua_la(base["pillars"]),
         "dai_van": dai_van,
         "dung_than": dung_than,
         # cach_cuc is already a dict (classify_cach_cuc returns CachCucResult.to_dict())

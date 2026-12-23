@@ -3008,6 +3008,29 @@
     }
    ]
   },
+  "di_biet_sach": [
+   {
+    "ma": "thien_at_can_canh",
+    "tieu_de": "Thiên ất quý nhân của can Canh (can năm của lá là Canh)",
+    "loi_tac_gia": {
+     "cau": "Cách lấy thiên can của thiên ất quý nhân các sách nói khác nhau.",
+     "trang": 294
+    },
+    "sach_chuan": {
+     "sach": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»",
+     "cau": "Canh tân hổ, ngựa, đó là phía quý nhân.",
+     "trang": 294,
+     "ket_qua": "Quý nhân của Canh ở Dần, Ngọ: chi năm Ngọ."
+    },
+    "sach_khac": {
+     "sach": "«Dự báo theo Tử Bình»",
+     "cau": "Can ngày sinh là Giáp Mậu Canh, cột thời gian nào có Sửu Mùi có Thiên ất.",
+     "trang": 95,
+     "ket_qua": "Quý nhân của Canh ở Sửu, Mùi: lá không có chi nào trong hai chi ấy. Sách này chỉ tra theo can ngày, nên với lá này (Canh ở can năm) sách không xét can Canh."
+    },
+    "ghi_chu": "Trang này tính theo sách làm chuẩn; máy không phân xử bên nào đúng."
+   }
+  ],
   "dai_van": {
    "direction": -1,
    "direction_label": "nghịch",

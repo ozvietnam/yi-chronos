@@ -122,6 +122,21 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
 
+  it("chỗ sách khác nói khác đứng cạnh kết quả của sách làm chuẩn, có câu và trang của cả hai", () => {
+    const chu = host.textContent.replace(/\s+/g, " ");
+    const ds = MAU.bat_tu_state.di_biet_sach;
+    expect(ds.length, "lá mẫu sinh năm Canh Ngọ phải dính chỗ thiên ất của can Canh").toBe(1);
+    for (const d of ds) {
+      expect(chu).toContain(d.tieu_de);
+      expect(chu).toContain(`«${d.loi_tac_gia.cau}» (tr. ${d.loi_tac_gia.trang})`);
+      for (const k of ["sach_chuan", "sach_khac"]) {
+        expect(chu).toContain(`${d[k].sach}: «${d[k].cau}» (tr. ${d[k].trang})`);
+        expect(chu).toContain(d[k].ket_qua);
+      }
+      expect(chu).toContain(d.ghi_chu);
+    }
+  });
+
   it("mục Lục thân: sao của từng người thân và câu sách bốn chương, kèm trang", async () => {
     await bam(".lt-trigger-btn");
     const chu = chuSau("Lục thân:");

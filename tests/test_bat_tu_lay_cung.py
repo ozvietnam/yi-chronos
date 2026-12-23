@@ -116,3 +116,32 @@ def test_cau_de_lai_co_ly_do_va_khong_lot_vao_la():
     hien = [x["cau"] for k in ("thai_nguyen", "cung_menh") for x in st["lay_cung"][k]["loi_sach"]]
     assert not chu_de_lai & set(hien)
     assert "tưogn" not in " ".join(hien) and "tưogn" in L.BAN_IN_CM_XUNG, "sổ sửa lỗi in, vẫn giữ bản in để đối chiếu"
+
+
+# ─── Chỗ sách khác nói khác: thiên ất quý nhân của can Canh ─────
+
+def test_di_biet_thien_at_can_canh_chi_hien_cho_la_co_can_canh():
+    """Thiệu Vĩ Hoa (tr. 294) theo «Uyên hải tử bình»: Canh, Tân ở Dần, Ngọ, và tự ghi «các sách nói khác nhau».
+    «Dự báo theo Tử Bình» (tr. 95, bảng tr. 106): Giáp, Mậu, Canh ở Sửu, Mùi. Lá không có can Canh ở năm, ngày thì hai
+    sách cho cùng kết quả, mục này phải trống."""
+    from engine.bat_tu import di_biet_sach as D
+    from engine.bat_tu.than_sat import THIEN_AT_QUY_NHAN
+
+    assert THIEN_AT_QUY_NHAN["Canh"] == ("Dần", "Ngọ") and D.THIEN_AT_CANH_SACH_KHAC == ("Sửu", "Mùi")
+    rd = random.Random(31)
+    co = khong = 0
+    for _ in range(400):
+        dt = datetime(rd.randint(1930, 2025), rd.randint(1, 12), rd.randint(1, 28), rd.randint(0, 23), rd.randint(0, 59))
+        st = cast_bat_tu(birth_datetime_local=dt.isoformat(timespec="minutes"), gender="nam")
+        p = st["tu_tru"]["pillars"]
+        dinh = "Canh" in (p["year"]["stem"], p["day"]["stem"])
+        assert bool(st["di_biet_sach"]) == dinh
+        co, khong = co + dinh, khong + (not dinh)
+        for d in st["di_biet_sach"]:
+            assert d["sach_chuan"]["trang"] == 294 and d["sach_khac"]["trang"] == 95 and d["loi_tac_gia"]["trang"] == 294
+            for t in ("year", "month", "day", "hour"):
+                chi = p[t]["branch"]
+                assert (f"{chi}" in d["sach_chuan"]["ket_qua"].split(":")[1]) == (chi in ("Dần", "Ngọ")), (t, chi)
+                assert (f"{chi}" in d["sach_khac"]["ket_qua"].split(":")[1].split(".")[0]) == (chi in ("Sửu", "Mùi")), (t, chi)
+            assert ("chỉ tra theo can ngày" in d["sach_khac"]["ket_qua"]) == (p["day"]["stem"] != "Canh")
+    assert 50 <= co <= 110 and khong > 250, (co, khong)

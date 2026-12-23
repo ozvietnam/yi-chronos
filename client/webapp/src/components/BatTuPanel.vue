@@ -762,6 +762,20 @@ function formatSolarDateTime(iso) {
         <small> ({{ batTuData.khong_vong.nguon }})</small>
       </p>
 
+      <!-- ── Chỗ các sách nói khác nhau, xét trên lá này ───────────────── -->
+      <div v-if="(batTuData.di_biet_sach || []).length" class="db-khoi">
+        <h5 class="lg-section-title">📚 Chỗ các sách nói khác nhau, xét trên lá này</h5>
+        <article v-for="d in batTuData.di_biet_sach" :key="d.ma" class="lc-cung">
+          <h6>{{ d.tieu_de }}</h6>
+          <p class="tn-narr">Sách làm chuẩn tự ghi: «{{ d.loi_tac_gia.cau }}» <small>(tr. {{ d.loi_tac_gia.trang }})</small></p>
+          <p v-for="k in ['sach_chuan', 'sach_khac']" :key="k" class="tn-narr">
+            <b>{{ d[k].sach }}</b>: «{{ d[k].cau }}» <small>(tr. {{ d[k].trang }})</small>
+            <span class="tn-loi-sach">{{ d[k].ket_qua }}</span>
+          </p>
+          <p class="ts-nguon">{{ d.ghi_chu }}</p>
+        </article>
+      </div>
+
       <!-- ── Đại Vận ──────────────────────────────────────────────── -->
       <h4 class="section-h">
         <span class="wiki-link" @click="openConcept('Đại Vận')">Đại Vận</span>
