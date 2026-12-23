@@ -2,7 +2,7 @@
 
 CEO giao: *"rà soát sách vở, thư viện, làm thật kỹ kết quả trang tứ trụ giúp anh nhé."*
 
-Nhánh `fix/tu-tru-ra-soat-theo-sach`, sáu lần lưu (commit). Quyết định: [ADR-0037](../decisions/0037-tu-tru-chi-con-loi-sach-co-so-trang.md).
+Nhánh `fix/tu-tru-ra-soat-theo-sach`, mười lần lưu (commit); PR #121. Quyết định: [ADR-0037](../decisions/0037-tu-tru-chi-con-loi-sach-co-so-trang.md).
 
 ## 1. Kết luận ngắn
 
@@ -12,9 +12,13 @@ Trước đợt này, trang Tứ Trụ tính sai một phần lá số và luậ
 - **Mọi lời luận trên trang là câu chép nguyên từ sách**, có số trang, chỉ hiện khi lá có đúng điều kiện câu ấy nêu.
 - **Mỗi câu kèm tỉ lệ**: bao nhiêu phần trăm lá số cũng có dấu hiệu đó. Câu khớp với hơn một phần ba số lá xếp riêng.
 - **Không còn điểm số, nhãn "thuận / thử thách"**, không còn chữ tiếng Anh, không còn lời xưng hô "anh".
+- **Khối Hà Lạc trên cùng trang lập quẻ đúng phép của sách** (đợt hai, mục 2b): trước đó hơn một phần ba số lá ra sai quẻ
+  Tiên thiên, gần hết số lá ra sai tuổi các đại vận.
+- **Có mục Lục thân** với câu sách của ba chương cha mẹ, anh chị em, con cái (đợt hai, mục 2c).
 
-Sách làm chuẩn: Thiệu Vĩ Hoa, Trần Viên, «Dự đoán theo Tứ trụ» (Nguyễn Văn Mậu dịch, NXB Văn hoá Thông tin, tái bản lần 4),
-681 trang, đã có bản chữ theo trang trong thư viện.
+Sách làm chuẩn cho Tứ Trụ: Thiệu Vĩ Hoa, Trần Viên, «Dự đoán theo Tứ trụ» (Nguyễn Văn Mậu dịch, NXB Văn hoá Thông tin, tái bản lần 4),
+681 trang. Sách làm chuẩn cho Hà Lạc: Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người», 608 trang. Cả hai đã có bản chữ theo
+trang trong thư viện; chỗ bản chữ lộn cột (bảng 13 của Hà Lạc) em mở ảnh trang mà chép.
 
 ## 2. Đã sửa gì
 
@@ -37,6 +41,58 @@ Sách làm chuẩn: Thiệu Vĩ Hoa, Trần Viên, «Dự đoán theo Tứ trụ
 | Vòng trường sinh | điểm −4..+4 và "tổng điểm sức sống" | tên giai đoạn, thứ tự mười hai giai đoạn | 34 |
 | Ô ghi chú cuối trang | một câu trong ngoặc kép gán cho Thiệu Vĩ Hoa mà sách không có | câu thật của sách | 24 |
 
+## 2b. Đợt hai: khối Hà Lạc trên trang Tứ Trụ
+
+Em chép mười một cấu trúc Hà Lạc mà sách làm sẵn (Hoàng Hoa Cúc tr. 40; Tản Đà, Tô Hoài, Nguyên Ngọc, Trần Đăng Khoa, Trần Nhuận
+Minh, Nguyễn Thị Thu Huệ, Nguyễn Hiến Lê, Đoàn Thị Lam Luyến, Văn Tâm, Xuân Cang, tr. 451–583) rồi cho máy lập lại. Máy cũ
+không ra đủ mười một cấu trúc ấy. Dò từng bước thì thấy sáu chỗ làm khác sách:
+
+| Bước | Máy cũ | Sách | Trang |
+|---|---|---|---|
+| Rút trị số thành mã số | trừ nhiều lần rồi lấy số hàng đơn vị, nên 10, 20 thành số 0; khác sách ở 26,8% số lá, và 36,3% số lá rơi vào quẻ "dự phòng" (đo 2.000 lá) | trừ 25 (trị số Dương) hoặc 30 (trị số Âm) **một lần**; bội số của mười lấy số chục; còn lại lấy số lẻ | 31–32 |
+| Mã số 5 | lấy tạm một quẻ, ghi "đánh giá thấp tin cậy" | Luật Tam nguyên: tuỳ sinh vào nguyên nào, nam hay nữ, tuổi âm hay dương | 29, 32 |
+| Hào nguyên đường | đếm lệch khi quẻ có bốn, năm hào cùng tính; quẻ Thuần Càn, Thuần Khôn không theo bảng | đếm như tr. 33–34; hai quẻ thuần tra bảng 13 | 33–36 |
+| Nguyên đường Hậu thiên | đếm lại từ đầu trên quẻ mới | chính hào ấy đổi âm dương rồi đi theo quẻ đơn của nó sang quẻ mới | 36 |
+| Hóa công | xét theo tháng dương lịch | xét theo tiết khí (Đông chí, Xuân phân, Hạ chí, Thu phân) | 37 |
+| Địa nguyên khí | chi Thân ứng quẻ Đoài | chi Thân ứng quẻ Khôn | 38 |
+
+Thêm một chỗ về tuổi: sách đếm **năm sinh là tuổi 1** (đại vận đầu của người sinh 1955 ghi "01–06 tuổi", ứng 1955–1960; tr. 40, 43).
+Năm nơi trong hệ thống (cổng luận Hà Lạc, trang Chân dung, báo cáo miễn phí, bản in, bảng cho hội đồng) mỗi nơi tính tuổi một
+kiểu; nay gọi chung một hàm `tuoi_ha_lac`.
+
+**Đo trên 1.500 lá, bản cũ so với bản mới:** quẻ Tiên thiên đổi ở 35,0% số lá; hào nguyên đường Tiên thiên 46,8%; quẻ Hậu thiên
+53,7%; hào nguyên đường Hậu thiên 91,5%; có hay không có Hóa công 31,0%; tuổi của mười hai đại vận 98,7%. Sau khi sửa, cả mười
+một cấu trúc của sách ra đúng bốn quẻ (Tiên thiên, hỗ, Hậu thiên, hỗ); hai lá lập trọn từ ngày giờ sinh (Hoàng Hoa Cúc, Tô Hoài)
+ra đúng cả tuổi từng đại vận sách in.
+
+**Lời trên khối Hà Lạc:**
+
+- Giữ, có câu sách kèm trang: Hóa công, Thiên nguyên khí, Địa nguyên khí (tr. 37–38), quẻ hỗ (tr. 36), đại vận (tr. 39). Câu về
+  Hóa công, Nguyên khí chỉ hiện khi lá có tín hiệu ấy, kèm tỉ lệ: 63% số lá có Hóa công, 59% có Thiên nguyên khí, 63% có Địa
+  nguyên khí, 40% có cả hai, chỉ 8% không có gì. Câu «chủ về sang trọng», «chủ về giàu có» là lời sách, em giữ theo lời CEO dặn
+  "sách ghi thì giữ", và để tỉ lệ đứng ngay bên cạnh.
+- Gỡ khỏi trang (mã còn giữ):
+  - **Chấm điểm "mệnh hợp cách"**: sách có mười tiêu chuẩn (tr. 48–59), máy mới dựng bảy; ba tiêu chuẩn còn ghi "TODO", "chưa có
+    lời hào", "thiếu nạp âm" mà trang vẫn hiện "đạt 2/10, mệnh không hợp cách".
+  - **"Thời quẻ"**: lời máy tóm sách cho 42 trên 64 quẻ; trong 508 mệnh đề chỉ 80 nằm nguyên trong sách.
+  - **"Luận giải sâu"**: lẫn ghi chú nội bộ và lời xưng hô "Anh", cùng một đoạn viết tay cho riêng lá của CEO, hiện cho mọi
+    lá có cùng cặp quẻ.
+  - Khối so ngũ hành hai quẻ, nhãn chặng đời ("tuổi lập thân", "đỉnh cao sự nghiệp") giống nhau cho mọi lá, câu "moat, Kabala.vn".
+- Tệp danh sĩ (`data/seeds/danh_si_ha_lac.json`) có năm chỗ ghi khác sách, đã sửa theo cấu trúc sách in.
+
+**Mục "Soi 4 Sách"** (bộ máy theo Trích Thiên Tủy) gỡ khỏi trang. Đo trên 400 lá: 48% bị xếp "rất hung", 52% "khó đoán", không
+có bậc nào khác; vượng nhược của nó khác máy theo sách ở 171 lá; có câu trích ghi "Thiệu Vĩ Hoa, tr. 730" (sách chỉ có 681
+trang); có đoạn viết tay cho riêng một lá. Mã còn giữ vì ba máy sức khỏe
+đang dùng các phần con của nó; em đã bỏ điểm tự đặt và câu trích giả.
+
+## 2c. Đợt hai: mục Lục thân
+
+Sổ thêm 36 câu: cha mẹ 8 (chương 12, tr. 435–440), anh chị em 6 (chương 14, tr. 459–460), con cái 22 (chương 16, tr. 502–511).
+Máy đã dò cả 36 câu nằm nguyên văn trên trang ghi. Trang có mục mới "Lục thân" (cổng có sẵn từ trước nhưng không nơi nào gọi).
+Ba ví dụ có lá của chính sách đã chép thành test: "chính ấn lâm trạch mã" (tr. 436), "ngày tháng tương xung" (tr. 460–461),
+"tỉ kiếp, kình dương đều có" (tr. 461). Ba câu tr. 507 nói thương quan, thực thần làm khó đường con chỉ hiện cho nam, vì với nữ
+thì thực thương chính là sao con (tr. 502). Chương 13 (sản nghiệp ông cha, tr. 447–453) chưa chép.
+
 ## 3. Cách làm một câu sách thành một dòng trên trang
 
 1. Chép nguyên câu, ghi trang. Một kịch bản so từng câu với chữ của trang sách: 110 câu của năm mục đời sống và 11 câu
@@ -58,7 +114,11 @@ Vài quy ước phải chọn khi đọc sách, đều ghi trong mã (`so_doi_so
 - **Mọi câu trong ngoặc «» trên 250 lá** phải có trong sổ; không chữ tiếng Anh, không xưng hô.
 - **Dựng trang bằng dữ liệu thật của máy** trong bộ test giao diện: không cảnh báo, không chữ "undefined", đủ câu và số trang.
   Em cũng mở trang trong trình duyệt, cỡ máy tính và cỡ điện thoại, để nhìn bố cục.
-- Cổng kiểm tra (bộ test bắt buộc xanh trước khi đưa lên máy chủ): 212 tệp, 3.658 test đạt. Test giao diện: 220 đạt.
+- **Hà Lạc:** mười một cấu trúc làm sẵn của sách, phép đếm nguyên đường viết lại độc lập rồi so trên cả 62 quẻ × 12 giờ, bảng 13,
+  Luật Tam nguyên, hai lá lập trọn từ ngày giờ sinh; tỉ lệ ghi cạnh câu sách phải khớp số đo lại.
+- Cổng kiểm tra (bộ test bắt buộc xanh trước khi đưa lên máy chủ): 213 tệp, 3.706 test đạt. Test giao diện: 222 đạt.
+  Trong các lần chạy đợt hai có một lần bộ test sập giữa chừng ở một thư viện ngoài (lỗi bộ nhớ); chạy lại hai lần đều đạt,
+  em không tái hiện được.
 
 ## 5. Chỗ bản in của sách tự lệch (đã ghi sổ, không sửa lặng lẽ)
 
@@ -68,7 +128,7 @@ Vài quy ước phải chọn khi đọc sách, đều ghi trong mã (`so_doi_so
 
 ## 6. Việc chờ CEO quyết
 
-**Năm loại câu sách có mà em chưa chép vào sổ.** CEO đã dặn "sách ghi thì giữ, trừ khi phản biện được là sách sai", nên em
+**Tám loại câu sách có mà em chưa chép vào sổ** (năm loại của đợt đầu, ba loại của chương lục thân). CEO đã dặn "sách ghi thì giữ, trừ khi phản biện được là sách sai", nên em
 không tự bỏ hẳn; em để ngoài và xin ý kiến từng loại:
 
 | Loại | Ví dụ (đã soát với sách) | Vì sao em để lại |
@@ -78,16 +138,34 @@ không tự bỏ hẳn; em để ngoài và xin ý kiến từng loại:
 | Nhiều vợ | «Trong Tứ trụ có thiên tài là yêu vợ lẽ hơn vợ cả» (tr. 464) | nếp xưa, không còn ứng với nay |
 | Bệnh nặng | «Tứ trụ kiêu thần nhiều, thân lại nhược thì bị bệnh lao» (tr. 558) | gọi tên bệnh nặng; lá số không thay thầy thuốc |
 | Chức quan xưa | «Củng lộc, củng quý thuần tuý là bậc vương hầu» (tr. 533) | phẩm hàm triều đình; phần lớn cũng không tính được |
+| Người thân sống chết | «Trụ năm gặp thất sát, kình dương thì mồ côi cha mẹ từ bé» (tr. 439) | Iron Rule #9 |
+| Sinh trai hay gái | «Can giờ vượng là sinh con trai, suy là sinh con gái» (tr. 503) | đoán trai gái |
+| Cha mẹ tái hôn | «Trong Tứ trụ đều có chính ấn và thiên ấn thì nhất định là có mẹ kế» (tr. 440) | chuyện riêng của cha mẹ, từ dấu hiệu rất nhiều lá cùng có |
 
-Em chưa đếm chắc được mỗi loại bao nhiêu câu. Con số chắc: các trang đã đọc có chừng 930 câu, sổ chép 95. Phần lớn số câu
+Em chưa đếm chắc được mỗi loại bao nhiêu câu. Con số chắc: các trang đọc ở đợt đầu có chừng 930 câu, sổ chép 95; ba chương
+lục thân sổ chép thêm 36. Phần lớn số câu
 không vào sổ là vì điều kiện không xét được bằng phép tính (ví dụ "vợ hiền", "tài gặp đất vượng" không rõ mốc).
+
+**Ba việc của khối Hà Lạc và "Soi 4 Sách" cần CEO quyết:**
+
+1. **"Soi 4 Sách"**: dựng lại từ Trích Thiên Tủy thành sổ câu có trang như Tứ Trụ, hay bỏ hẳn cả mã. Em nghiêng về dựng lại
+   sau, vì thư viện có hai bản chữ của sách này.
+2. **"Mệnh hợp cách"**: dựng đủ mười tiêu chuẩn theo tr. 48–59 rồi mới cho hiện lại. Tiêu chuẩn thứ ba cần bảng lời 384 hào.
+3. **Lời quẻ, lời hào cho từng đại vận**: sách Xuân Cang có đủ lời 384 hào (tr. 76 trở đi), bản chữ máy đọc còn lỗi chính tả;
+   kho cũng có lời Kinh Dịch bản Ngô Tất Tố (365 trên 384 hào rút được, cũng còn lỗi, và tệp không nằm trong kho mã nên máy chủ
+   có thể không có). Muốn đưa lời hào lên trang thì phải đọc lại bằng hai máy và soát tay trước. Hiện khối Hà Lạc chỉ bày cấu trúc.
 
 ## 7. Chưa làm, nói rõ để khỏi tưởng đã xong
 
-- **Lục thân**: các chương 12–14 và 16 (cha mẹ, tổ nghiệp, anh chị em, con cái; tr. 432–461, 500–515) chưa chép thành sổ câu.
-  Mục này giờ chỉ kê vị trí, không luận.
-- **"Soi 4 Sách Cốt"** và **Hà Lạc** trên cùng trang: là bộ máy khác (Trích Thiên Tủy, Xuân Cang), chưa soát với sách.
-  Em mới Việt hoá ba nhãn.
+- **Lục thân**: chương 13 (sản nghiệp ông cha, tr. 447–453) chưa chép. Ba chương đã chép mới lấy những câu xét được bằng
+  các phép sẵn có; câu cần phép mới (ví dụ "trụ năm gặp đất trường sinh, đế vượng, được lệnh tháng sinh") còn để lại.
+- **Hà Lạc**: phép tính vận năm, vận tháng (tr. 41–46) máy chưa có. Máy "tật ách Hà Lạc" (`engine/ha_lac/tat_ach.py`, dùng ở
+  mục sức khỏe khác trang này) chưa soát. Các phần con của "Soi 4 Sách" còn chạy trong ba máy sức khỏe, cũng chưa soát.
+- **Thiết Bản** có dùng quẻ Tiên thiên, Hậu thiên của Hà Lạc cho hai phép lấy số; quẻ đổi thì số theo đó đổi. Phép Hà Lạc sách
+  Xuân Cang dạy cũng là phép «Hà Lạc lý số» mà Thiết Bản dựa vào, nên em coi đây là sửa cho đúng; 15 test Thiết Bản chạy với kho
+  dữ liệu thật vẫn đạt. Thiết Bản chưa đưa số ra cho khách.
+- **Ba cổng không còn nơi gọi** sau khi gỡ mục: `/api/bat-tu/luan-giai-soi-nhieu-sach`, `/api/ha-lac/luan-giai-sau`, hai cổng
+  tra từ của "Soi 4 Sách". Em để nguyên, chờ quyết ở mục 6.
 - **Mục ẩn của bài luận** (cha mẹ, hoá giải, thông căn…): mã vẫn trả về nhưng trang không hiện, chưa có nguồn.
 - **Lá số chính chưa có** nạp âm, cung mệnh, thai nguyên (sách dạy ở tr. 290–292).
 - **Cổng `/api/bat-tu/luan-giai`** chưa nhận kinh độ nơi sinh và tính tuổi bằng "năm nay trừ năm sinh".
@@ -100,6 +178,7 @@ không vào sổ là vì điều kiện không xét được bằng phép tính 
 ## 8. Tệp chính
 
 - Sổ lời sách: `engine/bat_tu/so_luan.py`, `so_doi_song.py`, `than_sat.py`, `cach_cuc.py`, `dung_than.py`, `do_vuong.py`
+- Hà Lạc: `engine/ha_lac/` (`number_pools.py`, `quai_assembly.py`, `nguyen_duong.py`, `hau_thien.py`, `hoa_cong.py`, `cast.py`); test `tests/test_ha_lac_theo_sach.py`
 - Đo tỉ lệ: `scripts/do_ty_le_so_doi_song.py` → `engine/bat_tu/so_doi_song_ty_le.py` (chạy lại mỗi khi sửa điều kiện một câu)
 - Dữ liệu mẫu cho test giao diện: `scripts/xuat_mau_giao_dien_bat_tu.py`
 - Test chép phép của sách: `tests/test_bat_tu_*_theo_sach.py`, `tests/test_bat_tu_so_doi_song.py`

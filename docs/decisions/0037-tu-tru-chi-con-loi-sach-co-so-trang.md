@@ -42,5 +42,18 @@ Test cũ vẫn xanh vì chúng so máy với chính máy.
 - Các máy khác đọc kết quả hôn nhân (hợp hôn, tình duyên) vẫn chạy: khoá cũ giữ nguyên, chỉ đổi nội dung.
 - Khoá `method_id` của năm mục và lục thân lên `_v2`.
 
+## Bổ sung 24/12/2026 (đợt hai): Hà Lạc, "Soi 4 Sách", lục thân
+9. **Khối Hà Lạc trên trang Tứ Trụ theo cùng luật.** Phép lập quẻ lấy sách Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người»
+   (tr. 29–40) làm chuẩn; mười một cấu trúc làm sẵn của sách là test. Không còn quẻ "dự phòng": sách có phép cho mọi trường hợp,
+   thiếu dữ kiện thì máy báo lỗi.
+10. **Một hàm tính tuổi cho Hà Lạc** (`engine.ha_lac.tuoi_ha_lac`): năm sinh là tuổi 1, năm tính theo âm lịch (tr. 40, 43). Nơi
+    nào cần biết "đang ở đại vận nào" đều gọi hàm này.
+11. **Mục chưa đủ nguồn thì gỡ khỏi trang, giữ mã, ghi vào báo cáo**: chấm điểm "mệnh hợp cách" (ba trên mười tiêu chuẩn chưa
+    dựng), "thời quẻ", "luận giải sâu", "Soi 4 Sách". Một phép chấm chưa dựng đủ thì không được ra kết luận.
+12. **Câu sách nói chuyện giàu, sang** (Hóa công, Nguyên khí) giữ nguyên là lời sách, chỉ hiện khi lá có tín hiệu, và luôn kèm
+    tỉ lệ số lá cùng có (ở đây 40–63%).
+13. **Lục thân có sổ**: 36 câu của chương 12, 14, 16. Thêm ba loại câu để ngoài sổ: người thân sống chết, sinh trai hay gái,
+    cha mẹ tái hôn. Quyết định 8 ở trên ("chỉ kê, không luận") nay chỉ còn đúng với chương 13.
+
 ## Việc để lại
 Xem báo cáo [RA-SOAT-TU-TRU-2026-12-24](../design/RA-SOAT-TU-TRU-2026-12-24.md), mục 6 và 7.
