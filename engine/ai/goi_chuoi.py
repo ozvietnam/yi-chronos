@@ -23,9 +23,13 @@ from .providers import LLMProvider, LLMResponse, ProviderError
 logger = logging.getLogger(__name__)
 NGHI_GIUA_HAI_LAN = 2.0  # giây
 LOI_CHO_KHACH = "Các máy viết đang không trả lời được, xin thử lại sau ít phút."
+# MiniMax bán theo khung năm tiếng, mà máy chủ với máy dev dùng chung một khoá: 22:41 ngày 23/12/2026 khung mở lúc 22:00 đã cạn.
+LOI_HET_LUOT = "Máy viết đã hết lượt trong khung giờ này, thường vài giờ nữa mới viết tiếp được. Xin quay lại sau."
+_HET_LUOT = re.compile(r"usage limit reached|\(2056\)", re.IGNORECASE)
 
-# MiniMax đứng cuối vì viết tiếng Việt kém hơn và tốn phần nghĩ ẩn, nhưng PHẢI có mặt.
-CHUOI = ("deepseek", "gemini", "openrouter", "anthropic", "zai", "minimax")
+# MiniMax gần cuối vì viết tiếng Việt kém hơn và tốn phần nghĩ ẩn, nhưng PHẢI có mặt. OpenRouter cuối cùng: mẫu miễn phí,
+# hay nghẽn, chỉ đỡ được câu hỏi ngắn lúc không còn nhà nào.
+CHUOI = ("deepseek", "gemini", "anthropic", "zai", "minimax", "openrouter")
 
 # Lỗi của khoá / tài khoản: thử lại cũng vậy, gạt nhà này ra tới khi có khoá mới. Quá giờ, 429, 5xx là lỗi nhất thời: KHÔNG
 # gạt, vì lúc chỉ còn một nhà sống mà gạt nó thì mọi mục luận chết tới lần khởi động sau.
@@ -126,7 +130,7 @@ def goi_chuoi(messages: list[dict], *, truoc: tuple[LLMProvider, str | None] | N
             return r
     # Chi tiết từng nhà chỉ vào nhật ký máy chủ; câu lỗi có thể hiện thẳng cho khách.
     logger.error("goi_chuoi: mọi nhà cung cấp AI đều hỏng: %s", " | ".join(loi) or "chưa có khoá nào dùng được")
-    raise ProviderError(LOI_CHO_KHACH)
+    raise ProviderError(LOI_HET_LUOT if any(_HET_LUOT.search(x) for x in loi) else LOI_CHO_KHACH)
 
 
 def boc_json(noi_dung: str) -> dict | None:
