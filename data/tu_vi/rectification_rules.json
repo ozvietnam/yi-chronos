@@ -1,7 +1,7 @@
 {
   "schema_version": "tu_vi_rectification_v1",
   "source": "Q4 p0267 (Phase A Batch 3 thâm nhuần 2026-05-20)",
-  "paradigm_note": "2 phương pháp Trần Đoàn dạy để suy giờ sinh khi user không biết chính xác: (1) qua hoạt động hàng ngày; (2) qua đỉnh đầu trẻ nhỏ. Từ 23/12/2026 phần tìm giờ sinh nằm ở engine/gio_sinh (ADR-0032); tệp này là bản chép để đối chiếu.",
+  "paradigm_note": "2 phương pháp Trần Đoàn dạy để suy giờ sinh khi user không biết chính xác: (1) qua hoạt động hàng ngày; (2) qua đỉnh đầu trẻ nhỏ. Từ 23/12/2026 phần tìm giờ sinh nằm ở engine/gio_sinh (ADR-0033); tệp này là bản chép để đối chiếu.",
   "method_1_daily_activity": {
     "title": "Định thời khắc lệ — suy giờ qua hoạt động hàng ngày",
     "source_quote_hv": "Bán dạ tý khắc kê minh sửu, bình đán dần thời nhật xuất mão. Thực thời thần hề chúc trung tị, ngọ nhật trung vị nhật trắc diểu. Hoàng hôn tuất hề thụy chúc hợi, bộ thời thân hề nhật nhập dậu.",
@@ -52,8 +52,8 @@
     ]
   },
   "engine_notes": {
-    "usage": "engine/gio_sinh/tim_gio.py dùng method 1 cho người chỉ nghe kể lúc sinh; method 2 chỉ tính khi người dùng có hai xoáy, vì các bản sách chép trái nhau (ADR-0032).",
+    "usage": "engine/gio_sinh/tim_gio.py dùng method 1 cho người chỉ nghe kể lúc sinh; method 2 chỉ tính khi người dùng có hai xoáy, vì các bản sách chép trái nhau (ADR-0033).",
     "limitation": "Method 1 = chính xác ±2 giờ (chỉ map 1 giờ thẳng). Method 2 = chỉ narrow 4 trong 12 giờ (cần thêm method khác để xác định 1 trong 4).",
-    "combined_rectification": "Đã thay bằng phép phối kiểm của «Tử Vi Nghiệm Lý» và «Tử Vi Giảng Minh» trên lá số từng giờ (ADR-0032); bản so trụ Bát Tự cũ đã gỡ vì các bảng của nó không có nguồn."
+    "combined_rectification": "Đã thay bằng phép phối kiểm của «Tử Vi Nghiệm Lý» và «Tử Vi Giảng Minh» trên lá số từng giờ (ADR-0033); bản so trụ Bát Tự cũ đã gỡ vì các bảng của nó không có nguồn."
   }
 }

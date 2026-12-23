@@ -27,7 +27,7 @@ def _ppl():
 
 def test_luan_so_doi_co_concord_paradigm_va_gia(monkeypatch):
     monkeypatch.setattr(C, "analyze_compatibility", lambda a, b, **k: _fake_compat("hợp"))
-    monkeypatch.setattr(C, "chiem_phu_the_v4", lambda ls: _fake_phu_the(False))
+    monkeypatch.setattr(C, "quy_luat_phu_the", lambda ls: _fake_phu_the(False))
     a, b = _ppl()
     out = C.luan_so_doi(person_a=a, person_b=b)
     assert out["concord"] in ("đồng_tham", "dị_tham", "một_phía")
@@ -39,7 +39,7 @@ def test_luan_so_doi_co_concord_paradigm_va_gia(monkeypatch):
 def test_di_tham_giu_ca_hai(monkeypatch):
     """Bát Tự 'hợp' nhưng Tử Vi Phu Thê 'căng' → dị_tham, giữ CẢ HAI (kept_all)."""
     monkeypatch.setattr(C, "analyze_compatibility", lambda a, b, **k: _fake_compat("hợp"))
-    monkeypatch.setattr(C, "chiem_phu_the_v4", lambda ls: _fake_phu_the(tense=True))
+    monkeypatch.setattr(C, "quy_luat_phu_the", lambda ls: _fake_phu_the(tense=True))
     a, b = _ppl()
     out = C.luan_so_doi(person_a=a, person_b=b)
     assert out["concord"] == "dị_tham"
@@ -49,7 +49,7 @@ def test_di_tham_giu_ca_hai(monkeypatch):
 def test_paradigm_predict_bi_flag(monkeypatch):
     monkeypatch.setattr(C, "analyze_compatibility",
                         lambda a, b, **k: _fake_compat("hợp", "Hai người chắc chắn sẽ giàu và sẽ thành công"))
-    monkeypatch.setattr(C, "chiem_phu_the_v4", lambda ls: _fake_phu_the(False))
+    monkeypatch.setattr(C, "quy_luat_phu_the", lambda ls: _fake_phu_the(False))
     a, b = _ppl()
     out = C.luan_so_doi(person_a=a, person_b=b)
     assert out["paradigm_ok"] is False and out["paradigm_flags"]
@@ -59,7 +59,7 @@ def test_engine_loi_khong_sap(monkeypatch):
     def boom(*a, **k):
         raise RuntimeError("engine lỗi")
     monkeypatch.setattr(C, "analyze_compatibility", boom)
-    monkeypatch.setattr(C, "chiem_phu_the_v4", lambda ls: _fake_phu_the(False))
+    monkeypatch.setattr(C, "quy_luat_phu_the", lambda ls: _fake_phu_the(False))
     a, b = _ppl()
     out = C.luan_so_doi(person_a=a, person_b=b)
     assert out["engine_errors"], "engine lỗi phải được ghi nhận"

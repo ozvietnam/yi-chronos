@@ -1,0 +1,828 @@
+{
+ "_ghi_chu": "Lập bằng scripts/lap_danh_muc_tu_vi.py ngày 2026-12-23. Tên và tác giả theo trang đầu của cuốn; số ý đếm sống ở engine/tu_vi/danh_muc.py.",
+ "sach": [
+  {
+   "ma": "tuvidauso-zh",
+   "ten": "Tử Vi Đẩu Số Toàn Thư, bản chữ Hán (紫微斗数全书)",
+   "tac_gia": "Trần Đoàn, La Hồng Tiên biên soạn",
+   "trang": 347,
+   "cach_doc": "máy đọc ảnh quét",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [
+    "tu-vi-toan-thu-han",
+    "tu-vi-dau-so-toan-thu-zh",
+    "tuvidauso-zh-q1q3q4",
+    "tuvi-toan-thu-lht-zh"
+   ],
+   "ghi_chu": "Quyển 1 và 2 đã dịch lại từ chữ Hán. Hai bộ q1q3q4 và zh lấy từ bản phiên âm, nay chỉ dùng để đối chứng."
+  },
+  {
+   "ma": "tam-hop-phai-quyen-2",
+   "ten": "Trung Châu Tử Vi Đẩu Số, Tam Hợp Phái, quyển 2",
+   "tac_gia": "Nguyễn Anh Vũ, theo Vương Đình Chi",
+   "trang": 900,
+   "cach_doc": "máy đọc ảnh quét",
+   "uoc_tu_dung": 0.976,
+   "trang_hong": 1,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [
+    "trung-chau-tu-vi-dau-so-2"
+   ],
+   "ghi_chu": "Tệp gốc đặt tên là \"Tam Hợp Phái quyển 2\"."
+  },
+  {
+   "ma": "tam-hop-phai-quyen-1",
+   "ten": "Trung Châu Tử Vi Đẩu Số, Tam Hợp Phái, quyển 1",
+   "tac_gia": "Nguyễn Anh Vũ, theo Vương Đình Chi",
+   "trang": 860,
+   "cach_doc": "máy đọc ảnh quét",
+   "uoc_tu_dung": 0.908,
+   "trang_hong": 108,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [
+    "tam-hop-phai-quyen-1"
+   ],
+   "ghi_chu": "Tệp gốc đặt tên là \"Tam Hợp Phái quyển 1\". Bản quét xấu. Phụ lục bốn mươi Hóa diệu (trang tệp 730–852) đã chép tay thành bảng; hai mục máy đọc hỏng để trống."
+  },
+  {
+   "ma": "trung-chau-phai-tu-vi-dau-so-tham-tao-giang-nghia",
+   "ten": "Trung Châu phái: Thâm tạo giảng nghĩa (中州派紫微斗数深造讲义), chữ Hán",
+   "tac_gia": "Vương Đình Chi",
+   "trang": 595,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [
+    "tep-5fb9d86f"
+   ],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "trung-chau-phai-tu-vi-dau-so-dao-tao-sau-giao-trinh-ha-convert",
+   "ten": "Trung Châu phái: Giáo trình đào tạo sâu, thiên hạ",
+   "tac_gia": "Vương Đình Chi",
+   "trang": 304,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": "Bản máy dịch, lời gượng."
+  },
+  {
+   "ma": "tu-vi-dau-so-toan-thu",
+   "ten": "Tử Vi Đẩu Số Toàn Thư, dịch và bình chú",
+   "tac_gia": "Vũ Tài Lục",
+   "trang": 171,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [
+    "tu-vi-dau-so-toan-thu-112",
+    "tu-vi-dau-so-toan-thu-56"
+   ],
+   "bo_y": [
+    "tu-vi-dau-so-toan-thu-vu-tai-luc"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tuvidausotoanthu-ban-full-dich",
+   "ten": "Tử Vi Đẩu Số Toàn Thư, trọn bộ 4 quyển",
+   "tac_gia": "La Hồng Tiên, Quách Ngọc Bội lược dịch",
+   "trang": 475,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": "Một bản dịch Toàn Thư khác, dùng đối chiếu được."
+  },
+  {
+   "ma": "tu-vi-dau-so-toan-thu-1-1",
+   "ten": "Tử Vi Đẩu Số Toàn Thư, chữ Hán kèm phiên âm (6 tệp rời)",
+   "tac_gia": "La Hồng Tiên",
+   "trang": 13,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [
+    "tu-vi-dau-so-toan-thu-1-2",
+    "tu-vi-dau-so-toan-thu-2-1",
+    "tu-vi-dau-so-toan-thu-2-2",
+    "tu-vi-dau-so-toan-thu-2-3",
+    "tu-vi-dau-so-toan-thu-3"
+   ],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": "Sáu tệp là sáu phần của một bản, không phải sáu bản chép."
+  },
+  {
+   "ma": "dao-tang-tu-vi-dau-so-1",
+   "ten": "Đạo Tạng Tử Vi Đẩu Số, chữ Hán kèm phiên âm (3 quyển)",
+   "tac_gia": "",
+   "trang": 6,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [
+    "dao-tang-tu-vi-dau-so-2",
+    "dao-tang-tu-vi-dau-so-3"
+   ],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": "Ba tệp là ba quyển của một bộ."
+  },
+  {
+   "ma": "tu-vi-ham-so",
+   "ten": "Tử Vi Hàm Số",
+   "tac_gia": "Nguyễn Phát Lộc",
+   "trang": 238,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [
+    "tu-vi-ham-so"
+   ],
+   "ghi_chu": "Các mục \"Ở hạn\" đã chép tay thành bảng cho phần vận hạn."
+  },
+  {
+   "ma": "tu-vi-tong-hop",
+   "ten": "Tử Vi Tổng Hợp",
+   "tac_gia": "Nguyễn Phát Lộc",
+   "trang": 442,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "luan-giai-cac-chinh-tinh",
+   "ten": "Luận giải các chính tinh",
+   "tac_gia": "",
+   "trang": 201,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": "Hơn nửa số chữ trùng với Tử Vi Hàm Số."
+  },
+  {
+   "ma": "tu-vi-nghiem-ly-toan-thu-thien-luong",
+   "ten": "Tử Vi Nghiệm Lý Toàn Thư",
+   "tac_gia": "Thiên Lương",
+   "trang": 186,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [
+    "tu-vi-nghiem-ly-toan-thu-thien-luong-114",
+    "tu-vi-nghiem-ly-tinh-dien"
+   ],
+   "bo_y": [
+    "tu-vi-nghiem-ly-toan-thu-thien-luong"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-nghiem-li-toan-thu",
+   "ten": "Tử Vi Nghiệm Lý Toàn Thư, bản Đại Nam",
+   "tac_gia": "Thiên Lương",
+   "trang": 176,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": "Hơn nửa số chữ trùng với bản trên."
+  },
+  {
+   "ma": "tu-vi-nghiem-ly-cuthienluong",
+   "ten": "Tử Vi Nghiệm Lý",
+   "tac_gia": "Thiên Lương",
+   "trang": 86,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": "Trùng một nửa với bản quét «Tử vi nghiệm lí»."
+  },
+  {
+   "ma": "tu-vi-nghiem-li",
+   "ten": "Tử Vi Nghiệm Lý, bản quét",
+   "tac_gia": "Thiên Lương",
+   "trang": 120,
+   "cach_doc": "máy đọc ảnh quét",
+   "uoc_tu_dung": 0.864,
+   "trang_hong": 10,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": "Bản quét xấu."
+  },
+  {
+   "ma": "tu-vi-dau-so-tan-bien-phan-1",
+   "ten": "Tử Vi Đẩu Số Tân Biên, phần 1",
+   "tac_gia": "Vân Đằng Thái Thứ Lang",
+   "trang": 38,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": "Bảng độ sáng của sao đang dùng lấy từ bộ này."
+  },
+  {
+   "ma": "tu-vi-dau-so-tan-bienphan2",
+   "ten": "Tử Vi Đẩu Số Tân Biên, phần 2",
+   "tac_gia": "Vân Đằng Thái Thứ Lang",
+   "trang": 284,
+   "cach_doc": "máy đọc ảnh quét",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [
+    "tu-vi-dau-so-tan-bienphan2-gg"
+   ],
+   "bo_y": [
+    "tu-vi-dau-so-tan-bien"
+   ],
+   "ghi_chu": "Luận đoán 12 cung."
+  },
+  {
+   "ma": "tu-vi-tinh-dien-vu-tai-luc",
+   "ten": "Tử Vi Tinh Điển",
+   "tac_gia": "Vũ Tài Lục",
+   "trang": 371,
+   "cach_doc": "máy đọc ảnh quét",
+   "uoc_tu_dung": 0.977,
+   "trang_hong": 0,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-dau-so-tuong-te",
+   "ten": "Tử Vi Đẩu Số Tường Tế",
+   "tac_gia": "",
+   "trang": 1378,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [
+    "tuvifull-tu-vi-dau-so-tuong-te"
+   ],
+   "ghi_chu": "Bản máy dịch, lời gượng."
+  },
+  {
+   "ma": "dau-so-tinh-thanh-phan-1-tap-1",
+   "ten": "Tử Vi Đẩu Số Tinh Thành, tập 1 (song ngữ)",
+   "tac_gia": "Chiến Nguyễn và nhóm dịch",
+   "trang": 302,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tvdstt2",
+   "ten": "Tử Vi Đẩu Số Tinh Thành, tập 2 (song ngữ)",
+   "tac_gia": "Chiến Nguyễn và nhóm dịch",
+   "trang": 631,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "10-v-f8688333",
+   "ten": "Tử Vi Đẩu Số Tinh Thành, bản chữ Hán (紫微斗数精成)",
+   "tac_gia": "Đại Đức Sơn Nhân",
+   "trang": 224,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-dau-so-tinh-hoa-tap-thanh",
+   "ten": "Tử Vi Đẩu Số Tinh Hoa Tập Thành",
+   "tac_gia": "",
+   "trang": 860,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": "Một bản máy dịch khác của bộ Tinh Thành."
+  },
+  {
+   "ma": "tu-vi-dai-toan",
+   "ten": "Tử Vi Đại Toàn, luận 12 cung (trích, song ngữ)",
+   "tac_gia": "Kiba",
+   "trang": 112,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-dau-so-bo-menh-thu",
+   "ten": "Tử Vi Đẩu Số Bổ Mệnh Thư",
+   "tac_gia": "Phan Tử Ngư",
+   "trang": 65,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-dau-so-menh-van-phan-tich-tu-tang-sinh-4-2-2019-30-tet-ky-hoi-thien-hoa-dong-nhan-done",
+   "ten": "Tử Vi Đẩu Số Mệnh Vận Phân Tích",
+   "tac_gia": "Từ Tằng Sinh",
+   "trang": 440,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-van-tien-sinh-luan-tinh-tinh-dieu-1",
+   "ten": "Tử Vân tiên sinh luận tinh diệu, phần 1",
+   "tac_gia": "Tử Vân",
+   "trang": 86,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "kham-thien-tu-hoa-so-cap-chien-nguyen",
+   "ten": "Khâm Thiên Tứ Hóa, sơ cấp",
+   "tac_gia": "Chiến Nguyễn",
+   "trang": 134,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": "Để tra: sách dạy lối cung này hóa sang cung kia (phi hóa) của phái Khâm Thiên, máy chưa tính phép ấy nên chưa đưa vào bài."
+  },
+  {
+   "ma": "tu-hoa-thuc-chien-so-cap-chien-nguyen",
+   "ten": "Tứ Hóa thực chiến, sơ cấp",
+   "tac_gia": "Chiến Nguyễn",
+   "trang": 55,
+   "cach_doc": "máy đọc ảnh quét",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [
+    "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg"
+   ],
+   "bo_y": [],
+   "ghi_chu": "Để tra: sách dạy lối cung này hóa sang cung kia (phi hóa) của phái Khâm Thiên, máy chưa tính phép ấy nên chưa đưa vào bài."
+  },
+  {
+   "ma": "tu-vi-dau-so-quyen-thuong-menh-ly",
+   "ten": "Tử Vi Đẩu Số, quyển thượng: Mệnh lý",
+   "tac_gia": "",
+   "trang": 608,
+   "cach_doc": "máy đọc ảnh quét",
+   "uoc_tu_dung": 0.927,
+   "trang_hong": 43,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-hoan-toan-khoa-hoc-tap-1",
+   "ten": "Tử Vi hoàn toàn khoa học, tập 1",
+   "tac_gia": "Đằng Sơn",
+   "trang": 380,
+   "cach_doc": "máy đọc ảnh quét",
+   "uoc_tu_dung": 0.973,
+   "trang_hong": 5,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-hoan-toan-khoa-hoc-tap-2",
+   "ten": "Tử Vi hoàn toàn khoa học, tập 2",
+   "tac_gia": "Đằng Sơn",
+   "trang": 121,
+   "cach_doc": "máy đọc ảnh quét",
+   "uoc_tu_dung": 0.979,
+   "trang_hong": 0,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-ao-bi",
+   "ten": "Tử Vi Áo Bí Biện Chứng Học",
+   "tac_gia": "Hà Lạc Dã Phu Việt Viêm Tử",
+   "trang": 486,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-chan-thuyen",
+   "ten": "Tử Vi Chân Thuyên",
+   "tac_gia": "Kiều Nguyên Tòng",
+   "trang": 322,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-giang-minh",
+   "ten": "Tử Vi Giảng Minh",
+   "tac_gia": "Thiên Phúc Vũ Tiến Phúc",
+   "trang": 241,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-thuc-hanh",
+   "ten": "Tử Vi Thực Hành",
+   "tac_gia": "Dịch Lý Huyền Cơ",
+   "trang": 163,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-dau-so-phu-giai",
+   "ten": "Tử Vi Đẩu Số Phú Giải",
+   "tac_gia": "Thái Vân Thình",
+   "trang": 114,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-dau-so-va-than-so-hoc",
+   "ten": "Tự điển Tử Vi Đẩu Số và Thần Số Học",
+   "tac_gia": "Lê Quang Tiềm",
+   "trang": 168,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-tru-me-tin",
+   "ten": "Sách Tử Vi",
+   "tac_gia": "Trừ Mê Tín (bút danh)",
+   "trang": 511,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-tuong-phap",
+   "ten": "Tử Vi Tướng Pháp trọn đời",
+   "tac_gia": "Bửu Sơn",
+   "trang": 222,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-lap-thanh-phu-doan",
+   "ten": "Tử Vi Lập Thành và Phú Đoán",
+   "tac_gia": "Nguyễn Phúc Ấm",
+   "trang": 120,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-kim-chi-nan-phan-i",
+   "ten": "Tử Vi Chỉ Nam, phần 1",
+   "tac_gia": "Song An Đỗ Văn Lưu",
+   "trang": 151,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-kim-chi-nan-phan-ii",
+   "ten": "Tử Vi Chỉ Nam, phần 2",
+   "tac_gia": "Song An Đỗ Văn Lưu",
+   "trang": 123,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-kim-chi-nam-phan-iii",
+   "ten": "Tử Vi Chỉ Nam, phần 3",
+   "tac_gia": "Song An Đỗ Văn Lưu",
+   "trang": 114,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-kim-chi-nan-phan-iv",
+   "ten": "Tử Vi Chỉ Nam, phần 4",
+   "tac_gia": "Song An Đỗ Văn Lưu",
+   "trang": 94,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "chia-khoa-tu-vi",
+   "ten": "Chìa Khóa Tử Vi",
+   "tac_gia": "Quản Xuân Thịnh",
+   "trang": 69,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "so-tu-vi-kinh-nghiem-thuong",
+   "ten": "Sổ Tử Vi Kinh Nghiệm, quyển thượng",
+   "tac_gia": "Quản Xuân Thịnh, Trịnh Quang Đạt",
+   "trang": 71,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [
+    "so-tu-vi-nghiem-quyen-thuong"
+   ],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "so-tu-vi-kinh-nghiem-quyen-ha",
+   "ten": "Sổ Tử Vi Kinh Nghiệm, quyển hạ",
+   "tac_gia": "Quản Xuân Thịnh, Trịnh Quang Đạt",
+   "trang": 69,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [
+    "so-tu-vi-nghiem-quyen-ha"
+   ],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tu-vi-bo-tuc",
+   "ten": "Tử Vi Bổ Túc",
+   "tac_gia": "Nguyễn Mạnh Bảo",
+   "trang": 98,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [
+    "tu-vi-bo-tuc-gg"
+   ],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "muon-luan-doan-dung-la-so-tu-vi",
+   "ten": "Muốn luận đoán đúng số Tử Vi",
+   "tac_gia": "Huyền Vi",
+   "trang": 133,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "sach-tu-vi-vo-long",
+   "ten": "Sách Tử Vi vỡ lòng",
+   "tac_gia": "",
+   "trang": 75,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "lap-va-giai-tu-vi",
+   "ten": "Lập và giải Tử Vi",
+   "tac_gia": "",
+   "trang": 149,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "cach-xem-van-han-hang-nam-tu-vi-ly-so",
+   "ten": "Cách xem vận hạn hằng năm",
+   "tac_gia": "Tử Vi Lý Số Việt Nam",
+   "trang": 352,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [
+    "cach-xem-han-hang-nam"
+   ],
+   "bo_y": [],
+   "ghi_chu": "Bản chép là một phần của cuốn này. Chương \"khi vào các hạn\" chép lại «Tử Vi Hàm Số» nên không tính là nguồn riêng."
+  },
+  {
+   "ma": "tap-chi-khhb-truoc-1975",
+   "ten": "Tạp chí Khoa Học Huyền Bí trước 1975 (có phần Tử Vi)",
+   "tac_gia": "",
+   "trang": 1184,
+   "cach_doc": "chữ có sẵn trong tệp",
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [],
+   "ghi_chu": ""
+  },
+  {
+   "ma": "tuvi-bon-ba-tiktok",
+   "ten": "Kênh video Tử Vi Bôn Ba",
+   "tac_gia": "Tử Vi Bôn Ba",
+   "trang": null,
+   "cach_doc": null,
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [
+    "tuvi-bon-ba-tiktok"
+   ],
+   "ghi_chu": "98 bản chép lời video."
+  },
+  {
+   "ma": "tu-vi-huy-tuan-tiktok",
+   "ten": "Kênh video Huy Tuấn Tử Vi",
+   "tac_gia": "Huy Tuấn",
+   "trang": null,
+   "cach_doc": null,
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [
+    "tu-vi-huy-tuan-tiktok"
+   ],
+   "ghi_chu": "72 bản chép lời video."
+  },
+  {
+   "ma": "nguyet-do-so-menh-tiktok",
+   "ten": "Kênh video Nguyệt Đồ Số Mệnh",
+   "tac_gia": "Nguyệt Đồ",
+   "trang": null,
+   "cach_doc": null,
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [
+    "nguyet-do-so-menh-tiktok"
+   ],
+   "ghi_chu": "Vào bài bằng bảng điều kiện đọc tay."
+  },
+  {
+   "ma": "tu_vi_tianji",
+   "ten": "Thiên Kỷ, phần Tử Vi (nguyên văn chữ Hán trên mạng)",
+   "tac_gia": "Nghê Hải Hạ",
+   "trang": null,
+   "cach_doc": null,
+   "uoc_tu_dung": null,
+   "trang_hong": null,
+   "phan_cua_bo": [],
+   "ban_chep": [],
+   "bo_y": [
+    "tu_vi_tianji"
+   ],
+   "ghi_chu": ""
+  }
+ ]
+}

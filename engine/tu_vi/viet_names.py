@@ -83,6 +83,3 @@ def vi_can(c: str) -> str:
 def vi_palace(p: str) -> str:
     return PALACE_VI.get(p.lower().strip(), p.replace("_", " ").title())
 
-
-def vi_cuc(c: str) -> str:
-    return CUC_VI.get(c.lower().strip(), c.replace("_", " ").title())

@@ -16,6 +16,24 @@ import time
 from pathlib import Path
 
 ROOT = Path("/Users/ozvietnamdesktop/Desktop/yi")
+
+# 14 chính tinh (canonical names)
+CHINH_TINH = (
+    "Tử Vi", "Thiên Phủ", "Thái Dương", "Thái Âm",
+    "Thiên Cơ", "Vũ Khúc", "Thiên Đồng", "Liêm Trinh",
+    "Tham Lang", "Cự Môn", "Thiên Tướng", "Thiên Lương",
+    "Thất Sát", "Phá Quân",
+)
+
+# Sao phụ + sát quan trọng được Phú Thái Vi đề cập nhiều
+PHU_SAT_TINH = (
+    "Tả Phụ", "Hữu Bật", "Văn Xương", "Văn Khúc",
+    "Thiên Khôi", "Thiên Việt",
+    "Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh",
+    "Địa Không", "Địa Kiếp", "Lộc Tồn", "Thiên Mã",
+)
+
+HOA = ("Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Hóa Kỵ")
 WIKI_DB = ROOT / "data/yi_wiki/wiki.sqlite3"
 Q1_MASTER = ROOT / "data/yi_publishing/q1_tuvi/master"
 CORPUS_ID = "tuvidauso-zh-q1q3q4"  # Q1 + Q3 + Q4 thâm nhuần (Q2 = engine an sao, đã có)
@@ -105,7 +123,6 @@ def import_cach_cuc(db: sqlite3.Connection, author_id: int) -> dict:
         topic = f"{ten} [{entry.get('cap_do', '?')}]"
         summary = entry.get("y_nghia", "")[:280]
         # Detect concepts in name + dieu_kien
-        from engine.tu_vi.cach_cuc_dict import CHINH_TINH, PHU_SAT_TINH, HOA
         ALL_STARS = CHINH_TINH + PHU_SAT_TINH + HOA
         text_to_scan = ten + " " + entry.get("dieu_kien", "") + " " + bang_chung
         mentioned = sorted({s for s in ALL_STARS if s.lower() in text_to_scan.lower()})

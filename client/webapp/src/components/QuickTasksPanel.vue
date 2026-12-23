@@ -3,7 +3,7 @@
  * QuickTasksPanel — 3 tác vụ nhanh đầu trang.
  *
  * 1. Xem ngày giờ tốt xấu (chọn ngày)
- * 2. Tìm lại giờ sinh theo phép phối kiểm của sách (ADR-0032)
+ * 2. Tìm lại giờ sinh theo phép phối kiểm của sách (ADR-0033)
  * 3. Xem 2 người có hợp nhau trong hôn nhân
  */
 import { ref, computed, onBeforeUnmount, onMounted, watch } from "vue";

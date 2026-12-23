@@ -1,5 +1,5 @@
 /**
- * Tìm lại giờ sinh (ADR-0032): khách chưa đăng nhập đi trọn ba bước; câu hỏi nào cũng hiện sách và trang;
+ * Tìm lại giờ sinh (ADR-0033): khách chưa đăng nhập đi trọn ba bước; câu hỏi nào cũng hiện sách và trang;
  * kết quả không tự ghi vào hồ sơ mà chỉ chuyển giờ đã chọn về trang đầu; lỗi máy chủ thành câu dễ hiểu.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

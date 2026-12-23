@@ -69,7 +69,7 @@ def cast_bat_tu(
     civil time is shifted to true solar time at that longitude before casting, so the
     Hour pillar reflects the real sun. None → civil-time behavior (backward-compatible).
     `birth_mien` ('bac' | 'nam', lấy từ tỉnh sinh): 1943–1975 đồng hồ mỗi miền chạy khác nhau, phép chỉnh giờ
-    mặt trời thật cần biết miền mới lùi đúng (ADR-0032). Chỉ có tác dụng khi kèm `birth_longitude`.
+    mặt trời thật cần biết miền mới lùi đúng (ADR-0033). Chỉ có tác dụng khi kèm `birth_longitude`.
     """
     if gender not in ("nam", "nữ"):
         raise ValueError("gender must be 'nam' or 'nữ'")

@@ -1,4 +1,4 @@
-"""Tìm lại giờ sinh theo phép phối kiểm của sách (ADR-0032).
+"""Tìm lại giờ sinh theo phép phối kiểm của sách (ADR-0033).
 
 Test chép phép của SÁCH (ví dụ làm trọn trong «Tử Vi Giảng Minh» tr. 62–64) thành phép tính rồi so với máy,
 và đòi kết quả KHÁC nhau giữa các ngày sinh: bản cũ hỏi cùng mấy câu không nguồn cho mọi người.

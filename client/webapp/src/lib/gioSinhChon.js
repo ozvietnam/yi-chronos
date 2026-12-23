@@ -1,5 +1,5 @@
 /**
- * Giờ sinh vừa chọn ở "Tìm lại giờ sinh" (ADR-0032), chờ trang đầu nhận để điền vào ô ngày sinh.
+ * Giờ sinh vừa chọn ở "Tìm lại giờ sinh" (ADR-0033), chờ trang đầu nhận để điền vào ô ngày sinh.
  * Không tự ghi vào hồ sơ: người dùng xem lại rồi tự bấm "Xem lá số".
  */
 import { ref } from "vue";

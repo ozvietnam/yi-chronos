@@ -202,15 +202,6 @@ def build_mapping() -> dict:
     return _MAPPING_CACHE
 
 
-def get_atoms_for(star: str, palace: str) -> list[dict]:
-    """Get atoms for (star, palace) combo, sorted by founder_verified desc + confidence desc."""
-    s = normalize_star(star)
-    p = normalize_palace(palace)
-    mapping, _ = build_mapping()  # cached in production
-    items = mapping.get((s, p), [])
-    return sorted(items, key=lambda x: (-x["founder_verified"], -x["confidence"]))
-
-
 if __name__ == "__main__":
     # Generate full mapping + summary
     mapping, untagged = build_mapping()

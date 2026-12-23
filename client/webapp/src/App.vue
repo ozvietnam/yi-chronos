@@ -73,6 +73,7 @@ const LuuVanDashboard = defineAsyncComponent(() => import("./components/wiki/Luu
 const NhatKyVanPanel = defineAsyncComponent(() => import("./components/wiki/NhatKyVanPanel.vue"));
 const LuuNguyetTimeline = defineAsyncComponent(() => import("./components/wiki/LuuNguyetTimeline.vue"));
 const RestoredLibrary = defineAsyncComponent(() => import("./components/library/RestoredLibrary.vue"));
+const SachDungToiDau = defineAsyncComponent(() => import("./components/library/SachDungToiDau.vue"));
 const CrossCastPanel = defineAsyncComponent(() => import("./components/wiki/CrossCastPanel.vue"));
 const PublishingWorkspace = defineAsyncComponent(() => import("./components/publishing/PublishingWorkspace.vue"));
 const LibraryView = defineAsyncComponent(() => import("./components/publishing/LibraryView.vue"));
@@ -1013,6 +1014,7 @@ onBeforeUnmount(() => {
               'Tìm một chữ trong mọi cuốn, ví dụ Thiên Can hay Tả Phụ, bấm kết quả để mở đúng cuốn.'
             ]"
           />
+          <SachDungToiDau v-if="isOwner && libSubTab === 'sach'" />
           <RestoredLibrary />
         </div>
       </section>

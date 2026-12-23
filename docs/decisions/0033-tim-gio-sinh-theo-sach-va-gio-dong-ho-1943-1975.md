@@ -1,4 +1,4 @@
-# ADR-0032: Tìm lại giờ sinh theo phép phối kiểm của sách, và giờ đồng hồ 1943–1975
+# ADR-0033: Tìm lại giờ sinh theo phép phối kiểm của sách, và giờ đồng hồ 1943–1975
 
 - Ngày: 2026-12-23
 - Trạng thái: đã làm trên nhánh `feat/tim-gio-sinh-theo-sach`, chờ CEO duyệt gộp

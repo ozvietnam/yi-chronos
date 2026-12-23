@@ -1,4 +1,4 @@
-"""Cổng "Tìm lại giờ sinh" (ADR-0032). Mở cho khách chưa đăng nhập: không gọi máy viết, không giữ trạng thái,
+"""Cổng "Tìm lại giờ sinh" (ADR-0033). Mở cho khách chưa đăng nhập: không gọi máy viết, không giữ trạng thái,
 không lưu gì; chỉ giới hạn lượt để khỏi bị bắt tính liên tục."""
 from __future__ import annotations
 

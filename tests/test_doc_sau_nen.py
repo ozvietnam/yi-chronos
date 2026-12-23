@@ -189,3 +189,36 @@ def test_phieu_hang_doi_khong_mang_ngay_sinh(monkeypatch):
     monkeypatch.setattr(N, "chay", lambda viec, uid: chay.append((viec, uid)))
     t(**goi["kwargs"])
     assert chay == [("doc-sau-1", 7)]
+
+
+def test_moi_bang_tu_hoa_mot_bai_khong_de_len_nhau(san):
+    """Đợt 5: viết theo bảng Trung Châu là bài thứ hai; bài theo bảng mặc định vẫn còn, và khách được chỉ chỗ tìm bài ấy."""
+    from engine import xu_wallet
+    xu_wallet.grant(san.khach[0], 100, "test")
+    san.bam()
+    N.chay(*san.viec[0])
+    tc = HOI + "&tu_hoa_phai=trung_chau"
+    hien = san.may.get(tc).json()
+    assert hien["status"] == "empty" and hien["bai_bang_khac"] == [{"ma": "mac_dinh", "ten": "Số đông sách (mặc định)"}]
+    san.kq["phe_menh_sau"] = {"ket_tam_an": "Bài theo Trung Châu."}
+    assert san.may.post(URL, json={"person_key": "self", "tu_hoa_phai": "trung_chau"}).json()["status"] == "processing"
+    assert san.may.get(HOI).json()["phe_menh_sau"] == BAI["phe_menh_sau"], "đang viết bảng này thì bài bảng kia vẫn xem được"
+    assert N.chay(*san.viec[1])["xu"] == 99
+    assert san.may.get(tc).json()["phe_menh_sau"]["ket_tam_an"] == "Bài theo Trung Châu."
+    assert san.may.get(HOI).json()["phe_menh_sau"] == BAI["phe_menh_sau"]
+    assert san.may.get(HOI + "&tu_hoa_phai=khong_co").status_code == 422
+    assert san.may.post(URL, json={"person_key": "self", "tu_hoa_phai": "khong_co"}).status_code == 422
+
+
+def test_bai_doc_sau_tinh_theo_dung_bang_da_chon(monkeypatch):
+    """Người sinh năm Canh: Trung Châu cho Thiên Phủ hóa Khoa. Lá số và bảng năm năm tới phải cùng một bảng."""
+    monkeypatch.setattr(A, "nam_am_lich_hien_tai", lambda: 2026)
+
+    def may(phai):
+        return A.TuViAnalyzer(A.Person("_thu", "Thử", SINH, "nam", tu_hoa_phai=phai), force=True)
+    goc, tc = may(None), may("trung_chau")
+    assert goc.la_so["tu_hoa"]["Khoa"] != tc.la_so["tu_hoa"]["Khoa"] == "Thiên Phủ"
+    assert "Trung Châu" in tc._nam_nam_toi() and "theo bảng" not in goc._nam_nam_toi()
+    dong = lambda x: next(d for d in x._nam_nam_toi().splitlines() if d.startswith("- 2030 Canh"))
+    assert "Thiên Phủ hóa Khoa" in dong(tc) and "Thiên Phủ hóa Khoa" not in dong(goc)
+    assert A._ban("phe_menh__trung_chau") == A._ban("phe_menh") and A._ban("luu_nien_2026_2030") == A._ban("luu_nien")

@@ -15,7 +15,7 @@
 | Lập lá số: Tử Vi / Bát Tự / Hà Lạc | ✅ **LIVE** | Không cần LLM, không cần DB. 200 OK đã verify. |
 | Lập quẻ: Lục Hào | ✅ **LIVE** | Cần `interaction_signal` (entropy động tác). |
 | So khớp tình duyên (Bát Tự + Hôn nhân nạp âm) | ✅ **LIVE** | Offline, không cần LLM/DB. |
-| **Tìm lại giờ sinh** | ✅ **ĐỔI 2026-12-23** (ADR-0032) | Không cần LLM, không cần DB, mở cho khách. Bốn cổng `birth-hour-quiz-v2` đã gỡ, xem §4. |
+| **Tìm lại giờ sinh** | ✅ **ĐỔI 2026-12-23** (ADR-0033) | Không cần LLM, không cần DB, mở cho khách. Bốn cổng `birth-hour-quiz-v2` đã gỡ, xem §4. |
 | Hiệu chỉnh giờ theo **khu vực sinh** (true-solar-time) | ✅ **LIVE 2026-06-18** | `birth_province`/`birth_longitude` optional trên `tu-vi/cast` + `bat-tu/cast`. Xem §6. |
 | Auth / rate-limit | 🟡 **ĐỀ XUẤT** | Xem §1. Hiện endpoint public. |
 
@@ -113,7 +113,7 @@ Quẻ sinh từ **entropy động tác** của user (giữ + di chuyển ngón t
 
 ## 4. BÀI TOÁN B — Tìm lại giờ sinh (user không chắc giờ)
 
-> **Đổi ngày 2026-12-23 (ADR-0032).** Bản `birth-hour-quiz-v2` đã gỡ: các bảng của nó không có nguồn sách, phải có LLM mới chạy,
+> **Đổi ngày 2026-12-23 (ADR-0033).** Bản `birth-hour-quiz-v2` đã gỡ: các bảng của nó không có nguồn sách, phải có LLM mới chạy,
 > và cổng `save-result` ghi vào hồ sơ theo mã do bên gọi tự gửi. Bản mới lập lá số Tử Vi cho từng giờ còn ngờ rồi hỏi mấy câu mà sách
 > dùng để phân biệt các lá ấy. Không LLM, không DB, không session, không lưu gì.
 
@@ -281,7 +281,7 @@ Backend hiệu chỉnh **true-solar-time** theo kinh độ nơi sinh (lệch gi�
 - Công thức: `Δphút = (kinh_độ − 105.0) × 4 + equation_of_time(ngày)`; dịch giờ sinh civil → giờ mặt trời thật TRƯỚC khi lập trụ Giờ (và xét 早子時 đổi ngày nếu vượt 23h).
 - `birth_longitude` chính xác > `birth_province`. Tỉnh không có trong map → bỏ qua (giữ civil time). App chat nên thu **khu vực sinh** từ form; gửi `birth_longitude` nếu có toạ độ chính xác.
 - Engine: `core/true_solar_time.py` (map tỉnh + EoT). Có thể mở rộng map tỉnh khi cần.
-- **Sinh 1943–1975 (sửa 2026-12-23, ADR-0032):** những năm ấy đồng hồ Việt Nam có lúc chạy sớm một, hai giờ. Trước đây phép chỉnh coi đồng hồ
+- **Sinh 1943–1975 (sửa 2026-12-23, ADR-0033):** những năm ấy đồng hồ Việt Nam có lúc chạy sớm một, hai giờ. Trước đây phép chỉnh coi đồng hồ
   luôn ở múi giờ thứ 7 nên lệch đúng một, hai tiếng. Nay khi gửi `birth_province` backend lùi đúng theo miền (Sài Gòn 1970: 7:30 → khoảng 6:37,
   giờ Mão). Chỉ gửi `birth_longitude` thì backend không biết miền: quãng nào hai miền khác nhau thì giữ như cũ. Bảng mốc: `core/doi_gio.py`.
 

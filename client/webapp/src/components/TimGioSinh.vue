@@ -1,6 +1,6 @@
 <script setup>
 /**
- * Tìm lại giờ sinh (ADR-0032). Ba bước: nói điều còn nhớ → trả lời mấy câu sách dùng để phối kiểm →
+ * Tìm lại giờ sinh (ADR-0033). Ba bước: nói điều còn nhớ → trả lời mấy câu sách dùng để phối kiểm →
  * xem các giờ còn lại. Mọi câu hỏi đều kèm sách và trang; máy không gọi máy viết và không nói "chắc chắn".
  * Mở cho khách chưa đăng nhập. Không lưu gì: chọn một giờ thì chỉ điền vào ô ngày sinh ở trang đầu.
  */

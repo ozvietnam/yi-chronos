@@ -5,6 +5,8 @@ chuỗi định lý BẰNG TAY. Module này lấy engine kiểm các định lý
 canonical (data/tu_vi/chinh_tinh.json + mieu_vuong_ham.json). Tinh thần khoa học:
 luật phải TÁI TẠO được dữ liệu — chỗ nào khép kín, chỗ nào hở, báo cáo trung thực.
 
+Chạy tay hoặc qua bộ kiểm, không màn hình nào gọi: đây là phép kiểm định lý trong sách, không phải lời luận.
+
 Định lý kiểm:
 - Tam hợp = vòng ngũ-hành-SINH (tr.200)
 - Độ sáng = giai đoạn Trường Sinh của hành sao tại cung (tr.243)

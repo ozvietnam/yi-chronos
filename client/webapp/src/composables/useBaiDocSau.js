@@ -1,9 +1,11 @@
 /**
  * Bài đọc sâu 99 xu viết ở nền (ADR-0024). Bấm một lần, máy chủ viết; trang này chỉ hỏi thăm.
+ * Mỗi bảng Tứ Hóa một bài riêng: đổi bảng thì gọi lại `xem`.
  * Đóng trang rồi mở lại, hay mở ở máy khác, vẫn thấy bài hoặc thấy bài đang viết tới đâu. Hỏi thăm không trừ xu.
  */
 import { ref } from "vue";
 import { baoViDoi } from "../stores/viXu.js";
+import { kemTuHoaPhai } from "./useTuHoaPhai.js";
 
 const URL = "/api/tu-vi/phe-menh-sau";
 const NHIP_MS = 6000;
@@ -12,6 +14,7 @@ export function useBaiDocSau() {
   const bai = ref(null);         // bài, hoặc {error, insufficientXu, need, have}
   const dangViet = ref(false);
   const giay = ref(0);
+  const bangKhac = ref([]);      // [{ma, ten}]: bảng Tứ Hóa khác mà lá này đã có bài
   let hen = null;
   let phien = 0;                 // đổi người đang xem thì câu trả lời đến muộn của người cũ bị bỏ
   let daCho = false;             // đã đứng chờ bài này → khi xong không ghi "bản đã lưu"
@@ -38,6 +41,7 @@ export function useBaiDocSau() {
       return;
     }
     dangViet.value = false;
+    bangKhac.value = d.bai_bang_khac || [];
     if (d.status === "ok") {
       bai.value = { ...d, from_cache: !daCho };
       if (daCho) baoViDoi();                       // vừa viết xong: xu đã trừ, số trên góc trang phải theo kịp
@@ -52,7 +56,7 @@ export function useBaiDocSau() {
 
   async function hoi(personKey, so) {
     try {
-      const { ok, ma, d } = await goi(`${URL}/tinh-trang?person_key=${encodeURIComponent(personKey)}`);
+      const { ok, ma, d } = await goi(`${URL}/tinh-trang?${new URLSearchParams(kemTuHoaPhai({ person_key: personKey }))}`);
       if (so !== phien) return;
       if (ok) nhan(d, personKey, so);
       else if (dangViet.value && ma >= 500) hen = setTimeout(() => hoi(personKey, so), NHIP_MS);     // máy chủ đang thay bản mới
@@ -66,6 +70,7 @@ export function useBaiDocSau() {
   function xem(personKey) {
     dung();
     bai.value = null;
+    bangKhac.value = [];
     if (!personKey) return Promise.resolve();
     return hoi(personKey, phien);
   }
@@ -79,7 +84,7 @@ export function useBaiDocSau() {
     try {
       const { ok, d } = await goi(URL, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ person_key: personKey, force: vietLai }),
+        body: JSON.stringify(kemTuHoaPhai({ person_key: personKey, force: vietLai })),
       });
       if (so !== phien) return;
       nhan(ok ? d : { status: "error", message: typeof d.detail === "string" ? d.detail : "" }, personKey, so);
@@ -89,5 +94,5 @@ export function useBaiDocSau() {
     }
   }
 
-  return { bai, dangViet, giay, xem, viet, dung };
+  return { bai, dangViet, giay, bangKhac, xem, viet, dung };
 }

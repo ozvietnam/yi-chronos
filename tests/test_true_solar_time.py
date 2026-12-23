@@ -61,7 +61,7 @@ def test_cast_bat_tu_true_solar_shifts_boundary_hour():
     assert civil["tu_tru"]["pillars"]["hour"] != solar["tu_tru"]["pillars"]["hour"]
 
 
-# ── 1943–1975: đồng hồ chạy sớm, kinh tuyến gốc không còn là 105° Đông (ADR-0032) ──
+# ── 1943–1975: đồng hồ chạy sớm, kinh tuyến gốc không còn là 105° Đông (ADR-0033) ──
 
 def test_mien_theo_tinh():
     assert province_mien("Sài Gòn") == "nam" and province_mien("Huế") == "nam" and province_mien("Cà Mau") == "nam"

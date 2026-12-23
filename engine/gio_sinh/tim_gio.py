@@ -1,4 +1,4 @@
-"""Tìm lại giờ sinh bằng phép "phối kiểm giờ sinh" của sách Tử Vi (ADR-0032).
+"""Tìm lại giờ sinh bằng phép "phối kiểm giờ sinh" của sách Tử Vi (ADR-0033).
 
 Cách làm của sách: giờ sinh có lầm thì chỉ lầm giữa giờ trên với giờ dưới. Lập lá số cho từng giờ còn ngờ,
 rồi hỏi người ấy vài điều mà hai lá nói KHÁC nhau; lá nào nói đúng thì giờ ấy đúng («Tử Vi Giảng Minh»

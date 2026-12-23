@@ -1874,7 +1874,7 @@ function formatSolarDateTime(iso) {
       <AuspiciousDayPanel />
     </div>
 
-    <!-- Tìm lại giờ sinh (ADR-0032). Chọn một giờ thì sang trang đầu, điền sẵn vào ô ngày sinh. -->
+    <!-- Tìm lại giờ sinh (ADR-0033). Chọn một giờ thì sang trang đầu, điền sẵn vào ô ngày sinh. -->
     <div v-if="showHourQuiz" class="bt-modal-backdrop" @click.self="showHourQuiz = false">
       <div class="bt-modal">
         <button class="bt-modal-close" aria-label="Đóng" @click="showHourQuiz = false">✕</button>

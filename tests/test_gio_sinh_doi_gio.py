@@ -1,4 +1,4 @@
-"""Bảng đổi giờ đồng hồ 1943–1975 (ADR-0032): so với SỔ MÚI GIỜ của máy và với BẢNG CỦA SÁCH, không so máy với chính nó."""
+"""Bảng đổi giờ đồng hồ 1943–1975 (ADR-0033): so với SỔ MÚI GIỜ của máy và với BẢNG CỦA SÁCH, không so máy với chính nó."""
 from __future__ import annotations
 
 from datetime import datetime, timedelta

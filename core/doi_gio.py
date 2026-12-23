@@ -1,4 +1,4 @@
-"""Giờ đồng hồ ở Việt Nam 1943–1975 → giờ dùng để lập lá số (ADR-0032).
+"""Giờ đồng hồ ở Việt Nam 1943–1975 → giờ dùng để lập lá số (ADR-0033).
 
 Dùng ở hai nơi: máy tìm giờ sinh (`engine/gio_sinh`) và phép chỉnh giờ mặt trời thật (`core/true_solar_time`).
 

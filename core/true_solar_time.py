@@ -106,7 +106,7 @@ def adjust_datetime(birth_datetime_local: str, longitude: float | None, mien: st
 
     Từ 1943 tới 1975 đồng hồ Việt Nam có lúc chạy sớm một, hai giờ so với múi giờ thứ 7 (kinh tuyến gốc của
     đồng hồ là 120° hay 135° Đông chứ không phải 105°). Phép tính cũ coi đồng hồ luôn ở múi 7 nên lệch đúng
-    một, hai tiếng ở những năm ấy (ADR-0032). `mien` ('bac' | 'nam', lấy từ tỉnh sinh) cho biết miền; chỉ lùi
+    một, hai tiếng ở những năm ấy (ADR-0033). `mien` ('bac' | 'nam', lấy từ tỉnh sinh) cho biết miền; chỉ lùi
     khi mọi nguồn cùng nói một số giờ, chỗ còn tuỳ miền hay sách nói khác nhau thì giữ nguyên như trước.
     """
     if longitude is None:

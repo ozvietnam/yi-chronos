@@ -78,6 +78,7 @@ MIEN = {
     "engine/atomization/ghim.py": "đo và ghi sổ trên toàn kho",
     "engine/atomization/commentary_gen.py": "liệt kê ý chưa có lời giải",
     "engine/tu_vi/cross_school.py": "hai chỗ lấy chữ theo mã ý đã lọc ở cửa; chỗ tìm theo quan hệ thì có lọc",
+    "engine/tu_vi/danh_muc.py": "chỉ đếm số câu cho chủ xem, có cột riêng cho ý đã loại; không trả chữ nào",
     "api/atomization.py": "bàn duyệt của chủ: phải thấy cả ý đã loại",
 }
 

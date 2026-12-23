@@ -110,7 +110,7 @@ def test_moi_cong_cung_mot_thang(cong, sinh, thang, ngay):
 
 
 def test_tim_gio_sinh_dung_thang_va_nam_am():
-    """Máy tìm giờ sinh (ADR-0032) lập lá cho từng giờ còn ngờ: tháng nhuận và năm âm phải theo cùng quy ước."""
+    """Máy tìm giờ sinh (ADR-0033) lập lá cho từng giờ còn ngờ: tháng nhuận và năm âm phải theo cùng quy ước."""
     from engine.gio_sinh.tim_gio import CHI, tim
     mot_gio = {"kieu": "khoang", "tu": "10:00", "den": "10:00"}
     nhuan = tim(ngay="1976-10-10", gioi="nam", biet=mot_gio)["ung_vien"][0]         # 17 tháng 8 nhuận: tính tháng 9
