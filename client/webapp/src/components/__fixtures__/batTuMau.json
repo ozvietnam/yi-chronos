@@ -218,7 +218,72 @@
     "age_end": 9,
     "is_nguyen_duong": true,
     "label": "Tiên thiên hào 2 (hào dương, 9 năm) — Nguyên đường",
-    "loi_hao": null
+    "loi_hao": null,
+    "van_nam": [
+     {
+      "tuoi": 1,
+      "nam": 1990,
+      "que": "Tổn",
+      "binary": "100011",
+      "hao_chu": 2
+     },
+     {
+      "tuoi": 2,
+      "nam": 1991,
+      "que": "Trung Phu",
+      "binary": "110011",
+      "hao_chu": 5
+     },
+     {
+      "tuoi": 3,
+      "nam": 1992,
+      "que": "Ích",
+      "binary": "110001",
+      "hao_chu": 2
+     },
+     {
+      "tuoi": 4,
+      "nam": 1993,
+      "que": "Gia Nhân",
+      "binary": "110101",
+      "hao_chu": 3
+     },
+     {
+      "tuoi": 5,
+      "nam": 1994,
+      "que": "Đồng Nhân",
+      "binary": "111101",
+      "hao_chu": 4
+     },
+     {
+      "tuoi": 6,
+      "nam": 1995,
+      "que": "Ly",
+      "binary": "101101",
+      "hao_chu": 5
+     },
+     {
+      "tuoi": 7,
+      "nam": 1996,
+      "que": "Phong",
+      "binary": "001101",
+      "hao_chu": 6
+     },
+     {
+      "tuoi": 8,
+      "nam": 1997,
+      "que": "Tiểu Quá",
+      "binary": "001100",
+      "hao_chu": 1
+     },
+     {
+      "tuoi": 9,
+      "nam": 1998,
+      "que": "Hằng",
+      "binary": "001110",
+      "hao_chu": 2
+     }
+    ]
    },
    {
     "stage_index": 2,
@@ -230,7 +295,51 @@
     "age_end": 15,
     "is_nguyen_duong": false,
     "label": "Tiên thiên hào 3 (hào âm, 6 năm)",
-    "loi_hao": null
+    "loi_hao": null,
+    "van_nam": [
+     {
+      "tuoi": 10,
+      "nam": 1999,
+      "que": "Đại Súc",
+      "binary": "100111",
+      "hao_chu": 3
+     },
+     {
+      "tuoi": 11,
+      "nam": 2000,
+      "que": "Đại Hữu",
+      "binary": "101111",
+      "hao_chu": 4
+     },
+     {
+      "tuoi": 12,
+      "nam": 2001,
+      "que": "Kiền",
+      "binary": "111111",
+      "hao_chu": 5
+     },
+     {
+      "tuoi": 13,
+      "nam": 2002,
+      "que": "Quải",
+      "binary": "011111",
+      "hao_chu": 6
+     },
+     {
+      "tuoi": 14,
+      "nam": 2003,
+      "que": "Đại Quá",
+      "binary": "011110",
+      "hao_chu": 1
+     },
+     {
+      "tuoi": 15,
+      "nam": 2004,
+      "que": "Hàm",
+      "binary": "011100",
+      "hao_chu": 2
+     }
+    ]
    },
    {
     "stage_index": 3,
@@ -242,7 +351,51 @@
     "age_end": 21,
     "is_nguyen_duong": false,
     "label": "Tiên thiên hào 4 (hào âm, 6 năm)",
-    "loi_hao": null
+    "loi_hao": null,
+    "van_nam": [
+     {
+      "tuoi": 16,
+      "nam": 2005,
+      "que": "Khuê",
+      "binary": "101011",
+      "hao_chu": 4
+     },
+     {
+      "tuoi": 17,
+      "nam": 2006,
+      "que": "Lý",
+      "binary": "111011",
+      "hao_chu": 5
+     },
+     {
+      "tuoi": 18,
+      "nam": 2007,
+      "que": "Đoài",
+      "binary": "011011",
+      "hao_chu": 6
+     },
+     {
+      "tuoi": 19,
+      "nam": 2008,
+      "que": "Khốn",
+      "binary": "011010",
+      "hao_chu": 1
+     },
+     {
+      "tuoi": 20,
+      "nam": 2009,
+      "que": "Tụy",
+      "binary": "011000",
+      "hao_chu": 2
+     },
+     {
+      "tuoi": 21,
+      "nam": 2010,
+      "que": "Hàm",
+      "binary": "011100",
+      "hao_chu": 3
+     }
+    ]
    },
    {
     "stage_index": 4,
@@ -254,7 +407,51 @@
     "age_end": 27,
     "is_nguyen_duong": false,
     "label": "Tiên thiên hào 5 (hào âm, 6 năm)",
-    "loi_hao": null
+    "loi_hao": null,
+    "van_nam": [
+     {
+      "tuoi": 22,
+      "nam": 2011,
+      "que": "Trung Phu",
+      "binary": "110011",
+      "hao_chu": 5
+     },
+     {
+      "tuoi": 23,
+      "nam": 2012,
+      "que": "Tiết",
+      "binary": "010011",
+      "hao_chu": 6
+     },
+     {
+      "tuoi": 24,
+      "nam": 2013,
+      "que": "Tập Khảm",
+      "binary": "010010",
+      "hao_chu": 1
+     },
+     {
+      "tuoi": 25,
+      "nam": 2014,
+      "que": "Tỷ",
+      "binary": "010000",
+      "hao_chu": 2
+     },
+     {
+      "tuoi": 26,
+      "nam": 2015,
+      "que": "Kiển",
+      "binary": "010100",
+      "hao_chu": 3
+     },
+     {
+      "tuoi": 27,
+      "nam": 2016,
+      "que": "Hàm",
+      "binary": "011100",
+      "hao_chu": 4
+     }
+    ]
    },
    {
     "stage_index": 5,
@@ -266,7 +463,72 @@
     "age_end": 36,
     "is_nguyen_duong": false,
     "label": "Tiên thiên hào 6 (hào dương, 9 năm)",
-    "loi_hao": null
+    "loi_hao": null,
+    "van_nam": [
+     {
+      "tuoi": 28,
+      "nam": 2017,
+      "que": "Tổn",
+      "binary": "100011",
+      "hao_chu": 6
+     },
+     {
+      "tuoi": 29,
+      "nam": 2018,
+      "que": "Đại Súc",
+      "binary": "100111",
+      "hao_chu": 3
+     },
+     {
+      "tuoi": 30,
+      "nam": 2019,
+      "que": "Thái",
+      "binary": "000111",
+      "hao_chu": 6
+     },
+     {
+      "tuoi": 31,
+      "nam": 2020,
+      "que": "Thăng",
+      "binary": "000110",
+      "hao_chu": 1
+     },
+     {
+      "tuoi": 32,
+      "nam": 2021,
+      "que": "Khiêm",
+      "binary": "000100",
+      "hao_chu": 2
+     },
+     {
+      "tuoi": 33,
+      "nam": 2022,
+      "que": "Khôn",
+      "binary": "000000",
+      "hao_chu": 3
+     },
+     {
+      "tuoi": 34,
+      "nam": 2023,
+      "que": "Dự",
+      "binary": "001000",
+      "hao_chu": 4
+     },
+     {
+      "tuoi": 35,
+      "nam": 2024,
+      "que": "Tụy",
+      "binary": "011000",
+      "hao_chu": 5
+     },
+     {
+      "tuoi": 36,
+      "nam": 2025,
+      "que": "Bĩ",
+      "binary": "111000",
+      "hao_chu": 6
+     }
+    ]
    },
    {
     "stage_index": 6,
@@ -278,7 +540,72 @@
     "age_end": 45,
     "is_nguyen_duong": false,
     "label": "Tiên thiên hào 1 (hào dương, 9 năm)",
-    "loi_hao": null
+    "loi_hao": null,
+    "van_nam": [
+     {
+      "tuoi": 37,
+      "nam": 2026,
+      "que": "Tổn",
+      "binary": "100011",
+      "hao_chu": 1
+     },
+     {
+      "tuoi": 38,
+      "nam": 2027,
+      "que": "Khuê",
+      "binary": "101011",
+      "hao_chu": 4
+     },
+     {
+      "tuoi": 39,
+      "nam": 2028,
+      "que": "Vị Tế",
+      "binary": "101010",
+      "hao_chu": 1
+     },
+     {
+      "tuoi": 40,
+      "nam": 2029,
+      "que": "Tấn",
+      "binary": "101000",
+      "hao_chu": 2
+     },
+     {
+      "tuoi": 41,
+      "nam": 2030,
+      "que": "Lữ",
+      "binary": "101100",
+      "hao_chu": 3
+     },
+     {
+      "tuoi": 42,
+      "nam": 2031,
+      "que": "Cấn",
+      "binary": "100100",
+      "hao_chu": 4
+     },
+     {
+      "tuoi": 43,
+      "nam": 2032,
+      "que": "Tiệm",
+      "binary": "110100",
+      "hao_chu": 5
+     },
+     {
+      "tuoi": 44,
+      "nam": 2033,
+      "que": "Kiển",
+      "binary": "010100",
+      "hao_chu": 6
+     },
+     {
+      "tuoi": 45,
+      "nam": 2034,
+      "que": "Ký Tế",
+      "binary": "010101",
+      "hao_chu": 1
+     }
+    ]
    },
    {
     "stage_index": 7,
@@ -290,7 +617,51 @@
     "age_end": 51,
     "is_nguyen_duong": true,
     "label": "Hậu thiên hào 5 (hào âm, 6 năm) — Nguyên đường",
-    "loi_hao": null
+    "loi_hao": null,
+    "van_nam": [
+     {
+      "tuoi": 46,
+      "nam": 2035,
+      "que": "Hàm",
+      "binary": "011100",
+      "hao_chu": 5
+     },
+     {
+      "tuoi": 47,
+      "nam": 2036,
+      "que": "Độn",
+      "binary": "111100",
+      "hao_chu": 6
+     },
+     {
+      "tuoi": 48,
+      "nam": 2037,
+      "que": "Đồng Nhân",
+      "binary": "111101",
+      "hao_chu": 1
+     },
+     {
+      "tuoi": 49,
+      "nam": 2038,
+      "que": "Kiền",
+      "binary": "111111",
+      "hao_chu": 2
+     },
+     {
+      "tuoi": 50,
+      "nam": 2039,
+      "que": "Lý",
+      "binary": "111011",
+      "hao_chu": 3
+     },
+     {
+      "tuoi": 51,
+      "nam": 2040,
+      "que": "Trung Phu",
+      "binary": "110011",
+      "hao_chu": 4
+     }
+    ]
    },
    {
     "stage_index": 8,
@@ -302,7 +673,51 @@
     "age_end": 57,
     "is_nguyen_duong": false,
     "label": "Hậu thiên hào 6 (hào âm, 6 năm)",
-    "loi_hao": null
+    "loi_hao": null,
+    "van_nam": [
+     {
+      "tuoi": 52,
+      "nam": 2041,
+      "que": "Lữ",
+      "binary": "101100",
+      "hao_chu": 6
+     },
+     {
+      "tuoi": 53,
+      "nam": 2042,
+      "que": "Ly",
+      "binary": "101101",
+      "hao_chu": 1
+     },
+     {
+      "tuoi": 54,
+      "nam": 2043,
+      "que": "Đại Hữu",
+      "binary": "101111",
+      "hao_chu": 2
+     },
+     {
+      "tuoi": 55,
+      "nam": 2044,
+      "que": "Khuê",
+      "binary": "101011",
+      "hao_chu": 3
+     },
+     {
+      "tuoi": 56,
+      "nam": 2045,
+      "que": "Tổn",
+      "binary": "100011",
+      "hao_chu": 4
+     },
+     {
+      "tuoi": 57,
+      "nam": 2046,
+      "que": "Trung Phu",
+      "binary": "110011",
+      "hao_chu": 5
+     }
+    ]
    },
    {
     "stage_index": 9,
@@ -314,7 +729,51 @@
     "age_end": 63,
     "is_nguyen_duong": false,
     "label": "Hậu thiên hào 1 (hào âm, 6 năm)",
-    "loi_hao": null
+    "loi_hao": null,
+    "van_nam": [
+     {
+      "tuoi": 58,
+      "nam": 2047,
+      "que": "Phong",
+      "binary": "001101",
+      "hao_chu": 1
+     },
+     {
+      "tuoi": 59,
+      "nam": 2048,
+      "que": "Đại Tráng",
+      "binary": "001111",
+      "hao_chu": 2
+     },
+     {
+      "tuoi": 60,
+      "nam": 2049,
+      "que": "Quy Muội",
+      "binary": "001011",
+      "hao_chu": 3
+     },
+     {
+      "tuoi": 61,
+      "nam": 2050,
+      "que": "Lâm",
+      "binary": "000011",
+      "hao_chu": 4
+     },
+     {
+      "tuoi": 62,
+      "nam": 2051,
+      "que": "Tiết",
+      "binary": "010011",
+      "hao_chu": 5
+     },
+     {
+      "tuoi": 63,
+      "nam": 2052,
+      "que": "Trung Phu",
+      "binary": "110011",
+      "hao_chu": 6
+     }
+    ]
    },
    {
     "stage_index": 10,
@@ -326,7 +785,51 @@
     "age_end": 69,
     "is_nguyen_duong": false,
     "label": "Hậu thiên hào 2 (hào âm, 6 năm)",
-    "loi_hao": null
+    "loi_hao": null,
+    "van_nam": [
+     {
+      "tuoi": 64,
+      "nam": 2053,
+      "que": "Hằng",
+      "binary": "001110",
+      "hao_chu": 2
+     },
+     {
+      "tuoi": 65,
+      "nam": 2054,
+      "que": "Giải",
+      "binary": "001010",
+      "hao_chu": 3
+     },
+     {
+      "tuoi": 66,
+      "nam": 2055,
+      "que": "Sư",
+      "binary": "000010",
+      "hao_chu": 4
+     },
+     {
+      "tuoi": 67,
+      "nam": 2056,
+      "que": "Tập Khảm",
+      "binary": "010010",
+      "hao_chu": 5
+     },
+     {
+      "tuoi": 68,
+      "nam": 2057,
+      "que": "Hoán",
+      "binary": "110010",
+      "hao_chu": 6
+     },
+     {
+      "tuoi": 69,
+      "nam": 2058,
+      "que": "Trung Phu",
+      "binary": "110011",
+      "hao_chu": 1
+     }
+    ]
    },
    {
     "stage_index": 11,
@@ -338,7 +841,72 @@
     "age_end": 78,
     "is_nguyen_duong": false,
     "label": "Hậu thiên hào 3 (hào dương, 9 năm)",
-    "loi_hao": null
+    "loi_hao": null,
+    "van_nam": [
+     {
+      "tuoi": 70,
+      "nam": 2059,
+      "que": "Tiểu Quá",
+      "binary": "001100",
+      "hao_chu": 3
+     },
+     {
+      "tuoi": 71,
+      "nam": 2060,
+      "que": "Lữ",
+      "binary": "101100",
+      "hao_chu": 6
+     },
+     {
+      "tuoi": 72,
+      "nam": 2061,
+      "que": "Tấn",
+      "binary": "101000",
+      "hao_chu": 3
+     },
+     {
+      "tuoi": 73,
+      "nam": 2062,
+      "que": "Bác",
+      "binary": "100000",
+      "hao_chu": 4
+     },
+     {
+      "tuoi": 74,
+      "nam": 2063,
+      "que": "Quán",
+      "binary": "110000",
+      "hao_chu": 5
+     },
+     {
+      "tuoi": 75,
+      "nam": 2064,
+      "que": "Tỷ",
+      "binary": "010000",
+      "hao_chu": 6
+     },
+     {
+      "tuoi": 76,
+      "nam": 2065,
+      "que": "Truân",
+      "binary": "010001",
+      "hao_chu": 1
+     },
+     {
+      "tuoi": 77,
+      "nam": 2066,
+      "que": "Tiết",
+      "binary": "010011",
+      "hao_chu": 2
+     },
+     {
+      "tuoi": 78,
+      "nam": 2067,
+      "que": "Nhu",
+      "binary": "010111",
+      "hao_chu": 3
+     }
+    ]
    },
    {
     "stage_index": 12,
@@ -350,7 +918,72 @@
     "age_end": 87,
     "is_nguyen_duong": false,
     "label": "Hậu thiên hào 4 (hào dương, 9 năm)",
-    "loi_hao": null
+    "loi_hao": null,
+    "van_nam": [
+     {
+      "tuoi": 79,
+      "nam": 2068,
+      "que": "Tiểu Quá",
+      "binary": "001100",
+      "hao_chu": 4
+     },
+     {
+      "tuoi": 80,
+      "nam": 2069,
+      "que": "Phong",
+      "binary": "001101",
+      "hao_chu": 1
+     },
+     {
+      "tuoi": 81,
+      "nam": 2070,
+      "que": "Minh Di",
+      "binary": "000101",
+      "hao_chu": 4
+     },
+     {
+      "tuoi": 82,
+      "nam": 2071,
+      "que": "Ký Tế",
+      "binary": "010101",
+      "hao_chu": 5
+     },
+     {
+      "tuoi": 83,
+      "nam": 2072,
+      "que": "Gia Nhân",
+      "binary": "110101",
+      "hao_chu": 6
+     },
+     {
+      "tuoi": 84,
+      "nam": 2073,
+      "que": "Tiệm",
+      "binary": "110100",
+      "hao_chu": 1
+     },
+     {
+      "tuoi": 85,
+      "nam": 2074,
+      "que": "Tốn",
+      "binary": "110110",
+      "hao_chu": 2
+     },
+     {
+      "tuoi": 86,
+      "nam": 2075,
+      "que": "Hoán",
+      "binary": "110010",
+      "hao_chu": 3
+     },
+     {
+      "tuoi": 87,
+      "nam": 2076,
+      "que": "Tụng",
+      "binary": "111010",
+      "hao_chu": 4
+     }
+    ]
    }
   ],
   "lifespan_span": {
@@ -413,6 +1046,71 @@
      "is_nguyen_duong": true,
      "label": "Tiên thiên hào 2 (hào dương, 9 năm) — Nguyên đường",
      "loi_hao": null,
+     "van_nam": [
+      {
+       "tuoi": 1,
+       "nam": 1990,
+       "que": "Tổn",
+       "binary": "100011",
+       "hao_chu": 2
+      },
+      {
+       "tuoi": 2,
+       "nam": 1991,
+       "que": "Trung Phu",
+       "binary": "110011",
+       "hao_chu": 5
+      },
+      {
+       "tuoi": 3,
+       "nam": 1992,
+       "que": "Ích",
+       "binary": "110001",
+       "hao_chu": 2
+      },
+      {
+       "tuoi": 4,
+       "nam": 1993,
+       "que": "Gia Nhân",
+       "binary": "110101",
+       "hao_chu": 3
+      },
+      {
+       "tuoi": 5,
+       "nam": 1994,
+       "que": "Đồng Nhân",
+       "binary": "111101",
+       "hao_chu": 4
+      },
+      {
+       "tuoi": 6,
+       "nam": 1995,
+       "que": "Ly",
+       "binary": "101101",
+       "hao_chu": 5
+      },
+      {
+       "tuoi": 7,
+       "nam": 1996,
+       "que": "Phong",
+       "binary": "001101",
+       "hao_chu": 6
+      },
+      {
+       "tuoi": 8,
+       "nam": 1997,
+       "que": "Tiểu Quá",
+       "binary": "001100",
+       "hao_chu": 1
+      },
+      {
+       "tuoi": 9,
+       "nam": 1998,
+       "que": "Hằng",
+       "binary": "001110",
+       "hao_chu": 2
+      }
+     ],
      "phase_label": "Đại vận thứ 1 của tiền vận",
      "is_current": false
     },
@@ -427,6 +1125,50 @@
      "is_nguyen_duong": false,
      "label": "Tiên thiên hào 3 (hào âm, 6 năm)",
      "loi_hao": null,
+     "van_nam": [
+      {
+       "tuoi": 10,
+       "nam": 1999,
+       "que": "Đại Súc",
+       "binary": "100111",
+       "hao_chu": 3
+      },
+      {
+       "tuoi": 11,
+       "nam": 2000,
+       "que": "Đại Hữu",
+       "binary": "101111",
+       "hao_chu": 4
+      },
+      {
+       "tuoi": 12,
+       "nam": 2001,
+       "que": "Kiền",
+       "binary": "111111",
+       "hao_chu": 5
+      },
+      {
+       "tuoi": 13,
+       "nam": 2002,
+       "que": "Quải",
+       "binary": "011111",
+       "hao_chu": 6
+      },
+      {
+       "tuoi": 14,
+       "nam": 2003,
+       "que": "Đại Quá",
+       "binary": "011110",
+       "hao_chu": 1
+      },
+      {
+       "tuoi": 15,
+       "nam": 2004,
+       "que": "Hàm",
+       "binary": "011100",
+       "hao_chu": 2
+      }
+     ],
      "phase_label": "Đại vận thứ 2 của tiền vận",
      "is_current": false
     },
@@ -441,6 +1183,50 @@
      "is_nguyen_duong": false,
      "label": "Tiên thiên hào 4 (hào âm, 6 năm)",
      "loi_hao": null,
+     "van_nam": [
+      {
+       "tuoi": 16,
+       "nam": 2005,
+       "que": "Khuê",
+       "binary": "101011",
+       "hao_chu": 4
+      },
+      {
+       "tuoi": 17,
+       "nam": 2006,
+       "que": "Lý",
+       "binary": "111011",
+       "hao_chu": 5
+      },
+      {
+       "tuoi": 18,
+       "nam": 2007,
+       "que": "Đoài",
+       "binary": "011011",
+       "hao_chu": 6
+      },
+      {
+       "tuoi": 19,
+       "nam": 2008,
+       "que": "Khốn",
+       "binary": "011010",
+       "hao_chu": 1
+      },
+      {
+       "tuoi": 20,
+       "nam": 2009,
+       "que": "Tụy",
+       "binary": "011000",
+       "hao_chu": 2
+      },
+      {
+       "tuoi": 21,
+       "nam": 2010,
+       "que": "Hàm",
+       "binary": "011100",
+       "hao_chu": 3
+      }
+     ],
      "phase_label": "Đại vận thứ 3 của tiền vận",
      "is_current": false
     },
@@ -455,6 +1241,50 @@
      "is_nguyen_duong": false,
      "label": "Tiên thiên hào 5 (hào âm, 6 năm)",
      "loi_hao": null,
+     "van_nam": [
+      {
+       "tuoi": 22,
+       "nam": 2011,
+       "que": "Trung Phu",
+       "binary": "110011",
+       "hao_chu": 5
+      },
+      {
+       "tuoi": 23,
+       "nam": 2012,
+       "que": "Tiết",
+       "binary": "010011",
+       "hao_chu": 6
+      },
+      {
+       "tuoi": 24,
+       "nam": 2013,
+       "que": "Tập Khảm",
+       "binary": "010010",
+       "hao_chu": 1
+      },
+      {
+       "tuoi": 25,
+       "nam": 2014,
+       "que": "Tỷ",
+       "binary": "010000",
+       "hao_chu": 2
+      },
+      {
+       "tuoi": 26,
+       "nam": 2015,
+       "que": "Kiển",
+       "binary": "010100",
+       "hao_chu": 3
+      },
+      {
+       "tuoi": 27,
+       "nam": 2016,
+       "que": "Hàm",
+       "binary": "011100",
+       "hao_chu": 4
+      }
+     ],
      "phase_label": "Đại vận thứ 4 của tiền vận",
      "is_current": false
     },
@@ -469,6 +1299,71 @@
      "is_nguyen_duong": false,
      "label": "Tiên thiên hào 6 (hào dương, 9 năm)",
      "loi_hao": null,
+     "van_nam": [
+      {
+       "tuoi": 28,
+       "nam": 2017,
+       "que": "Tổn",
+       "binary": "100011",
+       "hao_chu": 6
+      },
+      {
+       "tuoi": 29,
+       "nam": 2018,
+       "que": "Đại Súc",
+       "binary": "100111",
+       "hao_chu": 3
+      },
+      {
+       "tuoi": 30,
+       "nam": 2019,
+       "que": "Thái",
+       "binary": "000111",
+       "hao_chu": 6
+      },
+      {
+       "tuoi": 31,
+       "nam": 2020,
+       "que": "Thăng",
+       "binary": "000110",
+       "hao_chu": 1
+      },
+      {
+       "tuoi": 32,
+       "nam": 2021,
+       "que": "Khiêm",
+       "binary": "000100",
+       "hao_chu": 2
+      },
+      {
+       "tuoi": 33,
+       "nam": 2022,
+       "que": "Khôn",
+       "binary": "000000",
+       "hao_chu": 3
+      },
+      {
+       "tuoi": 34,
+       "nam": 2023,
+       "que": "Dự",
+       "binary": "001000",
+       "hao_chu": 4
+      },
+      {
+       "tuoi": 35,
+       "nam": 2024,
+       "que": "Tụy",
+       "binary": "011000",
+       "hao_chu": 5
+      },
+      {
+       "tuoi": 36,
+       "nam": 2025,
+       "que": "Bĩ",
+       "binary": "111000",
+       "hao_chu": 6
+      }
+     ],
      "phase_label": "Đại vận thứ 5 của tiền vận",
      "is_current": false
     },
@@ -483,6 +1378,71 @@
      "is_nguyen_duong": false,
      "label": "Tiên thiên hào 1 (hào dương, 9 năm)",
      "loi_hao": null,
+     "van_nam": [
+      {
+       "tuoi": 37,
+       "nam": 2026,
+       "que": "Tổn",
+       "binary": "100011",
+       "hao_chu": 1
+      },
+      {
+       "tuoi": 38,
+       "nam": 2027,
+       "que": "Khuê",
+       "binary": "101011",
+       "hao_chu": 4
+      },
+      {
+       "tuoi": 39,
+       "nam": 2028,
+       "que": "Vị Tế",
+       "binary": "101010",
+       "hao_chu": 1
+      },
+      {
+       "tuoi": 40,
+       "nam": 2029,
+       "que": "Tấn",
+       "binary": "101000",
+       "hao_chu": 2
+      },
+      {
+       "tuoi": 41,
+       "nam": 2030,
+       "que": "Lữ",
+       "binary": "101100",
+       "hao_chu": 3
+      },
+      {
+       "tuoi": 42,
+       "nam": 2031,
+       "que": "Cấn",
+       "binary": "100100",
+       "hao_chu": 4
+      },
+      {
+       "tuoi": 43,
+       "nam": 2032,
+       "que": "Tiệm",
+       "binary": "110100",
+       "hao_chu": 5
+      },
+      {
+       "tuoi": 44,
+       "nam": 2033,
+       "que": "Kiển",
+       "binary": "010100",
+       "hao_chu": 6
+      },
+      {
+       "tuoi": 45,
+       "nam": 2034,
+       "que": "Ký Tế",
+       "binary": "010101",
+       "hao_chu": 1
+      }
+     ],
      "phase_label": "Đại vận thứ 6 của tiền vận",
      "is_current": true
     },
@@ -497,6 +1457,50 @@
      "is_nguyen_duong": true,
      "label": "Hậu thiên hào 5 (hào âm, 6 năm) — Nguyên đường",
      "loi_hao": null,
+     "van_nam": [
+      {
+       "tuoi": 46,
+       "nam": 2035,
+       "que": "Hàm",
+       "binary": "011100",
+       "hao_chu": 5
+      },
+      {
+       "tuoi": 47,
+       "nam": 2036,
+       "que": "Độn",
+       "binary": "111100",
+       "hao_chu": 6
+      },
+      {
+       "tuoi": 48,
+       "nam": 2037,
+       "que": "Đồng Nhân",
+       "binary": "111101",
+       "hao_chu": 1
+      },
+      {
+       "tuoi": 49,
+       "nam": 2038,
+       "que": "Kiền",
+       "binary": "111111",
+       "hao_chu": 2
+      },
+      {
+       "tuoi": 50,
+       "nam": 2039,
+       "que": "Lý",
+       "binary": "111011",
+       "hao_chu": 3
+      },
+      {
+       "tuoi": 51,
+       "nam": 2040,
+       "que": "Trung Phu",
+       "binary": "110011",
+       "hao_chu": 4
+      }
+     ],
      "phase_label": "Đại vận thứ 1 của hậu vận",
      "is_current": false
     },
@@ -511,6 +1515,50 @@
      "is_nguyen_duong": false,
      "label": "Hậu thiên hào 6 (hào âm, 6 năm)",
      "loi_hao": null,
+     "van_nam": [
+      {
+       "tuoi": 52,
+       "nam": 2041,
+       "que": "Lữ",
+       "binary": "101100",
+       "hao_chu": 6
+      },
+      {
+       "tuoi": 53,
+       "nam": 2042,
+       "que": "Ly",
+       "binary": "101101",
+       "hao_chu": 1
+      },
+      {
+       "tuoi": 54,
+       "nam": 2043,
+       "que": "Đại Hữu",
+       "binary": "101111",
+       "hao_chu": 2
+      },
+      {
+       "tuoi": 55,
+       "nam": 2044,
+       "que": "Khuê",
+       "binary": "101011",
+       "hao_chu": 3
+      },
+      {
+       "tuoi": 56,
+       "nam": 2045,
+       "que": "Tổn",
+       "binary": "100011",
+       "hao_chu": 4
+      },
+      {
+       "tuoi": 57,
+       "nam": 2046,
+       "que": "Trung Phu",
+       "binary": "110011",
+       "hao_chu": 5
+      }
+     ],
      "phase_label": "Đại vận thứ 2 của hậu vận",
      "is_current": false
     },
@@ -525,6 +1573,50 @@
      "is_nguyen_duong": false,
      "label": "Hậu thiên hào 1 (hào âm, 6 năm)",
      "loi_hao": null,
+     "van_nam": [
+      {
+       "tuoi": 58,
+       "nam": 2047,
+       "que": "Phong",
+       "binary": "001101",
+       "hao_chu": 1
+      },
+      {
+       "tuoi": 59,
+       "nam": 2048,
+       "que": "Đại Tráng",
+       "binary": "001111",
+       "hao_chu": 2
+      },
+      {
+       "tuoi": 60,
+       "nam": 2049,
+       "que": "Quy Muội",
+       "binary": "001011",
+       "hao_chu": 3
+      },
+      {
+       "tuoi": 61,
+       "nam": 2050,
+       "que": "Lâm",
+       "binary": "000011",
+       "hao_chu": 4
+      },
+      {
+       "tuoi": 62,
+       "nam": 2051,
+       "que": "Tiết",
+       "binary": "010011",
+       "hao_chu": 5
+      },
+      {
+       "tuoi": 63,
+       "nam": 2052,
+       "que": "Trung Phu",
+       "binary": "110011",
+       "hao_chu": 6
+      }
+     ],
      "phase_label": "Đại vận thứ 3 của hậu vận",
      "is_current": false
     },
@@ -539,6 +1631,50 @@
      "is_nguyen_duong": false,
      "label": "Hậu thiên hào 2 (hào âm, 6 năm)",
      "loi_hao": null,
+     "van_nam": [
+      {
+       "tuoi": 64,
+       "nam": 2053,
+       "que": "Hằng",
+       "binary": "001110",
+       "hao_chu": 2
+      },
+      {
+       "tuoi": 65,
+       "nam": 2054,
+       "que": "Giải",
+       "binary": "001010",
+       "hao_chu": 3
+      },
+      {
+       "tuoi": 66,
+       "nam": 2055,
+       "que": "Sư",
+       "binary": "000010",
+       "hao_chu": 4
+      },
+      {
+       "tuoi": 67,
+       "nam": 2056,
+       "que": "Tập Khảm",
+       "binary": "010010",
+       "hao_chu": 5
+      },
+      {
+       "tuoi": 68,
+       "nam": 2057,
+       "que": "Hoán",
+       "binary": "110010",
+       "hao_chu": 6
+      },
+      {
+       "tuoi": 69,
+       "nam": 2058,
+       "que": "Trung Phu",
+       "binary": "110011",
+       "hao_chu": 1
+      }
+     ],
      "phase_label": "Đại vận thứ 4 của hậu vận",
      "is_current": false
     },
@@ -553,6 +1689,71 @@
      "is_nguyen_duong": false,
      "label": "Hậu thiên hào 3 (hào dương, 9 năm)",
      "loi_hao": null,
+     "van_nam": [
+      {
+       "tuoi": 70,
+       "nam": 2059,
+       "que": "Tiểu Quá",
+       "binary": "001100",
+       "hao_chu": 3
+      },
+      {
+       "tuoi": 71,
+       "nam": 2060,
+       "que": "Lữ",
+       "binary": "101100",
+       "hao_chu": 6
+      },
+      {
+       "tuoi": 72,
+       "nam": 2061,
+       "que": "Tấn",
+       "binary": "101000",
+       "hao_chu": 3
+      },
+      {
+       "tuoi": 73,
+       "nam": 2062,
+       "que": "Bác",
+       "binary": "100000",
+       "hao_chu": 4
+      },
+      {
+       "tuoi": 74,
+       "nam": 2063,
+       "que": "Quán",
+       "binary": "110000",
+       "hao_chu": 5
+      },
+      {
+       "tuoi": 75,
+       "nam": 2064,
+       "que": "Tỷ",
+       "binary": "010000",
+       "hao_chu": 6
+      },
+      {
+       "tuoi": 76,
+       "nam": 2065,
+       "que": "Truân",
+       "binary": "010001",
+       "hao_chu": 1
+      },
+      {
+       "tuoi": 77,
+       "nam": 2066,
+       "que": "Tiết",
+       "binary": "010011",
+       "hao_chu": 2
+      },
+      {
+       "tuoi": 78,
+       "nam": 2067,
+       "que": "Nhu",
+       "binary": "010111",
+       "hao_chu": 3
+      }
+     ],
      "phase_label": "Đại vận thứ 5 của hậu vận",
      "is_current": false
     },
@@ -567,6 +1768,71 @@
      "is_nguyen_duong": false,
      "label": "Hậu thiên hào 4 (hào dương, 9 năm)",
      "loi_hao": null,
+     "van_nam": [
+      {
+       "tuoi": 79,
+       "nam": 2068,
+       "que": "Tiểu Quá",
+       "binary": "001100",
+       "hao_chu": 4
+      },
+      {
+       "tuoi": 80,
+       "nam": 2069,
+       "que": "Phong",
+       "binary": "001101",
+       "hao_chu": 1
+      },
+      {
+       "tuoi": 81,
+       "nam": 2070,
+       "que": "Minh Di",
+       "binary": "000101",
+       "hao_chu": 4
+      },
+      {
+       "tuoi": 82,
+       "nam": 2071,
+       "que": "Ký Tế",
+       "binary": "010101",
+       "hao_chu": 5
+      },
+      {
+       "tuoi": 83,
+       "nam": 2072,
+       "que": "Gia Nhân",
+       "binary": "110101",
+       "hao_chu": 6
+      },
+      {
+       "tuoi": 84,
+       "nam": 2073,
+       "que": "Tiệm",
+       "binary": "110100",
+       "hao_chu": 1
+      },
+      {
+       "tuoi": 85,
+       "nam": 2074,
+       "que": "Tốn",
+       "binary": "110110",
+       "hao_chu": 2
+      },
+      {
+       "tuoi": 86,
+       "nam": 2075,
+       "que": "Hoán",
+       "binary": "110010",
+       "hao_chu": 3
+      },
+      {
+       "tuoi": 87,
+       "nam": 2076,
+       "que": "Tụng",
+       "binary": "111010",
+       "hao_chu": 4
+      }
+     ],
      "phase_label": "Đại vận thứ 6 của hậu vận",
      "is_current": false
     }
@@ -581,9 +1847,215 @@
     "age_end": 45,
     "is_nguyen_duong": false,
     "label": "Tiên thiên hào 1 (hào dương, 9 năm)",
-    "loi_hao": null
+    "loi_hao": null,
+    "van_nam": [
+     {
+      "tuoi": 37,
+      "nam": 2026,
+      "que": "Tổn",
+      "binary": "100011",
+      "hao_chu": 1
+     },
+     {
+      "tuoi": 38,
+      "nam": 2027,
+      "que": "Khuê",
+      "binary": "101011",
+      "hao_chu": 4
+     },
+     {
+      "tuoi": 39,
+      "nam": 2028,
+      "que": "Vị Tế",
+      "binary": "101010",
+      "hao_chu": 1
+     },
+     {
+      "tuoi": 40,
+      "nam": 2029,
+      "que": "Tấn",
+      "binary": "101000",
+      "hao_chu": 2
+     },
+     {
+      "tuoi": 41,
+      "nam": 2030,
+      "que": "Lữ",
+      "binary": "101100",
+      "hao_chu": 3
+     },
+     {
+      "tuoi": 42,
+      "nam": 2031,
+      "que": "Cấn",
+      "binary": "100100",
+      "hao_chu": 4
+     },
+     {
+      "tuoi": 43,
+      "nam": 2032,
+      "que": "Tiệm",
+      "binary": "110100",
+      "hao_chu": 5
+     },
+     {
+      "tuoi": 44,
+      "nam": 2033,
+      "que": "Kiển",
+      "binary": "010100",
+      "hao_chu": 6
+     },
+     {
+      "tuoi": 45,
+      "nam": 2034,
+      "que": "Ký Tế",
+      "binary": "010101",
+      "hao_chu": 1
+     }
+    ]
    },
    "current_narrative": "Tuổi 37: bạn đang ở **đại vận thứ 6 trong 12**, hào 1 của quẻ Tiên thiên (hào dương, 9 năm), tuổi 37–45.",
+   "van_nam": {
+    "nguon": "Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người», tr. 41–46",
+    "loi_van_nam": {
+     "cau": "Mỗi vận năm là một quẻ Dịch kép.",
+     "trang": 41
+    },
+    "loi_van_thang": {
+     "cau": "Mỗi quẻ Năm có 6 hào, vậy mỗi hào phản ánh 2 tháng.",
+     "trang": 45
+    },
+    "cac_nam": [
+     {
+      "tuoi": 37,
+      "nam": 2026,
+      "que": "Tổn",
+      "binary": "100011",
+      "hao_chu": 1
+     },
+     {
+      "tuoi": 38,
+      "nam": 2027,
+      "que": "Khuê",
+      "binary": "101011",
+      "hao_chu": 4
+     },
+     {
+      "tuoi": 39,
+      "nam": 2028,
+      "que": "Vị Tế",
+      "binary": "101010",
+      "hao_chu": 1
+     },
+     {
+      "tuoi": 40,
+      "nam": 2029,
+      "que": "Tấn",
+      "binary": "101000",
+      "hao_chu": 2
+     },
+     {
+      "tuoi": 41,
+      "nam": 2030,
+      "que": "Lữ",
+      "binary": "101100",
+      "hao_chu": 3
+     },
+     {
+      "tuoi": 42,
+      "nam": 2031,
+      "que": "Cấn",
+      "binary": "100100",
+      "hao_chu": 4
+     },
+     {
+      "tuoi": 43,
+      "nam": 2032,
+      "que": "Tiệm",
+      "binary": "110100",
+      "hao_chu": 5
+     },
+     {
+      "tuoi": 44,
+      "nam": 2033,
+      "que": "Kiển",
+      "binary": "010100",
+      "hao_chu": 6
+     },
+     {
+      "tuoi": 45,
+      "nam": 2034,
+      "que": "Ký Tế",
+      "binary": "010101",
+      "hao_chu": 1
+     }
+    ],
+    "nam_nay": {
+     "tuoi": 37,
+     "nam": 2026,
+     "que": "Tổn",
+     "binary": "100011",
+     "hao_chu": 1
+    },
+    "nam_duong": true,
+    "van_thang": [
+     {
+      "thang": [
+       1,
+       7
+      ],
+      "hao": 1,
+      "que": "Mông",
+      "binary": "100010"
+     },
+     {
+      "thang": [
+       2,
+       8
+      ],
+      "hao": 2,
+      "que": "Di",
+      "binary": "100001"
+     },
+     {
+      "thang": [
+       3,
+       9
+      ],
+      "hao": 3,
+      "que": "Đại Súc",
+      "binary": "100111"
+     },
+     {
+      "thang": [
+       4,
+       10
+      ],
+      "hao": 4,
+      "que": "Khuê",
+      "binary": "101011"
+     },
+     {
+      "thang": [
+       5,
+       11
+      ],
+      "hao": 5,
+      "que": "Trung Phu",
+      "binary": "110011"
+     },
+     {
+      "thang": [
+       6,
+       12
+      ],
+      "hao": 6,
+      "que": "Lâm",
+      "binary": "000011"
+     }
+    ],
+    "ghi_chu": "Quẻ năm tính theo phép sách chép từ Học Năng (tr. 41–44). Quẻ tháng tính theo quy tắc tác giả ghi là «dự thảo» (tr. 45). Năm và tháng ở đây là năm, tháng âm lịch. Trang chỉ bày cấu trúc; lời quẻ, lời hào xem trong sách."
+   },
    "nguyen_duong_tien": 2,
    "nguyen_duong_hau": 5,
    "summary_narrative": "Mười hai đại vận cộng 87 năm. Tiền vận khởi từ hào nguyên đường Tiên thiên (hào 2); hậu vận khởi từ hào nguyên đường Hậu thiên (hào 5)."

@@ -166,6 +166,13 @@ describe("BatTuPanel: năm mục đời sống", () => {
     }
     expect(chu).toContain("Quẻ Hỗ là quẻ nằm sẵn trong lòng quẻ Tiên Thiên và Hậu Thiên");
     expect(chu).toContain(MAU.ha_lac_luan.bo_huong_stage.replace(/\*\*/g, ""));
+    const vn = MAU.ha_lac_luan.trajectory_luan.van_nam;
+    expect(vn.cac_nam.length === 6 || vn.cac_nam.length === 9).toBe(true);
+    expect(chu).toContain(`«${vn.loi_van_nam.cau}» (tr. ${vn.loi_van_nam.trang})`);
+    for (const n of vn.cac_nam) expect(chu).toContain(`${n.tuoi}${n.nam}${n.que}hào ${n.hao_chu}`);
+    for (const t of vn.van_thang) expect(chu).toContain(`tháng ${t.thang[0]} và ${t.thang[1]}: ${t.que}`);
+    expect(chu).toContain(vn.ghi_chu);
+    expect(host.querySelectorAll(".vn-nam-nay").length).toBe(1);
     // Ba mục đã gỡ và chữ nội bộ không còn
     for (const cu of ["Mệnh Hợp Cách", "tiêu chuẩn", "THỜI Quẻ", "Luận giải sâu", "Iron Rule", "paradigm", "em học", "vòng 1-9",
                       "Học Năng 1974", "Kabala", "moat", "yang", "yin", "undefined", "NaN", "[object Object]", "{{", "rationale:",

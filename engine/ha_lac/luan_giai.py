@@ -143,6 +143,9 @@ def _compare_tien_hau(tien: dict, hau: dict) -> dict:
     }
 
 
+from .van_nam import van_nam_dang_di as _van_nam_dang_di  # noqa: E402
+
+
 def _find_current_stage(trajectory: list[dict], current_age: int) -> dict | None:
     """Tìm stage hiện tại theo tuổi."""
     if current_age is None:
@@ -192,6 +195,7 @@ def _luan_trajectory(ha_lac_state: dict, current_age: int | None, address: str =
         "stages": stages_enriched,
         "current": current,
         "current_narrative": current_narrative,
+        "van_nam": _van_nam_dang_di(current, current_age),
         "nguyen_duong_tien": nd_tien_line,
         "nguyen_duong_hau": nd_hau_line,
         "summary_narrative": (

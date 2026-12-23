@@ -1564,6 +1564,27 @@ function formatSolarDateTime(iso) {
       <div class="lg-block lg-bo-huong hl-bo">
         <h5 class="lg-section-title">🎯 Đại vận đang đi</h5>
         <p v-html="renderMd(haLacLuanData.bo_huong_stage)"></p>
+        <template v-if="haLacLuanData.trajectory_luan.van_nam">
+          <p class="tn-narr">
+            Các quẻ năm của đại vận này. Sách viết: «{{ haLacLuanData.trajectory_luan.van_nam.loi_van_nam.cau }}»
+            (tr. {{ haLacLuanData.trajectory_luan.van_nam.loi_van_nam.trang }})
+          </p>
+          <table class="sk-table vn-bang">
+            <thead><tr><th>Tuổi</th><th>Năm âm lịch</th><th>Quẻ năm</th><th>Hào chủ mệnh</th></tr></thead>
+            <tbody>
+              <tr v-for="n in haLacLuanData.trajectory_luan.van_nam.cac_nam" :key="n.tuoi"
+                :class="{ 'vn-nam-nay': n.tuoi === haLacLuanData.trajectory_luan.van_nam.nam_nay.tuoi }">
+                <td>{{ n.tuoi }}</td><td>{{ n.nam }}</td><td>{{ n.que }}</td><td>hào {{ n.hao_chu }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="tn-narr">
+            Năm {{ haLacLuanData.trajectory_luan.van_nam.nam_nay.nam }} (quẻ {{ haLacLuanData.trajectory_luan.van_nam.nam_nay.que }}),
+            các quẻ tháng: <span v-for="(t, i) in haLacLuanData.trajectory_luan.van_nam.van_thang" :key="t.hao">{{ i ? " · " : "" }}tháng {{ t.thang[0] }} và {{ t.thang[1] }}: {{ t.que }}</span>.
+            Sách viết: «{{ haLacLuanData.trajectory_luan.van_nam.loi_van_thang.cau }}» (tr. {{ haLacLuanData.trajectory_luan.van_nam.loi_van_thang.trang }})
+          </p>
+          <p class="ts-nguon">{{ haLacLuanData.trajectory_luan.van_nam.ghi_chu }}</p>
+        </template>
       </div>
 
       <!-- Closing -->
@@ -3244,6 +3265,8 @@ function formatSolarDateTime(iso) {
   border-top: 1px dashed rgba(255, 255, 255, 0.08);
   padding-top: 8px;
 }
+.vn-bang { margin: 8px 0; }
+.vn-nam-nay td { font-weight: 700; background: var(--read-surface-2, rgba(255, 255, 255, 0.06)); }
 .lc-cung { margin: 10px 0; padding: 8px 12px; border-left: 2px solid var(--read-border, rgba(255, 255, 255, 0.15)); }
 .lc-cung h6 { margin: 0 0 4px; font-size: 14px; }
 .tn-narr { font-size: 13px; line-height: 1.6; color: var(--read-fg-2, var(--text-secondary, rgba(230, 238, 245, 0.75))); margin: 6px 0; }

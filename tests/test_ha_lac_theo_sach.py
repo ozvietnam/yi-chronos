@@ -299,3 +299,83 @@ def test_khong_la_nao_con_lay_que_tam():
             so_5 += 1
             assert any("Luật Tam nguyên" in g and "tr. 32" in g for g in la["notes"])
     assert 30 <= so_5 <= 110, f"chừng 13% số lá có mã số 5, đo được {so_5}/500"
+
+
+# ─── Vận năm, vận tháng (tr. 41–46) ──────────────────────────
+
+GIAI = "001010"   # Lôi Thủy Giải, đọc từ hào trên xuống
+
+
+def _ten(ds):
+    from core.hexagram import get_hexagram_by_binary
+    return [get_hexagram_by_binary(q).name_vi for q, _ in ds]
+
+
+def test_van_nam_ba_hinh_cua_sach():
+    """tr. 42: đại vận hào 1 âm quẻ Giải, 1955–1960. tr. 43: đại vận hào 2 dương, người tuổi âm, 1961–1969.
+    tr. 44: cùng đại vận ấy với người tuổi dương. Tên quẻ và hào chủ chép từ ba hình của sách."""
+    from engine.ha_lac.van_nam import que_nam_cua_dai_van
+
+    hao_am = que_nam_cua_dai_van(GIAI, 1, False)
+    assert _ten(hao_am) == ["Quy Muội", "Chấn", "Phong", "Minh Di", "Ký Tế", "Gia Nhân"]
+    assert [h for _, h in hao_am] == [1, 2, 3, 4, 5, 6]
+    assert que_nam_cua_dai_van(GIAI, 1, True) == hao_am, "đại vận hào âm không phân biệt tuổi âm, tuổi dương"
+
+    tuoi_am = que_nam_cua_dai_van(GIAI, 2, False)
+    assert _ten(tuoi_am) == ["Dự", "Tụy", "Khốn", "Đại Quá", "Tỉnh", "Thăng", "Cổ", "Đại Súc", "Bí"]
+    assert [h for _, h in tuoi_am] == [2, 5, 2, 3, 4, 5, 6, 1, 2]
+
+    tuoi_duong = que_nam_cua_dai_van(GIAI, 2, True)
+    assert _ten(tuoi_duong) == ["Giải", "Khốn", "Tụy", "Hàm", "Kiển", "Khiêm", "Cấn", "Bí", "Đại Súc"]
+    assert [h for _, h in tuoi_duong] == [2, 5, 2, 3, 4, 5, 6, 1, 2]
+
+
+def test_van_nam_moi_nam_doi_dung_mot_hao_va_het_o_hao_dai_van():
+    """Quy tắc tr. 41–42 trên cả 64 quẻ × 6 hào × hai loại tuổi: hào âm 6 năm, hào dương 9 năm; quẻ năm sau khác quẻ
+    năm trước đúng một hào; năm cuối của đại vận chín năm đổi đúng hào đại vận."""
+    from engine.ha_lac.van_nam import que_nam_cua_dai_van
+
+    for so in range(64):
+        goc = format(so, "06b")
+        for hao in range(1, 7):
+            for tuoi_duong in (True, False):
+                ds = que_nam_cua_dai_van(goc, hao, tuoi_duong)
+                am = goc[6 - hao] == "0"
+                assert len(ds) == (6 if am else 9)
+                truoc = goc
+                for k, (q, h) in enumerate(ds):
+                    khac = sum(a != b for a, b in zip(truoc, q))
+                    assert khac == (0 if (k == 0 and not am and tuoi_duong) else 1), (goc, hao, tuoi_duong, k)
+                    truoc = q
+                assert ds[0][1] == hao and (am or ds[-1][1] == hao)
+
+
+def test_van_thang_vi_du_cua_sach():
+    """tr. 45–46: quẻ năm Sơn Thiên Đại Súc, hào chủ 2, năm Kỷ Dậu là năm âm nên đi xuống: tháng 1 và 7 hào 2 ra Bí,
+    tháng 2 và 8 hào 1 ra Cổ, rồi hào 6 Thái, hào 5 Tiểu Súc, hào 4 Đại Hữu, hào 3 Tổn."""
+    from engine.ha_lac.van_nam import nam_duong, que_thang_cua_nam
+
+    assert not nam_duong(1969) and nam_duong(1998) and not nam_duong(1999)      # Kỷ Dậu âm; Mậu Dần dương, Kỷ Mão âm
+    kq = que_thang_cua_nam("100111", 2, False)
+    assert [(x["thang"], x["hao"], x["que"]) for x in kq] == [
+        ([1, 7], 2, "Bí"), ([2, 8], 1, "Cổ"), ([3, 9], 6, "Thái"), ([4, 10], 5, "Tiểu Súc"),
+        ([5, 11], 4, "Đại Hữu"), ([6, 12], 3, "Tổn")]
+    assert [x["hao"] for x in que_thang_cua_nam("100111", 2, True)] == [2, 3, 4, 5, 6, 1]
+
+
+def test_la_hoang_hoa_cuc_co_du_van_nam_dung_nam_sach_ghi():
+    """Lá lập trọn từ ngày giờ sinh: mười hai đại vận đều có đủ các năm; hai đại vận đầu đúng hình tr. 42–43, kể cả
+    năm dương lịch sách ghi dưới từng quẻ. Bài luận lúc 15 tuổi chỉ đúng năm 1969, quẻ Bí (hình tr. 43)."""
+    st = cast_ha_lac(birth_datetime_local="1955-06-18T08:05", gender="nữ")
+    dv = st["decade_trajectory"]
+    assert all(len(x["van_nam"]) == x["years_span"] for x in dv)
+    assert [x["tuoi"] for d in dv for x in d["van_nam"]] == list(range(1, dv[-1]["age_end"] + 1))
+    assert [(x["nam"], x["que"]) for x in dv[0]["van_nam"]] == [
+        (1955, "Quy Muội"), (1956, "Chấn"), (1957, "Phong"), (1958, "Minh Di"), (1959, "Ký Tế"), (1960, "Gia Nhân")]
+    assert [(x["nam"], x["que"]) for x in dv[1]["van_nam"]] == [
+        (1961, "Dự"), (1962, "Tụy"), (1963, "Khốn"), (1964, "Đại Quá"), (1965, "Tỉnh"), (1966, "Thăng"),
+        (1967, "Cổ"), (1968, "Đại Súc"), (1969, "Bí")]
+    vn = compose_ha_lac_luan_giai(st, current_age=15)["trajectory_luan"]["van_nam"]
+    assert (vn["nam_nay"]["nam"], vn["nam_nay"]["que"], vn["nam_nay"]["hao_chu"]) == (1969, "Bí", 2)
+    assert len(vn["van_thang"]) == 6 and vn["loi_van_nam"]["trang"] == 41 and vn["loi_van_thang"]["trang"] == 45
+    assert compose_ha_lac_luan_giai(st, current_age=None)["trajectory_luan"]["van_nam"] is None

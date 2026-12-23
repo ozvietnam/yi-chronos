@@ -211,6 +211,11 @@ def cast_ha_lac(
         quai_name = tien_thien.name_vi if stage["hexagram"] == "tien" else hau_thien.name_vi
         stage["loi_hao"] = loi_hao_for_stage(quai_name, stage["line_position"])
 
+    # Step 6c: các quẻ năm của từng đại vận (tr. 41–44).
+    from .van_nam import gan_van_nam
+    gan_van_nam(trajectory, {"tien": tien_thien.binary_top_down, "hau": hau_thien.binary_top_down},
+                tuoi_duong=year_stem in ("Giáp", "Bính", "Mậu", "Canh", "Nhâm"), nam_sinh=nam_sinh)
+
     all_notes = list(tien_thien.notes) + nd_tien_notes + hau_notes
 
     return {
