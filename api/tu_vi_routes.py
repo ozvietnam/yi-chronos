@@ -306,7 +306,7 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
     # Resolve inputs.
     if request.birth_datetime_local:
         from core.chronos import calculate_chronos_state
-        from core.true_solar_time import adjust_datetime, resolve_longitude
+        from core.true_solar_time import adjust_datetime, province_mien, resolve_longitude
         from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
 
         # True-solar-time correction (#35): shift civil → true solar time at birth
@@ -314,7 +314,7 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
         _lon = resolve_longitude(
             birth_longitude=request.birth_longitude, birth_province=request.birth_province
         )
-        _bdt = adjust_datetime(request.birth_datetime_local, _lon)
+        _bdt = adjust_datetime(request.birth_datetime_local, _lon, province_mien(request.birth_province))
 
         from datetime import datetime as _dt
         local_dt = _dt.fromisoformat(_bdt)

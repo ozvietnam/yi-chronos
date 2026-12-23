@@ -110,12 +110,12 @@ def cast_la_so_from_birth(*, birth_datetime_local: str,
                           tu_hoa_phai: Optional[str] = None) -> dict:
     """Cast lá số Tử Vi đầy đủ từ giờ sinh dương lịch (đã hiệu chỉnh giờ mặt trời thật).
     Lazy import để tránh chu trình import lúc nạp module."""
-    from core.true_solar_time import adjust_datetime, resolve_longitude
+    from core.true_solar_time import adjust_datetime, province_mien, resolve_longitude
     from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
     from engine.tu_vi.an_sao import cast_la_so
 
     lon = resolve_longitude(birth_longitude=birth_longitude, birth_province=birth_province)
-    bdt = adjust_datetime(birth_datetime_local, lon)        # true solar time
+    bdt = adjust_datetime(birth_datetime_local, lon, province_mien(birth_province))   # true solar time
     local_dt = _dt.fromisoformat(bdt)
     solar = SolarDateTime(year=local_dt.year, month=local_dt.month, day=local_dt.day,
                           hour=local_dt.hour, minute=local_dt.minute)
@@ -140,12 +140,12 @@ def cast_chieu_dom_from_birth(*, birth_datetime_local: str,
                               birth_province: Optional[str] = None) -> dict:
     """Cast lá số Chiếu Đởm Kinh (Bắc phái / 18 Phi Tinh) từ giờ sinh dương lịch.
     Hệ PARALLEL với Tử Vi chính thống → namespace riêng cho sage chieu_dom."""
-    from core.true_solar_time import adjust_datetime, resolve_longitude
+    from core.true_solar_time import adjust_datetime, province_mien, resolve_longitude
     from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
     from engine.tu_vi.chieu_dom_kinh_an_sao import cast_chieu_dom_kinh
 
     lon = resolve_longitude(birth_longitude=birth_longitude, birth_province=birth_province)
-    bdt = adjust_datetime(birth_datetime_local, lon)
+    bdt = adjust_datetime(birth_datetime_local, lon, province_mien(birth_province))
     local_dt = _dt.fromisoformat(bdt)
     solar = SolarDateTime(year=local_dt.year, month=local_dt.month, day=local_dt.day,
                           hour=local_dt.hour, minute=local_dt.minute)

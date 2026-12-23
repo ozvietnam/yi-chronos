@@ -94,6 +94,18 @@ describe("TrangChu", () => {
     expect(goi.filter((g) => g.url.includes("/api/buoc")).map((g) => g.body).join()).not.toMatch(/1990|nữ|Bạn/);
   });
 
+  it("chọn giờ ở Tìm lại giờ sinh → ô ngày sinh được điền sẵn, chưa tự xem, chưa tự lưu", async () => {
+    const { gioSinhCho } = await import("../lib/gioSinhChon.js");
+    gioSinhCho.value = { sinh: "1979-05-03T10:00", gioi: "nam", gio: "Tỵ" }; await cho();
+    expect(gioSinhCho.value).toBe(null);
+    expect([o("Ngày sinh").value, o("Tháng sinh").value, o("Năm sinh").value, o("Giờ sinh").value]).toEqual(["3", "5", "1979", "10"]);
+    expect(host.querySelector('input[value="nam"]').checked).toBe(true);
+    expect(host.querySelector("[role=status]").textContent).toContain("giờ Tỵ");
+    expect(thanGoi("from-birth")).toHaveLength(0);
+    host.querySelector("form").dispatchEvent(new Event("submit", { cancelable: true })); await cho();
+    expect(thanGoi("from-birth")[0]).toMatchObject({ birth_datetime_local: "1979-05-03T10:00", gender: "nam" });
+  });
+
   it("hồ sơ khách có đủ khoá để các mục khác chọn và đổi người được", async () => {
     await dien();
     const { persons, activePerson, activePersonKey } = await import("../stores/userDataStore.js");
