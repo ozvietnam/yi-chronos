@@ -512,7 +512,7 @@
         "Hình tù giáp Ấn"
       ],
       "loai": "hung",
-      "dieu_kien": "Thiên Tướng bị Hình + Kỵ giáp 2 bên (đa phái định nghĩa khác nhau)",
+      "dieu_kien": "Sao có Hóa Kỵ ở cung kề Thiên Tướng; hoặc Kình Dương, Đà La, hoặc Hỏa Tinh, Linh Tinh kẹp hai bên (Trung Châu quyển 2, trang 537)",
       "atoms_count": 105,
       "match_rule": [
         {
@@ -535,7 +535,7 @@
         "Tài ấm giáp ấn"
       ],
       "loai": "cat",
-      "dieu_kien": "Thiên Tướng được Tài (Lộc) + Ấm (Thiên Lương) giáp 2 bên",
+      "dieu_kien": "Sao có Hóa Lộc ở cung kề Thiên Tướng, bên kia là Thiên Lương (Trung Châu quyển 2, trang 537)",
       "atoms_count": 74,
       "match_rule": [
         {

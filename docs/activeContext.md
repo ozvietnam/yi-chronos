@@ -6,8 +6,9 @@
 
 ## Phiên 2026-12-23 (đợt 7): phần "Mười hai cung"
 - PR #94 đã gộp và đã lên máy chủ (`51b1f847`, đẩy tay 08:03, không gián đoạn); đã thử viết bài dài ngay trong container.
-- Nhánh `feat/tu-vi-dot-7`: ADR-0016. `engine/tinh_hoa/loi_de.py` (bảng đổi chữ nghề), `doc_cung.py` (gom câu theo cung),
+- Nhánh `feat/tu-vi-dot-7`: ADR-0017. `engine/tinh_hoa/loi_de.py` (bảng đổi chữ nghề), `doc_cung.py` (gom câu theo cung),
   `MuoiHaiCung.vue`; nhãn câu ở `data/tu_vi/nhan_cau_sach.json`, nạp sách mới thì chạy lại `scripts/phan_loai_cau_sach.py`.
+- Cách cục ở trang luận ba tầng và `doc_tien_trinh` nay lấy theo `cach_cuc_sach` (`cach_cuc_named.THEO_SACH`): hết hai máy nói hai kiểu.
 - **Đừng cho máy rẻ viết lại câu sách:** đã đo, sau ba lớp soát vẫn sai chừng 8 trên 26 câu. Đổi chữ theo bảng thì không bịa được.
 - **MiniMax dùng chung hạn mức với trang thật:** chạy hàng loạt tối đa 3 lượt cùng lúc; 12 lượt là bị chặn (lỗi 429) và khách
   cũng không viết được bài trong lúc đó.

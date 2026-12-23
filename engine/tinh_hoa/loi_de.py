@@ -1,4 +1,4 @@
-"""Lời dễ hiểu cho từng câu sách (ADR-0016): giữ nguyên câu, chỉ thay chữ nghề bằng lời thường theo bảng cố định.
+"""Lời dễ hiểu cho từng câu sách (ADR-0017): giữ nguyên câu, chỉ thay chữ nghề bằng lời thường theo bảng cố định.
 
 Đã thử cho máy viết lại từng câu (23/12): sau ba lớp soát vẫn còn khoảng 8 trên 26 câu sai nghĩa, nên bỏ. Các bản sách
 trong kho vốn là tiếng Việt đọc được; chỗ làm khách vướng là vài chục chữ nghề lặp đi lặp lại. Thay theo bảng thì không

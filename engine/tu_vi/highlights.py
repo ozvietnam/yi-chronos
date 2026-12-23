@@ -59,10 +59,12 @@ def quet_diem_noi_bat(la_so_input: dict, three_layer: dict, top_n: int = 5) -> l
 
     # ── 2. CÁCH CỤC CÓ TÊN (đã match rule) ──
     for cc in (lop3.get("cach_cuc_named") or []):
+        if cc.get("bi_pha"):      # đủ hình nhưng gặp điều sách nói "thì không phải": không nêu làm điểm nhấn
+            continue
         base = 78 if cc.get("loai") == "cat" else 74 if cc.get("loai") == "hung" else 70
         base += min((cc.get("total_atoms") or 0) // 10, 8)  # cách phổ biến trong sách → nhỉnh
         hl.append({"loai": "cach_cuc", "diem": base, "vi_tri": "toàn lá",
-                   "mo_ta": f"Cách «{cc['ten']}»: {cc.get('dieu_kien','')}{_nhom_sach(cc.get('loai'))}"})
+                   "mo_ta": f"Cách «{cc['ten']}»: {cc.get('dieu_kien','').rstrip('.')}{_nhom_sach(cc.get('loai'))}"})
 
     # ── 3. TỨ HÓA đặc biệt ──
     for t in (la_so_input.get("tu_hoa") or []):

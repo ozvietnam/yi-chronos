@@ -4,7 +4,7 @@
 - **Người/AI quyết:** CEO chọn "Thử trang tinh hoa (Khuyên)" ngày 19/12; Claude soạn
 - **Trạng thái:** **đang thử** — chờ CEO đọc bản so trước/sau của lá số mẫu rồi mới quyết làm rộng.
   23/12: tạm dừng việc soạn rộng, vì máy rẻ viết lại câu sách sai chừng ba câu một phần mười, lọt cả lớp chấm
-  ([ADR-0016](0016-tu-vi-muoi-hai-cung-doi-chu-nghe-khong-viet-lai.md))
+  ([ADR-0017](0017-tu-vi-muoi-hai-cung-doi-chu-nghe-khong-viet-lai.md))
 - **Liên quan:** [ADR-0004](0004-nang-cap-tri-thuc-ghim-nguon.md) (ghim nguồn — trang tinh hoa đứng trên lớp ghim)
 
 ## Bối cảnh

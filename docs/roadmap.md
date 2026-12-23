@@ -33,10 +33,12 @@
   - [x] Luật cho cung nhạy cảm ở trang tinh hoa (Tật Ách, Tử Tức: phải ghi rõ là lời sách, có lời nhắc cố định); bỏ
         nhãn phán "(hung)", "điểm cần lưu tâm" ở mục điểm nhấn. PR #89, đã gộp và lên máy chủ 23/12
   - [ ] Đưa trang tinh hoa lên màn hình luận (ADR-0005): **tạm dừng**, máy rẻ soạn 168 trang sẽ lặp lại loại lỗi đo được ở
-        ADR-0016. Phần "Mười hai cung" (dưới đây) lo việc dễ đọc trước
+        ADR-0017. Phần "Mười hai cung" (dưới đây) lo việc dễ đọc trước
   - [x] Phần "Mười hai cung" mở sẵn: mỗi cung vài câu sách đã đổi chữ nghề thành lời thường theo bảng cố định, bấm là ra nguyên
-        văn, không gọi AI ([ADR-0016](decisions/0016-tu-vi-muoi-hai-cung-doi-chu-nghe-khong-viet-lai.md)). Hai thế "giáp Ấn" của
-        Thiên Tướng đối chiếu theo định nghĩa trong sách. Nhánh `feat/tu-vi-dot-7`, chờ CEO gộp
+        văn, không gọi AI ([ADR-0017](decisions/0017-tu-vi-muoi-hai-cung-doi-chu-nghe-khong-viet-lai.md)). Hai thế "giáp Ấn" của
+        Thiên Tướng đối chiếu theo định nghĩa trong sách. PR #99, chờ CEO gộp
+  - [x] Cách cục ở trang luận về một nguồn với ADR-0015 (17 cách bỏ luật tự đặt); sửa lỗi trình bày thấy khi mở trang thật
+        (gọi khách nữ là "anh", tên cung bằng mã máy, chữ kem trên nền trắng). PR #99
   - [x] Chép hình độ sáng của Toàn Thư (quyển 2, trang in 87) thành `data/tu_vi/do_sang_toan_thu_zh.json`, có test tự
         kiểm: bảng đang dùng chỉ giống hình 66 ô, khác 95 ô
   - [x] Chép bảng độ sáng của «Tử Vi Đẩu Số Tân Biên» (trang 3–8) thành `data/tu_vi/do_sang_tan_bien.json`: bảng đang
@@ -54,7 +56,7 @@
   - [ ] Chọn bảng độ sáng theo phái ngay trong lời luận (cần thêm mức "lợi", "bất đắc" vào thang điểm)
   - [x] Sổ nối thư viện với kho ý (báo cáo mục 11): 12 bộ trong kho, 8 bộ tới được bài luận
   - [x] Ba bộ đã tách ý mà chưa tới bài luận: đã soát, **không nối bản hiện có**. Toàn Thư bản Hán chỉ thêm 111 câu dùng được
-        và chưa có nghĩa Việt; Tường Tế là bản dịch máy hỏng; Nguyệt Đồ (180 ý) nối hay không chờ CEO (ADR-0016)
+        và chưa có nghĩa Việt; Tường Tế là bản dịch máy hỏng; Nguyệt Đồ (180 ý) nối hay không chờ CEO (ADR-0017)
   - [ ] Gộp 12 mục trùng trong danh mục sách (việc của phiên đọc sách)
   - [ ] **Chờ CEO:** đăng nhập lại Tailscale trên máy chủ (từ 18/12 mỗi lần gộp phải deploy tay)
 - [ ] **Đọc «Tử Vi Đẩu Số Toàn Thư» từ chữ Hán** ([ADR-0015](decisions/0015-tu-vi-cach-cuc-theo-dieu-kien-sach-va-bai-luu-khong-dung-chung.md),

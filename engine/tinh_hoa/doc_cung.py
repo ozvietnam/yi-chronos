@@ -1,4 +1,4 @@
-"""Phần "Mười hai cung" cho khách đọc (ADR-0016): mỗi cung vài câu lời thường, câu đúng lá xếp trước.
+"""Phần "Mười hai cung" cho khách đọc (ADR-0017): mỗi cung vài câu lời thường, câu đúng lá xếp trước.
 
 Không gọi AI lúc khách mở trang. Câu nào hợp lá là do `khop_la` (ADR-0010) quyết, lời là chính câu sách đã đổi
 chữ nghề thành lời thường (`loi_de`). Câu không xếp vào phần chính thì KHÔNG mất: nằm

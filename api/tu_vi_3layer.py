@@ -320,6 +320,8 @@ async def render_from_birth(birth: BirthInput) -> dict:
         # lọc atom "mệnh ở chi khác" (lỗ #4 precision 2026-06-13)
         "fn_to_chi": {fn: IDX_TO_CHI[idx] for idx, fn in idx_to_function.items()},
     }
+    from engine.tu_vi.cach_cuc_named import cach_theo_sach
+    la_so_input["cach_sach"] = cach_theo_sach(ls)
     result = render_3_layer(la_so_input)
     result["la_so_input"] = la_so_input
     # Quét điểm nổi bật toàn lá (cho cả UI lẫn narrative dùng chung)

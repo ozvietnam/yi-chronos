@@ -1,4 +1,4 @@
-# 0016. Phần "Mười hai cung": đổi chữ nghề theo bảng, không cho máy viết lại câu sách
+# 0017. Phần "Mười hai cung": đổi chữ nghề theo bảng, không cho máy viết lại câu sách
 
 - **Trạng thái:** chờ CEO duyệt gộp
 - **Ngày:** 2026-12-23
@@ -31,6 +31,13 @@ lỏn", "lấy chồng sang" thành "lấy chồng đẹp". Lớp chấm cùng m
 6. **Sao nhỏ cũng phải có thật trên lá** (32 sao: Thiên Hình, Thiên Mã, Thiên Riêu, Cô Thần…): câu lấy một sao nhỏ làm chủ thể
    thì sao ấy phải ở đúng cung đang đọc. Trên 72 lá: bớt 299 lượt câu lạc, không cung nào thành trống. Đào Hoa, Thiên Nguyệt, Âm
    Sát lá chưa ghi vị trí nên máy không kết luận.
+7. **Cách cục ở trang luận lấy theo điều kiện của sách** (nối tiếp ADR-0015): 17 cách máy cũ tự đặt luật nay lấy từ
+   `cach_cuc_sach`; hai thế "giáp Ấn" lấy từ `khop_la`. Đo 1.200 lá: "Đào hoa phạm chủ" luật cũ báo 210 lá, theo sách 33 lá;
+   "Quân thần khánh hội" luật cũ báo 207 lá, theo sách 4 lá. Nhãn CÁT / HUNG đổi thành "thuận", "cần giữ", "hai mặt". Các cách
+   khác (các loại Mã, Kho lộ, Tứ Linh…) sách này không nêu nên giữ luật cũ.
+8. **Mở trang thật mới thấy lỗi trình bày:** khách nữ thấy "Chuyện về anh" ngay trên "Chuyện về chị"; tên cung hiện mã máy
+   (`dien_trach`); nền tối mà khung dẫn chứng nền trắng chữ kem; góc nhìn Thiên Lương trả lời lỗi là cả trang ngừng vẽ. Đã sửa, có
+   `TuVi3LayerPanel.test.js` giữ lại.
 
 ## Ba bộ sách chưa nối: kết luận sau khi soát
 

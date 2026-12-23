@@ -361,10 +361,12 @@ def render_3_layer(la_so: dict) -> dict:
     try:
         from engine.tu_vi.cach_cuc_named import match_named_cach_cucs, atoms_for_cach_cuc
         for cc in match_named_cach_cucs(la_so):
-            atoms = atoms_for_cach_cuc(cc["slug"], cc["aliases"], la=la_may)
+            atoms = (atoms_for_cach_cuc(cc.get("tag") or cc["slug"], cc["aliases"], la=la_may)
+                     if cc["aliases"] else {"schools": {}, "total_atoms": 0})
             cach_cuc_named.append({
                 "slug": cc["slug"], "ten": cc["ten"], "loai": cc["loai"],
                 "dieu_kien": cc["dieu_kien"], "aliases": cc["aliases"],
+                **{k: cc[k] for k in ("loi_sach", "loi_doc", "do_hiem", "nguon", "bi_pha") if k in cc},
                 **atoms,
             })
     except Exception:  # lớp bổ sung: không chặn render chính, nhưng phải để lại dấu
@@ -403,7 +405,7 @@ def render_3_layer(la_so: dict) -> dict:
         }
     }
 
-    # Phần đọc chính theo 12 cung, bằng lời thường (ADR-0016). Hỏng thì phần dẫn chứng bên dưới vẫn còn.
+    # Phần đọc chính theo 12 cung, bằng lời thường (ADR-0017). Hỏng thì phần dẫn chứng bên dưới vẫn còn.
     try:
         from engine.tinh_hoa.doc_cung import muoi_hai_cung
         muoi_hai = muoi_hai_cung(per_palace, la_so, la_may)

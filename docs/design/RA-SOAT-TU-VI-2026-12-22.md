@@ -252,4 +252,4 @@ câu sách tả đúng lá. Chi tiết và số đo: ADR-0012.
 lá ra năm câu đầu của cung Mệnh khác nhau, các lá trùng là cùng thế sao; 2,4% câu còn chữ nghề nặng, xếp cuối. Mỗi lần mở
 trang không gọi AI. Lỗi tìm được khi đọc trên lá thật: mọi lá có Thiên Tướng đều bị gắn "đúng lá này" cho hai thế trái
 ngược nhau; đã đối chiếu theo định nghĩa của Trung Châu quyển 2, trang 537. Câu về sao nhỏ (Thiên Riêu, Cô Thần…) hiện cả
-khi lá không có sao ấy ở cung đang đọc; nay máy đối chiếu thêm 32 sao nhỏ. Chi tiết: ADR-0016.
+khi lá không có sao ấy ở cung đang đọc; nay máy đối chiếu thêm 32 sao nhỏ. Chi tiết: ADR-0017.

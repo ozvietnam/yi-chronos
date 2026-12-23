@@ -632,8 +632,8 @@ def _compose_user_prompt(three_layer: dict, la_so_input: dict, feedback: dict | 
     if named:
         parts.append("")
         parts.append("## Cách cục có tên trong lá số (máy match điều kiện chính xác):")
-        for cc in named[:3]:
-            parts.append(f"- {cc['ten']} ({cc['loai']}): {cc['dieu_kien']}")
+        for cc in [c for c in named if not c.get("bi_pha")][:3]:
+            parts.append(f"- {cc['ten']}: {cc['dieu_kien']}" + (f" Sách ghi: «{cc['loi_sach']}» ({cc['nguon']})" if cc.get("loi_sach") else ""))
             for school, atoms in (cc.get("schools") or {}).items():
                 for a in [x for x in atoms if sat_la(x, la, None)][:1]:
                     vt = loi_sach(a)

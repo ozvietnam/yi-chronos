@@ -1,4 +1,4 @@
-"""Phân loại câu sách cho phần "Mười hai cung" (ADR-0016): nói về NGƯỜI, chỉ nói CÁCH XEM, hay là PHÚ cổ.
+"""Phân loại câu sách cho phần "Mười hai cung" (ADR-0017): nói về NGƯỜI, chỉ nói CÁCH XEM, hay là PHÚ cổ.
 
 Máy rẻ chỉ chọn một trong ba nhãn, không viết chữ nào cho khách đọc. Nhãn sai thì câu chuyển chỗ (vẫn nằm ở phần dẫn chứng),
 không mất và không đổi nghĩa.
@@ -98,7 +98,7 @@ def main() -> None:
         for kq in ex.map(lam, lo):
             cu.update(kq)
             loi_de.TEP.write_text(
-                '{"ghi_chu": "Nhãn câu sách cho phần Mười hai cung (ADR-0016). van là dấu vân của câu gốc.", "y": {\n'
+                '{"ghi_chu": "Nhãn câu sách cho phần Mười hai cung (ADR-0017). van là dấu vân của câu gốc.", "y": {\n'
                 + ",\n".join(f'"{i}": {json.dumps(m)}' for i, m in sorted(cu.items(), key=lambda x: int(x[0]))) + "\n}}\n", encoding="utf-8")
     print(f"cần {len(ds)} câu, nay có nhãn {len(cu)}" + (" · DỪNG vì hết hạn mức, chạy lại sau" if HET.is_set() else ""))
 

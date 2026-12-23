@@ -1,4 +1,4 @@
-"""ADR-0016: phần "Mười hai cung". Câu sách chỉ đổi chữ nghề thành lời thường, không mất câu nào, không lạc cung."""
+"""ADR-0017: phần "Mười hai cung". Câu sách chỉ đổi chữ nghề thành lời thường, không mất câu nào, không lạc cung."""
 import json
 
 import pytest
@@ -140,3 +140,35 @@ def test_tep_nhan_dung_dang():
     y = json.loads(loi_de.TEP.read_text(encoding="utf-8"))["y"]
     assert len(y) > 2500 and {m["ve"] for m in y.values()} == {"nguoi", "nghe", "phu"}
     assert all(len(m["van"]) == 10 for m in y.values())
+
+
+def test_cach_cuc_trang_luan_lay_theo_sach():
+    """Trước 23/12 trang luận gắn nhãn HUNG "Đào hoa phạm chủ" cho mọi lá có Tử Vi, Tham Lang cùng cung, dù ở cung nào;
+    sách chỉ tính khi hai sao ở Mệnh hoặc Thân."""
+    from engine.tu_vi import cach_cuc_named as N
+    from engine.tu_vi.cach_cuc_sach import tai
+    from engine.tu_vi.from_birth import cast_la_so_from_birth
+    from engine.tu_vi.la_so_input_builder import build_la_so_input
+
+    assert set(N.THEO_SACH.values()) <= {c["ma"] for c in tai()["cach"]}
+    slug = {c["slug"] for c in N.load_named_cach_cucs()}
+    assert set(N.THEO_SACH) <= slug and set(N.THEO_KHOP_LA) <= slug
+
+    khac = set()
+    for ngay, gioi in (("1988-06-05T23:30", "nam"), ("1990-03-12T08:30", "nữ"), ("1975-11-02T14:30", "nam"), ("2001-07-21T04:30", "nữ"),
+                       ("1966-01-30T18:30", "nam"), ("1983-09-09T10:30", "nữ")):
+        la = cast_la_so_from_birth(birth_datetime_local=ngay, gender=gioi)
+        sach = N.cach_theo_sach(la)
+        ra = N.match_named_cach_cucs(build_la_so_input(la, gioi), sach)
+        cua_sach = {c["slug"] for c in sach}
+        assert not {c["slug"] for c in ra if c["slug"] not in cua_sach} & set(N.THEO_SACH), "luật cũ lọt ra"
+        assert all(c["loi_doc"] and c["nguon"] for c in sach)
+        khac.add(frozenset(c["slug"] for c in ra))
+    assert len(khac) >= 5, "mỗi lá phải ra cách của mình"
+
+    # Founder (Tử Vi, Tham Lang cùng ở cung Quan Lộc, không ở Mệnh/Thân): không phải Đào hoa phạm chủ
+    la = cast_la_so_from_birth(birth_datetime_local="1988-06-05T23:30", gender="nam")
+    ten = {c["slug"] for c in N.match_named_cach_cucs(build_la_so_input(la, "nam"), N.cach_theo_sach(la))}
+    assert "dao_hoa_pham_chu" not in ten and "hinh_ky_giap_an" in ten and "tai_am_giap_an" not in ten
+    # Không có kết quả đọc theo sách thì im, không quay về luật cũ
+    assert not {c["slug"] for c in N.match_named_cach_cucs(build_la_so_input(la, "nam"))} & set(N.THEO_SACH)
