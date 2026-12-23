@@ -4,10 +4,19 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23 (khuya): dọn sạch Tử Vi, đợt 2 — ADR-0025
+- **Đợt 1 đã gộp (PR #104) và lên máy chủ** (`9eb230e8`, đẩy tay); thử ba lá trên trang thật, không còn ý đã loại lọt ra.
+- **Đợt 2 ở nhánh `feat/tu-vi-dot-2-so-luat-goc`:** sổ luật gốc `data/tu_vi/so_luat_goc.json` (86 dòng, máy so với công thức của sách); sửa bốn bảng an sai;
+  40 cách cục có trang sách, 14 cách sửa điều kiện; phái Tứ Hóa tới trang luận, chủ đề, chân dung; lời Hóa Kỵ xét chỗ sao đứng
+  (`engine/tu_vi/hoa_ky.py`); khoá bài lưu sẵn thêm phụ tinh. **Chờ CEO gộp.**
+- **Khi thêm sao, thêm cách cục:** thêm dòng vào sổ (hoặc `nguon` trong `cach_cuc_named.json`) cùng lúc, không thì cổng đỏ.
+- **Lên máy chủ:** chép tay `data/tu_vi/so_luat_goc.json`, `cach_cuc_named.json` như các đợt trước. Kho không đổi.
+- **Việc kế:** nối phái Tứ Hóa vào bài 99 xu sau khi PR #105 gộp; rồi đợt 3, dọn kho và thư viện.
+
 ## Phiên 2026-12-23 (tối): dọn sạch Tử Vi, đợt 1 — ADR-0022
 - **CEO giao:** "Chốt kết hoạch 5 đợt. Triển khai luôn." ([kế hoạch](design/KE-HOACH-DON-SACH-TU-VI-2026-12-23.md))
 - **Xong mã đợt 1** ở nhánh `feat/tu-vi-dot-1-cua-bai-luan`: ý đã loại không vào bài; 555 câu «Toàn Thư» bị loại oan được trả lại; 411 ý đã duyệt được
-  mở cửa theo mục sách Trung Châu; nhãn "Diễn giải" đứng cạnh câu. **Chờ CEO gộp.**
+  mở cửa theo mục sách Trung Châu; nhãn "Diễn giải" đứng cạnh câu. Đã gộp, đã lên máy chủ.
 - **Thứ tự khi lên máy chủ:** sao lưu kho → `ghim_nguon.py --tra-lai data/tu_vi/y_tra_lai_toan_thu.json --lo toan_thu_loai_oan-20261223` → chép
   `data/tu_vi/*.json` mới → đẩy mã. Làm y như vậy với kho máy phát triển.
 - **Điều đáng nhớ:** 21.685 ý "đã duyệt" phần lớn là mẩu câu đọc riêng không hiểu; đừng lấy con số ấy làm đích.

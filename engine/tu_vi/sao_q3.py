@@ -35,16 +35,6 @@ def _fix(x: int) -> int:
 
 
 # ─── 1. Thiên Mã ──────────────────────────────────────────────
-_THIEN_MA_BY_GROUP = {
-    # Thân-Tý-Thìn (tam hợp Thủy) → Dần
-    "Thân-Tý-Thìn": "Dần",
-    # Dần-Ngọ-Tuất (tam hợp Hỏa) → Thân
-    "Dần-Ngọ-Tuất": "Thân",
-    # Tỵ-Dậu-Sửu (tam hợp Kim) → Hợi
-    "Tỵ-Dậu-Sửu": "Hợi",
-    # Hợi-Mão-Mùi (tam hợp Mộc) → Tỵ
-    "Hợi-Mão-Mùi": "Tỵ",
-}
 
 
 def thien_ma(year_branch: str) -> int:
@@ -70,7 +60,7 @@ BAC_SI_BELT = (
     "Phi Liêm",     # +6
     "Hỷ Thần",      # +7
     "Bệnh Phù",     # +8 — KHÁC Bệnh Phù vòng Tuế Tiền
-    "Đại Hao",      # +9 — KHÁC Đại Hao đào hoa (Hàm Trì + 6)
+    "Đại Hao",      # +9 — KHÁC Đại Hao đào hoa (an theo chi năm)
     "Phục Binh",    # +10
     "Quan Phù",     # +11 — KHÁC Quan Phù vòng Tuế Tiền
 )
@@ -219,20 +209,6 @@ def quoc_an(year_stem: str) -> int:
     return B[_QUOC_AN_BY_STEM[year_stem]]
 
 
-_DUONG_PHU_BY_STEM = {
-    "Giáp": "Sửu", "Ất": "Dần",
-    "Bính": "Thìn", "Mậu": "Thìn",
-    "Đinh": "Tỵ", "Kỷ": "Tỵ",
-    "Canh": "Mùi", "Tân": "Thân",
-    "Nhâm": "Tuất", "Quý": "Hợi",
-}
-
-
-def duong_phu(year_stem: str) -> int:
-    """Đường Phù — sao quý nhân (đối Quốc Ấn về luận giải)."""
-    return B[_DUONG_PHU_BY_STEM[year_stem]]
-
-
 # ─── 7. Phá Toái (chi năm) ────────────────────────────────────
 def pha_toai(year_branch: str) -> int:
     """Phá Toái — sao tiêu hao, đổ vỡ. An theo tứ chính/tứ sinh/tứ mộ.
@@ -256,7 +232,7 @@ _LUU_HA_BY_STEM = {
     "Bính": "Mùi", "Đinh": "Thân",
     "Mậu": "Tỵ", "Kỷ": "Ngọ",
     "Canh": "Thìn", "Tân": "Mão",
-    "Nhâm": "Hợi", "Quý": "Tý",
+    "Nhâm": "Hợi", "Quý": "Dần",   # bản trước 2026-12-23 ghi Tý, không sách nào chép vậy
 }
 
 
@@ -267,32 +243,21 @@ def luu_ha(year_stem: str) -> int:
 
 # ─── 9. Thiên Trù (can năm) ───────────────────────────────────
 _THIEN_TRU_BY_STEM = {
-    # Pin từ ảnh tuvi.vn: Mậu→Ngọ, Kỷ→Thân (2026-06-13).
+    # 甲丁食蛇口，乙戊辛馬方，丙從鼠口得，己食於猴房，庚食虎頭上，壬雞癸豬堂 («Trung Châu» q1 tr. in 75).
+    # Bản trước 2026-12-23 dò từ lá số trên mạng, sai hai can Canh và Tân. Năm Quý: «Tân Biên» và «Áo Bí» chép Tuất.
     "Giáp": "Tỵ", "Đinh": "Tỵ",
-    "Ất": "Ngọ", "Mậu": "Ngọ",
-    "Kỷ": "Thân",   # verify lá số 2 (Kỷ Mão, tuvi.vn) → Thân
-    "Bính": "Tý",   # verify lá số 3 (Bính Dần, anlasotuvi.com) → Tý
-    "Canh": "Thân", "Tân": "Dần",
+    "Ất": "Ngọ", "Mậu": "Ngọ", "Tân": "Ngọ",
+    "Bính": "Tý", "Kỷ": "Thân", "Canh": "Dần",
     "Nhâm": "Dậu", "Quý": "Hợi",
 }
 
 
-def thien_tru(year_stem: str) -> int | None:
-    """Thiên Trù — sao ăn lộc trời. (Bính cần verify công thức)"""
-    val = _THIEN_TRU_BY_STEM.get(year_stem)
-    if val and val in B:
-        return B[val]
-    return None
+def thien_tru(year_stem: str) -> int:
+    """Thiên Trù — sao ăn lộc trời."""
+    return B[_THIEN_TRU_BY_STEM[year_stem]]
 
 
 # ─── 10. Thiên Y + Thiên Hình (tháng sinh) ────────────────────
-def thien_y(menh_idx: int, lunar_month: int) -> int:
-    """Thiên Y — sao y dược, tài năng chữa trị.
-    Khởi từ Mệnh, thuận đếm theo tháng sinh.
-    """
-    return _fix(menh_idx + (lunar_month - 1))
-
-
 def thien_hinh(lunar_month: int) -> int:
     """Thiên Hình — sao hình khắc, tai ách.
     Khởi Dậu tháng 1, thuận đếm.
@@ -342,21 +307,6 @@ def an_quang(van_xuong_idx: int, lunar_day: int) -> int:
     return _fix(van_xuong_idx + (lunar_day - 1) - 1)
 
 
-def thai_phu(van_khuc_idx: int, lunar_day: int) -> int:
-    """Thai Phụ — quý nhân, học vấn.
-    Từ Văn Khúc, thuận đếm (ngày - 1) cung, rồi tới 2.
-    """
-    return _fix(van_khuc_idx + (lunar_day - 1) + 2)
-
-
-# ─── 14. Phong Cáo (Văn Khúc + ngày) ──────────────────────────
-def phong_cao(van_khuc_idx: int, lunar_day: int) -> int:
-    """Phong Cáo — quý nhân, danh tiếng.
-    Từ Văn Khúc, thuận đếm (ngày - 1) cung, rồi +4 (1 số phái).
-    """
-    return _fix(van_khuc_idx + (lunar_day - 1) + 4)
-
-
 # ─── 15. Thiên Quan + Thiên Phúc (can năm, quý nhân) ──────────
 _THIEN_QUAN_BY_STEM = {
     "Giáp": "Mùi", "Ất": "Thìn",
@@ -377,7 +327,7 @@ _THIEN_PHUC_BY_STEM = {
     "Bính": "Tý", "Đinh": "Hợi",
     "Mậu": "Mão", "Kỷ": "Dần",
     "Canh": "Ngọ", "Tân": "Tỵ",
-    "Nhâm": "Mão", "Quý": "Dần",
+    "Nhâm": "Ngọ", "Quý": "Tỵ",   # 壬犬馬、癸馬蛇; bản trước 2026-12-23 ghi Mão, Dần
 }
 
 
@@ -423,24 +373,18 @@ def build_sao_q3(
     """
     sao_le: dict[str, int] = {
         "Quốc Ấn":    quoc_an(year_stem),
-        "Đường Phù":  duong_phu(year_stem),
         "Phá Toái":   pha_toai(year_branch),
         "Lưu Hà":     luu_ha(year_stem),
-        "Thiên Y":    thien_y(menh_idx, lunar_month),
         "Thiên Hình": thien_hinh(lunar_month),
         "Thiên Đức":  thien_duc(year_branch),
         "Nguyệt Đức": nguyet_duc(year_branch),
         "Thiên Giải": thien_giai(lunar_month),
         "Giải Thần":  giai_than(year_branch),
         "Ân Quang":   an_quang(van_xuong_idx, lunar_day),
-        "Thai Phụ":   thai_phu(van_khuc_idx, lunar_day),
-        "Phong Cáo":  phong_cao(van_khuc_idx, lunar_day),
         "Thiên Quan": thien_quan(year_stem),
         "Thiên Phúc": thien_phuc(year_stem),
     }
-    tr = thien_tru(year_stem)
-    if tr is not None:
-        sao_le["Thiên Trù"] = tr
+    sao_le["Thiên Trù"] = thien_tru(year_stem)
 
     return {
         "thien_ma": thien_ma(year_branch),

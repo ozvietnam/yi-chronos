@@ -393,7 +393,7 @@ def render_3_layer(la_so: dict) -> dict:
             cach_cuc_named.append({
                 "slug": cc["slug"], "ten": cc["ten"], "loai": cc["loai"],
                 "dieu_kien": cc["dieu_kien"], "aliases": cc["aliases"],
-                **{k: cc[k] for k in ("loi_sach", "loi_doc", "do_hiem", "nguon", "bi_pha") if k in cc},
+                **{k: cc[k] for k in ("loi_sach", "loi_doc", "do_hiem", "nguon", "di_biet", "bi_pha") if k in cc},
                 **atoms,
             })
     except Exception:  # lớp bổ sung: không chặn render chính, nhưng phải để lại dấu

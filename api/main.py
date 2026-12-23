@@ -3176,7 +3176,7 @@ def hermes_deep_reading_latest(http_request: Request, person_key: str = "self") 
 
 
 @app.get("/api/chan-dung")
-def chan_dung_get(http_request: Request, person_key: str = "self") -> dict:
+def chan_dung_get(http_request: Request, person_key: str = "self", tu_hoa_phai: str | None = None) -> dict:
     """Chân Dung khách hàng — tổng hợp DETERMINISTIC 'khách LÀ AI' từ 3 lá số (Bát Tự cốt cách +
     Tử Vi mệnh + Chiếu Đởm nội tâm) + sản phẩm tốt nhất. Login-gated. Nhanh, free, đọc đồng dạng
     (không predict). Bản LLM văn xuôi sâu = sản phẩm trả phí (Luận Sâu / Hội Đồng)."""
@@ -3187,7 +3187,12 @@ def chan_dung_get(http_request: Request, person_key: str = "self") -> dict:
     if not person:
         return {"ok": False, "reason": "not_found"}
     from engine.chan_dung import build_chan_dung
-    return build_chan_dung(person)
+    from engine.tu_vi.tu_hoa_phai import chuan_phai
+    try:
+        phai = chuan_phai(tu_hoa_phai)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    return build_chan_dung(person, phai)
 
 
 @app.get("/api/hermes/sages")

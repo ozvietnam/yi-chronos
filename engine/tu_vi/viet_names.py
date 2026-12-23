@@ -20,7 +20,7 @@ STAR_VI: dict[str, str] = {
     "hoa_khoa": "Hóa Khoa", "hoa_ky": "Hóa Kỵ",
     # Sao nhỏ và các vòng sao (thiếu thì màn hình hiện mã không dấu: "Co Than")
     "an_quang": "Ân Quang", "bac_si": "Bác Sĩ", "bach_ho": "Bạch Hổ", "bat_toa": "Bát Tọa",
-    "benh_phu": "Bệnh Phù", "chi_boi": "Chỉ Bối", "co_than": "Cô Thần", "dai_hao": "Đại Hao",
+    "benh_phu": "Bệnh Phù", "chi_boi": "Chỉ Bối", "co_than": "Cô Thần", "dai_hao": "Đại Hao", "dai_hao_nien": "Đại Hao",
     "dao_hoa": "Đào Hoa", "dieu_khach": "Điếu Khách", "duong_phu": "Đường Phù", "giai_than": "Giải Thần",
     "ham_tri": "Hàm Trì", "hoa_cai": "Hoa Cái", "hong_loan": "Hồng Loan", "hy_than": "Hỷ Thần",
     "kiep_sat": "Kiếp Sát", "long_duc": "Long Đức", "long_tri": "Long Trì", "luc_si": "Lực Sĩ",

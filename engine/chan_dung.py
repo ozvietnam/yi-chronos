@@ -56,11 +56,11 @@ def _bat_tu(birth_iso: str, gender: str, name: str) -> tuple[dict, dict]:
         return {}, {}
 
 
-def _tu_vi_menh(birth_iso: str, gender: str, tz: str) -> dict:
+def _tu_vi_menh(birth_iso: str, gender: str, tz: str, tu_hoa_phai: str | None = None) -> dict:
     """Mệnh từ Tử Vi — chính tinh tại Mệnh + mệnh chủ/thân chủ + cục + tứ hóa, bám nghĩa sách."""
     try:
         from engine.tu_vi.from_birth import cast_la_so_from_birth
-        ls = cast_la_so_from_birth(birth_datetime_local=birth_iso, timezone=tz, gender=gender)
+        ls = cast_la_so_from_birth(birth_datetime_local=birth_iso, timezone=tz, gender=gender, tu_hoa_phai=tu_hoa_phai)
         menh_idx = ls.get("menh_index")
         chinh = ls.get("chinh_tinh") or {}
         tai_menh = [s for s, idx in chinh.items() if idx == menh_idx]
@@ -190,13 +190,13 @@ def _ha_lac(birth_iso: str, gender: str, tz: str, age: int) -> dict:
         return {}
 
 
-def _duyen(birth_iso: str, gender: str, tz: str, age: int) -> dict:
+def _duyen(birth_iso: str, gender: str, tz: str, age: int, tu_hoa_phai: str | None = None) -> dict:
     """Đường tình duyên (Tử Vi) — chân dung nửa kia + xu hướng + cách vận hành. Deterministic."""
     try:
         from engine.tu_vi.duyen import chan_dung_nua_kia, duyen_ca_nhan
         from engine.tu_vi.from_birth import cast_la_so_from_birth
         from engine.tu_vi.la_so_input_builder import build_la_so_input
-        ls = cast_la_so_from_birth(birth_datetime_local=birth_iso, timezone=tz, gender=gender)
+        ls = cast_la_so_from_birth(birth_datetime_local=birth_iso, timezone=tz, gender=gender, tu_hoa_phai=tu_hoa_phai)
         lsi = build_la_so_input(ls, gender, birth_year=int(birth_iso[:4]))
         g = "M" if (gender or "nam") in ("nam", "M", "male") else "F"
         nk = chan_dung_nua_kia(lsi)
@@ -291,8 +291,8 @@ def _thieu_gio_sinh(birth: str) -> bool:
     return "T" not in s and ":" not in s
 
 
-def build_chan_dung(person: dict) -> dict:
-    """Chân dung deterministic của 1 person. person cần birth_datetime_local + gender (+ name, timezone).
+def build_chan_dung(person: dict, phai: str | None = None) -> dict:
+    """Chân dung deterministic của 1 person (`phai`: bảng Tứ Hóa khách chọn). person cần birth_datetime_local + gender (+ name, timezone).
     Trả {ok, name, birth, gender, gio_sinh_thieu, canh_bao_gio, cot_cach, menh, noi_tam, ...}."""
     birth = (person or {}).get("birth_datetime_local")
     if not birth:
@@ -322,11 +322,11 @@ def build_chan_dung(person: dict) -> dict:
             "sinh ở tab Hồ sơ để chân dung chính xác."
         ) if gio_thieu else None,
         "cot_cach": cot_cach,
-        "menh": _tu_vi_menh(birth, gender, tz),
+        "menh": _tu_vi_menh(birth, gender, tz, phai),
         "noi_tam": _noi_tam(birth, gender, tz),
         "huong_dan": huong_dan,
         "ha_lac": _ha_lac(birth, gender, tz, age),
-        "duyen": _duyen(birth, gender, tz, age),
+        "duyen": _duyen(birth, gender, tz, age, phai),
         "than_so": _than_so(name, birth),
         "products": BEST_PRODUCTS,
         "paradigm_note": "Chân dung này ĐỌC ĐỒNG DẠNG — phản chiếu cấu trúc của bạn, không phán "

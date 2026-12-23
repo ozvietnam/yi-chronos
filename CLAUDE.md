@@ -414,6 +414,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-23 🎓 "ĐÃ DUYỆT" CHƯA CHẮC DÙNG ĐƯỢC, "ĐÃ LOẠI" CHƯA CHẮC SAI (ADR-0022)**: 21.685 ý đã duyệt đứng ngoài bài luận nghe như kho báu bỏ quên; soát ra chỉ 411 câu đọc riêng mà hiểu và chưa có sẵn. Ngược lại 555 câu Toàn Thư mang dấu loại thì đúng là lời sách. Bài học: (1) dấu duyệt trả lời một câu hỏi, phải biết đó là câu hỏi nào ("câu có trong sách" khác "khách đọc hiểu"); (2) mục lục do tác giả chia là thẻ tốt nhất, hơn thẻ máy gắn; (3) đọc câu trong danh sách chưa đủ, phải đọc nó NGAY TRÊN LÁ khách: lỗi "cặp sao" chỉ lộ ở đó; (4) thêm câu mới có thể đẩy câu cũ khỏi giới hạn, nên đo cả thứ bị mất.
 
+- **2026-12-23 🎓 LUẬT KHÔNG GHI TRANG SÁCH THÌ SAI MÀ KHÔNG AI BIẾT (ADR-0025)**: kê hết phép an sao và 40 cách cục rồi mở từng trang sách: bốn bảng an sai, 14 cách cục đặt sai điều kiện ("ngựa què" lấy sao Tuyệt thay vì Đà La, báo cho nửa số lá). Bài học: (1) phép nào cũng phải có dòng trong sổ, chép phép của SÁCH thành công thức cho máy so, thiếu dòng thì cổng đỏ; (2) một cách báo cho nửa số lá, hay không lá nào, đều là dấu hiệu chép sai điều kiện; (3) gặp điều kiện lạ phải báo lỗi: trả "không khớp" đã làm hai cách im lặng nhiều tháng; (4) khoá của bài lưu sẵn phải gồm mọi thứ bài ấy dựa vào, không thì hai người nhận chung một bài; (5) đổi người xem thì bỏ cả câu trả lời về trễ của người trước.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới

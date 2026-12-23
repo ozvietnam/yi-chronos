@@ -4,6 +4,7 @@
  * Tổng hợp DETERMINISTIC "khách LÀ AI" từ 3 lá số (Bát Tự cốt cách + Tử Vi mệnh + Chiếu Đởm nội
  * tâm) + lịch sử đã hỏi + bệ phóng tới sản phẩm tốt nhất. Đọc đồng dạng — KHÔNG predict.
  */
+import { kemTuHoaPhai, phaiTuHoa } from "../composables/useTuHoaPhai.js";
 import { ref, computed, watch, onMounted } from "vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { sessionToken } from "../stores/authStore.js";
@@ -58,7 +59,8 @@ async function load() {
   if (!hasBirth.value) { cd.value = null; return; }
   loading.value = true; err.value = "";
   try {
-    const r = await fetch(`/api/chan-dung?person_key=${encodeURIComponent(personKey.value)}`,
+    const hoi = new URLSearchParams(kemTuHoaPhai({ person_key: personKey.value }));
+    const r = await fetch(`/api/chan-dung?${hoi}`,
       { headers: authHeaders(), credentials: "include" });
     const d = await r.json();
     if (!r.ok || d.ok === false) { err.value = d.reason || d.detail || `Lỗi ${r.status}`; cd.value = null; }
@@ -76,7 +78,7 @@ async function loadHistory() {
   } catch { history.value = []; }
 }
 
-watch(activePerson, load);
+watch([activePerson, phaiTuHoa], load);
 onMounted(load);
 </script>
 

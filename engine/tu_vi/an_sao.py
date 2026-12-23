@@ -769,13 +769,14 @@ def ham_tri(year_branch: str) -> int:
 
 
 def dai_hao_dao_hoa(year_branch: str) -> int:
-    """Đại Hao (cặp đào hoa) — đối xung Hàm Trì (+6 cung).
+    """Đại Hao theo chi năm, đi cặp với Hàm Trì («Trung Châu» quyển 1, tr. in 80).
 
-    LƯU Ý: Đây là Đại Hao trong cặp đào hoa Hàm Trì-Đại Hao (sách Trung Châu).
-    Khác với "Đại Hao" trong vòng Bác Sĩ/Lộc Tồn (an theo Lộc Tồn).
-    Cả 2 hệ đều có trong Trung Châu, nhưng cặp đào hoa dùng cho luận Phu Thê.
+    但用年支去對沖，陰陽移位過一宮，陽順陰逆移其位: từ cung đối của chi năm, năm dương tới một cung, năm âm lùi một cung.
+    Khác «Đại Hao» trong vòng Bác Sĩ (an theo Lộc Tồn). Bản trước 2026-12-23 lấy cung đối của Hàm Trì: không sách
+    nào dạy vậy, và hai sao ấy sẽ không bao giờ cùng cung dù chính sách luận cảnh chúng cùng cung.
     """
-    return _fix(ham_tri(year_branch) + 6)
+    yb = B[year_branch]
+    return _fix(yb + 6 + (1 if yb % 2 == 0 else -1))
 
 
 def thien_dieu(lunar_month: int) -> int:

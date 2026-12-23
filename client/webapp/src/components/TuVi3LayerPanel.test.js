@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createApp, h } from 'vue'
+import { createApp, h, nextTick, reactive } from 'vue'
 import TuVi3LayerPanel from './TuVi3LayerPanel.vue'
+import { phaiTuHoa } from '../composables/useTuHoaPhai.js'
 
 // Lỗi chỉ lộ ra khi mở trang thật (23/12): khách nữ bị gọi là "anh", tên cung hiện nguyên mã máy, và một câu trả lời lỗi
 // của góc nhìn Thiên Lương làm cả trang ngừng vẽ.
@@ -50,5 +51,63 @@ describe('TuVi3LayerPanel', () => {
     expect(w.chu()).toContain('Toàn Thư, trang 35')
     expect(w.chu()).not.toMatch(/HUNG|CÁT/)
     expect(w.chu('.cc-summary')).not.toContain('Tử Vi cư Ngọ')
+  })
+
+  // 23/12: đổi người xem mà bài "Đào sâu" của người trước còn nằm lại; bài đang tải dở về trễ cũng rơi vào trang người sau.
+  it('đổi người thì quên hết bài của người trước, kể cả bài về trễ', async () => {
+    let thaTre
+    const tra = (x) => new Response(JSON.stringify(x), { status: 200 })
+    vi.stubGlobal('fetch', vi.fn(async (u, o) => {
+      const url = String(u), b = o?.body ? JSON.parse(o.body) : {}
+      if (url.includes('from-birth')) return tra(KQ)
+      if (url.endsWith('/narrative')) {
+        if (b.birth_datetime_local.startsWith('1975')) return new Promise((r) => { thaTre = () => r(tra({ narrative: 'BÀI CỦA NGƯỜI MỘT' })) })
+        return tra({ narrative: 'BÀI CỦA NGƯỜI HAI' })
+      }
+      return new Response('{}', { status: 422 })
+    }))
+    const p = reactive({ birthDatetimeLocal: '1975-11-02T14:30', gender: 'nam' })
+    const el = document.createElement('div'); const app = createApp({ render: () => h(TuVi3LayerPanel, { ...p }) }); app.mount(el); dang.push(app)
+    await vi.waitFor(() => { if (!thaTre) throw new Error('chưa gọi') })
+    p.birthDatetimeLocal = '1990-01-05T08:00'
+    await vi.waitFor(() => expect(el.textContent).toContain('BÀI CỦA NGƯỜI HAI'))
+    thaTre(); await new Promise((r) => setTimeout(r, 20)); await nextTick()
+    expect(el.textContent).toContain('BÀI CỦA NGƯỜI HAI')
+    expect(el.textContent).not.toContain('BÀI CỦA NGƯỜI MỘT')
+  })
+
+  it('đổi bảng Tứ Hóa thì đọc lại, gửi kèm phái đã chọn cho mọi bài', async () => {
+    const goi = []
+    vi.stubGlobal('fetch', vi.fn(async (u, o) => { goi.push([String(u), o?.body ? JSON.parse(o.body) : null]); return new Response(JSON.stringify(String(u).includes('from-birth') ? KQ : { narrative: 'BÀI RIÊNG' }), { status: 200 }) }))
+    const el = document.createElement('div'); const app = createApp({ render: () => h(TuVi3LayerPanel, { birthDatetimeLocal: '1990-08-14T10:30', gender: 'nam' }) }); app.mount(el); dang.push(app)
+    try {
+      await vi.waitFor(() => expect(el.textContent).toContain('BÀI RIÊNG'))
+      expect(goi.some(([, b]) => b && 'tu_hoa_phai' in b)).toBe(false)
+      goi.length = 0; phaiTuHoa.value = 'trung_chau'
+      await vi.waitFor(() => expect(goi.some(([u]) => u.endsWith('/narrative'))).toBe(true))
+      const co = goi.filter(([, b]) => b?.birth_datetime_local)
+      expect(co.length).toBeGreaterThan(1)
+      expect(co.every(([, b]) => b.tu_hoa_phai === 'trung_chau')).toBe(true)
+    } finally { phaiTuHoa.value = 'mac_dinh' }
+  })
+
+  it('đang đào sâu mà sang chủ đề khác: bài đào sâu về trễ không hiện dưới tên chủ đề mới', async () => {
+    let thaTre
+    const tra = (x) => new Response(JSON.stringify(x), { status: 200 })
+    vi.stubGlobal('fetch', vi.fn(async (u, o) => {
+      const url = String(u), b = o?.body ? JSON.parse(o.body) : null
+      if (url.includes('from-birth')) return tra(KQ)
+      if (!b) return tra({ chu_de: [{ slug: 'a', ten: 'Mục Một' }, { slug: 'b', ten: 'Mục Hai' }] })
+      if (url.endsWith('chu-de-sau')) return new Promise((r) => { thaTre = () => r(tra({ narrative: 'ĐÀO SÂU MỤC MỘT' })) })
+      if (b.chu_de) return tra({ narrative: b.chu_de === 'a' ? 'BÀI MỤC MỘT' : 'BÀI MỤC HAI' })
+      return new Response('{}', { status: 422 })
+    }))
+    const el = document.createElement('div'); const app = createApp({ render: () => h(TuVi3LayerPanel, { birthDatetimeLocal: '1975-11-02T14:30', gender: 'nam' }) }); app.mount(el); dang.push(app)
+    const nut = (t) => vi.waitFor(() => { const n = [...el.querySelectorAll('button')].find((x) => x.textContent.includes(t) && !x.disabled); if (!n) throw new Error(t); n.click() })
+    await nut('Mục Một'); await vi.waitFor(() => expect(el.textContent).toContain('BÀI MỤC MỘT'))
+    await nut('Đào sâu'); await vi.waitFor(() => { if (!thaTre) throw new Error('chưa gọi') })
+    await nut('Mục Hai'); await vi.waitFor(() => expect(el.textContent).toContain('BÀI MỤC HAI'))
+    thaTre(); await new Promise((r) => setTimeout(r, 20)); await nextTick()
+    expect(el.textContent).not.toContain('ĐÀO SÂU MỤC MỘT')
   })
 })
