@@ -9,12 +9,19 @@
   Tailscale vẫn hết phiên). Kiểm trên trang thật: ba ngày sinh khác nhau ra ba danh sách cách cục khác nhau; khách không đăng nhập nhận 401.
 - **Kho máy chủ:** đã áp hai gói (điều văn Thiết Bản, Toàn Thư quyển 1); dấu vân khớp bản diễn tập; 58.487 ý đã duyệt không đổi. Sao lưu:
   `/opt/yi-chronos/data/yi_wiki/wiki.sqlite3.bak-20261223-thietban-toanthu`.
-- **Nhánh mở:** `fix/tu-vi-phep-an-theo-quyen-2` (ADR-0016, cổng 198 tệp), **chờ CEO cho gộp**. Đổi cung của mọi bài vận tháng đã đọc; đổi lá số
+- **PR #98, #100: CEO duyệt gộp 23/12** ("dong y"). #98 (ADR-0016, cổng 198 tệp) đổi cung của mọi bài vận tháng đã đọc; đổi lá số
   của người sinh từ ngày 16 trở đi trong tháng nhuận; sao Giải Thần đổi chỗ ở phần lớn lá.
 - **Kho máy dev** có thêm lô `toan_thu_han_q2-20261223` (62 trang quyển 2, thay chữ 20 trang quyển 1). Lùi lại: `--khoi-phuc`. Gói mang lên máy chủ:
-  `data/yi_publishing/dich_lai/tuvidauso-zh/goi_toan_thu_han_q2.json`, áp sau gói quyển 1.
+  `data/yi_publishing/dich_lai/tuvidauso-zh/goi_toan_thu_han_q2.json`, áp sau gói quyển 1, **chưa áp, chờ CEO**.
 - **Đọc gì trước khi làm tiếp:** [nhật ký quyển 2](design/tu-vi-toan-thu-quyen-2-tu-chu-han.md) mục 2 (can năm sinh) và mục 6 (bản in thứ hai).
 - **Việc kế:** quyển 3 (trang tệp 143 trở đi); so bản in thứ hai trước khi nhờ người soát.
+
+## Phiên 2026-12-23 (trưa): bài khách trả tiền không bao giờ là bài mẫu — ADR-0018
+- **PR #95, #96, #97 đã gộp và lên máy chủ** (`949b979d`, đẩy tay); hai gói dữ liệu (điều văn Thiết Bản, Toàn Thư quyển 1) đã áp vào kho máy chủ.
+- **PR #100:** một chuỗi gọi máy viết chung `engine/ai/goi_chuoi.py`. Lỗi đã chạy trên máy chủ cho tới bản này: khóa DeepSeek
+  chết nên luận cung và vận hạn trả bài "[MOCK]"; bài đọc sâu 99 xu báo lỗi với mọi khách. Chưa khách nào bị tính tiền cho bài mẫu.
+- **Chỉ CEO làm được:** dán khóa DeepSeek hoặc Gemini mới ở ⚙️. Máy chủ hiện chỉ có MiniMax sống.
+- **Còn yếu:** MiniMax tự chế câu phú nghe như cổ văn mà vô nghĩa trong bài đọc sâu; nên thay bằng câu sách thật (chờ CEO).
 
 ## Phiên 2026-12-23: Toàn Thư quyển 1 từ chữ Hán, cách cục theo sách — ADR-0015 (đã gộp PR #97, 23/12)
 - **Mã:** `engine/tu_vi/cach_cuc_sach.py`, `data/tu_vi/cach_cuc_toan_thu.json`; bài lưu gắn dấu ngày sinh (`engine/tu_vi/analyzer.py`,

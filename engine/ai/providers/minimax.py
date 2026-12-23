@@ -54,6 +54,10 @@ def _resolve_endpoint(api_key: str, override: str | None = None) -> str:
     return _ENDPOINT_GENERAL
 
 
+# Giây. Bài đọc sâu có lúc mất 95 giây (đo 2026-12-23), hạn 120 cũ quá sát.
+HAN_CHO = 200.0
+
+
 class MiniMaxProvider(LLMProvider):
     """MiniMax (Hailuo) LLM provider — supports Coding Plan + General API."""
 
@@ -75,7 +79,9 @@ class MiniMaxProvider(LLMProvider):
     # max_tokens quá thấp, toàn bộ ngân sách token bị think ăn → answer bị cắt →
     # content rỗng sau khi strip (bug 2026-06-18: quiz/council trả rỗng vì
     # max_tokens=1500-2000). Sàn token cho reasoning model để answer luôn kịp ra.
-    _REASONING_MIN_TOKENS = 4000
+    # 4000 vẫn thiếu: bài đọc sâu cần 9.023 (đo trên máy chủ 2026-12-23, 46 giây) → bài rỗng, khách nhận lỗi. Đây là trần
+    # chứ không phải đích, bài ngắn vẫn dừng sớm.
+    _REASONING_MIN_TOKENS = 16000
 
     def __init__(self, api_key: str | None = None, endpoint: str | None = None):
         self._api_key = api_key or os.environ.get("MINIMAX_API_KEY", "")
@@ -147,7 +153,7 @@ class MiniMaxProvider(LLMProvider):
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=120.0) as r:
+            with urllib.request.urlopen(req, timeout=HAN_CHO) as r:
                 raw = json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             body_err = e.read().decode("utf-8", errors="replace")

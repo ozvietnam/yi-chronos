@@ -66,7 +66,7 @@ def test_first_configured_falls_back_to_mock():
 
 def test_agent_provider_prefers_minimax_when_reasoning(monkeypatch):
     """Council premium (prefer_reasoning=True) → MiniMax-M3 chủ lực ở đầu chuỗi.
-    Đường nhanh đồng bộ (False) KHÔNG dùng minimax (M3 ~45s sẽ phá UX 'trả ngay').
+    Đường nhanh đồng bộ (False) ưu tiên DeepSeek; MiniMax chỉ là đường lùi cuối (bản highspeed, do sage_model chọn).
     Network-free: chỉ kiểm tra logic chọn provider."""
     from engine.ai.council import _get_agent_provider
     from engine.ai.registry import get_registry
@@ -76,11 +76,12 @@ def test_agent_provider_prefers_minimax_when_reasoning(monkeypatch):
     reg = get_registry()
     monkeypatch.setattr(reg.get("minimax"), "_api_key", "test-minimax-key")
     # Test chạy trước có thể đã đánh dấu minimax "unhealthy" trên singleton dùng chung.
-    monkeypatch.setattr(reg, "_unhealthy", reg._unhealthy - {"minimax"})
+    monkeypatch.setattr(reg.get("deepseek"), "_api_key", "test-deepseek-key")
+    monkeypatch.setattr(reg, "_unhealthy", set())
     p_reason, _ = _get_agent_provider("tu_vi", prefer_reasoning=True)
     assert p_reason.name == "minimax"
     p_quick, _ = _get_agent_provider("tu_vi", prefer_reasoning=False)
-    assert p_quick.name != "minimax"
+    assert p_quick.name == "deepseek"
 
 
 # ─── Prompt store ─────────────────────────────────────────────────────────────

@@ -24,6 +24,9 @@ import time
 from pathlib import Path
 from typing import Optional
 
+from engine.ai.goi_chuoi import boc_json, goi_chuoi
+from engine.ai.providers import ProviderError
+
 # Branch info Việt thuần (mirror frontend BRANCH_INFO)
 BRANCH_INFO = {
     "Tý":   {"conGiap": "Chuột",  "gio": "23h00–01h00 (nửa đêm)",  "phuongVi": "Bắc",         "ngu_hanh": "Thủy", "am_duong": "Dương", "y_nghia": "Khởi đầu chu kỳ. Hạt giống ngủ chờ nảy mầm."},
@@ -263,77 +266,15 @@ Schema bắt buộc:
   "loi_khuyen": "..."
 }}"""
 
-    # Provider chain
-    from engine.ai.registry import get_registry
-    registry = get_registry()
-    provider_chain = ["deepseek", "anthropic", "gemini", "openrouter", "minimax"]
-    candidate_providers = []
-    for name in provider_chain:
-        try:
-            p = registry.get(name)
-            if p and p.is_configured and not registry.is_unhealthy(name):
-                candidate_providers.append(p)
-        except Exception:
-            pass
-    if not candidate_providers:
-        return {"status": "error", "message": "No LLM provider configured"}
-
-    resp = None
-    last_err = None
-    tried = []
-    for cand in candidate_providers:
-        tried.append(cand.name)
-        try:
-            resp = cand.chat(
-                messages=[
-                    {"role": "system", "content": SYSTEM_PROMPT},
-                    {"role": "user", "content": user_prompt},
-                ],
-                temperature=0.5,
-                max_tokens=8000,
-            )
-            provider_used = cand
-            break
-        except Exception as e:
-            err_str = str(e)
-            last_err = f"{cand.name}: {err_str[:200]}"
-            if any(sig in err_str for sig in ["401", "403", "1113", "invalid", "Authentication", "balance", "quota"]):
-                registry.mark_unhealthy(cand.name, err_str[:100])
-            continue
-    if resp is None:
-        return {"status": "error", "message": f"All providers failed. Tried: {tried}. Last: {last_err}"}
-
-    content = resp.content if hasattr(resp, "content") else str(resp)
-    # Strip markdown fences
-    if "```" in content:
-        m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", content, re.DOTALL)
-        if m:
-            content = m.group(1)
-        else:
-            content = "\n".join(l for l in content.split("\n") if not l.strip().startswith("```"))
-
-    luan_cung = None
     try:
-        luan_cung = json.loads(content)
-    except Exception:
-        try:
-            start = content.find("{")
-            end = content.rfind("}")
-            if start >= 0 and end > start:
-                luan_cung = json.loads(content[start:end + 1])
-        except Exception:
-            pass
-    if luan_cung is None:
-        # Last-ditch: smart-quote cleanup
-        cleaned = content.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'")
-        cleaned = re.sub(r",(\s*[}\]])", r"\1", cleaned)
-        try:
-            start = cleaned.find("{")
-            end = cleaned.rfind("}")
-            if start >= 0 and end > start:
-                luan_cung = json.loads(cleaned[start:end + 1])
-        except Exception:
-            luan_cung = {"ban_chat_cung": content, "_parse_error": True}
+        resp = goi_chuoi([{"role": "system", "content": SYSTEM_PROMPT},
+                          {"role": "user", "content": user_prompt}],
+                         temperature=0.5, max_tokens=8000)
+    except ProviderError as e:  # mọi nhà hỏng hoặc trả rỗng → báo lỗi, KHÔNG thu xu
+        return {"status": "error", "message": str(e)}
+
+    content = resp.content
+    luan_cung = boc_json(content) or {"ban_chat_cung": content, "_parse_error": True}
 
     prompt_tokens = getattr(resp, "prompt_tokens", 0) or 0
     completion_tokens = getattr(resp, "completion_tokens", 0) or 0
@@ -346,7 +287,7 @@ Schema bắt buộc:
         "branch": branch,
         "menh_branch": cdk_chart.get("menh_branch"),
         "generated_at": int(time.time()),
-        "provider": provider_used.name,
+        "provider": resp.provider,
         "model": "v4_pro",
         "cost_usd": round(cost, 6),
         "tokens": {"prompt": prompt_tokens, "completion": completion_tokens},
@@ -492,73 +433,18 @@ Viết luận giải cho 6 cung trên — output JSON 6 keys chính xác:
 
 Tổng độ dài batch này khoảng 8000-12000 chars Việt cho 6 cung × 3 sections."""
 
-    from engine.ai.registry import get_registry
-    registry = get_registry()
-    chain = ["deepseek", "anthropic", "gemini", "openrouter", "minimax"]
-    candidates = []
-    for n in chain:
-        try:
-            p = registry.get(n)
-            if p and p.is_configured and not registry.is_unhealthy(n):
-                candidates.append(p)
-        except Exception:
-            pass
-    if not candidates:
-        return {"_error": "No provider configured"}
-
-    resp = None
-    last_err = None
-    provider_used = None
-    for cand in candidates:
-        try:
-            resp = cand.chat(
-                messages=[
-                    {"role": "system", "content": SYSTEM_PROMPT_BULK},
-                    {"role": "user", "content": user_prompt},
-                ],
-                temperature=0.5,
-                max_tokens=12000,
-            )
-            provider_used = cand
-            break
-        except Exception as e:
-            err_str = str(e)
-            last_err = f"{cand.name}: {err_str[:200]}"
-            if any(sig in err_str for sig in ["401", "403", "1113", "invalid", "Authentication", "balance", "quota"]):
-                registry.mark_unhealthy(cand.name, err_str[:100])
-            continue
-    if resp is None:
-        return {"_error": last_err or "All providers failed"}
-
-    content = resp.content if hasattr(resp, "content") else str(resp)
-    if "```" in content:
-        m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", content, re.DOTALL)
-        if m:
-            content = m.group(1)
-        else:
-            content = "\n".join(l for l in content.split("\n") if not l.strip().startswith("```"))
-    parsed = None
     try:
-        parsed = json.loads(content)
-    except Exception:
-        try:
-            start = content.find("{"); end = content.rfind("}")
-            if start >= 0 and end > start:
-                parsed = json.loads(content[start:end + 1])
-        except Exception:
-            pass
-    if parsed is None:
-        cleaned = content.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'")
-        cleaned = re.sub(r",(\s*[}\]])", r"\1", cleaned)
-        try:
-            start = cleaned.find("{"); end = cleaned.rfind("}")
-            if start >= 0 and end > start:
-                parsed = json.loads(cleaned[start:end + 1])
-        except Exception:
-            parsed = {"_parse_error": True, "_raw": content}
+        resp = goi_chuoi([{"role": "system", "content": SYSTEM_PROMPT_BULK},
+                          {"role": "user", "content": user_prompt}],
+                         temperature=0.5, max_tokens=12000)
+    except ProviderError as e:  # mọi nhà hỏng hoặc trả rỗng → báo lỗi, KHÔNG thu xu
+        return {"_error": str(e)}
+
+    content = resp.content
+    parsed = boc_json(content) or {"_parse_error": True, "_raw": content}
 
     return {
-        "_provider": provider_used.name if provider_used else None,
+        "_provider": resp.provider,
         "_prompt_tokens": getattr(resp, "prompt_tokens", 0) or 0,
         "_completion_tokens": getattr(resp, "completion_tokens", 0) or 0,
         "_branches": batch_branches,
@@ -907,70 +793,15 @@ QUAN TRỌNG:
 - Dùng "có xu hướng", "thường", "mỗ niên" — KHÔNG predict cứng.
 - Tổng 4500-6500 chars Việt cho 6 sections."""
 
-    from engine.ai.registry import get_registry
-    registry = get_registry()
-    chain = ["deepseek", "anthropic", "gemini", "openrouter", "minimax"]
-    candidates = []
-    for n in chain:
-        try:
-            p = registry.get(n)
-            if p and p.is_configured and not registry.is_unhealthy(n):
-                candidates.append(p)
-        except Exception:
-            pass
-    if not candidates:
-        return {"status": "error", "message": "No LLM provider configured"}
-
-    resp = None
-    last_err = None
-    provider_used = None
-    for cand in candidates:
-        try:
-            resp = cand.chat(
-                messages=[
-                    {"role": "system", "content": SYSTEM_PROMPT_TONG_DOAN},
-                    {"role": "user", "content": user_prompt},
-                ],
-                temperature=0.55,
-                max_tokens=12000,
-            )
-            provider_used = cand
-            break
-        except Exception as e:
-            err_str = str(e)
-            last_err = f"{cand.name}: {err_str[:200]}"
-            if any(sig in err_str for sig in ["401", "403", "1113", "invalid", "Authentication", "balance", "quota"]):
-                registry.mark_unhealthy(cand.name, err_str[:100])
-            continue
-    if resp is None:
-        return {"status": "error", "message": f"All providers failed: {last_err}"}
-
-    content = resp.content if hasattr(resp, "content") else str(resp)
-    if "```" in content:
-        m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", content, re.DOTALL)
-        if m:
-            content = m.group(1)
-        else:
-            content = "\n".join(l for l in content.split("\n") if not l.strip().startswith("```"))
-    parsed = None
     try:
-        parsed = json.loads(content)
-    except Exception:
-        try:
-            start = content.find("{"); end = content.rfind("}")
-            if start >= 0 and end > start:
-                parsed = json.loads(content[start:end + 1])
-        except Exception:
-            pass
-    if parsed is None:
-        cleaned = content.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'")
-        cleaned = re.sub(r",(\s*[}\]])", r"\1", cleaned)
-        try:
-            start = cleaned.find("{"); end = cleaned.rfind("}")
-            if start >= 0 and end > start:
-                parsed = json.loads(cleaned[start:end + 1])
-        except Exception:
-            parsed = {"tong_quan_cuoc_doi": content, "_parse_error": True}
+        resp = goi_chuoi([{"role": "system", "content": SYSTEM_PROMPT_TONG_DOAN},
+                          {"role": "user", "content": user_prompt}],
+                         temperature=0.55, max_tokens=12000)
+    except ProviderError as e:  # mọi nhà hỏng hoặc trả rỗng → báo lỗi, KHÔNG thu xu
+        return {"status": "error", "message": str(e)}
+
+    content = resp.content
+    parsed = boc_json(content) or {"tong_quan_cuoc_doi": content, "_parse_error": True}
 
     prompt_tokens = getattr(resp, "prompt_tokens", 0) or 0
     completion_tokens = getattr(resp, "completion_tokens", 0) or 0
@@ -982,7 +813,7 @@ QUAN TRỌNG:
         "person_name": person.name,
         "menh_branch": cdk_chart.get("menh_branch"),
         "generated_at": int(time.time()),
-        "provider": provider_used.name,
+        "provider": resp.provider,
         "model": "v4_pro_synthesis",
         "cost_usd": round(cost, 6),
         "tokens": {"prompt": prompt_tokens, "completion": completion_tokens},
@@ -1185,77 +1016,15 @@ QUAN TRỌNG:
 - Dùng "mỗ" pattern khi nói tương lai
 - KHÔNG predict cứng năm cụ thể"""
 
-    from engine.ai.registry import get_registry
-    registry = get_registry()
-    chain = ["deepseek", "anthropic", "gemini", "openrouter", "minimax"]
-    candidates = []
-    for n in chain:
-        try:
-            p = registry.get(n)
-            if p and p.is_configured and not registry.is_unhealthy(n):
-                candidates.append(p)
-        except Exception:
-            pass
-    if not candidates:
-        return {"status": "error", "message": "No LLM provider configured"}
-
-    resp = None
-    last_err = None
-    provider_used = None
-    # Retry up to 3 times
-    for attempt in range(3):
-        for cand in candidates:
-            if registry.is_unhealthy(cand.name):
-                continue
-            try:
-                resp = cand.chat(
-                    messages=[
-                        {"role": "system", "content": SYSTEM_PROMPT_DAI_HAN},
-                        {"role": "user", "content": user_prompt},
-                    ],
-                    temperature=0.5,
-                    max_tokens=16000,
-                )
-                provider_used = cand
-                break
-            except Exception as e:
-                err_str = str(e)
-                last_err = f"{cand.name}: {err_str[:200]}"
-                if any(sig in err_str for sig in ["401", "403", "1113", "invalid", "Authentication", "balance", "quota"]):
-                    registry.mark_unhealthy(cand.name, err_str[:100])
-                continue
-        if resp is not None:
-            break
-        import time as _t; _t.sleep(2)
-    if resp is None:
-        return {"status": "error", "message": f"All providers failed: {last_err}"}
-
-    content = resp.content if hasattr(resp, "content") else str(resp)
-    if "```" in content:
-        m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", content, re.DOTALL)
-        if m:
-            content = m.group(1)
-        else:
-            content = "\n".join(l for l in content.split("\n") if not l.strip().startswith("```"))
-    parsed = None
     try:
-        parsed = json.loads(content)
-    except Exception:
-        try:
-            start = content.find("{"); end = content.rfind("}")
-            if start >= 0 and end > start:
-                parsed = json.loads(content[start:end + 1])
-        except Exception:
-            pass
-    if parsed is None:
-        cleaned = content.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'")
-        cleaned = re.sub(r",(\s*[}\]])", r"\1", cleaned)
-        try:
-            start = cleaned.find("{"); end = cleaned.rfind("}")
-            if start >= 0 and end > start:
-                parsed = json.loads(cleaned[start:end + 1])
-        except Exception:
-            parsed = {"_parse_error": True, "_raw": content}
+        resp = goi_chuoi([{"role": "system", "content": SYSTEM_PROMPT_DAI_HAN},
+                          {"role": "user", "content": user_prompt}],
+                         temperature=0.5, max_tokens=16000)
+    except ProviderError as e:  # mọi nhà hỏng hoặc trả rỗng → báo lỗi, KHÔNG thu xu
+        return {"status": "error", "message": str(e)}
+
+    content = resp.content
+    parsed = boc_json(content) or {"_parse_error": True, "_raw": content}
 
     prompt_tokens = getattr(resp, "prompt_tokens", 0) or 0
     completion_tokens = getattr(resp, "completion_tokens", 0) or 0
@@ -1268,7 +1037,7 @@ QUAN TRỌNG:
         "menh_branch": cdk_chart.get("menh_branch"),
         "dai_han_cycles": cdk_chart.get("dai_han_cycles", []),
         "generated_at": int(time.time()),
-        "provider": provider_used.name,
+        "provider": resp.provider,
         "model": "v4_pro_dai_han",
         "cost_usd": round(cost, 6),
         "tokens": {"prompt": prompt_tokens, "completion": completion_tokens},
@@ -1477,76 +1246,15 @@ QUAN TRỌNG:
 - Dùng "có xu hướng", "cần chú ý" — KHÔNG predict cứng tháng/sự kiện
 - Liên kết với Đại Hạn đang ở (kết hợp lớp BIẾN)"""
 
-    from engine.ai.registry import get_registry
-    registry = get_registry()
-    chain = ["deepseek", "anthropic", "gemini", "openrouter", "minimax"]
-    candidates = []
-    for n in chain:
-        try:
-            p = registry.get(n)
-            if p and p.is_configured and not registry.is_unhealthy(n):
-                candidates.append(p)
-        except Exception:
-            pass
-    if not candidates:
-        return {"status": "error", "message": "No LLM provider configured"}
-
-    resp = None
-    last_err = None
-    provider_used = None
-    for attempt in range(3):
-        for cand in candidates:
-            if registry.is_unhealthy(cand.name):
-                continue
-            try:
-                resp = cand.chat(
-                    messages=[
-                        {"role": "system", "content": SYSTEM_PROMPT_LUU_NIEN},
-                        {"role": "user", "content": user_prompt},
-                    ],
-                    temperature=0.5,
-                    max_tokens=16000,
-                )
-                provider_used = cand
-                break
-            except Exception as e:
-                err_str = str(e)
-                last_err = f"{cand.name}: {err_str[:200]}"
-                if any(sig in err_str for sig in ["401", "403", "1113", "invalid", "Authentication", "balance", "quota"]):
-                    registry.mark_unhealthy(cand.name, err_str[:100])
-                continue
-        if resp is not None:
-            break
-        import time as _t; _t.sleep(2)
-    if resp is None:
-        return {"status": "error", "message": f"All providers failed: {last_err}"}
-
-    content = resp.content if hasattr(resp, "content") else str(resp)
-    if "```" in content:
-        m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", content, re.DOTALL)
-        if m:
-            content = m.group(1)
-        else:
-            content = "\n".join(l for l in content.split("\n") if not l.strip().startswith("```"))
-    parsed = None
     try:
-        parsed = json.loads(content)
-    except Exception:
-        try:
-            start = content.find("{"); end = content.rfind("}")
-            if start >= 0 and end > start:
-                parsed = json.loads(content[start:end + 1])
-        except Exception:
-            pass
-    if parsed is None:
-        cleaned = content.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'")
-        cleaned = re.sub(r",(\s*[}\]])", r"\1", cleaned)
-        try:
-            start = cleaned.find("{"); end = cleaned.rfind("}")
-            if start >= 0 and end > start:
-                parsed = json.loads(cleaned[start:end + 1])
-        except Exception:
-            parsed = {"_parse_error": True, "_raw": content}
+        resp = goi_chuoi([{"role": "system", "content": SYSTEM_PROMPT_LUU_NIEN},
+                          {"role": "user", "content": user_prompt}],
+                         temperature=0.5, max_tokens=16000)
+    except ProviderError as e:  # mọi nhà hỏng hoặc trả rỗng → báo lỗi, KHÔNG thu xu
+        return {"status": "error", "message": str(e)}
+
+    content = resp.content
+    parsed = boc_json(content) or {"_parse_error": True, "_raw": content}
 
     prompt_tokens = getattr(resp, "prompt_tokens", 0) or 0
     completion_tokens = getattr(resp, "completion_tokens", 0) or 0
@@ -1559,7 +1267,7 @@ QUAN TRỌNG:
         "menh_branch": cdk_chart.get("menh_branch"),
         "years": years,  # raw years meta
         "generated_at": int(time.time()),
-        "provider": provider_used.name,
+        "provider": resp.provider,
         "model": "v4_pro_luu_nien",
         "cost_usd": round(cost, 6),
         "tokens": {"prompt": prompt_tokens, "completion": completion_tokens},

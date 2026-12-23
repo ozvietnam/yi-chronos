@@ -68,8 +68,8 @@
         cho mọi người
   - [x] Vá bài phê mệnh ở chỗ lưu chung hiện cho tài khoản khác và khách (đã lên máy chủ 23/12)
   - [x] Quyển 2 (62 trang): dịch, hai lượt soát, đối chiếu bản in thứ hai (101 chỗ dị bản); nạp và tách ý trên máy phát triển
-  - [ ] Phép an soát theo quyển 2 ([ADR-0016](decisions/0016-tu-vi-phep-an-theo-toan-thu-quyen-2.md)): Đẩu Quân, vận tháng, tháng nhuận, Giải
-        Thần. Nhánh `fix/tu-vi-phep-an-theo-quyen-2`, **chờ CEO cho gộp** (đổi cung của vận tháng đã đọc)
+  - [x] Phép an soát theo quyển 2 ([ADR-0016](decisions/0016-tu-vi-phep-an-theo-toan-thu-quyen-2.md)): Đẩu Quân, vận tháng, tháng nhuận, Giải
+        Thần. PR #98, CEO duyệt gộp 23/12 (đổi cung của vận tháng đã đọc)
   - [ ] Nói "vì sao" cho câu "người năm X ở cung Y": phần lớn do Lộc Tồn, Kình Dương của can năm chiếu tới (nhật ký quyển 2 mục 2)
   - [ ] Lời dẫn về Hóa Kỵ xét thêm độ sáng của sao mang Kỵ (nhật ký quyển 2 mục 4)
   - [ ] Quyển 3, 4 (trang tệp 143 trở đi)

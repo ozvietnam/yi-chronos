@@ -114,7 +114,9 @@ def _generate(person: dict, user_id: int) -> dict:
         gender=person["gender"], timezone=person.get("timezone", "Asia/Ho_Chi_Minh"),
         user_id=user_id,
     )
-    return TuViAnalyzer(pp).phe_menh()
+    # force: tới đây là đã quyết viết mới (và đã trừ xu). Không ép thì analyzer trả bài nó lưu từ lần trước, khách bấm "luận
+    # lại" mất 99 xu mà nhận nguyên bài cũ (đo trên máy chủ 2026-12-23: xong trong 0 giây, bài giống từng chữ).
+    return TuViAnalyzer(pp, force=True).phe_menh()
 
 
 def precheck(firebase_uid: str = "", person_key: str = "self", *,
