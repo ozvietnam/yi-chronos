@@ -2,9 +2,13 @@
 
 Convention:
 - Each yang line = 9 years, each yin line = 6 years.
-- Walk starts at line 1 of Tiên thiên at age 1.
-- After line 6 of Tiên thiên, continue to line 1 of Hậu thiên through line 6.
-- Total span typically 84-90 years depending on hexagram parity composition.
+- Walk starts at the NGUYÊN ĐƯỜNG line of Tiên thiên at age 1, goes up; after line 6 it wraps to line 1
+  until all six lines are used, then does the same on Hậu thiên from ITS nguyên đường.
+  Nguồn: Xuân Cang «Bát Tự Hà Lạc và Quỹ Đạo Đời Người» tr.39 (mục b, c) và tr.41; Hoàng Tuấn
+  «Kinh Dịch và Hệ Nhị Phân» tr.531 (mục 13), tr.583–584 (ví dụ trọn mười hai chặng: quẻ Hoán sang
+  quẻ Tốn). Số trang là trang tệp quét.
+  Trước 2026-12-23 máy khởi từ hào 1: tuổi của mọi chặng sai, trừ khi nguyên đường đúng là hào 1.
+- Total span depends on hexagram parity composition (72 to 108 years).
 - The nguyên đường line of each hexagram is the dominant/key decade.
 """
 
@@ -66,13 +70,9 @@ def build_trajectory(
         current_age += years
 
     stage = 1
-    # Tiên thiên: line 1 → line 6
-    for line in range(1, 7):
-        _add(stage, "tien", tien_binary, line, nguyen_duong_tien)
-        stage += 1
-    # Hậu thiên: line 1 → line 6
-    for line in range(1, 7):
-        _add(stage, "hau", hau_binary, line, nguyen_duong_hau)
-        stage += 1
+    for ten, nhi_phan, nd in (("tien", tien_binary, nguyen_duong_tien), ("hau", hau_binary, nguyen_duong_hau)):
+        for buoc in range(6):
+            _add(stage, ten, nhi_phan, (nd - 1 + buoc) % 6 + 1, nd)
+            stage += 1
 
     return out

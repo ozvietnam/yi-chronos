@@ -1,6 +1,6 @@
 <script setup>
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { Activity, Database, RotateCcw, Send, ShieldCheck } from "lucide-vue-next";
+import { House, RotateCcw } from "lucide-vue-next";
 import SchoolIcon from "./components/SchoolIcon.vue";
 import NavDropdown from "./components/NavDropdown.vue";
 import UserBadge from "./components/UserBadge.vue";
@@ -11,7 +11,10 @@ const AdminPanel = defineAsyncComponent(() => import("./components/AdminPanel.vu
 const HermesAdminPanel = defineAsyncComponent(() => import("./components/HermesAdminPanel.vue"));
 const MyPublicationsPanel = defineAsyncComponent(() => import("./components/MyPublicationsPanel.vue"));
 import WikiPopup from "./components/WikiPopup.vue";
-import { isOwner } from "./stores/authStore.js";
+import { authReady, isAuthenticated, isOwner } from "./stores/authStore.js";
+import { ghiBuoc } from "./lib/buoc.js";
+import TrangChu from "./components/TrangChu.vue";
+import MoiDangKy from "./components/MoiDangKy.vue";
 import { activePerson, activeBirthDatetime, personLabel } from "./stores/userDataStore.js";
 import ReadingControls from "./components/ReadingControls.vue";
 import { useReadingPrefs } from "./composables/useReadingPrefs.js";
@@ -62,7 +65,6 @@ const LexiconPanel = defineAsyncComponent(() => import("./components/LexiconPane
 const SettingsPanel = defineAsyncComponent(() => import("./components/SettingsPanel.vue"));
 const ResearchPanel = defineAsyncComponent(() => import("./components/ResearchPanel.vue"));
 const MasterView = defineAsyncComponent(() => import("./components/wiki/MasterView.vue"));
-import QuickTasksPanel from "./components/QuickTasksPanel.vue";
 const MaiHoaCastPanel = defineAsyncComponent(() => import("./components/wiki/MaiHoaCastPanel.vue"));
 const KinhDichBrowser = defineAsyncComponent(() => import("./components/wiki/KinhDichBrowser.vue"));
 const KinhDichGraph = defineAsyncComponent(() => import("./components/wiki/KinhDichGraph.vue"));
@@ -94,6 +96,7 @@ const personal = ref(null);
 const feedbackStatus = ref("");
 const error = ref("");
 const loadingUniverse = ref(false);
+const loiVuTru = ref("");
 
 // Lá số trên nền vũ trụ thật (natal mode cho UniverseCore)
 const natalData = ref(null);
@@ -132,7 +135,23 @@ const rulesetPill = computed(() => {
 });
 const now = ref(new Date());
 const selectedTimeZone = ref("Asia/Ho_Chi_Minh");
-const activeMainTab = ref("profiles");
+const activeMainTab = ref("trang-chu");
+
+// Các mục máy chủ chỉ mở cho người có tài khoản. Khách bấm vào thì thấy lời mời nói rõ mục ấy là gì,
+// thay cho màn hình dựng dở với dòng "401 Not authenticated".
+const CAN_TAI_KHOAN = {
+  "tu-vi": ["Lá số Tử Vi đầy đủ", "Đủ hơn một trăm sao, mười hai đại vận, và lời luận theo từng chủ đề của đời mình."],
+  "bat-tu": ["Bát Tự và Hà Lạc", "Bốn trụ năm, tháng, ngày, giờ, năm hành cân lệch ra sao, và hai quẻ gốc của đời mình."],
+  "chan-dung": ["Chân dung", "Gộp ba lá số thành một trang để soi mình là người thế nào."],
+  "hoi-hermes": ["Hỏi Hermes", "Đặt một câu hỏi của bạn. Nhiều trường phái cùng đọc rồi đối chiếu với nhau."],
+  "deep-reading": ["Bài đọc sâu cả lá số", "Bài dài nhiều phần, in nguyên câu sách kèm tên sách và trang."],
+  "my-publications": ["Kết quả đã lưu", "Các bài bạn từng xem được giữ ở đây."],
+  settings: ["Cài đặt", "Chỉnh cách trang hoạt động cho tài khoản của bạn."],
+};
+const tabHien = computed(() => {
+  if (!(activeMainTab.value in CAN_TAI_KHOAN) || isAuthenticated.value) return activeMainTab.value;
+  return authReady.value ? "moi-dang-ky" : "cho-dang-nhap";
+});
 
 // Thư viện chia 2 sub-tab song song: 🔯 Tử Vi (sao/cung/cục) ⟷ 📚 Sách phục chế.
 const libSubTab = ref("tu-vi");
@@ -192,18 +211,18 @@ const NAV_DEV = { label: "Kiến thức · Dev", tabs: [
 ] };
 
 // 🔒 Chặn user thường lạc vào tab owner-only. Nav đã ẩn nhóm Dev (v-if isOwner);
-// đây là LỚP 2: nếu state cũ / điều hướng lập trình đưa user tới tab admin → kéo về Hồ sơ.
+// đây là LỚP 2: nếu state cũ / điều hướng lập trình đưa user tới tab admin → kéo về trang đầu.
 const OWNER_ONLY_TABS = NAV_DEV.tabs.map((t) => t.id);
 watch([isOwner, activeMainTab], () => {
   if (!isOwner.value && OWNER_ONLY_TABS.includes(activeMainTab.value)) {
-    activeMainTab.value = "profiles";
+    activeMainTab.value = "trang-chu";
   }
 }, { immediate: true });
 
 // Sau một lần TỰ tải lại vì đã có bản build mới (lib/chunkReload.js): đưa người dùng về đúng mục
 // họ vừa bấm thay vì mục mặc định. Chỉ nhận mục có trên thanh điều hướng của bản đang chạy; mục
-// chỉ-chủ thì chờ tới khi biết chắc là chủ (lớp chặn ở trên sẽ đẩy về Hồ sơ nếu đặt sớm).
-const NAV_TAB_IDS = [...NAV_GROUPS.flatMap((group) => group.tabs), ...NAV_DEV.tabs].map((t) => t.id);
+// chỉ-chủ thì chờ tới khi biết chắc là chủ (lớp chặn ở trên sẽ đẩy về trang đầu nếu đặt sớm).
+const NAV_TAB_IDS = ["trang-chu", ...NAV_GROUPS.flatMap((group) => group.tabs), ...NAV_DEV.tabs].map((t) => t.id);
 let tabToRestore = takeTabToRestore();
 if (!NAV_TAB_IDS.includes(tabToRestore)) tabToRestore = null;
 function restoreTabIfAllowed() {
@@ -218,7 +237,13 @@ rememberActiveTab(activeMainTab.value);
 watch(activeMainTab, (tab) => {
   rememberActiveTab(tab);
   if (tab !== tabToRestore) tabToRestore = null;   // người dùng đã tự sang mục khác → không kéo về nữa
+  window.scrollTo({ top: 0 });                      // thanh mục dính trên đầu: đang đọc giữa trang mà sang mục khác thì phải thấy từ đầu
 });
+// Đang ở trang đầu mà bấm "Trang đầu": quay lên lá số, vì phần đọc rất dài.
+function veTrangDau() {
+  if (activeMainTab.value === "trang-chu") window.scrollTo({ top: 0, behavior: "smooth" });
+  else activeMainTab.value = "trang-chu";
+}
 // Chân Dung → bấm sản phẩm tốt nhất → nhảy tab tương ứng (deep tạm về Hội Đồng — luận sâu nhất hiện có)
 function onOpenProduct(key) {
   const map = { council: "hoi-hermes", deep: "deep-reading", duyen: "gieo-duyen" };
@@ -242,8 +267,6 @@ let clockTimer;
 let universeRefreshTimer;
 // Mốc (ms) lần gần nhất gọi loadUniverse — để chỉ làm mới khi đang xem tab Vũ trụ và đã tới hạn.
 let lastUniverseLoadAt = 0;
-// Lượt gần nhất có hỏng không — hỏng thì thử lại ở mọi mục (xem utils/universeRefresh.js).
-let lastUniverseLoadFailed = false;
 const UNIVERSE_REFRESH_MS = 120000;
 const UNIVERSE_REFRESH_CHECK_MS = 30000;
 
@@ -289,7 +312,7 @@ const utcClock = computed(() => formatClock(now.value, "UTC"));
 async function loadUniverse() {
   lastUniverseLoadAt = Date.now();
   loadingUniverse.value = true;
-  error.value = "";
+  loiVuTru.value = "";
   // Vị trí hành tinh có thể mất ~5 s (8 lượt gọi NASA) và chỉ tab Vũ trụ dùng → tải riêng,
   // không chặn pill phái ở header lẫn bootstrapPersonalProfile. UniverseCore tự dựng lại khi dữ liệu tới.
   getPlanetPositions()
@@ -304,23 +327,19 @@ async function loadUniverse() {
     ]);
     universe.value = universePayload;
     activeRuleset.value = rulesetPayload;
-    lastUniverseLoadFailed = false;
   } catch (err) {
-    lastUniverseLoadFailed = true;
-    error.value = "Không thể tải Trạng thái vũ trụ. Hãy kiểm tra backend FastAPI.";
+    loiVuTru.value = "Chưa lấy được số liệu thiên văn. Trang tự thử lại sau ít phút.";
   } finally {
     loadingUniverse.value = false;
   }
 }
 
-// Chỉ làm mới dữ liệu vũ trụ khi người dùng đang xem tab Vũ trụ và trang đang hiện;
-// các tab khác không dùng dữ liệu này nên không cần gọi API nền suốt đời trang. Ngoại lệ: lượt
-// trước hỏng thì thử lại ở mọi mục, vì dòng báo lỗi và nhãn phái ở đầu trang hiện ở mọi mục.
+// Chỉ mục Vũ trụ dùng dữ liệu này: mở mục ấy thì tải lượt đầu, đang xem thì hai phút làm mới một lần.
+// Người mới vào trang đầu không phải chờ, cũng không thấy lỗi của thứ họ không xem.
 function refreshUniverseIfNeeded() {
   const due = shouldRefreshUniverse({
     onUniverseTab: activeMainTab.value === "universe",
     pageHidden: document.hidden,
-    lastLoadFailed: lastUniverseLoadFailed,
     msSinceLastLoad: Date.now() - lastUniverseLoadAt,
     refreshMs: UNIVERSE_REFRESH_MS,
   });
@@ -450,10 +469,8 @@ onMounted(() => {
     urlBirthBanner.value = urlBirth;
   }
 
-  void (async () => {
-    await loadUniverse();
-    await bootstrapPersonalProfile();
-  })();
+  void bootstrapPersonalProfile();
+  ghiBuoc("mo_trang");
 });
 
 onBeforeUnmount(() => {
@@ -466,19 +483,6 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="app-shell">
-    <aside class="system-rail" aria-label="Hệ thống">
-      <div class="brand-mark">YC</div>
-      <button class="icon-button active" title="Trạng thái vũ trụ" aria-label="Trạng thái vũ trụ">
-        <Activity :size="20" />
-      </button>
-      <button class="icon-button" title="Dữ liệu phản hồi" aria-label="Dữ liệu phản hồi">
-        <Database :size="20" />
-      </button>
-      <button class="icon-button" title="An toàn" aria-label="An toàn">
-        <ShieldCheck :size="20" />
-      </button>
-    </aside>
-
     <section class="workspace">
       <header class="topbar-v2">
         <div class="topbar-brand">
@@ -488,13 +492,13 @@ onBeforeUnmount(() => {
           <div class="topbar-brand-text">
             <h1>YI-CHRONOS</h1>
             <p>
-              Hệ mô hình hóa trạng thái thời gian
-              <span v-if="rulesetPill" class="ruleset-pill">{{ rulesetPill }}</span>
+              Đọc lá số theo sách cổ, bằng lời thường
+              <span v-if="tabHien === 'universe' && rulesetPill" class="ruleset-pill">{{ rulesetPill }}</span>
             </p>
           </div>
         </div>
 
-        <div class="topbar-clocks" aria-label="Đồng hồ thời gian thực">
+        <div v-if="tabHien === 'universe'" class="topbar-clocks" aria-label="Đồng hồ thời gian thực">
           <div class="clock-chip">
             <span>Khu vực</span>
             <select v-model="selectedTimeZone" class="clock-tz-select">
@@ -514,7 +518,7 @@ onBeforeUnmount(() => {
 
         <div class="topbar-actions">
           <UserBadge />
-          <button class="refresh-button" type="button" @click="loadUniverse" :title="loadingUniverse ? 'Đang tải dữ liệu vũ trụ' : 'Tải lại dữ liệu vũ trụ'">
+          <button v-if="tabHien === 'universe'" class="refresh-button" type="button" @click="loadUniverse" :title="loadingUniverse ? 'Đang tải dữ liệu vũ trụ' : 'Tải lại dữ liệu vũ trụ'">
             <RotateCcw :size="16" :class="{ spinning: loadingUniverse }" />
             <span>{{ loadingUniverse ? "Đang tải" : "Làm mới" }}</span>
           </button>
@@ -533,20 +537,19 @@ onBeforeUnmount(() => {
       >
         <span class="url-birth-icon">🔗</span>
         <p>
-          Đã đọc sinh thần từ URL —
+          Đã đọc ngày sinh ghi trong link:
           <b>{{ urlBirthBanner.birthDatetimeLocal.slice(0, 10) }}</b>
           lúc <b>{{ urlBirthBanner.birthDatetimeLocal.slice(11, 16) }}</b>
-          <span v-if="urlBirthBanner.gender">· TA {{ urlBirthBanner.gender }}</span>.
-          Đã tạo Person tạm "Khách (từ URL)" làm active. Đổi tên / lưu vào profile ở
-          tab <em>Dữ liệu › Hồ sơ</em> nếu muốn giữ.
+          <span v-if="urlBirthBanner.gender">· {{ urlBirthBanner.gender }}</span>.
+          Các mục đang xem theo ngày sinh này. Muốn giữ thì đặt tên ở mục <em>Hồ sơ</em>.
         </p>
         <button class="url-birth-dismiss" type="button" @click="urlBirthBannerDismissed = true" aria-label="Đóng">×</button>
       </div>
 
-      <!-- ⭐ Quick Tasks — 3 tác vụ nhanh đầu trang -->
-      <QuickTasksPanel @open-tab="(t) => { activeMainTab = t === 'wiki' ? 'wiki' : t; }" />
-
       <section class="main-tabs" aria-label="Điều hướng chính">
+        <button type="button" class="tab-dau" :class="{ active: activeMainTab === 'trang-chu' }" @click="veTrangDau">
+          <House :size="15" /> Trang đầu
+        </button>
         <NavDropdown
           v-for="g in NAV_GROUPS"
           :key="g.label"
@@ -565,36 +568,40 @@ onBeforeUnmount(() => {
       <p v-if="error" class="status-message error">{{ error }}</p>
       <p v-if="feedbackStatus" class="status-message success">{{ feedbackStatus }}</p>
 
+      <TrangChu v-if="tabHien === 'trang-chu'" />
+      <MoiDangKy v-else-if="tabHien === 'moi-dang-ky'" :key="activeMainTab" :ten="CAN_TAI_KHOAN[activeMainTab][0]" :gi="CAN_TAI_KHOAN[activeMainTab][1]" />
+      <p v-else-if="tabHien === 'cho-dang-nhap'" class="status-message" role="status">Đang mở…</p>
+
       <!-- Tab 1: Hồ sơ — unified entity management (Persons/Families/Orgs/Events) -->
-      <section v-if="activeMainTab === 'my-publications'" class="single-column" aria-label="Hồ sơ kết quả">
+      <section v-else-if="tabHien === 'my-publications'" class="single-column" aria-label="Hồ sơ kết quả">
         <MyPublicationsPanel />
       </section>
 
-      <section v-if="activeMainTab === 'profiles'" class="single-column" aria-label="Hồ sơ thực thể">
+      <section v-else-if="tabHien === 'profiles'" class="single-column" aria-label="Hồ sơ thực thể">
         <TabIntro
           icon="profiles"
-          title="Hồ sơ — quản lý 4 loại thực thể"
-          purpose="Đây là nơi anh nhập dữ liệu một lần và dùng cho mọi trường phái. Có 4 loại: Người (mọi cá nhân có ngày sinh), Gia đình (ghép nhiều người + ngày cưới), Tổ chức (công ty/đội nhóm), và Sự kiện (fact đã xảy ra để đối chiếu kết quả các trường phái)."
+          title="Hồ sơ"
+          purpose="Thêm mình và người thân một lần ở đây, các mục khác đều dùng chung. Có thể ghép thành gia đình, tổ chức, và ghi lại những việc đã xảy ra để đối chiếu."
           :steps="[
-            'Thêm Bản thân (role Bản thân) trước — đây là gốc cho mọi trường phái.',
-            'Bấm Chọn để đánh dấu \'active person\' — các tab sau sẽ tự pickup.',
-            'Sau đó thêm vợ/chồng/con/đồng nghiệp, tạo Gia đình ghép họ lại.',
-            'Khi có sự kiện đã xảy ra (chuyển việc, kết hôn, mất mát...), ghi vào Sự kiện với outcome để engine có baseline đối chiếu.'
+            'Thêm chính mình trước, chọn vai trò Bản thân.',
+            'Thêm vợ chồng, con, bạn bè nếu muốn xem cho họ.',
+            'Chọn người đang xem ở ô phía dưới. Các mục khác sẽ đổi theo người ấy.'
           ]"
         />
         <ProfilesPanel />
       </section>
 
       <!-- Tab 2: Vũ trụ hiện tại — physics + cosmic real-time, no school overlay -->
-      <div v-else-if="activeMainTab === 'universe'">
+      <div v-else-if="tabHien === 'universe'">
+        <p v-if="loiVuTru" class="status-message error">{{ loiVuTru }}</p>
         <TabIntro
           icon="universe"
-          title="Vũ trụ hiện tại — trạng thái thực thời gian thực"
-          purpose="Tầng quan sát hiện tại: thiên văn NASA/JPL, địa từ NOAA, lịch âm, tiết khí và bản đồ sao tropical được tách thành từng khối rõ ràng."
+          title="Vũ trụ hiện tại"
+          purpose="Mặt trời, mặt trăng và các hành tinh đang ở đâu ngay lúc này, tính bằng số liệu thiên văn thật. Kèm lịch âm, tiết khí và mức bão từ hôm nay."
           :steps="[
-            'Trên: không gian 3D + bảng chỉ số nhanh.',
-            'Giữa: bản đồ sao phương Tây dạng chart wheel chuyên biệt.',
-            'Dưới: lớp Tử Vi biểu tượng tách riêng khỏi thiên văn vật lý.'
+            'Trên cùng: hình không gian và các chỉ số trong ngày.',
+            'Giữa: bản đồ sao theo lối phương Tây.',
+            'Dưới: vòng sao Tử Vi. Đây là sao theo phép tính của sách, không phải sao nhìn thấy trên trời.'
           ]"
         />
         <div class="universe-dashboard">
@@ -627,18 +634,18 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- Tab 3: Chiêm tinh phương Tây — Western school only -->
-      <section v-else-if="activeMainTab === 'western'" class="single-column" aria-label="Chiêm tinh phương Tây">
+      <section v-else-if="tabHien === 'western'" class="single-column" aria-label="Chiêm tinh phương Tây">
         <TabIntro
           icon="western"
-          title="Chiêm tinh phương Tây — 7 công cụ neo theo lá số sinh"
-          purpose="Hoàn toàn dùng tropical zodiac + ephemeris JPL DE440s. Mỗi panel dưới đây trả lời 1 câu hỏi cụ thể về thời gian cuộc đời anh, neo theo ngày-giờ-vĩ-kinh độ sinh."
+          title="Chiêm tinh phương Tây"
+          purpose="Bảy cách xem thời gian đời mình theo chiêm tinh phương Tây, tính từ ngày giờ và nơi sinh."
           :steps="[
-            'Bản đồ mốc lớn: Saturn return, Uranus opposition, Pluto square — các mốc cuộc đời quan trọng.',
-            'Lịch quá cảnh: hành tinh chậm chạm vào lá số sinh — ngày nào có biến động cấu trúc.',
-            'Solar Returns: lá số sinh nhật mỗi năm — chủ đề năm đang sống.',
-            'Progressions, Lunar Returns, Solar Arc, Eclipse activations: các kỹ thuật cổ điển bổ sung.'
+            'Các mốc lớn của đời người, như lúc Sao Thổ trở về chỗ cũ quanh tuổi 29 và 59.',
+            'Ngày hành tinh đi qua các điểm trong lá số của bạn.',
+            'Lá số sinh nhật từng năm: năm nay xoay quanh chuyện gì.',
+            'Bốn cách xem cổ điển khác nằm phía dưới.'
           ]"
-          warning="Mọi panel đều state-mapping, KHÔNG phải lời tiên tri định mệnh."
+          warning="Đây là cách soi lại mình, không phải lời đoán trước."
         />
         <LifeTimelinePanel />
         <TransitTimelinePanel />
@@ -650,31 +657,30 @@ onBeforeUnmount(() => {
       </section>
 
       <!-- Tab 4: Mai Hoa Dịch Số — Eastern Yi school (NNTT + narrative + diep + natal quẻ) -->
-      <section v-else-if="activeMainTab === 'maihoa'" class="single-column" aria-label="Mai Hoa Dịch Số">
+      <section v-else-if="tabHien === 'maihoa'" class="single-column" aria-label="Mai Hoa Dịch Số">
         <TabIntro
           icon="maihoa"
-          title="Mai Hoa Dịch Số 梅花易數 — Thiệu Khang Tiết (1011-1077)"
-          purpose="⚡ Cải tiến 2026-05-15: panel gieo quẻ chuẩn Mai Hoa (Niên-Nguyệt-Nhật-Thời) + Ngoạn Pháp triết lý + 8 quẻ mnemonic + Thể-Dụng phân tích + Quái Khí Vượng/Suy + Save Prediction. Theo nguyên văn sách Thiệu, công thức (Y+M+D) mod 8 → quẻ trên, (Y+M+D+H) mod 8 → quẻ dưới, mod 6 → động hào. 3 quẻ chuẩn: Chính + Hỗ + Biến."
+          title="Mai Hoa Dịch Số"
+          purpose="Phép xem quẻ của Thiệu Khang Tiết, đời Tống: lấy năm, tháng, ngày, giờ lúc bạn hỏi mà lập quẻ, rồi đọc quẻ để soi lại việc đang nghĩ."
           :steps="[
-            'Block trên: triết lý Ngoạn Pháp — TÂM là gốc (Mai Hoa trang 38).',
-            'Mnemonic bar: 8 quẻ với hình (☰...) + tên cách nhớ.',
-            'Form gieo: chọn năm-chi/tháng/ngày/giờ-chi. Mặc định = hiện tại.',
-            'Gieo + lưu Prediction → có tâm note để review sau 7 ngày.',
-            'Phía dưới: Timeline narrative + Diệp + Quẻ bản mệnh (giữ nguyên).'
+            'Nghĩ rõ một việc đang thật sự bận lòng. Mỗi việc chỉ hỏi một lần.',
+            'Chọn thời điểm, hoặc để nguyên giờ hiện tại, rồi bấm gieo.',
+            'Đọc ba quẻ: việc đang thế nào, bên trong ra sao, có thể đổi về đâu.',
+            'Ghi lại vài dòng để tuần sau mở ra đối chiếu.'
           ]"
         />
         <LuuVanDashboard />
 
         <details>
           <summary style="cursor: pointer; color: #c4b5fd; padding: 0.4rem 0; font-size: 0.9rem; border-top: 1px solid rgba(196,181,253,0.2); margin-top: 1rem;">
-            📅 Timeline 12 Lưu Nguyệt × 3 năm — so sánh paradigm các năm
+            📅 Mười hai tháng của ba năm, đặt cạnh nhau
           </summary>
           <LuuNguyetTimeline />
         </details>
 
         <details>
           <summary style="cursor: pointer; color: #34d399; padding: 0.4rem 0; font-size: 0.9rem; border-top: 1px solid rgba(52,211,153,0.2); margin-top: 1rem;">
-            📓 Nhật ký vận — gắn việc thực × 7 quẻ (+ LLM đọc lại)
+            📓 Nhật ký: ghi việc đã xảy ra bên cạnh quẻ của ngày ấy
           </summary>
           <NhatKyVanPanel />
         </details>
@@ -682,36 +688,36 @@ onBeforeUnmount(() => {
         <MaiHoaCastPanel />
 
         <h3 style="color: #fcd34d; font-size: 0.95rem; margin-top: 1.5rem; border-top: 1px solid rgba(252,211,77,0.25); padding-top: 0.75rem;">
-          📜 Tra cứu 64 quẻ Kinh Dịch (Trình Di + Chu Hy nguyên văn)
+          📜 Tra 64 quẻ Kinh Dịch, có lời Trình Di và Chu Hy
         </h3>
         <details>
           <summary style="cursor: pointer; color: #fcd34d; padding: 0.4rem 0; font-size: 0.85rem;">
-            Bấm để mở bảng 8×8 — duyệt + đọc trực tiếp 1 quẻ, không cần gieo
+            Bấm để mở bảng 64 quẻ, đọc thẳng một quẻ mà không cần gieo
           </summary>
           <KinhDichBrowser />
         </details>
 
         <details>
           <summary style="cursor: pointer; color: #a78bfa; padding: 0.4rem 0; font-size: 0.85rem;">
-            🕸️ Cross-ref Graph — mạng 64 quẻ + cặp đối ngẫu + tâm pháp
+            🕸️ Các quẻ liên quan với nhau thế nào
           </summary>
           <KinhDichGraph />
         </details>
 
         <details>
           <summary style="cursor: pointer; color: #34d399; padding: 0.4rem 0; font-size: 0.85rem;">
-            🎴 Học 343 Hào — Spaced Repetition (Anki-style)
+            🎴 Học thuộc lời các hào bằng thẻ ghi nhớ
           </summary>
           <HaoSpacedRepetition />
         </details>
 
         <h3 style="color: #c4b5fd; font-size: 0.9rem; margin-top: 1.5rem; border-top: 1px solid rgba(196,181,253,0.2); padding-top: 0.75rem;">
-          🔗 Đối chiếu chéo nhiều cast (Cải tiến #4)
+          🔗 So các quẻ đã gieo với nhau
         </h3>
         <CrossCastPanel />
 
         <h3 style="color: #94a3b8; font-size: 0.85rem; margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.75rem;">
-          📊 Phụ trợ — narrative timeline + diệp + quẻ bản mệnh (hệ thống cũ)
+          📊 Xem thêm: chuỗi quẻ theo thời gian và quẻ của ngày sinh
         </h3>
         <YiTimelineNarrativePanel :now="now" :selected-time-zone="selectedTimeZone" />
         <YiDiepPanel :now="now" :selected-time-zone="selectedTimeZone" />
@@ -719,16 +725,15 @@ onBeforeUnmount(() => {
       </section>
 
       <!-- Tab 5: Lục Hào — coin-cast school (3D pad + result) -->
-      <section v-else-if="activeMainTab === 'luc-hao'" class="maihoa-page" aria-label="Lục Hào">
+      <section v-else-if="tabHien === 'luc-hao'" class="maihoa-page" aria-label="Lục Hào">
         <TabIntro
           icon="luc-hao"
-          title="Lục Hào — gieo quẻ cho câu hỏi cụ thể"
-          purpose="Khác Mai Hoa, Lục Hào cần anh gieo cho 1 câu hỏi cụ thể. Hệ thống thu cử động chuột (thời gian giữ, đường di chuyển, nhịp) làm 'năng lượng gieo', kết hợp với thời điểm gieo để dựng quẻ chánh + quẻ biến + 6 hào động."
+          title="Lục Hào"
+          purpose="Gieo một quẻ cho một câu hỏi cụ thể. Quẻ lập từ thời điểm bạn gieo và cách bạn giữ, rê tay trên ô gieo."
           :steps="[
-            'Bước 1: chọn chủ đề câu hỏi (Gia đình / Sức khoẻ / Công việc / Tiền tài / Dự định / Nhập tay).',
-            'Bước 2: nhập câu hỏi cụ thể (tuỳ chọn).',
-            'Bước 3: nhắm mắt nghĩ về câu hỏi, giữ chuột vào ô gieo và rê tự nhiên 3-10 giây.',
-            'Bước 4: thả tay — engine tự luận và mở trang Kết quả.'
+            'Chọn chủ đề, rồi viết câu hỏi nếu muốn.',
+            'Nghĩ về câu hỏi, giữ tay hoặc chuột trong ô gieo và rê tự nhiên chừng ba đến mười giây.',
+            'Thả tay. Trang kết quả tự mở.'
           ]"
         />
         <MaiHoaClock3D
@@ -740,42 +745,39 @@ onBeforeUnmount(() => {
       </section>
 
       <!-- Tab Liên Hoa — Liên Hoa Độn Pháp (separate school) -->
-      <section v-else-if="activeMainTab === 'lien-hoa'" class="single-column" aria-label="Liên Hoa Độn Pháp">
+      <section v-else-if="tabHien === 'lien-hoa'" class="single-column" aria-label="Liên Hoa Độn Pháp">
         <TabIntro
           icon="lien-hoa"
-          title="Liên Hoa Độn Pháp — gieo quẻ 5/9/13 không thời sự"
-          purpose="Trường phái RIÊNG BIỆT với Mai Hoa. Liên Hoa cần anh chủ động đưa 2 số tâm ý (rút thăm hương, đếm lá, bốc số) — hệ thống tự dùng phép gia số [+4, +6, +4] sinh chuỗi Bản Quái Kiện 5, 9 hoặc 13 không thời sự liên hoàn. Mỗi không thời chứa Chánh + Hổ + Biến quái + lục thân tag toàn bộ 6 đơn quái."
+          title="Liên Hoa Độn Pháp"
+          purpose="Một phép xem quẻ riêng, khác Mai Hoa. Bạn tự chọn hai con số, máy dựng ra một chuỗi quẻ nối nhau."
           :steps="[
-            'Bước 1: chọn giới tính (TA Nam / TA Nữ) — ảnh hưởng cách đọc lục thân.',
-            'Bước 2: nhập 2 số tay Phải + tay Trái (rút thăm hương / đếm lá / bốc số ngẫu nhiên).',
-            'Bước 3: nhập câu hỏi mưu cầu (tuỳ chọn) rồi bấm Gieo quẻ.',
-            'Bước 4: xem Bản Quái Kiện — chú trọng Mệnh cung TA (Hổ quái) + phân bố chủ sự.',
-            'Số đợt độn: hào 3/6 → 5 KTS · hào 4/1 → 9 KTS · hào 5/2 → 13 KTS.'
+            'Chọn nam hay nữ, vì cách đọc có khác.',
+            'Nhập hai số bất chợt: rút thăm, đếm lá, bốc số đều được.',
+            'Viết điều muốn hỏi nếu có, rồi bấm Gieo quẻ.',
+            'Đọc quẻ của mình trước, rồi mới xem các quẻ xung quanh.'
           ]"
         />
         <LienHoaPanel />
       </section>
 
       <!-- Tab: Bát Tự + Hà Lạc — Four Pillars + 2-hexagram personal fate -->
-      <section v-else-if="activeMainTab === 'bat-tu'" class="single-column" aria-label="Bát Tự và Hà Lạc Lý Số">
+      <section v-else-if="tabHien === 'bat-tu'" class="single-column" aria-label="Bát Tự và Hà Lạc Lý Số">
         <TabIntro
           icon="bat-tu"
-          title="Bát Tự — Tứ Trụ + Hà Lạc Lý Số (cross-module differentiator)"
-          purpose="Bát Tự (Tử Bình) phân tích 4 trụ Năm/Tháng/Ngày/Giờ → Thiên Can + Địa Chi + Thập Thần + Ngũ Hành cân bằng. Hà Lạc Lý Số nối tiếp: từ Tứ Trụ suy ra 2 quẻ Kinh Dịch (Tiên thiên + Hậu thiên) + lộ trình 12 hào ~ 84-90 năm cuộc đời. Đây là feature differentiator quan trọng — Kabala.vn có nhắc nhưng không ship."
+          title="Bát Tự và Hà Lạc"
+          purpose="Bát Tự đọc bốn cặp chữ của năm, tháng, ngày, giờ sinh để thấy con người mình thiên về hành nào. Hà Lạc đi tiếp: từ bốn cặp chữ ấy ra hai quẻ Kinh Dịch và các chặng của đời."
           :steps="[
-            'Bước 1: ngày giờ sinh TỰ LẤY từ hồ sơ đang chọn (nhập 1 lần ở tab Hồ sơ) — đổi người bằng thanh 👤 Đang xem.',
-            'Bước 2: chọn TA Nam / TA Nữ + múi giờ.',
-            'Bước 3: bấm Luận — Bát Tự và Hà Lạc tính song song.',
-            'Bước 4 (Bát Tự): xem 4 trụ + Nhật chủ (Day Master) + cân bằng Ngũ Hành.',
-            'Bước 5 (Hà Lạc): xem Tiên thiên (cốt mệnh) + Hậu thiên (vận dụng) + chuỗi hào cuộc đời.',
-            'Hào Nguyên đường = giai đoạn chủ chốt nhất của mỗi quẻ.'
+            'Ngày sinh lấy từ hồ sơ đang chọn. Muốn xem người khác thì đổi ở thanh Đang xem.',
+            'Bấm Luận.',
+            'Xem ngày sinh thuộc hành nào, hành nào nhiều, hành nào ít.',
+            'Xem hai quẻ của mình và chặng đời đang đi qua.'
           ]"
         />
         <BatTuPanel />
       </section>
 
       <!-- Tab: Tử Vi — Lá số đầy đủ + 14 chính tinh schema -->
-      <section v-else-if="activeMainTab === 'tu-vi'" class="single-column" aria-label="Tử Vi lá số">
+      <section v-else-if="tabHien === 'tu-vi'" class="single-column" aria-label="Tử Vi lá số">
         <nav class="tuvi-school-tabs" aria-label="Ba trường phái Tử Vi">
           <button
             type="button"
@@ -784,8 +786,8 @@ onBeforeUnmount(() => {
           >
             <span class="school-mark">🔮</span>
             <span>
-              <b>Bắc Phái Đẩu Số</b>
-              <small>14 chính tinh · lá số 12 cung · ảnh nhân cách sao</small>
+              <b>Lá số Tử Vi</b>
+              <small>Lá số thường gặp nhất, đọc theo mười hai cung</small>
             </span>
           </button>
           <button
@@ -796,7 +798,7 @@ onBeforeUnmount(() => {
             <span class="school-mark">📜</span>
             <span>
               <b>Chiếu Đởm Kinh</b>
-              <small>18 phi tinh · pháp tượng · Nhập Cốt Tiên Kinh</small>
+              <small>Mười tám sao riêng, soi nội tâm</small>
             </span>
           </button>
           <button
@@ -807,7 +809,7 @@ onBeforeUnmount(() => {
             <span class="school-mark">🔬</span>
             <span>
               <b>Đằng Sơn — Khoa Học</b>
-              <small>tính được cái TÍNH · lá số 3D · video Đại Vận</small>
+              <small>Lá số như một phép tính, có hình bầu trời</small>
             </span>
           </button>
         </nav>
@@ -815,15 +817,12 @@ onBeforeUnmount(() => {
         <template v-if="activeTuViSchool === 'bac-phai'">
           <TabIntro
             icon="tu-vi"
-            title="Bắc Phái Tử Vi Đẩu Số — An sao + 14 chính tinh"
-            purpose="Trường phái chính để lập lá số cá nhân: 14 chính tinh + phụ tinh + sát tinh + Tứ Hóa đặt vào 12 cung. Mỹ thuật đi theo ngôn ngữ chân dung sao, cung vị và câu chuyện đời người."
+            title="Lá số Tử Vi"
+            purpose="Hơn một trăm sao xếp vào mười hai cung, mỗi cung nói về một mặt của đời sống. Lá số tự lập từ ngày giờ sinh trong hồ sơ."
             :steps="[
-              'Bước 1: ngày giờ sinh + giới tính TỰ LẤY từ hồ sơ đang chọn (nhập 1 lần ở tab Hồ sơ).',
-              'Bước 2: bấm An sao — engine tự convert Gregorian → âm lịch.',
-              'Bước 3: xem lá số 4×4 với 12 cung. Mệnh có ★, Thân có 身.',
-              'Bước 4: chính tinh (gold), phụ tinh (teal), sát tinh (đỏ); Tứ Hóa hiển thị badge L/Q/K/K.',
-              'Bước 5: xem Đại Vận strip ở dưới — chu kỳ 10 năm.',
-              'Bảng 14 chính tinh bên dưới là thư viện ảnh và schema tham chiếu của riêng Bắc Phái.'
+              'Lá số hiện ngay phía dưới. Bấm một ô để đọc riêng cung ấy.',
+              'Chế độ Cơ bản chỉ có các sao chính, dễ nhìn. Chọn Nâng cao để thấy đủ sao.',
+              'Các chặng mười năm và từng năm nằm ở các nút phía trên lá số.'
             ]"
           />
           <TuViLaSoPanel @open-library-star="openLibraryStar" />
@@ -846,21 +845,19 @@ onBeforeUnmount(() => {
                    background:rgba(143,176,208,0.12);border:1px solid rgba(143,176,208,0.35);"
             @click="activeMainTab = 'library'"
           >
-            📚 Thư viện 14 chính tinh (ảnh · nghĩa · nguồn) → mở tab Thư viện
+            📚 Đọc về từng sao chính trong Thư viện
           </button>
         </template>
 
         <template v-else-if="activeTuViSchool === 'chieu-dom'">
           <TabIntro
             icon="tu-vi"
-            title="Chiếu Đởm Kinh — 18 Phi Tinh + Nhập Cốt Tiên Kinh"
-            purpose="Một kinh phái riêng trong Q4: không trộn với 14 chính tinh Bắc Phái. 18 Phi Tinh dùng quy tắc an sao và mỹ thuật pháp tượng riêng, thiên về lực bay qua cung vị, dấu hiệu, vật khí và phán đoán 4 chữ."
+            title="Chiếu Đởm Kinh"
+            purpose="Một cuốn sách cổ có cách xem riêng, dùng mười tám sao khác với mười bốn sao chính của lá số Tử Vi thường gặp. Hợp để soi nội tâm."
             :steps="[
-              'Bước 1: đọc cảnh báo quy ước âm-dương đảo của Chiếu Đởm Kinh.',
-              'Bước 2: xem 9 Dương tinh và 9 Âm tinh theo hệ 18 Phi Tinh.',
-              'Bước 3: sao nào đã có ảnh sẽ hiện thumbnail WebP; bấm ảnh để mở bản gốc.',
-              'Bước 4: xem 6 cách cục riêng của Chiếu Đởm Kinh.',
-              'Bước 5: dùng Nhập Cốt Tiên Kinh như bảng tổng đoán nhanh 4 chữ cho từng sao.'
+              'Đọc trước dòng lưu ý về quy ước âm dương của sách này.',
+              'Xem chín sao dương và chín sao âm. Bấm ảnh để xem lớn.',
+              'Cuối trang là sáu thế sao riêng của sách và câu bốn chữ cho từng sao.'
             ]"
           />
           <ChieuDomKinhPanel />
@@ -869,13 +866,12 @@ onBeforeUnmount(() => {
         <template v-else-if="activeTuViSchool === 'dang-son'">
           <TabIntro
             icon="tu-vi"
-            title="Đằng Sơn — Tử Vi Hoàn Toàn Khoa Học"
-            purpose="Phái Tử Vi thứ 6 (khoa-học-hoá): lá số là HÀM TẤT ĐỊNH của thời điểm sinh. Mọi tầng — an sao, ngũ hành, Tứ Hóa, độ sáng, lưu niên — tính được tuyệt đối. Nhưng đó là cấu trúc TÍNH (bẩm phú), không phải MỆNH (động từ, việc vận hành). Đọc đồng dạng, KHÔNG bói. Tổ sư cận đại: TS. Đằng Sơn."
+            title="Tử Vi theo Đằng Sơn"
+            purpose="Đằng Sơn là nhà nghiên cứu đời nay, coi lá số là phép tính: biết giờ sinh thì tính ra được hết. Cái tính ra được là tính nết trời cho, còn dùng nó thế nào là việc của mình."
             :steps="[
-              'Bước 1: chọn người ở Hồ sơ (cần ngày sinh).',
-              'Bước 2: bấm Lập hồ sơ tính-được — engine tính 14 chính tinh + ngũ hành + Tứ Hóa + độ sáng.',
-              'Bước 3: xem lá số trên nền vũ trụ THẬT (3D) — cái tính-được phủ lên thiên văn thật.',
-              'Bước 4: xem video Đại Vận — lá số chuyển động qua thập niên (mệnh là động từ).'
+              'Chọn người có ngày giờ sinh ở mục Hồ sơ.',
+              'Bấm Lập hồ sơ tính được.',
+              'Xem lá số đặt trên bầu trời thật lúc sinh, và đoạn phim các chặng mười năm.'
             ]"
           />
           <DangSonPanel @go-universe="activeMainTab = 'universe'" />
@@ -883,52 +879,51 @@ onBeforeUnmount(() => {
       </section>
 
       <!-- Tab Kỳ Môn Độn Giáp — trường phái thứ 6 -->
-      <section v-else-if="activeMainTab === 'ky-mon'" class="single-column" aria-label="Kỳ Môn Độn Giáp">
+      <section v-else-if="tabHien === 'ky-mon'" class="single-column" aria-label="Kỳ Môn Độn Giáp">
         <TabIntro
           icon="ky-mon"
-          title="Kỳ Môn Độn Giáp — Đế vương chi học"
-          purpose="Môn cổ thuật phức tạp nhất Đông phương. Bàn 9 cung × 8 môn × 9 tinh × 8 thần phản chiếu cấu trúc năng lượng thời-không tại 1 thời điểm cụ thể. Tổ sư cận đại: Lưu Bá Ôn (1311-1375). Paradigm: ĐỌC ĐỒNG DẠNG, không predict."
+          title="Kỳ Môn Độn Giáp"
+          purpose="Lập một bàn chín ô cho một thời điểm, mỗi ô có cửa, sao và thần riêng, để nhìn lại hoàn cảnh lúc đó."
           :steps="[
-            'Bước 1: nhập thời gian khoảnh khắc anh muốn quan-sát (mặc định bây giờ).',
-            'Bước 2: chọn phương pháp — Chabu (giờ, phổ thông) là default. Kim Hàm Ngọc Kính cho bàn theo ngày.',
-            'Bước 3: bấm An cục — bàn 3×3 Lạc Thư hiện ra với 9 cung + môn/tinh/thần/thiên-địa bàn.',
-            'Bước 4: đọc đồng dạng — bàn này phản chiếu khoảnh khắc anh hỏi, không predict tương lai.'
+            'Chọn thời điểm muốn xem, mặc định là bây giờ.',
+            'Để nguyên cách lập bàn theo giờ, đây là cách thông dụng nhất.',
+            'Bấm An cục rồi đọc từng ô.'
           ]"
+          warning="Bàn này để soi lại hoàn cảnh, không phải lời đoán trước."
         />
         <KyMonPanel />
       </section>
 
       <!-- Tab Hoàng Cực Kinh Thế — tầng thời cuộc + tra Thiết Bản (Thiệu Khang Tiết) -->
-      <section v-else-if="activeMainTab === 'hoang-cuc'" class="single-column" aria-label="Hoàng Cực Kinh Thế">
+      <section v-else-if="tabHien === 'hoang-cuc'" class="single-column" aria-label="Hoàng Cực Kinh Thế">
         <TabIntro
           icon="hoang-cuc"
-          title="Hoàng Cực Kinh Thế — tầng thời cuộc của Thiệu Khang Tiết"
-          purpose="«Khoảng giữa THỂ và DỤNG, nơi biến đổi lưu hành — chính là nghiệp của thánh nhân» (Quan Vật Nội Thiên tr.144). Đặt một năm vào chu kỳ Nguyên-Hội-Vận-Thế 129.600 năm; máy đọc BIẾN (tiêu trưởng của thời), QUYỀN quyết định thuộc về người. Kèm tra cứu 10.907 điều văn Thiết Bản Thần Số."
+          title="Hoàng Cực Kinh Thế"
+          purpose="Thiệu Khang Tiết chia thời gian thành những vòng lớn dài 129.600 năm. Mục này đặt một năm, hay cả đời bạn, vào các vòng ấy, và cho tra 10.907 điều văn của sách Thiết Bản Thần Số."
           :steps="[
-            'Bước 1: nhập năm muốn quan-sát (mặc định năm nay) — bấm Định vị.',
-            'Bước 2: nhập năm sinh nếu muốn thấy đời mình trải trên những THẾ nào.',
-            'Bước 3: đọc atoms trích từ chính sách 皇极经世书今说 (Diêm Tu Triện).',
-            'Bước 4: tra điều văn Thiết Bản theo số hoặc tìm theo nội dung.'
+            'Nhập năm muốn xem rồi bấm Định vị.',
+            'Nhập năm sinh nếu muốn thấy đời mình nằm ở những chặng nào.',
+            'Đọc các đoạn trích từ sách, có số trang.',
+            'Tra điều văn theo số hoặc theo chữ.'
           ]"
         />
         <HoangCucPanel />
       </section>
 
       <!-- Tab 6: Gia đạo — multi-actor household system -->
-      <section v-else-if="activeMainTab === 'gieo-duyen'" class="single-column" aria-label="Gieo Duyên — đạo phu thê">
+      <section v-else-if="tabHien === 'gieo-duyen'" class="single-column" aria-label="Gieo Duyên — đạo phu thê">
         <GieoDuyenPanel />
       </section>
 
-      <section v-else-if="activeMainTab === 'family'" class="single-column" aria-label="Hệ thống gia đạo">
+      <section v-else-if="tabHien === 'family'" class="single-column" aria-label="Hệ thống gia đạo">
         <GiaDaoPanel />
         <TabIntro
           icon="family"
-          title="Gia đạo — đa chủ thể"
-          purpose="Một người không phải hòn đảo. Khi có vợ/chồng + con, năng lượng cộng hưởng. Hệ thống tính 4 layer: (1) Quẻ Gia Đạo từ ngày cưới, (2) Thái Tuế Nhập Quái — chi sinh các thành viên ánh vào lá số, (3) Số học Mai Hoa hợp nhất, (4) Element bridging — phát hiện ai làm cầu nối thông quan."
+          title="Gia đạo"
+          purpose="Xem cả nhà cùng lúc: quẻ của ngày cưới, tuổi các thành viên đi với nhau ra sao, và ai hay là người nối mọi người lại."
           :steps="[
-            'Trước tiên: vào tab Hồ sơ thêm các thành viên + tạo Gia đình.',
-            'Quay lại tab này, panel tự đọc gia đình anh đã tạo.',
-            'Output: 4 layer phân tích cộng hưởng, giúp anh hiểu vai trò mỗi thành viên trong cấu trúc.'
+            'Vào mục Hồ sơ thêm các thành viên, rồi tạo một gia đình.',
+            'Quay lại đây, trang tự đọc gia đình ấy.'
           ]"
         />
         <FamilySystemPanel />
@@ -948,29 +943,28 @@ onBeforeUnmount(() => {
       </section>
 
       <!-- Tab 7: GPS hành động — prescriptive layer (EXPERIMENTAL) -->
-      <section v-else-if="activeMainTab === 'gps'" class="single-column" aria-label="GPS hành động">
+      <section v-else-if="tabHien === 'gps'" class="single-column" aria-label="GPS hành động">
         <TabIntro
           icon="gps"
-          title="GPS hành động — dự đoán pre-registered có thể kiểm chứng"
-          purpose="Đây là tầng PRESCRIPTIVE duy nhất — engine đề xuất hành động cụ thể theo giờ + miền. Mỗi prediction được hash + lưu IMMUTABLE trước khi xảy ra (không sửa được sau). Sau khi ngày trôi qua, anh phản hồi đúng/sai để tích luỹ accuracy."
+          title="GPS hành động"
+          purpose="Gợi ý việc nên làm theo từng khung giờ của một ngày sắp tới. Gợi ý được khoá lại trước, qua ngày bạn chấm đúng hay sai, nên biết được cách xem này có đáng tin không."
           :steps="[
-            'Bước 1: nhập ngày giờ sinh + chọn ngày tương lai cần xem.',
-            'Bước 2: bấm Preview — xem các trigger (giờ + miền + action) cho ngày đó.',
-            'Bước 3: nếu muốn test, bấm Pre-register để khoá predictions immutable.',
-            'Bước 4: sau khi ngày đã qua, mở lại panel và bấm Đúng/Sai/Một phần cho mỗi prediction.',
-            'Bước 5: sau ≥30 datapoint, accuracy stats có ý nghĩa thống kê.'
+            'Nhập ngày giờ sinh và chọn một ngày sắp tới.',
+            'Bấm Preview để xem gợi ý cho từng khung giờ.',
+            'Muốn kiểm thì bấm Pre-register. Gợi ý bị khoá, sau không sửa được.',
+            'Qua ngày ấy, mở lại và chấm đúng, sai, hay một phần.'
           ]"
-          warning="EXPERIMENTAL_MODE đang ON — chế độ single-user. Không công khai cho cộng đồng cho tới khi validate đủ N."
+          warning="Mục này đang thử nghiệm. Chừng ba mươi lượt chấm trở lên thì tỉ lệ đúng mới có ý nghĩa."
         />
         <GPSPanel />
       </section>
 
       <!-- Tab Sức Khỏe — Bát Tự × Đông y (2026-06-02) -->
-      <section v-else-if="activeMainTab === 'health'" class="single-column" aria-label="Sức khỏe — Bát Tự × Đông y">
+      <section v-else-if="tabHien === 'health'" class="single-column" aria-label="Sức khỏe — Bát Tự × Đông y">
         <HealthPanel />
       </section>
 
-      <section v-else-if="activeMainTab === 'lexicon'" class="single-column" aria-label="Lexicon — Dịch tự điển">
+      <section v-else-if="tabHien === 'lexicon'" class="single-column" aria-label="Lexicon — Dịch tự điển">
         <TabIntro
           icon="lexicon"
           title="YI-Lexicon — Dịch tự điển đa trường phái"
@@ -985,12 +979,12 @@ onBeforeUnmount(() => {
         <LexiconPanel />
       </section>
 
-      <section v-else-if="activeMainTab === 'research'" class="single-column" aria-label="AI Research Agent">
+      <section v-else-if="tabHien === 'research'" class="single-column" aria-label="AI Research Agent">
         <ResearchPanel />
       </section>
 
       <!-- Tab Thư viện: 2 sub-tab SONG SONG — 🔯 Tử Vi (sao/cung/cục) ⟷ 📚 Sách phục chế -->
-      <section v-else-if="activeMainTab === 'library'" class="single-column" aria-label="Thư viện">
+      <section v-else-if="tabHien === 'library'" class="single-column" aria-label="Thư viện">
         <nav class="tuvi-school-tabs" aria-label="Thư viện: 2 mảng">
           <button type="button" :class="{ active: libSubTab === 'tu-vi' }" @click="libSubTab = 'tu-vi'">
             <span class="school-mark">🔯</span>
@@ -1013,13 +1007,11 @@ onBeforeUnmount(() => {
         <div v-show="libSubTab === 'sach'">
           <TabIntro
             icon="lexicon"
-            title="📚 Thư viện phục chế — Sách Việt Đông phương"
-            purpose="Sách Tứ Trụ / Tử Vi / Chu Dịch / Bát Tự / Bốc Phệ tiếng Việt — đã phục chế từ PDF scan qua Tesseract OCR + Gemma 4 cleanup, hoặc trực tiếp text-layer qua MarkItDown. Tất cả publish-ready markdown, đọc trực tiếp trên web. Anh đọc, tham chiếu, search full-text trên toàn bộ corpus."
+            title="Thư viện sách"
+            purpose="Sách Tử Vi, Bát Tự, Kinh Dịch và bói Dịch đã số hoá, đọc ngay trên trang."
             :steps="[
-              'Sidebar trái: 14+ sách grouped 8 categories (Kinh Điển / Tứ Trụ / Tử Vi / Bốc Phệ / Chu Dịch / Dịch Số / Chuyên Đề / Lịch).',
-              'Click 1 sách → render markdown, paginate 20K chars/trang để load nhanh.',
-              'Search bar: full-text trên 12.5M chars — gõ thuật ngữ (Thiên Can, Dụng Thần, Tả Phụ, ...) → click hit → mở đúng sách.',
-              'Mỗi đêm sau khi pipeline phục chế xong thêm sách → CI deploy → auto hiện trên đây.'
+              'Chọn sách ở danh sách bên trái.',
+              'Tìm một chữ trong mọi cuốn, ví dụ Thiên Can hay Tả Phụ, bấm kết quả để mở đúng cuốn.'
             ]"
           />
           <SachDungToiDau v-if="isOwner && libSubTab === 'sach'" />
@@ -1027,11 +1019,11 @@ onBeforeUnmount(() => {
         </div>
       </section>
 
-      <section v-else-if="activeMainTab === 'wiki'" class="single-column" aria-label="Wiki Tổ sư - Đệ tử">
+      <section v-else-if="tabHien === 'wiki'" class="single-column" aria-label="Wiki Tổ sư - Đệ tử">
         <MasterView />
       </section>
 
-      <section v-else-if="activeMainTab === 'publishing'" class="single-column" aria-label="Workspace dịch sách">
+      <section v-else-if="tabHien === 'publishing'" class="single-column" aria-label="Workspace dịch sách">
         <LibraryView
           v-if="!publishingSelectedBook"
           @open-book="openBookInWorkspace"
@@ -1043,35 +1035,35 @@ onBeforeUnmount(() => {
         />
       </section>
 
-      <section v-else-if="activeMainTab === 'settings'" class="single-column" aria-label="Cài đặt hệ thống">
+      <section v-else-if="tabHien === 'settings'" class="single-column" aria-label="Cài đặt hệ thống">
         <SettingsPanel />
       </section>
 
-      <section v-else-if="activeMainTab === 'admin'" class="single-column" aria-label="Admin dashboard">
+      <section v-else-if="tabHien === 'admin'" class="single-column" aria-label="Admin dashboard">
         <AdminPanel />
       </section>
 
-      <section v-else-if="activeMainTab === 'chan-dung'" class="single-column" aria-label="Chân Dung khách hàng">
+      <section v-else-if="tabHien === 'chan-dung'" class="single-column" aria-label="Chân Dung khách hàng">
         <ChanDungPanel @open-product="onOpenProduct" @open-page="onOpenPage" />
       </section>
 
-      <section v-else-if="activeMainTab === 'hoi-hermes'" class="single-column" aria-label="Hỏi Hermes — Hội Đồng đa trường phái">
+      <section v-else-if="tabHien === 'hoi-hermes'" class="single-column" aria-label="Hỏi Hermes — Hội Đồng đa trường phái">
         <HoiHermesPanel />
       </section>
 
-      <section v-else-if="activeMainTab === 'deep-reading'" class="single-column" aria-label="Luận Sâu Trọn Đời">
+      <section v-else-if="tabHien === 'deep-reading'" class="single-column" aria-label="Luận Sâu Trọn Đời">
         <DeepReadingPanel />
       </section>
 
-      <section v-else-if="activeMainTab === 'admin-hermes'" class="single-column" aria-label="Phòng Quản Trị Hermes">
+      <section v-else-if="tabHien === 'admin-hermes'" class="single-column" aria-label="Phòng Quản Trị Hermes">
         <HermesAdminPanel />
       </section>
 
-      <section v-else-if="activeMainTab === 'atom-verify'" class="single-column" aria-label="Bàn duyệt Atoms">
+      <section v-else-if="tabHien === 'atom-verify'" class="single-column" aria-label="Bàn duyệt Atoms">
         <AtomVerifyPanel />
       </section>
 
-      <section v-else-if="activeMainTab === 'pytago'" class="maihoa-page" aria-label="Trang trường phái Pytago">
+      <section v-else-if="tabHien === 'pytago'" class="maihoa-page" aria-label="Trang trường phái Pytago">
         <ThanSoPanel />
       </section>
 
@@ -1081,7 +1073,7 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- Floating Hermes chat — luôn hiện ở góc dưới phải mọi tab -->
-    <YiHermesChat :active-tab="activeMainTab" />
+    <YiHermesChat v-if="isAuthenticated" :active-tab="activeMainTab" />
 
     <!-- Global wiki popup — hiển thị khi click 1 thuật ngữ Tử Vi trong panel -->
     <WikiPopup />

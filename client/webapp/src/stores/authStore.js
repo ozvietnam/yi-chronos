@@ -14,6 +14,8 @@ export const currentUser = ref(null);
 export const currentPerson = ref(null);
 export const sessionToken = ref(null);
 const isLoadingAuth = ref(false);
+// Đã biết chắc người đang xem là khách hay có tài khoản (lượt /me đầu tiên đã xong).
+export const authReady = ref(false);
 const authError = ref("");
 
 function _persist() {
@@ -68,6 +70,7 @@ async function loadCurrentUser() {
     currentUser.value = null;
   } finally {
     isLoadingAuth.value = false;
+    authReady.value = true;
   }
 }
 

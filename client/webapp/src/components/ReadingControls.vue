@@ -35,7 +35,7 @@ const LEADING_OPTS = [
       :title="'Cỡ chữ & nền đọc'"
       @click="open = !open"
       aria-label="Cỡ chữ và nền đọc"
-      aria-expanded="open"
+      :aria-expanded="open"
     >
       <span class="rc-fab-a">A</span>
     </button>
@@ -105,7 +105,7 @@ const LEADING_OPTS = [
 <style scoped>
 .rc-root {
   position: fixed;
-  right: 18px;
+  left: 18px;   /* bên phải là nút Hermes: để chung một góc thì hai nút đè nhau */
   bottom: 18px;
   z-index: 1200;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
@@ -134,7 +134,7 @@ const LEADING_OPTS = [
 
 .rc-panel {
   position: absolute;
-  right: 0;
+  left: 0;
   bottom: 54px;
   width: 260px;
   background: var(--bg-card-strong, rgba(28, 42, 56, 0.98));
@@ -250,5 +250,11 @@ const LEADING_OPTS = [
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
+}
+
+/* Điện thoại: nút nổi che mất chữ và nút bấm, nên đặt ở góc trên của đầu trang. */
+@media (max-width: 720px) {
+  .rc-root { position: absolute; left: auto; right: 26px; top: 24px; bottom: auto; }
+  .rc-panel { left: auto; right: 0; top: 54px; bottom: auto; }
 }
 </style>

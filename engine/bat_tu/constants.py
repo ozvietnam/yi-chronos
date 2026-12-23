@@ -167,6 +167,6 @@ PILLAR_NAMES_VI: dict[str, str] = {
 PILLAR_DOMAIN: dict[str, str] = {
     "year": "Tổ tiên / vận sơ ấu (0-15 tuổi)",
     "month": "Cha mẹ / vận thanh xuân (16-30 tuổi)",
-    "day": "Bản thân (Day Master) + vợ chồng (31-45 tuổi)",
+    "day": "Bản thân + vợ chồng (31-45 tuổi)",
     "hour": "Con cái / hậu vận (46+ tuổi)",
 }

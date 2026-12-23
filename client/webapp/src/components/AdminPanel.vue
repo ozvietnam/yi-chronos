@@ -5,6 +5,7 @@
  * 3 sub-tabs: Dashboard / Users / Audit log
  */
 import { ref, onMounted, computed, watch } from "vue";
+import BuocDiPanel from "./BuocDiPanel.vue";
 import { sessionToken, currentUser, isOwner } from "../stores/authStore.js";
 
 const subTab = ref("dashboard"); // 'dashboard' | 'users' | 'audit' | 'vip'
@@ -622,7 +623,10 @@ const actionIcon = {
       <button :class="{ active: subTab === 'vip' }" @click="subTab = 'vip'">🗄 Gói VIP (lưu trữ)</button>
       <button :class="{ active: subTab === 'xu' }" @click="subTab = 'xu'">💰 Doanh thu / Xu</button>
       <button :class="{ active: subTab === 'activity' }" @click="subTab = 'activity'">💬 Hỏi đáp</button>
+      <button :class="{ active: subTab === 'buoc' }" @click="subTab = 'buoc'">Khách dừng ở đâu</button>
     </nav>
+
+    <BuocDiPanel v-if="subTab === 'buoc'" class="ap-section" :headers="authHeaders()" />
 
     <!-- ─── DASHBOARD ─────────────────────────────────────────────────────── -->
     <section v-if="subTab === 'dashboard'" class="ap-section">

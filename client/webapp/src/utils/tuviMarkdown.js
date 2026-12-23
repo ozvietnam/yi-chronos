@@ -14,6 +14,6 @@ export function renderMarkdown(text) {
     .replace(/^## (.+)$/gm, '<h4>$1</h4>')
     .replace(/^\*\*(.+?)\*\*/gm, '<strong>$1</strong>')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/^- (.+)$/gm, '<li>$1</li>')   // trước khi gộp đoạn: không thì mục cuối nuốt luôn các đoạn sau nó
     .replace(/\n\n/g, '</p><p>')
-    .replace(/^- (.+)$/gm, '<li>$1</li>')
 }

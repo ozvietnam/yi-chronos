@@ -17,6 +17,7 @@ import {
   forgotPassword, resetPassword,
 } from "../stores/authStore.js";
 import { lanViDoi } from "../stores/viXu.js";
+import { ghiBuoc } from "../lib/buoc.js";
 // MỘT NGUỒN hồ sơ (Anh 2026-07-18): modal chuyển hồ sơ dùng CÙNG list với tab Hồ sơ +
 // các panel (userDataStore), KHÔNG dùng listPersons cũ (chỉ có seed founder → sót người đã thêm).
 import {
@@ -47,6 +48,11 @@ const signupError = ref("");
 const signupBusy = ref(false);
 const showMenu = ref(false);
 const rootBadge = ref(null); // gốc .user-badge — dùng để phát hiện click ra ngoài menu 👤
+// Nơi khác trong trang mời đăng ký / đăng nhập (lib/loiDeHieu.js → moDangKy).
+const onMoDangKy = (e) => { loginTab.value = e.detail === "login" ? "login" : "signup"; showLogin.value = true; };
+onMounted(() => window.addEventListener("yi-mo-dang-ky", onMoDangKy));
+onBeforeUnmount(() => window.removeEventListener("yi-mo-dang-ky", onMoDangKy));
+watch([showLogin, loginTab], () => { if (showLogin.value && loginTab.value === "signup") ghiBuoc("mo_dang_ky"); });
 const showPasswordModal = ref(false);
 const showUsersModal = ref(false);
 const showSwitchPersonModal = ref(false);
@@ -165,6 +171,7 @@ async function handleSignup() {
   try {
     const r = await signup(f.email, f.display_name, f.password);
     if (r.ok) {
+      ghiBuoc("dang_ky");
       showLogin.value = false;
       signupForm.value = { email: "", display_name: "", password: "", confirm: "" };
       loginTab.value = "login";
@@ -344,7 +351,7 @@ async function submitChangePassword() {
     <!-- Guest state -->
     <template v-else>
       <button class="ub-pill ub-guest" @click="showLogin = true">
-        🔑 Đăng nhập
+        Đăng nhập / Đăng ký
       </button>
     </template>
 
@@ -373,7 +380,7 @@ async function submitChangePassword() {
           <p v-if="loginError" class="ub-error">{{ loginError }}</p>
           <p class="ub-hint">
             <a href="#" class="ub-link" @click.prevent="loginTab = 'forgot'; forgotError = ''; forgotSuccess = ''">Quên mật khẩu?</a>
-            · Chưa có tài khoản? Bấm tab <b>Đăng ký</b> bên trên.
+            · Chưa có tài khoản? <a href="#" class="ub-link" @click.prevent="loginTab = 'signup'">Đăng ký miễn phí</a>
           </p>
           <div class="ub-modal-actions">
             <button type="button" class="ub-btn-secondary" @click="showLogin = false">Huỷ</button>

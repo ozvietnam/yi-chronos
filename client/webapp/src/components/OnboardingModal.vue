@@ -10,22 +10,33 @@ import {
   currentUser, currentPerson, needsProfileSetup, setupProfile, isAuthenticated,
 } from "../stores/authStore.js";
 import { fetchAvailablePersons } from "../stores/tuviPersonStore.js";
+import { persons as hoSoKhach } from "../stores/profileStore.js";
+import { loadMyPersons } from "../stores/userDataStore.js";
+import { ghiBuoc } from "../lib/buoc.js";
+import ONgaySinh from "./ONgaySinh.vue";
 
 const visible = computed(() => isAuthenticated.value && needsProfileSetup.value);
 
 const form = ref({
   name: "",
   gender: "nam",
-  birth_date: "", // YYYY-MM-DD
-  birth_time: "12:00",
+  sinh: "", // YYYY-MM-DDTHH:mm
   birth_place: "",
   timezone: "Asia/Ho_Chi_Minh",
 });
 const busy = ref(false);
 const error = ref("");
+const loiSinh = ref("");
 
-// Pre-fill name from user.display_name once
+// Khách vừa xem lá số rồi mới đăng ký: điền sẵn ngày sinh họ đã nhập, để họ xem lại rồi bấm lưu
+// (không tự lưu: máy có thể dùng chung, hồ sơ trong máy chưa chắc là của người vừa đăng ký).
 function prefillName() {
+  const cu = hoSoKhach.value.find((p) => p.role === "self" && p.birth_datetime_local);
+  if (cu && !form.value.sinh) {
+    form.value.sinh = cu.birth_datetime_local.slice(0, 16);
+    if (["nam", "nữ"].includes(cu.gender)) form.value.gender = cu.gender;
+    if (cu.name && cu.name !== "Bạn") form.value.name = cu.name;
+  }
   if (!form.value.name && currentUser.value?.display_name) {
     form.value.name = currentUser.value.display_name;
   }
@@ -33,8 +44,8 @@ function prefillName() {
 
 async function submit() {
   error.value = "";
-  if (!form.value.birth_date) {
-    error.value = "Vui lòng nhập ngày sinh dương lịch";
+  if (loiSinh.value) {
+    error.value = loiSinh.value;
     return;
   }
   if (!form.value.gender) {
@@ -43,7 +54,7 @@ async function submit() {
   }
   busy.value = true;
   try {
-    const birth_datetime_local = `${form.value.birth_date}T${form.value.birth_time || "12:00"}:00`;
+    const birth_datetime_local = `${form.value.sinh}:00`;
     const r = await setupProfile({
       name: form.value.name || currentUser.value?.display_name,
       gender: form.value.gender,
@@ -52,7 +63,8 @@ async function submit() {
       birth_place: form.value.birth_place || null,
     });
     // Refresh available persons so dropdown tử vi update ngay
-    await fetchAvailablePersons();
+    ghiBuoc("luu_ho_so");
+    await Promise.all([fetchAvailablePersons(), loadMyPersons()]);
     // Notify user that auto-pipeline started in background
     if (r?.auto_pipeline_started) {
       // Stay open with success banner for ~3s so user reads the message
@@ -84,9 +96,7 @@ watch(visible, (v) => { if (v) prefillName(); }, { immediate: true });
         <header>
           <h2>✨ Chào mừng đến với YI-CHRONOS</h2>
           <p>
-            Để xem lá số Tử Vi / Bát Tự / Mai Hoa của riêng bạn, hệ thống cần thông tin
-            <b>ngày-giờ sinh dương lịch</b>. Bạn chỉ phải nhập <b>1 lần duy nhất</b> — các
-            lần đăng nhập sau sẽ tự động dùng.
+            Xem lại ngày giờ sinh rồi bấm lưu. Bạn chỉ nhập <b>một lần</b>, các mục đều dùng chung.
           </p>
         </header>
 
@@ -104,15 +114,9 @@ watch(visible, (v) => { if (v) prefillName(); }, { immediate: true });
             </select>
           </label>
 
-          <div class="ob-row">
-            <label>
-              <span>Ngày sinh dương lịch</span>
-              <input v-model="form.birth_date" type="date" required />
-            </label>
-            <label>
-              <span>Giờ sinh (giờ:phút)</span>
-              <input v-model="form.birth_time" type="time" required />
-            </label>
+          <div>
+            <span class="ob-nhan">Ngày giờ sinh, theo dương lịch</span>
+            <ONgaySinh v-model="form.sinh" @loi="(l) => (loiSinh = l)" />
           </div>
 
           <label>
@@ -143,8 +147,8 @@ watch(visible, (v) => { if (v) prefillName(); }, { immediate: true });
         </form>
 
         <p class="ob-hint">
-          🔒 Thông tin này lưu riêng cho bạn. Không hiển thị với user khác.
-          Có thể chỉnh sửa sau trong tab <b>👨‍👩 Người thân</b> → mục <em>self</em>.
+          🔒 Thông tin này chỉ mình bạn xem được.
+          Muốn sửa thì vào mục <b>Hồ sơ</b>.
         </p>
       </div>
     </div>

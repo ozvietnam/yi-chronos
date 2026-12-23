@@ -113,6 +113,7 @@ export function addPerson(data) {
     id: newId("p"),
     name: data.name || "",
     role: data.role || "other",
+    gender: data.gender || "",
     birth_year: Number(data.birth_year) || null,
     birth_datetime_local: data.birth_datetime_local || "",
     birth_location: data.birth_location || "",

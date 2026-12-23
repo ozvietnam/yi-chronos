@@ -1,9 +1,9 @@
 /**
- * Tests for App.vue — ứng dụng khởi động được, và dòng báo lỗi dùng chung tự hết.
+ * Tests for App.vue — ứng dụng khởi động được, khách mới vào thấy trang đầu, và mục cần tài khoản
+ * hiện lời mời thay cho lỗi 401 (ADR-0031).
  *
- * Dòng đỏ "Không thể tải Trạng thái vũ trụ" hiện ở MỌI mục. Một lượt tải hỏng giữa phiên (máy
- * chủ đang khởi động lại, mạng rớt) không được để nó nằm suốt buổi khi người dùng đang đọc mục
- * khác. Ngược lại, khi mọi thứ bình thường thì các mục khác không được gọi API này suốt đời trang.
+ * Số liệu vũ trụ chỉ mục Vũ trụ dùng: vào trang đầu không gọi, không thấy lỗi của nó; đang ở mục
+ * ấy mà máy chủ lỗi thì tự thử lại và dòng lỗi tự hết.
  *
  * Mount App.vue THẬT: cũng là lưới bắt lỗi "dùng tên chưa import" trong các hàm chạy theo đồng
  * hồ của App.vue — `vite build` không bắt được loại lỗi đó.
@@ -12,9 +12,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp, nextTick } from "vue";
 
+// Bốn khung hình của mục Vũ trụ cần WebGL và số liệu thật — không phải thứ tệp này thử.
+vi.mock("./components/UniverseCore.vue", () => ({ __esModule: true, __v_isVNode: false, default: { render: () => null } }));
+vi.mock("./components/EnergyWeatherPanel.vue", () => ({ __esModule: true, __v_isVNode: false, default: { render: () => null } }));
+vi.mock("./components/SkyChartPanel.vue", () => ({ __esModule: true, __v_isVNode: false, default: { render: () => null } }));
+vi.mock("./components/ZiweiOrbitPanel.vue", () => ({ __esModule: true, __v_isVNode: false, default: { render: () => null } }));
+
 import App from "./App.vue";
 
-const UNIVERSE_ERROR = "Không thể tải Trạng thái vũ trụ";
+const UNIVERSE_ERROR = "Chưa lấy được số liệu thiên văn";
 
 describe("App.vue — dữ liệu vũ trụ và dòng báo lỗi dùng chung", () => {
   let app;
@@ -83,49 +89,77 @@ describe("App.vue — dữ liệu vũ trụ và dòng báo lỗi dùng chung", (
     vi.useRealTimers();
   });
 
-  it("khởi động: hỏi trạng thái vũ trụ đúng một lần và không báo lỗi", async () => {
+  const sangMuc = async (muc) => {
+    window.dispatchEvent(new CustomEvent("yi-nav-tab", { detail: muc }));
+    await settle();
+  };
+
+  it("khách mới vào: thấy ô nhập ngày sinh, không gọi số liệu vũ trụ, không thấy lỗi", async () => {
+    universeDown = true;
     await mountApp();
-    expect(universeCalls()).toBe(1);
+    await vi.advanceTimersByTimeAsync(10 * 60 * 1000);
+    expect(host.textContent).toContain("Xem lá số của bạn");
+    expect(host.querySelector('input[aria-label="Năm sinh"]')).not.toBeNull();
+    expect(host.querySelector(".topbar-clocks")).toBeNull();
+    expect(universeCalls()).toBe(0);
     expect(banner()).toBeNull();
   });
 
-  it("mọi thứ bình thường: ở mục khác thì không gọi API vũ trụ nền suốt đời trang", async () => {
-    await mountApp();                                    // mục mặc định là Hồ sơ
+  it.each(["tu-vi", "bat-tu", "chan-dung", "hoi-hermes", "my-publications", "settings", "deep-reading"])(
+    "khách bấm mục cần tài khoản (%s): thấy lời mời, bấm vào thì mở ô đăng ký", async (muc) => {
+      await mountApp();
+      await sangMuc(muc);
+      expect(host.textContent).toContain("Phần này cần tài khoản");
+      [...host.querySelectorAll("button")].find((b) => b.textContent.includes("Đăng ký miễn phí")).click();
+      await settle();
+      expect(document.body.textContent).toContain("Xác nhận mật khẩu");
+    });
+
+  it("đang đọc giữa trang: sang mục khác hay bấm Trang đầu đều quay lên đầu", async () => {
+    await mountApp();
+    window.scrollTo = vi.fn();
+    await sangMuc("profiles");
+    expect(window.scrollTo).toHaveBeenCalledTimes(1);
+    host.querySelector(".tab-dau").click(); await settle();
+    host.querySelector(".tab-dau").click(); await settle();
+    expect(window.scrollTo).toHaveBeenCalledTimes(3);
+    expect(host.querySelectorAll("section.maihoa-page")).toHaveLength(0);   // khung Lục Hào không được hiện kèm trang đầu
+  });
+
+  it("mục chỉ dành cho chủ: khách bị đưa về trang đầu", async () => {
+    await mountApp();
+    await sangMuc("admin");
+    expect(host.textContent).toContain("Xem lá số của bạn");
+  });
+
+  it("mở mục Vũ trụ: tải ngay một lượt, rời đi thì thôi gọi", async () => {
+    await mountApp();
+    await sangMuc("universe");
+    expect(universeCalls()).toBe(1);
+    await sangMuc("profiles");
     await vi.advanceTimersByTimeAsync(10 * 60 * 1000);
     expect(universeCalls()).toBe(1);
   });
 
-  it("lượt tải hỏng giữa phiên: dòng lỗi tự hết khi máy chủ bình thường trở lại, dù đang ở mục khác", async () => {
+  it("đang ở mục Vũ trụ mà máy chủ lỗi: cứ hai phút thử lại một lần, lành thì dòng lỗi tự hết", async () => {
     await mountApp();
-    universeDown = true;
-    host.querySelector(".refresh-button").click();       // lượt làm mới rơi đúng lúc máy chủ lỗi
-    await settle();
-    expect(banner()).toContain(UNIVERSE_ERROR);
-    const callsWhenFailed = universeCalls();
-
-    universeDown = false;                                // máy chủ đã bình thường
-    await vi.advanceTimersByTimeAsync(150 * 1000);       // hạn 2 phút + một nhịp kiểm tra 30 giây
-    await nextTick();
-    expect(banner()).toBeNull();
-    expect(universeCalls()).toBe(callsWhenFailed + 1);
-
-    await vi.advanceTimersByTimeAsync(10 * 60 * 1000);   // đã lành thì thôi, không gọi nền nữa
-    expect(universeCalls()).toBe(callsWhenFailed + 1);
-  });
-
-  it("máy chủ còn lỗi: cứ tới hạn thì thử lại, không dội liên tục", async () => {
-    await mountApp();
+    await sangMuc("universe");
     universeDown = true;
     host.querySelector(".refresh-button").click();
     await settle();
+    expect(banner()).toContain(UNIVERSE_ERROR);
     const callsWhenFailed = universeCalls();
 
-    await vi.advanceTimersByTimeAsync(119 * 1000);
-    expect(universeCalls()).toBe(callsWhenFailed);       // chưa tới hạn 2 phút
-    await vi.advanceTimersByTimeAsync(10 * 60 * 1000);
+    await vi.advanceTimersByTimeAsync(110 * 1000);
+    expect(universeCalls()).toBe(callsWhenFailed);       // chưa tới hạn, không dội máy chủ đang lỗi
+    await vi.advanceTimersByTimeAsync(8 * 60 * 1000);
     const retries = universeCalls() - callsWhenFailed;
-    expect(retries).toBeGreaterThanOrEqual(4);           // ~ mỗi 2 phút một lượt
+    expect(retries).toBeGreaterThanOrEqual(3);
     expect(retries).toBeLessThanOrEqual(5);
-    expect(banner()).toContain(UNIVERSE_ERROR);
+
+    universeDown = false;
+    await vi.advanceTimersByTimeAsync(150 * 1000);
+    await nextTick();
+    expect(banner()).toBeNull();
   });
 });

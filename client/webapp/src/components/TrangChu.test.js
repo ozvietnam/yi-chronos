@@ -1,0 +1,104 @@
+/**
+ * Trang đầu (ADR-0031): khách nhập ngày sinh là thấy lá số, không cần tài khoản; giới tính phải tới
+ * được máy chủ (trước đây hồ sơ khách không lưu giới tính nên lá nữ bị tính theo nam); số đếm bước
+ * không mang ngày sinh theo.
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createApp, nextTick } from "vue";
+
+const CUNG = [
+  { cung: "menh", ten: "Mệnh", noi_ve: "tính cách", chi: "hoi", sao: ["Liêm Trinh"], muon_sao: false, nhac: "", dong_dang: [], cau: [], khac: [], hien: 3, tu_soi: "?" },
+  { cung: "tai_bach", ten: "Tài Bạch", noi_ve: "tiền bạc", chi: "ti", sao: ["Tử Vi"], muon_sao: true, nhac: "", dong_dang: [], cau: [], khac: [], hien: 3, tu_soi: "?" },
+];
+
+describe("TrangChu", () => {
+  let app, host, goi, trangThai;
+  const cho = async () => { for (let i = 0; i < 8; i += 1) { await new Promise((r) => setTimeout(r, 0)); await nextTick(); } };
+  const dat = (el, v) => { el.value = v; el.dispatchEvent(new Event(el.tagName === "SELECT" ? "change" : "input")); };
+  const o = (nhan) => host.querySelector(`[aria-label="${nhan}"]`);
+  const thanGoi = (duong) => goi.filter((g) => g.url.includes(duong)).map((g) => JSON.parse(g.body || "{}"));
+
+  beforeEach(async () => {
+    vi.resetModules();
+    localStorage.clear(); sessionStorage.clear(); document.body.innerHTML = "";
+    goi = []; trangThai = 200;
+    Element.prototype.scrollIntoView = vi.fn();
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      goi.push({ url: String(url), body: opt.body });
+      const than = String(url).includes("from-birth")
+        ? (trangThai === 200 ? { muoi_hai_cung: CUNG, lop_1_chuyen_ve_anh: "## Chuyện\n\nBạn sinh năm **Canh Ngọ**", la_so_input: { than_palace: "ti" } } : { detail: "x" })
+        : { status: "guest" };
+      return { ok: !String(url).includes("from-birth") || trangThai === 200, status: trangThai, json: async () => than };
+    }));
+    host = document.createElement("div"); document.body.appendChild(host);
+    const { default: TrangChu } = await import("./TrangChu.vue");
+    app = createApp(TrangChu); app.mount(host); await cho();
+  });
+  afterEach(() => { app.unmount(); vi.unstubAllGlobals(); });
+
+  async function dien({ gioi = "nữ", d = "14", m = "3", y = "1990", h = "8" } = {}) {
+    if (gioi) host.querySelector(`input[value="${gioi}"]`).click();
+    dat(o("Ngày sinh"), d); dat(o("Tháng sinh"), m); dat(o("Năm sinh"), y); if (h) dat(o("Giờ sinh"), h);
+    await cho();
+    host.querySelector("form").dispatchEvent(new Event("submit", { cancelable: true }));
+    await cho();
+  }
+
+  it("nhập đủ → thấy lá số, đúng ngày giờ và GIỚI TÍNH đã nhập", async () => {
+    await dien();
+    expect(thanGoi("from-birth")).toHaveLength(1);
+    expect(thanGoi("from-birth")[0]).toMatchObject({ birth_datetime_local: "1990-03-14T08:00", gender: "nữ" });
+    expect(host.querySelectorAll(".lsl-o")).toHaveLength(2);
+    expect(host.textContent).toContain("Canh Ngọ");
+    expect(host.textContent).toContain("Giữ lại lá số này");
+  });
+
+  it("cung mượn sao thì ô ghi trống, không ghi như có sao", async () => {
+    await dien();
+    expect(host.querySelectorAll(".lsl-o")[1].textContent).toContain("trống");
+    expect(host.querySelectorAll(".lsl-o")[1].querySelector(".lsl-sao").textContent).not.toContain("Tử Vi");
+  });
+
+  it.each([
+    [{ d: "31", m: "2" }, "không có trên lịch"],
+    [{ h: "" }, "chọn giờ sinh"],
+    [{ gioi: "" }, "chọn nam hay nữ"],
+    [{ y: "90" }, "đủ ngày, tháng, năm"],
+  ])("thiếu hoặc sai %j → nói rõ chỗ cần sửa, không gọi máy chủ", async (sai, cau) => {
+    await dien(sai);
+    expect(host.querySelector("[role=alert]").textContent).toContain(cau);
+    expect(thanGoi("from-birth")).toHaveLength(0);
+  });
+
+  it("bấm một ô → mở đúng cung ấy để đọc", async () => {
+    await dien();
+    host.querySelectorAll(".lsl-o")[1].click(); await cho();
+    expect(document.getElementById("cung-tai_bach").open).toBe(true);
+  });
+
+  it("máy chủ hỏng → câu dễ hiểu và nút thử lại, không hiện mã lỗi", async () => {
+    trangThai = 500;
+    await dien();
+    const loi = host.querySelector("[role=alert]").textContent;
+    expect(loi).toContain("thử lại"); expect(loi).not.toMatch(/500|HTTP|detail/);
+    trangThai = 200;
+    [...host.querySelectorAll("button")].find((b) => b.textContent === "Thử lại").click(); await cho();
+    expect(host.querySelectorAll(".lsl-o")).toHaveLength(2);
+  });
+
+  it("đếm bước: mỗi bước một lần, không mang ngày sinh, giới tính hay tên", async () => {
+    await dien();
+    const dem = thanGoi("/api/buoc");
+    expect(dem.map((x) => x.buoc)).toEqual(["xem_la_so", "thay_la_so"]);
+    dem.forEach((x) => expect(Object.keys(x).sort()).toEqual(["buoc", "may", "nguon", "phien"]));
+    expect(goi.filter((g) => g.url.includes("/api/buoc")).map((g) => g.body).join()).not.toMatch(/1990|nữ|Bạn/);
+  });
+
+  it("hồ sơ khách có đủ khoá để các mục khác chọn và đổi người được", async () => {
+    await dien();
+    const { persons, activePerson, activePersonKey } = await import("../stores/userDataStore.js");
+    expect(persons.value[0].person_key).toBeTruthy();
+    expect(activePerson.value.person_key).toBe(activePersonKey.value);
+    expect(activePerson.value).toMatchObject({ gender: "nữ", relationship: "self" });
+  });
+});
