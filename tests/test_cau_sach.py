@@ -191,7 +191,8 @@ def test_ba_me_bai_dai_viet_cung_luc(may):
     import threading
     hen = threading.Barrier(3, timeout=20)
     may(lambda ms: hen.wait() and _bai_sau(ms) or _bai_sau(ms))
-    assert list(_nguoi().phe_menh_sau()["section_lengths"]) == [k for k, _, _ in az.TuViAnalyzer._PHE_MENH_SAU_BATCH_1 + az.TuViAnalyzer._PHE_MENH_SAU_BATCH_2]
+    may_viet = [k for k, _, _ in az.TuViAnalyzer._PHE_MENH_SAU_BATCH_1 + az.TuViAnalyzer._PHE_MENH_SAU_BATCH_2]
+    assert list(_nguoi().phe_menh_sau()["section_lengths"]) == [may_viet[0], "khoi_bat_tu", *may_viet[1:]]      # phần bốn trụ do mã viết
 
 
 def test_khoa_co_dau_van_ghep_duoc_cau_sach(may):
@@ -214,8 +215,8 @@ def test_bai_dai_dung_bang_tinh_san(may, monkeypatch):
     assert phe["khoi_bat_tu"].startswith("- Năm: Nhâm (thủy) Tuất (thổ)\n- Tháng: Đinh (hỏa) Mùi (thổ)")     # bảng do mã in, không qua máy viết
     assert phe["dai_han_luu_nien"].startswith("- 2026 Bính Ngọ: lưu niên đứng ở cung Nô Bộc") and "Thiên Đồng hóa Lộc ở cung Quan Lộc" in phe["dai_han_luu_nien"]
     for he, nguoi in ((h[0]["content"], h[1]["content"]) for h in hoi):
-        for dong in ("Tháng: Đinh (hỏa) Mùi (thổ)", "Ngày: Quý (thủy) Mão (mộc)", "Giờ: Đinh (hỏa) Tỵ (hỏa)",
-                     "2026 Bính Ngọ: lưu niên đứng ở cung Nô Bộc", "2027 Đinh Mùi: lưu niên đứng ở cung Thiên Di", 'gọi là "chị" suốt bài'):
+        assert "Đinh (hỏa) Mùi" not in nguoi            # bốn trụ do mã viết trọn, máy không cần thấy (ADR-0036)
+        for dong in ("2026 Bính Ngọ: lưu niên đứng ở cung Nô Bộc", "2027 Đinh Mùi: lưu niên đứng ở cung Thiên Di", 'gọi là "chị" suốt bài'):
             assert dong in nguoi, dong
         assert "DUMP" not in he + nguoi and not re.search(r"(?<!\w)Anh(?!\w)", he)
 
