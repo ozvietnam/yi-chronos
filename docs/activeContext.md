@@ -4,7 +4,7 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
-## Phiên 2026-12-23 (đêm): hội đồng tra bản chữ Hán, bài 99 xu viết ở nền — ADR-0022, ADR-0023
+## Phiên 2026-12-23 (đêm): hội đồng tra bản chữ Hán, bài 99 xu viết ở nền — ADR-0023, ADR-0024
 - **CEO:** "Duyệt 1-4". (1) PR #103 đã gộp, đã lên máy chủ (`1c9e3066`, đẩy tay). (2) Đã xoá các dòng máy chế trong `concept_index`: 177 ở máy
   chủ, 127 ở máy phát triển. Sao lưu: `data/yi_wiki/wiki.sqlite3.bak-mayche-20261223*` ở mỗi máy (có tên người xem, không đưa vào git).
   Còn 182 đường nối mồ côi trong `atom_relations`, vô hại, chưa xoá.

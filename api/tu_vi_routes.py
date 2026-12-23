@@ -1106,7 +1106,7 @@ def _nguoi_doc_sau(person_key: Optional[str], request: Request):
 
 @router.post("/phe-menh-sau")
 def yi_tuvi_phe_menh_sau(req: _AnalyzeRequest, request: Request) -> dict:
-    """Bài đọc sâu 10 phần, 99 xu, viết ở nền (ADR-0023): trả lời ngay "processing"; hỏi tiếp ở /phe-menh-sau/tinh-trang.
+    """Bài đọc sâu 10 phần, 99 xu, viết ở nền (ADR-0024): trả lời ngay "processing"; hỏi tiếp ở /phe-menh-sau/tinh-trang.
 
     Owner miễn. Đã có bài thì xem lại miễn phí. Xu chỉ trừ khi bài viết xong và đủ mười phần.
     """

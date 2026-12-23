@@ -1,5 +1,5 @@
 /**
- * Bài đọc sâu 99 xu viết ở nền (ADR-0023). Bấm một lần, máy chủ viết; trang này chỉ hỏi thăm.
+ * Bài đọc sâu 99 xu viết ở nền (ADR-0024). Bấm một lần, máy chủ viết; trang này chỉ hỏi thăm.
  * Đóng trang rồi mở lại, hay mở ở máy khác, vẫn thấy bài hoặc thấy bài đang viết tới đâu. Hỏi thăm không trừ xu.
  */
 import { ref } from "vue";

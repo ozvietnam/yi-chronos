@@ -54,7 +54,7 @@ def deepread_run(self, *, firebase_uid: str = "", person_key: str = "self",
 
 @celery_app.task(name="yi.deepread.phe_menh_sau", max_retries=0, acks_late=False, ignore_result=True, queue="q_deepread")
 def phe_menh_sau_run(*, viec: str, uid: int) -> None:
-    """Bài đọc sâu 10 phần, 99 xu (ADR-0023). Kết quả nằm ở phiếu và chỗ lưu bài, không nằm trong hàng đợi. Nhiều nhất một lần."""
+    """Bài đọc sâu 10 phần, 99 xu (ADR-0024). Kết quả nằm ở phiếu và chỗ lưu bài, không nằm trong hàng đợi. Nhiều nhất một lần."""
     from engine.tu_vi.doc_sau_nen import chay
     chay(viec, uid)
 

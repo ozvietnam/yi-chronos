@@ -1,4 +1,4 @@
-"""ADR-0023: bài đọc sâu 99 xu viết ở nền. Khoá luật tiền và luật riêng tư: bài hỏng không trừ, không trừ hai lần, không ai đọc bài người khác."""
+"""ADR-0024: bài đọc sâu 99 xu viết ở nền. Khoá luật tiền và luật riêng tư: bài hỏng không trừ, không trừ hai lần, không ai đọc bài người khác."""
 import json
 import sqlite3
 

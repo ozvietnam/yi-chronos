@@ -1,4 +1,4 @@
-"""ADR-0022: hội đồng ưu tiên bản dịch từ chữ Hán của Toàn Thư; bản phiên âm xếp sau; tìm đúng chuyện đang hỏi; lan đúng cạnh.
+"""ADR-0023: hội đồng ưu tiên bản dịch từ chữ Hán của Toàn Thư; bản phiên âm xếp sau; tìm đúng chuyện đang hỏi; lan đúng cạnh.
 
 Kho thử dựng trong tmp_path nên chạy được cả ở nơi không có wiki.sqlite3.
 """

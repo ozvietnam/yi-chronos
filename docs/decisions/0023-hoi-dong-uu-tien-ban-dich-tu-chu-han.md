@@ -1,4 +1,4 @@
-# ADR-0022: Hội đồng ưu tiên bản dịch từ chữ Hán, tìm đúng chuyện đang hỏi
+# ADR-0023: Hội đồng ưu tiên bản dịch từ chữ Hán, tìm đúng chuyện đang hỏi
 
 **Ngày:** 2026-12-23 · **Trạng thái:** đề xuất, chờ CEO gộp · **Liên quan:** ADR-0004, ADR-0016
 

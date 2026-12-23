@@ -1,4 +1,4 @@
-"""Bài đọc sâu 99 xu viết ở nền (ADR-0023): khách bấm xong có thể đóng trang, quay lại bất cứ lúc nào, ở máy nào cũng thấy bài.
+"""Bài đọc sâu 99 xu viết ở nền (ADR-0024): khách bấm xong có thể đóng trang, quay lại bất cứ lúc nào, ở máy nào cũng thấy bài.
 
 Mỗi tài khoản có một tờ phiếu `u{uid}/_dang_viet.json` cạnh chỗ lưu bài. Máy chủ web ghi phiếu rồi gửi việc sang hàng đợi; máy viết nhận
 phiếu, viết, lưu bài, rồi mới trừ xu. Luật tiền: bài hỏng, bài thiếu hay máy bị ngắt giữa chừng thì không trừ; một phiếu trừ nhiều nhất
