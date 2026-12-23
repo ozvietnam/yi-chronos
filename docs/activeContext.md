@@ -6,7 +6,7 @@
 
 ## Phiên 2026-12-23 (chiều): soi toàn mảng, kế hoạch dọn sạch Tử Vi
 - **CEO giao:** "Soi việc, thư viện, kho tri thức, kho luật gốc xem. Còn việc gì, lập kết hoạch dọn sạch mảng tử vi giúp anh."
-- PR #102 (đợt 9) đã gộp (`main` = `96436517`).
+- PR #102 (đợt 9) đã gộp và lên máy chủ (`main` = `96436517`, đẩy tay), đã thử hai lá trên trang thật.
 - [Kế hoạch năm đợt](design/KE-HOACH-DON-SACH-TU-VI-2026-12-23.md), **chờ CEO duyệt**. Điều đáng nhớ nhất: cửa `cung_sao_mapping.py` không xét dấu
   duyệt và chỉ nhận hai loại máy tách ý cũ, nên 21.685 ý đã duyệt đứng ngoài; 980 ý `legacy-q1q3-ingest` bị loại oan (913 câu khớp chữ sách).
 - **Phiên song song:** nhánh `feat/doc-sau-cau-sach-that` (ở thư mục chính) đang viết lại bài đọc sâu, đụng `analyzer.py`, `TuViLaSoPanel.vue`,

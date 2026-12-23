@@ -1,7 +1,7 @@
 # ADR-0020: Nguyên lý gốc của Tử Vi: chữ của sao và khung cứng, dẫn được tới đâu nói tới đó
 
 - **Ngày:** 2026-12-23
-- **Trạng thái:** đã gộp (PR #102) 23/12
+- **Trạng thái:** đã gộp (PR #102) và lên máy chủ 23/12
 - **Người quyết:** CEO nêu hướng ("Sau tìm nguyên lý gốc", 23/12); chi tiết do Claude chọn
 
 ## Bối cảnh
