@@ -1,4 +1,4 @@
-"""Sổ đếm "khách đi tới bước nào" và lời góp ý (ADR-0030).
+"""Sổ đếm "khách đi tới bước nào" và lời góp ý (ADR-0031).
 
 Trả lời đúng một câu hỏi: người mới dừng lại ở đâu. Vì vậy chỉ giữ thứ cần cho câu hỏi ấy:
 ngày, tên bước, loại máy, và một mã phiên ngẫu nhiên do trình duyệt tự đặt, mất khi đóng thẻ.

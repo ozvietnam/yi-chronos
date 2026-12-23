@@ -1,5 +1,5 @@
 /**
- * Đếm "khách đi tới bước nào" (ADR-0030). Chỉ gửi: tên bước, điện thoại hay máy tính, nhãn nguồn
+ * Đếm "khách đi tới bước nào" (ADR-0031). Chỉ gửi: tên bước, điện thoại hay máy tính, nhãn nguồn
  * trong link (?tu=ban-be) và một mã phiên ngẫu nhiên nằm trong sessionStorage — đóng thẻ là mất.
  * Không gửi ngày sinh, tên, tài khoản. Không đếm chủ trang, cũng không đếm người đã bật
  * "đừng theo dõi" trong trình duyệt. Gửi hỏng thì thôi, không ảnh hưởng gì tới trang.

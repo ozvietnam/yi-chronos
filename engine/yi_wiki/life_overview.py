@@ -2,7 +2,7 @@
 
 Gọi hai phép tính chính của hệ (`cast_bat_tu`, `cast_ha_lac`) rồi xếp thành mười mục bằng lời thường
 để màn hình in ra. Không tự tính lại, không nuốt lỗi: bản trước gọi sai tên tham số rồi bắt mọi lỗi,
-nên ba mục dụng thần, đại vận, Hà Lạc rỗng suốt nhiều tháng mà không ai biết (ADR-0030).
+nên ba mục dụng thần, đại vận, Hà Lạc rỗng suốt nhiều tháng mà không ai biết (ADR-0031).
 """
 from __future__ import annotations
 

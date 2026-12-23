@@ -1,4 +1,4 @@
-"""Báo cáo Bát Tự miễn phí (ADR-0030): đủ mười mục, nam nữ khác chiều, không lộ chữ của máy.
+"""Báo cáo Bát Tự miễn phí (ADR-0031): đủ mười mục, nam nữ khác chiều, không lộ chữ của máy.
 
 Bản cũ gọi sai tên tham số rồi bắt mọi lỗi: dụng thần, đại vận, Hà Lạc rỗng ở MỌI người nhiều tháng,
 màn hình in "sẽ được bổ sung sau". Nên test chạy nhiều ngày sinh và đòi có nội dung thật."""

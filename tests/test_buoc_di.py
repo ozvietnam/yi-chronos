@@ -1,4 +1,4 @@
-"""Sổ đếm bước đi (ADR-0030): đếm đúng, không giữ thứ nhận ra người, khách không xem được bảng."""
+"""Sổ đếm bước đi (ADR-0031): đếm đúng, không giữ thứ nhận ra người, khách không xem được bảng."""
 from __future__ import annotations
 
 import sqlite3

@@ -1,5 +1,5 @@
 <script setup>
-/** LifeOverviewModal — Báo cáo Bát Tự miễn phí: mười mục, in ra giấy hoặc lưu PDF được (ADR-0030). */
+/** LifeOverviewModal — Báo cáo Bát Tự miễn phí: mười mục, in ra giấy hoặc lưu PDF được (ADR-0031). */
 import { computed, ref, watch } from "vue";
 import { activePerson, persons } from "../stores/userDataStore.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";

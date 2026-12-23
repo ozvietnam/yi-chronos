@@ -1,6 +1,6 @@
 /**
  * Tests for App.vue — ứng dụng khởi động được, khách mới vào thấy trang đầu, và mục cần tài khoản
- * hiện lời mời thay cho lỗi 401 (ADR-0030).
+ * hiện lời mời thay cho lỗi 401 (ADR-0031).
  *
  * Số liệu vũ trụ chỉ mục Vũ trụ dùng: vào trang đầu không gọi, không thấy lỗi của nó; đang ở mục
  * ấy mà máy chủ lỗi thì tự thử lại và dòng lỗi tự hết.

@@ -1,6 +1,6 @@
 <script setup>
 /**
- * Trang đầu (ADR-0030): người lạ vào là thấy trang này làm được gì và nhập được ngày sinh ngay;
+ * Trang đầu (ADR-0031): người lạ vào là thấy trang này làm được gì và nhập được ngày sinh ngay;
  * bấm một nút là có lá số bằng lời thường, không cần tài khoản. Người đã có hồ sơ thì thấy luôn
  * lá số của mình. Phần đọc lấy từ /3-layer/from-birth (mở cho khách, không gọi máy viết).
  */

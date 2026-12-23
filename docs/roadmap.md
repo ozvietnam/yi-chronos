@@ -177,7 +177,7 @@
 - [ ] Chờ CEO quyết các việc trong `docs/design/TOI-UU-2026-12-04.md` mục 5 (16 việc)
 
 ## ⏭️ Sắp tới (theo thứ tự ưu tiên)
-0. **Người dùng thật đầu tiên** (CEO duyệt 23/12, [ADR-0030](decisions/0030-dem-buoc-khach-di-va-trang-dau-cho-nguoi-moi.md)) — làm trước mọi việc dưới đây
+0. **Người dùng thật đầu tiên** (CEO duyệt 23/12, [ADR-0031](decisions/0031-dem-buoc-khach-di-va-trang-dau-cho-nguoi-moi.md)) — làm trước mọi việc dưới đây
    - [x] Đi thử như người mới trên trang thật, ghi chỗ vướng
    - [x] Trang đầu mới, lời mời thay cho báo lỗi, đếm chín bước, ô góp ý; sửa báo cáo Bát Tự và đại vận Hà Lạc
    - [ ] CEO gửi link cho chừng 10 người quen; đọc bảng "Khách dừng ở đâu" và góp ý, sửa bước rơi nhiều nhất

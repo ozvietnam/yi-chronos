@@ -1,4 +1,4 @@
-# ADR-0030: Trang đầu cho người mới, và đếm khách đi tới bước nào
+# ADR-0031: Trang đầu cho người mới, và đếm khách đi tới bước nào
 
 - Ngày: 2026-12-23
 - Trạng thái: CEO duyệt ("Duyệt kết hoạch em đề xuất. Triển khai luôn, tự hành , không hỏi.")

@@ -1,4 +1,4 @@
-"""Đường ghi bước đi + góp ý của khách, và bảng xem cho chủ trang (ADR-0030)."""
+"""Đường ghi bước đi + góp ý của khách, và bảng xem cho chủ trang (ADR-0031)."""
 from __future__ import annotations
 
 import logging

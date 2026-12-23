@@ -4,7 +4,7 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
-## Phiên 2026-12-23 (đêm muộn): dồn cho người dùng thật đầu tiên — ADR-0030
+## Phiên 2026-12-23 (đêm muộn): dồn cho người dùng thật đầu tiên — ADR-0031
 - **CEO:** "Duyệt kết hoạch em đề xuất. Triển khai luôn, tự hành , không hỏi." Kế hoạch ba việc: đi thử như người mới; sửa chỗ làm người ta bỏ
   đi và gắn số đo; CEO gửi cho chừng 10 người quen. Tạm gác: thêm sách, trang tinh hoa, phái Thiên Kỷ, Tử Vi đợt 4–5.
 - **Nhánh `feat/nguoi-dung-dau-tien`:** trang đầu mới (`TrangChu.vue`, `LaSoLuoi.vue`, `ONgaySinh.vue`), lời mời thay cho lỗi 401 (`MoiDangKy.vue`),

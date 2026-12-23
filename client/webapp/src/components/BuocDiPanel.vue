@@ -1,5 +1,5 @@
 <script setup>
-/** Bảng cho chủ trang: khách đi tới bước nào thì dừng, và lời góp ý (ADR-0030). */
+/** Bảng cho chủ trang: khách đi tới bước nào thì dừng, và lời góp ý (ADR-0031). */
 import { computed, onMounted, ref, watch } from "vue";
 
 const props = defineProps({ headers: { type: Object, default: () => ({}) } });

@@ -1,5 +1,5 @@
 /**
- * Trang đầu (ADR-0030): khách nhập ngày sinh là thấy lá số, không cần tài khoản; giới tính phải tới
+ * Trang đầu (ADR-0031): khách nhập ngày sinh là thấy lá số, không cần tài khoản; giới tính phải tới
  * được máy chủ (trước đây hồ sơ khách không lưu giới tính nên lá nữ bị tính theo nam); số đếm bước
  * không mang ngày sinh theo.
  */
