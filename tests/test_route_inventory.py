@@ -22,6 +22,7 @@ from fastapi.routing import APIRoute
 import api.admin
 import api.atomization
 import api.auth
+import api.buoc_di
 import api.cross_paradigm
 import api.hoang_cuc
 import api.sync
@@ -35,6 +36,7 @@ _ROUTERS = {
     "admin": api.admin.router,
     "atomization": api.atomization.router,
     "auth": api.auth.router,
+    "buoc_di": api.buoc_di.router,
     "cross_paradigm": api.cross_paradigm.router,
     "hoang_cuc": api.hoang_cuc.router,
     "sync": api.sync.router,

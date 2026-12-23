@@ -8,7 +8,7 @@
  * KHÔNG còn override riêng lệch với account picker.
  */
 import { computed, ref, watch } from "vue";
-import { currentPerson, sessionToken } from "./authStore.js";
+import { currentPerson, isOwner, sessionToken } from "./authStore.js";
 import { activePerson, personLabel } from "./userDataStore.js";
 
 // activePerson (hồ sơ tài khoản đang chọn) LUÔN ưu tiên → hai picker không bao giờ lệch.
@@ -40,6 +40,7 @@ function _authHeaders() {
 }
 
 export async function fetchAvailablePersons() {
+  if (!isOwner.value) { availablePersons.value = []; return; }   // danh sách này chỉ chủ trang được đọc
   loadingPersons.value = true;
   try {
     const r = await fetch("/api/auth/persons", {

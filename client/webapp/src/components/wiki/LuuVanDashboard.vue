@@ -12,8 +12,12 @@
 import { ref, computed, onMounted, watch } from "vue";
 import HexagramSvg from "./diagrams/HexagramSvg.vue";
 import { renderMarkdown, renderInline } from "../../lib/markdown.js";
+import { isAuthenticated } from "../../stores/authStore.js";
 import { useActivePersonBirth } from "../../stores/useActivePersonBirth.js";
 import ActivePersonBar from "../ActivePersonBar.vue";
+import { loiDeHieu } from "../../lib/loiDeHieu.js";
+
+const CHUA_CO_NGAY = "Chưa có ngày sinh. Bạn nhập ở Trang đầu rồi quay lại đây nhé.";
 
 // Solar birth input — empty default (sẽ thay khi auto-load từ user profile).
 // Privacy 2026-05-27: KHÔNG hardcode founder.
@@ -46,8 +50,9 @@ const RELATION_COLOR = {
 };
 
 async function loadSnapshot() {
-  loading.value = true;
   error.value = "";
+  if (!birthSolar.value && !isAuthenticated.value) { error.value = CHUA_CO_NGAY; return; }
+  loading.value = true;
   const body = {
     auto_load_user: autoLoadUser.value,
     birth_solar: birthSolar.value.replace("T", " "),
@@ -63,12 +68,12 @@ async function loadSnapshot() {
       body: JSON.stringify(body),
     });
     if (!r.ok) {
-      const txt = await r.text();
-      throw new Error(`HTTP ${r.status}: ${txt}`);
+      error.value = r.status === 400 ? CHUA_CO_NGAY : loiDeHieu(r.status);
+      return;
     }
     snapshot.value = await r.json();
-  } catch (e) {
-    error.value = String(e.message || e);
+  } catch {
+    error.value = loiDeHieu(0);
   } finally {
     loading.value = false;
   }
@@ -98,17 +103,17 @@ async function callLLMTongDoc() {
       body: JSON.stringify(body),
     });
     if (!r.ok) {
-      const t = await r.text();
-      throw new Error(`HTTP ${r.status}: ${t}`);
+      llmError.value = r.status === 400 ? CHUA_CO_NGAY : loiDeHieu(r.status);
+      return;
     }
     const d = await r.json();
-    llmNarrative.value = d.narrative || "(LLM trả về empty)";
+    llmNarrative.value = d.narrative || "Máy chưa viết được bài này. Bạn thử lại sau ít phút.";
     llmMeta.value = {
       provider: d.provider, model: d.model,
       tokens: d.tokens_used, patterns: d.patterns_count,
     };
-  } catch (e) {
-    llmError.value = String(e.message || e);
+  } catch {
+    llmError.value = loiDeHieu(0);
   } finally {
     llmLoading.value = false;
   }
@@ -127,11 +132,11 @@ async function openDrawer(vongKey) {
   drawerError.value = "";
   try {
     const r = await fetch(`/api/yi-wiki/kinh-dich/que/${v.chinh.number}`);
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    if (!r.ok) { drawerError.value = loiDeHieu(r.status); drawerHexagram.value = null; return; }
     const data = await r.json();
     drawerHexagram.value = { ...data, vongLabel: v.paradigm_meta.ten, movingLine: v.moving_line };
-  } catch (e) {
-    drawerError.value = String(e.message || e);
+  } catch {
+    drawerError.value = loiDeHieu(0);
     drawerHexagram.value = null;
   } finally {
     drawerLoading.value = false;
@@ -154,23 +159,23 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 <template>
   <div class="lvd">
     <header class="lvd-head">
-      <h3>🌀 Mai Hoa Lưu Vận — 7 Vòng Quẻ</h3>
+      <h3>🌀 Bảy vòng quẻ của bạn</h3>
       <p class="lvd-subtitle">
-        Theo Khang Tiết Q3 (Tam Tài). <b>Không predict cát/hung</b> — chỉ <i>tượng cấu trúc</i>.
+        Bảy quẻ, từ quẻ của ngày sinh tới quẻ của giờ này, đặt cạnh nhau để soi lại mình. <b>Không đoán tốt xấu.</b>
       </p>
     </header>
 
     <div class="lvd-form">
       <label class="form-toggle">
         <input type="checkbox" v-model="autoLoadUser" />
-        Tự load ngày sinh từ profile (nếu đã đăng nhập)
+        Lấy ngày sinh từ hồ sơ của tôi
       </label>
 
       <ActivePersonBar />
 
       <label class="form-toggle">
         <input type="checkbox" v-model="useNow" />
-        Dùng thời điểm hiện tại (bỏ check để chọn 1 thời điểm cụ thể)
+        Xem cho lúc này (bỏ chọn để xem thời điểm khác)
       </label>
       <div v-if="!useNow" class="form-row">
         <span class="form-label">⏰ Bây giờ (dương):</span>
@@ -178,7 +183,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
       </div>
 
       <button class="btn-load" @click="loadSnapshot" :disabled="loading">
-        {{ loading ? '⏳ Đang tính...' : '🔄 Tính 7 vòng' }}
+        {{ loading ? 'Đang tính…' : 'Xem bảy vòng' }}
       </button>
     </div>
 
@@ -334,7 +339,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
       </div>
       <div class="ldr-body">
         <div v-if="drawerLoading" class="ldr-status">Đang đọc quẻ...</div>
-        <div v-if="drawerError" class="ldr-error">Lỗi: {{ drawerError }}</div>
+        <div v-if="drawerError" class="ldr-error">{{ drawerError }}</div>
         <article v-if="drawerHexagram.body_markdown" v-html="renderMarkdown(drawerHexagram.body_markdown)"></article>
       </div>
     </aside>

@@ -176,7 +176,7 @@ function isPast(forDate) {
 <template>
   <section class="panel gps-panel">
     <div class="panel-title">
-      <span>GPS — Điểm kích hoạt + Pre-registered prediction</span>
+      <span>GPS hành động</span>
       <small>Phase 3 · EXPERIMENTAL</small>
     </div>
 

@@ -172,6 +172,16 @@ def _init_db_startup(
             sleep(pause)
 
 
+def _lam_nong() -> None:
+    import asyncio
+    import logging
+    try:
+        from api.tu_vi_3layer import BirthInput, render_from_birth
+        asyncio.run(render_from_birth(BirthInput(birth_datetime_local="2000-01-01T12:00", gender="nam")))
+    except Exception:
+        logging.getLogger("yi.startup").warning("làm nóng phần đọc lá số hỏng (không ảnh hưởng trang)", exc_info=True)
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     _init_db_startup()
@@ -209,6 +219,11 @@ async def lifespan(_: FastAPI):
     except Exception:
         import logging
         logging.exception("promo seed_default_codes() failed at startup")
+    # Làm nóng phần đọc lá số: lượt ĐẦU của mỗi tiến trình phải nạp từ điển + kho câu sách, đo trên
+    # máy chủ thật là 5 giây so với 0,9 giây. Chạy nền để không làm chậm lúc khởi động.
+    if os.environ.get("YI_LAM_NONG", "1") == "1" and not os.environ.get("PYTEST_CURRENT_TEST"):
+        import threading
+        threading.Thread(target=_lam_nong, daemon=True, name="lam-nong").start()
     yield
 
 
@@ -324,6 +339,7 @@ from api.hoang_cuc import router as hoang_cuc_router  # noqa: E402
 from api.sync import router as sync_router  # noqa: E402
 from api.cross_paradigm import router as cross_paradigm_router  # noqa: E402  (#55/#56)
 from api.tu_vi_routes import router as tu_vi_router  # noqa: E402  (tách domain Tử Vi khỏi main)
+from api.buoc_di import router as buoc_di_router
 app.include_router(auth_router)
 app.include_router(sync_router)
 app.include_router(admin_router)
@@ -333,6 +349,7 @@ app.include_router(thiet_ban_router)
 app.include_router(hoang_cuc_router)
 app.include_router(cross_paradigm_router)
 app.include_router(tu_vi_router)
+app.include_router(buoc_di_router)
 
 # ⭐ Serve figures from restored books — cho UI hiển thị ảnh minh hoạ
 from fastapi.staticfiles import StaticFiles
@@ -3101,7 +3118,7 @@ def hermes_council_enqueue(req: HermesCouncilRequest, http_request: Request) -> 
         return {"status": "processing", "job_id": res.id}
     except Exception as e:
         logging.getLogger(__name__).warning("council enqueue failed (broker?): %s", e)
-        raise HTTPException(503, "Hội Đồng tạm chưa sẵn sàng (hạ tầng async). Thử lại sau.")
+        raise HTTPException(503, "Máy đọc tạm chưa sẵn sàng. Bạn thử lại sau ít phút, ví chưa bị trừ xu.")
 
 
 @app.get("/api/hermes/council/job/{job_id}")
@@ -3144,7 +3161,7 @@ def hermes_deep_reading_enqueue(req: DeepReadingWebRequest, http_request: Reques
         return {"status": "processing", "job_id": res.id}
     except Exception as e:
         logging.getLogger(__name__).warning("deep-reading enqueue failed (broker?): %s", e)
-        raise HTTPException(503, "Luận Sâu tạm chưa sẵn sàng (hạ tầng async). Thử lại sau.")
+        raise HTTPException(503, "Máy viết bài tạm chưa sẵn sàng. Bạn thử lại sau ít phút, ví chưa bị trừ xu.")
 
 
 @app.get("/api/hermes/deep-reading/job/{job_id}")
@@ -5450,22 +5467,22 @@ def yi_wiki_auspicious_day(req: AuspiciousDayRequest) -> dict:
             timezone=req.timezone,
         )
         return {"status": "ok", **r}
-    except Exception as e:
-        import traceback
-        return {"status": "error", "message": str(e), "trace": traceback.format_exc()[-500:]}
+    except Exception:
+        logging.getLogger("yi.auspicious_day").exception("không chọn được ngày")
+        return {"status": "error", "message": "Chưa chọn được ngày. Bạn kiểm tra lại ngày giờ sinh và tháng cần xem."}
 
 
 class LifeOverviewRequest(BaseModel):
     birth_iso: str
     gender: str = "nam"
-    name: str = "Đệ tử"
+    name: str = "Bạn"
     spouse_birth_iso: str | None = None
-    spouse_name: str = "Bạn đời"
+    spouse_name: str = "Người kia"
 
 
 @app.post("/api/yi-wiki/life-overview")
 def yi_wiki_life_overview(req: LifeOverviewRequest) -> dict:
-    """⭐ Tổng quan cuộc đời — báo cáo ~30 trang A4."""
+    """Báo cáo Bát Tự và Hà Lạc của một người (mở cho khách, không gọi máy viết)."""
     from engine.yi_wiki.life_overview import generate_life_overview
     try:
         r = generate_life_overview(
@@ -5473,9 +5490,9 @@ def yi_wiki_life_overview(req: LifeOverviewRequest) -> dict:
             spouse_birth_iso=req.spouse_birth_iso, spouse_name=req.spouse_name,
         )
         return {"status": "ok", **r}
-    except Exception as e:
-        import traceback
-        return {"status": "error", "message": str(e), "trace": traceback.format_exc()[-400:]}
+    except Exception:
+        logging.getLogger("yi.life_overview").exception("không lập được báo cáo Bát Tự")
+        return {"status": "error", "message": "Chưa lập được báo cáo. Bạn kiểm tra lại ngày giờ sinh rồi thử lại."}
 
 
 @app.get("/api/yi-wiki/birth-hour-quiz/questions")

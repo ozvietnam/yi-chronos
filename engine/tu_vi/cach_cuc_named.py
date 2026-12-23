@@ -6,7 +6,7 @@ Từ truy quét thuật ngữ 2026-06-11 (Anh duyệt): 38 cách cục có tên 
 - Các cách còn lại: điều kiện, trang sách (`nguon`) và chỗ sách khác nói khác (`di_biet`) ghi trong tệp dữ liệu;
   đối chiếu từng trang ngày 2026-12-23. match_rule=null → chỉ để tra cứu, lý do ghi ở `di_biet`
 
-Khác cach_cuc_dict (545 cách match mờ theo overlap sao): lớp này match
+Khác máy cũ đã bỏ (545 cách match mờ theo overlap sao): lớp này match
 CHÍNH XÁC điều kiện sao × chi × tứ hóa.
 """
 from __future__ import annotations

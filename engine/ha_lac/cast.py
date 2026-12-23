@@ -233,6 +233,6 @@ def cast_ha_lac(
             "Tiên thiên quái = cốt tử mệnh (vận tổng đời người). "
             "Hậu thiên quái = vận động dụng (cách thức vận hành thực tế). "
             "Mỗi hào = một giai đoạn ~6-9 năm. Hào nguyên đường = giai đoạn chủ chốt. "
-            "Sách Học Năng (1974) chia 12 hào thành 84 năm chuẩn."
+            "Chặng đầu tiên là hào nguyên đường, rồi đi lên; hết hào 6 thì vòng về hào 1."
         ),
     }

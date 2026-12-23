@@ -82,7 +82,7 @@ def _compose_overview(ha_lac_state: dict, address: str = "bạn") -> str:
 def _luan_quai(quai: dict, role: str, phase_labels: dict[int, str]) -> dict:
     """Luận 1 quẻ (Tiên hoặc Hậu) — meaning + nguyên đường role."""
     nd_line = quai["nguyen_duong_line"]
-    nd_phase = phase_labels.get(nd_line, "")
+    nd_phase = phase_labels[1]                          # nguyên đường luôn mở đầu nửa đời ấy
     return {
         "role": role,
         "name_vi": quai["name_vi"],
@@ -96,7 +96,7 @@ def _luan_quai(quai: dict, role: str, phase_labels: dict[int, str]) -> dict:
         "narrative": (
             f"{role} = **{quai['name_vi']}** (quẻ {quai['king_wen_index']}, "
             f"{quai['upper_trigram']} trên {quai['lower_trigram']} dưới). "
-            f"Nguyên Đường rơi vào **hào {nd_line}** — giai đoạn chủ chốt: {nd_phase}."
+            f"Nguyên Đường rơi vào **hào {nd_line}**, chặng mở đầu: {nd_phase}."
         ),
     }
 
@@ -179,12 +179,12 @@ def _luan_trajectory(ha_lac_state: dict, current_age: int | None, address: str =
         phase_labels = TIEN_PHASE_LABELS if is_tien else HAU_PHASE_LABELS
         stages_enriched.append({
             **st,
-            "phase_label": phase_labels.get(st["line_position"], ""),
+            "phase_label": phase_labels.get((st["stage_index"] - 1) % 6 + 1, ""),   # theo THỨ TỰ chặng, không theo số hào
             "is_current": (current is not None and st["stage_index"] == current["stage_index"]),
         })
     if current:
         cur_label_set = TIEN_PHASE_LABELS if current["hexagram"] == "tien" else HAU_PHASE_LABELS
-        current_phase_label = cur_label_set.get(current["line_position"], "")
+        current_phase_label = cur_label_set.get((current["stage_index"] - 1) % 6 + 1, "")
         current_narrative = (
             f"Tuổi {current_age} → {address} đang ở **giai đoạn {current['stage_index']}/12**: "
             f"{current['label']}. {current_phase_label}. "
@@ -194,7 +194,7 @@ def _luan_trajectory(ha_lac_state: dict, current_age: int | None, address: str =
     else:
         current_narrative = (
             f"Tuổi {current_age} chưa vào quỹ đạo 12 hào (dưới 1) "
-            "hoặc đã qua hết (trên 84-90)."
+            "hoặc đã qua hết (hết mười hai chặng)."
             if current_age is not None else
             "Không biết current_age — chỉ hiển thị toàn quỹ đạo."
         )
@@ -207,10 +207,8 @@ def _luan_trajectory(ha_lac_state: dict, current_age: int | None, address: str =
         "nguyen_duong_hau": nd_hau_line,
         "summary_narrative": (
             f"12 hào ~ {ha_lac_state['lifespan_span']['total_years']} năm. "
-            f"Nguyên Đường Tiên thiên = hào {nd_tien_line} "
-            f"({TIEN_PHASE_LABELS.get(nd_tien_line, '')}). "
-            f"Nguyên Đường Hậu thiên = hào {nd_hau_line} "
-            f"({HAU_PHASE_LABELS.get(nd_hau_line, '')})."
+            f"Nguyên Đường Tiên thiên = hào {nd_tien_line}, chặng đầu tiên của nửa đời trước. "
+            f"Nguyên Đường Hậu thiên = hào {nd_hau_line}, chặng đầu tiên của nửa đời sau."
         ),
     }
 

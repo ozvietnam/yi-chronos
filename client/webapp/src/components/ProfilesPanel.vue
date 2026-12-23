@@ -96,7 +96,7 @@ function submitPerson() {
   if (!newPersonDraft.value.name) return;
   addPerson(newPersonDraft.value);
   newPersonDraft.value = {
-    name: "", role: "other", birth_year: "",
+    name: "", role: "other", gender: "", birth_year: "",
     birth_datetime_local: "", birth_location: "", notes: "",
   };
 }
@@ -152,8 +152,8 @@ const stats = computed(() => ({
 <template>
   <section class="panel profiles-panel">
     <div class="panel-title">
-      <span>Hồ sơ — Person · Family · Organization · Event</span>
-      <small>4 loại thực thể được dùng xuyên suốt các trường phái</small>
+      <span>Hồ sơ: người, gia đình, tổ chức, sự kiện</span>
+      <small>Nhập một lần, các mục đều dùng chung</small>
     </div>
 
     <RedeemCodeWidget v-if="isAuthenticated" />
@@ -162,17 +162,13 @@ const stats = computed(() => ({
     <UserPersonsPanel v-if="isAuthenticated" />
     <div v-else class="login-hint">
       <p>
-        💡 <b>Đăng nhập</b> (góc trên phải) để dùng <b>Hồ sơ cá nhân server</b> —
-        lưu vợ / con / đồng nghiệp / bạn vĩnh viễn trên DB, dùng cho mọi trường phái.
-      </p>
-      <p>
-        Phần dưới là Hồ sơ <b>localStorage</b> (chỉ máy này, không sync) — vẫn dùng được cho khách.
+        Hồ sơ bạn thêm ở đây chỉ nằm trên máy này. <b>Đăng ký miễn phí</b> để lưu vào tài khoản và xem được trên máy khác.
       </p>
     </div>
 
     <div class="active-bar">
       <label class="ab-block">
-        <span class="ab-label">Bản thân (active person)</span>
+        <span class="ab-label">Đang xem lá số của</span>
         <select :value="activePersonKey" @change="(e) => setActivePerson(e.target.value || null)">
           <option :value="null">— chưa chọn —</option>
           <option v-for="p in unifiedPersons" :key="personPickerKey(p)" :value="personPickerKey(p)">
@@ -229,6 +225,13 @@ const stats = computed(() => ({
         <label><span>Vai trò</span>
           <select v-model="newPersonDraft.role">
             <option v-for="r in PERSON_ROLES" :key="r.value" :value="r.value">{{ r.label }}</option>
+          </select>
+        </label>
+        <label><span>Giới tính</span>
+          <select v-model="newPersonDraft.gender">
+            <option value="" disabled>–</option>
+            <option value="nam">Nam</option>
+            <option value="nữ">Nữ</option>
           </select>
         </label>
         <label><span>Năm sinh</span>
@@ -484,8 +487,8 @@ h5 {
 
 .form-grid {
   display: grid;
-  grid-template-columns: 1.4fr 0.9fr 0.6fr 1.3fr 1fr auto;
-  gap: 8px; align-items: end;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px; align-items: end;
   background: rgba(255,255,255,0.03); padding: 12px; border-radius: 8px;
   border: 1px solid var(--border-soft, rgba(255,255,255,0.08));
 }
@@ -559,6 +562,11 @@ h5 {
   grid-template-columns: 1.4fr 0.9fr 0.6fr 1.3fr 90px 30px;
   gap: 8px; align-items: center;
   font-size: 13px;
+}
+@media (max-width: 760px) {
+  .active-bar { grid-template-columns: 1fr; }
+  .list-header { display: none; }
+  .entity-list li { grid-template-columns: 1fr 1fr; }
 }
 .entity-list li input,
 .entity-list li select {
