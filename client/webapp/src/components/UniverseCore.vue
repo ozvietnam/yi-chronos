@@ -43,7 +43,6 @@ let moonOrbitPivot;
 let earthCarrier;
 let sun;
 let sunGlow;
-let hexagramGroup;
 let constellationGroup;
 let natalGroup;
 const raycaster = new THREE.Raycaster();
@@ -51,38 +50,14 @@ const pointer = new THREE.Vector2();
 let frameId;
 let lastTickMs = 0;
 
-const binary = computed(() => props.universe?.yi_state?.hexagram_binary || "000000");
-const currentName = computed(() => props.universe?.yi_state?.hexagram_name || "Đang chờ tín hiệu");
-const timestamp = computed(() => props.universe?.timestamp_utc || "--");
 const dataSource = computed(() => {
-  const source = props.planetPositions?.source || "UNKNOWN";
-  if (source === "NASA/JPL Horizons" && !props.planetPositions?.stale) return "LIVE NASA/JPL";
-  if (source === "NASA/JPL Horizons" && props.planetPositions?.stale) return "CACHED NASA/JPL";
-  if (source === "LOCAL_FALLBACK") return "FALLBACK LOCAL";
-  return source;
+  const source = props.planetPositions?.source || "";
+  if (source === "NASA/JPL Horizons") return props.planetPositions?.stale ? "Số liệu NASA, bản lưu gần nhất" : "Số liệu NASA, vừa cập nhật";
+  return "Vị trí ước tính, chưa lấy được số liệu NASA";
 });
 const isLiveNasa = computed(
   () => props.planetPositions?.source === "NASA/JPL Horizons" && !props.planetPositions?.stale
 );
-const selectedTime = computed(() =>
-  new Intl.DateTimeFormat("vi-VN", {
-    timeZone: props.selectedTimeZone,
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false
-  }).format(props.now)
-);
-const hanoiTime = computed(() =>
-  new Intl.DateTimeFormat("vi-VN", {
-    timeZone: "Asia/Ho_Chi_Minh",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false
-  }).format(props.now)
-);
-
 const planetSpecs = [
   { name: "Sao Thủy", au: 0.39, period: 88, size: 0.052, color: 0xa7a29a, speed: 0.018, start: 0.4 },
   { name: "Sao Kim", au: 0.72, period: 225, size: 0.083, color: 0xd7b56d, speed: 0.012, start: 1.25 },
@@ -138,7 +113,6 @@ function initScene() {
   addStars();
   addSolarSystem();
   addConstellationGuide();
-  addHexagramMarkers();
 
   const sunLight = new THREE.PointLight(0xfff1c2, 5.4, 18, 1.5);
   sunLight.position.set(0, 0, 0);
@@ -538,27 +512,6 @@ function makeGeoLine(points, material, radius) {
   return new THREE.Line(geometry, material);
 }
 
-function addHexagramMarkers() {
-  hexagramGroup = new THREE.Group();
-  for (let i = 0; i < 6; i += 1) {
-    const isYang = binary.value[i] === "1";
-    const geometry = new THREE.BoxGeometry(isYang ? 0.5 : 0.22, 0.03, 0.03);
-    const material = new THREE.MeshBasicMaterial({ color: isYang ? 0x0f766e : 0xf59e0b });
-    const marker = new THREE.Mesh(geometry, material);
-    marker.position.set(2.85, (i - 2.5) * -0.13 - 1.45, 0.25);
-    hexagramGroup.add(marker);
-  }
-  hexagramGroup.name = "line-markers";
-  scene.add(hexagramGroup);
-}
-
-function refreshMarkers() {
-  if (!scene) return;
-  const old = scene.getObjectByName("line-markers");
-  if (old) scene.remove(old);
-  addHexagramMarkers();
-}
-
 // ---- NATAL MODE: lá số trên nền vũ trụ thật (additive, mặc định tắt) ----
 const HANH_HEX = { thuy: 0x4a90d9, moc: 0x4caf50, hoa: 0xe05a4a, tho: 0xd4a82a, kim: 0x9aa0a6 };
 const HANH_CSS = { thuy: "#8fbdee", moc: "#86d28f", hoa: "#f0897c", tho: "#e6c45a", kim: "#c2c7cc" };
@@ -705,7 +658,6 @@ function buildNatalScene() {
 
 function setLiveVisible(on) {
   if (solarSystem) solarSystem.visible = on;
-  if (hexagramGroup) hexagramGroup.visible = on;
 }
 
 function switchToNatal() {
@@ -766,7 +718,6 @@ onBeforeUnmount(() => {
   controls?.dispose();
   renderer?.dispose();
 });
-watch(binary, refreshMarkers);
 watch(
   () => props.planetPositions?.timestamp_utc,
   () => {
@@ -792,40 +743,16 @@ watch(
 
 <template>
   <div class="universe-core">
-    <canvas ref="canvasRef" aria-label="Lõi năng lượng quẻ"></canvas>
+    <canvas ref="canvasRef" aria-label="Hình hệ Mặt trời, xoay và phóng to được"></canvas>
     <div class="core-overlay">
-      <p class="mono-label">{{ timestamp }}</p>
-      <h2>{{ currentName }}</h2>
-      <div class="binary-readout">{{ binary }}</div>
-      <p class="source-badge" :class="{ cached: dataSource.includes('CACHED') || dataSource.includes('FALLBACK') }">
-        {{ dataSource }}
-      </p>
-    </div>
-    <div class="space-legend">
-      <div>
-        <span>Múi giờ đang xem</span>
-        <strong>{{ selectedTimeZone }}</strong>
-        <b>{{ selectedTime }}</b>
-      </div>
-      <div>
-        <span>Ngôi sao Hà Nội</span>
-        <strong>Asia/Ho_Chi_Minh</strong>
-        <b>{{ hanoiTime }}</b>
-      </div>
+      <p class="source-badge" :class="{ cached: !isLiveNasa }">{{ dataSource }}</p>
     </div>
     <div class="core-footer">
-      <span>Giữ chuột để xoay, cuộn để phóng to/thu nhỏ · bấm vào bất kỳ thiên thể để lấy làm tâm</span>
-      <span>
-        {{
-          isLiveNasa
-            ? `Vị trí NASA/JPL snapshot · tâm hiện tại: ${centerBodyName}`
-            : `Mô phỏng quỹ đạo + dữ liệu dự phòng · tâm hiện tại: ${centerBodyName}`
-        }}
-      </span>
+      <span>Đang lấy {{ centerBodyName }} làm tâm</span>
     </div>
     <div class="view-controls">
-      <button type="button" :class="{ active: viewMode === 'heliocentric' }" @click="switchToHeliocentric">Nhật tâm</button>
-      <button type="button" :class="{ active: viewMode === 'geocentric' }" @click="switchToGeocentric">Địa tâm</button>
+      <button type="button" :class="{ active: viewMode === 'heliocentric' }" @click="switchToHeliocentric">Mặt trời ở giữa</button>
+      <button type="button" :class="{ active: viewMode === 'geocentric' }" @click="switchToGeocentric">Trái đất ở giữa</button>
       <button v-if="natalData" type="button" :class="{ active: viewMode === 'natal' }" @click="switchToNatal">Lá số</button>
     </div>
   </div>
@@ -839,9 +766,7 @@ watch(
   padding: 0.2rem 0.56rem;
   border-radius: 999px;
   font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 700;
+  font-weight: 600;
   border: 1px solid rgba(153, 246, 228, 0.36);
   color: #9af8eb;
   background: rgba(9, 25, 30, 0.58);

@@ -762,31 +762,32 @@ textarea {
   min-height: calc(100vh - 116px);
 }
 
-.universe-dashboard {
-  display: grid;
-  grid-template-columns: minmax(520px, 1fr) minmax(340px, 420px);
-  grid-template-areas:
-    "stage weather"
-    "sky sky"
-    "ziwei ziwei";
-  gap: 18px;
-  align-items: start;
+.universe-natal-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
 }
 
-.universe-stage {
-  grid-area: stage;
+.universe-natal-btn {
+  border: 1px solid var(--border-accent);
+  background: transparent;
+  color: var(--accent-gold-soft);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
 }
 
-.universe-weather {
-  grid-area: weather;
+.universe-natal-btn:hover:not(:disabled) {
+  border-color: var(--accent-gold);
 }
 
-.universe-sky {
-  grid-area: sky;
-}
-
-.universe-ziwei {
-  grid-area: ziwei;
+.universe-natal-error {
+  color: var(--accent-red);
+  font-size: 0.84rem;
 }
 
 .core-stage,
@@ -830,85 +831,18 @@ textarea {
   top: 28px;
 }
 
-.mono-label,
-.binary-readout {
-  font-family: "SFMono-Regular", Consolas, monospace;
-  color: #9ec5ca;
-  font-size: 13px;
-}
-
-.core-overlay h2 {
-  margin: 8px 0 10px;
-  color: #eef9fb;
-  max-width: 360px;
-  font-size: 44px;
-  line-height: 1;
-  letter-spacing: 0;
-}
-
-.binary-readout {
-  display: inline-flex;
-  padding: 8px 10px;
-  border: 1px solid rgba(153, 246, 228, 0.34);
-  border-radius: 8px;
-  background: rgba(5, 18, 21, 0.72);
-}
-
-.space-legend {
-  position: absolute;
-  right: 28px;
-  top: 28px;
-  display: grid;
-  gap: 10px;
-  width: min(290px, calc(100% - 56px));
-}
-
-.space-legend div {
-  border: 1px solid rgba(153, 246, 228, 0.22);
-  border-radius: 8px;
-  padding: 10px 12px;
-  background: rgba(5, 18, 21, 0.64);
-  color: #dffafa;
-  backdrop-filter: blur(8px);
-}
-
-.space-legend span,
-.space-legend strong,
-.space-legend b {
-  display: block;
-}
-
-.space-legend span {
-  color: #92bfc5;
-  font-size: 11px;
-  font-weight: 760;
-}
-
-.space-legend strong {
-  margin-top: 5px;
-  color: #f8fafc;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-.space-legend b {
-  margin-top: 5px;
-  color: #99f6e4;
-  font-family: "SFMono-Regular", Consolas, monospace;
-  font-size: 18px;
-}
-
 .core-footer {
   position: absolute;
   left: 28px;
   right: 28px;
   bottom: 24px;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
   color: #c2e6e9;
-  font-size: 14px;
-  font-weight: 680;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
 }
 
 .right-column {
@@ -1281,15 +1215,6 @@ textarea {
 
   .product-grid {
     grid-template-columns: 1fr;
-  }
-
-  .universe-dashboard {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "stage"
-      "weather"
-      "sky"
-      "ziwei";
   }
 
   .clock-strip {
