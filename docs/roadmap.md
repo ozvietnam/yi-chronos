@@ -4,7 +4,7 @@
 > Bản đồ dựng lần đầu 2026-12-05 — phần "Đã xong" chỉ ghi các mốc lớn gần đây; lịch sử dài hơn ở `CLAUDE.md`
 > (mục "Project history") và `docs/HANH-TRINH-NHAP-DAO.md`.
 
-**Cập nhật lần cuối:** 2026-12-23 bởi Claude (đọc cả thư viện bằng lớp chữ và hai máy Google, từ điển có nguồn, 114 lá số mẫu làm bộ thử cho máy an sao, bảng Tứ Hóa theo sách; ADR-0011, chờ CEO cho gộp. Tử Vi, PR #90 đã gộp: bảng độ sáng mặc định = Tân Biên; giữ lời sách về số con; ADR-0010 và ADR-0005 bổ sung)
+**Cập nhật lần cuối:** 2026-12-23 bởi Claude (Toàn Thư quyển 1 từ chữ Hán, cách cục theo điều kiện sách, vá bài lưu dùng chung: ADR-0015. Trước đó: đọc cả thư viện bằng lớp chữ và hai máy Google, từ điển có nguồn, 114 lá số mẫu làm bộ thử cho máy an sao, bảng Tứ Hóa theo sách; ADR-0011, đã gộp PR #91. Tử Vi, PR #90 đã gộp: bảng độ sáng mặc định = Tân Biên; giữ lời sách về số con; ADR-0010 và ADR-0005 bổ sung)
 
 ## 🏁 Đích cuối (định nghĩa "về đích")
 1. Mỗi cuốn sách trong kho đi hết bookflow 6 bước và có **bản PDF xuất bản** ghi trong `docs/PUBLISHING-LEDGER.md`.
@@ -57,6 +57,15 @@
         và chưa có nghĩa Việt; Tường Tế là bản dịch máy hỏng; Nguyệt Đồ (180 ý) nối hay không chờ CEO (ADR-0016)
   - [ ] Gộp 12 mục trùng trong danh mục sách (việc của phiên đọc sách)
   - [ ] **Chờ CEO:** đăng nhập lại Tailscale trên máy chủ (từ 18/12 mỗi lần gộp phải deploy tay)
+- [ ] **Đọc «Tử Vi Đẩu Số Toàn Thư» từ chữ Hán** ([ADR-0015](decisions/0015-tu-vi-cach-cuc-theo-dieu-kien-sach-va-bai-luu-khong-dung-chung.md),
+      [nhật ký](design/tu-vi-toan-thu-quyen-1-tu-chu-han.md)), nhánh `feat/toan-thu-han-quyen-1`, **chờ CEO cho gộp**:
+  - [x] Quyển 1 (64 trang): dịch từ chữ Hán, một lượt soát độc lập, nạp và tách ý vào kho trên máy phát triển
+        (cuốn riêng `tu-vi-toan-thu-han`; máy chủ chưa có)
+  - [x] Cách cục đối chiếu theo điều kiện của sách: 134 cách, đếm độ hiếm trên 518.400 lá. Bản đang chạy đưa cùng 30 cách
+        cho mọi người
+  - [x] Vá bài phê mệnh ở chỗ lưu chung hiện cho tài khoản khác và khách. **Trên máy chủ còn lỗi tới khi gộp**
+  - [ ] Quyển 2, 3, 4 (trang tệp 81 trở đi)
+  - [ ] **Chờ CEO:** hạ 6.998 ý "đã duyệt" tách từ bản phiên âm về "cần soát lại"; nạp quyển 1 lên kho máy chủ
 - [ ] **Nâng cấp kho tri thức theo bài học hs-code-api** ([ADR-0004](decisions/0004-nang-cap-tri-thuc-ghim-nguon.md),
       kế hoạch `docs/design/NANG-CAP-TRI-THUC-2026-12-18.md`). Đi đúng thứ tự, đạt cổng mới sang bước sau:
   - [x] GĐ 1 — Ghim nguồn (PR #82, deploy + đồng bộ máy chủ 20/12: `atom_ghim` 67.503 ý, sổ hạ dấu 3.423 ý,
@@ -109,7 +118,7 @@
         "mệnh là cái đặt để lý và tính" (ý "mệnh là động từ" đứng được ở cả hai)
   - [ ] 414 trang còn lại của sách vẫn là bản dịch máy cũ (5.466 ý mang dấu "đã duyệt") — dịch tiếp hay không do CEO quyết
 - [ ] **Đọc cả thư viện: lớp chữ trước, hai máy Google sau; từ điển có nguồn** (CEO giao đêm 22/12, tự hành;
-      [ADR-0011](decisions/0011-doc-ca-thu-vien-lop-chu-truoc-hai-may-sau-co-thang-do.md)); nhánh `feat/doc-sach-gg-dem-2212`, **chờ CEO cho gộp**
+      [ADR-0011](decisions/0011-doc-ca-thu-vien-lop-chu-truoc-hai-may-sau-co-thang-do.md)); PR #91 **đã gộp 23/12**
   - [x] Kiểm kê thư viện: 72 cuốn đã có chữ trong tệp (18.173 trang) lấy thẳng, sách gõ bộ mã VNI / TCVN3 giải về Unicode;
         41 cuốn bản quét (15.677 trang) đọc bằng hai máy trên máy chủ, không lô nào hỏng; cả kho 114 cuốn, 34.142 trang về một khuôn
         `data/yi_publishing/doc_gg/<sách>/trang.jsonl` (ngoài git), mục lục ở `doc_gg/MUC-LUC.md`
@@ -122,10 +131,17 @@
         Tử Vi (`docs/hinh/tu-vi-toan-thu/`); 114 lá số mẫu và 150 ô của năm hình Cục thành **bộ thử cho máy an sao** trong cổng
         kiểm tra: không lá nào cho thấy máy sai, còn bản in của sách có lỗi ở 23 trên 113 lá
   - [x] Bảng Tứ Hóa theo can năm của 22 tệp sách, có trang ([báo cáo](design/TU-HOA-THEO-SACH.md)): sáu can mọi sách như nhau;
-        can Nhâm máy ghi Tả Phù, cả ba tệp «Toàn Thư» ghi Thiên Phủ. **Chờ CEO và phiên Tử Vi:** có cho máy chọn bảng theo phái không
-  - [x] Soát bảng điều văn Thiết Bản bằng bản đọc lại ([báo cáo](design/DOI-CHIEU-DIEU-VAN-THIET-BAN.md)): ước 1.100–1.200 trên
-        12.009 điều trong kho sai; mới báo cáo, chưa sửa
-  - [ ] **Chờ CEO:** (a) gộp PR; (b) có sửa bảng điều văn Thiết Bản không (phải xem ảnh 1.690 điều đáng ngờ); (c) cuốn nào
+        can Nhâm máy ghi Tả Phù, cả ba tệp «Toàn Thư» ghi Thiên Phủ
+  - [x] Chọn bảng Tứ Hóa theo phái ở lá số và vận hạn, năm bảng, mặc định như cũ
+        ([ADR-0014](decisions/0014-tu-hoa-chon-bang-theo-phai.md), nhánh `feat/tu-vi-tu-hoa-theo-phai`)
+  - [ ] Để ngỏ: bài luận ba tầng, chân dung, đọc sâu theo phái Tứ Hóa đã chọn (nay vẫn theo bảng mặc định)
+  - [x] Soát bảng điều văn Thiết Bản bằng bản đọc lại ([báo cáo](design/DOI-CHIEU-DIEU-VAN-THIET-BAN.md)): lần đo đầu kết luận
+        sai, đã đính chính
+  - [x] **Đánh lại số và sửa chữ bảng điều văn Thiết Bản** (CEO cho làm 23/12; [ADR-0013](decisions/0013-thiet-ban-so-dieu-theo-vi-tri-in.md)):
+        3.259 số mang câu của số khác, 1.930 số sai chữ, 1.035 số sách để trống. Đo lại bằng tuổi in cạnh câu: số chỗ khớp từ 145 lên 446
+  - [ ] Nợ của bảng này: 4.361 câu chưa có lời dịch, lời dịch cũ phần lớn dịch máy kém; bảng tra tuổi (`luu_nien_by_letter_age`) còn
+        chừng một phần ba chỗ lệch tuổi in trong sách
+  - [ ] **Chờ CEO:** (c) cuốn nào
         trong số vừa đọc thì tách ý và thêm vào danh mục sách; (d) tìm bản quét khác cho «Tử vi nghiệm lí» và «Tam Hợp Phái»
         quyển 1; (e) vẽ lại hình sách nào kế tiếp (hai tập «Tử Vi hoàn toàn khoa học» có 113 hình và bảng đánh số, máy đã lập danh sách)
   - [ ] Nợ: chép các sao trong 12 ô của 114 lá số (máy đọc gộp chữ dọc qua ô, phải chép bằng mắt); 3 lá chưa phân xử, 6 lá

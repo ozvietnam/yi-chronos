@@ -10,8 +10,8 @@ Tứ Hóa là bốn sao hoá Lộc, Quyền, Khoa, Kỵ, an theo can của năm 
 (`TU_HOA_TABLE` trong `engine/tu_vi/an_sao.py`); phần vận hạn và lưu nguyệt cũng đọc từ bảng ấy. Sách thì không chép giống nhau ở vài can.
 Kho chữ theo trang đã có 114 cuốn nên rút được ngay: cuốn nào chép cách nào, ở trang nào.
 
-Tệp này **chỉ ghi sách chép gì**. Chỗ khác nhau có khi là hai phái nói khác nhau thật, có khi là sách in sai; phân xử và chọn bảng cho máy
-là việc của CEO và phiên Tử Vi.
+Tệp này **chỉ ghi sách chép gì**. Chỗ khác nhau có khi là hai phái nói khác nhau thật, có khi là sách in sai. Máy dùng các bảng này thế nào:
+[ADR-0014](../decisions/0014-tu-hoa-chon-bang-theo-phai.md).
 
 ## Kết quả
 
@@ -95,20 +95,32 @@ chính «Toàn Thư» khác nhau ở 18 ô ([báo cáo](TOAN-THU-HAN-HINH-VA-LA-
 |---|---|---|
 | «紫微斗数全书» bản chữ Hán giản thể | trang tệp 85, ảnh 300 dpi | máy đọc đúng cả mười câu |
 | «Tử Vi Đẩu Số Tân Biên» phần 1 | tr. 16–17 | sách kẻ bảng bốn cột, lớp chữ xếp lại theo cột nên máy đọc lẫn hàng → chép cả bảng bằng mắt |
+| «Trung Châu Tử Vi Đẩu Số: Tam Hợp Phái» quyển 1 | trang tệp 66 (trang in 70) | máy đọc đúng: Mậu Tham Âm Dương Cơ, Canh Dương Vũ Phủ Đồng, Nhâm Lương Tử Phủ Vũ |
 | «Tử Vi Đẩu Số quyển thượng: mệnh lý» | tr. 185 | máy đọc đúng chữ sách in; sách in "Giáng" ở can Giáp, "Hựu" ở can Mậu, "Vũ" ở cột Khoa can Tân |
 
 ## Giới hạn
 
 1. Máy rút theo khuôn "can + bốn tên sao viết tắt". Sách viết thành câu văn đầy đủ thì không bắt được, nên vắng tên ở đây chưa chắc là sách
    không chép bảng.
-2. Sách bản quét ngoài ba chỗ ở bảng trên chưa mở ảnh. «Tam Hợp Phái» quyển 1 là bản quét xấu; ở trang 66 dòng chữ Hán và dòng Hán Việt
-   cho cùng kết quả nên tạm tin.
+2. Sách bản quét ngoài các chỗ ở bảng trên chưa mở ảnh.
 3. 22 tệp không phải 22 đầu sách (đã so cụm tám chữ liền nhau): hai tệp «Sổ tử vi nghiệm» quyển thượng trùng nhau 100%; «紫微斗数精成» chứa 98,8%
    phần chữ Hán của bản dịch «Đẩu số tinh thành»; «Toàn Thư» có ba tệp. Hai tệp của Thiên Lương thì là hai văn bản khác nhau (trùng 0,1%). Con số là để biết cách chép nào phổ biến trong thư viện này, không phải để bỏ phiếu đúng sai.
 4. Chín chỗ máy bắt lẻ nhưng không trùng cách chép nào đã gặp thì bỏ; các chỗ đã xem đều là máy bắt nhầm, chưa xem hết.
 
-## Việc để ngỏ (chờ CEO và phiên Tử Vi)
+## Sách nói gì về chính chỗ khác nhau này
 
-- Có cho máy chọn bảng Tứ Hóa theo phái như đã làm với bảng độ sáng không. Người sinh năm Canh và năm Nhâm là hai trong mười can: đổi cách
-  chép là đổi sao hoá Khoa, hoá Kỵ của những lá ấy, kéo theo phần luận. Tệp dữ liệu ở đây đủ để dựng bảng theo từng sách.
+«Trung Châu Tử Vi Đẩu Số» quyển 1 (trang in 69–71) chép hai bài an Tứ Hóa cạnh nhau rồi nêu chỗ khác:
+
+- **Lục Bân Triệu:** đủ mười can, trùng trọn bảng máy đang dùng (Mậu Hữu Bật, Canh Thái Âm hóa Khoa và Thiên Đồng hóa Kỵ, Nhâm Tả Phụ).
+- **Vương Đình Chi:** ba can Mậu, Canh, Nhâm khác. Sách nêu điều cốt yếu là Tả Phụ, Hữu Bật không hóa Khoa.
+- Sách còn nhắc hai thuyết khác ở can Canh, không chép trọn bảng: Mân phái (phái Thấu Thiên) "Canh Dương Vũ Đồng Âm", tức Thiên Đồng
+  không hóa Kỵ; và một thuyết trong Bắc phái "Canh Dương Vũ Đồng Tướng", lấy Thiên Tướng hóa Kỵ.
+
+## Đã làm: chọn bảng theo phái ([ADR-0014](../decisions/0014-tu-hoa-chon-bang-theo-phai.md))
+
+Từ 2026-12-23 người xem chọn được bảng ngay dưới lá số; không chọn thì máy chạy như cũ. Năm bảng: số đông sách (mặc định), «Toàn Thư» bản chữ
+Hán giản thể, «Toàn Thư» bản dịch đầy đủ, Trung Châu (Vương Đình Chi), Thiên Lương. Mỗi ô có test đối chiếu với tệp dữ liệu ở đây.
+
+## Việc để ngỏ
+
 - Tìm bản in giấy «Tân Biên» để biết chữ "Lương" ở can Tân là của sách hay của bản điện tử.

@@ -7,7 +7,9 @@ from engine.thiet_ban import verses as V
 def test_stats_co_du_lieu():
     s = V.stats()
     assert s["total"] >= 10000
-    assert s["with_vi"] >= 8000
+    assert s["with_vi"] >= 6500          # từng là 8.217; ADR-0013 bỏ những lời dịch nằm nhầm dưới câu khác
+    if "vi-tri-2" in s["by_confidence"]:  # kho đã đánh lại số theo vị trí in
+        assert s["by_confidence"]["vi-tri-2"] > 10900 and V.get_verse(2020)["zh"] == ""
     assert s["seq_range"][0] >= 990 and s["seq_range"][1] <= 13000
 
 

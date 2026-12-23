@@ -95,32 +95,15 @@ def _tu_vi_menh(birth_iso: str, gender: str, tz: str) -> dict:
         cach_cuc, dai_van = [], None
         try:
             import datetime
-            from engine.tu_vi import cach_cuc_dict
-            from engine.tu_vi.cach_cuc_named import match_named_cach_cucs
+            from engine.tu_vi import cach_cuc_sach
             from engine.tu_vi.la_so_input_builder import build_la_so_input
             by = int(birth_iso[:4])
             from engine.tu_vi.from_birth import tuoi_mu
             lsi = build_la_so_input(ls, gender, birth_year=by, age_mu=tuoi_mu(birth_iso))
-            matched = match_named_cach_cucs(lsi) or []
-            for c in matched[:6]:
-                ten = c.get("ten")
-                nghia = ""
-                try:
-                    e = cach_cuc_dict.lookup_by_name(ten)
-                    nghia = ((e or {}).get("y_nghia") or "")[:240]
-                except Exception:
-                    pass
-                # Dict thiếu y_nghia cho cách này → KHÔNG để khách thấy tên cách trơ
-                # không lời giải. Đưa câu giải-thích-chung paradigm (đọc đồng dạng) thay
-                # vì chuỗi rỗng. (Cách cục = một CẤU TRÚC khí, không phải lời phán.)
-                if not nghia:
-                    nghia = (
-                        "Cách cục này là một CẤU TRÚC khí trên lá số (kho tri thức chưa "
-                        "có lời giải chi tiết). Đọc đồng dạng: nó gợi một thiên hướng, "
-                        "không phải lời phán định — xem luận sâu để hiểu cách vận hành."
-                    )
-                cach_cuc.append({"ten": ten, "loai": c.get("loai"),
-                                 "dieu_kien": c.get("dieu_kien"), "y_nghia": nghia})
+            # điều kiện và lời đều lấy từ chữ Hán Toàn Thư quyển 1; trước đây nghĩa tra theo tên trong bản phiên âm, hay sai
+            cach_cuc = [{"ten": k["ten"], "loai": k["loai"], "dieu_kien": k["dieu_kien"], "y_nghia": cach_cuc_sach.loi_doc(k),
+                         "do_hiem": cach_cuc_sach.do_hiem(k["tan_suat"])}
+                        for k in cach_cuc_sach.ghep(ls) if not k["bi_pha"]][:6]
             dai_van = lsi.get("dai_van_hien_tai")
         except Exception as e:
             logger.info("chan_dung cách cục lỗi: %s", str(e)[:120])

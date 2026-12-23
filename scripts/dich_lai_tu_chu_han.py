@@ -25,6 +25,8 @@ Dùng:
 from __future__ import annotations
 
 import argparse
+import collections
+import difflib
 import json
 import os
 import re
@@ -87,8 +89,19 @@ Trả về DUY NHẤT một đối tượng JSON, không lời dẫn: {{"doan": 
 SOAT = """Bạn là người hiệu đính bản dịch Hán–Việt. Dưới đây là từng đoạn nguyên văn chữ Hán và bản dịch. Hãy tìm đoạn nào: dịch SAI NGHĨA, SÓT Ý, THÊM Ý không có trong nguyên văn, sai tên riêng, hoặc có lời chú của người dịch. Chỉ nêu lỗi thật; khác nhau về cách diễn đạt thì bỏ qua. Áp dụng cùng bộ luật của người dịch (ở trên).
 Trả về DUY NHẤT một JSON: {"sua": [{"so": 3, "ly_do": "ngắn gọn", "ban_sua": "bản dịch đã sửa của cả đoạn"}]}. Không có lỗi thì {"sua": []}."""
 MAX_RA = 60000  # MiniMax-M3 nghĩ rất dài trước khi viết: 16.000 là không đủ
+# Tên sao trong sách Tử Vi: sách viết đủ tên thì bản Việt cũng phải có đủ tên (viết tắt 羊, 陀, 机… do người dịch lo).
+TEN_SAO = {
+    "紫微": "Tử Vi", "天机": "Thiên Cơ", "太阳": "Thái Dương", "武曲": "Vũ Khúc", "天同": "Thiên Đồng", "廉贞": "Liêm Trinh",
+    "天府": "Thiên Phủ", "太阴": "Thái Âm", "贪狼": "Tham Lang", "巨门": "Cự Môn", "天相": "Thiên Tướng",
+    "天梁": "Thiên Lương", "七杀": "Thất Sát", "破军": "Phá Quân", "文昌": "Văn Xương", "文曲": "Văn Khúc",
+    "左辅": "Tả Phù", "右弼": "Hữu Bật", "天魁": "Thiên Khôi", "天钺": "Thiên Việt", "禄存": "Lộc Tồn", "天马": "Thiên Mã",
+    "擎羊": "Kình Dương", "陀罗": "Đà La", "地劫": "Địa Kiếp", "天空": "Thiên Không", "天伤": "Thiên Thương",
+    "天使": "Thiên Sứ", "天刑": "Thiên Hình", "化禄": "Hóa Lộc", "化权": "Hóa Quyền", "化科": "Hóa Khoa", "化忌": "Hóa Kỵ",
+}
 CAM = ("lưu ý", "ghi chú", "bản dịch", "người dịch", "dịch giả", "chú thích của", "(dịch", "note:", "dịch nghĩa:")
-SAI_GIONG = re.compile(r"\b(tao|mày|hắn|nó là thánh|bọn họ)\b", re.I)  # sách kính ngữ: «ta», «ông»
+# sách kính ngữ: «ta», «ông». Chừa «lông mày», «mày thanh mắt đẹp», «thanh tao», «tao nhã» (tả tướng mạo, tính nết).
+SAI_GIONG = re.compile(r"\b(?<!thanh )(?<!phong )tao\b(?! nhã)|\b(?<!lông )(?<!chân )(?<!mặt )mày\b(?! (?:mắt|thanh|rộng|dài|râu|ngài))"
+                       r"|\b(?:hắn|nó là thánh|bọn họ)\b", re.I)
 
 
 def doc_trang(thu_muc: Path) -> dict[int, list[dict]]:
@@ -112,6 +125,29 @@ def doc_trang(thu_muc: Path) -> dict[int, list[dict]]:
     return trang
 
 
+def doc_trang_gg(tep: Path) -> dict[int, list[dict]]:
+    """`trang.jsonl` của `scripts/doc_sach_gg.py` (hai máy đọc, ADR-0011) → cùng khuôn khối với `doc_trang`.
+
+    Đầu trang nhận ra bằng tần suất (dòng ngắn lặp ở nhiều trang), không ghi tên sách vào mã.
+    """
+    ban = {d["trang_pdf"]: d for d in map(json.loads, tep.read_text().splitlines())}
+    dem = collections.Counter(x for d in ban.values() for x in {y.strip() for y in d["chu"].split("\n")} if 2 <= len(x) <= 10)
+    dau = [x for x, n in dem.items() if n >= max(3, len(ban) * 0.06) and HAN.search(x)]
+
+    def la_dau_trang(x: str) -> bool:
+        return any(d.startswith(x) or (x.startswith(d) and len(x) <= len(d) + 8) for d in dau)
+
+    trang = {}
+    for p, d in ban.items():
+        dong = [x for x in (y.strip() for y in d["chu"].split("\n")) if x and not la_dau_trang(x)]
+        so = str(d.get("trang_in") or "")
+        if dong and so and dong[-1].endswith(so) and HAN.search(dong[-1]):   # số trang dính đuôi câu cuối
+            dong[-1] = dong[-1][: -len(so)].strip()
+        trang[p] = [{"type": "text", "text": x, "page_idx": p - 1,
+                     "de_muc": len(x) <= 16 and not re.search(r"[，。：；？！、,:;?!”]", x)} for x in dong]
+    return trang
+
+
 def lam_sach(khoi: list[dict]) -> list[dict]:
     """Giữ đề mục và đoạn văn; bỏ đầu trang, số trang, khối rỗng. Hình chỉ đếm."""
     ra = []
@@ -127,7 +163,7 @@ def lam_sach(khoi: list[dict]) -> list[dict]:
             continue
         if k.get("type") != "text" or not t or RE_DAU_TRANG.match(t) or RE_CHI_SO.match(t) or not HAN.search(t):
             continue
-        ra.append({"loai": "de_muc" if (RE_DE_MUC.match(t) and len(t) < 60) else "doan", "zh": t})
+        ra.append({"loai": "de_muc" if k.get("de_muc") or (RE_DE_MUC.match(t) and len(t) < 60) else "doan", "zh": t})
     return ra
 
 
@@ -180,8 +216,9 @@ def kiem(doan: list[dict]) -> list[str]:
             co.append(f"đoạn {i}: xưng hô sai giọng («{SAI_GIONG.search(vi).group(0)}»)")
         if nz >= 12 and not (1.6 <= nv / nz <= 7.5):
             co.append(f"đoạn {i}: độ dài lệch ({nv}/{nz} = {nv / nz:.1f})")
-        for k, v in TEN_RIENG.items():
-            if k in zh and v.lower() not in vi.lower() and not (k == "伯温" and "bá ôn" in vi.lower()):
+        for k, v in (TEN_RIENG | TEN_SAO).items():
+            zh_ten = zh.replace("度春秋", "")      # «sống qua năm tháng», không phải tên kinh Xuân Thu
+            if k in zh_ten and v.lower() not in vi.lower() and not (k == "伯温" and "bá ôn" in vi.lower()):
                 co.append(f"đoạn {i}: thiếu tên «{v}» ({k})")
     return co
 
@@ -217,6 +254,44 @@ def dich_trang(client, model: str, sach: str, p: int, trang: dict, soat: bool) -
             ra["loi_soat"] = str(e)[:200]
     ra["co"] = kiem(doan)
     return ra
+
+
+def nhan_ban(ra: Path, can: list[int], nguong: float = 0.95) -> int:
+    """Nhận bản người dịch đã soi ẢNH trang: `pNNNN.ban.json` {"doan": [{loai, zh, vi}], "ngo_quet": []}.
+
+    Người dịch được sửa chữ Hán theo ảnh và tách lại đoạn, nên chữ Hán của họ thay bản máy đọc. Bản máy đọc giữ nguyên ở
+    `pNNNN.may.json`; mọi chữ khác nhau ghi vào `_sua_han.jsonl` để người soát mở ảnh xem lại. Tập chữ của hai bản lệch
+    quá ngưỡng (rớt câu, chép nhầm trang) thì không nhận. Đo trên tập chữ vì trang bảng máy hay đọc lộn thứ tự.
+    """
+    xau, so = 0, []
+    for p in can:
+        fb, fh, fm = (ra / f"p{p:04d}.{d}.json" for d in ("ban", "han", "may"))
+        if not fb.exists():
+            print(f"tr.{p}: CHƯA CÓ bản người dịch")
+            xau += 1
+            continue
+        if not fm.exists():
+            fm.write_text(fh.read_text())
+        may = "".join(HAN.findall("".join(d["zh"] for d in json.loads(fm.read_text())["doan"])))
+        ban = json.loads(fb.read_text())
+        moi = "".join(HAN.findall("".join(d["zh"] for d in ban["doan"])))
+        a, b = collections.Counter(may), collections.Counter(moi)
+        giong = sum((a & b).values()) / max(len(may), len(moi), 1)
+        if giong < nguong and not ban.get("doc_lai_tu_anh"):
+            print(f"tr.{p}: KHÔNG NHẬN, chỉ giống {giong:.1%} tập chữ máy đọc ({len(may)} → {len(moi)} chữ)")
+            xau += 1
+            continue
+        for loai, i1, i2, j1, j2 in difflib.SequenceMatcher(None, may, moi, autojunk=False).get_opcodes():
+            if loai != "equal":
+                so.append({"trang": p, "may": may[i1:i2], "nguoi": moi[j1:j2],
+                           "quanh": f"{moi[max(0, j1 - 8):j1]}[{moi[j1:j2]}]{moi[j2:j2 + 8]}"})
+        fh.write_text(json.dumps({"trang": p, "doan": [{"loai": d["loai"], "zh": d["zh"]} for d in ban["doan"]]}, ensure_ascii=False, indent=1))
+        (ra / f"p{p:04d}.vi.json").write_text(json.dumps(
+            {"may": ban.get("may", ""), "doan": [d["vi"] for d in ban["doan"]], "ngo_quet": ban.get("ngo_quet") or []}, ensure_ascii=False, indent=1))
+    with (ra / "_sua_han.jsonl").open("w") as f:
+        f.writelines(json.dumps(x, ensure_ascii=False) + "\n" for x in so)
+    print(f"nhận {len(can) - xau}/{len(can)} trang, {len(so)} chỗ chữ Hán khác bản máy đọc")
+    return xau
 
 
 def ghep(ra: Path, can: list[int]) -> int:
@@ -300,7 +375,8 @@ def xuat_doc(ra: Path, can: list[int], tep: Path, tieu_de: str) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("sach", help="tên thư mục sách trong data/yi_publishing_mineru/")
+    ap.add_argument("sach", help="tên thư mục sách trong data/yi_publishing_mineru/ (hoặc data/yi_publishing/doc_gg/ khi có --gg)")
+    ap.add_argument("--gg", action="store_true", help="lấy chữ Hán từ bản hai máy đọc doc_gg/<sách>/trang.jsonl thay vì MinerU")
     ap.add_argument("--trang", required=True, help="vd 73-114,269-296")
     ap.add_argument("--ra", required=True, help="thư mục ghi JSON từng trang")
     ap.add_argument("--may", default="MiniMax-M3")
@@ -308,6 +384,7 @@ def main() -> None:
     ap.add_argument("--khong-soat", action="store_true", help="bỏ lượt máy soát lại")
     ap.add_argument("--de", action="store_true", help="dịch đè trang đã có")
     ap.add_argument("--chi-tach", action="store_true", help="chỉ tách chữ Hán theo trang, không gọi máy dịch")
+    ap.add_argument("--nhan", action="store_true", help="nhận pNNNN.ban.json (người dịch đã soi ảnh, sửa chữ Hán) rồi ghi sổ chỗ khác")
     ap.add_argument("--ghep", action="store_true", help="ghép pNNNN.han.json + pNNNN.vi.json thành tệp song ngữ rồi kiểm")
     ap.add_argument("--xuat-doc", help="gom các trang song ngữ thành một tệp Markdown để đọc")
     ap.add_argument("--tieu-de", default="Bản dịch lại từ chữ Hán")
@@ -317,11 +394,17 @@ def main() -> None:
         can = sorted({p for kh in a.trang.split(",") for p in range(int(kh.split("-")[0]), int(kh.split("-")[-1]) + 1)})
         print(f"đã ghi {xuat_doc(Path(a.ra), can, Path(a.xuat_doc), a.tieu_de)} đoạn → {a.xuat_doc}")
         return
+    if a.nhan:
+        can = sorted({p for kh in a.trang.split(",") for p in range(int(kh.split("-")[0]), int(kh.split("-")[-1]) + 1)})
+        sys.exit(1 if nhan_ban(Path(a.ra), can) else 0)
     if a.ghep:
         can = sorted({p for kh in a.trang.split(",") for p in range(int(kh.split("-")[0]), int(kh.split("-")[-1]) + 1)})
         sys.exit(1 if ghep(Path(a.ra), can) else 0)
 
-    trang_tho = doc_trang(GOC / "data/yi_publishing_mineru" / a.sach / "auto")
+    if a.gg:
+        trang_tho = doc_trang_gg(GOC / "data/yi_publishing/doc_gg" / a.sach / "trang.jsonl")
+    else:
+        trang_tho = doc_trang(GOC / "data/yi_publishing_mineru" / a.sach / "auto")
     can = sorted({p for kh in a.trang.split(",") for p in range(int(kh.split("-")[0]), int(kh.split("-")[-1]) + 1)})
     # làm sạch cả trang kề hai đầu dải để nối câu và lấy ngữ cảnh
     trang = {p: lam_sach(trang_tho.get(p, [])) for p in sorted(set(can) | {p - 1 for p in can} | {p + 1 for p in can})}

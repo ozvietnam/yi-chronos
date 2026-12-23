@@ -11,6 +11,7 @@ tránh chậm startup).
 from __future__ import annotations
 
 import logging
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from typing import Optional
@@ -128,6 +129,7 @@ class TuViVanHanRequest(BaseModel):
     day: Optional[int] = None           # luu_nhat (ngày dương lịch)
     tuan: Optional[int] = None          # tuan (1 thượng · 2 trung · 3 hạ)
     want_llm: bool = True               # có sinh narrative grounded không
+    tu_hoa_phai: Optional[str] = None   # bảng Tứ Hóa theo phái; bỏ trống = mặc định
     # life_arc (bức tranh cuộc đời thăng trầm — đường cong KHÍ tất định)
     tu_nam: Optional[int] = None        # life_arc từ năm
     den_nam: Optional[int] = None       # life_arc đến năm
@@ -147,7 +149,8 @@ def tu_vi_van_han(request: TuViVanHanRequest, caller: dict = Depends(require_cal
     # ⚠️ Iron #9: bản đồ KHÍ động↔tĩnh để SOI TÂM, KHÔNG bói giàu-nghèo/thắng-thua.
     if request.tang == "life_arc":
         person = {"birth_datetime_local": request.birth_datetime_local,
-                  "gender": request.gender, "timezone": request.timezone}
+                  "gender": request.gender, "timezone": request.timezone,
+                  "tu_hoa_phai": request.tu_hoa_phai}
         try:
             arc = vh.life_arc(person, request.tu_nam or 2026,
                               request.den_nam or (request.tu_nam or 2026) + 4,
@@ -161,7 +164,8 @@ def tu_vi_van_han(request: TuViVanHanRequest, caller: dict = Depends(require_cal
         from engine.tu_vi.from_birth import cast_la_so_from_birth
         try:
             la_so = cast_la_so_from_birth(birth_datetime_local=request.birth_datetime_local,
-                                          gender=request.gender)
+                                          gender=request.gender,
+                                          tu_hoa_phai=request.tu_hoa_phai)
             if request.tang == "dai_van_overview":
                 return {"status": "ok", **vh.dai_van_overview(la_so)}
             if request.tang == "luu_nguyet_overview":
@@ -179,7 +183,8 @@ def tu_vi_van_han(request: TuViVanHanRequest, caller: dict = Depends(require_cal
     if request.want_llm:
         rate_limit_caller(caller, bucket="tuvi_llm", limit=30, window_sec=3600)
     person = {"birth_datetime_local": request.birth_datetime_local,
-              "gender": request.gender, "timezone": request.timezone}
+              "gender": request.gender, "timezone": request.timezone,
+              "tu_hoa_phai": request.tu_hoa_phai}
     try:
         out = vh.van_han_luan(person, request.tang, want_llm=request.want_llm, **kw)
     except (ValueError, KeyError) as e:
@@ -313,6 +318,12 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
     - Convenient (birth_datetime_local — auto-converts via core.chronos)
     """
     from engine.tu_vi import cast_la_so
+    from engine.tu_vi.tu_hoa_phai import chuan_phai, lua_chon
+
+    try:
+        tu_hoa_phai = chuan_phai(request.tu_hoa_phai)
+    except ValueError as e:
+        return {"status": "error", "reason": str(e)}
 
     # Resolve inputs.
     if request.birth_datetime_local:
@@ -369,6 +380,7 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
         year_stem=year_stem,
         year_branch=year_branch,
         gender=request.gender,
+        tu_hoa_phai=tu_hoa_phai,
     )
 
     # Optional layers.
@@ -384,6 +396,8 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
             "gender": request.gender,
         },
         "la_so": result,
+        # Các phái chép Tứ Hóa của can năm sinh thế nào, đang theo phái nào (màn hình cho chọn).
+        "tu_hoa_lua_chon": lua_chon(year_stem, tu_hoa_phai),
     }
 
     if request.include_interpretation:
@@ -464,8 +478,12 @@ def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
     uid = user["user_id"] if user else None
 
     if req.birth_datetime_local and req.gender:
+        from engine.tu_vi.analyzer import _chu_ky
+        # Khách chưa đăng nhập không có chỗ lưu riêng: đặt khoá theo chính lá số, nếu không hai khách cùng khoá "self"
+        # sẽ nhận bài của nhau.
+        khach = f"khach_{_chu_ky(req.birth_datetime_local, req.gender)}" if uid is None else None
         return Person(
-            person_key=req.person_key or f"adhoc_{int(time.time())}",
+            person_key=khach or req.person_key or f"adhoc_{int(time.time())}",
             name=req.name or "Người",
             birth_datetime_local=req.birth_datetime_local,
             gender=req.gender,
@@ -561,13 +579,27 @@ def yi_tuvi_analyze_get(person_key: str, kind: str, request: Request) -> dict:
     Scoped per-user: each logged-in user only sees cache from their own namespace.
     `_founder` cache (special prefix) is owner-only.
     """
-    from engine.tu_vi.analyzer import _cache_load
-    from api.auth import get_current_user
+    from engine.tu_vi.analyzer import _cache_load, _chu_ky
+    from api.auth import AUTH_DB, get_current_user
+    if not re.fullmatch(r"[\w-]{1,120}", person_key) or not re.fullmatch(r"[\w-]{1,80}", kind):
+        raise HTTPException(404, "not found")       # khoá thành tên thư mục: chặn «..» và dấu «/»
     user = get_current_user(request)
     if person_key.startswith("_") and (not user or user.get("role") != "owner"):
         raise HTTPException(403, "owner-only for special person keys")
+    if not user and not person_key.startswith("khach_"):
+        return {"status": "not_cached", "kind": kind, "message": "Đăng nhập để xem lại bài đã lưu"}
     uid = user["user_id"] if user else None
-    cached = _cache_load(person_key, kind, uid)
+    ky = None
+    if user:
+        import sqlite3
+        db = sqlite3.connect(AUTH_DB)
+        try:
+            row = db.execute("SELECT birth_datetime_local, gender FROM user_persons WHERE user_id=? AND person_key=?",
+                             (uid, person_key)).fetchone()
+        finally:
+            db.close()
+        ky = _chu_ky(row[0], row[1]) if row and row[0] else None
+    cached = _cache_load(person_key, kind, uid, ky)
     if cached:
         return {"status": "ok", "cached": True, "kind": kind, **cached}
     return {"status": "not_cached", "kind": kind, "message": f"No cached '{kind}' for {person_key}"}
@@ -1240,24 +1272,17 @@ def yi_tuvi_cach_cuc_pho_bien_detail(name: str) -> dict:
 
 @router.post("/match-cach-cuc")
 def yi_tuvi_match_cach_cuc(req: dict) -> dict:
-    """Match cách cục cho lá số CỤ THỂ (deterministic, không cần DeepSeek runtime).
+    """Cách cục mà một lá số đủ hình, theo điều kiện ghi trong Toàn Thư quyển 1 (ADR-0015).
 
-    Body: {
-        "person_key": "self" (optional, sẽ tự cast lá số),
-        "stars_at_menh": [...] (optional override),
-        "stars_in_palaces": {palace: [stars]} (optional),
-        "min_overlap": 2,
-        "max_results": 30
-    }
-    """
-    from engine.tu_vi.cach_cuc_dict import match_cach_in_chart
-    matches = match_cach_in_chart(
-        stars_at_menh=req.get("stars_at_menh", []),
-        stars_in_palaces=req.get("stars_in_palaces", {}),
-        min_overlap=req.get("min_overlap", 2),
-        max_results=req.get("max_results", 30),
-    )
-    return {"status": "ok", "match_count": len(matches), "matches": matches}
+    Body: {birth_datetime_local, gender}."""
+    from engine.tu_vi import cach_cuc_sach as S
+    from engine.tu_vi.from_birth import cast_la_so_from_birth
+    try:
+        la_so = cast_la_so_from_birth(birth_datetime_local=str(req.get("birth_datetime_local") or ""), gender=req.get("gender") or "nam")
+    except ValueError as e:
+        raise HTTPException(422, "Cần `birth_datetime_local` (YYYY-MM-DDTHH:MM) và `gender` (nam / nữ)") from e
+    ra = [{**k, "loi_doc": S.loi_doc(k), "do_hiem": S.do_hiem(k["tan_suat"])} for k in S.ghep(la_so)]
+    return {"status": "ok", "match_count": len(ra), "tong_so_cach": len(S.tai()["cach"]), "matches": ra}
 
 
 @router.get("/concept-dict")

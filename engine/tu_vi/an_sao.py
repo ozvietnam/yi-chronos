@@ -283,11 +283,15 @@ TU_HOA_TABLE: dict[str, dict[str, str]] = {
 }
 
 
-def tu_hoa_assignments(year_stem: str) -> dict[str, str]:
-    """Return {hoa_name: star_name} for the given year stem."""
+def tu_hoa_assignments(year_stem: str, phai: str | None = None) -> dict[str, str]:
+    """Return {hoa_name: star_name} for the given year stem.
+
+    `phai`: mã phái trong `tu_hoa_phai.PHAI`; bỏ trống = bảng mặc định ở trên.
+    """
     if year_stem not in TU_HOA_TABLE:
         raise ValueError(f"Unknown year stem: {year_stem!r}")
-    return TU_HOA_TABLE[year_stem]
+    from .tu_hoa_phai import bang_tu_hoa
+    return bang_tu_hoa(phai)[year_stem]
 
 
 # ─── 7. 6 Phụ Tinh ────────────────────────────────────────────────────────────
@@ -957,8 +961,13 @@ def cast_la_so(
     year_stem: str,
     year_branch: str,
     gender: str,
+    tu_hoa_phai: str | None = None,
 ) -> dict:
-    """Top-level orchestrator: build complete Tử Vi lá số."""
+    """Top-level orchestrator: build complete Tử Vi lá số.
+
+    `tu_hoa_phai`: chọn bảng Tứ Hóa theo phái (`tu_hoa_phai.PHAI`). Bỏ trống = bảng mặc định, đầu ra không
+    đổi khoá nào; có chọn thì lá số mang thêm khoá `tu_hoa_phai` để vận hạn, lưu trú dùng cùng một bảng.
+    """
     if gender not in ("nam", "nữ"):
         raise ValueError(f"gender must be 'nam' or 'nữ', got {gender!r}")
 
@@ -996,7 +1005,7 @@ def cast_la_so(
         "Lộc Tồn":    loc_ton(year_stem),
     }
 
-    tu_hoa = tu_hoa_assignments(year_stem)
+    tu_hoa = tu_hoa_assignments(year_stem, tu_hoa_phai)
     dai_van = dai_van_trajectory(
         menh_index=menh_idx, cuc=cuc, year_stem=year_stem, gender=gender,
     )
@@ -1037,6 +1046,9 @@ def cast_la_so(
         dau_quan_branch=BRANCHES_TVI[dau_quan_idx],
     )
     out = la_so.to_dict()
+    from .tu_hoa_phai import MAC_DINH, chuan_phai
+    if chuan_phai(tu_hoa_phai) != MAC_DINH:
+        out["tu_hoa_phai"] = tu_hoa_phai
 
     # Q2 sao bộ — thâm nhuần 2026-05-19 (Iron Rule #6)
     # An 12 sao Thái Tuế + cặp đào hoa/cô đơn + Tam Thai Bát Tọa + Thiên Khốc Hư + Long Trì Phượng Các

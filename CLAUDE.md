@@ -402,6 +402,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-23 🎓 MÁY YẾU VIẾT LẠI THÌ SAI, LỚP CHẤM CÙNG LOẠI MÁY CŨNG MÙ (ADR-0016)**: khách chê khó hiểu, em cho máy rẻ viết lại 2.422 câu sách thành lời thường. Qua ba lớp soát vẫn sai chừng 8 trên 26 câu đọc tay ("tài ăn nói" thành "tài lẻu lỏn"). Nhìn lại thì câu sách vốn đọc được, chỉ vướng vài chục chữ nghề → đổi chữ theo bảng cố định: không bịa được, kiểm được bằng test, chạy ngay. Bài học: (1) trước khi cho máy VIẾT, hỏi xem có cần viết không hay chỉ cần THAY; (2) đọc tay các câu ĐÃ ĐẠT, đừng tin tỉ lệ đạt; (3) sửa luật đối chiếu thì tra định nghĩa trong sách trước: suýt gạt câu "Hình Kỵ giáp Ấn" khỏi đúng lá có thế ấy; (4) việc chạy hàng loạt dùng chung hạn mức với trang thật thì gọi ít lượt, thấy 429 là dừng.
 
+- **2026-12-23 🎓 KẾT QUẢ GIỐNG NHAU Ở MỌI NGƯỜI LÀ DẤU HIỆU MÁY KHÔNG ĐỌC GÌ (ADR-0015)**: máy tìm cách cục đưa cùng 30 mục cho 200 ngày sinh ngẫu nhiên suốt nhiều tháng mà không ai thấy, vì ai cũng chỉ xem lá của mình. Bài học: (1) phần nào "luận riêng cho từng lá" phải có test chạy nhiều lá và đòi kết quả KHÁC nhau; (2) đếm hết 518.400 lá thì ra độ hiếm thật của từng cách, và lộ sáu cách sách có tên mà không lá nào có; (3) tách câu phú khỏi điều kiện của nó thì sách thành tự mâu thuẫn; (4) bản phiên âm làm ta hiểu ngược "cát phùng hung dã cát" (cát gặp hung VẪN cát), phải về chữ Hán; (5) đường lùi "không có bài của mình thì lấy bài chung" biến thành lộ bài của người khác.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới

@@ -33,7 +33,8 @@ def _tables() -> dict:
     return _TABLES
 
 
-# 2 bản 条文 KHÁC nhau ~38% (đánh số riêng). MỖI PHÉP dùng bản GỐC của nó (Iron Rule #3):
+# 2 bản 条文 đánh số NHƯ NHAU, khác câu ở chừng 10% số (đo 23/12/2026 trên 6.419 số cả hai cùng có câu). Con số «khác 38%» ghi trước đây
+# phần lớn là do bảng cũ bị trôi số (ADR-0013). MỖI PHÉP vẫn dùng bản GỐC của nó (Iron Rule #3):
 #  • 五音/辟卦 本命 + 流年 (repo-native, validate 108/108, tuổi khớp) → DB '邵乙'
 #  • 卦中取数 / 八卦滚 (图解-native, cặp kiểm 图解)                    → '图解'
 _CORPUS_DB = ("thiet-ban-than-so", "thiet-ban-than-so-tujie")
@@ -45,6 +46,7 @@ def tra_dieu_van(seq_no: int, prefer_tujie: bool = False) -> dict | None:
 
     prefer_tujie=False (mặc định, phái repo) → DB trước, 图解 fallback.
     prefer_tujie=True (phép 图解: 卦中/八卦滚) → 图解 trước, DB fallback.
+    Số nào bản đứng trước để trống (zh rỗng) thì lấy bản sau, `nguon` nói rõ là bản nào.
     Trả thêm `nguon` + `do_tin` (seq_confidence) + `age_marks`."""
     if not _DB_PATH.exists():
         return None
@@ -54,7 +56,7 @@ def tra_dieu_van(seq_no: int, prefer_tujie: bool = False) -> dict | None:
             row = c.execute(
                 "SELECT volume, seq_no, zh, vi, seq_confidence, age_marks_raw "
                 "FROM tabular_verses WHERE book_corpus_id=? AND seq_no=? "
-                "AND zh IS NOT NULL LIMIT 1", (corpus, seq_no)).fetchone()
+                "AND zh <> '' LIMIT 1", (corpus, seq_no)).fetchone()   # zh rỗng = sách để trống số này
             if row:
                 return {"so": row[1], "volume": row[0], "zh": row[2], "vi": row[3],
                         "nguon": "图解" if corpus.endswith("tujie") else "DB-邵乙",
@@ -124,6 +126,12 @@ def _ngu_am(cong_num: int, year_can: str) -> tuple[str, int]:
     return am, NGU_AM_SO[am]
 
 
+def _tien_thien_menh_so(thang_am: int, chi_gio: str) -> int:
+    """先天命数 = cung Mệnh đếm từ Tý (Tý 1 … Hợi 12): khởi Dần tháng Giêng đếm thuận tới tháng sinh, rồi đếm nghịch tới giờ sinh.
+    Vòng 12 phải gói cả hai đầu: tháng 11 giờ Tý, tháng Chạp giờ Tý và giờ Sửu ra 13, 14, tức là 1, 2."""
+    return (thang_am + 1 - CHI.index(chi_gio)) % 12 + 1
+
+
 def _nhat_menh(day_nayin: str, hour_can: str) -> int:
     """日命 = ((can-giờ-SINH idx + nạp-âm-ngày idx) mod 5)+1 (cấu trúc bảng 14-5)."""
     return ((CAN.index(hour_can) + NGU_HANH_IDX[day_nayin]) % 5) + 1
@@ -159,9 +167,7 @@ def lap_thiet_ban_so(birth_dt: str, gender: str,
     lday = lunar["day"]
 
     # ① 先天命数 (giờ sinh)
-    cong = lmonth + 3 - (CHI.index(hour_chi) + 1)
-    if cong <= 0:
-        cong += 12
+    cong = _tien_thien_menh_so(lmonth, hour_chi)
     # ② 五音命数 (năm sinh)
     am, am_so = _ngu_am(cong, year_can)
     # ③ 日命 + 时运 — đều theo GIỜ SINH (không còn giờ hỏi)

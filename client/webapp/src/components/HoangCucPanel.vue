@@ -537,10 +537,10 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
 
       <div v-if="tbVerse" class="hc-verse">
         <div class="hc-verse-no">Điều {{ tbVerse.seq_no }} <span v-if="tbVerse.volume">· {{ tbVerse.volume }}</span>
-          <span class="hc-conf" :data-conf="tbVerse.confidence">{{ tbVerse.confidence }}</span></div>
-        <div class="hc-verse-zh">{{ tbVerse.zh }}</div>
+          <span class="hc-conf" :data-conf="tbVerse.confidence">{{ tbVerse.do_tin || tbVerse.confidence }}</span></div>
+        <div class="hc-verse-zh">{{ tbVerse.zh || "（空）" }}</div>
         <div class="hc-verse-vi" v-if="tbVerse.vi">{{ tbVerse.vi }}</div>
-        <div class="hc-verse-vi hc-pending" v-else>(chưa có bản dịch — sẽ bổ sung)</div>
+        <div class="hc-verse-vi hc-pending" v-else-if="tbVerse.zh">(chưa có bản dịch — sẽ bổ sung)</div>
         <div class="hc-verse-meta" v-if="tbVerse.age_marks">Tuổi ứng (cột nhỏ nguyên bản): {{ tbVerse.age_marks }}</div>
       </div>
 

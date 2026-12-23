@@ -11,7 +11,30 @@
 - **Đừng cho máy rẻ viết lại câu sách:** đã đo, sau ba lớp soát vẫn sai chừng 8 trên 26 câu. Đổi chữ theo bảng thì không bịa được.
 - **MiniMax dùng chung hạn mức với trang thật:** chạy hàng loạt tối đa 3 lượt cùng lúc; 12 lượt là bị chặn (lỗi 429) và khách
   cũng không viết được bài trong lúc đó.
-- PR #95, #96, #97 của phiên đọc sách đang chờ; sẽ trùng chỗ ở `gate.sh` (số tệp), `gate_files.txt`, sổ này và lộ trình.
+- PR #95, #96, #97 của phiên đọc sách đã gộp (`main` = `949b979d`) và đã ghép vào nhánh này.
+
+## Phiên 2026-12-23: Toàn Thư quyển 1 từ chữ Hán, cách cục theo sách — ADR-0015 (CEO duyệt gộp 23/12)
+- **CEO giao:** "Gộp đi em. Tiếp tục làm theo hướng em gợi ý. Và không cần dừng lại hỏi nhiều lần nhé". PR #91 đã gộp và đã lên máy
+  chủ (deploy tay, `main` = `feaad1c3`). Hai nhánh mở cùng đợt: PR #95 (điều văn Thiết Bản, ADR-0013), PR #96 (Tứ Hóa theo phái, ADR-0014).
+- **Nhánh `feat/toan-thu-han-quyen-1`:** cách cục mới (`engine/tu_vi/cach_cuc_sach.py`, `data/tu_vi/cach_cuc_toan_thu.json`),
+  bài lưu gắn dấu ngày sinh (`engine/tu_vi/analyzer.py`, `api/tu_vi_routes.py`), nạp sách mới vào kho (`scripts/nap_ban_dich_lai.py --sach-moi`).
+- **Hai lỗi đang chạy trên máy chủ thật tới khi gộp:** mọi khách nhận cùng 30 cách cục; bài phê mệnh ở thư mục chung `self/` hiện cho
+  tài khoản chưa có bài của mình và cho cả khách chưa đăng nhập.
+- **Kho trên máy phát triển** có thêm cuốn `tu-vi-toan-thu-han` (lô `toan_thu_han_q1-20261223`). Muốn đưa lên máy chủ: `--xuat-goi` rồi
+  `--ap-goi` (đã thử trên bản sao kho: 64 trang, 1.472 ý giống hệt kho nguồn). Lùi lại: `--khoi-phuc`.
+- **Khi gộp cùng PR #94, #95, #96:** vướng ở `docs/activeContext.md`, `docs/roadmap.md`, `tests/gate_files.txt`, `EXPECTED_FILES`.
+  Bài luận ba tầng dùng `cach_cuc_named.py` (máy riêng, PR #94 đang sửa): sau khi gộp thì đưa về một nguồn.
+- **Việc kế:** quyển 2 từ chữ Hán (trang tệp 81 trở đi, cùng quy trình trong `docs/design/DICH-LAI-TU-CHU-HAN-huong-dan.md`).
+
+## Phiên 2026-12-23 (sáng, phiên đọc sách): bảng điều văn Thiết Bản đánh lại số — ADR-0013
+- CEO: "Gộp đi em. Tiếp tục làm theo hướng em gợi ý. Và không cần dừng lại hỏi nhiều lần nhé." PR #91 đã gộp (`main` = `feaad1c3`).
+- **Nhánh `feat/thiet-ban-sua-dieu-van`.** Bảng tra trong kho từng mang câu của số khác ở 3.259 số; nay số lấy theo vị trí in trên trang.
+  Trình `scripts/sua_dieu_van.py`; phán quyết soi mắt `data/thiet_ban/phan_quyet_anh.json`; gói sửa (ngoài git)
+  `data/yi_publishing/doc_gg/thiet-ban-than-so-gg/goi_sua_dieu_van.json`.
+- **Kho trên máy dev:** đã áp; bản sao lưu `data/yi_wiki/wiki.sqlite3.bak-dieuvan-20261223-015356`; trả lại bằng `khoi-phuc --ghi`.
+- **Kho máy chủ:** CHƯA áp. Thứ tự bắt buộc: gộp PR (mã mới) trước, áp gói sau. Mã cũ gặp số để trống thì hiện câu rỗng thay vì tra bản khác, và còn
+  tra lời dịch theo số.
+- **Sửa kèm:** phép đếm 先天命数 gói thiếu một đầu vòng 12, chừng 2% ngày sinh mở Thiết Bản là hỏng.
 
 ## Phiên 2026-12-23 (đợt 6): bài luận do máy viết
 - PR #93 đã gộp (`main` = `2af86a70`). Nhánh `feat/tu-vi-dot-6`: ADR-0012.
@@ -27,15 +50,15 @@
 - **CEO giao trước khi nghỉ:** "Bật chế độ tự hành dùng google đọc sách cho hiệu quả nhé. 10 tiếng nữa báo cáo anh kết quả… Một dev
   khác đang nâng cấp mảng tử vi, em có thể làm cùng phần đọc sách và xây từ điển cùng với bạn ấy."
 - **Nhánh `feat/doc-sach-gg-dem-2212`** (xếp trên nhánh hình mẻ ba của PR #86; PR #91; đã gộp `main` có PR #90; cổng kiểm tra 192 tệp, xanh
-  trên máy dev: 2.812 đạt, 6 bỏ qua như cũ). **Chưa gộp, chưa lên máy chủ.** Không đụng `engine/`, `api/`, `client/`, `data/tu_vi/`, kho ý.
+  trên máy dev: 2.812 đạt, 6 bỏ qua như cũ). Không đụng `engine/`, `api/`, `client/`, `data/tu_vi/`, kho ý.
 - **Chữ theo trang:** 72 cuốn lấy từ lớp chữ (18.173 trang), 41 cuốn bản quét đọc bằng hai máy Google trên máy chủ (15.677 trang,
   không lô nào hỏng; sổ dùng: Document AI 15.960 trang, Vision 15.961 trang, ước 47–48 USD tín dụng theo giá niêm yết). Tất cả ở `data/yi_publishing/doc_gg/<sách>/trang.jsonl` (ngoài git; mục lục `doc_gg/MUC-LUC.md`). Bản thô của
   máy chủ nằm ở thư mục `yi-gg/doc/` trong nhà của tài khoản chạy việc.
 - **Công cụ:** `scripts/trich_lop_chu.py` (kiểm kê, trích, ghép, mục lục) · `scripts/doc_sach_gg.py` (đọc, hợp, thang độ đúng) ·
   `scripts/tu_dien_tu_vi.py` (độ sáng, thuật ngữ, song ngữ, neo chữ Hán) · `scripts/doi_chieu_dieu_van.py` ·
   `scripts/tim_trang_hinh.py` (thêm `--tho`, `--ten-hinh`) · `scripts/ve_hinh_tu_vi_toan_thu.py`.
-- **Phát hiện cần nhớ:** (1) bảng điều văn Thiết Bản trong kho sai chừng một phần mười (hai máy cùng đọc ra dòng khác ở 1.440 trên
-  12.009 điều); (2) trong «Toàn Thư», hình độ sáng quyển 2 và danh sách quyển 3 khác nhau 18 trên 123 ô; (3) 114 lá số mẫu: máy an
+- **Phát hiện cần nhớ:** (1) bảng điều văn Thiết Bản trong kho có lỗi (đêm ấy tưởng là một phần mười sai chữ; sự thật là trôi số,
+  xem ADR-0013); (2) trong «Toàn Thư», hình độ sáng quyển 2 và danh sách quyển 3 khác nhau 18 trên 123 ô; (3) 114 lá số mẫu: máy an
   Mệnh, định Cục, an Tử Vi không sai ở lá nào, còn bản in lỗi ở 23 trên 113 lá (nhãn Cục, dòng sinh, ngày, sót chữ 紫微);
   (4) máy đọc không định vị được từng sao trong ô lá số (chữ dọc bị gộp qua ô); (5) dựng lại kho chữ bỏ phiếu từ mọi tệp thì lẫn
   chữ Hán (101 nghìn "từ" thay vì 28 nghìn) → đã trả về bản cũ, muốn dựng lại phải lọc theo bảng chữ cái tiếng Việt.
@@ -43,8 +66,15 @@
   tệp «Toàn Thư» ghi Thiên Phủ; can Canh các bản «Toàn Thư» chép ngược nhau. Chưa sửa máy.
 - **Phối hợp với phiên Tử Vi:** bốn thư trong hộp thư dự án và tệp `doc_gg/TRAO-DOI.md` chưa có hồi âm; hai bên gặp nhau qua kho mã
   (bảng «Tân Biên» hai bên chép độc lập trùng 168/168 ô; test của phiên này đọc `data/tu_vi/do_sang_toan_thu_zh.json`).
-- **Chờ CEO:** gộp PR; sửa hay không bảng điều văn Thiết Bản; cuốn nào tách ý / thêm vào danh mục; bản quét khác cho hai cuốn xấu;
+- **Chờ CEO:** cuốn nào tách ý / thêm vào danh mục; bản quét khác cho hai cuốn xấu;
   vẽ lại hình sách nào kế tiếp.
+
+## 2026-12-23: chọn bảng Tứ Hóa theo phái — ADR-0014 (chờ gộp)
+- CEO cho làm theo gợi ý trong báo cáo sáng 23/12. Nhánh `feat/tu-vi-tu-hoa-theo-phai`, tách từ `main` = `feaad1c3`.
+- `engine/tu_vi/tu_hoa_phai.py` (năm bảng, nguồn từng ô) → `cast_la_so(tu_hoa_phai=…)` → `/cast`, `/van-han` → ô chọn
+  `TuHoaPhaiChon.vue` dưới địa bàn. Không chọn thì đầu ra không đổi khóa nào.
+- Chưa theo phái: `/3-layer`, chân dung, đọc sâu, hỏi đáp (màn hình có nói rõ).
+- Không trùng tệp mã nào với PR #94 của phiên Tử Vi; đã báo qua hộp thư dự án.
 
 ## Phiên 2026-12-23 (đợt 5): bộ lọc câu sách và nhàn cung
 - PR #92 đã gộp (`main` = `db876688`). Nhánh `feat/tu-vi-dot-5`: xem ADR-0010, bổ sung đợt 5.

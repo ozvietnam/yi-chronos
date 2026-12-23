@@ -22,7 +22,7 @@ TÁI DÙNG engine sẵn (KHÔNG viết lại):
   - engine.tu_vi.an_sao              : PALACE_NAMES, BRANCHES_TVI, _fix, hour helpers
   - engine.tu_vi.from_birth          : cast_la_so_from_birth
   - engine.tu_vi.mieu_vuong_ham      : level_at / level_label (trạng thái sao)
-  - engine.tu_vi.cach_cuc_dict       : match_cach_in_chart (cách cục)
+  - engine.tu_vi.cach_cuc_sach       : ghep (cách cục theo điều kiện của sách)
   - engine.tu_vi.dai_van_luu_nien_phu_the : cung_phu_the_dai_van + luu_nien_phu_the_markers
   - engine.tinh_duyen.knowledge_loader    : kho tri thức 6 JSON grounded _nguon
 """
@@ -35,7 +35,7 @@ from typing import Optional
 from engine.tu_vi.an_sao import BRANCHES_TVI
 from engine.tu_vi.from_birth import cast_la_so_from_birth
 from engine.tu_vi.mieu_vuong_ham import level_at, level_label
-from engine.tu_vi import cach_cuc_dict
+from engine.tu_vi import cach_cuc_sach
 from engine.tu_vi.dai_van_luu_nien_phu_the import (
     cung_phu_the_dai_van,
     luu_nien_phu_the_markers,
@@ -474,16 +474,8 @@ def doc_tuvi_12_buoc(
     m_idx = la_so.get("menh_index")
     m_s = _stars_at_index(la_so, m_idx)
     m_tt = _trang_thai(m_s["chinh"], BRANCHES_TVI[m_idx % 12]) if m_idx is not None else []
-    # cách cục tổng (đối chiếu dict Phú Thái Vi) — grounding cấp lá số
-    stars_in_palaces = {
-        p.get("name"): _stars_at_index(la_so, p.get("branch_index"))["chinh"]
-        for p in la_so.get("palaces", [])
-    }
-    cach = cach_cuc_dict.match_cach_in_chart(
-        stars_at_menh=m_s["chinh"], stars_in_palaces=stars_in_palaces,
-        min_overlap=2, max_results=5,
-    )
-    cach_names = [c.get("ten") for c in cach if c.get("ten")]
+    # cách cục tổng: chỉ cách lá này đủ hình, không bị phá; bỏ cách có lời quá nặng
+    cach_names = [c["ten"] for c in cach_cuc_sach.ghep(la_so) if not c["bi_pha"] and not c["nang"]][:5]
     chu_the = "người nữ" if gender == "nữ" else "người nam"
     # Biện chính 女命反易奋发 là của 王亭之 cho NỮ MỆNH (cương liệt → tự lập). Với nam,
     # cương liệt vốn được cổ văn coi là cát → chỉ cần khung 'mệnh là động từ'.
@@ -508,7 +500,7 @@ def doc_tuvi_12_buoc(
          "trang_thai": m_tt, "menh_chu": la_so.get("menh_chu"),
          "than_chu": la_so.get("than_chu"), "cach_cuc": cach_names},
         luan12, GIAN_TIEP,
-        ["cach_cuc_dict.match_cach_in_chart (Phú Thái Vi 545 cách)",
+        ["cach_cuc_sach.ghep (Tử Vi Đẩu Số Toàn Thư quyển 1, điều kiện từng cách)",
          "tuvi_phuthe.json (王亭之 女命反易奋发, tc7.txt)"],
     ))
 

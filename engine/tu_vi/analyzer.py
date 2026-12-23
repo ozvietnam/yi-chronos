@@ -15,6 +15,7 @@ DeepSeek calls đều silent fail nếu lỗi (returns empty analysis).
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import re
@@ -109,27 +110,44 @@ def _cache_dir(person_key: str, user_id: Optional[int] = None) -> Path:
     return d
 
 
-def _cache_load(person_key: str, kind: str, user_id: Optional[int] = None) -> Optional[dict]:
-    """Load cached result. Falls back to legacy unscoped path if scoped missing."""
-    f = _cache_dir(person_key, user_id) / f"{kind}.json"
-    if f.exists():
+# Tăng số khi kết luận cũ của một loại bài đã biết là sai: bài lưu trước đó coi như chưa có, lần mở sau tính lại.
+# cach_cuc 2 (ADR-0015): bộ ghép cũ cho mọi lá cùng một danh sách; phe_menh 2: bài phê từng dựa trên danh sách ấy.
+PHIEN_BAN = {"cach_cuc": 2, "phe_menh": 2}
+_HO_SO_CU = ("_founder", "wife")        # hai hồ sơ riêng của chủ trang, lưu từ trước khi tách theo tài khoản
+
+
+def _chu_ky(birth: str, gender: str) -> str:
+    """Dấu của lá số mà bài viết cho. Đổi ngày sinh thì dấu đổi, bài cũ không còn đúng người."""
+    return hashlib.sha1(f"{(birth or '')[:16]}|{gender or 'nam'}".encode()).hexdigest()[:16]
+
+
+def _cache_load(person_key: str, kind: str, user_id: Optional[int] = None, ky: Optional[str] = None) -> Optional[dict]:
+    """Bài đã lưu, hoặc None.
+
+    KHÔNG lấy bài ở chỗ lưu chung (`self/…`) cho người có tài khoản: trước 2026-12-23 ai chưa có bài của mình thì nhận
+    bài của người khác. Chỉ hai hồ sơ cũ của chủ trang (user_id=1) còn được đọc ở đó.
+    `ky`: dấu của lá số đang xem; bài lưu mang dấu khác thì bỏ (người dùng đã sửa ngày sinh).
+    """
+    tep = [_cache_dir(person_key, user_id) / f"{kind}.json"]
+    if user_id == 1 and person_key in _HO_SO_CU:
+        tep.append(CACHE_ROOT / person_key / f"{kind}.json")
+    for f in tep:
+        if not f.exists():
+            continue
         try:
-            return json.loads(f.read_text())
+            d = json.loads(f.read_text())
         except Exception:
             return None
-    # Fallback: legacy unscoped path (only when user_id was provided)
-    if user_id is not None:
-        legacy = CACHE_ROOT / person_key / f"{kind}.json"
-        if legacy.exists():
-            try:
-                return json.loads(legacy.read_text())
-            except Exception:
-                return None
+        if d.get("phien_ban", 1) < PHIEN_BAN.get(kind, 1) or (ky and d.get("ky") and d["ky"] != ky):
+            return None
+        return d
     return None
 
 
 def _cache_save(person_key: str, kind: str, data: dict, user_id: Optional[int] = None) -> Path:
     f = _cache_dir(person_key, user_id) / f"{kind}.json"
+    if kind in PHIEN_BAN:
+        data["phien_ban"] = PHIEN_BAN[kind]
     f.write_text(json.dumps(data, ensure_ascii=False, indent=2))
     return f
 
@@ -305,103 +323,56 @@ class TuViAnalyzer:
             self._la_so = _cast_chart(self.person.birth_datetime_local, self.person.gender)
         return self._la_so
 
+    def _doc(self, kind: str) -> Optional[dict]:
+        p = self.person
+        return _cache_load(p.person_key, kind, p.user_id, _chu_ky(p.birth_datetime_local, p.gender))
+
+    def _luu(self, kind: str, data: dict) -> Path:
+        p = self.person
+        data["ky"] = _chu_ky(p.birth_datetime_local, p.gender)
+        return _cache_save(p.person_key, kind, data, p.user_id)
+
     @property
     def chart_summary(self) -> str:
         return _chart_summary(self.person, self.la_so)
 
     # ── 1. Discover cách cục ────────────────────────────────────────────────
 
-    SYSTEM_DISCOVER = """Bạn là chuyên gia Tử Vi Đẩu Số 30 năm kinh nghiệm. Phân tích lá số CỤ THỂ tìm các cách cục KINH ĐIỂN (theo Tử Vi Đẩu Số Toàn Thư - Trần Đoàn).
-
-Cho lá số đầy đủ, hãy LIỆT KÊ 6-8 cách cục QUAN TRỌNG NHẤT mà lá số này hiện ra (cát + hung). Mỗi cách:
-- ten: tên Hán-Việt
-- cap_do: "thượng" / "trung" / "hạ" / "phá cách"
-- bang_chung: vị trí sao cụ thể trong lá số
-- y_nghia: 60-80 từ giải thích nghĩa thực tế
-
-Ưu tiên cách cục KINH ĐIỂN. KHÔNG bịa cách không có trong TVDSTT.
-
-Output JSON: {"cach_cucs": [{...}, ...]}"""
-
     def discover_cach_cuc(self) -> dict:
-        """Tìm cách cục cho lá số.
+        """Cách cục của lá số: đối chiếu từng điều kiện mà sách ghi (cach_cuc_sach). Không gọi AI, không đoán.
 
-        Strategy (Iron Rule #6 — Cơ + Biến):
-            1. DICT FIRST — match deterministic với 985 cách kinh điển (Q1+Q3+Q4)
-               qua engine.tu_vi.cach_cuc_dict.match_cach_in_chart()
-            2. DeepSeek SAU — chỉ khi dict không cho match nào (≥3-star overlap)
-               hoặc khi force=True
-
-        Lợi ích: instant + free + truy nguyên về trang gốc.
+        Lá không đủ hình cách nào thì danh sách rỗng; đó là kết quả, không phải lỗi (cứ 15 lá có 1 lá như vậy).
         """
-        cached = None if self.force else _cache_load(self.person.person_key, "cach_cuc", self.person.user_id)
+        cached = None if self.force else self._doc("cach_cuc")
         if cached:
             return cached
 
-        # ── 1. Dict-based deterministic match ───────────────────────────────
-        from engine.tu_vi.cach_cuc_dict import match_cach_in_chart
-
-        ls = self.la_so
-        s2b = {**ls.get('chinh_tinh', {}), **ls.get('phu_tinh', {}), **ls.get('sat_tinh', {})}
-        stars_at_menh = [st for st, idx in s2b.items() if BRANCHES[idx] == ls['menh_branch']]
-        stars_in_palaces: dict[str, list[str]] = {}
-        for p in ls.get('palaces', []):
-            br = BRANCHES[p['branch_index']]
-            stars_in_palaces[p['name']] = [st for st, idx in s2b.items() if BRANCHES[idx] == br]
-
-        dict_matches = match_cach_in_chart(
-            stars_at_menh=stars_at_menh,
-            stars_in_palaces=stars_in_palaces,
-            min_overlap=3,
-            max_results=30,
-        )
-
-        # Convert dict format → unified cach_cuc schema
-        cach_cucs = []
-        for m in dict_matches:
-            cach_cucs.append({
-                "ten": m.get("ten", ""),
-                "cap_do": m.get("cap_do", "?"),
-                "bang_chung": ", ".join(m.get("_overlap_stars", [])[:6]),
-                "y_nghia": m.get("y_nghia", ""),
-                "nguon": "phú_thái_vi_dict",
-                "occurrences_in_sach": m.get("occurrences", 0),
-                "overlap_count": m.get("_overlap_count", 0),
-                "source_pages": [s.get("page") for s in m.get("sources", [])[:3]],
-            })
-
-        cost = 0.0
-        # ── 2. Fallback DeepSeek if dict empty ──────────────────────────────
-        if not cach_cucs:
-            from engine.yi_publishing.translator import get_deepseek_client
-            try:
-                client = get_deepseek_client()
-                resp = client.chat.completions.create(
-                    model="deepseek-chat",
-                    messages=[
-                        {"role": "system", "content": self.SYSTEM_DISCOVER},
-                        {"role": "user", "content": f"{self.chart_summary}\n\nHãy tìm 6-8 cách cục."},
-                    ],
-                    response_format={"type": "json_object"}, timeout=180, max_tokens=4000,
-                )
-                u = resp.usage
-                cost = (u.prompt_tokens * 0.27 + u.completion_tokens * 1.10) / 1_000_000
-                parsed = json.loads(resp.choices[0].message.content)
-                for c in parsed.get("cach_cucs", []):
-                    c["nguon"] = "deepseek_fallback"
-                    cach_cucs.append(c)
-            except Exception as e:
-                logger.warning(f"deepseek fallback fail: {e}")
+        from engine.tu_vi import cach_cuc_sach as S
 
         data = {
             "person_key": self.person.person_key,
             "person_name": self.person.name,
             "generated_at": int(time.time()),
-            "cost_usd": round(cost, 6),
-            "cach_cucs": cach_cucs,
+            "cost_usd": 0.0,
+            "tong_so_cach": len(S.tai()["cach"]),
+            "cach_cucs": [{
+                "ten": k["ten"],
+                "cap_do": "phá cách" if k["bi_pha"] else S.CAP_DO[k["loai"]],
+                "bang_chung": k["dieu_kien"],
+                "y_nghia": S.loi_doc(k),
+                "nguon": S.SACH,
+                "source_pages": [k["trang_in"]],
+                "cau_han": k["cau"], "loi_sach": k["vi"], "o_cung": k["o_cung"], "la_nay": k["la_nay"], "bi_pha": k["bi_pha"],
+                "nang": k["nang"], "do_hiem": S.do_hiem(k["tan_suat"]), "ghi_chu": k["ghi_chu"] or "",
+            } for k in S.ghep(self.la_so)],
         }
-        _cache_save(self.person.person_key, "cach_cuc", data, self.person.user_id)
+        self._luu("cach_cuc", data)
         return data
+
+    def _cach_cho_loi_nhac(self, toi_da: int) -> list[str]:
+        """Cách cục đưa vào lời nhắc cho AI viết bài: chỉ cách trọn, bỏ cách có lời quá nặng (AI hay chép lại thành lời phán)."""
+        return [f"- {c['ten']} ({c['cap_do']}): sách ghi «{c['loi_sach']}» Điều kiện: {c['bang_chung']}"
+                for c in self.discover_cach_cuc()["cach_cucs"] if not c["bi_pha"] and not c["nang"]][:toi_da]
 
     # ── 2. Synastry ─────────────────────────────────────────────────────────
 
@@ -424,7 +395,7 @@ Output JSON: {
 
     def synastry(self, other: "TuViAnalyzer") -> dict:
         key = f"synastry_{other.person.person_key}"
-        cached = None if self.force else _cache_load(self.person.person_key, key, self.person.user_id)
+        cached = None if self.force else self._doc(key)
         if cached:
             return cached
 
@@ -453,7 +424,7 @@ Output JSON: {
             "cost_usd": round(cost, 6),
             "synastry": syn,
         }
-        _cache_save(self.person.person_key, key, data, self.person.user_id)
+        self._luu(key, data)
         return data
 
     # ── 3. Đại Vận annotations ──────────────────────────────────────────────
@@ -478,7 +449,7 @@ Output JSON: {
 }"""
 
     def dai_van_annotate(self) -> dict:
-        cached = None if self.force else _cache_load(self.person.person_key, "dai_van", self.person.user_id)
+        cached = None if self.force else self._doc("dai_van")
         if cached:
             return cached
 
@@ -559,7 +530,7 @@ Viết phân tích đại vận V{cycle}."""
             "cost_usd": round(total_cost, 6),
             "annotations": annotations,
         }
-        _cache_save(self.person.person_key, "dai_van", data, self.person.user_id)
+        self._luu("dai_van", data)
         return data
 
     # ── 4. Lưu Niên (5 years window) ────────────────────────────────────────
@@ -577,7 +548,7 @@ Output JSON: {
 
     def luu_nien(self, start_year: int, end_year: int) -> dict:
         cache_key = f"luu_nien_{start_year}_{end_year}"
-        cached = None if self.force else _cache_load(self.person.person_key, cache_key, self.person.user_id)
+        cached = None if self.force else self._doc(cache_key)
         if cached:
             return cached
 
@@ -656,7 +627,7 @@ Viết lưu niên năm {year}."""
             "cost_usd": round(total_cost, 6),
             "years": years_data,
         }
-        _cache_save(self.person.person_key, cache_key, data, self.person.user_id)
+        self._luu(cache_key, data)
         return data
 
     # ── 5. Lưu Nguyệt (12 tháng âm 1 năm) ───────────────────────────────────
@@ -673,7 +644,7 @@ Output JSON: {
 
     def luu_nguyet(self, year: int) -> dict:
         cache_key = f"luu_nguyet_{year}"
-        cached = None if self.force else _cache_load(self.person.person_key, cache_key, self.person.user_id)
+        cached = None if self.force else self._doc(cache_key)
         if cached:
             return cached
 
@@ -751,14 +722,14 @@ Viết lưu nguyệt T{thang}/{year}."""
             "cost_usd": round(total_cost, 6),
             "months": months,
         }
-        _cache_save(self.person.person_key, cache_key, data, self.person.user_id)
+        self._luu(cache_key, data)
         return data
 
     # ── 6. Phú Thái Vi match ────────────────────────────────────────────────
 
     def phu_match(self) -> dict:
         """Score all Phú Thái Vi passages by relevance to chart."""
-        cached = None if self.force else _cache_load(self.person.person_key, "phu_match", self.person.user_id)
+        cached = None if self.force else self._doc("phu_match")
         if cached:
             return cached
 
@@ -799,7 +770,7 @@ Viết lưu nguyệt T{thang}/{year}."""
             "total_scored": len(scored),
             "matched_passages": scored[:30],
         }
-        _cache_save(self.person.person_key, "phu_match", data, self.person.user_id)
+        self._luu("phu_match", data)
         return data
 
     # ── 6b. Cung Readings — group Q1+Q3 passages by palace ──────────────────
@@ -813,7 +784,7 @@ Viết lưu nguyệt T{thang}/{year}."""
           - Q1 Phú Thái Vi passages relevant to this palace
           - Q3 Diễn Giải sao×cung raw lines mentioning stars + palace/branch
         """
-        cached = None if self.force else _cache_load(self.person.person_key, "cung_reading", self.person.user_id)
+        cached = None if self.force else self._doc("cung_reading")
         if cached:
             return cached
 
@@ -839,7 +810,7 @@ Viết lưu nguyệt T{thang}/{year}."""
             "generated_at": int(time.time()),
             **result,
         }
-        _cache_save(self.person.person_key, "cung_reading", data, self.person.user_id)
+        self._luu("cung_reading", data)
         return data
 
     # ── 6c. Phê mệnh generator — phú thi style với "mỗ" pattern (Q4) ────────
@@ -891,7 +862,7 @@ OUTPUT JSON với 5 phần (mỗi phần là Markdown text, 6-12 câu phú thi 4
 
         Sử dụng DeepSeek-chat (cheap). Cache per person.
         """
-        cached = None if self.force else _cache_load(self.person.person_key, "phe_menh", self.person.user_id)
+        cached = None if self.force else self._doc("phe_menh")
         if cached:
             return cached
 
@@ -906,12 +877,9 @@ OUTPUT JSON với 5 phần (mỗi phần là Markdown text, 6-12 câu phú thi 4
         ctx_parts = [self.chart_summary]
 
         try:
-            cach_data = self.discover_cach_cuc()
-            cachs = cach_data.get("cach_cucs", [])[:5]
+            cachs = self._cach_cho_loi_nhac(5)
             if cachs:
-                ctx_parts.append("\n=== Cách cục đã match ===")
-                for c in cachs:
-                    ctx_parts.append(f"- {c.get('ten')} ({c.get('cap_do')}): {c.get('y_nghia', '')[:120]}")
+                ctx_parts += ["\n=== Cách cục lá số đủ hình ===", *cachs]
         except Exception:
             pass
 
@@ -1008,7 +976,7 @@ KHÔNG predict cụ thể — dùng "mỗ" pattern khi nói về tương lai."""
             "phe_menh": phe,
             "paradigm_note": "Phê mệnh viết theo phong cách Q4 Khang Tiết Edition — dùng 'mỗ' pattern (gợi mở, KHÔNG predict). Iron Rule #6 + #4.",
         }
-        _cache_save(self.person.person_key, "phe_menh", data, self.person.user_id)
+        self._luu("phe_menh", data)
         return data
 
     # ── 6c. Phê mệnh SÂU (VIP DeepSeek Pro) ─────────────────────────────────
@@ -1402,7 +1370,7 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
 
         ⚠️ Endpoint caller PHẢI check VIP permission TRƯỚC khi gọi.
         """
-        cached = None if self.force else _cache_load(self.person.person_key, "phe_menh_sau", self.person.user_id)
+        cached = None if self.force else self._doc("phe_menh_sau")
         if cached:
             return cached
 
@@ -1426,13 +1394,9 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
 
         # Enrich with cách cục matches
         try:
-            cach_data = self.discover_cach_cuc()
-            cachs = cach_data.get("cach_cucs", [])[:10]
+            cachs = self._cach_cho_loi_nhac(10)
             if cachs:
-                ctx_parts.append("\n━━━ CÁCH CỤC ĐÃ MATCH (top 10) ━━━")
-                for c in cachs:
-                    y_nghia = (c.get('y_nghia') or '')[:300]
-                    ctx_parts.append(f"  • {c.get('ten')} ({c.get('cap_do', '')}): {y_nghia}")
+                ctx_parts += ["\n━━━ CÁCH CỤC LÁ SỐ ĐỦ HÌNH ━━━", *cachs]
         except Exception:
             pass
 
@@ -1703,7 +1667,7 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
                               "10 BƯỚC Trần Đoàn (Q4 p0266) + paradigm 'bất khả chấp nhất' (Q4 p0299). "
                               "Iron Rule #6: đọc đồng dạng, không predict.",
         }
-        _cache_save(self.person.person_key, "phe_menh_sau", data, self.person.user_id)
+        self._luu("phe_menh_sau", data)
 
         # AUTO-EXTRACT to wiki (post-gen hook) — anh đốt tiền DeepSeek = tích lũy tri thức
         try:
@@ -1724,7 +1688,7 @@ Cho 1 câu Phú + LÁ SỐ. Viết 3-5 câu đọc sâu áp dụng vào lá số
 Output JSON: {"reading": "..."}"""
 
     def phu_reading(self, top_n: int = 5) -> dict:
-        cached = None if self.force else _cache_load(self.person.person_key, f"phu_reading_top{top_n}", self.person.user_id)
+        cached = None if self.force else self._doc(f"phu_reading_top{top_n}")
         if cached:
             return cached
 
@@ -1776,7 +1740,7 @@ Viết đọc sâu áp dụng vào lá số."""
             "cost_usd": round(total_cost, 6),
             "readings": readings,
         }
-        _cache_save(self.person.person_key, f"phu_reading_top{top_n}", data, self.person.user_id)
+        self._luu(f"phu_reading_top{top_n}", data)
         return data
 
     # ── 8. Run all analyses ─────────────────────────────────────────────────

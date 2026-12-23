@@ -37,7 +37,7 @@ Bắt đầu từ p0016 r004-l001: **"Thái Vi phú"**.
 ### Bố cục Phú Thái Vi (theo trích xuất DeepSeek)
 - **Khai môn**: tổng quát phương pháp xét sao (vào miếu, thất độ, kiêm sát chế hóa)
 - **Lệ thí dụ**: liệt kê hàng chục cách cục → mỗi cách 1 câu sấm
-- **Tổng kết**: nhấn mạnh tinh thần "biến hóa" — sao tốt gặp xấu thành xấu, sao xấu gặp tốt thành tốt
+- **Tổng kết**: nhấn mạnh tinh thần "biến hóa" — sao tốt gặp xấu thành xấu, sao xấu gặp tốt thành tốt *(Đính chính 2026-12-23: hiểu ngược. Chữ Hán 诸星吉逢凶也吉,诸星凶逢吉也凶 nghĩa là cát gặp hung vẫn cát, hung gặp cát vẫn hung; xem [bản đọc từ chữ Hán](tu-vi-toan-thu-quyen-1-tu-chu-han.md) mục 3.)*
 
 ---
 
@@ -140,7 +140,7 @@ Phú Thái Vi mở đầu:
 Cấu trúc Phú Thái Vi rất kỹ:
 - Mở đầu: **lý thuyết** (cách an, cách xét đắc viên / thất độ)
 - Thân Phú: **lệ thí dụ** — câu sấm 4-7 chữ Hán, mỗi câu = 1 cách cục
-- Kết: **tinh thần biến hoá** — sao tốt gặp sao xấu thành xấu, ngược lại
+- Kết: **tinh thần biến hoá** — sao tốt gặp sao xấu thành xấu, ngược lại *(Đính chính 2026-12-23: hiểu ngược. Chữ Hán 诸星吉逢凶也吉,诸星凶逢吉也凶 nghĩa là cát gặp hung vẫn cát, hung gặp cát vẫn hung; xem [bản đọc từ chữ Hán](tu-vi-toan-thu-quyen-1-tu-chu-han.md) mục 3.)*
 
 → **Đây là dataset chuẩn để build dictionary engine**. KHÔNG cần DeepSeek runtime nữa cho 8 cách hardcode — có 545 cách kinh điển có thể lookup deterministic.
 
