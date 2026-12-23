@@ -15,6 +15,10 @@ describe('tuviMarkdown.renderMarkdown — XSS safety (review 2026-06-21)', () =>
     expect(html).toContain('<strong>đậm</strong>')
   })
 
+  it('đoạn đứng sau danh sách nằm ngoài mục cuối của danh sách', () => {
+    expect(renderMarkdown('- một\n- hai\n\nĐoạn sau')).toBe('<li>một</li>\n<li>hai</li></p><p>Đoạn sau')
+  })
+
   it('null-safe (không ném khi text rỗng/null)', () => {
     expect(renderMarkdown(null)).toBe('')
     expect(renderMarkdown(undefined)).toBe('')

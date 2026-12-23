@@ -240,8 +240,18 @@ def test_cast_ha_lac_trajectory_nguyen_duong_flagged():
     """The decade trajectory must mark nguyên đường stages."""
     r = cast_ha_lac(birth_datetime_local="1985-08-15T10:30:00")
     nd_stages = [s for s in r["decade_trajectory"] if s["is_nguyen_duong"]]
-    # Exactly 2 nguyên đường lines: one in Tiên thiên, one in Hậu thiên.
-    assert len(nd_stages) == 2
+    # Mỗi quẻ một hào, và luôn là chặng đầu tiên của nửa đời ấy.
+    assert [s["stage_index"] for s in nd_stages] == [1, 7]
+
+
+def test_dai_van_khoi_tu_nguyen_duong_theo_vi_du_trong_sach():
+    """Chép trọn ví dụ in ở Hoàng Tuấn «Kinh Dịch và Hệ Nhị Phân», trang tệp 584: Tiên thiên là quẻ Hoán,
+    nguyên đường hào 3; Hậu thiên là quẻ Tốn, nguyên đường hào 6. Máy phải ra đúng mười hai chặng ấy."""
+    from engine.ha_lac.decade_trajectory import build_trajectory
+    sach = [("tien", 3, 1, 6), ("tien", 4, 7, 12), ("tien", 5, 13, 21), ("tien", 6, 22, 30), ("tien", 1, 31, 36), ("tien", 2, 37, 45),
+            ("hau", 6, 46, 54), ("hau", 1, 55, 60), ("hau", 2, 61, 69), ("hau", 3, 70, 78), ("hau", 4, 79, 84), ("hau", 5, 85, 93)]
+    may = build_trajectory("110010", "110110", nguyen_duong_tien=3, nguyen_duong_hau=6)      # đọc từ hào 6 xuống hào 1
+    assert [(c["hexagram"], c["line_position"], c["age_start"], c["age_end"]) for c in may] == sach
 
 
 def test_api_ha_lac_endpoint():

@@ -54,18 +54,25 @@ function onDocClick(e) {
   if (menuRef.value && menuRef.value.contains(e.target)) return;
   open.value = false;
 }
+// Vuốt TRONG menu là để tìm mục ở dưới, không phải để đóng (menu dài hơn màn hình điện thoại).
+// Trang cuộn thì menu đi theo nút; nút ra khỏi màn hình mới đóng.
+function onScroll(e) {
+  if (!open.value || (e.target instanceof Node && menuRef.value?.contains(e.target))) return;
+  const r = root.value?.getBoundingClientRect();
+  if (!r || r.bottom < 0 || r.top > window.innerHeight) close(); else position();
+}
 function onEsc(e) { if (e.key === "Escape") open.value = false; }
 
 onMounted(() => {
   document.addEventListener("click", onDocClick);
   document.addEventListener("keydown", onEsc);
-  window.addEventListener("scroll", close, true);
+  window.addEventListener("scroll", onScroll, true);
   window.addEventListener("resize", close);
 });
 onBeforeUnmount(() => {
   document.removeEventListener("click", onDocClick);
   document.removeEventListener("keydown", onEsc);
-  window.removeEventListener("scroll", close, true);
+  window.removeEventListener("scroll", onScroll, true);
   window.removeEventListener("resize", close);
 });
 </script>

@@ -48,8 +48,8 @@ function toggle(tag) {
 }
 
 async function askCouncil() {
-  if (!question.value.trim()) { err.value = "Nhập câu hỏi đã."; return; }
-  if (!hasBirth.value) { err.value = "Người đang xem chưa có giờ sinh — chọn người có giờ sinh để Hội Đồng đọc lá số."; return; }
+  if (!question.value.trim()) { err.value = "Bạn viết câu hỏi vào ô trên đã nhé."; return; }
+  if (!hasBirth.value) { err.value = "Hồ sơ đang chọn chưa có giờ sinh nên chưa đọc được lá số."; return; }
   loading.value = true; err.value = ""; result.value = null; elapsed.value = 0;
   stopTimers();
   tickTimer = setInterval(() => { elapsed.value += 1; }, 1000);
@@ -108,9 +108,9 @@ onUnmounted(stopTimers);
 <template>
   <div class="hoi-hermes">
     <header class="hh-head">
-      <h2>⚖️ Hỏi Hermes — Hội Đồng đa trường phái</h2>
-      <p class="hh-sub">Hỏi về <b>{{ personName }}</b> · các sage luận theo lá số rồi đối biện, arbiter
-        tổng hợp. <b>Không chọn sage</b> = Trọng tài tự chọn người hợp nhất. Đọc đồng dạng — không tiên tri.</p>
+      <h2>⚖️ Hỏi một câu của bạn</h2>
+      <p class="hh-sub">Nhiều cách xem cùng đọc lá số của <b>{{ personName }}</b> theo câu bạn hỏi, rồi gộp lại thành một
+        câu trả lời, có ghi chỗ các cách xem nói khác nhau. Không cần chọn môn, máy tự chọn môn hợp với câu hỏi. Đây là cách soi lại việc, không đoán trước.</p>
     </header>
 
     <!-- Chọn sage -->
@@ -119,27 +119,27 @@ onUnmounted(stopTimers);
         class="hh-chip" :class="{ on: picked.has(s.tag) }" @click="toggle(s.tag)">
         <span>{{ s.icon }}</span> {{ s.name_vi }}
       </button>
-      <span v-if="!picked.size" class="hh-auto">↳ đang để Trọng tài tự chọn</span>
-      <span class="hh-auto">Mai Hoa, Lục Hào, Liên Hoa cần gieo một quẻ riêng cho câu hỏi: mời vào mục của từng môn.</span>
+      <span v-if="!picked.size" class="hh-auto">↳ máy tự chọn môn</span>
+      <span class="hh-auto">Mai Hoa, Lục Hào, Liên Hoa cần gieo một quẻ riêng cho câu hỏi, bạn vào mục của từng môn nhé.</span>
     </div>
 
     <!-- Câu hỏi -->
     <textarea v-model="question" rows="3" class="hh-q"
-      placeholder="Hỏi Hội Đồng một điều lớn… (vd: con đang phân vân đổi hướng sự nghiệp, xin các thầy soi giúp)"></textarea>
+      placeholder="Ví dụ: tôi đang phân vân có nên đổi việc, lá số của tôi cho thấy tôi hợp kiểu công việc nào?"></textarea>
     <div class="hh-actions">
       <button class="hh-ask" :disabled="loading" @click="askCouncil">
-        {{ loading ? `⚖️ Đang luận sâu… (${elapsed}s)` : "⚖️ Hỏi Hội Đồng (luận sâu)" }}
+        {{ loading ? `Đang đọc… (${elapsed} giây)` : "Gửi câu hỏi" }}
       </button>
-      <span v-if="picked.size && !loading" class="hh-note">{{ picked.size }} sage được chọn</span>
+      <span v-if="picked.size && !loading" class="hh-note">Đã chọn {{ picked.size }} môn</span>
     </div>
-    <p v-if="loading" class="hh-progress">🔮 Hội Đồng đang luận nhiều vòng + bám sách cổ — luận sâu cần
-      <b>vài phút</b>, chạy ngầm. Anh cứ để đó (hoặc qua tab khác rồi quay lại) — kết quả sẽ <b>tự hiện</b>.</p>
+    <p v-if="loading" class="hh-progress">Đang mở sách và đọc theo từng môn, cần <b>vài phút</b>.
+      Bạn có thể xem mục khác rồi quay lại, câu trả lời sẽ <b>tự hiện</b>.</p>
     <p v-if="err" class="hh-err">⚠ {{ err }}</p>
 
     <!-- Kết quả -->
     <div v-if="result" class="hh-result">
       <p v-if="result.status === 'denied'" class="hh-err">
-        Hết lượt Hội Đồng miễn phí hôm nay{{ result.xu_cost ? ` — cần ${result.xu_cost} xu (còn ${result.have ?? 0})` : "" }}.
+        Hết lượt miễn phí hôm nay{{ result.xu_cost ? `. Hỏi thêm cần ${result.xu_cost} xu, ví của bạn đang có ${result.have ?? 0} xu` : "" }}.
       </p>
       <p v-else-if="result.status && result.status !== 'done'" class="hh-err">
         {{ result.reply || result.reason || result.status }}
@@ -147,15 +147,15 @@ onUnmounted(stopTimers);
       <template v-else>
         <!-- Tổng hợp arbiter -->
         <section class="hh-synth">
-          <h3>🜂 Tổng hợp Hội Đồng
-            <span v-if="result.paradigm_ok === false" class="hh-flag">⚠ có giọng tiên tri — đọc thận trọng</span>
+          <h3>Câu trả lời chung
+            <span v-if="result.paradigm_ok === false" class="hh-flag">⚠ có chỗ nói như đoán trước, xin đọc thận trọng</span>
             <span v-if="result.cached" class="hh-cached">đã hỏi hôm nay</span>
           </h3>
           <div class="hh-synth-body">{{ result.synthesis }}</div>
         </section>
         <!-- Tiếng nói từng sage -->
         <section v-if="result.voices && result.voices.length" class="hh-voices">
-          <h4>Tiếng nói từng thầy ({{ result.voices.length }})</h4>
+          <h4>Từng môn nói gì ({{ result.voices.length }})</h4>
           <details v-for="v in result.voices" :key="v.agent_id" class="hh-voice">
             <summary>{{ v.name || v.agent_id }}</summary>
             <div class="hh-voice-body">{{ v.content }}</div>

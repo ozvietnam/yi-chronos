@@ -77,9 +77,9 @@ def test_founder_12_stages(founder_luan):
     tj = founder_luan["trajectory_luan"]
     assert len(tj["stages"]) == 12
     assert tj["stages"][0]["hexagram"] == "tien"
-    assert tj["stages"][0]["line_position"] == 1
+    assert tj["stages"][0]["is_nguyen_duong"] and tj["stages"][6]["is_nguyen_duong"]
     assert tj["stages"][11]["hexagram"] == "hau"
-    assert tj["stages"][11]["line_position"] == 6
+    assert sorted(s["line_position"] for s in tj["stages"][6:]) == [1, 2, 3, 4, 5, 6]
 
 
 def test_founder_2_nguyen_duong_stages(founder_luan):

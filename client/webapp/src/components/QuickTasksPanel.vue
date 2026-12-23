@@ -6,7 +6,7 @@
  * 2. Trắc nghiệm xác định giờ sinh
  * 3. Xem 2 người có hợp nhau trong hôn nhân
  */
-import { ref, computed, onMounted, watch } from "vue";
+import { ref, computed, onBeforeUnmount, onMounted, watch } from "vue";
 import { lazyPanel } from "../lib/lazyPanel.js";
 import PersonPicker from "./PersonPicker.vue";
 import { activePerson } from "../stores/userDataStore.js";
@@ -14,11 +14,10 @@ import { CalendarCheck, Clock, HeartHandshake, ScrollText, Flower } from "lucide
 // 2 modal chỉ hiện sau khi bấm → tải riêng, không nằm trong chunk đầu.
 const LifeOverviewModal = lazyPanel(() => import("./LifeOverviewModal.vue"));
 const BirthHourQuizV2 = lazyPanel(() => import("./BirthHourQuizV2.vue"));
+const AuspiciousDayPanel = lazyPanel(() => import("./wiki/AuspiciousDayPanel.vue"));
+import { loiDeHieu } from "../lib/loiDeHieu.js";
 
-const emit = defineEmits(["open-tab"]);
-
-const activeTask = ref(null);  // null | 'quiz' | 'marriage'
-// 'auspicious' không cần modal, anh đi qua tab Wiki
+const activeTask = ref(null);  // null | 'auspicious' | 'quiz' | 'marriage' | 'life'
 // Quiz v2 self-manages state inside BirthHourQuizV2 component.
 
 // ─── Marriage Compat ──────────────────────────────────
@@ -78,23 +77,18 @@ async function submitMarriage() {
     });
     const d = await r.json();
     if (!r.ok || !d.compatibility) {
-      mError.value = d.detail || d.message || "Lỗi";
+      mError.value = r.ok ? d.message || loiDeHieu(500) : loiDeHieu(r.status, d.detail);
       return;
     }
     mResult.value = d.compatibility;
   } catch (e) {
-    mError.value = String(e.message || e);
+    mError.value = loiDeHieu(0);
   } finally {
     mLoading.value = false;
   }
 }
 
 function openTask(task) {
-  if (task === "auspicious") {
-    // Tab Wiki → sub-tab auspicious
-    emit("open-tab", "wiki");
-    return;
-  }
   activeTask.value = task;
   // quiz v2 self-loads on mount inside BirthHourQuizV2
 }
@@ -102,54 +96,64 @@ function openTask(task) {
 function closeTask() {
   activeTask.value = null;
 }
+// Bấm "＋ Hồ sơ" trong hộp thì trang đã sang mục khác: đóng hộp để không che mục ấy.
+onMounted(() => window.addEventListener("yi-nav-tab", closeTask));
+onBeforeUnmount(() => window.removeEventListener("yi-nav-tab", closeTask));
+defineExpose({ openTask });
 </script>
 
 <template>
   <div class="quick-tasks">
     <div class="qt-header">
-      <h3 class="qt-h3"><Flower :size="18" :stroke-width="2" color="#e8c95a" /> Tác vụ nhanh — Thầy gửi đệ tử</h3>
-      <p class="qt-hint">Ba việc thường dùng nhất — click 1 cái để bắt đầu</p>
+      <h3 class="qt-h3"><Flower :size="18" :stroke-width="2" color="#e8c95a" /> Bạn đang cần việc gì?</h3>
     </div>
 
     <div class="qt-grid">
       <!-- Card 1: Xem ngày giờ -->
-      <div class="qt-card auspicious" @click="openTask('auspicious')">
+      <div class="qt-card auspicious" role="button" tabindex="0" @click="openTask('auspicious')" @keydown.enter="openTask('auspicious')">
         <div class="qt-icon"><CalendarCheck :size="30" :stroke-width="2" color="#fbbf24" /></div>
         <div class="qt-body">
           <h4>Xem ngày giờ tốt xấu</h4>
-          <p>Chọn ngày đẹp theo Bát Tự + Mai Hoa cho việc lớn: chuyển nhà, khai trương, hôn nhân, khởi công...</p>
+          <p>Chọn ngày cho việc lớn: chuyển nhà, khai trương, cưới hỏi, khởi công.</p>
           <span class="qt-cta">Bắt đầu →</span>
         </div>
       </div>
 
       <!-- Card 2: Trắc nghiệm giờ sinh -->
-      <div class="qt-card quiz" @click="openTask('quiz')">
+      <div class="qt-card quiz" role="button" tabindex="0" @click="openTask('quiz')" @keydown.enter="openTask('quiz')">
         <div class="qt-icon"><Clock :size="30" :stroke-width="2" color="#a78bfa" /></div>
         <div class="qt-body">
-          <h4>Trắc nghiệm xác định giờ sinh</h4>
-          <p>Không nhớ giờ sinh? Trả lời 8 câu trắc nghiệm về tính cách + thói quen → đoán giờ sinh likely</p>
+          <h4>Tìm lại giờ sinh</h4>
+          <p>Không nhớ giờ sinh? Trả lời ít câu về tính cách và thói quen để khoanh lại giờ gần đúng.</p>
           <span class="qt-cta">Bắt đầu →</span>
         </div>
       </div>
 
       <!-- Card 3: Hợp tuổi hôn nhân -->
-      <div class="qt-card marriage" @click="openTask('marriage')">
+      <div class="qt-card marriage" role="button" tabindex="0" @click="openTask('marriage')" @keydown.enter="openTask('marriage')">
         <div class="qt-icon"><HeartHandshake :size="30" :stroke-width="2" color="#f472b6" /></div>
         <div class="qt-body">
           <h4>Hợp tuổi hôn nhân</h4>
-          <p>Phân tích 2 người có hợp trong hôn nhân không? Xét Nạp âm + Lục Xung/Lục Hợp + Nhật chủ</p>
+          <p>Hai người bù nhau ở đâu, dễ va nhau ở đâu. Cần tài khoản và hồ sơ của cả hai.</p>
           <span class="qt-cta">Bắt đầu →</span>
         </div>
       </div>
 
       <!-- Card 4: Tổng quan cuộc đời -->
-      <div class="qt-card lifeoverview" @click="openTask('life')">
+      <div class="qt-card lifeoverview" role="button" tabindex="0" @click="openTask('life')" @keydown.enter="openTask('life')">
         <div class="qt-icon"><ScrollText :size="30" :stroke-width="2" color="#34d399" /></div>
         <div class="qt-body">
-          <h4>Tổng quan cuộc đời (~30 trang)</h4>
-          <p>Báo cáo đầy đủ: Tứ Trụ + Dụng thần + Đại Vận + Hà Lạc + Sự nghiệp + Hôn nhân + Sức khoẻ + Phương hướng. <b>Có thể in / xuất PDF A4.</b></p>
+          <h4>Báo cáo Bát Tự, mười mục</h4>
+          <p>Tính cách, công việc, hôn nhân, sức khoẻ theo Bát Tự và Hà Lạc. Miễn phí, <b>in ra giấy hoặc lưu PDF được.</b></p>
           <span class="qt-cta">Lập báo cáo →</span>
         </div>
+      </div>
+    </div>
+
+    <div v-if="activeTask === 'auspicious'" class="qt-modal" @click.self="closeTask">
+      <div class="qt-modal-content qt-modal-wide">
+        <button class="qt-close" @click="closeTask" aria-label="Đóng">✕</button>
+        <AuspiciousDayPanel />
       </div>
     </div>
 
@@ -170,8 +174,8 @@ function closeTask() {
         <button class="qt-close" @click="closeTask">✕</button>
         <h2>💕 Hợp tuổi hôn nhân</h2>
         <p class="qt-modal-hint">
-          Luận sâu Bát Tự: Nạp âm · Hợp Can · Cung phối · Dụng thần bù trợ · Soi Tài/Quan theo
-          giới tính (Thiệu Vĩ Hoa). Đọc cấu hình khí — KHÔNG phán cứng nên/không nên cưới.
+          So ngày sinh hai người theo sách Bát Tự của Thiệu Vĩ Hoa: chỗ nào bù cho nhau, chỗ nào dễ va nhau.
+          Đây là để hiểu nhau hơn, không phải lời phán nên hay không nên cưới.
         </p>
 
         <div class="m-form">
@@ -207,7 +211,7 @@ function closeTask() {
           </div>
         </div>
         <button class="btn-primary" @click="submitMarriage" :disabled="mLoading">
-          {{ mLoading ? "Đang luận..." : "💕 Luận hợp tuổi" }}
+          {{ mLoading ? "Đang xem…" : "Xem hợp tuổi" }}
         </button>
         <p v-if="mError" class="err">❌ {{ mError }}</p>
 

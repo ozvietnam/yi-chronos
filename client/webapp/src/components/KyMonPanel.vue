@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
+import { isOwner } from "../stores/authStore.js";
 
 const now = new Date();
 const form = ref({
@@ -35,7 +36,7 @@ onMounted(async () => {
     const [wikiR, tasksR, founderR] = await Promise.all([
       fetch("/api/ky-mon/wiki"),
       fetch("/api/ky-mon/tasks"),
-      fetch("/api/ky-mon/founder-birth-data"),
+      isOwner.value ? fetch("/api/ky-mon/founder-birth-data") : { ok: false },
     ]);
     if (wikiR.ok) wiki.value = (await wikiR.json()).wiki;
     if (tasksR.ok) tasks.value = (await tasksR.json()).tasks;

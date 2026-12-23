@@ -4,13 +4,23 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23 (đêm muộn): dồn cho người dùng thật đầu tiên — ADR-0031
+- **CEO:** "Duyệt kết hoạch em đề xuất. Triển khai luôn, tự hành , không hỏi." Kế hoạch ba việc: đi thử như người mới; sửa chỗ làm người ta bỏ
+  đi và gắn số đo; CEO gửi cho chừng 10 người quen. Tạm gác: thêm sách, trang tinh hoa, phái Thiên Kỷ, Tử Vi đợt 4–5.
+- **Nhánh `feat/nguoi-dung-dau-tien`:** trang đầu mới (`TrangChu.vue`, `LaSoLuoi.vue`, `ONgaySinh.vue`), lời mời thay cho lỗi 401 (`MoiDangKy.vue`),
+  sổ đếm chín bước (`engine/buoc_di.py`, Admin → "Khách dừng ở đâu"), ô góp ý, lời thường ở mọi mục, ảnh chia sẻ.
+- **Hai lỗi thật lộ ra khi đi thử:** báo cáo Bát Tự miễn phí có ba trên mười mục luôn rỗng; đại vận Hà Lạc khởi sai hào (310 trên 400 lá thử).
+- **Việc kế:** sau khi có vài chục lượt ghé, mở bảng "Khách dừng ở đâu" và đọc ô góp ý, sửa đúng bước rơi nhiều nhất. Link gửi bạn bè:
+  `https://kinhdich.online/?tu=ban-be` (bảng tách được lượt đến từ link này).
+- **Khi thêm lời cho khách:** lỗi đi qua `lib/loiDeHieu.js`, không in chữ của máy chủ; phần cần tài khoản dùng `MoiDangKy`.
+
 ## Phiên 2026-12-23 (khuya, tiếp): thử bài thật trên máy chủ, sửa năm bài trả xu — ADR-0028
 - **CEO:** "đồng ý nhé" cho ba việc. (1) PR #105 đã gộp, `edf94899` đang chạy trên máy chủ. (2) Kho dữ liệu chính đã nối lại, có sao lưu. (3) Google: dịch
   nháp Hoàng Cực quyển hạ và đọc ô 114 lá số mẫu, ở PR #107 (đã gộp).
 - **Thử bài thật** lộ ra sáu lỗi mà test không thấy (bảng ở ADR-0028). Sửa ở PR #108, CEO duyệt gộp 23/12
   ("Cả 2"), lên máy chủ `2c6fda4c`. Đọc lại sáu bài thật trên máy chủ: đúng lá, hết mục nội bộ; 14 bài khách đã mua mở ra sạch.
 - **Đo người dùng 23/12:** 21 tài khoản, 90 ngày qua 2 tài khoản đăng nhập, 5 lượt lập lá (3 của quản trị); bài trả xu cuối 06/07, hội đồng cuối 24/06.
-  Em đề xuất CEO ngừng thêm sách và tính năng, dồn cho người dùng thật đầu tiên. **Chờ CEO trả lời.**
+  Em đề xuất CEO ngừng thêm sách và tính năng, dồn cho người dùng thật đầu tiên. CEO đã duyệt (mục trên).
 - **Cách thử lại:** chạy hàm với ngày sinh giả rồi ĐỌC trọn bài, ít nhất hai lá; test xanh không thay được việc này.
 - **Khi thêm một môn vào hội đồng:** viết hàm dựng bảng trong `engine/ai/la_cho_sage.py` trước; không có bảng thì môn ấy không được mời.
 - **Khi thêm bài mới cho khách:** gọi `bien_tap.viet`, đừng gọi `run_agent`; câu sách đi qua `bien_tap.loc_y` trước.
