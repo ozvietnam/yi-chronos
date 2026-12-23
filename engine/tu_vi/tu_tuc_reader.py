@@ -26,7 +26,7 @@ CHI_RING = ["ty", "suu", "dan", "mao", "thin", "ti",
 # chi DƯƠNG = index chẵn (Tý Dần Thìn Ngọ Thân Tuất) → hơi thiên trai; ÂM → hơi thiên gái
 
 KHOI_VIET = {"thien_khoi", "thien_viet"}                     # → hỗ trợ con trai
-DAO_HONG = {"hong_loan", "dao_hoa", "dai_hao"}               # đào-hồng → hỗ trợ con gái
+DAO_HONG = {"hong_loan", "dao_hoa", "dai_hao_nien"}               # đào-hồng → hỗ trợ con gái
 
 # Vòng Tràng Sinh thịnh → tăng số con; suy/tử → giảm
 TS_THINH = {"ts_trang_sinh", "ts_lam_quan", "ts_de_vuong", "ts_quan_doi"}

@@ -83,6 +83,14 @@ class BirthInput(BaseModel):
     birth_datetime_local: str = Field(..., description="vd 1988-06-05T23:30")
     timezone: str = Field("Asia/Ho_Chi_Minh")
     gender: str = Field("nam", description="nam | nữ (nhận cả 'nu', 'M', 'F')")
+    tu_hoa_phai: Optional[str] = None   # bảng Tứ Hóa khách chọn ở lá số; bỏ trống = mặc định
+
+    @field_validator("tu_hoa_phai")
+    @classmethod
+    def _phai_co_that(cls, v):
+        from engine.tu_vi.tu_hoa_phai import chuan_phai
+        chuan_phai(v)      # mã lạ → 422, không lặng lẽ rơi về bảng mặc định
+        return v
 
     @field_validator("gender", mode="before")
     @classmethod
@@ -153,7 +161,7 @@ VONG_VI_TO_CANON = {
     "Thiên Đức": "thien_duc", "Nguyệt Đức": "nguyet_duc", "Thiên Giải": "thien_giai",
     "Giải Thần": "giai_than", "Ân Quang": "an_quang", "Thai Phụ": "thai_phu",
     "Phong Cáo": "phong_cao", "Thiên Quan": "thien_quan", "Thiên Phúc": "thien_phuc",
-    "Thiên Trù": "thien_tru", "Thiên Không": "thien_khong",
+    "Thiên Trù": "thien_tru", "Thiên Không": "thien_khong", "Đại Hao đào hoa": "dai_hao_nien",
 }
 
 SAO_NHO_THEM = {"Thiên Mã": "thien_ma", "Thiên Thương": "thien_thuong", "Thiên Sứ": "thien_su", "Thiên Tài": "thien_tai",
@@ -188,6 +196,7 @@ async def render_from_birth(birth: BirthInput) -> dict:
         birth_datetime_local=birth.birth_datetime_local,
         timezone=birth.timezone,
         gender=birth.gender,
+        tu_hoa_phai=birth.tu_hoa_phai,
     ))
     ls = cast["la_so"]
 
@@ -354,6 +363,10 @@ def _load_feedback(request: Request) -> dict | None:
         return None
 
 
+def _chi_ngay_sinh(b: BirthInput) -> BirthInput:
+    return BirthInput(**{k: getattr(b, k) for k in BirthInput.model_fields})
+
+
 class NarrativeBirthInput(BirthInput):
     force: bool = False  # force=true bỏ cache, sinh lại
 
@@ -368,11 +381,7 @@ async def narrative_from_birth(birth: NarrativeBirthInput, request: Request,
     rate_limit_caller(caller, bucket=_LLM_BUCKET, limit=_LLM_LIMIT, window_sec=_LLM_WINDOW)
     from engine.atomization.narrative_gen import generate_narrative
 
-    base = await render_from_birth(BirthInput(
-        birth_datetime_local=birth.birth_datetime_local,
-        timezone=birth.timezone,
-        gender=birth.gender,
-    ))
+    base = await render_from_birth(_chi_ngay_sinh(birth))
     # Vòng đời: tuổi mụ (năm ÂM xem − năm ÂM sinh + 1) → giai đoạn × giới → chủ đề + cung nhấn
     from engine.tu_vi.from_birth import nam_am_lich_hien_tai, tuoi_mu as _tuoi_mu
     from engine.tu_vi.vong_doi import giai_doan_song, buoc_ngoat_dai_van, tin_hieu_nam_xem
@@ -439,11 +448,7 @@ async def chu_de_from_birth(birth: ChuDeBirthInput, request: Request,
     from engine.tu_vi.chu_de import gom_chu_de
     from engine.atomization.narrative_gen import generate_chu_de_narrative
 
-    base = await render_from_birth(BirthInput(
-        birth_datetime_local=birth.birth_datetime_local,
-        timezone=birth.timezone,
-        gender=birth.gender,
-    ))
+    base = await render_from_birth(_chi_ngay_sinh(birth))
     ls_in = base["la_so_input"]
     cd = gom_chu_de(birth.chu_de, ls_in, base)
     if not cd:
@@ -479,9 +484,7 @@ async def chu_de_sau_from_birth(birth: ChuDeBirthInput, request: Request,
     from engine.tu_vi.chu_de import gom_chu_de_sau
     from engine.atomization.narrative_gen import generate_chu_de_sau_narrative
 
-    base = await render_from_birth(BirthInput(
-        birth_datetime_local=birth.birth_datetime_local,
-        timezone=birth.timezone, gender=birth.gender))
+    base = await render_from_birth(_chi_ngay_sinh(birth))
     ls_in = base["la_so_input"]
     cd = gom_chu_de_sau(birth.chu_de, ls_in, base)
     if not cd:
@@ -513,9 +516,7 @@ async def gia_vi_from_birth(birth: ChuDeBirthInput,
     from engine.tu_vi.chu_de import gom_gia_vi
     from engine.atomization.narrative_gen import generate_gia_vi_questions
 
-    base = await render_from_birth(BirthInput(
-        birth_datetime_local=birth.birth_datetime_local,
-        timezone=birth.timezone, gender=birth.gender))
+    base = await render_from_birth(_chi_ngay_sinh(birth))
     atoms = gom_gia_vi(birth.chu_de, base["la_so_input"], base)
     questions = await run_in_threadpool(generate_gia_vi_questions, atoms)
     return {"chu_de": birth.chu_de, "cau_hoi": questions}

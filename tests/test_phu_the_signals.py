@@ -24,7 +24,7 @@ def test_caveat_va_khong_phan_nhan_pham():
 def test_dao_hoa_field_detected():
     """Phu Thê có chính tinh đào hoa + đào-hồng phụ → trường đào hoa, KHÔNG nói ngoại tình."""
     r = read_phu_the_signals(_lsi(pt_chinh=["liem_trinh", "tham_lang"],
-                                  pt_phu=["dai_hao", "hong_loan"]))
+                                  pt_phu=["dai_hao_nien", "hong_loan"]))
     dh = r["dao_hoa_field"]
     assert dh and dh["muc"] == "mạnh"
     assert "không phải dấu hiệu phản bội" in dh["mo_ta"].lower()

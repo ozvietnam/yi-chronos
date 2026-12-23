@@ -19,9 +19,14 @@
       "star_tu_chinh_has_any": "tứ chính cung sao X chứa ≥1 sao nhóm",
       "star_tu_chinh_lacks_all": "tứ chính cung sao X KHÔNG chứa sao nào trong nhóm",
       "hoa_all_in_tu_chinh_of_star": "tất cả hóa đóng trong tứ chính cung sao X",
-      "giap_2_ben": "sao X bị kẹp 2 bên bởi 2 nhóm sao khác nhau"
+      "giap_2_ben": "sao X bị kẹp 2 bên bởi 2 nhóm sao khác nhau",
+      "any": "ít nhất một điều kiện trong of đúng",
+      "menh_than_co_hoa": "Mệnh hoặc Thân có một trong các hóa",
+      "menh_or_than_has": "sao X ở Mệnh hoặc Thân",
+      "star_tu_chinh_has_all": "tứ chính cung sao X chứa đủ các sao",
+      "star_giap_lacks_all": "hai cung kẹp sao X không có sao nào trong nhóm"
     },
-    "limitation": "Còn 2 cách null: Phong lưu thái trượng (sách kho không ghi điều kiện cấu thành), VCD đắc Không các biến thể tứ/tam Không đếm chi tiết. Vòng Tràng Sinh đã an (ts_*)."
+    "limitation": "Mỗi cách phải có `nguon`, hoặc nằm trong THEO_SACH (điều kiện lấy từ Toàn Thư quyển 1). `di_biet` ghi chỗ sách khác nói khác. Đối chiếu từng trang 2026-12-23 (ADR-0025)."
   },
   "cach_cucs": [
     {
@@ -364,17 +369,11 @@
         "Song Lộc trùng phùng"
       ],
       "loai": "cat",
-      "dieu_kien": "Hóa Lộc đồng cung hoặc xung chiếu Lộc Tồn",
+      "dieu_kien": "Lộc Tồn hay Hóa Lộc của lá gốc gặp Lộc của vận hạn",
       "atoms_count": 7,
-      "match_rule": [
-        {
-          "type": "same_or_opposite",
-          "stars": [
-            "loc_ton",
-            "hoa_loc"
-          ]
-        }
-      ]
+      "match_rule": null,
+      "nguon": "«Trung Châu phái» quyển 2, trang 123",
+      "di_biet": "Đây là thế của vận hạn, lá gốc không có. Hai Lộc gặp nhau ngay trên lá gốc thì Toàn Thư gọi là Hợp Lộc uyên ương, Minh Lộc ám Lộc."
     },
     {
       "slug": "linh_xuong_da_vu",
@@ -404,13 +403,23 @@
         "Tam Hóa Liên Châu"
       ],
       "loai": "cat",
-      "dieu_kien": "Khoa-Quyền-Lộc đóng 3 cung liền kề nhau",
+      "dieu_kien": "Khoa, Quyền, Lộc ở ba cung liền nhau, và Mệnh hoặc Thân ở một trong ba cung ấy",
       "atoms_count": 24,
       "match_rule": [
         {
           "type": "tam_hoa_lien_chau"
+        },
+        {
+          "type": "menh_than_co_hoa",
+          "hoa_in": [
+            "hoa_khoa",
+            "hoa_quyen",
+            "hoa_loc"
+          ]
         }
-      ]
+      ],
+      "nguon": "«Tử Vi Đẩu Số Phú Giải», trang 60",
+      "di_biet": "«Tử Vi Áo Bí» trang 85 chỉ đòi ba cung liền nhau. «Tử Vi Giảng Minh» trang 90 nói thêm: có người cho rằng Mệnh phải giữ hai trong ba sao mới hưởng."
     },
     {
       "slug": "kho_trong",
@@ -420,18 +429,31 @@
         "kho trống"
       ],
       "loai": "hung",
-      "dieu_kien": "Thiên Phủ đồng cung Địa Không/Địa Kiếp hoặc không sao lộc hội — kho không tiền",
+      "dieu_kien": "Thiên Phủ thủ Mệnh, cùng cung với Địa Không, Thiên Không, Tuần hoặc Triệt",
       "atoms_count": 71,
       "match_rule": [
         {
-          "type": "same_palace_any",
-          "star": "thien_phu",
-          "any_of": [
-            "dia_khong",
-            "dia_kiep"
+          "type": "menh_has",
+          "star": "thien_phu"
+        },
+        {
+          "type": "any",
+          "of": [
+            {
+              "type": "same_palace_any",
+              "star": "thien_phu",
+              "any_of": [
+                "dia_khong",
+                "thien_khong"
+              ]
+            },
+            {
+              "type": "tuan_triet_at_menh"
+            }
           ]
         }
-      ]
+      ],
+      "nguon": "«Trung Châu phái» quyển 2, trang 11"
     },
     {
       "slug": "ma_cung_do",
@@ -441,17 +463,35 @@
         "ngựa bí lối"
       ],
       "loai": "hung",
-      "dieu_kien": "Thiên Mã tọa cung Hợi — ngựa cuối đường",
+      "dieu_kien": "Thiên Mã ở Mệnh hoặc Thân, cùng cung với Tuyệt của vòng Tràng Sinh, hoặc đứng ở Hợi",
       "atoms_count": 1,
       "match_rule": [
         {
-          "type": "star_at_chi",
-          "star": "thien_ma",
-          "chi_in": [
-            "hoi"
+          "type": "any",
+          "of": [
+            {
+              "type": "same_palace",
+              "stars": [
+                "thien_ma",
+                "ts_tuyet"
+              ]
+            },
+            {
+              "type": "star_at_chi",
+              "star": "thien_ma",
+              "chi_in": [
+                "hoi"
+              ]
+            }
           ]
+        },
+        {
+          "type": "menh_or_than_has",
+          "star": "thien_ma"
         }
-      ]
+      ],
+      "nguon": "«Tử Vi Đẩu Số Tân Biên» phần 2, trang 12",
+      "di_biet": "Thiên Mã ở chỗ Tử, Tuyệt thì «Tử Vi Đẩu Số Toàn Thư» bản Vũ Tài Lục trang 48 gọi là Tử mã."
     },
     {
       "slug": "chien_ma",
@@ -460,17 +500,24 @@
         "Chiến mã"
       ],
       "loai": "cat",
-      "dieu_kien": "Thiên Mã + Hỏa Tinh đồng cung — ngựa chiến xông trận",
+      "dieu_kien": "Thiên Mã ở Mệnh hoặc Thân, cùng cung với Hỏa Tinh hoặc Linh Tinh",
       "atoms_count": 2,
       "match_rule": [
         {
           "type": "same_palace_any",
           "star": "thien_ma",
           "any_of": [
-            "hoa_tinh"
+            "hoa_tinh",
+            "linh_tinh"
           ]
+        },
+        {
+          "type": "menh_or_than_has",
+          "star": "thien_ma"
         }
-      ]
+      ],
+      "nguon": "«Tử Vi Đẩu Số Tân Biên» phần 2, trang 12",
+      "di_biet": "«Tử Vi Đẩu Số Toàn Thư» bản Vũ Tài Lục trang 48 và «Tử Vi Áo Bí» trang 182 chỉ kể Hỏa Tinh."
     },
     {
       "slug": "tai_da_co_quan",
@@ -479,30 +526,32 @@
         "Tại Dã Cô Quân"
       ],
       "loai": "hung",
-      "dieu_kien": "Tử Vi lạc hãm không Bách Quan Triều Củng — vua giữa đồng không",
+      "dieu_kien": "Tử Vi thủ Mệnh mà không có Tả Phù, Hữu Bật cùng cung, hội chiếu hay kẹp hai bên",
       "atoms_count": 23,
       "match_rule": [
         {
-          "type": "star_level",
-          "star": "tu_vi",
-          "level_in": [
-            "hãm",
-            "bình"
-          ]
+          "type": "menh_has",
+          "star": "tu_vi"
         },
         {
           "type": "star_tu_chinh_lacks_all",
           "star": "tu_vi",
           "all_of": [
             "ta_phu",
-            "huu_bat",
-            "van_xuong",
-            "van_khuc",
-            "thien_khoi",
-            "thien_viet"
+            "huu_bat"
+          ]
+        },
+        {
+          "type": "star_giap_lacks_all",
+          "star": "tu_vi",
+          "all_of": [
+            "ta_phu",
+            "huu_bat"
           ]
         }
-      ]
+      ],
+      "nguon": "«Tử Vi Đẩu Số Phú Giải», trang 5",
+      "di_biet": "«Trung Châu phái» quyển 1 trang 125 tính rộng hơn: xa cả mười hai sao phò tá (Tả, Hữu, Xương, Khúc, Khôi, Việt, Thai, Tọa, Quang, Quý, Lộc Tồn, Thiên Mã) mới là cô quân."
     },
     {
       "slug": "hinh_ky_giap_an",
@@ -512,7 +561,7 @@
         "Hình tù giáp Ấn"
       ],
       "loai": "hung",
-      "dieu_kien": "Sao có Hóa Kỵ ở cung kề Thiên Tướng; hoặc Kình Dương, Đà La, hoặc Hỏa Tinh, Linh Tinh kẹp hai bên (Trung Châu quyển 2, trang 537)",
+      "dieu_kien": "Sao có Hóa Kỵ ở cung kề Thiên Tướng; hoặc Kình Dương, Đà La, hoặc Hỏa Tinh, Linh Tinh kẹp hai bên",
       "atoms_count": 105,
       "match_rule": [
         {
@@ -526,7 +575,8 @@
             "__hoa_ky__"
           ]
         }
-      ]
+      ],
+      "nguon": "«Trung Châu phái» quyển 2, trang 539"
     },
     {
       "slug": "tai_am_giap_an",
@@ -535,7 +585,7 @@
         "Tài ấm giáp ấn"
       ],
       "loai": "cat",
-      "dieu_kien": "Sao có Hóa Lộc ở cung kề Thiên Tướng, bên kia là Thiên Lương (Trung Châu quyển 2, trang 537)",
+      "dieu_kien": "Sao có Hóa Lộc ở cung kề Thiên Tướng, bên kia là Thiên Lương",
       "atoms_count": 74,
       "match_rule": [
         {
@@ -549,7 +599,8 @@
             "thien_luong"
           ]
         }
-      ]
+      ],
+      "nguon": "«Trung Châu phái» quyển 2, trang 539"
     },
     {
       "slug": "kho_lo",
@@ -558,10 +609,14 @@
         "Kho lộ",
         "kho lộ"
       ],
-      "loai": "hung",
-      "dieu_kien": "Thiên Phủ đồng cung sát-hình tinh — kho lộ thiên (siết: đồng cung, không tính cả tứ chính để tránh match loãng)",
+      "loai": "trung_tinh",
+      "dieu_kien": "Thiên Phủ thủ Mệnh, cùng cung với một trong sáu sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp",
       "atoms_count": 73,
       "match_rule": [
+        {
+          "type": "menh_has",
+          "star": "thien_phu"
+        },
         {
           "type": "same_palace_any",
           "star": "thien_phu",
@@ -571,11 +626,12 @@
             "hoa_tinh",
             "linh_tinh",
             "dia_khong",
-            "dia_kiep",
-            "thien_hinh"
+            "dia_kiep"
           ]
         }
-      ]
+      ],
+      "nguon": "«Trung Châu phái» quyển 2, trang 39",
+      "di_biet": "«Trung Châu phái» quyển 1 trang 146 lại nói Thiên Phủ không ngại Hỏa, Linh, Kình, Đà; chỉ khi các sao dữ cùng kéo đến mới gọi là kho lộ, gặp tốt thì vẫn là người có tài."
     },
     {
       "slug": "thien_khuyet",
@@ -585,19 +641,23 @@
         "cổng trời"
       ],
       "loai": "cat",
-      "dieu_kien": "Thiên Cơ gặp Cự Môn được Thái Dương miếu vượng chiếu",
+      "dieu_kien": "Thiên Cơ thủ Mệnh gặp Cự Môn, mà Cự Môn được Thái Dương sáng chiếu tới",
       "atoms_count": 3,
       "match_rule": [
         {
-          "type": "same_or_opposite",
-          "stars": [
-            "thien_co",
+          "type": "menh_has",
+          "star": "thien_co"
+        },
+        {
+          "type": "star_tu_chinh_has_any",
+          "star": "thien_co",
+          "any_of": [
             "cu_mon"
           ]
         },
         {
           "type": "star_tu_chinh_has_any",
-          "star": "thien_co",
+          "star": "cu_mon",
           "any_of": [
             "thai_duong"
           ]
@@ -610,7 +670,8 @@
             "vượng"
           ]
         }
-      ]
+      ],
+      "nguon": "«Trung Châu phái» quyển 2, trang 21"
     },
     {
       "slug": "co_cu_dong_lam",
@@ -657,27 +718,11 @@
         "Ngưỡng diện triều đẩu"
       ],
       "loai": "cat",
-      "dieu_kien": "Tử Vi cư Tý/Ngọ được Khoa Quyền Lộc tam phương chiếu",
+      "dieu_kien": "Tử Vi ở Tý hoặc Ngọ được Khoa, Quyền, Lộc cùng chiếu",
       "atoms_count": 1,
-      "match_rule": [
-        {
-          "type": "star_at_chi",
-          "star": "tu_vi",
-          "chi_in": [
-            "ty",
-            "ngo"
-          ]
-        },
-        {
-          "type": "hoa_all_in_tu_chinh_of_star",
-          "star": "tu_vi",
-          "hoa_in": [
-            "hoa_khoa",
-            "hoa_quyen",
-            "hoa_loc"
-          ]
-        }
-      ]
+      "match_rule": null,
+      "nguon": "«Tử Vi Đẩu Số Toàn Thư» bản Vũ Tài Lục, trang 22",
+      "di_biet": "Theo bảng Tứ Hóa đang dùng, không người sinh năm nào có đủ ba sao ấy cùng chiếu Tử Vi ở Tý, Ngọ, nên máy không báo cách này."
     },
     {
       "slug": "am_duong_chieu_hu_vo",
@@ -686,7 +731,7 @@
         "Âm Dương chiếu hư vô"
       ],
       "loai": "cat",
-      "dieu_kien": "Mệnh vô chính diệu được cả Nhật + Nguyệt hội chiếu",
+      "dieu_kien": "Mệnh không có chính tinh, được cả Thái Dương và Thái Âm đang sáng chiếu tới",
       "atoms_count": 1,
       "match_rule": [
         {
@@ -698,8 +743,28 @@
             "thai_duong",
             "thai_am"
           ]
+        },
+        {
+          "type": "star_level",
+          "star": "thai_duong",
+          "level_in": [
+            "miếu",
+            "vượng",
+            "đắc"
+          ]
+        },
+        {
+          "type": "star_level",
+          "star": "thai_am",
+          "level_in": [
+            "miếu",
+            "vượng",
+            "đắc"
+          ]
         }
-      ]
+      ],
+      "nguon": "«Tử Vi Đẩu Số Tân Biên» phần 2, trang 43",
+      "di_biet": "«Tử Vi Đẩu Số Phú Giải» trang 52 đòi thêm Tuần, Triệt, Thiên Không hoặc Địa Không ở Mệnh."
     },
     {
       "slug": "toai_quan_luong_pha",
@@ -707,8 +772,8 @@
       "aliases": [
         "Toái Quân Lưỡng Phá"
       ],
-      "loai": "hung",
-      "dieu_kien": "Lưu Hà + Phá Toái + Phá Quân đồng cung tại Mệnh",
+      "loai": "trung_tinh",
+      "dieu_kien": "Lưu Hà, Phá Toái, Phá Quân cùng ở Mệnh",
       "atoms_count": 2,
       "match_rule": [
         {
@@ -723,7 +788,9 @@
           "type": "menh_has",
           "star": "pha_quan"
         }
-      ]
+      ],
+      "nguon": "«Tử Vi Hàm Số», trang 192",
+      "di_biet": "Hàm Số cho là uy hùng, hiển đạt về võ. «Tử Vi Nghiệm Lý Toàn Thư» trang 62 lại coi là thế khó, phải nhờ Hóa Khoa, Ân Quang, Thiên Quý."
     },
     {
       "slug": "mo_trung_thai_toa",
@@ -731,29 +798,34 @@
       "aliases": [
         "Mộ Trung Thai Tọa"
       ],
-      "loai": "trung_tinh",
-      "dieu_kien": "Thai + Bát Tọa + Mộ (vòng Tràng Sinh) tọa thủ ở Tứ Mộ",
+      "loai": "cat",
+      "dieu_kien": "Tam Thai, Bát Tọa cùng ở Mệnh hoặc Thân, tại Thìn, Tuất, Sửu hoặc Mùi",
       "atoms_count": 2,
       "match_rule": [
         {
           "type": "same_palace",
           "stars": [
-            "ts_thai",
-            "bat_toa",
-            "ts_mo"
+            "tam_thai",
+            "bat_toa"
           ]
         },
         {
           "type": "star_at_chi",
-          "star": "ts_thai",
+          "star": "tam_thai",
           "chi_in": [
             "thin",
             "tuat",
             "suu",
             "mui"
           ]
+        },
+        {
+          "type": "menh_or_than_has",
+          "star": "tam_thai"
         }
-      ]
+      ],
+      "nguon": "«Tử Vi Tinh Điển» của Vũ Tài Lục, trang 132",
+      "di_biet": "«Tử Vi Đẩu Số Phú Giải» trang 97 và «Tử Vi Hàm Số» trang 154 đòi thêm sao Mộ của vòng Tràng Sinh cùng cung."
     },
     {
       "slug": "phu_thi_ma",
@@ -763,7 +835,7 @@
         "ngựa mang xác chết"
       ],
       "loai": "hung",
-      "dieu_kien": "Thiên Mã + Thiên Hình/Hình Sát đồng cung",
+      "dieu_kien": "Thiên Mã ở Mệnh hoặc Thân, cùng cung với Thiên Hình",
       "atoms_count": 2,
       "match_rule": [
         {
@@ -772,8 +844,13 @@
           "any_of": [
             "thien_hinh"
           ]
+        },
+        {
+          "type": "menh_or_than_has",
+          "star": "thien_ma"
         }
-      ]
+      ],
+      "nguon": "«Tử Vi Đẩu Số Tân Biên» phần 2, trang 12"
     },
     {
       "slug": "thu_hung_ma",
@@ -782,18 +859,42 @@
         "Thư hùng mã"
       ],
       "loai": "cat",
-      "dieu_kien": "Thiên Mã + Nhật/Nguyệt đồng cung (sách đòi thêm sáng sủa — xem miếu hãm kèm)",
+      "dieu_kien": "Thiên Mã ở Mệnh hoặc Thân, gặp cả Thái Dương và Thái Âm đang sáng",
       "atoms_count": 2,
       "match_rule": [
         {
-          "type": "same_palace_any",
+          "type": "star_tu_chinh_has_all",
           "star": "thien_ma",
-          "any_of": [
+          "all_of": [
             "thai_duong",
             "thai_am"
           ]
+        },
+        {
+          "type": "star_level",
+          "star": "thai_duong",
+          "level_in": [
+            "miếu",
+            "vượng",
+            "đắc"
+          ]
+        },
+        {
+          "type": "star_level",
+          "star": "thai_am",
+          "level_in": [
+            "miếu",
+            "vượng",
+            "đắc"
+          ]
+        },
+        {
+          "type": "menh_or_than_has",
+          "star": "thien_ma"
         }
-      ]
+      ],
+      "nguon": "«Tử Vi Đẩu Số Tân Biên» phần 2, trang 12",
+      "di_biet": "«Tử Vi Đẩu Số Toàn Thư» bản Vũ Tài Lục trang 48 nói Thiên Mã cùng cung với Nhật, Nguyệt, không kể sáng hay tối."
     },
     {
       "slug": "tuan_ma",
@@ -803,17 +904,23 @@
         "Mã Khốc cách"
       ],
       "loai": "cat",
-      "dieu_kien": "Thiên Mã + Thiên Khốc",
+      "dieu_kien": "Thiên Mã ở Mệnh hoặc Thân, gặp cả Thiên Khốc và Điếu Khách",
       "atoms_count": 2,
       "match_rule": [
         {
-          "type": "same_palace_any",
+          "type": "star_tu_chinh_has_all",
           "star": "thien_ma",
-          "any_of": [
-            "thien_khoc"
+          "all_of": [
+            "thien_khoc",
+            "dieu_khach"
           ]
+        },
+        {
+          "type": "menh_or_than_has",
+          "star": "thien_ma"
         }
-      ]
+      ],
+      "nguon": "«Tử Vi Đẩu Số Tân Biên» phần 2, trang 12"
     },
     {
       "slug": "vong_ma",
@@ -840,17 +947,22 @@
         "ngựa què"
       ],
       "loai": "hung",
-      "dieu_kien": "Thiên Mã + Tuyệt (vòng Tràng Sinh) đồng cung hay hội chiếu",
+      "dieu_kien": "Thiên Mã ở Mệnh hoặc Thân, cùng cung hoặc đối cung với Đà La",
       "atoms_count": 1,
       "match_rule": [
         {
           "type": "same_or_opposite",
           "stars": [
             "thien_ma",
-            "ts_tuyet"
+            "da_la"
           ]
+        },
+        {
+          "type": "menh_or_than_has",
+          "star": "thien_ma"
         }
-      ]
+      ],
+      "nguon": "«Tử Vi Đẩu Số Tân Biên» phần 2, trang 12"
     },
     {
       "slug": "tu_ma",
@@ -860,17 +972,11 @@
         "ngựa chết"
       ],
       "loai": "hung",
-      "dieu_kien": "Thiên Mã + Tử (vòng Tràng Sinh) đồng cung",
+      "dieu_kien": "Thiên Mã gặp Tuần hoặc Triệt",
       "atoms_count": 4,
-      "match_rule": [
-        {
-          "type": "same_palace",
-          "stars": [
-            "thien_ma",
-            "ts_tu"
-          ]
-        }
-      ]
+      "match_rule": null,
+      "nguon": "«Tử Vi Đẩu Số Tân Biên» phần 2, trang 12",
+      "di_biet": "Cùng một thế với Mã ngộ không vong của Toàn Thư nên máy báo theo tên ấy. «Tử Vi Đẩu Số Toàn Thư» bản Vũ Tài Lục trang 48 dùng tên Tử mã cho Thiên Mã ở chỗ Tử, Tuyệt."
     },
     {
       "slug": "ho_cu_ho_vi",
@@ -878,8 +984,8 @@
       "aliases": [
         "Hổ cư hổ vị"
       ],
-      "loai": "cat",
-      "dieu_kien": "Bạch Hổ tọa cung Dần",
+      "loai": "trung_tinh",
+      "dieu_kien": "Bạch Hổ ở Dần, và cung ấy là Mệnh hoặc Thân",
       "atoms_count": 2,
       "match_rule": [
         {
@@ -888,8 +994,14 @@
           "chi_in": [
             "dan"
           ]
+        },
+        {
+          "type": "menh_or_than_has",
+          "star": "bach_ho"
         }
-      ]
+      ],
+      "nguon": "«Tử Vi Đẩu Số Toàn Thư» bản Vũ Tài Lục, trang 61",
+      "di_biet": "Chính trang sách ấy ghi hai ý: có người cho là rất tốt vì hổ ở đúng chỗ của hổ, có người cho là không tốt vì ở Dần khác nào hổ đã xuống núi."
     },
     {
       "slug": "vcd_dac_khong",
@@ -900,7 +1012,7 @@
         "đắc nhị Không"
       ],
       "loai": "cat",
-      "dieu_kien": "Cung vô chính diệu được Tuần/Triệt/Thiên Không/Địa Không án ngữ",
+      "dieu_kien": "Mệnh không có chính tinh, có Tuần hoặc Triệt",
       "atoms_count": 12,
       "match_rule": [
         {
@@ -909,7 +1021,9 @@
         {
           "type": "tuan_triet_at_menh"
         }
-      ]
+      ],
+      "nguon": "«Muốn Luận Đoán Đúng Số Tử Vi», trang 84",
+      "di_biet": "«Tử Vi Đẩu Số Phú Giải» trang 106 đòi đủ ba sao Không và thêm Lộc Tồn, Hóa Lộc mới nói giàu sang."
     },
     {
       "slug": "tu_linh",
@@ -918,19 +1032,20 @@
         "Tứ Linh"
       ],
       "loai": "cat",
-      "dieu_kien": "Long-Phượng-Hổ-Cái (Thanh Long, Phượng Các, Bạch Hổ, Hoa Cái) hội về tứ chính Mệnh",
+      "dieu_kien": "Long Trì, Phượng Các, Bạch Hổ, Hoa Cái cùng hội về Mệnh",
       "atoms_count": 5,
       "match_rule": [
         {
           "type": "stars_in_menh_tu_chinh",
           "stars": [
-            "thanh_long",
+            "long_tri",
             "phuong_cac",
             "bach_ho",
             "hoa_cai"
           ]
         }
-      ]
+      ],
+      "nguon": "«Tử Vi Đẩu Số Toàn Thư» bản Vũ Tài Lục, trang 61"
     },
     {
       "slug": "hoa_khong_kim_khong",
@@ -940,13 +1055,13 @@
         "Kim Không"
       ],
       "loai": "cat",
-      "dieu_kien": "Mệnh tại Tý-Ngọ (Hỏa Không) / Thân-Dậu (Kim Không) bị Tuần-Triệt án ngữ — không phùng không tắc phát",
+      "dieu_kien": "Mệnh ở Tỵ, Ngọ (thuộc Hỏa) hoặc Thân, Dậu (thuộc Kim), có Tuần hoặc Triệt",
       "atoms_count": 16,
       "match_rule": [
         {
           "type": "menh_chi_in",
           "chi_in": [
-            "ty",
+            "ti",
             "ngo",
             "than",
             "dau"
@@ -955,7 +1070,9 @@
         {
           "type": "tuan_triet_at_menh"
         }
-      ]
+      ],
+      "nguon": "«Tử Vi Đẩu Số Toàn Thư» quyển thượng, phần Mệnh lý, trang 260",
+      "di_biet": "«Tử Vi Giảng Minh» trang 193 tính theo mạng Kim, mạng Hỏa của năm sinh, không tính theo cung."
     }
   ]
 }

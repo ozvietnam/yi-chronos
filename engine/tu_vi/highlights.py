@@ -25,6 +25,7 @@ _FN_VI = {"menh": "Mệnh", "phu_the": "Phu Thê", "tai_bach": "Tài Bạch",
 
 def quet_diem_noi_bat(la_so_input: dict, three_layer: dict, top_n: int = 5) -> list[dict]:
     """Quét toàn lá → list điểm nổi bật {loai, mo_ta, diem, vi_tri}, sort điểm giảm."""
+    from engine.tu_vi.hoa_ky import o_la_goc
     from engine.tu_vi.viet_names import vi_star, vi_chi
 
     hl: list[dict] = []
@@ -70,9 +71,10 @@ def quet_diem_noi_bat(la_so_input: dict, three_layer: dict, top_n: int = 5) -> l
     for t in (la_so_input.get("tu_hoa") or []):
         hoa = t.get("hoa"); fn = t.get("palace_fn")
         if hoa == "hoa_ky" and fn in ("menh", "phu_the", "tai_bach", "tat_ach"):
-            hl.append({"loai": "tu_hoa", "diem": 76, "vi_tri": _FN_VI.get(fn, fn),
-                       "mo_ta": f"Hóa Kỵ ({vi_star(t.get('star',''))}) đóng cung {_FN_VI.get(fn,fn)} — "
-                                "mảng dễ vướng mắc, trăn trở; đáng để tâm giữ gìn."})
+            rieng = o_la_goc(vi_star(t.get("star", "")), vi_chi(t.get("palace_chi") or ""))
+            hl.append({"loai": "tu_hoa", "diem": 60 if rieng and rieng["nhe"] else 76, "vi_tri": _FN_VI.get(fn, fn),
+                       "mo_ta": f"Hóa Kỵ ({vi_star(t.get('star',''))}) đóng cung {_FN_VI.get(fn,fn)}. "
+                                + (rieng["loi"] if rieng else "Mảng dễ vướng mắc, trăn trở; đáng để tâm giữ gìn.")})
         elif hoa in ("hoa_loc", "hoa_quyen", "hoa_khoa") and fn == "menh":
             hl.append({"loai": "tu_hoa", "diem": 72, "vi_tri": "Mệnh",
                        "mo_ta": f"{_hoa_vi(hoa)} ({vi_star(t.get('star',''))}) ngay tại Mệnh — "

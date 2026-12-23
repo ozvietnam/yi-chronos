@@ -1,7 +1,7 @@
 # ADR-0022: Cửa vào bài luận Tử Vi: bỏ ý đã loại, mở cho ý đã duyệt theo mục sách, nhãn đứng cạnh câu
 
 - **Ngày:** 2026-12-23
-- **Trạng thái:** chờ CEO gộp
+- **Trạng thái:** đã gộp (PR #104) và lên máy chủ 2026-12-23
 - **Người quyết:** CEO chốt kế hoạch năm đợt ("Chốt kết hoạch 5 đợt. Triển khai luôn."); chi tiết đợt 1 do Claude chọn
 
 ## Bối cảnh

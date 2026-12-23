@@ -400,7 +400,7 @@ def verify_luu_ha_school():
 
     B = _a.BRANCHES_TVI
     NGU_HANH_THUAN = {"Giáp": "Dậu", "Ất": "Tuất", "Bính": "Mùi", "Đinh": "Thân", "Mậu": "Tỵ",
-                      "Kỷ": "Ngọ", "Canh": "Thìn", "Tân": "Mão", "Nhâm": "Hợi", "Quý": "Tý"}
+                      "Kỷ": "Ngọ", "Canh": "Thìn", "Tân": "Mão", "Nhâm": "Hợi", "Quý": "Dần"}   # chép từ bảng 1, tập 2 (trang tệp 111)
     THAI_THU_LANG = {**NGU_HANH_THUAN, "Đinh": "Thìn", "Canh": "Thân"}  # đảo Đinh↔Canh
     engine_tbl = {s: B[sao_q3.luu_ha(s)] for s in _a.STEMS_TVI}
     match_nh = [s for s in _a.STEMS_TVI if engine_tbl[s] == NGU_HANH_THUAN[s]]
