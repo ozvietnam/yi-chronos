@@ -269,6 +269,18 @@ def test_bai_doc_sau_co_dai_van_dang_di(kho_may, monkeypatch):
     assert loi_nhac.count("ĐANG ĐI\n") == 1
 
 
+def test_luan_lai_la_viet_bai_moi(kho_may, monkeypatch, tmp_path):
+    """Khách trả 99 xu bấm "luận lại" từng nhận nguyên bài analyzer đã lưu."""
+    import engine.tu_vi.analyzer as az
+    from engine.deep_reading import _generate
+    monkeypatch.setattr(az, "CACHE_ROOT", tmp_path)
+    mm = _May("minimax", '{"khai_de": "a"}')
+    kho_may(mm)
+    for _ in range(2):
+        assert _generate(NGUOI_THU, 7)["status"] == "ok"
+    assert len(mm.goi) == 2
+
+
 @pytest.mark.parametrize("chu,ra", [
     ('{"a": 1}', {"a": 1}), ('Đây ạ:\n```json\n{"a": "x",}\n```', {"a": "x"}), ('{"a": "dòng 1\ndòng 2"}', {"a": "dòng 1\ndòng 2"}),
     ("{“a”: “x”}", {"a": "x"}), ("không có gì", None), ('{"a": ', None), ("", None)])

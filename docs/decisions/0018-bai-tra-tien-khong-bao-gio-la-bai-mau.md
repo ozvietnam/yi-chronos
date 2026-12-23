@@ -1,4 +1,4 @@
-# ADR-0017: Bài khách trả tiền không bao giờ là bài mẫu; mọi lượt gọi máy viết đi chung một chuỗi
+# ADR-0018: Bài khách trả tiền không bao giờ là bài mẫu; mọi lượt gọi máy viết đi chung một chuỗi
 
 **Ngày:** 2026-12-23 · **Trạng thái:** đề xuất, chờ CEO gộp · **Liên quan:** ADR-0009, ADR-0012
 
@@ -28,7 +28,8 @@ Dò kho người dùng (91 cột chữ): **chưa khách nào nhận bài mẫu**
    khóa cũ. Nay tệp khóa đổi là các tiến trình tự nạp lại.
 6. **Bài đọc sâu nhận bảng Đại Vận thật** (tuổi mụ, cung, sao, vận đang đi) và lời sách của năm. Trước đây lời nhắc đòi viết phần này mà
    không đưa dữ liệu, nên bài ghi "dữ liệu chưa nêu các khoảng Đại Vận".
-7. Ba chỗ còn tính tuổi bằng năm dương trong `analyzer.py` nay theo năm âm lịch (ADR-0009).
+7. **"Luận lại" là viết bài mới.** Trước đây trừ 99 xu rồi trả nguyên bài đã lưu.
+8. Ba chỗ còn tính tuổi bằng năm dương trong `analyzer.py` nay theo năm âm lịch (ADR-0009).
 
 ## Hệ quả
 
