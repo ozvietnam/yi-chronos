@@ -25,6 +25,7 @@ tests/test_bat_tu_refinement.py
 tests/test_bat_tu_suc_khoe.py
 tests/test_bat_tu_tai_van.py
 tests/test_batu_process.py
+tests/test_bien_tap.py
 tests/test_birth_hour_quiz_v2_derivation.py
 tests/test_birth_hour_quiz_v2_energy.py
 tests/test_birth_hour_quiz_v2_engine.py
@@ -90,13 +91,16 @@ tests/test_ha_lac_luan_giai.py
 tests/test_hermes_guard.py
 tests/test_hermes_master.py
 tests/test_hermes_quick.py
+tests/test_hermes_service.py
 tests/test_hermes_xu_gating.py
 tests/test_hexagram.py
 tests/test_hoang_cuc.py
 tests/test_hoi_dong_ban_han.py
+tests/test_hoi_dong_cau_tra_loi_cuoi.py
 tests/test_hon_nhan_song_phai.py
 tests/test_idor_cross_user.py
 tests/test_ky_mon.py
+tests/test_la_cho_sage.py
 tests/test_la_so_mau_toan_thu.py
 tests/test_lexicon_library.py
 tests/test_lexicon_restoration.py
@@ -106,6 +110,7 @@ tests/test_lien_hoa_luan_su_deeper.py
 tests/test_life_timeline.py
 tests/test_llm_spend_ratelimit.py
 tests/test_loi_nhac_giu_minh.py
+tests/test_loi_nhac_len_may_chu.py
 tests/test_luc_hao_advanced_timing.py
 tests/test_luc_hao_jingfang.py
 tests/test_luc_hao_selector.py

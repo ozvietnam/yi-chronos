@@ -3198,10 +3198,11 @@ def hermes_sages(http_request: Request) -> dict:
     """Danh sách sage cho picker trang Hỏi Hermes (login). Metadata công khai, không nhạy cảm."""
     from api.auth import require_user
     require_user(http_request)
-    from engine.ai.prompt_store import AGENT_IDS, AGENT_METADATA
+    from engine.ai.la_cho_sage import CAC_MON
+    from engine.ai.prompt_store import AGENT_METADATA
     from engine.admin_hermes import is_sage_enabled
-    sages = [{"tag": t, **AGENT_METADATA.get(t, {})}
-             for t in AGENT_IDS if is_sage_enabled(t)]
+    # Chỉ các môn đọc được từ giờ sinh. Môn gieo quẻ cần một lần gieo riêng: mời vào đây thì sage phải tự đặt ra quẻ (ADR-0028).
+    sages = [{"tag": t, **AGENT_METADATA.get(t, {})} for t in CAC_MON if is_sage_enabled(t)]
     return {"status": "ok", "sages": sages}
 
 

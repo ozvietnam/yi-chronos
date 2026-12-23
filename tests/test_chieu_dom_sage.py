@@ -37,8 +37,7 @@ def test_roster_includes_chieu_dom():
 
 
 def test_luan_noi_tam_endpoint(monkeypatch, tmp_path, as_owner):
-    """Endpoint luận nội tâm: owner bypass → cast CĐK → chạy sage chieu_dom → trả luan."""
-    import pytest
+    """Endpoint luận nội tâm: owner bypass → cast CĐK → máy viết từ chất các sao đã tra → trả luan; bài cụt thì báo lỗi, không thu xu."""
     from fastapi.testclient import TestClient
     from engine.db import get_engine
     monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path}/cdk.sqlite3")
@@ -56,20 +55,14 @@ def test_luan_noi_tam_endpoint(monkeypatch, tmp_path, as_owner):
         ),
     )
 
-    from engine.ai import council
     from engine.ai.providers.base import LLMResponse
+    from engine.tu_vi import bien_tap
 
-    class MockP:
-        name = "mock"          # endpoint normalize model qua sage_model(provider) → cần .name
-        default_model = "mock-v1"
-
-        def chat(self, messages, model=None, **kw):
-            assert "18 Phi Tinh" in messages[0]["content"]   # persona chieu_dom nạp đúng
-            return LLMResponse(content="**Cốt cách nội tâm**: Hư tọa Mệnh — nỗi trống cần lấp bằng ý nghĩa.",
-                               model="mock", provider="mock", prompt_tokens=1, completion_tokens=1, total_tokens=2)
-
-    monkeypatch.setattr(council, "_get_agent_provider",
-                        lambda aid, prefer_reasoning=False: (MockP(), "mock"))
+    def gia(messages, **kw):
+        assert "18 Phi Tinh" in messages[0]["content"] and "cung Mệnh" in messages[1]["content"].replace("Cung", "cung")
+        return LLMResponse("Cốt cách nội tâm của bạn có một chỗ trống, hay thấy thiếu một điều gì. " * 5 + "\n\n## GAP\n- thiếu",
+                           "gia", "gia", 1, 1, 2)
+    monkeypatch.setattr(bien_tap, "goi_chuoi", gia)
 
     from api.main import app
     c = TestClient(app)
@@ -78,5 +71,9 @@ def test_luan_noi_tam_endpoint(monkeypatch, tmp_path, as_owner):
                      "timezone": "Asia/Ho_Chi_Minh", "gender": "nam"})
     assert r.status_code == 200
     d = r.json()
-    assert d["status"] == "ok" and "nội tâm" in d["luan"].lower()
+    assert d["status"] == "ok" and "nội tâm" in d["luan"].lower() and "GAP" not in d["luan"]
+    monkeypatch.setattr(bien_tap, "goi_chuoi", lambda *a, **k: LLMResponse("Ngắn.", "gia", "gia", 1, 1, 2))
+    r2 = c.post("/api/tu-vi/q4/cdk/luan-noi-tam",
+                json={"birth_datetime_local": "1990-03-14T08:30:00", "timezone": "Asia/Ho_Chi_Minh", "gender": "nam", "force": True}).json()
+    assert r2["status"] == "error" and "không trừ xu" in r2["message"]
     get_engine.cache_clear()

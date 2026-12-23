@@ -7,7 +7,7 @@ Encapsulates các phép phân tích đã build cho founder:
     4. luu_nguyet(year) — 12 tháng âm vận tháng
     5. phu_match() — match Phú Thái Vi với chart
     6. phu_reading(top_n) — DeepSeek personalize top N passages
-    7. dai_van_annotate() — 12 đại vận với annotation
+    7. dai_van_annotate() — 12 đại vận với annotation (3, 4, 7 do mã tính, không hỏi máy viết — ADR-0028)
     8. cach_cuc_deep(cach_id) — đào sâu 1 cách cụ thể
 
 Mỗi method cache vào `data/yi_publishing/analysis_cache/{person_key}/<kind>.json`.
@@ -27,19 +27,7 @@ from typing import Optional
 
 from engine.ai.goi_chuoi import boc_json, goi_chuoi, goi_json, song_song
 from engine.tu_vi.from_birth import nam_am_lich, nam_am_lich_hien_tai, tuoi_mu
-
-# ─── Paradigm post-check (Iron Rule #6) ──────────────────────────────────────
-# Defense-in-depth: the prompts forbid fortune-telling, but an LLM may slip. This
-# scans the parsed vận-hạn output for predict-tone phrases and FLAGS them (does not
-# silently delete) so a violation surfaces instead of shipping to the user unseen.
-_FORTUNE_RE = re.compile(
-    r"sẽ\s+(?:giàu|nghèo|thành công|thất bại|phá sản|chết|ly hôn|phát tài|khá lên|đi xuống)"
-    r"|chắc chắn\s+(?:giàu|nghèo|thành công|thất bại|đỗ|trượt)"
-    r"|năm\s+\d{4}\s+(?:rất\s+)?(?:tốt|xấu|đại cát|đại hung|cát|hung)"
-    r"|(?:đại cát|đại hung)\b",
-    re.IGNORECASE,
-)
-
+from engine.tu_vi.van_han import _hoa_lit, _month_can, _stars_at, _year_stem_branch
 
 def _hoi(system: str, user: str, *, max_tokens: int) -> tuple[dict, float]:
     """Một lượt hỏi trả JSON qua chuỗi nhà cung cấp chung (trước đây gọi thẳng DeepSeek, khoá hỏng là hỏng cả mục)."""
@@ -47,32 +35,6 @@ def _hoi(system: str, user: str, *, max_tokens: int) -> tuple[dict, float]:
     gia = (0.27, 1.10) if r.provider == "deepseek" else (0, 0)  # nhà khác: gói tháng hoặc miễn phí
     return bai, (r.prompt_tokens * gia[0] + r.completion_tokens * gia[1]) / 1_000_000
 
-
-def _paradigm_postcheck(result):
-    """Flag fortune-telling tone in an LLM result dict (Iron Rule #6)."""
-    if not isinstance(result, dict):
-        return result
-    hits: list[str] = []
-
-    def _scan(v):
-        if isinstance(v, str):
-            hits.extend(m.group(0) for m in _FORTUNE_RE.finditer(v))
-        elif isinstance(v, list):
-            for x in v:
-                _scan(x)
-        elif isinstance(v, dict):
-            for x in v.values():
-                _scan(x)
-
-    _scan(result)
-    if hits:
-        uniq = sorted(set(h.strip() for h in hits))[:5]
-        result["_paradigm_warning"] = (
-            "⚠️ Phát hiện giọng dự đoán (Iron Rule #6 — Tử Vi đọc đồng dạng, KHÔNG predict): "
-            + "; ".join(uniq)
-        )
-        logger.warning("Tu Vi paradigm post-check flagged predict tone: %s", uniq)
-    return result
 
 logger = logging.getLogger(__name__)
 
@@ -129,8 +91,14 @@ def _cache_dir(person_key: str, user_id: Optional[int] = None) -> Path:
 # Tăng số khi kết luận cũ của một loại bài đã biết là sai: bài lưu trước đó coi như chưa có, lần mở sau tính lại.
 # cach_cuc 2 (ADR-0015): bộ ghép cũ cho mọi lá cùng một danh sách; phe_menh 2: bài phê từng dựa trên danh sách ấy;
 # phe_menh 3 (ADR-0021): bài cũ mang thơ máy tự chế trông như lời cổ nhân. Bài khách đã trả xu nằm ở user_castings, không mất.
-PHIEN_BAN = {"cach_cuc": 2, "phe_menh": 3}
+# dai_van, luu_nien, luu_nguyet 2 (ADR-0028): bản cũ do máy viết từ mỗi tên sao, hay đem sao đổi tính của năm sinh gán cho năm đang xem.
+PHIEN_BAN = {"cach_cuc": 2, "phe_menh": 3, "dai_van": 2, "luu_nien": 2, "luu_nguyet": 2}
 _HO_SO_CU = ("_founder", "wife")        # hai hồ sơ riêng của chủ trang, lưu từ trước khi tách theo tài khoản
+
+
+def _ban(kind: str) -> int:
+    """Số bản đang dùng của một loại bài ("luu_nien_2026_2030" thuộc loại "luu_nien")."""
+    return PHIEN_BAN.get(re.sub(r"(_\d{4})+$", "", kind), 1)
 
 
 def _chu_ky(birth: str, gender: str) -> str:
@@ -155,7 +123,7 @@ def _cache_load(person_key: str, kind: str, user_id: Optional[int] = None, ky: O
             d = json.loads(f.read_text())
         except Exception:
             return None
-        if d.get("phien_ban", 1) < PHIEN_BAN.get(kind, 1) or (ky and d.get("ky") and d["ky"] != ky):
+        if d.get("phien_ban", 1) < _ban(kind) or (ky and d.get("ky") and d["ky"] != ky):
             return None
         return d
     return None
@@ -163,10 +131,30 @@ def _cache_load(person_key: str, kind: str, user_id: Optional[int] = None, ky: O
 
 def _cache_save(person_key: str, kind: str, data: dict, user_id: Optional[int] = None) -> Path:
     f = _cache_dir(person_key, user_id) / f"{kind}.json"
-    if kind in PHIEN_BAN:
-        data["phien_ban"] = PHIEN_BAN[kind]
+    if _ban(kind) > 1:
+        data["phien_ban"] = _ban(kind)
     f.write_text(json.dumps(data, ensure_ascii=False, indent=2))
     return f
+
+
+def _doan_van(ls: dict, branch: str, hoa: list[dict]) -> dict:
+    """Chữ cho một quãng vận đi qua cung ở `branch`: chất của sao chính, sao đổi tính trong quãng ấy, một câu để tự soi. Không hỏi máy viết."""
+    from engine.tinh_hoa.doc_cung import CUNG
+    from engine.tu_vi.bien_tap import chu_cua_sao
+    from engine.tu_vi.viet_names import vi_palace
+    o = BRANCHES.index(branch)
+    cung = next(p['name'] for p in ls['palaces'] if p['branch_index'] == o)
+    ma, noi_ve, tu_soi = next(c for c in CUNG if vi_palace(c[0]) == cung)
+    nghia = {vi_palace(m): n for m, n, _ in CUNG}
+    sao = _stars_at(ls, o)
+    if sao:
+        mo = f"đi qua cung {cung} ({noi_ve}), có {', '.join(sao)}."
+    else:
+        sao = _stars_at(ls, (o + 6) % 12)
+        mo = f"đi qua cung {cung} ({noi_ve}); cung này không có sao chính nên đọc theo cung đối diện, có {', '.join(sao)}."
+    roi = [(h['hoa'], f"{h['sao']} hóa {h['hoa']} ở cung {h['cung']} ({nghia[h['cung']]}): {h['nghia']}.") for h in hoa if h['cung'] in nghia]
+    return {"mo": mo, "chat": " ".join(x[2:] for x in chu_cua_sao(sao, ma)), "tu_soi": tu_soi,
+            "thuan": [x for h, x in roi if h != "Kỵ"], "ke": [x for h, x in roi if h == "Kỵ"]}
 
 
 def _cast_chart(birth: str, gender: str, timezone: str = "Asia/Ho_Chi_Minh") -> dict:
@@ -423,24 +411,7 @@ Output JSON: {
 
     # ── 3. Đại Vận annotations ──────────────────────────────────────────────
 
-    # ─── Paradigm guard (Iron Rule #6) — prepended to every vận-hạn prompt ───────
-    # Tử Vi = đọc đồng dạng, KHÔNG predict. The vận sections (Đại Vận / Lưu Niên /
-    # Lưu Nguyệt) are the most prone to fortune-telling, so they carry the guard too.
-    PARADIGM_GUARD = """⚠️ PARADIGM (Iron Rule #6 — BẮT BUỘC): Tử Vi = ĐỌC ĐỒNG DẠNG, KHÔNG phải predict.
-- TUYỆT ĐỐI TRÁNH fortune-telling: "sẽ giàu/nghèo", "sẽ thành công/thất bại", "năm X tốt/xấu", gán nhãn verdict cát/hung.
-- Vận = tấm gương phản chiếu cấu trúc tâm-thiên-thân. Mô tả vận này PHẢN CHIẾU điều gì + MỜI QUAN-SÁT điều gì, KHÔNG phán cát/hung.
-- "Thập bát tinh chuyển, tại nhân biến thông — bất khả chấp nhất": sao vận chuyển tùy người, KHÔNG định mệnh.
-
-"""
-
-    SYSTEM_DV = PARADIGM_GUARD + """Bạn là chuyên gia Tử Vi Đẩu Số viết phân tích Đại Vận (10 năm) theo paradigm đồng dạng (CƠ snapshot + BIẾN chuyển hóa), KHÔNG predict cát/hung.
-
-Output JSON: {
-  "tong_quan": "<60-90 từ — đại vận này phản chiếu điều gì>",
-  "co_hoi": [...] (3 — khí chất/cơ hội để quan-sát, không hứa hẹn),
-  "thach_thuc": [...] (3 — điểm cần lưu tâm, không phán hung),
-  "loi_khuyen": "<50-80 từ — nên quan-sát/nuôi dưỡng điều gì>"
-}"""
+    # Ba mục vận dưới đây do mã tính, không hỏi máy viết (ADR-0028): xem `_doan_van`.
 
     def dai_van_annotate(self) -> dict:
         cached = None if self.force else self._doc("dai_van")
@@ -459,43 +430,20 @@ Output JSON: {
         current_year = nam_am_lich_hien_tai()
         current_age = tuoi_mu(self.person.birth_datetime_local)
 
-        ctx = self.chart_summary
-
-        def mot_van(dv):
-            br = dv['branch']
-            palace = branch_to_palace.get(br, '?')
-            stars = branch_to_stars.get(br, [])
-            cycle = dv['cycle_index']
-            start_age = dv['start_age']
-            end_age = dv['end_age']
-            is_current = start_age <= current_age <= end_age
-            start_year = current_year - current_age + start_age
-            end_year = current_year - current_age + end_age
-
-            user_p = f"""{ctx}
-
-ĐẠI VẬN V{cycle}: tuổi {start_age}-{end_age} (năm {start_year}-{end_year}){'  ⭐ ĐANG TRẢI QUA' if is_current else ''}
-- Cung đại vận: {br} ({palace})
-- Sao tại cung: {', '.join(stars) if stars else '(vô chính tinh)'}
-
-Viết phân tích đại vận V{cycle}."""
-
-            ann, cost = _hoi(self.SYSTEM_DV, user_p, max_tokens=1500)
-            ann = _paradigm_postcheck(ann)
-            return {
-                "cycle_index": cycle,
+        annotations = []
+        for dv in ls.get('dai_van', []):
+            br, start_age, end_age = dv['branch'], dv['start_age'], dv['end_age']
+            can = next((p.get('can') for p in ls['palaces'] if p['branch_index'] == dv['branch_index']), None)
+            d = _doan_van(ls, br, _hoa_lit(can, ls) if can else [])
+            annotations.append({
+                "cycle_index": dv['cycle_index'],
                 "start_age": start_age, "end_age": end_age,
-                "start_year": start_year, "end_year": end_year,
-                "branch": br, "palace": palace, "stars": stars,
-                "is_current": is_current,
-                "tong_quan": ann.get('tong_quan', ''),
-                "co_hoi": ann.get('co_hoi', []),
-                "thach_thuc": ann.get('thach_thuc', []),
-                "loi_khuyen": ann.get('loi_khuyen', ''),
-            }, cost
-
-        kq = song_song(mot_van, ls.get('dai_van', []))
-        annotations, total_cost = [k[0] for k in kq], sum(k[1] for k in kq)
+                "start_year": current_year - current_age + start_age, "end_year": current_year - current_age + end_age,
+                "branch": br, "palace": branch_to_palace.get(br, '?'), "stars": branch_to_stars.get(br, []),
+                "is_current": start_age <= current_age <= end_age,
+                "tong_quan": f"Mười năm này {d['mo']} {d['chat']}".strip(),
+                "co_hoi": d['thuan'], "thach_thuc": d['ke'], "loi_khuyen": d['tu_soi'],
+            })
 
         data = {
             "person_key": self.person.person_key,
@@ -504,24 +452,13 @@ Viết phân tích đại vận V{cycle}."""
             "current_age": current_age,
             "current_year": current_year,
             "generated_at": int(time.time()),
-            "cost_usd": round(total_cost, 6),
+            "cost_usd": 0,
             "annotations": annotations,
         }
         self._luu("dai_van", data)
         return data
 
     # ── 4. Lưu Niên (5 years window) ────────────────────────────────────────
-
-    SYSTEM_LN = PARADIGM_GUARD + """Bạn là chuyên gia Tử Vi Đẩu Số viết LƯU NIÊN (vận năm) theo paradigm đồng dạng, KHÔNG predict.
-
-Output JSON: {
-  "chu_de": "<1 câu — năm này phản chiếu chủ đề gì>",
-  "tong_quan": "<60-90 từ>",
-  "linh_vuc_quan_tam": [...],
-  "thoi_diem_can_chu_y": [...],
-  "loi_khuyen": "<60-80 từ — nên quan-sát/nuôi dưỡng điều gì>",
-  "quan_sat": "<1 câu — năm này MỜI QUAN-SÁT điều gì trong tâm-thiên-thân (KHÔNG verdict cát/hung)>"
-}"""
 
     def luu_nien(self, start_year: int, end_year: int) -> dict:
         cache_key = f"luu_nien_{start_year}_{end_year}"
@@ -548,61 +485,34 @@ Output JSON: {
                     return dv
             return None
 
-        ctx = self.chart_summary
-
-        def mot_nam(year):
+        years_data = []
+        for year in range(start_year, end_year + 1):
             age = year - birth_year + 1
-            th_idx = tieu_han_for_age(year_branch, gender, age)
-            th_br = BRANCHES[th_idx]
-            th_palace = branch_to_palace.get(th_br, '?')
-            th_stars = branch_to_stars.get(th_br, [])
+            th_br = BRANCHES[tieu_han_for_age(year_branch, gender, age)]
             dv = find_dai_van(age)
             dv_br = dv['branch'] if dv else '?'
-            dv_palace = branch_to_palace.get(dv_br, '?')
-            dv_stars = branch_to_stars.get(dv_br, [])
-
-            user_p = f"""{ctx}
-
-NĂM {year} ({age} tuổi âm):
-- Tiểu Hạn: {th_br} ({th_palace}) — sao: {', '.join(th_stars) or '(rỗng)'}
-- Đại Vận V{dv['cycle_index'] if dv else '?'}: {dv_br} ({dv_palace}) — sao: {', '.join(dv_stars) or '(rỗng)'}
-
-Viết lưu niên năm {year}."""
-
-            ann, cost = _hoi(self.SYSTEM_LN, user_p, max_tokens=1500)
-            ann = _paradigm_postcheck(ann)
-            return {
+            can, chi = _year_stem_branch(year)
+            d = _doan_van(ls, th_br, _hoa_lit(can, ls))
+            years_data.append({
                 "year": year, "age_lunar": age,
-                "tieu_han_branch": th_br, "tieu_han_palace": th_palace, "tieu_han_stars": th_stars,
-                "dai_van_branch": dv_br, "dai_van_palace": dv_palace, "dai_van_stars": dv_stars,
+                "tieu_han_branch": th_br, "tieu_han_palace": branch_to_palace.get(th_br, '?'), "tieu_han_stars": branch_to_stars.get(th_br, []),
+                "dai_van_branch": dv_br, "dai_van_palace": branch_to_palace.get(dv_br, '?'), "dai_van_stars": branch_to_stars.get(dv_br, []),
                 "dai_van_cycle": dv['cycle_index'] if dv else None,
-                "analysis": ann,
-            }, cost
-
-        kq = song_song(mot_nam, list(range(start_year, end_year + 1)))
-        years_data, total_cost = [k[0] for k in kq], sum(k[1] for k in kq)
+                "analysis": {"chu_de": f"Năm {can} {chi} {d['mo']}", "tong_quan": " ".join([d['chat'], *d['thuan'], *d['ke']]).strip(),
+                             "loi_khuyen": d['tu_soi']},
+            })
 
         data = {
             "person_key": self.person.person_key,
             "year_range": [start_year, end_year],
             "generated_at": int(time.time()),
-            "cost_usd": round(total_cost, 6),
+            "cost_usd": 0,
             "years": years_data,
         }
         self._luu(cache_key, data)
         return data
 
     # ── 5. Lưu Nguyệt (12 tháng âm 1 năm) ───────────────────────────────────
-
-    SYSTEM_LNG = PARADIGM_GUARD + """Bạn là chuyên gia Tử Vi viết LƯU NGUYỆT (vận tháng) theo paradigm đồng dạng, KHÔNG predict.
-
-Output JSON: {
-  "chu_de": "<1 câu — tháng này phản chiếu chủ đề gì>",
-  "tinh_chat": "<60-80 từ>",
-  "viec_lam": [...] (2-3 — nên nuôi dưỡng/quan-sát),
-  "viec_tranh": [...] (2-3 — nên lưu tâm),
-  "quan_sat": "<1 câu — tháng này MỜI QUAN-SÁT điều gì (KHÔNG verdict cát/hung)>"
-}"""
 
     def luu_nguyet(self, year: int) -> dict:
         cache_key = f"luu_nguyet_{year}"
@@ -630,35 +540,21 @@ Output JSON: {
         for st, idx in s2b.items():
             branch_to_stars[BRANCHES[idx]].append(st)
 
-        ctx = self.chart_summary
-
         # Cung lưu nguyệt mỗi tháng = Đẩu Quân lưu niên (TVĐSTT Q2 tr.88), thuận 1 cung/tháng —
         # cùng quy ước với badge "Đẩu Quân tháng" (an_sao.nguyet_van_per_cung), KHÔNG dùng Tiểu Hạn
-        # (đã sửa 2026-07-05: 2 quy ước từng lệch nhau, gây văn bản AI mô tả sai cung so với badge).
-        def mot_thang(thang):
+        # (đã sửa 2026-07-05: 2 quy ước từng lệch nhau, gây văn bản mô tả sai cung so với badge).
+        nam_can = _year_stem_branch(year)[0]
+        months = []
+        for thang in range(1, 13):
             br = dq_branch_by_month[thang]
-            palace = branch_to_palace.get(br, '?')
-            stars = branch_to_stars.get(br, [])
-
-            user_p = f"""{ctx}
-
-NĂM {year}, THÁNG {thang} ÂM:
-- Đẩu Quân lưu niên {year}: {dq_branch_by_month[1]}
-- Cung lưu nguyệt T{thang}: {br} ({palace})
-- Sao tại cung: {', '.join(stars) or '(rỗng)'}
-
-Viết lưu nguyệt T{thang}/{year}."""
-
-            ann, cost = _hoi(self.SYSTEM_LNG, user_p, max_tokens=900)
-            ann = _paradigm_postcheck(ann)
-            return {
-                "thang_am": thang,
-                "branch": br, "palace": palace, "stars": stars,
-                "analysis": ann,
-            }, cost
-
-        kq = song_song(mot_thang, list(range(1, 13)))
-        months, total_cost = [k[0] for k in kq], sum(k[1] for k in kq)
+            can = _month_can(nam_can, thang)
+            d = _doan_van(ls, br, _hoa_lit(can, ls))
+            months.append({
+                "thang_am": thang, "can": can,
+                "branch": br, "palace": branch_to_palace.get(br, '?'), "stars": branch_to_stars.get(br, []),
+                "analysis": {"chu_de": f"Tháng {thang} âm lịch {d['mo']}", "tinh_chat": d['chat'],
+                             "viec_lam": d['thuan'], "viec_tranh": d['ke'], "quan_sat": d['tu_soi']},
+            })
 
         data = {
             "person_key": self.person.person_key,
@@ -666,7 +562,7 @@ Viết lưu nguyệt T{thang}/{year}."""
             "lunar_age": age,
             "tieu_han_branch": BRANCHES[th_idx],
             "generated_at": int(time.time()),
-            "cost_usd": round(total_cost, 6),
+            "cost_usd": 0,
             "months": months,
         }
         self._luu(cache_key, data)

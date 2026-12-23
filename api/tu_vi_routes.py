@@ -899,8 +899,8 @@ def yi_tuvi_cdk_luan_noi_tam(req: _AnalyzeRequest, request: Request) -> dict:
     dạng, KHÔNG predict, mệnh-là-động-từ). Trừ XU (10 xu), owner miễn, có CACHE.
     """
     import json as _json
-    from engine.ai.council import _get_agent_provider, sage_model
-    from engine.ai.agents import run_agent
+    from engine.ai.don_bai import bo_muc_noi_bo
+    from engine.tu_vi import cdk_noi_tam
     from engine.tu_vi.from_birth import cast_chieu_dom_from_birth
     from engine.tu_vi.cdk_cung_analyzer import _cache_path
     from api.auth import get_current_user
@@ -916,6 +916,7 @@ def yi_tuvi_cdk_luan_noi_tam(req: _AnalyzeRequest, request: Request) -> dict:
     if not req.force and cache_p.exists():
         try:
             cached = _json.loads(cache_p.read_text(encoding="utf-8"))
+            cached["luan"] = bo_muc_noi_bo(cached.get("luan") or "")
             cached["from_cache"] = True
             cached["xu_spent"] = 0
             return cached
@@ -934,27 +935,19 @@ def yi_tuvi_cdk_luan_noi_tam(req: _AnalyzeRequest, request: Request) -> dict:
     except Exception as e:
         return {"status": "error", "message": f"Lỗi lập lá số CĐK: {e}"}
 
-    # KHÔNG prefer_reasoning: nó đẩy MiniMax-M3 lên đầu, nhưng M3 (và deepseek-v4-pro)
-    # reasoning ăn sạch max_tokens → luận RỖNG trên prompt sage (đo prod 2026-06-24).
-    # Ép model non-reasoning, TIN CẬY (deepseek-chat...) qua sage_model.
-    provider, model = _get_agent_provider("chieu_dom")
-    model = sage_model(provider, model)
-    resp = run_agent(
-        agent_id="chieu_dom", provider=provider, model=model,
-        question=("Hãy luận NỘI TÂM tổng thể cho lá số Chiếu Đởm Kinh này: cốt cách tâm hồn gốc, "
-                  "các Phi Tinh đang lên tiếng, chỗ khắc khoải & chỗ sức mạnh ngầm, và 'mệnh là động "
-                  "từ' — cấu trúc này vận hành đẹp nhất khi nào. KHÔNG tiên tri cát/hung."),
-        chart_data={"chieu_dom": chart}, max_tokens=4000, temperature=0.6)
-
-    if not (resp.content or "").strip():   # luận rỗng → KHÔNG tính tiền
-        return {"status": "error", "message": "Luận rỗng — thử lại (không trừ xu)."}
+    try:
+        luan = cdk_noi_tam.luan(chart)
+    except Exception as e:                 # mọi máy viết đều hỏng → KHÔNG tính tiền
+        logger.warning("cdk nội tâm: không viết được: %s", str(e)[:200])
+        luan = ""
+    if len(luan) < 200:
+        return {"status": "error", "message": "Chưa viết được bài này, anh/chị thử lại sau ít phút (không trừ xu)."}
     out = {
-        "status": "ok", "luan": resp.content,
-        "provider": resp.provider, "model": resp.model,
+        "status": "ok", "luan": luan,
         "menh_branch": chart.get("menh_branch"),
         "paradigm_note": "Sage Chiếu Đởm Kinh — đọc đồng dạng nội tâm, KHÔNG predict (Iron #4/#6/#8).",
     }
-    if resp.content:                       # LƯU để lần sau mở lại không mất + không trả tiền nữa
+    if luan:                               # LƯU để lần sau mở lại không mất + không trả tiền nữa
         try:
             cache_p.parent.mkdir(parents=True, exist_ok=True)
             cache_p.write_text(_json.dumps(out, ensure_ascii=False), encoding="utf-8")

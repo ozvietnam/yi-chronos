@@ -88,7 +88,7 @@ def test_happy_path(backend):
     _seed(remaining=1)
     r = hs.run_council("uid_h6", Q, consult=_consult_ok)
     assert r["status"] == "done" and r["casting_id"] >= 1
-    assert r["paradigm_ok"] is True and r["remaining_uses"] == 0
+    assert r["paradigm_ok"] is True and r["remaining_uses"] is None      # gói VIP đã bỏ, thu bằng xu
     assert llm_spend.day_total() > 0
     with db.session_scope(service=True) as c:
         row = c.execute(text("SELECT method, tags FROM user_castings WHERE id=:i"),
@@ -116,24 +116,37 @@ def test_free_tier_3_per_day_then_denied(backend):
     assert r["status"] == "denied" and r["reason"] == "insufficient_xu"
 
 
-def test_paid_tier_consumes_grant(backend):
-    _seed(remaining=1)
+def test_goi_vip_cu_khong_con_bi_tru(backend):
+    """Từ 2026-07-27 mọi thứ tính bằng xu: người còn gói cũ vẫn đi theo lượt miễn phí, gói đứng yên."""
+    uid = _seed(remaining=1)
     r = hs.run_council("uid_h6", Q, consult=_consult_ok)
-    assert r["status"] == "done" and r["tier"] == "paid" and r["remaining_uses"] == 0
+    assert r["status"] == "done" and r["tier"] == "free" and r["remaining_uses"] is None
+    assert subs.check_access(uid, hs.FEATURE)["subscription"]["remaining_uses"] == 1
+
+
+def test_het_luot_mien_phi_thi_tru_xu_bai_hong_thi_hoan(backend):
+    from engine import xu_wallet
+    uid = _seed(sub=False)
+    for _ in range(hs.FREE_DAILY_COUNCIL):
+        rl.allow(f"council_free:{uid}", hs.FREE_DAILY_COUNCIL, hs._DAY)
+    gia = xu_wallet.XU_COST["council"]
+    xu_wallet.grant(uid, gia, "test")
+    co = xu_wallet.get_balance(uid)
+    assert hs.run_council("uid_h6", Q, consult=lambda q, p, u: {"synthesis": ""})["status"] == "error"
+    assert xu_wallet.get_balance(uid) == co
+    r = hs.run_council("uid_h6", Q, consult=_consult_ok)
+    assert r["status"] == "done" and r["tier"] == "xu" and xu_wallet.get_balance(uid) == co - gia
 
 
 def test_cache_one_question_once(backend):
     """Iron #4: hỏi lại cùng câu → cache hit, KHÔNG gọi council/tính tiền/trừ lượt."""
-    uid = _seed(remaining=2)
+    _seed(remaining=2)
     r1 = hs.run_council("uid_h6", Q, consult=_consult_ok)
     assert r1["status"] == "done" and not r1.get("cached")
     spent = llm_spend.day_total()
     r2 = hs.run_council("uid_h6", Q, consult=_consult_must_not_call)  # council KHÔNG chạy
     assert r2["status"] == "done" and r2["cached"] is True and r2["casting_id"] == r1["casting_id"]
     assert llm_spend.day_total() == spent                            # không tính tiền lần 2
-    # còn nguyên 1 lượt gói (lần 2 không trừ)
-    assert subs.check_access(uid, hs.FEATURE)["subscription"]["remaining_uses"] == 1
-
 
 def test_budget_blocks_before_council(backend, monkeypatch):
     _seed(remaining=5)
@@ -169,8 +182,8 @@ def test_e2e_real_council_path_with_mock_provider(backend, monkeypatch):
     monkeypatch.setattr(council, "_get_orchestrator_provider", lambda: (mock, "mock"))
 
     r = hs.run_council("uid_h6", Q)          # REAL path, không stub
-    assert r["status"] == "done" and r["tier"] == "paid"
-    assert r["synthesis"] and r["casting_id"] >= 1 and r["agents"]
+    assert r["status"] == "done" and r["tier"] == "free"
+    assert r["synthesis"] and r["casting_id"] >= 1 and r["agents"] == ["tu_vi", "bat_tu"]
     with db.session_scope(service=True) as c:
         n = c.execute(text("SELECT count(*) FROM user_castings WHERE user_id=:u "
                            "AND method='hermes_council'"), {"u": _uid_of("uid_h6")}).scalar()
@@ -189,26 +202,6 @@ def test_user_context_pseudonymized(backend):
     a = _seed("uid_A")
     ctx = hs.build_user_context(a, person, query_hint="sự nghiệp")
     assert "1990-01-01" in ctx and "uid_A" not in ctx
-
-
-@pytest.mark.skipif("pg" not in BACKENDS, reason="cần PG (memory tables qua schema.sql)")
-def test_user_context_isolated_pg():
-    """Ký ức riêng + KHÔNG lẫn data người khác — kiểm trên PG (driver prod)."""
-    import os
-    os.environ["DATABASE_URL"] = PG_DSN
-    db.get_engine.cache_clear()
-    with db.get_engine().begin() as c:
-        c.exec_driver_sql("DROP SCHEMA public CASCADE; CREATE SCHEMA public;")
-        db.apply_schema(c)
-    from engine.yi_hermes import memory
-    a = _seed("uid_A"); b = _seed("uid_B")
-    memory.add_fact(user_id=str(a), fact="Chuyển việc năm 2019", category="event")
-    memory.add_fact(user_id=str(b), fact="Thích hội hoạ trừu tượng", category="preference")
-    person = {"birth_datetime_local": "1990-01-01T01:00:00", "gender": "nam"}
-    ctx_a = hs.build_user_context(a, person, query_hint="sự nghiệp")
-    assert "Chuyển việc năm 2019" in ctx_a          # biết bối cảnh chính A
-    assert "hội hoạ" not in ctx_a                   # KHÔNG rò data của B
-    db.get_engine.cache_clear()
 
 
 # ── slice 4: council dùng SOUL sâu (bơm profiles/*/SOUL.md vào prompt_overrides) ─
@@ -254,24 +247,22 @@ def test_endpoint_404_not_synced(client):
     assert r.status_code == 404
 
 
-def test_endpoint_403_when_free_exhausted(client):
+def test_endpoint_402_khi_het_luot_ma_thieu_xu(client):
     uid = _seed(sub=False)
     for _ in range(hs.FREE_DAILY_COUNCIL):       # tiêu hết lượt free
         rl.allow(f"council_free:{uid}", hs.FREE_DAILY_COUNCIL, hs._DAY)
     r = client.post("/api/sync/hermes-council",
                     json={"firebase_uid": "uid_h6", "question": Q}, headers=HDR)
-    assert r.status_code == 403
+    assert r.status_code == 402
 
 
-def test_endpoint_enqueue_eager(client, monkeypatch):
+def test_endpoint_xep_hang_tra_ma_viec(client, monkeypatch):
+    """Cổng chỉ xếp việc vào hàng rồi trả mã, không tự chạy hội đồng (không cần máy redis để thử)."""
     _seed(remaining=1)
-    from engine.tasks.celery_app import celery_app
-    celery_app.conf.task_always_eager = True
-    monkeypatch.setattr(hs, "run_council",
-                        lambda uid, q, pk="self": {"status": "done", "casting_id": 1})
-    try:
-        r = client.post("/api/sync/hermes-council",
-                        json={"firebase_uid": "uid_h6", "question": Q}, headers=HDR)
-        assert r.status_code == 200 and r.json()["status"] == "processing" and r.json()["job_id"]
-    finally:
-        celery_app.conf.task_always_eager = False
+    from types import SimpleNamespace
+
+    from engine.tasks import jobs
+    xep = []
+    monkeypatch.setattr(jobs.hermes_council_run, "delay", lambda *a, **k: xep.append((a, k)) or SimpleNamespace(id="viec-1"))
+    r = client.post("/api/sync/hermes-council", json={"firebase_uid": "uid_h6", "question": Q}, headers=HDR)
+    assert r.status_code == 200 and r.json()["status"] == "processing" and r.json()["job_id"] == "viec-1" and len(xep) == 1

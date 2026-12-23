@@ -51,6 +51,15 @@ TAM_HOP_CUC = {
 }
 BRANCHES_ORDER = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
 
+# Tên đủ của từng Phi Tinh. Một bảng duy nhất: trước 23/12/2026 có năm bản chép tay, bản nào cũng ghi "Không" là Thiên Hư, nên lá có Thiên Không
+# thì được luận bằng lời của sao khác («Q4» p0272 an riêng Thiên Không).
+TEN_DU = {
+    "Tử": "Tử Vi", "Hư": "Thiên Hư", "Quý": "Thiên Quý", "Ấn": "Thiên Ấn", "Thọ": "Thiên Thọ", "Không": "Thiên Không", "Loan": "Hồng Loan",
+    "Hồng": "Hồng Loan", "Khố": "Thiên Khố", "Quán": "Thiên Quán", "Văn": "Văn Xương", "Phúc": "Phúc Lộc", "Lộc": "Phúc Lộc",
+    "Trượng": "Thiên Trượng", "Dị": "Thiên Dị", "Mao": "Mao Đầu", "Nhận": "Thiên Nhận (Kình Dương)", "Hình": "Thiên Hình",
+    "Khốc": "Thiên Khốc", "Diêu": "Thiên Diêu",
+}
+
 
 SYSTEM_PROMPT = """Bạn là chuyên gia **Chiếu Đởm Kinh** (照胆经) — paradigm phụ của Tử Vi Đẩu Số, dùng 18 Phi Tinh khác 14 chính tinh.
 
@@ -139,18 +148,10 @@ def _build_context(person, branch: str, cdk_chart: dict, nhap_cot: dict) -> str:
     # Stars at this branch
     stars_here = []
     nhap_cot_by_star = {item["star"]: item for item in nhap_cot.get("per_star_tong_doan", [])}
-    NAME_MAP = {
-        "Tử": "Tử Vi", "Hư": "Thiên Hư", "Quý": "Thiên Quý", "Ấn": "Thiên Ấn",
-        "Thọ": "Thiên Thọ", "Không": "Thiên Hư", "Loan": "Hồng Loan", "Hồng": "Hồng Loan",
-        "Khố": "Thiên Khố", "Quán": "Thiên Quán", "Văn": "Văn Xương",
-        "Phúc": "Phúc Lộc", "Lộc": "Phúc Lộc", "Trượng": "Thiên Trượng",
-        "Dị": "Thiên Dị", "Mao": "Mao Đầu", "Nhận": "Thiên Nhận (Kình Dương)",
-        "Hình": "Thiên Hình", "Khốc": "Thiên Khốc", "Diêu": "Thiên Diêu",
-    }
     for star, b in (cdk_chart.get("stars") or {}).items():
         if b != branch:
             continue
-        full = NAME_MAP.get(star, star)
+        full = TEN_DU.get(star, star)
         item = nhap_cot_by_star.get(full, {})
         is_hy = branch in (item.get("hy_cung") or [])
         stars_here.append({
@@ -166,7 +167,7 @@ def _build_context(person, branch: str, cdk_chart: dict, nhap_cot: dict) -> str:
     menh_stars = []
     for star, b in (cdk_chart.get("stars") or {}).items():
         if b == menh_branch:
-            full = NAME_MAP.get(star, star)
+            full = TEN_DU.get(star, star)
             menh_stars.append(f"{star} ({full})")
 
     lines = [
@@ -341,19 +342,11 @@ def _build_bulk_context(person, batch_branches: list[str], cdk_chart: dict, nhap
     """Build context cho 1 batch 6 cung."""
     menh_branch = cdk_chart.get("menh_branch")
     nhap_cot_by_star = {item["star"]: item for item in nhap_cot.get("per_star_tong_doan", [])}
-    NAME_MAP = {
-        "Tử": "Tử Vi", "Hư": "Thiên Hư", "Quý": "Thiên Quý", "Ấn": "Thiên Ấn",
-        "Thọ": "Thiên Thọ", "Không": "Thiên Hư", "Loan": "Hồng Loan", "Hồng": "Hồng Loan",
-        "Khố": "Thiên Khố", "Quán": "Thiên Quán", "Văn": "Văn Xương",
-        "Phúc": "Phúc Lộc", "Lộc": "Phúc Lộc", "Trượng": "Thiên Trượng",
-        "Dị": "Thiên Dị", "Mao": "Mao Đầu", "Nhận": "Thiên Nhận (Kình Dương)",
-        "Hình": "Thiên Hình", "Khốc": "Thiên Khốc", "Diêu": "Thiên Diêu",
-    }
     # Mệnh stars list
     menh_stars = []
     for star, b in (cdk_chart.get("stars") or {}).items():
         if b == menh_branch:
-            full = NAME_MAP.get(star, star)
+            full = TEN_DU.get(star, star)
             menh_stars.append(f"{star} ({full})")
 
     lines = [
@@ -385,7 +378,7 @@ def _build_bulk_context(person, batch_branches: list[str], cdk_chart: dict, nhap
         stars_at = []
         for star, br in (cdk_chart.get("stars") or {}).items():
             if br == b:
-                full = NAME_MAP.get(star, star)
+                full = TEN_DU.get(star, star)
                 item = nhap_cot_by_star.get(full, {})
                 is_hy = b in (item.get("hy_cung") or [])
                 cat = item.get("category", "?")
@@ -618,19 +611,11 @@ def _build_tong_doan_context(person, cdk_chart: dict, cung_summaries: dict, nhap
     """Build context cho synthesis: 12 cung tóm tắt + 8 đại hạn + chart."""
     menh_branch = cdk_chart.get("menh_branch")
     nhap_cot_by_star = {item["star"]: item for item in nhap_cot.get("per_star_tong_doan", [])}
-    NAME_MAP = {
-        "Tử": "Tử Vi", "Hư": "Thiên Hư", "Quý": "Thiên Quý", "Ấn": "Thiên Ấn",
-        "Thọ": "Thiên Thọ", "Không": "Thiên Hư", "Loan": "Hồng Loan", "Hồng": "Hồng Loan",
-        "Khố": "Thiên Khố", "Quán": "Thiên Quán", "Văn": "Văn Xương",
-        "Phúc": "Phúc Lộc", "Lộc": "Phúc Lộc", "Trượng": "Thiên Trượng",
-        "Dị": "Thiên Dị", "Mao": "Mao Đầu", "Nhận": "Thiên Nhận (Kình Dương)",
-        "Hình": "Thiên Hình", "Khốc": "Thiên Khốc", "Diêu": "Thiên Diêu",
-    }
     # Mệnh stars
     menh_stars = []
     for star, b in (cdk_chart.get("stars") or {}).items():
         if b == menh_branch:
-            full = NAME_MAP.get(star, star)
+            full = TEN_DU.get(star, star)
             item = nhap_cot_by_star.get(full, {})
             is_hy = menh_branch in (item.get("hy_cung") or [])
             menh_stars.append(f"{star} ({full}, {item.get('category', '?')}, {'hỷ' if is_hy else 'thất vị'})")
@@ -828,14 +813,6 @@ def _build_dai_han_context(person, cdk_chart: dict, cung_summaries: dict, nhap_c
     menh = cdk_chart.get("menh_branch")
     dai_han = cdk_chart.get("dai_han_cycles", [])
     nhap_cot_by_star = {item["star"]: item for item in nhap_cot.get("per_star_tong_doan", [])}
-    NAME_MAP = {
-        "Tử": "Tử Vi", "Hư": "Thiên Hư", "Quý": "Thiên Quý", "Ấn": "Thiên Ấn",
-        "Thọ": "Thiên Thọ", "Không": "Thiên Hư", "Loan": "Hồng Loan", "Hồng": "Hồng Loan",
-        "Khố": "Thiên Khố", "Quán": "Thiên Quán", "Văn": "Văn Xương",
-        "Phúc": "Phúc Lộc", "Lộc": "Phúc Lộc", "Trượng": "Thiên Trượng",
-        "Dị": "Thiên Dị", "Mao": "Mao Đầu", "Nhận": "Thiên Nhận (Kình Dương)",
-        "Hình": "Thiên Hình", "Khốc": "Thiên Khốc", "Diêu": "Thiên Diêu",
-    }
     cuc_name = None
     for c, members in TAM_HOP_CUC.items():
         if menh in members:
@@ -878,7 +855,7 @@ def _build_dai_han_context(person, cdk_chart: dict, cung_summaries: dict, nhap_c
         e = c.get("end_age", "?")
         info = BRANCH_INFO.get(br, {})
         # Sao tại branch này
-        stars_at_br = [(k, NAME_MAP.get(k, k)) for k, v in (cdk_chart.get("stars") or {}).items() if v == br]
+        stars_at_br = [(k, TEN_DU.get(k, k)) for k, v in (cdk_chart.get("stars") or {}).items() if v == br]
         is_menh = br == menh
         is_xung = br == xung_chieu
         is_tam_hop = br in tam_hop and not is_menh
@@ -1063,14 +1040,6 @@ def _build_luu_nien_context(person, cdk_chart: dict, years: list[dict], cung_sum
     """Build context cho luận lưu niên."""
     menh = cdk_chart.get("menh_branch")
     dai_han = cdk_chart.get("dai_han_cycles", [])
-    NAME_MAP = {
-        "Tử": "Tử Vi", "Hư": "Thiên Hư", "Quý": "Thiên Quý", "Ấn": "Thiên Ấn",
-        "Thọ": "Thiên Thọ", "Không": "Thiên Hư", "Loan": "Hồng Loan", "Hồng": "Hồng Loan",
-        "Khố": "Thiên Khố", "Quán": "Thiên Quán", "Văn": "Văn Xương",
-        "Phúc": "Phúc Lộc", "Lộc": "Phúc Lộc", "Trượng": "Thiên Trượng",
-        "Dị": "Thiên Dị", "Mao": "Mao Đầu", "Nhận": "Thiên Nhận (Kình Dương)",
-        "Hình": "Thiên Hình", "Khốc": "Thiên Khốc", "Diêu": "Thiên Diêu",
-    }
     cuc_name = None
     for c, members in TAM_HOP_CUC.items():
         if menh in members:
@@ -1094,7 +1063,7 @@ def _build_luu_nien_context(person, cdk_chart: dict, years: list[dict], cung_sum
         chi = y["chi"]
         info = BRANCH_INFO.get(chi, {})
         # Stars at lưu Thái Tuế chi
-        stars_at_chi = [(k, NAME_MAP.get(k, k)) for k, v in (cdk_chart.get("stars") or {}).items() if v == chi]
+        stars_at_chi = [(k, TEN_DU.get(k, k)) for k, v in (cdk_chart.get("stars") or {}).items() if v == chi]
         # Quan hệ với Mệnh
         rel = "MỆNH" if chi == menh else (
             f"tam hợp {cuc_name}" if chi in tam_hop and chi != menh else (

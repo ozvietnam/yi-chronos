@@ -6,7 +6,8 @@ Vì sao có tệp này (sự cố đo trên máy chủ thật 2026-12-23): khoá
 - chuỗi chọn máy của sage không có MiniMax, dù đó là khoá duy nhất còn sống;
 - vài mục gọi thẳng DeepSeek, không có đường lùi.
 
-Luật ở đây: nhà nào lỗi hoặc trả RỖNG thì sang nhà kế; hết chuỗi thì ném ProviderError. Không bao giờ trả bài mẫu: nơi gọi
+Luật ở đây: nhà nào lỗi, trả RỖNG hay trả lệnh gọi công cụ thì sang nhà kế; hết chuỗi thì hỏi lại một lần nhà vừa viết
+hỏng, vẫn hỏng thì ném ProviderError. Không bao giờ trả bài mẫu: nơi gọi
 thấy lỗi thì báo lỗi và hoàn xu.
 """
 from __future__ import annotations
@@ -32,8 +33,20 @@ _LOI_KHOA = re.compile(
     r"HTTP 40[1-4]\b|\b1113\b|api[ _]?key|no api key|authenticat|insufficient|balance|not set\.", re.IGNORECASE)
 
 
+# Máy viết đôi khi trả LỆNH GỌI CÔNG CỤ thay cho bài (đo trên máy chủ thật 23/12: câu trả lời của hội đồng mở đầu bằng
+# "]<]minimax[>[<tool_call>"). Khách đọc phải thứ ấy còn tệ hơn báo lỗi.
+_LENH_CONG_CU = re.compile(r"\]<\]minimax\[>\[|</?(?:minimax:)?tool_call>|<invoke name=|<function_calls>", re.IGNORECASE)
+
+
 def loi_khoa(e: Exception) -> bool:
     return bool(_LOI_KHOA.search(str(e)))
+
+
+def bai_hong(noi_dung: str) -> str:
+    """Lý do bài không dùng được: "bài rỗng", "bài là lệnh gọi công cụ"; dùng được thì trả chuỗi rỗng."""
+    if not (noi_dung or "").strip():
+        return "bài rỗng"
+    return "bài là lệnh gọi công cụ" if _LENH_CONG_CU.search(noi_dung) else ""
 
 
 class KhongCoMay(LLMProvider):
@@ -47,6 +60,26 @@ class KhongCoMay(LLMProvider):
 
     def chat(self, *, messages, model=None, temperature=0.6, max_tokens=1500) -> LLMResponse:
         raise ProviderError("Chưa có nhà cung cấp AI nào dùng được: kiểm tra khoá ở tab ⚙️ Cài đặt.")
+
+
+def _mot_luot(p: LLMProvider, model: str | None, messages: list[dict], temperature: float, max_tokens: int,
+              loi: list[str], reg) -> tuple[LLMResponse | None, str]:
+    """Một lượt hỏi một nhà. Trả (bài, "") khi dùng được; (None, lý do) khi bài hỏng; (None, "") khi nhà ấy báo lỗi."""
+    ten = getattr(p, "name", type(p).__name__)
+    try:
+        r = p.chat(messages=messages, model=model, temperature=temperature, max_tokens=max_tokens)
+    except Exception as e:  # nhà này trục trặc → nhà kế
+        loi.append(f"{ten}: {str(e)[:120]}")
+        if loi_khoa(e):
+            reg.mark_unhealthy(ten, str(e)[:200])
+        return None, ""
+    vi_sao = bai_hong(getattr(r, "content", "") or "")
+    if vi_sao:
+        loi.append(f"{ten}: {vi_sao}")
+        return None, vi_sao
+    if loi:
+        logger.warning("goi_chuoi: dùng %s sau khi hỏng: %s", ten, " | ".join(loi))
+    return r, ""
 
 
 def goi_chuoi(messages: list[dict], *, truoc: tuple[LLMProvider, str | None] | None = None,
@@ -76,23 +109,21 @@ def goi_chuoi(messages: list[dict], *, truoc: tuple[LLMProvider, str | None] | N
 
     loi: list[str] = []
     da_goi: set[tuple[str, str | None]] = set()
+    hoi_lai: tuple[LLMProvider, str | None] | None = None
     for p, model in luot:
         ten = getattr(p, "name", type(p).__name__)
         if (ten, model) in da_goi or reg.is_unhealthy(ten):
             continue
         da_goi.add((ten, model))
-        try:
-            r = p.chat(messages=messages, model=model, temperature=temperature, max_tokens=max_tokens)
-        except Exception as e:  # nhà này trục trặc → nhà kế
-            loi.append(f"{ten}: {str(e)[:120]}")
-            if loi_khoa(e):
-                reg.mark_unhealthy(ten, str(e)[:200])
-            continue
-        if (getattr(r, "content", "") or "").strip():
-            if loi:
-                logger.warning("goi_chuoi: dùng %s sau khi hỏng: %s", ten, " | ".join(loi))
+        r, vi_sao = _mot_luot(p, model, messages, temperature, max_tokens, loi, reg)
+        if r is not None:
             return r
-        loi.append(f"{ten}: bài rỗng")
+        if vi_sao:
+            hoi_lai = (p, model)
+    if hoi_lai is not None:  # máy vẫn sống, chỉ viết hỏng một lượt (phần nghĩ ẩn ăn hết chỗ): hỏi lại một lần, cho rộng chỗ hơn
+        r, _ = _mot_luot(*hoi_lai, messages, temperature, max_tokens * 3 // 2, loi, reg)
+        if r is not None:
+            return r
     # Chi tiết từng nhà chỉ vào nhật ký máy chủ; câu lỗi có thể hiện thẳng cho khách.
     logger.error("goi_chuoi: mọi nhà cung cấp AI đều hỏng: %s", " | ".join(loi) or "chưa có khoá nào dùng được")
     raise ProviderError(LOI_CHO_KHACH)

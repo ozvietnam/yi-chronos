@@ -179,6 +179,9 @@
 ## ⏭️ Sắp tới (theo thứ tự ưu tiên)
 1. [x] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — CEO đồng ý 23/12, [ADR-0027](decisions/0027-kho-chinh-nam-trong-o-luu-ben.md)
 2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**
+   - [x] Thử bài thật sau PR #105 và sửa các bài trả xu và hội đồng — [ADR-0028](decisions/0028-bai-tra-xu-chi-noi-lai-cau-hop-la.md), chờ gộp
+   - [ ] Các bài Chiếu Đởm còn lại (từng cung, toàn bộ, đại hạn, lưu niên): đổi sang `bien_tap` như bài nội tâm
+   - [ ] Hội đồng: nối dữ liệu cho Chiêm tinh, Thần số, Mai Hoa (gieo một quẻ ngay lúc hỏi) rồi mới mời lại
 3. [ ] Nhập khoá Resend qua ⚙️ Cài đặt để thư đặt lại mật khẩu tới được người dùng — **CEO làm**
 4. [x] (Bỏ, xem ADR-0026) Đăng nhập lại Tailscale trên máy chủ (bước deploy CI qua Tailscale hỏng từ 20/12: "Logged out"; tạm đẩy tay
        bằng SSH công khai) — **chờ CEO**

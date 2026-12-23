@@ -418,6 +418,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-23 🎓 LUẬT KHÔNG GHI TRANG SÁCH THÌ SAI MÀ KHÔNG AI BIẾT (ADR-0025)**: kê hết phép an sao và 40 cách cục rồi mở từng trang sách: bốn bảng an sai, 14 cách cục đặt sai điều kiện ("ngựa què" lấy sao Tuyệt thay vì Đà La, báo cho nửa số lá). Bài học: (1) phép nào cũng phải có dòng trong sổ, chép phép của SÁCH thành công thức cho máy so, thiếu dòng thì cổng đỏ; (2) một cách báo cho nửa số lá, hay không lá nào, đều là dấu hiệu chép sai điều kiện; (3) gặp điều kiện lạ phải báo lỗi: trả "không khớp" đã làm hai cách im lặng nhiều tháng; (4) khoá của bài lưu sẵn phải gồm mọi thứ bài ấy dựa vào, không thì hai người nhận chung một bài; (5) đổi người xem thì bỏ cả câu trả lời về trễ của người trước.
 
+- **2026-12-23 🎓 TEST XANH, KHÁCH VẪN NHẬN BÀI HỎNG (ADR-0028)**: đưa bản mới lên rồi thử bài thật bằng ngày sinh giả mới thấy hội đồng trả về mã chia việc, 14 bài khách đã mua kèm mục "GAP" của máy, và ba sage chạy với lời nhắc rỗng nhiều tháng vì gói Docker bỏ mọi tệp `.md`. Bài học: (1) test dùng máy viết giả không thấy được bài thật, nên sau mỗi lần đưa lên phải đọc trọn vài bài thật; (2) hàm đọc tệp trả chuỗi rỗng khi thiếu tệp là lỗi câm, phải có test cho gói; (3) đừng dặn máy viết "bỏ câu chưa đủ điều kiện", hãy bỏ câu ấy khỏi nguồn; (4) chỗ bắt lỗi rộng nuốt cả lỗi gõ nhầm tên trường của chính mình; (5) cắt dữ liệu theo số ký tự là cắt mù: sage Tử Vi của hội đồng chưa bao giờ thấy lá của khách vì bốn trụ đứng trước đã chiếm hết chỗ, và bài vẫn đọc xuôi tai vì máy tự đặt sao → lấy từng sao trong bài so lại với lá thật.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới

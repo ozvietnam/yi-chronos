@@ -1,0 +1,53 @@
+"""Lời nhắc (persona) mà mã ĐỌC lúc chạy phải có trong gói Docker (ADR-0028).
+
+23/12/2026: `.dockerignore` bỏ mọi tệp .md, nên trên máy chủ ba sage và trợ lý chat chạy với lời nhắc rỗng suốt nhiều tháng. Hàm đọc
+lời nhắc trả chuỗi rỗng khi thiếu tệp, nên không ai thấy lỗi.
+"""
+import re
+from pathlib import Path
+
+GOC = Path(__file__).resolve().parent.parent
+
+
+def _mau(dong: str) -> re.Pattern:
+    """Đổi một dòng .dockerignore thành biểu thức chính quy (đủ cho các dạng kho này dùng: **, *, thư mục)."""
+    dong = dong.strip("/")
+    ra = ""
+    i = 0
+    while i < len(dong):
+        if dong.startswith("**/", i):
+            ra, i = ra + "(?:.*/)?", i + 3
+        elif dong.startswith("**", i):
+            ra, i = ra + ".*", i + 2
+        elif dong[i] == "*":
+            ra, i = ra + "[^/]*", i + 1
+        else:
+            ra, i = ra + re.escape(dong[i]), i + 1
+    return re.compile(rf"^{ra}(?:/.*)?$")
+
+
+def _bi_bo(tep: str) -> bool:
+    """Luật của Docker: dòng khớp SAU CÙNG quyết định."""
+    bo = False
+    for dong in (GOC / ".dockerignore").read_text(encoding="utf-8").splitlines():
+        dong = dong.strip()
+        if dong and not dong.startswith("#") and _mau(dong.removeprefix("!")).match(tep):
+            bo = not dong.startswith("!")
+    return bo
+
+
+def test_moi_loi_nhac_deu_vao_goi():
+    tep = [str(p.relative_to(GOC)) for p in (GOC / "engine").rglob("prompts/*.md")]
+    assert len(tep) >= 10
+    assert [t for t in tep if _bi_bo(t)] == []
+
+
+def test_bo_do_dung_luat_docker():
+    assert _bi_bo("docs/roadmap.md") and _bi_bo("CLAUDE.md") and _bi_bo("data/yi_wiki/wiki.sqlite3")
+    assert not _bi_bo("README.md") and not _bi_bo("data/tu_vi/so_luat_goc.json") and _bi_bo("data/tu_vi/oracle_cards/a.png")
+
+
+def test_moi_sage_co_loi_nhac_mac_dinh():
+    from engine.ai.prompt_store import AGENT_IDS
+    for ma in AGENT_IDS:
+        assert len((GOC / "engine/ai/prompts" / f"{ma}.md").read_text(encoding="utf-8")) > 300, ma

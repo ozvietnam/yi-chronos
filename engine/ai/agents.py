@@ -13,6 +13,8 @@ from __future__ import annotations
 import json
 from dataclasses import asdict, dataclass
 
+from . import la_cho_sage
+from .don_bai import bo_muc_noi_bo
 from .goi_chuoi import goi_chuoi
 from .prompt_store import AGENT_IDS, AGENT_METADATA, get_prompt
 from .providers import LLMProvider, ProviderError
@@ -57,13 +59,19 @@ def _user_message_for_agent(
     round_label: str | None = None,
     challenges: str | None = None,
     expert_context: str | None = None,
+    du_lieu: str = "",
 ) -> str:
-    """Compose the user-role message for one agent."""
+    """Compose the user-role message for one agent. `du_lieu` = bảng của riêng môn này (la_cho_sage); rỗng thì đưa JSON thô."""
     parts = []
     if round_label:
         parts.append(f"## VÒNG {round_label}")
     parts.append("## CÂU HỎI CỦA USER\n" + (question or "(không có câu hỏi cụ thể, hãy đưa nhận định tổng quan)"))
-    parts.append("## DỮ LIỆU CHART TỪ ENGINE\n```json\n" + _stringify_chart(chart_data) + "\n```")
+    if du_lieu:
+        parts.append("## DỮ LIỆU CỦA NGƯỜI HỎI (máy đã tính sẵn, đủ và đúng)\n" + du_lieu)
+        if ctx := str(chart_data.get("user_context") or "").strip():
+            parts.append("## NGƯỜI HỎI TỪNG KỂ\n" + ctx[:1500])
+    else:
+        parts.append("## DỮ LIỆU CHART TỪ ENGINE\n```json\n" + _stringify_chart(chart_data) + "\n```")
     if expert_context:
         parts.append(expert_context)
     if challenges:
@@ -71,6 +79,13 @@ def _user_message_for_agent(
         parts.append(
             "Hãy phản hồi cụ thể vào câu hỏi chất vấn, hoặc bảo vệ quan điểm "
             "ban đầu nếu thấy đúng. Không sáo ngữ."
+        )
+    elif du_lieu:
+        parts.append(
+            "Trả lời câu hỏi bằng văn xuôi, 250–450 chữ, gọi người hỏi là \"bạn\". Mỗi nhận định gọi tên sao, trụ hay quẻ mà nó dựa vào; "
+            "đừng viết \"theo dữ liệu\", \"dòng này cho thấy\". Sao, trụ, quẻ, tuổi, năm nào không có ở trên thì KHÔNG nhắc. "
+            "Câu sách ghi ở trên thì được dẫn y nguyên; ngoài ra không đặt câu cổ. Thuật ngữ gặp lần đầu thì giải ngay trong ngoặc bằng lời thường. "
+            "Không đoán trước, không hẹn ngày giờ, hướng, màu, vật cải vận."
         )
     elif expert_context:
         parts.append(
@@ -84,6 +99,15 @@ def _user_message_for_agent(
             "ngắn gọn, dựa CHỈ trên dữ liệu chart đã cho, không bịa."
         )
     return "\n\n".join(parts)
+
+
+def _don(van: str, du_lieu: str) -> str:
+    """Bỏ mục nội bộ; có bảng thì bỏ thêm câu gán sai sao đổi tính ("Thái Dương hóa Lộc" khi bảng ghi sao khác)."""
+    van = bo_muc_noi_bo(van)
+    if not du_lieu:
+        return van
+    from engine.tu_vi.bien_tap import bo_hoa_la
+    return bo_hoa_la(van, du_lieu)
 
 
 def run_agent(
@@ -111,15 +135,19 @@ def run_agent(
         "\n\n---\n## ⚠️ CHẾ ĐỘ HỘI ĐỒNG LUẬN GIẢI (ưu tiên cao nhất, ghi đè phần trên)\n"
         "Phiên này bạn KHÔNG có bất kỳ công cụ nào. BỎ QUA mọi hướng dẫn kanban/task/gọi-hàm/tool "
         "ở phần trên. TUYỆT ĐỐI KHÔNG viết 'tôi sẽ gọi…'. Chỉ trả lời bằng PHÂN TÍCH VĂN XUÔI "
-        "tiếng Việt — luận trực tiếp lá số + câu hỏi của user."
+        "tiếng Việt — luận trực tiếp lá số + câu hỏi của user.\n"
+        "Người đọc là khách. KHÔNG viết các mục GAP, CRITIQUE, IMPROVE, improve_system, improve_user; không nói dữ liệu hay hệ thống "
+        "thiếu gì; không nhắc tên tệp, tên hàm."
     )
     # RAG grounding: vòng đầu (chưa có chất vấn) → bơm tri thức sâu trích sách cho sage
     # luận như chuyên gia, dẫn cụ thể. Best-effort, không chặn nếu lỗi/thiếu DB.
+    du_lieu = la_cho_sage.cho_sage(agent_id, chart_data, question)
     expert_ctx = ""
     if not challenges:
         try:
             from .expert_context import build_expert_context
-            expert_ctx = build_expert_context(question, agent_id)
+            if not du_lieu:                        # có bảng riêng thì câu sách đã nằm trong đó, lọc theo lá; kho này tra theo CÂU HỎI, hay đưa
+                expert_ctx = build_expert_context(question, agent_id)      # câu về sao mà người hỏi không có
         except Exception:
             expert_ctx = ""
     user_msg = _user_message_for_agent(
@@ -128,6 +156,7 @@ def run_agent(
         round_label=round_label,
         challenges=challenges,
         expert_context=expert_ctx,
+        du_lieu=du_lieu,
     )
 
     meta = AGENT_METADATA[agent_id]
@@ -148,7 +177,7 @@ def run_agent(
             agent_name_vi=meta["name_vi"],
             provider=resp.provider,
             model=resp.model,
-            content=resp.content,
+            content=_don(resp.content, du_lieu),
             prompt_tokens=resp.prompt_tokens,
             completion_tokens=resp.completion_tokens,
             total_tokens=resp.total_tokens,

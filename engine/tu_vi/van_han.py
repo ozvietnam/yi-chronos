@@ -1113,63 +1113,102 @@ def van_han_luan(person: dict, tang: str, *, want_llm: bool = True, **kw) -> dic
     if not want_llm or blk["chua_co_nguon"]:
         return out
     try:
-        out["luan"] = _luan_llm(person, tang, src)
+        out["luan"] = _luan_llm(blk, la_so, birth, gender)
     except Exception as e:  # LLM lỗi → vẫn trả block tất định, KHÔNG chặn
         out["luan_error"] = str(e)[:120]
     return out
 
 
-def _luan_llm(person: dict, tang: str, source_text: str) -> str:
-    """LLM biên tập vận hạn CHỈ từ source_text (edit-only, cấm sinh nghĩa ngoài)."""
-    from engine.ai.agents import run_agent
-    from engine.ai.council import _get_agent_provider
-    provider, model = _get_agent_provider("tu_vi")
-    try:
-        from engine.ai.council import sage_model
-        model = sage_model(provider, model)
-    except Exception:
-        from engine.ai.council import _SAGE_FAST_MODEL
-        model = _SAGE_FAST_MODEL.get(provider.name, model)
-    tang_vi = {"dai_van": "Đại Vận (10 năm)", "luu_nien": "Lưu Niên (năm)",
-               "luu_nguyet": "Lưu Nguyệt (tháng)", "tuan": "Tuần (10 ngày)", "luu_nhat": "Lưu Nhật (ngày)"}.get(tang, tang)
-    # Hướng dẫn CHUYÊN BIỆT theo tầng (chất luận tốt nhất cho năm/tháng).
-    _GUIDE = {
-        "luu_nien": (
-            "Đây là VẬN NĂM. Đọc năm này như MỘT BƯỚC trong Đại Vận bao trùm (lấy đại vận "
-            "làm CHỦ, năm nói rõ thêm một bước — theo bối cảnh cho sẵn). Cấu trúc: (1) chủ đề "
-            "năm 1 câu; (2) cái Thể nào của nguyên cục được năm này kích hoạt + đọc cả tam "
-            "phương tứ chính hội chiếu; (3) Tứ Hóa năm mời quan-sát lĩnh vực nào; (4) 1-2 câu "
-            "gợi ý nên NUÔI DƯỠNG/QUAN-SÁT gì. Tổng hợp, có chiều sâu."),
-        "luu_nguyet": (
-            "Đây là VẬN THÁNG — CỤ THỂ hơn năm. Đặt tháng trong bối cảnh Đại Vận + năm (cho "
-            "sẵn). Cấu trúc: (1) tháng này sân khấu chính là cung nào (Tứ Hóa tháng rọi đâu); "
-            "(2) đọc cung đó + tam phương tứ chính hội chiếu; (3) gợi ý quan-sát THỰC TẾ trong "
-            "tháng (dựa nguyên tắc đọc-cung có nguồn nếu có). Gọn, thiết thực, KHÔNG phán việc."),
-        "dai_van": "Đây là ĐẠI VẬN 10 năm — đọc chất nền cả giai đoạn, khái quát.",
-        "tuan": "Đây là TUẦN (10 ngày) — quan-sát VI MÔ, nói rõ là dẫn xuất, không phán ngày.",
-        "luu_nhat": "Đây là NGÀY — CỰC VI MÔ, dẫn xuất, tuyệt đối không phán việc trong ngày.",
-    }
-    guide = _GUIDE.get(tang, "")
-    q = (
-        f"Bạn là người BIÊN TẬP luận vận hạn Tử Vi, KHÔNG phải người sáng tác nghĩa. Dưới đây "
-        f"là dữ kiện CÓ NGUỒN về tầng {tang_vi} của người này:\n\n{source_text}\n\n"
-        f"ĐỊNH HƯỚNG TẦNG NÀY: {guide}\n\n"
-        f"NHIỆM VỤ: dệt các ý CÓ NGUỒN thành đoạn luận {tang_vi} mạch lạc, đời thường, theo "
-        f"paradigm ĐỌC ĐỒNG DẠNG (mệnh là ĐỘNG TỪ — cách VẬN HÀNH cái tính qua thời gian, "
-        f"KHÔNG án định số phận).\n"
-        f"LUẬT BẮT BUỘC (vi phạm = hỏng):\n"
-        f"1. CHỈ dùng ý trong nguồn cho sẵn — TUYỆT ĐỐI không thêm nghĩa từ kiến thức ngoài.\n"
-        f"2. Đọc theo THỂ-DỤNG + LỒNG TẦNG: tầng nhỏ là bước cụ thể trong tầng lớn bao trùm.\n"
-        f"3. Đọc CẢ CHÒM tam phương tứ chính, KHÔNG chỉ cung lẻ.\n"
-        f"4. Tứ Hóa rọi cung = MỜI QUAN-SÁT lĩnh vực đó, KHÔNG phán cát/hung, KHÔNG tiên tri.\n"
-        f"5. Sao 'CHƯA CÓ NGUỒN' → không luận.\n"
-        f"~220–380 chữ, văn xuôi tiếng Việt, có thể nhắc tên sách nguồn cho tự nhiên."
-    )
-    tz = person.get("timezone") or "Asia/Ho_Chi_Minh"
-    resp = run_agent(agent_id="tu_vi", provider=provider, model=model, question=q,
-                     chart_data={"birth_datetime_local": person["birth_datetime_local"],
-                                 "gender": person.get("gender") or "nam", "timezone": tz},
-                     round_label="van_han", challenges=None, max_tokens=1200)
-    import re
-    return re.sub(r"^\s*#{1,4}\s*(READ|REACT|REVISE|ĐỌC)\s*\n+", "", resp.content or "",
-                  flags=re.IGNORECASE)
+_CAU_DAN = {
+    "dai_van": "Mười năm này: chất chung của quãng, việc đáng để tâm nhất, chỗ dễ vướng, một hai việc nên nuôi dưỡng.",
+    "luu_nien": "Năm này là một bước trong mười năm đang đi. Mở bằng chủ đề của năm; cung và sao của năm hiện ra trong đời thường thế "
+                "nào; bốn sao đổi tính trong năm nhắc để ý lĩnh vực nào; khép bằng một hai việc nên làm đều.",
+    "luu_nguyet": "Tháng này là một bước trong năm. Nói gọn, thiết thực: lĩnh vực đáng để ý, chỗ thuận để làm, chỗ nên chậm lại.",
+    "tuan": "Mười ngày này chỉ là một nhịp nhỏ trong tháng: nói thật ngắn, chỉ gợi điều để ý.",
+    "luu_nhat": "Một ngày thì không nói được việc gì sẽ tới: chỉ gợi một điều để ý trong ngày.",
+}
+
+
+def _y_sao(sao_nguon: list[dict] | None, la: dict, cung: str, o: int) -> list[str]:
+    from engine.tu_vi import bien_tap
+    return [f"- {s['sao']}: {y}" for s in sao_nguon or [] if (y := bien_tap.loc_y(s["dich"], la, cung=cung, o=o, sao=s["sao"], van=True))]
+
+
+def _luat_hop(blk: dict, la: dict, o: int) -> list[str]:
+    """Luật đọc cung vận: chỉ giữ khi mọi sao nó nhắc đang đứng ở cung này và mọi sao đổi tính nó nhắc có thật trong tầng đang đọc."""
+    from engine.tu_vi import bien_tap
+    from engine.tu_vi import cau_sach as C
+    from engine.tu_vi.khop_la import _SAO_NHO, TEN_VN
+    o_day, hoa = bien_tap.sao_o(la, o), {(h["sao"], h["hoa"].lower()) for h in blk.get("tu_hoa_van") or []}
+    ten = set(TEN_VN.values()) | set(_SAO_NHO)
+    ra = []
+    for r in blk.get("cung_van_rules") or []:
+        y = r["rule"]
+        if (bien_tap.cau_hop(y, la, cung=blk["cung_the"], o=o, van=True) and all(s in o_day for s in ten if s in y)
+                and all((s, h.lower().replace("kị", "kỵ")) in hoa for s, h in C._SAO_HOA.findall(y))):
+            ra.append(f"- {y}")
+    return ra
+
+
+def _nguon_gon(blk: dict, la: dict, la_so: dict) -> str:
+    """Nguồn cho máy viết: cùng dữ kiện với `block_to_source_text` nhưng bằng lời thường và đã bỏ câu không hợp lá.
+
+    Bản đầy đủ (phi tinh, tự hóa, nguyên lý đọc) vẫn hiện ở màn hình; đưa hết cho máy viết thì bài ra toàn thuật ngữ.
+    """
+    from engine.tinh_hoa.doc_cung import CUNG
+    from engine.tu_vi import bien_tap, cau_sach
+    from engine.tu_vi.viet_names import vi_palace
+    nghia = cau_sach.NGHIA_CUNG
+    ma_cung = {vi_palace(ma): ma for ma, _, _ in CUNG}
+    cho = {p["name"]: p["branch_index"] for p in la_so["palaces"]}
+
+    def cung(ten: str) -> str:
+        return f"{ten} ({nghia[ten]})" if ten in nghia else ten
+
+    def sao(ds: list[str]) -> str:
+        return ", ".join(ds) or "không có sao chính"
+
+    tang = blk["tang"]
+    ten = {"dai_van": "mười năm", "luu_nien": "năm", "luu_nguyet": "tháng", "tuan": "mười ngày", "luu_nhat": "ngày"}[tang]
+    if tang == "dai_van":
+        khi = f"tuổi {blk['khoang_tuoi'][0]}–{blk['khoang_tuoi'][1]}"
+    elif tang == "luu_nien":
+        khi = f"{blk['year']} {blk['year_can_chi']}"
+    elif tang == "luu_nguyet":
+        khi = f"{blk['month']}/{blk['year']} dương lịch"
+    elif tang == "tuan":
+        khi = f"({blk['tuan_label']}, tháng {blk['month']}/{blk['year']} dương lịch)"
+    else:
+        khi = blk["solar"]
+    dong = [f"Đang đọc {ten} {khi}: đi qua cung {cung(blk['cung_the'])}, {sao(blk['sao'])}"
+            + (" (cung trống, đọc theo sao ở cung đối diện)." if blk.get("sao_muon_xung") else ".")]
+    if bt := blk.get("bao_tram_dai_van"):
+        dong.append(f"Mười năm đang đi: tuổi {bt['khoang_tuoi'][0]}–{bt['khoang_tuoi'][1]}, cung {cung(bt['cung'])}, {sao(bt['sao'])}.")
+        dong += _y_sao(bt.get("sao_nguon"), la, bt["cung"], cho[bt["cung"]])
+    if bn := blk.get("bao_tram_luu_nien"):
+        dong.append(f"Năm chứa nó: {bn['nam_can_chi']}, cung {cung(bn['cung'])}, {sao(bn['sao'])}.")
+    o = cho[blk["cung_the"]]
+    if y := [*bien_tap.chu_cua_sao(blk["sao"], ma_cung.get(blk["cung_the"])), *_y_sao(blk.get("sao_nguon"), la, blk["cung_the"], o)]:
+        dong += [f"\nÝ sách về các sao ở cung {blk['cung_the']}:", *y]
+    if luat := _luat_hop(blk, la, o):
+        dong += ["\nÝ sách khi vận đi qua cung này:", *luat]
+    if hc := blk.get("hoi_chieu"):
+        dong += ["\nCác cung chiếu tới:", *(f"- {h['quan_he']}: cung {cung(h['cung'])}, {sao(h['sao'])}" for h in hc)]
+    if hoa := [h for h in blk.get("tu_hoa_van") or [] if not h["cung"].startswith("(")]:
+        dong += [f"\nBốn sao đổi tính trong {ten} này:", *(f"- {h['sao']} hóa {h['hoa']} ở cung {cung(h['cung'])}: {h['nghia']}" for h in hoa)]
+    if tp := (blk.get("phi_hoa") or {}).get("trung_phung"):
+        dong.append("\nSao được nhắc ở nhiều tầng thời gian (đáng để ý hơn):")
+        for t in tp:
+            cac_tang = ", ".join(f"{x['tang']} hóa {x['hoa']}" for x in t["tang_hoa"])
+            dong.append(f"- {t['sao']} ở cung {cung(t['cung'])}: {cac_tang}. {t['nghia']}")
+    return "\n".join([*dong, "", cau_sach.bang_nghia()])
+
+
+def _luan_llm(blk: dict, la_so: dict, birth: str, gender: str) -> str:
+    """Lời giải cho một tầng vận, viết chỉ từ nguồn đã lọc theo lá (ADR-0028)."""
+    from engine.tu_vi import bien_tap, khop_la
+    from engine.tu_vi.from_birth import tuoi_mu
+    from engine.tu_vi.la_so_input_builder import build_la_so_input
+    la = khop_la.la_tu_input(build_la_so_input(la_so, gender, birth_year=int(birth[:4]), age_mu=tuoi_mu(birth)))
+    dai = "80–140 chữ, một đoạn" if blk["tang"] in ("tuan", "luu_nhat") else "220–380 chữ, ba đoạn"
+    return bien_tap.viet(_nguon_gon(blk, la, la_so), f"{_CAU_DAN[blk['tang']]} Dài {dai}.", max_tokens=2000)

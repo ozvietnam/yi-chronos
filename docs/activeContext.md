@@ -4,6 +4,16 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23 (khuya, tiếp): thử bài thật trên máy chủ, sửa năm bài trả xu — ADR-0028
+- **CEO:** "đồng ý nhé" cho ba việc. (1) PR #105 đã gộp, `edf94899` đang chạy trên máy chủ. (2) Kho dữ liệu chính đã nối lại, có sao lưu. (3) Google: dịch
+  nháp Hoàng Cực quyển hạ và đọc ô 114 lá số mẫu, ở PR #107.
+- **Thử bài thật** lộ ra sáu lỗi mà test không thấy (bảng ở ADR-0028). Đã sửa ở nhánh `fix/bai-luan-con-lai`. **Tới khi nhánh này lên máy chủ, câu trả lời
+  của hội đồng trên trang thật vẫn hỏng.**
+- **Cách thử lại:** chạy hàm với ngày sinh giả rồi ĐỌC trọn bài, ít nhất hai lá; test xanh không thay được việc này.
+- **Khi thêm một môn vào hội đồng:** viết hàm dựng bảng trong `engine/ai/la_cho_sage.py` trước; không có bảng thì môn ấy không được mời.
+- **Khi thêm bài mới cho khách:** gọi `bien_tap.viet`, đừng gọi `run_agent`; câu sách đi qua `bien_tap.loc_y` trước.
+- **Lên máy chủ:** không cần chép tệp dữ liệu, kho không đổi. Lần khởi động đầu, mã tự gỡ lời nhắc sai của vai trọng tài.
+
 ## Phiên 2026-12-23 (khuya): dọn sạch Tử Vi, đợt 2 — ADR-0025
 - **Đợt 1 đã gộp (PR #104) và lên máy chủ** (`9eb230e8`, đẩy tay); thử ba lá trên trang thật, không còn ý đã loại lọt ra.
 - **Đợt 2 ở nhánh `feat/tu-vi-dot-2-so-luat-goc`:** sổ luật gốc `data/tu_vi/so_luat_goc.json` (86 dòng, máy so với công thức của sách); sửa bốn bảng an sai;

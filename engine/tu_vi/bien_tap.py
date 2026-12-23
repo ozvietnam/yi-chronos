@@ -1,0 +1,161 @@
+"""Viết lời giải từ nguồn đã tra sẵn: luận một cung, vận hạn, nội tâm Chiếu Đởm (ADR-0028).
+
+Cùng luật với bài đọc sâu (ADR-0021): mã tra và in câu sách, máy viết chỉ nói lại bằng lời thường. Trước 23/12/2026 các bài này
+đi qua `run_agent` của hội đồng, nên dính ba thứ không ai đòi: khuôn persona cũ (mục GAP / IMPROVE lọt tới khách), một mẻ câu
+sách tìm theo câu hỏi chứ không theo lá, và lời nhắc cuối "hãy theo format trong Persona".
+"""
+from __future__ import annotations
+
+import re
+
+from engine.ai.don_bai import bo_muc_noi_bo
+from engine.ai.goi_chuoi import goi_chuoi
+from engine.tinh_hoa import goc_khi
+from engine.tu_vi import cau_sach, khop_la
+from engine.tu_vi.viet_names import vi_star
+
+LUAT = """Bạn giải lá số cho người Việt bình thường, không học chữ Hán, không biết thuật ngữ. Viết như đang nói chuyện, ấm và thẳng.
+
+LUẬT:
+1. Chỉ dùng điều có trong phần DỮ LIỆU. Không thêm sao, cung, tuổi, năm, cách cục nào khác, dù bạn biết.
+2. Câu sách có điều kiện ("gặp", "nếu", "đi cùng") thì chỉ dùng khi điều kiện ấy ghi trong dữ liệu là lá này có; không chắc thì bỏ câu ấy.
+3. KHÔNG làm thơ phú, KHÔNG viết "sách nói", "cổ nhân nói" kèm lời tự đặt, KHÔNG nêu tên sách hay số trang (hệ thống in riêng).
+4. Thuật ngữ gặp lần đầu thì giải ngay trong ngoặc, đúng theo bảng NGHĨA CỐ ĐỊNH nếu có. Không nhắc Mệnh chủ, Thân chủ, Đẩu Quân, Cục.
+5. Không đoán trước: không "sẽ giàu", "sẽ ly hôn", "năm nay gặp nạn". Lá số cho biết phần trời cho; dùng phần đó ra sao là việc người
+   đọc đang làm. Nói "chỗ này vận hành tốt khi…", "dễ vướng khi…", "thử xem lại…".
+6. Nói về bệnh thì chỉ nhắc để ý và đi khám, không gọi tên bệnh như một kết luận.
+7. Các ý trái nhau thì nêu cả hai, không chọn phe.
+8. Chỉ trả bài văn xuôi tiếng Việt có dấu, chia đoạn. Không tiêu đề, không gạch đầu dòng, không JSON, không nói về dữ liệu còn thiếu."""
+
+
+# Tên bệnh nặng, tai nạn: sách có ghi, nhưng đem viết thành bài cho một người thì thành lời dọa.
+NANG_LOI = re.compile(r"tâm thần|thiểu năng|dị dạng|bẩm sinh|ung thư|u bướu|xuất huyết|ra máu|bại liệt|tê liệt|(?<!\w)(?:mù|câm|điếc)(?!\w)|nan y"
+                      r"|hỏa tai|tai nạn|bệnh đột ngột|tù tội", re.I)
+# Lời ghi chú của người dịch lẫn trong kho nội dung sao, không phải nghĩa của sao.
+_LOI_NGUOI_DICH = re.compile(r"OCR|corpus|bản (?:gốc|Hán|dịch)|Toàn Thư|Vũ Tài Lục|phú số|\((?:[Ll]ưu ý|Ghi)|^\s*[—–]|sách (?:gốc|lưu ý|(?:cũng )?không)|cố định ở cung|cách an"
+                             r"|(?<!\w)ví dụ|sao đôi", re.I)      # "sao đôi": máy chưa kiểm được lá có hay không
+_CUNG_NEU = re.compile(rf"(?:[Cc]ung\s+(?=Mệnh)|(?<!\w)(?!Mệnh))({'|'.join(cau_sach.NGHIA_CUNG)})(?!\w)|(Mệnh)(?=\s+ở\s+(?:{'|'.join(khop_la.CHI_VN)})(?!\w))")
+_DI_CUNG = re.compile(r"(?:[Ởở] )?(?:[Cc]hung|[Đđ]ồng cung|[Cc]ùng cung|[Đđ]i cùng|[Đđ]i với|[Đđ]ứng cùng)(?:\s+(?:với|sao|cung))*\s+([^.;:]*)")
+
+
+def sao_o(la: dict, o: int) -> set[str]:
+    """Tên Việt của mọi sao đứng ở cung có số thứ tự `o`."""
+    return {vi_star(k) for k, v in [*la["vi_tri"].items(), *(la.get("sao_nho") or {}).items()] if v == o}
+
+
+_MA_SAO = {**{ten: ma for ma, ten in khop_la.TEN_VN.items()}, **khop_la._SAO_NHO}
+_MOI_SAO = re.compile(rf"(?<!\w)(?:{'|'.join(sorted(_MA_SAO, key=len, reverse=True))})(?!\w)")
+
+
+def _thieu_dieu_kien(cau: str, la: dict, sao: str | None, o: int, van: bool) -> bool:
+    """Câu nhắc sao khác (kể cả "Hóa Kỵ") mà cả bốn cung liên quan (cung này, cung đối diện, hai cung hợp) đều không có sao nào trong số ấy."""
+    bon = {(o + d) % 12 for d in (0, 4, 6, 8)}
+    cho = {**(la.get("sao_nho") or {}), **la["vi_tri"]}
+    if " + " in cau and any(cho.get(_MA_SAO[x]) not in bon for x in _MOI_SAO.findall(cau)):      # "A + B + C": phải đủ bộ
+        return True
+    khac = {_MA_SAO[x] for x in _MOI_SAO.findall(cau)} - {_MA_SAO.get(sao or "")}
+    if van:                                       # tầng vận có sao đổi tính riêng, nguồn đã ghi thành dòng riêng
+        khac = {m for m in khac if m == "hoa_tinh" or not m.startswith("hoa_")}
+    return bool(khac) and not any(cho.get(m) in bon for m in khac)
+
+
+def sai_gioi(cau: str, la: dict) -> bool:
+    """Câu nói riêng về "nam mệnh" hay "nữ mệnh" mà người này thuộc giới kia. Bộ đối chiếu bỏ sót khi câu còn nhắc "vợ" hay "chồng"."""
+    m = re.match(r"\W*(?:[Nn]gười |[Ss]ố )?([Nn]am(?! [ĐđPp])|[Nn]ữ|[Pp]hụ nữ|[Đđ]àn ông|[Đđ]àn bà)(?: mệnh| số| mạng)?\s", cau)
+    noi = {"M" if x in ("nam mệnh", "mệnh nam", "số nam") else "F" for x in re.findall(r"nam mệnh|mệnh nam|số nam|nữ mệnh|mệnh nữ|số nữ", cau.lower())}
+    if m:
+        noi = {"M" if m.group(1).lower() in ("nam", "đàn ông") else "F"}
+    return len(noi) == 1 and la.get("gioi") in ("M", "F") and la["gioi"] not in noi
+
+
+def cau_hop(cau: str, la: dict, *, cung: str, o: int, sao: str | None = None, van: bool = False) -> bool:
+    """Câu này có dùng được khi viết về `cung` của lá này không. Chặt hơn `khop_la.khop`: máy viết không tự biết điều kiện nào chưa đạt.
+
+    van=True: đang đọc một tầng vận, nên câu nói theo vận cũng nhận.
+    """
+    if not cau.strip() or any(r.search(cau) for r in (cau_sach._NANG, NANG_LOI, _LOI_NGUOI_DICH)):
+        return False
+    if sai_gioi(cau, la) or any((a or b) != cung for a, b in _CUNG_NEU.findall(cau)):
+        return False
+    o_day = sao_o(la, o)
+    if any(s not in o_day for m in _DI_CUNG.finditer(cau) for s in cau_sach._SAO_CHINH.findall(re.split(r"\bthì\b", m.group(1))[0])):
+        return False
+    gan = o_day | sao_o(la, (o + 6) % 12)                  # cả bộ sao câu nêu phải đứng ở cung này hoặc cung đối diện
+    for m in cau_sach._NHOM_SAO.finditer(cau):
+        nhom = set(cau_sach._SAO_CHINH.findall(m.group(0)))
+        if not (nhom & gan if re.search(r"hay|hoặc", m.group(0)) else nhom <= gan):
+            return False
+    if _thieu_dieu_kien(cau, la, sao, o, van):
+        return False
+    ma = {vi_star(k): k for k in la["vi_tri"]}.get(sao or "")
+    muc = khop_la.khop(khop_la.doc_cau(cau), la, sao_chinh=ma, chi_goc=None if ma else o)[0]
+    return muc == khop_la.KHOP or (van and muc == khop_la.TUY_VAN)
+
+
+def loc_y(y: str, la: dict, **kw) -> str:
+    """Một ý gồm nhiều câu: giữ những câu dùng được. Bỏ ngoặc ghi phái ở đầu."""
+    y = re.sub(r"^[\s.]*(?:\([^()]{0,60}\)|→|\w\))?\s*", "", y or "")
+    giu = " ".join(c.strip() for c in cau_sach._tach_cau(y) if cau_hop(c, la, **kw))
+    return giu if len(giu) >= 40 else ""
+
+
+def chu_cua_sao(sao: list[str], cung_ma: str | None = None) -> list[str]:
+    """Chữ sách gốc đặt cho từng sao chính, và những điều dẫn được từ chữ ấy ở cung này (ADR-0020). Nền chung cho cung ít câu sách."""
+    ra = []
+    for ten in sao:
+        s = goc_khi.bang().get(goc_khi._MA.get(ten, ""))
+        if not s:
+            continue
+        if cung_ma == "tat_ach" and not any(d["cung"] == cung_ma for d in s["dan"]):
+            continue                              # tính nết của sao không nói gì về thân thể
+        y = [d["y"] for d in s["dan"] if d["cung"] == cung_ma]
+        ra.append(f"- {ten}: chất của sao là {s['nghia']}." + (f" Ở cung này thường thấy: {'; '.join(y)}." if y else ""))
+    return ra
+
+
+def bo_hoa_la(van: str, nguon: str) -> str:
+    """Bỏ câu gán bốn Hóa sai: "Thái Dương hóa Lộc" chỉ giữ khi dữ liệu có một dòng ghi đúng sao ấy với đúng Hóa ấy.
+
+    Máy viết hay lấy Hóa của năm sinh gán cho năm đang xem (bài thử 23/12: "Năm Bính Ngọ… Thái Dương hóa Lộc", đúng là Thiên Đồng).
+    """
+    dong = [d.lower() for d in nguon.split("\n")]
+
+    def co(sao: str, hoa: str) -> bool:
+        h = re.compile(rf"(?<!\w){'k[ỵị]' if hoa.lower().startswith('k') and hoa.lower() != 'khoa' else re.escape(hoa.lower())}(?!\w)")
+        return any(sao.lower() in d and h.search(d) for d in dong)
+    ra = []
+    for d in van.split("\n"):
+        giu = "".join(c for c in cau_sach._tach_cau(d) if all(co(m.group(1), m.group(2)) for m in cau_sach._SAO_HOA.finditer(c)))
+        if giu.strip() or not d.strip():
+            ra.append(giu.strip())
+    return "\n".join(ra)
+
+
+def _bot_lap(van: str) -> str:
+    """Mỗi cung chỉ giải nghĩa trong ngoặc ở lần nhắc đầu."""
+    da: set[str] = set()
+
+    def thay(m: re.Match) -> str:
+        if m.group(1) in da:
+            return m.group(1)
+        da.add(m.group(1))
+        return m.group(0)
+    return re.sub(rf"((?:[Cc]ung )?(?:{'|'.join(cau_sach.NGHIA_CUNG)})) \([^()\n]{{2,80}}\)", lambda m: thay(m), van)
+
+
+def loc(van: str, nguon: str) -> str:
+    """Lưới chặn sau khi viết. Lọc xong không còn chữ nào thì trả rỗng để nơi gọi báo lỗi và hoàn xu."""
+    van = bo_muc_noi_bo(van)
+    van = re.sub(r"^\s*#{1,6}\s+.*$", "", van, flags=re.M)
+    van = "\n".join("".join(c for c in cau_sach._tach_cau(d) if "\ufffd" not in c).strip() for d in van.split("\n"))   # chữ vỡ mã
+    van = re.sub(r"([Dd])ữ liệu (?:cũng |còn )?(?:lưu ý|cho biết|cho thấy|ghi|nói|nhắc)(?: rằng| là)?", lambda m: "Sách ghi" if m.group(1) == "D" else "sách ghi", van)
+    van = _bot_lap(cau_sach._dung_nghia_cung(bo_hoa_la(cau_sach.loc_bai(van, nguon), nguon)))
+    return re.sub(r"\n{3,}", "\n\n", van).strip()
+
+
+def viet(nguon: str, de_bai: str, *, them_luat: str = "", max_tokens: int = 2500, temperature: float = 0.6) -> str:
+    """Một bài văn xuôi viết từ `nguon`. Mọi nhà cung cấp hỏng thì ném ProviderError (không bao giờ trả bài mẫu)."""
+    r = goi_chuoi([{"role": "system", "content": LUAT + (f"\n\n{them_luat}" if them_luat else "")},
+                   {"role": "user", "content": f"=== DỮ LIỆU ===\n{nguon}\n\n=== VIỆC CẦN VIẾT ===\n{de_bai}"}],
+                  temperature=temperature, max_tokens=max_tokens)
+    return loc(r.content, nguon)

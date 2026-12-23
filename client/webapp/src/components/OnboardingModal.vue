@@ -56,7 +56,7 @@ async function submit() {
     // Notify user that auto-pipeline started in background
     if (r?.auto_pipeline_started) {
       // Stay open with success banner for ~3s so user reads the message
-      autoPipelineMsg.value = "⏳ Đang phân tích lá số của bạn bằng DeepSeek (~30s)...";
+      autoPipelineMsg.value = "✅ Đã lưu hồ sơ. Lá số của bạn đã sẵn sàng.";
       setTimeout(() => { autoPipelineMsg.value = ""; }, 3500);
     }
   } catch (e) {
