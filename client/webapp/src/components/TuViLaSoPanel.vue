@@ -20,6 +20,8 @@ import { isAuthenticated } from "../stores/authStore.js";
 import PhuThaiViModal from "./PhuThaiViModal.vue";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import ChuDePanel from "./ChuDePanel.vue";
+import TuHoaPhaiChon from "./TuHoaPhaiChon.vue";
+import { kemTuHoaPhai, nhanLuaChon } from "../composables/useTuHoaPhai.js";
 // 6 panel con chỉ hiện sau khi bấm (v-if mặc định false) → tải riêng khi mở,
 // để tab Lá số nhẹ hơn. PhuThaiViModal + ChuDePanel luôn dựng nên giữ import tĩnh.
 const CachCucPanel = lazyPanel(() => import("./CachCucPanel.vue"));
@@ -93,6 +95,7 @@ const BRANCH_TO_GRID = {
 };
 
 const HOA_LABEL = { "Lộc": "L", "Quyền": "Q", "Khoa": "K", "Kỵ": "K" };
+const HOA_TAT = { "Lộc": "L", "Quyền": "Q", "Khoa": "Kh", "Kỵ": "Kỵ" };   // Khoa và Kỵ cùng chữ đầu
 const HOA_COLOR = Object.freeze({
   "Lộc":  "#5ab07a",
   "Quyền": "#e8c95a",
@@ -414,7 +417,8 @@ onMounted(async () => {
   }
 });
 
-async function castChart() {
+// tuyChon.luu === false: vẽ lại vì đổi phái Tứ Hóa, không ghi thêm một lượt xem.
+async function castChart(tuyChon) {
   if (!inputBirth.value) {
     errorMsg.value = "Chưa có ngày giờ sinh — thêm/chọn hồ sơ ở tab Hồ sơ.";
     return;
@@ -422,19 +426,20 @@ async function castChart() {
   loading.value = true;
   errorMsg.value = "";
   try {
-    const payload = {
+    const payload = kemTuHoaPhai({
       birth_datetime_local: inputBirth.value,
       timezone: inputTimezone.value,
       gender: inputGender.value,
       include_interpretation: true,
       target_year: inputTargetYear.value || null,
-    };
+    });
     const resp = await fetch("/api/tu-vi/cast", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     }).then((r) => r.json());
     data.value = resp.la_so;
+    nhanLuaChon(resp.tu_hoa_lua_chon);
     interpretation.value = resp.interpretation || null;
     luuTru.value = resp.luu_tru_year || null;
     thanCu.value = resp.than_cu || null;
@@ -449,7 +454,7 @@ async function castChart() {
     peekPheMenhSau();      // đã mua luận sâu rồi → TỰ HIỆN, khỏi bấm, khỏi lo mất tiền
 
     // Auto-save to user_castings (silent — only if logged in)
-    if (isAuthenticated.value && resp.la_so) {
+    if (isAuthenticated.value && resp.la_so && tuyChon?.luu !== false) {
       const verdict = resp.la_so.menh_branch
         ? `Mệnh ${resp.la_so.menh_branch} · ${resp.la_so.cuc_name || ""} · ${resp.la_so.menh_chu || ""}`
         : "";
@@ -1022,7 +1027,7 @@ const grid = computed(() => {
                     :title="s.ds.label">{{ s.ds.abbrev }}</span>
                   <span v-if="s.hoa" class="hoa-badge"
                     :style="{ background: HOA_COLOR[s.hoa] + '33', color: HOA_COLOR[s.hoa], borderColor: HOA_COLOR[s.hoa] }">
-                    {{ s.hoa[0] }}
+                    {{ HOA_TAT[s.hoa] }}
                   </span>
                 </li>
               </ul>
@@ -1042,7 +1047,7 @@ const grid = computed(() => {
                   {{ s.name }}
                   <span v-if="s.hoa" class="hoa-badge"
                     :style="{ background: HOA_COLOR[s.hoa] + '33', color: HOA_COLOR[s.hoa] }">
-                    {{ s.hoa[0] }}
+                    {{ HOA_TAT[s.hoa] }}
                   </span>
                 </li>
               </ul>
@@ -1208,6 +1213,8 @@ const grid = computed(() => {
           </div>
         </template>
       </div>
+
+      <TuHoaPhaiChon :disabled="loading" @doi="castChart({ luu: false })" />
 
       <!-- ── Đại Vận strip ────────────────────────────────────── -->
       <h4 class="section-h">Đại Vận — chu kỳ 10 năm</h4>

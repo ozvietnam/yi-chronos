@@ -128,6 +128,7 @@ class TuViVanHanRequest(BaseModel):
     day: Optional[int] = None           # luu_nhat (ngày dương lịch)
     tuan: Optional[int] = None          # tuan (1 thượng · 2 trung · 3 hạ)
     want_llm: bool = True               # có sinh narrative grounded không
+    tu_hoa_phai: Optional[str] = None   # bảng Tứ Hóa theo phái; bỏ trống = mặc định
     # life_arc (bức tranh cuộc đời thăng trầm — đường cong KHÍ tất định)
     tu_nam: Optional[int] = None        # life_arc từ năm
     den_nam: Optional[int] = None       # life_arc đến năm
@@ -147,7 +148,8 @@ def tu_vi_van_han(request: TuViVanHanRequest, caller: dict = Depends(require_cal
     # ⚠️ Iron #9: bản đồ KHÍ động↔tĩnh để SOI TÂM, KHÔNG bói giàu-nghèo/thắng-thua.
     if request.tang == "life_arc":
         person = {"birth_datetime_local": request.birth_datetime_local,
-                  "gender": request.gender, "timezone": request.timezone}
+                  "gender": request.gender, "timezone": request.timezone,
+                  "tu_hoa_phai": request.tu_hoa_phai}
         try:
             arc = vh.life_arc(person, request.tu_nam or 2026,
                               request.den_nam or (request.tu_nam or 2026) + 4,
@@ -161,7 +163,8 @@ def tu_vi_van_han(request: TuViVanHanRequest, caller: dict = Depends(require_cal
         from engine.tu_vi.from_birth import cast_la_so_from_birth
         try:
             la_so = cast_la_so_from_birth(birth_datetime_local=request.birth_datetime_local,
-                                          gender=request.gender)
+                                          gender=request.gender,
+                                          tu_hoa_phai=request.tu_hoa_phai)
             if request.tang == "dai_van_overview":
                 return {"status": "ok", **vh.dai_van_overview(la_so)}
             if request.tang == "luu_nguyet_overview":
@@ -179,7 +182,8 @@ def tu_vi_van_han(request: TuViVanHanRequest, caller: dict = Depends(require_cal
     if request.want_llm:
         rate_limit_caller(caller, bucket="tuvi_llm", limit=30, window_sec=3600)
     person = {"birth_datetime_local": request.birth_datetime_local,
-              "gender": request.gender, "timezone": request.timezone}
+              "gender": request.gender, "timezone": request.timezone,
+              "tu_hoa_phai": request.tu_hoa_phai}
     try:
         out = vh.van_han_luan(person, request.tang, want_llm=request.want_llm, **kw)
     except (ValueError, KeyError) as e:
@@ -313,6 +317,12 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
     - Convenient (birth_datetime_local — auto-converts via core.chronos)
     """
     from engine.tu_vi import cast_la_so
+    from engine.tu_vi.tu_hoa_phai import chuan_phai, lua_chon
+
+    try:
+        tu_hoa_phai = chuan_phai(request.tu_hoa_phai)
+    except ValueError as e:
+        return {"status": "error", "reason": str(e)}
 
     # Resolve inputs.
     if request.birth_datetime_local:
@@ -369,6 +379,7 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
         year_stem=year_stem,
         year_branch=year_branch,
         gender=request.gender,
+        tu_hoa_phai=tu_hoa_phai,
     )
 
     # Optional layers.
@@ -384,6 +395,8 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
             "gender": request.gender,
         },
         "la_so": result,
+        # Các phái chép Tứ Hóa của can năm sinh thế nào, đang theo phái nào (màn hình cho chọn).
+        "tu_hoa_lua_chon": lua_chon(year_stem, tu_hoa_phai),
     }
 
     if request.include_interpretation:

@@ -47,6 +47,13 @@
 - **Chờ CEO:** cuốn nào tách ý / thêm vào danh mục; bản quét khác cho hai cuốn xấu;
   vẽ lại hình sách nào kế tiếp.
 
+## 2026-12-23: chọn bảng Tứ Hóa theo phái — ADR-0014 (chờ gộp)
+- CEO cho làm theo gợi ý trong báo cáo sáng 23/12. Nhánh `feat/tu-vi-tu-hoa-theo-phai`, tách từ `main` = `feaad1c3`.
+- `engine/tu_vi/tu_hoa_phai.py` (năm bảng, nguồn từng ô) → `cast_la_so(tu_hoa_phai=…)` → `/cast`, `/van-han` → ô chọn
+  `TuHoaPhaiChon.vue` dưới địa bàn. Không chọn thì đầu ra không đổi khóa nào.
+- Chưa theo phái: `/3-layer`, chân dung, đọc sâu, hỏi đáp (màn hình có nói rõ).
+- Không trùng tệp mã nào với PR #94 của phiên Tử Vi; đã báo qua hộp thư dự án.
+
 ## Phiên 2026-12-23 (đợt 5): bộ lọc câu sách và nhàn cung
 - PR #92 đã gộp (`main` = `db876688`). Nhánh `feat/tu-vi-dot-5`: xem ADR-0010, bổ sung đợt 5.
 - Cách đo dùng lại được: chạy `render_from_birth` trên 61 lá ở bản cũ và bản mới, so mã ý từng lá. Nhờ vậy bắt được "Mẹo

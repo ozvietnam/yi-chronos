@@ -6,6 +6,7 @@
  */
 import { ref, onMounted, computed, watch } from "vue";
 import { tuviPersonKey, tuviPersonBirth, tuviPersonGender, tuviPersonName } from "../stores/tuviPersonStore.js";
+import { kemTuHoaPhai, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
 
 const viewMode = ref("year");      // 'year' | 'month'
 const activeYear = ref(2026);
@@ -35,7 +36,7 @@ const MUC_LABEL = {
 };
 
 function reqBase() {
-  return { birth_datetime_local: tuviPersonBirth.value, gender: tuviPersonGender.value || "nam" };
+  return kemTuHoaPhai({ birth_datetime_local: tuviPersonBirth.value, gender: tuviPersonGender.value || "nam" });
 }
 async function vanHan(payload) {
   const r = await fetch("/api/tu-vi/van-han", {
@@ -106,6 +107,7 @@ onMounted(init);
     </header>
 
     <p v-if="error" class="ln-error">{{ error }}</p>
+    <p v-if="tenPhaiDangChon">Tứ Hóa theo bảng: <b>{{ tenPhaiDangChon }}</b></p>
 
     <!-- Đẩu Quân banner (tất định) -->
     <div v-if="dauQuanData" class="dq-banner">

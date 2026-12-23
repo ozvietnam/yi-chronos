@@ -22,7 +22,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Optional
 
-from engine.tu_vi.an_sao import BRANCHES_TVI, TU_HOA_TABLE
+from engine.tu_vi.an_sao import BRANCHES_TVI
+from engine.tu_vi.tu_hoa_phai import bang_tu_hoa
 
 _WIKI_DB = "data/yi_wiki/wiki.sqlite3"
 
@@ -230,7 +231,7 @@ def _hoa_lit(hoa_stem: str, la_so: dict) -> list[dict]:
     star_to_branch.update({s: idx for s, idx in la_so.get("phu_tinh", {}).items()})
     branch_to_palace = {p["branch_index"]: p["name"] for p in la_so.get("palaces", [])}
     out: list[dict] = []
-    for hoa, star in TU_HOA_TABLE.get(hoa_stem, {}).items():
+    for hoa, star in bang_tu_hoa(la_so.get("tu_hoa_phai")).get(hoa_stem, {}).items():
         bi = star_to_branch.get(star)
         palace = branch_to_palace.get(bi) if bi is not None else None
         out.append({
@@ -358,12 +359,13 @@ def phi_hoa(la_so: dict, layer_cans: list, *, with_rules: bool = True) -> dict:
     """
     def _rules(*a, **k):
         return _tu_hoa_rules(*a, **k) if with_rules else []
+    bang = bang_tu_hoa(la_so.get("tu_hoa_phai"))    # cùng bảng với lá số
     sb = _star_branch_map(la_so)
     bi_pal = {p["branch_index"]: p["name"] for p in la_so.get("palaces", [])}
     # sao → [(tầng, hóa)]
     hits: dict = {}
     for tang, can in layer_cans:
-        for hoa, star in TU_HOA_TABLE.get(can, {}).items():
+        for hoa, star in bang.get(can, {}).items():
             if star in sb:
                 hits.setdefault(star, []).append({"tang": tang, "hoa": hoa})
     trung_phung = []
@@ -397,7 +399,7 @@ def phi_hoa(la_so: dict, layer_cans: list, *, with_rules: bool = True) -> dict:
     tu_hoa = []
     for p in la_so.get("palaces", []):
         can, bi = p.get("can"), p["branch_index"]
-        for hoa, star in TU_HOA_TABLE.get(can, {}).items():
+        for hoa, star in bang.get(can, {}).items():
             if sb.get(star) == bi:                          # sao ngồi ngay cung có can hóa nó
                 tu_hoa.append({
                     "cung": p["name"], "sao": star, "hoa": hoa,
@@ -1046,7 +1048,8 @@ def life_arc(person: dict, tu_nam: int, den_nam: int, buoc: str = "thang") -> di
     from engine.tu_vi.from_birth import cast_la_so_from_birth
     birth = person["birth_datetime_local"]
     gender = person.get("gender") or "nam"
-    la_so = cast_la_so_from_birth(birth_datetime_local=birth, gender=gender)
+    la_so = cast_la_so_from_birth(birth_datetime_local=birth, gender=gender,
+                                  tu_hoa_phai=person.get("tu_hoa_phai"))
 
     diem: list[dict] = []
     if buoc == "dai_van":
@@ -1087,7 +1090,8 @@ def van_han_luan(person: dict, tang: str, *, want_llm: bool = True, **kw) -> dic
     from engine.tu_vi.from_birth import cast_la_so_from_birth
     birth = person["birth_datetime_local"]
     gender = person.get("gender") or "nam"
-    la_so = cast_la_so_from_birth(birth_datetime_local=birth, gender=gender)
+    la_so = cast_la_so_from_birth(birth_datetime_local=birth, gender=gender,
+                                  tu_hoa_phai=person.get("tu_hoa_phai"))
     blk = build_block(la_so, tang, **kw)
     if not blk.get("available"):
         return {"available": False}
