@@ -11,14 +11,19 @@
   sách có số trang, khớp lá mới hiện, kèm tỉ lệ. [Báo cáo](design/RA-SOAT-TU-TRU-2026-12-24.md).
 - **Đợt hai, cùng nhánh, cùng PR #121:** khối Hà Lạc lập quẻ theo sách Xuân Cang (sáu chỗ lệch đã sửa; quẻ Tiên thiên đổi ở 35% số lá,
   tuổi đại vận đổi ở 99%); gỡ khỏi trang "mệnh hợp cách", "thời quẻ", "luận giải sâu", "Soi 4 Sách"; mục Lục thân mới với 36 câu sách.
+- **Đợt ba, cùng PR #121:** lá số có nạp âm, thai nguyên, cung mệnh (`engine/bat_tu/lay_cung.py`); chương 13 vào sổ; bảy cổng luận lập
+  lá bằng `_lap_la_bat_tu`, tuổi không còn tính ở cổng; vận năm, vận tháng Hà Lạc (`engine/ha_lac/van_nam.py`); chỗ sách khác nói khác
+  (`engine/bat_tu/di_biet_sach.py`). Cổng 214 tệp, 3.723 test; giao diện 224 test.
 - **Chờ CEO:** duyệt gộp; quyết tám loại câu để ngoài sổ và ba việc của Hà Lạc, "Soi 4 Sách" (báo cáo, mục 6). Chưa đưa lên máy chủ.
+- **Khi cần mở ảnh trang sách:** bản quét ở `thư viện sách/bát tự/` của thư mục chính; `pdftoppm -r 100 -f <trang> -l <trang> -png`. Số
+  trang PDF trùng số trang in ở cả hai cuốn (Thiệu Vĩ Hoa, Xuân Cang).
 - **Khi đụng Hà Lạc:** phép nào cũng có trang sách ghi ngay trong hàm; mười một cấu trúc mẫu ở `tests/test_ha_lac_theo_sach.py`. Bảng trong
   bản chữ máy đọc có thể lộn cột (bảng 13): mở ảnh trang. Tuổi thì gọi `tuoi_ha_lac`, đừng tự trừ năm.
 - **Khi thêm một câu sách Tứ Trụ:** thêm dòng vào `engine/bat_tu/so_doi_song.py` (câu nguyên văn, trang, điều kiện, lời "vì sao khớp"),
   rồi chạy `scripts/do_ty_le_so_doi_song.py` và `scripts/xuat_mau_giao_dien_bat_tu.py`; không thì cổng đỏ.
 - **Khi đọc câu sách thành điều kiện:** tìm lá ví dụ sách tự luận cho câu ấy và chép thành test (`VI_DU_SACH`). Quy ước "đóng ở ngày",
   "gặp" đã chọn theo ví dụ sách, ghi ở `so_doi_song.QUY_UOC`.
-- **Việc kế của Tứ Trụ:** chương 13 và mười chương còn lại; đối chiếu các sách Tứ Trụ khác trong thư viện; Hà Lạc: vận năm, vận tháng, lời hào.
+- **Việc kế của Tứ Trụ:** mười chương còn lại; đối chiếu phần lời luận của các sách khác; trang hỏi nơi sinh; Hà Lạc: lời hào đã soát, vận ngày.
 
 ## Phiên 2026-12-23 (đêm, sau cùng): dựng lại "Tìm lại giờ sinh" — ADR-0033
 - **CEO:** "nghiên cứu làm kỹ cho anh tính năng tìm lại giờ sinh trong hệ thống em nhé."

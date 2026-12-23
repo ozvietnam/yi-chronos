@@ -55,5 +55,18 @@ Test cũ vẫn xanh vì chúng so máy với chính máy.
 13. **Lục thân có sổ**: 36 câu của chương 12, 14, 16. Thêm ba loại câu để ngoài sổ: người thân sống chết, sinh trai hay gái,
     cha mẹ tái hôn. Quyết định 8 ở trên ("chỉ kê, không luận") nay chỉ còn đúng với chương 13.
 
+## Bổ sung 24/12/2026 (đợt ba): lấy cung, tổ nghiệp, vận năm, đối chiếu sách
+14. **Nạp âm, thai nguyên, cung mệnh** vào lá số (`engine/bat_tu/lay_cung.py`), theo tr. 260–264, 290–292. Bảng nào bản chữ
+    máy đọc lộn cột thì chép từ ảnh trang.
+15. **Chương 13 vào sổ** (16 câu). Quyết định 8 hết hiệu lực: bốn chương lục thân đều có sổ.
+16. **Câu tính được mà ví dụ của chính sách không cho biết chắc cách xét thì để lại**, ghi lý do ngay trong sổ
+    (câu «can năm đóng ở tử tuyệt, mộ», tr. 451).
+17. **Tuổi không tính ở cổng API.** Cổng dùng tuổi máy đại vận đã tính; lưu niên đếm «năm đang xét trừ năm sinh, theo trụ
+    năm» (tr. 652). Các cổng luận lập lá bằng một hàm chung với cổng lập lá.
+18. **Vận năm, vận tháng Hà Lạc** theo Xuân Cang tr. 41–46 (`engine/ha_lac/van_nam.py`); trang chỉ bày cấu trúc cho tới khi
+    có lời hào đã soát.
+19. **Chỗ sách khác nói khác thì bày cạnh, không thay bảng** (`engine/bat_tu/di_biet_sach.py`), đúng nếp ADR-0019. Sách chép
+    lại sách làm chuẩn không tính là nguồn độc lập.
+
 ## Việc để lại
 Xem báo cáo [RA-SOAT-TU-TRU-2026-12-24](../design/RA-SOAT-TU-TRU-2026-12-24.md), mục 6 và 7.

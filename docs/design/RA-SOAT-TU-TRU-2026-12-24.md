@@ -2,7 +2,7 @@
 
 CEO giao: *"rà soát sách vở, thư viện, làm thật kỹ kết quả trang tứ trụ giúp anh nhé."*
 
-Nhánh `fix/tu-tru-ra-soat-theo-sach`, mười lần lưu (commit); PR #121. Quyết định: [ADR-0037](../decisions/0037-tu-tru-chi-con-loi-sach-co-so-trang.md).
+Nhánh `fix/tu-tru-ra-soat-theo-sach`, mười sáu lần lưu (commit); PR #121. Quyết định: [ADR-0037](../decisions/0037-tu-tru-chi-con-loi-sach-co-so-trang.md).
 
 ## 1. Kết luận ngắn
 
@@ -14,7 +14,9 @@ Trước đợt này, trang Tứ Trụ tính sai một phần lá số và luậ
 - **Không còn điểm số, nhãn "thuận / thử thách"**, không còn chữ tiếng Anh, không còn lời xưng hô "anh".
 - **Khối Hà Lạc trên cùng trang lập quẻ đúng phép của sách** (đợt hai, mục 2b): trước đó hơn một phần ba số lá ra sai quẻ
   Tiên thiên, gần hết số lá ra sai tuổi các đại vận.
-- **Có mục Lục thân** với câu sách của ba chương cha mẹ, anh chị em, con cái (đợt hai, mục 2c).
+- **Có mục Lục thân** với câu sách của bốn chương cha mẹ, tổ nghiệp, anh chị em, con cái (mục 2c, 2d).
+- **Lá số có thêm nạp âm, thai nguyên, cung mệnh**; khối Hà Lạc có quẻ năm, quẻ tháng; chỗ sách khác nói khác được bày
+  cạnh kết quả của sách làm chuẩn (đợt ba, mục 2d).
 
 Sách làm chuẩn cho Tứ Trụ: Thiệu Vĩ Hoa, Trần Viên, «Dự đoán theo Tứ trụ» (Nguyễn Văn Mậu dịch, NXB Văn hoá Thông tin, tái bản lần 4),
 681 trang. Sách làm chuẩn cho Hà Lạc: Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người», 608 trang. Cả hai đã có bản chữ theo
@@ -93,6 +95,34 @@ Ba ví dụ có lá của chính sách đã chép thành test: "chính ấn lâm
 "tỉ kiếp, kình dương đều có" (tr. 461). Ba câu tr. 507 nói thương quan, thực thần làm khó đường con chỉ hiện cho nam, vì với nữ
 thì thực thương chính là sao con (tr. 502). Chương 13 (sản nghiệp ông cha, tr. 447–453) chưa chép.
 
+## 2d. Đợt ba: phần sách dạy mà máy chưa có
+
+| Phần | Làm gì | Kiểm bằng gì | Trang sách |
+|---|---|---|---|
+| Nạp âm | bảng sáu mươi hoa giáp chép từ **ảnh** trang (bản chữ máy đọc lộn cột), tên gọi giữ theo bản in | cả 60 ô cùng hành với bảng thứ hai trong mã; bốn ví dụ của sách | 260, 264 |
+| Thai nguyên | can tháng tiến một, chi tháng tiến ba | hai ví dụ của sách (tháng Canh Tý ra Tân Mão; tháng Canh Dần ra Tân Tỵ) | 290–291 |
+| Cung mệnh | Tý là tháng giêng đếm ngược; đặt giờ sinh, đếm thuận tới giờ Mão; can theo phép lấy tháng | ví dụ của sách (giờ Mùi, tháng 11 năm Tân Mùi ra Mậu Tuất) và phép đếm tay cả 144 cặp tháng, giờ | 291 |
+| Lời về hai cung | mười hai dòng «xu hướng» của cung mệnh và ba câu có điều kiện (kèm tỉ lệ 19–31%); bốn câu để lại có lý do | dò từng câu trên trang; bản in tr. 290 in lỗi «tưogn xung», sổ ghi «tương xung» | 290–292 |
+| Tổ nghiệp của ông cha (chương 13) | 16 câu vào sổ, hiện trong mục Lục thân, kèm câu mở chương của tác giả | bốn lá ví dụ của chương | 448–453 |
+| Cổng luận | bảy cổng lập lá bằng một hàm chung, nhận cả nơi sinh; bỏ phép «năm nay trừ năm sinh» ở cổng | lá sinh 12:55 ở Hà Nội ra cùng trụ giờ ở cả tám cổng; quy tắc «6, 54, 66 tuổi» trên mười năm sinh | 652 |
+| Vận năm Hà Lạc | mỗi đại vận có đủ quẻ năm (hào âm 6 năm, hào dương 9 năm, tuổi âm và tuổi dương khác nhau ở năm đầu) | ba hình làm sẵn của sách; quy tắc trên 64 quẻ × 6 hào × hai loại tuổi | Xuân Cang 41–44 |
+| Vận tháng Hà Lạc | sáu quẻ tháng của năm đang đi, theo quy tắc tác giả ghi là «dự thảo» | ví dụ của sách | Xuân Cang 45–46 |
+
+Một câu của chương 13 em để lại dù tính được: «Can năm đóng ở tử tuyệt, mộ … là tổ tiên suy bại» (tr. 451). Ví dụ 2 tr. 452
+xét can năm tại lệnh tháng; xét như thế thì lá ví dụ 4 tr. 449 cũng khớp, mà sách luận lá ấy «ông cha rất giàu».
+
+**Đối chiếu với sách Tứ Trụ khác trong thư viện.** Em so bảng tra của «Dự báo theo Tử Bình» (tr. 65, 95–106) và «Tự xem
+vận mệnh theo Tứ trụ» (tr. 65–69, 91–103 của bản in) với bảng máy đang dùng:
+
+- **Giống:** lộc, kình dương, văn xương, dịch mã, đào hoa, phép lấy thai nguyên, cung mệnh. Hai cuốn này chép lại nhiều đoạn
+  của Thiệu Vĩ Hoa (cùng ví dụ tháng Canh Tý năm Tân Mùi, cùng câu chữ), nên chỗ giống **không tính là nguồn độc lập**.
+  Có một cái lợi: chỗ bản in Thiệu Vĩ Hoa in «Thai nguyên thấy quý (nhâm)», cả hai cuốn kia ghi «quý nhân».
+- **Khác:** thiên ất quý nhân của can Canh. Thiệu Vĩ Hoa (tr. 294, theo «Uyên hải tử bình») xếp Canh cùng Tân ở Dần, Ngọ và
+  tự ghi «các sách nói khác nhau»; «Dự báo theo Tử Bình» (tr. 95, bảng tr. 106) xếp Canh cùng Giáp, Mậu ở Sửu, Mùi và chỉ
+  tra theo can ngày. Lá nào có can Canh ở năm hay ngày (chừng một phần năm số lá) thì trang bày cả hai bên, kèm kết quả
+  trên chính lá ấy. Trang vẫn tính theo sách làm chuẩn; máy không phân xử.
+- Hai bản «Trích Thiên Tủy» là dòng khác (không dùng thần sát), em chưa đối chiếu phần vượng suy, dụng thần của hai bản ấy.
+
 ## 3. Cách làm một câu sách thành một dòng trên trang
 
 1. Chép nguyên câu, ghi trang. Một kịch bản so từng câu với chữ của trang sách: 110 câu của năm mục đời sống và 11 câu
@@ -116,13 +146,15 @@ Vài quy ước phải chọn khi đọc sách, đều ghi trong mã (`so_doi_so
   Em cũng mở trang trong trình duyệt, cỡ máy tính và cỡ điện thoại, để nhìn bố cục.
 - **Hà Lạc:** mười một cấu trúc làm sẵn của sách, phép đếm nguyên đường viết lại độc lập rồi so trên cả 62 quẻ × 12 giờ, bảng 13,
   Luật Tam nguyên, hai lá lập trọn từ ngày giờ sinh; tỉ lệ ghi cạnh câu sách phải khớp số đo lại.
-- Cổng kiểm tra (bộ test bắt buộc xanh trước khi đưa lên máy chủ): 213 tệp, 3.706 test đạt. Test giao diện: 222 đạt.
+- Cổng kiểm tra (bộ test bắt buộc xanh trước khi đưa lên máy chủ): 214 tệp, 3.723 test đạt. Test giao diện: 224 đạt.
   Trong các lần chạy đợt hai có một lần bộ test sập giữa chừng ở một thư viện ngoài (lỗi bộ nhớ); chạy lại hai lần đều đạt,
   em không tái hiện được.
 
 ## 5. Chỗ bản in của sách tự lệch (đã ghi sổ, không sửa lặng lẽ)
 
 - Thần sát: 9 chỗ. Cách cục: 9 ô. Dụng thần: 5 chỗ. Phép chấm điểm: 2 lá ví dụ cộng lệch.
+- Hà Lạc, vận tháng: ví dụ tr. 45 lấy quẻ năm 1969 của chủ thể Hoàng Hoa Cúc là Đại Súc, hào chủ 2; hình tr. 43 của chính chủ
+  thể ấy (tuổi âm) ghi 1968 là Đại Súc, 1969 là Bí. Đại Súc ở năm 1969 là hình của người tuổi dương (tr. 44). Máy theo hình tr. 43.
 - Hôn nhân tr. 463: bản in ghi "**Kiếp tài** của nam là vợ". Các câu kế tiếp cùng trang và tr. 83 đều lấy **tài** làm vợ,
   nên nhiều khả năng là "Thê tài". Hai câu mở đầu bằng "Kiếp tài" vì vậy chưa đưa vào sổ. Trang có mục gập nói rõ chỗ này.
 
@@ -142,8 +174,8 @@ không tự bỏ hẳn; em để ngoài và xin ý kiến từng loại:
 | Sinh trai hay gái | «Can giờ vượng là sinh con trai, suy là sinh con gái» (tr. 503) | đoán trai gái |
 | Cha mẹ tái hôn | «Trong Tứ trụ đều có chính ấn và thiên ấn thì nhất định là có mẹ kế» (tr. 440) | chuyện riêng của cha mẹ, từ dấu hiệu rất nhiều lá cùng có |
 
-Em chưa đếm chắc được mỗi loại bao nhiêu câu. Con số chắc: các trang đọc ở đợt đầu có chừng 930 câu, sổ chép 95; ba chương
-lục thân sổ chép thêm 36. Phần lớn số câu
+Em chưa đếm chắc được mỗi loại bao nhiêu câu. Con số chắc: các trang đọc ở đợt đầu có chừng 930 câu, sổ chép 95; bốn chương
+lục thân sổ chép thêm 52. Phần lớn số câu
 không vào sổ là vì điều kiện không xét được bằng phép tính (ví dụ "vợ hiền", "tài gặp đất vượng" không rõ mốc).
 
 **Ba việc của khối Hà Lạc và "Soi 4 Sách" cần CEO quyết:**
@@ -157,22 +189,21 @@ không vào sổ là vì điều kiện không xét được bằng phép tính 
 
 ## 7. Chưa làm, nói rõ để khỏi tưởng đã xong
 
-- **Lục thân**: chương 13 (sản nghiệp ông cha, tr. 447–453) chưa chép. Ba chương đã chép mới lấy những câu xét được bằng
-  các phép sẵn có; câu cần phép mới (ví dụ "trụ năm gặp đất trường sinh, đế vượng, được lệnh tháng sinh") còn để lại.
-- **Hà Lạc**: phép tính vận năm, vận tháng (tr. 41–46) máy chưa có. Máy "tật ách Hà Lạc" (`engine/ha_lac/tat_ach.py`, dùng ở
-  mục sức khỏe khác trang này) chưa soát. Các phần con của "Soi 4 Sách" còn chạy trong ba máy sức khỏe, cũng chưa soát.
+- **Lục thân**: bốn chương đã chép mới lấy những câu xét được bằng các phép sẵn có; câu cần phép mới (ví dụ "trụ năm gặp
+  đất trường sinh, đế vượng, được lệnh tháng sinh") còn để lại.
+- **Hà Lạc**: quẻ năm, quẻ tháng đã có nhưng trang mới bày cấu trúc, chưa có lời quẻ, lời hào (mục 6). Phép tính vận ngày
+  (tr. 46) chưa dựng. Máy "tật ách Hà Lạc" (`engine/ha_lac/tat_ach.py`, dùng ở mục sức khỏe khác trang này) chưa soát. Các phần con của "Soi 4 Sách" còn chạy trong ba máy sức khỏe, cũng chưa soát.
 - **Thiết Bản** có dùng quẻ Tiên thiên, Hậu thiên của Hà Lạc cho hai phép lấy số; quẻ đổi thì số theo đó đổi. Phép Hà Lạc sách
   Xuân Cang dạy cũng là phép «Hà Lạc lý số» mà Thiết Bản dựa vào, nên em coi đây là sửa cho đúng; 15 test Thiết Bản chạy với kho
   dữ liệu thật vẫn đạt. Thiết Bản chưa đưa số ra cho khách.
 - **Ba cổng không còn nơi gọi** sau khi gỡ mục: `/api/bat-tu/luan-giai-soi-nhieu-sach`, `/api/ha-lac/luan-giai-sau`, hai cổng
   tra từ của "Soi 4 Sách". Em để nguyên, chờ quyết ở mục 6.
 - **Mục ẩn của bài luận** (cha mẹ, hoá giải, thông căn…): mã vẫn trả về nhưng trang không hiện, chưa có nguồn.
-- **Lá số chính chưa có** nạp âm, cung mệnh, thai nguyên (sách dạy ở tr. 290–292).
-- **Cổng `/api/bat-tu/luan-giai`** chưa nhận kinh độ nơi sinh và tính tuổi bằng "năm nay trừ năm sinh".
+- **Trang Tứ Trụ chưa hỏi nơi sinh**: các cổng đã nhận nơi sinh, nhưng trang chưa gửi, nên giờ sinh vẫn tính theo đồng hồ.
+  Việc này dính tới câu CEO còn để ngỏ ở ADR-0033 (có lùi giờ cho mọi lá 1943–1975 không).
 - **Mười chương còn lại của sách** (tính cách, công danh, tai hoạ, các ví dụ luận trọn lá) chưa chép thành sổ.
-- **Các sách Tứ Trụ khác trong thư viện** mới dùng một cuốn làm chuẩn. Có bản chữ nhưng chưa đối chiếu:
-  «Dự báo theo Tử Bình» (424 trang), «Tự xem vận mệnh theo Tứ trụ» (188 trang), hai bản «Trích Thiên Tủy» (119 và 202 trang).
-  Theo nếp "đồng dạng trước, dị biệt bổ sung" thì đây là bước kế: chỗ nào các sách cùng nói, chỗ nào nói khác.
+- **Các sách Tứ Trụ khác trong thư viện**: mới so các bảng tra của hai cuốn (mục 2d). Phần lời luận của «Dự báo theo Tử
+  Bình» (424 trang), «Tự xem vận mệnh theo Tứ trụ» (188 trang) và hai bản «Trích Thiên Tủy» (119 và 202 trang) chưa đối chiếu.
 - **Chưa đưa lên máy chủ.** Mọi thay đổi còn ở nhánh, chờ CEO duyệt gộp.
 
 ## 8. Tệp chính
