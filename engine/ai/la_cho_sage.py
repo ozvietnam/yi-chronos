@@ -201,7 +201,11 @@ def _ha_lac(chart: dict, cau_hoi: str) -> str:
         dong += [f"  > Lời hào (Kinh Dịch, bản Ngô Tất Tố): {hao[nd]}"] if hao.get(nd) else []
     if co_loi < 2:                                 # không có lời Kinh thì sage chỉ còn cách tự đặt
         return ""
-    tuoi = ((chart.get("bat_tu") or {}).get("dai_van") or {}).get("current_age")
+    if "nam_sinh" in h:                        # Hà Lạc đếm năm sinh là tuổi 1 («Tám chữ Hà Lạc», tr. 40, 43)
+        from engine.ha_lac.cast import tuoi_ha_lac
+        tuoi = tuoi_ha_lac(h)
+    else:
+        tuoi = ((chart.get("bat_tu") or {}).get("dai_van") or {}).get("current_age")
     chang = next((x for x in h.get("decade_trajectory") or [] if isinstance(tuoi, int) and x["age_start"] <= tuoi <= x["age_end"]), None)
     if chang:
         q = h["tien_thien_quai" if chang["hexagram"] == "tien" else "hau_thien_quai"]

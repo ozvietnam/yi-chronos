@@ -407,42 +407,37 @@ def _compose_life_domain_section(title: str, data: dict, sections_layout: list[t
 
 
 def _compose_ha_lac_section(ha_lac_luan: dict) -> str:
-    parts = ['<h2>VII. Bát Tự Hà Lạc (Học Năng 1974)</h2>']
+    parts = ['<h2>VII. Hà Lạc: hai quẻ và mười hai đại vận</h2>']
     parts.append(f'<div class="paradigm-note">{_safe_text(ha_lac_luan["paradigm_guard"])}</div>')
     parts.append(f'<p>{_render_md_bold(ha_lac_luan["overview"])}</p>')
 
     # 2 quẻ
     t = ha_lac_luan["tien_thien_luan"]
     h = ha_lac_luan["hau_thien_luan"]
-    parts.append('<table><tr><th>Vai trò</th><th>Quẻ</th><th>Thượng / Hạ</th><th>Nguyên Đường</th></tr>')
-    parts.append(f'<tr><td>Tiên Thiên (cốt mệnh)</td>'
+    parts.append('<table><tr><th>Quẻ</th><th>Tên quẻ</th><th>Quẻ trên / quẻ dưới</th><th>Nguyên đường</th></tr>')
+    parts.append(f'<tr><td>Tiên thiên (tiền vận)</td>'
                  f'<td><b>{_safe_text(t["name_vi"])}</b> (quẻ {t["king_wen"]})</td>'
                  f'<td>{_safe_text(t["upper_trigram"])} / {_safe_text(t["lower_trigram"])}</td>'
                  f'<td>hào {t["nguyen_duong_line"]}</td></tr>')
-    parts.append(f'<tr><td>Hậu Thiên (vận dụng)</td>'
+    parts.append(f'<tr><td>Hậu thiên (hậu vận)</td>'
                  f'<td><b>{_safe_text(h["name_vi"])}</b> (quẻ {h["king_wen"]})</td>'
                  f'<td>{_safe_text(h["upper_trigram"])} / {_safe_text(h["lower_trigram"])}</td>'
                  f'<td>hào {h["nguyen_duong_line"]}</td></tr>')
     parts.append('</table>')
 
-    # Comparison
-    parts.append(f'<h3>So sánh Tiên ↔ Hậu</h3>')
-    parts.append(f'<p><b>{_safe_text(ha_lac_luan["comparison"]["pattern"])}</b> — '
-                 f'{_safe_text(ha_lac_luan["comparison"]["narrative"])}</p>')
-
     # 12 hào
     tj = ha_lac_luan["trajectory_luan"]
-    parts.append(f'<h3>Quỹ Đạo 12 Hào</h3>')
+    parts.append(f'<h3>Mười hai đại vận</h3>')
     parts.append(f'<p>{_safe_text(tj["summary_narrative"])}</p>')
     if tj.get("current"):
         parts.append(f'<p>{_render_md_bold(tj["current_narrative"])}</p>')
-    parts.append('<table><tr><th>S</th><th>Hexagram</th><th>Hào</th><th>Tuổi</th><th>Phase</th></tr>')
+    parts.append('<table><tr><th>Chặng</th><th>Quẻ</th><th>Hào</th><th>Tuổi</th><th>Thứ tự</th></tr>')
     for s in tj["stages"]:
         marker = "★ " if s["is_current"] else ("● " if s["is_nguyen_duong"] else "")
         parts.append(
             f'<tr><td>{marker}{s["stage_index"]}</td>'
-            f'<td>{"Tiên" if s["hexagram"]=="tien" else "Hậu"}</td>'
-            f'<td>hào {s["line_position"]} ({s["polarity"]}, {s["years_span"]}n)</td>'
+            f'<td>{"Tiên thiên" if s["hexagram"]=="tien" else "Hậu thiên"}</td>'
+            f'<td>hào {s["line_position"]} ({"dương" if s["polarity"] == "yang" else "âm"}, {s["years_span"]} năm)</td>'
             f'<td>{s["age_start"]}-{s["age_end"]}</td>'
             f'<td>{_safe_text(s["phase_label"])}</td></tr>'
         )
@@ -496,7 +491,8 @@ def compose_bao_menh_html(
     suc_khoe = analyze_suc_khoe(state)
     ha_lac_state = cast_ha_lac(birth_datetime_local=birth_datetime_local,
                                 timezone=timezone, gender=gender)
-    ha_lac_luan = compose_ha_lac_luan_giai(ha_lac_state, current_age=current_age)
+    from engine.ha_lac import tuoi_ha_lac
+    ha_lac_luan = compose_ha_lac_luan_giai(ha_lac_state, current_age=tuoi_ha_lac(ha_lac_state))
 
     # Compose body
     body_parts = [
@@ -541,7 +537,7 @@ def compose_bao_menh_html(
         '<b>Nguồn</b>: ',
         'Thiệu Vĩ Hoa & Trần Viên — <i>Dự đoán theo Tứ trụ</i> (NXB Văn hóa Thông tin, '
         'dịch giả Nguyễn Văn Mậu, tái bản lần 4). ',
-        'Học Năng — <i>Bát Tự Hà Lạc Lược Khảo</i> (Saigon 1974). ',
+        'Xuân Cang — <i>Tám chữ Hà Lạc và quỹ đạo đời người</i>, tr. 29–40. ',
         f'<br>YI-CHRONOS lập ngày {datetime.now().strftime("%Y-%m-%d %H:%M")}',
         '</div>',
     ]

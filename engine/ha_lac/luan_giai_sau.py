@@ -128,9 +128,9 @@ def luan_giai_thoi_que_sau(
     ung_dung = (
         "## Cách đọc đồng dạng (Iron Rule #4+6)\n\n"
         "⚠️ Luận giải trên là **đọc đồng dạng cấu trúc khoảnh khắc sinh**, "
-        "KHÔNG phải predict tĩnh đời người. Anh sống thế nào, paradigm có thể chuyển. "
+        "KHÔNG phải predict tĩnh đời người. Sống thế nào thì đường đi đổi theo thế ấy. "
         "Quẻ phản chiếu cái gì lớn hơn trong vũ trụ — không phải vận mệnh cứng. "
-        "Anh là người ra quyết định cuối — quẻ chỉ giúp anh **nhìn rõ THỜI** mà anh đang ở.\n\n"
+        "Người trong cuộc là người quyết định; quẻ chỉ giúp **nhìn rõ thời** đang ở.\n\n"
         "Nếu cần luận giải SÂU hơn cho một tình huống cụ thể, gọi LLM với context "
         "tích lũy từ engine paradigm + Iron Rule cross-link."
     )
@@ -257,7 +257,7 @@ def _build_phuong_phap_section(cast_result: dict) -> str:
         "",
         "Đây là phương pháp Xuân Cang dùng đọc 7 chân dung nhà văn VN (Tản Đà, Tô Hoài, "
         "Nguyên Ngọc, Trần Đăng Khoa, Thu Huệ, Nguyễn Hiến Lê, Đoàn Thị Lam Luyến). "
-        "Anh có thể áp dụng cho lá số của mình hoặc người khác:",
+        "Có thể áp dụng cho lá số của mình hoặc của người khác:",
         "",
     ]
     for step in PHUONG_PHAP_7_BUOC:
@@ -286,45 +286,22 @@ def _build_phuong_phap_section(cast_result: dict) -> str:
     lines.append("")
     lines.append(
         f"Lá số anh: **Tiên Thiên {tt}** + **Hậu Thiên {ht}**, NĐ hào {nd}. "
-        f"Anh có thể tự kiểm tra phương pháp bằng cách:"
+        f"Có thể tự kiểm phương pháp bằng cách:"
     )
     lines.append(
         f"1. Cross-link tên anh, tên đất, nghề nghiệp với tượng quẻ {tt} + {ht}\n"
         f"2. Lấy 3-5 sự kiện đời cụ thể (xuất bản sách, biến cố, di chuyển) → tra quẻ năm tương ứng → "
         f"match với lời quẻ\n"
         f"3. Đếm quẻ lặp lại nhiều trong 72 quẻ năm cuộc đời → đặc tính nổi bật\n"
-        f"4. Hào chủ mệnh {nd} của Tiên Thiên = paradigm hành xử cốt — phải match cách anh sống thực"
+        f"4. Hào chủ mệnh {nd} của Tiên Thiên = paradigm hành xử cốt — đem so với cách sống thực"
     )
     return "\n".join(lines)
 
 
 def _synthesize_tien_hau(tt: str, ht: str) -> str:
-    """Synthesize THỂ-DỤNG paradigm — đặc biệt cho founder."""
-    tt_can = QUAI_ALIASES.get(tt, tt)
-    ht_can = QUAI_ALIASES.get(ht, ht)
-
-    # Đặc biệt founder
-    if tt_can == "Tiết" and ht_can == "Khảm":
-        return (
-            "## Tổng hợp THỂ - DỤNG (founder paradigm)\n\n"
-            "**Tiền Thiên TIẾT (Thể) + Hậu Thiên TẬP KHẢM (Dụng)** = paradigm 'TIẾT CHẾ + VƯỢT HIỂM'.\n\n"
-            "- **Thể tiết chế**: Anh được trời ban cấu trúc 'không thái quá, không bất cập'. "
-            "Học rộng, giữ chừng mực, không xa hoa, không nhồi ép. Như bờ đầm chứa nước vừa phải.\n"
-            "- **Dụng vượt hiểm**: Vận hành thực tế phải qua HAI LẦN HIỂM. Cần TÂM CHÍ THÀNH + "
-            "không sợ phù suy + có thể di chuyển nơi chốn nếu cần.\n"
-            "- **Mission Lexicon**: PBC đã chỉ — 'quẻ Tiết ở sau thời Hoán rất hay'. Sách cổ Đông phương "
-            "VN đang ở thời Hoán (tan rã) → Lexicon = TIẾT CHẾ ĐÚNG MỨC để khôi phục.\n"
-            "- **Hào 1 Tiết match**: 'Học rộng cổ kim, thấu lẽ thông biến, GIỮ CHỨC BÊN TRONG.' "
-            "Anh đang đúng paradigm này — đọc 24+ sách, Lexicon là internal asset.\n"
-            "- **Thiên Cơ Đật Sĩ về Tập Khảm**: 'Thích PHÙ SUY hơn PHÙ THỊNH. Tài trí, vị tha, can đảm, "
-            "dấn thân.' → Đúng cách anh build YI-Chronos: phù suy (sách cổ đang mất), không phù thịnh.\n\n"
-            "**Cross-link Iron Rule #7**: Bảo vệ thành quả tích lũy (PBC bình hào 6 Thái cảnh báo 'thành "
-            "sao khó, bại sao dễ'). Áp dụng cho project + cả Git workflow."
-        )
-
+    """Câu nối hai quẻ. Bản cũ có một đoạn viết tay cho riêng một lá (quẻ Tiết đi với quẻ Khảm), đã bỏ (ADR-0037)."""
     return (
-        f"## Tổng hợp THỂ - DỤNG\n\n"
-        f"**Tiền Thiên {tt}** (THỂ - bản chất tổng quát) **+ Hậu Thiên {ht}** (DỤNG - vận hành thực tế).\n\n"
-        f"Hai quẻ kết hợp tạo paradigm xuyên suốt đời người: Thể cho biết ANH LÀ AI, Dụng cho biết "
-        f"ANH VẬN HÀNH THẾ NÀO. Luận giải đầy đủ cho từng quẻ xem hai section trên."
+        f"## Tổng hợp Thể và Dụng\n\n"
+        f"**Tiên thiên {tt}** là phần gốc, ứng với nửa đời trước; **Hậu thiên {ht}** là phần vận hành, ứng với nửa đời sau. "
+        f"Lời của từng quẻ xem ở hai mục trên."
     )

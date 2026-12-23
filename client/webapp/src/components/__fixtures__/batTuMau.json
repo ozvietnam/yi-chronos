@@ -1,6 +1,606 @@
 {
  "ngay_sinh": "1990-03-15T08:20",
  "gioi": "nữ",
+ "ha_lac_state": {
+  "method_id": "bat_tu_ha_lac_v1",
+  "source_ref": "Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người», tr. 29–40: phép lập quẻ, nguyên đường, Hậu thiên, quẻ hỗ, Hóa công, Nguyên khí, đại vận. Sách này soạn theo Học Năng, «Bát Tự Hà Lạc Lược Khảo» (Sài Gòn, 1974).",
+  "birth_datetime_local": "1990-03-15T08:20",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "gender": "nữ",
+  "year_stem_polarity": "dương",
+  "hour_branch": "Thìn",
+  "number_pools": {
+   "odd_numbers": [
+    3,
+    7,
+    9,
+    3,
+    9,
+    3,
+    1,
+    5
+   ],
+   "even_numbers": [
+    2,
+    8,
+    8,
+    10
+   ],
+   "tien_raw": 40,
+   "dia_raw": 28,
+   "tien_reduced": 5,
+   "dia_reduced": 8
+  },
+  "nguyen": "Hạ nguyên",
+  "nam_sinh": 1990,
+  "tien_thien_quai": {
+   "king_wen_index": 41,
+   "name_vi": "Tổn",
+   "binary_top_down": "100011",
+   "upper_trigram": "Cấn",
+   "lower_trigram": "Đoài",
+   "tien_number_reduced": 5,
+   "dia_number_reduced": 8,
+   "upper_source": "dia",
+   "notes": [
+    "Mã số 5 không ứng với quẻ nào trong bảng, nên lấy quẻ theo Luật Tam nguyên: sinh vào Hạ nguyên, dương nữ, lấy quẻ Đoài (Xuân Cang, «Tám chữ Hà Lạc», tr. 32)."
+   ],
+   "nguyen_duong_line": 2
+  },
+  "hau_thien_quai": {
+   "king_wen_index": 62,
+   "name_vi": "Tiểu Quá",
+   "binary_top_down": "001100",
+   "upper_trigram": "Chấn",
+   "lower_trigram": "Cấn",
+   "tien_number_reduced": 5,
+   "dia_number_reduced": 8,
+   "upper_source": "derived_from_tien_thien",
+   "notes": [
+    "rationale: Hào nguyên đường Tiên thiên (hào 2) đổi âm dương rồi đi theo quẻ đơn của nó sang quẻ Hậu thiên, thành hào 5 (Xuân Cang, «Tám chữ Hà Lạc», tr. 36)."
+   ],
+   "nguyen_duong_line": 5
+  },
+  "ho_quai_tien": {
+   "source_quai": "Tổn",
+   "source_binary": "100011",
+   "noi_ho_trigram": "Chấn",
+   "ngoai_ho_trigram": "Khôn",
+   "ho_binary": "000001",
+   "ho_name_vi": "Phục",
+   "noi_ho_element": "mộc",
+   "ngoai_ho_element": "thổ",
+   "narrative": "Quẻ hỗ của Tổn: hào 2, 3, 4 làm quẻ nội là Chấn; hào 3, 4, 5 làm quẻ ngoại là Khôn; ghép lại là quẻ Phục. Sách: «Quẻ Hỗ là quẻ nằm sẵn trong lòng quẻ Tiên Thiên và Hậu Thiên, nó có vai trò hỗ trợ, làm cho các tín hiệu phong phú thêm, bổ trợ, làm sáng tỏ thêm về nhiều mặt trong dự đoán.» (tr. 36)"
+  },
+  "ho_quai_hau": {
+   "source_quai": "Tiểu Quá",
+   "source_binary": "001100",
+   "noi_ho_trigram": "Tốn",
+   "ngoai_ho_trigram": "Đoài",
+   "ho_binary": "011110",
+   "ho_name_vi": "Đại Quá",
+   "noi_ho_element": "mộc",
+   "ngoai_ho_element": "kim",
+   "narrative": "Quẻ hỗ của Tiểu Quá: hào 2, 3, 4 làm quẻ nội là Tốn; hào 3, 4, 5 làm quẻ ngoại là Đoài; ghép lại là quẻ Đại Quá. Sách: «Quẻ Hỗ là quẻ nằm sẵn trong lòng quẻ Tiên Thiên và Hậu Thiên, nó có vai trò hỗ trợ, làm cho các tín hiệu phong phú thêm, bổ trợ, làm sáng tỏ thêm về nhiều mặt trong dự đoán.» (tr. 36)"
+  },
+  "hoa_cong_nguyen_khi": {
+   "hoa_cong": {
+    "season": "dong",
+    "trigram": "Khảm",
+    "tuong": "Thủy",
+    "tiet_khi": "sinh sau Đông chí, trước Xuân phân",
+    "present": false,
+    "narrative": "Sinh sau Đông chí, trước Xuân phân: quẻ có Hóa công là Khảm (bảng 14, tr. 37). Cấu trúc không có quẻ Khảm: không có Hóa công."
+   },
+   "thien_nguyen_khi": {
+    "year_stem": "Canh",
+    "trigram": "Chấn",
+    "present": true,
+    "narrative": "Can năm Canh ứng quẻ Chấn (bảng 14 b, tr. 38). Cấu trúc có quẻ Chấn: có Thiên nguyên khí.",
+    "loi_sach": "Thiên Nguyên khí là nguyên khí của Trời, chủ về sang trọng.",
+    "trang": 38,
+    "ty_le": 59
+   },
+   "dia_nguyen_khi": {
+    "year_branch": "Ngọ",
+    "trigram": "Ly",
+    "present": false,
+    "narrative": "Chi năm Ngọ ứng quẻ Ly (bảng 14 b, tr. 38). Cấu trúc không có quẻ Ly: không có Địa nguyên khí."
+   },
+   "verdict": "Có Thiên nguyên khí",
+   "has_phu_quy_song_toan": false,
+   "ca_hai": {},
+   "paradigm_guard": "Đây là lời sách về tín hiệu của cấu trúc, không phải lời đoán giàu nghèo. Tỉ lệ ghi bên cạnh cho thấy rất nhiều lá cùng có tín hiệu ấy; chỉ chừng 8% số lá không có tín hiệu nào.",
+   "source": "Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người», tr. 37–38"
+  },
+  "menh_hop_cach": {
+   "score": 3,
+   "grade": "trung_binh",
+   "breakdown": {
+    "tc1_ten_que": {
+     "score": 0,
+     "reason": "Tên quẻ Tổn = trung tính"
+    },
+    "tc2_vi_tri_nd": {
+     "score": 1,
+     "reason": "NĐ hào 2 = đắc Trung (vị trí tốt nhất)"
+    },
+    "tc3_loi_hao_nd": {
+     "score": 0,
+     "reason": "Chưa có lời hào Tổn hào 2 trong seed (chưa đủ 384 hào) — không chấm, không bịa"
+    },
+    "tc4_nguyet_lenh": {
+     "score": 0,
+     "reason": "Tháng 2 Nguyệt Lệnh = Đại Tráng, quẻ Mệnh = Tổn"
+    },
+    "tc5_yem_tro": {
+     "score": 1,
+     "reason": "Có yểm trợ: NĐ hào 2 (dương) - hào Ứng 5 (âm) — rất tốt"
+    },
+    "tc6_so_am_duong": {
+     "score": 0,
+     "reason": "Mùa Đông cần Âm cao Dương thấp — Âm 28, Dương 40"
+    },
+    "tc7_hanh_menh": {
+     "score": 0,
+     "reason": "Thiếu nạp âm"
+    },
+    "tc8_dang_vi": {
+     "score": 1,
+     "reason": "Năm dương + NĐ dương = đồng cực (đáng vị)"
+    },
+    "tc9_can_nam": {
+     "score": 0,
+     "reason": "TODO: cross-ref TNK từ hoa_cong"
+    },
+    "tc10_quan_chung": {
+     "score": 0,
+     "reason": "Quẻ trung tính về quần chúng"
+    }
+   },
+   "verdict": "Đạt 3/10 — Đạt 3-4 tiêu chuẩn đã là quý",
+   "paradigm_guard": "⚠️ Mệnh Hợp Cách = đọc đồng dạng cấu trúc khoảnh khắc sinh, KHÔNG phải predict tĩnh đời người. Iron Rule #4+6."
+  },
+  "thoi_que": {
+   "tien_thien_thoi": {
+    "que": "Tổn",
+    "data": null,
+    "narrative": "**THỜI TỔNG (Tiên Thiên = THỂ)**: quẻ Tổn — TODO wiki citation"
+   },
+   "hau_thien_thoi": {
+    "que": "Tiểu Quá",
+    "data": {
+     "ban_chat": "Thời NHỎ QUÁ — Sấm (Chấn) trên + Núi (Cấn) dưới, sấm trên núi bị nghẹt thu hẹp",
+     "nen_the_nao": "Chỉ nên QUÁ trong việc NHỎ — quá cung kính, quá thương cảm, quá tiết kiệm. KHÔNG được quá việc lớn.",
+     "paradigm_keyword": "tieu_qua_chim_bay_thap",
+     "nguyet_lenh_thang": 2,
+     "tuong": "Trên Núi có Sấm, bị núi nghẹt. Chim bay nên xuống thấp, không nên bay cao.",
+     "key_paradigm_QUA_NHO_KHONG_QUA_LON": "**Lời Thoán Tiểu Quá**: 'Quá trong việc nhỏ hậu quả không tai hại. Quá trong việc lớn một ly đi một dặm — hậu quả nặng (chiến tranh, sụp đổ kinh tế).' Tả truyện: 'Quân tử hay KIÊNG SỢ ở việc nhỏ, mới không hoạn nạn lớn.' → Cross-link Iron Rule #7 (Git Safety): chú ý việc NHỎ (.gitignore, file cụ thể) — không để incident lớn.",
+     "key_rule_CHIM_BAY_THAP": "**Lời quẻ**: 'Đừng bay cao mà BAY THẤP, tốt lắm.' Ở thời âm thịnh hơn dương, tiểu nhân đắc thế hơn quân tử — phe quân tử chỉ nên THOÁI xuống thấp, không nên TIẾN lên cao. Hào 3 dương ở vị dương ham lên → mắc xấu. Hào 4 dương ở vị âm xuống thấp → tốt."
+    },
+    "narrative": "**THỜI ỨNG DỤNG (Hậu Thiên = DỤNG)**: Thời NHỎ QUÁ — Sấm (Chấn) trên + Núi (Cấn) dưới, sấm trên núi bị nghẹt thu hẹp"
+   },
+   "paradigm_guard": "⚠️ THỜI = đọc đồng dạng cấu trúc khoảnh khắc sinh, KHÔNG predict tĩnh đời người. Iron Rule #4+6 — anh sống thế nào, THỜI có thể chuyển.",
+   "source": "Xuân Cang p.65 — '64 quẻ Dịch là 64 Thời, 384 hào là 384 hoàn cảnh'"
+  },
+  "nien_menh_vs_que_TT": {
+   "can_chi_nam": "Canh Ngọ",
+   "nap_am": "Lộ Bàng Thổ",
+   "hanh_nien_menh": "Thổ",
+   "que_tien_thien": "Cấn",
+   "hanh_que": "Thổ",
+   "quan_he": "đồng_hành",
+   "grade": "đồng_hành",
+   "narrative": "RẤT TỐT — đồng hành, hợp nhau, tiền vận nhiều thuận lợi"
+  },
+  "dac_the": {
+   "can_chi_nam": "Canh Ngọ",
+   "nap_am": "Lộ Bàng Thổ",
+   "hanh_nien_menh": "Thổ",
+   "can_nam": "Canh",
+   "cung_lac_thu": 6,
+   "que_cung": "Càn",
+   "hanh_que_cung": "Kim",
+   "quan_he": "a_sinh_b",
+   "dac_the": false,
+   "grade": "không_đắc_thể_sinh_xuất",
+   "narrative": "KHÔNG ĐẮC THỂ — Niên Mệnh SINH XUẤT cho quẻ cung. Hao mệnh.",
+   "source": "Hoàng Tuấn — Lý Thuyết Tượng Số p70"
+  },
+  "decade_trajectory": [
+   {
+    "stage_index": 1,
+    "hexagram": "tien",
+    "line_position": 2,
+    "polarity": "yang",
+    "years_span": 9,
+    "age_start": 1,
+    "age_end": 9,
+    "is_nguyen_duong": true,
+    "label": "Tiên thiên hào 2 (hào dương, 9 năm) — Nguyên đường",
+    "loi_hao": null
+   },
+   {
+    "stage_index": 2,
+    "hexagram": "tien",
+    "line_position": 3,
+    "polarity": "yin",
+    "years_span": 6,
+    "age_start": 10,
+    "age_end": 15,
+    "is_nguyen_duong": false,
+    "label": "Tiên thiên hào 3 (hào âm, 6 năm)",
+    "loi_hao": null
+   },
+   {
+    "stage_index": 3,
+    "hexagram": "tien",
+    "line_position": 4,
+    "polarity": "yin",
+    "years_span": 6,
+    "age_start": 16,
+    "age_end": 21,
+    "is_nguyen_duong": false,
+    "label": "Tiên thiên hào 4 (hào âm, 6 năm)",
+    "loi_hao": null
+   },
+   {
+    "stage_index": 4,
+    "hexagram": "tien",
+    "line_position": 5,
+    "polarity": "yin",
+    "years_span": 6,
+    "age_start": 22,
+    "age_end": 27,
+    "is_nguyen_duong": false,
+    "label": "Tiên thiên hào 5 (hào âm, 6 năm)",
+    "loi_hao": null
+   },
+   {
+    "stage_index": 5,
+    "hexagram": "tien",
+    "line_position": 6,
+    "polarity": "yang",
+    "years_span": 9,
+    "age_start": 28,
+    "age_end": 36,
+    "is_nguyen_duong": false,
+    "label": "Tiên thiên hào 6 (hào dương, 9 năm)",
+    "loi_hao": null
+   },
+   {
+    "stage_index": 6,
+    "hexagram": "tien",
+    "line_position": 1,
+    "polarity": "yang",
+    "years_span": 9,
+    "age_start": 37,
+    "age_end": 45,
+    "is_nguyen_duong": false,
+    "label": "Tiên thiên hào 1 (hào dương, 9 năm)",
+    "loi_hao": null
+   },
+   {
+    "stage_index": 7,
+    "hexagram": "hau",
+    "line_position": 5,
+    "polarity": "yin",
+    "years_span": 6,
+    "age_start": 46,
+    "age_end": 51,
+    "is_nguyen_duong": true,
+    "label": "Hậu thiên hào 5 (hào âm, 6 năm) — Nguyên đường",
+    "loi_hao": null
+   },
+   {
+    "stage_index": 8,
+    "hexagram": "hau",
+    "line_position": 6,
+    "polarity": "yin",
+    "years_span": 6,
+    "age_start": 52,
+    "age_end": 57,
+    "is_nguyen_duong": false,
+    "label": "Hậu thiên hào 6 (hào âm, 6 năm)",
+    "loi_hao": null
+   },
+   {
+    "stage_index": 9,
+    "hexagram": "hau",
+    "line_position": 1,
+    "polarity": "yin",
+    "years_span": 6,
+    "age_start": 58,
+    "age_end": 63,
+    "is_nguyen_duong": false,
+    "label": "Hậu thiên hào 1 (hào âm, 6 năm)",
+    "loi_hao": null
+   },
+   {
+    "stage_index": 10,
+    "hexagram": "hau",
+    "line_position": 2,
+    "polarity": "yin",
+    "years_span": 6,
+    "age_start": 64,
+    "age_end": 69,
+    "is_nguyen_duong": false,
+    "label": "Hậu thiên hào 2 (hào âm, 6 năm)",
+    "loi_hao": null
+   },
+   {
+    "stage_index": 11,
+    "hexagram": "hau",
+    "line_position": 3,
+    "polarity": "yang",
+    "years_span": 9,
+    "age_start": 70,
+    "age_end": 78,
+    "is_nguyen_duong": false,
+    "label": "Hậu thiên hào 3 (hào dương, 9 năm)",
+    "loi_hao": null
+   },
+   {
+    "stage_index": 12,
+    "hexagram": "hau",
+    "line_position": 4,
+    "polarity": "yang",
+    "years_span": 9,
+    "age_start": 79,
+    "age_end": 87,
+    "is_nguyen_duong": false,
+    "label": "Hậu thiên hào 4 (hào dương, 9 năm)",
+    "loi_hao": null
+   }
+  ],
+  "lifespan_span": {
+   "start_age": 1,
+   "end_age": 87,
+   "total_years": 87
+  },
+  "notes": [
+   "Mã số 5 không ứng với quẻ nào trong bảng, nên lấy quẻ theo Luật Tam nguyên: sinh vào Hạ nguyên, dương nữ, lấy quẻ Đoài (Xuân Cang, «Tám chữ Hà Lạc», tr. 32).",
+   "rationale: Giờ Thìn là giờ khí Dương, thứ 5 trong Tý, Sửu, Dần, Mão, Thìn, Tỵ. Quẻ có 3 hào Dương (hào 1, 2, 6), nên đếm hai lần trên các hào ấy: nguyên đường là hào 2 (Xuân Cang, «Tám chữ Hà Lạc», tr. 33–34).",
+   "rationale: Hào nguyên đường Tiên thiên (hào 2) đổi âm dương rồi đi theo quẻ đơn của nó sang quẻ Hậu thiên, thành hào 5 (Xuân Cang, «Tám chữ Hà Lạc», tr. 36)."
+  ],
+  "interpretation_hint": "Quẻ Tiên thiên ứng với tiền vận, quẻ Hậu thiên ứng với hậu vận. Mỗi hào là một đại vận: hào dương chín năm, hào âm sáu năm. Đại vận đầu tiên là hào nguyên đường, rồi đi lên; hết hào 6 thì vòng về hào 1 (Xuân Cang, «Tám chữ Hà Lạc», tr. 39)."
+ },
+ "ha_lac_luan": {
+  "method_id": "bat_tu_ha_lac_luan_giai_v1",
+  "source_ref": "Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người», tr. 29–40.",
+  "paradigm_guard": "Hà Lạc không đoán năm nào xảy ra việc gì. Mục này chỉ bày cấu trúc: hai quẻ Kinh Dịch (Tiên thiên, Hậu thiên) và mười hai đại vận, lập theo phép của sách «Tám chữ Hà Lạc» (Xuân Cang, tr. 29–40).",
+  "overview": "**Quẻ Tiên thiên** của bạn là Tổn (quẻ 41, Cấn trên, Đoài dưới), ứng với tiền vận. **Quẻ Hậu thiên** là Tiểu Quá (quẻ 62, Chấn trên, Cấn dưới), ứng với hậu vận. Mười hai hào của hai quẻ là **mười hai đại vận**, cộng 87 năm (hào dương 9 năm, hào âm 6 năm; Xuân Cang, «Tám chữ Hà Lạc», tr. 39).",
+  "tien_thien_luan": {
+   "role": "Quẻ Tiên thiên (tiền vận)",
+   "name_vi": "Tổn",
+   "king_wen": 41,
+   "upper_trigram": "Cấn",
+   "lower_trigram": "Đoài",
+   "upper_element": "thổ",
+   "lower_element": "kim",
+   "nguyen_duong_line": 2,
+   "nguyen_duong_phase": "Đại vận thứ 1 của tiền vận",
+   "narrative": "Quẻ Tiên thiên (tiền vận): **Tổn** (quẻ 41, Cấn trên, Đoài dưới). Hào nguyên đường là **hào 2**, đại vận mở đầu."
+  },
+  "hau_thien_luan": {
+   "role": "Quẻ Hậu thiên (hậu vận)",
+   "name_vi": "Tiểu Quá",
+   "king_wen": 62,
+   "upper_trigram": "Chấn",
+   "lower_trigram": "Cấn",
+   "upper_element": "mộc",
+   "lower_element": "thổ",
+   "nguyen_duong_line": 5,
+   "nguyen_duong_phase": "Đại vận thứ 1 của hậu vận",
+   "narrative": "Quẻ Hậu thiên (hậu vận): **Tiểu Quá** (quẻ 62, Chấn trên, Cấn dưới). Hào nguyên đường là **hào 5**, đại vận mở đầu."
+  },
+  "comparison": {
+   "pattern": "Hậu khắc Tiên",
+   "tien_upper_el": "thổ",
+   "hau_upper_el": "mộc",
+   "narrative": "Thượng quái Hậu (Mộc) khắc Tiên (Thổ) → theo vòng tương khắc."
+  },
+  "trajectory_luan": {
+   "stages": [
+    {
+     "stage_index": 1,
+     "hexagram": "tien",
+     "line_position": 2,
+     "polarity": "yang",
+     "years_span": 9,
+     "age_start": 1,
+     "age_end": 9,
+     "is_nguyen_duong": true,
+     "label": "Tiên thiên hào 2 (hào dương, 9 năm) — Nguyên đường",
+     "loi_hao": null,
+     "phase_label": "Đại vận thứ 1 của tiền vận",
+     "is_current": false
+    },
+    {
+     "stage_index": 2,
+     "hexagram": "tien",
+     "line_position": 3,
+     "polarity": "yin",
+     "years_span": 6,
+     "age_start": 10,
+     "age_end": 15,
+     "is_nguyen_duong": false,
+     "label": "Tiên thiên hào 3 (hào âm, 6 năm)",
+     "loi_hao": null,
+     "phase_label": "Đại vận thứ 2 của tiền vận",
+     "is_current": false
+    },
+    {
+     "stage_index": 3,
+     "hexagram": "tien",
+     "line_position": 4,
+     "polarity": "yin",
+     "years_span": 6,
+     "age_start": 16,
+     "age_end": 21,
+     "is_nguyen_duong": false,
+     "label": "Tiên thiên hào 4 (hào âm, 6 năm)",
+     "loi_hao": null,
+     "phase_label": "Đại vận thứ 3 của tiền vận",
+     "is_current": false
+    },
+    {
+     "stage_index": 4,
+     "hexagram": "tien",
+     "line_position": 5,
+     "polarity": "yin",
+     "years_span": 6,
+     "age_start": 22,
+     "age_end": 27,
+     "is_nguyen_duong": false,
+     "label": "Tiên thiên hào 5 (hào âm, 6 năm)",
+     "loi_hao": null,
+     "phase_label": "Đại vận thứ 4 của tiền vận",
+     "is_current": false
+    },
+    {
+     "stage_index": 5,
+     "hexagram": "tien",
+     "line_position": 6,
+     "polarity": "yang",
+     "years_span": 9,
+     "age_start": 28,
+     "age_end": 36,
+     "is_nguyen_duong": false,
+     "label": "Tiên thiên hào 6 (hào dương, 9 năm)",
+     "loi_hao": null,
+     "phase_label": "Đại vận thứ 5 của tiền vận",
+     "is_current": false
+    },
+    {
+     "stage_index": 6,
+     "hexagram": "tien",
+     "line_position": 1,
+     "polarity": "yang",
+     "years_span": 9,
+     "age_start": 37,
+     "age_end": 45,
+     "is_nguyen_duong": false,
+     "label": "Tiên thiên hào 1 (hào dương, 9 năm)",
+     "loi_hao": null,
+     "phase_label": "Đại vận thứ 6 của tiền vận",
+     "is_current": true
+    },
+    {
+     "stage_index": 7,
+     "hexagram": "hau",
+     "line_position": 5,
+     "polarity": "yin",
+     "years_span": 6,
+     "age_start": 46,
+     "age_end": 51,
+     "is_nguyen_duong": true,
+     "label": "Hậu thiên hào 5 (hào âm, 6 năm) — Nguyên đường",
+     "loi_hao": null,
+     "phase_label": "Đại vận thứ 1 của hậu vận",
+     "is_current": false
+    },
+    {
+     "stage_index": 8,
+     "hexagram": "hau",
+     "line_position": 6,
+     "polarity": "yin",
+     "years_span": 6,
+     "age_start": 52,
+     "age_end": 57,
+     "is_nguyen_duong": false,
+     "label": "Hậu thiên hào 6 (hào âm, 6 năm)",
+     "loi_hao": null,
+     "phase_label": "Đại vận thứ 2 của hậu vận",
+     "is_current": false
+    },
+    {
+     "stage_index": 9,
+     "hexagram": "hau",
+     "line_position": 1,
+     "polarity": "yin",
+     "years_span": 6,
+     "age_start": 58,
+     "age_end": 63,
+     "is_nguyen_duong": false,
+     "label": "Hậu thiên hào 1 (hào âm, 6 năm)",
+     "loi_hao": null,
+     "phase_label": "Đại vận thứ 3 của hậu vận",
+     "is_current": false
+    },
+    {
+     "stage_index": 10,
+     "hexagram": "hau",
+     "line_position": 2,
+     "polarity": "yin",
+     "years_span": 6,
+     "age_start": 64,
+     "age_end": 69,
+     "is_nguyen_duong": false,
+     "label": "Hậu thiên hào 2 (hào âm, 6 năm)",
+     "loi_hao": null,
+     "phase_label": "Đại vận thứ 4 của hậu vận",
+     "is_current": false
+    },
+    {
+     "stage_index": 11,
+     "hexagram": "hau",
+     "line_position": 3,
+     "polarity": "yang",
+     "years_span": 9,
+     "age_start": 70,
+     "age_end": 78,
+     "is_nguyen_duong": false,
+     "label": "Hậu thiên hào 3 (hào dương, 9 năm)",
+     "loi_hao": null,
+     "phase_label": "Đại vận thứ 5 của hậu vận",
+     "is_current": false
+    },
+    {
+     "stage_index": 12,
+     "hexagram": "hau",
+     "line_position": 4,
+     "polarity": "yang",
+     "years_span": 9,
+     "age_start": 79,
+     "age_end": 87,
+     "is_nguyen_duong": false,
+     "label": "Hậu thiên hào 4 (hào dương, 9 năm)",
+     "loi_hao": null,
+     "phase_label": "Đại vận thứ 6 của hậu vận",
+     "is_current": false
+    }
+   ],
+   "current": {
+    "stage_index": 6,
+    "hexagram": "tien",
+    "line_position": 1,
+    "polarity": "yang",
+    "years_span": 9,
+    "age_start": 37,
+    "age_end": 45,
+    "is_nguyen_duong": false,
+    "label": "Tiên thiên hào 1 (hào dương, 9 năm)",
+    "loi_hao": null
+   },
+   "current_narrative": "Tuổi 37: bạn đang ở **đại vận thứ 6 trong 12**, hào 1 của quẻ Tiên thiên (hào dương, 9 năm), tuổi 37–45.",
+   "nguyen_duong_tien": 2,
+   "nguyen_duong_hau": 5,
+   "summary_narrative": "Mười hai đại vận cộng 87 năm. Tiền vận khởi từ hào nguyên đường Tiên thiên (hào 2); hậu vận khởi từ hào nguyên đường Hậu thiên (hào 5)."
+  },
+  "bo_huong_stage": "Đang đi đại vận hào 1 của quẻ Tiên thiên, tuổi 37–45. Sách: «Mỗi hào là một đại vận. Sáu đại vận Tiên thiên là Tiền vận, sáu đại vận Hậu thiên là Hậu vận.» (tr. 39)",
+  "lifespan": {
+   "start_age": 1,
+   "end_age": 87,
+   "total_years": 87
+  },
+  "notes": [
+   "Mã số 5 không ứng với quẻ nào trong bảng, nên lấy quẻ theo Luật Tam nguyên: sinh vào Hạ nguyên, dương nữ, lấy quẻ Đoài (Xuân Cang, «Tám chữ Hà Lạc», tr. 32).",
+   "rationale: Giờ Thìn là giờ khí Dương, thứ 5 trong Tý, Sửu, Dần, Mão, Thìn, Tỵ. Quẻ có 3 hào Dương (hào 1, 2, 6), nên đếm hai lần trên các hào ấy: nguyên đường là hào 2 (Xuân Cang, «Tám chữ Hà Lạc», tr. 33–34).",
+   "rationale: Hào nguyên đường Tiên thiên (hào 2) đổi âm dương rồi đi theo quẻ đơn của nó sang quẻ Hậu thiên, thành hào 5 (Xuân Cang, «Tám chữ Hà Lạc», tr. 36)."
+  ],
+  "closing": "Sách: «Mỗi hào là một đại vận. Sáu đại vận Tiên thiên là Tiền vận, sáu đại vận Hậu thiên là Hậu vận.» Hào dương là đại vận chín năm, hào âm là đại vận sáu năm (Xuân Cang, «Tám chữ Hà Lạc», tr. 39). Lời từng quẻ, từng hào xem ở Kinh Dịch."
+ },
  "bat_tu_state": {
   "method_id": "bat_tu_tu_tru_v1",
   "source_ref": "子平真詮 + 滴天髓 + 三命通會 (canonical Tử Bình tradition)",

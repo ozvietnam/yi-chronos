@@ -20,7 +20,8 @@ vi.mock("../stores/userDataStore.js", async (goc) => {
 
 const DUONG = {
   "/api/bat-tu/cast": () => ({ bat_tu_state: MAU.bat_tu_state }),
-  "/api/ha-lac/cast": () => ({ ha_lac_state: null }),
+  "/api/ha-lac/cast": () => ({ ha_lac_state: MAU.ha_lac_state }),
+  "/api/ha-lac/luan-giai": () => ({ luan_giai: MAU.ha_lac_luan }),
   "/api/bat-tu/luu-nien": () => ({ luu_nien: MAU.luu_nien }),
   "/api/bat-tu/hon-nhan": () => ({ hon_nhan: MAU.hon_nhan }),
   "/api/bat-tu/su-nghiep": () => ({ su_nghiep: MAU.su_nghiep }),
@@ -96,6 +97,35 @@ describe("BatTuPanel: năm mục đời sống", () => {
     const tatCa = Object.values(muc).join("\n");
     for (const cu of ["điểm cấu hình", "Main star", "Star vợ", "polarity", "Recommend", "Career style", "Đánh giá cấu trúc", "THỬ THÁCH", "Dietary"]) {
       expect(tatCa, cu).not.toContain(cu);
+    }
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+
+  it("khối Hà Lạc: phép lập theo sách, câu sách kèm trang, không chữ nội bộ", async () => {
+    await bam(".hl-trigger-btn");
+    const chu = host.textContent.replace(/\s+/g, " ");
+    const hl = MAU.ha_lac_state;
+    if (process.env.IN_TRANG) console.log(chu.slice(chu.indexOf("⭐ Hà Lạc"), chu.indexOf("⭐ Hà Lạc") + 3600) + "\n…\n" + chu.slice(chu.indexOf("🪷 Hà Lạc: hai quẻ"), chu.indexOf("🪷 Hà Lạc: hai quẻ") + 2200));
+    // Số liệu của máy lên đúng trang
+    expect(chu).toContain(`Trị số Dương (cộng các số lẻ) ${hl.number_pools.tien_raw}, rút thành mã số ${hl.number_pools.tien_reduced}`);
+    expect(chu).toContain(hl.nguyen);
+    expect(chu).toContain(hl.tien_thien_quai.name_vi);
+    expect(chu).toContain(hl.hau_thien_quai.name_vi);
+    expect(chu).toContain(`Mười hai đại vận, cộng ${hl.lifespan_span.total_years} năm`);
+    for (const c of hl.decade_trajectory) expect(chu).toContain(`${c.age_start}-${c.age_end}`);
+    // Câu sách chỉ đi với tín hiệu lá có, kèm trang và tỉ lệ
+    const hc = hl.hoa_cong_nguyen_khi;
+    for (const k of ["hoa_cong", "thien_nguyen_khi", "dia_nguyen_khi"]) {
+      expect(chu).toContain(hc[k].narrative);
+      if (hc[k].loi_sach) expect(chu).toContain(`«${hc[k].loi_sach}» (tr. ${hc[k].trang})`);
+    }
+    expect(chu).toContain("Quẻ Hỗ là quẻ nằm sẵn trong lòng quẻ Tiên Thiên và Hậu Thiên");
+    expect(chu).toContain(MAU.ha_lac_luan.bo_huong_stage.replace(/\*\*/g, ""));
+    // Ba mục đã gỡ và chữ nội bộ không còn
+    for (const cu of ["Mệnh Hợp Cách", "tiêu chuẩn", "THỜI Quẻ", "Luận giải sâu", "Iron Rule", "paradigm", "em học", "vòng 1-9",
+                      "Học Năng 1974", "Kabala", "moat", "yang", "yin", "undefined", "NaN", "[object Object]", "{{", "rationale:",
+                      "bat_tu_ha_lac_v1", "Ghi chú thuật toán", "dự phòng"]) {
+      expect(chu, cu).not.toContain(cu);
     }
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });

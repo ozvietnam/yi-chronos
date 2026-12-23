@@ -175,8 +175,9 @@ def _ha_lac(birth_iso: str, gender: str, tz: str, age: int) -> dict:
         from engine.ha_lac.cast import cast_ha_lac
         from engine.ha_lac.luan_giai import compose_ha_lac_luan_giai
         g = "nam" if (gender or "nam") in ("nam", "M", "male") else "nữ"
-        hl = compose_ha_lac_luan_giai(
-            cast_ha_lac(birth_datetime_local=birth_iso, timezone=tz, gender=g), current_age=age)
+        from engine.ha_lac.cast import tuoi_ha_lac
+        st = cast_ha_lac(birth_datetime_local=birth_iso, timezone=tz, gender=g)
+        hl = compose_ha_lac_luan_giai(st, current_age=tuoi_ha_lac(st))    # tuổi đếm như sách, không dùng `age` của nơi gọi
         tt = hl.get("tien_thien_luan") or {}
         ht = hl.get("hau_thien_luan") or {}
         return {

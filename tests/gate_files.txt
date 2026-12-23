@@ -83,6 +83,7 @@ tests/test_guest_throttle.py
 tests/test_gunicorn_config.py
 tests/test_ha_lac.py
 tests/test_ha_lac_luan_giai.py
+tests/test_ha_lac_theo_sach.py
 tests/test_hermes_guard.py
 tests/test_hermes_master.py
 tests/test_hermes_quick.py

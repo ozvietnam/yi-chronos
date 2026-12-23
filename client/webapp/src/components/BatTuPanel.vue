@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, watch } from "vue";
-import { castBatTu, castHaLac, batTuLuanGiai, batTuLuuNien, batTuHonNhan, batTuSuNghiep, batTuTaiVan, batTuSucKhoe, batTuLuanGiaiSoiNhieuSach, batTuGlossaryLookup, haLacLuanGiai, haLacLuanGiaiSau } from "../lib/api";
+import { castBatTu, castHaLac, batTuLuanGiai, batTuLuuNien, batTuHonNhan, batTuSuNghiep, batTuTaiVan, batTuSucKhoe, haLacLuanGiai } from "../lib/api";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { saveCasting, activePerson } from "../stores/userDataStore.js";
@@ -44,58 +44,6 @@ const sucKhoeError = ref("");
 const haLacLuanData = ref(null);
 const haLacLuanLoading = ref(false);
 const haLacLuanError = ref("");
-const haLacLuanSauData = ref(null);
-const haLacLuanSauLoading = ref(false);
-const haLacLuanSauError = ref("");
-// ── Soi 4 Sách paradigm "Ấn Tỷ ánh sáng" ─────────────────────────────────────
-const soiNhieuSachData = ref(null);
-const soiNhieuSachLoading = ref(false);
-const soiNhieuSachError = ref("");
-const glossaryCache = ref({});  // key → concept def (cached)
-
-async function fetchSoiNhieuSach() {
-  if (!inputBirth.value) return;
-  soiNhieuSachLoading.value = true;
-  soiNhieuSachError.value = "";
-  try {
-    soiNhieuSachData.value = await batTuLuanGiaiSoiNhieuSach({
-      birthDatetimeLocal: inputBirth.value,
-      timezone: inputTimezone.value,
-      gender: inputGender.value,
-    });
-  } catch (e) {
-    soiNhieuSachError.value = e.message || String(e);
-  } finally {
-    soiNhieuSachLoading.value = false;
-  }
-}
-
-async function lookupGlossary(key) {
-  if (glossaryCache.value[key]) return glossaryCache.value[key];
-  try {
-    const data = await batTuGlossaryLookup(key);
-    glossaryCache.value[key] = data;
-    return data;
-  } catch {
-    return null;
-  }
-}
-
-const glossaryHoverKey = ref("");
-const glossaryHoverData = ref(null);
-const glossaryHoverPos = ref({ x: 0, y: 0 });
-
-async function onGlossaryHover(event, key) {
-  glossaryHoverKey.value = key;
-  const rect = event.target.getBoundingClientRect();
-  glossaryHoverPos.value = { x: rect.left, y: rect.bottom + 6 };
-  glossaryHoverData.value = await lookupGlossary(key);
-}
-
-function onGlossaryLeave() {
-  glossaryHoverKey.value = "";
-  glossaryHoverData.value = null;
-}
 const loading = ref(false);
 const errorMsg = ref("");
 
@@ -330,23 +278,6 @@ async function loadHaLacLuan() {
   }
 }
 
-async function loadHaLacLuanSau() {
-  if (!inputBirth.value) return;
-  haLacLuanSauLoading.value = true;
-  haLacLuanSauError.value = "";
-  try {
-    const r = await haLacLuanGiaiSau({
-      birthDatetimeLocal: inputBirth.value,
-      timezone: inputTimezone.value,
-      gender: inputGender.value,
-    });
-    haLacLuanSauData.value = r.luan_giai_sau;
-  } catch (err) {
-    haLacLuanSauError.value = err?.message || String(err);
-  } finally {
-    haLacLuanSauLoading.value = false;
-  }
-}
 
 // ── Derived ──────────────────────────────────────────────────────────────────
 
@@ -399,21 +330,6 @@ function openConcept(name) {
 }
 
 // Format Mệnh Hợp Cách tiêu chuẩn key → label tiếng Việt
-function formatTcLabel(key) {
-  const map = {
-    tc1_ten_que: "TC1 Tên quẻ",
-    tc2_vi_tri_nd: "TC2 Vị trí Nguyên Đường",
-    tc3_loi_hao_nd: "TC3 Lời hào NĐ",
-    tc4_nguyet_lenh: "TC4 Nguyệt lệnh",
-    tc5_yem_tro: "TC5 Yểm trợ",
-    tc6_so_am_duong: "TC6 Số Âm-Dương hợp mùa",
-    tc7_hanh_menh: "TC7 Hành Mệnh × quẻ",
-    tc8_dang_vi: "TC8 Đáng vị",
-    tc9_can_nam: "TC9 Can năm hợp quẻ",
-    tc10_quan_chung: "TC10 Quần chúng",
-  };
-  return map[key] || key;
-}
 
 // Minimal Markdown renderer — supports **bold**, ## headings, ### subheadings,
 // bullet lists "- ", and double-newline paragraphs. Engine outputs short
@@ -461,15 +377,13 @@ function formatSolarDateTime(iso) {
   <section class="panel bt-panel">
     <div class="panel-title">
       <span>Bát Tự &amp; Hà Lạc Lý Số</span>
-      <small>{{ batTuData?.method_id || "bat_tu_tu_tru_v1" }} + bat_tu_ha_lac_v1</small>
+      <small>Tứ Trụ theo Thiệu Vĩ Hoa · Hà Lạc theo Xuân Cang</small>
     </div>
 
     <p class="bt-note">
-      <b>Bát Tự</b> = Tứ Trụ (Năm/Tháng/Ngày/Giờ) — phân tích Thiên Can + Địa Chi, Lục Thần,
-      Ngũ Hành cân bằng. <b>Hà Lạc</b> = cross-module suy ra <b>2 quẻ Tiên thiên + Hậu thiên</b>
-      của người + <b>chuỗi 12 hào ~ 84-90 năm</b> theo sách Học Năng 1974.
-      <br />
-      ⭐ Đây là tính năng moat — Kabala.vn có nhắc nhưng không ship.
+      <b>Tứ Trụ</b> (Bát Tự) là bốn trụ năm, tháng, ngày, giờ; mỗi trụ một can một chi.
+      <b>Hà Lạc</b> đổi tám chữ ấy thành <b>hai quẻ Kinh Dịch</b> (Tiên thiên, Hậu thiên)
+      và <b>mười hai đại vận</b>, lập theo sách «Tám chữ Hà Lạc» của Xuân Cang (tr. 29–40).
     </p>
 
     <!-- Paradigm guard — Iron Rule #4 + #6: đọc đồng dạng, KHÔNG predict-tool -->
@@ -832,26 +746,27 @@ function formatSolarDateTime(iso) {
     <!-- ── Hà Lạc results ──────────────────────────────────────────── -->
     <template v-if="haLacData">
       <h4 class="section-h ha-lac-h">
-        ⭐ Hà Lạc Lý Số — 2 quẻ cốt mệnh
+        ⭐ Hà Lạc: hai quẻ Tiên thiên, Hậu thiên
       </h4>
       <p class="ha-lac-intro">
-        Thiên số <b>{{ haLacData.number_pools.tien_raw }}</b> → {{ haLacData.number_pools.tien_reduced }} ·
-        Địa số <b>{{ haLacData.number_pools.dia_raw }}</b> → {{ haLacData.number_pools.dia_reduced }}
-        · Năm {{ haLacData.year_stem_polarity }} ({{ haLacData.gender }})
+        Trị số Dương (cộng các số lẻ) <b>{{ haLacData.number_pools.tien_raw }}</b>, rút thành mã số {{ haLacData.number_pools.tien_reduced }} ·
+        Trị số Âm (cộng các số chẵn) <b>{{ haLacData.number_pools.dia_raw }}</b>, rút thành mã số {{ haLacData.number_pools.dia_reduced }}
+        · Năm {{ haLacData.year_stem_polarity }} ({{ haLacData.gender }})<span v-if="haLacData.nguyen">, {{ haLacData.nguyen }}</span>.
+        <span class="ts-nguon">Phép lập: Xuân Cang, «Tám chữ Hà Lạc», tr. 30–36.</span>
       </p>
 
       <div class="halac-quai-pair">
         <article class="halac-quai" data-which="tien">
           <header>
             <h5>Tiên thiên quái (先天卦)</h5>
-            <small>Mệnh cốt — gốc đời người</small>
+            <small>ứng với tiền vận (sáu đại vận đầu)</small>
           </header>
           <div class="halac-quai-body" @click="openHexagram(haLacData.tien_thien_quai.king_wen_index)" title="Mở chi tiết quẻ">
             <HexagramImage :king-wen="haLacData.tien_thien_quai.king_wen_index" :size="80" />
             <div>
               <strong>{{ haLacData.tien_thien_quai.name_vi }}</strong>
               <small>quẻ {{ haLacData.tien_thien_quai.king_wen_index }}</small>
-              <p>Thượng: {{ haLacData.tien_thien_quai.upper_trigram }} / Hạ: {{ haLacData.tien_thien_quai.lower_trigram }}</p>
+              <p>{{ haLacData.tien_thien_quai.upper_trigram }} trên, {{ haLacData.tien_thien_quai.lower_trigram }} dưới</p>
               <p class="nd-tag">🌟 Nguyên đường: <b>hào {{ haLacData.tien_thien_quai.nguyen_duong_line }}</b></p>
             </div>
           </div>
@@ -862,153 +777,59 @@ function formatSolarDateTime(iso) {
         <article class="halac-quai" data-which="hau">
           <header>
             <h5>Hậu thiên quái (後天卦)</h5>
-            <small>Vận dụng — cách thức vận hành</small>
+            <small>ứng với hậu vận (sáu đại vận sau)</small>
           </header>
           <div class="halac-quai-body" @click="openHexagram(haLacData.hau_thien_quai.king_wen_index)" title="Mở chi tiết quẻ">
             <HexagramImage :king-wen="haLacData.hau_thien_quai.king_wen_index" :size="80" />
             <div>
               <strong>{{ haLacData.hau_thien_quai.name_vi }}</strong>
               <small>quẻ {{ haLacData.hau_thien_quai.king_wen_index }}</small>
-              <p>Thượng: {{ haLacData.hau_thien_quai.upper_trigram }} / Hạ: {{ haLacData.hau_thien_quai.lower_trigram }}</p>
+              <p>{{ haLacData.hau_thien_quai.upper_trigram }} trên, {{ haLacData.hau_thien_quai.lower_trigram }} dưới</p>
               <p class="nd-tag">🌟 Nguyên đường: <b>hào {{ haLacData.hau_thien_quai.nguyen_duong_line }}</b></p>
             </div>
           </div>
         </article>
       </div>
 
-      <!-- ── THÂM NHUẦN HÀ LẠC (vòng 1-9, em đã đọc 180/600 trang Xuân Cang) ──── -->
-      <div v-if="haLacData.menh_hop_cach || haLacData.hoa_cong_nguyen_khi || haLacData.ho_quai_tien || haLacData.thoi_que" class="halac-tham-nhuan">
-        <h4 class="section-h tn-h">📚 Thâm Nhuần Hà Lạc — Xuân Cang paradigm (em học p1-180)</h4>
-        <p class="tn-intro">Engine paradigm xây từ vòng 1-9 đọc kỹ sách Xuân Cang. Mỗi section dưới = 1 lớp đọc đồng dạng cấu trúc lá số.</p>
-
-        <!-- ── Mệnh Hợp Cách 10 tiêu chuẩn (vòng 3) ── -->
-        <details v-if="haLacData.menh_hop_cach && !haLacData.menh_hop_cach._error" class="tn-block" open>
-          <summary class="tn-summary">
-            🎯 <b>Mệnh Hợp Cách</b> — đạt <b>{{ haLacData.menh_hop_cach.score }}/10 tiêu chuẩn</b>
-            <span class="tn-tag" :data-grade="haLacData.menh_hop_cach.grade">{{ haLacData.menh_hop_cach.verdict }}</span>
-          </summary>
-          <ul class="tn-list">
-            <li v-for="(item, key) in haLacData.menh_hop_cach.breakdown" :key="key"
-                :class="['tn-item', item.score > 0 ? 'tn-pos' : (item.score < 0 ? 'tn-neg' : 'tn-neutral')]">
-              <span class="tn-icon">{{ item.score > 0 ? '✓' : (item.score < 0 ? '✗' : '·') }}</span>
-              <b>{{ formatTcLabel(key) }}</b>: {{ item.reason }}
-            </li>
-          </ul>
-          <p class="tn-guard">{{ haLacData.menh_hop_cach.paradigm_guard }}</p>
-        </details>
-
-        <!-- ── Hóa Công + Thiên/Địa Nguyên Khí (vòng 2) ── -->
+      <!-- Hóa công, Nguyên khí, quẻ hỗ: phép tính theo sách, kèm câu sách khi lá có tín hiệu ấy (ADR-0037).
+           Ba mục cũ (chấm điểm «mệnh hợp cách», «thời quẻ», «luận giải sâu») đã gỡ khỏi trang ngày 24/12/2026:
+           xem docs/design/RA-SOAT-TU-TRU-2026-12-24.md. -->
+      <div v-if="haLacData.hoa_cong_nguyen_khi || haLacData.ho_quai_tien" class="halac-tham-nhuan">
         <details v-if="haLacData.hoa_cong_nguyen_khi && !haLacData.hoa_cong_nguyen_khi._error" class="tn-block" open>
           <summary class="tn-summary">
-            🌬 <b>Hóa Công + Thiên/Địa Nguyên Khí</b>
-            <span class="tn-tag" :data-grade="haLacData.hoa_cong_nguyen_khi.has_phu_quy_song_toan ? 'khanh_tuong' : 'trung_binh'">
-              {{ haLacData.hoa_cong_nguyen_khi.verdict }}
-            </span>
+            🌬 <b>Hóa công, Thiên nguyên khí, Địa nguyên khí</b>
+            <span class="tn-tag">{{ haLacData.hoa_cong_nguyen_khi.verdict }}</span>
           </summary>
           <ul class="tn-list">
-            <li :class="['tn-item', haLacData.hoa_cong_nguyen_khi.hoa_cong.present ? 'tn-pos' : 'tn-neutral']">
-              <span class="tn-icon">{{ haLacData.hoa_cong_nguyen_khi.hoa_cong.present ? '✓' : '·' }}</span>
-              <b>Hóa Công</b> ({{ haLacData.hoa_cong_nguyen_khi.hoa_cong.tiet_khi }}):
-              cần quẻ <b>{{ haLacData.hoa_cong_nguyen_khi.hoa_cong.trigram }}</b> — {{ haLacData.hoa_cong_nguyen_khi.hoa_cong.narrative }}
+            <li v-for="k in ['hoa_cong', 'thien_nguyen_khi', 'dia_nguyen_khi']" :key="k"
+                :class="['tn-item', haLacData.hoa_cong_nguyen_khi[k].present ? 'tn-pos' : 'tn-neutral']">
+              <span class="tn-icon">{{ haLacData.hoa_cong_nguyen_khi[k].present ? '✓' : '·' }}</span>
+              {{ haLacData.hoa_cong_nguyen_khi[k].narrative }}
+              <span v-if="haLacData.hoa_cong_nguyen_khi[k].loi_sach" class="tn-loi-sach">
+                Sách: «{{ haLacData.hoa_cong_nguyen_khi[k].loi_sach }}» (tr. {{ haLacData.hoa_cong_nguyen_khi[k].trang }}).
+                <small>Chừng {{ haLacData.hoa_cong_nguyen_khi[k].ty_le }}% số lá cũng có.</small>
+              </span>
             </li>
-            <li :class="['tn-item', haLacData.hoa_cong_nguyen_khi.thien_nguyen_khi.present ? 'tn-pos' : 'tn-neutral']">
-              <span class="tn-icon">{{ haLacData.hoa_cong_nguyen_khi.thien_nguyen_khi.present ? '✓' : '·' }}</span>
-              <b>Thiên Nguyên Khí</b> (SANG TRỌNG): {{ haLacData.hoa_cong_nguyen_khi.thien_nguyen_khi.narrative }}
-            </li>
-            <li :class="['tn-item', haLacData.hoa_cong_nguyen_khi.dia_nguyen_khi.present ? 'tn-pos' : 'tn-neutral']">
-              <span class="tn-icon">{{ haLacData.hoa_cong_nguyen_khi.dia_nguyen_khi.present ? '✓' : '·' }}</span>
-              <b>Địa Nguyên Khí</b> (GIÀU CÓ): {{ haLacData.hoa_cong_nguyen_khi.dia_nguyen_khi.narrative }}
+            <li v-if="haLacData.hoa_cong_nguyen_khi.ca_hai?.loi_sach" class="tn-item tn-pos">
+              <span class="tn-icon">✓</span>
+              Lá có cả Thiên nguyên khí và Địa nguyên khí.
+              <span class="tn-loi-sach">
+                Sách: «{{ haLacData.hoa_cong_nguyen_khi.ca_hai.loi_sach }}» (tr. {{ haLacData.hoa_cong_nguyen_khi.ca_hai.trang }}).
+                <small>Chừng {{ haLacData.hoa_cong_nguyen_khi.ca_hai.ty_le }}% số lá cũng có.</small>
+              </span>
             </li>
           </ul>
           <p class="tn-guard">{{ haLacData.hoa_cong_nguyen_khi.paradigm_guard }}</p>
         </details>
 
-        <!-- ── Quẻ Hỗ Tiên + Hậu (vòng 1) ── -->
         <details v-if="haLacData.ho_quai_tien || haLacData.ho_quai_hau" class="tn-block">
-          <summary class="tn-summary">
-            🌀 <b>Quẻ Hỗ</b> — khí ẩn bên trong (mặt động / phần hồn của quẻ chính)
-          </summary>
-          <div v-if="haLacData.ho_quai_tien" class="tn-ho-pair">
-            <p><b>Hỗ Quái Tiên Thiên</b>: {{ haLacData.ho_quai_tien.ngoai_ho_trigram }}-{{ haLacData.ho_quai_tien.noi_ho_trigram }}
-              <em v-if="haLacData.ho_quai_tien.ho_name_vi">= {{ haLacData.ho_quai_tien.ho_name_vi }}</em></p>
-            <p class="tn-narr">{{ haLacData.ho_quai_tien.narrative }}</p>
-          </div>
-          <div v-if="haLacData.ho_quai_hau" class="tn-ho-pair">
-            <p><b>Hỗ Quái Hậu Thiên</b>: {{ haLacData.ho_quai_hau.ngoai_ho_trigram }}-{{ haLacData.ho_quai_hau.noi_ho_trigram }}
-              <em v-if="haLacData.ho_quai_hau.ho_name_vi">= {{ haLacData.ho_quai_hau.ho_name_vi }}</em></p>
-            <p class="tn-narr">{{ haLacData.ho_quai_hau.narrative }}</p>
-          </div>
+          <summary class="tn-summary">🌀 <b>Hai quẻ hỗ</b></summary>
+          <p v-if="haLacData.ho_quai_tien" class="tn-narr">{{ haLacData.ho_quai_tien.narrative }}</p>
+          <p v-if="haLacData.ho_quai_hau" class="tn-narr">{{ haLacData.ho_quai_hau.narrative }}</p>
         </details>
-
-        <!-- ── THỜI Quẻ (vòng 5-9) ── -->
-        <details v-if="haLacData.thoi_que" class="tn-block">
-          <summary class="tn-summary">
-            ⏳ <b>THỜI Quẻ</b> — Tiên Thiên (THỂ) + Hậu Thiên (DỤNG)
-          </summary>
-          <div v-if="haLacData.thoi_que.tien_thien_thoi" class="tn-thoi-block">
-            <p v-html="renderMd(haLacData.thoi_que.tien_thien_thoi.narrative)"></p>
-            <div v-if="haLacData.thoi_que.tien_thien_thoi.data" class="tn-thoi-detail">
-              <p><b>Nên thế nào:</b> {{ haLacData.thoi_que.tien_thien_thoi.data.nen_the_nao }}</p>
-              <p v-if="haLacData.thoi_que.tien_thien_thoi.data.tuong"><b>Tượng:</b> {{ haLacData.thoi_que.tien_thien_thoi.data.tuong }}</p>
-              <p v-if="haLacData.thoi_que.tien_thien_thoi.data.yeu_dieu_canh_bao"><b>⚠️ Cảnh báo:</b> {{ haLacData.thoi_que.tien_thien_thoi.data.yeu_dieu_canh_bao }}</p>
-              <p v-if="haLacData.thoi_que.tien_thien_thoi.data.case_study"><b>📖 Case study:</b> {{ haLacData.thoi_que.tien_thien_thoi.data.case_study }}</p>
-            </div>
-          </div>
-          <div v-if="haLacData.thoi_que.hau_thien_thoi" class="tn-thoi-block">
-            <p v-html="renderMd(haLacData.thoi_que.hau_thien_thoi.narrative)"></p>
-            <div v-if="haLacData.thoi_que.hau_thien_thoi.data" class="tn-thoi-detail">
-              <p><b>Nên thế nào:</b> {{ haLacData.thoi_que.hau_thien_thoi.data.nen_the_nao }}</p>
-              <p v-if="haLacData.thoi_que.hau_thien_thoi.data.tuong"><b>Tượng:</b> {{ haLacData.thoi_que.hau_thien_thoi.data.tuong }}</p>
-              <p v-if="haLacData.thoi_que.hau_thien_thoi.data.yeu_dieu_canh_bao"><b>⚠️ Cảnh báo:</b> {{ haLacData.thoi_que.hau_thien_thoi.data.yeu_dieu_canh_bao }}</p>
-              <p v-if="haLacData.thoi_que.hau_thien_thoi.data.case_study"><b>📖 Case study:</b> {{ haLacData.thoi_que.hau_thien_thoi.data.case_study }}</p>
-            </div>
-          </div>
-          <p class="tn-guard">{{ haLacData.thoi_que.paradigm_guard }}</p>
-          <p class="tn-source"><em>{{ haLacData.thoi_que.source }}</em></p>
-        </details>
-
-        <!-- ── Luận Giải Sâu trigger ── -->
-        <div class="lgs-trigger">
-          <button v-if="!haLacLuanSauData" class="apply-btn lgs-btn"
-            @click="loadHaLacLuanSau" :disabled="haLacLuanSauLoading">
-            {{ haLacLuanSauLoading ? "Đang luận giải sâu Hà Lạc..." : "📖 Luận giải sâu theo Xuân Cang" }}
-          </button>
-          <p v-if="haLacLuanSauError" class="status-message error">{{ haLacLuanSauError }}</p>
-        </div>
-
-        <template v-if="haLacLuanSauData">
-          <details class="tn-block lgs-result" open>
-            <summary class="tn-summary">
-              📖 <b>Luận Giải Sâu Hà Lạc</b> — 3 lớp tường minh (em vừa build vòng 12)
-            </summary>
-
-            <!-- Tổng synthesis trước -->
-            <div class="lgs-tong" v-html="renderMd(haLacLuanSauData.tong_synthesis)"></div>
-
-            <!-- Tiên Thiên -->
-            <h5 class="lgs-h">⭐ Tiên Thiên (THỂ)</h5>
-            <div class="lgs-section" v-html="renderMd(haLacLuanSauData.tien_thien.lop_nen)"></div>
-            <div class="lgs-section" v-html="renderMd(haLacLuanSauData.tien_thien.hao_nguyen_duong)"></div>
-            <div class="lgs-section lgs-ironrule" v-html="renderMd(haLacLuanSauData.tien_thien.iron_rule_links)"></div>
-
-            <!-- Hậu Thiên -->
-            <h5 class="lgs-h">🌊 Hậu Thiên (DỤNG)</h5>
-            <div class="lgs-section" v-html="renderMd(haLacLuanSauData.hau_thien.lop_nen)"></div>
-            <div class="lgs-section" v-html="renderMd(haLacLuanSauData.hau_thien.hao_nguyen_duong)"></div>
-            <div class="lgs-section lgs-ironrule" v-html="renderMd(haLacLuanSauData.hau_thien.iron_rule_links)"></div>
-
-            <!-- Phương pháp 7 bước (NEW Phần Ba) -->
-            <div v-if="haLacLuanSauData.phuong_phap_7_buoc"
-                 class="lgs-section lgs-phuong-phap"
-                 v-html="renderMd(haLacLuanSauData.phuong_phap_7_buoc)"></div>
-
-            <!-- Ứng dụng -->
-            <div class="lgs-section lgs-guard" v-html="renderMd(haLacLuanSauData.tien_thien.ung_dung)"></div>
-          </details>
-        </template>
       </div>
 
-      <h4 class="section-h">Lộ trình 12 hào — {{ haLacData.lifespan_span.total_years }} năm cuộc đời</h4>
+      <h4 class="section-h">Mười hai đại vận, cộng {{ haLacData.lifespan_span.total_years }} năm <small class="ts-nguon">(hào dương 9 năm, hào âm 6 năm; «Tám chữ Hà Lạc», tr. 39)</small></h4>
       <ol class="trajectory">
         <li v-for="stage in orderedDecades" :key="stage.stage_index"
           class="traj-stage"
@@ -1019,18 +840,18 @@ function formatSolarDateTime(iso) {
           </div>
           <div class="traj-info">
             <span class="traj-label">{{ stage.label }}</span>
-            <span class="traj-meta">{{ stage.hexagram === 'tien' ? 'Tiên thiên' : 'Hậu thiên' }} · hào {{ stage.line_position }} · {{ stage.polarity }}</span>
+            <span class="traj-meta">Đại vận thứ {{ stage.stage_index }}<template v-if="stage.is_nguyen_duong"> · hào nguyên đường</template></span>
           </div>
         </li>
       </ol>
 
       <p v-if="haLacData.notes?.length" class="halac-notes-block">
-        <b>Ghi chú thuật toán:</b>
-        <span v-for="(n, i) in haLacData.notes" :key="i">{{ n }}</span>
+        <b>Vì sao ra các hào này:</b>
+        <span v-for="(n, i) in haLacData.notes" :key="i">{{ n.replace(/^rationale:\s*/, '') }} </span>
       </p>
 
       <p class="halac-interpretation">
-        <b>Hướng diễn giải:</b> {{ haLacData.interpretation_hint }}
+        <b>Cách đọc:</b> {{ haLacData.interpretation_hint }}
       </p>
 
       <RefBlock kind="cite">{{ haLacData.source_ref }}</RefBlock>
@@ -1563,13 +1384,13 @@ function formatSolarDateTime(iso) {
     <div v-if="batTuData" class="hl-trigger-section">
       <button v-if="!haLacLuanData" class="apply-btn hl-trigger-btn"
         @click="loadHaLacLuan" :disabled="haLacLuanLoading">
-        {{ haLacLuanLoading ? "Đang luận giải Hà Lạc..." : "🪷 Hà Lạc Luận Giải — Học Năng 1974" }}
+        {{ haLacLuanLoading ? "Đang luận giải Hà Lạc..." : "🪷 Hà Lạc: hai quẻ và mười hai đại vận" }}
       </button>
       <p v-if="haLacLuanError" class="status-message error">{{ haLacLuanError }}</p>
     </div>
 
     <template v-if="haLacLuanData">
-      <h4 class="section-h hl-h">🪷 Bát Tự Hà Lạc — đọc 2 quẻ + quỹ đạo 12 hào</h4>
+      <h4 class="section-h hl-h">🪷 Hà Lạc: hai quẻ và mười hai đại vận</h4>
       <p class="lg-paradigm">{{ haLacLuanData.paradigm_guard }}</p>
 
       <!-- Overview -->
@@ -1624,15 +1445,9 @@ function formatSolarDateTime(iso) {
       </div>
 
       <!-- Comparison -->
-      <div class="lg-block hl-compare" :data-pattern="haLacLuanData.comparison.pattern">
-        <h5 class="lg-section-title">⚖ So sánh Tiên ↔ Hậu</h5>
-        <div class="hl-pattern-tag">{{ haLacLuanData.comparison.pattern.toUpperCase() }}</div>
-        <p>{{ haLacLuanData.comparison.narrative }}</p>
-      </div>
-
       <!-- Quỹ đạo 12 hào -->
       <div class="lg-block hl-trajectory">
-        <h5 class="lg-section-title">🌀 Quỹ Đạo 12 Hào ({{ haLacLuanData.lifespan.total_years }} năm)</h5>
+        <h5 class="lg-section-title">🌀 Mười hai đại vận ({{ haLacLuanData.lifespan.total_years }} năm)</h5>
         <p>{{ haLacLuanData.trajectory_luan.summary_narrative }}</p>
         <p class="hl-current-line" v-if="haLacLuanData.trajectory_luan.current"
           v-html="renderMd(haLacLuanData.trajectory_luan.current_narrative)"></p>
@@ -1643,124 +1458,23 @@ function formatSolarDateTime(iso) {
             :class="{ 'is-nd': s.is_nguyen_duong, 'is-current': s.is_current }">
             <span class="hl-stage-marker">{{ s.is_current ? '★' : (s.is_nguyen_duong ? '●' : '·') }}</span>
             <span class="hl-stage-meta">
-              S{{ s.stage_index }} · {{ s.hexagram === 'tien' ? 'Tiên' : 'Hậu' }} hào {{ s.line_position }}
-              · {{ s.polarity }} {{ s.years_span }}n
+              Chặng {{ s.stage_index }} · {{ s.hexagram === 'tien' ? 'Tiên thiên' : 'Hậu thiên' }} hào {{ s.line_position }}
+              · hào {{ s.polarity === 'yang' ? 'dương' : 'âm' }}, {{ s.years_span }} năm
               · tuổi {{ s.age_start }}-{{ s.age_end }}
             </span>
-            <span class="hl-stage-label">{{ s.phase_label }}</span>
           </li>
         </ol>
       </div>
 
       <!-- Bổ hướng giai đoạn -->
       <div class="lg-block lg-bo-huong hl-bo">
-        <h5 class="lg-section-title">🎯 Bổ Hướng cho giai đoạn hiện tại</h5>
+        <h5 class="lg-section-title">🎯 Đại vận đang đi</h5>
         <p v-html="renderMd(haLacLuanData.bo_huong_stage)"></p>
       </div>
 
       <!-- Closing -->
       <div class="lg-block lg-closing" v-html="renderMd(haLacLuanData.closing)"></div>
     </template>
-
-    <!-- ── 🔆 Soi 4 Sách (paradigm "Ấn Tỷ ánh sáng") ───────────────── -->
-    <template v-if="batTuData">
-      <h4 class="section-h sn-h">🔆 Soi 4 Sách Cốt — Trích Thiên Tủy + Thiệu Vĩ Hoa + Tử Bình + Hoàng Tuấn</h4>
-      <p class="sn-intro">
-        Engine 2 bậc: <b>Phù-Ức</b> (8 path) + <b>Tòng Cách</b> (4 path).
-        Cross-reference 4 sách cổ. Glossary 40 thuật ngữ tự sáng (hover để xem).
-      </p>
-      <button class="sn-btn" :disabled="soiNhieuSachLoading" @click="fetchSoiNhieuSach">
-        {{ soiNhieuSachLoading ? "⏳ Đang soi..." : "📖 Soi 4 Sách" }}
-      </button>
-      <p v-if="soiNhieuSachError" class="sn-error">{{ soiNhieuSachError }}</p>
-
-      <template v-if="soiNhieuSachData">
-        <!-- Phù-Ức -->
-        <div class="sn-card sn-phuuc" v-if="soiNhieuSachData.luan_giai_soi_nhieu_sach.phu_uc">
-          <h5>🔆 Phù-Ức Route (Ấn Tỷ ánh sáng)</h5>
-          <p>
-            <b>Path:</b>
-            <code>{{ soiNhieuSachData.luan_giai_soi_nhieu_sach.phu_uc.result.path_id }}</code>
-            · <b>Nhật chủ:</b> {{ soiNhieuSachData.luan_giai_soi_nhieu_sach.phu_uc.result.day_master_stem }}
-            ({{ soiNhieuSachData.luan_giai_soi_nhieu_sach.phu_uc.result.day_master_element }})
-            · <b>{{ soiNhieuSachData.luan_giai_soi_nhieu_sach.phu_uc.result.strength_tag.toUpperCase() }}</b>
-          </p>
-          <p>
-            ✅ <b>Dụng thần:</b>
-            <span class="sn-thanh"
-              v-for="(d, i) in soiNhieuSachData.luan_giai_soi_nhieu_sach.phu_uc.result.dung_than"
-              :key="'d'+i"
-              @mouseenter="onGlossaryHover($event, d.toLowerCase().replaceAll(' ', '_'))"
-              @mouseleave="onGlossaryLeave">{{ d }}</span>
-            <small>({{ soiNhieuSachData.luan_giai_soi_nhieu_sach.phu_uc.result.dung_than_elements.join(' + ') }})</small>
-          </p>
-          <p>
-            ❌ <b>Kỵ thần:</b>
-            <span class="sn-thanh sn-ky"
-              v-for="(k, i) in soiNhieuSachData.luan_giai_soi_nhieu_sach.phu_uc.result.ky_than"
-              :key="'k'+i">{{ k }}</span>
-          </p>
-        </div>
-
-        <!-- Tòng Cách -->
-        <div class="sn-card sn-tong" v-if="soiNhieuSachData.luan_giai_soi_nhieu_sach.tong_cach.result.is_tong">
-          <h5>🌀 Tòng Cách (TTT chương 17 — bậc 2)</h5>
-          <p><b>{{ soiNhieuSachData.luan_giai_soi_nhieu_sach.tong_cach.result.ten_viet }}</b></p>
-          <p>{{ soiNhieuSachData.luan_giai_soi_nhieu_sach.tong_cach.result.ly_do_sach }}</p>
-        </div>
-        <div class="sn-card sn-tong-none" v-else>
-          <h5>Không phải Tòng cách</h5>
-          <p>{{ soiNhieuSachData.luan_giai_soi_nhieu_sach.tong_cach.result.not_tong_reason }}</p>
-        </div>
-
-        <!-- Nguyên Lưu -->
-        <div class="sn-card sn-nl" v-if="soiNhieuSachData.luan_giai_soi_nhieu_sach.nguyen_luu">
-          <h5>🌊 Nguyên Lưu (TTT chương 19)</h5>
-          <p>
-            <b>Nguyên:</b> {{ soiNhieuSachData.luan_giai_soi_nhieu_sach.nguyen_luu.result.nguyen_element }}
-            · <b>Dòng:</b>
-            <code>{{ soiNhieuSachData.luan_giai_soi_nhieu_sach.nguyen_luu.result.luu_chain.join(' → ') }}</code>
-            · <b>Điểm:</b> {{ soiNhieuSachData.luan_giai_soi_nhieu_sach.nguyen_luu.result.cat_hung_score }}/10
-          </p>
-          <p><em>{{ soiNhieuSachData.luan_giai_soi_nhieu_sach.nguyen_luu.result.y_nghia }}</em></p>
-        </div>
-
-        <!-- Bệnh-Thuốc -->
-        <div class="sn-card sn-bt" v-if="soiNhieuSachData.luan_giai_soi_nhieu_sach.benh_thuoc">
-          <h5>💊 Bệnh-Thuốc (TTT chương 18) — {{ soiNhieuSachData.luan_giai_soi_nhieu_sach.benh_thuoc.result.overall_grade.toUpperCase() }}</h5>
-          <p>
-            <b>Bệnh phát hiện:</b> {{ soiNhieuSachData.luan_giai_soi_nhieu_sach.benh_thuoc.result.benh_count }} ·
-            <b>có thuốc:</b> {{ soiNhieuSachData.luan_giai_soi_nhieu_sach.benh_thuoc.result.co_thuoc_count }} ·
-            <b>chưa thuốc:</b> {{ soiNhieuSachData.luan_giai_soi_nhieu_sach.benh_thuoc.result.vo_thuoc_count }}
-          </p>
-          <ul class="sn-benh-list">
-            <li v-for="(b, i) in soiNhieuSachData.luan_giai_soi_nhieu_sach.benh_thuoc.result.benh_list" :key="i">
-              <strong>{{ b.benh_name }}</strong>
-              <span class="sn-sev" :data-sev="b.benh_severity">{{ b.benh_severity }}</span>
-              {{ b.thuoc_present ? '✅ có thuốc' : '⚠️ chưa thuốc' }} ·
-              <em>thuốc: {{ b.thuoc_thần }} ({{ b.thuoc_element }})</em>
-              <p>{{ b.fix_suggestion }}</p>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Full markdown render -->
-        <details class="sn-md-details">
-          <summary>📜 Xem markdown đầy đủ ({{ soiNhieuSachData.markdown.length }} chars)</summary>
-          <div class="sn-md" v-html="renderMd(soiNhieuSachData.markdown)"></div>
-        </details>
-      </template>
-    </template>
-
-    <!-- Glossary tooltip -->
-    <div v-if="glossaryHoverData && glossaryHoverData.concept" class="glossary-tooltip"
-      :style="{ left: glossaryHoverPos.x + 'px', top: glossaryHoverPos.y + 'px' }">
-      <strong>{{ glossaryHoverData.concept.ten_han_viet }}</strong>
-      <small>({{ glossaryHoverData.concept.chu_han }})</small>
-      <p>{{ glossaryHoverData.concept.nghia_co_ban }}</p>
-      <p v-if="glossaryHoverData.concept.han_viet_explained" class="gt-han"
-        v-html="renderMd(glossaryHoverData.concept.han_viet_explained)"></p>
-    </div>
 
     <!-- Citation + paradigm footer -->
     <template v-if="batTuData">
@@ -1800,68 +1514,7 @@ function formatSolarDateTime(iso) {
 <style scoped>
 .bt-panel { display: flex; flex-direction: column; gap: 14px; }
 
-/* ── Soi 4 Sách paradigm "Ấn Tỷ ánh sáng" ──────────────────────────── */
 .sn-h { color: #f5e6b1; margin-top: 24px; border-top: 1px solid rgba(245,230,177,0.2); padding-top: 16px; }
-.sn-intro { font-size: 13px; color: rgba(230,238,245,0.72); margin-bottom: 8px; }
-.sn-btn {
-  background: linear-gradient(135deg, #c25a78 0%, #d4af37 100%);
-  color: #1a1a2e; border: none; padding: 10px 18px; border-radius: 6px;
-  font-weight: 600; cursor: pointer; font-size: 14px;
-}
-.sn-btn:disabled { opacity: 0.5; cursor: wait; }
-.sn-error { color: #e85a78; font-size: 13px; margin-top: 8px; }
-.sn-card {
-  margin-top: 12px; padding: 12px 14px;
-  background: rgba(20, 20, 40, 0.4); border-radius: 8px;
-  border-left: 3px solid #c25a78;
-}
-.sn-card h5 { color: #f5e6b1; margin: 0 0 8px 0; font-size: 14px; }
-.sn-card p { margin: 4px 0; font-size: 13px; }
-.sn-tong { border-left-color: #5be5d3; }
-.sn-tong-none { border-left-color: rgba(150,150,150,0.5); opacity: 0.7; }
-.sn-nl { border-left-color: #3a6cb0; }
-.sn-bt { border-left-color: #d65a4a; }
-.sn-thanh {
-  display: inline-block; padding: 2px 8px; margin: 0 4px; border-radius: 4px;
-  background: rgba(94, 224, 122, 0.2); color: #5ab07a; font-weight: 600;
-  cursor: help; border-bottom: 1px dotted #5ab07a;
-}
-.sn-thanh.sn-ky { background: rgba(214, 90, 74, 0.2); color: #e85a4a; border-bottom-color: #e85a4a; }
-.sn-benh-list { padding-left: 18px; }
-.sn-benh-list li { margin-bottom: 10px; font-size: 13px; }
-.sn-sev {
-  display: inline-block; padding: 1px 6px; margin: 0 4px; border-radius: 3px;
-  font-size: 11px; font-weight: 600;
-}
-.sn-sev[data-sev="nặng"] { background: #d65a4a; color: white; }
-.sn-sev[data-sev="vừa"] { background: #e8c95a; color: #1a1a2e; }
-.sn-sev[data-sev="nhẹ"] { background: #5ab07a; color: white; }
-.sn-md-details { margin-top: 16px; }
-.sn-md-details summary { cursor: pointer; font-weight: 600; color: rgba(245,230,177,0.8); }
-.sn-md {
-  margin-top: 12px; padding: 16px;
-  background: rgba(10,10,25,0.6); border-radius: 6px;
-  font-size: 13px; line-height: 1.7;
-  max-height: 600px; overflow-y: auto;
-}
-
-/* Glossary tooltip */
-.glossary-tooltip {
-  position: fixed; z-index: 9999;
-  max-width: 360px; padding: 12px 14px;
-  background: rgba(15, 15, 30, 0.97); border: 1px solid #d4af37;
-  border-radius: 6px; box-shadow: 0 4px 16px rgba(0,0,0,0.6);
-  font-size: 13px; color: #e6eef5;
-  pointer-events: none;
-}
-.glossary-tooltip strong { color: #f5e6b1; font-size: 15px; }
-.glossary-tooltip small { color: #c0a878; margin-left: 6px; }
-.glossary-tooltip p { margin: 6px 0 0 0; line-height: 1.5; }
-.glossary-tooltip .gt-han {
-  font-size: 12px; color: rgba(230,238,245,0.7);
-  border-top: 1px solid rgba(245,230,177,0.2);
-  padding-top: 6px; margin-top: 8px;
-}
 
 .bt-note {
   font-size: calc(15px * var(--reading-scale));
@@ -3497,84 +3150,10 @@ function formatSolarDateTime(iso) {
   border-top: 1px dashed rgba(255, 255, 255, 0.08);
   padding-top: 8px;
 }
-.tn-ho-pair {
-  margin: 8px 0;
-  padding: 8px;
-  background: rgba(0, 0, 0, 0.15);
-  border-radius: 4px;
-}
-.tn-ho-pair p { margin: 4px 0; font-size: 12px; }
-.tn-ho-pair em { color: var(--accent-gold-soft, #f5e6b1); font-style: italic; }
-.tn-narr { font-size: 11px; color: var(--text-secondary, rgba(230, 238, 245, 0.65)); }
-.tn-thoi-block {
-  margin: 10px 0;
-  padding: 8px;
-  background: rgba(0, 0, 0, 0.18);
-  border-radius: 4px;
-  border-left: 2px solid var(--accent-teal, #5be5d3);
-}
-.tn-thoi-block p { margin: 4px 0; font-size: 12px; line-height: 1.6; }
-.tn-thoi-detail p b { color: var(--accent-gold-soft, #f5e6b1); }
-.tn-source {
-  font-size: 10px;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.4));
-  text-align: right;
-  margin: 4px 0 0;
-}
+.tn-narr { font-size: 13px; line-height: 1.6; color: var(--read-fg-2, var(--text-secondary, rgba(230, 238, 245, 0.75))); margin: 6px 0; }
+.tn-loi-sach { display: block; margin-top: 4px; font-style: italic; color: var(--read-fg-2, var(--text-secondary, rgba(230, 238, 245, 0.75))); }
+.tn-loi-sach small { font-style: normal; opacity: 0.8; }
 
-/* ── Luận Giải Sâu (vòng 12+) ──────────────────────────────────────────── */
-.lgs-trigger { margin-top: 14px; }
-.lgs-btn {
-  background: linear-gradient(135deg, rgba(232, 201, 90, 0.18), rgba(91, 229, 211, 0.16));
-  border: 1px solid rgba(232, 201, 90, 0.4);
-  color: var(--accent-gold-soft, #f5e6b1);
-  font-size: 13px;
-  padding: 9px 14px;
-}
-.lgs-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, rgba(232, 201, 90, 0.28), rgba(91, 229, 211, 0.24));
-}
-.lgs-result { margin-top: 14px; border-left-color: var(--accent-gold, #e8c95a); }
-.lgs-tong {
-  background: rgba(232, 201, 90, 0.06);
-  border-left: 3px solid var(--accent-gold, #e8c95a);
-  padding: 12px 14px;
-  margin: 10px 0 14px;
-  border-radius: 4px;
-}
-.lgs-h {
-  color: var(--accent-teal, #5be5d3);
-  font-size: 14px;
-  margin: 16px 0 8px;
-  border-bottom: 1px dashed rgba(91, 229, 211, 0.25);
-  padding-bottom: 4px;
-}
-.lgs-section {
-  margin: 8px 0;
-  padding: 8px 12px;
-  font-size: 12.5px;
-  line-height: 1.65;
-}
-.lgs-section.lgs-ironrule {
-  background: rgba(245, 176, 140, 0.05);
-  border-left: 2px solid var(--accent-coral, #f5b08c);
-  border-radius: 4px;
-}
-.lgs-section.lgs-phuong-phap {
-  background: linear-gradient(135deg, rgba(91, 229, 211, 0.05), rgba(232, 201, 90, 0.04));
-  border-left: 3px solid var(--accent-teal, #5be5d3);
-  border-radius: 4px;
-  padding: 12px 14px;
-  margin-top: 14px;
-}
-.lgs-section.lgs-guard {
-  font-size: 11.5px;
-  font-style: italic;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.65));
-  border-top: 1px dashed rgba(255, 255, 255, 0.08);
-  margin-top: 14px;
-  padding-top: 10px;
-}
 .md-h5 {
   color: var(--accent-gold-soft, #f5e6b1);
   font-size: 13px;

@@ -71,6 +71,12 @@ class HoQuaiResult:
         return asdict(self)
 
 
+# Câu nguyên văn (Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người», tr. 36).
+LOI_QUE_HO = ("Quẻ Hỗ là quẻ nằm sẵn trong lòng quẻ Tiên Thiên và Hậu Thiên, nó có vai trò hỗ trợ, làm cho các tín hiệu "
+              "phong phú thêm, bổ trợ, làm sáng tỏ thêm về nhiều mặt trong dự đoán.")
+TRANG_QUE_HO = 36
+
+
 def derive_ho_quai(source_binary_top_down: str, source_name: str = "") -> HoQuaiResult:
     """Tính Hỗ quái từ 1 quẻ 6 hào.
 
@@ -107,15 +113,10 @@ def derive_ho_quai(source_binary_top_down: str, source_name: str = "") -> HoQuai
     ngoai_ho_meta = TRIGRAM_META.get(ngoai_ho_trigram, {})
 
     narrative = (
-        f"**Hỗ quái của {source_name or source_binary_top_down}**:\n\n"
-        f"- Nội Hỗ (hào 2-3-4) = **{noi_ho_trigram}** ({noi_ho_meta.get('tuong','?')}) — "
-        f"hành {noi_ho_meta.get('element','?').title()}\n"
-        f"- Ngoại Hỗ (hào 3-4-5) = **{ngoai_ho_trigram}** ({ngoai_ho_meta.get('tuong','?')}) — "
-        f"hành {ngoai_ho_meta.get('element','?').title()}\n"
-        f"- Hỗ Quái = **{ngoai_ho_trigram}-{noi_ho_trigram}**"
-        + (f" = {ho_name_vi}" if ho_name_vi else "") + "\n\n"
-        f"Theo Xuân Cang: 'Hỗ quái phản ánh BỔ SUNG cho quẻ chính' — đây là KHÍ ẨN "
-        "bên trong quẻ, dòng chảy ngầm dưới biểu hiện rõ ràng."
+        f"Quẻ hỗ của {source_name or source_binary_top_down}: hào 2, 3, 4 làm quẻ nội là {noi_ho_trigram}; "
+        f"hào 3, 4, 5 làm quẻ ngoại là {ngoai_ho_trigram}"
+        + (f"; ghép lại là quẻ {ho_name_vi}. " if ho_name_vi else ". ")
+        + f"Sách: «{LOI_QUE_HO}» (tr. {TRANG_QUE_HO})"
     )
 
     return HoQuaiResult(
@@ -131,27 +132,11 @@ def derive_ho_quai(source_binary_top_down: str, source_name: str = "") -> HoQuai
     )
 
 
-_HEXAGRAM_CACHE: dict[str, str] | None = None
-
-
 def _lookup_hexagram_by_binary(binary_td: str) -> str | None:
-    """Lookup tên 64 quẻ từ binary top-down. Load từ data/seeds/hexagrams_master.json."""
-    global _HEXAGRAM_CACHE
-    if _HEXAGRAM_CACHE is None:
-        import json
-        from pathlib import Path
-        try:
-            data_path = Path(__file__).resolve().parent.parent.parent / "data" / "seeds" / "hexagrams_master.json"
-            if data_path.exists():
-                with open(data_path, encoding="utf-8") as f:
-                    data = json.load(f)
-                _HEXAGRAM_CACHE = {
-                    rec["binary"]: rec["name_vi"]
-                    for rec in data.get("records", [])
-                    if "binary" in rec and "name_vi" in rec
-                }
-            else:
-                _HEXAGRAM_CACHE = {}
-        except Exception:
-            _HEXAGRAM_CACHE = {}
-    return _HEXAGRAM_CACHE.get(binary_td)
+    """Tên quẻ sáu hào theo dãy hào đọc từ trên xuống, lấy từ bảng 64 quẻ của lõi (luôn có sẵn trong mã)."""
+    from core.hexagram import get_hexagram_by_binary
+
+    try:
+        return get_hexagram_by_binary(binary_td).name_vi
+    except Exception:
+        return None

@@ -34,8 +34,13 @@ def dung() -> dict:
         st = cast_bat_tu(birth_datetime_local=NGAY_SINH, gender=GIOI)
     finally:
         dai_van._bay_gio = that
+    from engine.ha_lac import cast_ha_lac, compose_ha_lac_luan_giai, tuoi_ha_lac
+
+    hl = cast_ha_lac(birth_datetime_local=NGAY_SINH, gender=GIOI)
     return {
         "ngay_sinh": NGAY_SINH, "gioi": GIOI,
+        "ha_lac_state": hl,
+        "ha_lac_luan": compose_ha_lac_luan_giai(hl, current_age=tuoi_ha_lac(hl, "2026-12-24T12:00")),
         "bat_tu_state": st,
         "luu_nien": analyze_luu_nien(st, target_year=NAM_XET, current_age=TUOI),
         "hon_nhan": analyze_hon_nhan(st),

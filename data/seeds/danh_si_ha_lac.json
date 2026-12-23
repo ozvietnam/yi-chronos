@@ -21,18 +21,32 @@
       "tho": 50,
       "ngay_sinh_am": "5 tháng 4 Kỷ Sửu (19-5-1889 dương)",
       "gio_sinh": "Bính Tý",
-      "can_chi": {"nam": "Kỷ Sửu", "thang": "Kỷ Tỵ", "ngay": "Ất Mùi", "gio": "Bính Tý"},
+      "can_chi": {
+        "nam": "Kỷ Sửu",
+        "thang": "Kỷ Tỵ",
+        "ngay": "Ất Mùi",
+        "gio": "Bính Tý"
+      },
       "cau_truc_ha_lac": {
         "tien_thien": "Sơn Thủy Mông",
         "ho_tien_thien": "Địa Lôi Phục",
         "hau_thien": "Địa Sơn Khiêm",
         "ho_hau_thien": "Lôi Thủy Giải",
-        "hoa_cong": "Cấn ở Tiên Thiên, Hậu Thiên (Núi)",
-        "nguyen_dong": "Hào 1 Tiết",
-        "menh_hop_cach": "trung bình"
+        "hoa_cong": "Chấn ở Hỗ Tiên thiên",
+        "menh_hop_cach": "trung bình",
+        "thien_nguyen_khi": "Không",
+        "dia_nguyen_khi": "Cấn ở Tiên thiên, Hậu thiên"
       },
       "paradigm_cot": "MÔNG — giáo hóa dân thời mông muội",
-      "tac_pham_tieu_bieu": ["Thề Non Nước", "Giấc Mộng Lớn", "Hầu Trời", "Lên Sáu", "Lên Tám", "Quốc Sử Huấn Mông", "An Nam Tạp Chí"],
+      "tac_pham_tieu_bieu": [
+        "Thề Non Nước",
+        "Giấc Mộng Lớn",
+        "Hầu Trời",
+        "Lên Sáu",
+        "Lên Tám",
+        "Quốc Sử Huấn Mông",
+        "An Nam Tạp Chí"
+      ],
       "phat_hien_dat": [
         "Tên SƠN+THỦY khớp Tiên Thiên Sơn Thủy Mông — Hóa Công đưa người tự đặt tên khớp mệnh",
         "Viết Lên Sáu, Lên Tám, Quốc Sử HUẤN MÔNG — chính chữ MÔNG trong tên sách",
@@ -55,18 +69,33 @@
       "tho": 94,
       "ngay_sinh_am": "16 tháng 8 Canh Thân (27-9-1920 dương)",
       "gio_sinh": "Dậu",
-      "can_chi": {"nam": "Canh Thân", "thang": "Ất Dậu", "ngay": "Mậu Tý", "gio": "Tân Dậu"},
+      "can_chi": {
+        "nam": "Canh Thân",
+        "thang": "Ất Dậu",
+        "ngay": "Mậu Tý",
+        "gio": "Tân Dậu"
+      },
       "menh_ngu_hanh": "Mộc (thạch lựu)",
       "cau_truc_ha_lac": {
         "tien_thien": "Trạch Phong Đại Quá",
         "ho_tien_thien": "Thuần Càn",
         "hau_thien": "Phong Thiên Tiểu Súc",
         "ho_hau_thien": "Hỏa Trạch Khuê",
-        "hoa_cong": "Đoài (Đầm) ở CẢ Tiên + Hậu Thiên",
-        "menh_hop_cach": "trung bình cao"
+        "hoa_cong": "Đoài ở Tiên thiên và Hỗ Hậu thiên",
+        "menh_hop_cach": "trung bình cao",
+        "thien_nguyen_khi": "Không",
+        "dia_nguyen_khi": "Không"
       },
       "paradigm_cot": "ĐẠI QUÁ → TIỂU SÚC — phi thường tự nhiên, không gồng",
-      "tac_pham_tieu_bieu": ["Dế Mèn Phiêu Lưu Ký", "Vợ Chồng A Phủ", "Truyện Tây Bắc", "Miền Tây", "Cát Bụi Chân Ai", "Một Người Bạn", "Chuyện Cũ Hà Nội (Sáo Diều)"],
+      "tac_pham_tieu_bieu": [
+        "Dế Mèn Phiêu Lưu Ký",
+        "Vợ Chồng A Phủ",
+        "Truyện Tây Bắc",
+        "Miền Tây",
+        "Cát Bụi Chân Ai",
+        "Một Người Bạn",
+        "Chuyện Cũ Hà Nội (Sáo Diều)"
+      ],
       "phat_hien_dat": [
         "Tên SEN (cây trong Đầm) + TÔ (sông thành Đầm) khớp Trạch (Đầm) Tiên Thiên",
         "Đại Quá = 3 phi thường: NGƯỜI tài + THỜI cách mạng + VIỆC 150+ đầu sách",
@@ -86,7 +115,9 @@
       "but_danh": "Nguyên Ngọc",
       "nam_sinh": 1932,
       "ngay_sinh": "5-9-1932 giờ Mão (tháng 7 âm theo Hà Lạc do trước tiết Bạch Lộ)",
-      "can_chi": {"nam": "Nhâm Thân"},
+      "can_chi": {
+        "nam": "Nhâm Thân"
+      },
       "cau_truc_ha_lac": {
         "tien_thien": "Địa Phong Thăng",
         "ho_tien_thien": "Lôi Trạch Quy Muội",
@@ -98,7 +129,15 @@
         "menh_hop_cach": "có"
       },
       "paradigm_cot": "THĂNG — mầm cây len lỏi vượt đá sỏi lên trên + TỶ (gần gũi, sánh vai)",
-      "tac_pham_tieu_bieu": ["Đất Nước Đứng Lên (Núp)", "Rừng Xà Nu", "Đất Quảng", "Mạch Nước Ngầm", "Mùa Hoa Thuốc Phiện Cuối Cùng", "Đường Chúng Ta Đi", "Có Một Đường Mòn Trên Biển Đông"],
+      "tac_pham_tieu_bieu": [
+        "Đất Nước Đứng Lên (Núp)",
+        "Rừng Xà Nu",
+        "Đất Quảng",
+        "Mạch Nước Ngầm",
+        "Mùa Hoa Thuốc Phiện Cuối Cùng",
+        "Đường Chúng Ta Đi",
+        "Có Một Đường Mòn Trên Biển Đông"
+      ],
       "phat_hien_dat": [
         "Tác phẩm toàn tên ĐẤT + NƯỚC — khớp Tiên Thiên Địa Phong + Hậu Thiên Thủy Địa",
         "1955 quẻ BÍ Hào 2 → gặp Núp ở Tây Nguyên → viết Đất Nước Đứng Lên = paradigm 'trang sức cho người' (giống Tản Đà cùng năm Bí Hào 2 viết Thề Non Nước)",
@@ -114,20 +153,33 @@
       "ten_that": "Trần Đăng Khoa",
       "nam_sinh": 1958,
       "ngay_sinh": "26-4-1958 giờ Dậu (8-3 Mậu Tuất âm)",
-      "can_chi": {"nam": "Mậu Tuất"},
+      "can_chi": {
+        "nam": "Mậu Tuất"
+      },
       "menh_ngu_hanh": "Mộc",
       "cau_truc_ha_lac": {
         "tien_thien": "Phong Địa Quán",
         "ho_tien_thien": "Sơn Địa Bác",
         "hau_thien": "Địa Thiên Thái",
         "ho_hau_thien": "Lôi Trạch Quy Muội",
-        "thien_nguyen_khi": "Có (về cuối đời)",
-        "dia_nguyen_khi": "Có (Khôn)",
+        "thien_nguyen_khi": "Không",
+        "dia_nguyen_khi": "Càn ở Hậu thiên",
         "menh_hop_cach": "thấp",
-        "tu_quan": "Có (tín hiệu thần đồng)"
+        "tu_quan": "Có (tín hiệu thần đồng)",
+        "hoa_cong": "Chấn ở Hỗ Hậu thiên"
       },
       "paradigm_cot": "QUÁN — quan sát + suy ngẫm; thần đồng phụ tá trong thời thịnh",
-      "tac_pham_tieu_bieu": ["Góc Sân và Khoảng Trời", "Hạt Gạo Làng Ta", "Côn Sơn", "Đêm Côn Sơn", "Khi Mùa Thu Sang", "Mưa", "Đánh Thần Hạn", "Đợi Mưa Trên Đảo Sinh Tồn", "Chân Dung và Đối Thoại"],
+      "tac_pham_tieu_bieu": [
+        "Góc Sân và Khoảng Trời",
+        "Hạt Gạo Làng Ta",
+        "Côn Sơn",
+        "Đêm Côn Sơn",
+        "Khi Mùa Thu Sang",
+        "Mưa",
+        "Đánh Thần Hạn",
+        "Đợi Mưa Trên Đảo Sinh Tồn",
+        "Chân Dung và Đối Thoại"
+      ],
       "phat_hien_dat": [
         "Hào 5 Quán (7-15t) = thần đồng + phụ tá Xuân Diệu (nguyên thủ) → tập thơ Góc Sân và Khoảng Trời in 30+ lần",
         "Quẻ Hỗ SƠN ĐỊA BÁC (âm thịnh dương suy) báo trước Hào 5 chỉ là 'trái lớn còn lại trên cành' — đáng để chín rụng, ăn rồi là hết",
@@ -143,7 +195,10 @@
       "ten_that": "Trần Nhuận Minh",
       "nam_sinh": 1944,
       "ngay_sinh": "20-8 Giáp Thân âm, giờ Tị",
-      "can_chi": {"nam": "Giáp Thân", "thang": "Quý Dậu"},
+      "can_chi": {
+        "nam": "Giáp Thân",
+        "thang": "Quý Dậu"
+      },
       "que_huong": "Điền Trì, Nam Sách, Hải Dương",
       "cau_truc_ha_lac": {
         "tien_thien": "Thủy Sơn Kiển",
@@ -153,7 +208,16 @@
         "khi_chat": "3 quẻ Khảm (Nước) + 2 quẻ Cấn (Núi)"
       },
       "paradigm_cot": "KIỂN — gian nan + sống chèo lái mà không cưỡng hành lang",
-      "tac_pham_tieu_bieu": ["Đá Cháy (trường ca)", "Nhà Thơ và Hoa Cỏ", "Bá Kim", "Thím Hai Vui", "Dân Con", "Tình Chát", "Hoành Mô Mây Trắng", "Chơi Thuyền Trên Vịnh Hạ Long"],
+      "tac_pham_tieu_bieu": [
+        "Đá Cháy (trường ca)",
+        "Nhà Thơ và Hoa Cỏ",
+        "Bá Kim",
+        "Thím Hai Vui",
+        "Dân Con",
+        "Tình Chát",
+        "Hoành Mô Mây Trắng",
+        "Chơi Thuyền Trên Vịnh Hạ Long"
+      ],
       "phat_hien_dat": [
         "Bà đỡ nói khi sinh ra: 'Thằng này rồi sẽ khổ' = nhận ra thời Kiển ngay khi sinh",
         "Sống đúng lời quẻ: 'không đi Đông Bắc, đi Tây Nam' — nhưng số phận đẩy đi Quảng Ninh (Đông Bắc) = đi đúng từng chữ trong lời quẻ",
@@ -169,18 +233,34 @@
       "ten_that": "Nguyễn Thị Thu Huệ",
       "nam_sinh": 1966,
       "ngay_sinh": "12-8-1966 sau 3h sáng (26-6 Bính Ngọ âm, giờ Dần) — Hà Lạc tính tháng 7",
-      "can_chi": {"nam": "Bính Ngọ", "thang": "Bính Thân", "ngay": "Quý Mão", "gio": "Giáp Dần"},
+      "can_chi": {
+        "nam": "Bính Ngọ",
+        "thang": "Bính Thân",
+        "ngay": "Quý Mão",
+        "gio": "Giáp Dần"
+      },
       "cau_truc_ha_lac": {
         "tien_thien": "Thiên Địa Bĩ",
         "ho_tien_thien": "Phong Sơn Tiệm",
-        "hau_thien": "Trạch Địa Tụy (?)",
-        "thien_nguyen_khi": "Càn ở Hỗ Tiên Thiên",
+        "hau_thien": "Địa Trạch Lâm",
+        "thien_nguyen_khi": "Cấn ở Hỗ Tiên thiên",
         "dia_nguyen_khi": "Không",
         "menh_hop_cach": "trung bình cao",
-        "hao_chu_menh": "Hào 6 dương quẻ Bĩ"
+        "hao_chu_menh": "Hào 6 dương quẻ Bĩ",
+        "ho_hau_thien": "Địa Lôi Phục",
+        "hoa_cong": "Không"
       },
       "paradigm_cot": "BĨ — bế tắc + sứ mạng đi vào thân phận Bĩ + an ủi họ",
-      "tac_pham_tieu_bieu": ["Người Đàn Bà Trong Phòng Xử Án", "Mini Xinh Đẹp", "Ám Cảnh", "Cát Đợi", "Phù Thủy", "Hậu Thiên Đường", "Ông Mãi", "Mọi Giấc Đời Nằm Nhớ"],
+      "tac_pham_tieu_bieu": [
+        "Người Đàn Bà Trong Phòng Xử Án",
+        "Mini Xinh Đẹp",
+        "Ám Cảnh",
+        "Cát Đợi",
+        "Phù Thủy",
+        "Hậu Thiên Đường",
+        "Ông Mãi",
+        "Mọi Giấc Đời Nằm Nhớ"
+      ],
       "phat_hien_dat": [
         "Mệnh Bĩ NHƯNG bản thân không bĩ — Trời đất trao quẻ Bĩ là để GÁNH sứ mạng đi sâu vào thân phận Bĩ của người khác",
         "Truyện Mini Xinh Đẹp = thân phận thiếu tá nghỉ hưu nuôi chó Nhật + suýt phá sản = ứng nghiệm hào 1 Bĩ",
@@ -196,7 +276,12 @@
       "nam_sinh": 1912,
       "nam_mat": 1984,
       "ngay_sinh": "8-1-1912 giờ Dậu (20-11 Tân Hợi âm) — Hà Lạc tính tháng 12 do trước Tiểu Hàn",
-      "can_chi": {"nam": "Tân Hợi", "thang": "Tân Sửu", "ngay": "Quý Mùi", "gio": "Tân Dậu"},
+      "can_chi": {
+        "nam": "Tân Hợi",
+        "thang": "Tân Sửu",
+        "ngay": "Quý Mùi",
+        "gio": "Tân Dậu"
+      },
       "menh_ngu_hanh": "Kim (trâm thoa)",
       "cau_truc_ha_lac": {
         "tien_thien": "Phong Địa Quán",
@@ -209,7 +294,16 @@
         "ghi_chu": "Cấu trúc GIỐNG HỆT Trần Đăng Khoa — khác Hóa Công + Mệnh hợp cách"
       },
       "paradigm_cot": "QUÁN + THÁI — quan sát rộng lớn + sự nghiệp viết sách giáo hóa",
-      "tac_pham_tieu_bieu": ["Kinh Dịch Đạo của Người Quân Tử", "Đại Cương Văn Học Sử Trung Quốc", "Tô Đông Pha", "Hướng Sắc Trong Vườn Văn", "Đại Cương Triết Học Trung Quốc", "Khảo Luận Về Ngữ Pháp Việt Nam", "Đông Kinh Nghĩa Thục", "100+ đầu sách + dịch Chiến Tranh Hòa Bình"],
+      "tac_pham_tieu_bieu": [
+        "Kinh Dịch Đạo của Người Quân Tử",
+        "Đại Cương Văn Học Sử Trung Quốc",
+        "Tô Đông Pha",
+        "Hướng Sắc Trong Vườn Văn",
+        "Đại Cương Triết Học Trung Quốc",
+        "Khảo Luận Về Ngữ Pháp Việt Nam",
+        "Đông Kinh Nghĩa Thục",
+        "100+ đầu sách + dịch Chiến Tranh Hòa Bình"
+      ],
       "phat_hien_dat": [
         "Hào 4 Quán chủ mệnh: 'Xem vẻ sáng đất nước, lợi dụng địa vị gần nguyên thủ' — nguyên thủ của ông = cha mẹ + bác cả (chữ Hán) + bác hai (Đông Kinh Nghĩa Thục) + bác ba",
         "Đi học Cao đẳng Công chánh sau làm thủy lợi 10 năm = ĐI CHỆCH hành lang",
@@ -225,7 +319,9 @@
       "ten_that": "Đoàn Thị Lam Luyến",
       "nam_sinh": 1951,
       "ngay_sinh": "18-7-1951 (15-6 Tân Mão âm)",
-      "can_chi": {"nam": "Tân Mão"},
+      "can_chi": {
+        "nam": "Tân Mão"
+      },
       "menh_ngu_hanh": "Mộc (thể tùng bách)",
       "cau_truc_ha_lac": {
         "tien_thien": "Lôi Thiên Đại Tráng",
@@ -237,7 +333,12 @@
         "menh_hop_cach": "trung bình thấp"
       },
       "paradigm_cot": "ĐẠI TRÁNG truân chuyên — sấm sét nữ tính + truân chuyên đường tình",
-      "tac_pham_tieu_bieu": ["Lỡ Một Thì Con Gái", "Cánh Cửa Nhớ Bà", "Chồng Chị Chồng Em (giải thưởng thơ Văn Nghệ 1990)", "Châm Khói"],
+      "tac_pham_tieu_bieu": [
+        "Lỡ Một Thì Con Gái",
+        "Cánh Cửa Nhớ Bà",
+        "Chồng Chị Chồng Em (giải thưởng thơ Văn Nghệ 1990)",
+        "Châm Khói"
+      ],
       "phat_hien_dat": [
         "Mệnh Đại Tráng + sinh tháng 6 (sấm không lành) + Mộc gặp Càn = mơ mộng hão huyền + truân chuyên",
         "15t (1965) quẻ Lâm = thi thơ Thiếu Nhi cùng Trần Đăng Khoa",
@@ -253,10 +354,12 @@
       "ten_that": "Văn Tâm (Tầm Dương)",
       "nam_sinh": 1933,
       "ngay_sinh": "5-9-1933 giờ Tị (16-7 Quý Dậu âm)",
-      "can_chi": {"nam": "Quý Dậu"},
+      "can_chi": {
+        "nam": "Quý Dậu"
+      },
       "cau_truc_ha_lac": {
         "tien_thien": "Sơn Trạch Tổn",
-        "ho_tien_thien": "(không rõ OCR)",
+        "ho_tien_thien": "Địa Lôi Phục",
         "hau_thien": "Trạch Địa Tụy",
         "ho_hau_thien": "Phong Sơn Tiệm",
         "thien_nguyen_khi": "Khôn (sinh Quý, được 2 quẻ Khôn)",
@@ -265,7 +368,12 @@
         "ghi_chu": "Hào 6 Tổn = tổn người ích mình → đã chuyển sang ích người tổn mình"
       },
       "paradigm_cot": "TỔN HẦM — tổn mình ích người, rũ bụi đường trường văn học",
-      "tac_pham_tieu_bieu": ["Vũ Trọng Phụng — Nhà Văn Hiện Thực (1957)", "Tản Đà — Khối Mâu Thuẫn Lớn", "Góp Lời Thiên Cổ Sự (Giải thưởng Hội Nhà Văn 1992)", "Đoàn Phú Tứ — Con Người và Tác Phẩm"],
+      "tac_pham_tieu_bieu": [
+        "Vũ Trọng Phụng — Nhà Văn Hiện Thực (1957)",
+        "Tản Đà — Khối Mâu Thuẫn Lớn",
+        "Góp Lời Thiên Cổ Sự (Giải thưởng Hội Nhà Văn 1992)",
+        "Đoàn Phú Tứ — Con Người và Tác Phẩm"
+      ],
       "phat_hien_dat": [
         "1957 viết Vũ Trọng Phụng = quẻ Đại Tráng Hào 6 = con dê húc sừng vào dậu thưa → tai họa: 30 năm Vũ Trọng Phụng bị cấm",
         "Văn Tâm phải rời ĐHSP, dạy phổ thông → 30 năm sau Vũ Trọng Phụng mới được phục hồi",
@@ -280,7 +388,12 @@
       "ten_that": "Khương Hữu Dụng",
       "nam_sinh": 1907,
       "ngay_sinh": "13-2-1907 giờ Tý (mồng 1 tháng Giêng Đinh Mùi — giờ đầu tiên của năm mới)",
-      "can_chi": {"nam": "Đinh Mùi", "thang": "Nhâm Thân", "ngay": "Quý Tị", "gio": "Nhâm Tý"},
+      "can_chi": {
+        "nam": "Đinh Mùi",
+        "thang": "Nhâm Thân",
+        "ngay": "Quý Tị",
+        "gio": "Nhâm Tý"
+      },
       "cau_truc_ha_lac": {
         "tien_thien": "Thủy Lôi Truân",
         "ho_tien_thien": "Sơn Địa Bác",
@@ -292,7 +405,12 @@
         "menh_hop_cach": "trung bình"
       },
       "paradigm_cot": "TRUÂN — đầu thời hiểm nạn + mở đường thời mới, cần quý nhân + bạn hiền",
-      "tac_pham_tieu_bieu": ["Từ Đêm Mười Chín (trường ca anh hùng ca đầu tiên cách mạng VN)", "Kinh Nhật Tụng", "Tiếng Dân", "Thơ dịch Đường (cực phách)"],
+      "tac_pham_tieu_bieu": [
+        "Từ Đêm Mười Chín (trường ca anh hùng ca đầu tiên cách mạng VN)",
+        "Kinh Nhật Tụng",
+        "Tiếng Dân",
+        "Thơ dịch Đường (cực phách)"
+      ],
       "phat_hien_dat": [
         "Sinh giờ Tý mồng 1 tháng Giêng = đầu thời hiểm",
         "Bị đày ra Quảng Bình + Côn Tum + cách chức vì 'cái loa của Phan Bội Châu'",
@@ -308,7 +426,12 @@
       "ten_that": "Xuân Cang",
       "nam_sinh": 1932,
       "ngay_sinh": "25-12-1932 giờ Thìn (28-11 Nhâm Thân âm)",
-      "can_chi": {"nam": "Nhâm Thân", "thang": "Nhâm Tý", "ngay": "Canh Thân", "gio": "Canh Thìn"},
+      "can_chi": {
+        "nam": "Nhâm Thân",
+        "thang": "Nhâm Tý",
+        "ngay": "Canh Thân",
+        "gio": "Canh Thìn"
+      },
       "cau_truc_ha_lac": {
         "tien_thien": "Sơn Thiên Đại Súc",
         "ho_tien_thien": "Lôi Trạch Quy Muội",
@@ -320,7 +443,15 @@
         "menh_hop_cach": "trung bình cao"
       },
       "paradigm_cot": "ĐẠI SÚC — đốc thực huy quang (chứa trữ tài đức + tỏa sáng)",
-      "tac_pham_tieu_bieu": ["Những Ngày Thường Đã Cháy Lên", "Con Bé Như Thư Vàng", "Đến Thân", "Nụ Hoa Cau", "Bát Tự Hà Lạc và Quỹ Đạo Đời Người", "Chặng Đường Nóng Bỏng (hồi ký Hoàng Quốc Việt)", "Tổng biên tập báo Lao Động"],
+      "tac_pham_tieu_bieu": [
+        "Những Ngày Thường Đã Cháy Lên",
+        "Con Bé Như Thư Vàng",
+        "Đến Thân",
+        "Nụ Hoa Cau",
+        "Bát Tự Hà Lạc và Quỹ Đạo Đời Người",
+        "Chặng Đường Nóng Bỏng (hồi ký Hoàng Quốc Việt)",
+        "Tổng biên tập báo Lao Động"
+      ],
       "phat_hien_dat": [
         "Hào 4 Đại Súc 'ngăn cái ác từ đầu' → cha mẹ đánh đòn từ nhỏ ngăn ác trước khi nó nảy",
         "Tác giả tự bạch: chính cuốn sách Hà Lạc này là 'hành trình tìm mình'",
@@ -334,27 +465,43 @@
   "paradigm_cross_references": [
     {
       "paradigm": "Tên người = Tên quẻ Tiên Thiên",
-      "cases": ["tan_da (Tản+Đà = Sơn+Thủy = Mông)", "to_hoai (Sen+Tô = Đầm = Trạch)"]
+      "cases": [
+        "tan_da (Tản+Đà = Sơn+Thủy = Mông)",
+        "to_hoai (Sen+Tô = Đầm = Trạch)"
+      ]
     },
     {
       "paradigm": "Cùng cấu trúc khác Hóa Công → khác kết quả",
-      "cases": ["tran_dang_khoa vs nguyen_hien_le (cùng Quán+Thái, TĐK thần đồng nhưng hối tiếc, NHL bền vững 100+ sách)"]
+      "cases": [
+        "tran_dang_khoa vs nguyen_hien_le (cùng Quán+Thái, TĐK thần đồng nhưng hối tiếc, NHL bền vững 100+ sách)"
+      ]
     },
     {
       "paradigm": "Anh em ruột — cấu trúc đối ngẫu",
-      "cases": ["tran_dang_khoa (Đất+Trời+Gió) vs tran_nhuan_minh (Nước+Núi+Lửa+Sấm) — cùng làng quê Hải Dương"]
+      "cases": [
+        "tran_dang_khoa (Đất+Trời+Gió) vs tran_nhuan_minh (Nước+Núi+Lửa+Sấm) — cùng làng quê Hải Dương"
+      ]
     },
     {
       "paradigm": "Bí Hào 2 = năm sự nghiệp tiêu biểu",
-      "cases": ["tan_da 1920 viết Thề Non Nước", "nguyen_ngoc 1955 gặp Núp viết Đất Nước Đứng Lên"]
+      "cases": [
+        "tan_da 1920 viết Thề Non Nước",
+        "nguyen_ngoc 1955 gặp Núp viết Đất Nước Đứng Lên"
+      ]
     },
     {
       "paradigm": "Người KHÔNG biết Hà Lạc vẫn sống đúng paradigm",
-      "cases": ["to_hoai (94t, 150 đầu sách)", "tran_nhuan_minh (chèo lái không cưỡng hành lang)", "khuong_huu_dung (gặp đúng quý nhân Phan Bội Châu)"]
+      "cases": [
+        "to_hoai (94t, 150 đầu sách)",
+        "tran_nhuan_minh (chèo lái không cưỡng hành lang)",
+        "khuong_huu_dung (gặp đúng quý nhân Phan Bội Châu)"
+      ]
     },
     {
       "paradigm": "Ngày mất ứng nghiệm Lời Hào",
-      "cases": ["tan_da Tiểu Súc Hào 3 ngày 20-4-1939 'xe rời mất trục' = tắm đầm nước cảm chết"]
+      "cases": [
+        "tan_da Tiểu Súc Hào 3 ngày 20-4-1939 'xe rời mất trục' = tắm đầm nước cảm chết"
+      ]
     }
   ]
 }

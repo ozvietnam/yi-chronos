@@ -1989,12 +1989,8 @@ def ha_lac_luan_giai_endpoint(request: HaLacLuanGiaiRequest) -> dict[str, object
     )
     age = request.current_age
     if age is None:
-        try:
-            from datetime import datetime
-            birth_year = int(request.birth_datetime_local[:4])
-            age = datetime.now().year - birth_year
-        except (ValueError, IndexError):
-            age = None
+        from engine.ha_lac import tuoi_ha_lac
+        age = tuoi_ha_lac(state)          # năm sinh là tuổi 1, như sách đếm («Tám chữ Hà Lạc», tr. 40, 43)
     luan = compose_ha_lac_luan_giai(state, current_age=age)
     return {
         "algorithm_version": ALGORITHM_VERSION,
