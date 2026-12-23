@@ -1306,26 +1306,8 @@ def _detect_sat_tang_an_thau(state: dict) -> dict | None:
 
 
 def _build_dung_than_cascade(state: dict) -> list[dict]:
-    """Build cascade 2-3 Dụng Thần theo Thiệu Vĩ Hoa tr. 101-109.
-
-    Output structure cho UI hiển thị #1/#2/#3 priority.
-    """
-    from .dung_than import determine_dung_than_cascade
-    ngu_hanh = state.get("ngu_hanh", {})
-    counts = ngu_hanh.get("counts", {})
-    assessment = ngu_hanh.get("day_master_assessment", {})
-    day_element = (assessment.get("day_master_element") or "").lower()
-    strength_tag = assessment.get("strength_tag", "balanced")
-    if not day_element or not counts:
-        return []
-    try:
-        return determine_dung_than_cascade(
-            day_element=day_element,
-            element_counts=counts,
-            strength_tag=strength_tag,
-        )
-    except Exception:
-        return []
+    """Các bậc dụng thần sách nêu cho trường hợp của lá (Thiệu Vĩ Hoa, tr. 378–386)."""
+    return list((state.get("dung_than") or {}).get("thu_tu") or [])
 
 
 def _detect_tu_tru_kho(state: dict) -> dict | None:

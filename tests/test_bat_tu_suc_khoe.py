@@ -65,13 +65,13 @@ def test_founder_constitution_thủy_nhược(founder_sk):
     assert c["primary_tang"] == "Thận"
 
 
-def test_founder_dai_van_warnings_tho(founder_sk):
-    """Đại Vận có khí Thổ (= Kỵ Thần) → cảnh báo tạng Tỳ."""
+def test_founder_dai_van_warnings_theo_ky_than(founder_sk):
+    """Đại vận mang hành kỵ thần (hỏa, theo sách tr. 383) → nhắc tạng Tâm."""
     warnings = founder_sk["dai_van_health_warnings"]
     assert len(warnings) >= 1
     for w in warnings:
-        assert w["ky_element"] == "thổ"
-        assert w["tang_at_risk"] == "Tỳ"
+        assert w["ky_element"] == "hỏa"
+        assert w["tang_at_risk"] == "Tâm"
 
 
 def test_founder_dietary_dung_thuy(founder_sk):

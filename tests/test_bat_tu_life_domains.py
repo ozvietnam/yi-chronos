@@ -161,15 +161,13 @@ def test_sn_dung_than_recommendations(founder_su_nghiep):
     assert len(rec["industries"]) >= 3
 
 
-def test_sn_avoid_tho(founder_su_nghiep):
-    """Kỵ = Thổ → avoid list should be thổ-related (đất đai, nông nghiệp, vật liệu)."""
+def test_sn_avoid_theo_ky_than(founder_su_nghiep):
+    """Cách tài, nhật chủ nhược, quan sát nhiều: sách ghi «vận gặp tài vận thì xấu», vận quan sát
+    «xấu nhưng có đỡ hơn» (Thiệu Vĩ Hoa, tr. 383) → kỵ thần là tài, với can Nhâm là hành hỏa."""
+    from engine.bat_tu.su_nghiep import ELEMENT_TO_DETAILED_NGHE as ELEMENT_INDUSTRIES
     avoid = founder_su_nghiep["avoid"]
     cats = [i["category"] for i in avoid["from_ky_than"]]
-    # Look for Thổ industries
-    assert any(
-        "Bất động sản" in c or "Nông nghiệp" in c or "Đá" in c or "Vải vóc" in c
-        for c in cats
-    )
+    assert cats and set(cats) <= {i["category"] for i in ELEMENT_INDUSTRIES["hỏa"]}
 
 
 def test_sn_timing_dai_van(founder_su_nghiep):

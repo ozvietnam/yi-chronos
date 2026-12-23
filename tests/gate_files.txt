@@ -15,9 +15,10 @@ tests/test_bat_tu_alpha_layers.py
 tests/test_bat_tu_auspicious_event.py
 tests/test_bat_tu_bao_menh_pdf.py
 tests/test_bat_tu_cach_cuc.py
-tests/test_bat_tu_cach_cuc_extended.py
 tests/test_bat_tu_compatibility.py
-tests/test_bat_tu_dung_than_v2.py
+tests/test_bat_tu_do_vuong_theo_sach.py
+tests/test_bat_tu_dung_than_theo_sach.py
+tests/test_bat_tu_lich_van_theo_sach.py
 tests/test_bat_tu_life_domains.py
 tests/test_bat_tu_luan_giai.py
 tests/test_bat_tu_luc_than.py
@@ -25,6 +26,7 @@ tests/test_bat_tu_luu_nien.py
 tests/test_bat_tu_refinement.py
 tests/test_bat_tu_suc_khoe.py
 tests/test_bat_tu_tai_van.py
+tests/test_bat_tu_than_sat_theo_sach.py
 tests/test_batu_process.py
 tests/test_bien_tap.py
 tests/test_birth_hour_quiz_v2_derivation.py

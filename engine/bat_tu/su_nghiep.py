@@ -144,7 +144,7 @@ CACH_CUC_TO_NGHE: dict[str, dict] = {
             "Hợp lĩnh vực sâu, ít người làm. Kỵ Thiên Ấn đoạt Thực Thần."
         ),
     },
-    "Kiến Lộc cách (建祿格) — đặc biệt": {
+    "Kiến Lộc cách (建祿格)": {
         "career_style": "tự lập + lao động độc lập / chuyên môn cao",
         "industries": [
             "Freelance / chuyên gia độc lập",
@@ -157,7 +157,7 @@ CACH_CUC_TO_NGHE: dict[str, dict] = {
             "Cần Tài hoặc Quan để hóa khí — không thì cô đơn vô dụng."
         ),
     },
-    "Dương Nhận cách (羊刃格) — đặc biệt": {
+    "Kình Dương cách (羊刃格)": {
         "career_style": "tướng quân + nghề mạo hiểm / áp lực cao",
         "industries": [
             "Tướng quân / leadership chiến đấu",

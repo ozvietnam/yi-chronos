@@ -79,12 +79,13 @@ def test_founder_2026_no_ban_hop_hoa(founder_luu_2026):
     assert len(found_hoa) == 0
 
 
-def test_founder_2026_overall_verdict_trung_tinh(founder_luu_2026):
-    """Bính Ngọ (Hỏa/Hỏa) vs Dụng Thủy / Kỵ Thổ → trung tính."""
+def test_founder_2026_trung_ky_than(founder_luu_2026):
+    """Bính Ngọ (hỏa, hỏa) với dụng thần thủy, kỵ thần hỏa (sách tr. 383: cách tài, nhật chủ nhược,
+    quan sát nhiều thì «vận gặp tài vận thì xấu») → năm trùng hành kỵ thần."""
     ov = founder_luu_2026["overall_verdict"]
-    assert ov["verdict"] == "trung tính"
+    assert ov["verdict"] == "thử thách"
     assert not ov["matches_dung_than"]
-    assert not ov["matches_ky_than"]
+    assert ov["matches_ky_than"]
 
 
 def test_founder_2026_dai_van_detected(founder_luu_2026):

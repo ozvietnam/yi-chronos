@@ -5,12 +5,12 @@ Public function: cast_bat_tu(birth_datetime_local, timezone='Asia/Ho_Chi_Minh', 
 
 from __future__ import annotations
 
-from .cach_cuc import classify_cach_cuc
-from .cach_cuc_extended import detect_extreme_pattern
-from .constants import BRANCH_ELEMENT, THAP_THAN_MEANING, THAP_THAN_SHORT
+from .cach_cuc import classify_cach_cuc, nhan_cach_dac_biet
+from .constants import THAP_THAN_MEANING, THAP_THAN_SHORT
 from .dai_van import build_dai_van_chart
-from .dung_than import determine_dung_than
-from .ngu_hanh import count_elements, day_master_strength
+from .dung_than import chon_dung_than
+from .ngu_hanh import count_elements
+from .do_vuong import danh_gia_nhat_chu
 from .than_sat import LOI_DAN_THAN_SAT, detect_than_sat, gom_theo_sao, khong_vong_cua_ngay
 from .thap_than import THAP_THAN_FAMILY, thap_than_of
 from .truong_sinh import compute_truong_sinh_chart
@@ -92,7 +92,12 @@ def cast_bat_tu(
 
     pillars_annotated = _annotate_pillars_with_thap_than(base["pillars"], day_master)
     element_counts = count_elements(base["pillars"])
-    dm_assessment = day_master_strength(base["day_master"]["element"], element_counts)
+    # Vượng suy của nhật chủ: phép tính điểm 360 độ của sách (tr. 331–355).
+    so_ngay_toi_tiet = None
+    if gio_dong_ho is not None:
+        from core.tiet_khi import tiet_sau
+        so_ngay_toi_tiet = (tiet_sau(gio_dong_ho)[1] - gio_dong_ho).total_seconds() / 86400
+    dm_assessment = danh_gia_nhat_chu(base["pillars"], so_ngay_toi_tiet_sau=so_ngay_toi_tiet)
 
     # Build a compact summary of the chart's 10-god distribution.
     thap_than_distribution: dict[str, int] = {}
@@ -124,36 +129,16 @@ def cast_bat_tu(
         birth_datetime=parsed_birth_dt,
     )
 
-    # ─── Refinement layer: Dụng Thần / Hỷ Thần (v2 — + Điều Hậu) ──────────
+    # ─── Cách cục, rồi dụng thần (sách: cách đặc biệt xét trước, tr. 356) ───────
     month_branch = base["pillars"]["month"]["branch"]
-    month_branch_el = BRANCH_ELEMENT.get(month_branch)
-    dung_than = determine_dung_than(
-        day_element=base["day_master"]["element"],
-        element_counts=element_counts,
-        strength_tag=dm_assessment["strength_tag"],
-        month_branch_element=month_branch_el,
-        # v2: enable Điều Hậu climate balance
-        day_stem=base["day_master"]["stem"],
-        month_branch=month_branch,
-    )
-
-    # Cách cục classifier (v1 — normal patterns)
     cach_cuc = classify_cach_cuc(base["pillars"], day_master)
-
-    # Cách cục v2 — extreme patterns (Five Special / Hóa Khí / Tòng cách)
-    # When extreme pattern detected, paradigm REVERSES: don't support Day Master,
-    # follow the dominant force. Dụng Thần choice updated accordingly.
-    dm_diff = (dm_assessment.get("support_score", 0)
-               - dm_assessment.get("drain_score", 0))
-    extreme_pattern = detect_extreme_pattern(
-        pillars=pillars_annotated,
-        day_master_stem=day_master,
-        element_counts=element_counts,
-        thap_than_dist={
-            "visible": thap_than_distribution,
-            "hidden": hidden_thap_than_distribution,
-        },
-        dm_strength_diff=dm_diff,
+    extreme_pattern = nhan_cach_dac_biet(base["pillars"], dm_assessment)
+    dung_than = chon_dung_than(
+        danh_gia=dm_assessment,
+        cach_cuc=cach_cuc,
+        cach_dac_biet=extreme_pattern,
+        day_stem=day_master,
+        month_branch=month_branch,
     )
 
     return {
@@ -185,7 +170,7 @@ def cast_bat_tu(
         "than_sat_theo_sao": gom_theo_sao(than_sat),
         "khong_vong": {"chi": list(khong_vong), "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 321–322"},
         "dai_van": dai_van,
-        "dung_than": dung_than.to_dict(),
+        "dung_than": dung_than,
         # cach_cuc is already a dict (classify_cach_cuc returns CachCucResult.to_dict())
         # The dict contains both `cach_name` AND the alias `cach_cuc_label` (added 2026-05-12)
         "cach_cuc": cach_cuc,

@@ -352,10 +352,25 @@ async function loadHaLacLuanSau() {
 const dayMasterStem = computed(() => batTuData.value?.tu_tru?.day_master?.stem);
 const dayMasterElement = computed(() => batTuData.value?.tu_tru?.day_master?.element);
 
+// Vượng suy theo phép tính điểm của sách (Thiệu Vĩ Hoa, tr. 331–355)
+const vuongSuy = computed(() => batTuData.value?.ngu_hanh?.day_master_assessment);
+const NHOM_THAP_THAN = [
+  { khoa: 'ti_kiep', ten: 'Tỉ kiếp' }, { khoa: 'an', ten: 'Ấn' }, { khoa: 'thuc_thuong', ten: 'Thực thương' },
+  { khoa: 'tai', ten: 'Tài' }, { khoa: 'quan_sat', ten: 'Quan sát' },
+];
+const TEN_TRU_VI = { year: 'trụ năm', month: 'trụ tháng', day: 'trụ ngày', hour: 'trụ giờ' };
+const lamTron = (x) => Math.round(Number(x) * 10) / 10;
+const tenVan = (v) => `${v.ten_nhom || ''} ${v.element ? '(' + v.element + ')' : ''}`.trim();
+const doNhomMax = computed(() => Math.max(...Object.values(vuongSuy.value?.do_theo_nhom || { x: 1 }), 1));
+const nguHanhDo = computed(() => {
+  const theoHanh = vuongSuy.value?.do_vuong?.theo_hanh;
+  if (!theoHanh) return batTuData.value?.ngu_hanh?.counts || {};
+  return Object.fromEntries(Object.entries(theoHanh).map(([hanh, v]) => [hanh, v.tong]));
+});
+
 const elementBarMax = computed(() => {
   if (!batTuData.value) return 1;
-  const counts = batTuData.value.ngu_hanh.counts;
-  return Math.max(...Object.values(counts), 1);
+  return Math.max(...Object.values(nguHanhDo.value), 1);
 });
 
 const orderedPillars = computed(() => {
@@ -550,30 +565,57 @@ function formatSolarDateTime(iso) {
         </article>
       </div>
 
-      <h4 class="section-h">Nhật chủ (Day Master) — {{ dayMasterStem }} ({{ dayMasterElement }})</h4>
-      <div class="dm-card">
-        <div class="dm-strength" :data-tag="batTuData.ngu_hanh.day_master_assessment.strength_tag">
-          <span class="dm-label">Cường độ</span>
-          <strong>{{ batTuData.ngu_hanh.day_master_assessment.strength_label }}</strong>
-          <small>Support {{ batTuData.ngu_hanh.day_master_assessment.support_score }} · Drain {{ batTuData.ngu_hanh.day_master_assessment.drain_score }}</small>
-        </div>
-        <div class="dm-breakdown">
-          <div v-for="(score, key) in batTuData.ngu_hanh.day_master_assessment.breakdown" :key="key" class="dm-bar">
-            <span class="dm-bar-label">{{ key.replace(/_/g, ' ') }}</span>
-            <div class="dm-bar-track">
-              <div class="dm-bar-fill" :style="{ width: (score / elementBarMax * 100) + '%' }"></div>
+      <h4 class="section-h">Nhật chủ vượng hay nhược: {{ dayMasterStem }} ({{ dayMasterElement }})</h4>
+      <template v-if="vuongSuy && vuongSuy.do_vuong">
+        <div class="dm-card">
+          <div class="dm-strength" :data-tag="vuongSuy.strength_tag">
+            <span class="dm-label">Kết quả</span>
+            <strong>{{ vuongSuy.strength_label }}</strong>
+            <small>Phe mình {{ vuongSuy.ty_le_phe_minh }}% · mốc của sách 40%</small>
+          </div>
+          <div class="dm-breakdown">
+            <div v-for="n in NHOM_THAP_THAN" :key="n.khoa" class="dm-bar">
+              <span class="dm-bar-label">{{ n.ten }} · {{ vuongSuy.hanh_theo_nhom[n.khoa] }}</span>
+              <div class="dm-bar-track">
+                <div class="dm-bar-fill" :style="{ width: (vuongSuy.do_theo_nhom[n.khoa] / doNhomMax * 100) + '%' }"></div>
+              </div>
+              <span class="dm-bar-value">{{ lamTron(vuongSuy.do_theo_nhom[n.khoa]) }} độ</span>
             </div>
-            <span class="dm-bar-value">{{ score }}</span>
           </div>
         </div>
-      </div>
+        <p class="ts-loi-dan">{{ vuongSuy.loi_ket }} {{ vuongSuy.do_vuong.lenh.ly_do }}</p>
+        <details class="ts-sach">
+          <summary>Cách tính từng bước · {{ vuongSuy.nguon }}</summary>
+          <p class="ts-cach-tra">
+            Sách chia vòng 360 độ cho tám chữ: mỗi can 36 độ, mỗi chi 30 độ chia cho các can tàng bên trong,
+            rồi cộng trừ theo hợp, xung, sinh, khắc. Phe mình là hành của nhật chủ và hành sinh ra nó.
+          </p>
+          <ul class="dv-buoc">
+            <li v-for="c in vuongSuy.do_vuong.can" :key="'can' + c.tru">
+              <b>Can {{ c.can }}</b> ({{ TEN_TRU_VI[c.tru] }}, {{ c.hanh }}): còn {{ lamTron(c.do) }} độ.
+              <span v-for="(b, i) in c.cac_buoc" :key="i"> {{ b }}</span>
+            </li>
+            <li v-for="c in vuongSuy.do_vuong.chi" :key="'chi' + c.tru">
+              <b>Chi {{ c.chi }}</b> ({{ TEN_TRU_VI[c.tru] }}):
+              <span v-for="(nn, i) in c.nhan_nguyen" :key="'n' + i"> {{ nn.can }} {{ lamTron(nn.do) }} độ ({{ nn.hanh }});</span>
+              <span v-for="(b, i) in c.cac_buoc" :key="i"> {{ b }}</span>
+            </li>
+            <li v-for="(k, i) in vuongSuy.do_vuong.cuc_chi" :key="'cuc' + i">
+              <b>{{ k.cac_chi.join(' – ') }}</b>: {{ k.loai }}<template v-if="k.hoa">, hoá {{ k.hanh }}, {{ k.do }} độ</template><template v-else-if="k.loai !== 'lục xung' && k.loai !== 'kẹp xung'">, không hoá</template>.
+            </li>
+            <li v-for="(h, i) in vuongSuy.do_vuong.hop_can" :key="'hop' + i">
+              <b>{{ h.cac_can.join(' – ') }}</b>: {{ h.kieu }}<template v-if="h.hoa">, thành {{ h.hanh }}</template>.
+            </li>
+          </ul>
+        </details>
+      </template>
 
-      <h4 class="section-h">Ngũ hành phân bố</h4>
+      <h4 class="section-h">Ngũ hành theo số độ</h4>
       <div class="elements-grid">
-        <div v-for="(count, el) in batTuData.ngu_hanh.counts" :key="el" class="element-cell"
+        <div v-for="(count, el) in nguHanhDo" :key="el" class="element-cell"
           :style="{ borderLeft: '3px solid ' + ELEMENT_COLOR[el] }">
           <span class="element-name" :style="{ color: ELEMENT_COLOR[el] }">{{ ELEMENT_GLYPH[el] }} {{ el }}</span>
-          <strong>{{ count }}</strong>
+          <strong>{{ lamTron(count) }}</strong>
           <div class="element-bar">
             <div :style="{ width: (count / elementBarMax * 100) + '%', background: ELEMENT_COLOR[el] }"></div>
           </div>
@@ -583,43 +625,53 @@ function formatSolarDateTime(iso) {
       <!-- ── Cách Cục ────────────────────────────────────────────── -->
       <template v-if="batTuData.cach_cuc">
         <h4 class="section-h">
-          <span class="wiki-link" @click="openConcept('Cách Cục')">Cách Cục</span>
-          — pattern cổ điển của lá số
+          <span class="wiki-link" @click="openConcept('Cách Cục')">Cách cục</span>
+          — lấy theo can ngày và chi tháng
         </h4>
+        <article v-if="batTuData.extreme_pattern" class="cach-cuc-card" data-polarity="special">
+          <header>
+            <h3>{{ batTuData.extreme_pattern.name }}</h3>
+            <span class="cc-polarity">cách đặc biệt</span>
+          </header>
+          <p class="cc-essence">{{ batTuData.extreme_pattern.essence }}</p>
+          <p class="cc-note" v-if="batTuData.extreme_pattern.ten_khac && batTuData.extreme_pattern.ten_khac.length">
+            Sách còn gọi lá kiểu này là {{ batTuData.extreme_pattern.ten_khac.join(', ').toLowerCase() }}.
+          </p>
+          <details class="ts-sach">
+            <summary>Điều kiện sách nêu · {{ batTuData.extreme_pattern.nguon }}</summary>
+            <ul class="dv-buoc">
+              <li v-for="(d, i) in batTuData.extreme_pattern.dieu_kien" :key="i">
+                {{ d.noi_dung }} <b>Ở lá này:</b> {{ d.o_la }} <small>(tr. {{ d.trang }})</small>
+              </li>
+            </ul>
+            <p class="ts-nguon">{{ batTuData.extreme_pattern.notes }}</p>
+          </details>
+        </article>
         <article class="cach-cuc-card" :data-polarity="cachCucPolarityClass(batTuData.cach_cuc.polarity)">
           <header>
             <h3 class="wiki-link" @click="openConcept(batTuData.cach_cuc.cach_name)"
               :title="`Xem giải nghĩa Cách: ${batTuData.cach_cuc.cach_name}`">
               {{ batTuData.cach_cuc.cach_name }}
             </h3>
-            <span class="cc-polarity">{{ batTuData.cach_cuc.polarity }}</span>
+            <span class="cc-polarity" v-if="batTuData.extreme_pattern">cách phổ thông, để đối chiếu</span>
+            <span class="cc-polarity" v-else-if="batTuData.cach_cuc.thau === false">sách để ngỏ, máy chọn</span>
           </header>
-          <p class="cc-based-on">
-            <span class="cc-label">Xác định dựa trên:</span>
-            <b>{{ batTuData.cach_cuc.based_on }}</b>
-            <span v-if="batTuData.cach_cuc.based_on_thap_than">
-              → Thập Thần: <em class="wiki-link" @click="openConcept(batTuData.cach_cuc.based_on_thap_than)">{{ batTuData.cach_cuc.based_on_thap_than }}</em>
-            </span>
-          </p>
           <p class="cc-essence">{{ batTuData.cach_cuc.essence }}</p>
-          <div class="cc-prosand-cons">
-            <div class="cc-fav">
-              <h6>✦ Thuận / Hợp</h6>
-              <p>{{ batTuData.cach_cuc.favorable }}</p>
-            </div>
-            <div class="cc-ky">
-              <h6>⚠ Kỵ / Tránh</h6>
-              <p>{{ batTuData.cach_cuc.ky }}</p>
-            </div>
-          </div>
-          <p class="cc-note"><em>{{ batTuData.cach_cuc.note }}</em></p>
+          <details class="ts-sach" v-if="batTuData.cach_cuc.tot">
+            <summary>Sách đánh giá cách này thế nào · tr. {{ batTuData.cach_cuc.trang_danh_gia }}</summary>
+            <p class="ts-cach-tra">Sách ghi là tốt:</p>
+            <ul class="dv-buoc"><li v-for="(c, i) in batTuData.cach_cuc.tot" :key="'t' + i">{{ c }}</li></ul>
+            <p class="ts-cach-tra">Sách ghi là xấu:</p>
+            <ul class="dv-buoc"><li v-for="(c, i) in batTuData.cach_cuc.xau" :key="'x' + i">{{ c }}</li></ul>
+            <p class="ts-nguon">{{ batTuData.cach_cuc.nguon }}. {{ batTuData.cach_cuc.note }}</p>
+          </details>
         </article>
       </template>
 
       <!-- ── Dụng Thần / Hỷ Thần / Kỵ Thần ──────────────────────── -->
       <h4 class="section-h">
-        <span class="wiki-link" @click="openConcept('Dụng Thần')">Dụng Thần</span>
-        — hành cốt yếu cho nhật chủ
+        <span class="wiki-link" @click="openConcept('Dụng Thần')">Dụng thần</span>
+        — vị thuốc của lá số
       </h4>
       <div class="dung-than-card">
         <div class="dt-trio">
@@ -627,7 +679,7 @@ function formatSolarDateTime(iso) {
             :style="{ background: ELEMENT_COLOR[batTuData.dung_than.dung_than_element] + '15', borderColor: ELEMENT_COLOR[batTuData.dung_than.dung_than_element] }"
             @click="openConcept('Dụng Thần')"
             title="Xem giải nghĩa Dụng Thần">
-            <span class="dt-label">★ Dụng Thần</span>
+            <span class="dt-label">★ Dụng thần</span>
             <strong :style="{ color: ELEMENT_COLOR[batTuData.dung_than.dung_than_element] }">
               {{ ELEMENT_GLYPH[batTuData.dung_than.dung_than_element] }} {{ batTuData.dung_than.dung_than_element }}
             </strong>
@@ -637,25 +689,50 @@ function formatSolarDateTime(iso) {
             :style="{ background: ELEMENT_COLOR[batTuData.dung_than.hy_than_element] + '10', borderColor: ELEMENT_COLOR[batTuData.dung_than.hy_than_element] + '88' }"
             @click="openConcept('Hỷ Thần')"
             title="Xem giải nghĩa Hỷ Thần">
-            <span class="dt-label">Hỷ Thần</span>
+            <span class="dt-label">Hỉ thần</span>
             <strong :style="{ color: ELEMENT_COLOR[batTuData.dung_than.hy_than_element] }">
               {{ ELEMENT_GLYPH[batTuData.dung_than.hy_than_element] }} {{ batTuData.dung_than.hy_than_element }}
             </strong>
-            <small>hỗ trợ Dụng Thần</small>
+            <small>{{ batTuData.dung_than.hy_than_role_vi || 'đỡ cho dụng thần' }}</small>
           </div>
           <div class="dt-cell dt-ky wiki-link"
             :style="{ background: '#d65a4a0a', borderColor: '#d65a4a88' }"
             @click="openConcept('Kỵ Thần')"
             title="Xem giải nghĩa Kỵ Thần">
-            <span class="dt-label">⚠ Kỵ Thần</span>
+            <span class="dt-label">⚠ Kỵ thần</span>
             <strong style="color: #d65a4a">
               {{ ELEMENT_GLYPH[batTuData.dung_than.ky_than_element] }} {{ batTuData.dung_than.ky_than_element }}
             </strong>
-            <small>kẻ địch của Dụng Thần</small>
+            <small>{{ batTuData.dung_than.ky_than_role_vi || 'làm hại dụng thần' }}</small>
           </div>
         </div>
         <p class="dt-reason">{{ batTuData.dung_than.dung_than_reason }}</p>
-        <p class="dt-note"><em>{{ batTuData.dung_than.note }}</em></p>
+        <p class="ts-loi-dan" v-if="(batTuData.dung_than.van_tot || []).length || (batTuData.dung_than.van_xau || []).length">
+          <template v-if="(batTuData.dung_than.van_tot || []).length">
+            Vận sách ghi là «tốt» cho trường hợp này: {{ batTuData.dung_than.van_tot.map(tenVan).join(', ') }}.
+          </template>
+          <template v-if="(batTuData.dung_than.van_xau || []).length">
+            Vận sách ghi là «xấu»: {{ batTuData.dung_than.van_xau.map(tenVan).join(', ') }}.
+          </template>
+          <template v-if="batTuData.dung_than.van_trang">(tr. {{ batTuData.dung_than.van_trang }})</template>
+        </p>
+        <details class="ts-sach" v-if="batTuData.dung_than.dinh_nghia_hy_ky">
+          <summary>Hỉ thần, kỵ thần lấy thế nào · tr. {{ batTuData.dung_than.trang_dinh_nghia_hy_ky }}</summary>
+          <p class="ts-cach-tra">Sách định nghĩa: «{{ batTuData.dung_than.dinh_nghia_hy_ky }}»</p>
+          <p class="ts-cach-tra">Ở lá này: {{ batTuData.dung_than.hy_ky_cach_lay }}.</p>
+          <p class="ts-nguon">{{ batTuData.dung_than.note }}</p>
+        </details>
+        <details class="ts-sach" v-if="batTuData.dung_than.dieu_hau">
+          <summary>Bảng dụng thần điều hầu (tham khảo) · tr. {{ batTuData.dung_than.dieu_hau.trang }}</summary>
+          <p class="ts-cach-tra">
+            Ngày {{ batTuData.dung_than.dieu_hau.can_ngay }} sinh tháng {{ batTuData.dung_than.dieu_hau.chi_thang }}
+            (tháng {{ batTuData.dung_than.dieu_hau.thang }} theo tiết lệnh): {{ batTuData.dung_than.dieu_hau.loi_sach }}
+          </p>
+          <p class="ts-nguon">
+            {{ batTuData.dung_than.dieu_hau.ghi_chu }}
+            Tác giả viết: «{{ batTuData.dung_than.dieu_hau.loi_tac_gia }}» (tr. {{ batTuData.dung_than.dieu_hau.trang_loi_tac_gia }})
+          </p>
+        </details>
       </div>
 
       <!-- ── Vòng Trường Sinh ────────────────────────────────────── -->
@@ -3949,6 +4026,8 @@ function formatSolarDateTime(iso) {
 }
 .ts-nguon { font-style: italic; }
 .ts-sach { margin-top: 6px; }
+.dv-buoc { margin: 6px 0 6px 18px; padding: 0; font-size: 0.92em; line-height: 1.55; color: var(--read-fg-soft, inherit); }
+.dv-buoc li { margin-bottom: 4px; }
 .ts-sach summary {
   cursor: pointer;
   font-size: 12px;

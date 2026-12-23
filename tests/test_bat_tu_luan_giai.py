@@ -150,8 +150,8 @@ def test_bo_huong_tranh_for_ky_than(founder_luan):
     """Tránh section must mention Kỵ Thần explicitly."""
     bh = founder_luan["bo_huong"]
     assert bh["tranh"] is not None
-    # Thổ is Kỵ for founder (Quan Sát pressure on weak Thủy Day Master)
-    assert bh["tranh"]["element"] == "thổ"
+    # Cách tài, nhật chủ nhược, quan sát nhiều: sách ghi vận tài là xấu nhất (tr. 383) → kỵ thần là hỏa.
+    assert bh["tranh"]["element"] == "hỏa"
 
 
 # ─── Thap Thần pattern tests ────────────────────────────────────────────────
