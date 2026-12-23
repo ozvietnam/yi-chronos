@@ -10,6 +10,8 @@
   `wiki.sqlite3.bak-20261223-q2-hadau`.
 - **Việc thứ ba** ở nhánh `feat/doc-sau-cau-sach-that`: `engine/tu_vi/cau_sach.py` chọn câu; `analyzer.py` tính sẵn bốn trụ và năm năm tới;
   `psychological_safety.py` hết báo động giả; `BaiDocSau.vue` hiện câu sách kèm nguồn. **Chờ CEO gộp.**
+- **Nợ:** bài 99 xu mất 158–177 giây, sát mốc chờ 200 giây của một lượt gọi. Nên chuyển `/api/tu-vi/phe-menh-sau` sang hàng đợi chạy nền
+  như `/api/hermes/deep-reading/enqueue`. Quá giờ thì báo lỗi, không trừ xu.
 - **Đọc gì trước khi làm tiếp:** bảng "lời nhắc đòi / máy viết ra" ở ADR-0021. Các bài còn lại nên soát theo đúng bảng ấy.
 - **Chờ CEO:** xoá 177 dòng máy chế trong `concept_index` (nguồn `luan-giai-deepseek-v4-pro`); ưu tiên bản dịch từ chữ Hán khi hội đồng tìm.
 

@@ -27,7 +27,9 @@ Hai điều nữa lộ ra trong lúc thử trên máy chủ thật:
 1. **Mã chọn và in câu sách; máy viết chỉ giải nghĩa.** `engine/tu_vi/cau_sach.py` lấy câu nguyên văn có số trang, hợp đúng lá, từ các cung,
    cách cục và vận đang đi. Phần nào không có câu hợp lá thì để trống. Ba câu dùng chung cho mọi lá chỉ dạy cách đọc, không nói về người xem.
 2. **Câu không chọn không phải câu bị bỏ.** Câu quá nặng, cụt đầu, còn phiên âm, nói về sao khác hay lỗi chữ thì không in đứng một mình;
-   chúng vẫn nằm đủ ở mục "Mười hai cung" (ADR-0005).
+   chúng vẫn nằm đủ ở mục "Mười hai cung" (ADR-0005). Câu in riêng thì phải nêu tên sao chính có thật ở cung ấy, và phụ tinh mà câu đòi
+   "đồng cung" cũng phải có thật: đọc bài thử thấy hai câu nói về Tử Vi được in cho cung không có Tử Vi. Đo 45 lá: phần không có câu tăng từ
+   56 lên 62 trên 360.
 3. **Số liệu do mã tính:** bốn trụ, bảng đại vận, năm năm tới, nghĩa của cung và sao. Máy không được tự tính. Bảng bốn trụ và bảng năm năm
    tới do **mã in thẳng** ở đầu phần: có bảng rồi máy vẫn chép sai một sao (2026 Bính Ngọ: viết Thái Dương hóa Lộc, đúng là Thiên Đồng).
    Khối nào chỉ có tên sao mà không có nghĩa thì không đưa vào lời nhắc (khối Chiếu Đởm Kinh trong bài dài đã bỏ vì máy ghép bừa).

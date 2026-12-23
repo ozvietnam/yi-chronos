@@ -47,9 +47,9 @@ def test_chi_lay_cau_sach_that_hop_la(van, them, lay):
 
 
 def test_cau_dua_vao_sao_doi_tinh_ma_nam_sinh_khong_co():
-    van = "Phá Quân Hóa Lộc không bằng Hóa Quyền, nhưng Thái Âm thì khác." + DAI
+    van = "Thái Âm Hóa Lộc không bằng Hóa Quyền." + DAI
     assert not C._tu_cung(_cung("menh", [(van, {})]), tu_hoa={"Lộc": "Thái Dương", "Quyền": "Vũ Khúc"})
-    assert C._tu_cung(_cung("menh", [(van, {})]), tu_hoa={"Lộc": "Phá Quân", "Quyền": "Vũ Khúc"})
+    assert C._tu_cung(_cung("menh", [(van, {})]), tu_hoa={"Lộc": "Thái Âm", "Quyền": "Vũ Khúc"})
 
 
 def test_cau_noi_tiep_cau_truoc_xep_sau():
@@ -263,3 +263,31 @@ def test_dan_sai_so_trang_thi_bo_cau_ay():
            "Trung Châu, trang 999, nói chị nên đi xa."]
     ra = C.ghep_bai({"a": " ".join([dung[0], sai[0], dung[1], sai[1], dung[2]])}, cau, "phái Trung Châu, tr. 501")["a"]
     assert all(d in ra for d in dung) and not any(x in ra for x in sai)
+
+
+@pytest.mark.parametrize("van,sao,lac", [
+    ("Tử Vi, Tham Lang đồng độ với Hỏa Tinh, chủ về sự nghiệp có đột phá.", ["Liêm Trinh", "Tham Lang"], True),
+    ("Tử Vi, Tham Lang đồng độ với Hỏa Tinh, chủ về sự nghiệp có đột phá.", ["Tử Vi", "Tham Lang"], False),
+    ("Tử Vi ở cung thiên di, hội hợp Thiên Tướng, chủ về ở nơi xa bị áp lực.", ["Thiên Tướng"], True),
+    ("Thiên Phủ ở cung Thiên Di, ưa đồng độ với Tử Vi: chủ về đi xa được gần gũi bậc quyền quý.", ["Thiên Phủ"], True),
+    ("Thiên Phủ ở cung Thiên Di, ưa đồng độ với Tử Vi: chủ về đi xa được gần gũi bậc quyền quý.", ["Tử Vi", "Thiên Phủ"], False),
+    ("Tham Lang hoặc Liêm Trinh đồng cung với Hỏa Tinh thì hay đổi việc.", ["Tham Lang"], False),
+    ("Ở Tài Bạch: hay dùng tiền bố thí, cúng dường.", ["Thất Sát"], True),
+])
+def test_cau_noi_ve_sao_khac_thi_khong_chon(van, sao, lac):
+    """Đọc bài thật ngày 23/12: hai câu nói về Tử Vi được in cho cung không có Tử Vi."""
+    assert C._lac_de(van, sao) is lac
+
+
+def test_chu_quet_hong_va_cau_ke_rieng_mot_nguoi():
+    assert C._loi_quet("Vũ Khúc ở cung Tài Bạch, đồng cung với Thiên Phú là thọ.") and not C._loi_quet("Người này có thiên phú về âm nhạc.")
+    assert C._loi_quet("Tham Lang gặp Hỏa Tinh, Linh Tỉnh.") and C._loi_quet("dễ bị người dưới quyển bán đứng")
+    assert not C._loi_quet("Toàn Thư, quyển 1, nói Thiên Phủ hóa Quyền.")
+    assert C._KE_RIENG.search("chỉ có 30% cùng với Phá Quân khiến người này trở thành một kịch sĩ") and not C._KE_RIENG.search("Người này trọng nghĩa.")
+
+
+def test_phu_tinh_dong_cung_phai_co_that():
+    van = "Nếu Tham Lang có Địa Không, Địa Kiếp đồng cung, cần phải xem có Văn Xương, Văn Khúc hay không; nếu có thì nghề nghiệp liên quan đến nghệ thuật."
+    assert C._thieu_phu_tinh(van, {"tham_lang", "da_la"}) and not C._thieu_phu_tinh(van, {"tham_lang", "dia_kiep"})
+    chung = "Tham Lang ở Quan Lộc thì hợp nghề đối ngoại. Đồng độ với Hỏa Tinh thì có đột phá."
+    assert not C._thieu_phu_tinh(chung, {"tham_lang"})            # có vế nói chung thì câu vẫn dùng được
