@@ -1,4 +1,4 @@
-name: Deploy YI-Chronos to VPS
+name: Kiểm tra + dựng image YI-Chronos
 
 on:
   push:
@@ -15,7 +15,7 @@ on:
       # từng tệp test). Lượt đẩy A làm cổng đỏ → không deploy; lượt đẩy B sửa đúng chỗ nhưng chỉ
       # đụng tests/ thì không kích hoạt workflow nào: main đã đúng mà máy chủ vẫn chạy bản cũ,
       # không có lượt chạy đỏ/xanh nào để thấy. Giá phải trả: lượt đẩy chỉ-sửa-test cũng build +
-      # deploy (~10 phút, trang chớp ~25 giây) — chấp nhận, đổi lấy "main xanh = đã lên máy chủ".
+      # deploy (~10 phút, trang chớp ~25 giây) — chấp nhận. Từ 2026-12-23 "main xanh" chỉ nghĩa là image đã dựng xong.
   workflow_dispatch:
 
 # Mỗi lúc chỉ MỘT lượt deploy chạy: hai lượt chồng nhau từng cùng `docker compose up` trên
@@ -121,101 +121,5 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  deploy:
-    name: Deploy to VPS (via Tailscale)
-    needs: build-and-push
-    runs-on: ubuntu-latest
-    # Tệ nhất theo cấu hình thử lại bên dưới: deploy 4 lần × 8 phút + kiểm sức khoẻ 3 lần × 5 phút
-    # ≈ 50 phút. Đặt 60 để không cắt ngang một lượt đang thử lại hợp lệ.
-    timeout-minutes: 60
-    steps:
-      - name: Checkout (need docker-compose.prod.yml + deploy/remote_deploy.sh)
-        uses: actions/checkout@v4
-
-      # Vì sao bỏ appleboy/scp-action + ssh-action:
-      # GitHub-hosted runner dùng dải IP Azure dùng-chung; firewall mạng của
-      # Hostinger thỉnh thoảng DROP gói SYN từ một IP runner "nóng" → lỗi
-      # `dial tcp <VPS_IP>:22: i/o timeout`. VPS KHÔNG có firewall chặn (đã kiểm
-      # tra: không fail2ban/ufw/csf, iptables INPUT trống, conntrack 0.8%).
-      # appleboy là action `uses:` nên không bọc được trong retry. Thay bằng
-      # raw scp/ssh để: (1) bọc trong nick-fields/retry — timeout tức thời tự
-      # khỏi trong cùng 1 run thay vì phải rerun tay; (2) gộp 3 kết nối → 2,
-      # giảm khả năng kích hoạt bộ chặn burst của Hostinger.
-      # 2026-06-18: runner join Tailscale (VPN mesh) rồi SSH tới VPS qua hostname
-      # tailnet `yi-vps` (IP 100.x) → né hẳn firewall edge Hostinger ở port 22 public.
-      - name: Connect to Tailscale
-        # 2026-06-18: dùng OAuth client (KHÔNG hết hạn) thay authkey (hết hạn ≤90 ngày).
-        # OAuth scope `auth_keys` (write) + tag:ci → action tự mint auth key ephemeral
-        # mỗi run. tag:ci PHẢI có tagOwners trong ACL trước (admin/acls), nếu không
-        # action báo lỗi "tag not found". 2 secret: TS_OAUTH_CLIENT_ID + TS_OAUTH_SECRET.
-        uses: tailscale/github-action@v3
-        with:
-          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
-          tags: tag:ci
-          hostname: gha-deploy-${{ github.run_id }}
-
-      - name: Setup SSH key
-        run: |
-          mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          install -m 600 /dev/null ~/.ssh/deploy_key
-          printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/deploy_key
-          test -s ~/.ssh/deploy_key || { echo "::error::VPS_SSH_KEY rỗng — kiểm tra secret"; exit 1; }
-
-      - name: Deploy (scp compose + remote up) with retry-on-timeout
-        uses: nick-fields/retry@v3
-        env:
-          # Tailscale IP của VPS `yi-vps` (MagicDNS: yi-vps.tailfbdf4f.ts.net).
-          # SSH qua IP 100.x đi trong đường hầm WireGuard → KHÔNG chạm IP public
-          # 187.127.98.35:22 nên né hẳn firewall edge Hostinger. Nếu xóa/đổi node
-          # Tailscale thì cập nhật lại IP này (xem `tailscale ip -4` trên VPS).
-          DEPLOY_HOST: 100.104.69.16
-          DEPLOY_USER: ${{ secrets.VPS_USER }}
-        with:
-          timeout_minutes: 8
-          max_attempts: 4
-          retry_wait_seconds: 30
-          warning_on_retry: true
-          shell: bash
-          command: |
-            set -euo pipefail
-            SSHOPT=(-i "$HOME/.ssh/deploy_key" \
-              -o ConnectTimeout=30 \
-              -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
-              -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
-              -o LogLevel=ERROR)
-            echo "─── [1/2] Copy docker-compose.prod.yml → VPS:/opt/yi-chronos/docker-compose.yml ───"
-            scp "${SSHOPT[@]}" docker-compose.prod.yml "$DEPLOY_USER@$DEPLOY_HOST:/opt/yi-chronos/docker-compose.yml"
-            echo "─── [2/2] Chạy deploy script trên VPS ───"
-            ssh "${SSHOPT[@]}" "$DEPLOY_USER@$DEPLOY_HOST" 'bash -s' < deploy/remote_deploy.sh
-
-      # Vì sao verify CHẠY TRÊN VPS (qua Tailscale) thay vì curl thẳng từ runner:
-      # firewall edge Hostinger DROP gói của IP runner Azure trên CẢ 22 (đã né
-      # bằng Tailscale) LẪN 443 → `curl https://kinhdich.online` TỪ RUNNER treo
-      # ~2 phút rồi trả "000" DÙ site sống 200 với mọi người khác (đã kiểm: run
-      # 27836992209, 6 lần thử cách nhau ~2'23" = SYN timeout do gói bị DROP). Tăng
-      # retry KHÔNG cứu được vì block kéo dài cả cửa sổ chạy. Nên check phải chạy
-      # TỪ VPS qua đường hầm Tailscale (đường đã chứng minh OK ở bước deploy) —
-      # deploy/verify_health.sh curl qua loopback (--resolve …→127.0.0.1) nên vẫn
-      # đi đúng stack Traefik + TLS cert thật, chỉ đổi điểm đứng nhìn để né firewall.
-      # Bọc nick-fields/retry để 1 cú rớt SSH/Tailscale tạm thời KHÔNG thành false-red;
-      # exit 1 từ script (app thật sự không 200) vẫn propagate ra đỏ = lỗi THẬT.
-      - name: Verify live health endpoint (trên VPS qua Tailscale — né firewall chặn runner)
-        uses: nick-fields/retry@v3
-        env:
-          DEPLOY_HOST: 100.104.69.16
-          DEPLOY_USER: ${{ secrets.VPS_USER }}
-        with:
-          timeout_minutes: 5
-          max_attempts: 3
-          retry_wait_seconds: 20
-          warning_on_retry: true
-          shell: bash
-          command: |
-            set -euo pipefail
-            SSHOPT=(-i "$HOME/.ssh/deploy_key" \
-              -o ConnectTimeout=30 \
-              -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
-              -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
-              -o LogLevel=ERROR)
-            ssh "${SSHOPT[@]}" "$DEPLOY_USER@$DEPLOY_HOST" 'bash -s' < deploy/verify_health.sh
+  # KHÔNG có bước đưa lên máy chủ ở đây (bỏ 2026-12-23, ADR-0025): nhà cung cấp máy chủ chặn IP của GitHub.
+  # Đưa bản mới lên bằng một máy vào thẳng được máy chủ, các lệnh ở docs/decisions/0025-*.md.

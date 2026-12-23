@@ -67,7 +67,7 @@
   - [x] Ba bộ đã tách ý mà chưa tới bài luận: đã soát, **không nối bản hiện có**. Toàn Thư bản Hán chỉ thêm 111 câu dùng được
         và chưa có nghĩa Việt; Tường Tế là bản dịch máy hỏng; Nguyệt Đồ: CEO cho nối 23/12 (ADR-0019)
   - [ ] Gộp 12 mục trùng trong danh mục sách (việc của phiên đọc sách)
-  - [ ] **Chờ CEO:** đăng nhập lại Tailscale trên máy chủ (từ 18/12 mỗi lần gộp phải deploy tay)
+  - [x] Bỏ hẳn Tailscale khỏi dự án (CEO 23/12), không cần đăng nhập lại: [ADR-0025](decisions/0025-bo-tailscale-khoi-buoc-dua-len-may-chu.md)
 - [ ] **Đọc «Tử Vi Đẩu Số Toàn Thư» từ chữ Hán** ([ADR-0015](decisions/0015-tu-vi-cach-cuc-theo-dieu-kien-sach-va-bai-luu-khong-dung-chung.md),
       nhật ký [quyển 1](design/tu-vi-toan-thu-quyen-1-tu-chu-han.md) · [quyển 2](design/tu-vi-toan-thu-quyen-2-tu-chu-han.md)); quyển 1 đã gộp
       (PR #97, 23/12):
@@ -179,7 +179,7 @@
 1. [ ] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — **chờ CEO**
 2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**
 3. [ ] Nhập khoá Resend qua ⚙️ Cài đặt để thư đặt lại mật khẩu tới được người dùng — **CEO làm**
-4. [ ] Đăng nhập lại Tailscale trên máy chủ (bước deploy CI qua Tailscale hỏng từ 20/12: "Logged out"; tạm đẩy tay
+4. [x] (Bỏ, xem ADR-0025) Đăng nhập lại Tailscale trên máy chủ (bước deploy CI qua Tailscale hỏng từ 20/12: "Logged out"; tạm đẩy tay
        bằng SSH công khai) — **chờ CEO**
 5. [ ] Dán lại khoá Gemini (sai) + DeepSeek (khoá giữ chỗ) qua ⚙️ Cài đặt — chuỗi soạn rẻ đang chỉ còn MiniMax — **CEO làm**
 6. [ ] Gỡ 3 cron Mac đang chạy hụt mỗi đêm (macOS chặn đọc Desktop); dời việc còn cần lên máy chủ — **chờ CEO**

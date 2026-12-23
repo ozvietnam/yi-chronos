@@ -31,7 +31,7 @@ Traefik (TLS) ── gunicorn + 9 UvicornWorker: FastAPI (api/main.py) ── en
 - Máy chủ thật: VPS 4 nhân / 16 GB, Docker Compose (`docker-compose.prod.yml`), ổ dữ liệu `/opt/yi-chronos/data`
   gắn đè lên `data/` của image.
 - Đưa lên: đẩy `main` → GitHub Actions `deploy.yml`: cổng kiểm tra → dựng image GHCR (`:latest` + `:sha-<7>`)
-  → deploy qua Tailscale → kiểm sức khoẻ từ chính VPS.
+  → đưa lên máy chủ bằng tay qua SSH, kiểm sức khoẻ từ chính VPS (ADR-0025).
 - Máy dev: Mac M4 (Ollama / LM Studio cho việc nặng miễn phí; OCR MinerU, qwen-vl).
 
 ## 🧰 Công nghệ

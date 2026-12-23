@@ -3,8 +3,8 @@
 #
 # ── VÌ SAO check từ VPS chứ KHÔNG từ runner GitHub ───────────────────────────
 # Runner GitHub dùng dải IP Azure dùng-chung. Firewall edge Hostinger thỉnh
-# thoảng DROP gói từ một IP runner "nóng" — trên CẢ port 22 (đã né bằng đường
-# hầm Tailscale ở bước deploy) LẪN port 443. Khi bị DROP, `curl
+# thoảng DROP gói từ một IP runner "nóng" — trên CẢ port 22 LẪN port 443
+# (nên từ 2026-12-23 GitHub không còn đưa bản mới lên, xem ADR-0025). Khi bị DROP, `curl
 # https://kinhdich.online` TỪ RUNNER treo ~2 phút (SYN timeout) rồi trả "000"
 # DÙ site vẫn sống 200 với mọi người khác → bước verify đỏ GIẢ (false-red).
 # Bằng chứng: trong run 27836992209, 6 lần thử cách nhau ~2'23" = đúng dấu hiệu
