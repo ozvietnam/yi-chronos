@@ -725,7 +725,7 @@ async function runTinhDuyen() {
       const need = (d && (d.detail?.need_xu ?? d.need_xu ?? d.required_xu)) || 30;
       const have = d && (d.detail?.xu_balance ?? d.xu_balance);
       tdErr.value = `Không đủ xu — cần ${need} xu để xem tình duyên` +
-        (have != null ? ` (bạn đang có ${have} xu).` : ".") + " Nạp thêm để mở luận.";
+        (have != null ? ` (bạn đang có ${have} xu).` : ".") + " Mở ví để điểm danh nhận xu hoặc nhập mã quà.";
       return;
     }
     if (r.status === 422) { tdErr.value = "Cần cập nhật giờ sinh của bạn trước khi xem."; return; }
@@ -809,7 +809,7 @@ async function runPhacHoa(action) {
       const need = (d && (d.detail?.need_xu ?? d.need_xu ?? d.required_xu)) || 50;
       const have = d && (d.detail?.xu_balance ?? d.xu_balance);
       phErr.value = `Không đủ xu — cần ${need} xu để phác họa` +
-        (have != null ? ` (bạn đang có ${have} xu).` : ".") + " Nạp thêm để mở.";
+        (have != null ? ` (bạn đang có ${have} xu).` : ".") + " Mở ví để điểm danh nhận xu hoặc nhập mã quà.";
       return;
     }
     if (r.status === 422) { phErr.value = "Cần cập nhật giờ sinh của bạn trước khi phác họa."; return; }
@@ -1049,7 +1049,7 @@ async function openSongPhai() {
       body: JSON.stringify({ person_key: "self" }),
     });
     if (r.status === 401) { spErr.value = "Đăng nhập để mở luận sâu trên lá số của bạn."; return; }
-    if (r.status === 402) { spErr.value = "Không đủ xu (cần 30 xu) — nạp thêm để mở luận."; return; }
+    if (r.status === 402) { spErr.value = "Không đủ xu (cần 30 xu). Mở ví để điểm danh nhận xu hoặc nhập mã quà."; return; }
     if (r.status === 422) { spErr.value = "Cần cập nhật giờ sinh của bạn trước khi luận."; return; }
     const d = await r.json();
     if (!r.ok) { spErr.value = (d && d.detail) || "Không mở được luận, thử lại."; return; }

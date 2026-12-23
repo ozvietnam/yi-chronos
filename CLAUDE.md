@@ -420,6 +420,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-23 🎓 TEST XANH, KHÁCH VẪN NHẬN BÀI HỎNG (ADR-0028)**: đưa bản mới lên rồi thử bài thật bằng ngày sinh giả mới thấy hội đồng trả về mã chia việc, 14 bài khách đã mua kèm mục "GAP" của máy, và ba sage chạy với lời nhắc rỗng nhiều tháng vì gói Docker bỏ mọi tệp `.md`. Bài học: (1) test dùng máy viết giả không thấy được bài thật, nên sau mỗi lần đưa lên phải đọc trọn vài bài thật; (2) hàm đọc tệp trả chuỗi rỗng khi thiếu tệp là lỗi câm, phải có test cho gói; (3) đừng dặn máy viết "bỏ câu chưa đủ điều kiện", hãy bỏ câu ấy khỏi nguồn; (4) chỗ bắt lỗi rộng nuốt cả lỗi gõ nhầm tên trường của chính mình; (5) cắt dữ liệu theo số ký tự là cắt mù: sage Tử Vi của hội đồng chưa bao giờ thấy lá của khách vì bốn trụ đứng trước đã chiếm hết chỗ, và bài vẫn đọc xuôi tai vì máy tự đặt sao → lấy từng sao trong bài so lại với lá thật.
 
+- **2026-12-23 🎓 ĐI THỬ NHƯ NGƯỜI MỚI (ADR-0030)**: 21 tài khoản mà 90 ngày chỉ 2 người đăng nhập. Vào trang thật như khách lạ mới thấy: không có chỗ nhập ngày sinh, bấm đâu cũng gặp "HTTP 401", báo cáo miễn phí "30 trang" có ba trên mười mục luôn rỗng. Bài học: (1) mỗi đợt lớn phải đi hết đường của khách CHƯA có tài khoản, trên điện thoại, và chụp hình mà xem; (2) `except: pass` quanh một phép tính là mục rỗng vĩnh viễn, test phải đòi mọi mục có nội dung ở nhiều ngày sinh, và nam phải khác nữ; (3) sách có ví dụ làm trọn thì chép nguyên ví dụ thành test: đại vận Hà Lạc khởi sai hào ở 310 trên 400 lá mà 27 test cũ vẫn xanh, vì test chép lại luật sai của mã; (4) đo xong mới ghi số vào sổ.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới

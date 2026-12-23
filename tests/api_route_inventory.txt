@@ -3,6 +3,7 @@
 GET /api/admin/activity
 GET /api/admin/activity/{casting_id}
 GET /api/admin/audit-log
+GET /api/admin/buoc
 GET /api/admin/costs
 GET /api/admin/dashboard
 GET /api/admin/export-csv
@@ -112,6 +113,7 @@ POST /api/bat-tu/suc-khoe
 POST /api/bat-tu/suc-khoe-sau
 POST /api/bat-tu/tai-van
 POST /api/bat-tu/tong-cach-route
+POST /api/buoc
 POST /api/calendar-convert
 GET /api/chan-dung
 GET /api/chu-de-catalog
@@ -139,6 +141,7 @@ GET /api/email/resend/status
 POST /api/email/resend/test
 POST /api/family-resonance
 POST /api/feedback
+POST /api/gop-y
 GET /api/gps-accuracy
 GET /api/gps-day
 POST /api/gps-day-with-family

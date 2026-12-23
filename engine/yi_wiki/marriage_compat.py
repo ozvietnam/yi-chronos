@@ -104,11 +104,11 @@ def _ngu_hanh_relation(h1: str, h2: str) -> tuple[str, str]:
     if SINH.get(h2) == h1:
         return "sinh_thuận", f"{h2} sinh {h1} — đối phương nuôi"
     if SINH.get(h1) == h2:
-        return "sinh_nghịch", f"{h1} sinh {h2} — anh cho đi sức"
+        return "sinh_nghịch", f"{h1} sinh {h2} — bạn cho đi sức"
     if KHAC.get(h1) == h2:
-        return "khắc_xuôi", f"{h1} khắc {h2} — anh thắng"
+        return "khắc_xuôi", f"{h1} khắc {h2} — bạn chế được người kia"
     if KHAC.get(h2) == h1:
-        return "khắc_nghịch", f"{h2} khắc {h1} — anh bị áp"
+        return "khắc_nghịch", f"{h2} khắc {h1} — bạn chịu sức ép"
     return "unknown", ""
 
 
@@ -210,7 +210,7 @@ def analyze_compatibility(
         "score": nc_score,
     }
     if nc_rel_type == "sinh_thuận":
-        blessings.append(f"Nhật chủ: {pb.day_stem} sinh {pa.day_stem} — đối phương nuôi tâm anh")
+        blessings.append(f"Nhật chủ: {pb.day_stem} sinh {pa.day_stem} — người kia nâng đỡ bạn")
 
     # ─── GRADE — đọc cấu hình KHÍ, KHÔNG phán "nên/không nên cưới" (Iron Rule #4/#6) ──
     # NOTE: đây là engine "xem tuổi" dân gian (nông). UI chính dùng engine sâu

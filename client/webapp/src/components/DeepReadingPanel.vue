@@ -8,11 +8,13 @@ import { ref, computed, onMounted, onUnmounted, watch } from "vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { sessionToken } from "../stores/authStore.js";
 import BaiDocSau from "./BaiDocSau.vue";
+import { ghiBuoc } from "../lib/buoc.js";
 
 const result = ref(null);
 const loading = ref(false);
 const err = ref("");
 const elapsed = ref(0);
+ghiBuoc("mo_bai_xu");
 const LS_KEY = "yi_deep_reading_job";   // nhớ job đang chạy → quay lại tự hiện
 let pollTimer = null, tickTimer = null;
 
@@ -95,6 +97,7 @@ async function pollJob(jobId) {
     const r = await fetch(`/api/hermes/deep-reading/job/${jobId}`, { headers: authHeaders(), credentials: "include" });
     const d = await r.json();
     if (d.state === "SUCCESS") {
+      if (d.result?.phe_menh) ghiBuoc("nhan_bai_xu");
       result.value = d.result || {}; loading.value = false; stopTimers();
       try { localStorage.removeItem(LS_KEY); } catch { /* noop */ }
       return;
@@ -131,31 +134,32 @@ onUnmounted(stopTimers);
 <template>
   <div class="deep-reading">
     <header class="dr-head">
-      <h2>💎 Luận Sâu Trọn Đời — Tử Vi Đẩu Số</h2>
-      <p class="dr-sub">Luận sâu trọn lá số của <b>{{ personName }}</b> — câu sách thật có tên sách và số trang,
-        kèm lời giải bằng lời thường. Để soi mình, <b>không tiên tri</b>. Chạy ngầm 30-90 giây.</p>
+      <h2>💎 Bài đọc sâu cả lá số</h2>
+      <p class="dr-sub">Một bài viết riêng cho lá số của <b>{{ personName }}</b>: bốn trụ ngày sinh, các thế sao,
+        từng cung chính, tám chặng mười năm và năm năm tới. Bài có câu sách thật, ghi tên sách và số trang, kèm lời giải bằng lời thường.
+        Bài để soi mình, <b>không đoán trước</b>. Viết xong thì lưu lại, mở bao nhiêu lần cũng không mất thêm xu.</p>
     </header>
 
     <div v-if="!(result && result.status === 'done')" class="dr-actions">
       <button class="dr-run" :disabled="loading || !hasBirth" @click="runDeep(false)">
-        {{ loading ? `💎 Đang luận sâu… (${elapsed}s)` : "💎 Luận Sâu Trọn Đời (99 xu)" }}
+        {{ loading ? `Đang viết bài… (${elapsed} giây)` : "Viết bài cho tôi (99 xu)" }}
       </button>
-      <span v-if="!hasBirth" class="dr-note">Chọn người có giờ sinh để luận.</span>
+      <span v-if="!hasBirth" class="dr-note">Hồ sơ đang chọn chưa có giờ sinh.</span>
     </div>
-    <p v-if="loading" class="dr-progress">🔮 Đang luận sâu trọn lá số + bám sách cổ — cần <b>30-90 giây</b>,
-      chạy ngầm. Anh cứ để đó (hoặc qua tab khác rồi quay lại) — kết quả sẽ <b>tự hiện</b>.</p>
+    <p v-if="loading" class="dr-progress">Đang mở sách và viết, thường mất <b>một đến hai phút</b>.
+      Bạn có thể xem mục khác rồi quay lại, bài sẽ <b>tự hiện</b>. Bài hỏng thì không trừ xu.</p>
     <p v-if="err" class="dr-err">⚠ {{ err }}</p>
 
     <div v-if="result" class="dr-result">
       <p v-if="result.status === 'insufficient_xu' || result.code === 402" class="dr-err">
-        Không đủ xu để luận sâu — cần <b>{{ result.need || 99 }} xu</b>, ví đang có {{ result.have ?? 0 }} xu.
-        Nạp thêm xu ở ví rồi luận nhé.
+        Bài này cần <b>{{ result.need || 99 }} xu</b>, ví của bạn đang có {{ result.have ?? 0 }} xu.
+        Bấm tên bạn ở đầu trang, mở <b>Ví xu của tôi</b> để điểm danh nhận xu mỗi ngày hoặc nhập mã quà.
       </p>
       <p v-else-if="result.status === 'denied' || result.code === 403" class="dr-err">
-        Chưa dùng được Luận Sâu.<span v-if="result.reason"> ({{ result.reason }})</span>
+        Chưa mở được bài đọc sâu.<span v-if="result.reason"> ({{ result.reason }})</span>
       </p>
       <p v-else-if="result.code === 404 || result.status === 'not_synced'" class="dr-err">
-        Hồ sơ chưa sẵn sàng để luận.
+        Chưa đọc được hồ sơ này. Bạn thử tải lại trang.
       </p>
       <p v-else-if="result.code === 422 || result.status === 'missing_birth'" class="dr-err">
         Người đang xem thiếu giờ sinh.
@@ -168,12 +172,12 @@ onUnmounted(stopTimers);
           <h3>{{ s.label }}</h3>
           <BaiDocSau class="reading-prose" :text="s.text" />
         </section>
-        <p v-if="!sections.length" class="dr-note">Đã luận xong nhưng nội dung trống — thử luận lại.</p>
+        <p v-if="!sections.length" class="dr-note">Bài viết ra bị trống. Bạn thử lại giúp.</p>
         <p v-if="result.paradigm_note" class="dr-paradigm">{{ result.paradigm_note }}</p>
         <div v-if="sections.length" class="dr-actions">
-          <p class="dr-note">✅ Bản đã lưu — mở lại <b>miễn phí</b>, không trừ xu.</p>
+          <p class="dr-note">✅ Bài đã lưu, mở lại <b>không mất xu</b>.</p>
           <button class="dr-rerun" :disabled="loading" @click="runDeep(true)">
-            🔄 Luận lại (99 xu)
+            🔄 Viết bài mới (99 xu)
           </button>
         </div>
       </template>
@@ -196,7 +200,7 @@ onUnmounted(stopTimers);
 .dr-note { font-size: .82rem; color: var(--read-muted, #888); }
 .dr-progress { color: var(--read-muted, #666); background: rgba(245,158,11,.07); border: 1px dashed rgba(180,83,9,.3);
   padding: .55rem .8rem; border-radius: 8px; font-size: .9rem; line-height: 1.6; margin: .5rem 0; }
-.dr-err { color: #c2410c; background: rgba(217,119,6,.08); padding: .5rem .7rem; border-radius: 6px; }
+.dr-err { color: var(--read-text, inherit); background: rgba(217,119,6,.08); padding: .5rem .7rem; border-radius: 6px; }
 .dr-result { margin-top: 1.1rem; }
 .dr-sec { border: 1px solid var(--read-border, #ddd); border-left: 3px solid #b45309;
   border-radius: 0 8px 8px 0; padding: .7rem 1rem; margin-bottom: .7rem; background: var(--read-bg, transparent); }

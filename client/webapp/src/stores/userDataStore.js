@@ -28,6 +28,10 @@ function _headers() {
   return h;
 }
 
+// Hồ sơ của khách khoá bằng `id`, hồ sơ trong tài khoản khoá bằng `person_key`. Mọi panel tìm và
+// theo dõi `person_key`: thiếu khoá này thì khách chọn người mà không ăn, đổi người mà màn hình không đổi.
+const asPerson = (p) => ({ ...p, person_key: p.id, relationship: p.role });
+
 // ─── Reactive merged source ─────────────────────────────────────────────────
 
 /**
@@ -37,7 +41,7 @@ function _headers() {
  */
 export const persons = computed(() => {
   if (isAuthenticated.value) return apiPersons.value;
-  return guestPersons.value;
+  return guestPersons.value.map(asPerson);
 });
 
 /**
@@ -55,7 +59,7 @@ export const activePerson = computed(() => {
         || apiPersons.value[0]
         || null;
   }
-  return guestActivePerson.value;
+  return guestActivePerson.value ? asPerson(guestActivePerson.value) : null;
 });
 
 export const activeBirthDatetime = computed(() => {

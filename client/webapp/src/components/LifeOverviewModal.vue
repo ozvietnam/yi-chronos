@@ -1,58 +1,42 @@
 <script setup>
-/**
- * LifeOverviewModal — Báo cáo tổng quan cuộc đời (~30 trang A4).
- *
- * 10 sections + nút PRINT để xuất PDF qua browser.
- */
-import { ref, onMounted, watch } from "vue";
-import { activePerson } from "../stores/userDataStore.js";
+/** LifeOverviewModal — Báo cáo Bát Tự miễn phí: mười mục, in ra giấy hoặc lưu PDF được (ADR-0030). */
+import { computed, ref, watch } from "vue";
+import { activePerson, persons } from "../stores/userDataStore.js";
+import { loiDeHieu } from "../lib/loiDeHieu.js";
+import ONgaySinh from "./ONgaySinh.vue";
 import PersonPicker from "./PersonPicker.vue";
+import HexagramSvg from "./wiki/diagrams/HexagramSvg.vue";
 
 const emit = defineEmits(["close"]);
 
-const form = ref({
-  birth_date: "",
-  birth_hour: 8,
-  gender: "nam",
-  name: "Đệ tử",
-  spouse_birth_date: "",
-  spouse_birth_hour: 8,
-  spouse_name: "Bạn đời",
-});
+const gioi = (g) => (["nữ", "nu", "female", "f"].includes(String(g).toLowerCase()) ? "nữ" : "nam");
+const form = ref({ sinh: "", gender: "", name: "Bạn", spouse_sinh: "", spouse_name: "Người kia" });
+const loiSinh = ref("");
 
-// Tự điền ngày + giờ + tên từ profile; đổi profile → cập nhật.
-let _lastSynced = null;
-function _syncBirth(force) {
-  const p = activePerson.value;
-  const dt = p?.birth_datetime_local;
-  if (!dt) return;
-  const d = dt.split("T")[0];
-  if (force || !form.value.birth_date || form.value.birth_date === _lastSynced) {
-    form.value.birth_date = d;
-    const hh = parseInt((dt.split("T")[1] || "").slice(0, 2), 10);
-    if (!Number.isNaN(hh)) form.value.birth_hour = hh;
-    if (p.name) form.value.name = p.name;
-    if (p.gender) form.value.gender = p.gender;
-    _lastSynced = d;
-  }
+// Có hồ sơ thì điền sẵn; khách chưa có gì vẫn tự nhập được ngay ở đây.
+function dienTuHoSo(p) {
+  if (!p?.birth_datetime_local) return;
+  form.value.sinh = p.birth_datetime_local.slice(0, 16);
+  if (p.name) form.value.name = p.name;
+  if (p.gender) form.value.gender = gioi(p.gender);
 }
-onMounted(() => _syncBirth(false));
-watch(() => activePerson.value?.person_key, () => _syncBirth(true));
+watch(() => activePerson.value?.person_key || activePerson.value?.id, () => dienTuHoSo(activePerson.value), { immediate: true });
 
 const report = ref(null);
 const loading = ref(false);
 const error = ref("");
 
 async function generate() {
-  loading.value = true;
   error.value = "";
+  if (!form.value.sinh) { error.value = loiSinh.value || "Bạn nhập ngày sinh trước nhé."; return; }
+  if (!form.value.gender) { error.value = "Bạn chọn nam hay nữ nhé. Các chặng mười năm của nam và nữ đi ngược chiều nhau."; return; }
+  loading.value = true;
   try {
-    const birth_iso = `${form.value.birth_date}T${String(form.value.birth_hour).padStart(2,'0')}:00:00`;
     const body = {
-      birth_iso, gender: form.value.gender, name: form.value.name,
+      birth_iso: `${form.value.sinh}:00`, gender: form.value.gender, name: form.value.name,
     };
-    if (form.value.spouse_birth_date) {
-      body.spouse_birth_iso = `${form.value.spouse_birth_date}T${String(form.value.spouse_birth_hour).padStart(2,'0')}:00:00`;
+    if (form.value.spouse_sinh) {
+      body.spouse_birth_iso = `${form.value.spouse_sinh}:00`;
       body.spouse_name = form.value.spouse_name;
     }
     const r = await fetch("/api/yi-wiki/life-overview", {
@@ -62,13 +46,21 @@ async function generate() {
     });
     const d = await r.json();
     if (d.status !== "ok") {
-      error.value = d.message || "Lỗi"; return;
+      error.value = (r.ok && d.message) || loiDeHieu(r.status); return;
     }
     report.value = d;
+  } catch {
+    error.value = loiDeHieu(0);
   } finally {
     loading.value = false;
   }
 }
+
+const haiQue = computed(() => {
+  const h = report.value?.section_5_ha_lac;
+  return h ? [{ ...h.tien, nhan: "Nửa đời trước" }, { ...h.hau, nhan: "Nửa đời sau" }] : [];
+});
+const hieuVach = computed(() => report.value?.section_5_ha_lac.chang.find((c) => c.dang_di));
 
 function printReport() {
   window.print();
@@ -81,85 +73,70 @@ function printReport() {
       <!-- Form input -->
       <div v-if="!report" class="lo-form">
         <button class="lo-close" @click="emit('close')">✕</button>
-        <h2>📖 Tổng quan cuộc đời — báo cáo ~30 trang A4</h2>
+        <h2>Báo cáo Bát Tự</h2>
         <p class="lo-hint">
-          Báo cáo đầy đủ về 1 người: Tứ Trụ + Nhật chủ + Dụng thần + Đại Vận + Hà Lạc +
-          Sự nghiệp + Hôn nhân + Sức khoẻ + Phương hướng + Lời Thầy.
-          Có thể IN ra giấy hoặc xuất PDF.
+          Mười mục ngắn về con người, công việc, sức khoẻ và các chặng đời, theo hai môn Bát Tự và Hà Lạc.
+          Miễn phí, in ra giấy hoặc lưu thành tệp PDF được.
         </p>
 
-        <h4>Đệ tử (người chính)</h4>
+        <h4>Người xem</h4>
         <div class="form-row">
           <label>Tên: <input v-model="form.name" /></label>
           <label>Giới tính:
             <select v-model="form.gender">
+              <option value="" disabled>Chọn</option>
               <option value="nam">Nam</option>
-              <option value="nu">Nữ</option>
+              <option value="nữ">Nữ</option>
             </select>
           </label>
         </div>
         <div class="form-row">
-          <label>Ngày sinh:
-            <PersonPicker v-model="form.birth_date" mode="date" label="Chọn hồ sơ"
-              @picked="p => { if (p.name) form.name = p.name; if (p.gender) form.gender = p.gender; }" />
-          </label>
-          <label>Giờ sinh:
-            <select v-model.number="form.birth_hour">
-              <option v-for="h in 24" :key="h-1" :value="h-1">{{ String(h-1).padStart(2,'0') }}h</option>
-            </select>
+          <ONgaySinh v-model="form.sinh" @loi="(l) => (loiSinh = l)" />
+        </div>
+        <div v-if="persons.length > 1" class="form-row">
+          <label>Hoặc chọn một người đã lưu:
+            <PersonPicker :model-value="form.sinh" @picked="dienTuHoSo" />
           </label>
         </div>
 
-        <details class="spouse-section">
-          <summary>+ Thêm bạn đời (tuỳ chọn — để phân tích hợp tuổi)</summary>
+        <details v-if="persons.length > 1" class="spouse-section">
+          <summary>+ Thêm vợ hoặc chồng, nếu muốn xem hai người với nhau</summary>
           <div class="form-row">
-            <label>Tên: <input v-model="form.spouse_name" /></label>
-          </div>
-          <div class="form-row">
-            <label>Ngày sinh:
-              <PersonPicker v-model="form.spouse_birth_date" mode="date" label="Chọn hồ sơ"
-                @picked="p => { if (p.name) form.spouse_name = p.name; }" />
-            </label>
-            <label>Giờ sinh:
-              <select v-model.number="form.spouse_birth_hour">
-                <option v-for="h in 24" :key="h-1" :value="h-1">{{ String(h-1).padStart(2,'0') }}h</option>
-              </select>
+            <label>Chọn từ hồ sơ đã lưu:
+              <PersonPicker v-model="form.spouse_sinh" @picked="(p) => { if (p.name) form.spouse_name = p.name; }" />
             </label>
           </div>
         </details>
 
         <button class="btn-primary" @click="generate" :disabled="loading">
-          {{ loading ? "Đang luận..." : "🪷 Lập báo cáo tổng quan" }}
+          {{ loading ? "Đang lập…" : "Lập báo cáo" }}
         </button>
-        <p v-if="error" class="err">❌ {{ error }}</p>
+        <p v-if="error" class="err">{{ error }}</p>
       </div>
 
       <!-- Report -->
       <div v-else class="lo-report">
         <div class="lo-toolbar no-print">
-          <button class="btn-secondary" @click="report = null">↺ Mới</button>
-          <button class="btn-primary" @click="printReport">🖨 In / Xuất PDF (A4)</button>
-          <button class="btn-secondary" @click="emit('close')">✕ Đóng</button>
+          <button class="btn-secondary" @click="report = null">Xem người khác</button>
+          <button class="btn-primary" @click="printReport">In / lưu PDF</button>
+          <button class="btn-secondary" @click="emit('close')">Đóng</button>
         </div>
 
         <article class="lo-paper">
           <!-- COVER -->
           <header class="lo-cover">
             <div class="lo-watermark">🪷</div>
-            <h1>BÁO CÁO TỔNG QUAN CUỘC ĐỜI</h1>
+            <h1>BÁO CÁO BÁT TỰ</h1>
             <h2>{{ report.meta.name }}</h2>
             <p class="lo-subtitle">
               Sinh: {{ report.meta.birth_iso.slice(0,10) }} ·
               Giờ: {{ report.meta.birth_iso.slice(11,16) }} ·
               {{ report.meta.gender === 'nam' ? 'Nam' : 'Nữ' }}
             </p>
-            <p class="lo-school">
-              <em>Phái Mai Hoa Dịch Số — Tổ sư Thiệu Khang Tiết (1011-1077)</em><br>
-              Tích hợp Bát Tự + Hà Lạc Lý Số
-            </p>
+            <p class="lo-school">Theo hai môn Bát Tự và Hà Lạc</p>
             <p class="lo-disclaimer">
-              ⚠️ Báo cáo dựa trên thuật pháp cổ truyền Á Đông.
-              Tham khảo, không thay thế cho quyết định cá nhân.
+              Bát Tự đọc tám chữ của năm, tháng, ngày, giờ sinh. Hà Lạc đổi tám chữ ấy thành hai quẻ Kinh Dịch.
+              Đọc để soi lại mình, không phải lời đoán, cũng không thay bác sĩ hay người tư vấn.
             </p>
           </header>
 
@@ -178,16 +155,15 @@ function printReport() {
                   {{ report.section_1_tu_tru.pillars[key].branch_element }}
                 </div>
                 <div class="p-hidden">
-                  Tàng: {{ report.section_1_tu_tru.pillars[key].hidden_stems.join(', ') }}
+                  Ẩn trong chi: {{ report.section_1_tu_tru.pillars[key].hidden_stems.join(', ') }}
                 </div>
               </div>
             </div>
 
             <h3>Nạp âm</h3>
-            <p><b>{{ report.section_1_tu_tru.nap_am.name }}</b> ({{ report.section_1_tu_tru.nap_am.hanh }})
-              — đây là "vỏ tuổi" theo 60 Giáp Tý.</p>
+            <p><b>{{ report.section_1_tu_tru.nap_am.name }}</b> ({{ report.section_1_tu_tru.nap_am.hanh }}). Đây là tên hành của năm sinh theo vòng sáu mươi năm.</p>
 
-            <h3>Ngũ hành 8 chữ</h3>
+            <h3>Năm hành trong tám chữ</h3>
             <div class="hanh-bars">
               <div v-for="(c, h) in report.section_1_tu_tru.hanh_count" :key="h" class="hanh-bar">
                 <span class="hb-name">{{ h }}</span>
@@ -196,11 +172,11 @@ function printReport() {
               </div>
             </div>
             <p v-if="report.section_1_tu_tru.thieu_hanh.length">
-              <b>Hành THIẾU (cần bù):</b>
+              <b>Hành ít hoặc không có:</b>
               <span v-for="h in report.section_1_tu_tru.thieu_hanh" :key="h" class="hanh-pill">{{ h }}</span>
             </p>
             <p v-if="report.section_1_tu_tru.thua_hanh.length">
-              <b>Hành THỪA:</b>
+              <b>Hành có nhiều:</b>
               <span v-for="h in report.section_1_tu_tru.thua_hanh" :key="h" class="hanh-pill bad">{{ h }}</span>
             </p>
             <p><b>Con giáp năm sinh:</b> {{ report.section_1_tu_tru.con_giap }}</p>
@@ -215,51 +191,48 @@ function printReport() {
               <p class="dm-personality">{{ report.section_2_day_master.stem_profile.personality }}</p>
             </div>
 
-            <h3>Vai trò của 5 hành với Nhật chủ</h3>
-            <div class="roles-grid">
-              <div v-for="(role, hanh) in report.section_2_day_master.element_roles" :key="hanh" class="role-cell">
-                <b>{{ hanh }}</b> → {{ role }}
-              </div>
-            </div>
+            <h3>Năm hành đối với bạn</h3>
+            <ul class="vai-list">
+              <li v-for="v in report.section_2_day_master.vai" :key="v.hanh"><b>{{ v.hanh }}</b>: {{ v.vai }}.</li>
+            </ul>
           </section>
 
           <!-- SECTION 3: Dụng thần -->
           <section class="lo-section">
             <h2>{{ report.section_3_dung_than.title }}</h2>
-            <pre v-if="report.section_3_dung_than.dung_than">{{ JSON.stringify(report.section_3_dung_than.dung_than, null, 2) }}</pre>
-            <p v-else><i>Đang tính dụng thần...</i></p>
+            <p v-for="c in report.section_3_dung_than.loi" :key="c">{{ c }}</p>
           </section>
 
           <!-- SECTION 4: Đại Vận -->
           <section class="lo-section">
             <h2>{{ report.section_4_dai_van.title }}</h2>
-            <p v-if="!report.section_4_dai_van.vans.length"><i>Đại Vận sẽ được bổ sung sau.</i></p>
-            <div v-else class="dai-van-grid">
-              <div v-for="v in report.section_4_dai_van.vans" :key="v.age || v.start_age" class="van-cell">
-                <b>Vận {{ v.age || v.start_age }}+</b>
-                <span>{{ v.stem }} {{ v.branch }}</span>
-                <p v-if="v.summary">{{ v.summary }}</p>
-              </div>
-            </div>
+            <p>Bát Tự chia đời người thành từng chặng mười năm, mỗi chặng mang một cặp chữ. Sách gọi là đại vận.</p>
+            <ul class="chang-list">
+              <li v-for="v in report.section_4_dai_van.vans" :key="v.tu" :class="{ dang: v.dang_di }">
+                <b>{{ v.tu }} đến {{ v.den }} tuổi</b> · {{ v.can_chi }}<em v-if="v.dang_di"> · chặng bạn đang đi</em>
+                <span>{{ v.loi }}</span>
+              </li>
+            </ul>
           </section>
 
           <!-- SECTION 5: Hà Lạc -->
           <section class="lo-section">
             <h2>{{ report.section_5_ha_lac.title }}</h2>
-            <div v-if="report.section_5_ha_lac.ha_lac && !report.section_5_ha_lac.ha_lac.error">
-              <h3>Tiên thiên Quái</h3>
-              <pre>{{ JSON.stringify(report.section_5_ha_lac.ha_lac.tien_thien, null, 2) }}</pre>
-              <h3>Hậu thiên Quái</h3>
-              <pre>{{ JSON.stringify(report.section_5_ha_lac.ha_lac.hau_thien, null, 2) }}</pre>
+            <div class="hai-que">
+              <figure v-for="q in haiQue" :key="q.nhan">
+                <HexagramSvg :upper="q.tren" :lower="q.duoi" :moving-line="q.hao_chu" :size="120" :show-label="false" />
+                <figcaption><b>{{ q.ten }}</b><br>{{ q.nhan }}, {{ q.tu }} đến {{ q.den }} tuổi<br>vạch chủ: vạch {{ q.hao_chu }}</figcaption>
+              </figure>
             </div>
-            <p v-else><i>Hà Lạc chưa khả dụng cho input này.</i></p>
+            <p>Vạch đếm từ dưới lên. Mỗi vạch là một chặng, vạch liền chín năm, vạch đứt sáu năm. Đời bắt đầu từ vạch chủ rồi đi lên.
+              <template v-if="hieuVach">Bạn đang ở vạch {{ hieuVach.hao }} của quẻ {{ hieuVach.que }}, từ {{ hieuVach.tu }} đến {{ hieuVach.den }} tuổi.</template>
+            </p>
           </section>
 
           <!-- SECTION 6: Sự nghiệp -->
           <section class="lo-section">
             <h2>{{ report.section_6_career.title }}</h2>
-            <p><b>Hành chủ đạo dụng thần:</b> {{ report.section_6_career.dung_hanh }}</p>
-            <h3>Lĩnh vực phù hợp (12 gợi ý)</h3>
+            <p>Người đời nay hay xếp nghề theo năm hành. Dưới đây là nghề thuộc hành nên dựa vào ({{ report.section_6_career.dung_hanh }}) và hành của ngày sinh bạn, xem cho biết thôi.</p>
             <div class="career-grid">
               <div v-for="c in report.section_6_career.candidates" :key="c" class="career-pill">{{ c }}</div>
             </div>
@@ -272,15 +245,15 @@ function printReport() {
               {{ report.section_7_marriage.note }}
             </p>
             <div v-else>
-              <p><b>Bạn đời:</b> {{ report.section_7_marriage.marriage.person_b.name }} —
+              <p><b>Người kia:</b> {{ report.section_7_marriage.marriage.person_b.name }} —
                 Năm {{ report.section_7_marriage.marriage.person_b.year }} —
                 Nạp âm {{ report.section_7_marriage.marriage.person_b.nap_am }}</p>
               <p><b>Tổng điểm:</b> {{ report.section_7_marriage.marriage.total_score }}</p>
               <p><b>Đánh giá:</b> {{ report.section_7_marriage.marriage.grade }}</p>
               <p>{{ report.section_7_marriage.marriage.summary }}</p>
-              <h4 v-if="report.section_7_marriage.marriage.blessings.length">⭐ Điểm tốt</h4>
+              <h4 v-if="report.section_7_marriage.marriage.blessings.length">Chỗ hợp nhau</h4>
               <ul><li v-for="b in report.section_7_marriage.marriage.blessings" :key="b">{{ b }}</li></ul>
-              <h4 v-if="report.section_7_marriage.marriage.warnings.length">⚠️ Cần lưu ý</h4>
+              <h4 v-if="report.section_7_marriage.marriage.warnings.length">Chỗ nên để ý</h4>
               <ul><li v-for="w in report.section_7_marriage.marriage.warnings" :key="w">{{ w }}</li></ul>
             </div>
           </section>
@@ -289,10 +262,8 @@ function printReport() {
           <section class="lo-section">
             <h2>{{ report.section_8_health.title }}</h2>
             <p v-if="report.section_8_health.weak_areas.length">
-              <b>Khu vực cần chú ý đặc biệt (hành thiếu):</b>
-              {{ report.section_8_health.weak_areas.join(', ') }}
+              Tám chữ của bạn ít hành {{ report.section_8_health.weak_areas.join(', ') }}. Mỗi hành ứng với vài bộ phận trong người, nên giữ gìn thêm chỗ ấy.
             </p>
-            <h3>Chi tiết theo hành</h3>
             <ul class="health-list">
               <li v-for="(note, h) in report.section_8_health.health_notes" :key="h">
                 <b>{{ h }}:</b> {{ note }}
@@ -305,15 +276,15 @@ function printReport() {
             <h2>{{ report.section_9_favorable.title }}</h2>
             <div class="fav-grid">
               <div class="fav-cell good">
-                <h4>✅ Nên dùng</h4>
-                <p><b>Màu sắc:</b> {{ report.section_9_favorable.favorable.colors }}</p>
-                <p><b>Phương hướng:</b> {{ report.section_9_favorable.favorable.direction }}</p>
-                <p><b>Số may mắn:</b> {{ report.section_9_favorable.favorable.numbers?.join(', ') }}</p>
+                <h4>Hợp với bạn</h4>
+                <p><b>Màu:</b> {{ report.section_9_favorable.favorable.colors }}</p>
+                <p><b>Hướng:</b> {{ report.section_9_favorable.favorable.direction }}</p>
+                <p><b>Số:</b> {{ report.section_9_favorable.favorable.numbers?.join(', ') }}</p>
               </div>
               <div class="fav-cell bad" v-if="report.section_9_favorable.avoid_colors.length">
-                <h4>❌ Hạn chế</h4>
+                <h4>Bớt dùng</h4>
                 <p><b>Màu:</b> {{ report.section_9_favorable.avoid_colors.join(', ') }}</p>
-                <p><b>Hành cần tránh thêm:</b> {{ report.section_9_favorable.avoid_hanh.join(', ') }}</p>
+                <p><b>Vì hành này đã nhiều:</b> {{ report.section_9_favorable.avoid_hanh.join(', ') }}</p>
               </div>
             </div>
           </section>
@@ -324,15 +295,10 @@ function printReport() {
             <ol class="advice-list">
               <li v-for="(p, i) in report.section_10_advice.key_principles" :key="i">{{ p }}</li>
             </ol>
-            <hr/>
-            <p class="lo-footer-quote">
-              <em>"Vạn vật bị ư ngã. Quẻ là gương, tâm là gốc."</em><br>
-              — Thầy Thiệu Khang Tiết
-            </p>
           </section>
 
           <footer class="lo-footer no-print">
-            <p>YI-Chronos · Phái Mai Hoa Dịch Số · Báo cáo phiên bản {{ report.meta.report_version }}</p>
+            <p>Lập tại kinhdich.online</p>
           </footer>
         </article>
       </div>
@@ -514,32 +480,9 @@ function printReport() {
 .dm-image { color: var(--read-han); font-style: italic; margin: 0.2rem 0 0.4rem; }
 .dm-personality { line-height: 1.7; }
 
-.roles-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.3rem;
-  font-size: 9pt;
-}
-.role-cell { padding: 0.3rem 0.5rem; background: var(--read-surface); border-radius: 3px; }
 
 /* Đại Vận */
-.dai-van-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.3rem;
-}
-.van-cell { border: 1px solid var(--read-border); padding: 0.35rem; border-radius: 3px; font-size: 9pt; }
 
-/* JSON pre */
-pre {
-  background: var(--read-surface);
-  padding: 0.5rem 0.7rem;
-  border-radius: 3px;
-  font-size: 8pt;
-  white-space: pre-wrap;
-  overflow-x: auto;
-  border: 1px solid var(--read-border);
-}
 
 /* Career */
 .career-grid {
@@ -574,15 +517,6 @@ pre {
   padding: 0.3rem 0;
   line-height: 1.65;
 }
-.lo-footer-quote {
-  text-align: center;
-  margin-top: 1.5rem;
-  padding: 1rem;
-  border: 1px dashed var(--read-border);
-  border-radius: 5px;
-  font-style: italic;
-  color: var(--read-han);
-}
 .lo-footer { text-align: center; font-size: 8pt; color: var(--read-text-faint); padding: 1rem; }
 
 .note { color: var(--read-text-faint); font-style: italic; }
@@ -607,7 +541,27 @@ pre {
   .no-print { display: none !important; }
   .lo-section { page-break-inside: avoid; }
   .lo-cover { page-break-after: always; }
-  pre { font-size: 7pt; }
   body { background: white !important; }
+}
+.vai-list, .chang-list { list-style: none; padding: 0; margin: 0.5rem 0; }
+.vai-list li { padding: 0.25rem 0; }
+.chang-list li { padding: 0.5rem 0.75rem; border-left: 3px solid var(--read-border); margin: 0.4rem 0; }
+.chang-list li.dang { border-left-color: var(--read-rule); background: var(--read-cite-bg); }
+.chang-list li span { display: block; color: var(--read-text-dim); }
+.hai-que { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; margin: 1rem 0; }
+.hai-que figure { margin: 0; text-align: center; }
+.hai-que svg { display: block; margin: 0 auto 0.5rem; }
+.hanh-pill { margin-left: 0.35rem; }
+.lo-toolbar button { white-space: nowrap; margin-top: 0; }
+@media screen and (max-width: 720px) {
+  .lo-modal { padding: 0.75rem 0.5rem; }
+  .lo-paper { padding: 1rem; }
+  .lo-cover { padding: 1.5rem 0.25rem; }
+  .lo-cover h1 { font-size: 1.6rem; }
+  .lo-toolbar { padding: 0.6rem; }
+  .lo-toolbar button { padding: 0.5rem 0.7rem; margin-right: 0; }
+  .lo-disclaimer { margin-top: 1rem; font-size: 0.85rem; }
+  .four-pillars { grid-template-columns: 1fr 1fr; }
+  .pillar-col .p-pos, .pillar-col .p-domain, .pillar-col .p-el, .pillar-col .p-hidden, .p-domain { font-size: 0.85rem; }
 }
 </style>

@@ -803,15 +803,8 @@ const grid = computed(() => {
 <template>
   <section class="panel tvls-panel">
     <div class="panel-title">
-      <span>Tử Vi Lá Số — An Sao Bắc Phái</span>
-      <small>{{ data?.method_id || "tu_vi_an_sao_bac_phai_v1" }}</small>
+      <span>Lá số Tử Vi</span>
     </div>
-
-    <p class="intro-note">
-      Lá số Tử Vi đầy đủ: <b>14 chính tinh + 6 phụ tinh + 7 sát tinh + Tứ Hóa</b> đặt vào
-      <b>12 cung</b> dựa trên Thiên Can năm, tháng âm, ngày âm, giờ sinh. Engine tham chiếu
-      <em>iztro (MIT)</em> + sách Tử Vi Sài Gòn / xemtuong.net.
-    </p>
 
     <ActivePersonBar />
 
@@ -822,14 +815,14 @@ const grid = computed(() => {
         <input v-model="inputTimezone" type="text" />
       </label>
       <label>
-        <span>Năm xem vận (lưu trú)</span>
+        <span>Năm muốn xem</span>
         <input v-model.number="inputTargetYear" type="number" min="1900" max="2100" />
       </label>
       <div class="tvls-actions">
         <button class="apply-btn" @click="castChart" :disabled="loading">
-          {{ loading ? "Đang an sao..." : "An sao lá số" }}
+          {{ loading ? "Đang xếp sao…" : "Xem lá số" }}
         </button>
-        <button v-if="data" class="secondary-btn" @click="reset" type="button">✕ An lại</button>
+        <button v-if="data" class="secondary-btn" @click="reset" type="button">✕ Xoá</button>
         <!-- "📜 Phú Thái Vi" (sách học thuyết chung) DỜI khỏi header lá số — mở qua nút
              nối trong bung-cung / Thư viện (Anh chốt: lá số chỉ giữ kết quả). -->
         <button class="cach-cuc-btn" type="button" @click="showCachCuc = true"
@@ -837,17 +830,17 @@ const grid = computed(() => {
           🪐 Cách cục theo sách
         </button>
         <button class="dai-van-btn" type="button" @click="showDaiVan = true"
-                title="12 Đại Vận của anh — từ 5 tuổi đến 124 tuổi, mỗi vận 10 năm">
-          🌗 12 Đại Vận
+                title="Mười hai chặng của đời, mỗi chặng mười năm">
+          🌗 Các chặng mười năm
         </button>
         <button class="luu-nien-btn" type="button" @click="showLuuNien = true"
-                title="Vận năm 2026-2030 chi tiết (Đại Vận + Tiểu Hạn kết hợp)">
-          📅 Lưu Niên 5 năm
+                title="Năm năm tới, từng năm một">
+          📅 Năm năm tới
         </button>
         <button class="dai-van-btn" type="button" @click="showCompare = true"
-                title="So sánh chéo Bắc Phái TVĐS vs Chiếu Đởm Kinh — 2 paradigm song hành"
+                title="So lá số này với cách xem của Chiếu Đởm Kinh"
                 style="background: linear-gradient(135deg, rgba(252,211,77,0.16), rgba(196,181,253,0.16));">
-          ⚖️ So sánh TVĐS ↔ CDK
+          ⚖️ So với Chiếu Đởm Kinh
         </button>
       </div>
     </div>

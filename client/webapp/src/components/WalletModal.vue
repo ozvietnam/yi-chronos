@@ -98,8 +98,8 @@ onMounted(load);
 
         <!-- Free hôm nay -->
         <div class="wm-free" v-if="wallet.free_quick_per_day">
-          Hỏi nhanh miễn phí hôm nay: <b>{{ wallet.free_quick_remaining ?? 0 }}/{{ wallet.free_quick_per_day }}</b>
-          <span v-if="deepCost !== null" class="wm-hint"> · luận sâu 1 lượt = {{ deepCost }} xu</span>
+          Lượt hỏi nhanh miễn phí còn lại hôm nay: <b>{{ wallet.free_quick_remaining ?? 0 }}/{{ wallet.free_quick_per_day }}</b>
+          <span v-if="deepCost !== null" class="wm-hint"> · bài đọc sâu cả lá số: {{ deepCost }} xu</span>
         </div>
 
         <!-- Điểm danh — chỉ hiện khi CÒN nhận được (tài khoản cũ hết cửa sổ welcome → ẩn) -->
@@ -108,11 +108,11 @@ onMounted(load);
             {{ claimBusy ? "…" : `🎁 Điểm danh nhận ${wallet.daily_bonus_xu || ''} xu` }}
           </button>
           <p v-if="wallet.daily_bonus_days_left" class="wm-claim-note">
-            Còn {{ wallet.daily_bonus_days_left }} ngày trong tuần chào mừng.
+            Còn {{ wallet.daily_bonus_days_left }} ngày được tặng xu chào mừng.
           </p>
         </template>
         <p v-else-if="wallet.daily_bonus_claimed_today" class="wm-claim-note">
-          ✓ Hôm nay Anh đã điểm danh — mai quay lại nhận tiếp nhé.
+          ✓ Hôm nay bạn đã nhận xu. Mai quay lại nhận tiếp nhé.
         </p>
         <p v-if="claimMsg" class="wm-claim-msg" :class="{ ok: claimOk }">{{ claimMsg }}</p>
 

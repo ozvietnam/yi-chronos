@@ -1,20 +1,14 @@
-"""Life Overview — Tổng quan cuộc đời ~30 trang A4.
+"""Báo cáo Bát Tự — tổng quan một người theo Bát Tự (Tử Bình) và Hà Lạc.
 
-Orchestrator gọi tất cả các engine có sẵn:
-  - bat_tu/tu_tru        — 4 trụ
-  - bat_tu/dai_van       — Đại Vận 10 năm
-  - bat_tu/dung_than     — Dụng thần
-  - bat_tu/than_sat      — Thần Sát
-  - bat_tu/thap_than     — Thập Thần
-  - ha_lac/cast          — Hà Lạc Lý Số
-  - yi_wiki/marriage_compat — nếu có vợ/chồng
-  - yi_wiki/auspicious_day — gợi ý hành may
-
-Output structured 10 sections để UI render đầy đủ ~30 trang.
+Gọi hai phép tính chính của hệ (`cast_bat_tu`, `cast_ha_lac`) rồi xếp thành mười mục bằng lời thường
+để màn hình in ra. Không tự tính lại, không nuốt lỗi: bản trước gọi sai tên tham số rồi bắt mọi lỗi,
+nên ba mục dụng thần, đại vận, Hà Lạc rỗng suốt nhiều tháng mà không ai biết (ADR-0030).
 """
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Optional
+from zoneinfo import ZoneInfo
 
 
 STEM_HANH = {"Giáp":"Mộc","Ất":"Mộc","Bính":"Hoả","Đinh":"Hoả",
@@ -63,7 +57,7 @@ CAREER_BY_HANH = {
 # Sức khoẻ theo hành
 HEALTH_BY_HANH = {
     "Mộc": "Gan, mật, mắt, gân — cẩn thận stress kéo dài, tức giận",
-    "Hoả": "Tim, ruột non, mạch máu — tránh quá sức, đột tử do căng thẳng",
+    "Hoả": "Tim, ruột non, mạch máu — tránh quá sức và căng thẳng kéo dài",
     "Thổ": "Tì, vị, dạ dày, da — ăn uống ổn định, tránh ẩm ướt",
     "Kim": "Phổi, đại tràng, da, mũi — không khí trong lành, tránh hút thuốc",
     "Thuỷ": "Thận, bàng quang, tai, xương — uống đủ nước, ngủ đủ",
@@ -86,6 +80,67 @@ NUMBER_BY_HANH = {
 }
 
 
+_TEN_HANH = {"kim": "Kim", "mộc": "Mộc", "thủy": "Thuỷ", "thuỷ": "Thuỷ", "hỏa": "Hoả", "hoả": "Hoả", "thổ": "Thổ"}
+
+# Năm quan hệ giữa một hành với hành của ngày sinh, theo bảng thập thần của engine.bat_tu.
+VAI = {
+    "self": "cùng hành với bạn: anh em, bạn bè, sức của chính mình",
+    "output": "hành bạn sinh ra: tài năng, lời nói, con cái, người dưới",
+    "wealth": "hành bạn chế được: tiền bạc và những việc phải lo liệu",
+    "pressure": "hành chế bạn: chức trách, kỷ luật, áp lực",
+    "seal": "hành sinh ra bạn: học hành, giấy tờ, người che chở",
+}
+_MANH_YEU = {"strong": "đang mạnh", "weak": "đang yếu"}
+
+
+def _nam_nay() -> int:
+    return datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).year
+
+
+def _gioi(gender: str) -> str:
+    return "nữ" if str(gender or "").strip().lower() in ("nữ", "nu", "female", "f") else "nam"
+
+
+def _dung_than(bt: dict) -> dict:
+    """Hành nên dựa vào, nói thành câu. Hai cách chọn (sức mạnh yếu, mùa sinh) khác nhau thì nói rõ là khác."""
+    d = bt["dung_than"]
+    vai, hanh = d["all_roles"], _TEN_HANH[d["dung_than_element"]]
+    ngay = _TEN_HANH[bt["ngu_hanh"]["day_master_assessment"]["day_master_element"]]
+    loi = [
+        f"Ngày sinh của bạn thuộc hành {ngay}, đặt giữa cả tám chữ thì {_MANH_YEU.get(d['strength_tag'], 'không mạnh không yếu')}.",
+        f"Hành nên dựa vào là {hanh}, tức {VAI[vai[d['dung_than_element']]]}. Sách gọi đó là dụng thần.",
+    ]
+    hy, mua = d.get("hy_than_element"), d.get("climate_dung_than")
+    if hy and hy != d["dung_than_element"]:
+        loi.append(f"Hành đi kèm, giúp thêm cho nó, là {_TEN_HANH[hy]}.")
+    khac = bool(mua) and mua != d["dung_than_element"]
+    if khac:
+        loi.append(f"Xét riêng theo mùa sinh thì sách lại khuyên {_TEN_HANH[mua]}. Hai cách xem cho hai đáp án, nên mục này chỉ để tham khảo.")
+    if bt.get("extreme_pattern"):
+        loi.append("Tám chữ của bạn lệch hẳn về một phía. Sách có cách xem riêng cho trường hợp ấy, đáp án có thể khác.")
+    return {"hanh": hanh, "loi": loi, "chac": not khac and not bt.get("extreme_pattern")}
+
+
+def _dai_van(bt: dict, tuoi: int) -> list[dict]:
+    vai = bt["dung_than"]["all_roles"]
+    return [{"can_chi": f"{c['stem']} {c['branch']}", "tu": c["start_age"], "den": c["end_age"],
+             "dang_di": c["start_age"] <= tuoi <= c["end_age"],
+             "loi": f"Can {c['stem']} thuộc {STEM_HANH[c['stem']]}, {VAI[next(v for h, v in vai.items() if _TEN_HANH[h] == STEM_HANH[c['stem']])]}."}
+            for c in bt["dai_van"]["cycles"]]
+
+
+def _ha_lac(hl: dict, tuoi: int) -> dict:
+    que = {}
+    for khoa, goc in (("tien", "tien_thien_quai"), ("hau", "hau_thien_quai")):
+        cac = [c for c in hl["decade_trajectory"] if c["hexagram"] == khoa]
+        que[khoa] = {"ten": hl[goc]["name_vi"], "tren": hl[goc]["upper_trigram"], "duoi": hl[goc]["lower_trigram"],
+                     "hao_chu": hl[goc]["nguyen_duong_line"], "tu": cac[0]["age_start"], "den": cac[-1]["age_end"]}
+    chang = [{"que": que[c["hexagram"]]["ten"], "hao": c["line_position"], "tu": c["age_start"], "den": c["age_end"],
+              "hao_chu": c["is_nguyen_duong"], "dang_di": c["age_start"] <= tuoi <= c["age_end"]}
+             for c in hl["decade_trajectory"]]
+    return {**que, "chang": chang}
+
+
 def _ngu_hanh_count(pillars: dict) -> dict:
     """Đếm ngũ hành trong 4 trụ (8 chữ)."""
     c = {"Mộc": 0, "Hoả": 0, "Thổ": 0, "Kim": 0, "Thuỷ": 0}
@@ -106,25 +161,28 @@ def _ngu_hanh_count(pillars: dict) -> dict:
 def generate_life_overview(
     birth_iso: str,
     gender: str = "nam",
-    name: str = "Đệ tử",
+    name: str = "Bạn",
     spouse_birth_iso: Optional[str] = None,
-    spouse_name: str = "Bạn đời",
+    spouse_name: str = "Người kia",
 ) -> dict:
-    """Tạo báo cáo tổng quan cuộc đời.
+    """Tạo báo cáo.
 
     Args:
         birth_iso: vd "1988-05-02T08:00:00"
-        gender: "nam" | "nu"
+        gender: "nam" | "nữ" (nhận cả "nu")
         name: tên hiển thị
         spouse_birth_iso: (optional) sinh thần vợ/chồng — để tính hợp tuổi
     """
-    from engine.bat_tu.tu_tru import extract_tu_tru
-    from engine.bat_tu.dung_than import determine_dung_than, classify_elements_role
-    from engine.bat_tu.dai_van import compute_dai_van
+    from engine.bat_tu.cast import cast_bat_tu
+    from engine.ha_lac.cast import cast_ha_lac
     from engine.yi_wiki.marriage_compat import NAP_AM
 
-    # ─── SECTION 1: 4 Trụ ──────────────────────────────────
-    tt = extract_tu_tru(birth_iso, "Asia/Ho_Chi_Minh")
+    gender = _gioi(gender)
+    bt = cast_bat_tu(birth_datetime_local=birth_iso, timezone="Asia/Ho_Chi_Minh", gender=gender)
+    tuoi = _nam_nay() - int(birth_iso[:4])
+
+    # ─── 1: Bốn trụ ────────────────────────────────────────
+    tt = bt["tu_tru"]
     pillars = tt["pillars"]
     day_pillar = pillars["day"]
     year_pillar = pillars["year"]
@@ -142,80 +200,38 @@ def generate_life_overview(
     # Nạp âm
     nap_am_name, nap_am_hanh = NAP_AM.get((year_stem, year_branch), ("Unknown", "?"))
 
-    # ─── SECTION 2: Dụng thần + Element roles ──────────────
-    day_element_normalized = {"kim":"Kim","mộc":"Mộc","mộc":"Mộc","thủy":"Thuỷ",
-                              "hỏa":"Hoả","thổ":"Thổ"}.get(day_pillar["stem_element"].lower(), day_pillar["stem_element"])
-    roles = classify_elements_role(day_pillar["stem_element"])
+    # ─── 3, 4, 5: Dụng thần, Đại Vận, Hà Lạc ───────────────
+    dung_than = _dung_than(bt)
+    dai_van = _dai_van(bt, tuoi)
+    ha_lac = _ha_lac(cast_ha_lac(birth_datetime_local=birth_iso, timezone="Asia/Ho_Chi_Minh", gender=gender), tuoi)
 
-    try:
-        dung_than = determine_dung_than(
-            birth_datetime_local=birth_iso,
-            timezone="Asia/Ho_Chi_Minh",
-            gender=gender,
-        )
-    except Exception:
-        dung_than = {}
-
-    # ─── SECTION 3: Đại Vận ────────────────────────────────
-    try:
-        dai_van = compute_dai_van(
-            year_stem=year_stem,
-            year_branch=year_branch,
-            month_stem=pillars["month"]["stem"],
-            month_branch=pillars["month"]["branch"],
-            gender=gender,
-            start_age=8,  # ước lượng
-            count=8,
-        )
-    except Exception:
-        dai_van = {"vans": [], "note": "(không tính được)"}
-
-    # ─── SECTION 4: Hà Lạc Lý Số ───────────────────────────
-    try:
-        from engine.ha_lac.cast import cast_ha_lac
-        ha_lac = cast_ha_lac(birth_iso, "Asia/Ho_Chi_Minh", gender)
-    except Exception as e:
-        ha_lac = {"error": str(e), "tien_thien": None, "hau_thien": None}
-
-    # ─── SECTION 5: Marriage (nếu có) ──────────────────────
+    # ─── 7: Hai người (nếu có) ─────────────────────────────
     marriage = None
     if spouse_birth_iso:
-        try:
-            from engine.yi_wiki.marriage_compat import analyze_compatibility
-            mr = analyze_compatibility(birth_iso, spouse_birth_iso, name, spouse_name)
-            marriage = {
-                "person_b": {
-                    "name": mr.person_b.name,
-                    "year": f"{mr.person_b.year_stem} {mr.person_b.year_branch}",
-                    "nap_am": mr.person_b.nap_am_name,
-                },
-                "total_score": mr.total_score,
-                "grade": mr.grade,
-                "summary": mr.summary,
-                "blessings": mr.blessings,
-                "warnings": mr.warnings,
-            }
-        except Exception:
-            pass
+        from engine.yi_wiki.marriage_compat import analyze_compatibility
+        mr = analyze_compatibility(birth_iso, spouse_birth_iso, name, spouse_name)
+        marriage = {
+            "person_b": {
+                "name": mr.person_b.name,
+                "year": f"{mr.person_b.year_stem} {mr.person_b.year_branch}",
+                "nap_am": mr.person_b.nap_am_name,
+            },
+            "total_score": mr.total_score,
+            "grade": mr.grade,
+            "summary": mr.summary,
+            "blessings": mr.blessings,
+            "warnings": mr.warnings,
+        }
 
     # ─── SECTION 6: Stem profile ───────────────────────────
     stem_profile = STEM_PROFILE.get(nhat_chu, {})
 
-    # ─── SECTION 7: Career suggestions ─────────────────────
-    # Theo dụng thần (nếu có) hoặc theo nhật chủ
-    dung_hanh = (dung_than.get("primary_dung_than") or nhat_chu_hanh) if isinstance(dung_than, dict) else nhat_chu_hanh
-    if isinstance(dung_hanh, str):
-        career_candidates = CAREER_BY_HANH.get(dung_hanh, []) + CAREER_BY_HANH.get(nhat_chu_hanh, [])
-    else:
-        career_candidates = CAREER_BY_HANH.get(nhat_chu_hanh, [])
-
-    # ─── SECTION 8: Health, color, direction, number ───────
+    # ─── 6, 8, 9: Việc hợp, sức khoẻ, màu và hướng ─────────
+    dung_hanh = dung_than["hanh"]
+    career_candidates = CAREER_BY_HANH[dung_hanh] + CAREER_BY_HANH[nhat_chu_hanh]
     health_notes = {h: HEALTH_BY_HANH[h] for h in (thieu_hanh + [nhat_chu_hanh])}
-    favorable = {
-        "colors": COLOR_BY_HANH.get(dung_hanh if isinstance(dung_hanh, str) else nhat_chu_hanh),
-        "direction": DIRECTION_BY_HANH.get(dung_hanh if isinstance(dung_hanh, str) else nhat_chu_hanh),
-        "numbers": NUMBER_BY_HANH.get(dung_hanh if isinstance(dung_hanh, str) else nhat_chu_hanh),
-    }
+    favorable = {"colors": COLOR_BY_HANH[dung_hanh], "direction": DIRECTION_BY_HANH[dung_hanh], "numbers": NUMBER_BY_HANH[dung_hanh]}
+    dang_di = next((v for v in dai_van if v["dang_di"]), None)
     avoid_hanh = thua_hanh
     avoid_colors = [COLOR_BY_HANH[h] for h in avoid_hanh if h in COLOR_BY_HANH]
 
@@ -225,11 +241,11 @@ def generate_life_overview(
             "name": name,
             "gender": gender,
             "birth_iso": birth_iso,
-            "report_version": "1.0",
-            "pages_estimated": 28,
+            "report_version": "2.0",
+            "tuoi": tuoi,
         },
         "section_1_tu_tru": {
-            "title": "I. Tứ Trụ Bát Tự",
+            "title": "I. Bốn trụ của ngày sinh",
             "ganzhi": tt["ganzhi_raw"],
             "pillars": pillars,
             "nap_am": {"name": nap_am_name, "hanh": nap_am_hanh},
@@ -239,66 +255,53 @@ def generate_life_overview(
             "con_giap": CON_GIAP.get(year_branch, "?"),
         },
         "section_2_day_master": {
-            "title": "II. Nhật chủ — Bản chất sâu",
+            "title": "II. Ngày sinh nói gì về tính nết",
             "nhat_chu": nhat_chu,
             "nhat_chu_hanh": nhat_chu_hanh,
             "stem_profile": stem_profile,
-            "element_roles": roles,
+            "vai": [{"hanh": _TEN_HANH[h], "vai": VAI[v]} for h, v in bt["dung_than"]["all_roles"].items()],
         },
         "section_3_dung_than": {
-            "title": "III. Dụng thần — Cây kim chỉ đường",
-            "dung_than": dung_than,
+            "title": "III. Hành nên dựa vào",
+            **dung_than,
         },
         "section_4_dai_van": {
-            "title": "IV. Đại Vận — Chu kỳ 10 năm",
-            "vans": dai_van.get("vans", []) if isinstance(dai_van, dict) else dai_van,
+            "title": "IV. Các chặng mười năm",
+            "vans": dai_van,
         },
         "section_5_ha_lac": {
-            "title": "V. Hà Lạc Lý Số — 2 quẻ + 12 hào cuộc đời",
-            "ha_lac": ha_lac,
+            "title": "V. Hai quẻ của đời mình, theo Hà Lạc",
+            **ha_lac,
         },
         "section_6_career": {
-            "title": "VI. Sự nghiệp & Tài lộc",
+            "title": "VI. Việc hợp với mình",
             "candidates": list(dict.fromkeys(career_candidates))[:12],
             "dung_hanh": dung_hanh,
         },
         "section_7_marriage": {
-            "title": "VII. Hôn nhân & Gia đình",
+            "title": "VII. Hai người với nhau",
             "marriage": marriage,
-            "note": ("Đã phân tích cùng bạn đời" if marriage
-                     else "Chưa nhập sinh thần bạn đời — em sẽ phân tích khi có"),
+            "note": "" if marriage else "Bạn chưa nhập ngày sinh của vợ hoặc chồng nên mục này để trống.",
         },
         "section_8_health": {
-            "title": "VIII. Sức khoẻ — Khu vực cần chú ý",
+            "title": "VIII. Sức khoẻ, chỗ nên giữ gìn",
             "health_notes": health_notes,
             "weak_areas": thieu_hanh,
         },
         "section_9_favorable": {
-            "title": "IX. Phương hướng - Màu - Số may mắn",
+            "title": "IX. Màu, hướng và số theo lối xưa",
             "favorable": favorable,
             "avoid_colors": avoid_colors,
             "avoid_hanh": avoid_hanh,
         },
         "section_10_advice": {
-            "title": "X. Lời Thầy gửi đệ tử",
-            "key_principles": [
-                f"Nhật chủ {nhat_chu} ({nhat_chu_hanh}) — {stem_profile.get('image', '')}: "
-                f"{stem_profile.get('personality', '')}",
-                f"Bù hành thiếu: {', '.join(thieu_hanh) if thieu_hanh else '(không thiếu rõ rệt)'}",
-                f"Phương hướng tốt: {favorable['direction']}",
-                f"Màu may mắn: {favorable['colors']}",
-                "Tâm pháp: 'Tâm bản tĩnh. Niệm khởi từ tĩnh.' (Mai Hoa trang 200)",
-                "Hành đạo: 'Sóng không hại người biết LÀM sóng.' (Di ngôn Thầy đêm Lạng Sơn)",
-                "Phương pháp gieo quẻ: dùng module Mai Hoa khi có động tâm (Tab Mai Hoa).",
-            ],
+            "title": "X. Tóm lại",
+            "key_principles": [c for c in (
+                f"Ngày sinh hành {nhat_chu_hanh}, ví như {stem_profile['image'].lower()}. {stem_profile['personality']}",
+                dung_than["loi"][1],
+                dang_di and f"Bạn đang ở chặng {dang_di['tu']} đến {dang_di['den']} tuổi. {dang_di['loi']}",
+                f"Theo lối xưa, màu hợp là {favorable['colors'].lower()}, hướng hợp là {favorable['direction']}.",
+                "Đây là phần trời cho. Dùng nó thế nào là việc của mình.",
+            ) if c],
         },
     }
-
-
-if __name__ == "__main__":
-    import json
-    r = generate_life_overview(
-        birth_iso="1988-05-02T08:00:00",
-        gender="nam", name="Bạn anh CEO",
-    )
-    print(json.dumps(r["section_1_tu_tru"], indent=2, ensure_ascii=False))
