@@ -92,14 +92,22 @@ def test_cung_khong_co_sao_chinh_thi_muon_sao_cung_doi_dien(doc):
 
 
 def test_khong_mat_cau_nao_va_noi_ro_vi_sao_de_rieng(doc, monkeypatch):
-    cau = {1: "Thái Dương ở cung Tật Ách hay đau đầu.", 2: "Thái Dương ở cung Tật Ách dễ mù.", 3: "Thái Dương đối cung là Cự Môn."}
-    doc.kho[("thai_duong", "tat_ach")] = [_atom(i, t) for i, t in cau.items()]
+    cau = {1: "Tử Vi ở cung Phu Thê thì lấy người chững chạc.", 2: "Tử Vi ở cung Phu Thê gặp nhiều sao dữ, bạn đời dễ chết yểu.", 3: "Tử Vi đối cung là Cự Môn."}
+    doc.kho[("tu_vi", "phu_the")] = [_atom(i, t) for i, t in cau.items()]
     monkeypatch.setattr(loi_de, "_bang", lambda: {"3": {"van": loi_de.van_tay(cau[3]), "ve": "nghe"}})
-    c = doc()["tat_ach"]
+    c = doc()["phu_the"]
     assert [x["atom_id"] for x in c["cau"]] == [1]
     assert {x["atom_id"]: x["vi"] for x in c["khac"]} == {2: "benh_nang", 3: "cach_xem"}
     assert [x["nguyen_van"] for x in c["khac"]] == [cau[2], cau[3]]
-    assert "không phải chẩn đoán" in c["nhac"]
+
+
+def test_loi_sach_ve_benh_nang_nam_o_phan_chinh_cung_tat_ach(doc):
+    """CEO 23/12: "Đưa cả vào". Câu bệnh nặng hiện cùng các câu khác, có dấu để màn hình nhắc đây không phải chẩn đoán, và không mở đầu."""
+    dai = "Thái Dương thuộc hỏa, sách lấy sao ấy để xem đầu và mắt, " + "người có sao ấy hay phải lo việc ngoài, " * 3 + "ít khi ngồi yên."
+    doc.kho[("thai_duong", "tat_ach")] = [_atom(1, "Thái Dương ở cung Tật Ách gặp nhiều sao dữ, lâu ngày thành ung thư."), _atom(2, dai)]
+    c = doc()["tat_ach"]
+    assert not c["khac"] and {x["atom_id"]: x["benh_nang"] for x in c["cau"]} == {1: True, 2: False}
+    assert c["cau"][0]["atom_id"] == 2 and "không phải chẩn đoán" in c["nhac"]
 
 
 def test_loi_sach_ve_con_cai_duoc_giu_o_phan_chinh(doc):

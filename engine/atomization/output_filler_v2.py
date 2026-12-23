@@ -67,6 +67,27 @@ def render_per_palace(palace: str, stars: list[str],
     }
 
 
+def _them_nguyet_do(per_palace: dict, la_so: dict) -> dict[str, list]:
+    """Đặt các ý Nguyệt Đồ đúng lá vào ô của sao mà ý ấy nói tới (ADR-0019). Trả lại mọi ý theo cung, gồm cả ý nói về
+    cả cung chứ không về sao nào, để phần "Mười hai cung" dùng."""
+    from engine.tu_vi.nguyet_do import PHAI, La, y_theo_cung
+    la = La(la_so)
+    ra = {}
+    for cung in la.cung:
+        ra[cung] = y_theo_cung(cung, la)
+        o = per_palace.get(cung)
+        if not o:
+            continue
+        for sao, y in ra[cung]:
+            cv = o["cross_views"].get(sao) or o["phu_tinh_views"].get(sao)
+            if cv is None or len(cv["schools"].get(PHAI) or []) >= 3:
+                continue
+            cv["schools"].setdefault(PHAI, []).append(y)
+            cv["schools_present"] = [sc for sc, ds in cv["schools"].items() if ds]
+            cv["total_atoms"] += 1
+    return ra
+
+
 # Việc 2 — lọc điều kiện miếu-hãm: sách nói "nhập miếu thì X / hãm thì Y",
 # phải đối chiếu trạng thái sao THẬT của lá số. KHÔNG xóa atom (giữ đủ 2 vế
 # bám sách) — chỉ annotate khớp/lệch + đẩy atom lệch điều kiện xuống cuối.
@@ -252,6 +273,12 @@ def render_3_layer(la_so: dict) -> dict:
                 palace, [], pstars, chi=_chi_of(palace), gender=gender,
                 same_stars=same, tu_chinh_stars=tc, la=la_may)
 
+    try:
+        nguyet_do = _them_nguyet_do(per_palace, la_so)
+    except Exception:  # một phái hỏng thì các phái khác vẫn phải hiện
+        _log.exception("lỗi nối bộ Nguyệt Đồ")
+        nguyet_do = {}
+
     # Việc 2 — đối chiếu miếu-hãm: annotate atoms khớp/lệch điều kiện
     star_levels = _build_star_levels(la_so.get("chinh_tinh_per_palace") or {})
     lech_count = _annotate_mieu_ham(per_palace, star_levels)
@@ -408,7 +435,7 @@ def render_3_layer(la_so: dict) -> dict:
     # Phần đọc chính theo 12 cung, bằng lời thường (ADR-0017). Hỏng thì phần dẫn chứng bên dưới vẫn còn.
     try:
         from engine.tinh_hoa.doc_cung import muoi_hai_cung
-        muoi_hai = muoi_hai_cung(per_palace, la_so, la_may)
+        muoi_hai = muoi_hai_cung(per_palace, la_so, la_may, nguyet_do)
     except Exception:
         _log.exception("lỗi dựng phần mười hai cung")
         muoi_hai = []
@@ -437,7 +464,8 @@ def render_3_layer(la_so: dict) -> dict:
                 for v in per_palace.values()
                 for cv in v.get("phu_tinh_views", {}).values()
             ),
-            "schools_count": 4,
+            "schools_count": len({sc for v in per_palace.values() for nhom in ("cross_views", "phu_tinh_views")
+                                  for cv in (v.get(nhom) or {}).values() for sc in cv.get("schools_present") or []}),
         }
     }
 

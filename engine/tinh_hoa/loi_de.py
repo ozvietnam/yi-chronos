@@ -131,7 +131,7 @@ def _mo_ten(chu: str) -> str:
 
 def de_doc(cau: str) -> str:
     """Câu sách với chữ nghề đã đổi thành lời thường. Không thêm, không bớt ý."""
-    chu = " ".join(_nfc(cau).replace("**", "").split())
+    chu = " ".join(_nfc(cau).partition("⟪")[0].replace("**", "").split())   # sau ⟪ là bản chép lại để đối chiếu
     chu = re.sub(r"(?<!\w)Kinh Dương(?! Minh)(?!\w)", "Kình Dương", chu)   # "Kinh Dương Minh" là đường kinh trong y học
     chu = re.sub(r"(?<!quấy )(?<!\w)nhiễu(?!\w| loạn)", "nhiều", re.sub(r"(?<!\w)tính thần(?!\w| kinh)", "tinh thần", chu))   # lỗi quét chữ
     chu = _mo_ten(_IN_SAI_RE.sub(lambda m: IN_SAI[m.group(1)], chu))

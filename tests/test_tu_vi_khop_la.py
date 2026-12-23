@@ -283,3 +283,19 @@ def test_hai_sao_viet_tat_o_mot_chi_la_dong_cung():
     cung = {"vi_tri": {"thien_dong": 10, "hoa_ky": 10}}
     assert khop(yc, chieu, "thien_dong")[0] == KHONG_KHOP
     assert khop(yc, cung, "thien_dong")[0] != KHONG_KHOP
+
+
+@pytest.mark.parametrize("cau, sao, mong", [
+    # Hỏa Tinh, Hóa Quyền, Hóa Kỵ đứng cùng Thiên Cơ ở Dần; Thiên Đồng ở Tuất chiếu tới; Đà La ở Thìn không liên quan.
+    ("Thiên Cơ có Hỏa Tinh đồng độ thì tính nóng vội.", "thien_co", KHOP),
+    ("Thiên Cơ có Thiên Đồng đồng độ thì an nhàn.", "thien_co", KHONG_KHOP),
+    ("Thiên Cơ gặp Thiên Đồng đồng độ hoặc vây chiếu thì an nhàn.", "thien_co", KHOP),
+    ("Thiên Cơ gặp Thiên Đồng thì an nhàn.", "thien_co", KHOP),
+    ("Thiên Cơ có Thiên Đồng đồng cung thì nhàn; hội Hỏa Tinh thì nóng.", "thien_co", KHOP),          # còn một trường hợp hợp lá
+    ("Thiên Cơ ở cung này chủ về lo nghĩ nhiều. Đồng cung với Thiên Đồng thì nhàn.", "thien_co", KHOP),  # có lời nói chung ở đầu
+    ("Phá Quân nhập cung Giao Hữu thì hao tổn. Đồng độ với Lộc Tồn mới đắc lực.", "pha_quan", KHOP),     # "Giao Hữu" không phải Hữu Bật
+    ("Mệnh vô chính diệu, có Thiên Cơ chiếu thì thông minh.", "thien_co", KHONG_KHOP),                  # Mệnh của lá có Thiên Tướng
+])
+def test_cau_doi_cung_cung_va_cau_danh_cho_menh_khong_co_sao_chinh(cau, sao, mong):
+    la = {**la_tu_input(INP), "menh": 5}
+    assert khop(doc_cau(cau), la, sao)[0] == mong

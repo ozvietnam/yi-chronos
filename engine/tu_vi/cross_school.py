@@ -37,7 +37,11 @@ SCHOOL_NAMES = {
     "ham_so":        "Hàm Số (Nguyễn Phát Lộc)",
     "tu_vi_bon_ba":  "Tử Vi Bôn Ba (hiện đại VN — Ngũ Uẩn)",
     "tu_vi_huy_tuan": "Huy Tuấn Tử Vi (hiện đại VN — Trung Châu phái, kỹ thuật cách cục)",
+    "nguyet_do_so_menh": "Nguyệt Đồ Số Mệnh (hiện đại VN, video)",
 }
+# Phái lấy theo thẻ sao × cung trong kho. Nguyệt Đồ thì không: thẻ của bộ này hỏng (gắn "Địa Không - Địa Kiếp" thành một
+# sao…), nên đi đường riêng bằng bảng điều kiện ở `nguyet_do.py` (ADR-0019).
+PHAI_THEO_THE = [p for p in SCHOOL_NAMES if p != "nguyet_do_so_menh"]
 
 
 # Bản in điện tử của Vũ Tài Lục gõ "nhân cung" ở phần thân; bản chữ Hán cùng sách in 闲宫 (nhàn cung), xem
@@ -68,6 +72,7 @@ def _fetch_atom_details(conn: sqlite3.Connection, atom_ids: list[int]) -> list[d
     if not atom_ids:
         return []
     from engine.atomization.ghim import sql_ghim, thong_tin_ghim
+    from engine.tu_vi.provenance import cho_trong
     qs = ",".join("?" * len(atom_ids))
     ghim_cot, ghim_join = sql_ghim(conn, bi_danh="a")
     rows = conn.execute(f"""
@@ -87,6 +92,7 @@ def _fetch_atom_details(conn: sqlite3.Connection, atom_ids: list[int]) -> list[d
         d = dict(r)
         # ADR-0004: la_loi_sach False → giao diện KHÔNG đặt source_quote trong ngoặc kép.
         d.update(thong_tin_ghim(d.pop("ghim", None), d.pop("ghim_van", None), d.get("source_quote")))
+        d["cho_trong"] = cho_trong(d.get("book_corpus_id"), d.get("page_start"))
         out.append(sua_chu_in_sai(d))
     return out
 
@@ -237,12 +243,11 @@ def luan_sao_cung(star: str, palace: str, limit_per_school: int = 5,
     weak = [it for it in items if it.get("is_weak")]
 
     # Group atom_ids by school — strong trước, weak bù cho đủ limit
-    by_school: dict[str, list[int]] = {sc: [] for sc in SCHOOL_NAMES}
+    by_school: dict[str, list[int]] = {sc: [] for sc in PHAI_THEO_THE}
     for pool in (strong, weak):
         for item in pool:
             school_code = SCHOOL_MAP.get(item["school"])
-            # `in by_school`: phái có trong SCHOOL_MAP mà chưa có tên hiển thị (Nguyệt Đồ, chờ CEO
-            # duyệt nối) thì bỏ qua — trước 22/12 chỗ này văng KeyError.
+            # `in by_school`: phái không lấy theo thẻ (Nguyệt Đồ) thì bỏ qua ở đây.
             if school_code in by_school and len(by_school[school_code]) < limit_per_school:
                 by_school[school_code].append(item["atom_id"])
 
@@ -335,7 +340,7 @@ def _load_relation_atoms() -> list[dict]:
         except json.JSONDecodeError:
             continue
         school = SCHOOL_MAP.get(r["book_corpus_id"])
-        if school not in SCHOOL_NAMES:
+        if school not in PHAI_THEO_THE:
             continue
         out.append({
             "atom_id": r["atom_id"],
@@ -370,7 +375,7 @@ def luan_to_hop_cung(chi: str, chinh_tinh_per_palace: dict[str, list[str]],
     for c in th["giap"]["cungs"]:
         giap_set |= set(th["giap"]["stars_per_cung"].get(c) or [])
 
-    by_school: dict[str, list[dict]] = {sc: [] for sc in SCHOOL_NAMES}
+    by_school: dict[str, list[dict]] = {sc: [] for sc in PHAI_THEO_THE}
     for atom in _load_relation_atoms():
         if len(atom["stars"]) < 2:
             continue  # combo phải ≥2 sao — atom 1 sao đã có ở lớp sao×cung

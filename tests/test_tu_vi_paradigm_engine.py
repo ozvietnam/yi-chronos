@@ -462,13 +462,13 @@ def test_o_gioi_tinh_nhan_nu_khong_dau():
         BirthInput(birth_datetime_local="1992-03-15T09:20", gender="khac")
 
 
-def test_phai_chua_co_ten_hien_thi_thi_bo_qua_khong_vo(monkeypatch):
-    """Kênh Nguyệt Đồ có trong SCHOOL_MAP nhưng chưa có trong SCHOOL_NAMES (chờ CEO duyệt nối).
-    Trước 22/12: gặp một ý của kênh này là `luan_sao_cung` văng KeyError."""
+def test_nguyet_do_khong_lay_theo_the_gan_san(monkeypatch):
+    """Kênh Nguyệt Đồ đã nối (CEO 23/12), nhưng thẻ sao / cung gắn sẵn của kênh này sai khuôn: ý của kênh chỉ vào bài
+    qua bảng điều kiện `engine/tu_vi/nguyet_do.py`, không qua `luan_sao_cung`."""
     cs = _gia_kho(monkeypatch)
     import engine.tu_vi.cung_sao_mapping as cm
 
-    assert cs.SCHOOL_MAP["nguyet-do-so-menh-tiktok"] not in cs.SCHOOL_NAMES
+    assert cs.SCHOOL_MAP["nguyet-do-so-menh-tiktok"] in cs.SCHOOL_NAMES
     gia = {("tu_vi", "menh"): [{"atom_id": 1, "school": "nguyet-do-so-menh-tiktok"},
                                {"atom_id": 2, "school": "tu-vi-ham-so"}]}
     monkeypatch.setattr(cm, "build_mapping", lambda: (gia, {}))

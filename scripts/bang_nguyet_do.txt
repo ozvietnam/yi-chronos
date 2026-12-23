@@ -1,0 +1,373 @@
+# mã ý (bỏ 1083) | cung | điều kiện | đoạn trích: đầu~cuối ;; đầu~cuối
+244|menh|co:thien_co|Thiên Cơ thủ Mệnh~suy tính, ý đồ).
+245|menh|co:thien_co mot:phuc_binh,qua_tu|khả năng mưu lược~đưa ra chiến lược.
+246|phu_the|gioi:F co:thien_ma mot:loc_ton,hoa_loc|Báo hiệu người chồng~nhẹ gánh về tiền bạc.
+247|phu_the|gioi:F khong:tuan,triet,co_than,qua_tu,dia_khong,dia_kiep sangmot:vu_khuc,thien_phu,thai_am|có chính tinh chủ tài~biết tích lũy)
+248|menh|co:tuan|TUẦN giống chất liệu~tháo dỡ dần.
+248|menh|co:triet|TRIỆT giống vật cản~không nóng vội. ;; càng về sau ngã đủ~trưởng thành hơn'.
+250|menh|gioi:F co:that_sat|Nữ mệnh Thất Sát~cao nhất trong Tử Vi.
+251|menh|gioi:F co:that_sat|Theo tác giả, người đàn ông~tôn trọng nữ nhân.
+252|menh|co:tham_lang|Tham Lang dù đắc hay hãm~hơn nhiều sao khác.
+253|menh|co:tham_lang,kinh_duong toi:tham_lang|khi Tham Lang HÃM~không chịu thua.
+254|menh,quan_loc|co:hoa_khoa|Người Mệnh có Hóa Khoa~dễ thành công bền lâu).
+255|menh|co:thien_phu|Nếu Tử Vi là vua~nhìn ra cơ hội).
+256|menh|co:thien_phu|Cổ nhân ví~khó thi hành.
+257|menh,tai_bach|co:thien_phu hoimot:hoa_loc,loc_ton|Thiên Phủ gặp Hóa Lộc hoặc Lộc Tồn~nhìn ra cơ hội)
+257|menh,tai_bach|co:thien_phu hoimot:hoa_khoa|gặp Hóa Khoa thì~người đời mến
+257|menh,tai_bach|co:thien_phu hoimot:van_xuong,van_khuc|gặp Xương Khúc thì~tiền nong tập thể.
+257|menh,tai_bach|co:thien_phu hoimot:dia_khong,thien_khong|Thiên Phủ SỢ NHẤT~núi vàng cũng vơi).
+257|menh,tai_bach|co:thien_phu hoimot:dieu_khach|Sợ Điếu Khách~hao tài)
+257|menh,tai_bach|co:thien_phu hoimot:thien_rieu,dao_hoa,hong_loan|gặp Riêu/Đào Hồng~quan hệ rắc rối.
+258|phuc_duc,phu_the|co:nguyet_duc|Sao Nguyệt Đức ví như~khả năng rất cao.
+259|phuc_duc,phu_the|co:hong_loan hoi:nguyet_duc|Sao Hồng Loan chủ về~(mai mối).
+260|menh|co:thien_dong|Thiên Đồng vẻ ngoài~điểm tựa tinh thần.
+261|phu_the|chi:dan|Hôn nhân dễ rơi vào~chỗ cố định. ;; Dần = nhanh nhẹn~nói khéo
+261|phu_the|chi:than|Hôn nhân dễ rơi vào~chỗ cố định. ;; Thân = cá tính~(ngôn tất hữu lực)
+261|phu_the|chi:ti|Hôn nhân dễ rơi vào~chỗ cố định. ;; Tỵ = xông xáo~lên xuống rõ
+261|phu_the|chi:hoi|Hôn nhân dễ rơi vào~chỗ cố định. ;; Hợi = nhiều trải nghiệm~bộc lộ bản lĩnh.
+262|menh|co:thien_tuong|Thiên Tướng mang khí chất~ra trận như Thất Sát.
+263|menh|co:thien_tuong hoi:phuc_binh,thien_hinh,tuong_quan,quoc_an|Cách rất đẹp cho~của Thiên Tướng.
+267|phu_the|co:tu_vi,thien_tuong|Người bạn đời giỏi giang~vị thế xã hội.
+268|phu_the|co:tu_vi,thien_tuong hoi:kinh_duong|hôn phối có thể làm~kỷ luật cao.
+268|phu_the|co:tu_vi,thien_tuong hoi:thien_ma|hôn phối phát triển trong~mở rộng môi trường.
+268|phu_the|co:tu_vi,thien_tuong hoi:hong_loan|hôn nhân dễ phát sinh~lận đận thử thách.
+269|phu_the|co:thien_tuong|Thiên Tướng lành tính~biết trước biết sau. ;; kinh tế bạn đời ở mức~Hóa Lộc hoặc Lộc Tồn).
+269|phu_the|co:thien_tuong mot:tuan,triet,tang_mon|khi gặp Tuần Triệt~đảm bảo bền vững.
+270|phu_the|co:thien_tuong hoi:an_quang,thien_quy|đi cùng bộ Quang Quý~trân trọng nhau
+270|phu_the|co:thien_tuong hoi:thien_khong|hội Thiên Không~biết ứng xử
+270|phu_the|co:thien_tuong hoi:thien_hinh,hoa_ky|gặp sao xấu Hình~không nhường nhịn
+270|phu_the|co:thien_tuong hoi:dia_khong,dia_kiep|gặp sao xấu Hình~không nhường nhịn
+270|phu_the|co:thien_tuong,liem_trinh hoimot:thien_rieu,hong_loan|Thiên Tướng đi cùng Liêm Trinh~thứ ba xen vào.
+271|menh|co:cu_mon chi:ty tai:thai_duong@thin|Ngọc quý ẩn trong đá.~khả năng sử dụng ngôn ngữ.
+272|menh|co:cu_mon chi:dan|Vị trí đắc cách thứ hai~sẽ không trọn vẹn.
+273|menh|co:cu_mon chi:tuat tai:thai_duong@ngo|Nếu Thái Dương tại Ngọ~sức ảnh hưởng.
+274|phu_the|than|với Thân cư Phu Thê thì toàn bộ~hạnh phúc. ;; Khi hôn nhân thuận lợi~suy yếu cung Phúc Đức. ;; tiêu chuẩn quan trọng nhất~sự đàng hoàng
+276|phu_the|co:thien_dong toi:thien_dong|Phu Thê gặp Thiên Đồng hãm địa (~gánh nhiều hơn.
+276|phu_the|mot:dia_khong,dia_kiep chi:ty,suu,mao,thin,ngo,mui,dau,tuat|bạn đời khó giữ tiền~hậu vận bấp bênh
+278|menh|vcd khonghoi:thai_duong,thai_am,kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep|nền tảng thấp nhất~các cung khác.
+278|menh|toimot:* khonghoi:hoa_loc,hoa_quyen,hoa_khoa|có năng lực gốc~phải tự rèn.
+278|menh|vcd hoisang:thai_duong,thai_am|Vô chính diệu nhưng có lực chiếu~thăng trầm nhưng không yếu.
+278|menh|sangmot:thien_co,vu_khuc,thien_dong,liem_trinh,tham_lang,cu_mon,thien_tuong,thien_luong,that_sat,pha_quan khong:thai_duong,thai_am,tu_vi,thien_phu|Chính tinh miếu vượng~khí chất nổi bật nhất.
+278|menh|sangmot:thai_duong,thai_am,tu_vi,thien_phu|Đế tinh miếu vượng~nắm quyền có vị thế.
+279|menh|mot:dia_khong,dia_kiep hoimot:ta_phu,huu_bat|dễ gặp rắc rối pháp luật~mất tiền lớn.
+279|phu_the|mot:dia_khong,dia_kiep|dễ hai lần hôn nhân~phức tạp
+279|tu_tuc|mot:dia_khong,dia_kiep|dễ có con hai dòng~dễ có con hai dòng
+279|no_boc|mot:dia_khong,dia_kiep|dễ bị bạn bè hãm hại~dễ bị bạn bè hãm hại
+279|tat_ach|mot:dia_khong,dia_kiep|dễ gia tăng bệnh tật.~dễ gia tăng bệnh tật.
+280|menh|mot:that_sat,pha_quan,tham_lang hoimot:dia_khong,dia_kiep|Sát Phá Tham gặp Không Kiếp~dám bứt phá
+280|menh|sang:thai_duong hoimot:dia_khong,dia_kiep|Thái Dương miếu vượng - tuy~hoàn toàn cách cục
+280|menh|hoimot:dia_khong,dia_kiep hoimot:hoa_khoa,an_quang,thien_quy,thien_quan,thien_phuc|Các cát tinh như~giảm nhẹ phần nào
+281|phu_the|gioi:M co:thien_co|Người vợ hiền lành~ổn định không nổi bật. ;; Vợ thường có nghề nghiệp~nề nếp truyền thống.
+281|phu_the|gioi:M co:thien_co hoimot:kinh_duong,da_la|dễ ảnh hưởng sức khỏe hôn phối~dễ ảnh hưởng sức khỏe hôn phối
+281|phu_the|gioi:M co:thien_co hoi:cu_mon,hoa_ky|gặp Cự Môn Hóa Kỵ~phát sinh bất hòa.
+282|phu_the|co:hoa_quyen|Phu Thê có Hóa Quyền~can thiệp điều hành
+282|phu_the|vcd menh.cochinh|Mệnh có chính tinh / Phu Thê vô chính diệu~trụ cột quyết định
+282|phu_the|cochinh menh.vcd|Mệnh vô chính diệu / Phu Thê có chính tinh~nghe theo bạn đời
+282|menh|sang:thai_duong|Mệnh có Thái Dương sáng thì~vẫn chủ đạo
+283|phu_the|gioi:M sang:thai_duong|vợ khí chất sang trọng~quý phái
+283|phu_the|gioi:M co:vu_khuc|vợ giỏi quản lý tiền~kinh tế khá.
+283|phu_the|gioi:M co:pha_quan|vợ mạnh mẽ độc lập~không sang không hèn.
+283|phu_the|gioi:M co:thien_dong|vợ dễ thương vui vẻ~vợ dễ thương vui vẻ
+283|phu_the|gioi:M co:liem_trinh|vợ đẹp sành điệu~chi tiêu nhiều.
+283|phu_the|gioi:M co:that_sat|vợ mạnh mẽ bản lĩnh~cứng rắn.
+283|phu_the|gioi:M co:thien_luong|vợ hiền, trách nhiệm~không phô trương.
+283|phu_the|gioi:M co:thien_tuong|vợ chỉnh chu~chuẩn mực.
+283|phu_the|gioi:M co:cu_mon|vợ thông minh nói nhiều~cãi vã.
+283|phu_the|gioi:M co:tu_vi|vợ chững chạc~có thần thái.
+283|phu_the|gioi:M co:tham_lang|vợ đẹp biết trang điểm~thiên ngoại hình.
+283|phu_the|gioi:M co:thien_co|vợ thông minh giản dị~trí thức.
+283|phu_the|gioi:M co:thai_am|vợ thanh lịch~vừa tinh tế.
+284|phu_the|mot:long_tri,phuong_cac,an_quang,thien_quy,thien_quan,thien_phuc,tam_thai,bat_toa|Tăng khí chất sang trọng~người hôn phối
+285|phu_the|gioi:M co:that_sat|Người vợ tính cách mạnh mẽ~công nghệ). ;; trong hôn nhân nên~khô cứng.
+285|phu_the|gioi:M co:that_sat,tu_vi|tính cách mềm lại, tăng khí chất~tính cách mềm lại, tăng khí chất
+285|phu_the|gioi:M co:that_sat,vu_khuc|kinh tế khá nhưng dễ khô khan~kinh tế khá nhưng dễ khô khan
+285|phu_the|gioi:M co:that_sat,liem_trinh|dễ cãi vã~dễ cãi vã
+285|phu_the|gioi:M co:that_sat hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,thien_hinh|xung đột mạnh hơn~xung đột mạnh hơn
+286|phu_the|co:thien_dong,thien_luong|đồng lương ở Phu Thê KHÔNG~ứng mạnh hơn Thiên Đồng.
+286|phu_the|hai|Nhận định phổ biến~toàn bộ lá số.
+289|phu_the|gioi:M co:thai_duong|Thái Dương mang hình tượng~quyết định trong gia đình. ;; Nam mệnh có Thái Dương ở Phu Thê nên~ổn định hơn.
+289|phu_the|gioi:M co:thai_duong hoi:cu_mon hoimot:hoa_ky,da_la,thien_rieu|Tổ hợp Cự Kỵ~ly thân/ly dị.
+289|phu_the|gioi:M co:thai_duong hoimot:hoa_quyen,phong_cao|2 vợ chồng dễ tranh quyền.~2 vợ chồng dễ tranh quyền.
+289|phu_the|gioi:M co:thai_duong mot:tang_mon,co_than|cảm giác xa cách cô đơn.~cảm giác xa cách cô đơn.
+290|phuc_duc|mot:thien_dong,thien_quan,thien_phuc,an_quang,thien_quy|Cát tinh tăng phúc~Phúc Đức).
+290|phuc_duc|mot:kinh_duong,da_la,dia_khong,dia_kiep,cu_mon,hoa_ky,thien_rieu|dễ trắc trở, thị phi~để hóa giải. ;; Quan trọng nhất là tự bồi dưỡng~việc thiện tự nhiên.
+292|phu_the|mot:an_quang,thien_quy hoi:an_quang,thien_quy|hôn nhân có tình cảm chân thành~ít bị lợi dụng.
+292|menh|it2:tham_lang,liem_trinh,dao_hoa,hong_loan,thien_rieu,hoa_cai|có sức hút, người đến vì hấp dẫn.~có sức hút, người đến vì hấp dẫn.
+292|menh|hoimot:hoa_loc,loc_ton hoimot:tu_vi,thien_phu,vu_khuc,thai_duong|kinh tế tốt, dễ thu hút~quan tâm vật chất.
+292|phu_the|co:phuc_binh khonghoi:dia_khong,dia_kiep|Phục Binh đơn lẻ~không thật lòng
+292|phu_the|co:phuc_binh hoimot:dia_khong,dia_kiep|nguy cơ bị lừa nặng~lợi dụng ngoại hình.
+293|menh|co:phuc_binh|dễ bị người khác lừa~trong cuộc sống
+293|tai_bach|co:phuc_binh|dễ thiệt hại tiền bạc~hợp tác/đầu tư
+293|quan_loc|co:phuc_binh|dễ gặp người không thật lòng~trong công việc
+294|menh|chi:ty,dan,thin,ngo,than,tuat|khí chất chủ động mạnh mẽ~lãnh đạo cao hơn.
+294|menh|chi:ngo|vị trí nổi bật nhất về tố chất lãnh đạo~vị trí nổi bật nhất về tố chất lãnh đạo
+294|menh|chi:ty,ngo|thường xuất hiện người có vị trí~tiếng nói xã hội.
+294|menh|chi:thin,tuat|vẫn thành công lớn được~nhiều mới đạt.
+295|tai_bach|gioi:M co:thien_tuong|cách kiếm tiền ổn định~ít biến động lớn
+295|tai_bach|gioi:M co:thien_tuong hoimot:loc_ton,hoa_loc,thien_khong|kiếm tiền mạnh hơn~mở rộng kinh doanh.
+296|menh|co:thien_co|thông minh linh hoạt xoay sở tốt~thiên tính toán.
+# lời gốc ghi Cự Cơ "đồng cung" ở Tý Ngọ; hai sao này ở Tý Ngọ luôn đứng ĐỐI nhau, không khi nào đồng cung
+296|menh|co:thien_co chi:ty,ngo|Chỉ vài cách cục đặc biệt~mới dễ giàu.
+296|menh|co:thien_co,thien_luong|chỉ ổn định không nổi trội~chỉ ổn định không nổi trội
+296|menh|co:thien_co,cu_mon chi:mao,dau|có thu nhập tích lũy~chưa tới giàu
+296|menh|co:thien_co,cu_mon hoimot:dai_hao,tieu_hao|Cự Cơ gặp Song Hao~giàu hay không.
+297|tu_tuc|co:that_sat|Con cái hợp 2 nhóm nghề~thường không quá nặng.
+298|tu_tuc|co:that_sat mot:thien_khoi,thien_viet|dễ có con trai~dễ có con trai
+298|tu_tuc|co:that_sat mot:dao_hoa,hong_loan|thiên về con gái~thiên về con gái
+298|tu_tuc|co:that_sat mot:co_than,qua_tu|giảm số lượng con~giảm số lượng con
+298|tu_tuc|co:that_sat hoi:loc_ton|giảm số lượng con~giảm số lượng con
+298|tu_tuc|co:that_sat mot:tuan,triet|muộn con~muộn con
+298|tu_tuc|co:that_sat mot:ts_trang_sinh,ts_de_vuong|tăng số lượng con~tăng số lượng con
+298|tu_tuc|co:that_sat hoi:ta_phu,huu_bat khonghoi:dia_khong,dia_kiep|con cái ổn định ít trục trặc~con cái ổn định ít trục trặc
+298|tu_tuc|co:that_sat hoimot:ta_phu,huu_bat hoimot:dia_khong,dia_kiep|có khả năng con 2 dòng~có khả năng con 2 dòng
+298|tu_tuc|co:that_sat mot:hoa_tinh,linh_tinh|con nóng tính khó hòa hợp với cha mẹ~con nóng tính khó hòa hợp với cha mẹ
+298|tu_tuc|co:that_sat hoimot:van_xuong,van_khuc|con học hành tốt~con học hành tốt
+298|tu_tuc|gioi:F co:that_sat chi:than,dau hoimot:kinh_duong,da_la,thien_hinh|dấu hiệu dễ sinh mổ.~dấu hiệu dễ sinh mổ.
+300|menh|hoi:thien_co,thai_am,thien_dong,thien_luong|ổn định đi chậm, khó phát nhanh.~ổn định đi chậm, khó phát nhanh.
+300|menh|mot:that_sat,pha_quan,tham_lang|phát rất nhanh nhưng~giàu sớm bền.
+301|menh|mot:thai_am,thai_duong hoi:thai_am,thai_duong|Bản chất Âm Dương là~tiền đến khá nhanh. ;; Thường bắt đầu phát rõ~giai đoạn tích lũy.
+302|menh|co:tu_vi|Tử Vi thiên về ổn định~hướng quản lý nhiều hơn.
+303|menh|mot:vu_khuc,thien_phu|Vũ Khúc và Thiên Phủ thiên về~không quá rõ ràng.
+304|menh,tai_bach,quan_loc|it2:ta_phu,huu_bat,thien_khoi,thien_viet mot:ta_phu,huu_bat,thien_khoi,thien_viet|Bộ trợ tinh then chốt~nhanh hơn rất nhiều.
+305|phu_the|sangmot:thai_duong,thai_am,tu_vi,thien_phu,thien_dong,thien_luong,vu_khuc|hôn phối có năng lực kiếm tiền, tài chính ổn định~hôn phối có năng lực kiếm tiền, tài chính ổn định
+305|phu_the|toimot:*|lạc hãm thì tài chính yếu.~lạc hãm thì tài chính yếu.
+305|phu_the|hoi:hoa_loc,loc_ton|có tài tinh như Song Lộc~tăng rõ rệt
+305|phu_the|it2:hoa_ky,tang_mon,bach_ho,thien_hinh,dai_hao khonghoi:hoa_loc,loc_ton|hôn phối tài chính yếu~mâu thuẫn.
+306|menh,phu_the|mot:co_than,qua_tu|nhóm sao tạo cảm giác cô đơn~duy trì mối quan hệ.
+306|phu_the|mot:tuan,triet|Tuần/Triệt ở Phu Thê làm~không kết quả.
+306|thien_di|co:hoa_ky|Hóa Kỵ ở Thiên Di gây~mối mới.
+306|menh,phu_the|mot:vu_khuc,loc_ton|Vũ Khúc - Lộc Tồn - Đẩu Quân tạo~phụ thuộc tình cảm.
+307|menh|mot:tuan,triet|Tuần/Triệt mang tính cản trở~không thuận lợi từ đầu. ;; Nếu cung Thân hoặc~bứt phá về sau
+307|menh|vcd mot:tuan,triet|Mệnh vô chính diệu gặp Tuần Triệt~vẫn cản trở.
+307|menh|vcd khong:tuan,triet hoisang:thai_duong,thai_am|nhận năng lượng tích cực~nhận năng lượng tích cực
+310|phu_the|co:thien_luong|Thiên Lương - truyền thống rõ nhất~vượt sức chịu đựng.
+310|phu_the|co:thien_tuong|Thiên Tướng - truyền thống, đề cao~thay vì bỏ cuộc.
+310|phu_the|co:thai_am,thai_duong|ổn định và chung thủy nhưng~Thiên Lương/Thiên Tướng.
+310|phu_the|co:tu_vi,thien_phu|bao dung điềm đạm~không cao nhất.
+310|phu_the|mot:liem_trinh,tham_lang,cu_mon,thien_co|Liêm Trinh, Tham Lang, Cự Môn, Thiên Cơ dễ~ly dị cao hơn.
+311|menh|mot:thai_duong,tu_vi,that_sat|hợp môi trường kỷ luật~mới phát huy.
+311|menh|mot:vu_khuc,thai_am,thien_phu|hợp kinh doanh, buôn bán~hiệu quả thấp.
+311|menh|mot:thien_co,thien_luong,cu_mon,thien_tuong,pha_quan,liem_trinh,tham_lang|hợp công việc ổn định quy mô~lãnh đạo cao.
+311|menh|mot:tham_lang,liem_trinh,cu_mon,thien_tuong|hợp giao tiếp, làm đẹp~hình ảnh.
+313|menh|hoimot:van_xuong,van_khuc,hoa_khoa khong:tuan,triet khonghoi:hoa_ky|Để THI tốt cần thêm~ảnh hưởng.
+314|phu_the|co:thien_phu|người biết quán xuyến~tư duy tài chính.
+314|phu_the|co:thai_am|ngoại hình ưa nhìn~thư sinh điềm đạm.
+314|phu_the|co:liem_trinh,tham_lang|ngoại hình nổi bật~chiều chuộng.
+314|phu_the|co:thien_tuong|đàng hoàng, đạo đức~truyền thống.
+314|phu_the|co:thien_dong|vui vẻ, dễ thương~hòa đồng.
+314|phu_the|co:thien_luong|chuẩn mực, đạo đức~ổn định mẫu mực.
+314|phu_the|co:thai_duong|trụ cột, có chính kiến, dẫn dắt.~trụ cột, có chính kiến, dẫn dắt.
+314|phu_the|co:tu_vi|khí chất, vị thế~có uy.
+317|menh|chi:ti,dau,suu|Mệnh ở Tỵ-Dậu-Sửu vừa~hướng nội.
+317|menh|chi:dan,ngo,tuat,than,ty,thin|Dần-Ngọ-Tuất và Thân-Tý-Thìn là cung Dương~dễ phát triển)
+317|menh|chi:hoi,mao,mui|Tỵ-Dậu-Sửu và Hợi-Mão-Mùi là cung âm~yếu hơn)
+319|menh|co:cu_mon,thai_duong chi:dan,than|Cự Môn muốn giàu~có tài chính và địa vị.
+320|menh|co:cu_mon chi:tuat tai:thai_duong@ngo|Một cách cục dễ có tài chính và địa vị~Một cách cục dễ có tài chính và địa vị
+321|menh|co:cu_mon chi:ty|Tài năng ban đầu bị che lấp~vẫn bật lên được.
+322|menh|gioi:F sang:thai_am|Một trong những mệnh đẹp~trong kinh doanh.
+323|menh|gioi:M co:thai_am|Thái Âm mang yếu tố nữ tính~nam tính không cao.
+324|menh|sangmot:tu_vi,thai_duong,that_sat hoimot:thien_khoi,thien_viet,an_quang,thien_quy khong:tuan,triet|quyền lực cao, dễ chức vụ cao.~quyền lực cao, dễ chức vụ cao.
+324|menh|mot:thai_am,thien_phu,vu_khuc|hợp người vừa quản lý~quản lý tài chính.
+324|menh|mot:cu_mon,thien_tuong|có công danh nhưng hiếm đạt vị trí cao.~có công danh nhưng hiếm đạt vị trí cao.
+325|phu_the|co:thien_dong,thai_am chi:dan,than,ty|vẫn có công danh khá ổn~công danh trung bình).
+326|menh|sang:thien_luong khong:tuan,triet|Thiên Lương là sao thọ tinh~cũng khá tốt.
+326|menh|co:thien_luong mot:tuan,triet|gặp sát/bại tinh, Tuần Triệt~tuổi thọ không cao.
+326|menh|toi:thien_luong|Bị hãm địa~tuổi thọ không cao.
+326|tat_ach|co:thien_luong it2:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep|nếu tam hợp tụ nhiều sát tinh~tuổi thọ thấp hơn.
+327|phu_the|vcd menh.vcd|bạn và người hôn phối~quan tâm không nhiều).
+327|phu_the|vcd|khi có sát tinh/sao xấu đóng đây~ăn chơi
+329|phu_the|co:thien_rieu|Thiên Diêu = đẹp ma mị hút mắt~Thiên Diêu = đẹp ma mị hút mắt
+329|phu_the|mot:dao_hoa,hong_loan|Đào Hồng = duyên dáng, cười duyên~Đào Hồng = duyên dáng, cười duyên
+329|phu_the|co:hoa_cai|Hoa Cái = nét huyền bí~bản thân
+329|phu_the|mot:hoa_khoa,hoa_loc|Hóa Khoa, Hóa Lộc = dịu dàng tinh tế~Hóa Khoa, Hóa Lộc = dịu dàng tinh tế
+329|phu_the|mot:van_xuong,van_khuc|Xương Khúc = thanh nhã nhẹ nhàng.~Xương Khúc = thanh nhã nhẹ nhàng.
+330|phu_the|co:thien_rieu mot:thien_dong,thien_phu|Thiên Đồng + Thiên Diêu~cũng dễ đào hoa.
+330|phu_the|co:thien_rieu,liem_trinh,tham_lang|Các cặp Liêm Tham~cũng dễ đào hoa.
+330|phu_the|sang:thai_duong|Riêng Thái Dương nguy cơ thấp~tôn trọng hôn nhân)
+331|phu_the|co:tu_vi|người có Tử Vi ở Phu Thê~nể nang họ. ;; khi tham gia quyết định gia đình~khéo léo
+331|phu_the|co:tu_vi hoimot:hoa_quyen,hoa_loc,thien_khoi,thien_viet|hôn phối trội hơn~trong gia đình.
+333|tu_tuc,phu_mau|mot:co_than,qua_tu|hai bên vẫn ở chung được~ít gắn kết).
+334|menh|co:cu_mon|thông minh nhưng vướng thị phi~thì nhẹ hơn.
+334|menh|co:thien_co|giỏi tính toán, chi tiết~hơn thực lực.
+334|menh|co:vu_khuc|kiếm tiền tốt nhưng~yếu tố 'sang'.
+334|menh|co:that_sat|làm nhiều hưởng ít~công sức.
+334|menh|co:thien_tuong|đàng hoàng chuẩn mực nhưng~tiền bạc/công danh.
+334|menh|co:tham_lang|thiệt ở tình cảm/hôn nhân~hôn nhân bất ổn.
+334|menh|co:pha_quan|sáng tạo thích đổi mới~tư duy cũ kìm hãm
+334|menh|co:pha_quan khonghoi:dia_khong,dia_kiep,kinh_duong,da_la,hoa_tinh,linh_tinh|nếu không có Không Kiếp, Kình Đà~dồn nén bất mãn.
+336|phu_the|co:thien_ma|Dấu hiệu dễ thấy nhất~nơi mình sinh sống.
+337|thien_di|than|Hay đi ra ngoài~lập gia đình xa quê.
+337|thien_di,phu_the|mot:thai_am,thai_duong,thien_dong,pha_quan|chuyện tình cảm/hôn nhân thường~lập gia đình xa quê.
+338|phu_the|mot:tuan,triet,hoa_ky,tang_mon,bach_ho|biết vậy có thể làm việc thiện~cải thiện đôi chút.
+343|phu_the|co:tham_lang khong:tu_vi|phức tạp nhất, dễ trục trặc~Hóa Lộc - Xương Khúc
+343|phu_the|co:tham_lang,tu_vi|Tử Vi đi với Tham Lang thì hôn nhân vẫn ổn.~Tử Vi đi với Tham Lang thì hôn nhân vẫn ổn.
+343|phu_the|co:liem_trinh khong:tham_lang|ngũ hành Hỏa nên dễ xung đột cãi vã.~ngũ hành Hỏa nên dễ xung đột cãi vã.
+343|phu_the|co:vu_khuc|dẫn tới kết hôn muộn~chặt chẽ.
+343|phu_the|co:cu_mon|áp lực gia đình~nghi ngờ nhau
+343|phu_the|co:pha_quan|mức nhẹ hơn, chủ hao tán~xung đột nhanh.
+344|menh|co:cu_mon chi:ty,ngo|thời trẻ phải trải qua~bứt lên rất mạnh.
+344|menh|co:cu_mon chi:ty,ngo hoi:hoa_loc|Cách cục của người rất giàu~cửa bất động sản
+345|menh|gioi:F co:thai_am|nữ Thái Âm nói chuyện~dạy con cái
+345|menh|gioi:M co:thai_am|Nam Thái Âm yếu hơn nữ~hay giúp người.
+345|dien_trach|co:thai_am|rất tốt về nhà đất~phải ổn)
+345|quan_loc|sang:thai_am|công danh tốt, quản lý/làm chủ~công danh tốt, quản lý/làm chủ
+345|no_boc|sang:thai_am|bạn bè đối tác có điều kiện~bạn bè đối tác có điều kiện
+345|thien_di|co:thai_am|duyên đi xa, nước ngoài, định cư~duyên đi xa, nước ngoài, định cư
+345|tat_ach|co:thai_am|giảm bệnh nặng nhưng~(hành Thủy)
+345|tai_bach|co:thai_am|rất hợp vì là tài tinh~rất hợp vì là tài tinh
+345|tu_tuc|co:thai_am|dễ có con gái, con học xa/nước ngoài~dễ có con gái, con học xa/nước ngoài
+345|phu_the|gioi:M co:thai_am|vợ đẹp dịu dàng~vợ đẹp dịu dàng
+345|phu_the|gioi:F co:thai_am|chồng hiền quá mềm quá thiếu bảo vệ~chồng hiền quá mềm quá thiếu bảo vệ
+345|huynh_de|co:thai_am|có chị em gái hòa thuận~có chị em gái hòa thuận
+345|phu_mau,phuc_duc|sang:thai_am|dòng họ có người kinh doanh khá giả.~dòng họ có người kinh doanh khá giả.
+347|menh,phu_the|hoimot:dao_hoa,hong_loan hoimot:dia_khong,dia_kiep|Chủ về bị lừa gạt trong tình cảm~Chủ về bị lừa gạt trong tình cảm ;; có thể né được nếu biết sớm~đã được cảnh báo).
+352|menh,thien_di,phu_the,quan_loc|co:tang_mon|Bản chất liên quan đến duyên xấu~quá trình yêu đương. ;; kết hôn muộn (đặc biệt nữ)~tránh duyên xấu.
+352|menh,thien_di,phu_the,quan_loc|co:tang_mon mot:tuan,triet|đi cùng Tuần/Triệt thì giảm~mức trung bình
+354|menh|co:vu_khuc|Tài tinh chủ tiền bạc~hành Kim sắc.
+354|tu_tuc|co:vu_khuc|con cái sau này thiên về~mỗi người một hướng ;; có xu hướng ít con~bình thường).
+354|tu_tuc|co:vu_khuc hoimot:ta_phu,huu_bat|gặp Tả Hữu tăng số con~con hai dòng
+354|tu_tuc|co:vu_khuc hoimot:kinh_duong,da_la|gặp Kình Đà dễ sinh mổ~gặp Kình Đà dễ sinh mổ
+354|tu_tuc|co:vu_khuc hoimot:hoa_tinh,linh_tinh|gặp Hỏa Linh con nóng tính dễ xung đột~gặp Hỏa Linh con nóng tính dễ xung đột
+354|tu_tuc|co:vu_khuc hoi:thien_hinh,hoa_ky|gặp Hình Kỵ khắc khẩu~gặp Hình Kỵ khắc khẩu
+354|menh,tai_bach|co:vu_khuc,pha_quan hoimot:hoa_loc,loc_ton|Vũ Khúc + Phá Quân gặp Lộc~rất mạnh.
+355|phu_the|co:thien_dong don|hiền lành ôn hòa, sống tình cảm~không hẳn đào hoa).
+355|phu_the|co:thien_dong,cu_mon|gặp Cự Môn dễ cãi vã~gặp Cự Môn dễ cãi vã
+355|phu_the|co:thien_dong hoimot:ta_phu,huu_bat|gặp Tả Hữu có thể có người thứ ba~gặp Tả Hữu có thể có người thứ ba
+355|phu_the|co:thien_dong hoi:an_quang,thien_quy|gặp Quang Quý thì tốt~giảm xung đột).
+355|phu_the|gioi:M co:thien_dong menh.sang:thai_duong|Thái Dương miếu vượng sáng mạnh~hôn nhân ổn
+355|phu_the|gioi:M co:thien_dong menh.toi:thai_duong|Thái Dương hãm thì hôn nhân vất vả.~Thái Dương hãm thì hôn nhân vất vả.
+355|phu_the|gioi:F co:thien_dong menh.co:thai_duong|vợ phải gánh thêm kinh tế~chồng ỷ lại
+356|menh|co:thien_luong|thiên về phúc, may mắn~làm giàu mạnh. ;; Giá trị thật~sóng gió lớn.
+356|menh|co:thien_luong chi:ngo|Thiên Lương đóng Ngọ~không nổi bật
+356|menh|co:thien_luong,thien_dong chi:dan,than|tổ hợp làm kinh tế tốt~đẹp nhất của Thiên Lương.
+357|menh|sang:thai_duong|năng lực mạnh, tư duy tốt~quán xuyến gánh vác.
+357|menh|gioi:F co:thai_duong|đẩy nữ vào thế~không phải vì kém. ;; biết chia việc gia đình~hao lực nhiều).
+357|menh|co:thai_duong hoimot:ta_phu,huu_bat|Gặp Tả Hữu thì năng lực~càng mệt.
+358|phu_the|co:liem_trinh,tham_lang|Về tài chính ở mức ổn định, không nổi trội~Về tài chính ở mức ổn định, không nổi trội ;; Người phối ngẫu thường có ngoại hình~chiều chuộng. ;; giữ ranh giới rõ ràng~giảm rủi ro.
+358|phu_the|co:liem_trinh,tham_lang hoimot:dao_hoa,hong_loan,thien_rieu|chỉ cần gặp thêm Đào Hoa~tình cảm bên ngoài
+358|phu_the|co:liem_trinh,tham_lang hoi:thien_hinh,hoa_ky|Gặp Hình Kỵ~ly thân ly hôn
+358|phu_the|co:liem_trinh,tham_lang hoimot:hoa_khoa,an_quang,thien_quy,thien_khoi,thien_viet|Gặp sao tốt~giữ ổn định.
+359|quan_loc|co:that_sat|Thất Sát là sao giỏi~kế hoạch rõ ràng.
+359|quan_loc|sang:that_sat khong:tuan,triet|tốt khi miếu địa~công danh vị trí)
+359|quan_loc|co:that_sat mot:tuan,triet|công danh chỉ ổn định không bứt phá.~công danh chỉ ổn định không bứt phá.
+359|quan_loc|gioi:M co:that_sat|Nam hợp công an~xử lý nhanh)
+359|quan_loc|gioi:F co:that_sat|Nữ hợp lĩnh vực~chắc chắn.
+359|quan_loc|co:that_sat hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh|khi đi với Kình Đà Hỏa Linh~kiểm soát rủi ro. ;; giữ quyết đoán nhưng~bền hơn.
+359|quan_loc|co:that_sat hoimot:thien_khoi,thien_viet,ta_phu,huu_bat|gặp Khôi Việt Tả Hữu~tầm trung.
+360|tu_tuc|luon|Cung Tử Tức không chỉ nói~già/bệnh không. ;; Cung Tử Tức không cần quá đẹp, chỉ cần ổn là tốt.~Cung Tử Tức không cần quá đẹp, chỉ cần ổn là tốt.
+360|tu_tuc|mot:thien_co,thai_am,thien_dong,thien_luong,tu_vi,thai_duong,thien_tuong,thien_phu|quan hệ con cái hài hòa, dễ dựa nhau về sau~quan hệ con cái hài hòa, dễ dựa nhau về sau
+360|tu_tuc|mot:co_than,qua_tu,cu_mon,hoa_ky,da_la,thien_rieu|buồn phiền lo lắng~không như ý
+360|tu_tuc|mot:tang_mon,bach_ho|làm bận tâm về con~làm bận tâm về con
+360|tu_tuc|mot:dia_khong,dia_kiep,dieu_khach,thien_rieu|khiến con khó ổn định~khiến con khó ổn định
+360|tu_tuc|hoimot:an_quang,thien_quy,thien_khoi,thien_viet,thien_quan,thien_phuc|sao tốt cải thiện~Thiên Phúc).
+361|tu_tuc|co:thai_duong|thiên con trai~thiên con trai ;; lá số chỉ phản ánh ~30%~không quyết định hoàn toàn.
+361|tu_tuc|co:thai_am|thiên con gái~thiên con gái ;; lá số chỉ phản ánh ~30%~không quyết định hoàn toàn.
+361|tu_tuc|mot:thien_phu,thien_tuong,thien_luong,that_sat,thien_dong,thai_duong,thien_co khong:thai_am,tham_lang,cu_mon,liem_trinh,vu_khuc,pha_quan|con trai nhiều hơn~con trai nhiều hơn ;; lá số chỉ phản ánh ~30%~không quyết định hoàn toàn.
+361|tu_tuc|mot:thai_am,tham_lang,cu_mon,liem_trinh,vu_khuc,pha_quan khong:thien_phu,thien_tuong,thien_luong,that_sat,thien_dong,thai_duong,thien_co|con gái nhiều hơn~con gái nhiều hơn ;; lá số chỉ phản ánh ~30%~không quyết định hoàn toàn.
+361|tu_tuc|mot:thien_phu,thien_tuong,thien_luong,that_sat,thien_dong,thai_duong,thien_co mot:thai_am,tham_lang,cu_mon,liem_trinh,vu_khuc,pha_quan|Hai chính tinh một nam-đẩu một bắc-đẩu~cân bằng. ;; lá số chỉ phản ánh ~30%~không quyết định hoàn toàn.
+362|phu_the|sang:thai_duong|chuyên quyền, ít bàn bạc~'đã nói là phải làm'
+362|phu_the|co:hoa_quyen mot:cu_mon,thai_duong|áp đặt rất mạnh~áp đặt rất mạnh
+362|phu_the|co:hoa_quyen mot:thien_co,thai_am,thien_dong,thien_luong|nhẹ dễ thương lượng~nhẹ dễ thương lượng
+362|phu_the|co:hoa_quyen mot:that_sat,pha_quan,tham_lang|Sát Phá Tham → cứng rắn~Sát Phá Tham → cứng rắn
+362|phu_the|co:thien_viet|quyết đoán, dứt khoát~quyết đoán, dứt khoát
+363|phu_the|mot:co_than,qua_tu|Đường tình duyên không thuận~giữ lại mối quan hệ.
+363|phu_the|mot:co_than,qua_tu mot:thien_dong,thai_am,thai_duong,pha_quan,thien_ma|Hóa giải/giảm nhẹ~kết nối lại)
+364|phu_the|co:cu_mon|Hôn phối khôn ngoan~dễ hiểu lầm.
+364|phu_the|co:cu_mon hoisang:thai_duong|Đắc cách khi có Thái Dương~hỗ trợ tốt.
+364|phu_the|co:cu_mon,hoa_loc|Cự Môn + Hóa Lộc~ra tiền'.
+365|phu_the|co:thien_co|Hôn phối hiền lành, ôn hòa~thiếu quyết đoán. ;; Rất tốt về trí tuệ~nuôi dạy con
+365|phu_the|co:thien_co,thien_luong|Cơ-Lương đẹp nhất~trí tuệ rõ)
+365|phu_the|co:thien_co hoimot:dia_khong,dia_kiep|Không-Kiếp → biến động hôn nhân~Không-Kiếp → biến động hôn nhân
+365|phu_the|co:thien_co mot:tang_mon,bach_ho|Tang-Hổ → nên kết hôn muộn~Tang-Hổ → nên kết hôn muộn
+365|phu_the|co:thien_co mot:co_than,qua_tu,tuan,triet|Cô Quả/Tuần-Triệt → tình duyên chậm.~Cô Quả/Tuần-Triệt → tình duyên chậm.
+366|dien_trach|co:pha_quan|Nhà cửa, đất đai không ổn định~sang nhượng liên tục).
+366|dien_trach|co:pha_quan,tu_vi|giảm biến động~sân vườn.
+366|dien_trach|co:pha_quan,vu_khuc|kinh doanh/đầu tư nhà đất.~kinh doanh/đầu tư nhà đất.
+366|dien_trach|co:pha_quan mot:tuan,triet|hạn chế thay đổi nhưng~chuyển nhượng.
+366|dien_trach|co:pha_quan hoimot:hoa_loc,loc_ton|mua bán đất sinh lời.~mua bán đất sinh lời.
+366|dien_trach|co:pha_quan hoi:hoa_khoa|biến động tích cực~tài sản bền.
+367|phu_the|co:thien_dong|Hôn phối hiền lành, dễ thương~quán xuyến tốt.
+367|phu_the|gioi:M co:thien_dong|vợ hiền, hôn nhân êm ấm có phúc~vợ hiền, hôn nhân êm ấm có phúc
+367|phu_the|gioi:F co:thien_dong|chồng hiền hơi mềm~thư sinh.
+367|phu_the|co:thien_dong,thien_luong|Đồng-Lương → kinh tế khá/giàu~Đồng-Lương → kinh tế khá/giàu
+367|phu_the|co:thien_dong it2:dao_hoa,hong_loan,thien_rieu,dieu_khach,hoa_cai|tình cảm phức tạp, rung động bên ngoài~tình cảm phức tạp, rung động bên ngoài
+368|phu_the|co:thien_luong|đời sống ổn định hơn~nâng đỡ lâu dài.
+368|phu_the|co:thien_co|đương số thông minh hơn~'tỉnh và khôn ra').
+368|phu_the|co:thien_tuong|đàng hoàng, chín chắn~khuôn khổ nguyên tắc.
+368|phu_the|co:thai_am|dễ làm ăn chung với hôn phối~quản lý tài chính).
+368|phu_the|co:thien_dong|cuộc sống nhẹ nhàng~bớt áp lực.
+368|phu_the|co:tu_vi|công danh, tiền bạc, vị thế~'lên đời').
+368|phu_the|co:thai_duong|mạnh mẽ, tự tin~vị thế xã hội.
+368|phu_the|co:cu_mon|dễ phát sinh thị phi~cách giao tiếp).
+368|phu_the|co:vu_khuc|hôn phối sống nội tâm~tài chính/công việc.
+369|quan_loc|co:tu_vi,that_sat|một ông vua đứng chung~khó giữ lâu.
+369|quan_loc|co:tu_vi,that_sat hoimot:ta_phu,huu_bat,hoa_loc,hoa_quyen|Giữ được quyền khi có~'có đội ngũ').
+369|quan_loc|co:tu_vi,that_sat it2:kinh_duong,da_la,dia_khong,dia_kiep,hoa_tinh,linh_tinh|Thất Sát lấn át, Tử Vi yếu thế~con người mình'.
+370|tu_tuc|co:thien_dong|sinh con ra thì vận khí~lá số đứa con.
+371|tu_tuc|co:thien_dong|Có phúc, có may mắn~hơn là sợ thiếu con. ;; phải siêng năng~(tránh ăn chơi)
+373|phu_the|co:liem_trinh,thien_phu|Liêm-Phủ dù miếu vượng~ổn định tình cảm.
+373|phu_the|co:liem_trinh,thien_phu hoi:thien_hinh,hoa_ky|Hình-Kỵ → khắc khẩu~Hình-Kỵ → khắc khẩu
+374|menh|it2:liem_trinh,tham_lang,dao_hoa,hong_loan,thien_rieu,hoa_cai mot:tang_mon,bach_ho|đường tình duyên trắc trở.~đường tình duyên trắc trở. ;; NÊN KẾT HÔN MUỘN~nguy cơ đổ vỡ.
+376|phu_the|co:thien_dong,thai_am|hôn phối giỏi kinh doanh~dễ làm ăn chung.
+376|phu_the|co:thien_dong,thai_am menh.co:cu_mon,thai_duong|mệnh Cự Nhật có tâm lý~chính đương số. ;; hôn nhân ảnh hưởng TRỰC TIẾP tới công danh~hôn nhân ảnh hưởng TRỰC TIẾP tới công danh
+377|phu_the|co:tang_mon|hôn nhân dễ có nhiều nỗi buồn~suy nghĩ nhiều.
+377|phu_the|co:tang_mon sangmot:*|nếu Tang Môn ở cung mạnh~trưởng thành.
+378|phu_the|chi:thin|khó dứt khoát, dây dưa~vòng lặp cảm xúc.
+379|phu_the|co:da_la|Chuyện tình cảm thường bị vướng mắc~kéo dài dai dẳng.
+380|phu_the|mot:tuan,triet|Hôn nhân rơi vào trạng thái~ly thân không ra ly thân.
+381|phu_the|mot:an_quang,thien_quy hoi:an_quang,thien_quy hoimot:ta_phu,huu_bat,dia_khong,dia_kiep|Hôn nhân trục trặc nhưng~lối thoát
+382|phu_mau|mot:cu_mon,hoa_ky|Bất đồng với cha mẹ~không đi đến hôn nhân.
+383|thien_di|co:hoa_ky|Tình đầu thường rất khó thành~tự từ chối.
+384|phu_the|mot:an_quang,thien_quy hoi:an_quang,thien_quy|Hôn nhân mang tính duyên nghiệp~người có duyên sâu.
+385|phu_the|gioi:F co:that_sat|hôn nhân dễ mâu thuẫn~thành cãi vã
+385|phu_the|gioi:F co:that_sat hoimot:dia_khong,dia_kiep hoimot:kinh_duong,da_la|hôn nhân đầu khó bền~hạnh phúc sau
+386|menh|co:tham_lang it2:hoa_tinh,linh_tinh,kinh_duong,da_la|Tính cách mạnh, nhiều nội lực~lại có chuyện.
+388|phuc_duc|mot:tuan,triet|lực bất tòng tâm~người thân rất khó)
+388|phuc_duc|it2:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep|độ may mắn trong đời giảm đáng kể.~độ may mắn trong đời giảm đáng kể.
+388|phuc_duc|mot:an_quang,thien_quy|phao cứu sinh~người thương giúp.
+388|phuc_duc|co:cu_mon,hoa_ky|mở miệng ra là thị phi cãi vã~mở miệng ra là thị phi cãi vã
+389|phu_the|mot:cu_mon,da_la,hoa_ky menh.mot:cu_mon,da_la,hoa_ky|Sự chung khắc và nghi ngờ~trong hôn nhân.
+390|phu_the|mot:thien_rieu,tham_lang menh.mot:thien_rieu,tham_lang|Thiên Diêu là ám tinh~thông thường.
+392|tu_tuc|hoi:ta_phu,dia_kiep|dễ có con hai dòng~con riêng về). ;; nếu Phu Thê đẹp vững thì không sao.~nếu Phu Thê đẹp vững thì không sao.
+392|tu_tuc|hoi:huu_bat,dia_khong|dễ có con hai dòng~con riêng về). ;; nếu Phu Thê đẹp vững thì không sao.~nếu Phu Thê đẹp vững thì không sao.
+393|menh,tat_ach|menh.vcd menh.chi:mao,dau|Cuộc đời dính dáng~đặc biệt giữ gìn.
+395|menh,phu_the|mot:tang_mon,bach_ho|tình cảm mệt mỏi~đi trả nợ.
+395|phu_the|mot:an_quang,thien_quy hoi:an_quang,thien_quy khong:tang_mon,bach_ho|duyên trời ban~trân trọng.
+395|phu_the|vcd|tâm thế 'sao cũng được'~không níu kéo
+395|phu_the|khong:tang_mon,bach_ho,an_quang,thien_quy menh.khong:tang_mon,bach_ho,an_quang,thien_quy|'mây tầng nào~do mình.
+396|phu_the|co:tham_lang|đào hoa không điểm dừng~giữa đường.
+396|phu_the|co:cu_mon|cãi vã và nghi kị~tra khảo.
+396|phu_the|co:liem_trinh|vợ chồng lúc nóng lúc lạnh, khó giữ bền.~vợ chồng lúc nóng lúc lạnh, khó giữ bền.
+396|phu_the|co:vu_khuc|đối phương giỏi kiếm tiền~giàu mà cô đơn.
+397|phu_the|gioi:F co:thai_am sang:thai_duong|Bộ sao cực phẩm~bền vững.
+397|phu_the|gioi:M co:thai_duong sang:thai_am|Bộ sao cực phẩm~bền vững.
+398|phu_the|mot:an_quang,thien_quy hoi:an_quang,thien_quy|Tình cảm vợ chồng thắm thiết~sự gắn kết.
+399|phu_the|mot:thien_khoi,thien_viet hoi:thien_khoi,thien_viet|Người phối ngẫu thường tài năng~thêm êm ấm.
+400|phu_the|mot:thien_quan,thien_phuc|Hôn nhân bình yên ổn định~Hôn nhân bình yên ổn định
+400|phu_the|mot:thien_quan,thien_phuc hoi:hoa_loc,loc_ton|có song lộc thì tài chính vợ chồng cực vượng~có song lộc thì tài chính vợ chồng cực vượng
+401|phu_the|co:tu_vi,thien_phu|phối ngẫu có quyền uy~lãnh đạo.
+401|phu_the|co:thien_co,thien_luong|lấy được người hiền lành~đầm ấm.
+401|phu_the|than|sướng khổ hậu vận phụ thuộc~hậu vận nặng nề
+404|menh|co:thai_am chi:than,dau,tuat,hoi,ty|Khả năng làm giàu cực mạnh~đất đai điền sản
+405|menh|co:thai_duong chi:dan,mao,thin,ti,ngo|Con đường công danh rất rộng mở~tự tìm đến.
+406|menh|co:vu_khuc,thien_phu chi:ty,ngo|Bản chất rất nhạy bén~thành đại gia.
+406|menh|co:vu_khuc don|Bản chất rất nhạy bén~thành đại gia.
+407|menh|co:tu_vi don chi:ty,ngo|Mẫu người lãnh đạo bẩm sinh~tạo ra tiền.
+410|phu_the|mot:thien_co,thai_am,thien_dong,thien_luong hoi:thien_co,thai_am,thien_dong,thien_luong|Người yêu (hoặc chính mình)~thì rất lâu.
+411|phu_the|hoi:ta_phu,huu_bat|sắp cưới tự nhiên~lỡ thời cơ
+411|phu_the|mot:dao_hoa,hong_loan,tham_lang,liem_trinh,thien_rieu|phối ngẫu đào hoa nhiều vệ tinh, ngại trói buộc~phối ngẫu đào hoa nhiều vệ tinh, ngại trói buộc
+412|menh|mot:dao_hoa,hong_loan|có ngoại hình và duyên~mà chọn
+412|quan_loc,tai_bach|mot:dao_hoa,hong_loan|duyên đến lúc đi làm~định mệnh
+412|thien_di|mot:dao_hoa,hong_loan|gặp ở bên ngoài~là có
+412|phu_mau,phuc_duc|mot:dao_hoa,hong_loan|mai mối, cha mẹ cô dì~tìm mối
+412|dien_trach|mot:dao_hoa,hong_loan|gặp ở nơi lưu trú~cùng quê
+412|phu_the|mot:dao_hoa,hong_loan|vợ/chồng tương lai cực đẹp~theo đuổi
+414|phu_the|co:triet|Kết hôn sớm khi bản lĩnh~chín chắn hơn.
+415|menh|gioi:F co:thien_tuong hoimot:dao_hoa,hong_loan hoimot:tam_thai,bat_toa hoimot:ta_phu,huu_bat|Mẫu người khiêm cung~hưởng phúc tăng thọ. ;; dáng người đầy đặn~đâu ra đó.
+416|phu_the|co:vu_khuc,tham_lang hoi:dao_hoa|phối ngẫu ngoại hình rất sáng~về chung nhà.
+417|phu_the|mot:dao_hoa,hong_loan hoi:thien_rieu|Người hôn phối tương lai có sức hút~đào hoa
+417|phu_the|mot:dao_hoa,hong_loan hoi:thien_rieu hoimot:dia_khong,dia_kiep|tình cảm cực kỳ phức tạp và sóng gió.~tình cảm cực kỳ phức tạp và sóng gió.
+418|menh,phu_the|co:hong_loan hoimot:co_than,qua_tu hoimot:dia_khong,dia_kiep|duyên nợ cực kỳ trắc trở~không thành.
+419|menh,phu_the|co:vu_khuc mot:co_than,qua_tu,tuan,triet|Báo hiệu kết hôn rất muộn.~Báo hiệu kết hôn rất muộn.
+420|menh,phu_the|mot:co_than,qua_tu|tình duyên lận đận~ngại về chung nhà.
+420|phuc_duc|mot:co_than,qua_tu|dòng họ neo người, thân ai nấy lo.~dòng họ neo người, thân ai nấy lo.

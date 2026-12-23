@@ -1,0 +1,5047 @@
+{
+"_ghi_chu": "Mệnh đề đã ĐỌC TAY và xếp vào một ý (ADR-0019). Câu không có ở đây thì máy không tính vào phần các sách gặp nhau. cau = lời đã đổi chữ thường, phải trùng từng chữ. chac = câu kể cả hai trường hợp sáng và tối nhưng ý này đúng cho cả hai.",
+"cau": [
+{
+"cung": "menh",
+"y": "thông minh, học nhanh",
+"cau": "Người Mệnh có Hóa Khoa hoặc Hóa Khoa ở cung Quan Lộc đa phần ham học, tiếp thu nhanh, càng học càng mở đường mới, có khả năng đi sâu một lĩnh vực để thành chuyên gia (không hiểu biết hời hợt)."
+},
+{
+"cung": "menh",
+"y": "thông minh, học nhanh",
+"cau": "Thông minh linh hoạt xoay sở tốt, dễ đạt mức sống ổn định kinh tế khá nhưng GIÀU LỚN thì không dễ vì là sao trí tuệ thiên tính toán."
+},
+{
+"cung": "menh",
+"y": "thông minh, học nhanh",
+"cau": "Đa phần thiện tâm, thông minh, mưu trí — nhưng mưu để tính đường dài/dự liệu/sắp xếp chứ không hại người."
+},
+{
+"cung": "menh",
+"y": "thông minh, học nhanh",
+"cau": "Thông minh nhưng vướng thị phi khẩu thiệt, dễ hiểu lầm, khó hòa hợp trong gia đình/hôn nhân;"
+},
+{
+"cung": "menh",
+"y": "thông minh, học nhanh",
+"cau": "Nếu được Thái Dương, Thái Âm chiếu thì thông minh đa tài đa nghệ nhưng sự nghiệp, cơ nghiệp vẫn không chắc chắn."
+},
+{
+"cung": "menh",
+"y": "thông minh, học nhanh",
+"cau": "Mệnh không có sao chính cũng Thái Dương, Thái Âm sáng sủa cùng chiếu tới: Người rất thông minh, học một biết mười;"
+},
+{
+"cung": "menh",
+"y": "thông minh, học nhanh",
+"cau": "Hữu Bật là người có cơ mưu, thông minh, bệ vệ."
+},
+{
+"cung": "menh",
+"y": "thông minh, học nhanh",
+"cau": "Khi mạnh: Linh hoạt, thông minh, nhìn xa, khéo xoay sở và giải quyết vấn đề rất tốt."
+},
+{
+"cung": "menh",
+"y": "thông minh, học nhanh",
+"cau": "Nữ mệnh Thất Sát: kiểu người rất thực tế, nghiêm túc, bản lĩnh, cực kỳ thông minh và rõ ràng trong suy nghĩ;"
+},
+{
+"cung": "menh",
+"y": "thông minh, học nhanh",
+"cau": "Có sao Văn Xương ở cung Mệnh ở vượng cung, chí lớn tài cao, văn học thông minh, đời cứ thênh thang mà tiến lên."
+},
+{
+"cung": "menh",
+"y": "thông minh, học nhanh",
+"cau": "\"Vũ Khúc, Thiên Tướng\" có Văn Xương, Văn Khúc cùng chiếu tới, là dấu hiệu thông minh, tay nghề khéo."
+},
+{
+"cung": "menh",
+"y": "thông minh, học nhanh",
+"cau": "gặp Văn Xương, Văn Khúc, chỉ là dấu hiệu thông minh, không phải là dấu hiệu đắc ý."
+},
+{
+"cung": "menh",
+"y": "thông minh, học nhanh",
+"cau": "Đàn bà sao Thiên Đồng ở cung Mệnh tính cách thông minh lanh lợi, gặp Văn Xương, Văn Khúc thì tài lộc tự nhiên tới."
+},
+{
+"cung": "menh",
+"y": "thông minh, học nhanh",
+"cau": "Gặp Hỏa Tinh, Linh Tinh, thì luận gặp sao dữ, nhưng còn là dấu hiệu thông minh, có nghề đặc biệt để mưu sinh."
+},
+{
+"cung": "menh",
+"y": "thông minh, học nhanh",
+"cau": "Hồng Loan tại Dần, Mão, Tí, Hợi là chỗ sáng chủ sự thông minh, hoà nhã đẹp đẽ hội với sao Tử Vi tất trai lấy vợ hiển, gái lấy chồng sang."
+},
+{
+"cung": "menh",
+"y": "hiền hòa, nhân hậu",
+"cau": "Nhìn rất hiền lành, khá điềm đạm, phong cách giản dị, tạo được cảm giác đáng tin;"
+},
+{
+"cung": "menh",
+"y": "hiền hòa, nhân hậu",
+"cau": "Ngoại hình đầy đặn có da có thịt, nhất là mông và đùi, khuôn mặt phúc hậu tròn trịa hiền lành dễ gần, có duyên tự nhiên."
+},
+{
+"cung": "menh",
+"y": "hiền hòa, nhân hậu",
+"cau": "Thiên Đồng tọa cung Mệnh, tính tình ôn hòa tử tế có phúc lộc và đa thọ."
+},
+{
+"cung": "menh",
+"y": "hiền hòa, nhân hậu",
+"cau": "Tả Phụ là đế cực chủ tể chi tinh, thủ Thân cung Mệnh giáng phúc, người hình mạo đôn hậu khẳng khái, phong lưu."
+},
+{
+"cung": "menh",
+"y": "hiền hòa, nhân hậu",
+"cau": "Nhìn khá chỉn chu, trông thư sinh hiền lành;"
+},
+{
+"cung": "menh",
+"y": "hiền hòa, nhân hậu",
+"cau": "Tài năng: nhạy bén nắm cơ hội kiếm tiền, giỏi ngoại giao giao tiếp (sao duyên tình), năng khiếu ngôn ngữ (học ngoại ngữ/tiếng địa phương nhanh), lòng từ bi, thích từ thiện cứu khổ."
+},
+{
+"cung": "menh",
+"y": "hiền hòa, nhân hậu",
+"cau": "Nam Thái Âm yếu hơn nữ — thư sinh hiền lành nhưng thiếu quyết đoán cứng rắn, bù lại dễ tính sống tình cảm hay giúp người."
+},
+{
+"cung": "menh",
+"y": "nóng tính, cương",
+"cau": "Con người tính nóng nảy điên đảo."
+},
+{
+"cung": "menh",
+"y": "nóng tính, cương",
+"cau": "Sáng địa tính tình quả quyết, quả đoán, cơ mưu thám hiểm, hiếu dũng ưa quyền."
+},
+{
+"cung": "menh",
+"y": "nóng tính, cương",
+"cau": "Nếu ở Mệnh, Kiếp Sát ví như một Địa Kiếp thứ 2, vừa nóng tính, vừa ác tính."
+},
+{
+"cung": "menh",
+"y": "có tố chất dẫn dắt người khác",
+"cau": "Khí chất chủ động mạnh mẽ, dễ nắm quyền hơn cung Âm;"
+},
+{
+"cung": "menh",
+"y": "có tố chất dẫn dắt người khác",
+"cau": "Đế tinh sáng (Thái Dương sáng, Thái Âm sáng, Tử Vi, Thiên Phủ chỗ sáng): cấp cao nhất, khí chất lãnh đạo tự chủ cao, dễ làm trụ cột nắm quyền có vị thế."
+},
+{
+"cung": "menh",
+"y": "có tố chất dẫn dắt người khác",
+"cau": "Nếu Tử Vi là vua thì Thiên Phủ là hoàng hậu — quyền lực không nhỏ, tính nắm quyền/quyết định/chuyên quyền cao, không thích bị áp đặt hay quản quá chặt."
+},
+{
+"cung": "menh",
+"y": "có tố chất dẫn dắt người khác",
+"cau": "Tử Vi: quyền uy, chính danh, hiệu triệu, trung tâm, phúc thọ."
+},
+{
+"cung": "menh",
+"y": "có tố chất dẫn dắt người khác",
+"cau": "hình tượng ngoài đời là người lãnh đạo, đứng mũi chịu sào, tổ chức công việc, quản lý, giáo viên, diễn giả — kiểu người thích trở thành mặt trời trong môi trường của mình."
+},
+{
+"cung": "menh",
+"y": "có tố chất dẫn dắt người khác",
+"cau": "Có chất quân tử: giữ uy tín, có lòng tin và trách nhiệm rất cao, có tài hiệu triệu và tài lãnh đạo;"
+},
+{
+"cung": "menh",
+"y": "có tố chất dẫn dắt người khác",
+"cau": "… Được Văn Xương, Văn Khúc chỗ sáng cùng chiếu tới, trong tay sẽ nắm quyền sinh, quyển sát phú quí hơn người."
+},
+{
+"cung": "menh",
+"y": "có tố chất dẫn dắt người khác",
+"cau": "Mẫu người lãnh đạo bẩm sinh;"
+},
+{
+"cung": "menh",
+"y": "giỏi việc tiền bạc",
+"cau": "là người biết dùng tiền và tạo tiền (kiếm tiền khéo, nhìn ra cơ hội)."
+},
+{
+"cung": "menh",
+"y": "giỏi việc tiền bạc",
+"cau": "Hợp người vừa quản lý vừa kinh doanh/quản lý tài chính."
+},
+{
+"cung": "menh",
+"y": "giỏi việc tiền bạc",
+"cau": "rất biết giữ tiền, nhạy với giá trị, dùng tiền có mục đích rõ ràng."
+},
+{
+"cung": "menh",
+"y": "giỏi việc tiền bạc",
+"cau": "Kiếm tiền tốt nhưng không tận hưởng được, quản tiền chặt/keo, cô đơn áp lực, thiếu yếu tố 'sang'."
+},
+{
+"cung": "menh",
+"y": "giỏi việc tiền bạc",
+"cau": "Tài tinh chủ tiền bạc, năng lực kinh doanh, quản lý tài chính rất chặt;"
+},
+{
+"cung": "menh",
+"y": "giỏi việc tiền bạc",
+"cau": "Tài năng: nhạy bén nắm cơ hội kiếm tiền, giỏi ngoại giao giao tiếp (sao duyên tình), năng khiếu ngôn ngữ (học ngoại ngữ/tiếng địa phương nhanh), lòng từ bi, thích từ thiện cứu khổ."
+},
+{
+"cung": "menh",
+"y": "giỏi việc tiền bạc",
+"cau": "Thiên Phủ gặp Hóa Lộc hoặc Lộc Tồn thì rất tốt (kiếm tiền khéo, nhìn ra cơ hội)."
+},
+{
+"cung": "menh",
+"y": "có tài ăn nói, hợp nghề dùng lời nói",
+"cau": "Tài năng: nhạy bén nắm cơ hội kiếm tiền, giỏi ngoại giao giao tiếp (sao duyên tình), năng khiếu ngôn ngữ (học ngoại ngữ/tiếng địa phương nhanh), lòng từ bi, thích từ thiện cứu khổ."
+},
+{
+"cung": "menh",
+"y": "có tài ăn nói, hợp nghề dùng lời nói",
+"cau": "Thiên Cơ đứng một mình hai cung Tý hoặc Ngọ là dấu hiệu giỏi nói năng;"
+},
+{
+"cung": "menh",
+"y": "hay lo nghĩ, sống nội tâm",
+"cau": "Nét khá sắc sảo, thần khí khá rõ, dễ tạo cảm giác đây là người có nội tâm mạnh;"
+},
+{
+"cung": "menh",
+"y": "hay lo nghĩ, sống nội tâm",
+"cau": "thường hay tự soi bản thân rất nhiều và tự đấu tranh nội tâm."
+},
+{
+"cung": "menh",
+"y": "hay lo nghĩ, sống nội tâm",
+"cau": "Vì vậy cuộc đời Liêm Trinh rất hay xuất hiện sự giằng co nội tâm: cuộc đấu tranh giữa lý trí và cảm xúc, giữa đạo đức và dục vọng."
+},
+{
+"cung": "menh",
+"y": "hay lo nghĩ, sống nội tâm",
+"cau": "Tính nết khó đoán (vui buồn thuận nghịch không để lộ), không quen phơi bày nội tâm, chọn im lặng để giữ an toàn."
+},
+{
+"cung": "menh",
+"y": "hay lo nghĩ, sống nội tâm",
+"cau": "Thiên Đồng vẻ ngoài vô tư nhưng thực chất nghĩ rất nhiều, chọn không nói ra (tâm sự bất khả ngộ)."
+},
+{
+"cung": "menh",
+"y": "có sức hút, duyên với người khác phái",
+"cau": "Có sức hút, người đến vì hấp dẫn."
+},
+{
+"cung": "menh",
+"y": "có sức hút, duyên với người khác phái",
+"cau": "ánh mắt có chiều sâu với nét cuốn rất riêng — nhìn vào thấy vừa gần mà lại vừa khó gần, nhiệt tình dễ mến nhưng rất khó thân thiết."
+},
+{
+"cung": "menh",
+"y": "có sức hút, duyên với người khác phái",
+"cau": "Thiệt ở tình cảm/hôn nhân do đào hoa mạnh, dễ nảy ý thay đổi khi hôn nhân có vấn đề, ham hưởng thụ làm hôn nhân bất ổn."
+},
+{
+"cung": "menh",
+"y": "có sức hút, duyên với người khác phái",
+"cau": "Tham Lang: sức hút, trải nghiệm, cảm xúc mạnh, linh hoạt, dục vọng."
+},
+{
+"cung": "menh",
+"y": "có sức hút, duyên với người khác phái",
+"cau": "Tham Lang dù đắc hay hãm đa phần đều rất có sức hút, nhìn vào dễ mến (đẹp trai/xinh gái hoặc ít nhất có duyên riêng)."
+},
+{
+"cung": "menh",
+"y": "có sức hút, duyên với người khác phái",
+"cau": "Tham Lang thủ Thân cung Mệnh con trai đa tình, con gái lẳng lơ."
+},
+{
+"cung": "menh",
+"y": "thích đổi mới, không chịu ngồi yên",
+"cau": "Cảm nhận cuộc sống rất rõ: thích tự do, thích thay đổi, thích cảm giác làm lại."
+},
+{
+"cung": "menh",
+"y": "thích đổi mới, không chịu ngồi yên",
+"cau": "Sáng tạo thích đổi mới nhưng dễ bị môi trường/tư duy cũ kìm hãm."
+},
+{
+"cung": "menh",
+"y": "thích đổi mới, không chịu ngồi yên",
+"cau": "Năng động, EQ cao, là tâm điểm của đám đông;"
+},
+{
+"cung": "menh",
+"y": "thích sự ổn định",
+"cau": "Sống rất mạnh bằng cảm giác ổn định: không thích cuộc sống bấp bênh, không chịu được cảm giác không kiểm soát được — cái gì cũng phải nắm chắc trong tay."
+},
+{
+"cung": "menh",
+"y": "thích sự ổn định",
+"cau": "Thiên Phủ: giữ, tích lũy, ổn định, hậu phương, nền tảng."
+},
+{
+"cung": "menh",
+"y": "thích sự ổn định",
+"cau": "Nhìn vào là thấy sự ổn định và cảm giác rất đáng tin: thần thái điềm đạm, chắc chắn, ít khi hấp tấp;"
+},
+{
+"cung": "menh",
+"y": "thích sự ổn định",
+"cau": "Nhìn cuộc đời như một thứ cần được xây và cần được giữ lâu dài: thích bền hơn là nhanh, thích chắc chắn hơn là liều, thích ổn định hơn là bùng nổ."
+},
+{
+"cung": "menh",
+"y": "thích sự ổn định",
+"cau": "Rất coi trọng sự ổn định, rất coi trọng sự tích lũy và cảm giác an toàn;"
+},
+{
+"cung": "menh",
+"y": "thích sự ổn định",
+"cau": "người có Thiên Lương sống ổn định, có phúc, dễ được che chở, sống lâu, chứ không phải kiểu bứt phá làm giàu mạnh."
+},
+{
+"cung": "menh",
+"y": "thích sự ổn định",
+"cau": "Nữ Thái Âm nói chuyện dễ nghe nhẹ nhàng, thích cuộc sống ổn định, tham vọng bất động sản, có duyên buôn bán đầu tư và cơ duyên với người nước ngoài, biết chăm lo nuôi dạy con cái."
+},
+{
+"cung": "menh",
+"y": "thích sự ổn định",
+"cau": "Nhìn cuộc đời bằng cảm xúc và sự an toàn: rất cần cảm giác ổn định, rất cần được yêu thương và cần cảm giác được thuộc về một nơi nào đó."
+},
+{
+"cung": "menh",
+"y": "tuổi trẻ vất vả, về sau khá dần",
+"cau": "Thời trẻ phải trải qua giai đoạn vất vả thử thách rèn luyện (đúng ý 'ngọc nằm trong đá phải mài giũa mới phát'), qua giai đoạn đó gặp đúng vận thì bứt lên rất mạnh."
+},
+{
+"cung": "menh",
+"y": "tuổi trẻ vất vả, về sau khá dần",
+"cau": "Tài năng ban đầu bị che lấp (ngọc trong đá) nhưng về sau vẫn bật lên được."
+},
+{
+"cung": "menh",
+"y": "thích giúp người",
+"cau": "Thích được ghi nhận, được tôn trọng, được xem là người có năng lực — nên dễ trở thành người dẫn dắt, thích đứng ra gánh vác và giúp đỡ người khác."
+},
+{
+"cung": "menh",
+"y": "thích giúp người",
+"cau": "giúp người nhưng vẫn có giới hạn."
+},
+{
+"cung": "menh",
+"y": "thích giúp người",
+"cau": "Làm nhiều hưởng ít, nghĩa khí giúp người nhưng không được ghi nhận, tính thẳng cứng thiếu mềm mỏng nên bị đánh giá thấp công sức."
+},
+{
+"cung": "menh",
+"y": "thích giúp người",
+"cau": "Nam Thái Âm yếu hơn nữ — thư sinh hiền lành nhưng thiếu quyết đoán cứng rắn, bù lại dễ tính sống tình cảm hay giúp người."
+},
+{
+"cung": "menh",
+"y": "thích giúp người",
+"cau": "Ở Quan Lộc hay Thiên Di, Mệnh: Hay giúp đỡ người khác và được nhiều kẻ khác giúp đỡ."
+},
+{
+"cung": "menh",
+"y": "dễ thấy cô đơn",
+"cau": "Nhóm sao tạo cảm giác cô đơn, khó kết nối, khó duy trì mối quan hệ."
+},
+{
+"cung": "menh",
+"y": "dễ thấy cô đơn",
+"cau": "vì thế Vũ Khúc cũng được xem là một ngôi sao cô đơn."
+},
+{
+"cung": "menh",
+"y": "dễ thấy cô đơn",
+"cau": "Kiếm tiền tốt nhưng không tận hưởng được, quản tiền chặt/keo, cô đơn áp lực, thiếu yếu tố 'sang'."
+},
+{
+"cung": "menh",
+"y": "dễ thấy cô đơn",
+"cau": "tính cách cô độc ít chia sẻ, cứng, hơi cố chấp, dễ làm tổn thương người khác do hành Kim sắc."
+},
+{
+"cung": "menh",
+"y": "dễ thấy cô đơn",
+"cau": "đó là lý do người ta hay nói Thất Sát là sao cô độc."
+},
+{
+"cung": "menh",
+"y": "dễ thấy cô đơn",
+"cau": "Kình Dương là trợ tinh của sao Bắc Đẩu, thủ Thân Mệnh tính thô bạo, cô độc, coi người thân thích như sơ tính, chịu ân trả oán."
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Báo hiệu kết hôn rất muộn."
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Có sao Vũ Khúc: Dễ bị bội khắc nên thành hôn muộn và lấy người bằng tuổi, lấy rồi làm ăn tiền vào"
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Dẫn tới kết hôn muộn, khó kiếm người yêu, cô đơn xa cách hoặc tranh chấp tiền bạc do tính tài chính chặt chẽ."
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Nam mệnh có Thái Dương ở Phu Thê nên kết hôn muộn để hôn nhân ổn định hơn."
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Có sao Thái Dương: sáng lấy vợ muộn tốt, lấy sớm khắc nhờ vợ mà sang"
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Thất Sát ở cung Phu Thê, thông thường nên kết hôn muộn."
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Có sao Thiên Đồng: Lấy vợ muộn nên chồng đứng tuổi, vợ nên thiếu"
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Kết hôn muộn (đặc biệt nữ) để tư duy chín chắn, tài chính ổn, nhìn người tốt hơn, tránh duyên xấu."
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Có sao Tử Vi: Hôn nhân muộn, vợ hay chồng là người tính cương nghị"
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Giữ ranh giới rõ ràng trong các mối quan hệ, kiểm soát cảm xúc, kết hôn muộn để giảm rủi ro."
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Cô Quả/Tuần-Triệt → tình duyên chậm."
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Gặp các sao dữ, Hóa Kỵ, Thiên Hình, hôn nhân ắt sẽ bất lợi, nên kết hôn muộn;"
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Tang-Hổ → nên kết hôn muộn."
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Khi gặp Tuần Triệt hoặc Tang Môn thì nên kết hôn muộn để đảm bảo bền vững."
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Là dấu hiệu kết hôn muộn, hoặc trước hôn nhân có sóng gió trong tình yêu, nếu không sẽ sinh ly … cũng là dấu hiệu trước hôn nhân đã có một lần lìa biệt, gặp lại nhau mới sống với nhau đến bạc đầu."
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Vũ Khúc đứng một mình ở hai cung Thìn hoặc Tuất, nên kết hôn muộn;"
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "nên kết hôn muộn, nữ mệnh còn là dấu hiệu làm vợ sau hay vợ sau."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "Hôn phối tài chính yếu, làm ăn không ổn, dễ trục trặc mâu thuẫn."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "Mức nhẹ hơn, chủ hao tán nên liên quan ly thân ly dị, nặng hơn nếu đi cùng Vũ Khúc hoặc Đào Hồng Kình Dương, Đà La Địa Không, Địa Kiếp thì xung đột nhanh."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "Kết hôn sớm khi bản lĩnh chưa vững + tác động sao Triệt + áp lực bên ngoài (kinh tế chưa ổn, tâm lý ham chơi, gia đình) → vợ chồng dễ xung đột, nguy cơ hai lần đò cao."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "Vì Thất Sát cứng và sắc nên hôn nhân đôi khi dễ tranh cãi/khắc khẩu."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "đặc trưng lớn nhất là KHẮC KHẨU (bất đồng, cãi vã, tranh luận) — tình cảm có thể tốt nhưng lời nói dễ va chạm;"
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "Cự Môn ở Tý, Ngọ, Hợi: Vợ chồng đẹp đôi, quý hiển nhưng hay bất hòa."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "Vợ thông minh nói nhiều nhưng sang không rõ, dễ bất đồng cãi vã."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "Dễ phát sinh thị phi, hiểu lầm, tranh cãi trong lời nói (cần lưu ý cách giao tiếp)."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "Cãi vã và nghi kị, mất tự do bị kiểm soát tra khảo."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "Ngũ hành Hỏa nên dễ xung đột cãi vã."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "“Liêm Trinh, Thiên Phủ” cùng đứng ở hai cung Thìn hoặc Tuất, kết cấu khá ổn định, phần nhiều chỉ là dấu hiệu bất hòa, nhưng không có “xung khắc, chia lìa” hay chia li."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "dễ xung đột cãi vã, chăm sóc gia đình mức trung bình."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "Hôn nhân dễ mâu thuẫn, vợ chồng không hợp tính, nói chuyện dễ thành cãi vã."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "Gặp Cự Môn Hóa Kỵ chiếu dễ phát sinh bất hòa."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "Cùng Vũ Khúc: Hay xảy ra bất hòa;"
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "Gặp sao xấu Hình - Kỵ hoặc Không - Kiếp → hôn nhân dễ xung đột khắc khẩu, nguy cơ rạn nứt nếu không nhường nhịn."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "Nếu Cự Môn Hóa Kỵ, vợ chồng hay tranh cãi ồn ào."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "Gặp Cự Môn dễ cãi vã."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng dễ cãi nhau",
+"cau": "Tính chất đổ vỡ khá nghiêm trọng, dù có Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm và sao tốt, cũng là dấu hiệu vợ chồng bất hòa … lại gặp Hỏa Tinh, Linh Tinh ở cùng cung, là họa lớn."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng hòa thuận",
+"cau": "Tình cảm vợ chồng thắm thiết, đến với nhau bằng tình nghĩa sâu nặng, khó bỏ nhau, khó ly thân ly dị — sao bảo chứng cho sự gắn kết."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng hòa thuận",
+"cau": "Cùng Thiên Đồng: Vợ chồng hòa thuận"
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng hòa thuận",
+"cau": "Hôn phối hiền lành, dễ thương, mềm mỏng, dễ hòa hợp, ít xung đột lớn;"
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng hòa thuận",
+"cau": "Cự Môn sáng, được Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm và có sao tốt, gặp Thái Dương sáng, thì vợ chồng hạnh phúc, sống đến bạc đầu, có thể trợ lực nhau."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng hòa thuận",
+"cau": "Người phối ngẫu thường tài năng giỏi giang, đóng vai trò quý nhân trong cuộc đời — vừa hỗ trợ vừa định hướng đường đi nước bước, hôn nhân thêm êm ấm."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng hòa thuận",
+"cau": "Đi cùng bộ Quang Quý (Ân Quang - Thiên Quý) → tình cảm vợ chồng đầm ấm sâu nặng trân trọng nhau."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng hòa thuận",
+"cau": "Có nhiều hạnh phúc gia đạo suốt kiếp."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng hòa thuận",
+"cau": "Lấy được người hiền lành thiện lương, gia đình nhẹ nhàng đầm ấm."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng hòa thuận",
+"cau": "Thái Âm đứng một mình ở hai cung Thìn hoặc Tuất, ở đối diện với Thái Dương, trong các tình huống thông thường đều là dấu hiệu sống với nhau đến bạc đầu, nhưng ở cung Tuất ưu hơn ở cung Thìn."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng hòa thuận",
+"cau": "Không nên gặp “sao lẻ” phụ tá, đây cũng là điểm tượng tái hôn … Gặp Văn Xương, Văn Khúc, là dấu hiệu hòa hợp và sống với nhau đến bạc đầu."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Có sao Phá Quân nam khắc thê, nữ khắc phu, lấy nữa cũng ly dị"
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Mức nhẹ hơn, chủ hao tán nên liên quan ly thân ly dị, nặng hơn nếu đi cùng Vũ Khúc hoặc Đào Hồng Kình Dương, Đà La Địa Không, Địa Kiếp thì xung đột nhanh."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Dễ hai lần hôn nhân hoặc tình cảm phức tạp."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "ly hôn không ra ly hôn, ly thân không ra ly thân."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Kết hôn sớm khi bản lĩnh chưa vững + tác động sao Triệt + áp lực bên ngoài (kinh tế chưa ổn, tâm lý ham chơi, gia đình) → vợ chồng dễ xung đột, nguy cơ hai lần đò cao."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Rất kỵ Hỏa Tinh, Đà La ở cùng cung, là dấu hiệu tái hôn … Trường hợp sao dữ nặng, Vũ Khúc Hóa Kỵ, chồng có bệnh kín, hoặc mắc bệnh phổi."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Mang ý nghĩa này bay vào cung Phu Thê thì biến thành hai lần nhân duyên."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Liêm Trinh, Tham Lang, Cự Môn, Thiên Cơ dễ bị ảnh hưởng bởi hoàn cảnh, khi gặp trục trặc lớn có khả năng dẫn đến ly thân/ly dị cao hơn."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Tổ hợp Cự Kỵ / Cự Đà / Cự Diêu dễ làm hôn nhân bất ổn, tăng nguy cơ ly thân/ly dị."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Cùng Liêm Trinh chia ha, thêm Kình Dương, Đà La, Linh Tinh, Hỏa Tinh khắc ba đời vợ"
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "có vợ đã dang dở một lần."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Nếu Liêm Trinh, Thiên Phủ hội \"sao lẻ\" phụ, tá, thì thường do đó mà vợ chồng ly dị."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Mà Liêm Trinh Hóa Kỵ, hoặc gặp Vũ Khúc Hóa Kỵ, còn gặp thêm các sao dữ, hình, Địa Không, Địa Kiếp, cũng là dấu hiệu vợ chồng ly dị."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "chia tay rồi quay lại, mắc kẹt trong vòng lặp cảm xúc."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Gặp các sao dữ, hình, Địa Không, Địa Kiếp, là dấu hiệu vợ chồng ly dị, hoặc vì sự cố sắc tình mà dẫn đến kiện tụng."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Hôn nhân đầu khó bền, dễ tan vỡ — phải qua một lần đò rồi mới tìm được hạnh phúc sau."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Tệ kỵ có Hỏa Tinh, Linh Tinh ở cùng cung, là dấu hiệu cô độc, không có tình duyên vợ chồng, hoặc là dấu hiệu ly dị."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Rất ngại cung đối diện là Liêm Trinh Hóa Kỵ, lại gặp các sao dữ, hư, hao, là dấu hiệu li hôn rồi tái hôn, kết hôn lần sau vẫn không mãn nguyện."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "nữ mệnh thường thường là dấu hiệu ly hôn rồi tái giá."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Hai sao tối, Hóa Kỵ, gặp sao dữ, thì hôn nhân không như ý, hoặc là dấu hiệu đổ vỡ tình cảm."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Gặp các sao như Văn Xương hay Văn Khúc, là dấu hiệu hai lần kết hôn."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Gặp sao dữ, là dấu hiệu hai lần kết hôn."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Vì lý do \"Vũ Khúc, Thất Sát\" ở cung đối diện là tối, nên Thiên Phủ ở cung Dậu không bằng ở cung Mão, hơi gặp sao dữ thì là dấu hiệu hai lần nhân duyên."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "nam mệnh là dấu hiệu vợ chồng sinh ly."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Cùng Kình Dương, Đà La, Linh Tinh, Hỏa Tinh, Địa Không, Địa Kiếp: Phải qua nhiều đời vợ."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Tính chất đổ vỡ khá nghiêm trọng, dù có Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm và sao tốt, cũng là dấu hiệu vợ chồng bất hòa … lại gặp Hỏa Tinh, Linh Tinh ở cùng cung, là họa lớn."
+},
+{
+"cung": "phu_the",
+"y": "lứa đôi bền lâu",
+"cau": "Ổn định và chung thủy nhưng mang yếu tố thực tế, tiếp xúc nhiều môi trường xã hội/công việc nên có cơ hội gặp gỡ so sánh → chung thủy có nhưng không mạnh bằng Thiên Lương/Thiên Tướng."
+},
+{
+"cung": "phu_the",
+"y": "lứa đôi bền lâu",
+"cau": "Bộ sao cực phẩm cho hôn nhân — vừa ổn định vừa bền vững."
+},
+{
+"cung": "phu_the",
+"y": "lứa đôi bền lâu",
+"cau": "Dù nam hay nữ, hôn phối chững chạc trưởng thành giàu tính truyền thống biết lo toan tổ ấm, hội tụ tương đối đủ công dung ngôn hạnh, sống chung thủy, cư xử hài hòa hai bên nội ngoại, hiếu thảo biết trước biết sau."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời giỏi giang, lo được việc",
+"cau": "Hôn phối có năng lực kiếm tiền, tài chính ổn định."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời giỏi giang, lo được việc",
+"cau": "Đối phương giỏi kiếm tiền nhưng thực dụng khô khan, siết tiền từng đồng — giàu mà cô đơn."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời giỏi giang, lo được việc",
+"cau": "Cùng Thái Âm: Được bà nội trợ tháo vát"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời giỏi giang, lo được việc",
+"cau": "Vợ giỏi quản lý tiền, tiết kiệm, phong thái không quá sang dù kinh tế khá."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời giỏi giang, lo được việc",
+"cau": "Chăm sóc gia đình, nội trợ quán xuyến tốt."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời giỏi giang, lo được việc",
+"cau": "Người biết quán xuyến, lo toan, có tư duy tài chính."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời giỏi giang, lo được việc",
+"cau": "Rất tốt về trí tuệ, học hành, quán xuyến gia đình, nuôi dạy con."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời giỏi giang, lo được việc",
+"cau": "Có chính tinh chủ tài/chủ phú như Vũ Khúc, Thiên Phủ, Thái Âm và đặc biệt phải ở trạng thái sáng (cho thấy chồng có năng lực kiếm tiền, biết tích lũy)."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời giỏi giang, lo được việc",
+"cau": "Người phối ngẫu thường tài năng giỏi giang, đóng vai trò quý nhân trong cuộc đời — vừa hỗ trợ vừa định hướng đường đi nước bước, hôn nhân thêm êm ấm."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời giỏi giang, lo được việc",
+"cau": "Người bạn đời giỏi giang, có năng lực, quán xuyến công việc tốt."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời giỏi giang, lo được việc",
+"cau": "Hôn phối giỏi kinh doanh/tài chính/đầu tư, khéo giao tiếp, không lười, thích tích lũy tài sản (nhất là bất động sản);"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời giỏi giang, lo được việc",
+"cau": "Do cung đối diện là \"Tử Vi, Thất Sát\", nên là dấu hiệu người bạn đời tinh tế, sắc xảo, có đức, có tài … gặp Thiên Tướng được “Tài Ấm giáp Ấn” (Thiên Tướng được sao tốt kẹp hai bên), là dấu hiệu vợ chồng trợ lực lẫn nhau;"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời giỏi giang, lo được việc",
+"cau": "Nếu Vũ Khúc Hóa Lộc, nam mệnh là dấu hiệu vợ có năng lực làm việc giỏi hơn chồng."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời giỏi giang, lo được việc",
+"cau": "Thái Dương ở cung Ngọ, là dấu hiệu người bạn đời giỏi giang, có trách nhiệm."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Có sao Thiên Lương: Thê nghi đại nhan sắc"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Thiên Diêu = đẹp ma mị hút mắt."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Nam cung Mệnh Phu Thê là Thái Âm, gặp Thiên Đồng hay có sao dữ ở cùng cung, đều là dấu hiệu lấy vợ xinh đẹp."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Có sao Thái Âm: sáng vợ chồng đều đẹp thêm Văn Xương, Văn Khúc càng đẹp không sợ Kình Dương, Đà La, Linh Tinh, Hỏa Tinh, Địa Không, Địa Kiếp"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Có Văn Xương, Văn Khúc ở cùng cung hay cùng chiếu tới, là dấu hiệu chồng nhờ vợ mà quý hiển, cũng là dấu hiệu vợ xinh đẹp, hiền tuệ."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Vợ thanh lịch dịu dàng sang trọng, nếu đẹp thì vừa có nhan sắc vừa tinh tế."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Ngoại hình ưa nhìn, nhẹ nhàng, khéo léo, biết kiếm tiền, kiểu thư sinh điềm đạm."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Vợ đẹp dịu dàng."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Vợ/chồng tương lai cực đẹp nhưng vì đẹp nên mình phải chủ động theo đuổi."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Cùng Thiên Lương: Hai vợ chồng cùng đẹp tốt"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Cự Môn ở Tý, Ngọ, Hợi: Vợ chồng đẹp đôi, quý hiển nhưng hay bất hòa."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Vợ đẹp sành điệu, sang nhưng thích hưởng thụ chi tiêu nhiều."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Vợ đẹp biết trang điểm thu hút, sang thiên ngoại hình."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Ngoại hình nổi bật, có sức hút, ăn nói ga-lăng chiều chuộng."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Người phối ngẫu thường có ngoại hình, sức hút;"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Cùng Thiên Cơ: Vợ có nhan sắc"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Có sao Thiên Tướng: Có vợ đẹp và hiển thục, đàn bà nên lấy chồng nhiều tuổi"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Cùng Thiên Cơ: Đẹp mà hiển"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Thiên Lương ở hai cung Tị hoặc Hợi, là dấu hiệu nam lấy được vợ đẹp;"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Nam mệnh là dấu hiệu lấy vợ đẹp;"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Cùng Thái Âm: Vợ đẹp"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Nam cung Mệnh Phu Thê gặp “Thiên Cơ, Thái Âm”, là dấu hiệu vợ xinh đẹp, giỏi nội trợ."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "(Thê cung có Thái Âm chỗ sáng gặp Văn Khúc trai vợ đẹp hiển sang, gái chồng quí hiển)."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời có ngoại hình",
+"cau": "Cùng Thái Âm: Có vợ đẹp"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời cứng cỏi, thích quyết",
+"cau": "Vợ mạnh mẽ độc lập, cá tính, không sang không hèn."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời cứng cỏi, thích quyết",
+"cau": "Thân = cá tính mạnh cứng rắn gan dạ ít nói nhưng nói có trọng lượng (ngôn tất hữu lực)."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời cứng cỏi, thích quyết",
+"cau": "Mạnh mẽ, tự tin, danh tiếng uy tín vị thế xã hội."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời cứng cỏi, thích quyết",
+"cau": "Thái Dương mang hình tượng nam tính, ở Phu Thê → người hôn phối mạnh mẽ, quyết đoán, đôi khi cứng rắn, ít nữ tính;"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời cứng cỏi, thích quyết",
+"cau": "Trụ cột, có chính kiến, dẫn dắt."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời cứng cỏi, thích quyết",
+"cau": "Chuyên quyền, ít bàn bạc, 'đã nói là phải làm'."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời cứng cỏi, thích quyết",
+"cau": "Hễ cung Phu Thê gặp “Vũ Khúc, Thất Sát”, cung Phúc Đức ắt sẽ là “Tử Vi, Phá Quân”, cho nên là dấu hiệu người bạn đời tính cách cứng rắn, thường thường khó hòa hợp."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời cứng cỏi, thích quyết",
+"cau": "Người vợ tính cách mạnh mẽ, thẳng thắn, gan dạ, quyết đoán, cá tính, nhanh nhẹn, độc lập."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời cứng cỏi, thích quyết",
+"cau": "Vợ mạnh mẽ bản lĩnh quyết đoán, cá tính cứng rắn."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời cứng cỏi, thích quyết",
+"cau": "Có sao Tử Vi: Hôn nhân muộn, vợ hay chồng là người tính cương nghị"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời cứng cỏi, thích quyết",
+"cau": "Phu Thê có Hóa Quyền → hôn phối mạnh mẽ dễ can thiệp điều hành."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời cứng cỏi, thích quyết",
+"cau": "Vợ hay lấn át quyền chồng, lợi dụng danh quyền chồng."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời cứng cỏi, thích quyết",
+"cau": "Thất Sát, Phá Quân, Tham Lang → cứng rắn."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời cứng cỏi, thích quyết",
+"cau": "Áp đặt rất mạnh."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời hiền, mềm mỏng",
+"cau": "Vợ hiền, trách nhiệm, thiên gia đình, sang kiểu truyền thống không phô trương."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời hiền, mềm mỏng",
+"cau": "Hóa Khoa, Hóa Lộc = dịu dàng tinh tế."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời hiền, mềm mỏng",
+"cau": "Có Văn Xương, Văn Khúc ở cùng cung hay cùng chiếu tới, là dấu hiệu chồng nhờ vợ mà quý hiển, cũng là dấu hiệu vợ xinh đẹp, hiền tuệ."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời hiền, mềm mỏng",
+"cau": "Vợ thanh lịch dịu dàng sang trọng, nếu đẹp thì vừa có nhan sắc vừa tinh tế."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời hiền, mềm mỏng",
+"cau": "Vợ đẹp dịu dàng."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời hiền, mềm mỏng",
+"cau": "Hôn phối hiền lành, dễ thương, mềm mỏng, dễ hòa hợp, ít xung đột lớn;"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời hiền, mềm mỏng",
+"cau": "Khi tham gia quyết định gia đình thì từ tốn, ôn hòa, khéo léo."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời hiền, mềm mỏng",
+"cau": "Hiền lành ôn hòa, sống tình cảm dễ gần, hay giúp người, vui vẻ nhẹ nhàng, nhưng không quá siêng, đôi khi dễ dành quan tâm cho người khác (do tốt bụng chứ không hẳn đào hoa)."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời hiền, mềm mỏng",
+"cau": "Người vợ hiền lành, thông minh, có nét trí thức, phong thái nhẹ nhàng thanh thoát biết suy nghĩ."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời hiền, mềm mỏng",
+"cau": "Hôn phối hiền lành, ôn hòa, có đạo đức, không cực đoan;"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời hiền, mềm mỏng",
+"cau": "Lấy được người hiền lành thiện lương, gia đình nhẹ nhàng đầm ấm."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời hiền, mềm mỏng",
+"cau": "Chồng hiền quá mềm quá thiếu bảo vệ."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời khá giả, có vị thế",
+"cau": "Hôn phối có năng lực kiếm tiền, tài chính ổn định."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời khá giả, có vị thế",
+"cau": "Đối phương giỏi kiếm tiền nhưng thực dụng khô khan, siết tiền từng đồng — giàu mà cô đơn."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời khá giả, có vị thế",
+"cau": "Mạnh mẽ, tự tin, danh tiếng uy tín vị thế xã hội."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời khá giả, có vị thế",
+"cau": "Nguyệt Văn Xương, Văn Khúc: Vợ học giỏi và giàu."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời khá giả, có vị thế",
+"cau": "Có Văn Xương, Văn Khúc ở cùng cung hay cùng chiếu tới, là dấu hiệu chồng nhờ vợ mà quý hiển, cũng là dấu hiệu vợ xinh đẹp, hiền tuệ."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời khá giả, có vị thế",
+"cau": "Kinh tế khá nhưng dễ khô khan."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời khá giả, có vị thế",
+"cau": "Vợ giỏi quản lý tiền, tiết kiệm, phong thái không quá sang dù kinh tế khá."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời khá giả, có vị thế",
+"cau": "Đồng-Lương → kinh tế khá/giàu."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời khá giả, có vị thế",
+"cau": "Cự Môn ở Tý, Ngọ, Hợi: Vợ chồng đẹp đôi, quý hiển nhưng hay bất hòa."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời khá giả, có vị thế",
+"cau": "Khí chất, vị thế, năng lực lãnh đạo, có uy."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời khá giả, có vị thế",
+"cau": "Công danh, tiền bạc, vị thế đi lên ('lên đời')."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời khá giả, có vị thế",
+"cau": "Báo hiệu người chồng vừa có tiền vừa có động lực làm ăn, càng về sau càng khá giả."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời khá giả, có vị thế",
+"cau": "Thái Âm ở cung Hợi, thông thường là dấu hiệu bạn đời giàu có … Thái Âm Hóa Kỵ ở cung Hợi, trái lại sẽ là dấu hiệu bạn đời có thể trợ giúp cho bản thân người có lá số về sự nghiệp, mà bản thân họ cũng có sự nghiệp riêng."
+},
+{
+"cung": "phu_the",
+"y": "hai người chênh tuổi",
+"cau": "Có sao Văn Xương vợ ít tuổi thông minh"
+},
+{
+"cung": "phu_the",
+"y": "hai người chênh tuổi",
+"cau": "tuổi tác chênh lệch nhau nhiều mới có thể trở thành vợ chồng … Đây cũng là đạo “tìm lành tránh dữ”."
+},
+{
+"cung": "phu_the",
+"y": "hai người chênh tuổi",
+"cau": "Cùng Tử Vi: Nên lấy vợ lấy chồng hơn tuổi"
+},
+{
+"cung": "phu_the",
+"y": "hai người chênh tuổi",
+"cau": "Cho nên nam mệnh nên lấy vợ nhỏ tuổi, nữ mệnh nên lấy chồng lớn tuổi, cũng là đạo \"tìm lành tránh dữ\""
+},
+{
+"cung": "phu_the",
+"y": "hai người chênh tuổi",
+"cau": "Vợ chồng nên chênh lệch tuổi tác, mới có thể sống với nhau đến bạc đầu."
+},
+{
+"cung": "phu_the",
+"y": "hai người chênh tuổi",
+"cau": "Có sao Thiên Cơ: Nên lấy vợ ít tuổi;"
+},
+{
+"cung": "phu_the",
+"y": "hai người chênh tuổi",
+"cau": "Có sao tiền bạc (Hóa Lộc, Lộc Tồn) Tồn nên lấy vợ ít tuổi và lấy vợ muộn;"
+},
+{
+"cung": "phu_the",
+"y": "hai người chênh tuổi",
+"cau": "Nam mệnh nên lấy vợ nhỏ tuổi (có thể nhỏ hơn 12 tuổi)."
+},
+{
+"cung": "phu_the",
+"y": "hai người chênh tuổi",
+"cau": "Cùng Thiên Lương: Nên lấy người hơn tuổi"
+},
+{
+"cung": "phu_the",
+"y": "hai người chênh tuổi",
+"cau": "Là dấu hiệu vợ chồng tuổi tác chênh lệch."
+},
+{
+"cung": "phu_the",
+"y": "hai người chênh tuổi",
+"cau": "“Thái Dương, Thiên Lương” gặp sao tốt, là dấu hiệu vợ chồng tuổi tác chênh lệch, hoặc là dấu hiệu vợ lớn hơn chồng, gặp Thiên Thọ, tuổi tác chênh lệch càng nhiều."
+},
+{
+"cung": "phu_the",
+"y": "lấy người ở xa, hoặc hay phải xa nhau",
+"cau": "Ở Phu Thê: Vợ chồng xa cách."
+},
+{
+"cung": "phu_the",
+"y": "lấy người ở xa, hoặc hay phải xa nhau",
+"cau": "Chuyện tình cảm/hôn nhân thường phát sinh ở nơi xa hoặc với người ở xa, dễ lập gia đình xa quê."
+},
+{
+"cung": "phu_the",
+"y": "lấy người ở xa, hoặc hay phải xa nhau",
+"cau": "Xa nhau rồi mới lấy nhau được."
+},
+{
+"cung": "phu_the",
+"y": "lấy người ở xa, hoặc hay phải xa nhau",
+"cau": "Hôn nhân dễ rơi vào thế yêu xa, lấy người khác quê, hoặc sau khi cưới hai vợ chồng phải đi xa làm ăn lập nghiệp, ít khi an vận vào một chỗ cố định."
+},
+{
+"cung": "phu_the",
+"y": "lấy người ở xa, hoặc hay phải xa nhau",
+"cau": "Dẫn tới kết hôn muộn, khó kiếm người yêu, cô đơn xa cách hoặc tranh chấp tiền bạc do tính tài chính chặt chẽ."
+},
+{
+"cung": "phu_the",
+"y": "lấy người ở xa, hoặc hay phải xa nhau",
+"cau": "Đường tình duyên không thuận: bị gia đình ngăn cản, yêu xa, vì học tập/công việc mà xa cách;"
+},
+{
+"cung": "phu_the",
+"y": "lấy người ở xa, hoặc hay phải xa nhau",
+"cau": "Bạn và người hôn phối khá ít quan tâm lẫn nhau, sống xa nhau một thời gian cũng ổn, thậm chí tạm ly thân không ảnh hưởng lớn (do cả Mệnh và Phu Thê không chính tinh nên sự quan tâm không nhiều)."
+},
+{
+"cung": "phu_the",
+"y": "lấy người ở xa, hoặc hay phải xa nhau",
+"cau": "Cảm giác xa cách cô đơn."
+},
+{
+"cung": "phu_the",
+"y": "lấy người ở xa, hoặc hay phải xa nhau",
+"cau": "Dấu hiệu dễ thấy nhất của việc lấy vợ/lấy chồng ở xa quê, xa nơi mình sinh sống."
+},
+{
+"cung": "phu_the",
+"y": "lấy người ở xa, hoặc hay phải xa nhau",
+"cau": "Nữ mệnh là dấu hiệu rời xa quê hương, lấy chồng theo chồng;"
+},
+{
+"cung": "phu_the",
+"y": "lấy người ở xa, hoặc hay phải xa nhau",
+"cau": "Mà Thái Dương Hóa Lộc, Hóa Quyền, hay Hóa Kỵ, mà không có Hỏa Tinh, Linh Tinh, đều là dấu hiệu kết hôn với người ngoại quốc (hay người ở phương xa)."
+},
+{
+"cung": "phu_the",
+"y": "lấy người ở xa, hoặc hay phải xa nhau",
+"cau": "hoặc Thái Dương Hóa Lộc thì Cự Môn Hóa Quyền, thường thường là dấu hiệu thành hôn với người ngoại quốc (hay người ở phương xa)."
+},
+{
+"cung": "phu_the",
+"y": "dễ có người thứ ba xen vào",
+"cau": "Đào hoa không điểm dừng, dễ có người thứ ba/đứt gánh giữa đường."
+},
+{
+"cung": "phu_the",
+"y": "dễ có người thứ ba xen vào",
+"cau": "Hội Liêm Trinh Hóa Lộc, Tham Lang Hóa Lộc, lại gặp các sao duyên tình, là dấu hiệu dễ có tình cảm bên ngoài;"
+},
+{
+"cung": "phu_the",
+"y": "dễ có người thứ ba xen vào",
+"cau": "Tình cảm phức tạp, rung động bên ngoài."
+},
+{
+"cung": "phu_the",
+"y": "dễ có người thứ ba xen vào",
+"cau": "Chỉ cần gặp thêm Đào Hoa, Hồng Loan, Thiên Diêu là dễ phát sinh tình cảm bên ngoài."
+},
+{
+"cung": "phu_the",
+"y": "dễ có người thứ ba xen vào",
+"cau": "Gặp Tả Phù, Hữu Bật có thể có người thứ ba."
+},
+{
+"cung": "tu_tuc",
+"y": "ít con",
+"cau": "Thiên Tướng gặp Vũ Khúc ở cùng cung hoặc chiếu tới, là đã là dấu hiệu ít con cái, nếu lại gặp sao dữ, Hóa Kỵ, sẽ là dấu hiệu xung khắc, chia lìa cô độc, nên xin con nuôi … Thiên Tướng gặp Văn Xương hay Văn Khúc Hóa Kỵ, thường thường là dấu hiệu con cái thấy hai mà chỉ còn một."
+},
+{
+"cung": "tu_tuc",
+"y": "ít con",
+"cau": "Vũ Khúc ở cung Tử Tức: Trong các tình hình thông thường đều là dấu hiệu ít con, lợi cho con gái mà bất lợi về con trai, cho nên phần nhiều sinh con gái trước."
+},
+{
+"cung": "tu_tuc",
+"y": "ít con",
+"cau": "Thất Sát ở cung Tử Tức, là dấu hiệu ít con cái;"
+},
+{
+"cung": "tu_tuc",
+"y": "ít con",
+"cau": "Có xu hướng ít con (~1-2 con, thấp hơn mức trung bình ~2 con của một cung Tử Tức bình thường)."
+},
+{
+"cung": "tu_tuc",
+"y": "ít con",
+"cau": "Giảm số lượng con."
+},
+{
+"cung": "tu_tuc",
+"y": "ít con",
+"cau": "Thất Sát cũng bất lợi vì hiếm con, vì con chết, con khó nuôi, muộn con, con bệnh tật, xa con."
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "Thiên Tướng gặp Thiên Phủ, nếu thuộc loại “kho phủ đẩy ắp”, thì Thiên Tướng dù không gặp sao tốt cũng là dấu hiệu có năm con."
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "Cung Tử Tức ưa Thiên Phủ bay đến, là dấu hiệu con cái hiếu thuận, thân thiết, đôn hậu, thành thực, mà còn có nhiều con."
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "“Vũ Khúc, Thiên Phủ” ở hai cung Tý hoặc Ngọ: là dấu hiệu có ba con trai."
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "C) Ở Tử Tức: Chỉ đông con."
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "Phá Quân ở hai cung Tí hoặc Ngọ, gặp “sao đôi” phụ tá, là dấu hiệu có ba con, nhưng tính cương, dễ có sự ngăn cách giữa hai đời."
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "\"Tử Vi, Tham Lang\" cùng đứng ở hai cung Mão hoặc Dậu, gặp sao đôi phụ, tá, là dấu hiệu có bảy con;"
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "Tử Vi, Thiên Phủ ở hai cung Dần hoặc Thân là dấu hiệu có năm con;"
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "Thiên Tướng ở cùng cung với Tử Vi hoặc cùng chiếu tới, là dấu hiệu có ba con."
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "gặp các sao duyên tình hoặc các sao trợ giúp đều là dấu hiệu tăng số con."
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "“Tử Vi, Phá Quân” ở cung Tử Tức, là dấu hiệu có ba con."
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "\"Tử Vi, Thất Sát\" cùng đứng ở hai cung Tị hoặc Hợi, là dấu hiệu có ba con."
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "Không có sao duyên tình mà gặp sao tốt thì là dấu hiệu có ba con trai."
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "Vũ Khúc Hóa Lộc, Hóa Quyền, Hóa Khoa, hoặc có các sao trợ giúp cùng chiếu tới, chỉ làm tăng số con cái, mà không cải thiện phẩm cách và địa vị của con cái."
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "Thất Sát gặp Tử Vi Hóa Quyền ở cùng cung, là dấu hiệu có ba con trai, nhưng tính cách rất cương;"
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "Tăng số lượng con."
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "Thiên Đồng ở hai cung Tị hoặc Hợi, là dấu hiệu sinh con gái trước, có ba con."
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "là dấu hiệu có bốn con;"
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "Thái Dương, Cự Môn cùng đứng ở hai cung Dần hoặc Thân, là dấu hiệu có ba con trở lên, là dấu hiệu có tài ăn nói và ngoại ngữ."
+},
+{
+"cung": "tu_tuc",
+"y": "có con muộn",
+"cau": "Thất Sát cũng bất lợi vì hiếm con, vì con chết, con khó nuôi, muộn con, con bệnh tật, xa con."
+},
+{
+"cung": "tu_tuc",
+"y": "có con muộn",
+"cau": "Muộn con."
+},
+{
+"cung": "tu_tuc",
+"y": "có con muộn",
+"cau": "Với Thất Sát thì khó nuôi con, nhất là thêm các sao xấu và hiếm muộn thì ít con, muộn con."
+},
+{
+"cung": "tu_tuc",
+"y": "có con muộn",
+"cau": "Cự Môn ở hai cung Tý hoặc Ngọ, thành cách “Thạch trung ẩn ngọc”: Thường thường muộn có con trai, hoặc có con muộn thì tốt hơn."
+},
+{
+"cung": "tu_tuc",
+"y": "con thông minh, học khá",
+"cau": "gặp tốt thì là dấu hiệu thông minh mẫn tiệp."
+},
+{
+"cung": "tu_tuc",
+"y": "con thông minh, học khá",
+"cau": "Con học hành tốt."
+},
+{
+"cung": "tu_tuc",
+"y": "con thông minh, học khá",
+"cau": "Nếu được Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm, hoặc gặp sao tốt, là dấu hiệu con cái thông minh nhưng có chủ kiến."
+},
+{
+"cung": "tu_tuc",
+"y": "con thông minh, học khá",
+"cau": "Nếu “Thái Dương, Thiên Lương” kèm sao tốt cùng chiếu tới, thì con cái thông minh quý hiển;"
+},
+{
+"cung": "tu_tuc",
+"y": "con thông minh, học khá",
+"cau": "Thái Âm sáng gặp các sao khoa văn, Văn Xương, Văn Khúc, là dấu hiệu con cái thông minh;"
+},
+{
+"cung": "tu_tuc",
+"y": "con thông minh, học khá",
+"cau": "Gặp Văn Xương, Văn Khúc, là dấu hiệu thông minh mẫn tiệp, cơ trí;"
+},
+{
+"cung": "tu_tuc",
+"y": "con thông minh, học khá",
+"cau": "Tử Vi ở hai cung Tý hoặc Ngọ, gặp Văn Xương, Văn Khúc, là dấu hiệu con cái thông minh phát đạt."
+},
+{
+"cung": "tu_tuc",
+"y": "con ngoan, gần gũi cha mẹ",
+"cau": "Quan hệ con cái hài hòa, dễ dựa nhau về sau."
+},
+{
+"cung": "tu_tuc",
+"y": "con ngoan, gần gũi cha mẹ",
+"cau": "Cung Tử Tức ưa Thiên Phủ bay đến, là dấu hiệu con cái hiếu thuận, thân thiết, đôn hậu, thành thực, mà còn có nhiều con."
+},
+{
+"cung": "tu_tuc",
+"y": "con ngoan, gần gũi cha mẹ",
+"cau": "Liêm Trinh Hóa Lộc ở cung Tử Tức: Biểu trưng cho tình cảm vui vẻ, nên có thể có con gái hiếu thảo."
+},
+{
+"cung": "tu_tuc",
+"y": "con cứng đầu, khó gần",
+"cau": "quan hệ cha mẹ - con cái có xung đột mức trung bình, khó ở chung lâu dài, dễ mỗi người một hướng."
+},
+{
+"cung": "tu_tuc",
+"y": "con cứng đầu, khó gần",
+"cau": "Con nóng tính khó hòa hợp với cha mẹ."
+},
+{
+"cung": "tu_tuc",
+"y": "con cứng đầu, khó gần",
+"cau": "gặp các sao duyên tình thì nhiều con gái … Dù được Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm, cũng là dấu hiệu quan hệ giữa hai đời bất hòa;"
+},
+{
+"cung": "tu_tuc",
+"y": "con cứng đầu, khó gần",
+"cau": "Gặp \"sao đôi\" phụ, tá, sẽ làm tăng số con, nhưng không quá sáu người … con cái cực kỳ cứng đầu."
+},
+{
+"cung": "tu_tuc",
+"y": "con cứng đầu, khó gần",
+"cau": "Ý nghĩa cơ bản là cha con bất hòa … Đặc biệt không nên gặp Liêm Trinh Hóa Kỵ, phần nhiều đến văn niên phải đưa đám ma của con trai"
+},
+{
+"cung": "tu_tuc",
+"y": "con ở xa, ít kề cận",
+"cau": "Hai bên vẫn ở chung được nhưng không quá gắn bó, mức độ tình cảm thiên về bình thường (tính cô độc, ít gắn kết)."
+},
+{
+"cung": "tu_tuc",
+"y": "con ở xa, ít kề cận",
+"cau": "Nếu Hỏa Tinh, Linh Tinh ở cùng cung với Thái Dương, sẽ là dấu hiệu con cái rời xa cha mẹ."
+},
+{
+"cung": "tu_tuc",
+"y": "con ở xa, ít kề cận",
+"cau": "quan hệ cha mẹ - con cái có xung đột mức trung bình, khó ở chung lâu dài, dễ mỗi người một hướng."
+},
+{
+"cung": "tu_tuc",
+"y": "con ở xa, ít kề cận",
+"cau": "Dễ có con gái, con học xa/nước ngoài."
+},
+{
+"cung": "tu_tuc",
+"y": "con ở xa, ít kề cận",
+"cau": "Hai đời cần phải xa cách mới có thể hóa giải."
+},
+{
+"cung": "tu_tuc",
+"y": "con ở xa, ít kề cận",
+"cau": "Nếu cung đối diện là Thiên Cơ Hóa Lộc: Phần nhiều con cái rời xa quê hương để phát triển."
+},
+{
+"cung": "tu_tuc",
+"y": "con ở xa, ít kề cận",
+"cau": "“Thái Dương, Thiên Lương” là nhóm sao “cô độc và xung khắc, chia lìa”, vì vậy thường là dấu hiệu xa cách con cái."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "Thiên Đồng ở cung Tử Tức, trong các tình hình thông thường đều là dấu hiệu con cái nhiều, nhưng sinh con gái đầu lòng thì tốt hơn."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "Vũ Khúc ở cung Tử Tức: Trong các tình hình thông thường đều là dấu hiệu ít con, lợi cho con gái mà bất lợi về con trai, cho nên phần nhiều sinh con gái trước."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "Thiên Lương gặp Thiên Đồng ở cùng cung hoặc chiếu tới: là dấu hiệu sinh con gái trước."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "nhưng là dấu hiệu sinh con gái trước."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "Con gái nhiều hơn."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "Điều vẫn nên sinh con gái độ lòng, nếu không con trai đầu lúc bé sẽ bị nhiều bệnh."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "Ở cung Ngọ sinh con gái trước, chỉ có một người con trai đưa tang."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "nếu Thái Dương ở cung hãm thì là dấu hiệu sinh con gái trước, có hai con trai."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "Thiên con gái."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "Dễ có con gái, con học xa/nước ngoài."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "“Thiên Đồng, Thái Âm” ở hai cung Tý hoặc Ngọ, trong các tình hình thông thường đều là dấu hiệu nhiều con gái, ít con trai, mà còn sinh con gái trước."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "“Thiên Đồng, Cự Môn” ở hai cung Sửu hoặc Mùi, là dấu hiệu có ba con, và cũng nên sinh con gái trước."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "gặp các sao duyên tình thì nhiều con gái … Dù được Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm, cũng là dấu hiệu quan hệ giữa hai đời bất hòa;"
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "Thiên về con gái."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "Bởi vì Tham Lang cùng chiếu tới, nên phần nhiều là dấu hiệu sinh con gái đầu lòng;"
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "Không gặp Địa Không, Địa Kiếp, thì là dấu hiệu sinh con gái trước."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "Thiên Đồng đứng một mình ở hai cung Mão hoặc Dậu, là dấu hiệu nhiều con gái, ít con trai."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con gái",
+"cau": "Thiên Đồng ở hai cung Tị hoặc Hợi, là dấu hiệu sinh con gái trước, có ba con."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con trai",
+"cau": "Con trai nhiều hơn."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con trai",
+"cau": "Thiên con trai."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con trai",
+"cau": "Dễ có con trai."
+},
+{
+"cung": "tu_tuc",
+"y": "nghiêng về con trai",
+"cau": "Thái Dương ở hai cung Tí hoặc Ngọ, đổi nhau với Thiên Lương, ở cung Ngọ là tốt … Ở cung Ngọ, người sinh vào ban ngày thì tốt hơn, là dấu hiệu ba trai, hai gái, sinh con trai đầu lòng thì tốt hơn."
+},
+{
+"cung": "tu_tuc",
+"y": "có con riêng, con nuôi hoặc con hai dòng",
+"cau": "Gặp Tả Phù, Hữu Bật tăng số con nhưng nếu xấu thì con hai dòng."
+},
+{
+"cung": "tu_tuc",
+"y": "có con riêng, con nuôi hoặc con hai dòng",
+"cau": "Dễ có con hai dòng (đi bước nữa hoặc người phối ngẫu mang con riêng về)."
+},
+{
+"cung": "tu_tuc",
+"y": "có con riêng, con nuôi hoặc con hai dòng",
+"cau": "Dễ có con hai dòng."
+},
+{
+"cung": "tu_tuc",
+"y": "có con riêng, con nuôi hoặc con hai dòng",
+"cau": "Có khả năng con 2 dòng."
+},
+{
+"cung": "tu_tuc",
+"y": "có con riêng, con nuôi hoặc con hai dòng",
+"cau": "Hỏa Tinh, Linh Tinh ở cùng cung chỉ là dấu hiệu có con dòng thứ, có con nuôi, hoặc con cái chia lìa với gia đình."
+},
+{
+"cung": "tu_tuc",
+"y": "có con riêng, con nuôi hoặc con hai dòng",
+"cau": "Tử Vi ở cung Tử Tức, có bốn sao dữ (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) và Địa Không, Địa Kiếp cùng chiếu, là dấu hiệu nhận con nuôi trước, sau đó mới có con trai."
+},
+{
+"cung": "tu_tuc",
+"y": "có con riêng, con nuôi hoặc con hai dòng",
+"cau": "Gặp sao dữ, lại gặp thêm các sao duyên tình, Tả Phụ, Hữu Bật, là dấu hiệu con trai của cô làm người thừa tự, tức bản thân người có lá số không có con trai, nhận con của chị em gái làm con nuôi."
+},
+{
+"cung": "tu_tuc",
+"y": "có con riêng, con nuôi hoặc con hai dòng",
+"cau": "Có các sao duyên tình ở cùng cung, sao dữ nặng, lại gặp “sao lẻ” Tả Phụ, Hữu Bật, là dấu hiệu không có con trai, nhận con của chị em gái làm con nuôi."
+},
+{
+"cung": "tu_tuc",
+"y": "có con riêng, con nuôi hoặc con hai dòng",
+"cau": "Nếu gặp “sao lẻ” phụ, tá, sẽ là dấu hiệu nhận con nuôi;"
+},
+{
+"cung": "tu_tuc",
+"y": "con sau này có tiếng, có nghề",
+"cau": "Thiên Khôi, Thiên Việt đơn thủ, chủ hữu quý tử."
+},
+{
+"cung": "tu_tuc",
+"y": "con sau này có tiếng, có nghề",
+"cau": "cũng là dấu hiệu con cái có thể tay trắng làm nên sự nghiệp."
+},
+{
+"cung": "tu_tuc",
+"y": "con sau này có tiếng, có nghề",
+"cau": "Tử Vi, Thất Sát cùng đứng ở hai cung Tị hoặc Hợi, ở cùng cung với Lộc Tồn, Thiên Mã, hoặc được Lộc Tồn, Thiên Mã cùng chiếu tới, là dấu hiệu con cái có thể sáng lập sự nghiệp ở phương xa, còn là dấu hiệu bản thân người có lá số có con cái ở nhiều nơi."
+},
+{
+"cung": "tu_tuc",
+"y": "con sau này có tiếng, có nghề",
+"cau": "Thiên Đồng Hóa Lộc, là dấu hiệu con cái tay trắng có thể tạo dựng sự nghiệp."
+},
+{
+"cung": "quan_loc",
+"y": "hợp kinh doanh, buôn bán, tiền bạc",
+"cau": "Vũ Khúc là sao tiền tài, lúc ở cung Quan Lộc sẽ có lợi cho công việc liên quan đến kinh tế tài chính, hoặc quan thuế."
+},
+{
+"cung": "quan_loc",
+"y": "hợp kinh doanh, buôn bán, tiền bạc",
+"cau": "“Vũ Khúc, Thiên Tướng” được “Tài Ấm giáp Ấn” (Thiên Tướng được sao tốt kẹp hai bên), rất thích hợp làm việc hưởng lương ở bộ môn kinh tế tài chính"
+},
+{
+"cung": "quan_loc",
+"y": "hợp kinh doanh, buôn bán, tiền bạc",
+"cau": "Tử Vi, Thiên Tướng ở cung Quan Lộc, được Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm, thích hợp làm những nghề nghiệp liên quan đến kinh tế tài chính."
+},
+{
+"cung": "quan_loc",
+"y": "hợp kinh doanh, buôn bán, tiền bạc",
+"cau": "\"Liêm Trinh, Thiên Tướng\" gặp sao tiền bạc (Hóa Lộc, Lộc Tồn) (Vũ Khúc Hóa Lộc là thượng cách, Lộc Tồn Hóa Lộc là kế đó), hoặc gặp Thiên Phủ Hóa Khoa, thích hợp công việc quản lý tài chính."
+},
+{
+"cung": "quan_loc",
+"y": "hợp kinh doanh, buôn bán, tiền bạc",
+"cau": "Thông thường, Thái Âm được Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm là dấu hiệu phú, hoặc nghề nghiệp có liên quan với tài chính, tiền tệ, ngân hàng;"
+},
+{
+"cung": "quan_loc",
+"y": "hợp kinh doanh, buôn bán, tiền bạc",
+"cau": "Nhưng trường hợp gặp Vũ Khúc, lại gặp Lộc Tồn hoặc Hóa Khoa, và gặp Thiên Tướng cũng không có sao dữ, mới là dấu hiệu có thể kinh doanh ở lĩnh vực kinh tế tài chính, tiền tệ, ngân hàng."
+},
+{
+"cung": "quan_loc",
+"y": "hợp kinh doanh, buôn bán, tiền bạc",
+"cau": "Chỉ trong tình hình \"Lộc Trùng Điệp\" mới là dấu hiệu hoạt động trong giới kinh tế tài chính có thể phát triển lớn."
+},
+{
+"cung": "quan_loc",
+"y": "hợp kinh doanh, buôn bán, tiền bạc",
+"cau": "Kinh doanh buôn bán hay làm việc trong chính giới, đều là dấu hiệu danh lợi có đủ."
+},
+{
+"cung": "quan_loc",
+"y": "hợp kinh doanh, buôn bán, tiền bạc",
+"cau": "Lộc Tồn, Thiên Mã thì nên kinh doanh buôn bán;"
+},
+{
+"cung": "quan_loc",
+"y": "hợp kinh doanh, buôn bán, tiền bạc",
+"cau": "Nữ hợp lĩnh vực ổn định hơn (công chức, giáo dục, tài chính ngân hàng, kế toán) theo hướng chắc chắn."
+},
+{
+"cung": "quan_loc",
+"y": "hợp kinh doanh, buôn bán, tiền bạc",
+"cau": "Liêm Trinh ở hai cung Dần hoặc Thân, ở cung Quan Lộc, ở đối diện với Tham Lang, thích hợp tự kinh doanh buôn bán;"
+},
+{
+"cung": "quan_loc",
+"y": "hợp kinh doanh, buôn bán, tiền bạc",
+"cau": "Hoặc gặp Liêm Trinh Hóa Lộc, Tham Lang Hóa Lộc, hay Vũ Khúc Hóa Lộc, là dấu hiệu chức vụ nắm quyền tài chính, làm việc trong chính giới cũng là quan thuế."
+},
+{
+"cung": "quan_loc",
+"y": "hợp kinh doanh, buôn bán, tiền bạc",
+"cau": "Ở Quan, Hóa Lộc có ý nghĩa như nghề nghiệp tài chính và kinh tế."
+},
+{
+"cung": "quan_loc",
+"y": "hợp việc quân đội, công an, kỷ luật cao",
+"cau": "Thì tính chất kim thuộc chuyển thành công cụ bén nhọn, thích hợp với những nghề nghiệp dùng công cụ bén nhọn để kiếm tiền, như quân nhân, cảnh sát, bác sĩ ngoại khoa, nha sĩ"
+},
+{
+"cung": "quan_loc",
+"y": "hợp việc quân đội, công an, kỷ luật cao",
+"cau": "Cổ nhân luận Liêm Trinh ở cung Quan Lộc, sáng thì võ nghiệp hiển hách."
+},
+{
+"cung": "quan_loc",
+"y": "hợp việc quân đội, công an, kỷ luật cao",
+"cau": "Có sao Liêm Trinh sáng thì võ chức Quyền Quý lâu bền"
+},
+{
+"cung": "quan_loc",
+"y": "hợp việc quân đội, công an, kỷ luật cao",
+"cau": "Gặp Kình Dương: Cổ nhân cho rằng chỉ thích hợp với võ nghiệp, ở thời hiện đại thường là chuyên viên khoa học kỹ thuật."
+},
+{
+"cung": "quan_loc",
+"y": "hợp việc quân đội, công an, kỷ luật cao",
+"cau": "Có sao Cự Môn sáng võ chức Quyền Quý, văn chức không lâu bền"
+},
+{
+"cung": "quan_loc",
+"y": "hợp việc quân đội, công an, kỷ luật cao",
+"cau": "Nam hợp công an, quân đội, lực lượng vũ trang, kỹ thuật, xây dựng, vận tải, cơ khí, công nghệ (cần quyết đoán, xử lý nhanh)."
+},
+{
+"cung": "quan_loc",
+"y": "hợp việc quân đội, công an, kỷ luật cao",
+"cau": "\"Liêm Trinh, Thất Sát\" ở hai cung Sửu hoặc Mùi, thích hợp với võ nghiệp, gia nhập quân đội hay cảnh sát hoặc làm việc trong tổ chức \"hình pháp, kỷ luật\" đều được … Nếu chính cung đó có sát tỉnh, thì nên theo ngành sản xuất."
+},
+{
+"cung": "quan_loc",
+"y": "hợp việc quân đội, công an, kỷ luật cao",
+"cau": "Vũ Khúc, Thất Sát ở cùng cung: Hiển đạt võ nghiệp, nhưng thất thường và thăng trầm, thường trấn nhậm ở xa (ảnh hưởng của Vũ Khúc)."
+},
+{
+"cung": "quan_loc",
+"y": "hợp việc quân đội, công an, kỷ luật cao",
+"cau": "Gặp Thất Sát hiển đạt về võ chức, tại cung Quan Lộc có uy quyền"
+},
+{
+"cung": "quan_loc",
+"y": "hợp việc quân đội, công an, kỷ luật cao",
+"cau": "Đóng ở Quan, Thất Sát thường là quân nhân."
+},
+{
+"cung": "quan_loc",
+"y": "hợp việc quân đội, công an, kỷ luật cao",
+"cau": "Có sao Vũ Khúc sáng ở cùng cung lại có Tả Phù, Hữu Bật, Văn Xương, Văn Khúc ở võ chức dễ làm lớn, được thêm Hóa Khoa, Hóa Quyền, Hóa Lộc còn giàu sang"
+},
+{
+"cung": "quan_loc",
+"y": "hợp nghề kỹ thuật, khéo tay",
+"cau": "Gặp Kình Dương: Cổ nhân cho rằng chỉ thích hợp với võ nghiệp, ở thời hiện đại thường là chuyên viên khoa học kỹ thuật."
+},
+{
+"cung": "quan_loc",
+"y": "hợp nghề kỹ thuật, khéo tay",
+"cau": "Nam hợp công an, quân đội, lực lượng vũ trang, kỹ thuật, xây dựng, vận tải, cơ khí, công nghệ (cần quyết đoán, xử lý nhanh)."
+},
+{
+"cung": "quan_loc",
+"y": "hợp nghề kỹ thuật, khéo tay",
+"cau": "Vì vậy nên chú ý sản phẩm mới, kỹ thuật mới, hoặc làm những nghề nghiệp có tính mạo hiểm."
+},
+{
+"cung": "quan_loc",
+"y": "hợp nghề kỹ thuật, khéo tay",
+"cau": "có sát tỉnh, thì chỉ thích hợp ngành công nghệ."
+},
+{
+"cung": "quan_loc",
+"y": "hợp nghề kỹ thuật, khéo tay",
+"cau": "nếu không có sao tiền bạc (Hóa Lộc, Lộc Tồn) mà gặp sao dữ, chỉ thích hợp về công nghệ."
+},
+{
+"cung": "quan_loc",
+"y": "hợp việc chữ nghĩa, dạy học, truyền thông",
+"cau": "Nếu Thái Dương ở cùng cung với Văn Xương, Văn Khúc, tính chất “quý” sẽ nhẹ hơn, chỉ là dấu hiệu sự nghiệp có liên quan với văn nghệ, nghệ thuật biểu diễn"
+},
+{
+"cung": "quan_loc",
+"y": "hợp việc chữ nghĩa, dạy học, truyền thông",
+"cau": "Ví dụ như Thái Dương gặp Cự Môn Hóa Kỵ, là dấu hiệu nên “dùng tài ăn nói để kiếm tiền”, vì vậy nên làm công việc dạy học hoặc luật sư"
+},
+{
+"cung": "quan_loc",
+"y": "hợp việc chữ nghĩa, dạy học, truyền thông",
+"cau": "Nữ hợp lĩnh vực ổn định hơn (công chức, giáo dục, tài chính ngân hàng, kế toán) theo hướng chắc chắn."
+},
+{
+"cung": "quan_loc",
+"y": "hợp việc chữ nghĩa, dạy học, truyền thông",
+"cau": "Nghề nghiệp \"dùng tài ăn nói để kiếm tiền\" là luật sư, nhà ngoại giao, chính khách, giáo sư, nhà truyền giáo, nhà thuật số, nhân viên bán hàng, chào hàng, v.v … đều lấy trường hợp Cự Môn Hóa Lộc là quý, Hóa Quyền cũng được;"
+},
+{
+"cung": "quan_loc",
+"y": "hợp việc chữ nghĩa, dạy học, truyền thông",
+"cau": "cách cục hơi yếu thì dạy học, bán hàng, chào hàng"
+},
+{
+"cung": "quan_loc",
+"y": "hợp làm việc công, tổ chức lớn",
+"cau": "Kinh doanh buôn bán hay làm việc trong chính giới, đều là dấu hiệu danh lợi có đủ."
+},
+{
+"cung": "quan_loc",
+"y": "hợp làm việc công, tổ chức lớn",
+"cau": "Thiên Vũ lợi làm việc trong chính giới;"
+},
+{
+"cung": "quan_loc",
+"y": "hợp làm việc công, tổ chức lớn",
+"cau": "Có thể làm việc trong chính giới, nhưng cần phải có học lực khá mới được thăng tiến đến chức vị cao, nếu không chỉ có hư danh, lên đến một giới hạn nào đó thì không tiến bộ nữa, khiến người có lá số cảm thấy mình có tài mà không gặp thời."
+},
+{
+"cung": "quan_loc",
+"y": "hợp làm việc công, tổ chức lớn",
+"cau": "Nữ hợp lĩnh vực ổn định hơn (công chức, giáo dục, tài chính ngân hàng, kế toán) theo hướng chắc chắn."
+},
+{
+"cung": "quan_loc",
+"y": "hợp làm việc công, tổ chức lớn",
+"cau": "Hoặc gặp Liêm Trinh Hóa Lộc, Tham Lang Hóa Lộc, hay Vũ Khúc Hóa Lộc, là dấu hiệu chức vụ nắm quyền tài chính, làm việc trong chính giới cũng là quan thuế."
+},
+{
+"cung": "quan_loc",
+"y": "hợp làm việc công, tổ chức lớn",
+"cau": "“Thiên Đồng, Thiên Lương” cùng đứng ở hai cung Dần hoặc Thân, chỉ thích hợp làm công chức."
+},
+{
+"cung": "quan_loc",
+"y": "hợp làm việc công, tổ chức lớn",
+"cau": "Tử Vi được “Trăm Quan Đứng Chầu”, lại không có sao dữ, có thể làm việc trong chính giới, ắt sẽ có thể thăng tiến cao;"
+},
+{
+"cung": "quan_loc",
+"y": "hợp làm việc công, tổ chức lớn",
+"cau": "Tử Vi Hóa Khoa ở cung Quan Lộc là dấu hiệu danh lớn hơn lợi, cho nên thích hợp với nghề tự do hoặc chuyên nghiệp, cũng có thể làm việc trong chính giới, nhưng e rằng chỉ quý mà không phú."
+},
+{
+"cung": "quan_loc",
+"y": "hợp làm việc công, tổ chức lớn",
+"cau": "Tử Vi Hóa Khoa mà có Lộc Tồn ở cùng cung hoặc chiếu tới, là dấu hiệu danh lợi song thu, thích hợp làm việc trong chính giới hoặc chủ trì công ty lớn"
+},
+{
+"cung": "quan_loc",
+"y": "dễ lên vị trí quản lý",
+"cau": "Bộ trợ tinh then chốt giúp tăng năng lực và khả năng quản lý công việc;"
+},
+{
+"cung": "quan_loc",
+"y": "dễ lên vị trí quản lý",
+"cau": "\"Liêm Trinh, Thiên Tướng\" gặp sao tiền bạc (Hóa Lộc, Lộc Tồn) (Vũ Khúc Hóa Lộc là thượng cách, Lộc Tồn Hóa Lộc là kế đó), hoặc gặp Thiên Phủ Hóa Khoa, thích hợp công việc quản lý tài chính."
+},
+{
+"cung": "quan_loc",
+"y": "dễ lên vị trí quản lý",
+"cau": "(Quan Lộc Thái Dương chỗ sáng gặp Văn Xương chức vị đến nhất phẩm)."
+},
+{
+"cung": "quan_loc",
+"y": "dễ lên vị trí quản lý",
+"cau": "Nếu chỗ sáng, tùy theo mức độ cao thấp và tùy sự gặp Thái Âm cùng các sao tốt khác, người có Thái Dương sáng sẽ có: Uy quyền, địa vị lớn trong xã hội (quý)."
+},
+{
+"cung": "quan_loc",
+"y": "dễ lên vị trí quản lý",
+"cau": "Công danh tốt, quản lý/làm chủ."
+},
+{
+"cung": "quan_loc",
+"y": "dễ lên vị trí quản lý",
+"cau": "Có sao Tử Vi sáng gặp Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt chức vị đến phong hầu bá"
+},
+{
+"cung": "quan_loc",
+"y": "dễ lên vị trí quản lý",
+"cau": "Cũng ưa gặp Thái Âm Hóa Lộc, có thể làm công tác tài vụ chuyên nghiệp, có tính chất như giám đốc, quản lý."
+},
+{
+"cung": "quan_loc",
+"y": "dễ lên vị trí quản lý",
+"cau": "Nhưng Thất Sát thì giỏi quản lý, còn Phá Quân thì giỏi sáng lập cái mới."
+},
+{
+"cung": "quan_loc",
+"y": "dễ lên vị trí quản lý",
+"cau": "Thất Sát ở cung Quan Lộc là dấu hiệu năng lực quản lý tốt, nhất là trường hợp \"Tử Vi, Thất Sát\" ở cùng cung."
+},
+{
+"cung": "quan_loc",
+"y": "dễ lên vị trí quản lý",
+"cau": "Do ở đối diện với Thiên Lương, nên còn có ý vị kế hoạch, giám sát, quản lý."
+},
+{
+"cung": "quan_loc",
+"y": "dễ lên vị trí quản lý",
+"cau": "Gặp Thiên Khôi, Thiên Việt Tả Phù, Hữu Bật thì thành công lớn hơn, lên quản lý lãnh đạo tầm trung."
+},
+{
+"cung": "quan_loc",
+"y": "dễ lên vị trí quản lý",
+"cau": "Tử Vi, Thất Sát rất ưa Tử Vi Hóa Khoa, có thể làm mạnh thêm năng lực quản lý, lãnh đạo."
+},
+{
+"cung": "quan_loc",
+"y": "dễ lên vị trí quản lý",
+"cau": "Thiên Cơ Hóa Khoa: Thì thích hợp về công tác kế hoạch, quản lý, thiết kế, v.v … những nghề nghiệp có danh dự."
+},
+{
+"cung": "quan_loc",
+"y": "dễ lên vị trí quản lý",
+"cau": "Gặp Thất Sát hiển đạt về võ chức, tại cung Quan Lộc có uy quyền"
+},
+{
+"cung": "quan_loc",
+"y": "hay đổi việc, đổi hướng",
+"cau": "Hễ cung Quan Lộc là Thiên Cơ đứng ở đó, thì lại thích hợp với những nghề nghiệp có tính chất không ổn định."
+},
+{
+"cung": "quan_loc",
+"y": "hay đổi việc, đổi hướng",
+"cau": "Thiên Cơ ở cung Quan Lộc, là dấu hiệu sự nghiệp một đời nhiều biến động, không ổn định."
+},
+{
+"cung": "quan_loc",
+"y": "hay đổi việc, đổi hướng",
+"cau": "Bất kể gặp sao tốt hay sao dữ, đều là dấu hiệu có biến động thay đổi nghiêm trọng về nghề nghiệp."
+},
+{
+"cung": "quan_loc",
+"y": "hay đổi việc, đổi hướng",
+"cau": "Vũ Khúc, Thất Sát ở cùng cung: Hiển đạt võ nghiệp, nhưng thất thường và thăng trầm, thường trấn nhậm ở xa (ảnh hưởng của Vũ Khúc)."
+},
+{
+"cung": "quan_loc",
+"y": "hay đổi việc, đổi hướng",
+"cau": "Mà Thiên Đồng Hóa Kỵ, là dấu hiệu không ổn định, thường phải rời xa quê hương mới có thể tay trắng sáng lập sự nghiệp"
+},
+{
+"cung": "quan_loc",
+"y": "hay đổi việc, đổi hướng",
+"cau": "Mà Tham Lang Hóa Kỵ, cuộc đời ắt sẽ có một lần thay đổi nghề nghiệp quan trọng."
+},
+{
+"cung": "quan_loc",
+"y": "công việc ổn định",
+"cau": "Công danh chỉ ổn định không bứt phá."
+},
+{
+"cung": "quan_loc",
+"y": "công việc ổn định",
+"cau": "Nữ hợp lĩnh vực ổn định hơn (công chức, giáo dục, tài chính ngân hàng, kế toán) theo hướng chắc chắn."
+},
+{
+"cung": "quan_loc",
+"y": "phải tự gây dựng, đi lên bằng sức mình",
+"cau": "“Tử Vi, Phá Quân” ở cung Quan Lộc mà có sao dữ ở cùng cung, là dấu hiệu vất vả thân xác;"
+},
+{
+"cung": "quan_loc",
+"y": "phải tự gây dựng, đi lên bằng sức mình",
+"cau": "Thiên Cơ, Cự Môn ở cung Quan Lộc: Dù có cơ nghiệp cha ông cũng sẽ phá tán, rồi mới tự lập sự nghiệp."
+},
+{
+"cung": "quan_loc",
+"y": "phải tự gây dựng, đi lên bằng sức mình",
+"cau": "Thất Sát ở cung Quan Lộc (Quan Lộc) còn là dấu hiệu vất vả, phàm việc gì cũng phải đích thân ra tay, dù có nhiều người dưới quyền nhưng vẫn khó an nhàn."
+},
+{
+"cung": "quan_loc",
+"y": "phải tự gây dựng, đi lên bằng sức mình",
+"cau": "Thiên Đồng ở cung Quan Lộc, là dấu hiệu tay trắng làm nên;"
+},
+{
+"cung": "quan_loc",
+"y": "phải tự gây dựng, đi lên bằng sức mình",
+"cau": "Nếu Vũ Khúc Hóa Lộc và Tham Lang Hóa Quyền cùng chiếu tới, chỉ cần không gặp Văn Khúc Hóa Kỵ, thì nên một mình sáng lập sự nghiệp."
+},
+{
+"cung": "quan_loc",
+"y": "phải tự gây dựng, đi lên bằng sức mình",
+"cau": "Mà Phá Quân Hóa Lộc, giỏi khai sáng mà không giỏi thủ thành, chủ ý nhiều mà không ưa vụ thực."
+},
+{
+"cung": "quan_loc",
+"y": "phải tự gây dựng, đi lên bằng sức mình",
+"cau": "Nếu Tử Vi, Thiên Phủ ở cung Quan Lộc mà Tử Vi Hóa Khoa, là dấu hiệu tay trắng sáng lập sự nghiệp;"
+},
+{
+"cung": "quan_loc",
+"y": "phải tự gây dựng, đi lên bằng sức mình",
+"cau": "Mà Thiên Đồng Hóa Kỵ, là dấu hiệu không ổn định, thường phải rời xa quê hương mới có thể tay trắng sáng lập sự nghiệp"
+},
+{
+"cung": "quan_loc",
+"y": "phải tự gây dựng, đi lên bằng sức mình",
+"cau": "“Tử Vi, Phá Quân” ở hai cung Sửu hoặc Mùi, ở cung Quan Lộc, có thể phát huy “sức khai sáng” rất tốt."
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Cự Môn ở đối diện với Thiên Đồng, là dấu hiệu tay trắng sáng lập sự nghiệp, thích hợp với công việc mang tính chuyên nghiệp, có thể thành giàu có."
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Có sao Cự Môn tay trắng làm giàu rồi vì thường cao ngạo không tính toán kỹ càng mà hoang phí"
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Thiên Đồng ở cung Tài Bạch, là dấu hiệu tay trắng làm nên."
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Có sao Thiên Đồng tay trắng gây cơ đổ, phát đạt muộn"
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Thiên Lương ở hai cung Tị hoặc Hợi, đổi nhau với Thiên Đồng, là dấu hiệu tay trắng làm nên."
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Tiền đến từ năng lực và công sức cá nhân, kiểu chậm nhưng chắc, làm bao nhiêu hưởng bấy nhiêu, ít chọn đầu tư mạo hiểm."
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Có điều, lúc trẻ ắt phải gian khổ;"
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Thái Âm tối, thì kiếm tiền một cách gian nan;"
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "ở cung Dậu là sáng, nên ưu hơn ở cung Mão là tối, nhưng cả hai trường hợp đều là dấu hiệu tay trắng làm nên … lúc kiếm tiền thường quá lý tưởng, vì vậy cũng lúc cảm thấy mất mát."
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Cùng Thiên Cơ tay trắng làm giàu"
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Có sao Thiên Cơ lao tâm phí lực tính toán mới sinh tài"
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Gặp Hỏa Tinh tam thập niên hậu hoạnh phát, trước ba mươi tuổi vất vả"
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Cùng Liêm Trinh vất vả mới kiếm được"
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "ở cung Tỵ thì rất gian khổ, bôn ba tứ xứ."
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Thiên Cơ sáng ở hai cung Tý hoặc Ngọ, ắt sẽ ở đối diện với Cự Môn, vì vậy là dấu hiệu phải lao tâm tổn thần, nói năng vất vả để kiếm tiền."
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Thiên Đồng bạch thủ sinh tài, vãn phát."
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Cùng Thiên Đồng, Bạch Thủ sinh tài"
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Thiên Cơ lao tâm phí lực, sinh tài."
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "\"Vũ Khúc, Thất Sát\" cùng đứng ở hai cung Mão hoặc Dậu, là dấu hiệu tay trắng làm nên;"
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Cùng Thất Sát tay trắng làm nên"
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Cùng Thiên Cơ lao tâm khổ tứ mà tiền bạc chẳng có bao nhiêu hay biến đổi"
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Nếu Thiên Đồng Hóa Kỵ, thì phải lao tâm lao lực để kiếm tiền;"
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Cùng Phá Quân trước khó sau dễ;"
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Hội Thiên Đồng Hóa Lộc cũng là dấu hiệu tay trắng làm nên;"
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "Sợ Điếu Khách (Thiên Phủ vốn biết hưởng thụ, gặp thêm Điếu Khách dễ sa đỏ đen, hao tài)."
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "gặp Kình Dương, Đà La, Linh Tinh, Hỏa Tinh vốn phá sản"
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "Hao tán tiền bạc, Hóa Kỵ ở Tài vị như Đại Tiểu Hao."
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "Địa Không, Địa Kiếp về cơ bản là tiền bạc bất lợi, là dấu hiệu đột nhiên xảy ra trắc trở, rất ghét gặp Vũ Khúc Hóa Kỵ, Tham Lang Hóa Kỵ, Thiên Cơ Hóa Kỵ, Thái Âm Hóa Kỵ, là dấu hiệu phá tán, thất bại rất lớn."
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "Nếu Thiên Phủ thành \"kho trống\" ở hai cung Tị hoặc Hợi, sẽ là dấu hiệu nguồn tiền tài trở sụt thất thường với biên độ rất lớn … Thiên Phủ ở hai cung Tị hoặc Hợi, rất kỵ là \"kho lộ\", là dấu hiệu hơi có phát triển liền bị người ta dòm ngó."
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "Thiên Phủ có sao dữ ở cùng cung thì là dấu hiệu phá tán, thất bại."
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "hơi gặp sao dữ thì hao tài, phá tán."
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "Vũ Khúc Hóa Kỵ là dấu hiệu xoay chuyển tiền bạc khó khăn, thất nghiệp, phá sản;"
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "Ở các cung khác: làm ăn chật vật, thất thường."
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "Trường hợp có Địa Không, Địa Kiếp ở cùng cung, là dấu hiệu phá tán, thất bại."
+},
+{
+"cung": "tai_bach",
+"y": "giữ được tiền, tích lũy dần",
+"cau": "\"Liêm Trinh, Thất Sát\" ở cung Tài Bạch, giỏi tích lũy tiền mà không giỏi kiếm tiền;"
+},
+{
+"cung": "tai_bach",
+"y": "giữ được tiền, tích lũy dần",
+"cau": "Các cục \"Hỏa Tham\", \"Linh Tham\" nếu có Đà La cùng chiếu tới, mức độ phát đột ngột sẽ giảm bớt, nhưng năng lực tích lũy sẽ tăng lên, vì vậy có thể giảm bớt ý vị bạo phát bạo bại, hoạnh phát hoạnh phá."
+},
+{
+"cung": "tai_bach",
+"y": "giữ được tiền, tích lũy dần",
+"cau": "Cách kiếm tiền ổn định và thận trọng."
+},
+{
+"cung": "tai_bach",
+"y": "giữ được tiền, tích lũy dần",
+"cau": "Gặp Vũ Khúc Hóa Quyền hay Hóa Khoa, lại có sao tốt ở cùng cung hay cùng chiếu tới, thì nguồn tiền tài khá ổn định, cuối cùng có tích lũy."
+},
+{
+"cung": "tai_bach",
+"y": "giữ được tiền, tích lũy dần",
+"cau": "Nếu có sao tiền bạc (Hóa Lộc, Lộc Tồn), có thể tích lũy dần mà thành giàu có;"
+},
+{
+"cung": "tai_bach",
+"y": "giữ được tiền, tích lũy dần",
+"cau": "Thiên Phủ cũng là sao tiền tài, nhưng tính chất cơ bản lại là kho tiền, giỏi giữ tiền, quản lý tài chính, nhưng chưa chắc giỏi kiếm"
+},
+{
+"cung": "tai_bach",
+"y": "giữ được tiền, tích lũy dần",
+"cau": "Tham Lang ở hai cung Tý hoặc Ngọ, ở cung Tài Bạch, ở đối diện với Tử Vi, được Tử Vi Hóa Quyền cùng chiếu tới, thì nguồn tiền tài ổn định và đến từ nhiều phương diện."
+},
+{
+"cung": "tai_bach",
+"y": "giữ được tiền, tích lũy dần",
+"cau": "Nếu Vũ Khúc Hóa Khoa, thì năng lực kiếm tiền rất tốt, đây gọi là \"tiền đẻ ra tiền\", dễ được người ta tín nhiệm, rất nên tích lũy tiền của."
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Cự Môn ở đối diện với Thiên Đồng, là dấu hiệu tay trắng sáng lập sự nghiệp, thích hợp với công việc mang tính chuyên nghiệp, có thể thành giàu có."
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Có sao Cự Môn tay trắng làm giàu rồi vì thường cao ngạo không tính toán kỹ càng mà hoang phí"
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Tử Vi phong túc thương tương, gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, bất vượng."
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Riêng Tử Vi cũng là một sao tài, cho nên ở sáng hay chỗ sáng sẽ bảo đảm tiền bạc dồi dào, miễn là không gặp Tuần Triệt hay sao dữ."
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Trong mười hai cung, Lộc Tồn nên ở các cung Thân Mệnh, Điền Trạch, Tài Bạch thì giàu có."
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Nếu có sao tiền bạc (Hóa Lộc, Lộc Tồn), có thể tích lũy dần mà thành giàu có;"
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Cùng Thiên Phủ no đủ suốt đời, thêm Tả Phù, Hữu Bật phú quý"
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Tử Vi ưa có Lộc Tồn hay Hóa Lộc ở cùng cung hoặc chiếu tới, có thể thay đổi vẻ bề ngoài sung túc thành bên trong sung túc thực sự."
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Thái Âm Hóa Lộc là tốt nhất, cũng rất thích hợp kinh doanh làm ăn để là dấu hiệu phú quý."
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Vũ Khúc phong túc, Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm, hữu cự vạn gia tư, vô tốt gia, diệc náo trung tiến tài."
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "(Thiên Phủ đóng cung Tài Bạch, Điền Trạch được quyển lộc tụ vào thì giàu có - Hoặc Lộc Tồn, Tả Phù, Hữu Bật cũng thế)."
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Thiên Tướng ưa có Hóa Lộc hoặc Lộc Tồn ở cùng cung, ắt sẽ là dấu hiệu giàu có."
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Cùng Thiên Cơ tay trắng làm giàu"
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Duy có đi với Hỏa Tinh, Linh Tinh là phú quý, ở Mệnh hay Tài Bạch rất hay."
+},
+{
+"cung": "tai_bach",
+"y": "kiếm tiền từ kinh doanh, buôn bán",
+"cau": "Thông thường rất thích hợp kinh doanh làm ăn"
+},
+{
+"cung": "tai_bach",
+"y": "kiếm tiền từ kinh doanh, buôn bán",
+"cau": "Thái Âm là dấu hiệu phú, có tiền tài trước, hoặc có thành tựu trong giới làm ăn kinh doanh rồi mới có địa vị xã hội."
+},
+{
+"cung": "tai_bach",
+"y": "kiếm tiền từ kinh doanh, buôn bán",
+"cau": "Thái Âm Hóa Lộc là tốt nhất, cũng rất thích hợp kinh doanh làm ăn để là dấu hiệu phú quý."
+},
+{
+"cung": "tai_bach",
+"y": "kiếm tiền từ kinh doanh, buôn bán",
+"cau": "Ở thời hiện đại, thích hợp kinh doanh tiền tệ, tài chính."
+},
+{
+"cung": "tai_bach",
+"y": "kiếm tiền từ kinh doanh, buôn bán",
+"cau": "Thiên Phủ rất ưa gặp Vũ Khúc Hóa Lộc, hoặc Thiên Tướng được “Tài Ấm giáp Ấn” (Thiên Tướng được sao tốt kẹp hai bên), thì sự nghiệp kinh doanh có phát triển, nên lập thêm kế hoạch mới."
+},
+{
+"cung": "tai_bach",
+"y": "kiếm tiền từ kinh doanh, buôn bán",
+"cau": "\"Liêm Trinh, Thiên Tướng\" ở hai cung Tỵ hoặc Ngọ, làm mạnh thêm sắc thái giao tế thương tác của Liêm Trinh, là thương nhân khéo nắm bắt thời cơ."
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "Thất Sát đứng một mình ở hai cung Dần hoặc Thân, cung đối diện là \"Tử Vi, Thiên Phủ\", cũng là dấu hiệu phát nhanh … Nhưng nếu Tử Vi Hóa Quyền, thì vì lộng quyền mà dẫn đến thất bại … ưa gặp Tử Vi Hóa Khoa, Thiên Phủ Hóa Khoa, thì tuy không phát nhanh, nhưng sóng gió cũng nhỏ … Gặp “Lộc Mã giao trì” (sao tiền bạc gặp Thiên Mã), là dấu hiệu cuộc đời ít nhất cũng có một lần thay đổi nghiêm trọng về sự nghiệp, mà thay đổi theo hướng tốt."
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "Các cục \"Hỏa Tham\", \"Linh Tham\" nếu có Đà La cùng chiếu tới, mức độ phát đột ngột sẽ giảm bớt, nhưng năng lực tích lũy sẽ tăng lên, vì vậy có thể giảm bớt ý vị bạo phát bạo bại, hoạnh phát hoạnh phá."
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "Sao tiền bạc (Hóa Lộc, Lộc Tồn) là cách \"Thạch trung ẩn ngọc\", là dấu hiệu sau trung niên mới bộc lộ hết tài năng, đột nhiên thành cự phú."
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "nhưng không nên đẩu cơ hay cờ bạc … Nếu gặp Liêm Trinh Hóa Lộc, trong đời dễ có tiền bất ngờ."
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "Cùng Thất Sát hoạnh tài"
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "Là dấu hiệu được tiền bất ngờ mang tính nạn tai."
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "Cùng Tử Vi tài khí hoạnh phát"
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "\"Liêm Trinh, Thiên Tướng\" cũng có thể hoạnh phát hoạnh phá, nhưng tính chất khá hòa hoãn."
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "Gặp Hỏa Tinh tam thập niên hậu hoạnh phát, trước ba mươi tuổi vất vả"
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "Nếu Liêm Trinh Hóa Lộc cùng chiếu tới, ở cùng cung với Hỏa Tinh, Linh Tinh, cũng là dấu hiệu phát nhanh;"
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "Tử Vi có Hỏa Tinh cùng đứng ở hai cung Tý hoặc Ngọ, vì ở đối diện với Tham Lang nên cũng là dấu hiệu phát nhanh nhất thời."
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "có Hỏa Tinh ở cùng cung, cũng là dấu hiệu hoạnh phát hoạnh phá, và khá xem trọng tiền bạc."
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "Hơn nữa, thường thường là dấu hiệu tiền bất ngờ, hoặc tiền đầu cơ."
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "Cung Tham Lang hoạnh phát hoạnh phá;"
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "Ở cùng cung với Hỏa Tinh, cũng là dấu hiệu phát nhanh, tính chất phát nhanh này khác với cục \"Hỏa Tham\", \"Linh Tham\"."
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "Cổ quyết nói: “Vũ Khúc, Tham Lang ở tài trạch vị, hoạnh phát tiền của.“ Không có sao tốt mà có sao dữ, sẽ là dấu hiệu hoạnh phát hoạnh phá."
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "\"Vũ Khúc, Tham Lang\" cùng đứng ở hai cung Sửu hoặc Mùi, trong các tình huống thông thường đều là dấu hiệu \"thiên tài\" (tiền có được ngoài thu nhập bình thường)."
+},
+{
+"cung": "tai_bach",
+"y": "tiền đến bất ngờ, nhanh",
+"cau": "Vũ Khúc, Tham Lang tài trạch vị, phát nhanh tư tài."
+},
+{
+"cung": "tai_bach",
+"y": "kiếm tiền bằng lời nói, đầu óc, tay nghề",
+"cau": "Vũ Khúc là sao thuộc Kim, thích hợp làm những nghề liên quan đến \"kim thuộc\", như phẫu thuật, khoa phụ sản, nha khoa, cơ giới, khoa học kỹ thuật"
+},
+{
+"cung": "tai_bach",
+"y": "kiếm tiền bằng lời nói, đầu óc, tay nghề",
+"cau": "Nếu gặp Cự Môn Hóa Kỵ mà sao dữ không nặng (chủ yếu là không gặp Địa Không, Địa Kiếp và Linh Tinh), sẽ là dấu hiệu \"dùng lời nói để kiếm tiền\"."
+},
+{
+"cung": "tai_bach",
+"y": "kiếm tiền bằng lời nói, đầu óc, tay nghề",
+"cau": "Cự Môn đứng một mình ở hai cung Tỵ hoặc Hợi, cung đối diện là Thái Dương, nên lợi về dùng tài ăn nói để kiếm tiền … Nếu Cự Môn Hóa Lộc, cũng thích hợp với nghề phát mại, đại lý bán lẻ;"
+},
+{
+"cung": "tai_bach",
+"y": "kiếm tiền bằng lời nói, đầu óc, tay nghề",
+"cau": "gặp các sao khoa văn, thì có khuynh hướng về văn học nghệ thuật."
+},
+{
+"cung": "tai_bach",
+"y": "kiếm tiền bằng lời nói, đầu óc, tay nghề",
+"cau": "Long Trì, Phượng Các ở cung Tài Bạch, là dấu hiệu dựa vào nghề chuyên môn để kiếm tiền;"
+},
+{
+"cung": "tai_bach",
+"y": "dễ vướng tranh giành, kiện tụng vì tiền",
+"cau": "Liêm Trinh là dấu hiệu cạnh tranh thị phi để kiếm tiền, đây là tính chất cơ bản."
+},
+{
+"cung": "tai_bach",
+"y": "dễ vướng tranh giành, kiện tụng vì tiền",
+"cau": "Văn Khúc Hóa Kỵ cũng là dấu hiệu lừa dối."
+},
+{
+"cung": "tai_bach",
+"y": "dễ vướng tranh giành, kiện tụng vì tiền",
+"cau": "\"Thiên Đồng, Cự Môn\" ở hai cung Sửu hoặc Mùi: Tính chất cơ bản là dấu hiệu vì tiền mà sinh điều tiếng thị phi."
+},
+{
+"cung": "tai_bach",
+"y": "dễ vướng tranh giành, kiện tụng vì tiền",
+"cau": "Nếu Hỏa Tinh và Linh Tinh giáp Cự Môn Hóa Kỵ, lại gặp Thiên Hình, Đại Hao, đây là vì phạm pháp, kiện tụng mà phá tài."
+},
+{
+"cung": "tai_bach",
+"y": "dễ vướng tranh giành, kiện tụng vì tiền",
+"cau": "Thái Dương Hóa Kỵ, thì kiếm được tiền đồng thời cũng sẽ có thị phi."
+},
+{
+"cung": "tai_bach",
+"y": "dễ vướng tranh giành, kiện tụng vì tiền",
+"cau": "nếu đồng thời gặp thêm các sao dữ, Hình, Hao, còn là dấu hiệu kiện tụng;"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài có người giúp",
+"cau": "Thiên Khôi và Thiên Việt kẹp hai bên là dấu hiệu có người dìu dắt, giúp đỡ;"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài có người giúp",
+"cau": "Có sao Thiên Tướng xuất ngoại có người để bạt, nâng đỡ"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài có người giúp",
+"cau": "Thiên Khôi và Thiên Việt kẹp hai bên, là dấu hiệu được người ta giúp đỡ;"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài có người giúp",
+"cau": "\"Vũ Khúc, Thiên Tướng\" ở cung Thiên Di, gặp sao tốt thì có thể được người ta giúp đỡ;"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài có người giúp",
+"cau": "Có sao Tả Phụ cần hoạt động luôn mới dễ gặp quý nhân phù trì;"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài có người giúp",
+"cau": "Có sao Hữu Bật xuất ngoại ngộ quý nhân phát đạt, không nên tĩnh thủ;"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài có người giúp",
+"cau": "Thiên Cơ gặp Thiên Lương ở cùng cung hoặc chiếu tới, là dấu hiệu đi xa được nhiều người nâng đỡ."
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài có người giúp",
+"cau": "Ở Quan Lộc hay Thiên Di, Mệnh: Hay giúp đỡ người khác và được nhiều kẻ khác giúp đỡ."
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài có người giúp",
+"cau": "Tử Vi Hóa Khoa ở cung Thiên Di, gặp các sao trợ giúp, là dấu hiệu ở nơi xa được người ta kính trọng."
+},
+{
+"cung": "thien_di",
+"y": "hợp đi xa, xa quê lập nghiệp",
+"cau": "Thiên Cơ ở cung Thiên Di, là dấu hiệu nên đi xa, rời khỏi quê hương để phát triển."
+},
+{
+"cung": "thien_di",
+"y": "hợp đi xa, xa quê lập nghiệp",
+"cau": "Thiên Cơ gặp Thái Âm ở cùng cung hoặc chiếu tới, thông thường nên đi xa để kiếm tiền, nhưng ắt sẽ suốt ngày gặp phiền phức và bận rộn."
+},
+{
+"cung": "thien_di",
+"y": "hợp đi xa, xa quê lập nghiệp",
+"cau": "Duyên đi xa, nước ngoài, định cư."
+},
+{
+"cung": "thien_di",
+"y": "hợp đi xa, xa quê lập nghiệp",
+"cau": "Thiên Tướng được Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm, và có Lộc Tồn, Thiên Khôi, Thiên Việt, Tả Phụ, Hữu Bật cùng chiếu tới, nên là dấu hiệu có thể sáng lập sự nghiệp ở tha hương;"
+},
+{
+"cung": "thien_di",
+"y": "hợp đi xa, xa quê lập nghiệp",
+"cau": "Liêm Trinh tọa cung Thiên Di, cổ nhân cho rằng lợi cho sĩ khoa, nhất là tổ hợp \"Liêm Trinh, Thiên Tướng\", là rời xa quê hương để ra làm quan, hoặc nhậm chức quân sư, tham mưu."
+},
+{
+"cung": "thien_di",
+"y": "hợp đi xa, xa quê lập nghiệp",
+"cau": "Thiên Cơ gặp Cự Môn ở cùng cung hoặc chiếu tới, ý nghĩa cơ bản là trôi dạt, rất nên đi xa kinh doanh, nhất là làm các nghề nghiệp như bán hàng, chào hàng, quảng bá, du lịch."
+},
+{
+"cung": "thien_di",
+"y": "hợp đi xa, xa quê lập nghiệp",
+"cau": "Ở cung Thiên Di thì là dấu hiệu bất lợi đối với cơ nghiệp cha ông, nhưng rời xa quê hương thì phát phúc."
+},
+{
+"cung": "thien_di",
+"y": "hợp đi xa, xa quê lập nghiệp",
+"cau": "Có sao Thái Dương nên xuất ngoại mới phát phúc, là người không thể tĩnh thủ"
+},
+{
+"cung": "thien_di",
+"y": "hợp đi xa, xa quê lập nghiệp",
+"cau": "Thái Dương gặp Cự Môn ở cùng cung hoặc chiếu tới, thông thường khá lợi về kinh doanh làm ăn ở nước ngoài, hoặc được người nước ngoài trọng dụng, nhưng là dấu hiệu lao tâm."
+},
+{
+"cung": "thien_di",
+"y": "hợp đi xa, xa quê lập nghiệp",
+"cau": "Gặp Lộc Tồn, Thiên Mã ở cung thiên di thì là dấu hiệu phát đạt ở nơi xa, tha hương."
+},
+{
+"cung": "thien_di",
+"y": "hợp đi xa, xa quê lập nghiệp",
+"cau": "Liêm Trinh Hóa Lộc, gặp Văn Xương, Văn Khúc ở cùng cung hay cùng chiếu tới, cổ nhân cho rằng nên rời xa quê hương để đi thi, có thể đỗ đạt;"
+},
+{
+"cung": "thien_di",
+"y": "hợp đi xa, xa quê lập nghiệp",
+"cau": "Cung Mệnh ắt sẽ là \"Tử Vi, Thất Sát\": Nếu Tử Vi Hóa Quyền, rất nên rời xa quê hương để sáng lập sự nghiệp, là dấu hiệu viễn du trùng dương được hưng phát."
+},
+{
+"cung": "thien_di",
+"y": "ở yên một chỗ thì hơn",
+"cau": "Nếu Liêm Trinh Hóa Kỵ, thì nên ở yên nơi sinh ra."
+},
+{
+"cung": "thien_di",
+"y": "ở yên một chỗ thì hơn",
+"cau": "Tổ hợp \"Thiên Đồng, Thái Âm\", nếu Thái Âm Hóa Kỵ, tuyệt đối không nên đặt tư ở nơi xa;"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài nhiều việc, bôn ba",
+"cau": "Đây là do tính chất hiếu động, trôi nổi của Thiên Cơ."
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài nhiều việc, bôn ba",
+"cau": "Cung Thiên Di là Thiên Cơ ở cùng cung với Hỏa Tinh, Linh Tinh, là dấu hiệu xuất ngoại bôn ba bận rộn, sương gió đắng cay, không ở yên một nơi;"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài nhiều việc, bôn ba",
+"cau": "Thiên Cơ gặp Thái Âm ở cùng cung hoặc chiếu tới, thông thường nên đi xa để kiếm tiền, nhưng ắt sẽ suốt ngày gặp phiền phức và bận rộn."
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài nhiều việc, bôn ba",
+"cau": "Thái Âm sáng, ở cùng cung với Hỏa Tinh, Linh Tinh, chỉ là dấu hiệu bôn ba;"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài nhiều việc, bôn ba",
+"cau": "Cự Môn Hóa Kỵ, là dấu hiệu tiến thoái bất an, vất vả bôn ba."
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài nhiều việc, bôn ba",
+"cau": "Thái Dương gặp Thái Âm ở cùng cung hoặc đối nhau, các sao quá hiếu động, trôi nổi, cho nên là dấu hiệu trôi nổi không có gốc rễ, cũng là dấu hiệu bôn ba."
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài kiếm được tiền",
+"cau": "Thiên Cơ gặp Thái Âm ở cùng cung hoặc chiếu tới, thông thường nên đi xa để kiếm tiền, nhưng ắt sẽ suốt ngày gặp phiền phức và bận rộn."
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài kiếm được tiền",
+"cau": "Thất Sát có Hỏa Tinh ở cùng cung, ở cung Mệnh là dấu hiệu \"cô độc và xung khắc, chia lìa\", ở cung Thiên Di thì phát đột ngột, gặp sao tiền bạc (Hóa Lộc, Lộc Tồn) còn là dấu hiệu được tiền của bất ngờ, nhưng dễ được dễ mất"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài kiếm được tiền",
+"cau": "Có sao Kình Dương sáng ra ngoài áo mũ bổng lộc, phát tài bằng sự quấy đảo;"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài kiếm được tiền",
+"cau": "Cùng Vũ Khúc tại ngoại phát tài"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài kiếm được tiền",
+"cau": "Cùng Liêm Trinh tại ngoại sinh tài"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài kiếm được tiền",
+"cau": "Trường hợp ở cùng cung với Hỏa Tinh, Linh Tinh ở cùng cung, Thiên Di có thể trở nên giàu có;"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài kiếm được tiền",
+"cau": "cũng ưa ở cùng cung với Vũ Khúc: là dấu hiệu kinh doanh làm ăn có thể trở nên giàu có;"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài kiếm được tiền",
+"cau": "Thiên Đồng ở cùng cung với Lộc Tồn, Thiên Lương ở cùng cung với Thiên Mã, đi xa kiếm tiền là đại lợi, nhưng sẽ không chỉ một lần thiên di, hoặc sau khi thiên di vẫn được tiền ở phương xa."
+},
+{
+"cung": "thien_di",
+"y": "dễ gặp cãi cọ, điều tiếng khi ra ngoài",
+"cau": "ở cùng cung với Kình Dương, Đà La, là dấu hiệu điểu tiếng thị phi."
+},
+{
+"cung": "thien_di",
+"y": "dễ gặp cãi cọ, điều tiếng khi ra ngoài",
+"cau": "nếu tối mà ở cùng cung với Hỏa Tinh, Linh Tinh, thì là dấu hiệu thị phi, gặp nhiều trắc trở."
+},
+{
+"cung": "thien_di",
+"y": "dễ gặp cãi cọ, điều tiếng khi ra ngoài",
+"cau": "Cùng Liêm Trinh thêm Kình Dương, Đà La, Linh Tinh, Hỏa Tinh chiếu thị phi"
+},
+{
+"cung": "thien_di",
+"y": "dễ gặp cãi cọ, điều tiếng khi ra ngoài",
+"cau": "Tử Vi ở cùng cung với Hỏa Tinh, Linh Tinh: là dấu hiệu chuốc thị phi."
+},
+{
+"cung": "thien_di",
+"y": "dễ gặp cãi cọ, điều tiếng khi ra ngoài",
+"cau": "Kình Dương, Đà La là dấu hiệu thị phi;"
+},
+{
+"cung": "thien_di",
+"y": "dễ gặp cãi cọ, điều tiếng khi ra ngoài",
+"cau": "Bị Kình Dương, Đà La, Linh Tinh, Hỏa Tinh dễ mang tiếng thị phi"
+},
+{
+"cung": "thien_di",
+"y": "dễ gặp cãi cọ, điều tiếng khi ra ngoài",
+"cau": "nếu Thái Dương mất sáng, sẽ là dấu hiệu chuốc điểu tiếng thị phi, oán trách ở nơi xa."
+},
+{
+"cung": "thien_di",
+"y": "dễ gặp cãi cọ, điều tiếng khi ra ngoài",
+"cau": "Gặp Kình Dương, Đà La, Linh Tinh, Hỏa Tinh dễ tai tiếng thị phi"
+},
+{
+"cung": "thien_di",
+"y": "dễ gặp cãi cọ, điều tiếng khi ra ngoài",
+"cau": "Gặp Kình Dương, Đà La, Linh Tinh, Hỏa Tinh ra ngoài thường tranh cạnh xung đột với người"
+},
+{
+"cung": "thien_di",
+"y": "dễ gặp cãi cọ, điều tiếng khi ra ngoài",
+"cau": "\"Liêm Trinh, Thất Sát\" ở cùng cung, ở cung Sửu thì chuốc thị phi, gặp sao tốt cũng vậy."
+},
+{
+"cung": "thien_di",
+"y": "dễ gặp cãi cọ, điều tiếng khi ra ngoài",
+"cau": "Nếu ở hai cung Tị hoặc Ngọ mà Thái Dương Hóa Kỵ, thì là dấu hiệu điều tiếng thị phi liên tục, không nên cố xuất đẩu lộ diện và không nên quá lộ tài năng, nếu không sẽ dễ chuốc bại."
+},
+{
+"cung": "thien_di",
+"y": "dễ gặp cãi cọ, điều tiếng khi ra ngoài",
+"cau": "Nếu lại gặp các sao dữ, Hình, Hư, Hao, thì thị phi rối rắm, điều tiếng bất hòa, tranh chấp đấu đá sẽ đến liên tiếp."
+},
+{
+"cung": "thien_di",
+"y": "dễ gặp cãi cọ, điều tiếng khi ra ngoài",
+"cau": "Nhưng nếu Tham Lang Hóa Kỵ, thì thường vì thù tạc vô vị mà dẫn đến phiền phức, tranh chấp;"
+},
+{
+"cung": "thien_di",
+"y": "dễ gặp cãi cọ, điều tiếng khi ra ngoài",
+"cau": "Mà Thái Dương Hóa Kỵ, gặp sao dữ và các sao hư, hao, hình, là dấu hiệu ở nơi xa bị điều tiếng thị phi rất nặng, còn hay nhận lỗi thay cho người khác."
+},
+{
+"cung": "thien_di",
+"y": "nên giữ mình khi đi đường",
+"cau": "Bị Kình Dương, Đà La, Linh Tinh, Hỏa Tinh xuất ngoại phải đối đầu với nhiều bất trắc"
+},
+{
+"cung": "thien_di",
+"y": "nên giữ mình khi đi đường",
+"cau": "nặng thì thiên di đất lạ sẽ chuốc tai họa lao ngục."
+},
+{
+"cung": "thien_di",
+"y": "nên giữ mình khi đi đường",
+"cau": "Liêm Trinh Hóa Kỵ thì gặp sự cố có liên quan đến chảy máu, cho nên phần nhiều là dấu hiệu tai nạn giao thông."
+},
+{
+"cung": "phuc_duc",
+"y": "sống thảnh thơi, biết hưởng",
+"cau": "Tử Vi, Thiên Phủ ở cùng cung với Lộc Tồn, tuy được hưởng thụ nhiều vật chất, nhưng thường tự tư tự lợi."
+},
+{
+"cung": "phuc_duc",
+"y": "sống thảnh thơi, biết hưởng",
+"cau": "Thiên Lương là dấu hiệu sang quý thanh cao, cho nên lúc ở cung Phúc Đức thì là dấu hiệu xem trọng sự hưởng thụ tinh thần."
+},
+{
+"cung": "phuc_duc",
+"y": "sống thảnh thơi, biết hưởng",
+"cau": "Thiên Lương sáng, cuộc đời an nhàn, mà còn có phong thái danh sĩ, không ưa làm chuyện tầm thường."
+},
+{
+"cung": "phuc_duc",
+"y": "sống thảnh thơi, biết hưởng",
+"cau": "\"Liêm Trinh, Tham Lang\" gặp các sao khoa văn, xem trọng sự hưởng thụ tinh thần"
+},
+{
+"cung": "phuc_duc",
+"y": "sống thảnh thơi, biết hưởng",
+"cau": "Thiên Đồng Hóa Quyền thì tâm trạng ổn định, còn có thể chủ động nắm vững khuynh hướng hưởng thụ tinh thần của mình"
+},
+{
+"cung": "phuc_duc",
+"y": "sống thảnh thơi, biết hưởng",
+"cau": "người sinh vào ban đêm, sẽ là dấu hiệu hưởng thụ, sinh hoạt có phẩm chất."
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "không có các sao tốt \"cùng chiếu tới\" thì lao tâm"
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "Phá Quân ở cùng cung với Hỏa Tinh, Linh Tinh, nội tâm luôn cảm thấy bồn chồn, lo lắng;"
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "Phá Quân ở đối diện với Thiên Tướng bị “Hình Kỵ giáp Ấn” (Thiên Tướng bị sao xấu kẹp hai bên), thì hay lo nghĩ một cách vô vị, có cảm giác bị áp bức, thường muốn đột phá hiện trạng nhưng không thể thực hiện."
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "Thiên Cơ ở cung Phúc Đức, trong các tình hình thông thường đều là dấu hiệu lo nghĩ nhiều, hứng thú với nhiều thứ, tư tưởng không tập trung, suy tính thiếu chu đáo."
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "Có Hỏa Tinh ở cùng cung, thì tính nóng vội, hay lo lắng."
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "\"Vũ Khúc, Phá Quân\" là dấu hiệu nội tâm bối rối, mà còn bồn ba bất an;"
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "Liêm Trinh ở cung Phúc Đức, là dấu hiệu bận rộn, vất vả;"
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "Liêm Trinh Hóa Kỵ, là dấu hiệu hay lo lắng, bồn rầu, lo nghĩ nhiều, hay thần kinh quá mẫn cảm, có thể biến thành chứng bệnh rối loạn nhịp tim, mất ngủ."
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "Tham Lang Hóa Kỵ thì là dấu hiệu không có việc gì đáng mà cứ phải bôn ba bận rộn, hay giao tế thủ tạc một cách vô vị"
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "Vũ Khúc, Thất Sát cùng đứng ở cung Phúc Đức, là dấu hiệu bôn ba bận rộn;"
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "Sẽ là dấu hiệu phiền phức, rối rắm khó xử, vất vả khổ lụy, sau trung niên dễ cảm thấy đời người trống rỗng."
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "Cự Môn gặp sao dữ, thì lao tâm khổ tứ, vất vả, tiến thoái do dự, còn tự chuốc áp lực thị phi."
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "Thái Dương ở cùng cung với Đà La, sáng, chỉ là dấu hiệu phiền phức và bận rộn;"
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "Thiên Cơ không ưa gặp Cự Môn, bất kể là ở cùng cung hay cùng chiếu tới, đều làm tăng sự bất ổn … nếu Cự Môn Hóa Kỵ thì tiến thoái đều không yên, lao tâm tổn thần."
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "Tổ hợp này là dấu hiệu lao tâm tổn thần … Nếu gặp Cự Môn Hóa Lộc hay Hóa Quyền, thường nhờ tài ăn nói mà được người ta xem trọng"
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "Nếu Thiên Lương Hóa Lộc, gặp các sao dữ, Hóa Kỵ, Thiên Hình, hao, Địa Không, Địa Kiếp, phần nhiều lo lắng, bồn phiền vì tiền … Thiên Lương Hóa Quyền hay Hóa Khoa, là dấu hiệu giỏi tính toán, là nhân tài trong lĩnh vực kế hoạch, quản lý, thiết kế."
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "có Hóa Kỵ kẹp hai bên, sẽ là dấu hiệu đa nghi, mà lòng tự tôn cực nặng."
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "Thái Dương ở cùng cung với Địa Không, Địa Kiếp, tâm trạng không yên, không có việc gì đáng mà cứ phải bôn ba bận rộn."
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "Thái Âm Hóa Kỵ, không gặp sao dữ, cũng là dấu hiệu nội tâm bất an;"
+},
+{
+"cung": "phuc_duc",
+"y": "hay lo, khó yên lòng",
+"cau": "Thiên Đồng Hóa Kỵ, thông thường là dấu hiệu thị phi rối rắm, nhưng phải có tính chất tự tìm phiền não."
+},
+{
+"cung": "phuc_duc",
+"y": "phúc nhà dày, được che chở",
+"cau": "Dòng họ có người kinh doanh khá giả."
+},
+{
+"cung": "phuc_duc",
+"y": "phúc nhà dày, được che chở",
+"cau": "Phao cứu sinh, dù nát vẫn có người thương giúp."
+},
+{
+"cung": "phu_mau",
+"y": "gần gũi, được cha mẹ lo cho",
+"cau": "Cho nên rất ưa gặp Liêm Trinh Hóa Lộc, Phá Quân Hóa Quyền, Vũ Khúc Hóa Khoa cùng cùng chiếu tới, là dấu hiệu tình cảm giữa hai đời rất hòa hợp, còn được cha mẹ dìu dắt, nâng đỡ."
+},
+{
+"cung": "phu_mau",
+"y": "gần gũi, được cha mẹ lo cho",
+"cau": "Nếu Tham Lang được Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm, gặp các sao khoa văn, cũng là dấu hiệu tình cảm hòa hợp;"
+},
+{
+"cung": "phu_mau",
+"y": "gần gũi, được cha mẹ lo cho",
+"cau": "Thiên Phủ gặp Hóa Lộc ở cùng cung hoặc chiếu tới, trường hợp Vũ Khúc Hóa Lộc là rất nên, là dấu hiệu cha mẹ giàu có và được cha mẹ che chở."
+},
+{
+"cung": "phu_mau",
+"y": "gần gũi, được cha mẹ lo cho",
+"cau": "Thiên Phủ ở cung Phụ Mẫu, trong các tình hình thông thường đều là dấu hiệu cha mẹ song toàn."
+},
+{
+"cung": "phu_mau",
+"y": "gần gũi, được cha mẹ lo cho",
+"cau": "“Thiên Cơ, Thiên Lương” ở hai cung Thìn hoặc Tuất, được Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm, có sao tốt, sẽ là dấu hiệu được cha mẹ dìu dắt, che chở;"
+},
+{
+"cung": "phu_mau",
+"y": "gần gũi, được cha mẹ lo cho",
+"cau": "Tính chất cơ bản là cha mẹ có tinh thần trách nhiệm, bất kể trong tình hình nào, bản thân người có lá số đều được cha mẹ thương yêu che chở."
+},
+{
+"cung": "phu_mau",
+"y": "gần gũi, được cha mẹ lo cho",
+"cau": "“Thái Dương, Thiên Lương” ở cung Phụ Mẫu, nếu Thái Dương Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm, thì được lực che chở rất lớn của cha mẹ."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Phá Quân đứng một mình ở cung Phụ Mẫu, tính chất cơ bản là cô độc, cũng là dấu hiệu quan hệ xa cách với cấp trên, cho nên có lúc cũng là dấu hiệu hay thay đổi công việc."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Phá Quân có sao kị cùng chiếu tới, phẩm nhiều là dấu hiệu “xung khắc, chia lìa”, nếu gặp thêm Kình Dương, Đà La thì càng đúng."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "sao dữ nặng thì “xung khắc, chia lìa”."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "sáng mà không có sao dữ, thì xa cách bình thường."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Thiên Cơ gặp Kình Dương, Đà La cùng chiếu tới, lại gặp Địa Không, Địa Kiếp, Thiên Hình, là dấu hiệu xung khắc, chia lìa, hoặc làm con nuôi."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Bất đồng với cha mẹ (khắc khẩu, khác quan điểm sống);"
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Thiên Tướng bị Hỏa Tinh và Linh Tinh kẹp hai bên, là dấu hiệu rời xa cha mẹ;"
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Thiên Đồng ở hai cung Thìn hoặc Tuất, rất ngại cung đối diện là Cự Môn Hóa Kỵ, là dấu hiệu cha con bất hòa, cũng là dấu hiệu bất hòa với cấp trên."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Thiên Lương tối, là dấu hiệu bị “xung khắc, chia lìa”;"
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "“Thiên Đồng, Cự Môn” ở cung Phụ Mẫu: Tính chất rất xấu, là dấu hiệu cha con bất hòa;"
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "lại gặp sao dữ, là dấu hiệu xung khắc, chia lìa."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Thiên Phủ ở cùng cung với Lộc Tồn, gặp sao dữ, là dấu hiệu cha con bất hòa, còn là dấu hiệu cha mẹ ưa độc quyền tài chính."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Vũ Khúc, Phá Quân xung khắc, chia lìa cũng nặng, đại khái tương tự như Vũ Khúc, Thất Sát."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Nếu Liêm Trinh Hóa Kỵ, ở cùng cung với Hỏa Tinh, hoặc ở cùng cung với Thiên Mã, Thiên Hư, thì là dấu hiệu rời xa cha mẹ."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Nếu Kình Dương hoặc Đà La đứng một mình cung Phụ Mẫu, có Thái Âm và Thái Dương cùng chiếu tới, là dấu hiệu xung khắc, chia lìa, cần phải tham khảo những luận đoán thuật ở trên mà định."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Tham Lang Hóa Kỵ, là dấu hiệu lúc bé đã rời xa cha mẹ;"
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "“Vũ Khúc, Thiên Tướng” cũng không ưa bị Hỏa Tinh và Linh Tinh kẹp hai bên, Kình Dương và Đà La kẹp hai bên, là dấu hiệu xung khắc, chia lìa;"
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Nếu Liêm Trinh Hóa Kỵ, sao dữ nặng thì bị xung khắc, chia lìa;"
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Tham Lang tối ở hai cung Tỵ hoặc Hợi, ở cùng cung với Liêm Trinh, gặp sao dữ là dấu hiệu hình, thì rời xa cha mẹ;"
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Nếu “Liêm Trinh, Thiên Phủ” ở cung Phụ Mẫu, mà Thiên Phủ là “kho lộ”, “kho trống”, thì là dấu hiệu tình cảm giữa hai đời bất hòa, hoặc cha có sản nghiệp mà không được hưởng."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Riêng với Thất Sát thì cha mẹ bất hòa với nhau hay bất hòa với con cái."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "sao dữ nhẹ thì là dấu hiệu bất hòa."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Phá Quân Hóa Quyền: Tuyệt đối không nên ở cùng cung với Kình Dương, Đà La, nếu không sẽ là dấu hiệu cha con bất hòa, hoặc bất hòa với cấp trên."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Tham Lang ở hai cung Dần hoặc Thân, có sao dữ, là dấu hiệu “xung khắc, chia lìa”."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "“Vũ Khúc, Thiên Phủ” gặp Liêm Trinh Hóa Kỵ, sẽ là dấu hiệu cha con bất hòa;"
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Thái Âm tối ở cung Thìn, “xung khắc, chia lìa” khá nặng;"
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "“Vũ Khúc, Thất Sát” về cơ bản cũng là dấu hiệu xung khắc, chia lìa;"
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "nhưng nếu có các sao dữ, hình, kỵ, hao cùng chiếu tới thì cũng là dấu hiệu xung khắc, chia lìa, chia li."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "“Thiên Cơ, Cự Môn” ở hai cung Mão hoặc Dậu, không gặp sao dữ, cũng là dấu hiệu xa cách, hoặc quan hệ giữa hai đời không tốt, hoặc bất lợi về cha mẹ."
+},
+{
+"cung": "phu_mau",
+"y": "cha mẹ khá giả, có tiếng",
+"cau": "Dòng họ có người kinh doanh khá giả."
+},
+{
+"cung": "phu_mau",
+"y": "cha mẹ khá giả, có tiếng",
+"cau": "Thiên Phủ gặp Hóa Lộc ở cùng cung hoặc chiếu tới, trường hợp Vũ Khúc Hóa Lộc là rất nên, là dấu hiệu cha mẹ giàu có và được cha mẹ che chở."
+},
+{
+"cung": "phu_mau",
+"y": "cha mẹ khá giả, có tiếng",
+"cau": "Cha mẹ giàu sang, thọ, giúp đỡ được con cháu, để di sản lại nếu được Tử Vi ở các cung sau: Ở Ngọ, Tý."
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "Vũ Khúc là sao tiền tài, đứng một mình ở cung miếu, cổ nhân cho rằng là dấu hiệu được thừa kế sản nghiệp lớn của cha ông, nhưng không, chỉ có bất động sản mà còn thừa kế sự nghiệp."
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "Cự Môn bất lợi về Điền Trạch, dù gặp sao tốt, cũng không có sản nghiệp của cha ông để giữ, nhưng sau trung niên sẽ tự mua được, nhất là Cự Môn Hóa Lộc thì càng đúng."
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "Thất Sát có Hỏa Tinh, Kình Dương ở cùng cung, là dấu hiệu đến trung niên hay văn niên mới có thể mua được nhà cửa;"
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "Thiên Phủ rất ưa Tử Vi ở cùng cung, được \"bách quan cùng chiếu tới\", thì ruộng vườn bao la, cơ nghiệp cha ông và bất động sản tự mua đều tốt."
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "Nếu sáng, ở cùng cung với Hỏa Tinh, Linh Tinh, thì tự mua thêm khá nhiều bất động sản, nhưng nhà ở ắt sẽ có hư hao;"
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "Hóa Lộc thì mua thêm nhà cửa đất đai, Hóa Kỵ thì ở nhờ."
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "Có Hỏa Tinh, Linh Tinh ở cùng cung mà được Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm và có sao tốt, sản nghiệp đột nhiên tăng lên;"
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "Thiên Đồng Hóa Lộc, là dấu hiệu sau trung niên và vãn niên có thể mua thêm nhiều bất động sản, mà còn ở khu vực thượng lưu."
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "\"Liêm Trinh, Thất Sát\", là dấu hiệu không có cơ nghiệp cha ông để lại, hoặc cơ nghiệp cha ông nhỏ, nhưng có thể tự mua;"
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "không gặp các sao dữ và Hóa Kỵ, Địa Không, Địa Kiếp, là dấu hiệu mua thêm bất động sản dần dần."
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "\"Thái Dương, Cự Môn\" được Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm, có sao tốt, không gặp các sao dữ, Hóa Kỵ, Thiên Hình, là dấu hiệu mua thêm bất động sản, nên mua thêm nhà cửa đất đai ở nước ngoài hoặc ở nơi khác;"
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "Cự Môn ở hai cung Thìn hoặc Tuất, là dấu hiệu phải gian khổ mới mua được nhà cửa đất đai."
+},
+{
+"cung": "dien_trach",
+"y": "nhà cửa hay đổi, khó giữ",
+"cau": "Ở Điền Trạch: Phá hoại cơ nghiệp cha ông."
+},
+{
+"cung": "dien_trach",
+"y": "nhà cửa hay đổi, khó giữ",
+"cau": "Thái Dương sáng ở cung Điền Trạch, là dấu hiệu có cơ nghiệp cha ông, nhưng khó giữ."
+},
+{
+"cung": "dien_trach",
+"y": "nhà cửa hay đổi, khó giữ",
+"cau": "Tinh hệ \"Vũ Khúc, Tham Lang\" gặp Kình Dương, Đà La, Địa Không, Địa Kiếp Thiên Hình, Đại Hao, là dấu hiệu phá tán, thất bại … Cách Hỏa Tham, Linh Tham, là dấu hiệu tăng nhanh phá nhanh."
+},
+{
+"cung": "dien_trach",
+"y": "nhà cửa hay đổi, khó giữ",
+"cau": "Tổ hợp sao \"Liêm Trinh, Tham Lang\" gặp sao tốt cũng có cơ nghiệp cha ông để lại, nhưng khó giữ … nếu ở cùng cung với \"Hỏa Tham\", \"Linh Tham\" sẽ phát nhanh rồi hoành phá"
+},
+{
+"cung": "dien_trach",
+"y": "nhà cửa hay đổi, khó giữ",
+"cau": "Nhà cửa, đất đai không ổn định, dễ thay đổi nhiều lần trong đời (chuyển nhà do công việc, hoặc mua bán sang nhượng liên tục)."
+},
+{
+"cung": "dien_trach",
+"y": "nhà ở sáng sủa, chỗ ở tốt",
+"cau": "Giảm biến động, ổn định hơn, nhà thoáng rộng có sân vườn."
+},
+{
+"cung": "dien_trach",
+"y": "nhà ở sáng sủa, chỗ ở tốt",
+"cau": "Tử Vi ở cùng cung với Tham Lang, gặp các sao trợ giúp, thì nhà ở khá đẹp."
+},
+{
+"cung": "no_boc",
+"y": "có bạn, có người làm giúp sức",
+"cau": "Thiên Tướng ở cung Nô Bộc, trong các tình hình thông thường để là dấu hiệu có người dưới quyền và bạn bè trung thành;"
+},
+{
+"cung": "no_boc",
+"y": "có bạn, có người làm giúp sức",
+"cau": "Vũ Khúc Hóa Lộc ở cung Nô Bộc, cần phải gặp Tả Phụ, Hữu Bật, mới là dấu hiệu người dưới quyền đắc lực;"
+},
+{
+"cung": "no_boc",
+"y": "có bạn, có người làm giúp sức",
+"cau": "Thái Âm Hóa Lộc, là dấu hiệu nhờ bạn bè trợ lực, hoặc người dưới quyền phò tá mà kiếm được tiền … Nếu Thái Âm Hóa Kỵ, sẽ là dấu hiệu bị gây lụy mà phá tài, cũng là dấu hiệu bị ảnh hưởng của bạn bè mà đầu tư thất bại."
+},
+{
+"cung": "no_boc",
+"y": "có bạn, có người làm giúp sức",
+"cau": "Thiên Cơ sáng, thì bạn bè hoặc người dưới quyền đều có trợ lực;"
+},
+{
+"cung": "no_boc",
+"y": "có bạn, có người làm giúp sức",
+"cau": "Thiên Cơ Hóa Lộc, không gặp Hóa Kỵ, tuy là dấu hiệu giao du không thường, nhưng lại có thể được trợ lực."
+},
+{
+"cung": "no_boc",
+"y": "có bạn, có người làm giúp sức",
+"cau": "Có nhiều người giúp đỡ."
+},
+{
+"cung": "no_boc",
+"y": "có bạn, có người làm giúp sức",
+"cau": "Nếu Liêm Trinh có sao tốt cùng chiếu tới, thì giao du rộng, có nhiều người dưới quyền, mà còn có trợ lực."
+},
+{
+"cung": "no_boc",
+"y": "dễ bị bạn bè, người làm phụ lòng",
+"cau": "Thái Dương, Thiên Lương, Thiên Hình, Đại Hao, gặp bốn sao dữ (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) và Địa Không, Địa Kiếp, là dấu hiệu bạn bè hay người dưới quyền lấy oán báo ân, không những gây điều tiếng, mà còn có nói xấu, gièm pha;"
+},
+{
+"cung": "no_boc",
+"y": "dễ bị bạn bè, người làm phụ lòng",
+"cau": "Ở Nô Bộc: Chiêu oán hận."
+},
+{
+"cung": "no_boc",
+"y": "dễ bị bạn bè, người làm phụ lòng",
+"cau": "Gặp “Hình Kỵ giáp Ấn” (Thiên Tướng bị sao xấu kẹp hai bên), sẽ là dấu hiệu bị bạn bè hay người dưới quyển bán đứng, còn bị uy hiếp … mà “Tài Ấm giáp Ấn” (Thiên Tướng được sao tốt kẹp hai bên), là dấu hiệu bạn bè có thể giúp cho cơ hội, trong số thuộc cấp dưới quyển có người thành thực, có thể phụ giúp trong sự nghiệp."
+},
+{
+"cung": "no_boc",
+"y": "dễ bị bạn bè, người làm phụ lòng",
+"cau": "Lưu ý: Hễ Liêm Trinh có Văn Khúc Hóa Kỵ ở cùng cung, là dấu hiệu kết giao lầm tiểu nhân nên bị gây lụy;"
+},
+{
+"cung": "no_boc",
+"y": "dễ bị bạn bè, người làm phụ lòng",
+"cau": "“Thiên Cơ, Thái Âm” cùng đứng ở hai cung Dần hoặc Thân … đều là dấu hiệu quan hệ không ổn định … đều là dấu hiệu bị âm mưu hãm hại."
+},
+{
+"cung": "no_boc",
+"y": "dễ bị bạn bè, người làm phụ lòng",
+"cau": "Thiên Lương có bốn sao dữ (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) cùng chiếu tới, vì bạn bè hay người dưới quyền mà xảy ra thị phi, bất hòa, tranh chấp;"
+},
+{
+"cung": "no_boc",
+"y": "dễ bị bạn bè, người làm phụ lòng",
+"cau": "Tôi tớ, bạn bè nói xấu chủ, oán chủ."
+},
+{
+"cung": "no_boc",
+"y": "dễ bị bạn bè, người làm phụ lòng",
+"cau": "Dễ bị bạn bè hãm hại."
+},
+{
+"cung": "no_boc",
+"y": "dễ bị bạn bè, người làm phụ lòng",
+"cau": "“Vũ Khúc, Thất Sát” không nên có sao dữ ở cùng cung, là dấu hiệu bị bạn bè hay người dưới quyển bán đứng … mà Vũ Khúc Hóa Kỵ, bị Hỏa Tinh và Linh Tinh kẹp hai bên, là dấu hiệu vì bạn bè hay người dưới quyển mà sự nghiệp thất bại."
+},
+{
+"cung": "no_boc",
+"y": "dễ bị bạn bè, người làm phụ lòng",
+"cau": "Tử Vi đứng một mình ở hai cung Tý hoặc Ngọ: Nếu là “tại dã cô quân”, thì người dưới quyền ương ngạnh mà còn bất nghĩa."
+},
+{
+"cung": "no_boc",
+"y": "dễ bị bạn bè, người làm phụ lòng",
+"cau": "Thiên Cơ đứng một mình ở hai cung Sửu hoặc Mùi, bị tối, vị vậy, gặp sao dữ thì dễ tự chuốc thị phi, oán trách, hay bị người dưới quyền phản bội;"
+},
+{
+"cung": "no_boc",
+"y": "dễ bị bạn bè, người làm phụ lòng",
+"cau": "Thất Sát ở cùng cung với Lộc Tồn, thì bị Kình Dương và Đà La kẹp hai bên, lại là dấu hiệu dễ giao du với tiểu nhân, bản thân người có lá số sẽ bị bạn bè chèn ép, hoặc bị người dưới quyền uy hiếp."
+},
+{
+"cung": "no_boc",
+"y": "dễ bị bạn bè, người làm phụ lòng",
+"cau": "Vũ Khúc Hóa Kỵ ở cùng cung với Hỏa Tinh, Linh Tinh, là dấu hiệu bị bạn bè hay người dưới quyển bán đứng."
+},
+{
+"cung": "no_boc",
+"y": "quen biết rộng",
+"cau": "Thái Âm sáng, người sinh vào ban đêm, là dấu hiệu giao du rộng, còn có bạn bè hữu ích."
+},
+{
+"cung": "no_boc",
+"y": "quen biết rộng",
+"cau": "Thiên Đồng ở cung cùng chiếu tới, là dấu hiệu giao du rộng."
+},
+{
+"cung": "no_boc",
+"y": "quen biết rộng",
+"cau": "Thái Dương tuy là dấu hiệu “động”, nhưng chỉ khi sáng mới giao du rộng;"
+},
+{
+"cung": "no_boc",
+"y": "quen biết rộng",
+"cau": "Vũ Khúc ở sáu cung Tý, Ngọ, Thìn, Tuất, Sửu, Mùi, ở cung Nô Bộc, là dấu hiệu giao du rộng … chỉ còn “Vũ Khúc, Thiên Phủ” ở hai cung Tý hoặc Ngọ, mới là dấu hiệu có nhiều bạn bè hữu ích."
+},
+{
+"cung": "no_boc",
+"y": "quen biết rộng",
+"cau": "“Vũ Khúc, Tham Lang” ở cung Nô Bộc thì có nhiều bạn bè ăn uống, tiệc tùng;"
+},
+{
+"cung": "no_boc",
+"y": "quen biết rộng",
+"cau": "D) Ở Nô Bộc: Có nhiều bạn bè, người dưới quyền."
+},
+{
+"cung": "no_boc",
+"y": "quen biết rộng",
+"cau": "Nếu Liêm Trinh có sao tốt cùng chiếu tới, thì giao du rộng, có nhiều người dưới quyền, mà còn có trợ lực."
+},
+{
+"cung": "huynh_de",
+"y": "anh chị em hòa thuận, đỡ nhau",
+"cau": "Gặp các sao tốt (như Hóa Lộc) và các sao tốt, là dấu hiệu anh em hòa hợp;"
+},
+{
+"cung": "huynh_de",
+"y": "anh chị em hòa thuận, đỡ nhau",
+"cau": "Hễ Thiên Đồng ở cung Huynh Đệ, phần nhiều là dấu hiệu anh em hòa hợp;"
+},
+{
+"cung": "huynh_de",
+"y": "anh chị em hòa thuận, đỡ nhau",
+"cau": "Nếu không có sao dữ, là dấu hiệu tình cảm hòa hợp, còn được bạn bè trợ lực, giao du không rộng lắm nhưng cũng nhiều bạn bè."
+},
+{
+"cung": "huynh_de",
+"y": "anh chị em hòa thuận, đỡ nhau",
+"cau": "Có chị em gái hòa thuận."
+},
+{
+"cung": "huynh_de",
+"y": "anh chị em hòa thuận, đỡ nhau",
+"cau": "Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm thì hòa hợp và được trợ giúp;"
+},
+{
+"cung": "huynh_de",
+"y": "anh chị em hòa thuận, đỡ nhau",
+"cau": "gặp sao tốt và Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm, có thể hòa hợp lâu dài, còn có thể hợp tác làm ăn, là dấu hiệu đắc lực."
+},
+{
+"cung": "huynh_de",
+"y": "anh chị em hòa thuận, đỡ nhau",
+"cau": "Gặp các sao trợ giúp, thì cuộc đời được anh em, bạn bè giúp sức."
+},
+{
+"cung": "huynh_de",
+"y": "anh chị em hòa thuận, đỡ nhau",
+"cau": "Được Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm, có sao tốt, là dấu hiệu được anh em, bạn bè giúp đỡ, nhưng không được tranh quyền."
+},
+{
+"cung": "huynh_de",
+"y": "anh chị em khó hợp hoặc ở xa nhau",
+"cau": "ở cung Hợi thì là dấu hiệu hay tranh chấp thị phi với bạn bè hoặc anh em."
+},
+{
+"cung": "huynh_de",
+"y": "anh chị em khó hợp hoặc ở xa nhau",
+"cau": "Gặp sao dữ, là dấu hiệu giữa anh em, bạn bè có tranh chấp tiền bạc … nếu hợp tác với người khác, cẩn phải đề phòng họ lộng quyền, xâm phạm lợi ích."
+},
+{
+"cung": "huynh_de",
+"y": "anh chị em khó hợp hoặc ở xa nhau",
+"cau": "Tử Vi, Phá Quân cùng đứng ở hai cung Sửu hoặc Mùi, gặp sao dữ, thì anh em kết thành phe phái, hoặc xung khắc, chia lìa bất hòa, có thể xảy ra chuyện khác mẹ … quan hệ giữa bản thân người có lá số với các đồng sự cũng dễ kết thành phe đảng, mà còn tranh giành quyền lực, đấu đá nhau."
+},
+{
+"cung": "huynh_de",
+"y": "anh chị em khó hợp hoặc ở xa nhau",
+"cau": "nếu gặp thêm Thiên Hình thì là dấu hiệu xung khắc, chia lìa, nếu không, từ nhỏ anh em đã chia lìa."
+},
+{
+"cung": "huynh_de",
+"y": "đông anh chị em",
+"cau": "Thất Sát ở cung Huynh Đệ, gặp Lộc, Quyển, Khoa và Tả Phụ, Hữu Bật, là dấu hiệu nhiều anh em."
+},
+{
+"cung": "huynh_de",
+"y": "đông anh chị em",
+"cau": "Là dấu hiệu nhiều anh em, nhưng trong anh chị em, chị gái là con đầu."
+},
+{
+"cung": "huynh_de",
+"y": "đông anh chị em",
+"cau": "Là dấu hiệu nhiều anh em, giao du cũng khá rộng."
+},
+{
+"cung": "huynh_de",
+"y": "đông anh chị em",
+"cau": "Trong các tình hình thông thường là dấu hiệu nhiều anh em, nhiều bạn bè."
+},
+{
+"cung": "huynh_de",
+"y": "ít anh chị em",
+"cau": "Có các sao dữ, hình tụ tập, không có anh em trai nhưng có chị em gái."
+},
+{
+"cung": "tat_ach",
+"y": "gan, mật",
+"cau": "Cho nên là dấu hiệu bệnh gan, còn là dấu hiệu bệnh hệ sinh dục."
+},
+{
+"cung": "tat_ach",
+"y": "gan, mật",
+"cau": "Thiên Cơ thì là dấu hiệu bệnh mãn tính, thường còn là dấu hiệu đau gan."
+},
+{
+"cung": "tat_ach",
+"y": "gan, mật",
+"cau": "Thiên Cơ thuộc Mộc, là dấu hiệu tạng can (gan), còn là dấu hiệu tứ chi, nhất là các ngón tay, ngón chân … Cho nên Thiên Cơ tối, lại gặp sao dữ, thì là dấu hiệu tay chân bị thương."
+},
+{
+"cung": "tat_ach",
+"y": "gan, mật",
+"cau": "Tham Lang ở đối diện với Liêm Trinh, có Hỏa Tinh các cung chiếu tới cùng chiếu tới, là chứng can dương thượng kháng, thận thủy bất túc."
+},
+{
+"cung": "tat_ach",
+"y": "gan, mật",
+"cau": "Nam mệnh: … đây là điểm tượng Thận Thủy và Can Mộc mất điều hòa, dẫn đến tâm thận bất giao, nói theo y học hiện đại, có thể coi là rối loạn nội tiết."
+},
+{
+"cung": "tat_ach",
+"y": "gan, mật",
+"cau": "Giảm bệnh nặng nhưng dễ vấn đề mắt-máu huyết-gan thận (hành Thủy)."
+},
+{
+"cung": "tat_ach",
+"y": "tim mạch, huyết áp",
+"cau": "nếu gặp các sao hình, kỵ, thì là dấu hiệu tắc nghẽn cơ tim, tắc nghẽn mạch máu."
+},
+{
+"cung": "tat_ach",
+"y": "tim mạch, huyết áp",
+"cau": "Nếu gặp sao kỵ kẹp hai bên hoặc cùng chiếu tới, sẽ là dấu hiệu bệnh tim mạch, hoặc trúng phong … Thiên Hình ở cùng cung, có sao dữ, là dấu hiệu phẫu thuật."
+},
+{
+"cung": "tat_ach",
+"y": "tim mạch, huyết áp",
+"cau": "Thái Dương Hóa Kỵ, hoặc Thái Dương có bốn sao dữ (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) cùng chiếu tới, cũng là điểm tượng huyết áp cao."
+},
+{
+"cung": "tat_ach",
+"y": "tim mạch, huyết áp",
+"cau": "Đoán định trúng phong, huyết áp cao, phải lấy Thái Dương làm chủ."
+},
+{
+"cung": "tat_ach",
+"y": "tim mạch, huyết áp",
+"cau": "Đây là chứng huyết áp cao."
+},
+{
+"cung": "tat_ach",
+"y": "dạ dày, tiêu hóa",
+"cau": "Thiên Lương thuộc dương thổ, là dấu hiệu tì vị;"
+},
+{
+"cung": "tat_ach",
+"y": "dạ dày, tiêu hóa",
+"cau": "Nếu “Tử Vi, Thiên Tướng” ở cung tật ách thì thường là vị hàn, buồn nôn, hoặc tiêu chảy thuộc chứng hàn."
+},
+{
+"cung": "tat_ach",
+"y": "dạ dày, tiêu hóa",
+"cau": "Thiên Phủ ở cung Tật Ách, nếu là \"kho lộ\", \"kho trống\", có thể luận đoán là chức năng tiêu hóa kém, cơ năng tiêu hóa thất thường."
+},
+{
+"cung": "tat_ach",
+"y": "dạ dày, tiêu hóa",
+"cau": "Nếu như Thiên Phủ có sao tiền bạc (Hóa Lộc, Lộc Tồn), hoặc hóa làm sao Khoa, thì đây là bệnh về dạ dày thuộc chứng thực, như vị nhiệt, viêm dạ dày."
+},
+{
+"cung": "tat_ach",
+"y": "dạ dày, tiêu hóa",
+"cau": "Cự Môn thuộc âm thổ, nên là dấu hiệu hệ tiêu hóa;"
+},
+{
+"cung": "tat_ach",
+"y": "dạ dày, tiêu hóa",
+"cau": "“Thiên Đồng, Thiên Lương” ở cùng cung, cũng là dấu hiệu bệnh dạ dày, phần nhiều thuộc chứng hàn."
+},
+{
+"cung": "tat_ach",
+"y": "dạ dày, tiêu hóa",
+"cau": "Tử Vi gặp các sao Hư, Hao, Văn Xương, Văn Khúc, thì bệnh do thổ gây ảnh hưởng đến trường, vị (đường tiêu hóa), biểu trưng là ói mửa, tiêu chảy … Nếu Tử Vi gặp các sao trợ giúp trùng trùng, thì cần đề phòng thổ khí quá mạnh … dễ bị bệnh tâm thận bất hòa;"
+},
+{
+"cung": "tat_ach",
+"y": "thận, bàng quang, tiết niệu",
+"cau": "Hễ viêm thận cấp tính hay mãn tính, phần nhiều đều lấy Liêm Trinh làm ứng nghiệm."
+},
+{
+"cung": "tat_ach",
+"y": "thận, bàng quang, tiết niệu",
+"cau": "Cho nên, nếu gặp sao dữ thì là dấu hiệu bệnh thận … tạp diệu Thiên Nguyệt, Thiên Hư, Âm Sát, thì có khuynh hướng phát triển thành bệnh ung thư."
+},
+{
+"cung": "tat_ach",
+"y": "thận, bàng quang, tiết niệu",
+"cau": "Thiên Đồng thuộc Thủy, cho nên là dấu hiệu bệnh bàng quang, bao gồm các bệnh ở hệ bài tiết, như thoát vị bẹn, sa đĩ, sưng hòn đái, bệnh lậu, viêm niệu đạo, bệnh thận."
+},
+{
+"cung": "tat_ach",
+"y": "thận, bàng quang, tiết niệu",
+"cau": "Tham Lang ở đối diện với Liêm Trinh, có Hỏa Tinh các cung chiếu tới cùng chiếu tới, là chứng can dương thượng kháng, thận thủy bất túc."
+},
+{
+"cung": "tat_ach",
+"y": "thận, bàng quang, tiết niệu",
+"cau": "Thiên Tướng thuộc dương thủy, cho nên cũng là dấu hiệu bệnh sởi (thấp chẩn), bệnh thận, phong thấp."
+},
+{
+"cung": "tat_ach",
+"y": "thận, bàng quang, tiết niệu",
+"cau": "Tổ hợp \"Tử Vi, Thiên Tướng\", do Thiên Tướng thuộc Thủy, nên là dấu hiệu tiểu đường, sỏi thận, sỏi bàng quang, tức bệnh tật ở hệ thống \"thủy đạo\" … Nếu \"Tử Vi, Thiên Tướng\" gặp Vũ Khúc Hóa Kỵ, đây là điểm tượng phải phẫu thuật, đặc biệt là dấu hiệu mô thận;"
+},
+{
+"cung": "tat_ach",
+"y": "thận, bàng quang, tiết niệu",
+"cau": "Bệnh bàng quang làm khó tiểu tiện, thì xem Thiên Tướng;"
+},
+{
+"cung": "tat_ach",
+"y": "thận, bàng quang, tiết niệu",
+"cau": "Tổ hợp \"Liêm Trinh, Thiên Tướng\": Gặp các sao dữ và Hóa Kỵ là dấu hiệu bệnh tiểu đường, sỏi bàng quang, sỏi mật, sỏi thận … Nếu \"Liêm Trinh, Thiên Tướng\" bị “Hình Kỵ giáp Ấn” (Thiên Tướng bị sao xấu kẹp hai bên), thì là dấu hiệu tắc nghẽn đường ống, cần chú ý các cơ quan đường ống và tuyến nội tiết, có lúc bệnh lại ở xương tủy."
+},
+{
+"cung": "tat_ach",
+"y": "thận, bàng quang, tiết niệu",
+"cau": "Nam mệnh: … đây là điểm tượng Thận Thủy và Can Mộc mất điều hòa, dẫn đến tâm thận bất giao, nói theo y học hiện đại, có thể coi là rối loạn nội tiết."
+},
+{
+"cung": "tat_ach",
+"y": "thận, bàng quang, tiết niệu",
+"cau": "Giảm bệnh nặng nhưng dễ vấn đề mắt-máu huyết-gan thận (hành Thủy)."
+},
+{
+"cung": "tat_ach",
+"y": "thận, bàng quang, tiết niệu",
+"cau": "Ở cùng cung với Tử Vi, là bệnh bàng quang, hệ thống thủy đạo;"
+},
+{
+"cung": "tat_ach",
+"y": "thận, bàng quang, tiết niệu",
+"cau": "Tổ hợp sao \"Liêm Trinh, Tham Lang\": Có các sao dữ và Hóa Kỵ, thì là dấu hiệu bệnh ở cơ quan sinh dục, cũng là dấu hiệu bệnh thận."
+},
+{
+"cung": "tat_ach",
+"y": "phổi, đường thở",
+"cau": "Cho nên Liêm Trinh là dấu hiệu bệnh phổi, cảm mạo, ho;"
+},
+{
+"cung": "tat_ach",
+"y": "phổi, đường thở",
+"cau": "Vũ Khúc thuộc Kim, là dấu hiệu bệnh đường hô hấp."
+},
+{
+"cung": "tat_ach",
+"y": "phổi, đường thở",
+"cau": "nhưng cũng là dấu hiệu bệnh hen suyễn, kéo đàm, tràn khí phổi (pulmonary emphysema)."
+},
+{
+"cung": "tat_ach",
+"y": "phổi, đường thở",
+"cau": "\"Tử Vi, Thất Sát\" là dấu hiệu thổ không nuôi dưỡng phế kim, cho nên là dấu hiệu vị thu nạp dinh dưỡng không tốt, ảnh hưởng đến phế tạng hoặc hệ hô hấp … gặp Vũ Khúc Hóa Kỵ, nên để phòng bị thương vì té ngã."
+},
+{
+"cung": "tat_ach",
+"y": "phổi, đường thở",
+"cau": "Thiên Phủ ở cùng cung với Liêm Trinh, có lúc chỉ là dấu hiệu bệnh đường hô hấp, và do đó mà chuyển thành chứng nhược."
+},
+{
+"cung": "tat_ach",
+"y": "phổi, đường thở",
+"cau": "Tinh hệ \"Liêm Trinh, Thất Sát\" phần nhiều là dấu hiệu bệnh đường hô hấp."
+},
+{
+"cung": "tat_ach",
+"y": "phổi, đường thở",
+"cau": "Thất Sát thuộc hành Kim, cho nên là dấu hiệu đường hô hấp, như ho, hen suyễn, bệnh lao, viêm phổi, viêm khí quản."
+},
+{
+"cung": "tat_ach",
+"y": "phổi, đường thở",
+"cau": "Do Thủy làm Kim tiết khí (Thiên Đồng lại thuộc Kim), nên lúc Thiên Đồng ở cùng cung với Đà La thì là dấu hiệu bệnh khí quản, ống phế quản (bronchia, phân nhánh của khí quản)."
+},
+{
+"cung": "tat_ach",
+"y": "phổi, đường thở",
+"cau": "Cự Môn Hóa Kỵ: Bệnh ở thực quản, mũi, họng, khí quản, kinh phế: nhất là bệnh viêm vòm miệng."
+},
+{
+"cung": "tat_ach",
+"y": "phổi, đường thở",
+"cau": "Tính chất cơ bản của \"Thiên Đồng, Cự Môn\" là \"đường, ống, dây\", cho nên là dấu hiệu bệnh phổi, khí quản, thực quản;"
+},
+{
+"cung": "tat_ach",
+"y": "thần kinh, giấc ngủ",
+"cau": "Nếu có Kình Dương, Đà La cùng chiếu tới, mà gặp Địa Không, Địa Kiếp, các sao dữ, Hình, Hư, Hao không nặng, đây là bệnh hệ thần kinh … Thiên Lương ở cùng cung với Thiên Mã, gặp Hỏa Tinh, là bệnh truyền nhiễm."
+},
+{
+"cung": "tat_ach",
+"y": "thần kinh, giấc ngủ",
+"cau": "Cũng có thể nói tổ hợp “Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương” rất dễ bị bệnh liên quan đến hệ thần kinh, như suy nhược thần kinh, tâm thần, thiểu năng trí tuệ"
+},
+{
+"cung": "tat_ach",
+"y": "thần kinh, giấc ngủ",
+"cau": "cũng là dấu hiệu đau thần kinh … Nếu có các sao dữ, Hóa Kỵ, Thiên Hình, hao tụ tập, có thể phát triển thành bệnh xương tủy, hoặc bệnh tăng bạch cầu."
+},
+{
+"cung": "tat_ach",
+"y": "mắt",
+"cau": "Vương Đình Chi đề nghị xem các sao Thái Dương, Thiên Lương, Cự Môn là điểm tượng là dấu hiệu các bệnh về mắt, để bạn đọc tham khảo."
+},
+{
+"cung": "tat_ach",
+"y": "mắt",
+"cau": "Viêm giác mạc mắt: Là Thái Dương gặp sao dữ, hoặc Thái Dương ở cùng cung với Hỏa Tinh."
+},
+{
+"cung": "tat_ach",
+"y": "mắt",
+"cau": "Hễ Thái Dương ở cung Tật Ách, ắt sẽ có bệnh tật ở mắt, như cận thị, loạn thị, lòa mắt, v.v … gặp các sao dữ và Hóa Kỵ trùng trùng, lại còn có các sao Thiên Hình, Thiên Nguyệt, Địa Không, Địa Kiếp, Phục Binh, Phi Liêm cùng chiếu tới, thường là dấu hiệu mù lòa;"
+},
+{
+"cung": "tat_ach",
+"y": "mắt",
+"cau": "Bốn sao Thái Dương, Thái Âm, Văn Xương, Văn Khúc cùng chiếu tới, mà Văn Xương, Văn Khúc có một sao hóa làm sao kỵ, cũng là dấu hiệu bệnh tật ở mắt … mà \"Thái Dương, Thái Âm\" có một sao hóa làm sao kỵ, sẽ là dấu hiệu mắt to mắt nhỏ, hoặc thị lực của hai mắt mất quân bình."
+},
+{
+"cung": "tat_ach",
+"y": "mắt",
+"cau": "Do tạng thận yếu, cho nên cũng có thể phát triển thành bệnh mắt, như chứng ruổi bay trước mắt, v.v … các trường hợp này phải gặp Văn Xương hoặc Văn Khúc Hóa Kỵ, gặp sao dữ thì tình hình nghiêm trọng hơn."
+},
+{
+"cung": "tat_ach",
+"y": "mắt",
+"cau": "Giảm bệnh nặng nhưng dễ vấn đề mắt-máu huyết-gan thận (hành Thủy)."
+},
+{
+"cung": "tat_ach",
+"y": "đầu, chứng đau đầu",
+"cau": "Cho nên lúc Thái Dương sáng, ắt sẽ là dấu hiệu Kinh Dương Minh hỏa thịnh, dễ choáng ngất, đau đầu kinh niên."
+},
+{
+"cung": "tat_ach",
+"y": "da, mụn nhọt, dị ứng",
+"cau": "Thiên Tướng thuộc dương thủy, cho nên cũng là dấu hiệu bệnh sởi (thấp chẩn), bệnh thận, phong thấp."
+},
+{
+"cung": "tat_ach",
+"y": "da, mụn nhọt, dị ứng",
+"cau": "Ứng nghiệm ôn hòa nhất là mụn."
+},
+{
+"cung": "tat_ach",
+"y": "da, mụn nhọt, dị ứng",
+"cau": "Đi cùng với Tham Lang vì tửu sắc đến nỗi lao bệnh, đi cùng với Hỏa Tinh hay mắc bệnh ngứa ghẻ."
+},
+{
+"cung": "tat_ach",
+"y": "da, mụn nhọt, dị ứng",
+"cau": "Hoặc là tỳ thổ bị thấp, dẫn đến da bị sởi (thấp chẩn), dị ứng, ngứa."
+},
+{
+"cung": "tat_ach",
+"y": "da, mụn nhọt, dị ứng",
+"cau": "Đứng ở cung Tật, Phá Quân có nghĩa máu nóng, hay bị mụn nhọt, ghẻ lở."
+},
+{
+"cung": "tat_ach",
+"y": "tay chân, xương khớp, thương tích",
+"cau": "Thiên Cơ thuộc Mộc, là dấu hiệu tạng can (gan), còn là dấu hiệu tứ chi, nhất là các ngón tay, ngón chân … Cho nên Thiên Cơ tối, lại gặp sao dữ, thì là dấu hiệu tay chân bị thương."
+},
+{
+"cung": "tat_ach",
+"y": "tay chân, xương khớp, thương tích",
+"cau": "Thiên Lương gặp Thiên Cơ ở cùng cung hoặc chiếu tới, là dấu hiệu bị thương ở ngón tay hay ngón chân."
+},
+{
+"cung": "tat_ach",
+"y": "tay chân, xương khớp, thương tích",
+"cau": "Thiên Tướng có Kình Dương, Đà La cùng chiếu tới, hoặc bị Kình Dương và Đà La kẹp hai bên, là dấu hiệu phong thấp, đau xương."
+},
+{
+"cung": "tat_ach",
+"y": "tay chân, xương khớp, thương tích",
+"cau": "Thiên Tướng thuộc dương thủy, cho nên cũng là dấu hiệu bệnh sởi (thấp chẩn), bệnh thận, phong thấp."
+},
+{
+"cung": "tat_ach",
+"y": "tay chân, xương khớp, thương tích",
+"cau": "Có Đà La ở cùng cung, là bệnh ở xương răng."
+},
+{
+"cung": "tat_ach",
+"y": "tay chân, xương khớp, thương tích",
+"cau": "Thất Sát có mang sát khí, cho nên là dấu hiệu đau do bị thương, như trật đả, bị thương do vật sắc nhọn, sự cố giao thông."
+},
+{
+"cung": "tat_ach",
+"y": "tay chân, xương khớp, thương tích",
+"cau": "Thiên Lương có Địa Không, Địa Kiếp ở cùng cung, là phong thấp, tê thấp, tê liệt, hoặc bệnh phong phụ khoa (thực ra là đau thần kinh), bệnh không có thực chất, cũng không ảnh hưởng đến tính mạng, nhưng kéo dài triền miên."
+},
+{
+"cung": "tat_ach",
+"y": "sinh sản, phụ khoa",
+"cau": "Cho nên là dấu hiệu bệnh gan, còn là dấu hiệu bệnh hệ sinh dục."
+},
+{
+"cung": "tat_ach",
+"y": "sinh sản, phụ khoa",
+"cau": "Nếu ở hai cung Tị hoặc Ngọ mà gặp sao dữ, thì là dấu hiệu lệch tử cung, nội mạc tử cung bị dị dạng bẩm sinh."
+},
+{
+"cung": "tat_ach",
+"y": "sinh sản, phụ khoa",
+"cau": "Nữ mệnh: … là dấu hiệu chứng âm hư, cũng là dấu hiệu chứng lệch tử cung, kinh nguyệt không điều hòa, có lúc vì vậy mà dẫn đến vô sinh."
+},
+{
+"cung": "tat_ach",
+"y": "sinh sản, phụ khoa",
+"cau": "Đối với tinh hệ \"Thiên Đồng, Thiên Lương\", cổ nhân cho rằng là dấu hiệu bệnh ở phần dưới (hạ tiêu), tức hệ bài tiết và bệnh đường sinh dục."
+},
+{
+"cung": "tat_ach",
+"y": "sinh sản, phụ khoa",
+"cau": "Tổ hợp sao \"Liêm Trinh, Tham Lang\": Có các sao dữ và Hóa Kỵ, thì là dấu hiệu bệnh ở cơ quan sinh dục, cũng là dấu hiệu bệnh thận."
+},
+{
+"cung": "tat_ach",
+"y": "đường trong máu, phù thũng",
+"cau": "Tổ hợp \"Tử Vi, Thiên Tướng\", do Thiên Tướng thuộc Thủy, nên là dấu hiệu tiểu đường, sỏi thận, sỏi bàng quang, tức bệnh tật ở hệ thống \"thủy đạo\" … Nếu \"Tử Vi, Thiên Tướng\" gặp Vũ Khúc Hóa Kỵ, đây là điểm tượng phải phẫu thuật, đặc biệt là dấu hiệu mô thận;"
+},
+{
+"cung": "tat_ach",
+"y": "đường trong máu, phù thũng",
+"cau": "Tổ hợp \"Liêm Trinh, Thiên Tướng\": Gặp các sao dữ và Hóa Kỵ là dấu hiệu bệnh tiểu đường, sỏi bàng quang, sỏi mật, sỏi thận … Nếu \"Liêm Trinh, Thiên Tướng\" bị “Hình Kỵ giáp Ấn” (Thiên Tướng bị sao xấu kẹp hai bên), thì là dấu hiệu tắc nghẽn đường ống, cần chú ý các cơ quan đường ống và tuyến nội tiết, có lúc bệnh lại ở xương tủy."
+},
+{
+"cung": "tat_ach",
+"y": "đường trong máu, phù thũng",
+"cau": "Tổ hợp sao \"Thiên Đồng, Thái Âm\", là dấu hiệu thấp khí, có thể phát triển thành thủy thũng, bụng trướng … Nếu Thái Âm Hóa Kỵ, đây là chứng âm hư, hoặc Thủy tràn làm Mộc trôi, dẫn đến viêm gan cổ trướng, phép điều trị là phải củng cố can thận."
+},
+{
+"cung": "menh",
+"y": "có tài ăn nói, hợp nghề dùng lời nói",
+"cau": "Thiên Cơ, Thiên Lương cùng đứng ở hai cung Thìn hoặc Tuất, là thiên cách “Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương”, cẩn phải dùng miệng lưỡi để dùng lời nói để kiếm tiền, mới có thể phát triển."
+},
+{
+"cung": "menh",
+"y": "có tài ăn nói, hợp nghề dùng lời nói",
+"cau": "Thiên Cơ, Thiên Lương ở cung Thìn, mà Thiên Cơ Hóa Kỵ, cẩn phải dùng lời nói để kiếm tiền."
+},
+{
+"cung": "menh",
+"y": "có tài ăn nói, hợp nghề dùng lời nói",
+"cau": "nếu có Kình Dương, Đà La ở cùng cung, lại gặp Cự Môn Hóa Kỵ cùng chiếu tới, thì tài ăn nói hóa thành miệng lưỡi, thích hợp làm những nghề nghiệp dùng lời nói để kiếm tiền."
+},
+{
+"cung": "menh",
+"y": "có tài ăn nói, hợp nghề dùng lời nói",
+"cau": "Thái Dương ở hai cung Dần hoặc Thân, gặp Cự Môn Hóa Kỵ, thích hợp với các nghề nghiệp dùng lời nói để kiếm tiền;"
+},
+{
+"cung": "menh",
+"y": "thích giúp người",
+"cau": "Tài năng: nhạy bén nắm cơ hội kiếm tiền, giỏi ngoại giao giao tiếp (sao duyên tình), năng khiếu ngôn ngữ (học ngoại ngữ/tiếng địa phương nhanh), lòng từ bi, thích từ thiện cứu khổ."
+},
+{
+"cung": "phu_the",
+"y": "lứa đôi bền lâu",
+"cau": "Thiên Lương - truyền thống rõ nhất, sống thiên nguyên tắc và trách nhiệm, giữ gìn duy trì quan hệ, rất hiếm khi chủ động ly thân/ly dị trừ khi vượt sức chịu đựng."
+},
+{
+"cung": "phu_the",
+"y": "hai người chênh tuổi",
+"cau": "Có sao Thiên Đồng: Lấy vợ muộn nên chồng đứng tuổi, vợ nên thiếu"
+},
+{
+"cung": "phu_the",
+"y": "hai người chênh tuổi",
+"cau": "Có sao Thiên Tướng: Có vợ đẹp và hiển thục, đàn bà nên lấy chồng nhiều tuổi"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời hiền, mềm mỏng",
+"cau": "Có sao Thiên Tướng: Có vợ đẹp và hiển thục, đàn bà nên lấy chồng nhiều tuổi"
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Có sao tiền bạc (Hóa Lộc, Lộc Tồn) Tồn nên lấy vợ ít tuổi và lấy vợ muộn;"
+},
+{
+"cung": "tu_tuc",
+"y": "ít con",
+"cau": "Với Thất Sát thì khó nuôi con, nhất là thêm các sao xấu và hiếm muộn thì ít con, muộn con."
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "“Thiên Đồng, Cự Môn” ở hai cung Sửu hoặc Mùi, là dấu hiệu có ba con, và cũng nên sinh con gái trước."
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "Thiên Đồng ở cung Tử Tức, trong các tình hình thông thường đều là dấu hiệu con cái nhiều, nhưng sinh con gái đầu lòng thì tốt hơn."
+},
+{
+"cung": "tu_tuc",
+"y": "con cứng đầu, khó gần",
+"cau": "Phá Quân ở hai cung Tí hoặc Ngọ, gặp “sao đôi” phụ tá, là dấu hiệu có ba con, nhưng tính cương, dễ có sự ngăn cách giữa hai đời."
+},
+{
+"cung": "tu_tuc",
+"y": "con cứng đầu, khó gần",
+"cau": "Thất Sát gặp Tử Vi Hóa Quyền ở cùng cung, là dấu hiệu có ba con trai, nhưng tính cách rất cương;"
+},
+{
+"cung": "tu_tuc",
+"y": "con ở xa, ít kề cận",
+"cau": "Thất Sát cũng bất lợi vì hiếm con, vì con chết, con khó nuôi, muộn con, con bệnh tật, xa con."
+},
+{
+"cung": "tu_tuc",
+"y": "con sau này có tiếng, có nghề",
+"cau": "Nếu “Thái Dương, Thiên Lương” kèm sao tốt cùng chiếu tới, thì con cái thông minh quý hiển;"
+},
+{
+"cung": "tu_tuc",
+"y": "con sau này có tiếng, có nghề",
+"cau": "Tử Vi ở hai cung Tý hoặc Ngọ, gặp Văn Xương, Văn Khúc, là dấu hiệu con cái thông minh phát đạt."
+},
+{
+"cung": "thien_di",
+"y": "hợp đi xa, xa quê lập nghiệp",
+"cau": "Có sao Hữu Bật xuất ngoại ngộ quý nhân phát đạt, không nên tĩnh thủ;"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài kiếm được tiền",
+"cau": "Gặp Lộc Tồn, Thiên Mã ở cung thiên di thì là dấu hiệu phát đạt ở nơi xa, tha hương."
+},
+{
+"cung": "dien_trach",
+"y": "nhà cửa hay đổi, khó giữ",
+"cau": "Tổ hợp \"Thiên Cơ, Thái Âm\" là dấu hiệu hay dời chuyển, nhất là ở hai cung Dần hoặc Thân thì càng đúng … \"Thiên Cơ, Thái Âm\" được Hóa Lộc, Hóa Quyền hay Hóa Khoa đi kèm (rất ưa Thiên Cơ Hóa Lộc), lại gặp sao tốt, thì mua bán bất động sản có lời"
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "Có sao Cự Môn tay trắng làm giàu rồi vì thường cao ngạo không tính toán kỹ càng mà hoang phí"
+},
+{
+"cung": "tai_bach",
+"y": "kiếm tiền bằng lời nói, đầu óc, tay nghề",
+"cau": "Có sao Thiên Cơ lao tâm phí lực tính toán mới sinh tài"
+},
+{
+"cung": "no_boc",
+"y": "có bạn, có người làm giúp sức",
+"cau": "Thiên Phủ ở cung Nô Bộc, là dấu hiệu giao du cẩn thận, nên có nhiều bạn bè hữu ích."
+},
+{
+"cung": "no_boc",
+"y": "có bạn, có người làm giúp sức",
+"cau": "Thái Âm sáng, người sinh vào ban đêm, là dấu hiệu giao du rộng, còn có bạn bè hữu ích."
+},
+{
+"cung": "tai_bach",
+"y": "kiếm tiền bằng lời nói, đầu óc, tay nghề",
+"cau": "Thiên Cơ sáng ở hai cung Tý hoặc Ngọ, ắt sẽ ở đối diện với Cự Môn, vì vậy là dấu hiệu phải lao tâm tổn thần, nói năng vất vả để kiếm tiền."
+},
+{
+"cung": "tai_bach",
+"y": "kiếm tiền bằng lời nói, đầu óc, tay nghề",
+"cau": "Vì vậy rất thích hợp \"nói năng vất vả để kiếm tiền\"."
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "Rất tốt về nhà đất, dồn tiền vào bất động sản (điều kiện cung Điền phải ổn)."
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "Thiên Lương là \"ấm tinh\", vì vậy khi ở cung Điền Trạch ắt sẽ có cơ nghiệp cha ông của cha ông để lại;"
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "Cung Điền Trạch ưa Thiên Phủ đứng ở đó, là dấu hiệu có nhà cửa của cha ông để lại, hoặc được làm việc ở cơ sở có tiếng tăm … Nếu Thiên Phủ là \"kho lộ\", \"kho trống\", thì khó giữ cơ nghiệp cha ông."
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "Thiên Tướng cần phải gặp sao tiền bạc (Hóa Lộc, Lộc Tồn), mới có thể tự mua bất động sản"
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "nếu gặp sao tiền bạc (Hóa Lộc, Lộc Tồn) thì sẽ mua thêm nhiều nhà cửa đất đai."
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "Gặp sao tiền bạc (Hóa Lộc, Lộc Tồn), hoặc Phá Quân Hóa Lộc thì có tự mua nhà cửa, nên mua nhà cũ."
+},
+{
+"cung": "dien_trach",
+"y": "có nhà đất, được thừa hưởng hoặc tự mua",
+"cau": "Thiên Tướng ưa gặp Vũ Khúc Hóa Lộc, là dấu hiệu có nhiều sản nghiệp."
+},
+{
+"cung": "dien_trach",
+"y": "nhà cửa hay đổi, khó giữ",
+"cau": "Phải có lần bán nhà, bán ruộng, vườn, xí nghiệp."
+},
+{
+"cung": "dien_trach",
+"y": "nhà cửa hay đổi, khó giữ",
+"cau": "Do Liêm Trinh ở cung Điền Trạch có tính chất phá cơ nghiệp cha ông, cho nên người xưa cho rằng Liêm Trinh không nên nhập cung Điền Trạch … Chỉ khi gặp các sao dữ, hình là ứng nghiệm."
+},
+{
+"cung": "dien_trach",
+"y": "nhà cửa hay đổi, khó giữ",
+"cau": "Phá Quân ở cung Điền Trạch, sáng, là dấu hiệu sản nghiệp cũ bị đứt đoạn;"
+},
+{
+"cung": "dien_trach",
+"y": "nhà cửa hay đổi, khó giữ",
+"cau": "Tử Vi gặp Phá Quân ở cùng cung hoặc chiếu tới, là dấu hiệu có cơ nghiệp cha ông hoặc gia nghiệp, nhưng vì nguyên nhân nào đó mà suy bại."
+},
+{
+"cung": "huynh_de",
+"y": "anh chị em khó hợp hoặc ở xa nhau",
+"cau": "Riêng với Thiên Tướng thì tuy khá giả nhưng hay tranh cãi bất hòa vì Thiên Tướng chủ sự ương ngạnh, cương cường, bất nhẫn."
+},
+{
+"cung": "huynh_de",
+"y": "anh chị em khó hợp hoặc ở xa nhau",
+"cau": "Cự Môn có tính chất anh em bất hòa, cốt nhục tương tàn."
+},
+{
+"cung": "huynh_de",
+"y": "anh chị em khó hợp hoặc ở xa nhau",
+"cau": "Thiên Lương có tính chất \"cô độc và xung khắc, chia lìa\", nên dù gặp tốt tình, cũng không nên hợp tác với người khác."
+},
+{
+"cung": "huynh_de",
+"y": "anh chị em khó hợp hoặc ở xa nhau",
+"cau": "Nếu Phá Quân đóng ở Mệnh Thân nơi chỗ tối giang hỗ phiêu bạt: Vào Huynh Đệ: Cốt nhục bất hòa."
+},
+{
+"cung": "huynh_de",
+"y": "ít anh chị em",
+"cau": "Phá Quân ở cung Huynh Đệ, có thể không có anh em, nếu không, anh em tuổi tác chênh lệch rất nhiều, từ 8 đến 10 tuổi."
+},
+{
+"cung": "menh",
+"y": "có danh phận, địa vị",
+"cau": "Nếu Mệnh ở Tý Ngọ thì càng sáng lạng, phú quý lâu dài, danh lưu hậu thế."
+},
+{
+"cung": "menh",
+"y": "có danh phận, địa vị",
+"cau": "Có Lộc Tồn ở Mệnh thì vinh hiển và sống lâu."
+},
+{
+"cung": "menh",
+"y": "có danh phận, địa vị",
+"cau": "Được hưởng phú quý, nhất là đối với bốn tuổi Giáp Canh Đinh Kỷ gặp Thất Sát ở cung Mệnh ở Dần Thân thì phú quý rất cao."
+},
+{
+"cung": "menh",
+"y": "có danh phận, địa vị",
+"cau": "giàu có đến từ uy tín, chức vụ, vị thế xã hội — tiền bạc tự tìm đến."
+},
+{
+"cung": "menh",
+"y": "có danh phận, địa vị",
+"cau": "Đế tinh sáng (Thái Dương sáng, Thái Âm sáng, Tử Vi, Thiên Phủ chỗ sáng): cấp cao nhất, khí chất lãnh đạo tự chủ cao, dễ làm trụ cột nắm quyền có vị thế."
+},
+{
+"cung": "menh",
+"y": "có danh phận, địa vị",
+"cau": "Một trong những mệnh đẹp nhất Tử Vi cho nữ: phú quý, tài năng cao, khả năng kinh doanh/đầu tư điền sản mạnh, thích nhà to đất rộng, giọng nói hay cuốn hút, vừa có công dung ngôn hạnh vừa hỗ trợ chồng trong kinh doanh."
+},
+{
+"cung": "menh",
+"y": "có danh phận, địa vị",
+"cau": "Lộc Tồn: Là hạnh phúc phú quý."
+},
+{
+"cung": "menh",
+"y": "có danh phận, địa vị",
+"cau": "Sao Hóa Khoa là văn tinh, ở cung Mệnh là người văn chương cẩm tú, thi đỗ cao như cá vượt vũ môn thành rồng bay, hiển đạt chốn triều đình."
+},
+{
+"cung": "menh",
+"y": "có danh phận, địa vị",
+"cau": "Sao Hóa Lộc bao giờ cũng đem đến sự vinh hiển."
+},
+{
+"cung": "menh",
+"y": "có danh phận, địa vị",
+"cau": "… Song lộc trùng phùng chung thân phú quí."
+},
+{
+"cung": "menh",
+"y": "có danh phận, địa vị",
+"cau": "Thiên Cơ, Thiên Lương ở cung Mệnh gia sao tốt, phú quý từ tường."
+},
+{
+"cung": "menh",
+"y": "có danh phận, địa vị",
+"cau": "Thiên Lương cư Ngọ vì quan tư thanh hiển triều đường: (Đóng cung Ngọ, có chức vị lớn trong triều)."
+},
+{
+"cung": "menh",
+"y": "có danh phận, địa vị",
+"cau": "Thiên Tướng làm chủ cung Mệnh là người cả quyết tự chủ ở chức vị giàu sang."
+},
+{
+"cung": "menh",
+"y": "có danh phận, địa vị",
+"cau": "… Được Văn Xương, Văn Khúc chỗ sáng cùng chiếu tới, trong tay sẽ nắm quyền sinh, quyển sát phú quí hơn người."
+},
+{
+"cung": "menh",
+"y": "có danh phận, địa vị",
+"cau": "Tử Vi, Phá Quân mệnh lâm ư Thìn Tuất Sửu Mùi, tái gia sao tốt, phú quý kỳ."
+},
+{
+"cung": "menh",
+"y": "có danh phận, địa vị",
+"cau": "Nếu thêm Tướng Tá hội tụ tất phú quí song toàn và tăm tiếng lẫy lừng."
+},
+{
+"cung": "menh",
+"y": "có tố chất dẫn dắt người khác",
+"cau": "Đó là những người ham hích hoạt động chính trị, có óc và có tài lãnh đạo quần chúng, vận động đám đông, có thủ đoạn tổ chức và hoạt động, nhất là khi đi kèm với các sao là dấu hiệu chính trị, tư pháp như Tàng, Hổ, Thái Tuế, Quan Phù, Thiên Khốc, Thiên Hư."
+},
+{
+"cung": "menh",
+"y": "có tố chất dẫn dắt người khác",
+"cau": "Có năng lực lãnh đạo nên hay muốn lãnh đạo người khác, khó chấp nhận bị sai khiến;"
+},
+{
+"cung": "menh",
+"y": "danh phận vừa phải, khó lên cao",
+"cau": "Hợp công việc ổn định quy mô vừa và nhỏ, không nên cố làm quá lớn hay lên lãnh đạo cao."
+},
+{
+"cung": "menh",
+"y": "danh phận vừa phải, khó lên cao",
+"cau": "Đàng hoàng chuẩn mực nhưng thiếu linh hoạt mưu lược, quá ngay thẳng nên dễ bị lợi dụng, khó bứt phá tiền bạc/công danh."
+},
+{
+"cung": "menh",
+"y": "danh phận vừa phải, khó lên cao",
+"cau": "Có công danh nhưng hiếm đạt vị trí cao."
+},
+{
+"cung": "menh",
+"y": "hiền hòa, nhân hậu",
+"cau": "Khi mạnh: Bước vào đâu thường mang theo cảm giác tử tế và an toàn."
+},
+{
+"cung": "menh",
+"y": "hiền hòa, nhân hậu",
+"cau": "Khi mạnh: Sống tử tế, trách nhiệm và tận tụy đúng với niềm tin của mình."
+},
+{
+"cung": "menh",
+"y": "hiền hòa, nhân hậu",
+"cau": "Nét hiền, dễ gần, trẻ hơn tuổi;"
+},
+{
+"cung": "menh",
+"y": "hiền hòa, nhân hậu",
+"cau": "Người ngoài chỉ thấy Thái Âm hiền mà không biết nội tâm bên trong họ phức tạp đến thế nào."
+},
+{
+"cung": "menh",
+"y": "hiền hòa, nhân hậu",
+"cau": "Ưu điểm: rất coi trọng tổ ấm, nữ mệnh Thiên Tướng là mẫu vợ hiền mẹ đảm biết quán xuyến."
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Khi mạnh: Khí chất riêng vừa có lý trí vừa có cảm xúc, toát ra sự đàng hoàng của người sống có nguyên tắc."
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Nhìn rất hiền lành, khá điềm đạm, phong cách giản dị, tạo được cảm giác đáng tin;"
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Khi mạnh: Có trách nhiệm, rất đáng tin, làm việc có tâm."
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Khi mạnh: Một khi có cảm giác an toàn, họ là kiểu người rất bền, rất trách nhiệm và rất biết lo lắng cho tương lai lâu dài."
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Khi mạnh: Sự điềm đạm đáng tin trở thành chỗ dựa — kiểu người giữ cho mọi thứ trong tập thể và gia đình không bị đổ vỡ."
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Nhìn vào là thấy sự ổn định và cảm giác rất đáng tin: thần thái điềm đạm, chắc chắn, ít khi hấp tấp;"
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Có chất quân tử: giữ uy tín, có lòng tin và trách nhiệm rất cao, có tài hiệu triệu và tài lãnh đạo;"
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Khi mạnh: Trở thành người đáng tin, có trách nhiệm nhưng không quá tự ép mình."
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Khi mạnh: Trách nhiệm, đáng tin, có xu hướng giữ cho mọi thứ vận hành ổn định;"
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "rất mạnh với chữ tín và chữ lễ."
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Khi mạnh: Toát quý khí đáng tin, được tin tưởng giao những việc quan trọng."
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Khi mạnh: Sống tử tế, trách nhiệm và tận tụy đúng với niềm tin của mình."
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Chủ động đứng ra và chịu trách nhiệm: thấy việc là muốn xử lý, thấy sai là sửa, thấy yếu là muốn gánh vác;"
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Vũ Khúc: tạo giá trị, trách nhiệm, gánh vác, thực tế, tự chủ."
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Thiên Tướng: trách nhiệm, chính trực, giữ hình ảnh, cần được công nhận, gánh vác."
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Khi mạnh: Đáng tin bằng kết quả thật — không phải người nói nhiều nhưng thường là người gánh nhiều nhất."
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Quan hệ thực tế: ít kết thân, khó mở lòng, nhưng đã coi ai là người thân thì sống rất trách nhiệm."
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "rất chịu khó, đam mê học tập và công việc, nguyên tắc, coi trọng trách nhiệm và nghiêm túc với những gì đã nhận làm."
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Đàng hoàng chuẩn mực nhưng thiếu linh hoạt mưu lược, quá ngay thẳng nên dễ bị lợi dụng, khó bứt phá tiền bạc/công danh."
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "Việc nhỏ làm chỉn chu trách nhiệm nhưng việc quá lớn vượt sức thì rút lui."
+},
+{
+"cung": "menh",
+"y": "ngay thẳng, giữ lời, có trách nhiệm",
+"cau": "nói chuyện thẳng thắn không vòng vo;"
+},
+{
+"cung": "menh",
+"y": "nóng tính, cương",
+"cau": "Đàn bà có Thiên Tướng chỗ sáng ở Mệnh thì lại có nam tính nhiều hơn nữ tính như can đảm, dũng mãnh, bạo tợn, nhưng rất ghen tuông."
+},
+{
+"cung": "menh",
+"y": "nóng tính, cương",
+"cau": "Liêm Trinh ở cung Mệnh vốn con người phi thường chí khí ưa ngang ngược, nếu lên bằng con đường cách cố đỉnh tân (đường đấu tranh) có thể ở bậc đại quí làm việc giỏi giang."
+},
+{
+"cung": "menh",
+"y": "nóng tính, cương",
+"cau": "Đà La là trợ tinh của Bắc Đẩu, thủ ở Thân Mệnh thì lòng thường làm điều bất chính, dễ bị khóc thầm (ám lệ trường lưu), tính cương mãnh, hành động có thành cũng ngang mà phá cũng phá ngang, phiêu đãng bất định."
+},
+{
+"cung": "menh",
+"y": "sống lâu",
+"cau": "Có Lộc Tồn ở Mệnh thì vinh hiển và sống lâu."
+},
+{
+"cung": "menh",
+"y": "sống lâu",
+"cau": "Đông Âm cùng đứng ở Tý: Phúc hậu và thọ, đẹp đẽ."
+},
+{
+"cung": "menh",
+"y": "sống lâu",
+"cau": "Thiên Lương là sao thọ tinh, giúp tăng tuổi thọ."
+},
+{
+"cung": "menh",
+"y": "sống lâu",
+"cau": "Khi sáng và không bị sao dữ/Tuần Triệt xâm phạm, dù đóng cung nào tuổi thọ cũng khá tốt."
+},
+{
+"cung": "menh",
+"y": "sống lâu",
+"cau": "người có Thiên Lương sống ổn định, có phúc, dễ được che chở, sống lâu, chứ không phải kiểu bứt phá làm giàu mạnh."
+},
+{
+"cung": "menh",
+"y": "sống lâu",
+"cau": "kéo dài tuổi thọ;"
+},
+{
+"cung": "menh",
+"y": "sống lâu",
+"cau": "Lộc Tồn là Bắc Đẩu tinh, chân nhân chỉ tinh là dấu hiệu quí tước và thọ cơ của con người."
+},
+{
+"cung": "menh",
+"y": "sống lâu",
+"cau": "Thiên Cơ ích thọ chỉ tinh, thủ Thân cung Mệnh là người dị thường cùng chiếu tới cùng các sao Thiên Lương, Tả Phù, Hữu Bật, Văn Xương, Văn Khúc làm quan văn thì thanh hiển, làm vũ chức thì trung lương."
+},
+{
+"cung": "menh",
+"y": "sống lâu",
+"cau": "Nam nhân có Thiên Đồng, Thiên Lương tọa Mệnh sáng chủ Phúc Thọ."
+},
+{
+"cung": "menh",
+"y": "sống lâu",
+"cau": "Thiên Đồng tọa cung Mệnh, tính tình ôn hòa tử tế có phúc lộc và đa thọ."
+},
+{
+"cung": "menh",
+"y": "sống lâu",
+"cau": "Trong cung Mệnh có sao, Thái Dương thì phúc thọ nông hậu."
+},
+{
+"cung": "menh",
+"y": "sống lâu",
+"cau": "Ở cung Thân Mệnh người u nhàn nho nhã, thanh tú, khôi ngô, bác học đa văn, cơ biến dị thường, nhất cử thành danh, phúc thọ song toàn."
+},
+{
+"cung": "menh",
+"y": "thích giúp người",
+"cau": "Hành động theo xu hướng bảo vệ, che chở, giúp đỡ;"
+},
+{
+"cung": "menh",
+"y": "thích giúp người",
+"cau": "Thấy việc thì đứng ra giải quyết ngay, thấy vấn đề thì muốn xử lý, thấy người khác khó thì muốn giúp — xắn tay vào tất cả, từ việc lớn đến cơm nước chợ búa, giúp một cách nhiệt tình chứ không phải giúp cho có."
+},
+{
+"cung": "menh",
+"y": "thích giúp người",
+"cau": "Là kiểu người không sống vô tâm được — khó từ chối, khó làm ngơ khi thấy người cần giúp đỡ."
+},
+{
+"cung": "menh",
+"y": "có khiếu văn chương, yêu cái đẹp",
+"cau": "yêu văn chương nghệ thuật;"
+},
+{
+"cung": "menh",
+"y": "có khiếu văn chương, yêu cái đẹp",
+"cau": "Trên Thượng giới Hóa Khoa tinh coi về thi cử văn chương nghiên bút, thủ Thân Mệnh gặp Hóa Quyền, Hóa Lộc chức vị nhất phẩm dù gặp ác sao dữ vẫn là loại văn chương tu sĩ vượt chúng siêu quần."
+},
+{
+"cung": "menh",
+"y": "có khiếu văn chương, yêu cái đẹp",
+"cau": "Sao Hóa Khoa là văn tinh, ở cung Mệnh là người văn chương cẩm tú, thi đỗ cao như cá vượt vũ môn thành rồng bay, hiển đạt chốn triều đình."
+},
+{
+"cung": "menh",
+"y": "có khiếu văn chương, yêu cái đẹp",
+"cau": "Hóa Khoa chủ văn chương thi cử: Hợi Dần Thân Tỵ ở cung Mệnh, công danh khoa bảng tỉnh thông."
+},
+{
+"cung": "no_boc",
+"y": "dễ bị bạn bè, người làm phụ lòng",
+"cau": "Nhân tình phản bội, đa mang."
+},
+{
+"cung": "no_boc",
+"y": "dễ bị bạn bè, người làm phụ lòng",
+"cau": "Phá Quân nhập cung Nô Bộc, do nó hóa khí làm “hao”, nên tính chất cơ bản là bất lợi, là dấu hiệu hao tổn."
+},
+{
+"cung": "no_boc",
+"y": "dễ bị bạn bè, người làm phụ lòng",
+"cau": "“Vũ Khúc, Phá Quân” nếu không Hóa Lộc, là dấu hiệu có bạn bè hay người dưới quyển khẩu thị tâm phi."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Tại Thìn, Tuất, Tỵ: Vợ chồng bỏ nhau."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Nếu chỗ tối: Hôn nhân trắc trở, xung khắc, chia lìa dễ xảy ra, vợ ghen, chồng bất nghĩa."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Xung khắc, chia lìa, vì vợ lăng loàn vì chồng bất nghĩa nếu Phá ở Dẫn Thân, xung khắc, chia lìa nếu ở cùng cung với Tử."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Muộn phu thê hoặc phải chắp nối hai ba lần, nếu Phá ở Thìn Tuất hoặc ở cùng cung với Vũ."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Hai vợ hoặc hai đời vợ;"
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Hai chồng hoặc hai đời chồng;"
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Nếu lại có Hỏa Tinh, Linh Tinh ở cùng cung, sẽ là dấu hiệu bạn đời bị nạn tai, bệnh tật, hoặc xung khắc, chia lìa."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Nếu từng ở chung, hoặc hủy bỏ hôn ước thì có thể tránh phải trải qua hai, ba lần nhân duyên;"
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "nữ mệnh là dấu hiệu sau khi tái giá lấy được chồng mới có sự nghiệp tốt hơn."
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "ở chỗ tối xung khắc, chia lìa"
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Kình Dương, Đà La, Linh Tinh, Hỏa Tinh: Dễ bỏ nhau"
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Có sao Liêm Trinh: Ba lần lấy vợ"
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Cùng Tham Lang: Càng khắc thê"
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Cùng Liêm Trinh: xung khắc, chia lìa"
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Có sao Tham Lang: Vợ chồng đều thường không đẹp ba bốn lần làm chú rể, sáng nên lấy muộn",
+"chac": true
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Cùng Phá Quân: xung khắc, chia lìa"
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "Cùng Kình Dương, Đà La, Linh Tinh, Hỏa Tinh: xung khắc, chia lìa"
+},
+{
+"cung": "phu_the",
+"y": "dễ dang dở, chia tay hoặc cưới hơn một lần",
+"cau": "gặp Kình Dương, Đà La, Linh Hoả, Địa Không, Địa Kiếp xung khắc, chia lìa"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời đứng chủ, giỏi hơn mình",
+"cau": "Chồng là người có quyền chức lớn, nể chồng."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời đứng chủ, giỏi hơn mình",
+"cau": "Vợ hay lấn át quyền chồng, lợi dụng danh quyền chồng."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời đứng chủ, giỏi hơn mình",
+"cau": "C) Ở Phu Thê: Sợ vợ."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời đứng chủ, giỏi hơn mình",
+"cau": "Phu Thê có Hóa Quyền → hôn phối mạnh mẽ dễ can thiệp điều hành."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời đứng chủ, giỏi hơn mình",
+"cau": "Phối ngẫu có quyền uy, công danh, tài lãnh đạo."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời đứng chủ, giỏi hơn mình",
+"cau": "nhiều trường hợp vợ là người nắm quyền quyết định trong gia đình."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời đứng chủ, giỏi hơn mình",
+"cau": "mình phải tôn trọng nể nang họ."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời đứng chủ, giỏi hơn mình",
+"cau": "Khí chất, vị thế, năng lực lãnh đạo, có uy."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời đứng chủ, giỏi hơn mình",
+"cau": "Hôn phối trội hơn, lãnh đạo trong gia đình."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời đứng chủ, giỏi hơn mình",
+"cau": "Nếu cùng làm chung, nam mệnh là dấu hiệu vợ đoạt quyền chồng."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời đứng chủ, giỏi hơn mình",
+"cau": "Thông thường đều là dấu hiệu người bạn đời lộng quyền … gặp “Hỏa Tham”, “Linh Tham”, không có sao duyên tình, là dấu hiệu người bạn đời đột nhiên phát đạt;"
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời đứng chủ, giỏi hơn mình",
+"cau": "Nam mệnh mà cung phu thê gặp Tử Vi, bất luận ở cung độ nào, vợ đều nên có sự nghiệp."
+},
+{
+"cung": "phu_the",
+"y": "người bạn đời đứng chủ, giỏi hơn mình",
+"cau": "mà là dấu hiệu vợ chồng có thể cùng nhau sáng lập sự nghiệp, nhưng người bạn đời phải là nhân vật chính của sự nghiệp."
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Muộn phu thê hoặc phải chắp nối hai ba lần, nếu Phá ở Thìn Tuất hoặc ở cùng cung với Vũ."
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Vợ chồng khá giả tuy chậm phu thê và có thể có lần xa cách nhau nếu Phá ở Tý Ngọ."
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "Có sao Tham Lang: Vợ chồng đều thường không đẹp ba bốn lần làm chú rể, sáng nên lấy muộn"
+},
+{
+"cung": "phu_the",
+"y": "nên cưới muộn, hoặc duyên đến muộn",
+"cau": "gặp Kình Dương, Đà La, Linh Tinh, Hỏa Tinh phải lấy muộn mới tốt"
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng hòa thuận",
+"cau": "Gái có chồng danh giá, có học, hòa thuận."
+},
+{
+"cung": "phu_the",
+"y": "lứa đôi bền lâu",
+"cau": "Tử Vi đi với Tham Lang thì hôn nhân vẫn ổn."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng hòa thuận",
+"cau": "Hôn nhân bình yên ổn định."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng hòa thuận",
+"cau": "hôn nhân ổn định bình dị, ít sóng gió lớn."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng hòa thuận",
+"cau": "Vợ hiền, hôn nhân êm ấm có phúc."
+},
+{
+"cung": "phu_the",
+"y": "vợ chồng hòa thuận",
+"cau": "Thái Dương sáng sáng mạnh thì Thiên Đồng ở Phu Thê cho kết quả tích cực, hôn nhân ổn."
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Nếu chỗ sáng, tùy theo mức độ cao thấp và tùy sự gặp Thái Âm cùng các sao tốt khác, người có Thái Dương sáng sẽ có: Uy quyền, địa vị lớn trong xã hội (quý)."
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Vì vậy, Thái Dương đóng ở cung Quan là tốt nhất đó là biểu tượng của quyền hành, của uy tín, của hậu thuẫn nhờ ở tài năng."
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Công danh tốt, quản lý/làm chủ."
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Tốt khi chỗ sáng đứng độc lập không gặp Tuần Triệt (cách khá đẹp, dễ có công danh vị trí)."
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Có sao Cự Môn sáng võ chức Quyền Quý, văn chức không lâu bền"
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Có sao Kình Dương sáng rất lợi cho võ nghiệp thêm sao tốt quyền quý;"
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Cùng Liêm Trinh Quyền Quý"
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Có sao Liêm Trinh sáng thì võ chức Quyền Quý lâu bền"
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Cùng Thiên Cơ quý hiển"
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Cùng Thái Âm danh chấn biên di"
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Được Tả Phù, Hữu Bật hộ vệ nắm chức quyền lớn rủi tới vào cung nhà nhược thì vẫn tốt như thường."
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Cùng Thiên Đồng Quyền Quý bất tiểu"
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Thái Dương cư thân cung Mệnh tại chỗ sáng sẽ sáng rực rỡ cho công danh con người."
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "(Quan Lộc Thái Dương chỗ sáng gặp Văn Xương chức vị đến nhất phẩm)."
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Cùng Thái Âm quý hiển"
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Có sao Tử Vi sáng gặp Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt chức vị đến phong hầu bá"
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Cùng Tử Vi Quyền Quý"
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Cùng Thiên Phủ quyên quí danh lợi lưỡng toàn, thêm Thiên Tướng nội ngoại quý"
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Cùng Tử Vi văn vũ thành danh"
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Cùng Tử Vi có thể Quyền Quý về văn cũng như võ"
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Cùng Thất Sát lập công danh do những trường hợp đặc biệt"
+},
+{
+"cung": "quan_loc",
+"y": "có chức quyền, được trọng",
+"cau": "Có sao Vũ Khúc sáng ở cùng cung lại có Tả Phù, Hữu Bật, Văn Xương, Văn Khúc ở võ chức dễ làm lớn, được thêm Hóa Khoa, Hóa Quyền, Hóa Lộc còn giàu sang"
+},
+{
+"cung": "quan_loc",
+"y": "công danh trắc trở, lên xuống",
+"cau": "công danh chật vật, nhọc nhằn và nhục nhã."
+},
+{
+"cung": "quan_loc",
+"y": "công danh trắc trở, lên xuống",
+"cau": "Công danh thường lên xuống thất thường, khó ổn định lâu dài, khó đạt đỉnh cao lớn, đa phần dừng ở mức khá."
+},
+{
+"cung": "quan_loc",
+"y": "công danh trắc trở, lên xuống",
+"cau": "Rất kỵ gặp Đà La, không những sự nghiệp phát triển chậm, mà thường thường còn hữu danh vô thực, quyền lực bị khống chế"
+},
+{
+"cung": "quan_loc",
+"y": "công danh trắc trở, lên xuống",
+"cau": "Ở chỗ tối công danh lận đận thêm Kình Dương, Đà La, Linh Tinh, Hỏa Tinh, Địa Không, Địa Kiếp càng xấu"
+},
+{
+"cung": "quan_loc",
+"y": "công danh trắc trở, lên xuống",
+"cau": "Có sao Hỏa Tinh lớn tuổi công danh mới toại, tuổi trẻ long đong thành bại;"
+},
+{
+"cung": "quan_loc",
+"y": "công danh trắc trở, lên xuống",
+"cau": "Trừ phi gặp các bộ sao tốt nói ở mục 4a, Hóa Kỵ ở Quan chủ sự trắc trở về công danh, cụ thể như: Chậm thăng."
+},
+{
+"cung": "quan_loc",
+"y": "công danh trắc trở, lên xuống",
+"cau": "Có chức vụ cao thì không bền."
+},
+{
+"cung": "quan_loc",
+"y": "công danh trắc trở, lên xuống",
+"cau": "Tử Vi, Tham Lang có Địa Không, Địa Kiếp ở cùng cung, phần nhiều sự nghiệp hữu danh vô thực, gặp sóng gió, trắc trở rất lớn."
+},
+{
+"cung": "quan_loc",
+"y": "công danh trắc trở, lên xuống",
+"cau": "Thiên Cơ ở cung Quan Lộc, là dấu hiệu sự nghiệp một đời nhiều biến động, không ổn định."
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Ở cùng cung với Thất Sát cũng làm giàu dễ dàng và nhanh chóng."
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Nhưng Liêm Trinh Hóa Lộc, hoặc có Lộc Tồn ở cùng cung, lại dễ thành \"phú cách\"."
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Thiên Đồng Hóa Lộc, là dấu hiệu vãn niên có thể trở thành \"phú cục\"."
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Thái Âm ở cung Hợi thường dễ gặp cơ hội mà trở thành cự phú;"
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Rất ưa Thái Âm Hóa Lộc, là dấu hiệu phú rồi mới quý;"
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Thái Âm Hóa Lộc, hoặc ở cùng cung với Lộc Tồn, đều là dấu hiệu dư giả;"
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Thiên Phủ phú túc, kiến Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, hữu thành bại."
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Có sao Thiên Tướng phú túc"
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Cùng Lộc Tồn đại phú"
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Thiên Phủ, Vũ Khúc cư Tài Trạch cánh kiêm quyền lộc phú xa ông."
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Tử Vi, Thiên Phủ, Vũ Khúc lâm Tài trạch, kiêm quyền, Lộc phú xa ông."
+},
+{
+"cung": "tai_bach",
+"y": "dư dả, khá giả",
+"cau": "Có sao Tử Vi thóc gạo đầy kho;"
+},
+{
+"cung": "tai_bach",
+"y": "giữ được tiền, tích lũy dần",
+"cau": "Biết giữ tiền, thiên tiết kiệm tích lũy, thích gửi tiền/giữ tài sản dự phòng → tài chính đi lên đều đặn, ít biến động lớn."
+},
+{
+"cung": "tai_bach",
+"y": "giữ được tiền, tích lũy dần",
+"cau": "Liêm Trinh, Thiên Phủ cùng đứng ở hai cung Thìn hoặc Tuất, giỏi tích lũy tiền, mà cũng giỏi kiếm tiền."
+},
+{
+"cung": "tai_bach",
+"y": "giữ được tiền, tích lũy dần",
+"cau": "Thiên Phủ ở cung Tài Bạch, không phải là dấu hiệu giàu có, chỉ là dấu hiệu năng lực giữ tiền và kiếm tiền."
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "Nếu chỗ tối: Thiếu thốn và phá tán, dùng bạo cách."
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "\"Liêm Trinh, Phá Quân\" cùng đứng ở hai cung Mão hoặc Dậu, nguồn tiền tài không ổn định."
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "Thiên Lương ở hai cung Tý hoặc Ngọ, ở cung Tý ưu hơn ở cung Ngọ … Thiên Lương ở cung Tý, cuộc đời gặp nhiều cơ hội kiếm tiền, nhưng \"tán tài\" cũng không ít … Thiên Lương ở cung Ngọ, cơ hội kiếm tiền ít hơn, cơ hội \"tán tài\" cũng ít hơn."
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "Vũ Khúc Hóa Lộc, Hóa Quyền, hay Hóa Khoa mà gặp Địa Không, Địa Kiếp, cuộc đời ắt sẽ có một thời kỳ cảm thấy túng thiếu."
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "Ở Tài Bạch: Tiền vừa đến tay đã hết."
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "Cùng Tử Vi tiền tốn hao nhưng vào nhiều"
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "Cùng Phá Quân đông lai tây khứ tiền vào tay phải ra tay trái"
+},
+{
+"cung": "tai_bach",
+"y": "tự tay làm ra tiền, trước khó sau dễ",
+"cau": "Cự Môn ở cung Tài Bạch, tính chất cơ bản là lao tâm tổn thần để kiếm tiền, hoặc là dấu hiệu dùng tài ăn nói để kiếm tiền;"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài có người giúp",
+"cau": "Thiên Tướng ở cung thiên di, trong các tình hình thông thường đều tốt lành, là dấu hiệu nhờ gần gũi bậc quý nhân mà đắc lợi … nhưng chỉ lợi về hợp tác với người khác, hoặc lui về vị trí phó, không nên lộ sự sắc xảo, không nên khoe tài"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài có người giúp",
+"cau": "Có sao Thiên Cơ xuất ngoại gặp quí nhân, ở nhà hay mang tiếng thị phi"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài có người giúp",
+"cau": "Có sao Thiên Phủ xuất ngoại có quí nhân phù trợ"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài có người giúp",
+"cau": "Cùng Thiên Lương dễ thân với quí nhân"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài có người giúp",
+"cau": "Có sao Thiên Đồng xuất ngoại có quí nhân phù trợ"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài có người giúp",
+"cau": "Có sao Tử Vi, Tả Phù, Hữu Bật xuất ngoại được quí nhân phù trợ phát phúc"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài có người giúp",
+"cau": "Cùng Phá Quân thân với quí nhân"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài kiếm được tiền",
+"cau": "Ưa nhất là gặp sao tiền bạc (Hóa Lộc, Lộc Tồn), sẽ là dấu hiệu buôn bán đắc lợi ở nơi xa."
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài kiếm được tiền",
+"cau": "Vũ Khúc thiên di, cự thương cao cổ."
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài kiếm được tiền",
+"cau": "Cùng Vũ Khúc là tay doanh thương"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài nhiều việc, bôn ba",
+"cau": "nếu tối, thì trôi nổi bất an, bôn ba vất vả."
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài nhiều việc, bôn ba",
+"cau": "Vũ Khúc ở cung Thiên Di, là dấu hiệu sau khi thiên di đến đất khách ắt sẽ rất bận rộn, vất vả;"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài nhiều việc, bôn ba",
+"cau": "Có sao Cự Môn ra ngoài lao tâm bất an, luôn luôn gặp chuyện thị phi"
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài nhiều việc, bôn ba",
+"cau": "Có sao Phá Quân xuất ngoại lao bát, dù sáng tại ngoại cuộc sống cũng bấp bênh nay khá mai tàn",
+"chac": true
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài nhiều việc, bôn ba",
+"cau": "Vào Thiên Di: Bôn tẩu."
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài nhiều việc, bôn ba",
+"cau": "Bị Kình Dương, Đà La, Linh Tinh, Hỏa Tinh xung bôn tẩu"
+},
+{
+"cung": "thien_di",
+"y": "ở yên một chỗ thì hơn",
+"cau": "Phá Quân ở cung Thiên Di, trong các tình hình thông thường đều bất lợi về thiên di, xuất ngoại."
+},
+{
+"cung": "tu_tuc",
+"y": "con sau này có tiếng, có nghề",
+"cau": "Trừ phi ở Dần, Thân thì được ba con, khá giả, quý tử."
+},
+{
+"cung": "tu_tuc",
+"y": "con sau này có tiếng, có nghề",
+"cau": "Con cái hợp 2 nhóm nghề: khối lực lượng (công an, quân đội, ngành kỷ luật cao) và kỹ thuật (xây dựng, cơ khí, công nghiệp, công nghệ, y tế, vận tải);"
+},
+{
+"cung": "tu_tuc",
+"y": "con sau này có tiếng, có nghề",
+"cau": "Con cái sau này thiên về làm kinh tế (kinh doanh, đầu tư, tài chính ngân hàng, có yếu tố nước ngoài);"
+},
+{
+"cung": "tu_tuc",
+"y": "con sau này có tiếng, có nghề",
+"cau": "Tử xương thịnh quý hiển."
+},
+{
+"cung": "tu_tuc",
+"y": "ít con",
+"cau": "Cùng với Phá Quân, Tham Lang thì ít con và xung khắc với cha mẹ."
+},
+{
+"cung": "tu_tuc",
+"y": "ít con",
+"cau": "Ở Tử Tức: Con cái hoặc hiếm muộn hoặc ít thành đạt."
+},
+{
+"cung": "tu_tuc",
+"y": "ít con",
+"cau": "Vào Tử Tức: Hiếm hoi."
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "Trừ phi ở Dần, Thân thì được ba con, khá giả, quý tử."
+},
+{
+"cung": "dien_trach",
+"y": "nhà cửa hay đổi, khó giữ",
+"cau": "Thiên Cơ ở cung Điền Trạch, thông thường là dấu hiệu sự biến động của sản nghiệp;"
+},
+{
+"cung": "dien_trach",
+"y": "nhà cửa hay đổi, khó giữ",
+"cau": "do đó người xưa cho rằng nó liên quan đến cơ nghiệp cha ông lụn bại và bản thân phải tự tạo dựng."
+},
+{
+"cung": "dien_trach",
+"y": "nhà cửa hay đổi, khó giữ",
+"cau": "Thái Dương tối ở cung Điền Trạch, không có cơ nghiệp cha ông, hoặc có mà phá bại, khó được hưởng;"
+},
+{
+"cung": "huynh_de",
+"y": "anh chị em khó hợp hoặc ở xa nhau",
+"cau": "Thiên Cơ ở hai cung Tị hoặc Hợi, ở cung huynh đệ, dù không có sao dữ, cũng là dấu hiệu anh em hoặc bạn bè trở mặt nhau, hiếm có bạn tri giao."
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "Thiên Cơ ở cung Tài Bạch, là dấu hiệu tiền bạc có biến động thay đổi hoặc trồi sụt thất thường."
+},
+{
+"cung": "tai_bach",
+"y": "tiền vào rồi ra, khó giữ",
+"cau": "Thông thường biểu hiện là tiền đến rồi đi, khó tích lũy."
+},
+{
+"cung": "thien_di",
+"y": "ra ngoài có người giúp",
+"cau": "Có sao Liêm Trinh xuất ngoại thông đạt cận quí không nên do đó trong nhà"
+},
+{
+"cung": "tu_tuc",
+"y": "đông con (từ ba người)",
+"cau": "Tham Lang ở hai cung Tý hoặc Ngọ, là dấu hiệu có bốn con, trong đó số đó có hai con trai;"
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Ở Phụ Mẫu: Khắc cha mẹ."
+},
+{
+"cung": "phu_mau",
+"y": "khó gần hoặc xa cha mẹ sớm",
+"cau": "Những bất lợi gồm có: Tử Vi Phá Quân ở cùng cung: khắc cha mẹ, mồ côi, hoặc phải xa cha mẹ, hạnh phúc gia đình kém."
+},
+{
+"cung": "phu_the",
+"y": "lứa đôi bền lâu",
+"cau": "Thiên Tướng - truyền thống, đề cao ổn định và trách nhiệm, gắn bó và tìm cách giải quyết vấn đề thay vì bỏ cuộc."
+},
+{
+"cung": "quan_loc",
+"y": "công danh trắc trở, lên xuống",
+"cau": "Vũ Khúc, Thất Sát ở cùng cung: Hiển đạt võ nghiệp, nhưng thất thường và thăng trầm, thường trấn nhậm ở xa (ảnh hưởng của Vũ Khúc)."
+}
+]
+}

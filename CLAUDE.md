@@ -404,6 +404,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-23 🎓 KẾT QUẢ GIỐNG NHAU Ở MỌI NGƯỜI LÀ DẤU HIỆU MÁY KHÔNG ĐỌC GÌ (ADR-0015)**: máy tìm cách cục đưa cùng 30 mục cho 200 ngày sinh ngẫu nhiên suốt nhiều tháng mà không ai thấy, vì ai cũng chỉ xem lá của mình. Bài học: (1) phần nào "luận riêng cho từng lá" phải có test chạy nhiều lá và đòi kết quả KHÁC nhau; (2) đếm hết 518.400 lá thì ra độ hiếm thật của từng cách, và lộ sáu cách sách có tên mà không lá nào có; (3) tách câu phú khỏi điều kiện của nó thì sách thành tự mâu thuẫn; (4) bản phiên âm làm ta hiểu ngược "cát phùng hung dã cát" (cát gặp hung VẪN cát), phải về chữ Hán; (5) đường lùi "không có bài của mình thì lấy bài chung" biến thành lộ bài của người khác.
 
+- **2026-12-23 🎓 ĐỒNG DẠNG TRƯỚC, DI BIỆT BỔ SUNG, RỒI TÌM NGUYÊN LÝ GỐC (ADR-0019)**: CEO: _"Tinh thần của anh là học đồng dạng. Ý kiến di biệt thì bổ sung. Sau tìm nguyên lý gốc."_ Mỗi cung nay mở đầu bằng điều nhiều sách cùng nói, chỗ nói khác đứng ngay bên cạnh, không bỏ ý nào. Bài học: (1) máy dò chữ xếp ý sai chừng một phần tư → bảng đọc tay, máy chỉ gom ứng viên; (2) đọc tay cũng sai (chừng 18 trên 233): duyệt xong phải đọc lại theo từng ý và mở một lá thật; (3) mệnh đề tách khỏi điều kiện đứng trước nó là câu sai; (4) nhiều sách cùng nói chưa chắc đúng, sách sau chép sách trước, màn hình phải nói rõ.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới

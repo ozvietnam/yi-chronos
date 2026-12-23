@@ -3,7 +3,8 @@
     <h3>Mười hai mặt của đời mình</h3>
     <p class="mhc-dan">
       Mỗi mục là một cung trên lá số. Dưới mỗi cung là lời sách về đúng các sao đang đứng ở đó, đã đổi chữ nghề
-      thành lời thường. Bấm vào nguồn để xem nguyên văn.
+      thành lời thường. Bấm vào nguồn để xem nguyên văn. Ý nào nhiều sách cùng nói thì đặt lên trước, sách nào nói
+      khác thì để ngay bên cạnh. Cùng nói chưa chắc đã đúng, vì sách sau hay chép sách trước.
     </p>
 
     <details v-for="(c, i) in cung" :key="c.cung" class="mhc-cung" :open="i === 0">
@@ -19,10 +20,23 @@
           Cung này không có sao chính. Sách dạy lúc đó mượn sao của cung đối diện để đọc: {{ c.sao.join(', ') }}.
         </p>
 
+        <div v-if="c.dong_dang?.length" class="mhc-dd">
+          <h4>Các sách gặp nhau, và chỗ nói khác</h4>
+          <details v-for="d in c.dong_dang" :key="d.y">
+            <summary>
+              <b>{{ hoaDau(d.y) }}</b> <span class="mhc-phai">{{ aiNoi(d.phai) }}</span>
+              <span v-if="d.khac" class="mhc-khacy">Nói khác: {{ d.khac.y }} <span class="mhc-phai">{{ aiNoi(d.khac.phai) }}</span></span>
+            </summary>
+            <p v-for="t in d.trich" :key="t.phai + t.loi">{{ t.loi }} <small>({{ t.nguon }})</small></p>
+            <p v-for="t in d.khac?.trich || []" :key="'khac' + t.phai + t.loi"><span class="mhc-phai">Nói khác:</span> {{ t.loi }} <small>({{ t.nguon }})</small></p>
+          </details>
+        </div>
+
         <ul v-if="c.cau.length">
           <li v-for="cau in hienRa(c)" :key="cau.atom_id">
             <span class="mhc-rieng">{{ cau.sao }}<template v-if="cau.rieng"> · đúng thế sao của lá này</template></span>
             {{ cau.loi }}
+            <small v-if="cau.benh_nang" class="mhc-phu mhc-dong">Lời sách cổ về một thế sao, không phải chẩn đoán. Có dấu hiệu trong người thì đi khám.</small>
             <small v-if="cau.chua_chac" class="mhc-phu">Máy chưa chắc câu này hợp lá: {{ cau.chua_chac }}.</small>
             <details class="mhc-nguon">
               <summary>{{ cau.la_loi_sach ? '' : 'Diễn giải · ' }}{{ cau.nguon.join(' · ') }}</summary>
@@ -63,6 +77,9 @@ watch(() => props.cung, () => Object.keys(mo).forEach(k => delete mo[k]))  // đ
 const dongSao = c => (c.sao.length ? c.sao.join(', ') + (c.muon_sao ? ' (mượn)' : '') : 'không có sao chính')
 const hienRa = c => (mo[c.cung] ? c.cau : c.cau.slice(0, c.hien))
 
+const hoaDau = s => s[0].toUpperCase() + s.slice(1)
+const aiNoi = p => (p.length > 1 ? `${p.length} phái cùng nói: ${p.join(', ')}` : `theo ${p[0]}`)
+
 // Câu không xếp vào phần chính vẫn mở ra xem được, có nói vì sao để riêng.
 const VI_SAO = {
   cach_xem: 'Chỉ nói cách xem sao, chưa nói gì về người:',
@@ -86,6 +103,13 @@ const nhomKhac = c => Object.entries(VI_SAO)
 .mhc-sao { color: var(--read-text-dim); font-size: 0.92em; }
 .mhc-than { padding: 0 4px 16px; max-width: 70ch; }
 .mhc-than ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.mhc-dd { margin: 0 0 18px; padding: 12px 14px; border: 1px solid var(--read-border); border-radius: 6px; }
+.mhc-dd h4 { margin: 0 0 6px; font-size: 0.95em; color: var(--read-heading); }
+.mhc-dd summary { cursor: pointer; padding: 6px 0; }
+.mhc-dd p { margin: 4px 0 8px; padding-left: 16px; font-size: 0.92em; overflow-wrap: anywhere; }
+.mhc-phai { color: var(--read-text-dim); font-size: 0.88em; }
+.mhc-khacy { display: block; padding-left: 16px; }
+.mhc-dong { display: block; }
 .mhc-rieng { display: block; font-size: 0.82em; font-weight: 600; color: var(--read-heading); }
 .mhc-nguon { font-size: 0.85em; color: var(--read-text-dim); margin-top: 2px; }
 .mhc-nguon > summary { cursor: pointer; }

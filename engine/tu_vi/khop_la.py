@@ -22,6 +22,9 @@ Luật (cố ý NGHIÊNG VỀ GIỮ, chỉ bỏ khi chắc):
 6. Câu nhắc các sao khác mà KHÔNG sao nào trong đó ở cùng cung / cung chiếu (có chữ "giáp" thì tính cả hai
    cung kề)                                                               → không khớp.
    Có ít nhất một sao trong đó → khớp (sách hay liệt kê nhiều trường hợp trong một câu).
+7. Câu đòi sao khác "ở cùng cung" (không kèm "hoặc chiếu") mà các sao ấy chỉ ở cung chiếu, và câu không có
+   trường hợp nào khác hợp lá                                             → không khớp.
+8. Câu mở đầu bằng "Mệnh vô chính diệu" mà cung Mệnh của lá có sao chính  → không khớp.
 Độ sáng (miếu / hãm) KHÔNG dùng để bỏ câu: hai sách có bảng (Tân Biên, Toàn Thư) nói khác nhau ở 107 ô.
 Sao ngoài nhóm máy biết vị trí (Đào Hoa, Thiên Hình, Tuần, Triệt…) không dùng để bỏ câu.
 """
@@ -170,6 +173,31 @@ _HINH_KY_RE = re.compile(r"hình (?:k[ỵị]|khí) (?:giáp|hiệp) ấn", re.I
 _GIAP_RE = re.compile(r"(?<!\w)(?:giáp|kẹp)(?!\w)")  # chữ thường — "Giáp" viết hoa là can
 
 
+_CUNG_CHO_RE = re.compile(r"(?<!\w)(?:(?:ở |đóng |đứng )?cùng(?: một)? cung|đồng (?:cung|độ))(?!\w)(?!\s*,?\s*(?:hoặc|hay|và)\b[^,.;]{0,14}(?:chiếu|hội|đối|xung))", re.IGNORECASE)
+_VCD_RE = re.compile(r"(?<!\w)Mệnh(?:,? (?:cung|Thân|Hóa|ở \w+|ở cung \w+)){0,2},? (?:mà |bị |là )?(?:vô chính (?:diệu|tinh)|VCD|không có (?:sao chính|chính (?:diệu|tinh)))(?!\w)", re.IGNORECASE)
+
+
+def _sao_ro(ve: str) -> list[tuple[str, ...]]:
+    """Sao nêu bằng tên đầy đủ, hoặc bằng dãy tên tắt từ hai sao; một tên tắt đứng lẻ thì không tính ("Giao Hữu")."""
+    day = [_TAT[x] for m in _DAY_TAT_RE.finditer(_TEN_RE.sub("§", ve)) for x in re.findall(_TAT_ALT, m.group(0))]
+    return [(_TEN_MA[m.group(0).lower()],) for m in _TEN_RE.finditer(ve) if m.group(0)[0].isupper()] + day
+
+
+def _ve_cung_cung(t: str) -> list[tuple[list[tuple[str, ...]], bool]]:
+    """[(các sao, có đòi cùng cung không)] cho từng vế câu. Vế đầu không nhắc sao nào là lời nói chung, luôn hợp ([], False)."""
+    for bo in (_TU_VI_MON, _AM_DUONG, _TAC_GIA, _CUNG_KHAC_RE):
+        t = bo.sub("§", t)
+    ra = []
+    for i, ve in enumerate(re.split(r"[.;\n…]|(?<!\w)[Nn]ếu(?!\w)", t)):
+        m = _CUNG_CHO_RE.search(ve)
+        sao = _sao_ro(ve)
+        if m and not re.match(r"\s*với(?!\w)", ve[m.end():]):
+            sao = _sao_ro(ve[:m.start()]) or sao
+        if sao or (i == 0 and len(ve.split()) > 3):
+            ra.append((sao, bool(m) and not re.search(r"(?<!\w)(?:nhất là|càng)(?!\w)", ve)))   # "có … thì càng đúng" chỉ là nêu thêm
+    return ra if any(c for _, c in ra) else []
+
+
 def doc_cau(chu: str) -> dict:
     """Điều kiện đọc được từ chữ của một câu sách (không phụ thuộc lá số)."""
     t = unicodedata.normalize("NFC", chu or "")
@@ -186,6 +214,9 @@ def doc_cau(chu: str) -> dict:
     yc["thu_menh"] = [n for m in _THU_MENH_RE.finditer(t) for n in _ma_trong_cum(m.group(1))]
     yc["giap_sao"] = [n for m in _GIAP_SAO_RE.finditer(t) for n in _ma_trong_cum(m.group(1))]
     yc["cung_khac"] = bool(_CUNG_KHAC_RE.search(t)) and not re.search(r"(?<!\w)[Mm]ệnh(?!\s+tạo)(?!\w)", t)
+
+    yc["cung_cung"] = _ve_cung_cung(t)
+    yc["vcd"] = bool(_VCD_RE.search(re.split(r"[.;]", t.strip(), maxsplit=1)[0]))
 
     # Sao nhỏ: nêu trong câu, và sao nhỏ làm CHỦ THỂ (đứng trước mọi tên sao khác: "Thiên Riêu ở cung nào cũng…").
     nho = [(m.start(), _SAO_NHO[m.group(1)]) for m in _SAO_NHO_RE.finditer(t)]
@@ -317,6 +348,8 @@ def khop(yc: dict, la: dict, sao_chinh: str | None = None, chi_goc: int | None =
     if yc.get("giap_an") and "thien_tuong" in vi_tri and yc["giap_an"] not in giap_an(la):
         ten = "Tài Ấm giáp Ấn" if yc["giap_an"] == "tai_am" else "Hình Kỵ giáp Ấn"
         return KHONG_KHOP, f"câu nói về thế “{ten}”; lá này không có thế đó"
+    if yc.get("vcd") and la.get("menh") is not None and any(p % 12 == la["menh"] for s, p in vi_tri.items() if s in _CHINH):
+        return KHONG_KHOP, "câu dành cho người cung Mệnh không có sao chính"
     goc = vi_tri.get(sao_chinh) if sao_chinh else chi_goc
     if goc is None:
         return CHUA_RO, "máy không biết vị trí để đối chiếu"
@@ -342,6 +375,16 @@ def khop(yc: dict, la: dict, sao_chinh: str | None = None, chi_goc: int | None =
     nhac_chinh = any(sao_chinh in n for nh in yc["sao"] for n in nh["nhom"]) or any(s == sao_chinh for s, _ in yc["hoa"])
     if yc.get("tac_gia") and sao_chinh == "thien_luong" and not nhac_chinh:
         return KHONG_KHOP, "câu nhắc tên soạn giả Thiên Lương, không nói về sao Thiên Lương"
+
+    hong = None      # các sao câu đòi cùng cung mà lá chỉ có ở cung chiếu
+    for sao, cung_cung in yc.get("cung_cung", ()):
+        con = [n for n in sao if sao_chinh not in n]
+        if not con or any((vi_tri.get(m, -1) % 12 == goc) if cung_cung else (m in co_mat) for n in con for m in n if m in vi_tri):
+            hong = None
+            break
+        hong = hong or (con if cung_cung else None)
+    if hong:
+        return KHONG_KHOP, f"câu nói về {', '.join(dict.fromkeys(_ten(n) for n in hong))} ở cùng cung với {ten_chinh}; trên lá này thì không"
 
     rieng = False  # câu nói đúng cấu hình riêng của lá (có sao đi kèm / Hóa mà câu nhắc)
     khac: list[tuple[str, bool]] = []  # (tên để nêu lý do, lá có không)

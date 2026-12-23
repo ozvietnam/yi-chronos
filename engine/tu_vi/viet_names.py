@@ -18,6 +18,26 @@ STAR_VI: dict[str, str] = {
     "dia_khong": "Địa Không", "dia_kiep": "Địa Kiếp",
     "hoa_loc": "Hóa Lộc", "hoa_quyen": "Hóa Quyền",
     "hoa_khoa": "Hóa Khoa", "hoa_ky": "Hóa Kỵ",
+    # Sao nhỏ và các vòng sao (thiếu thì màn hình hiện mã không dấu: "Co Than")
+    "an_quang": "Ân Quang", "bac_si": "Bác Sĩ", "bach_ho": "Bạch Hổ", "bat_toa": "Bát Tọa",
+    "benh_phu": "Bệnh Phù", "chi_boi": "Chỉ Bối", "co_than": "Cô Thần", "dai_hao": "Đại Hao",
+    "dao_hoa": "Đào Hoa", "dieu_khach": "Điếu Khách", "duong_phu": "Đường Phù", "giai_than": "Giải Thần",
+    "ham_tri": "Hàm Trì", "hoa_cai": "Hoa Cái", "hong_loan": "Hồng Loan", "hy_than": "Hỷ Thần",
+    "kiep_sat": "Kiếp Sát", "long_duc": "Long Đức", "long_tri": "Long Trì", "luc_si": "Lực Sĩ",
+    "luu_ha": "Lưu Hà", "nguyet_duc": "Nguyệt Đức", "nguyet_sat": "Nguyệt Sát", "pha_toai": "Phá Toái",
+    "phan_an": "Phan An", "phi_liem": "Phi Liêm", "phong_cao": "Phong Cáo", "phuc_binh": "Phục Binh",
+    "phuc_duc_sao": "Phúc Đức", "phuong_cac": "Phượng Các", "qua_tu": "Quả Tú", "quan_phu": "Quan Phù",
+    "quoc_an": "Quốc Ấn", "tai_sat": "Tai Sát", "tam_thai": "Tam Thai", "tang_mon": "Tang Môn",
+    "tau_thu": "Tấu Thư", "thai_phu": "Thai Phụ", "thai_tue": "Thái Tuế", "thanh_long": "Thanh Long",
+    "thien_duc": "Thiên Đức", "thien_giai": "Thiên Giải", "thien_hinh": "Thiên Hình", "thien_hu": "Thiên Hư",
+    "thien_hy": "Thiên Hỷ", "thien_khoc": "Thiên Khốc", "thien_khong": "Thiên Không",
+    "thien_phuc": "Thiên Phúc", "thien_quan": "Thiên Quan", "thien_quy": "Thiên Quý",
+    "thien_rieu": "Thiên Diêu", "thien_sat": "Thiên Sát", "thien_su": "Thiên Sứ", "thien_tai": "Thiên Tài",
+    "thien_tho": "Thiên Thọ", "thien_thuong": "Thiên Thương", "thien_tru": "Thiên Trù", "thien_y": "Thiên Y",
+    "thieu_am": "Thiếu Âm", "thieu_duong": "Thiếu Dương", "tieu_hao": "Tiểu Hao", "triet": "Triệt",
+    "truc_phu": "Trực Phù", "ts_de_vuong": "Đế Vượng", "ts_trang_sinh": "Tràng Sinh", "tu_phu": "Tử Phù",
+    "tuan": "Tuần", "tuc_than": "Tức Thần", "tue_dich": "Tuế Dịch", "tue_pha": "Tuế Phá",
+    "tuong_quan": "Tướng Quân", "tuong_tinh": "Tướng Tinh", "vong_than": "Vong Thần",
 }
 
 CHI_VI: dict[str, str] = {

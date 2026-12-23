@@ -44,6 +44,12 @@ CORPUS_PROVENANCE = {
         "phai": "Ngũ Uẩn", "phai_code": "tu_vi_bon_ba", "tru": False,
         "vung": "Đương đại VN — soi lá số qua lăng kính Ngũ Uẩn nhà Phật",
     },
+    "nguyet-do-so-menh-tiktok": {
+        "ten_sach": "Nguyệt Đồ Số Mệnh", "ten_han": "",
+        "tac_gia": "Nguyệt Đồ Số Mệnh", "thoi_dai": "2026 (đương đại VN)",
+        "phai": "Nguyệt Đồ", "phai_code": "nguyet_do_so_menh", "tru": False,
+        "vung": "Đương đại VN — thực hành đọc cung Phu Thê, Tử Tức",
+    },
 }
 
 # Hai trụ chính (dày + đối chiếu được trên mọi sao)
@@ -59,6 +65,13 @@ def provenance(corpus_id: str | None) -> dict | None:
     return CORPUS_PROVENANCE.get(corpus_id)
 
 
+def cho_trong(corpus_id: str | None, so: int | None) -> str:
+    """Chỗ trong nguồn. Kho video ghi SỐ VIDEO vào cột trang, nên phải nói là video, không phải trang."""
+    if not so:
+        return ""
+    return f"video số {so}" if (corpus_id or "").endswith("-tiktok") else f"trang {so}"
+
+
 def nhan_xuat_xu(corpus_id: str | None, page: int | None = None) -> str:
     """Nhãn ngắn 'trồng từ vùng nào' cho 1 atom: 「Sách」 — Tác giả (thời đại) tr.X."""
     p = provenance(corpus_id)
@@ -66,7 +79,7 @@ def nhan_xuat_xu(corpus_id: str | None, page: int | None = None) -> str:
         return ""
     s = f"「{p['ten_sach']}」 — {p['tac_gia']} ({p['thoi_dai']})"
     if page:
-        s += f", tr.{page}"
+        s += f", {cho_trong(corpus_id, page)}"
     return s
 
 
