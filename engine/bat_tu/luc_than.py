@@ -4,9 +4,9 @@ Nguồn: Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»: cha mẹ tr. 433, anh
 chồng tr. 464, con cái tr. 501–502.
 
 Mục này kê: sách lấy mười thần nào làm sao của người thân ấy (kèm câu sách), các sao đó lộ trên can nào, tàng
-trong chi nào của lá; rồi chép những câu của chương 12 (cha mẹ), 14 (anh chị em), 16 (con cái) có điều kiện khớp
-với lá, lấy từ sổ `so_doi_song` (mỗi câu một dòng, có trang, có tỉ lệ số lá cùng khớp). Máy không tự viết lời
-luận. Chương 13 (sản nghiệp ông cha, tr. 447–453) chưa chép. Sổ không chép câu đoán sống chết, thọ yểu, mồ côi,
+trong chi nào của lá; rồi chép những câu của chương 12 (cha mẹ), 13 (tổ nghiệp của ông cha), 14 (anh chị em),
+16 (con cái) có điều kiện khớp với lá, lấy từ sổ `so_doi_song` (mỗi câu một dòng, có trang, có tỉ lệ số lá cùng
+khớp). Máy không tự viết lời luận. Sổ không chép câu đoán sống chết, thọ yểu, mồ côi,
 câu đoán sinh trai hay gái, câu về mẹ kế và cha mẹ tái hôn (`so_doi_song.CAU_DE_LAI`).
 """
 
@@ -99,11 +99,17 @@ def analyze_luc_than(bat_tu_state: dict) -> dict:
              "represents": BON_CUNG[pos]} for pos in ("year", "month", "day", "hour")],
         "relations": relations,
         "cha_me": goi_muc(bat_tu_state, "cha_me", bc, "chương 12 «Cha mẹ»"),
+        "to_nghiep": goi_muc(bat_tu_state, "to_nghiep", bc, "chương 13 «Tổ nghiệp của ông cha»"),
+        "loi_mo_to_nghiep": {
+            "cau": ("Một người có giàu sang hay không về nguyên tắc không liên quan với sự thịnh suy của sản nghiệp "
+                    "ông cha"),
+            "trang": 448},
         "anh_em": goi_muc(bat_tu_state, "anh_em", bc, "chương 14 «Anh chị em»"),
         "con_cai": goi_muc(bat_tu_state, "con_cai", bc, "chương 16 «Con cái»"),
         "chua_doi_chieu": (
-            "Chương 13 của sách (sản nghiệp ông cha, tr. 447–453) chưa được chép vào sổ. Sổ cũng không chép các câu "
-            "đoán người thân sống chết, thọ yểu, mồ côi, câu đoán sinh trai hay gái, câu về mẹ kế và cha mẹ tái hôn."),
+            "Sổ mới chép những câu máy xét được bằng phép tính; phần còn lại của bốn chương chưa được chép. Sổ cũng "
+            "không chép các câu đoán người thân sống chết, thọ yểu, mồ côi, câu đoán sinh trai hay gái, câu về mẹ kế "
+            "và cha mẹ tái hôn."),
         "closing": (
             f"Sách viết: «{LOI_BON_CUNG}» (tr. {TRANG_BON_CUNG}). Sao và cung cho biết nên nhìn vào đâu trong lá khi "
             "nghĩ về từng người thân; quan hệ thật thì do người trong cuộc vun đắp."),

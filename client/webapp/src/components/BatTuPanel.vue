@@ -1435,13 +1435,13 @@ function formatSolarDateTime(iso) {
     <div v-if="batTuData" class="sk-trigger-section">
       <button v-if="!lucThanData" class="apply-btn lt-trigger-btn"
         @click="loadLucThan" :disabled="lucThanLoading">
-        {{ lucThanLoading ? "Đang dò câu sách..." : "👪 Lục thân: cha mẹ, anh chị em, con cái" }}
+        {{ lucThanLoading ? "Đang dò câu sách..." : "👪 Lục thân: cha mẹ, ông cha, anh chị em, con cái" }}
       </button>
       <p v-if="lucThanError" class="status-message error">{{ lucThanError }}</p>
     </div>
 
     <template v-if="lucThanData">
-      <h4 class="section-h sk-h">👪 Lục thân: cha mẹ, anh chị em, con cái</h4>
+      <h4 class="section-h sk-h">👪 Lục thân: cha mẹ, ông cha, anh chị em, con cái</h4>
       <p class="lg-paradigm">{{ lucThanData.paradigm_guard }}</p>
 
       <div class="lg-block">
@@ -1460,6 +1460,11 @@ function formatSolarDateTime(iso) {
       </div>
 
       <LoiSachList :goi="lucThanData.cha_me" tieu-de="Câu của chương «Cha mẹ» khớp với lá này" />
+      <LoiSachList :goi="lucThanData.to_nghiep" tieu-de="Câu của chương «Tổ nghiệp của ông cha» khớp với lá này" />
+      <p class="ts-nguon">
+        Tác giả mở chương ấy bằng câu: «{{ lucThanData.loi_mo_to_nghiep.cau }}» (tr. {{ lucThanData.loi_mo_to_nghiep.trang }}).
+        Các câu trên nói về đời ông cha và chuyện ở hay rời quê, không nói về người xem.
+      </p>
       <LoiSachList :goi="lucThanData.anh_em" tieu-de="Câu của chương «Anh chị em» khớp với lá này" />
       <LoiSachList :goi="lucThanData.con_cai" tieu-de="Câu của chương «Con cái» khớp với lá này" />
 

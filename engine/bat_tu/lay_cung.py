@@ -109,7 +109,7 @@ TY_LE_PHAN_TRAM = {"tn_sinh_menh": 21.8, "tn_khac_menh": 19.3, "tn_quy_nhan": 29
 CAU_DE_LAI = (
     {"cau": "Thai nguyên gặp đế vượng tất sẽ thọ lâu.", "trang": 291, "ly_do": "Đoán thọ yểu (Iron Rule #9)."},
     {"cau": "Trong thai nguyên có lộc là sinh vào nhà giàu sang, còn nếu gặp tuần không, vong là rơi vào nhà đói khổ",
-     "trang": 291, "ly_do": "Đoán nhà sinh ra giàu hay nghèo."},
+     "trang": 291, "ly_do": "Sách không nói lộc tính theo can nào; câu lại đoán nhà sinh ra giàu hay nghèo."},
     {"cau": "Thai nguyên bị hình, xung, khắc, hại là cuộc đời gian khổ.", "trang": 291,
      "ly_do": "Sách không nói thai nguyên bị cái gì hình, xung, khắc, hại, nên máy chưa xét được."},
     {"cau": "Nó là hỉ thần, dụng thần thì tốt, là kị thần thì xấu.", "trang": 291,

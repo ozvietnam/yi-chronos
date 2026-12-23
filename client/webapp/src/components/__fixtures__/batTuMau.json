@@ -1522,7 +1522,7 @@
     {
      "cau": "Trong thai nguyên có lộc là sinh vào nhà giàu sang, còn nếu gặp tuần không, vong là rơi vào nhà đói khổ",
      "trang": 291,
-     "ly_do": "Đoán nhà sinh ra giàu hay nghèo."
+     "ly_do": "Sách không nói lộc tính theo can nào; câu lại đoán nhà sinh ra giàu hay nghèo."
     },
     {
      "cau": "Thai nguyên bị hình, xung, khắc, hại là cuộc đời gian khổ.",
@@ -3765,6 +3765,62 @@
     "narrative": "Sổ có 8 câu của chương 12 «Cha mẹ» mà máy xét được. Lá này khớp 0 câu sách khen, 0 câu sách dặn dè chừng và 0 câu mô tả. Đây là phép đếm, không phải lời kết luận."
    }
   },
+  "to_nghiep": {
+   "loi_sach": [
+    {
+     "ma": "tn_kieu_tru_nam",
+     "loai": "ta",
+     "cau": "Kiêu thần đóng ở trụ năm là rời bỏ quê hương.",
+     "trang": 451,
+     "vi_sao": "Chi năm Ngọ có bản khí Đinh, là thiên ấn (kiêu thần là tên khác của thiên ấn).",
+     "ty_le": 18.6,
+     "chia_nhom": false,
+     "rong": false,
+     "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 451",
+     "name": "Sách mô tả (tr. 451)",
+     "narrative": "«Kiêu thần đóng ở trụ năm là rời bỏ quê hương.» Chi năm Ngọ có bản khí Đinh, là thiên ấn (kiêu thần là tên khác của thiên ấn). Khoảng 19% lá số có dấu hiệu này."
+    },
+    {
+     "ma": "tn_tru_nam_ky_than",
+     "loai": "dan",
+     "cau": "Trụ năm là kị thần thì ông cha nghèo đói rách nát.",
+     "trang": 451,
+     "vi_sao": "Can năm Canh thuộc hành kim, là kỵ thần của lá.",
+     "ty_le": 21.9,
+     "chia_nhom": false,
+     "rong": false,
+     "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 451",
+     "name": "Sách dặn dè chừng (tr. 451)",
+     "narrative": "«Trụ năm là kị thần thì ông cha nghèo đói rách nát.» Can năm Canh thuộc hành kim, là kỵ thần của lá. Khoảng 22% lá số có dấu hiệu này."
+    }
+   ],
+   "loi_sach_rong": [
+    {
+     "ma": "tn_tru_nam_sat_ti_kiep_thuong",
+     "loai": "dan",
+     "cau": "Trụ năm là thất sát, tỉ kiếp, thương quan là ông cha đói rách.",
+     "trang": 451,
+     "vi_sao": "Can năm Canh là thương quan.",
+     "ty_le": 39.2,
+     "chia_nhom": false,
+     "rong": true,
+     "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 451",
+     "name": "Sách dặn dè chừng (tr. 451)",
+     "narrative": "«Trụ năm là thất sát, tỉ kiếp, thương quan là ông cha đói rách.» Can năm Canh là thương quan. Khoảng 39% lá số có dấu hiệu này."
+    }
+   ],
+   "tom_dem": {
+    "so_khen": 0,
+    "so_dan": 1,
+    "so_ta": 1,
+    "so_cau_trong_so": 16,
+    "narrative": "Sổ có 16 câu của chương 13 «Tổ nghiệp của ông cha» mà máy xét được. Lá này khớp 0 câu sách khen, 1 câu sách dặn dè chừng và 1 câu mô tả. Đây là phép đếm, không phải lời kết luận."
+   }
+  },
+  "loi_mo_to_nghiep": {
+   "cau": "Một người có giàu sang hay không về nguyên tắc không liên quan với sự thịnh suy của sản nghiệp ông cha",
+   "trang": 448
+  },
   "anh_em": {
    "loi_sach": [
     {
@@ -3801,7 +3857,7 @@
     "narrative": "Sổ có 22 câu của chương 16 «Con cái» mà máy xét được. Lá này khớp 0 câu sách khen, 0 câu sách dặn dè chừng và 0 câu mô tả. Đây là phép đếm, không phải lời kết luận."
    }
   },
-  "chua_doi_chieu": "Chương 13 của sách (sản nghiệp ông cha, tr. 447–453) chưa được chép vào sổ. Sổ cũng không chép các câu đoán người thân sống chết, thọ yểu, mồ côi, câu đoán sinh trai hay gái, câu về mẹ kế và cha mẹ tái hôn.",
+  "chua_doi_chieu": "Sổ mới chép những câu máy xét được bằng phép tính; phần còn lại của bốn chương chưa được chép. Sổ cũng không chép các câu đoán người thân sống chết, thọ yểu, mồ côi, câu đoán sinh trai hay gái, câu về mẹ kế và cha mẹ tái hôn.",
   "closing": "Sách viết: «Căn cứ theo phương pháp cổ: trụ năm là tổ tiên, trụ tháng là cha mẹ, trụ ngày là mình và vợ, trụ giờ là con cái.» (tr. 454). Sao và cung cho biết nên nhìn vào đâu trong lá khi nghĩ về từng người thân; quan hệ thật thì do người trong cuộc vun đắp."
  }
 }

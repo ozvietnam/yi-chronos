@@ -122,7 +122,7 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
 
-  it("mục Lục thân: sao của từng người thân và câu sách ba chương, kèm trang", async () => {
+  it("mục Lục thân: sao của từng người thân và câu sách bốn chương, kèm trang", async () => {
     await bam(".lt-trigger-btn");
     const chu = chuSau("Lục thân:");
     const lt = MAU.luc_than;
@@ -132,7 +132,7 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(chu).toContain(`«${lt.loi_bon_cung.cau}» (tr. ${lt.loi_bon_cung.trang})`);
     for (const r of lt.relations) expect(chu).toContain(`«${r.loi_sach}», tr. ${r.trang}`);
     let soCau = 0;
-    for (const muc of [lt.cha_me, lt.anh_em, lt.con_cai]) {
+    for (const muc of [lt.cha_me, lt.to_nghiep, lt.anh_em, lt.con_cai]) {
       expect(chu).toContain(muc.tom_dem.narrative);
       for (const c of [...muc.loi_sach, ...muc.loi_sach_rong]) {
         soCau += 1;
@@ -141,6 +141,7 @@ describe("BatTuPanel: năm mục đời sống", () => {
       }
     }
     expect(soCau, "lá mẫu phải khớp ít nhất một câu lục thân").toBeGreaterThan(0);
+    expect(chu).toContain(`«${lt.loi_mo_to_nghiep.cau}» (tr. ${lt.loi_mo_to_nghiep.trang})`);
     expect(chu).toContain(lt.chua_doi_chieu);
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });

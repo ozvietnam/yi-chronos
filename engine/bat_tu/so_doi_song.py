@@ -1158,11 +1158,123 @@ def _(b):
         return f"Tài là nhóm nhiều độ nhất ({b.do['tai']:.0f} độ)."
 
 
+# ═══ TỔ NGHIỆP CỦA ÔNG CHA (chương 13, tr. 448–453) ═══
+#
+# Tác giả mở chương (tr. 448): «Một người có giàu sang hay không về nguyên tắc không liên quan với sự thịnh suy của
+# sản nghiệp ông cha». Các câu dưới đây nói về đời ông cha và chuyện ở hay rời quê, không nói về người xem.
+# «Trụ năm là …», «can năm …»: can năm. «Kị thần», «dụng thần»: hành của can năm so với dụng, kỵ của lá.
+# Câu «Can năm đóng ở tử tuyệt, mộ … là tổ tiên suy bại» (tr. 451) chưa chép: ví dụ 2 tr. 452 xét can năm tại lệnh
+# tháng (Bính, tháng Hợi là đất tuyệt), nhưng xét như thế thì lá ví dụ 4 tr. 449 (can năm Ất, tháng Hợi là đất tử)
+# cũng khớp, mà sách luận lá ấy «ông cha rất giàu». Chưa rõ sách xét tại chi nào nên để lại.
+
+@_them("tn_tai_thuc_nam_thang", "to_nghiep", "", "khen", 448, "Trụ năm, trụ tháng có tài, thực là tổ nghiệp hưng thịnh.")
+def _(b):
+    cap = {b.than_can["year"], b.than_can["month"]}
+    if "Thực Thần" in cap and cap & set(TAI):
+        return (f"Can năm {b.can['year']} là {b.than_can['year'].lower()}, can tháng {b.can['month']} là "
+                f"{b.than_can['month'].lower()}.")
+
+
+@_them("tn_can_nam_dung_than", "to_nghiep", "", "khen", 449,
+       "Can năm làm dụng thần là tốt, tức là được âm đức của cha ông để lại.")
+def _(b):
+    if b.dung and STEM_ELEMENT[b.can["year"]] == b.dung:
+        return f"Can năm {b.can['year']} thuộc hành {b.dung}, là dụng thần của lá."
+
+
+@_them("tn_tai_tang_quan_thau", "to_nghiep", "", "khen", 449, "Tài tàng, quan thấu thì nết nhà thịnh vượng.")
+def _(b):
+    if b.tang(*TAI) and not b.lo(*TAI) and b.lo("Chính Quan"):
+        return f"Tài không lộ trên can, chỉ tàng trong chi; chính quan lộ: {b.ke_lo('Chính Quan')}."
+
+
+@_them("tn_nam_thang_xung", "to_nghiep", "", "dan", 450, "Năm tháng xung nhau thì khó giữ được tổ nghiệp.")
+def _(b):
+    if b.xung(b.chi["year"], b.chi["month"]):
+        return f"Chi năm {b.chi['year']} xung chi tháng {b.chi['month']}."
+
+
+@_them("tn_thin_tuat_ngay_gio", "to_nghiep", "", "ta", 451,
+       "Nếu trụ ngày và trụ giờ có thìn, tuất tương xung nhau thì xa rời quê hương là tốt.")
+def _(b):
+    if {b.chi["day"], b.chi["hour"]} == {"Thìn", "Tuất"}:
+        return f"Chi ngày {b.chi['day']}, chi giờ {b.chi['hour']}."
+
+
+@_them("tn_kieu_tru_nam", "to_nghiep", "", "ta", 451, "Kiêu thần đóng ở trụ năm là rời bỏ quê hương.")
+def _(b):
+    o = _tru_mang(b, "year", "Thiên Ấn")
+    return o and f"{o[0].upper()}{o[1:]} (kiêu thần là tên khác của thiên ấn)."
+
+
+@_them("tn_kinh_duong_tru_nam", "to_nghiep", "", "dan", 451, "Trụ năm gặp kình dương là người phá tổ nghiệp.")
+def _(b):
+    if b.chi["year"] == KINH_DUONG[b.nc]:
+        return f"Chi năm {b.chi['year']} là kình dương của can ngày {b.nc}."
+
+
+@_them("tn_lenh_thang_kien_loc", "to_nghiep", "", "dan", 451, "Lệnh tháng kiến lộc là khó giữ được tổ nghiệp")
+def _(b):
+    if b.chi["month"] == LOC_THAN[b.nc]:
+        return f"Chi tháng {b.chi['month']} là lộc của can ngày {b.nc}."
+
+
+@_them("tn_chi_thang_giong_chi_nam", "to_nghiep", "", "ta", 451, "Chi tháng giống chi năm là không có tổ nghiệp.")
+def _(b):
+    if b.chi["month"] == b.chi["year"]:
+        return f"Chi năm và chi tháng cùng là {b.chi['year']}."
+
+
+@_them("tn_tru_nam_ky_than", "to_nghiep", "", "dan", 451, "Trụ năm là kị thần thì ông cha nghèo đói rách nát.")
+def _(b):
+    if b.ky and STEM_ELEMENT[b.can["year"]] == b.ky:
+        return f"Can năm {b.can['year']} thuộc hành {b.ky}, là kỵ thần của lá."
+
+
+@_them("tn_tru_nam_sat_ti_kiep_thuong", "to_nghiep", "", "dan", 451,
+       "Trụ năm là thất sát, tỉ kiếp, thương quan là ông cha đói rách.")
+def _(b):
+    if b.than_can["year"] in ("Thất Sát", "Thương Quan") + TI_KIEP:
+        return f"Can năm {b.can['year']} là {b.than_can['year'].lower()}."
+
+
+@_them("tn_mao_dau_ngay_gio", "to_nghiep", "", "ta", 452, "Ngày giờ mão dậu xung nhau là suốt đời dời chỗ ở.")
+def _(b):
+    if {b.chi["day"], b.chi["hour"]} == {"Mão", "Dậu"}:
+        return f"Chi ngày {b.chi['day']}, chi giờ {b.chi['hour']}."
+
+
+@_them("tn_tru_nam_dich_ma", "to_nghiep", "", "ta", 452, "Trụ năm gặp trạch mã là ông cha đi buôn bán ở bên ngoài.")
+def _(b):
+    if b.co_sao("dich_ma", "year"):
+        return f"Trụ năm ({b.chi['year']}) có dịch mã (sách gọi là trạch mã)."
+
+
+@_them("tn_khong_tai_quan", "to_nghiep", "", "ta", 452,
+       "Năm và tháng không có tài, quan, ngày giờ không có tài quan là tự mình phấn đấu làm nên cơ nghiệp.")
+def _(b):
+    if not b.lo(*TAI, *QUAN_SAT) and not any(b.than_chi[t] in TAI + QUAN_SAT for t in CAC_TRU):
+        return "Bốn trụ không có tài, quan: không lộ trên can nào, cũng không là bản khí của chi nào."
+
+
+@_them("tn_ngay_xung_khac_nam", "to_nghiep", "", "dan", 452, "Trụ ngày xung khắc trụ năm là không dựa được cha ông.")
+def _(b):
+    if b.xung(b.chi["day"], b.chi["year"]) and ELEMENT_CONTROLS[b.hanh_nc] == STEM_ELEMENT[b.can["year"]]:
+        return (f"Chi ngày {b.chi['day']} xung chi năm {b.chi['year']}; can ngày {b.nc} ({b.hanh_nc}) khắc can năm "
+                f"{b.can['year']} ({STEM_ELEMENT[b.can['year']]}).")
+
+
+@_them("tn_kieu_an_deu_co", "to_nghiep", "", "ta", 452, "Tứ trụ đều có kiêu, ấn là ông cha lênh đênh phiêu bạt.")
+def _(b):
+    if b.lo("Thiên Ấn") and b.lo("Chính Ấn"):
+        return f"Thiên ấn (kiêu) và chính ấn cùng lộ: {b.ke_lo('Thiên Ấn')}, {b.ke_lo('Chính Ấn')}."
+
+
 # ═══ Xét ═════════════════════════════════════════════════════════════════════
 
 # Câu khớp với quá nhiều lá thì không giúp người đọc phân biệt lá mình với lá khác: xếp riêng.
 MOC_CAU_RONG = 35.0
-CAC_MUC = ("hon_nhan", "cha_me", "anh_em", "con_cai", "tai_van", "quan_van", "benh_tat", "nam_han")
+CAC_MUC = ("hon_nhan", "cha_me", "to_nghiep", "anh_em", "con_cai", "tai_van", "quan_van", "benh_tat", "nam_han")
 
 
 def xet_muc(state: dict, muc: str, boi_canh: BoiCanh | None = None) -> list[dict]:

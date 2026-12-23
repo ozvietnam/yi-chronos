@@ -35,7 +35,7 @@ CHU_CAM = ("Day Master", "DM ", "DM-", "Support", "Drain", "verdict", "paradigm"
 XUNG_HO = (" Anh ", "của Anh", "cho Anh", "của bạn", "cho bạn", "bạn sẽ", "Bạn sẽ", "của chị", " chị ", "Chị ",
            "anh sẽ", "Anh sẽ")
 TRANG_THEO_MUC = {"hon_nhan": (462, 479), "tai_van": (467, 531), "quan_van": (531, 545), "benh_tat": (557, 572),
-                  "cha_me": (432, 446), "anh_em": (454, 461), "con_cai": (500, 514)}
+                  "cha_me": (432, 446), "to_nghiep": (448, 453), "anh_em": (454, 461), "con_cai": (500, 514)}
 
 
 # ─── Dựng lá ────────────────────────────────────────────────────────────────
@@ -107,7 +107,7 @@ def test_so_nguyen_ven():
         assert a <= l.trang <= b, (l.ma, l.trang)
         assert len(l.cau) >= 20 and "«" not in l.cau, l.ma
     assert Counter(l.muc for l in SO) == {"hon_nhan": 45, "tai_van": 25, "quan_van": 12, "benh_tat": 13,
-                                          "cha_me": 8, "anh_em": 6, "con_cai": 22}
+                                          "cha_me": 8, "to_nghiep": 16, "anh_em": 6, "con_cai": 22}
 
 
 def test_cau_de_lai_co_ly_do():
@@ -430,6 +430,19 @@ def test_vi_du_sach_ti_kiep_kinh_duong_deu_co_trang_461():
     k = _khop(_tim_la("Quý Mão|Ất Sửu|Giáp Tý|Quý Dậu", "nữ"), "anh_em")
     assert "ae_ti_kiep_kinh_duong" in k
     assert "can tháng Ất" in k["ae_ti_kiep_kinh_duong"]["vi_sao"] and "trụ năm" in k["ae_ti_kiep_kinh_duong"]["vi_sao"]
+
+
+def test_vi_du_sach_chuong_to_nghiep():
+    """Bốn lá ví dụ của chương 13, mỗi lá sách luận bằng một câu:
+    ví dụ 4 tr. 449–450 (Ất Dậu, Đinh Hợi, Quý Mão, Bính Thìn): «Trên trụ năm, trụ tháng có tài, thực»;
+    ví dụ 3 tr. 453 (Bính Tý, Canh Tý, Quý Mùi, Quý Hợi): «chi tháng giống chi năm nên "không có tổ nghiệp"»;
+    ví dụ 5 tr. 453 (Kỷ Sửu, Kỷ Tỵ, Tân Hợi, Kỷ Hợi): «rất nhiều kiêu thần … "bỏ tổ nghiệp, rời quê hương"»;
+    ví dụ 6 tr. 453 (Ất Hợi, Giáp Thân, Bính Dần, Kỷ Sửu): «"Tứ trụ gặp cả kiêu và ấn" cho nên đời ông cha nghèo phiêu bạt»."""
+    for chuoi, ma in (("Ất Dậu|Đinh Hợi|Quý Mão|Bính Thìn", "tn_tai_thuc_nam_thang"),
+                      ("Bính Tý|Canh Tý|Quý Mùi|Quý Hợi", "tn_chi_thang_giong_chi_nam"),
+                      ("Kỷ Sửu|Kỷ Tỵ|Tân Hợi|Kỷ Hợi", "tn_kieu_tru_nam"),
+                      ("Ất Hợi|Giáp Thân|Bính Dần|Kỷ Sửu", "tn_kieu_an_deu_co")):
+        assert ma in _khop(_tim_la(chuoi, "nam"), "to_nghiep"), (chuoi, ma)
 
 
 def test_cau_ve_sao_con_cua_nam_khong_hien_cho_nu():
