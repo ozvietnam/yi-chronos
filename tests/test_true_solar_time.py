@@ -1,11 +1,12 @@
 """Tests for true-solar-time correction (Y4 / issue #35)."""
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from core.true_solar_time import (
     adjust_datetime,
     province_longitude,
+    province_mien,
     resolve_longitude,
     solar_offset_minutes,
 )
@@ -58,3 +59,57 @@ def test_cast_bat_tu_true_solar_shifts_boundary_hour():
     solar = cast_bat_tu(birth_datetime_local="1988-06-05T22:55",
                         timezone="Asia/Ho_Chi_Minh", gender="nam", birth_longitude=107.08)
     assert civil["tu_tru"]["pillars"]["hour"] != solar["tu_tru"]["pillars"]["hour"]
+
+
+# ── 1943–1975: đồng hồ chạy sớm, kinh tuyến gốc không còn là 105° Đông (ADR-0032) ──
+
+def test_mien_theo_tinh():
+    assert province_mien("Sài Gòn") == "nam" and province_mien("Huế") == "nam" and province_mien("Cà Mau") == "nam"
+    assert province_mien("Hà Nội") == "bac" and province_mien("Quảng Bình") == "bac"
+    assert province_mien("Quảng Trị") is None      # vĩ tuyến 17 cắt đôi tỉnh này: không đoán
+    assert province_mien(None) is None and province_mien("không-tồn-tại") is None
+
+
+def test_sai_gon_1970_dong_ho_som_mot_gio():
+    """Sài Gòn 15/6/1970, đồng hồ chỉ 7:30 (giờ +8). Giờ mặt trời thật = 7:30 − 60 phút + 6,8 phút (kinh độ) + chênh
+    thời sai; phép cũ quên 60 phút nên ra giờ Thìn, đúng phải là giờ Mão."""
+    lon = province_longitude("Sài Gòn")
+    ra = datetime.fromisoformat(adjust_datetime("1970-06-15T07:30:00", lon, province_mien("Sài Gòn")))
+    assert datetime(1970, 6, 15, 6, 25) <= ra <= datetime(1970, 6, 15, 6, 50)
+    cu = datetime.fromisoformat(adjust_datetime("1990-06-15T07:30:00", lon, "nam"))
+    assert (ra - datetime(1970, 6, 15)) - (cu - datetime(1990, 6, 15)) == timedelta(hours=-1)   # cùng ngày trong năm, chỉ khác đúng một giờ
+
+
+def test_ha_noi_1970_khong_doi():
+    lon = province_longitude("Hà Nội")
+    assert adjust_datetime("1970-06-15T07:30:00", lon, province_mien("Hà Nội")) == adjust_datetime("1990-06-15T07:30:00", lon).replace("1990", "1970")
+    assert datetime.fromisoformat(adjust_datetime("1970-06-15T07:30:00", lon, "bac")).hour == 7
+
+
+def test_chua_biet_mien_thi_giu_nguyen_nhu_truoc():
+    """1960–1975 hai miền khác nhau: chỉ có kinh độ thì không biết miền, không được tự lùi một giờ."""
+    assert datetime.fromisoformat(adjust_datetime("1970-06-15T07:30:00", 106.7)).hour == 7
+
+
+def test_1944_ca_nuoc_som_mot_gio_thi_lui_du_khong_biet_mien():
+    assert datetime.fromisoformat(adjust_datetime("1944-06-15T07:30:00", 105.0)).hour == 6
+    assert datetime.fromisoformat(adjust_datetime("1945-06-15T07:30:00", 105.0)).hour == 5     # giờ Nhật, sớm hai giờ
+
+
+def test_sau_1975_va_truoc_1943_y_nhu_cu():
+    for nam in (1930, 1942, 1976, 1988, 2020):
+        dt = datetime(nam, 6, 5, 22, 55)
+        cho = dt + timedelta(minutes=round(solar_offset_minutes(107.08, dt)))
+        assert adjust_datetime(dt.isoformat(), 107.08, "nam") == cho.isoformat()
+
+
+def test_tu_vi_va_bat_tu_cung_mot_gio_cho_nguoi_sai_gon_1970():
+    """Hai lá của cùng một người phải lùi đồng hồ như nhau: Tử Vi và Bát Tự đều ra giờ Mão, không lá nào ở lại giờ Thìn."""
+    from engine.tu_vi.from_birth import cast_la_so_from_birth
+    lon, mien = province_longitude("Sài Gòn"), province_mien("Sài Gòn")
+    tu_vi = cast_la_so_from_birth(birth_datetime_local="1970-06-15T07:30", gender="nam", birth_province="Sài Gòn")
+    bat_tu = cast_bat_tu(birth_datetime_local="1970-06-15T07:30:00", gender="nam", birth_longitude=lon, birth_mien=mien)
+    assert tu_vi["hour_branch"] == "Mão"
+    assert bat_tu["tu_tru"]["pillars"]["hour"]["branch"] == "Mão"
+    # không gửi tỉnh sinh thì y như trước: vẫn theo giờ đồng hồ
+    assert cast_la_so_from_birth(birth_datetime_local="1970-06-15T07:30", gender="nam")["hour_branch"] == "Thìn"

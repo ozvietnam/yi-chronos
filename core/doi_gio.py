@@ -1,0 +1,111 @@
+"""Giờ đồng hồ ở Việt Nam 1943–1975 → giờ dùng để lập lá số (ADR-0032).
+
+Dùng ở hai nơi: máy tìm giờ sinh (`engine/gio_sinh`) và phép chỉnh giờ mặt trời thật (`core/true_solar_time`).
+
+Từ 1943 tới 1975 giờ pháp định ở Việt Nam bị vặn sớm lên một, có lúc hai tiếng so với múi giờ thứ 7,
+rồi trả về, theo từng chính quyền. Giấy khai sinh ghi giờ ĐỒNG HỒ lúc ấy. Sách Tử Vi in ở Sài Gòn dặn
+phải trừ đi trước khi đổi sang giờ Tý, Sửu…; sách Tứ Trụ cũng dặn bỏ phần giờ mùa hè.
+
+Nguồn:
+- «Tử Vi Hàm Số», Nguyễn Phát Lộc, tr. 8–9: bảng "Các giai đoạn thay đổi giờ chính thức và pháp định ở
+  Việt Nam" (kèm số nghị định, sắc lệnh) và "Bảng đổi giờ sang ra giờ Tử Vi".
+- Sách Tử Vi của Vô Long, trang tệp 16–17: chép lại bảng trên, thêm mốc hết 30/4/1975.
+- Sổ múi giờ quốc tế (tz database, Asia/Ho_Chi_Minh và Asia/Hanoi), dựa trên «Lịch Việt Nam thế kỷ
+  XX–XXI» của Trần Tiến Bình, tr. 49–50, và Công báo 1945, 1955, 1960.
+- «Dự đoán theo Tứ Trụ», Thiệu Vĩ Hoa, tr. 252: "gặp lệnh của mùa hạ cũng phải đổi thành lệnh không phải
+  của mùa hạ để tính giờ".
+
+Mốc chính đi theo sổ múi giờ (có dẫn công báo). Chỗ sách nói khác, và chỗ còn tuỳ vùng, nằm ở `khac`:
+nơi gọi phải xét cả hai giờ chứ không tự chọn một.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timedelta
+
+MIEN = ("bac", "nam")  # ranh là vĩ tuyến 17: từ Vĩnh Linh trở ra là "bac"
+
+_D = datetime
+# (từ lúc nào theo đồng hồ, miền Bắc (trừ, [khả năng khác]), miền Nam (trừ, [khả năng khác]), lời giải thích)
+_MOC: list[tuple[datetime, tuple[int, tuple[int, ...]], tuple[int, tuple[int, ...]], str]] = [
+    (_D(1900, 1, 1), (0, ()), (0, ()), ""),
+    (_D(1942, 12, 31, 23), (1, ()), (1, ()),
+     "Từ đầu năm 1943, cả Đông Dương vặn đồng hồ sớm lên một giờ (nghị định 23/12/1942)."),
+    (_D(1945, 3, 14, 23), (2, (1,)), (2, (1,)),
+     "Đồng hồ chạy theo giờ Nhật, sớm hai giờ. Sổ múi giờ quốc tế ghi bắt đầu từ đêm 14/3/1945; "
+     "«Tử Vi Hàm Số» ghi từ 1/4/1945 theo nghị định 29/3/1945, nên nửa cuối tháng 3 có thể chỉ sớm một giờ."),
+    (_D(1945, 4, 1), (2, ()), (2, ()), "Đồng hồ chạy theo giờ Nhật, sớm hai giờ (nghị định 29/3/1945)."),
+    (_D(1945, 9, 2), (0, (2,)), (0, (2,)),
+     "Sắc lệnh đăng Công báo số 1 năm 1945 trả đồng hồ về múi giờ thứ 7 từ 2/9/1945. «Tử Vi Hàm Số» "
+     "thì vẫn tính sớm hai giờ tới hết tháng 3/1947, nên phải xét cả hai."),
+    (_D(1947, 4, 1), (1, (0,)), (1, (0,)),
+     "Từ 1/4/1947, vùng Pháp kiểm soát dùng giờ sớm một tiếng (nghị định 28/3/1947). Vùng kháng chiến "
+     "vẫn theo múi giờ thứ 7, nên phải xét cả hai."),
+    (_D(1954, 10, 1), (0, (1,)), (1, ()),
+     "Miền Bắc trở về múi giờ thứ 7 trong tháng 10/1954, không rõ ngày. Miền Nam còn sớm một giờ."),
+    (_D(1954, 11, 1), (0, ()), (1, ()), "Miền Nam còn dùng giờ sớm một tiếng; miền Bắc đã về múi giờ thứ 7."),
+    (_D(1955, 7, 1, 1), (0, ()), (0, ()), ""),
+    (_D(1959, 12, 31, 23), (0, ()), (1, ()),
+     "Từ đầu năm 1960, miền Nam (từ vĩ tuyến 17 trở vào) vặn đồng hồ sớm lên một giờ "
+     "(sắc lệnh 362/TTP ngày 30/12/1959). Miền Bắc giữ múi giờ thứ 7."),
+    (_D(1975, 5, 1), (0, ()), (1, (0,)),
+     "Sổ múi giờ quốc tế ghi miền Nam trở về múi giờ thứ 7 ngày 13/6/1975; sách của Vô Long ghi hết "
+     "30/4/1975, nên phải xét cả hai."),
+    (_D(1975, 6, 13), (0, ()), (0, ()), ""),
+]
+
+# Bảng của SÁCH, chép riêng để test so với bảng trên (phép của sách thành phép tính, không so máy với chính nó).
+# «Tử Vi Hàm Số» tr. 9, mốc cuối theo Vô Long tr. 17; chỉ nói về miền Nam sau 1955.
+BANG_SACH_MIEN_NAM: list[tuple[datetime, int]] = [
+    (_D(1900, 1, 1), 0), (_D(1943, 1, 1), 1), (_D(1945, 4, 1), 2), (_D(1947, 4, 1), 1),
+    (_D(1955, 7, 1), 0), (_D(1960, 1, 1), 1), (_D(1975, 5, 1), 0),
+]
+
+# `hien` là dòng cho người đọc. Sách của Trần Tiến Bình em chưa có trong thư viện: chỉ biết qua lời dẫn của sổ múi giờ.
+NGUON = [
+    {"sach": "Tử Vi Hàm Số", "tac_gia": "Nguyễn Phát Lộc", "trang": "8–9",
+     "cau": "Nguyên nhân quan trọng nhất làm cho việc tính giờ sai lạc là giờ ở Việt Nam trồi sụt với thời gian.",
+     "hien": "«Tử Vi Hàm Số», Nguyễn Phát Lộc, tr. 8–9"},
+    {"sach": "Sổ múi giờ quốc tế (tz database)", "tac_gia": "theo Trần Tiến Bình, «Lịch Việt Nam thế kỷ XX–XXI», tr. 49–50",
+     "trang": "Asia/Ho_Chi_Minh, Asia/Hanoi", "cau": "",
+     "hien": "sổ múi giờ quốc tế, phần Việt Nam (dẫn «Lịch Việt Nam thế kỷ XX–XXI» của Trần Tiến Bình, tr. 49–50)"},
+]
+
+
+def nam_co_doi_gio(nam: int) -> bool:
+    """Năm sinh có thể rơi vào lúc đồng hồ chạy sớm (để màn hình biết mà nhắc)."""
+    return 1943 <= nam <= 1975
+
+
+def tra(luc: datetime, mien: str | None = None) -> dict:
+    """Lúc `luc` (giờ đồng hồ, không kèm múi giờ) đồng hồ chạy sớm mấy tiếng.
+
+    `mien` = "bac" | "nam" | None (chưa biết: gộp khả năng của cả hai miền).
+    Trả {"tru": số giờ phải trừ theo mốc chính, "khac": [khả năng khác], "chac": chỉ có một khả năng,
+         "can_mien": hai miền khác nhau ở thời điểm này, "ly_do": lời giải thích}.
+    """
+    if mien not in (None, *MIEN):
+        raise ValueError(f"mien phải là 'bac', 'nam' hoặc None, nhận {mien!r}")
+    dong = max((m for m in _MOC if m[0] <= luc), key=lambda m: m[0], default=_MOC[0])
+    bac, nam, ly_do = dong[1], dong[2], dong[3]
+    can_mien = bac != nam
+    chon = {"bac": [bac], "nam": [nam], None: [nam, bac]}[mien]
+    cac_muc: list[int] = []
+    for chinh, _ in chon:
+        if chinh not in cac_muc:
+            cac_muc.append(chinh)
+    for _, khac in chon:
+        for k in khac:
+            if k not in cac_muc:
+                cac_muc.append(k)
+    return {"tru": cac_muc[0], "khac": cac_muc[1:], "chac": len(cac_muc) == 1,
+            "can_mien": can_mien, "ly_do": ly_do if any(cac_muc) else ""}
+
+
+def gio_lap_la(luc: datetime, tru: int) -> datetime:
+    """Giờ dùng để lập lá số = giờ đồng hồ lùi lại `tru` tiếng."""
+    return luc - timedelta(hours=tru)
+
+
+def tru_theo_sach(luc: datetime) -> int:
+    """Số giờ phải trừ theo đúng bảng của «Tử Vi Hàm Số» (miền Nam). Chỉ để đối chiếu."""
+    return max((m for m in BANG_SACH_MIEN_NAM if m[0] <= luc), key=lambda m: m[0])[1]

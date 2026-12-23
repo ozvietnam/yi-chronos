@@ -181,6 +181,10 @@
    - [x] Đi thử như người mới trên trang thật, ghi chỗ vướng
    - [x] Trang đầu mới, lời mời thay cho báo lỗi, đếm chín bước, ô góp ý; sửa báo cáo Bát Tự và đại vận Hà Lạc
    - [ ] CEO gửi link cho chừng 10 người quen; đọc bảng "Khách dừng ở đâu" và góp ý, sửa bước rơi nhiều nhất
+   - [x] **Tìm lại giờ sinh** dựng lại theo phép phối kiểm của sách, mở cho khách, không cần máy viết; bảng đổi giờ đồng hồ 1943–1975
+         ([ADR-0032](decisions/0032-tim-gio-sinh-theo-sach-va-gio-dong-ho-1943-1975.md)) — nhánh `feat/tim-gio-sinh-theo-sach`, **chờ CEO duyệt gộp**
+   - [ ] Có tự lùi giờ đồng hồ cho mọi lá số của người sinh 1943–1975 không — **chờ CEO quyết** (ADR-0032, mục việc để lại)
+   - [ ] Ứng dụng chat: nếu còn gọi cổng `birth-hour-quiz-v2` thì đổi sang `POST /api/gio-sinh/tim` trước khi gộp — **chờ CEO xác nhận**
    - [ ] Mục riêng cho nữ mệnh trong bài Bát Tự: soát lời theo sách rồi mới bật
 1. [x] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — CEO đồng ý 23/12, [ADR-0027](decisions/0027-kho-chinh-nam-trong-o-luu-ben.md)
 2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**

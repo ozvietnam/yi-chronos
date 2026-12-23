@@ -24,6 +24,7 @@ import api.atomization
 import api.auth
 import api.buoc_di
 import api.cross_paradigm
+import api.gio_sinh
 import api.hoang_cuc
 import api.sync
 import api.thiet_ban
@@ -37,6 +38,7 @@ _ROUTERS = {
     "atomization": api.atomization.router,
     "auth": api.auth.router,
     "buoc_di": api.buoc_di.router,
+    "gio_sinh": api.gio_sinh.router,
     "cross_paradigm": api.cross_paradigm.router,
     "hoang_cuc": api.hoang_cuc.router,
     "sync": api.sync.router,

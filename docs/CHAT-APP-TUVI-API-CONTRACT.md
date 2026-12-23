@@ -15,7 +15,7 @@
 | Lập lá số: Tử Vi / Bát Tự / Hà Lạc | ✅ **LIVE** | Không cần LLM, không cần DB. 200 OK đã verify. |
 | Lập quẻ: Lục Hào | ✅ **LIVE** | Cần `interaction_signal` (entropy động tác). |
 | So khớp tình duyên (Bát Tự + Hôn nhân nạp âm) | ✅ **LIVE** | Offline, không cần LLM/DB. |
-| **Tìm lại giờ sinh (quiz v2)** | ✅ logic LIVE · ⚠️ **cần LLM** | Provider đã chốt: **MiniMax token plan**. Không có provider → endpoint trả `status:error`. |
+| **Tìm lại giờ sinh** | ✅ **ĐỔI 2026-12-23** (ADR-0032) | Không cần LLM, không cần DB, mở cho khách. Bốn cổng `birth-hour-quiz-v2` đã gỡ, xem §4. |
 | Hiệu chỉnh giờ theo **khu vực sinh** (true-solar-time) | ✅ **LIVE 2026-06-18** | `birth_province`/`birth_longitude` optional trên `tu-vi/cast` + `bat-tu/cast`. Xem §6. |
 | Auth / rate-limit | 🟡 **ĐỀ XUẤT** | Xem §1. Hiện endpoint public. |
 
@@ -111,70 +111,75 @@ Quẻ sinh từ **entropy động tác** của user (giữ + di chuyển ngón t
 
 ---
 
-## 4. BÀI TOÁN B — Tìm lại giờ sinh (user không nhớ giờ)
+## 4. BÀI TOÁN B — Tìm lại giờ sinh (user không chắc giờ)
 
-Module **`birth-hour-quiz-v2`**: quiz tương tác nhiều vòng, loại dần 12 giờ ứng viên dựa trên đặc điểm user. Suy **22 trait / 5 domain** mỗi giờ (ngoại hình · tính cách · năng lượng đồng hồ TCM · biến cố đời gồm thời điểm kết hôn · tật ách/bệnh sử) → hỏi câu phân biệt → scoring.
+> **Đổi ngày 2026-12-23 (ADR-0032).** Bản `birth-hour-quiz-v2` đã gỡ: các bảng của nó không có nguồn sách, phải có LLM mới chạy,
+> và cổng `save-result` ghi vào hồ sơ theo mã do bên gọi tự gửi. Bản mới lập lá số Tử Vi cho từng giờ còn ngờ rồi hỏi mấy câu mà sách
+> dùng để phân biệt các lá ấy. Không LLM, không DB, không session, không lưu gì.
 
-> ⚠️ **Cần LLM provider = MiniMax** (đã chốt). Domain tính cách + biến cố đời suy từ LLM. Nếu user chọn "không nhớ gì" (12 ứng viên) → LLM tải nặng, nên gợi ý user thu hẹp buổi (sáng/trưa/chiều/tối).
+| Cổng cũ (đã gỡ, trả 404) | Thay bằng |
+|---|---|
+| `POST /api/yi-wiki/birth-hour-quiz-v2/start` | `POST /api/gio-sinh/tim` không kèm `tra_loi` |
+| `POST /api/yi-wiki/birth-hour-quiz-v2/submit-round` | `POST /api/gio-sinh/tim` kèm `tra_loi` (một lượt, không chia vòng) |
+| `GET /api/yi-wiki/birth-hour-quiz-v2/session/{id}` | không còn: bên gọi tự giữ đầu vào và câu trả lời |
+| `POST /api/yi-wiki/birth-hour-quiz-v2/save-result` | không còn: lấy `ung_vien[].ma` rồi tự cập nhật hồ sơ qua `/api/sync/persons` |
+| `GET/POST /api/yi-wiki/birth-hour-quiz/*` (bản 1) | không còn |
 
-### 4.1 Bắt đầu — `POST /api/yi-wiki/birth-hour-quiz-v2/start`
+### 4.1 Hỏi — `POST /api/gio-sinh/tim`
+
+Không cần đăng nhập. Giới hạn 120 lượt mỗi giờ cho mỗi người gọi (theo `X-User-Id` nếu có khoá dịch vụ, không thì theo IP).
 
 ```jsonc
-{ "birth_date": "1990-08-20", "timezone": "Asia/Ho_Chi_Minh", "gender": "nữ",
-  "hour_range": { "start": 6, "end": 12 } }   // optional — user nhớ mang máng buổi nào
+{ "ngay": "1970-06-15",          // dương lịch, ngày ghi trên giấy tờ
+  "gioi": "nam",                 // "nam" | "nữ"
+  "mien": "nam",                 // "bac" | "nam" | null. Chỉ cần khi sinh 1943–1975 (ranh là vĩ tuyến 17)
+  "biet": { "kieu": "gan", "gio": "07:30" } }
 ```
+`biet` có bốn kiểu:
+
+| `kieu` | Thêm | Nghĩa |
+|---|---|---|
+| `gan` | `gio: "HH:MM"` | có một giờ trên giấy hay nghe nói, nhưng còn ngờ → so với giờ kề gần nhất |
+| `khoang` | `tu`, `den: "HH:MM"` | chỉ nhớ một khoảng giờ đồng hồ |
+| `luc` | `luc: "<mã>"` | chỉ nghe kể "lúc gà gáy"… Mã lấy từ `GET /api/gio-sinh/luc` |
+| `khong` | | không biết gì → xét cả mười hai giờ (mười ba lá: giờ Tý đầu ngày và cuối ngày là hai lá) |
+
 **Response 200:**
 ```jsonc
-{ "status": "ok", "session_id": "<sid>",
-  "candidates": ["Mão","Thìn","Tỵ","Ngọ"],          // giờ ứng viên còn lại
-  "strategy": "two_round",                            // single_round | two_round | three_round
-  "round_1": { "round_num": 1, "total_rounds": 2, "questions": [ <Question> ] } }
+{ "doi_gio": null,               // hoặc { tru, khac, dong_ho, gio_lap_la, lui_ngay, ly_do, nguon[] } khi đồng hồ năm ấy chạy sớm
+  "nam_co_doi_gio": false,
+  "ung_vien": [ { "ma": "1970-06-15T06:00",   // giờ đại diện, ĐÃ lùi đồng hồ: dùng thẳng làm birth_datetime_local
+                  "gio": "Mão", "ten": "Mão", "khoang": "5 đến 7 giờ",
+                  "menh": "Sửu", "chinh_tinh": ["Thiên Lương"], "than_cu": "Thiên Di", … } ],
+  "cau_hoi": [ { "ma": "tinh_net", "cau": "…", "vi_sao": "…", "tuy_chon": false,
+                 "lua_chon": [ { "gia_tri": "can_than", "nhan": "…" }, …, { "gia_tri": "khong_ro", "nhan": "Khó nói…" } ],
+                 "nguon": [ { "sach": "…", "tac_gia": "…", "trang": "…", "cau": "…" } ] } ],
+  "ket_qua": null,               // có ngay khi chỉ còn một giờ ứng viên
+  "sach_con_ghi": [ … ],         // điều sách có ghi mà máy chưa chấm, kèm lý do
+  "luu_y": "Đây là phép phối kiểm… không phải phép đo giờ." }
 ```
-`status:"error"` khi LLM chưa cấu hình (`message` + `hint`).
+`cau_hoi` chỉ gồm câu mà các giờ ứng viên trả lời khác nhau, nên số câu đổi theo từng ngày sinh. Hãy hiện `nguon` và `luu_y` cho người dùng.
 
-**Cấu trúc `<Question>`** (app chat render + thu answer):
-```jsonc
-{ "id": "introvert_extrovert",            // = trait_id, dùng làm KEY khi submit
-  "question": "Bạn thiên về…?",           // text tiếng Việt
-  "domain": "personality",
-  "options": [
-    { "id": "introvert", "label": "Hướng nội", "candidates": ["Mão","Tỵ"] },
-    { "id": "extrovert", "label": "Hướng ngoại", "candidates": ["Thìn","Ngọ"] },
-    { "id": "unsure",    "label": "Tôi không rõ / khó nói", "candidates": [] } ],
-  "weight": 0.8 }
-```
-
-### 4.2 Nộp 1 vòng — `POST /api/yi-wiki/birth-hour-quiz-v2/submit-round`
+### 4.2 Chấm — cùng cổng, gửi lại đầu vào kèm `tra_loi`
 
 ```jsonc
-{ "session_id": "<sid>", "round_num": 1,
-  "answers": { "introvert_extrovert": "introvert", "<trait_id>": "<option_id>" } }
+{ "ngay": "…", "gioi": "…", "mien": …, "biet": { … },
+  "tra_loi": { "tinh_net": "can_than", "suc_voc": "chinh" } }     // map cau_hoi[].ma → lua_chon[].gia_tri
 ```
-`answers` = map **`question.id` → `option.id`**.
-
-**Response 200 — 1 trong 2 nhánh:**
+`ket_qua`:
 ```jsonc
-// còn vòng:
-{ "status": "CONTINUE", "scores": {...}, "candidates_remaining": [...],
-  "next_round": { "round_num": 2, "total_rounds": 2, "questions": [ <Question> ] },
-  "final_result": null }
-
-// xong:
-{ "status": "FINAL",            // hoặc "FINAL_UNCERTAIN"
-  "scores": {...}, "candidates_remaining": ["Tỵ"],
-  "final_result": { "top_chi": "Tỵ", … } }
+{ "muc": "nghieng",              // mot_gio | nghieng_ro | nghieng | chua_tach | chua_tra_loi
+  "dau": "1970-06-15T08:00",     // giờ đứng đầu
+  "con_lai": ["1970-06-15T08:00", "1970-06-15T06:00"],   // các giờ nên đưa cho người dùng tự so
+  "xep_hang": [ { "ma": "…", "phan": 0.7, "ly_do": [ { "ma": "tinh_net", "hop": true, "tra_loi": "…" } ] } ],
+  "so_cau_co_tin": 1 }
 ```
+- Không có mức "chắc chắn". Đừng hiện `phan` như xác suất; web hiện "hợp mấy trên mấy câu".
+- `chua_tach`: phép của sách chỉ đủ sức tách hai giờ liền nhau. Người chọn `khong` thường còn hai giờ cách nhau sáu tiếng.
+- Lỗi đầu vào → `422` với `detail` là chuỗi.
 
-### 4.3 Lấy lại session — `GET /api/yi-wiki/birth-hour-quiz-v2/session/{session_id}`
-
-### 4.4 Lưu kết quả — `POST /api/yi-wiki/birth-hour-quiz-v2/save-result`
-
-```json
-{ "session_id": "<sid>", "person_id": "<id hồ sơ>" }
-```
-Ghi giờ suy ra vào hồ sơ person (`birth_confidence: "approx_hour"`). **Response:** `{ status, person_id, birth_datetime_local, inferred_chi }`. Sau đó dùng `birth_datetime_local` này gọi `/api/tu-vi/cast` để ra lá số đầy đủ.
-
-> **Luồng app chat đề nghị:** user không nhớ giờ → `start` → lặp `submit-round` đến `FINAL` → `save-result` → `tu-vi/cast`.
+> **Luồng app chat đề nghị:** user không chắc giờ → `tim` (hỏi) → hiện `doi_gio` nếu có → user trả lời → `tim` (chấm) → cho user mở lá số
+> của từng giờ trong `con_lai` bằng `ung_vien[].ma` qua `/api/tu-vi/cast` → user tự chọn → app cập nhật hồ sơ.
 
 ---
 
@@ -276,6 +281,9 @@ Backend hiệu chỉnh **true-solar-time** theo kinh độ nơi sinh (lệch gi�
 - Công thức: `Δphút = (kinh_độ − 105.0) × 4 + equation_of_time(ngày)`; dịch giờ sinh civil → giờ mặt trời thật TRƯỚC khi lập trụ Giờ (và xét 早子時 đổi ngày nếu vượt 23h).
 - `birth_longitude` chính xác > `birth_province`. Tỉnh không có trong map → bỏ qua (giữ civil time). App chat nên thu **khu vực sinh** từ form; gửi `birth_longitude` nếu có toạ độ chính xác.
 - Engine: `core/true_solar_time.py` (map tỉnh + EoT). Có thể mở rộng map tỉnh khi cần.
+- **Sinh 1943–1975 (sửa 2026-12-23, ADR-0032):** những năm ấy đồng hồ Việt Nam có lúc chạy sớm một, hai giờ. Trước đây phép chỉnh coi đồng hồ
+  luôn ở múi giờ thứ 7 nên lệch đúng một, hai tiếng. Nay khi gửi `birth_province` backend lùi đúng theo miền (Sài Gòn 1970: 7:30 → khoảng 6:37,
+  giờ Mão). Chỉ gửi `birth_longitude` thì backend không biết miền: quãng nào hai miền khác nhau thì giữ như cũ. Bảng mốc: `core/doi_gio.py`.
 
 ---
 

@@ -57,6 +57,25 @@ def province_longitude(province: str | None) -> float | None:
     return _PROVINCE_LON.get(_norm(province))
 
 
+# Tỉnh từ vĩ tuyến 17 trở vào: từ 1954 tới 1975 đồng hồ ở đây chạy khác miền Bắc (xem core/doi_gio.py).
+# Quảng Trị bị vĩ tuyến 17 cắt đôi (Vĩnh Linh thuộc miền Bắc) nên để trống, không đoán.
+_TINH_MIEN_NAM = {
+    "thua thien hue", "hue", "da nang", "quang nam", "quang ngai", "binh dinh", "phu yen", "khanh hoa",
+    "ninh thuan", "binh thuan", "kon tum", "gia lai", "dak lak", "dak nong", "lam dong", "binh phuoc",
+    "tay ninh", "binh duong", "dong nai", "ba ria vung tau", "vung tau", "ho chi minh", "tphcm", "sai gon",
+    "saigon", "long an", "tien giang", "ben tre", "tra vinh", "vinh long", "dong thap", "an giang",
+    "kien giang", "can tho", "hau giang", "soc trang", "bac lieu", "ca mau",
+}
+
+
+def province_mien(province: str | None) -> str | None:
+    """'bac' | 'nam' theo vĩ tuyến 17, hoặc None khi không biết tỉnh (hay tỉnh bị cắt đôi)."""
+    ten = _norm(province or "")
+    if ten not in _PROVINCE_LON or ten == "quang tri":
+        return None
+    return "nam" if ten in _TINH_MIEN_NAM else "bac"
+
+
 def resolve_longitude(
     *, birth_longitude: float | None = None, birth_province: str | None = None
 ) -> float | None:
@@ -82,13 +101,23 @@ def solar_offset_minutes(longitude: float, dt: datetime) -> float:
     return (longitude - VN_CIVIL_MERIDIAN) * 4.0 + equation_of_time_minutes(dt)
 
 
-def adjust_datetime(birth_datetime_local: str, longitude: float | None) -> str:
-    """Shift an ISO local datetime to true solar time. None longitude → unchanged."""
+def adjust_datetime(birth_datetime_local: str, longitude: float | None, mien: str | None = None) -> str:
+    """Shift an ISO local datetime to true solar time. None longitude → unchanged.
+
+    Từ 1943 tới 1975 đồng hồ Việt Nam có lúc chạy sớm một, hai giờ so với múi giờ thứ 7 (kinh tuyến gốc của
+    đồng hồ là 120° hay 135° Đông chứ không phải 105°). Phép tính cũ coi đồng hồ luôn ở múi 7 nên lệch đúng
+    một, hai tiếng ở những năm ấy (ADR-0032). `mien` ('bac' | 'nam', lấy từ tỉnh sinh) cho biết miền; chỉ lùi
+    khi mọi nguồn cùng nói một số giờ, chỗ còn tuỳ miền hay sách nói khác nhau thì giữ nguyên như trước.
+    """
     if longitude is None:
         return birth_datetime_local
     try:
         dt = datetime.fromisoformat(birth_datetime_local)
     except ValueError:
         return birth_datetime_local
-    shifted = dt + timedelta(minutes=round(solar_offset_minutes(longitude, dt)))
+    from core import doi_gio
+
+    doi = doi_gio.tra(dt.replace(tzinfo=None), mien)
+    som = doi["tru"] if doi["chac"] else 0
+    shifted = dt + timedelta(minutes=round(solar_offset_minutes(longitude, dt)) - 60 * som)
     return shifted.replace(microsecond=0).isoformat()

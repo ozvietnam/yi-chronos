@@ -3,7 +3,7 @@
  * QuickTasksPanel — 3 tác vụ nhanh đầu trang.
  *
  * 1. Xem ngày giờ tốt xấu (chọn ngày)
- * 2. Trắc nghiệm xác định giờ sinh
+ * 2. Tìm lại giờ sinh theo phép phối kiểm của sách (ADR-0032)
  * 3. Xem 2 người có hợp nhau trong hôn nhân
  */
 import { ref, computed, onBeforeUnmount, onMounted, watch } from "vue";
@@ -13,12 +13,12 @@ import { activePerson } from "../stores/userDataStore.js";
 import { CalendarCheck, Clock, HeartHandshake, ScrollText, Flower } from "lucide-vue-next";
 // 2 modal chỉ hiện sau khi bấm → tải riêng, không nằm trong chunk đầu.
 const LifeOverviewModal = lazyPanel(() => import("./LifeOverviewModal.vue"));
-const BirthHourQuizV2 = lazyPanel(() => import("./BirthHourQuizV2.vue"));
+const TimGioSinh = lazyPanel(() => import("./TimGioSinh.vue"));
 const AuspiciousDayPanel = lazyPanel(() => import("./wiki/AuspiciousDayPanel.vue"));
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 
 const activeTask = ref(null);  // null | 'auspicious' | 'quiz' | 'marriage' | 'life'
-// Quiz v2 self-manages state inside BirthHourQuizV2 component.
+const quizSan = ref({});       // ngày sinh, giới tính đã gõ dở ở trang đầu: khỏi bắt gõ lại
 
 // ─── Marriage Compat ──────────────────────────────────
 const mForm = ref({
@@ -88,9 +88,12 @@ async function submitMarriage() {
   }
 }
 
-function openTask(task) {
+function openTask(task, san = null) {
+  if (task === "quiz") {
+    const p = activePerson.value;
+    quizSan.value = { ngay: san?.ngay || p?.birth_datetime_local?.slice(0, 10) || "", gioi: san?.gioi || p?.gender || "" };
+  }
   activeTask.value = task;
-  // quiz v2 self-loads on mount inside BirthHourQuizV2
 }
 
 function closeTask() {
@@ -119,12 +122,12 @@ defineExpose({ openTask });
         </div>
       </div>
 
-      <!-- Card 2: Trắc nghiệm giờ sinh -->
+      <!-- Card 2: Tìm lại giờ sinh -->
       <div class="qt-card quiz" role="button" tabindex="0" @click="openTask('quiz')" @keydown.enter="openTask('quiz')">
         <div class="qt-icon"><Clock :size="30" :stroke-width="2" color="#a78bfa" /></div>
         <div class="qt-body">
           <h4>Tìm lại giờ sinh</h4>
-          <p>Không nhớ giờ sinh? Trả lời ít câu về tính cách và thói quen để khoanh lại giờ gần đúng.</p>
+          <p>Không chắc giờ sinh? Máy lập lá số cho từng giờ còn ngờ, rồi hỏi mấy câu sách Tử Vi dùng để phân biệt.</p>
           <span class="qt-cta">Bắt đầu →</span>
         </div>
       </div>
@@ -160,11 +163,11 @@ defineExpose({ openTask });
     <!-- Modal: Life Overview -->
     <LifeOverviewModal v-if="activeTask === 'life'" @close="closeTask" />
 
-    <!-- ─── Modal: Quiz v2 (bát tự hypothesis comparison) ──── -->
+    <!-- ─── Hộp: Tìm lại giờ sinh. Chọn xong một giờ thì trang đầu nhận (lib/gioSinhChon.js) và hộp tự đóng. ──── -->
     <div v-if="activeTask === 'quiz'" class="qt-modal" @click.self="closeTask">
-      <div class="qt-modal-content qt-modal-wide">
-        <button class="qt-close" @click="closeTask">✕</button>
-        <BirthHourQuizV2 />
+      <div class="qt-modal-content qt-modal-wide qt-modal-doc">
+        <button class="qt-close" aria-label="Đóng" @click="closeTask">✕</button>
+        <TimGioSinh :ngay="quizSan.ngay" :gioi="quizSan.gioi" @chon="closeTask" />
       </div>
     </div>
 
@@ -318,6 +321,9 @@ defineExpose({ openTask });
   position: relative;
   color: #e2e8f0;
 }
+/* Hộp đọc: dùng bảng màu đọc để chữ rõ ở cả nền sáng lẫn nền tối. */
+.qt-modal-doc { background: var(--read-bg); color: var(--read-text); border-color: var(--read-border); }
+.qt-modal-doc .qt-close { background: var(--read-bg-soft); color: var(--read-text-dim); min-width: 36px; min-height: 36px; }
 .qt-close {
   position: absolute; top: 0.6rem; right: 0.8rem;
   background: rgba(167,139,250,0.2);

@@ -2,7 +2,18 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
+**Cập nhật lần cuối:** 2026-12-23 bởi Claude (Fable 5.2)
+
+## Phiên 2026-12-23 (đêm, sau cùng): dựng lại "Tìm lại giờ sinh" — ADR-0032
+- **CEO:** "nghiên cứu làm kỹ cho anh tính năng tìm lại giờ sinh trong hệ thống em nhé."
+- **Thấy gì ở bản cũ:** các bảng không có nguồn sách; phải có máy viết mới chạy (theo mã thì máy chủ hiện không chạy được, chưa đo trên máy chủ
+  vì SSH bị từ chối); khách bấm ở trang đầu gặp 401; cổng lưu kết quả không kiểm chủ hồ sơ.
+- **Nhánh `feat/tim-gio-sinh-theo-sach` (chờ CEO duyệt gộp):** lõi `engine/gio_sinh/tim_gio.py`, cổng `POST /api/gio-sinh/tim` mở cho khách,
+  giao diện `TimGioSinh.vue` (trang đầu và mục Bát Tự), bảng đổi giờ `core/doi_gio.py`. Hai bản cũ và sáu cổng cũ đã gỡ.
+- **Lỗi thật lộ ra thêm:** phép chỉnh giờ mặt trời thật lệch đúng một tiếng với người sinh miền Nam 1960–1975; đã sửa, Tử Vi và Bát Tự lùi như nhau.
+- **Chờ CEO quyết:** (1) có tự lùi giờ đồng hồ cho mọi lá số 1943–1975 không; (2) ứng dụng chat còn gọi cổng cũ không (hợp đồng mục 4 đã viết lại).
+- **Khi thêm dấu hiệu tìm giờ:** phải có sách, trang, câu trích; sách có ví dụ làm trọn thì chép thành test (đã chép ví dụ tuổi Kỷ Mùi của «Tử Vi Giảng Minh»).
+- **Thử trên trang:** thư mục làm việc phụ không có kho sách nên bước mở lá số báo lỗi ở máy thử; phần ấy không đổi trong đợt này.
 
 ## Phiên 2026-12-23 (đêm muộn): dồn cho người dùng thật đầu tiên — ADR-0031
 - **CEO:** "Duyệt kết hoạch em đề xuất. Triển khai luôn, tự hành , không hỏi." Kế hoạch ba việc: đi thử như người mới; sửa chỗ làm người ta bỏ

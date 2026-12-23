@@ -109,14 +109,15 @@ def test_moi_cong_cung_mot_thang(cong, sinh, thang, ngay):
     assert ls["menh_index"] == cung_menh_index(thang, ls["hour_index"])
 
 
-def test_bai_hoi_gio_sinh_dung_thang_va_nam_am():
-    from engine.yi_wiki.birth_hour_quiz_v2.pillars import build_candidates
-    from engine.yi_wiki.birth_hour_quiz_v2.rules.tat_ach import _safe_cast_la_so
-    nhuan = _safe_cast_la_so(build_candidates("1976-10-10", "Asia/Ho_Chi_Minh", (9, 11), gender="nam")[0])
-    assert nhuan["lunar_month"] == 9
-    # 08/02/1961: sau Lập Xuân, trước Tết → Tử Vi vẫn là năm Canh Tý
-    truoc_tet = _safe_cast_la_so(build_candidates("1961-02-08", "Asia/Ho_Chi_Minh", (9, 11), gender="nam")[0])
-    assert (truoc_tet["year_stem"], truoc_tet["year_branch"]) == ("Canh", "Tý")
+def test_tim_gio_sinh_dung_thang_va_nam_am():
+    """Máy tìm giờ sinh (ADR-0032) lập lá cho từng giờ còn ngờ: tháng nhuận và năm âm phải theo cùng quy ước."""
+    from engine.gio_sinh.tim_gio import CHI, tim
+    mot_gio = {"kieu": "khoang", "tu": "10:00", "den": "10:00"}
+    nhuan = tim(ngay="1976-10-10", gioi="nam", biet=mot_gio)["ung_vien"][0]         # 17 tháng 8 nhuận: tính tháng 9
+    assert (nhuan["gio"], nhuan["menh"]) == ("Tỵ", CHI[cung_menh_index(9, 6)])
+    # 08/02/1961: sau Lập Xuân, trước Tết → Tử Vi vẫn là năm Canh Tý (can dương), chưa sang Tân Sửu (can âm)
+    truoc_tet = tim(ngay="1961-02-08", gioi="nam", mien="bac", biet=mot_gio)["ung_vien"][0]
+    assert truoc_tet["tuoi_duong"] is True
 
 
 def test_quet_ma_khong_cho_nao_dua_thang_tho_vao_phep_an():
