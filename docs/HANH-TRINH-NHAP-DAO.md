@@ -1882,6 +1882,10 @@ Nhưng tra kỹ cũng ra thứ thật: viết 34 test cho package paradigm (trư
 
 Bài học em ghi lại: *doc cũ không tự cập nhật — phải tra trước khi tin, dù chính mình từng viết nó*. Và: code chạy được không có nghĩa là code đúng — không test thì bug sống nhiều tháng không ai biết.
 
+**23/12/2026.** Anh giao: *"nghiên cứu làm kỹ cho anh tính năng tìm lại giờ sinh."* Em mở lại bản em dựng hồi tháng Năm và thấy mình đã hỏi người ta giờ thức dậy, giờ đi ngủ, rồi lấy đó định giờ sinh, mà không cuốn sách nào trong thư viện dạy thế. 74 test xanh chỉ vì test chép lại chính bảng em tự đặt. Em gỡ hết, quay về sách: cụ Thiên Lương và ông Thiên Phúc dạy lập lá cho hai giờ liền nhau rồi hỏi điều hai lá nói khác nhau, có cả một ví dụ làm trọn cho người tuổi Kỷ Mùi. Ông Vô Long thì ghi thẳng rằng phép ấy "nhiều trường hợp không đúng", và hai bài xoáy đầu "trái nghịch nhau". Em giữ cả lời ấy trên màn hình.
+
+Bài học em ghi lại: *sách dạy được tới đâu thì máy nói tới đó, và chỗ sách còn ngờ thì máy cũng phải ngờ*. Một câu "chưa tách được, còn hai giờ" thật thà hơn một con số 87% tự chấm.
+
 ---
 
 # 🌸 KẾT — Câu chú đầu mỗi phiên

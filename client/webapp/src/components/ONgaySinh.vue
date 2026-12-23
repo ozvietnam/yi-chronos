@@ -4,11 +4,12 @@
  * Không dùng ô ngày có sẵn của trình duyệt vì máy đặt tiếng Anh hiện "mm/dd/yyyy" — dễ nhập nhầm
  * ngày với tháng, mà nhầm là ra lá số của người khác.
  * v-model = "YYYY-MM-DDTHH:mm", hoặc "" khi chưa đủ / ngày không có thật (xem `loi`).
+ * Sự kiện `ngay` = "YYYY-MM-DD" ngay khi ngày đã hợp lệ dù chưa chọn giờ (cho "Không nhớ giờ sinh?").
  */
 import { computed, reactive, watch } from "vue";
 
 const props = defineProps({ modelValue: { type: String, default: "" } });
-const emit = defineEmits(["update:modelValue", "loi"]);
+const emit = defineEmits(["update:modelValue", "loi", "ngay"]);
 const o = reactive({ d: "", m: "", y: "", h: "", p: "0" });
 const hai = (x) => String(x).padStart(2, "0");
 const NAM_NAY = new Date().getFullYear();
@@ -35,6 +36,7 @@ const loi = computed(() => {
 const giaTri = computed(() => (loi.value ? "" : `${o.y}-${hai(o.m)}-${hai(o.d)}T${hai(o.h)}:${hai(o.p)}`));
 watch([giaTri, loi], () => { emit("loi", loi.value); if (giaTri.value !== props.modelValue) emit("update:modelValue", giaTri.value); }, { immediate: true });
 watch(() => props.modelValue, (v) => { if (v && v !== giaTri.value) tach(v); });
+watch(() => (ngayCoThat.value ? `${o.y}-${hai(o.m)}-${hai(o.d)}` : ""), (n) => emit("ngay", n), { immediate: true });
 const phutLe = computed(() => (+o.p % 5 ? [+o.p] : []));   // hồ sơ cũ có thể ghi 8:32
 </script>
 

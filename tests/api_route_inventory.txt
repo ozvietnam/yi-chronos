@@ -141,6 +141,8 @@ GET /api/email/resend/status
 POST /api/email/resend/test
 POST /api/family-resonance
 POST /api/feedback
+GET /api/gio-sinh/luc
+POST /api/gio-sinh/tim
 POST /api/gop-y
 GET /api/gps-accuracy
 GET /api/gps-day
@@ -452,12 +454,6 @@ POST /api/yi-wiki/auspicious-day
 GET /api/yi-wiki/auspicious-intents
 GET /api/yi-wiki/authors
 GET /api/yi-wiki/authors/{author_id}
-POST /api/yi-wiki/birth-hour-quiz-v2/save-result
-GET /api/yi-wiki/birth-hour-quiz-v2/session/{session_id}
-POST /api/yi-wiki/birth-hour-quiz-v2/start
-POST /api/yi-wiki/birth-hour-quiz-v2/submit-round
-POST /api/yi-wiki/birth-hour-quiz/analyze
-GET /api/yi-wiki/birth-hour-quiz/questions
 GET /api/yi-wiki/case-studies
 POST /api/yi-wiki/cast/niennguyetnhatthoi
 GET /api/yi-wiki/cau-chu
