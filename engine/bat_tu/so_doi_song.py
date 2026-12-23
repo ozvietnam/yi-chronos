@@ -1,6 +1,6 @@
 """Sổ câu sách về các mặt đời sống (hôn nhân, lục thân, tài vận, quan vận, bệnh tật, năm hạn).
 
-Nguồn: Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», chương 12–21 (tr. 432–572) và chương 24 (tr. 652–653).
+Nguồn: Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», chương 12–22 (tr. 432–582) và chương 24 (tr. 652–653).
 
 Mỗi dòng của sổ là MỘT câu nguyên văn của sách, số trang, và điều kiện để máy xét trên lá. Máy chỉ đưa câu
 ra khi lá có đúng điều kiện ấy, và nói rõ vì sao khớp. Máy không tự viết lời luận.
@@ -11,7 +11,8 @@ trong `QUY_UOC`; mỗi quy ước dựa vào ví dụ có lá của chính sách
 Sổ KHÔNG chép các câu thuộc mấy loại sau (kê ở `CAU_DE_LAI`, chờ CEO quyết):
   1. câu nói về sống chết của người thân (vợ mất, mất chồng, tử vong);
   2. câu chê hạnh kiểm («dâm loạn», «theo trai», «ngu», «hung bạo»);
-  3. câu theo nếp nhiều vợ ngày xưa (vợ lẽ, tì thiếp).
+  3. câu theo nếp nhiều vợ ngày xưa (vợ lẽ, tì thiếp);
+  4. câu lấy tên dụng thần làm điều kiện (tr. 581), vì máy chọn dụng thần chưa trùng đủ với ví dụ của sách.
 """
 from __future__ import annotations
 
@@ -19,7 +20,8 @@ from dataclasses import dataclass
 from typing import Callable
 
 from . import so_luan as S
-from .constants import BRANCH_ELEMENT, ELEMENT_CONTROLS, ELEMENT_GENERATES, STEM_ELEMENT, STEM_POLARITY
+from .constants import (BRANCH_ELEMENT, EARTHLY_BRANCHES, ELEMENT_CONTROLS, ELEMENT_GENERATES, HEAVENLY_STEMS,
+                        STEM_ELEMENT, STEM_POLARITY)
 from .do_vuong import TANG_CAN_DO, hanh_theo_nhom
 from .luu_nien import LUC_HAI, LUC_HOP, LUC_XUNG, TAM_HINH_GROUPS, TAM_HOP, TU_HINH, TUONG_HINH
 from .than_sat import KINH_DUONG, LOC_THAN, THIEN_AT_QUY_NHAN
@@ -82,10 +84,15 @@ CAU_DE_LAI = {
                        "ly_do": "Nói chuyện riêng của cha mẹ (mẹ kế, hai đời vợ, hai đời chồng) từ dấu hiệu rất nhiều lá cùng có."},
     "chuc_quan_xua": {"vi_du": "«Củng lộc, củng quý thuần tuý là bậc vương hầu» (tr. 533)",
                       "ly_do": "Phẩm hàm triều đình xưa; phần lớn điều kiện cũng không xét được bằng phép tính."},
+    "theo_ten_dung_than": {"vi_du": "«Dụng thần là chính quan. Tính tình quang minh chính trực.» (tr. 581)",
+                           "ly_do": "Điều kiện của câu là tên dụng thần. Đem 40 lá sách tự luận (tr. 397–431) cho máy "
+                                    "chạy thì hành dụng thần máy chọn chỉ trùng sách ở 16 lá; gắn một nét tính cách "
+                                    "vào tên ấy là dựng trên nền chưa chắc."},
 }
-# Các trang đã đọc (tr. 462–479, 519–528, 531–542, 557–561) có chừng 930 câu, máy tách theo dấu chấm.
-# Phần lớn số câu không vào sổ là vì điều kiện không xét được bằng phép tính, không phải vì thuộc năm loại trên.
-TONG_CAU_CAC_TRANG_DA_DOC = 930
+# Các trang đã đọc có chừng 1.990 câu, máy tách theo dấu chấm: tr. 462–479, 519–528, 531–542, 557–561 chừng 950 câu;
+# bốn chương lục thân (tr. 432–461, 500–514) chừng 810 câu; chương tính cách (tr. 573–582) chừng 230 câu.
+# Phần lớn số câu không vào sổ là vì điều kiện không xét được bằng phép tính, không phải vì thuộc các loại trên.
+TONG_CAU_CAC_TRANG_DA_DOC = 1990
 
 QUY_UOC = {
     "đóng ở ngày": "thần của bản khí chi ngày (nhân nguyên nhiều độ nhất, bảng tr. 342), hoặc thần của một nhân "
@@ -1270,11 +1277,290 @@ def _(b):
         return f"Thiên ấn (kiêu) và chính ấn cùng lộ: {b.ke_lo('Thiên Ấn')}, {b.ke_lo('Chính Ấn')}."
 
 
+# ═══ TÍNH CÁCH (chương 22, tr. 573–582) ═════════════════════════════════════
+#
+# Chương này có ba kiểu câu. (a) Câu rời về một dấu hiệu (mục I, II): sổ chép những câu xét được bằng phép sẵn có.
+# (b) Bảng «xem cá tính theo dụng thần của chính cách» và «của ngoại cách» (mục V, VI): chép đủ 18 câu.
+# (c) Bảng theo «vượng quá, vượng vừa, vừa phải, nhược quá» của hành nhật chủ (mục III, tr. 578–581): sách không cho
+# mốc của bốn mức ấy nên để lại. Câu chê nặng lời («tiểu nhân», «hung ác», «gian dối», «bất nhân bất nghĩa»…)
+# thuộc loại `che_hanh_kiem`, vẫn để ngoài sổ chờ CEO quyết; bốn câu «nhật chủ vượng, nhược có hay không có khắc chế,
+# sinh phù» (tr. 582) đi thành bộ mà hai câu trong bộ là câu chê, nên để lại cả bộ.
+
+LOI_DAN_TINH_CACH = ("Những điều trên đây chỉ mới nói được một cách đại thể, khái quát về cá tính. Trong thực tiễn cần "
+                     "phải kết hợp với kinh nghiệm mới có thể nói được chính xác, tức là khi vận dụng phải linh hoạt "
+                     "không câu nệ.")
+TRANG_LOI_DAN_TINH_CACH = 582
+LOI_MO_TINH_CACH = ("Tính cách của con người, theo ngũ hành đại thể chia ra: mộc chủ về nhân đức; hỏa chủ về lễ độ; thổ "
+                    "về tín; kim chủ về nghĩa; thuỷ chủ về trí.")
+TRANG_LOI_MO_TINH_CACH = 573
+QUY_UOC["hành nhiều, hành vượng (chương tính cách)"] = (
+    "hành nhiều độ nhất của lá theo phép chấm điểm tr. 331–355 (phép ấy đã tính cả lệnh tháng). Lời «vì sao khớp» ghi "
+    "cả số độ của hành đứng kế, để người đọc thấy hơn nhiều hay hơn ít.")
+
+
+def _hanh_dung_dau(b) -> tuple[str, str]:
+    xep = sorted(b.do_hanh, key=lambda h: -b.do_hanh[h])
+    return xep[0], (f"Theo phép chấm điểm (tr. 331–355), {xep[0]} là hành nhiều độ nhất của lá "
+                    f"({b.do_hanh[xep[0]]:.0f} độ; kế đó là {xep[1]}, {b.do_hanh[xep[1]]:.0f} độ).")
+
+
+def _cau_theo_hanh(*cap: tuple[str, str]):
+    """Câu có một hay hai vế, mỗi vế nói về một hành đứng đầu."""
+    def xet(b):
+        dau, vi_sao = _hanh_dung_dau(b)
+        for hanh, ve in cap:
+            if hanh == dau:
+                return vi_sao + (f" Tức vế «{ve}» của câu." if len(cap) > 1 else "")
+    return xet
+
+
+_them("tc_kim_nhieu_moc_thinh", "tinh_cach", "", "ta", 574,
+      "Trụ kim nhiều là người uy vũ cứng rắn, người mộc thịnh là người có lòng trắc ẩn.",
+      chia_nhom=True)(_cau_theo_hanh(("kim", "kim nhiều"), ("mộc", "mộc thịnh")))
+_them("tc_thuy_nhieu", "tinh_cach", "", "ta", 574, "Thuỷ nhiều là người thông minh khéo léo.",
+      chia_nhom=True)(_cau_theo_hanh(("thủy", "thuỷ nhiều")))
+_them("tc_tho_moc_vuong", "tinh_cach", "", "ta", 574, "Thổ vượng là người có chữ tín, mộc vượng thì nhân từ.",
+      chia_nhom=True)(_cau_theo_hanh(("thổ", "thổ vượng"), ("mộc", "mộc vượng")))
+_them("tc_hoa_kim_vuong", "tinh_cach", "", "ta", 574,
+      "Hỏa vượng thì tính nóng mà hùng biện, kim vượng thì danh cao nghĩa trọng.",
+      chia_nhom=True)(_cau_theo_hanh(("hỏa", "hỏa vượng"), ("kim", "kim vượng")))
+_them("tc_thuy_vuong", "tinh_cach", "", "ta", 574, "Thủy vượng là người túc trí đa mưu.",
+      chia_nhom=True)(_cau_theo_hanh(("thủy", "thủy vượng")))
+
+
+@_them("tc_chinh_an_nhieu", "tinh_cach", "", "khen", 573, "Chính ấn nhiều là người thông minh, ung dung tự tại, hiền từ.")
+def _(b):
+    if len(b.lo("Chính Ấn")) >= 2:
+        return f"Chính ấn lộ ở {len(b.lo('Chính Ấn'))} can: {b.ke_lo('Chính Ấn')}."
+
+
+@_them("tc_nu_than_nhuoc", "tinh_cach", "nữ", "ta", 573,
+       "Mệnh nữ thân nhược là người thuần tuý mà ôn nhu, kính trọng cha mẹ, giúp chồng.", chia_nhom=True)
+def _(b):
+    if not b.vuong:
+        return ("Nhật chủ của lá này nhược theo phép chấm điểm (tr. 331–355). Câu này đi cặp với một câu về mệnh nữ "
+                "thân mạnh (tr. 575), là câu chê nên sổ chưa chép.")
+
+
+@_them("tc_khoi_cuong", "tinh_cach", "", "ta", 574, "Khôi canh là người anh nghiêm, tiết tháo, thông minh, nhạy cảm.")
+def _(b):
+    if b.co_sao("khoi_cuong"):
+        return f"Trụ ngày {b.nc} {b.chi['day']} là một trong bốn ngày khôi canh (tr. 301)."
+
+
+@_them("tc_khoi_cuong_qua_doan", "tinh_cach", "", "ta", 575, "Có khôi canh là người thông minh, quả đoán, hiếu kỳ.")
+def _(b):
+    if b.co_sao("khoi_cuong"):
+        return f"Trụ ngày {b.nc} {b.chi['day']} là một trong bốn ngày khôi canh (tr. 301)."
+
+
+@_them("tc_tuat_hoi", "tinh_cach", "", "ta", 574, "Người thường ngày kính thần tin phật là Tứ trụ có tuất hợi.")
+def _(b):
+    tuat = [t for t in CAC_TRU if b.chi[t] == "Tuất"]
+    hoi = [t for t in CAC_TRU if b.chi[t] == "Hợi"]
+    if tuat and hoi:
+        return f"Bốn chi của lá có cả Tuất (chi {TEN_TRU[tuat[0]]}) và Hợi (chi {TEN_TRU[hoi[0]]})."
+
+
+@_them("tc_gio_tuong_tinh", "tinh_cach", "", "ta", 574, "Giờ sinh gặp tướng tinh là người quyền mưu sâu.")
+def _(b):
+    if b.co_sao("tuong_tinh", "hour"):
+        return f"Chi giờ {b.chi['hour']} là tướng tinh của lá (bảng tra tr. 305–306)."
+
+
+@_them("tc_cung_tuan", "tinh_cach", "", "khen", 574,
+       "Các can của năm tháng ngày giờ đều cùng trong một tuần là người vui, ít lo buồn.")
+def _(b):
+    def dau_tuan(t):          # chi đứng cùng can Giáp trong tuần (mười can chi liền nhau) của trụ ấy
+        return EARTHLY_BRANCHES[(EARTHLY_BRANCHES.index(b.chi[t]) - HEAVENLY_STEMS.index(b.can[t])) % 12]
+    dau = {dau_tuan(t) for t in CAC_TRU}
+    if len(dau) == 1:
+        return (f"Cả bốn trụ ({', '.join(b.can[t] + ' ' + b.chi[t] for t in CAC_TRU)}) đều thuộc tuần Giáp {dau.pop()} "
+                "(cách tra tuần: tr. 321–322).")
+
+
+@_them("tc_thuc_van_xuong", "tinh_cach", "", "khen", 574,
+       "Thực thần và văn xương cùng cung là người hùng biện, thao thao bất tuyệt.")
+def _(b):
+    # Chỉ nhận khi thực thần lộ trên can và ngồi ngay trên chi văn xương (cùng một trụ). Với sáu trong mười can ngày,
+    # bản khí của chi văn xương vốn đã là thực thần; nhận cả trường hợp ấy thì hơn một phần tư số lá khớp mà sách
+    # không có lá ví dụ để biết có nên hiểu rộng như vậy không.
+    for t in ("year", "month", "hour"):
+        if b.co_sao("van_xuong", t) and b.than_can[t] == "Thực Thần":
+            return (f"Trụ {TEN_TRU[t]} {b.can[t]} {b.chi[t]}: can là thực thần của can ngày {b.nc}, chi là văn xương "
+                    "(bảng tra tr. 300–301).")
+
+
+@_them("tc_thang_quan_an", "tinh_cach", "", "khen", 574,
+       "Trụ tháng có quan ấn là người khảng khái thông minh, kiến thức cao, có công trong phò tá người khác.")
+def _(b):
+    hai = (b.than_can["month"], b.than_chi["month"])
+    if "Chính Quan" in hai and any(x in AN for x in hai):
+        return (f"Trụ tháng {b.can['month']} {b.chi['month']}: can là {hai[0].lower()}, bản khí {b.ban_khi['month']} "
+                f"của chi là {hai[1].lower()}.")
+
+
+@_them("tc_thien_tai", "tinh_cach", "", "khen", 574, "Trụ có thiên tài là người thanh cao, khảng khái.")
+def _(b):
+    if b.lo("Thiên Tài"):
+        return f"Thiên tài lộ: {b.ke_lo('Thiên Tài')}."
+
+
+@_them("tc_gio_thien_tai", "tinh_cach", "", "khen", 574, "Trụ giờ có thiên tài là người hay giúp người nghèo.")
+def _(b):
+    if b.than_can["hour"] == "Thiên Tài":
+        return f"Can giờ {b.can['hour']} là thiên tài của can ngày {b.nc}."
+
+
+# Câu sách: «Tài thấu ra là người khảng khái, hào phóng, tài tàng ẩn là người nhỏ nhen, biển lận.» (tr. 574).
+# Hai vế trái nghĩa nhau nên chép thành hai dòng sổ, mỗi dòng một vế: mỗi vế có tỉ lệ riêng, để trang không ghi
+# «95% lá số ở cùng nhóm» cho một câu mà nửa số lá nhận vế khen, nửa kia nhận vế chê.
+@_them("tc_tai_thau", "tinh_cach", "", "ta", 574, "Tài thấu ra là người khảng khái, hào phóng")
+def _(b):
+    if b.lo(*TAI):
+        return f"Tài lộ trên can ({b.ke_lo(*TAI)}): vế đầu của câu «tài thấu…, tài tàng ẩn…»."
+
+
+@_them("tc_tai_tang", "tinh_cach", "", "ta", 574, "tài tàng ẩn là người nhỏ nhen, biển lận.")
+def _(b):
+    if not b.lo(*TAI) and b.tang(*TAI):
+        return ("Tài không lộ trên can nào, chỉ tàng trong chi "
+                + ", ".join(f"{TEN_TRU[t]} {b.chi[t]}" for t in b.tang(*TAI))
+                + ": vế sau của câu «tài thấu…, tài tàng ẩn…».")
+
+
+@_them("tc_tai_vuong_than_nhuoc", "tinh_cach", "", "khen", 574,
+       "Tài vượng thân nhược là kẻ sĩ trung chính, hiền lành lộ rõ.")
+def _(b):
+    if not b.vuong and b.nhom_nhieu_nhat() == "tai":
+        return f"Nhật chủ nhược, và tài là nhóm nhiều độ nhất ({b.do['tai']:.0f} độ)."
+
+
+@_them("tc_nam_tai_nhieu_than_nhuoc", "tinh_cach", "nam", "ta", 576,
+       "Tài nhiều thân nhược là người sợ vợ, hay bị xúi dục.")
+def _(b):
+    if not b.vuong and b.nhom_nhieu_nhat() == "tai":
+        return f"Nhật chủ nhược, và tài là nhóm nhiều độ nhất ({b.do['tai']:.0f} độ)."
+
+
+@_them("tc_hoa_moc", "tinh_cach", "", "khen", 574, "Đinh nhâm hoá mộc là người nhân từ, thông minh.")
+def _(b):
+    ten = (b.state.get("extreme_pattern") or {}).get("name", "")
+    if ten.replace("hóa", "hoá").startswith("Cách hoá mộc"):
+        return f"Lá thuộc {ten[0].lower() + ten[1:]}; điều kiện của cách hoá khí ở tr. 375–376."
+
+
+@_them("tc_thuong_quan_tai_nghe", "tinh_cach", "", "ta", 575,
+       "Trụ có thương quan là người nhiều tài nghệ, thích làm to, bị quan trên không ưa, người dưới đố kị.")
+def _(b):
+    if b.lo("Thương Quan"):
+        return f"Thương quan lộ: {b.ke_lo('Thương Quan')}."
+
+
+@_them("tc_thuong_quan_kieu", "tinh_cach", "", "ta", 578, "Người có thương quan phần nhiều tính kiêu ngạo.")
+def _(b):
+    if b.lo("Thương Quan"):
+        return f"Thương quan lộ: {b.ke_lo('Thương Quan')}."
+
+
+@_them("tc_an_thuc", "tinh_cach", "", "ta", 576, "Chính ấn lẫn với thực thần thì ăn nói như ngậm hột thị.")
+def _(b):
+    if b.lo("Chính Ấn") and b.lo("Thực Thần"):
+        return f"Chính ấn và thực thần cùng lộ: {b.ke_lo('Chính Ấn')}, {b.ke_lo('Thực Thần')}."
+
+
+@_them("tc_thuc_than", "tinh_cach", "", "ta", 576,
+       "Trụ có thực thần là người hiếu thắng, có cả sát thì làm việc tỉ mỉ.")
+def _(b):
+    if b.lo("Thực Thần"):
+        sat = (f" Thất sát cũng lộ ({b.ke_lo('Thất Sát')}), tức cả vế sau của câu." if b.lo("Thất Sát")
+               else " Thất sát không lộ, nên chỉ vế đầu của câu.")
+        return f"Thực thần lộ: {b.ke_lo('Thực Thần')}." + sat
+
+
+@_them("tc_ti_kiep", "tinh_cach", "", "ta", 576,
+       "Người có tỉ kiếp thì nhát gan, tính không thuần, không nhận ra sai sót.")
+def _(b):
+    if b.lo(*TI_KIEP):
+        return f"Tỉ kiếp lộ: {b.ke_lo(*TI_KIEP)}."
+
+
+@_them("tc_mau_ky_nhieu", "tinh_cach", "", "ta", 576,
+       "Trong trụ mậu, kỉ nhiều là người kĩ tính, nhỏ nhen không khoáng đạt.")
+def _(b):
+    ds = [t for t in CAC_TRU if b.can[t] in ("Mậu", "Kỷ")]
+    if len(ds) >= 2:
+        return f"{len(ds)} trong bốn can là Mậu, Kỷ: " + ", ".join(f"can {TEN_TRU[t]} {b.can[t]}" for t in ds) + "."
+
+
+@_them("tc_kieu_thuc", "tinh_cach", "", "ta", 577,
+       "Kiêu, thực đều gặp là người do dự, hành động rụt rè, đầu voi đuôi chuột.")
+def _(b):
+    if b.lo("Thiên Ấn") and b.lo("Thực Thần"):
+        return f"Thiên ấn (kiêu) và thực thần cùng lộ: {b.ke_lo('Thiên Ấn')}, {b.ke_lo('Thực Thần')}."
+
+
+@_them("tc_ma_xung", "tinh_cach", "", "ta", 577, "Trạch mã bị xung là người làm khách khắp nơi.")
+def _(b):
+    for t in CAC_TRU:
+        if b.co_sao("dich_ma", t):
+            xung = [x for x in CAC_TRU if x != t and b.xung(b.chi[t], b.chi[x])]
+            if xung:
+                return (f"Chi {TEN_TRU[t]} {b.chi[t]} là dịch mã (sách ghi «trạch mã», tr. 304), bị "
+                        f"{b.ke_chi(xung)} xung.")
+
+
+@_them("tc_khong_quan", "tinh_cach", "", "ta", 578,
+       "Trong trụ không có quan tinh là người tự do, không chịu sự ràng buộc.")
+def _(b):
+    if not b.co(*QUAN_SAT):
+        return "Lá không có chính quan, cũng không có thất sát: không lộ trên can và không tàng trong chi nào."
+
+
+@_them("tc_thuan_am_duong", "tinh_cach", "", "ta", 578,
+       "Tứ trụ thuần dương là tính cương trực mà thô bạo, thuần âm là tính nhu.")
+def _(b):
+    loai = {STEM_POLARITY[b.can[t]] for t in CAC_TRU}
+    if len(loai) == 1:
+        la_duong = loai.pop() == "dương"
+        return ("Cả bốn trụ đều là can chi " + ("dương: vế đầu của câu." if la_duong else "âm: vế sau của câu."))
+
+
+# — Mục V: cá tính theo dụng thần của chính cách (tr. 581) —
+# Mười câu «Dụng thần là chính quan…», «Dụng thần là thất sát…» KHÔNG vào sổ (xem `CAU_DE_LAI["theo_ten_dung_than"]`):
+# điều kiện của chúng là tên dụng thần, mà tên dụng thần máy chọn chỉ trùng 16 trên 40 lá sách tự luận.
+
+
+# — Mục VI: cá tính của ngoại cách (tr. 582) —
+
+def _cau_ngoai_cach(*dau_ten: str):
+    def xet(b):
+        ten = (b.state.get("extreme_pattern") or {}).get("name", "").replace("hóa", "hoá")
+        if any(ten.startswith(d) for d in dau_ten):
+            return f"Lá thuộc {ten[0].lower() + ten[1:]}; điều kiện của các ngoại cách ở tr. 368–376."
+    return xet
+
+
+# Dòng «Cách tòng vượng, tông cường: kiên nghị, hào hiệp.» chưa chép: máy chưa nhận ra hai cách ấy trên lá nào.
+for _ma, _dau, _cau in (
+    ("khuc_truc", ("Cách khúc trực",), "Cách khúc trực: nhân từ, đôn hậu."),
+    ("gia_tuong", ("Cách gia tường",), "Cách gia tường: từ thiện, hào phóng."),
+    ("tong_cach", ("Cách tòng cách",), "Cách tòng cách: sắc sảo, có chí tiến lên."),
+    ("nhuan_ha", ("Cách nhuận hạ",), "Cách nhuận hạ: toàn diện mà linh hoạt."),
+    ("viem_thuong", ("Cách viêm thượng",), "Cách viêm thượng: hào kiệt, trọng nghĩa."),
+    ("tong_tai_sat_nhi", ("Cách tòng tài", "Cách tòng sát", "Cách tòng quan sát", "Cách tòng nhi"),
+     "Cách tòng tài, tòng sát, tòng nhi: hiền lành, lễ nghĩa."),
+    ("hoa_khi", ("Cách hoá",), "Cách hóa khí: thông minh, trí tuệ."),
+):
+    _them(f"tc_cach_{_ma}", "tinh_cach", "", "ta", 582, _cau)(_cau_ngoai_cach(*_dau))
+
+
 # ═══ Xét ═════════════════════════════════════════════════════════════════════
 
 # Câu khớp với quá nhiều lá thì không giúp người đọc phân biệt lá mình với lá khác: xếp riêng.
 MOC_CAU_RONG = 35.0
-CAC_MUC = ("hon_nhan", "cha_me", "to_nghiep", "anh_em", "con_cai", "tai_van", "quan_van", "benh_tat", "nam_han")
+CAC_MUC = ("hon_nhan", "cha_me", "to_nghiep", "anh_em", "con_cai", "tai_van", "quan_van", "benh_tat", "tinh_cach",
+           "nam_han")
 
 
 def xet_muc(state: dict, muc: str, boi_canh: BoiCanh | None = None) -> list[dict]:

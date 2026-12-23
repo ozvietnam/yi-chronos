@@ -19,6 +19,9 @@ Trước đợt này, trang Tứ Trụ tính sai một phần lá số và luậ
   cạnh kết quả của sách làm chuẩn (đợt ba, mục 2d).
 - **Mục chọn ngày ở cuối trang nay là lịch ngày chép theo sách**: ngày và giờ hoàng đạo, hắc đạo, ngày sách dặn tuổi ấy tránh,
   kèm số trang; bỏ điểm số, cờ «xuất sắc», «cấm tuyệt đối» và bảng hoàng đạo sai của máy cũ (đợt bốn, mục 2e).
+- **Kết luận vượng nhược và dụng thần nay được so với 40 lá sách tự luận** (tr. 397–431). Máy không trùng hết với sách, và trang
+  nói rõ điều đó: chừng một phần ba số lá được báo «nên đọc hai cách», kèm dụng thần của cách đọc thứ hai (đợt năm, mục 2f).
+- **Bài luận có thêm mục Tính cách** với 38 câu của chương 22 (đợt năm, mục 2f).
 
 Sách làm chuẩn cho Tứ Trụ: Thiệu Vĩ Hoa, Trần Viên, «Dự đoán theo Tứ trụ» (Nguyễn Văn Mậu dịch, NXB Văn hoá Thông tin, tái bản lần 4),
 681 trang. Sách làm chuẩn cho Hà Lạc: Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người», 608 trang. Cả hai đã có bản chữ theo
@@ -173,6 +176,68 @@ ngày theo dụng thần, không có nguồn, và không nơi nào gọi. Em g�
 nhất quán với nhau: cùng tính theo giờ đồng hồ. Nếu chỉ sửa trang Tứ Trụ thì hai lá của một người lệch nhau. Em để nguyên;
 việc này đi cùng câu CEO còn để ngỏ ở ADR-0033.
 
+## 2f. Đợt năm: chương Tính cách, và 40 lá sách tự luận
+
+### Chương 22 «Tính cách» (tr. 573–582)
+
+38 dòng sổ mới, hiện trong bài luận kèm lời tác giả mở chương (tr. 573) và lời tác giả dặn ở cuối chương («khi vận dụng phải
+linh hoạt không câu nệ», tr. 582). Một câu có hai vế trái nghĩa («tài thấu ra… khảng khái, tài tàng ẩn… nhỏ nhen») được chép thành
+hai dòng, mỗi vế một tỉ lệ (47,9% và 47,1% số lá); nếu để chung thì trang sẽ ghi «95% lá số» cho một câu mà nửa số lá nhận vế khen,
+nửa kia nhận vế chê. Chỗ này em chỉ thấy khi đọc mục ấy trên trang thật.
+
+Để ngoài sổ, có ghi lý do trong mã:
+
+- bảng cá tính theo mức vượng nhược của hành nhật chủ (tr. 578–581): sách không cho mốc của «vượng quá, vượng vừa, vừa phải, nhược quá»;
+- mười câu «Dụng thần là chính quan…», «Dụng thần là thất sát…» (tr. 581): điều kiện của câu là tên dụng thần, mà dụng thần máy chọn
+  mới trùng sách ở 16 trên 40 lá (xem dưới). Loại này thêm vào danh sách chờ CEO quyết ở mục 6;
+- bốn câu «có khắc chế, có sinh phù…» (tr. 582) và dòng «tòng vượng, tòng cường»: máy không có phép xét tương ứng;
+- các câu chê nặng lời về hạnh kiểm (cùng loại đã để lại ở các chương trước).
+
+### Bốn mươi lá sách tự luận (tr. 397–431)
+
+Sách có mục «Các ví dụ về chọn dụng thần»: 40 lá, mỗi lá sách tự nói nhật chủ vượng hay nhược và lấy hành nào làm dụng thần. Bốn
+đợt trước em mới dùng các ví dụ của phép tính điểm (tr. 331–355) và bảng chọn dụng thần (tr. 377–386) để kiểm máy; 40 lá này chưa
+ai đem ra so. Em chép cả 40 lá thành dữ liệu (`engine/bat_tu/vi_du_dung_than.py`) rồi cho máy của trang chạy.
+
+| Phép so | Kết quả |
+|---|---|
+| Vượng hay nhược, trong 30 lá sách nói rõ | trùng 20, lệch 10 |
+| Riêng các lá phe mình được từ 55% số độ trở lên | trùng 9 trên 9 |
+| Riêng các lá phe mình được 40–55% | 10 lá: sách gọi vượng 4, gọi nhược 6 (máy gọi vượng cả 10) |
+| Riêng các lá phe mình dưới 40% | trùng 6 trên 7 |
+| Hành dụng thần máy chọn trùng hành sách chọn | 16 trên 40 |
+| Máy gọi là «kỵ» đúng hành sách lấy làm dụng thần | 13 trên 40 |
+
+Sách ở đây có hai lối: lối tính điểm theo bảng và lối luận bằng lời. Hai lối của cùng một cuốn sách không gặp nhau ở mọi lá. Hai
+cặp lá gần như giống hệt nhau cho thấy rõ: chương cách cục gọi lá «ngày Đinh Mão, giờ Nhâm Dần, tháng Dần» là cách hoá mộc (tr. 375),
+còn ở ví dụ 27 (tr. 419) một lá cùng ngày giờ tháng ấy sách lại luận theo lối thường và lấy kim làm dụng thần. Vì vậy em không ép máy
+trùng hết 40 lá; em làm ba việc.
+
+1. **Sửa chỗ máy làm trái chữ của sách.** Cách nhuận hạ: sách viết «địa chi có tam hội cục, tam hợp cục hoá thuỷ, hoặc thuỷ rất nhiều»
+   (tr. 373), tức chữ «nhiều» nói về địa chi; máy cũ đếm cả thiên can. Nay máy đòi có cục, hoặc từ ba chi cùng hành. Ví dụ 22
+   (tr. 415) hết bị gọi là nhuận hạ; 266 bài kiểm cũ của phần cách cục, trong đó có mọi lá mẫu của chương cách cục, vẫn đạt.
+2. **Bày cả hai cách đọc ở loại lá mà sách tự đọc hai cách.** Lá phe mình được 40–55%: trang ghi «Vượng (khoảng giữa)», báo «lá này
+   nên đọc hai cách» kèm số đo ở trên, và bày thêm dụng thần, hỉ thần, kỵ thần khi coi nhật chủ là nhược. Lá kém mốc 40% chưa tới
+   hai điểm: bày thêm cách đọc như lá vượng (ví dụ tr. 427, lá 39,7% sách gọi là «tương đối cân bằng»). Lá máy xét là cách đặc biệt:
+   bày thêm cách đọc theo lối thường (ở 40 ví dụ, sách gặp bốn lá đủ điều kiện mà chỉ gọi một lá là cách đặc biệt). Lá mà can ngày
+   hợp hoá đổi hành: trang ghi lời dè dặt, dẫn ví dụ tr. 415. Bài luận và dữ liệu đưa cho hội đồng cũng nêu cả hai cách đọc.
+3. **In số đo lên trang.** Dưới phần vượng nhược có mục gập «Máy của trang so với 40 lá sách tự luận», ghi đúng các con số trên.
+
+Sau ba việc ấy: tính cả hỉ thần và cách đọc thứ hai, hành sách chọn làm dụng thần có mặt trong lời trang ở **35 trên 40 lá**
+(trước là 21); số lá mà mọi cách đọc trang bày ra đều gọi «kỵ» đúng hành sách lấy làm dụng thần giảm **từ 13 xuống 3**
+(ví dụ 3, 9, 22; tr. 399, 404, 415). Ví dụ 9 là lá phe mình chỉ 28,9% mà sách gọi là «cường vượng»; em không tìm được phép nào
+của sách giải thích, nên ghi đích danh trong bài kiểm.
+
+Hai lần em định siết thêm điều kiện của cách hoá khí (đòi hoá ra hành khác nhật chủ; đòi hoá thần là hành nhiều độ nhất) thì chính
+lá mẫu của sách ở tr. 375 bác lại, nên em trả về như cũ. Bài kiểm chép từ ví dụ của sách đã chặn được hai chỗ sửa sai của em.
+
+Đo trên 2.000 lá ngẫu nhiên: 25,8% rơi vào khoảng giữa, 2,9% kém mốc chưa tới hai điểm, 7,1% là cách đặc biệt, 2,1% có nhật chủ
+đổi hành. Cộng lại 35,3% số lá có cách đọc thứ hai, và gần như ở tất cả các lá ấy hai cách đọc ra hai hành dụng thần khác nhau.
+Con số này lớn, nhưng nó là sự thật của sách: ở khoảng giữa, chính sách cũng gọi sáu lá là nhược và bốn lá là vượng.
+
+Chỗ còn hở: các mục đời sống bên dưới (nghề, phương, vận, các câu sổ có điều kiện «thân vượng», «thân nhược») vẫn chạy theo cách đọc
+thứ nhất; trang có ghi câu nhắc ngay dưới cách đọc thứ hai, nhưng chưa tính lại từng mục theo cách đọc thứ hai.
+
 ## 3. Cách làm một câu sách thành một dòng trên trang
 
 1. Chép nguyên câu, ghi trang. Một kịch bản so từng câu với chữ của trang sách: 110 câu của năm mục đời sống và 11 câu
@@ -199,8 +264,11 @@ Vài quy ước phải chọn khi đọc sách, đều ghi trong mã (`so_doi_so
 - **Mở trang thật bằng một tài khoản thử** trên máy dev (đợt bốn): đọc trọn trang, bấm hết các mục gập, xem cả mục lịch ngày.
 - **Lịch ngày:** bảng 60 tuổi của sách chép nguyên vào test; các ví dụ sách làm sẵn (Tết Đinh Hợi 2007, giờ hoàng đạo ngày
   Nhâm Ngọ, bốn ngày tháng Chạp trong phần lịch) ra đúng.
-- Cổng kiểm tra (bộ test bắt buộc xanh trước khi đưa lên máy chủ): 214 tệp, 3.718 test đạt (đợt bốn thêm một tệp, bớt một
-  tệp của máy đã gỡ). Test giao diện: 228 đạt.
+- **Bốn mươi lá sách tự luận** (tr. 397–431, đợt năm): bài kiểm chạy lại cả 40 lá và buộc mọi con số trang in ra đúng bằng số đo;
+  lá nào máy lệch với sách thì trang phải có cách đọc thứ hai hoặc lời dè dặt. Sửa máy mà làm số trùng đổi, dù tốt lên hay xấu đi,
+  thì bài kiểm đỏ để người sửa phải nhìn lại bảng.
+- Cổng kiểm tra (bộ test bắt buộc xanh trước khi đưa lên máy chủ): 215 tệp, 3.726 test đạt (đợt năm thêm một tệp).
+  Test giao diện: 230 đạt.
   Trong các lần chạy đợt hai có một lần bộ test sập giữa chừng ở một thư viện ngoài (lỗi bộ nhớ); chạy lại hai lần đều đạt,
   em không tái hiện được.
 
@@ -214,6 +282,10 @@ Vài quy ước phải chọn khi đọc sách, đều ghi trong mã (`so_doi_so
   tr. 22–23 (tuổi Mậu tránh ngày Giáp). Trang tra theo bảng và ghi cả hai chỗ này ra.
 - Hôn nhân tr. 463: bản in ghi "**Kiếp tài** của nam là vợ". Các câu kế tiếp cùng trang và tr. 83 đều lấy **tài** làm vợ,
   nên nhiều khả năng là "Thê tài". Hai câu mở đầu bằng "Kiếp tài" vì vậy chưa đưa vào sổ. Trang có mục gập nói rõ chỗ này.
+- Ví dụ chọn dụng thần số 10 (tr. 404): bảng in ghi trụ năm «Mậu thìn», trong khi đầu bảng ghi năm 1968 (Mậu Thân) và lời luận
+  gọi chi năm là «kiêu ấn sinh thân» (kim, tức Thân). Em chép Mậu Thân và ghi chỗ lệch trong tệp dữ liệu.
+- Ví dụ số 24 (tr. 416): lời luận mở đầu «nhật nguyên bính hoả», trong khi bảng in và mười thần của bảng đều là ngày Kỷ, và chính
+  lời luận ấy gọi Mùi thổ là «ngang vai». Em chép ngày Kỷ.
 
 ## 6. Việc chờ CEO quyết
 
@@ -235,6 +307,14 @@ Em chưa đếm chắc được mỗi loại bao nhiêu câu. Con số chắc: c
 lục thân sổ chép thêm 52. Phần lớn số câu
 không vào sổ là vì điều kiện không xét được bằng phép tính (ví dụ "vợ hiền", "tài gặp đất vượng" không rõ mốc).
 
+**Loại thứ chín (đợt năm):** mười câu tính cách lấy tên dụng thần làm điều kiện («Dụng thần là chính quan. Tính tình quang minh
+chính trực.», tr. 581). Em để ngoài vì dụng thần máy chọn mới trùng sách ở 16 trên 40 lá sách tự luận. Nếu CEO muốn cho hiện, em
+đề nghị chỉ hiện ở các lá phe mình từ 55% trở lên hoặc dưới 38%, và ghi kèm con số 16 trên 40.
+
+**Một việc mới của đợt năm cần CEO biết:** chừng một phần ba số lá nay được báo «nên đọc hai cách» ở phần vượng nhược và dụng thần
+(mục 2f). Đây là thay đổi khách sẽ thấy rõ. Em cho rằng nên giữ, vì ở loại lá ấy chính sách cũng đọc hai cách; nếu CEO muốn trang
+chỉ nói một cách thì phải chọn theo lối tính điểm hay lối luận bằng lời, và ghi rõ đã chọn.
+
 **Ba việc của khối Hà Lạc và "Soi 4 Sách" cần CEO quyết:**
 
 1. **"Soi 4 Sách"**: dựng lại từ Trích Thiên Tủy thành sổ câu có trang như Tứ Trụ, hay bỏ hẳn cả mã. Em nghiêng về dựng lại
@@ -245,6 +325,10 @@ không vào sổ là vì điều kiện không xét được bằng phép tính 
    có thể không có). Muốn đưa lời hào lên trang thì phải đọc lại bằng hai máy và soát tay trước. Hiện khối Hà Lạc chỉ bày cấu trúc.
 
 ## 7. Chưa làm, nói rõ để khỏi tưởng đã xong
+
+- **Vượng nhược và dụng thần** (đợt năm): các mục đời sống và các câu sổ có điều kiện «thân vượng», «thân nhược» vẫn chạy theo
+  cách đọc thứ nhất; chưa tính lại theo cách đọc thứ hai. Ba lá ví dụ (tr. 399, 404, 415) máy vẫn nói ngược sách. Chương 23
+  «Ví dụ có giải» (tr. 583–629) còn nhiều lá sách tự luận nữa, chưa đem ra so.
 
 - **Lục thân**: bốn chương đã chép mới lấy những câu xét được bằng các phép sẵn có; câu cần phép mới (ví dụ "trụ năm gặp
   đất trường sinh, đế vượng, được lệnh tháng sinh") còn để lại.

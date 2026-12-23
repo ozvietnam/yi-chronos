@@ -82,5 +82,26 @@ Test cũ vẫn xanh vì chúng so máy với chính máy.
     Có test giao diện giữ.
 24. **Nơi sinh chưa dùng ở cả hai trang Tử Vi và Tứ Trụ; không sửa riêng một trang.** Chờ quyết định ở ADR-0033.
 
+## Bổ sung 24/12/2026 (đợt năm): chương Tính cách, 40 lá sách tự luận
+
+25. **Bốn mươi lá sách tự luận (tr. 397–431) là mốc ngoài mã cho vượng nhược và dụng thần** (`engine/bat_tu/vi_du_dung_than.py`,
+    `tests/test_bat_tu_vi_du_chon_dung_than.py`). Máy không buộc phải trùng hết: sách có hai lối (tính điểm theo bảng, luận bằng
+    lời) và hai lối ấy tự lệch nhau. Bài kiểm buộc ba điều: con số trang in ra đúng bằng số đo; lá lệch thì trang phải có cách
+    đọc thứ hai hoặc lời dè dặt; số trùng đổi thì bài kiểm đỏ.
+
+26. **Lá mà sách tự đọc hai cách thì trang bày cả hai, không chốt một** (`dung_than.cach_doc_thu_hai`). Bốn loại: phe mình được
+    40–55% số độ («khoảng giữa»; mốc 55% là mốc máy đặt, chỗ dựa là 9 trên 9 lá từ 55% trở lên đều trùng); kém mốc 40% chưa tới
+    hai điểm; lá máy xét là cách đặc biệt; lá mà can ngày hợp hoá đổi hành (loại này mới có lời dè dặt, chưa có cách đọc thứ hai).
+    Cách đọc thứ nhất vẫn là lối tính điểm, vì mốc 40% là chữ của sách (tr. 352).
+
+27. **Chữ «nhiều» của điều kiện cách chuyên vượng đếm theo địa chi** (tr. 373): có cục hoá, hoặc từ ba chi cùng hành. Mốc ba chi là
+    mốc máy đặt; lá mẫu không có cục của sách có bốn chi cùng hành (tr. 372).
+
+28. **Không siết điều kiện của sách bằng suy luận riêng khi lá mẫu của sách không theo.** Hai điều kiện em định thêm cho cách hoá
+    khí đều bị lá mẫu tr. 375 bác, đã trả lại.
+
+29. **Câu sách mà điều kiện là một kết luận máy chưa chắc thì để ngoài sổ, ghi số đo làm lý do** (mười câu tính cách theo tên dụng
+    thần, tr. 581). Câu có hai vế trái nghĩa thì mỗi vế một dòng sổ, mỗi vế một tỉ lệ.
+
 ## Việc để lại
 Xem báo cáo [RA-SOAT-TU-TRU-2026-12-24](../design/RA-SOAT-TU-TRU-2026-12-24.md), mục 6 và 7.

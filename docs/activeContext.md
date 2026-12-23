@@ -35,7 +35,16 @@
   rồi chạy `scripts/do_ty_le_so_doi_song.py` và `scripts/xuat_mau_giao_dien_bat_tu.py`; không thì cổng đỏ.
 - **Khi đọc câu sách thành điều kiện:** tìm lá ví dụ sách tự luận cho câu ấy và chép thành test (`VI_DU_SACH`). Quy ước "đóng ở ngày",
   "gặp" đã chọn theo ví dụ sách, ghi ở `so_doi_song.QUY_UOC`.
-- **Việc kế của Tứ Trụ:** mười chương còn lại; đối chiếu phần lời luận của các sách khác; nơi sinh (sửa cả hai trang Tử Vi, Tứ Trụ một
+- **Đợt năm, cùng PR #121:** chương 22 «Tính cách» vào sổ (38 câu, hiện trong bài luận); 40 lá sách tự luận (tr. 397–431) chép thành
+  dữ liệu `engine/bat_tu/vi_du_dung_than.py`. So ra: vượng nhược trùng 20 trên 30 lá sách nói rõ, hành dụng thần trùng 16 trên 40.
+  Trang nay báo «nên đọc hai cách» và bày dụng thần của cách đọc thứ hai cho chừng 35% số lá; số đo in ngay trên trang.
+- **Khi sửa máy vượng nhược, cách cục, dụng thần:** chạy `PYTHONPATH=. .venv/bin/python3 scripts/doi_chieu_vi_du_dung_than.py`. Số
+  trùng đổi thì bài kiểm `tests/test_bat_tu_vi_du_chon_dung_than.py` đỏ: chép khối `KET_QUA` mới vào tệp dữ liệu VÀ sửa các con số
+  trong `LOI_DOI_CHIEU`, `do_vuong.LOI_KHOANG_GIUA`, `dung_than._cach_doc_thu_hai` (trang in các lời ấy). Đừng siết điều kiện cách cục
+  bằng suy luận riêng: chạy `tests/test_bat_tu_cach_cuc.py` trước, lá mẫu của sách sẽ nói có được hay không.
+- **Khi thay chuỗi trong tệp bằng kịch bản:** kiểm chuỗi cũ khác rỗng và xuất hiện đúng một lần trước khi ghi. Đợt năm, một lệnh
+  `replace` nhận chuỗi rỗng đã chèn đoạn mới vào giữa từng ký tự của `so_doi_song.py` (đã khôi phục nguyên vẹn, chưa lưu vào git).
+- **Việc kế của Tứ Trụ:** tính lại các mục đời sống theo cách đọc thứ hai; so chương 23 «Ví dụ có giải» (tr. 583–629); mười chương còn lại; đối chiếu phần lời luận của các sách khác; nơi sinh (sửa cả hai trang Tử Vi, Tứ Trụ một
   lượt, đi cùng ADR-0033); lịch ngày: mười hai trực, hai mươi tám sao; Hà Lạc: lời hào đã soát, vận ngày.
 
 ## Phiên 2026-12-23 (đêm, sau cùng): dựng lại "Tìm lại giờ sinh" — ADR-0033

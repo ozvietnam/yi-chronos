@@ -28,6 +28,7 @@ const DUONG = {
   "/api/bat-tu/tai-van": () => ({ tai_van: MAU.tai_van }),
   "/api/bat-tu/suc-khoe": () => ({ suc_khoe: MAU.suc_khoe }),
   "/api/bat-tu/luc-than": () => ({ luc_than: MAU.luc_than }),
+  "/api/bat-tu/luan-giai": () => ({ luan_giai: MAU.luan_giai }),
 };
 
 describe("BatTuPanel: năm mục đời sống", () => {
@@ -99,6 +100,45 @@ describe("BatTuPanel: năm mục đời sống", () => {
     for (const cu of ["điểm cấu hình", "Main star", "Star vợ", "polarity", "Recommend", "Career style", "Đánh giá cấu trúc", "THỬ THÁCH", "Dietary"]) {
       expect(tatCa, cu).not.toContain(cu);
     }
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+
+  it("lá ở khoảng giữa: trang báo nên đọc hai cách và bày dụng thần của cách đọc thứ hai, kèm số đo 40 ví dụ", () => {
+    const dg = MAU.bat_tu_state.ngu_hanh.day_master_assessment;
+    const hai = MAU.bat_tu_state.dung_than.cach_doc_thu_hai;
+    expect(dg.khoang_giua, "lá mẫu phải nằm ở khoảng giữa thì bài kiểm này mới có nghĩa").toBe(true);
+    const bao = host.querySelector('[data-test="vuong-suy-hai-cach"]').textContent.replace(/\s+/g, " ");
+    expect(bao).toContain("Lá này nên đọc hai cách.");
+    expect(bao).toContain(dg.loi_doc_hai);
+    expect(bao).toMatch(/tr\. 397–431/);
+    const soDo = host.querySelector('[data-test="doi-chieu-vi-du"]').textContent.replace(/\s+/g, " ");
+    expect(soDo).toContain(dg.doi_chieu_vi_du);
+    expect(soDo).toMatch(/máy trùng \d+ lá/);
+    const khoi = host.querySelector('[data-test="dung-than-doc-hai"]').textContent.replace(/\s+/g, " ");
+    expect(khoi).toContain(hai.vi_sao);
+    expect(khoi).toContain(`Dụng thần: ${hai.dung_than_element}`);
+    expect(khoi).toContain(`hỉ thần: ${hai.hy_than_element}`);
+    expect(khoi).toContain(`kỵ thần: ${hai.ky_than_element}`);
+    expect(khoi).toContain(hai.dung_than_reason);
+    expect(khoi).toContain(hai.trung_dung_than ? "cùng ra một hành dụng thần" : "hai hành dụng thần khác nhau");
+    expect(host.querySelector('[data-test="vuong-suy-doi-hanh"]')).toBeNull();
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+
+  it("bài luận: có cách đọc thứ hai của dụng thần và mục Tính cách với lời tác giả dặn", async () => {
+    await bam(".lg-trigger-btn");
+    const chu = host.textContent.replace(/\s+/g, " ");
+    const tc = MAU.luan_giai.tinh_cach;
+    expect(tc.loi_sach.length + tc.loi_sach_rong.length, "lá mẫu phải khớp ít nhất một câu tính cách").toBeGreaterThan(0);
+    expect(chu).toContain("Câu của chương «Tính cách» khớp với lá này");
+    for (const c of tc.loi_sach) {
+      expect(chu).toContain(c.cau);
+      expect(chu).toContain(`tr. ${c.trang}`);
+    }
+    expect(chu).toContain(tc.loi_dan.cau);
+    expect(chu).toContain(tc.chua_chep);
+    expect(chu).toContain("Cách đọc thứ hai.");
+    expect(chu).not.toMatch(/undefined|\[object Object\]/);
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
 

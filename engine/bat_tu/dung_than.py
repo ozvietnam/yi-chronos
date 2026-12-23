@@ -262,8 +262,42 @@ def _dieu_hau(day_stem: str | None, month_branch: str | None) -> dict | None:
     return o
 
 
+def _cach_doc_thu_hai(*, danh_gia: dict, cach_cuc: dict, cach_dac_biet: dict | None,
+                      day_stem: str | None, month_branch: str | None) -> dict | None:
+    """Cách đọc thứ hai của cùng lá số, ở hai loại lá mà 40 ví dụ của sách (tr. 397–431) luận khác bảng.
+
+    - Lá «khoảng giữa» (phe mình 40–55%): đọc lại như nhật chủ nhược.
+    - Lá kém mốc 40% chưa tới hai điểm: đọc lại như nhật chủ vượng.
+    - Lá máy xét là cách đặc biệt: đọc lại theo lối thường (ở các ví dụ ấy sách vẫn luận theo lối thường).
+    """
+    if cach_dac_biet:
+        vi_sao = ("Lá đủ điều kiện sách nêu cho cách đặc biệt (tr. 369–376). Nhưng ở mục «Các ví dụ về chọn dụng "
+                  "thần» sách gặp ba lá cũng đủ điều kiện như thế (tr. 400, 419, 430) mà vẫn luận theo lối thường; "
+                  "chỉ một lá sách gọi là cách đặc biệt (tr. 411). Dưới đây là cách đọc theo lối thường.")
+        dg = danh_gia
+    elif danh_gia.get("doc_hai_coi_la"):
+        coi = danh_gia["doc_hai_coi_la"]
+        # Lý do đầy đủ đã in ở phần vượng nhược (`loi_doc_hai`); ở đây chỉ nhắc gọn để trang khỏi lặp.
+        vi_sao = ("Như đã báo ở phần vượng nhược, sách đọc lá kiểu này theo hai cách (40 lá ví dụ, tr. 397–431). "
+                  f"Dưới đây là cách đọc khi coi nhật chủ là {'nhược' if coi == 'nhuoc' else 'vượng'}.")
+        dg = {**danh_gia, "strength_tag": "weak" if coi == "nhuoc" else "strong", "doc_hai_coi_la": None}
+    else:
+        return None
+    k = chon_dung_than(danh_gia=dg, cach_cuc=cach_cuc, cach_dac_biet=None, day_stem=day_stem,
+                       month_branch=month_branch, _khong_doc_lai=True)
+    return {
+        "vi_sao": vi_sao,
+        "coi_nhat_chu_la": "nhược" if dg["strength_tag"] == "weak" else "vượng",
+        **{x: k[x] for x in ("dung_than_element", "dung_than_role", "dung_than_role_vi", "hy_than_element",
+                             "hy_than_role_vi", "ky_than_element", "ky_than_role_vi", "dung_than_reason",
+                             "loi_sach", "trang")},
+        "trung_dung_than": None,
+    }
+
+
 def chon_dung_than(*, danh_gia: dict, cach_cuc: dict, cach_dac_biet: dict | None = None,
-                   day_stem: str | None = None, month_branch: str | None = None) -> dict:
+                   day_stem: str | None = None, month_branch: str | None = None,
+                   _khong_doc_lai: bool = False) -> dict:
     """Dụng thần, hỉ thần, kỵ thần của lá số theo sách.
 
     `danh_gia`: kết quả `do_vuong.danh_gia_nhat_chu`; `cach_cuc`: `cach_cuc.classify_cach_cuc`;
@@ -368,7 +402,12 @@ def chon_dung_than(*, danh_gia: dict, cach_cuc: dict, cach_dac_biet: dict | None
     khop = None
     if dieu_hau:
         khop = dung_el in dieu_hau["cac_hanh"]
+    doc_hai = None if _khong_doc_lai else _cach_doc_thu_hai(
+        danh_gia=danh_gia, cach_cuc=cach_cuc, cach_dac_biet=cach_dac_biet, day_stem=day_stem, month_branch=month_branch)
+    if doc_hai:
+        doc_hai["trung_dung_than"] = doc_hai["dung_than_element"] == dung_el
     return {
+        "cach_doc_thu_hai": doc_hai,
         "strength_tag": danh_gia["strength_tag"],
         "dung_than_element": dung_el,
         "dung_than_role": dung_role,

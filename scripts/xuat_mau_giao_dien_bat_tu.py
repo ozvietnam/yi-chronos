@@ -30,8 +30,11 @@ def dung() -> dict:
 
     that = dai_van._bay_gio
     dai_van._bay_gio = lambda: datetime(2026, 12, 24, 12, 0, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
+    from engine.bat_tu.luan_giai import compose_luan_giai
+
     try:
         st = cast_bat_tu(birth_datetime_local=NGAY_SINH, gender=GIOI)
+        bai_luan = compose_luan_giai(st)
     finally:
         dai_van._bay_gio = that
     from engine.ha_lac import cast_ha_lac, compose_ha_lac_luan_giai, tuoi_ha_lac
@@ -42,6 +45,7 @@ def dung() -> dict:
         "ha_lac_state": hl,
         "ha_lac_luan": compose_ha_lac_luan_giai(hl, current_age=tuoi_ha_lac(hl, "2026-12-24T12:00")),
         "bat_tu_state": st,
+        "luan_giai": bai_luan,
         "luu_nien": analyze_luu_nien(st, target_year=NAM_XET, current_age=TUOI),
         "hon_nhan": analyze_hon_nhan(st),
         "su_nghiep": analyze_su_nghiep(st),

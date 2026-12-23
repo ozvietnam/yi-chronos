@@ -35,7 +35,8 @@ CHU_CAM = ("Day Master", "DM ", "DM-", "Support", "Drain", "verdict", "paradigm"
 XUNG_HO = (" Anh ", "của Anh", "cho Anh", "của bạn", "cho bạn", "bạn sẽ", "Bạn sẽ", "của chị", " chị ", "Chị ",
            "anh sẽ", "Anh sẽ")
 TRANG_THEO_MUC = {"hon_nhan": (462, 479), "tai_van": (467, 531), "quan_van": (531, 545), "benh_tat": (557, 572),
-                  "cha_me": (432, 446), "to_nghiep": (448, 453), "anh_em": (454, 461), "con_cai": (500, 514)}
+                  "cha_me": (432, 446), "to_nghiep": (448, 453), "anh_em": (454, 461), "con_cai": (500, 514),
+                  "tinh_cach": (573, 582)}
 
 
 # ─── Dựng lá ────────────────────────────────────────────────────────────────
@@ -107,13 +108,13 @@ def test_so_nguyen_ven():
         assert a <= l.trang <= b, (l.ma, l.trang)
         assert len(l.cau) >= 20 and "«" not in l.cau, l.ma
     assert Counter(l.muc for l in SO) == {"hon_nhan": 45, "tai_van": 25, "quan_van": 12, "benh_tat": 13,
-                                          "cha_me": 8, "to_nghiep": 16, "anh_em": 6, "con_cai": 22}
+                                          "cha_me": 8, "to_nghiep": 16, "anh_em": 6, "con_cai": 22, "tinh_cach": 38}
 
 
 def test_cau_de_lai_co_ly_do():
     """Những loại câu sách có mà sổ không chép phải được kê ra, kèm lý do và một câu làm ví dụ."""
     assert set(CAU_DE_LAI) == {"song_chet", "che_hanh_kiem", "nhieu_vo", "benh_nang", "chuc_quan_xua",
-                               "luc_than_song_chet", "trai_gai", "cha_me_tai_hon"}
+                               "luc_than_song_chet", "trai_gai", "cha_me_tai_hon", "theo_ten_dung_than"}
     for v in CAU_DE_LAI.values():
         assert v["ly_do"] and re.search(r"«.{20,}» \(tr\. \d+\)", v["vi_du"]), v
         assert "so_cau" not in v, "chưa đếm chắc được thì không ghi số"
@@ -456,3 +457,47 @@ def test_cau_ve_sao_con_cua_nam_khong_hien_cho_nu():
             so_nu += 1
             assert not any(x["ma"].startswith("cc_nam_") for x in so_doi_song.xet_muc(st, "con_cai"))
     assert so_nu >= 15
+
+
+# ─── Chương 22 «Tính cách» (tr. 573–582) ────────────────────────────────────
+
+def _tinh_cach(st):
+    from engine.bat_tu.luan_giai import compose_luan_giai
+    return compose_luan_giai(st)["tinh_cach"]
+
+
+def test_tinh_cach_vao_bai_luan_voi_loi_dan_cua_sach(nhieu_la):
+    ma_theo_la = []
+    for _, _, st, _muc in nhieu_la:
+        tc = _tinh_cach(st)
+        assert tc["loi_mo"]["trang"] == 573 and tc["loi_dan"]["trang"] == 582 and "không câu nệ" in tc["loi_dan"]["cau"]
+        assert "chê nặng lời" in tc["chua_chep"]
+        tat_ca = tc["loi_sach"] + tc["loi_sach_rong"]
+        assert all(c["ma"].startswith("tc_") and 573 <= c["trang"] <= 582 for c in tat_ca)
+        ma = {c["ma"] for c in tat_ca}
+        ma_theo_la.append(frozenset(ma))
+        # Lá nào cũng có một hành đứng đầu, nên luôn có ít nhất một câu của nhóm «hành nhiều, hành vượng».
+        assert ma & {"tc_kim_nhieu_moc_thinh", "tc_thuy_nhieu", "tc_tho_moc_vuong", "tc_hoa_kim_vuong", "tc_thuy_vuong"}
+        # Mười câu lấy tên dụng thần làm điều kiện (tr. 581) không vào sổ; bảng ngoại cách chỉ ra một câu.
+        assert not [m for m in ma if m.startswith("tc_dung_")]
+        cach = [m for m in ma if m.startswith("tc_cach_")]
+        assert len(cach) <= 1
+        assert bool(cach) <= bool(st.get("extreme_pattern"))
+    assert len(set(ma_theo_la)) > len(ma_theo_la) * 0.6, "phần lớn các lá phải ra bộ câu khác nhau"
+
+
+def test_tinh_cach_cac_dau_hieu_ro():
+    def ma(chuoi, gioi="nam"):
+        return {x["ma"] for x in xet_muc(_tim_la(chuoi, gioi), "tinh_cach")}
+
+    # Ngày Canh Thìn là một trong bốn ngày khôi canh (tr. 301); cả bốn trụ dương.
+    m = ma("Giáp Tý|Bính Dần|Canh Thìn|Canh Thìn")
+    assert {"tc_khoi_cuong", "tc_khoi_cuong_qua_doan", "tc_thuan_am_duong"} <= m
+    # Bốn trụ Giáp Tý, Bính Dần, Mậu Thìn, Canh Thân: ba trụ đầu thuộc tuần Giáp Tý, trụ giờ thuộc tuần Giáp Dần.
+    assert "tc_cung_tuan" not in ma("Giáp Tý|Bính Dần|Mậu Thìn|Canh Thân")
+    # Giáp Tý, Bính Dần, Kỷ Tỵ, Kỷ Tỵ: cả bốn trụ nằm trong mười can chi từ Giáp Tý tới Quý Dậu.
+    assert "tc_cung_tuan" in ma("Giáp Tý|Bính Dần|Kỷ Tỵ|Kỷ Tỵ")
+    # Mệnh nữ thân nhược chỉ hiện cho nữ.
+    for chuoi in ("Giáp Tý|Bính Dần|Kỷ Tỵ|Kỷ Tỵ", "Nhâm Thìn|Tân Hợi|Mậu Tuất|Bính Thìn"):
+        assert "tc_nu_than_nhuoc" not in ma(chuoi, "nam")
+

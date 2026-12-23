@@ -250,6 +250,13 @@ def luan_dung_than(state: dict) -> dict:
         if dt.get("van_trang"):
             cau += f" ({_trang(dt['van_trang'])})"
         parts.append(cau + ".")
+    hai = dt.get("cach_doc_thu_hai")
+    if hai:
+        parts.append(
+            f"**Cách đọc thứ hai.** {hai['vi_sao']} Khi ấy dụng thần là **{hai['dung_than_element']}** "
+            f"({hai['dung_than_role_vi']}), hỉ thần {hai['hy_than_element']}, kỵ thần {hai['ky_than_element']}. "
+            + ("Hai cách đọc cùng ra một hành dụng thần." if hai["trung_dung_than"]
+               else "Hai cách đọc ra hai hành dụng thần khác nhau; các đoạn sau của bài dùng cách đọc thứ nhất."))
     dh = dt.get("dieu_hau")
     if dh:
         parts.append(

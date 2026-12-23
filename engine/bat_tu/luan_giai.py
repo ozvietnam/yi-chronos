@@ -399,6 +399,22 @@ def _detect_tu_tru_kho(state: dict) -> dict | None:
     }
 
 
+def _tinh_cach_theo_sach(state: dict) -> dict:
+    """Câu của chương 22 «Tính cách» (tr. 573–582) có điều kiện khớp với lá, kèm lời tác giả dặn ở cuối chương."""
+    from . import so_doi_song as SD
+    goi = SD.goi_muc(state, "tinh_cach", None, "chương 22 «Tính cách»")
+    return {
+        **goi,
+        "loi_mo": {"cau": SD.LOI_MO_TINH_CACH, "trang": SD.TRANG_LOI_MO_TINH_CACH},
+        "loi_dan": {"cau": SD.LOI_DAN_TINH_CACH, "trang": SD.TRANG_LOI_DAN_TINH_CACH},
+        "chua_chep": (
+            "Sổ mới chép những câu máy xét được bằng phép tính. Chưa chép: bảng cá tính theo mức vượng, nhược của "
+            "hành nhật chủ (tr. 578–581), vì sách không cho mốc của các mức «vượng quá, vượng vừa, vừa phải, nhược "
+            "quá»; mười câu lấy tên dụng thần làm điều kiện (tr. 581), vì dụng thần máy chọn mới trùng 16 trên 40 "
+            "lá sách tự luận; và các câu chê nặng lời về hạnh kiểm."),
+    }
+
+
 def _compose_closing(state: dict) -> str:
     return _compose_closing_theo_sach(state)
 
@@ -458,6 +474,7 @@ def compose_luan_giai(bat_tu_state: dict, current_age: int | None = None) -> dic
         "than_sat_highlights": _luan_than_sat(bat_tu_state),
         "dai_van_current": _luan_dai_van_current(bat_tu_state, current_age),
         "bo_huong": _bo_huong_recommendations(bat_tu_state),
+        "tinh_cach": _tinh_cach_theo_sach(bat_tu_state),
         "closing": _compose_closing(bat_tu_state),
     }
     # Causal reasoning layer — "vì sao + liên kết" (v3)

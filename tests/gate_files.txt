@@ -28,6 +28,7 @@ tests/test_bat_tu_so_doi_song.py
 tests/test_bat_tu_suc_khoe.py
 tests/test_bat_tu_tai_van.py
 tests/test_bat_tu_than_sat_theo_sach.py
+tests/test_bat_tu_vi_du_chon_dung_than.py
 tests/test_batu_process.py
 tests/test_bien_tap.py
 tests/test_buoc_di.py

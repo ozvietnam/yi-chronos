@@ -33,7 +33,22 @@ from .constants import (
 
 SACH = "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»"
 NGUON = f"{SACH}, tr. 331–355"
+from engine.bat_tu.vi_du_dung_than import LOI_DOI_CHIEU as LOI_DOI_CHIEU_VI_DU  # noqa: E402
+
 NGUONG_VUONG = 40.0          # phần trăm, tr. 352
+# Mốc MÁY đặt, đo trên 40 lá sách tự luận bằng lời (tr. 397–431, `vi_du_dung_than.py`): phe mình từ 55% trở
+# lên thì lời luận của sách đều gọi là vượng; trong khoảng 40–55% sách gọi vượng ở 4 lá, nhược ở 6 lá.
+MOC_KHOANG_GIUA = 55.0
+LOI_KHOANG_GIUA = (
+    "Phe mình được {ty_le}% tổng số độ, nằm giữa 40% và 55%. Theo phép tính điểm (tr. 352) lá này là vượng. "
+    "Nhưng ở mục «Các ví dụ về chọn dụng thần» (tr. 397–431) sách luận bằng lời 40 lá: mười lá rơi vào khoảng "
+    "này thì bốn lá sách gọi là vượng, sáu lá sách gọi là nhược. Vì vậy trang bày cả hai cách đọc."
+)
+LOI_SAT_DUOI = (
+    "Phe mình được {ty_le}% tổng số độ, kém mốc 40% chưa tới hai điểm. Theo phép tính điểm (tr. 352) lá này là "
+    "nhược. Nhưng ở ví dụ tr. 427, một lá được 39,7% thì sách gọi là «tương đối cân bằng» và chọn dụng thần như "
+    "cho lá vượng. Vì vậy trang bày cả hai cách đọc."
+)
 
 CAC_TRU = ("year", "month", "day", "hour")
 TEN_TRU = {"year": "năm", "month": "tháng", "day": "ngày", "hour": "giờ"}
@@ -583,6 +598,26 @@ def danh_gia_nhat_chu(pillars: dict, chi_thang: str | None = None,
         nhan = "Vượng" + (" (sát mốc)" if d["sat_nguong"] else "")
     else:
         nhan = "Hơi nhược" if d["sat_nguong"] else "Nhược"
+    khoang_giua = (not d["doc_vuong"]) and NGUONG_VUONG <= d["ty_le_phe_minh"] < MOC_KHOANG_GIUA
+    if khoang_giua and not d["sat_nguong"]:
+        nhan = "Vượng (khoảng giữa)"
+    so = f"{d['ty_le_phe_minh']:.1f}".replace(".", ",")
+    # Lá cần đọc hai cách: cách thứ hai coi nhật chủ là gì, và vì sao (dẫn 40 ví dụ của sách).
+    if khoang_giua:
+        doc_hai, loi_hai = "nhuoc", LOI_KHOANG_GIUA.format(ty_le=so)
+    elif d["sat_nguong"] and not d["vuong"]:
+        doc_hai, loi_hai = "vuong", LOI_SAT_DUOI.format(ty_le=so)
+    else:
+        doc_hai, loi_hai = None, None
+    can_ngay = d["nhat_chu"]["can"]
+    doi_hanh = d["nhat_chu"]["hanh"] != STEM_ELEMENT[can_ngay]
+    loi_doi_hanh = None
+    if doi_hanh:
+        loi_doi_hanh = (
+            f"Can ngày {can_ngay} hợp với can bên cạnh và, theo điều kiện của phép tính điểm (tr. 336–338), hoá "
+            f"thành {d['nhat_chu']['hanh']}; từ đây máy tính nhật chủ theo hành {d['nhat_chu']['hanh']}. Ở ví dụ "
+            "tr. 415 sách gặp một lá ngày Đinh hợp Nhâm sinh tháng Tý như thế mà vẫn luận nhật chủ là Đinh hỏa, "
+            "nhược. Phần vượng nhược và dụng thần dưới đây vì vậy chỉ là một cách đọc.")
     return {
         "day_master_element": d["nhat_chu"]["hanh"],
         "strength_tag": "strong" if d["vuong"] else "weak",
@@ -590,6 +625,12 @@ def danh_gia_nhat_chu(pillars: dict, chi_thang: str | None = None,
         "support_score": d["phe_minh"]["do"],
         "drain_score": d["phe_khac"]["do"],
         "ty_le_phe_minh": d["ty_le_phe_minh"],
+        "khoang_giua": khoang_giua,
+        "doc_hai_coi_la": doc_hai,
+        "loi_doc_hai": loi_hai,
+        "nhat_chu_doi_hanh": doi_hanh,
+        "loi_doi_hanh": loi_doi_hanh,
+        "doi_chieu_vi_du": LOI_DOI_CHIEU_VI_DU,
         "breakdown": {
             "ti_kiep_support": do_nhom["ti_kiep"],
             "an_seal": do_nhom["an"],

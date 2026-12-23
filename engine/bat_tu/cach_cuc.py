@@ -300,6 +300,7 @@ PHA_CACH: dict[str, tuple[frozenset, frozenset]] = {
     "thủy": (frozenset({"Mậu", "Kỷ"}), frozenset({"Tuất", "Mùi"})),
 }
 THO_KHO = frozenset({"Thìn", "Tuất", "Sửu", "Mùi"})
+MOC_CHI_NHIEU = 3  # mốc MÁY đặt cho chữ "địa chi … rất nhiều" (tr. 373): từ ba chi cùng hành trở lên
 MOC_NHIEU = 50.0  # mốc MÁY đặt cho chữ "nhiều, thế vượng" của sách: hành ấy được từ nửa tổng số độ
 # Mốc MÁY đặt cho chữ "độc vượng" trong tên năm cách chuyên vượng. Sách không cho con số. Chương vượng
 # suy gọi là độc vượng khi «toàn bộ ngũ hành đều thuộc phe mình» (tr. 353); 25 lá ví dụ của chương
@@ -411,11 +412,14 @@ def _xet_chuyen_vuong(b: dict, hanh: str) -> tuple[bool, list[dict]]:
         ds.append(_dk("Đủ bốn kho Thìn, Tuất, Sửu, Mùi (ba kho cũng được).", so_kho >= 3,
                       f"Bốn chi có {so_kho} chi là kho thổ.", tr))
     else:
-        ds.append(_dk(f"Địa chi có tam hội, tam hợp hoá {hanh}, hoặc {hanh} nhiều, thế vượng "
-                      f"(máy lấy mốc {MOC_NHIEU:.0f}% tổng số độ).",
-                      co_cuc or ty_le >= MOC_NHIEU,
+        # Sách: «Địa chi có tam hội cục, tam hợp cục hoá thuỷ, hoặc thuỷ rất nhiều» (tr. 373): chữ «nhiều» nói
+        # về ĐỊA CHI. Ví dụ không có cục của sách có bốn chi cùng hành (tr. 372). Máy lấy mốc ba chi trở lên.
+        so_chi = sum(1 for h in b["hanh_chi"] if h == hanh)
+        ds.append(_dk(f"Địa chi có tam hội, tam hợp hoá {hanh}, hoặc địa chi {hanh} rất nhiều "
+                      f"(máy lấy mốc {MOC_CHI_NHIEU} chi trở lên, tính sau khi hợp hoá).",
+                      co_cuc or so_chi >= MOC_CHI_NHIEU,
                       ("Có cục hoá " + hanh + ". " if co_cuc else "Không có cục hoá " + hanh + ". ")
-                      + f"{hanh.capitalize()} được {ty_le:.0f}% tổng số độ.", tr))
+                      + f"Bốn chi có {so_chi} chi thuộc {hanh}; {hanh} được {ty_le:.0f}% tổng số độ.", tr))
     sinh_ra = next(k for k, v in ELEMENT_GENERATES.items() if v == hanh)
     phe = 100.0 * (b["do_hanh"][hanh] + b["do_hanh"][sinh_ra]) / b["tong"]
     ds.append(_dk(f"Độc vượng: gần như toàn bộ số độ thuộc phe mình, tức {hanh} và {sinh_ra} sinh ra nó "

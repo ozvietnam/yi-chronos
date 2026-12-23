@@ -530,6 +530,14 @@ function formatSolarDateTime(iso) {
           </div>
         </div>
         <p class="ts-loi-dan">{{ vuongSuy.loi_ket }} {{ vuongSuy.do_vuong.lenh.ly_do }}</p>
+        <p class="ts-hai-cach" v-if="vuongSuy.loi_doc_hai" data-test="vuong-suy-hai-cach">
+          <strong>Lá này nên đọc hai cách.</strong> {{ vuongSuy.loi_doc_hai }}
+        </p>
+        <p class="ts-hai-cach" v-if="vuongSuy.loi_doi_hanh" data-test="vuong-suy-doi-hanh">{{ vuongSuy.loi_doi_hanh }}</p>
+        <details class="ts-sach" v-if="vuongSuy.doi_chieu_vi_du" data-test="doi-chieu-vi-du">
+          <summary>Máy của trang so với 40 lá sách tự luận · tr. 397–431</summary>
+          <p class="ts-cach-tra">{{ vuongSuy.doi_chieu_vi_du }}</p>
+        </details>
         <details class="ts-sach">
           <summary>Cách tính từng bước · {{ vuongSuy.nguon }}</summary>
           <p class="ts-cach-tra">
@@ -653,6 +661,23 @@ function formatSolarDateTime(iso) {
           </div>
         </div>
         <p class="dt-reason">{{ batTuData.dung_than.dung_than_reason }}</p>
+        <div class="dt-doc-hai" v-if="batTuData.dung_than.cach_doc_thu_hai" data-test="dung-than-doc-hai">
+          <p class="ts-hai-cach"><strong>Cách đọc thứ hai.</strong> {{ batTuData.dung_than.cach_doc_thu_hai.vi_sao }}</p>
+          <p class="dt-doc-hai-trio">
+            Dụng thần: <b>{{ batTuData.dung_than.cach_doc_thu_hai.dung_than_element }}</b>
+            ({{ batTuData.dung_than.cach_doc_thu_hai.dung_than_role_vi }}) ·
+            hỉ thần: <b>{{ batTuData.dung_than.cach_doc_thu_hai.hy_than_element }}</b> ·
+            kỵ thần: <b>{{ batTuData.dung_than.cach_doc_thu_hai.ky_than_element }}</b>
+          </p>
+          <p class="dt-reason">{{ batTuData.dung_than.cach_doc_thu_hai.dung_than_reason }}</p>
+          <p class="ts-nguon" v-if="batTuData.dung_than.cach_doc_thu_hai.trung_dung_than">
+            Hai cách đọc cùng ra một hành dụng thần.
+          </p>
+          <p class="ts-nguon" v-else>
+            Hai cách đọc ra hai hành dụng thần khác nhau. Các mục bên dưới (nghề, phương, vận) đang dùng cách đọc
+            thứ nhất; khi đọc nên nhớ còn cách thứ hai này.
+          </p>
+        </div>
         <p class="ts-loi-dan" v-if="(batTuData.dung_than.van_tot || []).length || (batTuData.dung_than.van_xau || []).length">
           <template v-if="(batTuData.dung_than.van_tot || []).length">
             Vận sách ghi là «tốt» cho trường hợp này: {{ batTuData.dung_than.van_tot.map(tenVan).join(', ') }}.
@@ -1094,6 +1119,15 @@ function formatSolarDateTime(iso) {
       </div>
 
       <!-- Closing -->
+      <template v-if="luanGiaiData.tinh_cach">
+        <LoiSachList :goi="luanGiaiData.tinh_cach" tieu-de="Câu của chương «Tính cách» khớp với lá này" />
+        <p class="ts-nguon">
+          Tác giả mở chương: «{{ luanGiaiData.tinh_cach.loi_mo.cau }}» (tr. {{ luanGiaiData.tinh_cach.loi_mo.trang }}),
+          và dặn ở cuối chương: «{{ luanGiaiData.tinh_cach.loi_dan.cau }}» (tr. {{ luanGiaiData.tinh_cach.loi_dan.trang }}).
+          {{ luanGiaiData.tinh_cach.chua_chep }}
+        </p>
+      </template>
+
       <div class="lg-block lg-closing" v-html="renderMd(luanGiaiData.closing)"></div>
     </template>
 
@@ -3550,6 +3584,17 @@ function formatSolarDateTime(iso) {
   border-radius: 5px;
   padding: 10px 12px;
 }
+.ts-hai-cach {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--read-rule, var(--read-border, #8a7a4a));
+  background: var(--read-surface-2, rgba(184, 134, 11, 0.08));
+  color: var(--read-text, inherit);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.dt-doc-hai { margin-top: 10px; }
+.dt-doc-hai-trio { margin: 4px 0; font-size: 13px; color: var(--read-text, inherit); }
 .ts-loi-dan, .ts-khong-vong {
   font-size: 12.5px;
   line-height: 1.55;
