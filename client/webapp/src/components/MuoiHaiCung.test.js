@@ -55,6 +55,28 @@ describe('Mười hai cung', () => {
     expect(el.textContent).toContain('Lời cổ về bệnh nặng')
   })
 
+  it('nói vì sao: phân biệt lời sách với lời suy ra, và nêu khuôn sao của lá', () => {
+    const { el } = dung([cung({
+      khung: { sao: ['Thiên Tướng'], o: 'Mệnh', keo_theo: [{ cung: 'Phu Thê', sao: ['Tham Lang'] }, { cung: 'Thiên Di', sao: ['Phá Quân'] }] },
+      dong_dang: [{
+        y: 'ngay thẳng', phai: ['Trung Châu', 'Hàm Số'], trich: [{ phai: 'Trung Châu', loi: 'Ngay.', nguon: 'Trung Châu, trang 1' }],
+        vi_sao: [{ bac: 'sach', loi: 'Sách gốc nói thẳng.', nguon: 'Toàn Thư, trang 32' }],
+        khac: { y: 'cong', phai: ['Nguyệt Đồ'], trich: [], vi_sao: [{ bac: 'suy', loi: 'Khí này nén lại.', nguon: 'Toàn Thư, trang 29' }] },
+      }],
+    })])
+    expect(el.querySelector('.mhc-goc').textContent).toContain('Tham Lang ở Phu Thê; Phá Quân ở Thiên Di')
+    const [sach, suy] = [...el.querySelectorAll('.mhc-vs')].map(x => x.textContent)
+    expect(sach).toContain('(Toàn Thư, trang 32)')
+    expect(sach).not.toContain('suy ra')
+    expect(suy).toContain('sách không nói thẳng; chữ lấy ở')
+  })
+
+  it('không có khung hay lời "vì sao" thì không hiện ô trống', () => {
+    const { el } = dung([cung({ dong_dang: [{ y: 'hiền', phai: ['A', 'B'], trich: [], khac: null }] })])
+    expect(el.querySelector('.mhc-goc')).toBeNull()
+    expect(el.querySelector('.mhc-vs')).toBeNull()
+  })
+
   it('nêu ý nhiều phái cùng nói, để ý nói khác ngay bên cạnh, mở ra có lời trích', () => {
     const { el } = dung([cung({ dong_dang: [{
       y: 'hiền hòa', phai: ['Trung Châu', 'Hàm Số'],

@@ -40,9 +40,10 @@
   - [x] Cách cục ở trang luận về một nguồn với ADR-0015 (17 cách bỏ luật tự đặt); sửa lỗi trình bày thấy khi mở trang thật
         (gọi khách nữ là "anh", tên cung bằng mã máy, chữ kem trên nền trắng). PR #99
   - [x] Mỗi cung mở đầu bằng "Các sách gặp nhau, và chỗ nói khác" (bảng 1.008 mệnh đề đọc tay), nối bộ Nguyệt Đồ (139 trên 180 ý)
-        ([ADR-0019](decisions/0019-tu-vi-dong-dang-giua-cac-sach-va-nguyet-do.md)). Nhánh `feat/tu-vi-dot-8`, chờ CEO gộp
-  - [ ] **Tìm nguyên lý gốc** (CEO giao 23/12, làm sau phần đồng dạng): lấy các ý nhiều phái gặp nhau, dẫn từ phép an sao, hành,
-        đối cung ra vì sao; chỗ không dẫn được thì ghi rõ là truyền thống. Đi theo cơ chế, không đếm chữ
+        ([ADR-0019](decisions/0019-tu-vi-dong-dang-giua-cac-sach-va-nguyet-do.md)). PR #101 đã gộp và lên máy chủ 23/12
+  - [x] **Tìm nguyên lý gốc** (CEO giao 23/12): mỗi sao một chữ, 14 sao trên hai vòng cứng, 144 khuôn; bảng 141 lối dẫn, mục "Vì sao" trong bài
+        ([ADR-0020](decisions/0020-tu-vi-nguyen-ly-goc-khi-va-khung-sao.md), [vòng 5](design/NGUYEN-LY-GOC-vong-5-tu-vi.md)). Nhánh `feat/tu-vi-nguyen-ly-goc`, chờ CEO gộp
+  - [ ] Đọc kỹ 56 ý nhiều sách cùng nói mà chưa dẫn được từ chữ của sao, bắt đầu từ cung Phu Thê; rồi tới gốc của Tứ Hóa
   - [x] Chép hình độ sáng của Toàn Thư (quyển 2, trang in 87) thành `data/tu_vi/do_sang_toan_thu_zh.json`, có test tự
         kiểm: bảng đang dùng chỉ giống hình 66 ô, khác 95 ô
   - [x] Chép bảng độ sáng của «Tử Vi Đẩu Số Tân Biên» (trang 3–8) thành `data/tu_vi/do_sang_tan_bien.json`: bảng đang
