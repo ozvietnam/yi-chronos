@@ -2867,6 +2867,8 @@ def ai_council_consult(req: AiCouncilRequest, http_request: Request) -> dict:
         skip_challenge=req.skip_challenge,
         persist=req.persist,
     )
+    if not result.get("final_synthesis"):
+        raise HTTPException(503, "Các máy viết đang không trả lời được, xin thử lại sau.")
     return {"status": "ok", "session": result}
 
 

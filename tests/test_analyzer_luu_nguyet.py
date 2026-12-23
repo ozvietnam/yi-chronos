@@ -3,15 +3,16 @@
 
 Bug đã sửa 2026-07-05: trước đây hàm này khởi tháng 1 từ Tiểu Hạn của năm (quy ước
 KHÁC, không có nguồn), khiến văn bản luận giải AI mô tả sai cung so với badge hiển
-thị cùng panel. Test này khoá lại quy ước đúng bằng cách stub client DeepSeek (không
+thị cùng panel. Test này khoá lại quy ước đúng bằng cách thay lượt hỏi máy viết (không
 gọi API thật, không tốn phí) và chỉ kiểm phần gán cung — không kiểm nội dung AI viết.
 
 Neo lá số founder (1988-06-05 23:30 +07): Mệnh Tỵ, sinh tháng 4 âm, giờ Tý.
 """
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
 import pytest
 
+from engine.ai.providers import LLMResponse
 from engine.tu_vi.analyzer import Person, TuViAnalyzer
 from engine.tu_vi.dau_quan import compute_dau_quan_for_months
 
@@ -30,13 +31,9 @@ def _cache_tam(tmp_path, monkeypatch):
     monkeypatch.setattr("engine.tu_vi.analyzer.CACHE_ROOT", tmp_path)
 
 
-def _stub_deepseek_client():
-    resp = MagicMock()
-    resp.choices = [MagicMock(message=MagicMock(content='{"chu_de": "test"}'))]
-    resp.usage = MagicMock(prompt_tokens=10, completion_tokens=10)
-    client = MagicMock()
-    client.chat.completions.create.return_value = resp
-    return client
+def _goi_json_gia(system, user, **kw):
+    """Thay lượt hỏi máy viết: không ra mạng, trả một vật thể JSON tối thiểu."""
+    return {"chu_de": "test"}, LLMResponse("{}", "gia", "gia", 10, 10, 20)
 
 
 def test_luu_nguyet_branch_khop_dau_quan_2026():
@@ -47,7 +44,7 @@ def test_luu_nguyet_branch_khop_dau_quan_2026():
         for m in compute_dau_quan_for_months("Ngọ", 4, "Tý")   # 2026 = Bính Ngọ
     }
     az = TuViAnalyzer(FOUNDER, force=True)
-    with patch("engine.yi_publishing.translator.get_deepseek_client", return_value=_stub_deepseek_client()):
+    with patch("engine.tu_vi.analyzer.goi_json", _goi_json_gia):
         data = az.luu_nguyet(2026)
     assert len(data["months"]) == 12
     for m in data["months"]:
@@ -59,7 +56,7 @@ def test_luu_nguyet_branch_khop_dau_quan_2026():
 def test_luu_nguyet_thang3_la_menh():
     """Founder 2026: tháng 3 âm → Đẩu Quân tại Tỵ = cung Mệnh (đã tay-verify)."""
     az = TuViAnalyzer(FOUNDER, force=True)
-    with patch("engine.yi_publishing.translator.get_deepseek_client", return_value=_stub_deepseek_client()):
+    with patch("engine.tu_vi.analyzer.goi_json", _goi_json_gia):
         data = az.luu_nguyet(2026)
     m3 = next(m for m in data["months"] if m["thang_am"] == 3)
     assert m3["branch"] == "Tỵ"

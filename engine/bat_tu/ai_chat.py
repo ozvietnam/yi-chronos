@@ -209,16 +209,22 @@ def chat_about_chart(
     messages.append({"role": "user", "content": user_question})
 
     # Pick provider — prefer free/cheap first
+    from engine.ai.goi_chuoi import CHUOI, goi_chuoi
+    from engine.ai.providers import ProviderError
     from engine.ai.registry import get_registry
     registry = get_registry()
     if provider_preferred is None:
         provider_preferred = ["ollama", "openrouter", "gemini", "zai", "deepseek",
-                              "minimax", "anthropic", "mock"]
+                              "minimax", "anthropic"]
     provider = registry.first_configured(provider_preferred)
+    # Bài mẫu chỉ khi nơi gọi (test) ghi rõ "mock"; không phải đường lùi khi hỏng khoá.
+    mau = provider.name == "mock" and "mock" in provider_preferred
 
     try:
-        response = provider.chat(
-            messages=messages,
+        response = goi_chuoi(
+            messages,
+            truoc=(provider, None) if mau else None,
+            chuoi=[*provider_preferred, *CHUOI],
             temperature=0.4,  # paradigm-strict tone — low temp
             max_tokens=max_tokens,
         )
@@ -235,24 +241,15 @@ def chat_about_chart(
             },
             "context_size": len(laso_ctx),
         }
-    except Exception as e:
-        # Mark provider unhealthy, fallback to mock
-        registry.mark_unhealthy(provider.name, str(e))
-        mock = registry._providers.get("mock")
-        if mock:
-            response = mock.chat(messages=messages, max_tokens=max_tokens)
-            return {
-                "method_id": METHOD_ID,
-                "question": user_question,
-                "answer": response.content,
-                "provider": "mock (fallback)",
-                "model": response.model,
-                "tokens": {
-                    "prompt": response.prompt_tokens,
-                    "completion": response.completion_tokens,
-                    "total": response.total_tokens,
-                },
-                "context_size": len(laso_ctx),
-                "fallback_reason": str(e),
-            }
-        raise
+    except ProviderError as e:
+        # Nói thật là chưa trả lời được, KHÔNG đưa bài mẫu.
+        return {
+            "method_id": METHOD_ID,
+            "question": user_question,
+            "answer": "Máy trả lời đang tạm nghỉ, anh/chị thử lại sau ít phút nhé.",
+            "provider": "",
+            "model": "",
+            "tokens": {"prompt": 0, "completion": 0, "total": 0},
+            "context_size": len(laso_ctx),
+            "error": str(e),
+        }

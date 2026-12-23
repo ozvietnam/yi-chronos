@@ -11,16 +11,20 @@ Flow:
 from __future__ import annotations
 
 import json
+import logging
 import sqlite3
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from threading import Lock
 
+from engine.ai.goi_chuoi import KhongCoMay, goi_chuoi
 from engine.ai.providers import LLMProvider, ProviderError
 from engine.ai.registry import get_registry
 
 from .glossary import get_glossary_store
 from .librarian import get_librarian
+
+logger = logging.getLogger(__name__)
 
 
 _DB_PATH = Path(__file__).resolve().parent.parent.parent / "data" / "yi_hermes" / "chat.sqlite3"
@@ -249,10 +253,10 @@ def _provider_for_hermes() -> tuple[LLMProvider, str]:
     - Anthropic Sonnet 4.5 (best Vietnamese + reasoning) if key configured
     - DeepSeek V3 (cheap, capable) fallback
     - z.ai glm-4.5-flash (FREE tier, no balance needed) fallback
-    - Mock (deterministic, always-on) last resort
+    - MiniMax cuối chuỗi; hết nhà thật thì KhongCoMay (báo lỗi, không đưa bài mẫu)
     """
     reg = get_registry()
-    for name in ("anthropic", "deepseek", "zai", "mock"):
+    for name in ("anthropic", "deepseek", "zai", "minimax"):
         try:
             p = reg.get(name)
             if p.is_configured and not reg.is_unhealthy(name):
@@ -260,12 +264,13 @@ def _provider_for_hermes() -> tuple[LLMProvider, str]:
                     "anthropic": "claude-sonnet-4-5-20250929",
                     "deepseek": "deepseek-chat",
                     "zai": "glm-4.5-flash",   # free tier — works even with empty balance
-                    "mock": "mock-v1",
+                    "minimax": "MiniMax-M2.7-highspeed",
                 }
                 return p, model_map[name]
         except KeyError:
             continue
-    return reg.get("mock"), "mock-v1"
+    may = KhongCoMay()
+    return may, may.default_model
 
 
 class HermesChat:
@@ -478,9 +483,9 @@ class HermesChat:
         messages.append({"role": "user", "content": user_message})
 
         try:
-            resp = provider.chat(
-                messages=messages,
-                model=model,
+            resp = goi_chuoi(
+                messages,
+                truoc=(provider, model),
                 temperature=0.7,
                 max_tokens=800,
             )
@@ -492,21 +497,12 @@ class HermesChat:
                 "tokens_used": resp.total_tokens,
             }
         except ProviderError as e:
-            # Fallback to mock
-            get_registry().mark_unhealthy(provider.name, str(e))
-            mock = get_registry().get("mock")
-            mock_resp = mock.chat(
-                messages=messages, model="mock-v1",
-                temperature=0.7, max_tokens=600,
-            )
+            logger.warning("Hermes chat không gọi được máy nào: %s", e)
             return {
                 "intent": "question_fallback",
-                "content": (
-                    f"*(Hermes đang dùng Mock vì {provider.name} lỗi: {str(e)[:80]}. "
-                    "Paste API key thật vào để có trả lời thực.)*\n\n" + mock_resp.content
-                ),
-                "provider": "mock",
-                "model": "mock-v1",
+                "content": "Em đang không kết nối được máy trả lời. Anh/chị thử lại sau ít phút nhé.",
+                "provider": "",
+                "model": "",
                 "tokens_used": 0,
             }
 

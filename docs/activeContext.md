@@ -13,6 +13,13 @@
 - **Thêm câu vào bảng đồng dạng:** chạy `scripts/gom_ung_vien_dong_dang.py`, ĐỌC TAY, rồi đọc lại lần hai theo từng ý.
 - **Việc kế:** tìm nguyên lý gốc (roadmap). Nguyên liệu là các ý nhiều phái gặp nhau.
 
+## Phiên 2026-12-23 (trưa): bài khách trả tiền không bao giờ là bài mẫu — ADR-0018
+- **PR #95, #96, #97 đã gộp và lên máy chủ** (`949b979d`, đẩy tay); hai gói dữ liệu (điều văn Thiết Bản, Toàn Thư quyển 1) đã áp vào kho máy chủ.
+- **Nhánh `fix/doc-sau-het-han-muc-viet`:** một chuỗi gọi máy viết chung `engine/ai/goi_chuoi.py`. Lỗi đang chạy trên máy chủ tới khi gộp: khóa DeepSeek
+  chết nên luận cung và vận hạn trả bài "[MOCK]"; bài đọc sâu 99 xu báo lỗi với mọi khách. Chưa khách nào bị tính tiền cho bài mẫu.
+- **Chỉ CEO làm được:** dán khóa DeepSeek hoặc Gemini mới ở ⚙️. Máy chủ hiện chỉ có MiniMax sống.
+- **Còn yếu:** MiniMax tự chế câu phú nghe như cổ văn mà vô nghĩa trong bài đọc sâu; nên thay bằng câu sách thật (chờ CEO).
+
 ## Phiên 2026-12-23 (đợt 7): phần "Mười hai cung"
 - PR #94 đã gộp và đã lên máy chủ (`51b1f847`, đẩy tay 08:03, không gián đoạn); đã thử viết bài dài ngay trong container.
 - Nhánh `feat/tu-vi-dot-7` (PR #99, đã gộp và lên máy chủ): ADR-0017. `engine/tinh_hoa/loi_de.py` (bảng đổi chữ nghề), `doc_cung.py` (gom câu theo cung),

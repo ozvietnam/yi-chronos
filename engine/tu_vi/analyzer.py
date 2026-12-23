@@ -24,6 +24,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
+from engine.ai.goi_chuoi import boc_json, goi_chuoi, goi_json, song_song
+from engine.tu_vi.from_birth import nam_am_lich, nam_am_lich_hien_tai, tuoi_mu
+
 # ─── Paradigm post-check (Iron Rule #6) ──────────────────────────────────────
 # Defense-in-depth: the prompts forbid fortune-telling, but an LLM may slip. This
 # scans the parsed vận-hạn output for predict-tone phrases and FLAGS them (does not
@@ -35,6 +38,13 @@ _FORTUNE_RE = re.compile(
     r"|(?:đại cát|đại hung)\b",
     re.IGNORECASE,
 )
+
+
+def _hoi(system: str, user: str, *, max_tokens: int) -> tuple[dict, float]:
+    """Một lượt hỏi trả JSON qua chuỗi nhà cung cấp chung (trước đây gọi thẳng DeepSeek, khoá hỏng là hỏng cả mục)."""
+    bai, r = goi_json(system, user, temperature=0.7, max_tokens=max_tokens)
+    gia = (0.27, 1.10) if r.provider == "deepseek" else (0, 0)  # nhà khác: gói tháng hoặc miễn phí
+    return bai, (r.prompt_tokens * gia[0] + r.completion_tokens * gia[1]) / 1_000_000
 
 
 def _paradigm_postcheck(result):
@@ -399,23 +409,8 @@ Output JSON: {
         if cached:
             return cached
 
-        from engine.yi_publishing.translator import get_deepseek_client
-        client = get_deepseek_client()
         user_prompt = f"{self.chart_summary}\n\n{other.chart_summary}"
-        resp = client.chat.completions.create(
-            model="deepseek-chat",
-            messages=[
-                {"role": "system", "content": self.SYSTEM_SYN},
-                {"role": "user", "content": user_prompt},
-            ],
-            response_format={"type": "json_object"}, timeout=180, max_tokens=5000,
-        )
-        u = resp.usage
-        cost = (u.prompt_tokens * 0.27 + u.completion_tokens * 1.10) / 1_000_000
-        try:
-            syn = json.loads(resp.choices[0].message.content)
-        except Exception:
-            syn = {}
+        syn, cost = _hoi(self.SYSTEM_SYN, user_prompt, max_tokens=5000)
 
         data = {
             "person_key": self.person.person_key,
@@ -462,18 +457,12 @@ Output JSON: {
             branch_to_stars[BRANCHES[idx]].append(st)
 
         # Current age (lunar)
-        from datetime import datetime
-        birth_year = int(self.person.birth_datetime_local[:4])
-        current_year = datetime.now().year
-        current_age = current_year - birth_year + 1
+        current_year = nam_am_lich_hien_tai()
+        current_age = tuoi_mu(self.person.birth_datetime_local)
 
-        from engine.yi_publishing.translator import get_deepseek_client
-        client = get_deepseek_client()
-
-        annotations = []
-        total_cost = 0
         ctx = self.chart_summary
-        for dv in ls.get('dai_van', []):
+
+        def mot_van(dv):
             br = dv['branch']
             palace = branch_to_palace.get(br, '?')
             stars = branch_to_stars.get(br, [])
@@ -492,23 +481,9 @@ Output JSON: {
 
 Viết phân tích đại vận V{cycle}."""
 
-            resp = client.chat.completions.create(
-                model="deepseek-chat",
-                messages=[
-                    {"role": "system", "content": self.SYSTEM_DV},
-                    {"role": "user", "content": user_p},
-                ],
-                response_format={"type": "json_object"}, timeout=90, max_tokens=1500,
-            )
-            u = resp.usage
-            cost = (u.prompt_tokens * 0.27 + u.completion_tokens * 1.10) / 1_000_000
-            total_cost += cost
-            try:
-                ann = json.loads(resp.choices[0].message.content)
-            except Exception:
-                ann = {}
+            ann, cost = _hoi(self.SYSTEM_DV, user_p, max_tokens=1500)
             ann = _paradigm_postcheck(ann)
-            annotations.append({
+            return {
                 "cycle_index": cycle,
                 "start_age": start_age, "end_age": end_age,
                 "start_year": start_year, "end_year": end_year,
@@ -518,7 +493,10 @@ Viết phân tích đại vận V{cycle}."""
                 "co_hoi": ann.get('co_hoi', []),
                 "thach_thuc": ann.get('thach_thuc', []),
                 "loi_khuyen": ann.get('loi_khuyen', ''),
-            })
+            }, cost
+
+        kq = song_song(mot_van, ls.get('dai_van', []))
+        annotations, total_cost = [k[0] for k in kq], sum(k[1] for k in kq)
 
         data = {
             "person_key": self.person.person_key,
@@ -556,7 +534,7 @@ Output JSON: {
         ls = self.la_so
         year_branch = ls['year_branch']
         gender = self.person.gender
-        birth_year = int(self.person.birth_datetime_local[:4])
+        birth_year = nam_am_lich(self.person.birth_datetime_local)  # tuổi mụ đếm theo năm âm lịch
 
         palace_to_branch = {p['name']: BRANCHES[p['branch_index']] for p in ls['palaces']}
         branch_to_palace = {v: k for k, v in palace_to_branch.items()}
@@ -571,13 +549,9 @@ Output JSON: {
                     return dv
             return None
 
-        from engine.yi_publishing.translator import get_deepseek_client
-        client = get_deepseek_client()
-        years_data = []
-        total_cost = 0
         ctx = self.chart_summary
 
-        for year in range(start_year, end_year + 1):
+        def mot_nam(year):
             age = year - birth_year + 1
             th_idx = tieu_han_for_age(year_branch, gender, age)
             th_br = BRANCHES[th_idx]
@@ -596,29 +570,18 @@ NĂM {year} ({age} tuổi âm):
 
 Viết lưu niên năm {year}."""
 
-            resp = client.chat.completions.create(
-                model="deepseek-chat",
-                messages=[
-                    {"role": "system", "content": self.SYSTEM_LN},
-                    {"role": "user", "content": user_p},
-                ],
-                response_format={"type": "json_object"}, timeout=90, max_tokens=1500,
-            )
-            u = resp.usage
-            cost = (u.prompt_tokens * 0.27 + u.completion_tokens * 1.10) / 1_000_000
-            total_cost += cost
-            try:
-                ann = json.loads(resp.choices[0].message.content)
-            except Exception:
-                ann = {}
+            ann, cost = _hoi(self.SYSTEM_LN, user_p, max_tokens=1500)
             ann = _paradigm_postcheck(ann)
-            years_data.append({
+            return {
                 "year": year, "age_lunar": age,
                 "tieu_han_branch": th_br, "tieu_han_palace": th_palace, "tieu_han_stars": th_stars,
                 "dai_van_branch": dv_br, "dai_van_palace": dv_palace, "dai_van_stars": dv_stars,
                 "dai_van_cycle": dv['cycle_index'] if dv else None,
                 "analysis": ann,
-            })
+            }, cost
+
+        kq = song_song(mot_nam, list(range(start_year, end_year + 1)))
+        years_data, total_cost = [k[0] for k in kq], sum(k[1] for k in kq)
 
         data = {
             "person_key": self.person.person_key,
@@ -651,7 +614,7 @@ Output JSON: {
         from .an_sao import tieu_han_for_age
         from .dau_quan import compute_dau_quan_for_months
         ls = self.la_so
-        birth_year = int(self.person.birth_datetime_local[:4])
+        birth_year = nam_am_lich(self.person.birth_datetime_local)  # tuổi mụ đếm theo năm âm lịch
         age = year - birth_year + 1
         th_idx = tieu_han_for_age(ls['year_branch'], self.person.gender, age)   # metadata, KHÔNG dùng để gán cung
 
@@ -668,16 +631,12 @@ Output JSON: {
         for st, idx in s2b.items():
             branch_to_stars[BRANCHES[idx]].append(st)
 
-        from engine.yi_publishing.translator import get_deepseek_client
-        client = get_deepseek_client()
-        months = []
-        total_cost = 0
         ctx = self.chart_summary
 
         # Cung lưu nguyệt mỗi tháng = Đẩu Quân lưu niên (TVĐSTT Q2 tr.88), thuận 1 cung/tháng —
         # cùng quy ước với badge "Đẩu Quân tháng" (an_sao.nguyet_van_per_cung), KHÔNG dùng Tiểu Hạn
         # (đã sửa 2026-07-05: 2 quy ước từng lệch nhau, gây văn bản AI mô tả sai cung so với badge).
-        for thang in range(1, 13):
+        def mot_thang(thang):
             br = dq_branch_by_month[thang]
             palace = branch_to_palace.get(br, '?')
             stars = branch_to_stars.get(br, [])
@@ -691,27 +650,16 @@ NĂM {year}, THÁNG {thang} ÂM:
 
 Viết lưu nguyệt T{thang}/{year}."""
 
-            resp = client.chat.completions.create(
-                model="deepseek-chat",
-                messages=[
-                    {"role": "system", "content": self.SYSTEM_LNG},
-                    {"role": "user", "content": user_p},
-                ],
-                response_format={"type": "json_object"}, timeout=60, max_tokens=900,
-            )
-            u = resp.usage
-            cost = (u.prompt_tokens * 0.27 + u.completion_tokens * 1.10) / 1_000_000
-            total_cost += cost
-            try:
-                ann = json.loads(resp.choices[0].message.content)
-            except Exception:
-                ann = {}
+            ann, cost = _hoi(self.SYSTEM_LNG, user_p, max_tokens=900)
             ann = _paradigm_postcheck(ann)
-            months.append({
+            return {
                 "thang_am": thang,
                 "branch": br, "palace": palace, "stars": stars,
                 "analysis": ann,
-            })
+            }, cost
+
+        kq = song_song(mot_thang, list(range(1, 13)))
+        months, total_cost = [k[0] for k in kq], sum(k[1] for k in kq)
 
         data = {
             "person_key": self.person.person_key,
@@ -857,6 +805,33 @@ OUTPUT JSON với 5 phần (mỗi phần là Markdown text, 6-12 câu phú thi 4
   "ket_tam_an": "Bước 10 — khích lệ TÂM, không phán định mệnh + paradigm 'bất khả chấp nhất'"
 }"""
 
+    def _van_dang_di(self) -> str:
+        """Các đại vận và năm đang đi, tính sẵn cho máy viết.
+
+        Trước đây lời nhắc đòi viết phần Đại Vận mà không đưa dữ liệu, nên bài đọc sâu ghi "dữ liệu chưa nêu các khoảng
+        Đại Vận" (thấy ở bài thật 2026-12-23).
+        """
+        ls = self.la_so
+        tuoi, nam = tuoi_mu(self.person.birth_datetime_local), nam_am_lich_hien_tai()
+        cung = {p["branch_index"]: p["name"] for p in ls["palaces"]}
+        sao = {b: ", ".join(k for k, v in ls["chinh_tinh"].items() if v == b) or "không có chính tinh" for b in range(12)}
+        dong = [f"\n=== Đại Vận (năm âm lịch {nam}, tuổi mụ {tuoi}) ==="]
+        for dv in ls.get("dai_van", []):
+            if dv["start_age"] > max(84, tuoi):
+                break  # các vận quá xa chỉ làm rối
+            b = dv["branch_index"]
+            moc = " ← ĐANG ĐI" if dv["start_age"] <= tuoi <= dv["end_age"] else ""
+            dong.append(f"- tuổi {dv['start_age']}–{dv['end_age']}: cung {cung[b]} ({dv['branch']}), {sao[b]}{moc}")
+        dong.append("Phần dai_van phải nói về vận ĐANG ĐI: nêu khoảng tuổi, tên cung và sao đúng như bảng trên.")
+        try:
+            from engine.tu_vi.van_han import van_han_luan
+            nguon = van_han_luan({"birth_datetime_local": self.person.birth_datetime_local, "gender": self.person.gender},
+                                 "luu_nien", want_llm=False, year=nam).get("source_text", "")
+            dong += [f"\n=== Năm {nam}: lời sách ===", nguon.split("### Tam phương")[0].strip()]
+        except Exception as e:  # thiếu kho sách thì vẫn còn bảng đại vận
+            logger.info("phe_menh: không lấy được lời sách cho năm %s: %s", nam, e)
+        return "\n".join(dong)
+
     def phe_menh(self) -> dict:
         """Tạo phê mệnh phú thi style cho lá số (Q4 Khang Tiết Edition).
 
@@ -866,15 +841,8 @@ OUTPUT JSON với 5 phần (mỗi phần là Markdown text, 6-12 câu phú thi 4
         if cached:
             return cached
 
-        # Provider chain: deepseek ĐẦU — deepseek-chat (V3→v4-flash) verified prod TIN CẬY cho
-        # prompt phê mệnh JSON (16s, JSON hợp lệ). model reasoning (v4-pro, MiniMax-M3 và CẢ
-        # M2.7-highspeed) <think> ăn sạch token → content RỖNG (đo prod 2026-06-24). minimax CUỐI.
-        # Chọn + gọi provider ở loop bên dưới (cần fallback theo content-RỖNG, không chỉ exception).
-        from engine.ai.registry import get_registry
-        registry = get_registry()
-
         # Build rich context — chart + cách cục + cung reading + safety
-        ctx_parts = [self.chart_summary]
+        ctx_parts = [self.chart_summary, self._van_dang_di()]
 
         try:
             cachs = self._cach_cho_loi_nhac(5)
@@ -914,48 +882,17 @@ KHÔNG predict cụ thể — dùng "mỗ" pattern khi nói về tương lai."""
         # Reinforce JSON output in user prompt (some providers don't honor response_format)
         full_user_prompt = user_prompt + "\n\n**OUTPUT BẮT BUỘC**: JSON object đầy đủ 5 keys (khai_de, menh_than, dai_van, canh_bao, ket_tam_an). KHÔNG markdown wrapper, KHÔNG ```json fence."
 
-        # Gọi theo chain, ÉP model non-reasoning, NHẬN provider ĐẦU TIÊN trả content KHÔNG RỖNG.
-        # Mấu chốt: model reasoning trả status-ok nhưng content="" (think ăn token rồi bị strip)
-        # → fallback-theo-exception KHÔNG bắt được. Phải kiểm content rỗng để nhảy provider kế.
-        from engine.ai.council import sage_model
-        messages = [
-            {"role": "system", "content": self.SYSTEM_PHE_MENH},
-            {"role": "user", "content": full_user_prompt},
-        ]
-        resp = None
-        provider = None
-        last_err = "no provider configured"
-        for _name in ["deepseek", "gemini", "openrouter", "anthropic", "minimax"]:
-            try:
-                _p = registry.get(_name)
-            except Exception:
-                continue
-            if not getattr(_p, "is_configured", False) or registry.is_unhealthy(_name):
-                continue
-            try:
-                _r = _p.chat(messages=messages, model=sage_model(_p),
-                             temperature=0.7, max_tokens=4000)
-            except Exception as e:
-                last_err = f"{_name}: {e}"
-                continue
-            if (getattr(_r, "content", "") or "").strip():
-                resp, provider = _r, _p
-                break
-            last_err = f"{_name}: empty content (reasoning ăn token?)"
-        if resp is None or provider is None:
-            return {"status": "error", "message": f"Tất cả provider rỗng/lỗi. Last: {last_err}"}
-
-        content = resp.content if hasattr(resp, "content") else str(resp)
-        # Try to strip markdown fences if present
-        if content.startswith("```"):
-            lines = content.split("\n")
-            content = "\n".join(l for l in lines if not l.startswith("```"))
-
+        # Nhà lỗi hoặc trả RỖNG thì sang nhà kế; model do sage_model chọn (loại ít nghĩ ẩn).
         try:
-            phe = json.loads(content)
-        except Exception:
-            # Fallback: treat as plain text
-            phe = {"khai_de": content}
+            resp = goi_chuoi(
+                [{"role": "system", "content": self.SYSTEM_PHE_MENH},
+                 {"role": "user", "content": full_user_prompt}],
+                temperature=0.7, max_tokens=4000)
+        except Exception as e:
+            return {"status": "error", "message": str(e)}
+
+        # Không đọc được JSON thì giữ nguyên bài chữ, còn hơn bỏ bài đã viết xong.
+        phe = boc_json(resp.content) or {"khai_de": resp.content}
 
         prompt_tokens = getattr(resp, "prompt_tokens", 0) or 0
         completion_tokens = getattr(resp, "completion_tokens", 0) or 0
@@ -967,7 +904,7 @@ KHÔNG predict cụ thể — dùng "mỗ" pattern khi nói về tương lai."""
             "person_key": self.person.person_key,
             "person_name": self.person.name,
             "generated_at": int(time.time()),
-            "provider": provider.name,
+            "provider": resp.provider,
             "cost_usd": round(cost, 6),
             "tokens": {
                 "prompt": prompt_tokens,
@@ -1095,8 +1032,7 @@ dai_van_phan_tich, dai_han_luu_nien, tu_hoa_dien_giai, hi_ky_canh_bao, ket_tam_a
          "Lời gửi cuối cùng từ Trần Đoàn + Khang Tiết cho chủ nhân."),
     ]
 
-    def _phe_menh_sau_batch_call(self, *, batch_name: str, sections: list, base_ctx: str,
-                                  provider, registry, candidate_providers: list) -> tuple:
+    def _phe_menh_sau_batch_call(self, *, batch_name: str, sections: list, base_ctx: str) -> tuple:
         """Run ONE batch call (5 sections). Returns (parsed_dict, provider_used, tokens_used, cost_used)."""
         # Build per-section instructions
         section_specs = []
@@ -1180,71 +1116,17 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
 {chr(10).join(f'  "{k}": "string 2000-4000 chữ Tiếng Việt theo cấu trúc 3 lớp"' + ("," if i < len(section_keys)-1 else "") for i, k in enumerate(section_keys))}
 }}"""
 
-        from engine.ai.council import sage_model
-        resp = None
-        last_err = None
-        tried = []
-        for cand in candidate_providers:
-            current = cand
-            if registry.is_unhealthy(current.name):
-                continue
-            tried.append(current.name)
-            try:
-                resp = current.chat(
-                    messages=[
-                        {"role": "system", "content": self.SYSTEM_PHE_MENH_SAU},
-                        {"role": "user", "content": user_prompt},
-                    ],
-                    # non-reasoning bắt buộc: prompt VIP cực lớn → v4-pro/M3 reasoning ăn sạch
-                    # token → content rỗng (đo prod 2026-06-24). deepseek-chat tin cậy + nhanh.
-                    model=sage_model(current),
-                    temperature=0.5,
-                    max_tokens=32000,  # 5 sections × 4000 chars VN ≈ 12k tokens; safety margin
-                )
-                provider = current
-                break
-            except Exception as e:
-                err_str = str(e)
-                last_err = f"{current.name}: {err_str[:200]}"
-                if any(sig in err_str for sig in ["401", "403", "1113", "invalid", "Authentication", "balance", "quota"]):
-                    registry.mark_unhealthy(current.name, err_str[:100])
-                continue
-        if resp is None:
-            return None, None, 0, 0.0, last_err, tried
-
-        content = resp.content if hasattr(resp, "content") else str(resp)
-        # Strip markdown fences
-        if "```" in content:
-            import re as _re
-            m = _re.search(r"```(?:json)?\s*(\{.*\})\s*```", content, _re.DOTALL)
-            if m:
-                content = m.group(1)
-            else:
-                content = "\n".join(l for l in content.split("\n") if not l.strip().startswith("```"))
-
-        parsed = None
         try:
-            parsed = json.loads(content)
-        except Exception:
-            pass
-        if parsed is None:
-            try:
-                start = content.find("{"); end = content.rfind("}")
-                if start >= 0 and end > start:
-                    parsed = json.loads(content[start:end+1])
-            except Exception:
-                pass
-        if parsed is None:
-            import re as _re
-            cleaned = content.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'")
-            cleaned = _re.sub(r",(\s*[}\]])", r"\1", cleaned)
-            try:
-                start = cleaned.find("{"); end = cleaned.rfind("}")
-                if start >= 0 and end > start:
-                    parsed = json.loads(cleaned[start:end+1])
-            except Exception:
-                pass
-        # Attempt 4: truncation repair — extract section-by-section via regex
+            resp = goi_chuoi(
+                [{"role": "system", "content": self.SYSTEM_PHE_MENH_SAU},
+                 {"role": "user", "content": user_prompt}],
+                temperature=0.5, max_tokens=32000)  # 5 phần × 4000 chữ ≈ 12 nghìn đơn vị, cộng phần nghĩ ẩn
+        except Exception as e:  # mọi nhà hỏng hoặc trả rỗng
+            return None, None, 0, 0.0, str(e)
+
+        content = resp.content
+        parsed = boc_json(content)
+        # Bài bị cắt giữa chừng: truncation repair — extract section-by-section via regex
         if parsed is None:
             import re as _re
             parsed = {}
@@ -1272,7 +1154,7 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
         prompt_tokens = getattr(resp, "prompt_tokens", 0) or 0
         completion_tokens = getattr(resp, "completion_tokens", 0) or 0
         cost = getattr(resp, "cost_usd", 0) or 0
-        return parsed, provider.name, prompt_tokens + completion_tokens, cost, None, tried
+        return parsed, resp.provider, prompt_tokens + completion_tokens, cost, None
 
     def _grounded_library_context(self) -> str:
         """★ Bơm KHO ĐÃ DUYỆT vào bản luận trả phí — nguồn THẬT thay vì trí nhớ mô hình.
@@ -1373,21 +1255,6 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
         cached = None if self.force else self._doc("phe_menh_sau")
         if cached:
             return cached
-
-        # VIP chain: prefer DeepSeek (quality), fallback chain if unhealthy
-        from engine.ai.registry import get_registry
-        registry = get_registry()
-        provider_chain = ["deepseek", "anthropic", "gemini", "openrouter", "minimax"]
-        candidate_providers = []
-        for name in provider_chain:
-            try:
-                p = registry.get(name)
-                if p and p.is_configured and not registry.is_unhealthy(name):
-                    candidate_providers.append(p)
-            except Exception:
-                pass
-        if not candidate_providers:
-            return {"status": "error", "message": "No LLM provider configured (all unhealthy or missing keys)"}
 
         # Build full la-số dump (LLM thấy chính xác sao ở cung nào — tránh bịa)
         ctx_parts = [_chart_full_dump(self.person, self.la_so)]
@@ -1583,19 +1450,15 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
         base_ctx = "\n".join(ctx_parts)
 
         # === BATCH 1 (sections 1-5) ===
-        b1, prov1, tok1, cost1, err1, tried1 = self._phe_menh_sau_batch_call(
+        b1, prov1, tok1, cost1, err1 = self._phe_menh_sau_batch_call(
             batch_name="1/2 (sections 1-5: Định thời khắc → Lập tọa mệnh)",
             sections=self._PHE_MENH_SAU_BATCH_1,
             base_ctx=base_ctx,
-            provider=candidate_providers[0],
-            registry=registry,
-            candidate_providers=candidate_providers,
         )
         if b1 is None:
             return {
                 "status": "error",
-                "message": f"Batch 1 failed. Tried: {tried1}. Last: {err1}",
-                "providers_tried": tried1,
+                "message": f"Chưa viết được bài: {err1}",
                 "batch_failed": 1,
             }
 
@@ -1607,26 +1470,10 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
         )
         ctx_for_b2 = base_ctx + f"\n\n━━━ BATCH 1 ĐÃ HOÀN THÀNH (KHÔNG LẶP LẠI) ━━━\n{b1_summary}\n"
 
-        # Re-fetch candidate list (some might have been marked unhealthy in batch 1)
-        candidate_providers_b2 = []
-        for name in provider_chain:
-            try:
-                p = registry.get(name)
-                if p and p.is_configured and not registry.is_unhealthy(name):
-                    candidate_providers_b2.append(p)
-            except Exception:
-                pass
-        if not candidate_providers_b2:
-            # Try to recover with what worked in batch 1
-            candidate_providers_b2 = [p for p in candidate_providers if p.name == prov1]
-
-        b2, prov2, tok2, cost2, err2, tried2 = self._phe_menh_sau_batch_call(
+        b2, prov2, tok2, cost2, err2 = self._phe_menh_sau_batch_call(
             batch_name="2/2 (sections 6-10: Đại Vận → Kết tâm an)",
             sections=self._PHE_MENH_SAU_BATCH_2,
             base_ctx=ctx_for_b2,
-            provider=candidate_providers_b2[0] if candidate_providers_b2 else candidate_providers[0],
-            registry=registry,
-            candidate_providers=candidate_providers_b2 or candidate_providers,
         )
         if b2 is None:
             # Salvage: return batch 1 alone
@@ -1697,13 +1544,9 @@ Output JSON: {"reading": "..."}"""
         if not matches:
             return {"readings": [], "cost_usd": 0}
 
-        from engine.yi_publishing.translator import get_deepseek_client
-        client = get_deepseek_client()
-        readings = []
-        total_cost = 0
         ctx = self.chart_summary
 
-        for item in matches:
+        def mot_cau(item):
             p = item['passage']
             user_p = f"""{ctx}
 
@@ -1716,22 +1559,11 @@ Reasons match: {' · '.join(item.get('reasons', []))}
 
 Viết đọc sâu áp dụng vào lá số."""
 
-            resp = client.chat.completions.create(
-                model="deepseek-chat",
-                messages=[
-                    {"role": "system", "content": self.SYSTEM_PHU_READ},
-                    {"role": "user", "content": user_p},
-                ],
-                response_format={"type": "json_object"}, timeout=90, max_tokens=2000,
-            )
-            u = resp.usage
-            cost = (u.prompt_tokens * 0.27 + u.completion_tokens * 1.10) / 1_000_000
-            total_cost += cost
-            try:
-                reading = json.loads(resp.choices[0].message.content).get('reading', '')
-            except Exception:
-                reading = ''
-            readings.append({**p, "score": item['score'], "reasons": item['reasons'], "reading_for_person": reading})
+            bai, cost = _hoi(self.SYSTEM_PHU_READ, user_p, max_tokens=2000)
+            return {**p, "score": item['score'], "reasons": item['reasons'], "reading_for_person": bai.get("reading", "")}, cost
+
+        kq = song_song(mot_cau, matches)
+        readings, total_cost = [k[0] for k in kq], sum(k[1] for k in kq)
 
         data = {
             "person_key": self.person.person_key,
