@@ -1543,6 +1543,9 @@ class BatTuLuanGiaiRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
     current_age: int | None = None  # for Đại Vận current cycle detection
+    # Nơi sinh (tuỳ chọn): có thì trụ giờ tính theo giờ mặt trời thật, như cổng /api/bat-tu/cast.
+    birth_province: str | None = None
+    birth_longitude: float | None = None
 
 
 class BatTuLuuNienRequest(BaseModel):
@@ -1552,6 +1555,9 @@ class BatTuLuuNienRequest(BaseModel):
     current_age: int | None = None
     target_year: int | None = None  # default = current year
     include_luu_nguyet: bool = True
+    # Nơi sinh (tuỳ chọn): có thì trụ giờ tính theo giờ mặt trời thật, như cổng /api/bat-tu/cast.
+    birth_province: str | None = None
+    birth_longitude: float | None = None
 
 
 class BatTuLifeDomainRequest(BaseModel):
@@ -1559,6 +1565,24 @@ class BatTuLifeDomainRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
+    # Nơi sinh (tuỳ chọn): có thì trụ giờ tính theo giờ mặt trời thật, như cổng /api/bat-tu/cast.
+    birth_province: str | None = None
+    birth_longitude: float | None = None
+
+
+def _lap_la_bat_tu(request) -> dict:
+    """Lập lá Tứ Trụ cho các cổng luận: cùng một cách với cổng /api/bat-tu/cast, kể cả phần nơi sinh."""
+    from core.true_solar_time import province_mien, resolve_longitude
+    from engine.bat_tu import cast_bat_tu
+
+    tinh = getattr(request, "birth_province", None)
+    return cast_bat_tu(
+        birth_datetime_local=request.birth_datetime_local,
+        timezone=request.timezone,
+        gender=request.gender,
+        birth_longitude=resolve_longitude(birth_longitude=getattr(request, "birth_longitude", None), birth_province=tinh),
+        birth_mien=province_mien(tinh),
+    )
 
 
 @app.post("/api/bat-tu/luan-giai")
@@ -1571,20 +1595,11 @@ def bat_tu_luan_giai(request: BatTuLuanGiaiRequest) -> dict[str, object]:
     """
     from engine.bat_tu import cast_bat_tu, compose_luan_giai
 
-    state = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
-    # Auto-compute current_age from birth if not provided
+    state = _lap_la_bat_tu(request)
+    # Không gửi tuổi thì lấy tuổi máy đại vận đã tính (tuổi tròn theo ngày sinh), không tự trừ năm ở đây.
     age = request.current_age
     if age is None:
-        try:
-            from datetime import datetime
-            birth_year = int(request.birth_datetime_local[:4])
-            age = datetime.now().year - birth_year
-        except (ValueError, IndexError):
-            age = None
+        age = (state.get("dai_van") or {}).get("current_age")
 
     luan = compose_luan_giai(state, current_age=age)
     return {
@@ -1603,22 +1618,11 @@ def bat_tu_luu_nien(request: BatTuLuuNienRequest) -> dict[str, object]:
     """
     from engine.bat_tu import analyze_luu_nien, cast_bat_tu
 
-    state = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
-    age = request.current_age
-    if age is None:
-        try:
-            from datetime import datetime
-            birth_year = int(request.birth_datetime_local[:4])
-            age = datetime.now().year - birth_year
-        except (ValueError, IndexError):
-            age = None
+    state = _lap_la_bat_tu(request)
+    # Không gửi tuổi thì máy lưu niên tự lấy: năm đang xét trừ năm sinh, cả hai tính theo trụ năm (tr. 652).
     luu = analyze_luu_nien(
         state,
-        current_age=age,
+        current_age=request.current_age,
         target_year=request.target_year,
         timezone=request.timezone,
         include_luu_nguyet=request.include_luu_nguyet,
@@ -1639,11 +1643,7 @@ def bat_tu_hon_nhan(request: BatTuLifeDomainRequest) -> dict[str, object]:
     """
     from engine.bat_tu import analyze_hon_nhan, cast_bat_tu
 
-    state = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
+    state = _lap_la_bat_tu(request)
     hn = analyze_hon_nhan(state)
     return {
         "algorithm_version": ALGORITHM_VERSION,
@@ -1746,11 +1746,7 @@ def bat_tu_su_nghiep(request: BatTuLifeDomainRequest) -> dict[str, object]:
     """
     from engine.bat_tu import analyze_su_nghiep, cast_bat_tu
 
-    state = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
+    state = _lap_la_bat_tu(request)
     sn = analyze_su_nghiep(state)
     return {
         "algorithm_version": ALGORITHM_VERSION,
@@ -1769,11 +1765,7 @@ def bat_tu_tai_van(request: BatTuLifeDomainRequest) -> dict[str, object]:
     """
     from engine.bat_tu import analyze_tai_van, cast_bat_tu
 
-    state = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
+    state = _lap_la_bat_tu(request)
     tv = analyze_tai_van(state)
     return {
         "algorithm_version": ALGORITHM_VERSION,
@@ -1787,11 +1779,7 @@ def bat_tu_suc_khoe(request: BatTuLifeDomainRequest) -> dict[str, object]:
     """Sức Khỏe — ngũ hành thừa/thiếu → tạng phủ (Trung y) + Đại Vận cảnh báo + dietary."""
     from engine.bat_tu import analyze_suc_khoe, cast_bat_tu
 
-    state = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
+    state = _lap_la_bat_tu(request)
     sk = analyze_suc_khoe(state)
     return {
         "algorithm_version": ALGORITHM_VERSION,
@@ -1880,11 +1868,7 @@ def bat_tu_luc_than(request: BatTuLifeDomainRequest) -> dict[str, object]:
     """Lục Thân — Cha + Mẹ + Anh chị em + Vợ/Chồng + Con cái analysis qua Thập Thần."""
     from engine.bat_tu import analyze_luc_than, cast_bat_tu
 
-    state = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
+    state = _lap_la_bat_tu(request)
     lt = analyze_luc_than(state)
     return {
         "algorithm_version": ALGORITHM_VERSION,

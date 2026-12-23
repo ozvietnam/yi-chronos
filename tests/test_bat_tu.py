@@ -203,3 +203,52 @@ def test_api_bat_tu_endpoint():
     state = payload["bat_tu_state"]
     assert state["method_id"] == "bat_tu_tu_tru_v1"
     assert state["tu_tru"]["pillars"]["day"]["stem_thap_than"] == "Bản thân"
+
+
+# ─── Các cổng luận lập lá cùng một cách với cổng lập lá ─────────
+
+CAC_CONG_LUAN = ("luan-giai", "luu-nien", "hon-nhan", "su-nghiep", "tai-van", "suc-khoe", "luc-than")
+
+
+def test_cac_cong_luan_nhan_noi_sinh_nhu_cong_lap_la():
+    """Sinh 12:55 ngày 3/11/2000 ở Hà Nội: theo đồng hồ là giờ Ngọ, theo giờ mặt trời thật đã sang giờ Mùi. Gửi kèm
+    nơi sinh thì bảy cổng luận phải ra đúng lá mà cổng lập lá ra, không được lệch nhau một trụ giờ."""
+    from fastapi.testclient import TestClient
+
+    from api.main import app
+
+    client = TestClient(app)
+    goc = {"birth_datetime_local": "2000-11-03T12:55", "timezone": "Asia/Ho_Chi_Minh", "gender": "nữ"}
+    co_tinh = {**goc, "birth_province": "Hà Nội"}
+
+    def tru_gio(duong, than):
+        r = client.post(duong, json=than)
+        assert r.status_code == 200, (duong, r.text[:200])
+        return r.json()["bat_tu_state"]["tu_tru"]["pillars"]["hour"]["branch"]
+
+    assert tru_gio("/api/bat-tu/cast", goc) == "Ngọ" and tru_gio("/api/bat-tu/cast", co_tinh) == "Mùi"
+    for cong in CAC_CONG_LUAN:
+        assert tru_gio(f"/api/bat-tu/{cong}", goc) == "Ngọ", cong
+        assert tru_gio(f"/api/bat-tu/{cong}", co_tinh) == "Mùi", cong
+
+
+def test_cong_luan_giai_lay_tuoi_cua_may_dai_van(monkeypatch):
+    """Không gửi tuổi thì cổng dùng tuổi máy đại vận đã tính (tuổi tròn theo ngày sinh), không tự lấy năm nay trừ năm
+    sinh: người sinh 20/12/1990, xem ngày 1/3/2026, mới 35 tuổi tròn chứ chưa 36."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    from fastapi.testclient import TestClient
+
+    from api.main import app
+    from engine.bat_tu import dai_van
+
+    monkeypatch.setattr(dai_van, "_bay_gio", lambda: datetime(2026, 3, 1, 9, 0, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh")))
+    r = TestClient(app).post("/api/bat-tu/luan-giai", json={"birth_datetime_local": "1990-12-20T08:00", "gender": "nam"})
+    assert r.status_code == 200
+    kq = r.json()
+    assert kq["bat_tu_state"]["dai_van"]["current_age"] == 35
+    dang_di = [c for c in kq["bat_tu_state"]["dai_van"]["cycles"] if c["start_age"] <= 35 <= c["end_age"]]
+    assert dang_di, "phải có một đại vận chứa tuổi 35"
+    chu = str(kq["luan_giai"]["dai_van_current"])
+    assert f"{dang_di[0]['stem']} {dang_di[0]['branch']}" in chu

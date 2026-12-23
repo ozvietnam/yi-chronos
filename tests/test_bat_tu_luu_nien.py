@@ -164,14 +164,16 @@ def test_include_luu_nguyet_false():
 
 
 def test_no_current_age():
-    """Without current_age, Đại Vận not detected, but core analysis still works."""
+    """Không gửi tuổi: máy tự đếm như sách (năm đang xét trừ năm sinh, theo trụ năm) rồi tìm đại vận đang đi."""
     state = cast_bat_tu(
         birth_datetime_local="1988-06-05T23:30",
         timezone="Asia/Ho_Chi_Minh",
         gender="nam",
     )
     luu = analyze_luu_nien(state, current_age=None, target_year=2026)
-    assert luu["vs_dai_van"]["current_dai_van"] is None
+    co_tuoi = analyze_luu_nien(state, current_age=38, target_year=2026)
+    assert luu["vs_dai_van"]["current_dai_van"] is not None
+    assert luu["vs_dai_van"] == co_tuoi["vs_dai_van"]
     # But Lưu Niên + verdict still computed
     assert luu["luu_nien"]["stem"] == "Bính"
     assert luu["overall_verdict"]["narrative"]
@@ -200,3 +202,35 @@ def test_tam_hop_groups():
     assert set(TAM_HOP.keys()) == {"thủy", "mộc", "hỏa", "kim"}
     for el, group in TAM_HOP.items():
         assert len(group) == 3
+
+
+# ─── Tuổi trong năm đang xét: đếm như sách ───────────────────
+
+def test_tuoi_trong_nam_theo_quy_tac_6_54_66_cua_sach():
+    """tr. 652: năm thiên khắc địa xung với trụ năm rơi vào lúc 6, 54, 66 tuổi. Lấy mười năm sinh, tìm các năm mà trụ
+    năm ấy khắc can, xung chi với trụ năm sinh, rồi đòi tuổi máy đếm đúng là 6, 54, 66 (và 114)."""
+    from engine.bat_tu.constants import ELEMENT_CONTROLS, STEM_ELEMENT
+    from engine.bat_tu.luu_nien import LUC_XUNG, compute_luu_nien_pillar_now, tuoi_trong_nam
+
+    for nam_sinh in range(1960, 1970):
+        st = cast_bat_tu(birth_datetime_local=f"{nam_sinh}-07-01T10:00", gender="nam")
+        goc = st["tu_tru"]["pillars"]["year"]
+        tuoi = []
+        for nam in range(nam_sinh + 1, nam_sinh + 70):
+            tru = compute_luu_nien_pillar_now(reference_dt=f"{nam}-06-15T12:00")
+            ha, hb = STEM_ELEMENT[tru["stem"]], STEM_ELEMENT[goc["stem"]]
+            khac = ELEMENT_CONTROLS[ha] == hb or ELEMENT_CONTROLS[hb] == ha      # khắc chiều nào cũng tính
+            if khac and frozenset((tru["branch"], goc["branch"])) in LUC_XUNG:
+                tuoi.append(tuoi_trong_nam(st, tru, nam))
+        assert tuoi == [6, 54, 66], (nam_sinh, tuoi)
+
+
+def test_tuoi_trong_nam_nguoi_sinh_truoc_lap_xuan():
+    """Sinh 20/1/1990 còn mang trụ năm Kỷ Tỵ (1989): trong năm Bính Ngọ 2026 là 37 tuổi, không phải 36."""
+    from engine.bat_tu.luu_nien import compute_luu_nien_pillar_now, tuoi_trong_nam
+
+    truoc = cast_bat_tu(birth_datetime_local="1990-01-20T10:00", gender="nam")
+    sau = cast_bat_tu(birth_datetime_local="1990-03-20T10:00", gender="nam")
+    assert truoc["tu_tru"]["pillars"]["year"]["branch"] == "Tỵ" and sau["tu_tru"]["pillars"]["year"]["branch"] == "Ngọ"
+    tru_2026 = compute_luu_nien_pillar_now(reference_dt="2026-06-15T12:00")
+    assert (tuoi_trong_nam(truoc, tru_2026, 2026), tuoi_trong_nam(sau, tru_2026, 2026)) == (37, 36)

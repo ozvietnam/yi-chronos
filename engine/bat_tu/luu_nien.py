@@ -537,6 +537,30 @@ def _khac_xung(can_a: str, chi_a: str, can_b: str, chi_b: str) -> bool:
     return (ELEMENT_CONTROLS[ea] == eb or ELEMENT_CONTROLS[eb] == ea) and frozenset((chi_a, chi_b)) in LUC_XUNG
 
 
+def _nam_cua_tru(can: str, chi: str, nam_duong_lich: int) -> int:
+    """Năm mà trụ này thuộc về: người sinh trước Lập Xuân mang trụ của năm trước."""
+    from .constants import EARTHLY_BRANCHES, HEAVENLY_STEMS
+    so = (6 * HEAVENLY_STEMS.index(can) - 5 * EARTHLY_BRANCHES.index(chi)) % 60
+    for nam in (nam_duong_lich, nam_duong_lich - 1, nam_duong_lich + 1):
+        if (nam - 4) % 60 == so:
+            return nam
+    raise ValueError(f"trụ {can} {chi} không ứng với năm {nam_duong_lich}")
+
+
+def tuoi_trong_nam(bat_tu_state: dict, luu_nien: dict, nam_dang_xet: int) -> int | None:
+    """Tuổi của người xem trong năm đang xét, đếm như sách: năm đang xét trừ năm sinh, cả hai lấy theo trụ năm.
+
+    Sách (tr. 652): năm thiên khắc địa xung với trụ năm rơi vào lúc «6 tuổi, 54 tuổi, 66 tuổi», tức đúng 6, 54, 66
+    năm sau năm sinh. Thiếu ngày sinh thì trả None."""
+    try:
+        nam_sinh_duong = int(str(bat_tu_state.get("birth_datetime_local", ""))[:4])
+    except ValueError:
+        return None
+    tru_nam = bat_tu_state["tu_tru"]["pillars"]["year"]
+    nam_sinh = _nam_cua_tru(tru_nam["stem"], tru_nam["branch"], nam_sinh_duong)
+    return _nam_cua_tru(luu_nien["stem"], luu_nien["branch"], nam_dang_xet) - nam_sinh
+
+
 def dau_hieu_nam_han(bat_tu_state: dict, luu_nien: dict, current_cycle: dict | None,
                      current_age: int | None) -> list[dict]:
     """Những dấu hiệu sách xếp vào «năm hạn» mà năm đang xét có. Mỗi dòng: câu sách, trang, vì sao khớp."""
@@ -620,6 +644,9 @@ def analyze_luu_nien(
         luu_nien = compute_luu_nien_pillar_now(timezone=timezone)
     else:
         luu_nien = compute_luu_nien_pillar_now(timezone=timezone, reference_dt=f"{target_year}-06-15T12:00")
+
+    if current_age is None:
+        current_age = tuoi_trong_nam(bat_tu_state, luu_nien, target_year)
 
     # 2. Thập Thần của Lưu Niên
     day_master = bat_tu_state["tu_tru"]["day_master"]["stem"]
