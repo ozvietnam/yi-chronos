@@ -6,7 +6,13 @@
  * ⚠️ Iron Rule #4: KHÔNG predict cát/hung. Đây là SỔ GHI.
  * Sau N tháng/năm → pattern mining (Phase 3).
  */
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, onMounted, watch } from "vue";
+import { isAuthenticated } from "../../stores/authStore.js";
+import { loiDeHieu } from "../../lib/loiDeHieu.js";
+import MoiDangKy from "../MoiDangKy.vue";
+
+// Giờ của máy người xem, không phải giờ quốc tế (toISOString lệch 7 tiếng ở Việt Nam).
+const luc = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
 
 const entries = ref([]);
 const stats = ref({});
@@ -15,7 +21,7 @@ const error = ref("");
 
 // Form create
 const form = ref({
-  happened_at_iso: new Date().toISOString().slice(0, 16),  // YYYY-MM-DDTHH:MM
+  happened_at_iso: luc(),  // YYYY-MM-DDTHH:MM
   title: "",
   body: "",
   tags: "",
@@ -38,19 +44,20 @@ const IMPORTANCE_OPTIONS = [
   { value: 2, label: "2" },
   { value: 3, label: "3 — vừa" },
   { value: 4, label: "4" },
-  { value: 5, label: "5 — định mệnh" },
+  { value: 5, label: "5 — rất lớn" },
 ];
 
 async function loadEntries() {
+  if (!isAuthenticated.value) return;
   loading.value = true;
   try {
     const r = await fetch("/api/yi-wiki/nhat-ky/list", { credentials: "include" });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    if (!r.ok) { error.value = loiDeHieu(r.status); return; }
     const d = await r.json();
     entries.value = d.entries || [];
     stats.value = d.stats || {};
-  } catch (e) {
-    error.value = String(e.message || e);
+  } catch {
+    error.value = loiDeHieu(0);
   } finally {
     loading.value = false;
   }
@@ -58,7 +65,7 @@ async function loadEntries() {
 
 async function createEntry() {
   if (!form.value.title.trim()) {
-    error.value = "Title bắt buộc";
+    error.value = "Bạn đặt cho việc này một cái tên nhé.";
     return;
   }
   error.value = "";
@@ -79,17 +86,17 @@ async function createEntry() {
       body: JSON.stringify(body),
     });
     if (!r.ok) {
-      const t = await r.text();
-      throw new Error(`HTTP ${r.status}: ${t}`);
+      error.value = loiDeHieu(r.status);
+      return;
     }
     // Reset form
     form.value.title = "";
     form.value.body = "";
     form.value.tags = "";
-    form.value.happened_at_iso = new Date().toISOString().slice(0, 16);
+    form.value.happened_at_iso = luc();
     await loadEntries();
-  } catch (e) {
-    error.value = String(e.message || e);
+  } catch {
+    error.value = loiDeHieu(0);
   } finally {
     loading.value = false;
   }
@@ -103,29 +110,29 @@ async function updateOutcome(entry, outcome, sentiment) {
       credentials: "include",
       body: JSON.stringify({ outcome, sentiment }),
     });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    if (!r.ok) { error.value = loiDeHieu(r.status); return; }
     await loadEntries();
     if (selectedEntry.value?.id === entry.id) {
       const d = await r.json();
       selectedEntry.value = d.entry;
     }
-  } catch (e) {
-    error.value = String(e.message || e);
+  } catch {
+    error.value = loiDeHieu(0);
   }
 }
 
 async function deleteEntry(entry) {
-  if (!confirm(`Xóa entry "${entry.title}"?`)) return;
+  if (!confirm(`Xoá "${entry.title}" khỏi nhật ký?`)) return;
   try {
     const r = await fetch(`/api/yi-wiki/nhat-ky/delete/${entry.id}`, {
       method: "DELETE",
       credentials: "include",
     });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    if (!r.ok) { error.value = loiDeHieu(r.status); return; }
     if (selectedEntry.value?.id === entry.id) selectedEntry.value = null;
     await loadEntries();
-  } catch (e) {
-    error.value = String(e.message || e);
+  } catch {
+    error.value = loiDeHieu(0);
   }
 }
 
@@ -189,13 +196,13 @@ async function callLLMReadback() {
       body: JSON.stringify({ entry_id: selectedEntry.value.id }),
     });
     if (!r.ok) {
-      const t = await r.text();
-      throw new Error(`HTTP ${r.status}: ${t}`);
+      llmReadbackError.value = loiDeHieu(r.status);
+      return;
     }
     const d = await r.json();
-    llmReadback.value = d.narrative || "(LLM trả về empty)";
-  } catch (e) {
-    llmReadbackError.value = String(e.message || e);
+    llmReadback.value = d.narrative || "Máy chưa viết được bài này. Bạn thử lại sau ít phút.";
+  } catch {
+    llmReadbackError.value = loiDeHieu(0);
   } finally {
     llmReadbackLoading.value = false;
   }
@@ -211,32 +218,34 @@ function renderMd(s) {
 }
 
 onMounted(loadEntries);
+watch(isAuthenticated, loadEntries);
 </script>
 
 <template>
   <div class="nky">
     <header class="nky-head">
-      <h3>📓 Nhật ký vận — gắn việc thực × 7 quẻ tại thời điểm</h3>
+      <h3>📓 Nhật ký của bạn</h3>
       <p class="subtitle">
-        Tổ sư Khang Tiết: ghi việc → snapshot 7 vòng quẻ → sau N tháng pattern mới hiện. <b>KHÔNG predict cát/hung.</b>
+        Ghi lại một việc đã xảy ra, máy giữ kèm bảy quẻ của lúc ấy. Vài tháng sau đọc lại sẽ thấy điều lặp lại. <b>Không đoán tốt xấu.</b>
       </p>
     </header>
 
     <!-- Stats -->
     <div v-if="stats.total" class="nky-stats">
-      <span><b>{{ stats.total }}</b> entry</span>
+      <span><b>{{ stats.total }}</b> việc đã ghi</span>
       <span v-for="(n, s) in stats.by_sentiment" :key="s">
         <span :style="{color: sentimentColor(s)}">●</span> {{ sentimentLabel(s) }}: {{ n }}
       </span>
     </div>
 
     <!-- Form Create -->
-    <details class="nky-form" open>
+    <MoiDangKy v-if="!isAuthenticated" ten="Nhật ký của bạn" gi="Ghi lại việc đã xảy ra, vài tháng sau đọc lại để thấy điều lặp lại." />
+    <details v-else class="nky-form" open>
       <summary>✍️ Ghi việc mới</summary>
       <div class="form-grid">
         <label>
-          <span>Title <span class="req">*</span></span>
-          <input v-model="form.title" placeholder="Ký deal X / Họp gia đình / Quyết định Y..." />
+          <span>Tên việc <span class="req">*</span></span>
+          <input v-model="form.title" placeholder="Ví dụ: họp gia đình, đổi việc, ký hợp đồng" />
         </label>
         <label>
           <span>Thời điểm xảy ra</span>
@@ -247,24 +256,24 @@ onMounted(loadEntries);
           <textarea v-model="form.body" rows="2" placeholder="Bối cảnh, người liên quan..."></textarea>
         </label>
         <label>
-          <span>Tags (phẩy)</span>
-          <input v-model="form.tags" placeholder="deal, kho, thuan" />
+          <span>Nhãn, cách nhau bằng dấu phẩy</span>
+          <input v-model="form.tags" placeholder="gia đình, công việc" />
         </label>
         <label>
-          <span>Importance</span>
+          <span>Mức quan trọng</span>
           <select v-model="form.importance">
             <option v-for="o in IMPORTANCE_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option>
           </select>
         </label>
         <label>
-          <span>Sentiment (ban đầu)</span>
+          <span>Lúc này thấy thế nào</span>
           <select v-model="form.sentiment">
             <option v-for="o in SENTIMENT_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option>
           </select>
         </label>
       </div>
       <button class="btn-save" @click="createEntry" :disabled="loading">
-        {{ loading ? '⏳ Đang lưu...' : '💾 Lưu + snapshot 7 quẻ' }}
+        {{ loading ? 'Đang lưu…' : 'Lưu kèm bảy quẻ' }}
       </button>
     </details>
 
@@ -272,13 +281,13 @@ onMounted(loadEntries);
 
     <!-- Timeline list -->
     <div v-if="entries.length" class="nky-timeline">
-      <h4>📜 {{ entries.length }} entry gần nhất</h4>
+      <h4>{{ entries.length }} việc gần nhất</h4>
       <div v-for="e in entries" :key="e.id" class="entry-card"
            :class="{ active: selectedEntry?.id === e.id }"
            @click="openOutcome(e)">
         <div class="e-header">
           <span class="e-time">{{ formatDate(e.happened_at_iso) }}</span>
-          <span class="e-imp" :title="`Importance: ${e.importance}/5`">
+          <span class="e-imp" :title="`Quan trọng ${e.importance}/5`">
             {{ '★'.repeat(e.importance) }}<span class="dim">{{ '☆'.repeat(5 - e.importance) }}</span>
           </span>
           <span class="e-sent" :style="{color: sentimentColor(e.sentiment)}">● {{ sentimentLabel(e.sentiment) }}</span>
@@ -296,8 +305,8 @@ onMounted(loadEntries);
       </div>
     </div>
 
-    <div v-else-if="!loading" class="nky-empty">
-      Chưa có entry nào. Ghi việc đầu tiên bên trên để bắt đầu nhật ký vận.
+    <div v-else-if="!loading && isAuthenticated" class="nky-empty">
+      Chưa ghi việc nào. Bạn thử ghi việc đầu tiên ở ô bên trên nhé.
     </div>
 
     <!-- Drawer chi tiết -->

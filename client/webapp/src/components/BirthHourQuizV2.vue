@@ -7,6 +7,7 @@
  */
 import { ref, computed, onMounted, watch } from "vue";
 import { activePerson } from "../stores/userDataStore.js";
+import { loiDeHieu } from "../lib/loiDeHieu.js";
 
 // Stage: 'input' | 'loading' | 'round' | 'result'
 const stage = ref("input");
@@ -59,13 +60,12 @@ async function startQuiz() {
     try {
       d = JSON.parse(text);
     } catch {
-      error.value = `Server lỗi (HTTP ${r.status}): ${text.slice(0, 200)}`;
+      error.value = loiDeHieu(r.status);
       stage.value = "input";
       return;
     }
     if (d.status !== "ok") {
-      error.value = (d.message || "Không tạo được session") +
-                    (d.hint ? ` — ${d.hint}` : "");
+      error.value = "Chưa soạn được câu hỏi. Bạn kiểm tra lại ngày sinh rồi thử lại.";
       stage.value = "input";
       return;
     }
@@ -74,7 +74,7 @@ async function startQuiz() {
     answers.value = {};
     stage.value = "round";
   } catch (e) {
-    error.value = String(e);
+    error.value = loiDeHieu(0);
     stage.value = "input";
   } finally {
     loading.value = false;
@@ -99,7 +99,7 @@ async function submitRound() {
     try {
       d = JSON.parse(text);
     } catch {
-      error.value = `Server lỗi (HTTP ${r.status}): ${text.slice(0, 200)}`;
+      error.value = loiDeHieu(r.status);
       return;
     }
     if (d.status === "CONTINUE") {
@@ -112,7 +112,7 @@ async function submitRound() {
       error.value = d.message || "Lỗi không rõ";
     }
   } catch (e) {
-    error.value = String(e);
+    error.value = loiDeHieu(0);
   } finally {
     loading.value = false;
   }
@@ -143,10 +143,10 @@ const sortedScores = computed(() => {
   <div class="bhq2">
     <!-- Stage 1: INPUT -->
     <section v-if="stage === 'input'" class="bhq2-input">
-      <h2>🕐 Tìm lại giờ sinh — bộ trắc nghiệm bát tự</h2>
+      <h2>🕐 Tìm lại giờ sinh</h2>
       <p class="bhq2-hint">
-        Engine sẽ tạo nhiều giả thiết bát tự (theo các giờ chi khác nhau)
-        và đặt câu hỏi về ngoại hình + tính cách để khoanh vùng giờ sinh thực.
+        Mỗi giờ sinh cho ra một kiểu người khác nhau theo sách. Bạn trả lời vài câu về dáng người, tính nết
+        và những việc đã qua, máy khoanh lại giờ gần đúng nhất. Kết quả là gợi ý, không thay được giấy khai sinh.
       </p>
 
       <label class="bhq2-field">
@@ -157,8 +157,8 @@ const sortedScores = computed(() => {
       <label class="bhq2-field">
         <span>Múi giờ</span>
         <select v-model="form.timezone">
-          <option value="Asia/Ho_Chi_Minh">Asia/Ho_Chi_Minh (VN)</option>
-          <option value="Asia/Shanghai">Asia/Shanghai (TQ)</option>
+          <option value="Asia/Ho_Chi_Minh">Việt Nam</option>
+          <option value="Asia/Shanghai">Trung Quốc</option>
         </select>
       </label>
 
@@ -173,7 +173,7 @@ const sortedScores = computed(() => {
       </div>
 
       <div class="bhq2-range">
-        <p><b>Anh nhớ giờ trong khoảng nào?</b></p>
+        <p><b>Bạn nhớ mình sinh trong khoảng nào?</b></p>
         <div class="bhq2-range-inputs" :class="{ 'is-disabled': form.no_idea }">
           <label>
             Từ: <input type="number" min="0" max="23"
@@ -188,7 +188,7 @@ const sortedScores = computed(() => {
         </div>
         <label class="bhq2-no-idea">
           <input type="checkbox" v-model="form.no_idea" />
-          Không nhớ gì (sẽ chia 3 vòng quét toàn bộ 24h)
+          Không nhớ gì, hỏi cả ngày (ba vòng câu hỏi)
         </label>
       </div>
 
@@ -200,10 +200,9 @@ const sortedScores = computed(() => {
 
     <!-- Stage 2: LOADING -->
     <section v-else-if="stage === 'loading'" class="bhq2-loading">
-      <p>⏳ Đang phân tích bát tự...</p>
+      <p>⏳ Đang soạn câu hỏi…</p>
       <p class="bhq2-small">
-        Engine derive 19 traits × candidates. LLM (DeepSeek-Reasoner) nuận
-        tính cách + life events. Mất ~10-30 giây.
+        Thường mất mười đến ba mươi giây.
       </p>
     </section>
 
@@ -211,7 +210,7 @@ const sortedScores = computed(() => {
     <section v-else-if="stage === 'round'" class="bhq2-round">
       <header class="bhq2-round-header">
         <span><b>Vòng {{ currentRound.round_num }}/{{ currentRound.total_rounds }}</b></span>
-        <span class="bhq2-cands">còn {{ session.candidates.length }} ứng cử ban đầu</span>
+        <span class="bhq2-cands">đang xét {{ session.candidates.length }} giờ</span>
       </header>
 
       <ol class="bhq2-questions">
@@ -231,10 +230,10 @@ const sortedScores = computed(() => {
 
       <button class="bhq2-primary" @click="submitRound"
               :disabled="!allAnswered || loading">
-        {{ loading ? "Đang chấm điểm..." : `Submit Vòng ${currentRound.round_num} →` }}
+        {{ loading ? "Đang chấm điểm..." : "Xong vòng này →" }}
       </button>
       <p v-if="!allAnswered" class="bhq2-small">
-        Trả lời đủ {{ currentRound.questions.length }} câu để submit.
+        Trả lời đủ {{ currentRound.questions.length }} câu rồi bấm tiếp.
       </p>
       <p v-if="error" class="bhq2-error">{{ error }}</p>
     </section>

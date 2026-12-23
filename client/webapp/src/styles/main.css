@@ -219,52 +219,9 @@ textarea {
 }
 
 .app-shell {
-  display: grid;
-  grid-template-columns: 72px 1fr;
   min-height: 100vh;
   background: var(--bg-app-gradient);
   color: var(--text-primary);
-}
-
-.system-rail {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 12px;
-  background: var(--bg-rail);
-  color: var(--text-primary);
-  border-right: 1px solid var(--border-soft);
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 8px;
-  color: #99f6e4;
-  font-weight: 760;
-  letter-spacing: 0;
-}
-
-.icon-button {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 0;
-  border-radius: 8px;
-  color: #b7c7cc;
-  background: transparent;
-  cursor: pointer;
-}
-
-.icon-button.active,
-.icon-button:hover {
-  color: #0d1b1e;
-  background: #99f6e4;
 }
 
 .workspace {
@@ -1261,21 +1218,12 @@ textarea {
 }
 
 @media (max-width: 980px) {
-  .app-shell {
-    grid-template-columns: 1fr;
-  }
-
-  /* Rail chỉ trang trí — ẩn trên tablet/mobile để giải phóng chiều cao */
-  .system-rail {
-    display: none;
-  }
-
   .workspace {
     padding: 16px;
     padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     min-width: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: visible;
+    overflow-x: clip;   /* hidden biến khung này thành khung cuộn riêng, thanh mục .main-tabs hết dính trên đầu */
   }
 
   .topbar-v2 {
@@ -1314,8 +1262,10 @@ textarea {
     z-index: 40;
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x proximity;
+    scroll-padding-inline-start: 14px;   /* thiếu dòng này thì trang vừa mở đã cuộn khuất nút Trang đầu */
   }
 
+  .main-tabs .tab-dau,
   .main-tabs .nav-dd {
     scroll-snap-align: start;
     flex: 0 0 auto;
@@ -1558,8 +1508,7 @@ textarea {
 
   .refresh-button,
   .primary-button,
-  .diag-button,
-  .icon-button {
+  .diag-button {
     min-height: 44px;
     min-width: 44px;
   }

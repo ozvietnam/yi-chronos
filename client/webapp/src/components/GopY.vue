@@ -1,0 +1,52 @@
+<script setup>
+/** Ô góp ý ngắn dưới lá số. Không cần đăng nhập, không kèm tên hay ngày sinh. */
+import { ref } from "vue";
+import { loiDeHieu } from "../lib/loiDeHieu.js";
+
+const props = defineProps({ oDau: { type: String, default: "" } });
+const MUC = [["de_hieu", "Dễ hiểu"], ["tam_duoc", "Tạm được"], ["kho_hieu", "Khó hiểu"]];
+const chon = ref(""), loi = ref(""), xong = ref(false), ban = ref(false), hong = ref("");
+async function gui() {
+  if (ban.value) return;
+  ban.value = true; hong.value = "";
+  try {
+    const r = await fetch("/api/gop-y", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ danh_gia: chon.value, loi: loi.value.slice(0, 1000), o_dau: props.oDau }) });
+    if (!r.ok) throw Object.assign(new Error(), { s: r.status, d: (await r.json().catch(() => ({}))).detail });
+    xong.value = true;
+  } catch (e) { hong.value = loiDeHieu(e.s, e.d); } finally { ban.value = false; }
+}
+</script>
+
+<template>
+  <section class="gy">
+    <p v-if="xong" class="gy-xong">Cảm ơn bạn. Lời góp ý đã tới người làm trang.</p>
+    <template v-else>
+      <h3>Phần vừa đọc có dễ hiểu không?</h3>
+      <div class="gy-muc" role="group" aria-label="Mức dễ hiểu">
+        <button v-for="[m, t] in MUC" :key="m" type="button" :aria-pressed="chon === m" :class="{ on: chon === m }" @click="chon = m">{{ t }}</button>
+      </div>
+      <template v-if="chon">
+        <label>Chỗ nào làm bạn vướng, hay muốn có thêm gì? (không bắt buộc)
+          <textarea v-model="loi" rows="3" maxlength="1000"></textarea>
+        </label>
+        <p class="gy-phu">Góp ý gửi đi không kèm tên hay ngày sinh. Xin đừng ghi chuyện riêng tư vào đây.</p>
+        <button type="button" class="gy-gui" :disabled="ban" @click="gui">{{ ban ? "Đang gửi…" : "Gửi góp ý" }}</button>
+        <p v-if="hong" role="alert" class="gy-hong">{{ hong }}</p>
+      </template>
+    </template>
+  </section>
+</template>
+
+<style scoped>
+.gy { padding: 18px 20px; border: 1px solid var(--read-border); border-radius: 10px; background: var(--read-surface); color: var(--read-text); }
+.gy h3 { margin: 0 0 10px; color: var(--read-heading); }
+.gy-muc { display: flex; flex-wrap: wrap; gap: 8px; }
+.gy button { min-height: 44px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--read-border); background: var(--read-bg-soft); color: var(--read-text); font: inherit; cursor: pointer; }
+.gy button.on, .gy .gy-gui { border-color: var(--read-rule); color: var(--read-heading); font-weight: 600; }
+.gy label { display: block; margin-top: 12px; }
+.gy textarea { display: block; width: 100%; margin-top: 6px; padding: 10px; font: inherit; font-size: 16px; color: var(--read-text); background: var(--read-bg-soft); border: 1px solid var(--read-border); border-radius: 8px; box-sizing: border-box; }
+.gy-phu { font-size: 0.9rem; color: var(--read-text-dim); }
+.gy-hong { color: var(--accent-red); }
+.gy-xong { margin: 0; }
+</style>

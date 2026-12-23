@@ -180,6 +180,11 @@
 - [ ] Chờ CEO quyết các việc trong `docs/design/TOI-UU-2026-12-04.md` mục 5 (16 việc)
 
 ## ⏭️ Sắp tới (theo thứ tự ưu tiên)
+0. **Người dùng thật đầu tiên** (CEO duyệt 23/12, [ADR-0031](decisions/0031-dem-buoc-khach-di-va-trang-dau-cho-nguoi-moi.md)) — làm trước mọi việc dưới đây
+   - [x] Đi thử như người mới trên trang thật, ghi chỗ vướng
+   - [x] Trang đầu mới, lời mời thay cho báo lỗi, đếm chín bước, ô góp ý; sửa báo cáo Bát Tự và đại vận Hà Lạc
+   - [ ] CEO gửi link cho chừng 10 người quen; đọc bảng "Khách dừng ở đâu" và góp ý, sửa bước rơi nhiều nhất
+   - [ ] Mục riêng cho nữ mệnh trong bài Bát Tự: soát lời theo sách rồi mới bật
 1. [x] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — CEO đồng ý 23/12, [ADR-0027](decisions/0027-kho-chinh-nam-trong-o-luu-ben.md)
 2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**
    - [x] Thử bài thật sau PR #105 và sửa các bài trả xu và hội đồng — [ADR-0028](decisions/0028-bai-tra-xu-chi-noi-lai-cau-hop-la.md), PR #108, đã gộp và lên máy chủ 23/12 (`2c6fda4c`)

@@ -8,11 +8,15 @@
 import { ref, computed, onMounted, watch } from "vue";
 import { activePerson } from "../../stores/userDataStore.js";
 
+// Mặc định là tháng tới: người ta chọn ngày cho việc sắp làm.
+const _nay = new Date();
+const _thangToi = new Date(_nay.getFullYear(), _nay.getMonth() + 1, 1);
+
 const form = ref({
   birth_date: "",
   birth_hour: 8,
-  target_year: 2026,
-  target_month: 6,
+  target_year: _thangToi.getFullYear(),
+  target_month: _thangToi.getMonth() + 1,
   intent: "chuyen_nha",
   direction: "đông",
   location_zone: "bac",
@@ -117,10 +121,10 @@ function flagClass(flag) {
 <template>
   <div class="ausp-panel">
     <header class="ap-header">
-      <h2>📅 Chọn Ngày Tốt — Tích hợp Bát Tự + Mai Hoa + Hoàng Đạo</h2>
+      <h2>📅 Chọn ngày cho việc lớn</h2>
       <p class="hint">
-        Phân tích Tứ Trụ đệ tử → xét xung-hợp năm chi · Quý Nhân · Tam Sát mùa ·
-        Hoàng/Hắc Đạo · bù hành thiếu · cộng hưởng hướng cửa · ưu tiên intent.
+        Máy so ngày sinh của bạn với từng ngày trong tháng theo lịch cổ: ngày hoàng đạo, ngày hợp hay kỵ tuổi,
+        hướng cửa. Kết quả là vài ngày nên xem trước, kèm lý do và những ngày nên tránh.
       </p>
     </header>
 
@@ -150,7 +154,7 @@ function flagClass(flag) {
       <div class="form-row">
         <label>
           Năm cần chọn:
-          <input v-model.number="form.target_year" type="number" min="2024" max="2030" />
+          <input v-model.number="form.target_year" type="number" :min="_nay.getFullYear()" :max="_nay.getFullYear() + 5" />
         </label>
         <label>
           Tháng:
@@ -162,7 +166,7 @@ function flagClass(flag) {
 
       <div class="form-row">
         <label class="flex-1">
-          Loại việc (intent):
+          Việc định làm:
           <select v-model="form.intent">
             <option v-for="i in intents" :key="i.key" :value="i.key">{{ i.label }}</option>
           </select>
@@ -185,7 +189,7 @@ function flagClass(flag) {
       </div>
 
       <button class="btn-primary" @click="compute" :disabled="loading">
-        {{ loading ? "Đang tính..." : "🪷 Luận ngày tốt" }}
+        {{ loading ? "Đang tính..." : "Tìm ngày" }}
       </button>
       <p v-if="error" class="err">❌ {{ error }}</p>
     </section>

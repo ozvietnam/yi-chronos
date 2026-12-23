@@ -410,7 +410,7 @@ def _render_gia(monkeypatch, gender: str) -> dict:
 
     def _sao_cung(star, palace, **kw):
         # câu 7 được kéo ra dưới CẢ HAI sao của cung Thìn
-        atoms = [{"atom_id": 7, "source_quote": "câu chung"}, {"atom_id": hash(star) % 1000 + 1000}]
+        atoms = [{"atom_id": 7, "source_quote": "câu chung"}, {"atom_id": 1000 + ["thai_duong", "tu_vi", "thai_am"].index(star)}]
         return {"star": star, "palace": palace, "mieu_ham": None, "schools": {"ham_so": atoms},
                 "schools_present": ["ham_so"], "total_atoms": len(atoms)}
 

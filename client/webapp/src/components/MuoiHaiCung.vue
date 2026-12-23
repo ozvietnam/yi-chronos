@@ -24,7 +24,7 @@
       </p>
     </details>
 
-    <details v-for="(c, i) in cung" :key="c.cung" class="mhc-cung" :open="i === 0">
+    <details v-for="(c, i) in cung" :id="`cung-${c.cung}`" :key="c.cung" class="mhc-cung" :open="i === 0">
       <summary>
         <span class="mhc-ten">{{ c.ten }}</span>
         <span class="mhc-noi">{{ c.noi_ve }}</span>
