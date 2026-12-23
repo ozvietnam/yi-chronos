@@ -173,9 +173,9 @@ def _doc(md: str) -> dict:
 
 
 def _goc_phai(nguon: str) -> str:
-    """Tên phái; hai bản của Toàn Thư là một sách nên tính một."""
+    """Tên phái; các bản dịch của Toàn Thư là một sách nên tính một."""
     ten = re.split(r", (?:trang|video)", nguon)[0]
-    return "Trần Đoàn" if ten.startswith("Trần Đoàn") else ten
+    return "Trần Đoàn" if ten.startswith(("Trần Đoàn", "Toàn Thư")) else ten
 
 
 def _hop(md: str, sao: str | None, la: dict, chi: str, bo_sang_toi: bool = False) -> bool:
@@ -228,6 +228,9 @@ def gom(cau: list[dict], cung: str, la: dict, chi: str) -> list[dict]:
     for c in cau:
         if c["chua_chac"] or c["muon"]:
             continue
+        for y, doan in c.get("y_dong") or ():       # Toàn Thư quyển 3: từng câu đã xếp tay và đã xét điều kiện (ADR-0030)
+            for n in c["nguon"]:
+                theo.setdefault(y, {}).setdefault(_goc_phai(n), {"loi": doan, "nguon": n, "atom_id": c["atom_id"], "sao": c["sao"], "nhan": ""})
         for md, ca_doan in _doan(c["loi"]):
             ys = _bang().get((cung, md))
             for y, chac in ys or ():

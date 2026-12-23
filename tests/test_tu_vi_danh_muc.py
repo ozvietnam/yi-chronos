@@ -4,7 +4,7 @@ import sqlite3
 
 import pytest
 
-from engine.tu_vi import cross_school, cung_sao_mapping, danh_muc, provenance
+from engine.tu_vi import cross_school, cung_sao_mapping, danh_muc, loi_han, provenance
 
 
 @pytest.fixture
@@ -35,8 +35,9 @@ def test_dem_cau_khac_nhau_va_cau_vao_bai(kho):
     hs = next(s for s in d["sach"] if s["ma"] == "tu-vi-ham-so")
     assert hs["kho"] == {"y": 4, "cau": 3, "duyet": 1, "cho": 1, "loai": 1}
     assert hs["buoc_ten"] == "đã vào bài luận"
-    assert hs["vao_bai"] == 2      # hai ý cùng một câu tính một; ý đã loại không vào
-    con_lai = next(s for s in d["sach"] if s["ma"] == "tam-hop-phai-quyen-1")
+    bang = len(json.loads(loi_han.TEP.read_text(encoding="utf-8"))["y"])
+    assert hs["vao_bai"] == 2 + bang      # hai ý cùng một câu tính một; ý đã loại không vào; cộng bảng "Ở hạn"
+    con_lai = next(s for s in d["sach"] if s["ma"] == "kham-thien-tu-hoa-so-cap-chien-nguyen")
     assert con_lai["buoc_ten"] == "đã đọc thành chữ" and con_lai["kho"] is None
 
 

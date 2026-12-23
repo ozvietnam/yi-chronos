@@ -39,6 +39,7 @@ NHAC = {
     "tu_tuc": "Sách cổ có nói về số con, con trai con gái. Đây là lời sách về một cấu hình sao, không phải điều sẽ xảy ra.",
 }
 PHIEN_AM = "tu-vi-dau-so-toan-thu-zh"
+TRANG_QUYEN_3 = range(140, 165)      # trang tệp phần "các sao ở mười hai cung", quyển 3
 SO_CAU_HIEN = 5
 LAY_MOI_PHAI = 10
 _CHU = re.compile(r"\w+")
@@ -63,6 +64,8 @@ def nhan_loi(a: dict) -> str:
     """Nhãn đứng ngay cạnh câu KHÔNG chắc là nguyên văn sách (ADR-0022). Rỗng: là lời sách, hoặc kho chưa ghim."""
     if a.get("la_loi_sach") is not False or a.get("book_corpus_id") == PHIEN_AM:   # bản phiên âm đã nói rõ ở tên nguồn
         return ""
+    if a.get("ghim") == "rut_gon":
+        return "Rút gọn từ sách"
     return "Diễn giải" if a.get("ghim") == "dien_giai" else "Chưa đối chiếu được với trang sách"
 
 
@@ -117,7 +120,7 @@ def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict], list[dict]]:
             continue
         c = {"loi": loi, "nguon": [_nguon(a, phai)], "la_loi_sach": a.get("la_loi_sach") is not False, "nhan": nhan_loi(a), "nguyen_van": goc,
              "rieng": a.get("khop_la") == "rieng", "chua_chac": a.get("khop_ghi_chu") or "", "sao": vi_star(sao) if sao else f"Cả cung {vi_palace(cung)}", "atom_id": a["atom_id"],
-             "muon": muon, "chinh": sao in _CHINH_TINH, "benh_nang": benh and cung == "tat_ach"}
+             "muon": muon, "chinh": sao in _CHINH_TINH, "benh_nang": benh and cung == "tat_ach", "y_dong": a.get("y_dong") or []}
         ra.append(c)
         thay.append((c, tu))
     # Sao chính trước; trong đó câu đúng cấu hình của lá, rồi câu chung, rồi câu máy chưa chắc.
@@ -132,10 +135,10 @@ def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict], list[dict]]:
     return ra, khac, lam_chung
 
 
-def muoi_hai_cung(per_palace: dict, la_so: dict, la: dict, nguyet_do: dict | None = None, toan_thu: list | None = None) -> list[dict]:
+def muoi_hai_cung(per_palace: dict, la_so: dict, la: dict, nguyet_do: dict | None = None, sach_bang: dict | None = None) -> list[dict]:
     """`per_palace` của lớp 3 (đã lọc theo lá), `la_so` = la_so_input, `la` = lá dạng máy đối chiếu,
     `nguyet_do` = {cung: [(sao, ý)]} các ý Nguyệt Đồ đúng lá (ADR-0019),
-    `toan_thu` = [(sao, ý)] lời Toàn Thư quyển 2 về các sao ở Mệnh (ADR-0029)."""
+    `sach_bang` = {cung: [(sao, ý)]} lời các sách đã chép thành bảng điều kiện: Toàn Thư dịch từ chữ Hán, Tân Biên (ADR-0029, 0030)."""
     fn_to_chi = la_so.get("fn_to_chi") or {}
     chinh = la_so.get("chinh_tinh_per_palace") or {}
     ra = []
@@ -144,7 +147,7 @@ def muoi_hai_cung(per_palace: dict, la_so: dict, la: dict, nguyet_do: dict | Non
         if chi not in IDX_TO_CHI:
             continue
         sao = [s for s in chinh.get(chi) or [] if s in _CHINH_TINH]
-        cac, muon_tu = [(y, "toan_thu_han", s, False) for s, y in toan_thu or []] if cung == "menh" else [], None
+        cac, muon_tu = [(y, y.get("phai") or "toan_thu_han", s, bool(y.get("muon"))) for s, y in (sach_bang or {}).get(cung) or []], None
         cung_cho = {s for s, i in la["vi_tri"].items() if i == IDX_TO_CHI.index(chi)}
         # Sách gắn thẻ theo tên cung hoặc theo vị trí ("Nhật ở Tý: người tài giỏi…"). Câu theo vị trí nói về người có
         # sao ấy ở cung MỆNH, nên chỉ đọc ở cung Mệnh; để ở cung Tật Ách thì thành lạc đề.
@@ -167,6 +170,8 @@ def muoi_hai_cung(per_palace: dict, la_so: dict, la: dict, nguyet_do: dict | Non
                 sao = sao_muon
         # Nguyệt Đồ là lời thời nay, để sau các sách; câu nói về cả cung thì lấy tên cung làm nhãn.
         cac += [(y, "nguyet_do_so_menh", s, False) for s, y in (nguyet_do or {}).get(cung) or []]
+        if cung != "menh" and (sach_bang or {}).get(cung):     # đã có lời dịch từ chữ Hán thì thôi bản phiên âm của đúng những trang ấy
+            cac = [x for x in cac if not (x[0].get("book_corpus_id") == PHIEN_AM and (x[0].get("page_start") or 0) in TRANG_QUYEN_3)]
         cau, khac, lam_chung = _gom_cau(cac, cung)
         ra.append({"cung": cung, "ten": vi_palace(cung), "noi_ve": noi_ve, "chi": chi, "sao": [vi_star(s) for s in sao],
                    "muon_sao": bool(muon_tu), "nhac": NHAC.get(cung, ""), "dong_dang": gom(cau + lam_chung, cung, la, chi),

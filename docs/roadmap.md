@@ -48,6 +48,7 @@
     - [x] Đợt 2, sổ luật gốc ([ADR-0025](decisions/0025-so-luat-goc-tu-vi-va-phai-tu-hoa-toi-moi-man-hinh.md)): PR #106, đã gộp và lên máy chủ 23/12.
           Còn nợ: bài 99 xu và mục hợp tuổi chưa theo phái Tứ Hóa khách chọn (đợi PR #105)
     - [ ] Đợt 3, kho và thư viện ([ADR-0029](decisions/0029-toan-thu-chu-han-vao-bai-va-danh-muc-tu-dem.md)): mã xong ở nhánh `feat/tu-vi-dot-3-kho-thu-vien`, **chờ CEO gộp**.
+    - [ ] Đợt 4, sách đọc tiếp ([ADR-0030](decisions/0030-sach-doc-tiep-thanh-bang-dieu-kien.md)): mã xong ở nhánh `feat/tu-vi-dot-4-sach-doc-tiep`, **chờ CEO gộp** sau đợt 3.
       Còn nợ: lời Toàn Thư quyển 1 (phú, vấn đáp) chưa vào bài.
     - [ ] Đợt 4 sách đọc tiếp · Đợt 5 nguyên lý gốc và dọn mã
   - [ ] Đọc kỹ 56 ý nhiều sách cùng nói mà chưa dẫn được từ chữ của sao, bắt đầu từ cung Phu Thê; rồi tới gốc của Tứ Hóa

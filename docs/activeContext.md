@@ -4,6 +4,12 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23 (đêm): dọn sạch Tử Vi, đợt 4 — ADR-0030
+- **CEO:** "/goal làm hết kế hoạch đã định." Mỗi đợt một yêu cầu gộp, xếp chồng nhau; gộp vẫn chờ CEO.
+- **Đợt 4 ở nhánh `feat/tu-vi-dot-4-sach-doc-tiep`** (đi từ đợt 3): sáu bảng chép tay từ sách, mã đọc ở `engine/tu_vi/{toan_thu_q3,toan_thu_q3_sau,tan_bien,loi_han,hoa_dieu}.py`.
+- **Lên máy chủ:** ngoài hai tệp của đợt 3, chép tay `data/tu_vi/{toan_thu_q3,toan_thu_q3_sau,tan_bien_cung,ham_so_han,trung_chau_hoa_dieu}.json`. Kho không đổi.
+- **Thêm sách mới:** soạn bảng `cung, sao, khi, loi, trang`, đọc bằng `toan_thu_q3.doc_bang`; bài kiểm phải dò chữ với trang sách.
+
 ## Phiên 2026-12-23 (khuya, tiếp): dọn sạch Tử Vi, đợt 3 — ADR-0029
 - **Đợt 2 đã gộp (PR #106, `007a15e6`).**
 - **Đợt 3 ở nhánh `feat/tu-vi-dot-3-kho-thu-vien`:** lời Toàn Thư quyển 2 dịch từ chữ Hán vào cung Mệnh và vận 10 năm (`engine/tu_vi/toan_thu_q2.py`,
