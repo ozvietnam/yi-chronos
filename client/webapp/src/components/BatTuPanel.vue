@@ -693,12 +693,18 @@ function formatSolarDateTime(iso) {
           <p class="ts-cach-tra">Ở lá này: {{ batTuData.dung_than.hy_ky_cach_lay }}.</p>
           <p class="ts-nguon">{{ batTuData.dung_than.note }}</p>
         </details>
+        <p class="ts-hai-cach" v-if="batTuData.dung_than.dieu_hau?.loi_o_la" data-test="dieu-hau">
+          <strong>Bảng dụng thần điều hầu của sách</strong> (tr. {{ batTuData.dung_than.dieu_hau.trang }}) ghi cho ngày
+          {{ batTuData.dung_than.dieu_hau.can_ngay }} sinh tháng {{ batTuData.dung_than.dieu_hau.chi_thang }}:
+          «{{ batTuData.dung_than.dieu_hau.loi_sach }}» {{ batTuData.dung_than.dieu_hau.loi_o_la }}
+        </p>
         <details class="ts-sach" v-if="batTuData.dung_than.dieu_hau">
-          <summary>Bảng dụng thần điều hầu (tham khảo) · tr. {{ batTuData.dung_than.dieu_hau.trang }}</summary>
+          <summary>Bảng điều hầu so với 46 lá sách tự luận · tr. {{ batTuData.dung_than.dieu_hau.trang }}</summary>
           <p class="ts-cach-tra">
             Ngày {{ batTuData.dung_than.dieu_hau.can_ngay }} sinh tháng {{ batTuData.dung_than.dieu_hau.chi_thang }}
             (tháng {{ batTuData.dung_than.dieu_hau.thang }} theo tiết lệnh): {{ batTuData.dung_than.dieu_hau.loi_sach }}
           </p>
+          <p class="ts-cach-tra" v-if="batTuData.dung_than.dieu_hau.loi_doi_chieu">{{ batTuData.dung_than.dieu_hau.loi_doi_chieu }}</p>
           <p class="ts-nguon">
             {{ batTuData.dung_than.dieu_hau.ghi_chu }}
             Tác giả viết: «{{ batTuData.dung_than.dieu_hau.loi_tac_gia }}» (tr. {{ batTuData.dung_than.dieu_hau.trang_loi_tac_gia }})
@@ -1384,6 +1390,11 @@ function formatSolarDateTime(iso) {
             </template>
           </template>
         </div>
+        <p class="ts-hai-cach" v-if="suNghiepData.nghe_theo_dieu_hau" data-test="su-nghiep-dieu-hau">
+          <strong>Theo bảng điều hầu</strong> (tr. {{ suNghiepData.nghe_theo_dieu_hau.trang_bang }}): can bảng ghi trước nhất là
+          {{ suNghiepData.nghe_theo_dieu_hau.can_dau }}, hành {{ suNghiepData.nghe_theo_dieu_hau.element }}, khác với các hành ở trên.
+          {{ suNghiepData.nghe_theo_dieu_hau.narrative }}
+        </p>
         <p>{{ suNghiepData.cach_cuc_summary.narrative }}</p>
       </div>
 
@@ -1533,6 +1544,7 @@ function formatSolarDateTime(iso) {
       <div class="lg-block">
         <h5 class="lg-section-title">🏛 Bốn trụ là bốn cung</h5>
         <p>Sách viết: «{{ lucThanData.loi_bon_cung.cau }}» (tr. {{ lucThanData.loi_bon_cung.trang }}).</p>
+        <p class="ts-hai-cach" v-if="lucThanData.loi_bon_cung_nhap_mon" data-test="bon-cung-nhap-mon">{{ lucThanData.loi_bon_cung_nhap_mon.narrative }}</p>
         <ul class="hn-stars">
           <li v-for="c in lucThanData.pillar_overview" :key="c.pillar">
             <b>{{ c.label }}</b> ({{ c.stem }} {{ c.branch }}): {{ c.represents.join(", ") }}

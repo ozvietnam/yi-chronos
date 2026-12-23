@@ -261,7 +261,8 @@ def luan_dung_than(state: dict) -> dict:
     if dh:
         parts.append(
             f"Đối chiếu bảng dụng thần điều hầu ({_trang(dh['trang'])}): ngày {dh['can_ngay']} sinh tháng "
-            f"{dh['chi_thang']}, bảng ghi «{dh['loi_sach']}» {dh['ghi_chu']}")
+            f"{dh['chi_thang']}, bảng ghi «{dh['loi_sach']}» {dh.get('loi_o_la', '')} {dh['ghi_chu']} "
+            f"{dh.get('loi_doi_chieu', '')}".strip())
     return {"dung": dung, "hy": hy, "ky": ky, "role": dt["dung_than_role_vi"],
             "trang": dt.get("trang"), "narrative": "\n\n".join(parts)}
 

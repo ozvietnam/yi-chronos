@@ -50,7 +50,10 @@
   sổ (`CAU_DE_LAI["di_tu"]`). Tệp PDF Thiệu Vĩ Hoa gồm HAI phần: nhập môn 14 chương (tr. 7–216) và phần chính 24 chương (tr. 217–663).
 - **Khi thêm một khoá vào kết quả `goi_muc`:** sửa cả bài kiểm đếm khoá ở `tests/test_bat_tu_luc_than.py`; chạy cả cổng, đừng chỉ chạy
   bài kiểm của tệp vừa sửa (đợt sáu cổng đỏ đúng chỗ này).
-- **Việc kế của Tứ Trụ:** phép chọn dụng thần theo điều hầu (ba lá chương 23 máy còn lệch); nửa sau chương 21; ba chương luận của phần nhập môn; đối chiếu phần lời luận của các sách khác; nơi sinh (sửa cả hai trang Tử Vi, Tứ Trụ một
+- **Đợt bảy (24/12):** `KET_QUA_DIEU_HAU` (46 lá: hành đầu bảng điều hầu trùng sách 26, phép tính điểm 19); `dung_than.dieu_hau` có thêm
+  `hanh_dau`, `trung_cach_mot`, `trung_cach_hai`, `loi_o_la`, `loi_doi_chieu`; Sự nghiệp có `nghe_theo_dieu_hau`; Lục thân có
+  `loi_bon_cung_nhap_mon`; `CAU_DE_LAI` nay mười hai loại. Dụng thần chính CHƯA đổi sang điều hầu: chờ CEO quyết.
+- **Việc kế của Tứ Trụ:** nếu CEO chọn dùng điều hầu thì chạy nó qua sổ câu sách và lưu niên; chương «Kết hôn» phần nhập môn so với máy hợp hôn; đối chiếu phần lời luận của các sách khác; nơi sinh (sửa cả hai trang Tử Vi, Tứ Trụ một
   lượt, đi cùng ADR-0033); lịch ngày: mười hai trực, hai mươi tám sao; Hà Lạc: lời hào đã soát, vận ngày.
 
 ## Phiên 2026-12-23 (đêm, sau cùng): dựng lại "Tìm lại giờ sinh" — ADR-0033

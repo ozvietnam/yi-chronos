@@ -88,6 +88,49 @@ KET_QUA_CHUONG_23 = {
 }
 
 
+# Bảng dụng thần điều hầu (tr. 391–397) so với 46 lá sách tự luận (40 lá tr. 397–431 và sáu lá mới của chương 23),
+# đo ngày 24/12/2026. «Hành đầu» là hành của can bảng ghi trước nhất cho can ngày và tháng sinh của lá.
+KET_QUA_DIEU_HAU = {
+    "so_la": 46,
+    "hanh_dau_trung": 26,            # hành đầu của bảng là hành sách lấy làm dụng thần
+    "mot_trong_cac_hanh": 36,        # dụng thần sách chọn nằm trong các hành bảng ghi (bảng ghi hai tới năm can)
+    "may_cach_mot": 19,              # phép tính điểm của trang (cách đọc thứ nhất)
+    "may_hai_cach": 34,              # tính cả cách đọc thứ hai
+    "hai_cach_hoac_hanh_dau": 41,    # hai cách đọc hoặc hành đầu của bảng
+    "la_con_lech": [4, 6, 9, 10, 39],
+}
+
+LOI_DIEU_HAU = (
+    "Đem 46 lá sách tự luận (tr. 397–431 và chương 23, tr. 583–629) ra so: hành đứng đầu của bảng điều hầu trùng dụng "
+    "thần sách chọn ở 26 lá; phép tính điểm của trang trùng ở 19 lá, tính cả cách đọc thứ hai là 34 lá. Lấy hai cách "
+    "đọc cùng hành đầu của bảng thì phủ được 41 lá. Các ví dụ của tác giả đi cùng bảng này nhiều hơn đi cùng phép tính "
+    "điểm."
+)
+
+
+def doi_chieu_dieu_hau(lap_la) -> dict:
+    """Đếm trên 46 lá: bảng điều hầu, phép tính điểm, cách đọc thứ hai trùng dụng thần sách chọn ở bao nhiêu lá."""
+    kq = {k: 0 for k in KET_QUA_DIEU_HAU if k != "la_con_lech"}
+    lech = []
+    for bang in (VI_DU, VI_DU_CHUONG_23):
+        for so, _trang, gioi, bon_tru, _goi, dung, _ky, _ghi in bang:
+            d = lap_la(bon_tru, gioi)["dung_than"]
+            hs = (d.get("dieu_hau") or {}).get("cac_hanh") or []
+            hai = d.get("cach_doc_thu_hai")
+            dau = bool(hs) and hs[0] in dung
+            mot = d["dung_than_element"] in dung
+            ca_hai = mot or bool(hai and hai["dung_than_element"] in dung)
+            kq["so_la"] += 1
+            kq["hanh_dau_trung"] += dau
+            kq["mot_trong_cac_hanh"] += any(h in dung for h in hs)
+            kq["may_cach_mot"] += mot
+            kq["may_hai_cach"] += ca_hai
+            kq["hai_cach_hoac_hanh_dau"] += ca_hai or dau
+            if bang is VI_DU and not (ca_hai or dau):
+                lech.append(so)
+    return {**kq, "la_con_lech": lech}
+
+
 def doi_chieu(lap_la, bang: list[tuple] | None = None) -> dict:
     """Chạy các lá của bảng (mặc định 40 lá tr. 397–431) qua máy của trang rồi đếm.
 

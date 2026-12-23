@@ -44,6 +44,16 @@ LOI_BON_CUNG = ("Căn cứ theo phương pháp cổ: trụ năm là tổ tiên, 
                 "trụ giờ là con cái.")
 TRANG_BON_CUNG = 454
 LOI_CUNG_ANH_EM = "Trong thực tế ứng dụng, tôi lấy trụ tháng làm cung anh chị em"
+# Tệp sách gồm hai phần đóng chung. Phần «Nhập môn» (Thiệu Vĩ Hoa, Trần Viên; chương 10 «Lục thân của Tứ trụ») xếp cung khác
+# phần chính ở một chỗ: cha mẹ thuộc trụ năm, không thuộc trụ tháng. Trang bày cả hai, không chọn một.
+LOI_BON_CUNG_NHAP_MON = ("trụ năm là cung tổ tiên, cha mẹ; trụ tháng là cung anh chị em; trụ ngày là mình, chi ngày là vợ "
+                         "(chi ngày của nữ là cung chồng); trụ giờ là con cái.")
+TRANG_BON_CUNG_NHAP_MON = 149
+LOI_ANH_EM_NHAP_MON = ("Mệnh nam lấy can tháng xem cho anh em trai, chi tháng xem cho chị em gái, mệnh nữ lấy can tháng "
+                       "xem cho chị em gái, chi tháng xem cho anh em trai.")
+TRANG_ANH_EM_NHAP_MON = 152
+BON_CUNG_NHAP_MON = {"year": ["tổ tiên", "cha mẹ"], "month": ["anh chị em"], "day": ["mình", "vợ hoặc chồng"],
+                     "hour": ["con cái"]}
 BON_CUNG = {"year": ["tổ tiên"], "month": ["cha mẹ", "anh chị em"], "day": ["mình", "vợ hoặc chồng"], "hour": ["con cái"]}
 
 
@@ -94,6 +104,14 @@ def analyze_luc_than(bat_tu_state: dict) -> dict:
         "paradigm_guard": PARADIGM_GUARD,
         "gender": gender,
         "loi_bon_cung": {"cau": LOI_BON_CUNG, "trang": TRANG_BON_CUNG, "cau_anh_em": LOI_CUNG_ANH_EM},
+        "loi_bon_cung_nhap_mon": {
+            "cau": LOI_BON_CUNG_NHAP_MON, "trang": TRANG_BON_CUNG_NHAP_MON,
+            "cau_anh_em": LOI_ANH_EM_NHAP_MON, "trang_anh_em": TRANG_ANH_EM_NHAP_MON,
+            "narrative": (
+                f"Phần «Nhập môn» của cùng bộ sách xếp hơi khác: «{LOI_BON_CUNG_NHAP_MON}» (tr. {TRANG_BON_CUNG_NHAP_MON}). "
+                "Chỗ khác là cha mẹ: phần chính đặt ở trụ tháng, phần nhập môn đặt ở trụ năm. Về anh chị em, phần nhập môn "
+                f"viết thêm: «{LOI_ANH_EM_NHAP_MON}» (tr. {TRANG_ANH_EM_NHAP_MON})."),
+            "cung": {pos: BON_CUNG_NHAP_MON[pos] for pos in ("year", "month", "day", "hour")}},
         "pillar_overview": [
             {"pillar": pos, "label": f"Trụ {TEN_TRU[pos]}", "stem": pillars[pos]["stem"], "branch": pillars[pos]["branch"],
              "represents": BON_CUNG[pos]} for pos in ("year", "month", "day", "hour")],

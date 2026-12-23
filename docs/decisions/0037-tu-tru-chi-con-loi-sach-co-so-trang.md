@@ -118,5 +118,15 @@ Test cũ vẫn xanh vì chúng so máy với chính máy.
 33. **Số đo là căn cứ để nói sách nói quá.** Chương 17 «Tu hành» gắn «mệnh đi tu» vào dấu hiệu 5–17% số lá có; cả chương để ngoài
     sổ, ghi trong `CAU_DE_LAI["di_tu"]` kèm số đo, chờ CEO quyết.
 
+34. **Bảng điều hầu đứng ngang với hai cách đọc, không còn là «tham khảo»** (`KET_QUA_DIEU_HAU`, `dung_than.dieu_hau.loi_o_la`).
+    Căn cứ là số đo trên 46 lá sách tự luận: hành đầu của bảng trùng sách 26 lá, phép tính điểm 19 lá. Dụng thần chính của trang
+    chưa đổi (tác giả không rõ nguồn của bảng, mẫu nhỏ); việc đổi hay không chờ CEO quyết.
+
+35. **Lá ví dụ có ghi đại vận và năm là mốc ngoài mã cho đại vận và sổ «năm hạn»** (ba lá «tuế vận cùng gặp», tr. 567–568). Lá
+    sách tự lệch với bốn trụ nó in thì máy theo bốn trụ, và có bài kiểm ghi rõ lý do để không ai sửa máy cho khớp câu lệch.
+
+36. **Hai phần của bộ sách nói khác nhau thì bày cả hai** (bốn cung: phần chính tr. 454, phần nhập môn tr. 149). Câu xếp lá vào
+    mệnh giàu, nghèo và câu đoán tai hoạ cho một năm cụ thể để ngoài sổ (`CAU_DE_LAI`: `giau_ngheo`, `tai_hoa_theo_nam`).
+
 ## Việc để lại
 Xem báo cáo [RA-SOAT-TU-TRU-2026-12-24](../design/RA-SOAT-TU-TRU-2026-12-24.md), mục 6 và 7.

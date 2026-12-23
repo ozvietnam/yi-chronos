@@ -56,6 +56,12 @@ def analyze_su_nghiep(bat_tu_state: dict) -> dict:
             "from_ky_than": _nghe_theo_hanh(d2["ky_than_element"], "kỵ thần"),
             "trung_dung_than": d2["dung_than_element"] == b.dung,
         }
+    # Bảng điều hầu ghi trước nhất một hành khác cả hai cách đọc thì tra thêm nghề, phương của hành ấy.
+    dh = (bat_tu_state.get("dung_than") or {}).get("dieu_hau") or {}
+    nghe_dieu_hau = None
+    if dh.get("hanh_dau") and not dh.get("trung_cach_mot") and not dh.get("trung_cach_hai"):
+        nghe_dieu_hau = {**_nghe_theo_hanh(dh["hanh_dau"], "hành đầu của bảng điều hầu"),
+                         "can_dau": dh["can_dau"], "trang_bang": dh["trang"]}
     tt = luan_thap_than_pattern(bat_tu_state)
     goi = goi_muc(bat_tu_state, "quan_van", b, "chương 19 «Quan vận»")
     return {
@@ -74,6 +80,7 @@ def analyze_su_nghiep(bat_tu_state: dict) -> dict:
         },
         "nghe_theo_hanh": [x for x in (dung, hi) if x],
         "nghe_cach_doc_thu_hai": nghe_hai,
+        "nghe_theo_dieu_hau": nghe_dieu_hau,
         "avoid": {
             "from_ky_than": ky,
             "narrative": (f"Kỵ thần của lá là hành {b.ky}. Sách xếp các nghề sau vào hành này: «{ky['loi_sach']}» "

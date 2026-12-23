@@ -3913,7 +3913,13 @@
     ],
     "loi_tac_gia": "tôi xin giới thiệu bảng dụng thần điều hầu do một độc giả tặng tôi vào hồi tháng 3 năm 1991 khi tôi giảng bài ở Xingapo để độc giả tham khảo. Rất đáng tiếc là tôi đã quên không hỏi bảng này lấy ở sách nào ra.",
     "trang_loi_tac_gia": 388,
-    "ghi_chu": "Bảng tham khảo: tác giả nói không rõ bảng lấy từ sách nào. Tháng tính theo tiết lệnh, tháng giêng là tháng Dần."
+    "ghi_chu": "Tác giả nói không rõ bảng lấy từ sách nào. Tháng tính theo tiết lệnh, tháng giêng là tháng Dần.",
+    "can_dau": "Giáp",
+    "hanh_dau": "mộc",
+    "trung_cach_mot": true,
+    "trung_cach_hai": false,
+    "loi_o_la": "Can bảng ghi trước nhất là Giáp, thuộc hành mộc: trùng với dụng thần phép tính điểm chọn (mộc).",
+    "loi_doi_chieu": "Đem 46 lá sách tự luận (tr. 397–431 và chương 23, tr. 583–629) ra so: hành đứng đầu của bảng điều hầu trùng dụng thần sách chọn ở 26 lá; phép tính điểm của trang trùng ở 19 lá, tính cả cách đọc thứ hai là 34 lá. Lấy hai cách đọc cùng hành đầu của bảng thì phủ được 41 lá. Các ví dụ của tác giả đi cùng bảng này nhiều hơn đi cùng phép tính điểm."
    },
    "climate_dung_than": "mộc",
    "climate_secondary": "thủy",
@@ -4021,7 +4027,7 @@
    "ky": "kim",
    "role": "Quan sát (khắc nhật chủ)",
    "trang": 380,
-   "narrative": "Lá thuộc cách thất sát, nhật chủ vượng, nhóm nhiều nhất là tỉ kiếp (84 độ). Sách: «Nhật chủ vượng, tỉ kiếp nhiều thì chọn quan sát làm dụng thần. Nếu không có quan sát thì chọn tài tinh.» (tr. 380). Dụng thần: quan sát, hành mộc.\n\n**Dụng thần: mộc** (Quan sát (khắc nhật chủ)). **Hỉ thần: thủy** (Tài (nhật chủ khắc)). **Kỵ thần: kim** (Thực thương (nhật chủ sinh ra)). Cách lấy hỉ, kỵ: sách không kê đủ; hỉ thần và kỵ thần suy từ định nghĩa tr. 382. Sách định nghĩa: «những can chi có thể sinh trợ, giải cứu dụng thần, hoặc khắc chế kị thần là hỷ thần. Những can chi khắc, xung, hợp dụng thần hoặc làm hại hỷ thần thì gọi là kỵ thần.» (tr. 382).\n\n**Cách đọc thứ hai.** Như đã báo ở phần vượng nhược, sách đọc lá kiểu này theo hai cách (40 lá ví dụ, tr. 397–431). Dưới đây là cách đọc khi coi nhật chủ là nhược. Khi ấy dụng thần là **hỏa** (Ấn (sinh nhật chủ)), hỉ thần mộc, kỵ thần thủy. Hai cách đọc ra hai hành dụng thần khác nhau; các đoạn sau của bài dùng cách đọc thứ nhất.\n\nĐối chiếu bảng dụng thần điều hầu (tr. 394): ngày Kỷ sinh tháng Mão, bảng ghi «giáp, quý, bính. Kị giáp kỉ hợp thành thổ cục.» Bảng tham khảo: tác giả nói không rõ bảng lấy từ sách nào. Tháng tính theo tiết lệnh, tháng giêng là tháng Dần."
+   "narrative": "Lá thuộc cách thất sát, nhật chủ vượng, nhóm nhiều nhất là tỉ kiếp (84 độ). Sách: «Nhật chủ vượng, tỉ kiếp nhiều thì chọn quan sát làm dụng thần. Nếu không có quan sát thì chọn tài tinh.» (tr. 380). Dụng thần: quan sát, hành mộc.\n\n**Dụng thần: mộc** (Quan sát (khắc nhật chủ)). **Hỉ thần: thủy** (Tài (nhật chủ khắc)). **Kỵ thần: kim** (Thực thương (nhật chủ sinh ra)). Cách lấy hỉ, kỵ: sách không kê đủ; hỉ thần và kỵ thần suy từ định nghĩa tr. 382. Sách định nghĩa: «những can chi có thể sinh trợ, giải cứu dụng thần, hoặc khắc chế kị thần là hỷ thần. Những can chi khắc, xung, hợp dụng thần hoặc làm hại hỷ thần thì gọi là kỵ thần.» (tr. 382).\n\n**Cách đọc thứ hai.** Như đã báo ở phần vượng nhược, sách đọc lá kiểu này theo hai cách (40 lá ví dụ, tr. 397–431). Dưới đây là cách đọc khi coi nhật chủ là nhược. Khi ấy dụng thần là **hỏa** (Ấn (sinh nhật chủ)), hỉ thần mộc, kỵ thần thủy. Hai cách đọc ra hai hành dụng thần khác nhau; các đoạn sau của bài dùng cách đọc thứ nhất.\n\nĐối chiếu bảng dụng thần điều hầu (tr. 394): ngày Kỷ sinh tháng Mão, bảng ghi «giáp, quý, bính. Kị giáp kỉ hợp thành thổ cục.» Can bảng ghi trước nhất là Giáp, thuộc hành mộc: trùng với dụng thần phép tính điểm chọn (mộc). Tác giả nói không rõ bảng lấy từ sách nào. Tháng tính theo tiết lệnh, tháng giêng là tháng Dần. Đem 46 lá sách tự luận (tr. 397–431 và chương 23, tr. 583–629) ra so: hành đứng đầu của bảng điều hầu trùng dụng thần sách chọn ở 26 lá; phép tính điểm của trang trùng ở 19 lá, tính cả cách đọc thứ hai là 34 lá. Lấy hai cách đọc cùng hành đầu của bảng thì phủ được 41 lá. Các ví dụ của tác giả đi cùng bảng này nhiều hơn đi cùng phép tính điểm."
   },
   "thap_than_pattern": {
    "dominant": [
@@ -5169,6 +5175,7 @@
    },
    "trung_dung_than": false
   },
+  "nghe_theo_dieu_hau": null,
   "avoid": {
    "from_ky_than": {
     "vai": "kỵ thần",
@@ -5798,6 +5805,29 @@
    "cau": "Căn cứ theo phương pháp cổ: trụ năm là tổ tiên, trụ tháng là cha mẹ, trụ ngày là mình và vợ, trụ giờ là con cái.",
    "trang": 454,
    "cau_anh_em": "Trong thực tế ứng dụng, tôi lấy trụ tháng làm cung anh chị em"
+  },
+  "loi_bon_cung_nhap_mon": {
+   "cau": "trụ năm là cung tổ tiên, cha mẹ; trụ tháng là cung anh chị em; trụ ngày là mình, chi ngày là vợ (chi ngày của nữ là cung chồng); trụ giờ là con cái.",
+   "trang": 149,
+   "cau_anh_em": "Mệnh nam lấy can tháng xem cho anh em trai, chi tháng xem cho chị em gái, mệnh nữ lấy can tháng xem cho chị em gái, chi tháng xem cho anh em trai.",
+   "trang_anh_em": 152,
+   "narrative": "Phần «Nhập môn» của cùng bộ sách xếp hơi khác: «trụ năm là cung tổ tiên, cha mẹ; trụ tháng là cung anh chị em; trụ ngày là mình, chi ngày là vợ (chi ngày của nữ là cung chồng); trụ giờ là con cái.» (tr. 149). Chỗ khác là cha mẹ: phần chính đặt ở trụ tháng, phần nhập môn đặt ở trụ năm. Về anh chị em, phần nhập môn viết thêm: «Mệnh nam lấy can tháng xem cho anh em trai, chi tháng xem cho chị em gái, mệnh nữ lấy can tháng xem cho chị em gái, chi tháng xem cho anh em trai.» (tr. 152).",
+   "cung": {
+    "year": [
+     "tổ tiên",
+     "cha mẹ"
+    ],
+    "month": [
+     "anh chị em"
+    ],
+    "day": [
+     "mình",
+     "vợ hoặc chồng"
+    ],
+    "hour": [
+     "con cái"
+    ]
+   }
   },
   "pillar_overview": [
    {

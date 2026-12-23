@@ -175,3 +175,36 @@ def test_muc_doi_song_xet_lai_theo_cach_doc_thu_hai():
     assert co_hai >= 35 and mot >= 70, (co_hai, mot)
     assert so_bo >= co_hai and so_them >= co_hai // 2, (so_bo, so_them)
     assert nghe_khac >= co_hai * 0.8 and nam_khac >= co_hai * 0.5, (nghe_khac, nam_khac)
+
+
+# ─── Bảng điều hầu so với 46 lá sách tự luận ────────────────────────────────
+
+def test_bang_dieu_hau_so_voi_46_la_sach_tu_luan():
+    kq = VD.doi_chieu_dieu_hau(lap_la)
+    assert kq == VD.KET_QUA_DIEU_HAU
+    k = VD.KET_QUA_DIEU_HAU
+    assert k["so_la"] == len(VD.VI_DU) + len(VD.VI_DU_CHUONG_23)
+    for so in (k["so_la"], k["hanh_dau_trung"], k["may_cach_mot"], k["may_hai_cach"], k["hai_cach_hoac_hanh_dau"]):
+        assert f"{so} lá" in VD.LOI_DIEU_HAU, so
+    # Điều trang nói ra: bảng đi cùng sách nhiều hơn phép tính điểm. Số đo đổi chiều thì lời phải viết lại.
+    assert k["hanh_dau_trung"] > k["may_cach_mot"]
+
+
+def test_bang_dieu_hau_dat_canh_hai_cach_doc():
+    co = trung = khac_ca_hai = 0
+    for st in _la_ngau_nhien(160):
+        d = st["dung_than"]
+        dh = d["dieu_hau"]
+        assert dh, "lá nào cũng tra được bảng điều hầu (120 ô)"
+        co += 1
+        assert dh["hanh_dau"] == dh["cac_hanh"][0] and dh["can_dau"] == dh["cac_can"][0]
+        assert dh["trung_cach_mot"] == (dh["hanh_dau"] == d["dung_than_element"])
+        hai = d["cach_doc_thu_hai"]
+        assert dh["trung_cach_hai"] == ((dh["hanh_dau"] == hai["dung_than_element"]) if hai else None)
+        assert dh["can_dau"] in dh["loi_o_la"] and dh["hanh_dau"] in dh["loi_o_la"]
+        assert ("trùng với dụng thần phép tính điểm" in dh["loi_o_la"]) == dh["trung_cach_mot"]
+        assert dh["loi_doi_chieu"] == VD.LOI_DIEU_HAU and "tham khảo" not in dh["ghi_chu"]
+        trung += dh["trung_cach_mot"]
+        khac_ca_hai += not dh["trung_cach_mot"] and not dh["trung_cach_hai"]
+    # Ba cách nhìn phải thật sự khác nhau ở nhiều lá, và cũng phải gặp nhau ở nhiều lá.
+    assert 20 <= trung <= co - 20 and khac_ca_hai >= 20, (trung, khac_ca_hai, co)

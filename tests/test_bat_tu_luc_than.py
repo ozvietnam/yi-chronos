@@ -72,6 +72,12 @@ def test_nu_xet_chong_qua_quan_sat_con_qua_thuc_thuong():
 
 def test_bon_cung_theo_cau_sach_trang_454(lt):
     assert lt["loi_bon_cung"]["trang"] == 454 and "trụ giờ là con cái" in lt["loi_bon_cung"]["cau"]
+    # Phần «Nhập môn» của cùng bộ sách xếp cha mẹ ở trụ năm (tr. 149); phần chính xếp ở trụ tháng (tr. 454). Bày cả hai.
+    nm = lt["loi_bon_cung_nhap_mon"]
+    assert nm["trang"] == 149 and nm["trang_anh_em"] == 152
+    assert "cha mẹ" in nm["cung"]["year"] and "cha mẹ" not in nm["cung"]["month"]
+    assert "cha mẹ" in next(c for c in lt["pillar_overview"] if c["pillar"] == "month")["represents"]
+    assert nm["cau"] in nm["narrative"] and nm["cau_anh_em"] in nm["narrative"] and "tr. 149" in nm["narrative"]
     cung = {p["pillar"]: p["represents"] for p in lt["pillar_overview"]}
     assert cung == {"year": ["tổ tiên"], "month": ["cha mẹ", "anh chị em"], "day": ["mình", "vợ hoặc chồng"],
                     "hour": ["con cái"]}

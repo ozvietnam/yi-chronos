@@ -257,8 +257,7 @@ def _dieu_hau(day_stem: str | None, month_branch: str | None) -> dict | None:
     o["cac_hanh"] = [STEM_ELEMENT[c] for c in o["cac_can"]]
     o["loi_tac_gia"] = LOI_TAC_GIA
     o["trang_loi_tac_gia"] = TRANG_LOI_TAC_GIA
-    o["ghi_chu"] = ("Bảng tham khảo: tác giả nói không rõ bảng lấy từ sách nào. Tháng tính theo tiết lệnh, "
-                    "tháng giêng là tháng Dần.")
+    o["ghi_chu"] = ("Tác giả nói không rõ bảng lấy từ sách nào. Tháng tính theo tiết lệnh, tháng giêng là tháng Dần.")
     return o
 
 
@@ -406,6 +405,24 @@ def chon_dung_than(*, danh_gia: dict, cach_cuc: dict, cach_dac_biet: dict | None
         danh_gia=danh_gia, cach_cuc=cach_cuc, cach_dac_biet=cach_dac_biet, day_stem=day_stem, month_branch=month_branch)
     if doc_hai:
         doc_hai["trung_dung_than"] = doc_hai["dung_than_element"] == dung_el
+    if dieu_hau:
+        # Bảng điều hầu đặt cạnh hai cách đọc của trang: hành bảng ghi trước nhất có trùng cách nào không.
+        from .vi_du_dung_than import LOI_DIEU_HAU
+        dau = dieu_hau["cac_hanh"][0]
+        hai_el = doc_hai["dung_than_element"] if doc_hai else None
+        dieu_hau["can_dau"], dieu_hau["hanh_dau"] = dieu_hau["cac_can"][0], dau
+        dieu_hau["trung_cach_mot"] = dau == dung_el
+        dieu_hau["trung_cach_hai"] = (dau == hai_el) if doc_hai else None
+        if dau == dung_el:
+            so = f"trùng với dụng thần phép tính điểm chọn ({dung_el})"
+        elif doc_hai and dau == hai_el:
+            so = f"khác dụng thần phép tính điểm chọn ({dung_el}), trùng với cách đọc thứ hai"
+        elif doc_hai:
+            so = f"khác cả dụng thần phép tính điểm chọn ({dung_el}) lẫn cách đọc thứ hai ({hai_el})"
+        else:
+            so = f"khác dụng thần phép tính điểm chọn ({dung_el})"
+        dieu_hau["loi_o_la"] = (f"Can bảng ghi trước nhất là {dieu_hau['cac_can'][0]}, thuộc hành {dau}: {so}.")
+        dieu_hau["loi_doi_chieu"] = LOI_DIEU_HAU
     return {
         "cach_doc_thu_hai": doc_hai,
         "strength_tag": danh_gia["strength_tag"],

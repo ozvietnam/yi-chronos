@@ -115,7 +115,7 @@ def test_so_nguyen_ven():
 def test_cau_de_lai_co_ly_do():
     """Những loại câu sách có mà sổ không chép phải được kê ra, kèm lý do và một câu làm ví dụ."""
     assert set(CAU_DE_LAI) == {"song_chet", "che_hanh_kiem", "nhieu_vo", "benh_nang", "chuc_quan_xua",
-                               "luc_than_song_chet", "trai_gai", "cha_me_tai_hon", "theo_ten_dung_than", "di_tu"}
+                               "luc_than_song_chet", "trai_gai", "cha_me_tai_hon", "theo_ten_dung_than", "di_tu", "tai_hoa_theo_nam", "giau_ngheo"}
     for v in CAU_DE_LAI.values():
         assert v["ly_do"] and re.search(r"«.{20,}» \(tr\. \d+\)", v["vi_du"]), v
         assert "so_cau" not in v, "chưa đếm chắc được thì không ghi số"
@@ -209,6 +209,45 @@ def test_thien_khac_dia_xung_dung_vao_6_54_66_tuoi_nhu_sach():
         st = cast_bat_tu(birth_datetime_local=f"{nam_sinh}-07-15T10:00", gender="nam")
         moc = [k for k in range(1, 71) if "thien_khac_dia_xung" in _ma_nam_han(st, nam_sinh + k, k)]
         assert moc == [6, 54, 66], (nam_sinh, moc)
+
+
+def test_tue_van_cung_gap_nhu_cac_la_sach_tu_luan_tr_568():
+    """Chương 21, mục «tuế vận cùng gặp» (tr. 567–568): ba lá sách nêu rõ đại vận và năm.
+
+    Chạy đúng đường trang gọi (không truyền tuổi). Hai lá máy ra đúng đại vận sách ghi và báo đúng dấu hiệu.
+    """
+    # Tr. 568: sinh 26/12/1893 (sách không ghi giờ; giờ không đổi thứ tự đại vận), «hành đại vận bính thìn. Năm 1976
+    # là năm Bính thìn».
+    st = cast_bat_tu(birth_datetime_local="1893-12-26T12:00", gender="nam")
+    assert [st["tu_tru"]["pillars"][t]["stem"] + " " + st["tu_tru"]["pillars"][t]["branch"]
+            for t in ("year", "month", "day")] == ["Quý Tỵ", "Giáp Tý", "Đinh Dậu"]
+    ln = analyze_luu_nien(st, target_year=1976, include_luu_nguyet=False)
+    assert "đại vận **Bính Thìn**" in ln["vs_dai_van"]["narrative"]
+    assert "tue_van_cung_gap" in {x["ma"] for x in ln["nam_han"]}
+    # Tr. 568, ví dụ 3: «từ 53 đến 62 tuổi hành đại vận đinh tị, gặp năm 1977 là đinh tị».
+    st = _tim_la("Đinh Tỵ|Tân Hợi|Bính Tý|Nhâm Thìn", "nữ")
+    van = next(c for c in st["dai_van"]["cycles"] if (c["stem"], c["branch"]) == ("Đinh", "Tỵ"))
+    assert (van["start_age"], van["end_age"]) == (53, 62)
+    ln = analyze_luu_nien(st, target_year=1977, include_luu_nguyet=False)
+    assert "đại vận **Đinh Tỵ** (53–62 tuổi)" in ln["vs_dai_van"]["narrative"]
+    assert "tue_van_cung_gap" in {x["ma"] for x in ln["nam_han"]}
+
+
+def test_la_sach_tu_lech_tr_568_vi_du_2():
+    """Tr. 568, ví dụ 2: bốn trụ in Kỷ Mão, Kỷ Tỵ, Kỷ Dậu, Giáp Tý; sách viết «năm 42 tuổi hành đại vận ất sửu, lưu niên
+    cũng là ất sửu» (1985).
+
+    Với bốn trụ ấy (sinh 12/5/1939, sáu ngày sau Lập Hạ, nam năm âm đi nghịch) phép khởi vận của chính sách (tr. 274–276)
+    cho 2 tuổi khởi vận, đại vận Ất Sửu là vận thứ tư, 32–41 tuổi; tới 42 tuổi là Giáp Tý. Câu của sách chỉ đúng nếu
+    trụ tháng là Canh Ngọ, mà mười thần sách in cạnh («Tỉ, Tỉ») lại khớp với Kỷ Tỵ. Máy theo bốn trụ in; bài kiểm này
+    giữ kết quả ấy để ai sửa máy cho «khớp» câu kia thì thấy ngay.
+    """
+    st = cast_bat_tu(birth_datetime_local="1939-05-12T00:30", gender="nam")
+    p = st["tu_tru"]["pillars"]
+    assert "|".join(p[t]["stem"] + " " + p[t]["branch"] for t in ("year", "month", "day", "hour")) == \
+        "Kỷ Mão|Kỷ Tỵ|Kỷ Dậu|Giáp Tý"
+    van = [(c["stem"] + " " + c["branch"], c["start_age"]) for c in st["dai_van"]["cycles"][:5]]
+    assert van == [("Mậu Thìn", 2), ("Đinh Mão", 12), ("Bính Dần", 22), ("Ất Sửu", 32), ("Giáp Tý", 42)]
 
 
 def test_nam_ban_menh_va_nhap_mo():

@@ -84,6 +84,14 @@ CAU_DE_LAI = {
                        "ly_do": "Nói chuyện riêng của cha mẹ (mẹ kế, hai đời vợ, hai đời chồng) từ dấu hiệu rất nhiều lá cùng có."},
     "chuc_quan_xua": {"vi_du": "«Củng lộc, củng quý thuần tuý là bậc vương hầu» (tr. 533)",
                       "ly_do": "Phẩm hàm triều đình xưa; phần lớn điều kiện cũng không xét được bằng phép tính."},
+    "giau_ngheo": {"vi_du": "«Mệnh không có tài là mệnh nghèo, mệnh thầy tu» (tr. 165)",
+                   "ly_do": "Chương 11 «Giàu sang, nghèo hèn» của phần Nhập môn (tr. 160–173) xếp lá vào mệnh giàu, mệnh "
+                            "nghèo, mệnh sang, mệnh hèn (Iron Rule #9: không đoán giàu nghèo). Lá không có tài chiếm 5,0% "
+                            "số lá (đo 2.000 lá)."},
+    "tai_hoa_theo_nam": {"vi_du": "«Kiêu gặp kiêu vượng, không bệnh thì tai họa» (tr. 561)",
+                         "ly_do": "Nửa sau chương 21 (tr. 561–572) là các lá ví dụ đoán bệnh nặng, thương tật, tù tội, "
+                                  "sống chết cho một năm cụ thể (Iron Rule #9). Dấu hiệu «năm hạn» tính được bằng can chi "
+                                  "thì đã ở trong sổ (tr. 652–657), kèm lời sách dặn tự liệu mà tránh."},
     "di_tu": {"vi_du": "«Trụ giờ là tuất hợi, không phải là người tu hành thì cũng là tín đồ» (tr. 516)",
               "ly_do": "Chương 17 «Tu hành» (tr. 515–518) gắn việc xuất gia vào những dấu hiệu rất nhiều lá cùng có: giờ "
                        "Tuất, giờ Hợi là hai trong mười hai giờ (đo 2.000 lá: 16,6%); «Trong Tứ trụ không có tài là mệnh đi "

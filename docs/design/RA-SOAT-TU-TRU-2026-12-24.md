@@ -309,6 +309,56 @@ Mục VI của chương (mười lăm dấu hiệu «năm hạn», tr. 652–657
 năm (tam sát, thái tuế, cửu tinh), dưỡng sinh và phóng sinh, thang thuốc phối theo mệnh, chọn ngày dâng hương. Em không chép: thuốc
 là việc của thầy thuốc; phương theo năm và nghi lễ không phải lời luận về lá số. Việc này ghi ở mục 6 để CEO biết.
 
+## 2h. Đợt bảy: bảng điều hầu, nửa sau chương 21, phần «Nhập môn»
+
+### Bảng dụng thần điều hầu so với 46 lá sách tự luận
+
+Ba lá chương 23 máy chọn dụng thần khác sách đều là lá sách chọn theo điều hầu (chỉnh nóng lạnh, khô ướt của lá theo tháng sinh).
+Sách có sẵn bảng điều hầu 120 ô (tr. 388–397), máy đã chép từ đợt đầu nhưng trang xếp nó vào mục gập, ghi «tham khảo». Đem 46 lá sách
+tự luận ra đo (`doi_chieu_dieu_hau`, số giữ trong `KET_QUA_DIEU_HAU`):
+
+| Cách chọn | Trùng hành dụng thần sách chọn (46 lá) |
+|---|---|
+| Hành của can bảng điều hầu ghi trước nhất | 26 |
+| Phép tính điểm của trang (cách đọc thứ nhất) | 19 |
+| Phép tính điểm, tính cả cách đọc thứ hai | 34 |
+| Hai cách đọc, hoặc hành đầu của bảng điều hầu | 41 |
+
+(Nếu tính «dụng thần sách chọn nằm trong các hành bảng ghi» thì là 36 lá, nhưng bảng ghi hai tới năm can một ô nên con số này dễ
+trùng; em không dùng nó để kết luận.) Năm lá không cách nào trùng: ví dụ 4, 6, 9, 10, 39.
+
+Việc đã làm: bảng điều hầu nay đứng ngay dưới dụng thần, không còn chữ «tham khảo», kèm một câu nói rõ hành bảng ghi trước nhất
+trùng hay khác từng cách đọc; số đo ở bảng trên in trong mục gập bên dưới và trong bài luận. Khi hành ấy khác cả hai cách đọc, mục
+Sự nghiệp tra thêm nghề và phương của nó (tr. 26). Đo 2.000 lá: hành đầu của bảng trùng cách đọc thứ nhất ở 26,4% số lá, chỉ trùng
+cách đọc thứ hai ở 7,5%, khác cả hai ở 66,2%.
+
+Em **không** đổi dụng thần chính của trang sang bảng điều hầu: tác giả tự nói không rõ bảng lấy từ sách nào (tr. 388), và 46 lá là
+mẫu nhỏ. Đây là việc CEO quyết (mục 6).
+
+### Nửa sau chương 21 (tr. 561–572): ba mươi lá ví dụ về bệnh, thương tật, sống chết, tù tội
+
+Phần này không có bảng câu mới; toàn là lá ví dụ đoán một việc nặng cho một năm cụ thể. Em không chép thành lời luận (loại thứ
+mười một ở mục 6). Ba lá của mục «tuế vận cùng gặp» (tr. 567–568) có ghi rõ đại vận và năm, nên dùng được làm mốc ngoài mã cho đại
+vận và sổ «năm hạn»:
+
+- Sinh 26/12/1893, «hành đại vận bính thìn. Năm 1976 là năm Bính thìn»: máy ra đúng đại vận ấy và báo dấu hiệu «tuế vận cùng gặp».
+- Ví dụ 3, «từ 53 đến 62 tuổi hành đại vận đinh tị, gặp năm 1977 là đinh tị»: máy ra đúng 53–62 tuổi và báo đúng dấu hiệu.
+- Ví dụ 2 thì sách tự lệch: với bốn trụ sách in (Kỷ Mão, Kỷ Tỵ, Kỷ Dậu, Giáp Tý; sinh 12/5/1939) phép khởi vận của chính sách cho
+  đại vận Ất Sửu ở 32–41 tuổi, tới 42 tuổi là Giáp Tý; sách lại viết «năm 42 tuổi hành đại vận ất sửu». Câu ấy chỉ đúng nếu trụ
+  tháng là Canh Ngọ, mà mười thần in cạnh bảng lại khớp với Kỷ Tỵ. Máy theo bốn trụ in; có bài kiểm giữ kết quả và ghi lý do.
+
+### Phần «Nhập môn» (tr. 7–216), ba chương luận
+
+Tệp PDF đóng chung hai cuốn: «Nhập môn dự đoán theo Tứ trụ» (Thiệu Vĩ Hoa, Trần Viên) và «Dự đoán theo Tứ trụ». Ba chương luận của
+phần nhập môn viết theo lối giảng giải, ít câu đoán rời:
+
+- **Chương 10 «Lục thân» (tr. 148–159)**: xếp bốn cung khác phần chính ở một chỗ. Phần chính (tr. 454): «trụ tháng là cha mẹ»;
+  phần nhập môn (tr. 149): «trụ năm là cung tổ tiên, cha mẹ; trụ tháng là cung anh chị em». Mục Lục thân nay bày cả hai, kèm câu
+  của tr. 152 về can tháng, chi tháng khi xem anh chị em.
+- **Chương 11 «Giàu sang, nghèo hèn» (tr. 160–173)**: xếp lá vào mệnh giàu, nghèo, sang, hèn. Để ngoài sổ (loại thứ mười hai).
+- **Chương 12 «Kết hôn» (tr. 174–177)**: nói chuyện hợp tuổi của hai người (năm sinh thiên hợp địa hợp), thuộc tính năng hợp hôn,
+  không thuộc trang một lá số. Chưa đối chiếu với máy hợp hôn.
+
 ## 3. Cách làm một câu sách thành một dòng trên trang
 
 1. Chép nguyên câu, ghi trang. Một kịch bản so từng câu với chữ của trang sách: 110 câu của năm mục đời sống và 11 câu
@@ -358,6 +408,7 @@ Vài quy ước phải chọn khi đọc sách, đều ghi trong mã (`so_doi_so
 - Chương «Công danh»: bảng liệt kê tr. 548 in «Trụ ngày yếu, thực thương nhiều là học tốt», nằm giữa một dãy câu chê; ở tr. 551
   tác giả dẫn chính câu ấy cho một lá có thật là «người sợ đi học». Sổ chép câu tr. 551 và ghi chỗ tr. 548 in khác ngay trong lời
   «vì sao khớp». Lá ví dụ 4 tr. 555 in giờ «Giáp tuất»; ngày Mậu không có giờ Giáp Tuất, giờ mang can Giáp là Giáp Dần.
+- Chương 21, ví dụ 2 tr. 568: câu «năm 42 tuổi hành đại vận ất sửu» không khớp với bốn trụ sách in (mục 2h).
 - Chương 23: bản in đánh số «Ví dụ 3» hai lần (tr. 591 và tr. 595). Cùng một lá, tr. 428 lấy hỏa làm dụng thần, mộc làm hỉ thần;
   tr. 614 lấy mộc làm dụng thần, hỏa làm hỉ thần.
 - Ví dụ số 24 (tr. 416): lời luận mở đầu «nhật nguyên bính hoả», trong khi bảng in và mười thần của bảng đều là ngày Kỷ, và chính
@@ -391,6 +442,14 @@ chính trực.», tr. 581). Em để ngoài vì dụng thần máy chọn mới 
 cũng là tín đồ» (tr. 516), đúng với 16,6% số lá. Em để ngoài vì số đo cho thấy sách nói quá (mục 2g). Cũng chưa chép các mục
 thang thuốc, phóng sinh, dâng hương của chương 24.
 
+**Loại thứ mười một và mười hai (đợt bảy):** các lá ví dụ đoán bệnh nặng, thương tật, tù tội, sống chết cho một năm cụ thể
+(nửa sau chương 21; ví dụ «Kiêu gặp kiêu vượng, không bệnh thì tai họa», tr. 561); và chương «Giàu sang, nghèo hèn» của phần
+nhập môn (ví dụ «Mệnh không có tài là mệnh nghèo, mệnh thầy tu», tr. 165).
+
+**Một việc mới của đợt bảy cần CEO quyết:** có lấy bảng điều hầu làm một căn cứ chọn dụng thần chính không. Số đo: trên 46 lá sách
+tự luận, hành đầu của bảng trùng sách 26 lá, phép tính điểm trùng 19 lá (mục 2h). Em nghiêng về giữ như hiện nay (bày cả ba cách
+nhìn, kèm số đo), vì tác giả không rõ nguồn của bảng và mẫu còn nhỏ.
+
 **Một việc mới của đợt năm cần CEO biết:** chừng một phần ba số lá nay được báo «nên đọc hai cách» ở phần vượng nhược và dụng thần
 (mục 2f). Đây là thay đổi khách sẽ thấy rõ. Em cho rằng nên giữ, vì ở loại lá ấy chính sách cũng đọc hai cách; nếu CEO muốn trang
 chỉ nói một cách thì phải chọn theo lối tính điểm hay lối luận bằng lời, và ghi rõ đã chọn.
@@ -406,8 +465,9 @@ chỉ nói một cách thì phải chọn theo lối tính điểm hay lối lu�
 
 ## 7. Chưa làm, nói rõ để khỏi tưởng đã xong
 
-- **Vượng nhược và dụng thần**: ba lá ví dụ (tr. 399, 404, 415) máy vẫn nói ngược sách ở cả hai cách đọc. Ở chương 23, ba trên
-  sáu lá mới máy chọn dụng thần khác sách vì sách chọn theo điều hầu hoặc thế riêng của lá; máy chưa có phép nào cho lối chọn ấy.
+- **Vượng nhược và dụng thần**: ba lá ví dụ (tr. 399, 404, 415) máy vẫn nói ngược sách ở cả hai cách đọc. Năm trên 46 lá sách
+  tự luận không cách nào của trang trùng (hai cách đọc, bảng điều hầu); cách nhìn theo bảng điều hầu mới có ở phần dụng thần và
+  nghề theo hành, chưa chạy qua sổ câu sách và lưu niên.
   Các mục Hôn nhân, Tài vận, Sức khỏe, Lục thân có phần bảng, bản đồ ngoài sổ câu (bản đồ tài, bảng năm hành…) không đổi theo
   cách đọc, nên không tính lại. Bài hội đồng và báo cáo mười mục mới được nhắc «lá có hai cách đọc», chưa viết riêng từng mục.
 - **Chương 23** mới so phần vượng nhược và dụng thần của mười lá. Phần luận từng mục đời sống của mười lá ấy (tính cách, hôn nhân,
@@ -431,8 +491,8 @@ chỉ nói một cách thì phải chọn theo lối tính điểm hay lối lu�
   cuốn này hỏng nhiều trang, phải đọc ảnh.
 - **Các chương của sách** (tệp PDF gồm hai phần: phần nhập môn 14 chương, tr. 7–216, và phần chính 24 chương, tr. 217–663):
   phần chính đã vào sổ các chương 12–16, 18–22; chương 17 để ngoài có lý do; chương 23 dùng làm lá mẫu; chương 24 mới có mục năm
-  hạn. Nửa sau chương 21 («tai hoạ», tr. 562–572) chưa chép. Phần nhập môn có ba chương luận (10 «Lục thân», 11 «Giàu sang, nghèo
-  hèn», 12 «Kết hôn», tr. 148–177) chưa đối chiếu với các chương cùng đề của phần chính.
+  hạn. Nửa sau chương 21 và ba chương luận của phần nhập môn đã đọc (mục 2h); phần nhập môn còn mười một chương kiến thức nền
+  (tr. 7–147, 178–216) mới dùng tới ở các bảng tra, chưa đọc lại từng trang để đối chiếu với phần chính.
 - **Các sách Tứ Trụ khác trong thư viện**: mới so các bảng tra của hai cuốn (mục 2d). Phần lời luận của «Dự báo theo Tử
   Bình» (424 trang), «Tự xem vận mệnh theo Tứ trụ» (188 trang) và hai bản «Trích Thiên Tủy» (119 và 202 trang) chưa đối chiếu.
 - **Chưa đưa lên máy chủ.** Mọi thay đổi còn ở nhánh, chờ CEO duyệt gộp.

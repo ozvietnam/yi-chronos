@@ -140,6 +140,13 @@ describe("BatTuPanel: năm mục đời sống", () => {
     // Mục Công danh (chương 20) đứng trong phần Sự nghiệp, có phép đếm riêng.
     expect(chu).toContain("Câu của chương «Công danh»");
     expect(chu).toContain(MAU.su_nghiep.cong_danh.tom_dem.narrative);
+    // Bảng điều hầu đứng ngay dưới dụng thần, nói rõ trùng hay khác hai cách đọc; khác cả hai thì Sự nghiệp tra thêm nghề.
+    const dh = MAU.bat_tu_state.dung_than.dieu_hau;
+    expect(host.querySelector('[data-test="dieu-hau"]').textContent.replace(/\s+/g, " ")).toContain(dh.loi_o_la);
+    expect(chu).toContain(dh.loi_doi_chieu);
+    const ndh = MAU.su_nghiep.nghe_theo_dieu_hau;
+    expect(!!host.querySelector('[data-test="su-nghiep-dieu-hau"]')).toBe(!!ndh);
+    if (ndh) expect(chu).toContain(ndh.narrative);
     const ln = MAU.luu_nien.nam_cach_doc_thu_hai;
     const khoiNam = host.querySelector('[data-test="luu-nien-doc-hai"]').textContent.replace(/\s+/g, " ");
     expect(khoiNam).toContain(ln.narrative);
@@ -216,6 +223,9 @@ describe("BatTuPanel: năm mục đời sống", () => {
   it("mục Lục thân: sao của từng người thân và câu sách bốn chương, kèm trang", async () => {
     await bam(".lt-trigger-btn");
     const chu = chuSau("Lục thân:");
+    // Cách xếp bốn cung của phần Nhập môn (cha mẹ ở trụ năm) đứng cạnh cách của phần chính.
+    expect(host.querySelector('[data-test="bon-cung-nhap-mon"]').textContent.replace(/\s+/g, " ").trim())
+      .toBe(MAU.luc_than.loi_bon_cung_nhap_mon.narrative);
     const lt = MAU.luc_than;
     if (process.env.IN_TRANG) console.log(chu);
     for (const xau of ["undefined", "NaN", "[object Object]", "null", "{{"]) expect(chu, xau).not.toContain(xau);
