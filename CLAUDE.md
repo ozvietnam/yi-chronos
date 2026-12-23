@@ -408,6 +408,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-23 🎓 DẪN ĐÚNG TRANG SÁCH CHƯA CHẮC LÀM ĐÚNG ĐIỀU TRANG ẤY DẠY (ADR-0016)**: hàm Đẩu Quân ghi nguồn «Toàn Thư» quyển 2 mà phép tính bên trong là phép an cung Mệnh, trùng nhau ở mọi lá suốt mấy tháng. Bài học: (1) test phép an sao phải chép phép của SÁCH thành phép tính rồi so với máy, không so máy với chính nó; (2) đừng dò công thức từ một hai lá trên mạng, hai phép khác nhau có thể tình cờ trùng (Giải Thần); (3) một tên gõ sai ("Đầu Quân") làm 18 câu có nguồn không bao giờ hiện, mà không báo lỗi; (4) sách có hai bản in trong thư viện thì so từng chữ trước khi nhờ người soát: lỗi in của mỗi bản khác nhau; (5) danh sách dài mà sách không giải thích ("người năm X ở cung Y") thì hỏi nó được TÍNH từ gì: phần lớn do Lộc Tồn và Kình Dương của can năm chiếu tới, và kiểm lại trên bản in thứ hai vẫn đúng.
 
+- **2026-12-23 🎓 DẪN ĐƯỢC TỚI ĐÂU NÓI TỚI ĐÓ (ADR-0020)**: tìm nguyên lý gốc của Tử Vi: mỗi sao là một chữ ("hao", "ám", "ấm"…), mỗi cung là một câu hỏi, 14 sao nằm trên hai vòng cứng nên cả thảy chỉ có 144 khuôn. Bài học: (1) đọc lời hỏi đáp trong sách gốc trước khi tự nghĩ ra thuyết: Toàn Thư đã tự đem chữ "ám", "hao" đi hết mười hai cung; (2) tách "sách nói thẳng" với "suy ra", và để trống chỗ chưa dẫn được (56 trên 114 ý); (3) một chữ như "hao" giải thích gì cũng nghe xuôi, nên phải tráo chữ giữa các sao xem có hơn ngẫu nhiên không (65% so với 47%); (4) các phái học nhau, nên trùng nhau chỉ chứng tỏ truyền thống nhất quán, chưa chứng tỏ lá số đúng với đời người.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới

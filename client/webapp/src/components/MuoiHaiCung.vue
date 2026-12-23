@@ -7,6 +7,23 @@
       khác thì để ngay bên cạnh. Cùng nói chưa chắc đã đúng, vì sách sau hay chép sách trước.
     </p>
 
+    <details v-if="cung[0].khung" class="mhc-goc">
+      <summary>Vì sao từ các sao lại đọc ra những điều này?</summary>
+      <p>
+        <b>Mỗi sao là một chữ.</b> Sách gốc gọi mỗi sao chính bằng một chữ: Phá Quân là “hao”, Cự Môn là “ám”, Thiên Lương là
+        “ấm” (che chở). Mỗi cung là một câu hỏi về đời mình. Đọc lá số là đem chữ ấy đặt vào câu hỏi: “hao” đặt vào nhà cửa
+        thì nhà cửa hay đổi.
+      </p>
+      <p>
+        <b>Các sao đi thành khuôn.</b> Ai có {{ cung[0].khung.sao.join(' và ') }} ở cung {{ cung[0].khung.o }} thì cũng có
+        {{ keoTheo(cung[0].khung) }}. Vì thế mười hai cung là một bức tranh, không phải mười hai chuyện rời nhau.
+      </p>
+      <p>
+        <b>Chỗ chưa chứng minh được.</b> Vì sao lúc sinh lại ứng với một khuôn sao thì sách đặt làm tiền đề, chưa có phép đo nào
+        xác nhận. Hãy dùng lá số để tự soi, đừng dùng để đoán chắc.
+      </p>
+    </details>
+
     <details v-for="(c, i) in cung" :key="c.cung" class="mhc-cung" :open="i === 0">
       <summary>
         <span class="mhc-ten">{{ c.ten }}</span>
@@ -28,7 +45,9 @@
               <span v-if="d.khac" class="mhc-khacy">Nói khác: {{ d.khac.y }} <span class="mhc-phai">{{ aiNoi(d.khac.phai) }}</span></span>
             </summary>
             <p v-for="t in d.trich" :key="t.phai + t.loi">{{ t.loi }} <small>({{ t.nguon }})</small></p>
+            <p v-for="v in d.vi_sao || []" :key="v.loi" class="mhc-vs"><b>Vì sao:</b> {{ v.loi }} <small>({{ nguonVs(v) }})</small></p>
             <p v-for="t in d.khac?.trich || []" :key="'khac' + t.phai + t.loi"><span class="mhc-phai">Nói khác:</span> {{ t.loi }} <small>({{ t.nguon }})</small></p>
+            <p v-for="v in d.khac?.vi_sao || []" :key="'khac' + v.loi" class="mhc-vs"><b>Vì sao có lời khác ấy:</b> {{ v.loi }} <small>({{ nguonVs(v) }})</small></p>
           </details>
         </div>
 
@@ -78,6 +97,8 @@ const dongSao = c => (c.sao.length ? c.sao.join(', ') + (c.muon_sao ? ' (mượn
 const hienRa = c => (mo[c.cung] ? c.cau : c.cau.slice(0, c.hien))
 
 const hoaDau = s => s[0].toUpperCase() + s.slice(1)
+const keoTheo = k => k.keo_theo.map(x => `${x.sao.join(', ')} ở ${x.cung}`).join('; ')
+const nguonVs = v => (v.bac === 'suy' ? `suy ra từ chữ ấy, sách không nói thẳng; chữ lấy ở ${v.nguon}` : v.nguon)
 const aiNoi = p => (p.length > 1 ? `${p.length} phái cùng nói: ${p.join(', ')}` : `theo ${p[0]}`)
 
 // Câu không xếp vào phần chính vẫn mở ra xem được, có nói vì sao để riêng.
@@ -107,6 +128,10 @@ const nhomKhac = c => Object.entries(VI_SAO)
 .mhc-dd h4 { margin: 0 0 6px; font-size: 0.95em; color: var(--read-heading); }
 .mhc-dd summary { cursor: pointer; padding: 6px 0; }
 .mhc-dd p { margin: 4px 0 8px; padding-left: 16px; font-size: 0.92em; overflow-wrap: anywhere; }
+.mhc-dd .mhc-vs { margin-left: 16px; padding: 6px 10px; background: var(--read-bg-soft); border-radius: 6px; }
+.mhc-goc { margin: 0 0 14px; padding: 8px 14px; border: 1px solid var(--read-border); border-radius: 6px; }
+.mhc-goc > summary { cursor: pointer; padding: 6px 0; font-weight: 600; color: var(--read-heading); }
+.mhc-goc p { max-width: 70ch; }
 .mhc-phai { color: var(--read-text-dim); font-size: 0.88em; }
 .mhc-khacy { display: block; padding-left: 16px; }
 .mhc-dong { display: block; }

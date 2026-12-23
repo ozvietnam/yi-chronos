@@ -4,6 +4,14 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23 (đợt 9): nguyên lý gốc của Tử Vi — ADR-0020
+- **PR #101 (đợt 8) đã gộp và lên máy chủ** (`6af427ed`, đẩy tay; Tailscale vẫn hết phiên), đã thử trên trang thật.
+- Nhánh `feat/tu-vi-nguyen-ly-goc`: `engine/tinh_hoa/goc_khi.py` + `data/tu_vi/goc_khi.json` (141 lối dẫn, 93 lối có câu sách); mục "Vì sao" trong
+  phần Mười hai cung; tài liệu [vòng 5](design/NGUYEN-LY-GOC-vong-5-tu-vi.md) + hình (`scripts/ve_hinh_nguyen_ly_tu_vi.py`).
+- **Lên máy chủ:** script đẩy tự chép `data/tu_vi/*.json` từ ảnh; vẫn nên chép tay `goc_khi.json` trước như các đợt trước.
+- **Bản kho ở nhánh này** chưa có Toàn Thư chữ Hán; chạy `scripts/kiem_goc_khi.py` thì đặt `YI_WIKI_DB` trỏ tới kho chính.
+- **Việc kế:** 56 ý chưa dẫn được (nhiều nhất ở Phu Thê), rồi gốc của Tứ Hóa.
+
 ## Phiên 2026-12-23 (đợt 8): chỗ các sách gặp nhau, bộ Nguyệt Đồ, câu bệnh nặng — ADR-0019
 - **CEO giao:** "Đưa cả vào. Tinh thần của anh là học đồng dạng. Ý kiến di biệt thì bổ sung. Sau tìm nguyên lý gốc."
 - Nhánh `feat/tu-vi-dot-8`: `engine/tinh_hoa/dong_dang.py` + `data/tu_vi/dong_dang.json` (1.008 mệnh đề đọc tay, xếp ý);

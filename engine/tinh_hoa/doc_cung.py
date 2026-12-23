@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 
 from engine.tinh_hoa.dong_dang import gom
+from engine.tinh_hoa.goc_khi import khung
 from engine.tinh_hoa.kiem import CUNG_GIU_DU_LOI_SACH
 from engine.tinh_hoa.loi_de import CON_NGHE, de_doc, nhan
 from engine.tinh_hoa.trinh_bay import TEN_NGAN
@@ -153,5 +154,5 @@ def muoi_hai_cung(per_palace: dict, la_so: dict, la: dict, nguyet_do: dict | Non
         ra.append({"cung": cung, "ten": vi_palace(cung), "noi_ve": noi_ve, "chi": chi, "sao": [vi_star(s) for s in sao],
                    "muon_sao": bool(muon_tu), "nhac": NHAC.get(cung, ""), "dong_dang": gom(cau, cung, la, chi),
                    "cau": cau, "hien": SO_CAU_HIEN,
-                   "tu_soi": tu_soi, "khac": khac})
+                   "tu_soi": tu_soi, "khac": khac, **({"khung": khung(la)} if cung == "menh" else {})})
     return ra

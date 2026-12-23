@@ -14,6 +14,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+from engine.tinh_hoa.goc_khi import vi_sao
 from engine.tu_vi.khop_la import _CHINH, IDX_TO_CHI, KHOP, TEN_VN, doc_cau, khop
 
 TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "dong_dang.json"
@@ -221,7 +222,7 @@ def _doan(loi: str) -> list[tuple[str, str]]:
 
 
 def gom(cau: list[dict], cung: str, la: dict, chi: str) -> list[dict]:
-    """[{y, phai, trich, khac}]: ý có từ hai phái trở lên cùng nói, hoặc hai phái nói trái nhau. Nhiều phái nhất đứng trước."""
+    """[{y, phai, trich, vi_sao, khac}]: ý có từ hai phái trở lên cùng nói, hoặc hai phái nói trái nhau. Nhiều phái nhất đứng trước."""
     trai = dict(Y.get(cung, []))
     theo: dict[str, dict[str, dict]] = {}
     for c in cau:
@@ -236,13 +237,16 @@ def gom(cau: list[dict], cung: str, la: dict, chi: str) -> list[dict]:
                 if not (c["nguon"][0].startswith("Nguyệt Đồ") or _hop(ca_doan, _MA_SAO.get(c["sao"]), la, chi, chac)):
                     continue
                 for n in c["nguon"]:
-                    theo.setdefault(y, {}).setdefault(_goc_phai(n), {"loi": ca_doan, "nguon": n, "atom_id": c["atom_id"]})
+                    theo.setdefault(y, {}).setdefault(_goc_phai(n), {"loi": ca_doan, "nguon": n, "atom_id": c["atom_id"], "sao": c["sao"]})
+    def goc(y: str, ben: dict) -> list[dict]:       # vì sao: một lời cho mỗi sao đã nói ra ý này (ADR-0020)
+        return [v for s in dict.fromkeys(t["sao"] for t in ben.values()) if (v := vi_sao(s, cung, y))]
+
     ra, da = [], set()
     for y in sorted(theo, key=lambda y: -len(theo[y])):      # sorted giữ thứ tự gặp khi bằng nhau
         ben_kia = theo.get(trai.get(y)) or {}
         if y in da or (len(theo[y]) < 2 and not set(ben_kia) - set(theo[y])):
             continue
         da |= {y, trai[y]} if ben_kia else {y}
-        ra.append({"y": y, "phai": list(theo[y]), "trich": [{"phai": p, **v} for p, v in theo[y].items()],
-                   "khac": {"y": trai[y], "phai": list(ben_kia), "trich": [{"phai": p, **v} for p, v in ben_kia.items()]} if ben_kia else None})
+        ra.append({"y": y, "phai": list(theo[y]), "trich": [{"phai": p, **v} for p, v in theo[y].items()], "vi_sao": goc(y, theo[y]),
+                   "khac": {"y": trai[y], "phai": list(ben_kia), "vi_sao": goc(trai[y], ben_kia), "trich": [{"phai": p, **v} for p, v in ben_kia.items()]} if ben_kia else None})
     return ra
