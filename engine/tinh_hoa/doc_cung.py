@@ -120,7 +120,7 @@ def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict], list[dict]]:
             continue
         c = {"loi": loi, "nguon": [_nguon(a, phai)], "la_loi_sach": a.get("la_loi_sach") is not False, "nhan": nhan_loi(a), "nguyen_van": goc,
              "rieng": a.get("khop_la") == "rieng", "chua_chac": a.get("khop_ghi_chu") or "", "sao": vi_star(sao) if sao else f"Cả cung {vi_palace(cung)}", "atom_id": a["atom_id"],
-             "muon": muon, "chinh": sao in _CHINH_TINH, "benh_nang": benh and cung == "tat_ach", "y_dong": a.get("y_dong") or []}
+             "muon": muon, "chinh": sao in _CHINH_TINH, "benh_nang": benh and cung == "tat_ach", "y_dong": a.get("y_dong") or [], "vi_nam": a.get("vi_nam") or ""}
         ra.append(c)
         thay.append((c, tu))
     # Sao chính trước; trong đó câu đúng cấu hình của lá, rồi câu chung, rồi câu máy chưa chắc.

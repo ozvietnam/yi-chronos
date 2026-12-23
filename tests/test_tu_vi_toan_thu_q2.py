@@ -89,6 +89,27 @@ def test_nam_sinh_va_cung_phai_dung():
     assert not co({**vao, "can": "giap"})
 
 
+def test_vi_sao_sach_nhac_toi_nam_sinh():
+    """ADR-0031: phần lớn câu "người năm X ở cung Y" giải được bằng Lộc Tồn, Kình Dương của can năm. Đo trên mọi cặp năm và cung."""
+    from engine.tu_vi.an_sao import kinh_duong, loc_ton
+    from engine.tu_vi.toan_thu_q2 import _CHE_NAM, _cau, vi_nam
+    from engine.tu_vi.viet_names import vi_can
+    dem = {True: [0, 0], False: [0, 0]}
+    for d in Y:
+        dk = {m: g for _, m, g in doc_dieu_kien(d["khi"])}
+        for can in dk.get("can", []):
+            for chi in dk.get("chi", []):
+                la = La({"can": can})
+                la.cho[loc_ton(vi_can(can))].add("loc_ton")
+                la.cho[kinh_duong(vi_can(can))].add("kinh_duong")
+                v = vi_nam(_cau(d), d["sao"], la, IDX_TO_CHI.index(chi))
+                che = bool(_CHE_NAM.search(_cau(d)))
+                assert not v or ("Kình Dương" in v or "hóa Kỵ" in v) == che, (d["ma"], v)
+                dem[che][0] += bool(v)
+                dem[che][1] += 1
+    assert dem[False][0] / dem[False][1] > 0.8 and dem[True][0] / dem[True][1] > 0.6
+
+
 def test_loi_nang_giu_nhung_de_rieng():
     assert T._nang("Mệnh yếu, nên biết năm ấy xuống suối vàng.") == "benh_nang"
     assert T._nang("Ở đất hãm thì hạ tiện dâm đãng.") == "loi_che"

@@ -56,6 +56,7 @@
             <span class="mhc-rieng">{{ cau.sao }}<template v-if="cau.rieng"> · đúng thế sao của lá này</template></span>
             <span v-if="cau.nhan" class="mhc-nhan">{{ cau.nhan }}</span>
             {{ cau.loi }}
+            <small v-if="cau.vi_nam" class="mhc-phu mhc-dong"><b>Vì sao sách nhắc tới năm sinh:</b> {{ cau.vi_nam }}. (Suy ra từ cách an sao, sách không ghi lý do.)</small>
             <small v-if="cau.benh_nang" class="mhc-phu mhc-dong">Lời sách cổ về một thế sao, không phải chẩn đoán. Có dấu hiệu trong người thì đi khám.</small>
             <small v-if="cau.chua_chac" class="mhc-phu">Máy chưa chắc câu này hợp lá: {{ cau.chua_chac }}.</small>
             <details class="mhc-nguon">

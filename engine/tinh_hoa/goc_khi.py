@@ -3,9 +3,12 @@
 CEO: "Sau tìm nguyên lý gốc." Gốc của một ý trong bài gồm hai lớp:
 - KHÍ: «Toàn Thư» quyển 1 gọi mỗi sao chính bằng một chữ (Phá Quân là "hao", Cự Môn là "ám"…). Cung là câu hỏi, khí là câu
   trả lời. Bảng `data/tu_vi/goc_khi.json` ghi từng lối dẫn, tách bậc `sach` (sách nói thẳng) với `suy` (suy ra từ khí).
+  Thêm hai lối (ADR-0031): ngũ hành của sao cho cung Tật Ách, Nam Đẩu và Bắc Đẩu cho con trai, con gái.
+- BIẾN: một sao dẫn ra hai ý trái nhau được, nếu sách nói rõ mỗi ý thuộc thế nào (sáng hay tối, đi với sao gì). Trường `dk` ghi
+  thế ấy, máy xét trên lá rồi mới hiện.
 - KHUNG: 14 sao nằm trên hai vòng cứng, nên sao ở cung Mệnh kéo theo sao ở nhiều cung khác. Tính từ phép an sao, không chép tay.
 
-Ý nào không dẫn được thì trả None, không bịa lý do.
+Ý nào không dẫn được thì trả None, không bịa lý do; sổ `khong_dan` trong cùng tệp ghi vì sao chưa dẫn được.
 """
 from __future__ import annotations
 
@@ -15,12 +18,12 @@ from pathlib import Path
 
 from engine.tu_vi.an_sao import place_14_chinh_tinh
 from engine.tu_vi.khop_la import TEN_VN
-from engine.tu_vi.viet_names import vi_palace
+from engine.tu_vi.viet_names import STAR_VI, vi_palace
 
 TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "goc_khi.json"
 # Đếm từ Mệnh theo chiều kim đồng hồ trên địa bàn.
 VONG_CUNG = ("menh", "phu_mau", "phuc_duc", "dien_trach", "quan_loc", "no_boc", "thien_di", "tat_ach", "tai_bach", "tu_tuc", "phu_the", "huynh_de")
-_MA = {v: k for k, v in TEN_VN.items()}
+_MA = {**{v: k for k, v in STAR_VI.items()}, **{v: k for k, v in TEN_VN.items()}}      # "Tả Phụ" và "Tả Phù" là một sao
 
 
 @lru_cache(maxsize=1)
@@ -35,19 +38,48 @@ def _hoa(s: str) -> str:
     return s[:1].upper() + s[1:]
 
 
-def vi_sao(sao: str, cung: str, y: str) -> dict | None:
-    """{bac, loi, nguon} cho một ý, hoặc None nếu chưa dẫn được. `sao` là tên Việt như trong câu."""
-    s = bang().get(_MA.get(sao, ""))
+def _dung_the(dk: str, ma: str, o: int, la: dict) -> bool:
+    """Lá có đúng thế ấy không. dk: "sang" / "toi" (chính sao ấy), "co:a,b" (cùng cung), "hoi:a,b" (cùng cung, tam hợp, đối cung), "khonghoi:a,b"."""
+    from engine.tu_vi.nguyet_do import _do_sang
+    vi_tri = la.get("vi_tri") or {}
+    for x in dk.split():
+        muc, _, ds = x.partition(":")
+        cach = {(vi_tri[s] - o) % 12 for s in ds.split(",") if vi_tri.get(s) is not None}
+        if muc in ("sang", "toi"):
+            dung = _do_sang(ma, o) == muc
+        elif muc == "co":
+            dung = 0 in cach
+        elif muc in ("hoi", "khonghoi"):
+            dung = bool(cach & {0, 4, 6, 8}) == (muc == "hoi")
+        else:
+            raise ValueError(f"điều kiện lạ: {x}")
+        if not dung:
+            return False
+    return True
+
+
+def vi_sao(sao: str, cung: str, y: str, la: dict | None = None, o: int | None = None) -> dict | None:
+    """{bac, loi, nguon} cho một ý, hoặc None nếu chưa dẫn được. `sao` là tên Việt như trong câu; `la`, `o` để xét lời có điều kiện."""
+    ma = _MA.get(sao, "")
+    s = bang().get(ma)
     d = next((d for d in s["dan"] if d["cung"] == cung and d["y"] == y), None) if s else None
-    if not d:
+    if not d or (d.get("dk") and la is not None and o is not None and not _dung_the(d["dk"], ma, o, la)):
         return None
     ly = _hoa(d["ly"]) + "." if d.get("ly") else ""
+    nguon = f"Tử Vi Đẩu Số Toàn Thư quyển 1, trang {d.get('trang') or s['trang']}"
     if d["bac"] == "sach":
         loi = f"Sách gốc nói thẳng về {sao}: “{d['loi'].rstrip('.')}”. {ly}"
+    elif d.get("theo") == "hanh":
+        loi, nguon = f"Sách gốc xếp {sao} vào hành {s['hanh']}. {ly}", "Tử Vi Đẩu Số Toàn Thư quyển 2, trang in 77"
+    elif d.get("theo") == "dau":
+        loi, nguon = f"Sách gốc xếp {sao} vào chòm {s['dau']} Đẩu, và có câu: {d['ly']}.", "Tử Vi Đẩu Số Toàn Thư quyển 1, trang 21; quyển 2, trang in 77"
+    elif s.get("phu"):
+        loi = f"Sách gốc nói về {sao}: “{s['loi']}”, tức là {s['nghia']}. {ly}"
     else:
         loi = f"Sách gốc gọi {sao} bằng chữ “{s['khi']}” ({s['nghia']}). {ly}"
-    trang = d.get("trang") or s["trang"]
-    return {"bac": d["bac"], "loi": loi.strip(), "nguon": f"Tử Vi Đẩu Số Toàn Thư quyển 1, trang {trang}"}
+    if d.get("khi"):
+        loi = f"{loi.strip()} Câu này nói về lúc {d['khi'].removeprefix('khi ')}."
+    return {"bac": d["bac"], "loi": loi.strip(), "nguon": nguon}
 
 
 @lru_cache(maxsize=1)

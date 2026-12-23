@@ -1,4 +1,4 @@
-"""ADR-0020: phần "vì sao" dẫn từ khí của sao và khung cứng của 14 sao. Không cần wiki.sqlite3."""
+"""ADR-0020, ADR-0031: phần "vì sao" dẫn từ khí của sao và khung cứng của 14 sao. Không cần wiki.sqlite3."""
 from __future__ import annotations
 
 import json
@@ -7,24 +7,28 @@ import re
 import pytest
 
 from engine.tinh_hoa.dong_dang import Y, gom
-from engine.tinh_hoa.goc_khi import TEP, VONG_CUNG, _lech, bang, bang_ten, khung, vi_sao
+from engine.tinh_hoa.goc_khi import TEP, VONG_CUNG, _dung_the, _lech, bang, bang_ten, khung, vi_sao
 from engine.tu_vi.khop_la import TEN_VN
 
 LA = {"vi_tri": {"thien_tuong": 5, "loc_ton": 5, "pha_quan": 11, "vu_khuc": 11}, "menh": 5, "gioi": "M"}
 
 
 def test_bang_dung_khuon():
-    assert {TEN_VN[s] for s in bang()} == set(bang_ten())          # đủ 14 sao, không thừa
+    assert {TEN_VN[s] for s, v in bang().items() if not v.get("phu")} == set(bang_ten()) and len(bang_ten()) == 14
+    assert sum(1 for v in bang().values() if v.get("phu")) == 18
     y_co = {(c, y) for c, ds in Y.items() for y, _ in ds}
     trai = {(c, y): t for c, ds in Y.items() for y, t in ds if t}
     for s, v in bang().items():
-        assert v["khi"] and v["nghia"] and v["loi"] and 23 <= v["trang"] <= 36, s
+        assert v["khi"] and v["nghia"] and v["loi"] and 21 <= v["trang"] <= 44, s
         co = [(d["cung"], d["y"]) for d in v["dan"]]
         assert len(set(co)) == len(co), s
         for d in v["dan"]:
             assert (d["cung"], d["y"]) in y_co, (s, d)
-            assert (d["cung"], trai.get((d["cung"], d["y"]))) not in co, (s, d)      # một khí không dẫn ra hai điều trái nhau
-            assert ("loi" in d and 23 <= d["trang"] <= 36) if d["bac"] == "sach" else (d["bac"] == "suy" and d["ly"] and "loi" not in d), (s, d)
+            nguoc = next((e for e in v["dan"] if (e["cung"], e["y"]) == (d["cung"], trai.get((d["cung"], d["y"])))), None)
+            assert not nguoc or (d.get("dk") and nguoc.get("dk") and d["dk"] != nguoc["dk"]), (s, d)      # hai điều trái nhau: phải nói rõ mỗi điều thuộc thế nào
+            assert bool(d.get("khi")) == bool(d.get("dk")), (s, d)
+            assert ("loi" in d and 21 <= d["trang"] <= 44) if d["bac"] == "sach" else (d["bac"] == "suy" and d["ly"] and "loi" not in d), (s, d)
+            assert d.get("theo") in (None, "hanh", "dau") and (not d.get("theo") or v.get(d["theo"])), (s, d)
             assert not re.search(r"(?<!\w)(?:sẽ|chắc chắn|nhất định)(?!\w)", d.get("ly", "")), (s, d)       # lời của mình không đoán chắc
 
 
@@ -37,11 +41,42 @@ def test_noi_ro_dau_la_loi_sach_dau_la_suy_ra():
 
 @pytest.mark.parametrize("sao, cung, y", [
     ("Thái Dương", "phu_the", "nên cưới muộn, hoặc duyên đến muộn"),       # nhiều sách nói, nhưng chưa dẫn được
-    ("Lộc Tồn", "menh", "sống lâu"),                                       # ngoài 14 sao chính
+    ("Sao Không Có", "menh", "sống lâu"),
     ("Cả cung Mệnh", "menh", "sống lâu"),
 ])
 def test_khong_dan_duoc_thi_im(sao, cung, y):
     assert vi_sao(sao, cung, y) is None
+
+
+def test_moi_y_deu_co_loi_dan_hoac_co_trong_so():
+    """Kế hoạch đợt 5: ý nào cũng phải có lời dẫn, hoặc ghi rõ đã đọc mà chưa dẫn được."""
+    so = json.loads(TEP.read_text(encoding="utf-8"))["khong_dan"]
+    dan = {(s, d["cung"], d["y"]) for s, v in bang().items() for d in v["dan"]}
+    ghi = {(x["sao"], x["cung"], x["y"]) for x in so["so"]}
+    assert not dan & ghi and len(ghi) == len(so["so"]) and {x["vi"] for x in so["so"]} == set(so["vi"])
+    co = {(c, y) for _, c, y in dan | ghi} | {tuple(x) for x in so["y_it_sach"]["y"]}
+    assert co == {(c, y) for c, ds in Y.items() for y, _ in ds}
+
+
+def test_loi_co_dieu_kien_chi_hien_khi_la_dung_the():
+    y = "có nhà đất, được thừa hưởng hoặc tự mua"
+    yen, du = {"vi_tri": {"thai_duong": 3}}, {"vi_tri": {"thai_duong": 3, "kinh_duong": 7}}
+    assert vi_sao("Thái Dương", "dien_trach", y, yen, 3) and vi_sao("Thái Dương", "dien_trach", y, du, 3) is None
+    a = "có chức quyền, được trọng"
+    assert "lúc Thái Dương sáng" in vi_sao("Thái Dương", "quan_loc", a, yen, 3)["loi"]
+    assert vi_sao("Thái Dương", "quan_loc", a, {"vi_tri": {"thai_duong": 0}}, 0) is None       # ở Tý mặt trời tối
+    for s, v in bang().items():
+        for d in v["dan"]:
+            if d.get("dk"):
+                _dung_the(d["dk"], s, 0, yen)       # điều kiện lạ thì báo lỗi, không im lặng
+
+
+def test_sao_phu_ngu_hanh_va_nam_bac_dau():
+    a, b = (vi_sao(t, "thien_di", "ra ngoài có người giúp") for t in ("Tả Phụ", "Tả Phù"))
+    assert a and b and a["loi"].replace("Tả Phụ", "Tả Phù") == b["loi"]
+    ds = {d["theo"]: vi_sao(TEN_VN[s], d["cung"], d["y"]) for s, v in bang().items() for d in v["dan"] if d.get("theo")}
+    assert "vào hành" in ds["hanh"]["loi"] and "Đẩu" in ds["dau"]["loi"] and all("trang" in x["nguon"] for x in ds.values())
+    assert all("bằng chữ" not in vi_sao(TEN_VN.get(s, "Thiên Mã"), d["cung"], d["y"])["loi"] for s, v in bang().items() if v.get("phu") for d in v["dan"])
 
 
 def test_khung_tinh_tu_phep_an_sao():
