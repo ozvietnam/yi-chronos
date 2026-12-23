@@ -12,6 +12,7 @@ from engine.tu_vi.viet_names import vi_palace, vi_star
 
 TEN_NGAN = {
     "toan_thu_han": "Toàn Thư (dịch từ chữ Hán)",
+    "tan_bien": "Tân Biên",
     "trung_chau": "Trung Châu", "tran_doan": "Trần Đoàn (Vũ Tài Lục)", "tran_doan_zh": "Toàn Thư (bản phiên âm, chưa soát chữ Hán)",
     "thien_luong": "Thiên Lương", "ham_so": "Hàm Số", "tu_vi_bon_ba": "Bôn Ba", "tu_vi_huy_tuan": "Huy Tuấn",
     "nguyet_do_so_menh": "Nguyệt Đồ",

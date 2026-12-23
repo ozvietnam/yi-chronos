@@ -20,11 +20,13 @@ TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "toan_thu_q2.json
 PHAI = "toan_thu_han"
 CORPUS = "tu-vi-toan-thu-han"
 _SONG_CHET = re.compile(r"suối vàng|Nam Kha|cõi âm|mất mạng|mạng phải dứt|chết dữ|không được chết lành|thọ (?:lại )?(?:chẳng|không) dài|tìm đường chết", re.I)
-_CHE = re.compile(r"(?<!\w)(?:dâm|đĩ|kỹ|gái hát|con hát|con đòi|con hầu|hầu gái|hầu thiếp|vợ lẽ|thị nữ|tỳ thiếp|hạ tiện|hèn|hèn hạ|lang dạ chó|trộm cắp|liêm sỉ"
+# Lời hạn nói tới tang tóc, tù tội, tan nhà: chỉ xét ở phần hạn, vì ở phần Mệnh các chữ này tả tính của sao.
+_HAN_NANG = re.compile(r"chịu tang|tang tóc|máu mủ|hình thương|người mất|hình vợ|hại lục thân|tội đồ|giam cầm|nhà tan|đổ nhà|ách nạn|bệnh ách", re.I)
+_CHE = re.compile(r"(?<!\w)(?:dâm|đĩ|kỹ nữ|(?<!suy )(?<!xét )(?<!cho )kỹ|gái hát|con hát|con đòi|con hầu|hầu gái|hầu thiếp|vợ lẽ|thị nữ|tỳ thiếp|hạ tiện|hèn|hèn hạ|lang dạ chó|trộm cắp|liêm sỉ"
                   r"|lòng độc|hiểm ác|gian trá|không đoan chính)(?!\w)", re.I)
 # Chữ riêng của cuốn này, đổi thành lời thường trước khi qua bảng chung của `loi_de`.
 _DOI = [(re.compile(rf"(?<!\w)(?:{a})(?!\w)"), b) for a, b in (
-    (r"cách tài quan văn võ", "thế hợp cho công danh, văn hay võ đều được"), (r"cách tài quan", "thế hợp cho tiền bạc và công danh"), (r"cách tài", "thế hợp cho tiền bạc"),
+    (r"cát xương", "tốt đẹp"), (r"cách tài quan văn võ", "thế hợp cho công danh, văn hay võ đều được"), (r"cách tài quan", "thế hợp cho tiền bạc và công danh"), (r"cách tài", "thế hợp cho tiền bạc"),
     (r"quý cách|cách quý", "thế được người trọng"), (r"cách hợp lộc", "thế hợp cho tiền bạc"), (r"cục hạng dưới", "thế kém"), (r"cục hạng giữa", "thế trung bình"),
     (r"(?:cục|cách) hạng trên", "thế tốt nhất"), (r"(?:đất|cung) hãm", "chỗ tối"), (r"đắc địa", "là chỗ sáng"),
     (r"vào miếu", "ở chỗ sáng"), (r"(?:đất|cung) (?:miếu|vượng)", "chỗ sáng"), (r"ác tinh", "sao dữ"), (r"tam hợp thủ chiếu", "chiếu tới"), (r"thủ, chiếu", "đứng đó hoặc chiếu tới"), (r"[Mm]iếu, vượng", "ở chỗ sáng"),
@@ -52,8 +54,8 @@ def _cau(d: dict) -> str:
     return chu
 
 
-def _nang(chu: str) -> str:
-    return "benh_nang" if co_benh_nang(chu) or _SONG_CHET.search(chu) else "loi_che" if _CHE.search(chu) else ""
+def _nang(chu: str, loai: str = "") -> str:
+    return "benh_nang" if co_benh_nang(chu) or _SONG_CHET.search(chu) or (loai == "han" and _HAN_NANG.search(chu)) else "loi_che" if _CHE.search(chu) else ""
 
 
 def _doc(chu: str) -> str:
@@ -68,7 +70,7 @@ def _y(loai: str, sao: str, la: La, i: int) -> list[dict]:
     dung = [d for d in _bang().get((loai, sao), []) if la.dung(d["dk"], i) is not None]
     ra = []
     for muc in ("", "loi_che", "benh_nang"):
-        ds = [d for d in dung if _nang(_cau(d)) == muc]
+        ds = [d for d in dung if _nang(_cau(d), loai) == muc]
         if not ds:
             continue
         goc = " ".join(dict.fromkeys(_cau(d) for d in ds))

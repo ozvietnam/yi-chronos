@@ -1098,6 +1098,7 @@ def van_han_luan(person: dict, tang: str, *, want_llm: bool = True, **kw) -> dic
     block = khối tất định (luôn có). luan = narrative LLM biên-tập-từ-nguồn (nếu want_llm
     + đủ nguồn + provider sẵn). Thiếu nguồn → luan="" + reason, KHÔNG bịa.
     """
+    from engine.tu_vi import loi_han
     from engine.tu_vi.from_birth import cast_la_so_from_birth
     birth = person["birth_datetime_local"]
     gender = person.get("gender") or "nam"
@@ -1108,6 +1109,8 @@ def van_han_luan(person: dict, tang: str, *, want_llm: bool = True, **kw) -> dic
         return {"available": False}
     # LỒNG TẦNG đầy đủ (nền bẩm sinh → Đại Vận → Lưu Niên bao trùm → phi tinh chồng tầng).
     _wire_layers(la_so, birth, blk, tang, kw)
+    if tang in loi_han.TANG:                         # lời sách riêng cho sao gặp trong hạn (ADR-0030)
+        blk.update(loi_han.cho_khoi(la_so, gender, birth, BRANCHES_TVI.index(blk["vi_tri"]), tang))
     src = block_to_source_text(blk)
     out = {"available": True, "block": blk, "source_text": src, "luan": "", "grounded": not blk["chua_co_nguon"]}
     if not want_llm or blk["chua_co_nguon"]:
@@ -1190,6 +1193,8 @@ def _nguon_gon(blk: dict, la: dict, la_so: dict) -> str:
     o = cho[blk["cung_the"]]
     if y := [*bien_tap.chu_cua_sao(blk["sao"], ma_cung.get(blk["cung_the"])), *_y_sao(blk.get("sao_nguon"), la, blk["cung_the"], o)]:
         dong += [f"\nÝ sách về các sao ở cung {blk['cung_the']}:", *y]
+    if loi := blk.get("loi_sach"):
+        dong += ["\nLời sách riêng cho các sao gặp trong hạn này (chỉ giải nghĩa, không khẳng định là sẽ xảy ra):", *(f"- {x['sao']}: {x['loi']} ({x['nguon']})" for x in loi)]
     if luat := _luat_hop(blk, la, o):
         dong += ["\nÝ sách khi vận đi qua cung này:", *luat]
     if hc := blk.get("hoi_chieu"):

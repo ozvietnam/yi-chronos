@@ -31,6 +31,7 @@ SCHOOL_MAP = {
 
 SCHOOL_NAMES = {
     "toan_thu_han":  "Toàn Thư (dịch từ chữ Hán)",
+    "tan_bien":      "Tân Biên (Vân Đằng Thái Thứ Lang)",
     "trung_chau":    "Trung Châu (Vương Đình Chi)",
     "tran_doan":     "Trần Đoàn (Toàn Thư — Vũ Tài Lục)",
     "tran_doan_zh":  "Trần Đoàn (TVDSTT bản dịch Trung — Q1 Phú + Q3)",
@@ -42,8 +43,8 @@ SCHOOL_NAMES = {
 }
 # Phái lấy theo thẻ sao × cung trong kho. Nguyệt Đồ thì không: thẻ của bộ này hỏng (gắn "Địa Không - Địa Kiếp" thành một
 # sao…), nên đi đường riêng bằng bảng điều kiện ở `nguyet_do.py` (ADR-0019).
-# Toàn Thư dịch từ chữ Hán cũng đi bằng bảng điều kiện (`toan_thu_q2.py`, ADR-0029).
-PHAI_THEO_THE = [p for p in SCHOOL_NAMES if p not in ("nguyet_do_so_menh", "toan_thu_han")]
+# Toàn Thư dịch từ chữ Hán cũng đi bằng bảng điều kiện (`toan_thu_q2.py`, ADR-0029); Tân Biên cũng vậy (`tan_bien.py`, ADR-0030).
+PHAI_THEO_THE = [p for p in SCHOOL_NAMES if p not in ("nguyet_do_so_menh", "toan_thu_han", "tan_bien")]
 
 
 # Bản in điện tử của Vũ Tài Lục gõ "nhân cung" ở phần thân; bản chữ Hán cùng sách in 闲宫 (nhàn cung), xem

@@ -392,6 +392,23 @@ async function toggle() {
           <div v-if="luan" class="vh-luan">{{ luan }}</div>
         </div>
 
+        <!-- Lời sách nói riêng cho sao gặp trong hạn (mười năm, một năm) -->
+        <div v-if="(block.loi_sach || []).length" class="vh-sao vh-loisach">
+          <h6 class="vh-sub">Sách nói về các sao gặp trong hạn này</h6>
+          <div v-for="(s, i) in block.loi_sach" :key="i" class="vh-sao-item">
+            <p><b>{{ s.sao }}:</b> {{ s.loi }}</p><span class="vh-src">📖 {{ s.nguon }}</span>
+          </div>
+        </div>
+        <details v-if="(block.loi_sach_nang || []).length" class="vh-sources">
+          <summary>{{ block.loi_sach_nang.length }} lời xưa nói nặng về hạn này, để riêng</summary>
+          <div class="vh-sources-body">
+            <p>Lời sách cổ về một thế sao, không phải điều sẽ xảy ra.</p>
+            <div v-for="(s, i) in block.loi_sach_nang" :key="i" class="vh-sao-item">
+              <p><b>{{ s.sao }}:</b> {{ s.loi }}</p><span class="vh-src">📖 {{ s.nguon }}</span>
+            </div>
+          </div>
+        </details>
+
         <!-- 📚 Chi tiết & dẫn sách — ẩn mặc định (Anh: giao diện tập trung luận giải) -->
         <details class="vh-sources">
           <summary>📚 Chi tiết &amp; dẫn sách (cung theo vận · tam phương tứ chính · sao · nguyên tắc)</summary>

@@ -115,6 +115,10 @@ Các cuốn còn lại để tra, chưa tách. «Tường Tế» bản hiện c�
 
 *Xong khi:* mỗi cuốn đi trọn đường: tách ý, ghim nguồn, soát, vào bảng "các sách gặp nhau", tới được bài luận.
 
+**Kết quả 23/12 (ADR-0030):** sáu bảng mới, 2.165 dòng chép tay có số trang: Toàn Thư quyển 3 trọn, Tân Biên phần 2, Hàm Số phần hạn (là gốc của cuốn "Cách xem
+vận hạn"), bốn mươi Hóa diệu của Trung Châu quyển 1. Quyển 4 Toàn Thư là mẫu thơ điền chỗ trống nên không đưa; hai cuốn Chiến Nguyễn để tra vì máy chưa có phép phi
+hóa. Còn nợ: phần thân của Trung Châu quyển 1.
+
 ### Đợt 5. Nguyên lý gốc và dọn mã
 
 - Đọc 56 ý chưa có lời vì sao, từ cung Phu Thê; gốc của Tứ Hóa; "người năm X ở cung Y" nói theo Lộc Tồn, Kình Dương của can năm.

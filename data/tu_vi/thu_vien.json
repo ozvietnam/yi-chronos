@@ -44,8 +44,10 @@
    "trang_hong": 108,
    "phan_cua_bo": [],
    "ban_chep": [],
-   "bo_y": [],
-   "ghi_chu": "Tệp gốc đặt tên là \"Tam Hợp Phái quyển 1\". Bản quét xấu."
+   "bo_y": [
+    "tam-hop-phai-quyen-1"
+   ],
+   "ghi_chu": "Tệp gốc đặt tên là \"Tam Hợp Phái quyển 1\". Bản quét xấu. Phụ lục bốn mươi Hóa diệu (trang tệp 730–852) đã chép tay thành bảng; hai mục máy đọc hỏng để trống."
   },
   {
    "ma": "trung-chau-phai-tu-vi-dau-so-tham-tao-giang-nghia",
@@ -154,7 +156,7 @@
    "bo_y": [
     "tu-vi-ham-so"
    ],
-   "ghi_chu": ""
+   "ghi_chu": "Các mục \"Ở hạn\" đã chép tay thành bảng cho phần vận hạn."
   },
   {
    "ma": "tu-vi-tong-hop",
@@ -264,7 +266,9 @@
    "ban_chep": [
     "tu-vi-dau-so-tan-bienphan2-gg"
    ],
-   "bo_y": [],
+   "bo_y": [
+    "tu-vi-dau-so-tan-bien"
+   ],
    "ghi_chu": "Luận đoán 12 cung."
   },
   {
@@ -410,7 +414,7 @@
    "phan_cua_bo": [],
    "ban_chep": [],
    "bo_y": [],
-   "ghi_chu": ""
+   "ghi_chu": "Để tra: sách dạy lối cung này hóa sang cung kia (phi hóa) của phái Khâm Thiên, máy chưa tính phép ấy nên chưa đưa vào bài."
   },
   {
    "ma": "tu-hoa-thuc-chien-so-cap-chien-nguyen",
@@ -425,7 +429,7 @@
     "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg"
    ],
    "bo_y": [],
-   "ghi_chu": ""
+   "ghi_chu": "Để tra: sách dạy lối cung này hóa sang cung kia (phi hóa) của phái Khâm Thiên, máy chưa tính phép ấy nên chưa đưa vào bài."
   },
   {
    "ma": "tu-vi-dau-so-quyen-thuong-menh-ly",
@@ -745,7 +749,7 @@
     "cach-xem-han-hang-nam"
    ],
    "bo_y": [],
-   "ghi_chu": "Bản chép là một phần của cuốn này."
+   "ghi_chu": "Bản chép là một phần của cuốn này. Chương \"khi vào các hạn\" chép lại «Tử Vi Hàm Số» nên không tính là nguồn riêng."
   },
   {
    "ma": "tap-chi-khhb-truoc-1975",

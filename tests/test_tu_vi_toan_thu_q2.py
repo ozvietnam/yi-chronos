@@ -93,6 +93,7 @@ def test_loi_nang_giu_nhung_de_rieng():
     assert T._nang("Mệnh yếu, nên biết năm ấy xuống suối vàng.") == "benh_nang"
     assert T._nang("Ở đất hãm thì hạ tiện dâm đãng.") == "loi_che"
     assert T._nang("Tính ôn hòa, thông minh.") == ""
+    assert T._nang("Kình Dương thủ hạn hãy suy xét kỹ.") == T._nang("Phá Quân vào hạn cần suy cho kỹ.") == ""      # không phải "kỹ" của kỹ nữ
     nang = [d for d in Y if T._nang(T._cau(d))]
     assert 20 < len(nang) < 200      # có giữ, và không phải tất cả
 
@@ -111,16 +112,17 @@ def test_van_chi_lay_sao_o_cung_van(nhieu_la):
 def test_vao_muoi_hai_cung_va_van(nhieu_la):
     """Đường khách đi thật: lời Toàn Thư tới ô của sao, lời nặng nằm ở mục riêng chứ không mất."""
     from engine.atomization import output_filler_v2 as O
+    from engine.tu_vi.loi_han import cac_loi
     _, vao = nhieu_la[0]
     ds = T.y_menh(La(vao))
     o = {"cross_views": {s: {"schools": {}, "schools_present": [], "total_atoms": 0} for s, _ in ds}, "phu_tinh_views": {}}
-    ra = O._them_toan_thu({"menh": o}, vao)
-    assert [y["atom_id"] for _, y in ra] == [y["atom_id"] for _, y in ds]
+    ra = O._them_sach_bang({"menh": o}, vao)
+    assert [y["atom_id"] for _, y in ra["menh"]] == [y["atom_id"] for _, y in ds]
     vao_o = [y for cv in o["cross_views"].values() for y in cv["schools"].get(T.PHAI, [])]
     assert len(vao_o) == sum(1 for _, y in ds if not y["vi_rieng"])
     van, i = {}, vao["fn_to_chi"]["quan_loc"]
-    nang = O._van_theo_toan_thu(van, vao, i)
-    tat = T.y_han(La(vao), IDX_TO_CHI.index(i))
+    nang = O._van_theo_sach(van, vao, i)
+    tat = cac_loi(La(vao), IDX_TO_CHI.index(i))
     assert len(nang) + sum(cv["total_atoms"] for cv in van.values()) == len(tat)
 
 
