@@ -22,13 +22,17 @@ def _safe_cast_la_so(candidate: dict) -> dict | None:
             and year.get("branch") and candidate.get("chi")):
         return None
     from engine.tu_vi.an_sao import cast_la_so
+    from engine.tu_vi.from_birth import nam_can_chi_am_lich
+    # Tử Vi lấy can-chi theo NĂM ÂM LỊCH; trụ năm của Bát Tự đổi ở Lập Xuân nên chỉ là đường lùi khi thiếu năm âm.
+    stem, branch = (nam_can_chi_am_lich(int(lunar["year"])) if lunar.get("year")
+                    else (year["stem"], year["branch"]))
     try:
         la_so = cast_la_so(
             lunar_month=int(lunar["month"]),
             lunar_day=int(lunar["day"]),
             hour_branch=candidate["chi"],
-            year_stem=year["stem"],
-            year_branch=year["branch"],
+            year_stem=stem,
+            year_branch=branch,
             gender=candidate.get("gender") or "nam",
         )
     except (ValueError, KeyError):

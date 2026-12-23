@@ -4,6 +4,7 @@
 from engine.tu_vi.from_birth import cast_la_so_from_birth
 from engine.tu_vi import van_han as vh
 from engine.tu_vi.an_sao import BRANCHES_TVI
+from engine.tu_vi.dau_quan import compute_dau_quan
 
 
 def _founder():
@@ -37,9 +38,10 @@ def test_luu_nien_luu_nguyet_tuan_deterministic():
     assert n["year_can_chi"] == "Bính Ngọ" and n["vi_tri"] == "Ngọ"   # 2026 = Bính Ngọ
     g = vh.luu_nguyet_block(r, 2026, 9)             # NHẬP DƯƠNG → đổi âm
     assert g["tang"] == "luu_nguyet" and g["month"] == 9
-    # lưu nguyệt Mệnh khởi Đẩu Quân lưu niên (chi năm ÂM) + thuận (tháng ÂM -1)
+    # cung tháng khởi ở Đẩu Quân lưu niên («Toàn Thư» q2 tr. in 72): chi năm ÂM, nghịch tháng sinh, thuận giờ sinh
     ly, lmonth, _, _, y_chi = vh._solar_month_to_lunar(2026, 9)
-    expect = BRANCHES_TVI[(BRANCHES_TVI.index(y_chi) + (lmonth - 1)) % 12]
+    gieng = compute_dau_quan(y_chi, r["lunar_month"], r["hour_branch"])["dau_quan_branch_index"]
+    expect = BRANCHES_TVI[(gieng + lmonth - 1) % 12]
     assert g["vi_tri"] == expect and g["am_lich"]["thang"] == lmonth
     t = vh.tuan_block(r, 2026, 9, 3)
     assert t["tuan"] == 3 and "Hạ tuần" in t["tuan_label"]

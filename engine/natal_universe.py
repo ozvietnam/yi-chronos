@@ -78,7 +78,9 @@ def build_natal(
     # An sao TẤT ĐỊNH — chuỗi hàm thuần của thời điểm sinh (engine canonical):
     # giờ → cung Mệnh → Cục → vị trí Tử Vi → 14 chính tinh (phép dịch cố định).
     hour_index = an_sao.hour_index_from_branch(lun.hour_chi)
-    menh_idx = an_sao.cung_menh_index(lun.lunar_month, hour_index)
+    from engine.tu_vi.from_birth import thang_an_sao
+    menh_idx = an_sao.cung_menh_index(
+        thang_an_sao(lun.lunar_month, lun.lunar_day, lun.is_leap_month), hour_index)
     menh = CHI[menh_idx]
     year_stem = lun.year_can_chi.split()[0]
     cuc = an_sao.cuc_so(year_stem, menh)

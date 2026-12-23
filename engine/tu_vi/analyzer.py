@@ -180,8 +180,9 @@ def _cast_chart(birth: str, gender: str, timezone: str = "Asia/Ho_Chi_Minh") -> 
         hour=local_dt.hour, minute=local_dt.minute,
     )
     lunar = solar_to_lunar(solar)
-    lunar_month = lunar.lunar_month
+    from .from_birth import ghi_thang_nhuan, nam_can_chi_am_lich, thang_an_sao
     lunar_day = lunar.lunar_day
+    lunar_month = thang_an_sao(lunar.lunar_month, lunar_day, lunar.is_leap_month)
     hour = local_dt.hour
     # Map hour → branch (Tý=23-1, Sửu=1-3, …, Hợi=21-23)
     if hour == 23:
@@ -190,17 +191,16 @@ def _cast_chart(birth: str, gender: str, timezone: str = "Asia/Ho_Chi_Minh") -> 
         hour_idx = ((hour + 1) // 2) % 12
     hour_branch = BRANCHES[hour_idx]
     # Can-chi NĂM theo ÂM LỊCH (mùng 1 Tết) — không dùng chronos.ganzhi.year (Lập Xuân/Bát Tự)
-    from .from_birth import nam_can_chi_am_lich
     year_stem, year_branch = nam_can_chi_am_lich(lunar.lunar_year)
 
-    return cast_la_so(
+    return ghi_thang_nhuan(cast_la_so(
         lunar_month=lunar_month,
         lunar_day=lunar_day,
         hour_branch=hour_branch,
         year_stem=year_stem,
         year_branch=year_branch,
         gender=gender,
-    )
+    ), lunar.lunar_month, lunar.is_leap_month)
 
 
 def _chart_full_dump(person: Person, ls: dict) -> str:
@@ -239,7 +239,7 @@ def _chart_full_dump(person: Person, ls: dict) -> str:
         + (" (Mệnh-Thân ĐỒNG CUNG)" if ls['menh_branch'] == ls['than_branch'] else ""),
         f"║ Cục: {ls.get('cuc_name', '?')} ({ls.get('cuc', '?')})",
         f"║ Mệnh chủ: {ls.get('menh_chu', '?')}   |  Thân chủ: {ls.get('than_chu', '?')}",
-        f"║ Đẩu Quân: {ls.get('dau_quan_branch', '?')} (an niên-đẩu, chủ duyên)",
+        f"║ Đẩu Quân: {ls.get('dau_quan_branch', '?')} (nguyệt tướng: cung khởi tháng Giêng của năm sinh)",
         f"║ Tứ Hóa năm sinh: Lộc→{hoa.get('Lộc','?')} · Quyền→{hoa.get('Quyền','?')} · Khoa→{hoa.get('Khoa','?')} · Kỵ→{hoa.get('Kỵ','?')}",
         f"╚══════════════════════════════════════════════════════════════╝",
         "",
@@ -1423,7 +1423,7 @@ TASK: Viết phê mệnh SÂU — **BATCH {batch_name}** (5 sections)
         ctx_parts.append(f"\n━━━ ⚠️ NHẮC LẠI QUAN TRỌNG ━━━")
         ctx_parts.append(f"  • Mệnh chủ (sao chủ mệnh đời) = **{self.la_so.get('menh_chu', '?')}** — KHÔNG phải sao gì khác.")
         ctx_parts.append(f"  • Thân chủ (sao chủ hành động) = **{self.la_so.get('than_chu', '?')}**")
-        ctx_parts.append(f"  • Đẩu Quân (sao chủ duyên phận) tại cung = **{self.la_so.get('dau_quan_branch', '?')}**")
+        ctx_parts.append(f"  • Đẩu Quân (nguyệt tướng, mốc khởi tháng Giêng khi xem vận tháng) tại cung = **{self.la_so.get('dau_quan_branch', '?')}**")
         ctx_parts.append(f"  ⚠️ Tham khảo Phú Thái Vi Q.2 chuẩn TQ — KHÔNG dùng bảng Mệnh chủ VN (bị sai).")
 
         # 🔑 TRUNG CHÂU PARADIGM Q2 (2026-06-08) — sau 32 vòng thâm nhuần

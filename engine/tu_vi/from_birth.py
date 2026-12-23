@@ -48,6 +48,29 @@ def _nam_can_chi(lunar_year: int) -> tuple[str, str]:
 nam_can_chi_am_lich = _nam_can_chi
 
 
+def thang_an_sao(thang: int, ngay: int, nhuan: bool) -> int:
+    """Tháng âm dùng để AN SAO. Sinh tháng nhuận thì sách buộc phải quy về một tháng thường.
+
+    Các sách trong kho nói hai cách, và gặp nhau ở nửa sau tháng nhuận:
+      · «Toàn Thư» quyển 2 (tr. in 65): 閏正月生者要在二月內起安身命 → cả tháng nhuận tính sang tháng sau.
+      · Đa số sách Việt và Đài Loan: mồng 1–15 tính tháng chính, từ 16 tính sang tháng sau
+        («Tử Vi Đẩu Số quyển thượng — Mệnh lý» tr. 156, «Kinh nghiệm» thượng tr. 10, «Chỉ Nam» tr. 6…).
+    Ở đây theo cách đa số. Trước 2026-12-23 engine bỏ qua cờ nhuận, luôn lấy tháng chính: nửa sau tháng
+    nhuận sai theo MỌI sách (396/28.124 ngày sinh 1950–2026, 1,41%) — lệch một cung Mệnh, trôi cả lá.
+
+    MỌI chỗ lập lá số Tử Vi phải lấy tháng qua hàm này (test quét mã: tests/test_tu_vi_phep_an_quyen_2.py).
+    """
+    return thang % 12 + 1 if nhuan and ngay > 15 else thang
+
+
+def ghi_thang_nhuan(la_so: dict, thang: int, nhuan: bool) -> dict:
+    """Lá số sinh tháng nhuận mang thêm khoá `thang_nhuan` để màn hình ghi đúng ngày sinh thật
+    (`lunar_month` là tháng dùng an sao). Sinh tháng thường: không thêm khoá nào."""
+    if nhuan:
+        la_so["thang_nhuan"] = {"thang": thang, "an_theo": la_so["lunar_month"]}
+    return la_so
+
+
 def nam_am_lich(thoi_diem_local: str) -> int:
     """Năm ÂM LỊCH của một thời điểm dương lịch (đổi năm vào mùng 1 Tết).
     Cùng quy ước với lá số: từ 23h tính sang ngày âm kế tiếp (早子時)."""
@@ -98,8 +121,8 @@ def cast_la_so_from_birth(*, birth_datetime_local: str,
                           hour=local_dt.hour, minute=local_dt.minute)
     lunar = solar_to_lunar(solar)                            # xử lý 早子時 (#13)
     year_stem, year_branch = _nam_can_chi(lunar.lunar_year)  # Tử Vi: can-chi NĂM ÂM LỊCH (mùng 1 Tết)
-    return cast_la_so(
-        lunar_month=lunar.lunar_month,
+    la_so = cast_la_so(
+        lunar_month=thang_an_sao(lunar.lunar_month, lunar.lunar_day, lunar.is_leap_month),
         lunar_day=lunar.lunar_day,
         hour_branch=hour_branch_from_hour(local_dt.hour),
         year_stem=year_stem,
@@ -107,6 +130,7 @@ def cast_la_so_from_birth(*, birth_datetime_local: str,
         gender=gender,
         tu_hoa_phai=tu_hoa_phai,
     )
+    return ghi_thang_nhuan(la_so, lunar.lunar_month, lunar.is_leap_month)
 
 
 def cast_chieu_dom_from_birth(*, birth_datetime_local: str,
@@ -130,7 +154,7 @@ def cast_chieu_dom_from_birth(*, birth_datetime_local: str,
     return cast_chieu_dom_kinh(
         year_stem=year_stem,
         year_branch=year_branch,
-        lunar_month=lunar.lunar_month,
+        lunar_month=thang_an_sao(lunar.lunar_month, lunar.lunar_day, lunar.is_leap_month),
         hour_branch=hour_branch_from_hour(local_dt.hour),
         gender=gender,
     )

@@ -82,13 +82,16 @@ trong quyển 1, đếm hết 518.400 lá: **sáu cách không lá nào có**
 (bảng ở [ADR-0015](../decisions/0015-tu-vi-cach-cuc-theo-dieu-kien-sach-va-bai-luu-khong-dung-chung.md)). Ví dụ ở tr. 30 cũng vướng:
 "người năm Giáp, Mệnh ở Tý, Liêm Trinh ở Hợi, Phá Quân ở Sửu". Liêm ở Hợi thì Phá Quân phải ở Mùi, không thể ở Sửu.
 
-Có hai khả năng: chép sai qua nhiều đời, hoặc người đặt tên ghép chữ cho đẹp mà không an thử. Chưa có bản khắc khác để phân xử.
+Có hai khả năng: chép sai qua nhiều đời, hoặc người đặt tên ghép chữ cho đẹp mà không an thử. *(Bổ sung khi đọc quyển 2: bản in thứ hai
+trong thư viện ghi y hệt sáu cách ấy, nên không phải lỗi in riêng của một bản. Xem [nhật ký quyển 2](tu-vi-toan-thu-quyen-2-tu-chu-han.md) mục 6.)*
 
 ## 7. Cùng một thế sao, sách phán hai lối
 
 Kình Dương ở Ngọ. Tr. 39: "đầu ngựa đeo **gươm**, chẳng yểu thì hình thương". Tr. 47: "đầu ngựa đeo **tên**, trấn giữ biên
 cương". Hai câu không hẳn chọi nhau: chú giải tr. 47 thêm điều kiện sinh năm Bính, Mậu và có Thiên Đồng hoặc Tham Lang, rồi ghi
 "giàu sang đều được, chỉ không bền".
+
+*(Bản in thứ hai chỗ nào cũng in "gươm": cùng một tên cách, hai điều kiện khác nhau.)*
 
 Bài học: tách câu phú ra khỏi điều kiện của nó thì sách thành tự mâu thuẫn. Đó đúng là việc máy cũ của ta đã làm.
 

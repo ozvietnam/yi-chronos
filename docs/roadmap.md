@@ -4,7 +4,7 @@
 > Bản đồ dựng lần đầu 2026-12-05 — phần "Đã xong" chỉ ghi các mốc lớn gần đây; lịch sử dài hơn ở `CLAUDE.md`
 > (mục "Project history") và `docs/HANH-TRINH-NHAP-DAO.md`.
 
-**Cập nhật lần cuối:** 2026-12-23 bởi Claude (Toàn Thư quyển 1 từ chữ Hán, cách cục theo điều kiện sách, vá bài lưu dùng chung: ADR-0015. Trước đó: đọc cả thư viện bằng lớp chữ và hai máy Google, từ điển có nguồn, 114 lá số mẫu làm bộ thử cho máy an sao, bảng Tứ Hóa theo sách; ADR-0011, đã gộp PR #91. Tử Vi, PR #90 đã gộp: bảng độ sáng mặc định = Tân Biên; giữ lời sách về số con; ADR-0010 và ADR-0005 bổ sung)
+**Cập nhật lần cuối:** 2026-12-23 bởi Claude (Toàn Thư quyển 2 từ chữ Hán, phép an sao soát theo sách: ADR-0016. Trước đó: Toàn Thư quyển 1, cách cục theo điều kiện sách, vá bài lưu dùng chung: ADR-0015. Trước đó: đọc cả thư viện bằng lớp chữ và hai máy Google, từ điển có nguồn, 114 lá số mẫu làm bộ thử cho máy an sao, bảng Tứ Hóa theo sách; ADR-0011, đã gộp PR #91. Tử Vi, PR #90 đã gộp: bảng độ sáng mặc định = Tân Biên; giữ lời sách về số con; ADR-0010 và ADR-0005 bổ sung)
 
 ## 🏁 Đích cuối (định nghĩa "về đích")
 1. Mỗi cuốn sách trong kho đi hết bookflow 6 bước và có **bản PDF xuất bản** ghi trong `docs/PUBLISHING-LEDGER.md`.
@@ -60,14 +60,20 @@
   - [ ] Gộp 12 mục trùng trong danh mục sách (việc của phiên đọc sách)
   - [ ] **Chờ CEO:** đăng nhập lại Tailscale trên máy chủ (từ 18/12 mỗi lần gộp phải deploy tay)
 - [ ] **Đọc «Tử Vi Đẩu Số Toàn Thư» từ chữ Hán** ([ADR-0015](decisions/0015-tu-vi-cach-cuc-theo-dieu-kien-sach-va-bai-luu-khong-dung-chung.md),
-      [nhật ký](design/tu-vi-toan-thu-quyen-1-tu-chu-han.md)), nhánh `feat/toan-thu-han-quyen-1`, **chờ CEO cho gộp**:
+      nhật ký [quyển 1](design/tu-vi-toan-thu-quyen-1-tu-chu-han.md) · [quyển 2](design/tu-vi-toan-thu-quyen-2-tu-chu-han.md)); quyển 1 đã gộp
+      (PR #97, 23/12):
   - [x] Quyển 1 (64 trang): dịch từ chữ Hán, một lượt soát độc lập, nạp và tách ý vào kho trên máy phát triển
-        (cuốn riêng `tu-vi-toan-thu-han`; máy chủ chưa có)
+        (cuốn riêng `tu-vi-toan-thu-han`), đã đưa lên kho máy chủ 23/12
   - [x] Cách cục đối chiếu theo điều kiện của sách: 134 cách, đếm độ hiếm trên 518.400 lá. Bản đang chạy đưa cùng 30 cách
         cho mọi người
-  - [x] Vá bài phê mệnh ở chỗ lưu chung hiện cho tài khoản khác và khách. **Trên máy chủ còn lỗi tới khi gộp**
-  - [ ] Quyển 2, 3, 4 (trang tệp 81 trở đi)
-  - [ ] **Chờ CEO:** hạ 6.998 ý "đã duyệt" tách từ bản phiên âm về "cần soát lại"; nạp quyển 1 lên kho máy chủ
+  - [x] Vá bài phê mệnh ở chỗ lưu chung hiện cho tài khoản khác và khách (đã lên máy chủ 23/12)
+  - [x] Quyển 2 (62 trang): dịch, hai lượt soát, đối chiếu bản in thứ hai (101 chỗ dị bản); nạp và tách ý trên máy phát triển
+  - [x] Phép an soát theo quyển 2 ([ADR-0016](decisions/0016-tu-vi-phep-an-theo-toan-thu-quyen-2.md)): Đẩu Quân, vận tháng, tháng nhuận, Giải
+        Thần. PR #98, CEO duyệt gộp 23/12 (đổi cung của vận tháng đã đọc)
+  - [ ] Nói "vì sao" cho câu "người năm X ở cung Y": phần lớn do Lộc Tồn, Kình Dương của can năm chiếu tới (nhật ký quyển 2 mục 2)
+  - [ ] Lời dẫn về Hóa Kỵ xét thêm độ sáng của sao mang Kỵ (nhật ký quyển 2 mục 4)
+  - [ ] Quyển 3, 4 (trang tệp 143 trở đi)
+  - [ ] **Chờ CEO:** hạ 6.998 ý "đã duyệt" tách từ bản phiên âm về "cần soát lại"
 - [ ] **Nâng cấp kho tri thức theo bài học hs-code-api** ([ADR-0004](decisions/0004-nang-cap-tri-thuc-ghim-nguon.md),
       kế hoạch `docs/design/NANG-CAP-TRI-THUC-2026-12-18.md`). Đi đúng thứ tự, đạt cổng mới sang bước sau:
   - [x] GĐ 1 — Ghim nguồn (PR #82, deploy + đồng bộ máy chủ 20/12: `atom_ghim` 67.503 ý, sổ hạ dấu 3.423 ý,

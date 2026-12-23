@@ -4,12 +4,29 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23 (chiều): gộp #95, #96, #97; Toàn Thư quyển 2 từ chữ Hán — ADR-0016
+- **CEO giao:** "Duyệt gộp." và "Đọc sâu lại theo gợi ý của em." Ba PR đã gộp (`main` = `949b979d`), đã lên máy chủ (đẩy tay,
+  Tailscale vẫn hết phiên). Kiểm trên trang thật: ba ngày sinh khác nhau ra ba danh sách cách cục khác nhau; khách không đăng nhập nhận 401.
+- **Kho máy chủ:** đã áp hai gói (điều văn Thiết Bản, Toàn Thư quyển 1); dấu vân khớp bản diễn tập; 58.487 ý đã duyệt không đổi. Sao lưu:
+  `/opt/yi-chronos/data/yi_wiki/wiki.sqlite3.bak-20261223-thietban-toanthu`.
+- **PR #98, #100: CEO duyệt gộp 23/12** ("dong y"). #98 (ADR-0016, cổng 198 tệp) đổi cung của mọi bài vận tháng đã đọc; đổi lá số
+  của người sinh từ ngày 16 trở đi trong tháng nhuận; sao Giải Thần đổi chỗ ở phần lớn lá.
+- **Kho máy dev** có thêm lô `toan_thu_han_q2-20261223` (62 trang quyển 2, thay chữ 20 trang quyển 1). Lùi lại: `--khoi-phuc`. Gói mang lên máy chủ:
+  `data/yi_publishing/dich_lai/tuvidauso-zh/goi_toan_thu_han_q2.json`, áp sau gói quyển 1, **chưa áp, chờ CEO**.
+- **Đọc gì trước khi làm tiếp:** [nhật ký quyển 2](design/tu-vi-toan-thu-quyen-2-tu-chu-han.md) mục 2 (can năm sinh) và mục 6 (bản in thứ hai).
+- **Việc kế:** quyển 3 (trang tệp 143 trở đi); so bản in thứ hai trước khi nhờ người soát.
+
 ## Phiên 2026-12-23 (trưa): bài khách trả tiền không bao giờ là bài mẫu — ADR-0018
 - **PR #95, #96, #97 đã gộp và lên máy chủ** (`949b979d`, đẩy tay); hai gói dữ liệu (điều văn Thiết Bản, Toàn Thư quyển 1) đã áp vào kho máy chủ.
-- **Nhánh `fix/doc-sau-het-han-muc-viet`:** một chuỗi gọi máy viết chung `engine/ai/goi_chuoi.py`. Lỗi đang chạy trên máy chủ tới khi gộp: khóa DeepSeek
+- **PR #100:** một chuỗi gọi máy viết chung `engine/ai/goi_chuoi.py`. Lỗi đã chạy trên máy chủ cho tới bản này: khóa DeepSeek
   chết nên luận cung và vận hạn trả bài "[MOCK]"; bài đọc sâu 99 xu báo lỗi với mọi khách. Chưa khách nào bị tính tiền cho bài mẫu.
 - **Chỉ CEO làm được:** dán khóa DeepSeek hoặc Gemini mới ở ⚙️. Máy chủ hiện chỉ có MiniMax sống.
 - **Còn yếu:** MiniMax tự chế câu phú nghe như cổ văn mà vô nghĩa trong bài đọc sâu; nên thay bằng câu sách thật (chờ CEO).
+
+## Phiên 2026-12-23: Toàn Thư quyển 1 từ chữ Hán, cách cục theo sách — ADR-0015 (đã gộp PR #97, 23/12)
+- **Mã:** `engine/tu_vi/cach_cuc_sach.py`, `data/tu_vi/cach_cuc_toan_thu.json`; bài lưu gắn dấu ngày sinh (`engine/tu_vi/analyzer.py`,
+  `api/tu_vi_routes.py`); nạp sách mới vào kho (`scripts/nap_ban_dich_lai.py --sach-moi`). Lô `toan_thu_han_q1-20261223`: 64 trang, 1.472 ý.
+- Bài luận ba tầng từng dùng máy cách cục riêng; PR #99 đã đưa về một nguồn (`cach_cuc_named.THEO_SACH`).
 
 ## Phiên 2026-12-23 (đợt 7): phần "Mười hai cung"
 - PR #94 đã gộp và đã lên máy chủ (`51b1f847`, đẩy tay 08:03, không gián đoạn); đã thử viết bài dài ngay trong container.
@@ -21,26 +38,13 @@
   cũng không viết được bài trong lúc đó.
 - PR #95, #96, #97 của phiên đọc sách đã gộp (`main` = `949b979d`) và đã ghép vào nhánh này.
 
-## Phiên 2026-12-23: Toàn Thư quyển 1 từ chữ Hán, cách cục theo sách — ADR-0015 (CEO duyệt gộp 23/12)
-- **CEO giao:** "Gộp đi em. Tiếp tục làm theo hướng em gợi ý. Và không cần dừng lại hỏi nhiều lần nhé". PR #91 đã gộp và đã lên máy
-  chủ (deploy tay, `main` = `feaad1c3`). Hai nhánh mở cùng đợt: PR #95 (điều văn Thiết Bản, ADR-0013), PR #96 (Tứ Hóa theo phái, ADR-0014).
-- **Nhánh `feat/toan-thu-han-quyen-1`:** cách cục mới (`engine/tu_vi/cach_cuc_sach.py`, `data/tu_vi/cach_cuc_toan_thu.json`),
-  bài lưu gắn dấu ngày sinh (`engine/tu_vi/analyzer.py`, `api/tu_vi_routes.py`), nạp sách mới vào kho (`scripts/nap_ban_dich_lai.py --sach-moi`).
-- **Hai lỗi đang chạy trên máy chủ thật tới khi gộp:** mọi khách nhận cùng 30 cách cục; bài phê mệnh ở thư mục chung `self/` hiện cho
-  tài khoản chưa có bài của mình và cho cả khách chưa đăng nhập.
-- **Kho trên máy phát triển** có thêm cuốn `tu-vi-toan-thu-han` (lô `toan_thu_han_q1-20261223`). Muốn đưa lên máy chủ: `--xuat-goi` rồi
-  `--ap-goi` (đã thử trên bản sao kho: 64 trang, 1.472 ý giống hệt kho nguồn). Lùi lại: `--khoi-phuc`.
-- **Khi gộp cùng PR #94, #95, #96:** vướng ở `docs/activeContext.md`, `docs/roadmap.md`, `tests/gate_files.txt`, `EXPECTED_FILES`.
-  Bài luận ba tầng dùng `cach_cuc_named.py` (máy riêng, PR #94 đang sửa): sau khi gộp thì đưa về một nguồn.
-- **Việc kế:** quyển 2 từ chữ Hán (trang tệp 81 trở đi, cùng quy trình trong `docs/design/DICH-LAI-TU-CHU-HAN-huong-dan.md`).
-
 ## Phiên 2026-12-23 (sáng, phiên đọc sách): bảng điều văn Thiết Bản đánh lại số — ADR-0013
 - CEO: "Gộp đi em. Tiếp tục làm theo hướng em gợi ý. Và không cần dừng lại hỏi nhiều lần nhé." PR #91 đã gộp (`main` = `feaad1c3`).
 - **Nhánh `feat/thiet-ban-sua-dieu-van`.** Bảng tra trong kho từng mang câu của số khác ở 3.259 số; nay số lấy theo vị trí in trên trang.
   Trình `scripts/sua_dieu_van.py`; phán quyết soi mắt `data/thiet_ban/phan_quyet_anh.json`; gói sửa (ngoài git)
   `data/yi_publishing/doc_gg/thiet-ban-than-so-gg/goi_sua_dieu_van.json`.
 - **Kho trên máy dev:** đã áp; bản sao lưu `data/yi_wiki/wiki.sqlite3.bak-dieuvan-20261223-015356`; trả lại bằng `khoi-phuc --ghi`.
-- **Kho máy chủ:** CHƯA áp. Thứ tự bắt buộc: gộp PR (mã mới) trước, áp gói sau. Mã cũ gặp số để trống thì hiện câu rỗng thay vì tra bản khác, và còn
+- **Kho máy chủ:** đã áp 23/12. Thứ tự bắt buộc: gộp PR (mã mới) trước, áp gói sau. Mã cũ gặp số để trống thì hiện câu rỗng thay vì tra bản khác, và còn
   tra lời dịch theo số.
 - **Sửa kèm:** phép đếm 先天命数 gói thiếu một đầu vòng 12, chừng 2% ngày sinh mở Thiết Bản là hỏng.
 

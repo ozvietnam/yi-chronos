@@ -404,6 +404,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-23 🎓 KẾT QUẢ GIỐNG NHAU Ở MỌI NGƯỜI LÀ DẤU HIỆU MÁY KHÔNG ĐỌC GÌ (ADR-0015)**: máy tìm cách cục đưa cùng 30 mục cho 200 ngày sinh ngẫu nhiên suốt nhiều tháng mà không ai thấy, vì ai cũng chỉ xem lá của mình. Bài học: (1) phần nào "luận riêng cho từng lá" phải có test chạy nhiều lá và đòi kết quả KHÁC nhau; (2) đếm hết 518.400 lá thì ra độ hiếm thật của từng cách, và lộ sáu cách sách có tên mà không lá nào có; (3) tách câu phú khỏi điều kiện của nó thì sách thành tự mâu thuẫn; (4) bản phiên âm làm ta hiểu ngược "cát phùng hung dã cát" (cát gặp hung VẪN cát), phải về chữ Hán; (5) đường lùi "không có bài của mình thì lấy bài chung" biến thành lộ bài của người khác.
 
+- **2026-12-23 🎓 DẪN ĐÚNG TRANG SÁCH CHƯA CHẮC LÀM ĐÚNG ĐIỀU TRANG ẤY DẠY (ADR-0016)**: hàm Đẩu Quân ghi nguồn «Toàn Thư» quyển 2 mà phép tính bên trong là phép an cung Mệnh, trùng nhau ở mọi lá suốt mấy tháng. Bài học: (1) test phép an sao phải chép phép của SÁCH thành phép tính rồi so với máy, không so máy với chính nó; (2) đừng dò công thức từ một hai lá trên mạng, hai phép khác nhau có thể tình cờ trùng (Giải Thần); (3) một tên gõ sai ("Đầu Quân") làm 18 câu có nguồn không bao giờ hiện, mà không báo lỗi; (4) sách có hai bản in trong thư viện thì so từng chữ trước khi nhờ người soát: lỗi in của mỗi bản khác nhau; (5) danh sách dài mà sách không giải thích ("người năm X ở cung Y") thì hỏi nó được TÍNH từ gì: phần lớn do Lộc Tồn và Kình Dương của can năm chiếu tới, và kiểm lại trên bản in thứ hai vẫn đúng.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới

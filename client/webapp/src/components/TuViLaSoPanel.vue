@@ -22,6 +22,7 @@ import ActivePersonBar from "./ActivePersonBar.vue";
 import ChuDePanel from "./ChuDePanel.vue";
 import TuHoaPhaiChon from "./TuHoaPhaiChon.vue";
 import { kemTuHoaPhai, nhanLuaChon } from "../composables/useTuHoaPhai.js";
+import { thangAmHienThi as ghiThangAm } from "../utils/thangAm.js";
 // 6 panel con chỉ hiện sau khi bấm (v-if mặc định false) → tải riêng khi mở,
 // để tab Lá số nhẹ hơn. PhuThaiViModal + ChuDePanel luôn dựng nên giữ import tĩnh.
 const CachCucPanel = lazyPanel(() => import("./CachCucPanel.vue"));
@@ -42,6 +43,7 @@ const inputGender = ref("nam");
 const inputTimezone = ref("Asia/Ho_Chi_Minh");
 const inputTargetYear = ref(new Date().getFullYear());
 const data = ref(null);
+const thangAmHienThi = computed(() => ghiThangAm(data.value));
 const interpretation = ref(null);
 const luuTru = ref(null);
 const thanCu = ref(null);   // Thân cư (đóng cung nào → trọng tâm/hậu vận, grounded có nguồn)
@@ -950,7 +952,7 @@ const grid = computed(() => {
         <span class="tv-bs-item">
           <span class="tv-bs-label">🌙 Âm</span>
           <span class="tv-bs-val">
-            ngày {{ data.lunar_day }} tháng {{ data.lunar_month }} năm {{ data.year_stem }} {{ data.year_branch }}
+            ngày {{ data.lunar_day }} tháng {{ thangAmHienThi }} năm {{ data.year_stem }} {{ data.year_branch }}
           </span>
         </span>
         <span class="tv-bs-item">
@@ -1135,7 +1137,7 @@ const grid = computed(() => {
                 <span v-if="cell.palace?.name === 'Mệnh'" class="menh-mark">★ MỆNH</span>
                 <span v-if="cell.branchIndex === data.than_index && cell.palace?.name !== 'Mệnh'" class="than-mark">身 THÂN</span>
                 <span v-if="chartMode === 'nang_cao' && cell.branchIndex === data.dau_quan_index" class="dauquan-mark"
-                      title="Đẩu Quân — sao tháng sinh">斗</span>
+                      title="Đẩu Quân (nguyệt tướng): cung khởi tháng Giêng khi xem vận tháng, tính cho năm sinh">斗</span>
                 <span v-if="chartMode === 'nang_cao' && cell.trangSinh" class="trangsinh-mark"
                       title="Vòng Trường Sinh">{{ cell.trangSinh }}</span>
                 <span v-if="chartMode === 'nang_cao' && cell.nguyetVan" class="nguyetvan-mark"
@@ -1176,7 +1178,7 @@ const grid = computed(() => {
                 </div>
                 <div class="ci-row">
                   <span class="ci-label">Tháng âm</span>
-                  <span>{{ data.lunar_month }}</span>
+                  <span>{{ thangAmHienThi }}</span>
                 </div>
                 <div class="ci-row">
                   <span class="ci-label">Ngày âm</span>

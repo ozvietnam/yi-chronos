@@ -288,8 +288,10 @@ def nhan_ban(ra: Path, can: list[int], nguong: float = 0.95) -> int:
         fh.write_text(json.dumps({"trang": p, "doan": [{"loai": d["loai"], "zh": d["zh"]} for d in ban["doan"]]}, ensure_ascii=False, indent=1))
         (ra / f"p{p:04d}.vi.json").write_text(json.dumps(
             {"may": ban.get("may", ""), "doan": [d["vi"] for d in ban["doan"]], "ngo_quet": ban.get("ngo_quet") or []}, ensure_ascii=False, indent=1))
-    with (ra / "_sua_han.jsonl").open("w") as f:
-        f.writelines(json.dumps(x, ensure_ascii=False) + "\n" for x in so)
+    fs = ra / "_sua_han.jsonl"  # sổ chung cả sách: chỉ thay dòng của các trang vừa nhận
+    cu = [json.loads(x) for x in fs.read_text().splitlines() if x.strip()] if fs.exists() else []
+    tat_ca = sorted([x for x in cu if x["trang"] not in set(can)] + so, key=lambda x: x["trang"])
+    fs.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in tat_ca))
     print(f"nhận {len(can) - xau}/{len(can)} trang, {len(so)} chỗ chữ Hán khác bản máy đọc")
     return xau
 
