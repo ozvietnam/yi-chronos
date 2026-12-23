@@ -86,7 +86,7 @@ class OutputFiller:
                 FROM atomic_questions aq
                 JOIN chunks_v2 c ON c.chunk_id = aq.chunk_id
                 LEFT JOIN chunk_classifications cc ON cc.cc_id = aq.cc_id
-                WHERE aq.section_id = ?
+                WHERE aq.section_id = ? AND aq.founder_verified >= 0
                 ORDER BY aq.atom_id
                 LIMIT ?
             """, (preferred_section, self.top_k * 2)).fetchall()

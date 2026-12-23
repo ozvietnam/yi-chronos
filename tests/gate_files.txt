@@ -176,6 +176,7 @@ tests/test_tu_vi_advanced.py
 tests/test_tu_vi_an_sao.py
 tests/test_tu_vi_bai_may_viet.py
 tests/test_tu_vi_chinh_tinh.py
+tests/test_tu_vi_cua_bai_luan.py
 tests/test_tu_vi_do_sang_hinh.py
 tests/test_tu_vi_dong_dang.py
 tests/test_tu_vi_feedback.py

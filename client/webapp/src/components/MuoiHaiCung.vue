@@ -44,9 +44,9 @@
               <b>{{ hoaDau(d.y) }}</b> <span class="mhc-phai">{{ aiNoi(d.phai) }}</span>
               <span v-if="d.khac" class="mhc-khacy">Nói khác: {{ d.khac.y }} <span class="mhc-phai">{{ aiNoi(d.khac.phai) }}</span></span>
             </summary>
-            <p v-for="t in d.trich" :key="t.phai + t.loi">{{ t.loi }} <small>({{ t.nguon }})</small></p>
+            <p v-for="t in d.trich" :key="t.phai + t.loi"><span v-if="t.nhan" class="mhc-nhan">{{ t.nhan }}</span>{{ t.loi }} <small>({{ t.nguon }})</small></p>
             <p v-for="v in d.vi_sao || []" :key="v.loi" class="mhc-vs"><b>Vì sao:</b> {{ v.loi }} <small>({{ nguonVs(v) }})</small></p>
-            <p v-for="t in d.khac?.trich || []" :key="'khac' + t.phai + t.loi"><span class="mhc-phai">Nói khác:</span> {{ t.loi }} <small>({{ t.nguon }})</small></p>
+            <p v-for="t in d.khac?.trich || []" :key="'khac' + t.phai + t.loi"><span class="mhc-phai">Nói khác:</span> <span v-if="t.nhan" class="mhc-nhan">{{ t.nhan }}</span>{{ t.loi }} <small>({{ t.nguon }})</small></p>
             <p v-for="v in d.khac?.vi_sao || []" :key="'khac' + v.loi" class="mhc-vs"><b>Vì sao có lời khác ấy:</b> {{ v.loi }} <small>({{ nguonVs(v) }})</small></p>
           </details>
         </div>
@@ -54,11 +54,12 @@
         <ul v-if="c.cau.length">
           <li v-for="cau in hienRa(c)" :key="cau.atom_id">
             <span class="mhc-rieng">{{ cau.sao }}<template v-if="cau.rieng"> · đúng thế sao của lá này</template></span>
+            <span v-if="cau.nhan" class="mhc-nhan">{{ cau.nhan }}</span>
             {{ cau.loi }}
             <small v-if="cau.benh_nang" class="mhc-phu mhc-dong">Lời sách cổ về một thế sao, không phải chẩn đoán. Có dấu hiệu trong người thì đi khám.</small>
             <small v-if="cau.chua_chac" class="mhc-phu">Máy chưa chắc câu này hợp lá: {{ cau.chua_chac }}.</small>
             <details class="mhc-nguon">
-              <summary>{{ cau.la_loi_sach ? '' : 'Diễn giải · ' }}{{ cau.nguon.join(' · ') }}</summary>
+              <summary>{{ cau.nguon.join(' · ') }}</summary>
               <blockquote>{{ cau.nguyen_van }}</blockquote>
             </details>
           </li>
@@ -72,7 +73,7 @@
           <summary>{{ c.khac.length }} câu khác, để nguyên văn</summary>
           <template v-for="n in nhomKhac(c)" :key="n.vi">
             <p>{{ n.ten }}</p>
-            <blockquote v-for="k in n.cau" :key="k.atom_id">{{ k.nguyen_van }} <small>({{ k.nguon }})</small></blockquote>
+            <blockquote v-for="k in n.cau" :key="k.atom_id"><span v-if="k.nhan" class="mhc-nhan">{{ k.nhan }}</span>{{ k.nguyen_van }} <small>({{ k.nguon }})</small></blockquote>
           </template>
         </details>
         <p class="mhc-soi">Tự soi: {{ c.tu_soi }}</p>
@@ -81,7 +82,8 @@
 
     <p class="mhc-phu">
       Tử Vi mượn khung chẩn, nhân, dứt, đạo của nhà Phật để soi tâm, không phải giáo lý Phật giáo chính thống; lá số không
-      thay tu học hay y tế. Câu ở đây là câu sách đã thay chữ nghề theo một bảng cố định; chỗ nào lệch thì theo nguyên văn.
+      thay tu học hay y tế. Câu ở đây là câu sách đã thay chữ nghề theo một bảng cố định; chỗ nào lệch thì theo nguyên văn. Câu có nhãn “Diễn giải”
+      là lời tóm lại ý của sách hoặc của video, không phải nguyên văn.
     </p>
   </section>
 </template>
@@ -136,6 +138,7 @@ const nhomKhac = c => Object.entries(VI_SAO)
 .mhc-khacy { display: block; padding-left: 16px; }
 .mhc-dong { display: block; }
 .mhc-rieng { display: block; font-size: 0.82em; font-weight: 600; color: var(--read-heading); }
+.mhc-nhan { display: inline-block; margin-right: 4px; padding: 0 6px; border: 1px solid var(--read-border); border-radius: 4px; font-size: 0.8em; color: var(--read-text-dim); }
 .mhc-nguon { font-size: 0.85em; color: var(--read-text-dim); margin-top: 2px; }
 .mhc-nguon > summary { cursor: pointer; }
 .mhc-nguon blockquote { margin: 6px 0 0; padding: 8px 12px; background: var(--read-bg-soft); border-radius: 6px; color: var(--read-text); overflow-wrap: anywhere; }

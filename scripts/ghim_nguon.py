@@ -84,6 +84,7 @@ def main() -> int:
     ap.add_argument("--ap-dung-lo", metavar="LO", help="áp lô hạ dấu đã có trong sổ (máy chủ)")
     ap.add_argument("--khoi-phuc", metavar="LO", help="khôi phục founder_verified của một lô")
     ap.add_argument("--ha-sach", metavar="SÁCH", help="hạ dấu mọi ý đã duyệt của một book_corpus_id (cần --lo, --ly-do)")
+    ap.add_argument("--tra-lai", metavar="TEP", help="trả các ý bị loại oan trong tệp JSON về «cần soát» (cần --lo, --ly-do)")
     ap.add_argument("--lo", default="")
     ap.add_argument("--ly-do", default="")
     ap.add_argument("--json", metavar="TEP", help="ghi tóm tắt ra tệp JSON")
@@ -101,6 +102,17 @@ def main() -> int:
             print("Sao lưu:", sao_luu(db))
         conn = sqlite3.connect(str(db))
         print("Đã hạ dấu", len(G.ha_dau_theo_sach(conn, a.ha_sach, a.lo, a.ly_do)), "ý của", a.ha_sach, "| lô", a.lo)
+        conn.close()
+        return 0
+
+    if a.tra_lai:
+        if not (a.lo and a.ly_do):
+            ap.error("--tra-lai cần cả --lo và --ly-do")
+        ds = {int(k): v for k, v in json.loads(Path(a.tra_lai).read_text(encoding="utf-8"))["y"].items()}
+        if not a.khong_sao_luu:
+            print("Sao lưu:", sao_luu(db))
+        conn = sqlite3.connect(str(db))
+        print("Đã trả lại", len(G.tra_lai(conn, ds, a.lo, a.ly_do)), "trên", len(ds), "ý | lô", a.lo)
         conn.close()
         return 0
 

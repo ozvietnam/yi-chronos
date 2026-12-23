@@ -347,6 +347,20 @@ def ha_dau(conn: sqlite3.Connection, lo: str, ly_do: str) -> list[int]:
     return [aid for aid, _ in rows]
 
 
+def tra_lai(conn: sqlite3.Connection, ds: dict[int, str], lo: str, ly_do: str) -> list[int]:
+    """Trả ý bị LOẠI OAN (-1) về «cần soát lại» (0). `ds` = {mã ý: dấu vân câu gốc}; lệch dấu vân thì không đụng. Ghi sổ để khôi phục."""
+    from engine.tinh_hoa.loi_de import van_tay
+    dam_bao_bang(conn)
+    ma = [i for i, q in conn.execute("SELECT atom_id, source_quote FROM atomic_questions WHERE founder_verified = -1 ORDER BY atom_id")
+          if ds.get(i) == van_tay(q or "")]
+    luc = _bay_gio()
+    with conn:
+        conn.executemany("INSERT INTO atom_ghim_ha_dau (lo, atom_id, fv_cu, fv_moi, ghim, ly_do, luc) VALUES (?, ?, -1, 0, NULL, ?, ?)",
+                         [(lo, i, ly_do, luc) for i in ma])
+        conn.executemany("UPDATE atomic_questions SET founder_verified = 0 WHERE atom_id = ?", [(i,) for i in ma])
+    return ma
+
+
 def ha_dau_theo_sach(conn: sqlite3.Connection, sach: str, lo: str, ly_do: str) -> list[int]:
     """Hạ 1 → 0 mọi ý đã duyệt của một cuốn (vd cuốn chỉ có bản phiên âm, nghĩa có chỗ ngược chữ Hán). Ghi sổ để khôi phục.
 

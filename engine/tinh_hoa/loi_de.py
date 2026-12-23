@@ -139,6 +139,7 @@ def de_doc(cau: str) -> str:
         chu = r.sub(lambda m, t=thay: t[0].upper() + t[1:] if m.group(0)[:1].isupper() and (m.start() == 0 or m.string[:m.start()].rstrip()[-1:] in ".!?") else t, chu)
     chu = re.sub(r"(?<!\w)hội (?=[A-ZĐ]|(?:các |những )?sao )", "gặp ", chu)
     chu = re.sub(r"(?<!\w)là là(?!\w)", "là", re.sub(r"\.\.(?!\.)", ".", re.sub(r"\.{3,}", "…", chu)))
+    chu = re.sub(r"cùng chiếu tới (?:hay|hoặc) cùng chiếu tới", "cùng chiếu tới", chu).replace("nghiệp cha ông của cha ông", "nghiệp cha ông")
     chu = re.sub(r"\s+([,.;:)])", r"\1", re.sub(r"\s*\[?…\]?\s*", " … ", chu)).strip(" /,;")
     return chu[:1].upper() + chu[1:]
 
