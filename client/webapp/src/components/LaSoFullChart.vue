@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from "vue";
+import { thangAmHienThi } from "../utils/thangAm.js";
 
 const props = defineProps({
   laSo: { type: Object, required: true },
@@ -90,7 +91,7 @@ const meta = computed(() => ({
   year_stem: props.laSo.year_stem || "",
   year_branch: props.laSo.year_branch || "",
   hour_branch: props.laSo.hour_branch || "",
-  lunar_month: props.laSo.lunar_month || "",
+  lunar_month: thangAmHienThi(props.laSo),
   lunar_day: props.laSo.lunar_day || "",
   triet: (props.laSo.triet || []).map((i) => BRANCHES[i]).join("-"),
   tuan: (props.laSo.tuan || []).map((i) => BRANCHES[i]).join("-"),

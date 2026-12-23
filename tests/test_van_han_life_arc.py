@@ -57,21 +57,25 @@ def test_foreground_nen_menh():
 
 
 def test_founder_arc_matches_design_curve():
-    """Bằng chứng đường cong (design §4): T7/2026 THĂNG/động, T8/2026 TRẦM/thu."""
+    """Tháng ở cung ĐỘNG thì đường cong THĂNG, sang cung TĨNH thì TRẦM (design §4).
+
+    Cung tháng khởi ở Đẩu Quân (ADR-0016), nên cặp Thiên Di → Tật Ách nằm ở T10 → T11/2026. Bản thiết kế 07/2026 ghi
+    T7 → T8 vì hồi ấy máy đặt thẳng tháng Giêng ở cung chi năm.
+    """
     arc = vh.life_arc(FOUNDER, 2026, 2026, buoc="thang")
-    t7 = next(p for p in arc["diem"] if p.get("month") == 7)
-    t8 = next(p for p in arc["diem"] if p.get("month") == 8)
-    # T7 Mệnh vận Thiên Di (ĐỘNG) + tự hóa Lộc → khí THĂNG (dương), đường hành DÙNG
-    assert t7["cung_the"] == "Thiên Di"
-    assert t7["huong"] == 1 and t7["khi"] > 0
-    assert t7["xa"] is True                  # Thiên Di tự hóa Lộc
-    assert t7["duong_hanh"] == "DÙNG"
-    # T8 Mệnh vận Tật Ách (TĨNH) + Song Kỵ → khí TRẦM (âm)
-    assert t8["cung_the"] == "Tật Ách"
-    assert t8["huong"] == -1 and t8["khi"] < 0
-    assert t8["duong_hanh"] in ("TĨNH", "CẨN")
+    dong = next(p for p in arc["diem"] if p.get("month") == 10)
+    tinh = next(p for p in arc["diem"] if p.get("month") == 11)
+    # Mệnh vận Thiên Di (ĐỘNG) + tự hóa Lộc → khí THĂNG (dương), đường hành DÙNG
+    assert dong["cung_the"] == "Thiên Di"
+    assert dong["huong"] == 1 and dong["khi"] > 0
+    assert dong["xa"] is True                  # Thiên Di tự hóa Lộc
+    assert dong["duong_hanh"] == "DÙNG"
+    # Mệnh vận Tật Ách (TĨNH) → khí TRẦM (âm)
+    assert tinh["cung_the"] == "Tật Ách"
+    assert tinh["huong"] == -1 and tinh["khi"] < 0
+    assert tinh["duong_hanh"] in ("TĨNH", "CẨN")
     # đường cong đi xuống rõ giữa 2 tháng liền kề
-    assert t7["khi"] - t8["khi"] > 0.8
+    assert dong["khi"] - tinh["khi"] > 0.8
 
 
 def test_guard_no_cat_hung_labels():

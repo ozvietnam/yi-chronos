@@ -88,11 +88,11 @@ def _precast_tu_vi(birth: dict) -> dict | None:
             # lunar_date is "DD/MM/YYYY" (năm ÂM LỊCH)
             ld = cs.almanac.lunar_date.split("/")
             # Tử Vi: can-chi năm theo ÂM LỊCH (mùng 1 Tết), không theo Lập Xuân
-            from engine.tu_vi.from_birth import nam_can_chi_am_lich
+            from engine.tu_vi.from_birth import nam_can_chi_am_lich, thang_an_sao
             year_parts = nam_can_chi_am_lich(int(ld[2]))
             return _safe_cast(
                 cast_la_so,
-                lunar_month=int(ld[1]),
+                lunar_month=thang_an_sao(int(ld[1]), int(ld[0]), cs.almanac.lunar_is_leap_month),
                 lunar_day=int(ld[0]),
                 hour_branch=hour_parts[1],
                 year_stem=year_parts[0],

@@ -13,7 +13,7 @@ Bổ sung 2026-06-08 cho ngang anlasotuvi.com:
 9. Thiên Trù               — can năm
 10. Thiên Y, Thiên Hình    — tháng sinh
 11. Thiên Đức, Nguyệt Đức  — chi năm
-12. Thiên Giải, Giải Thần  — tháng sinh
+12. Thiên Giải (tháng sinh), Giải Thần (chi năm)
 13. Ân Quang, Thai Phụ     — Văn Xương + ngày
 14. Phong Cáo              — Văn Khúc + ngày
 15. Thiên Quan, Thiên Phúc — can năm (sao quý nhân)
@@ -316,7 +316,7 @@ def nguyet_duc(year_branch: str) -> int:
     return _fix(B["Tỵ"] + B[year_branch])
 
 
-# ─── 12. Thiên Giải + Giải Thần (tháng sinh) ──────────────────
+# ─── 12. Thiên Giải (tháng sinh) + Giải Thần (chi năm) ──────────────────
 def thien_giai(lunar_month: int) -> int:
     """Thiên Giải — giải tai ách.
     Khởi Thân tháng 1, thuận đếm.
@@ -324,12 +324,14 @@ def thien_giai(lunar_month: int) -> int:
     return _fix(B["Thân"] + (lunar_month - 1))
 
 
-def giai_than(lunar_month: int) -> int:
+def giai_than(year_branch: str) -> int:
     """Giải Thần — giải hung (gặp Tang Môn, Bạch Hổ tốt).
-    Khởi DẬU tháng 1, NGHỊCH đếm tới tháng sinh.
-    Pin bằng 2 lá số tuvi.vn (2026-06-13): tháng4→Ngọ, tháng3→Mùi. (Cũ khởi Tuất → lệch 1 cung.)
+
+    解神從戌上起子，逆數至當生年太歲上是也 («Toàn Thư» q2 tr. in 73): từ Tuất khởi năm Tý, đếm nghịch tới chi năm
+    sinh, tức luôn cùng cung Phượng Các («Tân Biên» 1 tr. 15 và sáu sách khác cũng dạy vậy).
+    Bản cũ đếm từ Dậu nghịch theo THÁNG, dò ra từ hai lá số trên mạng mà hai phép tình cờ trùng nhau.
     """
-    return _fix(B["Dậu"] - (lunar_month - 1))
+    return _fix(B["Tuất"] - B[year_branch])
 
 
 # ─── 13. Ân Quang + Thai Phụ (Văn Xương + ngày) ───────────────
@@ -429,7 +431,7 @@ def build_sao_q3(
         "Thiên Đức":  thien_duc(year_branch),
         "Nguyệt Đức": nguyet_duc(year_branch),
         "Thiên Giải": thien_giai(lunar_month),
-        "Giải Thần":  giai_than(lunar_month),
+        "Giải Thần":  giai_than(year_branch),
         "Ân Quang":   an_quang(van_xuong_idx, lunar_day),
         "Thai Phụ":   thai_phu(van_khuc_idx, lunar_day),
         "Phong Cáo":  phong_cao(van_khuc_idx, lunar_day),

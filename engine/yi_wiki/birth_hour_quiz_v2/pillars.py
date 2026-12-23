@@ -47,6 +47,7 @@ def build_candidates(
 
     # Lazy import — keeps tests not requiring bat_tu fast for the rules-only paths.
     from engine.bat_tu.cast import cast_bat_tu
+    from engine.tu_vi.from_birth import thang_an_sao
 
     out = []
     for chi in chis:
@@ -59,6 +60,9 @@ def build_candidates(
         )
         tu_tru = chart["tu_tru"]["pillars"]
         lunar = chart["tu_tru"].get("lunar") or {}
+        thang, ngay = lunar.get("month"), lunar.get("day")
+        if thang and ngay:
+            thang = thang_an_sao(thang, ngay, bool(lunar.get("is_leap_month")))
         out.append({
             "chi": chi,
             "pillars": {
@@ -67,8 +71,8 @@ def build_candidates(
                 "day":   {"stem": tu_tru["day"]["stem"],   "branch": tu_tru["day"]["branch"]},
                 "hour":  {"stem": tu_tru["hour"]["stem"],  "branch": tu_tru["hour"]["branch"]},
             },
-            # Domain 5 (tật ách) cần an sao Tử Vi theo giờ → giữ lịch âm + gender
-            "lunar": {"month": lunar.get("month"), "day": lunar.get("day")},
+            # Domain 5 (tật ách) cần an sao Tử Vi theo giờ → giữ lịch âm (tháng an sao, năm âm lịch) + gender
+            "lunar": {"month": thang, "day": ngay, "year": lunar.get("year")},
             "gender": gender,
         })
     return out

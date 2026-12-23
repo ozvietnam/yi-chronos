@@ -660,30 +660,18 @@ def than_chu(year_branch: str) -> str:
     return _THAN_CHU_BY_YEAR_BRANCH[B[year_branch]]
 
 
-def dau_quan(lunar_month: int, hour_index: int) -> int:
-    """Đẩu Quân — sao tháng sinh trong lá số.
+def dau_quan(year_branch: str, lunar_month: int, hour_branch: str) -> int:
+    """Đẩu Quân (斗君, tức nguyệt tướng) của NĂM SINH — chỉ số chi 0..11.
 
-    Quyết: từ cung Dần đếm THUẬN tháng sinh (Giêng=Dần, ..., Chạp=Sửu),
-    rồi từ cung đó đếm NGƯỢC giờ sinh (Tý=0).
+    Quyết («Toàn Thư» quyển 2, tr. in 72–73): từ cung Thái Tuế của năm khởi tháng Giêng, đếm NGHỊCH tới
+    tháng sinh; từ cung ấy khởi giờ Tý, đếm THUẬN tới giờ sinh. «Tân Biên» và năm sách Việt khác chép y vậy.
+    Dùng chung một công thức với vận tháng (`dau_quan.compute_dau_quan`), chỉ thay chi năm.
 
-    Reference: Tử Vi Đẩu Số Toàn Thư Q.2 — An Đẩu Quân quyết.
-    Dùng để: định cung tháng đi hạn trong Đại Vận và Tiểu Hạn.
-
-    Args:
-        lunar_month: 1..12 (Giêng = 1)
-        hour_index: 0..11 (Tý = 0)
-
-    Returns: branch index 0..11
+    Bản trước 2026-12-23 đếm từ Dần thuận tới tháng rồi nghịch tới giờ — đó là phép an cung MỆNH, nên Đẩu Quân
+    trùng cung Mệnh ở mọi lá số (144/144 cặp tháng × giờ).
     """
-    if not 1 <= lunar_month <= 12:
-        raise ValueError(f"lunar_month must be 1..12, got {lunar_month}")
-    if not 0 <= hour_index <= 11:
-        raise ValueError(f"hour_index must be 0..11, got {hour_index}")
-    # Bước 1: từ Dần đếm thuận đến tháng sinh
-    pos = _fix(B["Dần"] + (lunar_month - 1))
-    # Bước 2: từ pos đếm ngược giờ sinh
-    pos = _fix(pos - hour_index)
-    return pos
+    from .dau_quan import compute_dau_quan
+    return compute_dau_quan(year_branch, lunar_month, hour_branch)["dau_quan_branch_index"]
 
 
 # ─── 11.5 Q2 sao bộ — bổ sung sau thâm nhuần Quyển 2 (2026-05-19) ────────────
@@ -1014,8 +1002,7 @@ def cast_la_so(
     # Phase 1 upgrade — TVDSTT Q.2
     menh_chu_star = menh_chu(menh_idx)
     than_chu_star = than_chu(year_branch)
-    # H uses 1..12 convention (Tý=1). dau_quan() expects 0..11 (Tý=0).
-    dau_quan_idx = dau_quan(lunar_month, H - 1)
+    dau_quan_idx = dau_quan(year_branch, lunar_month, hour_branch)
 
     la_so = LaSoTuVi(
         method_id=METHOD_ID,
@@ -1112,9 +1099,8 @@ def cast_la_so(
     out["sao_le"]["Thiên Y"] = _fix(B["Sửu"] + (lunar_month - 1))
     # Thiên Quý = Văn Khúc (mùng 1) nghịch theo ngày, tiến 1 cung
     out["sao_le"]["Thiên Quý"] = _fix(phu_tinh["Văn Khúc"] - (lunar_day - 1) + 1)
-    # Đầu Quân (投軍, sao lẻ — KHÁC Đẩu Quân 斗君 khởi hạn): khởi Thái Tuế (chi năm)
-    # kể tháng 1 nghịch tới tháng sinh, rồi kể giờ Tý thuận tới giờ sinh
-    out["sao_le"]["Đầu Quân"] = _fix(B[year_branch] - (lunar_month - 1) + (H - 1))
+    # Đẩu Quân (斗君) — trước 2026-12-23 ghi nhầm tên «Đầu Quân» nên 18 câu có nguồn trong kho không bao giờ hiện
+    out["sao_le"]["Đẩu Quân"] = dau_quan_idx
     # Lưu Niên Văn Tinh (sao chuẩn, theo can năm — khác Văn Xương/Khúc)
     _VAN_TINH = {"Giáp": "Tỵ", "Ất": "Ngọ", "Bính": "Thân", "Đinh": "Dậu",
                  "Mậu": "Thân", "Kỷ": "Dậu", "Canh": "Hợi", "Tân": "Tý",
@@ -1125,7 +1111,6 @@ def cast_la_so(
     # Địa Giải = khởi Mùi tháng 1 thuận (đi cặp Thiên Giải khởi Thân) → verify Tuất
     out["sao_le"]["Địa Giải"] = _fix(B["Mùi"] + (lunar_month - 1))
     # GHI CHÚ đa phái (chưa sửa, 1 data-point chưa pin được công thức tuvi.vn):
-    #   Giải Thần: engine khởi Tuất nghịch tháng (→Mùi); tuvi.vn để Ngọ (khởi Dậu?)
     #   Thiên Hỉ: engine đối xung Hồng Loan (→Tỵ); tuvi.vn để Tý
 
     # ── GIẢI MÃ ĐỊA BÀN: độ sáng chính tinh (Miếu/Vượng/Đắc/Bình/Lạc/Hãm) ──────────

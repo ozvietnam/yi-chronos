@@ -178,6 +178,7 @@ tests/test_tu_vi_khop_la.py
 tests/test_tu_vi_lunar_year_boundary.py
 tests/test_tu_vi_ngu_hanh_nen.py
 tests/test_tu_vi_paradigm_engine.py
+tests/test_tu_vi_phep_an_quyen_2.py
 tests/test_tuvi_process.py
 tests/test_van_han_life_arc.py
 tests/test_van_han_thuong_su.py

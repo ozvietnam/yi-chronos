@@ -45,6 +45,9 @@ Nó là **bản đồ KHÍ**: chỗ nào khí **DỒN** (nhiều tầng chồng)
 
 ## 4. Bằng chứng đường cong hoạt động (founder, thử tay 2 tháng)
 
+> **Bổ sung 2026-12-23 ([ADR-0016](../decisions/0016-tu-vi-phep-an-theo-toan-thu-quyen-2.md)):** bảng dưới tính theo lối cũ, đặt tháng Giêng ở cung
+> chi năm. Theo Đẩu Quân của sách thì cặp Thiên Di rồi Tật Ách rơi vào tháng 10 và 11/2026. Giữ bảng cũ để thấy thiết kế ban đầu.
+
 | Mốc | Mệnh vận ở | Khí | Đọc 1 dòng |
 |---|---|---|---|
 | **T7/2026** (âm 6) | **Thiên Di** (ĐỘNG) + Thiên Di tự hóa Lộc | **THĂNG/động** | ra ngoài, dùng chuyên môn, DÙNG cơ hội đừng tích |
