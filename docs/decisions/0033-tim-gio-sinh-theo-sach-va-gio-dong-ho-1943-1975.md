@@ -1,7 +1,7 @@
 # ADR-0033: Tìm lại giờ sinh theo phép phối kiểm của sách, và giờ đồng hồ 1943–1975
 
 - Ngày: 2026-12-23
-- Trạng thái: đã làm trên nhánh `feat/tim-gio-sinh-theo-sach`, chờ CEO duyệt gộp
+- Trạng thái: CEO duyệt gộp 23/12 (PR #116; CEO xác nhận ứng dụng chat chưa gọi cổng cũ)
   (CEO giao: "nghiên cứu làm kỹ cho anh tính năng tìm lại giờ sinh trong hệ thống em nhé.")
 
 ## Bối cảnh
@@ -76,7 +76,6 @@ Ngoài đời người ta không trả lời đúng như sách tả, và chính 
 ## Việc để lại, chờ CEO quyết
 - **Có tự lùi giờ đồng hồ cho mọi lá số của người sinh 1943–1975 không?** Nếu có thì ô ngày sinh phải hỏi thêm miền, và hồ sơ cũ của
   những người ấy sẽ đổi giờ. Em đề xuất làm, nhưng báo trước cho người dùng có hồ sơ.
-- **Ứng dụng chat** (hợp đồng mục 4) nếu đang gọi bốn cổng cũ thì phải đổi sang cổng mới trước khi gộp. Em không kiểm được phía ấy.
 - Đọc tay bảng 36 mục của bản Đạo Tạng trên ảnh trang sách rồi mới dùng.
 - Mở hai lá số cạnh nhau để so, thay vì chọn từng giờ rồi xem.
 
