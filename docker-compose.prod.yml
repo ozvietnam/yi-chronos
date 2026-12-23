@@ -81,6 +81,8 @@ services:
     container_name: yi-worker
     restart: unless-stopped
     mem_limit: 1g
+    # Đưa bản mới lên thì chờ bài đang viết xong rồi mới tắt (celery nhận SIGTERM, không nhận việc mới). Đang rảnh thì tắt ngay.
+    stop_grace_period: 5m
     # Override HEALTHCHECK của image (curl :8000 — sai cho worker celery). Dùng
     # celery inspect ping → chứng thực worker ready + đã nối broker.
     healthcheck:

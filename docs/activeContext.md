@@ -4,16 +4,21 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-23 (đêm): hội đồng tra bản chữ Hán, bài 99 xu viết ở nền — ADR-0022, ADR-0023
+- **CEO:** "Duyệt 1-4". (1) PR #103 đã gộp, đã lên máy chủ (`1c9e3066`, đẩy tay). (2) Đã xoá các dòng máy chế trong `concept_index`: 177 ở máy
+  chủ, 127 ở máy phát triển. Sao lưu: `data/yi_wiki/wiki.sqlite3.bak-mayche-20261223*` ở mỗi máy (có tên người xem, không đưa vào git).
+  Còn 182 đường nối mồ côi trong `atom_relations`, vô hại, chưa xoá.
+- (3) và (4) ở nhánh `feat/hoi-dong-ban-han-bai-chay-nen`: `retriever.py` (`tim_ban_han`, `CHU_DE`, lan cạnh qua khái niệm), `doc_sau_nen.py`,
+  `useBaiDocSau.js`. **Chờ CEO gộp.** Lên máy chủ thì phải thay cả `docker-compose.yml` (máy viết chờ 5 phút trước khi tắt).
+- **Chưa thử:** câu trả lời thật của hội đồng với bộ câu mới; bài 99 xu đi qua hàng đợi thật trên máy chủ (mới thử trên trang thật với máy viết giả).
+
 ## Phiên 2026-12-23 (tối): bài đọc sâu dẫn câu sách thật — ADR-0021
 - **CEO duyệt** ba việc. Hai việc kho đã xong: Toàn Thư quyển 2 lên máy chủ (126 trang, 2.799 ý, trùng dấu vân với máy phát triển); 6.998 ý
   phiên âm hạ về "cần soát lại" (lô `phien_am-20261223`, `scripts/ghim_nguon.py --ha-sach`). Sao lưu máy chủ:
   `wiki.sqlite3.bak-20261223-q2-hadau`.
 - **Việc thứ ba** ở nhánh `feat/doc-sau-cau-sach-that`: `engine/tu_vi/cau_sach.py` chọn câu; `analyzer.py` tính sẵn bốn trụ và năm năm tới;
-  `psychological_safety.py` hết báo động giả; `BaiDocSau.vue` hiện câu sách kèm nguồn. **Chờ CEO gộp.**
-- **Nợ:** bài 99 xu mất 158–177 giây, sát mốc chờ 200 giây của một lượt gọi. Nên chuyển `/api/tu-vi/phe-menh-sau` sang hàng đợi chạy nền
-  như `/api/hermes/deep-reading/enqueue`. Quá giờ thì báo lỗi, không trừ xu.
+  `psychological_safety.py` hết báo động giả; `BaiDocSau.vue` hiện câu sách kèm nguồn. **Đã gộp** (PR #103).
 - **Đọc gì trước khi làm tiếp:** bảng "lời nhắc đòi / máy viết ra" ở ADR-0021. Các bài còn lại nên soát theo đúng bảng ấy.
-- **Chờ CEO:** xoá 177 dòng máy chế trong `concept_index` (nguồn `luan-giai-deepseek-v4-pro`); ưu tiên bản dịch từ chữ Hán khi hội đồng tìm.
 
 ## Phiên 2026-12-23 (đợt 9): nguyên lý gốc của Tử Vi — ADR-0020
 - **PR #101 (đợt 8) đã gộp và lên máy chủ** (`6af427ed`, đẩy tay; Tailscale vẫn hết phiên), đã thử trên trang thật.

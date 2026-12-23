@@ -1090,35 +1090,50 @@ def yi_tuvi_chieu_dom_cach_cuc() -> dict:
     p = Path(__file__).resolve().parents[1] / "data/tu_vi/chieu_dom_kinh_cach_cuc.json"
     return {"status": "ok", **json.loads(p.read_text())}
 
-@router.post("/phe-menh-sau")
-def yi_tuvi_phe_menh_sau(req: _AnalyzeRequest, request: Request) -> dict:
-    """Luận giải sâu Tử Vi (DeepSeek Pro) — 99 xu.
-
-    Engine generates 10-section deep phê mệnh per Trần Đoàn methodology.
-    Owner miễn; ĐÃ luận rồi → xem lại MIỄN PHÍ (cache), chỉ trừ khi sinh mới.
-    """
+def _nguoi_doc_sau(person_key: Optional[str], request: Request):
+    """(tài khoản, hồ sơ đã lưu của chính tài khoản ấy). Bài viết ở nền nên phải gắn với một hồ sơ để còn quay lại tìm."""
     from api.auth import get_current_user
-    from engine.tu_vi.analyzer import TuViAnalyzer, _cache_load
-    from engine import xu_wallet
-
     user = get_current_user(request)
     if not user:
         raise HTTPException(401, "Login required")
+    if not person_key or not re.fullmatch(r"[\w-]{1,120}", person_key):
+        raise HTTPException(422, "Xin chọn một hồ sơ đã lưu ngày sinh")
+    person = _resolve_person_from_request(_AnalyzeRequest(person_key=person_key), request)
+    if not person.birth_datetime_local:
+        raise HTTPException(422, "Hồ sơ này chưa có ngày giờ sinh")
+    return user, person
 
-    person = _resolve_person_from_request(req, request)
-    price = xu_wallet.XU_COST.get("deep", 99)
-    # Cache của analyzer KHÔNG gắn cờ → tự peek để biết có sinh mới hay không.
-    has_cache = (not req.force) and bool(
-        _cache_load(person.person_key, "phe_menh_sau", person.user_id))
-    blocked = _xu_precheck(user, price, has_cache)
+
+@router.post("/phe-menh-sau")
+def yi_tuvi_phe_menh_sau(req: _AnalyzeRequest, request: Request) -> dict:
+    """Bài đọc sâu 10 phần, 99 xu, viết ở nền (ADR-0023): trả lời ngay "processing"; hỏi tiếp ở /phe-menh-sau/tinh-trang.
+
+    Owner miễn. Đã có bài thì xem lại miễn phí. Xu chỉ trừ khi bài viết xong và đủ mười phần.
+    """
+    from engine import xu_wallet
+    from engine.tu_vi import doc_sau_nen
+
+    user, person = _nguoi_doc_sau(req.person_key, request)
+    hien = doc_sau_nen.tinh_trang(person)
+    if hien["status"] == "processing" or (hien["status"] == "ok" and not req.force):
+        return hien
+    price = 0 if user.get("role") == "owner" else xu_wallet.XU_COST.get("deep", 99)
+    blocked = _xu_precheck(user, price, False)
     if blocked:
         return blocked
+    try:
+        return doc_sau_nen.xep(person, gia=price, viet_lai=req.force)
+    except Exception as e:
+        logging.getLogger(__name__).warning("không gửi được bài đọc sâu sang hàng đợi: %s", type(e).__name__)
+        raise HTTPException(503, "Máy viết bài tạm chưa sẵn sàng, chưa trừ xu. Xin thử lại sau ít phút.")
 
-    analyzer = TuViAnalyzer(person, force=req.force)
-    result = analyzer.phe_menh_sau()
-    if has_cache:
-        result["from_cache"] = True          # xem lại → KHÔNG trừ xu
-    return _xu_charge(user, price, "phe_menh_sau", result)
+
+@router.get("/phe-menh-sau/tinh-trang")
+def yi_tuvi_phe_menh_sau_tinh_trang(person_key: str, request: Request) -> dict:
+    """Bài đọc sâu của hồ sơ này đang ở đâu: ok (kèm bài) · processing · error · empty. Chỉ đọc, không trừ xu."""
+    from engine.tu_vi import doc_sau_nen
+    return doc_sau_nen.tinh_trang(_nguoi_doc_sau(person_key, request)[1])
+
 
 @router.post("/safety-check")
 def yi_tuvi_safety_check(req: _AnalyzeRequest, request: Request) -> dict:

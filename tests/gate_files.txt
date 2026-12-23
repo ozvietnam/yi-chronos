@@ -66,6 +66,7 @@ tests/test_digest.py
 tests/test_disclaimer_iron9.py
 tests/test_display.py
 tests/test_doc_sach_gg.py
+tests/test_doc_sau_nen.py
 tests/test_doi_chieu_dieu_van.py
 tests/test_douyin_research_text.py
 tests/test_eclipses.py
@@ -92,6 +93,7 @@ tests/test_hermes_quick.py
 tests/test_hermes_xu_gating.py
 tests/test_hexagram.py
 tests/test_hoang_cuc.py
+tests/test_hoi_dong_ban_han.py
 tests/test_hon_nhan_song_phai.py
 tests/test_idor_cross_user.py
 tests/test_ky_mon.py

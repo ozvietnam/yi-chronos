@@ -11,7 +11,7 @@
  * Center 2×2 holds metadata (Mệnh, Cục, Đại Vận, etc.).
  */
 
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { lazyPanel } from "../lib/lazyPanel.js";
 import { castTuViLaSo } from "../lib/api";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
@@ -23,6 +23,7 @@ import ActivePersonBar from "./ActivePersonBar.vue";
 import ChuDePanel from "./ChuDePanel.vue";
 import TuHoaPhaiChon from "./TuHoaPhaiChon.vue";
 import { kemTuHoaPhai, nhanLuaChon } from "../composables/useTuHoaPhai.js";
+import { useBaiDocSau } from "../composables/useBaiDocSau.js";
 import { thangAmHienThi as ghiThangAm } from "../utils/thangAm.js";
 // 6 panel con chỉ hiện sau khi bấm (v-if mặc định false) → tải riêng khi mở,
 // để tab Lá số nhẹ hơn. PhuThaiViModal + ChuDePanel luôn dựng nên giữ import tĩnh.
@@ -60,8 +61,9 @@ const chartStrength = ref(null);  // ⭐ Miếu Vượng Hãm score (Q2 p0102)
 const safetyCheck = ref(null);    // ⭐ Psychological safety patterns
 const pheMenh = ref(null);        // ⭐ Bài đọc sâu 5 phần (câu sách + lời giải)
 const pheMenhLoading = ref(false);
-const pheMenhSau = ref(null);     // ⭐ Luận giải sâu — trả bằng XU
-const pheMenhSauLoading = ref(false);
+// ⭐ Luận giải sâu, trả bằng XU, viết ở nền: đóng trang được, mở lại tự thấy bài
+const { bai: pheMenhSau, dangViet: pheMenhSauLoading, giay: pheMenhSauGiay, xem: xemBaiDocSau, viet: vietBaiDocSau, dung: dungHoiBaiDocSau } = useBaiDocSau();
+onUnmounted(dungHoiBaiDocSau);
 const collapsedSections = ref(new Set());  // ⭐ collapsible 10 sections phê mệnh sâu
 const PHE_MENH_SAU_XU = 99;       // 💰 giá xu (owner miễn · đã có bản lưu → xem lại miễn phí)
 const thienQuanArchetype = ref(null);  // ⭐ Q4 Thiên Quán 36 archetypes
@@ -538,54 +540,15 @@ async function loadPheMenh(force = false) {
   }
 }
 
-// TỰ HIỆN bản ĐÃ LƯU — chỉ ĐỌC cache, KHÔNG bao giờ sinh mới, KHÔNG trừ xu.
-// Anh 2026-07-31: "trước luận giải rồi thì sau không trừ phí, phải tìm được kết quả cũ —
-// tại sao giờ vẫn phải bấm lại?" → đúng: người dùng thấy nút '(99 xu)' sẽ tưởng mất tiền
-// nên không dám bấm → coi như mất luôn bản đã mua.
-async function peekPheMenhSau() {
-  const personKey = activePerson.value?.person_key;
-  if (!personKey) return;
-  try {
-    const resp = await fetch(`/api/tu-vi/analyze/${encodeURIComponent(personKey)}/phe_menh_sau`)
-      .then((r) => r.json()).catch(() => ({ status: "not_cached" }));
-    if (resp.status === "ok") pheMenhSau.value = { ...resp, from_cache: true, xu_spent: 0 };
-  } catch { /* im lặng — chỉ là nạp sẵn */ }
+// TỰ HIỆN bài đã mua hoặc bài đang viết: chỉ hỏi, KHÔNG sinh mới, KHÔNG trừ xu.
+// CEO 2026-07-31: "trước luận giải rồi thì sau không trừ phí, phải tìm được kết quả cũ, tại sao giờ vẫn phải bấm lại?"
+function peekPheMenhSau() {
+  return xemBaiDocSau(isAuthenticated.value ? activePerson.value?.person_key : null);
 }
+watch(() => activePerson.value?.person_key, () => { if (data.value) peekPheMenhSau(); });
 
-async function loadPheMenhSau(force = false) {
-  const personKey = activePerson.value?.person_key;
-  if (!personKey) return;
-  pheMenhSauLoading.value = true;
-  try {
-    // Bản đã lưu → xem lại MIỄN PHÍ (không đụng tới ví xu)
-    let resp = await fetch(`/api/tu-vi/analyze/${encodeURIComponent(personKey)}/phe_menh_sau`).then((r) => r.json()).catch(() => ({status:"not_cached"}));
-    if (resp.status === "ok" && !force) resp = { ...resp, from_cache: true, xu_spent: 0 };
-    if (resp.status !== "ok" || force) {
-      resp = await fetch("/api/tu-vi/phe-menh-sau", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ person_key: personKey, force }),
-      }).then((r) => r.json());
-    }
-    if (resp.status === "ok") {
-      pheMenhSau.value = resp;
-    } else if (resp.reason === "insufficient_xu") {
-      // 💰 Backend chặn vì ví thiếu xu — nói rõ cần bao nhiêu / đang có bao nhiêu
-      pheMenhSau.value = {
-        insufficientXu: true,
-        need: resp.need ?? PHE_MENH_SAU_XU,
-        have: resp.have ?? 0,
-        error: resp.message || `Không đủ xu — cần ${resp.need ?? PHE_MENH_SAU_XU} xu, ví đang có ${resp.have ?? 0} xu.`,
-      };
-    } else {
-      pheMenhSau.value = { error: resp.message || resp.detail || "Tạo phê mệnh sâu thất bại" };
-    }
-  } catch (e) {
-    pheMenhSau.value = { error: String(e.message || e) };
-  } finally {
-    pheMenhSauLoading.value = false;
-  }
+function loadPheMenhSau(force = false) {
+  return vietBaiDocSau(activePerson.value?.person_key, force);
 }
 
 // ⭐ Phê mệnh sâu UI helpers — collapse / copy / format markdown 3-layer
@@ -1439,7 +1402,7 @@ const grid = computed(() => {
         <p class="pms-intro">
           Đọc lá số theo <b>10 bước trong sách Toàn Thư</b>, dài hơn bản thường nhiều lần.
           Câu sách ở đầu mỗi phần là câu thật, có tên sách và số trang; phần nào không có câu hợp lá thì để trống.
-          Mất chừng 2–4 phút, xin giữ trang mở · <b>{{ PHE_MENH_SAU_XU }} xu</b> mỗi lần sinh mới.
+          Bài viết chừng 3 phút, có thể đóng trang, mở lại sẽ thấy · <b>{{ PHE_MENH_SAU_XU }} xu</b> mỗi lần viết mới, viết xong mới trừ.
         </p>
 
         <template v-if="!isAuthenticated">
@@ -1459,12 +1422,14 @@ const grid = computed(() => {
           </div>
 
           <p v-if="pheMenhSauLoading" class="pms-loading">
-            ⏳ Đang viết bài, chừng 2–4 phút. Xin giữ trang mở.
+            ⏳ Đang viết bài{{ pheMenhSauGiay >= 60 ? `, được ${Math.floor(pheMenhSauGiay / 60)} phút` : "" }}. Thường mất chừng 3 phút, có khi lâu hơn.
+            Có thể đóng trang; mở lại lá số này sẽ thấy bài.
           </p>
 
-          <p v-if="pheMenhSau?.from_cache || pheMenhSau?.xu_spent === 0" class="pms-cache-note">
+          <p v-if="pheMenhSau?.from_cache" class="pms-cache-note">
             ✅ Bản đã lưu — xem lại miễn phí
           </p>
+          <p v-if="pheMenhSau?.luu_y" class="pms-error">⚠ Lần viết lại vừa rồi không thành, dưới đây là bài cũ. {{ pheMenhSau.luu_y }}</p>
 
           <p v-if="pheMenhSau?.error" class="pms-error">
             <template v-if="pheMenhSau.insufficientXu">

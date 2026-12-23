@@ -16,6 +16,7 @@ import {
   logout, listPersons, switchPerson, listUsers, changePassword, registerUser, login, signup,
   forgotPassword, resetPassword,
 } from "../stores/authStore.js";
+import { lanViDoi } from "../stores/viXu.js";
 // MỘT NGUỒN hồ sơ (Anh 2026-07-18): modal chuyển hồ sơ dùng CÙNG list với tab Hồ sơ +
 // các panel (userDataStore), KHÔNG dùng listPersons cũ (chỉ có seed founder → sót người đã thêm).
 import {
@@ -60,7 +61,7 @@ async function loadWalletBalance() {
   } catch (e) { /* im lặng — chip không có xu thì thôi */ }
 }
 onMounted(loadWalletBalance);
-watch(isAuthenticated, loadWalletBalance);
+watch([isAuthenticated, lanViDoi], loadWalletBalance);
 
 // Link trong email "quên mật khẩu" trỏ về /?reset_token=xxx — bắt token ngay
 // khi trang tải, mở modal đặt lại mật khẩu, rồi xoá param khỏi URL (đừng để
