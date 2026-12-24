@@ -394,4 +394,5 @@ def test_lap_nhieu_la_cung_nam_khong_quet_lai_lich(monkeypatch):
     for thang in range(1, 13):
         for ngay in (1, 6, 15, 27):
             cast_bat_tu(birth_datetime_local=f"1990-{thang:02d}-{ngay:02d}T10:15", gender="nam")
-    assert 365 <= dem["quet"] <= 5 * 366, dem
+    so_nam = tiet_khi.ngay_co_tiet_khi.cache_info().currsize          # quanh năm sinh và quanh năm đang xem
+    assert 3 <= so_nam <= 8 and 365 * so_nam <= dem["quet"] <= 366 * so_nam, (dem, so_nam)
