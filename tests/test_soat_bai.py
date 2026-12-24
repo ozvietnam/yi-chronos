@@ -193,3 +193,17 @@ def test_phan_mat_qua_nua_thi_khong_ban(monkeypatch, nguoi):
         return type("R", (), {"content": bai, "provider": "thu", "prompt_tokens": 1, "completion_tokens": 1, "cost_usd": 0})()
     monkeypatch.setattr(az, "goi_chuoi", goi)
     assert nguoi.phe_menh_sau()["status"] == "error"
+
+
+def test_nam_nay_la_nam_dau_cua_bang(dk):
+    """Bài thật chiều 24/12: "Năm nay Thái Dương hóa Quyền ở đây", trong khi đó là sao của vận mười năm. Bộ soát chỉ nhận năm viết bằng số nên để lọt."""
+    sai = "Năm nay Thiên Cơ hóa Khoa giúp chị việc giấy tờ."
+    assert any("năm 2026 Thiên Cơ không hóa Khoa" in x for x in B.tim_loi(sai, dk))
+    for dung in ("Năm nay Thiên Đồng hóa Lộc ở cung Tử Tức.", "Năm nay 2026, Liêm Trinh hóa Kỵ ở cung Thiên Di.",
+                 "Năm nay chị vẫn ở trong vận có Thiên Cơ hóa Khoa ở cung Phụ Mẫu.", "Trong mười năm này, Thiên Cơ hóa Khoa ở cung Phụ Mẫu."):
+        assert not B.tim_loi(dung, dk), dung
+
+
+def test_chu_go_hong_gap_o_bai_that_chieu_24_12():
+    assert B.sua_go_hong("Việc đi xá cần lời thiết thập, sai chỗ thì thày họa.") == "Việc đi xa cần lời thiết thực, sai chỗ thì thành họa."
+    assert B.sua_go_hong("đi xa, xá lợi, dắt tay, hao mòn") == "đi xa, xá lợi, dắt tay, hao mòn"

@@ -5,7 +5,9 @@
 **Cập nhật lần cuối:** 2026-12-24 bởi Claude (Opus 5.6)
 
 ## Phiên 2026-12-24 (sáng, sau cùng): trả năm khoản nợ của kế hoạch Tử Vi — ADR-0038
-- **Nhánh `feat/tu-vi-bon-phan-con-no`** = PR #124, dựng trên PR #123. **CEO duyệt gộp cả hai 24/12.**
+- **Nhánh `feat/tu-vi-bon-phan-con-no`** = PR #124, dựng trên PR #123. Cả hai đã gộp và lên máy chủ 24/12 (`8687bc79`); thử trang thật đúng.
+- **Đọc hai bài thật sau khi lên:** 383 câu, bộ soát không thấy câu nào trái lá, đọc bằng mắt còn một câu lẫn vận ("Năm nay Thái Dương hóa Quyền", thật ra là của
+  vận mười năm) và vài chữ gõ hỏng ("đi xá"). Vá ở nhánh `fix/tu-vi-soat-nam-nay`: bộ soát hiểu "năm nay" là năm đầu của bảng. Chờ CEO cho gộp.
 - **Đã làm:** Toàn Thư quyển 1 (289 dòng), Trung Châu quyển 1 mục mười hai cung (1.115 dòng rút gọn), 50 trên 61 ý có lời dẫn theo cặp sao, thử ba lối giải thích Hóa Khoa.
 - **Chờ CEO quyết:** Trung Châu có vài câu về cái chết, tự hại, chuyện giường chiếu; em để ngoài bảng, sách thì có ghi.
 - **Lên máy chủ:** chép `data/tu_vi/` như mọi lần; kho không đổi. Lên xong thì đọc một bài thật.
@@ -21,7 +23,7 @@
 ## Phiên 2026-12-24 (rạng sáng): soát bài 99 xu với lá số — ADR-0036
 - **Đọc trọn một bài 99 xu thật trên trang:** đặt sao nhầm cung, sai hợp xung, lộ chữ nội bộ. PR #120 vá.
 - **CEO 24/12:** "Gộp dc gì thì gộp đi." PR #118, #119, #120 đã gộp; bản `7e8f8438` lên máy chủ sáng 24/12, trang đầu và ba lá thử đúng.
-- **Đọc hai bài thật trên máy chủ sau đó:** còn ba lỗi (ADR-0036, phần bổ sung), vá ở PR #123, CEO duyệt gộp 24/12. Kho không đổi.
+- **Đọc hai bài thật trên máy chủ sau đó:** còn ba lỗi (ADR-0036, phần bổ sung), vá ở PR #123, đã gộp và lên máy chủ 24/12 (`8687bc79`). Kho không đổi.
 - **Đã làm:** `engine/tu_vi/soat_bai.py` so từng câu với lá; phần bốn trụ do mã viết; câu sách in kèm phải đúng nhánh của lá.
 - **Năm khoản nợ của kế hoạch dọn sạch:** trả hết ở ADR-0038, xem mục trên.
 - **Thêm điều gì cho máy viết:** mã biết chắc điều ấy thì thêm luật vào `soat_bai.py` kèm một câu sai và một câu đúng trong test.
