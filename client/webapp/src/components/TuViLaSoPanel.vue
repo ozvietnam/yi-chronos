@@ -18,6 +18,7 @@ import TuHoaPhaiChon from "./TuHoaPhaiChon.vue";
 import DiaBan from "./laso/DiaBan.vue";
 import DocSauMuoiPhan from "./laso/DocSauMuoiPhan.vue";
 import GhiChuLaSo from "./laso/GhiChuLaSo.vue";
+import HoaLinhGhiChu from "./laso/HoaLinhGhiChu.vue";
 import Luan12Cung from "./laso/Luan12Cung.vue";
 import NenMenh from "./laso/NenMenh.vue";
 import NetGiongLichSu from "./laso/NetGiongLichSu.vue";
@@ -48,6 +49,7 @@ const data = ref(null);
 const thangAmHienThi = computed(() => ghiThangAm(data.value));
 const interpretation = ref(null);
 const luuTru = ref(null);
+const hoaLinhCacLoi = ref([]);   // Hỏa Tinh, Linh Tinh đứng ở đâu theo từng sách (lá an theo Trung Châu)
 const thanCu = ref(null);   // Thân cư (đóng cung nào → trọng tâm/hậu vận, grounded có nguồn)
 const cucLuan = ref(null);  // Cục = ngũ hành nền của Mệnh (grounded)
 // Redesign 2026-07-03 (Anh chốt "gọn ngoài, sâu trong"):
@@ -92,6 +94,7 @@ async function castChart(tuyChon) {
     if (so !== luot) return;
     data.value = resp.la_so;
     nhanLuaChon(resp.tu_hoa_lua_chon);
+    hoaLinhCacLoi.value = resp.hoa_linh_cac_loi || [];
     interpretation.value = resp.interpretation || null;
     luuTru.value = resp.luu_tru_year || null;
     thanCu.value = resp.than_cu || null;
@@ -208,6 +211,7 @@ function formatSolarDateTime(iso) {
         @mo-thu-vien="moThuVienSao" />
 
       <TuHoaPhaiChon :disabled="loading" @doi="castChart({ luu: false })" />
+      <HoaLinhGhiChu :cac-loi="hoaLinhCacLoi" />
 
       <VanTheoNam :la-so="data" :luu-tru="luuTru" />
 

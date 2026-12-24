@@ -184,7 +184,7 @@ người dịch bản Việt của «Toàn Thư» đã ghi chú đúng điều n
 | Dương nam âm nữ: Hỏa thuận, Linh nghịch; âm nam dương nữ thì đảo lại | «Tân Biên» (12–13), «Tử Vi Chân Thuyên» (180), «Giảng Minh» (24), «Kim Chỉ Nam» (19), «Thực Hành» (25) và phần lớn sách Việt |
 
 Cả ba lối dùng chung bốn câu quyết, khác nhau ở phần thêm vào sau. Ở đây **không đổi máy**: đây là chuyện chọn lối theo phái, như đã làm với Tứ Hóa.
-Điều cần sửa là lời dẫn: `data/tu_vi/so_luat_goc.json` ghi «rồi thuận tới giờ sinh» với nguồn «Toàn Thư» trang 69, mà trang ấy không nói vậy.
+CEO chốt 23/12/2026: giữ Trung Châu. Lời dẫn trong `data/tu_vi/so_luat_goc.json` đã sửa, và dưới lá số có dòng ghi chú chỗ đặt của sách khác (ADR-0025, bổ sung).
 
 ### Đẩu Quân: lá mẫu tính theo năm đang xem
 

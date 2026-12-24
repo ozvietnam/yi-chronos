@@ -4,9 +4,15 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Fable 5.2)
 
+## Phiên 2026-12-24 (rạng sáng): soát bài 99 xu với lá số — ADR-0036
+- **Đọc trọn một bài 99 xu thật trên trang:** đặt sao nhầm cung, sai hợp xung, lộ chữ nội bộ. Nhánh `fix/bai-doc-sau-soat-sao` vá, **chờ CEO gộp**.
+- **Đã làm:** `engine/tu_vi/soat_bai.py` so từng câu với lá; phần bốn trụ do mã viết; câu sách in kèm phải đúng nhánh của lá.
+- **Sau khi lên máy chủ:** viết và đọc lại một bài thật trên trang. Kho không đổi; chép tay `data/tu_vi/dong_dang.json` (sửa hai chữ in hỏng).
+- **Thêm điều gì cho máy viết:** mã biết chắc điều ấy thì thêm luật vào `soat_bai.py` kèm một câu sai và một câu đúng trong test.
+
 ## Phiên 2026-12-23 (nửa đêm): trang "Vũ trụ hiện tại" cho người mới — ADR-0034
 - **CEO:** "học tập nghiên cứu, nâng cấp tối đa trang " vũ trụ hiện tại" làm sao để người mới vào thấy được mối liên hệ, hữu ích, trình bày thật đẹp nhé."
-- **Nhánh `feat/vu-tru-hien-tai-ba-vong-quay`** (đã cập nhật lên `main` = `0b58e9fa`): trang mới ở `client/webapp/src/components/vutru/`,
+- **Nhánh `feat/vu-tru-hien-tai-ba-vong-quay`** (đã cập nhật lên `main` = `7e8f8438`): trang mới ở `client/webapp/src/components/vutru/`,
   số đo ở `engine/vu_tru_luc.py`, câu sách kèm trang ở `engine/vu_tru_can_cu.py`, cổng `POST /api/vu-tru/luc`. Chờ CEO xem và duyệt gộp.
 - **Bỏ khỏi trang:** nhãn Cát / Bình / Hung (lấy số dư chia ba), vòng sao Tử Vi mô phỏng, câu gợi ý viết sẵn, bảng điểm Thiên / Địa.
 - **Sửa số đo:** tiết khí theo thời khắc chuyển tiết thật (phép cũ sai tiết ở 11,7% thời điểm thử), độ sáng trăng, Trực của ngày.
@@ -32,10 +38,11 @@
 - **CEO:** "/goal làm hết kế hoạch đã định.", rồi "Gộp cả ba". PR #110, #111, #113 đã gộp; bản `4606ca55` lên máy chủ 23/12 lúc 23:14, thử ba lá đúng.
 - **Đợt 5 ở nhánh `feat/tu-vi-dot-5-nguyen-ly-don-ma`:** lời vì sao (`data/tu_vi/goc_khi.json`), gói `engine/tu_vi/phu_the/`, trang lá số ở
   `client/webapp/src/components/laso/`, bài 99 xu lưu riêng theo bảng Tứ Hóa (`analyzer._loai_theo_phai`).
-- **Còn nợ:** đọc một bài 99 xu theo bảng Tứ Hóa khác mặc định do máy viết thật; đêm 23/12 MiniMax hết lượt nên chưa thử được.
+- **Đã trả nợ 24/12:** đọc một bài 99 xu theo bảng Tứ Hóa khác mặc định do máy viết thật; ra nhiều lỗi, xem ADR-0036.
 - **Sửa sau khi đọc lá thật:** câu mở đầu "Nếu Vũ Khúc Hóa Kỵ…" từng hiện cho lá Vũ Khúc không hóa Kỵ (`khop_la.neu_hoa`).
 - **Thêm cổng `/api/tu-vi`:** phải có màn hình gọi, hoặc ghi lý do trong `tests/test_cong_tu_vi_co_nguoi_goi.py`.
-- **Chờ CEO:** chọn chỗ cất ảnh lá bài gốc; chọn phái cho cách an Hỏa Tinh, Linh Tinh.
+- **CEO chốt:** "Giữ Trung Châu, ảnh gốc cất ở máy chủ công ty" → ADR-0025 bổ sung, ADR-0035 (nhánh `feat/hoa-linh-ghi-chu-va-anh-la-bai`).
+- **Chờ CEO:** khoá máy viết riêng cho trang (trang và máy dev đang chung một khoá MiniMax).
 
 ## Phiên 2026-12-23 (đêm): dọn sạch Tử Vi, đợt 4 — ADR-0030
 - **CEO:** "/goal làm hết kế hoạch đã định." Mỗi đợt một yêu cầu gộp, xếp chồng nhau; gộp vẫn chờ CEO.
@@ -82,7 +89,7 @@
 - **CEO:** "đồng ý nhé" (gộp #105 và thử bài thật; nối lại kho chính có sao lưu; dùng Google thêm tối đa 500 nghìn). Đã tiêu chừng 18 USD.
 - **Hoàng Cực quyển hạ:** 442 trang có bản dịch nháp, ngoài git ([bản đồ quyển hạ](design/HOANG-CUC-QUYEN-HA-BAN-NHAP.md)). Dịch kỹ thì bắt đầu từ chương 12.
 - **114 lá số mẫu:** máy đọc 2.609 chỗ sao ([mục 3b](design/TOAN-THU-HAN-HINH-VA-LA-SO-MAU.md)). Máy an 23 sao trùng sách 99%.
-  **Hỏa, Linh trong sách an theo chi năm, không đếm giờ (147/147 chỗ)**; máy đang theo lối Trung Châu, sổ luật gốc lại dẫn «Toàn Thư». Chờ quyết ở mảng Tử Vi.
+  **Hỏa, Linh trong sách an theo chi năm, không đếm giờ (147/147 chỗ)**; máy đang theo lối Trung Châu, sổ luật gốc lại dẫn «Toàn Thư». CEO chốt giữ Trung Châu; đã sửa sổ và thêm ghi chú.
 
 ## Phiên 2026-12-23 (khuya): dọn sạch Tử Vi, đợt 2 — ADR-0025
 - **Đợt 1 đã gộp (PR #104) và lên máy chủ** (`9eb230e8`, đẩy tay); thử ba lá trên trang thật, không còn ý đã loại lọt ra.
