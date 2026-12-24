@@ -162,6 +162,7 @@
 </template>
 
 <script setup>
+import { kemMui } from "../lib/dongHo.js";
 import { ref, onMounted } from "vue";
 import { activeBirthDatetime } from "../stores/userDataStore.js";
 import PersonPicker from "./PersonPicker.vue";
@@ -182,10 +183,10 @@ async function runLuanCon() {
   try {
     const r = await fetch("/api/tu-vi/luan-con", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+      body: JSON.stringify(kemMui({
         birth_con: con.value.birth, gender_con: con.value.gender,
         bo_birth: con.value.bo || null, me_birth: con.value.me || null,
-      }),
+      })),
     });
     const d = await r.json();
     if (d.error) lerr.value = d.error; else luancon.value = d;
@@ -197,7 +198,7 @@ async function runPhuc() {
   try {
     const r = await fetch("/api/tu-vi/cung-sau", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ birth: pbirth.value, gender: pgender.value }),
+      body: JSON.stringify(kemMui({ birth: pbirth.value, gender: pgender.value })),
     });
     const d = await r.json();
     if (d.error) perr.value = d.error; else phuc.value = d;
@@ -215,10 +216,10 @@ async function runNha() {
   try {
     const r = await fetch("/api/tu-vi/gia-dao", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+      body: JSON.stringify(kemMui({
         birth1: h.value.birth, gender1: h.value.gender, ten1: h.value.ten || "Chồng",
         birth2: w.value.birth, gender2: w.value.gender, ten2: w.value.ten || "Vợ",
-      }),
+      })),
     });
     const d = await r.json();
     if (d.error) err.value = d.error; else nha.value = d;

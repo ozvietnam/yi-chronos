@@ -61,7 +61,7 @@ describe("TimGioSinh", () => {
     expect(host.textContent).not.toMatch(/chắc chắn|100%|70%/);
     const { gioSinhCho } = await import("../lib/gioSinhChon.js");
     nut("Dùng giờ Tỵ").click(); await cho();
-    expect(gioSinhCho.value).toEqual({ sinh: "1979-05-03T10:00", gioi: "nam", gio: "Tỵ", daLui: false });
+    expect(gioSinhCho.value).toEqual({ sinh: "1979-05-03T10:00", gioi: "nam", gio: "Tỵ", timezone: undefined, daLui: false });
     expect(daChon).toHaveLength(1);
   });
 

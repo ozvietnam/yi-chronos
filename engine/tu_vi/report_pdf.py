@@ -215,6 +215,7 @@ def build_html(person_key: str, user_id: Optional[int] = None) -> tuple[str, Per
     name = cc.get("person_name") if cc else person_key
     birth = cc.get("anh_birth") if cc else None
     gender = "nam"  # default
+    mui = "Asia/Ho_Chi_Minh"
 
     # If no birth in cache, try to get from auth DB
     if not birth:
@@ -225,12 +226,12 @@ def build_html(person_key: str, user_id: Optional[int] = None) -> tuple[str, Per
             if db.exists():
                 conn = sqlite3.connect(str(db))
                 row = conn.execute(
-                    "SELECT name, gender, birth_datetime_local FROM user_persons WHERE person_key=?",
+                    "SELECT name, gender, birth_datetime_local, timezone FROM user_persons WHERE person_key=?",
                     (person_key,),
                 ).fetchone()
                 conn.close()
                 if row:
-                    name, gender, birth = row[0], row[1] or "nam", row[2]
+                    name, gender, birth, mui = row[0], row[1] or "nam", row[2], row[3] or mui
         except Exception:
             pass
 
@@ -244,9 +245,9 @@ def build_html(person_key: str, user_id: Optional[int] = None) -> tuple[str, Per
         raise ValueError(f"Cannot resolve birth datetime for person_key={person_key}")
 
     person = Person(person_key=person_key, name=name or person_key,
-                    birth_datetime_local=birth, gender=gender or "nam",
+                    birth_datetime_local=birth, gender=gender or "nam", timezone=mui,
                     user_id=user_id)
-    ls = _cast_chart(birth, gender or "nam")
+    ls = _cast_chart(birth, gender or "nam", mui)
 
     sections = [_format_chart_overview(person, ls)]
 

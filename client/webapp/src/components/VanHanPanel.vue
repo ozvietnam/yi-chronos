@@ -10,6 +10,7 @@
 import { computed, ref, watch } from "vue";
 import { tuviPersonBirth, tuviPersonGender, tuviPersonName } from "../stores/tuviPersonStore.js";
 import { kemTuHoaPhai, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
+import { kemMui } from "../lib/dongHo.js";
 
 // Ngày sinh: ưu tiên props (chart VỪA AN SAO ở panel cha) → fallback store (người đang chọn).
 // Bảo đảm "nhập ngày sinh → an sao → vận hạn" luôn khớp đúng lá số user vừa lập, không lệ thuộc
@@ -62,12 +63,12 @@ const litHoa = computed(() =>
 );
 
 function body() {
-  const b = kemTuHoaPhai({
+  const b = kemTuHoaPhai(kemMui({
     birth_datetime_local: birthVal.value,
     gender: genderVal.value,
     tang: tang.value,
     want_llm: false,
-  });
+  }));
   if (tang.value === "dai_van") b.cycle_index = cycle.value;
   if (["luu_nien", "luu_nguyet", "tuan", "luu_nhat"].includes(tang.value)) b.year = year.value;
   if (["luu_nguyet", "tuan", "luu_nhat"].includes(tang.value)) b.month = month.value;
@@ -83,12 +84,12 @@ async function loadArc() {
   try {
     const resp = await fetch("/api/tu-vi/van-han", {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
-      body: JSON.stringify(kemTuHoaPhai({
+      body: JSON.stringify(kemTuHoaPhai(kemMui({
         birth_datetime_local: birthVal.value,
         gender: genderVal.value,
         tang: "life_arc", buoc: arcBuoc.value,
         tu_nam: arcTuNam.value, den_nam: arcDenNam.value,
-      })),
+      }))),
     });
     const d = await resp.json();
     if (d.status !== "ok") throw new Error(d.reason || d.status || "lỗi");

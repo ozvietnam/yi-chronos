@@ -112,9 +112,9 @@ def _ngu_hanh_relation(h1: str, h2: str) -> tuple[str, str]:
     return "unknown", ""
 
 
-def _parse_person(birth_iso: str, name: str = "") -> PersonInfo:
+def _parse_person(birth_iso: str, name: str = "", timezone: str | None = None) -> PersonInfo:
     from core.chronos import calculate_chronos_state
-    state = calculate_chronos_state(birth_iso, "Asia/Ho_Chi_Minh")
+    state = calculate_chronos_state(birth_iso, timezone or "Asia/Ho_Chi_Minh")
     ys, yb = state.ganzhi.year.split()
     ds, db = state.ganzhi.day.split()
     nap_am_name, nap_am_hanh = NAP_AM.get((ys, yb), ("Unknown", "?"))
@@ -129,10 +129,11 @@ def _parse_person(birth_iso: str, name: str = "") -> PersonInfo:
 def analyze_compatibility(
     birth_a_iso: str, birth_b_iso: str,
     name_a: str = "A", name_b: str = "B",
+    timezone_a: str | None = None, timezone_b: str | None = None,
 ) -> CompatResult:
     """Phân tích hợp tuổi hôn nhân."""
-    pa = _parse_person(birth_a_iso, name_a)
-    pb = _parse_person(birth_b_iso, name_b)
+    pa = _parse_person(birth_a_iso, name_a, timezone_a)
+    pb = _parse_person(birth_b_iso, name_b, timezone_b)
 
     total = 0
     warnings = []

@@ -8,6 +8,7 @@
  */
 import { computed } from "vue";
 import { persons, activePerson, activePersonKey, setActivePerson, personLabel } from "../stores/userDataStore.js";
+import GioDongHo from "./GioDongHo.vue";
 
 const hasPerson = computed(() => !!activePerson.value);
 const list = computed(() => persons.value || []);
@@ -47,6 +48,7 @@ function goProfiles() { window.dispatchEvent(new CustomEvent("yi-nav-tab", { det
         {{ list.length > 1 ? "＋ Hồ sơ" : "Đổi người" }}
       </button>
     </template>
+    <GioDongHo v-if="hasPerson" :sinh="activePerson.birth_datetime_local || ''" />
     <template v-else>
       <span class="apb-ic">👤</span>
       <span class="apb-name">Chưa có hồ sơ</span>

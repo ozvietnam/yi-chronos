@@ -54,6 +54,8 @@ export function useActivePersonBirth(birthRef, opts = {}) {
   watch(() => activePerson.value?.person_key, () => sync(true));
   // Đổi birth của CÙNG người (sửa profile) → đồng bộ.
   watch(() => activePerson.value?.birth_datetime_local, () => sync(false));
+  // Khách vừa trả lời đồng hồ nơi sinh (ADR-0040): ngày sinh trên giấy không đổi mà lá số đổi → chạy lại.
+  watch(() => activePerson.value?.timezone, (moi, cu) => { if (moi && cu && moi !== cu) sync(true); });
 
   // Tùy chọn: panel phương Tây cần lat/lon.
   if (onLatLon) {

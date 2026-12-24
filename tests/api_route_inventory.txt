@@ -141,6 +141,7 @@ GET /api/email/resend/status
 POST /api/email/resend/test
 POST /api/family-resonance
 POST /api/feedback
+GET /api/gio-sinh/doi-gio
 GET /api/gio-sinh/luc
 POST /api/gio-sinh/tim
 POST /api/gop-y

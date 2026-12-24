@@ -57,6 +57,7 @@ from api.schemas import (
 )
 from collectors.jpl_horizons import get_planet_positions
 from collectors.noaa_swpc import get_current_kp
+from core import doi_gio
 from core.chronos import calculate_chronos_state, parse_local_datetime
 from core.config import ALGORITHM_VERSION, ZIWEI_RULESET_ID, ZIWEI_RULESET_LABEL, ZIWEI_SCHOOL
 from core.hexagram import (
@@ -564,6 +565,7 @@ def vu_tru_luc(request: LucRequest) -> dict[str, object]:
     """
     try:
         local_dt = parse_local_datetime(request.at, request.timezone)
+        mui = doi_gio.mui_dung(local_dt, request.timezone)
     except (ValueError, KeyError) as exc:
         raise HTTPException(status_code=422, detail="Ngày giờ hoặc múi giờ không đọc được.") from exc
     if not 1900 <= local_dt.year <= 2100:
@@ -571,7 +573,7 @@ def vu_tru_luc(request: LucRequest) -> dict[str, object]:
     co_noi = request.lat is not None and request.lon is not None
     luc = chup_luc(
         local_dt,
-        mui_gio=request.timezone,
+        mui_gio=mui,
         lat=request.lat if co_noi else HA_NOI[0],
         lon=request.lon if co_noi else HA_NOI[1],
     )
@@ -609,6 +611,7 @@ def natal_universe(
     lon: float = 105.85,
     tz_hours: float = 7.0,
     year: int | None = None,
+    mui: str | None = None,
 ) -> dict[str, object]:
     """Lá số trên nền vũ trụ: bầu trời THẬT lúc sinh + địa bàn Tử Vi KÝ HIỆU.
 
@@ -621,6 +624,8 @@ def natal_universe(
     - lat, lon: nơi sinh (mặc định Hà Nội).
     - tz_hours: múi giờ nếu `at` không có offset (mặc định +7).
     """
+    if tz_hours == 7:                    # người sinh ở Việt Nam 1943–1975: lùi giờ đồng hồ trước (ADR-0040)
+        at = doi_gio.gio_chuan(at, mui)
     dt = datetime.fromisoformat(at.replace("Z", "+00:00"))
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone(timedelta(hours=tz_hours)))
@@ -926,7 +931,7 @@ def van_trong_van_with_family(payload: dict) -> dict[str, object]:
     family = _parse_family_members(payload.get("members"))
     start_iso = payload.get("start_date")
     if start_iso:
-        start_dt = _dt.fromisoformat(start_iso).replace(tzinfo=ZoneInfo(timezone))
+        start_dt = _dt.fromisoformat(start_iso).replace(tzinfo=ZoneInfo(doi_gio.mui_hien_tai(timezone)))
     else:
         start_dt = None
 
@@ -1064,7 +1069,7 @@ def van_trong_van(
 
     natal = compute_natal_hexagram(birth_datetime_local, timezone)
     if start_date:
-        start_dt = datetime.fromisoformat(start_date).replace(tzinfo=ZoneInfo(timezone))
+        start_dt = datetime.fromisoformat(start_date).replace(tzinfo=ZoneInfo(doi_gio.mui_hien_tai(timezone)))
     else:
         start_dt = None
     result = compute_van_trong_van(
@@ -1187,7 +1192,7 @@ def hexagram_auto_audit() -> dict[str, object]:
 @app.post("/api/calendar-convert")
 def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
     local_dt = parse_local_datetime(request.datetime_local, request.timezone)
-    zone = ZoneInfo(request.timezone)
+    zone = local_dt.tzinfo
     tz_offset_hours = local_dt.utcoffset().total_seconds() / 3600 if local_dt.utcoffset() else 7.0
 
     if request.source_calendar == "solar":
@@ -1852,6 +1857,8 @@ class BatTuCompatibilityRequest(BaseModel):
     person_a_gender: str = "nam"
     person_b_gender: str = "nữ"
     timezone: str = "Asia/Ho_Chi_Minh"
+    person_a_timezone: str | None = None   # hai người sinh hai nơi thì đồng hồ có thể khác nhau (ADR-0040)
+    person_b_timezone: str | None = None
     relationship_type: str = "spouse"
 
 
@@ -1866,12 +1873,12 @@ def bat_tu_compatibility(request: BatTuCompatibilityRequest, caller: dict = Depe
 
     chart_a = cast_bat_tu(
         birth_datetime_local=request.person_a_birth,
-        timezone=request.timezone,
+        timezone=request.person_a_timezone or request.timezone,
         gender=request.person_a_gender,
     )
     chart_b = cast_bat_tu(
         birth_datetime_local=request.person_b_birth,
-        timezone=request.timezone,
+        timezone=request.person_b_timezone or request.timezone,
         gender=request.person_b_gender,
     )
     result = analyze_compatibility(chart_a, chart_b, request.relationship_type)
@@ -5527,6 +5534,8 @@ class LifeOverviewRequest(BaseModel):
     name: str = "Bạn"
     spouse_birth_iso: str | None = None
     spouse_name: str = "Người kia"
+    timezone: str = "Asia/Ho_Chi_Minh"
+    spouse_timezone: str | None = None
 
 
 @app.post("/api/yi-wiki/life-overview")
@@ -5537,6 +5546,7 @@ def yi_wiki_life_overview(req: LifeOverviewRequest) -> dict:
         r = generate_life_overview(
             birth_iso=req.birth_iso, gender=req.gender, name=req.name,
             spouse_birth_iso=req.spouse_birth_iso, spouse_name=req.spouse_name,
+            timezone=req.timezone, spouse_timezone=req.spouse_timezone,
         )
         return {"status": "ok", **r}
     except Exception:
@@ -5549,13 +5559,15 @@ class MarriageCompatRequest(BaseModel):
     birth_b_iso: str
     name_a: str = "Người A"
     name_b: str = "Người B"
+    timezone_a: str | None = None
+    timezone_b: str | None = None
 
 
 @app.post("/api/yi-wiki/marriage-compat")
 def yi_wiki_marriage_compat(req: MarriageCompatRequest, caller: dict = Depends(require_caller)) -> dict:
     from engine.yi_wiki.marriage_compat import analyze_compatibility
     try:
-        r = analyze_compatibility(req.birth_a_iso, req.birth_b_iso, req.name_a, req.name_b)
+        r = analyze_compatibility(req.birth_a_iso, req.birth_b_iso, req.name_a, req.name_b, req.timezone_a, req.timezone_b)
         return {
             "status": "ok",
             "person_a": {"name": r.person_a.name,
@@ -5934,6 +5946,7 @@ class LuuVanSnapshotRequest(BaseModel):
 
     # Cách 2: solar string
     birth_solar: str | None = None     # vd "1988-06-05 23:30"
+    timezone: str | None = None        # đồng hồ nơi sinh (ADR-0040)
 
     # Cách 3: lunar trực tiếp (deprecated soft — giữ cho UI cũ)
     birth_year_chi: str | None = None
@@ -6012,7 +6025,7 @@ def yi_wiki_luu_van_snapshot(req: LuuVanSnapshotRequest, request: Request) -> di
 
     # Cấp 2: từ solar string
     if birth is None and req.birth_solar:
-        birth, birth_lunar_info = _solar_to_birthinfo(req.birth_solar)
+        birth, birth_lunar_info = _solar_to_birthinfo(doi_gio.gio_chuan(req.birth_solar, req.timezone))
         birth_source = "solar_input"
 
     # Cấp 3: lunar trực tiếp (backward compat)
@@ -6086,7 +6099,7 @@ def _fetch_person_birth_iso(person_id: str, user_id: str | None) -> str | None:
         from engine.yi_hermes.persons import get_person
         p = get_person(person_id)
         if p:
-            return p.birth_datetime_local
+            return doi_gio.gio_chuan(p.birth_datetime_local, p.timezone)
     except Exception:
         pass
     return None
@@ -6105,6 +6118,7 @@ class NhatKyCreateRequest(BaseModel):
     importance: int = 3
     sentiment: str = "chua_ro"
     birth_solar: str | None = None   # nếu không cấp, load từ profile DB
+    timezone: str | None = None        # đồng hồ nơi sinh (ADR-0040)
 
 
 class NhatKyUpdateOutcomeRequest(BaseModel):
@@ -6112,10 +6126,10 @@ class NhatKyUpdateOutcomeRequest(BaseModel):
     sentiment: str | None = None
 
 
-def _resolve_birth_solar(request: Request, supplied: str | None) -> str | None:
-    """Resolve birth_solar: supplied param hoặc auto từ user profile."""
+def _resolve_birth_solar(request: Request, supplied: str | None, timezone: str | None = None) -> str | None:
+    """Giờ sinh đã lùi (ADR-0040): lấy từ yêu cầu, không có thì từ hồ sơ."""
     if supplied:
-        return supplied
+        return doi_gio.gio_chuan(supplied, timezone)
     user = _get_current_user_optional(request)
     if user and user.get("birth_iso"):
         return user["birth_iso"]
@@ -6136,7 +6150,7 @@ def yi_wiki_nhat_ky_create(req: NhatKyCreateRequest, request: Request) -> dict:
     require_user(request)
     from engine.yi_wiki.nhat_ky_van import create_entry, entry_to_dict
     user_id = _resolve_user_id(request)
-    birth = _resolve_birth_solar(request, req.birth_solar)
+    birth = _resolve_birth_solar(request, req.birth_solar, req.timezone)
     if not birth:
         raise HTTPException(400, "Không có birth_solar — không thể snapshot 7 vòng. Đăng nhập hoặc cấp birth_solar.")
     entry = create_entry(
@@ -6214,6 +6228,7 @@ def yi_wiki_nhat_ky_delete(entry_id: int, request: Request) -> dict:
 
 class TimelineRequest(BaseModel):
     birth_solar: str | None = None
+    timezone: str | None = None        # đồng hồ nơi sinh (ADR-0040)
     year_chi_list: list[str]    # vd ["Ất Tỵ", "Bính Ngọ", "Đinh Mùi"] (3 năm)
     months: list[int] | None = None
 
@@ -6223,7 +6238,7 @@ def yi_wiki_luu_van_timeline(req: TimelineRequest, request: Request) -> dict:
     """Timeline 12 Lưu Nguyệt qua N năm — so sánh."""
     from engine.yi_wiki.luu_van import BirthInfo, timeline_luu_nguyet_nam
     from engine.yi_wiki.lich_conversion import parse_solar_string, solar_to_lunar
-    birth_solar = _resolve_birth_solar(request, req.birth_solar)
+    birth_solar = _resolve_birth_solar(request, req.birth_solar, req.timezone)
     if not birth_solar:
         raise HTTPException(400, "Không có birth_solar")
     bs = parse_solar_string(birth_solar)
@@ -6241,6 +6256,7 @@ def yi_wiki_luu_van_timeline(req: TimelineRequest, request: Request) -> dict:
 class LuuVanLLMRequest(BaseModel):
     """Tổng đọc 7 vòng dùng LLM."""
     birth_solar: str | None = None
+    timezone: str | None = None        # đồng hồ nơi sinh (ADR-0040)
     now_solar: str | None = None
     user_question: str | None = None  # câu hỏi cụ thể (tùy chọn)
 
@@ -6258,7 +6274,7 @@ def yi_wiki_luu_van_llm_tong_doc(req: LuuVanLLMRequest, request: Request) -> dic
     from engine.yi_wiki.lich_conversion import parse_solar_string, solar_to_lunar
     from engine.yi_wiki.luan_sau_kinhdich import call_llm_luan_sau
 
-    birth_solar = _resolve_birth_solar(request, req.birth_solar)
+    birth_solar = _resolve_birth_solar(request, req.birth_solar, req.timezone)
     if not birth_solar:
         raise HTTPException(400, "Không có birth_solar")
 

@@ -1056,8 +1056,9 @@ def life_arc(person: dict, tu_nam: int, den_nam: int, buoc: str = "thang") -> di
         if buoc == "nam" and span > 100:
             raise ValueError("buoc='nam': khoảng năm ≤ 100")
 
+    from core.doi_gio import gio_chuan
     from engine.tu_vi.from_birth import cast_la_so_from_birth
-    birth = person["birth_datetime_local"]
+    birth = gio_chuan(person["birth_datetime_local"], person.get("timezone"))   # ADR-0040: mọi tầng dưới nhận giờ đã lùi
     gender = person.get("gender") or "nam"
     la_so = cast_la_so_from_birth(birth_datetime_local=birth, gender=gender,
                                   tu_hoa_phai=person.get("tu_hoa_phai"))
@@ -1099,8 +1100,9 @@ def van_han_luan(person: dict, tang: str, *, want_llm: bool = True, **kw) -> dic
     + đủ nguồn + provider sẵn). Thiếu nguồn → luan="" + reason, KHÔNG bịa.
     """
     from engine.tu_vi import loi_han
+    from core.doi_gio import gio_chuan
     from engine.tu_vi.from_birth import cast_la_so_from_birth
-    birth = person["birth_datetime_local"]
+    birth = gio_chuan(person["birth_datetime_local"], person.get("timezone"))   # ADR-0040: mọi tầng dưới nhận giờ đã lùi
     gender = person.get("gender") or "nam"
     la_so = cast_la_so_from_birth(birth_datetime_local=birth, gender=gender,
                                   tu_hoa_phai=person.get("tu_hoa_phai"))

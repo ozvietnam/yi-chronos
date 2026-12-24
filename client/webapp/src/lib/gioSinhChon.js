@@ -5,7 +5,7 @@
 import { ref } from "vue";
 import { sangMuc } from "./loiDeHieu.js";
 
-export const gioSinhCho = ref(null);   // { sinh: "YYYY-MM-DDTHH:mm", gioi: "nam" | "nữ", gio: "Mão" }
+export const gioSinhCho = ref(null);   // { sinh: "YYYY-MM-DDTHH:mm", gioi: "nam" | "nữ", gio: "Mão", timezone, daLui }: giờ trên đồng hồ năm ấy (ADR-0040)
 
 export function dungGioSinh(chon) {
   gioSinhCho.value = chon;

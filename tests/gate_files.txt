@@ -74,6 +74,7 @@ tests/test_gieo_duyen.py
 tests/test_gieo_duyen_content_quality.py
 tests/test_gieo_que_api.py
 tests/test_gio_sinh_doi_gio.py
+tests/test_gio_sinh_doi_gio_api.py
 tests/test_gio_sinh_tim_gio.py
 tests/test_gps_engine.py
 tests/test_guest_throttle.py
@@ -110,6 +111,7 @@ tests/test_luc_hao_than_sat.py
 tests/test_luc_hao_timing.py
 tests/test_luc_hao_void_timing.py
 tests/test_luc_hao_xiu.py
+tests/test_lui_gio_moi_cong.py
 tests/test_lunar_calendar.py
 tests/test_lunar_returns.py
 tests/test_luu_nguyet.py

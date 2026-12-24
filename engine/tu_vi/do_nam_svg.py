@@ -35,11 +35,11 @@ def _esc(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def do_nam_svg(birth: str, gender: str, year: int) -> str:
+def do_nam_svg(birth: str, gender: str, year: int, timezone: str = "Asia/Ho_Chi_Minh") -> str:
     from engine.tu_vi.analyzer import _cast_chart
     from engine.hoang_cuc.khoi_so import year_que_method
 
-    ls = _cast_chart(birth, gender)
+    ls = _cast_chart(birth, gender, timezone)
     sb = {}                                  # sao → chi
     for s, b in ls["chinh_tinh"].items():
         sb[s] = CHI[b]

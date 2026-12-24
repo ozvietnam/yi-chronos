@@ -640,6 +640,7 @@
 </template>
 
 <script setup>
+import { kemMui } from "../lib/dongHo.js";
 import { computed, ref, h, onMounted } from "vue";
 import manuscript from "../content/gieo-duyen.md?raw";
 import { activeBirthDatetime, activePerson } from "../stores/userDataStore.js";
@@ -912,7 +913,7 @@ async function runDuyenTho() {
   try {
     const r = await fetch("/api/tu-vi/duyen-tho", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(kemTuHoaPhai({ birth: db.value, gender: dg.value })),
+      body: JSON.stringify(kemTuHoaPhai(kemMui({ birth: db.value, gender: dg.value }))),
     });
     const d = await r.json();
     dtho.value = d.narrative || ("Lỗi: " + (d.error || "thử lại"));
@@ -933,7 +934,7 @@ async function runSoSanh() {
   try {
     const r = await fetch("/api/tu-vi/so-sanh-duyen", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(kemTuHoaPhai({ me: soMe.value, others })),
+      body: JSON.stringify(kemTuHoaPhai({ me: kemMui(soMe.value), others: others.map(kemMui) })),
     });
     const d = await r.json();
     if (d.error) soErr.value = d.error; else soRes.value = d;
@@ -979,7 +980,7 @@ async function runDuyen() {
   try {
     const r = await fetch("/api/tu-vi/duyen", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(kemTuHoaPhai({ birth: db.value, gender: dg.value })),
+      body: JSON.stringify(kemTuHoaPhai(kemMui({ birth: db.value, gender: dg.value }))),
     });
     const d = await r.json();
     if (d.error) derr.value = d.error; else dres.value = d;
@@ -1009,10 +1010,10 @@ async function run() {
   try {
     const r = await fetch("/api/tu-vi/hop-hon", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(kemTuHoaPhai({
+      body: JSON.stringify(kemTuHoaPhai(kemMui({
         birth1: b1.value, gender1: g1.value, ten1: n1.value || "Người 1",
         birth2: b2.value, gender2: g2.value, ten2: n2.value || "Người 2",
-      })),
+      }))),
     });
     const d = await r.json();
     if (d.error) { err.value = d.error; } else { res.value = d; }

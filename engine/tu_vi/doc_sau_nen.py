@@ -68,7 +68,7 @@ def _con_song(d: dict | None) -> bool:
 
 
 def _ky(p: A.Person) -> str:
-    return A._chu_ky(p.birth_datetime_local, p.gender)
+    return A._chu_ky(p.birth_datetime_local, p.gender, p.timezone)
 
 
 def _cung_bai(d: dict, p: A.Person) -> bool:

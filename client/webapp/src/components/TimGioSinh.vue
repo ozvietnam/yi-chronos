@@ -115,7 +115,7 @@ const loiKhuyen = computed(() => ({
 }[du.value?.ket_qua?.muc] || ""));
 
 function chon(u) {
-  const c = { sinh: u.ma, gioi: o.gioi, gio: u.ten, daLui: !!du.value?.doi_gio };
+  const c = { sinh: u.giay || u.ma, gioi: o.gioi, gio: u.ten, timezone: u.timezone, daLui: !!u.giay && u.giay !== u.ma };
   dungGioSinh(c);
   emit("chon", c);
 }

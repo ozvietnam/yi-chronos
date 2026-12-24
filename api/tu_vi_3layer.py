@@ -264,7 +264,7 @@ async def render_from_birth(birth: BirthInput) -> dict:
     # Việc 3 — đại vận hiện tại (BIẾN): tuổi mụ → cycle đang đi, cung vận = "Mệnh 10 năm"
     from engine.tu_vi.from_birth import tuoi_mu as _tuoi_mu
     birth_year = int(birth.birth_datetime_local[:4])
-    age_mu = _tuoi_mu(birth.birth_datetime_local)  # theo năm ÂM LỊCH, không theo năm dương
+    age_mu = _tuoi_mu(birth.birth_datetime_local, timezone=birth.timezone)  # theo năm ÂM LỊCH, không theo năm dương
     dai_van_hien_tai = None
     cur = next((dv for dv in (ls.get("dai_van") or [])
                 if dv["start_age"] <= age_mu <= dv["end_age"]), None)
@@ -360,7 +360,7 @@ async def narrative_from_birth(birth: NarrativeBirthInput, request: Request,
     from engine.tu_vi.vong_doi import giai_doan_song, buoc_ngoat_dai_van, tin_hieu_nam_xem
     ls_in = base["la_so_input"]
     nam_xem = nam_am_lich_hien_tai()   # tháng 1–2 dương trước Tết vẫn là năm âm cũ
-    tuoi_mu = _tuoi_mu(birth.birth_datetime_local)
+    tuoi_mu = _tuoi_mu(birth.birth_datetime_local, timezone=birth.timezone)
     gender_c = ls_in.get("gender", "M")
     ls_in["vong_doi"] = giai_doan_song(tuoi_mu, gender_c)
     ls_in["buoc_ngoat_nhac"] = buoc_ngoat_dai_van(ls_in.get("dai_van_hien_tai"))
@@ -515,14 +515,28 @@ async def save_user_feedback(fb: FeedbackInput, request: Request) -> dict:
     return {"ok": True, "id": fid}
 
 
-class HopHonInput(_CoPhai):
+class _HaiNguoi(_CoPhai):
+    """Hai người sinh ở hai nơi thì đồng hồ có thể khác nhau (ADR-0040); bỏ trống thì dùng chung `timezone`."""
+    timezone: str = Field("Asia/Ho_Chi_Minh")
+    timezone1: Optional[str] = None
+    timezone2: Optional[str] = None
+
+    @property
+    def mui1(self) -> str:
+        return self.timezone1 or self.timezone
+
+    @property
+    def mui2(self) -> str:
+        return self.timezone2 or self.timezone
+
+
+class HopHonInput(_HaiNguoi):
     birth1: str = Field(..., description="Ngày giờ sinh người 1 (ISO local, vd 1988-06-05T23:30)")
     gender1: str = Field("nam", description="nam | nữ")
     ten1: str = Field("Người 1")
     birth2: str = Field(..., description="Ngày giờ sinh người 2")
     gender2: str = Field("nữ")
     ten2: str = Field("Người 2")
-    timezone: str = Field("Asia/Ho_Chi_Minh")
 
 
 @router.post("/hop-hon", dependencies=[Depends(cast_throttle)])
@@ -542,14 +556,14 @@ async def hop_hon(inp: HopHonInput) -> dict:
     g1, g2 = _gc(inp.gender1), _gc(inp.gender2)
     try:
         base1 = await render_from_birth(BirthInput(
-            birth_datetime_local=inp.birth1, timezone=inp.timezone, gender=g1, tu_hoa_phai=inp.tu_hoa_phai))
+            birth_datetime_local=inp.birth1, timezone=inp.mui1, gender=g1, tu_hoa_phai=inp.tu_hoa_phai))
         base2 = await render_from_birth(BirthInput(
-            birth_datetime_local=inp.birth2, timezone=inp.timezone, gender=g2, tu_hoa_phai=inp.tu_hoa_phai))
+            birth_datetime_local=inp.birth2, timezone=inp.mui2, gender=g2, tu_hoa_phai=inp.tu_hoa_phai))
         ls1, ls2 = base1["la_so_input"], base2["la_so_input"]
-        p1 = extract_tu_tru(inp.birth1, inp.timezone)
-        p2 = extract_tu_tru(inp.birth2, inp.timezone)
-        q1 = cast_ha_lac(birth_datetime_local=inp.birth1, timezone=inp.timezone, gender=g1).get("tien_thien_quai")
-        q2 = cast_ha_lac(birth_datetime_local=inp.birth2, timezone=inp.timezone, gender=g2).get("tien_thien_quai")
+        p1 = extract_tu_tru(inp.birth1, inp.mui1)
+        p2 = extract_tu_tru(inp.birth2, inp.mui2)
+        q1 = cast_ha_lac(birth_datetime_local=inp.birth1, timezone=inp.mui1, gender=g1).get("tien_thien_quai")
+        q2 = cast_ha_lac(birth_datetime_local=inp.birth2, timezone=inp.mui2, gender=g2).get("tien_thien_quai")
     except Exception as e:
         return {"error": f"Lỗi lập lá số: {e}"}
 
@@ -640,14 +654,13 @@ async def duyen_ca_nhan_endpoint(inp: DuyenInput) -> dict:
     }
 
 
-class GiaDaoInput(_CoPhai):
+class GiaDaoInput(_HaiNguoi):
     birth1: str
     gender1: str = "nam"
     ten1: str = "Chồng"
     birth2: str
     gender2: str = "nữ"
     ten2: str = "Vợ"
-    timezone: str = "Asia/Ho_Chi_Minh"
 
 
 @router.post("/gia-dao", dependencies=[Depends(cast_throttle)])
@@ -660,8 +673,8 @@ async def gia_dao(inp: GiaDaoInput) -> dict:
         return "nữ" if g in ("nữ", "nu", "F", "f") else "nam"
     g1, g2 = _gc(inp.gender1), _gc(inp.gender2)
     try:
-        b1 = await render_from_birth(BirthInput(birth_datetime_local=inp.birth1, timezone=inp.timezone, gender=g1, tu_hoa_phai=inp.tu_hoa_phai))
-        b2 = await render_from_birth(BirthInput(birth_datetime_local=inp.birth2, timezone=inp.timezone, gender=g2, tu_hoa_phai=inp.tu_hoa_phai))
+        b1 = await render_from_birth(BirthInput(birth_datetime_local=inp.birth1, timezone=inp.mui1, gender=g1, tu_hoa_phai=inp.tu_hoa_phai))
+        b2 = await render_from_birth(BirthInput(birth_datetime_local=inp.birth2, timezone=inp.mui2, gender=g2, tu_hoa_phai=inp.tu_hoa_phai))
     except Exception as e:
         return {"error": f"Lỗi lập lá số: {e}"}
     ls1, ls2 = b1["la_so_input"], b2["la_so_input"]
@@ -703,6 +716,8 @@ class LuanConInput(BaseModel):
     gender_con: str = Field("nam", description="nam | nữ")
     bo_birth: Optional[str] = Field(None, description="Ngày sinh của Bố (ISO; giờ tuỳ chọn) — cho đối chiếu trường khí")
     me_birth: Optional[str] = Field(None, description="Ngày sinh của Mẹ (ISO; giờ tuỳ chọn)")
+    bo_timezone: Optional[str] = None      # bố mẹ hay sinh 1943–1975, đồng hồ khác của con (ADR-0040)
+    me_timezone: Optional[str] = None
     timezone: str = "Asia/Ho_Chi_Minh"
 
 
@@ -717,13 +732,13 @@ async def luan_con(inp: LuanConInput) -> dict:
     def _gc(g):
         return "nữ" if g in ("nữ", "nu", "F", "f") else "nam"
 
-    def _nhat_chu_hanh(birth):
+    def _nhat_chu_hanh(birth, mui):
         """Hành nhật chủ từ ngày sinh (giờ tuỳ chọn → mặc định 12:00, day pillar ổn định)."""
         b = birth.strip()
         if "T" not in b:
             b = b + "T12:00"
         try:
-            pl = _pillars_list(extract_tu_tru(b, inp.timezone))
+            pl = _pillars_list(extract_tu_tru(b, mui or "Asia/Ho_Chi_Minh"))
             if len(pl) >= 3:
                 return CAN_NH.get(pl[2][0])
         except Exception:
@@ -740,11 +755,11 @@ async def luan_con(inp: LuanConInput) -> dict:
 
     parents = []
     if inp.bo_birth:
-        h = _nhat_chu_hanh(inp.bo_birth)
+        h = _nhat_chu_hanh(inp.bo_birth, inp.bo_timezone)
         if h:
             parents.append({"vai": "Bố", "hanh": h})
     if inp.me_birth:
-        h = _nhat_chu_hanh(inp.me_birth)
+        h = _nhat_chu_hanh(inp.me_birth, inp.me_timezone)
         if h:
             parents.append({"vai": "Mẹ", "hanh": h})
 
@@ -757,6 +772,7 @@ class _PersonIn(BaseModel):
     birth: str
     gender: str = "nam"
     ten: str = ""
+    timezone: Optional[str] = None      # đồng hồ nơi sinh của riêng người này (ADR-0040); bỏ trống thì theo cả nhóm
 
 
 class SoSanhInput(_CoPhai):
@@ -793,10 +809,11 @@ async def _so_sanh_duyen_core(inp: SoSanhInput) -> dict:
 
     async def _prep(p):
         g = _gc(p.gender)
+        mui = p.timezone or inp.timezone
         base = await render_from_birth(BirthInput(
-            birth_datetime_local=p.birth, timezone=inp.timezone, gender=g, tu_hoa_phai=inp.tu_hoa_phai))
-        return (base["la_so_input"], extract_tu_tru(p.birth, inp.timezone),
-                cast_ha_lac(birth_datetime_local=p.birth, timezone=inp.timezone, gender=g).get("tien_thien_quai"))
+            birth_datetime_local=p.birth, timezone=mui, gender=g, tu_hoa_phai=inp.tu_hoa_phai))
+        return (base["la_so_input"], extract_tu_tru(p.birth, mui),
+                cast_ha_lac(birth_datetime_local=p.birth, timezone=mui, gender=g).get("tien_thien_quai"))
 
     try:
         mls, mp, mq = await _prep(inp.me)

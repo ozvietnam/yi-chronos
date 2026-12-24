@@ -26,6 +26,7 @@ import PheMenhNgan from "./laso/PheMenhNgan.vue";
 import VanTheoNam from "./laso/VanTheoNam.vue";
 import { kemTuHoaPhai, nhanLuaChon } from "../composables/useTuHoaPhai.js";
 import { thangAmHienThi as ghiThangAm } from "../utils/thangAm.js";
+import { muiCua } from "../lib/dongHo.js";
 // 6 panel con chỉ hiện sau khi bấm (v-if mặc định false) → tải riêng khi mở,
 // để tab Lá số nhẹ hơn. PhuThaiViModal + ChuDePanel luôn dựng nên giữ import tĩnh.
 const CachCucPanel = lazyPanel(() => import("./CachCucPanel.vue"));
@@ -43,7 +44,7 @@ function moThuVienSao(saoVi) {
 
 const inputBirth = ref("");
 const inputGender = ref("nam");
-const inputTimezone = ref("Asia/Ho_Chi_Minh");
+const inputTimezone = computed(() => muiCua(inputBirth.value));   // theo hồ sơ (ADR-0040)
 const inputTargetYear = ref(new Date().getFullYear());
 const data = ref(null);
 const thangAmHienThi = computed(() => ghiThangAm(data.value));
@@ -150,10 +151,6 @@ function formatSolarDateTime(iso) {
 
     <div class="tvls-form">
       <!-- Ngày-giờ sinh + giới tính: nhập 1 lần ở tab Hồ sơ (ActivePersonBar trên). -->
-      <label>
-        <span>Múi giờ</span>
-        <input v-model="inputTimezone" type="text" />
-      </label>
       <label>
         <span>Năm muốn xem</span>
         <input v-model.number="inputTargetYear" type="number" min="1900" max="2100" />
