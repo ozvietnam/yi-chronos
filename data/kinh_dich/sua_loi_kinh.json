@@ -1,0 +1,438 @@
+{
+ "ghi_chu": "Chỗ sửa lỗi gõ của bản số hoá «Kinh Dịch trọn bộ». Mỗi chỗ: [trường, chữ cũ, chữ mới, chữ Hán làm căn cứ khi sửa đổi nghĩa]. Không sửa cách dịch của Ngô Tất Tố.",
+ "them": {
+  "53.2": {
+   "am": "Hồng tiệm vu bàn, ẩm thực hãn hãn",
+   "nghia": "Con sếu tiến chưng tảng đá, ăn uống hơn hớn, tốt",
+   "trang": 807,
+   "vi": "Khối này trong sách không ghi tên hào; chữ 吉 có trong bản Hán đối chiếu"
+  }
+ },
+ "sua": {
+  "1.tuong": [
+   ["nghia", "rnạnh", "mạnh"]
+  ],
+  "1.3": [
+   ["nghia", "tối dương rùng", "tối dường rùng"]
+  ],
+  "1.4": [
+   ["nghia", "Hặc nhảy", "Hoặc nhảy"]
+  ],
+  "2.3": [
+   ["nghia", "không cậy công? Thì", "không cậy công, thì"]
+  ],
+  "3.2": [
+   ["nghia", "đường cưỡi", "dường cưỡi"]
+  ],
+  "3.3": [
+   ["nghia", "không bằng bỏ đi thì", "không bằng bỏ; đi thì", "不如舍,往吝"]
+  ],
+  "4.que": [
+   ["nghia", "Mới bói bảo: hai, ba lần nhàm, không bảo", "Mới bói thì bảo; hai, ba lần thì nhàm, nhàm thì không bảo", "再三瀆,瀆則不告"]
+  ],
+  "4.3": [
+   ["nghia", "Chớ dừng lấy gái, thây chồng vàng không", "Chớ dùng lấy gái, thấy chồng vàng, không"]
+  ],
+  "5.tuong": [
+   ["nghia", "yên vụi", "yên vui"]
+  ],
+  "5.3": [
+   ["nghia", "gỉặc", "giặc"]
+  ],
+  "5.6": [
+   ["nghia", "Vào chung hang", "Vào chưng hang"]
+  ],
+  "6.2": [
+   ["nghia", "mà trốn người", "mà trốn, người"]
+  ],
+  "7.tuong": [
+   ["nghia", "coi đó là dung", "coi đó mà dung"]
+  ],
+  "7.5": [
+   ["nghia", "lợi chữ sự", "lợi về sự"],
+   ["nghia", "chinh cũng", "chính cũng"]
+  ],
+  "8.tuong": [
+   ["nghia", "quê Tỵ", "quẻ Tỵ"]
+  ],
+  "8.5": [
+   ["nghia", "phía trước người", "phía trước, người"]
+  ],
+  "9.6": [
+   ["nghia", "chính bên", "chính bền"]
+  ],
+  "10.tuong": [
+   ["nghia", "đấng quân vương", "đấng quân tử", "君子以辯上下"]
+  ],
+  "10.6": [
+   ["nghia", "điềm lành thửa", "điềm lành, thửa"]
+  ],
+  "11.3": [
+   ["nghia", "chính bền, chớ lo thừa", "chính bền, không lỗi. Chớ lo thửa", "艱貞無咎"]
+  ],
+  "11.5": [
+   ["nghia", "cảtốt", "cả tốt"]
+  ],
+  "11.6": [
+   ["nghia", "dùng quân tự ấp", "dùng quân, tự ấp"]
+  ],
+  "12.que": [
+   ["nghia", "Bỉ đây (?) chạng phải", "Bĩ đấy, chẳng phải", "否之匪人"]
+  ],
+  "13.4": [
+   ["nghia", "Cưỡi thừa tường", "Cưỡi thửa tường"]
+  ],
+  "14.2": [
+   ["nghia", "có thừa đi", "có thửa đi"]
+  ],
+  "14.5": [
+   ["nghia", "oai nghiêm vây", "oai nghiêm vậy"]
+  ],
+  "15.2": [
+   ["nghia", "Kiêu sự", "Kêu sự", "鳴謙"]
+  ],
+  "16.3": [
+   ["nghia", "ăn năn chậm, có", "ăn năn; chậm, có", "悔。遲有悔"]
+  ],
+  "16.6": [
+   ["nghia", "Lời Tượng nói rằng: ", ""]
+  ],
+  "17.que": [
+   ["nghia", "Tùy cả, lợi", "Tùy cả, hanh, lợi", "元亨利貞"]
+  ],
+  "17.2": [
+   ["nghia", "Quâi quít", "Quấn quít"]
+  ],
+  "18.5": [
+   ["nghia", "dùng nhen", "dùng khen", "用譽"]
+  ],
+  "19.tuong": [
+   ["nghia", "tứ dậy", "tứ dạy"]
+  ],
+  "19.2": [
+   ["nghia", "không gi không", "không gì không"]
+  ],
+  "20.que": [
+   ["nghia", "Quẻ quan, rửa mà không cứng", "Quẻ Quán, rửa mà không cúng", "盥而不薦"]
+  ],
+  "22.tuong": [
+   ["nghia", "quản tử", "quân tử"]
+  ],
+  "22.3": [
+   ["nghia", "Rõ ràng vậy,bóng", "Rỡ ràng vậy, bóng"],
+   ["nghia", "bền tốc", "bền tốt"]
+  ],
+  "24.6": [
+   ["nghia", "chừng mười", "chưng mười"]
+  ],
+  "25.2": [
+   ["nghia", "Chẳng cây, gặt", "Chẳng cầy, gặt", "不耕獲"]
+  ],
+  "26.que": [
+   ["nghia", "tốt lợi", "tốt, lợi"]
+  ],
+  "26.2": [
+   ["nghia", "trút bánh", "trụt bánh"]
+  ],
+  "26.3": [
+   ["nghia", "ruổi, ngày quen xe, lại có", "ruổi, lợi về khó nhọc, chính bền; ngày quen xe, lợi có", "利艱貞,利有攸往"]
+  ],
+  "26.6": [
+   ["nghia", "đường trời hanh", "đường trời, hanh"]
+  ],
+  "27.tuong": [
+   ["nghia", "đâng quân", "đấng quân"]
+  ],
+  "27.2": [
+   ["nghia", "Hào Sáụ Hai: Đảo", "Đảo"]
+  ],
+  "27.5": [
+   ["nghia", "chăng khá", "chẳng khá"]
+  ],
+  "28.4": [
+   ["nghia", "có khí khác", "có cái khác", "有它吝"]
+  ],
+  "29.3": [
+   ["nghia", "hiểm vào gối", "hiểm và gối", "險且枕"]
+  ],
+  "30.que": [
+   ["nghia", "vệ sự", "về sự"]
+  ],
+  "30.4": [
+   ["nghia", "thửa lai", "thửa lại"]
+  ],
+  "31.tuong": [
+   ["nghia", "có chầm", "có chằm"]
+  ],
+  "31.3": [
+   ["nghia", "Hào Chính Ba: Cảm", "Cảm"]
+  ],
+  "32.que": [
+   ["nghia", "hanh, lợi về", "hanh, không lỗi, lợi về", "無咎"]
+  ],
+  "32.3": [
+   ["nghia", "vâng đây thẹn, trinh cùng", "vâng đấy thẹn, trinh cũng"]
+  ],
+  "33.2": [
+   ["nghia", "vàng không ai trút nổi?", "vàng, không ai trút nổi"]
+  ],
+  "34.5": [
+   ["nghia", "ăn năm", "ăn năn"]
+  ],
+  "34.6": [
+   ["nghia", "chẳng hai toại", "chẳng hay toại"]
+  ],
+  "35.que": [
+   ["nghia", "dừng cho", "dùng cho"]
+  ],
+  "36.1": [
+   ["nghia", "đủ thửa cánh", "rủ thửa cánh", "垂其翼"]
+  ],
+  "36.3": [
+   ["nghia", "bên nam được thừa", "bên nam, được thửa"]
+  ],
+  "36.4": [
+   ["nghia", "bên tả được", "bên tả, được"]
+  ],
+  "36.6": [
+   ["nghia", "Chẳng sáng; tối đầu", "Chẳng sáng, tối; đầu"]
+  ],
+  "37.3": [
+   ["nghia", "nem nép (?)", "nem nép"]
+  ],
+  "37.6": [
+   ["nghia", "đường oai", "dường oai"]
+  ],
+  "38.6": [
+   ["nghia", "Lìa cô thấy", "Lìa côi, thấy"]
+  ],
+  "40.que": [
+   ["nghia", "lại lại, có", "lại lại, tốt; có", "其來復吉"]
+  ],
+  "40.6": [
+   ["nghia", "ở trên, tường", "ở trên tường"]
+  ],
+  "42.3": [
+   ["nghia", "Ích đây", "Ích đấy"],
+   ["nghia", "tước. Công", "tước Công"]
+  ],
+  "43.1": [
+   ["nghia", "đi thẳng được", "đi chẳng được", "往不勝"]
+  ],
+  "43.3": [
+   ["nghia", "đường ướt", "dường ướt"]
+  ],
+  "43.4": [
+   ["nghia", "Hào Chin Tư: Đít", "Đít"]
+  ],
+  "44.tuong": [
+   ["nghia", "quẻ Cấu vui coi", "quẻ Cấu, vua coi", "后以施命誥四方"]
+  ],
+  "44.2": [
+   ["nghia", "lỗi chẳng", "lỗi, chẳng"]
+  ],
+  "45.2": [
+   ["nghia", "bèn lời", "bèn lợi"]
+  ],
+  "45.5": [
+   ["nghia", "có ngói", "có ngôi", "萃有位"]
+  ],
+  "45.6": [
+   ["nghia", "Háo Sáu Trên: Than", "Than"]
+  ],
+  "46.6": [
+   ["nghia", "chẳng nghĩ", "chẳng nghỉ", "不息"]
+  ],
+  "47.1": [
+   ["nghia", "trồi cây", "chồi cây"]
+  ],
+  "47.6": [
+   ["nghia", "nhưng cheo", "chưng cheo"]
+  ],
+  "48.6": [
+   ["nghia", "chớ chùm", "chớ trùm"]
+  ],
+  "49.3": [
+   ["nghia", "ba nên có", "ba nên, có"]
+  ],
+  "49.6": [
+   ["nghia", "ở chính", "ở chính tốt", "居貞吉"]
+  ],
+  "50.3": [
+   ["nghia", "chọn tốt", "trọn tốt", "終吉"]
+  ],
+  "50.4": [
+   ["nghia", "giết kín hung", "giết kín, hung"]
+  ],
+  "51.2": [
+   ["nghia", "nguy đồ (?) mất", "nguy, đồ mất"]
+  ],
+  "51.5": [
+   ["nghia", "đồ (?) không", "đồ không"]
+  ],
+  "52.6": [
+   ["nghia", "- Dầy", "Dầy"]
+  ],
+  "53.6": [
+   ["nghia", "lộng nó", "lông nó", "其羽"]
+  ],
+  "54.1": [
+   ["nghia", "quẻ biết xẻo", "què biết xéo", "跛能履"]
+  ],
+  "55.1": [
+   ["nghia", "thử chủ sánh dẫn đều", "thửa chủ sánh, dẫu đều", "雖旬"]
+  ],
+  "56.3": [
+   ["nghia", "nhà trợ", "nhà trọ"]
+  ],
+  "56.5": [
+   ["nghia", "chọn lấy", "trọn lấy", "終以譽命"]
+  ],
+  "57.que": [
+   ["nghia", "lời thấy", "lợi thấy"]
+  ],
+  "57.5": [
+   ["nghia", "không gì lợi", "không gì không lợi", "無不利"],
+   ["nghia", "bà ngày", "ba ngày"]
+  ],
+  "57.6": [
+   ["nghia", "búa, hung", "búa, chính bền, hung", "貞凶"]
+  ],
+  "58.2": [
+   ["nghia", "tôt ăn", "tốt, ăn"]
+  ],
+  "58.5": [
+   ["nghia", "Tin chung", "Tin chưng"]
+  ],
+  "61.tuong": [
+   ["nghia", "Đâng quan tử", "Đấng quân tử"]
+  ],
+  "61.3": [
+   ["nghia", "khua trông", "khua trống"],
+   ["nghia", "hoặc múa", "hoặc hát", "或歌"]
+  ],
+  "62.6": [
+   ["nghia", "quá đây", "quá đấy"]
+  ],
+  "63.tuong": [
+   ["nghia", "đáng quan tử", "đấng quân tử"]
+  ],
+  "63.3": [
+   ["nghia", "chờ dùng", "chớ dùng"]
+  ],
+  "64.1": [
+   ["nghia", "tiếp đáng", "đáng tiếc"]
+  ],
+  "64.4": [
+   ["nghia", "Chính bền, ăn", "Chính bền, tốt, ăn", "貞吉"],
+   ["nghia", "có thương", "có thưởng", "有賞"]
+  ],
+  "64.5": [
+   ["nghia", "tin tốt", "tin, tốt"]
+  ],
+  "62.que": [
+   ["nghia", " Quá để lợi về chính bền, cùng thì đi vậy. Mềm được giữa, cho nên việc nhỏ tốt vậy. Có Tượng có chim bay vậy. Chim bay để chưng tiếng, chẳng nên lên, nên xuống, cả tốt, lên nghịch mà xuống thuận vậy", ""],
+   ["nghia", "chính bền Khá Việc", "chính bền. Khá việc"],
+   ["am", " Quá dĩ lợi trinh, dữ thì hành dã. Nhu đắc trung, thị dĩ tiểu sự cát dã. Hữu phi điểu chi tượng yên. Phi điểu dị chi âm, bất nghi thượng, nghi hạ, đạt cát, thượng nghiệp nhi hạ thuận dã", ""]
+  ]
+ },
+ "sua_han": {
+  "3.4": [
+   ["求婚媾，無不利", "求婚媾，往吉，無不利"]
+  ],
+  "29.6": [
+   ["置於叢棘", "寘於叢棘"]
+  ],
+  "36.4": [
+   ["出於門庭", "于出門庭"]
+  ],
+  "47.1": [
+   ["不見", "不覿"]
+  ],
+  "48.3": [
+   ["我民惻", "我心惻"]
+  ],
+  "55.3": [
+   ["見昧", "見沫"]
+  ],
+  "1.que": [
+   ["乾，本卦。元，亨，利，貞。用九：見群龍無首，吉。", "元，亨，利，貞。"]
+  ],
+  "2.que": [
+   ["坤，元，亨", "元，亨"],
+   ["用六：利永貞。", ""],
+   ["先迷后得主", "先迷後得主"]
+  ],
+  "3.3": [
+   ["既鹿", "即鹿"]
+  ],
+  "4.que": [
+   ["初噬告", "初筮告"]
+  ],
+  "4.6": [
+   ["利御寇", "利禦寇"]
+  ],
+  "9.que": [
+   ["密云", "密雲"]
+  ],
+  "11.1": [
+   ["以其夤", "以其彙"]
+  ],
+  "12.1": [
+   ["以其夤", "以其彙"]
+  ],
+  "12.5": [
+   ["系於", "繫於"]
+  ],
+  "13.5": [
+   ["而后笑", "而後笑"]
+  ],
+  "20.que": [
+   ["不荐", "不薦"]
+  ],
+  "21.3": [
+   ["臘肉", "腊肉"]
+  ],
+  "24.1": [
+   ["不復遠", "不遠復"],
+   ["無只悔", "無祗悔"]
+  ],
+  "25.3": [
+   ["系之牛", "繫之牛"]
+  ],
+  "27.2": [
+   ["與丘頤", "于丘頤"]
+  ],
+  "29.5": [
+   ["只既平", "祗既平"]
+  ],
+  "30.6": [
+   ["獲其匪丑", "獲匪其醜"]
+  ],
+  "33.3": [
+   ["系遯", "係遯"]
+  ],
+  "38.6": [
+   ["負涂", "負塗"]
+  ],
+  "44.1": [
+   ["系于", "繫于"]
+  ],
+  "44.6": [
+   ["姤 其角", "姤其角"]
+  ],
+  "48.5": [
+   ["井冽", "井洌"]
+  ],
+  "53.3": [
+   ["御寇", "禦寇"]
+  ],
+  "57.que": [
+   ["利攸往", "利有攸往"]
+  ],
+  "62.5": [
+   ["密云", "密雲"]
+  ]
+ },
+ "ghi_chu_han": "Chữ Hán lấy từ bảng của gói ichingshifa (bản giản thể đổi sang phồn thể nên có chữ đổi sai); mỗi chỗ sửa đã so với chữ Hán in trong sách Ngô Tất Tố hoặc bản in thông dụng."
+}

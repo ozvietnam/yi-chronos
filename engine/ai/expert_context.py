@@ -4,8 +4,7 @@ Gốc vấn đề (founder 2026-06-24): council "chung chung, chưa chuyên gia"
 đưa persona + chart, KHÔNG truy xuất kho sâu (17k atoms trích sách thật trong wiki.sqlite3).
 → Mỗi sage, với câu hỏi, lấy top atoms (FTS5) bơm vào prompt → sage DẪN nguyên văn sách.
 
-Tử Vi/Chiếu Đởm lọc đúng sách Tử Vi (corpus ~90% là Tử Vi); phái khác lấy atom liên quan
-nhất (không lọc). Best-effort tuyệt đối: thiếu DB / lỗi / rỗng → "" (KHÔNG chặn council).
+Mỗi sage chỉ tra sách của môn mình; môn không có kệ sách riêng trong kho thì không tra. Best-effort tuyệt đối: thiếu DB / lỗi / rỗng → "" (KHÔNG chặn council).
 """
 from __future__ import annotations
 
@@ -14,8 +13,8 @@ from functools import lru_cache
 
 logger = logging.getLogger("yi.expert_context")
 
-# Sage → pattern LIKE book_corpus_id. Chỉ map sage có kho sách rõ trong wiki.sqlite3;
-# sage khác = None (không lọc, lấy atom liên quan nhất — corpus hiện ~90% Tử Vi).
+# Sage → pattern LIKE book_corpus_id. Sage không có tên ở đây thì không tra kho: kho ~90% là Tử Vi, tra không lọc
+# thì người đọc quẻ Mai Hoa nhận câu về sao Tử Vi, Phá Quân (đo 24/12/2026, ADR-0044).
 _CORPUS_BY_AGENT = {
     "tu_vi": "%tu%vi%",
     "chieu_dom": "%tu%vi%",      # Bắc phái 18 Phi Tinh = nhánh Tử Vi
@@ -132,19 +131,17 @@ def build_expert_context(question: str, agent_id: str, *, limit: int = 4) -> str
     (luận sâu) → pass 2 fetch chủ đích atom-có-commentary và dành 2 slot cuối cho
     chúng — không thì 6.458 luận sâu gần như không bao giờ lọt top-4 (~10% kho).
     """
-    if not question or not question.strip():
+    corpus = _CORPUS_BY_AGENT.get(agent_id)
+    if not corpus or not question or not question.strip():
         return ""
     try:
         r = _retriever()
         if r is None:
             return ""
-        corpus = _CORPUS_BY_AGENT.get(agent_id)
         fetch = limit * 3   # lấy dư để sau dedup vẫn đủ
         # P6 (issue #61): hybrid FTS+vector KNN + lan-cạnh thay FTS thuần.
         # Tự rớt về FTS nếu LM Studio embed không sẵn (prod) → an toàn.
-        atoms = r.search_atom_hybrid(question, limit=fetch, school=corpus) if corpus else []
-        if not atoms:
-            atoms = r.search_atom_hybrid(question, limit=fetch)   # fallback: không lọc phái
+        atoms = r.search_atom_hybrid(question, limit=fetch, school=corpus)
 
         # Pass 2 (quota): top-limit hiện tại có mấy atom mang luận sâu?
         n_comm_top = sum(1 for a in atoms[:limit] if getattr(a, "commentary", None))
@@ -152,9 +149,6 @@ def build_expert_context(question: str, agent_id: str, *, limit: int = 4) -> str
             try:
                 extra = r.search_atom_fts(question, limit=_MIN_COMMENTARY_SLOTS * 2,
                                           school=corpus, require_commentary=True)
-                if not extra and corpus:
-                    extra = r.search_atom_fts(question, limit=_MIN_COMMENTARY_SLOTS * 2,
-                                              require_commentary=True)
                 seen_ids = {getattr(a, "atom_id", None) for a in atoms[:limit]}
                 extra = [a for a in extra if getattr(a, "atom_id", None) not in seen_ids]
                 if extra:

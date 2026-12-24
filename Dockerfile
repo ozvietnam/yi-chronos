@@ -94,6 +94,10 @@ COPY data/seeds/ ./embedded_data/seeds/
 RUN mkdir -p ./embedded_data/tu_vi
 COPY data/tu_vi/ ./embedded_data/tu_vi/
 
+# Lời Kinh Dịch (64 quẻ, 384 hào) và bảng câu sách Mai Hoa (ADR-0044): mã đọc lúc chạy, thiếu là cổng gieo quẻ báo lỗi
+COPY data/kinh_dich/ ./embedded_data/kinh_dich/
+COPY data/mai_hoa/ ./embedded_data/mai_hoa/
+
 # Tử Vi Q1 master dicts (NGHĨA sao + cách cục) — concept_dict + cach_cuc_dict load runtime;
 # thiếu → Chân Dung hiện tên cách cục/sao mà KHÔNG có nghĩa (bug prod 2026-06-24).
 RUN mkdir -p ./embedded_data/yi_publishing/q1_tuvi/master

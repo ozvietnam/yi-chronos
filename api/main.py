@@ -3113,9 +3113,10 @@ def hermes_council_enqueue(req: HermesCouncilRequest, http_request: Request) -> 
     if sv.verdict != "in_scope":
         return {"status": sv.verdict, "reply": sv.reply}
     try:
+        from engine.hermes_service import bay_gio_vn
         from engine.tasks.jobs import hermes_council_run
         res = hermes_council_run.delay(question=req.question, person_key=req.person_key,
-                                       user_id=user["user_id"], explicit_agents=req.agents)
+                                       user_id=user["user_id"], explicit_agents=req.agents, luc_hoi=bay_gio_vn())
         return {"status": "processing", "job_id": res.id}
     except Exception as e:
         logging.getLogger(__name__).warning("council enqueue failed (broker?): %s", e)
@@ -3219,7 +3220,7 @@ def hermes_sages(http_request: Request) -> dict:
     from engine.ai.la_cho_sage import CAC_MON
     from engine.ai.prompt_store import AGENT_METADATA
     from engine.admin_hermes import is_sage_enabled
-    # Chỉ các môn đọc được từ giờ sinh. Môn gieo quẻ cần một lần gieo riêng: mời vào đây thì sage phải tự đặt ra quẻ (ADR-0028).
+    # Các môn đọc được từ giờ sinh, và Mai Hoa: chọn môn này thì hội đồng gieo một quẻ theo lúc gửi câu hỏi (ADR-0028, ADR-0044).
     sages = [{"tag": t, **AGENT_METADATA.get(t, {})} for t in CAC_MON if is_sage_enabled(t)]
     return {"status": "ok", "sages": sages}
 
@@ -5357,38 +5358,17 @@ def yi_wiki_cast(req: MaiHoaCastRequest, request: Request) -> dict:
 
 
 class MaiHoaInterpretRequest(MaiHoaGieo):
-    intent: str = "general"
-    # ⭐ Phase A 18/5 — BƯỚC 3+4 Tổ sư (Q3 tr.112-114)
-    external_omen: str | None = None  # text mô tả hiện tượng bất thường lúc khởi quẻ
-    posture: str | None = None        # "nằm" | "ngồi" | "đứng" | "đi" | "chạy"
-    # ⭐ 11 chiêm chuyên đề (Mai Hoa Q2) — code trực tiếp, vd "thien_thoi", "hon_nhan"
-    chiem_topic_key: str = ""
+    intent: str = "general"      # loại việc, mã trong bảng của sách (engine/yi_wiki/mai_hoa_sach.py: cac_viec)
+    ung: str = ""                # điều nghe thấy lúc hỏi, mã trong bảng (cac_ung)
+    posture: str | None = None   # nằm, ngồi, đứng, đi, chạy
 
 
 @app.get("/api/yi-wiki/intents")
 def yi_wiki_intents() -> dict:
-    """Danh sách 14 loại Nhân Sự Chiêm + general."""
-    from engine.yi_wiki.interpret import INTENT_REGISTRY
-    return {
-        "status": "ok",
-        "intents": [{"key": k, **v} for k, v in INTENT_REGISTRY.items()],
-    }
-
-
-@app.get("/api/yi-wiki/chiem-topics")
-def yi_wiki_chiem_topics() -> dict:
-    """11 chiêm chuyên đề từ Mai Hoa Q2 — dùng cho dropdown frontend."""
-    from engine.yi_wiki.chiem_topics import CHIEM_TOPICS
-    topics = [
-        {
-            "key": t.code,
-            "name_vi": t.name_vi,
-            "name_han_viet": t.name_han_viet,
-            "description": t.description,
-        }
-        for t in CHIEM_TOPICS.values()
-    ]
-    return {"status": "ok", "topics": topics}
+    """Các loại việc và các điều nghe thấy mà sách Mai Hoa có kê, cho màn hình gieo quẻ."""
+    from engine.yi_wiki.mai_hoa_sach import cac_ung, cac_viec
+    return {"status": "ok", "intents": [{"key": v["ma"], "label": v["ten"], "trang": v["trang"]} for v in cac_viec()],
+            "ung": [{"key": u["ma"], "nhom": u["nhom"], "label": u["ten"]} for u in cac_ung()]}
 
 
 @app.get("/api/yi-wiki/figures")
@@ -5605,175 +5585,21 @@ def yi_wiki_cau_chu() -> dict:
     }
 
 
-def _build_tam_yeu_summary(r) -> dict | None:
-    from engine.yi_wiki.interpret import tam_yeu_summary
-    try:
-        return tam_yeu_summary(
-            the_que=r.the_dung.the_que,
-            dung_que=r.the_dung.dung_que,
-            relationship=r.the_dung.relationship,
-            auspice=r.the_dung.auspice,
-            the_quaikhi=r.the_quaikhi,
-            external_omen_category=r.external_omen_category,
-            external_omen_weight=r.external_omen_weight,
-            external_omen_thap_ung=r.external_omen_thap_ung,
-        )
-    except Exception:
-        return None
-
-
-def _build_chiem_topic(req, r) -> dict | None:
-    from engine.yi_wiki.chiem_topics import CHIEM_TOPICS, interpret_by_topic
-    key = getattr(req, 'chiem_topic_key', '') or ''
-    try:
-        if key and key in CHIEM_TOPICS:
-            # Direct lookup — bypass keyword detection
-            topic = CHIEM_TOPICS[key]
-            applicable = [
-                rule for rule in topic.special_rules
-                if r.the_dung.the_que.lower() in rule.lower()
-                or r.the_dung.dung_que.lower() in rule.lower()
-            ]
-            return {
-                "topic_detected": topic.code,
-                "topic_name": f"{topic.name_vi} ({topic.name_han_viet})",
-                "topic_advice": (
-                    f"[{topic.name_vi}] Thể ({r.the_dung.the_que}) = {topic.the_dung_focus.split(',')[0].strip()}. "
-                    f"Quẻ {r.the_dung.auspice} — {topic.description}."
-                ),
-                "applicable_rules": applicable or topic.special_rules[:3],
-            }
-        # Fallback: keyword detection on intent string
-        question = getattr(req, 'intent', '') or ''
-        return interpret_by_topic(
-            question=question,
-            the_que=r.the_dung.the_que,
-            dung_que=r.the_dung.dung_que,
-            relationship=r.the_dung.relationship,
-            auspice=r.the_dung.auspice,
-        )
-    except Exception:
-        return None
-
-
 @app.post("/api/yi-wiki/interpret")
 def yi_wiki_interpret(req: MaiHoaInterpretRequest) -> dict:
-    """Gieo quẻ + auto-interpret 5 bước Thiệu Khang Tiết.
-
-    Trả về cấu trúc đầy đủ:
-      - cast: 3 quẻ + động hào
-      - the_dung: Thể-Dụng + ngũ hành + auspice
-      - quai_khi: Vượng/Suy mùa
-      - tượng: chính/biến/hỗ
-      - overall: phán đoán + warnings
-    """
-    from engine.yi_wiki.interpret import analyze
+    """Gieo quẻ rồi đọc theo thứ tự của sách: lời Kinh, Thể và Dụng, điều nghe thấy, dáng người. Câu nào cũng có số trang (ADR-0044)."""
+    from engine.yi_wiki.mai_hoa_sach import doc_que, tuong_loai
 
     cast = _gieo_mai_hoa(req)
-    r = analyze(cast, intent=req.intent, external_omen=req.external_omen, posture=req.posture)
+    bai = doc_que(cast, viec=req.intent, tu_the=req.posture or "", ung=req.ung)
+    q = {"chinh_quai": cast.chinh_quai, "bien_quai": cast.bien_quai, "ho_quai": cast.ho_quai}
+    don = dict.fromkeys(x for v in q.values() for x in (v.upper_que, v.lower_que))
     return {
         "status": "ok",
-        "cast": {
-            "chinh_quai": {"upper": cast.chinh_quai.upper_que, "lower": cast.chinh_quai.lower_que, "name": cast.chinh_quai.name},
-            "bien_quai": {"upper": cast.bien_quai.upper_que, "lower": cast.bien_quai.lower_que, "name": cast.bien_quai.name},
-            "ho_quai": {"upper": cast.ho_quai.upper_que, "lower": cast.ho_quai.lower_que, "name": cast.ho_quai.name},
-            "moving_line": cast.moving_line,
-            "formula_trace": cast.formula_trace,
-            "inputs": cast.inputs,          # số âm lịch đã dùng để gieo
-            # ⭐ Phase A 18/5 — Hỗ Càn/Khôn fallback (Q3 tr.82)
-            "ho_used_bien": cast.ho_used_bien,
-            "ho_warning": cast.ho_warning,
-        },
-        "the_dung": {
-            "the_que": r.the_dung.the_que,
-            "dung_que": r.the_dung.dung_que,
-            "the_position": r.the_dung.the_position,
-            "the_hanh": r.the_dung.the_hanh,
-            "dung_hanh": r.the_dung.dung_hanh,
-            "relationship": r.the_dung.relationship,
-            "auspice": r.the_dung.auspice,
-            "explanation": r.the_dung.explanation,
-            "detail": r.the_dung.detail,
-        },
-        "quai_khi": {
-            "season": r.quai_khi["season"],
-            "vuong": r.quai_khi["vuong"],
-            "suy": r.quai_khi["suy"],
-            "the_status": r.the_quaikhi,
-        },
-        "tuong": {
-            "chinh": r.chinh_tuong,
-            "bien": r.bien_tuong,
-            "ho": r.ho_tuong,
-        },
-        "overall": r.overall,
-        "warnings": r.warnings,
-        "intent": {
-            "key": r.intent,
-            "label": r.intent_label,
-            "mapping": r.intent_mapping,
-            "extra": r.intent_extra,
-        },
-        "dang_vu": {
-            "the": r.the_dang_vu_count,
-            "dung": r.dung_dang_vu_count,
-        },
-        "sinh_the_outcomes": r.sinh_the_outcomes,
-        "khac_the_outcomes": r.khac_the_outcomes,
-        "hexagrams": {
-            "chinh": r.chinh_hexagram,
-            "bien": r.bien_hexagram,
-            "ho": r.ho_hexagram,
-        },
-        "moving_haotu": r.moving_haotu,
-        "trung_phung": {
-            "chinh": r.trung_phung_chinh,
-            "bien": r.trung_phung_bien,
-            "meaning": r.trung_phung_meaning,
-        },
-        "benh_tat_thuoc": r.benh_tat_thuoc,
-        # ⭐⭐ CẢI TIẾN #1 — Ứng kỳ 3 giai đoạn (Mai Hoa TR.133+235)
-        "ung_ky": {
-            "dau": r.ung_ky_dau,
-            "giua": r.ung_ky_giua,
-            "cuoi": r.ung_ky_cuoi,
-        },
-        # ⭐⭐ CẢI TIẾN #2 — Hỗ-của-Thể vs Hỗ-của-Dụng (Mai Hoa TR.235)
-        "ho_split": {
-            "ho_the_que": r.ho_the_que,
-            "ho_dung_que": r.ho_dung_que,
-            "ho_the_hanh": r.ho_the_hanh,
-            "ho_the_relationship": r.ho_the_relationship,
-            "ho_the_meaning": r.ho_the_meaning,
-        },
-        # ⭐⭐⭐ Phase A 18/5 — BƯỚC 3 (Ngoại ứng) + BƯỚC 4 (Tư thế)
-        "buoc_3_omen": {
-            "input": r.external_omen_input,
-            "category": r.external_omen_category,
-            "weight": r.external_omen_weight,
-            # Thập ứng (Mai Hoa Q2 thâm nhuần 2026-05-19)
-            "source": r.external_omen_source,
-            "thap_ung_label": r.external_omen_thap_ung,
-        },
-        "buoc_4_posture": {
-            "speed": r.posture_speed,
-            "note": r.posture_note,
-        },
-        "four_steps_complete": r.four_steps_complete,
-        # ⭐ Tượng loại vạn vật ĐẦY ĐỦ (Thiệu Vĩ Hoa p45-60, seed đã-nối 2026-07-16)
-        # cho các quẻ trong Chính/Hỗ/Biến — {} nếu seed thiếu
-        "tuong_loai_van_vat": r.tuong_loai_van_vat,
-        # ⭐ Tam yếu (Mai Hoa Q1 thâm nhuần) — 3 yếu cốt lõi + verdict
-        "tam_yeu": _build_tam_yeu_summary(r),
-        # ⭐ 11 chiêm chuyên đề (Mai Hoa Q2 thâm nhuần) — route theo intent / question
-        "chiem_topic": _build_chiem_topic(req, r),
-        # ⭐⭐⭐⭐ Phase A 18/5 — PARADIGM SHIFT (Vận Pháp Thi Q3 tr.78)
-        "paradigm": {
-            "mirror_reading": r.paradigm_mirror_reading,
-            "quan_vat_trace": r.paradigm_quan_vat_trace,
-            "tam_position": r.paradigm_tam_position,
-            "universe_message": r.paradigm_universe_message,
-        },
+        "cast": {**{k: {"upper": v.upper_que, "lower": v.lower_que, "name": v.name} for k, v in q.items()},
+                 "moving_line": cast.moving_line, "formula_trace": cast.formula_trace, "inputs": cast.inputs, "ho_warning": cast.ho_warning},
+        "bai_doc": bai,
+        "tuong_loai_van_vat": {"source": "Thiệu Vĩ Hoa, «Chu Dịch dự đoán học», tr. 45–60", "que": {x: tuong_loai(x) for x in don}},
     }
 
 
@@ -6463,158 +6289,40 @@ def yi_wiki_kinhdich_get(slug: str) -> dict:
     }
 
 
-class MaiHoaLuanSauRequest(MaiHoaGieo):
-    """Luận sâu Mai Hoa — gọi LLM với citation Kinh Dịch nguyên văn (RAG)."""
-    intent: str = "general"
-    external_omen: str | None = None
-    posture: str | None = None
-    user_question: str | None = None  # câu hỏi cụ thể của user (optional)
+class MaiHoaLuanSauRequest(MaiHoaInterpretRequest):
+    user_question: str | None = Field(None, max_length=500)
 
 
 @app.post("/api/yi-wiki/maihoa/luan-sau-kinhdich")
 def yi_wiki_maihoa_luan_sau(req: MaiHoaLuanSauRequest, caller: dict = Depends(require_caller)) -> dict:
-    """Luận sâu Mai Hoa với citation Kinh Dịch nguyên văn.
-
-    Khác `/api/yi-wiki/interpret` (thuần tính toán):
-    - Gọi LLM (DeepSeek-Reasoner / MiniMax / Ollama fallback)
-    - Context = citation files từ data/hermes_yi/skills/kinh-dich/ (RAG)
-    - Output = narrative phê quẻ ~600-1200 chữ theo paradigm Iron Rule #4
-      (đọc đồng dạng, KHÔNG predict cát hung tĩnh)
-    """
-    from engine.yi_wiki.interpret import analyze
-    from engine.yi_wiki.luan_sau_kinhdich import (
-        build_luan_sau_prompt, call_llm_luan_sau, select_citations,
-    )
+    """Nối bài đọc của `/interpret` thành một bài liền mạch theo câu hỏi. Máy viết chỉ nhận đúng những câu trang đã bày ra."""
+    from engine.yi_wiki.luan_sau_kinhdich import bo_ngoac_cau_la, call_llm_luan_sau, loi_nhac_mai_hoa
+    from engine.yi_wiki.mai_hoa_sach import doc_que
 
     rate_limit_caller(caller, bucket="maihoa_llm", limit=10, window_sec=3600)
-    cast = _gieo_mai_hoa(req)
-    r = analyze(cast, intent=req.intent, external_omen=req.external_omen, posture=req.posture)
-
-    citations_pack = select_citations(
-        chinh_upper=cast.chinh_quai.upper_que,
-        chinh_lower=cast.chinh_quai.lower_que,
-        bien_upper=cast.bien_quai.upper_que,
-        bien_lower=cast.bien_quai.lower_que,
-        ho_upper=cast.ho_quai.upper_que,
-        ho_lower=cast.ho_quai.lower_que,
-        intent=req.intent,
-        moving_line=cast.moving_line,  # cost optimize: compact chính quẻ theo hào động
-    )
-
-    # Build minimal cast + analyze dicts cho prompt
-    cast_dict = {
-        "chinh_quai": {"name": cast.chinh_quai.name},
-        "bien_quai": {"name": cast.bien_quai.name},
-        "ho_quai": {"name": cast.ho_quai.name},
-        "moving_line": cast.moving_line,
-        "ho_warning": cast.ho_warning or "",
-    }
-    analyze_dict = {
-        "the_dung": {
-            "the_que": r.the_dung.the_que,
-            "dung_que": r.the_dung.dung_que,
-            "relationship": r.the_dung.relationship,
-            "auspice": r.the_dung.auspice,
-        },
-        "quai_khi": {
-            "season": r.quai_khi["season"],
-            "vuong": r.quai_khi["vuong"],
-            "suy": r.quai_khi["suy"],
-            "the_status": r.the_quaikhi,
-        },
-        "overall": r.overall,
-        "intent": {"label": r.intent_label, "key": r.intent},
-    }
-
-    prompt = build_luan_sau_prompt(
-        cast=cast_dict, analyze=analyze_dict,
-        citations_pack=citations_pack,
-        user_question=req.user_question,
-    )
-
+    bai = doc_que(_gieo_mai_hoa(req), viec=req.intent, tu_the=req.posture or "", ung=req.ung)
+    loi_nhac = loi_nhac_mai_hoa(bai, req.user_question or "")
     try:
-        llm_result = call_llm_luan_sau(prompt)
+        r = call_llm_luan_sau(loi_nhac)
     except Exception as exc:
-        raise HTTPException(503, f"LLM provider failed: {exc}")
-
-    return {
-        "status": "ok",
-        "narrative": llm_result["narrative"],
-        "provider": llm_result["provider"],
-        "model": llm_result.get("model", ""),
-        "tokens_used": llm_result.get("tokens_used", 0),
-        "citations_used": citations_pack["files_used"],
-        "citations_total_chars": citations_pack["total_chars"],
-        "stubs_skipped": citations_pack.get("stubs_skipped", []),
-        "has_deep_citations": citations_pack.get("has_deep_citations", False),
-        "cast_summary": {
-            "chinh": cast.chinh_quai.name,
-            "bien": cast.bien_quai.name,
-            "ho": cast.ho_quai.name,
-            "moving_line": cast.moving_line,
-        },
-        "auspice": r.the_dung.auspice,
-    }
+        raise HTTPException(503, "Máy viết bài đang bận, bạn thử lại sau ít phút.") from exc
+    return {"status": "ok", "narrative": bo_ngoac_cau_la(r["narrative"], loi_nhac)}
 
 
-class CorrelateCastInput(BaseModel):
-    """1 entry trong cross-cast correlation request."""
-    label: str
-    year_chi: str
-    month: int
-    day: int
-    hour_chi: str
+class CorrelateCastInput(MaiHoaGieo):
+    label: str = Field(max_length=120)
     intent: str = "general"
 
 
 class CorrelateRequest(BaseModel):
-    entries: list[CorrelateCastInput]
+    entries: list[CorrelateCastInput] = Field(min_length=1, max_length=12)
 
 
 @app.post("/api/yi-wiki/correlate")
 def yi_wiki_correlate(req: CorrelateRequest) -> dict:
-    """⭐ CẢI TIẾN #4 — Cross-cast correlation.
-
-    Nhận nhiều cast cùng kỳ → phát hiện:
-      - Trường năng lượng (Chính quẻ trùng)
-      - Vai trò Thể thay đổi qua các intent
-      - Pattern xuyên cast (cảnh báo chung, Trùng Phùng tổng)
-    """
-    from engine.yi_wiki.cast import cast_by_time
-    from engine.yi_wiki.correlate import CastEntry, correlate_casts
-
-    if not req.entries:
-        return {"status": "error", "message": "Cần ít nhất 1 entry"}
-
-    try:
-        entries = [
-            CastEntry(
-                label=e.label,
-                cast=cast_by_time(e.year_chi, e.month, e.day, e.hour_chi),
-                intent=e.intent,
-                month=e.month,
-            )
-            for e in req.entries
-        ]
-    except KeyError as ex:
-        return {"status": "error", "message": f"Chi không hợp lệ: {ex}"}
-
-    report = correlate_casts(entries)
-
-    return {
-        "status": "ok",
-        "n_casts": report.n_casts,
-        "truong_nang_luong": {
-            "chinh_trung": report.chinh_trung,
-            "summary": report.chinh_trung_summary,
-        },
-        "the_roles": {
-            "roles": report.the_roles,
-            "summary": report.the_roles_summary,
-        },
-        "cross_pattern": report.cross_pattern,
-        "common_warnings": report.common_warnings,
-    }
+    """Đặt vài quẻ gieo cùng dịp cạnh nhau (engine/yi_wiki/correlate.py)."""
+    from engine.yi_wiki.correlate import dat_canh_nhau
+    return {"status": "ok", **dat_canh_nhau([(e.label, e.intent, _gieo_mai_hoa(e)) for e in req.entries])}
 
 
 @app.get("/api/yi-wiki/predictions")

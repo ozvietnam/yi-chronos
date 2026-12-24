@@ -1,0 +1,3397 @@
+{
+ "nguon": "Ngô Tất Tố, «Kinh Dịch trọn bộ»; số trang theo tệp số hoá trong thư viện",
+ "que": [
+  {
+   "so": 1,
+   "ten": "Kiền",
+   "que": {
+    "han": "元，亨，利，貞。",
+    "am": "Kiền nguyên hanh lợi trinh",
+    "nghia": "Kiền: Đầu cả, hanh thông, lợi tốt, chính bền",
+    "trang": 80
+   },
+   "tuong": {
+    "am": "Tượng viết: Thiên hành kiện, quân tử dĩ tự cường bất tức",
+    "nghia": "Lời Tượng nói rằng: Trời đi mạnh, quân tử coi đó tự cường không nghỉ",
+    "trang": 96
+   },
+   "hao": {
+    "1": {
+     "han": "潛龍，勿用。",
+     "am": "Tiềm long vật dụng",
+     "nghia": "Rồng lặn chớ dùng",
+     "trang": 82
+    },
+    "2": {
+     "han": "見龍在田，利見大人。",
+     "am": "Hiện long tại điền, lợi kiến đại nhân",
+     "nghia": "Rồng hiện ở ruộng, lợi về sự thấy người lớn",
+     "trang": 84
+    },
+    "3": {
+     "han": "君子終日乾乾，夕惕若，厲無咎。",
+     "am": "Quân tử chung nhật kiến kiền, tịch Dịch nhược! Lệ, vô cữu",
+     "nghia": "Đấng quân tử trọn ngày săng sắc, tối dường rùng rợn. Nguy! Không lỗi",
+     "trang": 85
+    },
+    "4": {
+     "han": "或躍在淵，無咎。",
+     "am": "Hoặc dược tại uyên, vô cửu",
+     "nghia": "Hoặc nhảy ở vực, không lỗi",
+     "trang": 86
+    },
+    "5": {
+     "han": "飛龍在天，利見大人。",
+     "am": "Long phi tại thiên, lợi kiến đại nhân",
+     "nghia": "Rồng bay ở trời, lợi về sự thấy người lớn",
+     "trang": 87
+    },
+    "6": {
+     "han": "亢龍有悔。",
+     "am": "Kháng long hữu hối",
+     "nghia": "Rồng quá cực có ăn năn",
+     "trang": 88
+    }
+   }
+  },
+  {
+   "so": 2,
+   "ten": "Khôn",
+   "que": {
+    "han": "元，亨，利牝馬之貞。君子有攸往，先迷後得主，利西南得朋，東北喪朋。安貞，吉。",
+    "am": "Khôn nguyên hanh, lợi tẫn mã chi trinh. Quân tử hữu du vãng. Tiên mê, hậu đắc, chủ lợi. Tây Nam đắc bằng, Đông Bắc táng bằng, an trinh, cát",
+    "nghia": "Quẻ khôn: Đầu cả, hanh thông, Lợi về nết trinh của ngựa cái. Quân tử có sự đi. Trước mê, sau được. Chủ về lợi. Phía Tây Nam được bạn, phía Đông Bắc mất bạn. Yên phận giữ nết trinh thì tốt",
+    "trang": 129
+   },
+   "tuong": {
+    "am": "Tượng viết: Địa thế Khôn, quân tử dĩ hậu đức tải vật",
+    "nghia": "Lời Tượng nói rằng: Thế đất là quẻ Khôn, đấng quân tử coi đó mà dùng đức dày chở các vật",
+    "trang": 135
+   },
+   "hao": {
+    "1": {
+     "han": "履霜，堅冰至。",
+     "am": "lý sương, kiên băng chí",
+     "nghia": "Xéo sương, váng rắn tới",
+     "trang": 136
+    },
+    "2": {
+     "han": "直，方，大，不習無不利。",
+     "am": "Trực, phương, đại, bất tập, vô bất lợi",
+     "nghia": "Thẳng, vuông, lớn, không phải tập, không gì không lợi",
+     "trang": 138
+    },
+    "3": {
+     "han": "含章可貞。或從王事，無成有終。",
+     "am": "Hàm chương khả trinh; hoặc tòng vương sự, vô thành hữu chung",
+     "nghia": "Ngậm văn vẻ, có thể chính; hoặc theo đuổi việc nhà vua, không cậy công, thì được tốt lành về sau",
+     "trang": 139
+    },
+    "4": {
+     "han": "括囊﹔無咎，無譽。",
+     "am": "Quát nang, vô cữu, vô dự",
+     "nghia": "Thắt túi, không lỗi, không khen",
+     "trang": 141
+    },
+    "5": {
+     "han": "黃裳，元吉。",
+     "am": "Hoàng thường, nguyên cát",
+     "nghia": "Quần vàng, cả tốt",
+     "trang": 142
+    },
+    "6": {
+     "han": "龍戰于野，其血玄黃。",
+     "am": "Long chiến vu dã, kỳ huyết huyền hoàng",
+     "nghia": "Rồng đánh nhau ở đồng, máu nó xanh vàng",
+     "trang": 144
+    }
+   }
+  },
+  {
+   "so": 3,
+   "ten": "Truân",
+   "que": {
+    "han": "元，亨，利，貞，勿用，有攸往，利建侯。",
+    "am": "Truân nguyên hanh lợi trinh, vật dụng hữu du vãng, lợi kiến hầu",
+    "nghia": "Truân đầu cả, hanh thông, lợi tốt, chính bền, chớ dùng có thửa đi, lợi về dựng tước hầu",
+    "trang": 155
+   },
+   "tuong": {
+    "am": "Tượng viết: Vân lôi Truân, quân tử dĩ kinh luân",
+    "nghia": "Lời Tượng nói rằng: Mây sấm là quẻ Truân, đấng quân tử coi đó mà sửa sang thiên hạ",
+    "trang": 158
+   },
+   "hao": {
+    "1": {
+     "han": "磐桓﹔利居貞，利建侯。",
+     "am": "Bàn hoàn, lợi cư trinh, lợi kiến hầu",
+     "nghia": "Quanh co, lợi về ở chính bền, lợi về dựng tước hầu",
+     "trang": 159
+    },
+    "2": {
+     "han": "屯如邅如，乘馬班如。匪寇婚媾，女子貞不字，十年乃字。",
+     "am": "Truân như, chiên như, thừa mã ban như! Phỉ khẩu, hôn cấu. Nữ tử trinh bất tự, thập niên nãi tự",
+     "nghia": "Dường quanh co vậy, dường cưỡi ngựa rẽ ra vậy. Chẳng phải giặc: dâu gia. Con gái trinh tiết không đặt tên chữ, mười năm mới đặt tên chữ",
+     "trang": 161
+    },
+    "3": {
+     "han": "即鹿無虞，惟入于林中，君子幾不如舍，往吝。",
+     "am": "Tức lộc vô ngu, duy nhập vu lâm trung, quân tử cơ bất như xả, vãng lận",
+     "nghia": "Theo hươu không có ngu nhân, chỉ vào trong rừng. Đấng quân tử biết cơ, không bằng bỏ; đi thì hối tiếc",
+     "trang": 163
+    },
+    "4": {
+     "han": "乘馬班如，求婚媾，往吉，無不利。",
+     "am": "Thừa mã ban như, cầu hôn cấu, vãng cát, vô bất lợi",
+     "nghia": "Cưỡi ngựa dường rẽ ra vậy, tìm dâu gia, đi thì tốt, không gì không lợi",
+     "trang": 164
+    },
+    "5": {
+     "han": "屯其膏，小貞吉，大貞凶。",
+     "am": "Truân kỳ cao, tiểu trinh cát, đại trinh hung",
+     "nghia": "Gian truân thửa ơn huệ, nhỏ mà trinh thì lành, lớn mà trinh thì dữ",
+     "trang": 165
+    },
+    "6": {
+     "han": "乘馬班如，泣血漣如。",
+     "am": "Thừa mã ban như, khấp huyết liên như",
+     "nghia": "Cưỡi ngựa dường rẽ ra vậy; khóc ra máu đầm đìa vậy",
+     "trang": 167
+    }
+   }
+  },
+  {
+   "so": 4,
+   "ten": "Mông",
+   "que": {
+    "han": "亨。匪我求童蒙，童蒙求我。初筮告，再三瀆，瀆則不告。利貞。",
+    "am": "Mông hanh, phỉ ngã cầu đồng mông, đồng mông cầu ngã. Sơphệ cốc, tái tam độc, độc tắc bất cốc, lợi trinh",
+    "nghia": "Quẻ Mông hanh, chẳng phải ta tìm trẻ thơ, trẻ thơ tìm ta. Mới bói thì bảo; hai, ba lần thì nhàm, nhàm thì không bảo. Lợi về sự chính",
+    "trang": 169
+   },
+   "tuong": {
+    "am": "Tượng viết: Sơn hạ xuất tuyền, Mông, quân tử dĩ quả hạnh, dục đức",
+    "nghia": "Lời tượng nói rằng: Dưới núi ra suối, là quẻ Mông, đấng quân tử coi đó mà quyết việc làm, nuôi lấy đức",
+    "trang": 174
+   },
+   "hao": {
+    "1": {
+     "han": "發蒙，利用刑人，用說桎梏，以往吝。",
+     "am": "Phát mông, lợi dụng hình nhân, dụng thoát chất cốc, dĩ vãng, lận",
+     "nghia": "Mở mang trẻ thơ, lợi dùng về sự hình phạt người ta để thoát gông cùm, đi thì hối tiếc",
+     "trang": 174
+    },
+    "2": {
+     "han": "包蒙吉，納婦吉，子克家。",
+     "am": "Bao Mông, cát! Nạp phụ, cát Tử khắc gia",
+     "nghia": "Bao dung trẻ thơ, tốt! Nộp vợ, tốt! Con trị nhà!",
+     "trang": 176
+    },
+    "3": {
+     "han": "勿用娶女，見金夫，不有躬，無攸利。",
+     "am": "Vật dụng thử nữ, kiến kim phu, bất hữu cung, vô du lợi",
+     "nghia": "Chớ dùng lấy gái, thấy chồng vàng, không có mình, không thửa lợi",
+     "trang": 178
+    },
+    "4": {
+     "han": "困蒙，吝。",
+     "am": "Khẩn mông, lận",
+     "nghia": "Khốn về tăm tối, hối tiếc",
+     "trang": 179
+    },
+    "5": {
+     "han": "童蒙，吉。",
+     "am": "Đồng mông, cát!",
+     "nghia": "Trẻ thơ, tốt!",
+     "trang": 181
+    },
+    "6": {
+     "han": "擊蒙，不利為寇，利禦寇。",
+     "am": "Kích mông, bất lợi vi khấu, lợi ngự khấu",
+     "nghia": "Đánh kẻ tối tăm, không lợi cho sự làm giặc, lợi cho sự chống giặc",
+     "trang": 181
+    }
+   }
+  },
+  {
+   "so": 5,
+   "ten": "Nhu",
+   "que": {
+    "han": "有孚，光亨，貞吉。利涉大川。",
+    "am": "Nhu, hữu phu, quang, hanh, trinh, cát, lợi thiệp đại xuyên",
+    "nghia": "Quẻ Nhu, có đức tin, sáng láng, hanh thông, chính bền, tốt! Lợi sang sông lớn",
+    "trang": 184
+   },
+   "tuong": {
+    "am": "Tượng viết: Vân thướng ư thiên, Nhu, quân tử dĩ ẩm thực yến lạc",
+    "nghia": "Lời tượng nói rằng: mây lên trời, là quẻ Nhu, đấng quân tử coi đó mà ăn uống yên vui",
+    "trang": 186
+   },
+   "hao": {
+    "1": {
+     "han": "需於郊。利用恆，無咎。",
+     "am": "Nhu vu giao, lợi dụng hằng, vô cữu",
+     "nghia": "Đợi ở đồng, lợi về dùng lẽ hằng. Không có lỗi",
+     "trang": 187
+    },
+    "2": {
+     "han": "需於沙。小有言，終吉。",
+     "am": "Nhu vu sa, tiểu hữu ngôn, chung cát",
+     "nghia": "Đợi ở bãi cát, hơi có điều tiếng, sau chót tốt",
+     "trang": 188
+    },
+    "3": {
+     "han": "需於泥，致寇至。",
+     "am": "Nhu vu nê, trí khâu chí",
+     "nghia": "Đợi ở bùn, dắt giặc đến",
+     "trang": 189
+    },
+    "4": {
+     "han": "需於血，出自穴。",
+     "am": "Nhu vu huyết, xuất tự huyệt",
+     "nghia": "Đợi chưng máu, ra tự hang",
+     "trang": 191
+    },
+    "5": {
+     "han": "需於酒食，貞吉。",
+     "am": "Nhu vu tử thực, trinh cát",
+     "nghia": "Đợi chưng rượu cơm, chính tốt!",
+     "trang": 192
+    },
+    "6": {
+     "han": "入於穴，有不速之客三人來，敬之終吉。",
+     "am": "Nhập vu huyệt, hữu bất tốc chi khách tam nhân lại, kinh chi, chung cát",
+     "nghia": "Vào chưng hang, có ba người khách không mời mà đến, kính trọng họ, sau chót tốt",
+     "trang": 193
+    }
+   }
+  },
+  {
+   "so": 6,
+   "ten": "Tụng",
+   "que": {
+    "han": "有孚，窒。惕中吉。終凶。利見大人，不利涉大川。",
+    "am": "Tụng, hữu phu chất Dịch, trung cát, chung hung, lợi kiến đại nhân, bất lợi thiệp đại xuyên",
+    "nghia": "Kiện, có thật, bị lấp, phải sợ, vừa phải, tốt; theo đuổi đến chót, xấu; lợi về sự thấy người lớn, không lợi về sự sang sông lớn",
+    "trang": 196
+   },
+   "tuong": {
+    "am": "Tượng viết: Thiên dữ thủy vi hành, Tụng, Quân tử dĩ tác sự mưu thủy",
+    "nghia": "Lời Tượng nói rằng: Trời với nước đi trái nhau, là quẻ Tụng, đấng quân tử coi đó mà dấy việc mưu tính lúc đầu",
+    "trang": 199
+   },
+   "hao": {
+    "1": {
+     "han": "不永所事，小有言，終吉。",
+     "am": "Bất vĩnh sở sự, tiểu hữu ngôn, chung cát",
+     "nghia": "Chẳng lâu dài về việc của mình, hơi có điều tiếng, sau tốt",
+     "trang": 199
+    },
+    "2": {
+     "han": "不克訟，歸而逋，其邑人三百戶，無眚。",
+     "am": "Bất khắc tụng, quỉ nhi bộ, kỳ ấp nhân tam bách hộ, vô sảnh",
+     "nghia": "Không được kiện, về mà trốn, người làng mình ba trăm hộ, không có tội lỗi",
+     "trang": 201
+    },
+    "3": {
+     "han": "食舊德，貞厲，終吉，或從王事，無成。",
+     "am": "Thực cực đức, trinh lệ, chung cát hoặc cống vương sự, vô thành",
+     "nghia": "Ăn về đức cũ, chính bền, lo sợ sau tốt, hoặc theo việc vua, không thành",
+     "trang": 202
+    },
+    "4": {
+     "han": "不克訟，復自命，渝安貞，吉。",
+     "am": "Bất khắc tụng, phục tức mệnh, thầu an trinh cát",
+     "nghia": "Không thể kiện, lại theo mệnh đổi ra yên bề chính bền, tốt!",
+     "trang": 204
+    },
+    "5": {
+     "han": "訟元吉。",
+     "am": "Tụng nguyên cát",
+     "nghia": "Kiện cả tốt",
+     "trang": 206
+    },
+    "6": {
+     "han": "或錫之鞶帶，終朝三褫之。",
+     "am": "Hoặc tích chi bàn đái, chung triêu tam trĩ chi",
+     "nghia": "Hoặc cho chiếc dải lưng da, trọn buổi sáng, ba lần lột lại",
+     "trang": 207
+    }
+   }
+  },
+  {
+   "so": 7,
+   "ten": "Sư",
+   "que": {
+    "han": "貞，丈人，吉無咎。",
+    "am": "Sư Trinh, trượng nhân cát, vô cữu",
+    "nghia": "Quân chính, bậc trượng nhân tốt, không lỗi",
+    "trang": 209
+   },
+   "tuong": {
+    "am": "Tượng viết: Địa trung hữu thủy, Sư, quân tử dĩ dung dân súc chúng",
+    "nghia": "Lời Tượng nói rằng: Trong đất có nước, là quẻ sư, đấng quân tử coi đó mà dung dân, nuôi quân",
+    "trang": 212
+   },
+   "hao": {
+    "1": {
+     "han": "師出以律，否臧凶。",
+     "am": "Sư xuất dĩ luật, phủ tang, hung",
+     "nghia": "Quân ra bằng luật, không khéo thì hung",
+     "trang": 212
+    },
+    "2": {
+     "han": "在師中，吉無咎，王三錫命。",
+     "am": "Tại Sư trung cát, vộ cữu, vương tam tích mệnh",
+     "nghia": "Ở trong quân, vừa phải thì tốt, không lỗi, nhà vua ba lần cho mệnh",
+     "trang": 213
+    },
+    "3": {
+     "han": "師或輿尸，凶。",
+     "am": "Sư„ hoặc dư thi, hung",
+     "nghia": "Quân hoặc khiêng thây, hung",
+     "trang": 215
+    },
+    "4": {
+     "han": "師左次，無咎。",
+     "am": "Sư tả thứ, vô cữu",
+     "nghia": "Quân lùi đóng, không lỗi",
+     "trang": 216
+    },
+    "5": {
+     "han": "田有禽，利執言，無咎。長子帥師，弟子輿尸，貞凶。",
+     "am": "Điền hữu cầm, lợi chấp ngôn, vô cữu, trường tử suất sư, đệ tử dư thi, trinh hung",
+     "nghia": "Ruộng có chim, lợi về sự có lời để nói. Con cả đem quân, con em khiêng thây, chính cũng hung",
+     "trang": 217
+    },
+    "6": {
+     "han": "大君有命，開國承家，小人勿用。",
+     "am": "Đại quân hữu mệnh, khai quốc thừa gia, tiểu nhân vật dụng",
+     "nghia": "Đấng đại quân có mệnh, mở nước vâng nhà, kẻ tiểu nhân chớ dùng",
+     "trang": 219
+    }
+   }
+  },
+  {
+   "so": 8,
+   "ten": "Tỷ",
+   "que": {
+    "han": "吉。原筮元永貞，無咎。不寧方來，後夫凶。",
+    "am": "Tỵ cát, nguyên phệ nguyên, vĩnh, trinh, vô cữu. Bất ninh phương lai, hậu phu hung",
+    "nghia": "Liền nhau tốt, truy nguyên việc bói, đầu cả, lâu dài, chính bền, không lỗi! Chẳng yên mới lại, sau trễ trượng phu, hung!",
+    "trang": 222
+   },
+   "tuong": {
+    "am": "Tượng viết: Địa thượng hữu thuỷ, Tỵ tiền vương dĩ kiến vạn quốc, thân chư hầu",
+    "nghia": "Lời Tượng nói rằng: Trên đất có nước, là quẻ Tỵ, đấng Tiên vương coi đó mà dựng muôn nước, thân chư hầu",
+    "trang": 225
+   },
+   "hao": {
+    "1": {
+     "han": "有孚比之，無咎。有孚盈缶，終來有他，吉。",
+     "am": "Hữu phu, tỵ chi, vô cữu. Hữu phu doanh phẫu, chung lai hữu tha cát",
+     "nghia": "Có tin, liền lại đó, không lỗi. Có tin đầy chậu, trọn lại có sự tốt khác",
+     "trang": 225
+    },
+    "2": {
+     "han": "比之自內，貞吉。",
+     "am": "Tỵ chi tự nội, trinh cát",
+     "nghia": "Liền lại tự bên trong, chính và tốt",
+     "trang": 227
+    },
+    "3": {
+     "han": "比之匪人。",
+     "am": "Tỵ chi phỉ nhân",
+     "nghia": "Liền với người không đáng liền",
+     "trang": 228
+    },
+    "4": {
+     "han": "外比之，貞吉。",
+     "am": "Ngoại tỵ chi, trinh cát",
+     "nghia": "Kẻ ngoài liền lại với, chính tốt!",
+     "trang": 229
+    },
+    "5": {
+     "han": "顯比，王用三驅，失前禽。邑人不戒，吉。",
+     "am": "Hiền tỵ, vương dụng tam khu, thất tiền cầm, ấp nhân bất giới, cát",
+     "nghia": "Rõ rệt liền lại, nhà vua dùng đuổi ba mặt, mất con chim ở phía trước, người làng không bảo, tốt",
+     "trang": 230
+    },
+    "6": {
+     "han": "比之無首，凶。",
+     "am": "Tỵ chi vô thủ, hung",
+     "nghia": "Gần liền không đầu, hung",
+     "trang": 233
+    }
+   }
+  },
+  {
+   "so": 9,
+   "ten": "Tiểu Súc",
+   "que": {
+    "han": "亨。密雲不雨，自我西郊。",
+    "am": "Tiểu súc hanh, mật vân bất vũ, tự ngã tây giao",
+    "nghia": "Chứa nhỏ hanh thông, mây dầy không mưa, tự cõi tây ta",
+    "trang": 235
+   },
+   "tuong": {
+    "am": "Tượng viết: Phong hành thiên thượng, Tiểu súc, quân tử dĩ ý văn đức",
+    "nghia": "Lời Tượng nói rằng: Gió đi trên trời là quẻ Tiểu súc, đấng quân tử coi đó mà làm cho tốt đức văn",
+    "trang": 238
+   },
+   "hao": {
+    "1": {
+     "han": "復自道，何其咎，吉。",
+     "am": "Phục tự đạo, hà kỳ cữu? Cát",
+     "nghia": "Trở lại từ đường, còn lỗi gì? Tốt!",
+     "trang": 239
+    },
+    "2": {
+     "han": "牽復，吉。",
+     "am": "Khiên phục, cát",
+     "nghia": "Giật trở lại, tốt",
+     "trang": 240
+    },
+    "3": {
+     "han": "輿說輻，夫妻反目。",
+     "am": "Dư thoát bức, phu thê phản mục",
+     "nghia": "Xe trụt bánh, chồng vợ trở mắt",
+     "trang": 241
+    },
+    "4": {
+     "han": "有孚，血去惕出，無咎。",
+     "am": "Hữu phu, huyết khứ, dịch xuất, vô cữu",
+     "nghia": "Có tin, máu đi, sợ ra, không lỗi",
+     "trang": 243
+    },
+    "5": {
+     "han": "有孚攣如，富以其鄰。",
+     "am": "Hữu phu loan như, phú dĩ kỳ lân",
+     "nghia": "Có tin, dường co quẹo vậy, giàu vì láng giềng",
+     "trang": 244
+    },
+    "6": {
+     "han": "既雨既處，尚德載，婦貞厲。月幾望，君子征凶。",
+     "am": "Ký vũ, ký xử, thượng đức tái, phụ trinh lệ, Nguyện cơ vọng, quân tử chinh hung",
+     "nghia": "Đã mưa, đã ở, chuộng đức chở, đàn bà chính bền, nguy! Mặt trăng hầu đến tuần vọng, đấng quân tử đi thì hung",
+     "trang": 245
+    }
+   }
+  },
+  {
+   "so": 10,
+   "ten": "Lý",
+   "que": {
+    "han": "履虎尾，不咥人，亨。",
+    "am": "Lý hổ vĩ, bất chất nhân, hanh!",
+    "nghia": "Xéo đuôi cọp, không cắn người, hanh!",
+    "trang": 248
+   },
+   "tuong": {
+    "am": "Tượng viết: Thượng thiên hạ trạch, Lý, quân tử dĩ biện thượng hạ, định dân chí",
+    "nghia": "Lời Tượng nói rằng: Trên trời dưới chằm, là quẻ Lý, đấng quân tử coi đó mà phân biệt trên dưới, định chí dân",
+    "trang": 250
+   },
+   "hao": {
+    "1": {
+     "han": "素履，往無咎。",
+     "am": "Tố lý, vãng vô cữu",
+     "nghia": "Xéo theo sự vốn có, đi, không lỗi",
+     "trang": 250
+    },
+    "2": {
+     "han": "履道坦坦，幽人貞吉。",
+     "am": "Lý đạo thản thản, u nhân trinh cát",
+     "nghia": "Xéo đường bằng phẳng, người uẩn chính bền thì tốt",
+     "trang": 251
+    },
+    "3": {
+     "han": "眇能視，跛能履，履虎尾，咥人，凶。武人為於大君。",
+     "am": "Diểu năng thị, bí năng lý, lý hổ vĩ, chất nhân hung, vũ nhân vi vu đại quân",
+     "nghia": "Chột biết trông, què biết xéo, xéo đuôi cọp, cắn người, hung. Kẻ vũ nhân làm đấng đại quân",
+     "trang": 253
+    },
+    "4": {
+     "han": "履虎尾，愬愬終吉。",
+     "am": "Lý hổ vỹ, tố tố chung cát",
+     "nghia": "Xéo đuôi cọp, nơm nớp, sau chót tốt",
+     "trang": 254
+    },
+    "5": {
+     "han": "夬履，貞厲。",
+     "am": "Quải lý, trinh lệ",
+     "nghia": "Quyết xéo, chính bền nguy!",
+     "trang": 255
+    },
+    "6": {
+     "han": "視履考祥，其旋元吉。",
+     "am": "Thị lý khảo tường, kỳ tuyền nguyên cát",
+     "nghia": "Coi sự xéo, xét điềm lành, thửa quanh cả tốt",
+     "trang": 257
+    }
+   }
+  },
+  {
+   "so": 11,
+   "ten": "Thái",
+   "que": {
+    "han": "小往大來，吉亨。",
+    "am": "Thái, tiểu văng, đại lai, cát hanh",
+    "nghia": "Quẻ Thái, nhỏ đi, lớn lại, lành tốt hanh thông",
+    "trang": 259
+   },
+   "tuong": {
+    "am": "Tượng viết: Thiên địa giao. Thái; hậu dĩ tài thành thiên địa chỉ đạo, phụ tường thiên địa chi nghi, dĩ tả hữu dân",
+    "nghia": "Lời Tượng nói rằng: Trời đất giao nhau là quẻ Thái, ông vua coi mà sửa nên đạo của trời đất, giúp tập sự nên phải của trời đất, để đỡ đần dân",
+    "trang": 261
+   },
+   "hao": {
+    "1": {
+     "han": "拔茅茹，以其彙，征吉。",
+     "am": "Bạt mao nhự, dĩ kỳ vâng, chỉnh cắt",
+     "nghia": "Nhổ cụm cỏ tranh, lấy vầng nó, đi tốt",
+     "trang": 262
+    },
+    "2": {
+     "han": "包荒，用馮河，不遐遺，朋亡，得尚於中行。",
+     "am": "Bao Hoang, dụng bằng hà, bất hà dĩ, bằng vong, đắc thượng vu trung hàng",
+     "nghia": "Bao dung sự hoang rậm, dùng để tay không lội sông, không sót việc xa; bè cánh mất, được sánh ở hàng giữa",
+     "trang": 263
+    },
+    "3": {
+     "han": "無平不陂，無往不復，艱貞無咎。勿恤其孚，於食有福。",
+     "am": "Vô bình bất bi vô vãng bất phục, gian trinh, vô cữu, vật tuất kỳ phu, vu thực hữu phúc",
+     "nghia": "Không chỗ bằng phẳng nào không lồi lõm, không sự đi nào không trở lại. Khó nhọc, chính bền, không lỗi. Chớ lo thửa sự tín, chưng việc ăn hưởng có phúc",
+     "trang": 265
+    },
+    "4": {
+     "han": "翩翩不富，以其鄰，不戒以孚。",
+     "am": "Phiên phiên, bất phú dĩ kỳ lân; bất gìới dĩ phu",
+     "nghia": "Phơi phới, chẳng giàu lấy thửa láng giềng, chẳng răn lấy tin",
+     "trang": 267
+    },
+    "5": {
+     "han": "帝乙歸妹，以祉元吉。",
+     "am": "Đế Ất quy muội, dĩ chỉ, nguyên cát",
+     "nghia": "Vua Đế Ất gả em gái, để có phúc cả tốt",
+     "trang": 268
+    },
+    "6": {
+     "han": "城復於隍，勿用師。自邑告命，貞吝。",
+     "am": "Thành phục vu hoàng, vật dụng sư, tự ấp cáo mệnh, trinh lận!",
+     "nghia": "Thành trở về rãnh, chớ dùng quân, tự ấp bảo mệnh, chính bền thẹn tiếc",
+     "trang": 271
+    }
+   }
+  },
+  {
+   "so": 12,
+   "ten": "Bĩ",
+   "que": {
+    "han": "否之匪人，不利君子貞，大往小來。",
+    "am": "Bĩ chi phỉ nhân. Bất lợi quân tử trinh, đại vãng tiểu lai",
+    "nghia": "Bĩ đấy, chẳng phải người. Chẳng lợi cho sự chính bền của đấng quân tử, lớn đi nhỏ lại",
+    "trang": 273
+   },
+   "tuong": {
+    "am": "Tượng viết: Tiên địa bất giao, Bĩ, quan tử dĩ kiệm đức ty nạn, bất khả vinh dĩ lộc",
+    "nghia": "Lời Tượng nói rằng: Trời đất không giao nhau là quẻ Bĩ, đấng quân tử coi đó để dè đức, lánh nạn, không thể vẻ vang bằng lộc",
+    "trang": 275
+   },
+   "hao": {
+    "1": {
+     "han": "拔茅茹，以其彙，貞吉亨。",
+     "am": "Bạt mao nhự dĩ kỳ vựng, trinh, cát hanh",
+     "nghia": "Nhổ cụm cỏ tranh, lấy vầng nó, chính bền tốt lành hanh thông",
+     "trang": 275
+    },
+    "2": {
+     "han": "包承。小人吉，大人否亨。",
+     "am": "Bao thừa, tiểu nhân cát, đại nhân bĩ, hanh",
+     "nghia": "Bọc chứa sự vâng thuận, kẻ tiểu nhân tốt, đấng đại nhân bĩ, thì hanh thông",
+     "trang": 277
+    },
+    "3": {
+     "han": "包羞。",
+     "am": "Bao tu",
+     "nghia": "Bọc chứa sự hổ thẹn",
+     "trang": 278
+    },
+    "4": {
+     "han": "有命無咎，疇離祉。",
+     "am": "Hữu mệnh vô cữu, trù ly chỉ",
+     "nghia": "Có mệnh không lỗi, bè loại dính phúc",
+     "trang": 279
+    },
+    "5": {
+     "han": "休否，大人吉。其亡其亡，繫於苞桑。",
+     "am": "Hưu phủ, đại nhân cát, kỳ vong, kỳ vong! Hệ vu bào tang",
+     "nghia": "Nghĩ bĩ, đấng đại nhân tốt. Này mất! Này mất! Buộc cây dâu rậm",
+     "trang": 281
+    },
+    "6": {
+     "han": "傾否，先否後喜。",
+     "am": "Khuynh bĩ, tiên bĩ hậu hỷ",
+     "nghia": "Nghiêng bĩ, trước bĩ sau mừng",
+     "trang": 282
+    }
+   }
+  },
+  {
+   "so": 13,
+   "ten": "Đồng Nhân",
+   "que": {
+    "han": "同人于野，亨。利涉大川，利君子貞。",
+    "am": "Đồng nhân vu dã, hanh, lợi thiệp đại xuyên; lợi quân tử trinh",
+    "nghia": "Cùng người ở đồng, hanh thông, lợi về sự sang sông lớn, lợi cho sự chính bền của đấng quân tử",
+    "trang": 284
+   },
+   "tuong": {
+    "am": "Tượng viết: Thiên dữ hỏa, Đồng nhân, quan tử dĩ loại lộc biện vật",
+    "nghia": "Lời tượng nói rằng: Trời với lửa là quẻ Đồng nhân, đấng quân tử coi đó mà chia loại các giống, phân biệt các vật",
+    "trang": 288
+   },
+   "hao": {
+    "1": {
+     "han": "同人於門，無咎。",
+     "am": "Đồng nhân vu môn, vô cữu",
+     "nghia": "Cùng người ở cửa, không lỗi",
+     "trang": 289
+    },
+    "2": {
+     "han": "同人於宗，吝。",
+     "am": "Đồng nhàn vu tông, lận",
+     "nghia": "Cùng người ở họ, đáng tiếc",
+     "trang": 290
+    },
+    "3": {
+     "han": "伏戎於莽，升其高陵，三歲不興。",
+     "am": "Phục nhung vu măng, thăng kỳ cao lăng, tam tuế bất hưng",
+     "nghia": "Phục quân ở rừng, lên thửa gò cao, ba năm không dấy lên",
+     "trang": 291
+    },
+    "4": {
+     "han": "乘其墉，弗克攻，吉。",
+     "am": "Thừa kỳ dung, phất khắc công, cát",
+     "nghia": "Cưỡi thửa tường, không đánh được,tốt",
+     "trang": 292
+    },
+    "5": {
+     "han": "同人，先號啕而後笑。大師克相遇。",
+     "am": "Đồng nhân, tiên hào diếu nhi hậu tiếu, đại sự khắc tương ngộ",
+     "nghia": "Cùng với người, trước kêu gào mà sau cười, quân lớn được, gặp nhau",
+     "trang": 293
+    },
+    "6": {
+     "han": "同人於郊，無悔。",
+     "am": "Đồng nhân vu giao, vô hối",
+     "nghia": "Cùng người ở đồng, không ăn năn",
+     "trang": 295
+    }
+   }
+  },
+  {
+   "so": 14,
+   "ten": "Đại Hữu",
+   "que": {
+    "han": "元亨。",
+    "am": "Đại hữu nguyên hanh",
+    "nghia": "Quẻ Đại hữu cả lớn hanh thông",
+    "trang": 298
+   },
+   "tuong": {
+    "am": "Tượng viết: Hỏa tại thiên thượng. Đại hữu, quân tử dĩ át ác dương thiện, thuận thiên hưu mệnh",
+    "nghia": "Lời Tượng nói rằng: Lửa cao ở trên trời, là quẻ Đại hữu, đấng quân tử coi đó mà ngăn kẻ ác, biểu dương người thiện, thuận theo mệnh tốt của trời",
+    "trang": 300
+   },
+   "hao": {
+    "1": {
+     "han": "無交害，匪咎，艱則無咎。",
+     "am": "Vô giao hại, phỉ cữu, nan tắc vô cữu",
+     "nghia": "Không dính tới sự hại, chẳng phải lỗi. Khó nhọc thì không lỗi",
+     "trang": 300
+    },
+    "2": {
+     "han": "大車以載，有攸往，無咎。",
+     "am": "Đại xa dĩ tái, hữu du văng, vô cữu",
+     "nghia": "Xe lớn để chở, có thửa đi, không lỗi",
+     "trang": 302
+    },
+    "3": {
+     "han": "公用亨於天子，小人弗克。",
+     "am": "Công dụng hưởng vu thiên tử, tiểu nhân phất khắc",
+     "nghia": "Tước Công dùng hưởng của đấng thiên tử, kẻ tiểu nhân không thể được",
+     "trang": 303
+    },
+    "4": {
+     "han": "匪其彭，無咎。",
+     "am": "Phỉ kỳ bàng, vô cữu",
+     "nghia": "Chẳng phải sự thịnh của mình; không lỗi",
+     "trang": 304
+    },
+    "5": {
+     "han": "厥孚交如，威如﹔吉。",
+     "am": "Quyết phu giao như, uy như, cát",
+     "nghia": "Thửa tin dường giao nhau vậy, dường oai nghiêm vậy, tốt",
+     "trang": 306
+    },
+    "6": {
+     "han": "自天佑之，吉無不利。",
+     "am": "Tự thiên hựu chi, cát, vô bất lợi",
+     "nghia": "Tự trời giúp nó, tốt, không gì không lợi",
+     "trang": 307
+    }
+   }
+  },
+  {
+   "so": 15,
+   "ten": "Khiêm",
+   "que": {
+    "han": "亨，君子有終。",
+    "am": "Khiêm hanh, quân tử hữu chung",
+    "nghia": "Quẻ Khiêm hanh thông, đấng quân tử có sau chót",
+    "trang": 310
+   },
+   "tuong": {
+    "am": "Tượng viết: Địa trung hữu sơn, Khiêm, quân tử dĩ biểu đa ích quả, xứng vật bình thi",
+    "nghia": "Lời Tượng nói rằng: Trong đất có núi, là quẻ Khiêm, đấng quân tử coi đó mà rút chỗ nhiều, thêm chỗ ít, cân lường các vật, làm cho sự thi thố được thăng bằng",
+    "trang": 312
+   },
+   "hao": {
+    "1": {
+     "han": "謙謙君子，用涉大川，吉。",
+     "am": "Khiêm khiêm, quân tử, đụng thiệp đại xuyên,cát",
+     "nghia": "Đấng quân tử nhún nhún, dùng sang sông lớn, tốt",
+     "trang": 313
+    },
+    "2": {
+     "han": "鳴謙，貞吉。",
+     "am": "Minh khiêm, trinh cát",
+     "nghia": "Kêu sự nhún, chính bền, tốt",
+     "trang": 314
+    },
+    "3": {
+     "han": "勞謙，君子有終，吉。",
+     "am": "Lao khiêm, quân tử hữu chung, cát",
+     "nghia": "Đấng quân tử nhọc mà nhún, sau chót, tốt",
+     "trang": 315
+    },
+    "4": {
+     "han": "無不利，撝謙。",
+     "am": "Vô bất lợi, vi khiêm",
+     "nghia": "Không gì không lợi, vung vẩy sự nhún",
+     "trang": 316
+    },
+    "5": {
+     "han": "不富，以其鄰，利用侵伐，無不利。",
+     "am": "Bất phú dĩ kỳ lân, lợi dụng xâm phạt, vô bất lợi",
+     "nghia": "Không giàu, sai khiến được láng giềng, lợi dụng lấn đánh, không gì không lợi",
+     "trang": 318
+    },
+    "6": {
+     "han": "鳴謙，利用行師，征邑國。",
+     "am": "Minh khiêm, lợi dụng hành sư chính ấp quốc",
+     "nghia": "Kêu sự nhún, lợi dụng trẩy quân đánh làng nước",
+     "trang": 319
+    }
+   }
+  },
+  {
+   "so": 16,
+   "ten": "Dự",
+   "que": {
+    "han": "利建侯行師。",
+    "am": "Dự, lợi kiến hầu, hành sư",
+    "nghia": "Quẻ Dự, lợi cho sự dựng nước hầu, trẩy quân",
+    "trang": 321
+   },
+   "tuong": {
+    "am": "Tượng viết: Lôi xuất địa phấn, Dự, tiên vương dĩ tắc nhạc sủng đức, ân tiến chi thượng đế, dĩ phối tổ khảo",
+    "nghia": "Lời Tượng nói rằng; Sấm ra, đất chuyển, là quẻ Dự, đấng tiên vương coi đó mà làm nhạc, chuộng đức, thịnh dâng đức Thượng đế để phối ông cha",
+    "trang": 324
+   },
+   "hao": {
+    "1": {
+     "han": "鳴豫，凶。",
+     "am": "Minh dự, hung",
+     "nghia": "Kêu sự vui, hung!",
+     "trang": 325
+    },
+    "2": {
+     "han": "介於石，不終日，貞吉。",
+     "am": "Giới vu thạch, bất chung nhật, trinh cát",
+     "nghia": "Tiết tháo như đá, không trọn ngày, chính bền thì tốt",
+     "trang": 326
+    },
+    "3": {
+     "han": "盱豫，悔。遲有悔。",
+     "am": "Vu dự hối trì, hữu hối",
+     "nghia": "Nhìn sự vui, ăn năn; chậm, có ăn năn",
+     "trang": 327
+    },
+    "4": {
+     "han": "由豫，大有得。勿疑。朋盍簪。",
+     "am": "Do dự, đại hữu đắc, vật nghi, bằng hạp châm",
+     "nghia": "Bởi đó là vui, cả có được, chớ nghi ngờ, bè bạn tụ họp",
+     "trang": 329
+    },
+    "5": {
+     "han": "貞疾，恆不死。",
+     "am": "Trinh tật, hằng bất tử",
+     "nghia": "Chính bền có tật, thường không chết",
+     "trang": 330
+    },
+    "6": {
+     "han": "冥豫，成有渝，無咎。",
+     "am": "Minh dự thành, hữu thâu, vô cứu",
+     "nghia": "Mờ tối về sự vui, việc thành rồi, có thay đổi, không lỗi",
+     "trang": 331
+    }
+   }
+  },
+  {
+   "so": 17,
+   "ten": "Tùy",
+   "que": {
+    "han": "元亨利貞，無咎。",
+    "am": "Tùy nguyên hanh lợi trinh, vô cữu",
+    "nghia": "Quẻ Tùy cả, hanh, lợi, trinh, không lỗi",
+    "trang": 333
+   },
+   "tuong": {
+    "am": "Tượng viết: Trạch trung hữu lôi, Tùy, qưân tử dĩ hướng hối nhập yến tức",
+    "nghia": "Lời Tượng nói rằng: Trong chằm có sấm, là quẻ Tùy, đấng quân tử coi đó mà sắp tối vào nghỉ ngơi",
+    "trang": 336
+   },
+   "hao": {
+    "1": {
+     "han": "官有渝，貞吉。出門交有功。",
+     "am": "Quan hữu thâu, trinh cát, xuất môn giao hữu công",
+     "nghia": "Quan có thay đổi, chính thì tốt, ra cửa kết bạn thì có công",
+     "trang": 337
+    },
+    "2": {
+     "han": "係小子，失丈夫。",
+     "am": "Hệ tiểu tử, thất trượng phu",
+     "nghia": "Quấn quít kẻ tiểu tử, mất đấng trượng phu",
+     "trang": 338
+    },
+    "3": {
+     "han": "係丈夫，失小子，隨有求得，利居貞。",
+     "am": "Hệ trượng phu, thất tiểu tử, tùy hữu cầu, đắc lợi, cự trinh",
+     "nghia": "Quấn quít đấng trượng phu, mất kẻ tiểu tử, theo mà có tìm, lợi về ở trinh",
+     "trang": 339
+    },
+    "4": {
+     "han": "隨有獲，貞凶，有孚在道，以明，何咎。",
+     "am": "Tùy hữu hoạch, trinh hung, hữu phu, tại đạo, dĩ minh, hà cữu?",
+     "nghia": "Theo có được, chính mà hung; có tin, ở đạo, dùng sáng, lỗi gì?",
+     "trang": 341
+    },
+    "5": {
+     "han": "孚于嘉，吉。",
+     "am": "Phu vu gia, cát",
+     "nghia": "Tin về kẻ lành, tốt",
+     "trang": 342
+    },
+    "6": {
+     "han": "拘係之，乃從維之。王用亨於西山。",
+     "am": "Câu hệ chi, nải tòng duy chi, vương dụng hưởng vu Tây sơn",
+     "nghia": "Cầm buộc đó, bèn theo ràng đó, vua dùng hưởng ở non Tây",
+     "trang": 343
+    }
+   }
+  },
+  {
+   "so": 18,
+   "ten": "Cổ",
+   "que": {
+    "han": "元亨，利涉大川。先甲三日，後甲三日。",
+    "am": "Cổ nguyên hanh, lợi thiệp đại xuyên, tiên giáp tam nhật, hậu giáp tam nhật",
+    "nghia": "Quẻ Cổ cả, hanh, lợi về sang sông lớn. Trước giáp ba ngày, sau giáp ba ngày",
+    "trang": 346
+   },
+   "tuong": {
+    "am": "Tượng viết: Sơn hạ hữu phong, Cổ, quân tử dĩ chấn dân dục đức",
+    "nghia": "Lời Tượng nói rằng: Dưới núi có gió, là quẻ Cổ, đấng quân tử coi đó mà nhức dân nuôi đức",
+    "trang": 350
+   },
+   "hao": {
+    "1": {
+     "han": "幹父之蠱，有子考無咎，厲終吉。",
+     "am": "Cán phụ chi cổ, hữu tử, khảo vô cữu, lệ, chung cát",
+     "nghia": "Cán đáng cuộc cổ của cha, có con, cho không lỗi, nguy! Sau chót tốt",
+     "trang": 350
+    },
+    "2": {
+     "han": "幹母之蠱，不可貞。",
+     "am": "Cán mẫu chi cổ, bất khả trinh",
+     "nghia": "Cán đáng sự cổ của mẹ, không thể trinh",
+     "trang": 352
+    },
+    "3": {
+     "han": "幹父之蠱，小有悔，無大咎。",
+     "am": "Cán phụ chi cổ, tiểu hữu hối, vô đại cữu",
+     "nghia": "Cán đáng sự cổ của cha, hơi có ăn năn, không có lỗi lớn",
+     "trang": 353
+    },
+    "4": {
+     "han": "裕父之蠱，往見吝。",
+     "am": "Dụ phụ chi cổ, vãng kiến lận",
+     "nghia": "Rộng rãi với sự cổ của cha, đi thấy tiếc",
+     "trang": 354
+    },
+    "5": {
+     "han": "幹父之蠱，用譽。",
+     "am": "Cán phụ chi cổ, dụng dự",
+     "nghia": "Cán đáng sự cổ của cha, dùng khen",
+     "trang": 355
+    },
+    "6": {
+     "han": "不事王侯，高尚其事。",
+     "am": "Bất sự vương hầu, cao thượng kỳ sự",
+     "nghia": "Chẳng thờ tước vương tước hầu, cao nâng thửa việc",
+     "trang": 356
+    }
+   }
+  },
+  {
+   "so": 19,
+   "ten": "Lâm",
+   "que": {
+    "han": "元，亨，利，貞。至於八月有凶。",
+    "am": "Lâm nguyên hanh lợi trinh, chí vu bát nguyệt hữu hung",
+    "nghia": "Quẻ Lâm, cả, hanh, lợi, trinh, đến chưng tám tháng, có hung",
+    "trang": 359
+   },
+   "tuong": {
+    "am": "Tượng viết: Trạch thượng hữu địa, Lâm, quân tử dĩ giáo tư vô cùng, dung bảo dân vô cương",
+    "nghia": "Lời Tượng nói rằng: Trên chằm có đất là quẻ Lâm, đấng quân tử coi đó mà tứ dạy không cùng, dong giữ dân không bờ",
+    "trang": 361
+   },
+   "hao": {
+    "1": {
+     "han": "咸臨，貞吉。",
+     "am": "Hàm lâm, trình cát",
+     "nghia": "Đều tới, chính tốt",
+     "trang": 362
+    },
+    "2": {
+     "han": "咸臨，吉無不利。",
+     "am": "Hàm lâm, cát, vô bất lợi",
+     "nghia": "Đều tới, tốt, không gì không lợi",
+     "trang": 363
+    },
+    "3": {
+     "han": "甘臨，無攸利。既憂之，無咎。",
+     "am": "Cam Lâm, vô do lợi, ký ưu chi, vô cữu",
+     "nghia": "Ngọt tới, không thửa lợi, đã lo đó, không lỗi",
+     "trang": 365
+    },
+    "4": {
+     "han": "至臨，無咎。",
+     "am": "Chí lâm, vô cữu",
+     "nghia": "Rất tới, không lỗi",
+     "trang": 366
+    },
+    "5": {
+     "han": "知臨，大君之宜，吉。",
+     "am": "Trí lâm, đại quân chi nghi, cát!",
+     "nghia": "Khôn tới, sự nên của vua cả, tốt!",
+     "trang": 367
+    },
+    "6": {
+     "han": "敦臨，吉無咎。",
+     "am": "Đôn lâm, cát, vô cữu",
+     "nghia": "Dầy tới, tốt, không lỗi",
+     "trang": 368
+    }
+   }
+  },
+  {
+   "so": 20,
+   "ten": "Quán",
+   "que": {
+    "han": "盥而不薦，有孚顒若。",
+    "am": "Quan, quán nhi bất tiến, hữu phu ngung nhược",
+    "nghia": "Quẻ Quán, rửa mà không cúng, có tin, dường cung kính vậy",
+    "trang": 370
+   },
+   "tuong": {
+    "am": "Tượng viết: Phong hành địa thượng, quán, tiên vương dĩ tỉnh phương, quan dân, thiết giáo",
+    "nghia": "Lời Tượng nói rằng: Gió đi trên đất là quẻ Quán, đấng tiên vương coi đó mà xét các phương, xem tục dân, đặt sự dạy",
+    "trang": 373
+   },
+   "hao": {
+    "1": {
+     "han": "童觀，小人無咎，君子吝。",
+     "am": "Đồng quán, tiểu nhân vô cữu, quân tử lận",
+     "nghia": "Trẻ xem, kẻ tiểu nhân không lỗi, đấng quân tử đáng tiếc",
+     "trang": 374
+    },
+    "2": {
+     "han": "窺觀，利女貞。",
+     "am": "Khuy quan, lợi nữ trinh",
+     "nghia": "Nhòm xem, lợi về sự trinh của con gái",
+     "trang": 375
+    },
+    "3": {
+     "han": "觀我生，進退。",
+     "am": "Quan ngã sinh tiến thoái",
+     "nghia": "Xem ta sinh tiến lui",
+     "trang": 376
+    },
+    "4": {
+     "han": "觀國之光，利用賓於王。",
+     "am": "Quạn quốc chi quang, lợi dụng tân vu vương",
+     "nghia": "Xem sự sáng láng của nước, lợi dụng làm khách chưng vua",
+     "trang": 377
+    },
+    "5": {
+     "han": "觀我生，君子無咎。",
+     "am": "Quan ngã sinh, quân tử vô cữu",
+     "nghia": "Xem ta sinh, quân tử, không lỗi",
+     "trang": 378
+    },
+    "6": {
+     "han": "觀其生，君子無咎。",
+     "am": "Quan kỳ sinh, quân tử vô cữu",
+     "nghia": "Xem thửa sinh, quân tử không lỗi",
+     "trang": 379
+    }
+   }
+  },
+  {
+   "so": 21,
+   "ten": "Phệ Hạp",
+   "que": {
+    "han": "亨。利用獄。",
+    "am": "Phệ hạp hanh, lợi dụng ngục",
+    "nghia": "Quẻ Phệ hạp hanh, lợi dùng việc ngục",
+    "trang": 382
+   },
+   "tuong": {
+    "am": "Tượng viết: Lôi điện Phệ hạp, tiên vương dĩ minh phạt sắc pháp",
+    "nghia": "Lời Tượng nói rằng: Sấm chớp là quẻ Phệ hạp, đấng Tiên vương coi đó để tỏ phạt truyền phép",
+    "trang": 386
+   },
+   "hao": {
+    "1": {
+     "han": "履校滅趾，無咎。",
+     "am": "Lý hiệu, diệt chỉ, vô cữu",
+     "nghia": "Xéo xiềng, đứt ngón chân, không lỗi",
+     "trang": 386
+    },
+    "2": {
+     "han": "噬膚滅鼻，無咎。",
+     "am": "Phệ phu, diệt ty, vô cữu",
+     "nghia": "Cắn da, dứt mũi, không lỗi",
+     "trang": 387
+    },
+    "3": {
+     "han": "噬腊肉，遇毒﹔小吝，無咎。",
+     "am": "Phệ tích nhục, ngộ độc tiểu lận, vô cữu",
+     "nghia": "Cắn mắm khô, gặp độc, hơi tiếc, không lỗi",
+     "trang": 388
+    },
+    "4": {
+     "han": "噬乾胏，得金矢，利艱貞，吉。",
+     "am": "Phệ can tỷ, đắc kim thỉ, lợi gian trình, cát!",
+     "nghia": "Cắn chạo khô, được tên vàng, lợi về khó nhọc, chính bền tốt",
+     "trang": 389
+    },
+    "5": {
+     "han": "噬乾肉，得黃金，貞厲，無咎。",
+     "am": "Phệ can nhục, đắc hoàng kim, trinh lệ, vô cữu",
+     "nghia": "Cắn thịt khô, được vàng vàng, chính bền, lo sợ, không lỗi",
+     "trang": 391
+    },
+    "6": {
+     "han": "何校滅耳，凶。",
+     "am": "Hạ hiệu, diệt nhĩ, hung!",
+     "nghia": "Đội xiềng, đứt tai, hung!",
+     "trang": 392
+    }
+   }
+  },
+  {
+   "so": 22,
+   "ten": "Bí",
+   "que": {
+    "han": "亨。小利有所往。",
+    "am": "Bí hanh, lợi tiểu hửu du vãng",
+    "nghia": "Quẻ Bí hanh, hơi lợi có thửa đi",
+    "trang": 395
+   },
+   "tuong": {
+    "am": "Tượng viết: Sơn hạ hữu hỏa, Bí, quân tử dĩ minh thứ chính, vô cảm chiết ngục",
+    "nghia": "Lời Tượng nói rằng: Dưới núi có lửa là quẻ Bí, đấng quân tử coi đó mà tỏ mọi chính, không quả cảm về việc đoán ngục",
+    "trang": 399
+   },
+   "hao": {
+    "1": {
+     "han": "賁其趾，舍車而徒。",
+     "am": "Bí kỳ chỉ, xả xa nhi đồ",
+     "nghia": "Trang sức thửa ngón chân, bỏ xe mà đi không",
+     "trang": 399
+    },
+    "2": {
+     "han": "賁其須。",
+     "am": "Bí kỳ tu",
+     "nghia": "Trang sức cái râu của mình",
+     "trang": 401
+    },
+    "3": {
+     "han": "賁如濡如，永貞吉。",
+     "am": "Bí như, nhu như, vĩnh trinh, cát",
+     "nghia": "Rỡ ràng vậy, bóng mượt vậy; mãi mãi chính bền tốt",
+     "trang": 402
+    },
+    "4": {
+     "han": "賁如皤如，白馬翰如，匪寇婚媾。",
+     "am": "Bí như, phan như, bạch mâ hản nhưĩ Phì khấu, hôn câu",
+     "nghia": "Rỡ ràng vậy, phơ phơ vậy, ngựa trắng có cánh vậy. Chẳng phải giặc, dâu gia",
+     "trang": 403
+    },
+    "5": {
+     "han": "賁于丘園，束帛戔戔，吝，終吉。",
+     "am": "Bí vu khâu viênt thúc bạch tiên tiên, lận chung cát",
+     "nghia": "Trang sức ở gò vườn, bó lụa mỏng hẹp, đáng tiếc, sau chót tốt",
+     "trang": 405
+    },
+    "6": {
+     "han": "白賁，無咎。",
+     "am": "Bạch bi, vô cữu",
+     "nghia": "Trang sức bằng màu trắng, không lỗi",
+     "trang": 406
+    }
+   }
+  },
+  {
+   "so": 23,
+   "ten": "Bác",
+   "que": {
+    "han": "不利有攸往。",
+    "am": "Bác bất lợi hữu du vãng",
+    "nghia": "Quẻ bác không lợi có thửa đi",
+    "trang": 408
+   },
+   "tuong": {
+    "am": "Tượng viết: Sơn phụ ư địa, Bác, quân tử dĩ hậu hạ an trạch",
+    "nghia": "Lời Tượng nói rằng: Núi phụ ở đất, là quẻ Bác, người trên coi đó mà hậu cho kẻ dưới, làm yên chỗ ở",
+    "trang": 410
+   },
+   "hao": {
+    "1": {
+     "han": "剝床以足，蔑貞凶。",
+     "am": "Bác sàng dĩ túc, miệt trinh, hung",
+     "nghia": "Đẽo giường bằng chân, không trinh, hung",
+     "trang": 411
+    },
+    "2": {
+     "han": "剝床以辨，蔑貞凶。",
+     "am": "Bác sàng dĩ biện, miệt trinh hung",
+     "nghia": "Đẽo giường bằng bễ, chẳng trinh, hung!",
+     "trang": 412
+    },
+    "3": {
+     "han": "剝之，無咎。",
+     "am": "Bác chi, vô cữu",
+     "nghia": "Đẽo đó, không lỗi",
+     "trang": 413
+    },
+    "4": {
+     "han": "剝床以膚，凶。",
+     "am": "Bác sàng dĩ phu, hung!",
+     "nghia": "Đẽo giường bằng da, hung!",
+     "trang": 414
+    },
+    "5": {
+     "han": "貫魚，以宮人寵，無不利。",
+     "am": "Quán ngư dĩ cung nhân sủng, vô bất lợi",
+     "nghia": "Xâu cá; lấy cung nhân được yên, không gì không lợi",
+     "trang": 415
+    },
+    "6": {
+     "han": "碩果不食，君子得輿，小人剝廬。",
+     "am": "Thạc quả bất thực, quân tử đắc dư, tiểu nhân bác lư",
+     "nghia": "Trái lớn không ăn, đấng quân tử được xe, kẻ tiểu nhân đẽo nhà",
+     "trang": 416
+    }
+   }
+  },
+  {
+   "so": 24,
+   "ten": "Phục",
+   "que": {
+    "han": "亨。出入無疾，朋來無咎。反復其道，七日來復，利有攸往。",
+    "am": "Phục hanh xuất nhập vô tật, bằng lai vô cữu. Phản phúc kỳ đạo, thất nhật lai phục, lợi hữu du vãng",
+    "nghia": "Quẻ Phục hanh, ra vào không tật, bạn đến không lỗi. Lật đi lật lại thửa đạo, bảy ngày lại trở lại, lợi có thửa đi",
+    "trang": 419
+   },
+   "tuong": {
+    "am": "Tượng viết: Lôi tại địa trung, Phục, Tiên vương dĩ chí, nhật bế quan, thương lữ bất hành, hậu bất tỉnh phương",
+    "nghia": "Lời Tượng nói rằng: Sấm ở trong đất, là quẻ Phục, đấng Tiên vương coi đó mà ngày chí đóng cửa ải, kẻ thương lữ không đi, các vua không xét các phương",
+    "trang": 423
+   },
+   "hao": {
+    "1": {
+     "han": "不遠復，無祗悔，元吉。",
+     "am": "Bất viễn phục, vô chỉ hối, nguyên cát",
+     "nghia": "Chẳng xa trở lại, không đến ăn năn, cả tốt",
+     "trang": 424
+    },
+    "2": {
+     "han": "休復，吉。",
+     "am": "Hưu phục cát!",
+     "nghia": "Đẹp sự trở lại, tốt!",
+     "trang": 425
+    },
+    "3": {
+     "han": "頻復，厲無咎。",
+     "am": "Tần phục lệ, vô cữu",
+     "nghia": "Luôn luôn trở lại, nguy! Không lỗi",
+     "trang": 426
+    },
+    "4": {
+     "han": "中行獨復。",
+     "am": "Trung hành độc phục",
+     "nghia": "Đi giữa một mình trở lại",
+     "trang": 427
+    },
+    "5": {
+     "han": "敦復，無悔。",
+     "am": "Đôn phục, vô hối",
+     "nghia": "Dốc lòng về sự trở lại,không phải ăn năn",
+     "trang": 428
+    },
+    "6": {
+     "han": "迷復，凶，有災眚。用行師，終有大敗，以其國君凶﹔至於十年不克征。",
+     "am": "Mê phục, hung, hữu tai sảnh, dụng hành sư, chung hữu đại bại; dĩ kỳ quốc quân,hung, chí vu thập niên, bất khắc chính",
+     "nghia": "Lú lấp sự trở lại, hung! Có vạ tội, dùng để trẩy quân, sau chót có thua lớn; tới cả vua nước đó, đến chưng mười năm, không thể đi",
+     "trang": 429
+    }
+   }
+  },
+  {
+   "so": 25,
+   "ten": "Vô Vọng",
+   "que": {
+    "han": "元，亨，利，貞。其匪正有眚，不利有攸往。",
+    "am": "Vô Vọng nguyên hanh, lợi trinh, kỳ phỉ chính, hửu sảnh, bất lợi hữu du vãng",
+    "nghia": "Quẻ Vô Vọng cả hanh, lợi về sự chính bền; thửa chẳng chính có tội, không lợi có thửa đi",
+    "trang": 433
+   },
+   "tuong": {
+    "am": "Tượng viết: Thiên hạ lôi hành vật dữ, Vô Vọng; Tiên vương dĩ mậu đối thì, dục vạn vật",
+    "nghia": "Lời Tượng nói rằng: Dưới trời sấm chạy vật được phú tính, là quẻ Vô Vọng; đấng Tiên vương coi đó mà tốt đối thì, nuôi muôn vật",
+    "trang": 436
+   },
+   "hao": {
+    "1": {
+     "han": "無妄，往吉。",
+     "am": "Vô vọng vãng cát",
+     "nghia": "Không càn, đi tốt",
+     "trang": 437
+    },
+    "2": {
+     "han": "不耕獲，不菑畬，則利有攸往。",
+     "am": "Bất canh hoạch, bất tri dư, tắc lợi hữu du vãng",
+     "nghia": "Chẳng cầy, gặt; chẳng ngả, ngấu thì lợi có thửa đi",
+     "trang": 438
+    },
+    "3": {
+     "han": "無妄之災，或繫之牛，行人之得，邑人之災。",
+     "am": "Vô vọng chi tai, hoặc hệ chi ngưu, hành nhân chi đắc, ấp nhân chi tai",
+     "nghia": "Cái hại của sự không càn, hoặc buộc con trâu, kẻ đi đường mà được, người ấp bị hại",
+     "trang": 440
+    },
+    "4": {
+     "han": "可貞，無咎。",
+     "am": "Khả trinh, vô cữu",
+     "nghia": "Khả trinh, không lỗi",
+     "trang": 441
+    },
+    "5": {
+     "han": "無妄之疾，勿藥有喜。",
+     "am": "Vô vọng chi tật, vật dược, hữu hỷ",
+     "nghia": "Cái tật không càn, đừng thuốc, có mừng",
+     "trang": 442
+    },
+    "6": {
+     "han": "無妄，行有眚，無攸利。",
+     "am": "Vô Vọng hành, hữu sảnh, vô du lợi",
+     "nghia": "Không càn mà đi, có tội, không thửa lợi",
+     "trang": 443
+    }
+   }
+  },
+  {
+   "so": 26,
+   "ten": "Đại Súc",
+   "que": {
+    "han": "利貞，不家食吉，利涉大川。",
+    "am": "Đại Súc lợi trinh bất gia thực, cát, lợi thiệp đại xuyên",
+    "nghia": "Quẻ Đại Súc lợi về sự chính, chẳng ăn ở nhà, tốt, lợi sang sông lớn",
+    "trang": 446
+   },
+   "tuong": {
+    "am": "Tượng viết: Thiên tại sơn trung, Đại Súc, quân tử dĩ đa chí tiền ngôn vãng hạnh, dĩ súc kỳ đức",
+    "nghia": "Lời Tượng nói rằng: Trời ở trong núi, là quẻ Đại Súc, đấng quân tử coi đó mà ghi nhiều lời trước, nết xưa, để nuôi đức mình",
+    "trang": 449
+   },
+   "hao": {
+    "1": {
+     "han": "有厲利已。",
+     "am": "Hữu lệ, lợi dĩ",
+     "nghia": "Có nguy, lợi thôi",
+     "trang": 450
+    },
+    "2": {
+     "han": "輿說輻。",
+     "am": "Dư thoát bức",
+     "nghia": "Xe trụt bánh",
+     "trang": 451
+    },
+    "3": {
+     "han": "良馬逐，利艱貞。曰閑輿衛，利有攸往。",
+     "am": "Lương mã trục, lợi gian trinh, nhật nhàn dư vệ, lợi hữu du vàng",
+     "nghia": "Ngựa hay ruổi, lợi về khó nhọc, chính bền; ngày quen xe, lợi có thửa đi",
+     "trang": 452
+    },
+    "4": {
+     "han": "童牛之牿，元吉。",
+     "am": "Đồng ngưu chi cốc, nguyên cát",
+     "nghia": "Cái cùm trâu non, cả tốt",
+     "trang": 454
+    },
+    "5": {
+     "han": "豶豕之牙，吉。",
+     "am": "Phần thi chi nha, cát",
+     "nghia": "Nanh con lợn thiến, tốt",
+     "trang": 455
+    },
+    "6": {
+     "han": "何天之衢，亨。",
+     "am": "Hà thiên chí cù hanh",
+     "nghia": "Sao đường trời, hanh",
+     "trang": 457
+    }
+   }
+  },
+  {
+   "so": 27,
+   "ten": "Di",
+   "que": {
+    "han": "貞吉。觀頤，自求口實。",
+    "am": "Dì trinh cát, quan di tự cầu khẩu thực",
+    "nghia": "Quẻ Di chính tốt, xem sự nuôi, tự tìm cái thật của miệng",
+    "trang": 459
+   },
+   "tuong": {
+    "am": "Tượng viết: Sơn hạ hữu lôi, Di, Quân tử dĩ thận ngôn ngữ, tiết ẩm thực",
+    "nghia": "Lời Tượng nói rằng: Dưới núi có sấm, là quẻ Di, đấng quân tử coi đó mà cẩn thận nói năng, dè dặt uống ăn",
+    "trang": 461
+   },
+   "hao": {
+    "1": {
+     "han": "舍爾靈龜，觀我朵頤，凶。",
+     "am": "Xả nhĩ linh quy, quan ngã đóa di, hung",
+     "nghia": "Bỏ con rùa thiêng của mày, xem ta trễ mép, hung!",
+     "trang": 462
+    },
+    "2": {
+     "han": "顛頤，拂經，于丘頤，征凶。",
+     "am": "Điên di, phất kinh vu khâu, chinh hung dã",
+     "nghia": "Đảo nuôi, trái thường ở gò, đi thì hung",
+     "trang": 464
+    },
+    "3": {
+     "han": "拂頤，貞凶，十年勿用，無攸利。",
+     "am": "Phất di, trinh hung, thập niên vật dụng, vô du lợi",
+     "nghia": "Trái nuôi, chính hung, mười năm chớ dùng, không thửa lợi",
+     "trang": 465
+    },
+    "4": {
+     "han": "顛頤吉，虎視眈眈，其欲逐逐，無咎。",
+     "am": "Điên di, cát, hổ thị đam đam, kỳ dục trục trục vô cữu",
+     "nghia": "Đảo nuôi, tốt, hổ trông hau háu, lòng muốn của nó liền liền, không lỗi",
+     "trang": 466
+    },
+    "5": {
+     "han": "拂經，居貞吉，不可涉大川。",
+     "am": "Phất kinh, cư trinh cát, bất khả thiệp đại xuyên",
+     "nghia": "Trái thường, ở chính tốt, chẳng khá sang sông lớn",
+     "trang": 468
+    },
+    "6": {
+     "han": "由頤，厲吉，利涉大川。",
+     "am": "Do di, lệ, cát, lợi thiệp đại xuyên",
+     "nghia": "Bởi nuôi, nguy, tốt, lợi sang sông lớn",
+     "trang": 469
+    }
+   }
+  },
+  {
+   "so": 28,
+   "ten": "Đại Quá",
+   "que": {
+    "han": "棟橈，利有攸往，亨。",
+    "am": "Đại quá, đống nạo, lợi hữu du văng, hanh",
+    "nghia": "Quẻ Đại quá, cột ỏe, lợi có thửa đi, hanh",
+    "trang": 472
+   },
+   "tuong": {
+    "am": "Tượng viết: Trạch diệt mộc, đại quá, quân tử dĩ độc lập bất cụ, độn thế vô muộn",
+    "nghia": "Lời Tượng nói rằng: Chằm ngập cây, là quẻ Đại quá, đấng quân tử coi đó mà đứng một mình không sợ, trốn đời không buồn",
+    "trang": 475
+   },
+   "hao": {
+    "1": {
+     "han": "藉用白茅，無咎。",
+     "am": "Tạ dụng bạch mao, vô cữu",
+     "nghia": "Trải dùng cỏ tranh trắng, không lỗi",
+     "trang": 476
+    },
+    "2": {
+     "han": "枯楊生稊，老夫得其女妻，無不利。",
+     "am": "Khô dương sinh đề, lão phu đắc kỳ nữ thê vô bất lợi",
+     "nghia": "Cây Dương khô mọc rễ, chồng già được vợ con gái, không gì không lợi",
+     "trang": 477
+    },
+    "3": {
+     "han": "棟橈，凶。",
+     "am": "Đống nạo hung!",
+     "nghia": "Cột ỏe, hung!",
+     "trang": 478
+    },
+    "4": {
+     "han": "棟隆，吉﹔有它吝。",
+     "am": "Đống long cát, hữu tha, lận",
+     "nghia": "Cột cao, tốt; có cái khác, đáng tiếc",
+     "trang": 479
+    },
+    "5": {
+     "han": "枯楊生華，老婦得士夫，無咎無譽。",
+     "am": "Khô dương sinh huê, lão phụ đác kỳ sỹ phu, vô cữu vô dự",
+     "nghia": "Cây dương khô mọc hoa, vợ già được chồng con trai, không lỗi không khen",
+     "trang": 480
+    },
+    "6": {
+     "han": "過涉滅頂，凶，無咎。",
+     "am": "Quả thiệp, diệt đính, hung, vô cữu",
+     "nghia": "Quá lội ngập đỉnh đầu, hung, không lỗi",
+     "trang": 481
+    }
+   }
+  },
+  {
+   "so": 29,
+   "ten": "Tập Khảm",
+   "que": {
+    "han": "習坎，有孚，維心亨，行有尚。",
+    "am": "Tập Khảm hữu phu duy tâm, hanh, hành hữu thượng",
+    "nghia": "Quẻ Khảm kép, có tin, bui lòng, hanh, đi có chuộng",
+    "trang": 483
+   },
+   "tuong": {
+    "am": "Tượng viết: Thủy tấn chi tập Khảm, quân tử dĩ thường, đức hạnh, tập giáo sự",
+    "nghia": "Lời Tượng nói rằng: Nước lại tới, là quẻ Khảm kép, đấng quân tử coi đó mà giữ cho đức hạnh có thường, tập cho giáo sự được quen",
+    "trang": 486
+   },
+   "hao": {
+    "1": {
+     "han": "習坎，入於坎窞，凶。",
+     "am": "Tập Khảm, nhập vu Khảm tăm hung!",
+     "nghia": "Chỗ hiểm kép, vào cái hố trong chỗ hiểm, hung!",
+     "trang": 487
+    },
+    "2": {
+     "han": "坎有險，求小得。",
+     "am": "Khảm hữu hiềm, cầu tiểu đắc",
+     "nghia": "Chỗ trũng có sự hiểm, tìm hơi được",
+     "trang": 487
+    },
+    "3": {
+     "han": "來之坎坎，險且枕，入於坎窞，勿用。",
+     "am": "Lai chi khảm khảm, hiền thả chẩm, nhập vu khảm tãm, vật dụng",
+     "nghia": "Lại đi hiểm hiểm, hiểm và gối, vào cái hố của hiểm, chớ dùng",
+     "trang": 488
+    },
+    "4": {
+     "han": "樽酒簋貳，用缶，納約自牖，終無咎。",
+     "am": "Tôn tửu, quỹ nhị, dụng phẫu, nạp ước tự dũ chung vô cữu",
+     "nghia": "Chén rượu, rá xôi, thêm dùng hồ sành, nộp ước tự cửa sổ tròn, sau chót không lỗi",
+     "trang": 490
+    },
+    "5": {
+     "han": "坎不盈，祗既平，無咎。",
+     "am": "Khảm bất doanh, chỉ ký bình, vô cữu",
+     "nghia": "Chỗ trũng chẳng đầy, đến đã phẳng, không lỗi",
+     "trang": 493
+    },
+    "6": {
+     "han": "係用徽纆，寘於叢棘，三歲不得，凶。",
+     "am": "Hệ dụng huy chiền, chỉ vu tòng cức, tam tuế bất đắc, hung!",
+     "nghia": "Trói dùng chạc thừng, đặt ở bụi gai, ba năm chẳng được, hung!",
+     "trang": 494
+    }
+   }
+  },
+  {
+   "so": 30,
+   "ten": "Ly",
+   "que": {
+    "han": "利貞，亨。畜牝牛，吉。",
+    "am": "Ly lợi trinh, hanh, xúc tẫn ngưu, cát",
+    "nghia": "Quẻ Ly về sự chính, hanh, nuôi trâu cái, tốt",
+    "trang": 496
+   },
+   "tuong": {
+    "am": "Tượng viết: Minh lưỡng tác; Ly, đại nhân dĩ kê minh chiếu hồ tứ phương",
+    "nghia": "Lời Tượng nói rằng; Sự sáng hai lần dấy, là quẻ Ly, bậc người lớn coi đó mà kế tiếp sáng soi ở bốn phương",
+    "trang": 498
+   },
+   "hao": {
+    "1": {
+     "han": "履錯然，敬之無咎。",
+     "am": "Lý thác nhiên, kinh chi vô cữu",
+     "nghia": "Xéo bừa vậy, kính đó không lỗi",
+     "trang": 499
+    },
+    "2": {
+     "han": "黃離，元吉。",
+     "am": "Hoàng Ly, nguyên cát",
+     "nghia": "Vàng sáng, cả tốt",
+     "trang": 500
+    },
+    "3": {
+     "han": "日昃之離，不鼓缶而歌，則大耋之嗟，凶。",
+     "am": "Nhật trắc chi ly, bất cỗ phẫu nhị nhi ca, tắc đại diệt chi ta, hung!",
+     "nghia": "Sự sáng của mặt trời dé. Chẳng gõ chậu sành mà hát, thì là cả già mà than, hung!",
+     "trang": 501
+    },
+    "4": {
+     "han": "突如其來如，焚如，死如，棄如。",
+     "am": "Đột như kỳ lai như, phần như, tử như, khí như!",
+     "nghia": "Đột như thửa lại vậy, cháy vậy, chết vậy, bỏ vậy!",
+     "trang": 502
+    },
+    "5": {
+     "han": "出涕沱若，戚嗟若，吉。",
+     "am": "Thế đà nhược! Thích ta nhược! Cát!",
+     "nghia": "Nước mắt giàn giụa vậy, ngậm ngùi than vậy, tốt!",
+     "trang": 503
+    },
+    "6": {
+     "han": "王用出征，有嘉折首，獲匪其醜，無咎。",
+     "am": "Vương dụng xuất chinh, hữu giá, chiết thủ, hoạch phi kỳ sũ, vô cữu",
+     "nghia": "Vua dùng ra đánh, có sự tốt, bẻ đầu, bắt chẳng phải loài, không lỗi",
+     "trang": 504
+    }
+   }
+  },
+  {
+   "so": 31,
+   "ten": "Hàm",
+   "que": {
+    "han": "亨，利貞，取女吉。",
+    "am": "Hàm hanh, lợi trinh, thù nữ, cát",
+    "nghia": "Quẻ Hàm hanh, lợi chính, lấy con gái, tốt",
+    "trang": 508
+   },
+   "tuong": {
+    "am": "Tượng viết: Sợn thượng hữu trạch, Hàm, quân tử dĩ hư thụ nhân",
+    "nghia": "Lời Tượng nói rằng: Trên núi có chằm, là quẻ Hàm, đấng quân tử coi đó mà trống rỗng lòng mình để nhận người ta",
+    "trang": 511
+   },
+   "hao": {
+    "1": {
+     "han": "咸其拇。",
+     "am": "Hàm kỳ mẫu",
+     "nghia": "Cảm thửa ngón chân cái",
+     "trang": 512
+    },
+    "2": {
+     "han": "咸其腓，凶，居吉。",
+     "am": "Hàm kỳ phi, hung! cư cắt!",
+     "nghia": "Cảm thửa bụng chân hung! Ở yên, tốt!",
+     "trang": 513
+    },
+    "3": {
+     "han": "咸其股，執其隨，往吝。",
+     "am": "Hàm kỳ cổ, chấp kỳ tùy, vãng lận",
+     "nghia": "Cảm thửa đùi, giữ thửa sự theo, đi thì đáng tiếc",
+     "trang": 514
+    },
+    "4": {
+     "han": "貞吉悔亡，憧憧往來，朋從爾思。",
+     "am": "Trinh cát, hối vong, đồng vãng lai, bằng tòng nhĩ tư",
+     "nghia": "Chính bền thì tốt, sự ăn năn sẽ mất; săng sắc đi lại, bạn theo sự nghĩ của mày",
+     "trang": 515
+    },
+    "5": {
+     "han": "咸其脢，無悔。",
+     "am": "Hàm kỳ môi, vô hối",
+     "nghia": "Cảm thửa thăn thịt, không ăn năn",
+     "trang": 517
+    },
+    "6": {
+     "han": "咸其輔，頰，舌。",
+     "am": "Hàm kỳ phụ, giáp, thiệt",
+     "nghia": "Cảm thửa xương má, mép, lưỡi",
+     "trang": 519
+    }
+   }
+  },
+  {
+   "so": 32,
+   "ten": "Hằng",
+   "que": {
+    "han": "亨，無咎，利貞，利有攸往。",
+    "am": "Hằng hanh, vô cữu, lợi trinh, lợi hữu du vãng",
+    "nghia": "Quẻ Hằng hanh, không lỗi, lợi về sự chính, lợi có thửa đi",
+    "trang": 521
+   },
+   "tuong": {
+    "am": "Tượng viết: Lôi phong Hằng, quân tử dĩ lập bất dịch phương",
+    "nghia": "Lời Tượng nói rằng: Sấm gió là quẻ Hằng, đấng quân tử coi đó mà đứng chẳng đổi phương",
+    "trang": 526
+   },
+   "hao": {
+    "1": {
+     "han": "浚恆，貞凶，無攸利。",
+     "am": "Tuấn Hằng, trinh hung, vô du lợi",
+     "nghia": "Đào sâu sự thường, trinh cũng hung, không thửa lợi",
+     "trang": 526
+    },
+    "2": {
+     "han": "悔亡。",
+     "am": "Hối vong",
+     "nghia": "Sự ăn năn mất",
+     "trang": 527
+    },
+    "3": {
+     "han": "不恆其德，或承之羞，貞吝。",
+     "am": "Bất hằng kỳ đức, hoặc thừa chi tu, trinh lận",
+     "nghia": "Chẳng thường thửa đức, hoặc vâng đấy thẹn, trinh cũng đáng tiếc",
+     "trang": 529
+    },
+    "4": {
+     "han": "田無禽。",
+     "am": "Điền vô cầm",
+     "nghia": "Săn không loài cầm",
+     "trang": 530
+    },
+    "5": {
+     "han": "恆其德，貞，婦人吉，夫子凶。",
+     "am": "Hằng kỳ đức, trinh, phụ nhân cát, phu tử hung",
+     "nghia": "Thường thửa đức, chính, đàn bà tốt, đàn ông hung",
+     "trang": 531
+    },
+    "6": {
+     "han": "振恆，凶。",
+     "am": "Chấn hằng, hung",
+     "nghia": "Xốc thường, hung",
+     "trang": 532
+    }
+   }
+  },
+  {
+   "so": 33,
+   "ten": "Độn",
+   "que": {
+    "han": "亨，小利貞。",
+    "am": "Độn hanh, tiểu lợi trinh",
+    "nghia": "Quẻ độn hanh, nhỏ lợi trinh",
+    "trang": 534
+   },
+   "tuong": {
+    "am": "Tượng viết: Thiên hạ hữu sơn, Độn; quân tử dĩ viễn tiểu nhân, bất ác nhi nghiêm",
+    "nghia": "Lời Tượng nói rằng: Dưới trời có núi, là quẻ Độn, đấng quân tử coi đó mà xa kẻ tiểu nhân, không ác mà nghiêm",
+    "trang": 537
+   },
+   "hao": {
+    "1": {
+     "han": "遯尾，厲，勿用有攸往。",
+     "am": "Độn vỹ, lệ! Vật dụng hữa du vãng",
+     "nghia": "Trốn đuôi, nguy! Chớ dùng có thửa đi",
+     "trang": 538
+    },
+    "2": {
+     "han": "執之用黃牛之革，莫之勝說。",
+     "am": "Chấp chi dụng hoàng ngưu chi cách, mạc chi thắng thoát",
+     "nghia": "Giữ đó, dùng da trâu vàng, không ai trút nổi",
+     "trang": 539
+    },
+    "3": {
+     "han": "係遯，有疾厲，畜臣妾吉。",
+     "am": "Hệ độn, hữu tật, lệ! Xúc thần thiếp, cát",
+     "nghia": "Vướng trốn, có tật nguy! Nuôi đầy tớ nàng hầu, tốt",
+     "trang": 540
+    },
+    "4": {
+     "han": "好遯君子吉，小人否。",
+     "am": "Hiếu độn, quân tử cát, tiểu nhân phủ",
+     "nghia": "Yêu trốn, đấng quân tử tốt, kẻ tiểu nhân không",
+     "trang": 541
+    },
+    "5": {
+     "han": "嘉遯，貞吉。",
+     "am": "Gia Độn, trinh cát",
+     "nghia": "Tốt trốn, chính tốt",
+     "trang": 542
+    },
+    "6": {
+     "han": "肥遯，無不利。",
+     "am": "Phì độn, vô bất lợi",
+     "nghia": "Béo trốn, không gì không lợi",
+     "trang": 543
+    }
+   }
+  },
+  {
+   "so": 34,
+   "ten": "Đại Tráng",
+   "que": {
+    "han": "利貞。",
+    "am": "Đại tráng lợi trinh",
+    "nghia": "Quẻ Đại tráng lợi về sự chính",
+    "trang": 546
+   },
+   "tuong": {
+    "am": "Tượng viết: Lôi tại thiên thượng. Đại tráng, quân tử dĩ phi lễ vật lý",
+    "nghia": "Lời Tượng nói rằng: Sấm ở trên trời, là quẻ Đại tráng. Đấng quân tử coi đó mà không phải lễ chớ xéo vào",
+    "trang": 548
+   },
+   "hao": {
+    "1": {
+     "han": "壯於趾，征凶，有孚。",
+     "am": "Tráng vu chỉ, chính hung, hữu phu",
+     "nghia": "Mạnh ở ngón chân, đi thì hung, có tin",
+     "trang": 549
+    },
+    "2": {
+     "han": "貞吉。",
+     "am": "Trình cát",
+     "nghia": "Chính tốt",
+     "trang": 550
+    },
+    "3": {
+     "han": "小人用壯，君子用罔，貞厲。羝羊觸藩，羸其角。",
+     "am": "Tiểu nhân dụng tráng, quân tử dụng võng, trinh lệ, đê dương xúc phiên, doanh kỳ giốc",
+     "nghia": "Kẻ tiểu nhân dùng mạnh, đấng quân tử dùng chẳng, chính nguy! Dê đực húc giậu, mắc thửa sừng",
+     "trang": 551
+    },
+    "4": {
+     "han": "貞吉悔亡，藩決不羸，壯於大輿之輹。",
+     "am": "Cử Trinh cát, hối vong, phiên quyết bất doanh, tráng vụ đại dư chỉ phúc",
+     "nghia": "Chính thì tốt, ăn năn mất, phên bựt chẳng mắc, mạnh ở vành trục xe lớn",
+     "trang": 552
+    },
+    "5": {
+     "han": "喪羊於易，無悔。",
+     "am": "Táng dương vu dị, vỏ hổi",
+     "nghia": "Mất dê ở sự dễ không ăn năn",
+     "trang": 554
+    },
+    "6": {
+     "han": "羝羊觸藩，不能退，不能遂，無攸利，艱則吉。",
+     "am": "Dê dương xúc phiên, bất năng thoái, bất năng toại, vô du lợi, gian tắc cát",
+     "nghia": "Dê đực húc giậu, chẳng hay lui, chẳng hay toại, không thửa lợi, khó thì tốt",
+     "trang": 555
+    }
+   }
+  },
+  {
+   "so": 35,
+   "ten": "Tấn",
+   "que": {
+    "han": "康侯用錫馬蕃庶，晝日三接。",
+    "am": "Tấn, khang hầu dụng tích mã phồn thứ, trú nhật tam tiếp",
+    "nghia": "Quẻ Tấn, tước hầu yên dùng cho ngựa giậm nhiều, ban ngày ba lần tiếp",
+    "trang": 558
+   },
+   "tuong": {
+    "am": "Tượng viết: Hỏa tại địa thượng. Tấn, quân tử dĩ tự chiêu minh đức",
+    "nghia": "Lời Tượng nói rằng: Lửa ở trên đất, là quẻ Tấn. đấng quân tử coi đó để tự làm tỏ đức sáng",
+    "trang": 560
+   },
+   "hao": {
+    "1": {
+     "han": "晉如，摧如，貞吉。罔孚，裕無咎。",
+     "am": "Tấn như, tồi như, trình cát, võng phu, dạ vô cữu",
+     "nghia": "Dường tiến lên vậy, dường đun lại vậy, chính thì tốt, chẳng tin, khoan thai không lỗi",
+     "trang": 561
+    },
+    "2": {
+     "han": "晉如，愁如，貞吉。受茲介福，於其王母。",
+     "am": "Tấn như, sầu như, trinh cát, thụ tư giới phúc vu kỳ vương mẫu",
+     "nghia": "Dường tiến vậy, dường sầu vậy, chính thì tốt, nhận phúc lớn ấy chưng thuở bà nội",
+     "trang": 562
+    },
+    "3": {
+     "han": "眾允，悔亡。",
+     "am": "Chúng doãn, hối vong",
+     "nghia": "Mọi người tin, ăn năn mất",
+     "trang": 564
+    },
+    "4": {
+     "han": "晉如碩鼠，貞厲。",
+     "am": "Tấn như, thạch thử trinh lệ",
+     "nghia": "Dường tiến vậy, con chuột đồng, chính bền, nguy!",
+     "trang": 564
+    },
+    "5": {
+     "han": "悔亡，失得勿恤，往吉無不利。",
+     "am": "Hối vong, thất đắc vật tuất, vãng cát, vô bất lợi",
+     "nghia": "Ăn năn mất, mất được chớ lo, đi thì tốt, không gì không lợi",
+     "trang": 566
+    },
+    "6": {
+     "han": "晉其角，維用伐邑，厲吉無咎，貞吝。",
+     "am": "Tấn kỳ dốc, duy dụng phạt ấp, lệ! Cát vô cữu, trinh lận",
+     "nghia": "Tiến thửa sừng, bui dùng đánh làng, lo thì tốt, không lỗi, trinh thì đáng tiếc",
+     "trang": 567
+    }
+   }
+  },
+  {
+   "so": 36,
+   "ten": "Minh Di",
+   "que": {
+    "han": "利艱貞。",
+    "am": "Minh di lợi gian trinh",
+    "nghia": "Quẻ Minh di lợi về khó nhọc trinh chính",
+    "trang": 569
+   },
+   "tuong": {
+    "am": "Tượng viết: Minh nhập địa trung, Minh di, quân tử dĩ ly chúng, dụng hối nhi minh",
+    "nghia": "Lời Tượng nói rằng: Sáng vào trong đất là quẻ Minh di. Đấng quân tử coi đó để trị dân chúng, dùng tối mà sáng",
+    "trang": 572
+   },
+   "hao": {
+    "1": {
+     "han": "明夷於飛，垂其翼。君子於行，三日不食，有攸往，主人有言。",
+     "am": "Minh di vu phi, thùy kỳ dực; quân tử vu hành, tam nhật bất thực; hữu du vãng; chủ nhân hữu ngôn",
+     "nghia": "Sáng đau chưng bay; rủ thửa cánh; đấng quân tử chưng đi, ba ngày chẳng ăn; có thửa đi; người chủ có nói",
+     "trang": 572
+    },
+    "2": {
+     "han": "明夷，夷於左股，用拯馬壯，吉。",
+     "am": "Minh di, di vu tả cổ, dụng chửng, mã tráng cát",
+     "nghia": "Sáng đau, đau ở đùi bên tả, dùng cứu, ngựa mạnh tốt",
+     "trang": 574
+    },
+    "3": {
+     "han": "明夷於南狩，得其大首，不可疾貞。",
+     "am": "Minh di vu nam thù, đắc kỳ đại thủ, bất khả tật trinh",
+     "nghia": "Sáng đau chưng cuộc săn bên nam, được thửa đầu lớn, chẳng khá kíp chính",
+     "trang": 575
+    },
+    "4": {
+     "han": "入於左腹，獲明夷之心，于出門庭。",
+     "am": "Nhập vu tả phúc, hoạch minh di chi tâm, vu xuất môn định",
+     "nghia": "Vào chưng bụng bên tả, được cái lòng sáng đau: chưng ra cửa sân",
+     "trang": 577
+    },
+    "5": {
+     "han": "箕子之明夷，利貞。",
+     "am": "Cơ Tử chi minh di, lợi trinh",
+     "nghia": "Ông Cơ Tử chưng sáng đau, lợi về chính bền",
+     "trang": 579
+    },
+    "6": {
+     "han": "不明晦，初登于天，後入於地。",
+     "am": "Bất minh hối; sơ đăng vu thiên, hậu nhập vu địa",
+     "nghia": "Chẳng sáng, tối; đầu lên chưng trời, sau vào chưng đất",
+     "trang": 580
+    }
+   }
+  },
+  {
+   "so": 37,
+   "ten": "Gia Nhân",
+   "que": {
+    "han": "利女貞。",
+    "am": "Gia nhân lợi nữ trinh",
+    "nghia": "Quẻ gia nhân lợi về gái chính",
+    "trang": 583
+   },
+   "tuong": {
+    "am": "Tượng viết: Phong tự hỏa xuất, Gia nhân, quân tử dĩ ngôn hữu vật, nhi hạnh hữu hằng",
+    "nghia": "Lời Tượng nói rằng: Gió từ lửa ra, là quẻ Gia nhân, đấng quân tử coi đó mà nói có vật, nết có thường",
+    "trang": 585
+   },
+   "hao": {
+    "1": {
+     "han": "閑有家，悔亡。",
+     "am": "Nhàn hữu gia, hối vong",
+     "nghia": "Ngăn ngừa có nhà, ăn năn mất",
+     "trang": 585
+    },
+    "2": {
+     "han": "無攸遂，在中饋，貞吉。",
+     "am": "Vô du toại, tại trung quỹ, trinh cát",
+     "nghia": "Không thửa thỏa, ở trong, chủ việc ăn uống, chính tốt",
+     "trang": 587
+    },
+    "3": {
+     "han": "家人嗃嗃，悔厲吉﹔婦子嘻嘻，終吝。",
+     "am": "Gia nhân hạc hạc, hối, lệ, cát: phu tử hy hy. chung lận",
+     "nghia": "Người nhà nem nép, hối dữ, tốt; vợ con hơn hớn, sau chót thẹn tiếc",
+     "trang": 588
+    },
+    "4": {
+     "han": "富家，大吉。",
+     "am": "Phú gia, đại cát",
+     "nghia": "Giàu nhà, cả tốt",
+     "trang": 589
+    },
+    "5": {
+     "han": "王假有家，勿恤吉。",
+     "am": "Vương cách hữu gia, vật, tuất cát",
+     "nghia": "Vua đến có nhà, chớ lo, tốt",
+     "trang": 590
+    },
+    "6": {
+     "han": "有孚威如，終吉。",
+     "am": "Hữu phu uy như, chung cát",
+     "nghia": "Có tin, dường oai nghiêm vậy, trọn tốt",
+     "trang": 592
+    }
+   }
+  },
+  {
+   "so": 38,
+   "ten": "Khuê",
+   "que": {
+    "han": "小事吉。",
+    "am": "Khuê, tiểu sự cát",
+    "nghia": "Quẻ Khuê, việc nhỏ tốt",
+    "trang": 595
+   },
+   "tuong": {
+    "am": "Tượng viết: Thượng hỏa, hạ trạch, Khuê, quân tử dĩ đồng nhi dị",
+    "nghia": "Lời Tượng nói rằng: Trên lửa, dưới chằm, là quẻ Khuê. Đấng quân tử coi đó để cùng mà khác",
+    "trang": 598
+   },
+   "hao": {
+    "1": {
+     "han": "悔亡，喪馬勿逐，自復﹔見惡人無咎。",
+     "am": "Hối vong: táng mả, vật trục, tự phục, kiến ác nhân, vô cữu",
+     "nghia": "Ăn năn mất, mất ngựa, chớ đuổi theo tự nhiên trở lại, thấy người ác, không lỗi",
+     "trang": 599
+    },
+    "2": {
+     "han": "遇主於巷，無咎。",
+     "am": "Ngộ chủ vu hạng, vô cữu",
+     "nghia": "Gặp chúa ở ngõ, không lỗi",
+     "trang": 600
+    },
+    "3": {
+     "han": "見輿曳，其牛掣，其人天且劓，無初有終。",
+     "am": "Kiến dư duệ, kỳ ngưu xiết, kỳ nhân, thiên thả ty, vô sơ hữu chung",
+     "nghia": "Thấy xe kéo, thửa trâu kìm, thửa người gọt đầu và xẻo mũi. Không đầu, có chót",
+     "trang": 602
+    },
+    "4": {
+     "han": "睽孤，遇元夫，交孚，厲無咎。",
+     "am": "Khuê cô, ngộ nguyên phu, giao phu, lệ, vôcữu",
+     "nghia": "Lìa côi, gặp chàng lành, tin lẫn, nguy, không lỗi",
+     "trang": 603
+    },
+    "5": {
+     "han": "悔亡，厥宗噬膚，往何咎。",
+     "am": "Hối vong, quyết tôngphệ phu, vãng, hà cữu?",
+     "nghia": "Ăn năn mất, thửa họ cắn da, đi, lỗi gì?",
+     "trang": 605
+    },
+    "6": {
+     "han": "睽孤，見豕負塗，載鬼一車，先張之弧，後說之弧，匪寇婚媾，往遇雨則吉。",
+     "am": "Khuê cố kiến thỉ phụ đồ, tái quỉ nhất xa, tiên trương chi hồ, hậu thoát chi hồ, phỉ khấu, hôn cấu! Văng, ngộ vũ tắc cát",
+     "nghia": "Lìa côi, thấy lợn đội bùn, chở ma một xe, trước giương chưng cung, sau tháo chưng cung, chẳng phải giặc, dâu gia, đi, gặp mưa thì tốt",
+     "trang": 606
+    }
+   }
+  },
+  {
+   "so": 39,
+   "ten": "Kiển",
+   "que": {
+    "han": "利西南，不利東北；利見大人，貞吉。",
+    "am": "Kiển lợi Tây Nam, bất lợi Đông Bắc, lợi kiến đại nhân trinh cát",
+    "nghia": "Quẻ Kiển, lợi Tây Nam không lợi Đông Bắc, lợi về sự thấy người lớn, chính thì tốt",
+    "trang": 609
+   },
+   "tuong": {
+    "am": "Tượng viết: Sơn thượng hữu thủy. Kiển, quân tử dĩ phản thân tu đức",
+    "nghia": "Lời Tượng nói rằng: Trên núi có nước, là quẻ Kiển, đấng quân tử coi đó mà trở lại mình, sửa đức",
+    "trang": 613
+   },
+   "hao": {
+    "1": {
+     "han": "往蹇，來譽。",
+     "am": "Vãng kiển, lai dự",
+     "nghia": "Đi kiển, lại khen",
+     "trang": 613
+    },
+    "2": {
+     "han": "王臣蹇蹇，匪躬之故。",
+     "am": "Vương thần kiển kiển, phí cung chi cố",
+     "nghia": "Tôi vua kiển kiển, chẳng phải cớ của mình",
+     "trang": 614
+    },
+    "3": {
+     "han": "往蹇來反。",
+     "am": "Vâng kiểu lai phản",
+     "nghia": "Đi kiển lại thì lại",
+     "trang": 615
+    },
+    "4": {
+     "han": "往蹇來連。",
+     "am": "Vãng kiển lai liên",
+     "nghia": "Đi kiển, lại thì liền",
+     "trang": 617
+    },
+    "5": {
+     "han": "大蹇朋來。",
+     "am": "Đại kiển bằng lai",
+     "nghia": "Cả Kiển bạn lại",
+     "trang": 618
+    },
+    "6": {
+     "han": "往蹇來碩，吉；利見大人。",
+     "am": "Vãng kiển lai thạc, cát, lợi kiến đại nhân",
+     "nghia": "Đi kiển lại lớn, tốt, lợi về sự thấy người lớn",
+     "trang": 619
+    }
+   }
+  },
+  {
+   "so": 40,
+   "ten": "Giải",
+   "que": {
+    "han": "利西南，無所往，其來復吉。有攸往，夙吉。",
+    "am": "Giải lợi Tây Nam, vô sở vãng, kỳ lai phục, cát, hữu du vãng, túc cát",
+    "nghia": "Quẻ Giải lợi về phương Tây Nam, không thửa đi, thì lại lại, tốt; có thửa đi, sớm thì tốt",
+    "trang": 622
+   },
+   "tuong": {
+    "am": "Tượng viết: Lôi vũ tác, Giải, quân tử dĩ xá quá hựu tội",
+    "nghia": "Lời Tượng nói rằng: Sấm mưa nổi lên, là quẻ Giải, đấng quân tử coi đó mà xá lỗi, tha tội",
+    "trang": 626
+   },
+   "hao": {
+    "1": {
+     "han": "無咎。",
+     "am": "Vô cữu",
+     "nghia": "Không lỗi",
+     "trang": 626
+    },
+    "2": {
+     "han": "田獲三狐，得黃矢，貞吉。",
+     "am": "Điền hoạch tam hồ, đắc hoàng thi, trinh cát",
+     "nghia": "Săn được ba con cáo, được tên vàng, chính bền thì tốt",
+     "trang": 627
+    },
+    "3": {
+     "han": "負且乘，致寇至，貞吝。",
+     "am": "Phụ thả thừa, tri khấu trí, trinh lận",
+     "nghia": "Đội và cưỡi, dắt giặc đến, chính bền cũng đáng tiếc",
+     "trang": 629
+    },
+    "4": {
+     "han": "解而拇，朋至斯孚。",
+     "am": "Cửu Tứ. Giải nhi mẫu, bằng chi tư phu",
+     "nghia": "Giải ngón chân cái mày, bằng đến ấy tin",
+     "trang": 630
+    },
+    "5": {
+     "han": "君子維有解，吉；有孚於小人。",
+     "am": "Quân tử duy hữu giải, cắt, hữu phu vu tiểu nhân",
+     "nghia": "Đấng quân tử chỉ có giải, tốt, có tin chưng kẻ tiểu nhân",
+     "trang": 632
+    },
+    "6": {
+     "han": "公用射隼，于高墉之上，獲之，無不利。",
+     "am": "Công dụng xạ chuẩn vu cao dung chi thượng, hoạch chi, vô bất lợi",
+     "nghia": "Ông dùng bắn chim cắt ở trên tường cao, được nó, không gì không lợi",
+     "trang": 633
+    }
+   }
+  },
+  {
+   "so": 41,
+   "ten": "Tổn",
+   "que": {
+    "han": "有孚，元吉，無咎，可貞，利有攸往。曷之用，二簋可用享。",
+    "am": "Tổn hữu phu, nguyên cát, vô cữu, khả trinh, lợi hữu du vãng. Hạt chi dụng? Nhị quĩ khả dụng hưởng",
+    "nghia": "Quẻ Tổn, có tin, cả tốt, không lỗi, khá trinh, lợi có thửa đi. Chưng dùng gì? Hai quĩ khá dùng hưởng",
+    "trang": 636
+   },
+   "tuong": {
+    "am": "Tượng viết: Sơn hạ hữa trạch, Tổn, quân tử dĩ trừng phẫn, chất dục",
+    "nghia": "Lời Tượng nói rằng: Dưới núi có chằm, là quẻ Tổn đấng quân tử coi đó mà răn sự giận, lấp lòng dục",
+    "trang": 641
+   },
+   "hao": {
+    "1": {
+     "han": "已事遄往，無咎，酌損之。",
+     "am": "Dĩ sự, xuyền váng, vô cữa, chước tổn chi",
+     "nghia": "Xong việc, mau đi, không lỗi, châm chước mà bớt đấy",
+     "trang": 641
+    },
+    "2": {
+     "han": "利貞，征凶，弗損益之。",
+     "am": "Lợi trinh, chinh hung! Phất tổn, ích chi",
+     "nghia": "Lợi về chính bền, đi thì hung! Chớ bớt, thêm đấy!",
+     "trang": 643
+    },
+    "3": {
+     "han": "三人行，則損一人；一人行，則得其友。",
+     "am": "Tam nhân hành tắc tổn nhất nhân, nhất nhân hành tắc đắc kỳ hữu",
+     "nghia": "Ba người đi thì tổn một người, một người đi thì được thửa bạn",
+     "trang": 644
+    },
+    "4": {
+     "han": "損其疾，使遄有喜，無咎。",
+     "am": "Tổn tôn, sử xuyền hữu hỷ, nguyên cắt, vô cữu",
+     "nghia": "Bớt thửa tật, khiến chóng có mừng, cả tốt, không lỗi",
+     "trang": 646
+    },
+    "5": {
+     "han": "或益之，十朋之龜弗克違，元吉。",
+     "am": "Hoặc ích chi thập bằng chi quy, phất khắc vi, nguyên cát",
+     "nghia": "Hoặc ích cho đấy, chưng con rùa mười “bằng” chẳng hay trái, cả tốt!",
+     "trang": 647
+    },
+    "6": {
+     "han": "弗損益之，無咎，貞吉，利有攸往，得臣無家。",
+     "am": "Phất tổn, ích chi, vô cữu, trinh cát, lợi hữu du vãng, đắc thần vô gia",
+     "nghia": "Chẳng bớt, thêm đấy, không lỗi, chính bền tốt, lợi có thửa đi, được bề tôi không nhà",
+     "trang": 649
+    }
+   }
+  },
+  {
+   "so": 42,
+   "ten": "Ích",
+   "que": {
+    "han": "利有攸往，利涉大川。",
+    "am": "Ích lợi hữu du vãng, lợi thiệp đại xuyên",
+    "nghia": "Quẻ Ích lợi có thửa đi, lợi về sang sông lớn",
+    "trang": 652
+   },
+   "tuong": {
+    "am": "Tượng viết: Phong lôi Ích, quân tử dĩ kiến thiện tắc thiên, hữu quá tắc cải",
+    "nghia": "Lời Tượng nói rằng: Gió sấm là quẻ Ích, đấng quân tử coi đó mà thấy điều thiện thì dời sang, có lỗi thì đổi đi",
+    "trang": 656
+   },
+   "hao": {
+    "1": {
+     "han": "利用為大作，元吉，無咎。",
+     "am": "Lợi dụng vi đại tác, nguyên cát, vô cữu",
+     "nghia": "Lợi dùng làm việc lớn, cả tốt, không lỗi",
+     "trang": 657
+    },
+    "2": {
+     "han": "或益之，十朋之龜弗克違，永貞吉。王用享於帝，吉。",
+     "am": "Hoặc ích chi thập bằng chi qui, phất khắc vi vĩnh trinh cát, vương dụng hưởng vu đế, cát!",
+     "nghia": "Hoặc ích đấy, chưng rùa mười bằng chẳng hay trái, vĩnh viễn chính bền, tốt, vua dùng hưởng chưng trời, tốt!",
+     "trang": 658
+    },
+    "3": {
+     "han": "益之用凶事，無咎。有孚中行，告公用圭。",
+     "am": "Ích chi, dụng hung sự, vô cữu, hữu phu, trung hàng, cáo công dụng khuê",
+     "nghia": "Ích đấy, dùng việc hung, không lỗi, có tin, đường giữa, bảo tước Công dùng ngọc khuê",
+     "trang": 660
+    },
+    "4": {
+     "han": "中行，告公從。利用為依遷國。",
+     "am": "Trung hành, cáp công tòng, lợi dụng vi y thiên quốc",
+     "nghia": "Đường giữa, tâu tước công theo, lợi dụng làm tựa, dời nước",
+     "trang": 662
+    },
+    "5": {
+     "han": "有孚惠心，勿問元吉。有孚惠我德。",
+     "am": "Hữa phu, huệ tâm, vật vấn, nguyên cắt, hữu phu, huệ ngã đức",
+     "nghia": "Có tin lòng ơn, chớ hỏi, cả tốt, có tin, ơn đức ta",
+     "trang": 663
+    },
+    "6": {
+     "han": "莫益之，或擊之，立心勿恆，凶。",
+     "am": "Mạc ích chi, hoặc kích chi, lập tâm vật hằng, hung!",
+     "nghia": "Chẳng ích nó, hoặc đánh nó, lập tâm chớ thường hung!",
+     "trang": 665
+    }
+   }
+  },
+  {
+   "so": 43,
+   "ten": "Quải",
+   "que": {
+    "han": "揚於王庭，孚號，有厲，告自邑，不利即戎，利有攸往。",
+    "am": "Quyết, dương vu vương đình, phu hiệu hữu lệ. Cáo tự ấp, bất lợi tức nhưng, lợi hữu dù vãng",
+    "nghia": "Quẻ Quải, giơ chưng sân vua, tin gọi, có nguy. Bảo từ làng, chẳng lợi tới quân, lợi có thửa đi",
+    "trang": 668
+   },
+   "tuong": {
+    "am": "Tượng viết: Trạch thượng ư thiên, Quải, quân tử dĩ thí, lộc cập hạ, cư đức tắc ky",
+    "nghia": "Lời Tượng nói rằng: Chằm lên chưng trời, là quẻ Quải. Đấng quân tử coi đó mà ra lộc tới dưới, ở đức phép ky",
+    "trang": 672
+   },
+   "hao": {
+    "1": {
+     "han": "壯於前趾，往不勝為咎。",
+     "am": "Tráng vu tiền chỉ, vãng bất thắng, vi cữu",
+     "nghia": "Mạnh chưng ngón chân trước, đi chẳng được, là lỗi",
+     "trang": 674
+    },
+    "2": {
+     "han": "惕號，莫夜有戎，勿恤。",
+     "am": "Dịch hào, mộ dạ hữu nhung, vật tuất",
+     "nghia": "Sợ kêu, đêm hôm có quân, chớ ngại",
+     "trang": 675
+    },
+    "3": {
+     "han": "壯於頄，有凶。君子夬夬，獨行遇雨，若濡有慍，無咎。",
+     "am": "Tráng vu cưu, hữu hung, quân tử quải quải, độc hành ngộ vũ, nhược nhu, hữu uấn, vô cữu",
+     "nghia": "Mạnh chưng gồ má, có sự hung, đấng quân tử quyết quyết, đi một mình, gặp mưa, dường ướt, có giận, không lỗi",
+     "trang": 676
+    },
+    "4": {
+     "han": "臀無膚，其行次且。牽羊悔亡，聞言不信。",
+     "am": "Điêu vô phu, kỳ hành từ thư, khiên dương, hối vong, văn ngôn bất tín",
+     "nghia": "Đít không da, thửa đi chật vật, dắt dê, ăn năn mất, nghe nói chẳng tin",
+     "trang": 678
+    },
+    "5": {
+     "han": "莧陸夬夬，中行無咎。",
+     "am": "Nghiến lục quải quải, trung hàng vô cữu",
+     "nghia": "Rau sam quyết quyết, đường giữa không lỗi",
+     "trang": 679
+    },
+    "6": {
+     "han": "無號，終有凶。",
+     "am": "Vô hào, chung hữu hung",
+     "nghia": "Không kêu, sau chót có hung",
+     "trang": 681
+    }
+   }
+  },
+  {
+   "so": 44,
+   "ten": "Cấu",
+   "que": {
+    "han": "女壯，勿用取女。",
+    "am": "Cấu, nữ tráng, vật dụng thú nữ",
+    "nghia": "Quẻ Cấu, con gái mạnh, chớ dùng lấy con gái",
+    "trang": 684
+   },
+   "tuong": {
+    "am": "Tượng viết: Thiện hạ hữu phong, Cấu, hậu dĩ thi mệnh cáo tứ phương",
+    "nghia": "Lời Tượng nói rằng: Dưới trời có gió, là quẻ Cấu, vua coi đó mà ra mệnh bảo bốn phương",
+    "trang": 687
+   },
+   "hao": {
+    "1": {
+     "han": "繫于金柅，貞吉，有攸往，見凶，羸豕孚踟躅。",
+     "am": "Hệ vu kim nỷ, trính cát, hữu du vãng, kiến hung, luy thỉ phu chích chúc",
+     "nghia": "Buộc chưng neo sắt, chính tốt, có thửa đi, thấy hung, con lợn còm tin nhảy nhót",
+     "trang": 688
+    },
+    "2": {
+     "han": "包有魚，無咎，不利賓。",
+     "am": "Bao hữu ngư, vô cữu, bất lợi tân",
+     "nghia": "Bọc có cá, không lỗi, chẳng lợi khách",
+     "trang": 690
+    },
+    "3": {
+     "han": "臀無膚，其行次且，厲，無大咎。",
+     "am": "Điến vô phu, kỳ hành từ thư, lệ! Vô đại cữu",
+     "nghia": "Đít không da, thửa đi chật vật, nguy! Không lỗi lớn",
+     "trang": 691
+    },
+    "4": {
+     "han": "包無魚，起凶。",
+     "am": "Bao vô ngư, khởi hung",
+     "nghia": "Bọc không cá, dấy hung",
+     "trang": 692
+    },
+    "5": {
+     "han": "以杞包瓜，含章，有隕自天。",
+     "am": "Dĩ kỷ bảo qua, hàm chương, hữu vẫn tự thiên",
+     "nghia": "Lấy cây kỷ bọc quả dưa, ngậm văn vẻ, có sa tự trời",
+     "trang": 693
+    },
+    "6": {
+     "han": "姤其角，吝，無咎。",
+     "am": "Cầu kỳ giốc, lận, vô cữu",
+     "nghia": "Gặp thửa sừng, đáng tiếc, không lỗi",
+     "trang": 695
+    }
+   }
+  },
+  {
+   "so": 45,
+   "ten": "Tụy",
+   "que": {
+    "han": "亨。王假有廟，利見大人，亨，利貞。用大牲吉，利有攸往。",
+    "am": "Tụy hanh, vương cách hữu miếu. Lợi kiến đại nhân, hanh, lợi trinh",
+    "nghia": "Quẻ Tụy hanh, vua đến có miếu. Lợi thấy bậc người lớn, hạnh, lợi về chính bền",
+    "trang": 698
+   },
+   "tuong": {
+    "am": "Tượng viết: Nãi loạn, nãi tụy, kỳ chí loạn dã",
+    "nghia": "Lời Tượng nói rằng: Bèn loạn, bèn họp, thửa chí loạn vậy",
+    "trang": 704
+   },
+   "hao": {
+    "1": {
+     "han": "有孚不終，乃亂乃萃，若號一握為笑，勿恤，往無咎。",
+     "am": "Hữu phu, bất chung, nãi loạn, nãi tụy, nhược hào, nhất ác vi tiếu, vật tuất, vãng vô cữu",
+     "nghia": "Có tin, không chót, bèn loạn, bèn họp, bằng kêu, một nắm làm cười, chớ lo, đi không lỗi",
+     "trang": 703
+    },
+    "2": {
+     "han": "引吉，無咎，孚乃利用禴。",
+     "am": "Dẫn cát, vô cữu, phu nãi lợi, dụng Thược",
+     "nghia": "Dẫn tốt, không lỗi, tin bèn lợi, dùng tế Thược",
+     "trang": 705
+    },
+    "3": {
+     "han": "萃如，嗟如，無攸利，往無咎，小吝。",
+     "am": "Tụy như, tư như, vô du lợi, vãng vô cữu, tiểu lận",
+     "nghia": "Dường họp vậy, dường than vậy không thửa lợi, đi không lỗi, hơi tiếc",
+     "trang": 707
+    },
+    "4": {
+     "han": "大吉，無咎。",
+     "am": "Đại cát, vô cữu",
+     "nghia": "Cả tốt, không lỗi",
+     "trang": 708
+    },
+    "5": {
+     "han": "萃有位，無咎。匪孚，元永貞，悔亡。",
+     "am": "Tụy hữu vị, vô cữu, phỉ phu, nguyên vĩnh trinh hối vong",
+     "nghia": "Họp có ngôi, không lỗi, chẳng tin, cả, dài, chính, ăn năn mất",
+     "trang": 709
+    },
+    "6": {
+     "han": "齎咨涕洟，無咎。",
+     "am": "Tê tư, thế di, vô cữu",
+     "nghia": "Than thở, nước mắt, nước mũi, không lỗi",
+     "trang": 711
+    }
+   }
+  },
+  {
+   "so": 46,
+   "ten": "Thăng",
+   "que": {
+    "han": "元亨，用見大人，勿恤，南征吉。",
+    "am": "Thăng nguyên hanh, dụng kiến đại nhân, vật tuất, nam chinh cát",
+    "nghia": "Quẻ Thăng, cả hanh, dùng thấy người lớn, chớ lo, đi về phương Nam tốt",
+    "trang": 714
+   },
+   "tuong": {
+    "am": "Tượng viết: Địa trung sinh mộc, Thăng, quân tử dĩ thuận đức, tích tiểu dĩ cao đại",
+    "nghia": "Lời Tượng nói rằng: Trong đất mọc cây là quẻ Thăng, đấng quân tử coi đó mà thuận đức, chứa điều nhỏ để cao lớn",
+    "trang": 716
+   },
+   "hao": {
+    "1": {
+     "han": "允升，大吉。",
+     "am": "Doãn thăng, đại cát",
+     "nghia": "Tin lên, cả tốt",
+     "trang": 716
+    },
+    "2": {
+     "han": "孚乃利用禴，無咎。",
+     "am": "Phu nãi lợi, dụng Thược, vô cữu",
+     "nghia": "Tin bèn lợi, dùng tế Thược, không lỗi",
+     "trang": 718
+    },
+    "3": {
+     "han": "升虛邑。",
+     "am": "Thăng hư ấp",
+     "nghia": "Lên làng trống không",
+     "trang": 719
+    },
+    "4": {
+     "han": "王用亨於岐山，吉無咎。",
+     "am": "Vượng dụng hưởng vu Kỳ Sơn, cát, vô cữu",
+     "nghia": "Vua dùng hưởng ở núi Kỳ, tốt, không lỗi",
+     "trang": 720
+    },
+    "5": {
+     "han": "貞吉，升階。",
+     "am": "Trinh cát, thăng giai",
+     "nghia": "Chính bền, tốt, lên thềm",
+     "trang": 721
+    },
+    "6": {
+     "han": "冥升，利於不息之貞。",
+     "am": "Minh thăng, lợi vu bất tức chi trinh",
+     "nghia": "Tối lên, lợi về sự chính bền chẳng nghỉ",
+     "trang": 722
+    }
+   }
+  },
+  {
+   "so": 47,
+   "ten": "Khốn",
+   "que": {
+    "han": "亨，貞，大人吉，無咎，有言不信。",
+    "am": "Khốn, hanh trinh, đại nhân cát, vô cữu, hữu ngôn bất tín",
+    "nghia": "Quẻ Khốn hanh, chính bền, người lớn tốt, không lỗi, có nói không tin",
+    "trang": 724
+   },
+   "tuong": {
+    "am": "Tượng viết: Trạch vô thủy, Khốn, quân tử dĩ tri mệnh toại chí",
+    "nghia": "Lời Tượng nói rằng: Chằm không nước là quẻ Khốn, đấng quân tử coi đó mà đến mệnh thỏa chí",
+    "trang": 727
+   },
+   "hao": {
+    "1": {
+     "han": "臀困於株木，入於幽谷，三歲不覿。",
+     "am": "Điến khốn vu châu mộc, nhập vu u cốc, tam tuế bất thục",
+     "nghia": "Đít khốn chưng chồi cây, vào chưng hang tối, ba năm chẳng thấy",
+     "trang": 728
+    },
+    "2": {
+     "han": "困於酒食，朱紱方來，利用亨祀，征凶，無咎。",
+     "am": "Khốn vu tửu tửu thực, chu phất phương lai, lợi dụng hưởng tự, chính hung, vô cữu",
+     "nghia": "Khốn chưng rượu cơm, cái phất đỏ đương lại, lợi dùng cúng tế, đi hung không lỗi",
+     "trang": 729
+    },
+    "3": {
+     "han": "困於石，據於蒺藜，入於其宮，不見其妻，凶。",
+     "am": "Khốn vu thạch, cứ vu tật lệ, nhập vu kỳ cung, bất kiến thê, hung",
+     "nghia": "Khốn chưng đá, vin chưng cây cà gai, vào chưng thửa buồng, chẳng thấy thửa vợ, hung",
+     "trang": 731
+    },
+    "4": {
+     "han": "來徐徐，困於金車，吝，有終。",
+     "am": "Lai từ từ, khốn vu kim xa, lận hữu chung",
+     "nghia": "Lại thong thả, khốn chưng xe sắt, đáng tiếc! có chót",
+     "trang": 732
+    },
+    "5": {
+     "han": "劓刖，困於赤紱，乃徐有說，利用祭祀。",
+     "am": "Ty ngoạt, khốn vu xích phất, nãi từ hữu duyệt, lợi dụng tế dự",
+     "nghia": "Xẻo mũi, chặt chân, khốn chưng cái phất đỏ, bèn thong thả có đẹp lòng, lợi dụng tế tự",
+     "trang": 734
+    },
+    "6": {
+     "han": "困於葛藟，於臲卼，曰動悔。有悔，征吉。",
+     "am": "Khốn vu cát lũy, vu nghiết ngột, viết: động hối, hữu hối, chính cát",
+     "nghia": "Khốn chưng cây sắn dây, chưng cheo leo, rằng: động ăn năn, có ăn năn, đi tốt",
+     "trang": 736
+    }
+   }
+  },
+  {
+   "so": 48,
+   "ten": "Tỉnh",
+   "que": {
+    "han": "改邑不改井，無喪無得，往來井井。汔至，亦未繘井，羸其瓶，凶。",
+    "am": "Tỉnh, cải ấp bất cải tỉnh, vô đắc vô táng, vãng lai tỉnh tỉnh. Hất chí, diệc vị quất tỉnh, luy kỳ bình hung",
+    "nghia": "Quẻ Tỉnh, đổi làng chẳng đổi giếng, không mất không được, đi lại giếng giếng. Hầu đến, cũng chưa dong trạc đến giếng, hỏng thửa lọ, hung",
+    "trang": 740
+   },
+   "tuong": {
+    "am": "Tượng viết: Mộc thượng hữu thủy, Tỉnh, quân tử dĩ lạo dân khuyến tưởng",
+    "nghia": "Lời Tượng nói rằng: Trên cây có nước là quẻ Tỉnh, đấng quân tử coi đó mà yên ủi dân, khuyến khích sự giúp đỡ",
+    "trang": 743
+   },
+   "hao": {
+    "1": {
+     "han": "井泥不食，舊井無禽。",
+     "am": "Tỉnh nê bất thực, cựu tỉnh vô cầm Tỉnh mê bất thực, cựu tỉnh vô cầm",
+     "nghia": "Giếng bùn chẳng ăn, giếng cũ không chim",
+     "trang": 744
+    },
+    "2": {
+     "han": "井谷射鮒，瓮敝漏。",
+     "am": "Tỉnh cốc, xạ phụ, úng tệ lậu",
+     "nghia": "Giếng hang, bắn loài ếch nhái, vò nát dò",
+     "trang": 745
+    },
+    "3": {
+     "han": "井渫不食，為我心惻，可用汲，王明，並受其福。",
+     "am": "Tỉnh điệp bất thực, vi ngã tâm trắc, khả dụng cấp, vương minh, tịnh thụ kỳ phúc",
+     "nghia": "Giếng trong chẳng ăn, làm sự bùi ngùi cho lòng ta, khá dùng múc nước; vua sáng, cùng chịu thửa phúc",
+     "trang": 746
+    },
+    "4": {
+     "han": "井甃，無咎。",
+     "am": "Tỉnh thịu, vô cữu",
+     "nghia": "Giếng xây bờ, không lỗi",
+     "trang": 748
+    },
+    "5": {
+     "han": "井洌，寒泉食。",
+     "am": "Tỉnh liệt, hàn toàn thực",
+     "nghia": "Giếng mát, suối lạnh, ăn",
+     "trang": 749
+    },
+    "6": {
+     "han": "井收勿幕，有孚元吉。",
+     "am": "Tỉnh thu, vật mục, hữu phu, nguyên cát",
+     "nghia": "Giếng thu, chớ trùm, có tin, cả tốt",
+     "trang": 750
+    }
+   }
+  },
+  {
+   "so": 49,
+   "ten": "Cách",
+   "que": {
+    "han": "巳日乃孚，元亨利貞，悔亡。",
+    "am": "Cách, dĩ nhật nãi phu, nguyên hanh lợi trinh, hối vong",
+    "nghia": "Quẻ Cách, hết ngày bèn tin, cả hanh lợi trinh, ăn năn mất",
+    "trang": 753
+   },
+   "tuong": {
+    "am": "Tượng viết: Trạch trung hữu hỏa, cách, quân tử dĩ trị lịch minh thì",
+    "nghia": "Lời Tượng nói rằng: Trong chằm có lửa, là quẻ Cách. Đấng quân tử coi đó mà trị lịch rõ mùa",
+    "trang": 757
+   },
+   "hao": {
+    "1": {
+     "han": "鞏用黃牛之革。",
+     "am": "Củng dụng hoàng ngưu chi cách",
+     "nghia": "Giàng bó dùng da trâu vàng",
+     "trang": 757
+    },
+    "2": {
+     "han": "巳日乃革之，征吉，無咎。",
+     "am": "Dĩ nhật nãi cách chi, chinh cát, vô cữu",
+     "nghia": "Hết ngày bèn đổi đấy, đi tốt, không lỗi",
+     "trang": 759
+    },
+    "3": {
+     "han": "征凶，貞厲，革言三就，有孚。",
+     "am": "Chính hung trinh lệ, cách ngôn tam tựu, hữu phu",
+     "nghia": "Đi hung, chính nguy, nói đổi ba nên, có tin",
+     "trang": 760
+    },
+    "4": {
+     "han": "悔亡，有孚改命，吉。",
+     "am": "Hối vong, hữu phu, cải mệnh cát",
+     "nghia": "Ăn năn mất, có tin đổi mệnh tốt",
+     "trang": 761
+    },
+    "5": {
+     "han": "大人虎變，未占有孚。",
+     "am": "Đại nhân hổ biến, vị chiêm hữu phu",
+     "nghia": "Người lớn cọp biến, chưa xem có tin",
+     "trang": 762
+    },
+    "6": {
+     "han": "君子豹變，小人革面，征凶，居貞吉。",
+     "am": "Quân tử báo biến, tiểu nhân cách diện, chính hung, cư trinh",
+     "nghia": "Đấng quân tử beo biến, kẻ tiểu nhân đổi mặt, đi hung, ở chính tốt",
+     "trang": 764
+    }
+   }
+  },
+  {
+   "so": 50,
+   "ten": "Đỉnh",
+   "que": {
+    "han": "元吉，亨。",
+    "am": "Đỉnh nguyên cát hanh",
+    "nghia": "Quẻ Đỉnh, cả tốt hanh",
+    "trang": 766
+   },
+   "tuong": {
+    "am": "Tượng viết: Mộc thượng hữu hỏa, Đỉnh, quân tử dĩ chính vị ngưng mệnh",
+    "nghia": "Lời Tượng nói rằng: Trên cây có lửa, là quẻ Đỉnh. Đấng quân tử coi đó mà chính ngôi đóng mệnh",
+    "trang": 769
+   },
+   "hao": {
+    "1": {
+     "han": "鼎顛趾，利出否，得妾以其子，無咎。",
+     "am": "Đỉnh điên chỉ, lợi xuất bĩ, đắc thiếp dĩ kỳ tử, vô cữu",
+     "nghia": "Vạc chổng chân, lợi ra vật hư xấu, được, nàng hầu, lấy thửa con, không lỗi",
+     "trang": 769
+    },
+    "2": {
+     "han": "鼎有實，我仇有疾，不我能即，吉。",
+     "am": "Đỉnh hữu thật, ngã cừu hữu tật, bất ngã năng tức, cát!",
+     "nghia": "Vạc có cái chứa, kẻ thù ta có tật, chẳng ta hay tới, tốt!",
+     "trang": 771
+    },
+    "3": {
+     "han": "鼎耳革，其行塞，雉膏不食，方雨虧悔，終吉。",
+     "am": "Đỉnh nhĩ cách, kỳ hành tắc, trĩ cao bất thực, phương vũ, khuy hối chung, cát",
+     "nghia": "Tai vạc đổi, thửa đi lấp, mỡ con chim trĩ không ăn, đang mưa, ăn năn về thiếu, trọn tốt",
+     "trang": 772
+    },
+    "4": {
+     "han": "鼎折足，覆公餗，其形渥，凶。",
+     "am": "Đỉnh chiết túc, phúc công tốc, kỳ hình ốc, hung!",
+     "nghia": "Vạc gẫy chân, đổ đồ ăn của Ông, thửa tội giết kín, hung!",
+     "trang": 774
+    },
+    "5": {
+     "han": "鼎黃耳金鉉，利貞。",
+     "am": "Đỉnh hoàng nhĩ, kim huyên, lợi trinh",
+     "nghia": "Vạc tai vàng, quai màu vàng, lợi về chính bền",
+     "trang": 775
+    },
+    "6": {
+     "han": "鼎玉鉉，大吉，無不利。",
+     "am": "Đỉnh ngọc huyên, đại cát, vô bất lợi",
+     "nghia": "Đỉnh quai ngọc, cả tốt, không gì không lợi",
+     "trang": 776
+    }
+   }
+  },
+  {
+   "so": 51,
+   "ten": "Chấn",
+   "que": {
+    "han": "亨。震來虩虩，笑言啞啞。震驚百里，不喪匕鬯。",
+    "am": "Chấn hanh, Chấn lại khích khích, tiếu ngôn ách ách, chấn kinh bách lý, bất táng … chủy Xưởng",
+    "nghia": "Quẻ Chấn hanh, sợ lại ngơm ngớp, cười nói khanh khách, nhức kinh trăm dậm, chẳng mất môi và rượu Xưởng",
+    "trang": 778
+   },
+   "tuong": {
+    "am": "Tượng viết: Tấn lôi, Chấn, quân tử dĩ khủng cụ tu tĩnh",
+    "nghia": "Lời Tượng nói rằng: Liền sấm là quẻ Chấn, đấng quân tử coi đó mà sợ hãi sửa xét",
+    "trang": 781
+   },
+   "hao": {
+    "1": {
+     "han": "震來虩虩，後笑言啞啞，吉。",
+     "am": "Chấn lai khích khích, hậu tiếu ngôn ách ách cát",
+     "nghia": "Nhức lại ngơm ngớp, sau cười nói khanh khách, tốt",
+     "trang": 781
+    },
+    "2": {
+     "han": "震來厲，億喪貝，躋于九陵，勿逐，七日得。",
+     "am": "Chấn lai lệ ức, táng bối, tê vu cửu lăng, vật trục, thất nhật đắc",
+     "nghia": "Nhức lại, nguy, đồ mất của, lên chân chín gò, chớ đuổi, bảy ngày được",
+     "trang": 782
+    },
+    "3": {
+     "han": "震蘇蘇，震行無眚。",
+     "am": "Chấn tô tô, chấn hành vô sảnh",
+     "nghia": "Nhức, thom thỏm, nhức đi, không tội",
+     "trang": 784
+    },
+    "4": {
+     "han": "震遂泥。",
+     "am": "Chấn toại nê",
+     "nghia": "Nhức bèn đắm",
+     "trang": 785
+    },
+    "5": {
+     "han": "震往來厲，億無喪，有事。",
+     "am": "Chấn vãng lai lệ, ức vô táng hữu",
+     "nghia": "Nhức đi lại nguy, đồ không mất cái có",
+     "trang": 786
+    },
+    "6": {
+     "han": "震索索，視矍矍，征凶。震不於其躬，於其鄰，無咎。婚媾有言。",
+     "am": "Chấn tắc tác, thị quắc quắc, chinh hung chấn bất vu kỳ cung, vu kỳ lân, vồ cữu, hôn cấu hữu ngôn",
+     "nghia": "Nhức xơ xác, trông ngơ ngác, đi thì hung; nhức chẳng chưng thửa mình, chưng thửa láng giềng, không lỗi, dâu gia có nói",
+     "trang": 787
+    }
+   }
+  },
+  {
+   "so": 52,
+   "ten": "Cấn",
+   "que": {
+    "han": "艮其背，不獲其身，行其庭，不見其人，無咎。",
+    "am": "Cấn kỳ bối, bất hoạch kỳ thân, thành kỳ đình, bất kiến kỳ nhân, vô cữu",
+    "nghia": "Đậu thửa lưng, chẳng được thửa mình, đi thửa sân, chẳng thấy thửa người, không lỗi",
+    "trang": 790
+   },
+   "tuong": {
+    "am": "Tượng viết: Kiêm sơn Cấn, quân tử dĩ tư bất xuất kỳ vị",
+    "nghia": "Lời Tượng nói rằng: Gồm núi là quẻ Cấn. Đấng quân tử coi đó mà nghĩ chẳng việc thửa ngôi",
+    "trang": 793
+   },
+   "hao": {
+    "1": {
+     "han": "艮其趾，無咎，利永貞。",
+     "am": "Cấn kỳ chỉ, vô cữu, lợi vĩnh trinh",
+     "nghia": "Đậu thửa ngón chân, không lỗi, lợi về dài lâu chính bền",
+     "trang": 794
+    },
+    "2": {
+     "han": "艮其腓，不拯其隨，其心不快。",
+     "am": "Cấn kỳ phì, bất chủng kỳ tùy, kỳ tâm bất khoái",
+     "nghia": "Đậu thửa bụng chân, chẳng cứu thửa theo, thửa lòng chẳng sướng",
+     "trang": 795
+    },
+    "3": {
+     "han": "艮其限，列其夤，厲薰心。",
+     "am": "Cấn kỳ hạn, liệt kỳ di, lệ huân tâm",
+     "nghia": "Đậu thửa hạn, xé thửa thăn, nguy hun lòng",
+     "trang": 796
+    },
+    "4": {
+     "han": "艮其身，無咎。",
+     "am": "Cấn kỳ thân, vô cữu",
+     "nghia": "Đậu thửa mình, không lỗi",
+     "trang": 797
+    },
+    "5": {
+     "han": "艮其輔，言有序，悔亡。",
+     "am": "Cấn kỳ phụ ngôn hữu tự, hối vong",
+     "nghia": "Đậu thửa mép, nói có thứ tự, ăn năn mất",
+     "trang": 798
+    },
+    "6": {
+     "han": "敦艮，吉。",
+     "am": "Đôn Cấn, cát",
+     "nghia": "Dầy đậu, tốt",
+     "trang": 799
+    }
+   }
+  },
+  {
+   "so": 53,
+   "ten": "Tiệm",
+   "que": {
+    "han": "女歸吉，利貞。",
+    "am": "Tiêm, nữ qui, cát, lợi trinh",
+    "nghia": "Quẻ Tiệm, con gái về, tốt, lợi về chính bền",
+    "trang": 802
+   },
+   "tuong": {
+    "am": "Tượng viết: Sơn thượng hữu mộc, Tiệm, quân tử dĩ cư hiền đức",
+    "nghia": "Lời Tượng nói rằng: Trên núi có cây là quẻ Tiệm, đấng quân tử coi đó mà chứa đức hiền, làm hay thói tục",
+    "trang": 805
+   },
+   "hao": {
+    "1": {
+     "han": "鴻漸於干，小子厲，有言，無咎。",
+     "am": "Hồng tiệm vu can, tiểu tử lệ, hữu ngôn, vô cữu",
+     "nghia": "Con sếu tiến chưng bến, trẻ nhỏ nguy, có nói, không lỗi",
+     "trang": 806
+    },
+    "2": {
+     "han": "鴻漸於磐，飲食衎衎，吉。",
+     "am": "Hồng tiệm vu bàn, ẩm thực hãn hãn",
+     "nghia": "Con sếu tiến chưng tảng đá, ăn uống hơn hớn, tốt",
+     "trang": 807
+    },
+    "3": {
+     "han": "鴻漸於陸，夫征不復，婦孕不育，凶；利禦寇。",
+     "am": "Hồng tiệm vu lục, phu chinh bất phục, phụ dựng bất dục, hung, lợi ngữ khấu",
+     "nghia": "Con sếu tiến chưng đất liền, chồng đi chẳng lại, vợ chửa chẳng nuôi, hung, lợi về chống giặc",
+     "trang": 808
+    },
+    "4": {
+     "han": "鴻漸於木，或得其桷，無咎。",
+     "am": "Hồng tiệm vu mộc, hoắc đắc kỳ giốc, vô cữu",
+     "nghia": "Con sếu tiến chưng cây, hoặc được thửa cành ngang, không lỗi",
+     "trang": 809
+    },
+    "5": {
+     "han": "鴻漸於陵，婦三歲不孕，終莫之勝，吉。",
+     "am": "Hồng tiệm vu lăng, phụ tam tuế bất dựng, chung mạc chi thắng, cát",
+     "nghia": "Con sếu tiến chưng gò, vợ ba năm chẳng chửa, trọn chẳng gì thắng, tốt",
+     "trang": 810
+    },
+    "6": {
+     "han": "鴻漸於逵，其羽可用為儀，吉。",
+     "am": "Hồng tiệm vu quỳ, kỳ vũ khả dụng vi nghi, cát",
+     "nghia": "Con sếu tiến chưng đường mây, lông nó khá dùng làm miều cờ, tốt",
+     "trang": 812
+    }
+   }
+  },
+  {
+   "so": 54,
+   "ten": "Quy Muội",
+   "que": {
+    "han": "征凶，無攸利。",
+    "am": "Qui muội chinh hung, vô du lợi",
+    "nghia": "Quẻ Qui muội, đi hung không thửa lợi",
+    "trang": 814
+   },
+   "tuong": {
+    "am": "Tượng viết; Trạch thượng hữu lôi, Qui muội, quân tử dĩ vinh chung tri tệ",
+    "nghia": "Lời Tượng nói rằng: Trên chằm có sấm là quẻ Qui muội. Đấng quân tử coi đó mà dài lúc chót, biết điều hỏng",
+    "trang": 816
+   },
+   "hao": {
+    "1": {
+     "han": "歸妹以娣，跛能履，征吉。",
+     "am": "Quy muội dĩ đệ, bí năng lý, chinh cát",
+     "nghia": "Em gái về nhà chồng bằng vợ lẽ, què biết xéo, đi tốt",
+     "trang": 817
+    },
+    "2": {
+     "han": "眇能視，利幽人之貞。",
+     "am": "Diểu năng thị, lợi u nhân chi trinh",
+     "nghia": "Chột biết trông, lợi về sự chính bền của bậc u nhân",
+     "trang": 818
+    },
+    "3": {
+     "han": "歸妹以須，反歸以娣。",
+     "am": "Qui muội dĩ tu, phản qui dĩ đệ",
+     "nghia": "Em gái về bằng sự đợi, lại về bằng vợ lẽ",
+     "trang": 820
+    },
+    "4": {
+     "han": "歸妹愆期，遲歸有時。",
+     "am": "Qui muội khiên kỳ, trì qui hữu thì",
+     "nghia": "Em gái về nhà chồng lỗi hẹn, chậm về có thời",
+     "trang": 821
+    },
+    "5": {
+     "han": "帝乙歸妹，其君之袂，不如其娣之袂良，月幾望，吉。",
+     "am": "Đế Ất qui muội, kỳ quân chi quệ, bất như kỳ đệ chi quệ lương, nguyệt cơ vọng, cát!",
+     "nghia": "Vua Đế Ất gả chồng em gái, vạt áo của vua nó không đẹp bằng vạt áo của vợ lẽ nó. Mặt trăng hầu tuần vọng, tốt!",
+     "trang": 822
+    },
+    "6": {
+     "han": "女承筐無實，士刲羊無血，無攸利。",
+     "am": "Nữ thừa khuông, vô thật: sĩ khuê dương vô huyết; vô du lợi",
+     "nghia": "Con gái vâng giỏ, không đồ đựng; con trai giết dê, không máu; không thửa lợi",
+     "trang": 824
+    }
+   }
+  },
+  {
+   "so": 55,
+   "ten": "Phong",
+   "que": {
+    "han": "亨，王假之，勿憂，宜日中。",
+    "am": "Phong hanh, vương cách chi, vật ưu nghi nhật trung",
+    "nghia": "Quẻ Phong hanh thông, vua đến đấy, chớ lo, nên mặt trời giữa",
+    "trang": 826
+   },
+   "tuong": {
+    "am": "Tượng viết: Lôi điện giai chí, Phong, quân tử dĩ triết ngục trí hình",
+    "nghia": "Sấm chớp đều đến là quẻ Phong. Đấng quân tử coi mà bẻ ngục đến hình",
+    "trang": 828
+   },
+   "hao": {
+    "1": {
+     "han": "遇其配主，雖旬無咎，往有尚。",
+     "am": "Ngọ kỳ phối chủ, tuy tuần vô cữu, vãng hữu thượng",
+     "nghia": "Gặp thửa chủ sánh, dẫu đều không lỗi, đi có chuộng",
+     "trang": 829
+    },
+    "2": {
+     "han": "豐其蔀，日中見斗，往得疑疾，有孚發若，吉。",
+     "am": "Phong kỳ bộ, nhật trung kiến Đẩu, vãng đắc nghi tật, hữu phu phát nhược, cát",
+     "nghia": "Thịnh thửa trướng mặt trời giữa thấy sao Đẩu, đi được ngờ ghét, có tin dường mở ra vậy tốt",
+     "trang": 830
+    },
+    "3": {
+     "han": "豐其沛，日中見沫，折其右肱，無咎。",
+     "am": "Phong kỳ bái, nhật trung kiến mạt, triết kỳ hữu quãng, vô cữu",
+     "nghia": "Thịnh thửa màn, mặt trời giữa thấy sao Mạt, gãy thửa cánh tay phải, không lỗi",
+     "trang": 832
+    },
+    "4": {
+     "han": "豐其蔀，日中見斗，遇其夷主，吉。",
+     "am": "Phong kỳ bộ, nhật trung kiến Đẩu, ngộ kỳ di chủ, cát",
+     "nghia": "Thịnh thửa trướng, mặt trời giữa thấy sao Đẩu, gặp thửa chủ ngang tốt",
+     "trang": 834
+    },
+    "5": {
+     "han": "來章，有慶譽，吉。",
+     "am": "Lai chương hữu khánh dự, cát",
+     "nghia": "Lại đẹp có phúc khen, tốt",
+     "trang": 836
+    },
+    "6": {
+     "han": "豐其屋，蔀其家，窺其戶，闃其無人，三歲不見，凶。",
+     "am": "Phong kỳ ốc, bộ kỳ gia, khuy kỳ hộ, khuých kỳ vô nhân, tam tuế bất thục, hung",
+     "nghia": "Thịnh thửa mái, che thửa nhà nhòm thửa cửa, hiu quạnh thửa không người, ba năm chẳng thấy, hung",
+     "trang": 837
+    }
+   }
+  },
+  {
+   "so": 56,
+   "ten": "Lữ",
+   "que": {
+    "han": "小亨，旅貞吉。",
+    "am": "Lữ tiểu hanh, lữ trinh cát",
+    "nghia": "Quẻ Lữ nhỏ hanh thông sự đi đường chính bền tốt",
+    "trang": 840
+   },
+   "tuong": {
+    "am": "Tượng viết: Sơn thượng hữu hỏa, Lữ quân tử dĩ minh thuận dụng hình nhi bất lưu ngục",
+    "nghia": "Lời Tượng nói rằng: Trên núi có lửa là quẻ Lữ, đấng quân tử coi đó mà sáng ghín dùng hình, mà chẳng để ngục đọng lại",
+    "trang": 842
+   },
+   "hao": {
+    "1": {
+     "han": "旅瑣瑣，斯其所取災。",
+     "am": "Lữ tỏa tỏa, tư kỳ sơ thủ tai",
+     "nghia": "Hành lữ nhỏ mọn, ấy là cái lấy vạ",
+     "trang": 842
+    },
+    "2": {
+     "han": "旅即次，懷其資，得童僕貞。",
+     "am": "Lữ tức thứ, hoài kỳ tư, đắc đồng bộc trinh",
+     "nghia": "Hành lữ tới chỗ trọ, ôm thửa của, được thằng nhỏ, đầy tớ chính bền",
+     "trang": 843
+    },
+    "3": {
+     "han": "旅焚其次，喪其童僕，貞厲。",
+     "am": "Lữ phần kỳ thứ, táng kỳ đồng bộc, trinh lệ",
+     "nghia": "Hành lữ cháy thửa nhà trọ, mất thửa thằng nhỏ, đầy tớ, chính bền nguy",
+     "trang": 845
+    },
+    "4": {
+     "han": "旅於處，得其資斧，我心不快。",
+     "am": "Lữ vu xử, đắc kỳ tư phủ, ngã tâm bất khoái",
+     "nghia": "Hành lữ chưng ở, được thửa của búa, lòng ta chẳng sướng",
+     "trang": 846
+    },
+    "5": {
+     "han": "射雉一矢亡，終以譽命。",
+     "am": "Xã trĩ, nhất thỉ vong, chung dĩ dự mệnh",
+     "nghia": "Bắn chim trĩ, một phát tên mất, trọn lấy khen mệnh",
+     "trang": 848
+    },
+    "6": {
+     "han": "鳥焚其巢，旅人先笑後號啕。喪牛於易，凶。",
+     "am": "Điểu phần kỳ sào, lữ nhân tiên tiếu, hậu hào diêu, táng ngưu vu dị, hung!",
+     "nghia": "Chim cháy thửa tổ, kẻ hành lữ trước cười, sau kêu gào, mất trâu chưng dễ dàng, hung!",
+     "trang": 849
+    }
+   }
+  },
+  {
+   "so": 57,
+   "ten": "Tốn",
+   "que": {
+    "han": "小亨，利有攸往，利見大人。",
+    "am": "Tốn tiểu hanh, lợi hữu du vãng, lợi kiến đại nhân",
+    "nghia": "Quẻ Tốn nhỏ hanh thông, lợi có thửa đi, lợi thấy người lớn",
+    "trang": 852
+   },
+   "tuong": {
+    "am": "Tượng viết: Tùy phong Tốn, Quân tử dĩ thân mệnh hành sự",
+    "nghia": "Lời Tượng nói rằng: Theo gió là quẻ Tốn. Đấng quân tử coi đó mà nhắc lại mệnh lệnh, làm việc",
+    "trang": 854
+   },
+   "hao": {
+    "1": {
+     "han": "進退，利武人之貞。",
+     "am": "Tiến thoái, lợi vũ nhân chi trinh",
+     "nghia": "Tiến lui, lợi về sự chính bền của người võ",
+     "trang": 855
+    },
+    "2": {
+     "han": "巽在床下，用史巫紛若，吉無咎。",
+     "am": "Tôn tại sàng hạ, dựng sử vu phân nhược, cát! Vo cữu!",
+     "nghia": "Nhún ở dưới giường, dùng thày bói, thày cúng bời bời vậy, tốt! Không lỗi!",
+     "trang": 856
+    },
+    "3": {
+     "han": "頻巽，吝。",
+     "am": "Tần tốn lận",
+     "nghia": "Liền nhún, đáng tiếc",
+     "trang": 857
+    },
+    "4": {
+     "han": "悔亡，田獲三品。",
+     "am": "Hối vong, điền hoạch tam phẩm",
+     "nghia": "Ăn năn mất, săn được ba phẩm",
+     "trang": 858
+    },
+    "5": {
+     "han": "貞吉悔亡，無不利。無初有終，先庚三日，後庚三日，吉。",
+     "am": "Trinh cát, hối vong, vô bất lợi, vô cơ hữu chung, tiêu canh tam nhật, hâu canh tam nhật, cát",
+     "nghia": "Chính bền tốt, ăn năn mất, không gì không lợi, không đầu có chót, trước canh ba ngày, sau canh ba ngày tốt!",
+     "trang": 860
+    },
+    "6": {
+     "han": "巽在床下，喪其資斧，貞凶。",
+     "am": "Tốn tại sàng hạ, táng kỳ tư phủ, hung!",
+     "nghia": "Nhún ở dưới giường, mất thửa của búa, chính bền, hung!",
+     "trang": 861
+    }
+   }
+  },
+  {
+   "so": 58,
+   "ten": "Đoài",
+   "que": {
+    "han": "亨，利貞。",
+    "am": "Đoái hanh lợi trinh",
+    "nghia": "Quẻ Đoái hanh, lợi về chính bền",
+    "trang": 864
+   },
+   "tuong": {
+    "am": "Tượng viết: Lệ trạch Đoái, quân tử dĩ bằng hữu giảng tập",
+    "nghia": "Lời Tượng nói rằng: Bám chằm là quẻ Đoái, đấng quân tử coi đó mà bè bạn giảng tập",
+    "trang": 866
+   },
+   "hao": {
+    "1": {
+     "han": "和兌，吉。",
+     "am": "Hòa đoái, cát!",
+     "nghia": "Hòa đẹp lòng, tốt!",
+     "trang": 866
+    },
+    "2": {
+     "han": "孚兌，吉，悔亡。",
+     "am": "Phu đoái cát, hối vong",
+     "nghia": "Tin đẹp lòng, tốt, ăn năn mất",
+     "trang": 868
+    },
+    "3": {
+     "han": "來兌，凶。",
+     "am": "Lai đoái, hung!",
+     "nghia": "Lại đẹp lòng hung!",
+     "trang": 869
+    },
+    "4": {
+     "han": "商兌，未寧，介疾有喜。",
+     "am": "Thượng đoái, vị ning, giới tật, hữu hỷ",
+     "nghia": "Đắn đo đẹp lòng chưa yên, thẳng ghét, có mừng",
+     "trang": 869
+    },
+    "5": {
+     "han": "孚於剝，有厲。",
+     "am": "Phu vu hấc, hữu lệ",
+     "nghia": "Tin chưng đẽo, có nguy",
+     "trang": 871
+    },
+    "6": {
+     "han": "引兌。",
+     "am": "Dẩn đoái",
+     "nghia": "Dẫn đẹp lòng",
+     "trang": 872
+    }
+   }
+  },
+  {
+   "so": 59,
+   "ten": "Hoán",
+   "que": {
+    "han": "亨。王假有廟，利涉大川，利貞。",
+    "am": "Hoán hanh, vương cách hữu miếu, lợi thiệp đại xuyầg, lợi trinh",
+    "nghia": "Quẻ Hoán hanh, vua đến có miếu, lợi sang sông lớn, lợi về chính bền",
+    "trang": 874
+   },
+   "tuong": {
+    "am": "Tượng viết: Phong hành thủy thượng, Hoán, tiên vương dĩ hưởng vu đế, lập miếu",
+    "nghia": "Lời Tượng nói rằng: Gió đi trên nước là quẻ Hoán. Đấng tiên vương coi đó mà cúng chưng trời, dựng miếu",
+    "trang": 876
+   },
+   "hao": {
+    "1": {
+     "han": "用拯馬壯，吉。",
+     "am": "Chửng mã tráng, cát",
+     "nghia": "Vớt ngựa mạnh, tốt",
+     "trang": 877
+    },
+    "2": {
+     "han": "渙奔其機，悔亡。",
+     "am": "hoán bôn kỳ ngột, hối vong",
+     "nghia": "Tan chạy thửa ghế! Ăn năn mất",
+     "trang": 878
+    },
+    "3": {
+     "han": "渙其躬，無悔。",
+     "am": "Hoán kỳ cung, vô hối",
+     "nghia": "Tan thửa mình, không ăn năn",
+     "trang": 879
+    },
+    "4": {
+     "han": "渙其群，元吉。渙有丘，匪夷所思。",
+     "am": "Hoán kỳ quân, nguyên cát; hoán hữu khâu, phi di sở tư",
+     "nghia": "Tan thửa đàn, cả tốt; tan có gò, chẳng phải thường thửa nghĩ",
+     "trang": 880
+    },
+    "5": {
+     "han": "渙汗其大號，渙王居，無咎。",
+     "am": "Hoán hãn kỳ đại hiệu, hoán vương cư, vô cữu",
+     "nghia": "Tan bồ hôi thửa hiệu lớn, tan chỗ ở của vua, không lỗi",
+     "trang": 882
+    },
+    "6": {
+     "han": "渙其血，去逖出，無咎。",
+     "am": "hoán kỳ huyết khứ, địch, xuất, vô cữu",
+     "nghia": "Tan thửa máu đi, rùng rợn ra, không lỗi",
+     "trang": 883
+    }
+   }
+  },
+  {
+   "so": 60,
+   "ten": "Tiết",
+   "que": {
+    "han": "亨。苦節不可貞。",
+    "am": "Tiết hanh, khổ tiết bất khả trinh",
+    "nghia": "Quẻ Tiết hanh, sự dè dặt khổ không thể chính bền",
+    "trang": 886
+   },
+   "tuong": {
+    "am": "Tượng viết: Trạch thượng hữu thuy, Tiết, quân tử dĩ tiết chế số độ, nghị đức hạnh",
+    "nghia": "Lời Tượng nói rằng: Trên chằm có nước là quẻ Tiết. Đấng quân tử coi đó mà chế độ, bàn đức nết",
+    "trang": 888
+   },
+   "hao": {
+    "1": {
+     "han": "不出戶庭，無咎。",
+     "am": "bất xuất hộ đình, vô cữu",
+     "nghia": "Chẳng ra sân cửa, không lỗi",
+     "trang": 888
+    },
+    "2": {
+     "han": "不出門庭，凶。",
+     "am": "bất xuất môn đình, hung",
+     "nghia": "Chẳng ra sân cổng, hung",
+     "trang": 889
+    },
+    "3": {
+     "han": "不節若，則嗟若，無咎。",
+     "am": "Bất tiết nhược, tắt ta nhược, vô cữu",
+     "nghia": "Chẳng dè dặt vậy, thì than thở vậy, không lỗi",
+     "trang": 890
+    },
+    "4": {
+     "han": "安節，亨。",
+     "am": "An tiết, hanh",
+     "nghia": "Yên dè dặt, hanh",
+     "trang": 891
+    },
+    "5": {
+     "han": "甘節，吉﹔往有尚。",
+     "am": "Cam tiết, cát vãng hữu thượng",
+     "nghia": "Sự dè dặt ngọt, tốt, đi có chuộng",
+     "trang": 892
+    },
+    "6": {
+     "han": "苦節，貞凶，悔亡。",
+     "am": "Khổ tiết, trinh hung, hối vong",
+     "nghia": "Sự dè dặt khổ, chính bền hung, ăn năn mất",
+     "trang": 893
+    }
+   }
+  },
+  {
+   "so": 61,
+   "ten": "Trung Phu",
+   "que": {
+    "han": "豚魚吉，利涉大川，利貞。",
+    "am": "Trung phu, đôn ngư cát, lợi thiệp đại xuyên, lợi trinh",
+    "nghia": "Quẻ Trung phu: Cá lợn tốt, lợi sang sông lớn, lợi về chính bền",
+    "trang": 895
+   },
+   "tuong": {
+    "am": "Tượng viết: Trạch thượng hữu phong, Trung phu, quân tử di nghị ngục hoãn tử",
+    "nghia": "Lời Tượng nói rằng: Trên chằm có gió là quẻ Trung phu. Đấng quân tử coi đó mà bàn việc ngục, hoãn tội chết",
+    "trang": 897
+   },
+   "hao": {
+    "1": {
+     "han": "虞吉，有他不燕。",
+     "am": "Ngu cát, hữu tha, bất yên",
+     "nghia": "Lo tốt, có khác, chẳng yên",
+     "trang": 897
+    },
+    "2": {
+     "han": "鳴鶴在陰，其子和之，我有好爵，吾與爾靡之。",
+     "am": "Minh hạc tại âm, kỳ tủ họa chi; ngã hữu hảo tước, ngô dữ nhi my chi",
+     "nghia": "Con Hạc kêu ở chỗ tối, con nó họa đấy, ta có tước tốt, tớ cùng mày ràng đấy",
+     "trang": 899
+    },
+    "3": {
+     "han": "得敵，或鼓或罷，或泣或歌。",
+     "am": "Đắc địch, hoặc cổ hoặc bãi, hoặc khấp hoặc ca",
+     "nghia": "Được kẻ địch, hoặc khua trống, hoặc thôi, hoặc khóc, hoặc hát",
+     "trang": 900
+    },
+    "4": {
+     "han": "月幾望，馬匹亡，無咎。",
+     "am": "Nguyệt cơ vọng, mà xuất vong, vô cữu",
+     "nghia": "Mặt trăng hầu tuần vọng, đôi ngựa mất, không lỗi",
+     "trang": 901
+    },
+    "5": {
+     "han": "有孚攣如，無咎。",
+     "am": "Hữu phu loan như, vô cữu",
+     "nghia": "Có tin dường như co quắp vậy, không lỗi",
+     "trang": 902
+    },
+    "6": {
+     "han": "翰音登於天，貞凶。",
+     "am": "Hàn âm đăng vu thiên, Trinh hung",
+     "nghia": "Tiếng cánh lên chưng trời, chính bền hung",
+     "trang": 903
+    }
+   }
+  },
+  {
+   "so": 62,
+   "ten": "Tiểu Quá",
+   "que": {
+    "han": "亨，利貞，可小事，不可大事。飛鳥遺之音，不宜上宜下，大吉。",
+    "am": "Tiểu quá hanh, lợi trinh. Khả tiểu sự, bất khả đại sự, phi điểu dị chi âm bất nghi thượng, nghi hạ đại cát.",
+    "nghia": "Quẻ Tiểu Quá hanh, lợi về chính bền. Khá việc nhỏ, chẳng khá việc lớn, chim bay để chưng tiếng, chẳng nên lên, nên xuống, cả tốt.",
+    "trang": 905
+   },
+   "tuong": {
+    "am": "Tượng viết: Sơn thượng hữu lôi, Tiểu quá, quân tử dĩ hạnh quá hồ cung, tang quá hồ ai, dụng quá hồ kiệm",
+    "nghia": "Lời Tượng nói rằng: Trên núi có sấm là quẻ Tiểu Quá. Đấng quân tử coi đó mà nên quá chưng kinh, tang quá chưng thương, dùng quá chưng kiệm",
+    "trang": 908
+   },
+   "hao": {
+    "1": {
+     "han": "飛鳥以凶。",
+     "am": "Phi điểu dĩ hung",
+     "nghia": "Chim bay lấy hung",
+     "trang": 909
+    },
+    "2": {
+     "han": "過其祖，遇其妣；不及其君，遇其臣；無咎。",
+     "am": "Quá kỳ tổ, ngộ kỳ tỷ, bất cập kỳ quân, ngộ kỳ thần, vô cữu",
+     "nghia": "Quá thửa ông, gặp thửa bà; chẳng kịp thửa vua, gặp thửa bề tôi, không lỗi",
+     "trang": 910
+    },
+    "3": {
+     "han": "弗過防之，從或戕之，凶。",
+     "am": "Phất quá phòng chi, tòng hoặc tường chi, hung!",
+     "nghia": "Chẳng quá ngừa đó, theo hoặc hại đó, hung!",
+     "trang": 911
+    },
+    "4": {
+     "han": "無咎，弗過遇之。往厲必戒，勿用永貞。",
+     "am": "Vô Cữu, phất quá ngộ chi, vãng lệ, tất giới vật dụng vĩnh trinh",
+     "nghia": "Không lỗi chẳng quá gặp đấy, đi nguy, ắt răn, chớ dùng dài lâu chính bền",
+     "trang": 912
+    },
+    "5": {
+     "han": "密雲不雨，自我西郊，公弋取彼在穴。",
+     "am": "mật vân bất vũ, tự ngã tây giao, công dặc thủ bỉ, tại huyệt",
+     "nghia": "Mây dầy chẳng mưa, ở cõi tây ta, ông bắn lấy nó ở hang",
+     "trang": 914
+    },
+    "6": {
+     "han": "弗遇過之，飛鳥離之，凶，是謂災眚。",
+     "am": "Phất ngộ quá chi, phi điểm ly chi, hung thị vị tai sảnh",
+     "nghia": "Chẳng gặp, quá đấy, chim bay lìa đấy, hung, ấy rằng vạ tội",
+     "trang": 915
+    }
+   }
+  },
+  {
+   "so": 63,
+   "ten": "Ký Tế",
+   "que": {
+    "han": "亨，小利貞，初吉終亂。",
+    "am": "Ký Tế hanh, tiểu lợi trinh, sơ cát, chung loạn",
+    "nghia": "Quẻ ký tế hanh, nhỏ lợi về chính bền, đầu tốt, chót loạn",
+    "trang": 917
+   },
+   "tuong": {
+    "am": "Tượng viết: Thủy tại hỏa thượng, Ký tế, quan tử dĩ tư hoạn nhi dự phòng chi",
+    "nghia": "Lời Tượng nói rằng: Nước ở trên lửa là quẻ Ký tế, đấng quân tử coi đó để nghĩ sự lo mà ngừa sẵn đấy",
+    "trang": 919
+   },
+   "hao": {
+    "1": {
+     "han": "曳其輪，濡其尾，無咎。",
+     "am": "Duệ kỳ luân, nhu kỳ vy, vô cữu",
+     "nghia": "Kéo thửa bánh xe, ướt thửa đuôi không lỗi",
+     "trang": 920
+    },
+    "2": {
+     "han": "婦喪其茀，勿逐，七日得。",
+     "am": "Phụ táng kỳ phất, vật trục, thất nhật đắc",
+     "nghia": "Đàn bà mất thửa khăn trùm chớ đuổi bảy ngày được",
+     "trang": 921
+    },
+    "3": {
+     "han": "高宗伐鬼方，三年克之，小人勿用。",
+     "am": "Cao Tông phạt Quỷ Phương, tam nhiên khắc chi, tiểu nhân vật dụng",
+     "nghia": "Vua Cao Tông đánh nước Quỷ Phương, ba năm được đấy, kẻ tiểu nhân chớ dùng",
+     "trang": 922
+    },
+    "4": {
+     "han": "繻有衣袽，終日戒。",
+     "am": "Nhu hữu y như, chung nhật giới",
+     "nghia": "Ướt có áo giẻ, trọn ngày răn",
+     "trang": 923
+    },
+    "5": {
+     "han": "東鄰殺牛，不如西鄰之禴祭，實受其福。",
+     "am": "Đông lân sát ngưu, bất như tây lân chi thược tế, thật thụ kỳ phúc",
+     "nghia": "Láng giềng bên Đông giết trâu, chẳng bằng láng giềng bên Tây tế Thược, thật chịu thửa phúc",
+     "trang": 924
+    },
+    "6": {
+     "han": "濡其首，厲。",
+     "am": "Nhu kỳ thủ, lệ!",
+     "nghia": "Ướt thửa đầu, nguy!",
+     "trang": 925
+    }
+   }
+  },
+  {
+   "so": 64,
+   "ten": "Vị Tế",
+   "que": {
+    "han": "亨，小狐汔濟，濡其尾，無攸利。",
+    "am": "Vị tế hanh, tiểu hồ hất tế, nhu kỳ vĩ, vô du lợi",
+    "nghia": "Quẻ vị tế hanh, con cáo nhỏ hầu sang, ướt thửa đuôi, không thửa lợi",
+    "trang": 927
+   },
+   "tuong": {
+    "am": "Tượng viết: Hỏa tại thủy thượng. Vị tế, quân tử dĩ thận biện vật, cư phương",
+    "nghia": "Lời Tượng nói rằng: Lửa ở trên nước, là quẻ Vị tế, đấng quân tử coi đó mà cẩn thận phân biệt các vật, ở phương",
+    "trang": 929
+   },
+   "hao": {
+    "1": {
+     "han": "濡其尾，吝。",
+     "am": "Nhu kỳ vĩ lận!",
+     "nghia": "Ướt thửa đuôi, đáng tiếc!",
+     "trang": 929
+    },
+    "2": {
+     "han": "曳其輪，貞吉。",
+     "am": "Duệ kỳ luân, trinh cát",
+     "nghia": "Kéo thửa bánh xe, chính bền, tốt",
+     "trang": 930
+    },
+    "3": {
+     "han": "未濟，征凶，利涉大川。",
+     "am": "Vị tế chinh hung, lợi thiệp đại xuyên",
+     "nghia": "Chưa sang đi hung, lợi về sang sông lớn",
+     "trang": 931
+    },
+    "4": {
+     "han": "貞吉，悔亡，震用伐鬼方，三年有賞於大國。",
+     "am": "Trinh cát, hối vong, chấn dụng phát Quỷ Phương, Tam niên hữu thương vu đại quốc",
+     "nghia": "Chính bền, tốt, ăn năn mất, nhức dùng đánh nước Quỷ Phương, ba năm, có thưởng chưng nước lớn",
+     "trang": 932
+    },
+    "5": {
+     "han": "貞吉，無悔，君子之光，有孚，吉。",
+     "am": "Trinh cát, vong hối, quân tử chi quang, hữu phu, cát",
+     "nghia": "Chính bền tốt, không ăn năn, sự sáng của đấng quân tử, có tin, tốt",
+     "trang": 934
+    },
+    "6": {
+     "han": "有孚於飲酒，無咎，濡其首，有孚失是。",
+     "am": "Hữu Phu vu ẩm tửu, vô cữu, nhu kỳ thủ, hữu phu, thất thị",
+     "nghia": "Có tin chưng uống rượu, không lỗi, ướt thửa đầu, có tin, mất phải",
+     "trang": 935
+    }
+   }
+  }
+ ]
+}

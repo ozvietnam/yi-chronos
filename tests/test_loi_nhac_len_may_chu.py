@@ -51,3 +51,12 @@ def test_moi_sage_co_loi_nhac_mac_dinh():
     from engine.ai.prompt_store import AGENT_IDS
     for ma in AGENT_IDS:
         assert len((GOC / "engine/ai/prompts" / f"{ma}.md").read_text(encoding="utf-8")) > 300, ma
+
+
+def test_bang_vao_duoc_may_chu():
+    """`data/` trên máy chủ là ổ gắn ngoài, che bản trong ảnh Docker: bảng phải qua .dockerignore và được chép sang embedded_data/."""
+    docker = (GOC / "Dockerfile").read_text(encoding="utf-8")
+    for tep in ("kinh_dich/loi_kinh.json", "kinh_dich/loi_nay.json", "mai_hoa/cau_sach.json"):
+        assert (GOC / "data" / tep).exists() and not _bi_bo(f"data/{tep}")
+        thu = tep.split("/")[0]
+        assert f"COPY data/{thu}/ ./embedded_data/{thu}/" in docker
