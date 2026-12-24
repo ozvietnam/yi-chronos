@@ -795,7 +795,8 @@ textarea {
   border: 1px solid var(--border-soft);
   border-radius: 12px;
   background: var(--bg-card);
-  backdrop-filter: blur(12px);
+  /* Không đặt backdrop-filter / filter / transform ở khung này: trình duyệt sẽ neo mọi cửa sổ nổi
+     (position: fixed) bên trong vào khung thay vì vào màn hình, khách bấm nút chỉ thấy trang tối đi. */
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
   color: var(--text-primary);
 }
@@ -855,7 +856,8 @@ textarea {
   border: 1px solid var(--border-soft);
   border-radius: 12px;
   background: var(--bg-card);
-  backdrop-filter: blur(12px);
+  /* Không đặt backdrop-filter / filter / transform ở khung này: trình duyệt sẽ neo mọi cửa sổ nổi
+     (position: fixed) bên trong vào khung thay vì vào màn hình, khách bấm nút chỉ thấy trang tối đi. */
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
   padding: 14px;
   display: flex;
