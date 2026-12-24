@@ -3,7 +3,7 @@
 Source: Mai Hoa Dịch Số trang 270-271 (danh mục 64 quẻ).
 Map: (upper_que, lower_que) → (vi_name, zh_name, kc_number, short_meaning).
 
-Dùng để lookup nghĩa quẻ cho interpret engine.
+Lời quẻ, lời hào: core/loi_kinh.py.
 """
 
 # 8 quẻ → bit pattern (top, mid, bot)
@@ -87,61 +87,3 @@ HEXAGRAMS_64 = {
     ("Khảm", "Ly"): (63, "Thuỷ Hoả Ký Tế", "既濟", "Việc đã xong"),
     ("Ly", "Khảm"): (64, "Hoả Thuỷ Vị Tế", "未濟", "Việc chưa xong"),
 }
-
-
-# ⭐ Lời quẻ (Quái từ) — chi tiết một số quẻ quan trọng
-# Source: Chu Dịch Đại Toàn (Hồ Quảng + Kim Ân Thi đời Minh) qua Ngô Tất Tố
-HEXAGRAM_QUAITU = {
-    1: "Càn: nguyên, hanh, lợi, trinh. (Khởi đầu, hanh thông, lợi, giữ chính)",
-    2: "Khôn: nguyên, hanh, lợi tẫn mã chi trinh. (Khởi đầu hanh thông, lợi như ngựa cái giữ chính)",
-    3: "Truân: nguyên, hanh, lợi, trinh. Vật dụng hữu du vãng, lợi kiến hầu.",
-    11: "Thái: tiểu vãng đại lai, cát, hanh. (Nhỏ đi lớn đến, tốt, hanh thông)",
-    12: "Bĩ: bĩ chi phỉ nhân, bất lợi quân tử trinh. (Bế tắc của kẻ tiểu nhân, bất lợi cho quân tử)",
-    21: "Phệ Hạp: hanh, lợi dụng ngục. (Hanh thông, lợi việc xử ngục)",
-    28: "Đại Quá: đống nạo, lợi hữu du vãng, hanh. (Cột nhà cong, lợi có nơi tiến, hanh thông)",
-    32: "Hằng: hanh, vô cữu, lợi trinh, lợi hữu du vãng. (Hanh thông, không lỗi, lợi giữ chính, lợi có nơi tiến)",
-    39: "Kiển: lợi tây nam, bất lợi đông bắc, lợi kiến đại nhân, trinh cát.",
-    43: "Quải: dương vu vương đình, phu hiệu hữu lệ, cáo tự ấp, bất lợi tức nhung, lợi hữu du vãng. (Tuyên ở triều, kêu gọi có nguy, nói tự ấp trước, không lợi binh, lợi tiến)",
-    51: "Chấn: hanh. Chấn lai khích khích, tiếu ngôn nha nha, chấn kinh bách lý, bất táng chuỷ sưởng.",
-    63: "Ký Tế: hanh tiểu, lợi trinh, sơ cát chung loạn. (Đã xong, hanh thông nhỏ, lợi giữ chính, đầu tốt cuối loạn)",
-    64: "Vị Tế: hanh, tiểu hồ ngất tế, nhu kỳ vĩ, vô du lợi. (Chưa xong, hanh, hồ con vừa qua đã ướt đuôi, không có lợi)",
-}
-
-# ⭐ Hào từ — lời hào cụ thể (cho từng vị trí 1-6)
-HEXAGRAM_HAOTU = {
-    # Quẻ 32 Hằng — đầy đủ 6 hào
-    (32, 1): "Hằng kỳ sơ, tuấn hằng, trinh hung, vô du lợi. (Đầu cứng nhắc, hằng quá độ, chính cũng hung)",
-    (32, 2): "Hằng kỳ vị, hối vong. (Bền với chỗ ngồi, hối tan)",
-    (32, 3): "Bất hằng kỳ đức, hoặc thừa chi tu, trinh lận. (Không bền đức, có khi thấy nhục)",
-    (32, 4): "Điền, vô cầm. (Săn không được chim — không kết quả)",
-    (32, 5): "Hằng kỳ đức, trinh, phụ nhân cát, phu tử hung. ★ (Bền đức chính, đàn bà tốt, ĐÀN ÔNG XẤU)",
-    (32, 6): "Chấn hằng, hung. (Hằng động loạn, hung)",
-    # Quẻ 28 Đại Quá — hào 5 (quan trọng cho biến)
-    (28, 5): "Khô dương sinh hoa, lão phụ đắc kỳ sĩ phu, vô cữu vô dự. (Dương khô sinh hoa, đàn bà già có chồng trẻ, không lỗi không khen)",
-    # Quẻ 21 Phệ Hạp — hào 1 (quan trọng cho prediction #1)
-    (21, 1): "Lý hiệu diệt chỉ, vô cữu. (Mang gông cụt ngón chân, không lỗi)",
-    # Quẻ 51 Thuần Chấn — hào 1
-    (51, 1): "Chấn lai khích khích, hậu tiếu ngôn nha nha, cát.",
-}
-
-
-def lookup(upper: str, lower: str) -> dict | None:
-    """Tra cứu hexagram bằng cặp (upper_que, lower_que).
-
-    Returns:
-        {number, vi, zh, short, quaitu, haotu} hoặc None.
-    """
-    key = (upper, lower)
-    if key in HEXAGRAMS_64:
-        n, vi, zh, short = HEXAGRAMS_64[key]
-        return {
-            "number": n, "vi": vi, "zh": zh, "short": short,
-            "upper": upper, "lower": lower,
-            "quaitu": HEXAGRAM_QUAITU.get(n, ""),
-        }
-    return None
-
-
-def hao_lookup(hex_number: int, hao_position: int) -> str:
-    """Tra cứu lời hào (1-6 từ dưới lên)."""
-    return HEXAGRAM_HAOTU.get((hex_number, hao_position), "")

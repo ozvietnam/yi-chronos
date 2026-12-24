@@ -13,8 +13,10 @@ from __future__ import annotations
 
 import json
 import time
+from datetime import datetime
 from pathlib import Path
 from typing import Callable, Optional
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import text
 
@@ -63,10 +65,11 @@ def _resolve_entry(firebase_uid: Optional[str], user_id: Optional[int], person_k
     return _resolve(firebase_uid, person_key)
 
 
-def _cached(uid: int, method: str, question: str, ttl: int = CACHE_TTL_SEC):
-    """Exact-dedup theo (user, method, câu hỏi) trong TTL → tái dùng kết quả đã lưu
+def _cached(uid: int, method: str, question: str, person_key: str = "self", mon: Optional[list] = None, ttl: int = CACHE_TTL_SEC):
+    """Exact-dedup theo (user, method, NGƯỜI được hỏi, câu hỏi) trong TTL → tái dùng kết quả đã lưu
     (user_castings). Iron #4 'một việc một lần' + cắt chi phí LLM. Trả (casting_id, data)
-    hoặc (None, None). Dùng chính storage lịch sử — KHÔNG bảng mới."""
+    hoặc (None, None). Dùng chính storage lịch sử — KHÔNG bảng mới.
+    `mon`: các môn khách tự chọn; bài cũ thiếu một môn trong số ấy thì không dùng lại."""
     import json as _j
     cutoff = int(time.time()) - ttl
     # ADR 3-tầng §3: cache T3 tự vô hiệu khi knowledge_version bump (sách/lăng kính
@@ -81,13 +84,16 @@ def _cached(uid: int, method: str, question: str, ttl: int = CACHE_TTL_SEC):
         row = conn.execute(
             text("""SELECT id, result_json FROM user_castings
                     WHERE user_id=:u AND method=:m AND question=:q AND created_at>=:c
+                      AND COALESCE(subject_person_key,'self')=:p
                     ORDER BY id DESC LIMIT 1"""),
-            {"u": uid, "m": method, "q": question[:500], "c": cutoff},
+            {"u": uid, "m": method, "q": question[:500], "c": cutoff, "p": person_key},
         ).fetchone()
     if not row:
         return None, None
     rj = row[1]
     data = rj if isinstance(rj, (dict, list)) else (_j.loads(rj) if rj else {})
+    if mon and not set(mon) <= set(data.get("agents") or []):
+        return None, None
     return row[0], data
 
 
@@ -229,8 +235,12 @@ def build_user_context(uid: int, person: Optional[dict] = None, query_hint: str 
     return "Bối cảnh người hỏi (ẩn danh):\n" + "\n".join(parts) if parts else ""
 
 
+def bay_gio_vn() -> str:
+    return datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).strftime("%Y-%m-%dT%H:%M")
+
+
 def _real_consult(question: str, person: dict, uid: int,
-                  explicit_agents: Optional[list] = None) -> dict:
+                  explicit_agents: Optional[list] = None, luc_hoi: Optional[str] = None) -> dict:
     """Bọc council in-process sẵn có (sages dùng SOUL sâu qua prompt_overrides).
     explicit_agents (tùy chọn) = danh sách tag sage user CHỌN — None thì Trọng tài tự định tuyến."""
     from engine.ai.council import consult_council
@@ -240,6 +250,9 @@ def _real_consult(question: str, person: dict, uid: int,
         chart["user_context"] = ctx       # sage thấy bối cảnh riêng user (đã pseudonymize)
     # LUẬN SÂU TỐI ĐA (Anh chốt 2026-06-24): council chạy ngầm async → KHÔNG tiếc thời gian,
     # cần CHI TIẾT nhất có thể. Bật đủ 3 vòng Socratic (phản biện + bảo vệ) → tổng hợp sâu.
+    if "mai_hoa" in (explicit_agents or []):
+        from engine.ai.la_cho_sage import gieo_cho_cau_hoi
+        chart["mai_hoa"] = gieo_cho_cau_hoi(question, luc_hoi or bay_gio_vn())
     mon = _chon_mon(question, chart, explicit_agents)
     if not mon:                                # không môn nào có gì để đọc → bài rỗng → hoàn xu
         return {"synthesis": "", "agents": [], "provider": "", "cost_usd": 0.0, "raw": {}}
@@ -284,7 +297,7 @@ def precheck(firebase_uid: str, question: str, person_key: str = "self") -> dict
 
 
 def run_council(firebase_uid: str, question: str, person_key: str = "self", *,
-                user_id: Optional[int] = None, explicit_agents: Optional[list] = None,
+                user_id: Optional[int] = None, explicit_agents: Optional[list] = None, luc_hoi: Optional[str] = None,
                 consult: Optional[Callable[[str, dict, int], dict]] = None) -> dict:
     """Chạy 1 lượt Hội Đồng. KHÔNG idempotent → task gọi phải at-most-once.
     Web: truyền user_id (đã đăng nhập). AppChat service: truyền firebase_uid."""
@@ -296,7 +309,7 @@ def run_council(firebase_uid: str, question: str, person_key: str = "self", *,
     consult = consult or _real_consult
     if explicit_agents and consult is _real_consult:   # user CHỌN sage → truyền qua (giữ chữ ký 3-arg cho stub test)
         _ea = explicit_agents
-        consult = lambda q, p, u: _real_consult(q, p, u, explicit_agents=_ea)
+        consult = lambda q, p, u: _real_consult(q, p, u, explicit_agents=_ea, luc_hoi=luc_hoi)
     uid, person = _resolve_entry(firebase_uid, user_id, person_key)
     if uid is None:
         return {"status": "error", "reason": "not_synced"}
@@ -304,7 +317,7 @@ def run_council(firebase_uid: str, question: str, person_key: str = "self", *,
         return {"status": "error", "reason": "missing_birth"}
 
     # "Một việc một lần" (Iron #4): cùng câu trong ngày → trả lại cũ, KHÔNG tốn LLM/tiền
-    cid_c, cached = _cached(uid, "hermes_council", question)
+    cid_c, cached = _cached(uid, "hermes_council", question, person_key, explicit_agents)
     if cached:
         # Iron #9 — disclaimer cũng bọc cache CŨ (row trước bản vá chưa có); idempotent.
         return {"status": "done", "cached": True, "casting_id": cid_c,
@@ -454,7 +467,7 @@ def run_quick(firebase_uid: str, question: str, person_key: str = "self", *,
     if not person or not person.get("birth_datetime_local"):
         return {"status": "error", "reason": "missing_birth"}
 
-    cid_c, cached = _cached(uid, "hermes_quick", question)   # "một việc một lần" (Iron #4)
+    cid_c, cached = _cached(uid, "hermes_quick", question, person_key)   # "một việc một lần" (Iron #4)
     if cached:
         # Iron #9 — disclaimer bọc cả cache CŨ (row trước bản vá); idempotent.
         return {"status": "done", "cached": True, "casting_id": cid_c,

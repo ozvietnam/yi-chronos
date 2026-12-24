@@ -99,7 +99,7 @@ Theo tuyên ngôn 2026-05-12: Mỗi trường phái độc lập, có đối chi
 ### 📚 Detail journey
 - Journal: `docs/design/mai-hoa-tham-nhuan-quyen-3.md` (đọc xuyên 6 phần tr.1-120, sẽ continue)
 - Audit: `data/phase2_reading/HOMEWORK.md` section I (consolidated)
-- Engine fix 2026-05-18: `cast.py` (Hỗ Càn/Khôn), `interpret.py` (BƯỚC 3 ngoại ứng + BƯỚC 4 tư thế)
+- Engine fix 2026-05-18: `cast.py` (Hỗ Càn/Khôn), `interpret.py` (BƯỚC 3 ngoại ứng + BƯỚC 4 tư thế). **24/12/2026 thay bằng `mai_hoa_sach.py`** + `data/mai_hoa/cau_sach.json` (ADR-0044)
 - Sage update: `data/hermes_yi/profiles/mai-hoa-sage/SOUL.md` (CORE TEACHINGS injected)
 
 ## 🌌 IRON RULE #6 — Tử Vi = ĐỌC ĐỒNG DẠNG, không phải predict (2026-05-19)
@@ -459,6 +459,7 @@ Default chain: try free → escalate paid only when free fails.
 - **2026-12-24 🎓 GIỮ CÁI KHÁCH ĐƯA, CHỈ ĐỔI LÚC TÍNH, QUA MỘT CỬA (ADR-0040)**: lùi giờ đồng hồ cho mọi lá số 1943–1975. Bài học: (1) ngày sinh đi qua gần bảy mươi cổng, nên phải có test tự kê hết các cổng rồi thử từng cổng, đừng tin danh sách nhớ trong đầu; (2) con số đã đổi phải mang dấu "đã đổi", không thì đổi hai lần; (3) thiếu dữ kiện thì hỏi khách và nói rõ đang tạm tính theo gì, đừng đoán; (4) sổ múi giờ của máy tính chỉ biết Sài Gòn, dùng nó cho cả nước là lùi oan người miền Bắc; (5) so bản mới với bản đang chạy cho người KHÔNG thuộc diện sửa: phải y nguyên, chỗ nào khác phải giải thích được.
 
 - **2026-12-24 🎓 CHỮ GIỐNG NHAU, MỖI SÁCH ĐO MỘT THƯỚC (ADR-0041)**: câu Toàn Thư và Trung Châu nói "ở chỗ sáng" bị xét bằng bảng sáng tối của Tân Biên, nên 93% số lá có câu hiện nhầm hoặc thiếu mà không ai thấy, vì câu nào đọc cũng xuôi. Bài học: (1) điều kiện viết bằng chữ của sách nào thì đo bằng thước của sách ấy; (2) bảng bị cắt mất tên hàng vẫn chép chắc được nếu sách có lá mẫu để kiểm từng ô; (3) hình có ô trống thì đọc lời tả của cùng quyển trước khi mượn sách khác; (4) việc ghi "chưa làm" trong sổ thì mở mã xem trước, có khi đã làm rồi.
+- **2026-12-24 🎓 MÁY NHẬN GÌ THÌ VIẾT NẤY, NÊN SOÁT THỨ ĐƯA VÀO TRƯỚC (ADR-0043, ADR-0044)**: Mai Hoa gieo theo dương lịch nên sai quẻ ở 96% số giờ, chỉ có lời 9 trên 384 hào, và cho điểm bằng luật máy đặt. Bài học: (1) soát phép gieo trước phép luận: câu đúng đặt lên quẻ sai vẫn sai; (2) sách đã dặn thứ tự đọc thì màn hình đi đúng thứ tự ấy, đừng cộng thành một điểm; (3) ví dụ sáu hào của sách phân xử được phải so quẻ nào với Thể; (4) chữ nghề không kèm nghĩa thì máy tự đặt nghĩa ("trạng thái đối ức"), đưa chữ Hán thì máy tự dịch lại: đưa sẵn nghĩa, bỏ thứ không cần, và mã gỡ ngoặc kép ở câu không có thật; (5) khoá của bài lưu sẵn phải gồm cả NGƯỜI được xem; (6) tìm sách "không lọc" trong kho chín phần mười là một môn thì môn nào cũng nhận câu của môn ấy.
 
 Mỗi lesson kéo theo skill / discipline update trong file này.
 

@@ -1,18 +1,6 @@
-"""Luận sâu Mai Hoa — gọi LLM với citation Kinh Dịch nguyên văn (RAG).
+"""Tra cứu 64 quẻ Kinh Dịch (bài ghi chép ở data/hermes_yi/skills/kinh-dich/quẻ/*.md) và lời nhắc cho máy viết của môn Mai Hoa.
 
-Khác `interpret.py` (thuần tính toán Thể-Dụng + Quái Khí + Tam Yếu):
-- Endpoint này build prompt cho LLM với context = citation Kinh Dịch tương ứng
-- LLM sinh phê quẻ sâu theo paradigm "đồng dạng + Tam Tài + quan-vật-trace-tính"
-- KHÔNG predict cát hung tĩnh (Iron Rule #4 Mai Hoa)
-
-Routing strategy:
-1. Cast result → 2 bát quái (upper + lower) → load citation gốc nếu có
-   (Càn → 01-kien.md, Khôn → 02-khon.md...)
-2. Intent (gia trạch/cầu danh/...) → load tâm-phap file phù hợp
-3. Hào động (1-6) → có thể có insight riêng (vd: hào 1 ⇒ Tiềm long/Lý sương)
-4. Compose prompt với citations capped (max ~12k chars) để không vọng context
-
-Source citation files: data/hermes_yi/skills/kinh-dich/{quẻ,tam-phap}/*.md
+Lời Kinh dùng để đọc quẻ lấy ở core/loi_kinh.py; câu sách Mai Hoa ở engine/yi_wiki/mai_hoa_sach.py (ADR-0044).
 """
 from __future__ import annotations
 
@@ -43,14 +31,6 @@ def _resolve_skills_root() -> Path:
 
 
 _SKILLS_ROOT = _resolve_skills_root()
-
-# 8 bát quái → quẻ thuần (cùng tên trên-dưới) → file citation
-# Hiện chỉ có Càn + Khôn. Sau khi đọc tiếp sẽ có thêm.
-_BAT_QUAI_TO_FILE: dict[str, str] = {
-    "Càn": "quẻ/01-kien.md",
-    "Khôn": "quẻ/02-khon.md",
-    # Đoài, Ly, Chấn, Tốn, Khảm, Cấn → chưa có quẻ thuần citation
-}
 
 # 11 quẻ đã THÂM NHUẦN ĐẦY ĐỦ (đọc Trình Di + Chu Hy + Tiên Nho nguyên văn).
 # Citation files 80-130 dòng, có trích dẫn nguyên văn → LLM luận sâu chính xác.
@@ -122,9 +102,6 @@ _DEEP_QUE_FILES: set[str] = {
 }
 
 # 64 hexagram (upper, lower) → file citation.
-# Đợt 4-6 (51 quẻ) là STUB ultra-skim — chỉ có paradigm chung, KHÔNG có trích dẫn
-# nguyên văn Trình Di/Chu Hy. select_citations() SẼ KHÔNG inject stub vào prompt.
-# Roadmap thâm nhuần 51 quẻ stub: ~13 phiên × 3-5 quẻ/phiên đọc Trình Di + Chu Hy thật.
 _HEXAGRAM_TO_FILE: dict[tuple[str, str], str] = {
     ("Càn", "Càn"): "quẻ/01-kien.md",        # 1 Kiền
     ("Khôn", "Khôn"): "quẻ/02-khon.md",      # 2 Khôn
@@ -194,19 +171,6 @@ _HEXAGRAM_TO_FILE: dict[tuple[str, str], str] = {
     ("Ly", "Khảm"): "quẻ/64-vi-te.md",       # 64 Vị Tế (QUẺ CUỐI)
 }
 
-# Intent → tâm-phap file
-_INTENT_TO_TAM_PHAP: dict[str, str] = {
-    "khoi_dau": "tam-phap/khoi-dau.md",
-    "cau_danh": "tam-phap/khoi-dau.md",       # cầu danh = khởi đầu
-    "khiem_ton": "tam-phap/khiem-ton.md",
-    "hop_tac": "tam-phap/khiem-ton.md",
-    "thay_doi": "tam-phap/giao-thoa.md",
-    "gia_trach": "tam-phap/giao-thoa.md",     # nhà cửa cần giao thoa
-    "tat_benh": "tam-phap/dau-hieu-som.md",
-    "general": "tam-phap/giao-thoa.md",       # default = giao thoa
-}
-
-
 def _strip_yaml_frontmatter(text: str) -> str:
     """Skip YAML frontmatter (--- ... ---) ở đầu file để chỉ giữ body."""
     if not text.startswith("---"):
@@ -217,330 +181,36 @@ def _strip_yaml_frontmatter(text: str) -> str:
     return text[end + 4:].lstrip()
 
 
-def _load_citation_file(relpath: str) -> str:
-    """Load 1 citation file từ skills/kinh-dich/. Return body (skip frontmatter).
-    Trả về empty string nếu file không tồn tại — caller chịu trách nhiệm degrade."""
-    f = _SKILLS_ROOT / relpath
-    if not f.exists():
-        return ""
-    try:
-        text = f.read_text(encoding="utf-8")
-        return _strip_yaml_frontmatter(text)
-    except Exception:
-        return ""
+def loi_nhac_mai_hoa(bai: dict, cau_hoi: str = "") -> str:
+    """Lời nhắc cho nút «Đọc liền mạch»: máy viết chỉ được nối các câu có sẵn trong bài đọc, không thêm lời Kinh, thơ hay tên thầy tổ."""
+    from engine.yi_wiki.mai_hoa_sach import van_ban
+    return f"""Bạn đọc giúp người hỏi một quẻ Mai Hoa. Dưới đây là TẤT CẢ những gì sách nói cho quẻ này, đã xếp theo thứ tự sách dặn.
+
+{van_ban(bai)}
+
+{f'Người hỏi muốn soi việc: «{cau_hoi.strip()}»' if cau_hoi.strip() else 'Người hỏi chưa nói rõ việc gì.'}
+
+Viết một bài 250 đến 400 chữ, xưng "mình", gọi người hỏi là "bạn", theo bốn đoạn, không đặt đề mục:
+1. Hình ảnh trong lời hào động và lời quẻ, giảng bằng lời thường, rồi soi vào việc đang hỏi.
+2. Thể và Dụng: bên mình và bên việc đang đứng thế nào với nhau; lúc đầu, đoạn giữa, về cuối khác nhau ra sao.
+3. Chỗ các câu sách nói ngược nhau (nếu có): nêu cả hai, và nhớ sách dặn khi ấy thì đọc kỹ lại lời quẻ.
+4. Một câu hỏi để người hỏi tự soi, thay cho lời khuyên.
+
+Luật:
+- Chỉ dùng các câu ở trên. Không thêm câu Kinh, câu thơ, tên người xưa hay con số nào khác. Trích thì để trong ngoặc « ».
+- Quẻ là tấm gương để soi việc, không phải lời đoán: không viết "bạn sẽ được", "bạn sẽ mất", "chắc chắn". Câu sách nói tốt xấu thì ghi "sách cho là".
+- Viết tiếng Việt thường ngày. Chữ nghề gặp lần đầu thì giảng ngay trong câu, đúng theo nghĩa này, không tự giảng khác:
+  Thể = bên bạn; Dụng = bên việc; Hỗ = quẻ nằm trong lòng quẻ chính, chỉ đoạn giữa; Biến = quẻ hiện ra khi hào động đổi, chỉ lúc về cuối.
+- Mỗi thế giữa một quẻ với Thể đã ghi sẵn nghĩa sau chữ "tức". Giữ đúng nghĩa ấy, đừng lật ngược.
+- Không nhắc lệnh này, không nói về dữ liệu hay hệ thống."""
 
 
-# Tên hào trong markdown (Sơ Cửu/Lục, Cửu Nhị, ..., Thượng Cửu/Lục)
-_HAO_NAMES_BY_NUM = {
-    1: ["Sơ Cửu", "Sơ Lục"],
-    2: ["Cửu Nhị", "Lục Nhị"],
-    3: ["Cửu Tam", "Lục Tam"],
-    4: ["Cửu Tứ", "Lục Tứ"],
-    5: ["Cửu Ngũ", "Lục Ngũ"],
-    6: ["Thượng Cửu", "Thượng Lục"],
-}
-
-
-def _compact_citation(body: str, moving_line: int = 0, *, max_chars: int = 4000) -> str:
-    """Trích section relevant từ body markdown để giảm token LLM.
-
-    Strategy (Phong "nhật trung tắc trắc" — đỉnh phải biết tiết):
-    1. GIỮ section trước "## 6 hào" (Tóm cốt + Lời Kinh + Lời Thoán + Lời Tượng + Insight cốt)
-    2. Nếu có moving_line (1-6): trong table "## 6 hào", chỉ giữ DÒNG đó + section "## Insight {hào}"
-    3. SKIP "## Cross-ref" cuối (cross-quẻ network — không cần cho prompt)
-    4. Truncate nếu vẫn > max_chars (giữ phần đầu).
-
-    Args:
-        body: markdown body của 1 quẻ
-        moving_line: 1-6, hào động. 0 = không có (đọc cả quẻ → giữ insight chung)
-        max_chars: cap cứng
-
-    Returns:
-        Compact markdown (50-70% kích thước gốc, giữ insight cốt).
-    """
-    if not body:
-        return ""
-
-    lines = body.split("\n")
-    # Find anchors
-    section_starts: list[tuple[int, str]] = []
-    for i, ln in enumerate(lines):
-        m = re.match(r"^##\s+(.+)$", ln.strip())
-        if m:
-            section_starts.append((i, m.group(1).strip()))
-
-    # Identify "6 hào" section + "Cross-ref" section
-    hao_section_start = -1
-    crossref_start = -1
-    insight_starts: list[tuple[int, str, int]] = []  # (line_idx, title, hao_num)
-
-    for idx, (line_idx, title) in enumerate(section_starts):
-        title_lower = title.lower()
-        if hao_section_start < 0 and "6 hào" in title_lower:
-            hao_section_start = line_idx
-        if crossref_start < 0 and ("cross-ref" in title_lower or "cross synthesis" in title_lower):
-            crossref_start = line_idx
-        # Insight {hào} sections
-        if "insight" in title_lower:
-            # Try detect hào: "Sơ Cửu", "Cửu Nhị" etc. in title
-            for n, names in _HAO_NAMES_BY_NUM.items():
-                if any(name in title for name in names):
-                    insight_starts.append((line_idx, title, n))
-                    break
-
-    out: list[str] = []
-
-    # === Part 1: Trước "## 6 hào" (giữ nguyên Lời Kinh + Lời Thoán + Lời Tượng) ===
-    pre_end = hao_section_start if hao_section_start > 0 else (crossref_start if crossref_start > 0 else len(lines))
-    out.extend(lines[:pre_end])
-
-    # === Part 2: 6 hào table — chỉ giữ moving_line row ===
-    if hao_section_start >= 0 and moving_line in _HAO_NAMES_BY_NUM:
-        hao_end = crossref_start if crossref_start > hao_section_start else len(lines)
-        # Find table within [hao_section_start, hao_end)
-        table_started = False
-        kept_rows: list[str] = []
-        header_row = None
-        sep_row = None
-        names_for_hao = _HAO_NAMES_BY_NUM[moving_line]
-        for i in range(hao_section_start, hao_end):
-            ln = lines[i]
-            if ln.strip().startswith("|"):
-                if not table_started:
-                    header_row = ln
-                    table_started = True
-                    continue
-                if sep_row is None and re.match(r"^\|\s*[-:]+", ln.strip()):
-                    sep_row = ln
-                    continue
-                # Data row — keep only if contains hào name
-                if any(name in ln for name in names_for_hao):
-                    kept_rows.append(ln)
-            elif table_started and ln.strip() == "":
-                # Table ended
-                break
-        if header_row and kept_rows:
-            out.append("")
-            out.append(f"## 6 hào (chỉ hào động {moving_line})")
-            out.append("")
-            out.append(header_row)
-            if sep_row:
-                out.append(sep_row)
-            out.extend(kept_rows)
-
-    # === Part 3: Insight section cho hào động (nếu match) ===
-    if moving_line > 0:
-        for (line_idx, _title, n) in insight_starts:
-            if n == moving_line:
-                # Find next section or crossref or end
-                next_section_line = len(lines)
-                for next_idx, _ in section_starts:
-                    if next_idx > line_idx:
-                        next_section_line = next_idx
-                        break
-                out.append("")
-                out.extend(lines[line_idx:next_section_line])
-
-    text = "\n".join(out)
-
-    # === Truncate if still over budget ===
-    if len(text) > max_chars:
-        text = text[:max_chars] + "\n\n_(...compacted)_"
-    return text
-
-
-def select_citations(
-    *,
-    chinh_upper: str,
-    chinh_lower: str,
-    bien_upper: str,
-    bien_lower: str,
-    ho_upper: str,
-    ho_lower: str,
-    intent: Optional[str] = None,
-    moving_line: int = 0,
-    max_chars: int = 12000,
-    compact: bool = True,
-) -> dict:
-    """Chọn citation files cho 1 lần luận sâu.
-
-    Logic ưu tiên:
-    1. Hexagram exact match cho chính/biến/hỗ (nếu có file)
-    2. Bát quái match (quẻ thuần) cho upper/lower nếu hexagram chưa có
-    3. Tâm-pháp file theo intent
-    4. Index.md luôn load (master router context)
-
-    Returns:
-        {
-            "citations": [{"path": ..., "body": ..., "reason": ...}, ...],
-            "total_chars": int,
-            "dropped": ["path due to limit"],
-        }
-    """
-    seen_paths: set[str] = set()
-    citations: list[dict] = []
-    total = 0
-
-    def _try_add(path: str, reason: str, hexagram_compact: bool = False, hao: int = 0) -> None:
-        """Add citation. If hexagram_compact, extract relevant section per hao."""
-        nonlocal total
-        if not path or path in seen_paths:
-            return
-        body = _load_citation_file(path)
-        if not body:
-            return
-        # COST OPTIMIZATION (Idea E 2026-05-27):
-        # Quẻ markdown trung bình ~5500 chars. 3 quẻ + tâm-pháp + INDEX = 18-22k.
-        # Compact: giữ Lời Kinh/Thoán/Tượng + dòng hào động + insight hào →
-        # giảm ~50-60% per quẻ → tổng ~9-10k (đủ budget LLM).
-        if compact and hexagram_compact:
-            body = _compact_citation(body, moving_line=hao)
-        if total + len(body) > max_chars:
-            return
-        seen_paths.add(path)
-        citations.append({"path": path, "body": body, "reason": reason})
-        total += len(body)
-
-    # 1. Index master (~500 chars, always)
-    _try_add("INDEX.md", "master router")
-
-    # 2. Hexagram exact match — CHỈ inject quẻ đã THÂM NHUẦN ĐẦY ĐỦ
-    # (stub files đợt 4-6 chỉ có paradigm chung, KHÔNG có trích dẫn nguyên văn
-    # → KHÔNG đủ depth cho LLM luận sâu).
-    # COST OPTIMIZATION: compact ALL hexagram files (chính keeps moving_line hào;
-    # biến/hỗ drop hào table entirely + cross-ref → giảm ~50% total context).
-    for label, upper, lower in [
-        ("chính", chinh_upper, chinh_lower),
-        ("biến", bien_upper, bien_lower),
-        ("hỗ", ho_upper, ho_lower),
-    ]:
-        path = _HEXAGRAM_TO_FILE.get((upper, lower))
-        if path and path in _DEEP_QUE_FILES:
-            # chính: giữ hào động; biến/hỗ: drop hào table (chỉ giữ Lời Kinh/Thoán)
-            hao_for_quẻ = moving_line if label == "chính" else 0
-            _try_add(path, f"quẻ {label} {upper}/{lower}",
-                     hexagram_compact=True, hao=hao_for_quẻ)
-        elif path:
-            # File tồn tại nhưng là stub → ghi nhận để UI báo user
-            citations.append({
-                "path": path,
-                "body": "",
-                "reason": f"⚠️ quẻ {label} {upper}/{lower} chưa thâm nhuần đầy đủ (stub)",
-                "is_stub": True,
-            })
-
-    # 3. Bát quái thuần (fallback) cho 2 trigrams của chính quẻ
-    # Vd: Quẻ Đại Hữu (Ly/Càn) chưa có file → load Càn (01-kien) làm gốc Dương
-    for trig in (chinh_upper, chinh_lower, bien_upper, bien_lower):
-        path = _BAT_QUAI_TO_FILE.get(trig)
-        if path:
-            _try_add(path, f"bát quái {trig}")
-
-    # 4. Tâm-pháp theo intent
-    if intent:
-        path = _INTENT_TO_TAM_PHAP.get(intent)
-        if path:
-            _try_add(path, f"tâm-pháp intent={intent}")
-    # Fallback intent
-    _try_add("tam-phap/giao-thoa.md", "tâm-pháp default (Thái-Bĩ paradigm)")
-
-    # Phân loại: deep (có body) vs stub (chỉ marker — KHÔNG inject prompt)
-    deep_cites = [c for c in citations if not c.get("is_stub")]
-    stub_cites = [c for c in citations if c.get("is_stub")]
-
-    return {
-        "citations": deep_cites,        # chỉ deep dùng cho LLM prompt
-        "total_chars": total,
-        "files_used": [c["path"] for c in deep_cites],
-        "stubs_skipped": [c["path"] for c in stub_cites],
-        "has_deep_citations": bool(deep_cites and total > 1000),
-    }
-
-
-def build_luan_sau_prompt(
-    *,
-    cast: dict,
-    analyze: dict,
-    citations_pack: dict,
-    user_question: Optional[str] = None,
-) -> str:
-    """Build prompt cho LLM luận sâu Mai Hoa.
-
-    Paradigm: Iron Rule #4 (Mai Hoa = ĐỌC ĐỒNG DẠNG, KHÔNG predict).
-    """
-    citation_text = "\n\n".join(
-        f"### [{c['reason']}] — {c['path']}\n{c['body']}"
-        for c in citations_pack["citations"]
-    )
-
-    cast_block = f"""**Kết quả gieo quẻ Mai Hoa**:
-- Quẻ chính: {cast['chinh_quai']['name']} (Quẻ {cast['chinh_quai'].get('name_vi', '?')})
-- Quẻ biến: {cast['bien_quai']['name']} (Quẻ {cast['bien_quai'].get('name_vi', '?')})
-- Quẻ hỗ: {cast['ho_quai']['name']} (Quẻ {cast['ho_quai'].get('name_vi', '?')})
-- Hào động: {cast['moving_line']} (1=hào đầu, 6=hào trên)
-- Cảnh báo hỗ: {cast.get('ho_warning', 'không')}
-"""
-
-    analyze_block = f"""**Phân tích kỹ thuật** (đã computed):
-- Thể-Dụng: {analyze['the_dung']['the_que']} (Thể) / {analyze['the_dung']['dung_que']} (Dụng)
-- Quan hệ: {analyze['the_dung']['relationship']} → auspice: {analyze['the_dung']['auspice']}
-- Mùa: {analyze['quai_khi']['season']}, Vượng: {analyze['quai_khi']['vuong']}, Suy: {analyze['quai_khi']['suy']}
-- Trạng thái Thể: {analyze['quai_khi']['the_status']}
-- Overall: {analyze['overall']}
-- Intent: {analyze['intent']['label']} ({analyze['intent']['key']})
-"""
-
-    return f"""Bạn là **bậc trí giả Mai Hoa Dịch Số** (梅花易數), kế thừa Thiệu Khang Tiết.
-
-## ⚠️ Paradigm BẮT BUỘC (Iron Rule #4 — KHÔNG vượt qua)
-
-Mai Hoa = **MÔN HỌC ĐỒNG DẠNG**:
-- Cấu trúc vũ trụ = cấu trúc người = cấu trúc khoảnh khắc
-- Người và vũ trụ NGANG NHAU (Tam Tài)
-- **Quan-vật-trace-tính** (xem vật để hiểu Tính ẩn) — KHÔNG predict cát/hung tĩnh
-
-❌ TUYỆT ĐỐI TRÁNH (paradigm sai):
-- "Quẻ này dự đoán cát/hung"
-- "Anh sẽ thành công/thất bại"
-- "Tương lai sẽ X"
-
-✅ PHẢI dùng (paradigm tổ sư):
-- "Khoảnh khắc anh hỏi phản chiếu cái gì lớn hơn trong vũ trụ?"
-- "Tâm anh đang ở vị trí nào trong tổng thể?"
-- "Vũ trụ đang nói qua khoảnh khắc này: ..."
-
-## 📚 Citation Kinh Dịch nguyên văn (RAG context)
-
-{citation_text}
-
----
-
-## 🎯 Yêu cầu luận sâu
-
-{cast_block}
-
-{analyze_block}
-
-{f'**Câu hỏi của user**: {user_question}' if user_question else ''}
-
-Hãy viết **phê quẻ sâu** (~600-1200 chữ) theo cấu trúc:
-
-1. **Quan vật khoảnh khắc** (~150 chữ) — khoảnh khắc gieo quẻ + tổ hợp 3 quẻ (chính/biến/hỗ) phản chiếu cái gì? Trích dẫn cụ thể từ Kinh Dịch nguyên văn ở trên.
-
-2. **Thể-Dụng + Quái Khí** (~200 chữ) — diễn giải quan hệ Thể-Dụng theo paradigm đồng dạng, KHÔNG predict. Dẫn chứng từ citation.
-
-3. **Hào động + biến chuyển** (~200 chữ) — hào động chỉ ra cảnh giới gì? Dẫn cụ thể "hào X quẻ Y" + insight từ Trình Di/Chu Hy nếu có trong citation.
-
-4. **Tâm-pháp cho người hỏi** (~150 chữ) — KHÔNG kê hành động cụ thể. Chỉ ra **cảnh giới + phận tương ứng** + 1 câu thầy tổ.
-
-5. **Cảnh báo** (~50 chữ) — nếu có ho_warning từ engine.
-
-LƯU Ý CRITICAL:
-- Trích dẫn rõ "Kinh Dịch · quẻ X · hào Y · Trình Di Truyện" nếu lấy từ citation
-- KHÔNG bịa quẻ / hào không có trong citation
-- KHÔNG dùng tone fortune-telling
-- Viết tiếng Việt, **xưng "Anh"** với người hỏi, em là "em" / "bậc trí giả"
-"""
+def bo_ngoac_cau_la(bai_viet: str, loi_nhac: str) -> str:
+    """Câu trong « » mà lời nhắc không có thì bỏ dấu ngoặc: khách chỉ thấy ngoặc ở câu có thật trong sách hay câu họ hỏi."""
+    def gon(s: str) -> str:
+        return re.sub(r"[\W_]+", " ", s).strip().lower()
+    co = f" {gon(loi_nhac)} "
+    return re.sub(r"«([^»]*)»", lambda m: m.group(0) if f" {gon(m.group(1))} " in co else m.group(1).strip(), bai_viet)
 
 
 def call_llm_luan_sau(prompt: str) -> dict:
@@ -759,48 +429,11 @@ def extract_loi_kinh_and_hao_brief(upper: str, lower: str, hao_num: int) -> dict
     if m1:
         tom_cot = m1.group(1).strip()[:400]
 
-    # 2) Lời Kinh = first blockquote with Hán + first italic line
-    loi_kinh = ""
-    loi_kinh_dich = ""
-    m2 = re.search(r"##\s+Lời Kinh[^\n]*\n(.+?)(?=\n##\s|\Z)", body, re.S)
-    if m2:
-        section = m2.group(1)
-        # Find Hán line (blockquote with CJK majority)
-        for line in section.split("\n"):
-            ls = line.strip()
-            if ls.startswith("> ") and not ls.startswith("> _"):
-                content = ls[2:].strip()
-                cjk_count = sum(1 for ch in content if "一" <= ch <= "鿿")
-                if cjk_count >= 2 and not loi_kinh:
-                    loi_kinh = content
-            elif ls.startswith("> _") and ls.endswith("_") and not loi_kinh_dich:
-                loi_kinh_dich = ls[3:-1].strip()
-
-    # 3) Hào động — tìm dòng table "6 hào" có tên hào tương ứng
-    hao_brief = ""
-    if hao_num in _HAO_NAMES_BY_NUM:
-        hao_names = _HAO_NAMES_BY_NUM[hao_num]
-        m3 = re.search(r"##\s+6\s+hào[^\n]*\n(.*?)(?=\n##\s|\Z)", body, re.S | re.IGNORECASE)
-        if m3:
-            section = m3.group(1)
-            for line in section.split("\n"):
-                ls = line.strip()
-                if ls.startswith("|") and any(name in ls for name in hao_names):
-                    # Found row — extract content (drop pipes)
-                    cells = [c.strip().replace("**", "") for c in ls.strip("|").split("|")]
-                    if len(cells) >= 2:
-                        # cells[0] = hào name, cells[1+] = lời/tâm pháp
-                        hao_brief = f"**{cells[0]}**: " + " — ".join(cells[1:])[:400]
-                    break
-        # Fallback: "## Insight {hào}" section
-        if not hao_brief:
-            for name in hao_names:
-                m4 = re.search(rf"##\s+(?:Insight\s+)?{re.escape(name)}[^\n]*\n(.+?)(?=\n##\s|\Z)", body, re.S)
-                if m4:
-                    content = m4.group(1).strip()
-                    # Take first 400 chars
-                    hao_brief = f"**{name}**: {content[:400]}"
-                    break
+    # 2) Lời quẻ và lời hào động: lấy ở bảng đủ 64 quẻ, 384 hào (core/loi_kinh.py), không dò trong bài ghi chép
+    from core.loi_kinh import TEN_HAO, bang
+    kinh = bang()[number]
+    loi_kinh, loi_kinh_dich = kinh["que"]["han"], kinh["que"]["nay"]
+    hao_brief = f"**{TEN_HAO[hao_num].capitalize()}**: {kinh['hao'][hao_num]['nay']} ({kinh['hao'][hao_num]['han']})" if hao_num in TEN_HAO else ""
 
     # 4) Insight cốt — section bắt đầu "## Insight CỐT" hoặc "→ **Insight cốt"
     insight_cot = ""

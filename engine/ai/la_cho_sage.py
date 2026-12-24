@@ -13,6 +13,7 @@ import re
 from functools import lru_cache
 
 from core.doi_gio import gio_chuan
+from core.loi_kinh import bang as bang_kinh
 
 logger = logging.getLogger(__name__)
 
@@ -176,37 +177,18 @@ def _chieu_dom(chart: dict, cau_hoi: str) -> str:
     return cdk_noi_tam.nguon(c)
 
 
-_DICH_NGHIA = re.compile(r"Dịch nghĩa\s*\.?\s*[-–—]\s*(.+?)\s*(?=G[IL].?[IÀẢ]+I NGHĨA|https?:|$)", re.S)
-
-
-@lru_cache(maxsize=1)
-def _loi_kinh() -> dict[int, tuple[str, dict[str, str]]]:
-    """{số quẻ: (lời quẻ, {hào: lời hào})}, bản dịch nghĩa của Ngô Tất Tố."""
-    from core.hexagram_texts import _load_seed
-
-    def rut(t: str) -> str:
-        m = _DICH_NGHIA.search(t or "")
-        v = re.sub(r"\[\d+\]", "", m.group(1)).strip() if m else ""
-        return v if 0 < len(v) <= 260 else ""       # dài hơn là lẫn lời giải của Trình Di
-    return {r["king_wen_index"]: (rut(r["judgement_text"]), {h: rut(t) for h, t in (r["line_texts"] or {}).items()}) for r in _load_seed().get("records", [])}
-
-
 def _ha_lac(chart: dict, cau_hoi: str) -> str:
     h = chart.get("ha_lac")
     if not (isinstance(h, dict) and h.get("tien_thien_quai") and h.get("hau_thien_quai")):
         return ""
-    dong, co_loi = [], 0
+    dong = []
     for k, ten in (("tien_thien_quai", "Quẻ Tiên thiên (phần trời cho, đi trước)"), ("hau_thien_quai", "Quẻ Hậu thiên (cách vận hành, đi sau)")):
         q = h[k]
-        que, hao = _loi_kinh().get(q["king_wen_index"], ("", {}))
-        nd = str(q.get("nguyen_duong_line"))
-        co_loi += bool(que or hao.get(nd))
+        kinh, nd = bang_kinh()[q["king_wen_index"]], int(q.get("nguyen_duong_line") or 0)
         dong.append(f"{ten}: quẻ {q['name_vi']} ({q['upper_trigram']} trên, {q['lower_trigram']} dưới).")
-        dong += [f"  > Lời quẻ (Kinh Dịch, bản Ngô Tất Tố): {que}"] if que else []
+        dong.append(f"  > Lời quẻ (Kinh Dịch): {kinh['que']['nay']}")
         dong.append(f"  Hào chủ (nguyên đường): hào {nd}.")
-        dong += [f"  > Lời hào (Kinh Dịch, bản Ngô Tất Tố): {hao[nd]}"] if hao.get(nd) else []
-    if co_loi < 2:                                 # không có lời Kinh thì sage chỉ còn cách tự đặt
-        return ""
+        dong.append(f"  > Lời hào (Kinh Dịch): {kinh['hao'][nd]['nay']}")
     if "nam_sinh" in h:                        # Hà Lạc đếm năm sinh là tuổi 1 («Tám chữ Hà Lạc», tr. 40, 43)
         from engine.ha_lac.cast import tuoi_ha_lac
         tuoi = tuoi_ha_lac(h)
@@ -215,13 +197,31 @@ def _ha_lac(chart: dict, cau_hoi: str) -> str:
     chang = next((x for x in h.get("decade_trajectory") or [] if isinstance(tuoi, int) and x["age_start"] <= tuoi <= x["age_end"]), None)
     if chang:
         q = h["tien_thien_quai" if chang["hexagram"] == "tien" else "hau_thien_quai"]
-        loi = _loi_kinh()[q["king_wen_index"]][1].get(str(chang["line_position"]), "")
-        dong.append(f"Chặng đang đi: tuổi {chang['age_start']}–{chang['age_end']}, hào {chang['line_position']} của quẻ {q['name_vi']}." + (f"\n  > Lời hào: {loi}" if loi else ""))
+        loi = bang_kinh()[q["king_wen_index"]]["hao"][int(chang["line_position"])]["nay"]
+        dong.append(f"Chặng đang đi: tuổi {chang['age_start']}–{chang['age_end']}, hào {chang['line_position']} của quẻ {q['name_vi']}.\n  > Lời hào: {loi}")
     return "\n".join(dong)
 
 
-_DUNG = {"tu_vi": _tu_vi, "bat_tu": _bat_tu, "chieu_dom": _chieu_dom, "ha_lac": _ha_lac}
-CAC_MON = tuple(_DUNG)          # các môn đọc được chỉ từ giờ sinh
+def _mai_hoa(chart: dict, cau_hoi: str) -> str:
+    """Quẻ gieo cho đúng câu hỏi này (hermes_service đặt vào khi khách chọn môn Mai Hoa). Không có quẻ thì không có gì để đọc."""
+    q = chart.get("mai_hoa")
+    if not q:
+        return ""
+    from engine.yi_wiki.mai_hoa_sach import van_ban
+    return f"Quẻ gieo theo lúc hỏi: {q['luc'].replace('T', ' ')} giờ Việt Nam.\n{van_ban(q['bai'])}"
+
+
+_DUNG = {"tu_vi": _tu_vi, "bat_tu": _bat_tu, "chieu_dom": _chieu_dom, "ha_lac": _ha_lac, "mai_hoa": _mai_hoa}
+CAC_MON = tuple(_DUNG)          # Mai Hoa chỉ vào khi khách chọn: hội đồng gieo một quẻ cho câu hỏi ấy (ADR-0044)
+VIEC_THEO_CUNG = {"Phu Thê": "hon_nhan", "Tài Bạch": "cau_tai", "Quan Lộc": "cau_danh", "Tật Ách": "benh_tat", "Nô Bộc": "nhan_su", "Điền Trạch": "oc_xa", "Thiên Di": "xuat_hanh"}
+
+
+def gieo_cho_cau_hoi(cau_hoi: str, luc: str) -> dict:
+    """Một câu hỏi, một quẻ: gieo theo giờ đồng hồ lúc khách gửi, đọc theo loại việc mà câu hỏi nhắc tới."""
+    from engine.yi_wiki.cast import gieo_luc
+    from engine.yi_wiki.mai_hoa_sach import doc_que
+    viec = VIEC_THEO_CUNG.get(cung_hoi(cau_hoi)[0], "general")
+    return {"luc": luc, "bai": doc_que(gieo_luc(luc), viec=viec)}
 
 
 def cho_sage(agent_id: str, chart: dict, cau_hoi: str = "") -> str:

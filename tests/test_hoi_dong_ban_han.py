@@ -88,7 +88,8 @@ def test_hoi_dong_nhan_ban_chu_han_o_dong_dau(kho, monkeypatch):
     assert not any("cư chi hung" in d or "tắc trở" in d for d in dong), "đủ sách khác thì không lấy bản phiên âm"
     # Thầy của môn khác không bị chèn câu Tử Vi
     monkeypatch.setattr(kho[1], "tim_ban_han", lambda *a, **k: pytest.fail("chỉ dùng cho thầy Tử Vi"))
-    X.build_expert_context(CAU, "hoang_cuc", limit=3)
+    assert X.build_expert_context(CAU, "hoang_cuc", limit=3) == ""
+    assert X.build_expert_context(CAU, "mai_hoa", limit=3) == "", "môn không có kệ sách riêng thì không mượn câu Tử Vi"
 
 
 def test_lan_canh_theo_khai_niem_khong_nham_so(kho):

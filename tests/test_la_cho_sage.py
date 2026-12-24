@@ -5,20 +5,14 @@ Trước 23/12/2026 dữ liệu bị cắt ở 6.000 ký tự mà riêng bốn t
 """
 import pytest
 
+from core.loi_kinh import bang
 from engine.ai import agents, council, la_cho_sage as S
 from engine.ai.providers import LLMResponse
-from engine.hermes_service import _build_chart_data, _chon_mon
+from engine.hermes_service import _build_chart_data, _chon_mon, _real_consult
 
 NGUOI = [("1990-03-14T08:30:00", "nam"), ("1975-11-02T21:10:00", "nữ"), ("2001-07-19T03:40:00", "nam")]
 CHINH = ("Tử Vi", "Thiên Cơ", "Thái Dương", "Vũ Khúc", "Thiên Đồng", "Liêm Trinh", "Thiên Phủ", "Thái Âm", "Tham Lang", "Cự Môn", "Thiên Tướng",
          "Thiên Lương", "Thất Sát", "Phá Quân")
-
-
-@pytest.fixture(autouse=True)
-def loi_kinh_gia(monkeypatch):
-    """Bản Kinh Dịch của Ngô Tất Tố nằm ở ổ dữ liệu máy chủ, không nằm trong git."""
-    bang = {i: (f"Lời quẻ số {i}.", {str(h): f"Lời hào {h} quẻ {i}." for h in range(1, 7)}) for i in range(1, 65)}
-    monkeypatch.setattr(S, "_loi_kinh", lambda: bang)
 
 
 @pytest.fixture(scope="module")
@@ -67,18 +61,27 @@ def test_bat_tu_dung_bon_tru(la):
     assert "Người hỏi là nữ." in nu and "(Nam)" not in nu
 
 
-def test_ha_lac_dan_loi_kinh_that_khong_co_thi_im(monkeypatch, la):
+def test_ha_lac_dan_loi_kinh_that(la):
     b = S.cho_sage("ha_lac", la[0])
     # Lá này có quẻ Tiên thiên Thuần Càn, nam, giờ Thìn: nguyên đường hào 2 (bảng 13 a, «Tám chữ Hà Lạc» tr. 35),
     # nên quẻ Hậu thiên là Đại Hữu, nguyên đường hào 5 (tr. 36).
-    assert "quẻ Đại Hữu" in b and "Lời quẻ số 14." in b and "Lời hào 5 quẻ 14." in b and "TODO" not in b
-    monkeypatch.setattr(S, "_loi_kinh", lambda: {})
-    assert S.cho_sage("ha_lac", la[0]) == ""
+    kinh = bang()
+    assert "quẻ Đại Hữu" in b and kinh[14]["que"]["nay"] in b and kinh[14]["hao"][5]["nay"] in b and kinh[1]["hao"][2]["nay"] in b and "TODO" not in b
 
 
-def test_rut_loi_kinh_bo_loi_giai_cua_nguoi_sau():
-    dai = "LỜI KINH 同人 Dịch âm. - Đồng nhân. Dịch nghĩa. - Cùng người ở đồng, hanh thông. GIẢI NGHĨA Truyện của Trình Di. - Đồng là nơi rộng"
-    assert S._DICH_NGHIA.search(dai).group(1) == "Cùng người ở đồng, hanh thông."
+def test_mai_hoa_gieo_mot_que_cho_cau_hoi_khi_khach_chon(monkeypatch, la):
+    gui = {}
+    monkeypatch.setattr(council, "consult_council", lambda **k: gui.update(k) or {"final_synthesis": "x", "agents_consulted": k["explicit_agents"]})
+    nguoi = {"birth_datetime_local": NGUOI[0][0], "gender": "nam", "timezone": "Asia/Ho_Chi_Minh"}
+    ra = []
+    for cau_hoi, luc in (("Chuyện tiền của tôi?", "2026-12-24T14:02"), ("Vợ chồng tôi hay cãi nhau", "2026-12-24T14:02"), ("Chuyện tiền của tôi?", "2026-12-25T08:00")):
+        _real_consult(cau_hoi, nguoi, 1, explicit_agents=["mai_hoa"], luc_hoi=luc)
+        assert gui["explicit_agents"] == ["mai_hoa"]
+        ra.append(S.cho_sage("mai_hoa", gui["chart_data"], cau_hoi))
+    assert "2026-12-24 14:02" in ra[0] and "«Tiền bạc»" in ra[0] and "«Cưới hỏi»" in ra[1] and len(set(ra)) == 3
+    assert "Kéo nhau vào cuộc vui." in ra[0] and "Quẻ chính: Đoài (số 58), hào trên cùng động" in ra[0]
+    _real_consult("Chuyện tiền của tôi?", nguoi, 1)                   # không chọn thì không gieo
+    assert "mai_hoa" not in gui["chart_data"] and "mai_hoa" not in gui["explicit_agents"]
 
 
 def test_mon_gieo_que_khong_duoc_moi_khi_chua_gieo(la):
@@ -112,7 +115,7 @@ def test_danh_sach_sage_chi_gom_mon_doc_duoc(monkeypatch):
     from api import auth, main
     monkeypatch.setattr(auth, "require_user", lambda r: {"user_id": 1})
     monkeypatch.setattr("engine.admin_hermes.is_sage_enabled", lambda t: t != "ha_lac")
-    assert [s["tag"] for s in main.hermes_sages(None)["sages"]] == ["tu_vi", "bat_tu", "chieu_dom"]
+    assert [s["tag"] for s in main.hermes_sages(None)["sages"]] == ["tu_vi", "bat_tu", "chieu_dom", "mai_hoa"]
 
 
 def test_loi_chat_van_khong_doi_doan_truoc(monkeypatch):
