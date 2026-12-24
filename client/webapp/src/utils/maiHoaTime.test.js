@@ -8,7 +8,7 @@ import {
   computeMaiHoaState,
   hourBranchNumber,
   safeMod,
-  yearBranchNumber,
+  noonOfMaiHoaDay,
   zonedDateParts,
 } from "./maiHoaTime.js";
 
@@ -46,22 +46,6 @@ describe("TRIGRAM_BY_NUMBER + TRIGRAM_BITS", () => {
   });
 });
 
-describe("yearBranchNumber", () => {
-  it("returns 1 (Tý) for 1984 (Giáp Tý anchor)", () => {
-    expect(yearBranchNumber(1984)).toBe(1);
-  });
-  it("returns 5 (Thìn) for 2024 (Giáp Thìn)", () => {
-    expect(yearBranchNumber(2024)).toBe(5);
-  });
-  it("returns 7 (Ngọ) for 2026 (Bính Ngọ)", () => {
-    expect(yearBranchNumber(2026)).toBe(7);
-  });
-  it("handles years before 1984 with proper modulo wrapping", () => {
-    expect(yearBranchNumber(1983)).toBe(12);
-    expect(yearBranchNumber(1972)).toBe(1);
-  });
-});
-
 describe("hourBranchNumber", () => {
   it("Tý hour spans 23-00:59 → branch 1", () => {
     expect(hourBranchNumber(23)).toBe(1);
@@ -92,28 +76,39 @@ describe("zonedDateParts", () => {
   });
 });
 
+const AM = { year_chi: "Ngọ", month: 3, day: 25 };   // 11/5/2026 dương lịch
+
 describe("computeMaiHoaState", () => {
   it("computes upper/lower/moving using Niên-Nguyệt-Nhật-Thời formula", () => {
-    // 2026-05-11 10:00 Hanoi: yearNum=Ngọ=7, month=5, day=11, hour=10→Tỵ=6
+    // 2026-05-11 10:00 Hà Nội = 25 tháng 3 năm Bính Ngọ: năm 7, tháng 3, ngày 25, giờ Tỵ 6
     const dt = new Date("2026-05-11T03:00:00Z");
-    const state = computeMaiHoaState(dt, "Asia/Ho_Chi_Minh");
+    const state = computeMaiHoaState(dt, "Asia/Ho_Chi_Minh", AM);
     expect(state.yearNum).toBe(7);
-    expect(state.monthNum).toBe(5);
-    expect(state.dayNum).toBe(11);
+    expect(state.monthNum).toBe(3);
+    expect(state.dayNum).toBe(25);
     expect(state.hourNum).toBe(6);
-    // upper = (7 + 5 + 11) % 8 = 23 % 8 = 7 → Cấn
-    expect(state.upper).toBe(7);
-    expect(state.upperTrigram).toBe("Cấn");
-    // lower = (7+5+11+6) % 8 = 29 % 8 = 5 → Tốn
-    expect(state.lower).toBe(5);
-    expect(state.lowerTrigram).toBe("Tốn");
-    // moving = 29 % 6 = 5
+    // upper = (7 + 3 + 25) % 8 = 35 % 8 = 3 → Ly
+    expect(state.upper).toBe(3);
+    expect(state.upperTrigram).toBe("Ly");
+    // lower = 41 % 8 = 1 → Càn
+    expect(state.lower).toBe(1);
+    expect(state.lowerTrigram).toBe("Càn");
+    // moving = 41 % 6 = 5
     expect(state.moving).toBe(5);
+  });
+
+  it.each([
+    ["2026-12-24T09:00:00+07:00", "2026-12-24T12:00"],
+    ["2027-02-05T22:59:00+07:00", "2027-02-05T12:00"],
+    ["2027-02-05T23:00:00+07:00", "2027-02-06T12:00"],   // giờ Tý đã là ngày sau
+    ["2027-02-06T00:30:00+07:00", "2027-02-06T12:00"],
+  ])("lúc %s thì hỏi ngày âm lịch của %s", (luc, ngay) => {
+    expect(noonOfMaiHoaDay(new Date(luc), "Asia/Ho_Chi_Minh")).toBe(ngay);
   });
 
   it("never returns trigram 0", () => {
     const dt = new Date("2024-01-01T00:00:00Z");
-    const state = computeMaiHoaState(dt, "UTC");
+    const state = computeMaiHoaState(dt, "UTC", AM);
     expect(state.upper).toBeGreaterThanOrEqual(1);
     expect(state.upper).toBeLessThanOrEqual(8);
     expect(state.lower).toBeGreaterThanOrEqual(1);
@@ -124,7 +119,7 @@ describe("computeMaiHoaState", () => {
 
   it("hour branch label reflects hourNum index", () => {
     const dt = new Date("2026-05-11T03:00:00Z");
-    const state = computeMaiHoaState(dt, "Asia/Ho_Chi_Minh");
+    const state = computeMaiHoaState(dt, "Asia/Ho_Chi_Minh", AM);
     expect(state.hourBranch).toBe(EARTHLY_BRANCHES[state.hourNum - 1]);
   });
 });
@@ -133,7 +128,8 @@ describe("buildFormulaText", () => {
   it("includes the three formula lines", () => {
     const state = computeMaiHoaState(
       new Date("2026-05-11T03:00:00Z"),
-      "Asia/Ho_Chi_Minh"
+      "Asia/Ho_Chi_Minh",
+      AM
     );
     const text = buildFormulaText(state);
     expect(text.upper).toMatch(/mod 8 = \d+/);

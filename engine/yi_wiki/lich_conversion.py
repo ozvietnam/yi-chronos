@@ -65,7 +65,9 @@ def solar_to_lunar(s: SolarDateTime) -> LunarDateTime:
         dt = dt + datetime.timedelta(days=1)
 
     day_obj = sxtwl.fromSolar(dt.year, dt.month, dt.day)
-    year_gz = day_obj.getYearGZ()
+    # Năm đổi ở mùng Một Tết như tháng và ngày âm lịch. `getYearGZ()` đổi ở Lập Xuân nên từng ghép tháng Chạp
+    # của năm cũ với chi của năm mới (ADR-0009 với Tử Vi, ADR-0042 với Mai Hoa).
+    nam = day_obj.getLunarYear()
     # Chi giờ: 23-1 → Tý(0), 1-3 → Sửu(1), ..., 21-23 → Hợi(11)
     hour_chi_idx = ((s.hour + 1) // 2) % 12
 
@@ -74,9 +76,9 @@ def solar_to_lunar(s: SolarDateTime) -> LunarDateTime:
         lunar_month=day_obj.getLunarMonth(),
         lunar_day=day_obj.getLunarDay(),
         is_leap_month=day_obj.isLunarLeap(),
-        year_can=TG_NAMES[year_gz.tg],
-        year_chi=DZ_NAMES[year_gz.dz],
-        year_can_chi=f"{TG_NAMES[year_gz.tg]} {DZ_NAMES[year_gz.dz]}",
+        year_can=TG_NAMES[(nam - 4) % 10],
+        year_chi=DZ_NAMES[(nam - 4) % 12],
+        year_can_chi=f"{TG_NAMES[(nam - 4) % 10]} {DZ_NAMES[(nam - 4) % 12]}",
         hour_chi=DZ_NAMES[hour_chi_idx],
         solar_year=s.year,
         solar_month=s.month,

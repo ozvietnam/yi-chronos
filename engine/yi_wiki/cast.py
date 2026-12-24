@@ -8,6 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Optional
+from zoneinfo import ZoneInfo
 
 
 # Bảng số quẻ Tiên Thiên (Phục Hy)
@@ -110,8 +111,7 @@ class CastResult:
     bien_quai: Hexagram           # quẻ biến
     ho_quai: Hexagram             # quẻ hỗ
     formula_trace: list[str] = field(default_factory=list)
-    # ⭐ Cải tiến (Thầy Quyển 3 tr.82): khi Chính là Thuần Càn/Khôn,
-    # hỗ quẻ trùng chính nó → dùng biến quẻ làm gốc tính hỗ thay
+    # Càn, Khôn thuần không có quẻ hỗ riêng → lấy hỗ của quẻ biến
     ho_used_bien: bool = False
     ho_warning: str = ""
 
@@ -149,6 +149,16 @@ def _build_ho_quai(chinh: Hexagram) -> Hexagram:
         upper_num=next(k for k, v in QUE_NUMBER_TO_NAME.items() if v[0] == upper),
         lower_num=next(k for k, v in QUE_NUMBER_TO_NAME.items() if v[0] == lower),
     )
+
+
+def ho_quai_cua(chinh: Hexagram, bien: Hexagram) -> tuple[Hexagram, bool]:
+    """Quẻ hỗ, và có phải lấy từ quẻ biến không.
+
+    乾坤无互,互其变卦 («Đồ giải Mai Hoa Dịch Số» tr. 283): Càn, Khôn không có quẻ hỗ, thì lấy hỗ của quẻ biến. Hào 1 hoặc
+    hào 6 động thì hỗ của quẻ biến vẫn là Càn (Khôn); sách không dạy đổi thêm nên để nguyên.
+    """
+    ho = _build_ho_quai(chinh)
+    return (_build_ho_quai(bien), True) if ho.name == chinh.name else (ho, False)
 
 
 def cast_by_time(
@@ -202,40 +212,11 @@ def cast_by_time(
         upper_num=upper_num, lower_num=lower_num,
     )
     bien = _build_bien_quai(chinh, moving)
-    ho = _build_ho_quai(chinh)
-
-    # ⭐ Thầy Quyển 3 tr.82: "Hỗ quẻ của Càn/Khôn trùng chính nó → dùng biến quẻ
-    # để lấy hỗ quẻ thay thế."
-    ho_used_bien = False
+    ho, ho_used_bien = ho_quai_cua(chinh, bien)
     ho_warning = ""
-    ho_same_as_chinh = (ho.upper_que == chinh.upper_que and ho.lower_que == chinh.lower_que)
-    if ho_same_as_chinh:
-        # Hỗ trùng Chính → đây là Thuần Càn/Khôn (hoặc gần thuần) case
-        ho_alt = _build_ho_quai(bien)
-        ho_alt_same_as_chinh = (
-            ho_alt.upper_que == chinh.upper_que and ho_alt.lower_que == chinh.lower_que
-        )
-        if not ho_alt_same_as_chinh:
-            # ho_alt khác chính → dùng ho_alt thay
-            ho = ho_alt
-            ho_used_bien = True
-            ho_warning = (
-                f"⭐ Hỗ quẻ {chinh.name} trùng chính nó (Thuần {chinh.upper_que}). "
-                f"Theo Thầy Q3 tr.82, lấy hỗ từ Biến quẻ thay → {ho.name}"
-            )
-            trace.append(ho_warning)
-        else:
-            # ho_alt cũng trùng chính → trường hợp "khoá Thuần Càn/Khôn"
-            # Thầy Q3 tr.82 không xử lý case này. Em fall-back: dùng BIẾN làm
-            # reference cho "hỗ" trong phân tích (biến = chỉ động lực duy nhất)
-            ho = bien
-            ho_used_bien = True
-            ho_warning = (
-                f"⚠️⚠️ Cả Hỗ gốc và Hỗ-từ-Biến đều trùng Chính ({chinh.name}). "
-                f"Quẻ này thuộc Thuần Càn/Khôn khoá kín — KHÔNG có 'giữa kỳ' khắc ứng. "
-                f"Em DÙNG BIẾN QUẺ ({bien.name}) thay HỖ để có động lực biến hoá phân tích."
-            )
-            trace.append(ho_warning)
+    if ho_used_bien:
+        ho_warning = f"Quẻ {chinh.upper_que} thuần không có quẻ hỗ riêng, sách dạy lấy hỗ của quẻ biến: {ho.name}."
+        trace.append(ho_warning)
 
     return CastResult(
         timestamp=timestamp or int(datetime.now().timestamp()),
@@ -248,6 +229,21 @@ def cast_by_time(
         ho_used_bien=ho_used_bien,
         ho_warning=ho_warning,
     )
+
+
+def gieo_luc(luc: Optional[str] = None) -> CastResult:
+    """Gieo theo giờ đồng hồ (dương lịch) "YYYY-MM-DDTHH:MM"; bỏ trống thì lấy lúc này ở Việt Nam.
+
+    Sách dặn năm, tháng, ngày đều theo âm lịch («Đồ giải Mai Hoa Dịch Số» tr. 85: 年、月、日都要以农历为准), nên việc
+    đổi lịch làm ở đây, không để người hỏi tự đổi. Từ 23 giờ là giờ Tý của ngày sau.
+    """
+    from engine.yi_wiki.lich_conversion import parse_solar_string, solar_to_lunar
+
+    luc = luc or datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).strftime("%Y-%m-%dT%H:%M")
+    am = solar_to_lunar(parse_solar_string(luc))
+    r = cast_by_time(am.year_chi, am.lunar_month, am.lunar_day, am.hour_chi)
+    r.inputs.update(luc=luc, nam_am_lich=am.year_can_chi, thang_nhuan=am.is_leap_month)
+    return r
 
 
 def demo():
