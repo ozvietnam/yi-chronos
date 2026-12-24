@@ -119,15 +119,6 @@ def test_almanac_truc_in_valid_set() -> None:
     assert state.almanac.truc_of_day in valid_truc
 
 
-def test_almanac_fortune_labels() -> None:
-    valid = {"Cát", "Bình", "Hung"}
-    state = calculate_chronos_state("2026-05-10T12:00:00", "Asia/Ho_Chi_Minh")
-    assert state.almanac.annual_fortune in valid
-    assert state.almanac.monthly_fortune in valid
-    assert state.almanac.daily_fortune in valid
-    assert state.almanac.hourly_fortune in valid
-
-
 def test_moon_phase_illumination_in_range() -> None:
     state = calculate_chronos_state("2026-05-10T12:00:00", "Asia/Ho_Chi_Minh")
     assert 0 <= state.moon_phase.illumination <= 1

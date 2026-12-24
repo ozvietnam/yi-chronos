@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel
@@ -39,7 +40,6 @@ SOLAR_TERMS = (
 )
 WEEKDAY_VI = ("Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật")
 TRUC_SEQUENCE = ("Kiến", "Trừ", "Mãn", "Bình", "Định", "Chấp", "Phá", "Nguy", "Thành", "Thu", "Khai", "Bế")
-FORTUNE_LABELS = ("Cát", "Bình", "Hung")
 
 
 class GanZhi(BaseModel):
@@ -66,10 +66,6 @@ class AlmanacInfo(BaseModel):
     lunar_is_leap_month: bool
     weekday_vi: str
     truc_of_day: str
-    annual_fortune: str
-    monthly_fortune: str
-    daily_fortune: str
-    hourly_fortune: str
 
 
 class ChronosState(BaseModel):
@@ -116,6 +112,53 @@ def estimate_solar_longitude(local_dt: datetime) -> float:
     return round(((elapsed_days - 79.0) / tropical_year * 360.0) % 360.0, 2)
 
 
+class MocTietKhi(BaseModel):
+    """Một mốc tiết khí: tên, kinh độ Mặt trời lúc ấy, và thời khắc (giờ UTC)."""
+
+    ten: str
+    kinh_do: float
+    luc: datetime
+
+
+# sxtwl trả giờ tiết khí theo đồng hồ Bắc Kinh (UTC+8), dưới dạng ngày Julius.
+_JD_J2000 = 2451545.0
+_MOC_J2000 = datetime(2000, 1, 1, 12, tzinfo=timezone.utc)
+_GIO_BAC_KINH = timedelta(hours=8)
+
+
+@lru_cache(maxsize=64)
+def _tiet_khi_cua_thang(nam: int, thang: int) -> tuple[MocTietKhi, ...]:
+    """Các mốc tiết khí trong khoảng 45 ngày trước tới 45 ngày sau ngày 15 của tháng."""
+    import sxtwl
+
+    giua = datetime(nam, thang, 15).date()
+    ngay = giua - timedelta(days=45)
+    d = sxtwl.fromSolar(ngay.year, ngay.month, ngay.day)
+    moc: list[MocTietKhi] = []
+    for _ in range(91):
+        if d.hasJieQi():
+            luc = _MOC_J2000 + timedelta(days=d.getJieQiJD() - _JD_J2000) - _GIO_BAC_KINH
+            # sxtwl đánh số từ Đông chí (0); mỗi tiết cách nhau 15° kinh độ Mặt trời.
+            kinh_do = (270.0 + 15.0 * d.getJieQi()) % 360.0
+            moc.append(MocTietKhi(ten=SOLAR_TERMS[int(kinh_do // 15)], kinh_do=kinh_do, luc=luc))
+        d = d.after(1)
+    return tuple(moc)
+
+
+def tiet_khi_quanh(thoi_diem: datetime) -> tuple[MocTietKhi, MocTietKhi]:
+    """Tiết khí đang chạy (mốc vừa qua) và tiết khí kế (mốc sắp tới) của một thời điểm.
+
+    Tiết khí là vị trí của Mặt trời: cứ đi thêm 15° trên đường hoàng đạo là sang một tiết.
+    Hàm này lấy thời khắc chuyển tiết từ sxtwl (cùng nguồn với trụ tháng). Phép chia đều
+    `estimate_solar_longitude` lệch tới gần 2°, tức gần hai ngày quanh mỗi mốc.
+    """
+    utc = thoi_diem.astimezone(timezone.utc)
+    moc = _tiet_khi_cua_thang(utc.year, utc.month)
+    truoc = [m for m in moc if m.luc <= utc]
+    sau = [m for m in moc if m.luc > utc]
+    return truoc[-1], sau[0]
+
+
 def estimate_moon_phase(local_dt: datetime) -> MoonPhase:
     known_new_moon = datetime(2000, 1, 6, 18, 14, tzinfo=timezone.utc)
     days = (local_dt.astimezone(timezone.utc) - known_new_moon).total_seconds() / 86400
@@ -138,10 +181,6 @@ def estimate_moon_phase(local_dt: datetime) -> MoonPhase:
     else:
         name = "waning_crescent"
     return MoonPhase(name=name, illumination=illumination, phase_norm=round(phase, 4))
-
-
-def _fortune_from_index(index: int) -> str:
-    return FORTUNE_LABELS[index % len(FORTUNE_LABELS)]
 
 
 # 早子時 (early Zi-hour) convention: hour ≥ 23:00 begins the NEW day.
@@ -167,19 +206,27 @@ def _lunar_via_sxtwl(local_dt: datetime, early_zi: bool = _EARLY_ZI) -> tuple[in
     return d.getLunarDay(), d.getLunarMonth(), d.getLunarYear(), bool(d.isLunarLeap())
 
 
+def truc_cua_ngay(chi_ngay: int, chi_thang: int) -> str:
+    """Mười hai trực (Kiến, Trừ, Mãn…) của một ngày.
+
+    Phép "tháng nào kiến chi ấy": trong tháng Dần, ngày Dần là trực Kiến, ngày Mão là
+    Trừ, cứ thế đi hết mười hai chi. Tháng ở đây là tháng theo tiết (đổi ở Lập xuân,
+    Kinh trập…), nên trực phải tính từ CẢ chi ngày lẫn chi tháng.
+
+    Trước 2026-12-23 hàm cũ chỉ lấy chi ngày (Tý luôn là Kiến), tức là chỉ đúng trong
+    tháng Tý và sai ở mười một tháng còn lại.
+    """
+    return TRUC_SEQUENCE[(chi_ngay - chi_thang) % len(TRUC_SEQUENCE)]
+
+
 def build_almanac(local_dt: datetime, cycle_idx: int, month_idx: int, hour_idx: int) -> AlmanacInfo:
     l_day, l_month, l_year, l_leap = _lunar_via_sxtwl(local_dt)
     weekday_vi = WEEKDAY_VI[local_dt.weekday()]
-    truc = TRUC_SEQUENCE[cycle_idx % len(TRUC_SEQUENCE)]
     return AlmanacInfo(
         lunar_date=f"{l_day:02d}/{l_month:02d}/{l_year}",
         lunar_is_leap_month=l_leap,
         weekday_vi=weekday_vi,
-        truc_of_day=truc,
-        annual_fortune=_fortune_from_index((local_dt.year - 1984) % 60),
-        monthly_fortune=_fortune_from_index(month_idx),
-        daily_fortune=_fortune_from_index(cycle_idx),
-        hourly_fortune=_fortune_from_index(hour_idx),
+        truc_of_day=truc_cua_ngay(cycle_idx % 12, month_idx % 12),
     )
 
 
@@ -228,9 +275,11 @@ def calculate_chronos_state(datetime_local: str | None = None, timezone_name: st
     # Can-chi (year/month/day/hour) computed via sxtwl — astronomically correct
     # (立春 year boundary, 節 month boundary, continuous day cycle, 早子時 day-roll).
     year_idx, month_idx, cycle_idx, hour_idx, _day_stem = _ganzhi_via_sxtwl(local_dt)
-    # Solar-term display still uses the linear estimate (cosmetic; does NOT feed can-chi).
-    solar_longitude = estimate_solar_longitude(local_dt)
-    solar_term_id = int(solar_longitude // 15) + 1
+    # Tiết khí lấy từ sxtwl, cùng nguồn với trụ tháng, nên hai thứ không bao giờ lệch nhau.
+    truoc, sau = tiet_khi_quanh(local_dt)
+    da_qua = (local_dt - truoc.luc).total_seconds() / max((sau.luc - truoc.luc).total_seconds(), 1.0)
+    solar_longitude = round((truoc.kinh_do + 15.0 * min(max(da_qua, 0.0), 1.0)) % 360.0, 2)
+    solar_term_id = int(truoc.kinh_do // 15) + 1
 
     return ChronosState(
         timestamp_utc=to_utc_string(local_dt),

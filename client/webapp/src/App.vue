@@ -22,10 +22,9 @@ const UniverseCore = defineAsyncComponent(() => import("./components/UniverseCor
 const MaiHoaClock3D = defineAsyncComponent(() => import("./components/MaiHoaClock3D.vue"));
 const LucHaoResultPage = defineAsyncComponent(() => import("./components/LucHaoResultPage.vue"));
 const ThanSoPanel = defineAsyncComponent(() => import("./components/ThanSoPanel.vue"));
-const EnergyWeatherPanel = defineAsyncComponent(() => import("./components/EnergyWeatherPanel.vue"));
+const VuTruLucNay = defineAsyncComponent(() => import("./components/vutru/VuTruLucNay.vue"));
 const PersonalResonance = defineAsyncComponent(() => import("./components/PersonalResonance.vue"));
 const FeedbackPanel = defineAsyncComponent(() => import("./components/FeedbackPanel.vue"));
-const ZiweiOrbitPanel = defineAsyncComponent(() => import("./components/ZiweiOrbitPanel.vue"));
 const SkyChartPanel = defineAsyncComponent(() => import("./components/SkyChartPanel.vue"));
 const LifeTimelinePanel = defineAsyncComponent(() => import("./components/LifeTimelinePanel.vue"));
 const TransitTimelinePanel = defineAsyncComponent(() => import("./components/TransitTimelinePanel.vue"));
@@ -597,40 +596,35 @@ onBeforeUnmount(() => {
         <TabIntro
           icon="universe"
           title="Vũ trụ hiện tại"
-          purpose="Mặt trời, mặt trăng và các hành tinh đang ở đâu ngay lúc này, tính bằng số liệu thiên văn thật. Kèm lịch âm, tiết khí và mức bão từ hôm nay."
+          purpose="Trên trời đang có gì, và điều đó liên quan thế nào tới âm lịch, bốn trụ và lá số của bạn. Mọi con số ở đây là số đo thiên văn thật."
           :steps="[
-            'Trên cùng: hình không gian và các chỉ số trong ngày.',
-            'Giữa: bản đồ sao theo lối phương Tây.',
-            'Dưới: vòng sao Tử Vi. Đây là sao theo phép tính của sách, không phải sao nhìn thấy trên trời.'
+            'Xem ba vòng quay: Mặt trời, Mặt trăng và Trái đất đang ở đâu.',
+            'Xem lịch ghi ba vòng ấy thành bốn trụ ra sao, và mỗi môn dùng phần nào.',
+            'Đặt lúc bạn sinh bên cạnh lúc này để thấy chỗ giống và khác.'
           ]"
         />
-        <div class="universe-dashboard">
-          <section class="core-stage universe-stage" aria-label="Trực quan lõi vũ trụ" style="position: relative;">
-            <UniverseCore
-              :universe="universe"
-              :planet-positions="planetPositions"
-              :selected-time-zone="selectedTimeZone"
-              :now="now"
-              :natal-data="natalData"
-            />
-            <div style="position:absolute; top:14px; left:50%; transform:translateX(-50%); z-index:6; display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center; max-width:92%;">
-              <button
-                type="button"
-                :disabled="natalLoading"
-                @click="natalData ? clearNatal() : loadNatal()"
-                style="border:1px solid rgba(232,168,56,0.55); background:rgba(18,14,8,0.74); color:#ffd98a; border-radius:999px; padding:7px 16px; font-size:13px; font-weight:700; cursor:pointer; backdrop-filter:blur(4px);"
-              >
-                {{ natalLoading ? "Đang dựng lá số…" : natalData ? "× Tắt lá số" : "✦ Lá số trên nền vũ trụ" }}
+        <VuTruLucNay :universe="universe" :loading="loadingUniverse" :now="now" @mo-tab="(ten) => (activeMainTab = ten)">
+          <template #khong-gian>
+            <section class="core-stage universe-stage" aria-label="Hệ Mặt trời lúc này">
+              <UniverseCore
+                :universe="universe"
+                :planet-positions="planetPositions"
+                :selected-time-zone="selectedTimeZone"
+                :now="now"
+                :natal-data="natalData"
+              />
+            </section>
+            <div class="universe-natal-row">
+              <button type="button" class="universe-natal-btn" :disabled="natalLoading" @click="natalData ? clearNatal() : loadNatal()">
+                {{ natalLoading ? "Đang dựng lá số…" : natalData ? "Tắt lá số" : "Đặt lá số của bạn lên nền trời này" }}
               </button>
-              <span v-if="natalError" style="color:#f0897c; font-size:12px; background:rgba(18,14,8,0.7); padding:3px 8px; border-radius:6px;">{{ natalError }}</span>
+              <span v-if="natalError" class="universe-natal-error">{{ natalError }}</span>
             </div>
-          </section>
-          <section class="universe-weather" aria-label="Trạng thái vũ trụ">
-            <EnergyWeatherPanel :universe="universe" :loading="loadingUniverse" />
-          </section>
-          <SkyChartPanel class="universe-sky" />
-          <ZiweiOrbitPanel class="universe-ziwei" :universe="universe" :ruleset-meta="activeRuleset" />
-        </div>
+          </template>
+          <template #ban-do-sao>
+            <SkyChartPanel class="universe-sky" />
+          </template>
+        </VuTruLucNay>
       </div>
 
       <!-- Tab 3: Chiêm tinh phương Tây — Western school only -->

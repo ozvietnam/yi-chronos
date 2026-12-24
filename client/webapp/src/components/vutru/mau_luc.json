@@ -1,0 +1,4162 @@
+{
+ "nay": {
+  "luc": {
+   "luc": {
+    "utc": "2026-12-23T14:30:00Z",
+    "dia_phuong": "2026-12-23T21:30:00+07:00",
+    "mui_gio": "Asia/Ho_Chi_Minh",
+    "thu": "Thứ Tư",
+    "lat": 21.03,
+    "lon": 105.85,
+    "qua_gio_ty": null
+   },
+   "mat_troi": {
+    "kinh_do": 271.77,
+    "tiet_khi": {
+     "ten": "Đông chí",
+     "kinh_do": 270.0,
+     "bat_dau": "2026-12-22T03:49:55+07:00",
+     "da_qua_ngay": 1.74
+    },
+    "tiet_ke": {
+     "ten": "Tiểu hàn",
+     "kinh_do": 285.0,
+     "luc": "2027-01-05T21:09:39+07:00",
+     "con_ngay": 12.99
+    },
+    "moc": "2026-12-23T06:29:50+07:00",
+    "lan": "2026-12-23T17:21:11+07:00",
+    "ngay_dai_giay": 39081,
+    "so_voi_hom_qua_giay": 1,
+    "que_thang": {
+     "thang_am": 11,
+     "ten": "Phục",
+     "hao": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cau": "Trong một năm, Âm thịnh đã cực, ngày Đông chí thì một khí Dương lại sinh ra ở trong đất, cho nên là quẻ Phục.",
+     "loi_cua": "Truyện của Trình Di",
+     "trang": 419,
+     "sach": "Kinh Dịch trọn bộ, Ngô Tất Tố dịch và chú giải"
+    }
+   },
+   "mat_trang": {
+    "kinh_do": 85.23,
+    "goc_voi_mat_troi": 173.47,
+    "phan_sang": 0.9968,
+    "ten_pha": "Trăng tròn",
+    "ngay_am": 15,
+    "thang_am": 11,
+    "nam_am": 2026,
+    "nam_am_can_chi": "Bính Ngọ",
+    "thang_nhuan": false,
+    "so_ngay_thang": 30,
+    "trang_non_truoc": "2026-12-09T07:51:51+07:00",
+    "trang_tron_truoc": "2026-11-24T21:53:33+07:00",
+    "trang_tron_ke": "2026-12-24T08:28:14+07:00",
+    "trang_non_ke": "2027-01-08T03:24:23+07:00"
+   },
+   "trai_dat": {
+    "gio_chi": "Hợi",
+    "so_gio": 12,
+    "tu_gio": 21,
+    "den_gio": 23
+   },
+   "bon_tru": [
+    {
+     "tru": "nam",
+     "ten": "Năm",
+     "vong": "mat_troi",
+     "cach": "Đổi ở tiết Lập xuân, lúc Mặt trời tới 315°.",
+     "cau": "Ranh giới để phân chia giữa năm trước và năm sau là thời điểm lập xuân.",
+     "sach": "Dự đoán theo Tứ trụ, Thiệu Vĩ Hoa",
+     "trang": 37,
+     "ghi_chu": "Bát Tự đổi năm ở Lập xuân. Tử Vi thì đổi năm ở mồng Một Tết.",
+     "can_chi": "Bính Ngọ"
+    },
+    {
+     "tru": "thang",
+     "ten": "Tháng",
+     "vong": "mat_troi",
+     "cach": "Đổi mỗi khi Mặt trời đi thêm 30°, đúng mười hai tiết đầu tháng.",
+     "cau": "Ranh giới giữa các tháng căn cứ vào tiết lệnh để xác định.",
+     "sach": "Dự đoán theo Tứ trụ, Thiệu Vĩ Hoa",
+     "trang": 41,
+     "ghi_chu": "Đây là tháng theo tiết, khác tháng âm lịch đi theo tuần trăng.",
+     "can_chi": "Canh Tý"
+    },
+    {
+     "tru": "ngay",
+     "ten": "Ngày",
+     "vong": "dem",
+     "cach": "Đếm nối nhau sáu mươi ngày một vòng, không dừng, không theo thiên thể nào.",
+     "cau": null,
+     "sach": null,
+     "trang": null,
+     "ghi_chu": "Ngày mới bắt đầu từ giờ Tý, tức 23 giờ đêm.",
+     "can_chi": "Tân Mùi"
+    },
+    {
+     "tru": "gio",
+     "ten": "Giờ",
+     "vong": "trai_dat",
+     "cach": "Trái đất quay một vòng chia làm mười hai giờ, mỗi giờ dài hai tiếng đồng hồ.",
+     "cau": "Việc tính giờ của mỗi ngày là lấy giờ tí tức 23 giờ làm ranh giới. Mỗi giờ trong âm lịch gồm hai tiếng đồng hồ, nên một ngày chỉ có 12 giờ.",
+     "sach": "Dự đoán theo Tứ trụ, Thiệu Vĩ Hoa",
+     "trang": 46,
+     "ghi_chu": null,
+     "can_chi": "Kỷ Hợi"
+    }
+   ],
+   "truc": "Nguy",
+   "tu_truong": {
+    "kp": 3.33,
+    "ten": "Hơi xao động",
+    "loi": "Từ trường xao động nhẹ, chưa tới mức bão từ."
+   },
+   "mai_hoa": {
+    "phep_tinh": {
+     "method_id": "mai_hoa_nntt_v1",
+     "year_branch_idx": 7,
+     "lunar_month": 11,
+     "lunar_day": 15,
+     "hour_branch_idx": 12,
+     "upper_num": 1,
+     "upper_trigram": "Càn",
+     "lower_num": 5,
+     "lower_trigram": "Tốn",
+     "moving_line": 3,
+     "source_ref": "Thiệu Khang Tiết — Mai Hoa Dịch Số Toàn Tập, Niên Nguyệt Nhật Thời Khởi Quái Pháp."
+    },
+    "can_cu": {
+     "cau": "Căn cứ vào số của năm, số của tháng, số của ngày, mà xác định quẻ trên (thượng quái); căn cứ vào số của năm, số của tháng, số của ngày và số của giờ, để xác định quẻ dưới (hạ quái). Lại dùng tổng hoà của số năm, tháng, ngày, giờ để xác định hào.",
+     "sach": "Mai Hoa Dịch Số, Thiệu Khang Tiết",
+     "trang": 641
+    },
+    "loi_dan": {
+     "cau_han_viet": "Bất động bất chiêm, bất nhân sự bất chiêm.",
+     "nghia": "Không có gì động thì không xem, không có việc thì không xem.",
+     "sach": "Mai Hoa Dịch Số, Thiệu Khang Tiết",
+     "trang": 64
+    }
+   },
+   "muoi_hai_que": [
+    {
+     "thang_am": 11,
+     "ten": "Phục",
+     "hao": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cau": "Trong một năm, Âm thịnh đã cực, ngày Đông chí thì một khí Dương lại sinh ra ở trong đất, cho nên là quẻ Phục.",
+     "loi_cua": "Truyện của Trình Di",
+     "trang": 419
+    },
+    {
+     "thang_am": 12,
+     "ten": "Lâm",
+     "hao": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cau": "Hai khí Dương đương lớn, dần dần lấn bức khí Âm, cho nên là Lâm, tức là quẻ về tháng chạp.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 360
+    },
+    {
+     "thang_am": 1,
+     "ten": "Thái",
+     "hao": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "cau": "Thái là hanh thông, nó là quẻ trời đất giao nhau mà hai khí thông nhau, cho nên là thái, quẻ tháng giêng đó.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 260
+    },
+    {
+     "thang_am": 2,
+     "ten": "Đại Tráng",
+     "hao": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "cau": "Lớn chỉ về Dương, bốn hào Dương thịnh lớn, cho nên là lớn mạnh, tức là quẻ về tháng hai.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 546
+    },
+    {
+     "thang_am": 3,
+     "ten": "Quải",
+     "hao": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "cau": "Quải nghĩa là quyết, tức là khí Dương khơi tháo khí Âm, nó là quẻ về tháng ba.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 669
+    },
+    {
+     "thang_am": 4,
+     "ten": "Kiền",
+     "hao": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "cau": "Quyết hết thì là quẻ thuần Kiền, tức là quẻ về tháng Tư.",
+     "loi_cua": "Bản nghĩa của Chu Hy, ở quẻ Cấu",
+     "trang": 685
+    },
+    {
+     "thang_am": 5,
+     "ten": "Cấu",
+     "hao": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "cau": "Đến quẻ Cấu, rồi một khí Âm có thể hiện được, mới quẻ tháng Năm.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 685
+    },
+    {
+     "thang_am": 6,
+     "ten": "Độn",
+     "hao": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "cau": "Độn là lui tránh, nó là quẻ hai khí Âm lớn dần, khí Dương nên lui tránh, cho nên là trốn, tức là quẻ thuộc về tháng sáu.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 535
+    },
+    {
+     "thang_am": 7,
+     "ten": "Bĩ",
+     "hao": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "cau": "Bĩ là bế tắc, tức là quẻ tháng bảy.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 274
+    },
+    {
+     "thang_am": 8,
+     "ten": "Quán",
+     "hao": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "cau": "Hai hào Dương phải tiêu, chính là quẻ tháng tám.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 371
+    },
+    {
+     "thang_am": 9,
+     "ten": "Bác",
+     "hao": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "cau": "Năm hào Âm ở dưới mà đương sinh, một hào Dương ở trên mà sắp hết, Âm thịnh lớn mà Dương tiêu rụng, đó là quẻ về tháng chín.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 408
+    },
+    {
+     "thang_am": 10,
+     "ten": "Khôn",
+     "hao": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cau": "Đẽo hết thì là quẻ thuần Khôn, tức quẻ thuộc về tháng mười.",
+     "loi_cua": "Bản nghĩa của Chu Hy, ở quẻ Phục",
+     "trang": 420
+    }
+   ],
+   "hai_bon_tiet": [
+    {
+     "ten": "Xuân phân",
+     "kinh_do": 0
+    },
+    {
+     "ten": "Thanh minh",
+     "kinh_do": 15
+    },
+    {
+     "ten": "Cốc vũ",
+     "kinh_do": 30
+    },
+    {
+     "ten": "Lập hạ",
+     "kinh_do": 45
+    },
+    {
+     "ten": "Tiểu mãn",
+     "kinh_do": 60
+    },
+    {
+     "ten": "Mang chủng",
+     "kinh_do": 75
+    },
+    {
+     "ten": "Hạ chí",
+     "kinh_do": 90
+    },
+    {
+     "ten": "Tiểu thử",
+     "kinh_do": 105
+    },
+    {
+     "ten": "Đại thử",
+     "kinh_do": 120
+    },
+    {
+     "ten": "Lập thu",
+     "kinh_do": 135
+    },
+    {
+     "ten": "Xử thử",
+     "kinh_do": 150
+    },
+    {
+     "ten": "Bạch lộ",
+     "kinh_do": 165
+    },
+    {
+     "ten": "Thu phân",
+     "kinh_do": 180
+    },
+    {
+     "ten": "Hàn lộ",
+     "kinh_do": 195
+    },
+    {
+     "ten": "Sương giáng",
+     "kinh_do": 210
+    },
+    {
+     "ten": "Lập đông",
+     "kinh_do": 225
+    },
+    {
+     "ten": "Tiểu tuyết",
+     "kinh_do": 240
+    },
+    {
+     "ten": "Đại tuyết",
+     "kinh_do": 255
+    },
+    {
+     "ten": "Đông chí",
+     "kinh_do": 270
+    },
+    {
+     "ten": "Tiểu hàn",
+     "kinh_do": 285
+    },
+    {
+     "ten": "Đại hàn",
+     "kinh_do": 300
+    },
+    {
+     "ten": "Lập xuân",
+     "kinh_do": 315
+    },
+    {
+     "ten": "Vũ thủy",
+     "kinh_do": 330
+    },
+    {
+     "ten": "Kinh trập",
+     "kinh_do": 345
+    }
+   ],
+   "phai": [
+    {
+     "id": "tay",
+     "ten": "Chiêm tinh Tây",
+     "loai": "do",
+     "cach": "Mười hai cung đều nhau, mỗi cung 30°, bắt đầu từ chỗ Mặt trời đứng ngày Xuân phân.",
+     "cau": null,
+     "sach": null,
+     "trang": null,
+     "o": [
+      {
+       "tu": 0.0,
+       "den": 30.0,
+       "nhan": "Bạch Dương",
+       "loi": "Mặt trời ở cung Bạch Dương."
+      },
+      {
+       "tu": 30.0,
+       "den": 60.0,
+       "nhan": "Kim Ngưu",
+       "loi": "Mặt trời ở cung Kim Ngưu."
+      },
+      {
+       "tu": 60.0,
+       "den": 90.0,
+       "nhan": "Song Tử",
+       "loi": "Mặt trời ở cung Song Tử."
+      },
+      {
+       "tu": 90.0,
+       "den": 120.0,
+       "nhan": "Cự Giải",
+       "loi": "Mặt trời ở cung Cự Giải."
+      },
+      {
+       "tu": 120.0,
+       "den": 150.0,
+       "nhan": "Sư Tử",
+       "loi": "Mặt trời ở cung Sư Tử."
+      },
+      {
+       "tu": 150.0,
+       "den": 180.0,
+       "nhan": "Xử Nữ",
+       "loi": "Mặt trời ở cung Xử Nữ."
+      },
+      {
+       "tu": 180.0,
+       "den": 210.0,
+       "nhan": "Thiên Bình",
+       "loi": "Mặt trời ở cung Thiên Bình."
+      },
+      {
+       "tu": 210.0,
+       "den": 240.0,
+       "nhan": "Bọ Cạp",
+       "loi": "Mặt trời ở cung Bọ Cạp."
+      },
+      {
+       "tu": 240.0,
+       "den": 270.0,
+       "nhan": "Nhân Mã",
+       "loi": "Mặt trời ở cung Nhân Mã."
+      },
+      {
+       "tu": 270.0,
+       "den": 300.0,
+       "nhan": "Ma Kết",
+       "loi": "Mặt trời ở cung Ma Kết."
+      },
+      {
+       "tu": 300.0,
+       "den": 330.0,
+       "nhan": "Bảo Bình",
+       "loi": "Mặt trời ở cung Bảo Bình."
+      },
+      {
+       "tu": 330.0,
+       "den": 360.0,
+       "nhan": "Song Ngư",
+       "loi": "Mặt trời ở cung Song Ngư."
+      }
+     ],
+     "dang": 9
+    },
+    {
+     "id": "bat_tu",
+     "ten": "Bát Tự",
+     "loai": "do",
+     "cach": "Mười hai tháng tiết. Mặt trời sang ô mới là đổi trụ tháng, bắt đầu từ Lập xuân là tháng Dần.",
+     "cau": "Ranh giới giữa các tháng căn cứ vào tiết lệnh để xác định.",
+     "sach": "Dự đoán theo Tứ trụ, Thiệu Vĩ Hoa",
+     "trang": 41,
+     "o": [
+      {
+       "tu": 255.0,
+       "den": 285.0,
+       "nhan": "Tý",
+       "loi": "tháng Tý, tính từ tiết Đại tuyết."
+      },
+      {
+       "tu": 285.0,
+       "den": 315.0,
+       "nhan": "Sửu",
+       "loi": "tháng Sửu, tính từ tiết Tiểu hàn."
+      },
+      {
+       "tu": 315.0,
+       "den": 345.0,
+       "nhan": "Dần",
+       "loi": "tháng Dần, tính từ tiết Lập xuân."
+      },
+      {
+       "tu": 345.0,
+       "den": 375.0,
+       "nhan": "Mão",
+       "loi": "tháng Mão, tính từ tiết Kinh trập."
+      },
+      {
+       "tu": 15.0,
+       "den": 45.0,
+       "nhan": "Thìn",
+       "loi": "tháng Thìn, tính từ tiết Thanh minh."
+      },
+      {
+       "tu": 45.0,
+       "den": 75.0,
+       "nhan": "Tỵ",
+       "loi": "tháng Tỵ, tính từ tiết Lập hạ."
+      },
+      {
+       "tu": 75.0,
+       "den": 105.0,
+       "nhan": "Ngọ",
+       "loi": "tháng Ngọ, tính từ tiết Mang chủng."
+      },
+      {
+       "tu": 105.0,
+       "den": 135.0,
+       "nhan": "Mùi",
+       "loi": "tháng Mùi, tính từ tiết Tiểu thử."
+      },
+      {
+       "tu": 135.0,
+       "den": 165.0,
+       "nhan": "Thân",
+       "loi": "tháng Thân, tính từ tiết Lập thu."
+      },
+      {
+       "tu": 165.0,
+       "den": 195.0,
+       "nhan": "Dậu",
+       "loi": "tháng Dậu, tính từ tiết Bạch lộ."
+      },
+      {
+       "tu": 195.0,
+       "den": 225.0,
+       "nhan": "Tuất",
+       "loi": "tháng Tuất, tính từ tiết Hàn lộ."
+      },
+      {
+       "tu": 225.0,
+       "den": 255.0,
+       "nhan": "Hợi",
+       "loi": "tháng Hợi, tính từ tiết Lập đông."
+      }
+     ],
+     "dang": 0
+    },
+    {
+     "id": "tu_vi",
+     "ten": "Tử Vi",
+     "loai": "ky_hieu",
+     "cach": "Mười hai cung của lá số nếu có người sinh đúng lúc này. Cung Mệnh tính từ tháng âm lịch và giờ, nên cứ hai tiếng lại sang ô khác. Đây là ký hiệu của lá số, không phải sao trên trời.",
+     "cau": "Bắt đầu từ cung Dần là tháng Giêng, đếm theo chiều thuận đến tháng sinh, rồi từ cung ấy, gọi là giờ Tý, đếm theo chiều nghịch đến giờ sinh, ngừng lại ở cung nào, an Mệnh ở cung đó.",
+     "sach": "Tử Vi Đẩu Số Tân Biên, Vân Đằng Thái Thứ Lang",
+     "trang": 7,
+     "o": [
+      {
+       "tu": 255.0,
+       "den": 285.0,
+       "nhan": "Tý · Huynh Đệ",
+       "loi": "cung Mệnh ở Tý, có Vũ Khúc và Thiên Phủ.",
+       "sao": [
+        "Vũ Khúc",
+        "Thiên Phủ"
+       ]
+      },
+      {
+       "tu": 285.0,
+       "den": 315.0,
+       "nhan": "Sửu · Mệnh",
+       "loi": "cung Mệnh ở Sửu, có Thái Dương và Thái Âm.",
+       "sao": [
+        "Thái Dương",
+        "Thái Âm"
+       ]
+      },
+      {
+       "tu": 315.0,
+       "den": 345.0,
+       "nhan": "Dần · Phụ Mẫu",
+       "loi": "cung Mệnh ở Dần, có Tham Lang.",
+       "sao": [
+        "Tham Lang"
+       ]
+      },
+      {
+       "tu": 345.0,
+       "den": 375.0,
+       "nhan": "Mão · Phúc Đức",
+       "loi": "cung Mệnh ở Mão, có Thiên Cơ và Cự Môn.",
+       "sao": [
+        "Thiên Cơ",
+        "Cự Môn"
+       ]
+      },
+      {
+       "tu": 15.0,
+       "den": 45.0,
+       "nhan": "Thìn · Điền Trạch",
+       "loi": "cung Mệnh ở Thìn, có Tử Vi và Thiên Tướng.",
+       "sao": [
+        "Tử Vi",
+        "Thiên Tướng"
+       ]
+      },
+      {
+       "tu": 45.0,
+       "den": 75.0,
+       "nhan": "Tỵ · Quan Lộc",
+       "loi": "cung Mệnh ở Tỵ, có Thiên Lương.",
+       "sao": [
+        "Thiên Lương"
+       ]
+      },
+      {
+       "tu": 75.0,
+       "den": 105.0,
+       "nhan": "Ngọ · Nô Bộc",
+       "loi": "cung Mệnh ở Ngọ, có Thất Sát.",
+       "sao": [
+        "Thất Sát"
+       ]
+      },
+      {
+       "tu": 105.0,
+       "den": 135.0,
+       "nhan": "Mùi · Thiên Di",
+       "loi": "cung Mệnh ở Mùi, không có chính tinh.",
+       "sao": []
+      },
+      {
+       "tu": 135.0,
+       "den": 165.0,
+       "nhan": "Thân · Tật Ách",
+       "loi": "cung Mệnh ở Thân, có Liêm Trinh.",
+       "sao": [
+        "Liêm Trinh"
+       ]
+      },
+      {
+       "tu": 165.0,
+       "den": 195.0,
+       "nhan": "Dậu · Tài Bạch",
+       "loi": "cung Mệnh ở Dậu, không có chính tinh.",
+       "sao": []
+      },
+      {
+       "tu": 195.0,
+       "den": 225.0,
+       "nhan": "Tuất · Tử Tức",
+       "loi": "cung Mệnh ở Tuất, có Phá Quân.",
+       "sao": [
+        "Phá Quân"
+       ]
+      },
+      {
+       "tu": 225.0,
+       "den": 255.0,
+       "nhan": "Hợi · Phu Thê",
+       "loi": "cung Mệnh ở Hợi, có Thiên Đồng.",
+       "sao": [
+        "Thiên Đồng"
+       ]
+      }
+     ],
+     "dang": 1
+    },
+    {
+     "id": "kinh_dich",
+     "ten": "Kinh Dịch",
+     "loai": "ky_hieu",
+     "cach": "Mười hai quẻ của mười hai tháng âm lịch. Từ Đông chí mỗi tháng thêm một vạch liền ở dưới, từ Hạ chí mỗi tháng thêm một vạch đứt.",
+     "cau": "Trong một năm, Âm thịnh đã cực, ngày Đông chí thì một khí Dương lại sinh ra ở trong đất, cho nên là quẻ Phục.",
+     "sach": "Kinh Dịch trọn bộ, Ngô Tất Tố dịch và chú giải",
+     "trang": 419,
+     "o": [
+      {
+       "tu": 255.0,
+       "den": 285.0,
+       "nhan": "Phục",
+       "loi": "quẻ Phục, quẻ của tháng 11 âm lịch.",
+       "hao": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "thang_am": 11
+      },
+      {
+       "tu": 285.0,
+       "den": 315.0,
+       "nhan": "Lâm",
+       "loi": "quẻ Lâm, quẻ của tháng 12 âm lịch.",
+       "hao": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       "thang_am": 12
+      },
+      {
+       "tu": 315.0,
+       "den": 345.0,
+       "nhan": "Thái",
+       "loi": "quẻ Thái, quẻ của tháng 1 âm lịch.",
+       "hao": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       "thang_am": 1
+      },
+      {
+       "tu": 345.0,
+       "den": 375.0,
+       "nhan": "Đại Tráng",
+       "loi": "quẻ Đại Tráng, quẻ của tháng 2 âm lịch.",
+       "hao": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+       ],
+       "thang_am": 2
+      },
+      {
+       "tu": 15.0,
+       "den": 45.0,
+       "nhan": "Quải",
+       "loi": "quẻ Quải, quẻ của tháng 3 âm lịch.",
+       "hao": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+       ],
+       "thang_am": 3
+      },
+      {
+       "tu": 45.0,
+       "den": 75.0,
+       "nhan": "Kiền",
+       "loi": "quẻ Kiền, quẻ của tháng 4 âm lịch.",
+       "hao": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "thang_am": 4
+      },
+      {
+       "tu": 75.0,
+       "den": 105.0,
+       "nhan": "Cấu",
+       "loi": "quẻ Cấu, quẻ của tháng 5 âm lịch.",
+       "hao": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "thang_am": 5
+      },
+      {
+       "tu": 105.0,
+       "den": 135.0,
+       "nhan": "Độn",
+       "loi": "quẻ Độn, quẻ của tháng 6 âm lịch.",
+       "hao": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+       ],
+       "thang_am": 6
+      },
+      {
+       "tu": 135.0,
+       "den": 165.0,
+       "nhan": "Bĩ",
+       "loi": "quẻ Bĩ, quẻ của tháng 7 âm lịch.",
+       "hao": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "thang_am": 7
+      },
+      {
+       "tu": 165.0,
+       "den": 195.0,
+       "nhan": "Quán",
+       "loi": "quẻ Quán, quẻ của tháng 8 âm lịch.",
+       "hao": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+       ],
+       "thang_am": 8
+      },
+      {
+       "tu": 195.0,
+       "den": 225.0,
+       "nhan": "Bác",
+       "loi": "quẻ Bác, quẻ của tháng 9 âm lịch.",
+       "hao": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       "thang_am": 9
+      },
+      {
+       "tu": 225.0,
+       "den": 255.0,
+       "nhan": "Khôn",
+       "loi": "quẻ Khôn, quẻ của tháng 10 âm lịch.",
+       "hao": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "thang_am": 10
+      }
+     ],
+     "dang": 0
+    },
+    {
+     "id": "mai_hoa",
+     "ten": "Mai Hoa",
+     "loai": "ky_hieu",
+     "cach": "Tám quẻ mạnh lên theo mùa: Chấn, Tốn mùa xuân; Ly mùa hạ; Càn, Đoài mùa thu; Khảm mùa đông; Khôn, Cấn ở tháng cuối mỗi mùa.",
+     "cau": "“Chấn” “Tốn” Mộc: vượng ư xuân. “Ly” Hoả: vượng ư hạ. “Càn” “Đoài” Kim: vượng ư thu. “Khảm” Thuỷ: vượng ư đông. “Khôn” “Cấn” Thổ: vượng ư Thìn, Tuất, Sửu, Mùi.",
+     "sach": "Mai Hoa Dịch Số, Thiệu Khang Tiết",
+     "trang": 24,
+     "o": [
+      {
+       "tu": 315.0,
+       "den": 375.0,
+       "nhan": "Chấn · Tốn",
+       "loi": "mùa xuân, Chấn và Tốn thuộc Mộc đang mạnh."
+      },
+      {
+       "tu": 15.0,
+       "den": 45.0,
+       "nhan": "Khôn · Cấn",
+       "loi": "tháng Thìn, Khôn và Cấn thuộc Thổ đang mạnh."
+      },
+      {
+       "tu": 45.0,
+       "den": 105.0,
+       "nhan": "Ly",
+       "loi": "mùa hạ, Ly thuộc Hoả đang mạnh."
+      },
+      {
+       "tu": 105.0,
+       "den": 135.0,
+       "nhan": "Khôn · Cấn",
+       "loi": "tháng Mùi, Khôn và Cấn thuộc Thổ đang mạnh."
+      },
+      {
+       "tu": 135.0,
+       "den": 195.0,
+       "nhan": "Càn · Đoài",
+       "loi": "mùa thu, Càn và Đoài thuộc Kim đang mạnh."
+      },
+      {
+       "tu": 195.0,
+       "den": 225.0,
+       "nhan": "Khôn · Cấn",
+       "loi": "tháng Tuất, Khôn và Cấn thuộc Thổ đang mạnh."
+      },
+      {
+       "tu": 225.0,
+       "den": 285.0,
+       "nhan": "Khảm",
+       "loi": "mùa đông, Khảm thuộc Thuỷ đang mạnh."
+      },
+      {
+       "tu": 285.0,
+       "den": 315.0,
+       "nhan": "Khôn · Cấn",
+       "loi": "tháng Sửu, Khôn và Cấn thuộc Thổ đang mạnh."
+      }
+     ],
+     "dang": 6
+    },
+    {
+     "id": "ha_lac",
+     "ten": "Hà Lạc",
+     "loai": "ky_hieu",
+     "cach": "Bốn quẻ Hoá Công, đổi ở hai ngày chí và hai ngày phân.",
+     "cau": "Sinh sau Đông Chí, trước Xuân Phân: Khảm. Sinh sau Xuân Phân, trước Hạ Chí: Chấn. Sinh sau Hạ Chí, trước Thu Phân: Li. Sinh sau Thu Phân, trước Đông Chí: Đoài.",
+     "sach": "Tám chữ Hà Lạc và quỹ đạo đời người, Xuân Cang",
+     "trang": 37,
+     "o": [
+      {
+       "tu": 270.0,
+       "den": 360.0,
+       "nhan": "Khảm",
+       "loi": "sau Đông chí, trước Xuân phân: quẻ Hoá Công là Khảm."
+      },
+      {
+       "tu": 0.0,
+       "den": 90.0,
+       "nhan": "Chấn",
+       "loi": "sau Xuân phân, trước Hạ chí: quẻ Hoá Công là Chấn."
+      },
+      {
+       "tu": 90.0,
+       "den": 180.0,
+       "nhan": "Ly",
+       "loi": "sau Hạ chí, trước Thu phân: quẻ Hoá Công là Ly."
+      },
+      {
+       "tu": 180.0,
+       "den": 270.0,
+       "nhan": "Đoài",
+       "loi": "sau Thu phân, trước Đông chí: quẻ Hoá Công là Đoài."
+      }
+     ],
+     "dang": 0
+    },
+    {
+     "id": "ky_mon",
+     "ten": "Kỳ Môn",
+     "loai": "ky_hieu",
+     "cach": "Chia năm làm hai nửa: nửa ngày dài dần và nửa ngày ngắn dần.",
+     "cau": "Từ Đông chí đến Mang Chủng là Dương độn; Từ Hạ chí đến Đại tuyết là Âm độn.",
+     "sach": "Kỳ Môn Độn Giáp, Đàm Liên",
+     "trang": 54,
+     "o": [
+      {
+       "tu": 270.0,
+       "den": 450.0,
+       "nhan": "Dương độn",
+       "loi": "nửa năm Dương độn, từ Đông chí tới trước Hạ chí."
+      },
+      {
+       "tu": 90.0,
+       "den": 270.0,
+       "nhan": "Âm độn",
+       "loi": "nửa năm Âm độn, từ Hạ chí tới trước Đông chí."
+      }
+     ],
+     "dang": 0
+    },
+    {
+     "id": "hoang_cuc",
+     "ten": "Hoàng Cực",
+     "loai": "ky_hieu",
+     "cach": "Vòng 64 quẻ Tiên Thiên của Thiệu Khang Tiết. Quẻ Phục mở đầu ở Đông chí, quẻ Cấu ở Hạ chí; vạch trong cùng là hào dưới cùng.",
+     "cau": "乾为夏至,泰、履为立夏,临、同人为春分,明夷、无妄为立春 … 姤亦为夏至,讼、升为立秋,遁、师为秋分,谦、否为立冬,坤、复为冬至。",
+     "nghia": "Càn là Hạ chí; Thái, Lý là Lập hạ; Lâm, Đồng Nhân là Xuân phân; Minh Di, Vô Vọng là Lập xuân. Cấu cũng là Hạ chí; Tụng, Thăng là Lập thu; Độn, Sư là Thu phân; Khiêm, Bĩ là Lập đông; Khôn, Phục là Đông chí.",
+     "sach": "Hoàng Cực Kinh Thế Thư Kim Thuyết, quyển thượng",
+     "trang": 394,
+     "o": [
+      {
+       "tu": 270.0,
+       "den": 275.625,
+       "nhan": "Phục",
+       "loi": "ô quẻ Phục, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "moc": true
+      },
+      {
+       "tu": 275.625,
+       "den": 281.25,
+       "nhan": "Di",
+       "loi": "ô quẻ Di, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 281.25,
+       "den": 286.875,
+       "nhan": "Truân",
+       "loi": "ô quẻ Truân, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 286.875,
+       "den": 292.5,
+       "nhan": "Ích",
+       "loi": "ô quẻ Ích, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 292.5,
+       "den": 298.125,
+       "nhan": "Chấn",
+       "loi": "ô quẻ Chấn, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 298.125,
+       "den": 303.75,
+       "nhan": "Phệ Hạp",
+       "loi": "ô quẻ Phệ Hạp, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 303.75,
+       "den": 309.375,
+       "nhan": "Tùy",
+       "loi": "ô quẻ Tùy, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 309.375,
+       "den": 315.0,
+       "nhan": "Vô Vọng",
+       "loi": "ô quẻ Vô Vọng, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 315.0,
+       "den": 320.625,
+       "nhan": "Minh Di",
+       "loi": "ô quẻ Minh Di, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       "moc": true
+      },
+      {
+       "tu": 320.625,
+       "den": 326.25,
+       "nhan": "Bí",
+       "loi": "ô quẻ Bí, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 326.25,
+       "den": 331.875,
+       "nhan": "Ký Tế",
+       "loi": "ô quẻ Ký Tế, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 331.875,
+       "den": 337.5,
+       "nhan": "Gia Nhân",
+       "loi": "ô quẻ Gia Nhân, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 337.5,
+       "den": 343.125,
+       "nhan": "Phong",
+       "loi": "ô quẻ Phong, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 343.125,
+       "den": 348.75,
+       "nhan": "Ly",
+       "loi": "ô quẻ Ly, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 348.75,
+       "den": 354.375,
+       "nhan": "Cách",
+       "loi": "ô quẻ Cách, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 354.375,
+       "den": 360.0,
+       "nhan": "Đồng Nhân",
+       "loi": "ô quẻ Đồng Nhân, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 0.0,
+       "den": 5.625,
+       "nhan": "Lâm",
+       "loi": "ô quẻ Lâm, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       "moc": true
+      },
+      {
+       "tu": 5.625,
+       "den": 11.25,
+       "nhan": "Tổn",
+       "loi": "ô quẻ Tổn, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 11.25,
+       "den": 16.875,
+       "nhan": "Tiết",
+       "loi": "ô quẻ Tiết, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 16.875,
+       "den": 22.5,
+       "nhan": "Trung Phu",
+       "loi": "ô quẻ Trung Phu, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 22.5,
+       "den": 28.125,
+       "nhan": "Quy Muội",
+       "loi": "ô quẻ Quy Muội, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 28.125,
+       "den": 33.75,
+       "nhan": "Khuê",
+       "loi": "ô quẻ Khuê, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 33.75,
+       "den": 39.375,
+       "nhan": "Đoài",
+       "loi": "ô quẻ Đoài, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 39.375,
+       "den": 45.0,
+       "nhan": "Lý",
+       "loi": "ô quẻ Lý, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 45.0,
+       "den": 50.625,
+       "nhan": "Thái",
+       "loi": "ô quẻ Thái, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       "moc": true
+      },
+      {
+       "tu": 50.625,
+       "den": 56.25,
+       "nhan": "Đại Súc",
+       "loi": "ô quẻ Đại Súc, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 56.25,
+       "den": 61.875,
+       "nhan": "Nhu",
+       "loi": "ô quẻ Nhu, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 61.875,
+       "den": 67.5,
+       "nhan": "Tiểu Súc",
+       "loi": "ô quẻ Tiểu Súc, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 67.5,
+       "den": 73.125,
+       "nhan": "Đại Tráng",
+       "loi": "ô quẻ Đại Tráng, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 73.125,
+       "den": 78.75,
+       "nhan": "Đại Hữu",
+       "loi": "ô quẻ Đại Hữu, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 78.75,
+       "den": 84.375,
+       "nhan": "Quải",
+       "loi": "ô quẻ Quải, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 84.375,
+       "den": 90.0,
+       "nhan": "Càn",
+       "loi": "ô quẻ Càn, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 90.0,
+       "den": 95.625,
+       "nhan": "Cấu",
+       "loi": "ô quẻ Cấu, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "moc": true
+      },
+      {
+       "tu": 95.625,
+       "den": 101.25,
+       "nhan": "Đại Quá",
+       "loi": "ô quẻ Đại Quá, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 101.25,
+       "den": 106.875,
+       "nhan": "Đỉnh",
+       "loi": "ô quẻ Đỉnh, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 106.875,
+       "den": 112.5,
+       "nhan": "Hằng",
+       "loi": "ô quẻ Hằng, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 112.5,
+       "den": 118.125,
+       "nhan": "Tốn",
+       "loi": "ô quẻ Tốn, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 118.125,
+       "den": 123.75,
+       "nhan": "Tỉnh",
+       "loi": "ô quẻ Tỉnh, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 123.75,
+       "den": 129.375,
+       "nhan": "Cổ",
+       "loi": "ô quẻ Cổ, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 129.375,
+       "den": 135.0,
+       "nhan": "Thăng",
+       "loi": "ô quẻ Thăng, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 135.0,
+       "den": 140.625,
+       "nhan": "Tụng",
+       "loi": "ô quẻ Tụng, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+       ],
+       "moc": true
+      },
+      {
+       "tu": 140.625,
+       "den": 146.25,
+       "nhan": "Khốn",
+       "loi": "ô quẻ Khốn, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 146.25,
+       "den": 151.875,
+       "nhan": "Vị Tế",
+       "loi": "ô quẻ Vị Tế, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 151.875,
+       "den": 157.5,
+       "nhan": "Giải",
+       "loi": "ô quẻ Giải, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 157.5,
+       "den": 163.125,
+       "nhan": "Hoán",
+       "loi": "ô quẻ Hoán, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 163.125,
+       "den": 168.75,
+       "nhan": "Khảm",
+       "loi": "ô quẻ Khảm, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 168.75,
+       "den": 174.375,
+       "nhan": "Mông",
+       "loi": "ô quẻ Mông, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 174.375,
+       "den": 180.0,
+       "nhan": "Sư",
+       "loi": "ô quẻ Sư, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 180.0,
+       "den": 185.625,
+       "nhan": "Độn",
+       "loi": "ô quẻ Độn, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+       ],
+       "moc": true
+      },
+      {
+       "tu": 185.625,
+       "den": 191.25,
+       "nhan": "Hàm",
+       "loi": "ô quẻ Hàm, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 191.25,
+       "den": 196.875,
+       "nhan": "Lữ",
+       "loi": "ô quẻ Lữ, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 196.875,
+       "den": 202.5,
+       "nhan": "Tiểu Quá",
+       "loi": "ô quẻ Tiểu Quá, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 202.5,
+       "den": 208.125,
+       "nhan": "Tiệm",
+       "loi": "ô quẻ Tiệm, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 208.125,
+       "den": 213.75,
+       "nhan": "Kiển",
+       "loi": "ô quẻ Kiển, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 213.75,
+       "den": 219.375,
+       "nhan": "Cấn",
+       "loi": "ô quẻ Cấn, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 219.375,
+       "den": 225.0,
+       "nhan": "Khiêm",
+       "loi": "ô quẻ Khiêm, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 225.0,
+       "den": 230.625,
+       "nhan": "Bĩ",
+       "loi": "ô quẻ Bĩ, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "moc": true
+      },
+      {
+       "tu": 230.625,
+       "den": 236.25,
+       "nhan": "Tụy",
+       "loi": "ô quẻ Tụy, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 236.25,
+       "den": 241.875,
+       "nhan": "Tấn",
+       "loi": "ô quẻ Tấn, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 241.875,
+       "den": 247.5,
+       "nhan": "Dự",
+       "loi": "ô quẻ Dự, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 247.5,
+       "den": 253.125,
+       "nhan": "Quán",
+       "loi": "ô quẻ Quán, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 253.125,
+       "den": 258.75,
+       "nhan": "Tỷ",
+       "loi": "ô quẻ Tỷ, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 258.75,
+       "den": 264.375,
+       "nhan": "Bác",
+       "loi": "ô quẻ Bác, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 264.375,
+       "den": 270.0,
+       "nhan": "Khôn",
+       "loi": "ô quẻ Khôn, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "moc": false
+      }
+     ],
+     "dang": 0
+    }
+   ],
+   "nguon": {
+    "thien_van": "JPL DE440s, tính bằng skyfield",
+    "lich": "sxtwl (lịch thiên văn Thọ Tinh)",
+    "sach_que_thang": "Kinh Dịch trọn bộ, Ngô Tất Tố dịch và chú giải"
+   }
+  },
+  "sky": {
+   "bodies": [
+    {
+     "name": "sun",
+     "sign": "capricorn",
+     "sign_degree": 1.767,
+     "ecliptic_longitude": 271.767,
+     "is_retrograde": false
+    },
+    {
+     "name": "moon",
+     "sign": "gemini",
+     "sign_degree": 25.234,
+     "ecliptic_longitude": 85.234,
+     "is_retrograde": false
+    },
+    {
+     "name": "mercury",
+     "sign": "sagittarius",
+     "sign_degree": 26.605,
+     "ecliptic_longitude": 266.605,
+     "is_retrograde": false
+    },
+    {
+     "name": "venus",
+     "sign": "scorpio",
+     "sign_degree": 15.389,
+     "ecliptic_longitude": 225.389,
+     "is_retrograde": false
+    },
+    {
+     "name": "mars",
+     "sign": "virgo",
+     "sign_degree": 8.54,
+     "ecliptic_longitude": 158.54,
+     "is_retrograde": false
+    },
+    {
+     "name": "jupiter",
+     "sign": "leo",
+     "sign_degree": 26.842,
+     "ecliptic_longitude": 146.842,
+     "is_retrograde": true
+    },
+    {
+     "name": "saturn",
+     "sign": "aries",
+     "sign_degree": 8.077,
+     "ecliptic_longitude": 8.077,
+     "is_retrograde": false
+    },
+    {
+     "name": "uranus",
+     "sign": "gemini",
+     "sign_degree": 2.578,
+     "ecliptic_longitude": 62.578,
+     "is_retrograde": true
+    },
+    {
+     "name": "neptune",
+     "sign": "aries",
+     "sign_degree": 1.646,
+     "ecliptic_longitude": 1.646,
+     "is_retrograde": false
+    },
+    {
+     "name": "pluto",
+     "sign": "aquarius",
+     "sign_degree": 4.111,
+     "ecliptic_longitude": 304.111,
+     "is_retrograde": false
+    }
+   ]
+  }
+ },
+ "sinh": {
+  "luc": {
+   "luc": {
+    "utc": "1990-05-17T01:30:00Z",
+    "dia_phuong": "1990-05-17T08:30:00+07:00",
+    "mui_gio": "Asia/Ho_Chi_Minh",
+    "thu": "Thứ Năm",
+    "lat": 21.03,
+    "lon": 105.85,
+    "qua_gio_ty": null
+   },
+   "mat_troi": {
+    "kinh_do": 55.9,
+    "tiet_khi": {
+     "ten": "Lập hạ",
+     "kinh_do": 45.0,
+     "bat_dau": "1990-05-06T01:35:26+07:00",
+     "da_qua_ngay": 11.29
+    },
+    "tiet_ke": {
+     "ten": "Tiểu mãn",
+     "kinh_do": 60.0,
+     "luc": "1990-05-21T14:37:23+07:00",
+     "con_ngay": 4.26
+    },
+    "moc": "1990-05-17T05:18:19+07:00",
+    "lan": "1990-05-17T18:27:44+07:00",
+    "ngay_dai_giay": 47365,
+    "so_voi_hom_qua_giay": 49,
+    "que_thang": {
+     "thang_am": 4,
+     "ten": "Kiền",
+     "hao": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "cau": "Quyết hết thì là quẻ thuần Kiền, tức là quẻ về tháng Tư.",
+     "loi_cua": "Bản nghĩa của Chu Hy, ở quẻ Cấu",
+     "trang": 685,
+     "sach": "Kinh Dịch trọn bộ, Ngô Tất Tố dịch và chú giải"
+    }
+   },
+   "mat_trang": {
+    "kinh_do": 316.79,
+    "goc_voi_mat_troi": 260.89,
+    "phan_sang": 0.5792,
+    "ten_pha": "Trăng nửa vành cuối tháng",
+    "ngay_am": 23,
+    "thang_am": 4,
+    "nam_am": 1990,
+    "nam_am_can_chi": "Canh Ngọ",
+    "thang_nhuan": false,
+    "so_ngay_thang": 29,
+    "trang_non_truoc": "1990-04-25T11:27:27+07:00",
+    "trang_tron_truoc": "1990-05-10T02:30:45+07:00",
+    "trang_tron_ke": "1990-06-08T18:01:07+07:00",
+    "trang_non_ke": "1990-05-24T18:47:07+07:00"
+   },
+   "trai_dat": {
+    "gio_chi": "Thìn",
+    "so_gio": 5,
+    "tu_gio": 7,
+    "den_gio": 9
+   },
+   "bon_tru": [
+    {
+     "tru": "nam",
+     "ten": "Năm",
+     "vong": "mat_troi",
+     "cach": "Đổi ở tiết Lập xuân, lúc Mặt trời tới 315°.",
+     "cau": "Ranh giới để phân chia giữa năm trước và năm sau là thời điểm lập xuân.",
+     "sach": "Dự đoán theo Tứ trụ, Thiệu Vĩ Hoa",
+     "trang": 37,
+     "ghi_chu": "Bát Tự đổi năm ở Lập xuân. Tử Vi thì đổi năm ở mồng Một Tết.",
+     "can_chi": "Canh Ngọ"
+    },
+    {
+     "tru": "thang",
+     "ten": "Tháng",
+     "vong": "mat_troi",
+     "cach": "Đổi mỗi khi Mặt trời đi thêm 30°, đúng mười hai tiết đầu tháng.",
+     "cau": "Ranh giới giữa các tháng căn cứ vào tiết lệnh để xác định.",
+     "sach": "Dự đoán theo Tứ trụ, Thiệu Vĩ Hoa",
+     "trang": 41,
+     "ghi_chu": "Đây là tháng theo tiết, khác tháng âm lịch đi theo tuần trăng.",
+     "can_chi": "Tân Tỵ"
+    },
+    {
+     "tru": "ngay",
+     "ten": "Ngày",
+     "vong": "dem",
+     "cach": "Đếm nối nhau sáu mươi ngày một vòng, không dừng, không theo thiên thể nào.",
+     "cau": null,
+     "sach": null,
+     "trang": null,
+     "ghi_chu": "Ngày mới bắt đầu từ giờ Tý, tức 23 giờ đêm.",
+     "can_chi": "Nhâm Ngọ"
+    },
+    {
+     "tru": "gio",
+     "ten": "Giờ",
+     "vong": "trai_dat",
+     "cach": "Trái đất quay một vòng chia làm mười hai giờ, mỗi giờ dài hai tiếng đồng hồ.",
+     "cau": "Việc tính giờ của mỗi ngày là lấy giờ tí tức 23 giờ làm ranh giới. Mỗi giờ trong âm lịch gồm hai tiếng đồng hồ, nên một ngày chỉ có 12 giờ.",
+     "sach": "Dự đoán theo Tứ trụ, Thiệu Vĩ Hoa",
+     "trang": 46,
+     "ghi_chu": null,
+     "can_chi": "Giáp Thìn"
+    }
+   ],
+   "truc": "Trừ",
+   "tu_truong": null,
+   "mai_hoa": {
+    "phep_tinh": {
+     "method_id": "mai_hoa_nntt_v1",
+     "year_branch_idx": 7,
+     "lunar_month": 4,
+     "lunar_day": 23,
+     "hour_branch_idx": 5,
+     "upper_num": 2,
+     "upper_trigram": "Đoài",
+     "lower_num": 7,
+     "lower_trigram": "Cấn",
+     "moving_line": 3,
+     "source_ref": "Thiệu Khang Tiết — Mai Hoa Dịch Số Toàn Tập, Niên Nguyệt Nhật Thời Khởi Quái Pháp."
+    },
+    "can_cu": {
+     "cau": "Căn cứ vào số của năm, số của tháng, số của ngày, mà xác định quẻ trên (thượng quái); căn cứ vào số của năm, số của tháng, số của ngày và số của giờ, để xác định quẻ dưới (hạ quái). Lại dùng tổng hoà của số năm, tháng, ngày, giờ để xác định hào.",
+     "sach": "Mai Hoa Dịch Số, Thiệu Khang Tiết",
+     "trang": 641
+    },
+    "loi_dan": {
+     "cau_han_viet": "Bất động bất chiêm, bất nhân sự bất chiêm.",
+     "nghia": "Không có gì động thì không xem, không có việc thì không xem.",
+     "sach": "Mai Hoa Dịch Số, Thiệu Khang Tiết",
+     "trang": 64
+    }
+   },
+   "muoi_hai_que": [
+    {
+     "thang_am": 11,
+     "ten": "Phục",
+     "hao": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cau": "Trong một năm, Âm thịnh đã cực, ngày Đông chí thì một khí Dương lại sinh ra ở trong đất, cho nên là quẻ Phục.",
+     "loi_cua": "Truyện của Trình Di",
+     "trang": 419
+    },
+    {
+     "thang_am": 12,
+     "ten": "Lâm",
+     "hao": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cau": "Hai khí Dương đương lớn, dần dần lấn bức khí Âm, cho nên là Lâm, tức là quẻ về tháng chạp.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 360
+    },
+    {
+     "thang_am": 1,
+     "ten": "Thái",
+     "hao": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "cau": "Thái là hanh thông, nó là quẻ trời đất giao nhau mà hai khí thông nhau, cho nên là thái, quẻ tháng giêng đó.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 260
+    },
+    {
+     "thang_am": 2,
+     "ten": "Đại Tráng",
+     "hao": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "cau": "Lớn chỉ về Dương, bốn hào Dương thịnh lớn, cho nên là lớn mạnh, tức là quẻ về tháng hai.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 546
+    },
+    {
+     "thang_am": 3,
+     "ten": "Quải",
+     "hao": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "cau": "Quải nghĩa là quyết, tức là khí Dương khơi tháo khí Âm, nó là quẻ về tháng ba.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 669
+    },
+    {
+     "thang_am": 4,
+     "ten": "Kiền",
+     "hao": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "cau": "Quyết hết thì là quẻ thuần Kiền, tức là quẻ về tháng Tư.",
+     "loi_cua": "Bản nghĩa của Chu Hy, ở quẻ Cấu",
+     "trang": 685
+    },
+    {
+     "thang_am": 5,
+     "ten": "Cấu",
+     "hao": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "cau": "Đến quẻ Cấu, rồi một khí Âm có thể hiện được, mới quẻ tháng Năm.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 685
+    },
+    {
+     "thang_am": 6,
+     "ten": "Độn",
+     "hao": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "cau": "Độn là lui tránh, nó là quẻ hai khí Âm lớn dần, khí Dương nên lui tránh, cho nên là trốn, tức là quẻ thuộc về tháng sáu.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 535
+    },
+    {
+     "thang_am": 7,
+     "ten": "Bĩ",
+     "hao": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "cau": "Bĩ là bế tắc, tức là quẻ tháng bảy.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 274
+    },
+    {
+     "thang_am": 8,
+     "ten": "Quán",
+     "hao": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "cau": "Hai hào Dương phải tiêu, chính là quẻ tháng tám.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 371
+    },
+    {
+     "thang_am": 9,
+     "ten": "Bác",
+     "hao": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "cau": "Năm hào Âm ở dưới mà đương sinh, một hào Dương ở trên mà sắp hết, Âm thịnh lớn mà Dương tiêu rụng, đó là quẻ về tháng chín.",
+     "loi_cua": "Bản nghĩa của Chu Hy",
+     "trang": 408
+    },
+    {
+     "thang_am": 10,
+     "ten": "Khôn",
+     "hao": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cau": "Đẽo hết thì là quẻ thuần Khôn, tức quẻ thuộc về tháng mười.",
+     "loi_cua": "Bản nghĩa của Chu Hy, ở quẻ Phục",
+     "trang": 420
+    }
+   ],
+   "hai_bon_tiet": [
+    {
+     "ten": "Xuân phân",
+     "kinh_do": 0
+    },
+    {
+     "ten": "Thanh minh",
+     "kinh_do": 15
+    },
+    {
+     "ten": "Cốc vũ",
+     "kinh_do": 30
+    },
+    {
+     "ten": "Lập hạ",
+     "kinh_do": 45
+    },
+    {
+     "ten": "Tiểu mãn",
+     "kinh_do": 60
+    },
+    {
+     "ten": "Mang chủng",
+     "kinh_do": 75
+    },
+    {
+     "ten": "Hạ chí",
+     "kinh_do": 90
+    },
+    {
+     "ten": "Tiểu thử",
+     "kinh_do": 105
+    },
+    {
+     "ten": "Đại thử",
+     "kinh_do": 120
+    },
+    {
+     "ten": "Lập thu",
+     "kinh_do": 135
+    },
+    {
+     "ten": "Xử thử",
+     "kinh_do": 150
+    },
+    {
+     "ten": "Bạch lộ",
+     "kinh_do": 165
+    },
+    {
+     "ten": "Thu phân",
+     "kinh_do": 180
+    },
+    {
+     "ten": "Hàn lộ",
+     "kinh_do": 195
+    },
+    {
+     "ten": "Sương giáng",
+     "kinh_do": 210
+    },
+    {
+     "ten": "Lập đông",
+     "kinh_do": 225
+    },
+    {
+     "ten": "Tiểu tuyết",
+     "kinh_do": 240
+    },
+    {
+     "ten": "Đại tuyết",
+     "kinh_do": 255
+    },
+    {
+     "ten": "Đông chí",
+     "kinh_do": 270
+    },
+    {
+     "ten": "Tiểu hàn",
+     "kinh_do": 285
+    },
+    {
+     "ten": "Đại hàn",
+     "kinh_do": 300
+    },
+    {
+     "ten": "Lập xuân",
+     "kinh_do": 315
+    },
+    {
+     "ten": "Vũ thủy",
+     "kinh_do": 330
+    },
+    {
+     "ten": "Kinh trập",
+     "kinh_do": 345
+    }
+   ],
+   "phai": [
+    {
+     "id": "tay",
+     "ten": "Chiêm tinh Tây",
+     "loai": "do",
+     "cach": "Mười hai cung đều nhau, mỗi cung 30°, bắt đầu từ chỗ Mặt trời đứng ngày Xuân phân.",
+     "cau": null,
+     "sach": null,
+     "trang": null,
+     "o": [
+      {
+       "tu": 0.0,
+       "den": 30.0,
+       "nhan": "Bạch Dương",
+       "loi": "Mặt trời ở cung Bạch Dương."
+      },
+      {
+       "tu": 30.0,
+       "den": 60.0,
+       "nhan": "Kim Ngưu",
+       "loi": "Mặt trời ở cung Kim Ngưu."
+      },
+      {
+       "tu": 60.0,
+       "den": 90.0,
+       "nhan": "Song Tử",
+       "loi": "Mặt trời ở cung Song Tử."
+      },
+      {
+       "tu": 90.0,
+       "den": 120.0,
+       "nhan": "Cự Giải",
+       "loi": "Mặt trời ở cung Cự Giải."
+      },
+      {
+       "tu": 120.0,
+       "den": 150.0,
+       "nhan": "Sư Tử",
+       "loi": "Mặt trời ở cung Sư Tử."
+      },
+      {
+       "tu": 150.0,
+       "den": 180.0,
+       "nhan": "Xử Nữ",
+       "loi": "Mặt trời ở cung Xử Nữ."
+      },
+      {
+       "tu": 180.0,
+       "den": 210.0,
+       "nhan": "Thiên Bình",
+       "loi": "Mặt trời ở cung Thiên Bình."
+      },
+      {
+       "tu": 210.0,
+       "den": 240.0,
+       "nhan": "Bọ Cạp",
+       "loi": "Mặt trời ở cung Bọ Cạp."
+      },
+      {
+       "tu": 240.0,
+       "den": 270.0,
+       "nhan": "Nhân Mã",
+       "loi": "Mặt trời ở cung Nhân Mã."
+      },
+      {
+       "tu": 270.0,
+       "den": 300.0,
+       "nhan": "Ma Kết",
+       "loi": "Mặt trời ở cung Ma Kết."
+      },
+      {
+       "tu": 300.0,
+       "den": 330.0,
+       "nhan": "Bảo Bình",
+       "loi": "Mặt trời ở cung Bảo Bình."
+      },
+      {
+       "tu": 330.0,
+       "den": 360.0,
+       "nhan": "Song Ngư",
+       "loi": "Mặt trời ở cung Song Ngư."
+      }
+     ],
+     "dang": 1
+    },
+    {
+     "id": "bat_tu",
+     "ten": "Bát Tự",
+     "loai": "do",
+     "cach": "Mười hai tháng tiết. Mặt trời sang ô mới là đổi trụ tháng, bắt đầu từ Lập xuân là tháng Dần.",
+     "cau": "Ranh giới giữa các tháng căn cứ vào tiết lệnh để xác định.",
+     "sach": "Dự đoán theo Tứ trụ, Thiệu Vĩ Hoa",
+     "trang": 41,
+     "o": [
+      {
+       "tu": 255.0,
+       "den": 285.0,
+       "nhan": "Tý",
+       "loi": "tháng Tý, tính từ tiết Đại tuyết."
+      },
+      {
+       "tu": 285.0,
+       "den": 315.0,
+       "nhan": "Sửu",
+       "loi": "tháng Sửu, tính từ tiết Tiểu hàn."
+      },
+      {
+       "tu": 315.0,
+       "den": 345.0,
+       "nhan": "Dần",
+       "loi": "tháng Dần, tính từ tiết Lập xuân."
+      },
+      {
+       "tu": 345.0,
+       "den": 375.0,
+       "nhan": "Mão",
+       "loi": "tháng Mão, tính từ tiết Kinh trập."
+      },
+      {
+       "tu": 15.0,
+       "den": 45.0,
+       "nhan": "Thìn",
+       "loi": "tháng Thìn, tính từ tiết Thanh minh."
+      },
+      {
+       "tu": 45.0,
+       "den": 75.0,
+       "nhan": "Tỵ",
+       "loi": "tháng Tỵ, tính từ tiết Lập hạ."
+      },
+      {
+       "tu": 75.0,
+       "den": 105.0,
+       "nhan": "Ngọ",
+       "loi": "tháng Ngọ, tính từ tiết Mang chủng."
+      },
+      {
+       "tu": 105.0,
+       "den": 135.0,
+       "nhan": "Mùi",
+       "loi": "tháng Mùi, tính từ tiết Tiểu thử."
+      },
+      {
+       "tu": 135.0,
+       "den": 165.0,
+       "nhan": "Thân",
+       "loi": "tháng Thân, tính từ tiết Lập thu."
+      },
+      {
+       "tu": 165.0,
+       "den": 195.0,
+       "nhan": "Dậu",
+       "loi": "tháng Dậu, tính từ tiết Bạch lộ."
+      },
+      {
+       "tu": 195.0,
+       "den": 225.0,
+       "nhan": "Tuất",
+       "loi": "tháng Tuất, tính từ tiết Hàn lộ."
+      },
+      {
+       "tu": 225.0,
+       "den": 255.0,
+       "nhan": "Hợi",
+       "loi": "tháng Hợi, tính từ tiết Lập đông."
+      }
+     ],
+     "dang": 5
+    },
+    {
+     "id": "tu_vi",
+     "ten": "Tử Vi",
+     "loai": "ky_hieu",
+     "cach": "Mười hai cung của lá số nếu có người sinh đúng lúc này. Cung Mệnh tính từ tháng âm lịch và giờ, nên cứ hai tiếng lại sang ô khác. Đây là ký hiệu của lá số, không phải sao trên trời.",
+     "cau": "Bắt đầu từ cung Dần là tháng Giêng, đếm theo chiều thuận đến tháng sinh, rồi từ cung ấy, gọi là giờ Tý, đếm theo chiều nghịch đến giờ sinh, ngừng lại ở cung nào, an Mệnh ở cung đó.",
+     "sach": "Tử Vi Đẩu Số Tân Biên, Vân Đằng Thái Thứ Lang",
+     "trang": 7,
+     "o": [
+      {
+       "tu": 255.0,
+       "den": 285.0,
+       "nhan": "Tý · Huynh Đệ",
+       "loi": "cung Mệnh ở Tý, có Vũ Khúc và Thiên Phủ.",
+       "sao": [
+        "Vũ Khúc",
+        "Thiên Phủ"
+       ]
+      },
+      {
+       "tu": 285.0,
+       "den": 315.0,
+       "nhan": "Sửu · Mệnh",
+       "loi": "cung Mệnh ở Sửu, có Thái Dương và Thái Âm.",
+       "sao": [
+        "Thái Dương",
+        "Thái Âm"
+       ]
+      },
+      {
+       "tu": 315.0,
+       "den": 345.0,
+       "nhan": "Dần · Phụ Mẫu",
+       "loi": "cung Mệnh ở Dần, có Tham Lang.",
+       "sao": [
+        "Tham Lang"
+       ]
+      },
+      {
+       "tu": 345.0,
+       "den": 375.0,
+       "nhan": "Mão · Phúc Đức",
+       "loi": "cung Mệnh ở Mão, có Thiên Cơ và Cự Môn.",
+       "sao": [
+        "Thiên Cơ",
+        "Cự Môn"
+       ]
+      },
+      {
+       "tu": 15.0,
+       "den": 45.0,
+       "nhan": "Thìn · Điền Trạch",
+       "loi": "cung Mệnh ở Thìn, có Tử Vi và Thiên Tướng.",
+       "sao": [
+        "Tử Vi",
+        "Thiên Tướng"
+       ]
+      },
+      {
+       "tu": 45.0,
+       "den": 75.0,
+       "nhan": "Tỵ · Quan Lộc",
+       "loi": "cung Mệnh ở Tỵ, có Thiên Lương.",
+       "sao": [
+        "Thiên Lương"
+       ]
+      },
+      {
+       "tu": 75.0,
+       "den": 105.0,
+       "nhan": "Ngọ · Nô Bộc",
+       "loi": "cung Mệnh ở Ngọ, có Thất Sát.",
+       "sao": [
+        "Thất Sát"
+       ]
+      },
+      {
+       "tu": 105.0,
+       "den": 135.0,
+       "nhan": "Mùi · Thiên Di",
+       "loi": "cung Mệnh ở Mùi, không có chính tinh.",
+       "sao": []
+      },
+      {
+       "tu": 135.0,
+       "den": 165.0,
+       "nhan": "Thân · Tật Ách",
+       "loi": "cung Mệnh ở Thân, có Liêm Trinh.",
+       "sao": [
+        "Liêm Trinh"
+       ]
+      },
+      {
+       "tu": 165.0,
+       "den": 195.0,
+       "nhan": "Dậu · Tài Bạch",
+       "loi": "cung Mệnh ở Dậu, không có chính tinh.",
+       "sao": []
+      },
+      {
+       "tu": 195.0,
+       "den": 225.0,
+       "nhan": "Tuất · Tử Tức",
+       "loi": "cung Mệnh ở Tuất, có Phá Quân.",
+       "sao": [
+        "Phá Quân"
+       ]
+      },
+      {
+       "tu": 225.0,
+       "den": 255.0,
+       "nhan": "Hợi · Phu Thê",
+       "loi": "cung Mệnh ở Hợi, có Thiên Đồng.",
+       "sao": [
+        "Thiên Đồng"
+       ]
+      }
+     ],
+     "dang": 1
+    },
+    {
+     "id": "kinh_dich",
+     "ten": "Kinh Dịch",
+     "loai": "ky_hieu",
+     "cach": "Mười hai quẻ của mười hai tháng âm lịch. Từ Đông chí mỗi tháng thêm một vạch liền ở dưới, từ Hạ chí mỗi tháng thêm một vạch đứt.",
+     "cau": "Trong một năm, Âm thịnh đã cực, ngày Đông chí thì một khí Dương lại sinh ra ở trong đất, cho nên là quẻ Phục.",
+     "sach": "Kinh Dịch trọn bộ, Ngô Tất Tố dịch và chú giải",
+     "trang": 419,
+     "o": [
+      {
+       "tu": 255.0,
+       "den": 285.0,
+       "nhan": "Phục",
+       "loi": "quẻ Phục, quẻ của tháng 11 âm lịch.",
+       "hao": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "thang_am": 11
+      },
+      {
+       "tu": 285.0,
+       "den": 315.0,
+       "nhan": "Lâm",
+       "loi": "quẻ Lâm, quẻ của tháng 12 âm lịch.",
+       "hao": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       "thang_am": 12
+      },
+      {
+       "tu": 315.0,
+       "den": 345.0,
+       "nhan": "Thái",
+       "loi": "quẻ Thái, quẻ của tháng 1 âm lịch.",
+       "hao": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       "thang_am": 1
+      },
+      {
+       "tu": 345.0,
+       "den": 375.0,
+       "nhan": "Đại Tráng",
+       "loi": "quẻ Đại Tráng, quẻ của tháng 2 âm lịch.",
+       "hao": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+       ],
+       "thang_am": 2
+      },
+      {
+       "tu": 15.0,
+       "den": 45.0,
+       "nhan": "Quải",
+       "loi": "quẻ Quải, quẻ của tháng 3 âm lịch.",
+       "hao": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+       ],
+       "thang_am": 3
+      },
+      {
+       "tu": 45.0,
+       "den": 75.0,
+       "nhan": "Kiền",
+       "loi": "quẻ Kiền, quẻ của tháng 4 âm lịch.",
+       "hao": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "thang_am": 4
+      },
+      {
+       "tu": 75.0,
+       "den": 105.0,
+       "nhan": "Cấu",
+       "loi": "quẻ Cấu, quẻ của tháng 5 âm lịch.",
+       "hao": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "thang_am": 5
+      },
+      {
+       "tu": 105.0,
+       "den": 135.0,
+       "nhan": "Độn",
+       "loi": "quẻ Độn, quẻ của tháng 6 âm lịch.",
+       "hao": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+       ],
+       "thang_am": 6
+      },
+      {
+       "tu": 135.0,
+       "den": 165.0,
+       "nhan": "Bĩ",
+       "loi": "quẻ Bĩ, quẻ của tháng 7 âm lịch.",
+       "hao": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "thang_am": 7
+      },
+      {
+       "tu": 165.0,
+       "den": 195.0,
+       "nhan": "Quán",
+       "loi": "quẻ Quán, quẻ của tháng 8 âm lịch.",
+       "hao": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+       ],
+       "thang_am": 8
+      },
+      {
+       "tu": 195.0,
+       "den": 225.0,
+       "nhan": "Bác",
+       "loi": "quẻ Bác, quẻ của tháng 9 âm lịch.",
+       "hao": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       "thang_am": 9
+      },
+      {
+       "tu": 225.0,
+       "den": 255.0,
+       "nhan": "Khôn",
+       "loi": "quẻ Khôn, quẻ của tháng 10 âm lịch.",
+       "hao": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "thang_am": 10
+      }
+     ],
+     "dang": 5
+    },
+    {
+     "id": "mai_hoa",
+     "ten": "Mai Hoa",
+     "loai": "ky_hieu",
+     "cach": "Tám quẻ mạnh lên theo mùa: Chấn, Tốn mùa xuân; Ly mùa hạ; Càn, Đoài mùa thu; Khảm mùa đông; Khôn, Cấn ở tháng cuối mỗi mùa.",
+     "cau": "“Chấn” “Tốn” Mộc: vượng ư xuân. “Ly” Hoả: vượng ư hạ. “Càn” “Đoài” Kim: vượng ư thu. “Khảm” Thuỷ: vượng ư đông. “Khôn” “Cấn” Thổ: vượng ư Thìn, Tuất, Sửu, Mùi.",
+     "sach": "Mai Hoa Dịch Số, Thiệu Khang Tiết",
+     "trang": 24,
+     "o": [
+      {
+       "tu": 315.0,
+       "den": 375.0,
+       "nhan": "Chấn · Tốn",
+       "loi": "mùa xuân, Chấn và Tốn thuộc Mộc đang mạnh."
+      },
+      {
+       "tu": 15.0,
+       "den": 45.0,
+       "nhan": "Khôn · Cấn",
+       "loi": "tháng Thìn, Khôn và Cấn thuộc Thổ đang mạnh."
+      },
+      {
+       "tu": 45.0,
+       "den": 105.0,
+       "nhan": "Ly",
+       "loi": "mùa hạ, Ly thuộc Hoả đang mạnh."
+      },
+      {
+       "tu": 105.0,
+       "den": 135.0,
+       "nhan": "Khôn · Cấn",
+       "loi": "tháng Mùi, Khôn và Cấn thuộc Thổ đang mạnh."
+      },
+      {
+       "tu": 135.0,
+       "den": 195.0,
+       "nhan": "Càn · Đoài",
+       "loi": "mùa thu, Càn và Đoài thuộc Kim đang mạnh."
+      },
+      {
+       "tu": 195.0,
+       "den": 225.0,
+       "nhan": "Khôn · Cấn",
+       "loi": "tháng Tuất, Khôn và Cấn thuộc Thổ đang mạnh."
+      },
+      {
+       "tu": 225.0,
+       "den": 285.0,
+       "nhan": "Khảm",
+       "loi": "mùa đông, Khảm thuộc Thuỷ đang mạnh."
+      },
+      {
+       "tu": 285.0,
+       "den": 315.0,
+       "nhan": "Khôn · Cấn",
+       "loi": "tháng Sửu, Khôn và Cấn thuộc Thổ đang mạnh."
+      }
+     ],
+     "dang": 2
+    },
+    {
+     "id": "ha_lac",
+     "ten": "Hà Lạc",
+     "loai": "ky_hieu",
+     "cach": "Bốn quẻ Hoá Công, đổi ở hai ngày chí và hai ngày phân.",
+     "cau": "Sinh sau Đông Chí, trước Xuân Phân: Khảm. Sinh sau Xuân Phân, trước Hạ Chí: Chấn. Sinh sau Hạ Chí, trước Thu Phân: Li. Sinh sau Thu Phân, trước Đông Chí: Đoài.",
+     "sach": "Tám chữ Hà Lạc và quỹ đạo đời người, Xuân Cang",
+     "trang": 37,
+     "o": [
+      {
+       "tu": 270.0,
+       "den": 360.0,
+       "nhan": "Khảm",
+       "loi": "sau Đông chí, trước Xuân phân: quẻ Hoá Công là Khảm."
+      },
+      {
+       "tu": 0.0,
+       "den": 90.0,
+       "nhan": "Chấn",
+       "loi": "sau Xuân phân, trước Hạ chí: quẻ Hoá Công là Chấn."
+      },
+      {
+       "tu": 90.0,
+       "den": 180.0,
+       "nhan": "Ly",
+       "loi": "sau Hạ chí, trước Thu phân: quẻ Hoá Công là Ly."
+      },
+      {
+       "tu": 180.0,
+       "den": 270.0,
+       "nhan": "Đoài",
+       "loi": "sau Thu phân, trước Đông chí: quẻ Hoá Công là Đoài."
+      }
+     ],
+     "dang": 1
+    },
+    {
+     "id": "ky_mon",
+     "ten": "Kỳ Môn",
+     "loai": "ky_hieu",
+     "cach": "Chia năm làm hai nửa: nửa ngày dài dần và nửa ngày ngắn dần.",
+     "cau": "Từ Đông chí đến Mang Chủng là Dương độn; Từ Hạ chí đến Đại tuyết là Âm độn.",
+     "sach": "Kỳ Môn Độn Giáp, Đàm Liên",
+     "trang": 54,
+     "o": [
+      {
+       "tu": 270.0,
+       "den": 450.0,
+       "nhan": "Dương độn",
+       "loi": "nửa năm Dương độn, từ Đông chí tới trước Hạ chí."
+      },
+      {
+       "tu": 90.0,
+       "den": 270.0,
+       "nhan": "Âm độn",
+       "loi": "nửa năm Âm độn, từ Hạ chí tới trước Đông chí."
+      }
+     ],
+     "dang": 0
+    },
+    {
+     "id": "hoang_cuc",
+     "ten": "Hoàng Cực",
+     "loai": "ky_hieu",
+     "cach": "Vòng 64 quẻ Tiên Thiên của Thiệu Khang Tiết. Quẻ Phục mở đầu ở Đông chí, quẻ Cấu ở Hạ chí; vạch trong cùng là hào dưới cùng.",
+     "cau": "乾为夏至,泰、履为立夏,临、同人为春分,明夷、无妄为立春 … 姤亦为夏至,讼、升为立秋,遁、师为秋分,谦、否为立冬,坤、复为冬至。",
+     "nghia": "Càn là Hạ chí; Thái, Lý là Lập hạ; Lâm, Đồng Nhân là Xuân phân; Minh Di, Vô Vọng là Lập xuân. Cấu cũng là Hạ chí; Tụng, Thăng là Lập thu; Độn, Sư là Thu phân; Khiêm, Bĩ là Lập đông; Khôn, Phục là Đông chí.",
+     "sach": "Hoàng Cực Kinh Thế Thư Kim Thuyết, quyển thượng",
+     "trang": 394,
+     "o": [
+      {
+       "tu": 270.0,
+       "den": 275.625,
+       "nhan": "Phục",
+       "loi": "ô quẻ Phục, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "moc": true
+      },
+      {
+       "tu": 275.625,
+       "den": 281.25,
+       "nhan": "Di",
+       "loi": "ô quẻ Di, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 281.25,
+       "den": 286.875,
+       "nhan": "Truân",
+       "loi": "ô quẻ Truân, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 286.875,
+       "den": 292.5,
+       "nhan": "Ích",
+       "loi": "ô quẻ Ích, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 292.5,
+       "den": 298.125,
+       "nhan": "Chấn",
+       "loi": "ô quẻ Chấn, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 298.125,
+       "den": 303.75,
+       "nhan": "Phệ Hạp",
+       "loi": "ô quẻ Phệ Hạp, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 303.75,
+       "den": 309.375,
+       "nhan": "Tùy",
+       "loi": "ô quẻ Tùy, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 309.375,
+       "den": 315.0,
+       "nhan": "Vô Vọng",
+       "loi": "ô quẻ Vô Vọng, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 315.0,
+       "den": 320.625,
+       "nhan": "Minh Di",
+       "loi": "ô quẻ Minh Di, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       "moc": true
+      },
+      {
+       "tu": 320.625,
+       "den": 326.25,
+       "nhan": "Bí",
+       "loi": "ô quẻ Bí, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 326.25,
+       "den": 331.875,
+       "nhan": "Ký Tế",
+       "loi": "ô quẻ Ký Tế, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 331.875,
+       "den": 337.5,
+       "nhan": "Gia Nhân",
+       "loi": "ô quẻ Gia Nhân, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 337.5,
+       "den": 343.125,
+       "nhan": "Phong",
+       "loi": "ô quẻ Phong, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 343.125,
+       "den": 348.75,
+       "nhan": "Ly",
+       "loi": "ô quẻ Ly, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 348.75,
+       "den": 354.375,
+       "nhan": "Cách",
+       "loi": "ô quẻ Cách, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 354.375,
+       "den": 360.0,
+       "nhan": "Đồng Nhân",
+       "loi": "ô quẻ Đồng Nhân, một trong 64 quẻ.",
+       "hao": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 0.0,
+       "den": 5.625,
+       "nhan": "Lâm",
+       "loi": "ô quẻ Lâm, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       "moc": true
+      },
+      {
+       "tu": 5.625,
+       "den": 11.25,
+       "nhan": "Tổn",
+       "loi": "ô quẻ Tổn, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 11.25,
+       "den": 16.875,
+       "nhan": "Tiết",
+       "loi": "ô quẻ Tiết, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 16.875,
+       "den": 22.5,
+       "nhan": "Trung Phu",
+       "loi": "ô quẻ Trung Phu, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 22.5,
+       "den": 28.125,
+       "nhan": "Quy Muội",
+       "loi": "ô quẻ Quy Muội, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 28.125,
+       "den": 33.75,
+       "nhan": "Khuê",
+       "loi": "ô quẻ Khuê, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 33.75,
+       "den": 39.375,
+       "nhan": "Đoài",
+       "loi": "ô quẻ Đoài, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 39.375,
+       "den": 45.0,
+       "nhan": "Lý",
+       "loi": "ô quẻ Lý, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 45.0,
+       "den": 50.625,
+       "nhan": "Thái",
+       "loi": "ô quẻ Thái, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       "moc": true
+      },
+      {
+       "tu": 50.625,
+       "den": 56.25,
+       "nhan": "Đại Súc",
+       "loi": "ô quẻ Đại Súc, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 56.25,
+       "den": 61.875,
+       "nhan": "Nhu",
+       "loi": "ô quẻ Nhu, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 61.875,
+       "den": 67.5,
+       "nhan": "Tiểu Súc",
+       "loi": "ô quẻ Tiểu Súc, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 67.5,
+       "den": 73.125,
+       "nhan": "Đại Tráng",
+       "loi": "ô quẻ Đại Tráng, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 73.125,
+       "den": 78.75,
+       "nhan": "Đại Hữu",
+       "loi": "ô quẻ Đại Hữu, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 78.75,
+       "den": 84.375,
+       "nhan": "Quải",
+       "loi": "ô quẻ Quải, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 84.375,
+       "den": 90.0,
+       "nhan": "Càn",
+       "loi": "ô quẻ Càn, một trong 64 quẻ.",
+       "hao": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 90.0,
+       "den": 95.625,
+       "nhan": "Cấu",
+       "loi": "ô quẻ Cấu, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "moc": true
+      },
+      {
+       "tu": 95.625,
+       "den": 101.25,
+       "nhan": "Đại Quá",
+       "loi": "ô quẻ Đại Quá, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 101.25,
+       "den": 106.875,
+       "nhan": "Đỉnh",
+       "loi": "ô quẻ Đỉnh, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 106.875,
+       "den": 112.5,
+       "nhan": "Hằng",
+       "loi": "ô quẻ Hằng, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 112.5,
+       "den": 118.125,
+       "nhan": "Tốn",
+       "loi": "ô quẻ Tốn, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 118.125,
+       "den": 123.75,
+       "nhan": "Tỉnh",
+       "loi": "ô quẻ Tỉnh, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 123.75,
+       "den": 129.375,
+       "nhan": "Cổ",
+       "loi": "ô quẻ Cổ, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 129.375,
+       "den": 135.0,
+       "nhan": "Thăng",
+       "loi": "ô quẻ Thăng, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 135.0,
+       "den": 140.625,
+       "nhan": "Tụng",
+       "loi": "ô quẻ Tụng, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+       ],
+       "moc": true
+      },
+      {
+       "tu": 140.625,
+       "den": 146.25,
+       "nhan": "Khốn",
+       "loi": "ô quẻ Khốn, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 146.25,
+       "den": 151.875,
+       "nhan": "Vị Tế",
+       "loi": "ô quẻ Vị Tế, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 151.875,
+       "den": 157.5,
+       "nhan": "Giải",
+       "loi": "ô quẻ Giải, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 157.5,
+       "den": 163.125,
+       "nhan": "Hoán",
+       "loi": "ô quẻ Hoán, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 163.125,
+       "den": 168.75,
+       "nhan": "Khảm",
+       "loi": "ô quẻ Khảm, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 168.75,
+       "den": 174.375,
+       "nhan": "Mông",
+       "loi": "ô quẻ Mông, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 174.375,
+       "den": 180.0,
+       "nhan": "Sư",
+       "loi": "ô quẻ Sư, một trong 64 quẻ.",
+       "hao": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 180.0,
+       "den": 185.625,
+       "nhan": "Độn",
+       "loi": "ô quẻ Độn, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+       ],
+       "moc": true
+      },
+      {
+       "tu": 185.625,
+       "den": 191.25,
+       "nhan": "Hàm",
+       "loi": "ô quẻ Hàm, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 191.25,
+       "den": 196.875,
+       "nhan": "Lữ",
+       "loi": "ô quẻ Lữ, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 196.875,
+       "den": 202.5,
+       "nhan": "Tiểu Quá",
+       "loi": "ô quẻ Tiểu Quá, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 202.5,
+       "den": 208.125,
+       "nhan": "Tiệm",
+       "loi": "ô quẻ Tiệm, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 208.125,
+       "den": 213.75,
+       "nhan": "Kiển",
+       "loi": "ô quẻ Kiển, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 213.75,
+       "den": 219.375,
+       "nhan": "Cấn",
+       "loi": "ô quẻ Cấn, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 219.375,
+       "den": 225.0,
+       "nhan": "Khiêm",
+       "loi": "ô quẻ Khiêm, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 225.0,
+       "den": 230.625,
+       "nhan": "Bĩ",
+       "loi": "ô quẻ Bĩ, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "moc": true
+      },
+      {
+       "tu": 230.625,
+       "den": 236.25,
+       "nhan": "Tụy",
+       "loi": "ô quẻ Tụy, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 236.25,
+       "den": 241.875,
+       "nhan": "Tấn",
+       "loi": "ô quẻ Tấn, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 241.875,
+       "den": 247.5,
+       "nhan": "Dự",
+       "loi": "ô quẻ Dự, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 247.5,
+       "den": 253.125,
+       "nhan": "Quán",
+       "loi": "ô quẻ Quán, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 253.125,
+       "den": 258.75,
+       "nhan": "Tỷ",
+       "loi": "ô quẻ Tỷ, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ],
+       "moc": false
+      },
+      {
+       "tu": 258.75,
+       "den": 264.375,
+       "nhan": "Bác",
+       "loi": "ô quẻ Bác, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       "moc": false
+      },
+      {
+       "tu": 264.375,
+       "den": 270.0,
+       "nhan": "Khôn",
+       "loi": "ô quẻ Khôn, một trong 64 quẻ.",
+       "hao": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "moc": false
+      }
+     ],
+     "dang": 25
+    }
+   ],
+   "nguon": {
+    "thien_van": "JPL DE440s, tính bằng skyfield",
+    "lich": "sxtwl (lịch thiên văn Thọ Tinh)",
+    "sach_que_thang": "Kinh Dịch trọn bộ, Ngô Tất Tố dịch và chú giải"
+   }
+  },
+  "sky": {
+   "bodies": [
+    {
+     "name": "sun",
+     "sign": "taurus",
+     "sign_degree": 25.902,
+     "ecliptic_longitude": 55.902,
+     "is_retrograde": false
+    },
+    {
+     "name": "moon",
+     "sign": "aquarius",
+     "sign_degree": 16.794,
+     "ecliptic_longitude": 316.794,
+     "is_retrograde": false
+    },
+    {
+     "name": "mercury",
+     "sign": "taurus",
+     "sign_degree": 7.917,
+     "ecliptic_longitude": 37.917,
+     "is_retrograde": true
+    },
+    {
+     "name": "venus",
+     "sign": "aries",
+     "sign_degree": 14.602,
+     "ecliptic_longitude": 14.602,
+     "is_retrograde": false
+    },
+    {
+     "name": "mars",
+     "sign": "pisces",
+     "sign_degree": 19.494,
+     "ecliptic_longitude": 349.494,
+     "is_retrograde": false
+    },
+    {
+     "name": "jupiter",
+     "sign": "cancer",
+     "sign_degree": 9.839,
+     "ecliptic_longitude": 99.839,
+     "is_retrograde": false
+    },
+    {
+     "name": "saturn",
+     "sign": "capricorn",
+     "sign_degree": 25.221,
+     "ecliptic_longitude": 295.221,
+     "is_retrograde": true
+    },
+    {
+     "name": "uranus",
+     "sign": "capricorn",
+     "sign_degree": 9.145,
+     "ecliptic_longitude": 279.145,
+     "is_retrograde": true
+    },
+    {
+     "name": "neptune",
+     "sign": "capricorn",
+     "sign_degree": 14.329,
+     "ecliptic_longitude": 284.329,
+     "is_retrograde": true
+    },
+    {
+     "name": "pluto",
+     "sign": "scorpio",
+     "sign_degree": 16.124,
+     "ecliptic_longitude": 226.124,
+     "is_retrograde": true
+    }
+   ]
+  }
+ }
+}

@@ -173,12 +173,12 @@ Mục tiêu: chuẩn hóa rule để backend/frontend/test dùng cùng một ngu
   - `cycle_60_idx`, `month_idx`, `hour_idx`
 - **Logic**:
   - Chuyển đổi âm lịch cơ bản theo lịch VN.
-  - Suy ra thứ trong tuần, trực ngày và nhãn vận hạn mức cơ bản cho năm/tháng/ngày/giờ.
+  - Suy ra thứ trong tuần và trực ngày (chi ngày so với chi tháng). Nhãn vận hạn Cát / Bình / Hung đã bỏ ngày 2026-12-23
+    (ADR-0034): nó lấy số dư chia ba, không dựa sách nào.
 - **Output**:
   - `almanac.lunar_date`
   - `almanac.weekday_vi`
   - `almanac.truc_of_day`
-  - `almanac.annual_fortune`, `monthly_fortune`, `daily_fortune`, `hourly_fortune`
 - **Confidence**: `medium-low` (khung vận hành cơ bản cho MVP, chưa bao trùm toàn bộ thần sát Bắc phái)
 - **TestHint**:
   - Với cùng timestamp/timezone, block `almanac` phải ổn định và lặp lại.
