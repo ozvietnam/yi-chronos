@@ -215,6 +215,14 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(chu).toContain(`cách tiết ${st.dai_van.reference_tiet_khi_name}`);
   });
 
+  it("dụng thần có lực hay không: kê đủ các điều trên lá, kèm lời sách", () => {
+    const suc = MAU.bat_tu_state.dung_than.suc;
+    const khoi = host.querySelector('[data-test="suc-dung-than"]').textContent.replace(/\s+/g, " ");
+    expect(suc.ke.length).toBeGreaterThan(2);
+    for (const k of suc.ke) expect(khoi).toContain(k);
+    for (const c of suc.loi_sach) expect(khoi).toContain(`«${c.cau}» (tr. ${c.trang})`);
+  });
+
   it("chỗ sách khác nói khác đứng cạnh kết quả của sách làm chuẩn, có câu và trang của cả hai", () => {
     const chu = host.textContent.replace(/\s+/g, " ");
     const ds = MAU.bat_tu_state.di_biet_sach;
@@ -222,7 +230,7 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(ds.map((d) => d.ma)).toEqual(["thien_at_can_canh", "truong_sinh_can_am", "hinh_hai", "sao_cha", "sao_chong_la_nu"]);
     for (const d of MAU.bat_tu_state.dong_dang_sach) {
       expect(chu).toContain(d.y);
-      for (const c of [...d.cac_cau, d.noi_khac].filter(Boolean)) expect(chu).toContain(`${c.sach}: «${c.cau}» (tr. ${c.trang})`);
+      for (const c of [...d.cac_cau, ...d.noi_khac]) expect(chu).toContain(`${c.sach}: «${c.cau}» (tr. ${c.trang})`);
     }
     for (const d of ds) {
       expect(chu).toContain(d.tieu_de);

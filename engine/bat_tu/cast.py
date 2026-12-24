@@ -11,6 +11,7 @@ from .dai_van import build_dai_van_chart
 from .dung_than import chon_dung_than
 from .ngu_hanh import count_elements
 from .do_vuong import danh_gia_nhat_chu
+from .suc_dung_than import suc_dung_than
 from .than_sat import LOI_DAN_THAN_SAT, detect_than_sat, gom_theo_sao, khong_vong_cua_ngay
 from .thap_than import THAP_THAN_FAMILY, thap_than_of
 from .truong_sinh import compute_truong_sinh_chart
@@ -105,6 +106,9 @@ def cast_bat_tu(
         so_ngay_toi_tiet = (tiet_sau(gio_dong_ho)[1] - gio_dong_ho).total_seconds() / 86400
     dm_assessment = danh_gia_nhat_chu(base["pillars"], so_ngay_toi_tiet_sau=so_ngay_toi_tiet)
 
+    for c in dm_assessment["do_vuong"]["can"]:
+        pillars_annotated[c["tru"]]["stem_do"] = c["do"]
+
     # Build a compact summary of the chart's 10-god distribution.
     thap_than_distribution: dict[str, int] = {}
     for pos in ("year", "month", "hour"):     # skip 'day' (= Bản thân)
@@ -147,6 +151,11 @@ def cast_bat_tu(
         month_branch=month_branch,
     )
 
+    dung_than["suc"] = suc_dung_than(base["pillars"], dung_than["dung_than_element"], dm_assessment)
+    hai = dung_than.get("cach_doc_thu_hai")
+    if hai and not hai["trung_dung_than"]:
+        hai["suc"] = suc_dung_than(base["pillars"], hai["dung_than_element"], dm_assessment)
+
     return {
         "method_id": METHOD_ID,
         "source_ref": SOURCE_REF,
@@ -179,8 +188,9 @@ def cast_bat_tu(
         "khong_vong": {"chi": list(khong_vong), "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 321–322"},
         "nguon_bon_tru": PILLAR_DOMAIN_NGUON,
         "lay_cung": lay_cung(base["pillars"]),
-        "dong_dang_sach": dong_dang(),
-        "di_biet_sach": di_biet_cua_la(base["pillars"], gender, dung_than["dung_than_element"]),
+        "dong_dang_sach": dong_dang(gender),
+        "di_biet_sach": di_biet_cua_la(base["pillars"], gender, dung_than["dung_than_element"],
+                                       vuong="Vượng" in dm_assessment["strength_label"]),
         "dai_van": dai_van,
         "dung_than": dung_than,
         # cach_cuc is already a dict (classify_cach_cuc returns CachCucResult.to_dict())

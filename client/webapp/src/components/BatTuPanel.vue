@@ -662,6 +662,18 @@ function formatSolarDateTime(iso) {
           </div>
         </div>
         <p class="dt-reason">{{ batTuData.dung_than.dung_than_reason }}</p>
+        <div class="dt-suc" v-if="batTuData.dung_than.suc" data-test="suc-dung-than">
+          <p class="ts-hai-cach"><strong>Dụng thần có lực không?</strong>
+            Sách dặn: «{{ batTuData.dung_than.suc.loi_sach[0].cau }}» (tr. {{ batTuData.dung_than.suc.loi_sach[0].trang }})</p>
+          <ul class="dt-suc-ke">
+            <li v-for="(k, i) in batTuData.dung_than.suc.ke" :key="i">{{ k }}</li>
+          </ul>
+          <details class="ts-sach">
+            <summary>Đọc mấy điều này thế nào · tr. {{ batTuData.dung_than.suc.loi_sach[1].trang }}, {{ batTuData.dung_than.suc.loi_sach[2].trang }}</summary>
+            <p class="ts-cach-tra" v-for="(c, i) in batTuData.dung_than.suc.loi_sach.slice(1)" :key="i">«{{ c.cau }}» (tr. {{ c.trang }})</p>
+            <p class="ts-nguon">{{ batTuData.dung_than.suc.loi_dan }}</p>
+          </details>
+        </div>
         <div class="dt-doc-hai" v-if="batTuData.dung_than.cach_doc_thu_hai" data-test="dung-than-doc-hai">
           <p class="ts-hai-cach"><strong>Cách đọc thứ hai.</strong> {{ batTuData.dung_than.cach_doc_thu_hai.vi_sao }}</p>
           <p class="dt-doc-hai-trio">
@@ -671,6 +683,8 @@ function formatSolarDateTime(iso) {
             kỵ thần: <b>{{ batTuData.dung_than.cach_doc_thu_hai.ky_than_element }}</b>
           </p>
           <p class="dt-reason">{{ batTuData.dung_than.cach_doc_thu_hai.dung_than_reason }}</p>
+          <p class="dt-reason" v-if="batTuData.dung_than.cach_doc_thu_hai.suc" data-test="suc-doc-hai">
+            {{ batTuData.dung_than.cach_doc_thu_hai.suc.ke.join(' ') }}</p>
           <p class="ts-nguon" v-if="batTuData.dung_than.cach_doc_thu_hai.trung_dung_than">
             Hai cách đọc cùng ra một hành dụng thần.
           </p>
@@ -815,7 +829,7 @@ function formatSolarDateTime(iso) {
           <p v-for="d in batTuData.dong_dang_sach" :key="d.y" class="tn-narr">
             <b>{{ d.y }}.</b>
             <span v-for="c in d.cac_cau" :key="c.sach" class="tn-loi-sach">{{ c.sach }}: «{{ c.cau }}» (tr. {{ c.trang }})</span>
-            <span v-if="d.noi_khac" class="tn-loi-sach">Nói khác: {{ d.noi_khac.sach }}: «{{ d.noi_khac.cau }}» (tr. {{ d.noi_khac.trang }})</span>
+            <span v-for="c in d.noi_khac" :key="c.sach + c.trang" class="tn-loi-sach">Nói khác: {{ c.sach }}: «{{ c.cau }}» (tr. {{ c.trang }})</span>
           </p>
         </details>
         <details v-for="d in batTuData.di_biet_sach" :key="d.ma" class="lc-cung">
@@ -3550,6 +3564,12 @@ function formatSolarDateTime(iso) {
   line-height: 1.55;
   color: var(--text-primary, #e6eef5);
   margin: 0 0 8px 0;
+}
+.dt-suc-ke {
+  margin: 0 0 8px 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.55;
 }
 .dt-note {
   font-size: 11px;

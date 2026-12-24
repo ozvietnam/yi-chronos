@@ -26,7 +26,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from .so_doi_song_loi import LOI_VAN_DUNG_KY, TRANG_VAN_DUNG_KY
-from .so_luan import LOI_BAN_HOP, TRANG_BAN_HOP
+from .so_luan import LOI_BAN_HOP, LOI_VAN_TOT_BI_CHAN, LOI_VAN_XAU_BI_CHAN, TRANG_BAN_HOP, TRANG_VAN_BI_CHAN
 from .constants import (
     BRANCH_ELEMENT,
     EARTHLY_BRANCHES,
@@ -313,6 +313,31 @@ def tam_hop_voi_la(chi: str, pillars: dict, ten: str) -> list[dict]:
     return ra
 
 
+def chu_bi_chan(can: str, chi: str, pillars: dict, dung_than: dict, ten: str) -> list[str]:
+    """Tr. 282, mục 3 và 4: chữ của vận hay của năm trùng dụng, hỉ, kỵ thần mà bị một chữ trong lá xung, khắc hoặc hợp."""
+    vai = {dung_than.get("dung_than_element"): "dụng thần", dung_than.get("hy_than_element"): "hỉ thần",
+           dung_than.get("ky_than_element"): "kỵ thần"}
+    tru = {"year": "năm", "month": "tháng", "day": "ngày", "hour": "giờ"}
+    gap: dict[str, list[str]] = {"tốt": [], "xấu": []}
+    for loai, chu, hanh in (("can", can, STEM_ELEMENT.get(can)), ("chi", chi, BRANCH_ELEMENT.get(chi))):
+        if hanh is None or hanh not in vai:
+            continue
+        for k, t in tru.items():
+            kia = pillars[k]["stem" if loai == "can" else "branch"]
+            cap = frozenset((chu, kia))
+            if loai == "can":
+                viec = ("hợp với" if cap in CAN_HOA_HOP else
+                        "bị khắc bởi" if ELEMENT_CONTROLS[STEM_ELEMENT[kia]] == hanh else None)
+            else:
+                viec = "bị xung bởi" if cap in LUC_XUNG else "hợp với" if len(cap) == 2 and cap in LUC_HOP else None
+            if viec:
+                gap["xấu" if vai[hanh] == "kỵ thần" else "tốt"].append(
+                    f"{loai} của {ten} là {chu} (hành {vai[hanh]}) {viec} {loai} trụ {t} {kia}"
+                    + (", mà chữ này theo phép chấm điểm đã hết độ" if loai == "can" and pillars[k].get("stem_do") == 0 else ""))
+    return [f"Ở lá này {'; '.join(gap[ben])}. Sách: «{loi}» (tr. {TRANG_VAN_BI_CHAN})."
+            for ben, loi in (("tốt", LOI_VAN_TOT_BI_CHAN), ("xấu", LOI_VAN_XAU_BI_CHAN)) if gap[ben]]
+
+
 def _luu_nien_vs_chart(luu_nien: dict, pillars: dict, day_master: str) -> dict:
     """Phân tích tương tác Lưu Niên với 4 trụ gốc."""
     ln_branch = luu_nien["branch"]
@@ -338,7 +363,14 @@ def _luu_nien_vs_chart(luu_nien: dict, pillars: dict, day_master: str) -> dict:
 
 
 def _stem_interaction(s1: str, s2: str) -> dict:
-    """Quan hệ giữa 2 thiên can: same / sinh / khắc."""
+    """Quan hệ giữa hai thiên can: cùng can, sinh, khắc. Năm cặp ngũ hợp (tr. 54) đều là cặp khắc, nên nói cả hai."""
+    r = _sinh_khac_hai_can(s1, s2)
+    if frozenset((s1, s2)) in CAN_HOA_HOP and s1 != s2:
+        r["narrative"] = r["narrative"].rstrip(".") + "; hai can này cũng là một cặp ngũ hợp (tr. 54)."
+    return r
+
+
+def _sinh_khac_hai_can(s1: str, s2: str) -> dict:
     if s1 == s2:
         return {"type": "đồng can", "polarity": "trung",
                 "narrative": f"{s1} gặp {s2}: cùng một can."}
@@ -675,6 +707,8 @@ def analyze_luu_nien(
     # 5. Đánh giá tổng vs Dụng Thần
     dung_than = bat_tu_state.get("dung_than", {})
     overall = _evaluate_vs_dung_than(luu_nien, dung_than)
+    overall["narrative"] = "\n\n".join(
+        [overall["narrative"], *chu_bi_chan(luu_nien["stem"], luu_nien["branch"], pillars, dung_than, "năm")])
 
     # 6. Lưu Nguyệt
     months = []

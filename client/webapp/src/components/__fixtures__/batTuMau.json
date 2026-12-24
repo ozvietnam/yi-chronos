@@ -2112,7 +2112,8 @@
        "stem": "Kỷ",
        "thap_than": "Tỷ Kiên"
       }
-     ]
+     ],
+     "stem_do": 18.0
     },
     "month": {
      "position": "month",
@@ -2134,7 +2135,8 @@
        "stem": "Ất",
        "thap_than": "Thất Sát"
       }
-     ]
+     ],
+     "stem_do": 18.0
     },
     "day": {
      "position": "day",
@@ -2156,7 +2158,8 @@
        "stem": "Ất",
        "thap_than": "Thất Sát"
       }
-     ]
+     ],
+     "stem_do": 18.0
     },
     "hour": {
      "position": "hour",
@@ -2188,7 +2191,8 @@
        "stem": "Quý",
        "thap_than": "Thiên Tài"
       }
-     ]
+     ],
+     "stem_do": 36.0
     }
    },
    "day_master": {
@@ -3038,27 +3042,61 @@
       "trang": 197
      }
     ],
-    "noi_khac": {
-     "sach": "«Dự báo theo Tử Bình»",
-     "cau": "thiên can địa chi đại vận mỗi chữ quản 5 năm",
-     "trang": 236
-    }
+    "noi_khac": [
+     {
+      "sach": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»",
+      "cau": "Một vận 10 năm, thiên can quản 5 năm đầu, địa chi quản 5 năm sau.",
+      "trang": 382
+     },
+     {
+      "sach": "«Dự báo theo Tử Bình»",
+      "cau": "thiên can địa chi đại vận mỗi chữ quản 5 năm",
+      "trang": 236
+     }
+    ]
    },
    {
-    "y": "Tài là vợ, trong lá của nam",
+    "y": "Thực thần, thương quan là con, trong lá của nữ",
     "cac_cau": [
      {
       "sach": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»",
-      "cau": "Tài tinh đóng ở ngày là vợ đảm đang",
-      "trang": 463
+      "cau": "Nữ mà thực nhiều, quan ít là chồng suy, con vượng.",
+      "trang": 502
      },
      {
       "sach": "«Trích Thiên Tủy», lời bình của Nhậm Thiết Tiều",
-      "cau": "Ta khắc là thê thiếp, là Thiên chính Tài tinh vậy.",
-      "trang": 112
+      "cau": "Nay sửa đổi lấy Thực Thương làm con.",
+      "trang": 114
+     },
+     {
+      "sach": "«Dự báo theo Tử Bình»",
+      "cau": "nữ mệnh thì lấy thực thần ta sinh là con trai, thương quan là con gái",
+      "trang": 308
      }
     ],
-    "noi_khac": null
+    "noi_khac": [
+     {
+      "sach": "«Trích Thiên Tủy», lời bình của Nhậm Thiết Tiều",
+      "cau": "Tử tinh nữ mệnh tức là hỉ thần",
+      "trang": 132
+     }
+    ]
+   },
+   {
+    "y": "Trụ năm, trụ tháng ứng với chặng đời trước, trụ giờ ứng với chặng đời sau",
+    "cac_cau": [
+     {
+      "sach": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»",
+      "cau": "trụ tháng, trụ ngày chủ thời trung niên, trụ giờ chỉ về tuổi già",
+      "trang": 149
+     },
+     {
+      "sach": "«Trích Thiên Tủy», phần nguyên chú",
+      "cau": "Năm tháng tốt, ½ cuộc đời ở trước là tốt, còn ngày giờ tốt thì ½ cuộc đời còn lại là tốt.",
+      "trang": 201
+     }
+    ],
+    "noi_khac": []
    },
    {
     "y": "Tỉ kiên, kiếp tài là anh em",
@@ -3074,7 +3112,7 @@
       "trang": 112
      }
     ],
-    "noi_khac": null
+    "noi_khac": []
    },
    {
     "y": "Chính ấn là mẹ",
@@ -3090,7 +3128,7 @@
       "trang": 116
      }
     ],
-    "noi_khac": null
+    "noi_khac": []
    }
   ],
   "di_biet_sach": [
@@ -3993,7 +4031,37 @@
     "dung_than_reason": "Lá thuộc cách thất sát, nhật chủ nhược, nhóm nhiều nhất là quan sát (83 độ). Sách: «Nhật chủ nhược, quan sát nhiều thì chọn ấn tinh làm dụng thần. Không có ấn thì chọn tỉ kiếp.» (tr. 380). Dụng thần: ấn, hành hỏa.",
     "loi_sach": "Nhật chủ nhược, quan sát nhiều thì chọn ấn tinh làm dụng thần. Không có ấn thì chọn tỉ kiếp.",
     "trang": 380,
-    "trung_dung_than": false
+    "trung_dung_than": false,
+    "suc": {
+     "hanh": "hỏa",
+     "do": 21.0,
+     "phan_tram": 10.1,
+     "thau": false,
+     "co_goc": true,
+     "bi_dung": [],
+     "ke": [
+      "Hành hỏa được 21 trên 209 độ của cả lá (10%).",
+      "Không thấu ra can năm, can tháng hay can giờ.",
+      "Có trong chi năm Ngọ (bản khí).",
+      "Hành sinh cho nó là mộc: 83 độ. Hành khắc nó là thủy: 3 độ.",
+      "Trong lá không có can hợp, chi xung hay chi lục hợp đụng tới nó."
+     ],
+     "loi_sach": [
+      {
+       "cau": "Còn muốn biết mức độ dụng thần sinh phù hay khắc chế hung thần được bao nhiêu thì còn phải xem dụng thần có lực hay không.",
+       "trang": 97
+      },
+      {
+       "cau": "Dụng thần không nên bị tổn thương, nên được sinh trợ.",
+       "trang": 382
+      },
+      {
+       "cau": "Khi lực dụng thần không đủ, trong Tứ trụ có cái sinh trợ cho dụng thần, hoặc những cái hình, xung, khắc, hại để hóa mất hung thần, chế áp hung thần, hợp mất hung thần thì đó là sự cứu ứng cho dụng thần.",
+       "trang": 97
+      }
+     ],
+     "loi_dan": "Sách không cho mốc bao nhiêu độ là có lực, nên trang chỉ kê những điều sách bảo phải xem."
+    }
    },
    "strength_tag": "strong",
    "dung_than_element": "mộc",
@@ -4098,7 +4166,37 @@
    "van_trang": null,
    "hy_ky_cach_lay": "sách không kê đủ; hỉ thần và kỵ thần suy từ định nghĩa tr. 382",
    "dung_khong_co_trong_la": false,
-   "thay_the_theo_nhap_mon": false
+   "thay_the_theo_nhap_mon": false,
+   "suc": {
+    "hanh": "mộc",
+    "do": 82.8,
+    "phan_tram": 39.7,
+    "thau": false,
+    "co_goc": true,
+    "bi_dung": [],
+    "ke": [
+     "Hành mộc được 83 trên 209 độ của cả lá (40%).",
+     "Không thấu ra can năm, can tháng hay can giờ.",
+     "Có trong chi tháng Mão (bản khí), chi ngày Mão (bản khí), chi giờ Thìn (tàng Ất).",
+     "Hành sinh cho nó là thủy: 3 độ. Hành khắc nó là kim: 18 độ.",
+     "Trong lá không có can hợp, chi xung hay chi lục hợp đụng tới nó."
+    ],
+    "loi_sach": [
+     {
+      "cau": "Còn muốn biết mức độ dụng thần sinh phù hay khắc chế hung thần được bao nhiêu thì còn phải xem dụng thần có lực hay không.",
+      "trang": 97
+     },
+     {
+      "cau": "Dụng thần không nên bị tổn thương, nên được sinh trợ.",
+      "trang": 382
+     },
+     {
+      "cau": "Khi lực dụng thần không đủ, trong Tứ trụ có cái sinh trợ cho dụng thần, hoặc những cái hình, xung, khắc, hại để hóa mất hung thần, chế áp hung thần, hợp mất hung thần thì đó là sự cứu ứng cho dụng thần.",
+      "trang": 97
+     }
+    ],
+    "loi_dan": "Sách không cho mốc bao nhiêu độ là có lực, nên trang chỉ kê những điều sách bảo phải xem."
+   }
   },
   "cach_cuc": {
    "cach_name": "Thất Sát cách (七殺格)",
@@ -4292,7 +4390,7 @@
   },
   "dai_van_current": {
    "current_cycle": null,
-   "narrative": "Chưa có tuổi hiện tại nên chưa xác định lá đang ở đại vận nào. Bảng đại vận đầy đủ ở phần Đại vận phía trên. Sách: «Thiên can, địa chi của đại vận tác dụng trong mười năm» (tr. 284), nên can và chi của vận đều xem cho cả mười năm. Thuyết «can quản 5 năm đầu, chi quản 5 năm sau» sách có nhắc nhưng không theo: tr. 284 kể các trường hợp ngược lại, tr. 124 gọi cách chia ấy là «quan niệm không hợp lý»."
+   "narrative": "Chưa có tuổi hiện tại nên chưa xác định lá đang ở đại vận nào. Bảng đại vận đầy đủ ở phần Đại vận phía trên. Sách: «Thiên can, địa chi của đại vận tác dụng trong mười năm» (tr. 284), nên can và chi của vận đều xem cho cả mười năm. Cũng cuốn sách ấy, tr. 281 cho can nặng 70% ở năm năm đầu, chi nặng 70% ở năm năm sau; tr. 382 chia hẳn mỗi chữ năm năm. Trang theo tr. 284 vì ở đó tác giả nói đã kiểm nghiệm nhiều lần (tr. 285)."
   },
   "bo_huong": {
    "recommend": {

@@ -31,8 +31,8 @@ def main() -> int:
     for ten, khoa in set(TEP.values()):
         for dong in (goc / ten / "trang.jsonl").open(encoding="utf-8"):
             d = json.loads(dong)
-            if d.get(khoa) is not None:
-                trang[(ten, d[khoa])] = _chuan(d["chu"])
+            # Có trang máy không đọc ra số in; ở sách làm chuẩn số in trùng số trang của tệp.
+            trang.setdefault((ten, d.get(khoa) or d["trang_pdf"]), _chuan(d["chu"]))
     hong = 0
     cac_cau = moi_cau_trich()
     for sach, cau, so in cac_cau:

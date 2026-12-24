@@ -222,7 +222,9 @@ def test_sao_nguoi_than_hai_sach_theo_gioi():
 
 def test_cho_cac_sach_cung_noi_co_it_nhat_hai_nguon():
     from engine.bat_tu.di_biet_sach import DONG_DANG, moi_cau_trich
-    assert DONG_DANG and all(len({c[0] for c in cau}) >= 2 for _, cau, _ in DONG_DANG)
+    assert DONG_DANG and all(len({c[0] for c in cau}) >= 2 for _, cau, *_ in DONG_DANG)
+    nam, nu = ({d["y"] for d in cast_bat_tu(birth_datetime_local="1978-11-03T22:15", gender=g)["dong_dang_sach"]} for g in ("nam", "nữ"))
+    assert not any("lá của nữ" in y for y in nam) and not any("lá của nam" in y for y in nu) and len(nam) == len(nu)
     assert all(cau.strip() and isinstance(trang, int) and trang > 0 for _, cau, trang in moi_cau_trich())
 
 
@@ -241,3 +243,40 @@ def test_nhan_bon_tru_theo_sach_khong_tu_dat_khoang_tuoi():
     st = cast_bat_tu(birth_datetime_local="1990-03-15T08:20", gender="nữ")
     assert st["nguon_bon_tru"] == PILLAR_DOMAIN_NGUON
     assert st["tu_tru"]["pillars"]["year"]["domain_vi"] == PILLAR_DOMAIN["year"]
+
+
+def test_suc_dung_than_ke_dung_dieu_co_tren_la():
+    """Tr. 97, 382: chọn được dụng thần rồi còn phải xem nó có lực hay không. Mỗi điều kê ra phải đúng với bốn trụ."""
+    from engine.bat_tu.constants import BRANCH_HIDDEN_STEMS, STEM_ELEMENT
+    thau = goc = dung = 0
+    for y in range(1950, 2010):
+        st = cast_bat_tu(birth_datetime_local=f"{y}-{y % 12 + 1:02d}-{y % 27 + 1:02d}T{y % 24:02d}:20", gender="nam" if y % 2 else "nữ")
+        p, s = st["tu_tru"]["pillars"], st["dung_than"]["suc"]
+        h = st["dung_than"]["dung_than_element"]
+        assert s["hanh"] == h
+        assert s["thau"] == any(STEM_ELEMENT[p[k]["stem"]] == h for k in ("year", "month", "hour"))
+        assert s["co_goc"] == any(STEM_ELEMENT[c] == h for k in p for c in BRANCH_HIDDEN_STEMS[p[k]["branch"]])
+        assert 0 <= s["phan_tram"] <= 100 and [c["trang"] for c in s["loi_sach"]] == [97, 382, 97]
+        thau, goc, dung = thau + s["thau"], goc + s["co_goc"], dung + bool(s["bi_dung"])
+    assert 10 < thau < 50 and goc > 40 and 10 < dung < 50           # lá khác nhau thì lời phải khác nhau
+
+
+def test_hai_the_hay_bi_che_chi_ke_khi_hai_sach_khac_nhau():
+    """«Trích Thiên Tủy» tr. 78 và 85 đặt điều kiện cho hai thế mà sách làm chuẩn chê thẳng (tr. 89–90)."""
+    from engine.bat_tu.thap_than import thap_than_of
+    r = random.Random(20261224)
+    dem = Counter()
+    for _ in range(700):
+        st = cast_bat_tu(birth_datetime_local=f"{r.randint(1940, 2015)}-{r.randint(1, 12):02d}-{r.randint(1, 28):02d}T{r.randint(0, 23):02d}:30",
+                         gender=r.choice(("nam", "nữ")))
+        p = st["tu_tru"]["pillars"]
+        lo = {thap_than_of(p["day"]["stem"], p[k]["stem"]) for k in ("year", "month", "hour")}
+        ma = {d["ma"] for d in st["di_biet_sach"]}
+        assert ("thuong_quan_gap_quan" in ma) == ({"Thương Quan", "Chính Quan"} <= lo and bool(lo & {"Chính Tài", "Thiên Tài"}))
+        vuong = st["dung_than"]["truong_hop"]["than"] == "vuong"
+        if {"Chính Quan", "Thất Sát"} <= lo:
+            assert ("quan_sat_hon_tap" in ma) == vuong
+        else:
+            assert "quan_sat_hon_tap" not in ma
+        dem.update(ma & {"thuong_quan_gap_quan", "quan_sat_hon_tap"})
+    assert 0 < dem["thuong_quan_gap_quan"] < 70 and 0 < dem["quan_sat_hon_tap"] < 70, dem

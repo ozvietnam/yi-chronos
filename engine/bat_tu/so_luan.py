@@ -17,12 +17,28 @@ TRANG_MUC_DICH = 17
 LOI_BO_SUNG = ("Những mặt thiếu khuyết trong Tứ trụ có thể được bổ sung tương ứng để hướng tới cái tốt, "
                "tránh được cái xấu.")
 TRANG_BO_SUNG = 24
-# Tr. 284 mở đầu bằng thuyết chung «thiên can quản năm năm đầu, địa chi quản năm năm sau», rồi tác giả lấy kinh nghiệm của
-# mình bác lại. Trước 24/12/2026 trang dẫn vế thuyết chung như thể đó là lời dạy của sách.
+# Một cuốn sách nói ba lối. Tr. 284–285 nêu thuyết chung «thiên can quản năm năm đầu, địa chi quản năm năm sau» rồi bác lại bằng
+# kiểm nghiệm của tác giả; tr. 281 chép lối 70 phần, 30 phần từ sách khác; tr. 382 lại viết thẳng lối chia đôi. Trang theo
+# tr. 284–285 vì chỉ chỗ ấy có lý lẽ và kiểm nghiệm, và phải nói ra hai chỗ kia.
 LOI_DAI_VAN = "Thiên can, địa chi của đại vận tác dụng trong mười năm"
 TRANG_DAI_VAN = 284
-GIAI_DAI_VAN = ("nên can và chi của vận đều xem cho cả mười năm. Thuyết «can quản 5 năm đầu, chi quản 5 năm sau» sách có nhắc "
-                "nhưng không theo: tr. 284 kể các trường hợp ngược lại, tr. 124 gọi cách chia ấy là «quan niệm không hợp lý»")
+GIAI_DAI_VAN = ("nên can và chi của vận đều xem cho cả mười năm. Cũng cuốn sách ấy, tr. 281 cho can nặng 70% ở năm năm đầu, chi "
+                "nặng 70% ở năm năm sau; tr. 382 chia hẳn mỗi chữ năm năm. Trang theo tr. 284 vì ở đó tác giả nói đã kiểm nghiệm "
+                "nhiều lần (tr. 285)")
+# Vận trùng dụng thần, hỉ thần hay kỵ thần mà bị một chữ trong lá xung, khắc hoặc hợp (tr. 282, mục 3 và 4).
+LOI_VAN_TOT_BI_CHAN = ("Đại vận hoặc lưu niên là hỉ thần hay dụng thần, nhưng bị một chữ nào đó trong mệnh cục xung khắc hay hợp "
+                       "chặt hỉ thần, dụng thần của đại vận, lưu niên thì tốt nhưng không thực, cho nên trở thành bình thường.")
+LOI_VAN_XAU_BI_CHAN = ("Đại vận hoặc lưu niên là kị thần nhưng có một chữ nào đó xung, khắc mất hoặc hợp chặt kị thần ấy thì xấu "
+                       "vừa, tức là trở thành bình thường.")
+TRANG_VAN_BI_CHAN = 282
+# Can với chi bên trong một đại vận (tr. 123), bốn trường hợp của một câu.
+LOI_CAN_CHI_VAN = {
+    "can_khac_chi": "Nếu can trên khắc chi dưới thì khí của can trên bị tổn hao",
+    "can_sinh_chi": "can trên sinh chi dưới thì khí của can trên bị xì hơi",
+    "chi_khac_can": "chi dưới khắc can trên sẽ áp chế khí của can trên",
+    "chi_giup_can": "chi dưới sinh cho can trên, hoặc cùng loại với can trên là sinh phù cho khí can trên",
+}
+TRANG_CAN_CHI_VAN = 123
 LOI_MUOI_HAI_CUNG = ("Thứ tự của chúng là: trường sinh, mộc dục, quan đái, lâm quan, đế vượng, suy, bệnh, tử, mộ, "
                      "tuyệt, thai, dưỡng. Mười hai giai đoạn đó biểu thị trạng thái của ngũ hành thể hiện trong "
                      "mười hai chi.")

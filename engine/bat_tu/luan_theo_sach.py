@@ -7,7 +7,7 @@ Bài không dùng đại từ xưng hô, nên nam hay nữ đọc đều đúng.
 from __future__ import annotations
 
 from . import so_luan as S
-from .constants import BRANCH_ELEMENT, STEM_ELEMENT
+from .constants import BRANCH_ELEMENT, ELEMENT_CONTROLS, ELEMENT_GENERATES, STEM_ELEMENT
 from .do_vuong import TANG_CAN_DO, TEN_NHOM
 
 TEN_TRU = {"year": "năm", "month": "tháng", "day": "ngày", "hour": "giờ"}
@@ -341,7 +341,7 @@ def _to_hop(state: dict) -> list[dict]:
         y = _cho(vt, th["y"], ("can",))
         if not (x and y):
             continue
-        cau = f"Ở lá này: {_ke_co_ten(x)}; {_ke_co_ten(y)}. Sách viết: «{th['loi']}»"
+        cau = f"Ở lá này: {_ke_co_ten(x)}; {_ke_co_ten(y)}. Sách viết: «{th['loi']}»" + ("" if th["loi"].endswith(".") else ".")
         if th.get("loi_them"):
             cau += f" Sách viết tiếp: «{th['loi_them']}»"
         cau += f" ({_trang(th['trang'])})."
@@ -415,6 +415,31 @@ def luan_than_sat(state: dict) -> dict:
 
 # ─── Đại vận đang đi ─────────────────────────────────────────────────────────
 
+def _can_chi_trong_van(van: dict, tot: tuple[str, str]) -> str:
+    """Can với chi bên trong một đại vận: tr. 123 của sách làm chuẩn, tr. 197–198 của «Trích Thiên Tủy»."""
+    from .di_biet_sach import CAU
+    can, chi = van["stem"], van["branch"]
+    hc, hd = STEM_ELEMENT[can], BRANCH_ELEMENT[chi]
+    if ELEMENT_CONTROLS[hc] == hd:
+        viec, khoa = "{c} khắc {d}", "can_khac_chi"
+    elif ELEMENT_GENERATES[hc] == hd:
+        viec, khoa = "{c} sinh {d}", "can_sinh_chi"
+    elif ELEMENT_CONTROLS[hd] == hc:
+        viec, khoa = "{c} bị {d} khắc", "chi_khac_can"
+    else:
+        viec, khoa = ("{c} cùng hành với {d}" if hc == hd else "{c} được {d} sinh"), "chi_giup_can"
+    cau = f"Can với chi trong vận: {viec.format(c=f'can {can} ({hc})', d=f'chi {chi} ({hd})')}. Sách: «{S.LOI_CAN_CHI_VAN[khoa]}» ({_trang(S.TRANG_CAN_CHI_VAN)})."
+    ten = None
+    if khoa == "can_khac_chi" and hd in tot:
+        ten, ke, dan = "cái đầu", "chi tốt mà bị can khắc", CAU["van_cai_dau"]
+    elif khoa == "chi_khac_can" and hc in tot:
+        ten, ke, dan = "tiệt cước", "can tốt mà bị chi khắc", CAU["van_tiet_cuoc"]
+    if ten:
+        cau += (f" {dan[0]}, gọi vận như thế là «{ten}» ({ke}); sách ấy lấy ví dụ người cần hành mộc: «{dan[1]}» "
+                f"({_trang(dan[2])}).")
+    return cau
+
+
 def luan_dai_van_current(state: dict, current_age: int | None = None) -> dict:
     cycles = state.get("dai_van", {}).get("cycles", [])
     dt = state.get("dung_than", {})
@@ -444,7 +469,7 @@ def luan_dai_van_current(state: dict, current_age: int | None = None) -> dict:
         return (f"{ten} {chu} hành {hanh}, với nhật chủ là {TEN_NHOM.get(nhom, '')}: {vai}; "
                 f"với trường hợp của lá, {so}.")
 
-    from .luu_nien import _branch_interaction, tam_hop_voi_la
+    from .luu_nien import _branch_interaction, chu_bi_chan, tam_hop_voi_la
     pillars = state["tu_tru"]["pillars"]
     dv_chi = current.get("branch")
     # Cùng một hàm với mục lưu niên, để hai mục không nói khác nhau về cùng một cặp chi.
@@ -458,6 +483,8 @@ def luan_dai_van_current(state: dict, current_age: int | None = None) -> dict:
         "  • " + nhan_xet("Can", current.get("stem", ""), stem_el) + "\n  • "
         + nhan_xet("Chi", current.get("branch", ""), branch_el),
     ]
+    parts.append(_can_chi_trong_van(current, (dung, hy)))
+    parts += chu_bi_chan(current.get("stem", ""), dv_chi, pillars, dt, "vận")
     if dt.get("van_loi_sach"):
         parts.append(f"Câu sách về vận của trường hợp này: «{dt['van_loi_sach']}» ({_trang(dt.get('van_trang'))}).")
     parts.append("Với bốn trụ gốc: " + (" ".join(interactions) if interactions

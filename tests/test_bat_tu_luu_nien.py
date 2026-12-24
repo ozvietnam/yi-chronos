@@ -300,3 +300,44 @@ def test_ban_hop_phai_co_chi_giua_cua_cuc():
     assert [(x["type"], x["element"]) for x in r] == [("bán hợp", "hỏa")] and "thiếu Tuất" in r[0]["narrative"]
     r = tam_hop_voi_la("Mùi", la("Hợi", "Mão", "Tý", "Sửu"), "Chi năm")
     assert [(x["type"], x["element"]) for x in r] == [("tam hợp", "mộc")]
+
+
+def test_van_va_nam_bi_mot_chu_trong_la_chan():
+    """Tr. 282, mục 3 và 4: vận tốt bị xung, khắc, hợp thì «tốt nhưng không thực»; vận xấu bị chặn thì «xấu vừa»."""
+    from engine.bat_tu.luu_nien import chu_bi_chan
+    la = {k: {"stem": s, "branch": b} for k, s, b in (("year", "Mậu", "Tý"), ("month", "Mậu", "Tuất"), ("day", "Kỷ", "Mùi"), ("hour", "Mậu", "Thìn"))}
+    vai = {"dung_than_element": "hỏa", "hy_than_element": "mộc", "ky_than_element": "kim"}
+    r = chu_bi_chan("Bính", "Ngọ", la, vai, "vận")
+    assert len(r) == 1 and "tốt nhưng không thực" in r[0]
+    assert "chi của vận là Ngọ (hành dụng thần) bị xung bởi chi trụ năm Tý" in r[0] and "hợp với chi trụ ngày Mùi" in r[0]
+    r = chu_bi_chan("Tân", "Dậu", la, vai, "năm")
+    assert len(r) == 1 and "xấu vừa" in r[0] and "chi của năm là Dậu (hành kỵ thần) hợp với chi trụ giờ Thìn" in r[0]
+    assert chu_bi_chan("Nhâm", "Thân", la, {**vai, "ky_than_element": "thổ"}, "năm") == []
+    la["month"] = {"stem": "Nhâm", "branch": "Tuất", "stem_do": 0.0}
+    assert "bị khắc bởi can trụ tháng Nhâm, mà chữ này theo phép chấm điểm đã hết độ" in chu_bi_chan("Bính", "Ngọ", la, vai, "năm")[0]
+
+
+def test_can_voi_chi_ben_trong_mot_van():
+    """Tr. 123 của sách làm chuẩn; «Trích Thiên Tủy» tr. 197 kê đúng mười hai vận «cái đầu»: can khắc chi mà chi là hành tốt."""
+    from engine.bat_tu.constants import BRANCH_ELEMENT, HEAVENLY_STEMS, EARTHLY_BRANCHES
+    from engine.bat_tu.luan_theo_sach import _can_chi_trong_van
+    cai_dau = set()
+    for i in range(60):
+        v = {"stem": HEAVENLY_STEMS[i % 10], "branch": EARTHLY_BRANCHES[i % 12]}
+        if "«cái đầu»" in _can_chi_trong_van(v, (BRANCH_ELEMENT[v["branch"]], "")):
+            cai_dau.add(f"{v['stem']} {v['branch']}")
+    assert cai_dau == {"Canh Dần", "Tân Mão", "Nhâm Ngọ", "Quý Tỵ", "Giáp Tuất", "Giáp Thìn", "Ất Sửu", "Ất Mùi", "Bính Thân",
+                       "Đinh Dậu", "Mậu Tý", "Kỷ Hợi"}
+    assert "«tiệt cước»" in _can_chi_trong_van({"stem": "Giáp", "branch": "Thân"}, ("mộc", "thủy"))
+    assert "«tiệt cước»" not in _can_chi_trong_van({"stem": "Giáp", "branch": "Thân"}, ("kim", "thủy"))
+    assert "cùng hành" in _can_chi_trong_van({"stem": "Giáp", "branch": "Dần"}, ("mộc", ""))
+
+
+def test_cap_can_ngu_hop_duoc_goi_ten_trong_bang_luu_nien():
+    """Tr. 54: Giáp–Kỷ, Ất–Canh, Bính–Tân, Đinh–Nhâm, Mậu–Quý. Bảng lưu niên không được chỉ ghi «khắc» khi mục khác ghi «hợp»."""
+    from engine.bat_tu.constants import HEAVENLY_STEMS
+    from engine.bat_tu.luu_nien import _stem_interaction
+    cap = {frozenset(c) for c in (("Giáp", "Kỷ"), ("Ất", "Canh"), ("Bính", "Tân"), ("Đinh", "Nhâm"), ("Mậu", "Quý"))}
+    for a in HEAVENLY_STEMS:
+        for b in HEAVENLY_STEMS:
+            assert ("ngũ hợp" in _stem_interaction(a, b)["narrative"]) == (frozenset((a, b)) in cap)
