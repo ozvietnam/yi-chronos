@@ -276,9 +276,9 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
     <!-- V1 — LLM Tổng đọc -->
     <div v-if="snapshot" class="lvd-llm-section">
       <div class="llm-header">
-        <h4>🤖 LLM Tổng đọc sâu (DeepSeek)</h4>
+        <h4>Đọc bảy quẻ liền thành một bài</h4>
         <button class="btn-llm" @click="callLLMTongDoc" :disabled="llmLoading">
-          {{ llmLoading ? '⏳ Đang luận sâu (~15s)...' : (llmNarrative ? '🔄 Đọc lại' : '📜 Gọi LLM luận sâu') }}
+          {{ llmLoading ? 'Đang viết, chừng nửa phút…' : (llmNarrative ? 'Viết lại' : 'Đọc liền thành một bài') }}
         </button>
       </div>
       <div v-if="llmError" class="lvd-error">{{ llmError }}</div>
@@ -385,6 +385,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
   padding: 0.3rem 0.5rem; border-radius: 4px; font-size: 0.85rem;
 }
 .form-hint { color: #6b7280; font-size: 0.75rem; font-style: italic; }
+.form-toggle input[type=checkbox] { width: 20px; min-width: 20px; height: 20px; min-height: 0; margin: 0; flex: none; }
 .form-toggle {
   font-size: 0.82rem; color: #cbd5e1; display: flex; align-items: center; gap: 0.35rem;
   margin: 0.3rem 0; cursor: pointer;

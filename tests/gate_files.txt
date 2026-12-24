@@ -124,7 +124,7 @@ tests/test_lunar_returns.py
 tests/test_luu_nguyet.py
 tests/test_mai_hoa_gieo_dung.py
 tests/test_mai_hoa_nntt.py
-tests/test_mai_hoa_tuong_loai.py
+tests/test_mai_hoa_theo_sach.py
 tests/test_markitdown_backend.py
 tests/test_memory_dual.py
 tests/test_menh_profile.py

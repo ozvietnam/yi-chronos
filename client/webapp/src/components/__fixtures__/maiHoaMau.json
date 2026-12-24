@@ -1,0 +1,695 @@
+{
+ "intents": {
+  "status": "ok",
+  "intents": [
+   {
+    "key": "general",
+    "label": "Hỏi chung, chưa rõ loại việc",
+    "trang": 286
+   },
+   {
+    "key": "nhan_su",
+    "label": "Việc với người khác",
+    "trang": 287
+   },
+   {
+    "key": "cau_tai",
+    "label": "Tiền bạc",
+    "trang": 289
+   },
+   {
+    "key": "giao_dich",
+    "label": "Mua bán, giao dịch",
+    "trang": 289
+   },
+   {
+    "key": "muu_cau",
+    "label": "Việc đang tính làm",
+    "trang": 288
+   },
+   {
+    "key": "cau_danh",
+    "label": "Công danh, chức vụ",
+    "trang": 288
+   },
+   {
+    "key": "hon_nhan",
+    "label": "Cưới hỏi",
+    "trang": 288
+   },
+   {
+    "key": "gia_trach",
+    "label": "Chuyện trong nhà",
+    "trang": 288
+   },
+   {
+    "key": "oc_xa",
+    "label": "Mua nhà, chọn chỗ ở",
+    "trang": 288
+   },
+   {
+    "key": "xuat_hanh",
+    "label": "Đi xa",
+    "trang": 289
+   },
+   {
+    "key": "hanh_nhan",
+    "label": "Người đi xa bao giờ về",
+    "trang": 289
+   },
+   {
+    "key": "yet_kien",
+    "label": "Đi gặp ai đó",
+    "trang": 289
+   },
+   {
+    "key": "that_vat",
+    "label": "Tìm đồ mất",
+    "trang": 289
+   },
+   {
+    "key": "quan_tung",
+    "label": "Kiện tụng",
+    "trang": 290
+   },
+   {
+    "key": "benh_tat",
+    "label": "Bệnh",
+    "trang": 289
+   },
+   {
+    "key": "sinh_san",
+    "label": "Sinh nở",
+    "trang": 288
+   },
+   {
+    "key": "am_thuc",
+    "label": "Ăn uống, tiệc tùng",
+    "trang": 288
+   },
+   {
+    "key": "thien_thoi",
+    "label": "Mưa nắng",
+    "trang": 287
+   },
+   {
+    "key": "phan_mo",
+    "label": "Mồ mả",
+    "trang": 290
+   }
+  ],
+  "ung": [
+   {
+    "key": "ung.1",
+    "nhom": "Trời",
+    "label": "Trời quang, không mây"
+   },
+   {
+    "key": "ung.2",
+    "nhom": "Trời",
+    "label": "Nắng to giữa trưa"
+   },
+   {
+    "key": "ung.3",
+    "nhom": "Trời",
+    "label": "Mưa, tuyết"
+   },
+   {
+    "key": "ung.4",
+    "nhom": "Trời",
+    "label": "Sấm, gió lớn"
+   },
+   {
+    "key": "ung.5",
+    "nhom": "Đất",
+    "label": "Cây cối, tre trúc rậm"
+   },
+   {
+    "key": "ung.6",
+    "nhom": "Đất",
+    "label": "Sông, hồ, khe nước"
+   },
+   {
+    "key": "ung.7",
+    "nhom": "Đất",
+    "label": "Bếp, lò"
+   },
+   {
+    "key": "ung.8",
+    "nhom": "Đất",
+    "label": "Hang, núi đá"
+   },
+   {
+    "key": "ung.9",
+    "nhom": "Người",
+    "label": "Ông già"
+   },
+   {
+    "key": "ung.10",
+    "nhom": "Người",
+    "label": "Bà già"
+   },
+   {
+    "key": "ung.11",
+    "nhom": "Người",
+    "label": "Bé trai"
+   },
+   {
+    "key": "ung.12",
+    "nhom": "Người",
+    "label": "Bé gái"
+   },
+   {
+    "key": "ung.13",
+    "nhom": "Con vật",
+    "label": "Ngựa"
+   },
+   {
+    "key": "ung.14",
+    "nhom": "Con vật",
+    "label": "Trâu, bò"
+   },
+   {
+    "key": "ung.15",
+    "nhom": "Con vật",
+    "label": "Gà"
+   },
+   {
+    "key": "ung.16",
+    "nhom": "Con vật",
+    "label": "Lợn"
+   },
+   {
+    "key": "ung.17",
+    "nhom": "Con vật",
+    "label": "Chó"
+   },
+   {
+    "key": "ung.18",
+    "nhom": "Con vật",
+    "label": "Dê, cừu"
+   },
+   {
+    "key": "ung.19",
+    "nhom": "Con vật",
+    "label": "Ốc, trai, rùa"
+   },
+   {
+    "key": "ung.20",
+    "nhom": "Con vật",
+    "label": "Cá"
+   },
+   {
+    "key": "ung.21",
+    "nhom": "Tiếng",
+    "label": "Tiếng sấm"
+   },
+   {
+    "key": "ung.22",
+    "nhom": "Tiếng",
+    "label": "Tiếng nước chảy"
+   },
+   {
+    "key": "ung.23",
+    "nhom": "Tiếng",
+    "label": "Tiếng gỗ: mõ, trống"
+   },
+   {
+    "key": "ung.24",
+    "nhom": "Tiếng",
+    "label": "Tiếng kim loại: chuông, khánh"
+   },
+   {
+    "key": "ung.25",
+    "nhom": "Màu nổi bật",
+    "label": "Xanh"
+   },
+   {
+    "key": "ung.26",
+    "nhom": "Màu nổi bật",
+    "label": "Đỏ, tía"
+   },
+   {
+    "key": "ung.27",
+    "nhom": "Màu nổi bật",
+    "label": "Trắng"
+   },
+   {
+    "key": "ung.28",
+    "nhom": "Màu nổi bật",
+    "label": "Đen"
+   },
+   {
+    "key": "ung.29",
+    "nhom": "Màu nổi bật",
+    "label": "Vàng"
+   },
+   {
+    "key": "ung.30",
+    "nhom": "Điềm nói thẳng",
+    "label": "Vật tròn, nguyên vẹn"
+   },
+   {
+    "key": "ung.31",
+    "nhom": "Điềm nói thẳng",
+    "label": "Vật sứt mẻ, vỡ"
+   },
+   {
+    "key": "ung.32",
+    "nhom": "Điềm nói thẳng",
+    "label": "Nghe lời lành"
+   },
+   {
+    "key": "ung.33",
+    "nhom": "Điềm nói thẳng",
+    "label": "Nghe lời dữ"
+   },
+   {
+    "key": "ung.34",
+    "nhom": "Điềm nói thẳng",
+    "label": "Nghe tiếng cười"
+   },
+   {
+    "key": "ung.35",
+    "nhom": "Điềm nói thẳng",
+    "label": "Nghe tiếng than khóc"
+   },
+   {
+    "key": "ung.36",
+    "nhom": "Điềm nói thẳng",
+    "label": "Nghe tiếng quát tháo"
+   },
+   {
+    "key": "ung.37",
+    "nhom": "Điềm nói thẳng",
+    "label": "Chim khách kêu"
+   },
+   {
+    "key": "ung.38",
+    "nhom": "Điềm nói thẳng",
+    "label": "Chim nhạn"
+   },
+   {
+    "key": "ung.39",
+    "nhom": "Điềm nói thẳng",
+    "label": "Rắn, sâu độc"
+   },
+   {
+    "key": "ung.40",
+    "nhom": "Điềm nói thẳng",
+    "label": "Bút, giấy tờ"
+   }
+  ]
+ },
+ "interpret": {
+  "status": "ok",
+  "cast": {
+   "chinh_quai": {
+    "upper": "Đoài",
+    "lower": "Đoài",
+    "name": "Đoài / Đoài"
+   },
+   "bien_quai": {
+    "upper": "Càn",
+    "lower": "Đoài",
+    "name": "Càn / Đoài"
+   },
+   "ho_quai": {
+    "upper": "Tốn",
+    "lower": "Ly",
+    "name": "Tốn / Ly"
+   },
+   "moving_line": 6,
+   "formula_trace": [
+    "Năm Ngọ = 7",
+    "Tháng 11 = 11",
+    "Ngày 16 = 16",
+    "Giờ Mùi = 8",
+    "Quẻ trên: 7 + 11 + 16 = 34, chia 8 dư 2 → Đoài",
+    "Quẻ dưới: 7 + 11 + 16 + 8 = 42, chia 8 dư 2 → Đoài",
+    "Hào động: 42 chia hết cho 6 thì lấy 6 → hào 6"
+   ],
+   "inputs": {
+    "year_chi": "Ngọ",
+    "month": 11,
+    "day": 16,
+    "hour_chi": "Mùi",
+    "luc": "2026-12-24T14:02",
+    "nam_am_lich": "Bính Ngọ",
+    "thang_nhuan": false
+   },
+   "ho_warning": ""
+  },
+  "bai_doc": {
+   "loi_kinh": {
+    "hao": {
+     "so": 58,
+     "ten": "Đoài",
+     "hao": 6,
+     "ten_hao": "hào trên cùng",
+     "han": "引兌。",
+     "nay": "Kéo nhau vào cuộc vui.",
+     "ngo_tat_to": "Dẫn đẹp lòng",
+     "trang": 872
+    },
+    "que": {
+     "so": 58,
+     "ten": "Đoài",
+     "hao": null,
+     "ten_hao": null,
+     "han": "亨，利貞。",
+     "nay": "Hanh thông, giữ điều ngay thì lợi.",
+     "ngo_tat_to": "Quẻ Đoái hanh, lợi về chính bền",
+     "trang": 864
+    },
+    "tuong": {
+     "am": "Tượng viết: Lệ trạch Đoái, quân tử dĩ bằng hữu giảng tập",
+     "nghia": "Lời Tượng nói rằng: Bám chằm là quẻ Đoái, đấng quân tử coi đó mà bè bạn giảng tập",
+     "trang": 866,
+     "nay": "Hai đầm liền nhau là quẻ Đoài; người quân tử theo đó mà cùng bạn bè giảng tập.",
+     "so": 58
+    },
+    "bien": {
+     "so": 10,
+     "ten": "Lý",
+     "hao": null,
+     "ten_hao": null,
+     "han": "履虎尾，不咥人，亨。",
+     "nay": "Giẫm lên đuôi cọp mà cọp không cắn: hanh thông.",
+     "ngo_tat_to": "Xéo đuôi cọp, không cắn người, hanh!",
+     "trang": 248
+    },
+    "ho": {
+     "so": 37,
+     "ten": "Gia Nhân"
+    }
+   },
+   "the_dung": {
+    "the": "Đoài",
+    "the_hanh": "Kim",
+    "dung": "Đoài",
+    "dung_hanh": "Kim",
+    "bien": "Càn",
+    "quan_he": "ti_hoa",
+    "quan_he_ten": "Thể và Dụng cùng hành",
+    "mua": "Đông",
+    "the_suc": "thường",
+    "vai": [
+     {
+      "vai": "Dụng",
+      "luc": "ngay trước mắt",
+      "que": "Đoài",
+      "hanh": "Kim",
+      "voi_the": "ti_hoa",
+      "noi": "cùng hành với Thể",
+      "y": "thuận cho bạn"
+     },
+     {
+      "vai": "Hỗ của Thể",
+      "luc": "ở giữa, gần mình",
+      "que": "Ly",
+      "hanh": "Hỏa",
+      "voi_the": "dung_khac_the",
+      "noi": "khắc Thể",
+      "y": "gây vướng cho bạn"
+     },
+     {
+      "vai": "Hỗ của Dụng",
+      "luc": "ở giữa, phía việc",
+      "que": "Tốn",
+      "hanh": "Mộc",
+      "voi_the": "the_khac_dung",
+      "noi": "bị Thể khắc",
+      "y": "bạn giữ được"
+     },
+     {
+      "vai": "Biến",
+      "luc": "về cuối",
+      "que": "Càn",
+      "hanh": "Kim",
+      "voi_the": "ti_hoa",
+      "noi": "cùng hành với Thể",
+      "y": "thuận cho bạn"
+     }
+    ],
+    "chung": [
+     {
+      "ma": "chung.1",
+      "han": "体用比和,则百事顺遂",
+      "nghia": "Thể và Dụng cùng một hành thì trăm việc thuận.",
+      "trang": 286,
+      "nang": false,
+      "ti_le": 21.9
+     }
+    ],
+    "suc": [],
+    "dien_tien": [
+     {
+      "ma": "dien_tien.4",
+      "han": "变生体及比和,则事事临终有吉利",
+      "nghia": "Biến nuôi Thể hay cùng hành với Thể: về cuối tốt lành.",
+      "trang": 296,
+      "nang": false,
+      "ti_le": 40.6
+     }
+    ],
+    "ung_ky": [
+     {
+      "ma": "ung_ky.7",
+      "han": "巳午之月日火旺",
+      "nghia": "Quẻ khắc Thể thuộc Hỏa: chỗ vướng ứng vào ngày, tháng Tỵ, Ngọ.",
+      "trang": 291,
+      "nang": false,
+      "ti_le": 13.3
+     }
+    ],
+    "sinh": [],
+    "khac": [
+     {
+      "ma": "khac.6",
+      "han": "离卦克体,主文书之忧,或失火之惊,或有南方之忧,或火姓人相害",
+      "nghia": "Quẻ Ly khắc Thể: lo về giấy tờ, hoặc giật mình vì lửa, lo từ phía nam, bị người mang họ có bộ hỏa làm hại.",
+      "trang": 287,
+      "nang": false,
+      "ti_le": 13.3
+     }
+    ]
+   },
+   "viec": {
+    "ma": "benh_tat",
+    "ten": "Bệnh",
+    "the": "người bệnh",
+    "dung": "chứng bệnh",
+    "trang": 289,
+    "cau": [
+     {
+      "ma": "benh_tat.5",
+      "han": "体用比和,疾病易安",
+      "nghia": "Thể và Dụng cùng hành: bệnh dễ yên.",
+      "trang": 289,
+      "nang": false,
+      "ti_le": 21.9
+     }
+    ]
+   },
+   "vi_du": [],
+   "khac_ung": {
+    "dieu": {
+     "ma": "ung.8",
+     "nhom": "Đất",
+     "ten": "Hang, núi đá",
+     "que": "Cấn",
+     "han": "岩穴之地为艮",
+     "trang": 291,
+     "hanh": "Thổ",
+     "voi_the": "dung_sinh_the",
+     "noi": "nuôi Thể",
+     "y": "thêm sức cho bạn",
+     "tot": true
+    },
+    "cau": [
+     {
+      "ma": "khac_ung.1",
+      "han": "如闻吉说见吉兆,则吉;闻凶说见凶兆,则凶",
+      "nghia": "Nghe lời lành, thấy điềm lành thì tốt; nghe lời dữ, thấy điềm dữ thì xấu.",
+      "trang": 285,
+      "nang": false,
+      "ti_le": null
+     },
+     {
+      "ma": "khac_ung.2",
+      "han": "见圆物,事易成;见缺物,事终毁",
+      "nghia": "Thấy vật tròn thì việc dễ thành; thấy vật sứt mẻ thì việc sau cùng hỏng.",
+      "trang": 285,
+      "nang": false,
+      "ti_le": null
+     },
+     {
+      "ma": "khac_ung.5",
+      "han": "若内外卦全吉,则断然吉",
+      "nghia": "Trong quẻ và điều nghe thấy đều tốt thì hẳn là tốt.",
+      "trang": 291,
+      "nang": false,
+      "ti_le": null
+     }
+    ]
+   },
+   "dong_tinh": [
+    {
+     "ma": "dong_tinh.1",
+     "han": "坐则事应迟",
+     "nghia": "Đang ngồi thì việc ứng chậm.",
+     "trang": 285,
+     "nang": false,
+     "ti_le": null
+    }
+   ],
+   "loi_dan": [
+    {
+     "ma": "loi_dan.1",
+     "han": "必须以易卦为主,克应次之",
+     "nghia": "Phải lấy lời quẻ làm chính, điều nghe thấy là phụ.",
+     "trang": 285,
+     "nang": false,
+     "ti_le": null
+    },
+    {
+     "ma": "loi_dan.2",
+     "han": "俱吉则大吉,俱凶则大凶,有凶有吉,则详审卦辞",
+     "nghia": "Mọi bước cùng tốt thì rất tốt, cùng xấu thì rất xấu; có tốt có xấu thì đọc kỹ lại lời quẻ.",
+     "trang": 285,
+     "nang": false,
+     "ti_le": null
+    },
+    {
+     "ma": "loi_dan.3",
+     "han": "要在圆机,不可执",
+     "nghia": "Cốt ở chỗ linh hoạt, đừng cố chấp.",
+     "trang": 285,
+     "nang": false,
+     "ti_le": null
+    }
+   ],
+   "nguon": "《梅花易数》 quyển 2 và 3, phụ lục của «图解梅花易数», tr. 285–297 của tệp số hoá"
+  },
+  "tuong_loai_van_vat": {
+   "source": "Thiệu Vĩ Hoa, «Chu Dịch dự đoán học», tr. 45–60",
+   "que": {
+    "Đoài": {
+     "ngu_hanh": "Kim",
+     "thien_thoi": "Mưa, trăng non, sao",
+     "dia_ly": "Ao đầm, mép nước, giếng bỏ, núi nứt, đất sỏi",
+     "nhan_vat": "Thiếu nữ, thiếp, kỹ nữ, diễn viên, người phiên dịch, thầy bói, con gái đi ở",
+     "tinh_cach": "Vui tươi, gãy nát, cãi vạ, gãy đổ",
+     "than_the": "Miệng, lưỡi, phổi, đờm",
+     "thoi_gian": "Tháng 8, giờ Dậu",
+     "dong_vat": "Dê, các loại cầm thú nhỏ",
+     "tinh_vat": "Vật kim loại, vật cong, đồ vui (nhạc, sách bói), vật gãy",
+     "nha_cua": "Hướng Tây, nhà bị hỏng, gần đầm hồ",
+     "an_uong": "Thịt dê, đồ ăn cay, hạt, vị cay",
+     "hon_nhan": "Thiếu nữ, KHÓ khăn (Đoài + Càn = nói cãi)",
+     "cau_danh": "Chức ngoại giao, văn nghệ, thầy bói",
+     "benh_tat": "Miệng, lưỡi, phổi, đờm, tổn thương",
+     "phan_mo": "Hướng Tây, gần đầm",
+     "chu_so": "2, 4, 9",
+     "ngu_sac": "Trắng",
+     "ngu_vi": "Cay",
+     "phuong": "Tây"
+    },
+    "Càn": {
+     "ngu_hanh": "Kim",
+     "thien_thoi": "Trời, băng, đá",
+     "dia_ly": "Phương Tây Bắc; kinh đô; quận lớn; địa hình hiểm yếu; vùng đất cao khô",
+     "nhan_vat": "Vua, quân tử, cha, đại nhân, người già, quan, danh nhân, cán bộ",
+     "tinh_cach": "Cứng, mạnh, dũng võ, quả quyết, hoạt động nhiều",
+     "than_the": "Đầu, xương, phổi",
+     "thoi_gian": "Tháng 9-10, mùa thu, Tuất-Hợi, Ngũ Kim",
+     "dong_vat": "Ngựa, ngỗng, sư tử, voi",
+     "tinh_vat": "Vàng ngọc, châu báu, vật tròn, quả cây, vật cứng, mũ kính",
+     "nha_cua": "Lâu đài, nhà cao to, hướng Tây Bắc",
+     "an_uong": "Thịt ngựa, gan phổi, thịt khô, quả cây, vật tròn, vị đắng cay",
+     "hon_nhan": "Người nhà quan, gia đình danh tiếng; mùa thu kết quả",
+     "cau_danh": "Có danh — chức nội nhiệm, quan tòa, võ chức, nắm quyền; nhậm chức Tây Bắc",
+     "benh_tat": "Bệnh đầu mặt, phổi, gân cốt, thượng tiêu",
+     "phan_mo": "Hợp Tây Bắc, mạch khí vùng núi, chỗ cao",
+     "chu_so": "1, 4, 9",
+     "ngu_sac": "Đỏ đậm, đen huyền",
+     "ngu_vi": "Đắng, cay",
+     "phuong": "Tây Bắc"
+    },
+    "Tốn": {
+     "ngu_hanh": "Mộc",
+     "thien_thoi": "Gió",
+     "dia_ly": "Đông Nam, cỏ cây rậm, vườn rau hoa quả",
+     "nhan_vat": "Trưởng nữ, tú sĩ, quả phụ, người ẩn dật, tăng đạo",
+     "tinh_cach": "Nhu hòa, bất định, hồ hởi, tiến thoái không quả quyết",
+     "than_the": "Cánh tay, đùi, khí, phong tật",
+     "thoi_gian": "Giao xuân-hạ, tháng 3-4, giờ Thìn-Tỵ",
+     "dong_vat": "Gà, cầm thú rừng, sâu bọ rắn",
+     "tinh_vat": "Mộc hương, dây thẳng, tre gỗ, đồ thủ công, lông gà, buồm, quạt, cối",
+     "nha_cua": "Đông Nam, gác chuông trong chùa, rừng sâu",
+     "an_uong": "Thịt gà, hương vị núi rừng, vị chua của hoa quả",
+     "hon_nhan": "Có thể thành, kết hôn trưởng nữ",
+     "cau_danh": "Chức văn, phong độ, thuế trà gỗ hoa quả, nhậm Đông Nam",
+     "benh_tat": "Bệnh đùi cánh tay, phong, đường ruột, trúng phong, tắc khí",
+     "phan_mo": "Hướng Đông, mộ trong rừng nhiều cây",
+     "chu_so": "5, 3, 8",
+     "ngu_sac": "Xanh lục, lục bích trong",
+     "ngu_vi": "Chua",
+     "phuong": "Đông Nam"
+    },
+    "Ly": {
+     "ngu_hanh": "Hỏa",
+     "thien_thoi": "Ban ngày, điện, cầu vồng, ráng màu",
+     "dia_ly": "Phương Nam, đất gò cao, chỗ có lò, đất khô",
+     "nhan_vat": "Trung nữ, văn nhân, bụng to, người mắt tật, người đội mũ giáp",
+     "tinh_cach": "Có văn hóa, tài học thông minh, khiêm tốn, làm việc sách vở, mỹ lệ",
+     "than_the": "Mắt, tim, thượng tiêu (vùng ngực)",
+     "thoi_gian": "Tháng 5 mùa hạ, giờ Ngọ, tháng 3/2/7",
+     "dong_vat": "Chim trĩ, chim công, rùa, ba ba, ốc trai, cua",
+     "tinh_vat": "Lửa, sách, văn chữ, mai rùa, vũ khí, áo khô, vật khô",
+     "nha_cua": "Hướng Nam, nhà sáng cửa sổ sáng",
+     "an_uong": "Thịt chim trĩ, hầm xào, thịt kho khô, thịt chín",
+     "hon_nhan": "Trung nữ, mùa hè dễ thành",
+     "cau_danh": "Hợp Nam, quan văn, lò luyện",
+     "benh_tat": "Mắt, tim, thượng tiêu, bệnh nóng, bệnh dịch",
+     "phan_mo": "Hướng Nam",
+     "chu_so": "3, 2, 7",
+     "ngu_sac": "Đỏ, tím, hồng",
+     "ngu_vi": "Đắng",
+     "phuong": "Nam"
+    }
+   }
+  }
+ },
+ "correlate": {
+  "status": "ok",
+  "hang": [
+   {
+    "label": "a",
+    "viec": "Hỏi chung, chưa rõ loại việc",
+    "que": "Đoài",
+    "hao": 6,
+    "loi_hao": "Kéo nhau vào cuộc vui.",
+    "bien": "Lý",
+    "the": "Đoài (Kim)",
+    "dung": "Đoài (Kim)",
+    "quan_he": "Thể và Dụng cùng hành",
+    "cuoi": "cùng hành với Thể"
+   },
+   {
+    "label": "b",
+    "viec": "Hỏi chung, chưa rõ loại việc",
+    "que": "Tụy",
+    "hao": 4,
+    "loi_hao": "Rất tốt thì không lỗi.",
+    "bien": "Tỷ",
+    "the": "Khôn (Thổ)",
+    "dung": "Đoài (Kim)",
+    "quan_he": "Thể nuôi Dụng",
+    "cuoi": "bị Thể khắc"
+   }
+  ],
+  "trung": {}
+ }
+}
