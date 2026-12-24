@@ -11,10 +11,10 @@ tr. 41: "Nếu sinh vào đúng ngày giao tiết thì phải tra xem giao tiế
 PR #121 (rà soát trang Tứ Trụ, 109 tệp) đã có bản sửa đúng nhưng còn chờ nhiều câu CEO quyết. Tách riêng phần này để khách được sửa sớm.
 
 ## Quyết định
-1. Lấy **nguyên văn** phần tính của PR #121: `core/tiet_khi.py`, hai hàm trong `core/chronos.py`, tham số `thoi_diem_giao_tiet`. Không viết
+1. Lấy **nguyên văn** phần tính của PR #121 (bản `52be07d2`): `core/tiet_khi.py`, hai hàm trong `core/chronos.py`, tham số `thoi_diem_giao_tiet`. Không viết
    bản thứ hai.
 2. Giờ mặt trời thật (dời theo kinh độ nơi sinh) chỉ dùng cho trụ ngày, trụ giờ. Giao tiết là một lúc chung cho cả Trái đất.
-3. **Trực vẫn theo cả ngày** (`_chi_thang_cua_ngay`): một ngày chỉ có một Trực. Không tách ra thì Trực đổi giữa ngày giao tiết.
+3. **Trực vẫn theo cả ngày** (`_chi_thang_cua_ngay_lich`): một ngày chỉ có một Trực. Không tách ra thì Trực đổi giữa ngày giao tiết.
 4. Lá Tử Vi trên cảnh 3D (`engine/natal_universe.py`) lấy năm âm lịch như trang Tử Vi (ADR-0009). Trước đó lấy năm theo Lập xuân nên người
    sinh giữa Lập xuân và Tết (61 trên 3.000 lá thử) thấy sai Cục và sai chỗ các sao chính.
 

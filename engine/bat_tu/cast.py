@@ -74,7 +74,7 @@ def cast_bat_tu(
     if gender not in ("nam", "nữ"):
         raise ValueError("gender must be 'nam' or 'nữ'")
 
-    # Giờ sinh theo đồng hồ thường: mốc để so với giờ giao tiết (trụ tháng, trụ năm).
+    # Giờ sinh theo đồng hồ thường: mốc để so với giờ giao tiết (trụ tháng, trụ năm, khởi vận).
     # Giờ mặt trời thật chỉ dùng cho trụ giờ và trụ ngày.
     gio_dong_ho = None
     try:

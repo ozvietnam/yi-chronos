@@ -219,28 +219,28 @@ def truc_cua_ngay(chi_ngay: int, chi_thang: int) -> str:
     return TRUC_SEQUENCE[(chi_ngay - chi_thang) % len(TRUC_SEQUENCE)]
 
 
-def _chi_thang_cua_ngay(local_dt: datetime, early_zi: bool = _EARLY_ZI) -> int:
-    """Chi tháng theo tiết của CẢ NGÀY, chỉ dùng cho Trực.
+def _chi_thang_cua_ngay_lich(local_dt: datetime, early_zi: bool = _EARLY_ZI) -> int:
+    """Chi tháng của cả NGÀY lịch: ngày có tiết đầu tháng thì thuộc tháng mới trọn ngày.
 
-    Trụ tháng của lá số đổi đúng phút giao tiết, nhưng Trực là của ngày: một ngày chỉ có một
-    Trực, và ngày có tiết đầu tháng tính theo tháng mới (Trực lặp lại hôm trước).
+    Trực là nhãn của một ngày nên không đổi giữa ngày; trụ tháng của người sinh thì đổi đúng giờ
+    giao tiết (`_ganzhi_via_sxtwl`).
     """
     import sxtwl
 
-    eff_date = local_dt.date()
+    ngay = local_dt.date()
     if early_zi and local_dt.hour >= 23:
-        eff_date = eff_date + timedelta(days=1)
-    return sxtwl.fromSolar(eff_date.year, eff_date.month, eff_date.day).getMonthGZ().dz
+        ngay = ngay + timedelta(days=1)
+    return sxtwl.fromSolar(ngay.year, ngay.month, ngay.day).getMonthGZ().dz
 
 
-def build_almanac(local_dt: datetime, cycle_idx: int) -> AlmanacInfo:
+def build_almanac(local_dt: datetime, cycle_idx: int, month_idx: int, hour_idx: int) -> AlmanacInfo:
     l_day, l_month, l_year, l_leap = _lunar_via_sxtwl(local_dt)
     weekday_vi = WEEKDAY_VI[local_dt.weekday()]
     return AlmanacInfo(
         lunar_date=f"{l_day:02d}/{l_month:02d}/{l_year}",
         lunar_is_leap_month=l_leap,
         weekday_vi=weekday_vi,
-        truc_of_day=truc_cua_ngay(cycle_idx % 12, _chi_thang_cua_ngay(local_dt)),
+        truc_of_day=truc_cua_ngay(cycle_idx % 12, _chi_thang_cua_ngay_lich(local_dt)),
     )
 
 
@@ -302,7 +302,7 @@ def calculate_chronos_state(
     year_idx, month_idx, cycle_idx, hour_idx, _day_stem = _ganzhi_via_sxtwl(
         local_dt, thoi_diem_giao_tiet=moc_tiet
     )
-    # Tiết khí lấy từ sxtwl, cùng nguồn với trụ tháng, nên hai thứ không bao giờ lệch nhau.
+    # Tiết khí lấy từ sxtwl theo cùng thời điểm với trụ tháng, nên hai thứ không bao giờ lệch nhau.
     truoc, sau = tiet_khi_quanh(moc_tiet)
     da_qua = (moc_tiet - truoc.luc).total_seconds() / max((sau.luc - truoc.luc).total_seconds(), 1.0)
     solar_longitude = round((truoc.kinh_do + 15.0 * min(max(da_qua, 0.0), 1.0)) % 360.0, 2)
@@ -324,7 +324,7 @@ def calculate_chronos_state(
             solar_longitude=solar_longitude,
         ),
         moon_phase=estimate_moon_phase(local_dt),
-        almanac=build_almanac(local_dt, cycle_idx),
+        almanac=build_almanac(local_dt, cycle_idx, month_idx, hour_idx),
         cycle_60_idx=cycle_idx,
         day_pillar_convention="sxtwl_zao_zi" if _EARLY_ZI else "sxtwl_wan_zi",
     )
