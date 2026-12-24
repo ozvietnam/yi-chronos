@@ -39,10 +39,11 @@ def dk(nguoi):
     "Cung này cũng có Thiên Khốc, Thiên Hư ở Trạng thái Q2.",
     "Tài Bạch đứng ở thứ cường, nhưng Phúc Đức cũng cần dẫn đầu.",
     "Hãy ưu tiên gia thếết, công việc và học tập.",
-    "Cung này có Thiên Khôc và Thiên Hư.",
+    "Chị dễ xúc động, hay khôc một mình.",
     "Chị dễ được đưa vào vị trí dẫn dắt nhừng không chịu nghe ai.",
     "Lưu niên 2026 an Mệnh tại Mùi, nên chị để ý chuyện nhà.",
     "Năm 2026, Thiên Cơ hóa Khoa giúp chị được tiếng.",             # của vận, không phải của năm 2026
+    "Vì năm sinh làm Thiên Cơ hóa Khoa, chị được bề trên đỡ.",       # của vận
     "Bốn biến hóa chính là Thái Dương hóa Lộc, Vũ Khúc hóa Quyền, Thiên Cơ hóa Khoa và Thái Âm hóa Kỵ.",       # ba của năm sinh, một của vận
 ])
 def test_cau_trai_voi_la_thi_bo(dk, cau):
@@ -92,6 +93,24 @@ def test_dia_la_la_da_la(dk):
     da_la = B.CHI_VN[B.vi_tri(dk.ls)["Đà La"]]
     assert B.bo_cau_sai(f"Địa La ở {da_la}.", dk) == f"Đà La ở {da_la}."
     assert B.sua_go_hong("Thiên La, Địa Võng; Thiên Địa La Võng.") == "Thiên La, Địa Võng; Thiên Địa La Võng."
+
+
+def test_ten_sao_go_sai_dau_thi_sua():
+    assert B.sua_go_hong("Cô Thêm, Thiên Mạ, Tả Phụ, Thiên Khôc.") == "Cô Thần, Thiên Mã, Tả Phù, Thiên Khốc."
+    for dung in ("Thiên Hỉ, Thiên Riêu, Thiên Phú, Thái Vi, Thiên Di, Tử Tức, Vũ Tài Lục, Kình Đà, Hỏa Linh.", "chị có thiên phú, văn chương."):
+        assert B.sua_go_hong(dung) == dung
+
+
+def test_bo_ca_cau_dua_vao_cau_sai(dk):
+    assert B.bo_cau_sai("Câu đầu. Hỏa Tinh nằm ở cung Thiên Di. Điều này làm chị nóng. Vì vậy nên chậm lại. Chị nên nghỉ.", dk) == "Câu đầu. Chị nên nghỉ."
+
+
+def test_bon_sao_nam_sinh_khong_duoc_sot(dk):
+    """Bài thật 24/12: phần Tứ Hóa chỉ nói bốn sao của vận."""
+    thieu = B.hoa_sinh_con_thieu("Thái Dương hóa Lộc giúp chị. Vũ Khúc hóa Quyền. Thiên Cơ hóa Khoa trong vận.", dk.ls)
+    assert [x[:2] for x in thieu] == [("Thiên Đồng", "Khoa"), ("Thái Âm", "Kỵ")]
+    doan = B.doan_hoa_sinh(thieu)
+    assert "Theo năm sinh, Thái Âm hóa Kỵ ở cung Huynh Đệ" in doan and not B.tim_loi(doan, dk) and not B.hoa_sinh_con_thieu(doan + "Thái Dương hóa Lộc, Vũ Khúc hóa Quyền", dk.ls)
 
 
 def test_menh_cua_van_sai_cho_thi_bao(dk):
@@ -158,6 +177,8 @@ def test_viet_lai_khi_con_cau_sai(monkeypatch, nguoi):
         return type("R", (), {"content": bai, "provider": "thu", "prompt_tokens": 1, "completion_tokens": 1, "cost_usd": 0})()
     monkeypatch.setattr(az, "goi_chuoi", goi)
     ra = nguoi.phe_menh_sau()
+    bay = ra["phe_menh_sau"]["tu_hoa_dien_giai"]
+    assert bay.startswith("- Năm sinh Canh Ngọ: Thái Dương hóa Lộc ở cung Huynh Đệ") and "\n- Đại vận" in bay and "Theo năm sinh, Vũ Khúc hóa Quyền ở cung Phu Thê" in bay
     assert ra["status"] == "ok" and "Hỏa Tinh nằm ở cung Thiên Di" not in str(ra["phe_menh_sau"])
     assert len(hoi) == 4 and sum("Hỏa Tinh ở cung Quan Lộc (Ngọ), không ở cung Thiên Di (Thân)" in h for h in hoi) == 1
 

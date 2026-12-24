@@ -136,6 +136,28 @@ _HOA = re.compile(rf"({_S})(?:\s*\([^()]{{0,160}}\))?\s+[Hh]óa\s+([Ll]ộc|[Qq]
 _KHAC_NAM = re.compile(r"năm sinh|(?<!\w)vận(?!\w)|mười năm|đại hạn|bẩm sinh|(?:lá|Mệnh|bản) gốc|nguyên cục|tuổi (?:Giáp|Ất|Bính|Đinh|Mậu|Kỷ|Canh|Tân|Nhâm|Quý)", re.I)
 
 
+_NAM_SINH = re.compile(r"năm sinh|bẩm sinh|tuổi (?:Giáp|Ất|Bính|Đinh|Mậu|Kỷ|Canh|Tân|Nhâm|Quý)", re.I)
+_LUC_KHAC = re.compile(r"(?<!\w)vận(?!\w)|mười năm|đại hạn|lưu niên|năm (?:nay|này|ấy|tới)|trong năm|20\d\d", re.I)
+_NGHIA_HOA = {"Lộc": "chỗ ấy thuận, có lợi", "Quyền": "chỗ ấy mình chủ động, nắm việc", "Khoa": "chỗ ấy có tiếng, được đỡ", "Kỵ": "chỗ ấy dễ vướng, tốn tâm sức"}
+
+
+def hoa_nam_sinh(ls: dict) -> list[tuple[str, str, str]]:
+    """Bốn sao đổi tính theo năm sinh: (sao, hóa gì, ở cung nào)."""
+    o, cung = vi_tri(ls), {p["branch_index"]: p["name"] for p in ls["palaces"]}
+    return [(_chuan(s), h, cung[o[_chuan(s)]]) for h, s in (ls.get("tu_hoa") or {}).items() if _chuan(s) in o]
+
+
+def hoa_sinh_con_thieu(van: str, ls: dict) -> list[tuple[str, str, str]]:
+    """Phần Tứ Hóa phải nói đủ bốn sao của năm sinh. Bài thật 24/12 chỉ nói bốn sao của vận, khách không hề biết bốn sao của chính mình."""
+    co = _cap_hoa(van)
+    return [x for x in hoa_nam_sinh(ls) if x[:2] not in co]
+
+
+def doan_hoa_sinh(thieu: list[tuple[str, str, str]]) -> str:
+    """Mã nói thay những sao máy viết bỏ sót."""
+    return "\n\n".join(f"Theo năm sinh, {s} hóa {h} ở cung {c}, nơi nói về {NGHIA_CUNG[c]}: {_NGHIA_HOA[h]}." for s, h, c in thieu)
+
+
 def _cap_hoa(van: str) -> set[tuple[str, str]]:
     return {(_chuan(s), h.capitalize().replace("Kị", "Kỵ")) for s, h in _HOA.findall(van)}
 
@@ -153,6 +175,8 @@ def loi_hoa(cau: str, ls: dict, bang_nam: str, truoc: str = "") -> list[str]:
         return ["bộ hóa Lộc, Quyền, Khoa, Kỵ này lấy lẫn của năm này với của vận hay năm khác"]
     if mot_nguon and len(nam_cau & set(dong)) == 1 and (sai := co - dong[next(iter(nam_cau))]):
         return [f"năm {next(iter(nam_cau))} {s} không hóa {h}" for s, h in sorted(sai)]
+    if _NAM_SINH.search(cau) and not _LUC_KHAC.search(cau) and (sai := co - goc):       # "vì năm sinh làm Văn Xương hóa Kỵ" trong khi đó là của vận
+        return [f"năm sinh này {s} không hóa {h}" for s, h in sorted(sai)]
     dung = goc.union(dong.get("", set()), *(dong[n] for n in (nam or dong)))
     chung = ["mỗi năm chỉ một sao hóa Lộc, một sao hóa Quyền, một hóa Khoa, một hóa Kỵ"] if re.search(r"(?:cả hai|hai|ba) sao (?:đều |cùng )?hóa (?:Lộc|Quyền|Khoa|K[ỵị])(?! (?:và|,))", cau) else []
     return [f"{s} không hóa {h} ở năm sinh, vận hay năm đang nói" for s, h in sorted(co - dung)] + chung
@@ -235,15 +259,30 @@ _NOI_BO = re.compile(r"[Tt]rạng thái Q\d|(?<!\w)Q[1-9](?!\w)|(?<!\w)(?:cao|th
 _GO_HONG = {"cẩn trọn": "cẩn trọng", "thời sế": "thời thế", "thời se": "thời thế", "âm lịc": "âm lịch", "đổi vỡ": "đổ vỡ", "dứt kát": "dứt khoát", "hòa giãi": "hòa giải",
             "hài hướng": "hài hước", "ham sưởng": "ham sướng", "quyết đoát": "quyết đoán", "cát-hưng": "cát hung", "điểu tiếng": "điều tiếng", "điếng tiếng": "điều tiếng", "Đầu Quân": "Đẩu Quân",
             "xuất cát tị hung": "xu cát tị hung", "cát hưng": "cát hung", "hào hóng": "hào hứng", "nhanh nhạn": "nhanh nhạy", "biết thời ế": "biết thời thế", "cặng sao": "cặp sao",
-            "thủu": "thủy", "lật lọn": "lật lọng", "gai gắc": "gai góc"}
+            "thủu": "thủy", "lật lọn": "lật lọng", "gai gắc": "gai góc",
+            "che chợ": "che chở", "vợ chồn": "vợ chồng", "bù đắm": "bù đắp", "va chạp": "va chạm", "dâng dắt": "dẫn dắt", "Cô Thêm": "Cô Thần", "Thiên Mạt": "Thiên Mã"}
 _DIA_LA = re.compile(r"(?<!Thiên )(?<!\w)Địa La(?!\w)(?! Võng)")        # không có sao nào tên thế; máy viết lẫn Đà La với Thiên La, Địa Võng
 _GO_HONG_RE = re.compile(rf"(?<!\w)(?:{'|'.join(sorted(map(re.escape, _GO_HONG), key=len, reverse=True))})(?!\w)")
 _DAU_THANH = set("\u0300\u0301\u0303\u0309\u0323")
 _KHONG_PHAI_VIET = re.compile(r"k[aăâoôơuư]|c[ieê]|(?<!qu)ic$|(?<!i)êc$|[bcdđghklmnpqrstvx]{4,}", re.I)
 
 
+def _khong_dau(x: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", x.lower().replace("đ", "d")) if not unicodedata.combining(c))
+
+
+_SAO_KHONG_DAU = {_khong_dau(t): t for t in _TEN_SAO if t not in _TEN_KHAC}
+_TEN_HAI_TIENG = re.compile(r"(?<!\w)[A-ZĐÀ-Ỹ][^\W\d_]* [A-ZĐÀ-Ỹ][^\W\d_]*")
+
+
+def _sua_ten_sao(m: re.Match) -> str:
+    """"Thiên Mạ", "Tả Phụ": viết hoa cả hai tiếng, bỏ dấu đi thì trùng đúng một tên sao. "Thiên Phú" là chữ có thật nên chừa."""
+    t = m.group(0)
+    return t if t in _TEN_SAO or t == "Thiên Phú" else _SAO_KHONG_DAU.get(_khong_dau(t), t)
+
+
 def sua_go_hong(van: str) -> str:
-    return _DIA_LA.sub("Đà La", _GO_HONG_RE.sub(lambda m: _GO_HONG[m.group(0)], van))
+    return _TEN_HAI_TIENG.sub(_sua_ten_sao, _DIA_LA.sub("Đà La", _GO_HONG_RE.sub(lambda m: _GO_HONG[m.group(0)], unicodedata.normalize("NFC", van))))
 
 
 @lru_cache(maxsize=1)
@@ -298,11 +337,19 @@ def tim_loi(van: str, dk: DuKien) -> list[str]:
     return list(dict.fromkeys(x for dong in _soat(van, dk) for _, loi in dong for x in loi))
 
 
+_NOI_TIEP = re.compile(r"\W*(?:Điều (?:này|ấy|đó)|(?:Cách|Ý|Chỗ|Việc|Phần) (?:này|ấy|đó)|Vì (?:vậy|thế)|Như (?:vậy|thế)|Nhờ (?:vậy|thế)|Do đó|Đó là)(?!\w)")
+
+
 def bo_cau_sai(van: str, dk: DuKien) -> str:
-    """Bỏ từng câu nói trái với lá; các câu khác giữ nguyên."""
+    """Bỏ từng câu nói trái với lá, kèm câu "Điều này…", "Vì vậy…" dựa vào nó; các câu khác giữ nguyên."""
     ra = []
     for dong in _soat(van, dk):
-        moi = "".join(c for c, loi in dong if not loi).strip()
+        giu, vua_bo = [], False
+        for c, loi in dong:
+            vua_bo = bool(loi) or (vua_bo and bool(_NOI_TIEP.match(c)))
+            if not vua_bo:
+                giu.append(c)
+        moi = "".join(giu).strip()
         if moi or not any(c.strip() for c, _ in dong):
             ra.append(moi)
     return re.sub(r"\n{3,}", "\n\n", "\n".join(ra)).strip()

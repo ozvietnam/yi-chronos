@@ -132,7 +132,7 @@ hóa. Còn nợ: phần thân của Trung Châu quyển 1.
 
 **Kết quả 23/12 ([ADR-0032](../decisions/0032-goc-tu-hoa-va-don-ma-tu-vi.md), [vòng 6](NGUYEN-LY-GOC-vong-6-tu-hoa-va-sao-phu.md)):** lối dẫn từ 141 lên 397, thêm mười tám sao phụ;
 71% ý nhiều sách cùng nói có lời vì sao (trước 29%); 147 cặp chưa dẫn được đều ghi lý do. Bỏ 26 cổng; máy Phu Thê còn một gói; trang lá số tách thành tám khối. Bài 99 xu và
-mục tình duyên theo bảng Tứ Hóa khách chọn. Ảnh lá bài: mới có [đề xuất](DE-XUAT-ANH-LA-BAI-2026-12-23.md), chưa bỏ tệp nào, chờ CEO.
+mục tình duyên theo bảng Tứ Hóa khách chọn. Ảnh lá bài: mới có [đề xuất](DE-XUAT-ANH-LA-BAI-2026-12-23.md), CEO chốt cất ở máy chủ công ty, xong ngày 24/12 ([ADR-0035](../decisions/0035-anh-goc-la-bai-ve-may-chu-cong-ty.md)).
 
 ## 3. Hai việc chỉ CEO làm được
 

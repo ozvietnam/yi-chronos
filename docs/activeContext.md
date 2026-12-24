@@ -2,12 +2,14 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-23 bởi Claude (Fable 5.2)
+**Cập nhật lần cuối:** 2026-12-24 bởi Claude (Opus 5.6)
 
 ## Phiên 2026-12-24 (rạng sáng): soát bài 99 xu với lá số — ADR-0036
-- **Đọc trọn một bài 99 xu thật trên trang:** đặt sao nhầm cung, sai hợp xung, lộ chữ nội bộ. Nhánh `fix/bai-doc-sau-soat-sao` vá, **chờ CEO gộp**.
+- **Đọc trọn một bài 99 xu thật trên trang:** đặt sao nhầm cung, sai hợp xung, lộ chữ nội bộ. PR #120 vá.
+- **CEO 24/12:** "Gộp dc gì thì gộp đi." PR #118, #119, #120 đã gộp; bản `7e8f8438` lên máy chủ sáng 24/12, trang đầu và ba lá thử đúng.
+- **Đọc hai bài thật trên máy chủ sau đó:** còn ba lỗi (ADR-0036, phần bổ sung), vá ở nhánh `docs/tu-vi-xong-ke-hoach`, **chờ CEO gộp**. Kho không đổi.
 - **Đã làm:** `engine/tu_vi/soat_bai.py` so từng câu với lá; phần bốn trụ do mã viết; câu sách in kèm phải đúng nhánh của lá.
-- **Sau khi lên máy chủ:** viết và đọc lại một bài thật trên trang. Kho không đổi; chép tay `data/tu_vi/dong_dang.json` (sửa hai chữ in hỏng).
+- **Kế hoạch dọn sạch còn nợ gì:** Toàn Thư quyển 1 (phú, vấn đáp) và phần "các cung khác" của quyển 2 chưa vào bài; thân của Trung Châu quyển 1; 61 ý cần dẫn theo cặp sao; gốc của Hóa Khoa.
 - **Thêm điều gì cho máy viết:** mã biết chắc điều ấy thì thêm luật vào `soat_bai.py` kèm một câu sai và một câu đúng trong test.
 
 ## Phiên 2026-12-23 (đêm, sau cùng): dựng lại "Tìm lại giờ sinh" — ADR-0033
