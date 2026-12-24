@@ -252,9 +252,8 @@ def _compose_cover(birth: str, gender: str, tu_tru: dict) -> str:
     <b>Ngày phát hành</b>: {datetime.now().strftime('%d/%m/%Y %H:%M')}
   </div>
   <div class="paradigm-quote">
-    "Tử Bình KHÔNG dự đoán anh sẽ giàu hay nghèo. Tử Bình phản chiếu cấu trúc khí
-    bẩm sinh + lưu biến → giúp tri mệnh + chọn cách đi qua. Mệnh cố kết, vận lưu biến."
-    <br>— Iron Rule #4 + #6 (YI-CHRONOS paradigm)
+    Bản này đọc cấu trúc của lá số theo sách, kèm số trang. Nó không đoán trước việc gì sẽ xảy ra,
+    và không thay cho lời khuyên của thầy thuốc hay người có chuyên môn.
   </div>
 </div>
 """
@@ -336,6 +335,13 @@ def _compose_luan_giai_section(luan: dict) -> str:
                 f'<td>{_safe_text(", ".join(rec["phuong_vi"]))}</td></tr>'
             )
         parts.append('</table>')
+
+    for khoa, tieu_de in (("muoi_than_tru", "Mười thần ở từng trụ"), ("tinh_cach", "Câu của chương «Tính cách»")):
+        cau = (luan.get(khoa) or {}).get("loi_sach") or []
+        if cau:
+            parts.append(f"<h3>{tieu_de}</h3>")
+            parts += [f'<div class="section-block"><b>{_safe_text(c["name"])}</b><br>{_safe_text(c["narrative"])}</div>'
+                      for c in cau]
 
     parts.append(f'<div class="closing">{_render_md_bold(luan["closing"])}</div>')
     return "\n".join(parts)

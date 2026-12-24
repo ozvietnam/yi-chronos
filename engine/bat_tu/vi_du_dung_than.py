@@ -81,7 +81,7 @@ VI_DU_CHUONG_23: list[tuple] = [
 KET_QUA_CHUONG_23 = {
     "so_la": 6,
     "trung_vuong_nhuoc": 6,
-    "trung_dung": 3,
+    "trung_dung": 2,
     "trung_dung_hoac_hy": 4,
     "trung_ca_hai_cach_doc": 5,
     "nguoc": 0,
@@ -129,16 +129,16 @@ KET_QUA_DIEU_HAU = {
     "hanh_dau_trung": 31,            # hành đầu của bảng là hành sách lấy làm dụng thần
     "mot_trong_cac_hanh": 47,        # dụng thần sách chọn nằm trong các hành bảng ghi (bảng ghi hai tới năm can)
     "may_cach_mot": 25,              # phép tính điểm của trang (cách đọc thứ nhất)
-    "may_hai_cach": 44,              # tính cả cách đọc thứ hai
+    "may_hai_cach": 42,              # tính cả cách đọc thứ hai
     "hai_cach_hoac_hanh_dau": 52,    # hai cách đọc hoặc hành đầu của bảng
     "hanh_dau_trung_nhap_mon": 5,    # riêng mười lăm lá của phần nhập môn
     "may_cach_mot_nhap_mon": 6,
-    "la_con_lech": [4, 6, 9, 10, 39],
+    "la_con_lech": [6, 9, 10, 39],
 }
 
 LOI_DIEU_HAU = (
     "Đem 61 lá sách tự luận (tr. 181–198, 397–431 và 583–629) ra so: hành đứng đầu của bảng điều hầu trùng dụng thần "
-    "sách chọn ở 31 lá; phép tính điểm của trang trùng ở 25 lá, tính cả cách đọc thứ hai là 44 lá. Lấy hai cách đọc cùng "
+    "sách chọn ở 31 lá; phép tính điểm của trang trùng ở 25 lá, tính cả cách đọc thứ hai là 42 lá. Lấy hai cách đọc cùng "
     "hành đầu của bảng thì phủ được 52 lá. Không cách nào hơn hẳn: riêng mười lăm lá của phần nhập môn thì bảng trùng "
     "5 lá, phép tính điểm 6 lá."
 )
@@ -245,14 +245,14 @@ KET_QUA = {
         "doi_hanh": {"so_la": 1, "trung": 0, "sach_goi_vuong": 0, "sach_goi_nhuoc": 1},
         "dac_biet": {"so_la": 3, "trung": 1, "sach_goi_vuong": 1, "sach_goi_nhuoc": 1},
     },
-    "trung_dung": 16,
-    "trung_dung_hoac_hy": 21,
-    "trung_ca_hai_cach_doc": 35,
-    "nguoc": 13,
+    "trung_dung": 17,
+    "trung_dung_hoac_hy": 22,
+    "trung_ca_hai_cach_doc": 36,
+    "nguoc": 12,
     "nguoc_ca_hai_cach_doc": 3,
     "la_dac_biet_theo_may": [5, 18, 27, 40],
     "la_lech_vuong_nhuoc": [2, 5, 9, 15, 16, 22, 23, 33, 34, 40],
-    "la_nguoc": [2, 3, 9, 20, 21, 22, 23, 27, 33, 34, 35, 36, 40],
+    "la_nguoc": [2, 3, 9, 20, 21, 22, 23, 27, 33, 34, 35, 40],
     "la_nguoc_ca_hai_cach_doc": [3, 9, 22],
 }
 
@@ -261,9 +261,9 @@ LOI_DOI_CHIEU = (
     "Sách có hai lối: tính điểm theo bảng (tr. 331–355, 377–386) và luận bằng lời ở 40 lá ví dụ (tr. 397–431). "
     "Trang làm theo lối thứ nhất. Đem 40 lá ấy cho máy của trang chạy: trong 30 lá sách nói rõ vượng hay nhược, "
     "máy trùng 20 lá. Chỗ lệch dồn về các lá phe mình được 40–55% số độ (10 lá, trùng 4); từ 55% trở lên thì "
-    "trùng cả 9 lá. Về dụng thần, hành máy chọn trùng hành sách chọn ở 16 trên 40 lá; tính cả hỉ thần và cách "
-    "đọc thứ hai mà trang bày ra thì hành sách chọn có mặt ở 35 lá. Còn 3 lá (tr. 399, 404, 415) máy gọi là kỵ "
+    "trùng cả 9 lá. Về dụng thần, hành máy chọn trùng hành sách chọn ở 17 trên 40 lá; tính cả hỉ thần và cách "
+    "đọc thứ hai mà trang bày ra thì hành sách chọn có mặt ở 36 lá. Còn 3 lá (tr. 399, 404, 415) máy gọi là kỵ "
     "đúng hành sách lấy làm dụng thần. Chương 23 (tr. 583–629) có thêm sáu lá sách luận trọn: máy trùng sách về "
-    "vượng nhược ở cả 6 lá, về hành dụng thần ở 3 lá. Mười lăm lá của phần nhập môn (tr. 181–198): máy trùng về vượng "
+    "vượng nhược ở cả 6 lá, về hành dụng thần ở 2 lá. Mười lăm lá của phần nhập môn (tr. 181–198): máy trùng về vượng "
     "nhược ở 10 lá, về hành dụng thần ở 6 lá; tính cả cách đọc thứ hai thì hành sách chọn có mặt ở 12 lá."
 )

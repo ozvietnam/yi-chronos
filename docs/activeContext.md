@@ -56,6 +56,9 @@
 - **Đợt tám (24/12):** `so_luan.LOI_DAI_VAN` đổi sang câu kết của tr. 284 (câu cũ là thuyết tác giả bác); `VI_DU_CHUONG_13` (15 lá), số đo điều
   hầu nay 31 trên 61, phép tính điểm 25 trên 61, đề nghị KHÔNG đổi dụng thần chính; `vi_du_khoi_van.py` + `dai_van.khoi_van_dem_hai_dau`;
   `luu_nien.LUC_HOP` Ngọ–Mùi hoá thổ. Máy thử `yi-tu-tru-thu` nay ở cổng 8817 (8794 có phiên khác dùng).
+- **Đợt chín (24/12):** sổ có mục `muoi_than_tru`; `dung_than._thay_the_nhap_mon` (khoá `thay_the_theo_nhap_mon`); mốc đo thứ hai
+  `vi_du_trich_thien_tuy.py` + `scripts/doi_chieu_trich_thien_tuy.py`. Sửa máy vượng nhược hay dụng thần thì chạy CẢ HAI kịch bản đối chiếu, rồi
+  chạy lại `do_ty_le_so_doi_song.py` và `xuat_mau_giao_dien_bat_tu.py`. Bài luận chỉ còn các khoá có nơi hiện; thêm khoá thì thêm vào `MUC_HIEN_TREN_TRANG`.
 - **Việc kế của Tứ Trụ:** máy hợp hôn trang Gieo Duyên chưa có nguồn từng dòng; đối chiếu phần lời luận của các sách khác; nơi sinh (sửa cả hai trang Tử Vi, Tứ Trụ một
   lượt, đi cùng ADR-0033); lịch ngày: mười hai trực, hai mươi tám sao; Hà Lạc: lời hào đã soát, vận ngày.
 

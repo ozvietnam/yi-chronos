@@ -36,7 +36,7 @@ XUNG_HO = (" Anh ", "của Anh", "cho Anh", "của bạn", "cho bạn", "bạn s
            "anh sẽ", "Anh sẽ")
 TRANG_THEO_MUC = {"hon_nhan": (462, 479), "tai_van": (467, 531), "quan_van": (531, 545), "benh_tat": (557, 572),
                   "cha_me": (432, 446), "to_nghiep": (448, 453), "anh_em": (454, 461), "con_cai": (500, 514),
-                  "tinh_cach": (573, 582), "cong_danh": (545, 556)}
+                  "tinh_cach": (573, 582), "cong_danh": (545, 556), "muoi_than_tru": (89, 96)}
 
 
 # ─── Dựng lá ────────────────────────────────────────────────────────────────
@@ -109,7 +109,7 @@ def test_so_nguyen_ven():
         assert len(l.cau) >= 20 and "«" not in l.cau, l.ma
     assert Counter(l.muc for l in SO) == {"hon_nhan": 45, "tai_van": 25, "quan_van": 12, "benh_tat": 13,
                                           "cha_me": 8, "to_nghiep": 16, "anh_em": 6, "con_cai": 22, "tinh_cach": 38,
-                                          "cong_danh": 28}
+                                          "cong_danh": 28, "muoi_than_tru": 36}
 
 
 def test_cau_de_lai_co_ly_do():
@@ -552,3 +552,39 @@ def test_tinh_cach_cac_dau_hieu_ro():
     for chuoi in ("Giáp Tý|Bính Dần|Kỷ Tỵ|Kỷ Tỵ", "Nhâm Thìn|Tân Hợi|Mậu Tuất|Bính Thìn"):
         assert "tc_nu_than_nhuoc" not in ma(chuoi, "nam")
 
+
+
+# ─── Mười thần ở từng trụ (phần nhập môn, tr. 89–96) ────────────────────────
+
+def test_muoi_than_tru_xet_dung_cho(nhieu_la):
+    """Tr. 90: «can tháng hoặc chi tháng». Dựng lại phép ấy ngoài sổ rồi so trên nhiều lá."""
+    from engine.bat_tu import thap_than_of
+    from engine.bat_tu.do_vuong import TANG_CAN_DO
+
+    def ban_khi(chi):
+        return max(TANG_CAN_DO[chi], key=lambda x: x[1])[0]
+    don = {"mt_quan_nam": ("year", "Chính Quan"), "mt_quan_gio": ("hour", "Chính Quan"), "mt_an_thang": ("month", "Chính Ấn"),
+           "mt_kieu_thang": ("month", "Thiên Ấn"), "mt_ti_nam": ("year", "Tỷ Kiên"), "mt_thuc_nam": ("year", "Thực Thần"),
+           "mt_tai_gio": ("hour", "Chính Tài")}
+    co = Counter()
+    for _, _, st, _ in nhieu_la:
+        p = st["tu_tru"]["pillars"]
+        ma = {x["ma"] for x in xet_muc(st, "muoi_than_tru")}
+        for m, (tru, than) in don.items():
+            nc = p["day"]["stem"]
+            that = than in (thap_than_of(nc, p[tru]["stem"]), thap_than_of(nc, ban_khi(p[tru]["branch"])))
+            assert (m in ma) == that, (m, p)
+            co[m] += that
+        for m, ten in (("mt_quan_ngay", "Chính Quan"), ("mt_ti_ngay", "Tỷ Kiên")):
+            assert (m in ma) == (thap_than_of(p["day"]["stem"], ban_khi(p["day"]["branch"])) == ten)
+    assert min(co.values()) >= 5, co
+
+
+def test_muoi_than_tru_khac_nhau_giua_cac_la_va_noi_ro_cho_de_lai(nhieu_la):
+    from engine.bat_tu.luan_giai import compose_luan_giai
+    bo = Counter()
+    for _, _, st, _ in nhieu_la[:120]:
+        bo[tuple(x["ma"] for x in xet_muc(st, "muoi_than_tru"))] += 1
+    assert len(bo) >= 60 and bo.most_common(1)[0][1] <= 12, bo.most_common(3)
+    mt = compose_luan_giai(nhieu_la[0][2])["muoi_than_tru"]
+    assert "tr. 90" in mt["cach_xet"] and "thương quan (sách không có mục này)" in mt["chua_chep"]

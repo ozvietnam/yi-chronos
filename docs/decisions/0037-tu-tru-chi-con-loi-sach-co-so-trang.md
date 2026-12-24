@@ -141,5 +141,13 @@ Test cũ vẫn xanh vì chúng so máy với chính máy.
 
 40. **Ngọ hợp Mùi hoá thổ** (tr. 55, 253). Bảng lục hợp của lưu niên và của phép tính độ có bài kiểm buộc giống nhau.
 
+41. **Nhóm sách nêu không có trong lá thì lấy bậc thay thế của tr. 99** (`dung_than._thay_the_nhap_mon`, bảng tr. 108, giảng ở tr. 102–106).
+    Khi ấy bỏ dòng vận tốt, vận xấu của câu gốc và suy hỉ, kỵ theo tr. 382. Bảng không kê trường hợp của lá thì trang nói máy theo dòng nào.
+
+42. **Mốc đo phải có lá của nhà khác** (`vi_du_trich_thien_tuy.py`: 86 lá có dụng thần, 34 lá có vượng nhược). Số đo in lên trang và có bài
+    kiểm giữ. Một phép sửa phải không làm kém đi trên cả hai nhà mới được nhận.
+
+43. **Khối nào không hiện ra cho khách thì không nằm trong bài luận.** Bỏ mười tám khối ẩn, xoá năm tệp mã; bài kiểm so đúng tập khoá.
+
 ## Việc để lại
 Xem báo cáo [RA-SOAT-TU-TRU-2026-12-24](../design/RA-SOAT-TU-TRU-2026-12-24.md), mục 6 và 7.

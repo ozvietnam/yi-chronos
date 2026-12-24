@@ -535,8 +535,9 @@ function formatSolarDateTime(iso) {
         </p>
         <p class="ts-hai-cach" v-if="vuongSuy.loi_doi_hanh" data-test="vuong-suy-doi-hanh">{{ vuongSuy.loi_doi_hanh }}</p>
         <details class="ts-sach" v-if="vuongSuy.doi_chieu_vi_du" data-test="doi-chieu-vi-du">
-          <summary>Máy của trang so với 40 lá sách tự luận · tr. 397–431</summary>
+          <summary>Máy của trang trùng với sách tới đâu · đo trên lá các sách tự luận</summary>
           <p class="ts-cach-tra">{{ vuongSuy.doi_chieu_vi_du }}</p>
+          <p class="ts-cach-tra" v-if="vuongSuy.doi_chieu_nha_khac">{{ vuongSuy.doi_chieu_nha_khac }}</p>
         </details>
         <details class="ts-sach">
           <summary>Cách tính từng bước · {{ vuongSuy.nguon }}</summary>
@@ -1124,6 +1125,11 @@ function formatSolarDateTime(iso) {
           màu: {{ luanGiaiData.bo_huong.tranh.mau_sac.join(", ") }}.
         </div>
       </div>
+
+      <template v-if="luanGiaiData.muoi_than_tru">
+        <LoiSachList :goi="luanGiaiData.muoi_than_tru" tieu-de="Mười thần ở từng trụ của lá này" />
+        <p class="ts-nguon">{{ luanGiaiData.muoi_than_tru.cach_xet }} {{ luanGiaiData.muoi_than_tru.chua_chep }}</p>
+      </template>
 
       <!-- Closing -->
       <template v-if="luanGiaiData.tinh_cach">

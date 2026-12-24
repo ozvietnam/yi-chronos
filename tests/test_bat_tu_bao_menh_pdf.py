@@ -50,7 +50,8 @@ def test_html_contains_paradigm():
         timezone="Asia/Ho_Chi_Minh",
         gender="nam",
     )
-    assert "KHÔNG dự đoán" in html
+    assert "không đoán trước việc gì sẽ xảy ra" in html and "Iron Rule" not in html
+    assert "Mười thần ở từng trụ" in html
 
 
 def test_html_contains_founder_pillars():

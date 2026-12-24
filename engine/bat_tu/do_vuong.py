@@ -34,6 +34,7 @@ from .constants import (
 SACH = "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»"
 NGUON = f"{SACH}, tr. 331–355"
 from engine.bat_tu.vi_du_dung_than import LOI_DOI_CHIEU as LOI_DOI_CHIEU_VI_DU  # noqa: E402
+from engine.bat_tu.vi_du_trich_thien_tuy import LOI_DOI_CHIEU as LOI_DOI_CHIEU_NHA_KHAC  # noqa: E402
 
 NGUONG_VUONG = 40.0          # phần trăm, tr. 352
 # Mốc MÁY đặt, đo trên 40 lá sách tự luận bằng lời (tr. 397–431, `vi_du_dung_than.py`): phe mình từ 55% trở
@@ -631,6 +632,7 @@ def danh_gia_nhat_chu(pillars: dict, chi_thang: str | None = None,
         "nhat_chu_doi_hanh": doi_hanh,
         "loi_doi_hanh": loi_doi_hanh,
         "doi_chieu_vi_du": LOI_DOI_CHIEU_VI_DU,
+        "doi_chieu_nha_khac": LOI_DOI_CHIEU_NHA_KHAC,
         "breakdown": {
             "ti_kiep_support": do_nhom["ti_kiep"],
             "an_seal": do_nhom["an"],

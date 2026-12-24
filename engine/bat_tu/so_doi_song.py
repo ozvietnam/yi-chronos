@@ -1432,7 +1432,7 @@ def _(b):
 @_them("tc_tai_thau", "tinh_cach", "", "ta", 574, "Tài thấu ra là người khảng khái, hào phóng")
 def _(b):
     if b.lo(*TAI):
-        return f"Tài lộ trên can ({b.ke_lo(*TAI)}): vế đầu của câu «tài thấu…, tài tàng ẩn…»."
+        return f"Tài lộ trên can ({b.ke_lo(*TAI)}): vế đầu của câu trên."
 
 
 @_them("tc_tai_tang", "tinh_cach", "", "ta", 574, "tài tàng ẩn là người nhỏ nhen, biển lận.")
@@ -1440,7 +1440,7 @@ def _(b):
     if not b.lo(*TAI) and b.tang(*TAI):
         return ("Tài không lộ trên can nào, chỉ tàng trong chi "
                 + ", ".join(f"{TEN_TRU[t]} {b.chi[t]}" for t in b.tang(*TAI))
-                + ": vế sau của câu «tài thấu…, tài tàng ẩn…».")
+                + ": vế sau của câu trên.")
 
 
 @_them("tc_tai_vuong_than_nhuoc", "tinh_cach", "", "khen", 574,
@@ -1542,7 +1542,7 @@ def _(b):
 
 # — Mục V: cá tính theo dụng thần của chính cách (tr. 581) —
 # Mười câu «Dụng thần là chính quan…», «Dụng thần là thất sát…» KHÔNG vào sổ (xem `CAU_DE_LAI["theo_ten_dung_than"]`):
-# điều kiện của chúng là tên dụng thần, mà tên dụng thần máy chọn chỉ trùng 16 trên 40 lá sách tự luận.
+# điều kiện của chúng là tên dụng thần, mà tên dụng thần máy chọn chỉ trùng 17 trên 40 lá sách tự luận.
 
 
 # — Mục VI: cá tính của ngoại cách (tr. 582) —
@@ -1779,12 +1779,272 @@ def _(b):
         return f"Lá có dịch mã (bản dịch này viết là «trạch mã») ở {b.tru_co_sao('dich_ma')}."
 
 
+# ═══ MƯỜI THẦN Ở TỪNG TRỤ (chương 6 phần nhập môn, tr. 89–96) ═══════════════
+# Tác giả soạn sẵn «thần nào xuất hiện ở trụ nào». «Xuất hiện ở trụ»: can của trụ, hoặc bản khí của chi trụ là thần ấy
+# (tr. 90: «can tháng hoặc chi tháng»); câu ghi rõ «chi ngày», «can năm», «chi tháng» thì xét đúng chỗ ấy. Sách không có
+# mục này cho thương quan. «Chế ngự»: có thực thần hoặc thương quan lộ trên can (tr. 90, 91).
+TRANG_MUOI_THAN_TRU = (89, 96)
+LOI_DAN_MUOI_THAN_TRU = {"muc": ("Vượng, suy của mười thần", 81), "cho": ("can tháng hoặc chi tháng", 90),
+                         "dan": ("Trong mệnh lí học đầu tiên phải làm rõ hỉ và kị", 90)}
+MUOI_THAN_TRU_DE_LAI = (
+    "Chưa chép: thương quan (sách không có mục này); kiêu thần ở trụ năm và chi ngày, kiếp tài ở trụ năm, trụ tháng (câu chê "
+    "nặng lời về gia đình, vợ chồng, hạnh kiểm); kiếp tài ở trụ giờ (đoán con cái gặp hại); thiên quan ở trụ năm khi là kị thần (đoán nghèo đói) và ở trụ giờ khi là "
+    "kị thần (đoán con cái không hiền); thiên tài với tỉ kiếp (đoán cha "
+    "mất, trước giàu sau nghèo), chuyện vợ lẽ; và câu «Ngang vai ở trụ giờ: là con nuôi, ít con cái» (tr. 93), vì dấu hiệu ấy "
+    "có ở chừng một phần năm số lá, nhiều hơn số người là con nuôi rất xa.")
+
+
+def _hoa(o: str | None) -> str | None:
+    return o and f"{o[0].upper()}{o[1:]}."
+
+
+def _co_che(b) -> str:
+    return b.ke_lo("Thực Thần", "Thương Quan")
+
+
+def _ky_than(b, o: str | None, hanh_nhom: str) -> str | None:
+    """Câu sách đặt điều kiện «là kị thần»."""
+    if o and b.ky == b.hanh_nhom[hanh_nhom]:
+        return f"{o}; hành {b.ky} là kỵ thần của lá này."
+    return None
+
+
+def _hi_an(b, o: str | None) -> str | None:
+    h = b.hanh_nhom["an"]
+    if o and h in (b.dung, b.hi):
+        return f"{o}; hành {h} là {'dụng' if h == b.dung else 'hỉ'} thần của lá này."
+    return None
+
+
+def _them_vi_tri(ma: str, loai: str, trang: int, cau: str, tru: str, *than: str) -> None:
+    """Dòng sổ chỉ cần thần ấy có mặt ở trụ ấy, không kèm điều kiện nào khác."""
+    _them(ma, "muoi_than_tru", "", loai, trang, cau)(lambda b: _hoa(_tru_mang(b, tru, *than)))
+
+
+_them_vi_tri("mt_quan_nam", "khen", 89,
+             "Chính quan xuất hiện trên trụ năm: người mệnh cục trụ năm gặp chính quan là được nhờ âm đức tổ tiên lớn. Trụ năm chỉ "
+             "lúc tuổi còn nhỏ đã có ý chí, con đường học hành tốt.", "year", "Chính Quan")
+_them_vi_tri("mt_quan_thang", "khen", 90,
+             "Là người chính trực, có tinh thần trách nhiệm với người khác, trọng chữ tín nghĩa, học hành công danh có thành tích.",
+             "month", "Chính Quan")
+_them_vi_tri("mt_quan_ngay", "khen", 90,
+             "Chính quan xuất hiện trên trụ ngày: quan tinh đóng ở trụ ngày chủ về thông minh, mưu lược, ứng biến.",
+             "day", "Chính Quan")
+_them_vi_tri("mt_quan_gio", "khen", 90,
+             "Trụ giờ có chính quan chủ về con cái hiếu thảo, bản thân cuối đời được hưởng hạnh phúc.", "hour", "Chính Quan")
+
+
+@_them("mt_sat_nam_che", "muoi_than_tru", "", "khen", 91, "Thiên quan ở trụ năm có chế thì người đó võ chức nổi tiếng.")
+def _(b):
+    o = _tru_mang(b, "year", "Thất Sát")
+    if o and _co_che(b):
+        return f"{_hoa(o)[:-1]}; {_co_che(b)} chế sát."
+
+
+@_them("mt_sat_thang_che", "muoi_than_tru", "", "khen", 91,
+       "Thiên quan xuất hiện ở trụ tháng: can năm và can giờ có thực thần, thương quan để chế ngự thì mệnh đó quý.")
+def _(b):
+    o = _tru_mang(b, "month", "Thất Sát")
+    if o and all(b.than_can[t] in ("Thực Thần", "Thương Quan") for t in ("year", "hour")):
+        return f"{_hoa(o)[:-1]}; {_co_che(b)}."
+
+
+_them_vi_tri("mt_sat_ngay", "ta", 91,
+             "Thiên quan xuất hiện ở chi ngày: người đó phần nhiều lấy được vợ (hoặc chồng) cương nghị, quật cường, tiết tháo.",
+             "day", "Thất Sát")
+
+
+@_them("mt_sat_ngay_khong_che", "muoi_than_tru", "", "dan", 91, "Nếu không có thực thần chế ngự thì vợ chồng không hòa thuận")
+def _(b):
+    o = _tru_mang(b, "day", "Thất Sát")
+    if o and not b.co("Thực Thần"):
+        return f"{_hoa(o)[:-1]}; lá không có thực thần, cả trên can lẫn trong chi."
+
+
+@_them("mt_sat_ngay_co_che", "muoi_than_tru", "", "khen", 91,
+       "Khi có thực thần chế ngự hoặc gặp được hợp để biến khác đi thì tức là có sự hóa giải.")
+def _(b):
+    o = _tru_mang(b, "day", "Thất Sát")
+    if o and b.lo("Thực Thần"):
+        return f"{_hoa(o)[:-1]}; có thực thần lộ ở {b.ke_lo('Thực Thần')}."
+    if o and b.chi_ngay_bi("hop"):
+        return f"{_hoa(o)[:-1]}; chi ngày lục hợp với {b.ke_chi(b.chi_ngay_bi('hop'))}."
+
+
+@_them("mt_sat_gio_che", "muoi_than_tru", "", "khen", 91, "Trong Tứ trụ có được chế ngự thì lại sinh được con phú quý.")
+def _(b):
+    o = _tru_mang(b, "hour", "Thất Sát")
+    if o and _co_che(b):
+        return f"{_hoa(o)[:-1]}, tức thiên quan ở trụ giờ; {_co_che(b)} chế sát."
+
+
+@_them("mt_an_nam", "muoi_than_tru", "", "khen", 92,
+       "Chính ấn xuất hiện ở trụ năm: nếu trong Tứ trụ gặp hỉ ấn là người đó sinh trong gia đình phú quý, tiền đồ học hành tốt.")
+def _(b):
+    return _hi_an(b, _hoa(_tru_mang(b, "year", "Chính Ấn")) and _hoa(_tru_mang(b, "year", "Chính Ấn"))[:-1])
+
+
+_them_vi_tri("mt_an_thang", "khen", 92,
+             "Chính ấn xuất hiện ở trụ tháng: người đó nhân từ, hiền hậu, thông minh, khỏe mạnh. Cuộc đời ít bệnh, an toàn.",
+             "month", "Chính Ấn")
+
+
+@_them("mt_an_thang_khong_tai", "muoi_than_tru", "", "khen", 92,
+       "Tứ trụ không có thiên tài thì ấn không bị khắc, con đường khoa cử thành công.")
+def _(b):
+    o = _tru_mang(b, "month", "Chính Ấn")
+    if o and not b.co("Thiên Tài"):
+        return f"{_hoa(o)[:-1]}; lá không có thiên tài, cả trên can lẫn trong chi."
+
+
+@_them("mt_an_thang_xung", "muoi_than_tru", "", "dan", 92,
+       "Nếu chi tháng có chính ấn, và chi ngày xung thì chủ về gia đình cha mẹ sa cơ, suy bại.")
+def _(b):
+    if b.than_chi["month"] == "Chính Ấn" and b.xung(b.chi["day"], b.chi["month"]):
+        return (f"Chi tháng {b.chi['month']} có bản khí {b.ban_khi['month']}, là chính ấn; chi ngày {b.chi['day']} xung "
+                f"{b.chi['month']}.")
+
+
+_them_vi_tri("mt_an_ngay", "khen", 92,
+             "Chính ấn xuất hiện ở chi ngày: lấy được vợ (hoặc chồng) nhân hậu, hiền từ, thông minh, đôn hậu", "day", "Chính Ấn")
+
+
+@_them("mt_an_gio", "muoi_than_tru", "", "khen", 92,
+       "Chính ấn xuất hiện ở trụ giờ: đó là hỉ ấn, chủ về con cái nhân từ, thông minh, hiếu thảo.")
+def _(b):
+    return _hi_an(b, _hoa(_tru_mang(b, "hour", "Chính Ấn")) and _hoa(_tru_mang(b, "hour", "Chính Ấn"))[:-1])
+
+
+_them_vi_tri("mt_kieu_thang", "ta", 93,
+             "Thiên ấn xuất hiện ở trụ tháng: thích hợp với phát triển các nghề như y học, nghệ thuật, diễn xuất, nghề tự do, nghề "
+             "dịch vụ.", "month", "Thiên Ấn")
+
+
+@_them("mt_kieu_thang_duc", "muoi_than_tru", "", "khen", 93,
+       "Nếu trên trụ tháng cùng xuất hiện thiên đức, nguyệt đức thì người có mệnh tốt, tính nết ôn hòa.")
+def _(b):
+    o = _tru_mang(b, "month", "Thiên Ấn")
+    duc = [t for m, t in (("thien_duc", "thiên đức"), ("nguyet_duc", "nguyệt đức")) if b.co_sao(m, "month")]
+    if o and duc:
+        return f"{_hoa(o)[:-1]}, tức thiên ấn; trụ tháng có {' và '.join(duc)}."
+
+
+@_them("mt_kieu_gio", "muoi_than_tru", "", "dan", 93,
+       "Thiên ấn xuất hiện ở trụ giờ: khi là kị thần thì không lợi cho con cái. Con khó thành tài, khó nuôi dạy.")
+def _(b):
+    o = _tru_mang(b, "hour", "Thiên Ấn")
+    return _ky_than(b, o and _hoa(o)[:-1], "an")
+
+
+_them_vi_tri("mt_ti_nam", "ta", 93,
+             "Ngang vai ở trụ năm: có anh chị em hoặc là con nuôi, có xu hướng sống độc lập, nhà nghèo, vất vả từ bé.",
+             "year", "Tỷ Kiên")
+_them_vi_tri("mt_ti_thang", "ta", 93,
+             "Ngang vai ở trụ tháng: có anh chị em hoặc là con nuôi, có xu hướng sống độc lập, muốn nắm của cải hoặc có tính lí tài.",
+             "month", "Tỷ Kiên")
+_them("mt_ti_ngay", "muoi_than_tru", "", "dan", 93,
+      "Ngang vai ở chi ngày: hôn nhân dễ thay đổi, hôn nhân muộn hoặc tái hôn.",
+      ban_in="Ngang vai ở chi này: hôn nhân dễ thay đổi, hôn nhân muộn hoặc tái hôn.")(
+    lambda b: _hoa(_tru_mang(b, "day", "Tỷ Kiên")))
+_them_vi_tri("mt_kiep_ngay", "dan", 94,
+             "Kiếp tài ở chi ngày: hôn nhân chậm, hôn nhân hay thay đổi hoặc tái hôn, nam đoạt thê tài.", "day", "Kiếp Tài")
+
+_them_vi_tri("mt_thuc_nam", "khen", 95,
+             "Thực thần ở trụ năm: là được âm phúc tổ tiên, sự nghiệp phát triển, cuộc sống yên ổn, phúc lộc.", "year", "Thực Thần")
+
+
+@_them("mt_thuc_thang_quan", "muoi_than_tru", "", "khen", 95,
+       "Thực thần ở trụ tháng: can tháng là thực, chi tháng là quan thì đó là người phát đạt, nếu là công chức thì càng tốt.")
+def _(b):
+    if b.than_can["month"] == "Thực Thần" and b.than_chi["month"] == "Chính Quan":
+        return (f"Can tháng {b.can['month']} là thực thần; chi tháng {b.chi['month']} có bản khí {b.ban_khi['month']}, là "
+                "chính quan.")
+
+
+@_them("mt_thuc_chi_thang", "muoi_than_tru", "", "ta", 95, "Chi tháng là thực thần là người béo khỏe, ôn hòa.")
+def _(b):
+    if b.than_chi["month"] == "Thực Thần":
+        return f"Chi tháng {b.chi['month']} có bản khí {b.ban_khi['month']}, là thực thần."
+
+
+_them_vi_tri("mt_thuc_ngay", "khen", 95,
+             "Thực thần ở chi ngày: là lấy được vợ (hoặc chồng) to béo tính nết ôn hòa, cuộc sống đầy đủ.", "day", "Thực Thần")
+
+
+@_them("mt_thuc_gio", "muoi_than_tru", "", "khen", 95, "Thực thần ở trụ giờ: cuối đời có phúc.")
+def _(b):
+    o = _tru_mang(b, "hour", "Thực Thần")
+    if o and not _tru_mang(b, "hour", "Thiên Ấn"):
+        return f"{_hoa(o)[:-1]}, và trụ giờ không có thiên ấn."
+
+
+@_them("mt_thuc_kieu_gio", "muoi_than_tru", "", "dan", 95,
+       "Nhưng thực thần và thiên ấn cùng một trụ là chủ về người cô đơn, phòng không.")
+def _(b):
+    for t in ("year", "month", "hour"):
+        if {b.than_can[t], b.than_chi[t]} == {"Thực Thần", "Thiên Ấn"}:
+            return f"Trụ {TEN_TRU[t]} {b.can[t]} {b.chi[t]} có cả thực thần và thiên ấn."
+
+
+@_them("mt_tai_nam", "muoi_than_tru", "", "khen", 96,
+       "Chính tài ở trụ năm: thân vượng là ông cha giàu có, nguyệt thấu quan tinh là xuất thân trong gia đình phú quý.")
+def _(b):
+    o = _tru_mang(b, "year", "Chính Tài")
+    ve = [x for x in ("nhật chủ vượng" if b.vuong else "",
+                      f"can tháng {b.can['month']} là chính quan" if b.than_can["month"] == "Chính Quan" else "") if x]
+    if o and ve:
+        return f"{_hoa(o)[:-1]}; {'; '.join(ve)}."
+
+
+_them_vi_tri("mt_tai_thang", "khen", 96,
+             "Chính tài ở trụ tháng: là người cần cù tiết kiệm, cha mẹ giàu và được nhờ cha mẹ.", "month", "Chính Tài")
+
+
+@_them("mt_tai_ngay", "muoi_than_tru", "nam", "ta", 96,
+       "Chính tài ở chi ngày: là được vợ giúp thành giàu, gặp hình xung khắc hại thì vợ chồng bất hòa.")
+def _(b):
+    o = _tru_mang(b, "day", "Chính Tài")
+    if not o:
+        return None
+    bi = [f"{ten} với {b.ke_chi(b.chi_ngay_bi(k))}" for k, ten in (("xung", "xung"), ("hinh", "hình"), ("hai", "hại"))
+          if b.chi_ngay_bi(k)]
+    return f"{_hoa(o)[:-1]}; " + (f"chi ngày {', '.join(bi)}, ứng vế sau của câu." if bi else
+                                  "chi ngày không bị hình, xung, hại, ứng vế đầu của câu.")
+
+
+_them_vi_tri("mt_tai_gio", "khen", 96, "Chính tài ở trụ giờ: là con cái giàu có.", "hour", "Chính Tài")
+
+
+@_them("mt_thien_tai_nam", "muoi_than_tru", "", "ta", 96,
+       "Thiên tài ở trụ năm: can năm có thiên tài là người xa quê hương, đời lận đận.")
+def _(b):
+    if b.than_can["year"] == "Thiên Tài":
+        return f"Can năm {b.can['year']} là thiên tài."
+
+
+@_them("mt_thien_tai_thang", "muoi_than_tru", "", "ta", 96,
+       "Thiên tài ở trụ tháng: can năm, can tháng đều có thiên tài là người cha nắm quyền trong nhà hoặc mình từ bé là con nuôi.")
+def _(b):
+    if b.than_can["year"] == b.than_can["month"] == "Thiên Tài":
+        return f"Can năm {b.can['year']} và can tháng {b.can['month']} đều là thiên tài."
+
+
+@_them("mt_thien_tai_gio", "muoi_than_tru", "", "khen", 96,
+       "Thiên tài ở trụ giờ: trụ ngày, trụ giờ có thiên tài, không bị hình xung tỉ kiếp là người trung niên và cuối đời phát đạt.")
+def _(b):
+    n, g = _tru_mang(b, "day", "Thiên Tài"), _tru_mang(b, "hour", "Thiên Tài")
+    dung = [t for t in ("year", "month", "hour") if b.xung(b.chi["day"], b.chi[t]) or b.hinh(b.chi["day"], b.chi[t])]
+    dung_gio = [t for t in ("year", "month") if b.xung(b.chi["hour"], b.chi[t]) or b.hinh(b.chi["hour"], b.chi[t])]
+    if n and g and not dung and not dung_gio and not b.lo("Tỷ Kiên", "Kiếp Tài"):
+        return f"{_hoa(n)[:-1]}; {g}; hai chi ấy không bị hình, xung; không có tỉ kiếp lộ trên can."
+
+
 # ═══ Xét ═════════════════════════════════════════════════════════════════════
 
 # Câu khớp với quá nhiều lá thì không giúp người đọc phân biệt lá mình với lá khác: xếp riêng.
 MOC_CAU_RONG = 35.0
 CAC_MUC = ("hon_nhan", "cha_me", "to_nghiep", "anh_em", "con_cai", "tai_van", "quan_van", "cong_danh", "benh_tat",
-           "tinh_cach", "nam_han")
+           "tinh_cach", "muoi_than_tru", "nam_han")
 
 
 def xet_muc(state: dict, muc: str, boi_canh: BoiCanh | None = None) -> list[dict]:

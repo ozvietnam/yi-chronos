@@ -13,13 +13,14 @@ from datetime import datetime
 
 import pytest
 
-from engine.bat_tu import cach_cuc, cast_bat_tu, compose_luan_giai, dieu_hau_bang, do_vuong, dung_than, so_luan, than_sat
+from engine.bat_tu import (cach_cuc, cast_bat_tu, compose_luan_giai, dieu_hau_bang, do_vuong, dung_than, so_doi_song,
+                           so_luan, than_sat)
 from engine.bat_tu.luan_theo_sach import vi_tri_muoi_than
 
 MUC_HIEN_TREN_TRANG = ("overview", "cuong_do_nhat_chu", "ngu_hanh_balance", "cach_cuc_luan", "extreme_pattern_luan",
                        "dung_than_luan", "thap_than_pattern", "favorable_combinations", "warnings",
                        "truong_sinh_luan", "than_sat_highlights", "dai_van_current", "bo_huong", "closing",
-                       "paradigm_guard")
+                       "paradigm_guard", "tinh_cach", "muoi_than_tru")
 CHU_CAM = ("Day Master", "Support", "Drain", "verdict", "paradigm", "Paradigm", "Confidence", "confidence", "buffer",
            "Actionable", "visible", "hidden", "leadership", "predict", "OVERRIDE", "Score", "score", "pattern")
 XUNG_HO = (" Anh ", "của Anh", "cho Anh", "của bạn", "cho bạn", "bạn sẽ", "Bạn sẽ", "của chị", " chị ", "Chị ")
@@ -58,7 +59,7 @@ def _chuan(s: str) -> str:
 def kho_loi_sach() -> str:
     """Mọi chuỗi nằm trong các sổ có số trang."""
     ra: list[str] = []
-    for mod in (so_luan, cach_cuc, dung_than, dieu_hau_bang, do_vuong, than_sat):
+    for mod in (so_luan, cach_cuc, dung_than, dieu_hau_bang, do_vuong, than_sat, so_doi_song):
         for ten, gia_tri in vars(mod).items():
             if not ten.startswith("__") and not callable(gia_tri) and not isinstance(gia_tri, type(so_luan)):
                 _gom_chu(gia_tri, ra)
@@ -85,7 +86,8 @@ def test_all_sections_present(founder_luan):
         assert key in founder_luan, key
     assert founder_luan["method_id"] == "bat_tu_luan_giai_v1"
     assert "Thiệu Vĩ Hoa" in founder_luan["source_ref"] and "tr." in founder_luan["source_ref"]
-    assert founder_luan["thong_quan"] is None       # sách không có phép dò riêng cho «thông quan»
+    # Khối nào không có trong danh sách hiện trên trang thì không được nằm trong bài luận (từng có 18 khối máy tự đặt lời).
+    assert set(founder_luan) == {"method_id", "source_ref", *MUC_HIEN_TREN_TRANG}
 
 
 def test_loi_rao_noi_khong_doan_truoc(founder_luan):
@@ -180,7 +182,7 @@ def test_nhieu_la_loi_trong_ngoac_deu_la_loi_sach(kho_loi_sach):
 
 def test_nhieu_la_khong_tieng_anh_khong_xung_ho():
     for dt, gt, _st, luan in _la_ngau_nhien(250, hat=11):
-        chu = " " + _chu_tren_trang(luan) + " "
+        chu = " " + _chu_tren_trang(luan).replace("anh chị em", "anh-chị-em") + " "       # chữ sách, không phải xưng hô
         for tu in CHU_CAM + XUNG_HO:
             assert tu not in chu, (dt, gt, tu, chu[max(0, chu.find(tu) - 80): chu.find(tu) + 80])
         assert "None" not in chu and "{" not in chu, (dt, gt)

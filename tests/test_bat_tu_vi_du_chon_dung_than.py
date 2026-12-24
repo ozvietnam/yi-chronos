@@ -219,3 +219,89 @@ def test_bang_dieu_hau_dat_canh_hai_cach_doc():
         khac_ca_hai += not dh["trung_cach_mot"] and not dh["trung_cach_hai"]
     # Ba cách nhìn phải thật sự khác nhau ở nhiều lá, và cũng phải gặp nhau ở nhiều lá.
     assert 20 <= trung <= co - 20 and khac_ca_hai >= 20, (trung, khac_ca_hai, co)
+
+
+# ─── «Trích Thiên Tủy»: mốc đo của nhà khác ─────────────────────────────────
+
+def _kich_ban_ttt():
+    import importlib.util
+    import pathlib
+    p = pathlib.Path(__file__).resolve().parents[1] / "scripts" / "doi_chieu_trich_thien_tuy.py"
+    spec = importlib.util.spec_from_file_location("doi_chieu_ttt", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_so_do_tren_trich_thien_tuy_dung_nhu_trang_in():
+    from engine.bat_tu import vi_du_trich_thien_tuy as TTT
+    k = TTT.KET_QUA
+    assert TTT.doi_chieu(_kich_ban_ttt().lap_la) == k
+    for doan in (f"{k['so_la_vuong_nhuoc']} lá lời bình nói thẳng, máy trùng {k['trung_vuong_nhuoc']} lá",
+                 f"{k['so_la']} lá lời bình nói thẳng, hành máy chọn trùng {k['trung_dung']} lá",
+                 f"chừng {k['trung_neu_xep_ngau_nhien']} lá", f"cách đọc thứ hai là {k['tinh_ca_cach_hai']} lá",
+                 f"là {k['ca_ba_cach']} lá", f"ở {k['may_goi_ky']} lá máy gọi là kỵ"):
+        assert doan in TTT.LOI_DOI_CHIEU, doan
+    assert k["trung_dung"] > k["trung_neu_xep_ngau_nhien"] * 1.5, "máy phải hơn hẳn mức xếp ngẫu nhiên"
+
+
+def test_la_trich_thien_tuy_hop_phep_va_khong_trung():
+    """Can tháng theo ngũ hổ độn, can giờ theo ngũ thử độn: lá in sai trụ không được lọt vào mốc đo."""
+    from engine.bat_tu import vi_du_trich_thien_tuy as TTT
+    from engine.bat_tu.constants import EARTHLY_BRANCHES as CHI
+    from engine.bat_tu.constants import HEAVENLY_STEMS as CAN
+    for bang, gia_tri in ((TTT.DUNG_THAN, HANH), (TTT.VUONG_NHUOC, {"vuong", "nhuoc"})):
+        assert len({x[1] for x in bang}) == len(bang)
+        for trang, tru, gt in bang:
+            y, m, d, h = [t.split() for t in tru.split("|")]
+            assert (CAN.index(y[0]) * 2 + 2 + (CHI.index(m[1]) - 2) % 12) % 10 == CAN.index(m[0]), tru
+            assert (CAN.index(d[0]) * 2 + CHI.index(h[1])) % 10 == CAN.index(h[0]), tru
+            assert 1 <= trang <= 202 and gt in gia_tri
+
+
+def test_khong_co_trong_la_thi_lay_bac_thay_the_trang_99():
+    """Tr. 99 và bảng tr. 108: vượng, tỉ kiếp nhiều, không có quan sát thì thực thương, không có cả hai thì tài."""
+    la = _kich_ban_ttt().lap_la
+    for tru, hanh in (("Quý Sửu | Giáp Tý | Quý Hợi | Quý Hợi", "mộc"),):         # tr. 399: sách lấy mộc
+        d = la(tru)["dung_than"]
+        assert d["thay_the_theo_nhap_mon"] and d["dung_than_element"] == hanh
+        assert "tr. 99" in d["dung_than_reason"] and not d["dung_khong_co_trong_la"]
+    vang = tong = 0
+    for st in _la_ngau_nhien(300):
+        d = st["dung_than"]
+        if d["phuong_phap"] != "cách phổ thông":
+            continue
+        tong += 1
+        nhom = next(x for x in d["thu_tu"] if x["duoc_chon"])
+        assert (nhom["do"] > 0) != d["dung_khong_co_trong_la"]
+        vang += d["dung_khong_co_trong_la"]
+    assert tong > 200 and vang / tong < 0.03, "hành không có mặt mà vẫn được chọn chỉ còn là ngoại lệ"
+
+
+def test_an_nhieu_ma_lay_quan_sat_thi_kem_loi_dan_trang_106():
+    """Tr. 106: ấn quá vượng thì quan sát sinh ấn nhiều hơn khắc thân. Lời dặn chỉ hiện ở đúng trường hợp ấy."""
+    co = 0
+    for st in _la_ngau_nhien(500):
+        d = st["dung_than"]
+        if d["phuong_phap"] != "cách phổ thông":
+            continue
+        dung = d["strength_tag"] == "strong" and d["truong_hop"]["nhieu"] == "an" and d["dung_than_role"] == "pressure"
+        assert ("(tr. 106)" in d["dung_than_reason"]) == dung
+        co += dung
+    assert 0 < co < 100, co
+
+
+def test_bang_trang_99_khong_ke_truong_hop_cua_la_thi_noi_ra():
+    co_ke = {("vuong", "an"), ("vuong", "ti_kiep"), ("nhuoc", "quan_sat"), ("nhuoc", "tai"), ("nhuoc", "thuc_thuong")}
+    dem = {True: 0, False: 0}
+    for st in _la_ngau_nhien(900):
+        d = st["dung_than"]
+        if not d.get("thay_the_theo_nhap_mon"):
+            continue
+        co = (d["truong_hop"]["than"], d["truong_hop"]["nhieu"]) in co_ke
+        assert ("bảng không kê" in d["dung_than_reason"]) != co
+        assert d["van_tot"] == d["van_xau"] == [] and d["van_loi_sach"] is None     # dòng vận viết cho dụng thần gốc
+        phe = ("self", "seal") if d["strength_tag"] == "weak" else ("wealth", "output", "pressure")
+        assert d["dung_than_role"] in phe and d["hy_than_role"] in phe and d["ky_than_role"] != d["dung_than_role"]
+        dem[co] += 1
+    assert min(dem.values()) >= 3, dem

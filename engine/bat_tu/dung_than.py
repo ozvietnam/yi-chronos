@@ -45,6 +45,41 @@ TEN_CACH_NGAN = {"tai": "cách chính tài, thiên tài", "quan": "cách chính 
 T, A, TT, TA, Q = "ti_kiep", "an", "thuc_thuong", "tai", "quan_sat"
 
 
+# Bảng thay thế của phần nhập môn (tr. 99, kẻ thành bảng ở tr. 108): bậc trước không có trong lá thì lấy bậc sau. Bảng theo từng cách ở phần chính
+# (tr. 378–386) không phải trường hợp nào cũng kê đủ bậc thay thế.
+_THAY_THE_NHAP_MON: dict[tuple[str, str], tuple[tuple[str, ...], str]] = {
+    ("nhuoc", "quan_sat"): (("an", "ti_kiep"), "Nếu không có ấn tinh thì lấy tỉ kiếp làm dụng thần"),
+    ("nhuoc", "tai"): (("ti_kiep", "an"), "Nếu không có tỉ kiếp thì lấy ấn tinh làm dụng thần"),
+    ("nhuoc", "thuc_thuong"): (("an", "ti_kiep"), "Nếu không có ấn tinh thì lấy tỉ kiếp làm dụng thần"),
+    ("vuong", "an"): (("tai", "quan_sat", "thuc_thuong"), "Nếu không có tài tinh thì lấy quan sát làm dụng thần, áp chế "
+                      "thân; hoặc lấy thực thương làm dụng thần để xì hơi bản thân, làm hao tổn ấn."),
+    ("vuong", "ti_kiep"): (("quan_sat", "thuc_thuong", "tai"), "Nếu không có quan sát thì lấy thực thương làm dụng thần để "
+                           "xì hơi tỉ kiếp, xì hơi thân vượng. Nếu không có cả hai thì lấy tài tinh làm dụng thần"),
+}
+TRANG_THAY_THE = 99
+# Lời dặn kèm bậc «ấn nhiều thì lấy quan sát» (tr. 106).
+LOI_AN_VUONG_LAY_QUAN = ("Thực ra chỉ trong trường hợp ấn tinh không vượng mới lấy quan sát, nếu ấn tinh quá vượng thì tác dụng sinh "
+                         "thân của quan sinh ấn sẽ vượt quá tác dụng quan khắc thân")
+TRANG_AN_VUONG_LAY_QUAN = 106
+
+
+def _thay_the_nhap_mon(than: str, do: dict[str, float]) -> tuple[str, str, str] | None:
+    """Nhóm thay thế theo tr. 99 khi bảng của cách không còn bậc nào có mặt trong lá.
+
+    Dòng vận của cách ấy viết cho dụng thần gốc nên khi thay thì không dùng nữa: cách kình dương kị thực thương vì khi ấy
+    dụng thần là quan sát (tr. 386), còn tr. 381 cho chính cách này lấy thực thương làm dụng thần.
+    """
+    nhieu = max(("ti_kiep", "an") if than == "vuong" else ("quan_sat", "tai", "thuc_thuong"), key=lambda k: do[k])
+    bac, loi = _THAY_THE_NHAP_MON[(than, nhieu)]
+    chon = next((n for n in bac if do[n] > 0), None)
+    return (chon, loi, nhieu) if chon else None
+
+
+LOI_DIEU_HAU_BO_TRO = ("Dụng thần điều hầu và dụng thần thông quan là dụng thần có tính bổ trợ, khi đoán mệnh phải lấy dụng thần "
+                       "sinh phù làm chủ.")
+TRANG_DIEU_HAU_BO_TRO = 113
+
+
 def _luat(nhom, than, nhieu, dung, trang, loi, tot=None, xau=None, trang_van=None, loi_van=None):
     return {"nhom_cach": nhom, "than": than, "nhieu": nhieu, "dung": dung, "trang": trang, "loi_sach": loi,
             "van_tot": tot, "van_xau": xau, "trang_van": trang_van, "loi_van": loi_van}
@@ -257,7 +292,8 @@ def _dieu_hau(day_stem: str | None, month_branch: str | None) -> dict | None:
     o["cac_hanh"] = [STEM_ELEMENT[c] for c in o["cac_can"]]
     o["loi_tac_gia"] = LOI_TAC_GIA
     o["trang_loi_tac_gia"] = TRANG_LOI_TAC_GIA
-    o["ghi_chu"] = ("Tác giả nói không rõ bảng lấy từ sách nào. Tháng tính theo tiết lệnh, tháng giêng là tháng Dần.")
+    o["ghi_chu"] = ("Tác giả nói không rõ bảng lấy từ sách nào. Tháng tính theo tiết lệnh, tháng giêng là tháng Dần. "
+                    f"Phần nhập môn dặn về vai trò của điều hầu: «{LOI_DIEU_HAU_BO_TRO}» (tr. {TRANG_DIEU_HAU_BO_TRO}).")
     return o
 
 
@@ -340,6 +376,11 @@ def chon_dung_than(*, danh_gia: dict, cach_cuc: dict, cach_dac_biet: dict | None
             co = [n for n in bac if do[n] > 0]
             if chon is None and co:
                 chon = max(co, key=lambda k: do[k])
+        thay_the = None
+        if chon is None and (thay_the := _thay_the_nhap_mon(than, do)):
+            chon = thay_the[0]
+            if all(x["nhom"] != chon for x in thu_tu):
+                thu_tu.append({"rank": rank + 1, **_muc(chon, hanh_nhom, do), "bac": len(luat["dung"]) + 1, "paradigm": ""})
         thieu = chon is None
         if thieu:
             chon = luat["dung"][0][0]
@@ -349,12 +390,14 @@ def chon_dung_than(*, danh_gia: dict, cach_cuc: dict, cach_dac_biet: dict | None
         dung_el = hanh_nhom[chon]
         sinh_dung = next(k for k, v in ELEMENT_GENERATES.items() if v == dung_el)
         khac_dung = next(k for k, v in ELEMENT_CONTROLS.items() if v == dung_el)
-        tot = [n for n in (luat["van_tot"] or [])]
-        xau = [n for n in (luat["van_xau"] or [])]
+        tot = [] if thay_the else list(luat["van_tot"] or [])
+        xau = [] if thay_the else list(luat["van_xau"] or [])
+        # Bậc thay thế: hỉ thần phải cùng phe với dụng thần, không lấy nhóm làm thân vượng thêm vượng, nhược thêm nhược.
+        khac_phe = ((A, T) if than == "vuong" else (TA, Q, TT)) if thay_the else ()
         suy = []
         hy_nhom = next((n for n in tot if n != chon and n not in xau), None)
         if hy_nhom is None:
-            hy_nhom = nhom_cua_hanh[sinh_dung] if nhom_cua_hanh[sinh_dung] not in xau else None
+            hy_nhom = nhom_cua_hanh[sinh_dung] if nhom_cua_hanh[sinh_dung] not in (*xau, *khac_phe) else None
             if hy_nhom:
                 suy.append("hỉ thần")
         ky_nhom = next((n for n in xau if n != chon and n != hy_nhom), None)
@@ -378,10 +421,19 @@ def chon_dung_than(*, danh_gia: dict, cach_cuc: dict, cach_dac_biet: dict | None
             ly_do += (f"Sách không kê trường hợp {TEN_NHOM[nhieu]} nhiều cho cách này khi nhật chủ {ten_than}; "
                       f"máy lấy trường hợp sách có kê gần nhất: {TEN_NHOM[luat['nhieu']]} nhiều. ")
         ly_do += f"Sách: «{luat['loi_sach']}» (tr. {luat['trang']}). "
-        if chon != thu_tu[0]["nhom"] and not thieu:
-            ly_do += (f"Lá không có {thu_tu[0]['ten_nhom']} nên lấy bậc kế: {TEN_NHOM[chon]} ({dung_el}). ")
+        if thay_the:
+            muon = "" if thay_the[2] == nhieu else (
+                f" (bảng không kê {TEN_NHOM[nhieu]} nhiều cho nhật chủ {ten_than}, nên máy theo dòng {TEN_NHOM[thay_the[2]]} nhiều)")
+            ly_do += (f"Nhóm câu ấy kể không có độ nào trong lá. Phần nhập môn có bảng thay thế{muon}: «{thay_the[1].rstrip('.')}» "
+                      f"(tr. {TRANG_THAY_THE}, bảng tr. 108). "
+                      f"Nên lấy {TEN_NHOM[chon]}, hành {dung_el}. ")
+        elif chon != thu_tu[0]["nhom"] and not thieu:
+            ly_do += (f"Lá không có độ nào thuộc {thu_tu[0]['ten_nhom']} nên lấy bậc kế: {TEN_NHOM[chon]} ({dung_el}). ")
         else:
             ly_do += f"Dụng thần: {TEN_NHOM[chon]}, hành {dung_el}. "
+        if than == "vuong" and nhieu == A and chon == Q:
+            ly_do += (f"Phần nhập môn dặn thêm: «{LOI_AN_VUONG_LAY_QUAN}» (tr. {TRANG_AN_VUONG_LAY_QUAN}); lá này ấn có "
+                      f"{do[A]:.0f} độ, quan sát {do[Q]:.0f} độ. ")
         if thieu:
             ly_do += ("Lá không có hành này. Sách nói vẫn lấy được, và khi ấy trông vào đại vận, lưu niên bổ lại "
                       "(tr. 377).")
@@ -391,10 +443,11 @@ def chon_dung_than(*, danh_gia: dict, cach_cuc: dict, cach_dac_biet: dict | None
                            "nhieu": nhieu, "ten_nhieu": TEN_NHOM[nhieu], "nhieu_do": round(do[nhieu], 1),
                            "sach_co_ke": co_ke, "dong_ap_dung": luat["nhieu"]},
             "loi_sach": luat["loi_sach"], "trang": luat["trang"],
-            "van_loi_sach": luat["loi_van"], "van_trang": luat["trang_van"],
+            "van_loi_sach": None if thay_the else luat["loi_van"], "van_trang": None if thay_the else luat["trang_van"],
             "hy_ky_cach_lay": ("sách kê vận tốt, vận xấu của trường hợp này" if not suy
                                else "sách không kê đủ; " + " và ".join(suy) + " suy từ định nghĩa tr. 382"),
             "dung_khong_co_trong_la": thieu,
+            "thay_the_theo_nhap_mon": bool(thay_the),
         }
 
     dung_role, hy_role, ky_role = all_roles[dung_el], all_roles[hy_el], all_roles[ky_el]

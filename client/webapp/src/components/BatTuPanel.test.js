@@ -113,6 +113,7 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(bao).toMatch(/tr\. 397–431/);
     const soDo = host.querySelector('[data-test="doi-chieu-vi-du"]').textContent.replace(/\s+/g, " ");
     expect(soDo).toContain(dg.doi_chieu_vi_du);
+    expect(soDo).toContain(dg.doi_chieu_nha_khac);
     expect(soDo).toMatch(/máy trùng \d+ lá/);
     const khoi = host.querySelector('[data-test="dung-than-doc-hai"]').textContent.replace(/\s+/g, " ");
     expect(khoi).toContain(hai.vi_sao);
@@ -169,6 +170,12 @@ describe("BatTuPanel: năm mục đời sống", () => {
     }
     expect(chu).toContain(tc.loi_dan.cau);
     expect(chu).toContain(tc.chua_chep);
+    const mt = MAU.luan_giai.muoi_than_tru;
+    expect(mt.loi_sach.length + mt.loi_sach_rong.length, "lá mẫu phải khớp ít nhất một câu mười thần theo trụ").toBeGreaterThan(0);
+    expect(chu).toContain("Mười thần ở từng trụ của lá này");
+    for (const c of mt.loi_sach) expect(chu).toContain(c.cau);
+    expect(chu).toContain(mt.cach_xet);
+    expect(chu).toContain(mt.chua_chep);
     expect(chu).toContain("Cách đọc thứ hai.");
     expect(chu).not.toMatch(/undefined|\[object Object\]/);
     expect(canhBao, canhBao.join("\n")).toEqual([]);
