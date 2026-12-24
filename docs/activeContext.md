@@ -4,6 +4,12 @@
 
 **Cập nhật lần cuối:** 2026-12-24 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-24 (chiều, sau cùng): Kỳ Môn đổi trụ tháng, tiết khí đúng phút — ADR-0039, phần bổ sung
+- **CEO:** "sửa luôn trụ tháng bên Kỳ Môn". Nhánh `fix/ky-mon-tru-thang`, **chờ CEO duyệt gộp.**
+- **Lộ thêm khi đo:** tiết khí của Kỳ Môn trễ đúng một giờ (so giờ Việt Nam với giờ Bắc Kinh), kéo theo cục và cả bàn. Đã sửa cùng.
+- **Còn lại:** Kỳ Môn chưa lùi giờ cho người sinh 1943–1975 (ADR-0040); cổng nhận ngày giờ rời từng ô nên test quét cổng không thấy.
+- **Đã lên máy chủ cùng ngày:** mục "Cùng chiêm nghiệm" ở trang Vũ trụ hiện tại, PR #127 (`a62b4373`).
+
 ## Phiên 2026-12-24 (chiều): nguyên lý gốc của Tứ Trụ — ADR-0042
 - **CEO:** "Ko có nguyên lí gốc thì luận giải kiểu dịch sách cho vui hả em?" Nhánh `feat/nguyen-ly-goc-tu-tru`, **chờ CEO duyệt gộp.**
 - **Đã làm:** mục «Vì sao lá này đọc như vậy» trên trang, có hình; bộ đo 386 lời bình vận đọc tay từ «Trích Thiên Tủy Xiển Vi»; tài liệu vòng 8.
