@@ -419,8 +419,6 @@ def test_o_dang_toi_luot_khop_voi_bon_tru_va_thang_am() -> None:
         d = chup(luc)
         phai = {p["id"]: p for p in d["phai"]}
         tiet = d["mat_troi"]
-        if min(tiet["tiet_khi"]["da_qua_ngay"], tiet["tiet_ke"]["con_ngay"]) < 1:
-            continue  # trong ngày giao tiết, trụ tháng của `core.chronos` đổi từ đầu ngày chứ chưa theo phút (ADR-0034, việc lộ ra)
         thang = next(t["can_chi"] for t in d["bon_tru"] if t["tru"] == "thang").split()[1]
         assert phai["bat_tu"]["o"][phai["bat_tu"]["dang"]]["nhan"] == thang, luc
         assert phai["kinh_dich"]["o"][phai["kinh_dich"]["dang"]]["nhan"] == tiet["que_thang"]["ten"]

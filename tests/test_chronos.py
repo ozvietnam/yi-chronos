@@ -1,11 +1,8 @@
 """Tests for core/chronos.py.
 
 Note: This module has known simplifications compared to strict tradition:
-- Year pillar uses CALENDAR year boundary (Jan 1), not Tết. So early-Jan
-  results don't match traditional almanacs. Tests work around this by
-  picking dates safely after Tết for year-pillar checks.
-- Solar term computation uses a tropical-year approximation, not full
-  ephemeris. Tests allow ±1 tiết khí slop near boundaries.
+- Year pillar changes at the exact moment of Lập xuân, month pillar at the exact
+  moment of the twelve 節 (see the "giờ giao tiết" section at the end).
 
 Day-pillar absolute calibration is a known issue (TODO: cross-check vs
 Hồ Ngọc Đức published almanac). Tests here verify determinism + format
@@ -14,7 +11,11 @@ consistency rather than absolute values.
 
 from __future__ import annotations
 
+import random
 import re
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -144,3 +145,112 @@ def test_cycle_60_idx_in_range() -> None:
 def test_local_datetime_preserves_timezone() -> None:
     state = calculate_chronos_state("2026-05-10T12:00:00", "Asia/Ho_Chi_Minh")
     assert "+07:00" in state.local_datetime or state.local_datetime.endswith("+07:00")
+
+
+# --- Trụ năm, trụ tháng đổi đúng giờ giao tiết -------------------------------------------
+#
+# «Nếu sinh vào đúng ngày giao tiết thì phải tra xem giao tiết lúc mấy giờ để lấy trụ tháng cho
+# chính xác.» (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 41; ví dụ làm trọn ở tr. 268–269)
+
+VN = ZoneInfo("Asia/Ho_Chi_Minh")
+
+
+def _tru(luc: str) -> tuple[str, str, str]:
+    """Trụ năm, tháng, ngày của một giờ đồng hồ Bắc Kinh, vì ví dụ của sách theo lịch Trung Quốc."""
+    g = calculate_chronos_state(luc, "Asia/Shanghai").ganzhi
+    return g.year, g.month, g.day
+
+
+@pytest.mark.parametrize("truoc,sau,tru_truoc,tru_sau", [
+    # tr. 268, ví dụ 1. Sách giả thiết lập xuân lúc 3h30; lịch thật là 22h42, nên lấy giờ hai bên mốc thật.
+    ("1988-02-04T22:30:00", "1988-02-04T22:50:00",
+     ("Đinh Mão", "Quý Sửu", "Kỷ Sửu"), ("Mậu Thìn", "Giáp Dần", "Kỷ Sửu")),
+    # tr. 268, ví dụ 2. Sách in tháng "tân hợi"; tháng chạp là tháng Sửu, đúng phép là Tân Sửu.
+    ("1987-02-04T16:45:00", "1987-02-04T16:55:00",
+     ("Bính Dần", "Tân Sửu", "Giáp Thân"), ("Đinh Mão", "Nhâm Dần", "Giáp Thân")),
+    # tr. 269, lập thu. Lịch Trung Quốc năm ấy dùng giờ mùa hè: 9h29 giờ chuẩn là 10h29 đồng hồ.
+    ("1987-08-08T10:20:00", "1987-08-08T10:40:00",
+     ("Đinh Mão", "Đinh Mùi", "Kỷ Sửu"), ("Đinh Mão", "Mậu Thân", "Kỷ Sửu")),
+])
+def test_vi_du_cua_sach_truoc_va_sau_gio_giao_tiet(truoc, sau, tru_truoc, tru_sau) -> None:
+    assert _tru(truoc) == tru_truoc
+    assert _tru(sau) == tru_sau
+
+
+def _tru_theo_mat_troi(luc: datetime) -> tuple[str, str]:
+    """Trụ năm, trụ tháng tính lại từ kinh độ Mặt trời của bảng JPL, không dùng thư viện lịch."""
+    from engine.sky import _ecliptic_longitude, _load_ephemeris
+
+    eph, ts = _load_ephemeris()
+    kinh_do, _ = _ecliptic_longitude(eph, "sun", ts.from_datetime(luc.astimezone(timezone.utc)))
+    thang = int(((kinh_do - 315) % 360) // 30)              # Lập xuân ở 315°; 0 là tháng Dần
+    nam = luc.year - (luc.month <= 2 and thang >= 10)       # trước Lập xuân còn thuộc năm cũ
+    can = (nam - 4) % 10
+    can_dan = (can % 5) * 2 + 2                             # ngũ hổ độn
+    return (
+        f"{STEMS[can]} {BRANCHES[(nam - 4) % 12]}",
+        f"{STEMS[(can_dan + thang) % 10]} {BRANCHES[(thang + 2) % 12]}",
+    )
+
+
+def _tru_nam_thang(luc: datetime) -> tuple[str, str]:
+    g = calculate_chronos_state(luc.replace(tzinfo=None).isoformat(), "Asia/Ho_Chi_Minh").ganzhi
+    return g.year, g.month
+
+
+def test_tru_nam_thang_khop_mat_troi_that_o_thoi_diem_ngau_nhien() -> None:
+    rng = random.Random(24)
+    for _ in range(300):
+        luc = datetime(1940, 1, 1, tzinfo=VN) + timedelta(minutes=rng.randrange(100 * 365 * 1440))
+        assert _tru_nam_thang(luc) == _tru_theo_mat_troi(luc), luc
+
+
+def test_tru_nam_thang_khop_mat_troi_that_sat_gio_giao_tiet() -> None:
+    from core.tiet_khi import tiet_khi_trong_nam
+
+    for nam in (1955, 1988, 2000, 2026):
+        for so, moc in tiet_khi_trong_nam(nam):
+            if so % 2:
+                for phut in (-600, -5, 5, 600):
+                    luc = (moc + timedelta(minutes=phut)).astimezone(VN)
+                    assert _tru_nam_thang(luc) == _tru_theo_mat_troi(luc), luc
+
+
+def test_gio_mat_troi_that_khong_doi_moc_giao_tiet() -> None:
+    """Dời giờ theo kinh độ nơi sinh chỉ đụng trụ ngày, trụ giờ. Giao tiết là một lúc chung cho cả Trái đất."""
+    from engine.bat_tu.cast import cast_bat_tu
+
+    for luc in ("1988-02-04T21:35:00", "1988-02-04T21:50:00"):   # lập xuân 21h42 giờ Việt Nam
+        thuong = cast_bat_tu(birth_datetime_local=luc)["tu_tru"]["ganzhi_raw"]
+        for kinh_do in (102.0, 109.5):
+            doi = cast_bat_tu(birth_datetime_local=luc, birth_longitude=kinh_do)["tu_tru"]["ganzhi_raw"]
+            assert (doi["year"], doi["month"]) == (thuong["year"], thuong["month"]), (luc, kinh_do)
+
+
+def test_mot_ngay_chi_co_mot_truc_ke_ca_ngay_giao_tiet() -> None:
+    from core.tiet_khi import tiet_khi_trong_nam
+
+    for so, moc in tiet_khi_trong_nam(2026):
+        ngay = moc.astimezone(VN).date()
+        truc = {
+            calculate_chronos_state(f"{ngay}T{gio:02d}:30:00", "Asia/Ho_Chi_Minh").almanac.truc_of_day
+            for gio in range(23)
+        }
+        assert len(truc) == 1, (ngay, truc)
+
+
+def test_khong_con_cho_nao_lay_tru_thang_theo_ca_ngay() -> None:
+    """Vá một hàm chưa phải vá một lỗi (ADR-0009): quét mã tìm chỗ còn lấy can chi năm, tháng theo cả ngày."""
+    goc = Path(__file__).resolve().parents[1]
+    duoc_phep = {
+        "core/chronos.py",                             # chỉ cho Trực của ngày
+        "engine/yi_wiki/lich_conversion.py",           # nhãn can chi năm; Tử Vi không dùng (ADR-0009)
+        "engine/ky_mon/vendored/kinqimen/config.py",   # mã ngoài của Kỳ Môn, xem ADR-0038
+    }
+    thay = {
+        str(tep.relative_to(goc))
+        for thu_muc in ("api", "core", "engine")
+        for tep in (goc / thu_muc).rglob("*.py")
+        if re.search(r"get(Year|Month)GZ", tep.read_text(encoding="utf-8"))
+    }
+    assert thay == duoc_phep
