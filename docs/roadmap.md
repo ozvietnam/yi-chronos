@@ -73,7 +73,8 @@
   - [ ] **Chờ CEO:** nhập lại khóa Gemini / DeepSeek ở ⚙️ Cài đặt (khóa cũ hết hiệu lực) để bài viết tốt hơn
   - [x] Câu của sách nào thì "sáng", "tối" xét theo bảng của sách ấy; thêm bảng Trung Châu ([ADR-0041](decisions/0041-sang-toi-theo-bang-cua-tung-sach.md)): PR #131, đã gộp và lên máy chủ 24/12 (`09984284`)
   - [x] Câu của kho cũ hiện trái với lá: xét riêng phần mở đầu của lời sách (ADR-0041, bổ sung). Thử 400 lá: 341 lá có ít nhất một câu như vậy, trung bình 2,9 câu mỗi lá, 64 câu khác nhau. PR #136, đã gộp và lên máy chủ 24/12 (`ac4c19ad`)
-  - [ ] Câu cặp sao Trung Châu bị rơi dấu ngoặc trong kho: thử 20 lá trên trang thật còn 3 câu lọt; sửa ở nhánh `fix/tu-vi-cap-sao-mat-ngoac`, chưa gộp
+  - [x] Câu cặp sao Trung Châu bị rơi dấu ngoặc trong kho: PR #138, đã gộp và lên máy chủ 24/12 (gói `6a77d4dd`). Thử 40 lá trên trang thật, 4.341 câu: còn 1 câu trái lá
+  - [ ] Ý 1045654: lời trích ghi "Thiên Đồng, Cự Môn", trang sách ghi "Thiên Đồng, Thái Âm" nên lọc sai lá. Chỉ một ý như vậy trong 61.779 ý có ghim; sửa kèm lần đổi sau
   - [x] Sổ nối thư viện với kho ý (báo cáo mục 11): 12 bộ trong kho, 8 bộ tới được bài luận
   - [x] Ba bộ đã tách ý mà chưa tới bài luận: đã soát, **không nối bản hiện có**. Toàn Thư bản Hán chỉ thêm 111 câu dùng được
         và chưa có nghĩa Việt; Tường Tế là bản dịch máy hỏng; Nguyệt Đồ: CEO cho nối 23/12 (ADR-0019)
