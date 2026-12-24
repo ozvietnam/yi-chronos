@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI, Request, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from api.schemas import (
     CalculateRequest,
@@ -88,6 +88,7 @@ from core.yi64.derivations.mai_hoa_nntt import (
 from core.yi64.narrative import build_narrative
 from core.yi64.transforms import lines_to_binary, moving_lines_from_states
 from engine.gps_engine import compute_gps_day
+from engine.vu_tru_luc import HA_NOI, chup as chup_luc
 from engine.gps_storage import (
     BackDatingError,
     DuplicatePredictionError,
@@ -443,7 +444,6 @@ def build_universe_snapshot(datetime_local: str | None = None, timezone_name: st
             "interpretation": yi["explanation"],
         },
         "scores": scores,
-        "reflection_prompt": "Tín hiệu nhiều tầng đang thay đổi nhẹ trong khung hiện tại. Hãy quan sát và đối chiếu với trải nghiệm thực.",
         "algorithm_version": ALGORITHM_VERSION,
         "ziwei_school": ZIWEI_SCHOOL,
         "ziwei_ruleset_id": ZIWEI_RULESET_ID,
@@ -529,7 +529,54 @@ def calculate(request: CalculateRequest) -> dict[str, object]:
 def universe_now(lat: float | None = None, lon: float | None = None) -> dict[str, object]:
     payload = build_universe_snapshot()
     payload["sky"] = calculate_sky_chart(lat=lat, lon=lon).to_dict()
+    co_noi = lat is not None and lon is not None
+    thoi_tiet = payload["space_weather"]
+    # Khi NOAA lỗi và không còn số thật nào đủ gần, máy chủ điền 2.0 cho đủ chỗ. Số ấy không phải số đo,
+    # nên không được đem ra gọi là "từ trường đang yên".
+    kp_that = None if str(thoi_tiet.get("source") or "").endswith("_FALLBACK") else float(thoi_tiet["kp_index"])
+    luc = chup_luc(
+        lat=lat if co_noi else HA_NOI[0],
+        lon=lon if co_noi else HA_NOI[1],
+        kp=kp_that,
+    )
+    if luc["tu_truong"]:
+        luc["tu_truong"]["so_cu"] = bool(thoi_tiet.get("stale"))
+    payload["luc"] = luc
+    # Độ sáng của trăng lấy từ vị trí thật của Mặt trăng và Mặt trời, thay cho phép chia đều.
+    payload["moon_phase"]["illumination"] = luc["mat_trang"]["phan_sang"]
     return payload
+
+
+class LucRequest(BaseModel):
+    """Một thời điểm cần chụp ba vòng quay (thường là giờ sinh của người đang xem)."""
+
+    at: str = Field(description="Giờ địa phương dạng ISO 8601, ví dụ 1990-05-17T08:30")
+    timezone: str = "Asia/Ho_Chi_Minh"
+    lat: float | None = Field(default=None, ge=-90, le=90)
+    lon: float | None = Field(default=None, ge=-180, le=180)
+
+
+@app.post("/api/vu-tru/luc")
+def vu_tru_luc(request: LucRequest) -> dict[str, object]:
+    """Ba vòng quay và bốn trụ của một thời điểm bất kỳ, kèm vị trí các hành tinh lúc ấy.
+
+    Dùng POST để ngày giờ sinh không nằm trên đường dẫn. Không lưu gì lại.
+    """
+    try:
+        local_dt = parse_local_datetime(request.at, request.timezone)
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ hoặc múi giờ không đọc được.") from exc
+    if not 1900 <= local_dt.year <= 2100:
+        raise HTTPException(status_code=422, detail="Chỉ tính được từ năm 1900 đến 2100.")
+    co_noi = request.lat is not None and request.lon is not None
+    luc = chup_luc(
+        local_dt,
+        mui_gio=request.timezone,
+        lat=request.lat if co_noi else HA_NOI[0],
+        lon=request.lon if co_noi else HA_NOI[1],
+    )
+    sky = calculate_sky_chart(dt_utc=local_dt.astimezone(timezone.utc)).to_dict()
+    return {"luc": luc, "sky": sky}
 
 
 @app.get("/api/sky-now")
@@ -1267,7 +1314,6 @@ def compare_basic(request: CompareBasicRequest) -> dict[str, object]:
         f"- Múi giờ: {request.timezone}",
         f"- Nguồn thiên văn: {planets.get('source', 'UNKNOWN')}",
         f"- Lịch vạn niên: âm lịch {chronos.almanac.lunar_date} · trực {chronos.almanac.truc_of_day}",
-        f"- Vận hạn cơ bản: năm {chronos.almanac.annual_fortune} · tháng {chronos.almanac.monthly_fortune} · ngày {chronos.almanac.daily_fortune} · giờ {chronos.almanac.hourly_fortune}",
         "",
     ]
     for check in checks:

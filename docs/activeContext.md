@@ -68,6 +68,21 @@
 - **Sau khi lên máy chủ:** viết và đọc lại một bài thật trên trang. Kho không đổi; chép tay `data/tu_vi/dong_dang.json` (sửa hai chữ in hỏng).
 - **Thêm điều gì cho máy viết:** mã biết chắc điều ấy thì thêm luật vào `soat_bai.py` kèm một câu sai và một câu đúng trong test.
 
+## Phiên 2026-12-23 (nửa đêm): trang "Vũ trụ hiện tại" cho người mới — ADR-0034
+- **CEO:** "học tập nghiên cứu, nâng cấp tối đa trang " vũ trụ hiện tại" làm sao để người mới vào thấy được mối liên hệ, hữu ích, trình bày thật đẹp nhé."
+- **Nhánh `feat/vu-tru-hien-tai-ba-vong-quay`** (đã cập nhật lên `main` = `7e8f8438`): trang mới ở `client/webapp/src/components/vutru/`,
+  số đo ở `engine/vu_tru_luc.py`, câu sách kèm trang ở `engine/vu_tru_can_cu.py`, cổng `POST /api/vu-tru/luc`. CEO duyệt gộp 24/12.
+- **Bỏ khỏi trang:** nhãn Cát / Bình / Hung (lấy số dư chia ba), vòng sao Tử Vi mô phỏng, câu gợi ý viết sẵn, bảng điểm Thiên / Địa.
+- **Sửa số đo:** tiết khí theo thời khắc chuyển tiết thật (phép cũ sai tiết ở 11,7% thời điểm thử), độ sáng trăng, Trực của ngày.
+- **Cảnh 3D đã vẽ lại (khuya 23/12, CEO chê xấu):** `UniverseCore.vue` + phần toán `vutru/canh3d.js` (16 test). Sửa luôn lỗi bầu trời
+  bị lật gương. Bảng "thật hay minh hoạ" ở cuối ADR-0034. Chưa đo tốc độ trên máy yếu.
+- **Nút bật tắt tám phái trên cảnh 3D (24/12, CEO: "thêm nút tắt bật theo nhiều phái. Xong rồi duyệt gộp"):** `engine/vu_tru_phai.py` +
+  `vutru/phai3d.js`. Thêm phái: một dòng có trang sách ở `PHAI_TREN_TROI`, một hàm tính ô, một màu ở `KIEU_VANH`.
+- **Việc kế:** bảy việc ở mục "Việc lộ ra" của ADR-0034. Nên làm trước: trụ tháng đổi theo phút giao tiết (việc 7) và tuổi khởi đại vận Bát Tự (`engine/bat_tu/starting_age.py`) còn dùng phép ước cũ.
+- **Khi thêm câu sách vào trang này:** thêm vào `engine/vu_tru_can_cu.py` kèm sách và số trang. Đổi hình dạng dữ liệu thì chép lại mẫu:
+  `YI_UPDATE_MAU_VU_TRU=1 .venv/bin/python3 -m pytest tests/test_vu_tru_luc.py -q -k mau_cua_test`.
+- **Lên máy chủ:** không cần chép tệp dữ liệu, kho không đổi.
+
 ## Phiên 2026-12-23 (đêm, sau cùng): dựng lại "Tìm lại giờ sinh" — ADR-0033
 - **CEO:** "nghiên cứu làm kỹ cho anh tính năng tìm lại giờ sinh trong hệ thống em nhé."
 - **Thấy gì ở bản cũ:** các bảng không có nguồn sách; phải có máy viết mới chạy (theo mã thì máy chủ hiện không chạy được, chưa đo trên máy chủ

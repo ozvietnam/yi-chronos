@@ -481,8 +481,8 @@ Vài quy ước phải chọn khi đọc sách, đều ghi trong mã (`so_doi_so
 - **Bốn mươi lá sách tự luận** (tr. 397–431, đợt năm): bài kiểm chạy lại cả 40 lá và buộc mọi con số trang in ra đúng bằng số đo;
   lá nào máy lệch với sách thì trang phải có cách đọc thứ hai hoặc lời dè dặt. Sửa máy mà làm số trùng đổi, dù tốt lên hay xấu đi,
   thì bài kiểm đỏ để người sửa phải nhìn lại bảng.
-- Cổng kiểm tra (bộ test bắt buộc xanh trước khi đưa lên máy chủ): 216 tệp, 3.807 test đạt, 6 bỏ qua vì máy dev
-  thiếu hai thư viện (đợt chín). Test giao diện: 233 đạt.
+- Cổng kiểm tra (bộ test bắt buộc xanh trước khi đưa lên máy chủ): 217 tệp, 3.845 test đạt, 6 bỏ qua vì máy dev
+  thiếu hai thư viện (đợt chín). Test giao diện: 287 đạt (sau khi gộp PR #117).
   Trong các lần chạy đợt hai có một lần bộ test sập giữa chừng ở một thư viện ngoài (lỗi bộ nhớ); chạy lại hai lần đều đạt,
   em không tái hiện được.
 

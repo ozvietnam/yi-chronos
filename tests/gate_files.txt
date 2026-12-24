@@ -206,6 +206,7 @@ tests/test_ve_hinh_hoang_cuc.py
 tests/test_ve_hinh_tu_vi_toan_thu.py
 tests/test_version_contract.py
 tests/test_vong_trang_sinh.py
+tests/test_vu_tru_luc.py
 tests/test_xu_wallet.py
 tests/test_yi64_pipeline.py
 tests/test_yi_lexicon.py
