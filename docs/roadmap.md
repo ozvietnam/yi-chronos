@@ -195,7 +195,7 @@
    - [x] Cửa sổ nổi trong các khung lớn (tìm giờ sinh ở mục Bát Tự, chi tiết quẻ, Phú Thái Vi) mở ra ngoài màn hình: sửa ở khung chung,
          có test — PR #122, CEO duyệt gộp, lên máy chủ 24/12
    - [x] Lùi giờ đồng hồ cho mọi lá số của người sinh 1943–1975, hỏi nơi sinh khi hai nơi để đồng hồ khác nhau
-         ([ADR-0040](decisions/0040-lui-gio-dong-ho-cho-moi-la-so.md)), CEO giao 24/12 — **chờ CEO duyệt gộp**
+         ([ADR-0040](decisions/0040-lui-gio-dong-ho-cho-moi-la-so.md)), PR #128, **CEO duyệt gộp và đưa lên 24/12**
    - [x] Ứng dụng chat chưa gọi cổng `birth-hour-quiz-v2` (CEO xác nhận 23/12); khi làm thì gọi thẳng `POST /api/gio-sinh/tim`
    - [ ] Mục riêng cho nữ mệnh trong bài Bát Tự: soát lời theo sách rồi mới bật
    - [x] Trang "Vũ trụ hiện tại" cho người mới ([ADR-0034](decisions/0034-vu-tru-hien-tai-ba-vong-quay.md)): ba vòng quay thật → bốn trụ →

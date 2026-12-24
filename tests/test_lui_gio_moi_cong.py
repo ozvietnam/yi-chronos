@@ -55,11 +55,13 @@ THEM = {
 
 
 def _cong() -> list[tuple[str, type[BaseModel]]]:
+    # FastAPI 0.137 gom mỗi include_router thành một nút, nên app.routes thiếu cổng nằm trong nhóm: kê thêm từng nhóm.
     from api.main import app
+    from test_route_inventory import _ROUTERS
+    nut = {r.path: r for nhom in (app, *_ROUTERS.values()) for r in nhom.routes
+           if isinstance(r, APIRoute) and "POST" in r.methods}
     ra = []
-    for r in app.routes:
-        if not isinstance(r, APIRoute) or "POST" not in r.methods:
-            continue
+    for r in nut.values():
         for p in r.dependant.body_params:
             t = p.field_info.annotation
             if inspect.isclass(t) and issubclass(t, BaseModel) and any(_SINH.match(f) for f in t.model_fields):
@@ -109,7 +111,7 @@ def khach(as_owner, monkeypatch, tmp_path):
 
 def test_danh_sach_cong_con_song():
     duong = {p for p, _ in _cong()}
-    assert len(duong) > 50
+    assert len(duong) > 60
     assert not set(BO_QUA) - duong, f"cổng không còn: {set(BO_QUA) - duong}"
 
 

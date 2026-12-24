@@ -5,7 +5,7 @@
 **Cập nhật lần cuối:** 2026-12-24 bởi Claude (Opus 5.6)
 
 ## Phiên 2026-12-24 (trưa): lùi giờ đồng hồ 1943–1975 cho mọi lá số — ADR-0040
-- **CEO:** "Làm luôn việc lùi giờ cho lá số 1943–1975 đi em". Nhánh `feat/lui-gio-dong-ho-moi-la-so`, **chờ CEO duyệt gộp.**
+- **CEO:** "Làm luôn việc lùi giờ cho lá số 1943–1975 đi em". Nhánh `feat/lui-gio-dong-ho-moi-la-so`, PR #128, **CEO duyệt gộp và đưa lên 24/12.**
 - **Cách làm:** giữ giờ trên giấy, chỉ lùi lúc tính, qua một cửa `core.doi_gio.gio_chuan`. Nơi sinh nằm ở ô `timezone` (`Etc/GMT-7`, `Etc/GMT-8`).
   Màn hình hỏi nơi sinh khi hai nơi khác nhau (`GioDongHo.vue`, `lib/dongHo.js`, cổng `GET /api/gio-sinh/doi-gio`).
 - **Không khách cũ nào đổi lá:** kho máy chủ không có hồ sơ nào sinh trong quãng này. Kho không đổi cấu trúc.

@@ -1,7 +1,7 @@
 # ADR-0040: Lùi giờ đồng hồ 1943–1975 cho mọi lá số
 
 - **Ngày:** 2026-12-24
-- **Trạng thái:** CEO giao làm ("Làm luôn việc lùi giờ cho lá số 1943–1975 đi em"); chờ CEO duyệt gộp
+- **Trạng thái:** CEO giao làm ("Làm luôn việc lùi giờ cho lá số 1943–1975 đi em"); CEO duyệt gộp và đưa lên máy chủ 24/12 ("Gộp và đưa lên"), PR #128
 - **Người quyết:** CEO Thắng (làm); Claude (cách làm)
 
 ## Bối cảnh
@@ -31,7 +31,8 @@ giờ Mão.
 
 ## Kiểm
 - `tests/test_lui_gio_moi_cong.py` đi hết các cổng nhận ngày sinh: cùng một người, gửi giờ giấy kèm nơi sinh phải ra đúng lá của giờ đã lùi.
-  Cổng mới nhận ngày sinh mà quên lùi thì test đỏ. Có test cấm mã tự gắn múi giờ cho ngày sinh ngoài cửa chung.
+  Cổng mới nhận ngày sinh mà quên lùi thì test đỏ. FastAPI 0.137 (bản của máy chủ) gom mỗi nhóm cổng thành một nút trong `app.routes`; test phải
+  kê thêm từng nhóm, không thì sót 26 cổng. Có test cấm mã tự gắn múi giờ cho ngày sinh ngoài cửa chung.
 - So bản này với bản đang chạy cho người sinh ngoài quãng 1943–1975: 1.656 lượt gọi (69 cổng, 12 ngày sinh, hai múi giờ). Lá số không đổi, trừ hai
   lượt của người sinh ở New York đúng ngày lập xuân: hai cổng cũ bỏ qua múi giờ, bản mới đúng.
 - Đếm trên kho máy chủ (chỉ đọc) 24/12: không hồ sơ nào sinh trong quãng này. Không khách cũ nào bị đổi lá.
