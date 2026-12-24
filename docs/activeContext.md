@@ -66,7 +66,9 @@
 - **Đợt chín (24/12):** sổ có mục `muoi_than_tru`; `dung_than._thay_the_nhap_mon` (khoá `thay_the_theo_nhap_mon`); mốc đo thứ hai
   `vi_du_trich_thien_tuy.py` + `scripts/doi_chieu_trich_thien_tuy.py`. Sửa máy vượng nhược hay dụng thần thì chạy CẢ HAI kịch bản đối chiếu, rồi
   chạy lại `do_ty_le_so_doi_song.py` và `xuat_mau_giao_dien_bat_tu.py`. Bài luận chỉ còn các khoá có nơi hiện; thêm khoá thì thêm vào `MUC_HIEN_TREN_TRANG`.
-- **Việc kế của Tứ Trụ:** máy hợp hôn trang Gieo Duyên chưa có nguồn từng dòng; đối chiếu phần lời luận của các sách khác; nơi sinh (sửa cả hai trang Tử Vi, Tứ Trụ một
+- **Đợt mười (24/12):** `di_biet_sach.py` nay nhận giới tính và hành dụng thần, trả tới năm mục khác nhau mỗi lá; khoá mới `dong_dang_sach`; sửa câu
+  trích thì chạy `scripts/doi_chieu_cau_di_biet.py <doc_gg>`. Câu nhiều vế trong sổ phải khai `ve=`. Quan hệ chi dùng chung `tam_hop_voi_la`.
+- **Việc kế của Tứ Trụ:** máy hợp hôn trang Gieo Duyên chưa có nguồn từng dòng; nơi sinh (sửa cả hai trang Tử Vi, Tứ Trụ một
   lượt, đi cùng ADR-0033); lịch ngày: mười hai trực, hai mươi tám sao; Hà Lạc: lời hào đã soát, vận ngày.
 
 ## Phiên 2026-12-24 (rạng sáng): soát bài 99 xu với lá số — ADR-0036

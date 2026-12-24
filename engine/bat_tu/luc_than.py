@@ -74,6 +74,11 @@ def _vi_tri(pillars: dict, nc: str, cac_than: list[str]) -> list[dict]:
     return ra
 
 
+def mo_ta_sao(pillars: dict, nc: str, cac_than: list[str]) -> list[str]:
+    """Các mười thần ấy đứng ở đâu trong lá, mỗi chỗ một dòng chữ."""
+    return [v["mo_ta"] for v in _vi_tri(pillars, nc, cac_than)]
+
+
 def analyze_luc_than(bat_tu_state: dict) -> dict:
     """Kê sao và cung của từng người thân theo sách, cùng chỗ đứng của sao ấy trong lá."""
     if "tu_tru" not in bat_tu_state:

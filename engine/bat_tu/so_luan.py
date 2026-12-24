@@ -8,6 +8,12 @@ from __future__ import annotations
 
 SACH = "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»"
 
+LOI_BAN_HOP = ("Khi bàn về bán hợp cục hoặc bán hội cục của các địa chi trong nguyên cục hoặc đại vận, lưu niên thì đều lấy "
+               "ngũ hành là hỉ hay kị của dụng thần để xác định tốt hay xấu.")
+TRANG_BAN_HOP = 135
+LOI_MUC_DICH = ("Biết mệnh là để hiểu rõ và cải thiện hoàn cảnh của mình trong sự biến đổi của vũ trụ, để tìm được sự yên ổn "
+                "trong thế giới biến đổi này.")
+TRANG_MUC_DICH = 17
 LOI_BO_SUNG = ("Những mặt thiếu khuyết trong Tứ trụ có thể được bổ sung tương ứng để hướng tới cái tốt, "
                "tránh được cái xấu.")
 TRANG_BO_SUNG = 24

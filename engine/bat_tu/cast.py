@@ -21,7 +21,7 @@ METHOD_ID = "bat_tu_tu_tru_v1"
 SOURCE_REF = "子平真詮 + 滴天髓 + 三命通會 (canonical Tử Bình tradition)"
 
 
-from .di_biet_sach import di_biet_cua_la  # noqa: E402
+from .di_biet_sach import LOI_BAC_NAP_AM, LOI_BAC_THAN_SAT, di_biet_cua_la, dong_dang  # noqa: E402
 from .lay_cung import lay_cung  # noqa: E402
 
 def _annotate_pillars_with_thap_than(pillars: dict, day_master: str) -> dict:
@@ -172,12 +172,15 @@ def cast_bat_tu(
         },
         "truong_sinh": truong_sinh,
         "than_sat": than_sat,
-        "than_sat_loi_dan": LOI_DAN_THAN_SAT,
+        "than_sat_loi_dan": (
+            f"{LOI_DAN_THAN_SAT} Có nhà không dùng thần sát: {LOI_BAC_THAN_SAT[0]} (tr. {LOI_BAC_THAN_SAT[2]}) chê "
+            f"«{LOI_BAC_THAN_SAT[1]}», và bác cả nạp âm (tr. {LOI_BAC_NAP_AM[2]})."),
         "than_sat_theo_sao": gom_theo_sao(than_sat),
         "khong_vong": {"chi": list(khong_vong), "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 321–322"},
         "nguon_bon_tru": PILLAR_DOMAIN_NGUON,
         "lay_cung": lay_cung(base["pillars"]),
-        "di_biet_sach": di_biet_cua_la(base["pillars"]),
+        "dong_dang_sach": dong_dang(),
+        "di_biet_sach": di_biet_cua_la(base["pillars"], gender, dung_than["dung_than_element"]),
         "dai_van": dai_van,
         "dung_than": dung_than,
         # cach_cuc is already a dict (classify_cach_cuc returns CachCucResult.to_dict())

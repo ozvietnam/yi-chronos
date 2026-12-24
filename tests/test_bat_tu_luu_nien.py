@@ -261,3 +261,42 @@ def test_bang_muoi_hai_cung_nhu_trang_34():
         for cans, chi in zip(cot, h):
             for can in cans:
                 assert ts.phase_of_branch(can, chi.capitalize()) == cung, (can, chi, cung)
+
+
+def test_van_va_nam_cung_chi_thi_noi_cung_mot_dieu():
+    """Từng có lúc mục đại vận ghi «không hợp, xung, hình, hại» mà mục lưu niên của chính lá ấy ghi «tự hình» và «bán hợp»:
+    hai mục dùng hai phép xét. Nay chi vận và chi năm giống nhau thì các quan hệ kê ra phải y như nhau."""
+    import random
+    from datetime import datetime as _dt
+    from engine.bat_tu import cast_bat_tu as _cast
+    from engine.bat_tu.luan_theo_sach import luan_dai_van_current
+    from engine.bat_tu.luu_nien import _branch_interaction, tam_hop_voi_la
+    rd = random.Random(53)
+    co = 0
+    for _ in range(80):
+        st = _cast(birth_datetime_local=_dt(rd.randint(1940, 2010), rd.randint(1, 12), rd.randint(1, 28), rd.randint(0, 23), 20)
+                   .isoformat(timespec="minutes"), gender=rd.choice(("nam", "nữ")))
+        p = st["tu_tru"]["pillars"]
+        for c in st["dai_van"]["cycles"]:
+            r = luan_dai_van_current(st, c["start_age"])
+            can_co = [x["narrative"] for t in ("year", "month", "day", "hour") for x in _branch_interaction(c["branch"], p[t]["branch"])]
+            can_co += [x["narrative"] for x in tam_hop_voi_la(c["branch"], p, "Chi vận")]
+            assert len(r["interactions_with_4_pillars"]) == len(can_co)
+            assert all(x in r["narrative"] for x in can_co)
+            assert ("không hợp, xung" in r["narrative"]) == (not can_co)
+            co += bool(can_co)
+    assert co > 300
+
+
+def test_ban_hop_phai_co_chi_giua_cua_cuc():
+    """Sách tr. 67: «hợi bán hợp với mùi thì hầu như là không hợp»; tr. 255: dần ngọ bán hợp hỏa cục."""
+    from engine.bat_tu.luu_nien import tam_hop_voi_la
+
+    def la(*chi):
+        return {t: {"branch": c} for t, c in zip(("year", "month", "day", "hour"), chi)}
+    assert tam_hop_voi_la("Mùi", la("Hợi", "Tý", "Tý", "Sửu"), "Chi năm") == []
+    assert tam_hop_voi_la("Tuất", la("Dần", "Tý", "Tý", "Sửu"), "Chi năm") == []
+    r = tam_hop_voi_la("Ngọ", la("Dần", "Tý", "Tý", "Sửu"), "Chi năm")
+    assert [(x["type"], x["element"]) for x in r] == [("bán hợp", "hỏa")] and "thiếu Tuất" in r[0]["narrative"]
+    r = tam_hop_voi_la("Mùi", la("Hợi", "Mão", "Tý", "Sửu"), "Chi năm")
+    assert [(x["type"], x["element"]) for x in r] == [("tam hợp", "mộc")]

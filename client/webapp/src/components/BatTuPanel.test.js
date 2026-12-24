@@ -218,15 +218,20 @@ describe("BatTuPanel: năm mục đời sống", () => {
   it("chỗ sách khác nói khác đứng cạnh kết quả của sách làm chuẩn, có câu và trang của cả hai", () => {
     const chu = host.textContent.replace(/\s+/g, " ");
     const ds = MAU.bat_tu_state.di_biet_sach;
-    expect(ds.length, "lá mẫu sinh năm Canh Ngọ phải dính chỗ thiên ất của can Canh").toBe(1);
+    // Lá mẫu: nữ, năm Canh Ngọ, ngày Kỷ, có Mão và Thìn → dính cả năm chỗ.
+    expect(ds.map((d) => d.ma)).toEqual(["thien_at_can_canh", "truong_sinh_can_am", "hinh_hai", "sao_cha", "sao_chong_la_nu"]);
+    for (const d of MAU.bat_tu_state.dong_dang_sach) {
+      expect(chu).toContain(d.y);
+      for (const c of [...d.cac_cau, d.noi_khac].filter(Boolean)) expect(chu).toContain(`${c.sach}: «${c.cau}» (tr. ${c.trang})`);
+    }
     for (const d of ds) {
       expect(chu).toContain(d.tieu_de);
-      expect(chu).toContain(`«${d.loi_tac_gia.cau}» (tr. ${d.loi_tac_gia.trang})`);
+      if (d.loi_tac_gia) expect(chu).toContain(`«${d.loi_tac_gia.cau}» (tr. ${d.loi_tac_gia.trang})`);
       for (const k of ["sach_chuan", "sach_khac"]) {
         expect(chu).toContain(`${d[k].sach}: «${d[k].cau}» (tr. ${d[k].trang})`);
         expect(chu).toContain(d[k].ket_qua);
       }
-      expect(chu).toContain(d.ghi_chu);
+      if (d.ghi_chu) expect(chu).toContain(d.ghi_chu);
     }
   });
 

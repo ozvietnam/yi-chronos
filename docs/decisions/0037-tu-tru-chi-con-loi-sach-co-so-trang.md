@@ -149,5 +149,13 @@ Test cũ vẫn xanh vì chúng so máy với chính máy.
 
 43. **Khối nào không hiện ra cho khách thì không nằm trong bài luận.** Bỏ mười tám khối ẩn, xoá năm tệp mã; bài kiểm so đúng tập khoá.
 
+44. **Sổ câu theo một sách làm chuẩn; sách khác bày ở chỗ nói khác, xét trên từng lá** (`di_biet_sach.py`, theo ADR-0019). Mỗi mục có câu, trang
+    của cả hai bên và kết quả trên lá ấy nếu theo sách kia; máy không phân xử. Phần cùng nói chỉ nhận khi có hai nguồn viết độc lập.
+
+45. **Câu nhiều vế thì tỉ lệ là của vế lá ấy thuộc** (`Luat.ve`, bảng `TY_LE_VE`), không phải số gộp của cả câu.
+
+46. **Quan hệ giữa hai chi chỉ xét bằng một hàm** (`luu_nien._branch_interaction`, `tam_hop_voi_la`), dùng cho cả đại vận lẫn lưu niên. Bán hợp phải
+    có chi giữa của cục (tr. 67, 255).
+
 ## Việc để lại
 Xem báo cáo [RA-SOAT-TU-TRU-2026-12-24](../design/RA-SOAT-TU-TRU-2026-12-24.md), mục 6 và 7.

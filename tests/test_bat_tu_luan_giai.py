@@ -13,8 +13,8 @@ from datetime import datetime
 
 import pytest
 
-from engine.bat_tu import (cach_cuc, cast_bat_tu, compose_luan_giai, dieu_hau_bang, do_vuong, dung_than, so_doi_song,
-                           so_luan, than_sat)
+from engine.bat_tu import (cach_cuc, cast_bat_tu, compose_luan_giai, di_biet_sach, dieu_hau_bang, do_vuong, dung_than,
+                           so_doi_song, so_luan, than_sat)
 from engine.bat_tu.luan_theo_sach import vi_tri_muoi_than
 
 MUC_HIEN_TREN_TRANG = ("overview", "cuong_do_nhat_chu", "ngu_hanh_balance", "cach_cuc_luan", "extreme_pattern_luan",
@@ -59,7 +59,7 @@ def _chuan(s: str) -> str:
 def kho_loi_sach() -> str:
     """Mọi chuỗi nằm trong các sổ có số trang."""
     ra: list[str] = []
-    for mod in (so_luan, cach_cuc, dung_than, dieu_hau_bang, do_vuong, than_sat, so_doi_song):
+    for mod in (so_luan, cach_cuc, dung_than, dieu_hau_bang, do_vuong, than_sat, so_doi_song, di_biet_sach):
         for ten, gia_tri in vars(mod).items():
             if not ten.startswith("__") and not callable(gia_tri) and not isinstance(gia_tri, type(so_luan)):
                 _gom_chu(gia_tri, ra)

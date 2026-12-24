@@ -239,15 +239,17 @@ class Luat:
     xet: Callable[[BoiCanh], "str | None"]
     ban_in: str = ""
     chia_nhom: bool = False  # câu chia mọi lá thành mấy nhóm: lá nào cũng khớp một vế, không tính là «câu rộng»
+    ve: "Callable[[BoiCanh], str] | None" = None  # câu nhiều vế: lá này thuộc vế nào; tỉ lệ ghi trên trang đo riêng từng vế
 
 
 SO: list[Luat] = []
 
 
-def _them(ma: str, muc: str, gioi: str, loai: str, trang: int, cau: str, ban_in: str = "", chia_nhom: bool = False):
+def _them(ma: str, muc: str, gioi: str, loai: str, trang: int, cau: str, ban_in: str = "", chia_nhom: bool = False,
+          ve: "Callable[[BoiCanh], str] | None" = None):
     def gan(f):
         assert all(x.ma != ma for x in SO), ma
-        SO.append(Luat(ma, muc, gioi, loai, trang, cau, f, ban_in, chia_nhom))
+        SO.append(Luat(ma, muc, gioi, loai, trang, cau, f, ban_in, chia_nhom, ve))
         return f
     return gan
 
@@ -276,13 +278,16 @@ def _(b):
         return f"Chi ngày {b.chi['day']} là thiên ất quý nhân của can ngày {b.nc} (bảng tra tr. 294)."
 
 
+def _nhom_chi_ngay(b) -> str:
+    c = b.chi["day"]
+    return "tí ngọ mão dậu" if c in TU_CHINH else "dần thân tị hợi" if c in TU_SINH else "thìn tuất sửu mùi"
+
+
 @_them("hn_nam_chi_ngay", "hon_nhan", "nam", "ta", 463,
        "Chi ngày là tí ngọ mão dậu thì vợ đẹp, là dần thân tị hợi thì vợ đôn hậu, là thìn tuất sửu mùi thì vợ bình thường.",
-       chia_nhom=True)
+       chia_nhom=True, ve=_nhom_chi_ngay)
 def _(b):
-    c = b.chi["day"]
-    nhom = "tí ngọ mão dậu" if c in TU_CHINH else "dần thân tị hợi" if c in TU_SINH else "thìn tuất sửu mùi"
-    return f"Chi ngày của lá này là {c}, thuộc nhóm {nhom}."
+    return f"Chi ngày của lá này là {b.chi['day']}, thuộc nhóm {_nhom_chi_ngay(b)}."
 
 
 @_them("hn_nam_quan_ngay", "hon_nhan", "nam", "khen", 464, "Trụ ngày đóng ở chính quan thì vợ đoan trang, hiền dịu.")
@@ -483,7 +488,7 @@ def _(b):
 
 
 @_them("hn_nu_mot_quan", "hon_nhan", "nữ", "ta", 465, "Mệnh nữ có một quan hay một sát rõ là tốt. Có cả quan và sát là kém.",
-       chia_nhom=True)
+       chia_nhom=True, ve=lambda b: "cả hai" if b.lo("Chính Quan") and b.lo("Thất Sát") else "một thần")
 def _(b):
     q, s = b.lo("Chính Quan"), b.lo("Thất Sát")
     if q and s:
@@ -1318,6 +1323,10 @@ def _hanh_dung_dau(b) -> tuple[str, str]:
                     f"({b.do_hanh[xep[0]]:.0f} độ; kế đó là {xep[1]}, {b.do_hanh[xep[1]]:.0f} độ).")
 
 
+def _ve_hanh(b) -> str:
+    return _hanh_dung_dau(b)[0]
+
+
 def _cau_theo_hanh(*cap: tuple[str, str]):
     """Câu có một hay hai vế, mỗi vế nói về một hành đứng đầu."""
     def xet(b):
@@ -1330,14 +1339,14 @@ def _cau_theo_hanh(*cap: tuple[str, str]):
 
 _them("tc_kim_nhieu_moc_thinh", "tinh_cach", "", "ta", 574,
       "Trụ kim nhiều là người uy vũ cứng rắn, người mộc thịnh là người có lòng trắc ẩn.",
-      chia_nhom=True)(_cau_theo_hanh(("kim", "kim nhiều"), ("mộc", "mộc thịnh")))
+      chia_nhom=True, ve=_ve_hanh)(_cau_theo_hanh(("kim", "kim nhiều"), ("mộc", "mộc thịnh")))
 _them("tc_thuy_nhieu", "tinh_cach", "", "ta", 574, "Thuỷ nhiều là người thông minh khéo léo.",
       chia_nhom=True)(_cau_theo_hanh(("thủy", "thuỷ nhiều")))
 _them("tc_tho_moc_vuong", "tinh_cach", "", "ta", 574, "Thổ vượng là người có chữ tín, mộc vượng thì nhân từ.",
-      chia_nhom=True)(_cau_theo_hanh(("thổ", "thổ vượng"), ("mộc", "mộc vượng")))
+      chia_nhom=True, ve=_ve_hanh)(_cau_theo_hanh(("thổ", "thổ vượng"), ("mộc", "mộc vượng")))
 _them("tc_hoa_kim_vuong", "tinh_cach", "", "ta", 574,
       "Hỏa vượng thì tính nóng mà hùng biện, kim vượng thì danh cao nghĩa trọng.",
-      chia_nhom=True)(_cau_theo_hanh(("hỏa", "hỏa vượng"), ("kim", "kim vượng")))
+      chia_nhom=True, ve=_ve_hanh)(_cau_theo_hanh(("hỏa", "hỏa vượng"), ("kim", "kim vượng")))
 _them("tc_thuy_vuong", "tinh_cach", "", "ta", 574, "Thủy vượng là người túc trí đa mưu.",
       chia_nhom=True)(_cau_theo_hanh(("thủy", "thủy vượng")))
 
@@ -2049,7 +2058,7 @@ CAC_MUC = ("hon_nhan", "cha_me", "to_nghiep", "anh_em", "con_cai", "tai_van", "q
 
 def xet_muc(state: dict, muc: str, boi_canh: BoiCanh | None = None) -> list[dict]:
     """Các câu sách của một mục mà lá này có đúng điều kiện."""
-    from .so_doi_song_ty_le import TY_LE     # số đo trên nhiều lá; import muộn để script đo dùng được sổ
+    from .so_doi_song_ty_le import TY_LE, TY_LE_VE     # số đo trên nhiều lá; import muộn để script đo dùng được sổ
     b = boi_canh or BoiCanh(state)
     ra = []
     for l in SO:
@@ -2058,7 +2067,7 @@ def xet_muc(state: dict, muc: str, boi_canh: BoiCanh | None = None) -> list[dict
         vi_sao = l.xet(b)
         if not vi_sao:
             continue
-        ty_le = TY_LE.get(l.ma, {}).get(b.gioi)
+        ty_le = TY_LE_VE.get(l.ma, {}).get(b.gioi, {}).get(l.ve(b)) if l.ve else TY_LE.get(l.ma, {}).get(b.gioi)
         ra.append({"ma": l.ma, "loai": l.loai, "cau": l.cau, "trang": l.trang, "vi_sao": vi_sao,
                    "ty_le": ty_le, "chia_nhom": l.chia_nhom,
                    "rong": bool(not l.chia_nhom and ty_le is not None and ty_le > MOC_CAU_RONG),

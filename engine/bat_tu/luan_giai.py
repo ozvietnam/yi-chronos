@@ -32,6 +32,7 @@ from .luan_theo_sach import (
 def _tinh_cach_theo_sach(state: dict) -> dict:
     """Câu của chương 22 «Tính cách» (tr. 573–582) có điều kiện khớp với lá, kèm lời tác giả dặn ở cuối chương."""
     from . import so_doi_song as SD
+    from .di_biet_sach import LOI_DAN_TINH_TINH as KHAC
     goi = SD.goi_muc(state, "tinh_cach", None, "chương 22 «Tính cách»")
     return {
         **goi,
@@ -40,7 +41,8 @@ def _tinh_cach_theo_sach(state: dict) -> dict:
         "chua_chep": (
             "Sổ mới chép những câu máy xét được bằng phép tính. Chưa chép: bảng cá tính theo mức vượng, nhược của "
             "hành nhật chủ (tr. 578–581), vì sách không cho mốc của từng mức; mười câu lấy tên dụng thần làm điều kiện (tr. 581), vì dụng thần máy chọn mới trùng 17 trên 40 "
-            "lá sách tự luận; và các câu chê nặng lời về hạnh kiểm."),
+            "lá sách tự luận; và các câu chê nặng lời về hạnh kiểm. "
+            f"{KHAC[0]} cũng dặn: đem tám chữ của người thật so với bảng tính tình theo ngũ hành thì «{KHAC[1]}» (tr. {KHAC[2]})."),
     }
 
 

@@ -21,6 +21,7 @@ THU_TU_HANH = ("mộc", "hỏa", "thổ", "kim", "thủy")
 
 PARADIGM_GUARD = (
     "Tứ trụ ở đây dùng để soi lại mình, không dùng để đoán trước việc sẽ xảy ra. "
+    f"Chương mở đầu của sách nêu mục đích: «{S.LOI_MUC_DICH}» (tr. {S.TRANG_MUC_DICH}). "
     "Câu trong ngoặc «» là lời sách, kèm số trang; phần còn lại là phép tính theo cách sách dạy. "
     "Lá số không thay cho thầy thuốc hay lời khuyên chuyên môn."
 )
@@ -443,21 +444,13 @@ def luan_dai_van_current(state: dict, current_age: int | None = None) -> dict:
         return (f"{ten} {chu} hành {hanh}, với nhật chủ là {TEN_NHOM.get(nhom, '')}: {vai}; "
                 f"với trường hợp của lá, {so}.")
 
-    from .luu_nien import LUC_HAI, LUC_HOP, LUC_XUNG, TAM_HINH_GROUPS
+    from .luu_nien import _branch_interaction, tam_hop_voi_la
     pillars = state["tu_tru"]["pillars"]
     dv_chi = current.get("branch")
-    interactions = []
-    for t in CAC_TRU:
-        chi = pillars[t]["branch"]
-        cap = frozenset([dv_chi, chi])
-        if cap in LUC_HOP:
-            interactions.append(f"Chi {dv_chi} lục hợp với chi {TEN_TRU[t]} {chi}.")
-        if cap in LUC_XUNG:
-            interactions.append(f"Chi {dv_chi} lục xung với chi {TEN_TRU[t]} {chi}.")
-        if cap in LUC_HAI:
-            interactions.append(f"Chi {dv_chi} lục hại với chi {TEN_TRU[t]} {chi}.")
-        if dv_chi != chi and any(dv_chi in g and chi in g for g in TAM_HINH_GROUPS):
-            interactions.append(f"Chi {dv_chi} tương hình với chi {TEN_TRU[t]} {chi}.")
+    # Cùng một hàm với mục lưu niên, để hai mục không nói khác nhau về cùng một cặp chi.
+    interactions = [f"Chi vận với chi {TEN_TRU[t]}: {x['narrative']}"
+                    for t in CAC_TRU for x in _branch_interaction(dv_chi, pillars[t]["branch"])]
+    interactions += [x["narrative"] for x in tam_hop_voi_la(dv_chi, pillars, "Chi vận")]
     parts = [
         (f"Tuổi **{current_age}** đang ở đại vận **{current.get('stem')} {current.get('branch')}** "
          f"({current.get('start_age')}–{current.get('end_age')} tuổi). Sách: «{S.LOI_DAI_VAN}» "
@@ -468,7 +461,7 @@ def luan_dai_van_current(state: dict, current_age: int | None = None) -> dict:
     if dt.get("van_loi_sach"):
         parts.append(f"Câu sách về vận của trường hợp này: «{dt['van_loi_sach']}» ({_trang(dt.get('van_trang'))}).")
     parts.append("Với bốn trụ gốc: " + (" ".join(interactions) if interactions
-                                        else "chi của đại vận không hợp, xung, hình, hại với chi nào trong lá."))
+                                        else "chi của đại vận không hợp, xung, hình, hại với chi nào trong lá, cũng không lập tam hợp hay bán hợp."))
     return {
         "current_cycle": current, "stem_element": stem_el, "branch_element": branch_el,
         "matches_dung_than": dung in (stem_el, branch_el), "matches_hy_than": hy in (stem_el, branch_el),

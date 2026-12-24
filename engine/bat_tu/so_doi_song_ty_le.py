@@ -253,3 +253,12 @@ TY_LE: dict[str, dict[str, float]] = {
     'mt_thien_tai_thang': {'nam': 0.8, 'nữ': 0.8},
     'mt_thien_tai_gio': {'nam': 0.3, 'nữ': 0.3},
 }
+
+# Câu nhiều vế: tỉ lệ lá thuộc từng vế (trang ghi số này, không ghi số gộp của cả câu).
+TY_LE_VE: dict[str, dict[str, dict[str, float]]] = {
+    'hn_nam_chi_ngay': {'nam': {'dần thân tị hợi': 33.1, 'thìn tuất sửu mùi': 33.5, 'tí ngọ mão dậu': 33.4}},
+    'hn_nu_mot_quan': {'nữ': {'một thần': 37.4, 'cả hai': 5.5}},
+    'tc_kim_nhieu_moc_thinh': {'nam': {'kim': 20.7, 'mộc': 20.3}, 'nữ': {'kim': 20.7, 'mộc': 20.3}},
+    'tc_tho_moc_vuong': {'nam': {'thổ': 23.4, 'mộc': 20.3}, 'nữ': {'thổ': 23.4, 'mộc': 20.3}},
+    'tc_hoa_kim_vuong': {'nam': {'kim': 20.7, 'hỏa': 17.5}, 'nữ': {'kim': 20.7, 'hỏa': 17.5}},
+}

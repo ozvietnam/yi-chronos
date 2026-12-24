@@ -2700,7 +2700,7 @@
     "description": "Tra từ chi năm. Sách ghi: «Phàm người hàm trì thì khéo tay, phong lưu, đẹp, tính nóng nhưng giỏi nhiều nghề». «Vì vậy không nên nói hàm trì là điềm xấu của nam nữ.» (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 324–325)"
    }
   ],
-  "than_sat_loi_dan": "Sách dặn (tr. 294): thần sát «là tiêu chí thể hiện một mặt sự việc nào đó trong thông tin của con người… nhưng nó không phải là cái quyết định vận mệnh hay thay cho vận mệnh». Về hung sát (tr. 312): «Hung sát không phải toàn là xấu».",
+  "than_sat_loi_dan": "Sách dặn (tr. 294): thần sát «là tiêu chí thể hiện một mặt sự việc nào đó trong thông tin của con người… nhưng nó không phải là cái quyết định vận mệnh hay thay cho vận mệnh». Về hung sát (tr. 312): «Hung sát không phải toàn là xấu». Có nhà không dùng thần sát: «Trích Thiên Tủy», lời bình của Nhậm Thiết Tiều (tr. 9) chê «hết thảy thần sát đem ra dùng một cách rất hoang đường», và bác cả nạp âm (tr. 55).",
   "than_sat_theo_sao": [
    {
     "ma": "thien_at",
@@ -3023,6 +3023,76 @@
     }
    ]
   },
+  "dong_dang_sach": [
+   {
+    "y": "Đại vận xem trọn mười năm, không cắt can năm năm, chi năm năm",
+    "cac_cau": [
+     {
+      "sach": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»",
+      "cau": "Thiên can, địa chi của đại vận tác dụng trong mười năm",
+      "trang": 284
+     },
+     {
+      "sach": "«Trích Thiên Tủy», lời bình của Nhậm Thiết Tiều",
+      "cau": "xem một vận gồm 10 năm không được ngăn ra trên dưới",
+      "trang": 197
+     }
+    ],
+    "noi_khac": {
+     "sach": "«Dự báo theo Tử Bình»",
+     "cau": "thiên can địa chi đại vận mỗi chữ quản 5 năm",
+     "trang": 236
+    }
+   },
+   {
+    "y": "Tài là vợ, trong lá của nam",
+    "cac_cau": [
+     {
+      "sach": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»",
+      "cau": "Tài tinh đóng ở ngày là vợ đảm đang",
+      "trang": 463
+     },
+     {
+      "sach": "«Trích Thiên Tủy», lời bình của Nhậm Thiết Tiều",
+      "cau": "Ta khắc là thê thiếp, là Thiên chính Tài tinh vậy.",
+      "trang": 112
+     }
+    ],
+    "noi_khac": null
+   },
+   {
+    "y": "Tỉ kiên, kiếp tài là anh em",
+    "cac_cau": [
+     {
+      "sach": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»",
+      "cau": "có người lấy ngang vai, kiếp tài, kình dương là anh em",
+      "trang": 454
+     },
+     {
+      "sach": "«Trích Thiên Tủy», lời bình của Nhậm Thiết Tiều",
+      "cau": "đồng ta là anh em, là Tỉ kiên Kiếp Tài vậy",
+      "trang": 112
+     }
+    ],
+    "noi_khac": null
+   },
+   {
+    "y": "Chính ấn là mẹ",
+    "cac_cau": [
+     {
+      "sach": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»",
+      "cau": "Thiên tài là cha, chính ấn là mẹ",
+      "trang": 433
+     },
+     {
+      "sach": "«Trích Thiên Tủy», phần nguyên chú",
+      "cau": "lấy Ấn là mẹ",
+      "trang": 116
+     }
+    ],
+    "noi_khac": null
+   }
+  ],
   "di_biet_sach": [
    {
     "ma": "thien_at_can_canh",
@@ -3043,7 +3113,82 @@
      "trang": 95,
      "ket_qua": "Quý nhân của Canh ở Sửu, Mùi: lá không có chi nào trong hai chi ấy. Sách này chỉ tra theo can ngày, nên với lá này (Canh ở can năm) sách không xét can Canh."
     },
-    "ghi_chu": "Trang này tính theo sách làm chuẩn; máy không phân xử bên nào đúng."
+    "ghi_chu": null
+   },
+   {
+    "ma": "truong_sinh_can_am",
+    "tieu_de": "Vòng trường sinh của can âm (can ngày của lá là Kỷ)",
+    "loi_tac_gia": {
+     "cau": "Vì trong một số sách phủ định năm can âm không tính theo chiều nghịch của mười hai cung, đó là điều không đúng.",
+     "trang": 73
+    },
+    "sach_chuan": {
+     "sach": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»",
+     "cau": "năm can dương tính theo chiều thuận, năm can âm tính theo chiều nghịch của 12 cung.",
+     "trang": 73,
+     "ket_qua": "Kỷ đi ngược, khởi ở Dậu: trụ năm Ngọ là lâm quan, trụ tháng Mão là bệnh, trụ ngày Mão là bệnh, trụ giờ Thìn là suy."
+    },
+    "sach_khac": {
+     "sach": "«Trích Thiên Tủy», lời bình của Nhậm Thiết Tiều",
+     "cau": "dương sinh âm tử, âm sinh dương tử lấy đó mà luận mệnh, rất có thể sai lầm lớn vậy.",
+     "trang": 32,
+     "ket_qua": "Kỷ cùng vòng với Mậu, đi thuận, khởi ở Dần: trụ năm Ngọ là đế vượng, trụ tháng Mão là mộc dục, trụ ngày Mão là mộc dục, trụ giờ Thìn là quan đới."
+    },
+    "ghi_chu": "«Tự xem vận mệnh theo Tứ trụ» (tr. 25 của tệp) đi ngược như sách làm chuẩn. Sách kia không ghi rõ thổ khởi trường sinh ở chi nào; máy cho Kỷ đi cùng vòng với Mậu."
+   },
+   {
+    "ma": "hinh_hai",
+    "tieu_de": "Hình và hại giữa các chi (lá có hại)",
+    "loi_tac_gia": null,
+    "sach_chuan": {
+     "sach": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»",
+     "cau": "Tí mùi tương hại, sửu ngọ tương hại, dần tị tương hại, mão thìn tương hại, thân hợi tương hại, dậu tuất tương hại.",
+     "trang": 257,
+     "ket_qua": "Trong lá có hại: Mão (trụ tháng) và Thìn (trụ giờ), Mão (trụ ngày) và Thìn (trụ giờ)."
+    },
+    "sach_khac": {
+     "sach": "«Trích Thiên Tủy», lời bình của Nhậm Thiết Tiều",
+     "cau": "tương hình, tương hại vốn đã không lấy chi đủ làm bằng chứng",
+     "trang": 26,
+     "ket_qua": "Không tính các cặp ấy."
+    },
+    "ghi_chu": "Câu nào trên trang có điều kiện là hình hay hại thì theo «Trích Thiên Tủy» sẽ không có."
+   },
+   {
+    "ma": "sao_cha",
+    "tieu_de": "Sao nào là cha",
+    "loi_tac_gia": null,
+    "sach_chuan": {
+     "sach": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»",
+     "cau": "Thiên tài là cha, chính ấn là mẹ, trong dự đoán ứng nghiệm rất chuẩn.",
+     "trang": 433,
+     "ket_qua": "Cha là thiên tài: Quý tàng trong chi giờ Thìn (thiên tài)."
+    },
+    "sach_khac": {
+     "sach": "«Trích Thiên Tủy», lời bình của Nhậm Thiết Tiều",
+     "cau": "Sinh ta là cha mẹ, là thiên chính Ấn vậy",
+     "trang": 112,
+     "ket_qua": "Cha và mẹ đều xem ở ấn, và ở trụ năm, trụ tháng (tr. 117): Đinh tàng trong chi năm Ngọ (thiên ấn)."
+    },
+    "ghi_chu": "Cùng trong sách ấy, phần nguyên chú lại đi với sách làm chuẩn: «Trích Thiên Tủy», phần nguyên chú (tr. 116): «Phép Tử Bình, lấy Tài là cha, lấy Ấn là mẹ»."
+   },
+   {
+    "ma": "sao_chong_la_nu",
+    "tieu_de": "Sao nào là chồng, trong lá của nữ",
+    "loi_tac_gia": null,
+    "sach_chuan": {
+     "sach": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»",
+     "cau": "Chính quan hoặc thất sát là chồng, chi ngày là sao chồng.",
+     "trang": 464,
+     "ket_qua": "Chồng là quan sát: Ất tàng trong chi tháng Mão (thất sát); Ất tàng trong chi ngày Mão (thất sát); Ất tàng trong chi giờ Thìn (thất sát)."
+    },
+    "sach_khac": {
+     "sach": "«Trích Thiên Tủy», lời bình của Nhậm Thiết Tiều",
+     "cau": "Phàm Phu tinh nữ mệnh, tức là dụng thần",
+     "trang": 132,
+     "ket_qua": "Chồng xem ở dụng thần; dụng thần trang này đang lấy cho lá là hành mộc."
+    },
+    "ghi_chu": "Phần nguyên chú của sách ấy cũng dặn: «Trích Thiên Tủy», phần nguyên chú (tr. 131): «Không cần phải chuyên lấy Quan tinh mà luận chồng»."
    }
   ],
   "dai_van": {
@@ -3988,7 +4133,7 @@
  "luan_giai": {
   "method_id": "bat_tu_luan_giai_v1",
   "source_ref": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ» (NXB Văn hoá Thông tin, Nguyễn Văn Mậu dịch): ngũ hành tr. 24–27, mười thần tr. 83–95, vượng suy tr. 331–355, cách cục tr. 356–376, dụng thần tr. 376–398.",
-  "paradigm_guard": "Tứ trụ ở đây dùng để soi lại mình, không dùng để đoán trước việc sẽ xảy ra. Câu trong ngoặc «» là lời sách, kèm số trang; phần còn lại là phép tính theo cách sách dạy. Lá số không thay cho thầy thuốc hay lời khuyên chuyên môn.",
+  "paradigm_guard": "Tứ trụ ở đây dùng để soi lại mình, không dùng để đoán trước việc sẽ xảy ra. Chương mở đầu của sách nêu mục đích: «Biết mệnh là để hiểu rõ và cải thiện hoàn cảnh của mình trong sự biến đổi của vũ trụ, để tìm được sự yên ổn trong thế giới biến đổi này.» (tr. 17). Câu trong ngoặc «» là lời sách, kèm số trang; phần còn lại là phép tính theo cách sách dạy. Lá số không thay cho thầy thuốc hay lời khuyên chuyên môn.",
   "overview": "Tứ trụ: **Canh Ngọ / Kỷ Mão / Kỷ Mão / Mậu Thìn** (năm / tháng / ngày / giờ). Can ngày **Kỷ**, hành thổ, là nhật chủ, tức chính người có lá số. Sách viết: «Thổ chủ về tín, tính tình đôn hậu.» (tr. 25). Bài này đọc cấu trúc của lá theo sách của Thiệu Vĩ Hoa: vượng hay nhược, thuộc cách nào, lấy hành nào làm dụng thần, mười thần nào lộ ra, đang ở đại vận nào.",
   "cuong_do_nhat_chu": {
    "tag": "strong",
@@ -4143,7 +4288,7 @@
     }
    ],
    "so_sao": 10,
-   "narrative": "Lá có **10 sao** trong số các thần sát sách dạy cách tra (tr. 294–326). Kể trước: Thiên Ất Quý Nhân, Thái Cực Quý Nhân, Phúc Tinh Quý Nhân, Quốc Ấn, Từ Quán; còn 5 sao nữa ở bảng Thần sát phía trên. Sách dặn (tr. 294): thần sát «là tiêu chí thể hiện một mặt sự việc nào đó trong thông tin của con người… nhưng nó không phải là cái quyết định vận mệnh hay thay cho vận mệnh». Về hung sát (tr. 312): «Hung sát không phải toàn là xấu»."
+   "narrative": "Lá có **10 sao** trong số các thần sát sách dạy cách tra (tr. 294–326). Kể trước: Thiên Ất Quý Nhân, Thái Cực Quý Nhân, Phúc Tinh Quý Nhân, Quốc Ấn, Từ Quán; còn 5 sao nữa ở bảng Thần sát phía trên. Sách dặn (tr. 294): thần sát «là tiêu chí thể hiện một mặt sự việc nào đó trong thông tin của con người… nhưng nó không phải là cái quyết định vận mệnh hay thay cho vận mệnh». Về hung sát (tr. 312): «Hung sát không phải toàn là xấu». Có nhà không dùng thần sát: «Trích Thiên Tủy», lời bình của Nhậm Thiết Tiều (tr. 9) chê «hết thảy thần sát đem ra dùng một cách rất hoang đường», và bác cả nạp âm (tr. 55)."
   },
   "dai_van_current": {
    "current_cycle": null,
@@ -4246,7 +4391,7 @@
      "cau": "Thổ vượng là người có chữ tín, mộc vượng thì nhân từ.",
      "trang": 574,
      "vi_sao": "Theo phép chấm điểm (tr. 331–355), thổ là hành nhiều độ nhất của lá (84 độ; kế đó là mộc, 83 độ). Tức vế «thổ vượng» của câu.",
-     "ty_le": 43.7,
+     "ty_le": 23.4,
      "chia_nhom": true,
      "rong": false,
      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 574",
@@ -4342,7 +4487,7 @@
     "cau": "Những điều trên đây chỉ mới nói được một cách đại thể, khái quát về cá tính. Trong thực tiễn cần phải kết hợp với kinh nghiệm mới có thể nói được chính xác, tức là khi vận dụng phải linh hoạt không câu nệ.",
     "trang": 582
    },
-   "chua_chep": "Sổ mới chép những câu máy xét được bằng phép tính. Chưa chép: bảng cá tính theo mức vượng, nhược của hành nhật chủ (tr. 578–581), vì sách không cho mốc của từng mức; mười câu lấy tên dụng thần làm điều kiện (tr. 581), vì dụng thần máy chọn mới trùng 17 trên 40 lá sách tự luận; và các câu chê nặng lời về hạnh kiểm."
+   "chua_chep": "Sổ mới chép những câu máy xét được bằng phép tính. Chưa chép: bảng cá tính theo mức vượng, nhược của hành nhật chủ (tr. 578–581), vì sách không cho mốc của từng mức; mười câu lấy tên dụng thần làm điều kiện (tr. 581), vì dụng thần máy chọn mới trùng 17 trên 40 lá sách tự luận; và các câu chê nặng lời về hạnh kiểm. «Dự báo theo Tử Bình» cũng dặn: đem tám chữ của người thật so với bảng tính tình theo ngũ hành thì «thường không ăn khớp với tính tình tướng mạo ở đây miêu tả» (tr. 214)."
   },
   "muoi_than_tru": {
    "cach_doc_thu_hai": {

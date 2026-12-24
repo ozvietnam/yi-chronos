@@ -26,6 +26,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from .so_doi_song_loi import LOI_VAN_DUNG_KY, TRANG_VAN_DUNG_KY
+from .so_luan import LOI_BAN_HOP, TRANG_BAN_HOP
 from .constants import (
     BRANCH_ELEMENT,
     EARTHLY_BRANCHES,
@@ -168,14 +169,15 @@ LUC_HAI: set[frozenset] = {
     frozenset(["Dậu", "Tuất"]),
 }
 
-# Tam Hình (三刑) — Dần-Tỵ-Thân (vô lễ), Sửu-Tuất-Mùi (thị thế), Tý-Mão (vô lễ)
+# Tam Hình (三刑): Dần-Tỵ-Thân (vong ơn), Sửu-Tuất-Mùi (đặc quyền, đặc thế), Tý-Mão (vô lễ); Thiệu Vĩ Hoa tr. 258
 TAM_HINH_GROUPS: list[frozenset] = [
-    frozenset(["Dần", "Tỵ", "Thân"]),    # Vô lễ
+    frozenset(["Dần", "Tỵ", "Thân"]),    # vong ơn
     frozenset(["Sửu", "Tuất", "Mùi"]),   # Thị thế (cậy quyền)
 ]
 TUONG_HINH: set[frozenset] = {
     frozenset(["Tý", "Mão"]),  # Vô lễ
 }
+_TU_CHINH = {"Tý", "Ngọ", "Mão", "Dậu"}
 TU_HINH: set[str] = {"Thìn", "Ngọ", "Dậu", "Hợi"}  # tự hình (chi tự hình)
 
 # Ngũ Hổ Độn (五虎遁) — Năm Can → Can tháng Dần đầu năm
@@ -287,6 +289,30 @@ def _branch_interaction(b1: str, b2: str) -> list[dict]:
     return out
 
 
+def tam_hop_voi_la(chi: str, pillars: dict, ten: str) -> list[dict]:
+    """Chi của năm hay của vận có lập tam hợp, bán hợp với chi của lá không.
+
+    Bán hợp phải có chi giữa của cục (Tý, Ngọ, Mão, Dậu): tr. 67 ghi hai chi đầu và cuối «không phải là bán hợp vượng
+    (hợi bán hợp với mùi thì hầu như là không hợp)»; tr. 255 cũng chỉ kê hai loại sinh địa và mộ địa có chi giữa."""
+    trong_la = {p["branch"] for p in pillars.values()}
+    ra = []
+    for hanh, bo in TAM_HOP.items():
+        if chi not in bo:
+            continue
+        thu_tu = [c for c in EARTHLY_BRANCHES if c in bo]
+        gap = [c for c in thu_tu if c in trong_la and c != chi]
+        if len(gap) == 2:
+            loai, chu = "tam hợp", f"đủ bộ tam hợp {hanh} cục ({', '.join(thu_tu)})"
+        elif len(gap) == 1 and {chi, gap[0]} & _TU_CHINH:
+            loai, chu = "bán hợp", f"thành bán hợp {hanh} cục (thiếu {next(c for c in thu_tu if c not in (chi, gap[0]))})"
+        else:
+            continue
+        ra.append({"type": loai, "element": hanh, "branches": sorted([chi, *gap]),
+                   "narrative": f"{ten} {chi} cùng chi {' và '.join(gap)} của lá {chu}. Sách xem cục ấy tốt hay xấu theo "
+                                f"hành của nó: «{LOI_BAN_HOP}» (tr. {TRANG_BAN_HOP})."})
+    return ra
+
+
 def _luu_nien_vs_chart(luu_nien: dict, pillars: dict, day_master: str) -> dict:
     """Phân tích tương tác Lưu Niên với 4 trụ gốc."""
     ln_branch = luu_nien["branch"]
@@ -304,27 +330,7 @@ def _luu_nien_vs_chart(luu_nien: dict, pillars: dict, day_master: str) -> dict:
             "chi_interactions": chi_inter,
             "stem_interaction": stem_inter,
         }
-    # Tam Hợp / Tam Hội detection across 4 pillars + Lưu Niên
-    natal_branches = {p["branch"] for p in pillars.values()}
-    all_branches = natal_branches | {ln_branch}
-    tam_hop = []
-    for el, group in TAM_HOP.items():
-        if group.issubset(all_branches) and ln_branch in group:
-            tam_hop.append({
-                "element": el,
-                "branches": sorted(group),
-                "narrative": f"Năm nay + lá số tạo TAM HỢP cục {el.title()} ({'+'.join(sorted(group))}) → khí {el.title()} cực vượng.",
-            })
-        elif ln_branch in group:
-            present = group & all_branches
-            if len(present) == 2:
-                missing = next(iter(group - present))
-                tam_hop.append({
-                    "element": el,
-                    "branches": sorted(present),
-                    "type": "bán hợp",
-                    "narrative": f"Năm nay tạo BÁN HỢP cục {el.title()} ({'+'.join(sorted(present))}), khí {el.title()} tăng. Chi {missing} sẽ kích hoạt cục đầy đủ nếu xuất hiện ở Lưu Nguyệt.",
-                })
+    tam_hop = tam_hop_voi_la(ln_branch, pillars, "Chi năm")
     return {
         "vs_pillars": interactions,
         "tam_hop_detected": tam_hop,

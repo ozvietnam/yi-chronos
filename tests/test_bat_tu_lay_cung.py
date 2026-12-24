@@ -5,6 +5,7 @@ Test chép phép của SÁCH và các ví dụ sách làm sẵn, không so máy 
 from __future__ import annotations
 
 import random
+import re
 from collections import Counter
 from datetime import datetime
 
@@ -135,9 +136,10 @@ def test_di_biet_thien_at_can_canh_chi_hien_cho_la_co_can_canh():
         st = cast_bat_tu(birth_datetime_local=dt.isoformat(timespec="minutes"), gender="nam")
         p = st["tu_tru"]["pillars"]
         dinh = "Canh" in (p["year"]["stem"], p["day"]["stem"])
-        assert bool(st["di_biet_sach"]) == dinh
+        ds = [d for d in st["di_biet_sach"] if d["ma"] == "thien_at_can_canh"]
+        assert bool(ds) == dinh
         co, khong = co + dinh, khong + (not dinh)
-        for d in st["di_biet_sach"]:
+        for d in ds:
             assert d["sach_chuan"]["trang"] == 294 and d["sach_khac"]["trang"] == 95 and d["loi_tac_gia"]["trang"] == 294
             for t in ("year", "month", "day", "hour"):
                 chi = p[t]["branch"]
@@ -145,6 +147,83 @@ def test_di_biet_thien_at_can_canh_chi_hien_cho_la_co_can_canh():
                 assert (f"{chi}" in d["sach_khac"]["ket_qua"].split(":")[1].split(".")[0]) == (chi in ("Sửu", "Mùi")), (t, chi)
             assert ("chỉ tra theo can ngày" in d["sach_khac"]["ket_qua"]) == (p["day"]["stem"] != "Canh")
     assert 50 <= co <= 110 and khong > 250, (co, khong)
+
+
+# ─── Lời «Trích Thiên Tủy» nói khác sách làm chuẩn, xét trên từng lá ───
+
+def _nhieu_la(n: int, hat: int):
+    rd = random.Random(hat)
+    for _ in range(n):
+        dt = datetime(rd.randint(1930, 2025), rd.randint(1, 12), rd.randint(1, 28), rd.randint(0, 23), rd.randint(0, 59))
+        gioi = rd.choice(("nam", "nữ"))
+        yield gioi, cast_bat_tu(birth_datetime_local=dt.isoformat(timespec="minutes"), gender=gioi)
+
+
+def test_vong_truong_sinh_can_am_theo_hai_sach():
+    """Thiệu Vĩ Hoa (tr. 34, 73): can âm đi ngược, khởi ở Ngọ (Ất), Dậu (Đinh, Kỷ), Tý (Tân), Mão (Quý). «Trích Thiên Tủy»
+    (tr. 31–32): can âm cùng vòng với can dương cùng hành, mộc sinh ở Hợi, đi thuận. Lá có can ngày dương thì hai sách như nhau."""
+    vong = ["trường sinh", "mộc dục", "quan đái", "lâm quan", "đế vượng", "suy", "bệnh", "tử", "mộ", "tuyệt", "thai", "dưỡng"]
+    chi12 = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
+    khoi = {"Ất": ("Ngọ", "Hợi"), "Đinh": ("Dậu", "Dần"), "Kỷ": ("Dậu", "Dần"), "Tân": ("Tý", "Tỵ"), "Quý": ("Mão", "Thân")}
+    dem = 0
+    for _, st in _nhieu_la(200, 41):
+        p = st["tu_tru"]["pillars"]
+        muc = [d for d in st["di_biet_sach"] if d["ma"] == "truong_sinh_can_am"]
+        nc = p["day"]["stem"]
+        assert bool(muc) == (nc in khoi)
+        if not muc:
+            continue
+        dem += 1
+        for k, dau, chieu in (("sach_chuan", khoi[nc][0], -1), ("sach_khac", khoi[nc][1], 1)):
+            chu = muc[0][k]["ket_qua"].lower().replace("quan đới", "quan đái")   # hai cách phiên một chữ
+            assert f"khởi ở {dau.lower()}" in chu
+            for t, ten in (("year", "năm"), ("month", "tháng"), ("day", "ngày"), ("hour", "giờ")):
+                chi = p[t]["branch"]
+                buoc = (chieu * (chi12.index(chi) - chi12.index(dau))) % 12
+                assert re.search(rf"trụ {ten} {chi.lower()} là {vong[buoc]}[,.]", chu), (nc, k, ten, chi, chu)
+    assert 70 <= dem <= 130
+
+
+def test_hinh_hai_chi_hien_khi_la_co_cap_ay():
+    """Bảng hình tr. 258–259, bảng hại tr. 257, chép tay thành cặp; «Trích Thiên Tủy» tr. 26 bỏ cả hai."""
+    hinh = {frozenset(c) for c in (("Dần", "Tỵ"), ("Tỵ", "Thân"), ("Thân", "Dần"), ("Sửu", "Tuất"), ("Tuất", "Mùi"),
+                                   ("Mùi", "Sửu"), ("Tý", "Mão"), ("Thìn",), ("Ngọ",), ("Dậu",), ("Hợi",))}
+    hai = {frozenset(c) for c in (("Tý", "Mùi"), ("Sửu", "Ngọ"), ("Dần", "Tỵ"), ("Mão", "Thìn"), ("Thân", "Hợi"), ("Dậu", "Tuất"))}
+    co = 0
+    for _, st in _nhieu_la(200, 43):
+        chi = [st["tu_tru"]["pillars"][t]["branch"] for t in ("year", "month", "day", "hour")]
+        cap = [frozenset((chi[i], chi[j])) for i in range(4) for j in range(i + 1, 4)]
+        n_hinh, n_hai = sum(c in hinh for c in cap), sum(c in hai for c in cap)
+        muc = [d for d in st["di_biet_sach"] if d["ma"] == "hinh_hai"]
+        assert bool(muc) == bool(n_hinh or n_hai), chi
+        if muc:
+            co += 1
+            assert muc[0]["sach_chuan"]["ket_qua"].count(" và ") == n_hinh + n_hai, (chi, muc[0]["sach_chuan"]["ket_qua"])
+    assert 60 <= co <= 170, co
+
+
+def test_sao_nguoi_than_hai_sach_theo_gioi():
+    """Nam: con là quan sát (Thiệu Vĩ Hoa tr. 501) hay thực thương (Nhậm Thiết Tiều tr. 114). Nữ: chồng là quan sát (tr. 464)
+    hay dụng thần (tr. 132). Cha: thiên tài (tr. 433) hay ấn (tr. 112). Kết quả phải đổi theo lá."""
+    khac_nhau = set()
+    for gioi, st in _nhieu_la(120, 47):
+        muc = {d["ma"]: d for d in st["di_biet_sach"]}
+        assert "sao_cha" in muc
+        assert ("sao_con_la_nam" in muc) == (gioi == "nam") and ("sao_chong_la_nu" in muc) == (gioi == "nữ")
+        khac_nhau.add(muc["sao_cha"]["sach_khac"]["ket_qua"])
+        assert not re.search(r"thực thần|thương quan|quan sát|chính quan|thất sát|tài", muc["sao_cha"]["sach_khac"]["ket_qua"])
+        if gioi == "nam":
+            a, b = (muc["sao_con_la_nam"][k]["ket_qua"] for k in ("sach_chuan", "sach_khac"))
+            assert not re.search(r"\((thực thần|thương quan)\)", a) and not re.search(r"\((chính quan|thất sát)\)", b)
+        else:
+            assert f"hành {st['dung_than']['dung_than_element']}" in muc["sao_chong_la_nu"]["sach_khac"]["ket_qua"]
+    assert len(khac_nhau) > 80
+
+
+def test_cho_cac_sach_cung_noi_co_it_nhat_hai_nguon():
+    from engine.bat_tu.di_biet_sach import DONG_DANG, moi_cau_trich
+    assert DONG_DANG and all(len({c[0] for c in cau}) >= 2 for _, cau, _ in DONG_DANG)
+    assert all(cau.strip() and isinstance(trang, int) and trang > 0 for _, cau, trang in moi_cau_trich())
 
 
 # ─── Nhãn bốn trụ: theo tr. 149, không chia tuổi ───────────────

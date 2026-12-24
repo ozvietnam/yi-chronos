@@ -715,8 +715,7 @@ function formatSolarDateTime(iso) {
 
       <!-- ── Vòng Trường Sinh ────────────────────────────────────── -->
       <h4 class="section-h">
-        <span class="wiki-link" @click="openConcept('Vòng Trường Sinh')">Vòng Trường Sinh</span>
-: can ngày ở giai đoạn nào tại mỗi chi
+        <span class="wiki-link" @click="openConcept('Vòng Trường Sinh')">Vòng Trường Sinh</span>: can ngày ở giai đoạn nào tại mỗi chi
       </h4>
       <div class="truongsinh-grid">
         <article v-for="(p, pos) in batTuData.truong_sinh.pillars" :key="pos"
@@ -804,18 +803,30 @@ function formatSolarDateTime(iso) {
         <small> ({{ batTuData.khong_vong.nguon }})</small>
       </p>
 
-      <!-- ── Chỗ các sách nói khác nhau, xét trên lá này ───────────────── -->
-      <div v-if="(batTuData.di_biet_sach || []).length" class="db-khoi">
-        <h5 class="lg-section-title">📚 Chỗ các sách nói khác nhau, xét trên lá này</h5>
-        <article v-for="d in batTuData.di_biet_sach" :key="d.ma" class="lc-cung">
-          <h6>{{ d.tieu_de }}</h6>
-          <p class="tn-narr">Sách làm chuẩn tự ghi: «{{ d.loi_tac_gia.cau }}» <small>(tr. {{ d.loi_tac_gia.trang }})</small></p>
+      <!-- ── Các sách gặp nhau ở đâu, nói khác nhau ở đâu, xét trên lá này ───── -->
+      <div v-if="(batTuData.di_biet_sach || []).length" class="db-khoi" data-test="cac-sach">
+        <h5 class="lg-section-title">📚 Các sách gặp nhau và nói khác nhau ở đâu</h5>
+        <p class="tn-narr">
+          Trang này tính theo một sách làm chuẩn. Dưới đây là chỗ các sách khác trong thư viện nói giống và nói khác,
+          kèm kết quả trên chính lá này nếu theo sách kia. Máy không phân xử bên nào đúng.
+        </p>
+        <details class="lc-cung">
+          <summary>Chỗ các sách cùng nói ({{ batTuData.dong_dang_sach.length }})</summary>
+          <p v-for="d in batTuData.dong_dang_sach" :key="d.y" class="tn-narr">
+            <b>{{ d.y }}.</b>
+            <span v-for="c in d.cac_cau" :key="c.sach" class="tn-loi-sach">{{ c.sach }}: «{{ c.cau }}» (tr. {{ c.trang }})</span>
+            <span v-if="d.noi_khac" class="tn-loi-sach">Nói khác: {{ d.noi_khac.sach }}: «{{ d.noi_khac.cau }}» (tr. {{ d.noi_khac.trang }})</span>
+          </p>
+        </details>
+        <details v-for="d in batTuData.di_biet_sach" :key="d.ma" class="lc-cung">
+          <summary>Nói khác: {{ d.tieu_de }}</summary>
+          <p v-if="d.loi_tac_gia" class="tn-narr">Sách làm chuẩn tự ghi: «{{ d.loi_tac_gia.cau }}» <small>(tr. {{ d.loi_tac_gia.trang }})</small></p>
           <p v-for="k in ['sach_chuan', 'sach_khac']" :key="k" class="tn-narr">
             <b>{{ d[k].sach }}</b>: «{{ d[k].cau }}» <small>(tr. {{ d[k].trang }})</small>
             <span class="tn-loi-sach">{{ d[k].ket_qua }}</span>
           </p>
-          <p class="ts-nguon">{{ d.ghi_chu }}</p>
-        </article>
+          <p v-if="d.ghi_chu" class="ts-nguon">{{ d.ghi_chu }}</p>
+        </details>
       </div>
 
       <!-- ── Đại Vận ──────────────────────────────────────────────── -->
@@ -1220,7 +1231,7 @@ function formatSolarDateTime(iso) {
             </div>
             <div v-if="!info.chi_interactions.length" class="ln-inter-row" data-polarity="trung">
               <small>Chi</small>
-              <span style="opacity:0.5">không hợp, xung, hình, hại</span>
+              <span style="opacity:0.5">không lục hợp, xung, hình, hại</span>
             </div>
           </article>
         </div>

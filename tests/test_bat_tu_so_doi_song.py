@@ -139,6 +139,21 @@ def test_moi_cau_co_ty_le_va_khong_cau_nao_vo_dung():
     assert set(TY_LE) == {l.ma for l in SO}, "bảng tỉ lệ còn mã cũ"
 
 
+def test_cau_nhieu_ve_ghi_ti_le_cua_ve_la_nay_thuoc(nhieu_la):
+    """Câu «chi ngày là tí ngọ mão dậu…, là dần thân tị hợi…, là thìn tuất sửu mùi…» từng ghi «khoảng 100% lá số ở cùng
+    nhóm với lá này»: số gộp của cả câu, trong khi mỗi nhóm chỉ là một phần ba số lá."""
+    from engine.bat_tu.so_doi_song_ty_le import TY_LE_VE
+    assert set(TY_LE_VE) == {l.ma for l in SO if l.ve}
+    for ma, theo_gioi in TY_LE_VE.items():
+        for g, o in theo_gioi.items():
+            assert len(o) >= 2 and abs(sum(o.values()) - TY_LE[ma][g]) < 0.3, (ma, g, o)
+    assert all(28 < v < 39 for v in TY_LE_VE["hn_nam_chi_ngay"]["nam"].values())
+    for _dt, _g, _st, muc in nhieu_la:
+        for goi in muc.values():
+            for c in goi.get("loi_sach", []) if isinstance(goi, dict) else []:
+                assert c["ty_le"] is not None and c["ty_le"] < 50, (c["ma"], c["ty_le"])
+
+
 def test_do_lai_ty_le_tren_mau_khac():
     spec = importlib.util.spec_from_file_location("do_ty_le", GOC / "scripts" / "do_ty_le_so_doi_song.py")
     mod = importlib.util.module_from_spec(spec)
