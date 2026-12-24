@@ -4,6 +4,12 @@
 
 **Cập nhật lần cuối:** 2026-12-23 bởi Claude (Fable 5.2)
 
+## Phiên 2026-12-24 (rạng sáng): soát bài 99 xu với lá số — ADR-0036
+- **Đọc trọn một bài 99 xu thật trên trang:** đặt sao nhầm cung, sai hợp xung, lộ chữ nội bộ. Nhánh `fix/bai-doc-sau-soat-sao` vá, **chờ CEO gộp**.
+- **Đã làm:** `engine/tu_vi/soat_bai.py` so từng câu với lá; phần bốn trụ do mã viết; câu sách in kèm phải đúng nhánh của lá.
+- **Sau khi lên máy chủ:** viết và đọc lại một bài thật trên trang. Kho không đổi; chép tay `data/tu_vi/dong_dang.json` (sửa hai chữ in hỏng).
+- **Thêm điều gì cho máy viết:** mã biết chắc điều ấy thì thêm luật vào `soat_bai.py` kèm một câu sai và một câu đúng trong test.
+
 ## Phiên 2026-12-23 (đêm, sau cùng): dựng lại "Tìm lại giờ sinh" — ADR-0033
 - **CEO:** "nghiên cứu làm kỹ cho anh tính năng tìm lại giờ sinh trong hệ thống em nhé."
 - **Thấy gì ở bản cũ:** các bảng không có nguồn sách; phải có máy viết mới chạy (theo mã thì máy chủ hiện không chạy được, chưa đo trên máy chủ
@@ -19,7 +25,7 @@
 - **CEO:** "/goal làm hết kế hoạch đã định.", rồi "Gộp cả ba". PR #110, #111, #113 đã gộp; bản `4606ca55` lên máy chủ 23/12 lúc 23:14, thử ba lá đúng.
 - **Đợt 5 ở nhánh `feat/tu-vi-dot-5-nguyen-ly-don-ma`:** lời vì sao (`data/tu_vi/goc_khi.json`), gói `engine/tu_vi/phu_the/`, trang lá số ở
   `client/webapp/src/components/laso/`, bài 99 xu lưu riêng theo bảng Tứ Hóa (`analyzer._loai_theo_phai`).
-- **Còn nợ:** đọc một bài 99 xu theo bảng Tứ Hóa khác mặc định do máy viết thật; đêm 23/12 MiniMax hết lượt nên chưa thử được.
+- **Đã trả nợ 24/12:** đọc một bài 99 xu theo bảng Tứ Hóa khác mặc định do máy viết thật; ra nhiều lỗi, xem ADR-0036.
 - **Sửa sau khi đọc lá thật:** câu mở đầu "Nếu Vũ Khúc Hóa Kỵ…" từng hiện cho lá Vũ Khúc không hóa Kỵ (`khop_la.neu_hoa`).
 - **Thêm cổng `/api/tu-vi`:** phải có màn hình gọi, hoặc ghi lý do trong `tests/test_cong_tu_vi_co_nguoi_goi.py`.
 - **CEO chốt:** "Giữ Trung Châu, ảnh gốc cất ở máy chủ công ty" → ADR-0025 bổ sung, ADR-0035 (nhánh `feat/hoa-linh-ghi-chu-va-anh-la-bai`).

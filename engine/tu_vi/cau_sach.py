@@ -80,7 +80,7 @@ def _gon(x: str) -> str:
 
 
 _QUET = re.compile(r"(?<!\w)(?:[Qq]uyển(?!\s*(?:\d|[IVX]+\b|sách|thượng|trung|hạ|này|đó|thứ|nhất|hai|ba|bốn))|Linh Tỉnh|Hỏa Tỉnh|Thiên Phú|chổng|tiễn bạc|sát tính"
-                   r"|(?:thượng|hạ) huyển)(?!\w)")
+                   r"|(?:thượng|hạ) huyển|không nên do đó)(?!\w)")
 
 
 def _loi_quet(x: str) -> bool:
@@ -132,11 +132,30 @@ def _thieu_phu_tinh(van: str, o_day: set[str]) -> bool:
     return bool(doi) and not any(doi)
 
 
-def _tu_cung(cung: dict | None, loc: re.Pattern | None = None, tu_hoa: dict[str, str] | None = None, vi_tri: dict[str, int] | None = None) -> list[dict]:
+_TU_CUNG = {"mộ": {1, 4, 7, 10}, "sinh": {2, 5, 8, 11}, "chính": {0, 3, 6, 9}}
+_O_TU = re.compile(r"(?:ở|tại|tọa|đóng|cư)\s+(?:các\s+|bốn\s+)?(?:cung\s+)?[“\"]?[Tt]ứ (mộ|sinh|chính|Mộ|Sinh|Chính)(?!\w)")
+_TRUONG_HOP = re.compile(r"(?:trường hợp )?(?:ở|tại) (?:cung )?(" + "|".join(CHI_VN) + r")(?!\w)", re.I)
+
+
+def _sai_the(van: str, o: int, tu_hoa: dict[str, str]) -> bool:
+    """Câu chỉ nói cho nhóm cung khác («ở cung Tứ Mộ»), hoặc chia ra từng trường hợp mà lá này không rơi vào trường hợp nào.
+
+    «Ở cung Sửu, nếu Thái Dương Hóa Kỵ…; ở cung Mùi, nếu Thái Âm Hóa Kỵ…»: người có Thái Âm Hóa Kỵ ở Sửu không thuộc vế nào cả.
+    """
+    if (nhom := [m.lower() for m in _O_TU.findall(van)]) and not any(o in _TU_CUNG[n] for n in nhom):
+        return True
+    ve = [(CHI_VN.index(m.group(1).capitalize()), v) for v in van.split(";") if (m := _TRUONG_HOP.search(v))]
+    return len(ve) > 1 and len(ve) == len(van.split(";")) and not any(
+        c == o and all(tu_hoa.get(h.capitalize().replace("Kị", "Kỵ")) == s for s, h in _SAO_HOA.findall(v)) for c, v in ve)
+
+
+def _tu_cung(cung: dict | None, loc: re.Pattern | None = None, tu_hoa: dict[str, str] | None = None, vi_tri: dict[str, int] | None = None,
+             la: dict | None = None, van_han: bool = False) -> list[dict]:
     """Các câu nguyên văn của một cung, câu đúng cấu hình lá này trước. Chỉ nhận nguồn có số trang (lời giảng trên video thì không)."""
     if not cung or cung["cung"] == "tat_ach":      # chuyện bệnh có chỗ riêng, kèm lời dặn hỏi thầy thuốc
         return []
-    ra = []
+    from engine.tu_vi import bien_tap
+    ra, o = [], IDX_TO_CHI.index(cung["chi"])
     o_day = {s for s, p in (vi_tri or {}).items() if IDX_TO_CHI[p % 12] == cung["chi"]}
     for x in cung["cau"]:
         van = x["nguyen_van"] or ""
@@ -148,6 +167,10 @@ def _tu_cung(cung: dict | None, loc: re.Pattern | None = None, tu_hoa: dict[str,
             continue
         if vi_tri and _thieu_phu_tinh(van, o_day):
             continue
+        if _sai_the(van, o, tu_hoa or {}):
+            continue
+        if la and not bien_tap.cau_hop(van, la, cung=cung["ten"], o=o, sao=x["sao"], van=van_han):
+            continue                             # câu in riêng dưới tên sách và bảo máy "câu này hợp lá": đòi chặt như khi đưa cho máy viết
         nguon = [n for n in x["nguon"] if ", trang " in n]
         if not nguon or not 40 <= len(van) <= 400 or (loc and not loc.search(van)):
             continue
@@ -184,7 +207,8 @@ def gom_kho(la_so: dict, birth: str, gender: str) -> dict:
         logger.info("cau_sach: không đọc được mười hai cung: %s", e)
         return kho
     from engine.tu_vi.khop_la import la_tu_input
-    chung = {"tu_hoa": la_so.get("tu_hoa") or {}, "vi_tri": la_tu_input(vao)["vi_tri"]}
+    la = la_tu_input(vao)
+    chung = {"tu_hoa": la_so.get("tu_hoa") or {}, "vi_tri": la["vi_tri"], "la": la}
     theo_ten = {c["cung"]: c for c in cung}
     theo_chi = {c["chi"]: c for c in cung}
     for k in ("menh", "quan_loc", "tai_bach", "thien_di"):
@@ -192,12 +216,12 @@ def gom_kho(la_so: dict, birth: str, gender: str) -> dict:
     if vao["than_palace"] != vao["menh_palace"]:
         kho["than"] = [{**c, "ve": c["ve"] + ", nơi cung Thân đứng"} for c in _tu_cung(theo_chi.get(vao["than_palace"]), **chung)]
     van = vao.get("dai_van_hien_tai") or {}
-    kho["van"] = [{**c, "ve": f"{c['ve']}, nơi vận {van['start_age']}–{van['end_age']} tuổi đi qua"} for c in _tu_cung(theo_chi.get(van.get("chi")), **chung)]
+    kho["van"] = [{**c, "ve": f"{c['ve']}, nơi vận {van['start_age']}–{van['end_age']} tuổi đi qua"} for c in _tu_cung(theo_chi.get(van.get("chi")), **chung, van_han=True)]
     for ten, hoa, duoi in (("ky", "hoa_ky", "k[ỵịỳi]"), ("loc", "hoa_loc", "lộc")):
         h = next((h for h in vao["tu_hoa"] if h["hoa"] == hoa), None)
         if h:                               # câu phải nói đúng sao mang Hóa ấy trên lá, không phải Hóa nói chung
             loc = re.compile(rf"{vi_star(h['star'])}\s+(?:bị\s+|mà\s+|có\s+)?hóa\s+{duoi}(?!\w)", re.I)
-            kho[ten] = [{**c, "ve": f"{c['ve']}, nơi {vi_star(h['star'])} đổi tính theo năm sinh"} for c in _tu_cung(theo_chi.get(h["palace_chi"]), loc, vi_tri=chung["vi_tri"])]
+            kho[ten] = [{**c, "ve": f"{c['ve']}, nơi {vi_star(h['star'])} đổi tính theo năm sinh"} for c in _tu_cung(theo_chi.get(h["palace_chi"]), loc, **chung)]
     for c in cung:
         for d in c["dong_dang"][:2]:
             khac = f" Có sách nói khác: {d['khac']['y']} ({', '.join(d['khac']['phai'])})." if d["khac"] else ""

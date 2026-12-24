@@ -54,6 +54,7 @@
       Ảnh lá bài: bản gốc đã cất ở máy chủ công ty, trang dùng ảnh nhẹ ([ADR-0035](decisions/0035-anh-goc-la-bai-ve-may-chu-cong-ty.md)), chờ CEO gộp.
   - [x] Đọc kỹ các ý nhiều sách cùng nói mà chưa dẫn được, tìm gốc của Tứ Hóa ([vòng 6](design/NGUYEN-LY-GOC-vong-6-tu-hoa-va-sao-phu.md)) — 23/12
   - [ ] Dẫn theo cặp sao cho 61 ý "chỉ đúng khi có sao khác đi cùng"
+  - [ ] Soát bài 99 xu với lá số từng câu ([ADR-0036](decisions/0036-soat-bai-may-viet-voi-la-so.md)): đã vá, thử năm bài, chờ CEO gộp
   - [x] Chép hình độ sáng của Toàn Thư (quyển 2, trang in 87) thành `data/tu_vi/do_sang_toan_thu_zh.json`, có test tự
         kiểm: bảng đang dùng chỉ giống hình 66 ô, khác 95 ô
   - [x] Chép bảng độ sáng của «Tử Vi Đẩu Số Tân Biên» (trang 3–8) thành `data/tu_vi/do_sang_tan_bien.json`: bảng đang

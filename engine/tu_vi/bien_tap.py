@@ -92,11 +92,23 @@ def cau_hop(cau: str, la: dict, *, cung: str, o: int, sao: str | None = None, va
     return muc == khop_la.KHOP or (van and muc == khop_la.TUY_VAN)
 
 
+# Câu nói tiếp câu trước: câu trước không hợp lá thì câu này cũng mất chỗ đứng.
+_NOI_TIEP = re.compile(r"\W*(?:Người (?:này|ấy)|Ở (?:các )?(?:cung|chỗ) khác|Nặng thì|Nếu không(?!\s+(?:có|gặp|bị))|Khi ấy|Lúc ấy|Trường hợp (?:này|ấy)|Còn|Nhưng|Tuy nhiên|Vì (?:vậy|thế)|Do đó|Cho nên)(?!\w)", re.I)
+
+
 def loc_y(y: str, la: dict, **kw) -> str:
-    """Một ý gồm nhiều câu: giữ những câu dùng được. Bỏ ngoặc ghi phái ở đầu."""
+    """Một ý gồm nhiều câu: giữ những câu dùng được. Bỏ ngoặc ghi phái ở đầu, bỏ câu nối tiếp một câu đã bị bỏ, bỏ câu nói cho lúc sao tối mà sao đang sáng."""
     y = re.sub(r"^[\s.]*(?:\([^()]{0,60}\)|→|\w\))?\s*", "", y or "")
-    giu = " ".join(c.strip() for c in cau_sach._tach_cau(y) if cau_hop(c, la, **kw))
-    return giu if len(giu) >= 40 else ""
+    giu, truoc_bo = [], False
+    for c in cau_sach._tach_cau(y):
+        if not c.strip():
+            continue
+        truoc_bo = (not cau_hop(c, la, **kw) or (truoc_bo and bool(_NOI_TIEP.match(c)))
+                    or bool(kw.get("sao") and cau_sach._trai_do_sang(c, kw["sao"], khop_la.IDX_TO_CHI[kw["o"]])))
+        if not truoc_bo:
+            giu.append(c.strip())
+    ra = " ".join(giu)
+    return ra if len(ra) >= 40 else ""
 
 
 def chu_cua_sao(sao: list[str], cung_ma: str | None = None) -> list[str]:
