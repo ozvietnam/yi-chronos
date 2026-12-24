@@ -74,6 +74,10 @@
           <summary>{{ c.khac.length }} câu khác, để nguyên văn</summary>
           <template v-for="n in nhomKhac(c)" :key="n.vi">
             <p>{{ n.ten }}</p>
+            <p v-if="n.vi === 'tu_hai'" class="mhc-giup">
+              Nếu lúc này anh chị thấy không muốn sống nữa, xin đừng ở một mình với ý ấy. Hãy nói ngay với một người mình tin, hoặc gọi đường dây nóng
+              Ngày Mai <a href="tel:0963061414">096 306 1414</a> (13:00–20:30, thứ Tư đến Chủ nhật). Đang nguy hiểm thì gọi cấp cứu <a href="tel:115">115</a>.
+            </p>
             <blockquote v-for="k in n.cau" :key="k.atom_id"><span v-if="k.nhan" class="mhc-nhan">{{ k.nhan }}</span>{{ k.nguyen_van }} <small>({{ k.nguon }})</small></blockquote>
           </template>
         </details>
@@ -110,6 +114,8 @@ const VI_SAO = {
   phu_co: 'Phú cổ, khó đọc nếu chưa học:',
   benh_nang: 'Lời sách về bệnh nặng, sống chết. Đây là lời cổ về một cấu hình sao, không phải chẩn đoán:',
   loi_che: 'Lời xưa chê nặng về tính nết, thân phận, theo nếp nghĩ thời ấy. Giữ lại cho đủ sách, không phải lời nhận xét về mình:',
+  chuyen_rieng: 'Lời sách về chuyện chăn gối, sức khỏe tình dục. Sách tả một thế sao theo nếp nghĩ thời trước, không phải nhận xét về mình hay về người bạn đời:',
+  tu_hai: 'Lời sách nói tới lúc chán sống, tự hại. Sách tả một thế sao, không nói rằng việc ấy sẽ tới, và ai cũng có thể gặp lúc như vậy:',
 }
 const nhomKhac = c => Object.entries(VI_SAO)
   .map(([vi, ten]) => ({ vi, ten, cau: c.khac.filter(k => k.vi === vi) }))
@@ -120,6 +126,8 @@ const nhomKhac = c => Object.entries(VI_SAO)
 .mhc { margin: 32px 0; padding: 20px; border-radius: 8px; background: var(--read-surface); border: 1px solid var(--read-border); }
 .mhc h3 { margin: 0 0 4px; color: var(--read-heading); }
 .mhc-dan, .mhc-phu { color: var(--read-text-dim); font-size: 0.92em; }
+.mhc-giup { padding: 10px 12px; border-left: 3px solid var(--read-heading); color: var(--read-text); }
+.mhc-giup a { color: var(--read-heading); font-weight: 600; white-space: nowrap; }
 .mhc-cung { border-top: 1px solid var(--read-rule); }
 .mhc-cung > summary { cursor: pointer; padding: 12px 4px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
 .mhc-cung > summary:focus-visible, .mhc-them:focus-visible { outline: 2px solid var(--read-heading); outline-offset: 2px; }

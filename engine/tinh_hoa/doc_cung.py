@@ -96,12 +96,12 @@ def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict], list[dict]]:
             continue
         da.add(a["atom_id"])
         goc = a.get("nguyen_van") or a.get("source_quote") or ""
+        if a.get("vi_rieng") in ("loi_che", "chuyen_rieng", "tu_hai"):       # giữ, nhưng để riêng, không trộn vào lời tả người (ADR-0029, 0038)
+            khac.append({"vi": a["vi_rieng"], "nguyen_van": goc, "nguon": _nguon(a, phai), "nhan": nhan_loi(a), "atom_id": a["atom_id"]})
+            continue
         benh = a.get("vi_rieng") == "benh_nang" or co_benh_nang(f"{goc} {a.get('viet_thuan') or ''}")
         if benh and cung not in CUNG_GIU_DU_LOI_SACH:
             khac.append({"vi": "benh_nang", "nguyen_van": goc, "nguon": _nguon(a, phai), "nhan": nhan_loi(a), "atom_id": a["atom_id"]})
-            continue
-        if a.get("vi_rieng") == "loi_che":       # lời xưa chê thân phận: giữ, để riêng, không trộn vào lời tả người (ADR-0029)
-            khac.append({"vi": "loi_che", "nguyen_van": goc, "nguon": _nguon(a, phai), "nhan": nhan_loi(a), "atom_id": a["atom_id"]})
             continue
         ve = nhan(a["atom_id"], a.get("source_quote") or "")
         phien_am = a.get("book_corpus_id") == PHIEN_AM      # âm Hán Việt: với người đọc hôm nay câu nào cũng là phú cổ

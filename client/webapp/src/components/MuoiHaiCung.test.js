@@ -57,6 +57,20 @@ describe('Mười hai cung', () => {
     expect(el.textContent).toContain('Lời cổ về bệnh nặng')
   })
 
+  it('câu về tự hại đứng sau lời giúp có số gọi; câu chuyện chăn gối có lời dẫn riêng', () => {
+    const khac = [
+      { vi: 'chuyen_rieng', nguyen_van: 'Câu chăn gối', nguon: 'Trung Châu', nhan: '', atom_id: 1 },
+      { vi: 'tu_hai', nguyen_van: 'Câu tự hại', nguon: 'Trung Châu', nhan: '', atom_id: 2 },
+    ]
+    const { el } = dung([cung({ khac })])
+    expect([...el.querySelectorAll('.mhc-giup a')].map(x => x.getAttribute('href'))).toEqual(['tel:0963061414', 'tel:115'])
+    const chu = el.textContent
+    expect(chu.indexOf('Ngày Mai')).toBeLessThan(chu.indexOf('Câu tự hại'))
+    expect(chu).toContain('không phải nhận xét về mình hay về người bạn đời')
+    const { el: thuong } = dung([cung({ khac: [khac[0]] })])
+    expect(thuong.querySelector('.mhc-giup')).toBeNull()
+  })
+
   it('nói vì sao: phân biệt lời sách với lời suy ra, và nêu khuôn sao của lá', () => {
     const { el } = dung([cung({
       khung: { sao: ['Thiên Tướng'], o: 'Mệnh', keo_theo: [{ cung: 'Phu Thê', sao: ['Tham Lang'] }, { cung: 'Thiên Di', sao: ['Phá Quân'] }] },

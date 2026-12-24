@@ -16,7 +16,7 @@ sao đi cùng; gốc của Hóa Khoa.
    - Trung Châu quyển 1, mục "Tính chất các sao ở 12 cung": 1.115 dòng (`data/tu_vi/trung_chau_q1.json`).
 2. **Trung Châu chỉ rút gọn ý, không chép nguyên văn.** Sách còn bản quyền mà kho mã để công khai. Màn hình ghi "Rút gọn từ sách" kèm quyển và trang; có test
    cấm trường nguyên văn.
-3. **Dòng đòi một thế không lá nào có thì tách riêng, ghi lý do** (`khong_the_co`): bốn dòng ở Toàn Thư, mười dòng ở Trung Châu. Để lẫn trong bảng thì nó nằm chết mà
+3. **Dòng đòi một thế không lá nào có thì tách riêng, ghi lý do** (`khong_the_co`): bốn dòng ở Toàn Thư, mười bốn dòng ở Trung Châu. Để lẫn trong bảng thì nó nằm chết mà
    không ai biết.
 4. **Thêm điều kiện "chính sao ấy đổi tính"** (`hoa:cu_mon@ky`): Cự Môn mang Hóa Kỵ khác Cự Môn đứng cạnh một sao mang Hóa Kỵ.
 5. **Lời "vì sao" được nêu hai sao** (trường `cap` trong `goc_khi.json`), và một ý được có nhiều lối dẫn, mỗi lối một thế. 50 trên 61 ý dẫn được; 11 ý ghép gượng
@@ -27,8 +27,7 @@ sao đi cùng; gốc của Hóa Khoa.
 ## Để ngoài bảng
 
 - Câu nói về đại hạn và lưu niên trong mục 3.3 của Trung Châu: phần vận dùng bảng khác.
-- Câu nói về cái chết, tự hại và chuyện giường chiếu trong Trung Châu quyển 1. **Đây là em chọn, sách có ghi.** CEO từng dặn "sách ghi thì giữ" (chuyện số con), nên việc
-  này báo CEO để quyết lại.
+- Câu nói về cái chết, tự hại và chuyện chăn gối: lúc đầu để ngoài, **CEO quyết "Đưa vào" ngày 24/12**, xem phần bổ sung ở cuối.
 - Phần lớn năm trang 167, 168, 227, 239, 240 của Trung Châu: bản quét không đọc được.
 - Ngoài mục 3.3, các phần khác của Trung Châu quyển 1 (cách an sao, lý thuyết chung) không phải lời theo cung nên không chép.
 
@@ -52,3 +51,17 @@ Tỉ lệ 48% thấp hơn con số 71% của ADR-0032 vì đo khác: lần ấy 
 - Thêm sách mới: chép theo khuôn này, chạy vài nghìn lá, dòng nào không hiện thì hoặc sửa điều kiện hoặc đưa vào `khong_the_co` kèm lý do.
 - Lên máy chủ phải chép thư mục `data/tu_vi/` như các lần trước. Kho wiki không đổi.
 - Bài 99 xu đã lưu không tự viết lại.
+
+## Bổ sung 24/12: câu về cái chết, tự hại, chuyện chăn gối
+
+CEO: *"Đưa vào."* Dò lại trang 157–394, chép thêm 57 dòng (mã 71126 trở đi; bảng nay có 1.172 dòng). Bốn câu khác về cái chết đòi thế không lá nào có
+(tìm trên 60.000 lá rồi truy ra lý do), nên nằm ở `khong_the_co`.
+
+- **Để riêng, mỗi loại một lời dẫn.** Ngoài "chê thân phận" và "bệnh nặng, sống chết" đã có, thêm hai loại: `chuyen_rieng` (chăn gối, sức khỏe tình dục) và `tu_hai`.
+  Mọi dòng nằm trong mục gấp cuối ô của cung; riêng câu bệnh ở Tật Ách hiện như các câu bệnh khác, có lời nhắc không phải chẩn đoán. Không dòng nào tới tay máy viết.
+- **Tự hại:** hai dòng. Trước câu sách là lời khuyên nói với người mình tin, số đường dây nóng Ngày Mai 096 306 1414 và số cấp cứu 115 (số và giờ trực lấy ở trang của
+  Befrienders Worldwide và Find A Helpline ngày 24/12; đổi thì sửa ở `MuoiHaiCung.vue`). Sách tả cả cách tự hại; bảng không nhắc cách, và nói rõ tác giả ghi thuyết ấy chưa chắc.
+- **Thêm điều kiện `than.`**: xét ở cung có Thân đóng.
+- **Vẫn để ngoài:** câu "không còn muốn sống", "họa mà tử vong" ở trang 233 vì nói về vận hạn; trang 220 (cha mất trước), 355 vì bản quét mất chữ; trang 243 (Phá Quân, Hóa Kỵ ở
+  Phu Thê) vì đòi Thiên Nguyệt, Âm Sát mà lá của hệ không an. Câu trang 243 còn xếp người đồng tính vào chỗ khiếm khuyết, trái với y học ngày nay, nên có đọc được cũng không đưa.
+- **Đo trên 12.000 lá:** 41% lá có ít nhất một dòng về chuyện chăn gối, 7% có dòng về bệnh nặng, sống chết, 0,6% có dòng về tự hại.

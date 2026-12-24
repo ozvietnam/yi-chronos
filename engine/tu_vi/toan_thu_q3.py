@@ -263,6 +263,10 @@ def y_cung(la: La, cung: str, muon: bool = False) -> list[tuple[str, dict]]:
     return doc_bang(la, cung, muon, _bang(), CORPUS, "quyển 3, trang in {}", thay=cung in THAY_CAU_CHUNG) if cung in DONG else []
 
 
+# Lời nặng để riêng, mỗi loại một lời dẫn trên màn hình: chê thân phận, bệnh nặng và sống chết, chuyện chăn gối, tự hại.
+NANG = ("", "loi_che", "benh_nang", "chuyen_rieng", "tu_hai")
+
+
 def doc_bang(la: La, cung: str, muon: bool, bang: dict, corpus: str, cho_trong: str, thay: bool = False, chu_goc: str = "Chữ Hán", rut_gon: bool = False) -> list[tuple[str, dict]]:
     """Dùng chung cho các sách soạn theo lối "cung, sao, điều kiện, lời" (Toàn Thư quyển 3, Tân Biên)."""
     i = la.cung.get(cung)
@@ -281,7 +285,7 @@ def doc_bang(la: La, cung: str, muon: bool, bang: dict, corpus: str, cho_trong: 
             dung = [d for d in bang.get((cung, sao), []) if la.dung(d["dk"], i) is not None]
             if thay and any(m == "co" and set(ds) & _CHINH for d in dung for _, m, ds in d["dk"]):
                 dung = [d for d in dung if any(m in ("co", "mot") for _, m, _ds in d["dk"])]
-            for nang in ("", "loi_che", "benh_nang"):
+            for nang in NANG:
                 ds = list({(d["viet"], _mo_dau(d, o, vung)): d for d in dung if d.get("nang", "") == nang}.values())
                 if not ds:
                     continue
