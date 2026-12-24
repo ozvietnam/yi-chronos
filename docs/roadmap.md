@@ -201,7 +201,7 @@
    - [x] **Rà soát trang Tứ Trụ theo sách** (CEO giao 24/12): lịch theo giờ giao tiết, thần sát, vượng suy, cách cục, dụng thần,
          bài luận và năm mục đời sống chỉ còn câu sách có số trang, khớp lá mới hiện, kèm tỉ lệ
          ([báo cáo](design/RA-SOAT-TU-TRU-2026-12-24.md), [ADR-0037](decisions/0037-tu-tru-chi-con-loi-sach-co-so-trang.md)) — nhánh
-         `fix/tu-tru-ra-soat-theo-sach`, **chờ CEO duyệt gộp**
+         `fix/tu-tru-ra-soat-theo-sach`, PR #121 đã gộp + lên máy chủ 24/12 (`01600b1b`)
    - [x] **Hà Lạc lập quẻ đúng sách Xuân Cang** (24/12, đợt hai): mười một cấu trúc mẫu của sách ra đúng; gỡ khỏi trang "mệnh hợp cách", "thời quẻ", "luận giải sâu", "Soi 4 Sách"; mục Lục thân có 36 câu sách (ADR-0037, bổ sung)
    - [x] **Tứ Trụ đợt ba** (24/12): nạp âm, thai nguyên, cung mệnh; chương 13 vào sổ; bảy cổng luận lập lá chung một hàm, tuổi đếm theo sách; vận năm, vận tháng Hà Lạc; bày chỗ «Dự báo theo Tử Bình» nói khác về quý nhân của can Canh (ADR-0037, bổ sung 14–19)
    - [x] **Tứ Trụ đợt bốn** (24/12): mở trang thật bằng tài khoản thử, sửa bảy chỗ đọc thấy (mã máy lộ ra trang, nhãn bốn trụ không nguồn…); mục chọn ngày dựng lại thành lịch ngày chép theo «Chọn việc theo lịch âm» (hoàng đạo, hắc đạo, ngày kỵ tuổi), bỏ điểm số; gỡ máy chọn ngày thứ hai không nguồn, không nơi gọi (ADR-0037, bổ sung 20–24)
