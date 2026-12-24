@@ -100,7 +100,8 @@ Mỗi đợt một yêu cầu gộp riêng, đợt trước xong mới sang đ�
 *Xong khi:* hỏi "cuốn này dùng tới đâu" thì có một chỗ trả lời, khớp với kho.
 
 **Kết quả 23/12 (ADR-0029):** danh mục 59 bộ ở tab Thư viện, máy tự đếm; quyển 2 phần cung Mệnh và vận 10 năm đã vào bài (464 mục đọc tay). Ý trùng: đo
-ra không câu nào lặp tới khách, nên để nguyên, không ghi gì vào kho. Còn nợ: quyển 1 (phú, vấn đáp) và phần "các cung khác" của quyển 2.
+ra không câu nào lặp tới khách, nên để nguyên, không ghi gì vào kho. Nợ quyển 1 đã trả 24/12 (289 dòng);
+"các cung khác của quyển 2" là ghi nhầm, phần ấy nằm ở quyển 3 và đã vào bài ở đợt 4 (ADR-0038).
 
 ### Đợt 4. Sách đáng đọc tiếp
 
@@ -117,7 +118,7 @@ Các cuốn còn lại để tra, chưa tách. «Tường Tế» bản hiện c�
 
 **Kết quả 23/12 (ADR-0030):** sáu bảng mới, 2.165 dòng chép tay có số trang: Toàn Thư quyển 3 trọn, Tân Biên phần 2, Hàm Số phần hạn (là gốc của cuốn "Cách xem
 vận hạn"), bốn mươi Hóa diệu của Trung Châu quyển 1. Quyển 4 Toàn Thư là mẫu thơ điền chỗ trống nên không đưa; hai cuốn Chiến Nguyễn để tra vì máy chưa có phép phi
-hóa. Còn nợ: phần thân của Trung Châu quyển 1.
+hóa. Nợ phần thân Trung Châu quyển 1 đã trả 24/12: 1.115 dòng rút gọn (ADR-0038).
 
 ### Đợt 5. Nguyên lý gốc và dọn mã
 
@@ -132,7 +133,7 @@ hóa. Còn nợ: phần thân của Trung Châu quyển 1.
 
 **Kết quả 23/12 ([ADR-0032](../decisions/0032-goc-tu-hoa-va-don-ma-tu-vi.md), [vòng 6](NGUYEN-LY-GOC-vong-6-tu-hoa-va-sao-phu.md)):** lối dẫn từ 141 lên 397, thêm mười tám sao phụ;
 71% ý nhiều sách cùng nói có lời vì sao (trước 29%); 147 cặp chưa dẫn được đều ghi lý do. Bỏ 26 cổng; máy Phu Thê còn một gói; trang lá số tách thành tám khối. Bài 99 xu và
-mục tình duyên theo bảng Tứ Hóa khách chọn. Ảnh lá bài: mới có [đề xuất](DE-XUAT-ANH-LA-BAI-2026-12-23.md), chưa bỏ tệp nào, chờ CEO.
+mục tình duyên theo bảng Tứ Hóa khách chọn. Ảnh lá bài: mới có [đề xuất](DE-XUAT-ANH-LA-BAI-2026-12-23.md), CEO chốt cất ở máy chủ công ty, xong ngày 24/12 ([ADR-0035](../decisions/0035-anh-goc-la-bai-ve-may-chu-cong-ty.md)).
 
 ## 3. Hai việc chỉ CEO làm được
 

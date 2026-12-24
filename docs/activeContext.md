@@ -4,6 +4,13 @@
 
 **Cập nhật lần cuối:** 2026-12-24 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-24 (sáng, sau cùng): trả năm khoản nợ của kế hoạch Tử Vi — ADR-0038
+- **Nhánh `feat/tu-vi-bon-phan-con-no`** = PR #124, dựng trên PR #123. **CEO duyệt gộp cả hai 24/12.**
+- **Đã làm:** Toàn Thư quyển 1 (289 dòng), Trung Châu quyển 1 mục mười hai cung (1.115 dòng rút gọn), 50 trên 61 ý có lời dẫn theo cặp sao, thử ba lối giải thích Hóa Khoa.
+- **Chờ CEO quyết:** Trung Châu có vài câu về cái chết, tự hại, chuyện giường chiếu; em để ngoài bảng, sách thì có ghi.
+- **Lên máy chủ:** chép `data/tu_vi/` như mọi lần; kho không đổi. Lên xong thì đọc một bài thật.
+- **Còn ngỏ:** 11 ý cặp sao; vì sao từng can lấy đúng sao ấy hóa Khoa; năm trang Trung Châu quyển 1 bản quét hỏng.
+
 ## Phiên 2026-12-24 (sáng): cửa sổ nổi mở ra ngoài màn hình
 - **CEO:** "Còn việc thì dọn nốt đi em" (việc để lại của PR #116).
 - **Lỗi thật trên trang:** bấm "Không chắc giờ sinh?" ở mục Bát Tự thì trang chỉ tối đi, cửa sổ nằm tận cuối trang. Do `.panel` và
@@ -72,9 +79,11 @@
   lượt, đi cùng ADR-0033); lịch ngày: mười hai trực, hai mươi tám sao; Hà Lạc: lời hào đã soát, vận ngày.
 
 ## Phiên 2026-12-24 (rạng sáng): soát bài 99 xu với lá số — ADR-0036
-- **Đọc trọn một bài 99 xu thật trên trang:** đặt sao nhầm cung, sai hợp xung, lộ chữ nội bộ. Nhánh `fix/bai-doc-sau-soat-sao` vá, **chờ CEO gộp**.
+- **Đọc trọn một bài 99 xu thật trên trang:** đặt sao nhầm cung, sai hợp xung, lộ chữ nội bộ. PR #120 vá.
+- **CEO 24/12:** "Gộp dc gì thì gộp đi." PR #118, #119, #120 đã gộp; bản `7e8f8438` lên máy chủ sáng 24/12, trang đầu và ba lá thử đúng.
+- **Đọc hai bài thật trên máy chủ sau đó:** còn ba lỗi (ADR-0036, phần bổ sung), vá ở PR #123, CEO duyệt gộp 24/12. Kho không đổi.
 - **Đã làm:** `engine/tu_vi/soat_bai.py` so từng câu với lá; phần bốn trụ do mã viết; câu sách in kèm phải đúng nhánh của lá.
-- **Sau khi lên máy chủ:** viết và đọc lại một bài thật trên trang. Kho không đổi; chép tay `data/tu_vi/dong_dang.json` (sửa hai chữ in hỏng).
+- **Năm khoản nợ của kế hoạch dọn sạch:** trả hết ở ADR-0038, xem mục trên.
 - **Thêm điều gì cho máy viết:** mã biết chắc điều ấy thì thêm luật vào `soat_bai.py` kèm một câu sai và một câu đúng trong test.
 
 ## Phiên 2026-12-23 (nửa đêm): trang "Vũ trụ hiện tại" cho người mới — ADR-0034
@@ -87,7 +96,7 @@
   bị lật gương. Bảng "thật hay minh hoạ" ở cuối ADR-0034. Chưa đo tốc độ trên máy yếu.
 - **Nút bật tắt tám phái trên cảnh 3D (24/12, CEO: "thêm nút tắt bật theo nhiều phái. Xong rồi duyệt gộp"):** `engine/vu_tru_phai.py` +
   `vutru/phai3d.js`. Thêm phái: một dòng có trang sách ở `PHAI_TREN_TROI`, một hàm tính ô, một màu ở `KIEU_VANH`.
-- **Việc kế:** bảy việc ở mục "Việc lộ ra" của ADR-0034. Nên làm trước: trụ tháng đổi theo phút giao tiết (việc 7) và tuổi khởi đại vận Bát Tự (`engine/bat_tu/starting_age.py`) còn dùng phép ước cũ.
+- **Việc kế:** bảy việc ở mục "Việc lộ ra" của ADR-0034. Việc 7 (trụ tháng theo phút giao tiết) đã sửa ở ADR-0039, chờ CEO duyệt gộp; tuổi khởi đại vận Bát Tự đã có trong PR #121.
 - **Khi thêm câu sách vào trang này:** thêm vào `engine/vu_tru_can_cu.py` kèm sách và số trang. Đổi hình dạng dữ liệu thì chép lại mẫu:
   `YI_UPDATE_MAU_VU_TRU=1 .venv/bin/python3 -m pytest tests/test_vu_tru_luc.py -q -k mau_cua_test`.
 - **Lên máy chủ:** không cần chép tệp dữ liệu, kho không đổi.

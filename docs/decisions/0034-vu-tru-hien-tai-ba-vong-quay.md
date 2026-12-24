@@ -92,7 +92,7 @@ Trang 45 của bản Mai Hoa này in "trừ đi 8" cho hào động; phép đún
    dòng nguồn, không nói nghĩa.
 7. Trụ tháng (và trụ năm ở Lập xuân) của `core/chronos.py` đổi từ đầu ngày giao tiết, không theo phút giao tiết. Đo 3.000 thời điểm
    ngẫu nhiên: 40 lệch (1,3%). «Dự đoán theo Tứ trụ» tr.41 dặn sinh đúng ngày giao tiết thì phải tra giao tiết lúc mấy giờ. Sửa thì
-   đổi lá Bát Tự của người sinh vào những ngày ấy, nên tách thành việc riêng. Test vành Bát Tự bỏ qua ngày giao tiết vì chỗ này.
+   đổi lá Bát Tự của người sinh vào những ngày ấy, nên tách thành việc riêng. **Đã sửa ở [ADR-0039](0039-tru-thang-tru-nam-theo-phut-giao-tiet.md).**
 
 ## Hệ quả
 - Cổng mới `POST /api/vu-tru/luc` (ngày giờ, múi giờ, có thể kèm vĩ độ kinh độ). Không lưu gì, không cần tài khoản.

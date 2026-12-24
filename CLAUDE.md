@@ -452,6 +452,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-23 🎓 SỐ ĐẸP TRÊN TRANG "HIỆN TẠI" CHƯA CHẮC LÀ SỐ ĐO (ADR-0034)**: được giao làm đẹp trang "Vũ trụ hiện tại", đọc dữ liệu mới thấy tiết khí là phép ước chia đều (sai tiết ở 233 trên 2.000 thời điểm thử), nhãn Cát / Bình / Hung là số dư chia ba, Trực chỉ đúng trong tháng Tý, vòng sao Tử Vi tự ghi là "mô phỏng". Bài học: (1) trước khi trình bày lại một trang, hỏi từng con số nó được ĐO hay được ĐẶT; số đặt thì bỏ, đừng tô đẹp; (2) hai nguồn độc lập (bảng JPL và lịch thiên văn) phải được test so với nhau, không so máy với chính nó; (3) người mới cần một mạch kể, không cần thêm tấm: ba vòng quay → bốn trụ → quẻ → từng môn → chính họ; (4) tệp mẫu của test giao diện phải có test máy chủ giữ cho khớp, không thì giao diện xanh trên dữ liệu không có thật; (5) quanh 23 giờ lối can chi và tờ lịch lệch nhau một ngày, phải nói ra cho khách.
 
+- **2026-12-24 🎓 DỰNG LẠI ĐƯỢC CON SỐ CHƯA PHẢI LÀ GIẢI THÍCH ĐƯỢC (ADR-0038)**: một phép "cân bằng" trong sách tính ra đúng từng con số cho bảng Tứ Hóa, nhưng bốc bảng ngẫu nhiên cũng cân ngang như vậy. Bài học: (1) lời giải thích nào cũng phải hỏi "bảng bịa có qua được không", và "tráo thứ cần giải thích thì con số có đổi không"; (2) điều kiện nhắc tới thứ không có trong bảng vị trí (Hóa Lộc) thì im lặng mãi: phải có test bắt nó hiện; (3) dòng không lá nào có thì tách riêng kèm lý do; (4) sách còn bản quyền thì bảng chỉ giữ ý rút gọn và số trang, vì kho mã để công khai.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới

@@ -1,7 +1,7 @@
 # ADR-0035: Ảnh gốc lá bài về máy chủ công ty, trang dùng ảnh nhẹ
 
 - **Ngày:** 23/12/2026
-- **Trạng thái:** CEO chọn chỗ cất ("ảnh gốc cất ở máy chủ công ty"); mã chờ CEO gộp
+- **Trạng thái:** CEO chọn chỗ cất ("ảnh gốc cất ở máy chủ công ty"); PR #119, đã gộp và lên máy chủ 24/12
 - **Đề xuất gốc:** [DE-XUAT-ANH-LA-BAI-2026-12-23](../design/DE-XUAT-ANH-LA-BAI-2026-12-23.md)
 
 ## Quyết định

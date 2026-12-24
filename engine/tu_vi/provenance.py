@@ -83,12 +83,17 @@ def provenance(corpus_id: str | None) -> dict | None:
     return CORPUS_PROVENANCE.get(corpus_id)
 
 
+QUYEN_TRUNG_CHAU = {"tam-hop-phai-quyen-1": "quyển 1", "trung-chau-tu-vi-dau-so-2": "quyển 2"}
+
+
 def cho_trong(corpus_id: str | None, so: int | None) -> str:
     """Chỗ trong nguồn. Kho video ghi SỐ VIDEO vào cột trang, nên phải nói là video, không phải trang."""
     if not so:
         return ""
     if corpus_id == "tu-vi-toan-thu-han":       # số trang in của bản khắc: quyển 2 bắt đầu từ trang 65, quyển 3 từ trang 127
         return f"quyển {1 if so < 65 else 2 if so < 127 else 3}, trang {so}"
+    if corpus_id in QUYEN_TRUNG_CHAU:           # hai quyển cùng một phái, không ghi quyển thì người đọc mở nhầm sách
+        return f"{QUYEN_TRUNG_CHAU[corpus_id]}, trang {so}"
     return f"video số {so}" if (corpus_id or "").endswith("-tiktok") else f"trang {so}"
 
 

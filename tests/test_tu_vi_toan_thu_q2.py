@@ -138,8 +138,9 @@ def test_vao_muoi_hai_cung_va_van(nhieu_la):
     ds = T.y_menh(La(vao))
     o = {"cross_views": {s: {"schools": {}, "schools_present": [], "total_atoms": 0} for s, _ in ds}, "phu_tinh_views": {}}
     ra = O._them_sach_bang({"menh": o}, vao)
-    assert [y["atom_id"] for _, y in ra["menh"]] == [y["atom_id"] for _, y in ds]
-    vao_o = [y for cv in o["cross_views"].values() for y in cv["schools"].get(T.PHAI, [])]
+    q2 = [y["atom_id"] for _, y in ds]                      # quyển 1 (ADR-0038) đứng sau, cùng ô
+    assert [y["atom_id"] for _, y in ra["menh"]][:len(q2)] == q2
+    vao_o = [y for cv in o["cross_views"].values() for y in cv["schools"].get(T.PHAI, []) if y["atom_id"] in q2]
     assert len(vao_o) == sum(1 for _, y in ds if not y["vi_rieng"])
     van, i = {}, vao["fn_to_chi"]["quan_loc"]
     nang = O._van_theo_sach(van, vao, i)
