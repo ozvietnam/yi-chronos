@@ -11,12 +11,11 @@ from pathlib import Path
 
 from engine.tu_vi.khop_la import IDX_TO_CHI
 from engine.tu_vi.nguyet_do import La, doc_dieu_kien
-from engine.tu_vi.toan_thu_q3 import _mo_dau
+from engine.tu_vi.toan_thu_q3 import TEN_HOA, _mo_dau
 from engine.tu_vi.viet_names import vi_star
 
 TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "trung_chau_hoa_dieu.json"
 CORPUS, PHAI = "tam-hop-phai-quyen-1", "trung_chau"
-TEN_HOA = {"loc": "Lộc", "quyen": "Quyền", "khoa": "Khoa", "ky": "Kỵ"}
 
 
 @lru_cache(maxsize=1)

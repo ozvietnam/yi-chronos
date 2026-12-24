@@ -42,5 +42,5 @@ kho, 4.605 câu có cửa vào bài.
 
 ## Còn nợ
 
-- Quyển 1 (phú, vấn đáp) và phần sao ở mười một cung còn lại của quyển 2 chưa vào bài.
+- ~~Quyển 1 (phú, vấn đáp) và phần sao ở mười một cung còn lại của quyển 2 chưa vào bài.~~ Trả 24/12, và phần quyển 2 là ghi nhầm: xem ADR-0038.
 - Chỉ dò năm sinh và cung với chữ Hán; phần lời văn mới so chừng 25 câu.

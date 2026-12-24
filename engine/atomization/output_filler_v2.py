@@ -90,10 +90,10 @@ def _them_nguyet_do(per_palace: dict, la_so: dict) -> dict[str, list]:
 
 def _them_sach_bang(per_palace: dict, la_so: dict) -> dict[str, list]:
     """Lời các sách đã chép thành bảng điều kiện, đặt lên đầu ô của từng sao: Toàn Thư dịch từ chữ Hán (Mệnh ở quyển 2, ADR-0029; các cung
-    kia ở quyển 3, ADR-0030), Tân Biên, và lời Trung Châu về bốn sao đổi tính (ADR-0030). Lời nặng không vào đây, để máy viết
+    kia ở quyển 3, ADR-0030), Tân Biên, và lời Trung Châu quyển 1 (bốn sao đổi tính, ADR-0030; mười hai cung, ADR-0038). Lời nặng không vào đây, để máy viết
     khỏi kể lại; phần "Mười hai cung" nhận đủ và xếp lời nặng vào mục để riêng."""
     from engine.tu_vi.nguyet_do import La
-    from engine.tu_vi import hoa_dieu, tan_bien, toan_thu_q3, toan_thu_q3_sau
+    from engine.tu_vi import hoa_dieu, tan_bien, toan_thu_q1, toan_thu_q3, toan_thu_q3_sau, trung_chau_q1
     from engine.tu_vi.toan_thu_q2 import PHAI, y_menh
     la = La(la_so)
     ra = {"menh": y_menh(la)}
@@ -101,7 +101,8 @@ def _them_sach_bang(per_palace: dict, la_so: dict) -> dict[str, list]:
         ra[cung] = [(s, {**y, "phai": phai, "muon": muon}) for sach, phai in ((toan_thu_q3, PHAI), (tan_bien, tan_bien.PHAI))
                     for muon in (False, True) for s, y in sach.y_cung(la, cung, muon=muon)]
     for cung in ra:
-        ra[cung] = [*ra[cung], *((s, {**y, "phai": PHAI}) for s, y in toan_thu_q3_sau.y_the(la, cung))]
+        ra[cung] = [*ra[cung], *((s, {**y, "phai": PHAI}) for sach in (toan_thu_q3_sau.y_the, toan_thu_q1.y_cung) for s, y in sach(la, cung))]
+        ra[cung] += [(s, {**y, "phai": trung_chau_q1.PHAI}) for s, y in trung_chau_q1.y_cung(la, cung)]
     for cung, ds in hoa_dieu.cac_y(la_so, la).items():
         ra.setdefault(cung, []).extend((s, {**y, "phai": hoa_dieu.PHAI}) for s, y in ds)
     for cung, ds in ra.items():

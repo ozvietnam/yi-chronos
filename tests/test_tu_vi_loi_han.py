@@ -108,7 +108,7 @@ def test_hoa_dieu_vao_dung_cung_va_co_nhan(nhieu_la):
     assert thay > 60
     for x in nhieu_la[:10]:
         co = {y["atom_id"] for ds in hoa_dieu.cac_y(x).values() for _, y in ds}
-        assert {y["atom_id"] for ds in O._them_sach_bang({}, x).values() for _, y in ds if y.get("phai") == hoa_dieu.PHAI} == co
+        assert {y["atom_id"] for ds in O._them_sach_bang({}, x).values() for _, y in ds if y.get("phai") == hoa_dieu.PHAI and y["atom_id"] > -70001} == co
 
 
 HAN_SAO = {"tu_vi": "紫微", "thien_co": "天机", "thai_duong": "太阳", "vu_khuc": "武曲", "thien_dong": "天同", "liem_trinh": "廉贞", "thien_phu": "天府", "thai_am": "太阴",
