@@ -101,3 +101,18 @@ def test_requires_tzinfo():
     import pytest
     with pytest.raises(ValueError):
         build_natal(datetime(1988, 6, 5, 23, 30), lat=21.0, lon=105.0)
+
+
+def test_la_so_tren_canh_3d_trung_la_so_chuan_ke_ca_giua_lap_xuan_va_tet():
+    """Lá trên cảnh 3D và lá ở trang Tử Vi của cùng một người phải là một: Tử Vi lấy năm âm lịch (ADR-0009)."""
+    from engine.natal_universe import CHI, dia_ban_ky_hieu
+    from engine.tu_vi.from_birth import cast_la_so_from_birth
+
+    giua_hai_moc = ["2009-01-29T15:36:00", "1985-02-10T09:00:00", "1990-02-01T10:00:00", "2007-02-10T05:00:00"]
+    for luc in giua_hai_moc + ["1988-06-05T23:30:00", "1995-11-20T13:00:00", "2001-01-05T03:00:00"]:
+        chuan = cast_la_so_from_birth(birth_datetime_local=luc)
+        la = dia_ban_ky_hieu(datetime.fromisoformat(luc))
+        assert la["year_can_chi"] == f"{chuan['year_stem']} {chuan['year_branch']}", luc
+        assert (la["menh_chi"], la["cuc"]) == (chuan["menh_branch"], chuan["cuc"]), luc
+        sao = {s["name"]: CHI.index(c["chi"]) for c in la["cung"] for s in c["chinh_tinh"]}
+        assert sao == chuan["chinh_tinh"], luc
