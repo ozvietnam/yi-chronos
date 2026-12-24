@@ -129,6 +129,13 @@ export function getUniverseNow() {
   return request("/api/universe-now");
 }
 
+// Ba vòng quay và bốn trụ của một thời điểm (thường là giờ sinh). POST để ngày sinh không nằm trên đường dẫn.
+export function chupLuc({ at, timezone = "Asia/Ho_Chi_Minh", lat = null, lon = null }) {
+  const than = { at, timezone };
+  if (lat !== null && lon !== null) Object.assign(than, { lat, lon });
+  return request("/api/vu-tru/luc", { method: "POST", body: JSON.stringify(than) });
+}
+
 export function getPlanetPositions() {
   return request("/api/planet-positions");
 }

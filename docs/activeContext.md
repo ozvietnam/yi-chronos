@@ -4,24 +4,54 @@
 
 **Cập nhật lần cuối:** 2026-12-24 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-24 (sáng, sau cùng): trả năm khoản nợ của kế hoạch Tử Vi — ADR-0038
+- **Nhánh `feat/tu-vi-bon-phan-con-no`** (dựng trên nhánh của PR #123), **chờ CEO gộp**. Gộp #123 trước rồi tới nhánh này; gộp nhánh này không thì #123 vào theo.
+- **Đã làm:** Toàn Thư quyển 1 (289 dòng), Trung Châu quyển 1 mục mười hai cung (1.115 dòng rút gọn), 50 trên 61 ý có lời dẫn theo cặp sao, thử ba lối giải thích Hóa Khoa.
+- **Chờ CEO quyết:** Trung Châu có vài câu về cái chết, tự hại, chuyện giường chiếu; em để ngoài bảng, sách thì có ghi.
+- **Lên máy chủ:** chép `data/tu_vi/` như mọi lần; kho không đổi. Lên xong thì đọc một bài thật.
+- **Còn ngỏ:** 11 ý cặp sao; vì sao từng can lấy đúng sao ấy hóa Khoa; năm trang Trung Châu quyển 1 bản quét hỏng.
+
+## Phiên 2026-12-24 (sáng): cửa sổ nổi mở ra ngoài màn hình
+- **CEO:** "Còn việc thì dọn nốt đi em" (việc để lại của PR #116).
+- **Lỗi thật trên trang:** bấm "Không chắc giờ sinh?" ở mục Bát Tự thì trang chỉ tối đi, cửa sổ nằm tận cuối trang. Do `.panel` và
+  `.maihoa-page` mang `backdrop-filter`: trình duyệt neo `position: fixed` vào khung. Dính cả chi tiết quẻ (Bát Tự, Liên Hoa) và Phú Thái Vi.
+- **Đã sửa ở nhánh `fix/cua-so-noi-ngoai-man-hinh`, chờ CEO gộp:** bỏ thuộc tính ấy khỏi hai khung; test `client/webapp/src/styles/khungChuaCuaSo.test.js`.
+- **Bài học:** test giao diện không vẽ trang nên không thấy cửa sổ nằm ngoài màn hình; cửa sổ mới phải mở thật trên trình duyệt một lần.
+
 ## Phiên 2026-12-24 (rạng sáng): soát bài 99 xu với lá số — ADR-0036
 - **Đọc trọn một bài 99 xu thật trên trang:** đặt sao nhầm cung, sai hợp xung, lộ chữ nội bộ. PR #120 vá.
 - **CEO 24/12:** "Gộp dc gì thì gộp đi." PR #118, #119, #120 đã gộp; bản `7e8f8438` lên máy chủ sáng 24/12, trang đầu và ba lá thử đúng.
 - **Đọc hai bài thật trên máy chủ sau đó:** còn ba lỗi (ADR-0036, phần bổ sung), vá ở nhánh `docs/tu-vi-xong-ke-hoach`, **chờ CEO gộp**. Kho không đổi.
 - **Đã làm:** `engine/tu_vi/soat_bai.py` so từng câu với lá; phần bốn trụ do mã viết; câu sách in kèm phải đúng nhánh của lá.
-- **Kế hoạch dọn sạch còn nợ gì:** Toàn Thư quyển 1 (phú, vấn đáp) và phần "các cung khác" của quyển 2 chưa vào bài; thân của Trung Châu quyển 1; 61 ý cần dẫn theo cặp sao; gốc của Hóa Khoa.
+- **Năm khoản nợ của kế hoạch dọn sạch:** trả hết ở ADR-0038, xem mục trên.
 - **Thêm điều gì cho máy viết:** mã biết chắc điều ấy thì thêm luật vào `soat_bai.py` kèm một câu sai và một câu đúng trong test.
+
+## Phiên 2026-12-23 (nửa đêm): trang "Vũ trụ hiện tại" cho người mới — ADR-0034
+- **CEO:** "học tập nghiên cứu, nâng cấp tối đa trang " vũ trụ hiện tại" làm sao để người mới vào thấy được mối liên hệ, hữu ích, trình bày thật đẹp nhé."
+- **Nhánh `feat/vu-tru-hien-tai-ba-vong-quay`** (đã cập nhật lên `main` = `7e8f8438`): trang mới ở `client/webapp/src/components/vutru/`,
+  số đo ở `engine/vu_tru_luc.py`, câu sách kèm trang ở `engine/vu_tru_can_cu.py`, cổng `POST /api/vu-tru/luc`. CEO duyệt gộp 24/12.
+- **Bỏ khỏi trang:** nhãn Cát / Bình / Hung (lấy số dư chia ba), vòng sao Tử Vi mô phỏng, câu gợi ý viết sẵn, bảng điểm Thiên / Địa.
+- **Sửa số đo:** tiết khí theo thời khắc chuyển tiết thật (phép cũ sai tiết ở 11,7% thời điểm thử), độ sáng trăng, Trực của ngày.
+- **Cảnh 3D đã vẽ lại (khuya 23/12, CEO chê xấu):** `UniverseCore.vue` + phần toán `vutru/canh3d.js` (16 test). Sửa luôn lỗi bầu trời
+  bị lật gương. Bảng "thật hay minh hoạ" ở cuối ADR-0034. Chưa đo tốc độ trên máy yếu.
+- **Nút bật tắt tám phái trên cảnh 3D (24/12, CEO: "thêm nút tắt bật theo nhiều phái. Xong rồi duyệt gộp"):** `engine/vu_tru_phai.py` +
+  `vutru/phai3d.js`. Thêm phái: một dòng có trang sách ở `PHAI_TREN_TROI`, một hàm tính ô, một màu ở `KIEU_VANH`.
+- **Việc kế:** bảy việc ở mục "Việc lộ ra" của ADR-0034. Nên làm trước: trụ tháng đổi theo phút giao tiết (việc 7) và tuổi khởi đại vận Bát Tự (`engine/bat_tu/starting_age.py`) còn dùng phép ước cũ.
+- **Khi thêm câu sách vào trang này:** thêm vào `engine/vu_tru_can_cu.py` kèm sách và số trang. Đổi hình dạng dữ liệu thì chép lại mẫu:
+  `YI_UPDATE_MAU_VU_TRU=1 .venv/bin/python3 -m pytest tests/test_vu_tru_luc.py -q -k mau_cua_test`.
+- **Lên máy chủ:** không cần chép tệp dữ liệu, kho không đổi.
 
 ## Phiên 2026-12-23 (đêm, sau cùng): dựng lại "Tìm lại giờ sinh" — ADR-0033
 - **CEO:** "nghiên cứu làm kỹ cho anh tính năng tìm lại giờ sinh trong hệ thống em nhé."
-- **Thấy gì ở bản cũ:** các bảng không có nguồn sách; phải có máy viết mới chạy (theo mã thì máy chủ hiện không chạy được, chưa đo trên máy chủ
-  vì SSH bị từ chối); khách bấm ở trang đầu gặp 401; cổng lưu kết quả không kiểm chủ hồ sơ.
-- **PR #116, CEO duyệt gộp 23/12 ("Chưa gọi, gộp được"):** lõi `engine/gio_sinh/tim_gio.py`, cổng `POST /api/gio-sinh/tim` mở cho khách,
+- **Thấy gì ở bản cũ:** các bảng không có nguồn sách; phải có máy viết mới chạy (theo mã thì máy chủ khi ấy không chạy được, chưa đo
+  trên máy chủ); khách bấm ở trang đầu gặp 401; cổng lưu kết quả không kiểm chủ hồ sơ.
+- **PR #116, CEO duyệt gộp 23/12 ("Chưa gọi, gộp được"), lên máy chủ 23/12 (`0b58e9fa`), thử trên trang thật đúng:** lõi `engine/gio_sinh/tim_gio.py`, cổng `POST /api/gio-sinh/tim` mở cho khách,
   giao diện `TimGioSinh.vue` (trang đầu và mục Bát Tự), bảng đổi giờ `core/doi_gio.py`. Hai bản cũ và sáu cổng cũ đã gỡ.
 - **Lỗi thật lộ ra thêm:** phép chỉnh giờ mặt trời thật lệch đúng một tiếng với người sinh miền Nam 1960–1975; đã sửa, Tử Vi và Bát Tự lùi như nhau.
 - **Chờ CEO quyết:** (1) có tự lùi giờ đồng hồ cho mọi lá số 1943–1975 không; (2) đã rõ: ứng dụng chat chưa gọi cổng cũ, hợp đồng mục 4 đã viết lại theo cổng mới.
 - **Khi thêm dấu hiệu tìm giờ:** phải có sách, trang, câu trích; sách có ví dụ làm trọn thì chép thành test (đã chép ví dụ tuổi Kỷ Mùi của «Tử Vi Giảng Minh»).
-- **Thử trên trang:** thư mục làm việc phụ không có kho sách nên bước mở lá số báo lỗi ở máy thử; phần ấy không đổi trong đợt này.
+- **Bước mở lá số** báo lỗi ở máy thử vì thư mục phụ không có kho sách; trên trang thật chạy đúng.
+- **Vào máy chủ** phải chỉ khoá `~/.ssh/yi_chronos_deploy`; khoá mặc định bị từ chối.
 
 ## Phiên 2026-12-23 (đêm): dọn sạch Tử Vi, đợt 5 — ADR-0032
 - **CEO:** "/goal làm hết kế hoạch đã định.", rồi "Gộp cả ba". PR #110, #111, #113 đã gộp; bản `4606ca55` lên máy chủ 23/12 lúc 23:14, thử ba lá đúng.

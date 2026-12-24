@@ -14,9 +14,8 @@ import { createApp, nextTick } from "vue";
 
 // Bốn khung hình của mục Vũ trụ cần WebGL và số liệu thật — không phải thứ tệp này thử.
 vi.mock("./components/UniverseCore.vue", () => ({ __esModule: true, __v_isVNode: false, default: { render: () => null } }));
-vi.mock("./components/EnergyWeatherPanel.vue", () => ({ __esModule: true, __v_isVNode: false, default: { render: () => null } }));
+vi.mock("./components/vutru/VuTruLucNay.vue", () => ({ __esModule: true, __v_isVNode: false, default: { render: () => null } }));
 vi.mock("./components/SkyChartPanel.vue", () => ({ __esModule: true, __v_isVNode: false, default: { render: () => null } }));
-vi.mock("./components/ZiweiOrbitPanel.vue", () => ({ __esModule: true, __v_isVNode: false, default: { render: () => null } }));
 
 import App from "./App.vue";
 
