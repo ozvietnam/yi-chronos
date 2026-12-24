@@ -11,6 +11,7 @@ from .dai_van import build_dai_van_chart
 from .dung_than import chon_dung_than
 from .ngu_hanh import count_elements
 from .do_vuong import danh_gia_nhat_chu
+from .nguyen_ly import nguyen_ly_cua_la
 from .suc_dung_than import suc_dung_than
 from .than_sat import LOI_DAN_THAN_SAT, detect_than_sat, gom_theo_sao, khong_vong_cua_ngay
 from .thap_than import THAP_THAN_FAMILY, thap_than_of
@@ -189,6 +190,7 @@ def cast_bat_tu(
                                        vuong="Vượng" in dm_assessment["strength_label"]),
         "dai_van": dai_van,
         "dung_than": dung_than,
+        "nguyen_ly": nguyen_ly_cua_la(base["pillars"], dm_assessment, dung_than),
         # cach_cuc is already a dict (classify_cach_cuc returns CachCucResult.to_dict())
         # The dict contains both `cach_name` AND the alias `cach_cuc_label` (added 2026-05-12)
         "cach_cuc": cach_cuc,

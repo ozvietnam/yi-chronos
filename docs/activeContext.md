@@ -4,6 +4,12 @@
 
 **Cập nhật lần cuối:** 2026-12-24 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-24 (chiều): nguyên lý gốc của Tứ Trụ — ADR-0042
+- **CEO:** "Ko có nguyên lí gốc thì luận giải kiểu dịch sách cho vui hả em?" Nhánh `feat/nguyen-ly-goc-tu-tru`, **chờ CEO duyệt gộp.**
+- **Đã làm:** mục «Vì sao lá này đọc như vậy» trên trang, có hình; bộ đo 386 lời bình vận đọc tay từ «Trích Thiên Tủy Xiển Vi»; tài liệu vòng 8.
+- **Kết quả chính:** lẽ cân bằng một mình đúng 201/386; phe mình từ 80% thì lật ngược (vận ghìm được khen 2/21). Bảng điều hầu có gốc ở «Cùng Thông Bảo Giám».
+- **Chưa được:** lá yếu chưa ra lẽ nào; các lẽ này chưa giúp chọn dụng thần hay hơn, nên dụng thần giữ nguyên.
+
 ## Phiên 2026-12-24 (trưa, sau cùng): trang Tứ Trụ theo sách đã lên máy chủ — PR #121, ADR-0037
 - **CEO:** "Duyệt gộp". Bản trên máy chủ là `01600b1b`; năm lá thử (kể cả người sinh ở miền Nam năm 1970) giống hệt máy dev từng chữ.
 - **Cổng kiểm tra từng quá 25 phút trên GitHub:** mỗi lần lập lá máy quét lại 91 ngày lịch để tìm tiết khí. Nay cả hệ đọc chung một bảng theo năm,
