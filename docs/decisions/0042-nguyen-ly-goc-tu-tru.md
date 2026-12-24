@@ -1,7 +1,7 @@
 # ADR-0042: Trang Tứ Trụ nói rõ vì sao đọc như vậy, ghi bậc của từng bước
 
 - Ngày: 2026-12-24
-- Trạng thái: chờ CEO duyệt gộp
+- Trạng thái: CEO duyệt 24/12/2026; PR #132 đã gộp và lên máy chủ cùng ngày (`main` = `e01d9018`)
 
 ## Bối cảnh
 Sau ADR-0037, trang Tứ Trụ chỉ còn lời sách có số trang. CEO chỉ ra phần còn thiếu: không có nguyên lý gốc thì chỉ là dịch sách.

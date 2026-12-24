@@ -213,7 +213,7 @@
    - [x] **Tứ Trụ đợt chín** (24/12): mục «Mười thần ở từng trụ» (36 câu, tr. 89–96); dụng thần vắng mặt thì lấy bậc thay thế của tr. 99 (chừng 6% số lá); đo trên lá của «Trích Thiên Tủy» (vượng nhược 32/34, dụng thần 33/86); bỏ mười tám khối ẩn không nguồn của bài luận (báo cáo, mục 2j).
    - [x] **Tứ Trụ đợt mười** (24/12): đối chiếu lời luận với «Trích Thiên Tủy», «Dự báo theo Tử Bình», «Tự xem vận mệnh»; trang bày chỗ các sách cùng nói và nói khác theo từng lá; đọc lại trọn trang sau khi gộp, sửa ba lỗi (tỉ lệ 100%, hình của đại vận, bán hợp) (báo cáo, mục 2k).
    - [x] **Tứ Trụ đợt mười một** (24/12): dụng thần có lực hay không (tr. 97, 382); vận và năm bị chữ trong lá chặn (tr. 282); can với chi trong một vận; đọc nốt phần lý của «Trích Thiên Tủy»; đọc trọn hai lá nữ trên trang thật, sửa sáu chỗ; gộp PR #123–#125 (báo cáo, mục 2l).
-  - [ ] **Nguyên lý gốc của Tứ Trụ** (24/12, ADR-0042): mục «Vì sao lá này đọc như vậy», bộ đo 386 lời bình vận, tài liệu vòng 8; chờ CEO duyệt gộp. Còn ngỏ: lá yếu, và chọn dụng thần.
+  - [x] **Nguyên lý gốc của Tứ Trụ** (24/12, ADR-0042): mục «Vì sao lá này đọc như vậy», bộ đo 386 lời bình vận, tài liệu vòng 8; PR #132 đã gộp + lên máy chủ 24/12. Còn ngỏ: lá yếu, và chọn dụng thần.
    - [ ] Tứ Trụ: mười câu tính cách theo tên dụng thần, chương «Tu hành», việc trang báo «nên đọc hai cách» cho hơn một phần ba số lá — **chờ CEO quyết** (báo cáo, mục 6).
    - [ ] Tám loại câu sách Tứ Trụ để ngoài sổ (sống chết, chê hạnh kiểm, nhiều vợ, bệnh nặng, chức quan xưa, người thân sống chết, sinh trai gái, cha mẹ tái hôn) — **chờ CEO quyết** (báo cáo, mục 6)
    - [ ] "Soi 4 Sách" dựng lại hay bỏ; "mệnh hợp cách" dựng đủ mười tiêu chuẩn; lời 384 hào cho đại vận Hà Lạc — **chờ CEO quyết** (báo cáo, mục 6)
