@@ -16,6 +16,9 @@
 ### Local patches applied
 
 - `kinqimen.py` line 9: `import config` → `from . import config`
+- `config.py` (24/12/2026, ADR-0039): trụ năm, trụ tháng và tiết khí lấy ở `core/tiet_khi.py`, theo đúng phút giao tiết và giờ Việt Nam.
+  Bản gốc đổi trụ tháng từ đầu ngày, và so giờ nhập với giờ Bắc Kinh nên tiết khí (kéo theo cục) đổi trễ một giờ.
+  Đã bỏ phần dò kinh độ Mặt trời bằng `ephem`, `find_lunar_month`, `lunar_date_d` vì không còn ai gọi.
 - Added `__init__.py` to expose `Qimen` class
 - Removed `__pycache__/`
 

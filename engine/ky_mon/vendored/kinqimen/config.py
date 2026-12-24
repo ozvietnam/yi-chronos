@@ -6,11 +6,12 @@ Created on Wed May 17 11:55:49 2023
 """
 
 import re
-import math
 import datetime
 from itertools import cycle, repeat
 from sxtwl import fromSolar
 import ephem
+
+from core.tiet_khi import can_chi_nam_thang, tiet_khi_hien_tai
 
 cnum = list("一二三四五六七八九十")
 #干支
@@ -120,6 +121,19 @@ def findyuen_minute(year, month, day, hour, minute):
 def find_wx_relation(zhi1, zhi2):
     combine_zhi = Ganzhiwuxing(zhi1) + Ganzhiwuxing(zhi2)
     return multi_key_dict_get(wuxing_relation_2, combine_zhi)
+#YI-Chronos (ADR-0039): giờ giao tiết lấy ở `core/tiet_khi.py`, chung một nguồn với Bát Tự.
+#Giờ nhập là giờ thứ 7 (giờ lập lá, ADR-0040); bản gốc so giờ nhập với giờ Bắc Kinh.
+_GIO_LAP_LA = datetime.timezone(datetime.timedelta(hours=7))
+
+def _thoi_diem(year, month, day, hour, minute):
+    return datetime.datetime(year, month, 1, tzinfo=_GIO_LAP_LA) + datetime.timedelta(
+        days=day - 1, hours=hour, minutes=minute)
+
+def _nam_thang_gz(year, month, day, hour, minute):
+    """Trụ năm, trụ tháng đổi đúng phút giao tiết (bản gốc đổi từ đầu ngày)."""
+    nam, thang = can_chi_nam_thang(_thoi_diem(year, month, day, hour, minute))
+    return jiazi()[nam], jiazi()[thang]
+
 #換算干支
 def gangzhi1(year, month, day, hour, minute):
     if hour == 23:
@@ -136,19 +150,12 @@ def gangzhi1(year, month, day, hour, minute):
             str(hour).zfill(2)))
     dd = list(d.tuple())
     cdate = fromSolar(dd[0], dd[1], dd[2])
-    yTG,mTG,dTG,hTG = "{}{}".format(
-        tian_gan[cdate.getYearGZ().tg],
-        di_zhi[cdate.getYearGZ().dz]), "{}{}".format(
-            tian_gan[cdate.getMonthGZ().tg],
-            di_zhi[cdate.getMonthGZ().dz]), "{}{}".format(
-                tian_gan[cdate.getDayGZ().tg],
-                di_zhi[cdate.getDayGZ().dz]), "{}{}".format(
-                    tian_gan[cdate.getHourGZ(dd[3]).tg],
-                    di_zhi[cdate.getHourGZ(dd[3]).dz])
-    if year < 1900:
-        mTG1 = find_lunar_month(yTG).get(lunar_date_d(year, month, day).get("月"))
-    else:
-        mTG1 = mTG
+    yTG, mTG1 = _nam_thang_gz(year, month, day, hour, minute)
+    dTG,hTG = "{}{}".format(
+        tian_gan[cdate.getDayGZ().tg],
+        di_zhi[cdate.getDayGZ().dz]), "{}{}".format(
+            tian_gan[cdate.getHourGZ(dd[3]).tg],
+            di_zhi[cdate.getHourGZ(dd[3]).dz])
     hTG1 = find_lunar_hour(dTG).get(hTG[1])
     return [yTG, mTG1, dTG, hTG1]
 
@@ -167,19 +174,12 @@ def gangzhi(year, month, day, hour, minute):
             str(hour).zfill(2)))
     dd = list(d.tuple())
     cdate = fromSolar(dd[0], dd[1], dd[2])
-    yTG,mTG,dTG,hTG = "{}{}".format(
-        tian_gan[cdate.getYearGZ().tg],
-        di_zhi[cdate.getYearGZ().dz]), "{}{}".format(
-            tian_gan[cdate.getMonthGZ().tg],
-            di_zhi[cdate.getMonthGZ().dz]), "{}{}".format(
-                tian_gan[cdate.getDayGZ().tg],
-                di_zhi[cdate.getDayGZ().dz]), "{}{}".format(
-                    tian_gan[cdate.getHourGZ(dd[3]).tg],
-                    di_zhi[cdate.getHourGZ(dd[3]).dz])
-    if year < 1900:
-        mTG1 = find_lunar_month(yTG).get(lunar_date_d(year, month, day).get("月"))
-    else:
-        mTG1 = mTG
+    yTG, mTG1 = _nam_thang_gz(year, month, day, hour, minute)
+    dTG,hTG = "{}{}".format(
+        tian_gan[cdate.getDayGZ().tg],
+        di_zhi[cdate.getDayGZ().dz]), "{}{}".format(
+            tian_gan[cdate.getHourGZ(dd[3]).tg],
+            di_zhi[cdate.getHourGZ(dd[3]).dz])
     hTG1 = find_lunar_hour(dTG).get(hTG[1])
     zi = gangzhi1(year, month, day, 0, 0)[3]
     if minute < 10 and minute >=0:
@@ -205,21 +205,6 @@ def shun(gz):
     if shun_value < 0:
         shun_value = shun_value+12
     return {0:"戊", 10:"己", 8:"庚", 6:"辛", 4:"壬", 2:"癸"}.get(shun_value)
-#五虎遁，起正月
-def find_lunar_month(year):
-    fivetigers = {
-    tuple(list('甲己')):'丙寅',
-    tuple(list('乙庚')):'戊寅',
-    tuple(list('丙辛')):'庚寅',
-    tuple(list('丁壬')):'壬寅',
-    tuple(list('戊癸')):'甲寅'
-    }
-    if multi_key_dict_get(fivetigers, year[0]) == None:
-        result = multi_key_dict_get(fivetigers, year[1])
-    else:
-        result = multi_key_dict_get(fivetigers, year[0])
-    return dict(zip(range(1,13),new_list(jiazi(), result)[:12]))
-
 #五鼠遁，起子時
 def find_lunar_hour(day):
     fiverats = {
@@ -272,13 +257,6 @@ def ke_jiazi_d(hour):
     t = [f"{h}:{m}0" for h in range(24) for m in range(6)]
     minutelist = dict(zip(t, cycle(repeat_list(1, find_lunar_ke(hour)))))
     return minutelist
-
-#農曆
-def lunar_date_d(year, month, day):
-    day = fromSolar(year, month, day)
-    return {"年":day.getLunarYear(),
-            "月": day.getLunarMonth(),
-            "日":day.getLunarDay()}
 
 #日空時空
 def daykong_shikong(year, month, day, hour, minute):
@@ -642,93 +620,19 @@ def gong_wangzhuai():
     new_dict = new_list(wangzhuai_num, wz)
     return dict(zip(new_dict, wangzhuai))
 
-def ecliptic_lon(jd_utc):
-    s=ephem.Sun(jd_utc)
-    equ=ephem.Equatorial(s.ra,s.dec,epoch=jd_utc)
-    e=ephem.Ecliptic(equ)
-    return e.lon
-
-def sta(jd):
-    e=ecliptic_lon(jd)
-    n=int(e*180.0/math.pi/15)
-    return n
-
-def iteration(jd,sta):
-    s1=sta(jd)
-    s0=s1
-    dt=1.0
-    while True:
-        jd+=dt
-        s=sta(jd)
-        if s0!=s:
-            s0=s
-            dt=-dt/2
-        if abs(dt)<0.0000001 and s!=s1:
-            break
-    return jd
-
-def change(year, month, day, hour, minute):
-    changets = ephem.Date("{}/{}/{} {}:{}:00".format(str(year).zfill(4),
-                                               str(month).zfill(2),
-                                               str(day).zfill(2),
-                                               str(hour).zfill(2),
-                                               str(minute).zfill(2)))
-    return ephem.Date(changets - 24 * ephem.hour *30)
+#YI-Chronos (ADR-0039): 冬至 là số 0 trong `core.tiet_khi`, là số 18 trong `jieqi_name`.
+def _tiet_khi(year, month, day, hour, minute):
+    so, luc = tiet_khi_hien_tai(_thoi_diem(year, month, day, hour, minute))
+    return jieqi_name[(so + 18) % 24], luc.astimezone(_GIO_LAP_LA)
 
 def jq(year, month, day, hour, minute):
-    current = ephem.Date("{}/{}/{} {}:{}:00".format(str(year).zfill(4),
-                                              str(month).zfill(2),
-                                              str(day).zfill(2),
-                                              str(hour).zfill(2),
-                                              str(minute).zfill(2)))
-    jd = change(year, month, day, hour, minute)
-    result = []
-    e=ecliptic_lon(jd)
-    n=int(e*180.0/math.pi/15)+1
-    for i in range(3):
-        if n>=24:
-            n-=24
-        jd=iteration(jd,sta)
-        d=ephem.Date(jd+1/3).tuple()
-        dt = ephem.Date("{}/{}/{} {}:{}:00.00".format(d[0],
-                                                d[1],
-                                                d[2],
-                                                d[3],
-                                                d[4]).split(".")[0])
-        time_info = {dt:jieqi_name[n]}
-        n+=1
-        result.append(time_info)
-    j = [list(i.keys())[0] for i in result]
-    if current > j[0] and current > j[1] and current > j[2]:
-        return list(result[2].values())[0]
-    if current > j[0] and current > j[1] and current <= j[2]:
-        return list(result[1].values())[0]
-    if current >= j[1] and current < j[2]:
-        return list(result[1].values())[0]
-    if current < j[1] and current < j[2]:
-        return list(result[0].values())[0]
+    return _tiet_khi(year, month, day, hour, minute)[0]
 
 def jq_distance(year, month, day, hour, minute):
-    current = "{}/{}/{} {}:{}:00".format(str(year).zfill(4),
-                                         str(month).zfill(2),
-                                         str(day).zfill(2),str(hour).zfill(2),
-                                         str(minute).zfill(2))
-    jd = change(year, month, day, hour, minute)
-    result = {}
-    e=ecliptic_lon(jd)
-    n=int(e*180.0/math.pi/15)+1
-    for i in range(12):
-        if n>=24:
-            n-=24
-        jd=iteration(jd,sta)
-        d=ephem.Date(jd+1/3).tuple()
-        dt = "{}/{}/{} {}:{}:00.00".format(d[0],d[1],d[2],
-                                           str(d[3]).zfill(2),
-                                           str(d[4]).zfill(2)).split(".")[0]
-        time_info = {jieqi_name[n]:dt}
-        n+=1
-        result.update(time_info)
-    return result, current
+    """({tiết khí đang chạy: lúc giao}, lúc đang xét), cùng theo giờ thứ 7."""
+    ten, luc = _tiet_khi(year, month, day, hour, minute)
+    khuon = "%Y/%m/%d %H:%M:%S"
+    return {ten: luc.strftime(khuon)}, _thoi_diem(year, month, day, hour, minute).strftime(khuon)
 
 
 if __name__ == '__main__':

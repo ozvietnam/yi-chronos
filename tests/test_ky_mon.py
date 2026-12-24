@@ -808,3 +808,59 @@ def test_personal_reading_weaves_cell_deep():
         for layer in layers:
             if layer:
                 assert isinstance(layer, dict) and len(layer) >= 2
+
+
+# ── Giờ giao tiết (ADR-0039, phần bổ sung) ──────────────────────────────────
+# «Kỳ Môn Độn Giáp», Đàm Liên, tr. 64: ngày đã tới tiết khí mà chưa tới giờ giao thì
+# "vẫn được tính là của tiết khí trước".
+
+
+def _tru_va_tiet(nam, thang, ngay, gio, phut):
+    from engine.ky_mon import cast
+
+    r = cast(nam, thang, ngay, gio, phut)
+    return r["tu_tru"]["year"]["zh"], r["tu_tru"]["month"]["zh"], r["tiet_khi_vn"]
+
+
+def test_lap_xuan_1990_doi_dung_phut_theo_gio_viet_nam():
+    """Lập xuân 1990 giao lúc 09:14 giờ Việt Nam (10:14 Bắc Kinh)."""
+    assert _tru_va_tiet(1990, 2, 4, 0, 30) == ("己巳", "丁丑", "Đại Hàn")
+    assert _tru_va_tiet(1990, 2, 4, 9, 10) == ("己巳", "丁丑", "Đại Hàn")
+    assert _tru_va_tiet(1990, 2, 4, 9, 20) == ("庚午", "戊寅", "Lập Xuân")
+    # 23 giờ đêm hôm trước đã sang ngày can chi mới, nhưng chưa sang tháng mới
+    assert _tru_va_tiet(1990, 2, 3, 23, 30) == ("己巳", "丁丑", "Đại Hàn")
+
+
+@pytest.mark.parametrize("nam", [1899, 1968, 1990, 2026])
+def test_tru_thang_ky_mon_trung_bat_tu_hai_ben_moi_moc(nam):
+    from datetime import timedelta, timezone
+
+    from core.chronos import calculate_chronos_state
+    from core.tiet_khi import TEN_TIET_KHI, tiet_khi_trong_nam
+    from engine.ky_mon.vendored.kinqimen import config
+
+    can = dict(zip("甲乙丙丁戊己庚辛壬癸", "Giáp Ất Bính Đinh Mậu Kỷ Canh Tân Nhâm Quý".split()))
+    chi = dict(zip("子丑寅卯辰巳午未申酉戌亥", "Tý Sửu Dần Mão Thìn Tỵ Ngọ Mùi Thân Dậu Tuất Hợi".split()))
+    gio_viet = timezone(timedelta(hours=7))
+    for so, moc in tiet_khi_trong_nam(nam):
+        for lech, so_dung in ((-2, (so - 1) % 24), (2, so)):
+            luc = (moc.astimezone(gio_viet) + timedelta(minutes=lech)).replace(second=0, microsecond=0)
+            a = (luc.year, luc.month, luc.day, luc.hour, luc.minute)
+            tru_nam, tru_thang = config.gangzhi(*a)[:2]
+            bat_tu = calculate_chronos_state(luc.isoformat(), "Etc/GMT-7").ganzhi
+            assert f"{can[tru_nam[0]]} {chi[tru_nam[1]]}" == bat_tu.year, luc
+            assert f"{can[tru_thang[0]]} {chi[tru_thang[1]]}" == bat_tu.month, luc
+            assert config.jieqi_name.index(config.jq(*a)) == (so_dung + 18) % 24, (luc, TEN_TIET_KHI[so_dung])
+
+
+@pytest.mark.parametrize("phuong_phap", ["chabu", "zhirun"])
+def test_nua_nam_duong_am_dao_dung_phut_dong_chi(phuong_phap):
+    """Đông chí 2026 giao lúc 03:50 ngày 22/12 giờ Việt Nam: cục Âm đảo sang cục Dương ở phút ấy."""
+    from engine.ky_mon import cast
+
+    truoc = cast(2026, 12, 22, 3, 40, method=phuong_phap)
+    sau = cast(2026, 12, 22, 4, 0, method=phuong_phap)
+    assert (truoc["tiet_khi_vn"], sau["tiet_khi_vn"]) == ("Đại Tuyết", "Đông Chí")
+    assert sau["bai_cuc"]["duong_am"] == "Dương Cục"
+    if phuong_phap == "chabu":
+        assert truoc["bai_cuc"]["duong_am"] == "Âm Cục"
