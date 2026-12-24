@@ -1,6 +1,9 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
 import { isOwner } from "../stores/authStore.js";
+import { muiDangNhap } from "../lib/dongHo.js";
+import { loiDeHieu } from "../lib/loiDeHieu.js";
+import GioDongHo from "./GioDongHo.vue";
 
 const now = new Date();
 const form = ref({
@@ -13,6 +16,13 @@ const form = ref({
   task: "Quan-sát chung",  // default
   question: ""
 });
+
+// Ngày giờ đang nhập, dạng "1970-06-15T07:30": để biết đồng hồ năm ấy có chạy sớm không (ADR-0040)
+const chuoiGio = (f) => {
+  const hai = (n) => String(n ?? "").padStart(2, "0");
+  return `${f.year}-${hai(f.month)}-${hai(f.day)}T${hai(f.hour)}:${hai(f.minute)}`;
+};
+const gioNhap = computed(() => chuoiGio(form.value));
 
 const state = ref(null);
 const loading = ref(false);
@@ -64,10 +74,11 @@ async function readPersonalChart() {
       body: JSON.stringify({
         year: birth.year, month: birth.month, day: birth.day,
         hour: birth.hour, minute: birth.minute,
+        timezone: muiDangNhap(chuoiGio(birth)),
         method: "chabu",
       }),
     });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    if (!r.ok) throw new Error(loiDeHieu(r.status, (await r.json().catch(() => ({}))).detail));
     const j = await r.json();
     personalInsights.value = {
       state: j.ky_mon_state,
@@ -75,7 +86,7 @@ async function readPersonalChart() {
       birth: birth,
     };
   } catch (e) {
-    personalError.value = String(e);
+    personalError.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
     personalLoading.value = false;
   }
@@ -192,17 +203,18 @@ async function cast() {
         day: parseInt(form.value.day),
         hour: parseInt(form.value.hour),
         minute: parseInt(form.value.minute),
+        timezone: muiDangNhap(gioNhap.value),
         method: form.value.method,
         question_text: form.value.question || null,
         task: form.value.task !== "Quan-sát chung" ? form.value.task : null,
       })
     });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    if (!r.ok) throw new Error(loiDeHieu(r.status, (await r.json().catch(() => ({}))).detail));
     const j = await r.json();
     state.value = j.ky_mon_state;
     showDetailBan.value = false; // reset collapsed mỗi lần cast mới
   } catch (e) {
-    error.value = String(e);
+    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
     loading.value = false;
   }
@@ -354,11 +366,15 @@ const catHungClass = (label) => {
           <select v-model="form.method">
             <option value="chabu">Chabu 拆補 (giờ, phổ thông)</option>
             <option value="zhirun">Zhirun 置閏 (giờ, lịch nhuận)</option>
-            <option value="minute">Phân gia 分家 (phút, chính xác)</option>
+            <option value="minute">Khắc gia 刻家 (mười phút một bàn)</option>
             <option value="gpan">Kim Hàm Ngọc Kính 金函玉鏡 (ngày)</option>
           </select>
         </label>
       </div>
+      <GioDongHo :sinh="gioNhap" chi-nho />
+      <p v-if="form.method === 'minute'" class="km-method-note">
+        Cách theo khắc chưa có sách nào trong thư viện để đối chiếu. Bàn lập theo mã nguồn mở kinqimen, bạn xem để tham khảo.
+      </p>
       <label class="km-question">Câu hỏi (tuỳ chọn)
         <input type="text" v-model="form.question" placeholder="VD: Khoảnh khắc này phản chiếu điều gì?" />
       </label>
@@ -654,7 +670,7 @@ const catHungClass = (label) => {
 </template>
 
 <style scoped>
-.ky-mon-panel { max-width: 1200px; margin: 0 auto; padding: 16px; color: #e2e8f0; }
+.ky-mon-panel { width: 100%; min-width: 0; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 16px; color: #e2e8f0; overflow-wrap: break-word; }
 .km-header h2 { margin: 0; font-size: 1.6rem; color: #d4a574; }
 .km-zh { font-size: 1.1rem; opacity: 0.7; margin-left: 8px; }
 .km-subtitle { margin: 8px 0 4px; color: #cbd5e1; line-height: 1.5; }
@@ -844,8 +860,9 @@ const catHungClass = (label) => {
 .km-form { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
 .km-form h3 { margin: 0 0 12px; color: #d4a574; font-size: 1.1rem; }
 .km-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
-.km-form-grid label { display: flex; flex-direction: column; font-size: 0.85rem; color: #94a3b8; }
-.km-form-grid input, .km-form-grid select { margin-top: 4px; padding: 6px 8px; background: #0f172a; border: 1px solid #334155; color: #e2e8f0; border-radius: 4px; }
+.km-method-note { margin: 10px 0 0; color: var(--read-text-dim); font-size: 0.95rem; line-height: 1.6; }
+.km-form-grid label { min-width: 0; display: flex; flex-direction: column; font-size: 0.85rem; color: #94a3b8; }
+.km-form-grid input, .km-form-grid select { width: 100%; min-width: 0; box-sizing: border-box; margin-top: 4px; padding: 6px 8px; background: #0f172a; border: 1px solid #334155; color: #e2e8f0; border-radius: 4px; }
 .km-question { display: flex; flex-direction: column; margin-top: 12px; font-size: 0.85rem; color: #94a3b8; }
 .km-question input { margin-top: 4px; padding: 6px 8px; background: #0f172a; border: 1px solid #334155; color: #e2e8f0; border-radius: 4px; }
 .km-actions { display: flex; gap: 8px; margin-top: 16px; }
@@ -966,7 +983,7 @@ const catHungClass = (label) => {
 .km-row-val { color: #e2e8f0; }
 .km-row-cat { font-size: 0.65rem; opacity: 0.7; }
 .km-row-tag { font-size: 0.6rem; padding: 1px 4px; border-radius: 2px; background: #d4a574; color: #1e293b; }
-.km-row-can { background: rgba(212, 165, 116, 0.05); }
+.km-row-can { grid-template-columns: auto minmax(0, 1fr) auto; background: rgba(212, 165, 116, 0.05); }
 
 .ch-dai-cat { background: rgba(134, 239, 172, 0.12); }
 .ch-cat { background: rgba(134, 239, 172, 0.06); }

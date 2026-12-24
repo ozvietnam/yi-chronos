@@ -2511,6 +2511,16 @@ def ha_lac_luan_giai_sau(request: HaLacCastRequest) -> dict[str, object]:
     }
 
 
+def _gio_ky_mon(request: KyMonCastRequest) -> dict[str, int]:
+    """Giờ trên đồng hồ → giờ lập bàn: lùi theo đồng hồ Việt Nam 1943–1975 như mọi lá số (ADR-0040)."""
+    try:
+        giay = datetime(request.year, request.month, request.day, request.hour, request.minute)
+    except ValueError:
+        raise HTTPException(422, "Ngày giờ không có thật, bạn xem lại ngày, tháng, giờ, phút.") from None
+    luc = datetime.fromisoformat(doi_gio.gio_chuan(giay.isoformat(), request.timezone))
+    return {"year": luc.year, "month": luc.month, "day": luc.day, "hour": luc.hour, "minute": luc.minute}
+
+
 @app.post("/api/ky-mon/cast")
 def ky_mon_cast(request: KyMonCastRequest) -> dict[str, object]:
     """Cast a Kỳ Môn Độn Giáp chart (奇門遁甲).
@@ -2524,14 +2534,7 @@ def ky_mon_cast(request: KyMonCastRequest) -> dict[str, object]:
     """
     from engine.ky_mon import cast as cast_ky_mon, analyze_for_task
 
-    result = cast_ky_mon(
-        year=request.year,
-        month=request.month,
-        day=request.day,
-        hour=request.hour,
-        minute=request.minute,
-        method=request.method,
-    )
+    result = cast_ky_mon(**_gio_ky_mon(request), method=request.method)
 
     if request.task:
         result["task_analysis"] = analyze_for_task(result, request.task)
@@ -2570,10 +2573,7 @@ def ky_mon_personal_reading(request: KyMonCastRequest) -> dict[str, object]:
     """
     from engine.ky_mon import cast as cast_ky_mon, interpret_personal_chart
 
-    state = cast_ky_mon(
-        year=request.year, month=request.month, day=request.day,
-        hour=request.hour, minute=request.minute, method=request.method,
-    )
+    state = cast_ky_mon(**_gio_ky_mon(request), method=request.method)
     insights = interpret_personal_chart(state)
 
     return {

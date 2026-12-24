@@ -366,9 +366,8 @@ def qimen_ju_name_ke(year, month, day, hour, minute):
     find_yingyang = multi_key_dict_get({tuple(list('子丑寅卯辰巳')):"陽遁",
                                         tuple(list('午未申酉戌亥')):"陰遁" },
                                        hgz[1])
-    qu = multi_key_dict_get({tuple(new_list(jieqi_name,"冬至")[0:12]):"一七四",
-                             tuple(new_list(jieqi_name,"夏至")[0:12]):"九三六"},
-                            jq(year,month, day,hour, minute))
+    #YI-Chronos: theo bản sửa của tác giả (2026) — giờ dương 一七四, giờ âm 九三六, không theo nửa năm
+    qu = {"陽遁":"一七四", "陰遁":"九三六"}[find_yingyang]
     find_yuen = findyuen_minute(year, month, day, hour, minute)
     return "{}{}局{}".format(find_yingyang, qu[dict(zip(["上元","中元","下元"],
                                                        [0,1,2])).get(find_yuen)],
@@ -408,9 +407,8 @@ def zhifu_pai(year, month, day, hour, minute, option):
     return {"陰":dict(zip(jiazi()[0::10], yinlist)),
             "陽":dict(zip(jiazi()[0::10], yanglist))}.get(yinyang)
 
-def zhifu_pai_ke(year, month, day, hour, minute, option):
-    qmju = {1:qimen_ju_name_chaibu(year, month, day, hour, minute),
-            2:qimen_ju_name_zhirun(year, month, day, hour, minute)}.get(option)
+def zhifu_pai_ke(year, month, day, hour, minute):
+    qmju = qimen_ju_name_ke(year, month, day, hour, minute)
     yinyang = qmju[0]
     kook =  qmju[2]
     pai = {"陽":{"一":"九八七一二三四五六",
@@ -452,9 +450,8 @@ def zhishi_pai(year, month, day, hour, minute, option):
     return {"陰":dict(zip(jiazi()[0::10], yinlist1)),
             "陽":dict(zip(jiazi()[0::10], yanglist1))}.get(yinyang)
 
-def zhishi_pai_ke(year, month, day, hour, minute, option):
-    qmju = {1:qimen_ju_name_chaibu(year, month, day, hour, minute),
-            2:qimen_ju_name_zhirun(year, month, day, hour, minute)}.get(option)
+def zhishi_pai_ke(year, month, day, hour, minute):
+    qmju = qimen_ju_name_ke(year, month, day, hour, minute)
     yinyang = qmju[0]
     kook = qmju[2]
     new_kook = new_list(cnumber, kook)
@@ -482,9 +479,9 @@ def pan_door(year, month, day, hour, minute, option):
               "陰":new_list(list(reversed(door_r)), starting_door)}
     return dict(zip(gong_reorder,yydoor.get(qmju[0])))
 
-def pan_door_minute(year, month, day, hour, minute, option):
+def pan_door_minute(year, month, day, hour, minute):
     qimen_ke = qimen_ju_name_ke(year, month, day, hour, minute)
-    zhifu_n_zhishike = zhifu_n_zhishi_ke(year, month, day, hour, minute, option)
+    zhifu_n_zhishike = zhifu_n_zhishi_ke(year, month, day, hour, minute)
     starting_door = zhifu_n_zhishike.get("值使門宮")[0]
     starting_gong = zhifu_n_zhishike.get("值使門宮")[1]
     rotate = {"陽":clockwise_eightgua,
@@ -514,9 +511,9 @@ def pan_star(year, month, day, hour, minute, option):
         gong_reorder = new_list(rotate, starting_gong)
     return dict(zip(gong_reorder,star_reorder)), dict(zip(star_reorder, gong_reorder))
 
-def pan_star_minute(year, month, day, hour, minute, option):
+def pan_star_minute(year, month, day, hour, minute):
     star_r = list("蓬任沖輔英禽柱心")
-    zhifu_n_zhishi = zhifu_n_zhishi_ke(year, month, day, hour, minute, option)
+    zhifu_n_zhishi = zhifu_n_zhishi_ke(year, month, day, hour, minute)
     qimen_ke = qimen_ju_name_ke(year, month, day, hour, minute)
     starting_star = zhifu_n_zhishi.get("值符星宮")[0].replace("芮", "禽")
     starting_gong = zhifu_n_zhishi.get("值符星宮")[1]
@@ -545,8 +542,8 @@ def pan_god(year, month, day, hour, minute, option):
     return dict(zip(gong_reorder,{"陽":list("符蛇陰合勾雀地天"),
                                   "陰":list("符蛇陰合虎玄地天")}.get(qmju[0])))
 
-def pan_god_minute(year, month, day, hour, minute, option):
-    zfzs = zhifu_n_zhishi_ke(year, month, day, hour, minute, option)
+def pan_god_minute(year, month, day, hour, minute):
+    zfzs = zhifu_n_zhishi_ke(year, month, day, hour, minute)
     starting_gong = zfzs.get("值符星宮")[1]
     qmke = qimen_ju_name_ke(year, month, day, hour, minute)
     rotate = {"陽":clockwise_eightgua,
@@ -582,27 +579,28 @@ def zhifu_n_zhishi(year, month, day, hour, minute, option):
             "值符星宮":[dict(zip(zf_keys, b)).get(chour),dict(zip(zf_keys, c)).get(chour)], 
             "值使門宮":[door,dict(zip(zspai_keys,d)).get(chour)]}
 
-def zhifu_n_zhishi_ke(year, month, day, hour, minute, option):
+def zhifu_n_zhishi_ke(year, month, day, hour, minute):
+    """Như `zhifu_n_zhishi`, thay trụ giờ bằng trụ khắc và cục giờ bằng cục khắc."""
     gongs_code = dict(zip(cnumber, eight_gua))
     gz = gangzhi(year, month, day, hour, minute)
-    hgan = dict(zip(tian_gan,range(0,11))).get(gz[4][0])
-    chour = multi_key_dict_get(liujiashun_dict(),gz[4])
-    ed = list("休死傷杜中開驚生景")
-    eg = list("蓬芮沖輔禽心柱任英")
-    zspai_list = list(zhishi_pai_ke(year, month, day, hour, minute, option).values())
-    zspai_keys = list(zhishi_pai_ke(year, month, day, hour, minute, option).keys())
-    doorlist = list(map(lambda i: dict(zip(cnumber, ed)).get(i[0]), zspai_list))
-    door = dict(zip(zspai_keys, doorlist)).get(chour)
+    hgan = tian_gan.index(gz[4][0])
+    chour = multi_key_dict_get(liujiashun_dict(), gz[4])
+    jj = {"甲子":"戊","甲戌":"己","甲申":"庚","甲午":"辛","甲辰":"壬","甲寅":"癸"}
+    zf = zhifu_pai_ke(year, month, day, hour, minute).get(chour)
+    zs = zhishi_pai_ke(year, month, day, hour, minute).get(chour)
+    door = dict(zip(cnumber, list("休死傷杜中開驚生景"))).get(zs[0])
     if door == "中":
         door = "死"
-    zf_ke_keys = list(zhifu_pai_ke(year, month, day, hour, minute, option).keys())
-    zf_ke_values = list(zhifu_pai_ke(year, month, day, hour, minute, option).values())
-    blist = list(map(lambda i:gongs_code.get(i[hgan]), zf_ke_values))
-    godlist = list(map(lambda i:dict(zip(cnumber, eg)).get(i[0]),zf_ke_values))
-    zhifu_star = [dict(zip(zf_ke_keys, godlist)).get(chour),dict(zip(zf_ke_keys, blist)).get(chour)]
-    sdoor = list(map(lambda i:gongs_code.get(i[hgan]), zf_ke_values))
-    zhifu_door = [door,dict(zip(zf_ke_keys,sdoor)).get(chour)]
-    return {"值符星宮":zhifu_star, "值使門宮":zhifu_door}
+    return {"值符天干": [chour, jj.get(chour)],
+            "值符星宮": [dict(zip(cnumber, list("蓬芮沖輔禽心柱任英"))).get(zf[0]), gongs_code.get(zf[hgan])],
+            "值使門宮": [door, gongs_code.get(zs[hgan])]}
+
+#YI-Chronos: can trên thiên bàn đi theo sao của nó, sao lấy can ở cung gốc trên địa bàn («Kỳ Môn Độn Giáp», Đàm Liên,
+#tr. 80: "Trực Phù tuỳ thời theo thiên Can"). Thiên Cầm gửi ở Khôn; can trung cung để tại chỗ.
+_CUNG_GOC_CUA_SAO = dict(zip("蓬芮沖輔禽心柱任英", "坎坤震巽坤乾兌艮離"))
+
+def thien_ban(dia_ban, sao):
+    return {**{cung: dia_ban[_CUNG_GOC_CUA_SAO[s]] for cung, s in sao.items()}, "中": dia_ban["中"]}
 
 def gong_wangzhuai():
     wangzhuai = list("旺相胎沒死囚休廢")

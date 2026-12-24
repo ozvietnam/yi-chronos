@@ -40,14 +40,14 @@ So với kinh độ Mặt trời của bảng JPL, không qua thư viện lịch
 - Mai Hoa lấy chi năm theo Lập xuân: câu còn ngỏ số 2 của ADR-0034.
 
 ## Bổ sung 2026-12-24 (chiều): Kỳ Môn
-CEO: "sửa luôn trụ tháng bên Kỳ Môn". Nhánh `fix/ky-mon-tru-thang`, chờ CEO duyệt gộp.
+CEO: "sửa luôn trụ tháng bên Kỳ Môn". PR #137, CEO duyệt, đã gộp và lên máy chủ 24/12 (`8440ca0f`).
 
 - **Trụ tháng, trụ năm:** lấy cùng `core/tiet_khi.py` với Bát Tự. Bản gốc đổi từ đầu ngày; trước năm 1900 lại lấy theo tháng âm lịch.
 - **Tiết khí, kéo theo cục và cả bàn:** đo mới lộ. Bản gốc đem giờ nhập (giờ Việt Nam) so với giờ Bắc Kinh, nên tiết khí đổi trễ đúng
   một giờ. Sửa cùng lúc, vì nếu không thì trong giờ ấy bàn ghi tháng Dần mà tiết vẫn là Đại hàn.
 - **Sách:** «Kỳ Môn Độn Giáp», Đàm Liên, tr. 64: muốn tính tỉ mỉ phải biết giờ giao tiết; ngày đã tới tiết khí mà chưa tới giờ giao thì
   "vẫn được tính là của tiết khí trước".
-- **Giờ nhập hiểu là giờ thứ 7.** Kỳ Môn không nhận nơi sinh, nên chưa lùi giờ cho người sinh 1943–1975 (ADR-0040): việc còn lại.
+- **Giờ nhập hiểu là giờ thứ 7.** Lùi giờ cho người sinh 1943–1975: xem bổ sung 2.
 
 So với kinh độ Mặt trời của bảng JPL:
 
@@ -57,3 +57,18 @@ So với kinh độ Mặt trời của bảng JPL:
 | 4.104 thời điểm sát mốc (3 phút tới 10 giờ) | 801 tháng, 66 năm, 1.366 tiết khí | 0 |
 
 Để lại, chưa có sách phân xử: `moonhorse` (天馬) của mã ngoài tra theo chi NGÀY, tên gọi thì là ngựa của THÁNG. Màn hình không hiện sao này.
+
+## Bổ sung 2, 2026-12-24 (tối): bàn theo khắc, can thiên bàn, lùi giờ
+CEO: "Đưa lên luôn. Và hoàn thành goal". Nhánh `fix/ky-mon-phut-va-lui-gio`.
+
+- **Bàn theo khắc (cách "phút") báo lỗi ở 106 trên 600 thời điểm.** Mã ngoài trộn hai cục trong một bàn: địa bàn theo khắc, Trực Phù và Trực Sử
+  theo giờ. Tác giả đã sửa thành một cục trong bản 2026; ta làm theo. 1.500 thời điểm, đủ 36 trường hợp cục và tuần: khớp hết bảng của tác giả.
+- **Chưa có sách.** Cả thư viện không cuốn nào dạy lập bàn theo khắc; căn cứ duy nhất là mã của tác giả. Màn hình nói thẳng điều đó, tên đổi từ
+  "Phân gia (phút, chính xác)" thành "Khắc gia (mười phút một bàn)".
+- **Can thiên bàn đi theo sao.** «Kỳ Môn Độn Giáp», Đàm Liên, tr. 80: "Trực Phù tuỳ thời theo thiên Can". Với bàn theo giờ, 1.500 thời điểm mỗi cách
+  thì chỉ 17 và 18 thời điểm đổi can, đều là lúc Trực Phù rơi vào trung cung; thêm chừng 17% số bàn trước đây thiếu ô trung cung nay đủ chín ô.
+- **Lùi giờ 1943–1975 (ADR-0040):** hai cổng Kỳ Môn nhận `timezone`, màn hình dùng ô hỏi nơi sinh chung. Áp cho cả bàn hỏi việc: giờ nhập là giờ đồng hồ,
+  của năm nào thì theo đồng hồ năm ấy. Test quét cổng nay thấy cả cổng nhận ngày giờ rời từng ô.
+- **Trên điện thoại** trang Kỳ Môn tràn khỏi màn hình, chữ bị cắt bên phải: đã sửa.
+
+Chưa soát: cách Trí nhuận chưa so với phép của sách.

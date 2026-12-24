@@ -45,31 +45,6 @@ class Qimen:
         except TypeError:
             find_d = config.multi_key_dict_get(ju_day_dict, gz[2][1])
         return find_d
-    #值符
-    def hourganghzi_zhifu(self):
-        """時干支值符"""
-        gz = config.gangzhi(self.year,
-                            self.month,
-                            self.day,
-                            self.hour,
-                            self.minute)
-        jz = config.jiazi()
-        a = list(map(lambda x:config.new_list(jz, x)[0:10],jz[0::10]))
-        b = list(map(lambda x:jz[0::10][x]+config.tian_gan[4:10][x],list(range(0,6))))
-        d = dict(zip(list(map(lambda x: tuple(x),a)),b))
-        return config.multi_key_dict_get(d, gz[3])
-    #分值符
-    def hourganghzi_zhifu_minute(self):
-        """刻家奇門值符"""
-        gz = config.gangzhi(self.year,
-                            self.month,
-                            self.day,
-                            self.hour,
-                            self.minute)
-        jz = config.jiazi()
-        a = list(map(lambda x: tuple(x),list(map(lambda x:config.new_list(jz, x)[0:10],jz[0::10]))))
-        b = list(map(lambda x: jz[0::10][x] + config.tian_gan[4:10][x],list(range(0,6))))
-        return config.multi_key_dict_get(dict(zip(a,b)), gz[4])
     #地盤
     def pan_earth(self, option):
         """時家奇門地盤設置, option 1:拆補 2:置閏"""
@@ -100,217 +75,29 @@ class Qimen:
                         config.new_list(config.cnumber, ke[2]))),
                         {"陽遁":list("戊己庚辛壬癸丁丙乙"),
                          "陰遁":list("戊乙丙丁癸壬辛庚己")}.get(ke[0:2])))
-    #逆地盤
-    def pan_earth_r(self, option):
-        """時家奇門地盤(逆)設置, option 1:拆補 2:置閏"""
-        pan_earth_v = list(self.pan_earth(option).values())
-        pan_earth_k = list(self.pan_earth(option).keys())
-        return dict(zip(pan_earth_v, pan_earth_k))
-
-    def pan_earth_min_r(self):
-        """刻家奇門地盤(逆)設置"""
-        pan_earth_v = list(self.pan_earth_minute().values())
-        pan_earth_k = list(self.pan_earth_minute().keys())
-        return dict(zip(pan_earth_v, pan_earth_k))
-    #天盤
     def pan_sky(self, option):
-        qmju = {
-            1: config.qimen_ju_name_chaibu,
-            2: config.qimen_ju_name_zhirun
-        }.get(option)(self.year,
-                      self.month,
-                      self.day,
-                      self.hour,
-                      self.minute)
-        rotate = {
-            "陽": config.clockwise_eightgua,
-            "陰": list(reversed(config.clockwise_eightgua))
-        }.get(qmju[0])
-        zhifu_n_zhishi = config.zhifu_n_zhishi(
-            self.year,
-            self.month,
-            self.day,
-            self.hour,
-            self.minute,
-            option)
-        fu_head = self.hourganghzi_zhifu()[2]
-        gz = config.gangzhi(self.year,
-                            self.month,
-                            self.day,
-                            self.hour,
-                            self.minute)
-        fu_location = self.pan_earth_r(option).get(gz[3][0])
-        fu_head_location = zhifu_n_zhishi.get("值符星宮")[1]
-        fu_head_location2 = self.pan_earth_r(option).get(fu_head)
-        gan_head = zhifu_n_zhishi.get("值符天干")[1]
-        zhifu = zhifu_n_zhishi["值符星宮"][0]
-        earth = self.pan_earth(option)
-        gong_reorder = config.new_list(rotate, "坤")
-        if fu_head_location == "中":
-            try:
-                a = list(map(earth.get, rotate))
-                gan_reorder = config.new_list(a, fu_head)
-                gong_reorder = config.new_list(rotate, fu_head_location)
-                return dict(zip(gong_reorder, gan_reorder))
-            except ValueError:
-                if config.pan_god(self.year,
-                                  self.month,
-                                  self.day,
-                                  self.hour,
-                                  self.minute,
-                                  option).get("坤") != "符":
-                    a = list(map(earth.get, rotate))
-                    return dict(zip(gong_reorder, config.new_list(a, self.pan_earth(option).get("坤"))))
-                if earth.get("坤") == gan_head:
-                    a = list(map(earth.get, rotate))
-                    return dict(zip(gong_reorder, config.new_list(a, list(reversed(a))[0])))
-                else:
-                    try:
-                        return dict(zip(gong_reorder, config.new_list(a, gan_head)))
-                    except ValueError:
-                        return dict(zip(gong_reorder, config.new_list(a, self.pan_earth(option).get("坤"))))
-
-        if fu_head_location != "中" and zhifu != "禽" and fu_head_location2 != "中":
-            newlist = list(map(earth.get, rotate))
-            gan_reorder = config.new_list(newlist, fu_head)
-            gong_reorder = config.new_list(rotate, fu_head_location)
-            if fu_head not in gan_reorder:
-                start = dict(zip(config.cnumber, gan_reorder)).get(qmju[2])
-                rgan_reorder = config.new_list(gan_reorder, start)
-                rgong_reorder = config.new_list(gong_reorder, fu_location)
-                aa = dict(zip(rgong_reorder, rgan_reorder))
-                bb = dict(zip(rgan_reorder, rgong_reorder))
-                return aa, bb
-            if fu_head in gan_reorder:
-                if fu_location is None:
-                    return self.pan_earth(option)
-                return {**dict(zip(gong_reorder, gan_reorder)),
-                        **{"中": self.pan_earth(option).get("中")}}
-        if fu_head_location != "中" and zhifu == "禽" and fu_head_location2 == "中":
-            gg = list(map(earth.get, rotate))
-            gan_reorder = config.new_list(gg, self.pan_earth(option).get("坤"))
-            gong_reorder = config.new_list(rotate, fu_head_location)
-            if fu_head not in gan_reorder:
-                rgong_reorder = config.new_list(gong_reorder, fu_location)
-                return dict(zip(rgong_reorder, gan_reorder))
-            return {**dict(zip(gong_reorder, gan_reorder)),
-                    **{"中": self.pan_earth(option)[0].get("中")}}
+        sao = config.pan_star(self.year, self.month, self.day, self.hour, self.minute, option)[0]
+        return config.thien_ban(self.pan_earth(option), sao)
 
     #天盤分
-    def pan_sky_minute(self, option):
-        """刻家奇門天盤設置, option 1:拆補 2:置閏"""
-        rotate = {"陽":config.clockwise_eightgua,"陰":
-                  list(reversed(config.clockwise_eightgua))}.get(
-                      config.qimen_ju_name_ke(self.year,
-                                              self.month,
-                                              self.day,
-                                              self.hour,
-                                              self.minute)[0])
-        gz = config.gangzhi(self.year,
-                            self.month,
-                            self.day,
-                            self.hour,
-                            self.minute)
-        fu_head = self.hourganghzi_zhifu_minute()[2]
-        fu_location = self.pan_earth_min_r().get(gz[4][0])
-        fu_head_location = config.zhifu_n_zhishi_ke(self.year,
-                                                    self.month,
-                                                    self.day,
-                                                    self.hour,
-                                                    self.minute,
-                                                    option).get("值符星宮")[1]
-        fu_head_location2 = self.pan_earth_min_r().get(fu_head)
-        zhifu = config.zhifu_n_zhishi_ke(self.year,
-                                         self.month,
-                                         self.day,
-                                         self.hour,
-                                         self.minute,
-                                         option)["值符星宮"][0]
-        if fu_head_location == "中":
-            gong_reorder = config.new_list(rotate, "坤")
-            try:
-                g = list(map(lambda x: self.pan_earth(option).get(x), list(rotate)))
-                gan_reorder = config.new_list(g, fu_head)
-                gong_reorder = config.new_list(rotate, fu_head_location)
-                return dict(zip(gong_reorder, gan_reorder))
-            except ValueError:
-                aaa = list(map(lambda x: self.pan_earth(option).get(x), list(reversed(rotate))))
-                aaa_bbb = config.new_list(aaa, self.pan_earth(option).get("坤"))
-                return dict(zip(list(reversed(gong_reorder)), aaa_bbb))
-        if fu_head_location != "中" and zhifu != "禽" and fu_head_location2 != "中":
-            rotate_list = list(map(lambda x:self.pan_earth_minute().get(x), list(rotate)))
-            gan_reorder = config.new_list(rotate_list, fu_head)
-            gong_reorder = config.new_list(rotate, fu_head_location)
-            if fu_head not in gan_reorder:
-                start = dict(zip(config.cnumber, gan_reorder)).get(
-                    config.qimen_ju_name(self.year,
-                                         self.month,
-                                         self.day,
-                                         self.hour,
-                                         self.minute)[2])
-                rgan_reorder = config.new_list(gan_reorder , start)
-                rgong_reorder = config.new_list(gong_reorder , fu_location)
-                a_value = dict(zip(rgong_reorder, rgan_reorder))
-                b_value = dict(zip(rgan_reorder, rgong_reorder))
-                return a_value, b_value
-            if fu_head in gan_reorder:
-                if fu_location == None:
-                    return  self.pan_earth_minute()
-                elif fu_location != None:
-                    return {**dict(zip(gong_reorder,gan_reorder)),
-                            **{"中":self.pan_earth_minute().get("中")}}
-        if fu_head_location !="中" and zhifu =="禽" and fu_head_location2 =="中":
-            earth_rotate = list(map(lambda x: self.pan_earth_minute().get(x), list(rotate)))
-            gan_reorder = config.new_list(earth_rotate, self.pan_earth_minute().get("坤"))
-            gong_reorder = config.new_list(rotate,  fu_head_location)
-            if fu_head not in gan_reorder:
-                rgong_reorder = config.new_list(gong_reorder, fu_location)
-                return dict(zip(rgong_reorder, gan_reorder))
-            if fu_head in gan_reorder:
-                return {**dict(zip(gong_reorder,gan_reorder)),
-                        **{"中":self.pan_earth_minute()[0].get("中")}}
+    def pan_sky_minute(self):
+        """刻家奇門天盤設置"""
+        sao = config.pan_star_minute(self.year, self.month, self.day, self.hour, self.minute)[0]
+        return config.thien_ban(self.pan_earth_minute(), sao)
     #九宮長生十二神
-    def gong_chengsun(self, option):
-        sky = self.pan_sky(option)
-        gz = config.gangzhi(self.year,
-                            self.month,
-                            self.day,
-                            self.hour,
-                            self.minute)
-        find_twelve_luck = config.find_shier_luck(gz[2][0])
-        di_zhi_mapping = dict(zip(config.di_zhi, list("癸己甲乙戊丙丁己庚辛戊壬")))
-        find_twelve_luck_new = {di_zhi_mapping.get(k): v for k, v in find_twelve_luck.items()}
-        try:
-            sky_pan = sky[0]
-            sky_pan_new = {k: {v: find_twelve_luck_new.get(k)} for k, v in sky_pan.items()}
-        except KeyError:
-            sky_pan = sky
-            c = list(map(lambda i:{i:find_twelve_luck_new.get(i)}, list(sky_pan.values())))
-            sky_pan_new = dict(zip(list(sky_pan.keys()), c))
-        earth_pan = self.pan_earth(option)
-        earth_pan_new = {k: {v: find_twelve_luck_new.get(v)} for k, v in earth_pan.items()}
-        return {"天盤": sky_pan_new, "地盤": earth_pan_new}
+    def _chengsun(self, sky, earth, gan):
+        can_cua_chi = dict(zip(config.di_zhi, "癸己甲乙戊丙丁己庚辛戊壬"))
+        luck = {can_cua_chi[chi]: v for chi, v in config.find_shier_luck(gan).items()}
+        return {ten: {k: {v: luck.get(v)} for k, v in ban.items()} for ten, ban in (("天盤", sky), ("地盤", earth))}
 
-    def gong_chengsun_minute(self, option):
-        sky = self.pan_sky_minute(option)
-        gz = config.gangzhi(self.year,
-                            self.month,
-                            self.day,
-                            self.hour,
-                            self.minute)
-        find_twelve_luck = config.find_shier_luck(gz[3][0])
-        di_zhi_mapping = dict(zip(config.di_zhi, list("癸己甲乙戊丙丁己庚辛戊壬")))
-        find_twelve_luck_new = {di_zhi_mapping.get(k): v for k, v in find_twelve_luck.items()}
-        try:
-            sky_pan = sky[0]
-            sky_pan_new = {k: {v: find_twelve_luck_new.get(k)} for k, v in sky_pan.items()}
-        except KeyError:
-            sky_pan = sky
-            b = list(map(lambda i:{i:find_twelve_luck_new.get(i)}, list(sky_pan.values())))
-            sky_pan_new = dict(zip(list(sky_pan.keys()), b))
-        earth_pan = self.pan_earth(option)
-        earth_pan_new = {k: {v: find_twelve_luck_new.get(v)} for k, v in earth_pan.items()}
-        return {"天盤": sky_pan_new, "地盤": earth_pan_new}
+    def _gangzhi(self):
+        return config.gangzhi(self.year, self.month, self.day, self.hour, self.minute)
+
+    def gong_chengsun(self, option):
+        return self._chengsun(self.pan_sky(option), self.pan_earth(option), self._gangzhi()[2][0])
+
+    def gong_chengsun_minute(self):
+        return self._chengsun(self.pan_sky_minute(), self.pan_earth_minute(), self._gangzhi()[3][0])
 
     def pan(self, option):#1拆補 #2置閏
         """時家奇門起盤綜合, option 1:拆補 2:置閏"""
@@ -389,82 +176,32 @@ class Qimen:
             },
             "長生運": self.gong_chengsun(option)}
 
-    def pan_minute(self, option):
-        """刻家奇門起盤綜合, option 1:拆補 2:置閏"""
-        gz = config.gangzhi(self.year,
-                            self.month,
-                            self.day,
-                            self.hour,
-                            self.minute)
-        gzd = "{}年{}月{}日{}時{}分".format(gz[0], gz[1], gz[2], gz[3], gz[4])
-        qmju = {1:config.qimen_ju_name_chaibu(self.year,
-                                              self.month,
-                                              self.day,
-                                              self.hour,
-                                              self.minute),
-                2:config.qimen_ju_name_zhirun(self.year,
-                                              self.month,
-                                              self.day,
-                                              self.hour,
-                                              self.minute)}.get(option)
-        shunhead = config.shun(gz[3])
-        shunkong = config.hourkong_minutekong(self.year,
-                                              self.month,
-                                              self.day,
-                                              self.hour,
-                                              self.minute)
-        paiju = qmju
-        j_q = config.jq(self.year,
-                        self.month,
-                        self.day,
-                        self.hour,
-                        self.minute)
-        zfzs = config.zhifu_n_zhishi_ke(self.year,
-                                        self.month,
-                                        self.day,
-                                        self.hour,
-                                        self.minute,
-                                        option)
-        pan_star_result = config.pan_star_minute(self.year,
-                                                 self.month,
-                                                 self.day,
-                                                 self.hour,
-                                                 self.minute,
-                                                 option)
-        star = pan_star_result[0]
-        door = config.pan_door_minute(self.year,
-                                      self.month,
-                                      self.day,
-                                      self.hour,
-                                      self.minute,
-                                      option)
-        god = config.pan_god_minute(self.year,
-                                    self.month,
-                                    self.day,
-                                    self.hour,
-                                    self.minute,
-                                    option)
+    def pan_minute(self):
+        """刻家奇門起盤綜合: cả bàn dùng MỘT cục, cục theo khắc (YI-Chronos, ADR-0039)"""
+        luc = (self.year, self.month, self.day, self.hour, self.minute)
+        gz = self._gangzhi()
+        zfzs = config.zhifu_n_zhishi_ke(*luc)
         return {
-            "排盤方式":{1:"拆補", 2:"置閏"}.get(option),
-            "干支": gzd,
-            "旬首": shunhead,
-            "旬空": shunkong,
+            "排盤方式": "刻家",
+            "干支": "{}年{}月{}日{}時{}分".format(*gz),
+            "旬首": config.shun(gz[3]),
+            "旬空": config.hourkong_minutekong(*luc),
             "局日": self.qimen_ju_day(),
-            "排局": paiju,
-            "節氣": j_q,
+            "排局": config.qimen_ju_name_ke(*luc),
+            "節氣": config.jq(*luc),
             "值符值使": zfzs,
-            "天乙": self.tianyi(option),
-            "天盤": self.pan_sky_minute(option),
+            "天乙": dict(zip(config.eight_gua, "蓬芮沖輔禽心柱任英")).get(zfzs["值符星宮"][1]),
+            "天盤": self.pan_sky_minute(),
             "地盤": self.pan_earth_minute(),
-            "門": door,
-            "星": star,
-            "神": god,
+            "門": config.pan_door_minute(*luc),
+            "星": config.pan_star_minute(*luc)[0],
+            "神": config.pan_god_minute(*luc),
             "馬星": {
                 "天馬": self.moonhorse(),
                 "丁馬": self.dinhorse(),
                 "驛馬": self.hourhorse()
             },
-            "長生運": self.gong_chengsun_minute(option)}
+            "長生運": self.gong_chengsun_minute()}
 
     def pan_html(self, option):
         """時家奇門html, option 1:拆補 2:置閏"""
@@ -652,7 +389,7 @@ class Qimen:
         """整體奇門起盤綜合, option 1:拆補 2:置閏"""
         return {"金函玉鏡(日家奇門)": self.gpan(),
                 "時家奇門": self.pan(option),
-                "刻家奇門":self.pan_minute(option)}
+                "刻家奇門":self.pan_minute()}
 
 if __name__ == '__main__':
     tic = time.perf_counter()
