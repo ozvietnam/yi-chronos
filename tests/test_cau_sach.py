@@ -183,7 +183,9 @@ def test_phe_menh_sau_cung_luat(may):
 
 def _bai_sau(ms, khoa=lambda k: k):
     ten = re.findall(r'^  "(\w+)": "string', ms[1]["content"], re.M)
-    return json.dumps({khoa(k): f"Phần {k} viết bằng văn xuôi, đủ dài để không bị coi là thơ." for k in ten}, ensure_ascii=False)
+    hoa = ", ".join(f"{s} hóa {h}" for s, h in re.findall(r"(\w+ \w+) \([^()]*hóa (\w+) theo năm sinh\)", ms[1]["content"]))      # thiếu sao nào của năm sinh thì bị viết lại
+    return json.dumps({khoa(k): f"Phần {k} viết bằng văn xuôi, đủ dài để không bị coi là thơ." + (f" Theo năm sinh có {hoa}." if k == "tu_hoa_dien_giai" else "") for k in ten},
+                      ensure_ascii=False)
 
 
 def test_ba_me_bai_dai_viet_cung_luc(may):

@@ -1049,6 +1049,8 @@ Trả JSON đúng các khoá sau:
                 if ra[0] is None or not all(isinstance(ra[0].get(k), str) and ra[0][k].strip() for k, _, _ in me[so]):
                     continue
                 loi = soat_bai.tim_loi("\n".join(ra[0][k] for k, _, _ in me[so]), du_kien)
+                if "tu_hoa_dien_giai" in ra[0]:
+                    loi += [f"phần Tứ Hóa chưa nói {s} hóa {h} ở cung {c} (của năm sinh)" for s, h, c in soat_bai.hoa_sinh_con_thieu(ra[0]["tu_hoa_dien_giai"], self.la_so)]
                 if tot is None or len(loi) < it_loi:
                     tot, it_loi = ra, len(loi)
                 if not loi:
@@ -1072,6 +1074,11 @@ Trả JSON đúng các khoá sau:
         # Bảng do mã tính thì mã in: máy viết vẫn có lúc chép sai một sao, người đọc nhìn bảng là biết.
         phe = {k: soat_bai.sua_go_hong(v) if isinstance(v, str) else v for k, v in phe.items()}      # câu sách in kèm cũng có chữ in hỏng ("điểu tiếng")
         phe["dai_han_luu_nien"] = "\n".join(d for d in self._nam_nam_toi().splitlines() if d.startswith("- ")) + "\n\n" + phe["dai_han_luu_nien"]
+        # Bốn sao của năm sinh và bốn sao của vận: mã in rõ cái nào của lúc nào; máy viết bỏ sót sao nào của năm sinh thì mã nói thay.
+        sinh = ", ".join(f"{s} hóa {h} ở cung {c}" for s, h, c in soat_bai.hoa_nam_sinh(self.la_so))
+        van = next((d for d in self._nam_nam_toi().splitlines() if d.startswith("- Đại vận")), "")
+        thieu = soat_bai.doan_hoa_sinh(soat_bai.hoa_sinh_con_thieu(phe["tu_hoa_dien_giai"], self.la_so))
+        phe["tu_hoa_dien_giai"] = "\n\n".join(x for x in (f"- Năm sinh {self.la_so['year_stem']} {self.la_so['year_branch']}: {sinh}" + (f"\n{van}" if van else ""), thieu, phe["tu_hoa_dien_giai"]) if x)
         phe = {"dinh_thoi_khac": phe.pop("dinh_thoi_khac"), "khoi_bat_tu": self._phan_bon_tru(), **phe}
 
         # Compute totals

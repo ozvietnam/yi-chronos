@@ -1,7 +1,7 @@
 # ADR-0036: Bài máy viết phải qua mã so từng câu với lá số
 
 - **Ngày:** 2026-12-24
-- **Trạng thái:** đề xuất, nhánh `fix/bai-doc-sau-soat-sao`, chờ CEO gộp. (Số 0034 ở PR #117, số 0035 ở PR #119.)
+- **Trạng thái:** có hiệu lực (PR #120, đã gộp và lên máy chủ 24/12). Bổ sung sau khi đọc bài trên trang thật: nhánh `docs/tu-vi-xong-ke-hoach`, chờ CEO gộp. (Số 0034 ở PR #117.)
 - **Người quyết:** cách làm do Claude chọn, trong kế hoạch dọn sạch Tử Vi CEO chốt 23/12
 
 ## Bối cảnh
@@ -59,4 +59,18 @@ của năm 2027; "phần lớt chính").
 - Bộ soát chỉ bắt điều mã biết chắc. Lời suy diễn, câu lủng củng, gán nhầm tên sách vẫn lọt (ví dụ "mười năm 2026–2030"),
   cũng như chữ hỏng thành một tiếng có thật ("dòng tiều đền"). Máy viết mạnh hơn sẽ đỡ, cần khoá mới.
 - Bài đã lưu trước bản này không tự viết lại.
-- Mới đọc trên máy dev; sau khi lên máy chủ phải đọc lại một bài trên trang thật.
+
+## Bổ sung 24/12: đọc trọn hai bài viết trên máy chủ thật
+
+Hai ngày sinh giả, 433 câu. Sao, cung, vận, năm đều đúng ở bài thứ nhất. Bài thứ hai lọt ba lỗi:
+
+| Lỗi | Vá |
+|---|---|
+| "Vì năm sinh làm Văn Xương hóa Kỵ" (hai chỗ), trong khi đó là của vận; năm sinh thì Vũ Khúc hóa Kỵ | câu chỉ nói năm sinh thì chỉ so với bốn sao của năm sinh |
+| Phần Tứ Hóa chỉ nói bốn sao của vận, không nhắc bốn sao của năm sinh | mã in hai dòng "Năm sinh", "Đại vận" ở đầu phần; thiếu sao nào thì nhờ viết lại, vẫn thiếu thì mã nói thay |
+| Tên sao gõ sai dấu: "Thiên Mạ", "Cô Thêm" | bỏ dấu đi mà trùng đúng một tên sao thì sửa |
+
+Thêm: bỏ một câu sai thì bỏ luôn câu "Điều này…", "Vì vậy…" đứng ngay sau, vì nó dựa vào câu đã bỏ. Chạy luật mới trên năm bài cũ: bắt thêm
+bốn câu, cả bốn sai thật, không bắt nhầm câu nào. Hai bài viết lại bằng mã mới (434 câu): không còn câu trái với lá, đủ bốn sao năm sinh.
+
+Vẫn lọt: câu lủng củng, chữ hỏng thành tiếng có thật ("phải nhọn nhiều"). Muốn hết thì cần máy viết mạnh hơn.
