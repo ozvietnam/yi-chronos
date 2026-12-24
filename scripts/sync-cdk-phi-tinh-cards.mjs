@@ -79,7 +79,17 @@ function ensureWebp(id, pngFile) {
   }
 }
 
+// Ảnh phóng to: cùng kích thước bản gốc, nén WebP (PNG gốc 3–4 MB một ảnh, quá nặng cho điện thoại).
+function anhPhongTo(pngFile, dich) {
+  execFileSync("cwebp", ["-quiet", "-m", "6", "-q", "82", "-sharp_yuv", join(SOURCE_GENERATED, pngFile), "-o", dich], { stdio: "ignore" });
+}
+
 function main() {
+  // Ảnh gốc không nằm trong kho mã nữa (ADR-0035). Thiếu ảnh mà cứ chạy thì danh mục lá bài thành rỗng.
+  if (!order.every((id) => findPng(cardId(id)))) {
+    console.error("Thiếu ảnh gốc. Chép về từ máy chủ công ty trước, xem data/tu_vi/oracle_cards/README.md. Chưa ghi gì.");
+    process.exit(1);
+  }
   ensureDir(PUBLIC_GENERATED);
   ensureDir(PUBLIC_WEB);
 
@@ -89,11 +99,11 @@ function main() {
     const id = cardId(star.id);
     const pngFile = findPng(id);
     const webpPath = ensureWebp(id, pngFile);
-    const publicPng = pngFile ? `${id}.png` : null;
+    const publicFull = pngFile ? `${id}.webp` : null;
     const publicWebp = webpPath ? webpName(id) : null;
 
     if (pngFile) {
-      copyFileSync(join(SOURCE_GENERATED, pngFile), join(PUBLIC_GENERATED, publicPng));
+      anhPhongTo(pngFile, join(PUBLIC_GENERATED, publicFull));
     }
     if (webpPath) {
       copyFileSync(webpPath, join(PUBLIC_WEB, publicWebp));
@@ -108,7 +118,7 @@ function main() {
       polarity: star.polarity,
       element: star.ngu_hanh,
       image: publicWebp ? `/oracle-cards/chieu-dom-kinh/18-phi-tinh/web_ready/${publicWebp}` : null,
-      full_image: publicPng ? `/oracle-cards/chieu-dom-kinh/18-phi-tinh/generated_cards/${publicPng}` : null,
+      full_image: publicFull ? `/oracle-cards/chieu-dom-kinh/18-phi-tinh/generated_cards/${publicFull}` : null,
       source_image: pngFile ? `generated_cards/${pngFile}` : null,
       web_ready_source: publicWebp ? `web_ready/${publicWebp}` : null,
       status: publicWebp ? "web_ready" : pngFile ? "generated" : "planned",

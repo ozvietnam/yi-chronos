@@ -51,7 +51,7 @@
     - [x] Đợt 4, sách đọc tiếp ([ADR-0030](decisions/0030-sach-doc-tiep-thanh-bang-dieu-kien.md)): PR #111, đã gộp và lên máy chủ 23/12.
       Còn nợ: lời Toàn Thư quyển 1 (phú, vấn đáp) chưa vào bài.
     - [x] Đợt 5, nguyên lý gốc và dọn mã ([ADR-0032](decisions/0032-goc-tu-hoa-va-don-ma-tu-vi.md)): PR #113, đã gộp và lên máy chủ 23/12.
-      Còn nợ: ảnh lá bài 752 MB ([đề xuất](design/DE-XUAT-ANH-LA-BAI-2026-12-23.md)), chờ CEO chọn chỗ cất bản gốc.
+      Ảnh lá bài: bản gốc đã cất ở máy chủ công ty, trang dùng ảnh nhẹ ([ADR-0035](decisions/0035-anh-goc-la-bai-ve-may-chu-cong-ty.md)), chờ CEO gộp.
   - [x] Đọc kỹ các ý nhiều sách cùng nói mà chưa dẫn được, tìm gốc của Tứ Hóa ([vòng 6](design/NGUYEN-LY-GOC-vong-6-tu-hoa-va-sao-phu.md)) — 23/12
   - [ ] Dẫn theo cặp sao cho 61 ý "chỉ đúng khi có sao khác đi cùng"
   - [x] Chép hình độ sáng của Toàn Thư (quyển 2, trang in 87) thành `data/tu_vi/do_sang_toan_thu_zh.json`, có test tự
