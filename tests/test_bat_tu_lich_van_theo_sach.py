@@ -335,3 +335,41 @@ def test_la_founder_khong_doi():
     assert la["dai_van"]["starting_age"] == 10
     assert la["dai_van"]["reference_tiet_khi_name"] == "Tiểu thử"
     assert la["dai_van"]["cycles"][0]["stem"] + " " + la["dai_van"]["cycles"][0]["branch"] == "Kỷ Mùi"
+
+
+# ─── Hai lối đếm ngày khởi vận (tr. 277 và tr. 120) ─────────────────────────
+
+def test_dem_ca_hai_dau_nhu_vi_du_trang_120():
+    """Tr. 120: từ ngày 8 đến ngày 25 «tất cả có 18 ngày», 6 tuổi; đếm ngược tới lập xuân 14 ngày, 4 tuổi 8 tháng."""
+    from datetime import date
+
+    from engine.bat_tu.starting_age import dem_ca_hai_dau
+    # Mồng 8 tháng giêng Giáp Tuất là 17/2/1994; kinh trập 6/3/1994, lập xuân 4/2/1994.
+    assert dem_ca_hai_dau(date(1994, 2, 17), date(1994, 3, 6)) == (18, 6)
+    assert dem_ca_hai_dau(date(1994, 2, 17), date(1994, 2, 4)) == (14, 5)      # 4 tuổi 8 tháng, tính tròn là 5
+
+
+def test_hai_loi_dem_tren_cac_la_sach_in_tuoi_khoi_van():
+    from engine.bat_tu import vi_du_khoi_van as KV
+
+    def tinh(ngay_gio, gioi):
+        v = _la(ngay_gio, gioi, "Asia/Ho_Chi_Minh")["dai_van"]
+        return v["starting_age"], v["khoi_van_dem_hai_dau"]["tuoi"]
+
+    kq = KV.doi_chieu_khoi_van(tinh)
+    assert kq == KV.KET_QUA_KHOI_VAN
+    for so in ("so_la", "tron_gio_trung", "hai_dau_trung"):
+        assert f"{kq[so]} lá" in KV.LOI_KHOI_VAN
+
+
+def test_chi_noi_loi_dem_thu_hai_khi_ra_tuoi_khac():
+    co = khong = 0
+    for i in range(120):
+        ngay = (datetime(1960, 1, 5) + timedelta(days=211 * i)).strftime("%Y-%m-%d")
+        v = _la(f"{ngay}T09:20", "nam" if i % 2 else "nữ", "Asia/Ho_Chi_Minh")["dai_van"]
+        d = v["khoi_van_dem_hai_dau"]
+        assert d["khac"] == (d["tuoi"] != v["starting_age"]) == bool(d["narrative"])
+        assert 0 <= d["tuoi"] - v["starting_age"] <= 1, "hai lối chênh nhau nhiều nhất một tuổi"
+        co += d["khac"]
+        khong += not d["khac"]
+    assert co >= 15 and khong >= 15, (co, khong)

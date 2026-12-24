@@ -219,9 +219,11 @@ def build_dai_van_chart(
         reference_tiet_khi_longitude = sa_info["reference_tiet_khi_longitude"]
         reference_tiet_khi_name = sa_info["reference_tiet_khi_name"]
         khoi_van_chinh_xac = sa_info["khoi_van_chinh_xac"]
+        khoi_van_dem_hai_dau = sa_info["dem_ca_hai_dau"]
     else:
         reference_tiet_khi_name = None
         khoi_van_chinh_xac = None
+        khoi_van_dem_hai_dau = None
         starting_age = 3 if direction > 0 else 7
         estimation_method = "rough_default"
         distance_days = None
@@ -286,6 +288,7 @@ def build_dai_van_chart(
         "tuoi_mu": tuoi_mu,
         "current_tieu_van": get_tieu_van_for_age(tieu_van, tuoi_mu) if tuoi_mu else None,
         "khoi_van_chinh_xac": khoi_van_chinh_xac,
+        "khoi_van_dem_hai_dau": khoi_van_dem_hai_dau,
         "reference_tiet_khi_name": reference_tiet_khi_name,
         "starting_age_note": (
             "Tuổi khởi vận: đếm số ngày từ lúc sinh tới tiết lệnh kế sau (vận thuận) hoặc "

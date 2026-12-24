@@ -27,6 +27,8 @@ from math import floor
 
 from core.tiet_khi import TEN_TIET_KHI, kinh_do_dau_tiet, tiet_sau, tiet_truoc
 
+from .vi_du_khoi_van import LOI_KHOI_VAN
+
 NGAY_MOT_TUOI = 3          # ba ngày một tuổi
 THANG_MOT_NGAY = 4         # một ngày bốn tháng
 NGAY_MOT_CANH_GIO = 10     # một canh giờ (hai tiếng) mười ngày
@@ -64,6 +66,12 @@ def quy_doi_chinh_xac(distance_days: float) -> dict:
     return {"tuoi": int(tuoi), "thang": int(thang), "ngay": int(ngay)}
 
 
+def dem_ca_hai_dau(ngay_sinh, ngay_tiet) -> tuple[int, int]:
+    """Lối đếm của phần nhập môn (tr. 120): tính cả ngày sinh lẫn ngày giao tiết. Trả về (số ngày, tuổi)."""
+    so_ngay = abs((ngay_tiet - ngay_sinh).days) + 1
+    return so_ngay, max(1, floor(so_ngay / NGAY_MOT_TUOI + 0.5))
+
+
 def compute_starting_age(birth_dt: datetime, direction: int) -> dict:
     """Tuổi khởi đại vận theo phép "ba ngày một tuổi" trên lịch tiết khí thật.
 
@@ -87,6 +95,8 @@ def compute_starting_age(birth_dt: datetime, direction: int) -> dict:
     age = floor(distance_days / NGAY_MOT_TUOI + 0.5)
     age = max(1, min(10, age))
 
+    so_ngay, tuoi_hai_dau = dem_ca_hai_dau(birth_dt.date(), ref_local.date())
+
     chinh_xac = quy_doi_chinh_xac(distance_days)
     bat_dau = _cong_thang(birth_dt, chinh_xac["tuoi"] * 12 + chinh_xac["thang"])
     try:
@@ -102,6 +112,13 @@ def compute_starting_age(birth_dt: datetime, direction: int) -> dict:
         "reference_tiet_khi_name": TEN_TIET_KHI[so_tiet],
         "reference_tiet_khi_longitude": float(kinh_do_dau_tiet(so_tiet)),
         "estimation_method": "tiet_khi_3day_rule",
+        "dem_ca_hai_dau": {
+            "so_ngay": so_ngay, "tuoi": tuoi_hai_dau, "trang": 120, "khac": tuoi_hai_dau != age,
+            "narrative": (
+                f"Phần «Nhập môn» của cùng bộ sách (tr. 120) đếm cả ngày sinh lẫn ngày giao tiết: lá này được {so_ngay} "
+                f"ngày, vào vận từ {tuoi_hai_dau} tuổi, chênh một năm với cách đếm trọn giờ ở trên (tr. 277). "
+                f"{LOI_KHOI_VAN}") if tuoi_hai_dau != age else None,
+        },
         "khoi_van_chinh_xac": {
             **chinh_xac,
             "bat_dau_tu": bat_dau.date().isoformat(),

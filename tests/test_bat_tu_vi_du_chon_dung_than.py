@@ -107,6 +107,15 @@ def test_sau_la_moi_cua_chuong_23():
     assert not {x[3] for x in VD.VI_DU_CHUONG_23} & {x[3] for x in VD.VI_DU}, "sáu lá này phải là lá mới"
 
 
+def test_muoi_lam_la_chuong_13_phan_nhap_mon():
+    t = VD.doi_chieu(lap_la, VD.VI_DU_CHUONG_13)["tong"]
+    k = VD.KET_QUA_CHUONG_13
+    assert {x: t[x] for x in k} == k
+    assert (f"nhược ở {k['trung_vuong_nhuoc']} lá, về hành dụng thần ở {k['trung_dung']} lá; tính cả cách đọc thứ hai thì "
+            f"hành sách chọn có mặt ở {k['trung_ca_hai_cach_doc']} lá") in VD.LOI_DOI_CHIEU
+    assert not {x[3] for x in VD.VI_DU_CHUONG_13} & {x[3] for x in VD.VI_DU + VD.VI_DU_CHUONG_23}
+
+
 # ─── Các mục đời sống xét lại theo cách đọc thứ hai ─────────────────────────
 
 def _la_ngau_nhien(so_la: int, hat: int = 20261224):
@@ -177,17 +186,19 @@ def test_muc_doi_song_xet_lai_theo_cach_doc_thu_hai():
     assert nghe_khac >= co_hai * 0.8 and nam_khac >= co_hai * 0.5, (nghe_khac, nam_khac)
 
 
-# ─── Bảng điều hầu so với 46 lá sách tự luận ────────────────────────────────
+# ─── Bảng điều hầu so với 61 lá sách tự luận ────────────────────────────────
 
-def test_bang_dieu_hau_so_voi_46_la_sach_tu_luan():
+def test_bang_dieu_hau_so_voi_61_la_sach_tu_luan():
     kq = VD.doi_chieu_dieu_hau(lap_la)
     assert kq == VD.KET_QUA_DIEU_HAU
     k = VD.KET_QUA_DIEU_HAU
-    assert k["so_la"] == len(VD.VI_DU) + len(VD.VI_DU_CHUONG_23)
+    assert k["so_la"] == len(VD.VI_DU) + len(VD.VI_DU_CHUONG_23) + len(VD.VI_DU_CHUONG_13)
     for so in (k["so_la"], k["hanh_dau_trung"], k["may_cach_mot"], k["may_hai_cach"], k["hai_cach_hoac_hanh_dau"]):
         assert f"{so} lá" in VD.LOI_DIEU_HAU, so
-    # Điều trang nói ra: bảng đi cùng sách nhiều hơn phép tính điểm. Số đo đổi chiều thì lời phải viết lại.
-    assert k["hanh_dau_trung"] > k["may_cach_mot"]
+    # Lời «không cách nào hơn hẳn» phải kèm con số ngược chiều của phần nhập môn; đổi số thì viết lại lời.
+    a, b = k["hanh_dau_trung_nhap_mon"], k["may_cach_mot_nhap_mon"]
+    assert f"bảng trùng {a} lá, phép tính điểm {b} lá" in VD.LOI_DIEU_HAU
+    assert k["hanh_dau_trung"] > k["may_cach_mot"] and a < b
 
 
 def test_bang_dieu_hau_dat_canh_hai_cach_doc():

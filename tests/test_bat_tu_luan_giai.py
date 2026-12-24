@@ -150,6 +150,9 @@ def test_la_mau_cac_muc_chinh(founder_luan):
     dv = founder_luan["dai_van_current"]
     assert dv["current_cycle"]["start_age"] <= 38 <= dv["current_cycle"]["end_age"]
     assert dv["matches_hy_than"] and "tr. 284" in dv["narrative"]
+    # Tr. 284: câu «can quản năm năm đầu» là thuyết chung mà tác giả bác; không được dẫn nó làm lời dạy của sách.
+    assert "«Thiên can, địa chi của đại vận tác dụng trong mười năm»" in dv["narrative"]
+    assert "thiên can quản năm năm đầu" not in dv["narrative"] and "không theo" in dv["narrative"]
 
 
 def test_bo_theo_dung_than(founder_luan):

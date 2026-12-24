@@ -421,7 +421,7 @@ def luan_dai_van_current(state: dict, current_age: int | None = None) -> dict:
     if not cycles or current_age is None:
         return {"current_cycle": None,
                 "narrative": ("Chưa có tuổi hiện tại nên chưa xác định lá đang ở đại vận nào. Bảng đại vận đầy đủ "
-                              f"ở phần Đại vận phía trên. Sách: «{S.LOI_DAI_VAN}» ({_trang(S.TRANG_DAI_VAN)}).")}
+                              f"ở phần Đại vận phía trên. Sách: «{S.LOI_DAI_VAN}» ({_trang(S.TRANG_DAI_VAN)}), {S.GIAI_DAI_VAN}.")}
     current = next((c for c in cycles if c.get("start_age", 0) <= current_age <= c.get("end_age", 999)), None)
     if not current:
         return {"current_cycle": None,
@@ -461,7 +461,7 @@ def luan_dai_van_current(state: dict, current_age: int | None = None) -> dict:
     parts = [
         (f"Tuổi **{current_age}** đang ở đại vận **{current.get('stem')} {current.get('branch')}** "
          f"({current.get('start_age')}–{current.get('end_age')} tuổi). Sách: «{S.LOI_DAI_VAN}» "
-         f"({_trang(S.TRANG_DAI_VAN)})."),
+         f"({_trang(S.TRANG_DAI_VAN)}), {S.GIAI_DAI_VAN}."),
         "  • " + nhan_xet("Can", current.get("stem", ""), stem_el) + "\n  • "
         + nhan_xet("Chi", current.get("branch", ""), branch_el),
     ]

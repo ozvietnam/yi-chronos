@@ -137,7 +137,7 @@ LUC_HOP: dict[frozenset, str] = {
     frozenset(["Mão", "Tuất"]): "hỏa",
     frozenset(["Thìn", "Dậu"]): "kim",
     frozenset(["Tỵ", "Thân"]): "thủy",
-    frozenset(["Ngọ", "Mùi"]): "hỏa",
+    frozenset(["Ngọ", "Mùi"]): "thổ",      # tr. 55, 253: «Ngọ hợp với mùi thành thổ»
 }
 
 # Lục Xung (六沖) — 6 cặp địa chi đối xung

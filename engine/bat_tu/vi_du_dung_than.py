@@ -88,31 +88,67 @@ KET_QUA_CHUONG_23 = {
 }
 
 
-# Bảng dụng thần điều hầu (tr. 391–397) so với 46 lá sách tự luận (40 lá tr. 397–431 và sáu lá mới của chương 23),
+# Chương 13 của phần «Nhập môn» (tr. 178–199, mục «Các ví dụ dự đoán của Thiệu Vĩ Hoa») luận trọn mười lăm lá, lá nào cũng
+# ghi rõ dụng thần. Ví dụ 5 và 7 sách nói dụng thần đúng lẽ là tài nhưng ví dụ 5 trong lá không có nên lấy thực thần.
+# Ví dụ 14 ở tr. 72 in lại với trụ giờ Đinh Mùi và gọi là «không được lệnh», ở tr. 197 gọi là «được lệnh»; cả hai nơi đều
+# kết luận thân nhược, dụng thần chính ấn.
+VI_DU_CHUONG_13: list[tuple] = [
+ (1, 181, "nữ", "Nhâm Dần|Quý Sửu|Bính Thìn|Kỷ Hợi", "nhuoc", ("mộc",), (), "kiêu thần làm thông quan"),
+ (2, 183, "nam", "Quý Tỵ|Ất Sửu|Đinh Mão|Mậu Thân", "nhuoc", ("mộc",), ("kim",), "kiêu thần"),
+ (3, 184, "nam", "Giáp Thìn|Giáp Tuất|Quý Sửu|Nhâm Tý", "nhuoc", ("kim",), ("hỏa",), "kiêu thần"),
+ (4, 186, "nam", "Quý Tỵ|Canh Thân|Tân Dậu|Quý Tỵ", "vuong", ("hỏa",), ("kim",), "chính quan"),
+ (5, 187, "nữ", "Giáp Thìn|Đinh Mão|Bính Dần|Giáp Ngọ", "vuong", ("thổ",), ("mộc",), "thực thần; tài không có trong lá"),
+ (6, 188, "nam", "Nhâm Dần|Tân Hợi|Giáp Dần|Ất Hợi", "vuong", ("thổ",), ("thủy",), "thiên tài tàng trong dần"),
+ (7, 189, "nữ", "Canh Tý|Bính Tuất|Tân Mão|Kỷ Sửu", "vuong", ("mộc",), ("thổ",), "thiên tài"),
+ (8, 190, "nam", "Giáp Thân|Đinh Sửu|Quý Tỵ|Nhâm Tý", "vuong", ("hỏa",), (), "thiên tài; thương quan là hỉ thần"),
+ (9, 192, "nam", "Bính Ngọ|Đinh Dậu|Kỷ Mão|Giáp Tý", "vuong", ("thủy",), (), "thiên tài của chi giờ"),
+ (10, 193, "nữ", "Nhâm Tý|Nhâm Tý|Mậu Tý|Bính Thìn", "nhuoc", ("thổ",), (), "ngang vai"),
+ (11, 194, "nữ", "Giáp Tuất|Giáp Tuất|Ất Hợi|Mậu Dần", "vuong", ("thổ",), (), "chính tài"),
+ (12, 195, "nữ", "Canh Thân|Quý Mùi|Mậu Thân|Quý Sửu", "nhuoc", ("thổ",), (), "kiếp tài"),
+ (13, 196, "nam", "Mậu Tuất|Ất Mão|Kỷ Dậu|Mậu Thìn", "vuong", ("mộc",), (), "thất sát"),
+ (14, 196, "nam", "Quý Mão|Mậu Ngọ|Tân Sửu|Đinh Dậu", "nhuoc", ("thổ",), ("mộc",), "chính ấn"),
+ (15, 198, "nam", "Ất Mão|Bính Tuất|Ất Dậu|Nhâm Ngọ", "nhuoc", ("thủy",), ("thổ",), "chính ấn"),
+]
+
+# Số đo ngày 24/12/2026. Ví dụ 10 máy đọc là tòng cách nên không tính là trùng «nhược».
+KET_QUA_CHUONG_13 = {
+    "so_la": 15,
+    "trung_vuong_nhuoc": 10,
+    "trung_dung": 6,
+    "trung_dung_hoac_hy": 7,
+    "trung_ca_hai_cach_doc": 12,
+    "nguoc": 3,
+}
+
+
+# Bảng dụng thần điều hầu (tr. 391–397) so với 61 lá sách tự luận (40 lá tr. 397–431, sáu lá mới của
+# chương 23, mười lăm lá chương 13 phần nhập môn),
 # đo ngày 24/12/2026. «Hành đầu» là hành của can bảng ghi trước nhất cho can ngày và tháng sinh của lá.
 KET_QUA_DIEU_HAU = {
-    "so_la": 46,
-    "hanh_dau_trung": 26,            # hành đầu của bảng là hành sách lấy làm dụng thần
-    "mot_trong_cac_hanh": 36,        # dụng thần sách chọn nằm trong các hành bảng ghi (bảng ghi hai tới năm can)
-    "may_cach_mot": 19,              # phép tính điểm của trang (cách đọc thứ nhất)
-    "may_hai_cach": 34,              # tính cả cách đọc thứ hai
-    "hai_cach_hoac_hanh_dau": 41,    # hai cách đọc hoặc hành đầu của bảng
+    "so_la": 61,
+    "hanh_dau_trung": 31,            # hành đầu của bảng là hành sách lấy làm dụng thần
+    "mot_trong_cac_hanh": 47,        # dụng thần sách chọn nằm trong các hành bảng ghi (bảng ghi hai tới năm can)
+    "may_cach_mot": 25,              # phép tính điểm của trang (cách đọc thứ nhất)
+    "may_hai_cach": 44,              # tính cả cách đọc thứ hai
+    "hai_cach_hoac_hanh_dau": 52,    # hai cách đọc hoặc hành đầu của bảng
+    "hanh_dau_trung_nhap_mon": 5,    # riêng mười lăm lá của phần nhập môn
+    "may_cach_mot_nhap_mon": 6,
     "la_con_lech": [4, 6, 9, 10, 39],
 }
 
 LOI_DIEU_HAU = (
-    "Đem 46 lá sách tự luận (tr. 397–431 và chương 23, tr. 583–629) ra so: hành đứng đầu của bảng điều hầu trùng dụng "
-    "thần sách chọn ở 26 lá; phép tính điểm của trang trùng ở 19 lá, tính cả cách đọc thứ hai là 34 lá. Lấy hai cách "
-    "đọc cùng hành đầu của bảng thì phủ được 41 lá. Các ví dụ của tác giả đi cùng bảng này nhiều hơn đi cùng phép tính "
-    "điểm."
+    "Đem 61 lá sách tự luận (tr. 181–198, 397–431 và 583–629) ra so: hành đứng đầu của bảng điều hầu trùng dụng thần "
+    "sách chọn ở 31 lá; phép tính điểm của trang trùng ở 25 lá, tính cả cách đọc thứ hai là 44 lá. Lấy hai cách đọc cùng "
+    "hành đầu của bảng thì phủ được 52 lá. Không cách nào hơn hẳn: riêng mười lăm lá của phần nhập môn thì bảng trùng "
+    "5 lá, phép tính điểm 6 lá."
 )
 
 
 def doi_chieu_dieu_hau(lap_la) -> dict:
-    """Đếm trên 46 lá: bảng điều hầu, phép tính điểm, cách đọc thứ hai trùng dụng thần sách chọn ở bao nhiêu lá."""
+    """Đếm trên 61 lá: bảng điều hầu, phép tính điểm, cách đọc thứ hai trùng dụng thần sách chọn ở bao nhiêu lá."""
     kq = {k: 0 for k in KET_QUA_DIEU_HAU if k != "la_con_lech"}
     lech = []
-    for bang in (VI_DU, VI_DU_CHUONG_23):
+    for bang in (VI_DU, VI_DU_CHUONG_23, VI_DU_CHUONG_13):
         for so, _trang, gioi, bon_tru, _goi, dung, _ky, _ghi in bang:
             d = lap_la(bon_tru, gioi)["dung_than"]
             hs = (d.get("dieu_hau") or {}).get("cac_hanh") or []
@@ -124,6 +160,9 @@ def doi_chieu_dieu_hau(lap_la) -> dict:
             kq["hanh_dau_trung"] += dau
             kq["mot_trong_cac_hanh"] += any(h in dung for h in hs)
             kq["may_cach_mot"] += mot
+            if bang is VI_DU_CHUONG_13:
+                kq["hanh_dau_trung_nhap_mon"] += dau
+                kq["may_cach_mot_nhap_mon"] += mot
             kq["may_hai_cach"] += ca_hai
             kq["hai_cach_hoac_hanh_dau"] += ca_hai or dau
             if bang is VI_DU and not (ca_hai or dau):
@@ -225,5 +264,6 @@ LOI_DOI_CHIEU = (
     "trùng cả 9 lá. Về dụng thần, hành máy chọn trùng hành sách chọn ở 16 trên 40 lá; tính cả hỉ thần và cách "
     "đọc thứ hai mà trang bày ra thì hành sách chọn có mặt ở 35 lá. Còn 3 lá (tr. 399, 404, 415) máy gọi là kỵ "
     "đúng hành sách lấy làm dụng thần. Chương 23 (tr. 583–629) có thêm sáu lá sách luận trọn: máy trùng sách về "
-    "vượng nhược ở cả 6 lá, về hành dụng thần ở 3 lá."
+    "vượng nhược ở cả 6 lá, về hành dụng thần ở 3 lá. Mười lăm lá của phần nhập môn (tr. 181–198): máy trùng về vượng "
+    "nhược ở 10 lá, về hành dụng thần ở 6 lá; tính cả cách đọc thứ hai thì hành sách chọn có mặt ở 12 lá."
 )

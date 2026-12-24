@@ -53,7 +53,10 @@
 - **Đợt bảy (24/12):** `KET_QUA_DIEU_HAU` (46 lá: hành đầu bảng điều hầu trùng sách 26, phép tính điểm 19); `dung_than.dieu_hau` có thêm
   `hanh_dau`, `trung_cach_mot`, `trung_cach_hai`, `loi_o_la`, `loi_doi_chieu`; Sự nghiệp có `nghe_theo_dieu_hau`; Lục thân có
   `loi_bon_cung_nhap_mon`; `CAU_DE_LAI` nay mười hai loại. Dụng thần chính CHƯA đổi sang điều hầu: chờ CEO quyết.
-- **Việc kế của Tứ Trụ:** nếu CEO chọn dùng điều hầu thì chạy nó qua sổ câu sách và lưu niên; chương «Kết hôn» phần nhập môn so với máy hợp hôn; đối chiếu phần lời luận của các sách khác; nơi sinh (sửa cả hai trang Tử Vi, Tứ Trụ một
+- **Đợt tám (24/12):** `so_luan.LOI_DAI_VAN` đổi sang câu kết của tr. 284 (câu cũ là thuyết tác giả bác); `VI_DU_CHUONG_13` (15 lá), số đo điều
+  hầu nay 31 trên 61, phép tính điểm 25 trên 61, đề nghị KHÔNG đổi dụng thần chính; `vi_du_khoi_van.py` + `dai_van.khoi_van_dem_hai_dau`;
+  `luu_nien.LUC_HOP` Ngọ–Mùi hoá thổ. Máy thử `yi-tu-tru-thu` nay ở cổng 8817 (8794 có phiên khác dùng).
+- **Việc kế của Tứ Trụ:** máy hợp hôn trang Gieo Duyên chưa có nguồn từng dòng; đối chiếu phần lời luận của các sách khác; nơi sinh (sửa cả hai trang Tử Vi, Tứ Trụ một
   lượt, đi cùng ADR-0033); lịch ngày: mười hai trực, hai mươi tám sao; Hà Lạc: lời hào đã soát, vận ngày.
 
 ## Phiên 2026-12-23 (đêm, sau cùng): dựng lại "Tìm lại giờ sinh" — ADR-0033

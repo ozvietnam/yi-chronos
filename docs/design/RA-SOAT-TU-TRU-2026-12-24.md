@@ -2,7 +2,7 @@
 
 CEO giao: *"rà soát sách vở, thư viện, làm thật kỹ kết quả trang tứ trụ giúp anh nhé."*
 
-Nhánh `fix/tu-tru-ra-soat-theo-sach`, mười sáu lần lưu (commit); PR #121. Quyết định: [ADR-0037](../decisions/0037-tu-tru-chi-con-loi-sach-co-so-trang.md).
+Nhánh `fix/tu-tru-ra-soat-theo-sach`, PR #121. Quyết định: [ADR-0037](../decisions/0037-tu-tru-chi-con-loi-sach-co-so-trang.md).
 
 ## 1. Kết luận ngắn
 
@@ -21,6 +21,8 @@ Trước đợt này, trang Tứ Trụ tính sai một phần lá số và luậ
   kèm số trang; bỏ điểm số, cờ «xuất sắc», «cấm tuyệt đối» và bảng hoàng đạo sai của máy cũ (đợt bốn, mục 2e).
 - **Kết luận vượng nhược và dụng thần nay được so với 40 lá sách tự luận** (tr. 397–431). Máy không trùng hết với sách, và trang
   nói rõ điều đó: chừng một phần ba số lá được báo «nên đọc hai cách», kèm dụng thần của cách đọc thứ hai (đợt năm, mục 2f).
+- **Sửa một câu dẫn sai ý sách** về đại vận: trang từng dẫn «thiên can quản năm năm đầu, địa chi quản năm năm sau» như lời dạy của
+  sách, trong khi ngay đoạn sau tác giả bác thuyết ấy (đợt tám, mục 2i).
 - **Bài luận có thêm mục Tính cách** với 38 câu của chương 22 (đợt năm, mục 2f).
 
 Sách làm chuẩn cho Tứ Trụ: Thiệu Vĩ Hoa, Trần Viên, «Dự đoán theo Tứ trụ» (Nguyễn Văn Mậu dịch, NXB Văn hoá Thông tin, tái bản lần 4),
@@ -327,6 +329,9 @@ tự luận ra đo (`doi_chieu_dieu_hau`, số giữ trong `KET_QUA_DIEU_HAU`):
 (Nếu tính «dụng thần sách chọn nằm trong các hành bảng ghi» thì là 36 lá, nhưng bảng ghi hai tới năm can một ô nên con số này dễ
 trùng; em không dùng nó để kết luận.) Năm lá không cách nào trùng: ví dụ 4, 6, 9, 10, 39.
 
+**Đợt tám đo lại trên mười lăm lá mới thì khoảng cách này không giữ được** (mục 2i): bảng điều hầu trùng 5 lá, phép tính điểm 6 lá.
+Câu đợt bảy in trên trang («các ví dụ của tác giả đi cùng bảng này nhiều hơn») đã bỏ.
+
 Việc đã làm: bảng điều hầu nay đứng ngay dưới dụng thần, không còn chữ «tham khảo», kèm một câu nói rõ hành bảng ghi trước nhất
 trùng hay khác từng cách đọc; số đo ở bảng trên in trong mục gập bên dưới và trong bài luận. Khi hành ấy khác cả hai cách đọc, mục
 Sự nghiệp tra thêm nghề và phương của nó (tr. 26). Đo 2.000 lá: hành đầu của bảng trùng cách đọc thứ nhất ở 26,4% số lá, chỉ trùng
@@ -359,6 +364,55 @@ phần nhập môn viết theo lối giảng giải, ít câu đoán rời:
 - **Chương 12 «Kết hôn» (tr. 174–177)**: nói chuyện hợp tuổi của hai người (năm sinh thiên hợp địa hợp), thuộc tính năng hợp hôn,
   không thuộc trang một lá số. Chưa đối chiếu với máy hợp hôn.
 
+## 2i. Đợt tám: đọc phần «Nhập môn», mười lăm lá mới, sửa câu về đại vận
+
+### Câu «can quản năm năm đầu»: trang dẫn nhầm vế bị tác giả bác
+
+Tr. 284 mở đầu mục «Can chi đại vận và thái tuế» bằng thuyết chung: «thiên can quản năm năm đầu, địa chi quản năm năm sau». Rồi tác
+giả viết «Tôi căn cứ thực tiễn của bản thân có kinh nghiệm như sau», kể các trường hợp ngược lại, và kết: «Thiên can, địa chi của đại
+vận tác dụng trong mười năm». Phần nhập môn (tr. 124) gọi cách chia ấy là «quan niệm không hợp lý». Em đã mở ảnh cả hai trang.
+
+Trang dẫn vế thuyết chung ở mục Đại vận đang đi và mục Tài vận từ đợt đầu. Câu ấy có thật trong sách, đúng số trang, nên kịch bản so
+chữ không bắt được: chép đúng chữ mà sai ý. Nay trang dẫn câu kết, và nói rõ thuyết kia sách có nhắc nhưng không theo.
+
+Để tìm lỗi cùng loại, em lọc 735 câu trong mã tìm thấy nguyên văn trong sách, xem đoạn văn ngay trước và sau từng câu có chữ mang ý bác
+(«không hợp lý», «theo thuyết», «có sách», «tôi cho rằng»…). Có 16 câu, đọc cả 16: không câu nào bị tác giả bác. Phép lọc theo chữ
+này không thay được việc đọc trọn đoạn, nên chỉ nói được là chưa thấy thêm.
+
+### Mười lăm lá sách luận trọn ở chương 13 phần nhập môn (tr. 181–198)
+
+Chưa lá nào từng dùng để chỉnh máy, nên đây là phép thử công bằng (`VI_DU_CHUONG_13`, `KET_QUA_CHUONG_13`):
+
+| | 46 lá đợt trước | 15 lá mới | Cả 61 lá |
+|---|---|---|---|
+| Phép tính điểm trùng hành dụng thần sách chọn | 19 | 6 | 25 |
+| Tính cả cách đọc thứ hai | 34 | 10 | 44 |
+| Hành đầu của bảng điều hầu | 26 | 5 | 31 |
+| Hai cách đọc hoặc hành đầu bảng điều hầu | 41 | 11 | 52 |
+
+Về vượng nhược, máy trùng 10 trên 15 lá; năm lá lệch đều được trang báo cách đọc thứ hai hoặc cách đặc biệt. Tính cả hỉ thần và cách
+đọc thứ hai thì hành sách chọn có mặt ở 12 trên 15 lá. Số đo in trên trang đã đổi theo.
+
+Sách còn một phép xét vượng nhược khác ở chương 5 («được lệnh, đắc địa, được sinh, được trợ giúp», tr. 70–71). Em dựng thử và đo: trên
+35 lá có gọi rõ vượng nhược ở phần chính nó trùng 26, phép tính điểm 27; trên 14 lá mới nó trùng 9, phép tính điểm 11. Không hơn, nên
+không đưa vào máy.
+
+### Tuổi khởi đại vận: bộ sách có hai lối đếm
+
+Phần chính (tr. 277): «tính số ngày trọn đủ giờ». Phần nhập môn (tr. 120) đếm cả ngày sinh lẫn ngày giao tiết («từ ngày 8 đến ngày 25…
+có 18 ngày»). Đem 55 lá sách có in tuổi vào vận ra so (`engine/bat_tu/vi_du_khoi_van.py`): đếm trọn giờ trùng 37 lá, đếm cả hai đầu
+trùng 48 lá; ở 19 lá hai lối ra khác nhau, sách theo lối trọn giờ 4 lá, lối hai đầu 15 lá. Trang giữ lối trọn giờ vì phần chính ghi rõ
+thành phép, và khi lối kia ra số khác (185 trên 600 lá thử, 31%) thì nói thêm một dòng kèm số đo. Hai lối chênh nhau nhiều nhất một tuổi.
+
+### Các bảng tra của phần nhập môn so với máy
+
+- Trùng hết: mười hai cung trường sinh (tr. 34, 120 ô), tàng can, lục xung, lục hại, tam hợp, tam hội, ngũ hợp, trụ tháng, trụ giờ, mười
+  thần, mười lăm thần sát chương 9 (tr. 137–146), quy tắc chọn dụng thần chương 7.
+- **Lệch một ô, đã sửa**: Ngọ hợp Mùi hoá **thổ** (tr. 55, 253); bảng của lưu niên ghi hỏa. Lưu niên, hợp hôn và gieo duyên dùng chung
+  bảng này nên đều đúng theo.
+- Chương 12 «Kết hôn» (tr. 174–177) nói chuyện chọn tuổi hai người theo can chi năm và nạp âm, không có câu nào cho một lá số. Máy hợp
+  hôn ở trang Gieo Duyên chưa có dòng nguồn nào; đó là việc của trang ấy (mục 7).
+
 ## 3. Cách làm một câu sách thành một dòng trên trang
 
 1. Chép nguyên câu, ghi trang. Một kịch bản so từng câu với chữ của trang sách: 110 câu của năm mục đời sống và 11 câu
@@ -388,8 +442,8 @@ Vài quy ước phải chọn khi đọc sách, đều ghi trong mã (`so_doi_so
 - **Bốn mươi lá sách tự luận** (tr. 397–431, đợt năm): bài kiểm chạy lại cả 40 lá và buộc mọi con số trang in ra đúng bằng số đo;
   lá nào máy lệch với sách thì trang phải có cách đọc thứ hai hoặc lời dè dặt. Sửa máy mà làm số trùng đổi, dù tốt lên hay xấu đi,
   thì bài kiểm đỏ để người sửa phải nhìn lại bảng.
-- Cổng kiểm tra (bộ test bắt buộc xanh trước khi đưa lên máy chủ): 215 tệp, 3.726 test đạt (đợt năm thêm một tệp).
-  Test giao diện: 230 đạt.
+- Cổng kiểm tra (bộ test bắt buộc xanh trước khi đưa lên máy chủ): 215 tệp, 3.746 test đạt (đợt tám).
+  Test giao diện: 231 đạt.
   Trong các lần chạy đợt hai có một lần bộ test sập giữa chừng ở một thư viện ngoài (lỗi bộ nhớ); chạy lại hai lần đều đạt,
   em không tái hiện được.
 
@@ -446,9 +500,9 @@ thang thuốc, phóng sinh, dâng hương của chương 24.
 (nửa sau chương 21; ví dụ «Kiêu gặp kiêu vượng, không bệnh thì tai họa», tr. 561); và chương «Giàu sang, nghèo hèn» của phần
 nhập môn (ví dụ «Mệnh không có tài là mệnh nghèo, mệnh thầy tu», tr. 165).
 
-**Một việc mới của đợt bảy cần CEO quyết:** có lấy bảng điều hầu làm một căn cứ chọn dụng thần chính không. Số đo: trên 46 lá sách
-tự luận, hành đầu của bảng trùng sách 26 lá, phép tính điểm trùng 19 lá (mục 2h). Em nghiêng về giữ như hiện nay (bày cả ba cách
-nhìn, kèm số đo), vì tác giả không rõ nguồn của bảng và mẫu còn nhỏ.
+**Bảng điều hầu có nên thành căn cứ chọn dụng thần chính không (hỏi từ đợt bảy):** em đề nghị **không**. Đợt bảy đo trên 46 lá thấy
+bảng trùng sách 26 lá, phép tính điểm 19 lá; đợt tám thử trên 15 lá mới thì ngược lại, 5 và 6 (mục 2i). Trang giữ như hiện nay: bày cả
+ba cách nhìn, kèm số đo. Nếu CEO không có ý khác thì việc này coi như xong.
 
 **Một việc mới của đợt năm cần CEO biết:** chừng một phần ba số lá nay được báo «nên đọc hai cách» ở phần vượng nhược và dụng thần
 (mục 2f). Đây là thay đổi khách sẽ thấy rõ. Em cho rằng nên giữ, vì ở loại lá ấy chính sách cũng đọc hai cách; nếu CEO muốn trang
@@ -465,7 +519,7 @@ chỉ nói một cách thì phải chọn theo lối tính điểm hay lối lu�
 
 ## 7. Chưa làm, nói rõ để khỏi tưởng đã xong
 
-- **Vượng nhược và dụng thần**: ba lá ví dụ (tr. 399, 404, 415) máy vẫn nói ngược sách ở cả hai cách đọc. Năm trên 46 lá sách
+- **Vượng nhược và dụng thần**: ba lá ví dụ (tr. 399, 404, 415) máy vẫn nói ngược sách ở cả hai cách đọc. Chín trên 61 lá sách
   tự luận không cách nào của trang trùng (hai cách đọc, bảng điều hầu); cách nhìn theo bảng điều hầu mới có ở phần dụng thần và
   nghề theo hành, chưa chạy qua sổ câu sách và lưu niên.
   Các mục Hôn nhân, Tài vận, Sức khỏe, Lục thân có phần bảng, bản đồ ngoài sổ câu (bản đồ tài, bảng năm hành…) không đổi theo
@@ -491,8 +545,10 @@ chỉ nói một cách thì phải chọn theo lối tính điểm hay lối lu�
   cuốn này hỏng nhiều trang, phải đọc ảnh.
 - **Các chương của sách** (tệp PDF gồm hai phần: phần nhập môn 14 chương, tr. 7–216, và phần chính 24 chương, tr. 217–663):
   phần chính đã vào sổ các chương 12–16, 18–22; chương 17 để ngoài có lý do; chương 23 dùng làm lá mẫu; chương 24 mới có mục năm
-  hạn. Nửa sau chương 21 và ba chương luận của phần nhập môn đã đọc (mục 2h); phần nhập môn còn mười một chương kiến thức nền
-  (tr. 7–147, 178–216) mới dùng tới ở các bảng tra, chưa đọc lại từng trang để đối chiếu với phần chính.
+  hạn. Nửa sau chương 21 và ba chương luận của phần nhập môn đã đọc (mục 2h); phần nhập môn đợt tám đã so các bảng
+  tra và quy tắc (chương 2–5, 7, 9), đọc phần tuế vận của chương 8, đầu chương 6 (tr. 80–85), chương 13 và 14. Chưa đọc từng trang:
+  chương 1 (tr. 7–19, bàn chung về vận mệnh), nửa sau chương 6 (tr. 86–96), các đoạn giảng giải của chương 7.
+- **Máy hợp hôn** (`engine/bat_tu/compatibility.py`, trang Gieo Duyên) chưa có nguồn từng dòng; ngoài phạm vi trang Tứ Trụ.
 - **Các sách Tứ Trụ khác trong thư viện**: mới so các bảng tra của hai cuốn (mục 2d). Phần lời luận của «Dự báo theo Tử
   Bình» (424 trang), «Tự xem vận mệnh theo Tứ trụ» (188 trang) và hai bản «Trích Thiên Tủy» (119 và 202 trang) chưa đối chiếu.
 - **Chưa đưa lên máy chủ.** Mọi thay đổi còn ở nhánh, chờ CEO duyệt gộp.

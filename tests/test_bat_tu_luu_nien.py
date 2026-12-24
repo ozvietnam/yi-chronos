@@ -234,3 +234,30 @@ def test_tuoi_trong_nam_nguoi_sinh_truoc_lap_xuan():
     assert truoc["tu_tru"]["pillars"]["year"]["branch"] == "Tỵ" and sau["tu_tru"]["pillars"]["year"]["branch"] == "Ngọ"
     tru_2026 = compute_luu_nien_pillar_now(reference_dt="2026-06-15T12:00")
     assert (tuoi_trong_nam(truoc, tru_2026, 2026), tuoi_trong_nam(sau, tru_2026, 2026)) == (37, 36)
+
+
+def test_hop_xung_nhu_bang_sach_trang_55_den_57():
+    """Tr. 55: «Ngọ hợp với mùi thành thổ» (tr. 253 cũng vậy). Bảng của lưu niên và bảng của phép tính độ là một."""
+    from engine.bat_tu import do_vuong, luu_nien
+    assert LUC_HOP == {frozenset(("Tý", "Sửu")): "thổ", frozenset(("Ngọ", "Mùi")): "thổ", frozenset(("Dần", "Hợi")): "mộc",
+                       frozenset(("Mão", "Tuất")): "hỏa", frozenset(("Thìn", "Dậu")): "kim", frozenset(("Tỵ", "Thân")): "thủy"}
+    assert LUC_HOP == do_vuong.LUC_HOP and set(LUC_XUNG) == set(do_vuong.LUC_XUNG)
+    # Tr. 57: hại sinh ra từ chỗ xung tan cặp lục hợp.
+    xung = {a: b for c in LUC_XUNG for a, b in (tuple(c), tuple(c)[::-1])}
+    assert luu_nien.LUC_HAI == {frozenset((a, xung[b])) for c in LUC_HOP for a, b in (tuple(c), tuple(c)[::-1])}
+
+
+def test_bang_muoi_hai_cung_nhu_trang_34():
+    """Bảng «Mười can ứng với mười hai cung» (tr. 34), chép theo hàng: Giáp, Bính Mậu, Canh, Nhâm, Ất, Đinh Kỷ, Tân, Quý."""
+    from engine.bat_tu import truong_sinh as ts
+    bang = """hợi dần tỵ thân ngọ dậu tý mão|tý mão ngọ dậu tỵ thân hợi dần|sửu thìn mùi tuất thìn mùi tuất sửu
+        dần tỵ thân hợi mão ngọ dậu tý|mão ngọ dậu tý dần tỵ thân hợi|thìn mùi tuất sửu sửu thìn mùi tuất
+        tỵ thân hợi dần tý mão ngọ dậu|ngọ dậu tý mão hợi dần tỵ thân|mùi tuất sửu thìn tuất sửu thìn mùi
+        thân hợi dần tỵ dậu tý mão ngọ|dậu tý mão ngọ thân hợi dần tỵ|tuất sửu thìn mùi mùi tuất sửu thìn""".replace("\n", "|")
+    cot = (("Giáp",), ("Bính", "Mậu"), ("Canh",), ("Nhâm",), ("Ất",), ("Đinh", "Kỷ"), ("Tân",), ("Quý",))
+    hang = [h.split() for h in bang.split("|") if h.strip()]
+    assert len(hang) == 12
+    for cung, h in zip(ts.TRUONG_SINH_PHASES, hang):
+        for cans, chi in zip(cot, h):
+            for can in cans:
+                assert ts.phase_of_branch(can, chi.capitalize()) == cung, (can, chi, cung)

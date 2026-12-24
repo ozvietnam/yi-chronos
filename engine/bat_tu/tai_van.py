@@ -100,7 +100,7 @@ def analyze_tai_van(bat_tu_state: dict) -> dict:
         "dai_van_tai_timing": bang_dai_van(b, b.hanh_nhom["tai"], "tài"),
         "loi_van": {"cau": LOI_VAN_DUNG_KY, "trang": TRANG_VAN_DUNG_KY,
                     "narrative": f"Về vận, sách viết: «{LOI_VAN_DUNG_KY}» (tr. {TRANG_VAN_DUNG_KY}). Bảng bên dưới chỉ "
-                                 "ghi mỗi đại vận mang hành gì; sách còn dặn can quản năm năm đầu, chi quản năm năm sau "
+                                 "ghi mỗi đại vận mang hành gì; can và chi của vận đều có tác dụng trong cả mười năm "
                                  "(tr. 284)."},
         "closing": (
             "Tài trong lá số là một thế cân bằng giữa mình và của: sách bàn thân có đủ sức giữ tài hay không, "

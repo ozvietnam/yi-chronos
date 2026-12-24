@@ -119,7 +119,7 @@ Test cũ vẫn xanh vì chúng so máy với chính máy.
     sổ, ghi trong `CAU_DE_LAI["di_tu"]` kèm số đo, chờ CEO quyết.
 
 34. **Bảng điều hầu đứng ngang với hai cách đọc, không còn là «tham khảo»** (`KET_QUA_DIEU_HAU`, `dung_than.dieu_hau.loi_o_la`).
-    Căn cứ là số đo trên 46 lá sách tự luận: hành đầu của bảng trùng sách 26 lá, phép tính điểm 19 lá. Dụng thần chính của trang
+    Căn cứ là số đo trên 46 lá sách tự luận: hành đầu của bảng trùng sách 26 lá, phép tính điểm 19 lá (xem 38: mẫu mới đảo chiều). Dụng thần chính của trang
     chưa đổi (tác giả không rõ nguồn của bảng, mẫu nhỏ); việc đổi hay không chờ CEO quyết.
 
 35. **Lá ví dụ có ghi đại vận và năm là mốc ngoài mã cho đại vận và sổ «năm hạn»** (ba lá «tuế vận cùng gặp», tr. 567–568). Lá
@@ -127,6 +127,19 @@ Test cũ vẫn xanh vì chúng so máy với chính máy.
 
 36. **Hai phần của bộ sách nói khác nhau thì bày cả hai** (bốn cung: phần chính tr. 454, phần nhập môn tr. 149). Câu xếp lá vào
     mệnh giàu, nghèo và câu đoán tai hoạ cho một năm cụ thể để ngoài sổ (`CAU_DE_LAI`: `giau_ngheo`, `tai_hoa_theo_nam`).
+
+37. **Câu dẫn phải là kết luận của tác giả, không phải thuyết tác giả nêu ra để bác** (24/12, đợt tám). Tr. 284: trang dẫn «thiên can
+    quản năm năm đầu, địa chi quản năm năm sau», tác giả kết ngược lại: «Thiên can, địa chi của đại vận tác dụng trong mười năm».
+    So chữ với trang sách không bắt được lỗi này; phải đọc hết đoạn chứa câu.
+
+38. **Số đo so hai phép phải thử lại trên lá chưa từng dùng** (`VI_DU_CHUONG_13`). Trên mười lăm lá mới, bảng điều hầu trùng sách 5
+    lá, phép tính điểm 6 lá, ngược chiều với 26 và 19 của mẫu trước. Bỏ câu nói bảng điều hầu đi cùng sách nhiều hơn; đề nghị không đổi
+    dụng thần chính. Phép «bốn điều» (tr. 70–71) đo không hơn phép tính điểm nên không dựng vào máy.
+
+39. **Tuổi khởi vận giữ lối đếm trọn giờ (tr. 277), nói thêm khi lối đếm cả hai đầu (tr. 120) ra số khác** (`dem_ca_hai_dau`,
+    `KET_QUA_KHOI_VAN`): 55 lá sách in tuổi, trọn giờ trùng 37, hai đầu trùng 48.
+
+40. **Ngọ hợp Mùi hoá thổ** (tr. 55, 253). Bảng lục hợp của lưu niên và của phép tính độ có bài kiểm buộc giống nhau.
 
 ## Việc để lại
 Xem báo cáo [RA-SOAT-TU-TRU-2026-12-24](../design/RA-SOAT-TU-TRU-2026-12-24.md), mục 6 và 7.

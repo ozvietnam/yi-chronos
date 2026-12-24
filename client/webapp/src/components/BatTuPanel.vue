@@ -699,7 +699,7 @@ function formatSolarDateTime(iso) {
           «{{ batTuData.dung_than.dieu_hau.loi_sach }}» {{ batTuData.dung_than.dieu_hau.loi_o_la }}
         </p>
         <details class="ts-sach" v-if="batTuData.dung_than.dieu_hau">
-          <summary>Bảng điều hầu so với 46 lá sách tự luận · tr. {{ batTuData.dung_than.dieu_hau.trang }}</summary>
+          <summary>Bảng điều hầu so với 61 lá sách tự luận · tr. {{ batTuData.dung_than.dieu_hau.trang }}</summary>
           <p class="ts-cach-tra">
             Ngày {{ batTuData.dung_than.dieu_hau.can_ngay }} sinh tháng {{ batTuData.dung_than.dieu_hau.chi_thang }}
             (tháng {{ batTuData.dung_than.dieu_hau.thang }} theo tiết lệnh): {{ batTuData.dung_than.dieu_hau.loi_sach }}
@@ -852,6 +852,7 @@ function formatSolarDateTime(iso) {
       <p class="dv-note" v-if="batTuData.dai_van.starting_age_note">
         <em>{{ batTuData.dai_van.starting_age_note }}</em>
       </p>
+      <p class="ts-hai-cach" v-if="batTuData.dai_van.khoi_van_dem_hai_dau?.narrative" data-test="khoi-van-hai-dau">{{ batTuData.dai_van.khoi_van_dem_hai_dau.narrative }}</p>
     </template>
 
     <!-- ── Hà Lạc results ──────────────────────────────────────────── -->

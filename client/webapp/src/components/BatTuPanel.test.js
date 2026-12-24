@@ -146,6 +146,9 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(chu).toContain(dh.loi_doi_chieu);
     const ndh = MAU.su_nghiep.nghe_theo_dieu_hau;
     expect(!!host.querySelector('[data-test="su-nghiep-dieu-hau"]')).toBe(!!ndh);
+    // Dòng «đếm cả hai đầu» (tr. 120) chỉ hiện khi ra số tuổi khác cách đếm trọn giờ.
+    expect(host.querySelector('[data-test="khoi-van-hai-dau"]')?.textContent || null)
+      .toBe(MAU.bat_tu_state.dai_van.khoi_van_dem_hai_dau.narrative);
     if (ndh) expect(chu).toContain(ndh.narrative);
     const ln = MAU.luu_nien.nam_cach_doc_thu_hai;
     const khoiNam = host.querySelector('[data-test="luu-nien-doc-hai"]').textContent.replace(/\s+/g, " ");

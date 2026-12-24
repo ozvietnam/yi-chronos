@@ -14,7 +14,8 @@ import unicodedata
 from datetime import date, datetime, timedelta
 
 from engine.bat_tu import cast_bat_tu
-from engine.bat_tu.vi_du_dung_than import VI_DU_CHUONG_23, doi_chieu, doi_chieu_dieu_hau
+from engine.bat_tu.vi_du_dung_than import (KET_QUA_CHUONG_13, VI_DU_CHUONG_13, VI_DU_CHUONG_23, doi_chieu,
+                                            doi_chieu_dieu_hau)
 
 CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"]
 CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
@@ -74,6 +75,9 @@ def main() -> None:
     t = doi_chieu(lap_la, VI_DU_CHUONG_23)["tong"]
     print("\nKET_QUA_DIEU_HAU = ", end="")
     pprint.pprint(doi_chieu_dieu_hau(lap_la), sort_dicts=False)
+    t13 = doi_chieu(lap_la, VI_DU_CHUONG_13)["tong"]
+    print("\nKET_QUA_CHUONG_13 = ", end="")
+    pprint.pprint({k: t13[k] for k in KET_QUA_CHUONG_13}, sort_dicts=False)
     print("\nKET_QUA_CHUONG_23 = ", end="")
     pprint.pprint({k: t[k] for k in ("so_la", "trung_vuong_nhuoc", "trung_dung", "trung_dung_hoac_hy",
                                      "trung_ca_hai_cach_doc", "nguoc")}, sort_dicts=False)

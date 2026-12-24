@@ -11,8 +11,12 @@ SACH = "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»"
 LOI_BO_SUNG = ("Những mặt thiếu khuyết trong Tứ trụ có thể được bổ sung tương ứng để hướng tới cái tốt, "
                "tránh được cái xấu.")
 TRANG_BO_SUNG = 24
-LOI_DAI_VAN = "Về đại vận 10 năm, thiên can quản năm năm đầu, địa chi quản năm năm sau"
+# Tr. 284 mở đầu bằng thuyết chung «thiên can quản năm năm đầu, địa chi quản năm năm sau», rồi tác giả lấy kinh nghiệm của
+# mình bác lại. Trước 24/12/2026 trang dẫn vế thuyết chung như thể đó là lời dạy của sách.
+LOI_DAI_VAN = "Thiên can, địa chi của đại vận tác dụng trong mười năm"
 TRANG_DAI_VAN = 284
+GIAI_DAI_VAN = ("nên can và chi của vận đều xem cho cả mười năm. Thuyết «can quản 5 năm đầu, chi quản 5 năm sau» sách có nhắc "
+                "nhưng không theo: tr. 284 kể các trường hợp ngược lại, tr. 124 gọi cách chia ấy là «quan niệm không hợp lý»")
 LOI_MUOI_HAI_CUNG = ("Thứ tự của chúng là: trường sinh, mộc dục, quan đái, lâm quan, đế vượng, suy, bệnh, tử, mộ, "
                      "tuyệt, thai, dưỡng. Mười hai giai đoạn đó biểu thị trạng thái của ngũ hành thể hiện trong "
                      "mười hai chi.")

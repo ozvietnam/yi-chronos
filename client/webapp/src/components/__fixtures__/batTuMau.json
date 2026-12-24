@@ -2267,7 +2267,7 @@
     "loi_doc_hai": "Phe mình được 50,3% tổng số độ, nằm giữa 40% và 55%. Theo phép tính điểm (tr. 352) lá này là vượng. Nhưng ở mục «Các ví dụ về chọn dụng thần» (tr. 397–431) sách luận bằng lời 40 lá: mười lá rơi vào khoảng này thì bốn lá sách gọi là vượng, sáu lá sách gọi là nhược. Vì vậy trang bày cả hai cách đọc.",
     "nhat_chu_doi_hanh": false,
     "loi_doi_hanh": null,
-    "doi_chieu_vi_du": "Sách có hai lối: tính điểm theo bảng (tr. 331–355, 377–386) và luận bằng lời ở 40 lá ví dụ (tr. 397–431). Trang làm theo lối thứ nhất. Đem 40 lá ấy cho máy của trang chạy: trong 30 lá sách nói rõ vượng hay nhược, máy trùng 20 lá. Chỗ lệch dồn về các lá phe mình được 40–55% số độ (10 lá, trùng 4); từ 55% trở lên thì trùng cả 9 lá. Về dụng thần, hành máy chọn trùng hành sách chọn ở 16 trên 40 lá; tính cả hỉ thần và cách đọc thứ hai mà trang bày ra thì hành sách chọn có mặt ở 35 lá. Còn 3 lá (tr. 399, 404, 415) máy gọi là kỵ đúng hành sách lấy làm dụng thần. Chương 23 (tr. 583–629) có thêm sáu lá sách luận trọn: máy trùng sách về vượng nhược ở cả 6 lá, về hành dụng thần ở 3 lá.",
+    "doi_chieu_vi_du": "Sách có hai lối: tính điểm theo bảng (tr. 331–355, 377–386) và luận bằng lời ở 40 lá ví dụ (tr. 397–431). Trang làm theo lối thứ nhất. Đem 40 lá ấy cho máy của trang chạy: trong 30 lá sách nói rõ vượng hay nhược, máy trùng 20 lá. Chỗ lệch dồn về các lá phe mình được 40–55% số độ (10 lá, trùng 4); từ 55% trở lên thì trùng cả 9 lá. Về dụng thần, hành máy chọn trùng hành sách chọn ở 16 trên 40 lá; tính cả hỉ thần và cách đọc thứ hai mà trang bày ra thì hành sách chọn có mặt ở 35 lá. Còn 3 lá (tr. 399, 404, 415) máy gọi là kỵ đúng hành sách lấy làm dụng thần. Chương 23 (tr. 583–629) có thêm sáu lá sách luận trọn: máy trùng sách về vượng nhược ở cả 6 lá, về hành dụng thần ở 3 lá. Mười lăm lá của phần nhập môn (tr. 181–198): máy trùng về vượng nhược ở 10 lá, về hành dụng thần ở 6 lá; tính cả cách đọc thứ hai thì hành sách chọn có mặt ở 12 lá.",
     "breakdown": {
      "ti_kiep_support": 84.0,
      "an_seal": 21.0,
@@ -3823,6 +3823,13 @@
     "bat_dau_tu": "1993-04-09",
     "cach_tinh": "3 ngày = 1 tuổi, 1 ngày = 4 tháng, 1 canh giờ = 10 ngày (tr. 278)"
    },
+   "khoi_van_dem_hai_dau": {
+    "so_ngay": 10,
+    "tuoi": 3,
+    "trang": 120,
+    "khac": false,
+    "narrative": null
+   },
    "reference_tiet_khi_name": "Kinh trập",
    "starting_age_note": "Tuổi khởi vận: đếm số ngày từ lúc sinh tới tiết lệnh kế sau (vận thuận) hoặc tiết lệnh liền trước (vận nghịch), cứ ba ngày tính một tuổi, làm tròn tới tuổi gần nhất (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 274–278)."
   },
@@ -3919,7 +3926,7 @@
     "trung_cach_mot": true,
     "trung_cach_hai": false,
     "loi_o_la": "Can bảng ghi trước nhất là Giáp, thuộc hành mộc: trùng với dụng thần phép tính điểm chọn (mộc).",
-    "loi_doi_chieu": "Đem 46 lá sách tự luận (tr. 397–431 và chương 23, tr. 583–629) ra so: hành đứng đầu của bảng điều hầu trùng dụng thần sách chọn ở 26 lá; phép tính điểm của trang trùng ở 19 lá, tính cả cách đọc thứ hai là 34 lá. Lấy hai cách đọc cùng hành đầu của bảng thì phủ được 41 lá. Các ví dụ của tác giả đi cùng bảng này nhiều hơn đi cùng phép tính điểm."
+    "loi_doi_chieu": "Đem 61 lá sách tự luận (tr. 181–198, 397–431 và 583–629) ra so: hành đứng đầu của bảng điều hầu trùng dụng thần sách chọn ở 31 lá; phép tính điểm của trang trùng ở 25 lá, tính cả cách đọc thứ hai là 44 lá. Lấy hai cách đọc cùng hành đầu của bảng thì phủ được 52 lá. Không cách nào hơn hẳn: riêng mười lăm lá của phần nhập môn thì bảng trùng 5 lá, phép tính điểm 6 lá."
    },
    "climate_dung_than": "mộc",
    "climate_secondary": "thủy",
@@ -4027,7 +4034,7 @@
    "ky": "kim",
    "role": "Quan sát (khắc nhật chủ)",
    "trang": 380,
-   "narrative": "Lá thuộc cách thất sát, nhật chủ vượng, nhóm nhiều nhất là tỉ kiếp (84 độ). Sách: «Nhật chủ vượng, tỉ kiếp nhiều thì chọn quan sát làm dụng thần. Nếu không có quan sát thì chọn tài tinh.» (tr. 380). Dụng thần: quan sát, hành mộc.\n\n**Dụng thần: mộc** (Quan sát (khắc nhật chủ)). **Hỉ thần: thủy** (Tài (nhật chủ khắc)). **Kỵ thần: kim** (Thực thương (nhật chủ sinh ra)). Cách lấy hỉ, kỵ: sách không kê đủ; hỉ thần và kỵ thần suy từ định nghĩa tr. 382. Sách định nghĩa: «những can chi có thể sinh trợ, giải cứu dụng thần, hoặc khắc chế kị thần là hỷ thần. Những can chi khắc, xung, hợp dụng thần hoặc làm hại hỷ thần thì gọi là kỵ thần.» (tr. 382).\n\n**Cách đọc thứ hai.** Như đã báo ở phần vượng nhược, sách đọc lá kiểu này theo hai cách (40 lá ví dụ, tr. 397–431). Dưới đây là cách đọc khi coi nhật chủ là nhược. Khi ấy dụng thần là **hỏa** (Ấn (sinh nhật chủ)), hỉ thần mộc, kỵ thần thủy. Hai cách đọc ra hai hành dụng thần khác nhau; các đoạn sau của bài dùng cách đọc thứ nhất.\n\nĐối chiếu bảng dụng thần điều hầu (tr. 394): ngày Kỷ sinh tháng Mão, bảng ghi «giáp, quý, bính. Kị giáp kỉ hợp thành thổ cục.» Can bảng ghi trước nhất là Giáp, thuộc hành mộc: trùng với dụng thần phép tính điểm chọn (mộc). Tác giả nói không rõ bảng lấy từ sách nào. Tháng tính theo tiết lệnh, tháng giêng là tháng Dần. Đem 46 lá sách tự luận (tr. 397–431 và chương 23, tr. 583–629) ra so: hành đứng đầu của bảng điều hầu trùng dụng thần sách chọn ở 26 lá; phép tính điểm của trang trùng ở 19 lá, tính cả cách đọc thứ hai là 34 lá. Lấy hai cách đọc cùng hành đầu của bảng thì phủ được 41 lá. Các ví dụ của tác giả đi cùng bảng này nhiều hơn đi cùng phép tính điểm."
+   "narrative": "Lá thuộc cách thất sát, nhật chủ vượng, nhóm nhiều nhất là tỉ kiếp (84 độ). Sách: «Nhật chủ vượng, tỉ kiếp nhiều thì chọn quan sát làm dụng thần. Nếu không có quan sát thì chọn tài tinh.» (tr. 380). Dụng thần: quan sát, hành mộc.\n\n**Dụng thần: mộc** (Quan sát (khắc nhật chủ)). **Hỉ thần: thủy** (Tài (nhật chủ khắc)). **Kỵ thần: kim** (Thực thương (nhật chủ sinh ra)). Cách lấy hỉ, kỵ: sách không kê đủ; hỉ thần và kỵ thần suy từ định nghĩa tr. 382. Sách định nghĩa: «những can chi có thể sinh trợ, giải cứu dụng thần, hoặc khắc chế kị thần là hỷ thần. Những can chi khắc, xung, hợp dụng thần hoặc làm hại hỷ thần thì gọi là kỵ thần.» (tr. 382).\n\n**Cách đọc thứ hai.** Như đã báo ở phần vượng nhược, sách đọc lá kiểu này theo hai cách (40 lá ví dụ, tr. 397–431). Dưới đây là cách đọc khi coi nhật chủ là nhược. Khi ấy dụng thần là **hỏa** (Ấn (sinh nhật chủ)), hỉ thần mộc, kỵ thần thủy. Hai cách đọc ra hai hành dụng thần khác nhau; các đoạn sau của bài dùng cách đọc thứ nhất.\n\nĐối chiếu bảng dụng thần điều hầu (tr. 394): ngày Kỷ sinh tháng Mão, bảng ghi «giáp, quý, bính. Kị giáp kỉ hợp thành thổ cục.» Can bảng ghi trước nhất là Giáp, thuộc hành mộc: trùng với dụng thần phép tính điểm chọn (mộc). Tác giả nói không rõ bảng lấy từ sách nào. Tháng tính theo tiết lệnh, tháng giêng là tháng Dần. Đem 61 lá sách tự luận (tr. 181–198, 397–431 và 583–629) ra so: hành đứng đầu của bảng điều hầu trùng dụng thần sách chọn ở 31 lá; phép tính điểm của trang trùng ở 25 lá, tính cả cách đọc thứ hai là 44 lá. Lấy hai cách đọc cùng hành đầu của bảng thì phủ được 52 lá. Không cách nào hơn hẳn: riêng mười lăm lá của phần nhập môn thì bảng trùng 5 lá, phép tính điểm 6 lá."
   },
   "thap_than_pattern": {
    "dominant": [
@@ -4319,7 +4326,7 @@
   },
   "dai_van_current": {
    "current_cycle": null,
-   "narrative": "Chưa có tuổi hiện tại nên chưa xác định lá đang ở đại vận nào. Bảng đại vận đầy đủ ở phần Đại vận phía trên. Sách: «Về đại vận 10 năm, thiên can quản năm năm đầu, địa chi quản năm năm sau» (tr. 284)."
+   "narrative": "Chưa có tuổi hiện tại nên chưa xác định lá đang ở đại vận nào. Bảng đại vận đầy đủ ở phần Đại vận phía trên. Sách: «Thiên can, địa chi của đại vận tác dụng trong mười năm» (tr. 284), nên can và chi của vận đều xem cho cả mười năm. Thuyết «can quản 5 năm đầu, chi quản 5 năm sau» sách có nhắc nhưng không theo: tr. 284 kể các trường hợp ngược lại, tr. 124 gọi cách chia ấy là «quan niệm không hợp lý»."
   },
   "bo_huong": {
    "recommend": {
@@ -5679,7 +5686,7 @@
   "loi_van": {
    "cau": "Đại vận lưu niên hành đến vận dụng thần thì cuộc đời vinh hoa phú quý mọi việc như ý; hành đến vận kỵ thần thì tai hoạ khó tránh, phải đặc biệt cẩn thận.",
    "trang": 382,
-   "narrative": "Về vận, sách viết: «Đại vận lưu niên hành đến vận dụng thần thì cuộc đời vinh hoa phú quý mọi việc như ý; hành đến vận kỵ thần thì tai hoạ khó tránh, phải đặc biệt cẩn thận.» (tr. 382). Bảng bên dưới chỉ ghi mỗi đại vận mang hành gì; sách còn dặn can quản năm năm đầu, chi quản năm năm sau (tr. 284)."
+   "narrative": "Về vận, sách viết: «Đại vận lưu niên hành đến vận dụng thần thì cuộc đời vinh hoa phú quý mọi việc như ý; hành đến vận kỵ thần thì tai hoạ khó tránh, phải đặc biệt cẩn thận.» (tr. 382). Bảng bên dưới chỉ ghi mỗi đại vận mang hành gì; can và chi của vận đều có tác dụng trong cả mười năm (tr. 284)."
   },
   "closing": "Tài trong lá số là một thế cân bằng giữa mình và của: sách bàn thân có đủ sức giữ tài hay không, chứ không cho con số. Làm ra và giữ được bao nhiêu còn do việc mình làm."
  },
