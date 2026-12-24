@@ -171,5 +171,8 @@ def test_cau_toan_thu_hien_theo_bang_toan_thu_va_noi_ro():
     la.cho[IDX_TO_CHI.index("tuat")].add("that_sat")
     loi = " ".join(y["source_quote"] for _, y in toan_thu_q3.y_cung(la, "phuc_duc"))
     assert "Ở chỗ sáng theo cách tính của sách này" in loi and "chỗ tối" not in loi
+    la.cho[IDX_TO_CHI.index("tuat")].add("van_xuong")       # sao nhỏ không hiện độ sáng trên lá: không thêm lời ấy
+    phu = dict(toan_thu_q3.y_cung(la, "phuc_duc"))["van_xuong"]["source_quote"]
+    assert "chỗ" in phu and "cách tính" not in phu
     trung_chau_q1.y_cung(la, "phuc_duc")
     assert la.sach_sang == ""      # đọc xong một sách thì trả về bảng của trang

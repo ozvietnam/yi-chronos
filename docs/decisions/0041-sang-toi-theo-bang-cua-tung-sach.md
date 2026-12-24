@@ -28,7 +28,7 @@ của trang là «Tân Biên». Ba sách xếp khác nhau: riêng Toàn Thư có
 
 ## Đã đo
 
-1.000 lá: 930 lá có ít nhất một câu đổi, chừng 2,9 dòng mỗi lá; 2,9 dòng mỗi lá mang lời "theo cách tính của sách này". Số ý nhiều sách cùng nói không đổi (30,6 mỗi lá, 60 lá).
+1.000 lá: 930 lá có ít nhất một câu đổi, chừng 2,9 dòng mỗi lá; 0,9 dòng mỗi lá mang lời "theo cách tính của sách này". Số ý nhiều sách cùng nói không đổi (30,6 mỗi lá, 60 lá).
 
 ## Vẫn để ngỏ
 

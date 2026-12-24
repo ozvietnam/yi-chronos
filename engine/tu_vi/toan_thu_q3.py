@@ -231,9 +231,10 @@ def _y_cua() -> dict[tuple[str, str], list[str]]:
 
 
 def _bang_rieng(d: dict, la: La, i: int) -> str:
-    """" theo cách tính của sách này" khi bảng đang hiện trên lá xếp sao ấy vào nhóm khác."""
+    """" theo cách tính của sách này" khi bảng đang hiện trên lá xếp sao ấy vào nhóm khác. Sao nhỏ không hiện độ sáng nên không cần nói."""
     from engine.tu_vi.nguyet_do import _do_sang
     xet = [(s, m) for _, m, ds in d["dk"] if m in ("sang", "toi") for s in ds] or ([(d["sao"], d["cho"])] if d.get("cho") else [])
+    xet = [(s, m) for s, m in xet if s in _CHINH]
     return " theo cách tính của sách này" if any(_do_sang(s, i) != m for s, m in xet) else ""
 
 
