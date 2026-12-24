@@ -5,7 +5,7 @@ CEO: "Sau tìm nguyên lý gốc." Gốc của một ý trong bài gồm hai l�
   trả lời. Bảng `data/tu_vi/goc_khi.json` ghi từng lối dẫn, tách bậc `sach` (sách nói thẳng) với `suy` (suy ra từ khí).
   Thêm hai lối (ADR-0032): ngũ hành của sao cho cung Tật Ách, Nam Đẩu và Bắc Đẩu cho con trai, con gái.
 - BIẾN: một sao dẫn ra hai ý trái nhau được, nếu sách nói rõ mỗi ý thuộc thế nào (sáng hay tối, đi với sao gì). Trường `dk` ghi
-  thế ấy, máy xét trên lá rồi mới hiện.
+  thế ấy, máy xét trên lá rồi mới hiện. Trường `cap` ghi sao thứ hai khi gốc nằm ở chỗ hai sao gặp nhau.
 - KHUNG: 14 sao nằm trên hai vòng cứng, nên sao ở cung Mệnh kéo theo sao ở nhiều cung khác. Tính từ phép an sao, không chép tay.
 
 Ý nào không dẫn được thì trả None, không bịa lý do; sổ `khong_dan` trong cùng tệp ghi vì sao chưa dẫn được.
@@ -39,9 +39,11 @@ def _hoa(s: str) -> str:
 
 
 def _dung_the(dk: str, ma: str, o: int, la: dict) -> bool:
-    """Lá có đúng thế ấy không. dk: "sang" / "toi" (chính sao ấy), "co:a,b" (cùng cung), "hoi:a,b" (cùng cung, tam hợp, đối cung), "khonghoi:a,b"."""
+    """Lá có đúng thế ấy không. dk: "sang" / "toi" (chính sao ấy), "co:a,b" (cùng cung), "doi:a,b" (đối cung),
+    "hoi:a,b" (cùng cung, tam hợp, đối cung), "khonghoi:a,b", "don" (không có sao chính nào khác cùng cung). Nhiều sao trong một mục: có một là đủ."""
     from engine.tu_vi.nguyet_do import _do_sang
     vi_tri = la.get("vi_tri") or {}
+    vi_tri = {**vi_tri, **{h: vi_tri[k] for h, k in (la.get("tu_hoa") or {}).items() if k in vi_tri}}       # Hóa Lộc đứng ở chỗ sao mang nó
     for x in dk.split():
         muc, _, ds = x.partition(":")
         cach = {(vi_tri[s] - o) % 12 for s in ds.split(",") if vi_tri.get(s) is not None}
@@ -49,6 +51,10 @@ def _dung_the(dk: str, ma: str, o: int, la: dict) -> bool:
             dung = _do_sang(ma, o) == muc
         elif muc == "co":
             dung = 0 in cach
+        elif muc == "doi":
+            dung = 6 in cach
+        elif muc == "don":
+            dung = not any(vi_tri.get(_MA[t]) == o for t in bang_ten() if _MA[t] != ma)
         elif muc in ("hoi", "khonghoi"):
             dung = bool(cach & {0, 4, 6, 8}) == (muc == "hoi")
         else:
@@ -62,8 +68,9 @@ def vi_sao(sao: str, cung: str, y: str, la: dict | None = None, o: int | None = 
     """{bac, loi, nguon} cho một ý, hoặc None nếu chưa dẫn được. `sao` là tên Việt như trong câu; `la`, `o` để xét lời có điều kiện."""
     ma = _MA.get(sao, "")
     s = bang().get(ma)
-    d = next((d for d in s["dan"] if d["cung"] == cung and d["y"] == y), None) if s else None
-    if not d or (d.get("dk") and la is not None and o is not None and not _dung_the(d["dk"], ma, o, la)):
+    d = next((d for d in s["dan"] if d["cung"] == cung and d["y"] == y
+              and not (d.get("dk") and la is not None and o is not None and not _dung_the(d["dk"], ma, o, la))), None) if s else None
+    if not d:
         return None
     ly = _hoa(d["ly"]) + "." if d.get("ly") else ""
     nguon = f"Tử Vi Đẩu Số Toàn Thư quyển 1, trang {d.get('trang') or s['trang']}"
@@ -73,6 +80,10 @@ def vi_sao(sao: str, cung: str, y: str, la: dict | None = None, o: int | None = 
         loi, nguon = f"Sách gốc xếp {sao} vào hành {s['hanh']}. {ly}", "Tử Vi Đẩu Số Toàn Thư quyển 2, trang in 77"
     elif d.get("theo") == "dau":
         loi, nguon = f"Sách gốc xếp {sao} vào chòm {s['dau']} Đẩu, và có câu: {d['ly']}.", "Tử Vi Đẩu Số Toàn Thư quyển 1, trang 21; quyển 2, trang in 77"
+    elif d.get("cap"):          # gốc nằm ở hai sao gặp nhau, không ở riêng sao này (ADR-0038)
+        ban = bang()[d["cap"]]
+        loi = f"Sách gốc gọi {sao} bằng chữ “{s['khi']}” ({s['nghia']}), gọi {TEN_VN[d['cap']]} bằng chữ “{ban['khi']}” ({ban['nghia']}). {ly}"
+        nguon += f" và {ban['trang']}"
     elif s.get("phu"):
         loi = f"Sách gốc nói về {sao}: “{s['loi']}”, tức là {s['nghia']}. {ly}"
     else:

@@ -8,6 +8,7 @@ import pytest
 
 from engine.tinh_hoa.dong_dang import Y, gom
 from engine.tinh_hoa.goc_khi import TEP, VONG_CUNG, _dung_the, _lech, bang, bang_ten, khung, vi_sao
+from engine.tu_vi.an_sao import place_14_chinh_tinh
 from engine.tu_vi.khop_la import TEN_VN
 
 LA = {"vi_tri": {"thien_tuong": 5, "loc_ton": 5, "pha_quan": 11, "vu_khuc": 11}, "menh": 5, "gioi": "M"}
@@ -21,7 +22,8 @@ def test_bang_dung_khuon():
     for s, v in bang().items():
         assert v["khi"] and v["nghia"] and v["loi"] and 21 <= v["trang"] <= 44, s
         co = [(d["cung"], d["y"]) for d in v["dan"]]
-        assert len(set(co)) == len(co), s
+        theo_the = {k: [d.get("dk") for d in v["dan"] if (d["cung"], d["y"]) == k] for k in co}
+        assert all(len(ds) == 1 or (all(ds) and len(set(ds)) == len(ds)) for ds in theo_the.values()), s       # một ý dẫn nhiều lối: mỗi lối một thế khác nhau
         for d in v["dan"]:
             assert (d["cung"], d["y"]) in y_co, (s, d)
             nguoc = next((e for e in v["dan"] if (e["cung"], e["y"]) == (d["cung"], trai.get((d["cung"], d["y"])))), None)
@@ -40,7 +42,7 @@ def test_noi_ro_dau_la_loi_sach_dau_la_suy_ra():
 
 
 @pytest.mark.parametrize("sao, cung, y", [
-    ("Thái Dương", "phu_the", "nên cưới muộn, hoặc duyên đến muộn"),       # nhiều sách nói, nhưng chưa dẫn được
+    ("Tử Vi", "tu_tuc", "nghiêng về con trai"),       # nhiều sách nói, nhưng chưa dẫn được
     ("Sao Không Có", "menh", "sống lâu"),
     ("Cả cung Mệnh", "menh", "sống lâu"),
 ])
@@ -69,6 +71,32 @@ def test_loi_co_dieu_kien_chi_hien_khi_la_dung_the():
         for d in v["dan"]:
             if d.get("dk"):
                 _dung_the(d["dk"], s, 0, yen)       # điều kiện lạ thì báo lỗi, không im lặng
+
+
+def test_goc_nam_o_cho_hai_sao_gap_nhau():
+    """61 ý sách chỉ nói khi có sao đi cùng: lời dẫn nêu chữ của cả hai sao, và chỉ hiện trên lá có đúng cặp ấy (ADR-0038)."""
+    y = "vợ chồng dễ cãi nhau"
+    gap, xa = {"vi_tri": {"thai_duong": 2, "cu_mon": 2}}, {"vi_tri": {"thai_duong": 2, "cu_mon": 7}}
+    a = vi_sao("Thái Dương", "phu_the", y, gap, 2)
+    assert "“quý”" in a["loi"] and "gọi Cự Môn bằng chữ “ám”" in a["loi"] and a["bac"] == "suy" and "26 và 32" in a["nguon"]
+    assert vi_sao("Thái Dương", "phu_the", y, xa, 2) is None
+    # một ý hai lối: lối đầu không đúng thế thì xét lối sau
+    m = "nên cưới muộn, hoặc duyên đến muộn"
+    assert "Thiên Phủ" in vi_sao("Liêm Trinh", "phu_the", m, {"vi_tri": {"liem_trinh": 4, "thien_phu": 4}}, 4)["loi"]
+    assert "Thất Sát" in vi_sao("Liêm Trinh", "phu_the", m, {"vi_tri": {"liem_trinh": 1, "that_sat": 1}}, 1)["loi"]
+    assert vi_sao("Liêm Trinh", "phu_the", m, {"vi_tri": {"liem_trinh": 2}}, 2) is None
+    # Hóa Lộc không nằm trong bảng vị trí sao: phải lấy chỗ của sao mang nó, nếu không thì lời dẫn im lặng mãi
+    lap = {"vi_tri": {"thien_co": 0, "thai_am": 8}, "tu_hoa": {"hoa_loc": "thai_am"}}
+    assert vi_sao("Thiên Cơ", "tai_bach", "dư dả, khá giả", lap, 0) and vi_sao("Thiên Cơ", "tai_bach", "dư dả, khá giả", {**lap, "tu_hoa": {"hoa_loc": "cu_mon"}}, 0) is None
+    vong = [{s: i for s, i in place_14_chinh_tinh(k).items()} for k in range(12)]
+    ma = {v: k for k, v in TEN_VN.items()}
+    for s, v in bang().items():
+        for d in v["dan"]:
+            if d.get("cap"):
+                assert d["cap"] in d["dk"] or "Phá Quân" in d["ly"], (s, d)
+                if d["cap"] in {ma[t] for t in bang_ten()}:            # cặp hai sao chính: phải có thật trên hai vòng cứng
+                    assert any(_dung_the(d["dk"], s, x[TEN_VN[s]], {"vi_tri": {ma[t]: i for t, i in x.items()}}) for x in vong), (s, d)
+    assert all((x["Phá Quân"] - x["Thiên Tướng"]) % 12 == 6 for x in vong)       # hai lời dẫn dựa vào điều này
 
 
 def test_sao_phu_ngu_hanh_va_nam_bac_dau():
