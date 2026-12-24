@@ -48,7 +48,10 @@ nên bỏ sót chỗ sách đặt điều kiện: mấy chữ mở đầu câu. 
 3. Mở đầu nói sao đứng ở một cung mà trên lá sao ấy không ở đó. Câu kể tiếp từng cung ("Vào Huynh Đệ: … Ở Tài Bạch: …") thì giữ ở cung được kể. "Thiên Không thủ Mệnh" thì giữ
    cả khi Địa Không ở Mệnh, vì nhiều sách cũ gọi Địa Không là Thiên Không.
 
-**Đo, 400 lá:** 341 lá có ít nhất một câu bị bỏ, tổng 1.154 lượt trên 84.362 (1,4%), 64 câu khác nhau, 224 lượt câu khác lên thế chỗ. Đọc tay danh sách câu bị bỏ. Lượt đầu bỏ oan một câu kể từng
+**Thêm sau khi lên trang (24/12, tối):** thử 20 lá trên trang thật còn ba câu lọt, vì kho làm rơi dấu ngoặc của tên cặp ("Thiên Cơ, Cự Môn không ưa Hỏa Tinh…"). Riêng Trung Châu, mở đầu
+bằng đúng hai tên sao chính liền nhau thì coi là tên cặp cùng cung; có sao thứ ba, hay nói hai sao đối, chiếu, hội nhau thì không.
+
+**Đo, 400 lá (trước phần thêm này):** 341 lá có ít nhất một câu bị bỏ, tổng 1.154 lượt trên 84.362 (1,4%), 64 câu khác nhau, 224 lượt câu khác lên thế chỗ. Đọc tay danh sách câu bị bỏ. Lượt đầu bỏ oan một câu kể từng
 cung ở phần lớn số lá, thấy khi đọc tay chứ bài kiểm không báo. Có câu bệnh nặng từng hiện nhầm người: "“Thiên Đồng, Thiên Lương” chủ về đau thắt ngực" ở lá không có cặp ấy cùng cung.
 
 **Sai số đã sửa:** lần đo đầu ghi "86 trên 300 lá" là sai, vì cổng có giới hạn 120 lượt một giờ nên chỉ chừng 120 lá được đo thật. Bài đo phải đòi mọi lượt gọi trả về thành công.

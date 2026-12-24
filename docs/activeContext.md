@@ -6,17 +6,23 @@
 
 ## Phiên 2026-12-24 (chiều): gieo quẻ Mai Hoa theo âm lịch, khoá sổ quẻ — ADR-0043
 - **CEO:** "Lập kế hoạch cẩn thận đi rồi làm" (nối tri thức vào bài luận). [Kế hoạch](design/KE-HOACH-NOI-TRI-THUC-2026-12-24.md).
-- **Nhánh `fix/mai-hoa-gieo-dung-que`**, PR #133, chờ CEO duyệt. **Gấp:** sổ quẻ đang mở cho mọi người đọc trên trang thật tới khi PR này lên.
+- **Nhánh `fix/mai-hoa-gieo-dung-que`**, PR #133, CEO duyệt, đã gộp 24/12 (`6a77d4dd`).
 - **Lên máy chủ:** kho không đổi. Lên xong thì `GET /api/yi-wiki/predictions` không đăng nhập phải trả 401.
 - **Việc kế:** phần dưới đây.
 
 ## Phiên 2026-12-24 (chiều, tiếp): Mai Hoa đọc bằng câu sách theo điều kiện — ADR-0044
-- **Nhánh `feat/mai-hoa-cau-sach-theo-dieu-kien`**, xếp trên PR #133: gộp #133 trước. Chờ CEO duyệt.
+- **Nhánh `feat/mai-hoa-cau-sach-theo-dieu-kien`**, PR #134, CEO duyệt gộp 24/12.
 - **Có gì:** lời Kinh đủ 64 quẻ và 384 hào (`core/loi_kinh.py`), 231 câu kèm điều kiện và trang (`engine/yi_wiki/mai_hoa_sach.py`), màn hình bốn bước, ô gieo quẻ
   lên đầu trang Mai Hoa, «So các quẻ» nhận giờ đồng hồ, hội đồng gieo quẻ khi khách chọn Mai Hoa. Bỏ máy chấm điểm cũ.
 - **Sửa kèm:** hỏi cùng câu cho người thứ hai trong ngày từng nhận bài của người thứ nhất; môn không có kệ sách riêng thôi mượn câu Tử Vi.
 - **Lên máy chủ:** kho không đổi; hai bảng mới nằm trong gói (`embedded_data/`). Lên xong thì gieo một quẻ trên trang thật và đọc hết.
 - **Chưa làm:** Hà Lạc, Hoàng Cực theo cách này. Xem khách có dùng không rồi mới làm.
+
+## Phiên 2026-12-24 (chiều, sau cùng): Kỳ Môn đổi trụ tháng, tiết khí đúng phút — ADR-0039, phần bổ sung
+- **CEO:** "sửa luôn trụ tháng bên Kỳ Môn". Nhánh `fix/ky-mon-tru-thang`, **chờ CEO duyệt gộp.**
+- **Lộ thêm khi đo:** tiết khí của Kỳ Môn trễ đúng một giờ (so giờ Việt Nam với giờ Bắc Kinh), kéo theo cục và cả bàn. Đã sửa cùng.
+- **Còn lại:** Kỳ Môn chưa lùi giờ cho người sinh 1943–1975 (ADR-0040); cổng nhận ngày giờ rời từng ô nên test quét cổng không thấy.
+- **Đã lên máy chủ cùng ngày:** mục "Cùng chiêm nghiệm" ở trang Vũ trụ hiện tại, PR #127 (`a62b4373`).
 
 ## Phiên 2026-12-24 (chiều): nguyên lý gốc của Tứ Trụ — ADR-0042
 - **CEO:** "Ko có nguyên lí gốc thì luận giải kiểu dịch sách cho vui hả em?" Nhánh `feat/nguyen-ly-goc-tu-tru`, **chờ CEO duyệt gộp.**
@@ -41,7 +47,8 @@
 - **Việc để lại:** ứng dụng chat gửi nơi sinh theo hợp đồng mục 6 (CEO xác nhận 23/12 là chưa gọi cổng tìm giờ).
 
 ## Phiên 2026-12-24 (chiều): câu của kho cũ hiện trái với lá — ADR-0041, bổ sung
-- **Nhánh `fix/tu-vi-cau-cu-trai-la`**, chưa gộp: `khop_la.doc_mo_dau` + `trai_mo_dau`, dùng ở `cross_school._doi_chieu_la` (cửa chung của trang và bài máy viết).
+- **Nhánh `fix/tu-vi-cap-sao-mat-ngoac`**, chưa gộp: thêm câu mở đầu bằng tên cặp sao không có dấu ngoặc, riêng sách Trung Châu.
+- **PR #136**, đã gộp và lên máy chủ 24/12 (`ac4c19ad`): `khop_la.doc_mo_dau` + `trai_mo_dau`, dùng ở `cross_school._doi_chieu_la` (cửa chung của trang và bài máy viết).
 - **Lên máy chủ:** chỉ đổi mã; kho và `data/tu_vi/` không đổi.
 
 ## Phiên 2026-12-24 (trưa): sáng, tối xét theo bảng của từng sách — ADR-0041

@@ -311,6 +311,10 @@ _MD_SANG_RE = re.compile(rf"({_CHINH_ALT})(?:\s+{_THU}\s+cung\s+(?:{_CUNG_ALT}))
 _MD_CAP_RE = re.compile(rf"({_CHINH_ALT})\s*(?:,|và)\s*({_CHINH_ALT})[\"”]?\s+(?:cùng\s+|đồng\s+)?{_THU}\s+(?:hai\s+)?cung(?!\w)", re.IGNORECASE)
 # Trung Châu gọi một cặp sao cùng cung bằng tên trong ngoặc kép: “Liêm Trinh, Thiên Tướng” hội sao Lộc… (bản quét hay mất ngoặc mở).
 _MD_CAP_NGOAC_RE = re.compile(rf"({_CHINH_ALT})\s*,\s*({_CHINH_ALT})[\"”](?!\s*(?:đối|vây|hội\s+chiếu|chiếu|cùng\s+chiếu))", re.IGNORECASE)
+# Kho làm rơi dấu ngoặc ở một phần câu. Trong sách này, mở đầu bằng đúng hai tên sao liền nhau vẫn là tên cặp; có sao thứ ba, hay nói hai sao
+# đối / chiếu nhau thì không phải.
+_MD_CAP_TRUNG_CHAU_RE = re.compile(rf"(?:(?:[Tt]ổ hợp|[Tt]ính hệ)\s+)?[\"“‘']?({_CHINH_ALT})[\"”’']?\s*[,–-]?\s*[\"“‘']?({_CHINH_ALT})[\"”’']?"
+                                   rf"(?!\s*(?:[,–-]|và|hay|hoặc)?\s*[\"“‘']?(?:{_CHINH_ALT}))(?!\s*(?:đối|vây|hội|chiếu|cùng\s+(?:chiếu|hội)|tương))", re.IGNORECASE)
 _MD_CUNG_RE = re.compile(rf"(?:sao\s+)?({'|'.join([re.escape(t) for t, _ in _TEN_DAY_DU] + list(_SAO_NHO) + ['Thiên Không'])})\s+{_THU}\s+(?:cung\s+)?"
                          rf"((?:{_CUNG_ALT})(?:\s*(?:,|và|hay|hoặc)\s*(?:cung\s+)?(?:{_CUNG_ALT}))*)(?!\w)", re.IGNORECASE)
 
@@ -323,7 +327,7 @@ def _ma_cung(ten: str) -> str:
 _MD_VAO_RE = re.compile(rf"[.:;]\s*(?:Ở|Vào|Tại)\s+(?:cung\s+)?({_CUNG_ALT})(?!\w)", re.IGNORECASE)
 
 
-def doc_mo_dau(cau: str) -> dict:
+def doc_mo_dau(cau: str, sach: str = "") -> dict:
     """Điều kiện sách đặt ngay ở mở đầu câu, có gì ghi nấy: {"sang": (sao, "sang"/"toi"), "cap": [{sao, sao}], "cung": (sao, {cung}),
     "vao": {cung câu còn kể riêng ở phần sau}}."""
     cau = (cau or "").replace("**", "")
@@ -333,7 +337,7 @@ def doc_mo_dau(cau: str) -> dict:
     m = _MD_SANG_RE.match(t)
     if m and not re.search(rf"(?<!\w){_TOI_CHU if m['sang'] else _SANG_CHU}(?!\w)", t[m.end():], re.IGNORECASE):
         ra["sang"] = (_TEN_MA[m.group(1).lower()], "sang" if m["sang"] else "toi")
-    if m := _MD_CAP_RE.match(t) or _MD_CAP_NGOAC_RE.match(t):
+    if m := _MD_CAP_RE.match(t) or _MD_CAP_NGOAC_RE.match(t) or (_MD_CAP_TRUNG_CHAU_RE.match(t) if sach == "trung_chau" else None):
         cap = [frozenset(_TEN_MA[x.lower()] for x in k.groups()) for k in (m, *_MD_CAP_RE.finditer(t, m.end()))]
         if cap[0] in _CAP_DONG_CUNG:
             ra["cap"] = cap          # câu nêu nhiều cặp thì lá có một cặp là đủ

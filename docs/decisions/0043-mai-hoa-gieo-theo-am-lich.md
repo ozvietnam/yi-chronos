@@ -1,7 +1,7 @@
 # ADR-0043: Gieo quẻ Mai Hoa theo âm lịch, năm đổi ở Tết, sổ quẻ chỉ chủ trang đọc
 
 - **Ngày:** 2026-12-24
-- **Trạng thái:** làm ở nhánh `fix/mai-hoa-gieo-dung-que`, PR #133, chờ CEO duyệt gộp
+- **Trạng thái:** CEO duyệt, đã gộp 24/12, PR #133
 - **Người quyết:** CEO Thắng ("Lập kế hoạch cẩn thận đi rồi làm"); Claude (cách làm)
 - **Kế hoạch:** [KE-HOACH-NOI-TRI-THUC-2026-12-24.md](../design/KE-HOACH-NOI-TRI-THUC-2026-12-24.md)
 

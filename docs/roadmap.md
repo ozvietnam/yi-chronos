@@ -72,7 +72,8 @@
         PR #94, đã gộp và lên máy chủ 23/12 (`main` = `51b1f847`); thử trên máy chủ: bài mở đầu 46 giây, bài chủ đề 27 giây
   - [ ] **Chờ CEO:** nhập lại khóa Gemini / DeepSeek ở ⚙️ Cài đặt (khóa cũ hết hiệu lực) để bài viết tốt hơn
   - [x] Câu của sách nào thì "sáng", "tối" xét theo bảng của sách ấy; thêm bảng Trung Châu ([ADR-0041](decisions/0041-sang-toi-theo-bang-cua-tung-sach.md)): PR #131, đã gộp và lên máy chủ 24/12 (`09984284`)
-  - [ ] Câu của kho cũ hiện trái với lá: xét riêng phần mở đầu của lời sách (ADR-0041, bổ sung). Thử 400 lá: 341 lá có ít nhất một câu như vậy, trung bình 2,9 câu mỗi lá, 64 câu khác nhau. Xong ở nhánh `fix/tu-vi-cau-cu-trai-la`, chưa gộp
+  - [x] Câu của kho cũ hiện trái với lá: xét riêng phần mở đầu của lời sách (ADR-0041, bổ sung). Thử 400 lá: 341 lá có ít nhất một câu như vậy, trung bình 2,9 câu mỗi lá, 64 câu khác nhau. PR #136, đã gộp và lên máy chủ 24/12 (`ac4c19ad`)
+  - [ ] Câu cặp sao Trung Châu bị rơi dấu ngoặc trong kho: thử 20 lá trên trang thật còn 3 câu lọt; sửa ở nhánh `fix/tu-vi-cap-sao-mat-ngoac`, chưa gộp
   - [x] Sổ nối thư viện với kho ý (báo cáo mục 11): 12 bộ trong kho, 8 bộ tới được bài luận
   - [x] Ba bộ đã tách ý mà chưa tới bài luận: đã soát, **không nối bản hiện có**. Toàn Thư bản Hán chỉ thêm 111 câu dùng được
         và chưa có nghĩa Việt; Tường Tế là bản dịch máy hỏng; Nguyệt Đồ: CEO cho nối 23/12 (ADR-0019)
@@ -222,10 +223,10 @@
    - [x] Trang "Vũ trụ hiện tại" cho người mới ([ADR-0034](decisions/0034-vu-tru-hien-tai-ba-vong-quay.md)): ba vòng quay thật → bốn trụ →
          mười hai quẻ → từng môn → lúc bạn sinh. Có nút bật tắt vành của tám phái trên cảnh 3D. CEO duyệt gộp 24/12, PR #117
    - [ ] **Nối tri thức vào bài luận Mai Hoa** ([kế hoạch](design/KE-HOACH-NOI-TRI-THUC-2026-12-24.md), [ADR-0043](decisions/0043-mai-hoa-gieo-theo-am-lich.md)):
-         - [ ] Gieo theo âm lịch, khoá sổ quẻ, chữa «Luận sâu»: PR #133, **chờ CEO duyệt gộp**
+         - [x] Gieo theo âm lịch, khoá sổ quẻ, chữa «Luận sâu»: PR #133, CEO duyệt, đã gộp 24/12
          - [ ] Lời Kinh đủ 64 quẻ, 384 hào; 231 câu sách theo điều kiện; màn hình theo bốn bước của sách; hội đồng gieo quẻ thật: nhánh
-               `feat/mai-hoa-cau-sach-theo-dieu-kien` ([ADR-0044](decisions/0044-mai-hoa-cau-sach-theo-dieu-kien.md)), gộp sau PR #133, **chờ CEO duyệt gộp**
-   - [ ] Bảy việc lộ ra khi làm trang ấy (mục "Việc lộ ra" của ADR-0034); việc 1 (tuổi khởi vận) đã xong ở PR #121, việc 7 (trụ tháng theo phút giao tiết) đã sửa ở [ADR-0039](decisions/0039-tru-thang-tru-nam-theo-phut-giao-tiet.md) và PR #121
+               `feat/mai-hoa-cau-sach-theo-dieu-kien` ([ADR-0044](decisions/0044-mai-hoa-cau-sach-theo-dieu-kien.md)), PR #134, CEO duyệt gộp 24/12
+   - [ ] Bảy việc lộ ra khi làm trang ấy (mục "Việc lộ ra" của ADR-0034); việc 1 (tuổi khởi vận) đã xong ở PR #121, việc 7 (trụ tháng theo phút giao tiết) đã sửa ở [ADR-0039](decisions/0039-tru-thang-tru-nam-theo-phut-giao-tiet.md) và PR #121; Kỳ Môn sửa cùng cách, chờ CEO duyệt gộp
 1. [x] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — CEO đồng ý 23/12, [ADR-0027](decisions/0027-kho-chinh-nam-trong-o-luu-ben.md)
 2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**
    - [x] Thử bài thật sau PR #105 và sửa các bài trả xu và hội đồng — [ADR-0028](decisions/0028-bai-tra-xu-chi-noi-lai-cau-hop-la.md), PR #108, đã gộp và lên máy chủ 23/12 (`2c6fda4c`)
