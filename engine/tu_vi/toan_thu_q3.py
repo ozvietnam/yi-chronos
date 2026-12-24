@@ -17,7 +17,7 @@ from pathlib import Path
 
 from engine.tu_vi.khop_la import _CHINH, IDX_TO_CHI
 from engine.tu_vi.nguyet_do import La, doc_dieu_kien
-from engine.tu_vi.toan_thu_q2 import CORPUS
+from engine.tu_vi.toan_thu_q2 import CORPUS, vi_nam
 from engine.tu_vi.viet_names import vi_chi, vi_star
 
 TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "toan_thu_q3.json"
@@ -230,20 +230,29 @@ def _y_cua() -> dict[tuple[str, str], list[str]]:
     return ra
 
 
+def _bang_rieng(d: dict, la: La, i: int) -> str:
+    """" theo cách tính của sách này" khi bảng đang hiện trên lá xếp sao ấy vào nhóm khác. Sao nhỏ không hiện độ sáng nên không cần nói."""
+    from engine.tu_vi.nguyet_do import _do_sang
+    xet = [(s, m) for _, m, ds in d["dk"] if m in ("sang", "toi") for s in ds] or ([(d["sao"], d["cho"])] if d.get("cho") else [])
+    xet = [(s, m) for s, m in xet if s in _CHINH]
+    return " theo cách tính của sách này" if any(_do_sang(s, i) != m for s, m in xet) else ""
+
+
 def _ke(ds) -> str:
     return ", ".join(vi_star(s) for s in ds)
 
 
-def _mo_dau(d: dict, o: set[str], vung: set[str]) -> str:
-    """Nói rõ câu này do thế nào trên lá mà có: "đi cùng Cự Môn", "ở chỗ sáng", "gặp Đà La"."""
+def _mo_dau(d: dict, o: set[str], vung: set[str], rieng: str = "") -> str:
+    """Nói rõ câu này do thế nào trên lá mà có: "đi cùng Cự Môn", "ở chỗ sáng", "gặp Đà La". `rieng`: lời thêm khi sách này
+    gọi sáng, tối khác với bảng đang hiện trên lá."""
     ra = []
     for _, muc, ds in d["dk"]:
         if muc == "co":
             ra.append(f"đi cùng {_ke(ds)}")
         elif muc in ("sang", "toi"):
-            ra.append("ở chỗ sáng" if muc == "sang" else "ở chỗ tối")
+            ra.append(("ở chỗ sáng" if muc == "sang" else "ở chỗ tối") + rieng)
         elif muc == "chi":
-            ra.append(f"ở chỗ {'sáng' if d['cho'] == 'sang' else 'tối'}" if d.get("cho") else f"ở cung {' hay '.join(vi_chi(c) for c in ds)}")
+            ra.append(f"ở chỗ {'sáng' if d['cho'] == 'sang' else 'tối'}{rieng}" if d.get("cho") else f"ở cung {' hay '.join(vi_chi(c) for c in ds)}")
         elif muc in ("mot", "hoi", "hoimot", "it2"):
             co = [s for s in ds if s in (o if muc == "mot" else vung)]
             ra.append(("gặp " if set(co) & _DU else "có ") + _ke(co))
@@ -267,8 +276,8 @@ def y_cung(la: La, cung: str, muon: bool = False) -> list[tuple[str, dict]]:
 NANG = ("", "loi_che", "benh_nang", "chuyen_rieng", "tu_hai")
 
 
-def doc_bang(la: La, cung: str, muon: bool, bang: dict, corpus: str, cho_trong: str, thay: bool = False, chu_goc: str = "Chữ Hán", rut_gon: bool = False) -> list[tuple[str, dict]]:
-    """Dùng chung cho các sách soạn theo lối "cung, sao, điều kiện, lời" (Toàn Thư quyển 3, Tân Biên)."""
+def doc_bang(la: La, cung: str, muon: bool, bang: dict, corpus: str, cho_trong: str, thay: bool = False, chu_goc: str = "Chữ Hán", rut_gon: bool = False, sang: str = "toan_thu") -> list[tuple[str, dict]]:
+    """Dùng chung cho các sách soạn theo lối "cung, sao, điều kiện, lời" (Toàn Thư quyển 3, Tân Biên). `sang`: bảng độ sáng của sách."""
     i = la.cung.get(cung)
     if i is None:
         return []
@@ -279,6 +288,7 @@ def doc_bang(la: La, cung: str, muon: bool, bang: dict, corpus: str, cho_trong: 
             return []
         la.cho[i] = goc | (la.cho[(i + 6) % 12] & _CHINH)
         doc = la.cho[i] & _CHINH
+    cu, la.sach_sang = la.sach_sang, sang
     try:
         o, vung, ra = la.cho[i], set().union(*(la.cho[(i + k) % 12] for k in (0, 4, 8, 6))), []
         for sao in sorted(doc):
@@ -286,21 +296,22 @@ def doc_bang(la: La, cung: str, muon: bool, bang: dict, corpus: str, cho_trong: 
             if thay and any(m == "co" and set(ds) & _CHINH for d in dung for _, m, ds in d["dk"]):
                 dung = [d for d in dung if any(m in ("co", "mot") for _, m, _ds in d["dk"])]
             for nang in NANG:
-                ds = list({(d["viet"], _mo_dau(d, o, vung)): d for d in dung if d.get("nang", "") == nang}.values())
+                ds = list({(d["viet"], _mo_dau(d, o, vung, _bang_rieng(d, la, i))): d for d in dung if d.get("nang", "") == nang}.values())
                 if not ds:
                     continue
                 loi, chu, dong = [], [], []
                 for d in ds:
-                    mo = _mo_dau(d, o, vung)
+                    mo = _mo_dau(d, o, vung, _bang_rieng(d, la, i))
                     v = f"anh em {d['viet']}" if cung == "huynh_de" and _SO_NGUOI.match(d["viet"]) else d["viet"]
                     c = f"{mo}: {v}" if mo else v
                     loi.append(c[:1].upper() + c[1:] + ("" if c[-1] in ".!?”" else "."))
                     if d.get("han"):
                         chu.append(d["han"] + (f" ({d['ghi']})" if d.get("ghi") else ""))
                     dong += [(y, loi[-1]) for y in d["dong"]]
-                ra.append((sao, {"atom_id": -ds[0]["ma"], "book_corpus_id": corpus, "page_start": ds[0]["trang"], "cho_trong": cho_trong.format(ds[0]["trang"]),
+                nam = next((v for d in ds if d.get("han") and any(m == "can" for _, m, _ds in d["dk"]) and (v := vi_nam(d["han"], sao, la, i))), "")
+                ra.append((sao, {**({"vi_nam": nam} if nam else {}), "atom_id": -ds[0]["ma"], "book_corpus_id": corpus, "page_start": ds[0]["trang"], "cho_trong": cho_trong.format(ds[0]["trang"]),
                                  "source_quote": " ".join(loi), "nguyen_van": " ".join(loi) + (f" ({chu_goc}: {'; '.join(dict.fromkeys(chu))})" if chu else ""), "viet_thuan": "", "la_loi_sach": not rut_gon,
                                  "vi_rieng": nang, "y_dong": dong, "khop_la": "rieng" if any(d["dk"] for d in ds) else "chung", **({"ghim": "rut_gon"} if rut_gon else {})}))
         return ra
     finally:
-        la.cho[i] = goc
+        la.cho[i], la.sach_sang = goc, cu

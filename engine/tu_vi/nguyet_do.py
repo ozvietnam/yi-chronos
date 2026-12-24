@@ -49,14 +49,15 @@ def _bang() -> list[dict]:
     return [{**d, "dk": doc_dieu_kien(d["khi"])} for d in ds]
 
 
-def _do_sang(sao: str, i: int) -> str:
-    from engine.tu_vi.mieu_vuong_ham import level_at
-    lv = level_at(vi_star(sao), vi_chi(IDX_TO_CHI[i])) or ""
-    return "sang" if any(x in lv for x in ("miếu", "vượng", "đắc")) else "toi" if any(x in lv for x in ("hãm", "lạc")) else ""
+def _do_sang(sao: str, i: int, sach: str = "") -> str:
+    from engine.tu_vi.mieu_vuong_ham import nhom_sang
+    return nhom_sang(vi_star(sao), vi_chi(IDX_TO_CHI[i]), sach)
 
 
 class La:
     """Lá số nhìn theo cung: mỗi cung có những sao nào (cả sao nhỏ, vòng Tràng Sinh, Tuần, Triệt)."""
+
+    sach_sang = ""      # đang đọc câu của sách nào thì "sáng", "tối" xét theo bảng của sách ấy; rỗng = bảng mặc định của trang (ADR-0041)
 
     def __init__(self, inp: dict):
         self.cho: list[set[str]] = [set() for _ in range(12)]
@@ -80,7 +81,7 @@ class La:
         self.than = IDX_TO_CHI.index(inp["than_palace"]) if inp.get("than_palace") in IDX_TO_CHI else None
 
     def _sang(self, i: int, ds: list[str], muc: str) -> list[str]:
-        return [s for s in (self.cho[i] & _CHINH if ds == ["*"] else ds) if s in self.cho[i] and _do_sang(s, i) == muc]
+        return [s for s in (self.cho[i] & _CHINH if ds == ["*"] else ds) if s in self.cho[i] and _do_sang(s, i, self.sach_sang) == muc]
 
     def _ky_tot(self, i: int) -> bool:
         from engine.tu_vi.hoa_ky import CHO_SANG

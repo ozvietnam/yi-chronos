@@ -253,5 +253,25 @@
    "loai": "khong_ghi",
    "chi_tiet": "Cột Thân không có chữ 破 ở hàng nào."
   }
- ]
+ ],
+  "loi_quyen_2": {
+    "nguon": "Lời tả từng sao ở từng cung, quyển 2, trang in 88–108. So 142 ô lời có nói mức với hình: 129 ô cùng nhóm sáng / tối / giữa, 6 ô lệch, 7 ô hình để trống.",
+    "bu": [
+      {"sao": "Thiên Cơ", "chi": "mui", "muc": "hãm", "trang_in": 90},
+      {"sao": "Thái Dương", "chi": "ti", "muc": "vượng", "trang_in": 93},
+      {"sao": "Cự Môn", "chi": "ti", "muc": "vượng", "trang_in": 102},
+      {"sao": "Thất Sát", "chi": "ty", "muc": "vượng", "trang_in": 106},
+      {"sao": "Thất Sát", "chi": "mui", "muc": "miếu", "trang_in": 106},
+      {"sao": "Phá Quân", "chi": "mui", "muc": "vượng", "trang_in": 108},
+      {"sao": "Phá Quân", "chi": "than", "muc": "đắc", "trang_in": 108}
+    ],
+    "lech_hinh": [
+      {"sao": "Tham Lang", "chi": "mao", "loi": "lợi", "trang_in": 100},
+      {"sao": "Tham Lang", "chi": "suu", "loi": "miếu", "trang_in": 100},
+      {"sao": "Thiên Lương", "chi": "than", "loi": "miếu và hãm (lời tự mâu thuẫn)", "trang_in": 105},
+      {"sao": "Thiên Tướng", "chi": "thin", "loi": "đắc", "trang_in": 103},
+      {"sao": "Thái Âm", "chi": "dan", "loi": "miếu", "trang_in": 98},
+      {"sao": "Thái Âm", "chi": "mui", "loi": "lợi", "trang_in": 98}
+    ]
+  }
 }

@@ -460,6 +460,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-24 🎓 GIỮ CÁI KHÁCH ĐƯA, CHỈ ĐỔI LÚC TÍNH, QUA MỘT CỬA (ADR-0040)**: lùi giờ đồng hồ cho mọi lá số 1943–1975. Bài học: (1) ngày sinh đi qua gần bảy mươi cổng, nên phải có test tự kê hết các cổng rồi thử từng cổng, đừng tin danh sách nhớ trong đầu; (2) con số đã đổi phải mang dấu "đã đổi", không thì đổi hai lần; (3) thiếu dữ kiện thì hỏi khách và nói rõ đang tạm tính theo gì, đừng đoán; (4) sổ múi giờ của máy tính chỉ biết Sài Gòn, dùng nó cho cả nước là lùi oan người miền Bắc; (5) so bản mới với bản đang chạy cho người KHÔNG thuộc diện sửa: phải y nguyên, chỗ nào khác phải giải thích được.
 
+- **2026-12-24 🎓 CHỮ GIỐNG NHAU, MỖI SÁCH ĐO MỘT THƯỚC (ADR-0041)**: câu Toàn Thư và Trung Châu nói "ở chỗ sáng" bị xét bằng bảng sáng tối của Tân Biên, nên 93% số lá có câu hiện nhầm hoặc thiếu mà không ai thấy, vì câu nào đọc cũng xuôi. Bài học: (1) điều kiện viết bằng chữ của sách nào thì đo bằng thước của sách ấy; (2) bảng bị cắt mất tên hàng vẫn chép chắc được nếu sách có lá mẫu để kiểm từng ô; (3) hình có ô trống thì đọc lời tả của cùng quyển trước khi mượn sách khác; (4) việc ghi "chưa làm" trong sổ thì mở mã xem trước, có khi đã làm rồi.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới
