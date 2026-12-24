@@ -68,17 +68,18 @@ def cast_bat_tu(
     `birth_longitude` (optional, °E): apply true-solar-time correction (#35) — the
     civil time is shifted to true solar time at that longitude before casting, so the
     Hour pillar reflects the real sun. None → civil-time behavior (backward-compatible).
-    `birth_mien` ('bac' | 'nam', lấy từ tỉnh sinh): 1943–1975 đồng hồ mỗi miền chạy khác nhau, phép chỉnh giờ
-    mặt trời thật cần biết miền mới lùi đúng (ADR-0033). Chỉ có tác dụng khi kèm `birth_longitude`.
+    `birth_mien` ('bac' | 'nam', lấy từ tỉnh sinh): 1954–1975 đồng hồ hai miền chạy khác nhau, biết miền thì mới lùi
+    đúng khi `timezone` chưa nói (ADR-0040).
     """
     if gender not in ("nam", "nữ"):
         raise ValueError("gender must be 'nam' or 'nữ'")
 
-    if birth_longitude is not None:
-        from core.true_solar_time import adjust_datetime
-        birth_datetime_local = adjust_datetime(birth_datetime_local, birth_longitude, birth_mien)
+    from core.doi_gio import gio_chuan
+    from core.true_solar_time import adjust_datetime
+    lap_la = gio_chuan(birth_datetime_local, timezone, birth_mien)          # lùi giờ đồng hồ 1943–1975 (ADR-0040)
+    lap_la = adjust_datetime(lap_la, birth_longitude)
 
-    base = extract_tu_tru(birth_datetime_local, timezone)
+    base = extract_tu_tru(lap_la, timezone)
     day_master = base["day_master"]["stem"]
 
     pillars_annotated = _annotate_pillars_with_thap_than(base["pillars"], day_master)
@@ -107,12 +108,8 @@ def cast_bat_tu(
     # Parse birth_datetime for accurate starting-age computation.
     parsed_birth_dt = None
     try:
-        from datetime import datetime
-        from zoneinfo import ZoneInfo
-        local_dt_naive = datetime.fromisoformat(birth_datetime_local)
-        if local_dt_naive.tzinfo is None:
-            local_dt_naive = local_dt_naive.replace(tzinfo=ZoneInfo(timezone))
-        parsed_birth_dt = local_dt_naive
+        from core.chronos import gio_lap_la
+        parsed_birth_dt = gio_lap_la(lap_la, timezone)
     except (ValueError, ImportError):
         parsed_birth_dt = None
 

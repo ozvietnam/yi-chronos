@@ -38,6 +38,8 @@ import BirthShareButton from "./BirthShareButton.vue";
 import UserPersonsPanel from "./UserPersonsPanel.vue";
 import RedeemCodeWidget from "./RedeemCodeWidget.vue";
 import { isAuthenticated } from "../stores/authStore.js";
+import { muiDangNhap } from "../lib/dongHo.js";
+import GioDongHo from "./GioDongHo.vue";
 
 // Unified id for picker option values: DB rows expose `person_key`, localStorage
 // rows expose `id`. Normalise so the <select> works in both modes.
@@ -94,7 +96,7 @@ function outcomeLabel(outcome) {
 
 function submitPerson() {
   if (!newPersonDraft.value.name) return;
-  addPerson(newPersonDraft.value);
+  addPerson({ ...newPersonDraft.value, timezone: muiDangNhap(newPersonDraft.value.birth_datetime_local) });
   newPersonDraft.value = {
     name: "", role: "other", gender: "", birth_year: "",
     birth_datetime_local: "", birth_location: "", notes: "",
@@ -240,6 +242,7 @@ const stats = computed(() => ({
         <label><span>Ngày giờ sinh chi tiết</span>
           <input v-model="newPersonDraft.birth_datetime_local" type="datetime-local" step="60" />
         </label>
+        <GioDongHo :sinh="newPersonDraft.birth_datetime_local" chi-nho />
         <label><span>Nơi sinh (tuỳ chọn)</span>
           <input v-model="newPersonDraft.birth_location" type="text" placeholder="vd: Hà Nội" />
         </label>
@@ -273,6 +276,7 @@ const stats = computed(() => ({
               {{ p.id === guestActivePersonId ? '★ ACTIVE' : 'Chọn' }}
             </button>
             <button class="del-btn" @click="removePerson(p.id)" title="Xoá">×</button>
+            <GioDongHo class="dong-ho" :sinh="p.birth_datetime_local || ''" />
           </li>
         </ul>
       </div>
@@ -568,6 +572,7 @@ h5 {
   .list-header { display: none; }
   .entity-list li { grid-template-columns: 1fr 1fr; }
 }
+.entity-list li .dong-ho { grid-column: 1 / -1; }
 .entity-list li input,
 .entity-list li select {
   margin: 0; min-height: 32px;

@@ -137,6 +137,8 @@ def cast_ha_lac(
 
     # Step 1: Tứ trụ via existing Bát Tự engine.
     tu_tru = extract_tu_tru(birth_datetime_local, timezone)
+    from core.doi_gio import gio_chuan
+    lap_la = gio_chuan(birth_datetime_local, timezone)      # tháng sinh cũng tính theo giờ đã lùi (ADR-0040)
 
     # Step 2: number pools.
     pools = compute_number_pools(tu_tru["pillars"])
@@ -206,10 +208,10 @@ def cast_ha_lac(
         "ho_quai_tien": ho_tien,
         "ho_quai_hau": ho_hau,
         "hoa_cong_nguyen_khi": _compute_hoa_cong_nguyen_khi(
-            birth_datetime_local, tu_tru, tien_thien, hau_thien, ho_tien, ho_hau
+            lap_la, tu_tru, tien_thien, hau_thien, ho_tien, ho_hau
         ),
         "menh_hop_cach": _compute_menh_hop_cach(
-            birth_datetime_local, tu_tru, tien_thien, nd_tien, pools, year_stem
+            lap_la, tu_tru, tien_thien, nd_tien, pools, year_stem
         ),
         "thoi_que": describe_thoi_cau_truc(tien_thien.name_vi, hau_thien.name_vi),
         "nien_menh_vs_que_TT": _safe_call(

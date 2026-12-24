@@ -12,6 +12,8 @@ import logging
 import re
 from functools import lru_cache
 
+from core.doi_gio import gio_chuan
+
 logger = logging.getLogger(__name__)
 
 CHI_12 = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
@@ -47,7 +49,7 @@ def _la_doi_chieu(chart: dict) -> dict | None:
     from engine.tu_vi import khop_la
     from engine.tu_vi.from_birth import tuoi_mu
     from engine.tu_vi.la_so_input_builder import build_la_so_input
-    ls, sinh = chart.get("tu_vi"), chart.get("birth_datetime_local")
+    ls, sinh = chart.get("tu_vi"), gio_chuan(chart.get("birth_datetime_local"), chart.get("timezone"))
     if not (isinstance(ls, dict) and ls.get("chinh_tinh") and sinh):
         return None
     return khop_la.la_tu_input(build_la_so_input(ls, chart.get("gender") or "nam", birth_year=int(sinh[:4]), age_mu=tuoi_mu(sinh)))
@@ -91,7 +93,7 @@ def _tu_vi(chart: dict, cau_hoi: str) -> str:
     if not (isinstance(ls, dict) and ls.get("chinh_tinh") and ls.get("palaces")):
         return ""
     phan = [_bang_tu_vi(ls)]
-    sinh, gioi = chart.get("birth_datetime_local"), chart.get("gender") or "nam"
+    sinh, gioi = gio_chuan(chart.get("birth_datetime_local"), chart.get("timezone")), chart.get("gender") or "nam"
     if not sinh:
         return phan[0]
     try:

@@ -11,6 +11,7 @@ import { ref, computed, onMounted } from "vue";
 import HexagramSvg from "./diagrams/HexagramSvg.vue";
 import { useActivePersonBirth } from "../../stores/useActivePersonBirth.js";
 import ActivePersonBar from "../ActivePersonBar.vue";
+import { kemMui } from "../../lib/dongHo.js";
 
 // Birth datetime — user nhập, không hardcode founder (privacy 2026-05-27).
 const birthSolar = ref("");
@@ -50,10 +51,10 @@ async function loadTimeline() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
-      body: JSON.stringify({
+      body: JSON.stringify(kemMui({
         birth_solar: birthSolar.value.replace("T", " "),
         year_chi_list: yearChiList.value,
-      }),
+      })),
     });
     if (!r.ok) {
       const t = await r.text();

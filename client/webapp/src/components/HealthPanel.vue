@@ -4,10 +4,11 @@ import { batTuSucKhoeSau, dongYFull, dongYMonthlyHealth, dongYCauNoiSucKhoe } fr
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import RefBlock from "./RefBlock.vue";
+import { muiCua } from "../lib/dongHo.js";
 
 const inputBirth = ref("");
 const inputGender = ref("nam");
-const inputTimezone = ref("Asia/Ho_Chi_Minh");
+const inputTimezone = computed(() => muiCua(inputBirth.value));   // theo hồ sơ (ADR-0040)
 const inputChanThuong = ref("");
 const inputAge = ref(null);
 

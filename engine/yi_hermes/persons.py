@@ -420,7 +420,7 @@ def cast_bat_tu_for(person_id: str) -> dict | None:
 
     # Check cache freshness
     cached = charts.get("bat_tu")
-    if cached and cached.get("birth_datetime_local") == p.birth_datetime_local:
+    if cached and cached.get("birth_datetime_local") == p.birth_datetime_local and cached.get("timezone") == p.timezone:
         return cached
 
     # Cast fresh

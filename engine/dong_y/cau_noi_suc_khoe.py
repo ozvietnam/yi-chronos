@@ -23,10 +23,10 @@ def _norm_hanh(e: str) -> str:
 
 
 # ── MẮT 1 — TỬ VI: CÁI GÌ (tạng + bệnh đích danh) ────────────────────────────
-def mat_tu_vi(birth_datetime_local: str, gender: str = "nam") -> dict:
+def mat_tu_vi(birth_datetime_local: str, gender: str = "nam", timezone: str = "Asia/Ho_Chi_Minh") -> dict:
     from engine.tu_vi import van_han as vh
     from engine.tu_vi.from_birth import cast_la_so_from_birth
-    la_so = cast_la_so_from_birth(birth_datetime_local=birth_datetime_local, gender=gender)
+    la_so = cast_la_so_from_birth(birth_datetime_local=birth_datetime_local, timezone=timezone, gender=gender)
     tat = next((p for p in la_so.get("palaces", []) if p["name"] == "Tật Ách"), None)
     if tat is None:
         return {"available": False}
@@ -94,7 +94,7 @@ def mat_bat_tu(birth_datetime_local: str, gender: str = "nam", *,
 # ── CẦU NỐI — ghép hai mắt ────────────────────────────────────────────────────
 def cau_noi_suc_khoe(*, birth_datetime_local: str, gender: str = "nam",
                      timezone: str = "Asia/Ho_Chi_Minh", year: int = 2026) -> dict:
-    tv = mat_tu_vi(birth_datetime_local, gender)
+    tv = mat_tu_vi(birth_datetime_local, gender, timezone)
     bt = mat_bat_tu(birth_datetime_local, gender, timezone=timezone, year=year)
 
     # Đối chiếu chéo TẠNG: hai mắt có cùng chỉ một tạng không?

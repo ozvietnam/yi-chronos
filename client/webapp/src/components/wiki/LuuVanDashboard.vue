@@ -16,6 +16,7 @@ import { isAuthenticated } from "../../stores/authStore.js";
 import { useActivePersonBirth } from "../../stores/useActivePersonBirth.js";
 import ActivePersonBar from "../ActivePersonBar.vue";
 import { loiDeHieu } from "../../lib/loiDeHieu.js";
+import { kemMui } from "../../lib/dongHo.js";
 
 const CHUA_CO_NGAY = "Chưa có ngày sinh. Bạn nhập ở Trang đầu rồi quay lại đây nhé.";
 
@@ -65,7 +66,7 @@ async function loadSnapshot() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
-      body: JSON.stringify(body),
+      body: JSON.stringify(kemMui(body)),
     });
     if (!r.ok) {
       error.value = r.status === 400 ? CHUA_CO_NGAY : loiDeHieu(r.status);
@@ -100,7 +101,7 @@ async function callLLMTongDoc() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
-      body: JSON.stringify(body),
+      body: JSON.stringify(kemMui(body)),
     });
     if (!r.ok) {
       llmError.value = r.status === 400 ? CHUA_CO_NGAY : loiDeHieu(r.status);

@@ -71,11 +71,12 @@ def ghi_thang_nhuan(la_so: dict, thang: int, nhuan: bool) -> dict:
     return la_so
 
 
-def nam_am_lich(thoi_diem_local: str) -> int:
+def nam_am_lich(thoi_diem_local: str, timezone: Optional[str] = None) -> int:
     """Năm ÂM LỊCH của một thời điểm dương lịch (đổi năm vào mùng 1 Tết).
     Cùng quy ước với lá số: từ 23h tính sang ngày âm kế tiếp (早子時)."""
     from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
-    d = _dt.fromisoformat(thoi_diem_local)
+    from core.doi_gio import gio_chuan
+    d = _dt.fromisoformat(gio_chuan(thoi_diem_local, timezone))
     return solar_to_lunar(SolarDateTime(year=d.year, month=d.month, day=d.day,
                                         hour=d.hour, minute=d.minute)).lunar_year
 
@@ -91,7 +92,7 @@ def nam_am_lich_hien_tai() -> int:
     return nam_am_lich(_bay_gio_vn().isoformat(timespec="minutes"))
 
 
-def tuoi_mu(birth_datetime_local: str, luc_xem: Optional[str] = None) -> int:
+def tuoi_mu(birth_datetime_local: str, luc_xem: Optional[str] = None, timezone: Optional[str] = None) -> int:
     """Tuổi mụ (tuổi âm) = năm âm lịch lúc xem − năm âm lịch lúc sinh + 1.
 
     KHÔNG dùng `năm dương hiện tại − năm dương sinh + 1`: lệch một tuổi cho người sinh
@@ -99,7 +100,7 @@ def tuoi_mu(birth_datetime_local: str, luc_xem: Optional[str] = None) -> int:
     (mỗi năm) → có năm rơi sang đại vận khác.
     """
     xem = luc_xem or _bay_gio_vn().isoformat(timespec="minutes")
-    return nam_am_lich(xem) - nam_am_lich(birth_datetime_local) + 1
+    return nam_am_lich(xem) - nam_am_lich(birth_datetime_local, timezone) + 1
 
 
 def cast_la_so_from_birth(*, birth_datetime_local: str,
@@ -110,12 +111,11 @@ def cast_la_so_from_birth(*, birth_datetime_local: str,
                           tu_hoa_phai: Optional[str] = None) -> dict:
     """Cast lá số Tử Vi đầy đủ từ giờ sinh dương lịch (đã hiệu chỉnh giờ mặt trời thật).
     Lazy import để tránh chu trình import lúc nạp module."""
-    from core.true_solar_time import adjust_datetime, province_mien, resolve_longitude
+    from core.true_solar_time import gio_mat_troi
     from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
     from engine.tu_vi.an_sao import cast_la_so
 
-    lon = resolve_longitude(birth_longitude=birth_longitude, birth_province=birth_province)
-    bdt = adjust_datetime(birth_datetime_local, lon, province_mien(birth_province))   # true solar time
+    bdt = gio_mat_troi(birth_datetime_local, timezone, birth_longitude=birth_longitude, birth_province=birth_province)
     local_dt = _dt.fromisoformat(bdt)
     solar = SolarDateTime(year=local_dt.year, month=local_dt.month, day=local_dt.day,
                           hour=local_dt.hour, minute=local_dt.minute)
@@ -140,12 +140,11 @@ def cast_chieu_dom_from_birth(*, birth_datetime_local: str,
                               birth_province: Optional[str] = None) -> dict:
     """Cast lá số Chiếu Đởm Kinh (Bắc phái / 18 Phi Tinh) từ giờ sinh dương lịch.
     Hệ PARALLEL với Tử Vi chính thống → namespace riêng cho sage chieu_dom."""
-    from core.true_solar_time import adjust_datetime, province_mien, resolve_longitude
+    from core.true_solar_time import gio_mat_troi
     from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
     from engine.tu_vi.chieu_dom_kinh_an_sao import cast_chieu_dom_kinh
 
-    lon = resolve_longitude(birth_longitude=birth_longitude, birth_province=birth_province)
-    bdt = adjust_datetime(birth_datetime_local, lon, province_mien(birth_province))
+    bdt = gio_mat_troi(birth_datetime_local, timezone, birth_longitude=birth_longitude, birth_province=birth_province)
     local_dt = _dt.fromisoformat(bdt)
     solar = SolarDateTime(year=local_dt.year, month=local_dt.month, day=local_dt.day,
                           hour=local_dt.hour, minute=local_dt.minute)

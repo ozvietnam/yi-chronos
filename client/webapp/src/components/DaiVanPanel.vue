@@ -7,6 +7,7 @@
 import { ref, onMounted, watch } from "vue";
 import { tuviPersonBirth, tuviPersonGender, tuviPersonName } from "../stores/tuviPersonStore.js";
 import { kemTuHoaPhai, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
+import { kemMui } from "../lib/dongHo.js";
 
 const cycles = ref([]);
 const loading = ref(false);
@@ -29,8 +30,8 @@ async function loadOverview() {
   try {
     const resp = await fetch("/api/tu-vi/van-han", {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
-      body: JSON.stringify(kemTuHoaPhai({ birth_datetime_local: tuviPersonBirth.value,
-        gender: tuviPersonGender.value || "nam", tang: "dai_van_overview" })),
+      body: JSON.stringify(kemTuHoaPhai(kemMui({ birth_datetime_local: tuviPersonBirth.value,
+        gender: tuviPersonGender.value || "nam", tang: "dai_van_overview" }))),
     });
     const d = await resp.json();
     if (d.status !== "ok") throw new Error(d.reason || d.status);
@@ -45,8 +46,8 @@ async function toggleCycle(ci) {
   try {
     const resp = await fetch("/api/tu-vi/van-han", {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
-      body: JSON.stringify(kemTuHoaPhai({ birth_datetime_local: tuviPersonBirth.value,
-        gender: tuviPersonGender.value || "nam", tang: "dai_van", cycle_index: ci, want_llm: false })),
+      body: JSON.stringify(kemTuHoaPhai(kemMui({ birth_datetime_local: tuviPersonBirth.value,
+        gender: tuviPersonGender.value || "nam", tang: "dai_van", cycle_index: ci, want_llm: false }))),
     });
     const d = await resp.json();
     expanded.value = { ...expanded.value, [ci]: d.status === "ok" ? d.block : { error: d.reason } };
@@ -59,8 +60,8 @@ async function genLuan(ci) {
   try {
     const resp = await fetch("/api/tu-vi/van-han", {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
-      body: JSON.stringify(kemTuHoaPhai({ birth_datetime_local: tuviPersonBirth.value,
-        gender: tuviPersonGender.value || "nam", tang: "dai_van", cycle_index: ci, want_llm: true })),
+      body: JSON.stringify(kemTuHoaPhai(kemMui({ birth_datetime_local: tuviPersonBirth.value,
+        gender: tuviPersonGender.value || "nam", tang: "dai_van", cycle_index: ci, want_llm: true }))),
     });
     const d = await resp.json();
     luan.value = { ...luan.value, [ci]: d.luan || "(kho sách chưa đủ nguồn để luận — không suy đoán)" };

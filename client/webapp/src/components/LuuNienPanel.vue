@@ -7,6 +7,7 @@
 import { ref, onMounted, computed, watch } from "vue";
 import { tuviPersonKey, tuviPersonBirth, tuviPersonGender, tuviPersonName } from "../stores/tuviPersonStore.js";
 import { kemTuHoaPhai, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
+import { kemMui } from "../lib/dongHo.js";
 
 const viewMode = ref("year");      // 'year' | 'month'
 const activeYear = ref(2026);
@@ -36,7 +37,7 @@ const MUC_LABEL = {
 };
 
 function reqBase() {
-  return kemTuHoaPhai({ birth_datetime_local: tuviPersonBirth.value, gender: tuviPersonGender.value || "nam" });
+  return kemTuHoaPhai(kemMui({ birth_datetime_local: tuviPersonBirth.value, gender: tuviPersonGender.value || "nam" }));
 }
 async function vanHan(payload) {
   const r = await fetch("/api/tu-vi/van-han", {

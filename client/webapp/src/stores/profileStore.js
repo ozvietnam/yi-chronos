@@ -128,7 +128,14 @@ export function addPerson(data) {
 }
 
 export function updatePerson(id, patch) {
-  persons.value = persons.value.map((p) => (p.id === id ? { ...p, ...patch } : p));
+  persons.value = persons.value.map((p) => {
+    if (p.id !== id) return p;
+    const moi = { ...p, ...patch };
+    // Sửa sang ngày sinh khác thì câu trả lời về đồng hồ nơi sinh cũ (ADR-0040) hết hiệu lực, phải hỏi lại.
+    const doiNgay = String(p.birth_datetime_local || "").slice(0, 10) !== String(moi.birth_datetime_local || "").slice(0, 10);
+    if (doiNgay && !patch.timezone && /^Etc\//.test(p.timezone || "")) moi.timezone = "Asia/Ho_Chi_Minh";
+    return moi;
+  });
 }
 
 export function removePerson(id) {

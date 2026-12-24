@@ -38,6 +38,7 @@ def tu_vi_luu_nguyet(
     tz_hours: float = 7.0,
     year_start: int = 2026,
     year_end: int = 2031,
+    mui: str | None = None,
 ) -> dict[str, object]:
     """NHỊP THÁNG (lưu nguyệt) đa-năm: mỗi tháng âm, Tứ Hóa tháng rọi cung chức nào.
 
@@ -52,6 +53,9 @@ def tu_vi_luu_nguyet(
     """
     from engine.tu_vi.luu_nguyet import luu_nguyet_rhythm
 
+    if tz_hours == 7:                    # người sinh ở Việt Nam 1943–1975: lùi giờ đồng hồ trước (ADR-0040)
+        from core.doi_gio import gio_chuan
+        at = gio_chuan(at, mui)
     dt = datetime.fromisoformat(at.replace("Z", "+00:00"))
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone(timedelta(hours=tz_hours)))
@@ -142,7 +146,7 @@ def tu_vi_van_han(request: TuViVanHanRequest, caller: dict = Depends(require_cal
         from engine.tu_vi.from_birth import cast_la_so_from_birth
         try:
             la_so = cast_la_so_from_birth(birth_datetime_local=request.birth_datetime_local,
-                                          gender=request.gender,
+                                          timezone=request.timezone, gender=request.gender,
                                           tu_hoa_phai=request.tu_hoa_phai)
             if request.tang == "dai_van_overview":
                 return {"status": "ok", **vh.dai_van_overview(la_so)}
@@ -306,16 +310,12 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
 
     # Resolve inputs.
     if request.birth_datetime_local:
-        from core.chronos import calculate_chronos_state
-        from core.true_solar_time import adjust_datetime, province_mien, resolve_longitude
+        from core.true_solar_time import gio_mat_troi
         from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
 
-        # True-solar-time correction (#35): shift civil → true solar time at birth
-        # longitude before lunar/ganzhi conversion. Opt-in, backward-compatible.
-        _lon = resolve_longitude(
-            birth_longitude=request.birth_longitude, birth_province=request.birth_province
-        )
-        _bdt = adjust_datetime(request.birth_datetime_local, _lon, province_mien(request.birth_province))
+        # Lùi giờ đồng hồ 1943–1975 (ADR-0040), rồi chỉnh giờ mặt trời thật nếu biết nơi sinh (#35).
+        _bdt = gio_mat_troi(request.birth_datetime_local, request.timezone,
+                            birth_longitude=request.birth_longitude, birth_province=request.birth_province)
 
         from datetime import datetime as _dt
         local_dt = _dt.fromisoformat(_bdt)
@@ -467,7 +467,7 @@ def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
         from engine.tu_vi.analyzer import _chu_ky
         # Khách chưa đăng nhập không có chỗ lưu riêng: đặt khoá theo chính lá số, nếu không hai khách cùng khoá "self"
         # sẽ nhận bài của nhau.
-        khach = f"khach_{_chu_ky(req.birth_datetime_local, req.gender)}" if uid is None else None
+        khach = f"khach_{_chu_ky(req.birth_datetime_local, req.gender, req.timezone)}" if uid is None else None
         return Person(
             person_key=khach or req.person_key or f"adhoc_{int(time.time())}",
             name=req.name or "Người",
@@ -580,11 +580,11 @@ def yi_tuvi_analyze_get(person_key: str, kind: str, request: Request) -> dict:
         import sqlite3
         db = sqlite3.connect(AUTH_DB)
         try:
-            row = db.execute("SELECT birth_datetime_local, gender FROM user_persons WHERE user_id=? AND person_key=?",
+            row = db.execute("SELECT birth_datetime_local, gender, timezone FROM user_persons WHERE user_id=? AND person_key=?",
                              (uid, person_key)).fetchone()
         finally:
             db.close()
-        ky = _chu_ky(row[0], row[1]) if row and row[0] else None
+        ky = _chu_ky(row[0], row[1], row[2]) if row and row[0] else None
     cached = _cache_load(person_key, kind, uid, ky)
     if cached:
         return {"status": "ok", "cached": True, "kind": kind, **cached}
@@ -620,16 +620,14 @@ def yi_tuvi_chieu_dom_cast(req: _AnalyzeRequest, request: Request) -> dict:
     Per Q4 p0272-p0273 — formula an sao riêng của CDK.
     """
     from engine.tu_vi.chieu_dom_kinh_an_sao import cast_chieu_dom_kinh
-    from core.chronos import calculate_chronos_state
-    from datetime import datetime
+    from core.chronos import calculate_chronos_state, gio_lap_la
 
     person = _resolve_person_from_request(req, request)
     chronos = calculate_chronos_state(person.birth_datetime_local, person.timezone)
     d_str, m_str, _ = chronos.almanac.lunar_date.split("/")
     from engine.tu_vi.from_birth import nam_can_chi_am_lich, thang_an_sao
     year_parts = nam_can_chi_am_lich(int(chronos.almanac.lunar_date.split("/")[2]))  # năm ÂM LỊCH
-    dt = datetime.fromisoformat(person.birth_datetime_local)
-    hour = dt.hour
+    hour = gio_lap_la(person.birth_datetime_local, person.timezone).hour
     BRANCHES = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"]
     hour_branch = "Tý" if hour >= 23 or hour < 1 else BRANCHES[((hour + 1) // 2) % 12]
 
@@ -916,16 +914,14 @@ def yi_tuvi_cdk_eval_cach_cuc(req: _AnalyzeRequest, request: Request) -> dict:
     """
     from engine.tu_vi.cdk_cach_cuc_matcher import evaluate_cdk_cach_cuc
     from engine.tu_vi.chieu_dom_kinh_an_sao import cast_chieu_dom_kinh
-    from core.chronos import calculate_chronos_state
-    from datetime import datetime
+    from core.chronos import calculate_chronos_state, gio_lap_la
 
     person = _resolve_person_from_request(req, request)
     chronos = calculate_chronos_state(person.birth_datetime_local, person.timezone)
     _d, m_str, _y = chronos.almanac.lunar_date.split("/")
     from engine.tu_vi.from_birth import nam_can_chi_am_lich, thang_an_sao
     year_parts = nam_can_chi_am_lich(int(chronos.almanac.lunar_date.split("/")[2]))  # năm ÂM LỊCH
-    dt = datetime.fromisoformat(person.birth_datetime_local)
-    hour = dt.hour
+    hour = gio_lap_la(person.birth_datetime_local, person.timezone).hour
     BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
     hour_branch = "Tý" if hour >= 23 or hour < 1 else BRANCHES[((hour + 1) // 2) % 12]
     chart = cast_chieu_dom_kinh(
@@ -1120,7 +1116,7 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
         compute_dau_quan, compute_dau_quan_for_months, interpret_dau_quan, BRANCHES
     )
     from engine.tu_vi.analyzer import TuViAnalyzer
-    from core.chronos import calculate_chronos_state
+    from core.chronos import calculate_chronos_state, gio_lap_la
 
     person = _resolve_person_from_request(req, request)
     analyzer = TuViAnalyzer(person)
@@ -1132,9 +1128,7 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
     from engine.tu_vi.from_birth import thang_an_sao
     lunar_month = thang_an_sao(int(m_str), int(d_str), chronos.almanac.lunar_is_leap_month)
 
-    from datetime import datetime
-    dt = datetime.fromisoformat(person.birth_datetime_local)
-    hour = dt.hour
+    hour = gio_lap_la(person.birth_datetime_local, person.timezone).hour
     hour_branch = "Tý" if hour >= 23 or hour < 1 else BRANCHES[((hour + 1) // 2) % 12]
 
     # Year — default current

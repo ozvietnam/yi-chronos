@@ -27,6 +27,7 @@ const personContext = computed(() => {
     ? {
         active_person_name: p.name,
         active_person_birth: p.birth_datetime_local,
+        active_person_timezone: p.timezone || "",
         user_gender: p.gender || "nam",
       }
     : {};

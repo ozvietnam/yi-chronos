@@ -66,7 +66,6 @@ async function computePreview() {
         birthDatetimeLocal: birthIso,
         targetDate: inputTargetDate.value,
         members,
-        timezone: "Asia/Ho_Chi_Minh",
         minScore: Number(minScore.value),
       });
       const { status, ...payload } = result;
@@ -75,7 +74,6 @@ async function computePreview() {
       gpsDay.value = await getGpsDay({
         birthDatetimeLocal: birthIso,
         targetDate: inputTargetDate.value,
-        timezone: "Asia/Ho_Chi_Minh",
         minScore: Number(minScore.value),
       });
     }
@@ -99,13 +97,11 @@ async function preRegister() {
           birthDatetimeLocal: birthIso,
           targetDate: inputTargetDate.value,
           members,
-          timezone: "Asia/Ho_Chi_Minh",
           minScore: Number(minScore.value),
         })
       : await gpsPreRegister({
           birthDatetimeLocal: birthIso,
           targetDate: inputTargetDate.value,
-          timezone: "Asia/Ho_Chi_Minh",
           minScore: Number(minScore.value),
         });
     if (result.status === "registered") {

@@ -91,15 +91,13 @@ QUY TẮC:
 def _cdk_engine_cast(person) -> dict:
     """Cast CDK chart for person."""
     from engine.tu_vi.chieu_dom_kinh_an_sao import cast_chieu_dom_kinh
-    from core.chronos import calculate_chronos_state
-    from datetime import datetime
+    from core.chronos import calculate_chronos_state, gio_lap_la
 
     chronos = calculate_chronos_state(person.birth_datetime_local, person.timezone or "Asia/Ho_Chi_Minh")
     _d, m_str, _y = chronos.almanac.lunar_date.split("/")
     from engine.tu_vi.from_birth import nam_can_chi_am_lich, thang_an_sao
     year_parts = nam_can_chi_am_lich(int(_y))  # năm ÂM LỊCH (mùng 1 Tết), không phải Lập Xuân
-    dt = datetime.fromisoformat(person.birth_datetime_local)
-    hour = dt.hour
+    hour = gio_lap_la(person.birth_datetime_local, person.timezone or "Asia/Ho_Chi_Minh").hour
     BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
     hour_branch = "Tý" if hour >= 23 or hour < 1 else BRANCHES[((hour + 1) // 2) % 12]
     return cast_chieu_dom_kinh(

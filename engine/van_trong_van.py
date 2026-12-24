@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta
 
+from core import doi_gio
 from core.chronos import calculate_chronos_state
 
 from .personal_quai import (
@@ -179,9 +180,9 @@ def compute_van_trong_van(
     from zoneinfo import ZoneInfo
 
     if start_date is None:
-        start_date = datetime.now(tz=ZoneInfo(timezone_name)).replace(microsecond=0)
+        start_date = datetime.now(tz=ZoneInfo(doi_gio.mui_hien_tai(timezone_name))).replace(microsecond=0)
     elif start_date.tzinfo is None:
-        start_date = start_date.replace(tzinfo=ZoneInfo(timezone_name))
+        start_date = start_date.replace(tzinfo=ZoneInfo(doi_gio.mui_hien_tai(timezone_name)))
 
     has_family = bool(family_members)
     if has_family:

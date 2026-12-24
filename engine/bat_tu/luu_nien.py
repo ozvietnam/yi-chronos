@@ -25,6 +25,8 @@ from __future__ import annotations
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+from core import doi_gio
+
 from .constants import (
     BRANCH_ELEMENT,
     EARTHLY_BRANCHES,
@@ -232,7 +234,7 @@ def compute_luu_nien_pillar_now(timezone: str = "Asia/Ho_Chi_Minh",
         if reference_dt:
             year = int(reference_dt[:4])
         else:
-            year = datetime.now(ZoneInfo(timezone)).year
+            year = datetime.now(ZoneInfo(doi_gio.mui_hien_tai(timezone))).year
         return compute_luu_nien_pillar_by_year(year)
     stem, branch = parts
     # Determine solar year context
@@ -240,9 +242,9 @@ def compute_luu_nien_pillar_now(timezone: str = "Asia/Ho_Chi_Minh",
         try:
             year = int(reference_dt[:4])
         except (ValueError, IndexError):
-            year = datetime.now(ZoneInfo(timezone)).year
+            year = datetime.now(ZoneInfo(doi_gio.mui_hien_tai(timezone))).year
     else:
-        year = datetime.now(ZoneInfo(timezone)).year
+        year = datetime.now(ZoneInfo(doi_gio.mui_hien_tai(timezone))).year
     return {
         "year_solar": year,
         "stem": stem,
@@ -530,9 +532,9 @@ def analyze_luu_nien(
 
     # 1. Lưu Niên Pillar
     if target_year is None:
-        target_year = datetime.now(ZoneInfo(timezone)).year
+        target_year = datetime.now(ZoneInfo(doi_gio.mui_hien_tai(timezone))).year
     # Use chronos for accurate Lập Xuân boundary if target_year == current year
-    now = datetime.now(ZoneInfo(timezone))
+    now = datetime.now(ZoneInfo(doi_gio.mui_hien_tai(timezone)))
     if target_year == now.year:
         luu_nien = compute_luu_nien_pillar_now(timezone=timezone)
     else:

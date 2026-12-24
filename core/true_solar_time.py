@@ -101,13 +101,11 @@ def solar_offset_minutes(longitude: float, dt: datetime) -> float:
     return (longitude - VN_CIVIL_MERIDIAN) * 4.0 + equation_of_time_minutes(dt)
 
 
-def adjust_datetime(birth_datetime_local: str, longitude: float | None, mien: str | None = None) -> str:
+def adjust_datetime(birth_datetime_local: str, longitude: float | None) -> str:
     """Shift an ISO local datetime to true solar time. None longitude → unchanged.
 
-    Từ 1943 tới 1975 đồng hồ Việt Nam có lúc chạy sớm một, hai giờ so với múi giờ thứ 7 (kinh tuyến gốc của
-    đồng hồ là 120° hay 135° Đông chứ không phải 105°). Phép tính cũ coi đồng hồ luôn ở múi 7 nên lệch đúng
-    một, hai tiếng ở những năm ấy (ADR-0033). `mien` ('bac' | 'nam', lấy từ tỉnh sinh) cho biết miền; chỉ lùi
-    khi mọi nguồn cùng nói một số giờ, chỗ còn tuỳ miền hay sách nói khác nhau thì giữ nguyên như trước.
+    Nhận giờ đã theo múi giờ thứ 7 (kinh tuyến 105°). Người sinh 1943–1975 phải qua `gio_mat_troi`, nơi giờ đồng hồ được
+    lùi trước (ADR-0040); hàm này không tự lùi, để không lùi hai lần.
     """
     if longitude is None:
         return birth_datetime_local
@@ -115,9 +113,13 @@ def adjust_datetime(birth_datetime_local: str, longitude: float | None, mien: st
         dt = datetime.fromisoformat(birth_datetime_local)
     except ValueError:
         return birth_datetime_local
-    from core import doi_gio
-
-    doi = doi_gio.tra(dt.replace(tzinfo=None), mien)
-    som = doi["tru"] if doi["chac"] else 0
-    shifted = dt + timedelta(minutes=round(solar_offset_minutes(longitude, dt)) - 60 * som)
+    shifted = dt + timedelta(minutes=round(solar_offset_minutes(longitude, dt)))
     return shifted.replace(microsecond=0).isoformat()
+
+
+def gio_mat_troi(birth_datetime_local: str, timezone: str | None = None, *, birth_longitude: float | None = None,
+                 birth_province: str | None = None) -> str:
+    """Giờ trên giấy → giờ lập lá: lùi đồng hồ 1943–1975, rồi chỉnh theo kinh độ nơi sinh nếu biết. Cổng lập lá số nào cũng qua đây."""
+    from core.doi_gio import gio_chuan
+    chuan = gio_chuan(birth_datetime_local, timezone, province_mien(birth_province))
+    return adjust_datetime(chuan, resolve_longitude(birth_longitude=birth_longitude, birth_province=birth_province))

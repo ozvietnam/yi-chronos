@@ -2,9 +2,10 @@
 không lưu gì; chỉ giới hạn lượt để khỏi bị bắt tính liên tục."""
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from api.service_auth import optional_caller, rate_limit_caller
@@ -30,6 +31,25 @@ class TimGioIn(BaseModel):
 
 def _han_muc(caller: dict = Depends(optional_caller)) -> None:
     rate_limit_caller(caller, bucket="gio_sinh", limit=120, window_sec=3600)
+
+
+def _han_muc_doi_gio(caller: dict = Depends(optional_caller)) -> None:
+    rate_limit_caller(caller, bucket="doi_gio", limit=600, window_sec=3600)
+
+
+@router.get("/api/gio-sinh/doi-gio", dependencies=[Depends(_han_muc_doi_gio)])
+def gio_sinh_doi_gio(luc: str = Query(max_length=25), timezone: str = Query("Asia/Ho_Chi_Minh", max_length=40)) -> dict:
+    """Giờ trên giấy của người sinh 1943–1975 lùi mấy tiếng thì ra giờ lập lá, và có phải hỏi nơi sinh không (ADR-0040)."""
+    from core import doi_gio
+    try:
+        dong_ho = datetime.fromisoformat(luc).replace(tzinfo=None)
+    except ValueError:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh chưa đúng dạng.") from None
+    x = doi_gio.xet(dong_ho, timezone)
+    lap = doi_gio.gio_lap_la(dong_ho, x["tru"])
+    return {**x, "lua_chon": [{"nhan": nhan, "timezone": mui} for nhan, mui in x["lua_chon"]],
+            "timezone": doi_gio.mui_dung(dong_ho, timezone), "lap_la": lap.isoformat(timespec="minutes"),
+            "nguon": [n["hien"] for n in doi_gio.NGUON]}
 
 
 @router.get("/api/gio-sinh/luc")

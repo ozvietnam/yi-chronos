@@ -12,6 +12,7 @@
 import { kemTuHoaPhai, phaiTuHoa } from "../composables/useTuHoaPhai.js";
 import { computed, onMounted, ref, watch } from "vue";
 import { activePerson } from "../stores/userDataStore.js";
+import { kemMui } from "../lib/dongHo.js";
 
 const props = defineProps({
   birthDatetimeLocal: { type: String, default: "" },
@@ -43,10 +44,10 @@ async function pick(slug) {
   try {
     const d = await fetch("/api/tu-vi/chu-de/doi-tam", {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
-      body: JSON.stringify(kemTuHoaPhai({
+      body: JSON.stringify(kemTuHoaPhai(kemMui({
         birth_datetime_local: birth.value, gender: gioiTinh.value,
         person_key: activePerson.value?.person_key || undefined, chu_de: slug,
-      })),
+      }))),
     }).then((r) => r.json());
     if (cuaLuot !== luot) return;
     if (d.status !== "ok") throw new Error(d.message || "Không đọc được");
