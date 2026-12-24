@@ -4,6 +4,12 @@
 
 **Cập nhật lần cuối:** 2026-12-24 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-24 (chiều): gieo quẻ Mai Hoa theo âm lịch, khoá sổ quẻ — ADR-0043
+- **CEO:** "Lập kế hoạch cẩn thận đi rồi làm" (nối tri thức vào bài luận). [Kế hoạch](design/KE-HOACH-NOI-TRI-THUC-2026-12-24.md).
+- **Nhánh `fix/mai-hoa-gieo-dung-que`**, PR #133, chờ CEO duyệt. **Gấp:** sổ quẻ đang mở cho mọi người đọc trên trang thật tới khi PR này lên.
+- **Lên máy chủ:** kho không đổi. Lên xong thì `GET /api/yi-wiki/predictions` không đăng nhập phải trả 401.
+- **Việc kế (nhánh sau):** 64 lời quẻ và 384 lời hào, bảng câu sách theo điều kiện từ quyển 2, màn hình theo thứ tự của sách, sage Mai Hoa thấy quẻ thật.
+
 ## Phiên 2026-12-24 (trưa): lùi giờ đồng hồ 1943–1975 cho mọi lá số — ADR-0040
 - **CEO:** "Làm luôn việc lùi giờ cho lá số 1943–1975 đi em". Nhánh `feat/lui-gio-dong-ho-moi-la-so`, PR #128, **CEO duyệt gộp và đưa lên 24/12.**
 - **Cách làm:** giữ giờ trên giấy, chỉ lùi lúc tính, qua một cửa `core.doi_gio.gio_chuan`. Nơi sinh nằm ở ô `timezone` (`Etc/GMT-7`, `Etc/GMT-8`).
@@ -13,7 +19,7 @@
 - **Việc để lại:** ứng dụng chat gửi nơi sinh theo hợp đồng mục 6 (CEO xác nhận 23/12 là chưa gọi cổng tìm giờ).
 
 ## Phiên 2026-12-24 (trưa): sáng, tối xét theo bảng của từng sách — ADR-0041
-- **Nhánh `feat/tu-vi-vi-sao-nam-sinh-q1`**, chưa gộp: thêm bảng sáng tối Trung Châu; câu của sách nào xét theo bảng sách ấy (930 trên 1.000 lá đổi
+- **Nhánh `feat/tu-vi-vi-sao-nam-sinh-q1`** = PR #131, đã gộp và lên máy chủ 24/12: thêm bảng sáng tối Trung Châu; câu của sách nào xét theo bảng sách ấy (930 trên 1.000 lá đổi
   ít nhất một câu); 22 câu "người sinh năm X" của Toàn Thư quyển 1 có lời "vì sao". Bảng hiện trên lá vẫn là Tân Biên.
 - **Lên máy chủ:** chép `data/tu_vi/`; kho không đổi.
 

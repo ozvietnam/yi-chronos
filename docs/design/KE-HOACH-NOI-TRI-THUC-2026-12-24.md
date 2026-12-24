@@ -33,7 +33,7 @@ CEO: *"Lập kế hoạch cẩn thận đi rồi làm."* (trả lời đề xu�
 | 3. Bảng câu theo điều kiện | «Mai Hoa Dịch Số» quyển 2: 18 loại việc, quẻ sinh Thể, quẻ khắc Thể. Dịch thẳng từ chữ Hán, kèm trang | Mỗi dòng dò được trong trang sách; dòng nào cũng có quẻ khớp; quẻ khác nhau ra câu khác nhau; ghi kèm tỉ lệ |
 | 4. Màn hình | Theo đúng thứ tự của sách: lời quẻ → Thể Dụng → điều nghe thấy → dáng người lúc hỏi. Bỏ điểm số và luật không nguồn | Đọc trọn trang thật ở vài quẻ khác nhau, máy tính và điện thoại |
 | 5. Hội đồng và "Luận sâu" | Sage nhận đúng bảng câu của quẻ này; phần tra sách chỉ lấy sách của môn mình | So trước và sau trên cùng bộ câu hỏi |
-| 6. Khép lại | ADR-0042, bản đồ, cổng kiểm tra, PR | Cổng xanh, không test nào bị bỏ qua |
+| 6. Khép lại | ADR-0043, bản đồ, cổng kiểm tra, PR | Cổng xanh, không test nào bị bỏ qua |
 
 Sau Mai Hoa mới xét tới Hà Lạc, Hoàng Cực, theo việc khách có dùng hay không.
 

@@ -1,4 +1,4 @@
-// Gieo theo giờ đồng hồ (máy chủ đổi sang âm lịch) và nút «Luận sâu» (từng gọi một biến chưa khai báo). ADR-0042.
+// Gieo theo giờ đồng hồ (máy chủ đổi sang âm lịch) và nút «Luận sâu» (từng gọi một biến chưa khai báo). ADR-0043.
 import { createApp, nextTick } from "vue";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import MaiHoaCastPanel from "./MaiHoaCastPanel.vue";

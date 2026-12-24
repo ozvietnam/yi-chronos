@@ -1,4 +1,4 @@
-"""Gieo quẻ theo năm tháng ngày giờ: đúng quẻ ví dụ của sách, đúng lịch, và ai được đọc sổ quẻ (ADR-0042).
+"""Gieo quẻ theo năm tháng ngày giờ: đúng quẻ ví dụ của sách, đúng lịch, và ai được đọc sổ quẻ (ADR-0043).
 
 Mốc so là «Đồ giải Mai Hoa Dịch Số» (bản chữ Hán), không so máy với chính nó:
 - tr. 85: "年、月、日都要以农历为准" (năm, tháng, ngày đều theo âm lịch), kèm một ví dụ làm trọn;
