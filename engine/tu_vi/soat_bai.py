@@ -138,6 +138,7 @@ _KHAC_NAM = re.compile(r"năm sinh|(?<!\w)vận(?!\w)|mười năm|đại hạn|
 
 _NAM_SINH = re.compile(r"năm sinh|bẩm sinh|tuổi (?:Giáp|Ất|Bính|Đinh|Mậu|Kỷ|Canh|Tân|Nhâm|Quý)", re.I)
 _LUC_KHAC = re.compile(r"(?<!\w)vận(?!\w)|mười năm|đại hạn|lưu niên|năm (?:nay|này|ấy|tới)|trong năm|20\d\d", re.I)
+_NAM_NAY = re.compile(r"(?<!\w)[Nn]ăm nay(?!\w)(?!,?\s+(?:là\s+)?(?:năm\s+)?20\d\d)")
 _NGHIA_HOA = {"Lộc": "chỗ ấy thuận, có lợi", "Quyền": "chỗ ấy mình chủ động, nắm việc", "Khoa": "chỗ ấy có tiếng, được đỡ", "Kỵ": "chỗ ấy dễ vướng, tốn tâm sức"}
 
 
@@ -168,6 +169,8 @@ def loi_hoa(cau: str, ls: dict, bang_nam: str, truoc: str = "") -> list[str]:
     goc = {(s, h) for h, s in (ls.get("tu_hoa") or {}).items()}
     dong = {(m.group(1) if (m := re.match(r"- (\d{4}) ", d)) else ""): _cap_hoa(d) for d in bang_nam.split("\n") if d.startswith("- ")}
     nam = set(re.findall(_NAM, cau)) & set(dong) or set(re.findall(_NAM, truoc)[-1:]) & set(dong)
+    if dong_nam := sorted(set(dong) - {""}):       # "Năm nay Thái Dương hóa Quyền" (thật ra là của vận): "năm nay" là năm đầu của bảng, phải soát như năm viết bằng số
+        cau = _NAM_NAY.sub(f"năm {dong_nam[0]}", cau)
     co = _cap_hoa(cau)
     mot_nguon = len(nam_cau := set(re.findall(_NAM, cau))) + bool(_KHAC_NAM.search(cau)) <= 1
     if mot_nguon and len(co) > 2 and len({h for _, h in co}) == len(co) and not any(co <= d for d in (goc, *dong.values())):
@@ -260,7 +263,8 @@ _GO_HONG = {"cẩn trọn": "cẩn trọng", "thời sế": "thời thế", "th�
             "hài hướng": "hài hước", "ham sưởng": "ham sướng", "quyết đoát": "quyết đoán", "cát-hưng": "cát hung", "điểu tiếng": "điều tiếng", "điếng tiếng": "điều tiếng", "Đầu Quân": "Đẩu Quân",
             "xuất cát tị hung": "xu cát tị hung", "cát hưng": "cát hung", "hào hóng": "hào hứng", "nhanh nhạn": "nhanh nhạy", "biết thời ế": "biết thời thế", "cặng sao": "cặp sao",
             "thủu": "thủy", "lật lọn": "lật lọng", "gai gắc": "gai góc",
-            "che chợ": "che chở", "vợ chồn": "vợ chồng", "bù đắm": "bù đắp", "va chạp": "va chạm", "dâng dắt": "dẫn dắt", "Cô Thêm": "Cô Thần", "Thiên Mạt": "Thiên Mã"}
+            "che chợ": "che chở", "vợ chồn": "vợ chồng", "bù đắm": "bù đắp", "va chạp": "va chạm", "dâng dắt": "dẫn dắt", "Cô Thêm": "Cô Thần", "Thiên Mạt": "Thiên Mã",
+            "đi xá": "đi xa", "thiết thập": "thiết thực", "thày họa": "thành họa", "dắt dắt": "dẫn dắt", "hao mát": "hao hụt", "một cá soi": "một cách soi", "tiếng tụng": "tiếng khen"}
 _DIA_LA = re.compile(r"(?<!Thiên )(?<!\w)Địa La(?!\w)(?! Võng)")        # không có sao nào tên thế; máy viết lẫn Đà La với Thiên La, Địa Võng
 _GO_HONG_RE = re.compile(rf"(?<!\w)(?:{'|'.join(sorted(map(re.escape, _GO_HONG), key=len, reverse=True))})(?!\w)")
 _DAU_THANH = set("\u0300\u0301\u0303\u0309\u0323")
