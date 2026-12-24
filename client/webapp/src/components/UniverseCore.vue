@@ -22,6 +22,7 @@ import {
   taoNgauNhien,
   viTriTrenHinh
 } from "./vutru/canh3d.js";
+import { KIEU_VANH, PHAI_DU_PHONG, R_VANH_DAU, banKinhNgoai, oLucSinh, themKhucVanh, themVachQue, xepVanh } from "./vutru/phai3d.js";
 
 const props = defineProps({
   universe: {
@@ -51,9 +52,8 @@ const canvasRef = ref(null);
 const viewMode = ref("heliocentric");
 const centerBodyName = ref("Mặt Trời");
 
-// Vành mười hai cung nằm ngoài quỹ đạo Sao Hải Vương.
-const R_VANH_TRONG = 6.3;
-const R_VANH_NGOAI = 7.0;
+// Các vành của từng phái nằm ngoài quỹ đạo Sao Hải Vương, xếp nối nhau từ trong ra.
+const R_VANH_TRONG = R_VANH_DAU;
 const R_TRANG = 0.25;
 const CO_MAT_TROI = 0.5;
 const TI_LE_LA_SO = 1.55;
@@ -61,7 +61,6 @@ const TRUC_Y = new THREE.Vector3(0, 1, 0);
 // Máy quay đứng chếch 27° phía trên mặt phẳng hoàng đạo, lệch 75° về phía điểm Xuân phân:
 // từ chỗ này vành Sao Thổ mở ra, không bị nhìn nghiêng thành một vạch.
 const HUONG_XEM = new THREE.Vector3(Math.sin(75 * DO), 0.52, Math.cos(75 * DO)).normalize();
-const CUNG = ["Bạch Dương", "Kim Ngưu", "Song Tử", "Cự Giải", "Sư Tử", "Xử Nữ", "Thiên Bình", "Bọ Cạp", "Nhân Mã", "Ma Kết", "Bảo Bình", "Song Ngư"];
 const TEN_HIEN = { "Mặt Trời": "Mặt trời", "Trái Đất": "Trái đất", "Mặt Trăng": "Mặt trăng", "Sao Thủy": "Sao Thuỷ", "Sao Hỏa": "Sao Hoả" };
 const tenHien = (ten) => TEN_HIEN[ten] || ten;
 
@@ -72,7 +71,11 @@ let camera;
 let controls;
 let solarSystem;
 let nhomTiaNgam;
-let vongHoangDao;
+let nhomVanh;
+let nhomKim;
+let natalTuVi;
+let rNgoai = R_VANH_DAU;
+let khoaVanh = "";
 let vanhDaiDa;
 let matTroi;
 let quangNgoai;
@@ -102,11 +105,60 @@ let bay = null;
 let daCham = false;
 let khung = "toan-canh";
 let lechDoc = 0;
-let demKhung = 0;
+let lanGonNhan = 0;
 let diemNhan = null;
 let dangThay = true;
 const giamChuyenDong =
   typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches === true;
+
+// ---- Vành của từng phái: bật tắt riêng từng môn ---------------------------------------------
+const dangBat = ref(new Set(["tay", "bat_tu"]));
+// Ở chế độ lá số, nút Tử Vi bật tắt chính lá số của người xem, không phải vành của phút này.
+const batLaSoTuVi = ref(true);
+const cacPhai = computed(() => (props.universe?.luc?.phai?.length ? props.universe.luc.phai : PHAI_DU_PHONG));
+const laNatal = computed(() => viewMode.value === "natal");
+const phaiDangBat = (id) => (laNatal.value && id === "tu_vi" ? batLaSoTuVi.value : dangBat.value.has(id));
+
+function batTat(id) {
+  if (laNatal.value && id === "tu_vi") {
+    batLaSoTuVi.value = !batLaSoTuVi.value;
+    return;
+  }
+  const moi = new Set(dangBat.value);
+  if (!moi.delete(id)) moi.add(id);
+  dangBat.value = moi;
+}
+
+function batHet(bat) {
+  dangBat.value = new Set(bat ? cacPhai.value.map((p) => p.id) : []);
+  if (laNatal.value) batLaSoTuVi.value = bat;
+}
+
+function oDang(phai) {
+  if (!laNatal.value) return phai.dang;
+  return oLucSinh(phai, props.natalData?.sky?.sun_longitude, props.natalData?.dia_ban?.lunar_month);
+}
+
+function loiDang(phai) {
+  if (laNatal.value && phai.id === "tu_vi") {
+    const menh = props.natalData?.dia_ban?.cung?.find((c) => c.is_menh);
+    if (!menh) return "";
+    const sao = menh.chinh_tinh.map((s) => s.name);
+    return `cung Mệnh ở ${menh.chi}, ${sao.length ? `có ${sao.join(" và ")}` : "không có chính tinh"}.`;
+  }
+  return phai.o[oDang(phai)]?.loi || "";
+}
+
+const loiCacVanh = computed(() =>
+  cacPhai.value
+    .filter((p) => phaiDangBat(p.id) && p.cach)
+    .map((p) => ({
+      ...p,
+      mau: KIEU_VANH[p.id]?.mau,
+      loiDang: loiDang(p),
+      cachDoc: laNatal.value && p.id === "tu_vi" ? "Mười hai cung và các sao chính trong lá số của bạn. Đây là ký hiệu của lá số, không phải sao trên trời." : p.cach
+    }))
+);
 
 const dataSource = computed(() => {
   const source = props.planetPositions?.source || "";
@@ -160,7 +212,7 @@ function initScene() {
   controls.dampingFactor = 0.08;
   controls.enablePan = false;
   controls.minDistance = 1.1;
-  controls.maxDistance = 46;
+  controls.maxDistance = 80;
   controls.autoRotate = !giamChuyenDong;
   controls.autoRotateSpeed = 0.16;
   controls.target.set(0, 0, 0);
@@ -173,8 +225,11 @@ function initScene() {
   nhomTiaNgam = new THREE.Group();
   scene.add(nhomTiaNgam);
   themSao();
+  nhomVanh = new THREE.Group();
+  nhomKim = new THREE.Group();
+  scene.add(nhomVanh, nhomKim);
   addSolarSystem();
-  themVongHoangDao();
+  dungVanh();
   // Đủ sáng để nửa tối của hành tinh vẫn nhìn ra hình, không thành một chấm đen.
   scene.add(new THREE.AmbientLight(0xa9bcda, 1.5));
 
@@ -657,36 +712,110 @@ function themVanhDaiDa() {
   solarSystem.add(vanhDaiDa);
 }
 
-function themVongHoangDao() {
-  vongHoangDao = new THREE.Group();
-  vongHoangDao.add(makeOrbitLine(R_VANH_TRONG, 0x8fe9dc, 0.45));
-  vongHoangDao.add(makeOrbitLine(R_VANH_NGOAI, 0x8fe9dc, 0.2));
-  const dai = new THREE.Mesh(
-    new THREE.RingGeometry(R_VANH_TRONG, R_VANH_NGOAI, 144),
-    new THREE.MeshBasicMaterial({ color: 0x3aa99a, transparent: true, opacity: 0.075, side: THREE.DoubleSide, depthWrite: false })
+function hinhTu(diem) {
+  const hinh = new THREE.BufferGeometry();
+  hinh.setAttribute("position", new THREE.Float32BufferAttribute(diem, 3));
+  return hinh;
+}
+
+function tamMau(diem, mau, mo) {
+  return new THREE.Mesh(
+    hinhTu(diem),
+    new THREE.MeshBasicMaterial({ color: mau, transparent: true, opacity: mo, side: THREE.DoubleSide, depthWrite: false })
   );
-  dai.rotation.x = -Math.PI / 2;
-  vongHoangDao.add(dai);
+}
 
-  // Vạch dài ở ranh giới mỗi cung (30°), vạch ngắn mỗi 10°.
-  const vach = [];
-  for (let doSo = 0; doSo < 360; doSo += 10) {
-    const ranhCung = doSo % 30 === 0;
-    vach.push(...huongKinhDo(doSo, R_VANH_TRONG), ...huongKinhDo(doSo, ranhCung ? R_VANH_NGOAI : R_VANH_TRONG + 0.13));
+function nhanVanh(o, banKinh, mau, laDang) {
+  const the = document.createElement("div");
+  the.className = laDang ? "nhan-cung dang" : "nhan-cung";
+  the.style.setProperty("--mau-vanh", mau);
+  the.dataset.uuTien = laDang ? "7" : "0";
+  the.textContent = o.nhan;
+  if (o.sao?.length) {
+    const sao = document.createElement("small");
+    sao.textContent = o.sao.join(", ");
+    the.appendChild(sao);
   }
-  const hinhVach = new THREE.BufferGeometry();
-  hinhVach.setAttribute("position", new THREE.Float32BufferAttribute(vach, 3));
-  vongHoangDao.add(new THREE.LineSegments(hinhVach, new THREE.LineBasicMaterial({ color: 0x8fe9dc, transparent: true, opacity: 0.38 })));
+  const nhan = new CSS2DObject(the);
+  nhan.position.set(...huongKinhDo((o.tu + o.den) / 2, banKinh));
+  return nhan;
+}
 
-  CUNG.forEach((ten, thuTu) => {
-    const the = document.createElement("div");
-    the.className = "nhan-cung";
-    the.textContent = ten;
-    const nhan = new CSS2DObject(the);
-    nhan.position.set(...huongKinhDo(thuTu * 30 + 15, (R_VANH_TRONG + R_VANH_NGOAI) / 2));
-    vongHoangDao.add(nhan);
+function dungMotVanh({ phai, trong, ngoai, mau }) {
+  const vanh = new THREE.Group();
+  const dang = oDang(phai);
+  vanh.add(makeOrbitLine(trong, mau, 0.42), makeOrbitLine(ngoai, mau, 0.2));
+  const nen = [];
+  themKhucVanh(nen, 0, 360, trong, ngoai);
+  vanh.add(tamMau(nen, mau, 0.05));
+  if (phai.o[dang]) {
+    const sang = [];
+    themKhucVanh(sang, phai.o[dang].tu, phai.o[dang].den, trong, ngoai);
+    vanh.add(tamMau(sang, mau, 0.26));
+  }
+
+  const vach = [];
+  phai.o.forEach((o) => vach.push(...huongKinhDo(o.tu, trong), ...huongKinhDo(o.tu, ngoai)));
+  vanh.add(new THREE.LineSegments(hinhTu(vach), new THREE.LineBasicMaterial({ color: mau, transparent: true, opacity: phai.o.length > 24 ? 0.14 : 0.4 })));
+
+  // Vành có quẻ: sáu vạch ở phần trong, tên quẻ ở phần ngoài.
+  const coQue = Boolean(phai.o[0].hao);
+  const ranh = trong + (ngoai - trong) * 0.62;
+  if (coQue) {
+    const thuong = [];
+    const noi = [];
+    phai.o.forEach((o, i) => themVachQue(i === dang ? noi : thuong, o, trong + 0.03, ranh));
+    vanh.add(tamMau(thuong, mau, 0.5));
+    if (noi.length) vanh.add(tamMau(noi, 0xffffff, 1));
+  }
+  const rNhan = coQue ? (ranh + ngoai) / 2 : (trong + ngoai) / 2;
+  phai.o.forEach((o, i) => {
+    if (i === dang || o.moc !== false) vanh.add(nhanVanh(o, rNhan, mau, i === dang));
   });
-  scene.add(vongHoangDao);
+  return vanh;
+}
+
+// Dựng lại các vành đang bật. Máy chủ trả số mới mỗi phút, nên chỉ dựng lại khi có gì đổi thật.
+function dungVanh() {
+  if (!nhomVanh) return;
+  // Ở chế độ lá số, Tử Vi đã là lá số ở giữa hình, không vẽ thêm vành của phút này.
+  const canVe = laNatal.value ? cacPhai.value.filter((p) => p.id !== "tu_vi") : cacPhai.value;
+  const cacVanh = xepVanh(canVe, dangBat.value);
+  const khoa = JSON.stringify([laNatal.value, cacVanh.map(({ phai }) => [phai.id, oDang(phai), phai.id === "tu_vi" ? phai.o.map((o) => o.nhan) : ""])]);
+  if (khoa !== khoaVanh) {
+    khoaVanh = khoa;
+    xoaCon(nhomVanh);
+    cacVanh.forEach((v) => nhomVanh.add(dungMotVanh(v)));
+    rNgoai = banKinhNgoai(cacVanh);
+  }
+  dungKim();
+}
+
+// Kim chỉ: đường từ Trái đất qua Mặt trời, kéo dài ra tới vành ngoài cùng. Nó cắt mỗi vành ở đúng ô đang tới lượt.
+// Chỉ đúng khi Mặt trời hoặc Trái đất ở giữa; lấy hành tinh khác làm tâm thì hướng nhìn đã khác.
+function dungKim() {
+  xoaCon(nhomKim);
+  const kinhDo = laNatal.value ? props.natalData?.sky?.sun_longitude : props.universe?.luc?.mat_troi?.kinh_do;
+  if (typeof kinhDo !== "number" || khung !== "toan-canh" || rNgoai <= R_VANH_TRONG) return;
+  const dau = new THREE.Vector3(...huongKinhDo(kinhDo, rNgoai + 0.12));
+  const traiDat = viewMode.value === "heliocentric" ? planetCarriers.get("Trái Đất")?.position : null;
+  const goc = traiDat ? traiDat.clone() : new THREE.Vector3(...huongKinhDo(kinhDo, R_VANH_TRONG));
+  const kim = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([goc, ...(traiDat ? [new THREE.Vector3(0, 0, 0)] : []), dau]),
+    new THREE.LineDashedMaterial({ color: 0xffd36b, dashSize: 0.16, gapSize: 0.09, transparent: true, opacity: 0.85, depthWrite: false })
+  );
+  kim.computeLineDistances();
+  const cham = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffd36b }));
+  cham.position.copy(dau);
+  nhomKim.add(kim, cham);
+}
+
+// Bật thêm vành thì lùi máy quay cho vừa, giữ nguyên góc người xem đang nhìn.
+function vuaKhung() {
+  if (khung !== "toan-canh" || !camera) return;
+  const dich = choToanCanh();
+  const xa = dich.viTri.length();
+  bayToi({ viTri: camera.position.clone().setLength(xa), lech: dich.lech }, 600);
 }
 
 function xoaCon(nhom) {
@@ -752,13 +881,14 @@ function applyCenteredLayout() {
   });
   if (vanhDaiDa) vanhDaiDa.visible = laNhatTam;
   dungTiaNgam();
+  dungVanh();
 }
 
 // ---- Máy quay ---------------------------------------------------------------------------------
 
 // Khung nhìn toàn cảnh: lùi máy quay vừa đủ để cả vành mười hai cung lọt khung. Nhìn chếch nên mép gần
 // to hơn mép xa; `lech` đẩy hình lên cho hai mép cân nhau (như dịch ống kính, không đổi tâm xoay).
-function choToanCanh(banKinh = R_VANH_NGOAI + 0.45) {
+function choToanCanh(banKinh = Math.max(rNgoai, 6.9) + 0.45) {
   const tanDoc = Math.tan((camera.fov * DO) / 2);
   const tanNgang = tanDoc * camera.aspect;
   const sinCao = HUONG_XEM.y;
@@ -768,7 +898,7 @@ function choToanCanh(banKinh = R_VANH_NGOAI + 0.45) {
   let xa = Math.max(banKinh / (le * tanNgang), banKinh * cosCao + 1);
   for (let lan = 0; lan < 200 && (mep(xa, -1) + mep(xa, 1)) / 2 > le; lan += 1) xa += 0.2;
   // Cân theo mép vành thật (không tính phần lề), kẻo hình bị đẩy lên quá tay.
-  const mepVanh = (dau) => (R_VANH_NGOAI * sinCao) / ((xa + dau * R_VANH_NGOAI * cosCao) * tanDoc);
+  const mepVanh = (dau) => (rNgoai * sinCao) / ((xa + dau * rNgoai * cosCao) * tanDoc);
   return { viTri: HUONG_XEM.clone().multiplyScalar(xa), lech: (mepVanh(-1) - mepVanh(1)) / 2 };
 }
 
@@ -820,13 +950,13 @@ function gonNhan() {
     .map((the) => ({
       the,
       khung: the.getBoundingClientRect(),
-      uuTien: the.classList.contains("nhan-cung") ? 0 : the.dataset.ten === tam ? 99 : Number(the.dataset.uuTien || 2)
+      uuTien: the.dataset.ten === tam ? 99 : Number(the.dataset.uuTien || 2)
     }))
     .sort((a, b) => b.uuTien - a.uuTien);
   const daDat = [];
-  cacNhan.forEach(({ the, khung: k, uuTien }) => {
+  cacNhan.forEach(({ the, khung: k }) => {
     const de = daDat.some((d) => k.left < d.right - 2 && k.right > d.left + 2 && k.top < d.bottom - 3 && k.bottom > d.top + 3);
-    the.style.opacity = de ? (uuTien === 0 ? "0.12" : "0") : "";
+    the.style.opacity = de ? "0" : "";
     if (!de) daDat.push(k);
   });
 }
@@ -939,6 +1069,7 @@ function disposeNatal() {
   xoaCon(natalGroup);
   scene.remove(natalGroup);
   natalGroup = null;
+  natalTuVi = null;
 }
 
 function buildNatalScene() {
@@ -962,22 +1093,27 @@ function buildNatalScene() {
   natalGroup.add(den);
 
   // vòng tham chiếu
-  natalGroup.add(makeOrbitLine(R_DIA, 0xd4a82a, 0.16));
   natalGroup.add(makeOrbitLine(R_PLANET, 0x99f6e4, 0.1));
+
+  // Phần Tử Vi nằm trong nhóm riêng, để nút Tử Vi bật tắt được mà bầu trời thật vẫn còn.
+  natalTuVi = new THREE.Group();
+  natalTuVi.visible = batLaSoTuVi.value;
+  natalGroup.add(natalTuVi);
+  natalTuVi.add(makeOrbitLine(R_DIA, 0xd4a82a, 0.16));
 
   // địa bàn 12 cung (ký hiệu, neo tiết khí) — Mệnh tô đậm
   (data.dia_ban?.cung || []).forEach((c) => {
     const css = HANH_CSS[c.hanh] || "#c5f8f1";
     const label = nhanLaSo(c.is_menh ? `${c.chi} ★ Mệnh` : c.chi, css, c.is_menh ? 14 : 11.5, c.is_menh ? 9 : 4);
     label.position.copy(eclipticVec(c.lon_center, R_DIA, 0.02));
-    natalGroup.add(label);
+    natalTuVi.add(label);
     if (c.is_menh) {
       const marker = new THREE.Mesh(
         new THREE.SphereGeometry(0.05, 16, 12),
         new THREE.MeshBasicMaterial({ color: HANH_HEX[c.hanh] || 0xe05a4a })
       );
       marker.position.copy(eclipticVec(c.lon_center, R_DIA, 0));
-      natalGroup.add(marker);
+      natalTuVi.add(marker);
     }
     // 14 chính tinh — an sao TẤT ĐỊNH; màu theo NGŨ HÀNH sao (nền sinh-khắc / functor)
     // + Tứ Hóa (chấm màu): Lộc xanh lá · Quyền đỏ · Khoa lam · Kỵ xám
@@ -988,14 +1124,14 @@ function buildNatalScene() {
       const bright = st.do_sang === "đắc" ? 1.28 : st.do_sang === "hãm" ? 0.76 : 1.0;
       const slabel = nhanLaSo(st.hoa ? `${st.name} · Hóa ${st.hoa}` : st.name, HANH_CSS[hk] || "#cfe9e4", Math.max(10.5, Math.round(12 * bright * 10) / 10), st.do_sang === "đắc" ? 7 : 5);
       slabel.position.copy(eclipticVec(c.lon_center, rr, 0.05));
-      natalGroup.add(slabel);
+      natalTuVi.add(slabel);
       if (st.hoa) {
         const hdot = new THREE.Mesh(
           new THREE.SphereGeometry(0.045, 12, 10),
           new THREE.MeshBasicMaterial({ color: TU_HOA_HEX[st.hoa] || 0xffffff })
         );
         hdot.position.copy(eclipticVec(c.lon_center, rr, 0.2));
-        natalGroup.add(hdot);
+        natalTuVi.add(hdot);
       }
     });
   });
@@ -1009,14 +1145,14 @@ function buildNatalScene() {
   if (tamHop) {
     const pts = tamHop.map((chi) => eclipticVec(lonByChi[chi], R_DIA, 0));
     pts.push(pts[0]);
-    natalGroup.add(new THREE.Line(
+    natalTuVi.add(new THREE.Line(
       new THREE.BufferGeometry().setFromPoints(pts),
       new THREE.LineBasicMaterial({ color: 0x66c2b5, transparent: true, opacity: 0.5 })
     ));
   }
   const xc = XUNG_DOI[menhChi];
   if (xc && lonByChi[xc] !== undefined) {
-    natalGroup.add(new THREE.Line(
+    natalTuVi.add(new THREE.Line(
       new THREE.BufferGeometry().setFromPoints([eclipticVec(lonByChi[menhChi], R_DIA, 0), eclipticVec(lonByChi[xc], R_DIA, 0)]),
       new THREE.LineBasicMaterial({ color: 0xe0a040, transparent: true, opacity: 0.55 })
     ));
@@ -1067,6 +1203,7 @@ function switchToNatal() {
   setLiveVisible(false);
   natalGroup.visible = true;
   khung = "toan-canh";
+  dungVanh();
   bayToi(choToanCanh());
 }
 
@@ -1133,8 +1270,11 @@ function animate() {
   controls?.update();
   renderer.render(scene, camera);
   labelRenderer.render(scene, camera);
-  demKhung += 1;
-  if (demKhung % 12 === 0) gonNhan();
+  // Theo thời gian chứ không theo số khung hình: máy chậm vẫn dọn kịp chữ đè nhau.
+  if (nowMs - lanGonNhan > 180) {
+    lanGonNhan = nowMs;
+    gonNhan();
+  }
 }
 
 onMounted(initScene);
@@ -1178,6 +1318,18 @@ watch(
     if (solarSystem) dungTiaNgam();
   }
 );
+watch(dangBat, () => {
+  dungVanh();
+  vuaKhung();
+});
+watch(() => props.universe?.luc?.phai, () => {
+  const truoc = rNgoai;
+  dungVanh();
+  if (rNgoai !== truoc) vuaKhung();
+});
+watch(batLaSoTuVi, (bat) => {
+  if (natalTuVi) natalTuVi.visible = bat;
+});
 watch(
   () => props.natalData,
   (val) => {
@@ -1194,6 +1346,7 @@ watch(
 </script>
 
 <template>
+  <div class="cum-vu-tru">
   <div ref="rootRef" class="universe-core">
     <canvas ref="canvasRef" aria-label="Hình hệ Mặt trời, xoay và phóng to được"></canvas>
     <div class="core-overlay">
@@ -1208,7 +1361,7 @@ watch(
     <div class="core-footer">
       <template v-if="viewMode === 'natal'">
         <span>Trời lúc bạn sinh, Trái đất ở giữa</span>
-        <span class="phu">Vòng trong là mười hai cung Tử Vi và các sao chính; vòng ngoài là chỗ các hành tinh lúc ấy</span>
+        <span class="phu">Trong cùng là mười hai cung Tử Vi và các sao chính; các chấm quanh đó là chỗ hành tinh lúc ấy</span>
       </template>
       <template v-else>
         <span>Đang lấy {{ tenHien(centerBodyName) }} làm tâm</span>
@@ -1221,12 +1374,177 @@ watch(
       <button v-if="natalData" type="button" :class="{ active: viewMode === 'natal' }" @click="switchToNatal">Lá số</button>
     </div>
   </div>
+  <section class="bang-phai" aria-labelledby="bang-phai-ten">
+    <h4 id="bang-phai-ten">Mỗi môn chia vòng trời một cách</h4>
+    <p class="dan-phai">Mặt trời nhìn từ Trái đất đi hết vòng này trong một năm. Bật một môn để thấy vành của môn ấy; ô sáng là ô đang tới lượt, vạch vàng chỉ chỗ Mặt trời đứng.</p>
+    <div class="hang-nut" role="group" aria-label="Bật tắt vành của từng môn">
+      <button
+        v-for="p in cacPhai"
+        :key="p.id"
+        type="button"
+        class="nut-phai"
+        :aria-pressed="phaiDangBat(p.id)"
+        :style="{ '--mau-vanh': KIEU_VANH[p.id]?.mau }"
+        @click="batTat(p.id)"
+      >
+        <span class="cham" aria-hidden="true"></span>{{ p.ten }}
+      </button>
+      <span class="ca-loat">
+        <button type="button" @click="batHet(true)">Bật hết</button>
+        <button type="button" @click="batHet(false)">Tắt hết</button>
+      </span>
+    </div>
+    <ul v-if="loiCacVanh.length" class="loi-vanh">
+      <li v-for="p in loiCacVanh" :key="p.id" :style="{ '--mau-vanh': p.mau }">
+        <p class="dau-vanh"><b>{{ p.ten }}</b><span class="loai">{{ p.loai === "do" ? "Chia theo Mặt trời thật" : "Ký hiệu của môn" }}</span></p>
+        <p v-if="p.loiDang" class="dang-vanh">{{ laNatal ? "Lúc bạn sinh" : "Lúc này" }}: {{ p.loiDang }}</p>
+        <p class="cach-vanh">{{ p.cachDoc }}</p>
+        <details v-if="p.cau">
+          <summary>Lời sách</summary>
+          <blockquote>{{ p.cau }}</blockquote>
+          <p v-if="p.nghia" class="cach-vanh">Nghĩa: {{ p.nghia }}</p>
+          <cite>{{ p.sach }}, trang {{ p.trang }}</cite>
+        </details>
+      </li>
+    </ul>
+  </section>
+  </div>
 </template>
 
 <style scoped>
 .universe-core canvas {
   cursor: grab;
   touch-action: none;
+}
+
+.bang-phai {
+  padding: 16px 20px 18px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.bang-phai h4 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.dan-phai {
+  margin: 4px 0 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.hang-nut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hang-nut button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nut-phai .cham {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--mau-vanh);
+}
+
+.hang-nut .nut-phai[aria-pressed="true"] {
+  border-color: var(--mau-vanh);
+  background: color-mix(in srgb, var(--mau-vanh) 16%, transparent);
+  color: var(--text-primary);
+}
+
+.nut-phai[aria-pressed="true"] .cham {
+  background: var(--mau-vanh);
+}
+
+.hang-nut button:focus-visible {
+  outline: 2px solid var(--mau-vanh, currentColor);
+  outline-offset: 2px;
+}
+
+.ca-loat {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.hang-nut .ca-loat button {
+  border-color: transparent;
+  padding-inline: 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.loi-vanh {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px 22px;
+}
+
+.loi-vanh li {
+  padding-top: 9px;
+  border-top: 2px solid var(--mau-vanh);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.loi-vanh p {
+  margin: 0;
+}
+
+.dau-vanh {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.dau-vanh .loai {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.loi-vanh .dang-vanh {
+  margin: 3px 0;
+  color: var(--text-primary);
+}
+
+.cach-vanh,
+.loi-vanh cite,
+.loi-vanh summary {
+  color: var(--text-secondary);
+}
+
+.loi-vanh summary {
+  margin-top: 4px;
+  cursor: pointer;
+}
+
+.loi-vanh blockquote {
+  margin: 6px 0;
+}
+
+.loi-vanh cite {
+  font-size: 12.5px;
+  font-style: normal;
 }
 
 .source-badge {
@@ -1313,8 +1631,27 @@ watch(
   letter-spacing: 0.13em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: rgba(159, 233, 224, 0.8);
+  text-align: center;
+  color: color-mix(in srgb, var(--mau-vanh) 82%, transparent);
   text-shadow: 0 0 6px rgba(2, 8, 14, 0.9);
+}
+
+.universe-core :deep(.nhan-cung small) {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.universe-core :deep(.nhan-cung.dang) {
+  padding: 1px 7px;
+  border: 1px solid var(--mau-vanh);
+  border-radius: 999px;
+  background: rgba(3, 11, 18, 0.82);
+  color: #ffffff;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
 }
 
 .view-controls {
@@ -1343,8 +1680,16 @@ watch(
 
 @media (max-width: 560px) {
   .view-controls {
-    left: 14px;
+    left: 12px;
+    right: 12px;
     bottom: 14px;
+    gap: 6px;
+  }
+
+  .view-controls button {
+    padding: 8px 11px;
+    font-size: 11.5px;
+    white-space: nowrap;
   }
 
   .ghi-chu-ti-le {
@@ -1367,6 +1712,26 @@ watch(
   .universe-core :deep(.nhan-cung) {
     font-size: 8.5px;
     letter-spacing: 0.06em;
+  }
+
+  .universe-core :deep(.nhan-cung small) {
+    display: none;
+  }
+
+  .universe-core :deep(.nhan-cung.dang) {
+    font-size: 10.5px;
+  }
+
+  .bang-phai {
+    padding: 14px;
+  }
+
+  .hang-nut button {
+    min-height: 40px;
+  }
+
+  .ca-loat {
+    margin-left: 0;
   }
 }
 </style>

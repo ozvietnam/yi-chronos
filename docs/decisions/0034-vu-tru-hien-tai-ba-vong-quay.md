@@ -87,6 +87,9 @@ Trang 45 của bản Mai Hoa này in "trừ đi 8" cho hào động; phép đún
 5. Bảng điểm Thiên / Địa / Độ nhiễu vẫn nằm trong dữ liệu `/api/universe-now` (hai mô-đun khác đang đọc); chỉ gỡ khỏi màn hình.
 6. Luật Trực (kiến trừ thập nhị thần) chưa có sách trong thư viện để dẫn. Máy tính theo luật phổ thông, trang chỉ ghi tên Trực ở
    dòng nguồn, không nói nghĩa.
+7. Trụ tháng (và trụ năm ở Lập xuân) của `core/chronos.py` đổi từ đầu ngày giao tiết, không theo phút giao tiết. Đo 3.000 thời điểm
+   ngẫu nhiên: 40 lệch (1,3%). «Dự đoán theo Tứ trụ» tr.41 dặn sinh đúng ngày giao tiết thì phải tra giao tiết lúc mấy giờ. Sửa thì
+   đổi lá Bát Tự của người sinh vào những ngày ấy, nên tách thành việc riêng. Test vành Bát Tự bỏ qua ngày giao tiết vì chỗ này.
 
 ## Hệ quả
 - Cổng mới `POST /api/vu-tru/luc` (ngày giờ, múi giờ, có thể kèm vĩ độ kinh độ). Không lưu gì, không cần tài khoản.
@@ -117,3 +120,27 @@ Phần toán nằm riêng ở `canh3d.js` để test được mà không cần m
 quay về phía Mặt trời", "phép đổi trục là phép quay chứ không phải soi gương", "độ nghiêng quỹ đạo Sao Mộc tính từ số NASA ra 1,3°".
 
 Chưa làm: hình trên máy yếu chưa đo tốc độ; phần nhìn mới xem trên Chrome, khung máy tính và khung điện thoại.
+
+## Bổ sung 24/12: bật tắt vành của từng phái
+CEO: "Trong mô hình vũ trụ, thêm nút tắt bật theo nhiều phái."
+
+Mặt trời nhìn từ Trái đất đi hết 360° trong một năm, và môn nào cũng chia vòng ấy, mỗi môn một cách. Mỗi môn thành một vành quanh
+hệ Mặt trời, có nút riêng, chồng lên nhau được; ô sáng là ô đang tới lượt, vạch vàng nối Trái đất qua Mặt trời cắt mọi vành.
+
+| Vành | Chia thế nào | Căn cứ |
+|---|---|---|
+| Chiêm tinh Tây | 12 cung đều, từ Xuân phân | quy ước, không dẫn sách |
+| Bát Tự | 12 tháng tiết, từ Lập xuân | Dự đoán theo Tứ trụ, tr.41 |
+| Tử Vi | 12 cung của lá số sinh đúng lúc này | Tân Biên, tr.7 |
+| Kinh Dịch | 12 quẻ của 12 tháng âm lịch | Kinh Dịch trọn bộ, tr.419 |
+| Mai Hoa | tám quẻ mạnh theo mùa | Mai Hoa Dịch Số, tr.24 |
+| Hà Lạc | bốn quẻ Hoá Công | Tám chữ Hà Lạc, tr.37 |
+| Kỳ Môn | Dương độn, Âm độn | Kỳ Môn Độn Giáp (Đàm Liên), tr.54 |
+| Hoàng Cực | 64 quẻ Tiên Thiên | Hoàng Cực Kinh Thế, tr.390 và 394 |
+
+- Máy chủ tính ô và chọn ô (`engine/vu_tru_phai.py`), câu sách ở `PHAI_TREN_TROI`; giao diện chỉ vẽ (`vutru/phai3d.js`).
+- Không gộp các môn thành một lời. Mỗi vành nói rõ là "chia theo Mặt trời thật" hay "ký hiệu của môn".
+- Ở chế độ lá số, mọi vành chuyển sang lúc sinh; nút Tử Vi bật tắt chính lá số ở giữa hình.
+- **Không vẽ sáu khí của Đông y:** dò cả thư viện chưa thấy trang nào chia sáu khí theo tiết trong năm. Có sách thì thêm một dòng.
+- Khẩu quyết số cục Kỳ Môn ở tr.54 in lẫn lỗi (Tiểu hàn "258", Mang chủng hai lần), nên chưa vẽ số cục.
+- Sửa kèm: việc dọn chữ đè nhau chạy theo thời gian, không theo số khung hình, để máy chậm không bị chữ chồng.

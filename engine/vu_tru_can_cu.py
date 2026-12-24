@@ -180,3 +180,87 @@ MAI_HOA_LOI_DAN = {
     "sach": SACH_MAI_HOA,
     "trang": 64,
 }
+
+SACH_TU_VI = "Tử Vi Đẩu Số Tân Biên, Vân Đằng Thái Thứ Lang"
+SACH_HA_LAC = "Tám chữ Hà Lạc và quỹ đạo đời người, Xuân Cang"
+SACH_KY_MON = "Kỳ Môn Độn Giáp, Đàm Liên"
+SACH_HOANG_CUC = "Hoàng Cực Kinh Thế Thư Kim Thuyết, quyển thượng"
+
+# Mỗi môn chia vòng trời ra sao (các vành bật tắt trên cảnh 3D). Môn nào chưa có trang sách nói cách chia
+# thì chưa có vành: sáu khí của Đông y đang thiếu, ngày 2026-12-24 dò cả thư viện chưa thấy trang nào.
+# `loai`: "do" là chia đều theo chỗ Mặt trời đứng thật, "ky_hieu" là gán ký hiệu lên vòng ấy.
+PHAI_TREN_TROI: tuple[dict, ...] = (
+    {
+        "id": "tay",
+        "ten": "Chiêm tinh Tây",
+        "loai": "do",
+        "cach": "Mười hai cung đều nhau, mỗi cung 30°, bắt đầu từ chỗ Mặt trời đứng ngày Xuân phân.",
+        "cau": None,
+        "sach": None,
+        "trang": None,
+    },
+    {
+        "id": "bat_tu",
+        "ten": "Bát Tự",
+        "loai": "do",
+        "cach": "Mười hai tháng tiết. Mặt trời sang ô mới là đổi trụ tháng, bắt đầu từ Lập xuân là tháng Dần.",
+        "cau": "Ranh giới giữa các tháng căn cứ vào tiết lệnh để xác định.",
+        "sach": SACH_TU_TRU,
+        "trang": 41,
+    },
+    {
+        "id": "tu_vi",
+        "ten": "Tử Vi",
+        "loai": "ky_hieu",
+        "cach": "Mười hai cung của lá số nếu có người sinh đúng lúc này. Cung Mệnh tính từ tháng âm lịch và giờ, nên cứ hai tiếng lại sang ô khác. Đây là ký hiệu của lá số, không phải sao trên trời.",
+        "cau": "Bắt đầu từ cung Dần là tháng Giêng, đếm theo chiều thuận đến tháng sinh, rồi từ cung ấy, gọi là giờ Tý, đếm theo chiều nghịch đến giờ sinh, ngừng lại ở cung nào, an Mệnh ở cung đó.",
+        "sach": SACH_TU_VI,
+        "trang": 7,
+    },
+    {
+        "id": "kinh_dich",
+        "ten": "Kinh Dịch",
+        "loai": "ky_hieu",
+        "cach": "Mười hai quẻ của mười hai tháng âm lịch. Từ Đông chí mỗi tháng thêm một vạch liền ở dưới, từ Hạ chí mỗi tháng thêm một vạch đứt.",
+        "cau": "Trong một năm, Âm thịnh đã cực, ngày Đông chí thì một khí Dương lại sinh ra ở trong đất, cho nên là quẻ Phục.",
+        "sach": SACH_KINH_DICH,
+        "trang": 419,
+    },
+    {
+        "id": "mai_hoa",
+        "ten": "Mai Hoa",
+        "loai": "ky_hieu",
+        "cach": "Tám quẻ mạnh lên theo mùa: Chấn, Tốn mùa xuân; Ly mùa hạ; Càn, Đoài mùa thu; Khảm mùa đông; Khôn, Cấn ở tháng cuối mỗi mùa.",
+        "cau": "“Chấn” “Tốn” Mộc: vượng ư xuân. “Ly” Hoả: vượng ư hạ. “Càn” “Đoài” Kim: vượng ư thu. “Khảm” Thuỷ: vượng ư đông. “Khôn” “Cấn” Thổ: vượng ư Thìn, Tuất, Sửu, Mùi.",
+        "sach": SACH_MAI_HOA,
+        "trang": 24,
+    },
+    {
+        "id": "ha_lac",
+        "ten": "Hà Lạc",
+        "loai": "ky_hieu",
+        "cach": "Bốn quẻ Hoá Công, đổi ở hai ngày chí và hai ngày phân.",
+        "cau": "Sinh sau Đông Chí, trước Xuân Phân: Khảm. Sinh sau Xuân Phân, trước Hạ Chí: Chấn. Sinh sau Hạ Chí, trước Thu Phân: Li. Sinh sau Thu Phân, trước Đông Chí: Đoài.",
+        "sach": SACH_HA_LAC,
+        "trang": 37,
+    },
+    {
+        "id": "ky_mon",
+        "ten": "Kỳ Môn",
+        "loai": "ky_hieu",
+        "cach": "Chia năm làm hai nửa: nửa ngày dài dần và nửa ngày ngắn dần.",
+        "cau": "Từ Đông chí đến Mang Chủng là Dương độn; Từ Hạ chí đến Đại tuyết là Âm độn.",
+        "sach": SACH_KY_MON,
+        "trang": 54,
+    },
+    {
+        "id": "hoang_cuc",
+        "ten": "Hoàng Cực",
+        "loai": "ky_hieu",
+        "cach": "Vòng 64 quẻ Tiên Thiên của Thiệu Khang Tiết. Quẻ Phục mở đầu ở Đông chí, quẻ Cấu ở Hạ chí; vạch trong cùng là hào dưới cùng.",
+        "cau": "乾为夏至,泰、履为立夏,临、同人为春分,明夷、无妄为立春 … 姤亦为夏至,讼、升为立秋,遁、师为秋分,谦、否为立冬,坤、复为冬至。",
+        "nghia": "Càn là Hạ chí; Thái, Lý là Lập hạ; Lâm, Đồng Nhân là Xuân phân; Minh Di, Vô Vọng là Lập xuân. Cấu cũng là Hạ chí; Tụng, Thăng là Lập thu; Độn, Sư là Thu phân; Khiêm, Bĩ là Lập đông; Khôn, Phục là Đông chí.",
+        "sach": SACH_HOANG_CUC,
+        "trang": 394,
+    },
+)

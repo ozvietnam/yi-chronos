@@ -37,6 +37,7 @@ from engine.vu_tru_can_cu import (
     MUOI_HAI_QUE_THANG,
     SACH_KINH_DICH,
 )
+from engine.vu_tru_phai import vanh_cac_phai
 
 HA_NOI = (21.03, 105.85)
 
@@ -265,6 +266,7 @@ def chup(
         },
         "muoi_hai_que": [{**dong, "hao": list(dong["hao"])} for dong in MUOI_HAI_QUE_THANG],
         "hai_bon_tiet": [{"ten": ten, "kinh_do": i * 15} for i, ten in enumerate(SOLAR_TERMS)],
+        "phai": vanh_cac_phai(luc, kd_mat_troi, thang_am),
         "nguon": {
             "thien_van": f"{EPHEMERIS_SOURCE}, tính bằng skyfield",
             "lich": "sxtwl (lịch thiên văn Thọ Tinh)",

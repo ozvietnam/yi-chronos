@@ -28,7 +28,7 @@ from core.chronos import (
 )
 from core.hexagram import get_hexagram_by_binary
 from engine.sky import _ecliptic_longitude, _load_ephemeris
-from engine.vu_tru_can_cu import BON_TRU, MAI_HOA_LOI_DAN, MAI_HOA_PHEP, MUOI_HAI_QUE_THANG
+from engine.vu_tru_can_cu import BON_TRU, MAI_HOA_LOI_DAN, MAI_HOA_PHEP, MUOI_HAI_QUE_THANG, PHAI_TREN_TROI
 from engine.vu_tru_luc import chup, muc_tu_truong, que_cua_thang, ten_pha_trang
 
 VN = timezone(timedelta(hours=7))
@@ -387,6 +387,86 @@ def test_mau_cua_test_giao_dien_dung_la_thu_may_chu_tra() -> None:
     if os.environ.get("YI_UPDATE_MAU_VU_TRU") == "1":
         MAU_GIAO_DIEN.write_text(json.dumps(moi, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     assert _cho_khac(json.loads(MAU_GIAO_DIEN.read_text(encoding="utf-8")), json.loads(json.dumps(moi))) == []
+
+
+# --- Các vành của từng phái trên cảnh 3D --------------------------------------------------
+
+
+def _phai(luc: datetime | None = None) -> dict[str, dict]:
+    return {p["id"]: p for p in chup(luc)["phai"]}
+
+
+def test_moi_vanh_phu_kin_dung_mot_vong_troi() -> None:
+    phai = _phai()
+    assert list(phai) == [p["id"] for p in PHAI_TREN_TROI]
+    for ten, p in phai.items():
+        cac_o = sorted(p["o"], key=lambda o: o["tu"])
+        assert sum(o["den"] - o["tu"] for o in cac_o) == pytest.approx(360), ten
+        for a, b in zip(cac_o, cac_o[1:] + cac_o[:1]):
+            assert _lech(a["den"], b["tu"]) < 1e-9, (ten, a["nhan"], b["nhan"])
+
+
+def test_vanh_nao_gan_ky_hieu_cung_co_trang_sach() -> None:
+    for p in PHAI_TREN_TROI:
+        assert p["cach"].endswith(".") and p["loai"] in {"do", "ky_hieu"}
+        if p["id"] != "tay":
+            assert p["cau"] and p["sach"] and p["trang"], p["id"]
+
+
+def test_o_dang_toi_luot_khop_voi_bon_tru_va_thang_am() -> None:
+    """Vành Bát Tự chọn ô theo Mặt trời của JPL, trụ tháng thì do lịch sxtwl tính: hai nguồn phải gặp nhau."""
+    for luc in _ngau_nhien(150):
+        d = chup(luc)
+        phai = {p["id"]: p for p in d["phai"]}
+        tiet = d["mat_troi"]
+        if min(tiet["tiet_khi"]["da_qua_ngay"], tiet["tiet_ke"]["con_ngay"]) < 1:
+            continue  # trong ngày giao tiết, trụ tháng của `core.chronos` đổi từ đầu ngày chứ chưa theo phút (ADR-0034, việc lộ ra)
+        thang = next(t["can_chi"] for t in d["bon_tru"] if t["tru"] == "thang").split()[1]
+        assert phai["bat_tu"]["o"][phai["bat_tu"]["dang"]]["nhan"] == thang, luc
+        assert phai["kinh_dich"]["o"][phai["kinh_dich"]["dang"]]["nhan"] == tiet["que_thang"]["ten"]
+        for ten in ("tay", "mai_hoa", "ha_lac", "ky_mon", "hoang_cuc"):
+            o = phai[ten]["o"][phai[ten]["dang"]]
+            assert (tiet["kinh_do"] - o["tu"]) % 360 <= o["den"] - o["tu"] + 0.01, (ten, luc)
+
+
+def test_cung_menh_tren_vanh_tu_vi_theo_dung_phep_dem_cua_tan_bien() -> None:
+    """«Tân Biên» tr.7: từ Dần đếm thuận tới tháng, rồi từ đó đếm nghịch tới giờ. Tháng nhuận có phép riêng, bỏ qua."""
+    thay = set()
+    for luc in _ngau_nhien(200, hat=7):
+        d = chup(luc)
+        if d["mat_trang"]["thang_nhuan"]:
+            continue
+        cho = (BRANCHES.index("Dần") + d["mat_trang"]["thang_am"] - 1 - (d["trai_dat"]["so_gio"] - 1)) % 12
+        p = next(p for p in d["phai"] if p["id"] == "tu_vi")
+        o = p["o"][p["dang"]]
+        assert o["nhan"] == f"{BRANCHES[cho]} · Mệnh", luc
+        assert sum(len(x["sao"]) for x in p["o"]) == 14
+        thay.add(cho)
+    assert len(thay) == 12
+
+
+def test_vong_64_que_dung_o_tam_tiet_sach_ghi() -> None:
+    """«Hoàng Cực» tr.394 ghi hai quẻ giáp nhau ở mỗi tiết trong tám tiết lớn."""
+    o = {round(x["tu"], 3): x for x in _phai()["hoang_cuc"]["o"]}
+    truoc = {round(x["den"] % 360, 3): x for x in o.values()}
+    sach = {
+        270: ("Khôn", "Phục"), 315: ("Minh Di", "Vô Vọng"), 0: ("Lâm", "Đồng Nhân"), 45: ("Thái", "Lý"),
+        90: ("Càn", "Cấu"), 135: ("Thăng", "Tụng"), 180: ("Sư", "Độn"), 225: ("Khiêm", "Bĩ"),
+    }
+    for do, cap in sach.items():
+        assert {truoc[do]["nhan"], o[do]["nhan"]} == set(cap), do
+        assert o[do]["moc"]
+    assert len({tuple(x["hao"]) for x in o.values()}) == 64
+    # Đối nhau qua tâm thì trái nhau từng vạch.
+    for do, x in o.items():
+        doi = o[round((do + 180) % 360, 3)]
+        assert all(a != b for a, b in zip(x["hao"], doi["hao"]))
+
+
+def test_nua_nam_ky_mon_va_bon_que_hoa_cong_doi_dung_ngay_chi_ngay_phan() -> None:
+    phai = _phai()
+    assert {o["nhan"]: o["tu"] for o in phai["ky_mon"]["o"]} == {"Dương độn": 270, "Âm độn": 90}
+    assert {o["nhan"]: o["tu"] for o in phai["ha_lac"]["o"]} == {"Khảm": 270, "Chấn": 0, "Ly": 90, "Đoài": 180}
 
 
 # --- Cổng dữ liệu -----------------------------------------------------------------------
