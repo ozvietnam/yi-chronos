@@ -1,6 +1,6 @@
 # Đề xuất: ảnh lá bài trong kho mã
 
-> Chưa bỏ tệp nào. Chờ CEO quyết.
+> CEO chọn máy chủ công ty ngày 23/12/2026. Đã làm theo [ADR-0035](../decisions/0035-anh-goc-la-bai-ve-may-chu-cong-ty.md).
 
 ## Đang có gì
 

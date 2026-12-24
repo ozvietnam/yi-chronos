@@ -2,6 +2,21 @@
 
 Thư mục này là nơi tập trung dữ liệu, prompt, ảnh gốc và ảnh web-ready cho các bộ thẻ Tử Vi trong dự án Yi.
 
+## Ảnh gốc nằm ở đâu (từ 23/12/2026, ADR-0035)
+
+266 ảnh (407 MB) đã rời kho mã. Bản cất: máy chủ công ty `.131`, tài khoản `oz`, thư mục `~/luu-tru/yi-anh-la-bai-2026-12-23/`, giữ nguyên
+đường dẫn như trong kho. Dấu vân từng ảnh ở [`anh_goc.sha256`](anh_goc.sha256). Bản cũ cũng còn trong lịch sử git, trước lần gộp của ADR-0035.
+
+Lấy về để vẽ tiếp hoặc chạy `scripts/sync-cdk-phi-tinh-cards.mjs` (chạy ở gốc kho mã, chỉ thêm tệp đang thiếu):
+
+```bash
+rsync -a --ignore-existing oz@192.168.1.131:luu-tru/yi-anh-la-bai-2026-12-23/data/ data/
+```
+
+Đối chiếu sau khi chép: `shasum -a 256 -c data/tu_vi/oracle_cards/anh_goc.sha256`.
+
+**Đừng đưa ảnh gốc trở lại git.** Có ảnh mới thì chép thẳng lên thư mục trên, thêm dòng dấu vân, và chỉ đưa bản WebP vào `client/webapp/public/oracle-cards/`.
+
 ## Cấu trúc hiện tại
 
 - `TUVI_ORACLE_CARD_WIKI.md`: wiki chính cho bộ **Tử Vi Bắc Phái / 14 Chính Tinh / phụ tinh / tổ hợp / tọa cung**.

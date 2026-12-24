@@ -1,7 +1,7 @@
 # ADR-0032: Lời "vì sao" tới 71% ý, mỗi bảng Tứ Hóa một bài, và bỏ mã Tử Vi không ai gọi
 
 - **Ngày:** 2026-12-23
-- **Trạng thái:** có hiệu lực (PR #113, đã gộp và lên máy chủ 23/12). Bài 99 xu theo bảng Tứ Hóa khác mặc định chưa đọc bằng máy viết thật: MiniMax hết lượt đêm 23/12
+- **Trạng thái:** có hiệu lực (PR #113, đã gộp và lên máy chủ 23/12). Bài 99 xu theo bảng Tứ Hóa khác mặc định đã đọc bằng máy viết thật ngày 24/12, ra lỗi và vá ở ADR-0036
 - **Người quyết:** CEO chốt kế hoạch năm đợt; cách làm đợt 5 do Claude chọn
 
 ## Bối cảnh

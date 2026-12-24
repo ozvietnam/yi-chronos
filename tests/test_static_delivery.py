@@ -356,3 +356,32 @@ def test_root_files_get_short_cache_and_html_revalidates():
             else "public, max-age=3600"
         )
         assert r.headers["cache-control"] == expected, path.name
+
+
+# ── Ảnh lá bài (ADR-0035): kho mã chỉ giữ bản WebP, ảnh gốc ở máy chủ công ty ──
+def test_moi_la_bai_deu_co_anh_nho_va_anh_phong_to_du_nhe():
+    import json
+
+    public = Path(__file__).resolve().parent.parent / "client/webapp/public"
+    so_the = 0
+    for bo in sorted((public / "oracle-cards").rglob("cards.json")):
+        d = json.loads(bo.read_text(encoding="utf-8"))
+        for the in d["cards"]:
+            for khoa in ("image", "full_image"):
+                anh = public / the[khoa].lstrip("/")
+                assert anh.is_file(), (the["title"], the[khoa])
+                assert anh.stat().st_size < 700 * 1024, f"{anh.name} nặng quá, nén lại"
+            so_the += 1
+    assert so_the >= 117
+    assert not list((public / "oracle-cards").rglob("*.png"))
+
+
+def test_anh_goc_la_bai_khong_quay_lai_kho_ma():
+    import subprocess
+
+    goc = Path(__file__).resolve().parent.parent
+    r = subprocess.run(["git", "ls-files", "data/tu_vi/oracle_cards"], cwd=goc, capture_output=True, text=True)
+    if r.returncode:                                  # bản chép không kèm git thì không có gì để soát
+        return
+    assert not [p for p in r.stdout.splitlines() if p.lower().endswith((".png", ".webp", ".jpg", ".jpeg"))]
+    assert len((goc / "data/tu_vi/oracle_cards/anh_goc.sha256").read_text().splitlines()) == 266

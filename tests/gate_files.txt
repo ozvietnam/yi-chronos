@@ -148,6 +148,7 @@ tests/test_service_auth.py
 tests/test_settings_and_figures.py
 tests/test_signup_validation.py
 tests/test_sky_engine.py
+tests/test_soat_bai.py
 tests/test_solar_arc.py
 tests/test_spa_containment.py
 tests/test_sqlite_tune.py

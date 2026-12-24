@@ -210,3 +210,31 @@ def test_hai_ban_viet_lai_khop_ban_chinh(la):
         assert CHI_RING.index(LOC_TON_VI_TRI[can]) == ls["sat_tinh"]["Lộc Tồn"]
         kia = an_trang_sinh(cuc_ma[ls["cuc"]], can, "M" if s["nam"] else "F")
         assert {TRANG_SINH_VI[k].replace("Tràng", "Trường"): CHI_RING.index(v) for k, v in kia.items()} == ls["trang_sinh"]
+
+
+# ── Hỏa Tinh, Linh Tinh: lá an theo Trung Châu, màn hình ghi chú chỗ đặt của sách khác ──
+def _loi_hoa_linh(can, chi, gio, gioi):
+    from engine.tu_vi.hoa_linh_phai import cac_loi
+    return {l["ten"]: (l["hoa"], l["linh"]) for l in cac_loi(can, chi, gio, gioi)}
+
+
+def test_hoa_linh_dung_vi_du_lam_san_trong_sach():
+    # «Trung Châu» quyển 1 trang 74: người năm Nhâm Thìn giờ Mão, Hỏa ở Tỵ, Linh ở Sửu.
+    assert _loi_hoa_linh("Nhâm", "Thìn", "Mão", "nam")["Trung Châu"] == ("Tỵ", "Sửu")
+    # Lối «Toàn Thư» dừng ở cung theo chi năm; 147 chỗ đọc được trên lá mẫu: tests/test_la_so_mau_toan_thu.py.
+    assert _loi_hoa_linh("Nhâm", "Thìn", "Mão", "nam")["Toàn Thư"] == ("Dần", "Tuất")
+    # «Tân Biên» trang 13: trai năm Dần (dương nam) thì Hỏa từ Sửu đi thuận, Linh từ Mão đi nghịch; âm nam, dương nữ đảo lại.
+    assert _loi_hoa_linh("Giáp", "Dần", "Mão", "nam")["Phần lớn sách Việt"] == ("Thìn", "Tý")
+    assert _loi_hoa_linh("Giáp", "Dần", "Mão", "nữ")["Phần lớn sách Việt"] == ("Tuất", "Ngọ")
+    assert _loi_hoa_linh("Ất", "Mão", "Sửu", "nữ")["Phần lớn sách Việt"] == ("Tuất", "Dậu")
+
+
+def test_la_so_va_ghi_chu_noi_cung_mot_cho(la):
+    khac = 0
+    for s, ls in la:
+        d = _loi_hoa_linh(CAN[s["n"] % 10], CHI[s["n"] % 12], CHI[s["g"]], "nam" if s["nam"] else "nữ")
+        assert d["Trung Châu"] == (CHI[ls["sat_tinh"]["Hỏa Tinh"]], CHI[ls["sat_tinh"]["Linh Tinh"]])
+        khac += len(set(d.values())) == 3
+        if s["g"] == 0:
+            assert len(set(d.values())) == 1        # giờ Tý: chưa đếm bước nào, cả ba lối trùng nhau
+    assert khac > len(la) / 2
