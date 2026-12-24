@@ -26,4 +26,4 @@ def _bang() -> dict[tuple[str, str], list[dict]]:
 
 def y_cung(la: La, cung: str) -> list[tuple[str, dict]]:
     """[(sao, ý)] lời Trung Châu cho các sao đứng ở `cung`."""
-    return doc_bang(la, cung, False, _bang(), CORPUS, "quyển 1, trang tệp {}", rut_gon=True)
+    return doc_bang(la, cung, False, _bang(), CORPUS, "quyển 1, trang tệp {}", rut_gon=True, sang="trung_chau")

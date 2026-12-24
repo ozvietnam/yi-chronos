@@ -1,0 +1,105 @@
+{
+ "schema_version": "tu_vi_do_sang_v2",
+ "phai": "trung_chau",
+ "ten_bang": "Trung Châu Tử Vi Đẩu Số, Tam Hợp Phái, quyển 1 — «Bảng tra miếu hãm của 14 chính diệu»",
+ "nguon": {
+  "sach": "Trung Châu Tử Vi Đẩu Số, Tam Hợp Phái, quyển 1 (theo Vương Đình Chi)",
+  "trang_tep": 32,
+  "cach_chep": "Xem ảnh quét 400 dpi, chép từng ô ngày 2026-12-24. Bản quét cắt mất cột tên sao và chỉ còn nét đầu của cột Hợi; tên hàng và cột Hợi xác định bằng lá số mẫu.",
+  "kiem_cheo": "Sách in độ sáng cạnh từng sao trên các lá số mẫu. 268 trang lá mẫu của quyển 1 và quyển 2 đọc được đủ chắc, phủ cả 168 ô, ô nào mức hay gặp nhất cũng trùng bảng này.",
+  "ghi_chu": "Năm mức: miếu, vượng, bình, nhàn, hãm (bình tốt hơn nhàn, cả hai ảnh hưởng không lớn — trang tệp 31). Trang tệp 445 có lời Vương Đình Chi lệch bảng: Thiên Lương ở Thìn, Tuất là miếu, bảng ghi vượng."
+ },
+ "theo_sao": {
+  "Tử Vi": {
+   "miếu": ["Sửu", "Dần", "Ngọ", "Mùi"],
+   "vượng": ["Mão", "Tỵ", "Thân", "Hợi"],
+   "bình": ["Tý", "Thìn", "Dậu"],
+   "nhàn": ["Tuất"]
+  },
+  "Thiên Cơ": {
+   "miếu": ["Tý", "Thìn", "Ngọ", "Tuất"],
+   "vượng": ["Dần", "Mão", "Dậu"],
+   "bình": ["Tỵ", "Thân", "Hợi"],
+   "hãm": ["Sửu", "Mùi"]
+  },
+  "Thái Dương": {
+   "miếu": ["Mão", "Ngọ"],
+   "vượng": ["Dần", "Thìn", "Tỵ"],
+   "bình": ["Mùi"],
+   "nhàn": ["Thân", "Dậu"],
+   "hãm": ["Tý", "Sửu", "Tuất", "Hợi"]
+  },
+  "Vũ Khúc": {
+   "miếu": ["Sửu", "Thìn", "Mùi", "Tuất"],
+   "vượng": ["Tý", "Ngọ", "Dậu"],
+   "bình": ["Tỵ", "Thân", "Hợi"],
+   "nhàn": ["Dần"],
+   "hãm": ["Mão"]
+  },
+  "Thiên Đồng": {
+   "miếu": ["Mão", "Tỵ", "Hợi"],
+   "vượng": ["Tý", "Thân"],
+   "bình": ["Thìn", "Dậu", "Tuất"],
+   "nhàn": ["Dần"],
+   "hãm": ["Sửu", "Ngọ", "Mùi"]
+  },
+  "Liêm Trinh": {
+   "miếu": ["Dần", "Mùi", "Thân"],
+   "vượng": ["Sửu", "Thìn", "Tuất"],
+   "bình": ["Tý", "Ngọ", "Dậu"],
+   "nhàn": ["Mão"],
+   "hãm": ["Tỵ", "Hợi"]
+  },
+  "Thiên Phủ": {
+   "miếu": ["Tý", "Sửu", "Dần", "Thìn", "Mùi", "Tuất"],
+   "vượng": ["Ngọ", "Hợi"],
+   "bình": ["Mão", "Tỵ", "Thân", "Dậu"]
+  },
+  "Thái Âm": {
+   "miếu": ["Tý", "Sửu", "Hợi"],
+   "vượng": ["Dậu", "Tuất"],
+   "bình": ["Mùi", "Thân"],
+   "nhàn": ["Dần", "Thìn"],
+   "hãm": ["Mão", "Tỵ", "Ngọ"]
+  },
+  "Tham Lang": {
+   "miếu": ["Sửu", "Thìn", "Mùi", "Tuất"],
+   "vượng": ["Tý", "Ngọ"],
+   "bình": ["Dần", "Mão", "Thân", "Dậu"],
+   "hãm": ["Tỵ", "Hợi"]
+  },
+  "Cự Môn": {
+   "miếu": ["Dần", "Mão", "Thân", "Dậu"],
+   "vượng": ["Tý", "Ngọ", "Hợi"],
+   "bình": ["Thìn", "Tỵ"],
+   "hãm": ["Sửu", "Mùi", "Tuất"]
+  },
+  "Thiên Tướng": {
+   "miếu": ["Tý", "Sửu", "Dần", "Thân"],
+   "vượng": ["Thìn", "Ngọ"],
+   "bình": ["Tỵ", "Hợi"],
+   "nhàn": ["Mùi", "Tuất"],
+   "hãm": ["Mão", "Dậu"]
+  },
+  "Thiên Lương": {
+   "miếu": ["Tý", "Dần", "Mão", "Ngọ"],
+   "vượng": ["Sửu", "Thìn", "Mùi", "Tuất"],
+   "bình": ["Dậu"],
+   "hãm": ["Tỵ", "Thân", "Hợi"]
+  },
+  "Thất Sát": {
+   "miếu": ["Sửu", "Dần", "Thân", "Tuất"],
+   "vượng": ["Tý", "Thìn", "Ngọ", "Mùi"],
+   "bình": ["Tỵ", "Hợi"],
+   "nhàn": ["Dậu"],
+   "hãm": ["Mão"]
+  },
+  "Phá Quân": {
+   "miếu": ["Tý", "Ngọ", "Mùi"],
+   "vượng": ["Sửu", "Mão", "Thìn", "Tuất"],
+   "bình": ["Hợi"],
+   "nhàn": ["Tỵ"],
+   "hãm": ["Dần", "Thân", "Dậu"]
+  }
+ }
+}

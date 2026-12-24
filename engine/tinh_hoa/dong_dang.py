@@ -178,7 +178,13 @@ def _goc_phai(nguon: str) -> str:
     return "Trần Đoàn" if ten.startswith(("Trần Đoàn", "Toàn Thư")) else ten
 
 
-def _hop(md: str, sao: str | None, la: dict, chi: str, bo_sang_toi: bool = False) -> bool:
+def _sach_sang(nguon: str) -> str:
+    """Câu của sách nào thì sáng, tối xét theo bảng của sách ấy; sách chưa có bảng riêng thì theo bảng của trang (ADR-0041)."""
+    phai = _goc_phai(nguon)
+    return "toan_thu" if phai == "Trần Đoàn" else "trung_chau" if phai.startswith("Trung Châu") else ""
+
+
+def _hop(md: str, sao: str | None, la: dict, chi: str, bo_sang_toi: bool = False, sach: str = "") -> bool:
     """Riêng đoạn này có đúng lá không. Cả câu hợp lá chưa đủ: câu dài hay kể nhiều trường hợp."""
     from engine.tu_vi.nguyet_do import _do_sang
     if _MO_HO.search(md):
@@ -192,7 +198,7 @@ def _hop(md: str, sao: str | None, la: dict, chi: str, bo_sang_toi: bool = False
     sang, toi = bool(_SANG.search(md)), bool(_TOI.search(md))
     if (sang or toi) and not bo_sang_toi:
         ke = {ma for ten, ma in _MA_SAO.items() if ten in md}
-        if sang and toi or not sao or ke - {sao} or _do_sang(sao, o) != ("sang" if sang else "toi"):
+        if sang and toi or not sao or ke - {sao} or _do_sang(sao, o, sach) != ("sang" if sang else "toi"):
             return False
     return khop(_doc(md), la, sao_chinh=sao, chi_goc=o)[0] == KHOP
 
@@ -237,7 +243,7 @@ def gom(cau: list[dict], cung: str, la: dict, chi: str) -> list[dict]:
                 if not _dung_gioi(md, cung, la):
                     continue
                 # Nguyệt Đồ đã đối chiếu từng nhánh ở `nguyet_do.py`, không cần đọc lại điều kiện từ chữ.
-                if not (c["nguon"][0].startswith("Nguyệt Đồ") or _hop(ca_doan, _MA_SAO.get(c["sao"]), la, chi, chac)):
+                if not (c["nguon"][0].startswith("Nguyệt Đồ") or _hop(ca_doan, _MA_SAO.get(c["sao"]), la, chi, chac, _sach_sang(c["nguon"][0]))):
                     continue
                 for n in c["nguon"]:
                     theo.setdefault(y, {}).setdefault(_goc_phai(n), {"loi": ca_doan, "nguon": n, "atom_id": c["atom_id"], "sao": c["sao"], "nhan": c.get("nhan", "")})

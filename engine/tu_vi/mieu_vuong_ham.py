@@ -227,24 +227,38 @@ _TAN_BIEN_CANDIDATES = [
     ROOT / "embedded_data/tu_vi/do_sang_tan_bien.json",
     ROOT / "data/tu_vi/do_sang_tan_bien.json",
 ]
-SACH_CO_BANG = ("toan_thu", "tan_bien")   # mỗi sách một bảng, có nguồn từng ô (ADR-0010)
+_TRUNG_CHAU_CANDIDATES = [
+    ROOT / "embedded_data/tu_vi/do_sang_trung_chau.json",
+    ROOT / "data/tu_vi/do_sang_trung_chau.json",
+]
+SACH_CO_BANG = ("toan_thu", "tan_bien", "trung_chau")   # mỗi sách một bảng, có nguồn từng ô (ADR-0010)
 
 
-@lru_cache(maxsize=1)
-def _bang_tan_bien() -> dict:
-    """{sao: {mã chi: tên mức}} theo «Tử Vi Đẩu Số Tân Biên» (Vân Đằng Thái Thứ Lang), trang 3–8."""
-    duong = next((p for p in _TAN_BIEN_CANDIDATES if p.exists()), None)
+def _doc_bang_theo_sao(cac_duong: list[Path]) -> dict:
+    duong = next((p for p in cac_duong if p.exists()), None)
     if duong is None:
         return {}
     d = json.loads(duong.read_text(encoding="utf-8"))
     return {sao: {_CHI_MA[c]: muc for muc, ds in theo.items() for c in ds} for sao, theo in d["theo_sao"].items()}
 
 
+@lru_cache(maxsize=1)
+def _bang_tan_bien() -> dict:
+    """{sao: {mã chi: tên mức}} theo «Tử Vi Đẩu Số Tân Biên» (Vân Đằng Thái Thứ Lang), trang 3–8."""
+    return _doc_bang_theo_sao(_TAN_BIEN_CANDIDATES)
+
+
+@lru_cache(maxsize=1)
+def _bang_trung_chau() -> dict:
+    """{sao: {mã chi: tên mức}} theo «Trung Châu Tử Vi Đẩu Số» quyển 1, trang tệp 32."""
+    return _doc_bang_theo_sao(_TRUNG_CHAU_CANDIDATES)
+
+
 def muc_theo_sach(star: str, branch: str, sach: str = "toan_thu") -> str | None:
-    """Mức sáng của sao ở cung theo MỘT cuốn sách có nguồn: "toan_thu" (hình quyển 2) hoặc "tan_bien"."""
+    """Mức sáng của sao ở cung theo MỘT cuốn sách có nguồn: "toan_thu" (hình quyển 2), "tan_bien" hoặc "trung_chau"."""
     if sach not in SACH_CO_BANG:
         raise ValueError(f"chưa có bảng độ sáng của sách: {sach}")
-    bang = _bang_theo_hinh() if sach == "toan_thu" else _bang_tan_bien()
+    bang = {"toan_thu": _bang_theo_hinh, "tan_bien": _bang_tan_bien, "trung_chau": _bang_trung_chau}[sach]()
     return bang.get(star, {}).get(_CHI_MA.get(branch, branch))
 
 
@@ -259,6 +273,20 @@ def _nhom(muc: str | None) -> str:
     if muc in ("hãm", "lạc", "bất đắc"):
         return "toi"
     return "giua"
+
+
+def nhom_sang(star: str, branch: str, sach: str = "") -> str:
+    """"sang" / "toi" / "" của sao ở cung. Có `sach` thì xét theo bảng của chính sách ấy, vì mỗi sách gọi sáng, tối một khác (ADR-0041).
+
+    Toàn Thư: ô hình để trống thì lấy lời tả của cùng quyển 2. Bảng Tân Biên là bảng mặc định của trang."""
+    if not sach or sach == "tan_bien":
+        muc = level_at(star, branch)
+    else:
+        muc = muc_theo_sach(star, branch, sach)
+        if muc is None and sach == "toan_thu":
+            chi = _CHI_MA.get(branch, branch)
+            muc = next((b["muc"] for b in _load_hinh().get("loi_quyen_2", {}).get("bu", []) if b["sao"] == star and b["chi"] == chi), None)
+    return "" if (n := _nhom(muc)) == "giua" else n
 
 
 def so_voi_bang_dang_dung(sach: str = "toan_thu") -> dict:
