@@ -4198,6 +4198,210 @@
     "loi_dan": "Sách không cho mốc bao nhiêu độ là có lực, nên trang chỉ kê những điều sách bảo phải xem."
    }
   },
+  "nguyen_ly": {
+   "mo": "Kết luận về thế của lá đứng trước, các gốc của nó đứng sau. Bước nào có sách thì ghi sách, bước nào máy đo thì ghi số, bước nào chưa chứng minh thì nói rõ.",
+   "buoc": [
+    {
+     "ma": "the_cua_la",
+     "bac": "do",
+     "khoang": "40-60",
+     "phe_minh": 50.3,
+     "trich": [],
+     "khac_dung_than": null,
+     "hinh": [
+      {
+       "khoang": "0–20%",
+       "minh": [
+        5,
+        10
+       ],
+       "kia": [
+        15,
+        23
+       ],
+       "la_nay": false
+      },
+      {
+       "khoang": "20–40%",
+       "minh": [
+        12,
+        26
+       ],
+       "kia": [
+        17,
+        37
+       ],
+       "la_nay": false
+      },
+      {
+       "khoang": "40–60%",
+       "minh": [
+        9,
+        20
+       ],
+       "kia": [
+        28,
+        45
+       ],
+       "la_nay": true
+      },
+      {
+       "khoang": "60–80%",
+       "minh": [
+        4,
+        13
+       ],
+       "kia": [
+        41,
+        61
+       ],
+       "la_nay": false
+      },
+      {
+       "khoang": "80–100%",
+       "minh": [
+        13,
+        17
+       ],
+       "kia": [
+        14,
+        39
+       ],
+       "la_nay": false
+      }
+     ],
+     "the": "can",
+     "tieu_de": "Thế của lá này: hai phe gần ngang",
+     "loi": [
+      "Phe mình (thổ, hỏa) chiếm 50.3%, phe kia (kim, thủy, mộc) chiếm 49.7%. Hai bên không chênh nhau nhiều, nên thêm bên nào cũng chưa chắc là hay.",
+      "Trong lời bình của Nhậm Thiết Tiều cho những lá ở khoảng này: vận nghiêng về phe kia tốt 28/45 lần, vận nghiêng về phe mình tốt 9/20 lần.",
+      "Khoảng này số liệu chỉ hơi nghiêng, chưa đủ để nói chắc."
+     ]
+    },
+    {
+     "ma": "khi_mua",
+     "bac": "sach",
+     "tieu_de": "Gốc đầu tiên: khí của mùa sinh",
+     "loi": [
+      "Tháng Mão thuộc mùa xuân, mộc nắm lệnh. Với ngày Kỷ (thổ), mộc là hành khắc ta (quan sát).",
+      "Mùa xuân không nóng hẳn cũng không lạnh hẳn, nên bảng điều hầu không nghiêng rõ về hành nào.",
+      "Bảng này chép trong sách Thiệu Vĩ Hoa, tác giả nói không rõ lấy từ đâu. Trang đem so với «Cùng Thông Bảo Giám» (窮通寶鑑): 96 trên 101 ô so được có can đầu nằm trong mấy can cổ thư ấy nêu trước nhất, còn ghép bừa các ô thì chỉ chừng 38. Gốc của bảng nhiều phần là ở đó."
+     ],
+     "trich": [
+      {
+       "han": null,
+       "nghia": "Đạo trời có ấm lạnh, đạo đất có khô ẩm, người là khí của trời đất nên chịu ảnh hưởng rõ ràng của quy luật ấy. Người lấy ngày sinh làm chủ, lệnh tháng làm đề cương.",
+       "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 100"
+      }
+     ]
+    },
+    {
+     "ma": "vi_sao_ngay",
+     "bac": "sach",
+     "tieu_de": "Vì sao lấy ngày sinh làm «ta»",
+     "loi": [
+      "Bốn trụ chỉ có hai trụ đứng độc lập. Năm Canh thì tháng Mão bắt buộc là Kỷ Mão; ngày Kỷ thì giờ Thìn bắt buộc là Mậu Thìn.",
+      "Năm sinh ra tháng nên năm là gốc, phần chung với người cùng tuổi. Ngày sinh ra giờ nên ngày là chủ, phần riêng của mình."
+     ],
+     "trich": [
+      {
+       "han": "遁月從年，則以年為本；遁時從日，則以日為主。",
+       "nghia": "Can tháng tính từ năm nên lấy năm làm gốc; can giờ tính từ ngày nên lấy ngày làm chủ.",
+       "nguon": "«Tam Mệnh Thông Hội» (三命通會), quyển 2, mục luận năm tháng ngày giờ"
+      }
+     ]
+    },
+    {
+     "ma": "nam_quan_he",
+     "bac": "sach",
+     "tieu_de": "Mười thần chỉ là năm quan hệ với «ta»",
+     "loi": [
+      "Một hành đứng trước «ta» chỉ có thể là một trong năm quan hệ. Mỗi quan hệ chia đôi theo âm dương thì thành mười thần."
+     ],
+     "muc": [
+      {
+       "quan_he": "giống ta",
+       "than": "tỉ kiếp",
+       "hanh": "thổ",
+       "phan_tram": 40
+      },
+      {
+       "quan_he": "sinh ra ta",
+       "than": "ấn",
+       "hanh": "hỏa",
+       "phan_tram": 10
+      },
+      {
+       "quan_he": "ta sinh ra",
+       "than": "thực thương",
+       "hanh": "kim",
+       "phan_tram": 9
+      },
+      {
+       "quan_he": "ta khắc",
+       "than": "tài",
+       "hanh": "thủy",
+       "phan_tram": 1
+      },
+      {
+       "quan_he": "khắc ta",
+       "than": "quan sát",
+       "hanh": "mộc",
+       "phan_tram": 40
+      }
+     ],
+     "trich": [
+      {
+       "han": "大抵貴賤壽夭死生，皆不出於五者。",
+       "nghia": "Đại để sang hèn, thọ yểu đều không ra ngoài năm thứ ấy.",
+       "nguon": "«Uyên Hải Tử Bình» (淵海子平), mục luận lấy ngày làm chủ"
+      }
+     ]
+    },
+    {
+     "ma": "can_tang",
+     "bac": "suy",
+     "tieu_de": "Các can ẩn trong chi từ đâu ra",
+     "mo": "Mỗi chi là một chặng của năm. Can ẩn trong chi là những khí đang có mặt ở chặng ấy.",
+     "loi": [
+      "Trụ năm, Ngọ: Đinh (hỏa thịnh nhất ở đây); Kỷ (thổ theo hỏa như con theo mẹ).",
+      "Trụ tháng, Mão: Ất (mộc thịnh nhất ở đây).",
+      "Trụ ngày, Mão: Ất (mộc thịnh nhất ở đây).",
+      "Trụ giờ, Thìn: Ất (khí thừa của mộc vừa qua); Quý (thủy cất vào kho); Mậu (thổ giữ cuối mùa)."
+     ],
+     "ket": "Ghép các lẽ ấy lại, máy sinh ra đúng can tàng của cả 12 chi. Quy tắc ghép do trang lập khi đã biết bảng, nên đây là cách hiểu gọn một bảng phải học thuộc, chưa phải bằng chứng độc lập.",
+     "trich": [
+      {
+       "han": "火土有如母子相生，所以戊隨丙臨官歸祿巳。",
+       "nghia": "Hỏa với thổ như mẹ sinh con, nên Mậu theo Bính mà có lộc ở Tỵ.",
+       "nguon": "«Tam Mệnh Thông Hội» (三命通會), quyển 2"
+      },
+      {
+       "han": "土寄居於艮坤",
+       "nghia": "Thổ gửi ở hai cung Cấn và Khôn.",
+       "nguon": "«Trích Thiên Tủy Xiển Vi» (滴天髓闡微), chương Tính tình"
+      }
+     ]
+    },
+    {
+     "ma": "tien_de",
+     "bac": "gia_dinh",
+     "tieu_de": "Điều chưa ai chứng minh",
+     "loi": [
+      "Cả phép này đứng trên một tiền đề: khí lúc chào đời ứng với con người. Sách đặt ra điều đó chứ không chứng minh.",
+      "Chính «Tam Mệnh Thông Hội» kể những người cùng tám chữ mà đời khác nhau, và cho là do nhà họ sinh ra, việc họ làm và cách họ giữ mình. Vì vậy trang này nói về khuôn bẩm phú, còn sống với nó ra sao là việc của mình."
+     ],
+     "trich": [
+      {
+       "han": "豈所生之家不同，而各人所習之業又異。",
+       "nghia": "Há chẳng phải vì nhà sinh ra không giống, mà nghề mỗi người theo cũng khác.",
+       "nguon": "«Tam Mệnh Thông Hội» (三命通會), quyển 6"
+      }
+     ]
+    }
+   ],
+   "ve_so_do": "Số đo lấy từ 386 lời bình vận tốt, xấu trên 219 lá của «Trích Thiên Tủy Xiển Vi» (滴天髓闡微), đã đọc tay từng câu. Một mình lẽ «mạnh thì ghìm, yếu thì đỡ» chỉ đoán đúng 201/386 lời, gần như tung đồng xu; phải xét thêm lá đã quá mạnh hay chưa. Đây là lẽ đọc của một nhà, viết khi đã biết đời người ta, không phải bằng chứng lá số đúng với đời người."
+  },
   "cach_cuc": {
    "cach_name": "Thất Sát cách (七殺格)",
    "cach_cuc_label": "Thất Sát cách (七殺格)",

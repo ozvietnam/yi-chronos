@@ -64,6 +64,25 @@ describe("BatTuPanel: năm mục đời sống", () => {
   });
   afterEach(() => { app?.unmount(); host?.remove(); vi.unstubAllGlobals(); });
 
+  it("mục «Vì sao» đứng ngay sau bốn trụ, có câu nguyên văn, bậc của từng bước và số đo", () => {
+    const chu = chuSau("Vì sao lá này đọc như vậy");
+    const buoc = MAU.bat_tu_state.nguyen_ly.buoc;
+    for (const b of buoc) {
+      expect(chu).toContain(b.tieu_de);
+      for (const l of b.loi) expect(chu).toContain(l);
+      for (const t of b.trich) expect(chu).toContain(t.nguon);
+    }
+    expect(chu).toContain("Máy đo trên lời sách");
+    const hang = [...host.querySelectorAll("[data-test=nguyen-ly-hinh] .nl-khoang")];
+    expect(hang).toHaveLength(5);
+    expect(hang.filter((h) => h.hasAttribute("data-la-nay"))).toHaveLength(1);
+    expect(hang[4].textContent).toContain("(13/17)");
+    expect(chu).toContain("Tiền đề, chưa chứng minh");
+    const mo = [...host.querySelectorAll("[data-test=nguyen-ly] details")].map((d) => d.hasAttribute("open"));
+    expect(mo).toEqual([true, false, false, false, false, false]);
+    expect(canhBao).toEqual([]);
+  });
+
   it("lập lá bằng ngày sinh và giới tính của người đang xem", () => {
     const than = JSON.parse(goi.find((g) => g.url.endsWith("/api/bat-tu/cast")).body);
     expect(than.birth_datetime_local).toBe("1990-03-15T08:20");

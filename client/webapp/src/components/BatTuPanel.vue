@@ -9,6 +9,7 @@ import HexagramImage from "./HexagramImage.vue";
 import HexagramDetailModal from "./HexagramDetailModal.vue";
 import RefBlock from "./RefBlock.vue";
 import LoiSachList from "./LoiSachList.vue";
+import NguyenLyLa from "./NguyenLyLa.vue";
 import AuspiciousDayPanel from "./wiki/AuspiciousDayPanel.vue";
 import TimGioSinh from "./TimGioSinh.vue";
 import { useHexagramModal } from "../composables/useHexagramModal";
@@ -507,6 +508,11 @@ function formatSolarDateTime(iso) {
           </ul>
         </article>
       </div>
+
+      <template v-if="batTuData.nguyen_ly">
+        <h4 class="section-h">Vì sao lá này đọc như vậy</h4>
+        <NguyenLyLa :goi="batTuData.nguyen_ly" />
+      </template>
 
       <h4 class="section-h">Nhật chủ vượng hay nhược: {{ dayMasterStem }} ({{ dayMasterElement }})</h4>
       <template v-if="vuongSuy && vuongSuy.do_vuong">

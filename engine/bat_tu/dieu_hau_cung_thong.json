@@ -1,0 +1,507 @@
+{
+"nguon": "«Cùng Thông Bảo Giám» (窮通寶鑑), bản chữ Hán trên Wikisource, đọc ngày 24/12/2026",
+"cot": "ngày|tháng (1 = Dần): các can sách nêu trước nhất, tối đa ba, máy trích; chỉ gồm những ô có câu mở đầu nêu rõ tháng và can",
+"o": {
+"Giáp|1": [
+"Bính",
+"Quý",
+"Giáp"
+],
+"Giáp|2": [
+"Canh",
+"Tân",
+"Bính"
+],
+"Giáp|3": [
+"Canh",
+"Nhâm"
+],
+"Giáp|4": [
+"Bính",
+"Quý",
+"Đinh"
+],
+"Giáp|5": [
+"Quý",
+"Đinh",
+"Canh"
+],
+"Giáp|6": [
+"Quý",
+"Đinh",
+"Canh"
+],
+"Giáp|7": [
+"Đinh",
+"Canh",
+"Giáp"
+],
+"Giáp|8": [
+"Đinh",
+"Bính",
+"Canh"
+],
+"Giáp|9": [
+"Đinh",
+"Nhâm",
+"Quý"
+],
+"Giáp|10": [
+"Canh",
+"Đinh",
+"Bính"
+],
+"Giáp|11": [
+"Đinh",
+"Canh",
+"Bính"
+],
+"Giáp|12": [
+"Canh",
+"Giáp",
+"Đinh"
+],
+"Ất|1": [
+"Bính",
+"Quý",
+"Giáp"
+],
+"Ất|2": [
+"Bính",
+"Quý",
+"Canh"
+],
+"Ất|3": [
+"Quý",
+"Bính",
+"Kỷ"
+],
+"Ất|4": [
+"Bính",
+"Quý",
+"Ất"
+],
+"Ất|5": [
+"Đinh",
+"Quý",
+"Bính"
+],
+"Ất|6": [
+"Bính",
+"Ất",
+"Quý"
+],
+"Ất|7": [
+"Canh",
+"Ất",
+"Bính"
+],
+"Ất|8": [
+"Ất",
+"Quý",
+"Bính"
+],
+"Ất|9": [
+"Quý",
+"Giáp",
+"Tân"
+],
+"Ất|10": [
+"Nhâm",
+"Bính",
+"Mậu"
+],
+"Ất|11": [
+"Bính",
+"Quý",
+"Giáp"
+],
+"Bính|1": [
+"Nhâm",
+"Canh",
+"Giáp"
+],
+"Bính|2": [
+"Nhâm",
+"Đinh",
+"Canh"
+],
+"Bính|3": [
+"Nhâm",
+"Giáp",
+"Canh"
+],
+"Bính|4": [
+"Nhâm",
+"Canh",
+"Mậu"
+],
+"Bính|5": [
+"Quý",
+"Nhâm",
+"Canh"
+],
+"Bính|6": [
+"Nhâm",
+"Canh",
+"Giáp"
+],
+"Bính|7": [
+"Nhâm",
+"Mậu",
+"Giáp"
+],
+"Bính|8": [
+"Bính",
+"Nhâm",
+"Mậu"
+],
+"Bính|9": [
+"Giáp",
+"Nhâm",
+"Quý"
+],
+"Bính|10": [
+"Giáp",
+"Mậu",
+"Canh"
+],
+"Bính|11": [
+"Nhâm",
+"Mậu",
+"Giáp"
+],
+"Bính|12": [
+"Nhâm",
+"Kỷ",
+"Giáp"
+],
+"Đinh|1": [
+"Giáp",
+"Canh",
+"Đinh"
+],
+"Đinh|2": [
+"Ất",
+"Đinh",
+"Canh"
+],
+"Đinh|3": [
+"Mậu",
+"Đinh",
+"Giáp"
+],
+"Đinh|4": [
+"Giáp",
+"Đinh",
+"Canh"
+],
+"Đinh|5": [
+"Giáp",
+"Nhâm",
+"Đinh"
+],
+"Đinh|7": [
+"Giáp",
+"Đinh",
+"Canh"
+],
+"Đinh|11": [
+"Quý",
+"Đinh",
+"Mậu"
+],
+"Mậu|3": [
+"Bính",
+"Giáp",
+"Quý"
+],
+"Mậu|4": [
+"Giáp",
+"Bính",
+"Quý"
+],
+"Mậu|5": [
+"Nhâm",
+"Giáp",
+"Bính"
+],
+"Mậu|6": [
+"Quý",
+"Bính",
+"Giáp"
+],
+"Mậu|7": [
+"Bính",
+"Quý",
+"Giáp"
+],
+"Mậu|8": [
+"Bính",
+"Quý",
+"Giáp"
+],
+"Mậu|9": [
+"Bính",
+"Giáp",
+"Quý"
+],
+"Mậu|10": [
+"Giáp",
+"Bính"
+],
+"Kỷ|1": [
+"Bính",
+"Nhâm",
+"Kỷ"
+],
+"Kỷ|2": [
+"Giáp",
+"Quý",
+"Bính"
+],
+"Kỷ|3": [
+"Bính",
+"Quý",
+"Giáp"
+],
+"Canh|1": [
+"Bính",
+"Canh",
+"Giáp"
+],
+"Canh|2": [
+"Ất",
+"Canh",
+"Đinh"
+],
+"Canh|3": [
+"Mậu",
+"Giáp",
+"Đinh"
+],
+"Canh|4": [
+"Mậu",
+"Bính",
+"Nhâm"
+],
+"Canh|5": [
+"Đinh",
+"Canh",
+"Nhâm"
+],
+"Canh|6": [
+"Đinh",
+"Giáp",
+"Quý"
+],
+"Canh|7": [
+"Đinh",
+"Giáp",
+"Nhâm"
+],
+"Canh|8": [
+"Đinh",
+"Giáp",
+"Bính"
+],
+"Canh|9": [
+"Mậu",
+"Giáp",
+"Nhâm"
+],
+"Canh|10": [
+"Đinh",
+"Bính",
+"Giáp"
+],
+"Canh|11": [
+"Đinh",
+"Giáp",
+"Bính"
+],
+"Canh|12": [
+"Bính",
+"Đinh",
+"Giáp"
+],
+"Tân|1": [
+"Bính",
+"Giáp",
+"Tân"
+],
+"Tân|2": [
+"Nhâm",
+"Mậu",
+"Kỷ"
+],
+"Tân|3": [
+"Mậu",
+"Tân",
+"Nhâm"
+],
+"Tân|4": [
+"Bính",
+"Nhâm",
+"Mậu"
+],
+"Tân|5": [
+"Đinh",
+"Tân",
+"Kỷ"
+],
+"Tân|6": [
+"Kỷ",
+"Nhâm",
+"Canh"
+],
+"Tân|7": [
+"Canh",
+"Nhâm",
+"Mậu"
+],
+"Tân|8": [
+"Nhâm",
+"Mậu",
+"Kỷ"
+],
+"Tân|9": [
+"Mậu",
+"Giáp",
+"Nhâm"
+],
+"Tân|10": [
+"Nhâm",
+"Bính",
+"Tân"
+],
+"Tân|11": [
+"Quý",
+"Bính",
+"Nhâm"
+],
+"Tân|12": [
+"Bính",
+"Nhâm"
+],
+"Nhâm|1": [
+"Canh",
+"Bính",
+"Mậu"
+],
+"Nhâm|2": [
+"Bính",
+"Mậu",
+"Tân"
+],
+"Nhâm|3": [
+"Mậu",
+"Giáp",
+"Canh"
+],
+"Nhâm|4": [
+"Bính",
+"Nhâm",
+"Tân"
+],
+"Nhâm|5": [
+"Đinh",
+"Nhâm",
+"Quý"
+],
+"Nhâm|6": [
+"Kỷ",
+"Đinh",
+"Tân"
+],
+"Nhâm|7": [
+"Canh",
+"Nhâm",
+"Mậu"
+],
+"Nhâm|8": [
+"Tân",
+"Mậu",
+"Giáp"
+],
+"Nhâm|9": [
+"Nhâm",
+"Giáp",
+"Mậu"
+],
+"Nhâm|10": [
+"Mậu",
+"Canh",
+"Giáp"
+],
+"Nhâm|11": [
+"Mậu",
+"Bính"
+],
+"Nhâm|12": [
+"Quý",
+"Tân",
+"Bính"
+],
+"Quý|1": [
+"Tân",
+"Quý",
+"Bính"
+],
+"Quý|2": [
+"Ất",
+"Canh",
+"Tân"
+],
+"Quý|3": [
+"Bính",
+"Tân",
+"Giáp"
+],
+"Quý|4": [
+"Tân",
+"Canh",
+"Đinh"
+],
+"Quý|5": [
+"Canh",
+"Tân",
+"Đinh"
+],
+"Quý|6": [
+"Canh",
+"Tân",
+"Quý"
+],
+"Quý|7": [
+"Quý",
+"Canh",
+"Đinh"
+],
+"Quý|8": [
+"Tân",
+"Bính",
+"Giáp"
+],
+"Quý|9": [
+"Mậu",
+"Tân",
+"Giáp"
+],
+"Quý|10": [
+"Canh",
+"Tân",
+"Đinh"
+],
+"Quý|11": [
+"Bính",
+"Tân",
+"Quý"
+],
+"Quý|12": [
+"Bính",
+"Nhâm",
+"Mậu"
+]
+}
+}
