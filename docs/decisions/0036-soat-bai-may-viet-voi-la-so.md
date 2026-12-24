@@ -1,7 +1,7 @@
 # ADR-0036: Bài máy viết phải qua mã so từng câu với lá số
 
 - **Ngày:** 2026-12-24
-- **Trạng thái:** có hiệu lực (PR #120, đã gộp và lên máy chủ 24/12). Bổ sung sau khi đọc bài trên trang thật: PR #123, CEO duyệt gộp 24/12. (Số 0034 ở PR #117.)
+- **Trạng thái:** có hiệu lực (PR #120, đã gộp và lên máy chủ 24/12). Bổ sung sau khi đọc bài trên trang thật: PR #123, đã gộp và lên máy chủ 24/12 (`8687bc79`). (Số 0034 ở PR #117.)
 - **Người quyết:** cách làm do Claude chọn, trong kế hoạch dọn sạch Tử Vi CEO chốt 23/12
 
 ## Bối cảnh
@@ -74,3 +74,10 @@ Thêm: bỏ một câu sai thì bỏ luôn câu "Điều này…", "Vì vậy…
 bốn câu, cả bốn sai thật, không bắt nhầm câu nào. Hai bài viết lại bằng mã mới (434 câu): không còn câu trái với lá, đủ bốn sao năm sinh.
 
 Vẫn lọt: câu lủng củng, chữ hỏng thành tiếng có thật ("phải nhọn nhiều"). Muốn hết thì cần máy viết mạnh hơn.
+
+## Bổ sung chiều 24/12: "năm nay" cũng là một năm
+
+Đọc hai bài thật sau khi PR #123 và #124 lên máy chủ (383 câu): bộ soát báo sạch, nhưng một câu viết "Năm nay Thái Dương hóa Quyền ở đây",
+trong khi đó là sao của vận mười năm. Bộ soát chỉ nhận năm viết bằng số; câu không có số thì sao của vận hay của năm nào cũng được cho qua.
+Nay "năm nay" được đổi thành năm đầu của bảng năm năm tới rồi soát như mọi câu nêu năm. Câu có nhắc cả vận thì vẫn để nguyên như trước.
+Chạy lại trên hai bài: chỉ đúng câu ấy bị bắt. Thêm bảy cụm gõ hỏng gặp ở hai bài ("đi xá", "thiết thập"…).

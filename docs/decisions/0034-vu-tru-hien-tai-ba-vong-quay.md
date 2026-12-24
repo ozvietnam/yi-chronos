@@ -147,3 +147,10 @@ hệ Mặt trời, có nút riêng, chồng lên nhau được; ô sáng là ô 
 - **Không vẽ sáu khí của Đông y:** dò cả thư viện chưa thấy trang nào chia sáu khí theo tiết trong năm. Có sách thì thêm một dòng.
 - Khẩu quyết số cục Kỳ Môn ở tr.54 in lẫn lỗi (Tiểu hàn "258", Mang chủng hai lần), nên chưa vẽ số cục.
 - Sửa kèm: việc dọn chữ đè nhau chạy theo thời gian, không theo số khung hình, để máy chậm không bị chữ chồng.
+
+## Bổ sung 2026-12-24: mục 7 "Cùng chiêm nghiệm"
+CEO hỏi đặt các phái lên cùng một mặt phẳng thì chiêm nghiệm được gì, rồi giao đưa các điều nhận ra lên trang cho mọi người cùng xem.
+- Đặt ngay dưới cảnh 3D, vì cả bốn điều đều nhìn thấy trên các vành ấy; mỗi điều có nút bật đúng các vành liên quan.
+- Mỗi điều gồm: hình, "Đo được" (tính từ `luc.phai`, có test giữ từng câu), "Cách hiểu" (ghi rõ là suy nghĩ của người làm trang, không phải lời sách), và một câu hỏi để người xem tự soi. Không luận, không đoán.
+- Nói thẳng hai giới hạn: các môn gặp nhau vì cùng nhìn một Mặt trời, chưa chứng tỏ lời luận đúng; vành Tử Vi và Kinh Dịch do mình đặt lên vòng tiết khí.
+- Bản nháp đầu nói vành mười hai tháng xếp theo số vạch, còn vành Thiệu Tử xếp theo gốc. Đo lại thì cả hai đều theo gốc. Chỗ khác thật: trên vành Hoàng Cực, sáu quẻ từ Phục tới Càn có bước sau bằng nửa bước trước. Câu hay phải đo lại trước khi đăng.

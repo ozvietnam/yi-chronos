@@ -4,13 +4,15 @@
 //   2. lịch ghi ba vòng ấy thành bốn trụ,
 //   3. sách gắn mười hai quẻ với mười hai tháng,
 //   4. mỗi môn đọc bốn trụ theo cách riêng,
-//   5. lá số của bạn là bức ảnh ấy chụp lúc bạn sinh.
+//   5. lá số của bạn là bức ảnh ấy chụp lúc bạn sinh,
+//   6. nhìn tận mắt trên cảnh 3D, 7. bốn điều chiêm nghiệm khi tám môn nằm chung một vòng.
 // Số đo do máy chủ tính từ bảng JPL và lịch thiên văn; câu nói về nghĩa đều kèm trang sách.
 import { computed, ref, watch } from "vue";
 import { ArrowRight } from "lucide-vue-next";
 
 import { chupLuc } from "../../lib/api";
 import { activePerson } from "../../stores/userDataStore.js";
+import ChiemNghiem from "./ChiemNghiem.vue";
 import QueHinh from "./QueHinh.vue";
 import VongNam from "./VongNam.vue";
 import VongNgay from "./VongNgay.vue";
@@ -25,7 +27,15 @@ const props = defineProps({
   loading: { type: Boolean, default: false },
   now: { type: Date, default: () => new Date() },
 });
-const emit = defineEmits(["mo-tab"]);
+const emit = defineEmits(["mo-tab", "xem-vanh"]);
+
+// Từ mục chiêm nghiệm bấm "Bật vành": báo cho cảnh 3D rồi cuộn tới đó.
+const khongGian = ref(null);
+function xemVanh(ids) {
+  emit("xem-vanh", ids);
+  const em = !window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  khongGian.value?.scrollIntoView?.({ behavior: em ? "smooth" : "auto", block: "start" });
+}
 
 const luc = computed(() => props.universe?.luc || null);
 const sky = computed(() => props.universe?.sky || null);
@@ -393,7 +403,7 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
         <h3 id="vt-6">Hệ Mặt trời lúc này</h3>
         <p class="dan">Hướng thật của các hành tinh, lấy từ bảng tính của NASA; vệt sáng trên mỗi quỹ đạo là đoạn hành tinh vừa đi qua. Kéo để xoay, cuộn để phóng to, bấm vào một hành tinh để lại gần. Chọn "Trái đất ở giữa" để thấy từ đây mỗi hành tinh rơi vào cung nào.</p>
         <div class="bau-troi">
-          <div class="khong-gian"><slot name="khong-gian" /></div>
+          <div ref="khongGian" class="khong-gian"><slot name="khong-gian" /></div>
           <aside class="hanh-tinh" aria-label="Các hành tinh đang ở cung nào">
             <h4>Nhìn từ Trái đất, đang ở cung nào</h4>
             <ul>
@@ -413,6 +423,17 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
           <summary>Bản đồ sao đầy đủ theo lối phương Tây</summary>
           <slot name="ban-do-sao" />
         </details>
+      </section>
+
+      <!-- 7. Cùng chiêm nghiệm -->
+      <section v-if="luc.phai?.length" class="khoi" aria-labelledby="vt-7">
+        <p class="buoc">7 · Cùng chiêm nghiệm</p>
+        <h3 id="vt-7">Đặt tám môn lên cùng một vòng, thấy gì?</h3>
+        <p class="dan">
+          Bốn điều chúng tôi nhận ra khi so từng mốc chia của tám môn. Phần "đo được" bạn tự kiểm lại trên hình; phần "cách hiểu" là suy nghĩ của chúng tôi, không phải lời sách.
+          Bạn thử nhìn hình trước khi đọc chữ.
+        </p>
+        <ChiemNghiem :luc="luc" @xem-vanh="xemVanh" />
       </section>
 
       <footer class="nguon">
@@ -1018,6 +1039,9 @@ button.nut-chinh:hover {
 }
 .kp b {
   color: var(--text-primary);
+}
+.khong-gian {
+  scroll-margin-top: 72px; /* thanh mục trên cùng dính lại khi cuộn */
 }
 .ban-do-sao {
   margin-top: 16px;
