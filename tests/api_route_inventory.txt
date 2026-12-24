@@ -322,6 +322,7 @@ GET /api/user/publications/{pub_id}/file/{fmt}
 GET /api/van-trong-van
 POST /api/van-trong-van-with-family
 GET /api/version
+POST /api/vu-tru/luc
 GET /api/wallet
 POST /api/wallet/claim-daily
 POST /api/wallet/redeem

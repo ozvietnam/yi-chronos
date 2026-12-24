@@ -55,22 +55,8 @@ def _star_do_sang(name: str, chi: str) -> str:
     return "bình"
 
 
-def build_natal(
-    birth_local: datetime, lat: float, lon: float, target_year: int | None = None
-) -> dict:
-    """Gộp bầu trời thật + địa bàn ký hiệu cho một thời điểm sinh.
-
-    - birth_local: datetime CÓ tzinfo (giờ địa phương nơi sinh).
-    - lat/lon: toạ độ nơi sinh (độ) — để tính Ascendant + giờ thật.
-    - target_year: nếu có → kèm tầng LƯU NIÊN (lá số "thở" theo năm): lưu Tứ Hóa +
-      cung Thái Tuế năm đó. Mỗi năm Can khác → Tứ Hóa bắn vào sao khác = "mệnh là
-      động từ" hiện hình. Tính được SÂN KHẤU năm đó, KHÔNG tính kết cục (Iron #4/#6/#8).
-    """
-    if birth_local.tzinfo is None:
-        raise ValueError("birth_local phải có tzinfo (giờ địa phương nơi sinh)")
-
-    utc = birth_local.astimezone(timezone.utc)
-    chart = calculate_sky_chart(dt_utc=utc, lat=lat, lon=lon)
+def dia_ban_ky_hieu(birth_local: datetime) -> dict:
+    """Mười hai cung Tử Vi của một thời điểm (giờ địa phương): cung Mệnh, 14 chính tinh, Tứ Hóa."""
     lun = solar_to_lunar(SolarDateTime(
         birth_local.year, birth_local.month, birth_local.day,
         birth_local.hour, birth_local.minute,
@@ -92,16 +78,6 @@ def build_natal(
     tu_hoa = an_sao.tu_hoa_assignments(year_stem)
     hoa_of_star = {star: hoa for hoa, star in tu_hoa.items()}
 
-    bodies = [{
-        "name": b.name,
-        "ecliptic_longitude": b.ecliptic_longitude,
-        "ecliptic_latitude": b.ecliptic_latitude,
-        "sign": b.sign,
-        "sign_degree": b.sign_degree,
-        "is_retrograde": b.is_retrograde,
-    } for b in chart.bodies]
-    sun = next((b for b in bodies if b["name"] == "sun"), None)
-
     cung = [{
         "chi": chi,
         "lon_center": CHI_LON_CENTER[chi],
@@ -117,6 +93,45 @@ def build_natal(
             for n in stars_by_cung.get(i, [])
         ],
     } for i, chi in enumerate(CHI)]
+
+    return {
+        "menh_chi": menh,
+        "cuc": cuc,
+        "tu_vi_chi": CHI[tu_vi_idx],
+        "tu_hoa": tu_hoa,
+        "lunar_month": lun.lunar_month,
+        "lunar_day": lun.lunar_day,
+        "hour_chi": lun.hour_chi,
+        "year_can_chi": lun.year_can_chi,
+        "cung": cung,
+    }
+
+
+def build_natal(
+    birth_local: datetime, lat: float, lon: float, target_year: int | None = None
+) -> dict:
+    """Gộp bầu trời thật + địa bàn ký hiệu cho một thời điểm sinh.
+
+    - birth_local: datetime CÓ tzinfo (giờ địa phương nơi sinh).
+    - lat/lon: toạ độ nơi sinh (độ) — để tính Ascendant + giờ thật.
+    - target_year: nếu có → kèm tầng LƯU NIÊN (lá số "thở" theo năm): lưu Tứ Hóa +
+      cung Thái Tuế năm đó. Mỗi năm Can khác → Tứ Hóa bắn vào sao khác = "mệnh là
+      động từ" hiện hình. Tính được SÂN KHẤU năm đó, KHÔNG tính kết cục (Iron #4/#6/#8).
+    """
+    if birth_local.tzinfo is None:
+        raise ValueError("birth_local phải có tzinfo (giờ địa phương nơi sinh)")
+
+    utc = birth_local.astimezone(timezone.utc)
+    chart = calculate_sky_chart(dt_utc=utc, lat=lat, lon=lon)
+    bodies = [{
+        "name": b.name,
+        "ecliptic_longitude": b.ecliptic_longitude,
+        "ecliptic_latitude": b.ecliptic_latitude,
+        "sign": b.sign,
+        "sign_degree": b.sign_degree,
+        "is_retrograde": b.is_retrograde,
+    } for b in chart.bodies]
+    sun = next((b for b in bodies if b["name"] == "sun"), None)
 
     # Tầng LƯU NIÊN — lá số "thở" theo năm (lưu Tứ Hóa + Thái Tuế). Hàm thuần của Can năm.
     luu_nien = None
@@ -142,15 +157,5 @@ def build_natal(
             "ascendant": chart.ascendant.to_dict() if chart.ascendant else None,
             "ephemeris_source": chart.ephemeris_source,
         },
-        "dia_ban": {
-            "menh_chi": menh,
-            "cuc": cuc,
-            "tu_vi_chi": CHI[tu_vi_idx],
-            "tu_hoa": tu_hoa,
-            "lunar_month": lun.lunar_month,
-            "lunar_day": lun.lunar_day,
-            "hour_chi": lun.hour_chi,
-            "year_can_chi": lun.year_can_chi,
-            "cung": cung,
-        },
+        "dia_ban": dia_ban_ky_hieu(birth_local),
     }
