@@ -13,12 +13,13 @@ import AuspiciousDayPanel from "./wiki/AuspiciousDayPanel.vue";
 import TimGioSinh from "./TimGioSinh.vue";
 import { useHexagramModal } from "../composables/useHexagramModal";
 import { openConceptPopup } from "../composables/useBatTuConceptPopup.js";
+import { muiCua } from "../lib/dongHo.js";
 
 // ── State ─────────────────────────────────────────────────────────────────────
 
 const inputBirth = ref("");
 const inputGender = ref("nam");
-const inputTimezone = ref("Asia/Ho_Chi_Minh");
+const inputTimezone = computed(() => muiCua(inputBirth.value));   // theo hồ sơ (ADR-0040)
 const showHourQuiz = ref(false);
 
 const batTuData = ref(null);
@@ -430,10 +431,6 @@ function formatSolarDateTime(iso) {
     <ActivePersonBar />
 
     <div class="bt-form">
-      <label>
-        <span>Múi giờ</span>
-        <input v-model="inputTimezone" type="text" />
-      </label>
       <div class="bt-actions">
         <button class="apply-btn" @click="castAll" :disabled="loading">
           {{ loading ? "Đang luận..." : "Luận Bát Tự + Hà Lạc" }}

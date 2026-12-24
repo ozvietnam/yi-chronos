@@ -116,10 +116,10 @@ def _am_lich(ngay: int, thang: int, nam: int) -> tuple[int, int, int, bool]:
     return a.day, a.month, a.year, a.is_leap
 
 
-def _tuoi(birth_iso: str) -> dict:
+def _tuoi(birth_iso: str, timezone: str | None = None) -> dict:
     """Can chi năm sinh theo năm ÂM LỊCH (đổi năm vào mùng một Tết), như bảng của sách ghi «Giáp Tý (1984)»."""
     from engine.tu_vi.from_birth import _nam_can_chi, nam_am_lich
-    nam = nam_am_lich(birth_iso)
+    nam = nam_am_lich(birth_iso, timezone)
     can, chi = _nam_can_chi(nam)
     return {"can": can, "chi": chi, "nam_am_lich": nam, "ngay_ky": ngay_ky_cua_tuoi(can, chi),
             "trang": "22–23", "cau": LOI_SACH["ky_tuoi"]["cau"], "trang_cau": LOI_SACH["ky_tuoi"]["trang"],
@@ -135,7 +135,7 @@ def analyze_full(birth_iso: str, target_year: int, target_month: int,
     datetime.fromisoformat(birth_iso)          # ngày sinh hỏng thì báo lỗi ngay, không trả lịch của ai khác
     if not 1 <= int(target_month) <= 12:
         raise ValueError("tháng phải từ 1 tới 12")
-    tuoi = _tuoi(birth_iso)
+    tuoi = _tuoi(birth_iso, timezone)
     cac_ngay = []
     for ngay in range(1, monthrange(target_year, target_month)[1] + 1):
         iso = f"{target_year}-{target_month:02d}-{ngay:02d}"

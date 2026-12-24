@@ -25,7 +25,9 @@ from engine.bat_tu.starting_age import compute_starting_age, quy_doi_chinh_xac  
 
 VN = ZoneInfo("Asia/Ho_Chi_Minh")
 BAC_KINH = timezone(timedelta(hours=8))
-GIO_SACH = "Etc/GMT-8"          # giờ chuẩn Bắc Kinh, không đổi giờ mùa hè — sách viết ở Trung Quốc
+# Giờ chuẩn Bắc Kinh không đổi giờ mùa hè: sách viết ở Trung Quốc. "Etc/GMT-8" nay nói về đồng hồ Việt Nam 1947–1975 (ADR-0040),
+# "Asia/Shanghai" có giờ mùa hè 1986–1991, nên lấy Đài Bắc: cùng giờ chuẩn, từ 1980 không đổi giờ.
+GIO_SACH = "Asia/Taipei"
 
 CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"]
 CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
@@ -116,16 +118,17 @@ def test_truoc_va_sau_gio_lap_thu_1987():
 
 def test_thang_doi_dung_phut_giao_tiet_moi_tiet_lenh():
     """Một phút trước giờ giao tiết còn là tháng cũ, một phút sau đã là tháng mới — cả 12 tiết,
-    nhiều năm, và không phụ thuộc người sinh ở múi giờ nào."""
+    nhiều năm, và không phụ thuộc người sinh ở múi giờ nào. Gửi kèm độ lệch múi giờ: 1943–1975 giờ đồng hồ
+    trần chưa đủ để biết là lúc nào (ADR-0040)."""
     for nam in (1931, 1957, 1975, 1988, 2000, 2024):
         for so_tiet, luc in _tiet_lenh(nam):
             for mui in (VN, BAC_KINH):
                 truoc = (luc - timedelta(minutes=1)).astimezone(mui)
                 sau = (luc + timedelta(minutes=1)).astimezone(mui)
-                la_truoc = cast_bat_tu(birth_datetime_local=truoc.replace(tzinfo=None).isoformat(),
+                la_truoc = cast_bat_tu(birth_datetime_local=truoc.isoformat(),
                                        timezone="Asia/Ho_Chi_Minh" if mui is VN else GIO_SACH,
                                        gender="nam")["tu_tru"]["ganzhi_raw"]
-                la_sau = cast_bat_tu(birth_datetime_local=sau.replace(tzinfo=None).isoformat(),
+                la_sau = cast_bat_tu(birth_datetime_local=sau.isoformat(),
                                      timezone="Asia/Ho_Chi_Minh" if mui is VN else GIO_SACH,
                                      gender="nam")["tu_tru"]["ganzhi_raw"]
                 assert la_sau["month"].split()[1] == TIET_MO_THANG[so_tiet], (nam, so_tiet)

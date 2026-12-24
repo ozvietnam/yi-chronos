@@ -13,6 +13,7 @@ import re
 import unicodedata
 from datetime import date, datetime, timedelta
 
+from core.chronos import gio_lap_la
 from core.tiet_khi import can_chi_nam_thang
 from engine.bat_tu import cast_bat_tu
 from engine.bat_tu.vi_du_dung_than import (KET_QUA_CHUONG_13, VI_DU_CHUONG_13, VI_DU_CHUONG_23, doi_chieu,
@@ -34,7 +35,7 @@ def lap_la(bon_tru: str, gioi: str) -> dict:
     while d.year < 2100:
         luc = datetime(d.year, d.month, d.day, gio_dong_ho, 30)
         # Trụ năm, trụ tháng tính rẻ hơn lập trọn lá hàng trăm lần: không khớp thì khỏi lập.
-        if can_chi_nam_thang(luc) != can_tim:
+        if can_chi_nam_thang(gio_lap_la(luc.isoformat(), "Asia/Ho_Chi_Minh")) != can_tim:
             d += timedelta(days=60)
             continue
         st = cast_bat_tu(birth_datetime_local=luc.isoformat(timespec="minutes"), gender=gioi)

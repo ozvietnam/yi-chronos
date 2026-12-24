@@ -754,7 +754,7 @@ async function load() {
 }
 
 onMounted(() => { loadGlossary(); loadChuDeList(); load(); })
-watch([() => props.birthDatetimeLocal, () => props.gender, phaiTuHoa], load)
+watch([() => props.birthDatetimeLocal, () => props.gender, () => props.timezone, phaiTuHoa], load)
 </script>
 
 <style scoped>

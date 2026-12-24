@@ -13,6 +13,8 @@ import { fetchAvailablePersons } from "../stores/tuviPersonStore.js";
 import { persons as hoSoKhach } from "../stores/profileStore.js";
 import { loadMyPersons } from "../stores/userDataStore.js";
 import { ghiBuoc } from "../lib/buoc.js";
+import { MUI_CHUNG, muiDeLuu } from "../lib/dongHo.js";
+import GioDongHo from "./GioDongHo.vue";
 import ONgaySinh from "./ONgaySinh.vue";
 
 const visible = computed(() => isAuthenticated.value && needsProfileSetup.value);
@@ -59,7 +61,7 @@ async function submit() {
       name: form.value.name || currentUser.value?.display_name,
       gender: form.value.gender,
       birth_datetime_local,
-      timezone: form.value.timezone,
+      timezone: muiDeLuu(form.value.sinh, form.value.timezone),
       birth_place: form.value.birth_place || null,
     });
     // Refresh available persons so dropdown tử vi update ngay
@@ -117,6 +119,7 @@ watch(visible, (v) => { if (v) prefillName(); }, { immediate: true });
           <div>
             <span class="ob-nhan">Ngày giờ sinh, theo dương lịch</span>
             <ONgaySinh v-model="form.sinh" @loi="(l) => (loiSinh = l)" />
+            <GioDongHo v-if="form.timezone === MUI_CHUNG" :sinh="form.sinh" chi-nho />
           </div>
 
           <label>

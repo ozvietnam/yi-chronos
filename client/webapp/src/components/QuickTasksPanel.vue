@@ -16,6 +16,7 @@ const LifeOverviewModal = lazyPanel(() => import("./LifeOverviewModal.vue"));
 const TimGioSinh = lazyPanel(() => import("./TimGioSinh.vue"));
 const AuspiciousDayPanel = lazyPanel(() => import("./wiki/AuspiciousDayPanel.vue"));
 import { loiDeHieu } from "../lib/loiDeHieu.js";
+import { kemMui } from "../lib/dongHo.js";
 
 const activeTask = ref(null);  // null | 'auspicious' | 'quiz' | 'marriage' | 'life'
 const quizSan = ref({});       // ngày sinh, giới tính đã gõ dở ở trang đầu: khỏi bắt gõ lại
@@ -67,13 +68,13 @@ async function submitMarriage() {
     const r = await fetch("/api/bat-tu/compatibility", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+      body: JSON.stringify(kemMui({
         person_a_birth: a_iso,
         person_b_birth: b_iso,
         person_a_gender: mForm.value.gender_a,
         person_b_gender: mForm.value.gender_b,
         relationship_type: "spouse",
-      }),
+      })),
     });
     const d = await r.json();
     if (!r.ok || !d.compatibility) {

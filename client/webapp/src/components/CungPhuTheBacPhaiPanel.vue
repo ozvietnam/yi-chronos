@@ -11,6 +11,7 @@
  */
 import { ref, computed } from "vue";
 import LaSoFullChart from "./LaSoFullChart.vue";
+import { kemMui } from "../lib/dongHo.js";
 
 const PHU_THE_ART_BASE = "/oracle-cards/tu-vi-bac-phai/phu-the-trung-chau";
 const PHU_THE_ART = {
@@ -119,7 +120,7 @@ async function fetchLuanGiai() {
     const r = await fetch("/api/tu-vi/cung-phu-the/bac-phai", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify(kemMui(body)),
     });
     const data = await r.json();
     if (data.status === "ok") {

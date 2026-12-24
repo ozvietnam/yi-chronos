@@ -1,3 +1,5 @@
+import { MUI_CHUNG, muiCua } from "./dongHo.js";
+
 /**
  * VITE_API_BASE = origin backend, KHÔNG thêm /api (path request đã có /api/...).
  * Chuẩn hóa để tránh lỗi 404 do URL dạng .../api/api/luc-hao/cast khi ai đó ghi nhầm .../api.
@@ -130,7 +132,7 @@ export function getUniverseNow() {
 }
 
 // Ba vòng quay và bốn trụ của một thời điểm (thường là giờ sinh). POST để ngày sinh không nằm trên đường dẫn.
-export function chupLuc({ at, timezone = "Asia/Ho_Chi_Minh", lat = null, lon = null }) {
+export function chupLuc({ at, timezone = muiCua(at), lat = null, lon = null }) {
   const than = { at, timezone };
   if (lat !== null && lon !== null) Object.assign(than, { lat, lon });
   return request("/api/vu-tru/luc", { method: "POST", body: JSON.stringify(than) });
@@ -154,6 +156,7 @@ export function getNatalUniverse({ at, lat = null, lon = null, tzHours = 7 }) {
   if (lat !== null && lat !== "") params.set("lat", lat);
   if (lon !== null && lon !== "") params.set("lon", lon);
   if (tzHours !== null && tzHours !== "") params.set("tz_hours", String(tzHours));
+  if (muiCua(at) !== MUI_CHUNG) params.set("mui", muiCua(at));
   return request(`/api/natal-universe?${params.toString()}`);
 }
 
@@ -162,6 +165,7 @@ export function getLuuNguyet({ at, lat = null, lon = null, tzHours = 7, yearStar
   if (lat !== null && lat !== "") params.set("lat", lat);
   if (lon !== null && lon !== "") params.set("lon", lon);
   if (tzHours !== null && tzHours !== "") params.set("tz_hours", String(tzHours));
+  if (muiCua(at) !== MUI_CHUNG) params.set("mui", muiCua(at));
   if (yearStart !== null) params.set("year_start", String(yearStart));
   if (yearEnd !== null) params.set("year_end", String(yearEnd));
   return request(`/api/tu-vi/luu-nguyet?${params.toString()}`);
@@ -236,12 +240,12 @@ export function getYiDiepSequence({ datetimeLocal = null, timezone = "Asia/Ho_Ch
   return request(`/api/yi-diep-sequence?${params.toString()}`);
 }
 
-export function getPersonalQuai({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh" }) {
+export function getPersonalQuai({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal) }) {
   const params = new URLSearchParams({ birth_datetime_local: birthDatetimeLocal, timezone });
   return request(`/api/personal-quai?${params.toString()}`);
 }
 
-export function getVanTrongVan({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", startDate = null, spanDays = 30 }) {
+export function getVanTrongVan({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), startDate = null, spanDays = 30 }) {
   const params = new URLSearchParams({
     birth_datetime_local: birthDatetimeLocal,
     timezone,
@@ -255,7 +259,7 @@ export function getVanTrongVan({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Min
 // GPS Phase 3 — Prescriptive layer (EXPERIMENTAL, single-user gate)
 // ============================================================================
 
-export function getGpsDay({ birthDatetimeLocal, targetDate, timezone = "Asia/Ho_Chi_Minh", minScore = 55 }) {
+export function getGpsDay({ birthDatetimeLocal, targetDate, timezone = muiCua(birthDatetimeLocal), minScore = 55 }) {
   const params = new URLSearchParams({
     birth_datetime_local: birthDatetimeLocal,
     target_date: targetDate,
@@ -265,7 +269,7 @@ export function getGpsDay({ birthDatetimeLocal, targetDate, timezone = "Asia/Ho_
   return request(`/api/gps-day?${params.toString()}`);
 }
 
-export function gpsPreRegister({ birthDatetimeLocal, targetDate, timezone = "Asia/Ho_Chi_Minh", minScore = 70 }) {
+export function gpsPreRegister({ birthDatetimeLocal, targetDate, timezone = muiCua(birthDatetimeLocal), minScore = 70 }) {
   return request("/api/gps-pre-register", {
     method: "POST",
     body: JSON.stringify({
@@ -311,7 +315,7 @@ export function postFamilyResonance({ members, weddingDatetimeLocal = null, wedd
   });
 }
 
-export function postVanTrongVanWithFamily({ birthDatetimeLocal, members = [], timezone = "Asia/Ho_Chi_Minh", startDate = null, spanDays = 30 }) {
+export function postVanTrongVanWithFamily({ birthDatetimeLocal, members = [], timezone = muiCua(birthDatetimeLocal), startDate = null, spanDays = 30 }) {
   return request("/api/van-trong-van-with-family", {
     method: "POST",
     body: JSON.stringify({
@@ -324,7 +328,7 @@ export function postVanTrongVanWithFamily({ birthDatetimeLocal, members = [], ti
   });
 }
 
-export function postGpsDayWithFamily({ birthDatetimeLocal, targetDate, members = [], timezone = "Asia/Ho_Chi_Minh", minScore = 55 }) {
+export function postGpsDayWithFamily({ birthDatetimeLocal, targetDate, members = [], timezone = muiCua(birthDatetimeLocal), minScore = 55 }) {
   return request("/api/gps-day-with-family", {
     method: "POST",
     body: JSON.stringify({
@@ -337,7 +341,7 @@ export function postGpsDayWithFamily({ birthDatetimeLocal, targetDate, members =
   });
 }
 
-export function postGpsPreRegisterWithFamily({ birthDatetimeLocal, targetDate, members = [], timezone = "Asia/Ho_Chi_Minh", minScore = 70 }) {
+export function postGpsPreRegisterWithFamily({ birthDatetimeLocal, targetDate, members = [], timezone = muiCua(birthDatetimeLocal), minScore = 70 }) {
   return request("/api/gps-pre-register-with-family", {
     method: "POST",
     body: JSON.stringify({
@@ -470,7 +474,7 @@ export function getHexagramSlugs() {
   return request(`/api/hexagram-slugs`);
 }
 
-export function castBatTu({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", gender = "nam" }) {
+export function castBatTu({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
   return request(`/api/bat-tu/cast`, {
     method: "POST",
     body: JSON.stringify({
@@ -483,7 +487,7 @@ export function castBatTu({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", g
 
 export function batTuLuanGiai({
   birthDatetimeLocal,
-  timezone = "Asia/Ho_Chi_Minh",
+  timezone = muiCua(birthDatetimeLocal),
   gender = "nam",
   currentAge = null,
 }) {
@@ -500,7 +504,7 @@ export function batTuLuanGiai({
 
 export function batTuLuuNien({
   birthDatetimeLocal,
-  timezone = "Asia/Ho_Chi_Minh",
+  timezone = muiCua(birthDatetimeLocal),
   gender = "nam",
   currentAge = null,
   targetYear = null,
@@ -519,7 +523,7 @@ export function batTuLuuNien({
   });
 }
 
-export function batTuHonNhan({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", gender = "nam" }) {
+export function batTuHonNhan({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
   return request(`/api/bat-tu/hon-nhan`, {
     method: "POST",
     body: JSON.stringify({
@@ -530,7 +534,7 @@ export function batTuHonNhan({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh"
   });
 }
 
-export function batTuSuNghiep({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", gender = "nam" }) {
+export function batTuSuNghiep({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
   return request(`/api/bat-tu/su-nghiep`, {
     method: "POST",
     body: JSON.stringify({
@@ -541,7 +545,7 @@ export function batTuSuNghiep({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh
   });
 }
 
-export function batTuTaiVan({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", gender = "nam" }) {
+export function batTuTaiVan({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
   return request(`/api/bat-tu/tai-van`, {
     method: "POST",
     body: JSON.stringify({
@@ -552,7 +556,7 @@ export function batTuTaiVan({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh",
   });
 }
 
-export function batTuLucThan({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", gender = "nam" }) {
+export function batTuLucThan({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
   return request(`/api/bat-tu/luc-than`, {
     method: "POST",
     body: JSON.stringify({
@@ -563,7 +567,7 @@ export function batTuLucThan({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh"
   });
 }
 
-export function batTuSucKhoe({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", gender = "nam" }) {
+export function batTuSucKhoe({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
   return request(`/api/bat-tu/suc-khoe`, {
     method: "POST",
     body: JSON.stringify({
@@ -574,7 +578,7 @@ export function batTuSucKhoe({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh"
   });
 }
 
-export function dongYMonthlyHealth({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", gender = "nam", year = 2026 }) {
+export function dongYMonthlyHealth({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam", year = 2026 }) {
   return request(`/api/dong-y/monthly-health`, {
     method: "POST",
     body: JSON.stringify({
@@ -585,7 +589,7 @@ export function dongYMonthlyHealth({ birthDatetimeLocal, timezone = "Asia/Ho_Chi
 }
 
 // Cầu nối hai mắt: Tử Vi (CÁI GÌ — tạng/bệnh) × Bát Tự/Đông y (KHI NÀO — thời điểm)
-export function dongYCauNoiSucKhoe({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", gender = "nam", year = 2026 }) {
+export function dongYCauNoiSucKhoe({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam", year = 2026 }) {
   return request(`/api/dong-y/cau-noi-suc-khoe`, {
     method: "POST",
     body: JSON.stringify({
@@ -595,7 +599,7 @@ export function dongYCauNoiSucKhoe({ birthDatetimeLocal, timezone = "Asia/Ho_Chi
   });
 }
 
-export function dongYFull({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", gender = "nam", chanThuong = "" }) {
+export function dongYFull({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam", chanThuong = "" }) {
   return request(`/api/dong-y/full`, {
     method: "POST",
     body: JSON.stringify({
@@ -606,7 +610,7 @@ export function dongYFull({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", g
   });
 }
 
-export function batTuSucKhoeSau({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", gender = "nam", chanThuong = "", currentAge = null }) {
+export function batTuSucKhoeSau({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam", chanThuong = "", currentAge = null }) {
   return request(`/api/bat-tu/suc-khoe-sau`, {
     method: "POST",
     body: JSON.stringify({
@@ -621,7 +625,7 @@ export function batTuSucKhoeSau({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Mi
 
 export function haLacLuanGiai({
   birthDatetimeLocal,
-  timezone = "Asia/Ho_Chi_Minh",
+  timezone = muiCua(birthDatetimeLocal),
   gender = "nam",
   currentAge = null,
 }) {
@@ -636,7 +640,7 @@ export function haLacLuanGiai({
   });
 }
 
-export function castHaLac({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", gender = "nam" }) {
+export function castHaLac({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
   return request(`/api/ha-lac/cast`, {
     method: "POST",
     body: JSON.stringify({
@@ -647,7 +651,7 @@ export function castHaLac({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", g
   });
 }
 
-export function castTuViLaSo({ birthDatetimeLocal, timezone = "Asia/Ho_Chi_Minh", gender = "nam" }) {
+export function castTuViLaSo({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
   return request(`/api/tu-vi/cast`, {
     method: "POST",
     body: JSON.stringify({

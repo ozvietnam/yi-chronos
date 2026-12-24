@@ -25,6 +25,8 @@ from __future__ import annotations
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+from core import doi_gio
+
 from .so_doi_song_loi import LOI_VAN_DUNG_KY, TRANG_VAN_DUNG_KY
 from .so_luan import LOI_BAN_HOP, LOI_VAN_TOT_BI_CHAN, LOI_VAN_XAU_BI_CHAN, TRANG_BAN_HOP, TRANG_VAN_BI_CHAN
 from .constants import (
@@ -235,7 +237,7 @@ def compute_luu_nien_pillar_now(timezone: str = "Asia/Ho_Chi_Minh",
         if reference_dt:
             year = int(reference_dt[:4])
         else:
-            year = datetime.now(ZoneInfo(timezone)).year
+            year = datetime.now(ZoneInfo(doi_gio.mui_hien_tai(timezone))).year
         return compute_luu_nien_pillar_by_year(year)
     stem, branch = parts
     # Determine solar year context
@@ -243,9 +245,9 @@ def compute_luu_nien_pillar_now(timezone: str = "Asia/Ho_Chi_Minh",
         try:
             year = int(reference_dt[:4])
         except (ValueError, IndexError):
-            year = datetime.now(ZoneInfo(timezone)).year
+            year = datetime.now(ZoneInfo(doi_gio.mui_hien_tai(timezone))).year
     else:
-        year = datetime.now(ZoneInfo(timezone)).year
+        year = datetime.now(ZoneInfo(doi_gio.mui_hien_tai(timezone))).year
     return {
         "year_solar": year,
         "stem": stem,
@@ -678,7 +680,7 @@ def analyze_luu_nien(
     # 1. Trụ của năm. Không nêu năm: lấy năm đang đi theo tiết khí (trước Lập Xuân vẫn là năm cũ).
     # Có nêu năm: lấy trụ của chính năm ấy (mốc giữa năm), để kết quả không đổi theo ngày chạy.
     if target_year is None:
-        target_year = datetime.now(ZoneInfo(timezone)).year
+        target_year = datetime.now(ZoneInfo(doi_gio.mui_hien_tai(timezone))).year
         luu_nien = compute_luu_nien_pillar_now(timezone=timezone)
     else:
         luu_nien = compute_luu_nien_pillar_now(timezone=timezone, reference_dt=f"{target_year}-06-15T12:00")

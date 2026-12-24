@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel
 
+from core import doi_gio
 from core.config import ALGORITHM_VERSION
 
 
@@ -87,13 +88,23 @@ class ChronosState(BaseModel):
 
 
 def parse_local_datetime(value: str | None, tz_name: str) -> datetime:
-    zone = ZoneInfo(tz_name)
     if value is None:
-        return datetime.now(zone).replace(microsecond=0)
+        return datetime.now(ZoneInfo(doi_gio.mui_hien_tai(tz_name))).replace(microsecond=0)
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    zone = ZoneInfo(doi_gio.mui_dung(parsed, tz_name))
     if parsed.tzinfo is None:
         return parsed.replace(tzinfo=zone)
     return parsed.astimezone(zone)
+
+
+def gio_lap_la(value: str | None, tz_name: str) -> datetime:
+    """Thời điểm dùng để tính can chi, ngày âm: giờ trên giấy đã lùi theo đồng hồ Việt Nam 1943–1975 (ADR-0040)."""
+    if value is None:
+        return parse_local_datetime(value, tz_name)
+    chuan = datetime.fromisoformat(doi_gio.gio_chuan(value, tz_name).replace("Z", "+00:00"))
+    if chuan.utcoffset() == timedelta(hours=7) and doi_gio.o_viet_nam(tz_name):
+        return chuan               # đã lùi (hay vốn ở múi giờ thứ 7): không đọc lại theo đồng hồ chạy sớm nữa
+    return parse_local_datetime(value, tz_name)
 
 
 def to_utc_string(value: datetime) -> str:
@@ -294,7 +305,9 @@ def calculate_chronos_state(
     timezone_name: str = "Asia/Ho_Chi_Minh",
     thoi_diem_giao_tiet: datetime | None = None,
 ) -> ChronosState:
-    local_dt = parse_local_datetime(datetime_local, timezone_name)
+    dong_ho = parse_local_datetime(datetime_local, timezone_name)   # giờ trên giấy, chỉ để trả lại cho người đọc
+    # Từ đây xuống mọi phép tính dùng giờ đã lùi (ADR-0040); người sinh ngoài 1943–1975 thì hai giờ là một.
+    local_dt = gio_lap_la(datetime_local, timezone_name) if datetime_local else dong_ho
     moc_tiet = thoi_diem_giao_tiet or local_dt
     # Can-chi (year/month/day/hour): năm, tháng theo đúng giờ giao tiết; ngày theo vòng 60 ngày
     # của sxtwl; giờ Tý từ 23 giờ tính sang ngày sau.
@@ -310,7 +323,7 @@ def calculate_chronos_state(
     return ChronosState(
         timestamp_utc=to_utc_string(local_dt),
         timezone=timezone_name,
-        local_datetime=local_dt.replace(microsecond=0).isoformat(),
+        local_datetime=dong_ho.replace(microsecond=0).isoformat(),
         ganzhi=GanZhi(
             year=sexagenary_name(year_idx),
             month=sexagenary_name(month_idx),

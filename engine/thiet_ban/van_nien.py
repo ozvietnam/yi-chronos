@@ -64,12 +64,12 @@ def dai_van_thu_so(birth_dt: str, gender: str = "nam",
                    timezone: str = "Asia/Ho_Chi_Minh") -> dict:
     """大运取数法: 基本数 + mỗi 大运 (干支) → 2 条文/vận (8 đại vận)."""
     from engine.bat_tu.dai_van import compute_dai_van, determine_direction, estimate_starting_age
-    from datetime import datetime
+    from core.chronos import gio_lap_la
     from engine.thiet_ban.lap_so import tra_dieu_van
     base, p = _basic_from_birth(birth_dt, timezone)
     direction = determine_direction(p["year"]["stem"], gender)
     try:
-        start_age = estimate_starting_age(datetime.fromisoformat(birth_dt), direction)
+        start_age = estimate_starting_age(gio_lap_la(birth_dt, timezone), direction)
     except Exception:
         start_age = 3 if direction > 0 else 7
     cycles = compute_dai_van(month_pillar_stem=p["month"]["stem"],

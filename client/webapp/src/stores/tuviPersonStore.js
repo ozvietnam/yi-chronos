@@ -27,6 +27,7 @@ export const tuviPersonName = computed(() => {
 });
 
 export const tuviPersonBirth = computed(() => tuviPerson.value?.birth_datetime_local || "");
+export const tuviPersonMui = computed(() => tuviPerson.value?.timezone || "Asia/Ho_Chi_Minh");
 export const tuviPersonGender = computed(() => tuviPerson.value?.gender || "nam");
 
 // ── Persons list cache ──────────────────────────────────────────────────────
@@ -90,6 +91,7 @@ export async function runAnalysis(personKey, kind, options = {}) {
     body.birth_datetime_local = options.birth_datetime_local;
     body.gender = options.gender;
     body.name = options.name;
+    body.timezone = options.timezone || tuviPersonMui.value;
   }
   const r = await fetch(`/api/tu-vi/analyze/${kind}`, {
     method: "POST",

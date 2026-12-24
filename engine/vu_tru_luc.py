@@ -25,6 +25,7 @@ from core.chronos import (
     BRANCHES,
     SOLAR_TERMS,
     calculate_chronos_state,
+    gio_lap_la,
     sexagenary_name,
     tiet_khi_quanh,
 )
@@ -160,7 +161,9 @@ def chup(
         raise ValueError("thoi_diem phải có múi giờ")
     luc = (thoi_diem or datetime.now(timezone.utc)).astimezone(zone)
     utc = luc.astimezone(timezone.utc)
-    state = calculate_chronos_state(luc.replace(tzinfo=None, microsecond=0).isoformat(), mui_gio)
+    dong_ho = luc.replace(tzinfo=None, microsecond=0).isoformat()
+    state = calculate_chronos_state(dong_ho, mui_gio)
+    lap = gio_lap_la(dong_ho, mui_gio)       # người sinh 1943–1975: giờ, ngày âm tính theo giờ đã lùi (ADR-0040)
 
     # --- Vòng năm: Trái đất quanh Mặt trời -------------------------------------------------
     eph, ts = _load_ephemeris()
@@ -183,18 +186,18 @@ def chup(
     tron_ke = [p for p, m in pha if m == _TRANG_TRON and p > utc]
     tron_truoc = [p for p, m in pha if m == _TRANG_TRON and p <= utc]
     # Sau 23 giờ lịch đã sang ngày âm hôm sau (giờ Tý mở đầu ngày mới).
-    ngay_hieu_luc = hom_nay + timedelta(days=1) if luc.hour >= 23 else hom_nay
+    ngay_hieu_luc = lap.date() + timedelta(days=1) if lap.hour >= 23 else lap.date()
     # Tờ lịch treo tường đổi ngày lúc nửa đêm. Trong một tiếng từ 23 giờ hai cách tính lệch nhau một ngày,
     # nên phải nói rõ cho người xem, kẻo họ thấy trang này ghi khác tờ lịch.
     qua_gio_ty = None
-    if luc.hour >= 23:
+    if lap.hour >= 23:
         import sxtwl
 
-        tren_lich = sxtwl.fromSolar(hom_nay.year, hom_nay.month, hom_nay.day)
+        tren_lich = sxtwl.fromSolar(lap.year, lap.month, lap.day)
         qua_gio_ty = {"ngay_am_tren_lich": tren_lich.getLunarDay(), "thang_am_tren_lich": tren_lich.getLunarMonth()}
 
     # --- Vòng ngày: Trái đất tự quay ------------------------------------------------------
-    so_gio = ((luc.hour + 1) // 2) % 12
+    so_gio = ((lap.hour + 1) // 2) % 12
     gio_dau = (so_gio * 2 - 1) % 24
 
     can_chi = {
@@ -266,7 +269,7 @@ def chup(
         },
         "muoi_hai_que": [{**dong, "hao": list(dong["hao"])} for dong in MUOI_HAI_QUE_THANG],
         "hai_bon_tiet": [{"ten": ten, "kinh_do": i * 15} for i, ten in enumerate(SOLAR_TERMS)],
-        "phai": vanh_cac_phai(luc, kd_mat_troi, thang_am),
+        "phai": vanh_cac_phai(lap, kd_mat_troi, thang_am),
         "nguon": {
             "thien_van": f"{EPHEMERIS_SOURCE}, tính bằng skyfield",
             "lich": "sxtwl (lịch thiên văn Thọ Tinh)",

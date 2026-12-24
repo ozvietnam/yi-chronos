@@ -194,7 +194,8 @@ def _tru_theo_mat_troi(luc: datetime) -> tuple[str, str]:
 
 
 def _tru_nam_thang(luc: datetime) -> tuple[str, str]:
-    g = calculate_chronos_state(luc.replace(tzinfo=None).isoformat(), "Asia/Ho_Chi_Minh").ganzhi
+    # Gửi kèm độ lệch múi giờ: 1943–1975 giờ đồng hồ trần thì chưa đủ để biết là lúc nào (ADR-0040)
+    g = calculate_chronos_state(luc.isoformat(), "Asia/Ho_Chi_Minh").ganzhi
     return g.year, g.month
 
 

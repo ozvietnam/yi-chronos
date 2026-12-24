@@ -149,6 +149,14 @@ def _get_quick_result(conn, job_id: str) -> Optional[dict]:
 
 # ─── request models ─────────────────────────────────────────────────────────
 
+def _mui_giu(cu: tuple | None, bdt: str | None, tz: str) -> str:
+    """App nhắn tin gửi lại hồ sơ mà chưa biết hỏi đồng hồ nơi sinh thì giữ câu khách đã trả lời ở trang (ADR-0040)."""
+    from core.doi_gio import MUI_CHUNG, mui_hien_tai
+    if cu and tz == MUI_CHUNG and mui_hien_tai(cu[2]) != cu[2] and (not bdt or (cu[1] or "")[:16] == bdt[:16]):
+        return cu[2]
+    return tz
+
+
 class BirthInfo(BaseModel):
     datetime_local: Optional[str] = None  # ISO 'YYYY-MM-DDTHH:MM:SS'
     gender: Optional[str] = None          # 'nam' | 'nữ'
@@ -260,7 +268,7 @@ def upsert_from_firebase(
             name = (req.display_name or "").strip() or None
             insert_name = name or (display_name or "").strip() or "Bạn"
             existing_p = conn.execute(
-                text("SELECT id FROM user_persons WHERE user_id=:id AND person_key=:pk"),
+                text("SELECT id, birth_datetime_local, timezone FROM user_persons WHERE user_id=:id AND person_key=:pk"),
                 {"id": user_id, "pk": person_key},
             ).fetchone()
             if existing_p:
@@ -271,7 +279,8 @@ def upsert_from_firebase(
                                    timezone=:tz, birth_place=COALESCE(:bp, birth_place),
                                    updated_at=:now
                              WHERE id=:pid"""),
-                    {"name": name, "g": b.gender, "bdt": b.datetime_local, "tz": b.timezone,
+                    {"name": name, "g": b.gender, "bdt": b.datetime_local,
+                     "tz": _mui_giu(existing_p, b.datetime_local, b.timezone),
                      "bp": b.birth_place, "now": now, "pid": existing_p[0]},
                 )
             else:
@@ -359,7 +368,7 @@ def upsert_person(
                 "user chưa sync — gọi /api/sync/upsert-from-firebase trước",
             )
         existing = conn.execute(
-            text("SELECT id FROM user_persons WHERE user_id=:id AND person_key=:pk"),
+            text("SELECT id, birth_datetime_local, timezone FROM user_persons WHERE user_id=:id AND person_key=:pk"),
             {"id": user_id, "pk": req.person_key},
         ).fetchone()
         created = existing is None
@@ -373,7 +382,8 @@ def upsert_person(
                                updated_at=:now
                          WHERE id=:pid"""),
                 {"name": req.name, "rel": req.relationship, "g": req.gender,
-                 "bdt": req.birth_datetime_local, "tz": req.timezone,
+                 "bdt": req.birth_datetime_local,
+                 "tz": _mui_giu(existing, req.birth_datetime_local, req.timezone),
                  "bp": req.birth_place, "now": now, "pid": existing[0]},
             )
         else:
@@ -1288,7 +1298,7 @@ async def hop_hon_bridge(
     out = await hop_hon(HopHonInput(
         birth1=person["birth_datetime_local"], gender1=person.get("gender") or "nam", ten1=req.ten_self,
         birth2=req.partner_birth.datetime_local, gender2=req.partner_birth.gender or "nam", ten2=req.ten_partner,
-        timezone=person.get("timezone") or req.partner_birth.timezone or "Asia/Ho_Chi_Minh"))
+        timezone1=person.get("timezone"), timezone2=req.partner_birth.timezone))
     if isinstance(out, dict) and not out.get("error"):
         out["display"] = build_hop_hon_display(out)
     return out
@@ -1338,7 +1348,7 @@ async def so_sanh_duyen_bridge(
         me={"birth": person["birth_datetime_local"],
             "gender": person.get("gender") or "nam", "ten": req.ten_self},
         others=[{"birth": o.birth.datetime_local,
-                 "gender": (o.birth.gender or o.gender or "nam"), "ten": o.ten}
+                 "gender": (o.birth.gender or o.gender or "nam"), "ten": o.ten, "timezone": o.birth.timezone}
                 for o in req.others if o.birth and o.birth.datetime_local],
         timezone=person.get("timezone") or "Asia/Ho_Chi_Minh")
     out = await _so_sanh_duyen_core(inp)

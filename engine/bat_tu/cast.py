@@ -72,29 +72,25 @@ def cast_bat_tu(
     `birth_longitude` (optional, °E): apply true-solar-time correction (#35) — the
     civil time is shifted to true solar time at that longitude before casting, so the
     Hour pillar reflects the real sun. None → civil-time behavior (backward-compatible).
-    `birth_mien` ('bac' | 'nam', lấy từ tỉnh sinh): 1943–1975 đồng hồ mỗi miền chạy khác nhau, phép chỉnh giờ
-    mặt trời thật cần biết miền mới lùi đúng (ADR-0033). Chỉ có tác dụng khi kèm `birth_longitude`.
+    `birth_mien` ('bac' | 'nam', lấy từ tỉnh sinh): 1954–1975 đồng hồ hai miền chạy khác nhau, biết miền thì mới lùi
+    đúng khi `timezone` chưa nói (ADR-0040).
     """
     if gender not in ("nam", "nữ"):
         raise ValueError("gender must be 'nam' or 'nữ'")
 
-    # Giờ sinh theo đồng hồ thường: mốc để so với giờ giao tiết (trụ tháng, trụ năm, khởi vận).
+    from core.chronos import gio_lap_la
+    from core.doi_gio import gio_chuan
+    from core.true_solar_time import adjust_datetime
+    chuan = gio_chuan(birth_datetime_local, timezone, birth_mien)          # lùi giờ đồng hồ 1943–1975 (ADR-0040)
+    # Giờ đồng hồ thường (đã lùi) là mốc để so với giờ giao tiết (trụ tháng, trụ năm, khởi vận).
     # Giờ mặt trời thật chỉ dùng cho trụ giờ và trụ ngày.
-    gio_dong_ho = None
     try:
-        from datetime import datetime as _dt
-        from zoneinfo import ZoneInfo as _ZI
-        gio_dong_ho = _dt.fromisoformat(birth_datetime_local)
-        if gio_dong_ho.tzinfo is None:
-            gio_dong_ho = gio_dong_ho.replace(tzinfo=_ZI(timezone))
-    except (ValueError, ImportError):
+        gio_dong_ho = gio_lap_la(chuan, timezone)
+    except ValueError:
         gio_dong_ho = None
+    lap_la = adjust_datetime(chuan, birth_longitude)
 
-    if birth_longitude is not None:
-        from core.true_solar_time import adjust_datetime
-        birth_datetime_local = adjust_datetime(birth_datetime_local, birth_longitude, birth_mien)
-
-    base = extract_tu_tru(birth_datetime_local, timezone, thoi_diem_giao_tiet=gio_dong_ho)
+    base = extract_tu_tru(lap_la, timezone, thoi_diem_giao_tiet=gio_dong_ho)
     day_master = base["day_master"]["stem"]
 
     pillars_annotated = _annotate_pillars_with_thap_than(base["pillars"], day_master)
@@ -129,7 +125,7 @@ def cast_bat_tu(
     khong_vong = khong_vong_cua_ngay(base["pillars"]["day"]["stem"], base["pillars"]["day"]["branch"])
     year_stem = base["pillars"]["year"]["stem"]
 
-    # Tuổi khởi vận đếm từ giờ sinh theo đồng hồ thường tới giờ giao tiết.
+    # Tuổi khởi vận đếm từ giờ sinh theo đồng hồ thường (đã lùi) tới giờ giao tiết.
     parsed_birth_dt = gio_dong_ho
 
     dai_van = build_dai_van_chart(

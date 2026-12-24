@@ -19,6 +19,8 @@ import {
   syncError,
 } from "../stores/userDataStore.js";
 import { isAuthenticated, currentUser } from "../stores/authStore.js";
+import { MUI_CHUNG, NUOC_SINH, muiDeLuu, nuocCua } from "../lib/dongHo.js";
+import GioDongHo from "./GioDongHo.vue";
 
 const RELATIONSHIPS = [
   { value: "self", label: "Bản thân", emoji: "👤" },
@@ -77,6 +79,7 @@ async function submitNew() {
   try {
     await addMyPerson({
       ...newDraft.value,
+      timezone: muiDeLuu(newDraft.value.birth_datetime_local, newDraft.value.timezone),
       birth_year: newDraft.value.birth_year || null,
       birth_datetime_local: newDraft.value.birth_datetime_local || null,
     });
@@ -109,6 +112,7 @@ async function saveEdit() {
                      "birth_datetime_local", "timezone", "birth_place", "notes"]) {
       if (editDraft.value[k] !== undefined) patch[k] = editDraft.value[k];
     }
+    patch.timezone = muiDeLuu(patch.birth_datetime_local, patch.timezone);
     await updateMyPerson(editingId.value, patch);
     status.value = { kind: "success", message: "✓ Đã cập nhật" };
     editingId.value = null;
@@ -230,8 +234,12 @@ onMounted(() => {
               <label class="upp-full">Sinh thần đầy đủ (giờ)
                 <input v-model="editDraft.birth_datetime_local" type="datetime-local" />
               </label>
-              <label>Múi giờ
-                <input v-model="editDraft.timezone" type="text" />
+              <GioDongHo v-if="nuocCua(editDraft.timezone) === MUI_CHUNG" class="upp-full" :sinh="editDraft.birth_datetime_local || ''" chi-nho />
+              <label>Sinh ở nước nào
+                <select :value="nuocCua(editDraft.timezone)" @change="(e) => (editDraft.timezone = e.target.value)">
+                  <option v-for="[m, t] in NUOC_SINH" :key="m" :value="m">{{ t }}</option>
+                  <option v-if="!NUOC_SINH.some(([m]) => m === nuocCua(editDraft.timezone))" :value="editDraft.timezone">{{ editDraft.timezone }}</option>
+                </select>
               </label>
               <label>Nơi sinh
                 <input v-model="editDraft.birth_place" type="text" />
@@ -274,6 +282,7 @@ onMounted(() => {
           <label class="upp-full">Sinh thần đầy đủ (cho engine — datetime-local)
             <input v-model="newDraft.birth_datetime_local" type="datetime-local" />
           </label>
+          <GioDongHo class="upp-full" :sinh="newDraft.birth_datetime_local" chi-nho />
           <label>Nơi sinh
             <input v-model="newDraft.birth_place" type="text" placeholder="vd: TP.HCM" />
           </label>

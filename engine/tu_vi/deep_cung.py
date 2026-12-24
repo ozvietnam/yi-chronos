@@ -150,7 +150,8 @@ def _cau_in_san(birth: str, gender: str, cung_vi: str) -> list[str]:
 def _generate(person: dict, cung_key: str) -> str:
     """Luận sâu một cung: mã tra câu sách và in, máy viết nói lại bằng lời thường (ADR-0028)."""
     from engine.tu_vi import bien_tap
-    birth, gender, cung_vi = person["birth_datetime_local"], person.get("gender") or "nam", CUNG_KEYS[cung_key]
+    from core.doi_gio import gio_chuan
+    birth, gender, cung_vi = gio_chuan(person["birth_datetime_local"], person.get("timezone")), person.get("gender") or "nam", CUNG_KEYS[cung_key]
     block, n_src = _grounded_block(birth, gender, cung_vi)
     if n_src == 0:
         return ""  # chưa đủ nguồn → deep_cung_reading hoàn xu

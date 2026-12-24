@@ -456,6 +456,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-24 🎓 DỰNG LẠI ĐƯỢC CON SỐ CHƯA PHẢI LÀ GIẢI THÍCH ĐƯỢC (ADR-0038)**: một phép "cân bằng" trong sách tính ra đúng từng con số cho bảng Tứ Hóa, nhưng bốc bảng ngẫu nhiên cũng cân ngang như vậy. Bài học: (1) lời giải thích nào cũng phải hỏi "bảng bịa có qua được không", và "tráo thứ cần giải thích thì con số có đổi không"; (2) điều kiện nhắc tới thứ không có trong bảng vị trí (Hóa Lộc) thì im lặng mãi: phải có test bắt nó hiện; (3) dòng không lá nào có thì tách riêng kèm lý do; (4) sách còn bản quyền thì bảng chỉ giữ ý rút gọn và số trang, vì kho mã để công khai.
 
+- **2026-12-24 🎓 GIỮ CÁI KHÁCH ĐƯA, CHỈ ĐỔI LÚC TÍNH, QUA MỘT CỬA (ADR-0040)**: lùi giờ đồng hồ cho mọi lá số 1943–1975. Bài học: (1) ngày sinh đi qua gần bảy mươi cổng, nên phải có test tự kê hết các cổng rồi thử từng cổng, đừng tin danh sách nhớ trong đầu; (2) con số đã đổi phải mang dấu "đã đổi", không thì đổi hai lần; (3) thiếu dữ kiện thì hỏi khách và nói rõ đang tạm tính theo gì, đừng đoán; (4) sổ múi giờ của máy tính chỉ biết Sài Gòn, dùng nó cho cả nước là lùi oan người miền Bắc; (5) so bản mới với bản đang chạy cho người KHÔNG thuộc diện sửa: phải y nguyên, chỗ nào khác phải giải thích được.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới

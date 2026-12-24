@@ -141,12 +141,12 @@ def _khe_ung_vien(ngay: date, mien: str | None, biet: dict) -> tuple[list[dateti
     return sorted(ra), thong_tin
 
 
-def _ung_vien(khe: datetime, gioi: str, ca_gio_ty: bool = False) -> dict:
+def _ung_vien(khe: datetime, gioi: str, ca_gio_ty: bool = False, mien: str | None = None) -> dict:
     """Lập lá số cho một khe giờ và rút ra những nét mà sách dùng để phối kiểm.
     `ca_gio_ty`: khe này gộp cả nửa giờ Tý trước nửa đêm (hai nửa cùng một lá số)."""
     from engine.tu_vi.from_birth import cast_la_so_from_birth
 
-    la = cast_la_so_from_birth(birth_datetime_local=khe.isoformat(timespec="minutes"), gender=gioi)
+    la = cast_la_so_from_birth(birth_datetime_local=khe.isoformat(timespec="minutes") + "+07:00", gender=gioi)   # khe đã lùi rồi: đừng lùi nữa
     gio = CHI.index(la["hour_branch"])
     m = la["menh_index"]
     cung = {p["branch_index"]: p["name"] for p in la["palaces"]}
@@ -164,8 +164,11 @@ def _ung_vien(khe: datetime, gioi: str, ca_gio_ty: bool = False) -> dict:
         ten = ten if ca_gio_ty else "Tý đầu ngày"
     else:
         khoang = f"{dau - 1} đến {dau + 1} giờ"
+    giay, mui = doi_gio.tren_giay(khe, mien)
     return {
         "ma": khe.isoformat(timespec="minutes"),
+        "giay": giay,                  # giờ đồng hồ năm ấy, thứ được điền vào hồ sơ; máy chủ tự lùi lại khi lập lá (ADR-0040)
+        "timezone": mui,
         "gio": la["hour_branch"],
         "ten": ten,
         "khoang": khoang,
@@ -465,7 +468,7 @@ def tim(*, ngay: str, gioi: str, mien: str | None = None, biet: dict | None = No
             giu, thoi = (k, k + mot_gio) if k.date() == d else (k + mot_gio, k)
             gop.add(giu)
             bo.add(thoi)
-    ung_vien = [_ung_vien(k, gioi, ca_gio_ty=k in gop) for k in khe if k not in bo]
+    ung_vien = [_ung_vien(k, gioi, ca_gio_ty=k in gop, mien=mien) for k in khe if k not in bo]
     cau_hoi = _cau_hoi(ung_vien, gioi) if len(ung_vien) > 1 else []
     ket_qua = _cham(ung_vien, gioi, cau_hoi, tra_loi or {}) if (tra_loi is not None or len(ung_vien) == 1) else None
     return {

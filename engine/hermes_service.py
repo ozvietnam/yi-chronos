@@ -215,6 +215,10 @@ def build_user_context(uid: int, person: Optional[dict] = None, query_hint: str 
     if person and person.get("birth_datetime_local"):
         parts.append(f"- Giờ sinh: {person['birth_datetime_local']} · giới tính: "
                      f"{person.get('gender', '?')}")
+        from core.doi_gio import gio_chuan
+        chuan = gio_chuan(person["birth_datetime_local"], person.get("timezone"))
+        if chuan[:16] != person["birth_datetime_local"][:16]:     # ADR-0040: không nói thì máy viết lại tự tính theo giờ trên giấy
+            parts.append(f"- Đồng hồ nơi sinh lúc ấy chạy sớm; mọi lá số đã lập theo giờ lùi lại: {chuan[:16].replace('T', ' ')}")
     try:
         from engine.yi_hermes import memory
         mem = memory.build_memory_context(str(uid), query_hint=query_hint)

@@ -93,15 +93,10 @@ def _compute_menh_hop_cach(birth_dt_str, tu_tru, tien_thien, nd_tien, pools, yea
 
 def _so_tiet_khi(birth_datetime_local: str, timezone: str) -> int:
     """Số thứ tự tiết khí đang chạy lúc sinh (0 = Đông chí … 12 = Hạ chí), tính theo giờ giao tiết thật."""
-    from datetime import datetime
-    from zoneinfo import ZoneInfo
-
+    from core.chronos import gio_lap_la
     from core.tiet_khi import tiet_khi_hien_tai
 
-    dt = datetime.fromisoformat(birth_datetime_local)
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=ZoneInfo(timezone))
-    return tiet_khi_hien_tai(dt)[0]
+    return tiet_khi_hien_tai(gio_lap_la(birth_datetime_local, timezone))[0]
 
 
 def _compute_hoa_cong_nguyen_khi(so_tiet_khi, tu_tru, tien_thien, hau_thien, ho_tien, ho_hau) -> dict | None:
@@ -160,6 +155,8 @@ def cast_ha_lac(
 
     # Step 1: Tứ trụ via existing Bát Tự engine.
     tu_tru = extract_tu_tru(birth_datetime_local, timezone)
+    from core.doi_gio import gio_chuan
+    lap_la = gio_chuan(birth_datetime_local, timezone)      # tháng sinh cũng tính theo giờ đã lùi (ADR-0040)
 
     # Step 2: number pools.
     pools = compute_number_pools(tu_tru["pillars"])
@@ -245,7 +242,7 @@ def cast_ha_lac(
             so_tiet_khi, tu_tru, tien_thien, hau_thien, ho_tien, ho_hau
         ),
         "menh_hop_cach": _compute_menh_hop_cach(
-            birth_datetime_local, tu_tru, tien_thien, nd_tien, pools, year_stem, so_tiet_khi
+            lap_la, tu_tru, tien_thien, nd_tien, pools, year_stem, so_tiet_khi
         ),
         "thoi_que": describe_thoi_cau_truc(tien_thien.name_vi, hau_thien.name_vi),
         "nien_menh_vs_que_TT": _safe_call(
