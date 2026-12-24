@@ -35,3 +35,22 @@ của trang là «Tân Biên». Ba sách xếp khác nhau: riêng Toàn Thư có
 - Hai dòng Trung Châu đòi "Tử Vi ở chỗ tối": bảng của chính sách ấy cũng không có chỗ nào Tử Vi hãm, nên vẫn nằm ở `khong_the_co`.
 - Văn Xương, Văn Khúc chưa có bảng sáng tối của Trung Châu.
 - Trang tệp 445 Vương Đình Chi nói Thiên Lương ở Thìn, Tuất là miếu, bảng ghi vượng. Cùng nhóm sáng nên không ảnh hưởng.
+
+## Bổ sung 24/12: câu của kho cũ, xét riêng phần mở đầu
+
+Đọc trọn một lá trên trang thật thì thấy câu của kho cũ còn hiện trái với lá. Bộ lọc `khop_la` đọc gộp câu hỏi, lời sách và lời diễn, lại cố ý nghiêng về giữ,
+nên bỏ sót chỗ sách đặt điều kiện: mấy chữ mở đầu câu. Nay `doc_mo_dau` đọc riêng lời sách và `trai_mo_dau` bỏ câu khi:
+
+1. Mở đầu nói sao sáng (tối) mà trên lá thì ngược lại, theo bảng của chính sách ấy. Sách chưa có bảng (Trần Đoàn bản Vũ Tài Lục…) thì chỉ bỏ khi cả ba bảng cùng nói
+   ngược. Câu nói đủ hai vế sáng và tối thì giữ.
+2. Mở đầu nói một cặp sao chính cùng cung ("Tử Vi, Thiên Tướng thủ cung…", "“Liêm Trinh, Thiên Tướng” hội…") mà trên lá hai sao không cùng cung. Thái Dương và Thái Âm hay được
+   gọi chung khi chỉ chiếu nhau nên không xét.
+3. Mở đầu nói sao đứng ở một cung mà trên lá sao ấy không ở đó. Câu kể tiếp từng cung ("Vào Huynh Đệ: … Ở Tài Bạch: …") thì giữ ở cung được kể. "Thiên Không thủ Mệnh" thì giữ
+   cả khi Địa Không ở Mệnh, vì nhiều sách cũ gọi Địa Không là Thiên Không.
+
+**Đo, 400 lá:** 341 lá có ít nhất một câu bị bỏ, tổng 1.154 lượt trên 84.362 (1,4%), 64 câu khác nhau, 224 lượt câu khác lên thế chỗ. Đọc tay danh sách câu bị bỏ. Lượt đầu bỏ oan một câu kể từng
+cung ở phần lớn số lá, thấy khi đọc tay chứ bài kiểm không báo. Có câu bệnh nặng từng hiện nhầm người: "“Thiên Đồng, Thiên Lương” chủ về đau thắt ngực" ở lá không có cặp ấy cùng cung.
+
+**Sai số đã sửa:** lần đo đầu ghi "86 trên 300 lá" là sai, vì cổng có giới hạn 120 lượt một giờ nên chỉ chừng 120 lá được đo thật. Bài đo phải đòi mọi lượt gọi trả về thành công.
+
+**Để ngỏ:** cung mượn sao thì xét sáng tối ở cung đang đọc, không ở cung sao thật đứng (cách làm có từ trước). Chưa tìm chỗ sách nói rõ.

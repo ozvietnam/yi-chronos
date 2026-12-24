@@ -172,6 +172,7 @@ def _kho_gia(monkeypatch):
     muc = [{"atom_id": i, "school": "tu-vi-ham-so", "is_weak": 0} for i in CAU]
     monkeypatch.setattr(cm, "build_mapping", lambda: ({("thien_tuong", "menh"): muc}, 0))
     monkeypatch.setattr(cs, "_lay_chu", lambda conn, ids: {i: CAU[i] for i in ids})
+    monkeypatch.setattr(cs, "_nap_mo_dau", lambda conn, ids: None)
     monkeypatch.setattr(cs, "_fetch_atom_details",
                         lambda conn, ids: [{"atom_id": i, "source_quote": CAU[i]} for i in ids])
     monkeypatch.setattr(cs, "DB_PATH", ":memory:")
@@ -316,3 +317,62 @@ def test_cau_mo_dau_bang_neu_sao_hoa_thi_sao_phai_mang_dung_hoa(cau, ky, mong):
 def test_vo_hai_va_vo_sau_khong_thanh_hai_chu_giong_nhau():
     from engine.tinh_hoa.loi_de import de_doc
     assert "vợ hai, vợ sau" in de_doc("nữ mệnh chủ về làm nhị phòng hay kế thất.")
+
+
+# ─── Phần mở đầu của lời sách là chỗ sách đặt điều kiện ──────────────────────
+CUNG = {"menh": "ti", "huynh_de": "thin", "phu_the": "mao", "tu_tuc": "dan", "tai_bach": "suu", "tat_ach": "ty", "thien_di": "hoi",
+        "no_boc": "tuat", "quan_loc": "dau", "dien_trach": "than", "phuc_duc": "mui", "phu_mau": "ngo"}
+LA_CUNG = la_tu_input({**INP, "fn_to_chi": CUNG, "sao_nho": {"thien_khong": 10}})
+
+
+@pytest.mark.parametrize("cau, cung_doc, sach, trai", [
+    # sáng tối: Thiên Lương ở Ngọ, cả ba bảng đều xếp sáng
+    ("Thiên Lương lạc hãm, chủ về bị “hình khắc”.", "phu_mau", "trung_chau", True),
+    ("**Thiên Lương** lạc hãm, chủ về bị “hình khắc”.", "phu_mau", "", True),
+    ("Nếu Thiên Lương nhập miếu, chủ về được hưởng phúc ấm của cha mẹ.", "phu_mau", "trung_chau", False),
+    ("Thiên Lương ở cung Phụ Mẫu, lạc hãm, chủ về xa cách.", "phu_mau", "trung_chau", True),
+    ("Thiên Lương lạc hãm thì xa cách; nhập miếu thì được che chở.", "phu_mau", "trung_chau", False),   # nói đủ hai vế
+    # cặp sao cùng cung: Tử Vi ở Mão cùng Tham Lang, Thiên Tướng ở Tỵ
+    ("Tử Vi, Thiên Tướng thủ cung Sự Nghiệp, thường nên ở vị trí phó.", "quan_loc", "trung_chau", True),
+    ("Tử Vi, Tham Lang” ở hai cung Mão hoặc Dậu, thích hợp nghề có tính tiêu dùng.", "quan_loc", "trung_chau", False),
+    ("“Liêm Trinh, Thiên Tướng” hội sao lộc, thích hợp công việc quản lý tài chính.", "quan_loc", "trung_chau", True),
+    ("Liêm Trinh, Thất Sát” gặp sao dữ thì vất vả.", "phuc_duc", "trung_chau", False),
+    ("Thiên Đồng và Cự Môn ở hai cung Sửu hoặc Mùi, Vũ Khúc và Phá Quân ở cung Hợi, đều rơi vào hãm địa.", "thien_di", "trung_chau", False),
+    ("Thái Dương, Thái Âm thủ cung Điền Trạch thì gia đạo hưng thịnh.", "dien_trach", "trung_chau", False),   # Nhật Nguyệt hay gọi chung khi chiếu
+    # sao đứng ở cung câu gọi tên
+    ("Thiên Phủ ở cung Sự Nghiệp, nên xem kèm Thiên Tướng ở cung Tài Bạch.", "tai_bach", "trung_chau", True),
+    ("Thiên Phủ ở cung Tài Bạch, là dấu hiệu biết giữ tiền.", "tai_bach", "trung_chau", False),
+    ("Tham Lang thủ cung Mệnh hoặc cung Phu Thê thì thích giao du.", "phu_the", "trung_chau", False),
+    ("Sao Thiên Không thủ Mệnh là số xuất gia, được Văn Xương, Thiên Tướng đáng mừng.", "menh", "", True),
+    # câu liệt kê từng cung thì giữ ở cung có kể
+    ("Nếu Phá Quân đóng ở Mệnh nơi hãm địa: Vào Huynh Đệ: cốt nhục bất hòa. Vào Thiên Di: bôn tẩu.", "thien_di", "", False),
+    ("Nếu Phá Quân đóng ở Mệnh nơi hãm địa: Vào Huynh Đệ: cốt nhục bất hòa.", "thien_di", "", True),
+    # không có điều kiện ở mở đầu
+    ("Thiên Tướng thuộc hành Thủy, hóa khí là Ấn.", "menh", "trung_chau", False),
+])
+def test_mo_dau_cau_sach_phai_hop_la(cau, cung_doc, sach, trai):
+    from engine.tu_vi.khop_la import doc_mo_dau, trai_mo_dau
+    ly_do = trai_mo_dau(doc_mo_dau(cau), LA_CUNG, cung_doc, sach)
+    assert bool(ly_do) == trai, (cau, doc_mo_dau(cau), ly_do)
+
+
+def test_dia_khong_o_menh_thi_giu_cau_thien_khong_thu_menh():
+    """Nhiều sách cũ gọi Địa Không là Thiên Không: còn ngờ thì giữ."""
+    from engine.tu_vi.khop_la import doc_mo_dau, trai_mo_dau
+    la = {**LA_CUNG, "vi_tri": {**LA_CUNG["vi_tri"], "dia_khong": LA_CUNG["cung"]["menh"]}}
+    assert trai_mo_dau(doc_mo_dau("Sao Thiên Không thủ Mệnh là số xuất gia."), la, "menh") == ""
+
+
+def test_khong_biet_cung_thi_khong_bo_cau():
+    from engine.tu_vi.khop_la import doc_mo_dau, trai_mo_dau
+    assert trai_mo_dau(doc_mo_dau("Thiên Phủ ở cung Sự Nghiệp thì vững."), LA, "tai_bach") == ""
+
+
+def test_buoc_doi_chieu_dung_phan_mo_dau_cua_loi_sach(monkeypatch):
+    """`_doi_chieu_la` là cửa chung của trang và bài máy viết: câu trái mở đầu phải bị bỏ ở đó, kèm lý do."""
+    from engine.tu_vi import cross_school, khop_la
+    cau = "Thiên Lương lạc hãm, chủ về bị hình khắc."
+    monkeypatch.setitem(khop_la._NHO, -991, doc_cau(cau))
+    monkeypatch.setitem(khop_la._NHO_MO_DAU, -991, (khop_la.doc_mo_dau(cau), "trung_chau"))
+    kq, ly_do = cross_school._doi_chieu_la([-991], LA_CUNG, sao_chinh="thien_luong", cung_doc="phu_mau")[-991]
+    assert kq == KHONG_KHOP and "tối" in ly_do

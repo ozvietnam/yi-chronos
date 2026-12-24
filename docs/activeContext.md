@@ -12,6 +12,10 @@
 - **Thêm cổng hay màn hình có ngày sinh:** xem mục Hệ quả của ADR-0040; quên lùi thì `tests/test_lui_gio_moi_cong.py` đỏ.
 - **Việc để lại:** ứng dụng chat gửi nơi sinh theo hợp đồng mục 6 (CEO xác nhận 23/12 là chưa gọi cổng tìm giờ).
 
+## Phiên 2026-12-24 (chiều): câu của kho cũ hiện trái với lá — ADR-0041, bổ sung
+- **Nhánh `fix/tu-vi-cau-cu-trai-la`**, chưa gộp: `khop_la.doc_mo_dau` + `trai_mo_dau`, dùng ở `cross_school._doi_chieu_la` (cửa chung của trang và bài máy viết).
+- **Lên máy chủ:** chỉ đổi mã; kho và `data/tu_vi/` không đổi.
+
 ## Phiên 2026-12-24 (trưa): sáng, tối xét theo bảng của từng sách — ADR-0041
 - **PR #131**, đã gộp và lên máy chủ 24/12 (`09984284`): thêm bảng sáng tối Trung Châu; câu của sách nào xét theo bảng sách ấy (930 trên 1.000 lá đổi
   ít nhất một câu); 22 câu "người sinh năm X" của Toàn Thư quyển 1 có lời "vì sao". Bảng hiện trên lá vẫn là Tân Biên.

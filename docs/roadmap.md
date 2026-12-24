@@ -72,7 +72,7 @@
         PR #94, đã gộp và lên máy chủ 23/12 (`main` = `51b1f847`); thử trên máy chủ: bài mở đầu 46 giây, bài chủ đề 27 giây
   - [ ] **Chờ CEO:** nhập lại khóa Gemini / DeepSeek ở ⚙️ Cài đặt (khóa cũ hết hiệu lực) để bài viết tốt hơn
   - [x] Câu của sách nào thì "sáng", "tối" xét theo bảng của sách ấy; thêm bảng Trung Châu ([ADR-0041](decisions/0041-sang-toi-theo-bang-cua-tung-sach.md)): PR #131, đã gộp và lên máy chủ 24/12 (`09984284`)
-  - [ ] Câu của kho cũ còn hiện trái với lá (đo thô 300 lá: 86 lá có ít nhất một câu, gom lại chừng 33 câu khác nhau, có câu bị thước đo bắt oan): "lạc hãm" mà sao ấy sáng; "Tử Vi, Thiên Tướng ở cung Quan Lộc" mà hai sao không cùng cung; sao không đứng ở cung câu gọi tên; "Thiên Không thủ Mệnh" mà sao ấy ở cung khác (thước đo chưa bắt loại này). Chỗ sửa: `engine/tu_vi/khop_la.py`
+  - [ ] Câu của kho cũ hiện trái với lá: xét riêng phần mở đầu của lời sách (ADR-0041, bổ sung). Thử 400 lá: 341 lá có ít nhất một câu như vậy, trung bình 2,9 câu mỗi lá, 64 câu khác nhau. Xong ở nhánh `fix/tu-vi-cau-cu-trai-la`, chưa gộp
   - [x] Sổ nối thư viện với kho ý (báo cáo mục 11): 12 bộ trong kho, 8 bộ tới được bài luận
   - [x] Ba bộ đã tách ý mà chưa tới bài luận: đã soát, **không nối bản hiện có**. Toàn Thư bản Hán chỉ thêm 111 câu dùng được
         và chưa có nghĩa Việt; Tường Tế là bản dịch máy hỏng; Nguyệt Đồ: CEO cho nối 23/12 (ADR-0019)

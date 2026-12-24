@@ -460,6 +460,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-24 🎓 CHỮ GIỐNG NHAU, MỖI SÁCH ĐO MỘT THƯỚC (ADR-0041)**: câu Toàn Thư và Trung Châu nói "ở chỗ sáng" bị xét bằng bảng sáng tối của Tân Biên, nên 93% số lá có câu hiện nhầm hoặc thiếu mà không ai thấy, vì câu nào đọc cũng xuôi. Bài học: (1) điều kiện viết bằng chữ của sách nào thì đo bằng thước của sách ấy; (2) bảng bị cắt mất tên hàng vẫn chép chắc được nếu sách có lá mẫu để kiểm từng ô; (3) hình có ô trống thì đọc lời tả của cùng quyển trước khi mượn sách khác; (4) việc ghi "chưa làm" trong sổ thì mở mã xem trước, có khi đã làm rồi.
 
+- **2026-12-24 🎓 ĐIỀU KIỆN CỦA CÂU NẰM Ở MẤY CHỮ MỞ ĐẦU (ADR-0041, bổ sung)**: đọc trọn một lá mới thấy câu "Thiên Lương lạc hãm…" hiện ở chỗ sao ấy sáng; 85% số lá có ít nhất một câu cũ trái với lá. Bài học: (1) xét riêng phần mở đầu của LỜI SÁCH, đừng trộn với câu hỏi và lời diễn; (2) đọc tay hết câu bị bỏ: luật mới bỏ oan một câu kể từng cung ở phần lớn số lá mà bài kiểm vẫn xanh; (3) bài đo gọi cổng thật thì phải đòi mọi lượt thành công: em báo "86 trên 300 lá" trong khi giới hạn lượt gọi chỉ cho đo chừng 120 lá.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới
