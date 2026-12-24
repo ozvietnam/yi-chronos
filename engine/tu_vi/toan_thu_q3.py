@@ -23,6 +23,7 @@ from engine.tu_vi.viet_names import vi_chi, vi_star
 TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "toan_thu_q3.json"
 THAY_CAU_CHUNG = {"huynh_de", "tu_tuc", "phu_mau"}
 _SO_NGUOI = re.compile(r"(?:có |chỉ |cũng )?(?:một|hai|ba|bốn|năm|sáu)(?: |,)")
+TEN_HOA = {"loc": "Lộc", "quyen": "Quyền", "khoa": "Khoa", "ky": "Kỵ"}
 _DU = {"kinh_duong", "da_la", "hoa_tinh", "linh_tinh", "dia_khong", "dia_kiep"}
 
 # Câu nào nói cùng ý với các sách khác: xếp tay vào các ý của `dong_dang.Y`. Câu không có ở đây thì không tính.
@@ -246,10 +247,12 @@ def _mo_dau(d: dict, o: set[str], vung: set[str]) -> str:
         elif muc in ("mot", "hoi", "hoimot", "it2"):
             co = [s for s in ds if s in (o if muc == "mot" else vung)]
             ra.append(("gặp " if set(co) & _DU else "có ") + _ke(co))
-        elif muc == "khong":
+        elif muc == "khong" and not set(ds) <= _CHINH:       # thiếu một sao chính chỉ để tách hai thế, không phải điều đáng nói
             ra.append("không bị Tuần, Triệt" if set(ds) <= {"tuan", "triet"} else "không có sao dữ đi cùng" if set(ds) & _DU else "không có sao tốt đi cùng")
         elif muc in ("don", "vcd"):
             ra.append("đứng một mình")
+        elif muc == "hoa":
+            ra.append("mang Hóa " + ", ".join(TEN_HOA[x.split("@")[1]] for x in ds))
         elif muc == "gioi":
             ra.append("với phụ nữ" if "F" in ds else "với đàn ông")
     return ", ".join(ra)
@@ -260,7 +263,7 @@ def y_cung(la: La, cung: str, muon: bool = False) -> list[tuple[str, dict]]:
     return doc_bang(la, cung, muon, _bang(), CORPUS, "quyển 3, trang in {}", thay=cung in THAY_CAU_CHUNG) if cung in DONG else []
 
 
-def doc_bang(la: La, cung: str, muon: bool, bang: dict, corpus: str, cho_trong: str, thay: bool = False, chu_goc: str = "Chữ Hán") -> list[tuple[str, dict]]:
+def doc_bang(la: La, cung: str, muon: bool, bang: dict, corpus: str, cho_trong: str, thay: bool = False, chu_goc: str = "Chữ Hán", rut_gon: bool = False) -> list[tuple[str, dict]]:
     """Dùng chung cho các sách soạn theo lối "cung, sao, điều kiện, lời" (Toàn Thư quyển 3, Tân Biên)."""
     i = la.cung.get(cung)
     if i is None:
@@ -292,8 +295,8 @@ def doc_bang(la: La, cung: str, muon: bool, bang: dict, corpus: str, cho_trong: 
                         chu.append(d["han"] + (f" ({d['ghi']})" if d.get("ghi") else ""))
                     dong += [(y, loi[-1]) for y in d["dong"]]
                 ra.append((sao, {"atom_id": -ds[0]["ma"], "book_corpus_id": corpus, "page_start": ds[0]["trang"], "cho_trong": cho_trong.format(ds[0]["trang"]),
-                                 "source_quote": " ".join(loi), "nguyen_van": " ".join(loi) + (f" ({chu_goc}: {'; '.join(dict.fromkeys(chu))})" if chu else ""), "viet_thuan": "", "la_loi_sach": True,
-                                 "vi_rieng": nang, "y_dong": dong, "khop_la": "rieng" if any(d["dk"] for d in ds) else "chung"}))
+                                 "source_quote": " ".join(loi), "nguyen_van": " ".join(loi) + (f" ({chu_goc}: {'; '.join(dict.fromkeys(chu))})" if chu else ""), "viet_thuan": "", "la_loi_sach": not rut_gon,
+                                 "vi_rieng": nang, "y_dong": dong, "khop_la": "rieng" if any(d["dk"] for d in ds) else "chung", **({"ghim": "rut_gon"} if rut_gon else {})}))
         return ra
     finally:
         la.cho[i] = goc

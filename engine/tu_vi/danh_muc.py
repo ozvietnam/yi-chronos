@@ -33,7 +33,7 @@ def _dem_kho(con: sqlite3.Connection) -> dict[str, dict]:
 
 def _vao_bai(con: sqlite3.Connection) -> dict[str, int]:
     """{bộ ý: số câu sách khác nhau có cửa vào bài luận}."""
-    from engine.tu_vi import hoa_dieu, loi_han, nguyet_do, tan_bien, toan_thu_q1, toan_thu_q2, toan_thu_q3, toan_thu_q3_sau
+    from engine.tu_vi import hoa_dieu, loi_han, nguyet_do, tan_bien, toan_thu_q1, toan_thu_q2, toan_thu_q3, toan_thu_q3_sau, trung_chau_q1
     from engine.tu_vi.cung_sao_mapping import build_mapping
     ma: dict[int, str] = {a["atom_id"]: a["school"] for ds in build_mapping()[0].values() for a in ds}
     cau: dict[str, set] = {}
@@ -44,7 +44,7 @@ def _vao_bai(con: sqlite3.Connection) -> dict[str, int]:
             cau.setdefault(ma[i], set()).add(chu or i)
     ra = {k: len(v) for k, v in cau.items()}
     for bo, tep in (("nguyet-do-so-menh-tiktok", nguyet_do.TEP), (toan_thu_q2.CORPUS, toan_thu_q1.TEP), (toan_thu_q2.CORPUS, toan_thu_q2.TEP), (toan_thu_q2.CORPUS, toan_thu_q3.TEP), (tan_bien.CORPUS, tan_bien.TEP),
-                    (loi_han.CORPUS, loi_han.TEP), (hoa_dieu.CORPUS, hoa_dieu.TEP)):
+                    (loi_han.CORPUS, loi_han.TEP), (hoa_dieu.CORPUS, hoa_dieu.TEP), (trung_chau_q1.CORPUS, trung_chau_q1.TEP)):
         ra[bo] = ra.get(bo, 0) + len(json.loads(tep.read_text(encoding="utf-8"))["y"])
     sau = json.loads(toan_thu_q3_sau.TEP.read_text(encoding="utf-8"))
     ra[toan_thu_q2.CORPUS] += len(sau["the"]) + len(sau["nam"])
