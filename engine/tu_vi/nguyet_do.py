@@ -8,7 +8,7 @@ Lá có đúng thế sao thì mới hiện đoạn ấy. Không dùng AI. Dựng
 hoi / hoimot / khonghoi = như trên nhưng tính cả ba cung chiếu · it2 = ít nhất hai trong vùng chiếu ·
 sang / sangmot / toi / toimot = sao chính trong cung đang sáng / tối (* = bất kỳ) · hoisang = sao sáng ở vùng chiếu ·
 chi, gioi, tai (sao@chi) · than = cung Thân đóng ở đây · vcd / cochinh / don / hai = không / có / một / từ hai sao chính ·
-menh.<mục> = xét ở cung Mệnh · luon = lúc nào cũng đúng. Tuần, Triệt tính như sao.
+menh.<mục> = xét ở cung Mệnh · than.<mục> = xét ở cung có Thân đóng · luon = lúc nào cũng đúng. Tuần, Triệt tính như sao.
 Ba mục thêm cho bảng Toàn Thư (`toan_thu_q2.py`): can, chinam = can, chi năm sinh · ky:tot / ky:xau = sao hóa Kỵ trong cung
 đang đứng chỗ sách tính là phúc / chỗ khác.
 Một mục thêm cho bảng Trung Châu (`trung_chau_q1.py`): hoa (sao@loc|quyen|khoa|ky) = chính sao ấy đổi tính theo năm sinh.
@@ -34,7 +34,7 @@ def doc_dieu_kien(chu: str) -> list[tuple[str, str, list[str]]]:
     for x in chu.split():
         ten, _, gt = x.partition(":")
         noi, _, muc = ten.rpartition(".")
-        if muc not in MUC or noi not in ("", "menh"):
+        if muc not in MUC or noi not in ("", "menh", "than"):
             raise ValueError(f"điều kiện lạ: {x}")
         ra.append((noi, muc, [g for g in gt.split(",") if g]))
     return ra
@@ -90,7 +90,7 @@ class La:
         """Tập sao làm nên điều kiện, hoặc None nếu lá không có thế ấy."""
         can: set[str] = set()
         for noi, muc, ds in dk:
-            g = self.cung.get("menh") if noi else i
+            g = self.than if noi == "than" else self.cung.get("menh") if noi else i
             if g is None:
                 return None
             o = self.cho[g]

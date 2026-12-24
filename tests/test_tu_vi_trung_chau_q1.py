@@ -66,7 +66,9 @@ def test_moi_dong_deu_co_la_mang_the_ay():
 
     def duoc(v: dict, sao: str, dk: list) -> bool:
         i = v[sao]
-        for _, muc, ds in dk:
+        for noi, muc, ds in dk:
+            if noi:
+                continue
             xa = {"co": {0}, "mot": {0}, "hoi": {0, 4, 6, 8}, "hoimot": {0, 4, 6, 8}}.get(muc)
             if xa:
                 cap = [s for s in ds if s in _CHINH]
@@ -106,3 +108,50 @@ def test_vao_phan_muoi_hai_cung_va_nhan_noi_ro_quyen():
     ra = _them_sach_bang({}, _la("1990-08-17T09:10", "nữ"))
     assert any(y.get("phai") == "trung_chau" and y["atom_id"] <= -70001 for ds in ra.values() for _, y in ds)
     assert cho_trong("tam-hop-phai-quyen-1", 180) == "quyển 1, trang 180" and cho_trong("trung-chau-tu-vi-dau-so-2", 512) == "quyển 2, trang 512"
+
+
+RIENG = [d for d in BANG if d["ma"] > 71125]
+
+
+def test_cau_nhay_cam_duoc_giu_va_de_rieng():
+    """CEO 24/12: "Đưa vào". Câu về cái chết, tự hại, chuyện chăn gối phải có mặt, và dòng nào cũng phải mang nhãn để màn hình đặt riêng kèm lời dẫn."""
+    assert {d["nang"] for d in RIENG if "nang" in d} == {"benh_nang", "chuyen_rieng", "tu_hai", "loi_che"} and len(RIENG) >= 57
+    nhay = re.compile(r"chăn gối|tình dục|ham muốn|sinh lý|chán sống|tự hại|mất sớm|mất trước|tính mạng|mất ở nơi xa")
+    assert all(d.get("nang") for d in BANG if nhay.search(d["viet"]) and d["viet"] != "thích hưởng thụ; có Hỏa Tinh, Linh Tinh thì nhiều ham muốn vật chất")
+    assert not any(d.get("dong") for d in RIENG)            # không kéo vào phần "các sách gặp nhau" đứng đầu trang
+
+
+def test_cau_tu_hai_khong_ta_cach_lam():
+    """Sách có câu tả cả cách tự hại. Bảng chỉ nói có câu ấy và điều tác giả ghi là chưa chắc, không nhắc cách."""
+    ds = [d["viet"] for d in BANG if d.get("nang") == "tu_hai"]
+    assert len(ds) == 2 and not any(re.search(r"sông|nước|dao|thuốc|treo|nhảy", x) for x in ds)
+
+
+def test_cau_nhay_cam_nam_o_phan_gap_va_khong_toi_may_viet():
+    from engine.atomization.output_filler_v2 import _them_sach_bang
+    from engine.tinh_hoa.doc_cung import _gom_cau
+    gap = set()
+    rd = random.Random(7)
+    for _ in range(150):
+        v = _la(f"{rd.randint(1950, 2012)}-{rd.randint(1, 12):02}-{rd.randint(1, 28):02}T{rd.randint(0, 22):02}:30", rd.choice(("nam", "nữ")))
+        o_may: dict = {c: {"cross_views": {s: {"schools": {}, "total_atoms": 0} for ds in v["chinh_tinh_per_palace"].values() for s in ds}, "phu_tinh_views": {}} for c in v["fn_to_chi"]}
+        for cung, ds in _them_sach_bang(o_may, v).items():
+            chinh, khac, _ = _gom_cau([(y, y.get("phai") or "toan_thu_han", s, False) for s, y in ds], cung)
+            assert not [c for c in chinh if re.search(r"chăn gối|tình dục|chán sống|tự hại", c["loi"]) and c["atom_id"] <= -70001]
+            gap |= {k["vi"] for k in khac}
+        may = [a for o in o_may.values() for cv in o["cross_views"].values() for ds in cv["schools"].values() for a in ds]
+        assert may and not [a for a in may if a["vi_rieng"]]
+    assert {"chuyen_rieng", "benh_nang"} <= gap
+
+
+def test_dieu_kien_o_cung_than():
+    """"Tham Lang thủ Mệnh mà cung Thân có Thất Sát hoặc Phá Quân": xét ở cung Thân đóng, không phải ở cung Mệnh."""
+    dk = doc_dieu_kien("than.mot:that_sat,pha_quan")
+    thay = set()
+    rd = random.Random(3)
+    for _ in range(80):
+        la = La(_la(f"{rd.randint(1950, 2012)}-{rd.randint(1, 12):02}-11T{rd.randint(0, 22):02}:30", "nam"))
+        co = bool({"that_sat", "pha_quan"} & la.cho[la.than])
+        assert (la.dung(dk, la.cung["menh"]) is not None) == co
+        thay.add(co)
+    assert thay == {True, False}

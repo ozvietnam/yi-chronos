@@ -55,6 +55,7 @@
   - [x] Đọc kỹ các ý nhiều sách cùng nói mà chưa dẫn được, tìm gốc của Tứ Hóa ([vòng 6](design/NGUYEN-LY-GOC-vong-6-tu-hoa-va-sao-phu.md)) — 23/12
   - [x] Dẫn theo cặp sao: 50 trên 61 ý, 11 ý để trống; gốc Hóa Khoa tìm được một nửa ([vòng 7](design/NGUYEN-LY-GOC-vong-7-cap-sao-va-hoa-khoa.md)): PR #124, đã gộp và lên máy chủ 24/12 (`8687bc79`)
   - [x] Soát bài 99 xu với lá số từng câu ([ADR-0036](decisions/0036-soat-bai-may-viet-voi-la-so.md)): PR #120, đã gộp và lên máy chủ 24/12
+  - [ ] Câu về cái chết, tự hại, chuyện chăn gối của Trung Châu quyển 1 (CEO: "Đưa vào"): xong ở nhánh `feat/trung-chau-q1-cau-nhay-cam`, chưa gộp
   - [x] Ba lỗi còn lọt khi đọc hai bài trên trang thật (lẫn năm sinh với vận, thiếu bốn sao năm sinh, tên sao gõ sai): PR #123, đã gộp và lên máy chủ 24/12 (`8687bc79`)
   - [x] Chép hình độ sáng của Toàn Thư (quyển 2, trang in 87) thành `data/tu_vi/do_sang_toan_thu_zh.json`, có test tự
         kiểm: bảng đang dùng chỉ giống hình 66 ô, khác 95 ô

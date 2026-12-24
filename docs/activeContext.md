@@ -15,9 +15,10 @@
 ## Phiên 2026-12-24 (sáng, sau cùng): trả năm khoản nợ của kế hoạch Tử Vi — ADR-0038
 - **Nhánh `feat/tu-vi-bon-phan-con-no`** = PR #124, dựng trên PR #123. Cả hai đã gộp và lên máy chủ 24/12 (`8687bc79`); thử trang thật đúng.
 - **Đọc hai bài thật sau khi lên:** 383 câu, bộ soát không thấy câu nào trái lá, đọc bằng mắt còn một câu lẫn vận ("Năm nay Thái Dương hóa Quyền", thật ra là của
-  vận mười năm) và vài chữ gõ hỏng ("đi xá"). Vá ở nhánh `fix/tu-vi-soat-nam-nay`: bộ soát hiểu "năm nay" là năm đầu của bảng. Chờ CEO cho gộp.
+  vận mười năm) và vài chữ gõ hỏng ("đi xá"). Vá ở PR #126: bộ soát hiểu "năm nay" là năm đầu của bảng. Đã gộp và lên máy chủ 24/12 (`57309e7a`).
 - **Đã làm:** Toàn Thư quyển 1 (289 dòng), Trung Châu quyển 1 mục mười hai cung (1.115 dòng rút gọn), 50 trên 61 ý có lời dẫn theo cặp sao, thử ba lối giải thích Hóa Khoa.
-- **Chờ CEO quyết:** Trung Châu có vài câu về cái chết, tự hại, chuyện giường chiếu; em để ngoài bảng, sách thì có ghi.
+- **Câu về cái chết, tự hại, chuyện chăn gối của Trung Châu quyển 1:** CEO quyết "Đưa vào" 24/12. Nhánh `feat/trung-chau-q1-cau-nhay-cam`: 57 dòng, để riêng có lời dẫn, câu tự hại
+  đi kèm số đường dây nóng (ADR-0038, phần bổ sung). Chưa gộp.
 - **Lên máy chủ:** chép `data/tu_vi/` như mọi lần; kho không đổi. Lên xong thì đọc một bài thật.
 - **Còn ngỏ:** 11 ý cặp sao; vì sao từng can lấy đúng sao ấy hóa Khoa; năm trang Trung Châu quyển 1 bản quét hỏng.
 
