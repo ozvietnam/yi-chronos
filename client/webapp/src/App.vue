@@ -99,6 +99,7 @@ const loiVuTru = ref("");
 
 // Lá số trên nền vũ trụ thật (natal mode cho UniverseCore)
 const natalData = ref(null);
+const vanhMuonXem = ref(null);
 const natalLoading = ref(false);
 const natalError = ref("");
 async function loadNatal() {
@@ -600,10 +601,11 @@ onBeforeUnmount(() => {
           :steps="[
             'Xem ba vòng quay: Mặt trời, Mặt trăng và Trái đất đang ở đâu.',
             'Xem lịch ghi ba vòng ấy thành bốn trụ ra sao, và mỗi môn dùng phần nào.',
-            'Đặt lúc bạn sinh bên cạnh lúc này để thấy chỗ giống và khác.'
+            'Đặt lúc bạn sinh bên cạnh lúc này để thấy chỗ giống và khác.',
+            'Cuối trang có bốn điều để chiêm nghiệm khi tám môn nằm chung một vòng trời.'
           ]"
         />
-        <VuTruLucNay :universe="universe" :loading="loadingUniverse" :now="now" @mo-tab="(ten) => (activeMainTab = ten)">
+        <VuTruLucNay :universe="universe" :loading="loadingUniverse" :now="now" @mo-tab="(ten) => (activeMainTab = ten)" @xem-vanh="(ids) => (vanhMuonXem = { ids })">
           <template #khong-gian>
             <section class="core-stage universe-stage" aria-label="Hệ Mặt trời lúc này">
               <UniverseCore
@@ -612,6 +614,7 @@ onBeforeUnmount(() => {
                 :selected-time-zone="selectedTimeZone"
                 :now="now"
                 :natal-data="natalData"
+                :vanh-muon-xem="vanhMuonXem"
               />
             </section>
             <div class="universe-natal-row">
