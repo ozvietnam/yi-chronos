@@ -70,12 +70,22 @@ def _build_pillar(position: str, ganzhi_combined: str) -> Pillar:
     )
 
 
-def extract_tu_tru(birth_datetime_local: str, timezone: str = "Asia/Ho_Chi_Minh") -> dict:
+def extract_tu_tru(
+    birth_datetime_local: str,
+    timezone: str = "Asia/Ho_Chi_Minh",
+    thoi_diem_giao_tiet=None,
+) -> dict:
     """Extract Tứ Trụ from a birth datetime string.
 
     Returns a dict with 4 Pillar dicts + the Day Master stem.
+
+    `thoi_diem_giao_tiet` (datetime có múi giờ, tuỳ chọn): giờ sinh theo đồng hồ thường, dùng để
+    so với giờ giao tiết khi `birth_datetime_local` đã được dời sang giờ mặt trời thật. Giờ
+    giao tiết là một thời điểm chung cho cả trái đất, nên không được dời theo kinh độ nơi sinh.
     """
-    chronos = calculate_chronos_state(birth_datetime_local, timezone)
+    chronos = calculate_chronos_state(
+        birth_datetime_local, timezone, thoi_diem_giao_tiet=thoi_diem_giao_tiet
+    )
     gz = chronos.ganzhi
 
     year_pillar = _build_pillar("year", gz.year)

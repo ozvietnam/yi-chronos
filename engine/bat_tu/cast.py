@@ -74,11 +74,23 @@ def cast_bat_tu(
     if gender not in ("nam", "nữ"):
         raise ValueError("gender must be 'nam' or 'nữ'")
 
+    # Giờ sinh theo đồng hồ thường: mốc để so với giờ giao tiết (trụ tháng, trụ năm, khởi vận).
+    # Giờ mặt trời thật chỉ dùng cho trụ giờ và trụ ngày.
+    gio_dong_ho = None
+    try:
+        from datetime import datetime as _dt
+        from zoneinfo import ZoneInfo as _ZI
+        gio_dong_ho = _dt.fromisoformat(birth_datetime_local)
+        if gio_dong_ho.tzinfo is None:
+            gio_dong_ho = gio_dong_ho.replace(tzinfo=_ZI(timezone))
+    except (ValueError, ImportError):
+        gio_dong_ho = None
+
     if birth_longitude is not None:
         from core.true_solar_time import adjust_datetime
         birth_datetime_local = adjust_datetime(birth_datetime_local, birth_longitude, birth_mien)
 
-    base = extract_tu_tru(birth_datetime_local, timezone)
+    base = extract_tu_tru(birth_datetime_local, timezone, thoi_diem_giao_tiet=gio_dong_ho)
     day_master = base["day_master"]["stem"]
 
     pillars_annotated = _annotate_pillars_with_thap_than(base["pillars"], day_master)

@@ -36,7 +36,7 @@
   bị lật gương. Bảng "thật hay minh hoạ" ở cuối ADR-0034. Chưa đo tốc độ trên máy yếu.
 - **Nút bật tắt tám phái trên cảnh 3D (24/12, CEO: "thêm nút tắt bật theo nhiều phái. Xong rồi duyệt gộp"):** `engine/vu_tru_phai.py` +
   `vutru/phai3d.js`. Thêm phái: một dòng có trang sách ở `PHAI_TREN_TROI`, một hàm tính ô, một màu ở `KIEU_VANH`.
-- **Việc kế:** bảy việc ở mục "Việc lộ ra" của ADR-0034. Nên làm trước: trụ tháng đổi theo phút giao tiết (việc 7) và tuổi khởi đại vận Bát Tự (`engine/bat_tu/starting_age.py`) còn dùng phép ước cũ.
+- **Việc kế:** bảy việc ở mục "Việc lộ ra" của ADR-0034. Việc 7 (trụ tháng theo phút giao tiết) đã sửa ở ADR-0039, chờ CEO duyệt gộp; tuổi khởi đại vận Bát Tự đã có trong PR #121.
 - **Khi thêm câu sách vào trang này:** thêm vào `engine/vu_tru_can_cu.py` kèm sách và số trang. Đổi hình dạng dữ liệu thì chép lại mẫu:
   `YI_UPDATE_MAU_VU_TRU=1 .venv/bin/python3 -m pytest tests/test_vu_tru_luc.py -q -k mau_cua_test`.
 - **Lên máy chủ:** không cần chép tệp dữ liệu, kho không đổi.

@@ -396,6 +396,16 @@ def _phai(luc: datetime | None = None) -> dict[str, dict]:
     return {p["id"]: p for p in chup(luc)["phai"]}
 
 
+def test_hai_bang_gio_giao_tiet_trong_ma_la_mot() -> None:
+    """`core.chronos.tiet_khi_quanh` và `core.tiet_khi` cùng đọc sxtwl: lệch nhau là hai màn hình của một người ra hai trụ tháng."""
+    from core.tiet_khi import TEN_TIET_KHI, kinh_do_dau_tiet, tiet_khi_hien_tai
+    for luc in _ngau_nhien(120, hat=11):
+        truoc, _ = tiet_khi_quanh(luc)
+        so, moc = tiet_khi_hien_tai(luc)
+        assert truoc.kinh_do == kinh_do_dau_tiet(so) and truoc.ten == TEN_TIET_KHI[so], luc
+        assert abs((truoc.luc - moc).total_seconds()) < 2, luc
+
+
 def test_moi_vanh_phu_kin_dung_mot_vong_troi() -> None:
     phai = _phai()
     assert list(phai) == [p["id"] for p in PHAI_TREN_TROI]
@@ -419,8 +429,8 @@ def test_o_dang_toi_luot_khop_voi_bon_tru_va_thang_am() -> None:
         d = chup(luc)
         phai = {p["id"]: p for p in d["phai"]}
         tiet = d["mat_troi"]
-        if min(tiet["tiet_khi"]["da_qua_ngay"], tiet["tiet_ke"]["con_ngay"]) < 1:
-            continue  # trong ngày giao tiết, trụ tháng của `core.chronos` đổi từ đầu ngày chứ chưa theo phút (ADR-0034, việc lộ ra)
+        if min(tiet["tiet_khi"]["da_qua_ngay"], tiet["tiet_ke"]["con_ngay"]) < 0.01:
+            continue  # sát mốc chừng mười lăm phút: hai nguồn thiên văn chênh nhau vài phút
         thang = next(t["can_chi"] for t in d["bon_tru"] if t["tru"] == "thang").split()[1]
         assert phai["bat_tu"]["o"][phai["bat_tu"]["dang"]]["nhan"] == thang, luc
         assert phai["kinh_dich"]["o"][phai["kinh_dich"]["dang"]]["nhan"] == tiet["que_thang"]["ten"]
