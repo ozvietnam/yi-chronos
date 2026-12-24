@@ -245,7 +245,7 @@ def test_khong_con_cho_nao_lay_tru_thang_theo_ca_ngay() -> None:
     duoc_phep = {
         "core/chronos.py",                             # chỉ cho Trực của ngày
         "engine/yi_wiki/lich_conversion.py",           # nhãn can chi năm; Tử Vi không dùng (ADR-0009)
-        "engine/ky_mon/vendored/kinqimen/config.py",   # mã ngoài của Kỳ Môn, xem ADR-0038
+        "engine/ky_mon/vendored/kinqimen/config.py",   # mã ngoài của Kỳ Môn, xem ADR-0039
     }
     thay = {
         str(tep.relative_to(goc))
