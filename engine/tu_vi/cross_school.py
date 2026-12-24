@@ -29,6 +29,9 @@ SCHOOL_MAP = {
     "nguyet-do-so-menh-tiktok": "nguyet_do_so_menh",  # hiện đại VN — Tử Vi cách cục thực hành Phu Thê/Tử Tức (2026)
 }
 
+# Sách có bảng sáng tối riêng (ADR-0041); sách khác thì `khop_la.trai_mo_dau` đòi cả ba bảng cùng nói.
+_SACH_CO_BANG_SANG = {"trung-chau-tu-vi-dau-so-2": "trung_chau", "tu-vi-toan-thu-han": "toan_thu"}
+
 SCHOOL_NAMES = {
     "toan_thu_han":  "Toàn Thư (dịch từ chữ Hán)",
     "tan_bien":      "Tân Biên (Vân Đằng Thái Thứ Lang)",
@@ -139,20 +142,37 @@ def _lay_chu(conn: sqlite3.Connection, atom_ids: list[int]) -> dict[int, str]:
     return out
 
 
+def _nap_mo_dau(conn: sqlite3.Connection, atom_ids: list[int]) -> None:
+    """Nhớ sẵn phần mở đầu của lời sách từng ý. Chỉ đọc lời sách, không đọc câu hỏi hay lời diễn: điều kiện là của sách."""
+    from . import khop_la
+    for i in range(0, len(atom_ids), 800):
+        lo = atom_ids[i:i + 800]
+        for ma, loi, corpus in conn.execute(f"""
+            SELECT a.atom_id, a.source_quote, c.book_corpus_id
+            FROM atomic_questions a LEFT JOIN chunks_v2 c ON c.chunk_id = a.chunk_id
+            WHERE a.atom_id IN ({",".join("?" * len(lo))})""", lo):
+            khop_la._NHO_MO_DAU[ma] = (khop_la.doc_mo_dau(loi), _SACH_CO_BANG_SANG.get(corpus, ""))
+
+
 def _doi_chieu_la(atom_ids: list[int], la: dict, sao_chinh: str | None = None,
-                  chi_goc: int | None = None) -> dict[int, tuple[str, str]]:
+                  chi_goc: int | None = None, cung_doc: str | None = None) -> dict[int, tuple[str, str]]:
     """{mã ý: (kết quả, lý do)} — câu sách có nói về đúng lá đang đọc không (ADR-0010)."""
     from . import khop_la
-    thieu = [i for i in dict.fromkeys(atom_ids) if i not in khop_la._NHO]
+    thieu = [i for i in dict.fromkeys(atom_ids) if i not in khop_la._NHO or i not in khop_la._NHO_MO_DAU]
     if thieu:
         conn = sqlite3.connect(DB_PATH)
         try:
             chu = _lay_chu(conn, thieu)
+            _nap_mo_dau(conn, thieu)
         finally:
             conn.close()
         for i in thieu:
             khop_la.yeu_cau_cua_y(i, chu.get(i, ""))
-    return {i: khop_la.khop(khop_la._NHO[i], la, sao_chinh=sao_chinh, chi_goc=chi_goc) for i in atom_ids}
+    ra = {}
+    for i in atom_ids:
+        trai = khop_la.trai_mo_dau(khop_la._NHO_MO_DAU[i][0], la, cung_doc, khop_la._NHO_MO_DAU[i][1]) if i in khop_la._NHO_MO_DAU else ""
+        ra[i] = (khop_la.KHONG_KHOP, trai) if trai else khop_la.khop(khop_la._NHO[i], la, sao_chinh=sao_chinh, chi_goc=chi_goc)
+    return ra
 
 
 _THU_TU_KHOP = {"rieng": 0, "": 1, "chua_ro": 2}
@@ -225,7 +245,8 @@ def luan_sao_cung(star: str, palace: str, limit_per_school: int = 5,
     nhan_khop: dict[int, tuple[str, str]] = {}
     if la is not None and items:
         from .khop_la import KHONG_KHOP, TUY_VAN, CHUA_RO
-        kq = _doi_chieu_la([it["atom_id"] for it in items], la, sao_chinh=s)
+        # Đọc cung đại vận thì cung ấy mang tên khác với lá gốc: không xét tên cung mở đầu câu.
+        kq = _doi_chieu_la([it["atom_id"] for it in items], {**la, "cung": {}} if giu_cau_van else la, sao_chinh=s, cung_doc=p)
         giu = []
         for it in items:
             k, ly_do = kq[it["atom_id"]]
