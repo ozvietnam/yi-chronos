@@ -151,7 +151,8 @@ def _nap_mo_dau(conn: sqlite3.Connection, atom_ids: list[int]) -> None:
             SELECT a.atom_id, a.source_quote, c.book_corpus_id
             FROM atomic_questions a LEFT JOIN chunks_v2 c ON c.chunk_id = a.chunk_id
             WHERE a.atom_id IN ({",".join("?" * len(lo))})""", lo):
-            khop_la._NHO_MO_DAU[ma] = (khop_la.doc_mo_dau(loi), _SACH_CO_BANG_SANG.get(corpus, ""))
+            sach = _SACH_CO_BANG_SANG.get(corpus, "")
+            khop_la._NHO_MO_DAU[ma] = (khop_la.doc_mo_dau(loi, sach), sach)
 
 
 def _doi_chieu_la(atom_ids: list[int], la: dict, sao_chinh: str | None = None,

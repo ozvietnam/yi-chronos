@@ -338,6 +338,13 @@ LA_CUNG = la_tu_input({**INP, "fn_to_chi": CUNG, "sao_nho": {"thien_khong": 10}}
     ("“Liêm Trinh, Thiên Tướng” hội sao lộc, thích hợp công việc quản lý tài chính.", "quan_loc", "trung_chau", True),
     ("Liêm Trinh, Thất Sát” gặp sao dữ thì vất vả.", "phuc_duc", "trung_chau", False),
     ("Thiên Đồng và Cự Môn ở hai cung Sửu hoặc Mùi, Vũ Khúc và Phá Quân ở cung Hợi, đều rơi vào hãm địa.", "thien_di", "trung_chau", False),
+    # kho làm rơi dấu ngoặc: riêng Trung Châu thì hai tên sao liền nhau ở mở đầu vẫn là tên cặp cùng cung
+    ("Thiên Cơ, Cự Môn không ưa Hỏa Tinh, Linh Tinh đồng độ.", "quan_loc", "trung_chau", True),
+    ("Thiên Đồng – Thiên Lương trong các tình hình thông thường đều chủ về an lạc.", "phuc_duc", "trung_chau", True),
+    ("Thiên Cơ, Cự Môn không ưa Hỏa Tinh, Linh Tinh đồng độ.", "quan_loc", "", False),
+    ("Thiên Cơ, Thái Âm chủ về hay lo nghĩ.", "tu_tuc", "trung_chau", False),
+    ("Tử Vi, Phá Quân, Tham Lang gặp sao dữ thì vất vả.", "quan_loc", "trung_chau", False),          # ba sao: không phải tên cặp
+    ("Vũ Khúc, Tham Lang đối nhau thì tham việc.", "phuc_duc", "trung_chau", False),
     ("Thái Dương, Thái Âm thủ cung Điền Trạch thì gia đạo hưng thịnh.", "dien_trach", "trung_chau", False),   # Nhật Nguyệt hay gọi chung khi chiếu
     # sao đứng ở cung câu gọi tên
     ("Thiên Phủ ở cung Sự Nghiệp, nên xem kèm Thiên Tướng ở cung Tài Bạch.", "tai_bach", "trung_chau", True),
@@ -352,8 +359,8 @@ LA_CUNG = la_tu_input({**INP, "fn_to_chi": CUNG, "sao_nho": {"thien_khong": 10}}
 ])
 def test_mo_dau_cau_sach_phai_hop_la(cau, cung_doc, sach, trai):
     from engine.tu_vi.khop_la import doc_mo_dau, trai_mo_dau
-    ly_do = trai_mo_dau(doc_mo_dau(cau), LA_CUNG, cung_doc, sach)
-    assert bool(ly_do) == trai, (cau, doc_mo_dau(cau), ly_do)
+    ly_do = trai_mo_dau(doc_mo_dau(cau, sach), LA_CUNG, cung_doc, sach)
+    assert bool(ly_do) == trai, (cau, doc_mo_dau(cau, sach), ly_do)
 
 
 def test_dia_khong_o_menh_thi_giu_cau_thien_khong_thu_menh():

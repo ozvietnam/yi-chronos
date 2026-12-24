@@ -33,7 +33,8 @@
 - **Việc để lại:** ứng dụng chat gửi nơi sinh theo hợp đồng mục 6 (CEO xác nhận 23/12 là chưa gọi cổng tìm giờ).
 
 ## Phiên 2026-12-24 (chiều): câu của kho cũ hiện trái với lá — ADR-0041, bổ sung
-- **Nhánh `fix/tu-vi-cau-cu-trai-la`**, chưa gộp: `khop_la.doc_mo_dau` + `trai_mo_dau`, dùng ở `cross_school._doi_chieu_la` (cửa chung của trang và bài máy viết).
+- **Nhánh `fix/tu-vi-cap-sao-mat-ngoac`**, chưa gộp: thêm câu mở đầu bằng tên cặp sao không có dấu ngoặc, riêng sách Trung Châu.
+- **PR #136**, đã gộp và lên máy chủ 24/12 (`ac4c19ad`): `khop_la.doc_mo_dau` + `trai_mo_dau`, dùng ở `cross_school._doi_chieu_la` (cửa chung của trang và bài máy viết).
 - **Lên máy chủ:** chỉ đổi mã; kho và `data/tu_vi/` không đổi.
 
 ## Phiên 2026-12-24 (trưa): sáng, tối xét theo bảng của từng sách — ADR-0041
