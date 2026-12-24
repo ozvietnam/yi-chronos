@@ -1,7 +1,7 @@
 # ADR-0044: Mai Hoa đọc bằng bảng câu sách theo điều kiện, theo thứ tự sách dặn
 
 - **Ngày:** 2026-12-24
-- **Trạng thái:** CEO duyệt gộp 24/12, PR #134
+- **Trạng thái:** CEO duyệt, đã gộp và lên máy chủ 24/12, PR #134 (`a41c0bb1`); phần bổ sung ở cuối trang chờ CEO duyệt
 - **Người quyết:** CEO Thắng ("Lập kế hoạch cẩn thận đi rồi làm"); Claude (cách làm)
 - **Kế hoạch:** [KE-HOACH-NOI-TRI-THUC-2026-12-24.md](../design/KE-HOACH-NOI-TRI-THUC-2026-12-24.md), bước 2 đến 6
 
@@ -45,3 +45,11 @@ Bài hội đồng và bài hỏi nhanh lưu lại chỉ theo câu hỏi. Hỏi 
 - Lưu vận và Hà Lạc cũng dùng bảng lời Kinh mới.
 - Tệp bảng tĩnh phải đi vào `embedded_data/` của gói Docker: thư mục `data/` trên máy chủ là ổ riêng, che mất bản trong gói.
 - Chưa làm: quyển 1 và phần luận chữ, luận hình của quyển 4, 5. Chờ xem khách có dùng Mai Hoa không.
+
+## Bổ sung sau khi đọc trên trang thật (24/12, tối)
+Lên máy chủ rồi gieo thử như khách lạ thì lộ hai chỗ bài kiểm không thấy:
+
+1. **Hỏi về bệnh mà câu «bệnh khó khỏi» hiện thẳng, không kèm lời nhắc.** Lời nhắc hỏi thầy thuốc chỉ nằm trong mục gập. Nay bốn câu còn sót vào mục gập
+   (benh_tat.2, benh_tat.16, sinh_san.2, sinh_san.3), và hỏi về bệnh hay sinh nở thì lời nhắc luôn hiện, cả ở cuối bài máy viết.
+2. **Máy viết nói ngược thế đã tính:** Khảm bị Thể khắc mà viết là khắc Thể. `bo_cau_sai_the` bỏ câu ấy. Thử đủ 384 quẻ hào: 1.536 câu đúng không bỏ oan câu nào,
+   câu lật thế không lọt câu nào. Câu giả định, phủ định và lời trích thì để yên.

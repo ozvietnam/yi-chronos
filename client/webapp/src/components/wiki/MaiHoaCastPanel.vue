@@ -198,11 +198,12 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
 
       <section v-if="d.viec.ma !== 'general' || d.vi_du.length">
         <h4>Sách nói riêng về {{ d.viec.ma === "general" ? "quẻ này" : `việc «${d.viec.ten.toLowerCase()}»` }}</h4>
+        <p v-if="d.viec.nhac" class="mh-nhac">{{ d.viec.nhac }}</p>
         <CauMaiHoa :cau="nhe([...d.viec.cau, ...d.vi_du])" />
-        <p v-if="!nhe([...d.viec.cau, ...d.vi_du]).length" class="phu">Quẻ này không gặp điều kiện nào sách kê cho việc ấy.</p>
+        <p v-if="!d.viec.cau.length && !d.vi_du.length" class="phu">Quẻ này không gặp điều kiện nào sách kê cho việc ấy.</p>
         <details v-if="nang.length">
           <summary>Có {{ nang.length }} câu người xưa nói nặng lời</summary>
-          <p class="phu">Đây là lời sách cũ, giữ lại cho đủ. Chuyện sức khỏe, sinh nở xin hỏi thầy thuốc; chuyện người thì xin gặp rồi hãy xét.</p>
+          <p class="phu">Đây là lời sách cũ, giữ lại cho đủ, không phải lời phán về bạn hay về người bạn đang nghĩ tới.</p>
           <CauMaiHoa :cau="nang" />
         </details>
       </section>
@@ -297,7 +298,7 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
 .mh th, .mh td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--read-border); color: var(--read-text); background: transparent; }
 .mh th { font-weight: 600; color: var(--read-text-dim); }
 .mh details > summary { min-height: 32px; cursor: pointer; color: var(--read-link); }
-.mh-dan { padding: 10px 14px; border-left: 3px solid var(--read-note-accent); background: var(--read-note-bg); }
+.mh-dan, .mh .mh-nhac { padding: 10px 14px; border-left: 3px solid var(--read-note-accent); background: var(--read-note-bg); }
 .mh-bai { margin-top: 10px; white-space: pre-line; }
 .mh-tuong { margin: 10px 0; font-size: calc(15px * var(--reading-scale)); line-height: 1.6; }
 .mh-tuong b { display: block; color: var(--read-heading); }

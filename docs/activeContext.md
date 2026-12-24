@@ -6,16 +6,18 @@
 
 ## Phiên 2026-12-24 (chiều): gieo quẻ Mai Hoa theo âm lịch, khoá sổ quẻ — ADR-0043
 - **CEO:** "Lập kế hoạch cẩn thận đi rồi làm" (nối tri thức vào bài luận). [Kế hoạch](design/KE-HOACH-NOI-TRI-THUC-2026-12-24.md).
-- **Nhánh `fix/mai-hoa-gieo-dung-que`**, PR #133, CEO duyệt, đã gộp 24/12 (`6a77d4dd`).
+- **Nhánh `fix/mai-hoa-gieo-dung-que`**, PR #133, đã gộp và lên máy chủ 24/12 (`6a77d4dd`); người lạ mở sổ quẻ nay nhận 401.
 - **Lên máy chủ:** kho không đổi. Lên xong thì `GET /api/yi-wiki/predictions` không đăng nhập phải trả 401.
 - **Việc kế:** phần dưới đây.
 
 ## Phiên 2026-12-24 (chiều, tiếp): Mai Hoa đọc bằng câu sách theo điều kiện — ADR-0044
-- **Nhánh `feat/mai-hoa-cau-sach-theo-dieu-kien`**, PR #134, CEO duyệt gộp 24/12.
+- **Nhánh `feat/mai-hoa-cau-sach-theo-dieu-kien`**, PR #134, đã gộp và lên máy chủ 24/12 (`a41c0bb1`).
 - **Có gì:** lời Kinh đủ 64 quẻ và 384 hào (`core/loi_kinh.py`), 231 câu kèm điều kiện và trang (`engine/yi_wiki/mai_hoa_sach.py`), màn hình bốn bước, ô gieo quẻ
   lên đầu trang Mai Hoa, «So các quẻ» nhận giờ đồng hồ, hội đồng gieo quẻ khi khách chọn Mai Hoa. Bỏ máy chấm điểm cũ.
 - **Sửa kèm:** hỏi cùng câu cho người thứ hai trong ngày từng nhận bài của người thứ nhất; môn không có kệ sách riêng thôi mượn câu Tử Vi.
 - **Lên máy chủ:** kho không đổi; hai bảng mới nằm trong gói (`embedded_data/`). Lên xong thì gieo một quẻ trên trang thật và đọc hết.
+- **Đọc trên trang thật lộ hai chỗ** (ADR-0044, bổ sung): câu nặng về bệnh, sinh nở hiện thẳng; máy viết nói ngược một thế. Sửa ở nhánh
+  `fix/mai-hoa-loi-nang-va-soat-bai`, **chờ CEO duyệt gộp.**
 - **Chưa làm:** Hà Lạc, Hoàng Cực theo cách này. Xem khách có dùng không rồi mới làm.
 
 ## Phiên 2026-12-24 (chiều, sau cùng): Kỳ Môn đổi trụ tháng, tiết khí đúng phút — ADR-0039, phần bổ sung

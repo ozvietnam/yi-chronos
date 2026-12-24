@@ -213,6 +213,58 @@ def bo_ngoac_cau_la(bai_viet: str, loi_nhac: str) -> str:
     return re.sub(r"«([^»]*)»", lambda m: m.group(0) if f" {gon(m.group(1))} " in co else m.group(1).strip(), bai_viet)
 
 
+_THE_KHAC = [("the_khac_dung", r"(?:bị|được) Thể khắc|Thể khắc"), ("the_sinh_dung", r"(?:bị|được) Thể (?:nuôi|sinh)|Thể (?:nuôi|sinh)"),
+             ("dung_khac_the", r"khắc Thể"), ("dung_sinh_the", r"(?:nuôi|sinh) Thể"), ("ti_hoa", r"cùng (?:một )?hành")]
+
+
+_MO_BANG_THE = re.compile(r"\s*(?:(?:lại|cũng|vẫn|thì|đều|tức|nên|đang|và|là) )*(?:" + "|".join(m for _, m in _THE_KHAC) + ")")
+
+
+def _cac_the(ve: str) -> set[str]:
+    co = set()
+    ve = re.sub(r"Hỗ của (?:Thể|Dụng)", " ", ve)          # "Hỗ của Thể khắc Thể" không phải "Thể khắc"
+    for ma, mau in _THE_KHAC:              # "bị Thể khắc" xét trước rồi xoá, để không đọc nhầm thành "khắc Thể"
+        if re.search(mau, ve):
+            co.add(ma)
+            ve = re.sub(mau, " ", ve)
+    return co
+
+
+def bo_cau_sai_the(bai_viet: str, bai: dict) -> str:
+    """Bỏ câu nói sai một quẻ đang nuôi, khắc hay cùng hành với Thể: thế ấy mã đã tính, máy viết không được nói khác.
+
+    Chỉ bỏ khi chắc: trong một vế có đúng một thế và có tên quẻ (hoặc vế ấy mở đầu bằng thế, nói tiếp về quẻ vừa nêu). Câu giả định, câu phủ định và lời trích thì để yên."""
+    from engine.yi_wiki.mai_hoa_sach import HANH, quan_he
+    t = bai["the_dung"]
+    ten = {x["vai"]: x["que"] for x in t["vai"]}
+    mau = re.compile("|".join([*map(re.escape, sorted(ten, key=len, reverse=True)), *HANH]))
+    trich: list[str] = []
+
+    def giau(m: re.Match) -> str:
+        trich.append(m.group(0))
+        return f"\x00{len(trich) - 1}\x00"
+
+    def sai(cau: str) -> bool:
+        truoc: list[str] = []
+        for ve in re.split(r"[,;:.()]| nhưng | còn | song ", cau):
+            quai = [q for q in mau.findall(ve) if q in HANH and q != t["the"]]
+            chu = quai or [ten[v] for v in mau.findall(ve) if v in ten]
+            the = _cac_the(ve)
+            if len(the) == 1 and not re.search(r"\b(?:nếu|không|chẳng|chưa|giả sử|khi nào)\b", ve, re.I):
+                noi = truoc if _MO_BANG_THE.match(ve) else []       # "là Cấn, cùng hành với Thể": vế sau nói tiếp về Cấn
+                if any(quan_he(t["the"], q) not in the for q in chu or noi):
+                    return True
+            truoc = chu or truoc
+        return False
+
+    def doan(d: str) -> str:
+        cac = re.split(r"(?<=[.!?])\s+", re.sub(r"«[^»]*»", giau, d))
+        s = " ".join(c for c in cac if not sai(c))
+        return re.sub("\x00(\\d+)\x00", lambda m: trich[int(m.group(1))], s)
+
+    return "\n\n".join(x for x in (doan(d).strip() for d in re.split(r"\n+", bai_viet)) if x)
+
+
 def call_llm_luan_sau(prompt: str) -> dict:
     """Gọi LLM (chuỗi chung engine/ai/goi_chuoi.py, cuối cùng là Ollama; không bao giờ trả bài mẫu).
 

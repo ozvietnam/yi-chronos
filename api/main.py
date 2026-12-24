@@ -6296,7 +6296,7 @@ class MaiHoaLuanSauRequest(MaiHoaInterpretRequest):
 @app.post("/api/yi-wiki/maihoa/luan-sau-kinhdich")
 def yi_wiki_maihoa_luan_sau(req: MaiHoaLuanSauRequest, caller: dict = Depends(require_caller)) -> dict:
     """Nối bài đọc của `/interpret` thành một bài liền mạch theo câu hỏi. Máy viết chỉ nhận đúng những câu trang đã bày ra."""
-    from engine.yi_wiki.luan_sau_kinhdich import bo_ngoac_cau_la, call_llm_luan_sau, loi_nhac_mai_hoa
+    from engine.yi_wiki.luan_sau_kinhdich import bo_cau_sai_the, bo_ngoac_cau_la, call_llm_luan_sau, loi_nhac_mai_hoa
     from engine.yi_wiki.mai_hoa_sach import doc_que
 
     rate_limit_caller(caller, bucket="maihoa_llm", limit=10, window_sec=3600)
@@ -6306,7 +6306,8 @@ def yi_wiki_maihoa_luan_sau(req: MaiHoaLuanSauRequest, caller: dict = Depends(re
         r = call_llm_luan_sau(loi_nhac)
     except Exception as exc:
         raise HTTPException(503, "Máy viết bài đang bận, bạn thử lại sau ít phút.") from exc
-    return {"status": "ok", "narrative": bo_ngoac_cau_la(r["narrative"], loi_nhac)}
+    viet = bo_cau_sai_the(bo_ngoac_cau_la(r["narrative"], loi_nhac), bai)
+    return {"status": "ok", "narrative": "\n\n".join(x for x in (viet, bai["viec"]["nhac"]) if x)}
 
 
 class CorrelateCastInput(MaiHoaGieo):
