@@ -331,7 +331,7 @@ app.add_middleware(_SelectiveGZip, minimum_size=1024, compresslevel=6)
 # - Founder (anh) đăng nhập 1 lần, mọi panel dùng profile anh
 # - User mới (gia đình/khách) đăng ký, có namespace persons + quẻ history riêng
 # - Owner thấy mọi tab, user thường ẩn dev tabs (Cài đặt, Lexicon, ...)
-from api.auth import router as auth_router  # noqa: E402
+from api.auth import require_owner, router as auth_router  # noqa: E402
 from api.service_auth import require_caller, rate_limit_caller  # noqa: E402  (#34 dual-auth)
 from api.admin import router as admin_router  # noqa: E402
 from api.atomization import router as atomization_router  # noqa: E402
@@ -5253,30 +5253,46 @@ def yi_wiki_concept_by_name(name: str, school: str | None = None) -> dict:
     return {"status": "ok", "concept": d}
 
 
-class MaiHoaCastRequest(BaseModel):
-    year_chi: str
-    month: int
-    day: int
-    hour_chi: str
+class MaiHoaGieo(BaseModel):
+    """Lúc gieo quẻ. `luc` là giờ đồng hồ (dương lịch, "YYYY-MM-DDTHH:MM"), máy chủ tự đổi sang âm lịch; bỏ trống = lúc này.
+    Bốn ô còn lại là số ÂM LỊCH nhập tay, chỉ dùng khi có đủ cả bốn."""
+    luc: str | None = None
+    year_chi: str | None = None
+    month: int | None = Field(None, ge=1, le=12)
+    day: int | None = Field(None, ge=1, le=30)
+    hour_chi: str | None = None
+
+
+def _gieo_mai_hoa(req: MaiHoaGieo):
+    from engine.yi_wiki.cast import cast_by_time, gieo_luc
+    try:
+        if not req.luc and req.year_chi and req.month and req.day and req.hour_chi:
+            return cast_by_time(req.year_chi, req.month, req.day, req.hour_chi)
+        return gieo_luc(req.luc)
+    except KeyError as e:
+        raise HTTPException(400, f"Chi không hợp lệ: {e}")
+    except (ValueError, OverflowError):
+        raise HTTPException(400, "Giờ gieo quẻ không đọc được, cần dạng YYYY-MM-DDTHH:MM")
+
+
+class MaiHoaCastRequest(MaiHoaGieo):
     user_intent: str = ""
     save_prediction: bool = False
 
 
 @app.post("/api/yi-wiki/cast/niennguyetnhatthoi")
-def yi_wiki_cast(req: MaiHoaCastRequest) -> dict:
+def yi_wiki_cast(req: MaiHoaCastRequest, request: Request) -> dict:
     """Gieo quẻ Mai Hoa theo Niên-Nguyệt-Nhật-Thời.
 
     Khớp công thức trang 43-45 sách Mai Hoa Dịch Số.
-    Nếu save_prediction=True → tạo entry Predictions table.
+    Nếu save_prediction=True → ghi vào sổ quẻ chung của chủ trang (chỉ owner; khách đăng nhập lưu ở `user_castings`).
     """
-    from engine.yi_wiki.cast import cast_by_time
     from engine.yi_wiki import get_store
     from engine.yi_wiki.store import _enc
 
-    try:
-        result = cast_by_time(req.year_chi, req.month, req.day, req.hour_chi)
-    except KeyError as e:
-        return {"status": "error", "message": f"Chi không hợp lệ: {e}"}
+    if req.save_prediction:
+        require_owner(request)
+    result = _gieo_mai_hoa(req)
 
     payload = {
         "timestamp": result.timestamp,
@@ -5340,11 +5356,7 @@ def yi_wiki_cast(req: MaiHoaCastRequest) -> dict:
     return {"status": "ok", **payload}
 
 
-class MaiHoaInterpretRequest(BaseModel):
-    year_chi: str
-    month: int
-    day: int
-    hour_chi: str
+class MaiHoaInterpretRequest(MaiHoaGieo):
     intent: str = "general"
     # ⭐ Phase A 18/5 — BƯỚC 3+4 Tổ sư (Q3 tr.112-114)
     external_omen: str | None = None  # text mô tả hiện tượng bất thường lúc khởi quẻ
@@ -5655,16 +5667,10 @@ def yi_wiki_interpret(req: MaiHoaInterpretRequest) -> dict:
       - tượng: chính/biến/hỗ
       - overall: phán đoán + warnings
     """
-    from engine.yi_wiki.cast import cast_by_time
     from engine.yi_wiki.interpret import analyze
 
-    try:
-        cast = cast_by_time(req.year_chi, req.month, req.day, req.hour_chi)
-    except KeyError as e:
-        return {"status": "error", "message": f"Chi không hợp lệ: {e}"}
-
-    r = analyze(cast, month=req.month, intent=req.intent,
-                external_omen=req.external_omen, posture=req.posture)
+    cast = _gieo_mai_hoa(req)
+    r = analyze(cast, intent=req.intent, external_omen=req.external_omen, posture=req.posture)
     return {
         "status": "ok",
         "cast": {
@@ -5673,6 +5679,7 @@ def yi_wiki_interpret(req: MaiHoaInterpretRequest) -> dict:
             "ho_quai": {"upper": cast.ho_quai.upper_que, "lower": cast.ho_quai.lower_que, "name": cast.ho_quai.name},
             "moving_line": cast.moving_line,
             "formula_trace": cast.formula_trace,
+            "inputs": cast.inputs,          # số âm lịch đã dùng để gieo
             # ⭐ Phase A 18/5 — Hỗ Càn/Khôn fallback (Q3 tr.82)
             "ho_used_bien": cast.ho_used_bien,
             "ho_warning": cast.ho_warning,
@@ -6185,7 +6192,7 @@ class LuuVanLLMRequest(BaseModel):
 
 
 @app.post("/api/yi-wiki/luu-van/llm-tong-doc")
-def yi_wiki_luu_van_llm_tong_doc(req: LuuVanLLMRequest, request: Request) -> dict:
+def yi_wiki_luu_van_llm_tong_doc(req: LuuVanLLMRequest, request: Request, caller: dict = Depends(require_caller)) -> dict:
     """V1 — LLM Tổng đọc CÁ NHÂN HÓA cho 7 vòng (DeepSeek/MiniMax).
 
     Context: 7 quẻ + Lời Kinh + hào động + patterns + lịch song song.
@@ -6197,6 +6204,7 @@ def yi_wiki_luu_van_llm_tong_doc(req: LuuVanLLMRequest, request: Request) -> dic
     from engine.yi_wiki.lich_conversion import parse_solar_string, solar_to_lunar
     from engine.yi_wiki.luan_sau_kinhdich import call_llm_luan_sau
 
+    rate_limit_caller(caller, bucket="maihoa_llm", limit=10, window_sec=3600)
     birth_solar = _resolve_birth_solar(request, req.birth_solar, req.timezone)
     if not birth_solar:
         raise HTTPException(400, "Không có birth_solar")
@@ -6455,12 +6463,8 @@ def yi_wiki_kinhdich_get(slug: str) -> dict:
     }
 
 
-class MaiHoaLuanSauRequest(BaseModel):
+class MaiHoaLuanSauRequest(MaiHoaGieo):
     """Luận sâu Mai Hoa — gọi LLM với citation Kinh Dịch nguyên văn (RAG)."""
-    year_chi: str
-    month: int
-    day: int
-    hour_chi: str
     intent: str = "general"
     external_omen: str | None = None
     posture: str | None = None
@@ -6468,7 +6472,7 @@ class MaiHoaLuanSauRequest(BaseModel):
 
 
 @app.post("/api/yi-wiki/maihoa/luan-sau-kinhdich")
-def yi_wiki_maihoa_luan_sau(req: MaiHoaLuanSauRequest) -> dict:
+def yi_wiki_maihoa_luan_sau(req: MaiHoaLuanSauRequest, caller: dict = Depends(require_caller)) -> dict:
     """Luận sâu Mai Hoa với citation Kinh Dịch nguyên văn.
 
     Khác `/api/yi-wiki/interpret` (thuần tính toán):
@@ -6477,19 +6481,14 @@ def yi_wiki_maihoa_luan_sau(req: MaiHoaLuanSauRequest) -> dict:
     - Output = narrative phê quẻ ~600-1200 chữ theo paradigm Iron Rule #4
       (đọc đồng dạng, KHÔNG predict cát hung tĩnh)
     """
-    from engine.yi_wiki.cast import cast_by_time
     from engine.yi_wiki.interpret import analyze
     from engine.yi_wiki.luan_sau_kinhdich import (
         build_luan_sau_prompt, call_llm_luan_sau, select_citations,
     )
 
-    try:
-        cast = cast_by_time(req.year_chi, req.month, req.day, req.hour_chi)
-    except KeyError as e:
-        raise HTTPException(400, f"Chi không hợp lệ: {e}")
-
-    r = analyze(cast, month=req.month, intent=req.intent,
-                external_omen=req.external_omen, posture=req.posture)
+    rate_limit_caller(caller, bucket="maihoa_llm", limit=10, window_sec=3600)
+    cast = _gieo_mai_hoa(req)
+    r = analyze(cast, intent=req.intent, external_omen=req.external_omen, posture=req.posture)
 
     citations_pack = select_citations(
         chinh_upper=cast.chinh_quai.upper_que,
@@ -6619,7 +6618,8 @@ def yi_wiki_correlate(req: CorrelateRequest) -> dict:
 
 
 @app.get("/api/yi-wiki/predictions")
-def yi_wiki_list_predictions(limit: int = 20) -> dict:
+def yi_wiki_list_predictions(limit: int = 20, _chu: dict = Depends(require_owner)) -> dict:
+    """Sổ quẻ chung: có câu hỏi và ghi chú riêng nên chỉ chủ trang đọc được."""
     from engine.yi_wiki import get_store
     from engine.yi_wiki.store import _dec
     s = get_store()
@@ -6638,7 +6638,7 @@ def yi_wiki_list_predictions(limit: int = 20) -> dict:
 
 
 @app.patch("/api/yi-wiki/predictions/{pred_id}")
-def yi_wiki_update_prediction(pred_id: int, patch: dict) -> dict:
+def yi_wiki_update_prediction(pred_id: int, patch: dict, _chu: dict = Depends(require_owner)) -> dict:
     """Update tam_note, actual_outcome, learning_notes của 1 prediction."""
     allowed = {"tam_note", "actual_outcome", "learning_notes"}
     set_clauses = []

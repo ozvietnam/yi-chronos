@@ -4,6 +4,12 @@
 
 **Cập nhật lần cuối:** 2026-12-24 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-24 (chiều): gieo quẻ Mai Hoa theo âm lịch, khoá sổ quẻ — ADR-0043
+- **CEO:** "Lập kế hoạch cẩn thận đi rồi làm" (nối tri thức vào bài luận). [Kế hoạch](design/KE-HOACH-NOI-TRI-THUC-2026-12-24.md).
+- **Nhánh `fix/mai-hoa-gieo-dung-que`**, PR #133, chờ CEO duyệt. **Gấp:** sổ quẻ đang mở cho mọi người đọc trên trang thật tới khi PR này lên.
+- **Lên máy chủ:** kho không đổi. Lên xong thì `GET /api/yi-wiki/predictions` không đăng nhập phải trả 401.
+- **Việc kế (nhánh sau):** 64 lời quẻ và 384 lời hào, bảng câu sách theo điều kiện từ quyển 2, màn hình theo thứ tự của sách, sage Mai Hoa thấy quẻ thật.
+
 ## Phiên 2026-12-24 (chiều, sau cùng): Kỳ Môn đổi trụ tháng, tiết khí đúng phút — ADR-0039, phần bổ sung
 - **CEO:** "sửa luôn trụ tháng bên Kỳ Môn". Nhánh `fix/ky-mon-tru-thang`, **chờ CEO duyệt gộp.**
 - **Lộ thêm khi đo:** tiết khí của Kỳ Môn trễ đúng một giờ (so giờ Việt Nam với giờ Bắc Kinh), kéo theo cục và cả bàn. Đã sửa cùng.

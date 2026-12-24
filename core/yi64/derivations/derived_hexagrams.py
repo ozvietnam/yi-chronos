@@ -83,6 +83,9 @@ def compute_all_derived(
         if moving_lines
         else primary
     )
+    if nuclear.binary_code == primary_binary and moving_lines:
+        # 乾坤无互,互其变卦: Càn, Khôn không có quẻ hỗ riêng, lấy hỗ của quẻ biến (như engine/yi_wiki/cast.ho_quai_cua)
+        nuclear = binary_to_hexagram_identity(compute_nuclear(transformed.binary_code))
     opposing = binary_to_hexagram_identity(compute_opposing(primary_binary))
     reversed_h = binary_to_hexagram_identity(compute_reversed(primary_binary))
     envelope = binary_to_hexagram_identity(compute_envelope(primary_binary))

@@ -12,12 +12,8 @@
 import { ref, computed, onMounted } from "vue";
 import HexagramSvg from "./diagrams/HexagramSvg.vue";
 import { saveCasting, activePerson } from "../../stores/userDataStore.js";
-import { isAuthenticated } from "../../stores/authStore.js";
-
-const CHI_OPTIONS = [
-  "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ",
-  "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi",
-];
+import { isAuthenticated, isOwner } from "../../stores/authStore.js";
+import { loiDeHieu } from "../../lib/loiDeHieu.js";
 
 // Mnemonics 8 quẻ (sách trang 32)
 const QUE_MNEMONICS = {
@@ -41,10 +37,13 @@ function quaiKhiSeason(month) {
   return { season: "?", vuong: [], suy: [] };
 }
 
-const yearChi = ref("Ngọ");  // 2026 = Bính Ngọ
-const month = ref(new Date().getMonth() + 1);
-const day = ref(new Date().getDate());
-const hourChi = ref(getCurrentHourChi());
+// Khách chọn giờ đồng hồ (dương lịch), máy chủ đổi sang âm lịch rồi gieo: sách tính năm, tháng, ngày theo âm lịch.
+function gioLucNay() {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
+}
+const luc = ref(gioLucNay());
+const amLich = computed(() => result.value?.inputs || null);   // số âm lịch máy chủ đã dùng
 const userIntent = ref("");
 const intentKey = ref("general");
 const intents = ref([]);
@@ -76,37 +75,25 @@ const POSTURE_OPTIONS = [
   { value: "chạy",  label: "Chạy — rất nhanh" },
 ];
 
-function getCurrentHourChi() {
-  const h = new Date().getHours();
-  // 23-1=Tý, 1-3=Sửu, 3-5=Dần, 5-7=Mão, 7-9=Thìn, 9-11=Tỵ
-  // 11-13=Ngọ, 13-15=Mùi, 15-17=Thân, 17-19=Dậu, 19-21=Tuất, 21-23=Hợi
-  if (h >= 23 || h < 1) return "Tý";
-  const map = ["Sửu","Sửu","Dần","Dần","Mão","Mão","Thìn","Thìn","Tỵ","Tỵ",
-               "Ngọ","Ngọ","Mùi","Mùi","Thân","Thân","Dậu","Dậu","Tuất","Tuất","Hợi","Hợi"];
-  return map[h - 1] || "Tý";
-}
-
 async function cast(saveIt = false) {
   loading.value = true;
   error.value = "";
   interpretation.value = null;
+  luanSau.value = null;
   try {
     // 1. Cast + optionally save
     const r = await fetch("/api/yi-wiki/cast/niennguyetnhatthoi", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        year_chi: yearChi.value,
-        month: month.value,
-        day: day.value,
-        hour_chi: hourChi.value,
+        luc: luc.value || null,
         user_intent: userIntent.value,
         save_prediction: saveIt,
       }),
     });
     const d = await r.json();
     if (d.status !== "ok") {
-      error.value = d.message || "Lỗi gieo quẻ";
+      error.value = d.detail || d.message || "Chưa gieo được quẻ, bạn thử lại sau ít phút.";
       return;
     }
     result.value = d;
@@ -118,10 +105,7 @@ async function cast(saveIt = false) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        year_chi: yearChi.value,
-        month: month.value,
-        day: day.value,
-        hour_chi: hourChi.value,
+        luc: luc.value || null,
         intent: intentKey.value,
         external_omen: externalOmen.value || null,
         posture: posture.value || null,
@@ -143,8 +127,8 @@ async function cast(saveIt = false) {
         subject_person_key: activePerson.value?.person_key || null,
         question: userIntent.value || null,
         input_json: {
-          year_chi: yearChi.value, month: month.value,
-          day: day.value, hour_chi: hourChi.value,
+          luc: luc.value, year_chi: d.inputs.year_chi, month: d.inputs.month,
+          day: d.inputs.day, hour_chi: d.inputs.hour_chi,
           intent: intentKey.value,
           external_omen: externalOmen.value || null,
           posture: posture.value || null,
@@ -171,24 +155,20 @@ async function callLuanSau() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        year_chi: yearChi.value,
-        month: month.value,
-        day: day.value,
-        hour_chi: hourChi.value,
-        intent: intent.value || "general",
+        luc: luc.value || null,
+        intent: intentKey.value || "general",
         external_omen: externalOmen.value || null,
         posture: posture.value || null,
         user_question: userQuestion.value || null,
       }),
     });
-    const d = await r.json();
-    if (d.status === "ok") {
-      luanSau.value = d;
-    } else {
-      luanSauError.value = d.detail || d.message || "Luận sâu thất bại";
+    if (!r.ok) {
+      luanSauError.value = loiDeHieu(r.status);
+      return;
     }
-  } catch (e) {
-    luanSauError.value = String(e.message || e);
+    luanSau.value = await r.json();
+  } catch {
+    luanSauError.value = loiDeHieu(0);
   } finally {
     luanSauLoading.value = false;
   }
@@ -232,7 +212,7 @@ async function saveTamNote() {
   alert("Đã lưu tâm note. Em sẽ nhắc anh review sau 7 ngày.");
 }
 
-const quaiKhi = computed(() => quaiKhiSeason(month.value));
+const quaiKhi = computed(() => quaiKhiSeason(result.value?.inputs?.month));
 
 function quaiBadge(que) {
   if (!quaiKhi.value) return null;
@@ -348,26 +328,11 @@ const relation = computed(() => {
         <code>mod 6</code> → động hào.
       </p>
       <div class="form-row">
-        <label>
-          Năm (chi):
-          <select v-model="yearChi">
-            <option v-for="c in CHI_OPTIONS" :key="c" :value="c">{{ c }}</option>
-          </select>
+        <label class="flex-1">
+          Lúc bạn nghĩ tới việc này (giờ đồng hồ):
+          <input v-model="luc" type="datetime-local" />
         </label>
-        <label>
-          Tháng:
-          <input v-model.number="month" type="number" min="1" max="12" />
-        </label>
-        <label>
-          Ngày:
-          <input v-model.number="day" type="number" min="1" max="30" />
-        </label>
-        <label>
-          Giờ (chi):
-          <select v-model="hourChi">
-            <option v-for="c in CHI_OPTIONS" :key="c" :value="c">{{ c }}</option>
-          </select>
-        </label>
+        <button type="button" class="btn-secondary" @click="luc = gioLucNay()">Lấy lúc này</button>
       </div>
       <div class="form-row">
         <label class="flex-1">
@@ -428,11 +393,11 @@ const relation = computed(() => {
       </div>
 
       <div class="actions">
-        <button class="btn-secondary" @click="cast(false)" :disabled="loading">
-          🌌 Gieo thử (không lưu)
+        <button class="btn-primary" @click="cast(false)" :disabled="loading">
+          {{ loading ? "Đang gieo…" : "Gieo quẻ" }}
         </button>
-        <button class="btn-primary" @click="cast(true)" :disabled="loading">
-          💾 Gieo + lưu Prediction
+        <button v-if="isOwner" class="btn-secondary" @click="cast(true)" :disabled="loading">
+          Gieo và ghi vào sổ quẻ
         </button>
       </div>
       <p v-if="error" class="error">{{ error }}</p>
@@ -470,7 +435,7 @@ const relation = computed(() => {
               ⚠️ {{ luanSau.stubs_skipped.length }} quẻ stub bị skip
             </span>
           </div>
-          <div class="ls-narrative" v-html="luanSau.narrative.replace(/\n/g, '<br>')"></div>
+          <div class="ls-narrative" style="white-space: pre-line">{{ luanSau.narrative }}</div>
           <details class="ls-citations">
             <summary>📚 Citation files đã dùng ({{ luanSau.citations_used?.length || 0 }})</summary>
             <ul>
@@ -489,6 +454,10 @@ const relation = computed(() => {
       <!-- Formula trace -->
       <div class="trace">
         <h4>Cách tính</h4>
+        <p v-if="amLich" class="form-help">
+          Âm lịch: giờ {{ amLich.hour_chi }}, ngày {{ amLich.day }} tháng {{ amLich.month }}{{ amLich.thang_nhuan ? " nhuận" : "" }}
+          năm {{ amLich.nam_am_lich || amLich.year_chi }}. Sách tính năm, tháng, ngày theo âm lịch.
+        </p>
         <pre>{{ result.formula_trace.join("\n") }}</pre>
       </div>
 
@@ -557,7 +526,7 @@ const relation = computed(() => {
 
       <!-- Mùa Vượng/Suy -->
       <div class="season-note">
-        🌤 Tháng {{ month }} = mùa <b>{{ quaiKhi.season }}</b>
+        🌤 Tháng {{ amLich?.month }} âm lịch = mùa <b>{{ quaiKhi.season }}</b>
         <span v-if="quaiKhi.vuong.length">
           · Vượng: <span v-for="q in quaiKhi.vuong" :key="q" class="badge-v">{{ q }}</span>
         </span>

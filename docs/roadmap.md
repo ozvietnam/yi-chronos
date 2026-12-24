@@ -222,6 +222,9 @@
    - [ ] Tứ Trụ, bước kế: máy hợp hôn (trang Gieo Duyên) chưa có nguồn từng dòng; chép câu luận đời sống của «Trích Thiên Tủy» nếu cần; nơi sinh cho cả hai trang Tử Vi, Tứ Trụ (đi cùng ADR-0033); lịch ngày: mười hai trực, hai mươi tám sao, sách Hoàng Tuấn; Hà Lạc: lời 384 hào, vận ngày, máy tật ách
    - [x] Trang "Vũ trụ hiện tại" cho người mới ([ADR-0034](decisions/0034-vu-tru-hien-tai-ba-vong-quay.md)): ba vòng quay thật → bốn trụ →
          mười hai quẻ → từng môn → lúc bạn sinh. Có nút bật tắt vành của tám phái trên cảnh 3D. CEO duyệt gộp 24/12, PR #117
+   - [ ] **Nối tri thức vào bài luận Mai Hoa** ([kế hoạch](design/KE-HOACH-NOI-TRI-THUC-2026-12-24.md), [ADR-0043](decisions/0043-mai-hoa-gieo-theo-am-lich.md)):
+         - [ ] Gieo theo âm lịch, khoá sổ quẻ, chữa «Luận sâu»: PR #133, **chờ CEO duyệt gộp**
+         - [ ] Lời quẻ 64, lời hào 384 (Ngô Tất Tố); bảng câu sách theo điều kiện (quyển 2); màn hình theo thứ tự của sách; sage thấy quẻ thật
    - [ ] Bảy việc lộ ra khi làm trang ấy (mục "Việc lộ ra" của ADR-0034); việc 1 (tuổi khởi vận) đã xong ở PR #121, việc 7 (trụ tháng theo phút giao tiết) đã sửa ở [ADR-0039](decisions/0039-tru-thang-tru-nam-theo-phut-giao-tiet.md) và PR #121; Kỳ Môn sửa cùng cách, chờ CEO duyệt gộp
 1. [x] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — CEO đồng ý 23/12, [ADR-0027](decisions/0027-kho-chinh-nam-trong-o-luu-ben.md)
 2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**
