@@ -189,7 +189,10 @@
    - [ ] Khoá máy viết riêng cho trang (DeepSeek hoặc gói MiniMax khác), trước khi mời khách — **CEO làm**
    - [ ] CEO gửi link cho chừng 10 người quen; đọc bảng "Khách dừng ở đâu" và góp ý, sửa bước rơi nhiều nhất
    - [x] **Tìm lại giờ sinh** dựng lại theo phép phối kiểm của sách, mở cho khách, không cần máy viết; bảng đổi giờ đồng hồ 1943–1975
-         ([ADR-0033](decisions/0033-tim-gio-sinh-theo-sach-va-gio-dong-ho-1943-1975.md)) — PR #116, **CEO duyệt gộp 23/12** ("Chưa gọi, gộp được")
+         ([ADR-0033](decisions/0033-tim-gio-sinh-theo-sach-va-gio-dong-ho-1943-1975.md)) — PR #116, **CEO duyệt gộp 23/12** ("Chưa gọi, gộp được"),
+         lên máy chủ 23/12 (`0b58e9fa`), thử như khách chưa đăng nhập: đúng
+   - [x] Cửa sổ nổi trong các khung lớn (tìm giờ sinh ở mục Bát Tự, chi tiết quẻ, Phú Thái Vi) mở ra ngoài màn hình: sửa ở khung chung,
+         có test (24/12) — chờ CEO gộp
    - [ ] Có tự lùi giờ đồng hồ cho mọi lá số của người sinh 1943–1975 không — **chờ CEO quyết** (ADR-0033, mục việc để lại)
    - [x] Ứng dụng chat chưa gọi cổng `birth-hour-quiz-v2` (CEO xác nhận 23/12); khi làm thì gọi thẳng `POST /api/gio-sinh/tim`
    - [ ] Mục riêng cho nữ mệnh trong bài Bát Tự: soát lời theo sách rồi mới bật

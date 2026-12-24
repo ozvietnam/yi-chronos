@@ -1,7 +1,7 @@
 # ADR-0033: Tìm lại giờ sinh theo phép phối kiểm của sách, và giờ đồng hồ 1943–1975
 
 - Ngày: 2026-12-23
-- Trạng thái: CEO duyệt gộp 23/12 (PR #116; CEO xác nhận ứng dụng chat chưa gọi cổng cũ)
+- Trạng thái: CEO duyệt gộp 23/12 (PR #116; CEO xác nhận ứng dụng chat chưa gọi cổng cũ); lên máy chủ 23/12 (`0b58e9fa`)
   (CEO giao: "nghiên cứu làm kỹ cho anh tính năng tìm lại giờ sinh trong hệ thống em nhé.")
 
 ## Bối cảnh
