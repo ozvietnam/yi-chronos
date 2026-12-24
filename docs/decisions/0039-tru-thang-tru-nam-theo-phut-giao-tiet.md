@@ -1,7 +1,7 @@
 # ADR-0039: Trụ tháng, trụ năm đổi đúng phút giao tiết
 
 - **Ngày:** 2026-12-24
-- **Trạng thái:** CEO giao sửa ("Sửa luôn"), nhánh `fix/tru-thang-theo-phut-giao-tiet`, chờ CEO duyệt gộp. (Số 0037 ở PR #121, số 0038 ở PR #124.)
+- **Trạng thái:** CEO giao sửa ("Sửa luôn"), nhánh `fix/tru-thang-theo-phut-giao-tiet`, PR #125 đã gộp + lên máy chủ 24/12. (Số 0037 ở PR #121, số 0038 ở PR #124.)
 - **Người quyết:** CEO Thắng (sửa); Claude (cách sửa)
 
 ## Bối cảnh
