@@ -1,7 +1,7 @@
 # ADR-0036: Bài máy viết phải qua mã so từng câu với lá số
 
 - **Ngày:** 2026-12-24
-- **Trạng thái:** có hiệu lực (PR #120, đã gộp và lên máy chủ 24/12). Bổ sung sau khi đọc bài trên trang thật: nhánh `docs/tu-vi-xong-ke-hoach`, chờ CEO gộp. (Số 0034 ở PR #117.)
+- **Trạng thái:** có hiệu lực (PR #120, đã gộp và lên máy chủ 24/12). Bổ sung sau khi đọc bài trên trang thật: PR #123, CEO duyệt gộp 24/12. (Số 0034 ở PR #117.)
 - **Người quyết:** cách làm do Claude chọn, trong kế hoạch dọn sạch Tử Vi CEO chốt 23/12
 
 ## Bối cảnh

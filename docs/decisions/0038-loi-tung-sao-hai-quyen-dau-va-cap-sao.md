@@ -1,7 +1,7 @@
 # ADR-0038: Lời từng sao của Toàn Thư quyển 1 và Trung Châu quyển 1 vào bài; lời "vì sao" theo cặp sao
 
 - **Ngày:** 2026-12-24
-- **Trạng thái:** đã làm trên nhánh `feat/tu-vi-bon-phan-con-no`, chờ CEO gộp. (Số 0037 ở PR #121.)
+- **Trạng thái:** có hiệu lực (PR #124, CEO duyệt gộp 24/12). (Số 0037 ở PR #121.)
 - **Người quyết:** cách làm do Claude chọn, trong kế hoạch dọn sạch Tử Vi CEO chốt 23/12
 
 ## Bối cảnh
