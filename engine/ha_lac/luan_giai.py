@@ -4,7 +4,7 @@ Paradigm (Iron Rule #4+6): Hà Lạc KHÔNG dự đoán "anh sẽ giàu". Hà L�
 **cấu trúc 2 quẻ + 12 hào trajectory** → giúp tri mệnh, biết mình ở giai đoạn nào
 trong tổng thể 84-90 năm cuộc đời.
 
-Source: Học Năng, _Bát Tự Hà Lạc Lược Khảo_, Saigon 1974.
+Nguồn: Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người», tr. 29–40 (sách soạn theo Học Năng, 1974).
 
 Algorithm:
 1. Tiên thiên quái → đọc nghĩa quẻ + nguyên đường (cốt mệnh)
@@ -38,29 +38,18 @@ ELEMENT_CONTROLS = {
     "mộc": "thổ", "thổ": "thủy", "thủy": "hỏa", "hỏa": "kim", "kim": "mộc",
 }
 
-# Position labels theo phase Tiên thiên (đời đầu - giữa)
-TIEN_PHASE_LABELS = {
-    1: "Tuổi thiếu thời / hạt giống bẩm sinh",
-    2: "Tuổi vào đời / mở rộng học vấn",
-    3: "Tuổi lập thân / xây nền nghiệp",
-    4: "Tuổi thành nhân / hôn nhân + xây gia đình",
-    5: "Tuổi viên mãn / đỉnh cao sự nghiệp đời đầu",
-    6: "Tuổi chuyển giao / kết thúc giai đoạn Tiên thiên",
-}
+# Tên mỗi chặng chỉ nói thứ tự của nó. Bản cũ gắn cho từng chặng một nội dung đời sống («tuổi lập thân»,
+# «đỉnh cao sự nghiệp»…) giống nhau cho mọi lá và không có trong sách; đã bỏ (ADR-0037).
+TIEN_PHASE_LABELS = {k: f"Đại vận thứ {k} của tiền vận" for k in range(1, 7)}
+HAU_PHASE_LABELS = {k: f"Đại vận thứ {k} của hậu vận" for k in range(1, 7)}
 
-# Position labels theo phase Hậu thiên (đời giữa - cuối)
-HAU_PHASE_LABELS = {
-    1: "Tuổi tái khởi / khởi đầu vận dụng",
-    2: "Tuổi cải mệnh / điều chỉnh hướng",
-    3: "Tuổi đẩy mạnh / phát triển bền vững",
-    4: "Tuổi truyền lại / chuyển giao thế hệ",
-    5: "Tuổi đạt đạo / chiêm nghiệm",
-    6: "Tuổi an dưỡng / kết thúc quỹ đạo",
-}
+LOI_DAI_VAN = "Mỗi hào là một đại vận. Sáu đại vận Tiên thiên là Tiền vận, sáu đại vận Hậu thiên là Hậu vận."
+LOI_NGUYEN_DUONG = "Hào Nguyên đường Tiên thiên là đại vận đầu tiên của Tiền vận và của cả cuộc đời."
+TRANG_DAI_VAN = 39
 
 
 METHOD_ID = "bat_tu_ha_lac_luan_giai_v1"
-SOURCE_REF = "Học Năng, _Bát Tự Hà Lạc Lược Khảo_, Saigon 1974."
+SOURCE_REF = "Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người», tr. 29–40."
 
 
 def _compose_overview(ha_lac_state: dict, address: str = "bạn") -> str:
@@ -70,12 +59,12 @@ def _compose_overview(ha_lac_state: dict, address: str = "bạn") -> str:
     hau = ha_lac_state["hau_thien_quai"]
     span = ha_lac_state["lifespan_span"]
     return (
-        f"**Tiên Thiên Quái** = {tien['name_vi']} (quẻ {tien['king_wen_index']}, "
-        f"thượng {tien['upper_trigram']} / hạ {tien['lower_trigram']}) — **cốt mệnh** của {address}. "
-        f"**Hậu Thiên Quái** = {hau['name_vi']} (quẻ {hau['king_wen_index']}, "
-        f"thượng {hau['upper_trigram']} / hạ {hau['lower_trigram']}) — **cách vận dụng** thực tế. "
-        f"Cuộc đời chia thành **12 hào** ~ {span['total_years']} năm (hào dương 9 năm, hào âm 6 năm). "
-        f"Mục đích Hà Lạc: KHÔNG dự đoán kết quả — phản chiếu cấu trúc 2 quẻ + đường đi 12 giai đoạn → tri mệnh."
+        f"**Quẻ Tiên thiên** của {address} là {tien['name_vi']} (quẻ {tien['king_wen_index']}, "
+        f"{tien['upper_trigram']} trên, {tien['lower_trigram']} dưới), ứng với tiền vận. "
+        f"**Quẻ Hậu thiên** là {hau['name_vi']} (quẻ {hau['king_wen_index']}, "
+        f"{hau['upper_trigram']} trên, {hau['lower_trigram']} dưới), ứng với hậu vận. "
+        f"Mười hai hào của hai quẻ là **mười hai đại vận**, cộng {span['total_years']} năm "
+        f"(hào dương 9 năm, hào âm 6 năm; Xuân Cang, «Tám chữ Hà Lạc», tr. 39)."
     )
 
 
@@ -94,9 +83,9 @@ def _luan_quai(quai: dict, role: str, phase_labels: dict[int, str]) -> dict:
         "nguyen_duong_line": nd_line,
         "nguyen_duong_phase": nd_phase,
         "narrative": (
-            f"{role} = **{quai['name_vi']}** (quẻ {quai['king_wen_index']}, "
-            f"{quai['upper_trigram']} trên {quai['lower_trigram']} dưới). "
-            f"Nguyên Đường rơi vào **hào {nd_line}**, chặng mở đầu: {nd_phase}."
+            f"{role}: **{quai['name_vi']}** (quẻ {quai['king_wen_index']}, "
+            f"{quai['upper_trigram']} trên, {quai['lower_trigram']} dưới). "
+            f"Hào nguyên đường là **hào {nd_line}**, đại vận mở đầu."
         ),
     }
 
@@ -110,36 +99,35 @@ def _compare_tien_hau(tien: dict, hau: dict) -> dict:
             "pattern": "trùng lặp",
             "narrative": (
                 f"Tiên thiên = Hậu thiên = **{tien['name_vi']}** — "
-                f"cuộc đời thuần khí, đặc tính bẩm sinh và vận dụng cùng 1 hướng. "
-                f"Hiếm gặp."
+                f"hai quẻ trùng nhau."
             ),
         }
     if tien_upper_el == hau_upper_el:
         pattern = "tỷ hòa"
-        rel = f"Cả hai thượng quái cùng hành {tien_upper_el.title()} → tỷ hòa, vận thuận."
+        rel = f"Cả hai thượng quái cùng hành {tien_upper_el.title()} ."
     elif ELEMENT_GENERATES[tien_upper_el] == hau_upper_el:
         pattern = "Tiên sinh Hậu"
         rel = (
             f"Thượng quái Tiên ({tien_upper_el.title()}) → sinh Hậu ({hau_upper_el.title()}) → "
-            f"vận thuận, cốt mệnh nuôi dưỡng cách vận dụng."
+            f"theo vòng tương sinh."
         )
     elif ELEMENT_GENERATES[hau_upper_el] == tien_upper_el:
         pattern = "Hậu sinh Tiên (nghịch)"
         rel = (
             f"Thượng quái Hậu ({hau_upper_el.title()}) → sinh Tiên ({tien_upper_el.title()}) → "
-            f"vận dụng quay lại nuôi cốt mệnh, nghịch nhưng có ích."
+            f"theo vòng tương sinh."
         )
     elif ELEMENT_CONTROLS[tien_upper_el] == hau_upper_el:
         pattern = "Tiên khắc Hậu"
         rel = (
             f"Thượng quái Tiên ({tien_upper_el.title()}) khắc Hậu ({hau_upper_el.title()}) → "
-            f"cốt mệnh cản trở cách vận dụng. Cần ý thức điều chỉnh."
+            f"theo vòng tương khắc."
         )
     elif ELEMENT_CONTROLS[hau_upper_el] == tien_upper_el:
         pattern = "Hậu khắc Tiên"
         rel = (
             f"Thượng quái Hậu ({hau_upper_el.title()}) khắc Tiên ({tien_upper_el.title()}) → "
-            f"cách vận dụng đi ngược cốt mệnh, áp lực + đột phá."
+            f"theo vòng tương khắc."
         )
     else:
         pattern = "trung tính"
@@ -153,6 +141,9 @@ def _compare_tien_hau(tien: dict, hau: dict) -> dict:
         "hau_upper_el": hau_upper_el,
         "narrative": rel,
     }
+
+
+from .van_nam import van_nam_dang_di as _van_nam_dang_di  # noqa: E402
 
 
 def _find_current_stage(trajectory: list[dict], current_age: int) -> dict | None:
@@ -186,10 +177,12 @@ def _luan_trajectory(ha_lac_state: dict, current_age: int | None, address: str =
         cur_label_set = TIEN_PHASE_LABELS if current["hexagram"] == "tien" else HAU_PHASE_LABELS
         current_phase_label = cur_label_set.get((current["stage_index"] - 1) % 6 + 1, "")
         current_narrative = (
-            f"Tuổi {current_age} → {address} đang ở **giai đoạn {current['stage_index']}/12**: "
-            f"{current['label']}. {current_phase_label}. "
-            f"Khí của giai đoạn này = {('Dương dài 9 năm' if current['polarity'] == 'yang' else 'Âm ngắn 6 năm')}"
-            + (". **Nguyên Đường** — giai đoạn chủ chốt!" if current["is_nguyen_duong"] else ".")
+            f"Tuổi {current_age} (tuổi ta, năm sinh tính là một tuổi): {address} đang ở "
+            f"**đại vận thứ {current['stage_index']} trong 12**, "
+            f"hào {current['line_position']} của quẻ {'Tiên thiên' if current['hexagram'] == 'tien' else 'Hậu thiên'} "
+            f"({'hào dương, 9 năm' if current['polarity'] == 'yang' else 'hào âm, 6 năm'}), "
+            f"tuổi {current['age_start']}–{current['age_end']}"
+            + (". Đây là hào nguyên đường." if current["is_nguyen_duong"] else ".")
         )
     else:
         current_narrative = (
@@ -203,37 +196,29 @@ def _luan_trajectory(ha_lac_state: dict, current_age: int | None, address: str =
         "stages": stages_enriched,
         "current": current,
         "current_narrative": current_narrative,
+        "van_nam": _van_nam_dang_di(current, current_age),
         "nguyen_duong_tien": nd_tien_line,
         "nguyen_duong_hau": nd_hau_line,
         "summary_narrative": (
-            f"12 hào ~ {ha_lac_state['lifespan_span']['total_years']} năm. "
-            f"Nguyên Đường Tiên thiên = hào {nd_tien_line}, chặng đầu tiên của nửa đời trước. "
-            f"Nguyên Đường Hậu thiên = hào {nd_hau_line}, chặng đầu tiên của nửa đời sau."
+            f"Mười hai đại vận cộng {ha_lac_state['lifespan_span']['total_years']} năm. "
+            f"Tiền vận khởi từ hào nguyên đường Tiên thiên (hào {nd_tien_line}); "
+            f"hậu vận khởi từ hào nguyên đường Hậu thiên (hào {nd_hau_line})."
         ),
     }
 
 
 def _bo_huong_for_stage(current_stage: dict | None, comparison: dict, address: str = "bạn") -> str:
-    """Bổ hướng cho giai đoạn hiện tại."""
+    """Đại vận đang đi, kèm câu sách về đại vận (Xuân Cang, «Tám chữ Hà Lạc», tr. 39). Không khuyên, không đoán."""
     if not current_stage:
-        return (
-            "Chưa xác định giai đoạn hiện tại. Nhìn vào quỹ đạo 12 hào, "
-            f"xem hào nào sắp tới gần tuổi {address}."
-        )
-    is_tien = current_stage["hexagram"] == "tien"
-    upper_el = comparison["tien_upper_el"] if is_tien else comparison["hau_upper_el"]
-    if current_stage.get("is_nguyen_duong"):
-        return (
-            f"Đang ở **Nguyên Đường** ({'Tiên thiên' if is_tien else 'Hậu thiên'}) — "
-            f"giai đoạn QUAN TRỌNG NHẤT của quẻ. Bổ Hướng: tập trung khí {upper_el.title()} "
-            f"(thuộc thượng quái), làm việc có hành quan trọng nhất đời. "
-            f"Đây là 6-9 năm 'cốt' của vận."
-        )
-    return (
-        f"Đang ở giai đoạn {'Tiên thiên' if is_tien else 'Hậu thiên'} bình thường. "
-        f"Bổ Hướng: theo khí thượng quái = {upper_el.title()}. "
-        f"Chú ý chuyển giao khi sang hào tiếp theo."
+        return f"Chưa xác định được đại vận đang đi. Sách: «{LOI_DAI_VAN}» (tr. {TRANG_DAI_VAN})"
+    que = "Tiên thiên" if current_stage["hexagram"] == "tien" else "Hậu thiên"
+    cau = (
+        f"Đang đi đại vận hào {current_stage['line_position']} của quẻ {que}, "
+        f"tuổi {current_stage['age_start']}–{current_stage['age_end']}."
     )
+    if current_stage.get("is_nguyen_duong") and current_stage["hexagram"] == "tien":
+        return f"{cau} Đây là hào nguyên đường. Sách: «{LOI_NGUYEN_DUONG}» (tr. {TRANG_DAI_VAN})"
+    return f"{cau} Sách: «{LOI_DAI_VAN}» (tr. {TRANG_DAI_VAN})"
 
 
 def compose_ha_lac_luan_giai(ha_lac_state: dict, current_age: int | None = None,
@@ -255,10 +240,10 @@ def compose_ha_lac_luan_giai(ha_lac_state: dict, current_age: int | None = None,
         raise ValueError("ha_lac_state must contain 'tien_thien_quai' key")
 
     tien_luan = _luan_quai(
-        ha_lac_state["tien_thien_quai"], "Tiên Thiên Quái — cốt mệnh", TIEN_PHASE_LABELS
+        ha_lac_state["tien_thien_quai"], "Quẻ Tiên thiên (tiền vận)", TIEN_PHASE_LABELS
     )
     hau_luan = _luan_quai(
-        ha_lac_state["hau_thien_quai"], "Hậu Thiên Quái — vận dụng", HAU_PHASE_LABELS
+        ha_lac_state["hau_thien_quai"], "Quẻ Hậu thiên (hậu vận)", HAU_PHASE_LABELS
     )
     comparison = _compare_tien_hau(
         ha_lac_state["tien_thien_quai"], ha_lac_state["hau_thien_quai"]
@@ -270,10 +255,8 @@ def compose_ha_lac_luan_giai(ha_lac_state: dict, current_age: int | None = None,
         "method_id": METHOD_ID,
         "source_ref": SOURCE_REF,
         "paradigm_guard": (
-            "Bát Tự Hà Lạc KHÔNG dự đoán anh sẽ X năm Y. "
-            "Phản chiếu cấu trúc 2 quẻ Kinh Dịch (Tiên thiên + Hậu thiên) + "
-            "12 hào trajectory ~84-90 năm. Mục đích: tri mệnh, biết mình ở đâu "
-            "trong tổng thể → chọn cách đi qua."
+            "Hà Lạc không đoán năm nào xảy ra việc gì. Mục này chỉ bày cấu trúc: hai quẻ Kinh Dịch "
+            "(Tiên thiên, Hậu thiên) và mười hai đại vận, lập theo phép của sách «Tám chữ Hà Lạc» (Xuân Cang, tr. 29–40)."
         ),
         "overview": _compose_overview(ha_lac_state, address),
         "tien_thien_luan": tien_luan,
@@ -284,8 +267,7 @@ def compose_ha_lac_luan_giai(ha_lac_state: dict, current_age: int | None = None,
         "lifespan": ha_lac_state["lifespan_span"],
         "notes": ha_lac_state.get("notes", []),
         "closing": (
-            "Hà Lạc = phái VN-specific (Học Năng 1974) kết hợp Hà Đồ + Lạc Thư + Tứ Trụ + Kinh Dịch. "
-            "Tiên thiên = MỆNH (cố kết). Hậu thiên = VẬN (lưu biến). "
-            "Cuộc đời = 12 hào, mỗi hào 6-9 năm. Tri mệnh thì không lo."
+            f"Sách: «{LOI_DAI_VAN}» Hào dương là đại vận chín năm, hào âm là đại vận sáu năm "
+            f"(Xuân Cang, «Tám chữ Hà Lạc», tr. {TRANG_DAI_VAN}). Lời từng quẻ, từng hào xem ở Kinh Dịch."
         ),
     }

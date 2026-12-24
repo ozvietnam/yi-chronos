@@ -1,18 +1,20 @@
-"""Nguyên đường (元堂) — the "starting hall" / moving line for a Hà Lạc hexagram.
+"""Hào nguyên đường của quẻ Tiên thiên, theo Xuân Cang, «Tám chữ Hà Lạc», tr. 33–36.
 
-Algorithm:
-- Birth-hour branch is yang (Tý..Tỵ) or yin (Ngọ..Hợi).
-- Walk the hexagram's lines bottom→top.
-- Yang hour: count ONLY yang lines (1-bits in our convention). The k-th yang
-  branch (Tý=1st, Sửu=2nd, ..., Tỵ=6th) determines which yang line is nguyên đường.
-- Yin hour: count ONLY yin lines. Ngọ=1st yin branch, Mùi=2nd, etc.
-- If the hour-rank exceeds the matching-parity line count → cycle modulo count.
-- Edge: zero matching-parity lines → degenerate; flag for manual review.
+Phép của sách (tr. 33–34):
+- Giờ khí Dương là Tý, Sửu, Dần, Mão, Thìn, Tỵ: đếm hào Dương, từ dưới lên, bắt đầu từ Tý.
+  Giờ khí Âm là Ngọ, Mùi, Thân, Dậu, Tuất, Hợi: đếm hào Âm, từ dưới lên, bắt đầu từ Ngọ.
+- Quẻ có 1, 2 hay 3 hào cùng tính với giờ: đếm HAI lần trên các hào ấy; chưa tới giờ sinh thì «đếm tiếp sang»
+  các hào khác tính, từ hào dưới cùng đếm lên.
+- Quẻ có 4 hay 5 hào cùng tính: đếm MỘT lần, rồi đếm tiếp sang các hào khác tính.
+- Quẻ Thuần Càn, Thuần Khôn: tra bảng 13 (tr. 35–36), tuỳ nam nữ và sinh sau Đông chí hay sau Hạ chí.
+  Bảng chép từ ảnh trang sách (bản máy đọc bị lộn cột).
 """
 
 from __future__ import annotations
 
 from .constants import YANG_BRANCHES, YIN_BRANCHES
+
+TRANG_NGUYEN_DUONG = "33–36"
 
 
 def hour_branch_rank(hour_branch: str) -> tuple[int, bool]:
@@ -24,52 +26,66 @@ def hour_branch_rank(hour_branch: str) -> tuple[int, bool]:
     raise ValueError(f"Unknown hour branch: {hour_branch!r}")
 
 
-def nguyen_duong_line(binary_top_down: str, hour_branch: str) -> tuple[int, list[str]]:
-    """Determine the moving line (1..6, bottom-up) for a hexagram + birth hour.
+def _que_thuan(la_can: bool, rank: int, is_yang_hour: bool, gender: str | None, sau_dong_chi: bool | None) -> tuple[int, str]:
+    """Bảng 13 a, b, c (tr. 35–36).
 
-    Returns (line_position, notes) where line_position is 1-indexed bottom-up.
-    If zero matching-parity lines, returns (1, [note]) as a defensive fallback.
-
-    v2 (2026-05-12, critique #6): `notes` always includes a `rationale` line
-    explaining WHY this line was chosen — for sage diễn giải.
+    Xếp thuận: giờ khí Dương ở hào 1, 2, 3 (Tý Mão hào 1, Sửu Thìn hào 2, Dần Tỵ hào 3); giờ khí Âm ở hào 4, 5, 6
+    (Ngọ Dậu hào 4, Mùi Tuất hào 5, Thân Hợi hào 6). Xếp nghịch: giờ khí Dương ở hào 6, 5, 4; giờ khí Âm ở hào 3, 2, 1.
+    - Càn của nam, Khôn của nữ (bảng 13 a): xếp thuận.
+    - Càn của nữ (bảng 13 b): sau Đông chí, trước Hạ chí thì xếp nghịch; sau Hạ chí, trước Đông chí thì xếp thuận.
+    - Khôn của nam (bảng 13 c): sau Hạ chí, trước Đông chí thì xếp nghịch; sau Đông chí, trước Hạ chí thì xếp thuận.
     """
-    notes: list[str] = []
-    rank, is_yang_hour = hour_branch_rank(hour_branch)
-
-    line_bits = [(6 - i, binary_top_down[i]) for i in range(6)]
-    line_bits.sort()
-
-    if is_yang_hour:
-        matching = [pos for pos, bit in line_bits if bit == "1"]
+    if gender not in ("nam", "nữ"):
+        raise ValueError("Quẻ Thuần Càn, Thuần Khôn cần biết nam hay nữ để tìm nguyên đường (bảng 13, tr. 35–36)")
+    ten = "Thuần Càn" if la_can else "Thuần Khôn"
+    if la_can == (gender == "nam"):
+        thuan, bang = True, "13 a"
     else:
-        matching = [pos for pos, bit in line_bits if bit == "0"]
+        if sau_dong_chi is None:
+            raise ValueError(f"Quẻ {ten} của {gender} cần biết sinh sau Đông chí hay sau Hạ chí (bảng 13, tr. 35–36)")
+        bang = "13 b" if la_can else "13 c"
+        thuan = (not sau_dong_chi) if la_can else sau_dong_chi
+    buoc = (rank - 1) % 3
+    if thuan:
+        hao = (1 + buoc) if is_yang_hour else (4 + buoc)
+    else:
+        hao = (6 - buoc) if is_yang_hour else (3 - buoc)
+    mua = "" if bang == "13 a" else (", sinh sau Đông chí và trước Hạ chí" if sau_dong_chi else ", sinh sau Hạ chí và trước Đông chí")
+    return hao, f"quẻ {ten} của {gender}{mua}: tra bảng {bang}"
 
-    if not matching:
-        notes.append(
-            f"rationale: Giờ {hour_branch} là giờ "
-            f"{'DƯƠNG (rank ' + str(rank) + ' trong Tý-Sửu-Dần-Mão-Thìn-Tỵ)' if is_yang_hour else 'ÂM (rank ' + str(rank) + ' trong Ngọ-Mùi-Thân-Dậu-Tuất-Hợi)'} "
-            f"nhưng quẻ {binary_top_down} không có hào cùng tính → suy biến, dùng hào 1 dự phòng."
-        )
-        return 1, notes
 
-    idx = (rank - 1) % len(matching)
-    selected = matching[idx]
+def nguyen_duong_line(
+    binary_top_down: str,
+    hour_branch: str,
+    *,
+    gender: str | None = None,
+    sau_dong_chi: bool | None = None,
+) -> tuple[int, list[str]]:
+    """Hào nguyên đường (1..6, đếm từ dưới lên) của quẻ Tiên thiên.
 
-    # Always emit a rationale (critique #6)
-    parity_vi = "dương (cương)" if is_yang_hour else "âm (nhu)"
-    bs = "Tý-Sửu-Dần-Mão-Thìn-Tỵ" if is_yang_hour else "Ngọ-Mùi-Thân-Dậu-Tuất-Hợi"
-    notes.append(
-        f"rationale: Giờ sinh {hour_branch} là giờ {parity_vi}, "
-        f"hạng {rank} trong nhóm 6 giờ cùng tính ({bs}). "
-        f"Quẻ {binary_top_down} có {len(matching)} hào {'dương' if is_yang_hour else 'âm'} "
-        f"tại vị trí {matching} (đếm bottom-up). "
-        f"Đối chiếu rank {rank} (mod {len(matching)} = {idx + 1}) → "
-        f"nguyên đường = hào {selected}."
-    )
+    `gender` và `sau_dong_chi` (True: sinh sau Đông chí, trước Hạ chí) chỉ cần cho quẻ Thuần Càn, Thuần Khôn.
+    """
+    rank, is_yang_hour = hour_branch_rank(hour_branch)
+    khi = "Dương" if is_yang_hour else "Âm"
+    nhom = "Tý, Sửu, Dần, Mão, Thìn, Tỵ" if is_yang_hour else "Ngọ, Mùi, Thân, Dậu, Tuất, Hợi"
 
-    if rank > len(matching):
-        notes.append(
-            f"Lưu ý: hour rank {rank} vượt số hào cùng tính ({len(matching)}) — "
-            f"quay vòng modulo, chọn hào thứ {idx + 1} trong danh sách."
-        )
-    return selected, notes
+    if binary_top_down in ("111111", "000000"):
+        hao, cach = _que_thuan(binary_top_down == "111111", rank, is_yang_hour, gender, sau_dong_chi)
+        return hao, [
+            f"rationale: Giờ {hour_branch} là giờ khí {khi}; {cach}, nguyên đường là hào {hao} "
+            f"(Xuân Cang, «Tám chữ Hà Lạc», tr. 35–36)."
+        ]
+
+    bit = "1" if is_yang_hour else "0"
+    cung = [6 - i for i in range(5, -1, -1) if binary_top_down[i] == bit]     # hào cùng tính với giờ, từ dưới lên
+    khac = [6 - i for i in range(5, -1, -1) if binary_top_down[i] != bit]     # hào khác tính, từ dưới lên
+    so_lan = 2 if len(cung) <= 3 else 1
+    day = cung * so_lan + khac
+    hao = day[rank - 1]
+    sang = rank > len(cung) * so_lan
+    return hao, [
+        f"rationale: Giờ {hour_branch} là giờ khí {khi}, thứ {rank} trong {nhom}. Quẻ có {len(cung)} hào {khi} "
+        f"(hào {', '.join(map(str, cung))}), nên đếm {'hai lần' if so_lan == 2 else 'một lần'} trên các hào ấy"
+        + (", chưa tới giờ sinh thì đếm tiếp sang các hào khác tính từ dưới lên" if sang else "")
+        + f": nguyên đường là hào {hao} (Xuân Cang, «Tám chữ Hà Lạc», tr. 33–34)."
+    ]

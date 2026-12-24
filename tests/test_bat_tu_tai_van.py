@@ -1,4 +1,5 @@
-"""Tests for engine.bat_tu.tai_van — Tài Vận analysis."""
+"""Tài vận trên lá mẫu 1988-06-05 23:30 (ngày Nhâm: tài là hỏa). Số mong đợi tính tay từ bốn trụ.
+Quy tắc chung của sổ câu sách: `tests/test_bat_tu_so_doi_song.py`."""
 from __future__ import annotations
 
 import pytest
@@ -6,141 +7,63 @@ import pytest
 from engine.bat_tu import analyze_tai_van, cast_bat_tu
 
 
-@pytest.fixture
-def founder_state():
-    return cast_bat_tu(
-        birth_datetime_local="1988-06-05T23:30",
-        timezone="Asia/Ho_Chi_Minh",
-        gender="nam",
-    )
+@pytest.fixture(scope="module")
+def st():
+    return cast_bat_tu(birth_datetime_local="1988-06-05T23:30", timezone="Asia/Ho_Chi_Minh", gender="nam")
 
 
-@pytest.fixture
-def founder_tv(founder_state):
-    return analyze_tai_van(founder_state)
+@pytest.fixture(scope="module")
+def tv(st):
+    return analyze_tai_van(st)
 
 
-# ─── Structure ──────────────────────────────────────────────────────────────
+def test_cac_muc(tv):
+    for k in ("method_id", "source_ref", "paradigm_guard", "tai_map", "dm_tai_balance", "loi_sach", "loi_sach_rong",
+              "tom_dem", "dai_van_tai_timing", "loi_van", "closing"):
+        assert k in tv, k
+    assert tv["method_id"] == "bat_tu_tai_van_v2" and "chương 18" in tv["source_ref"]
 
 
-def test_method_id(founder_tv):
-    assert founder_tv["method_id"] == "bat_tu_tai_van_v1"
+def test_bo_loi_tu_dat(tv):
+    """Sáu «pattern kinh điển», «chiến lược», điểm từng vận trước đây không có trang sách nào."""
+    for k in ("patterns", "strategy", "sources"):
+        assert k not in tv, k
+    assert all("score" not in c and "verdict" not in c for c in tv["dai_van_tai_timing"])
+    assert "không đoán giàu hay nghèo" in tv["paradigm_guard"]
 
 
-def test_source_ref_cites_thieu_vi_hoa(founder_tv):
-    assert "Thiệu Vĩ Hoa" in founder_tv["source_ref"]
+def test_tai_cua_la_mau_chi_co_dinh_tang_trong_ngo(tv):
+    m = tv["tai_map"]
+    assert m["hanh_tai"] == "hỏa"
+    assert (m["total_chinh_tai"], m["total_thien_tai"], m["total_count"]) == (1, 0, 1)
+    o = m["chinh_tai_positions"][0]
+    assert (o["stem"], o["branch"], o["position"], o["type"]) == ("Đinh", "Ngọ", "month", "tang")
 
 
-def test_all_sections(founder_tv):
-    required = [
-        "method_id", "source_ref", "paradigm_guard",
-        "tai_map", "dm_tai_balance", "patterns", "sources",
-        "dai_van_tai_timing", "strategy", "closing",
-    ]
-    for key in required:
-        assert key in founder_tv
+def test_nhat_chu_nhuoc_theo_phep_cham_diem(tv, st):
+    b = tv["dm_tai_balance"]
+    assert b["nhat_chu"] == "nhược" and b["ty_le_phe_minh"] == st["ngu_hanh"]["day_master_assessment"]["ty_le_phe_minh"] < 40
+    assert round(b["do_tai"]) == 25 and b["nhom_nhieu_nhat"] == "quan_sat"
+    assert "tr. 331–355" in b["narrative"] and "mốc là 40%" in b["narrative"]
 
 
-def test_paradigm_no_predict(founder_tv):
-    assert "KHÔNG dự đoán" in founder_tv["paradigm_guard"]
+def test_cau_sach_tai_nen_tang_an(tv):
+    """Tài không lộ trên can nào, chỉ tàng trong chi tháng: khớp câu tr. 520."""
+    ma = {c["ma"]: c for c in tv["loi_sach"]}
+    assert "tv_tai_tang" in ma and "tv_tai_lo" not in ma
+    assert ma["tv_tai_tang"]["trang"] == 520 and "tàng" in ma["tv_tai_tang"]["cau"]
+    assert tv["tom_dem"]["so_cau_trong_so"] == 25
 
 
-# ─── Founder-specific ───────────────────────────────────────────────────────
+def test_dai_van_ghi_hanh_khong_cham_diem(tv):
+    assert len(tv["dai_van_tai_timing"]) == 8
+    theo = {(c["stem"], c["branch"]): c for c in tv["dai_van_tai_timing"]}
+    assert theo[("Canh", "Thân")]["trung_hi"] and not theo[("Canh", "Thân")]["trung_dung"]      # kim là hỉ thần
+    assert theo[("Nhâm", "Tuất")]["trung_dung"]                                                  # thủy là dụng thần
+    assert theo[("Bính", "Dần")]["la_van_xet"] and theo[("Bính", "Dần")]["trung_ky"]            # hỏa: tài, cũng là kỵ thần
+    assert tv["loi_van"]["trang"] == 382 and "tr. 284" in tv["loi_van"]["narrative"]
 
 
-def test_founder_tai_map_chinh_tai(founder_tv):
-    """Founder has 1 Chính Tài (Đinh hỏa, tàng Trụ Tháng Ngọ), no Thiên Tài."""
-    tm = founder_tv["tai_map"]
-    assert tm["total_chinh_tai"] == 1
-    assert tm["total_thien_tai"] == 0
-
-
-def test_founder_dm_tai_balance_warning(founder_tv):
-    """Day Master Nhâm nhược → cần cứu thân trước khi gánh Tài."""
-    balance = founder_tv["dm_tai_balance"]
-    assert "nhược — Cần cứu thân trước" in balance["status"]
-
-
-def test_founder_patterns_include_tai_quan(founder_tv):
-    """Founder must detect Tài-Quan tương sinh pattern."""
-    names = {p["name"] for p in founder_tv["patterns"]}
-    assert "Tài-Quan tương sinh" in names
-
-
-def test_founder_patterns_thuc_thuong_sinh_tai(founder_tv):
-    """Founder also has Thực Thương + Tài → Thực Thương sinh Tài."""
-    names = {p["name"] for p in founder_tv["patterns"]}
-    assert "Thực Thương sinh Tài" in names
-
-
-def test_founder_kiep_tai_warning(founder_tv):
-    """Founder has Kiếp Tài + Tài → cảnh báo."""
-    names = {p["name"] for p in founder_tv["patterns"]}
-    assert "Kiếp Tài đoạt Tài" in names
-
-
-def test_founder_sources_chinh_tai(founder_tv):
-    """Founder's source is Chính Tài (only Chính Tài present, no Thiên)."""
-    sources = founder_tv["sources"]
-    types = [s["type"] for s in sources]
-    assert "Chính Tài" in types
-
-
-def test_founder_dai_van_timing_8_cycles(founder_tv):
-    """Founder Đại Vận has 8 cycles → all should be evaluated."""
-    timing = founder_tv["dai_van_tai_timing"]
-    assert len(timing) == 8
-    for c in timing:
-        assert c["verdict"] in {"tài lộc kích hoạt", "tài lộc bình", "tài lộc yên"}
-        assert c["mark"] in {"✦", "·", "○"}
-        assert "score" in c
-
-
-def test_founder_strategy_has_warnings(founder_tv):
-    """Founder cấu hình Kiếp Tài đoạt Tài should produce warning strategy."""
-    strategy = founder_tv["strategy"]
-    assert len(strategy) >= 2
-    # Should have at least one warning (⚠)
-    warnings = [s for s in strategy if s.startswith("⚠")]
-    assert len(warnings) >= 1
-
-
-# ─── Other charts ───────────────────────────────────────────────────────────
-
-
-def test_other_chart_works():
-    state = cast_bat_tu(
-        birth_datetime_local="1995-08-15T14:00",
-        timezone="Asia/Ho_Chi_Minh",
-        gender="nữ",
-    )
-    tv = analyze_tai_van(state)
-    assert tv["method_id"]
-    assert tv["tai_map"]["total_count"] >= 0
-
-
-def test_invalid_state_rejected():
+def test_thieu_tu_tru_thi_bao_loi():
     with pytest.raises(ValueError, match="tu_tru"):
         analyze_tai_van({})
-
-
-# ─── Patterns logic ─────────────────────────────────────────────────────────
-
-
-def test_patterns_have_actionable(founder_tv):
-    """Each pattern must include actionable advice."""
-    for p in founder_tv["patterns"]:
-        assert p.get("actionable")
-        assert len(p["actionable"]) > 30
-
-
-def test_no_predict_phrases(founder_tv):
-    """Forbidden predict phrases must not appear (excl paradigm_guard)."""
-    narrative_text = (
-        founder_tv["dm_tai_balance"]["narrative"]
-        + " " + founder_tv["closing"]
-        + " " + " ".join(p["narrative"] for p in founder_tv["patterns"])
-    ).lower()
-    forbidden = ["chắc chắn giàu", "sẽ giàu năm", "chắc chắn phá sản"]
-    for f in forbidden:
-        assert f not in narrative_text

@@ -7,9 +7,7 @@ Foundation for the upcoming Bát Tự Hà Lạc cross-module (mục 5.1 in the p
 """
 
 from .ai_chat import chat_about_chart
-from .auspicious_event import pick_auspicious_dates
-from .cach_cuc_extended import detect_extreme_pattern
-from .causal_reasoning import analyze_causal_reasoning
+from .cach_cuc import nhan_cach_dac_biet
 from .cast import METHOD_ID, SOURCE_REF, cast_bat_tu
 from .compatibility import analyze_compatibility
 from .hon_nhan import analyze_hon_nhan
@@ -28,14 +26,13 @@ __all__ = [
     "SOURCE_REF",
     "analyze_compatibility",
     "analyze_hon_nhan",
-    "pick_auspicious_dates",
     "analyze_luu_nien",
     "analyze_su_nghiep",
     "analyze_suc_khoe",
     "analyze_tai_van",
     "cast_bat_tu",
     "compose_luan_giai",
-    "detect_extreme_pattern",
+    "nhan_cach_dac_biet",
     "extract_tu_tru",
     "thap_than_of",
 ]

@@ -252,9 +252,8 @@ def _compose_cover(birth: str, gender: str, tu_tru: dict) -> str:
     <b>Ngày phát hành</b>: {datetime.now().strftime('%d/%m/%Y %H:%M')}
   </div>
   <div class="paradigm-quote">
-    "Tử Bình KHÔNG dự đoán anh sẽ giàu hay nghèo. Tử Bình phản chiếu cấu trúc khí
-    bẩm sinh + lưu biến → giúp tri mệnh + chọn cách đi qua. Mệnh cố kết, vận lưu biến."
-    <br>— Iron Rule #4 + #6 (YI-CHRONOS paradigm)
+    Bản này đọc cấu trúc của lá số theo sách, kèm số trang. Nó không đoán trước việc gì sẽ xảy ra,
+    và không thay cho lời khuyên của thầy thuốc hay người có chuyên môn.
   </div>
 </div>
 """
@@ -262,23 +261,21 @@ def _compose_cover(birth: str, gender: str, tu_tru: dict) -> str:
 
 def _compose_luan_giai_section(luan: dict) -> str:
     """Compose luận giải tổng hợp section."""
-    parts = ["<h2>I. Luận Giải Tổng Hợp</h2>"]
+    parts = ["<h2>I. Bài luận theo sách của Thiệu Vĩ Hoa</h2>"]
     parts.append(f'<div class="paradigm-note">{_render_md_bold(luan["paradigm_guard"])}</div>')
     parts.append(f'<p>{_render_md_bold(luan["overview"])}</p>')
 
     # Cường độ
     c = luan["cuong_do_nhat_chu"]
-    parts.append(f'<h3>Cường độ Nhật Chủ</h3>')
+    parts.append(f'<h3>Nhật chủ vượng hay nhược</h3>')
     parts.append(f'<p><span class="tag">{_safe_text(c["label"].upper())}</span> '
-                 f'Support {c["support_score"]} · Drain {c["drain_score"]} · Δ {c["diff"]:.1f}</p>')
+                 f'Phe mình {c["ty_le_phe_minh"]}% · mốc của sách 40%</p>')
     parts.append(f'<p>{_render_md_bold(c["narrative"])}</p>')
 
     # Ngũ hành
     n = luan["ngu_hanh_balance"]
-    parts.append(f'<h3>Ngũ Hành Balance</h3>')
+    parts.append(f'<h3>Ngũ hành theo số độ</h3>')
     parts.append(f'<p>{_render_md_bold(n["narrative"])}</p>')
-    if n.get("can_bo"):
-        parts.append(f'<p>🎯 <b>Cần Bổ</b>: {", ".join(n["can_bo"])}</p>')
 
     # Cách Cục
     cc = luan["cach_cuc_luan"]
@@ -289,87 +286,98 @@ def _compose_luan_giai_section(luan: dict) -> str:
     # Extreme pattern (nếu có)
     ext = luan.get("extreme_pattern_luan")
     if ext:
-        parts.append(f'<h3>{_safe_text(ext["type_label"])} — PARADIGM ĐẢO NGƯỢC</h3>')
+        parts.append(f'<h3>{_safe_text(ext["type_label"])}</h3>')
         parts.append(f'<div class="section-block warning">'
                      f'<p>{_render_md_bold(ext["narrative"])}</p></div>')
 
     # Dụng Thần
     dt = luan["dung_than_luan"]
-    parts.append(f'<h3>Dụng Thần — thuốc cứu mệnh</h3>')
+    parts.append(f'<h3>Dụng thần, hỉ thần, kỵ thần</h3>')
     parts.append(f'<p>{_render_md_bold(dt["narrative"])}</p>')
 
     # Thập Thần dominant
     tt = luan["thap_than_pattern"]
     if tt.get("profiles"):
-        parts.append(f'<h3>Thập Thần nổi bật</h3>')
+        parts.append(f'<h3>Mười thần lộ trên can</h3>')
         for p in tt["profiles"]:
-            parts.append(f'<h4>{_safe_text(p["name"])} (trọng số {p["weight"]:.0f})</h4>')
-            parts.append(f'<p><b>Tích cực</b>: {_safe_text(p["tich_cuc"])}</p>')
-            parts.append(f'<p><b>Tiêu cực</b>: {_safe_text(p["tieu_cuc"])}</p>')
-            parts.append(f'<p>{_render_md_bold(p["cong_nang"])}</p>')
+            parts.append(f'<h4>{_safe_text(p["name"])} ({_safe_text(", ".join(p["positions"]))})</h4>')
+            parts.append(f'<p>{_render_md_bold(p["narrative"])}</p>')
 
     # Favorable + warnings
     if luan.get("favorable_combinations"):
-        parts.append(f'<h3>Cấu hình thuận lợi</h3>')
+        parts.append(f'<h3>Tổ hợp mười thần sách khen</h3>')
         for fc in luan["favorable_combinations"]:
             parts.append(f'<div class="section-block favorable">'
                          f'<b>✦ {_safe_text(fc["name"])}</b><br>{_safe_text(fc["narrative"])}</div>')
     if luan.get("warnings"):
-        parts.append(f'<h3>Cảnh báo</h3>')
+        parts.append(f'<h3>Tổ hợp mười thần sách dặn dè chừng</h3>')
         for w in luan["warnings"]:
             parts.append(f'<div class="section-block warning">'
                          f'<b>⚠ {_safe_text(w["name"])}</b><br>{_safe_text(w["narrative"])}</div>')
 
     # Đại Vận current
     dv = luan["dai_van_current"]
-    parts.append(f'<h3>Đại Vận hiện tại</h3>')
+    parts.append(f'<h3>Đại vận đang đi</h3>')
     parts.append(f'<p>{_render_md_bold(dv["narrative"])}</p>')
 
     # Bổ Hướng
     bh = luan["bo_huong"]
-    parts.append(f'<h3>🎯 Bổ Hướng (actionable)</h3>')
+    parts.append(f'<h3>Bổ theo dụng thần</h3>')
     parts.append(f'<p>{_render_md_bold(bh["narrative"])}</p>')
     if bh.get("recommend"):
         parts.append('<table><tr><th>Loại</th><th>Hành</th><th>Nghề</th><th>Màu</th><th>Phương</th></tr>')
         for key, rec in bh["recommend"].items():
             parts.append(
-                f'<tr><td>{"★ Dụng" if key=="dung" else "Hỷ"}</td>'
-                f'<td>{_safe_text(rec["element"].title())}</td>'
-                f'<td>{_safe_text(", ".join(rec["nghe_nghiep"][:3]))}</td>'
+                f'<tr><td>{"★ Dụng thần" if key=="dung" else "Hỉ thần"}</td>'
+                f'<td>{_safe_text(rec["element"])}</td>'
+                f'<td>{_safe_text(", ".join(rec["nghe_nghiep"]))}</td>'
                 f'<td>{_safe_text(", ".join(rec["mau_sac"]))}</td>'
                 f'<td>{_safe_text(", ".join(rec["phuong_vi"]))}</td></tr>'
             )
         parts.append('</table>')
+
+    for khoa, tieu_de in (("muoi_than_tru", "Mười thần ở từng trụ"), ("tinh_cach", "Câu của chương «Tính cách»")):
+        cau = (luan.get(khoa) or {}).get("loi_sach") or []
+        if cau:
+            parts.append(f"<h3>{tieu_de}</h3>")
+            parts += [f'<div class="section-block"><b>{_safe_text(c["name"])}</b><br>{_safe_text(c["narrative"])}</div>'
+                      for c in cau]
 
     parts.append(f'<div class="closing">{_render_md_bold(luan["closing"])}</div>')
     return "\n".join(parts)
 
 
 def _compose_luu_nien_section(luu_nien: dict) -> str:
-    parts = [f'<h2>II. Lưu Niên {luu_nien["target_year"]}</h2>']
+    parts = [f'<h2>II. Lưu niên {luu_nien["target_year"]}</h2>']
     parts.append(f'<div class="paradigm-note">{_render_md_bold(luu_nien["paradigm_guard"])}</div>')
     ln = luu_nien["luu_nien"]
-    parts.append(f'<p><b>Năm {ln["year_solar"]} = {_safe_text(ln["stem"])} {_safe_text(ln["branch"])}</b> '
-                 f'({_safe_text(ln["stem_element"])}/{_safe_text(ln["branch_element"])}) — '
-                 f'Thập Thần năm: <b>{_safe_text(ln["thap_than_vs_dm"])}</b></p>')
+    parts.append(f'<p><b>Năm {ln["year_solar"]}: {_safe_text(ln["stem"])} {_safe_text(ln["branch"])}</b> '
+                 f'(can {_safe_text(ln["stem_element"])}, chi {_safe_text(ln["branch_element"])}). '
+                 f'Can năm là <b>{_safe_text(ln["thap_than_vs_dm"])}</b> của nhật chủ.</p>')
 
     ov = luu_nien["overall_verdict"]
     polarity_class = "favorable" if "thuận" in ov["verdict"] else ("warning" if "thử thách" in ov["verdict"] else "")
     parts.append(f'<div class="section-block {polarity_class}">')
-    parts.append(f'<p><span class="tag">{_safe_text(ov["verdict"].upper())}</span></p>')
+    parts.append(f'<p><span class="tag">{_safe_text(ov.get("nhan", ""))}</span></p>')
     parts.append(f'<p>{_render_md_bold(ov["narrative"])}</p></div>')
 
-    # 12 tháng
+    parts.append('<h3>Dấu hiệu «năm hạn» sách kê</h3>')
+    parts.append(f'<p>{_safe_text(luu_nien.get("nam_han_ghi_chu", ""))}</p>')
+    for h in luu_nien.get("nam_han") or []:
+        parts.append(f'<div class="section-block"><b>tr. {h["trang"]}</b><br>«{_safe_text(h["cau"])}»<br>'
+                     f'{_safe_text(h["vi_sao"])}</div>')
+
     if luu_nien.get("luu_nguyet"):
-        parts.append('<h3>12 Tháng Lưu Nguyệt</h3>')
-        parts.append('<table><tr><th>T</th><th>Tiết</th><th>Can-Chi</th><th>Thập Thần</th><th>Verdict</th></tr>')
+        parts.append('<h3>Mười hai tháng theo tiết khí</h3>')
+        parts.append('<table><tr><th>Tháng</th><th>Tiết</th><th>Can chi</th><th>Mười thần</th>'
+                     '<th>So với dụng thần</th></tr>')
         for m in luu_nien["luu_nguyet"]:
             parts.append(
                 f'<tr><td>{m["month_index"]}</td>'
                 f'<td>{_safe_text(m["tiet_khi"])}</td>'
                 f'<td>{_safe_text(m["stem"])} {_safe_text(m["branch"])}</td>'
                 f'<td>{_safe_text(m["thap_than"])}</td>'
-                f'<td>{_safe_text(m["short_marker"])} {_safe_text(m["verdict"])}</td></tr>'
+                f'<td>{_safe_text(m.get("nhan", ""))}</td></tr>'
             )
         parts.append('</table>')
 
@@ -405,42 +413,37 @@ def _compose_life_domain_section(title: str, data: dict, sections_layout: list[t
 
 
 def _compose_ha_lac_section(ha_lac_luan: dict) -> str:
-    parts = ['<h2>VII. Bát Tự Hà Lạc (Học Năng 1974)</h2>']
+    parts = ['<h2>VII. Hà Lạc: hai quẻ và mười hai đại vận</h2>']
     parts.append(f'<div class="paradigm-note">{_safe_text(ha_lac_luan["paradigm_guard"])}</div>')
     parts.append(f'<p>{_render_md_bold(ha_lac_luan["overview"])}</p>')
 
     # 2 quẻ
     t = ha_lac_luan["tien_thien_luan"]
     h = ha_lac_luan["hau_thien_luan"]
-    parts.append('<table><tr><th>Vai trò</th><th>Quẻ</th><th>Thượng / Hạ</th><th>Nguyên Đường</th></tr>')
-    parts.append(f'<tr><td>Tiên Thiên (cốt mệnh)</td>'
+    parts.append('<table><tr><th>Quẻ</th><th>Tên quẻ</th><th>Quẻ trên / quẻ dưới</th><th>Nguyên đường</th></tr>')
+    parts.append(f'<tr><td>Tiên thiên (tiền vận)</td>'
                  f'<td><b>{_safe_text(t["name_vi"])}</b> (quẻ {t["king_wen"]})</td>'
                  f'<td>{_safe_text(t["upper_trigram"])} / {_safe_text(t["lower_trigram"])}</td>'
                  f'<td>hào {t["nguyen_duong_line"]}</td></tr>')
-    parts.append(f'<tr><td>Hậu Thiên (vận dụng)</td>'
+    parts.append(f'<tr><td>Hậu thiên (hậu vận)</td>'
                  f'<td><b>{_safe_text(h["name_vi"])}</b> (quẻ {h["king_wen"]})</td>'
                  f'<td>{_safe_text(h["upper_trigram"])} / {_safe_text(h["lower_trigram"])}</td>'
                  f'<td>hào {h["nguyen_duong_line"]}</td></tr>')
     parts.append('</table>')
 
-    # Comparison
-    parts.append(f'<h3>So sánh Tiên ↔ Hậu</h3>')
-    parts.append(f'<p><b>{_safe_text(ha_lac_luan["comparison"]["pattern"])}</b> — '
-                 f'{_safe_text(ha_lac_luan["comparison"]["narrative"])}</p>')
-
     # 12 hào
     tj = ha_lac_luan["trajectory_luan"]
-    parts.append(f'<h3>Quỹ Đạo 12 Hào</h3>')
+    parts.append(f'<h3>Mười hai đại vận</h3>')
     parts.append(f'<p>{_safe_text(tj["summary_narrative"])}</p>')
     if tj.get("current"):
         parts.append(f'<p>{_render_md_bold(tj["current_narrative"])}</p>')
-    parts.append('<table><tr><th>S</th><th>Hexagram</th><th>Hào</th><th>Tuổi</th><th>Phase</th></tr>')
+    parts.append('<table><tr><th>Chặng</th><th>Quẻ</th><th>Hào</th><th>Tuổi</th><th>Thứ tự</th></tr>')
     for s in tj["stages"]:
         marker = "★ " if s["is_current"] else ("● " if s["is_nguyen_duong"] else "")
         parts.append(
             f'<tr><td>{marker}{s["stage_index"]}</td>'
-            f'<td>{"Tiên" if s["hexagram"]=="tien" else "Hậu"}</td>'
-            f'<td>hào {s["line_position"]} ({s["polarity"]}, {s["years_span"]}n)</td>'
+            f'<td>{"Tiên thiên" if s["hexagram"]=="tien" else "Hậu thiên"}</td>'
+            f'<td>hào {s["line_position"]} ({"dương" if s["polarity"] == "yang" else "âm"}, {s["years_span"]} năm)</td>'
             f'<td>{s["age_start"]}-{s["age_end"]}</td>'
             f'<td>{_safe_text(s["phase_label"])}</td></tr>'
         )
@@ -494,7 +497,8 @@ def compose_bao_menh_html(
     suc_khoe = analyze_suc_khoe(state)
     ha_lac_state = cast_ha_lac(birth_datetime_local=birth_datetime_local,
                                 timezone=timezone, gender=gender)
-    ha_lac_luan = compose_ha_lac_luan_giai(ha_lac_state, current_age=current_age)
+    from engine.ha_lac import tuoi_ha_lac
+    ha_lac_luan = compose_ha_lac_luan_giai(ha_lac_state, current_age=tuoi_ha_lac(ha_lac_state))
 
     # Compose body
     body_parts = [
@@ -502,31 +506,36 @@ def compose_bao_menh_html(
         _compose_luan_giai_section(luan),
         _compose_luu_nien_section(luu_nien),
         _compose_life_domain_section(
-            "III. Hôn Nhân",
+            "III. Hôn nhân",
             hon_nhan,
-            [("cung_phoi", "Cung Phối"), ("partner_star", "Star Vợ/Chồng"),
-             ("warnings", "Cảnh báo"), ("overall", "Đánh giá tổng")],
+            [("cung_phoi", "Cung phối hôn (chi ngày)"), ("partner_star", "Sao vợ, sao chồng"), ("overall", "Phép đếm"),
+             ("loi_sach", "Câu của chương «Hôn nhân» khớp với lá"), ("timing_suggestions", "Vận cưới hỏi theo sách")],
         ),
         _compose_life_domain_section(
-            "IV. Sự Nghiệp",
+            "IV. Sự nghiệp",
             su_nghiep,
-            [("cach_cuc_summary", "Cách Cục Summary"),
-             ("career_patterns", "Patterns"),
-             ("dominant_thap_than_styles", "Thập Thần Styles")],
+            [("nghe_theo_hanh", "Nghề và phương theo hành của dụng thần, hỉ thần"),
+             ("dominant_thap_than_styles", "Mười thần lộ trên can"),
+             ("tom_dem", "Phép đếm"),
+             ("loi_sach", "Câu của chương «Quan vận» khớp với lá"),
+             ("loi_van", "Về vận")],
         ),
         _compose_life_domain_section(
-            "V. Tài Vận",
+            "V. Tài vận",
             tai_van,
-            [("dm_tai_balance", "DM-Tài Balance"),
-             ("patterns", "Patterns"),
-             ("strategy", "Chiến lược")],
+            [("tai_map", "Tài trong lá"), ("dm_tai_balance", "Nhật chủ so với tài"),
+             ("tom_dem", "Phép đếm"),
+             ("loi_sach", "Câu của chương «Tài vận» khớp với lá"),
+             ("loi_van", "Về vận")],
         ),
         _compose_life_domain_section(
-            "VI. Sức Khỏe",
+            "VI. Sức khỏe",
             suc_khoe,
-            [("constitution", "Tinh khí thần"),
-             ("tang_phu_warnings", "Tạng phủ cảnh báo"),
-             ("dietary", "Dietary")],
+            [("imbalance", "Số độ từng hành"),
+             ("tang_phu_warnings", "Hai hành lệch nhất và tạng phủ sách xếp"),
+             ("constitution", "Hành của nhật chủ"),
+             ("tom_dem", "Phép đếm"),
+             ("loi_sach", "Câu của chương «Bệnh tật» khớp với lá")],
         ),
         _compose_ha_lac_section(ha_lac_luan),
         # Citation footer
@@ -534,9 +543,8 @@ def compose_bao_menh_html(
         '<b>Nguồn</b>: ',
         'Thiệu Vĩ Hoa & Trần Viên — <i>Dự đoán theo Tứ trụ</i> (NXB Văn hóa Thông tin, '
         'dịch giả Nguyễn Văn Mậu, tái bản lần 4). ',
-        'Học Năng — <i>Bát Tự Hà Lạc Lược Khảo</i> (Saigon 1974). ',
-        'Hoàng Đế Nội Kinh + Tử Bình Chân Thuyên. ',
-        f'<br>Generated by YI-CHRONOS · {datetime.now().strftime("%Y-%m-%d %H:%M")}',
+        'Xuân Cang — <i>Tám chữ Hà Lạc và quỹ đạo đời người</i>, tr. 29–40. ',
+        f'<br>YI-CHRONOS lập ngày {datetime.now().strftime("%Y-%m-%d %H:%M")}',
         '</div>',
     ]
     body = "\n".join(body_parts)

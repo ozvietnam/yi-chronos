@@ -32,7 +32,7 @@
 
 ## 🔗 Engine + ứng dụng
 
-- Engine: `engine/bat_tu/auspicious_event.py` (đã wire — chọn ngày theo Bát Tự)
+- Engine: `engine/yi_wiki/auspicious_day.py` (lịch ngày theo sách «Chọn việc theo lịch âm»: hoàng đạo, hắc đạo, ngày kỵ tuổi; không chấm điểm — ADR-0037, bổ sung 20). Máy chấm điểm `engine/bat_tu/auspicious_event.py` đã gỡ ngày 24/12/2026 vì không có nguồn và không nơi nào gọi.
 - API: `/api/bat-tu/auspicious-day`
 - UI: `AuspiciousDayPanel.vue`
 - Cross-reference: nguyen-ly-chon-ngay-theo-bat-tu-ha-lac (folder 02)

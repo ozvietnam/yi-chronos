@@ -150,6 +150,10 @@ def _bat_tu(chart: dict, cau_hoi: str) -> str:
         dong.append(f"Dụng thần theo độ mạnh yếu: {dt['dung_than_element']} ({dt.get('dung_than_role_vi', '')})."
                     + (f" Theo khí hậu tháng sinh thì cần {dt['climate_dung_than']} ({dt.get('climate_reason', '')})." if dt.get("climate_dung_than") else "")
                     + (" Hai phép không cùng ý: nêu cả hai, đừng chốt một." if dt.get("strength_climate_agree") is False else ""))
+        if (hai := dt.get("cach_doc_thu_hai")):
+            dong.append(f"Lá này sách đọc được hai cách: nếu coi nhật chủ là {hai['coi_nhat_chu_la']} thì dụng thần là "
+                        f"{hai['dung_than_element']} ({hai.get('dung_than_role_vi', '')}), kỵ thần {hai['ky_than_element']}. "
+                        "Nêu cả hai cách đọc, đừng chốt một.")
     if than := b.get("than_sat"):
         dong.append("Thần sát: " + ", ".join(dict.fromkeys(f"{x['name']} (trụ {dict(year='năm', month='tháng', day='ngày', hour='giờ').get(x.get('found_at_pillar'), '?')})" for x in than)) + ".")
     dv = b.get("dai_van") or {}
@@ -203,7 +207,11 @@ def _ha_lac(chart: dict, cau_hoi: str) -> str:
         dong += [f"  > Lời hào (Kinh Dịch, bản Ngô Tất Tố): {hao[nd]}"] if hao.get(nd) else []
     if co_loi < 2:                                 # không có lời Kinh thì sage chỉ còn cách tự đặt
         return ""
-    tuoi = ((chart.get("bat_tu") or {}).get("dai_van") or {}).get("current_age")
+    if "nam_sinh" in h:                        # Hà Lạc đếm năm sinh là tuổi 1 («Tám chữ Hà Lạc», tr. 40, 43)
+        from engine.ha_lac.cast import tuoi_ha_lac
+        tuoi = tuoi_ha_lac(h)
+    else:
+        tuoi = ((chart.get("bat_tu") or {}).get("dai_van") or {}).get("current_age")
     chang = next((x for x in h.get("decade_trajectory") or [] if isinstance(tuoi, int) and x["age_start"] <= tuoi <= x["age_end"]), None)
     if chang:
         q = h["tien_thien_quai" if chang["hexagram"] == "tien" else "hau_thien_quai"]

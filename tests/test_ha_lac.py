@@ -118,15 +118,19 @@ def test_assemble_tien_thien_yang_year_nu_swaps():
     assert hex_ref.lower_trigram == "Càn"
 
 
-def test_assemble_tien_thien_flags_jigong_5():
-    """Reduced number = 5 triggers a low-confidence note."""
+def test_assemble_tien_thien_so_5_theo_luat_tam_nguyen():
+    """Mã số 5 lấy quẻ theo Luật Tam nguyên (Xuân Cang, «Tám chữ Hà Lạc», tr. 32), và ghi rõ vì sao."""
     hex_ref = assemble_tien_thien(
         pools_tien_reduced=5,
         pools_dia_reduced=4,
         year_stem="Giáp",
         gender="nam",
+        nguyen=1,                 # Trung nguyên, dương nam: Cấn
     )
-    assert any("trung cung" in n.lower() or "5 jì-gōng" in n for n in hex_ref.notes)
+    assert hex_ref.upper_trigram == "Cấn"
+    assert any("Luật Tam nguyên" in n and "tr. 32" in n for n in hex_ref.notes)
+    with pytest.raises(ValueError):
+        assemble_tien_thien(pools_tien_reduced=5, pools_dia_reduced=4, year_stem="Giáp", gender="nam")
 
 
 # ─── Nguyên đường ──────────────────────────────────────────────────────────────
@@ -140,20 +144,15 @@ def test_hour_branch_rank():
 
 
 def test_nguyen_duong_for_qian_pure():
-    """乾為天 (111111) is all yang. Yang hour → walks all 6 yang lines."""
-    pos, _ = nguyen_duong_line("111111", "Tý")
-    assert pos == 1
-    pos, _ = nguyen_duong_line("111111", "Ngọ")
-    # All yang, no yin → degenerate, fallback to line 1.
-    assert pos == 1
+    """Thuần Càn của nam: bảng 13 a (tr. 35). Giờ Tý hào 1, giờ Ngọ hào 4."""
+    assert nguyen_duong_line("111111", "Tý", gender="nam", sau_dong_chi=True)[0] == 1
+    assert nguyen_duong_line("111111", "Ngọ", gender="nam", sau_dong_chi=True)[0] == 4
 
 
 def test_nguyen_duong_for_kun_pure():
-    """坤為地 (000000) is all yin."""
-    pos, _ = nguyen_duong_line("000000", "Ngọ")
-    assert pos == 1
-    pos, _ = nguyen_duong_line("000000", "Mùi")
-    assert pos == 2
+    """Thuần Khôn của nữ: bảng 13 a (tr. 35). Giờ Ngọ hào 4, giờ Mùi hào 5."""
+    assert nguyen_duong_line("000000", "Ngọ", gender="nữ", sau_dong_chi=True)[0] == 4
+    assert nguyen_duong_line("000000", "Mùi", gender="nữ", sau_dong_chi=True)[0] == 5
 
 
 def test_nguyen_duong_for_cau_example():

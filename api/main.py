@@ -1594,6 +1594,9 @@ class BatTuLuanGiaiRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
     current_age: int | None = None  # for Đại Vận current cycle detection
+    # Nơi sinh (tuỳ chọn): có thì trụ giờ tính theo giờ mặt trời thật, như cổng /api/bat-tu/cast.
+    birth_province: str | None = None
+    birth_longitude: float | None = None
 
 
 class BatTuLuuNienRequest(BaseModel):
@@ -1603,6 +1606,9 @@ class BatTuLuuNienRequest(BaseModel):
     current_age: int | None = None
     target_year: int | None = None  # default = current year
     include_luu_nguyet: bool = True
+    # Nơi sinh (tuỳ chọn): có thì trụ giờ tính theo giờ mặt trời thật, như cổng /api/bat-tu/cast.
+    birth_province: str | None = None
+    birth_longitude: float | None = None
 
 
 class BatTuLifeDomainRequest(BaseModel):
@@ -1610,6 +1616,24 @@ class BatTuLifeDomainRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
+    # Nơi sinh (tuỳ chọn): có thì trụ giờ tính theo giờ mặt trời thật, như cổng /api/bat-tu/cast.
+    birth_province: str | None = None
+    birth_longitude: float | None = None
+
+
+def _lap_la_bat_tu(request) -> dict:
+    """Lập lá Tứ Trụ cho các cổng luận: cùng một cách với cổng /api/bat-tu/cast, kể cả phần nơi sinh."""
+    from core.true_solar_time import province_mien, resolve_longitude
+    from engine.bat_tu import cast_bat_tu
+
+    tinh = getattr(request, "birth_province", None)
+    return cast_bat_tu(
+        birth_datetime_local=request.birth_datetime_local,
+        timezone=request.timezone,
+        gender=request.gender,
+        birth_longitude=resolve_longitude(birth_longitude=getattr(request, "birth_longitude", None), birth_province=tinh),
+        birth_mien=province_mien(tinh),
+    )
 
 
 @app.post("/api/bat-tu/luan-giai")
@@ -1622,20 +1646,11 @@ def bat_tu_luan_giai(request: BatTuLuanGiaiRequest) -> dict[str, object]:
     """
     from engine.bat_tu import cast_bat_tu, compose_luan_giai
 
-    state = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
-    # Auto-compute current_age from birth if not provided
+    state = _lap_la_bat_tu(request)
+    # Không gửi tuổi thì lấy tuổi máy đại vận đã tính (tuổi tròn theo ngày sinh), không tự trừ năm ở đây.
     age = request.current_age
     if age is None:
-        try:
-            from datetime import datetime
-            birth_year = int(request.birth_datetime_local[:4])
-            age = datetime.now().year - birth_year
-        except (ValueError, IndexError):
-            age = None
+        age = (state.get("dai_van") or {}).get("current_age")
 
     luan = compose_luan_giai(state, current_age=age)
     return {
@@ -1654,22 +1669,11 @@ def bat_tu_luu_nien(request: BatTuLuuNienRequest) -> dict[str, object]:
     """
     from engine.bat_tu import analyze_luu_nien, cast_bat_tu
 
-    state = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
-    age = request.current_age
-    if age is None:
-        try:
-            from datetime import datetime
-            birth_year = int(request.birth_datetime_local[:4])
-            age = datetime.now().year - birth_year
-        except (ValueError, IndexError):
-            age = None
+    state = _lap_la_bat_tu(request)
+    # Không gửi tuổi thì máy lưu niên tự lấy: năm đang xét trừ năm sinh, cả hai tính theo trụ năm (tr. 652).
     luu = analyze_luu_nien(
         state,
-        current_age=age,
+        current_age=request.current_age,
         target_year=request.target_year,
         timezone=request.timezone,
         include_luu_nguyet=request.include_luu_nguyet,
@@ -1690,11 +1694,7 @@ def bat_tu_hon_nhan(request: BatTuLifeDomainRequest) -> dict[str, object]:
     """
     from engine.bat_tu import analyze_hon_nhan, cast_bat_tu
 
-    state = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
+    state = _lap_la_bat_tu(request)
     hn = analyze_hon_nhan(state)
     return {
         "algorithm_version": ALGORITHM_VERSION,
@@ -1797,11 +1797,7 @@ def bat_tu_su_nghiep(request: BatTuLifeDomainRequest) -> dict[str, object]:
     """
     from engine.bat_tu import analyze_su_nghiep, cast_bat_tu
 
-    state = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
+    state = _lap_la_bat_tu(request)
     sn = analyze_su_nghiep(state)
     return {
         "algorithm_version": ALGORITHM_VERSION,
@@ -1820,11 +1816,7 @@ def bat_tu_tai_van(request: BatTuLifeDomainRequest) -> dict[str, object]:
     """
     from engine.bat_tu import analyze_tai_van, cast_bat_tu
 
-    state = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
+    state = _lap_la_bat_tu(request)
     tv = analyze_tai_van(state)
     return {
         "algorithm_version": ALGORITHM_VERSION,
@@ -1838,11 +1830,7 @@ def bat_tu_suc_khoe(request: BatTuLifeDomainRequest) -> dict[str, object]:
     """Sức Khỏe — ngũ hành thừa/thiếu → tạng phủ (Trung y) + Đại Vận cảnh báo + dietary."""
     from engine.bat_tu import analyze_suc_khoe, cast_bat_tu
 
-    state = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
+    state = _lap_la_bat_tu(request)
     sk = analyze_suc_khoe(state)
     return {
         "algorithm_version": ALGORITHM_VERSION,
@@ -1933,11 +1921,7 @@ def bat_tu_luc_than(request: BatTuLifeDomainRequest) -> dict[str, object]:
     """Lục Thân — Cha + Mẹ + Anh chị em + Vợ/Chồng + Con cái analysis qua Thập Thần."""
     from engine.bat_tu import analyze_luc_than, cast_bat_tu
 
-    state = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
+    state = _lap_la_bat_tu(request)
     lt = analyze_luc_than(state)
     return {
         "algorithm_version": ALGORITHM_VERSION,
@@ -1982,41 +1966,6 @@ def bat_tu_ai_chat(request: BatTuAIChatRequest) -> dict[str, object]:
     }
 
 
-class BatTuAuspiciousEventRequest(BaseModel):
-    birth_datetime_local: str
-    timezone: str = "Asia/Ho_Chi_Minh"
-    gender: str = "nam"
-    event_type: str = "general"  # wedding / business_opening / moving_house / signing_contract / travel / general
-    start_date: str  # YYYY-MM-DD
-    end_date: str
-    top_n: int = 10
-
-
-@app.post("/api/bat-tu/auspicious-event")
-def bat_tu_auspicious_event(request: BatTuAuspiciousEventRequest) -> dict[str, object]:
-    """Chọn ngày tốt cho event cụ thể dựa trên Bát Tự + nature of event."""
-    from engine.bat_tu import cast_bat_tu, pick_auspicious_dates
-
-    user_chart = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
-    result = pick_auspicious_dates(
-        user_chart,
-        event_type=request.event_type,
-        start_date=request.start_date,
-        end_date=request.end_date,
-        timezone=request.timezone,
-        top_n=request.top_n,
-    )
-    return {
-        "algorithm_version": ALGORITHM_VERSION,
-        "user_chart": user_chart,
-        "auspicious_event": result,
-    }
-
-
 class HaLacLuanGiaiRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
@@ -2042,12 +1991,8 @@ def ha_lac_luan_giai_endpoint(request: HaLacLuanGiaiRequest) -> dict[str, object
     )
     age = request.current_age
     if age is None:
-        try:
-            from datetime import datetime
-            birth_year = int(request.birth_datetime_local[:4])
-            age = datetime.now().year - birth_year
-        except (ValueError, IndexError):
-            age = None
+        from engine.ha_lac import tuoi_ha_lac
+        age = tuoi_ha_lac(state)          # năm sinh là tuổi 1, như sách đếm («Tám chữ Hà Lạc», tr. 40, 43)
     luan = compose_ha_lac_luan_giai(state, current_age=age)
     return {
         "algorithm_version": ALGORITHM_VERSION,
@@ -5502,30 +5447,21 @@ class AuspiciousDayRequest(BaseModel):
     birth_iso: str           # "1988-05-02T08:00:00"
     target_year: int
     target_month: int
-    intent: str = "chuyen_nha"
-    direction: str = ""      # "đông", "tây bắc"...
-    location_zone: str = ""  # "bac" cho Lạng Sơn
     timezone: str = "Asia/Ho_Chi_Minh"
 
 
 @app.post("/api/yi-wiki/auspicious-day")
 def yi_wiki_auspicious_day(req: AuspiciousDayRequest) -> dict:
-    """⭐ Chọn ngày tốt cho 1 đệ tử — tích hợp Bát Tự + Tam Sát + Hoàng Đạo + Quý Nhân + Intent."""
+    """Lịch ngày của một tháng theo sách: hoàng đạo, hắc đạo, giờ hoàng đạo, ngày sách dặn tuổi ấy tránh.
+    Không chấm điểm, không xếp hạng (ADR-0037, bổ sung 20)."""
     from engine.yi_wiki.auspicious_day import analyze_full
     try:
-        r = analyze_full(
-            birth_iso=req.birth_iso,
-            target_year=req.target_year,
-            target_month=req.target_month,
-            intent=req.intent,
-            direction=req.direction,
-            location_zone=req.location_zone,
-            timezone=req.timezone,
-        )
+        r = analyze_full(birth_iso=req.birth_iso, target_year=req.target_year, target_month=req.target_month,
+                         timezone=req.timezone)
         return {"status": "ok", **r}
     except Exception:
-        logging.getLogger("yi.auspicious_day").exception("không chọn được ngày")
-        return {"status": "error", "message": "Chưa chọn được ngày. Bạn kiểm tra lại ngày giờ sinh và tháng cần xem."}
+        logging.getLogger("yi.auspicious_day").exception("không lập được lịch tháng")
+        return {"status": "error", "message": "Chưa lập được lịch tháng. Bạn kiểm tra lại ngày giờ sinh và tháng cần xem."}
 
 
 class LifeOverviewRequest(BaseModel):
@@ -5591,19 +5527,6 @@ def yi_wiki_marriage_compat(req: MarriageCompatRequest, caller: dict = Depends(r
         }
     except Exception as e:
         return {"status": "error", "message": str(e)}
-
-
-@app.get("/api/yi-wiki/auspicious-intents")
-def yi_wiki_auspicious_intents() -> dict:
-    """Danh sách intent cho việc chọn ngày."""
-    from engine.yi_wiki.auspicious_day import INTENT_WEIGHTS
-    return {
-        "status": "ok",
-        "intents": [
-            {"key": k, "label": v["label"], "needs": v["needs"]}
-            for k, v in INTENT_WEIGHTS.items()
-        ],
-    }
 
 
 @app.get("/api/yi-wiki/cau-chu")

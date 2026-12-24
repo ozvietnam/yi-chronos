@@ -556,6 +556,17 @@ export function batTuTaiVan({ birthDatetimeLocal, timezone = muiCua(birthDatetim
   });
 }
 
+export function batTuLucThan({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
+  return request(`/api/bat-tu/luc-than`, {
+    method: "POST",
+    body: JSON.stringify({
+      birth_datetime_local: birthDatetimeLocal,
+      timezone,
+      gender,
+    }),
+  });
+}
+
 export function batTuSucKhoe({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
   return request(`/api/bat-tu/suc-khoe`, {
     method: "POST",
@@ -612,21 +623,6 @@ export function batTuSucKhoeSau({ birthDatetimeLocal, timezone = muiCua(birthDat
   });
 }
 
-export function batTuLuanGiaiSoiNhieuSach({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
-  return request(`/api/bat-tu/luan-giai-soi-nhieu-sach`, {
-    method: "POST",
-    body: JSON.stringify({
-      birth_datetime_local: birthDatetimeLocal,
-      timezone,
-      gender,
-    }),
-  });
-}
-
-export function batTuGlossaryLookup(key) {
-  return request(`/api/bat-tu/glossary/${encodeURIComponent(key)}`);
-}
-
 export function haLacLuanGiai({
   birthDatetimeLocal,
   timezone = muiCua(birthDatetimeLocal),
@@ -646,21 +642,6 @@ export function haLacLuanGiai({
 
 export function castHaLac({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
   return request(`/api/ha-lac/cast`, {
-    method: "POST",
-    body: JSON.stringify({
-      birth_datetime_local: birthDatetimeLocal,
-      timezone,
-      gender,
-    }),
-  });
-}
-
-export function haLacLuanGiaiSau({
-  birthDatetimeLocal,
-  timezone = muiCua(birthDatetimeLocal),
-  gender = "nam",
-}) {
-  return request(`/api/ha-lac/luan-giai-sau`, {
     method: "POST",
     body: JSON.stringify({
       birth_datetime_local: birthDatetimeLocal,

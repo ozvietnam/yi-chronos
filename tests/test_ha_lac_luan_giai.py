@@ -24,8 +24,9 @@ def test_method_id(founder_luan):
     assert founder_luan["method_id"] == "bat_tu_ha_lac_luan_giai_v1"
 
 
-def test_source_ref_cites_hoc_nang(founder_luan):
-    assert "Học Năng" in founder_luan["source_ref"]
+def test_source_ref_cites_sach_va_trang(founder_luan):
+    """Nguồn ghi đúng cuốn sách mà phép lập quẻ được đối chiếu (ADR-0037)."""
+    assert "Xuân Cang" in founder_luan["source_ref"] and "tr. 29–40" in founder_luan["source_ref"]
 
 
 def test_all_sections_present(founder_luan):
@@ -39,7 +40,7 @@ def test_all_sections_present(founder_luan):
 
 
 def test_paradigm_no_predict(founder_luan):
-    assert "KHÔNG dự đoán" in founder_luan["paradigm_guard"]
+    assert "không đoán" in founder_luan["paradigm_guard"] and "Xuân Cang" in founder_luan["paradigm_guard"]
 
 
 def test_founder_tien_thien_quai_32(founder_luan):
@@ -153,5 +154,4 @@ def test_bo_huong_present(founder_luan):
 
 def test_closing_paradigm(founder_luan):
     closing = founder_luan["closing"]
-    assert "Học Năng" in closing
-    assert "MỆNH" in closing.upper() or "Mệnh" in closing
+    assert "«Mỗi hào là một đại vận." in closing and "tr. 39" in closing        # câu sách, không phải lời tự đặt

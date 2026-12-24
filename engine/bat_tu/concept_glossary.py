@@ -405,10 +405,11 @@ GLOSSARY: dict[str, ConceptDef] = {
         ),
         trich_sach=[
             {
-                "sach": "Dự đoán Tứ Trụ (Thiệu Vĩ Hoa) p730",
+                "sach": "Dự đoán theo Tứ trụ (Thiệu Vĩ Hoa), tr. 34",
                 "noi_dung": (
-                    "Sinh ngày Giáp tháng Tý là LÂM QUAN. Sinh tháng Thân là TUYỆT. "
-                    "Mười hai giai đoạn tượng trưng cho khí của mười hai tháng trong năm."
+                    "Thứ tự của chúng là: trường sinh, mộc dục, quan đái, lâm quan, đế vượng, suy, bệnh, tử, mộ, "
+                    "tuyệt, thai, dưỡng. Mười hai giai đoạn đó biểu thị trạng thái của ngũ hành thể hiện trong "
+                    "mười hai chi."
                 ),
             },
         ],

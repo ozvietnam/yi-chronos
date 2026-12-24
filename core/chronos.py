@@ -137,22 +137,21 @@ _MOC_J2000 = datetime(2000, 1, 1, 12, tzinfo=timezone.utc)
 _GIO_BAC_KINH = timedelta(hours=8)
 
 
-@lru_cache(maxsize=64)
+@lru_cache(maxsize=4096)
 def _tiet_khi_cua_thang(nam: int, thang: int) -> tuple[MocTietKhi, ...]:
     """Các mốc tiết khí trong khoảng 45 ngày trước tới 45 ngày sau ngày 15 của tháng."""
-    import sxtwl
+    from core.tiet_khi import ngay_co_tiet_khi
 
     giua = datetime(nam, thang, 15).date()
-    ngay = giua - timedelta(days=45)
-    d = sxtwl.fromSolar(ngay.year, ngay.month, ngay.day)
+    tu, den = giua - timedelta(days=45), giua + timedelta(days=45)
     moc: list[MocTietKhi] = []
-    for _ in range(91):
-        if d.hasJieQi():
-            luc = _MOC_J2000 + timedelta(days=d.getJieQiJD() - _JD_J2000) - _GIO_BAC_KINH
-            # sxtwl đánh số từ Đông chí (0); mỗi tiết cách nhau 15° kinh độ Mặt trời.
-            kinh_do = (270.0 + 15.0 * d.getJieQi()) % 360.0
-            moc.append(MocTietKhi(ten=SOLAR_TERMS[int(kinh_do // 15)], kinh_do=kinh_do, luc=luc))
-        d = d.after(1)
+    for n in range(tu.year, den.year + 1):
+        for ngay, so_tiet, jd in ngay_co_tiet_khi(n):
+            if tu <= ngay <= den:
+                luc = _MOC_J2000 + timedelta(days=jd - _JD_J2000) - _GIO_BAC_KINH
+                # sxtwl đánh số từ Đông chí (0); mỗi tiết cách nhau 15° kinh độ Mặt trời.
+                kinh_do = (270.0 + 15.0 * so_tiet) % 360.0
+                moc.append(MocTietKhi(ten=SOLAR_TERMS[int(kinh_do // 15)], kinh_do=kinh_do, luc=luc))
     return tuple(moc)
 
 
