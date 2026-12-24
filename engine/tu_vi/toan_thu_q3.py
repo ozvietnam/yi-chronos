@@ -260,7 +260,7 @@ def y_cung(la: La, cung: str, muon: bool = False) -> list[tuple[str, dict]]:
     return doc_bang(la, cung, muon, _bang(), CORPUS, "quyển 3, trang in {}", thay=cung in THAY_CAU_CHUNG) if cung in DONG else []
 
 
-def doc_bang(la: La, cung: str, muon: bool, bang: dict, corpus: str, cho_trong: str, thay: bool = False) -> list[tuple[str, dict]]:
+def doc_bang(la: La, cung: str, muon: bool, bang: dict, corpus: str, cho_trong: str, thay: bool = False, chu_goc: str = "Chữ Hán") -> list[tuple[str, dict]]:
     """Dùng chung cho các sách soạn theo lối "cung, sao, điều kiện, lời" (Toàn Thư quyển 3, Tân Biên)."""
     i = la.cung.get(cung)
     if i is None:
@@ -292,7 +292,7 @@ def doc_bang(la: La, cung: str, muon: bool, bang: dict, corpus: str, cho_trong: 
                         chu.append(d["han"] + (f" ({d['ghi']})" if d.get("ghi") else ""))
                     dong += [(y, loi[-1]) for y in d["dong"]]
                 ra.append((sao, {"atom_id": -ds[0]["ma"], "book_corpus_id": corpus, "page_start": ds[0]["trang"], "cho_trong": cho_trong.format(ds[0]["trang"]),
-                                 "source_quote": " ".join(loi), "nguyen_van": " ".join(loi) + (f" (Chữ Hán: {'; '.join(dict.fromkeys(chu))})" if chu else ""), "viet_thuan": "", "la_loi_sach": True,
+                                 "source_quote": " ".join(loi), "nguyen_van": " ".join(loi) + (f" ({chu_goc}: {'; '.join(dict.fromkeys(chu))})" if chu else ""), "viet_thuan": "", "la_loi_sach": True,
                                  "vi_rieng": nang, "y_dong": dong, "khop_la": "rieng" if any(d["dk"] for d in ds) else "chung"}))
         return ra
     finally:
