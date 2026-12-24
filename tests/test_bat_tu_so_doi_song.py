@@ -15,7 +15,7 @@ import pathlib
 import random
 import re
 from collections import Counter
-from datetime import date, datetime, timedelta
+from datetime import datetime
 
 import pytest
 
@@ -26,6 +26,7 @@ from engine.bat_tu.constants import EARTHLY_BRANCHES as CHI
 from engine.bat_tu.constants import HEAVENLY_STEMS as CAN
 from engine.bat_tu.so_doi_song import CAC_MUC, CAU_DE_LAI, MOC_CAU_RONG, SO, TANG_PHU, BoiCanh, goi_muc, xet_muc
 from engine.bat_tu.so_doi_song_ty_le import TY_LE
+from scripts.doi_chieu_vi_du_dung_than import lap_la as _tim_la
 
 GOC = pathlib.Path(__file__).resolve().parents[1]
 CHU_CAM = ("Day Master", "DM ", "DM-", "Support", "Drain", "verdict", "paradigm", "Paradigm", "Confidence",
@@ -47,25 +48,6 @@ def _la_ngau_nhien(n: int, hat: int):
         dt = datetime(rd.randint(1935, 2020), rd.randint(1, 12), rd.randint(1, 28), rd.randint(0, 23), rd.randint(0, 59))
         gioi = rd.choice(("nam", "nữ"))
         yield dt, gioi, cast_bat_tu(birth_datetime_local=dt.isoformat(timespec="minutes"), gender=gioi)
-
-
-def _tim_la(chuoi: str, gioi: str) -> dict:
-    """Tìm một ngày giờ sinh (1800–2100) cho ra đúng bốn trụ sách in, rồi lập lá bằng chính máy của trang."""
-    nam, thang, ngay, gio = [tuple(x.split()) for x in chuoi.split("|")]
-    moc = date(2000, 1, 1)
-    tru_moc = cast_bat_tu(birth_datetime_local="2000-01-01T12:00")["tu_tru"]["pillars"]["day"]
-    so = {(CAN[i % 10], CHI[i % 12]): i for i in range(60)}
-    d = moc + timedelta(days=(so[ngay] - so[(tru_moc["stem"], tru_moc["branch"])]) % 60)
-    d -= timedelta(days=60 * ((d - date(1800, 1, 1)).days // 60))
-    gio_dong_ho = (2 * CHI.index(gio[1])) % 24
-    while d.year < 2100:
-        st = cast_bat_tu(birth_datetime_local=datetime(d.year, d.month, d.day, gio_dong_ho, 30).isoformat(timespec="minutes"),
-                         gender=gioi)
-        p = st["tu_tru"]["pillars"]
-        if all((p[k]["stem"], p[k]["branch"]) == v for k, v in zip(("year", "month", "day", "hour"), (nam, thang, ngay, gio))):
-            return st
-        d += timedelta(days=60)
-    raise AssertionError(f"không tìm được ngày sinh cho bốn trụ {chuoi}")
 
 
 def _gom_chu(o, ra: list[str]) -> list[str]:

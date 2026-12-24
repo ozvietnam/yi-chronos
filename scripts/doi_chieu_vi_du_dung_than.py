@@ -13,6 +13,7 @@ import re
 import unicodedata
 from datetime import date, datetime, timedelta
 
+from core.tiet_khi import can_chi_nam_thang
 from engine.bat_tu import cast_bat_tu
 from engine.bat_tu.vi_du_dung_than import (KET_QUA_CHUONG_13, VI_DU_CHUONG_13, VI_DU_CHUONG_23, doi_chieu,
                                             doi_chieu_dieu_hau)
@@ -29,9 +30,14 @@ def lap_la(bon_tru: str, gioi: str) -> dict:
     d = date(2000, 1, 1) + timedelta(days=(so[ngay] - so[(tru_moc["stem"], tru_moc["branch"])]) % 60)
     d -= timedelta(days=60 * ((d - date(1800, 1, 1)).days // 60))
     gio_dong_ho = (2 * CHI.index(gio[1])) % 24
+    can_tim = (so[nam], so[thang])
     while d.year < 2100:
-        st = cast_bat_tu(birth_datetime_local=datetime(d.year, d.month, d.day, gio_dong_ho, 30).isoformat(timespec="minutes"),
-                         gender=gioi)
+        luc = datetime(d.year, d.month, d.day, gio_dong_ho, 30)
+        # Trụ năm, trụ tháng tính rẻ hơn lập trọn lá hàng trăm lần: không khớp thì khỏi lập.
+        if can_chi_nam_thang(luc) != can_tim:
+            d += timedelta(days=60)
+            continue
+        st = cast_bat_tu(birth_datetime_local=luc.isoformat(timespec="minutes"), gender=gioi)
         p = st["tu_tru"]["pillars"]
         if all((p[k]["stem"], p[k]["branch"]) == v for k, v in zip(("year", "month", "day", "hour"), (nam, thang, ngay, gio))):
             return st

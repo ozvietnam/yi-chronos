@@ -373,3 +373,25 @@ def test_chi_noi_loi_dem_thu_hai_khi_ra_tuoi_khac():
         co += d["khac"]
         khong += not d["khac"]
     assert co >= 15 and khong >= 15, (co, khong)
+
+
+def test_lap_nhieu_la_cung_nam_khong_quet_lai_lich(monkeypatch):
+    """Tiết khí của một năm chỉ quét một lần rồi nhớ. Quét lại ở mỗi lá từng làm cổng kiểm tra quá 25 phút."""
+    import sxtwl
+
+    from core import chronos, tiet_khi
+    from engine.bat_tu import cast_bat_tu
+    for ham in (tiet_khi.ngay_co_tiet_khi, tiet_khi.tiet_khi_trong_nam, chronos._tiet_khi_cua_thang):
+        ham.cache_clear()
+    dem = {"quet": 0}
+    goc = sxtwl.Day.hasJieQi
+
+    def dem_quet(ngay):
+        dem["quet"] += 1
+        return goc(ngay)
+
+    monkeypatch.setattr(sxtwl.Day, "hasJieQi", dem_quet)
+    for thang in range(1, 13):
+        for ngay in (1, 6, 15, 27):
+            cast_bat_tu(birth_datetime_local=f"1990-{thang:02d}-{ngay:02d}T10:15", gender="nam")
+    assert 365 <= dem["quet"] <= 5 * 366, dem
