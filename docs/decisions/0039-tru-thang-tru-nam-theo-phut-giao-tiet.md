@@ -36,5 +36,24 @@ So với kinh độ Mặt trời của bảng JPL, không qua thư viện lịch
 
 ## Chưa làm
 - Tuổi khởi đại vận còn dùng phép ước tiết khí cũ. PR #121 đã sửa, không tách ra đây vì gắn với nhiều phần khác của PR ấy.
-- Kỳ Môn (`engine/ky_mon/vendored/kinqimen/config.py`, mã ngoài) còn tính trụ tháng theo cả ngày.
+- ~~Kỳ Môn còn tính trụ tháng theo cả ngày.~~ Đã sửa, xem phần bổ sung.
 - Mai Hoa lấy chi năm theo Lập xuân: câu còn ngỏ số 2 của ADR-0034.
+
+## Bổ sung 2026-12-24 (chiều): Kỳ Môn
+CEO: "sửa luôn trụ tháng bên Kỳ Môn". Nhánh `fix/ky-mon-tru-thang`, chờ CEO duyệt gộp.
+
+- **Trụ tháng, trụ năm:** lấy cùng `core/tiet_khi.py` với Bát Tự. Bản gốc đổi từ đầu ngày; trước năm 1900 lại lấy theo tháng âm lịch.
+- **Tiết khí, kéo theo cục và cả bàn:** đo mới lộ. Bản gốc đem giờ nhập (giờ Việt Nam) so với giờ Bắc Kinh, nên tiết khí đổi trễ đúng
+  một giờ. Sửa cùng lúc, vì nếu không thì trong giờ ấy bàn ghi tháng Dần mà tiết vẫn là Đại hàn.
+- **Sách:** «Kỳ Môn Độn Giáp», Đàm Liên, tr. 64: muốn tính tỉ mỉ phải biết giờ giao tiết; ngày đã tới tiết khí mà chưa tới giờ giao thì
+  "vẫn được tính là của tiết khí trước".
+- **Giờ nhập hiểu là giờ thứ 7.** Kỳ Môn không nhận nơi sinh, nên chưa lùi giờ cho người sinh 1943–1975 (ADR-0040): việc còn lại.
+
+So với kinh độ Mặt trời của bảng JPL:
+
+| | Cũ lệch | Mới lệch |
+|---|---|---|
+| 4.000 thời điểm ngẫu nhiên 1940–2040 | 77 tháng, 3 năm, 15 tiết khí | 0 |
+| 4.104 thời điểm sát mốc (3 phút tới 10 giờ) | 801 tháng, 66 năm, 1.366 tiết khí | 0 |
+
+Để lại, chưa có sách phân xử: `moonhorse` (天馬) của mã ngoài tra theo chi NGÀY, tên gọi thì là ngựa của THÁNG. Màn hình không hiện sao này.
