@@ -26,6 +26,8 @@ Trước đợt này, trang Tứ Trụ tính sai một phần lá số và luậ
 - **Dụng thần không còn là hành vắng mặt khi sách có bậc thay thế** (sửa ở chừng 6% số lá); máy được đo thêm trên 120 lượt lá của một
   nhà khác, và có thêm mục «Mười thần ở từng trụ» (đợt chín, mục 2j).
 - **Có khối «Các sách gặp nhau và nói khác nhau ở đâu»**, xét trên chính lá đang xem (đợt mười, mục 2k).
+- **Có thêm bước «dụng thần có lực không»**, xét vận và năm có bị một chữ trong lá chặn lại không, và can với chi trong một vận; lá nữ đã được
+  đọc trọn trên trang thật (đợt mười một, mục 2l).
 - **Bài luận có thêm mục Tính cách** với 38 câu của chương 22 (đợt năm, mục 2f).
 
 Sách làm chuẩn cho Tứ Trụ: Thiệu Vĩ Hoa, Trần Viên, «Dự đoán theo Tứ trụ» (Nguyễn Văn Mậu dịch, NXB Văn hoá Thông tin, tái bản lần 4),
@@ -382,6 +384,9 @@ chữ không bắt được: chép đúng chữ mà sai ý. Nay trang dẫn câu
 («không hợp lý», «theo thuyết», «có sách», «tôi cho rằng»…). Có 16 câu, đọc cả 16: không câu nào bị tác giả bác. Phép lọc theo chữ
 này không thay được việc đọc trọn đoạn, nên chỉ nói được là chưa thấy thêm.
 
+**Sửa ở đợt mười một:** kết luận «sách có nhắc nhưng không theo» cũng chưa đủ. Tr. 382 của chính cuốn ấy viết thẳng «Một vận 10 năm, thiên can quản
+5 năm đầu, địa chi quản 5 năm sau», và tr. 281 cho mỗi chữ nặng 70% ở nửa của nó. Sách không nhất quán. Trang nay nêu cả ba chỗ (mục 2l).
+
 ### Mười lăm lá sách luận trọn ở chương 13 phần nhập môn (tr. 181–198)
 
 Chưa lá nào từng dùng để chỉnh máy, nên đây là phép thử công bằng (`VI_DU_CHUONG_13`, `KET_QUA_CHUONG_13`):
@@ -499,6 +504,42 @@ trang sách bằng `scripts/doi_chieu_cau_di_biet.py`.
 3. Câu «tạo BÁN HỢP cục Hỏa, khí Hỏa tăng, chi Tuất sẽ kích hoạt» là lời máy đặt, và máy còn tính cả Hợi–Mùi là bán hợp, trái với tr. 67. Nay theo
    tr. 67, 255 và dẫn câu của tr. 135.
 
+## 2l. Đợt mười một: đọc nốt hai cuốn, lá nữ trên trang thật, dụng thần có lực hay không
+
+**Dụng thần: xem lại rồi giữ nguyên phép chọn.** Em chia 86 lá của «Trích Thiên Tủy» theo phần trăm phe mình để tìm chỗ lệch. Lệch dồn về hai khoảng:
+40–55% (trùng 8 trên 23; trang vốn đã báo «nên đọc hai cách») và 55–70% (trùng 11 trên 28; ở đây Nhậm Thiết Tiều hay lấy thực thương, còn bảng của
+Thiệu Vĩ Hoa cho quan sát). Khoảng thứ hai là hai nhà chọn khác nhau. Đổi máy theo Nhậm Thiết Tiều thì trái bảng của sách làm chuẩn.
+Việc còn thiếu là bước kế mà sách làm chuẩn dạy: chọn xong phải xem dụng thần **có lực hay không** (tr. 97, 382). Trang nay kê: được bao nhiêu độ, có thấu
+ra can không, có gốc trong chi nào, hành sinh và hành khắc nó bao nhiêu độ, có dính hợp, xung không. Sách không cho mốc nên trang không chấm điểm.
+Trên 400 lá thử: 44% có thấu ra, gần 9% không có gốc ở chi nào.
+
+**Phép mới cho vận và năm:**
+
+| Phép | Trang sách | Trang web hiện gì |
+|---|---|---|
+| Vận, năm tốt mà bị một chữ trong lá xung, khắc, hợp thì «tốt nhưng không thực»; vận, năm xấu bị chặn thì «xấu vừa» | tr. 282 | kể đúng cặp chữ nào chặn; chữ chặn mà đã hết độ theo phép chấm điểm thì nói luôn |
+| Can với chi bên trong một vận: khắc, sinh, bị khắc, được sinh | tr. 123 | câu của trường hợp ấy |
+| Vận «cái đầu» (chi tốt bị can khắc), «tiệt cước» (can tốt bị chi khắc) | «Trích Thiên Tủy» tr. 197–198 | chỉ hiện khi vận rơi vào; bài kiểm buộc đúng mười hai vận «cái đầu» sách kê |
+
+**Đọc nốt hai cuốn.** «Trích Thiên Tủy»: phần lý của mọi chương. «Dự báo theo Tử Bình»: tr. 241–256 và 308–338 đọc trọn, tr. 257–307 và 338–419 mới xem
+từng trang nói về gì (ví dụ cách cục; chuyện các nhà mệnh học; đạo đức nghề; triết lý). Lấy được thêm:
+
+- **Thương quan gặp quan**: sách làm chuẩn «sợ nhất» (tr. 89); nguyên chú «Trích Thiên Tủy» nói có tài thì gặp được (tr. 85). Hiện cho chừng 1% số lá.
+- **Quan sát lẫn lộn**: sách làm chuẩn «không nên» (tr. 90); Nhậm Thiết Tiều nói nhật chủ vượng thì không ngại (tr. 78). Hiện cho chừng 1% số lá.
+- **Con trong lá nữ là thực thương**: hai sách cùng nói; riêng chương Nữ mệnh của «Trích Thiên Tủy» (tr. 132) lại lấy hỉ thần.
+- **Trụ năm ứng với lúc trẻ, trụ giờ ứng với lúc già**: tr. 149 và «Trích Thiên Tủy» tr. 201.
+- **Để ngoài:** chương Hà Tri (ai giàu, ai nghèo, ai yểu) và «bát pháp, bát cách» của nữ mệnh. Phần sau chê nặng lời về hạnh kiểm phụ nữ; chính tác giả
+  «Dự báo» ghi là «ý thức phong kiến nặng nề» (tr. 322).
+
+**Hai lá nữ đọc trên trang thật** (1978 và 1948, tài khoản thử trên máy dev), rồi xem lại lá nam ở cỡ điện thoại. Lộ sáu chỗ, đã sửa cả:
+
+1. Mục «Các sách cùng nói» đưa câu «Tài là vợ, trong lá của nam» cho người nữ. Nay câu theo giới.
+2. Câu can chi trong vận đọc không thành câu («Mậu (thổ) được chi sinh, Ngọ (hỏa)»).
+3. Năm Bính được ghi là bị Nhâm trong lá khắc, trong khi phép chấm điểm trên cùng trang cho Nhâm 0 độ. Nay nói rõ chữ ấy đã hết độ.
+4. «Chi năm Ngọ bị xung bởi chi năm Tý» lẫn năm đang xét với trụ năm.
+5. Bảng lưu niên ghi Bính khắc Tân, mục ngay trên ghi Bính hợp Tân. Nay bảng gọi tên cả năm cặp ngũ hợp (tr. 54).
+6. Danh sách mới to hơn chữ xung quanh trên điện thoại.
+
 ## 3. Cách làm một câu sách thành một dòng trên trang
 
 1. Chép nguyên câu, ghi trang. Một kịch bản so từng câu với chữ của trang sách: 110 câu của năm mục đời sống và 11 câu
@@ -528,8 +569,8 @@ Vài quy ước phải chọn khi đọc sách, đều ghi trong mã (`so_doi_so
 - **Bốn mươi lá sách tự luận** (tr. 397–431, đợt năm): bài kiểm chạy lại cả 40 lá và buộc mọi con số trang in ra đúng bằng số đo;
   lá nào máy lệch với sách thì trang phải có cách đọc thứ hai hoặc lời dè dặt. Sửa máy mà làm số trùng đổi, dù tốt lên hay xấu đi,
   thì bài kiểm đỏ để người sửa phải nhìn lại bảng.
-- Cổng kiểm tra (bộ test bắt buộc xanh trước khi đưa lên máy chủ): 217 tệp, 3.852 test đạt, 6 bỏ qua vì máy dev
-  thiếu hai thư viện (đợt mười). Test giao diện: 290 đạt.
+- Cổng kiểm tra (bộ test bắt buộc xanh trước khi đưa lên máy chủ): 219 tệp, 3.886 test đạt, 6 bỏ qua vì máy dev
+  thiếu hai thư viện (đợt mười một, sau khi gộp PR #123, #124, #125). Test giao diện: 291 đạt.
   Trong các lần chạy đợt hai có một lần bộ test sập giữa chừng ở một thư viện ngoài (lỗi bộ nhớ); chạy lại hai lần đều đạt,
   em không tái hiện được.
 
@@ -636,9 +677,9 @@ chỉ nói một cách thì phải chọn theo lối tính điểm hay lối lu�
 - **Máy hợp hôn** (`engine/bat_tu/compatibility.py`, trang Gieo Duyên) chưa có nguồn từng dòng; ngoài phạm vi trang Tứ Trụ.
 - **Các sách Tứ Trụ khác trong thư viện**: đã so bảng tra, bảng chọn dụng thần của hai cuốn Việt và các lá có kết luận của «Trích Thiên Tủy»
   (mục 2d, 2j), và lời luận về người thân, tính cách, thần sát, hình hại, đại vận (mục 2k). Sổ câu chỉ theo một sách làm chuẩn; sách khác
-  được bày ở chỗ nói khác, không trộn vào sổ. Trong «Trích Thiên Tủy» em đọc trọn các trang 26, 31–32, 112–118, 131–133, 173–174, 184–185, 197;
-  các trang luận khác (119–130, 139–172, 175–183, 186–196) chủ yếu là lá ví dụ, đã dùng để đo ở mục 2j chứ chưa đọc từng câu. «Dự báo» đọc trọn
-  tr. 206–240; tr. 241–380 chưa. Bản «Trích Thiên Tủy» 119 trang mới đọc lướt.
+  được bày ở chỗ nói khác, không trộn vào sổ. Trong «Trích Thiên Tủy» em đã đọc phần lý của các chương; lời luận riêng của 488 lá ví dụ
+  chỉ dùng để đo (mục 2j), chưa đọc từng lá. «Dự báo»: tr. 257–307 và 338–419 mới xem từng trang nói về gì. Bản «Trích Thiên Tủy» 119 trang là một
+  bản dịch khác của cùng cuốn ấy, mới đọc lướt.
 - **Chưa đưa lên máy chủ.** Mọi thay đổi còn ở nhánh, chờ CEO duyệt gộp.
 
 ## 8. Tệp chính

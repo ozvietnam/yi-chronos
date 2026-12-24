@@ -157,5 +157,16 @@ Test cũ vẫn xanh vì chúng so máy với chính máy.
 46. **Quan hệ giữa hai chi chỉ xét bằng một hàm** (`luu_nien._branch_interaction`, `tam_hop_voi_la`), dùng cho cả đại vận lẫn lưu niên. Bán hợp phải
     có chi giữa của cục (tr. 67, 255).
 
+47. **Dụng thần chọn xong thì kê nó có lực hay không** (`suc_dung_than.py`, tr. 97, 382): độ, thấu, gốc, sinh, khắc, hợp xung. Không đặt mốc, không
+    chấm điểm vì sách không cho mốc. Phép chọn dụng thần giữ nguyên: chỗ lệch với «Trích Thiên Tủy» là hai nhà chọn khác nhau.
+
+48. **Vận và năm tốt, xấu phải xét có bị chữ trong lá chặn không** (`luu_nien.chu_bi_chan`, tr. 282); trong một vận xét can với chi (tr. 123, «Trích
+    Thiên Tủy» tr. 197–198). Hai mục dùng chung một hàm.
+
+49. **Sách tự nói hai, ba cách thì bày đủ các chỗ** (sửa mục 37). Đại vận: tr. 284, tr. 281 và tr. 382 của cùng cuốn nói khác nhau; trang theo tr. 284
+    vì ở đó tác giả nói đã kiểm nghiệm. Trước khi viết «sách không theo» phải tìm ý ấy trong cả cuốn.
+
+50. **Câu cùng nói, nói khác chọn theo giới của lá**; thêm hai thế «thương quan gặp quan», «quan sát hỗn tạp» và chỉ hiện khi hai sách cho kết quả khác nhau.
+
 ## Việc để lại
 Xem báo cáo [RA-SOAT-TU-TRU-2026-12-24](../design/RA-SOAT-TU-TRU-2026-12-24.md), mục 6 và 7.

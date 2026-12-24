@@ -75,6 +75,9 @@
   chạy lại `do_ty_le_so_doi_song.py` và `xuat_mau_giao_dien_bat_tu.py`. Bài luận chỉ còn các khoá có nơi hiện; thêm khoá thì thêm vào `MUC_HIEN_TREN_TRANG`.
 - **Đợt mười (24/12):** `di_biet_sach.py` nay nhận giới tính và hành dụng thần, trả tới năm mục khác nhau mỗi lá; khoá mới `dong_dang_sach`; sửa câu
   trích thì chạy `scripts/doi_chieu_cau_di_biet.py <doc_gg>`. Câu nhiều vế trong sổ phải khai `ve=`. Quan hệ chi dùng chung `tam_hop_voi_la`.
+- **Đợt mười một (24/12, cùng nhánh, PR #121):** `engine/bat_tu/suc_dung_than.py` (dụng thần có lực không), `luu_nien.chu_bi_chan` (vận, năm bị chặn, tr. 282),
+  can với chi trong một vận (tr. 123); câu cùng nói, nói khác theo giới. Đã gộp PR #123–#125. Cổng 219 tệp, 3.886 test; giao diện 291 test. Phép chọn dụng thần
+  giữ nguyên, lý do ở báo cáo mục 2l. **Chờ CEO duyệt gộp PR #121.**
 - **Việc kế của Tứ Trụ:** máy hợp hôn trang Gieo Duyên chưa có nguồn từng dòng; nơi sinh (sửa cả hai trang Tử Vi, Tứ Trụ một
   lượt, đi cùng ADR-0033); lịch ngày: mười hai trực, hai mươi tám sao; Hà Lạc: lời hào đã soát, vận ngày.
 
