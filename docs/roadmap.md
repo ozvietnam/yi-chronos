@@ -71,7 +71,7 @@
   - [x] Bài luận do máy viết: hỏng từ khoảng 07/2026, nay viết được; ngắn còn một nửa, chỉ dùng câu tả đúng lá (ADR-0012).
         PR #94, đã gộp và lên máy chủ 23/12 (`main` = `51b1f847`); thử trên máy chủ: bài mở đầu 46 giây, bài chủ đề 27 giây
   - [ ] **Chờ CEO:** nhập lại khóa Gemini / DeepSeek ở ⚙️ Cài đặt (khóa cũ hết hiệu lực) để bài viết tốt hơn
-  - [ ] Chọn bảng độ sáng theo phái ngay trong lời luận (cần thêm mức "lợi", "bất đắc" vào thang điểm)
+  - [ ] Câu của sách nào thì "sáng", "tối" xét theo bảng của sách ấy; thêm bảng Trung Châu ([ADR-0041](decisions/0041-sang-toi-theo-bang-cua-tung-sach.md)): xong ở nhánh `feat/tu-vi-vi-sao-nam-sinh-q1`, chưa gộp
   - [x] Sổ nối thư viện với kho ý (báo cáo mục 11): 12 bộ trong kho, 8 bộ tới được bài luận
   - [x] Ba bộ đã tách ý mà chưa tới bài luận: đã soát, **không nối bản hiện có**. Toàn Thư bản Hán chỉ thêm 111 câu dùng được
         và chưa có nghĩa Việt; Tường Tế là bản dịch máy hỏng; Nguyệt Đồ: CEO cho nối 23/12 (ADR-0019)
@@ -88,9 +88,9 @@
   - [x] Quyển 2 (62 trang): dịch, hai lượt soát, đối chiếu bản in thứ hai (101 chỗ dị bản); nạp và tách ý trên máy phát triển
   - [x] Phép an soát theo quyển 2 ([ADR-0016](decisions/0016-tu-vi-phep-an-theo-toan-thu-quyen-2.md)): Đẩu Quân, vận tháng, tháng nhuận, Giải
         Thần. PR #98, CEO duyệt gộp 23/12 (đổi cung của vận tháng đã đọc)
-  - [ ] Nói "vì sao" cho câu "người năm X ở cung Y": phần lớn do Lộc Tồn, Kình Dương của can năm chiếu tới (nhật ký quyển 2 mục 2)
-  - [ ] Lời dẫn về Hóa Kỵ xét thêm độ sáng của sao mang Kỵ (nhật ký quyển 2 mục 4)
-  - [ ] Quyển 3, 4 (trang tệp 143 trở đi)
+  - [x] Nói "vì sao" cho câu "người năm X ở cung Y": quyển 2 ở ADR-0032, quyển 1 ngày 24/12 (nhật ký quyển 2 mục 2, có phép thử lại)
+  - [x] Lời dẫn về Hóa Kỵ xét thêm độ sáng của sao mang Kỵ (ADR-0025, `engine/tu_vi/hoa_ky.py`)
+  - [x] Quyển 3 thành bảng điều kiện (ADR-0030); quyển 4 là lá mẫu, mẫu thơ, không dùng được
   - [x] Quyển 2 đã lên kho máy chủ; 6.998 ý tách từ bản phiên âm đã về "cần soát lại" ở cả hai kho (CEO duyệt 23/12). Khôi phục:
         `scripts/ghim_nguon.py --khoi-phuc phien_am-20261223`
   - [x] Hội đồng ưu tiên bản dịch từ chữ Hán, ý phiên âm xếp sau (CEO duyệt 23/12): xem ADR-0023

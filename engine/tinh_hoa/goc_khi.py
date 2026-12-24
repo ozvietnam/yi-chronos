@@ -48,7 +48,7 @@ def _dung_the(dk: str, ma: str, o: int, la: dict) -> bool:
         muc, _, ds = x.partition(":")
         cach = {(vi_tri[s] - o) % 12 for s in ds.split(",") if vi_tri.get(s) is not None}
         if muc in ("sang", "toi"):
-            dung = _do_sang(ma, o) == muc
+            dung = _do_sang(ma, o, "toan_thu") == muc      # lời dẫn lấy ở Toàn Thư (ADR-0041)
         elif muc == "co":
             dung = 0 in cach
         elif muc == "doi":

@@ -26,4 +26,4 @@ def _bang() -> dict[tuple[str, str], list[dict]]:
 
 
 def y_cung(la: La, cung: str, muon: bool = False) -> list[tuple[str, dict]]:
-    return doc_bang(la, cung, muon, _bang(), CORPUS, "phần II, trang {}")
+    return doc_bang(la, cung, muon, _bang(), CORPUS, "phần II, trang {}", sang="tan_bien")

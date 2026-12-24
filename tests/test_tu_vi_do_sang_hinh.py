@@ -125,3 +125,51 @@ def test_la_mau_doc_theo_bang_moi():
     assert mvh.level_at("Tử Vi", "Mão") == "bình"
     assert mvh.level_at("Thiên Phủ", "Sửu") == "bình"
     assert mvh.level_at("Liêm Trinh", "Thìn") == "miếu"
+
+
+# ─── Câu của sách nào xét theo bảng của sách ấy (ADR-0041) ───────────────────
+TRUNG_CHAU = json.loads((GOC / "data/tu_vi/do_sang_trung_chau.json").read_text(encoding="utf-8"))
+_CHI = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
+
+
+def test_bang_trung_chau_du_168_o():
+    assert len(TRUNG_CHAU["theo_sao"]) == 14
+    for sao, theo in TRUNG_CHAU["theo_sao"].items():
+        assert sorted(c for ds in theo.values() for c in ds) == sorted(_CHI), sao
+        assert set(theo) <= {"miếu", "vượng", "bình", "nhàn", "hãm"}
+
+
+def test_bang_trung_chau_khop_do_sang_in_tren_la_so_mau():
+    """Sách in độ sáng cạnh sao trên lá mẫu. Chép vài lá (trang tệp 445, 483, 502, 525, 526), gồm cả cột Hợi bị bản quét cắt."""
+    for sao, chi, muc in (("Tử Vi", "Mùi", "miếu"), ("Tử Vi", "Hợi", "vượng"), ("Thiên Cơ", "Hợi", "bình"), ("Thái Dương", "Hợi", "hãm"), ("Thái Âm", "Hợi", "miếu"),
+                          ("Thiên Đồng", "Ngọ", "hãm"), ("Thái Âm", "Ngọ", "hãm"), ("Thất Sát", "Ngọ", "vượng"), ("Tham Lang", "Ngọ", "vượng"), ("Thái Âm", "Tỵ", "hãm"),
+                          ("Thái Dương", "Tỵ", "vượng"), ("Tham Lang", "Tuất", "miếu"), ("Cự Môn", "Hợi", "vượng"), ("Cự Môn", "Mùi", "hãm")):
+        assert mvh.muc_theo_sach(sao, chi, "trung_chau") == muc, (sao, chi)
+
+
+def test_o_hinh_de_trong_thi_lay_loi_quyen_2():
+    trong = {(sao, c) for sao in HINH["chinh_tinh"] for c in _CHI if mvh.muc_theo_hinh(sao, c) is None}
+    bu = {(b["sao"], next(k for k, v in mvh._CHI_MA.items() if v == b["chi"])) for b in HINH["loi_quyen_2"]["bu"]}
+    assert trong and trong == bu
+    assert mvh.nhom_sang("Thiên Cơ", "Mùi", "toan_thu") == "toi"
+    assert mvh.nhom_sang("Phá Quân", "Mùi", "toan_thu") == "sang"
+
+
+def test_moi_sach_mot_cach_goi_sang_toi():
+    assert mvh.nhom_sang("Thất Sát", "Tuất") == "toi"                     # Tân Biên: hãm
+    assert mvh.nhom_sang("Thất Sát", "Tuất", "toan_thu") == "sang"        # hình Toàn Thư: miếu
+    assert mvh.nhom_sang("Thái Dương", "Dậu", "trung_chau") == ""         # nhàn: không sáng cũng không tối
+    assert mvh.nhom_sang("Tử Vi", "Mão") == ""
+
+
+def test_cau_toan_thu_hien_theo_bang_toan_thu_va_noi_ro():
+    """Thất Sát ở Tuất làm cung Phúc Đức: Toàn Thư xếp chỗ này là sáng, bảng hiện trên lá là hãm. Câu cho chỗ sáng phải hiện, có nói rõ."""
+    from engine.tu_vi import toan_thu_q3, trung_chau_q1
+    from engine.tu_vi.khop_la import IDX_TO_CHI
+    from engine.tu_vi.nguyet_do import La
+    la = La({"can": "giap", "fn_to_chi": {"phuc_duc": "tuat"}})
+    la.cho[IDX_TO_CHI.index("tuat")].add("that_sat")
+    loi = " ".join(y["source_quote"] for _, y in toan_thu_q3.y_cung(la, "phuc_duc"))
+    assert "Ở chỗ sáng theo cách tính của sách này" in loi and "chỗ tối" not in loi
+    trung_chau_q1.y_cung(la, "phuc_duc")
+    assert la.sach_sang == ""      # đọc xong một sách thì trả về bảng của trang

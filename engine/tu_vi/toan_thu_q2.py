@@ -65,7 +65,7 @@ def _doc(chu: str) -> str:
     return re.sub(r"(^|[.!?] )(\w)", lambda m: m.group(1) + m.group(2).upper(), chu)
 
 
-_CHE_NAM = re.compile(r"khốn|không (?:bền|ưa|giàu|lâu)|chẳng bền|kém|cô (?:đơn|quả)|thành (?:có )?bại|có bại|mang bệnh|hối tiếc|hạng dưới|phá|yểu|thị phi|ân hận")
+_CHE_NAM = re.compile(r"khốn|không hợp|không (?:bền|ưa|giàu|lâu)|chẳng bền|kém|cô (?:đơn|quả)|thành (?:có )?bại|có bại|mang bệnh|hối tiếc|hạng dưới|phá|yểu|thị phi|ân hận")
 
 
 def vi_nam(chu: str, sao: str, la: La, i: int) -> str:

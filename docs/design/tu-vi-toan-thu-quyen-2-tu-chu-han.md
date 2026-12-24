@@ -49,7 +49,10 @@ vào đâu, chiếu về cung đang xét. Người viết chắc đã tính như
 Tồn chiếu; một phần có Tứ Hóa, một phần chưa rõ. Số câu chê ít (39) nên tỷ lệ bên chê còn thô.
 
 **Dùng được gì:** khi trang luận trích một câu "người năm X ở cung Y", có thể nói thêm *vì sao* bằng lời thường: "vì Lộc Tồn của năm sinh
-bạn chiếu về cung này". Chưa làm.
+bạn chiếu về cung này". Đã làm ở ADR-0032 (quyển 2) và 24/12 (quyển 1).
+
+**Thử lại trên quyển 1 (24/12).** Trang in 56–57 của quyển 1 có danh sách cùng loại, không dùng khi tìm ra lời giải. Cặp cung và năm được khen có
+Lộc Tồn chiếu tới: 17/21; cặp không nhắc: 14/55. Cùng một bộ sách nên đây là chứng cứ về cách sách lập câu, không phải về đời người.
 
 ## 3. Phép an sao: 27 trên 30 khớp, ba chỗ lệch là máy sai
 
@@ -66,7 +69,7 @@ Tr. 124 kể hết cái xấu của Hóa Kỵ, rồi liệt kê ngoại lệ: Th
 phúc". Liêm Trinh ở Hợi hóa Kỵ thì cũng không hại, vì "lửa vào xứ suối, lại gặp mệnh Thủy". Cái chung của các ngoại lệ: sao đang sáng, hoặc
 Kỵ thuộc Thủy đã về đúng chỗ của Thủy. Lại là chế hóa.
 
-Bài luận của ta đang coi Hóa Kỵ là điểm phải giữ ở mọi trường hợp. Nên thêm độ sáng của sao mang Kỵ vào lời dẫn. Chưa làm.
+Bài luận của ta đang coi Hóa Kỵ là điểm phải giữ ở mọi trường hợp. Nên thêm độ sáng của sao mang Kỵ vào lời dẫn. Đã làm ở ADR-0025 (`engine/tu_vi/hoa_ky.py`).
 
 ## 5. Lời về đàn bà, về chết yểu
 
@@ -105,7 +108,6 @@ Bản thứ hai cũng trả lời hai câu quyển 1 để ngỏ:
 
 ## 8. Còn nợ
 
-- Quyển 3 (sao vào từng cung, từ trang tệp 143) và quyển 4 (lá mẫu).
-- Nói "vì sao" cho câu can năm sinh (mục 2); độ sáng của sao mang Hóa Kỵ (mục 4).
+- Quyển 3 đã chép thành bảng (ADR-0030); quyển 4 (lá mẫu, mẫu thơ) không dùng được.
 - Sách khởi đại hạn ở cung cạnh Mệnh và có đồng hạn từng năm trước đó (tr. 74); máy khởi tại Mệnh như đa số sách. Ghi trong ADR-0016.
 - Hai chỗ cả hai bản in giống nhau mà vẫn khó hiểu: «僧道屯吉» (tr. 103), «皆与不谋» (tr. 125). Để nguyên, có đánh dấu.

@@ -93,3 +93,40 @@ def test_vao_toi_phan_muoi_hai_cung():
     from engine.atomization.output_filler_v2 import _them_sach_bang
     ra = _them_sach_bang({}, _la("1990-08-17T09:10", "nữ"))
     assert any("quyển 1" in (y.get("cho_trong") or "") for ds in ra.values() for _, y in ds)
+
+
+def test_vi_sao_sach_nhac_toi_nam_sinh_thu_tren_quyen_1():
+    """Lời giải "Lộc Tồn của can năm chiếu tới" tìm ra trên quyển 2. Thử trên danh sách của quyển 1, vốn không dùng để tìm ra nó:
+    cặp (cung, năm) sách khen phải có Lộc chiếu nhiều hơn hẳn cặp sách không nhắc."""
+    from engine.tu_vi.an_sao import loc_ton
+    from engine.tu_vi.khop_la import IDX_TO_CHI
+    from engine.tu_vi.nguyet_do import doc_dieu_kien
+    from engine.tu_vi.viet_names import vi_can
+    CAN = ("giap", "at", "binh", "dinh", "mau", "ky", "canh", "tan", "nham", "quy")
+    khen, khong = set(), set()
+    for ds in T._bang().values():
+        for d in ds:
+            dk = {m: g for _, m, g in doc_dieu_kien(d["khi"])}
+            if "can" not in dk or "chi" not in dk or "không hợp" in d["trich"]:
+                continue
+            for chi in dk["chi"]:
+                for can in CAN:
+                    (khen if can in dk["can"] else khong).add((chi, can))
+    khong -= khen
+    chieu = lambda ds: sum((loc_ton(vi_can(can)) - IDX_TO_CHI.index(chi)) % 12 in (0, 4, 6, 8) for chi, can in ds) / len(ds)  # noqa: E731
+    assert len(khen) >= 20 and chieu(khen) > 0.75 and chieu(khong) < 0.35
+
+
+def test_cau_nam_sinh_cua_quyen_1_co_loi_vi_sao():
+    """Sinh năm Tân, Thái Âm ở Mệnh tại Dậu: Lộc Tồn đứng ngay ở Dậu. Câu chê thì không được giải bằng sao lành."""
+    from engine.tu_vi.khop_la import IDX_TO_CHI
+    from engine.tu_vi.nguyet_do import La
+    def y(can, sao, chi, them):
+        la = La({"can": can, "fn_to_chi": {"menh": chi}})
+        la.cho[IDX_TO_CHI.index(chi)].add(sao)
+        for s, c in them.items():
+            la.cho[IDX_TO_CHI.index(c)].add(s)
+        return dict(T.y_cung(la, "menh"))[sao].get("vi_nam", "")
+    assert y("tan", "thai_am", "dau", {"loc_ton": "dau"}) == "người sinh năm Tân có Lộc Tồn đứng ở Dậu, ngay ở cung này"
+    assert "Kình Dương" in y("canh", "thien_dong", "dau", {"loc_ton": "than", "kinh_duong": "dau"})
+    assert y("binh", "thai_am", "dau", {"loc_ton": "ti"}) == ""       # câu không nhắc năm Bính thì không có gì phải giải

@@ -11,7 +11,7 @@ from pathlib import Path
 
 from engine.tu_vi.khop_la import IDX_TO_CHI
 from engine.tu_vi.nguyet_do import La, doc_dieu_kien
-from engine.tu_vi.toan_thu_q3 import TEN_HOA, _mo_dau
+from engine.tu_vi.toan_thu_q3 import TEN_HOA, _bang_rieng, _mo_dau
 from engine.tu_vi.viet_names import vi_star
 
 TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "trung_chau_hoa_dieu.json"
@@ -29,6 +29,7 @@ def _bang() -> dict[tuple[str, str], list[dict]]:
 def cac_y(la_so: dict, la: La | None = None) -> dict[str, list[tuple[str, dict]]]:
     """{cung: [(sao, ý)]} cho bốn sao đổi tính của lá."""
     la = la or La(la_so)
+    la.sach_sang = "trung_chau"      # xét "sáng", "tối" theo bảng của sách này; trả lại ở cuối hàm
     cung_o = {i: c for c, i in la.cung.items()}
     ra: dict[str, list[tuple[str, dict]]] = {}
     for h in la_so.get("tu_hoa") or []:
@@ -40,9 +41,10 @@ def cac_y(la_so: dict, la: La | None = None) -> dict[str, list[tuple[str, dict]]
         if not cung or not dung:
             continue
         vung = set().union(*(la.cho[(i + k) % 12] for k in (0, 4, 8, 6)))
-        loi = [(f"{m}: {d['loi'][:1].lower()}{d['loi'][1:]}" if (m := _mo_dau(d, la.cho[i], vung)) else d["loi"]) for d in dung]
+        loi = [(f"{m}: {d['loi'][:1].lower()}{d['loi'][1:]}" if (m := _mo_dau(d, la.cho[i], vung, _bang_rieng(d, la, i))) else d["loi"]) for d in dung]
         cau = f"{vi_star(h['star'])} hóa {TEN_HOA[hoa]}. " + " ".join(x[:1].upper() + x[1:] + "." for x in loi)
         ra.setdefault(cung, []).append((h["star"], {
             "atom_id": -dung[0]["ma"], "book_corpus_id": CORPUS, "page_start": dung[0]["trang"], "cho_trong": f"quyển 1, trang tệp {dung[0]['trang']}",
             "source_quote": cau, "nguyen_van": cau, "viet_thuan": "", "la_loi_sach": False, "ghim": "rut_gon", "vi_rieng": "", "khop_la": "rieng"}))
+    la.sach_sang = ""
     return ra

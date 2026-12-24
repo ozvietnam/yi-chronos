@@ -12,6 +12,11 @@
 - **Thêm cổng hay màn hình có ngày sinh:** xem mục Hệ quả của ADR-0040; quên lùi thì `tests/test_lui_gio_moi_cong.py` đỏ.
 - **Việc để lại:** ứng dụng chat gửi nơi sinh theo hợp đồng mục 6 (CEO xác nhận 23/12 là chưa gọi cổng tìm giờ).
 
+## Phiên 2026-12-24 (trưa): sáng, tối xét theo bảng của từng sách — ADR-0041
+- **Nhánh `feat/tu-vi-vi-sao-nam-sinh-q1`**, dựng trên PR #130, chưa gộp: thêm bảng sáng tối Trung Châu; câu của sách nào xét theo bảng sách ấy (930 trên 1.000 lá đổi
+  ít nhất một câu); 22 câu "người sinh năm X" của Toàn Thư quyển 1 có lời "vì sao". Bảng hiện trên lá vẫn là Tân Biên.
+- **Lên máy chủ:** chép `data/tu_vi/`; kho không đổi.
+
 ## Phiên 2026-12-24 (sáng, sau cùng): trả năm khoản nợ của kế hoạch Tử Vi — ADR-0038
 - **Nhánh `feat/tu-vi-bon-phan-con-no`** = PR #124, dựng trên PR #123. Cả hai đã gộp và lên máy chủ 24/12 (`8687bc79`); thử trang thật đúng.
 - **Đọc hai bài thật sau khi lên:** 383 câu, bộ soát không thấy câu nào trái lá, đọc bằng mắt còn một câu lẫn vận ("Năm nay Thái Dương hóa Quyền", thật ra là của
