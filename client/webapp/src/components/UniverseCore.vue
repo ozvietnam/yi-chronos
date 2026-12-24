@@ -44,6 +44,11 @@ const props = defineProps({
   natalData: {
     type: Object,
     default: null
+  },
+  // Vành mà mục chiêm nghiệm nhờ bật: { ids: [...] }. Mỗi lần bấm là một vật mới, nên bấm lại vẫn bật lại.
+  vanhMuonXem: {
+    type: Object,
+    default: null
   }
 });
 
@@ -1316,6 +1321,15 @@ watch(
   () => {
     datMatTrang();
     if (solarSystem) dungTiaNgam();
+  }
+);
+watch(
+  () => props.vanhMuonXem,
+  (muon) => {
+    if (!muon) return;
+    dangBat.value = new Set(muon.ids);
+    if (laNatal.value) batLaSoTuVi.value = muon.ids.includes("tu_vi");
+    else if (khung !== "toan-canh") switchToHeliocentric();
   }
 );
 watch(dangBat, () => {

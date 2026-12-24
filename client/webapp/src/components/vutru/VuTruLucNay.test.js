@@ -59,7 +59,7 @@ describe("VuTruLucNay", () => {
     expect(w.tat(".qua-ty")).toHaveLength(0);
   });
 
-  it("đủ sáu phần theo đúng mạch kể, mỗi phần có tiêu đề", async () => {
+  it("đủ bảy phần theo đúng mạch kể, mỗi phần có tiêu đề", async () => {
     const w = await ve();
     expect(w.tat("section h3").map((x) => x.textContent)).toEqual([
       "Ba vòng quay có thật",
@@ -68,6 +68,7 @@ describe("VuTruLucNay", () => {
       "Mỗi môn đọc phút này theo cách riêng",
       "Lúc bạn sinh và lúc này",
       "Hệ Mặt trời lúc này",
+      "Đặt tám môn lên cùng một vòng, thấy gì?",
     ]);
   });
 
@@ -123,6 +124,16 @@ describe("VuTruLucNay", () => {
     const w = await ve();
     for (const nut of w.tat(".mon button")) nut.click();
     expect(w.batTab.mock.calls.map((c) => c[0])).toEqual(["bat-tu", "tu-vi", "maihoa", "western"]);
+  });
+
+  it("mục chiêm nghiệm: bấm nút 3D thì báo các vành cần bật và cuộn tới cảnh 3D", async () => {
+    const xem = vi.fn();
+    const cuon = vi.fn();
+    const w = await ve({ onXemVanh: xem });
+    w.el.querySelector(".khong-gian").scrollIntoView = cuon;
+    w.tat(".xem")[2].click();
+    expect(xem).toHaveBeenCalledWith(["kinh_dich", "hoang_cuc"]);
+    expect(cuon).toHaveBeenCalledOnce();
   });
 
   it("khách chưa nhập ngày sinh: mời nhập, không gọi máy chủ", async () => {
