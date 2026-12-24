@@ -5,6 +5,8 @@ import { compareBasic, convertCalendar } from "../lib/api";
 import { isAuthenticated } from "../stores/authStore.js";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
+import { muiDeLuu } from "../lib/dongHo.js";
+import GioDongHo from "./GioDongHo.vue";
 
 const props = defineProps({
   personal: {
@@ -88,7 +90,7 @@ useActivePersonBirth(
 );
 
 function submit() {
-  emit("submit-profile", { ...form });
+  emit("submit-profile", { ...form, timezone: muiDeLuu(form.birth_datetime_local, form.timezone) });
 }
 
 async function runCalendarConvert() {
@@ -105,7 +107,7 @@ async function runCompareBasic() {
   try {
     compareResult.value = await compareBasic({
       birth_datetime_local: form.birth_datetime_local,
-      timezone: form.timezone,
+      timezone: muiDeLuu(form.birth_datetime_local, form.timezone),
       location_ref: form.location_ref
     });
   } catch (_error) {
@@ -149,10 +151,7 @@ async function runCompareBasic() {
         <span>Ngày giờ sinh</span>
         <input v-model="form.birth_datetime_local" type="datetime-local" />
       </label>
-      <label>
-        <span>Múi giờ</span>
-        <input v-model="form.timezone" type="text" />
-      </label>
+      <GioDongHo v-if="!isAuthenticated" :sinh="form.birth_datetime_local" chi-nho />
       <div class="form-row">
         <label>
           <span>Nơi sinh</span>

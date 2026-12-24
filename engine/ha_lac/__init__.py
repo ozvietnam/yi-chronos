@@ -7,7 +7,7 @@ Public API:
     cast_ha_lac(*, birth_datetime_local, timezone='Asia/Ho_Chi_Minh', gender='nam')
 """
 
-from .cast import METHOD_ID, SOURCE_REF, cast_ha_lac
+from .cast import METHOD_ID, SOURCE_REF, cast_ha_lac, tuoi_ha_lac
 from .luan_giai import compose_ha_lac_luan_giai
 
 

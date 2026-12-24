@@ -5,13 +5,14 @@ Public function: cast_bat_tu(birth_datetime_local, timezone='Asia/Ho_Chi_Minh', 
 
 from __future__ import annotations
 
-from .cach_cuc import classify_cach_cuc
-from .cach_cuc_extended import detect_extreme_pattern
-from .constants import BRANCH_ELEMENT, THAP_THAN_MEANING, THAP_THAN_SHORT
+from .cach_cuc import classify_cach_cuc, nhan_cach_dac_biet
+from .constants import PILLAR_DOMAIN_NGUON, THAP_THAN_MEANING, THAP_THAN_SHORT
 from .dai_van import build_dai_van_chart
-from .dung_than import determine_dung_than
-from .ngu_hanh import count_elements, day_master_strength
-from .than_sat import detect_than_sat
+from .dung_than import chon_dung_than
+from .ngu_hanh import count_elements
+from .do_vuong import danh_gia_nhat_chu
+from .suc_dung_than import suc_dung_than
+from .than_sat import LOI_DAN_THAN_SAT, detect_than_sat, gom_theo_sao, khong_vong_cua_ngay
 from .thap_than import THAP_THAN_FAMILY, thap_than_of
 from .truong_sinh import compute_truong_sinh_chart
 from .tu_tru import extract_tu_tru
@@ -20,6 +21,9 @@ from .tu_tru import extract_tu_tru
 METHOD_ID = "bat_tu_tu_tru_v1"
 SOURCE_REF = "子平真詮 + 滴天髓 + 三命通會 (canonical Tử Bình tradition)"
 
+
+from .di_biet_sach import LOI_BAC_NAP_AM, LOI_BAC_THAN_SAT, di_biet_cua_la, dong_dang  # noqa: E402
+from .lay_cung import lay_cung  # noqa: E402
 
 def _annotate_pillars_with_thap_than(pillars: dict, day_master: str) -> dict:
     """Add thap_than (relative to Day Master) to each pillar's stem + branch hidden stems."""
@@ -68,34 +72,38 @@ def cast_bat_tu(
     `birth_longitude` (optional, °E): apply true-solar-time correction (#35) — the
     civil time is shifted to true solar time at that longitude before casting, so the
     Hour pillar reflects the real sun. None → civil-time behavior (backward-compatible).
-    `birth_mien` ('bac' | 'nam', lấy từ tỉnh sinh): 1943–1975 đồng hồ mỗi miền chạy khác nhau, phép chỉnh giờ
-    mặt trời thật cần biết miền mới lùi đúng (ADR-0033). Chỉ có tác dụng khi kèm `birth_longitude`.
+    `birth_mien` ('bac' | 'nam', lấy từ tỉnh sinh): 1954–1975 đồng hồ hai miền chạy khác nhau, biết miền thì mới lùi
+    đúng khi `timezone` chưa nói (ADR-0040).
     """
     if gender not in ("nam", "nữ"):
         raise ValueError("gender must be 'nam' or 'nữ'")
 
-    # Giờ sinh theo đồng hồ thường: mốc để so với giờ giao tiết (trụ tháng, trụ năm, khởi vận).
+    from core.chronos import gio_lap_la
+    from core.doi_gio import gio_chuan
+    from core.true_solar_time import adjust_datetime
+    chuan = gio_chuan(birth_datetime_local, timezone, birth_mien)          # lùi giờ đồng hồ 1943–1975 (ADR-0040)
+    # Giờ đồng hồ thường (đã lùi) là mốc để so với giờ giao tiết (trụ tháng, trụ năm, khởi vận).
     # Giờ mặt trời thật chỉ dùng cho trụ giờ và trụ ngày.
-    gio_dong_ho = None
     try:
-        from datetime import datetime as _dt
-        from zoneinfo import ZoneInfo as _ZI
-        gio_dong_ho = _dt.fromisoformat(birth_datetime_local)
-        if gio_dong_ho.tzinfo is None:
-            gio_dong_ho = gio_dong_ho.replace(tzinfo=_ZI(timezone))
-    except (ValueError, ImportError):
+        gio_dong_ho = gio_lap_la(chuan, timezone)
+    except ValueError:
         gio_dong_ho = None
+    lap_la = adjust_datetime(chuan, birth_longitude)
 
-    if birth_longitude is not None:
-        from core.true_solar_time import adjust_datetime
-        birth_datetime_local = adjust_datetime(birth_datetime_local, birth_longitude, birth_mien)
-
-    base = extract_tu_tru(birth_datetime_local, timezone, thoi_diem_giao_tiet=gio_dong_ho)
+    base = extract_tu_tru(lap_la, timezone, thoi_diem_giao_tiet=gio_dong_ho)
     day_master = base["day_master"]["stem"]
 
     pillars_annotated = _annotate_pillars_with_thap_than(base["pillars"], day_master)
     element_counts = count_elements(base["pillars"])
-    dm_assessment = day_master_strength(base["day_master"]["element"], element_counts)
+    # Vượng suy của nhật chủ: phép tính điểm 360 độ của sách (tr. 331–355).
+    so_ngay_toi_tiet = None
+    if gio_dong_ho is not None:
+        from core.tiet_khi import tiet_sau
+        so_ngay_toi_tiet = (tiet_sau(gio_dong_ho)[1] - gio_dong_ho).total_seconds() / 86400
+    dm_assessment = danh_gia_nhat_chu(base["pillars"], so_ngay_toi_tiet_sau=so_ngay_toi_tiet)
+
+    for c in dm_assessment["do_vuong"]["can"]:
+        pillars_annotated[c["tru"]]["stem_do"] = c["do"]
 
     # Build a compact summary of the chart's 10-god distribution.
     thap_than_distribution: dict[str, int] = {}
@@ -113,20 +121,12 @@ def cast_bat_tu(
 
     # ─── α layers: Vòng Trường Sinh + Thần Sát + Đại Vận ────────────────────
     truong_sinh = compute_truong_sinh_chart(base["pillars"], day_master)
-    than_sat = detect_than_sat(base["pillars"], day_master)
+    than_sat = detect_than_sat(base["pillars"], day_master, gender)
+    khong_vong = khong_vong_cua_ngay(base["pillars"]["day"]["stem"], base["pillars"]["day"]["branch"])
     year_stem = base["pillars"]["year"]["stem"]
 
-    # Parse birth_datetime for accurate starting-age computation.
-    parsed_birth_dt = None
-    try:
-        from datetime import datetime
-        from zoneinfo import ZoneInfo
-        local_dt_naive = datetime.fromisoformat(birth_datetime_local)
-        if local_dt_naive.tzinfo is None:
-            local_dt_naive = local_dt_naive.replace(tzinfo=ZoneInfo(timezone))
-        parsed_birth_dt = local_dt_naive
-    except (ValueError, ImportError):
-        parsed_birth_dt = None
+    # Tuổi khởi vận đếm từ giờ sinh theo đồng hồ thường (đã lùi) tới giờ giao tiết.
+    parsed_birth_dt = gio_dong_ho
 
     dai_van = build_dai_van_chart(
         pillars=base["pillars"],
@@ -135,37 +135,22 @@ def cast_bat_tu(
         birth_datetime=parsed_birth_dt,
     )
 
-    # ─── Refinement layer: Dụng Thần / Hỷ Thần (v2 — + Điều Hậu) ──────────
+    # ─── Cách cục, rồi dụng thần (sách: cách đặc biệt xét trước, tr. 356) ───────
     month_branch = base["pillars"]["month"]["branch"]
-    month_branch_el = BRANCH_ELEMENT.get(month_branch)
-    dung_than = determine_dung_than(
-        day_element=base["day_master"]["element"],
-        element_counts=element_counts,
-        strength_tag=dm_assessment["strength_tag"],
-        month_branch_element=month_branch_el,
-        # v2: enable Điều Hậu climate balance
-        day_stem=base["day_master"]["stem"],
+    cach_cuc = classify_cach_cuc(base["pillars"], day_master)
+    extreme_pattern = nhan_cach_dac_biet(base["pillars"], dm_assessment)
+    dung_than = chon_dung_than(
+        danh_gia=dm_assessment,
+        cach_cuc=cach_cuc,
+        cach_dac_biet=extreme_pattern,
+        day_stem=day_master,
         month_branch=month_branch,
     )
 
-    # Cách cục classifier (v1 — normal patterns)
-    cach_cuc = classify_cach_cuc(base["pillars"], day_master)
-
-    # Cách cục v2 — extreme patterns (Five Special / Hóa Khí / Tòng cách)
-    # When extreme pattern detected, paradigm REVERSES: don't support Day Master,
-    # follow the dominant force. Dụng Thần choice updated accordingly.
-    dm_diff = (dm_assessment.get("support_score", 0)
-               - dm_assessment.get("drain_score", 0))
-    extreme_pattern = detect_extreme_pattern(
-        pillars=pillars_annotated,
-        day_master_stem=day_master,
-        element_counts=element_counts,
-        thap_than_dist={
-            "visible": thap_than_distribution,
-            "hidden": hidden_thap_than_distribution,
-        },
-        dm_strength_diff=dm_diff,
-    )
+    dung_than["suc"] = suc_dung_than(base["pillars"], dung_than["dung_than_element"], dm_assessment)
+    hai = dung_than.get("cach_doc_thu_hai")
+    if hai and not hai["trung_dung_than"]:
+        hai["suc"] = suc_dung_than(base["pillars"], hai["dung_than_element"], dm_assessment)
 
     return {
         "method_id": METHOD_ID,
@@ -192,16 +177,21 @@ def cast_bat_tu(
         },
         "truong_sinh": truong_sinh,
         "than_sat": than_sat,
+        "than_sat_loi_dan": (
+            f"{LOI_DAN_THAN_SAT} Có nhà không dùng thần sát: {LOI_BAC_THAN_SAT[0]} (tr. {LOI_BAC_THAN_SAT[2]}) chê "
+            f"«{LOI_BAC_THAN_SAT[1]}», và bác cả nạp âm (tr. {LOI_BAC_NAP_AM[2]})."),
+        "than_sat_theo_sao": gom_theo_sao(than_sat),
+        "khong_vong": {"chi": list(khong_vong), "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 321–322"},
+        "nguon_bon_tru": PILLAR_DOMAIN_NGUON,
+        "lay_cung": lay_cung(base["pillars"]),
+        "dong_dang_sach": dong_dang(gender),
+        "di_biet_sach": di_biet_cua_la(base["pillars"], gender, dung_than["dung_than_element"],
+                                       vuong="Vượng" in dm_assessment["strength_label"]),
         "dai_van": dai_van,
-        "dung_than": dung_than.to_dict(),
+        "dung_than": dung_than,
         # cach_cuc is already a dict (classify_cach_cuc returns CachCucResult.to_dict())
         # The dict contains both `cach_name` AND the alias `cach_cuc_label` (added 2026-05-12)
         "cach_cuc": cach_cuc,
         # v2: extreme cách cục (Five Special / Hóa Khí / Tòng) — None when chart is normal
         "extreme_pattern": extreme_pattern,
-        "deferred_layers": [
-            "Thần Sát mở rộng (hiện ship 15 sao cốt lõi) — full set ~80 sao",
-            # Tòng + Hóa Khí: shipped in cach_cuc_extended (2026-05-27)
-            # Điều hậu: shipped in dung_than v2 (2026-05-12)
-        ],
     }

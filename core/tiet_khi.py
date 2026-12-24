@@ -14,7 +14,7 @@ Số LẺ là mười hai "tiết" (節) mở đầu tháng; số chẵn là mư
 """
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 from zoneinfo import ZoneInfo
 
@@ -35,20 +35,35 @@ def _co_mui_gio(dt: datetime) -> datetime:
     return dt if dt.tzinfo is not None else dt.replace(tzinfo=_MUI_GIO_MAC_DINH)
 
 
-@lru_cache(maxsize=512)
+@lru_cache(maxsize=1024)
+def ngay_co_tiet_khi(nam: int) -> tuple[tuple[date, int, float], ...]:
+    """((ngày lịch Bắc Kinh, số thứ tự tiết khí, giờ giao tiết theo ngày Julius), …) của một năm.
+
+    Quét cả năm một lần rồi nhớ. Mọi hàm cần tiết khí đọc bảng này, đừng quét ngày lại ở nơi khác:
+    lập một lá từng quét 91 ngày, cổng kiểm tra lập hàng chục nghìn lá nên quá giờ trên GitHub.
+    """
+    import sxtwl
+
+    ket_qua: list[tuple[date, int, float]] = []
+    dau_nam = date(nam, 1, 1)
+    ngay = sxtwl.fromSolar(nam, 1, 1)
+    for i in range((date(nam, 12, 31) - dau_nam).days + 1):
+        if ngay.hasJieQi():
+            ket_qua.append((dau_nam + timedelta(days=i), int(ngay.getJieQi()), float(ngay.getJieQiJD())))
+        ngay = ngay.after(1)
+    return tuple(ket_qua)
+
+
+@lru_cache(maxsize=1024)
 def tiet_khi_trong_nam(nam: int) -> tuple[tuple[int, datetime], ...]:
     """24 tiết khí của một năm dương lịch: ((số thứ tự, thời điểm giao tiết), …), xếp theo thời gian."""
     import sxtwl
 
     ket_qua: list[tuple[int, datetime]] = []
-    ngay = sxtwl.fromSolar(nam, 1, 1)
-    while ngay.getSolarYear() == nam:
-        if ngay.hasJieQi():
-            t = sxtwl.JD2DD(ngay.getJieQiJD())
-            thoi_diem = datetime(int(t.Y), int(t.M), int(t.D), int(t.h), int(t.m), tzinfo=_GIO_BAC_KINH)
-            thoi_diem += timedelta(seconds=float(t.s))
-            ket_qua.append((int(ngay.getJieQi()), thoi_diem))
-        ngay = ngay.after(1)
+    for _, so_tiet, jd in ngay_co_tiet_khi(nam):
+        t = sxtwl.JD2DD(jd)
+        thoi_diem = datetime(int(t.Y), int(t.M), int(t.D), int(t.h), int(t.m), tzinfo=_GIO_BAC_KINH)
+        ket_qua.append((so_tiet, thoi_diem + timedelta(seconds=float(t.s))))
     return tuple(ket_qua)
 
 

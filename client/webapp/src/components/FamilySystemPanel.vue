@@ -8,6 +8,7 @@ import {
   setFamily,
   clearFamily,
 } from "../stores/familyStore.js";
+import { muiCua } from "../lib/dongHo.js";
 
 const ROLE_OPTIONS = [
   { value: "self", label: "Bản thân" },
@@ -74,6 +75,7 @@ async function load() {
         role: m.role,
         name: m.name,
         birth_year: Number(m.birth_year),
+        timezone: muiCua(m.birth_datetime_local),
         birth_datetime_local: m.birth_datetime_local
           ? (m.birth_datetime_local.length === 16
               ? m.birth_datetime_local + ":00"

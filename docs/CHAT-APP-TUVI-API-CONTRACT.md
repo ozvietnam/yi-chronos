@@ -122,7 +122,7 @@ Quẻ sinh từ **entropy động tác** của user (giữ + di chuyển ngón t
 | `POST /api/yi-wiki/birth-hour-quiz-v2/start` | `POST /api/gio-sinh/tim` không kèm `tra_loi` |
 | `POST /api/yi-wiki/birth-hour-quiz-v2/submit-round` | `POST /api/gio-sinh/tim` kèm `tra_loi` (một lượt, không chia vòng) |
 | `GET /api/yi-wiki/birth-hour-quiz-v2/session/{id}` | không còn: bên gọi tự giữ đầu vào và câu trả lời |
-| `POST /api/yi-wiki/birth-hour-quiz-v2/save-result` | không còn: lấy `ung_vien[].ma` rồi tự cập nhật hồ sơ qua `/api/sync/persons` |
+| `POST /api/yi-wiki/birth-hour-quiz-v2/save-result` | không còn: lấy `ung_vien[].giay` + `ung_vien[].timezone` rồi tự cập nhật hồ sơ qua `/api/sync/persons` |
 | `GET/POST /api/yi-wiki/birth-hour-quiz/*` (bản 1) | không còn |
 
 ### 4.1 Hỏi — `POST /api/gio-sinh/tim`
@@ -148,7 +148,8 @@ Không cần đăng nhập. Giới hạn 120 lượt mỗi giờ cho mỗi ngư�
 ```jsonc
 { "doi_gio": null,               // hoặc { tru, khac, dong_ho, gio_lap_la, lui_ngay, ly_do, nguon[] } khi đồng hồ năm ấy chạy sớm
   "nam_co_doi_gio": false,
-  "ung_vien": [ { "ma": "1970-06-15T06:00",   // giờ đại diện, ĐÃ lùi đồng hồ: dùng thẳng làm birth_datetime_local
+  "ung_vien": [ { "ma": "1970-06-15T06:00",   // giờ đại diện, ĐÃ lùi đồng hồ. KHÔNG lưu làm giờ sinh
+                  "giay": "1970-06-15T07:00", "timezone": "Etc/GMT-8",   // lưu hai ô này vào hồ sơ và gửi khi lập lá
                   "gio": "Mão", "ten": "Mão", "khoang": "5 đến 7 giờ",
                   "menh": "Sửu", "chinh_tinh": ["Thiên Lương"], "than_cu": "Thiên Di", … } ],
   "cau_hoi": [ { "ma": "tinh_net", "cau": "…", "vi_sao": "…", "tuy_chon": false,
@@ -281,7 +282,11 @@ Backend hiệu chỉnh **true-solar-time** theo kinh độ nơi sinh (lệch gi�
 - Công thức: `Δphút = (kinh_độ − 105.0) × 4 + equation_of_time(ngày)`; dịch giờ sinh civil → giờ mặt trời thật TRƯỚC khi lập trụ Giờ (và xét 早子時 đổi ngày nếu vượt 23h).
 - `birth_longitude` chính xác > `birth_province`. Tỉnh không có trong map → bỏ qua (giữ civil time). App chat nên thu **khu vực sinh** từ form; gửi `birth_longitude` nếu có toạ độ chính xác.
 - Engine: `core/true_solar_time.py` (map tỉnh + EoT). Có thể mở rộng map tỉnh khi cần.
-- **Sinh 1943–1975 (sửa 2026-12-23, ADR-0033):** những năm ấy đồng hồ Việt Nam có lúc chạy sớm một, hai giờ. Trước đây phép chỉnh coi đồng hồ
+- **Sinh 1943–1975 (ADR-0040, 2026-12-24): mọi cổng nhận ngày sinh tự lùi giờ đồng hồ.** Gửi giờ ĐÚNG NHƯ TRÊN GIẤY, đừng tự trừ. Có quãng hai
+  nơi trong nước để đồng hồ khác nhau, khi ấy phải hỏi khách rồi gửi nơi sinh bằng `timezone`: `Etc/GMT-8` (đồng hồ sớm một giờ, như miền Nam
+  1960–1975) hay `Etc/GMT-7` (miền Bắc). Gửi `Asia/Ho_Chi_Minh` trong quãng ấy thì backend không lùi. Muốn biết có phải hỏi không:
+  `GET /api/gio-sinh/doi-gio?luc=1970-06-15T07:30&timezone=Asia/Ho_Chi_Minh` → `can_hoi`, `lua_chon: [{nhan, timezone}]`, `lap_la`, `ly_do`.
+- **Khi có `birth_province` (2026-12-23, ADR-0033):** những năm ấy đồng hồ Việt Nam có lúc chạy sớm một, hai giờ. Trước đây phép chỉnh coi đồng hồ
   luôn ở múi giờ thứ 7 nên lệch đúng một, hai tiếng. Nay khi gửi `birth_province` backend lùi đúng theo miền (Sài Gòn 1970: 7:30 → khoảng 6:37,
   giờ Mão). Chỉ gửi `birth_longitude` thì backend không biết miền: quãng nào hai miền khác nhau thì giữ như cũ. Bảng mốc: `core/doi_gio.py`.
 

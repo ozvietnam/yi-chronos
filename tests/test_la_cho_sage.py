@@ -69,7 +69,9 @@ def test_bat_tu_dung_bon_tru(la):
 
 def test_ha_lac_dan_loi_kinh_that_khong_co_thi_im(monkeypatch, la):
     b = S.cho_sage("ha_lac", la[0])
-    assert "quẻ Đồng Nhân" in b and "Lời quẻ số 13." in b and "Lời hào 6 quẻ 13." in b and "TODO" not in b
+    # Lá này có quẻ Tiên thiên Thuần Càn, nam, giờ Thìn: nguyên đường hào 2 (bảng 13 a, «Tám chữ Hà Lạc» tr. 35),
+    # nên quẻ Hậu thiên là Đại Hữu, nguyên đường hào 5 (tr. 36).
+    assert "quẻ Đại Hữu" in b and "Lời quẻ số 14." in b and "Lời hào 5 quẻ 14." in b and "TODO" not in b
     monkeypatch.setattr(S, "_loi_kinh", lambda: {})
     assert S.cho_sage("ha_lac", la[0]) == ""
 

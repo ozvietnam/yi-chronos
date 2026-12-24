@@ -79,12 +79,13 @@ def test_founder_2026_no_ban_hop_hoa(founder_luu_2026):
     assert len(found_hoa) == 0
 
 
-def test_founder_2026_overall_verdict_trung_tinh(founder_luu_2026):
-    """Bính Ngọ (Hỏa/Hỏa) vs Dụng Thủy / Kỵ Thổ → trung tính."""
+def test_founder_2026_trung_ky_than(founder_luu_2026):
+    """Bính Ngọ (hỏa, hỏa) với dụng thần thủy, kỵ thần hỏa (sách tr. 383: cách tài, nhật chủ nhược,
+    quan sát nhiều thì «vận gặp tài vận thì xấu») → năm trùng hành kỵ thần."""
     ov = founder_luu_2026["overall_verdict"]
-    assert ov["verdict"] == "trung tính"
+    assert ov["verdict"] == "thử thách"
     assert not ov["matches_dung_than"]
-    assert not ov["matches_ky_than"]
+    assert ov["matches_ky_than"]
 
 
 def test_founder_2026_dai_van_detected(founder_luu_2026):
@@ -118,7 +119,7 @@ def test_founder_2026_thuan_months(founder_luu_2026):
 
 def test_paradigm_guard_no_predict(founder_luu_2026):
     guard = founder_luu_2026["paradigm_guard"]
-    assert "KHÔNG dự đoán" in guard or "KHÔNG predict" in guard
+    assert "không đoán năm nay được hay mất" in guard
 
 
 def test_no_predict_phrases(founder_luu_2026):
@@ -163,14 +164,16 @@ def test_include_luu_nguyet_false():
 
 
 def test_no_current_age():
-    """Without current_age, Đại Vận not detected, but core analysis still works."""
+    """Không gửi tuổi: máy tự đếm như sách (năm đang xét trừ năm sinh, theo trụ năm) rồi tìm đại vận đang đi."""
     state = cast_bat_tu(
         birth_datetime_local="1988-06-05T23:30",
         timezone="Asia/Ho_Chi_Minh",
         gender="nam",
     )
     luu = analyze_luu_nien(state, current_age=None, target_year=2026)
-    assert luu["vs_dai_van"]["current_dai_van"] is None
+    co_tuoi = analyze_luu_nien(state, current_age=38, target_year=2026)
+    assert luu["vs_dai_van"]["current_dai_van"] is not None
+    assert luu["vs_dai_van"] == co_tuoi["vs_dai_van"]
     # But Lưu Niên + verdict still computed
     assert luu["luu_nien"]["stem"] == "Bính"
     assert luu["overall_verdict"]["narrative"]
@@ -199,3 +202,142 @@ def test_tam_hop_groups():
     assert set(TAM_HOP.keys()) == {"thủy", "mộc", "hỏa", "kim"}
     for el, group in TAM_HOP.items():
         assert len(group) == 3
+
+
+# ─── Tuổi trong năm đang xét: đếm như sách ───────────────────
+
+def test_tuoi_trong_nam_theo_quy_tac_6_54_66_cua_sach():
+    """tr. 652: năm thiên khắc địa xung với trụ năm rơi vào lúc 6, 54, 66 tuổi. Lấy mười năm sinh, tìm các năm mà trụ
+    năm ấy khắc can, xung chi với trụ năm sinh, rồi đòi tuổi máy đếm đúng là 6, 54, 66 (và 114)."""
+    from engine.bat_tu.constants import ELEMENT_CONTROLS, STEM_ELEMENT
+    from engine.bat_tu.luu_nien import LUC_XUNG, compute_luu_nien_pillar_now, tuoi_trong_nam
+
+    for nam_sinh in range(1960, 1970):
+        st = cast_bat_tu(birth_datetime_local=f"{nam_sinh}-07-01T10:00", gender="nam")
+        goc = st["tu_tru"]["pillars"]["year"]
+        tuoi = []
+        for nam in range(nam_sinh + 1, nam_sinh + 70):
+            tru = compute_luu_nien_pillar_now(reference_dt=f"{nam}-06-15T12:00")
+            ha, hb = STEM_ELEMENT[tru["stem"]], STEM_ELEMENT[goc["stem"]]
+            khac = ELEMENT_CONTROLS[ha] == hb or ELEMENT_CONTROLS[hb] == ha      # khắc chiều nào cũng tính
+            if khac and frozenset((tru["branch"], goc["branch"])) in LUC_XUNG:
+                tuoi.append(tuoi_trong_nam(st, tru, nam))
+        assert tuoi == [6, 54, 66], (nam_sinh, tuoi)
+
+
+def test_tuoi_trong_nam_nguoi_sinh_truoc_lap_xuan():
+    """Sinh 20/1/1990 còn mang trụ năm Kỷ Tỵ (1989): trong năm Bính Ngọ 2026 là 37 tuổi, không phải 36."""
+    from engine.bat_tu.luu_nien import compute_luu_nien_pillar_now, tuoi_trong_nam
+
+    truoc = cast_bat_tu(birth_datetime_local="1990-01-20T10:00", gender="nam")
+    sau = cast_bat_tu(birth_datetime_local="1990-03-20T10:00", gender="nam")
+    assert truoc["tu_tru"]["pillars"]["year"]["branch"] == "Tỵ" and sau["tu_tru"]["pillars"]["year"]["branch"] == "Ngọ"
+    tru_2026 = compute_luu_nien_pillar_now(reference_dt="2026-06-15T12:00")
+    assert (tuoi_trong_nam(truoc, tru_2026, 2026), tuoi_trong_nam(sau, tru_2026, 2026)) == (37, 36)
+
+
+def test_hop_xung_nhu_bang_sach_trang_55_den_57():
+    """Tr. 55: «Ngọ hợp với mùi thành thổ» (tr. 253 cũng vậy). Bảng của lưu niên và bảng của phép tính độ là một."""
+    from engine.bat_tu import do_vuong, luu_nien
+    assert LUC_HOP == {frozenset(("Tý", "Sửu")): "thổ", frozenset(("Ngọ", "Mùi")): "thổ", frozenset(("Dần", "Hợi")): "mộc",
+                       frozenset(("Mão", "Tuất")): "hỏa", frozenset(("Thìn", "Dậu")): "kim", frozenset(("Tỵ", "Thân")): "thủy"}
+    assert LUC_HOP == do_vuong.LUC_HOP and set(LUC_XUNG) == set(do_vuong.LUC_XUNG)
+    # Tr. 57: hại sinh ra từ chỗ xung tan cặp lục hợp.
+    xung = {a: b for c in LUC_XUNG for a, b in (tuple(c), tuple(c)[::-1])}
+    assert luu_nien.LUC_HAI == {frozenset((a, xung[b])) for c in LUC_HOP for a, b in (tuple(c), tuple(c)[::-1])}
+
+
+def test_bang_muoi_hai_cung_nhu_trang_34():
+    """Bảng «Mười can ứng với mười hai cung» (tr. 34), chép theo hàng: Giáp, Bính Mậu, Canh, Nhâm, Ất, Đinh Kỷ, Tân, Quý."""
+    from engine.bat_tu import truong_sinh as ts
+    bang = """hợi dần tỵ thân ngọ dậu tý mão|tý mão ngọ dậu tỵ thân hợi dần|sửu thìn mùi tuất thìn mùi tuất sửu
+        dần tỵ thân hợi mão ngọ dậu tý|mão ngọ dậu tý dần tỵ thân hợi|thìn mùi tuất sửu sửu thìn mùi tuất
+        tỵ thân hợi dần tý mão ngọ dậu|ngọ dậu tý mão hợi dần tỵ thân|mùi tuất sửu thìn tuất sửu thìn mùi
+        thân hợi dần tỵ dậu tý mão ngọ|dậu tý mão ngọ thân hợi dần tỵ|tuất sửu thìn mùi mùi tuất sửu thìn""".replace("\n", "|")
+    cot = (("Giáp",), ("Bính", "Mậu"), ("Canh",), ("Nhâm",), ("Ất",), ("Đinh", "Kỷ"), ("Tân",), ("Quý",))
+    hang = [h.split() for h in bang.split("|") if h.strip()]
+    assert len(hang) == 12
+    for cung, h in zip(ts.TRUONG_SINH_PHASES, hang):
+        for cans, chi in zip(cot, h):
+            for can in cans:
+                assert ts.phase_of_branch(can, chi.capitalize()) == cung, (can, chi, cung)
+
+
+def test_van_va_nam_cung_chi_thi_noi_cung_mot_dieu():
+    """Từng có lúc mục đại vận ghi «không hợp, xung, hình, hại» mà mục lưu niên của chính lá ấy ghi «tự hình» và «bán hợp»:
+    hai mục dùng hai phép xét. Nay chi vận và chi năm giống nhau thì các quan hệ kê ra phải y như nhau."""
+    import random
+    from datetime import datetime as _dt
+    from engine.bat_tu import cast_bat_tu as _cast
+    from engine.bat_tu.luan_theo_sach import luan_dai_van_current
+    from engine.bat_tu.luu_nien import _branch_interaction, tam_hop_voi_la
+    rd = random.Random(53)
+    co = 0
+    for _ in range(80):
+        st = _cast(birth_datetime_local=_dt(rd.randint(1940, 2010), rd.randint(1, 12), rd.randint(1, 28), rd.randint(0, 23), 20)
+                   .isoformat(timespec="minutes"), gender=rd.choice(("nam", "nữ")))
+        p = st["tu_tru"]["pillars"]
+        for c in st["dai_van"]["cycles"]:
+            r = luan_dai_van_current(st, c["start_age"])
+            can_co = [x["narrative"] for t in ("year", "month", "day", "hour") for x in _branch_interaction(c["branch"], p[t]["branch"])]
+            can_co += [x["narrative"] for x in tam_hop_voi_la(c["branch"], p, "Chi vận")]
+            assert len(r["interactions_with_4_pillars"]) == len(can_co)
+            assert all(x in r["narrative"] for x in can_co)
+            assert ("không hợp, xung" in r["narrative"]) == (not can_co)
+            co += bool(can_co)
+    assert co > 300
+
+
+def test_ban_hop_phai_co_chi_giua_cua_cuc():
+    """Sách tr. 67: «hợi bán hợp với mùi thì hầu như là không hợp»; tr. 255: dần ngọ bán hợp hỏa cục."""
+    from engine.bat_tu.luu_nien import tam_hop_voi_la
+
+    def la(*chi):
+        return {t: {"branch": c} for t, c in zip(("year", "month", "day", "hour"), chi)}
+    assert tam_hop_voi_la("Mùi", la("Hợi", "Tý", "Tý", "Sửu"), "Chi năm") == []
+    assert tam_hop_voi_la("Tuất", la("Dần", "Tý", "Tý", "Sửu"), "Chi năm") == []
+    r = tam_hop_voi_la("Ngọ", la("Dần", "Tý", "Tý", "Sửu"), "Chi năm")
+    assert [(x["type"], x["element"]) for x in r] == [("bán hợp", "hỏa")] and "thiếu Tuất" in r[0]["narrative"]
+    r = tam_hop_voi_la("Mùi", la("Hợi", "Mão", "Tý", "Sửu"), "Chi năm")
+    assert [(x["type"], x["element"]) for x in r] == [("tam hợp", "mộc")]
+
+
+def test_van_va_nam_bi_mot_chu_trong_la_chan():
+    """Tr. 282, mục 3 và 4: vận tốt bị xung, khắc, hợp thì «tốt nhưng không thực»; vận xấu bị chặn thì «xấu vừa»."""
+    from engine.bat_tu.luu_nien import chu_bi_chan
+    la = {k: {"stem": s, "branch": b} for k, s, b in (("year", "Mậu", "Tý"), ("month", "Mậu", "Tuất"), ("day", "Kỷ", "Mùi"), ("hour", "Mậu", "Thìn"))}
+    vai = {"dung_than_element": "hỏa", "hy_than_element": "mộc", "ky_than_element": "kim"}
+    r = chu_bi_chan("Bính", "Ngọ", la, vai, "vận")
+    assert len(r) == 1 and "tốt nhưng không thực" in r[0]
+    assert "chi của vận là Ngọ (hành dụng thần) bị xung bởi chi trụ năm Tý" in r[0] and "hợp với chi trụ ngày Mùi" in r[0]
+    r = chu_bi_chan("Tân", "Dậu", la, vai, "năm")
+    assert len(r) == 1 and "xấu vừa" in r[0] and "chi của năm là Dậu (hành kỵ thần) hợp với chi trụ giờ Thìn" in r[0]
+    assert chu_bi_chan("Nhâm", "Thân", la, {**vai, "ky_than_element": "thổ"}, "năm") == []
+    la["month"] = {"stem": "Nhâm", "branch": "Tuất", "stem_do": 0.0}
+    assert "bị khắc bởi can trụ tháng Nhâm, mà chữ này theo phép chấm điểm đã hết độ" in chu_bi_chan("Bính", "Ngọ", la, vai, "năm")[0]
+
+
+def test_can_voi_chi_ben_trong_mot_van():
+    """Tr. 123 của sách làm chuẩn; «Trích Thiên Tủy» tr. 197 kê đúng mười hai vận «cái đầu»: can khắc chi mà chi là hành tốt."""
+    from engine.bat_tu.constants import BRANCH_ELEMENT, HEAVENLY_STEMS, EARTHLY_BRANCHES
+    from engine.bat_tu.luan_theo_sach import _can_chi_trong_van
+    cai_dau = set()
+    for i in range(60):
+        v = {"stem": HEAVENLY_STEMS[i % 10], "branch": EARTHLY_BRANCHES[i % 12]}
+        if "«cái đầu»" in _can_chi_trong_van(v, (BRANCH_ELEMENT[v["branch"]], "")):
+            cai_dau.add(f"{v['stem']} {v['branch']}")
+    assert cai_dau == {"Canh Dần", "Tân Mão", "Nhâm Ngọ", "Quý Tỵ", "Giáp Tuất", "Giáp Thìn", "Ất Sửu", "Ất Mùi", "Bính Thân",
+                       "Đinh Dậu", "Mậu Tý", "Kỷ Hợi"}
+    assert "«tiệt cước»" in _can_chi_trong_van({"stem": "Giáp", "branch": "Thân"}, ("mộc", "thủy"))
+    assert "«tiệt cước»" not in _can_chi_trong_van({"stem": "Giáp", "branch": "Thân"}, ("kim", "thủy"))
+    assert "cùng hành" in _can_chi_trong_van({"stem": "Giáp", "branch": "Dần"}, ("mộc", ""))
+
+
+def test_cap_can_ngu_hop_duoc_goi_ten_trong_bang_luu_nien():
+    """Tr. 54: Giáp–Kỷ, Ất–Canh, Bính–Tân, Đinh–Nhâm, Mậu–Quý. Bảng lưu niên không được chỉ ghi «khắc» khi mục khác ghi «hợp»."""
+    from engine.bat_tu.constants import HEAVENLY_STEMS
+    from engine.bat_tu.luu_nien import _stem_interaction
+    cap = {frozenset(c) for c in (("Giáp", "Kỷ"), ("Ất", "Canh"), ("Bính", "Tân"), ("Đinh", "Nhâm"), ("Mậu", "Quý"))}
+    for a in HEAVENLY_STEMS:
+        for b in HEAVENLY_STEMS:
+            assert ("ngũ hợp" in _stem_interaction(a, b)["narrative"]) == (frozenset((a, b)) in cap)

@@ -11,9 +11,11 @@ import { addPerson, updatePerson } from "../stores/profileStore.js";
 import { kemTuHoaPhai, phaiTuHoa } from "../composables/useTuHoaPhai.js";
 import { ghiBuoc } from "../lib/buoc.js";
 import { gioSinhCho } from "../lib/gioSinhChon.js";
+import { muiCua, muiDangNhap, nhoMui } from "../lib/dongHo.js";
 import { loiDeHieu, moDangKy, sangMuc } from "../lib/loiDeHieu.js";
 import { renderMarkdown } from "../utils/tuviMarkdown.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
+import GioDongHo from "./GioDongHo.vue";
 import GopY from "./GopY.vue";
 import LaSoLuoi from "./LaSoLuoi.vue";
 import MuoiHaiCung from "./MuoiHaiCung.vue";
@@ -53,10 +55,10 @@ async function xem() {
   const ten = nhap.ten.trim() || "Bạn";
   try {
     if (isAuthenticated.value) {
-      await setupProfile({ name: ten, gender: nhap.gioi, birth_datetime_local: `${nhap.sinh}:00`, timezone: "Asia/Ho_Chi_Minh" });
+      await setupProfile({ name: ten, gender: nhap.gioi, birth_datetime_local: `${nhap.sinh}:00`, timezone: muiDangNhap(nhap.sinh) });
       await loadMyPersons();
     } else {
-      const hoSo = { name: ten, role: "self", gender: nhap.gioi, birth_datetime_local: nhap.sinh, birth_year: +nhap.sinh.slice(0, 4) };
+      const hoSo = { name: ten, role: "self", gender: nhap.gioi, birth_datetime_local: nhap.sinh, birth_year: +nhap.sinh.slice(0, 4), timezone: muiDangNhap(nhap.sinh) };
       const cu = persons.value.find((p) => p.role === "self");
       if (cu) updatePerson(cu.id, hoSo);
       setActivePerson(cu ? cu.id : addPerson(hoSo).id);
@@ -80,7 +82,7 @@ async function tai() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(kemTuHoaPhai({ birth_datetime_local: p.birth_datetime_local.slice(0, 16),
-        timezone: p.timezone || "Asia/Ho_Chi_Minh", gender: p.gender })),
+        timezone: muiCua(p.birth_datetime_local), gender: p.gender })),
     });
     const d = await r.json().catch(() => ({}));
     if (cuaLuot !== luot) return;
@@ -93,7 +95,7 @@ async function tai() {
     if (cuaLuot === luot) dangTai.value = false;
   }
 }
-watch([() => activePerson.value?.birth_datetime_local, () => activePerson.value?.gender, () => activePerson.value?.person_key, phaiTuHoa], tai, { immediate: true });
+watch([() => activePerson.value?.birth_datetime_local, () => activePerson.value?.gender, () => activePerson.value?.person_key, () => activePerson.value?.timezone, phaiTuHoa], tai, { immediate: true });
 watch(hienO, async (hien) => { if (hien) moO(); else { await nextTick(); oKetQua.value?.scrollIntoView?.({ block: "start" }); } });
 
 // Chọn xong một giờ ở "Tìm lại giờ sinh" (ở trang này hay mục khác): mở ô nhập, điền sẵn, để người dùng tự bấm xem.
@@ -104,7 +106,8 @@ watch(gioSinhCho, async (c) => {
   await nextTick();
   await nextTick();   // chờ lượt `moO()` của watch(hienO) xong rồi mới điền đè
   Object.assign(nhap, { sinh: c.sinh, gioi: c.gioi });
-  vuaDien.value = `giờ ${c.gio}${c.daLui ? " (giờ đã lùi lại so với đồng hồ năm ấy)" : ""}`;
+  if (c.timezone) nhoMui(c.sinh, c.timezone);
+  vuaDien.value = `giờ ${c.gio}${c.daLui ? " (ô trên ghi giờ đồng hồ năm ấy)" : ""}`;
   baoLoi.value = "";
 }, { immediate: true });
 
@@ -136,6 +139,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
         </div>
         <p class="tc-nhan">Ngày giờ sinh, theo dương lịch</p>
         <ONgaySinh v-model="nhap.sinh" @loi="(l) => (loiSinh = l)" @ngay="(n) => (ngayDangGo = n)" />
+        <GioDongHo :sinh="nhap.sinh" chi-nho />
         <p v-if="vuaDien" class="tc-phu" role="status">Đã điền {{ vuaDien }} theo kết quả tìm giờ sinh. Bấm “Xem lá số” để mở lá số giờ này.</p>
         <p v-if="baoLoi" role="alert" class="tc-loi">{{ baoLoi }}</p>
         <div class="tc-nut">
@@ -152,6 +156,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
         <h2>Lá số của {{ personLabel(activePerson) }}</h2>
         <ActivePersonBar v-if="isAuthenticated" />
         <button v-else type="button" @click="nhapLai = true">Xem ngày sinh khác</button>
+        <GioDongHo v-if="!isAuthenticated" :sinh="activePerson?.birth_datetime_local || ''" />
       </div>
       <p v-if="dangTai" class="tc-cho" role="status">Đang xếp sao và mở sách, chừng vài giây…</p>
       <p v-else-if="hong" role="alert" class="tc-loi">{{ hong }} <button type="button" @click="tai">Thử lại</button></p>

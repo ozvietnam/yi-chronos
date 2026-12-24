@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 
 from core.true_solar_time import (
     adjust_datetime,
+    gio_mat_troi,
     province_longitude,
     province_mien,
     resolve_longitude,
@@ -73,34 +74,38 @@ def test_mien_theo_tinh():
 def test_sai_gon_1970_dong_ho_som_mot_gio():
     """Sài Gòn 15/6/1970, đồng hồ chỉ 7:30 (giờ +8). Giờ mặt trời thật = 7:30 − 60 phút + 6,8 phút (kinh độ) + chênh
     thời sai; phép cũ quên 60 phút nên ra giờ Thìn, đúng phải là giờ Mão."""
-    lon = province_longitude("Sài Gòn")
-    ra = datetime.fromisoformat(adjust_datetime("1970-06-15T07:30:00", lon, province_mien("Sài Gòn")))
+    ra = datetime.fromisoformat(gio_mat_troi("1970-06-15T07:30:00", birth_province="Sài Gòn")).replace(tzinfo=None)
     assert datetime(1970, 6, 15, 6, 25) <= ra <= datetime(1970, 6, 15, 6, 50)
-    cu = datetime.fromisoformat(adjust_datetime("1990-06-15T07:30:00", lon, "nam"))
+    cu = datetime.fromisoformat(gio_mat_troi("1990-06-15T07:30:00", birth_province="Sài Gòn"))
     assert (ra - datetime(1970, 6, 15)) - (cu - datetime(1990, 6, 15)) == timedelta(hours=-1)   # cùng ngày trong năm, chỉ khác đúng một giờ
 
 
 def test_ha_noi_1970_khong_doi():
-    lon = province_longitude("Hà Nội")
-    assert adjust_datetime("1970-06-15T07:30:00", lon, province_mien("Hà Nội")) == adjust_datetime("1990-06-15T07:30:00", lon).replace("1990", "1970")
-    assert datetime.fromisoformat(adjust_datetime("1970-06-15T07:30:00", lon, "bac")).hour == 7
+    ra = gio_mat_troi("1970-06-15T07:30:00", birth_province="Hà Nội")
+    assert ra[:19] == gio_mat_troi("1990-06-15T07:30:00", birth_province="Hà Nội").replace("1990", "1970")
+    assert datetime.fromisoformat(ra).hour == 7
 
 
 def test_chua_biet_mien_thi_giu_nguyen_nhu_truoc():
     """1960–1975 hai miền khác nhau: chỉ có kinh độ thì không biết miền, không được tự lùi một giờ."""
-    assert datetime.fromisoformat(adjust_datetime("1970-06-15T07:30:00", 106.7)).hour == 7
+    assert datetime.fromisoformat(gio_mat_troi("1970-06-15T07:30:00", birth_longitude=106.7)).hour == 7
+
+
+def test_khach_da_noi_mien_thi_theo_loi_khach():
+    assert datetime.fromisoformat(gio_mat_troi("1970-06-15T07:30:00", "Etc/GMT-8", birth_longitude=106.7)).hour == 6
+    assert datetime.fromisoformat(gio_mat_troi("1970-06-15T07:30:00", "Etc/GMT-8", birth_province="Hà Nội")).hour == 6
 
 
 def test_1944_ca_nuoc_som_mot_gio_thi_lui_du_khong_biet_mien():
-    assert datetime.fromisoformat(adjust_datetime("1944-06-15T07:30:00", 105.0)).hour == 6
-    assert datetime.fromisoformat(adjust_datetime("1945-06-15T07:30:00", 105.0)).hour == 5     # giờ Nhật, sớm hai giờ
+    assert datetime.fromisoformat(gio_mat_troi("1944-06-15T07:30:00", birth_longitude=105.0)).hour == 6
+    assert datetime.fromisoformat(gio_mat_troi("1945-06-15T07:30:00", birth_longitude=105.0)).hour == 5     # giờ Nhật, sớm hai giờ
 
 
 def test_sau_1975_va_truoc_1943_y_nhu_cu():
     for nam in (1930, 1942, 1976, 1988, 2020):
         dt = datetime(nam, 6, 5, 22, 55)
         cho = dt + timedelta(minutes=round(solar_offset_minutes(107.08, dt)))
-        assert adjust_datetime(dt.isoformat(), 107.08, "nam") == cho.isoformat()
+        assert gio_mat_troi(dt.isoformat(), birth_longitude=107.08) == cho.isoformat()
 
 
 def test_tu_vi_va_bat_tu_cung_mot_gio_cho_nguoi_sai_gon_1970():
@@ -111,5 +116,5 @@ def test_tu_vi_va_bat_tu_cung_mot_gio_cho_nguoi_sai_gon_1970():
     bat_tu = cast_bat_tu(birth_datetime_local="1970-06-15T07:30:00", gender="nam", birth_longitude=lon, birth_mien=mien)
     assert tu_vi["hour_branch"] == "Mão"
     assert bat_tu["tu_tru"]["pillars"]["hour"]["branch"] == "Mão"
-    # không gửi tỉnh sinh thì y như trước: vẫn theo giờ đồng hồ
+    # không gửi tỉnh sinh, chưa nói miền thì y như trước: vẫn theo giờ đồng hồ
     assert cast_la_so_from_birth(birth_datetime_local="1970-06-15T07:30", gender="nam")["hour_branch"] == "Thìn"

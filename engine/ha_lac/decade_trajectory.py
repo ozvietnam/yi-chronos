@@ -63,7 +63,7 @@ def build_trajectory(
             "is_nguyen_duong": is_nd,
             "label": (
                 f"{'Tiên thiên' if hex_label == 'tien' else 'Hậu thiên'} hào {line_pos} "
-                f"({polarity}, {years} năm)"
+                f"({'hào dương' if polarity == 'yang' else 'hào âm'}, {years} năm)"
                 + (" — Nguyên đường" if is_nd else "")
             ),
         })

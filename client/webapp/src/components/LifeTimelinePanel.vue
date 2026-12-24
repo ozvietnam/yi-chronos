@@ -3,6 +3,7 @@ import { computed, ref } from "vue";
 import { getLifeTimeline } from "../lib/api";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
+import { lucSinhThat } from "../lib/dongHo.js";
 
 const BODY_VI = {
   saturn: "Thổ Tinh",
@@ -117,7 +118,7 @@ async function loadTimeline() {
   loading.value = true;
   errorMsg.value = "";
   try {
-    const local = new Date(inputBirth.value);
+    const local = await lucSinhThat(inputBirth.value);
     if (Number.isNaN(local.getTime())) {
       throw new Error("Định dạng thời điểm sinh không hợp lệ");
     }

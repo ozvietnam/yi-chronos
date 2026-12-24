@@ -109,9 +109,11 @@ def _loai_theo_phai(kind: str, phai: Optional[str]) -> str:
     return kind if ma == MAC_DINH else f"{kind}__{ma}"
 
 
-def _chu_ky(birth: str, gender: str) -> str:
-    """Dấu của lá số mà bài viết cho. Đổi ngày sinh thì dấu đổi, bài cũ không còn đúng người."""
-    return hashlib.sha1(f"{(birth or '')[:16]}|{gender or 'nam'}".encode()).hexdigest()[:16]
+def _chu_ky(birth: str, gender: str, timezone: Optional[str] = None) -> str:
+    """Dấu của lá số mà bài viết cho. Đổi ngày sinh thì dấu đổi, bài cũ không còn đúng người; giờ tính theo giờ lập lá, nên đổi câu trả
+    lời về đồng hồ nơi sinh (ADR-0040) cũng là đổi lá."""
+    from core.doi_gio import gio_chuan
+    return hashlib.sha1(f"{gio_chuan(birth or '', timezone)[:16]}|{gender or 'nam'}".encode()).hexdigest()[:16]
 
 
 def _cache_load(person_key: str, kind: str, user_id: Optional[int] = None, ky: Optional[str] = None) -> Optional[dict]:
@@ -176,7 +178,8 @@ def _cast_chart(birth: str, gender: str, timezone: str = "Asia/Ho_Chi_Minh", tu_
     from datetime import datetime as _dt
     from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
 
-    local_dt = _dt.fromisoformat(birth)
+    from core.doi_gio import gio_chuan
+    local_dt = _dt.fromisoformat(gio_chuan(birth, timezone))
     # lich_conversion already applies 早子時: hour≥23 → rolls to next lunar day
     solar = SolarDateTime(
         year=local_dt.year, month=local_dt.month, day=local_dt.day,
@@ -295,18 +298,24 @@ class TuViAnalyzer:
         self._la_so: Optional[dict] = None
 
     @property
+    def _sinh(self) -> str:
+        """Giờ sinh đã lùi (ADR-0040), cho mọi phép tính; `person.birth_datetime_local` là giờ trên giấy, để in ra cho người đọc."""
+        from core.doi_gio import gio_chuan
+        return gio_chuan(self.person.birth_datetime_local, self.person.timezone)
+
+    @property
     def la_so(self) -> dict:
         if self._la_so is None:
-            self._la_so = _cast_chart(self.person.birth_datetime_local, self.person.gender, tu_hoa_phai=self.person.tu_hoa_phai)
+            self._la_so = _cast_chart(self.person.birth_datetime_local, self.person.gender, self.person.timezone, tu_hoa_phai=self.person.tu_hoa_phai)
         return self._la_so
 
     def _doc(self, kind: str) -> Optional[dict]:
         p = self.person
-        return _cache_load(p.person_key, _loai_theo_phai(kind, p.tu_hoa_phai), p.user_id, _chu_ky(p.birth_datetime_local, p.gender))
+        return _cache_load(p.person_key, _loai_theo_phai(kind, p.tu_hoa_phai), p.user_id, _chu_ky(p.birth_datetime_local, p.gender, p.timezone))
 
     def _luu(self, kind: str, data: dict) -> Path:
         p = self.person
-        data["ky"] = _chu_ky(p.birth_datetime_local, p.gender)
+        data["ky"] = _chu_ky(p.birth_datetime_local, p.gender, p.timezone)
         return _cache_save(p.person_key, _loai_theo_phai(kind, p.tu_hoa_phai), data, p.user_id)
 
     @property
@@ -408,7 +417,7 @@ Output JSON: {
 
         # Current age (lunar)
         current_year = nam_am_lich_hien_tai()
-        current_age = tuoi_mu(self.person.birth_datetime_local)
+        current_age = tuoi_mu(self._sinh)
 
         annotations = []
         for dv in ls.get('dai_van', []):
@@ -450,7 +459,7 @@ Output JSON: {
         ls = self.la_so
         year_branch = ls['year_branch']
         gender = self.person.gender
-        birth_year = nam_am_lich(self.person.birth_datetime_local)  # tuổi mụ đếm theo năm âm lịch
+        birth_year = nam_am_lich(self._sinh)  # tuổi mụ đếm theo năm âm lịch
 
         palace_to_branch = {p['name']: BRANCHES[p['branch_index']] for p in ls['palaces']}
         branch_to_palace = {v: k for k, v in palace_to_branch.items()}
@@ -503,7 +512,7 @@ Output JSON: {
         from .an_sao import tieu_han_for_age
         from .dau_quan import compute_dau_quan_for_months
         ls = self.la_so
-        birth_year = nam_am_lich(self.person.birth_datetime_local)  # tuổi mụ đếm theo năm âm lịch
+        birth_year = nam_am_lich(self._sinh)  # tuổi mụ đếm theo năm âm lịch
         age = year - birth_year + 1
         th_idx = tieu_han_for_age(ls['year_branch'], self.person.gender, age)   # metadata, KHÔNG dùng để gán cung
 
@@ -670,7 +679,7 @@ Mỗi phần 120–220 chữ, chia 2–3 đoạn. Trả về đúng một JSON, 
         Đại Vận" (thấy ở bài thật 2026-12-23).
         """
         ls = self.la_so
-        tuoi, nam = tuoi_mu(self.person.birth_datetime_local), nam_am_lich_hien_tai()
+        tuoi, nam = tuoi_mu(self._sinh), nam_am_lich_hien_tai()
         cung = {p["branch_index"]: p["name"] for p in ls["palaces"]}
         sao = {b: ", ".join(k for k, v in ls["chinh_tinh"].items() if v == b) or "không có chính tinh" for b in range(12)}
         dong = [f"\n=== Đại Vận (năm âm lịch {nam}, tuổi mụ {tuoi}) ==="]
@@ -700,7 +709,7 @@ Mỗi phần 120–220 chữ, chia 2–3 đoạn. Trả về đúng một JSON, 
         """Lá số dạng máy đối chiếu câu sách."""
         from engine.tu_vi.khop_la import la_tu_input
         from engine.tu_vi.la_so_input_builder import build_la_so_input
-        sinh = self.person.birth_datetime_local
+        sinh = self._sinh
         return la_tu_input(build_la_so_input(self.la_so, self.person.gender, birth_year=int(sinh[:4]), age_mu=tuoi_mu(sinh)))
 
     def _bon_tru(self) -> str:
@@ -769,7 +778,7 @@ Mỗi phần 120–220 chữ, chia 2–3 đoạn. Trả về đúng một JSON, 
             can, b = STEMS_TVI[(nam - 4) % 10], (nam - 4) % 12
             sao = ", ".join(k for k, v in o.items() if v == b) or "không có sao chính"
             dong.append(f"- {nam} {can} {BRANCHES[b]}: lưu niên đứng ở cung {cung[b]} ({sao}); {hoa(can)}")
-        tuoi = tuoi_mu(self.person.birth_datetime_local)
+        tuoi = tuoi_mu(self._sinh)
         van = next((d for d in ls.get("dai_van", []) if d["start_age"] <= tuoi <= d["end_age"]), None)
         if van:
             can = next(p["can"] for p in ls["palaces"] if p["branch_index"] == van["branch_index"])
@@ -778,7 +787,7 @@ Mỗi phần 120–220 chữ, chia 2–3 đoạn. Trả về đúng một JSON, 
 
     def _kho_cau(self) -> dict:
         from engine.tu_vi import cau_sach
-        return cau_sach.gom_kho(self.la_so, self.person.birth_datetime_local, self.person.gender)
+        return cau_sach.gom_kho(self.la_so, self._sinh, self.person.gender)
 
     def phe_menh(self) -> dict:
         """Bài đọc sâu 5 phần. Câu sách do mã chọn và in; máy viết chỉ giải nghĩa. Lưu theo người."""

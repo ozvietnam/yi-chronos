@@ -4,6 +4,14 @@
 
 **Cập nhật lần cuối:** 2026-12-24 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-24 (trưa): lùi giờ đồng hồ 1943–1975 cho mọi lá số — ADR-0040
+- **CEO:** "Làm luôn việc lùi giờ cho lá số 1943–1975 đi em". Nhánh `feat/lui-gio-dong-ho-moi-la-so`, PR #128, **CEO duyệt gộp và đưa lên 24/12.**
+- **Cách làm:** giữ giờ trên giấy, chỉ lùi lúc tính, qua một cửa `core.doi_gio.gio_chuan`. Nơi sinh nằm ở ô `timezone` (`Etc/GMT-7`, `Etc/GMT-8`).
+  Màn hình hỏi nơi sinh khi hai nơi khác nhau (`GioDongHo.vue`, `lib/dongHo.js`, cổng `GET /api/gio-sinh/doi-gio`).
+- **Không khách cũ nào đổi lá:** kho máy chủ không có hồ sơ nào sinh trong quãng này. Kho không đổi cấu trúc.
+- **Thêm cổng hay màn hình có ngày sinh:** xem mục Hệ quả của ADR-0040; quên lùi thì `tests/test_lui_gio_moi_cong.py` đỏ.
+- **Việc để lại:** ứng dụng chat gửi nơi sinh theo hợp đồng mục 6 (CEO xác nhận 23/12 là chưa gọi cổng tìm giờ).
+
 ## Phiên 2026-12-24 (sáng, sau cùng): trả năm khoản nợ của kế hoạch Tử Vi — ADR-0038
 - **Nhánh `feat/tu-vi-bon-phan-con-no`** = PR #124, dựng trên PR #123. Cả hai đã gộp và lên máy chủ 24/12 (`8687bc79`); thử trang thật đúng.
 - **Đọc hai bài thật sau khi lên:** 383 câu, bộ soát không thấy câu nào trái lá, đọc bằng mắt còn một câu lẫn vận ("Năm nay Thái Dương hóa Quyền", thật ra là của
@@ -18,8 +26,71 @@
 - **CEO:** "Còn việc thì dọn nốt đi em" (việc để lại của PR #116).
 - **Lỗi thật trên trang:** bấm "Không chắc giờ sinh?" ở mục Bát Tự thì trang chỉ tối đi, cửa sổ nằm tận cuối trang. Do `.panel` và
   `.maihoa-page` mang `backdrop-filter`: trình duyệt neo `position: fixed` vào khung. Dính cả chi tiết quẻ (Bát Tự, Liên Hoa) và Phú Thái Vi.
-- **Đã sửa ở nhánh `fix/cua-so-noi-ngoai-man-hinh`, chờ CEO gộp:** bỏ thuộc tính ấy khỏi hai khung; test `client/webapp/src/styles/khungChuaCuaSo.test.js`.
+- **PR #122, CEO duyệt gộp, lên máy chủ 24/12:** bỏ thuộc tính ấy khỏi hai khung; test `client/webapp/src/styles/khungChuaCuaSo.test.js`.
 - **Bài học:** test giao diện không vẽ trang nên không thấy cửa sổ nằm ngoài màn hình; cửa sổ mới phải mở thật trên trình duyệt một lần.
+
+## Phiên 2026-12-24: rà soát trang Tứ Trụ theo sách — ADR-0037
+- **CEO:** "rà soát sách vở, thư viện, làm thật kỹ kết quả trang tứ trụ giúp anh nhé."
+- **Nhánh `fix/tu-tru-ra-soat-theo-sach`** (đã gộp `origin/main` `0b58e9fa` vào): lịch theo giờ giao tiết; thần sát, vượng suy, cách cục,
+  dụng thần theo «Dự đoán theo Tứ trụ»; bài luận và năm mục đời sống (hôn nhân, sự nghiệp, tài vận, sức khỏe, lưu niên) chỉ còn câu
+  sách có số trang, khớp lá mới hiện, kèm tỉ lệ. [Báo cáo](design/RA-SOAT-TU-TRU-2026-12-24.md).
+- **Đợt hai, cùng nhánh, cùng PR #121:** khối Hà Lạc lập quẻ theo sách Xuân Cang (sáu chỗ lệch đã sửa; quẻ Tiên thiên đổi ở 35% số lá,
+  tuổi đại vận đổi ở 99%); gỡ khỏi trang "mệnh hợp cách", "thời quẻ", "luận giải sâu", "Soi 4 Sách"; mục Lục thân mới với 36 câu sách.
+- **Đợt ba, cùng PR #121:** lá số có nạp âm, thai nguyên, cung mệnh (`engine/bat_tu/lay_cung.py`); chương 13 vào sổ; bảy cổng luận lập
+  lá bằng `_lap_la_bat_tu`, tuổi không còn tính ở cổng; vận năm, vận tháng Hà Lạc (`engine/ha_lac/van_nam.py`); chỗ sách khác nói khác
+  (`engine/bat_tu/di_biet_sach.py`). Cổng 214 tệp, 3.723 test; giao diện 224 test.
+- **Đợt bốn, cùng PR #121:** mở trang thật trên máy dev bằng một tài khoản thử, đọc trọn trang, sửa bảy chỗ (mã máy
+  `tiet_khi_3day_rule` lộ ra trang, khoảng tuổi dưới bốn trụ không nguồn, tháng lưu niên gọi bằng một chữ chi…). Mục chọn ngày ở
+  cuối trang dựng lại thành lịch ngày chép theo «Chọn việc theo lịch âm» (`engine/yi_wiki/auspicious_day.py`; bảng hoàng đạo cũ
+  sai hai chi mỗi tháng, điểm số và cờ do máy đặt đã bỏ). Gỡ `engine/bat_tu/auspicious_event.py` và hai cổng không nơi gọi.
+  Cổng 214 tệp, 3.718 test; giao diện 228 test.
+- **Chờ CEO:** duyệt gộp; quyết tám loại câu để ngoài sổ và ba việc của Hà Lạc, "Soi 4 Sách" (báo cáo, mục 6). Chưa đưa lên máy chủ.
+- **Khi muốn nhìn trang thật trên máy dev:** chạy `uvicorn api.main:app` từ nhánh với `DATABASE_URL` và `YI_CHRONOS_DATABASE_URL` trỏ
+  vào một thư mục tạm, để trống mọi khoá máy viết, dựng `client/webapp/dist` trước; đăng ký một tài khoản thử rồi đọc trọn trang. Trang
+  Tử Vi báo lỗi ở môi trường này vì bản làm việc không có kho wiki, không phải lỗi của nhánh. Đừng chạy cổng kiểm tra cùng lúc với
+  `npm run build`: mười một test sẽ bị bỏ qua vì `dist` đang dựng dở.
+- **Khi đụng lịch ngày:** sách «Chọn việc theo lịch âm» số trang in = số trang PDF trừ 1; bảng 60 tuổi và ví dụ của sách nằm ở
+  `tests/test_lich_ngay_theo_sach.py`. Sách Hoàng Tuấn bản chữ máy đọc hỏng nhiều trang, bản quét là `thư viện sách/Nguyen ly chon ngay
+  theo lich Can Chi.pdf` (số trang in = PDF trừ 2 quanh tr. 150).
+- **Khi cần mở ảnh trang sách:** bản quét ở `thư viện sách/bát tự/` của thư mục chính; `pdftoppm -r 100 -f <trang> -l <trang> -png`. Số
+  trang PDF trùng số trang in ở cả hai cuốn (Thiệu Vĩ Hoa, Xuân Cang).
+- **Khi đụng Hà Lạc:** phép nào cũng có trang sách ghi ngay trong hàm; mười một cấu trúc mẫu ở `tests/test_ha_lac_theo_sach.py`. Bảng trong
+  bản chữ máy đọc có thể lộn cột (bảng 13): mở ảnh trang. Tuổi thì gọi `tuoi_ha_lac`, đừng tự trừ năm.
+- **Khi thêm một câu sách Tứ Trụ:** thêm dòng vào `engine/bat_tu/so_doi_song.py` (câu nguyên văn, trang, điều kiện, lời "vì sao khớp"),
+  rồi chạy `scripts/do_ty_le_so_doi_song.py` và `scripts/xuat_mau_giao_dien_bat_tu.py`; không thì cổng đỏ.
+- **Khi đọc câu sách thành điều kiện:** tìm lá ví dụ sách tự luận cho câu ấy và chép thành test (`VI_DU_SACH`). Quy ước "đóng ở ngày",
+  "gặp" đã chọn theo ví dụ sách, ghi ở `so_doi_song.QUY_UOC`.
+- **Đợt năm, cùng PR #121:** chương 22 «Tính cách» vào sổ (38 câu, hiện trong bài luận); 40 lá sách tự luận (tr. 397–431) chép thành
+  dữ liệu `engine/bat_tu/vi_du_dung_than.py`. So ra: vượng nhược trùng 20 trên 30 lá sách nói rõ, hành dụng thần trùng 16 trên 40.
+  Trang nay báo «nên đọc hai cách» và bày dụng thần của cách đọc thứ hai cho chừng 35% số lá; số đo in ngay trên trang.
+- **Khi sửa máy vượng nhược, cách cục, dụng thần:** chạy `PYTHONPATH=. .venv/bin/python3 scripts/doi_chieu_vi_du_dung_than.py`. Số
+  trùng đổi thì bài kiểm `tests/test_bat_tu_vi_du_chon_dung_than.py` đỏ: chép khối `KET_QUA` mới vào tệp dữ liệu VÀ sửa các con số
+  trong `LOI_DOI_CHIEU`, `do_vuong.LOI_KHOANG_GIUA`, `dung_than._cach_doc_thu_hai` (trang in các lời ấy). Đừng siết điều kiện cách cục
+  bằng suy luận riêng: chạy `tests/test_bat_tu_cach_cuc.py` trước, lá mẫu của sách sẽ nói có được hay không.
+- **Khi thay chuỗi trong tệp bằng kịch bản:** kiểm chuỗi cũ khác rỗng và xuất hiện đúng một lần trước khi ghi. Đợt năm, một lệnh
+  `replace` nhận chuỗi rỗng đã chèn đoạn mới vào giữa từng ký tự của `so_doi_song.py` (đã khôi phục nguyên vẹn, chưa lưu vào git).
+- **Đợt sáu (24/12, cùng nhánh, PR #121):** lá có cách đọc thứ hai thì mọi mục đời sống xét lại theo cách ấy (`engine/bat_tu/doc_hai.py`;
+  `goi_muc` trả thêm `cach_doc_thu_hai`, Sự nghiệp có `nghe_cach_doc_thu_hai`, Lưu niên có `nam_cach_doc_thu_hai`); chương 23 có bảng
+  `VI_DU_CHUONG_23` (sáu lá mới); chương 20 «Công danh» là mục `cong_danh` của sổ (28 câu), hiện trong phần Sự nghiệp; chương 17 để ngoài
+  sổ (`CAU_DE_LAI["di_tu"]`). Tệp PDF Thiệu Vĩ Hoa gồm HAI phần: nhập môn 14 chương (tr. 7–216) và phần chính 24 chương (tr. 217–663).
+- **Khi thêm một khoá vào kết quả `goi_muc`:** sửa cả bài kiểm đếm khoá ở `tests/test_bat_tu_luc_than.py`; chạy cả cổng, đừng chỉ chạy
+  bài kiểm của tệp vừa sửa (đợt sáu cổng đỏ đúng chỗ này).
+- **Đợt bảy (24/12):** `KET_QUA_DIEU_HAU` (46 lá: hành đầu bảng điều hầu trùng sách 26, phép tính điểm 19); `dung_than.dieu_hau` có thêm
+  `hanh_dau`, `trung_cach_mot`, `trung_cach_hai`, `loi_o_la`, `loi_doi_chieu`; Sự nghiệp có `nghe_theo_dieu_hau`; Lục thân có
+  `loi_bon_cung_nhap_mon`; `CAU_DE_LAI` nay mười hai loại. Dụng thần chính CHƯA đổi sang điều hầu: chờ CEO quyết.
+- **Đợt tám (24/12):** `so_luan.LOI_DAI_VAN` đổi sang câu kết của tr. 284 (câu cũ là thuyết tác giả bác); `VI_DU_CHUONG_13` (15 lá), số đo điều
+  hầu nay 31 trên 61, phép tính điểm 25 trên 61, đề nghị KHÔNG đổi dụng thần chính; `vi_du_khoi_van.py` + `dai_van.khoi_van_dem_hai_dau`;
+  `luu_nien.LUC_HOP` Ngọ–Mùi hoá thổ. Máy thử `yi-tu-tru-thu` nay ở cổng 8817 (8794 có phiên khác dùng).
+- **Đợt chín (24/12):** sổ có mục `muoi_than_tru`; `dung_than._thay_the_nhap_mon` (khoá `thay_the_theo_nhap_mon`); mốc đo thứ hai
+  `vi_du_trich_thien_tuy.py` + `scripts/doi_chieu_trich_thien_tuy.py`. Sửa máy vượng nhược hay dụng thần thì chạy CẢ HAI kịch bản đối chiếu, rồi
+  chạy lại `do_ty_le_so_doi_song.py` và `xuat_mau_giao_dien_bat_tu.py`. Bài luận chỉ còn các khoá có nơi hiện; thêm khoá thì thêm vào `MUC_HIEN_TREN_TRANG`.
+- **Đợt mười (24/12):** `di_biet_sach.py` nay nhận giới tính và hành dụng thần, trả tới năm mục khác nhau mỗi lá; khoá mới `dong_dang_sach`; sửa câu
+  trích thì chạy `scripts/doi_chieu_cau_di_biet.py <doc_gg>`. Câu nhiều vế trong sổ phải khai `ve=`. Quan hệ chi dùng chung `tam_hop_voi_la`.
+- **Đợt mười một (24/12, cùng nhánh, PR #121):** `engine/bat_tu/suc_dung_than.py` (dụng thần có lực không), `luu_nien.chu_bi_chan` (vận, năm bị chặn, tr. 282),
+  can với chi trong một vận (tr. 123); câu cùng nói, nói khác theo giới. Đã gộp PR #123–#125. Cổng 219 tệp, 3.886 test; giao diện 291 test. Phép chọn dụng thần
+  giữ nguyên, lý do ở báo cáo mục 2l. **Chờ CEO duyệt gộp PR #121.**
+- **Việc kế của Tứ Trụ:** máy hợp hôn trang Gieo Duyên chưa có nguồn từng dòng; nơi sinh (sửa cả hai trang Tử Vi, Tứ Trụ một
+  lượt, đi cùng ADR-0033); lịch ngày: mười hai trực, hai mươi tám sao; Hà Lạc: lời hào đã soát, vận ngày.
 
 ## Phiên 2026-12-24 (rạng sáng): soát bài 99 xu với lá số — ADR-0036
 - **Đọc trọn một bài 99 xu thật trên trang:** đặt sao nhầm cung, sai hợp xung, lộ chữ nội bộ. PR #120 vá.
@@ -51,7 +122,7 @@
 - **PR #116, CEO duyệt gộp 23/12 ("Chưa gọi, gộp được"), lên máy chủ 23/12 (`0b58e9fa`), thử trên trang thật đúng:** lõi `engine/gio_sinh/tim_gio.py`, cổng `POST /api/gio-sinh/tim` mở cho khách,
   giao diện `TimGioSinh.vue` (trang đầu và mục Bát Tự), bảng đổi giờ `core/doi_gio.py`. Hai bản cũ và sáu cổng cũ đã gỡ.
 - **Lỗi thật lộ ra thêm:** phép chỉnh giờ mặt trời thật lệch đúng một tiếng với người sinh miền Nam 1960–1975; đã sửa, Tử Vi và Bát Tự lùi như nhau.
-- **Chờ CEO quyết:** (1) có tự lùi giờ đồng hồ cho mọi lá số 1943–1975 không; (2) đã rõ: ứng dụng chat chưa gọi cổng cũ, hợp đồng mục 4 đã viết lại theo cổng mới.
+- **Đã rõ:** lùi giờ cho mọi lá số 1943–1975 làm ở ADR-0040; ứng dụng chat chưa gọi cổng cũ, hợp đồng mục 4 đã viết lại theo cổng mới.
 - **Khi thêm dấu hiệu tìm giờ:** phải có sách, trang, câu trích; sách có ví dụ làm trọn thì chép thành test (đã chép ví dụ tuổi Kỷ Mùi của «Tử Vi Giảng Minh»).
 - **Bước mở lá số** báo lỗi ở máy thử vì thư mục phụ không có kho sách; trên trang thật chạy đúng.
 - **Vào máy chủ** phải chỉ khoá `~/.ssh/yi_chronos_deploy`; khoá mặc định bị từ chối.

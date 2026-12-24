@@ -8,11 +8,7 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from engine.bat_tu import cast_bat_tu
-from engine.bat_tu.dung_than import (
-    DungThan,
-    classify_elements_role,
-    determine_dung_than,
-)
+from engine.bat_tu.dung_than import classify_elements_role
 from engine.bat_tu.starting_age import (
     compute_starting_age,
     next_tiet_khi_date,
@@ -48,56 +44,10 @@ def test_classify_elements_role_for_tho_day_master():
     assert roles["mộc"] == "pressure"    # mộc khắc thổ
 
 
-def test_determine_dung_than_strong_picks_drain_element():
-    """Strong DM should pick wealth/output/pressure as Dụng Thần."""
-    counts = {"kim": 0.5, "mộc": 2.0, "thủy": 0.3, "hỏa": 3.0, "thổ": 5.0}
-    dt = determine_dung_than(
-        day_element="thổ",
-        element_counts=counts,
-        strength_tag="strong",
-    )
-    # For strong thổ, drain options: mộc (pressure), thủy (wealth), kim (output).
-    # Mộc has count 2.0 — highest → wins.
-    assert dt.dung_than_element == "mộc"
-    assert dt.dung_than_role == "pressure"
-
-
-def test_determine_dung_than_weak_picks_support_element():
-    """Weak DM should pick seal/self as Dụng Thần."""
-    counts = {"kim": 0.2, "mộc": 0.3, "thủy": 0.5, "hỏa": 1.5, "thổ": 0.8}
-    dt = determine_dung_than(
-        day_element="thổ",
-        element_counts=counts,
-        strength_tag="weak",
-    )
-    # Weak thổ: seal=hỏa (count 1.5), self=thổ (count 0.8). hỏa wins.
-    assert dt.dung_than_element == "hỏa"
-    assert dt.dung_than_role == "seal"
-
-
-def test_determine_dung_than_balanced_uses_month_branch():
-    """Balanced DM with month branch hint should prefer that element."""
-    counts = {"kim": 1, "mộc": 1, "thủy": 1, "hỏa": 1, "thổ": 2}
-    dt = determine_dung_than(
-        day_element="thổ",
-        element_counts=counts,
-        strength_tag="balanced",
-        month_branch_element="hỏa",
-    )
-    assert dt.dung_than_element == "hỏa"
-
-
-def test_dung_than_returns_dataclass_with_dict_serialization():
-    counts = {"kim": 1, "mộc": 1, "thủy": 1, "hỏa": 1, "thổ": 1}
-    dt = determine_dung_than(
-        day_element="thủy", element_counts=counts, strength_tag="strong",
-    )
-    assert isinstance(dt, DungThan)
-    d = dt.to_dict()
-    assert "dung_than_element" in d
-    assert "hy_than_element" in d
-    assert "ky_than_element" in d
-    assert "all_roles" in d
+def test_dung_than_tra_ve_du_cac_truong():
+    d = cast_bat_tu(birth_datetime_local="1985-08-15T10:30:00", gender="nam")["dung_than"]
+    for khoa in ("dung_than_element", "hy_than_element", "ky_than_element", "all_roles", "trang", "loi_sach"):
+        assert khoa in d
     assert len(d["all_roles"]) == 5
 
 
@@ -170,17 +120,12 @@ def test_cast_bat_tu_uses_accurate_starting_age():
     assert dv["starting_age"] == 3
 
 
-def test_cast_bat_tu_dung_than_weak_for_known_chart():
-    """1985-08-15 10:30 → Ất Sửu / Giáp Thân / Bính Tuất / Quý Tỵ.
-
-    Day Master is Bính (Yang Fire), born in tháng Thân (autumn metal) with heavy
-    Thổ output draining it → weak. (The old test assumed a Kỷ-Thổ chart, which came
-    from the pre-sxtwl engine bug; the astronomically-correct chart is Bính Hỏa.)
-    For a weak Fire Day Master: dung = hỏa (比劫 self-support), hỷ = mộc (印 generates
-    fire), kỵ = thủy (官殺 controls fire).
-    """
+def test_cast_bat_tu_dung_than_cua_la_da_biet():
+    """1985-08-15 10:30 → Ất Sửu / Giáp Thân / Bính Tuất / Quý Tỵ: Bính sinh tháng Thân, nhật chủ nhược."""
     r = cast_bat_tu(birth_datetime_local="1985-08-15T10:30:00", gender="nam")
     assert r["tu_tru"]["day_master"]["stem"] == "Bính"
-    assert r["dung_than"]["strength_tag"] == "weak"
-    assert r["dung_than"]["dung_than_element"] == "hỏa"
-    assert r["dung_than"]["ky_than_element"] == "thủy"
+    d = r["dung_than"]
+    assert d["strength_tag"] == "weak"
+    # Nhật chủ nhược thì dụng thần của cách phổ thông là ấn hoặc tỉ kiếp (tr. 378–381).
+    assert d["dung_than_role"] in ("seal", "self")
+    assert len({d["dung_than_element"], d["hy_than_element"], d["ky_than_element"]}) == 3

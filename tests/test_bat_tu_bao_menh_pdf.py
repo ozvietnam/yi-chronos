@@ -30,12 +30,14 @@ def test_html_contains_all_sections():
         gender="nam",
     )
     expected_sections = [
-        "Luận Giải Tổng Hợp",
-        "Lưu Niên",
-        "Hôn Nhân",
-        "Sự Nghiệp",
-        "Tài Vận",
-        "Sức Khỏe",
+        "Bài luận theo sách của Thiệu Vĩ Hoa",
+        "II. Lưu niên",
+        "III. Hôn nhân",
+        "IV. Sự nghiệp",
+        "V. Tài vận",
+        "VI. Sức khỏe",
+        "Dấu hiệu «năm hạn» sách kê",
+        "Câu của chương «Hôn nhân» khớp với lá",
         "Hà Lạc",
     ]
     for sec in expected_sections:
@@ -48,7 +50,8 @@ def test_html_contains_paradigm():
         timezone="Asia/Ho_Chi_Minh",
         gender="nam",
     )
-    assert "KHÔNG dự đoán" in html
+    assert "không đoán trước việc gì sẽ xảy ra" in html and "Iron Rule" not in html
+    assert "Mười thần ở từng trụ" in html
 
 
 def test_html_contains_founder_pillars():

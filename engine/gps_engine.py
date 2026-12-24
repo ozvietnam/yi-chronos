@@ -17,6 +17,7 @@ from datetime import date, datetime
 from hashlib import sha256
 from zoneinfo import ZoneInfo
 
+from core import doi_gio
 from core.chronos import calculate_chronos_state
 from core.config import runtime_mode_banner
 from engine.personal_quai import (
@@ -228,7 +229,7 @@ def compute_gps_day(
     """
     profile_hash = _profile_hash(natal.birth_local_datetime, natal.birth_timezone)
 
-    zone = ZoneInfo(timezone_name)
+    zone = ZoneInfo(doi_gio.mui_hien_tai(timezone_name))
     base_dt = datetime.combine(target_date, datetime.min.time()).replace(tzinfo=zone)
 
     # Day-level state at noon for the headline.

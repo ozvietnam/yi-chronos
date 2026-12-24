@@ -13,6 +13,12 @@ Paradigm: tra catalog → lookup sách theo chủ đề → cross-reference 4 ng
 4. Lý Thuyết Tượng Số (Hoàng Tuấn) — Niên Mệnh + Đắc Thể cross trường phái
 
 ⚠️ Iron Rule #4+6: KHÔNG predict tĩnh. Engine ra cách cục, LLM ra luận giải.
+
+24/12/2026 (ADR-0037): mục này ĐÃ GỠ khỏi trang Tứ Trụ, chờ chép «Trích Thiên Tủy» thành sổ câu có số trang.
+Đo trên 400 lá: phần bệnh-thuốc gắn nhãn "rất_hung" cho 48% lá và "khó_đoán" cho 52% (không lá nào nhận nhãn khác);
+vượng nhược lệch với phép 360 độ của sách ở 171 lá; lá can ngày Giáp sinh tháng Tỵ nào cũng nhận bài viết riêng
+cho một người. Bài viết riêng ấy, câu trích "p730" không có trong sách và thang điểm 0–10 đã bỏ ở lần sửa này.
+Các bộ máy con (phu_uc_route, tong_cach_route, nguyen_luu_trace, benh_thuoc_detector) CHƯA soát với sách.
 """
 
 from __future__ import annotations
@@ -88,23 +94,6 @@ TRUONG_SINH_12: dict[str, dict[str, str]] = {
 }
 
 
-# Grade 12 trường sinh — mạnh → yếu
-TRUONG_SINH_GRADE: dict[str, dict] = {
-    "Trường Sinh": {"score": 8, "label": "🌱 Mạnh — Khí mới sinh, đầy hy vọng"},
-    "Mộc Dục":     {"score": 5, "label": "🪥 Trung — Khí còn yếu, đang tắm rửa"},
-    "Quan Đới":    {"score": 7, "label": "👔 Mạnh dần — Khí đang trưởng thành"},
-    "Lâm Quan":    {"score": 9, "label": "🏛️ Rất mạnh — Khí đạt vị trí cao (LỘC)"},
-    "Đế Vượng":    {"score": 10, "label": "👑 Cực mạnh — Khí đỉnh cao"},
-    "Suy":         {"score": 6, "label": "🍂 Giảm — Khí bắt đầu yếu"},
-    "Bệnh":        {"score": 3, "label": "🤒 Yếu — Khí suy bệnh"},
-    "Tử":          {"score": 2, "label": "💀 Rất yếu — Khí chết"},
-    "Mộ":          {"score": 1, "label": "⚰️ Cực yếu — Khí ẩn vào mộ"},
-    "Tuyệt":       {"score": 0, "label": "🌑 Tuyệt diệt — Khí mất hoàn toàn"},
-    "Thai":        {"score": 2, "label": "🥚 Yếu — Khí thai nghén lại"},
-    "Dưỡng":       {"score": 4, "label": "🌿 Trung — Khí được nuôi dưỡng"},
-}
-
-
 def luan_giai_tu_tru_soi_nhieu_sach(tu_tru: dict) -> dict:
     """Render luận giải Tứ Trụ tường minh, cross-reference 4 sách cốt.
 
@@ -137,14 +126,11 @@ def luan_giai_tu_tru_soi_nhieu_sach(tu_tru: dict) -> dict:
 
     # ── E. Niên Mệnh + Đắc Thể (Hoàng Tuấn) ─────────────────────────────
     can_chi_nam = f"{year['stem']} {year['branch']}"
-    # Để biết Quẻ Tiên Thiên, cần derive từ Hà Lạc cast — đơn giản hóa: assume Khảm (founder)
-    # Trong production sẽ pull từ ha_lac engine
     hoang_tuan_section = {
         "nien_menh_text": (
-            f"Niên Mệnh anh ({can_chi_nam}): paradigm cross-trường phái Hoàng Tuấn p65-72. "
-            "Cần engine Hà Lạc lookup quẻ Tiên Thiên + Cung Thiên Can để đánh giá Đắc Thể."
+            f"Năm sinh {can_chi_nam}. Phần đối chiếu với «Lý thuyết Tượng số» (Hoàng Tuấn) chưa có: "
+            "chưa nối kết quả Hà Lạc vào đây."
         ),
-        "_pending": "Wire ha_lac cast result vào module này",
     }
 
     # ── F. TÒNG CÁCH check trước (TTT chương 17 — bậc 2) ────────────────
@@ -245,23 +231,17 @@ def _build_snapshot(pillars: dict) -> dict:
 
 
 def _build_truong_sinh(day_master: str, month_branch: str) -> dict:
-    """12 Trường Sinh paradigm Thiệu Vĩ Hoa."""
-    ts_table = TRUONG_SINH_12.get(day_master, {})
-    ts_position = ts_table.get(month_branch, "?")
-    grade = TRUONG_SINH_GRADE.get(ts_position, {})
+    """Can ngày ở giai đoạn nào tại chi tháng. Lời sách: Thiệu Vĩ Hoa, tr. 34."""
+    from engine.bat_tu.so_luan import LOI_MUOI_HAI_CUNG, TRANG_MUOI_HAI_CUNG
+
+    ts_position = TRUONG_SINH_12.get(day_master, {}).get(month_branch, "?")
     return {
         "narrative": (
-            f"**Theo Thiệu Vĩ Hoa (Dự đoán Tứ Trụ, p10-15)**: 12 Trường Sinh paradigm.\n\n"
-            f"Day Master **{day_master}** ở tháng **{month_branch}** = vị trí **{ts_position}** "
-            f"{grade.get('label', '')}\n\n"
-            f"Score cường độ Day Master theo tháng: **{grade.get('score', '?')}/10**\n\n"
-            f"_Trích Thiệu Vĩ Hoa p730_: 'Sinh ngày Giáp tháng Tý là LÂM QUAN. Sinh tháng Thân là TUYỆT. "
-            "Mười hai giai đoạn tượng trưng cho khí của mười hai tháng trong năm.'"
+            f"Can ngày **{day_master}** tại chi tháng **{month_branch}** ở giai đoạn **{ts_position}**.\n\n"
+            f"Sách viết: «{LOI_MUOI_HAI_CUNG}» (Thiệu Vĩ Hoa, tr. {TRANG_MUOI_HAI_CUNG})"
         ),
         "vi_tri_12_truong_sinh": ts_position,
-        "score": grade.get("score"),
-        "label": grade.get("label"),
-        "source": "Thiệu Vĩ Hoa — Dự đoán Tứ Trụ p10-15, 730",
+        "source": f"Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. {TRANG_MUOI_HAI_CUNG}",
     }
 
 
@@ -283,15 +263,12 @@ def _build_vuong_suy_cross_ref(day_master: str, month_branch: str, elem: str) ->
             "mà không thông căn → HƯ PHÙ (rỗng). 20 lý lẽ điên đảo Vượng-Suy: thái vượng "
             "ngược suy, thái suy ngược vượng.\n\n"
             f"Day Master {day_master} ({elem}): cần KIỂM TRA THÔNG CĂN trong 4 Địa Chi.\n"
-            f"Engine `thong_can.py` đã chấm điểm và return tag (lộc_vượng / thông_căn / "
-            "thông_căn_yếu / **HƯ PHÙ score 0**).\n\n"
-            f"━━━ 2. **Dự đoán Tứ Trụ** (Thiệu Vĩ Hoa p730) ━━━\n"
+            f"━━━ 2. **Dự đoán Tứ Trụ** (Thiệu Vĩ Hoa, tr. 34) ━━━\n"
             f"Paradigm 12 Trường Sinh: Day Master {day_master} ở tháng {month_branch} = "
             "(xem section truong_sinh ở trên).\n\n"
-            f"━━━ 3. **Dự báo theo Tử Bình** (p4940, 5082, 8266) ━━━\n"
-            f"Paradigm: 'Can Ngày Giáp/Ất gặp chi tháng Dần/Mão = LÂM QUAN VƯỢNG. "
-            "Bính/Đinh tháng Tỵ/Ngọ. Mậu/Kỷ tháng Tỵ/Ngọ hoặc Thìn/Tuất/Sửu/Mùi. "
-            "Canh/Tân tháng Thân/Dậu. Nhâm/Quý tháng Hợi/Tý. Đây mới ĐƯỢC LỆNH SINH VƯỢNG.'\n\n"
+            f"━━━ 3. **Dự báo theo Tử Bình** (chưa đối chiếu số trang) ━━━\n"
+            "Ý chung: can ngày gặp chi tháng cùng hành với mình thì được lệnh. Giáp, Ất ở Dần, Mão; "
+            "Bính, Đinh ở Tỵ, Ngọ; Canh, Tân ở Thân, Dậu; Nhâm, Quý ở Hợi, Tý.\n\n"
             f"→ Day Master {day_master} ở tháng {month_branch} — kiểm tra có lâm quan vượng "
             f"hay không = nền tảng đánh giá CƯỜNG hay NHƯỢC.\n\n"
             "**Synthesis 3 sách**: Cùng paradigm — Vượng-Suy do THÁNG SINH quyết định + "
@@ -299,8 +276,8 @@ def _build_vuong_suy_cross_ref(day_master: str, month_branch: str, elem: str) ->
         ),
         "sources": [
             "Trích Thiên Tủy (Nhậm Thiết Tiều) — Thông Căn + 20 lý lẽ",
-            "Dự đoán Tứ Trụ (Thiệu Vĩ Hoa) p730 — 12 Trường Sinh",
-            "Dự báo theo Tử Bình p4940, 5082, 8266 — Lâm Quan Vượng",
+            "Dự đoán theo Tứ trụ (Thiệu Vĩ Hoa), tr. 34: mười hai giai đoạn",
+            "Dự báo theo Tử Bình (chưa đối chiếu số trang)",
         ],
     }
 
@@ -330,44 +307,10 @@ def _build_cach_dung_than(day_master: str, pillars: dict) -> dict:
 
 
 def _build_synthesis(day_master: str, month_branch: str, elem: str, pillars: dict) -> str:
-    """Tổng synthesis cross-source cho founder."""
-    if day_master == "Giáp" and month_branch == "Tỵ":
-        # Founder specific
-        return (
-            f"## 🌟 SYNTHESIS — founder paradigm cross-source\n\n"
-            f"Day Master **Giáp Mộc** (cây lớn) sinh tháng **Tỵ** (hỏa) — "
-            "tháng MỘC SINH HỎA, khí Mộc xuất ra Hỏa.\n\n"
-            "**3 sách đồng paradigm**:\n\n"
-            "- **TTT (Nhậm Thiết Tiều)**: Engine `thong_can.py` chấm Giáp Mộc của anh = "
-            "**HƯ PHÙ score 0** — không có gốc Mộc (Dần/Mão) trong 4 Địa Chi. Mộc tháng Tỵ + "
-            "thiếu thông căn → rỗng.\n\n"
-            "- **Thiệu Vĩ Hoa**: Giáp Mộc tháng Tỵ = vị trí **BỆNH** (12 Trường Sinh) — "
-            "khí Mộc suy yếu, score 3/10.\n\n"
-            "- **Tử Bình**: Giáp/Ất phải gặp **Dần/Mão** mới Lâm Quan Vượng. Tháng Tỵ → "
-            "**KHÔNG được lệnh sinh vượng** → NHƯỢC.\n\n"
-            "**3 sách CÙNG NÓI**: Day Master Giáp Mộc của anh **NHƯỢC** trong tháng Tỵ.\n\n"
-            "→ **HỶ THẦN**: Thủy (sinh Mộc) + Mộc (giúp Mộc) — Ấn Tỷ.\n"
-            "→ **KỴ THẦN**: Hỏa (tiết Mộc) + Thổ (Mộc khắc, hao Mộc) + Kim (Kim khắc Mộc).\n\n"
-            "**Cross với Hà Lạc (Hoàng Tuấn)**: Niên Mệnh anh = **Đại Lâm Mộc** (cây rừng lớn) "
-            "× Quẻ Tiên Thiên TIẾT (Khảm-Thủy) → **THỦY SINH MỘC** = SINH NHẬP RẤT TỐT cho tiền vận. "
-            "Trời ban anh THỦY (nuôi Mộc) để bù lại Mộc hư phù trong tháng Tỵ. "
-            "Đây là **bù trừ paradigm** — Bát Tự yếu nhưng Hà Lạc bù.\n\n"
-            "**Ý nghĩa thực tiễn (paradigm Đức năng thắng số)**:\n"
-            "- Bẩm sinh Day Master nhược → anh **không tự cường** = không kéo dài stress, "
-            "không chạy đua tiêu hao\n"
-            "- Cần **Thủy (Ấn)** = HỌC HÀNH, ĐỌC SÁCH, TRI THỨC — giống paradigm Hào 1 Tiết "
-            "'Học rộng cổ kim'\n"
-            "- Cần **Mộc (Tỷ Kiếp)** = ĐỒNG MINH, BẠN BÈ, ĐỒNG ĐẠO — không 1 mình\n"
-            "- Tránh **Hỏa (Thực Thương)** quá đà = không show off, không tỏa khí ra ngoài\n"
-            "- Tránh **Kim (Quan Sát) khắc** quá mạnh = không nhận trách nhiệm vượt năng lực\n\n"
-            "→ ĐÚNG paradigm Lexicon hiện tại: học rộng (Thủy), kết hợp đồng đạo (Mộc), "
-            "không khoe khoang (tránh Hỏa), không ép quy mô (tránh Kim)."
-        )
-
+    """Chưa có phần tổng hợp: bản cũ là một bài viết tay cho riêng một lá, đã bỏ (ADR-0037)."""
     return (
-        f"## SYNTHESIS\n\n"
-        f"Day Master {day_master} ({elem}) sinh tháng {month_branch}. "
-        "Cần engine `thong_can.py` + `vuong_suy_dao_nghich.py` để đánh giá cụ thể."
+        f"Can ngày {day_master} ({elem}) sinh tháng {month_branch}. "
+        "Phần tổng hợp giữa các sách chưa có: chưa đối chiếu từng câu với trang sách."
     )
 
 

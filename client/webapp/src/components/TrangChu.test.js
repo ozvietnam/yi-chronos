@@ -106,6 +106,14 @@ describe("TrangChu", () => {
     expect(thanGoi("from-birth")[0]).toMatchObject({ birth_datetime_local: "1979-05-03T10:00", gender: "nam" });
   });
 
+  it("giờ tìm lại của người sinh 1970 ở miền Nam: điền giờ trên đồng hồ năm ấy, lá số gửi kèm đồng hồ nơi sinh", async () => {
+    const { gioSinhCho } = await import("../lib/gioSinhChon.js");
+    gioSinhCho.value = { sinh: "1970-06-15T07:00", gioi: "nam", gio: "Mão", timezone: "Etc/GMT-8", daLui: true }; await cho();
+    expect(o("Giờ sinh").value).toBe("7"); expect(host.textContent).toContain("ô trên ghi giờ đồng hồ năm ấy");
+    host.querySelector("form").dispatchEvent(new Event("submit", { cancelable: true })); await cho();
+    expect(thanGoi("from-birth")[0]).toMatchObject({ birth_datetime_local: "1970-06-15T07:00", timezone: "Etc/GMT-8" });
+  });
+
   it("hồ sơ khách có đủ khoá để các mục khác chọn và đổi người được", async () => {
     await dien();
     const { persons, activePerson, activePersonKey } = await import("../stores/userDataStore.js");

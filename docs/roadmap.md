@@ -194,13 +194,32 @@
          ([ADR-0033](decisions/0033-tim-gio-sinh-theo-sach-va-gio-dong-ho-1943-1975.md)) — PR #116, **CEO duyệt gộp 23/12** ("Chưa gọi, gộp được"),
          lên máy chủ 23/12 (`0b58e9fa`), thử như khách chưa đăng nhập: đúng
    - [x] Cửa sổ nổi trong các khung lớn (tìm giờ sinh ở mục Bát Tự, chi tiết quẻ, Phú Thái Vi) mở ra ngoài màn hình: sửa ở khung chung,
-         có test (24/12) — chờ CEO gộp
-   - [ ] Có tự lùi giờ đồng hồ cho mọi lá số của người sinh 1943–1975 không — **chờ CEO quyết** (ADR-0033, mục việc để lại)
+         có test — PR #122, CEO duyệt gộp, lên máy chủ 24/12
+   - [x] Lùi giờ đồng hồ cho mọi lá số của người sinh 1943–1975, hỏi nơi sinh khi hai nơi để đồng hồ khác nhau
+         ([ADR-0040](decisions/0040-lui-gio-dong-ho-cho-moi-la-so.md)), PR #128, **CEO duyệt gộp và đưa lên 24/12**
    - [x] Ứng dụng chat chưa gọi cổng `birth-hour-quiz-v2` (CEO xác nhận 23/12); khi làm thì gọi thẳng `POST /api/gio-sinh/tim`
    - [ ] Mục riêng cho nữ mệnh trong bài Bát Tự: soát lời theo sách rồi mới bật
+   - [x] **Rà soát trang Tứ Trụ theo sách** (CEO giao 24/12): lịch theo giờ giao tiết, thần sát, vượng suy, cách cục, dụng thần,
+         bài luận và năm mục đời sống chỉ còn câu sách có số trang, khớp lá mới hiện, kèm tỉ lệ
+         ([báo cáo](design/RA-SOAT-TU-TRU-2026-12-24.md), [ADR-0037](decisions/0037-tu-tru-chi-con-loi-sach-co-so-trang.md)) — nhánh
+         `fix/tu-tru-ra-soat-theo-sach`, **chờ CEO duyệt gộp**
+   - [x] **Hà Lạc lập quẻ đúng sách Xuân Cang** (24/12, đợt hai): mười một cấu trúc mẫu của sách ra đúng; gỡ khỏi trang "mệnh hợp cách", "thời quẻ", "luận giải sâu", "Soi 4 Sách"; mục Lục thân có 36 câu sách (ADR-0037, bổ sung)
+   - [x] **Tứ Trụ đợt ba** (24/12): nạp âm, thai nguyên, cung mệnh; chương 13 vào sổ; bảy cổng luận lập lá chung một hàm, tuổi đếm theo sách; vận năm, vận tháng Hà Lạc; bày chỗ «Dự báo theo Tử Bình» nói khác về quý nhân của can Canh (ADR-0037, bổ sung 14–19)
+   - [x] **Tứ Trụ đợt bốn** (24/12): mở trang thật bằng tài khoản thử, sửa bảy chỗ đọc thấy (mã máy lộ ra trang, nhãn bốn trụ không nguồn…); mục chọn ngày dựng lại thành lịch ngày chép theo «Chọn việc theo lịch âm» (hoàng đạo, hắc đạo, ngày kỵ tuổi), bỏ điểm số; gỡ máy chọn ngày thứ hai không nguồn, không nơi gọi (ADR-0037, bổ sung 20–24)
+   - [x] **Tứ Trụ đợt năm** (24/12): chương 22 «Tính cách» vào sổ (38 câu); so máy vượng nhược và dụng thần với 40 lá sách tự luận (tr. 397–431): trùng 20 trên 30 và 16 trên 40; trang bày cách đọc thứ hai cho chừng một phần ba số lá, in số đo lên trang; sửa điều kiện cách nhuận hạ theo chữ sách.
+   - [x] **Tứ Trụ đợt sáu** (24/12): các mục đời sống xét lại theo cách đọc thứ hai (đo 2.000 lá: 37,2% có cách đọc thứ hai, 99,6% trong đó có câu sổ đổi); chương 23 đem ra so (sáu lá mới: vượng nhược trùng 6/6, dụng thần 3/6); chương 20 «Công danh» vào sổ (28 câu, tám lá ví dụ của sách ra đúng câu sách dẫn); chương 17 «Tu hành» để ngoài sổ kèm số đo (báo cáo, mục 2g).
+   - [x] **Tứ Trụ đợt bảy** (24/12): bảng điều hầu đo trên 46 lá sách tự luận (hành đầu của bảng trùng sách 26 lá, phép tính điểm 19 lá) và đưa lên ngay dưới dụng thần; ba lá «tuế vận cùng gặp» (tr. 567–568) thành bài kiểm cho đại vận và năm hạn; mục Lục thân bày thêm cách xếp bốn cung của phần «Nhập môn» (báo cáo, mục 2h).
+   - [x] **Tứ Trụ đợt tám** (24/12): sửa câu dẫn sai ý sách về đại vận (tr. 284: can và chi cùng tác dụng cả mười năm); mười lăm lá mới của phần «Nhập môn» đem ra đo (dụng thần: phép tính điểm 6, bảng điều hầu 5, nên không đổi dụng thần chính); hai lối đếm tuổi khởi vận; Ngọ–Mùi hoá thổ (báo cáo, mục 2i).
+   - [x] **Tứ Trụ đợt chín** (24/12): mục «Mười thần ở từng trụ» (36 câu, tr. 89–96); dụng thần vắng mặt thì lấy bậc thay thế của tr. 99 (chừng 6% số lá); đo trên lá của «Trích Thiên Tủy» (vượng nhược 32/34, dụng thần 33/86); bỏ mười tám khối ẩn không nguồn của bài luận (báo cáo, mục 2j).
+   - [x] **Tứ Trụ đợt mười** (24/12): đối chiếu lời luận với «Trích Thiên Tủy», «Dự báo theo Tử Bình», «Tự xem vận mệnh»; trang bày chỗ các sách cùng nói và nói khác theo từng lá; đọc lại trọn trang sau khi gộp, sửa ba lỗi (tỉ lệ 100%, hình của đại vận, bán hợp) (báo cáo, mục 2k).
+   - [x] **Tứ Trụ đợt mười một** (24/12): dụng thần có lực hay không (tr. 97, 382); vận và năm bị chữ trong lá chặn (tr. 282); can với chi trong một vận; đọc nốt phần lý của «Trích Thiên Tủy»; đọc trọn hai lá nữ trên trang thật, sửa sáu chỗ; gộp PR #123–#125 (báo cáo, mục 2l).
+   - [ ] Tứ Trụ: mười câu tính cách theo tên dụng thần, chương «Tu hành», việc trang báo «nên đọc hai cách» cho hơn một phần ba số lá — **chờ CEO quyết** (báo cáo, mục 6).
+   - [ ] Tám loại câu sách Tứ Trụ để ngoài sổ (sống chết, chê hạnh kiểm, nhiều vợ, bệnh nặng, chức quan xưa, người thân sống chết, sinh trai gái, cha mẹ tái hôn) — **chờ CEO quyết** (báo cáo, mục 6)
+   - [ ] "Soi 4 Sách" dựng lại hay bỏ; "mệnh hợp cách" dựng đủ mười tiêu chuẩn; lời 384 hào cho đại vận Hà Lạc — **chờ CEO quyết** (báo cáo, mục 6)
+   - [ ] Tứ Trụ, bước kế: máy hợp hôn (trang Gieo Duyên) chưa có nguồn từng dòng; chép câu luận đời sống của «Trích Thiên Tủy» nếu cần; nơi sinh cho cả hai trang Tử Vi, Tứ Trụ (đi cùng ADR-0033); lịch ngày: mười hai trực, hai mươi tám sao, sách Hoàng Tuấn; Hà Lạc: lời 384 hào, vận ngày, máy tật ách
    - [x] Trang "Vũ trụ hiện tại" cho người mới ([ADR-0034](decisions/0034-vu-tru-hien-tai-ba-vong-quay.md)): ba vòng quay thật → bốn trụ →
          mười hai quẻ → từng môn → lúc bạn sinh. Có nút bật tắt vành của tám phái trên cảnh 3D. CEO duyệt gộp 24/12, PR #117
-   - [ ] Bảy việc lộ ra khi làm trang ấy (mục "Việc lộ ra" của ADR-0034); việc 7 (trụ tháng theo phút giao tiết) đã sửa ở [ADR-0039](decisions/0039-tru-thang-tru-nam-theo-phut-giao-tiet.md); việc đầu là tuổi khởi đại vận Bát Tự còn dùng phép ước tiết khí
+   - [ ] Bảy việc lộ ra khi làm trang ấy (mục "Việc lộ ra" của ADR-0034); việc 1 (tuổi khởi vận) đã xong ở PR #121, việc 7 (trụ tháng theo phút giao tiết) đã sửa ở [ADR-0039](decisions/0039-tru-thang-tru-nam-theo-phut-giao-tiet.md) và PR #121
 1. [x] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — CEO đồng ý 23/12, [ADR-0027](decisions/0027-kho-chinh-nam-trong-o-luu-ben.md)
 2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**
    - [x] Thử bài thật sau PR #105 và sửa các bài trả xu và hội đồng — [ADR-0028](decisions/0028-bai-tra-xu-chi-noi-lai-cau-hop-la.md), PR #108, đã gộp và lên máy chủ 23/12 (`2c6fda4c`)

@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, watch } from "vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
+import { kemMui, muiCua } from "../lib/dongHo.js";
 
 // ── Thời cuộc Nguyên-Hội-Vận-Thế ─────────────────────────────────────────
 const nowYear = new Date().getFullYear();
@@ -27,7 +28,7 @@ const doNamUrl = computed(() => {
   const bd = activePerson.value?.birth_datetime_local;
   if (!bd) return null;
   const g = activePerson.value?.gender || "nam";
-  return `/api/hoang-cuc/do-nam.svg?birth=${encodeURIComponent(bd)}&gender=${encodeURIComponent(g)}&year=${year.value}`;
+  return `/api/hoang-cuc/do-nam.svg?birth=${encodeURIComponent(bd)}&gender=${encodeURIComponent(g)}&year=${year.value}&timezone=${encodeURIComponent(muiCua(bd))}`;
 });
 const loadingViTri = ref(false);
 const errViTri = ref("");
@@ -125,7 +126,7 @@ async function lapSo() {
   try {
     const r = await fetch("/api/thiet-ban/lap-so", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ birth_datetime_local: tbBirth.value, gender: tbGender.value, max_age: tbMaxAge.value }),
+      body: JSON.stringify(kemMui({ birth_datetime_local: tbBirth.value, gender: tbGender.value, max_age: tbMaxAge.value })),
     });
     const d = await r.json();
     if (!r.ok || d.status !== "ok") throw new Error(d.detail || "Lỗi lập số");
@@ -150,8 +151,8 @@ async function daPhep() {
   tbMultiLoading.value = true; tbLapErr.value = ""; tbMulti.value = null;
   try {
     const hdr = { "Content-Type": "application/json" };
-    const opt = { method: "POST", headers: hdr, body: JSON.stringify({ birth_datetime_local: tbBirth.value }) };
-    const optG = { method: "POST", headers: hdr, body: JSON.stringify({ birth_datetime_local: tbBirth.value, gender: tbGender.value }) };
+    const opt = { method: "POST", headers: hdr, body: JSON.stringify(kemMui({ birth_datetime_local: tbBirth.value })) };
+    const optG = { method: "POST", headers: hdr, body: JSON.stringify(kemMui({ birth_datetime_local: tbBirth.value, gender: tbGender.value })) };
     const [qt, nh, gt, ts, tht, nc, tn, tts, lh] = await Promise.all([
       fetch("/api/thiet-ban/quai-trung", opt).then((r) => r.json()),
       fetch("/api/thiet-ban/nguyen-hoi-van-the", opt).then((r) => r.json()),
@@ -174,10 +175,10 @@ async function kaoKhac() {
   try {
     const r = await fetch("/api/thiet-ban/kao-khac", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+      body: JSON.stringify(kemMui({
         birth_datetime_local: tbBirth.value,
         cha_chi: tbChaChi.value || null, me_chi: tbMeChi.value || null,
-      }),
+      })),
     });
     const d = await r.json();
     if (!r.ok || d.status !== "ok") throw new Error(d.detail || "Lỗi 考刻");
@@ -199,9 +200,9 @@ async function vanNien() {
     const hdr = { "Content-Type": "application/json" };
     const [dv, ln] = await Promise.all([
       fetch("/api/thiet-ban/dai-van-so", { method: "POST", headers: hdr,
-        body: JSON.stringify({ birth_datetime_local: tbBirth.value, gender: tbGender.value }) }).then((r) => r.json()),
+        body: JSON.stringify(kemMui({ birth_datetime_local: tbBirth.value, gender: tbGender.value })) }).then((r) => r.json()),
       fetch("/api/thiet-ban/luu-nien-so", { method: "POST", headers: hdr,
-        body: JSON.stringify({ birth_datetime_local: tbBirth.value, from_age: tbLuuNienAge.value, to_age: tbLuuNienAge.value + 9 }) }).then((r) => r.json()),
+        body: JSON.stringify(kemMui({ birth_datetime_local: tbBirth.value, from_age: tbLuuNienAge.value, to_age: tbLuuNienAge.value + 9 })) }).then((r) => r.json()),
     ]);
     tbVanNien.value = { dai_van: dv, luu_nien: ln };
   } catch (e) { tbLapErr.value = String(e.message || e); }

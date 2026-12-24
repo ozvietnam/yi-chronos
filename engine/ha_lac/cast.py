@@ -19,7 +19,7 @@ from engine.bat_tu import extract_tu_tru
 from .decade_trajectory import build_trajectory
 from .hau_thien import derive_hau_thien
 from .ho_quai import derive_ho_quai
-from .hoa_cong import analyze_hoa_cong_nguyen_khi, determine_season_from_month
+from .hoa_cong import analyze_hoa_cong_nguyen_khi, mua_theo_tiet_khi
 from .menh_hop_cach import evaluate_menh_hop_cach
 from .nguyen_duong import nguyen_duong_line
 from .nien_menh_dac_the import (
@@ -28,13 +28,14 @@ from .nien_menh_dac_the import (
 )
 from .thoi_que import describe_thoi_cau_truc
 from .number_pools import compute_number_pools
-from .quai_assembly import assemble_tien_thien
+from .constants import TEN_NGUYEN
+from .quai_assembly import assemble_tien_thien, nguyen_cua_nam
 
 
 METHOD_ID = "bat_tu_ha_lac_v1"
 SOURCE_REF = (
-    "Học Năng, Bát Tự Hà Lạc Lược Khảo, Saigon 1974. "
-    "Cross-verified with Chen Tuan (陈抟) lineage."
+    "Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người», tr. 29–40: phép lập quẻ, nguyên đường, Hậu thiên, quẻ hỗ, "
+    "Hóa công, Nguyên khí, đại vận. Sách này soạn theo Học Năng, «Bát Tự Hà Lạc Lược Khảo» (Sài Gòn, 1974)."
 )
 
 
@@ -46,13 +47,10 @@ def _safe_call(fn, **kwargs):
         return {"_error": str(e)[:200]}
 
 
-def _compute_menh_hop_cach(birth_dt_str, tu_tru, tien_thien, nd_tien, pools, year_stem) -> dict | None:
+def _compute_menh_hop_cach(birth_dt_str, tu_tru, tien_thien, nd_tien, pools, year_stem, so_tiet_khi) -> dict | None:
     """Helper — evaluate Mệnh Hợp Cách 10 tiêu chuẩn."""
     try:
-        import re
-        m = re.search(r"\d{4}-(\d{2})", birth_dt_str)
-        month = int(m.group(1)) if m else 6
-        season = determine_season_from_month(month)
+        season = mua_theo_tiet_khi(so_tiet_khi)
         # Nạp âm: extract from year pillar if available
         year_pillar = tu_tru["pillars"]["year"]
         nap_am_raw = year_pillar.get("nap_am") or year_pillar.get("element") or ""
@@ -93,36 +91,56 @@ def _compute_menh_hop_cach(birth_dt_str, tu_tru, tien_thien, nd_tien, pools, yea
         return {"_error": str(e)[:200]}
 
 
-def _compute_hoa_cong_nguyen_khi(birth_dt_str, tu_tru, tien_thien, hau_thien, ho_tien, ho_hau) -> dict | None:
-    """Helper — gather structural trigrams + run hoa_cong analysis."""
-    try:
-        # Parse month from birth dt
-        import re
-        m = re.search(r"\d{4}-(\d{2})", birth_dt_str)
-        if not m:
-            return None
-        month = int(m.group(1))
-        # Gather trigrams from structure
-        trigrams = []
-        for q in (tien_thien, hau_thien):
-            if hasattr(q, "upper_trigram"):
-                trigrams.append(q.upper_trigram)
-            if hasattr(q, "lower_trigram"):
-                trigrams.append(q.lower_trigram)
-        for h in (ho_tien, ho_hau):
-            if h:
-                trigrams.append(h.get("ngoai_ho_trigram"))
-                trigrams.append(h.get("noi_ho_trigram"))
-        trigrams = [t for t in trigrams if t]
-        year = tu_tru["pillars"]["year"]
-        return analyze_hoa_cong_nguyen_khi(
-            birth_month=month,
-            year_stem=year["stem"],
-            year_branch=year["branch"],
-            structural_trigrams=trigrams,
-        )
-    except Exception as e:
-        return {"_error": str(e)[:200]}
+def _so_tiet_khi(birth_datetime_local: str, timezone: str) -> int:
+    """Số thứ tự tiết khí đang chạy lúc sinh (0 = Đông chí … 12 = Hạ chí), tính theo giờ giao tiết thật."""
+    from core.chronos import gio_lap_la
+    from core.tiet_khi import tiet_khi_hien_tai
+
+    return tiet_khi_hien_tai(gio_lap_la(birth_datetime_local, timezone))[0]
+
+
+def _compute_hoa_cong_nguyen_khi(so_tiet_khi, tu_tru, tien_thien, hau_thien, ho_tien, ho_hau) -> dict | None:
+    """Gom tám quẻ đơn của cấu trúc (Tiên thiên, Hậu thiên, hai quẻ hỗ) rồi xét Hóa công, Nguyên khí (tr. 37–38)."""
+    trigrams = []
+    for q in (tien_thien, hau_thien):
+        trigrams += [q.upper_trigram, q.lower_trigram]
+    for h in (ho_tien, ho_hau):
+        if h:
+            trigrams += [h.get("ngoai_ho_trigram"), h.get("noi_ho_trigram")]
+    year = tu_tru["pillars"]["year"]
+    return analyze_hoa_cong_nguyen_khi(
+        season=mua_theo_tiet_khi(so_tiet_khi),
+        year_stem=year["stem"],
+        year_branch=year["branch"],
+        structural_trigrams=[t for t in trigrams if t],
+    )
+
+
+_CAN = ("Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý")
+_CHI = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
+
+
+def _nam_can_chi(birth_datetime_local: str, tru_nam: dict) -> int:
+    """Năm dương lịch mà năm can chi của trụ năm bắt đầu (người sinh đầu năm dương lịch còn thuộc năm can chi trước)."""
+    nam = int(birth_datetime_local[:4])
+    can, chi = _CAN.index(tru_nam["stem"]), _CHI.index(tru_nam["branch"])
+    for n in (nam, nam - 1, nam + 1):
+        if (n - 4) % 10 == can and (n - 4) % 12 == chi:
+            return n
+    raise ValueError(f"Trụ năm {tru_nam['stem']} {tru_nam['branch']} không khớp năm {nam}")
+
+
+def tuoi_ha_lac(ha_lac_state: dict, luc_xem: str | None = None) -> int:
+    """Tuổi theo cách đếm của sách: năm sinh là tuổi 1.
+
+    Xuân Cang, «Tám chữ Hà Lạc»: đại vận đầu của người sinh năm 1955 ghi «01–06 tuổi» ứng các năm 1955–1960 (tr. 40, 42);
+    «lấy số tuổi trừ đi 1, cộng với năm sinh dương lịch sẽ ra năm dương lịch tương ứng với quẻ», và «năm âm lịch là
+    thời gian dùng trong dự đoán Hà Lạc» (tr. 43). `luc_xem` là ngày giờ dương lịch dạng ISO; bỏ trống là bây giờ.
+    """
+    from engine.tu_vi.from_birth import nam_am_lich, nam_am_lich_hien_tai
+
+    nam_xem = nam_am_lich(luc_xem) if luc_xem else nam_am_lich_hien_tai()
+    return nam_xem - ha_lac_state["nam_sinh"] + 1
 
 
 def cast_ha_lac(
@@ -137,22 +155,30 @@ def cast_ha_lac(
 
     # Step 1: Tứ trụ via existing Bát Tự engine.
     tu_tru = extract_tu_tru(birth_datetime_local, timezone)
+    from core.doi_gio import gio_chuan
+    lap_la = gio_chuan(birth_datetime_local, timezone)      # tháng sinh cũng tính theo giờ đã lùi (ADR-0040)
 
     # Step 2: number pools.
     pools = compute_number_pools(tu_tru["pillars"])
 
     # Step 3: Tiên thiên quái.
     year_stem = tu_tru["pillars"]["year"]["stem"]
+    nam_sinh = _nam_can_chi(birth_datetime_local, tu_tru["pillars"]["year"])
+    nguyen = nguyen_cua_nam(nam_sinh)
     tien_thien = assemble_tien_thien(
         pools_tien_reduced=pools.tien_reduced,
         pools_dia_reduced=pools.dia_reduced,
         year_stem=year_stem,
         gender=gender,
+        nguyen=nguyen,
     )
 
     # Step 4: nguyên đường for Tiên thiên.
     hour_branch = tu_tru["pillars"]["hour"]["branch"]
-    nd_tien, nd_tien_notes = nguyen_duong_line(tien_thien.binary_top_down, hour_branch)
+    so_tiet_khi = _so_tiet_khi(birth_datetime_local, timezone)
+    nd_tien, nd_tien_notes = nguyen_duong_line(
+        tien_thien.binary_top_down, hour_branch, gender=gender, sau_dong_chi=so_tiet_khi < 12,
+    )
 
     # Step 5: Hậu thiên + its nguyên đường.
     hau_thien, nd_hau, hau_notes = derive_hau_thien(tien_thien, nd_tien, hour_branch)
@@ -182,6 +208,11 @@ def cast_ha_lac(
         quai_name = tien_thien.name_vi if stage["hexagram"] == "tien" else hau_thien.name_vi
         stage["loi_hao"] = loi_hao_for_stage(quai_name, stage["line_position"])
 
+    # Step 6c: các quẻ năm của từng đại vận (tr. 41–44).
+    from .van_nam import gan_van_nam
+    gan_van_nam(trajectory, {"tien": tien_thien.binary_top_down, "hau": hau_thien.binary_top_down},
+                tuoi_duong=year_stem in ("Giáp", "Bính", "Mậu", "Canh", "Nhâm"), nam_sinh=nam_sinh)
+
     all_notes = list(tien_thien.notes) + nd_tien_notes + hau_notes
 
     return {
@@ -195,6 +226,8 @@ def cast_ha_lac(
         ),
         "hour_branch": hour_branch,
         "number_pools": pools.to_dict(),
+        "nguyen": TEN_NGUYEN[nguyen],
+        "nam_sinh": nam_sinh,            # năm dương lịch mà năm can chi của trụ năm bắt đầu
         "tien_thien_quai": {
             **tien_thien.to_dict(),
             "nguyen_duong_line": nd_tien,
@@ -206,10 +239,10 @@ def cast_ha_lac(
         "ho_quai_tien": ho_tien,
         "ho_quai_hau": ho_hau,
         "hoa_cong_nguyen_khi": _compute_hoa_cong_nguyen_khi(
-            birth_datetime_local, tu_tru, tien_thien, hau_thien, ho_tien, ho_hau
+            so_tiet_khi, tu_tru, tien_thien, hau_thien, ho_tien, ho_hau
         ),
         "menh_hop_cach": _compute_menh_hop_cach(
-            birth_datetime_local, tu_tru, tien_thien, nd_tien, pools, year_stem
+            lap_la, tu_tru, tien_thien, nd_tien, pools, year_stem, so_tiet_khi
         ),
         "thoi_que": describe_thoi_cau_truc(tien_thien.name_vi, hau_thien.name_vi),
         "nien_menh_vs_que_TT": _safe_call(
@@ -230,9 +263,9 @@ def cast_ha_lac(
         },
         "notes": all_notes,
         "interpretation_hint": (
-            "Tiên thiên quái = cốt tử mệnh (vận tổng đời người). "
-            "Hậu thiên quái = vận động dụng (cách thức vận hành thực tế). "
-            "Mỗi hào = một giai đoạn ~6-9 năm. Hào nguyên đường = giai đoạn chủ chốt. "
-            "Chặng đầu tiên là hào nguyên đường, rồi đi lên; hết hào 6 thì vòng về hào 1."
+            "Quẻ Tiên thiên ứng với tiền vận, quẻ Hậu thiên ứng với hậu vận. "
+            "Mỗi hào là một đại vận: hào dương chín năm, hào âm sáu năm. "
+            "Đại vận đầu tiên là hào nguyên đường, rồi đi lên; hết hào 6 thì vòng về hào 1 "
+            "(Xuân Cang, «Tám chữ Hà Lạc», tr. 39)."
         ),
     }

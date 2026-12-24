@@ -26,6 +26,12 @@ CACHE_TTL_SEC = 86400  # "một việc một lần" (Iron #4): cùng input/ngày
 
 # ── dựng chart từ giờ sinh (tái dùng engine cast — KHÔNG tính tay) ────────────
 
+def _dau_gio(person: dict) -> str:
+    """Giờ lập lá, để làm dấu nhận bài đã mua: khách trả lời lại đồng hồ nơi sinh (ADR-0040) thì là lá khác, không nhận bài cũ."""
+    from core.doi_gio import gio_chuan
+    return gio_chuan(person.get("birth_datetime_local"), person.get("timezone"))
+
+
 def _chart_of(person: dict) -> dict:
     """person {birth_datetime_local, gender, timezone} → {bat_tu_state, la_so}.
 
@@ -131,7 +137,7 @@ def run_hon_nhan_song_phai(uid: int, person: dict) -> dict[str, Any]:
     """#55 — hợp nhất Bát Tự↔Tử Vi cho MỘT lá (12 khía cạnh). Trừ 30 xu (cache Iron #4)."""
     from engine.cross_paradigm.hon_nhan_song_phai import luan_hon_nhan_song_phai
     chart = _chart_of(person)
-    sig = f"hon_nhan_song_phai:{person.get('birth_datetime_local')}:{person.get('gender')}"
+    sig = f"hon_nhan_song_phai:{_dau_gio(person)}:{person.get('gender')}"
     return _charge_and_run(
         uid, "cross_paradigm_hon_nhan", sig,
         lambda: luan_hon_nhan_song_phai(
@@ -148,7 +154,7 @@ def run_tinh_duyen(uid: int, person: dict) -> dict[str, Any]:
     birth = person.get("birth_datetime_local")
     gender = person.get("gender") or "nữ"
     tz = person.get("timezone") or "Asia/Ho_Chi_Minh"
-    sig = f"tinh_duyen:{birth}:{gender}"
+    sig = f"tinh_duyen:{_dau_gio(person)}:{gender}"
     note = None if (gender or "").strip().lower() in ("nữ", "nu", "female", "f", "") \
         else "Engine tối ưu cho NỮ mệnh — kết quả với giới tính khác chỉ tham khảo."
     out = _charge_and_run(
@@ -179,7 +185,7 @@ def run_phac_hoa_phoi_ngau(uid: int, person: dict,
         lap_ho_so_tuong_mao, build_prompt_anh, ve_anh_phoi_ngau)
     chart = _chart_of(person)
     gender = person.get("gender") or "nữ"
-    sig = (f"phac_hoa:{person.get('birth_datetime_local')}:{gender}"
+    sig = (f"phac_hoa:{_dau_gio(person)}:{gender}"
            f":{vung_mien or ''}:{dan_toc or ''}:{do_tuoi or ''}")
 
     def _run() -> dict:
@@ -221,8 +227,8 @@ def run_couple_sync(uid: int, person_a: dict, person_b: dict) -> dict[str, Any]:
     from engine.cross_paradigm.couple_sync import luan_so_doi
     chart_a = _chart_of(person_a)
     chart_b = _chart_of(person_b)
-    sig = (f"couple_sync:{person_a.get('birth_datetime_local')}:{person_a.get('gender')}"
-           f"|{person_b.get('birth_datetime_local')}:{person_b.get('gender')}")
+    sig = (f"couple_sync:{_dau_gio(person_a)}:{person_a.get('gender')}"
+           f"|{_dau_gio(person_b)}:{person_b.get('gender')}")
     return _charge_and_run(
         uid, "cross_paradigm_couple_sync", sig,
         lambda: luan_so_doi(person_a=chart_a, person_b=chart_b),

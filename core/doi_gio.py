@@ -1,6 +1,6 @@
 """Giờ đồng hồ ở Việt Nam 1943–1975 → giờ dùng để lập lá số (ADR-0033).
 
-Dùng ở hai nơi: máy tìm giờ sinh (`engine/gio_sinh`) và phép chỉnh giờ mặt trời thật (`core/true_solar_time`).
+Dùng ở hai nơi: máy tìm giờ sinh (`engine/gio_sinh`), và MỌI phép lập lá số (`gio_chuan`, ADR-0040).
 
 Từ 1943 tới 1975 giờ pháp định ở Việt Nam bị vặn sớm lên một, có lúc hai tiếng so với múi giờ thứ 7,
 rồi trả về, theo từng chính quyền. Giấy khai sinh ghi giờ ĐỒNG HỒ lúc ấy. Sách Tử Vi in ở Sài Gòn dặn
@@ -20,8 +20,9 @@ nơi gọi phải xét cả hai giờ chứ không tự chọn một.
 """
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
+_GMT7 = timezone(timedelta(hours=7))
 MIEN = ("bac", "nam")  # ranh là vĩ tuyến 17: từ Vĩnh Linh trở ra là "bac"
 
 _D = datetime
@@ -109,3 +110,108 @@ def gio_lap_la(luc: datetime, tru: int) -> datetime:
 def tru_theo_sach(luc: datetime) -> int:
     """Số giờ phải trừ theo đúng bảng của «Tử Vi Hàm Số» (miền Nam). Chỉ để đối chiếu."""
     return max((m for m in BANG_SACH_MIEN_NAM if m[0] <= luc), key=lambda m: m[0])[1]
+
+
+# ───────────────────────── lùi giờ cho mọi lá số (ADR-0040) ─────────────────────────
+# Ngày giờ sinh luôn được giữ đúng như trên GIẤY (giờ đồng hồ). Chỉ lúc lập lá mới lùi, và chỉ lùi ở đây.
+# Đồng hồ nơi sinh chạy theo múi nào thì ghi ở ô `timezone` đã có sẵn khắp hệ thống, nên không cần thêm cột hay tham số:
+MUI_CHUNG = "Asia/Ho_Chi_Minh"      # chưa hỏi nơi sinh (mặc định của mọi hồ sơ cũ)
+MUI_BAY = "Etc/GMT-7"               # đồng hồ nơi sinh lúc ấy theo múi giờ thứ 7 (dấu trừ trong tên là quy ước của sổ múi giờ)
+MUI_TAM = "Etc/GMT-8"               # đồng hồ nơi sinh lúc ấy chạy sớm một giờ
+_TRU_CUA_MUI = {MUI_BAY: 0, MUI_TAM: 1}
+_MUI_VIET_NAM = {MUI_CHUNG, "Asia/Saigon"}   # "Asia/Saigon" là tên cũ của cùng một múi, trình duyệt vẫn hay gửi: không nói lên miền nào
+
+_VUNG = [("Vùng Pháp kiểm soát: Hà Nội, Sài Gòn và các thành phố", MUI_TAM), ("Vùng kháng chiến", MUI_BAY)]
+_HAI_MIEN = [("Miền Nam, từ vĩ tuyến 17 trở vào", MUI_TAM), ("Miền Bắc, từ vĩ tuyến 17 trở ra", MUI_BAY)]
+
+
+def phai_hoi(luc: datetime) -> list[tuple[str, str]]:
+    """[(chữ cho người đọc, múi giờ)] khi hai nơi trong nước để đồng hồ khác nhau và khách trả lời được; không thì []."""
+    luc = luc.replace(tzinfo=None)
+    if datetime(1947, 4, 1) <= luc < datetime(1954, 10, 1):
+        return list(_VUNG)
+    return list(_HAI_MIEN) if tra(luc)["can_mien"] else []
+
+
+def mui_dung(luc: datetime, mui: str | None) -> str:
+    """Bỏ câu trả lời về nơi sinh khi nó không hợp với ngày sinh (khách sửa ngày sinh mà múi giờ cũ còn nằm lại)."""
+    mui = mui or MUI_CHUNG
+    if mui in _TRU_CUA_MUI and mui not in [m for _, m in phai_hoi(luc)]:
+        return MUI_CHUNG
+    return mui
+
+
+def mui_hien_tai(mui: str | None) -> str:
+    """Múi giờ để tính chuyện HÔM NAY của một người: câu trả lời về đồng hồ năm sinh không áp cho bây giờ."""
+    return MUI_CHUNG if not mui or mui in _TRU_CUA_MUI else mui
+
+
+def mui_theo_mien(luc: datetime, mui: str | None, mien: str | None) -> str:
+    """Hồ sơ chưa nói đồng hồ nơi sinh nhưng có tỉnh sinh: 1954–1975 thì tỉnh cho biết miền."""
+    mui = mui_dung(luc, mui)
+    if mien and mui in _MUI_VIET_NAM and tra(luc.replace(tzinfo=None))["can_mien"]:
+        return MUI_TAM if mien == "nam" else MUI_BAY
+    return mui
+
+
+def o_viet_nam(mui: str | None) -> bool:
+    return (mui or MUI_CHUNG) in _MUI_VIET_NAM or mui in _TRU_CUA_MUI
+
+
+def _doc(chuoi) -> datetime | None:
+    """Đọc ngày KÈM giờ. Chỉ có ngày, hay chữ không đọc được: None (nơi gọi tự báo lỗi như trước)."""
+    if not isinstance(chuoi, str) or len(chuoi.strip()) <= 10:
+        return None
+    try:
+        return datetime.fromisoformat(chuoi.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def xet(luc: datetime, mui: str | None = None) -> dict:
+    """Đồng hồ `luc` (không kèm múi giờ) phải lùi mấy tiếng: {"tru", "can_hoi", "lua_chon", "ly_do", "khac"}.
+
+    Đã nói nơi sinh → theo lời ấy. Chưa nói mà cả nước cùng một giờ → theo mốc chính. Chưa nói mà hai nơi khác nhau → KHÔNG lùi,
+    `can_hoi` là True để màn hình hỏi. Chỗ sách và sổ múi giờ nói khác nhau (cả nước như nhau) thì theo mốc chính, `khac` ghi số giờ kia.
+    """
+    mui = mui_dung(luc, mui)
+    lua_chon = phai_hoi(luc)
+    d = tra(luc)
+    if mui in _TRU_CUA_MUI:
+        tru = _TRU_CUA_MUI[mui]
+    elif mui not in _MUI_VIET_NAM:
+        return {"tru": 0, "can_hoi": False, "lua_chon": [], "ly_do": "", "khac": []}
+    else:
+        tru = 0 if lua_chon else d["tru"]
+    return {"tru": tru, "can_hoi": bool(lua_chon) and mui not in _TRU_CUA_MUI, "lua_chon": lua_chon,
+            "ly_do": d["ly_do"], "khac": [] if lua_chon else d["khac"]}
+
+
+def tren_giay(chuan: datetime, mien: str | None = None) -> tuple[str, str]:
+    """Chiều ngược của `gio_chuan`: giờ lập lá → (giờ đồng hồ năm ấy đã chỉ, múi giờ kèm theo), để máy tìm giờ sinh trả về đúng thứ
+    khách vẫn thấy trên giấy. Hai nơi khác nhau mà chưa biết nơi nào thì coi như theo múi giờ thứ 7."""
+    for tru in range(3):
+        luc = chuan + timedelta(hours=tru)
+        hoi = phai_hoi(luc)
+        mui = (MUI_TAM if mien == "nam" and tra(luc)["can_mien"] else MUI_BAY) if hoi else MUI_CHUNG
+        if gio_chuan(luc.isoformat(), mui)[:16] == chuan.isoformat()[:16]:
+            return luc.isoformat(timespec="minutes"), mui
+    return chuan.isoformat(timespec="minutes"), MUI_CHUNG
+
+
+def gio_chuan(sinh: str, mui: str | None = None, mien: str | None = None) -> str:
+    """Giờ trên giấy → giờ lập lá, CỬA DUY NHẤT của việc lùi giờ. Ngoài 1943–1975 hay ngoài Việt Nam: trả nguyên chuỗi.
+
+    Kết quả mang đuôi "+07:00", nghĩa là "đã lùi rồi": đưa nó qua hàm này lần nữa vẫn ra chính nó, nên các tầng gọi nhau
+    không lùi hai lần. `mien` ('bac' | 'nam') lấy từ tỉnh sinh, chỉ dùng khi `mui` chưa nói.
+    """
+    luc = _doc(sinh)
+    if luc is None or not nam_co_doi_gio(luc.year) and not (luc.year == 1942 and luc.month == 12):
+        return sinh
+    if luc.tzinfo is not None:                      # đã là một thời điểm xác định: chỉ việc đọc theo múi thứ 7
+        return luc.astimezone(_GMT7).isoformat() if o_viet_nam(mui) else sinh
+    mui = mui_theo_mien(luc, mui, mien)
+    if not o_viet_nam(mui):
+        return sinh
+    x = xet(luc, mui)             # còn phải hỏi nơi sinh thì "tru" là 0: tạm coi đồng hồ theo múi giờ thứ 7
+    return gio_lap_la(luc, x["tru"]).replace(tzinfo=_GMT7).isoformat()

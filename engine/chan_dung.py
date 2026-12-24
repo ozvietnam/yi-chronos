@@ -18,13 +18,13 @@ import logging
 logger = logging.getLogger("yi.chan_dung")
 
 
-def _bat_tu(birth_iso: str, gender: str, name: str) -> tuple[dict, dict]:
+def _bat_tu(birth_iso: str, gender: str, name: str, tz: str = "Asia/Ho_Chi_Minh") -> tuple[dict, dict]:
     """Cốt cách + hướng dẫn từ Bát Tự — 1 lần gọi generate_life_overview, tách 2 phần.
     Trả (cot_cach, huong_dan). Lỗi → ({}, {})."""
     try:
         from engine.yi_wiki.life_overview import generate_life_overview
         g = "nam" if (gender or "nam") in ("nam", "M", "male") else "nu"
-        ov = generate_life_overview(birth_iso, gender=g, name=name or "Quý khách")
+        ov = generate_life_overview(birth_iso, timezone=tz, gender=g, name=name or "Quý khách")
         dm = ov.get("section_2_day_master") or {}
         sp = dm.get("stem_profile") or {}
         tt = ov.get("section_1_tu_tru") or {}
@@ -99,7 +99,7 @@ def _tu_vi_menh(birth_iso: str, gender: str, tz: str, tu_hoa_phai: str | None = 
             from engine.tu_vi.la_so_input_builder import build_la_so_input
             by = int(birth_iso[:4])
             from engine.tu_vi.from_birth import tuoi_mu
-            lsi = build_la_so_input(ls, gender, birth_year=by, age_mu=tuoi_mu(birth_iso))
+            lsi = build_la_so_input(ls, gender, birth_year=by, age_mu=tuoi_mu(birth_iso, timezone=tz))
             # điều kiện và lời đều lấy từ chữ Hán Toàn Thư quyển 1; trước đây nghĩa tra theo tên trong bản phiên âm, hay sai
             cach_cuc = [{"ten": k["ten"], "loai": k["loai"], "dieu_kien": k["dieu_kien"], "y_nghia": cach_cuc_sach.loi_doc(k),
                          "do_hiem": cach_cuc_sach.do_hiem(k["tan_suat"])}
@@ -175,8 +175,9 @@ def _ha_lac(birth_iso: str, gender: str, tz: str, age: int) -> dict:
         from engine.ha_lac.cast import cast_ha_lac
         from engine.ha_lac.luan_giai import compose_ha_lac_luan_giai
         g = "nam" if (gender or "nam") in ("nam", "M", "male") else "nữ"
-        hl = compose_ha_lac_luan_giai(
-            cast_ha_lac(birth_datetime_local=birth_iso, timezone=tz, gender=g), current_age=age)
+        from engine.ha_lac.cast import tuoi_ha_lac
+        st = cast_ha_lac(birth_datetime_local=birth_iso, timezone=tz, gender=g)
+        hl = compose_ha_lac_luan_giai(st, current_age=tuoi_ha_lac(st))    # tuổi đếm như sách, không dùng `age` của nơi gọi
         tt = hl.get("tien_thien_luan") or {}
         ht = hl.get("hau_thien_luan") or {}
         return {
@@ -308,7 +309,7 @@ def build_chan_dung(person: dict, phai: str | None = None) -> dict:
         age = datetime.datetime.now().year - int(birth[:4]) + 1   # tuổi mụ (cho Hà Lạc + duyên)
     except Exception:
         age = None
-    cot_cach, huong_dan = _bat_tu(birth, gender, name)
+    cot_cach, huong_dan = _bat_tu(birth, gender, name, tz)
     return {
         "ok": True,
         "name": name,

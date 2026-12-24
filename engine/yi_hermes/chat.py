@@ -40,6 +40,7 @@ class HermesContext:
     active_person_id: str = ""        # stable user_id for soul/memory keying
     active_person_name: str = ""
     active_person_birth: str = ""
+    active_person_timezone: str = ""      # đồng hồ nơi sinh (ADR-0040)
     chart_data_excerpt: dict = field(default_factory=dict)  # compact chart subset
     user_gender: str = "nam"
 
@@ -417,7 +418,7 @@ class HermesChat:
         if ctx.active_person_birth:
             return {
                 "birth_datetime_local": ctx.active_person_birth.strip(),
-                "timezone": "Asia/Ho_Chi_Minh",
+                "timezone": ctx.active_person_timezone or "Asia/Ho_Chi_Minh",
                 "gender": ctx.user_gender,
             }
         return None

@@ -140,6 +140,7 @@ class YiHermesContextSchema(BaseModel):
     active_person_id: str = ""
     active_person_name: str = ""
     active_person_birth: str = ""
+    active_person_timezone: str = ""
     chart_data_excerpt: dict = {}
     user_gender: str = "nam"
 

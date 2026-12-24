@@ -1,0 +1,308 @@
+/**
+ * Trang Tứ Trụ, năm mục đời sống (lưu niên, hôn nhân, sự nghiệp, tài vận, sức khỏe), dựng bằng DỮ LIỆU THẬT
+ * của máy cho một lá mẫu (`__fixtures__/batTuMau.json`, do scripts/xuat_mau_giao_dien_bat_tu.py xuất; test
+ * Python đòi tệp ấy khớp với máy). `vite build` không bắt được tên chưa khai báo trong khuôn; test này bắt:
+ * không cảnh báo của Vue, không chữ "undefined", và mỗi mục có đủ câu sách kèm số trang.
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createApp, nextTick } from "vue";
+import MAU from "./__fixtures__/batTuMau.json";
+
+vi.mock("../stores/userDataStore.js", async (goc) => {
+  const that = await goc();
+  const { ref } = await import("vue");
+  return {
+    ...that,
+    activePerson: ref({ person_key: "self", relationship: "self", display_name: "Lá mẫu", birth_datetime_local: "1990-03-15T08:20", gender: "nữ" }),
+    saveCasting: vi.fn(),
+  };
+});
+
+const DUONG = {
+  "/api/bat-tu/cast": () => ({ bat_tu_state: MAU.bat_tu_state }),
+  "/api/ha-lac/cast": () => ({ ha_lac_state: MAU.ha_lac_state }),
+  "/api/ha-lac/luan-giai": () => ({ luan_giai: MAU.ha_lac_luan }),
+  "/api/bat-tu/luu-nien": () => ({ luu_nien: MAU.luu_nien }),
+  "/api/bat-tu/hon-nhan": () => ({ hon_nhan: MAU.hon_nhan }),
+  "/api/bat-tu/su-nghiep": () => ({ su_nghiep: MAU.su_nghiep }),
+  "/api/bat-tu/tai-van": () => ({ tai_van: MAU.tai_van }),
+  "/api/bat-tu/suc-khoe": () => ({ suc_khoe: MAU.suc_khoe }),
+  "/api/bat-tu/luc-than": () => ({ luc_than: MAU.luc_than }),
+  "/api/bat-tu/luan-giai": () => ({ luan_giai: MAU.luan_giai }),
+};
+
+describe("BatTuPanel: năm mục đời sống", () => {
+  let app, host, canhBao, goi;
+  const cho = async () => { for (let i = 0; i < 10; i += 1) { await new Promise((r) => setTimeout(r, 0)); await nextTick(); } };
+  const bam = async (lop) => { host.querySelector(lop).click(); await cho(); };
+  const chuSau = (tieuDe) => {
+    const h = [...host.querySelectorAll("h4.section-h")].find((x) => x.textContent.includes(tieuDe));
+    expect(h, `không thấy mục ${tieuDe}`).toBeTruthy();
+    let chu = h.textContent;
+    for (let n = h.nextElementSibling; n && n.tagName !== "H4" && !n.querySelector?.(".apply-btn"); n = n.nextElementSibling) chu += `\n${n.textContent}`;
+    return chu.replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n");
+  };
+
+  beforeEach(async () => {
+    localStorage.clear(); sessionStorage.clear(); document.body.innerHTML = "";
+    canhBao = []; goi = [];
+    Element.prototype.scrollIntoView = vi.fn();
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const duong = Object.keys(DUONG).find((d) => String(url).endsWith(d));
+      goi.push({ url: String(url), body: opt.body });
+      return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }),
+               json: async () => (duong ? DUONG[duong]() : {}), text: async () => JSON.stringify(duong ? DUONG[duong]() : {}) };
+    }));
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(BatTuPanel);
+    app.config.warnHandler = (msg) => canhBao.push(msg);
+    app.config.errorHandler = (err) => canhBao.push(String(err));
+    app.mount(host);
+    await cho();
+  });
+  afterEach(() => { app?.unmount(); host?.remove(); vi.unstubAllGlobals(); });
+
+  it("lập lá bằng ngày sinh và giới tính của người đang xem", () => {
+    const than = JSON.parse(goi.find((g) => g.url.endsWith("/api/bat-tu/cast")).body);
+    expect(than.birth_datetime_local).toBe("1990-03-15T08:20");
+    expect(than.gender).toBe("nữ");
+  });
+
+  it("năm mục dựng được từ dữ liệu thật: có câu sách, số trang, không chữ rỗng", async () => {
+    for (const lop of [".ln-trigger-btn", ".hn-trigger-btn", ".sn-trigger-btn", ".tv-trigger-btn", ".sk-trigger-btn"]) await bam(lop);
+    const muc = {
+      luuNien: chuSau("Lưu niên"), honNhan: chuSau("Hôn nhân:"), suNghiep: chuSau("Sự nghiệp:"),
+      taiVan: chuSau("Tài vận:"), sucKhoe: chuSau("Sức khỏe:"),
+    };
+    if (process.env.IN_TRANG) console.log(Object.entries(muc).map(([k, v]) => `═════ ${k}\n${v}`).join("\n"));
+    for (const [ten, chu] of Object.entries(muc)) {
+      for (const xau of ["undefined", "NaN", "[object Object]", "null", "{{"]) expect(chu, `${ten} có chữ ${xau}`).not.toContain(xau);
+      expect(chu, ten).toMatch(/tr\. \d+/);
+      expect(chu.length, ten).toBeGreaterThan(400);
+    }
+    // Câu sách của từng mục có mặt nguyên văn, kèm lý do khớp
+    for (const [ten, du] of [["honNhan", MAU.hon_nhan], ["suNghiep", MAU.su_nghiep], ["taiVan", MAU.tai_van], ["sucKhoe", MAU.suc_khoe]]) {
+      for (const c of [...du.loi_sach, ...du.loi_sach_rong]) {
+        expect(muc[ten], `${ten} thiếu câu ${c.ma}`).toContain(`«${c.cau}»`);
+        expect(muc[ten]).toContain(c.vi_sao);
+      }
+      expect(muc[ten]).toContain(du.paradigm_guard);
+    }
+    for (const h of MAU.luu_nien.nam_han) expect(muc.luuNien).toContain(`«${h.cau}»`);
+    expect(muc.luuNien).toContain(MAU.luu_nien.overall_verdict.nhan);
+    expect(muc.luuNien).toContain(MAU.luu_nien.nam_han_ghi_chu);
+    expect(muc.sucKhoe).toContain(MAU.suc_khoe.tang_phu_warnings[0].narrative);
+    expect(muc.suNghiep).toContain(MAU.su_nghiep.nghe_theo_hanh[0].narrative);
+    // Không còn điểm số, nhãn phán, chữ tiếng Anh của bản cũ
+    const tatCa = Object.values(muc).join("\n");
+    for (const cu of ["điểm cấu hình", "Main star", "Star vợ", "polarity", "Recommend", "Career style", "Đánh giá cấu trúc", "THỬ THÁCH", "Dietary"]) {
+      expect(tatCa, cu).not.toContain(cu);
+    }
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+
+  it("lá ở khoảng giữa: trang báo nên đọc hai cách và bày dụng thần của cách đọc thứ hai, kèm số đo 40 ví dụ", () => {
+    const dg = MAU.bat_tu_state.ngu_hanh.day_master_assessment;
+    const hai = MAU.bat_tu_state.dung_than.cach_doc_thu_hai;
+    expect(dg.khoang_giua, "lá mẫu phải nằm ở khoảng giữa thì bài kiểm này mới có nghĩa").toBe(true);
+    const bao = host.querySelector('[data-test="vuong-suy-hai-cach"]').textContent.replace(/\s+/g, " ");
+    expect(bao).toContain("Lá này nên đọc hai cách.");
+    expect(bao).toContain(dg.loi_doc_hai);
+    expect(bao).toMatch(/tr\. 397–431/);
+    const soDo = host.querySelector('[data-test="doi-chieu-vi-du"]').textContent.replace(/\s+/g, " ");
+    expect(soDo).toContain(dg.doi_chieu_vi_du);
+    expect(soDo).toContain(dg.doi_chieu_nha_khac);
+    expect(soDo).toMatch(/máy trùng \d+ lá/);
+    const khoi = host.querySelector('[data-test="dung-than-doc-hai"]').textContent.replace(/\s+/g, " ");
+    expect(khoi).toContain(hai.vi_sao);
+    expect(khoi).toContain(`Dụng thần: ${hai.dung_than_element}`);
+    expect(khoi).toContain(`hỉ thần: ${hai.hy_than_element}`);
+    expect(khoi).toContain(`kỵ thần: ${hai.ky_than_element}`);
+    expect(khoi).toContain(hai.dung_than_reason);
+    expect(khoi).toContain(hai.trung_dung_than ? "cùng ra một hành dụng thần" : "hai hành dụng thần khác nhau");
+    expect(host.querySelector('[data-test="vuong-suy-doi-hanh"]')).toBeNull();
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+
+  it("các mục đời sống xét lại theo cách đọc thứ hai: câu chỉ khớp một cách, nghề theo hành, lời xét năm", async () => {
+    const hn = MAU.tai_van.cach_doc_thu_hai;
+    expect(hn && hn.bo.length, "lá mẫu phải có câu tài vận chỉ khớp theo cách đọc thứ nhất").toBeGreaterThan(0);
+    for (const lop of [".ln-trigger-btn", ".sn-trigger-btn", ".tv-trigger-btn"]) await bam(lop);
+    const chu = host.textContent.replace(/\s+/g, " ");
+    expect(chu).toContain(hn.narrative);
+    expect(chu).toContain("Chỉ khớp theo cách đọc thứ nhất của lá");
+    const sn = MAU.su_nghiep.nghe_cach_doc_thu_hai;
+    const khoiNghe = host.querySelector('[data-test="su-nghiep-doc-hai"]').textContent.replace(/\s+/g, " ");
+    expect(khoiNghe).toContain(`Theo cách đọc thứ hai (${sn.ten})`);
+    expect(khoiNghe).toContain(sn.trung_dung_than ? "nghề và phương không đổi" : `dụng thần là hành ${sn.by_dung_than.element}`);
+    if (!sn.trung_dung_than) expect(khoiNghe).toContain(sn.by_dung_than.narrative);
+    // Mục Công danh (chương 20) đứng trong phần Sự nghiệp, có phép đếm riêng.
+    expect(chu).toContain("Câu của chương «Công danh»");
+    expect(chu).toContain(MAU.su_nghiep.cong_danh.tom_dem.narrative);
+    // Bảng điều hầu đứng ngay dưới dụng thần, nói rõ trùng hay khác hai cách đọc; khác cả hai thì Sự nghiệp tra thêm nghề.
+    const dh = MAU.bat_tu_state.dung_than.dieu_hau;
+    expect(host.querySelector('[data-test="dieu-hau"]').textContent.replace(/\s+/g, " ")).toContain(dh.loi_o_la);
+    expect(chu).toContain(dh.loi_doi_chieu);
+    const ndh = MAU.su_nghiep.nghe_theo_dieu_hau;
+    expect(!!host.querySelector('[data-test="su-nghiep-dieu-hau"]')).toBe(!!ndh);
+    // Dòng «đếm cả hai đầu» (tr. 120) chỉ hiện khi ra số tuổi khác cách đếm trọn giờ.
+    expect(host.querySelector('[data-test="khoi-van-hai-dau"]')?.textContent || null)
+      .toBe(MAU.bat_tu_state.dai_van.khoi_van_dem_hai_dau.narrative);
+    if (ndh) expect(chu).toContain(ndh.narrative);
+    const ln = MAU.luu_nien.nam_cach_doc_thu_hai;
+    const khoiNam = host.querySelector('[data-test="luu-nien-doc-hai"]').textContent.replace(/\s+/g, " ");
+    expect(khoiNam).toContain(ln.narrative);
+    expect(chu).not.toMatch(/undefined|\[object Object\]/);
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+
+  it("bài luận: có cách đọc thứ hai của dụng thần và mục Tính cách với lời tác giả dặn", async () => {
+    await bam(".lg-trigger-btn");
+    const chu = host.textContent.replace(/\s+/g, " ");
+    const tc = MAU.luan_giai.tinh_cach;
+    expect(tc.loi_sach.length + tc.loi_sach_rong.length, "lá mẫu phải khớp ít nhất một câu tính cách").toBeGreaterThan(0);
+    expect(chu).toContain("Câu của chương «Tính cách» khớp với lá này");
+    for (const c of tc.loi_sach) {
+      expect(chu).toContain(c.cau);
+      expect(chu).toContain(`tr. ${c.trang}`);
+    }
+    expect(chu).toContain(tc.loi_dan.cau);
+    expect(chu).toContain(tc.chua_chep);
+    const mt = MAU.luan_giai.muoi_than_tru;
+    expect(mt.loi_sach.length + mt.loi_sach_rong.length, "lá mẫu phải khớp ít nhất một câu mười thần theo trụ").toBeGreaterThan(0);
+    expect(chu).toContain("Mười thần ở từng trụ của lá này");
+    for (const c of mt.loi_sach) expect(chu).toContain(c.cau);
+    expect(chu).toContain(mt.cach_xet);
+    expect(chu).toContain(mt.chua_chep);
+    expect(chu).toContain("Cách đọc thứ hai.");
+    expect(chu).not.toMatch(/undefined|\[object Object\]/);
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+
+  it("lá số có nạp âm, thai nguyên, cung mệnh kèm cách lấy và trang sách", () => {
+    const chu = host.textContent.replace(/\s+/g, " ");
+    const lc = MAU.bat_tu_state.lay_cung;
+    expect(chu).toContain("Nạp âm, thai nguyên, cung mệnh");
+    expect(chu).toContain(lc.menh_nam.ten);
+    expect(chu).toContain(`«${lc.menh_nam.loi_sach}» (tr. ${lc.menh_nam.trang})`);
+    for (const n of Object.values(lc.nap_am)) expect(chu).toContain(`${n.can} ${n.chi}: ${n.ten}`);
+    for (const k of ["thai_nguyen", "cung_menh"]) {
+      expect(chu).toContain(`${lc[k].can} ${lc[k].chi} (${lc[k].ten})`);
+      expect(chu).toContain(`«${lc[k].cach_lay}» (tr. ${lc[k].trang})`);
+      for (const c of lc[k].loi_sach) {
+        expect(chu).toContain(`«${c.cau}» (tr. ${c.trang})`);
+        expect(chu).toContain(c.vi_sao);
+      }
+    }
+    expect(chu).toContain(`«${lc.cung_menh.loi_cung.cau}» (tr. ${lc.cung_menh.loi_cung.trang})`);
+    expect(chu).toContain(lc.quy_uoc);
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+
+  it("trang không in mã máy ra cho khách; nhãn bốn trụ và dòng khởi vận có nguồn sách", () => {
+    const chu = host.textContent.replace(/\s+/g, " ");
+    // Chữ kiểu tiet_khi_3day_rule là tên biến của máy, từng hiện ngay cạnh tuổi khởi vận.
+    expect(chu.match(/[a-z0-9]+(?:_[a-z0-9]+)+/g) || []).toEqual([]);
+    const st = MAU.bat_tu_state;
+    expect(chu).toContain(`«${st.nguon_bon_tru.cau}»`);
+    expect(chu).toContain(`(tr. ${st.nguon_bon_tru.trang})`);
+    expect(chu).toContain(`«${st.nguon_bon_tru.cau_phep_co}» (tr. ${st.nguon_bon_tru.trang_phep_co})`);
+    for (const p of Object.values(st.tu_tru.pillars)) expect(p.domain_vi).not.toMatch(/\d/);
+    const kv = st.dai_van.khoi_van_chinh_xac;
+    expect(chu).toContain(`tính kỹ: ${kv.tuoi} tuổi ${kv.thang} tháng ${kv.ngay} ngày`);
+    expect(chu).toContain(`cách tiết ${st.dai_van.reference_tiet_khi_name}`);
+  });
+
+  it("dụng thần có lực hay không: kê đủ các điều trên lá, kèm lời sách", () => {
+    const suc = MAU.bat_tu_state.dung_than.suc;
+    const khoi = host.querySelector('[data-test="suc-dung-than"]').textContent.replace(/\s+/g, " ");
+    expect(suc.ke.length).toBeGreaterThan(2);
+    for (const k of suc.ke) expect(khoi).toContain(k);
+    for (const c of suc.loi_sach) expect(khoi).toContain(`«${c.cau}» (tr. ${c.trang})`);
+  });
+
+  it("chỗ sách khác nói khác đứng cạnh kết quả của sách làm chuẩn, có câu và trang của cả hai", () => {
+    const chu = host.textContent.replace(/\s+/g, " ");
+    const ds = MAU.bat_tu_state.di_biet_sach;
+    // Lá mẫu: nữ, năm Canh Ngọ, ngày Kỷ, có Mão và Thìn → dính cả năm chỗ.
+    expect(ds.map((d) => d.ma)).toEqual(["thien_at_can_canh", "truong_sinh_can_am", "hinh_hai", "sao_cha", "sao_chong_la_nu"]);
+    for (const d of MAU.bat_tu_state.dong_dang_sach) {
+      expect(chu).toContain(d.y);
+      for (const c of [...d.cac_cau, ...d.noi_khac]) expect(chu).toContain(`${c.sach}: «${c.cau}» (tr. ${c.trang})`);
+    }
+    for (const d of ds) {
+      expect(chu).toContain(d.tieu_de);
+      if (d.loi_tac_gia) expect(chu).toContain(`«${d.loi_tac_gia.cau}» (tr. ${d.loi_tac_gia.trang})`);
+      for (const k of ["sach_chuan", "sach_khac"]) {
+        expect(chu).toContain(`${d[k].sach}: «${d[k].cau}» (tr. ${d[k].trang})`);
+        expect(chu).toContain(d[k].ket_qua);
+      }
+      if (d.ghi_chu) expect(chu).toContain(d.ghi_chu);
+    }
+  });
+
+  it("mục Lục thân: sao của từng người thân và câu sách bốn chương, kèm trang", async () => {
+    await bam(".lt-trigger-btn");
+    const chu = chuSau("Lục thân:");
+    // Cách xếp bốn cung của phần Nhập môn (cha mẹ ở trụ năm) đứng cạnh cách của phần chính.
+    expect(host.querySelector('[data-test="bon-cung-nhap-mon"]').textContent.replace(/\s+/g, " ").trim())
+      .toBe(MAU.luc_than.loi_bon_cung_nhap_mon.narrative);
+    const lt = MAU.luc_than;
+    if (process.env.IN_TRANG) console.log(chu);
+    for (const xau of ["undefined", "NaN", "[object Object]", "null", "{{"]) expect(chu, xau).not.toContain(xau);
+    expect(chu).toContain(lt.paradigm_guard);
+    expect(chu).toContain(`«${lt.loi_bon_cung.cau}» (tr. ${lt.loi_bon_cung.trang})`);
+    for (const r of lt.relations) expect(chu).toContain(`«${r.loi_sach}», tr. ${r.trang}`);
+    let soCau = 0;
+    for (const muc of [lt.cha_me, lt.to_nghiep, lt.anh_em, lt.con_cai]) {
+      expect(chu).toContain(muc.tom_dem.narrative);
+      for (const c of [...muc.loi_sach, ...muc.loi_sach_rong]) {
+        soCau += 1;
+        expect(chu, c.ma).toContain(`«${c.cau}»`);
+        expect(chu).toContain(c.vi_sao);
+      }
+    }
+    expect(soCau, "lá mẫu phải khớp ít nhất một câu lục thân").toBeGreaterThan(0);
+    expect(chu).toContain(`«${lt.loi_mo_to_nghiep.cau}» (tr. ${lt.loi_mo_to_nghiep.trang})`);
+    expect(chu).toContain(lt.chua_doi_chieu);
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+
+  it("khối Hà Lạc: phép lập theo sách, câu sách kèm trang, không chữ nội bộ", async () => {
+    await bam(".hl-trigger-btn");
+    const chu = host.textContent.replace(/\s+/g, " ");
+    const hl = MAU.ha_lac_state;
+    if (process.env.IN_TRANG) console.log(chu.slice(chu.indexOf("⭐ Hà Lạc"), chu.indexOf("⭐ Hà Lạc") + 3600) + "\n…\n" + chu.slice(chu.indexOf("🪷 Hà Lạc: hai quẻ"), chu.indexOf("🪷 Hà Lạc: hai quẻ") + 2200));
+    // Số liệu của máy lên đúng trang
+    expect(chu).toContain(`Trị số Dương (cộng các số lẻ) ${hl.number_pools.tien_raw}, rút thành mã số ${hl.number_pools.tien_reduced}`);
+    expect(chu).toContain(hl.nguyen);
+    expect(chu).toContain(hl.tien_thien_quai.name_vi);
+    expect(chu).toContain(hl.hau_thien_quai.name_vi);
+    expect(chu).toContain(`Mười hai đại vận, cộng ${hl.lifespan_span.total_years} năm`);
+    for (const c of hl.decade_trajectory) expect(chu).toContain(`${c.age_start}-${c.age_end}`);
+    // Câu sách chỉ đi với tín hiệu lá có, kèm trang và tỉ lệ
+    const hc = hl.hoa_cong_nguyen_khi;
+    for (const k of ["hoa_cong", "thien_nguyen_khi", "dia_nguyen_khi"]) {
+      expect(chu).toContain(hc[k].narrative);
+      if (hc[k].loi_sach) expect(chu).toContain(`«${hc[k].loi_sach}» (tr. ${hc[k].trang})`);
+    }
+    expect(chu).toContain("Quẻ Hỗ là quẻ nằm sẵn trong lòng quẻ Tiên Thiên và Hậu Thiên");
+    expect(chu).toContain(MAU.ha_lac_luan.bo_huong_stage.replace(/\*\*/g, ""));
+    const vn = MAU.ha_lac_luan.trajectory_luan.van_nam;
+    expect(vn.cac_nam.length === 6 || vn.cac_nam.length === 9).toBe(true);
+    expect(chu).toContain(`«${vn.loi_van_nam.cau}» (tr. ${vn.loi_van_nam.trang})`);
+    for (const n of vn.cac_nam) expect(chu).toContain(`${n.tuoi}${n.nam}${n.que}hào ${n.hao_chu}`);
+    for (const t of vn.van_thang) expect(chu).toContain(`tháng ${t.thang[0]} và ${t.thang[1]}: ${t.que}`);
+    expect(chu).toContain(vn.ghi_chu);
+    expect(host.querySelectorAll(".vn-nam-nay").length).toBe(1);
+    // Ba mục đã gỡ và chữ nội bộ không còn
+    for (const cu of ["Mệnh Hợp Cách", "tiêu chuẩn", "THỜI Quẻ", "Luận giải sâu", "Iron Rule", "paradigm", "em học", "vòng 1-9",
+                      "Học Năng 1974", "Kabala", "moat", "yang", "yin", "undefined", "NaN", "[object Object]", "{{", "rationale:",
+                      "bat_tu_ha_lac_v1", "Ghi chú thuật toán", "dự phòng"]) {
+      expect(chu, cu).not.toContain(cu);
+    }
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+});

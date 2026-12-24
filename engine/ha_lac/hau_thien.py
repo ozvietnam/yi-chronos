@@ -1,25 +1,18 @@
-"""Derive Hậu thiên quái (後天卦) from Tiên thiên + nguyên đường.
+"""Quẻ Hậu thiên, theo Xuân Cang, «Tám chữ Hà Lạc», tr. 36.
 
-Rules (Chen Tuan / Học Năng canon):
-1. Flip the nguyên đường line's polarity (yang↔yin) in Tiên thiên.
-2. Swap upper and lower trigrams.
-3. Recompute nguyên đường for the new hexagram (same birth-hour rule).
+«a - Đảo quẻ Nội Tiên Thiên thành quẻ Ngoại Hậu Thiên, quẻ Ngoại Tiên Thiên thành quẻ Nội Hậu Thiên.
+b - Hào Nguyên Đường đi theo sang quẻ Hậu Thiên, Âm biến thành Dương, hoặc Dương thành Âm.»
 
-Special case (low-confidence):
-- Chí-tôn-quái (Khảm-vi-Thủy #29, Thủy-Lôi Truân #3, Thủy-Sơn Kiển #39) at
-  nguyên đường line 5 or 6 — sources give variant tables; v1 flags but proceeds
-  with standard transformation. Manual scholar review recommended.
+Nên hào nguyên đường của quẻ Hậu thiên là chính hào ấy sau khi đổi chỗ: hào 1, 2, 3 thành hào 4, 5, 6 và ngược lại.
+Sách không nêu ngoại lệ nào cho các quẻ Khảm, Truân, Kiển. Mười một cấu trúc làm sẵn trong sách (tr. 40, 451–583)
+đều ra đúng theo hai câu trên.
 """
 
 from __future__ import annotations
 
 from core.hexagram import get_hexagram_by_binary
 
-from .nguyen_duong import nguyen_duong_line
 from .quai_assembly import TRIGRAM_BINARY, HexagramRef
-
-
-CHI_TON_KING_WEN: frozenset[int] = frozenset({29, 3, 39})
 
 
 # Inverse map: 3-bit binary → trigram name
@@ -49,16 +42,6 @@ def derive_hau_thien(
     # Step 1: flip nguyên đường line.
     flipped = _flip_line(tien_bin, nguyen_duong_tien)
 
-    # Special-case flag: chí-tôn-quái + line 5/6 nguyên đường.
-    if tien_thien.king_wen_index in CHI_TON_KING_WEN and nguyen_duong_tien in (5, 6):
-        notes.append(
-            f"Cảnh báo: Tiên thiên là chí-tôn-quái (Khảm/Truân/Kiển) "
-            f"với nguyên đường hào {nguyen_duong_tien} — truyền thống cổ có bảng "
-            "biến đổi đặc biệt, sách Học Năng và sách Trung Quốc khác biệt. "
-            "Phiên bản này dùng quy tắc cơ bản (lật + đổi thượng/hạ) — "
-            "khuyến nghị tham vấn bậc thầy nếu kết quả không khớp với sách."
-        )
-
     # Step 2: swap upper and lower trigrams.
     new_upper = flipped[3:6]   # old lower becomes new upper
     new_lower = flipped[0:3]   # old upper becomes new lower
@@ -80,8 +63,11 @@ def derive_hau_thien(
         notes=notes,
     )
 
-    # Step 3: nguyên đường for Hậu thiên.
-    nguyen_duong_hau, hau_notes = nguyen_duong_line(new_binary, hour_branch)
-    notes.extend(hau_notes)
+    # Hào nguyên đường đi theo quẻ đơn của nó sang chỗ mới (tr. 36, câu b).
+    nguyen_duong_hau = nguyen_duong_tien + 3 if nguyen_duong_tien <= 3 else nguyen_duong_tien - 3
+    notes.append(
+        f"rationale: Hào nguyên đường Tiên thiên (hào {nguyen_duong_tien}) đổi âm dương rồi đi theo quẻ đơn của nó sang "
+        f"quẻ Hậu thiên, thành hào {nguyen_duong_hau} (Xuân Cang, «Tám chữ Hà Lạc», tr. 36)."
+    )
 
     return hau_thien, nguyen_duong_hau, notes

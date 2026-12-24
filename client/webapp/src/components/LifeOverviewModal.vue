@@ -3,9 +3,11 @@
 import { computed, ref, watch } from "vue";
 import { activePerson, persons } from "../stores/userDataStore.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
+import GioDongHo from "./GioDongHo.vue";
 import ONgaySinh from "./ONgaySinh.vue";
 import PersonPicker from "./PersonPicker.vue";
 import HexagramSvg from "./wiki/diagrams/HexagramSvg.vue";
+import { kemMui, muiDangNhap } from "../lib/dongHo.js";
 
 const emit = defineEmits(["close"]);
 
@@ -42,7 +44,7 @@ async function generate() {
     const r = await fetch("/api/yi-wiki/life-overview", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify(kemMui(body, muiDangNhap)),
     });
     const d = await r.json();
     if (d.status !== "ok") {
@@ -93,6 +95,7 @@ function printReport() {
         <div class="form-row">
           <ONgaySinh v-model="form.sinh" @loi="(l) => (loiSinh = l)" />
         </div>
+        <GioDongHo :sinh="form.sinh" chi-nho />
         <div v-if="persons.length > 1" class="form-row">
           <label>Hoặc chọn một người đã lưu:
             <PersonPicker :model-value="form.sinh" @picked="dienTuHoSo" />

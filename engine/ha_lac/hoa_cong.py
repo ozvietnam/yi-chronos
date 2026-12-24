@@ -35,28 +35,48 @@ HOA_CONG_BY_SEASON: dict[str, dict] = {
     "dong": {
         "trigram": "Khảm",
         "tuong": "Thủy",
-        "tiet_khi": "Đông Chí → Xuân Phân",
-        "narrative": "Đông Chí → Xuân Phân: Trời ban Khảm (Thủy) — khí ẩn tàng nuôi dưỡng tiềm năng.",
+        "tiet_khi": "sinh sau Đông chí, trước Xuân phân",
+        "narrative": "Sinh sau Đông chí, trước Xuân phân: quẻ có Hóa công là Khảm (bảng 14, tr. 37).",
     },
     "xuan": {
         "trigram": "Chấn",
         "tuong": "Lôi (Sấm Mộc)",
-        "tiet_khi": "Xuân Phân → Hạ Chí",
-        "narrative": "Xuân Phân → Hạ Chí: Trời ban Chấn (Lôi) — khí phát sinh, năng lượng bùng phát.",
+        "tiet_khi": "sinh sau Xuân phân, trước Hạ chí",
+        "narrative": "Sinh sau Xuân phân, trước Hạ chí: quẻ có Hóa công là Chấn (bảng 14, tr. 37).",
     },
     "ha": {
         "trigram": "Ly",
         "tuong": "Hỏa",
-        "tiet_khi": "Hạ Chí → Thu Phân",
-        "narrative": "Hạ Chí → Thu Phân: Trời ban Ly (Hỏa) — khí sáng tỏ, vinh hiển bộc lộ.",
+        "tiet_khi": "sinh sau Hạ chí, trước Thu phân",
+        "narrative": "Sinh sau Hạ chí, trước Thu phân: quẻ có Hóa công là Ly (bảng 14, tr. 37).",
     },
     "thu": {
         "trigram": "Đoài",
         "tuong": "Trạch (Kim)",
-        "tiet_khi": "Thu Phân → Đông Chí",
-        "narrative": "Thu Phân → Đông Chí: Trời ban Đoài (Trạch) — khí thâu hoạch, kết quả thành đạt.",
+        "tiet_khi": "sinh sau Thu phân, trước Đông chí",
+        "narrative": "Sinh sau Thu phân, trước Đông chí: quẻ có Hóa công là Đoài (bảng 14, tr. 37).",
     },
 }
+
+
+# Câu nguyên văn của sách (Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người»), chỉ hiện khi lá có tín hiệu ấy.
+LOI_SACH = {
+    "hoa_cong": ("Người nào có Hóa công là có tín hiệu cho thấy có tiềm năng về trí, đức, về sức mạnh nhiều mặt, do đó cũng là "
+                 "tín hiệu về Danh giá bao gồm những ân thưởng, vinh dự, đỗ đạt, thăng tiến trong cuộc đời.", 37),
+    "thien_nguyen_khi": ("Thiên Nguyên khí là nguyên khí của Trời, chủ về sang trọng.", 38),
+    "dia_nguyen_khi": ("Địa Nguyên khí là nguyên khí của Đất, chủ về giàu có.", 38),
+    "ca_hai": ("Có cả Thiên Nguyên khí, Địa Nguyên khí là có Giàu Sang, Phú Quý.", 38),
+}
+# Đo trên 3.000 ngày giờ sinh ngẫu nhiên 1930–2025 (24/12/2026): bao nhiêu phần trăm lá cũng có tín hiệu ấy.
+TY_LE_PHAN_TRAM = {"hoa_cong": 63, "thien_nguyen_khi": 59, "dia_nguyen_khi": 63, "ca_hai": 40, "khong_co_gi": 8}
+
+
+def _loi(khoa: str, co: bool) -> dict:
+    """Câu sách kèm trang và tỉ lệ; lá không có tín hiệu thì không kèm câu nào."""
+    if not co:
+        return {}
+    cau, trang = LOI_SACH[khoa]
+    return {"loi_sach": cau, "trang": trang, "ty_le": TY_LE_PHAN_TRAM[khoa]}
 
 
 # Can → quẻ TNK (Thiên Nguyên Khí)
@@ -86,7 +106,7 @@ CHI_TO_TRIGRAM: dict[str, str] = {
     "Tỵ":   "Tốn",    # Hỏa
     "Ngọ":  "Ly",     # Hỏa
     "Mùi":  "Khôn",   # Thổ-Hỏa
-    "Thân": "Đoài",   # Kim
+    "Thân": "Khôn",   # bảng 14 b, tr. 38: Mùi, Thân cùng quẻ Khôn
     "Dậu":  "Đoài",   # Kim
     "Tuất": "Càn",    # Kim-Thổ
     "Hợi":  "Càn",    # Thủy
@@ -94,26 +114,33 @@ CHI_TO_TRIGRAM: dict[str, str] = {
 
 
 def determine_season_from_month(month: int) -> str:
-    """Convert dương lịch month → season key.
-
-    Approximation (chính xác hơn cần Tiết khí tra cứu):
-    - Đông Chí ~ 22/12, Xuân Phân ~ 21/3, Hạ Chí ~ 21/6, Thu Phân ~ 23/9
-    """
+    """Mùa theo THÁNG dương lịch: chỉ là ước lượng, lệch ở chừng 80 ngày mỗi năm. Dùng `mua_theo_tiet_khi` khi có ngày giờ sinh."""
     if month in (12, 1, 2):
-        return "dong"  # Đông Chí → Xuân Phân
+        return "dong"
     if month in (3, 4, 5):
-        return "xuan"  # Xuân Phân → Hạ Chí
+        return "xuan"
     if month in (6, 7, 8):
-        return "ha"    # Hạ Chí → Thu Phân
-    return "thu"       # Thu Phân → Đông Chí (9, 10, 11)
+        return "ha"
+    return "thu"
+
+
+def mua_theo_tiet_khi(so_tiet_khi: int) -> str:
+    """Mùa của bảng Hóa công (tr. 37, bảng 14) theo tiết khí đang chạy lúc sinh.
+
+    `so_tiet_khi`: 0 = Đông chí … 6 = Xuân phân … 12 = Hạ chí … 18 = Thu phân (thứ tự của `core.tiet_khi.TEN_TIET_KHI`).
+    «Sinh sau Đông Chí, trước Xuân Phân: Khảm. Sau Xuân Phân, trước Hạ Chí: Chấn. Sau Hạ Chí, trước Thu Phân: Li.
+    Sau Thu Phân, trước Đông Chí: Đoài.»
+    """
+    return ("dong", "xuan", "ha", "thu")[(so_tiet_khi % 24) // 6]
 
 
 def analyze_hoa_cong_nguyen_khi(
     *,
-    birth_month: int,
+    birth_month: int | None = None,
     year_stem: str,
     year_branch: str,
     structural_trigrams: list[str],
+    season: str | None = None,
 ) -> dict:
     """Phân tích Hóa Công + TNK + ĐNK.
 
@@ -127,7 +154,10 @@ def analyze_hoa_cong_nguyen_khi(
 
     Returns: dict result.
     """
-    season = determine_season_from_month(birth_month)
+    if season is None:
+        if birth_month is None:
+            raise ValueError("cần `season` (theo tiết khí) hoặc `birth_month`")
+        season = determine_season_from_month(birth_month)
     hoa_cong_meta = HOA_CONG_BY_SEASON[season]
     hoa_cong_trigram = hoa_cong_meta["trigram"]
     has_hoa_cong = hoa_cong_trigram in structural_trigrams
@@ -140,15 +170,9 @@ def analyze_hoa_cong_nguyen_khi(
     dnk_trigram = CHI_TO_TRIGRAM.get(year_branch)
     has_dnk = bool(dnk_trigram and dnk_trigram in structural_trigrams)
 
-    # Composite verdict
     has_both = has_tnk and has_dnk
-    has_any = has_hoa_cong or has_tnk or has_dnk
-
-    verdict = (
-        "Phú Quý song toàn" if has_both
-        else "Có ưu tiên (1 trong 3)" if has_any
-        else "Cấu trúc bình thường"
-    )
+    co = [ten for ten, x in (("Hóa công", has_hoa_cong), ("Thiên nguyên khí", has_tnk), ("Địa nguyên khí", has_dnk)) if x]
+    verdict = ("Có " + ", ".join(co)) if co else "Không có Hóa công, Thiên nguyên khí, Địa nguyên khí"
 
     return {
         "hoa_cong": {
@@ -157,33 +181,39 @@ def analyze_hoa_cong_nguyen_khi(
             "tuong": hoa_cong_meta["tuong"],
             "tiet_khi": hoa_cong_meta["tiet_khi"],
             "present": has_hoa_cong,
-            "narrative": hoa_cong_meta["narrative"],
+            "narrative": hoa_cong_meta["narrative"] + (
+                f" Cấu trúc có quẻ {hoa_cong_trigram}: có Hóa công." if has_hoa_cong
+                else f" Cấu trúc không có quẻ {hoa_cong_trigram}: không có Hóa công."),
+            **_loi("hoa_cong", has_hoa_cong),
         },
         "thien_nguyen_khi": {
             "year_stem": year_stem,
             "trigram": tnk_trigram,
             "present": has_tnk,
             "narrative": (
-                f"Can năm {year_stem} → quẻ {tnk_trigram}. "
-                + ("**Có TNK** trong cấu trúc — chủ về SANG TRỌNG (hiển đạt, danh giá, vinh dự)."
-                   if has_tnk else "Không thấy trong cấu trúc.")
+                f"Can năm {year_stem} ứng quẻ {tnk_trigram} (bảng 14 b, tr. 38). "
+                + (f"Cấu trúc có quẻ {tnk_trigram}: có Thiên nguyên khí." if has_tnk
+                   else f"Cấu trúc không có quẻ {tnk_trigram}: không có Thiên nguyên khí.")
             ),
+            **_loi("thien_nguyen_khi", has_tnk),
         },
         "dia_nguyen_khi": {
             "year_branch": year_branch,
             "trigram": dnk_trigram,
             "present": has_dnk,
             "narrative": (
-                f"Chi năm {year_branch} → quẻ {dnk_trigram}. "
-                + ("**Có ĐNK** trong cấu trúc — chủ về GIÀU CÓ (tài lộc, ổn định)."
-                   if has_dnk else "Không thấy trong cấu trúc.")
+                f"Chi năm {year_branch} ứng quẻ {dnk_trigram} (bảng 14 b, tr. 38). "
+                + (f"Cấu trúc có quẻ {dnk_trigram}: có Địa nguyên khí." if has_dnk
+                   else f"Cấu trúc không có quẻ {dnk_trigram}: không có Địa nguyên khí.")
             ),
+            **_loi("dia_nguyen_khi", has_dnk),
         },
         "verdict": verdict,
         "has_phu_quy_song_toan": has_both,
+        "ca_hai": _loi("ca_hai", has_both),
         "paradigm_guard": (
-            "⚠️ Hóa Công + Nguyên Khí = TÍN HIỆU ƯU TIÊN của Trời Đất, không phải định mệnh. "
-            "Vẫn cần hành động tự thân để khai mở. Iron Rule #4+6."
+            "Đây là lời sách về tín hiệu của cấu trúc, không phải lời đoán giàu nghèo. Tỉ lệ ghi bên cạnh cho thấy "
+            "rất nhiều lá cùng có tín hiệu ấy; chỉ chừng 8% số lá không có tín hiệu nào."
         ),
-        "source": "Xuân Cang — Bát Tự Hà Lạc và Quỹ Đạo Đời Người, p.37-38",
+        "source": "Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người», tr. 37–38",
     }

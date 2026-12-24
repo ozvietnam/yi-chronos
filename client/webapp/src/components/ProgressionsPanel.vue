@@ -3,6 +3,7 @@ import { computed, ref } from "vue";
 import { getProgressedChart, getProgressedMoonTimeline } from "../lib/api";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
+import { lucSinhThat } from "../lib/dongHo.js";
 
 const SIGN_VI = {
   aries: "Bạch Dương", taurus: "Kim Ngưu", gemini: "Song Tử",
@@ -80,7 +81,7 @@ async function loadAll() {
   loading.value = true;
   errorMsg.value = "";
   try {
-    const local = new Date(inputBirth.value);
+    const local = await lucSinhThat(inputBirth.value);
     if (Number.isNaN(local.getTime())) throw new Error("Định dạng thời điểm không hợp lệ");
     const birthAt = local.toISOString();
     const lat = inputLat.value !== "" ? Number(inputLat.value) : null;
@@ -98,7 +99,7 @@ async function refreshChartAtAge() {
   if (!inputBirth.value) return;
   loading.value = true;
   try {
-    const local = new Date(inputBirth.value);
+    const local = await lucSinhThat(inputBirth.value);
     const birthAt = local.toISOString();
     const lat = inputLat.value !== "" ? Number(inputLat.value) : null;
     const lon = inputLon.value !== "" ? Number(inputLon.value) : null;

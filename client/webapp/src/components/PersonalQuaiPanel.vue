@@ -47,8 +47,7 @@ async function load() {
       ? inputBirth.value + ":00"
       : inputBirth.value;
     natal.value = await getPersonalQuai({
-      birthDatetimeLocal: birthIso,
-      timezone: "Asia/Ho_Chi_Minh"
+      birthDatetimeLocal: birthIso
     });
 
     const members = serializableMembers();
@@ -56,7 +55,6 @@ async function load() {
       const result = await postVanTrongVanWithFamily({
         birthDatetimeLocal: birthIso,
         members,
-        timezone: "Asia/Ho_Chi_Minh",
         spanDays: Number(inputSpan.value),
       });
       // Strip the "status" envelope from POST response.
@@ -65,7 +63,6 @@ async function load() {
     } else {
       outlook.value = await getVanTrongVan({
         birthDatetimeLocal: birthIso,
-        timezone: "Asia/Ho_Chi_Minh",
         spanDays: Number(inputSpan.value)
       });
     }

@@ -164,6 +164,8 @@ def generate_life_overview(
     name: str = "Bạn",
     spouse_birth_iso: Optional[str] = None,
     spouse_name: str = "Người kia",
+    timezone: Optional[str] = None,
+    spouse_timezone: Optional[str] = None,
 ) -> dict:
     """Tạo báo cáo.
 
@@ -178,7 +180,8 @@ def generate_life_overview(
     from engine.yi_wiki.marriage_compat import NAP_AM
 
     gender = _gioi(gender)
-    bt = cast_bat_tu(birth_datetime_local=birth_iso, timezone="Asia/Ho_Chi_Minh", gender=gender)
+    timezone = timezone or "Asia/Ho_Chi_Minh"
+    bt = cast_bat_tu(birth_datetime_local=birth_iso, timezone=timezone, gender=gender)
     tuoi = _nam_nay() - int(birth_iso[:4])
 
     # ─── 1: Bốn trụ ────────────────────────────────────────
@@ -203,13 +206,14 @@ def generate_life_overview(
     # ─── 3, 4, 5: Dụng thần, Đại Vận, Hà Lạc ───────────────
     dung_than = _dung_than(bt)
     dai_van = _dai_van(bt, tuoi)
-    ha_lac = _ha_lac(cast_ha_lac(birth_datetime_local=birth_iso, timezone="Asia/Ho_Chi_Minh", gender=gender), tuoi)
+    hl_goc = cast_ha_lac(birth_datetime_local=birth_iso, timezone=timezone, gender=gender)
+    ha_lac = _ha_lac(hl_goc, _nam_nay() - hl_goc["nam_sinh"] + 1)      # Hà Lạc đếm năm sinh là tuổi 1 («Tám chữ Hà Lạc», tr. 40)
 
     # ─── 7: Hai người (nếu có) ─────────────────────────────
     marriage = None
     if spouse_birth_iso:
         from engine.yi_wiki.marriage_compat import analyze_compatibility
-        mr = analyze_compatibility(birth_iso, spouse_birth_iso, name, spouse_name)
+        mr = analyze_compatibility(birth_iso, spouse_birth_iso, name, spouse_name, timezone, spouse_timezone)
         marriage = {
             "person_b": {
                 "name": mr.person_b.name,

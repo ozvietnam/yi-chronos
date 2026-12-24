@@ -64,7 +64,7 @@ PHUONG_PHAP_7_BUOC: list[dict] = [
         "title": "Quan Mệnh × Quẻ — cross-table Mạng × Bát Quái",
         "desc": (
             "Lấy nạp âm (Mộc/Kim/Thủy/Hỏa/Thổ) cross với 8 trigram quẻ chính. "
-            "Đã có sẵn trong engine `menh_hop_cach.py` MANG_VS_TRIGRAM (5×8 table)."
+            ""
         ),
         "vi_du": (
             "**Đoàn Thị Lam Luyến mệnh Mộc tùng bách + quẻ Càn (Lôi Thiên Đại Tráng)**: "

@@ -11,16 +11,9 @@ const { ketQua: thienQuanArchetype } = useTheoLaSo(() => props.laSo, taiThienQua
 async function taiThienQuan() {
   const birth = props.ngaySinh;
   if (!birth) return null;
-  // Parse hour from birth — heuristic khắc by minute
-  const time = birth.split("T")[1] || "";
-  const [hh, mm] = time.split(":").map(Number);
+  const [hh, mm] = (birth.split("T")[1] || "").split(":").map(Number);
   if (isNaN(hh)) return null;
-  // Map hour → chi (rough): 23-1=Tý, 1-3=Sửu, ...
-  const hourBranches = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
-  let hourIdx;
-  if (hh === 23 || hh === 0) hourIdx = 0;
-  else hourIdx = Math.floor((hh + 1) / 2) % 12;
-  const hour = hourBranches[hourIdx];
+  const hour = props.laSo.hour_branch;      // theo lá số đã lập, không đổi lại từ giờ trên giấy (ADR-0040)
   // Khắc by minute: 0-19 thượng, 20-39 trung, 40-59 hạ
   const khac = mm < 20 ? "thượng" : mm < 40 ? "trung" : "hạ";
   const d = await fetch(`/api/tu-vi/q4/thien-quan-archetype/${encodeURIComponent(hour)}/${encodeURIComponent(khac)}`).then((r) => r.json());

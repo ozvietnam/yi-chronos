@@ -241,7 +241,7 @@ def test_hai_nua_gio_ty_la_mot_la_so():
         truoc = tim_gio._ung_vien(tim_gio.datetime(d.year, d.month, d.day, 23, 30), "nữ")
         s = d + timedelta(days=1)
         sau = tim_gio._ung_vien(tim_gio.datetime(s.year, s.month, s.day, 0, 30), "nữ")
-        bo = ("ma", "khoang", "ten")
+        bo = ("ma", "giay", "khoang", "ten")
         assert {k: v for k, v in truoc.items() if k not in bo} == {k: v for k, v in sau.items() if k not in bo}, ngay
     ket = tim(ngay="1988-06-05", gioi="nam", biet={"kieu": "gan", "gio": "00:20"})
     assert ket["ung_vien"][0]["khoang"].startswith("23 giờ đêm hôm trước") and ket["ung_vien"][0]["ma"] == "1988-06-05T00:30"

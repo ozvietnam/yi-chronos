@@ -78,6 +78,9 @@ Trang 45 của bản Mai Hoa này in "trừ đi 8" cho hào động; phép đún
 - Mở trang thật ở 1280 × 900 và 375 × 812, đọc từng phần, có và không có ngày sinh.
 
 ## Việc lộ ra, chưa làm trong đợt này
+
+> 24/12: việc 1 và việc 7 đã làm trong PR #121 (ADR-0037): trụ năm, trụ tháng và tuổi khởi vận theo đúng giờ giao tiết (`core/tiet_khi.py`).
+
 1. `engine/bat_tu/starting_age.py` còn dùng phép ước chia đều để tính tuổi khởi đại vận. Phép ấy có lúc lệch hơn 4°, tức hơn bốn ngày
    đường đi của Mặt trời. Chưa đo ảnh hưởng lên tuổi khởi vận; cần đổi sang thời khắc chuyển tiết thật rồi đo trên nhiều lá.
 2. Phép năm-tháng-ngày-giờ của Mai Hoa lấy chi năm từ trụ năm (đổi ở Lập xuân). Quãng giữa Tết và Lập xuân nó có thể lệch một chi so
