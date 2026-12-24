@@ -1,7 +1,7 @@
 # ADR-0041: Câu của sách nào thì "sáng", "tối" xét theo bảng của sách ấy
 
 - **Ngày:** 2026-12-24
-- **Trạng thái:** có hiệu lực khi nhánh `feat/tu-vi-vi-sao-nam-sinh-q1` được gộp
+- **Trạng thái:** có hiệu lực (PR #131, lên máy chủ 24/12/2026)
 - **Người quyết:** cách làm do Claude chọn, theo ADR-0010 ("mỗi phái một bảng"). Bảng hiện trên lá số vẫn là «Tân Biên» như CEO chọn 23/12
 
 ## Bối cảnh

@@ -13,7 +13,7 @@
 - **Việc để lại:** ứng dụng chat gửi nơi sinh theo hợp đồng mục 6 (CEO xác nhận 23/12 là chưa gọi cổng tìm giờ).
 
 ## Phiên 2026-12-24 (trưa): sáng, tối xét theo bảng của từng sách — ADR-0041
-- **Nhánh `feat/tu-vi-vi-sao-nam-sinh-q1`**, chưa gộp: thêm bảng sáng tối Trung Châu; câu của sách nào xét theo bảng sách ấy (930 trên 1.000 lá đổi
+- **PR #131**, đã gộp và lên máy chủ 24/12 (`09984284`): thêm bảng sáng tối Trung Châu; câu của sách nào xét theo bảng sách ấy (930 trên 1.000 lá đổi
   ít nhất một câu); 22 câu "người sinh năm X" của Toàn Thư quyển 1 có lời "vì sao". Bảng hiện trên lá vẫn là Tân Biên.
 - **Lên máy chủ:** chép `data/tu_vi/`; kho không đổi.
 
