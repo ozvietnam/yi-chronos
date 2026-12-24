@@ -55,7 +55,7 @@ Giải pháp có sẵn đã xem: `ruijayfeng/ziwei`, `ziweiknows/ziwei-chart`, `
    máy đọc được 21 trên 36 mục, chưa soát đủ); xét hình dáng theo sao ở Mệnh (cần đọc trọn lá).
 6. **Bảng đổi giờ 1943–1975** ở `core/doi_gio.py`, mốc chính theo sổ múi giờ. Ba quãng sách nói khác (nửa cuối tháng 3/1945; 9/1945 đến
    3/1947; 5–6/1975) và các quãng tuỳ miền thì giữ cả hai khả năng: máy tìm giờ xét thêm giờ ứng viên chứ không tự chọn một bên.
-7. **Chưa tự lùi giờ cho mọi lá số.** Giờ nhập ở trang đầu vẫn được hiểu là giờ để lập lá như trước. Chỉ lùi ở hai nơi: trong máy tìm
+7. **Chưa tự lùi giờ cho mọi lá số** (điều này đã thay bằng ADR-0040, 24/12/2026)**.** Giờ nhập ở trang đầu vẫn được hiểu là giờ để lập lá như trước. Chỉ lùi ở hai nơi: trong máy tìm
    giờ, và ở đường chỉnh giờ mặt trời thật khi bên gọi gửi tỉnh sinh (lỗi lệch một tiếng nói ở trên). Tử Vi và Bát Tự lùi như nhau.
 8. **Chọn giờ xong thì điền vào ô ngày sinh ở trang đầu**, người dùng tự bấm "Xem lá số". Máy không tự ghi vào hồ sơ.
 
@@ -74,7 +74,7 @@ Màn hình nói trước điều này khi người dùng chọn "Không biết g
 Ngoài đời người ta không trả lời đúng như sách tả, và chính sách cũng ghi phép này chỉ tương đối. Chưa có số đo trên người thật.
 
 ## Việc để lại, chờ CEO quyết
-- **Có tự lùi giờ đồng hồ cho mọi lá số của người sinh 1943–1975 không?** Nếu có thì ô ngày sinh phải hỏi thêm miền, và hồ sơ cũ của
+- **ĐÃ QUYẾT 24/12/2026: làm, xem ADR-0040.** Câu hỏi cũ: có tự lùi giờ đồng hồ cho mọi lá số của người sinh 1943–1975 không? Nếu có thì ô ngày sinh phải hỏi thêm miền, và hồ sơ cũ của
   những người ấy sẽ đổi giờ. Em đề xuất làm, nhưng báo trước cho người dùng có hồ sơ.
 - Đọc tay bảng 36 mục của bản Đạo Tạng trên ảnh trang sách rồi mới dùng.
 - Mở hai lá số cạnh nhau để so, thay vì chọn từng giờ rồi xem.

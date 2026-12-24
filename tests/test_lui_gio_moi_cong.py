@@ -85,7 +85,7 @@ def _gon(d) -> str:
     s = re.sub(r"1970-0(?:6-1[456]|2-0[56])[T ]\d\d:\d\d(:\d\d)?([+-]\d\d:\d\d|Z)?", "GIO", s)
     s = re.sub(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?[+-]\d\d:\d\d", lambda m: datetime.fromisoformat(m[0]).astimezone(timezone.utc).isoformat(), s)
     s = re.sub(r"p_[0-9a-f]{12}", "MA", s)            # mã câu hỏi rút ngẫu nhiên
-    s = re.sub(r'(birth_profile_hash": |profile_hash": )"[^"]*"|user_[0-9a-f]{32}|adhoc_\\d+', "MA", s)
+    s = re.sub(r'(birth_profile_hash": |profile_hash": )"[^"]*"|user_[0-9a-f]{32}|adhoc_\d+', "MA", s)
     return re.sub(r"Etc/GMT-[78]|Asia/Bangkok", "MUI", s)
 
 

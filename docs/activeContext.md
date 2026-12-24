@@ -4,6 +4,14 @@
 
 **Cập nhật lần cuối:** 2026-12-24 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-24 (trưa): lùi giờ đồng hồ 1943–1975 cho mọi lá số — ADR-0040
+- **CEO:** "Làm luôn việc lùi giờ cho lá số 1943–1975 đi em". Nhánh `feat/lui-gio-dong-ho-moi-la-so`, **chờ CEO duyệt gộp.**
+- **Cách làm:** giữ giờ trên giấy, chỉ lùi lúc tính, qua một cửa `core.doi_gio.gio_chuan`. Nơi sinh nằm ở ô `timezone` (`Etc/GMT-7`, `Etc/GMT-8`).
+  Màn hình hỏi nơi sinh khi hai nơi khác nhau (`GioDongHo.vue`, `lib/dongHo.js`, cổng `GET /api/gio-sinh/doi-gio`).
+- **Không khách cũ nào đổi lá:** kho máy chủ không có hồ sơ nào sinh trong quãng này. Kho không đổi cấu trúc.
+- **Thêm cổng hay màn hình có ngày sinh:** xem mục Hệ quả của ADR-0040; quên lùi thì `tests/test_lui_gio_moi_cong.py` đỏ.
+- **Việc để lại:** ứng dụng chat gửi nơi sinh theo hợp đồng mục 6 (CEO xác nhận 23/12 là chưa gọi cổng tìm giờ).
+
 ## Phiên 2026-12-24 (sáng, sau cùng): trả năm khoản nợ của kế hoạch Tử Vi — ADR-0038
 - **Nhánh `feat/tu-vi-bon-phan-con-no`** = PR #124, dựng trên PR #123. **CEO duyệt gộp cả hai 24/12.**
 - **Đã làm:** Toàn Thư quyển 1 (289 dòng), Trung Châu quyển 1 mục mười hai cung (1.115 dòng rút gọn), 50 trên 61 ý có lời dẫn theo cặp sao, thử ba lối giải thích Hóa Khoa.
@@ -15,7 +23,7 @@
 - **CEO:** "Còn việc thì dọn nốt đi em" (việc để lại của PR #116).
 - **Lỗi thật trên trang:** bấm "Không chắc giờ sinh?" ở mục Bát Tự thì trang chỉ tối đi, cửa sổ nằm tận cuối trang. Do `.panel` và
   `.maihoa-page` mang `backdrop-filter`: trình duyệt neo `position: fixed` vào khung. Dính cả chi tiết quẻ (Bát Tự, Liên Hoa) và Phú Thái Vi.
-- **Đã sửa ở nhánh `fix/cua-so-noi-ngoai-man-hinh`, chờ CEO gộp:** bỏ thuộc tính ấy khỏi hai khung; test `client/webapp/src/styles/khungChuaCuaSo.test.js`.
+- **PR #122, CEO duyệt gộp, lên máy chủ 24/12:** bỏ thuộc tính ấy khỏi hai khung; test `client/webapp/src/styles/khungChuaCuaSo.test.js`.
 - **Bài học:** test giao diện không vẽ trang nên không thấy cửa sổ nằm ngoài màn hình; cửa sổ mới phải mở thật trên trình duyệt một lần.
 
 ## Phiên 2026-12-24 (rạng sáng): soát bài 99 xu với lá số — ADR-0036
@@ -36,7 +44,7 @@
   bị lật gương. Bảng "thật hay minh hoạ" ở cuối ADR-0034. Chưa đo tốc độ trên máy yếu.
 - **Nút bật tắt tám phái trên cảnh 3D (24/12, CEO: "thêm nút tắt bật theo nhiều phái. Xong rồi duyệt gộp"):** `engine/vu_tru_phai.py` +
   `vutru/phai3d.js`. Thêm phái: một dòng có trang sách ở `PHAI_TREN_TROI`, một hàm tính ô, một màu ở `KIEU_VANH`.
-- **Việc kế:** bảy việc ở mục "Việc lộ ra" của ADR-0034. Nên làm trước: trụ tháng đổi theo phút giao tiết (việc 7) và tuổi khởi đại vận Bát Tự (`engine/bat_tu/starting_age.py`) còn dùng phép ước cũ.
+- **Việc kế:** bảy việc ở mục "Việc lộ ra" của ADR-0034. Việc 7 (trụ tháng theo phút giao tiết) đã sửa ở ADR-0039, chờ CEO duyệt gộp; tuổi khởi đại vận Bát Tự đã có trong PR #121.
 - **Khi thêm câu sách vào trang này:** thêm vào `engine/vu_tru_can_cu.py` kèm sách và số trang. Đổi hình dạng dữ liệu thì chép lại mẫu:
   `YI_UPDATE_MAU_VU_TRU=1 .venv/bin/python3 -m pytest tests/test_vu_tru_luc.py -q -k mau_cua_test`.
 - **Lên máy chủ:** không cần chép tệp dữ liệu, kho không đổi.
@@ -48,7 +56,7 @@
 - **PR #116, CEO duyệt gộp 23/12 ("Chưa gọi, gộp được"), lên máy chủ 23/12 (`0b58e9fa`), thử trên trang thật đúng:** lõi `engine/gio_sinh/tim_gio.py`, cổng `POST /api/gio-sinh/tim` mở cho khách,
   giao diện `TimGioSinh.vue` (trang đầu và mục Bát Tự), bảng đổi giờ `core/doi_gio.py`. Hai bản cũ và sáu cổng cũ đã gỡ.
 - **Lỗi thật lộ ra thêm:** phép chỉnh giờ mặt trời thật lệch đúng một tiếng với người sinh miền Nam 1960–1975; đã sửa, Tử Vi và Bát Tự lùi như nhau.
-- **Chờ CEO quyết:** (1) có tự lùi giờ đồng hồ cho mọi lá số 1943–1975 không; (2) đã rõ: ứng dụng chat chưa gọi cổng cũ, hợp đồng mục 4 đã viết lại theo cổng mới.
+- **Đã rõ:** lùi giờ cho mọi lá số 1943–1975 làm ở ADR-0040; ứng dụng chat chưa gọi cổng cũ, hợp đồng mục 4 đã viết lại theo cổng mới.
 - **Khi thêm dấu hiệu tìm giờ:** phải có sách, trang, câu trích; sách có ví dụ làm trọn thì chép thành test (đã chép ví dụ tuổi Kỷ Mùi của «Tử Vi Giảng Minh»).
 - **Bước mở lá số** báo lỗi ở máy thử vì thư mục phụ không có kho sách; trên trang thật chạy đúng.
 - **Vào máy chủ** phải chỉ khoá `~/.ssh/yi_chronos_deploy`; khoá mặc định bị từ chối.

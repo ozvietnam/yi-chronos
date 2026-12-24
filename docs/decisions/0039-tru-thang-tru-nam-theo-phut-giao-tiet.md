@@ -1,0 +1,40 @@
+# ADR-0039: Trụ tháng, trụ năm đổi đúng phút giao tiết
+
+- **Ngày:** 2026-12-24
+- **Trạng thái:** CEO giao sửa ("Sửa luôn"), nhánh `fix/tru-thang-theo-phut-giao-tiet`, chờ CEO duyệt gộp. (Số 0037 ở PR #121, số 0038 ở PR #124.)
+- **Người quyết:** CEO Thắng (sửa); Claude (cách sửa)
+
+## Bối cảnh
+Việc số 7 ở mục "Việc lộ ra" của ADR-0034. `core/chronos.py` đổi trụ tháng, trụ năm từ đầu ngày giao tiết. «Dự đoán theo Tứ trụ»
+tr. 41: "Nếu sinh vào đúng ngày giao tiết thì phải tra xem giao tiết lúc mấy giờ để lấy trụ tháng cho chính xác." Ví dụ ở tr. 268–269.
+
+PR #121 (rà soát trang Tứ Trụ, 109 tệp) đã có bản sửa đúng nhưng còn chờ nhiều câu CEO quyết. Tách riêng phần này để khách được sửa sớm.
+
+## Quyết định
+1. Lấy **nguyên văn** phần tính của PR #121 (bản `52be07d2`): `core/tiet_khi.py`, hai hàm trong `core/chronos.py`, tham số `thoi_diem_giao_tiet`. Không viết
+   bản thứ hai.
+2. Giờ mặt trời thật (dời theo kinh độ nơi sinh) chỉ dùng cho trụ ngày, trụ giờ. Giao tiết là một lúc chung cho cả Trái đất.
+3. **Trực vẫn theo cả ngày** (`_chi_thang_cua_ngay_lich`): một ngày chỉ có một Trực. Không tách ra thì Trực đổi giữa ngày giao tiết.
+4. Lá Tử Vi trên cảnh 3D (`engine/natal_universe.py`) lấy năm âm lịch như trang Tử Vi (ADR-0009). Trước đó lấy năm theo Lập xuân nên người
+   sinh giữa Lập xuân và Tết (61 trên 3.000 lá thử) thấy sai Cục và sai chỗ các sao chính.
+
+## Đo
+So với kinh độ Mặt trời của bảng JPL, không qua thư viện lịch:
+
+| | Cũ lệch | Mới lệch |
+|---|---|---|
+| Trụ tháng, 20.000 thời điểm ngẫu nhiên 1940–2040 | 355 (1,8%) | 0 |
+| Trụ năm, cùng 20.000 thời điểm | 28 (0,14%) | 0 |
+| 7.272 thời điểm cách mốc giao tiết 3 phút, 1 giờ, 10 giờ | 3.098 tháng, 257 năm | 0 |
+
+## Hệ quả
+- Đổi theo: Bát Tự, Hà Lạc, Thiết Bản, Đông y, Lục Hào, hợp hôn, vì đều gọi chung một hàm. Chỉ người sinh trong ngày giao tiết (hoặc sau 23 giờ
+  hôm trước) mới thấy khác.
+- Bài đã viết và lưu trước đó không tự đổi.
+- Trong sách, giờ giao tiết là giả thiết ("giả thiết 3 giờ 30 ngày đó là lập xuân"), nên test lấy giờ ở hai bên mốc thật. Ví dụ 2 tr. 268 in
+  tháng "tân hợi" là in sai: tháng chạp năm Bính là Tân Sửu.
+
+## Chưa làm
+- Tuổi khởi đại vận còn dùng phép ước tiết khí cũ. PR #121 đã sửa, không tách ra đây vì gắn với nhiều phần khác của PR ấy.
+- Kỳ Môn (`engine/ky_mon/vendored/kinqimen/config.py`, mã ngoài) còn tính trụ tháng theo cả ngày.
+- Mai Hoa lấy chi năm theo Lập xuân: câu còn ngỏ số 2 của ADR-0034.

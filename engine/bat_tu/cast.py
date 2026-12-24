@@ -74,12 +74,19 @@ def cast_bat_tu(
     if gender not in ("nam", "nữ"):
         raise ValueError("gender must be 'nam' or 'nữ'")
 
+    from core.chronos import gio_lap_la
     from core.doi_gio import gio_chuan
     from core.true_solar_time import adjust_datetime
-    lap_la = gio_chuan(birth_datetime_local, timezone, birth_mien)          # lùi giờ đồng hồ 1943–1975 (ADR-0040)
-    lap_la = adjust_datetime(lap_la, birth_longitude)
+    chuan = gio_chuan(birth_datetime_local, timezone, birth_mien)          # lùi giờ đồng hồ 1943–1975 (ADR-0040)
+    # Giờ đồng hồ thường (đã lùi) là mốc để so với giờ giao tiết (trụ tháng, trụ năm, khởi vận).
+    # Giờ mặt trời thật chỉ dùng cho trụ giờ và trụ ngày.
+    try:
+        gio_dong_ho = gio_lap_la(chuan, timezone)
+    except ValueError:
+        gio_dong_ho = None
+    lap_la = adjust_datetime(chuan, birth_longitude)
 
-    base = extract_tu_tru(lap_la, timezone)
+    base = extract_tu_tru(lap_la, timezone, thoi_diem_giao_tiet=gio_dong_ho)
     day_master = base["day_master"]["stem"]
 
     pillars_annotated = _annotate_pillars_with_thap_than(base["pillars"], day_master)

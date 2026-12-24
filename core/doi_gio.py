@@ -211,7 +211,7 @@ def gio_chuan(sinh: str, mui: str | None = None, mien: str | None = None) -> str
     if luc.tzinfo is not None:                      # đã là một thời điểm xác định: chỉ việc đọc theo múi thứ 7
         return luc.astimezone(_GMT7).isoformat() if o_viet_nam(mui) else sinh
     mui = mui_theo_mien(luc, mui, mien)
-    x = xet(luc, mui)
-    if x["can_hoi"] or not o_viet_nam(mui):
+    if not o_viet_nam(mui):
         return sinh
+    x = xet(luc, mui)             # còn phải hỏi nơi sinh thì "tru" là 0: tạm coi đồng hồ theo múi giờ thứ 7
     return gio_lap_la(luc, x["tru"]).replace(tzinfo=_GMT7).isoformat()

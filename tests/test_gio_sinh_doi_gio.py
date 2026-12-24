@@ -137,4 +137,4 @@ def test_chua_noi_mien_thi_hoi_chu_khong_doan():
 
 def test_ten_tinh_noi_thay_duoc_mien_1954_1975():
     assert G("1970-06-15T07:30", None, "nam").startswith("1970-06-15T06:30") and G("1970-06-15T07:30", None, "bac").startswith("1970-06-15T07:30")
-    assert G("1950-06-15T07:30", None, "nam") == "1950-06-15T07:30"            # trước 1954 tên tỉnh không nói được vùng nào giữ
+    assert G("1950-06-15T07:30", None, "nam") == "1950-06-15T07:30:00+07:00"            # trước 1954 tên tỉnh không nói được vùng nào giữ
