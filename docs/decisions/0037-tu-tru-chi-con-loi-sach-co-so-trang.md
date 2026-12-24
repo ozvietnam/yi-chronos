@@ -1,7 +1,7 @@
 # ADR-0037: Trang Tứ Trụ chỉ còn lời sách có số trang, khớp lá mới hiện, kèm tỉ lệ
 
 - Ngày: 2026-12-24
-- Trạng thái: đề xuất, chờ CEO duyệt gộp
+- Trạng thái: có hiệu lực; CEO duyệt gộp 24/12 ("Duyệt gộp"), PR #121 đã gộp + lên máy chủ 24/12 (`01600b1b`)
   (CEO giao: "rà soát sách vở, thư viện, làm thật kỹ kết quả trang tứ trụ giúp anh nhé.")
 
 ## Bối cảnh

@@ -23,6 +23,7 @@ tests/test_bat_tu_life_domains.py
 tests/test_bat_tu_luan_giai.py
 tests/test_bat_tu_luc_than.py
 tests/test_bat_tu_luu_nien.py
+tests/test_bat_tu_nguyen_ly.py
 tests/test_bat_tu_refinement.py
 tests/test_bat_tu_so_doi_song.py
 tests/test_bat_tu_suc_khoe.py
