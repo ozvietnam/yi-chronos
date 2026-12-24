@@ -194,7 +194,7 @@
    - [x] Ứng dụng chat chưa gọi cổng `birth-hour-quiz-v2` (CEO xác nhận 23/12); khi làm thì gọi thẳng `POST /api/gio-sinh/tim`
    - [ ] Mục riêng cho nữ mệnh trong bài Bát Tự: soát lời theo sách rồi mới bật
    - [x] Trang "Vũ trụ hiện tại" cho người mới ([ADR-0034](decisions/0034-vu-tru-hien-tai-ba-vong-quay.md)): ba vòng quay thật → bốn trụ →
-         mười hai quẻ → từng môn → lúc bạn sinh. Mã xong ở nhánh `feat/vu-tru-hien-tai-ba-vong-quay`, **chờ CEO xem và duyệt gộp**
+         mười hai quẻ → từng môn → lúc bạn sinh. Có nút bật tắt vành của tám phái trên cảnh 3D. CEO duyệt gộp 24/12, PR #117
    - [ ] Bảy việc lộ ra khi làm trang ấy (mục "Việc lộ ra" của ADR-0034); việc đầu là tuổi khởi đại vận Bát Tự còn dùng phép ước tiết khí
 1. [x] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — CEO đồng ý 23/12, [ADR-0027](decisions/0027-kho-chinh-nam-trong-o-luu-ben.md)
 2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**
