@@ -4,6 +4,14 @@
 
 **Cập nhật lần cuối:** 2026-12-24 bởi Claude (Opus 5.6)
 
+## Phiên 2026-12-24 (trưa, sau cùng): trang Tứ Trụ theo sách đã lên máy chủ — PR #121, ADR-0037
+- **CEO:** "Duyệt gộp". Bản trên máy chủ là `01600b1b`; năm lá thử (kể cả người sinh ở miền Nam năm 1970) giống hệt máy dev từng chữ.
+- **Cổng kiểm tra từng quá 25 phút trên GitHub:** mỗi lần lập lá máy quét lại 91 ngày lịch để tìm tiết khí. Nay cả hệ đọc chung một bảng theo năm,
+  `core.tiet_khi.ngay_co_tiet_khi`; cổng còn chừng 9 phút. Đừng quét ngày bằng `sxtwl` ở nơi khác.
+- **Ghép với ADR-0040:** giờ đã lùi là mốc cho bốn trụ, tuổi khởi vận, tiết khí Hà Lạc và năm tuổi ở lịch tháng.
+- **Chưa thử:** trang Tứ Trụ của khách ĐÃ đăng nhập trên máy chủ thật (không tạo tài khoản ở đó); đã thử trên máy dev với cùng mã.
+- **Chờ CEO quyết:** các câu để ngoài sổ, "đọc hai cách", "Soi 4 Sách", mười tiêu chuẩn mệnh hợp cách (mục 7 của báo cáo).
+
 ## Phiên 2026-12-24 (trưa): lùi giờ đồng hồ 1943–1975 cho mọi lá số — ADR-0040
 - **CEO:** "Làm luôn việc lùi giờ cho lá số 1943–1975 đi em". Nhánh `feat/lui-gio-dong-ho-moi-la-so`, PR #128, **CEO duyệt gộp và đưa lên 24/12.**
 - **Cách làm:** giữ giờ trên giấy, chỉ lùi lúc tính, qua một cửa `core.doi_gio.gio_chuan`. Nơi sinh nằm ở ô `timezone` (`Etc/GMT-7`, `Etc/GMT-8`).
@@ -88,7 +96,7 @@
   trích thì chạy `scripts/doi_chieu_cau_di_biet.py <doc_gg>`. Câu nhiều vế trong sổ phải khai `ve=`. Quan hệ chi dùng chung `tam_hop_voi_la`.
 - **Đợt mười một (24/12, cùng nhánh, PR #121):** `engine/bat_tu/suc_dung_than.py` (dụng thần có lực không), `luu_nien.chu_bi_chan` (vận, năm bị chặn, tr. 282),
   can với chi trong một vận (tr. 123); câu cùng nói, nói khác theo giới. Đã gộp PR #123–#125. Cổng 219 tệp, 3.886 test; giao diện 291 test. Phép chọn dụng thần
-  giữ nguyên, lý do ở báo cáo mục 2l. **Chờ CEO duyệt gộp PR #121.**
+  giữ nguyên, lý do ở báo cáo mục 2l. **CEO duyệt gộp 24/12; PR #121 đã gộp + lên máy chủ 24/12 (`01600b1b`).**
 - **Việc kế của Tứ Trụ:** máy hợp hôn trang Gieo Duyên chưa có nguồn từng dòng; nơi sinh (sửa cả hai trang Tử Vi, Tứ Trụ một
   lượt, đi cùng ADR-0033); lịch ngày: mười hai trực, hai mươi tám sao; Hà Lạc: lời hào đã soát, vận ngày.
 
