@@ -382,6 +382,7 @@ def _gia_kho(monkeypatch):
     from engine.tu_vi import khop_la
     khop_la.xoa_nho()
     monkeypatch.setattr(cs, "_lay_chu", lambda conn, ids: {i: f"câu {i}" for i in ids})
+    monkeypatch.setattr(cs, "_nap_mo_dau", lambda conn, ids: None)
     return cs
 
 

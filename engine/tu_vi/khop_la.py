@@ -27,7 +27,9 @@ Luật (cố ý NGHIÊNG VỀ GIỮ, chỉ bỏ khi chắc):
 7. Câu đòi sao khác "ở cùng cung" (không kèm "hoặc chiếu") mà các sao ấy chỉ ở cung chiếu, và câu không có
    trường hợp nào khác hợp lá                                             → không khớp.
 8. Câu mở đầu bằng "Mệnh vô chính diệu" mà cung Mệnh của lá có sao chính  → không khớp.
-Độ sáng (miếu / hãm) KHÔNG dùng để bỏ câu: hai sách có bảng (Tân Biên, Toàn Thư) nói khác nhau ở 107 ô.
+9. Riêng PHẦN MỞ ĐẦU của lời sách (`doc_mo_dau`, `trai_mo_dau`) là chỗ sách đặt điều kiện, nên xét chặt hơn: "Thiên Lương lạc
+   hãm…", "Tử Vi, Thiên Tướng thủ cung…", "Thiên Phủ ở cung Sự Nghiệp…", "Sao Thiên Không thủ Mệnh…" mà lá không như vậy → bỏ.
+   Sáng tối xét theo bảng của chính sách ấy; sách chưa có bảng thì chỉ bỏ khi cả ba bảng đều nói ngược (ADR-0041).
 Sao ngoài nhóm máy biết vị trí (Đào Hoa, Thiên Hình, Tuần, Triệt…) không dùng để bỏ câu.
 """
 from __future__ import annotations
@@ -297,6 +299,75 @@ def doc_cau(chu: str) -> dict:
     return yc
 
 
+# ─── Phần mở đầu của lời sách ────────────────────────────────────────────────
+_MA_CUNG = {"mệnh": "menh", "huynh đệ": "huynh_de", "phu thê": "phu_the", "tử tức": "tu_tuc", "tử nữ": "tu_tuc", "tài bạch": "tai_bach",
+            "tật ách": "tat_ach", "thiên di": "thien_di", "nô bộc": "no_boc", "giao hữu": "no_boc", "quan lộc": "quan_loc",
+            "sự nghiệp": "quan_loc", "điền trạch": "dien_trach", "phúc đức": "phuc_duc", "phụ mẫu": "phu_mau"}
+_CHINH_ALT = "|".join(re.escape(TEN_VN[m]) for m in sorted(_CHINH))
+_CUNG_ALT = "|".join(x.replace(" ", r"\s+") for x in _MA_CUNG)
+_THU = r"(?:thủ|ở|tại|tọa|toạ|đóng|cư)(?:\s+(?:thủ|ở|tại))?"
+_SANG_CHU, _TOI_CHU = r"(?:nhập\s+miếu|miếu|vượng|đắc\s+địa)", r"(?:lạc\s+hãm|hãm\s+địa|hãm)"
+_MD_SANG_RE = re.compile(rf"({_CHINH_ALT})(?:\s+{_THU}\s+cung\s+(?:{_CUNG_ALT}))?\s*,?\s+(?:(?P<sang>{_SANG_CHU})|(?P<toi>{_TOI_CHU}))(?!\w)", re.IGNORECASE)
+_MD_CAP_RE = re.compile(rf"({_CHINH_ALT})\s*(?:,|và)\s*({_CHINH_ALT})[\"”]?\s+(?:cùng\s+|đồng\s+)?{_THU}\s+(?:hai\s+)?cung(?!\w)", re.IGNORECASE)
+# Trung Châu gọi một cặp sao cùng cung bằng tên trong ngoặc kép: “Liêm Trinh, Thiên Tướng” hội sao Lộc… (bản quét hay mất ngoặc mở).
+_MD_CAP_NGOAC_RE = re.compile(rf"({_CHINH_ALT})\s*,\s*({_CHINH_ALT})[\"”](?!\s*(?:đối|vây|hội\s+chiếu|chiếu|cùng\s+chiếu))", re.IGNORECASE)
+_MD_CUNG_RE = re.compile(rf"(?:sao\s+)?({'|'.join([re.escape(t) for t, _ in _TEN_DAY_DU] + list(_SAO_NHO) + ['Thiên Không'])})\s+{_THU}\s+(?:cung\s+)?"
+                         rf"((?:{_CUNG_ALT})(?:\s*(?:,|và|hay|hoặc)\s*(?:cung\s+)?(?:{_CUNG_ALT}))*)(?!\w)", re.IGNORECASE)
+
+
+def _ma_cung(ten: str) -> str:
+    return _MA_CUNG[" ".join(ten.lower().split())]
+
+
+# Câu liệt kê từng cung: "… Vào Huynh Đệ: cốt nhục bất hòa. Ở Phu Thê: vợ chồng xa cách."
+_MD_VAO_RE = re.compile(rf"[.:;]\s*(?:Ở|Vào|Tại)\s+(?:cung\s+)?({_CUNG_ALT})(?!\w)", re.IGNORECASE)
+
+
+def doc_mo_dau(cau: str) -> dict:
+    """Điều kiện sách đặt ngay ở mở đầu câu, có gì ghi nấy: {"sang": (sao, "sang"/"toi"), "cap": [{sao, sao}], "cung": (sao, {cung}),
+    "vao": {cung câu còn kể riêng ở phần sau}}."""
+    cau = (cau or "").replace("**", "")
+    t = re.sub(r"^(?:[\s\"“”'‘*(–-]|(?:[Nn]ếu|[Kk]hi|[Hh]ễ|[Tt]rường hợp)\s)+", "", unicodedata.normalize("NFC", cau or ""))
+    ra: dict = {}
+    # Câu nói đủ hai vế sáng và tối thì luôn có một vế cho lá này: không coi là điều kiện.
+    m = _MD_SANG_RE.match(t)
+    if m and not re.search(rf"(?<!\w){_TOI_CHU if m['sang'] else _SANG_CHU}(?!\w)", t[m.end():], re.IGNORECASE):
+        ra["sang"] = (_TEN_MA[m.group(1).lower()], "sang" if m["sang"] else "toi")
+    if m := _MD_CAP_RE.match(t) or _MD_CAP_NGOAC_RE.match(t):
+        cap = [frozenset(_TEN_MA[x.lower()] for x in k.groups()) for k in (m, *_MD_CAP_RE.finditer(t, m.end()))]
+        if cap[0] in _CAP_DONG_CUNG:
+            ra["cap"] = cap          # câu nêu nhiều cặp thì lá có một cặp là đủ
+    m = _MD_CUNG_RE.match(t)
+    if m:
+        ten = m.group(1).lower()
+        ma = _TEN_MA.get(ten) or next((v for k, v in _SAO_NHO.items() if k.lower() == ten), "thien_khong")
+        ra["cung"] = (ma, {_ma_cung(x) for x in re.findall(_CUNG_ALT, m.group(2), re.IGNORECASE)})
+        ra["vao"] = {_ma_cung(x) for x in _MD_VAO_RE.findall(t)}
+    return ra
+
+
+def trai_mo_dau(md: dict, la: dict, cung_doc: str | None = None, sach: str = "") -> str:
+    """Lá trái với phần mở đầu của câu ở chỗ nào (lời thường), hay "" nếu không trái / không biết.
+
+    cung_doc: cung đang đọc (mã, như "tai_bach"). sach: mã sách có bảng sáng tối riêng; "" = sách chưa có bảng."""
+    vi_tri, nho, cung = la.get("vi_tri") or {}, la.get("sao_nho") or {}, la.get("cung") or {}
+    if "sang" in md and md["sang"][0] in vi_tri:
+        from engine.tu_vi.mieu_vuong_ham import nhom_sang
+        sao, can = md["sang"]
+        chi, nguoc = CHI_VN[vi_tri[sao] % 12], "toi" if can == "sang" else "sang"
+        if all(nhom_sang(TEN_VN[sao], chi, s) == nguoc for s in ((sach,) if sach else ("tan_bien", "toan_thu", "trung_chau"))):
+            return f"câu nói về khi {TEN_VN[sao]} ở chỗ {'sáng' if can == 'sang' else 'tối'}; trên lá này thì ngược lại"
+    if "cap" in md and all(s in vi_tri for c in md["cap"] for s in c) and all(len({vi_tri[s] % 12 for s in c}) > 1 for c in md["cap"]):
+        return f"câu nói về {' và '.join(sorted(TEN_VN[s] for s in md['cap'][0]))} cùng một cung; trên lá này thì không"
+    if "cung" in md and cung and cung_doc not in md["vao"]:
+        sao, cac = md["cung"]
+        # Nhiều sách cũ gọi Địa Không là Thiên Không: sao nào trong hai sao đứng đúng chỗ cũng giữ câu.
+        o = [v[s] % 12 for s in ((sao, "dia_khong") if sao == "thien_khong" else (sao,)) for v in (vi_tri, nho) if s in v]
+        if o and not any(cung.get(c) in o for c in cac):
+            return f"câu nói về {TEN_VN.get(sao) or next((k for k, v in _SAO_NHO.items() if v == sao), 'Thiên Không')} ở cung khác; trên lá này không ở đó"
+    return ""
+
+
 def la_tu_input(inp: dict) -> dict:
     """Lá số dạng máy đối chiếu cần, từ `la_so_input` của bộ ba lớp."""
     vi_tri: dict[str, int] = {}
@@ -309,7 +380,8 @@ def la_tu_input(inp: dict) -> dict:
     gioi = "F" if g in ("f", "nu", "nữ", "female") else "M" if g in ("m", "nam", "male") else None
     tu_hoa = {x.get("hoa"): x.get("star") for x in (inp.get("tu_hoa") or []) if isinstance(x, dict)}
     return {"vi_tri": vi_tri, "gioi": gioi, "can": inp.get("can"), "chi": inp.get("chi"), "tu_hoa": tu_hoa, "sao_nho": inp.get("sao_nho") or {},
-            "menh": IDX_TO_CHI.index(inp["menh_palace"]) if inp.get("menh_palace") in IDX_TO_CHI else None}
+            "menh": IDX_TO_CHI.index(inp["menh_palace"]) if inp.get("menh_palace") in IDX_TO_CHI else None,
+            "cung": {fn: IDX_TO_CHI.index(c) for fn, c in (inp.get("fn_to_chi") or {}).items() if c in IDX_TO_CHI}}
 
 
 def _ten(nhom: tuple[str, ...]) -> str:
@@ -519,6 +591,7 @@ def sat_la(a: dict, la: dict, goc: int | None, the: str | None = None) -> bool:
 
 
 _NHO: dict[int, dict] = {}
+_NHO_MO_DAU: dict[int, tuple[dict, str]] = {}      # mã ý → (mở đầu của lời sách, mã sách có bảng sáng tối)
 
 
 def yeu_cau_cua_y(atom_id: int, chu: str) -> dict:
@@ -531,3 +604,4 @@ def yeu_cau_cua_y(atom_id: int, chu: str) -> dict:
 
 def xoa_nho() -> None:
     _NHO.clear()
+    _NHO_MO_DAU.clear()
