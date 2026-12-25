@@ -142,7 +142,7 @@ def khop(khi: str, k: dict) -> bool:
 
 def cau(muc: str, k: dict) -> list[dict]:
     ti = ti_le()
-    return [{**{t: r[t] for t in ("ma", "han", "nghia", "trang")}, "nang": bool(r.get("nang")), "ti_le": ti[r["ma"]] if 0 < ti[r["ma"]] < 100 else None}
+    return [{**{t: r[t] for t in ("ma", "han", "nghia", "trang")}, "nang": bool(r.get("nang")), "chi_in": bool(r.get("chi_in")), "ti_le": ti[r["ma"]] if 0 < ti[r["ma"]] < 100 else None}
             for r in _bang()["cau"] if r["muc"] == muc and khop(r["khi"], k)]
 
 
@@ -202,12 +202,12 @@ def tuong_loai(que: str) -> dict | None:
 
 
 def _dong(cac: list[dict]) -> list[str]:
-    return [f"  > {c['nghia']} (tr. {c['trang']})" for c in cac if not c["nang"]]
+    return [f"  > {c['nghia']} (tr. {c['trang']})" for c in cac if not c["nang"] and not c["chi_in"]]
 
 
 def van_ban(bai: dict, cau_hoi: str = "") -> str:
-    """Bài đọc ở dạng chữ cho máy viết: chỉ những gì trang cũng bày ra, không có gì thêm. Câu nói nặng không đưa vào, chữ Hán cũng
-    không: có chữ Hán thì máy tự dịch lại lời Kinh ("giữ điều ngay" thành "giữ điều nguyên")."""
+    """Bài đọc ở dạng chữ cho máy viết: chỉ những gì trang cũng bày ra, không có gì thêm. Câu chê người và câu sống chết không đưa vào
+    (máy dễ thêu thành lời phán), chữ Hán cũng không: có chữ Hán thì máy tự dịch lại lời Kinh ("giữ điều ngay" thành "giữ điều nguyên")."""
     l, t, v, u = bai["loi_kinh"], bai["the_dung"], bai["viec"], bai["khac_ung"]
     dong = [f"Quẻ chính: {l['que']['ten']} (số {l['que']['so']}), {l['hao']['ten_hao']} động. Quẻ hỗ: {l['ho']['ten']}. Quẻ biến: {l['bien']['ten']}.",
             "1. Lời Kinh Dịch (sách dặn: đây là phần chính)",

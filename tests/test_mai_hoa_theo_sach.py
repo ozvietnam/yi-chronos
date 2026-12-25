@@ -132,20 +132,25 @@ def test_dieu_nghe_thay_xet_theo_the():
     assert _doc("Càn", "Khôn", 1)["khac_ung"]["dieu"] is None and _doc("Càn", "Khôn", 1, ung="ung.999")["khac_ung"]["dieu"] is None
 
 
-def test_cau_noi_nang_de_rieng_va_khong_dua_cho_may_viet():
-    r = _doc("Càn", "Khôn", 1, "benh_tat", thang=8)
-    nang = [c["nghia"] for c in _doc("Khôn", "Chấn", 1, "benh_tat", thang=1)["viec"]["cau"] if c["nang"]]
-    assert nang and all(n not in S.van_ban(_doc("Khôn", "Chấn", 1, "benh_tat", thang=1)) for n in nang)
-    assert all(not c["nang"] for c in r["viec"]["cau"])
-
-
-def test_cau_ve_benh_va_sinh_no_dang_nhu_moi_cau_sach():
-    """CEO chốt 25/12/2026: đưa lời sách như một tín hiệu để người xem để ý sức khỏe, không kèm lời nhắc y tế."""
-    cau = {c["nghia"]: c["nang"] for viec in ("benh_tat", "sinh_san") for tren, duoi, hao in product(QUAI, QUAI, range(1, 7))
-           for c in _doc(tren, duoi, hao, viec)["viec"]["cau"]}
-    for y in ("bệnh khó khỏi", "không lợi cho con", "không lợi cho mẹ", "quẻ Hỗ có tốt cũng xấu"):
-        assert [nang for nghia, nang in cau.items() if y in nghia] == [False], y
+def test_cau_ve_benh_va_sinh_no_hien_thang_nhung_cau_song_chet_khong_dua_cho_may_viet():
+    """CEO chốt 25/12/2026: đưa lời sách như một tín hiệu để người xem để ý sức khỏe, hiện thẳng, không kèm lời nhắc y tế."""
+    chi_in = set()
+    for viec, tren, duoi, hao, thang in product(("benh_tat", "sinh_san"), QUAI, QUAI, range(1, 7), (1, 8)):
+        bai = _doc(tren, duoi, hao, viec, thang=thang)
+        assert not [c["nghia"] for c in bai["viec"]["cau"] if c["nang"]]
+        nguoi_may = S.van_ban(bai)
+        for c in bai["viec"]["cau"]:
+            assert (c["nghia"] in nguoi_may) is not c["chi_in"], c["nghia"]
+            chi_in |= {c["ma"]} if c["chi_in"] else set()
+    assert chi_in == {"benh_tat.3", "benh_tat.7", "benh_tat.14", "benh_tat.18", "sinh_san.4", "sinh_san.5"}
     assert "thầy thuốc" not in json.dumps(_doc("Càn", "Khôn", 4, "benh_tat"), ensure_ascii=False)
+
+
+def test_cau_che_nguoi_nam_rieng_va_khong_dua_cho_may_viet():
+    bai = _doc("Khảm", "Càn", 1, "hon_nhan")
+    nang = [c["nghia"] for q in QUAI for c in _doc(q, "Càn", 4, "hon_nhan")["viec"]["cau"] if c["nang"]]
+    assert nang and all(n not in S.van_ban(_doc(q, "Càn", 4, "hon_nhan")) for n in nang for q in QUAI)
+    assert bai["viec"]["cau"]
 
 
 def test_loi_nhac_chi_co_cau_cua_sach():

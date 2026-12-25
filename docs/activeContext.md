@@ -17,7 +17,8 @@
 - **Sửa kèm:** hỏi cùng câu cho người thứ hai trong ngày từng nhận bài của người thứ nhất; môn không có kệ sách riêng thôi mượn câu Tử Vi.
 - **Lên máy chủ:** kho không đổi; hai bảng mới nằm trong gói (`embedded_data/`). Lên xong thì gieo một quẻ trên trang thật và đọc hết.
 - **Đọc trên trang thật lộ hai chỗ** (ADR-0044, bổ sung): máy viết nói ngược một thế, nay mã bỏ câu ấy; câu về bệnh, sinh nở thì
-  **CEO chốt 25/12: đăng như mọi câu sách, không kèm lời nhắc thầy thuốc hay luật y tế.** PR #140, CEO duyệt 25/12.
+  **CEO chốt 25/12: đăng như mọi câu sách, không kèm lời nhắc thầy thuốc hay luật y tế.** PR #140, đã gộp và lên máy chủ 25/12 (`29bee08e`).
+  Sáu câu nặng nhất («không qua khỏi»…) cũng hiện thẳng (CEO: "hiển thẳng"), chỉ không đưa cho máy viết: nhánh `fix/mai-hoa-sau-cau-hien-thang`.
 - **Chưa làm:** Hà Lạc, Hoàng Cực theo cách này. Xem khách có dùng không rồi mới làm.
 
 ## Phiên 2026-12-24 (tối): Kỳ Môn hết báo lỗi ở cách theo khắc, lùi giờ 1943–1975 — ADR-0039, bổ sung 2
