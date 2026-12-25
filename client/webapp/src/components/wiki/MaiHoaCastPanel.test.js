@@ -42,7 +42,7 @@ describe("MaiHoaCastPanel", () => {
     expect(nut("sổ quẻ")).toBeUndefined();        // chỉ chủ trang mới ghi vào sổ chung
   });
 
-  it("đọc đúng thứ tự của sách, câu nào cũng có trang, câu nói nặng nằm trong mục gập", async () => {
+  it("đọc đúng thứ tự của sách, câu nào cũng có trang", async () => {
     nut("Gieo quẻ").click(); await cho();
     const chu = host.textContent;
     const b = MAU.interpret.bai_doc;
@@ -53,10 +53,17 @@ describe("MaiHoaCastPanel", () => {
     for (const li of host.querySelectorAll(".cmh li")) expect(li.textContent).toMatch(/tr\. \d{3}/);
     expect(chu).not.toMatch(/undefined|\[object|null|đại cát|đại hung/i);
     expect(chu).not.toContain("thầy thuốc");                 // CEO chốt 25/12/2026: chỉ đưa lời sách, không kèm lời nhắc y tế
-    for (const c of b.viec.cau.filter((x) => x.nang)) {
-      const li = [...host.querySelectorAll(".cmh li")].find((x) => x.textContent.includes(c.nghia));
-      expect(li.closest("details")).not.toBeNull();
-    }
+  });
+
+  it("câu sống chết hiện thẳng, chỉ câu chê người nằm trong mục gập", async () => {
+    const { cau } = MAU.interpret.bai_doc.viec;
+    const goc = [...cau];
+    cau.push({ ...goc[0], ma: "x.1", nghia: "Câu sống chết", chi_in: true }, { ...goc[0], ma: "x.2", nghia: "Câu chê người", nang: true });
+    nut("Gieo quẻ").click(); await cho();
+    cau.splice(0, cau.length, ...goc);
+    const li = (chu) => [...host.querySelectorAll(".cmh li")].find((x) => x.textContent.includes(chu));
+    expect(li("Câu sống chết").closest("details")).toBeNull();
+    expect(li("Câu chê người").closest("details")).not.toBeNull();
   });
 
   it("đổi điều nghe thấy sau khi gieo thì đọc lại đúng quẻ ấy, không gieo quẻ khác", async () => {

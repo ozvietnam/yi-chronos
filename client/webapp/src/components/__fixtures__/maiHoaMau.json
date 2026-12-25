@@ -439,6 +439,7 @@
       "nghia": "Thể và Dụng cùng một hành thì trăm việc thuận.",
       "trang": 286,
       "nang": false,
+      "chi_in": false,
       "ti_le": 21.9
      }
     ],
@@ -450,6 +451,7 @@
       "nghia": "Biến nuôi Thể hay cùng hành với Thể: về cuối tốt lành.",
       "trang": 296,
       "nang": false,
+      "chi_in": false,
       "ti_le": 40.6
      }
     ],
@@ -460,6 +462,7 @@
       "nghia": "Quẻ khắc Thể thuộc Hỏa: chỗ vướng ứng vào ngày, tháng Tỵ, Ngọ.",
       "trang": 291,
       "nang": false,
+      "chi_in": false,
       "ti_le": 13.3
      }
     ],
@@ -471,6 +474,7 @@
       "nghia": "Quẻ Ly khắc Thể: lo về giấy tờ, hoặc giật mình vì lửa, lo từ phía nam, bị người mang họ có bộ hỏa làm hại.",
       "trang": 287,
       "nang": false,
+      "chi_in": false,
       "ti_le": 13.3
      }
     ]
@@ -488,6 +492,7 @@
       "nghia": "Thể và Dụng cùng hành: bệnh dễ yên.",
       "trang": 289,
       "nang": false,
+      "chi_in": false,
       "ti_le": 21.9
      }
     ]
@@ -514,6 +519,7 @@
       "nghia": "Nghe lời lành, thấy điềm lành thì tốt; nghe lời dữ, thấy điềm dữ thì xấu.",
       "trang": 285,
       "nang": false,
+      "chi_in": false,
       "ti_le": null
      },
      {
@@ -522,6 +528,7 @@
       "nghia": "Thấy vật tròn thì việc dễ thành; thấy vật sứt mẻ thì việc sau cùng hỏng.",
       "trang": 285,
       "nang": false,
+      "chi_in": false,
       "ti_le": null
      },
      {
@@ -530,6 +537,7 @@
       "nghia": "Trong quẻ và điều nghe thấy đều tốt thì hẳn là tốt.",
       "trang": 291,
       "nang": false,
+      "chi_in": false,
       "ti_le": null
      }
     ]
@@ -541,6 +549,7 @@
      "nghia": "Đang ngồi thì việc ứng chậm.",
      "trang": 285,
      "nang": false,
+     "chi_in": false,
      "ti_le": null
     }
    ],
@@ -551,6 +560,7 @@
      "nghia": "Phải lấy lời quẻ làm chính, điều nghe thấy là phụ.",
      "trang": 285,
      "nang": false,
+     "chi_in": false,
      "ti_le": null
     },
     {
@@ -559,6 +569,7 @@
      "nghia": "Mọi bước cùng tốt thì rất tốt, cùng xấu thì rất xấu; có tốt có xấu thì đọc kỹ lại lời quẻ.",
      "trang": 285,
      "nang": false,
+     "chi_in": false,
      "ti_le": null
     },
     {
@@ -567,6 +578,7 @@
      "nghia": "Cốt ở chỗ linh hoạt, đừng cố chấp.",
      "trang": 285,
      "nang": false,
+     "chi_in": false,
      "ti_le": null
     }
    ],
