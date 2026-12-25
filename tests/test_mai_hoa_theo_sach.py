@@ -139,6 +139,15 @@ def test_cau_noi_nang_de_rieng_va_khong_dua_cho_may_viet():
     assert all(not c["nang"] for c in r["viec"]["cau"])
 
 
+def test_cau_ve_benh_va_sinh_no_dang_nhu_moi_cau_sach():
+    """CEO chốt 25/12/2026: đưa lời sách như một tín hiệu để người xem để ý sức khỏe, không kèm lời nhắc y tế."""
+    cau = {c["nghia"]: c["nang"] for viec in ("benh_tat", "sinh_san") for tren, duoi, hao in product(QUAI, QUAI, range(1, 7))
+           for c in _doc(tren, duoi, hao, viec)["viec"]["cau"]}
+    for y in ("bệnh khó khỏi", "không lợi cho con", "không lợi cho mẹ", "quẻ Hỗ có tốt cũng xấu"):
+        assert [nang for nghia, nang in cau.items() if y in nghia] == [False], y
+    assert "thầy thuốc" not in json.dumps(_doc("Càn", "Khôn", 4, "benh_tat"), ensure_ascii=False)
+
+
 def test_loi_nhac_chi_co_cau_cua_sach():
     from engine.yi_wiki.luan_sau_kinhdich import loi_nhac_mai_hoa
     bai = S.doc_que(gieo_luc("2026-12-24T14:02"), "cau_tai", "ngồi", "ung.8")
@@ -153,6 +162,20 @@ def test_cau_trong_ngoac_phai_co_that():
     s = loi_nhac_mai_hoa(S.doc_que(gieo_luc("2026-12-24T14:02"), "cau_tai"), "Có nên góp vốn?")
     viet = "Lời hào là «Kéo nhau vào cuộc vui», mà người xưa dạy «Tiền vào như nước» đó."
     assert bo_ngoac_cau_la(viet, s) == "Lời hào là «Kéo nhau vào cuộc vui», mà người xưa dạy Tiền vào như nước đó."
+
+
+def test_bo_cau_may_viet_noi_nguoc_the_da_tinh():
+    """Câu sai có thật trên máy chủ 24/12/2026: quẻ Tụy, hào tư động; Khảm bị Thể khắc mà máy viết là khắc Thể."""
+    from engine.yi_wiki.luan_sau_kinhdich import bo_cau_sai_the
+    bai = S.doc_que(gieo_luc("2026-12-24T09:00"), "cau_danh")
+    dung = ["Lúc đầu, Dụng ứng ngay trước mắt, bị Thể nuôi, nên làm bạn hao sức.",
+            "Hỗ của Thể ứng ở giữa, gần mình, là Cấn (Thổ), cùng hành với Thể nên thuận cho bạn; Hỗ của Dụng ứng ở giữa, phía việc, là Tốn (Mộc), khắc Thể nên gây vướng.",
+            "Về cuối, Biến ứng là Khảm (Thủy), bị Thể khắc, tức bạn giữ được.", "Nếu Khảm khắc Thể thì mới đáng lo.", "Sách nói: «Quẻ Khảm khắc Thể: có việc hiểm.»",
+            "Thể nuôi Dụng, mà Dụng là Đoài.", "Thể nuôi Dụng thì danh không tới; người đang giữ chức mà hỏi thì ngại nhất là có quẻ khắc Thể."]
+    sai = ["Quẻ khắc Thể ở đây là Tốn phía việc và Khảm ở cuối.", "Hỗ của Thể khắc Thể.", "Về cuối là Khảm, nuôi Thể.", "Đoài khắc Thể, nên việc khó."]
+    assert bo_cau_sai_the(" ".join(dung), bai) == " ".join(dung)
+    for c in sai:
+        assert bo_cau_sai_the(f"{dung[0]} {c} {dung[2]}\n\n{dung[1]}", bai) == f"{dung[0]} {dung[2]}\n\n{dung[1]}", c
 
 
 def test_cong_gieo_que_tra_bai_theo_sach():

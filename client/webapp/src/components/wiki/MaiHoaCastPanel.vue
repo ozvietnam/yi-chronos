@@ -199,10 +199,10 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
       <section v-if="d.viec.ma !== 'general' || d.vi_du.length">
         <h4>Sách nói riêng về {{ d.viec.ma === "general" ? "quẻ này" : `việc «${d.viec.ten.toLowerCase()}»` }}</h4>
         <CauMaiHoa :cau="nhe([...d.viec.cau, ...d.vi_du])" />
-        <p v-if="!nhe([...d.viec.cau, ...d.vi_du]).length" class="phu">Quẻ này không gặp điều kiện nào sách kê cho việc ấy.</p>
+        <p v-if="!d.viec.cau.length && !d.vi_du.length" class="phu">Quẻ này không gặp điều kiện nào sách kê cho việc ấy.</p>
         <details v-if="nang.length">
           <summary>Có {{ nang.length }} câu người xưa nói nặng lời</summary>
-          <p class="phu">Đây là lời sách cũ, giữ lại cho đủ. Chuyện sức khỏe, sinh nở xin hỏi thầy thuốc; chuyện người thì xin gặp rồi hãy xét.</p>
+          <p class="phu">Đây là lời sách cũ, giữ lại cho đủ, không phải lời phán về bạn hay về người bạn đang nghĩ tới.</p>
           <CauMaiHoa :cau="nang" />
         </details>
       </section>
