@@ -1,0 +1,61 @@
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { createApp, nextTick } from "vue";
+
+let app, host;
+let goi;
+const tra = (d, ok = true, status = 200) => Promise.resolve({ ok, status, json: () => Promise.resolve(d) });
+beforeEach(() => {
+  vi.resetModules();
+  goi = [];
+  vi.stubGlobal("fetch", vi.fn((url, o) => {
+    goi.push([String(url), o?.body ? JSON.parse(o.body) : null]);
+    if (String(url).startsWith("/api/gio-sinh/doi-gio")) {
+      const tam = String(url).includes("GMT-8");
+      return tra({ tru: tam ? 1 : 0, can_hoi: !tam, khac: [], ly_do: "", nguon: [], lap_la: tam ? "1970-06-15T06:30" : "1970-06-15T07:30",
+        lua_chon: [{ nhan: "Miền Nam", timezone: "Etc/GMT-8" }, { nhan: "Miền Bắc", timezone: "Etc/GMT-7" }] });
+    }
+    if (String(url) === "/api/ky-mon/cast") return tra({ detail: "Ngày giờ không có thật" }, false, 422);
+    return tra({});
+  }));
+});
+afterEach(() => { app.unmount(); host.remove(); vi.unstubAllGlobals(); });
+
+const cho = async () => { for (let k = 0; k < 8; k += 1) { await new Promise((r) => setTimeout(r, 0)); await nextTick(); } };
+const dat = async (el, v, su = "input") => { el.value = v; el.dispatchEvent(new Event(su)); await cho(); };
+async function dung() {
+  host = document.createElement("div"); document.body.appendChild(host);
+  const { default: KyMonPanel } = await import("./KyMonPanel.vue");
+  app = createApp(KyMonPanel); app.mount(host); await cho();
+}
+const nhap = async (gio) => {
+  const o = host.querySelectorAll(".km-form-grid input");
+  for (let k = 0; k < 5; k += 1) await dat(o[k], gio[k]);
+};
+const lap = async () => { host.querySelector(".km-actions .btn-primary").click(); await cho(); };
+
+it("sinh 1970 thì hỏi nơi sinh, và gửi câu trả lời khi lập bàn", async () => {
+  await dung();
+  await nhap([1970, 6, 15, 7, 30]);
+  expect(host.textContent).toContain("Nơi sinh thuộc bên nào?");
+  host.querySelector('.km-form input[type="radio"][value="Etc/GMT-8"]').dispatchEvent(new Event("change"));
+  await cho();
+  expect(host.textContent).toContain("lá số lập theo 6 giờ 30");
+  await lap();
+  expect(goi.find(([u]) => u === "/api/ky-mon/cast")[1]).toMatchObject({ year: 1970, hour: 7, minute: 30, timezone: "Etc/GMT-8" });
+});
+
+it("ngày giờ ngoài 1943–1975 thì không hỏi gì; lỗi hiện bằng lời", async () => {
+  await dung();
+  await nhap([2026, 2, 30, 8, 0]);
+  expect(goi.some(([u]) => u.startsWith("/api/gio-sinh"))).toBe(false);
+  await lap();
+  expect(goi.find(([u]) => u === "/api/ky-mon/cast")[1].timezone).toBe("Asia/Ho_Chi_Minh");
+  expect(host.querySelector(".km-form .km-error").textContent).toContain("Ngày giờ không có thật");
+});
+
+it("cách theo khắc nói rõ là chưa có sách", async () => {
+  await dung();
+  expect(host.textContent).not.toContain("chưa có sách nào");
+  await dat(host.querySelector(".km-form-grid select"), "minute", "change");
+  expect(host.textContent).toContain("Cách theo khắc chưa có sách nào trong thư viện");
+});

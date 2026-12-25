@@ -18,10 +18,14 @@
 - **Lên máy chủ:** kho không đổi; hai bảng mới nằm trong gói (`embedded_data/`). Lên xong thì gieo một quẻ trên trang thật và đọc hết.
 - **Chưa làm:** Hà Lạc, Hoàng Cực theo cách này. Xem khách có dùng không rồi mới làm.
 
+## Phiên 2026-12-24 (tối): Kỳ Môn hết báo lỗi ở cách theo khắc, lùi giờ 1943–1975 — ADR-0039, bổ sung 2
+- **CEO:** "Đưa lên luôn. Và hoàn thành goal". Nhánh `fix/ky-mon-phut-va-lui-gio`, **chờ CEO duyệt gộp.** Kho và tệp dữ liệu không đổi.
+- **Cổng nhận ngày giờ rời từng ô** (`year`, `month`, `day`, `hour`, `minute`) nay cũng bị `tests/test_lui_gio_moi_cong.py` quét.
+- **Còn ngỏ:** bàn theo khắc chưa có sách đối chiếu; cách Trí nhuận chưa so với phép của sách.
+
 ## Phiên 2026-12-24 (chiều, sau cùng): Kỳ Môn đổi trụ tháng, tiết khí đúng phút — ADR-0039, phần bổ sung
-- **CEO:** "sửa luôn trụ tháng bên Kỳ Môn". Nhánh `fix/ky-mon-tru-thang`, **chờ CEO duyệt gộp.**
+- **CEO:** "sửa luôn trụ tháng bên Kỳ Môn". PR #137, **đã gộp và lên máy chủ 24/12** (`8440ca0f`).
 - **Lộ thêm khi đo:** tiết khí của Kỳ Môn trễ đúng một giờ (so giờ Việt Nam với giờ Bắc Kinh), kéo theo cục và cả bàn. Đã sửa cùng.
-- **Còn lại:** Kỳ Môn chưa lùi giờ cho người sinh 1943–1975 (ADR-0040); cổng nhận ngày giờ rời từng ô nên test quét cổng không thấy.
 - **Đã lên máy chủ cùng ngày:** mục "Cùng chiêm nghiệm" ở trang Vũ trụ hiện tại, PR #127 (`a62b4373`).
 
 ## Phiên 2026-12-24 (chiều): nguyên lý gốc của Tứ Trụ — ADR-0042
