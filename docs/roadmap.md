@@ -226,8 +226,8 @@
          - [x] Gieo theo âm lịch, khoá sổ quẻ, chữa «Luận sâu»: PR #133, đã gộp và lên máy chủ 24/12
          - [x] Lời Kinh đủ 64 quẻ, 384 hào; 231 câu sách theo điều kiện; màn hình theo bốn bước của sách; hội đồng gieo quẻ thật: nhánh
                `feat/mai-hoa-cau-sach-theo-dieu-kien` ([ADR-0044](decisions/0044-mai-hoa-cau-sach-theo-dieu-kien.md)), PR #134, đã gộp và lên máy chủ 24/12
-         - [ ] Câu nặng về bệnh, sinh nở vào mục gập; soát thế trong bài máy viết (ADR-0044, bổ sung), **chờ CEO duyệt gộp**
-   - [ ] Bảy việc lộ ra khi làm trang ấy (mục "Việc lộ ra" của ADR-0034); việc 1 (tuổi khởi vận) đã xong ở PR #121, việc 7 (trụ tháng theo phút giao tiết) đã sửa ở [ADR-0039](decisions/0039-tru-thang-tru-nam-theo-phut-giao-tiet.md) và PR #121; Kỳ Môn sửa cùng cách, chờ CEO duyệt gộp
+         - [x] Soát thế trong bài máy viết; câu về bệnh, sinh nở đăng như mọi câu sách, không kèm lời nhắc y tế (ADR-0044, bổ sung): PR #140, CEO duyệt 25/12
+   - [ ] Bảy việc lộ ra khi làm trang ấy (mục "Việc lộ ra" của ADR-0034); việc 1 (tuổi khởi vận) đã xong ở PR #121, việc 7 (trụ tháng theo phút giao tiết) đã sửa ở [ADR-0039](decisions/0039-tru-thang-tru-nam-theo-phut-giao-tiet.md) và PR #121; Kỳ Môn sửa cùng cách ở PR #137, đã lên máy chủ; bàn theo khắc và lùi giờ 1943–1975 cho Kỳ Môn: chờ CEO duyệt gộp
 1. [x] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — CEO đồng ý 23/12, [ADR-0027](decisions/0027-kho-chinh-nam-trong-o-luu-ben.md)
 2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**
    - [x] Thử bài thật sau PR #105 và sửa các bài trả xu và hội đồng — [ADR-0028](decisions/0028-bai-tra-xu-chi-noi-lai-cau-hop-la.md), PR #108, đã gộp và lên máy chủ 23/12 (`2c6fda4c`)

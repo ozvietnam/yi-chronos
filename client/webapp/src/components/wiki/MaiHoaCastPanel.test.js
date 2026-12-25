@@ -52,9 +52,7 @@ describe("MaiHoaCastPanel", () => {
     expect(host.querySelectorAll(".mh-kq table tbody tr")).toHaveLength(4);
     for (const li of host.querySelectorAll(".cmh li")) expect(li.textContent).toMatch(/tr\. \d{3}/);
     expect(chu).not.toMatch(/undefined|\[object|null|đại cát|đại hung/i);
-    const nhac = [...host.querySelectorAll("p")].find((x) => x.textContent === b.viec.nhac);      // hỏi về bệnh: lời nhắc nằm ngoài mục gập
-    expect(b.viec.nhac).toContain("thầy thuốc");
-    expect(nhac.closest("details")).toBeNull();
+    expect(chu).not.toContain("thầy thuốc");                 // CEO chốt 25/12/2026: chỉ đưa lời sách, không kèm lời nhắc y tế
     for (const c of b.viec.cau.filter((x) => x.nang)) {
       const li = [...host.querySelectorAll(".cmh li")].find((x) => x.textContent.includes(c.nghia));
       expect(li.closest("details")).not.toBeNull();

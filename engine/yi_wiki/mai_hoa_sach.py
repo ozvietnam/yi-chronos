@@ -28,7 +28,6 @@ NOI = {"ti_hoa": "cùng hành với Thể", "the_khac_dung": "bị Thể khắc"
 # Nghĩa thường của năm thế, rút từ năm câu tr. 286 (chung.1–5): thuận, việc tốt, việc xấu, hao mất, được thêm.
 Y = {"ti_hoa": "thuận cho bạn", "the_khac_dung": "bạn giữ được", "dung_khac_the": "gây vướng cho bạn", "the_sinh_dung": "làm bạn hao sức",
      "dung_sinh_the": "thêm sức cho bạn"}
-NHAC_Y = "Đây là lời sách cũ, không phải lời chẩn bệnh. Chuyện sức khỏe, thuốc men, sinh nở xin hỏi thầy thuốc, đừng đợi quẻ."
 TU_THE = ("nằm", "ngồi", "đứng", "đi", "chạy")
 LUC = {"Dụng": "ngay trước mắt", "Hỗ của Thể": "ở giữa, gần mình", "Hỗ của Dụng": "ở giữa, phía việc", "Biến": "về cuối"}   # 用为占之即应,互为中间之应,变为事占之终应 (tr. 296)
 
@@ -171,7 +170,7 @@ def doc_que(cast, viec: str = "general", tu_the: str = "", ung: str = "", thang:
                      "quan_he": k["qh"], "quan_he_ten": QUAN_HE[k["qh"]], "mua": k["mua"],
                      "the_suc": "mạnh" if _manh(k["the"], k) else "yếu" if _yeu(k["the"], k) else "thường", "vai": vai,
                      "chung": cau("chung", k), "suc": cau("suc", k), "dien_tien": cau("dien_tien", k), "ung_ky": cau("ung_ky", k), "sinh": cau("sinh", k), "khac": cau("khac", k)},
-        "viec": {**v, "cau": cau(v["ma"], k), "nhac": NHAC_Y if v["ma"] in ("benh_tat", "sinh_san") else ""},
+        "viec": {**v, "cau": cau(v["ma"], k)},
         "vi_du": cau("vi_du", k),
         "khac_ung": {"dieu": k["ung"], "cau": cau("khac_ung", k)},
         "dong_tinh": cau("dong_tinh", k),

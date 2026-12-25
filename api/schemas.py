@@ -99,7 +99,7 @@ class KyMonCastRequest(BaseModel):
     Method options:
     - chabu (拆補): hour-based, most common
     - zhirun (置閏): hour-based, alternative method
-    - minute (分家): minute-precision
+    - minute (刻家): mỗi khắc mười phút một bàn
     - gpan (金函玉鏡): daily Golden Mirror chart
 
     Task: optional task-oriented analysis (per Đàm Liên Chương I phần V).
@@ -110,6 +110,8 @@ class KyMonCastRequest(BaseModel):
     day: int
     hour: int
     minute: int = 0
+    # Đồng hồ nơi sinh, chỉ để lùi giờ đồng hồ Việt Nam 1943–1975 (ADR-0040)
+    timezone: str = "Asia/Ho_Chi_Minh"
     method: Literal["chabu", "zhirun", "minute", "gpan"] = "chabu"
     question_text: str | None = None
     task: str | None = None

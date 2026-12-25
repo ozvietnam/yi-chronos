@@ -864,3 +864,76 @@ def test_nua_nam_duong_am_dao_dung_phut_dong_chi(phuong_phap):
     assert sau["bai_cuc"]["duong_am"] == "Dương Cục"
     if phuong_phap == "chabu":
         assert truoc["bai_cuc"]["duong_am"] == "Âm Cục"
+
+
+# ── Can thiên bàn đi theo sao; bàn theo khắc dùng một cục (ADR-0039, phần bổ sung 2) ──
+
+
+def _thoi_diem_ngau_nhien(so_luong):
+    import random
+    from datetime import datetime, timedelta
+
+    rd = random.Random(20261224)
+    return [datetime(1950, 1, 1) + timedelta(minutes=rd.randrange(90 * 365 * 1440)) for _ in range(so_luong)]
+
+
+@pytest.mark.parametrize("phuong_phap", ["chabu", "zhirun", "minute", "gpan"])
+def test_thoi_diem_nao_cung_lap_duoc_ban(phuong_phap):
+    """Cách theo khắc từng báo lỗi ở 18% thời điểm; hai cách theo giờ từng thiếu ô trung cung."""
+    from engine.ky_mon import cast
+
+    for d in _thoi_diem_ngau_nhien(120):
+        r = cast(d.year, d.month, d.day, d.hour, d.minute, method=phuong_phap)
+        if phuong_phap == "gpan":
+            continue
+        thien, dia = ({o["cung_zh"]: o["can_zh"] for o in r[k]} for k in ("thien_ban", "dia_ban"))
+        assert sorted(thien.values()) == sorted(dia.values()) == sorted("戊己庚辛壬癸丁丙乙"), (d, phuong_phap)
+        assert (len(r["mon"]), len(r["tinh"]), len(r["than"])) == (8, 8, 8)
+
+
+@pytest.mark.parametrize("phuong_phap", ["chabu", "zhirun", "minute"])
+def test_truc_phu_theo_can(phuong_phap):
+    """«Kỳ Môn Độn Giáp», Đàm Liên, tr. 80: "Trực Phù tuỳ thời theo thiên Can".
+
+    Cung địa bàn mang can của giờ (hay của khắc) thì trên thiên bàn phải là sao Trực Phù cùng can cầm đầu tuần của nó.
+    """
+    from engine.ky_mon import cast
+
+    for d in _thoi_diem_ngau_nhien(150):
+        r = cast(d.year, d.month, d.day, d.hour, d.minute, method=phuong_phap)
+        thien, dia, tinh = ({o["cung_zh"]: o[c] for o in r[k]}
+                            for k, c in (("thien_ban", "can_zh"), ("dia_ban", "can_zh"), ("tinh", "tinh_zh")))
+        sao, cung = r["tri_phu_tri_su"]["tri_phu_tinh_cung"]
+        nghi = r["tri_phu_tri_su"]["tri_phu_can"][1]
+        can = r["tu_tru_zh"].split("時")[1][0] if phuong_phap == "minute" else r["tu_tru"]["hour"]["can"]["zh"]
+        assert dia[cung] == (nghi if can == "甲" else can), d
+        o = "坤" if cung == "中" else cung
+        assert tinh[o] == sao.replace("芮", "禽"), d
+        assert thien[o] == (dia["坤"] if sao == "禽" else nghi), d
+
+
+def test_ban_theo_khac_khop_bang_cua_tac_gia():
+    """Sáu cục × sáu tuần: Trực Phù và Trực Sử đầu tuần chép từ bản sửa 2026 của kinqimen."""
+    import re
+
+    from engine.ky_mon import cast
+
+    cuc = re.findall("..", "陽一陽四陽七陰九陰六陰三")
+    tuan = re.findall("..", "甲子甲戌甲申甲午甲辰甲寅")
+    sao = ["蓬芮沖輔禽心", "輔禽心柱任英", "柱任英蓬芮沖", "英任柱心禽輔", "心禽輔沖芮蓬", "沖芮蓬英任柱"]
+    mon = ["休死傷杜死開", "杜死開驚生景", "驚生景休死傷", "景生驚開死杜", "開死杜傷死休", "傷死休景生驚"]
+    thay = set()
+    for d in _thoi_diem_ngau_nhien(400):
+        r = cast(d.year, d.month, d.day, d.hour, d.minute, method="minute")
+        i, j = cuc.index(r["bai_cuc_zh"][0] + r["bai_cuc_zh"][2]), tuan.index(r["tri_phu_tri_su"]["tri_phu_can"][0])
+        assert r["tri_phu_tri_su"]["tri_phu_tinh_cung"][0] == sao[i][j], d
+        assert r["tri_phu_tri_su"]["tri_su_mon_cung"][0] == mon[i][j], d
+        thay.add((i, j))
+    assert len(thay) == 36
+
+
+def test_ngay_khong_co_that_bao_ro():
+    from api.main import app
+
+    r = TestClient(app).post("/api/ky-mon/cast", json={"year": 2026, "month": 2, "day": 30, "hour": 8, "minute": 0})
+    assert r.status_code == 422 and "không có thật" in r.json()["detail"]

@@ -139,13 +139,13 @@ def test_cau_noi_nang_de_rieng_va_khong_dua_cho_may_viet():
     assert all(not c["nang"] for c in r["viec"]["cau"])
 
 
-def test_hoi_benh_hay_sinh_no_thi_cau_xau_nam_rieng_va_luon_co_loi_nhac():
-    for viec in ("benh_tat", "sinh_san"):
-        for tren, duoi, hao, thang in product(QUAI, QUAI, range(1, 7), (1, 8, 12)):
-            v = _doc(tren, duoi, hao, viec, thang=thang)["viec"]
-            assert "thầy thuốc" in v["nhac"]
-            assert not [c["nghia"] for c in v["cau"] if not c["nang"] and re.search(r"khó khỏi|khó giữ|không lợi|không qua|rất nặng|nguy|cũng xấu|khó có công", c["nghia"])]
-    assert _doc("Càn", "Khôn", 1, "cau_tai")["viec"]["nhac"] == ""
+def test_cau_ve_benh_va_sinh_no_dang_nhu_moi_cau_sach():
+    """CEO chốt 25/12/2026: đưa lời sách như một tín hiệu để người xem để ý sức khỏe, không kèm lời nhắc y tế."""
+    cau = {c["nghia"]: c["nang"] for viec in ("benh_tat", "sinh_san") for tren, duoi, hao in product(QUAI, QUAI, range(1, 7))
+           for c in _doc(tren, duoi, hao, viec)["viec"]["cau"]}
+    for y in ("bệnh khó khỏi", "không lợi cho con", "không lợi cho mẹ", "quẻ Hỗ có tốt cũng xấu"):
+        assert [nang for nghia, nang in cau.items() if y in nghia] == [False], y
+    assert "thầy thuốc" not in json.dumps(_doc("Càn", "Khôn", 4, "benh_tat"), ensure_ascii=False)
 
 
 def test_loi_nhac_chi_co_cau_cua_sach():
