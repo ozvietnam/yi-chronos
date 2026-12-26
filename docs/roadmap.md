@@ -76,12 +76,15 @@
   - [x] Câu cặp sao Trung Châu bị rơi dấu ngoặc trong kho: PR #138, đã gộp và lên máy chủ 24/12 (gói `6a77d4dd`). Thử 40 lá trên trang thật, 4.341 câu: còn 1 câu trái lá
   - [ ] Ý 1045654: lời trích ghi "Thiên Đồng, Cự Môn", trang sách ghi "Thiên Đồng, Thái Âm" nên lọc sai lá. Chỉ một ý như vậy trong 61.779 ý có ghim; sửa kèm lần đổi sau
   - [x] **Luật vận hạn hiện sai cung, không lọc theo lá**: 55 dòng đã đọc tay thành bảng điều kiện, khớp mới hiện
-        ([ADR-0046](decisions/0046-loi-sach-ve-cac-cung-cua-van.md), nhánh `fix/tu-vi-luat-van-han`, chờ gộp). Trước đó 3.151 trên 3.451 lượt gắn lệch cung
+        ([ADR-0046](decisions/0046-loi-sach-ve-cac-cung-cua-van.md), PR #144, đã gộp và lên máy chủ 26/12, bản `68a3c92e`). Trước đó 3.151 trên 3.451 lượt gắn lệch cung
     - Còn: an thêm Lưu Xương, Lưu Khúc, Niên Giải; chồng sao lưu của đại vận lên năm
     - Kèm: 20 câu «Tử Vi Hàm Số» bị máy nối sai tên cung đã đặt lại. Sáu ý chép lại từ bảng lời sao (1037802, 1037805, 1038510, 1039128, 1039246, 1039252) chưa sửa
       trong kho; chỉ đường tìm sách của hội đồng còn có thể gặp
   - [ ] **`bien_tap.bo_hoa_la` còn để lọt câu nói sai sao hóa** (phiên "dev local" đo 26/12, CHƯA đo lại): 3.012 trên 22.355 cặp sai (13,5%) lọt, vì sao đứng cùng dòng với
         sao mang hóa, hoặc vì chữ "Lộc" trong "Quan Lộc", "Lộc Tồn". Hướng sửa: so với các cặp ghi nguyên văn trong dữ liệu; hàm này dùng cho mọi sage nên phải nhận đủ khuôn viết
+  - [ ] **Phần làm nóng lúc khởi động chạy trước bước chép dữ liệu** (thấy khi đưa #144 lên, 26/12): `api/main.py::_lam_nong` đọc `data/tu_vi/` trong khi
+        `remote_deploy.sh` mới chép tệp của gói sau đó chừng 8 giây. Tệp mới thì báo lỗi rồi tự lành; tệp đã có mà đổi nội dung thì tiến trình có thể giữ bản cũ trong bộ nhớ
+        tới lần khởi động sau (vd `build_mapping` với `y_mo_cua.json`). Hướng sửa: chép dữ liệu trước khi máy chủ web nhận việc
   - [ ] **"Quan Phù" là tên của hai sao** (官符 vòng Thái Tuế, 官府 vòng Bác Sĩ): câu "Quan Phù ở cung Tài Bạch…" hiện khi một trong hai đứng đó. Phải mở sách xem câu nói về sao nào.
         Lời về hạn của Quan Phù («Hàm Số», trang quét 198) chưa có trong `ham_so_han.json`, chờ cùng việc này
   - [ ] **Câu «Toàn Thư» bản dịch chữ Hán lọt lưới `bien_tap.cau_hop`** (cùng nguồn báo, CHƯA đo lại): câu kể nhiều sao chỉ cần một sao là qua, tên gọi tắt không được xét, bản dịch trùng nhau, ý cụt đầu. PR #142 đặt lưới tạm ở hội đồng; phiên ấy có danh sách 167 câu kèm lý do giữ hay bỏ

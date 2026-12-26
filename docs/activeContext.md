@@ -5,10 +5,11 @@
 **Cập nhật lần cuối:** 2026-12-26 bởi Claude (Fable 5.2)
 
 ## Phiên 2026-12-26 (tối): lời sách về các cung của đại vận, lưu niên — ADR-0046
-- **CEO:** "Sửa luôn". Nhánh `fix/tu-vi-luat-van-han`, **chờ CEO cho gộp và đưa lên**. Kho không đổi; bảng mới `data/tu_vi/luat_van_han.json` nằm trong gói.
+- **CEO:** "Sửa luôn". "Gộp và đưa lên". PR #144, **đã gộp và lên máy chủ 26/12** (`68a3c92e`). Kho không đổi; hai bảng mới `luat_van_han.json`, `sua_cung_ham_so.json` nằm trong gói.
 - **Sửa gì:** ba màn Đại vận, Lưu niên, Vận hạn trước gắn câu vào cung gốc cùng tên; nay đếm cung từ chỗ vận đang đứng, khớp sao mới hiện, có ghi vì sao.
-- **Lên máy chủ xong:** mở ba màn ấy bằng một lá nam, một lá nữ; mỗi câu phải có cung, lý do, trang sách.
-- **Việc kế:** câu «Toàn Thư» bản dịch chữ Hán lọt lưới (roadmap), và ý 1045654.
+- **Đã thử trên máy chủ:** chạy hàm của ba màn cho một lá nam, một lá nữ và 60 lá ngẫu nhiên: 324 câu, câu nào cũng có cung, lý do, trang; 24 lượt gọi trang thật
+  không câu «Hàm Số» nào sai cung. **Chưa nhìn ba màn trên trang thật** vì cần đăng nhập (đã nhìn ở bản xem thử trước khi gộp).
+- **Việc kế:** phần làm nóng lúc khởi động đọc dữ liệu trước khi chép xong (roadmap); câu «Toàn Thư» bản dịch chữ Hán lọt lưới; ý 1045654.
 
 ## Phiên 2026-12-26: máy tìm giờ sinh thêm lớp kiểm thứ hai; hội đồng có lưới cho câu bản dịch chữ Hán — ADR-0045
 - **CEO:** "Đưa dấu hiệu mới vào trang, sửa lỗi luôn". PR #142, **đã gộp và lên máy chủ 26/12** (`f4a6a11a`). Kho và tệp dữ liệu không đổi.
