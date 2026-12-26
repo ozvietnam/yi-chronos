@@ -84,6 +84,9 @@ const uv = (ma) => du.value?.ung_vien.find((u) => u.ma === ma);
 const tenGio = (u) => `giờ ${u.ten} (${u.khoang})`;
 const taLa = (u) => `Mệnh đóng ở cung ${u.menh}${u.chinh_tinh.length ? `, có ${u.chinh_tinh.join(", ")}` : ", không có chính tinh"}; Thân ở cung ${u.than_cu}.`;
 const soDaTraLoi = computed(() => Object.keys(traLoi).length);
+// Câu đầu tiên của phần kiểm thêm (vòng Thái Tuế, cung Thân, các quãng mười năm đã qua): đặt một dòng dẫn trước nó.
+const dauThem = computed(() => (du.value?.cau_hoi || []).findIndex((c) => c.nhom === "them"));
+const trang = (t) => (/^\d/.test(t) ? "tr. " : "") + t;
 
 const dong = computed(() => {
   const kq = du.value?.ket_qua;
@@ -182,15 +185,19 @@ function chon(u) {
           <li v-for="u in du.ung_vien" :key="u.ma"><b>Giờ {{ u.ten }}</b> ({{ u.khoang }}). {{ taLa(u) }}</li>
         </ul>
         <p>Trả lời theo con người bạn từ trước tới nay, đừng theo điều mình mong. Câu nào không rõ thì chọn “Khó nói”.</p>
-        <fieldset v-for="(c, i) in du.cau_hoi" :key="c.ma" class="tgs-chon tgs-cau">
-          <legend>{{ i + 1 }}. {{ c.cau }}<small v-if="c.tuy_chon"> (không rõ thì bỏ qua)</small></legend>
-          <label v-for="l in c.lua_chon" :key="l.gia_tri" :class="{ on: traLoi[c.ma] === l.gia_tri }"><input v-model="traLoi[c.ma]" type="radio" :name="`tgs-${c.ma}`" :value="l.gia_tri" />{{ l.nhan }}</label>
-          <details>
-            <summary>Vì sao hỏi câu này</summary>
-            <p>{{ c.vi_sao }}</p>
-            <blockquote v-for="(n, j) in c.nguon" :key="j">“{{ n.cau }}”<cite>«{{ n.sach }}», {{ n.tac_gia }}, {{ /^\d/.test(n.trang) ? "tr. " : "" }}{{ n.trang }}</cite></blockquote>
-          </details>
-        </fieldset>
+        <template v-for="(c, i) in du.cau_hoi" :key="c.ma">
+          <p v-if="i === dauThem" class="tgs-them">Phần kiểm thêm. Mấy câu từ đây trở xuống sách chỉ bảo xét thêm khi cần, nên máy tính mỗi câu nhẹ hơn các câu chính. Chúng giúp nhiều nhất khi còn hơn hai giờ để xét. Câu nào không rõ thì chọn “Khó nói”.</p>
+          <fieldset class="tgs-chon tgs-cau">
+            <legend>{{ i + 1 }}. {{ c.cau }}<small v-if="c.tuy_chon"> (không rõ thì bỏ qua)</small></legend>
+            <label v-for="l in c.lua_chon" :key="l.gia_tri" :class="{ on: traLoi[c.ma] === l.gia_tri }"><input v-model="traLoi[c.ma]" type="radio" :name="`tgs-${c.ma}`" :value="l.gia_tri" />{{ l.nhan }}</label>
+            <details>
+              <summary>Vì sao hỏi câu này</summary>
+              <p>{{ c.vi_sao }}</p>
+              <!-- `thuat`: ý của sách do trang rút gọn lại, không phải câu chép nguyên, nên không đặt trong ngoặc kép -->
+              <blockquote v-for="(n, j) in c.nguon" :key="j"><template v-if="n.thuat">Ý sách: {{ n.cau }}</template><template v-else>“{{ n.cau }}”</template><cite>«{{ n.sach }}», {{ n.tac_gia }}, {{ trang(n.trang) }}</cite></blockquote>
+            </details>
+          </fieldset>
+        </template>
         <p v-if="loi" role="alert" class="tgs-loi">{{ loi }}</p>
         <div class="tgs-nut">
           <button type="submit" class="chinh" :disabled="dangTai || !soDaTraLoi">{{ dangTai ? "Đang so…" : "Xem kết quả" }}</button>
@@ -222,7 +229,7 @@ function chon(u) {
           <summary>Sách còn ghi những cách khác, máy chưa dùng để chấm</summary>
           <div v-for="(y, i) in du.sach_con_ghi" :key="i">
             <p>{{ y.y }}</p>
-            <blockquote>“{{ y.nguon.cau }}”<cite>«{{ y.nguon.sach }}», {{ y.nguon.tac_gia }}, {{ y.nguon.trang }}</cite></blockquote>
+            <blockquote><template v-if="y.nguon.thuat">Ý sách: {{ y.nguon.cau }}</template><template v-else>“{{ y.nguon.cau }}”</template><cite>«{{ y.nguon.sach }}», {{ y.nguon.tac_gia }}, {{ trang(y.nguon.trang) }}</cite></blockquote>
             <p class="tgs-phu">Vì sao chưa chấm: {{ y.vi_sao_khong_cham }}</p>
           </div>
         </details>
@@ -255,6 +262,7 @@ function chon(u) {
 .tgs-chon input { flex: none; width: auto; min-height: 0; margin: 0; accent-color: var(--read-rule); }
 .tgs-chon.ngang .tgs-phu { flex: 1 1 100%; }
 .tgs-cau { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--read-border); }
+.tgs-them { margin: 18px 0 4px; padding: 10px 14px; border-left: 3px solid var(--read-note-accent); background: var(--read-note-bg); font-size: 0.95rem; }
 .tgs-phu { font-size: 0.9rem; color: var(--read-text-dim); }
 .tgs-loi { color: var(--accent-red); }
 .tgs-ghi, .tgs-gio { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--read-border); border-radius: 8px; background: var(--read-bg-soft); }

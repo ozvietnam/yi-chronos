@@ -465,6 +465,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-24 🎓 ĐIỀU KIỆN CỦA CÂU NẰM Ở MẤY CHỮ MỞ ĐẦU (ADR-0041, bổ sung)**: đọc trọn một lá mới thấy câu "Thiên Lương lạc hãm…" hiện ở chỗ sao ấy sáng; 85% số lá có ít nhất một câu cũ trái với lá. Bài học: (1) xét riêng phần mở đầu của LỜI SÁCH, đừng trộn với câu hỏi và lời diễn; (2) đọc tay hết câu bị bỏ: luật mới bỏ oan một câu kể từng cung ở phần lớn số lá mà bài kiểm vẫn xanh; (3) bài đo gọi cổng thật thì phải đòi mọi lượt thành công: em báo "86 trên 300 lá" trong khi giới hạn lượt gọi chỉ cho đo chừng 120 lá.
 
+- **2026-12-26 🎓 KHO CHỈ CÓ 167 CÂU THÌ ĐỌC HẾT RỒI MỚI ĐẶT LUẬT (ADR-0045)**: hỏi hội đồng "Bao giờ thì tôi giàu" trên một lá thật mới thấy sage đọc cung Mệnh thay vì cung Tài Bạch, và nhận câu sách mà lá không có điều kiện. Bài học: (1) phép kiểm "có một sao là nhận" cho lọt câu kể tám sao: câu kể một dãy thì phải đủ cả dãy; (2) trước khi viết luật lọc, đếm xem bao nhiêu câu tới được chỗ ấy: 167 câu thì đọc tay hết, luật đặt theo câu thật; (3) thêm chữ vào bảng nhận câu hỏi làm đổi tập câu chảy xuống khâu sau (thêm 45 câu), nên đo lại cả chuỗi: trong 45 câu ấy có câu nói về cung Mệnh bị xét quanh cung Tài Bạch; (4) lời trên trang nhắc lại một hằng số thì lấy thẳng từ hằng số: trang ghi "ít nhất ba năm" trong khi mã dùng năm năm; (5) con số "người trả lời đúng như sách" chỉ đo công cụ, không đo độ đúng trên người thật: ghi điều ấy ngay cạnh con số.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới
