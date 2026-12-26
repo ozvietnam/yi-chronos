@@ -239,8 +239,10 @@
    - [ ] Hội đồng: nối dữ liệu cho Chiêm tinh, Thần số rồi mới mời lại (Mai Hoa đã nối, ADR-0044)
    - [x] Hội đồng: nhận ra câu hỏi về tiền và về thời điểm ("Bao giờ thì tôi giàu"); câu bản dịch chữ Hán của «Toàn Thư» qua lưới điều kiện rồi mới
          tới sage (ADR-0045) — PR #142, đã gộp và lên máy chủ 26/12; đã đọc một bài sage Tử Vi thật trên máy chủ
-   - [ ] Hội đồng, việc còn lại sau ADR-0045: bảng điều kiện đọc tay cho 167 câu bản dịch chữ Hán (việc của phiên giữ kho câu); dòng đầu bảng mười
-         hai cung nói "sao ngoài bảng này là không có" trong khi mục đọc kỹ có câu về sao nhỏ (`la_cho_sage._bang_tu_vi`); một lượt hội đồng đủ nhiều sage
+   - [x] Hội đồng: dòng đầu bảng mười hai cung từng nói "sao ngoài bảng này là không có" trong khi mục đọc kỹ có câu về sao nhỏ; nay kể tên từng sao
+         bảng chịu trách nhiệm và nói riêng về sao nhỏ (`la_cho_sage._bang_tu_vi`, ADR-0045 bổ sung thứ hai) — PR #143
+   - [ ] Hội đồng, việc còn lại sau ADR-0045: bảng điều kiện đọc tay cho 167 câu bản dịch chữ Hán (việc của phiên giữ kho câu); bộ lọc câu gán Hóa
+         sai (`bien_tap.bo_hoa_la`) còn thưa, đã chuyển cho phiên Tử Vi; một lượt hội đồng đủ nhiều sage
 3. [ ] Nhập khoá Resend qua ⚙️ Cài đặt để thư đặt lại mật khẩu tới được người dùng — **CEO làm**
 4. [x] (Bỏ, xem ADR-0026) Đăng nhập lại Tailscale trên máy chủ (bước deploy CI qua Tailscale hỏng từ 20/12: "Logged out"; tạm đẩy tay
        bằng SSH công khai) — **chờ CEO**

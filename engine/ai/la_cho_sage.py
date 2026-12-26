@@ -62,14 +62,22 @@ def _la_doi_chieu(chart: dict) -> dict | None:
 
 def _bang_tu_vi(ls: dict) -> str:
     from engine.tu_vi.cau_sach import NGHIA_CUNG
-    o = {**ls["chinh_tinh"], **ls.get("phu_tinh", {}), **ls.get("sat_tinh", {})}
+    nhom = [ls["chinh_tinh"], ls.get("phu_tinh") or {}, ls.get("sat_tinh") or {}]
+    o = {s: v for n in nhom for s, v in n.items()}
+    hai_dau = (("Tuần", "tuan"), ("Triệt", "triet"))
     hoa = {sao: h for h, sao in (ls.get("tu_hoa") or {}).items()}
+    # Dòng đầu kể tên từng sao bảng chịu trách nhiệm, lấy từ chính các bảng dựng nên nó (ADR-0045, bổ sung). Mỗi lá còn hơn 80 sao nhỏ không
+    # nằm ở đây mà mục đọc kỹ bên dưới có câu về chúng, nên không được nói "sao ngoài bảng là không có". Mỗi nhóm một dòng: `bien_tap.bo_hoa_la`
+    # giữ câu "X hóa Lộc" khi MỘT dòng dữ liệu có cả tên X lẫn chữ "lộc", nên dòng có "Lộc Tồn" không được chứa sao nào mang được Hóa.
     dong = [f"Sinh năm {ls['year_stem']} {ls['year_branch']} (âm lịch), tháng {ls['lunar_month']}, ngày {ls['lunar_day']}, giờ {ls['hour_branch']}; "
-            f"{ls['gender']}. Cung Mệnh ở {ls['menh_branch']}, cung Thân ở {ls['than_branch']}.", "12 cung (sao ngoài bảng này là KHÔNG có ở cung ấy):"]
+            f"{ls['gender']}. Cung Mệnh ở {ls['menh_branch']}, cung Thân ở {ls['than_branch']}.",
+            "12 cung. Bảng ghi đủ vị trí của các sao sau đây, nên sao nào trong số này không ghi ở một cung thì KHÔNG có ở cung ấy:",
+            *(f"  · {', '.join(n)}" for n in (*nhom, [t for t, k in hai_dau if ls.get(k)]) if n),
+            "Các sao nhỏ khác không ghi trong bảng: chỉ nhắc tới một sao nhỏ khi các phần bên dưới ghi rõ nó ở cung nào."]
     for p in ls["palaces"]:
         b = p["branch_index"]
         sao = [f"{s} hóa {hoa[s]}" if s in hoa else s for s, v in o.items() if v == b]
-        them = [t for t, k in (("Tuần", "tuan"), ("Triệt", "triet")) if b in (ls.get(k) or [])]
+        them = [t for t, k in hai_dau if b in (ls.get(k) or [])]
         chinh = any(v == b for v in ls["chinh_tinh"].values())
         dong.append(f"- {p['name']} ở {p['branch']} ({NGHIA_CUNG.get(p['name'], '')}{'; cung Thân cũng ở đây' if b == ls['than_index'] else ''}): "
                     + (", ".join(sao + them) or "không có sao") + ("" if chinh else "; không có chính tinh, đọc theo cung đối diện"))

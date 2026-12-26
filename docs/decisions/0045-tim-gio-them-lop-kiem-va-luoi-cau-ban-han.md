@@ -1,7 +1,8 @@
 # ADR-0045: Máy tìm giờ sinh thêm lớp kiểm thứ hai; câu bản dịch chữ Hán qua lưới rồi mới tới hội đồng
 
 - **Ngày:** 2026-12-26
-- **Trạng thái:** CEO lệnh đưa vào trang ngày 26/12; PR #142, đã gộp và lên máy chủ 26/12 (`f4a6a11a`); kết quả thử trên máy chủ ở cuối trang
+- **Trạng thái:** CEO lệnh đưa vào trang ngày 26/12; PR #142, đã gộp và lên máy chủ 26/12 (`f4a6a11a`); kết quả thử trên máy chủ ở cuối trang.
+  Bổ sung thứ hai (dòng đầu bảng mười hai cung của hội đồng): PR #143, CEO lệnh sửa và gộp ngày 26/12
 - **Người quyết:** CEO Thắng ("Đưa dấu hiệu mới vào trang, sửa lỗi luôn"); Claude (cách làm)
 - **Nối tiếp:** [ADR-0033](0033-tim-gio-sinh-theo-sach-va-gio-dong-ho-1943-1975.md) (tìm giờ sinh theo sách),
   [ADR-0028](0028-bai-tra-xu-chi-noi-lai-cau-hop-la.md) (hội đồng chỉ nhận câu hợp lá)
@@ -130,9 +131,57 @@ Gộp PR #142 rồi đưa lên bằng tay như mọi lần (GitHub chỉ dựng 
 - **Một bài sage Tử Vi thật** (máy viết của trang): bài đọc cung Tài Bạch và vận 44–53 tuổi của lá giả. So từng sao, từng cung, bốn sao đổi tính và
   mốc tuổi trong bài với khối dữ liệu: khớp cả.
 
-Hai chỗ lộ ra khi đọc khối dữ liệu của bài ấy, chưa sửa:
+Hai chỗ lộ ra khi đọc khối dữ liệu của bài ấy:
 
 1. Bảng mười hai cung (`la_cho_sage._bang_tu_vi`) chỉ kể chính tinh, sáu cát tinh, sáu sát tinh, Lộc Tồn, Tuần, Triệt, nhưng dòng đầu bảng nói
-   "sao ngoài bảng này là KHÔNG có ở cung ấy". Mục đọc kỹ bên dưới lại có câu về Thiên Mã ở chính cung ấy. Dòng đầu bảng phải nói hẹp lại, hoặc bảng
-   kể thêm sao nhỏ có câu sách.
-2. Câu về Thiên Mã mang ghi chú của máy ("ban tu-vi-ham-so ghi muc nay…") và là câu về hạn. Đã chuyển cho phiên Tử Vi.
+   "sao ngoài bảng này là KHÔNG có ở cung ấy". Mục đọc kỹ bên dưới lại có câu về Thiên Mã ở chính cung ấy. Đã sửa, xem mục bổ sung thứ hai.
+2. Câu về Thiên Mã mang ghi chú của máy ("ban tu-vi-ham-so ghi muc nay…") và là câu về hạn. Đã chuyển cho phiên Tử Vi. Tra kho thì chỉ có một
+   dòng như vậy (bảng `sao_noi_dung`, dòng 16081, và ý tách ra từ nó): nguyên văn sách ghi "c) ở Hạn", nên đây là việc sửa một dòng dữ liệu.
+
+## Bổ sung thứ hai (26/12, đêm): dòng đầu bảng mười hai cung — PR #143
+CEO: "Sửa luôn rồi gộp chung đi em."
+
+**Lỗi rộng hơn một câu về Thiên Mã.** Bảng kể 27 sao cùng Tuần, Triệt; mỗi lá còn hơn 80 sao nhỏ. Đo trên 120 lá giả, mỗi lá ba câu hỏi (tính
+cách, tiền, cưới): 230 trên 360 khối dữ liệu có ít nhất một câu sách về một sao nhỏ đứng ở chính cung đang đọc (Hồng Loan, Thiên Khốc, Thiên Diêu,
+Quan Phù, Cô Thần, Thiên Mã…). Dòng đầu cũ bảo sage rằng sao ấy không có ở cung, câu sách ngay bên dưới nói có. Ở bài thử trên máy chủ, sage đã bỏ
+qua câu về Thiên Mã.
+
+**Chọn nói hẹp lại, không kể thêm sao nhỏ vào bảng.** Đưa thêm hơn 80 tên sao không kèm nghĩa là mời máy viết tự đặt nghĩa (ADR-0021, 0028). Phần
+đầu bảng nay là:
+
+```
+12 cung. Bảng ghi đủ vị trí của các sao sau đây, nên sao nào trong số này không ghi ở một cung thì KHÔNG có ở cung ấy:
+  · Tử Vi, Thiên Cơ, … (mười bốn chính tinh)
+  · Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt
+  · Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Lộc Tồn
+  · Tuần, Triệt
+Các sao nhỏ khác không ghi trong bảng: chỉ nhắc tới một sao nhỏ khi các phần bên dưới ghi rõ nó ở cung nào.
+```
+
+- Tên sao ở phần đầu lấy từ chính ba bảng dựng nên mười hai hàng (`chinh_tinh`, `phu_tinh`, `sat_tinh`), không gõ tay. Lá thiếu nhóm nào thì phần
+  đầu không hứa nhóm ấy.
+- Mỗi nhóm một dòng, và phải giữ như vậy. Bộ lọc sau khi viết (`bien_tap.bo_hoa_la`) giữ câu "X hóa Lộc" khi có một dòng dữ liệu chứa cả tên X lẫn
+  chữ "lộc". Dồn mọi sao vào một dòng thì chữ "Lộc" của "Lộc Tồn" đứng chung dòng với mười tám sao mang được Hóa, và câu gán Hóa sai lọt lưới.
+
+**Đo sau khi sửa** (cùng 120 lá giả): phần đầu và mười hai hàng khớp lá ở cả 120 lá. 388 câu về sao nhỏ ở các phần dưới bảng, câu nào cũng nói về
+sao thật sự đứng ở cung đang đọc. Phần đầu bảng dài thêm 479 ký tự; cả khối dữ liệu dài trung bình 6.021 ký tự.
+
+**Kiểm.** `tests/test_la_cho_sage.py` thêm ba bài (27 bài): phần đầu kể đúng các sao của ba bảng và mười hai hàng khớp lá theo cả hai chiều; không
+dòng nào của phần đầu làm câu gán Hóa sai lọt bộ lọc; lá thiếu nhóm sao thì phần đầu không hứa nhóm ấy. Bài kiểm cũ "sage thấy đủ mười hai cung" nay
+tìm mười bốn chính tinh trong mười hai hàng, vì phần đầu cũng có tên sao. Phá thử bảy cách sửa sai (trả dòng đầu cũ; dồn các nhóm vào một dòng; hứa
+Tuần, Triệt khi lá không có; bảng bỏ nhóm sát tinh; bỏ dòng nói về sao nhỏ; bảng thêm sao lẻ; phần đầu kể thiếu một sao): bài kiểm bắt cả bảy.
+
+**Tìm ra trên đường, không nằm trong tệp này, đã chuyển cho phiên Tử Vi:**
+
+- `bien_tap.bo_hoa_la` xét theo từng dòng nên thưa hơn lời mô tả của chính nó ("chỉ giữ khi dữ liệu có một dòng ghi đúng sao ấy với đúng Hóa ấy").
+  Trên 360 khối ấy, khối nào cũng còn ít nhất một cặp (sao, Hóa) sai mà bộ lọc giữ: 3.012 trên 22.355 cặp sai có thể viết (13,5%), trung bình 8,4
+  cặp mỗi khối. Nguyên do, tính theo dòng đầu tiên làm cặp ấy lọt: sao đứng cùng cung với một sao mang Hóa nên nằm chung một hàng của bảng (1.323);
+  tên cung "Quan Lộc" và sao "Lộc Tồn" có chữ "Lộc" (908); câu sách dùng "lộc", "quyền", "khoa", "kỵ" theo nghĩa thường hoặc nêu "Hóa Kỵ" như một
+  điều kiện (781). Hàm này cũng đứng sau các bài viết qua `bien_tap.viet`; ở đó chưa đo.
+- "Quan Phù" là tên của hai sao ở hai vòng (vòng Thái Tuế và vòng Bác Sĩ). Câu "Quan Phù ở cung Tài Bạch" hiện khi một trong hai sao đứng ở cung ấy
+  (23 trên 120 lá). Phải mở sách xem câu ấy nói về sao nào.
+
+**Bài học.** Lời phủ định trong lời dặn máy viết ("sao ngoài bảng này là không có") chỉ được rộng đúng bằng thứ bảng thật sự kể, và tên phải lấy từ
+dữ liệu dựng bảng. Lỗi này lộ ra từ một câu về Thiên Mã, đo nhiều lá mới thấy gần hai phần ba số khối tự trái nhau. Sửa một dòng của lời dặn thì
+phá thử cả bộ lọc đứng sau nó: gom tên sao về một dòng là mở lại lỗ cho câu gán Hóa sai. Con số ước lượng cũng phải đếm lại: phần đầu bảng dài
+thêm 479 ký tự, bản nháp của mục này ghi "chừng 330".

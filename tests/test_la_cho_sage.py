@@ -34,13 +34,80 @@ def _loi_nhac(monkeypatch, ma, chart, cau_hoi):
     return gui["nguoi"], r.content
 
 
+def _dau_va_hang(bang12: str) -> tuple[list[str], dict[str, list[str]]]:
+    """Tách bảng mười hai cung của sage Tử Vi: (các dòng đầu bảng, {tên cung: các mục ghi ở cung ấy, đã bỏ chữ "hóa …"})."""
+    dong = bang12.split("\n")
+    i = next(k for k, d in enumerate(dong) if d.startswith("12 cung"))
+    j = next(k for k, d in enumerate(dong) if d.startswith("- "))
+    hang = {}
+    for d in dong[j:j + 12]:
+        ten, sau = d[2:].split(" ở ", 1)
+        muc = sau.split("): ", 1)[1].replace("; không có chính tinh, đọc theo cung đối diện", "")
+        hang[ten] = [] if muc == "không có sao" else [m.split(" hóa ")[0] for m in muc.split(", ")]
+    return dong[i:j], hang
+
+
+def _sao_dau_bang_ke(dau: list[str]) -> list[str]:
+    return [t for d in dau[1:] if d.startswith("  · ") for t in d[4:].split(", ")]
+
+
 def test_sage_tu_vi_thay_du_muoi_hai_cung(monkeypatch, la):
     nguoi, bai = _loi_nhac(monkeypatch, "tu_vi", la[0], "Tính cách của tôi?")
+    bang12 = S._bang_tu_vi(la[0]["tu_vi"])
+    assert bang12 in nguoi
+    hang = _dau_va_hang(bang12)[1]                             # dòng đầu bảng cũng kể tên sao, nên phải tìm trong mười hai dòng cung
     for sao in CHINH:
-        assert sao in nguoi
+        assert sum(sao in muc for muc in hang.values()) == 1, sao
     assert "- Mệnh ở Hợi" in nguoi and "Liêm Trinh, Tham Lang" in nguoi and "- Phụ Mẫu ở Tý" in nguoi
     assert "thap_than" not in nguoi and "```json" not in nguoi
     assert bai == "Mệnh có Liêm Trinh."                       # người này Thái Dương hóa Lộc: câu gán sai bị bỏ
+
+
+def test_bang_muoi_hai_cung_chi_noi_vang_cho_sao_no_ke(la):
+    """Dòng đầu bảng từng ghi "sao ngoài bảng này là KHÔNG có ở cung ấy", trong khi bảng chỉ kể 27 sao cùng Tuần, Triệt. Mỗi lá còn hơn 80 sao
+    nhỏ, và mục đọc kỹ bên dưới có câu về chúng: bài thử 26/12/2026 có câu về Thiên Mã ở đúng cung mà bảng bảo là không có. Nay dòng đầu kể tên
+    từng sao bảng chịu trách nhiệm, lấy từ chính dữ liệu dựng bảng, và nói riêng về sao nhỏ."""
+    for c in la:
+        ls = c["tu_vi"]
+        dau, hang = _dau_va_hang(S._bang_tu_vi(ls))
+        o = {**ls["chinh_tinh"], **ls["phu_tinh"], **ls["sat_tinh"]}
+        ke = _sao_dau_bang_ke(dau)
+        assert ke == [*o, "Tuần", "Triệt"] and len(ke) == 29
+        assert "sao nào trong số này không ghi ở một cung thì KHÔNG có ở cung ấy" in dau[0] and "sao ngoài bảng này" not in "\n".join(dau)
+        assert len(hang) == 12
+        for p in ls["palaces"]:                               # lời hứa đúng cả hai chiều: sao được kể thì ghi đúng cung, không ghi thì không có
+            b = p["branch_index"]
+            that = {s for s, v in o.items() if v == b} | {t for t, k in (("Tuần", "tuan"), ("Triệt", "triet")) if b in ls[k]}
+            assert set(hang[p["name"]]) == that, (p["name"], hang[p["name"]], that)
+        nho = {t for k in S._BANG_SAO for t in (ls.get(k) or {})} - set(o)
+        assert len(nho) > 50 and not nho & set(ke) and not nho & {m for muc in hang.values() for m in muc}
+        assert dau[-1].startswith("Các sao nhỏ khác không ghi trong bảng") and "khi các phần bên dưới ghi rõ nó ở cung nào" in dau[-1]
+
+
+def test_dong_dau_bang_khong_mo_cua_cho_cau_gan_hoa_sai(la):
+    """Bộ lọc sau khi viết (`bien_tap.bo_hoa_la`) giữ câu "X hóa Lộc" khi có MỘT dòng dữ liệu chứa cả tên X lẫn chữ "lộc". Dòng đầu bảng nay kể tên
+    sao, nên không dòng nào của nó được vừa có sao mang được Hóa vừa có chữ của một Hóa, kể cả chữ "Lộc" trong "Lộc Tồn"."""
+    from engine.tu_vi import cau_sach
+    from engine.tu_vi.bien_tap import bo_hoa_la
+    mang_hoa = [*CHINH, "Văn Xương", "Văn Khúc", "Tả Phù", "Hữu Bật"]
+    assert all(cau_sach._SAO_HOA.search(f"{s} hóa Lộc") for s in mang_hoa) and not cau_sach._SAO_HOA.search("Lộc Tồn hóa Lộc")
+    for c in la:
+        dau = "\n".join(_dau_va_hang(S._bang_tu_vi(c["tu_vi"]))[0])
+        assert "Lộc Tồn" in dau and "Văn Khúc" in dau
+        for s in mang_hoa:
+            for h in ("Lộc", "Quyền", "Khoa", "Kỵ"):
+                assert bo_hoa_la(f"{s} hóa {h} nên việc này thuận.", dau) == "", (s, h)
+
+
+def test_bang_cua_la_thieu_nhom_sao_khong_hua_qua_dieu_no_co(la):
+    import copy
+    ls = copy.deepcopy(la[0]["tu_vi"])
+    for k in ("phu_tinh", "sat_tinh", "tuan", "triet"):
+        ls.pop(k, None)
+    dau, hang = _dau_va_hang(S._bang_tu_vi(ls))
+    assert _sao_dau_bang_ke(dau) == list(ls["chinh_tinh"]) and len(hang) == 12
+    assert not any(t in "\n".join(dau) for t in ("Lộc Tồn", "Tuần", "Triệt", "Tả Phù", "Kình Dương"))
+    assert {m for muc in hang.values() for m in muc} == set(ls["chinh_tinh"])
 
 
 def test_moi_mon_dua_dung_du_lieu_cua_minh(monkeypatch, la):
