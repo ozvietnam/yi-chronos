@@ -118,9 +118,6 @@ const sao = computed(() => (tam.value?.sao || []).join(", ") || "Vô Chính Di�
           <li v-for="(s, i) in tam.sao_nguon || []" :key="'s' + i">
             {{ s.sao }}: {{ s.dich }} <em>({{ s.nguon }})</em>
           </li>
-          <li v-for="(r, i) in tam.cung_rules || []" :key="'r' + i">
-            Nguyên tắc đọc cung {{ blk.cung_tam }}: {{ r.rule }} <em>({{ r.nguon }})</em>
-          </li>
         </ul>
         <p v-if="blk.phu_tro?.length" class="cd-why">
           <b>Cung đối chiếu thêm:</b>

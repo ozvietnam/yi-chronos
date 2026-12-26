@@ -192,6 +192,7 @@ tests/test_tu_vi_goc_khi.py
 tests/test_tu_vi_goc_tu_hoa.py
 tests/test_tu_vi_khop_la.py
 tests/test_tu_vi_loi_han.py
+tests/test_tu_vi_luat_van.py
 tests/test_tu_vi_lunar_year_boundary.py
 tests/test_tu_vi_muoi_hai_cung.py
 tests/test_tu_vi_ngu_hanh_nen.py

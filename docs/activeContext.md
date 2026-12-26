@@ -4,6 +4,12 @@
 
 **Cập nhật lần cuối:** 2026-12-26 bởi Claude (Fable 5.2)
 
+## Phiên 2026-12-26 (tối): lời sách về các cung của đại vận, lưu niên — ADR-0046
+- **CEO:** "Sửa luôn". Nhánh `fix/tu-vi-luat-van-han`, **chờ CEO cho gộp và đưa lên**. Kho không đổi; bảng mới `data/tu_vi/luat_van_han.json` nằm trong gói.
+- **Sửa gì:** ba màn Đại vận, Lưu niên, Vận hạn trước gắn câu vào cung gốc cùng tên; nay đếm cung từ chỗ vận đang đứng, khớp sao mới hiện, có ghi vì sao.
+- **Lên máy chủ xong:** mở ba màn ấy bằng một lá nam, một lá nữ; mỗi câu phải có cung, lý do, trang sách.
+- **Việc kế:** câu «Toàn Thư» bản dịch chữ Hán lọt lưới (roadmap), và ý 1045654.
+
 ## Phiên 2026-12-26: máy tìm giờ sinh thêm lớp kiểm thứ hai; hội đồng có lưới cho câu bản dịch chữ Hán — ADR-0045
 - **CEO:** "Đưa dấu hiệu mới vào trang, sửa lỗi luôn". Nhánh `feat/gio-sinh-dau-hieu-them`, đưa lên theo lệnh ấy khi kiểm tra tự động xanh. Kho và tệp dữ liệu không đổi.
 - **Tìm giờ sinh:** thêm vòng Thái Tuế của Mệnh và của Thân, cung Thân đóng, các quãng đại vận đã qua (`engine/gio_sinh/tim_gio.py`, lớp `nhom: "them"`).

@@ -17,6 +17,7 @@ Engine 0-LLM (xương tất định); LLM chỉ BIÊN TẬP block này ở tần
 """
 from __future__ import annotations
 
+import re
 import sqlite3
 from functools import lru_cache
 from pathlib import Path
@@ -43,44 +44,6 @@ _HOA_NGHIA = {
     "Khoa": "được soi sáng, danh tiếng, quý nhân",
     "Kỵ": "vướng mắc, cần cẩn trọng, chỗ hao tâm",
 }
-
-# Nguyên tắc ĐỌC CUNG khi nó là cung VẬN (Thể-Dụng per-cung) — TRÍCH có nguồn từ sách
-# phục chế Trung Châu phái (#3 dày kho fine-grained, 2026-07-14). Cung CHƯA có trích rõ
-# → KHÔNG bịa (quote-or-silence): engine để trống, tầng LLM không luận thêm.
-_CUNG_VAN_NGHIA = {
-    "Thiên Di": {
-        "rule": "Cung Thiên Di của vận tốt → nên tìm cơ hội xuất ngoại / đổi chỗ ở / đổi "
-                "việc để phát triển; kỳ này quan-sát việc đi lại, dời chuyển hoàn cảnh.",
-        "nguon": "Trung Châu phái (Vương Đình Chi)"},
-    "Tật Ách": {
-        "rule": "Cung Tật Ách của lưu niên/đại vận gặp Thiên Hình + Lưu Dương xung → đề "
-                "phòng phẫu thuật; ưa gặp Thiên Thọ → dù bệnh nặng cũng dễ gặp thầy giỏi, chữa khỏi.",
-        "nguon": "Trung Châu phái (Vương Đình Chi)"},
-    "Tài Bạch": {
-        "rule": "Gặp sát-kỵ ở cung Tài Bạch của vận, CHỚ vội võ đoán tài vận xấu — phải xét "
-                "kỹ tổ hợp; ứng nghiệm có khi là thu nhập tăng nhưng tiền lời đến chậm.",
-        "nguon": "Trung Châu phái (Vương Đình Chi)"},
-    "Điền Trạch": {
-        "rule": "Hồng Loan / Thiên Hỉ đến cung Điền Trạch lưu niên → thêm nhân khẩu (sinh "
-                "con, người đến ở); gặp thêm Tả Phụ, Hữu Bật → có khách đến tá túc.",
-        "nguon": "Trung Châu phái (Vương Đình Chi)"},
-    "Tử Tức": {
-        "rule": "Lưu niên gặp Lưu Xương - Lưu Khúc hội chiếu + cung Tử Tức lưu niên cát lợi "
-                "→ thuận việc sinh nở (mẹ tròn con vuông).",
-        "nguon": "Trung Châu phái (Vương Đình Chi)"},
-    "Nô Bộc": {
-        "rule": "Cung Giao Hữu (Nô Bộc) của vận cát → người dưới quyền đồng cam cộng khổ, "
-                "chung mục tiêu; gặp sát-kỵ → tranh chấp, bất hòa trong công việc. Đây cũng "
-                "là cung CỐ ĐỊNH của THIÊN THƯƠNG (天傷) — vận đi tới + hội sát-kỵ chủ hư hao.",
-        "nguon": "Trung Châu phái (Vương Đình Chi)"},
-    "Phụ Mẫu": {
-        "rule": "Bạch Hổ ở cung Phụ Mẫu của lưu niên → chủ hung tang (tang chế); kỳ này "
-                "quan-sát sức khỏe / quan hệ với bậc trên.",
-        "nguon": "Trung Châu phái (Vương Đình Chi)"},
-}
-# Bổ sung cho Tật Ách: cung CỐ ĐỊNH của THIÊN SỨ (天使) + đọc theo ngũ hành tạng (dưới).
-_CUNG_VAN_NGHIA["Tật Ách"]["rule"] += (" Đây là cung CỐ ĐỊNH của THIÊN SỨ (天使, 'truyền "
-    "tống chi thần'); vận tới + hội sát-kỵ → cổ thư chủ bệnh ách, phá bại (đọc để DƯỠNG).")
 
 # ══ Bộ sao "THỜI ĐIỂM HƯ-HAO" (2026-07-22, rút từ 1 ca luận hồi cứu) ══════════════════
 # Cổ thư đánh dấu "hạn" KHÔNG bằng Thất Sát (tướng tinh — chỉ KHUẾCH ĐẠI), mà bằng bộ cố
@@ -124,6 +87,16 @@ def _db() -> "sqlite3.Connection | None":
         return None
 
 
+_CHU_MAY = r"(?:OCR|[Gg]hi ch[uú]|tu-vi-ham-so|\bgap\b)"
+_TRONG_NGOAC = r"(?:[^()]|\([^()]*\))*"                      # cho phép một lớp ngoặc nằm trong
+_GHI_CHU_MAY = re.compile(rf"\s*(?:\[[^\[\]]*{_CHU_MAY}[^\[\]]*\]|\([^()]*{_CHU_MAY}{_TRONG_NGOAC}\))")
+
+
+def _bo_ghi_chu_may(chu: str) -> str:
+    """Gỡ ghi chú trong ngoặc của máy lúc nhập kho ("lỗi OCR của…", "Ghi chú đối chiếu…"): không phải lời sách, khách không cần thấy."""
+    return re.sub(r"\s+([.,;:])", r"\1", _GHI_CHU_MAY.sub("", chu)).strip()
+
+
 def _grounded_sao(sao: str, cung: Optional[str] = None, limit: int = 2) -> list[dict]:
     """Nội dung sao ĐÃ DUYỆT (founder_verified=1). Ưu tiên lớp 'cung' nếu có tên cung,
     fallback 'def'. [] nếu không có nguồn (quote-or-silence)."""
@@ -137,41 +110,16 @@ def _grounded_sao(sao: str, cung: Optional[str] = None, limit: int = 2) -> list[
                 "SELECT dich_thuan_viet, nguon_book FROM sao_noi_dung "
                 "WHERE sao_vi=? AND lop='cung' AND cung=? AND founder_verified=1 "
                 "AND dich_thuan_viet!='' LIMIT ?", (sao, cung, limit)).fetchall()
-            out += [{"sao": sao, "dich": r[0], "nguon": r[1], "lop": "cung"} for r in rows]
+            out += [{"sao": sao, "dich": _bo_ghi_chu_may(r[0]), "nguon": r[1], "lop": "cung"} for r in rows]
         if len(out) < limit:
             rows = conn.execute(
                 "SELECT dich_thuan_viet, nguon_book FROM sao_noi_dung "
                 "WHERE sao_vi=? AND lop='def' AND founder_verified=1 "
                 "AND dich_thuan_viet!='' LIMIT ?", (sao, limit - len(out))).fetchall()
-            out += [{"sao": sao, "dich": r[0], "nguon": r[1], "lop": "def"} for r in rows]
+            out += [{"sao": sao, "dich": _bo_ghi_chu_may(r[0]), "nguon": r[1], "lop": "def"} for r in rows]
     except Exception:
         return []
     return out
-
-
-def _cung_van_rules(cung: str, tang_key: str, limit: int = 3) -> list[dict]:
-    """Nguyên tắc đọc cung <cung> khi là cung VẬN — từ bảng van_han_nguon (đã atomize +
-    duyệt, founder_verified=1), khớp tầng (tang_key hoặc 'all'). Fallback seed hardcoded
-    nếu bảng chưa có / rỗng. Trả [{rule, nguon, quote_goc, tang}] (quote-or-silence)."""
-    conn = _db()
-    rules: list[dict] = []
-    if conn is not None:
-        try:
-            rows = conn.execute(
-                "SELECT rule, nguon_book, quote_goc, tang FROM van_han_nguon "
-                "WHERE cung=? AND founder_verified=1 AND (tang=? OR tang='all') "
-                "ORDER BY (tang='all') ASC, id ASC LIMIT ?", (cung, tang_key, limit)).fetchall()
-            rules = [{"rule": r[0], "nguon": r[1], "quote_goc": r[2] or "", "tang": r[3]} for r in rows]
-        except Exception:
-            rules = []
-    if not rules and cung in _CUNG_VAN_NGHIA:      # seed hardcoded (khi bảng chưa atomize)
-        h = _CUNG_VAN_NGHIA[cung]
-        rules = [{"rule": h["rule"], "nguon": h["nguon"], "quote_goc": "", "tang": "all"}]
-    return rules
-
-
-_TANG_KEY = {"Đại Vận": "dai_van", "Lưu Niên": "luu_nien", "Lưu Nguyệt": "luu_nguyet",
-             "Tuần": "luu_nguyet", "Lưu Nhật": "luu_nguyet"}
 
 
 def _palace_at(la_so: dict, branch_index: int) -> "dict | None":
@@ -444,8 +392,6 @@ def _the_dung_block(la_so: dict, active_branch_index: int, tang: str) -> dict:
         # TAM PHƯƠNG TỨ CHÍNH (cổ pháp "còn phải xem lục xung tam hợp chiếu"): đối cung
         # (xung) + 2 cung tam hợp HỘI CHIẾU vào cung vận — không đọc cung lẻ.
         "hoi_chieu": _tam_phuong(la_so, active_branch_index),
-        # #3: nguyên tắc đọc cung này khi là cung VẬN — LIST có nguồn (rỗng nếu chưa trích).
-        "cung_van_rules": _cung_van_rules(palace_name, _TANG_KEY.get(tang, "all")),
     }
     # Bộ sao thời-điểm hư-hao (Thiên Thương @Nô Bộc / Thiên Sứ @Tật Ách) + hội sát → cảnh
     # báo DƯỠNG SINH grounded (chỉ hiện khi thực sự "động"; Iron #9: không đoán tử).
@@ -758,10 +704,10 @@ def luu_nhat_block(la_so: dict, solar_year: int, solar_month: int, solar_day: in
 # ── Dựng block cho 1 tầng bất kỳ (dispatch) ───────────────────────────────────
 def build_block(la_so: dict, tang: str, **kw) -> dict:
     """Dispatch: tang ∈ {dai_van, luu_nien, luu_nguyet, tuan, luu_nhat}."""
-    if tang == "dai_van":
-        return dai_van_block(la_so, int(kw["cycle_index"]))
-    if tang == "luu_nien":
-        return luu_nien_block(la_so, int(kw["year"]))
+    from engine.tu_vi import luat_van
+    if tang in luat_van.TANG:                        # sách có lời riêng cho các cung của đại vận, của lưu niên (ADR-0046)
+        blk = dai_van_block(la_so, int(kw["cycle_index"])) if tang == "dai_van" else luu_nien_block(la_so, int(kw["year"]))
+        return {**blk, **luat_van.cho_khoi(la_so, blk)}
     if tang == "luu_nguyet":
         return luu_nguyet_block(la_so, int(kw["year"]), int(kw["month"]))
     if tang == "tuan":
@@ -818,9 +764,9 @@ def block_to_source_text(blk: dict) -> str:
                 lines.append(f"  · {s['sao']}: {s['dich']} (nguồn: {s['nguon']})")
     cvr = blk.get("cung_van_rules") or []
     if cvr:
-        lines.append(f"### Đọc cung {blk['cung_the']} khi là cung vận (nguyên tắc CÓ NGUỒN):")
+        lines.append("### Lời sách về các cung tính theo vận này (đã khớp lá):")
         for r in cvr:
-            lines.append(f"- {r['rule']} (nguồn: {r['nguon']})")
+            lines.append(f"- {r['cung']}: {r['rule']} (vì {r['vi_sao']}; nguồn: {r['nguon']})")
     if blk.get("sao_nguon"):
         lines.append("### Sao tại cung vận Mệnh — nội dung CÓ NGUỒN (chỉ dùng ý này):")
         for s in blk["sao_nguon"]:
@@ -1139,22 +1085,6 @@ def _y_sao(sao_nguon: list[dict] | None, la: dict, cung: str, o: int) -> list[st
     return [f"- {s['sao']}: {y}" for s in sao_nguon or [] if (y := bien_tap.loc_y(s["dich"], la, cung=cung, o=o, sao=s["sao"], van=True))]
 
 
-def _luat_hop(blk: dict, la: dict, o: int) -> list[str]:
-    """Luật đọc cung vận: chỉ giữ khi mọi sao nó nhắc đang đứng ở cung này và mọi sao đổi tính nó nhắc có thật trong tầng đang đọc."""
-    from engine.tu_vi import bien_tap
-    from engine.tu_vi import cau_sach as C
-    from engine.tu_vi.khop_la import _SAO_NHO, TEN_VN
-    o_day, hoa = bien_tap.sao_o(la, o), {(h["sao"], h["hoa"].lower()) for h in blk.get("tu_hoa_van") or []}
-    ten = set(TEN_VN.values()) | set(_SAO_NHO)
-    ra = []
-    for r in blk.get("cung_van_rules") or []:
-        y = r["rule"]
-        if (bien_tap.cau_hop(y, la, cung=blk["cung_the"], o=o, van=True) and all(s in o_day for s in ten if s in y)
-                and all((s, h.lower().replace("kị", "kỵ")) in hoa for s, h in C._SAO_HOA.findall(y))):
-            ra.append(f"- {y}")
-    return ra
-
-
 def _nguon_gon(blk: dict, la: dict, la_so: dict) -> str:
     """Nguồn cho máy viết: cùng dữ kiện với `block_to_source_text` nhưng bằng lời thường và đã bỏ câu không hợp lá.
 
@@ -1197,8 +1127,8 @@ def _nguon_gon(blk: dict, la: dict, la_so: dict) -> str:
         dong += [f"\nÝ sách về các sao ở cung {blk['cung_the']}:", *y]
     if loi := blk.get("loi_sach"):
         dong += ["\nLời sách riêng cho các sao gặp trong hạn này (chỉ giải nghĩa, không khẳng định là sẽ xảy ra):", *(f"- {x['sao']}: {x['loi']} ({x['nguon']})" for x in loi)]
-    if luat := _luat_hop(blk, la, o):
-        dong += ["\nÝ sách khi vận đi qua cung này:", *luat]
+    if luat := blk.get("cung_van_rules"):
+        dong += ["\nÝ sách về các cung tính theo vận này (cung đếm từ chỗ vận đang đứng, không phải cung gốc):", *(f"- {r['cung']}: {r['rule']}" for r in luat)]
     if hc := blk.get("hoi_chieu"):
         dong += ["\nCác cung chiếu tới:", *(f"- {h['quan_he']}: cung {cung(h['cung'])}, {sao(h['sao'])}" for h in hc)]
     if hoa := [h for h in blk.get("tu_hoa_van") or [] if not h["cung"].startswith("(")]:
