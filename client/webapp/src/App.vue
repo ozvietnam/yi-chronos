@@ -662,10 +662,11 @@ onBeforeUnmount(() => {
           :steps="[
             'Nghĩ rõ một việc đang thật sự bận lòng. Mỗi việc chỉ hỏi một lần.',
             'Chọn thời điểm, hoặc để nguyên giờ hiện tại, rồi bấm gieo.',
-            'Đọc ba quẻ: việc đang thế nào, bên trong ra sao, có thể đổi về đâu.',
+            'Đọc lời quẻ trước, rồi mới tới bên bạn, bên việc và điều nghe thấy lúc hỏi.',
             'Ghi lại vài dòng để tuần sau mở ra đối chiếu.'
           ]"
         />
+        <MaiHoaCastPanel />
         <LuuVanDashboard />
 
         <details>
@@ -681,8 +682,6 @@ onBeforeUnmount(() => {
           </summary>
           <NhatKyVanPanel />
         </details>
-
-        <MaiHoaCastPanel />
 
         <h3 style="color: #fcd34d; font-size: 0.95rem; margin-top: 1.5rem; border-top: 1px solid rgba(252,211,77,0.25); padding-top: 0.75rem;">
           📜 Tra 64 quẻ Kinh Dịch, có lời Trình Di và Chu Hy

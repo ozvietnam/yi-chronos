@@ -9,11 +9,20 @@ const UV = [
   { ma: "1979-05-03T08:00", gio: "Thìn", ten: "Thìn", khoang: "7 đến 9 giờ", menh: "Sửu", chinh_tinh: ["Vũ Khúc", "Tham Lang"], than_cu: "Tài Bạch" },
   { ma: "1979-05-03T10:00", gio: "Tỵ", ten: "Tỵ", khoang: "9 đến 11 giờ", menh: "Tý", chinh_tinh: [], than_cu: "Phu Thê" },
 ];
-const CAU = [{ ma: "tinh_net", cau: "Bạn gần với kiểu nào hơn?", vi_sao: "Lệch một giờ thì cung Mệnh nhảy sang cung bên cạnh.", tuy_chon: false,
+// Khuôn của câu hỏi, nguồn sách và kết quả ở đây được bài kiểm máy chủ `test_khuon_du_lieu_giao_dien_doc`
+// (tests/test_gio_sinh_tim_gio.py) giữ cho khớp với thứ máy thật trả về.
+const CAU = [{ ma: "tinh_net", cau: "Bạn gần với kiểu nào hơn?", vi_sao: "Lệch một giờ thì cung Mệnh nhảy sang cung bên cạnh.", tuy_chon: false, nhom: "chinh",
   nguon: [{ sach: "Tử Vi Giảng Minh", tac_gia: "Thiên Phúc Vũ Tiến Phúc", trang: "63", cau: "Giờ Thìn, Mạng ở Sửu, cung Âm, là người rộng rãi" }],
-  lua_chon: [{ gia_tri: "can_than", nhan: "Cẩn thận" }, { gia_tri: "phong_khoang", nhan: "Rộng rãi" }, { gia_tri: "khong_ro", nhan: "Khó nói" }] }];
+  lua_chon: [{ gia_tri: "can_than", nhan: "Cẩn thận" }, { gia_tri: "phong_khoang", nhan: "Rộng rãi" }, { gia_tri: "khong_ro", nhan: "Khó nói" }] },
+{ ma: "than_cu", cau: "Từ ngoài 30 tuổi tới nay, điều sau có đúng với đời bạn không? «Nặng về chuyện tiền bạc»", vi_sao: "Cung Thân đóng ở đâu là do giờ sinh.", tuy_chon: false, nhom: "them",
+  nguon: [{ sach: "Tử Vi Giảng Minh", tac_gia: "Thiên Phúc Vũ Tiến Phúc", trang: "149", thuat: true, cau: "Thân đóng cung nào thì hậu vận thường liên quan tới cung ấy." }],
+  lua_chon: [{ gia_tri: "tai", nhan: "Đúng" }, { gia_tri: "khong_dung", nhan: "Không đúng" }, { gia_tri: "khong_ro", nhan: "Khó nói" }] },
+{ ma: "van_2000_2009", cau: "Quãng 2000–2009 (lúc bạn chừng 21–30 tuổi), việc học, việc làm của bạn nhìn chung thế nào?", vi_sao: "Lệch một giờ thì mười năm nào đi qua cung nào cũng đổi theo.", tuy_chon: false, nhom: "them",
+  nguon: [{ sach: "Tử Vi Giảng Minh", tac_gia: "Thiên Phúc Vũ Tiến Phúc", trang: "60", thuat: true, cau: "Đồng hành và khắc xuất là tốt." }],
+  lua_chon: [{ gia_tri: "thuan", nhan: "Thuận" }, { gia_tri: "kho", nhan: "Khó" }, { gia_tri: "khong_ro", nhan: "Khó nói" }] }];
 const CHUNG = { nam_co_doi_gio: false, doi_gio: null, ung_vien: UV, cau_hoi: CAU, luu_y: "Đây là phép phối kiểm, không phải phép đo giờ.",
-  sach_con_ghi: [{ y: "Lúc lọt lòng…", nguon: { sach: "Toàn Thư", tac_gia: "x", trang: "tr. 395", cau: "子午卯酉面向天" }, vi_sao_khong_cham: "Ít ai còn người kể lại." }] };
+  sach_con_ghi: [{ y: "Lúc lọt lòng…", nguon: { sach: "Toàn Thư", tac_gia: "x", trang: "tr. 395", cau: "子午卯酉面向天" }, vi_sao_khong_cham: "Ít ai còn người kể lại." },
+    { y: "So ngón út…", nguon: { sach: "Tinh Thành", tac_gia: "y", trang: "trang tệp 21", thuat: true, cau: "Lấy đầu ngón út so với ngấn ngón đeo nhẫn." }, vi_sao_khong_cham: "Chưa có số đo." }] };
 const KET = { muc: "nghieng", dau: UV[1].ma, con_lai: [UV[1].ma], so_cau_co_tin: 1, xep_hang: [
   { ma: UV[1].ma, phan: 0.7, ly_do: [{ ma: "tinh_net", hop: true, tra_loi: "Cẩn thận" }] },
   { ma: UV[0].ma, phan: 0.3, ly_do: [{ ma: "tinh_net", hop: false, tra_loi: "Cẩn thận" }] }] };
@@ -63,6 +72,33 @@ describe("TimGioSinh", () => {
     nut("Dùng giờ Tỵ").click(); await cho();
     expect(gioSinhCho.value).toEqual({ sinh: "1979-05-03T10:00", gioi: "nam", gio: "Tỵ", timezone: undefined, daLui: false });
     expect(daChon).toHaveLength(1);
+  });
+
+  it("phần kiểm thêm có một dòng dẫn đứng trước, và ý sách do trang rút gọn thì không đặt trong ngoặc kép", async () => {
+    await dung({ ngay: "1979-05-03", gioi: "nam" });
+    dat(o("Giờ được nghe nói"), "9"); await gui();
+    const dan = [...host.querySelectorAll(".tgs-them")];
+    expect(dan).toHaveLength(1);                                           // hai câu thêm nhưng chỉ một dòng dẫn
+    expect(dan[0].textContent).toContain("Phần kiểm thêm");
+    expect(dan[0].nextElementSibling.querySelector("legend").textContent).toContain("2. Từ ngoài 30 tuổi tới nay");
+    expect(dan[0].previousElementSibling.querySelector("legend").textContent).toContain("1. Bạn gần với kiểu nào hơn?");
+    const trich = [...host.querySelectorAll("blockquote")].map((b) => b.textContent);
+    expect(trich[0]).toMatch(/^“Giờ Thìn, Mạng ở Sửu, cung Âm, là người rộng rãi”/);   // câu chép nguyên: có ngoặc kép
+    expect(trich[1]).toMatch(/^Ý sách: Thân đóng cung nào thì hậu vận thường liên quan tới cung ấy\.«Tử Vi Giảng Minh», Thiên Phúc Vũ Tiến Phúc, tr\. 149$/);
+    expect(trich[1]).not.toMatch(/[“”]/);
+    host.querySelector('input[value="khong_dung"]').click(); host.querySelector('input[value="kho"]').click(); await cho(); await gui();
+    expect(thanTim()[1].tra_loi).toEqual({ than_cu: "khong_dung", van_2000_2009: "kho" });
+    const ghi = [...host.querySelectorAll(".tgs-sach blockquote")].map((b) => b.textContent);
+    expect(ghi[0]).toBe("“子午卯酉面向天”«Toàn Thư», x, tr. 395");
+    expect(ghi[1]).toBe("Ý sách: Lấy đầu ngón út so với ngấn ngón đeo nhẫn.«Tinh Thành», y, trang tệp 21");
+  });
+
+  it("không có câu kiểm thêm nào thì không hiện dòng dẫn", async () => {
+    traVe = () => ({ status: 200, than: { ...CHUNG, cau_hoi: CAU.slice(0, 1), ket_qua: null } });
+    await dung({ ngay: "2015-05-03", gioi: "nữ" });
+    dat(o("Giờ được nghe nói"), "9"); await gui();
+    expect(host.querySelectorAll("fieldset.tgs-cau")).toHaveLength(1);
+    expect(host.querySelector(".tgs-them")).toBeNull();
   });
 
   it("năm 1943–1975 mới hỏi miền, và gửi miền lên máy chủ", async () => {

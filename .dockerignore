@@ -39,6 +39,12 @@ data/
 # trong khi không đoạn code nào đọc oracle_cards lúc chạy (web dùng bản webp trong client/).
 data/tu_vi/oracle_cards/
 
+# Lời Kinh Dịch + bảng câu sách Mai Hoa (ADR-0044)
+!data/kinh_dich/
+!data/kinh_dich/*.json
+!data/mai_hoa/
+!data/mai_hoa/*.json
+
 # Tử Vi Q1 master dicts (NGHĨA sao + cách cục) — concept_dict + cach_cuc_dict load runtime.
 # Chỉ 2 file (chuỗi dir re-include để Docker traverse, KHÔNG /** để khỏi kéo cả yi_publishing).
 !data/yi_publishing/

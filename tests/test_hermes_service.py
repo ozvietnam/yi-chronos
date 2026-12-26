@@ -96,6 +96,25 @@ def test_happy_path(backend):
     assert row[0] == "hermes_council" and "council" in row[1]
 
 
+def test_hoi_cho_nguoi_khac_khong_nhan_bai_cua_nguoi_truoc(backend):
+    """Cùng một câu hỏi trong ngày: hồ sơ khác, hoặc chọn thêm môn, thì phải đọc lại (ADR-0044)."""
+    uid = _seed(remaining=1)
+    with db.session_scope(service=True) as conn:
+        conn.execute(text("INSERT INTO user_persons(user_id,person_key,name,gender,birth_datetime_local,timezone,created_at) "
+                          "VALUES (:u,'con','C','nam','2015-05-06T08:00:00','Asia/Ho_Chi_Minh',1)"), {"u": uid})
+    lan = []
+
+    def doc(q, person, u):
+        lan.append(person["birth_datetime_local"][:4])
+        return {"synthesis": f"Bài cho người sinh {lan[-1]}", "agents": ["tu_vi", "bat_tu"], "provider": "mock", "cost_usd": 0.0}
+    a = hs.run_council("uid_h6", Q, consult=doc)
+    b = hs.run_council("uid_h6", Q, "con", consult=doc)
+    assert "1990" in a["synthesis"] and "2015" in b["synthesis"] and not b.get("cached")
+    assert hs.run_council("uid_h6", Q, consult=doc)["cached"] and lan == ["1990", "2015"]
+    assert hs._cached(uid, "hermes_council", Q, "self", ["mai_hoa"]) == (None, None)       # bài cũ không có môn vừa chọn
+    assert hs._cached(uid, "hermes_council", Q, "self", ["bat_tu"])[0] == a["casting_id"]
+
+
 def test_post_filter_flags_predictive(backend):
     _seed(remaining=1)
     r = hs.run_council("uid_h6", Q, consult=_consult_predictive)

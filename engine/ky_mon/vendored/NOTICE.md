@@ -19,6 +19,9 @@
 - `config.py` (24/12/2026, ADR-0039): trụ năm, trụ tháng và tiết khí lấy ở `core/tiet_khi.py`, theo đúng phút giao tiết và giờ Việt Nam.
   Bản gốc đổi trụ tháng từ đầu ngày, và so giờ nhập với giờ Bắc Kinh nên tiết khí (kéo theo cục) đổi trễ một giờ.
   Đã bỏ phần dò kinh độ Mặt trời bằng `ephem`, `find_lunar_month`, `lunar_date_d` vì không còn ai gọi.
+- `config.py`, `kinqimen.py` (24/12/2026, ADR-0039 bổ sung 2): `pan_minute` lập cả bàn bằng MỘT cục (dương 1, 7, 4; âm 9, 3, 6 theo chi giờ)
+  như bản tác giả sửa năm 2026; bản cũ trộn hai cục nên báo lỗi ở chừng 18% thời điểm. Can thiên bàn đi theo sao (`thien_ban`), thay hai hàm
+  xoay vòng cũ; ô trung cung không còn bỏ trống. Đã bỏ tham số `option` của bàn theo khắc và các hàm mồ côi.
 - Added `__init__.py` to expose `Qimen` class
 - Removed `__pycache__/`
 

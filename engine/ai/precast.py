@@ -138,17 +138,11 @@ def _precast_luc_hao(event: dict) -> dict | None:
 
 
 def _precast_mai_hoa(event: dict) -> dict | None:
-    """Mai Hoa: NNTT from event timestamp; engine entrypoint may vary."""
-    try:
-        from engine.mai_hoa.cast import cast_mai_hoa  # type: ignore[import-not-found]
+    """Mai Hoa: gieo theo giờ đồng hồ lúc hỏi (máy đổi sang âm lịch), kèm bài đọc theo sách (ADR-0044)."""
+    from engine.yi_wiki.cast import gieo_luc
+    from engine.yi_wiki.mai_hoa_sach import doc_que
 
-        return _safe_cast(
-            cast_mai_hoa,
-            event_datetime_local=event.get("event_datetime_local"),
-        )
-    except ImportError:
-        # Mai Hoa engine not yet packaged with cast.py — leave to sage's engine_gap.
-        return None
+    return _safe_cast(lambda luc: doc_que(gieo_luc(luc)), luc=(event.get("event_datetime_local") or "")[:16] or None)
 
 
 def _precast_western(birth: dict) -> dict | None:

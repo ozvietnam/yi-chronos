@@ -120,7 +120,7 @@ onUnmounted(stopTimers);
         <span>{{ s.icon }}</span> {{ s.name_vi }}
       </button>
       <span v-if="!picked.size" class="hh-auto">↳ máy tự chọn môn</span>
-      <span class="hh-auto">Mai Hoa, Lục Hào, Liên Hoa cần gieo một quẻ riêng cho câu hỏi, bạn vào mục của từng môn nhé.</span>
+      <span class="hh-auto">Chọn Mai Hoa thì máy gieo một quẻ theo đúng lúc bạn bấm hỏi. Lục Hào, Liên Hoa cần bạn tự gieo, mời vào mục của từng môn.</span>
     </div>
 
     <!-- Câu hỏi -->

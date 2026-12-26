@@ -2,18 +2,43 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-24 bởi Claude (Opus 5.6)
+**Cập nhật lần cuối:** 2026-12-26 bởi Claude (Fable 5.2)
+
+## Phiên 2026-12-26: máy tìm giờ sinh thêm lớp kiểm thứ hai; hội đồng có lưới cho câu bản dịch chữ Hán — ADR-0045
+- **CEO:** "Đưa dấu hiệu mới vào trang, sửa lỗi luôn". Nhánh `feat/gio-sinh-dau-hieu-them`, đưa lên theo lệnh ấy khi kiểm tra tự động xanh. Kho và tệp dữ liệu không đổi.
+- **Tìm giờ sinh:** thêm vòng Thái Tuế của Mệnh và của Thân, cung Thân đóng, các quãng đại vận đã qua (`engine/gio_sinh/tim_gio.py`, lớp `nhom: "them"`).
+  Còn ba giờ liền nhau thì trước thường dừng ở "chưa tách được" (206 trên 300 ca thử), nay còn 9. Số ấy đo máy theo luật của sách, chưa đo trên người thật.
+- **Hội đồng:** câu hỏi kiểu "Bao giờ thì tôi giàu" nay được nhận là hỏi cung Tài Bạch và hỏi thời điểm; câu bản dịch chữ Hán của «Toàn Thư» qua thêm
+  một lưới (`la_cho_sage._han_vuong`) rồi mới tới sage: 880 lượt câu trên 300 lá thử còn 425.
+- **Lên máy chủ:** không cần làm gì thêm. Lên xong thì mở «Không nhớ giờ sinh?» như khách lạ, khai một giờ còn ngờ, xem có mục «Phần kiểm thêm».
+- **Đã chuyển cho phiên Tử Vi:** kho bản dịch chữ Hán có câu dịch lặp, câu cụt; khối vận hạn trả cho giao diện còn luật "cung vận" chưa lọc theo lá.
+- **Chưa làm:** chạy một lượt hội đồng thật có máy viết (máy thử không có khoá); đo máy tìm giờ trên người biết chắc giờ sinh.
 
 ## Phiên 2026-12-24 (chiều): gieo quẻ Mai Hoa theo âm lịch, khoá sổ quẻ — ADR-0043
 - **CEO:** "Lập kế hoạch cẩn thận đi rồi làm" (nối tri thức vào bài luận). [Kế hoạch](design/KE-HOACH-NOI-TRI-THUC-2026-12-24.md).
-- **Nhánh `fix/mai-hoa-gieo-dung-que`**, PR #133, chờ CEO duyệt. **Gấp:** sổ quẻ đang mở cho mọi người đọc trên trang thật tới khi PR này lên.
+- **Nhánh `fix/mai-hoa-gieo-dung-que`**, PR #133, đã gộp và lên máy chủ 24/12 (`6a77d4dd`); người lạ mở sổ quẻ nay nhận 401.
 - **Lên máy chủ:** kho không đổi. Lên xong thì `GET /api/yi-wiki/predictions` không đăng nhập phải trả 401.
-- **Việc kế (nhánh sau):** 64 lời quẻ và 384 lời hào, bảng câu sách theo điều kiện từ quyển 2, màn hình theo thứ tự của sách, sage Mai Hoa thấy quẻ thật.
+- **Việc kế:** phần dưới đây.
+
+## Phiên 2026-12-24 (chiều, tiếp): Mai Hoa đọc bằng câu sách theo điều kiện — ADR-0044
+- **Nhánh `feat/mai-hoa-cau-sach-theo-dieu-kien`**, PR #134, đã gộp và lên máy chủ 24/12 (`a41c0bb1`).
+- **Có gì:** lời Kinh đủ 64 quẻ và 384 hào (`core/loi_kinh.py`), 231 câu kèm điều kiện và trang (`engine/yi_wiki/mai_hoa_sach.py`), màn hình bốn bước, ô gieo quẻ
+  lên đầu trang Mai Hoa, «So các quẻ» nhận giờ đồng hồ, hội đồng gieo quẻ khi khách chọn Mai Hoa. Bỏ máy chấm điểm cũ.
+- **Sửa kèm:** hỏi cùng câu cho người thứ hai trong ngày từng nhận bài của người thứ nhất; môn không có kệ sách riêng thôi mượn câu Tử Vi.
+- **Lên máy chủ:** kho không đổi; hai bảng mới nằm trong gói (`embedded_data/`). Lên xong thì gieo một quẻ trên trang thật và đọc hết.
+- **Đọc trên trang thật lộ hai chỗ** (ADR-0044, bổ sung): máy viết nói ngược một thế, nay mã bỏ câu ấy; câu về bệnh, sinh nở thì
+  **CEO chốt 25/12: đăng như mọi câu sách, không kèm lời nhắc thầy thuốc hay luật y tế.** PR #140, đã gộp và lên máy chủ 25/12 (`29bee08e`).
+  Sáu câu nặng nhất («không qua khỏi»…) cũng hiện thẳng (CEO: "hiển thẳng"), chỉ không đưa cho máy viết: PR #141, đã gộp và lên máy chủ 25/12 (`65374e02`).
+- **Chưa làm:** Hà Lạc, Hoàng Cực theo cách này. Xem khách có dùng không rồi mới làm.
+
+## Phiên 2026-12-24 (tối): Kỳ Môn hết báo lỗi ở cách theo khắc, lùi giờ 1943–1975 — ADR-0039, bổ sung 2
+- **CEO:** "Đưa lên luôn. Và hoàn thành goal". Nhánh `fix/ky-mon-phut-va-lui-gio`, **chờ CEO duyệt gộp.** Kho và tệp dữ liệu không đổi.
+- **Cổng nhận ngày giờ rời từng ô** (`year`, `month`, `day`, `hour`, `minute`) nay cũng bị `tests/test_lui_gio_moi_cong.py` quét.
+- **Còn ngỏ:** bàn theo khắc chưa có sách đối chiếu; cách Trí nhuận chưa so với phép của sách.
 
 ## Phiên 2026-12-24 (chiều, sau cùng): Kỳ Môn đổi trụ tháng, tiết khí đúng phút — ADR-0039, phần bổ sung
-- **CEO:** "sửa luôn trụ tháng bên Kỳ Môn". Nhánh `fix/ky-mon-tru-thang`, **chờ CEO duyệt gộp.**
+- **CEO:** "sửa luôn trụ tháng bên Kỳ Môn". PR #137, **đã gộp và lên máy chủ 24/12** (`8440ca0f`).
 - **Lộ thêm khi đo:** tiết khí của Kỳ Môn trễ đúng một giờ (so giờ Việt Nam với giờ Bắc Kinh), kéo theo cục và cả bàn. Đã sửa cùng.
-- **Còn lại:** Kỳ Môn chưa lùi giờ cho người sinh 1943–1975 (ADR-0040); cổng nhận ngày giờ rời từng ô nên test quét cổng không thấy.
 - **Đã lên máy chủ cùng ngày:** mục "Cùng chiêm nghiệm" ở trang Vũ trụ hiện tại, PR #127 (`a62b4373`).
 
 ## Phiên 2026-12-24 (chiều): nguyên lý gốc của Tứ Trụ — ADR-0042

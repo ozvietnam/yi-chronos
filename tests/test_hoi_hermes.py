@@ -58,14 +58,14 @@ def test_explicit_agents_threaded(temp_db, monkeypatch):
     _seed("uid_ea")
     captured = {}
 
-    def fake_real(q, p, u, explicit_agents=None):
-        captured["ea"] = explicit_agents
+    def fake_real(q, p, u, explicit_agents=None, luc_hoi=None):
+        captured["ea"], captured["luc"] = explicit_agents, luc_hoi
         return {"synthesis": "s", "agents": [], "provider": "mock", "cost_usd": 0,
                 "raw": {"round_1_outputs": []}}
 
     monkeypatch.setattr(hs, "_real_consult", fake_real)
-    hs.run_council("uid_ea", "Lá số em nói gì về sự nghiệp?", explicit_agents=["tu_vi", "chieu_dom"])
-    assert captured["ea"] == ["tu_vi", "chieu_dom"]
+    hs.run_council("uid_ea", "Lá số em nói gì về sự nghiệp?", explicit_agents=["tu_vi", "chieu_dom"], luc_hoi="2026-12-24T14:02")
+    assert captured == {"ea": ["tu_vi", "chieu_dom"], "luc": "2026-12-24T14:02"}
 
 
 def test_endpoints_login_gated(temp_db):
