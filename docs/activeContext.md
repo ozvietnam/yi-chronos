@@ -5,14 +5,20 @@
 **Cập nhật lần cuối:** 2026-12-26 bởi Claude (Fable 5.2)
 
 ## Phiên 2026-12-26: máy tìm giờ sinh thêm lớp kiểm thứ hai; hội đồng có lưới cho câu bản dịch chữ Hán — ADR-0045
-- **CEO:** "Đưa dấu hiệu mới vào trang, sửa lỗi luôn". Nhánh `feat/gio-sinh-dau-hieu-them`, đưa lên theo lệnh ấy khi kiểm tra tự động xanh. Kho và tệp dữ liệu không đổi.
+- **CEO:** "Đưa dấu hiệu mới vào trang, sửa lỗi luôn". PR #142, **đã gộp và lên máy chủ 26/12** (`f4a6a11a`). Kho và tệp dữ liệu không đổi.
 - **Tìm giờ sinh:** thêm vòng Thái Tuế của Mệnh và của Thân, cung Thân đóng, các quãng đại vận đã qua (`engine/gio_sinh/tim_gio.py`, lớp `nhom: "them"`).
   Còn ba giờ liền nhau thì trước thường dừng ở "chưa tách được" (206 trên 300 ca thử), nay còn 9. Số ấy đo máy theo luật của sách, chưa đo trên người thật.
 - **Hội đồng:** câu hỏi kiểu "Bao giờ thì tôi giàu" nay được nhận là hỏi cung Tài Bạch và hỏi thời điểm; câu bản dịch chữ Hán của «Toàn Thư» qua thêm
   một lưới (`la_cho_sage._han_vuong`) rồi mới tới sage: 880 lượt câu trên 300 lá thử còn 425.
-- **Lên máy chủ:** không cần làm gì thêm. Lên xong thì mở «Không nhớ giờ sinh?» như khách lạ, khai một giờ còn ngờ, xem có mục «Phần kiểm thêm».
+- **Đã thử trên máy chủ** (ngày sinh giả): khách lạ mở «Không nhớ giờ sinh?» thấy «Phần kiểm thêm»; một bài sage Tử Vi thật cho câu "Bao giờ thì tôi
+  giàu" đọc đúng cung Tài Bạch và vận đang đi, sao và mốc tuổi trong bài khớp khối dữ liệu (ADR-0045, phần bổ sung).
 - **Đã chuyển cho phiên Tử Vi:** kho bản dịch chữ Hán có câu dịch lặp, câu cụt; khối vận hạn trả cho giao diện còn luật "cung vận" chưa lọc theo lá.
-- **Chưa làm:** chạy một lượt hội đồng thật có máy viết (máy thử không có khoá); đo máy tìm giờ trên người biết chắc giờ sinh.
+- **Dòng đầu bảng mười hai cung (PR #143, CEO: "Sửa luôn rồi gộp chung đi em"):** bảng đưa cho sage Tử Vi chỉ kể 27 sao cùng Tuần, Triệt mà dòng đầu
+  nói "sao ngoài bảng này là không có"; 230 trên 360 khối thử có câu sách về một sao nhỏ ở chính cung đang đọc. Nay dòng đầu kể tên từng sao bảng
+  chịu trách nhiệm (lấy từ chính dữ liệu dựng bảng) và nói riêng về sao nhỏ (`la_cho_sage._bang_tu_vi`; ADR-0045, bổ sung thứ hai).
+- **Chuyển thêm cho phiên Tử Vi:** bộ lọc câu gán Hóa sai (`bien_tap.bo_hoa_la`) xét theo dòng nên còn thưa; "Quan Phù" là tên của hai sao ở hai
+  vòng; câu về Thiên Mã mang ghi chú của máy chỉ là một dòng dữ liệu (`sao_noi_dung` 16081).
+- **Chưa làm:** một lượt hội đồng đủ nhiều sage; đo máy tìm giờ trên người biết chắc giờ sinh.
 
 ## Phiên 2026-12-24 (chiều): gieo quẻ Mai Hoa theo âm lịch, khoá sổ quẻ — ADR-0043
 - **CEO:** "Lập kế hoạch cẩn thận đi rồi làm" (nối tri thức vào bài luận). [Kế hoạch](design/KE-HOACH-NOI-TRI-THUC-2026-12-24.md).
