@@ -1,7 +1,7 @@
 # ADR-0045: Máy tìm giờ sinh thêm lớp kiểm thứ hai; câu bản dịch chữ Hán qua lưới rồi mới tới hội đồng
 
 - **Ngày:** 2026-12-26
-- **Trạng thái:** CEO lệnh đưa vào trang ngày 26/12; nhánh `feat/gio-sinh-dau-hieu-them`
+- **Trạng thái:** CEO lệnh đưa vào trang ngày 26/12; PR #142, đã gộp và lên máy chủ 26/12 (`f4a6a11a`); kết quả thử trên máy chủ ở cuối trang
 - **Người quyết:** CEO Thắng ("Đưa dấu hiệu mới vào trang, sửa lỗi luôn"); Claude (cách làm)
 - **Nối tiếp:** [ADR-0033](0033-tim-gio-sinh-theo-sach-va-gio-dong-ho-1943-1975.md) (tìm giờ sinh theo sách),
   [ADR-0028](0028-bai-tra-xu-chi-noi-lai-cau-hop-la.md) (hội đồng chỉ nhận câu hợp lá)
@@ -45,6 +45,8 @@ Hai việc lộ ra khi đọc một lá số thật từ đầu tới cuối.
 8. **Bảng nhận chữ của câu hỏi** thêm chữ người ta dùng thật: giàu, nghèo, làm ăn, đầu tư, nợ, duyên, cưới, bao giờ, chừng nào, mấy tuổi, sau này…
    Sửa ở cả hai nơi (`la_cho_sage._HOI_CUNG`, `_HOI_THOI` và `retriever.CHU_DE`); có bài kiểm buộc hai bảng chỉ cùng một cung.
    Không thêm chữ "lương" đứng riêng: trùng tên sao Thiên Lương.
+   Thêm chữ vào `CHU_DE` cũng mở rộng tập câu bản dịch chữ Hán được lấy cho cung Tài Bạch (câu có chữ giàu, nghèo): số câu tới được lưới ở mục 9
+   tăng từ 122 lên 167. Lưới đặt theo cả 167 câu.
 9. **Lưới thứ hai cho câu bản dịch chữ Hán** (`la_cho_sage._han_vuong`), đặt sau lưới `bien_tap.cau_hop`. Luật chung: còn MỘT điều kiện chưa kiểm
    được trên lá thì không đưa câu ấy; chỗ câu chữ có hai cách hiểu thì đọc theo cách chặt hơn. Bảy luật, đặt ra sau khi đọc tay cả 167 câu tới được đây:
    1. Câu dựa vào câu khác thì bỏ: kết bằng "là thế", có "sao này", "như trên"; mở đầu bằng chữ nối (Hoặc, Lại, Nếu, Gặp, Hội, Ở…) hay chữ thường;
@@ -79,7 +81,8 @@ Hai việc lộ ra khi đọc một lá số thật từ đầu tới cuối.
   kiện chung 4. Sau còn 425 lượt (165 lá). Tính trước khi cắt còn hai câu mỗi cung: 1.312 lượt câu qua lưới thứ nhất, 533 lượt qua tiếp lưới mới;
   393 trong 533 lượt là câu nói về bản chất của sao (hành, ngôi, hóa khí, làm chủ cung nào), 140 lượt là câu có điều kiện đã kiểm trên lá.
   Mọi câu có lúc được giữ đều đã đọc tay kèm một lá ví dụ.
-- **Phần tìm câu sách** (đường sage Tử Vi dùng, tìm theo chữ như trên máy chủ): "Bao giờ thì tôi giàu" trước ra lời video và câu lạc đề, sau ra câu
+- **Phần tìm câu sách theo câu hỏi** (`expert_context`, tìm theo chữ như trên máy chủ; hội đồng chỉ dùng đường này khi sage không có bảng lá của
+  khách, xem `agents.run_agent`): "Bao giờ thì tôi giàu" trước ra lời video và câu lạc đề, sau ra câu
   sách về cung Tài Bạch. "Chừng nào tôi hết nghèo" trước ra câu phú của một thế sao riêng ("Trai làm tôi tớ… nghèo đến già"), sau ra câu chung về
   cung Tài Bạch. "Khi nào tôi cưới" trước ra câu về hạn và về sao khác, sau ra câu về cung Phu Thê.
 
@@ -88,9 +91,10 @@ Hai việc lộ ra khi đọc một lá số thật từ đầu tới cuối.
   mà nhắc sao khác ("chế được Thất Sát") cũng bị bỏ. Thiếu câu thì sage im; đưa nhầm thì sage nói sai về lá của khách.
 - "Cát tinh", "sát tinh" đo bằng hai nhóm sáu sao; sách có chỗ kể rộng hơn.
 - Năm sinh, giới tính, tên cung, chi của cung vẫn do lưới thứ nhất xét.
-- Lưới chỉ đứng ở khối «lá của khách». Khối «tri thức từ sách» của hội đồng vẫn tìm theo chuyện đang hỏi, không theo lá (thiết kế có từ ADR-0023):
-  hỏi về tiền thì khối ấy có câu về nhiều sao ở cung Tài Bạch, kể cả sao lá này không có ở đó.
-- Chưa chạy một lượt hội đồng thật từ đầu tới cuối: máy thử không có khoá máy viết. Phần đã đọc là khối dữ liệu sage nhận.
+- Lưới chỉ đứng ở khối «lá của khách». Khi một sage không có bảng lá (không lập được lá), hội đồng lùi về khối «tri thức từ sách» tìm theo chuyện
+  đang hỏi, không theo lá: hỏi về tiền thì khối ấy có câu về nhiều sao ở cung Tài Bạch. Sage có bảng lá thì không nhận khối này.
+- Trước khi gộp chưa chạy được bài thật: máy thử không có khoá máy viết. Sau khi lên máy chủ đã chạy một lượt sage Tử Vi (xem cuối trang);
+  chưa chạy đủ một hội đồng nhiều sage.
 - **Cách sửa tận gốc** là bảng điều kiện đọc tay cho từng câu (như ADR-0029, 0030), việc của phiên giữ kho câu. Đã chuyển kèm danh sách câu.
 
 ## Lỗi có sẵn tìm ra trên đường
@@ -115,3 +119,20 @@ Hai việc lộ ra khi đọc một lá số thật từ đầu tới cuối.
 - Cổng `POST /api/gio-sinh/tim` thêm khoá `cau_hoi[].nhom` và `nguon[].thuat`; bản giao diện cũ đọc vẫn được.
 - Thêm dấu hiệu thì khách phải trả lời chừng gấp đôi số câu. Trang nói rõ phần sau là phần kiểm thêm, câu nào không rõ thì chọn "Khó nói".
 - Chưa làm: đo trên người thật (cần người biết chắc giờ sinh trả lời phiếu); nối dữ liệu cho Chiêm tinh, Thần số ở hội đồng.
+
+## Bổ sung sau khi lên máy chủ (26/12, tối)
+Gộp PR #142 rồi đưa lên bằng tay như mọi lần (GitHub chỉ dựng ảnh). Thử trên máy chủ, toàn bằng ngày sinh giả:
+
+- **Cổng tìm giờ**, ba giờ còn ngờ: năm câu chính và sáu câu thêm; lời giải thích câu đại vận ghi "từ 16 tuổi âm (chừng 15 tuổi tròn), dài ít nhất 5 năm".
+- **Trang thật, khách chưa đăng nhập:** bấm «Không nhớ giờ sinh?», khai một giờ còn ngờ, thấy mục «Phần kiểm thêm» và mười một câu.
+- **Hội đồng, gọi thẳng trong máy chủ:** "Bao giờ thì tôi giàu" được nhận là hỏi cung Tài Bạch và hỏi thời điểm; khối dữ liệu có mục đọc kỹ cung
+  Tài Bạch, vận mười năm và năm đang đi. 40 lá giả hỏi về cung Mệnh: 8 lá có câu bản dịch chữ Hán qua lưới, cả thảy 9 câu.
+- **Một bài sage Tử Vi thật** (máy viết của trang): bài đọc cung Tài Bạch và vận 44–53 tuổi của lá giả. So từng sao, từng cung, bốn sao đổi tính và
+  mốc tuổi trong bài với khối dữ liệu: khớp cả.
+
+Hai chỗ lộ ra khi đọc khối dữ liệu của bài ấy, chưa sửa:
+
+1. Bảng mười hai cung (`la_cho_sage._bang_tu_vi`) chỉ kể chính tinh, sáu cát tinh, sáu sát tinh, Lộc Tồn, Tuần, Triệt, nhưng dòng đầu bảng nói
+   "sao ngoài bảng này là KHÔNG có ở cung ấy". Mục đọc kỹ bên dưới lại có câu về Thiên Mã ở chính cung ấy. Dòng đầu bảng phải nói hẹp lại, hoặc bảng
+   kể thêm sao nhỏ có câu sách.
+2. Câu về Thiên Mã mang ghi chú của máy ("ban tu-vi-ham-so ghi muc nay…") và là câu về hạn. Đã chuyển cho phiên Tử Vi.

@@ -195,9 +195,10 @@
    - [x] **Tìm lại giờ sinh** dựng lại theo phép phối kiểm của sách, mở cho khách, không cần máy viết; bảng đổi giờ đồng hồ 1943–1975
          ([ADR-0033](decisions/0033-tim-gio-sinh-theo-sach-va-gio-dong-ho-1943-1975.md)) — PR #116, **CEO duyệt gộp 23/12** ("Chưa gọi, gộp được"),
          lên máy chủ 23/12 (`0b58e9fa`), thử như khách chưa đăng nhập: đúng
-   - [ ] Máy tìm giờ sinh thêm lớp kiểm thứ hai (vòng Thái Tuế, cung Thân, các đại vận đã qua) để tách được ba giờ liền nhau
-         ([ADR-0045](decisions/0045-tim-gio-them-lop-kiem-va-luoi-cau-ban-han.md)) — nhánh `feat/gio-sinh-dau-hieu-them`, CEO lệnh đưa vào trang 26/12;
-         còn thiếu: đo trên người biết chắc giờ sinh
+   - [x] Máy tìm giờ sinh thêm lớp kiểm thứ hai (vòng Thái Tuế, cung Thân, các đại vận đã qua) để tách được ba giờ liền nhau
+         ([ADR-0045](decisions/0045-tim-gio-them-lop-kiem-va-luoi-cau-ban-han.md)) — PR #142, CEO lệnh đưa vào trang 26/12, đã gộp và lên máy chủ 26/12
+         (`f4a6a11a`), thử như khách chưa đăng nhập: đúng
+   - [ ] Đo máy tìm giờ trên người biết chắc giờ sinh (số đo hiện có chỉ là máy so với luật của sách)
    - [x] Cửa sổ nổi trong các khung lớn (tìm giờ sinh ở mục Bát Tự, chi tiết quẻ, Phú Thái Vi) mở ra ngoài màn hình: sửa ở khung chung,
          có test — PR #122, CEO duyệt gộp, lên máy chủ 24/12
    - [x] Lùi giờ đồng hồ cho mọi lá số của người sinh 1943–1975, hỏi nơi sinh khi hai nơi để đồng hồ khác nhau
@@ -236,9 +237,10 @@
    - [x] Thử bài thật sau PR #105 và sửa các bài trả xu và hội đồng — [ADR-0028](decisions/0028-bai-tra-xu-chi-noi-lai-cau-hop-la.md), PR #108, đã gộp và lên máy chủ 23/12 (`2c6fda4c`)
    - [ ] Các bài Chiếu Đởm còn lại (từng cung, toàn bộ, đại hạn, lưu niên): đổi sang `bien_tap` như bài nội tâm
    - [ ] Hội đồng: nối dữ liệu cho Chiêm tinh, Thần số rồi mới mời lại (Mai Hoa đã nối, ADR-0044)
-   - [ ] Hội đồng: nhận ra câu hỏi về tiền và về thời điểm ("Bao giờ thì tôi giàu"); câu bản dịch chữ Hán của «Toàn Thư» qua lưới điều kiện rồi mới
-         tới sage (ADR-0045) — cùng nhánh `feat/gio-sinh-dau-hieu-them`, CEO lệnh đưa vào trang 26/12; còn thiếu: bảng điều kiện đọc tay cho 167 câu
-         (việc của phiên giữ kho câu), một lượt hội đồng thật có máy viết
+   - [x] Hội đồng: nhận ra câu hỏi về tiền và về thời điểm ("Bao giờ thì tôi giàu"); câu bản dịch chữ Hán của «Toàn Thư» qua lưới điều kiện rồi mới
+         tới sage (ADR-0045) — PR #142, đã gộp và lên máy chủ 26/12; đã đọc một bài sage Tử Vi thật trên máy chủ
+   - [ ] Hội đồng, việc còn lại sau ADR-0045: bảng điều kiện đọc tay cho 167 câu bản dịch chữ Hán (việc của phiên giữ kho câu); dòng đầu bảng mười
+         hai cung nói "sao ngoài bảng này là không có" trong khi mục đọc kỹ có câu về sao nhỏ (`la_cho_sage._bang_tu_vi`); một lượt hội đồng đủ nhiều sage
 3. [ ] Nhập khoá Resend qua ⚙️ Cài đặt để thư đặt lại mật khẩu tới được người dùng — **CEO làm**
 4. [x] (Bỏ, xem ADR-0026) Đăng nhập lại Tailscale trên máy chủ (bước deploy CI qua Tailscale hỏng từ 20/12: "Logged out"; tạm đẩy tay
        bằng SSH công khai) — **chờ CEO**
