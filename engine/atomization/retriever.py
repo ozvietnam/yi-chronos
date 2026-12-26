@@ -42,8 +42,10 @@ _XEP_SAU = "(c.book_corpus_id IN (" + ",".join(f"'{b}'" for b in SACH_PHIEN_AM) 
 CHU_DE = {
     "menh": ("cung Mệnh", "thủ Mệnh", "ở Mệnh", "tính cách", "tính tình"),
     "quan_loc": ("Quan Lộc", "sự nghiệp", "công danh", "nghề nghiệp", "công việc", "đổi việc", "thăng chức"),
-    "tai_bach": ("Tài Bạch", "tiền bạc", "tiền tài", "tài lộc", "làm ăn", "kinh doanh", "giàu có"),
-    "phu_the": ("Phu Thê", "hôn nhân", "vợ chồng", "tình duyên", "kết hôn", "lấy vợ", "lấy chồng"),
+    # 26/12/2026: "giàu", "nghèo", "cưới" đứng một mình. Trước chỉ nhận "giàu có", nên câu "Bao giờ thì tôi giàu" không thuộc chuyện nào và
+    # phần tìm trả về lời video hoặc câu phú của một thế sao riêng ("Trai làm tôi tớ… nghèo đến già") thay cho câu sách về đúng cung.
+    "tai_bach": ("Tài Bạch", "tiền bạc", "tiền tài", "tài lộc", "làm ăn", "kinh doanh", "giàu", "nghèo"),
+    "phu_the": ("Phu Thê", "hôn nhân", "vợ chồng", "tình duyên", "kết hôn", "lấy vợ", "lấy chồng", "cưới"),
     "tu_tuc": ("Tử Tức", "Tử Nữ", "con cái", "sinh con"),
     "tat_ach": ("Tật Ách", "sức khỏe", "bệnh tật"),
     "thien_di": ("Thiên Di", "đi xa", "xuất ngoại", "ra ngoài", "xa quê", "nước ngoài"),

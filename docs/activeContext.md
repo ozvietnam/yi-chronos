@@ -2,7 +2,17 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-24 bởi Claude (Opus 5.6)
+**Cập nhật lần cuối:** 2026-12-26 bởi Claude (Fable 5.2)
+
+## Phiên 2026-12-26: máy tìm giờ sinh thêm lớp kiểm thứ hai; hội đồng có lưới cho câu bản dịch chữ Hán — ADR-0045
+- **CEO:** "Đưa dấu hiệu mới vào trang, sửa lỗi luôn". Nhánh `feat/gio-sinh-dau-hieu-them`, đưa lên theo lệnh ấy khi kiểm tra tự động xanh. Kho và tệp dữ liệu không đổi.
+- **Tìm giờ sinh:** thêm vòng Thái Tuế của Mệnh và của Thân, cung Thân đóng, các quãng đại vận đã qua (`engine/gio_sinh/tim_gio.py`, lớp `nhom: "them"`).
+  Còn ba giờ liền nhau thì trước thường dừng ở "chưa tách được" (206 trên 300 ca thử), nay còn 9. Số ấy đo máy theo luật của sách, chưa đo trên người thật.
+- **Hội đồng:** câu hỏi kiểu "Bao giờ thì tôi giàu" nay được nhận là hỏi cung Tài Bạch và hỏi thời điểm; câu bản dịch chữ Hán của «Toàn Thư» qua thêm
+  một lưới (`la_cho_sage._han_vuong`) rồi mới tới sage: 880 lượt câu trên 300 lá thử còn 425.
+- **Lên máy chủ:** không cần làm gì thêm. Lên xong thì mở «Không nhớ giờ sinh?» như khách lạ, khai một giờ còn ngờ, xem có mục «Phần kiểm thêm».
+- **Đã chuyển cho phiên Tử Vi:** kho bản dịch chữ Hán có câu dịch lặp, câu cụt; khối vận hạn trả cho giao diện còn luật "cung vận" chưa lọc theo lá.
+- **Chưa làm:** chạy một lượt hội đồng thật có máy viết (máy thử không có khoá); đo máy tìm giờ trên người biết chắc giờ sinh.
 
 ## Phiên 2026-12-24 (chiều): gieo quẻ Mai Hoa theo âm lịch, khoá sổ quẻ — ADR-0043
 - **CEO:** "Lập kế hoạch cẩn thận đi rồi làm" (nối tri thức vào bài luận). [Kế hoạch](design/KE-HOACH-NOI-TRI-THUC-2026-12-24.md).
@@ -18,7 +28,7 @@
 - **Lên máy chủ:** kho không đổi; hai bảng mới nằm trong gói (`embedded_data/`). Lên xong thì gieo một quẻ trên trang thật và đọc hết.
 - **Đọc trên trang thật lộ hai chỗ** (ADR-0044, bổ sung): máy viết nói ngược một thế, nay mã bỏ câu ấy; câu về bệnh, sinh nở thì
   **CEO chốt 25/12: đăng như mọi câu sách, không kèm lời nhắc thầy thuốc hay luật y tế.** PR #140, đã gộp và lên máy chủ 25/12 (`29bee08e`).
-  Sáu câu nặng nhất («không qua khỏi»…) cũng hiện thẳng (CEO: "hiển thẳng"), chỉ không đưa cho máy viết: nhánh `fix/mai-hoa-sau-cau-hien-thang`.
+  Sáu câu nặng nhất («không qua khỏi»…) cũng hiện thẳng (CEO: "hiển thẳng"), chỉ không đưa cho máy viết: PR #141, đã gộp và lên máy chủ 25/12 (`65374e02`).
 - **Chưa làm:** Hà Lạc, Hoàng Cực theo cách này. Xem khách có dùng không rồi mới làm.
 
 ## Phiên 2026-12-24 (tối): Kỳ Môn hết báo lỗi ở cách theo khắc, lùi giờ 1943–1975 — ADR-0039, bổ sung 2

@@ -1,7 +1,7 @@
 # ADR-0044: Mai Hoa đọc bằng bảng câu sách theo điều kiện, theo thứ tự sách dặn
 
 - **Ngày:** 2026-12-24
-- **Trạng thái:** CEO duyệt, đã gộp và lên máy chủ 24/12, PR #134 (`a41c0bb1`); phần bổ sung ở cuối trang: PR #140, đã gộp và lên máy chủ 25/12 (`29bee08e`); sáu câu hiện thẳng: CEO chốt 25/12
+- **Trạng thái:** CEO duyệt, đã gộp và lên máy chủ 24/12, PR #134 (`a41c0bb1`); phần bổ sung ở cuối trang: PR #140, đã gộp và lên máy chủ 25/12 (`29bee08e`); sáu câu hiện thẳng: CEO chốt 25/12, PR #141, đã gộp và lên máy chủ 25/12 (`65374e02`)
 - **Người quyết:** CEO Thắng ("Lập kế hoạch cẩn thận đi rồi làm"); Claude (cách làm)
 - **Kế hoạch:** [KE-HOACH-NOI-TRI-THUC-2026-12-24.md](../design/KE-HOACH-NOI-TRI-THUC-2026-12-24.md), bước 2 đến 6
 
