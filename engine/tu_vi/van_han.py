@@ -106,11 +106,13 @@ def _grounded_sao(sao: str, cung: Optional[str] = None, limit: int = 2) -> list[
     out: list[dict] = []
     try:
         if cung:
+            from engine.tu_vi import sua_cung
             rows = conn.execute(
                 "SELECT dich_thuan_viet, nguon_book FROM sao_noi_dung "
-                "WHERE sao_vi=? AND lop='cung' AND cung=? AND founder_verified=1 "
+                f"WHERE sao_vi=? AND lop='cung' AND cung=? AND founder_verified=1 AND id NOT IN ({sua_cung.ma_dong()}) "
                 "AND dich_thuan_viet!='' LIMIT ?", (sao, cung, limit)).fetchall()
             out += [{"sao": sao, "dich": _bo_ghi_chu_may(r[0]), "nguon": r[1], "lop": "cung"} for r in rows]
+            out += [{"sao": sao, "dich": d["dich"], "nguon": d["nguon"], "lop": "cung"} for d in sua_cung.dong_dung_cung(sao, cung)][:limit - len(out)]
         if len(out) < limit:
             rows = conn.execute(
                 "SELECT dich_thuan_viet, nguon_book FROM sao_noi_dung "

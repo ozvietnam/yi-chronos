@@ -144,6 +144,7 @@ def build_mapping() -> dict:
         AND a.subject_identifiers NOT LIKE '%"quan_diem"%'
     """).fetchall()
 
+    from engine.tu_vi.sua_cung import cung_cua_y
     mapping: dict[tuple[str, str], list[dict]] = defaultdict(list)
     untagged = 0
 
@@ -157,7 +158,7 @@ def build_mapping() -> dict:
             stars, is_weak = primary, 0
         else:
             stars, is_weak = (subj.get("star", []) or subj.get("sao", [])), 1
-        palaces = subj.get("palace", []) or subj.get("cung", [])
+        palaces = cung_cua_y(r["atom_id"], subj.get("palace", []) or subj.get("cung", []))
 
         # Cụ Thiên Lương (tác giả) trùng tên sao Thiên Lương: máy gắn thẻ sao cho câu chỉ nhắc tên cụ.
         if r["school"] == CORPUS_CU_THIEN_LUONG and "thien_luong" in stars and not nhac_sao_thien_luong(r["source_quote"]):

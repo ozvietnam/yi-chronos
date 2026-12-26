@@ -199,6 +199,7 @@ tests/test_tu_vi_ngu_hanh_nen.py
 tests/test_tu_vi_paradigm_engine.py
 tests/test_tu_vi_phep_an_quyen_2.py
 tests/test_tu_vi_so_luat_goc.py
+tests/test_tu_vi_sua_cung.py
 tests/test_tu_vi_tan_bien.py
 tests/test_tu_vi_theo_phai_da_chon.py
 tests/test_tu_vi_toan_thu_q1.py

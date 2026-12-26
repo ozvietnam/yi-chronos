@@ -78,6 +78,12 @@
   - [x] **Luật vận hạn hiện sai cung, không lọc theo lá**: 55 dòng đã đọc tay thành bảng điều kiện, khớp mới hiện
         ([ADR-0046](decisions/0046-loi-sach-ve-cac-cung-cua-van.md), nhánh `fix/tu-vi-luat-van-han`, chờ gộp). Trước đó 3.151 trên 3.451 lượt gắn lệch cung
     - Còn: an thêm Lưu Xương, Lưu Khúc, Niên Giải; chồng sao lưu của đại vận lên năm
+    - Kèm: 20 câu «Tử Vi Hàm Số» bị máy nối sai tên cung đã đặt lại. Sáu ý chép lại từ bảng lời sao (1037802, 1037805, 1038510, 1039128, 1039246, 1039252) chưa sửa
+      trong kho; chỉ đường tìm sách của hội đồng còn có thể gặp
+  - [ ] **`bien_tap.bo_hoa_la` còn để lọt câu nói sai sao hóa** (phiên "dev local" đo 26/12, CHƯA đo lại): 3.012 trên 22.355 cặp sai (13,5%) lọt, vì sao đứng cùng dòng với
+        sao mang hóa, hoặc vì chữ "Lộc" trong "Quan Lộc", "Lộc Tồn". Hướng sửa: so với các cặp ghi nguyên văn trong dữ liệu; hàm này dùng cho mọi sage nên phải nhận đủ khuôn viết
+  - [ ] **"Quan Phù" là tên của hai sao** (官符 vòng Thái Tuế, 官府 vòng Bác Sĩ): câu "Quan Phù ở cung Tài Bạch…" hiện khi một trong hai đứng đó. Phải mở sách xem câu nói về sao nào.
+        Lời về hạn của Quan Phù («Hàm Số», trang quét 198) chưa có trong `ham_so_han.json`, chờ cùng việc này
   - [ ] **Câu «Toàn Thư» bản dịch chữ Hán lọt lưới `bien_tap.cau_hop`** (cùng nguồn báo, CHƯA đo lại): câu kể nhiều sao chỉ cần một sao là qua, tên gọi tắt không được xét, bản dịch trùng nhau, ý cụt đầu. PR #142 đặt lưới tạm ở hội đồng; phiên ấy có danh sách 167 câu kèm lý do giữ hay bỏ
   - [x] Sổ nối thư viện với kho ý (báo cáo mục 11): 12 bộ trong kho, 8 bộ tới được bài luận
   - [x] Ba bộ đã tách ý mà chưa tới bài luận: đã soát, **không nối bản hiện có**. Toàn Thư bản Hán chỉ thêm 111 câu dùng được

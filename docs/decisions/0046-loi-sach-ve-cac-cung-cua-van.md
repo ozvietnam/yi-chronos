@@ -24,6 +24,10 @@ Liêm Trinh, Phá Quân ở Mệnh…), một dòng dịch ngược nghĩa và m
 6. **Chỉ đại vận và lưu niên.** Sách không có lời riêng cho tháng, tuần, ngày. Mục đọc theo chủ đề (`chu_de.py`) đọc cung gốc nên thôi dùng các câu này.
 7. **Gỡ ghi chú của máy khỏi lời sao** lúc đọc từ kho ("lỗi OCR của…", "ban tu-vi-ham-so ghi muc nay…"): hơn 20 dòng đã duyệt còn dính. Không sửa kho.
 
+8. **Đặt lại đúng cung cho câu của «Tử Vi Hàm Số».** Sách in tắt đề mục ("Ở DI", "Ở HẠN", "Ở BÀO"); bước dọn chữ bằng máy nối thành tên đủ và nối sai (Di thành Điền
+   Trạch, Hạn thành Tài Bạch hay Tật Ách, Bào thành Phụ Mẫu). Soát mọi câu của cuốn này đang tới khách với bản đọc độc lập của trang quét: 7 dòng lời sao và 13 ý sai,
+   ghi ở `data/tu_vi/sua_cung_ham_so.json`. Câu về hạn thôi gắn vào cung gốc. Kho giữ nguyên, sửa lúc đọc ra (`engine/tu_vi/sua_cung.py`).
+
 ## Kiểm
 - Mốc ngoài mã: ba ví dụ làm trọn của chính sách (tr. 134–135, 183–184, 398–399) dựng lại bằng lá thật, máy phải ra đúng cung và đúng câu.
 - Mỗi câu hiện ra: khoảng cách tới Mệnh của vận phải bằng khoảng cách trên lá gốc, sao được nêu phải có thật ở cung ấy hoặc chiếu tới. 150 lá, 0 lỗi.
