@@ -38,10 +38,10 @@ _ROWS = [
 def cur(tmp_path):
     conn = sqlite3.connect(tmp_path / "wiki.sqlite3")
     conn.execute(
-        "CREATE TABLE sao_noi_dung (sao_vi TEXT, lop TEXT, cung TEXT, founder_verified INTEGER, "
+        "CREATE TABLE sao_noi_dung (id INTEGER PRIMARY KEY, sao_vi TEXT, lop TEXT, cung TEXT, founder_verified INTEGER, "
         "dich_thuan_viet TEXT, quote_goc TEXT, nguon_book TEXT, nguon_loc TEXT)"
     )
-    conn.executemany("INSERT INTO sao_noi_dung VALUES (?, ?, ?, ?, ?, ?, ?, ?)", _ROWS)
+    conn.executemany("INSERT INTO sao_noi_dung VALUES (NULL, ?, ?, ?, ?, ?, ?, ?, ?)", _ROWS)
     conn.commit()
     yield conn.cursor()
     conn.close()

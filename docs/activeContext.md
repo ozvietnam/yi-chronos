@@ -4,6 +4,12 @@
 
 **Cập nhật lần cuối:** 2026-12-26 bởi Claude (Fable 5.2)
 
+## Phiên 2026-12-26 (tối): lời sách về các cung của đại vận, lưu niên — ADR-0046
+- **CEO:** "Sửa luôn". Nhánh `fix/tu-vi-luat-van-han`, **chờ CEO cho gộp và đưa lên**. Kho không đổi; bảng mới `data/tu_vi/luat_van_han.json` nằm trong gói.
+- **Sửa gì:** ba màn Đại vận, Lưu niên, Vận hạn trước gắn câu vào cung gốc cùng tên; nay đếm cung từ chỗ vận đang đứng, khớp sao mới hiện, có ghi vì sao.
+- **Lên máy chủ xong:** mở ba màn ấy bằng một lá nam, một lá nữ; mỗi câu phải có cung, lý do, trang sách.
+- **Việc kế:** câu «Toàn Thư» bản dịch chữ Hán lọt lưới (roadmap), và ý 1045654.
+
 ## Phiên 2026-12-26: máy tìm giờ sinh thêm lớp kiểm thứ hai; hội đồng có lưới cho câu bản dịch chữ Hán — ADR-0045
 - **CEO:** "Đưa dấu hiệu mới vào trang, sửa lỗi luôn". PR #142, **đã gộp và lên máy chủ 26/12** (`f4a6a11a`). Kho và tệp dữ liệu không đổi.
 - **Tìm giờ sinh:** thêm vòng Thái Tuế của Mệnh và của Thân, cung Thân đóng, các quãng đại vận đã qua (`engine/gio_sinh/tim_gio.py`, lớp `nhom: "them"`).
@@ -70,7 +76,7 @@
 - **Việc để lại:** ứng dụng chat gửi nơi sinh theo hợp đồng mục 6 (CEO xác nhận 23/12 là chưa gọi cổng tìm giờ).
 
 ## Phiên 2026-12-24 (chiều): câu của kho cũ hiện trái với lá — ADR-0041, bổ sung
-- **Nhánh `fix/tu-vi-cap-sao-mat-ngoac`**, chưa gộp: thêm câu mở đầu bằng tên cặp sao không có dấu ngoặc, riêng sách Trung Châu.
+- **PR #138**, đã gộp và lên máy chủ 24/12 (gói `6a77d4dd`, chung với #133, #137): thêm câu mở đầu bằng tên cặp sao không có dấu ngoặc, riêng sách Trung Châu.
 - **PR #136**, đã gộp và lên máy chủ 24/12 (`ac4c19ad`): `khop_la.doc_mo_dau` + `trai_mo_dau`, dùng ở `cross_school._doi_chieu_la` (cửa chung của trang và bài máy viết).
 - **Lên máy chủ:** chỉ đổi mã; kho và `data/tu_vi/` không đổi.
 

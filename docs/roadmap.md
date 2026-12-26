@@ -73,7 +73,18 @@
   - [ ] **Chờ CEO:** nhập lại khóa Gemini / DeepSeek ở ⚙️ Cài đặt (khóa cũ hết hiệu lực) để bài viết tốt hơn
   - [x] Câu của sách nào thì "sáng", "tối" xét theo bảng của sách ấy; thêm bảng Trung Châu ([ADR-0041](decisions/0041-sang-toi-theo-bang-cua-tung-sach.md)): PR #131, đã gộp và lên máy chủ 24/12 (`09984284`)
   - [x] Câu của kho cũ hiện trái với lá: xét riêng phần mở đầu của lời sách (ADR-0041, bổ sung). Thử 400 lá: 341 lá có ít nhất một câu như vậy, trung bình 2,9 câu mỗi lá, 64 câu khác nhau. PR #136, đã gộp và lên máy chủ 24/12 (`ac4c19ad`)
-  - [ ] Câu cặp sao Trung Châu bị rơi dấu ngoặc trong kho: thử 20 lá trên trang thật còn 3 câu lọt; sửa ở nhánh `fix/tu-vi-cap-sao-mat-ngoac`, chưa gộp
+  - [x] Câu cặp sao Trung Châu bị rơi dấu ngoặc trong kho: PR #138, đã gộp và lên máy chủ 24/12 (gói `6a77d4dd`). Thử 40 lá trên trang thật, 4.341 câu: còn 1 câu trái lá
+  - [ ] Ý 1045654: lời trích ghi "Thiên Đồng, Cự Môn", trang sách ghi "Thiên Đồng, Thái Âm" nên lọc sai lá. Chỉ một ý như vậy trong 61.779 ý có ghim; sửa kèm lần đổi sau
+  - [x] **Luật vận hạn hiện sai cung, không lọc theo lá**: 55 dòng đã đọc tay thành bảng điều kiện, khớp mới hiện
+        ([ADR-0046](decisions/0046-loi-sach-ve-cac-cung-cua-van.md), nhánh `fix/tu-vi-luat-van-han`, chờ gộp). Trước đó 3.151 trên 3.451 lượt gắn lệch cung
+    - Còn: an thêm Lưu Xương, Lưu Khúc, Niên Giải; chồng sao lưu của đại vận lên năm
+    - Kèm: 20 câu «Tử Vi Hàm Số» bị máy nối sai tên cung đã đặt lại. Sáu ý chép lại từ bảng lời sao (1037802, 1037805, 1038510, 1039128, 1039246, 1039252) chưa sửa
+      trong kho; chỉ đường tìm sách của hội đồng còn có thể gặp
+  - [ ] **`bien_tap.bo_hoa_la` còn để lọt câu nói sai sao hóa** (phiên "dev local" đo 26/12, CHƯA đo lại): 3.012 trên 22.355 cặp sai (13,5%) lọt, vì sao đứng cùng dòng với
+        sao mang hóa, hoặc vì chữ "Lộc" trong "Quan Lộc", "Lộc Tồn". Hướng sửa: so với các cặp ghi nguyên văn trong dữ liệu; hàm này dùng cho mọi sage nên phải nhận đủ khuôn viết
+  - [ ] **"Quan Phù" là tên của hai sao** (官符 vòng Thái Tuế, 官府 vòng Bác Sĩ): câu "Quan Phù ở cung Tài Bạch…" hiện khi một trong hai đứng đó. Phải mở sách xem câu nói về sao nào.
+        Lời về hạn của Quan Phù («Hàm Số», trang quét 198) chưa có trong `ham_so_han.json`, chờ cùng việc này
+  - [ ] **Câu «Toàn Thư» bản dịch chữ Hán lọt lưới `bien_tap.cau_hop`** (cùng nguồn báo, CHƯA đo lại): câu kể nhiều sao chỉ cần một sao là qua, tên gọi tắt không được xét, bản dịch trùng nhau, ý cụt đầu. PR #142 đặt lưới tạm ở hội đồng; phiên ấy có danh sách 167 câu kèm lý do giữ hay bỏ
   - [x] Sổ nối thư viện với kho ý (báo cáo mục 11): 12 bộ trong kho, 8 bộ tới được bài luận
   - [x] Ba bộ đã tách ý mà chưa tới bài luận: đã soát, **không nối bản hiện có**. Toàn Thư bản Hán chỉ thêm 111 câu dùng được
         và chưa có nghĩa Việt; Tường Tế là bản dịch máy hỏng; Nguyệt Đồ: CEO cho nối 23/12 (ADR-0019)

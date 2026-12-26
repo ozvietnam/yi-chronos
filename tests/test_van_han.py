@@ -107,28 +107,6 @@ def test_luu_nhat_block_lich_am_va_tu_hoa_ngay():
     assert vh.build_block(r, "luu_nhat", year=2026, month=9, day=15)["vi_tri"] == b["vi_tri"]
 
 
-def test_cung_van_rules_grounded_list():
-    """#3: nguyên tắc đọc-cung-theo-vận = LIST CÓ NGUỒN (từ van_han_nguon atomize + duyệt,
-    fallback seed hardcoded). Mỗi rule kèm nguồn; cung chưa trích → [] (quote-or-silence)."""
-    r = _founder()
-    from engine.tu_vi.van_han import _CUNG_VAN_NGHIA, _the_dung_block, _cung_van_rules
-    for cung, v in _CUNG_VAN_NGHIA.items():
-        assert v["rule"] and v["nguon"]                 # seed hardcoded có nguồn
-    seen_some = False
-    for bi in range(12):
-        blk = _the_dung_block(r, bi, "Đại Vận")
-        cvr = blk.get("cung_van_rules")
-        assert isinstance(cvr, list)
-        for x in cvr:                                   # mỗi rule PHẢI có nguồn
-            assert x["rule"] and x["nguon"]
-        if cvr:
-            seen_some = True
-    assert seen_some
-    # tang filter: rule 'all' hoặc khớp tang; không lẫn tầng khác
-    for x in _cung_van_rules("Tật Ách", "luu_nien"):
-        assert x["tang"] in ("all", "luu_nien")
-
-
 def test_tam_phuong_tu_chinh_hoi_chieu():
     """Cổ pháp 'còn phải xem lục xung tam hợp chiếu': mỗi block có hoi_chieu = đối cung
     (xung +6) + 2 cung tam hợp (±4), KHÔNG đọc cung lẻ."""

@@ -11,6 +11,7 @@ import { computed, ref, watch } from "vue";
 import { tuviPersonBirth, tuviPersonGender, tuviPersonName } from "../stores/tuviPersonStore.js";
 import { kemTuHoaPhai, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
 import { kemMui } from "../lib/dongHo.js";
+import LuatVan from "./LuatVan.vue"
 
 // Ngày sinh: ưu tiên props (chart VỪA AN SAO ở panel cha) → fallback store (người đang chọn).
 // Bảo đảm "nhập ngày sinh → an sao → vận hạn" luôn khớp đúng lá số user vừa lập, không lệ thuộc
@@ -410,16 +411,12 @@ async function toggle() {
           </div>
         </details>
 
+        <LuatVan :block="block" />
+
         <!-- 📚 Chi tiết & dẫn sách — ẩn mặc định (Anh: giao diện tập trung luận giải) -->
         <details class="vh-sources">
-          <summary>📚 Chi tiết &amp; dẫn sách (cung theo vận · tam phương tứ chính · sao · nguyên tắc)</summary>
+          <summary>📚 Chi tiết &amp; dẫn sách (tam phương tứ chính · sao · nguyên tắc)</summary>
           <div class="vh-sources-body">
-            <div v-if="(block.cung_van_rules || []).length" class="vh-cungrule">
-              <p class="vh-cungrule-head">📐 <b>Đọc cung {{ block.cung_the }} theo vận:</b></p>
-              <p v-for="(r, i) in block.cung_van_rules" :key="i" class="vh-cungrule-item">
-                • {{ r.rule }} <span class="vh-src">📖 {{ r.nguon }}</span>
-              </p>
-            </div>
             <div v-if="(block.hoi_chieu || []).length" class="vh-hoichieu">
               <h6 class="vh-sub">Tam phương tứ chính hội chiếu</h6>
               <div class="vh-hc-grid">
@@ -498,9 +495,6 @@ async function toggle() {
 .vh-thedung { margin-bottom: 12px; }
 .vh-vitri { font-size: calc(13px * var(--reading-scale, 1)); color: var(--read-accent, #7ec8e3); }
 .vh-thedung p { margin: 4px 0 0; font-size: calc(13px * var(--reading-scale, 1)); line-height: 1.6; color: var(--read-text, rgba(230, 238, 245, 0.88)); }
-.vh-cungrule { margin-bottom: 12px; padding: 8px 11px; border-radius: 8px; border-left: 3px solid var(--read-rule, rgba(232, 201, 90, 0.5)); background: var(--read-surface, rgba(255, 255, 255, 0.02)); }
-.vh-cungrule-head { margin: 0 0 3px; font-size: calc(12.5px * var(--reading-scale, 1)); color: var(--read-text, rgba(230, 238, 245, 0.9)); }
-.vh-cungrule-item { margin: 3px 0 0; font-size: calc(12px * var(--reading-scale, 1)); line-height: 1.55; color: var(--read-text-dim, rgba(230, 238, 245, 0.8)); }
 .vh-sub { margin: 0 0 6px; font-size: calc(12px * var(--reading-scale, 1)); font-weight: 600; color: var(--read-han, #e8c95a); opacity: 0.9; }
 .vh-hoichieu { margin-bottom: 12px; }
 .vh-hc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }

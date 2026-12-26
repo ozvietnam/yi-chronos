@@ -467,6 +467,8 @@ Default chain: try free → escalate paid only when free fails.
 
 - **2026-12-26 🎓 KHO CHỈ CÓ 167 CÂU THÌ ĐỌC HẾT RỒI MỚI ĐẶT LUẬT (ADR-0045)**: hỏi hội đồng "Bao giờ thì tôi giàu" trên một lá thật mới thấy sage đọc cung Mệnh thay vì cung Tài Bạch, và nhận câu sách mà lá không có điều kiện. Bài học: (1) phép kiểm "có một sao là nhận" cho lọt câu kể tám sao: câu kể một dãy thì phải đủ cả dãy; (2) trước khi viết luật lọc, đếm xem bao nhiêu câu tới được chỗ ấy: 167 câu thì đọc tay hết, luật đặt theo câu thật; (3) thêm chữ vào bảng nhận câu hỏi làm đổi tập câu chảy xuống khâu sau (thêm 45 câu), nên đo lại cả chuỗi: trong 45 câu ấy có câu nói về cung Mệnh bị xét quanh cung Tài Bạch; (4) lời trên trang nhắc lại một hằng số thì lấy thẳng từ hằng số: trang ghi "ít nhất ba năm" trong khi mã dùng năm năm; (5) con số "người trả lời đúng như sách" chỉ đo công cụ, không đo độ đúng trên người thật: ghi điều ấy ngay cạnh con số.
 
+- **2026-12-26 (tối) 🎓 «CUNG TÀI BẠCH CỦA ĐẠI VẬN» KHÔNG PHẢI «ĐẠI VẬN ĐI QUA CUNG TÀI BẠCH» (ADR-0046)**: ba màn vận hạn gắn lời sách vào cung gốc cùng tên, 3.151 trên 3.451 lượt lệch cung, mọi lá đều dính, mà câu nào cũng có trang sách nên không ai ngờ. Bài học: (1) chép luật thì chép cả gốc toạ độ (đếm từ đâu); (2) đọc cả đoạn chứa câu: nhiều câu chỉ nói cho một thế sao riêng; (3) ví dụ làm trọn của sách là bài kiểm tốt nhất, dựng lại bằng lá thật; (4) đếm cả câu KHÔNG BAO GIỜ hiện lẫn câu hiện ở quá nhiều vận; (5) câu đã lọc theo lá thì đừng để trong mục gập.
+
 Mỗi lesson kéo theo skill / discipline update trong file này.
 
 ## 🔁 Resume protocol cho phiên mới

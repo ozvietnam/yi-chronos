@@ -440,7 +440,7 @@ TRUNG_PHUNG_NGHIA: dict[str, dict] = {
             "RÕ mức ảnh hưởng RẤT YẾU (khác hẳn Kình Dương/Đà La), chỉ thật sự "
             "đáng chú ý khi CÙNG LÚC có Đại Vận Hóa Lộc trùng điệp."
         ),
-        "nguon": "Hai cung hạn lưu niên và nguyên cục mà cấu tạo thành 'Lộc trùng điệp' thì sức ảnh hưởng rất yếu (atomic_questions, nguồn Trung Châu)",
+        "nguon": "Hai cung hạn lưu niên và nguyên cục mà cấu tạo thành 'Lộc trùng điệp' thì sức ảnh hưởng rất yếu (Trung Châu)",
     },
     "Thiên Khôi": {
         "muc": "tot_co_hoi",
@@ -449,7 +449,7 @@ TRUNG_PHUNG_NGHIA: dict[str, dict] = {
             "Việt bản mệnh — nguồn ghi tích cực: cơ hội chuyển biến, tài trí được "
             "phát huy, thường gặp quý nhân/người tri ngộ trong năm này."
         ),
-        "nguon": "Lưu Khôi, Lưu Việt xung khởi/trùng điệp Thiên Khôi Thiên Việt nguyên cục — chủ về tài trí được phát huy, gặp nhiều cơ hội (atomic_questions, Trung Châu)",
+        "nguon": "Lưu Khôi, Lưu Việt xung khởi/trùng điệp Thiên Khôi Thiên Việt nguyên cục — chủ về tài trí được phát huy, gặp nhiều cơ hội (Trung Châu)",
     },
     "Thiên Việt": {
         "muc": "tot_co_hoi",
@@ -458,7 +458,7 @@ TRUNG_PHUNG_NGHIA: dict[str, dict] = {
             "Việt bản mệnh — cùng cơ chế với Lưu Thiên Khôi: cơ hội chuyển biến, "
             "thường gặp quý nhân/người tri ngộ trong năm này."
         ),
-        "nguon": "Lưu Khôi, Lưu Việt xung khởi/trùng điệp Thiên Khôi Thiên Việt nguyên cục — chủ về tài trí được phát huy, gặp nhiều cơ hội (atomic_questions, Trung Châu)",
+        "nguon": "Lưu Khôi, Lưu Việt xung khởi/trùng điệp Thiên Khôi Thiên Việt nguyên cục — chủ về tài trí được phát huy, gặp nhiều cơ hội (Trung Châu)",
     },
 }
 

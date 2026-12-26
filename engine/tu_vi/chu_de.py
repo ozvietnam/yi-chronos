@@ -308,7 +308,6 @@ def _doc_cung_grounded(la_so: dict, cung_vi: str, *, chom: bool) -> dict:
            "chua_co_nguon": not nguon}
     if chom:
         out["hoi_chieu"] = vh._tam_phuong(la_so, bi)
-        out["cung_rules"] = vh._cung_van_rules(cung_vi, "all")
     return out
 
 
@@ -359,8 +358,6 @@ def doi_tam_source_text(blk: dict) -> str:
             L.append(f"  · {s['sao']}: {s['dich']} (nguồn: {s['nguon']})")
         if not t.get("sao_nguon"):
             L.append("  · CHƯA CÓ NGUỒN trong kho — KHÔNG luận, không bịa.")
-        for r in t.get("cung_rules") or []:
-            L.append(f"  · nguyên tắc đọc cung {t['cung']}: {r['rule']} (nguồn: {r['nguon']})")
         if t.get("hoi_chieu"):
             L.append("### CHÒM CỦA CUNG TÂM (tam phương tứ chính — cổ pháp đọc cả chòm):")
             for h in t["hoi_chieu"]:

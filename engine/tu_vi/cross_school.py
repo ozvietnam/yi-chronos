@@ -59,7 +59,11 @@ _COT_CHU = ("question_text", "source_quote", "nguyen_van", "han_viet_explain", "
 
 
 def sua_chu_in_sai(d: dict) -> dict:
-    """Sửa "nhân cung" thành "nhàn cung" trong câu của bản Vũ Tài Lục; câu trích kèm lời ghi chú."""
+    """Sửa "nhân cung" thành "nhàn cung" trong câu của bản Vũ Tài Lục; câu trích kèm lời ghi chú.
+    Tên cung máy nối sai ở «Tử Vi Hàm Số» thì trả lại đúng chữ trong sách (`sua_cung.py`)."""
+    if d.get("book_corpus_id") == "tu-vi-ham-so":
+        from .sua_cung import sua_chu_y
+        return {k: sua_chu_y(d["atom_id"], v) if k in _COT_CHU and v else v for k, v in d.items()} if "atom_id" in d else d
     if d.get("book_corpus_id") != _CORPUS_VU_TAI_LUC:
         return d
     for cot in _COT_CHU:

@@ -8,6 +8,7 @@ import { ref, onMounted, watch } from "vue";
 import { tuviPersonBirth, tuviPersonGender, tuviPersonName } from "../stores/tuviPersonStore.js";
 import { kemTuHoaPhai, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
 import { kemMui } from "../lib/dongHo.js";
+import LuatVan from "./LuatVan.vue"
 
 const cycles = ref([]);
 const loading = ref(false);
@@ -128,12 +129,9 @@ onMounted(loadOverview);
               </button>
               <div v-if="luan[c.cycle_index]" class="dv-luan">{{ luan[c.cycle_index] }}</div>
             </div>
+            <LuatVan :block="expanded[c.cycle_index]" />
             <details class="dv-sources">
               <summary>📚 Chi tiết &amp; dẫn sách</summary>
-              <div v-if="(expanded[c.cycle_index].cung_van_rules || []).length" class="dv-cungrule">
-                <b>📐 Đọc cung này theo vận:</b>
-                <p v-for="(r, i) in expanded[c.cycle_index].cung_van_rules" :key="i">• {{ r.rule }} <span class="dv-src">📖 {{ r.nguon }}</span></p>
-              </div>
               <div class="dv-sao">
                 <template v-if="expanded[c.cycle_index].sao_nguon?.length">
                   <div v-for="(s, i) in expanded[c.cycle_index].sao_nguon" :key="i" class="dv-sao-item">
@@ -175,8 +173,6 @@ onMounted(loadOverview);
 .dv-toggle { color: var(--read-text-muted, #94a3b8); font-size: 0.85rem; }
 .dv-body { padding: 0.8rem 0.9rem 1rem; border-top: 1px solid var(--read-border, #1e293b); background: rgba(0,0,0,0.12); }
 .dv-thedung { margin: 0 0 0.5rem; font-size: 0.9rem; line-height: 1.6; color: var(--read-text-dim, #cbd5e1); }
-.dv-cungrule { margin: 0 0 0.7rem; padding: 6px 9px; border-left: 3px solid var(--read-rule, rgba(232,201,90,0.5)); border-radius: 6px; font-size: 0.82rem; line-height: 1.55; color: var(--read-text-dim, #cbd5e1); background: rgba(0,0,0,0.12); }
-.dv-cungrule p { margin: 3px 0 0; }
 .dv-hoa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px; margin-bottom: 0.7rem; }
 .dv-hoa { border: 1px solid var(--read-border, rgba(230,238,245,0.16)); border-left-width: 3px; border-radius: 6px; padding: 5px 9px; font-size: 0.78rem; color: var(--read-text-dim, #cbd5e1); }
 .dv-hoa small { display: block; color: var(--read-text-faint, #64748b); margin-top: 2px; }
