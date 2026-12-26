@@ -1,7 +1,6 @@
 """ADR-0046: câu của «Tử Vi Hàm Số» bị máy nối sai tên cung ("Ở DI" thành Điền Trạch, "Ở HẠN" thành Tài Bạch) phải về đúng cung."""
 import json
-
-import pytest
+import sqlite3
 
 from engine.tu_vi import sua_cung as S
 from engine.tu_vi import van_han as V
@@ -25,12 +24,20 @@ def test_cau_da_dat_lai_dung_cung():
     assert S.sua_chu_y(17802, "a) Ở Điền Trạch (DI), Quan Lộc (QUAN): Thường xuất ngoại.") == "a) Ở Thiên Di, Quan Lộc: Thường xuất ngoại."
 
 
-def test_doc_kho_that_thi_cau_sai_cung_khong_con():
-    if V._db() is None:
-        pytest.skip("máy này không có kho")
-    if not V._db().execute("SELECT 1 FROM sqlite_master WHERE name='sao_noi_dung'").fetchone():
-        pytest.skip("kho không có bảng lời sao")
+def test_doc_kho_thi_cau_sai_cung_khong_con(monkeypatch):
+    """Kho nhỏ dựng theo đúng cột và mã dòng của kho thật, để bài chạy ở mọi máy."""
+    kho = sqlite3.connect(":memory:", check_same_thread=False)
+    kho.row_factory = sqlite3.Row
+    kho.execute("CREATE TABLE sao_noi_dung (id INTEGER PRIMARY KEY, sao_vi TEXT, lop TEXT, cung TEXT, founder_verified INTEGER, "
+                "dich_thuan_viet TEXT, quote_goc TEXT, nguon_book TEXT, nguon_loc TEXT)")
+    kho.executemany("INSERT INTO sao_noi_dung VALUES (?, ?, 'cung', ?, 1, ?, '', 'tu-vi-ham-so', '')", [
+        (14636, "Hóa Quyền", "Điền Trạch", "Hóa Quyền ở cung Điền Trạch: hay giao du chốn quyền quý."),
+        (16081, "Thiên Mã", "Tài Bạch", "Thiên Mã ở cung Tài Bạch: hay có sự thay đổi nhà cửa."),
+        (16082, "Thiên Mã", "Tài Bạch", "Ai nhiều phúc lộc là vì có Thiên Mã chiếu vào cung Tài Bạch."),
+        (16087, "Thiên Mã", "Điền Trạch", "Thiên Mã ở cung Điền Trạch: làm đại sứ."),
+    ])
+    monkeypatch.setattr(V, "_db", lambda: kho)
     doc = lambda sao, cung: " ".join(d["dich"] for d in V._grounded_sao(sao, cung, limit=9) if d["lop"] == "cung")   # noqa: E731
-    assert "chốn quyền quý" in doc("Hóa Quyền", "Thiên Di") and "chốn quyền quý" not in doc("Hóa Quyền", "Điền Trạch")
-    assert "thay đổi nhà cửa" not in doc("Thiên Mã", "Tài Bạch")
-    assert "đại sứ" not in doc("Thiên Mã", "Điền Trạch")
+    assert "chốn quyền quý" in doc("Hóa Quyền", "Thiên Di") and doc("Hóa Quyền", "Điền Trạch") == ""
+    assert "phúc lộc" in doc("Thiên Mã", "Tài Bạch") and "thay đổi nhà cửa" not in doc("Thiên Mã", "Tài Bạch")
+    assert "đại sứ" in doc("Thiên Mã", "Thiên Di") and doc("Thiên Mã", "Điền Trạch") == ""
