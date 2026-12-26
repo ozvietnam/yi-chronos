@@ -168,5 +168,9 @@ Test cũ vẫn xanh vì chúng so máy với chính máy.
 
 50. **Câu cùng nói, nói khác chọn theo giới của lá**; thêm hai thế «thương quan gặp quan», «quan sát hỗn tạp» và chỉ hiện khi hai sách cho kết quả khác nhau.
 
+51. **Hai câu hôn nhân nữ xét đủ điều kiện (27/12).** «Quan, sát vượng làm dụng thần» (tr. 466): quan sát phải là nhóm nhiều độ nhất của lá,
+    vì cách hiểu này khớp các lá sách tự gọi tên (tr. 402, 420 «vượng»; tr. 418 «không vượng»); tỉ lệ từ 36,8% còn 2,1% số lá nữ.
+    «1 kỉ 2 giáp… 1 quý 2 mậu» (tr. 478): can đứng một phải là can ngày, theo lá tr. 415, 618, 620 «hai quan tranh hợp nhật chủ».
+
 ## Việc để lại
 Xem báo cáo [RA-SOAT-TU-TRU-2026-12-24](../design/RA-SOAT-TU-TRU-2026-12-24.md), mục 6 và 7.
