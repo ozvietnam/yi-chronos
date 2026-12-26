@@ -87,6 +87,9 @@
         tới lần khởi động sau (vd `build_mapping` với `y_mo_cua.json`). Hướng sửa: chép dữ liệu trước khi máy chủ web nhận việc
   - [ ] **"Quan Phù" là tên của hai sao** (官符 vòng Thái Tuế, 官府 vòng Bác Sĩ): câu "Quan Phù ở cung Tài Bạch…" hiện khi một trong hai đứng đó. Phải mở sách xem câu nói về sao nào.
         Lời về hạn của Quan Phù («Hàm Số», trang quét 198) chưa có trong `ham_so_han.json`, chờ cùng việc này
+  - [ ] **Thiếu năm sinh hợp cách theo từng cung** ở hai cách nữ mệnh trong `cach_cuc_toan_thu.json` (phiên "dev local" báo, đã đối chiếu trang tệp 60): `nu_phu_tuong` (Ngọ: Giáp, Tý: Kỷ, Thân: Canh),
+        `nu_liem_trinh` (Mùi: Giáp, Thân: Quý, Dần: Kỷ). `hop_can` hiện chỉ nhận một danh sách chung, cần ghép được theo cung; vẫn là lời nói thêm như các cách khác, không phải điều kiện chặn. Câu «更有天同理亦然» cùng trang chưa có trong bảng.
+  - Đã xét, giữ nguyên: «加羊、陀、火、铃、劫、空» đọc là gặp MỘT trong sáu sao. Kình Dương và Đà La không bao giờ cùng cung (0 trên 3.000 lá) nên không thể đòi đủ sáu. Câu "không có con" hiện ở 370 trên 3.000 lá, riêng dòng 10231 ở 60 lá.
   - [ ] **Câu «Toàn Thư» bản dịch chữ Hán lọt lưới `bien_tap.cau_hop`** (cùng nguồn báo, CHƯA đo lại): câu kể nhiều sao chỉ cần một sao là qua, tên gọi tắt không được xét, bản dịch trùng nhau, ý cụt đầu. PR #142 đặt lưới tạm ở hội đồng; phiên ấy có danh sách 167 câu kèm lý do giữ hay bỏ
   - [x] Sổ nối thư viện với kho ý (báo cáo mục 11): 12 bộ trong kho, 8 bộ tới được bài luận
   - [x] Ba bộ đã tách ý mà chưa tới bài luận: đã soát, **không nối bản hiện có**. Toàn Thư bản Hán chỉ thêm 111 câu dùng được
