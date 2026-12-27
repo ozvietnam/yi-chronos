@@ -4,6 +4,11 @@
 
 **Cập nhật lần cuối:** 2026-12-26 bởi Claude (Fable 5.2)
 
+## Phiên 2026-12-27: hai câu hôn nhân nữ ở trang Tứ Trụ — ADR-0037 mục 51
+- **Phiên khác báo**, em mở sách đối chiếu và thấy đúng: câu tr. 466 bỏ sót chữ «vượng», câu tr. 478 không đòi can ngày.
+  Nhánh `fix/tu-tru-hai-cau-hon-nhan-nu`, **chờ CEO cho gộp và đưa lên**. Trên máy chủ hiện vẫn là điều kiện cũ.
+- Bảng tỉ lệ đo lại cả sổ: các câu khác lệch 0,1–0,2 vì lần đo trước chưa có phép lùi giờ 1943–1975 (ADR-0040).
+
 ## Phiên 2026-12-26 (tối): lời sách về các cung của đại vận, lưu niên — ADR-0046
 - **CEO:** "Sửa luôn". Nhánh `fix/tu-vi-luat-van-han`, **chờ CEO cho gộp và đưa lên**. Kho không đổi; bảng mới `data/tu_vi/luat_van_han.json` nằm trong gói.
 - **Sửa gì:** ba màn Đại vận, Lưu niên, Vận hạn trước gắn câu vào cung gốc cùng tên; nay đếm cung từ chỗ vận đang đứng, khớp sao mới hiện, có ghi vì sao.

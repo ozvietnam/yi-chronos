@@ -43,7 +43,8 @@ NGU_HOP = {"Giáp": "Kỷ", "Kỷ": "Giáp", "Ất": "Canh", "Canh": "Ất", "B�
 MO_CUA_HANH = {"mộc": "Mùi", "hỏa": "Tuất", "kim": "Sửu", "thủy": "Thìn", "thổ": "Thìn"}
 
 # Câu chung về vận (tr. 382), dùng ở các mục có kể đại vận.
-from .so_doi_song_loi import LOI_VAN_DUNG_KY, TRANG_VAN_DUNG_KY  # noqa: E402,F401
+from .so_doi_song_loi import (LOI_HAI_QUAN_TRANH_HOP, LOI_VAN_DUNG_KY, TRANG_HAI_QUAN_TRANH_HOP,  # noqa: E402,F401
+                              TRANG_VAN_DUNG_KY)
 
 # Ngũ hành ứng với tạng phủ (tr. 27), chép nguyên ba câu của mỗi hành.
 TRANG_TANG_PHU = 27
@@ -506,8 +507,11 @@ def _(b):
 
 @_them("hn_nu_quan_sat_dung", "hon_nhan", "nữ", "khen", 466, "Quan, sát vượng làm dụng thần là chủ về chồng phú quý.")
 def _(b):
-    if b.dung == b.hanh_nhom["quan_sat"] and b.do["quan_sat"] > 0:
-        return f"Dụng thần của lá là hành {b.dung}, tức hành quan sát ({b.do['quan_sat']:.0f} độ)."
+    # «vượng» = nhóm nhiều độ nhất của lá, như câu «quan sát vượng» ở tr. 503. Đối chiếu lá sách tự gọi tên:
+    # tr. 402 («vượng quá»), tr. 420 («cực vượng») khớp; tr. 418 («quan tàng không vượng») không khớp.
+    if b.dung == b.hanh_nhom["quan_sat"] and b.nhom_nhieu_nhat() == "quan_sat":
+        return (f"Dụng thần của lá là hành {b.dung}, tức hành quan sát, và quan sát là nhóm nhiều độ nhất "
+                f"({b.do['quan_sat']:.0f} độ).")
 
 
 @_them("hn_nu_tai_quan_an", "hon_nhan", "nữ", "khen", 466, "Người có đủ tài quan ấn thụ là lấy chồng thịnh vượng.")
@@ -545,10 +549,13 @@ def _(b):
 @_them("hn_nu_tranh_hop", "hon_nhan", "nữ", "dan", 478,
        "Nữ kị nhất là 1 kỉ 2 giáp, 1 ất 2 canh, 1 tân 2 bính, 1 đinh 2 nhâm, 1 quý 2 mậu.")
 def _(b):
+    # Can đứng một là CAN NGÀY: lá Nhâm Dần, Nhâm Tý, Đinh Dậu, Tân Sửu (nữ) sách giải ở tr. 415, 618, 620 là
+    # «hai quan tranh hợp nhật chủ, chủ về hôn nhân không thuận». Cả năm cặp đều là can âm và chính quan của nó.
     ds = list(b.can.values())
     for mot, hai in (("Kỷ", "Giáp"), ("Ất", "Canh"), ("Tân", "Bính"), ("Đinh", "Nhâm"), ("Quý", "Mậu")):
-        if ds.count(mot) == 1 and ds.count(hai) == 2:
-            return f"Bốn can của lá có một {mot} và hai {hai}."
+        if b.nc == mot and ds.count(mot) == 1 and ds.count(hai) == 2:
+            return (f"Can ngày {mot} đứng một mình, hai {hai} đều là chính quan và cùng hợp với can ngày: "
+                    f"{b.ke_lo('Chính Quan')}. Sách gọi thế này là «{LOI_HAI_QUAN_TRANH_HOP}» (tr. {TRANG_HAI_QUAN_TRANH_HOP}).")
 
 
 @_them("hn_nu_quan_thuong_khong_an", "hon_nhan", "nữ", "dan", 478, "Quan tinh gặp thương không có ấn là tượng khắc chồng.")

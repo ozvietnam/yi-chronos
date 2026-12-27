@@ -154,6 +154,8 @@ def test_do_lai_ty_le_tren_mau_khac():
 VI_DU_SACH = [
     # (bốn trụ sách in, giới, mục, các câu sách dẫn cho lá ấy, trang)
     ("Giáp Tuất|Kỷ Tỵ|Canh Tý|Đinh Hợi", "nữ", "hon_nhan", ["hn_nu_tai_quan_an"], 467),
+    # «hai quan tranh hợp nhật chủ, chủ về hôn nhân không thuận» (cũng ở tr. 618, 620).
+    ("Nhâm Dần|Nhâm Tý|Đinh Dậu|Tân Sửu", "nữ", "hon_nhan", ["hn_nu_tranh_hop"], 415),
     ("Tân Mão|Kỷ Hợi|Tân Mùi|Kỷ Sửu", "nam", "tai_van", ["tv_ngay_tai_kho"], 467),
     ("Đinh Sửu|Nhâm Tý|Nhâm Ngọ|Canh Tý", "nam", "hon_nhan", ["hn_nam_tai_ngay"], 468),
     ("Tân Tỵ|Bính Thân|Quý Mão|Giáp Dần", "nam", "hon_nhan", ["hn_nam_quy_nhan_ngay"], 468),
@@ -181,6 +183,37 @@ def test_la_vi_du_cua_sach(chuoi, gioi, muc, ma_sach_dan, trang):
     khop = {x["ma"] for x in xet_muc(_tim_la(chuoi, gioi), muc)}
     thieu = [m for m in ma_sach_dan if m not in khop]
     assert not thieu, f"tr. {trang}: sách dẫn {thieu} cho lá {chuoi} mà máy không khớp; máy khớp {sorted(khop)}"
+
+
+def test_nu_tranh_hop_chi_khi_can_ngay_dung_mot():
+    """tr. 478 đọc theo lá tr. 415: can đứng một là can ngày. Lá có ngày Mậu, hai Mậu một Quý thì không phải."""
+    dem = {"khop": 0, "khong_phai_can_ngay": 0}
+    for _dt, _g, st in _la_ngau_nhien(1500, 415):
+        st = {**st, "gender": "nữ"}
+        p = st["tu_tru"]["pillars"]
+        ds = [p[t]["stem"] for t in ("year", "month", "day", "hour")]
+        cap = [(m, h) for m, h in (("Kỷ", "Giáp"), ("Ất", "Canh"), ("Tân", "Bính"), ("Đinh", "Nhâm"), ("Quý", "Mậu"))
+               if ds.count(m) == 1 and ds.count(h) == 2]
+        if not cap:
+            continue
+        dung = ds[2] == cap[0][0]
+        dem["khop" if dung else "khong_phai_can_ngay"] += 1
+        assert ("hn_nu_tranh_hop" in {x["ma"] for x in xet_muc(st, "hon_nhan")}) == dung, ds
+    assert min(dem.values()) >= 5, dem
+
+
+def test_quan_sat_dung_phai_vuong_that():
+    """tr. 466 «Quan, sát VƯỢNG làm dụng thần»: quan sát là dụng thần mà ít độ thì câu không hiện."""
+    dem = {"vuong": 0, "khong_vuong": 0}
+    for _dt, _g, st in _la_ngau_nhien(1500, 466):
+        st = {**st, "gender": "nữ"}
+        b = BoiCanh(st)
+        if b.dung != b.hanh_nhom["quan_sat"]:
+            continue
+        vuong = all(b.do["quan_sat"] > v for k, v in b.do.items() if k != "quan_sat")   # ngang điểm thì chưa phải nhiều nhất
+        dem["vuong" if vuong else "khong_vuong"] += 1
+        assert ("hn_nu_quan_sat_dung" in {x["ma"] for x in xet_muc(st, "hon_nhan")}) == vuong, b.do
+    assert min(dem.values()) >= 5, dem
 
 
 def test_nghe_theo_hanh_dung_than_nhu_vi_du_sach(founder_state=None):
@@ -291,7 +324,7 @@ def nhieu_la():
 
 def _kho_loi_sach() -> str:
     ra: list[str] = []
-    for nguon in (SO, TANG_PHU, so_doi_song.LOI_VAN_DUNG_KY, luu_nien.SO_NAM_HAN,
+    for nguon in (SO, TANG_PHU, so_doi_song.LOI_VAN_DUNG_KY, so_doi_song.LOI_HAI_QUAN_TRANH_HOP, luu_nien.SO_NAM_HAN,
                   [hon_nhan.LOI_CUNG_VI, hon_nhan.LOI_SAO_VO, hon_nhan.LOI_SAO_CHONG, hon_nhan.LOI_VAN_CUOI,
                    hon_nhan.CHO_SACH_LECH]):
         _gom_chu(nguon, ra)
