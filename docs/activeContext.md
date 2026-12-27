@@ -2,7 +2,18 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-26 bởi Claude (Fable 5.2)
+**Cập nhật lần cuối:** 2026-12-27 bởi Gemini Carbon (Tư lệnh `yi-chronos` — ADR-0047)
+
+## Phiên 2026-12-27 (tối): Cải tiến hành trình khách hàng Free → Paid & Demo nạp xu — ADR-0047
+- **CEO:** *"người dùng chỉ muốn biết ngay kết quả... cần hành trình đơn giản, hấp dẫn từ free tới muốn trả phí... triển khai demo trước."*
+- **Nhánh `agy/hanh-trinh-khach-hang`**, mở PR chờ CEO duyệt gộp (chưa đẩy lên `main`).
+- **Đã làm:**
+  1. Cửa vào 1 chạm (`ONgaySinh.vue`, `App.vue`): thêm công tắc **Dương / Âm lịch** (tra tháng nhuận + chặn ngày 30 tháng thiếu), giờ sinh kèm canh giờ, thu gọn menu khách thường thành 3 nút + 1 dropdown *Khám phá thêm*.
+  2. Sửa lỗi dịch dấu `_new_moon` và lỗi cắt số âm `int(l / 2pi)` trong `_sun_longitude` của `core/lunar_calendar.py` (khớp lịch âm cả giai đoạn trước và sau năm 2000, sửa cả tháng nhuận `2023` lẫn `29` năm nhuận trước `2000`).
+  3. 4 thẻ kết quả đời thường tức thì (`tom_tat_doi_thuong.py`, `BonTheKetQua.vue`) lên vị trí số 1 (`0đ` LLM), bàn cờ 12 ô và trích dẫn sách thu gọn ngay dưới.
+  4. Phễu 3 nấc (`PheuMoKhoa.vue`): Đọc thử Phần 1 → **Vận năm nay 19 xu** (lưu cache `van_nam_unlocks`) → **Sổ tay 99 xu + nút tải sách PDF (`WeasyPrint`)**.
+  5. Nạp xu QR Demo (`NapXuQrModal.vue`, `api/topup.py`, `engine/payments/topup.py`): mặc định `YI_TOPUP_MODE=demo` (khách thường tối đa 1×20 xu, chủ trang không giới hạn); sẵn đầu chờ webhook `SePay` (`Apikey`) & `payOS` (`HMAC-SHA256`) chống cộng trùng và đối soát lệch tiền.
+- **Việc kế (Đèn Đỏ khi CEO muốn thu thật):** Gắn biến môi trường `YI_TOPUP_MODE=sepay` (hoặc `payos` — khuyến nghị kênh `payOS` riêng theo chuẩn nội bộ OZ `cong-thanh-toan.md`), thử giao dịch thật `10.000đ`.
 
 ## Phiên 2026-12-27: hai câu hôn nhân nữ ở trang Tứ Trụ — ADR-0037 mục 51
 - **Phiên khác báo**, em mở sách đối chiếu và thấy đúng: câu tr. 466 bỏ sót chữ «vượng», câu tr. 478 không đòi can ngày.

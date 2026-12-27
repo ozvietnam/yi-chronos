@@ -1,6 +1,6 @@
 <script setup>
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { House, RotateCcw } from "lucide-vue-next";
+import { BookOpen, House, MessageCircle, RotateCcw } from "lucide-vue-next";
 import SchoolIcon from "./components/SchoolIcon.vue";
 import NavDropdown from "./components/NavDropdown.vue";
 import UserBadge from "./components/UserBadge.vue";
@@ -222,7 +222,29 @@ watch([isOwner, activeMainTab], () => {
 // Sau một lần TỰ tải lại vì đã có bản build mới (lib/chunkReload.js): đưa người dùng về đúng mục
 // họ vừa bấm thay vì mục mặc định. Chỉ nhận mục có trên thanh điều hướng của bản đang chạy; mục
 // chỉ-chủ thì chờ tới khi biết chắc là chủ (lớp chặn ở trên sẽ đẩy về trang đầu nếu đặt sớm).
-const NAV_TAB_IDS = ["trang-chu", ...NAV_GROUPS.flatMap((group) => group.tabs), ...NAV_DEV.tabs].map((t) => t.id);
+const NAV_KHACH_THEM = { label: "Khám phá thêm", tabs: [
+  { id: "chan-dung", icon: "chan-dung", label: "Chân Dung" },
+  { id: "tu-vi", icon: "tu-vi", label: "Tử Vi đầy đủ" },
+  { id: "bat-tu", icon: "bat-tu", label: "Bát Tự" },
+  { id: "maihoa", icon: "maihoa", label: "Mai Hoa" },
+  { id: "luc-hao", icon: "luc-hao", label: "Lục Hào" },
+  { id: "lien-hoa", icon: "lien-hoa", label: "Liên Hoa" },
+  { id: "ky-mon", icon: "ky-mon", label: "Kỳ Môn" },
+  { id: "hoang-cuc", icon: "hoang-cuc", label: "Hoàng Cực" },
+  { id: "western", icon: "western", label: "Chiêm tinh Tây" },
+  { id: "pytago", icon: "pytago", label: "Pytago" },
+  { id: "universe", icon: "universe", label: "Vũ trụ hiện tại" },
+  { id: "profiles", icon: "profiles", label: "Hồ sơ" },
+  { id: "my-publications", icon: "my-publications", label: "Kết quả đã lưu" },
+  { id: "library", icon: "library", label: "Thư viện sách" },
+  { id: "gieo-duyen", icon: "gieo-duyen", label: "Gieo Duyên" },
+  { id: "family", icon: "family", label: "Gia đạo" },
+  { id: "gps", icon: "gps", label: "GPS" },
+  { id: "health", icon: "health", label: "Sức khỏe" },
+  { id: "settings", icon: "settings", label: "Cài đặt" },
+] };
+
+const NAV_TAB_IDS = ["trang-chu", "deep-reading", ...NAV_GROUPS.flatMap((group) => group.tabs), ...NAV_DEV.tabs].map((t) => t.id);
 let tabToRestore = takeTabToRestore();
 if (!NAV_TAB_IDS.includes(tabToRestore)) tabToRestore = null;
 function restoreTabIfAllowed() {
@@ -550,19 +572,33 @@ onBeforeUnmount(() => {
         <button type="button" class="tab-dau" :class="{ active: activeMainTab === 'trang-chu' }" @click="veTrangDau">
           <House :size="15" /> Trang đầu
         </button>
-        <NavDropdown
-          v-for="g in NAV_GROUPS"
-          :key="g.label"
-          :group="g"
-          :active="activeMainTab"
-          @select="activeMainTab = $event"
-        />
-        <NavDropdown
-          v-if="isOwner"
-          :group="NAV_DEV"
-          :active="activeMainTab"
-          @select="activeMainTab = $event"
-        />
+        <template v-if="!isOwner">
+          <button type="button" class="tab-phu" :class="{ active: activeMainTab === 'hoi-hermes' }" @click="activeMainTab = 'hoi-hermes'">
+            <MessageCircle :size="15" /> Hỏi chuyên gia
+          </button>
+          <button type="button" class="tab-phu" :class="{ active: activeMainTab === 'deep-reading' }" @click="activeMainTab = 'deep-reading'">
+            <BookOpen :size="15" /> Sổ tay chuyên sâu
+          </button>
+          <NavDropdown
+            :group="NAV_KHACH_THEM"
+            :active="activeMainTab"
+            @select="activeMainTab = $event"
+          />
+        </template>
+        <template v-else>
+          <NavDropdown
+            v-for="g in NAV_GROUPS"
+            :key="g.label"
+            :group="g"
+            :active="activeMainTab"
+            @select="activeMainTab = $event"
+          />
+          <NavDropdown
+            :group="NAV_DEV"
+            :active="activeMainTab"
+            @select="activeMainTab = $event"
+          />
+        </template>
       </section>
 
       <p v-if="error" class="status-message error">{{ error }}</p>

@@ -56,6 +56,7 @@ tests/test_dang_son_truc.py
 tests/test_dang_son_verify.py
 tests/test_deep_cung_fv_filter.py
 tests/test_deep_reading.py
+tests/test_deep_reading_pdf.py
 tests/test_dich_lai_tu_chu_han.py
 tests/test_diep_granularity.py
 tests/test_digest.py
@@ -120,6 +121,7 @@ tests/test_luc_hao_void_timing.py
 tests/test_luc_hao_xiu.py
 tests/test_lui_gio_moi_cong.py
 tests/test_lunar_calendar.py
+tests/test_lunar_leap_month_api.py
 tests/test_lunar_returns.py
 tests/test_luu_nguyet.py
 tests/test_mai_hoa_gieo_dung.py
@@ -174,6 +176,8 @@ tests/test_thiet_ban_luan.py
 tests/test_tim_trang_hinh.py
 tests/test_tinh_duyen.py
 tests/test_tinh_hoa.py
+tests/test_tom_tat_doi_thuong.py
+tests/test_topup_demo_and_webhooks.py
 tests/test_transit_timeline.py
 tests/test_trich_lop_chu.py
 tests/test_true_solar_time.py

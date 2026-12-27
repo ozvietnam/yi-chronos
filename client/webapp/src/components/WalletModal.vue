@@ -9,6 +9,7 @@
 import { computed, ref, onMounted } from "vue";
 import { sessionToken } from "../stores/authStore.js";
 import { deepCostXu } from "../utils/walletCost.js";
+import NapXuQrModal from "./NapXuQrModal.vue";
 import RedeemCodeWidget from "./RedeemCodeWidget.vue";
 
 const emit = defineEmits(["close"]);
@@ -20,6 +21,7 @@ const loading = ref(true);
 const claimBusy = ref(false);
 const claimMsg = ref("");
 const claimOk = ref(false);
+const showTopup = ref(false);
 
 function authHeaders(json = false) {
   const h = json ? { "Content-Type": "application/json" } : {};
@@ -102,6 +104,11 @@ onMounted(load);
           <span v-if="deepCost !== null" class="wm-hint"> · bài đọc sâu cả lá số: {{ deepCost }} xu</span>
         </div>
 
+        <!-- Nút nạp xu QR (Demo / SePay / payOS) -->
+        <button v-if="wallet.topup_enabled !== false" class="wm-topup" type="button" @click="showTopup = true">
+          Nạp thêm xu (Quét mã QR){{ wallet.topup_mode === 'demo' ? ' · Demo' : '' }}
+        </button>
+
         <!-- Điểm danh — chỉ hiện khi CÒN nhận được (tài khoản cũ hết cửa sổ welcome → ẩn) -->
         <template v-if="wallet.daily_bonus_available">
           <button class="wm-claim" :disabled="claimBusy" @click="claimDaily">
@@ -135,6 +142,7 @@ onMounted(load);
 
       <div v-else class="wm-loading">Cần đăng nhập để xem ví.</div>
     </div>
+    <NapXuQrModal v-if="showTopup" @close="showTopup = false" @done="showTopup = false; load()" />
   </div>
 </template>
 
@@ -161,6 +169,9 @@ onMounted(load);
 .wm-free { font-size: 0.85rem; color: var(--read-text-dim, #b8c2cc); margin-bottom: 0.7rem; text-align: center; }
 .wm-hint { color: var(--read-text-faint, #9aa); }
 
+.wm-topup { width: 100%; min-height: 44px; padding: 0.6rem; border: 0; border-radius: 10px; font-weight: 700;
+  font-size: 0.95rem; cursor: pointer; margin-bottom: 0.55rem;
+  background: var(--accent-gold, #e8c95a); color: #2b2b2b; }
 .wm-claim { width: 100%; padding: 0.6rem; border: none; border-radius: 10px; font-weight: 600;
   font-size: 0.95rem; cursor: pointer; margin-bottom: 0.4rem;
   background: linear-gradient(135deg, #e8c95a, #d4a017); color: #2b2b2b; }

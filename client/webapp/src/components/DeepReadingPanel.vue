@@ -8,12 +8,16 @@ import { ref, computed, onMounted, onUnmounted, watch } from "vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { sessionToken } from "../stores/authStore.js";
 import BaiDocSau from "./BaiDocSau.vue";
+import NapXuQrModal from "./NapXuQrModal.vue";
 import { ghiBuoc } from "../lib/buoc.js";
 
 const result = ref(null);
 const loading = ref(false);
 const err = ref("");
 const elapsed = ref(0);
+const showTopup = ref(false);
+const pdfBusy = ref(false);
+const pdfErr = ref("");
 ghiBuoc("mo_bai_xu");
 const LS_KEY = "yi_deep_reading_job";   // nhớ job đang chạy → quay lại tự hiện
 let pollTimer = null, tickTimer = null;
@@ -125,6 +129,42 @@ function resumePending() {     // quay lại trang khi job còn chạy → tiế
   }
 }
 
+async function taiPdf() {
+  if (pdfBusy.value) return;
+  pdfBusy.value = true;
+  pdfErr.value = "";
+  ghiBuoc("tai_pdf_99");
+  try {
+    const r = await fetch(`/api/hermes/deep-reading/pdf?person_key=${encodeURIComponent(personKey.value)}`, {
+      headers: authHeaders(),
+      credentials: "include",
+    });
+    if (!r.ok) {
+      const d = await r.json().catch(() => ({}));
+      pdfErr.value = d.detail || "Chưa xuất được tệp PDF lúc này. Xin thử lại sau.";
+      return;
+    }
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "so-tay-van-hanh-la-so.pdf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch {
+    pdfErr.value = "Mạng bị gián đoạn khi tải PDF. Xin thử lại.";
+  } finally {
+    pdfBusy.value = false;
+  }
+}
+
+function onNapXong() {
+  showTopup.value = false;
+  runDeep(false);
+}
+
 onMounted(() => { loadLatest(); resumePending(); });
 // Đổi người đang xem → xóa kết quả cũ + nạp bản đã lưu của người mới (nếu có).
 watch(personKey, () => { result.value = null; err.value = ""; loadLatest(); });
@@ -151,10 +191,15 @@ onUnmounted(stopTimers);
     <p v-if="err" class="dr-err">⚠ {{ err }}</p>
 
     <div v-if="result" class="dr-result">
-      <p v-if="result.status === 'insufficient_xu' || result.code === 402" class="dr-err">
-        Bài này cần <b>{{ result.need || 99 }} xu</b>, ví của bạn đang có {{ result.have ?? 0 }} xu.
-        Bấm tên bạn ở đầu trang, mở <b>Ví xu của tôi</b> để điểm danh nhận xu mỗi ngày hoặc nhập mã quà.
-      </p>
+      <div v-if="result.status === 'insufficient_xu' || result.code === 402" class="dr-err">
+        <p style="margin: 0 0 .6rem">
+          Bài này cần <b>{{ result.need || 99 }} xu</b>, ví của bạn đang có {{ result.have ?? 0 }} xu
+          (thiếu <b>{{ Math.max(1, (result.need || 99) - (result.have ?? 0)) }} xu</b>).
+        </p>
+        <button class="dr-run" type="button" @click="showTopup = true">
+          Nạp thêm {{ Math.max(1, (result.need || 99) - (result.have ?? 0)) }} xu qua mã QR để mở ngay
+        </button>
+      </div>
       <p v-else-if="result.status === 'denied' || result.code === 403" class="dr-err">
         Chưa mở được bài đọc sâu.<span v-if="result.reason"> ({{ result.reason }})</span>
       </p>
@@ -176,12 +221,22 @@ onUnmounted(stopTimers);
         <p v-if="result.paradigm_note" class="dr-paradigm">{{ result.paradigm_note }}</p>
         <div v-if="sections.length" class="dr-actions">
           <p class="dr-note">✅ Bài đã lưu, mở lại <b>không mất xu</b>.</p>
+          <button class="dr-pdf" type="button" :disabled="pdfBusy" @click="taiPdf">
+            {{ pdfBusy ? "Đang tạo PDF…" : "📄 Tải bản Sách PDF lưu giữ" }}
+          </button>
           <button class="dr-rerun" :disabled="loading" @click="runDeep(true)">
             🔄 Viết bài mới (99 xu)
           </button>
         </div>
+        <p v-if="pdfErr" class="dr-err" role="alert">{{ pdfErr }}</p>
       </template>
     </div>
+    <NapXuQrModal
+      v-if="showTopup"
+      :thieu-xu="Math.max(1, ((result && result.need) || 99) - ((result && result.have) || 0))"
+      @close="showTopup = false"
+      @done="onNapXong"
+    />
   </div>
 </template>
 
@@ -197,6 +252,9 @@ onUnmounted(stopTimers);
 .dr-rerun { padding: .4rem .9rem; border: 1px solid var(--read-border, #ccc); border-radius: 7px;
   background: transparent; color: var(--read-muted, #b45309); cursor: pointer; font-size: .9rem; }
 .dr-rerun:disabled { opacity: .5; cursor: wait; }
+.dr-pdf { padding: .48rem .95rem; border: 1px solid var(--accent-gold, #b45309); border-radius: 7px;
+  background: var(--accent-gold, #b45309); color: var(--bg-app, #111); cursor: pointer; font-weight: 700; font-size: .9rem; min-height: 40px; }
+.dr-pdf:disabled { opacity: .6; cursor: wait; }
 .dr-note { font-size: .82rem; color: var(--read-muted, #888); }
 .dr-progress { color: var(--read-muted, #666); background: rgba(245,158,11,.07); border: 1px dashed rgba(180,83,9,.3);
   padding: .55rem .8rem; border-radius: 8px; font-size: .9rem; line-height: 1.6; margin: .5rem 0; }

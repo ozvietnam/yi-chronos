@@ -15,11 +15,13 @@ import { muiCua, muiDangNhap, nhoMui } from "../lib/dongHo.js";
 import { loiDeHieu, moDangKy, sangMuc } from "../lib/loiDeHieu.js";
 import { renderMarkdown } from "../utils/tuviMarkdown.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
+import BonTheKetQua from "./BonTheKetQua.vue";
 import GioDongHo from "./GioDongHo.vue";
 import GopY from "./GopY.vue";
 import LaSoLuoi from "./LaSoLuoi.vue";
 import MuoiHaiCung from "./MuoiHaiCung.vue";
 import ONgaySinh from "./ONgaySinh.vue";
+import PheuMoKhoa from "./PheuMoKhoa.vue";
 import QuickTasksPanel from "./QuickTasksPanel.vue";
 
 const nhap = reactive({ ten: "", gioi: "", sinh: "" });
@@ -33,6 +35,7 @@ const viecNhanh = ref(null);
 const ngayDangGo = ref("");   // ngày đã gõ dù chưa chọn giờ, đưa sang "Không nhớ giờ sinh?"
 const vuaDien = ref("");      // giờ vừa nhận về từ "Tìm lại giờ sinh"
 const oKetQua = ref(null);
+const hopLaSoCo = ref(null);
 let luot = 0;
 
 const duHoSo = computed(() => !!activePerson.value?.birth_datetime_local && ["nam", "nữ"].includes(activePerson.value?.gender));
@@ -115,6 +118,8 @@ const chuyen = computed(() => renderMarkdown(String(ketQua.value?.lop_1_chuyen_v
 
 async function docCung(cung) {
   ghiBuoc("doc_cung");
+  if (hopLaSoCo.value) hopLaSoCo.value.open = true;
+  await nextTick();
   const muc = document.getElementById(`cung-${cung}`);
   if (!muc) return;
   muc.open = true;
@@ -128,16 +133,16 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
   <div class="tc reading-surface">
     <section v-if="hienO" class="tc-o">
       <h2>Xem lá số của bạn</h2>
-      <p>Nhập ngày giờ sinh, lá số Tử Vi hiện ngay bằng lời dễ đọc, kèm câu sách làm căn cứ. Không cần đăng ký.</p>
+      <p>Nhập ngày giờ sinh (Dương hoặc Âm lịch), xem ngay 4 điểm chính về bạn bằng lời dễ hiểu. Không cần đăng ký.</p>
       <form novalidate @submit.prevent="xem">
         <div class="tc-hang">
-          <label class="tc-ten">Tên gọi (không bắt buộc)<input v-model="nhap.ten" type="text" maxlength="60" autocomplete="name" placeholder="Lan" /></label>
+          <label class="tc-ten">Họ và tên<input v-model="nhap.ten" type="text" maxlength="60" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Lan" /></label>
           <fieldset>
             <legend>Giới tính</legend>
             <label v-for="g in ['nam', 'nữ']" :key="g" :class="{ on: nhap.gioi === g }"><input v-model="nhap.gioi" type="radio" name="gioi" :value="g" />{{ g === "nam" ? "Nam" : "Nữ" }}</label>
           </fieldset>
         </div>
-        <p class="tc-nhan">Ngày giờ sinh, theo dương lịch</p>
+        <p class="tc-nhan">Ngày giờ sinh</p>
         <ONgaySinh v-model="nhap.sinh" @loi="(l) => (loiSinh = l)" @ngay="(n) => (ngayDangGo = n)" />
         <GioDongHo :sinh="nhap.sinh" chi-nho />
         <p v-if="vuaDien" class="tc-phu" role="status">Đã điền {{ vuaDien }} theo kết quả tìm giờ sinh. Bấm “Xem lá số” để mở lá số giờ này.</p>
@@ -161,24 +166,29 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
       <p v-if="dangTai" class="tc-cho" role="status">Đang xếp sao và mở sách, chừng vài giây…</p>
       <p v-else-if="hong" role="alert" class="tc-loi">{{ hong }} <button type="button" @click="tai">Thử lại</button></p>
       <template v-else-if="ketQua">
-        <LaSoLuoi :cung="ketQua.muoi_hai_cung" :than="ketQua.la_so_input?.than_palace" :ten="personLabel(activePerson)" :sinh="sinhHien" @chon="docCung" />
-        <section class="tc-chuyen" v-html="chuyen"></section>
-        <div @click.capture="bamCung"><MuoiHaiCung :cung="ketQua.muoi_hai_cung" /></div>
+        <BonTheKetQua
+          v-if="ketQua.tom_tat_doi_thuong"
+          :tom-tat="ketQua.tom_tat_doi_thuong"
+          :ten="personLabel(activePerson)"
+          :sinh="sinhHien"
+          @xem-cung="docCung"
+        />
 
-        <section v-if="!isAuthenticated" class="tc-tiep">
-          <h3>Giữ lại lá số này</h3>
-          <p>Đăng ký miễn phí để lưu hồ sơ, xem lại trên máy khác, đọc kỹ từng chủ đề, xem Bát Tự và hỏi thêm câu của bạn.
-            Mỗi ngày có lượt hỏi nhanh miễn phí, thời gian đầu còn được tặng xu mỗi ngày để mở bài dài.</p>
-          <button type="button" class="chinh" @click="moDangKy('signup')">Đăng ký miễn phí</button>
-        </section>
-        <section v-else class="tc-tiep">
-          <h3>Đọc tiếp</h3>
-          <div class="tc-nut">
-            <button type="button" @click="sangMuc('tu-vi')">Lá số đầy đủ và từng chủ đề</button>
-            <button type="button" @click="sangMuc('hoi-hermes')">Hỏi một câu của bạn</button>
-            <button type="button" @click="sangMuc('deep-reading')">Bài đọc sâu cả lá số (99 xu)</button>
+        <PheuMoKhoa
+          :tom-tat="ketQua.tom_tat_doi_thuong"
+          :ten="personLabel(activePerson)"
+          :muoi-hai="ketQua.muoi_hai_cung"
+        />
+
+        <details ref="hopLaSoCo" class="tc-hoc-thuat" :open="!ketQua.tom_tat_doi_thuong">
+          <summary>Xem bàn cờ lá số 12 cung &amp; Đối chiếu nguyên văn sách cổ</summary>
+          <div class="tc-hoc-thuat-than">
+            <LaSoLuoi :cung="ketQua.muoi_hai_cung" :than="ketQua.la_so_input?.than_palace" :ten="personLabel(activePerson)" :sinh="sinhHien" @chon="docCung" />
+            <section class="tc-chuyen" v-html="chuyen"></section>
+            <div @click.capture="bamCung"><MuoiHaiCung :cung="ketQua.muoi_hai_cung" /></div>
           </div>
-        </section>
+        </details>
+
         <GopY o-dau="trang-chu" />
       </template>
     </div>
@@ -213,5 +223,8 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 .tc-chuyen :deep(li) { margin-left: 18px; }
 .tc-kq :deep(.mhc) { margin: 0; }
 .tc-kq :deep(.mhc-cung) { scroll-margin-top: 70px; }
+.tc-hoc-thuat { border: 1px solid var(--read-border); border-radius: 12px; background: var(--read-surface); }
+.tc-hoc-thuat > summary { cursor: pointer; padding: 14px 18px; font-weight: 600; color: var(--read-heading); }
+.tc-hoc-thuat-than { display: flex; flex-direction: column; gap: 18px; padding: 0 16px 18px; }
 @media (max-width: 560px) { .tc-o, .tc-chuyen, .tc-tiep { padding: 16px; } .tc-nut .chinh { flex: 1 1 100%; } }
 </style>

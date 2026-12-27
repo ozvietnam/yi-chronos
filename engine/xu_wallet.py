@@ -38,6 +38,11 @@ XU_COST = {
     "council": 5,  # Hội Đồng đa-sage
     "deep": 99,    # Luận sâu trọn lá số (DeepSeek)
 }
+# Bảng gói mở rộng riêng cho Web (giữ nguyên XU_COST để đồng bộ tuyệt đối với AppChat / test_xu_wallet).
+WEB_PACKAGE_XU = {
+    **XU_COST,
+    "van_nam": 19,  # Mở nhanh Vận năm nay & 12 tháng tới (19 xu = 19.000đ)
+}
 # Anh chốt 2026-06-19 (spec §9.1): GIỮ 10/ngày — YI là nguồn chân lý, áp cho CẢ
 # kênh AppChat. Phải KHỚP gate thật (hermes_service.FREE_DAILY_QUICK dùng chung
 # hằng số này) — trước đây lệch 3 vs 10 làm wallet API báo sai lượt free còn lại.
@@ -160,6 +165,7 @@ _CAT_SQL = """CASE
   WHEN reason LIKE 'refund%' THEN 'refund'
   WHEN reason = 'hermes_quick' THEN 'quick'
   WHEN reason = 'hermes_council' THEN 'council'
+  WHEN reason = 'topup_demo' THEN 'demo'
   WHEN reason LIKE 'cross_paradigm%' THEN 'giao_duyen'
   WHEN reason LIKE '%daily%' OR reason LIKE '%bonus%' OR reason LIKE '%welcome%' OR reason LIKE '%login%' THEN 'daily_bonus'
   WHEN delta > 0 THEN 'topup'
