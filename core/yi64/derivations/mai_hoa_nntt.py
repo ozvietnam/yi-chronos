@@ -3,7 +3,7 @@
 Source: Thiệu Khang Tiết, "Mai Hoa Dịch Số Toàn Tập", quyển 1, chương "Niên Nguyệt Nhật Thời Khởi Quái Pháp".
 
 Rules:
-- Năm = 地支 of năm (1=Tý, 2=Sửu, ..., 12=Hợi).
+- Năm = 地支 của năm ÂM LỊCH, đổi ở mùng Một Tết (1=Tý, 2=Sửu, ..., 12=Hợi).
 - Tháng = âm lịch tháng (1-12; for leap months, use the regular month number).
 - Ngày = âm lịch ngày (1-30).
 - Giờ = 地支 of giờ (1=Tý, ..., 12=Hợi).
@@ -65,17 +65,18 @@ def _branch_idx_from_pillar(pillar: str) -> int:
     return EARTHLY_BRANCHES.index(branch) + 1  # 1-based
 
 
-def _parse_lunar_date(lunar_date_str: str) -> tuple[int, int]:
-    """Parse 'DD/MM/YYYY' → (day, month)."""
+def _parse_lunar_date(lunar_date_str: str) -> tuple[int, int, int]:
+    """Parse 'DD/MM/YYYY' → (day, month, year)."""
     parts = lunar_date_str.split("/")
     if len(parts) != 3:
         raise ValueError(f"invalid lunar date string: {lunar_date_str!r}")
-    return int(parts[0]), int(parts[1])
+    return int(parts[0]), int(parts[1]), int(parts[2])
 
 
 def derive_inputs_from_chronos(state: ChronosState) -> NntDerivationInputs:
-    year_branch_idx = _branch_idx_from_pillar(state.ganzhi.year)
-    lunar_day, lunar_month = _parse_lunar_date(state.almanac.lunar_date)
+    # Năm lấy từ tờ lịch âm, không lấy trụ năm: trụ năm đổi ở Lập Xuân, còn sách đếm tháng từ 正月, ngày từ 初一.
+    lunar_day, lunar_month, lunar_year = _parse_lunar_date(state.almanac.lunar_date)
+    year_branch_idx = (lunar_year - 4) % 12 + 1
     hour_branch_idx = _branch_idx_from_pillar(state.ganzhi.hour)
     return NntDerivationInputs(
         year_branch_idx=year_branch_idx,

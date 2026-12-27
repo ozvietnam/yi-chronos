@@ -25,6 +25,7 @@ CAC_CA = [("1970-06-15T07:30:00", "1970-06-15T06:30:00"), ("1970-06-15T23:30:00"
           ("1970-02-05T23:30:00", "1970-02-05T22:30:00")]
 _SINH = re.compile(r"^(birth(_datetime_local|_iso|_solar|1|2|_con|_a_iso|_b_iso)?|spouse_birth_iso|person_[ab]_birth|(bo|me)_birth|at)$")
 _MUI = re.compile(r"timezone")
+_O_ROI = ("year", "month", "day", "hour", "minute")    # cổng nhận ngày giờ rời từng ô (Kỳ Môn)
 
 # Cổng nhận ngày sinh mà không so ở đây, kèm lý do. Cổng mới thì KHÔNG thêm vào đây cho qua: hãy cho nó lùi giờ.
 MAY_VIET = "gọi máy viết; lá số lấy từ các hàm đã so ở các cổng khác và ở test_nguon_cho_may_viet"
@@ -64,7 +65,8 @@ def _cong() -> list[tuple[str, type[BaseModel]]]:
     for r in nut.values():
         for p in r.dependant.body_params:
             t = p.field_info.annotation
-            if inspect.isclass(t) and issubclass(t, BaseModel) and any(_SINH.match(f) for f in t.model_fields):
+            if inspect.isclass(t) and issubclass(t, BaseModel) and (
+                    any(_SINH.match(f) for f in t.model_fields) or set(_O_ROI) <= set(t.model_fields)):
                 ra.append((r.path, t))
     return sorted(ra, key=lambda x: x[0])
 
@@ -78,6 +80,9 @@ def _than(mau: type[BaseModel], sinh: str, mui: str) -> dict:
             ra[f] = mui
         elif f in THEM:
             ra[f] = THEM[f]
+    if set(_O_ROI) <= set(mau.model_fields):
+        luc = datetime.fromisoformat(sinh)
+        ra |= {o: getattr(luc, o) for o in _O_ROI}
     return ra
 
 

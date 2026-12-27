@@ -4676,7 +4676,7 @@
       "cau": "Mệnh nữ thân nhược là người thuần tuý mà ôn nhu, kính trọng cha mẹ, giúp chồng.",
       "trang": 573,
       "vi_sao": "Theo cách đọc thứ hai: nhật chủ coi là nhược. Câu này đi cặp với một câu về mệnh nữ thân mạnh (tr. 575), là câu chê nên sổ chưa chép.",
-      "ty_le": 36.0,
+      "ty_le": 35.8,
       "chia_nhom": true,
       "rong": false,
       "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 573",
@@ -4693,7 +4693,7 @@
      "cau": "Thổ vượng là người có chữ tín, mộc vượng thì nhân từ.",
      "trang": 574,
      "vi_sao": "Theo phép chấm điểm (tr. 331–355), thổ là hành nhiều độ nhất của lá (84 độ; kế đó là mộc, 83 độ). Tức vế «thổ vượng» của câu.",
-     "ty_le": 23.4,
+     "ty_le": 23.5,
      "chia_nhom": true,
      "rong": false,
      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 574",
@@ -4735,12 +4735,12 @@
      "cau": "Trong trụ mậu, kỉ nhiều là người kĩ tính, nhỏ nhen không khoáng đạt.",
      "trang": 576,
      "vi_sao": "3 trong bốn can là Mậu, Kỷ: can tháng Kỷ, can ngày Kỷ, can giờ Mậu.",
-     "ty_le": 17.4,
+     "ty_le": 17.5,
      "chia_nhom": false,
      "rong": false,
      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 576",
      "name": "Sách mô tả (tr. 576)",
-     "narrative": "«Trong trụ mậu, kỉ nhiều là người kĩ tính, nhỏ nhen không khoáng đạt.» 3 trong bốn can là Mậu, Kỷ: can tháng Kỷ, can ngày Kỷ, can giờ Mậu. Khoảng 17% lá số có dấu hiệu này.",
+     "narrative": "«Trong trụ mậu, kỉ nhiều là người kĩ tính, nhỏ nhen không khoáng đạt.» 3 trong bốn can là Mậu, Kỷ: can tháng Kỷ, can ngày Kỷ, can giờ Mậu. Khoảng 18% lá số có dấu hiệu này.",
      "chi_cach_doc_mot": false
     }
    ],
@@ -4819,12 +4819,12 @@
      "cau": "Nếu không có thực thần chế ngự thì vợ chồng không hòa thuận",
      "trang": 91,
      "vi_sao": "Chi ngày Mão có bản khí Ất, là thất sát; lá không có thực thần, cả trên can lẫn trong chi.",
-     "ty_le": 3.8,
+     "ty_le": 3.7,
      "chia_nhom": false,
      "rong": false,
      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 91",
      "name": "Sách dặn dè chừng (tr. 91)",
-     "narrative": "«Nếu không có thực thần chế ngự thì vợ chồng không hòa thuận» Chi ngày Mão có bản khí Ất, là thất sát; lá không có thực thần, cả trên can lẫn trong chi. Khoảng 3,8% lá số có dấu hiệu này.",
+     "narrative": "«Nếu không có thực thần chế ngự thì vợ chồng không hòa thuận» Chi ngày Mão có bản khí Ất, là thất sát; lá không có thực thần, cả trên can lẫn trong chi. Khoảng 3,7% lá số có dấu hiệu này.",
      "chi_cach_doc_mot": false
     },
     {
@@ -5261,19 +5261,6 @@
     "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 471",
     "name": "Sách dặn dè chừng (tr. 471)",
     "narrative": "«Nam gặp tỉ kiếp tất sẽ tranh vợ, nữ gặp tỉ kiếp tất sẽ tranh chồng.» Tỉ kiếp lộ trên can: can tháng Kỷ (tỷ kiên), can giờ Mậu (kiếp tài). Khoảng 48% lá số có dấu hiệu này."
-   },
-   {
-    "ma": "hn_nu_quan_sat_dung",
-    "loai": "khen",
-    "cau": "Quan, sát vượng làm dụng thần là chủ về chồng phú quý.",
-    "trang": 466,
-    "vi_sao": "Dụng thần của lá là hành mộc, tức hành quan sát (83 độ).",
-    "ty_le": 36.8,
-    "chia_nhom": false,
-    "rong": true,
-    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 466",
-    "name": "Sách khen (tr. 466)",
-    "narrative": "«Quan, sát vượng làm dụng thần là chủ về chồng phú quý.» Dụng thần của lá là hành mộc, tức hành quan sát (83 độ). Khoảng 37% lá số có dấu hiệu này."
    }
   ],
   "warnings": [
@@ -5578,12 +5565,12 @@
      "cau": "Tỉ kiếp nhiều tất có sự tranh giành ngôi thứ trong thi cử.",
      "trang": 548,
      "vi_sao": "Tỉ kiếp lộ ở 2 can: can tháng Kỷ (tỷ kiên), can giờ Mậu (kiếp tài).",
-     "ty_le": 43.4,
+     "ty_le": 43.5,
      "chia_nhom": false,
      "rong": true,
      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 548",
      "name": "Sách dặn dè chừng (tr. 548)",
-     "narrative": "«Tỉ kiếp nhiều tất có sự tranh giành ngôi thứ trong thi cử.» Tỉ kiếp lộ ở 2 can: can tháng Kỷ (tỷ kiên), can giờ Mậu (kiếp tài). Khoảng 43% lá số có dấu hiệu này.",
+     "narrative": "«Tỉ kiếp nhiều tất có sự tranh giành ngôi thứ trong thi cử.» Tỉ kiếp lộ ở 2 can: can tháng Kỷ (tỷ kiên), can giờ Mậu (kiếp tài). Khoảng 44% lá số có dấu hiệu này.",
      "chi_cach_doc_mot": false
     }
    ],
@@ -5812,12 +5799,12 @@
     "cau": "Thương quan gặp kiếp thì sẽ gặp của.",
     "trang": 521,
     "vi_sao": "Thương quan và kiếp tài cùng lộ: can năm Canh (thương quan), can giờ Mậu (kiếp tài).",
-    "ty_le": 5.2,
+    "ty_le": 5.3,
     "chia_nhom": false,
     "rong": false,
     "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 521",
     "name": "Sách khen (tr. 521)",
-    "narrative": "«Thương quan gặp kiếp thì sẽ gặp của.» Thương quan và kiếp tài cùng lộ: can năm Canh (thương quan), can giờ Mậu (kiếp tài). Khoảng 5,2% lá số có dấu hiệu này.",
+    "narrative": "«Thương quan gặp kiếp thì sẽ gặp của.» Thương quan và kiếp tài cùng lộ: can năm Canh (thương quan), can giờ Mậu (kiếp tài). Khoảng 5,3% lá số có dấu hiệu này.",
     "chi_cach_doc_mot": false
    },
    {
@@ -6382,7 +6369,7 @@
      "cau": "Trụ năm là thất sát, tỉ kiếp, thương quan là ông cha đói rách.",
      "trang": 451,
      "vi_sao": "Can năm Canh là thương quan.",
-     "ty_le": 39.2,
+     "ty_le": 39.3,
      "chia_nhom": false,
      "rong": true,
      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 451",

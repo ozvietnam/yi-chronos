@@ -2,7 +2,61 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-24 bởi Claude (Opus 5.6)
+**Cập nhật lần cuối:** 2026-12-26 bởi Claude (Fable 5.2)
+
+## Phiên 2026-12-27: hai câu hôn nhân nữ ở trang Tứ Trụ — ADR-0037 mục 51
+- **Phiên khác báo**, em mở sách đối chiếu và thấy đúng: câu tr. 466 bỏ sót chữ «vượng», câu tr. 478 không đòi can ngày.
+  Nhánh `fix/tu-tru-hai-cau-hon-nhan-nu`, **chờ CEO cho gộp và đưa lên**. Trên máy chủ hiện vẫn là điều kiện cũ.
+- Bảng tỉ lệ đo lại cả sổ: các câu khác lệch 0,1–0,2 vì lần đo trước chưa có phép lùi giờ 1943–1975 (ADR-0040).
+
+## Phiên 2026-12-26 (tối): lời sách về các cung của đại vận, lưu niên — ADR-0046
+- **CEO:** "Sửa luôn". Nhánh `fix/tu-vi-luat-van-han`, **chờ CEO cho gộp và đưa lên**. Kho không đổi; bảng mới `data/tu_vi/luat_van_han.json` nằm trong gói.
+- **Sửa gì:** ba màn Đại vận, Lưu niên, Vận hạn trước gắn câu vào cung gốc cùng tên; nay đếm cung từ chỗ vận đang đứng, khớp sao mới hiện, có ghi vì sao.
+- **Lên máy chủ xong:** mở ba màn ấy bằng một lá nam, một lá nữ; mỗi câu phải có cung, lý do, trang sách.
+- **Việc kế:** câu «Toàn Thư» bản dịch chữ Hán lọt lưới (roadmap), và ý 1045654.
+
+## Phiên 2026-12-26: máy tìm giờ sinh thêm lớp kiểm thứ hai; hội đồng có lưới cho câu bản dịch chữ Hán — ADR-0045
+- **CEO:** "Đưa dấu hiệu mới vào trang, sửa lỗi luôn". PR #142, **đã gộp và lên máy chủ 26/12** (`f4a6a11a`). Kho và tệp dữ liệu không đổi.
+- **Tìm giờ sinh:** thêm vòng Thái Tuế của Mệnh và của Thân, cung Thân đóng, các quãng đại vận đã qua (`engine/gio_sinh/tim_gio.py`, lớp `nhom: "them"`).
+  Còn ba giờ liền nhau thì trước thường dừng ở "chưa tách được" (206 trên 300 ca thử), nay còn 9. Số ấy đo máy theo luật của sách, chưa đo trên người thật.
+- **Hội đồng:** câu hỏi kiểu "Bao giờ thì tôi giàu" nay được nhận là hỏi cung Tài Bạch và hỏi thời điểm; câu bản dịch chữ Hán của «Toàn Thư» qua thêm
+  một lưới (`la_cho_sage._han_vuong`) rồi mới tới sage: 880 lượt câu trên 300 lá thử còn 425.
+- **Đã thử trên máy chủ** (ngày sinh giả): khách lạ mở «Không nhớ giờ sinh?» thấy «Phần kiểm thêm»; một bài sage Tử Vi thật cho câu "Bao giờ thì tôi
+  giàu" đọc đúng cung Tài Bạch và vận đang đi, sao và mốc tuổi trong bài khớp khối dữ liệu (ADR-0045, phần bổ sung).
+- **Đã chuyển cho phiên Tử Vi:** kho bản dịch chữ Hán có câu dịch lặp, câu cụt; khối vận hạn trả cho giao diện còn luật "cung vận" chưa lọc theo lá.
+- **Dòng đầu bảng mười hai cung (PR #143, CEO: "Sửa luôn rồi gộp chung đi em"):** bảng đưa cho sage Tử Vi chỉ kể 27 sao cùng Tuần, Triệt mà dòng đầu
+  nói "sao ngoài bảng này là không có"; 230 trên 360 khối thử có câu sách về một sao nhỏ ở chính cung đang đọc. Nay dòng đầu kể tên từng sao bảng
+  chịu trách nhiệm (lấy từ chính dữ liệu dựng bảng) và nói riêng về sao nhỏ (`la_cho_sage._bang_tu_vi`; ADR-0045, bổ sung thứ hai).
+- **Chuyển thêm cho phiên Tử Vi:** bộ lọc câu gán Hóa sai (`bien_tap.bo_hoa_la`) xét theo dòng nên còn thưa; "Quan Phù" là tên của hai sao ở hai
+  vòng; câu về Thiên Mã mang ghi chú của máy chỉ là một dòng dữ liệu (`sao_noi_dung` 16081).
+- **Chưa làm:** một lượt hội đồng đủ nhiều sage; đo máy tìm giờ trên người biết chắc giờ sinh.
+
+## Phiên 2026-12-24 (chiều): gieo quẻ Mai Hoa theo âm lịch, khoá sổ quẻ — ADR-0043
+- **CEO:** "Lập kế hoạch cẩn thận đi rồi làm" (nối tri thức vào bài luận). [Kế hoạch](design/KE-HOACH-NOI-TRI-THUC-2026-12-24.md).
+- **Nhánh `fix/mai-hoa-gieo-dung-que`**, PR #133, đã gộp và lên máy chủ 24/12 (`6a77d4dd`); người lạ mở sổ quẻ nay nhận 401.
+- **Lên máy chủ:** kho không đổi. Lên xong thì `GET /api/yi-wiki/predictions` không đăng nhập phải trả 401.
+- **Việc kế:** phần dưới đây.
+
+## Phiên 2026-12-24 (chiều, tiếp): Mai Hoa đọc bằng câu sách theo điều kiện — ADR-0044
+- **Nhánh `feat/mai-hoa-cau-sach-theo-dieu-kien`**, PR #134, đã gộp và lên máy chủ 24/12 (`a41c0bb1`).
+- **Có gì:** lời Kinh đủ 64 quẻ và 384 hào (`core/loi_kinh.py`), 231 câu kèm điều kiện và trang (`engine/yi_wiki/mai_hoa_sach.py`), màn hình bốn bước, ô gieo quẻ
+  lên đầu trang Mai Hoa, «So các quẻ» nhận giờ đồng hồ, hội đồng gieo quẻ khi khách chọn Mai Hoa. Bỏ máy chấm điểm cũ.
+- **Sửa kèm:** hỏi cùng câu cho người thứ hai trong ngày từng nhận bài của người thứ nhất; môn không có kệ sách riêng thôi mượn câu Tử Vi.
+- **Lên máy chủ:** kho không đổi; hai bảng mới nằm trong gói (`embedded_data/`). Lên xong thì gieo một quẻ trên trang thật và đọc hết.
+- **Đọc trên trang thật lộ hai chỗ** (ADR-0044, bổ sung): máy viết nói ngược một thế, nay mã bỏ câu ấy; câu về bệnh, sinh nở thì
+  **CEO chốt 25/12: đăng như mọi câu sách, không kèm lời nhắc thầy thuốc hay luật y tế.** PR #140, đã gộp và lên máy chủ 25/12 (`29bee08e`).
+  Sáu câu nặng nhất («không qua khỏi»…) cũng hiện thẳng (CEO: "hiển thẳng"), chỉ không đưa cho máy viết: PR #141, đã gộp và lên máy chủ 25/12 (`65374e02`).
+- **Chưa làm:** Hà Lạc, Hoàng Cực theo cách này. Xem khách có dùng không rồi mới làm.
+
+## Phiên 2026-12-24 (tối): Kỳ Môn hết báo lỗi ở cách theo khắc, lùi giờ 1943–1975 — ADR-0039, bổ sung 2
+- **CEO:** "Đưa lên luôn. Và hoàn thành goal". Nhánh `fix/ky-mon-phut-va-lui-gio`, **chờ CEO duyệt gộp.** Kho và tệp dữ liệu không đổi.
+- **Cổng nhận ngày giờ rời từng ô** (`year`, `month`, `day`, `hour`, `minute`) nay cũng bị `tests/test_lui_gio_moi_cong.py` quét.
+- **Còn ngỏ:** bàn theo khắc chưa có sách đối chiếu; cách Trí nhuận chưa so với phép của sách.
+
+## Phiên 2026-12-24 (chiều, sau cùng): Kỳ Môn đổi trụ tháng, tiết khí đúng phút — ADR-0039, phần bổ sung
+- **CEO:** "sửa luôn trụ tháng bên Kỳ Môn". PR #137, **đã gộp và lên máy chủ 24/12** (`8440ca0f`).
+- **Lộ thêm khi đo:** tiết khí của Kỳ Môn trễ đúng một giờ (so giờ Việt Nam với giờ Bắc Kinh), kéo theo cục và cả bàn. Đã sửa cùng.
+- **Đã lên máy chủ cùng ngày:** mục "Cùng chiêm nghiệm" ở trang Vũ trụ hiện tại, PR #127 (`a62b4373`).
 
 ## Phiên 2026-12-24 (chiều): nguyên lý gốc của Tứ Trụ — ADR-0042
 - **CEO:** "Ko có nguyên lí gốc thì luận giải kiểu dịch sách cho vui hả em?" PR #132, **CEO duyệt, đã gộp và lên máy chủ 24/12** (`main` = `e01d9018`).
@@ -28,8 +82,13 @@
 - **Thêm cổng hay màn hình có ngày sinh:** xem mục Hệ quả của ADR-0040; quên lùi thì `tests/test_lui_gio_moi_cong.py` đỏ.
 - **Việc để lại:** ứng dụng chat gửi nơi sinh theo hợp đồng mục 6 (CEO xác nhận 23/12 là chưa gọi cổng tìm giờ).
 
+## Phiên 2026-12-24 (chiều): câu của kho cũ hiện trái với lá — ADR-0041, bổ sung
+- **PR #138**, đã gộp và lên máy chủ 24/12 (gói `6a77d4dd`, chung với #133, #137): thêm câu mở đầu bằng tên cặp sao không có dấu ngoặc, riêng sách Trung Châu.
+- **PR #136**, đã gộp và lên máy chủ 24/12 (`ac4c19ad`): `khop_la.doc_mo_dau` + `trai_mo_dau`, dùng ở `cross_school._doi_chieu_la` (cửa chung của trang và bài máy viết).
+- **Lên máy chủ:** chỉ đổi mã; kho và `data/tu_vi/` không đổi.
+
 ## Phiên 2026-12-24 (trưa): sáng, tối xét theo bảng của từng sách — ADR-0041
-- **Nhánh `feat/tu-vi-vi-sao-nam-sinh-q1`**, chưa gộp: thêm bảng sáng tối Trung Châu; câu của sách nào xét theo bảng sách ấy (930 trên 1.000 lá đổi
+- **PR #131**, đã gộp và lên máy chủ 24/12 (`09984284`): thêm bảng sáng tối Trung Châu; câu của sách nào xét theo bảng sách ấy (930 trên 1.000 lá đổi
   ít nhất một câu); 22 câu "người sinh năm X" của Toàn Thư quyển 1 có lời "vì sao". Bảng hiện trên lá vẫn là Tân Biên.
 - **Lên máy chủ:** chép `data/tu_vi/`; kho không đổi.
 

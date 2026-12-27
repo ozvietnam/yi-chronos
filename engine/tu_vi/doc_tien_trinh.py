@@ -60,9 +60,10 @@ def _pull(cur, sao: str, lop: str, cung: Optional[str] = None) -> list[dict]:
             "FROM sao_noi_dung WHERE sao_vi=? AND lop='def' AND founder_verified=1 "
             "AND dich_thuan_viet IS NOT NULL AND dich_thuan_viet!='' LIMIT 2", (sao,)).fetchall()
     else:
+        from engine.tu_vi.sua_cung import ma_dong
         rows = cur.execute(
             "SELECT dich_thuan_viet, quote_goc, nguon_book, nguon_loc "
-            "FROM sao_noi_dung WHERE sao_vi=? AND lop='cung' AND cung=? AND founder_verified=1 "
+            f"FROM sao_noi_dung WHERE sao_vi=? AND lop='cung' AND cung=? AND founder_verified=1 AND id NOT IN ({ma_dong()}) "
             "AND dich_thuan_viet IS NOT NULL AND dich_thuan_viet!='' LIMIT 2", (sao, cung)).fetchall()
     return [{"dich": r[0], "quote_goc": r[1], "nguon_book": r[2], "nguon_loc": r[3]} for r in rows]
 

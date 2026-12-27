@@ -8,6 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Optional
+from zoneinfo import ZoneInfo
 
 
 # Bảng số quẻ Tiên Thiên (Phục Hy)
@@ -22,30 +23,6 @@ QUE_NUMBER_TO_NAME = {
     8: ("Khôn", "坤", "☷"),
 }
 
-QUE_TO_LINES = {
-    "Càn": (1, 1, 1),    # ☰
-    "Đoài": (1, 1, 0),   # ☱ (hào trên âm)
-    "Ly": (1, 0, 1),     # ☲ (hào giữa âm)
-    "Chấn": (0, 0, 1),   # ☳ (hào dưới dương)
-    "Tốn": (1, 1, 0),    # ☴ — wait, correct: Tốn = (0, 1, 1) hào dưới âm
-    "Khảm": (0, 1, 0),   # ☵
-    "Cấn": (1, 0, 0),    # ☶
-    "Khôn": (0, 0, 0),   # ☷
-}
-# Lines convention: (bottom, middle, top)
-# Càn = 3 dương = (1,1,1)
-# Đoài = thượng khuyết (trên âm) = (1,1,0)
-# Ly = trung hư (giữa âm) = (1,0,1)
-# Chấn = ngưỡng vu (1 dương dưới) = (1,0,0) — wait
-# Theo bài thơ Mnemonic:
-# Càn tam liên ☰ → 1,1,1
-# Đoài thượng khuyết ☱ → top=0, mid=1, bot=1 → (1,1,0)
-# Ly trung hư ☲ → top=1, mid=0, bot=1 → (1,0,1)
-# Chấn ngưỡng vu ☳ (1 dương dưới) → top=0, mid=0, bot=1 → (1,0,0)
-# Tốn hạ đoạn ☴ (1 âm dưới) → top=1, mid=1, bot=0 → (0,1,1)
-# Khảm trung mãn ☵ (1 dương giữa) → top=0, mid=1, bot=0 → (0,1,0)
-# Cấn phúc uyển ☶ (1 dương trên) → top=1, mid=0, bot=0 → (0,0,1)
-# Khôn lục đoạn ☷ → (0,0,0)
 QUE_TO_LINES = {
     "Càn": (1, 1, 1),
     "Đoài": (1, 1, 0),
@@ -110,8 +87,7 @@ class CastResult:
     bien_quai: Hexagram           # quẻ biến
     ho_quai: Hexagram             # quẻ hỗ
     formula_trace: list[str] = field(default_factory=list)
-    # ⭐ Cải tiến (Thầy Quyển 3 tr.82): khi Chính là Thuần Càn/Khôn,
-    # hỗ quẻ trùng chính nó → dùng biến quẻ làm gốc tính hỗ thay
+    # Càn, Khôn thuần không có quẻ hỗ riêng → lấy hỗ của quẻ biến
     ho_used_bien: bool = False
     ho_warning: str = ""
 
@@ -120,6 +96,10 @@ def _mod_or_max(n: int, divisor: int) -> int:
     """Mod, nhưng 0 → divisor (theo Mai Hoa)."""
     r = n % divisor
     return r if r != 0 else divisor
+
+
+def _du(n: int, chia: int) -> str:
+    return f"chia {chia} dư {n % chia}" if n % chia else f"chia hết cho {chia} thì lấy {chia}"
 
 
 def _build_bien_quai(chinh: Hexagram, moving_line: int) -> Hexagram:
@@ -149,6 +129,16 @@ def _build_ho_quai(chinh: Hexagram) -> Hexagram:
         upper_num=next(k for k, v in QUE_NUMBER_TO_NAME.items() if v[0] == upper),
         lower_num=next(k for k, v in QUE_NUMBER_TO_NAME.items() if v[0] == lower),
     )
+
+
+def ho_quai_cua(chinh: Hexagram, bien: Hexagram) -> tuple[Hexagram, bool]:
+    """Quẻ hỗ, và có phải lấy từ quẻ biến không.
+
+    乾坤无互,互其变卦 («Đồ giải Mai Hoa Dịch Số» tr. 283): Càn, Khôn không có quẻ hỗ, thì lấy hỗ của quẻ biến. Hào 1 hoặc
+    hào 6 động thì hỗ của quẻ biến vẫn là Càn (Khôn); sách không dạy đổi thêm nên để nguyên.
+    """
+    ho = _build_ho_quai(chinh)
+    return (_build_ho_quai(bien), True) if ho.name == chinh.name else (ho, False)
 
 
 def cast_by_time(
@@ -185,62 +175,38 @@ def cast_by_time(
     upper_sum = y + m + d
     upper_num = _mod_or_max(upper_sum, 8)
     upper_que = QUE_NUMBER_TO_NAME[upper_num][0]
-    trace.append(f"Quẻ trên = ({y}+{m}+{d}) mod 8 = {upper_sum} mod 8 = {upper_num} → {upper_que}")
+    trace.append(f"Quẻ trên: {y} + {m} + {d} = {upper_sum}, {_du(upper_sum, 8)} → {upper_que}")
 
     # Quẻ dưới = (y+m+d+h) mod 8
     lower_sum = y + m + d + h
     lower_num = _mod_or_max(lower_sum, 8)
     lower_que = QUE_NUMBER_TO_NAME[lower_num][0]
-    trace.append(f"Quẻ dưới = ({y}+{m}+{d}+{h}) mod 8 = {lower_sum} mod 8 = {lower_num} → {lower_que}")
+    trace.append(f"Quẻ dưới: {y} + {m} + {d} + {h} = {lower_sum}, {_du(lower_sum, 8)} → {lower_que}")
 
     # Động hào = (y+m+d+h) mod 6
     moving = _mod_or_max(lower_sum, 6)
-    trace.append(f"Động hào = ({y}+{m}+{d}+{h}) mod 6 = {lower_sum} mod 6 = {moving}")
+    trace.append(f"Hào động: {lower_sum} {_du(lower_sum, 6)} → hào {moving}")
 
-    chinh = Hexagram(
-        upper_que=upper_que, lower_que=lower_que,
-        upper_num=upper_num, lower_num=lower_num,
-    )
-    bien = _build_bien_quai(chinh, moving)
-    ho = _build_ho_quai(chinh)
+    return cast_tu_quai(upper_que, lower_que, moving, trace=trace, timestamp=timestamp,
+                        inputs={"year_chi": year_chi, "month": month, "day": day, "hour_chi": hour_chi})
 
-    # ⭐ Thầy Quyển 3 tr.82: "Hỗ quẻ của Càn/Khôn trùng chính nó → dùng biến quẻ
-    # để lấy hỗ quẻ thay thế."
-    ho_used_bien = False
+
+def cast_tu_quai(tren: str, duoi: str, hao: int, *, inputs: Optional[dict] = None, trace: Optional[list[str]] = None,
+                 timestamp: Optional[int] = None) -> CastResult:
+    """Dựng trọn một quẻ (chính, hỗ, biến) từ quẻ trên, quẻ dưới và hào động."""
+    so = {v[0]: k for k, v in QUE_NUMBER_TO_NAME.items()}
+    chinh, trace = Hexagram(upper_que=tren, lower_que=duoi, upper_num=so[tren], lower_num=so[duoi]), list(trace or [])
+    bien = _build_bien_quai(chinh, hao)
+    ho, ho_used_bien = ho_quai_cua(chinh, bien)
     ho_warning = ""
-    ho_same_as_chinh = (ho.upper_que == chinh.upper_que and ho.lower_que == chinh.lower_que)
-    if ho_same_as_chinh:
-        # Hỗ trùng Chính → đây là Thuần Càn/Khôn (hoặc gần thuần) case
-        ho_alt = _build_ho_quai(bien)
-        ho_alt_same_as_chinh = (
-            ho_alt.upper_que == chinh.upper_que and ho_alt.lower_que == chinh.lower_que
-        )
-        if not ho_alt_same_as_chinh:
-            # ho_alt khác chính → dùng ho_alt thay
-            ho = ho_alt
-            ho_used_bien = True
-            ho_warning = (
-                f"⭐ Hỗ quẻ {chinh.name} trùng chính nó (Thuần {chinh.upper_que}). "
-                f"Theo Thầy Q3 tr.82, lấy hỗ từ Biến quẻ thay → {ho.name}"
-            )
-            trace.append(ho_warning)
-        else:
-            # ho_alt cũng trùng chính → trường hợp "khoá Thuần Càn/Khôn"
-            # Thầy Q3 tr.82 không xử lý case này. Em fall-back: dùng BIẾN làm
-            # reference cho "hỗ" trong phân tích (biến = chỉ động lực duy nhất)
-            ho = bien
-            ho_used_bien = True
-            ho_warning = (
-                f"⚠️⚠️ Cả Hỗ gốc và Hỗ-từ-Biến đều trùng Chính ({chinh.name}). "
-                f"Quẻ này thuộc Thuần Càn/Khôn khoá kín — KHÔNG có 'giữa kỳ' khắc ứng. "
-                f"Em DÙNG BIẾN QUẺ ({bien.name}) thay HỖ để có động lực biến hoá phân tích."
-            )
-            trace.append(ho_warning)
+    if ho_used_bien:
+        ho_warning = f"Quẻ {chinh.upper_que} thuần không có quẻ hỗ riêng, sách dạy lấy hỗ của quẻ biến: {ho.name}."
+        trace.append(ho_warning)
 
     return CastResult(
         timestamp=timestamp or int(datetime.now().timestamp()),
-        inputs={"year_chi": year_chi, "month": month, "day": day, "hour_chi": hour_chi},
-        upper_num=upper_num, lower_num=lower_num, moving_line=moving,
+        inputs=dict(inputs or {}),
+        upper_num=so[tren], lower_num=so[duoi], moving_line=hao,
         chinh_quai=chinh,
         bien_quai=bien,
         ho_quai=ho,
@@ -248,6 +214,21 @@ def cast_by_time(
         ho_used_bien=ho_used_bien,
         ho_warning=ho_warning,
     )
+
+
+def gieo_luc(luc: Optional[str] = None) -> CastResult:
+    """Gieo theo giờ đồng hồ (dương lịch) "YYYY-MM-DDTHH:MM"; bỏ trống thì lấy lúc này ở Việt Nam.
+
+    Sách dặn năm, tháng, ngày đều theo âm lịch («Đồ giải Mai Hoa Dịch Số» tr. 85: 年、月、日都要以农历为准), nên việc
+    đổi lịch làm ở đây, không để người hỏi tự đổi. Từ 23 giờ là giờ Tý của ngày sau.
+    """
+    from engine.yi_wiki.lich_conversion import parse_solar_string, solar_to_lunar
+
+    luc = luc or datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).strftime("%Y-%m-%dT%H:%M")
+    am = solar_to_lunar(parse_solar_string(luc))
+    r = cast_by_time(am.year_chi, am.lunar_month, am.lunar_day, am.hour_chi)
+    r.inputs.update(luc=luc, nam_am_lich=am.year_can_chi, thang_nhuan=am.is_leap_month)
+    return r
 
 
 def demo():

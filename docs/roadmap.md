@@ -4,7 +4,7 @@
 > Bản đồ dựng lần đầu 2026-12-05 — phần "Đã xong" chỉ ghi các mốc lớn gần đây; lịch sử dài hơn ở `CLAUDE.md`
 > (mục "Project history") và `docs/HANH-TRINH-NHAP-DAO.md`.
 
-**Cập nhật lần cuối:** 2026-12-23 bởi Claude (Toàn Thư quyển 2 từ chữ Hán, phép an sao soát theo sách: ADR-0016. Trước đó: Toàn Thư quyển 1, cách cục theo điều kiện sách, vá bài lưu dùng chung: ADR-0015. Trước đó: đọc cả thư viện bằng lớp chữ và hai máy Google, từ điển có nguồn, 114 lá số mẫu làm bộ thử cho máy an sao, bảng Tứ Hóa theo sách; ADR-0011, đã gộp PR #91. Tử Vi, PR #90 đã gộp: bảng độ sáng mặc định = Tân Biên; giữ lời sách về số con; ADR-0010 và ADR-0005 bổ sung)
+**Cập nhật lần cuối:** 2026-12-26 bởi Claude (máy tìm giờ sinh thêm lớp kiểm thứ hai, hội đồng có lưới cho câu bản dịch chữ Hán: ADR-0045. Trước đó: Toàn Thư quyển 2 từ chữ Hán, phép an sao soát theo sách: ADR-0016. Trước đó: Toàn Thư quyển 1, cách cục theo điều kiện sách, vá bài lưu dùng chung: ADR-0015. Trước đó: đọc cả thư viện bằng lớp chữ và hai máy Google, từ điển có nguồn, 114 lá số mẫu làm bộ thử cho máy an sao, bảng Tứ Hóa theo sách; ADR-0011, đã gộp PR #91. Tử Vi, PR #90 đã gộp: bảng độ sáng mặc định = Tân Biên; giữ lời sách về số con; ADR-0010 và ADR-0005 bổ sung)
 
 ## 🏁 Đích cuối (định nghĩa "về đích")
 1. Mỗi cuốn sách trong kho đi hết bookflow 6 bước và có **bản PDF xuất bản** ghi trong `docs/PUBLISHING-LEDGER.md`.
@@ -71,7 +71,20 @@
   - [x] Bài luận do máy viết: hỏng từ khoảng 07/2026, nay viết được; ngắn còn một nửa, chỉ dùng câu tả đúng lá (ADR-0012).
         PR #94, đã gộp và lên máy chủ 23/12 (`main` = `51b1f847`); thử trên máy chủ: bài mở đầu 46 giây, bài chủ đề 27 giây
   - [ ] **Chờ CEO:** nhập lại khóa Gemini / DeepSeek ở ⚙️ Cài đặt (khóa cũ hết hiệu lực) để bài viết tốt hơn
-  - [ ] Câu của sách nào thì "sáng", "tối" xét theo bảng của sách ấy; thêm bảng Trung Châu ([ADR-0041](decisions/0041-sang-toi-theo-bang-cua-tung-sach.md)): xong ở nhánh `feat/tu-vi-vi-sao-nam-sinh-q1`, chưa gộp
+  - [x] Câu của sách nào thì "sáng", "tối" xét theo bảng của sách ấy; thêm bảng Trung Châu ([ADR-0041](decisions/0041-sang-toi-theo-bang-cua-tung-sach.md)): PR #131, đã gộp và lên máy chủ 24/12 (`09984284`)
+  - [x] Câu của kho cũ hiện trái với lá: xét riêng phần mở đầu của lời sách (ADR-0041, bổ sung). Thử 400 lá: 341 lá có ít nhất một câu như vậy, trung bình 2,9 câu mỗi lá, 64 câu khác nhau. PR #136, đã gộp và lên máy chủ 24/12 (`ac4c19ad`)
+  - [x] Câu cặp sao Trung Châu bị rơi dấu ngoặc trong kho: PR #138, đã gộp và lên máy chủ 24/12 (gói `6a77d4dd`). Thử 40 lá trên trang thật, 4.341 câu: còn 1 câu trái lá
+  - [ ] Ý 1045654: lời trích ghi "Thiên Đồng, Cự Môn", trang sách ghi "Thiên Đồng, Thái Âm" nên lọc sai lá. Chỉ một ý như vậy trong 61.779 ý có ghim; sửa kèm lần đổi sau
+  - [x] **Luật vận hạn hiện sai cung, không lọc theo lá**: 55 dòng đã đọc tay thành bảng điều kiện, khớp mới hiện
+        ([ADR-0046](decisions/0046-loi-sach-ve-cac-cung-cua-van.md), nhánh `fix/tu-vi-luat-van-han`, chờ gộp). Trước đó 3.151 trên 3.451 lượt gắn lệch cung
+    - Còn: an thêm Lưu Xương, Lưu Khúc, Niên Giải; chồng sao lưu của đại vận lên năm
+    - Kèm: 20 câu «Tử Vi Hàm Số» bị máy nối sai tên cung đã đặt lại. Sáu ý chép lại từ bảng lời sao (1037802, 1037805, 1038510, 1039128, 1039246, 1039252) chưa sửa
+      trong kho; chỉ đường tìm sách của hội đồng còn có thể gặp
+  - [ ] **`bien_tap.bo_hoa_la` còn để lọt câu nói sai sao hóa** (phiên "dev local" đo 26/12, CHƯA đo lại): 3.012 trên 22.355 cặp sai (13,5%) lọt, vì sao đứng cùng dòng với
+        sao mang hóa, hoặc vì chữ "Lộc" trong "Quan Lộc", "Lộc Tồn". Hướng sửa: so với các cặp ghi nguyên văn trong dữ liệu; hàm này dùng cho mọi sage nên phải nhận đủ khuôn viết
+  - [ ] **"Quan Phù" là tên của hai sao** (官符 vòng Thái Tuế, 官府 vòng Bác Sĩ): câu "Quan Phù ở cung Tài Bạch…" hiện khi một trong hai đứng đó. Phải mở sách xem câu nói về sao nào.
+        Lời về hạn của Quan Phù («Hàm Số», trang quét 198) chưa có trong `ham_so_han.json`, chờ cùng việc này
+  - [ ] **Câu «Toàn Thư» bản dịch chữ Hán lọt lưới `bien_tap.cau_hop`** (cùng nguồn báo, CHƯA đo lại): câu kể nhiều sao chỉ cần một sao là qua, tên gọi tắt không được xét, bản dịch trùng nhau, ý cụt đầu. PR #142 đặt lưới tạm ở hội đồng; phiên ấy có danh sách 167 câu kèm lý do giữ hay bỏ
   - [x] Sổ nối thư viện với kho ý (báo cáo mục 11): 12 bộ trong kho, 8 bộ tới được bài luận
   - [x] Ba bộ đã tách ý mà chưa tới bài luận: đã soát, **không nối bản hiện có**. Toàn Thư bản Hán chỉ thêm 111 câu dùng được
         và chưa có nghĩa Việt; Tường Tế là bản dịch máy hỏng; Nguyệt Đồ: CEO cho nối 23/12 (ADR-0019)
@@ -193,6 +206,10 @@
    - [x] **Tìm lại giờ sinh** dựng lại theo phép phối kiểm của sách, mở cho khách, không cần máy viết; bảng đổi giờ đồng hồ 1943–1975
          ([ADR-0033](decisions/0033-tim-gio-sinh-theo-sach-va-gio-dong-ho-1943-1975.md)) — PR #116, **CEO duyệt gộp 23/12** ("Chưa gọi, gộp được"),
          lên máy chủ 23/12 (`0b58e9fa`), thử như khách chưa đăng nhập: đúng
+   - [x] Máy tìm giờ sinh thêm lớp kiểm thứ hai (vòng Thái Tuế, cung Thân, các đại vận đã qua) để tách được ba giờ liền nhau
+         ([ADR-0045](decisions/0045-tim-gio-them-lop-kiem-va-luoi-cau-ban-han.md)) — PR #142, CEO lệnh đưa vào trang 26/12, đã gộp và lên máy chủ 26/12
+         (`f4a6a11a`), thử như khách chưa đăng nhập: đúng
+   - [ ] Đo máy tìm giờ trên người biết chắc giờ sinh (số đo hiện có chỉ là máy so với luật của sách)
    - [x] Cửa sổ nổi trong các khung lớn (tìm giờ sinh ở mục Bát Tự, chi tiết quẻ, Phú Thái Vi) mở ra ngoài màn hình: sửa ở khung chung,
          có test — PR #122, CEO duyệt gộp, lên máy chủ 24/12
    - [x] Lùi giờ đồng hồ cho mọi lá số của người sinh 1943–1975, hỏi nơi sinh khi hai nơi để đồng hồ khác nhau
@@ -220,12 +237,23 @@
    - [ ] Tứ Trụ, bước kế: máy hợp hôn (trang Gieo Duyên) chưa có nguồn từng dòng; chép câu luận đời sống của «Trích Thiên Tủy» nếu cần; nơi sinh cho cả hai trang Tử Vi, Tứ Trụ (đi cùng ADR-0033); lịch ngày: mười hai trực, hai mươi tám sao, sách Hoàng Tuấn; Hà Lạc: lời 384 hào, vận ngày, máy tật ách
    - [x] Trang "Vũ trụ hiện tại" cho người mới ([ADR-0034](decisions/0034-vu-tru-hien-tai-ba-vong-quay.md)): ba vòng quay thật → bốn trụ →
          mười hai quẻ → từng môn → lúc bạn sinh. Có nút bật tắt vành của tám phái trên cảnh 3D. CEO duyệt gộp 24/12, PR #117
-   - [ ] Bảy việc lộ ra khi làm trang ấy (mục "Việc lộ ra" của ADR-0034); việc 1 (tuổi khởi vận) đã xong ở PR #121, việc 7 (trụ tháng theo phút giao tiết) đã sửa ở [ADR-0039](decisions/0039-tru-thang-tru-nam-theo-phut-giao-tiet.md) và PR #121
+   - [ ] **Nối tri thức vào bài luận Mai Hoa** ([kế hoạch](design/KE-HOACH-NOI-TRI-THUC-2026-12-24.md), [ADR-0043](decisions/0043-mai-hoa-gieo-theo-am-lich.md)):
+         - [x] Gieo theo âm lịch, khoá sổ quẻ, chữa «Luận sâu»: PR #133, đã gộp và lên máy chủ 24/12
+         - [x] Lời Kinh đủ 64 quẻ, 384 hào; 231 câu sách theo điều kiện; màn hình theo bốn bước của sách; hội đồng gieo quẻ thật: nhánh
+               `feat/mai-hoa-cau-sach-theo-dieu-kien` ([ADR-0044](decisions/0044-mai-hoa-cau-sach-theo-dieu-kien.md)), PR #134, đã gộp và lên máy chủ 24/12
+         - [x] Soát thế trong bài máy viết; câu về bệnh, sinh nở đăng như mọi câu sách, không kèm lời nhắc y tế (ADR-0044, bổ sung): PR #140, đã gộp và lên máy chủ 25/12; sáu câu nặng nhất cũng hiện thẳng, CEO chốt 25/12 (PR #141, đã lên máy chủ 25/12)
+   - [ ] Bảy việc lộ ra khi làm trang ấy (mục "Việc lộ ra" của ADR-0034); việc 1 (tuổi khởi vận) đã xong ở PR #121, việc 7 (trụ tháng theo phút giao tiết) đã sửa ở [ADR-0039](decisions/0039-tru-thang-tru-nam-theo-phut-giao-tiet.md) và PR #121; Kỳ Môn sửa cùng cách ở PR #137, đã lên máy chủ; bàn theo khắc và lùi giờ 1943–1975 cho Kỳ Môn: chờ CEO duyệt gộp
 1. [x] Sửa đường dẫn DB chính trên máy chủ (3 → 4 gạch, `docker-compose.prod.yml` dòng 13/106/141) — CEO đồng ý 23/12, [ADR-0027](decisions/0027-kho-chinh-nam-trong-o-luu-ben.md)
 2. [ ] Xoay khoá các nhà cung cấp LLM trên máy chủ (sau vá PR #78) — **chờ CEO**
    - [x] Thử bài thật sau PR #105 và sửa các bài trả xu và hội đồng — [ADR-0028](decisions/0028-bai-tra-xu-chi-noi-lai-cau-hop-la.md), PR #108, đã gộp và lên máy chủ 23/12 (`2c6fda4c`)
    - [ ] Các bài Chiếu Đởm còn lại (từng cung, toàn bộ, đại hạn, lưu niên): đổi sang `bien_tap` như bài nội tâm
-   - [ ] Hội đồng: nối dữ liệu cho Chiêm tinh, Thần số, Mai Hoa (gieo một quẻ ngay lúc hỏi) rồi mới mời lại
+   - [ ] Hội đồng: nối dữ liệu cho Chiêm tinh, Thần số rồi mới mời lại (Mai Hoa đã nối, ADR-0044)
+   - [x] Hội đồng: nhận ra câu hỏi về tiền và về thời điểm ("Bao giờ thì tôi giàu"); câu bản dịch chữ Hán của «Toàn Thư» qua lưới điều kiện rồi mới
+         tới sage (ADR-0045) — PR #142, đã gộp và lên máy chủ 26/12; đã đọc một bài sage Tử Vi thật trên máy chủ
+   - [x] Hội đồng: dòng đầu bảng mười hai cung từng nói "sao ngoài bảng này là không có" trong khi mục đọc kỹ có câu về sao nhỏ; nay kể tên từng sao
+         bảng chịu trách nhiệm và nói riêng về sao nhỏ (`la_cho_sage._bang_tu_vi`, ADR-0045 bổ sung thứ hai) — PR #143
+   - [ ] Hội đồng, việc còn lại sau ADR-0045: bảng điều kiện đọc tay cho 167 câu bản dịch chữ Hán (việc của phiên giữ kho câu); bộ lọc câu gán Hóa
+         sai (`bien_tap.bo_hoa_la`) còn thưa, đã chuyển cho phiên Tử Vi; một lượt hội đồng đủ nhiều sage
 3. [ ] Nhập khoá Resend qua ⚙️ Cài đặt để thư đặt lại mật khẩu tới được người dùng — **CEO làm**
 4. [x] (Bỏ, xem ADR-0026) Đăng nhập lại Tailscale trên máy chủ (bước deploy CI qua Tailscale hỏng từ 20/12: "Logged out"; tạm đẩy tay
        bằng SSH công khai) — **chờ CEO**

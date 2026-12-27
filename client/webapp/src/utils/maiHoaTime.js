@@ -75,14 +75,6 @@ export function zonedDateParts(date, timeZone) {
 }
 
 /**
- * Year branch number 1..12 with Tý=1 (1984 = Giáp Tý anchor).
- */
-export function yearBranchNumber(year) {
-  const branchIndex = ((year - 1984) % 12 + 12) % 12;
-  return branchIndex + 1;
-}
-
-/**
  * Hour branch number 1..12 with Tý=23:00-00:59, Sửu=01:00-02:59, ...
  */
 export function hourBranchNumber(hour24) {
@@ -90,19 +82,31 @@ export function hourBranchNumber(hour24) {
 }
 
 /**
+ * Trưa của ngày đang xét, dạng "YYYY-MM-DDT12:00", để hỏi máy chủ ngày âm lịch. Từ 23 giờ là giờ Tý của ngày sau.
+ * KHÔNG dùng lịch "chinese" có sẵn trong trình duyệt: nó tính Tết 2027 chậm một ngày.
+ */
+export function noonOfMaiHoaDay(date, timeZone) {
+  const p = zonedDateParts(new Date(date.getTime() + 3600_000), timeZone);
+  const hai = (n) => String(n).padStart(2, "0");
+  return `${p.year}-${hai(p.month)}-${hai(p.day)}T12:00`;
+}
+
+/**
  * Compute the full Mai Hoa state from a Date + IANA timezone.
  *
  * Produces upper/lower trigram numbers (1..8) and moving line (1..6) using
- * the standard Niên-Nguyệt-Nhật-Thời formula:
+ * the standard Niên-Nguyệt-Nhật-Thời formula (năm, tháng, ngày âm lịch):
  *   upper  = (yearNum + monthNum + dayNum) mod 8
  *   lower  = (yearNum + monthNum + dayNum + hourNum) mod 8
  *   moving = (yearNum + monthNum + dayNum + hourNum) mod 6
+ *
+ * `amLich` = { year_chi, month, day } do máy chủ đổi (cổng /api/yi-wiki/cast/niennguyetnhatthoi, trường `inputs`).
  */
-export function computeMaiHoaState(date, timeZone) {
+export function computeMaiHoaState(date, timeZone, amLich) {
   const parts = zonedDateParts(date, timeZone);
-  const yearNum = yearBranchNumber(parts.year);
-  const monthNum = parts.month;
-  const dayNum = parts.day;
+  const yearNum = EARTHLY_BRANCHES.indexOf(amLich.year_chi) + 1;
+  const monthNum = amLich.month;
+  const dayNum = amLich.day;
   const hourNum = hourBranchNumber(parts.hour);
   const upper = safeMod(yearNum + monthNum + dayNum, 8);
   const lower = safeMod(yearNum + monthNum + dayNum + hourNum, 8);

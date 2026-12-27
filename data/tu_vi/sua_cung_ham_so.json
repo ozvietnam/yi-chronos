@@ -1,0 +1,27 @@
+{
+"_ghi_chu": "«Tử Vi Hàm Số» in tắt tên cung ở đề mục («Ở DI», «Ở HẠN», «Ở BÀO»). Lúc dọn chữ, máy tự nối thành tên đủ và nối sai một số chỗ (Di thành Điền Trạch, Hạn thành Tài Bạch hay Tật Ách, Bào thành Phụ Mẫu). Bảng này đối chiếu từng câu với bản đọc độc lập của trang quét (ADR-0046). de = đề mục in trong sách; cung = cung đúng, rỗng là câu nói về hạn nên không gắn vào cung gốc nào (lời về hạn đã có trong ham_so_han.json); doi = chữ cần thay trong câu; dong = mã ở bảng sao_noi_dung; y = mã ở bảng atomic_questions; trang = trang của tệp quét.",
+"dong": {
+"14636": {"sao": "Hóa Quyền", "de": "Ở DI", "trang": 176, "cung": "Thiên Di", "dich": "Hóa Quyền ở cung Thiên Di: hay giao du chốn quyền quý; có thế lực lớn trong xã hội, được trọng đãi và tín nhiệm; sinh ra gặp thời."},
+"14639": {"sao": "Hóa Quyền", "de": "Ở HẠN", "trang": 176, "cung": ""},
+"15345": {"sao": "Quan Phù", "de": "Ở HẠN", "trang": 198, "cung": ""},
+"15947": {"sao": "Thiên Khôi", "de": "Ở BÀO, PHU THÊ, TỬ", "trang": 211, "cung": "Phu Thê", "dich": "Khi Thiên Khôi (Khôi Việt) đóng ở các cung Huynh Đệ, Phu Thê, Tử Tức thì người thân tương ứng (anh chị em, vợ/chồng, con cái) đều tài giỏi, danh giá, gây dựng được sự nghiệp."},
+"15963": {"sao": "Thiên Khôi", "de": "Ở BÀO, PHU THÊ, TỬ", "trang": 211, "cung": "Huynh Đệ", "dich": "Thiên Khôi (Khôi Việt) ở cung Huynh Đệ: anh chị em tài ba, danh giá, gây dựng được sự nghiệp."},
+"16081": {"sao": "Thiên Mã", "de": "Ở HẠN", "trang": 215, "cung": ""},
+"16087": {"sao": "Thiên Mã", "de": "Mã ở Di", "trang": 214, "cung": "Thiên Di", "dich": "Thiên Mã ở cung Thiên Di thì ý nghĩa đi lại, xa nhà càng chắc chắn: thường là người làm công vụ ở nước ngoài (đại sứ, tùy viên sứ quán...)."}
+},
+"y": {
+"5834": {"de": "Phủ, Tướng", "trang": 140, "cung": ["tu_tuc"], "doi": [["Phụ Mẫu, Thiên Tướng", "Thiên Phủ, Thiên Tướng"]]},
+"5903": {"de": "Ở DI", "trang": 176, "cung": ["thien_di"], "doi": [["Điền Trạch", "Thiên Di"]]},
+"5906": {"de": "Ở HẠN", "trang": 176, "cung": []},
+"6024": {"de": "Ở HẠN", "trang": 187, "cung": []},
+"6103": {"de": "Ở DI", "trang": 196, "cung": ["thien_di"], "doi": [["Điền Trạch (DI)", "Thiên Di"], ["Thiên Di (DI)", "Thiên Di"]]},
+"17531": {"de": "Ở BÀO", "trang": 228, "cung": ["huynh_de"], "doi": [["Bản sách đặt nội dung về anh chị em dưới nhãn cung Phụ Mẫu.", "Anh chị em xung khắc hoặc ít anh chị em; anh cả, chị cả mất sớm."], ["Tuần Triệt ở mục 'Ở Phụ Mẫu' (theo bản sách) ghi ý nghĩa gì?", "Tuần Triệt ở Huynh Đệ có ý nghĩa gì?"], ["Phụ Mẫu", "Huynh Đệ"]]},
+"17731": {"de": "Ở HẠN", "trang": 208, "cung": []},
+"17760": {"de": "Ở BÀO, PHU THÊ, TỬ", "trang": 211, "cung": ["huynh_de", "phu_the", "tu_tuc"], "doi": [["Phụ Mẫu", "Huynh Đệ"]]},
+"17789": {"de": "Mã ở Di", "trang": 214, "cung": ["menh", "thien_di"], "doi": [["Điền Trạch", "Thiên Di"]]},
+"17802": {"de": "Ở DI, QUAN", "trang": 215, "cung": ["thien_di", "quan_loc"], "doi": [["Điền Trạch (DI)", "Thiên Di"], ["Điền Trạch (Di)", "Thiên Di"], ["Quan Lộc (QUAN)", "Quan Lộc"], ["Điền/Di/Quan", "Di, Quan"]]},
+"17804": {"de": "Ở HẠN", "trang": 215, "cung": []},
+"17814": {"de": "Ở HẠN", "trang": 216, "cung": []},
+"17825": {"de": "Ở TỬ, BÀO", "trang": 217, "cung": ["tu_tuc", "huynh_de"], "doi": [["Tài Bạch", "Huynh Đệ"]]}
+}
+}

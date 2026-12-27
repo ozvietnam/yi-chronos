@@ -118,7 +118,7 @@ def cast(
 
     Args:
         year, month, day, hour, minute: Solar datetime (dương lịch)
-        method: 'chabu' (拆補) | 'zhirun' (置閏) | 'minute' (分家) | 'gpan' (金函玉鏡 daily)
+        method: 'chabu' (拆補) | 'zhirun' (置閏) | 'minute' (刻家, mỗi khắc mười phút) | 'gpan' (金函玉鏡 daily)
 
     Returns:
         dict với keys: phuong_phap, tu_tru, tuan, cuc, tiet_khi, tri_phu_tri_su,
@@ -131,7 +131,7 @@ def cast(
         raw = qm.gpan()
         return _format_gpan(raw, year, month, day, hour, minute)
     if method == "minute":
-        raw = qm.pan_minute(2)
+        raw = qm.pan_minute()
     else:
         raw = qm.pan(_METHOD_MAP[method])
 

@@ -1,0 +1,101 @@
+// Gieo theo giờ đồng hồ, đọc theo thứ tự của sách (ADR-0043, ADR-0044). Dữ liệu mẫu do máy chủ sinh, test máy chủ giữ cho khớp.
+import { createApp, nextTick } from "vue";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import MaiHoaCastPanel from "./MaiHoaCastPanel.vue";
+import CrossCastPanel from "./CrossCastPanel.vue";
+import MAU from "../__fixtures__/maiHoaMau.json";
+
+let host, app, goi, traLoi;
+const cho = async () => { for (let i = 0; i < 14; i++) await nextTick(); };
+const nut = (chu) => [...host.querySelectorAll("button")].find((b) => b.textContent.includes(chu));
+const chon = async (i, v) => { const o = host.querySelectorAll("select")[i]; o.value = v; o.dispatchEvent(new Event("change")); await cho(); };
+async function dung(Panel) {
+  goi = [];
+  traLoi = { status: 200, body: { status: "ok", narrative: "<b>Bài</b> luận" } };
+  vi.stubGlobal("fetch", vi.fn(async (url, opt) => {
+    goi.push([url, opt?.body && JSON.parse(opt.body)]);
+    if (url.includes("luan-sau")) return { ok: traLoi.status === 200, status: traLoi.status, json: async () => traLoi.body };
+    const body = Object.entries(MAU).find(([k]) => url.endsWith(k))?.[1] || { status: "ok", cau_chu: [], keys: [] };
+    return { ok: true, status: 200, json: async () => body };
+  }));
+  host = document.createElement("div");
+  document.body.appendChild(host);
+  app = createApp(Panel);
+  app.mount(host);
+  await cho();
+}
+afterEach(() => { app.unmount(); host.remove(); vi.unstubAllGlobals(); });
+
+describe("MaiHoaCastPanel", () => {
+  beforeEach(() => dung(MaiHoaCastPanel));
+
+  it("gửi giờ đồng hồ, không tự đổi lịch, và nói rõ ngày âm lịch đã dùng", async () => {
+    const o = host.querySelector('input[type="datetime-local"]');
+    o.value = "2026-12-24T14:02";
+    o.dispatchEvent(new Event("input"));
+    nut("Gieo quẻ").click(); await cho();
+    const gui = goi.filter(([u]) => u.endsWith("/interpret")).map(([, b]) => b);
+    expect(gui).toHaveLength(1);
+    expect(gui[0].luc).toBe("2026-12-24T14:02");
+    expect(gui[0]).not.toHaveProperty("month");
+    expect(host.textContent).toContain("ngày 16 tháng 11");
+    expect(nut("sổ quẻ")).toBeUndefined();        // chỉ chủ trang mới ghi vào sổ chung
+  });
+
+  it("đọc đúng thứ tự của sách, câu nào cũng có trang", async () => {
+    nut("Gieo quẻ").click(); await cho();
+    const chu = host.textContent;
+    const b = MAU.interpret.bai_doc;
+    const cho_ = ["1. Lời Kinh Dịch", b.loi_kinh.hao.nay, b.loi_kinh.que.nay, "2. Bên bạn và bên việc", "Sách nói riêng", "3. Điều nghe thấy", "4. Dáng người", "Sách dặn khi đọc"].map((s) => chu.indexOf(s));
+    expect(cho_.every((v) => v >= 0)).toBe(true);
+    expect([...cho_].sort((x, y) => x - y)).toEqual(cho_);
+    expect(host.querySelectorAll(".mh-kq table tbody tr")).toHaveLength(4);
+    for (const li of host.querySelectorAll(".cmh li")) expect(li.textContent).toMatch(/tr\. \d{3}/);
+    expect(chu).not.toMatch(/undefined|\[object|null|đại cát|đại hung/i);
+    expect(chu).not.toContain("thầy thuốc");                 // CEO chốt 25/12/2026: chỉ đưa lời sách, không kèm lời nhắc y tế
+  });
+
+  it("câu sống chết hiện thẳng, chỉ câu chê người nằm trong mục gập", async () => {
+    const { cau } = MAU.interpret.bai_doc.viec;
+    const goc = [...cau];
+    cau.push({ ...goc[0], ma: "x.1", nghia: "Câu sống chết", chi_in: true }, { ...goc[0], ma: "x.2", nghia: "Câu chê người", nang: true });
+    nut("Gieo quẻ").click(); await cho();
+    cau.splice(0, cau.length, ...goc);
+    const li = (chu) => [...host.querySelectorAll(".cmh li")].find((x) => x.textContent.includes(chu));
+    expect(li("Câu sống chết").closest("details")).toBeNull();
+    expect(li("Câu chê người").closest("details")).not.toBeNull();
+  });
+
+  it("đổi điều nghe thấy sau khi gieo thì đọc lại đúng quẻ ấy, không gieo quẻ khác", async () => {
+    nut("Gieo quẻ").click(); await cho();
+    await chon(1, "ung.3");
+    const [truoc, sau] = goi.filter(([u]) => u.endsWith("/interpret")).map(([, b]) => b);
+    expect(truoc.ung).toBe("");
+    expect(sau.ung).toBe("ung.3");
+    expect(sau.luc).toBe(MAU.interpret.cast.inputs.luc);
+  });
+
+  it("bấm «Đọc liền» thì bài hiện ra là chữ, không phải mã HTML; khách chưa có tài khoản được báo rõ", async () => {
+    nut("Gieo quẻ").click(); await cho();
+    nut("Đọc liền").click(); await cho();
+    expect(goi.at(-1)[0]).toContain("luan-sau-kinhdich");
+    expect(host.querySelector(".mh-bai").textContent).toBe("<b>Bài</b> luận");
+    traLoi.status = 401;
+    nut("Đọc liền").click(); await cho();
+    expect(host.textContent).toContain("Phần này cần tài khoản");
+  });
+});
+
+describe("CrossCastPanel", () => {
+  it("gửi giờ đồng hồ, kê từng quẻ, không cộng điểm", async () => {
+    await dung(CrossCastPanel);
+    nut("Đặt cạnh nhau").click(); await cho();
+    const gui = goi.at(-1)[1].entries;
+    expect(gui).toHaveLength(2);
+    expect(gui[0]).not.toHaveProperty("year_chi");
+    expect(gui[0].label).toBe("Quẻ 1");
+    expect(host.querySelectorAll("article")).toHaveLength(2);
+    expect(host.textContent).toContain(MAU.correlate.hang[0].loi_hao);
+    expect(host.textContent).not.toMatch(/undefined|năng lượng|Pr#/);
+  });
+});

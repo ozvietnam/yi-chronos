@@ -22,10 +22,9 @@ from .mai_hoa_nntt import (
     METHOD_ID,
     SOURCE_REF,
     TIEN_THIEN_TRIGRAMS,
-    _branch_idx_from_pillar,
     _mod6,
     _mod8,
-    _parse_lunar_date,
+    derive_inputs_from_chronos,
 )
 
 
@@ -127,9 +126,9 @@ def compute_diep_sequence(
     if 60 % diep_count != 0:
         raise ValueError("diep_count must divide 60 evenly (1, 2, 3, 4, 5, 6, 10, 12)")
 
-    year_branch_idx = _branch_idx_from_pillar(state.ganzhi.year)
-    lunar_day, lunar_month = _parse_lunar_date(state.almanac.lunar_date)
-    hour_branch_idx = _branch_idx_from_pillar(state.ganzhi.hour)
+    vao = derive_inputs_from_chronos(state)      # một nơi duy nhất đổi thời điểm thành bốn con số của sách
+    year_branch_idx, lunar_month, lunar_day, hour_branch_idx = (
+        vao.year_branch_idx, vao.lunar_month, vao.lunar_day, vao.hour_branch_idx)
 
     diep_minutes = 60 // diep_count
     entries = tuple(

@@ -456,7 +456,6 @@ GET /api/yi-wiki/authors/{author_id}
 GET /api/yi-wiki/case-studies
 POST /api/yi-wiki/cast/niennguyetnhatthoi
 GET /api/yi-wiki/cau-chu
-GET /api/yi-wiki/chiem-topics
 GET /api/yi-wiki/concepts
 GET /api/yi-wiki/concepts/by-name
 POST /api/yi-wiki/correlate

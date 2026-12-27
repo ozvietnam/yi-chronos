@@ -8,6 +8,7 @@ import { ref, onMounted, computed, watch } from "vue";
 import { tuviPersonKey, tuviPersonBirth, tuviPersonGender, tuviPersonName } from "../stores/tuviPersonStore.js";
 import { kemTuHoaPhai, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
 import { kemMui } from "../lib/dongHo.js";
+import LuatVan from "./LuatVan.vue"
 
 const viewMode = ref("year");      // 'year' | 'month'
 const activeYear = ref(2026);
@@ -169,12 +170,9 @@ onMounted(init);
         </button>
         <div v-if="luan" class="ln-luan">{{ luan }}</div>
       </div>
+      <LuatVan :block="block" />
       <details class="ln-sources">
         <summary>📚 Chi tiết &amp; dẫn sách</summary>
-        <div v-if="(block.cung_van_rules || []).length" class="ln-cungrule">
-          <b>📐 Đọc cung {{ block.cung_the }} theo vận:</b>
-          <p v-for="(r, i) in block.cung_van_rules" :key="i">• {{ r.rule }} <span class="ln-src">📖 {{ r.nguon }}</span></p>
-        </div>
         <div class="ln-sao">
           <template v-if="block.sao_nguon?.length">
             <div v-for="(s, i) in block.sao_nguon" :key="i" class="ln-sao-item">
@@ -215,8 +213,6 @@ onMounted(init);
 .ln-result { border: 1px solid var(--read-border, #334155); border-radius: 10px; padding: 0.9rem 1rem; background: var(--read-surface, rgba(0,0,0,0.12)); }
 .ln-baotram { margin: 0 0 0.5rem; padding: 6px 9px; border-radius: 6px; background: rgba(253,230,138,0.06); border: 1px solid rgba(253,230,138,0.22); font-size: 0.82rem; line-height: 1.55; color: var(--read-text-dim, #cbd5e1); }
 .ln-thedung { margin: 0 0 0.5rem; font-size: 0.9rem; line-height: 1.6; color: var(--read-text-dim, #cbd5e1); }
-.ln-cungrule { margin: 0 0 0.7rem; padding: 6px 9px; border-left: 3px solid var(--read-rule, rgba(232,201,90,0.5)); border-radius: 6px; font-size: 0.82rem; line-height: 1.55; color: var(--read-text-dim, #cbd5e1); background: rgba(0,0,0,0.12); }
-.ln-cungrule p { margin: 3px 0 0; }
 .ln-hoa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px; margin-bottom: 0.7rem; }
 .ln-hoa { border: 1px solid var(--read-border, rgba(230,238,245,0.16)); border-left-width: 3px; border-radius: 6px; padding: 5px 9px; font-size: 0.78rem; color: var(--read-text-dim, #cbd5e1); }
 .ln-hoa small { display: block; color: var(--read-text-faint, #64748b); margin-top: 2px; }

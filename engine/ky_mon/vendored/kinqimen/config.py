@@ -6,11 +6,12 @@ Created on Wed May 17 11:55:49 2023
 """
 
 import re
-import math
 import datetime
 from itertools import cycle, repeat
 from sxtwl import fromSolar
 import ephem
+
+from core.tiet_khi import can_chi_nam_thang, tiet_khi_hien_tai
 
 cnum = list("一二三四五六七八九十")
 #干支
@@ -120,6 +121,19 @@ def findyuen_minute(year, month, day, hour, minute):
 def find_wx_relation(zhi1, zhi2):
     combine_zhi = Ganzhiwuxing(zhi1) + Ganzhiwuxing(zhi2)
     return multi_key_dict_get(wuxing_relation_2, combine_zhi)
+#YI-Chronos (ADR-0039): giờ giao tiết lấy ở `core/tiet_khi.py`, chung một nguồn với Bát Tự.
+#Giờ nhập là giờ thứ 7 (giờ lập lá, ADR-0040); bản gốc so giờ nhập với giờ Bắc Kinh.
+_GIO_LAP_LA = datetime.timezone(datetime.timedelta(hours=7))
+
+def _thoi_diem(year, month, day, hour, minute):
+    return datetime.datetime(year, month, 1, tzinfo=_GIO_LAP_LA) + datetime.timedelta(
+        days=day - 1, hours=hour, minutes=minute)
+
+def _nam_thang_gz(year, month, day, hour, minute):
+    """Trụ năm, trụ tháng đổi đúng phút giao tiết (bản gốc đổi từ đầu ngày)."""
+    nam, thang = can_chi_nam_thang(_thoi_diem(year, month, day, hour, minute))
+    return jiazi()[nam], jiazi()[thang]
+
 #換算干支
 def gangzhi1(year, month, day, hour, minute):
     if hour == 23:
@@ -136,19 +150,12 @@ def gangzhi1(year, month, day, hour, minute):
             str(hour).zfill(2)))
     dd = list(d.tuple())
     cdate = fromSolar(dd[0], dd[1], dd[2])
-    yTG,mTG,dTG,hTG = "{}{}".format(
-        tian_gan[cdate.getYearGZ().tg],
-        di_zhi[cdate.getYearGZ().dz]), "{}{}".format(
-            tian_gan[cdate.getMonthGZ().tg],
-            di_zhi[cdate.getMonthGZ().dz]), "{}{}".format(
-                tian_gan[cdate.getDayGZ().tg],
-                di_zhi[cdate.getDayGZ().dz]), "{}{}".format(
-                    tian_gan[cdate.getHourGZ(dd[3]).tg],
-                    di_zhi[cdate.getHourGZ(dd[3]).dz])
-    if year < 1900:
-        mTG1 = find_lunar_month(yTG).get(lunar_date_d(year, month, day).get("月"))
-    else:
-        mTG1 = mTG
+    yTG, mTG1 = _nam_thang_gz(year, month, day, hour, minute)
+    dTG,hTG = "{}{}".format(
+        tian_gan[cdate.getDayGZ().tg],
+        di_zhi[cdate.getDayGZ().dz]), "{}{}".format(
+            tian_gan[cdate.getHourGZ(dd[3]).tg],
+            di_zhi[cdate.getHourGZ(dd[3]).dz])
     hTG1 = find_lunar_hour(dTG).get(hTG[1])
     return [yTG, mTG1, dTG, hTG1]
 
@@ -167,19 +174,12 @@ def gangzhi(year, month, day, hour, minute):
             str(hour).zfill(2)))
     dd = list(d.tuple())
     cdate = fromSolar(dd[0], dd[1], dd[2])
-    yTG,mTG,dTG,hTG = "{}{}".format(
-        tian_gan[cdate.getYearGZ().tg],
-        di_zhi[cdate.getYearGZ().dz]), "{}{}".format(
-            tian_gan[cdate.getMonthGZ().tg],
-            di_zhi[cdate.getMonthGZ().dz]), "{}{}".format(
-                tian_gan[cdate.getDayGZ().tg],
-                di_zhi[cdate.getDayGZ().dz]), "{}{}".format(
-                    tian_gan[cdate.getHourGZ(dd[3]).tg],
-                    di_zhi[cdate.getHourGZ(dd[3]).dz])
-    if year < 1900:
-        mTG1 = find_lunar_month(yTG).get(lunar_date_d(year, month, day).get("月"))
-    else:
-        mTG1 = mTG
+    yTG, mTG1 = _nam_thang_gz(year, month, day, hour, minute)
+    dTG,hTG = "{}{}".format(
+        tian_gan[cdate.getDayGZ().tg],
+        di_zhi[cdate.getDayGZ().dz]), "{}{}".format(
+            tian_gan[cdate.getHourGZ(dd[3]).tg],
+            di_zhi[cdate.getHourGZ(dd[3]).dz])
     hTG1 = find_lunar_hour(dTG).get(hTG[1])
     zi = gangzhi1(year, month, day, 0, 0)[3]
     if minute < 10 and minute >=0:
@@ -205,21 +205,6 @@ def shun(gz):
     if shun_value < 0:
         shun_value = shun_value+12
     return {0:"戊", 10:"己", 8:"庚", 6:"辛", 4:"壬", 2:"癸"}.get(shun_value)
-#五虎遁，起正月
-def find_lunar_month(year):
-    fivetigers = {
-    tuple(list('甲己')):'丙寅',
-    tuple(list('乙庚')):'戊寅',
-    tuple(list('丙辛')):'庚寅',
-    tuple(list('丁壬')):'壬寅',
-    tuple(list('戊癸')):'甲寅'
-    }
-    if multi_key_dict_get(fivetigers, year[0]) == None:
-        result = multi_key_dict_get(fivetigers, year[1])
-    else:
-        result = multi_key_dict_get(fivetigers, year[0])
-    return dict(zip(range(1,13),new_list(jiazi(), result)[:12]))
-
 #五鼠遁，起子時
 def find_lunar_hour(day):
     fiverats = {
@@ -272,13 +257,6 @@ def ke_jiazi_d(hour):
     t = [f"{h}:{m}0" for h in range(24) for m in range(6)]
     minutelist = dict(zip(t, cycle(repeat_list(1, find_lunar_ke(hour)))))
     return minutelist
-
-#農曆
-def lunar_date_d(year, month, day):
-    day = fromSolar(year, month, day)
-    return {"年":day.getLunarYear(),
-            "月": day.getLunarMonth(),
-            "日":day.getLunarDay()}
 
 #日空時空
 def daykong_shikong(year, month, day, hour, minute):
@@ -388,9 +366,8 @@ def qimen_ju_name_ke(year, month, day, hour, minute):
     find_yingyang = multi_key_dict_get({tuple(list('子丑寅卯辰巳')):"陽遁",
                                         tuple(list('午未申酉戌亥')):"陰遁" },
                                        hgz[1])
-    qu = multi_key_dict_get({tuple(new_list(jieqi_name,"冬至")[0:12]):"一七四",
-                             tuple(new_list(jieqi_name,"夏至")[0:12]):"九三六"},
-                            jq(year,month, day,hour, minute))
+    #YI-Chronos: theo bản sửa của tác giả (2026) — giờ dương 一七四, giờ âm 九三六, không theo nửa năm
+    qu = {"陽遁":"一七四", "陰遁":"九三六"}[find_yingyang]
     find_yuen = findyuen_minute(year, month, day, hour, minute)
     return "{}{}局{}".format(find_yingyang, qu[dict(zip(["上元","中元","下元"],
                                                        [0,1,2])).get(find_yuen)],
@@ -430,9 +407,8 @@ def zhifu_pai(year, month, day, hour, minute, option):
     return {"陰":dict(zip(jiazi()[0::10], yinlist)),
             "陽":dict(zip(jiazi()[0::10], yanglist))}.get(yinyang)
 
-def zhifu_pai_ke(year, month, day, hour, minute, option):
-    qmju = {1:qimen_ju_name_chaibu(year, month, day, hour, minute),
-            2:qimen_ju_name_zhirun(year, month, day, hour, minute)}.get(option)
+def zhifu_pai_ke(year, month, day, hour, minute):
+    qmju = qimen_ju_name_ke(year, month, day, hour, minute)
     yinyang = qmju[0]
     kook =  qmju[2]
     pai = {"陽":{"一":"九八七一二三四五六",
@@ -474,9 +450,8 @@ def zhishi_pai(year, month, day, hour, minute, option):
     return {"陰":dict(zip(jiazi()[0::10], yinlist1)),
             "陽":dict(zip(jiazi()[0::10], yanglist1))}.get(yinyang)
 
-def zhishi_pai_ke(year, month, day, hour, minute, option):
-    qmju = {1:qimen_ju_name_chaibu(year, month, day, hour, minute),
-            2:qimen_ju_name_zhirun(year, month, day, hour, minute)}.get(option)
+def zhishi_pai_ke(year, month, day, hour, minute):
+    qmju = qimen_ju_name_ke(year, month, day, hour, minute)
     yinyang = qmju[0]
     kook = qmju[2]
     new_kook = new_list(cnumber, kook)
@@ -504,9 +479,9 @@ def pan_door(year, month, day, hour, minute, option):
               "陰":new_list(list(reversed(door_r)), starting_door)}
     return dict(zip(gong_reorder,yydoor.get(qmju[0])))
 
-def pan_door_minute(year, month, day, hour, minute, option):
+def pan_door_minute(year, month, day, hour, minute):
     qimen_ke = qimen_ju_name_ke(year, month, day, hour, minute)
-    zhifu_n_zhishike = zhifu_n_zhishi_ke(year, month, day, hour, minute, option)
+    zhifu_n_zhishike = zhifu_n_zhishi_ke(year, month, day, hour, minute)
     starting_door = zhifu_n_zhishike.get("值使門宮")[0]
     starting_gong = zhifu_n_zhishike.get("值使門宮")[1]
     rotate = {"陽":clockwise_eightgua,
@@ -536,9 +511,9 @@ def pan_star(year, month, day, hour, minute, option):
         gong_reorder = new_list(rotate, starting_gong)
     return dict(zip(gong_reorder,star_reorder)), dict(zip(star_reorder, gong_reorder))
 
-def pan_star_minute(year, month, day, hour, minute, option):
+def pan_star_minute(year, month, day, hour, minute):
     star_r = list("蓬任沖輔英禽柱心")
-    zhifu_n_zhishi = zhifu_n_zhishi_ke(year, month, day, hour, minute, option)
+    zhifu_n_zhishi = zhifu_n_zhishi_ke(year, month, day, hour, minute)
     qimen_ke = qimen_ju_name_ke(year, month, day, hour, minute)
     starting_star = zhifu_n_zhishi.get("值符星宮")[0].replace("芮", "禽")
     starting_gong = zhifu_n_zhishi.get("值符星宮")[1]
@@ -567,8 +542,8 @@ def pan_god(year, month, day, hour, minute, option):
     return dict(zip(gong_reorder,{"陽":list("符蛇陰合勾雀地天"),
                                   "陰":list("符蛇陰合虎玄地天")}.get(qmju[0])))
 
-def pan_god_minute(year, month, day, hour, minute, option):
-    zfzs = zhifu_n_zhishi_ke(year, month, day, hour, minute, option)
+def pan_god_minute(year, month, day, hour, minute):
+    zfzs = zhifu_n_zhishi_ke(year, month, day, hour, minute)
     starting_gong = zfzs.get("值符星宮")[1]
     qmke = qimen_ju_name_ke(year, month, day, hour, minute)
     rotate = {"陽":clockwise_eightgua,
@@ -604,27 +579,28 @@ def zhifu_n_zhishi(year, month, day, hour, minute, option):
             "值符星宮":[dict(zip(zf_keys, b)).get(chour),dict(zip(zf_keys, c)).get(chour)], 
             "值使門宮":[door,dict(zip(zspai_keys,d)).get(chour)]}
 
-def zhifu_n_zhishi_ke(year, month, day, hour, minute, option):
+def zhifu_n_zhishi_ke(year, month, day, hour, minute):
+    """Như `zhifu_n_zhishi`, thay trụ giờ bằng trụ khắc và cục giờ bằng cục khắc."""
     gongs_code = dict(zip(cnumber, eight_gua))
     gz = gangzhi(year, month, day, hour, minute)
-    hgan = dict(zip(tian_gan,range(0,11))).get(gz[4][0])
-    chour = multi_key_dict_get(liujiashun_dict(),gz[4])
-    ed = list("休死傷杜中開驚生景")
-    eg = list("蓬芮沖輔禽心柱任英")
-    zspai_list = list(zhishi_pai_ke(year, month, day, hour, minute, option).values())
-    zspai_keys = list(zhishi_pai_ke(year, month, day, hour, minute, option).keys())
-    doorlist = list(map(lambda i: dict(zip(cnumber, ed)).get(i[0]), zspai_list))
-    door = dict(zip(zspai_keys, doorlist)).get(chour)
+    hgan = tian_gan.index(gz[4][0])
+    chour = multi_key_dict_get(liujiashun_dict(), gz[4])
+    jj = {"甲子":"戊","甲戌":"己","甲申":"庚","甲午":"辛","甲辰":"壬","甲寅":"癸"}
+    zf = zhifu_pai_ke(year, month, day, hour, minute).get(chour)
+    zs = zhishi_pai_ke(year, month, day, hour, minute).get(chour)
+    door = dict(zip(cnumber, list("休死傷杜中開驚生景"))).get(zs[0])
     if door == "中":
         door = "死"
-    zf_ke_keys = list(zhifu_pai_ke(year, month, day, hour, minute, option).keys())
-    zf_ke_values = list(zhifu_pai_ke(year, month, day, hour, minute, option).values())
-    blist = list(map(lambda i:gongs_code.get(i[hgan]), zf_ke_values))
-    godlist = list(map(lambda i:dict(zip(cnumber, eg)).get(i[0]),zf_ke_values))
-    zhifu_star = [dict(zip(zf_ke_keys, godlist)).get(chour),dict(zip(zf_ke_keys, blist)).get(chour)]
-    sdoor = list(map(lambda i:gongs_code.get(i[hgan]), zf_ke_values))
-    zhifu_door = [door,dict(zip(zf_ke_keys,sdoor)).get(chour)]
-    return {"值符星宮":zhifu_star, "值使門宮":zhifu_door}
+    return {"值符天干": [chour, jj.get(chour)],
+            "值符星宮": [dict(zip(cnumber, list("蓬芮沖輔禽心柱任英"))).get(zf[0]), gongs_code.get(zf[hgan])],
+            "值使門宮": [door, gongs_code.get(zs[hgan])]}
+
+#YI-Chronos: can trên thiên bàn đi theo sao của nó, sao lấy can ở cung gốc trên địa bàn («Kỳ Môn Độn Giáp», Đàm Liên,
+#tr. 80: "Trực Phù tuỳ thời theo thiên Can"). Thiên Cầm gửi ở Khôn; can trung cung để tại chỗ.
+_CUNG_GOC_CUA_SAO = dict(zip("蓬芮沖輔禽心柱任英", "坎坤震巽坤乾兌艮離"))
+
+def thien_ban(dia_ban, sao):
+    return {**{cung: dia_ban[_CUNG_GOC_CUA_SAO[s]] for cung, s in sao.items()}, "中": dia_ban["中"]}
 
 def gong_wangzhuai():
     wangzhuai = list("旺相胎沒死囚休廢")
@@ -642,93 +618,19 @@ def gong_wangzhuai():
     new_dict = new_list(wangzhuai_num, wz)
     return dict(zip(new_dict, wangzhuai))
 
-def ecliptic_lon(jd_utc):
-    s=ephem.Sun(jd_utc)
-    equ=ephem.Equatorial(s.ra,s.dec,epoch=jd_utc)
-    e=ephem.Ecliptic(equ)
-    return e.lon
-
-def sta(jd):
-    e=ecliptic_lon(jd)
-    n=int(e*180.0/math.pi/15)
-    return n
-
-def iteration(jd,sta):
-    s1=sta(jd)
-    s0=s1
-    dt=1.0
-    while True:
-        jd+=dt
-        s=sta(jd)
-        if s0!=s:
-            s0=s
-            dt=-dt/2
-        if abs(dt)<0.0000001 and s!=s1:
-            break
-    return jd
-
-def change(year, month, day, hour, minute):
-    changets = ephem.Date("{}/{}/{} {}:{}:00".format(str(year).zfill(4),
-                                               str(month).zfill(2),
-                                               str(day).zfill(2),
-                                               str(hour).zfill(2),
-                                               str(minute).zfill(2)))
-    return ephem.Date(changets - 24 * ephem.hour *30)
+#YI-Chronos (ADR-0039): 冬至 là số 0 trong `core.tiet_khi`, là số 18 trong `jieqi_name`.
+def _tiet_khi(year, month, day, hour, minute):
+    so, luc = tiet_khi_hien_tai(_thoi_diem(year, month, day, hour, minute))
+    return jieqi_name[(so + 18) % 24], luc.astimezone(_GIO_LAP_LA)
 
 def jq(year, month, day, hour, minute):
-    current = ephem.Date("{}/{}/{} {}:{}:00".format(str(year).zfill(4),
-                                              str(month).zfill(2),
-                                              str(day).zfill(2),
-                                              str(hour).zfill(2),
-                                              str(minute).zfill(2)))
-    jd = change(year, month, day, hour, minute)
-    result = []
-    e=ecliptic_lon(jd)
-    n=int(e*180.0/math.pi/15)+1
-    for i in range(3):
-        if n>=24:
-            n-=24
-        jd=iteration(jd,sta)
-        d=ephem.Date(jd+1/3).tuple()
-        dt = ephem.Date("{}/{}/{} {}:{}:00.00".format(d[0],
-                                                d[1],
-                                                d[2],
-                                                d[3],
-                                                d[4]).split(".")[0])
-        time_info = {dt:jieqi_name[n]}
-        n+=1
-        result.append(time_info)
-    j = [list(i.keys())[0] for i in result]
-    if current > j[0] and current > j[1] and current > j[2]:
-        return list(result[2].values())[0]
-    if current > j[0] and current > j[1] and current <= j[2]:
-        return list(result[1].values())[0]
-    if current >= j[1] and current < j[2]:
-        return list(result[1].values())[0]
-    if current < j[1] and current < j[2]:
-        return list(result[0].values())[0]
+    return _tiet_khi(year, month, day, hour, minute)[0]
 
 def jq_distance(year, month, day, hour, minute):
-    current = "{}/{}/{} {}:{}:00".format(str(year).zfill(4),
-                                         str(month).zfill(2),
-                                         str(day).zfill(2),str(hour).zfill(2),
-                                         str(minute).zfill(2))
-    jd = change(year, month, day, hour, minute)
-    result = {}
-    e=ecliptic_lon(jd)
-    n=int(e*180.0/math.pi/15)+1
-    for i in range(12):
-        if n>=24:
-            n-=24
-        jd=iteration(jd,sta)
-        d=ephem.Date(jd+1/3).tuple()
-        dt = "{}/{}/{} {}:{}:00.00".format(d[0],d[1],d[2],
-                                           str(d[3]).zfill(2),
-                                           str(d[4]).zfill(2)).split(".")[0]
-        time_info = {jieqi_name[n]:dt}
-        n+=1
-        result.update(time_info)
-    return result, current
+    """({tiết khí đang chạy: lúc giao}, lúc đang xét), cùng theo giờ thứ 7."""
+    ten, luc = _tiet_khi(year, month, day, hour, minute)
+    khuon = "%Y/%m/%d %H:%M:%S"
+    return {ten: luc.strftime(khuon)}, _thoi_diem(year, month, day, hour, minute).strftime(khuon)
 
 
 if __name__ == '__main__':

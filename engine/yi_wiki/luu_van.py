@@ -197,10 +197,9 @@ def cast_que_cong_huong(birth: BirthInfo, now: NowInfo) -> CastResult:
         upper_num=upper_num, lower_num=lower_num,
     )
 
-    # Reuse cast_by_time logic for bien + ho
-    from engine.yi_wiki.cast import _build_bien_quai, _build_ho_quai
+    from engine.yi_wiki.cast import _build_bien_quai, ho_quai_cua
     bien = _build_bien_quai(chinh, moving)
-    ho = _build_ho_quai(chinh)
+    ho, _ = ho_quai_cua(chinh, bien)
 
     trace = [
         f"Cộng hưởng paradigm Tam Tài (Anh × Vũ trụ)",

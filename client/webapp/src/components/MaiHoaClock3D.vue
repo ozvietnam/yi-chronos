@@ -15,6 +15,7 @@ import {
   TRIGRAM_BY_NUMBER as trigramByNumberUtil,
   buildFormulaText,
   computeMaiHoaState,
+  noonOfMaiHoaDay,
   zonedDateParts,
 } from "../utils/maiHoaTime.js";
 import { computeCastEnergy } from "../utils/castEnergy.js";
@@ -83,11 +84,22 @@ const earthlyBranches = branchesUtil;
 const trigramByNumber = trigramByNumberUtil;
 const TRIGRAM_BITS = trigramBitsUtil;
 
+// Ngày âm lịch do máy chủ đổi, hỏi lại khi sang ngày mới; chưa có thì đồng hồ chưa bày quẻ.
+const amLich = ref(null);
+watch(() => noonOfMaiHoaDay(props.now, props.selectedTimeZone), async (luc) => {
+  try {
+    const r = await fetch("/api/yi-wiki/cast/niennguyetnhatthoi", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ luc })
+    });
+    if (r.ok) amLich.value = (await r.json()).inputs;
+  } catch { /* mất mạng: giữ ngày cũ, lần sang ngày sau hỏi lại */ }
+}, { immediate: true });
+
 const maiHoaState = computed(() =>
-  computeMaiHoaState(props.now, props.selectedTimeZone)
+  amLich.value && computeMaiHoaState(props.now, props.selectedTimeZone, amLich.value)
 );
 
-const formulaText = computed(() => buildFormulaText(maiHoaState.value));
+const formulaText = computed(() => maiHoaState.value && buildFormulaText(maiHoaState.value));
 
 const castHint = computed(() => {
   if (isCasting.value) return "Đang đồng bộ: giữ chuột và di chuyển tự nhiên theo nhịp cảm xúc.";
@@ -378,6 +390,7 @@ function addMaiHoaModel() {
 function updateClockVisuals() {
   if (!upperTrigramRoot || !lowerTrigramRoot || !movingWedge) return;
   const value = maiHoaState.value;
+  if (!value) return;
   const uName = trigramByNumber[value.upper];
   const lName = trigramByNumber[value.lower];
 
@@ -628,7 +641,7 @@ onBeforeUnmount(() => {
 });
 
 watch(
-  () => [maiHoaState.value.upper, maiHoaState.value.lower, maiHoaState.value.moving],
+  () => [maiHoaState.value?.upper, maiHoaState.value?.lower, maiHoaState.value?.moving],
   () => updateClockVisuals()
 );
 </script>
@@ -738,6 +751,7 @@ watch(
           <p v-if="lucHaoLoading" class="cast-status">Đang đồng bộ dữ liệu Lục Hào...</p>
           <p v-if="lucHaoError" class="cast-error">{{ lucHaoError }}</p>
         </div>
+        <template v-if="maiHoaState">
         <div class="formula-item">
           <span>Quẻ Thượng</span>
           <strong>{{ formulaText.upper }}</strong>
@@ -755,10 +769,11 @@ watch(
         </div>
         <ul class="state-list">
           <li>Năm chi quy đổi: {{ maiHoaState.yearNum }}</li>
-          <li>Tháng: {{ maiHoaState.monthNum }}</li>
-          <li>Ngày: {{ maiHoaState.dayNum }}</li>
+          <li>Tháng âm lịch: {{ maiHoaState.monthNum }}</li>
+          <li>Ngày âm lịch: {{ maiHoaState.dayNum }}</li>
           <li>Giờ chi hiện tại: {{ maiHoaState.hourBranch }} ({{ maiHoaState.hourNum }})</li>
         </ul>
+        </template>
         <div v-if="lucHaoState" class="luc-hao-result">
           <h4>Tóm tắt nghiệm Lục Hào</h4>
           <p :class="['verdict', lucHaoVerdictClass]">
