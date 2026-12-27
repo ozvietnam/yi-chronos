@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "repo": "yi-chronos",
+  "updatedAt": "2026-12-27",
+  "items": [
+    {
+      "id": "yi-chronos:four-stage-isomorphic-commentary",
+      "repo": "yi-chronos",
+      "noiDau": "Chú giải hiện chỉ phủ 10,66% (nguyên lý 1,22%, ví dụ 0,50%, duyệt 0%); viết lại 1-bước sai 8/26 câu (ADR-0017) và lật thế Thể-Dụng (ADR-0044).",
+      "nhuCau": "Dây chuyền đẳng cấu 4 tầng (Sách cổ -> Ý nghĩa cổ ngữ -> Quy luật MechanismIR -> Diễn giải, hình tượng & ví dụ hiện đại 2026) có cổng máy 0-LLM + chấm chéo khác họ.",
+      "trangThai": "THU",
+      "dangDung": "engine/atomization/commentary_gen.py (1-bước) & engine/tinh_hoa/loi_de.py (bảng thay chữ tĩnh)",
+      "dangThu": "BoundaryML/baml (Apache-2.0) + 567-labs/instructor (MIT) + promptfoo (MIT) + stanfordnlp/dspy (MIT)",
+      "daBo": [
+        "Viết lại câu sách cổ 1-bước không có MechanismIR trung gian",
+        "Dùng cùng một họ mô hình tự viết tự chấm (ADR-0017)"
+      ],
+      "adapterFile": "engine/atomization/commentary_gen.py & engine/tinh_hoa/",
+      "nguonCanh": [
+        "GitHub BoundaryML/baml, 567-labs/instructor, promptfoo/promptfoo, stanfordnlp/dspy"
+      ],
+      "reviewCycleDays": 30,
+      "lastReviewedAt": "2026-12-27",
+      "xemLaiNgay": "2027-01-26",
+      "dieuKienXemLai": "Đạt >= 95% pass trên 26 ca bẫy ADR-0017 + 10 ca Thể-Dụng ADR-0044 và phủ 100% 168 trang Tinh Hoa",
+      "tuKhoaSan": [
+        "llm structured output analogy",
+        "classical chinese multi-agent commentary"
+      ],
+      "theoDoi": [
+        { "loai": "github", "ref": "BoundaryML/baml" },
+        { "loai": "github", "ref": "567-labs/instructor" },
+        { "loai": "github", "ref": "promptfoo/promptfoo" },
+        { "loai": "github", "ref": "stanfordnlp/dspy" }
+      ]
+    },
+    {
+      "id": "yi-chronos:bookflow-layout-and-typst-publisher",
+      "repo": "yi-chronos",
+      "noiDau": "Bookflow còn dùng PyMuPDF (AGPL-3.0) & MinerU; bảng works chưa khóa nguồn CC-BY-NC (tu_vi_tianji); WeasyPrint chậm trên sách >600 trang.",
+      "nhuCau": "Pipeline bố cục sạch bản quyền (pypdfium2 + Docling + PaddleOCR) và chế bản PDF song ngữ Hán-Việt tốc độ cao bằng Typst.",
+      "trangThai": "THU",
+      "dangDung": "PyMuPDF + MinerU + Pandoc/WeasyPrint với nhiều script *_book_compile.py rời rạc",
+      "dangThu": "typst/typst (Apache-2.0) + docling-project/docling (MIT) + PaddlePaddle/PaddleOCR (Apache-2.0) + pypdfium2",
+      "daBo": [
+        "pymupdf/PyMuPDF (AGPL-3.0)",
+        "opendatalab/MinerU (NOASSERTION / gốc AGPL)",
+        "Dùng nguồn CC-BY-NC trong bài luận thu phí thương mại"
+      ],
+      "adapterFile": "engine/yi_publishing/layout_detector.py & publisher.py",
+      "nguonCanh": [
+        "GitHub typst/typst, docling-project/docling, PaddlePaddle/PaddleOCR"
+      ],
+      "reviewCycleDays": 60,
+      "lastReviewedAt": "2026-12-27",
+      "xemLaiNgay": "2027-02-25",
+      "dieuKienXemLai": "Gỡ sạch PyMuPDF, khóa license_spdx trong bảng works và biên dịch mẫu 1 quyển bằng Typst",
+      "tuKhoaSan": [
+        "typst multilingual pdf",
+        "docling layout ocr"
+      ],
+      "theoDoi": [
+        { "loai": "github", "ref": "typst/typst" },
+        { "loai": "github", "ref": "docling-project/docling" },
+        { "loai": "github", "ref": "PaddlePaddle/PaddleOCR" }
+      ]
+    },
+    {
+      "id": "yi-chronos:wiki-cjk-fts-and-hipporag-graph",
+      "repo": "yi-chronos",
+      "noiDau": "SQLite FTS5 unicode61 mù chữ Hán (chunks_v2 0/150, tabular_verses 0/15); đồ thị 107.030 cạnh atom_relations mới lan 1 bước.",
+      "nhuCau": "Chỉ mục phụ CJK Unigram+Bigram trong FTS5 (đóng GĐ 2 ADR-0004) và lan đồ thị đa bước Personalized PageRank kiểu HippoRAG 2.",
+      "trangThai": "THU",
+      "dangDung": "SQLite FTS5 unicode61 + sqlite-vec + lan đồ thị 1 bước trong retriever.py",
+      "dangThu": "CJK Unigram+Bigram FTS5 + OSU-NLP-Group/HippoRAG (MIT) + OpenSPG/KAG (Apache-2.0)",
+      "daBo": [
+        "Cài thêm máy chủ vector ngoài nặng (MongoDB/Neo4j) khi dữ liệu còn vừa SQLite",
+        "SCUT-DLVCLab/C3bench & kanripo/KR1a0001 (ngưng cập nhật >600 ngày, thiếu SPDX)"
+      ],
+      "adapterFile": "engine/atomization/retriever.py",
+      "nguonCanh": [
+        "GitHub OSU-NLP-Group/HippoRAG, OpenSPG/KAG, asg017/sqlite-vec"
+      ],
+      "reviewCycleDays": 60,
+      "lastReviewedAt": "2026-12-27",
+      "xemLaiNgay": "2027-02-25",
+      "dieuKienXemLai": "Tìm 5 từ mẫu chữ Hán đạt 150/150 chunks_v2 và 15/15 tabular_verses",
+      "tuKhoaSan": [
+        "sqlite fts5 cjk",
+        "hipporag personalized pagerank"
+      ],
+      "theoDoi": [
+        { "loai": "github", "ref": "OSU-NLP-Group/HippoRAG" },
+        { "loai": "github", "ref": "OpenSPG/KAG" },
+        { "loai": "github", "ref": "asg017/sqlite-vec" }
+      ]
+    },
+    {
+      "id": "yi-chronos:vue-router-virtualized-4layer-reader",
+      "repo": "yi-chronos",
+      "noiDau": "App.vue (1.083L) không có vue-router/pinia (thiếu deep link/SEO), BatTuPanel.vue 3.873L và thiếu thẻ đọc Cổ-Kim 4 tầng.",
+      "nhuCau": "Định tuyến URL sâu, tách kho trạng thái & component, cuộn ảo danh sách câu dài và UI Thấu Kính Cổ-Kim 4 Tầng.",
+      "trangThai": "THU",
+      "dangDung": "Vue 3.5 + Vite 7 thuần tab cục bộ (chunkReload.js)",
+      "dangThu": "vuejs/router (MIT) + vuejs/pinia (MIT) + TanStack/virtual (MIT) + CoKimLensCard.vue",
+      "daBo": [
+        "Chuyển toàn bộ ứng dụng sang React/Next.js làm đứt hệ component Vue hiện có"
+      ],
+      "adapterFile": "client/webapp/src/App.vue & client/webapp/src/components/",
+      "nguonCanh": [
+        "GitHub vuejs/router, vuejs/pinia, TanStack/virtual"
+      ],
+      "reviewCycleDays": 60,
+      "lastReviewedAt": "2026-12-27",
+      "xemLaiNgay": "2027-02-25",
+      "dieuKienXemLai": "Hỗ trợ URL sâu cho /tu-vi, /mai-hoa, /thu-vien và gắn CoKimLensCard.vue",
+      "tuKhoaSan": [
+        "vue virtual list",
+        "vue-router 4 deep link"
+      ],
+      "theoDoi": [
+        { "loai": "github", "ref": "vuejs/router" },
+        { "loai": "github", "ref": "vuejs/pinia" },
+        { "loai": "github", "ref": "TanStack/virtual" }
+      ]
+    },
+    {
+      "id": "yi-chronos:hot-context-and-sqlite-litestream-ops",
+      "repo": "yi-chronos",
+      "noiDau": "7 tệp .bak SQLite (~4,4 GB) nằm trần, 4 thư mục .venv*, activeContext 78 KB, roadmap 38 KB, api/main.py 8.340 dòng.",
+      "nhuCau": "Sao lưu WAL liên tục bằng Litestream, gom môi trường Python bằng uv, rút gọn hồ sơ nóng & tách APIRouter.",
+      "trangThai": "THU",
+      "dangDung": "requirements.txt/lock thủ công + sao lưu .bak toàn tệp",
+      "dangThu": "benbjohnson/litestream (Apache-2.0) + astral-sh/uv (Apache-2.0)",
+      "daBo": [
+        "Duy trì 4 thư mục .venv* song song và sao lưu .bak thủ công không xoay vòng"
+      ],
+      "adapterFile": "pyproject.toml & docker-compose.prod.yml",
+      "nguonCanh": [
+        "GitHub benbjohnson/litestream, astral-sh/uv"
+      ],
+      "reviewCycleDays": 90,
+      "lastReviewedAt": "2026-12-27",
+      "xemLaiNgay": "2027-03-27",
+      "dieuKienXemLai": "Cấu hình xong Litestream WAL backup, uv.lock duy nhất và rút activeContext <= 6 KB",
+      "tuKhoaSan": [
+        "litestream sqlite backup",
+        "uv python workspace"
+      ],
+      "theoDoi": [
+        { "loai": "github", "ref": "benbjohnson/litestream" },
+        { "loai": "github", "ref": "astral-sh/uv" }
+      ]
+    }
+  ]
+}

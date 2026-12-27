@@ -1,0 +1,740 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "12 thẻ chuyển hóa đẳng cấu 4 tầng — Trích Thiên Tủy Bình Chú (Phủ 6 miền hiện đại 2026 & 3 phân hệ lá yếu Y1/Y2/Y3)",
+  "generatedAt": "2026-12-27",
+  "licenseSpdx": "PUBLIC-DOMAIN",
+  "workSlug": "trich-thien-tuy",
+  "stats": {
+    "totalCards": 12,
+    "exactPinnedCount": 12,
+    "verifiedCount": 12,
+    "domainsCovered": {
+      "hoc_tap_chuyen_nganh": 2,
+      "khoi_nghiep_tai_chinh": 2,
+      "cong_viec_quan_tri": 2,
+      "chuyen_mon_sang_tao": 2,
+      "hon_nhan_gia_dinh_hien_dai": 2,
+      "suc_khoe_nhip_song": 2
+    },
+    "weakChartRegimes": {
+      "Y1": 1,
+      "Y2": 1,
+      "Y3": 2
+    }
+  },
+  "cards": [
+    {
+      "id": "card-01-la-yeu-y1-thong-can",
+      "group": "la_yeu_Y1",
+      "sourceQuote": "tức thiên can thông\ngốc (thông căn)",
+      "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p8:2149-2184",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "thong-can",
+        "hu-phu"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:doc_gg:trich-thien-tuy:p8:2149-2184",
+        "atomIds": [
+          101
+        ],
+        "glosses": [
+          {
+            "term": "通根 (Thông căn)",
+            "classicalSense": "Thiên Can có rễ thực tế ở Địa Chi giúp lực bền trước biến động.",
+            "lexiconPageRef": "p8"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "daymaster_share < 0.40",
+            "has_earthly_branch_root == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Nhược bề mặt nhưng vẫn có điểm tựa rễ ngầm ở tầng nền nên bảo toàn được lõi."
+        },
+        "tamMechanism": "Củng cố gốc rễ nội tại thay vì mở rộng phô trương bề nổi hoặc phá bỏ nền đang có.",
+        "polarity": "THUAN",
+        "theDungRelation": "DUNG_SINH_THE",
+        "archaicArtifactsToReplace": [
+          "hình xung khai khố"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hoc_tap_chuyen_nganh",
+        "modernExplanation": "Khi điểm xuất phát chưa nổi bật nhưng đã nắm chắc kiến thức nền tảng cốt lõi, việc giữ vững và bồi đắp đúng gốc sẽ giúp năng lực tăng bền thay vì chạy theo thành tích ngắn hạn.",
+        "modernMetaphor": "Cây non tán lá còn thưa nhưng bộ rễ đã bám đất sâu, càng giữ ẩm đều càng đứng vững trước gió lớn.",
+        "modernExample": "Một kỹ sư mới chuyển ngành tập trung học sâu cấu trúc dữ liệu và làm dự án thực hành lặp lại suốt 12 tháng trước khi ứng tuyển vị trí cao hơn trong năm 2026."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "anthropic",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        },
+        "notebookRef": "https://notebook.google.com/notebook/b928e0bb-81f8-4b2a-a391-1e44fe2d867b"
+      }
+    },
+    {
+      "id": "card-02-la-yeu-y2-tong-tuong",
+      "group": "la_yeu_Y2",
+      "sourceQuote": "Nhật chủ cô lập vô khí, không có địa nhân nguyên, ý là tuyệt không có\nmột chút sinh phù, Tài Quan cường thậm, chính là chân tòng vậy",
+      "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p149:523-655",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "tong-tuong",
+        "nghich-ky-khi-the"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:doc_gg:trich-thien-tuy:p149:523-655",
+        "atomIds": [
+          102
+        ],
+        "glosses": [
+          {
+            "term": "從象 (Tòng tượng)",
+            "classicalSense": "Nhật chủ cực yếu vô căn thì nương hẳn theo thế khí mạnh nhất.",
+            "lexiconPageRef": "p149"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "daymaster_share < 0.25",
+            "has_earthly_branch_root == false",
+            "dominant_force_strong == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Khi bản thể không còn gốc tự đỡ, thuận theo động lượng lớn giải tỏa va chạm ngược."
+        },
+        "tamMechanism": "Buông phản kháng cứng nhắc để hợp lưu thông minh cùng hệ sinh thái đang có động lượng mạnh.",
+        "polarity": "HAI_MAT",
+        "theDungRelation": "THE_SINH_DUNG",
+        "archaicArtifactsToReplace": [
+          "quy thuận triều đình"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "khoi_nghiep_tai_chinh",
+        "modernExplanation": "Khi nguồn lực riêng còn quá nhỏ trước một làn sóng thị trường đã định hình rõ, cố dốc vốn nhỏ để đối đầu trực diện dễ gây kiệt quệ; ghép sản phẩm đi cùng dòng chảy lớn giúp bật nhanh và an toàn hơn.",
+        "modernMetaphor": "Chiếc thuyền buồm nhỏ trên dòng sông lớn mở buồm xuôi theo dòng thay vì gồng mình chèo ngược thác.",
+        "modernExample": "Một nhóm sáng lập 3 người năm 2026 ngừng tự xây hạ tầng thanh toán từ đầu, chuyển sang tích hợp trực tiếp vào nền tảng mở có sẵn lượng khách lớn để tập trung giải quyết bài toán ngách."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "anthropic",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        },
+        "notebookRef": "https://notebook.google.com/notebook/b928e0bb-81f8-4b2a-a391-1e44fe2d867b"
+      }
+    },
+    {
+      "id": "card-03-la-yeu-y3-benh-duoc",
+      "group": "la_yeu_Y3",
+      "sourceQuote": "至己酉会金局冲去卯木之病，财发十余万",
+      "sourceUrn": "urn:yi:wikisource:ditiansui-xien-vi:c10:2-20",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "benh-duoc",
+        "thong-quan"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ditiansui-xien-vi:c10:2-20",
+        "atomIds": [
+          103
+        ],
+        "glosses": [
+          {
+            "term": "病藥 (Bệnh dược)",
+            "classicalSense": "Yếu do có điểm nghẽn (bệnh); gỡ đúng điểm nghẽn (dược) thì toàn mạch thông.",
+            "lexiconPageRef": "c10"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "has_bottleneck_clash == true",
+            "remedy_element_present == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Gỡ đúng nút thắt đối kháng giúp nguồn năng lượng vốn có tự lưu thông trở lại."
+        },
+        "tamMechanism": "Khoanh vùng chính xác điểm nghẽn cốt lõi rồi dọn bỏ trước khi bơm thêm nguồn lực mới.",
+        "polarity": "THUAN",
+        "theDungRelation": "THE_KHAC_DUNG",
+        "archaicArtifactsToReplace": [
+          "tài phát thập dư vạn"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "cong_viec_quan_tri",
+        "modernExplanation": "Đội ngũ cảm thấy hụt hơi thường không phải vì thiếu người mà vì tồn tại một điểm tắc nghẽn trong quy trình phê duyệt; gỡ đúng nút thắt ấy lập tức mở khóa năng suất sẵn có.",
+        "modernMetaphor": "Dòng nước chậm không cần thêm máy bơm mà chỉ cần nhấc đúng khúc gỗ đang chắn ngang cống thoát.",
+        "modernExample": "Một giám đốc vận hành năm 2026 bỏ 2 bước duyệt giấy tờ chồng chéo trong chuỗi giao hàng, giúp thời gian xử lý đơn giảm một nửa mà không phải tuyển thêm nhân sự."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "anthropic",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        },
+        "notebookRef": "https://notebook.google.com/notebook/b928e0bb-81f8-4b2a-a391-1e44fe2d867b"
+      }
+    },
+    {
+      "id": "card-04-la-yeu-y3-nhi-cuu-mau",
+      "group": "la_yeu_Y3",
+      "sourceQuote": "Lộ thiên cơ Nhi có cứu Mẫu",
+      "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p160:1075-1101",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "nhi-cuu-mau"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:doc_gg:trich-thien-tuy:p160:1075-1101",
+        "atomIds": [
+          104
+        ],
+        "glosses": [
+          {
+            "term": "兒能救母 (Nhi năng cứu mẫu)",
+            "classicalSense": "Dùng sản phẩm đầu ra do mình tạo ra để hóa giải sức ép đang đè lên bản thể.",
+            "lexiconPageRef": "p160"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "under_high_pressure == true",
+            "has_output_channel == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "PHAT_TAN",
+          "description": "Chuyển hóa áp lực trực tiếp bằng năng lực sáng tạo và sản phẩm cụ thể."
+        },
+        "tamMechanism": "Chủ động xuất bản giải pháp thực tiễn để lấy lại cân bằng thay vì chờ đợi cứu trợ thụ động.",
+        "polarity": "THUAN",
+        "theDungRelation": "THE_SINH_DUNG",
+        "archaicArtifactsToReplace": []
+      },
+      "modernDraft": {
+        "contextDomain": "chuyen_mon_sang_tao",
+        "modernExplanation": "Khi đối mặt yêu cầu khắt khe hoặc áp lực cạnh tranh cao, tạo ra một sản phẩm đầu ra đủ thuyết phục là cách chủ động biến áp lực thành lợi thế nghề nghiệp.",
+        "modernMetaphor": "Người thợ mộc chứng minh tay nghề bằng chiếc bàn chắc chắn đặt ra trước mặt thay vì tranh luận lý thuyết.",
+        "modernExample": "Một chuyên viên thiết kế sản phẩm năm 2026 tự dựng bản mẫu tương tác giải quyết đúng điểm đau của khách hàng ngay trong cuộc họp để tháo gỡ bế tắc giữa các bên."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "anthropic",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        },
+        "notebookRef": "https://notebook.google.com/notebook/b928e0bb-81f8-4b2a-a391-1e44fe2d867b"
+      }
+    },
+    {
+      "id": "card-05-vuong-cuc-nghi-tiet",
+      "group": "dao_chieu_vuong",
+      "sourceQuote": "Đại phàm vượng cực, nên tiết khí\nkhông nên bị khắc, nên thuận theo thế thịnh, chẳng nên nghịch thế",
+      "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p11:1663-1761",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "vuong-cuc-nghi-tiet",
+        "thuan-nghich"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:doc_gg:trich-thien-tuy:p11:1663-1761",
+        "atomIds": [
+          105
+        ],
+        "glosses": [
+          {
+            "term": "旺極宜洩 (Vượng cực nghi tiết)",
+            "classicalSense": "Năng lượng đạt cực đại thì phải mở kênh đầu ra dẫn xuất, cấm chặn cứng.",
+            "lexiconPageRef": "p11"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "daymaster_share >= 0.80"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "PHAT_TAN",
+          "description": "Mở kênh thoát năng lượng sáng tạo thay vì dùng kiểm soát cứng gây bùng vỡ."
+        },
+        "tamMechanism": "Điều hướng động lực mạnh sang mục tiêu đầu ra có giá trị thực thay vì kìm nén bằng mệnh lệnh.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "THE_SINH_DUNG",
+        "archaicArtifactsToReplace": []
+      },
+      "modernDraft": {
+        "contextDomain": "chuyen_mon_sang_tao",
+        "modernExplanation": "Khi năng lượng làm việc hoặc ý tưởng dâng quá cao, cần chủ động tiết chế nhịp độ và mở kênh xuất bản đầu ra rõ ràng thay vì dồn nén hay ép khuôn cứng nhắc.",
+        "modernMetaphor": "Hồ thủy điện đầy nước cần mở cửa xả qua tua-bin phát điện, không nên chỉ đắp đập cao mãi.",
+        "modernExample": "Một trưởng nhóm kỹ thuật năm 2026 giao cho các kỹ sư giàu động lực quyền dẫn dắt dự án mã nguồn mở nội bộ kèm mốc đánh giá hàng tuần để chuyển nhiệt huyết thành sản phẩm sạch."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "anthropic",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        },
+        "notebookRef": "https://notebook.google.com/notebook/2aa711e8-7f3e-46f1-a979-bed3d3b4bea0"
+      }
+    },
+    {
+      "id": "card-06-khoa-giap-xuat-than",
+      "group": "co_kim_doi_song",
+      "sourceQuote": "Hạn hành đinh hỏa vận khoa giáp liên đăng, dụng thần hỏa chế sát quá\ntỏ rõ",
+      "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p13:1226-1300",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "khoa-giap",
+        "an-hien"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:doc_gg:trich-thien-tuy:p13:1226-1300",
+        "atomIds": [
+          106
+        ],
+        "glosses": [
+          {
+            "term": "科甲 (Khoa giáp)",
+            "classicalSense": "Tích lũy năng lực ngầm bền bỉ, gặp đúng kỳ sát hạch chuẩn hóa thì tỏa sáng.",
+            "lexiconPageRef": "p13"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": []
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Năng lượng tích lũy ẩn sâu chuyển hóa thành năng lực được công nhận qua kiểm chứng khách quan."
+        },
+        "tamMechanism": "Kiên trì rèn sâu năng lực lõi và sẵn sàng bước vào các kỳ sát hạch minh bạch.",
+        "polarity": "THUAN",
+        "theDungRelation": "DUNG_SINH_THE",
+        "archaicArtifactsToReplace": [
+          "đăng khoa",
+          "tri huyện"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hoc_tap_chuyen_nganh",
+        "modernExplanation": "Sự bứt phá bền vững trong chuyên môn đến từ quá trình rèn sâu kiến thức nền trong im lặng rồi bước qua các bài kiểm định công tâm đúng thời điểm.",
+        "modernMetaphor": "Hạt giống nảy mầm sâu dưới lớp đất ẩm lâu ngày rồi mới vươn thẳng lên đón nắng khi đủ rễ.",
+        "modernExample": "Một chuyên viên phân tích dữ liệu kiên trì luyện thuật toán và viết tài liệu chuẩn suốt hai năm, rồi vượt qua kỳ chứng nhận chuyên gia quốc tế để nhận dự án trọng điểm năm 2026."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "anthropic",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        },
+        "notebookRef": "https://notebook.google.com/notebook/2aa711e8-7f3e-46f1-a979-bed3d3b4bea0"
+      }
+    },
+    {
+      "id": "card-07-nu-menh-binh-dang",
+      "group": "co_kim_doi_song",
+      "sourceQuote": "Phàm Phu tinh nữ mệnh, tức là dụng thần, Tử tinh nữ mệnh tức là hỉ",
+      "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p132:245-311",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "the-dung",
+        "huu-tinh"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:doc_gg:trich-thien-tuy:p132:245-311",
+        "atomIds": [
+          107
+        ],
+        "glosses": [
+          {
+            "term": "體用 (Thể dụng)",
+            "classicalSense": "Nhìn yếu tố mang lại cân bằng và nuôi dưỡng thực sự thay vì dán vai trò giới cứng nhắc.",
+            "lexiconPageRef": "p132"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": []
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Quan hệ lành mạnh xoay quanh yếu tố giúp hai cá thể cân bằng và hỗ trợ nhau phát triển."
+        },
+        "tamMechanism": "Xây dựng sự đồng hành bình đẳng dựa trên giá trị cân bằng thật thay vì khuôn mẫu vai trò cũ.",
+        "polarity": "THUAN",
+        "theDungRelation": "DUNG_SINH_THE",
+        "archaicArtifactsToReplace": [
+          "khắc phu",
+          "tòng phu"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hon_nhan_gia_dinh_hien_dai",
+        "modernExplanation": "Một mối quan hệ bền vững được nuôi bởi khả năng bổ trợ lẫn nhau và tôn trọng không gian phát triển riêng của mỗi người, không phải khuôn mẫu vai trò cũ áp đặt lên giới tính.",
+        "modernMetaphor": "Hai chiếc ghế tựa vững chắc đặt cạnh nhau cùng nâng đỡ không gian sống, mỗi bên đều giữ trục cân bằng riêng.",
+        "modernExample": "Hai vợ chồng trẻ năm 2026 thống nhất rõ trách nhiệm tài chính, lịch chăm con và thời gian học nâng cao kỹ năng riêng để cả hai cùng tiến bộ mà không ai bị bỏ lại phía sau."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "anthropic",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        },
+        "notebookRef": "https://notebook.google.com/notebook/2aa711e8-7f3e-46f1-a979-bed3d3b4bea0"
+      }
+    },
+    {
+      "id": "card-08-tinh-tinh-trung-hoa",
+      "group": "co_kim_doi_song",
+      "sourceQuote": "Ngũ khí không hung,\nTính tình trung hòa;\nTrọc loạn thiên khô,\nTính tình lại nghịch",
+      "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p173:834-916",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "trung-hoa",
+        "thanh-troc"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:doc_gg:trich-thien-tuy:p173:834-916",
+        "atomIds": [
+          108
+        ],
+        "glosses": [
+          {
+            "term": "中和 (Trung hòa)",
+            "classicalSense": "Cân bằng động giữa các luồng năng lượng giúp ứng xử ổn định và minh mẫn.",
+            "lexiconPageRef": "p173"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": []
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Giữ độ lệch trong ngưỡng an toàn giúp quyết định sáng suốt và giảm phản ứng cực đoan."
+        },
+        "tamMechanism": "Quan sát điểm lệch năng lượng của chính mình và điều chỉnh nhịp nghỉ trước khi phản ứng.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "TY_HOA",
+        "archaicArtifactsToReplace": []
+      },
+      "modernDraft": {
+        "contextDomain": "suc_khoe_nhip_song",
+        "modernExplanation": "Khả năng giữ bình tĩnh trước áp lực không phải do bẩm sinh cứng nhắc mà nhờ chủ động điều chỉnh nhịp ăn ngủ, làm việc và phục hồi để năng lượng không bị lệch cực.",
+        "modernMetaphor": "Bộ điều tốc của động cơ giữ vòng quay êm ái dù đoạn đường lên dốc hay xuống dốc bất ngờ.",
+        "modernExample": "Một người quản lý dự án năm 2026 cài lịch nghỉ ngắn 15 phút giữa các phiên họp dài và ngủ đủ giờ vào tuần cao điểm để tránh ra quyết định nóng vội khi cạn sức."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "anthropic",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        },
+        "notebookRef": "https://notebook.google.com/notebook/2aa711e8-7f3e-46f1-a979-bed3d3b4bea0"
+      }
+    },
+    {
+      "id": "card-09-han-noan-dieu-hau",
+      "group": "co_kim_doi_song",
+      "sourceQuote": "Thiên đạo có Hàn Noãn, vạn vật phát dục, đường nhân đạo, cũng không thể bỏ qua",
+      "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p101:1331-1409",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "han-noan",
+        "tao-thap"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:doc_gg:trich-thien-tuy:p101:1331-1409",
+        "atomIds": [
+          109
+        ],
+        "glosses": [
+          {
+            "term": "寒暖 (Hàn noãn)",
+            "classicalSense": "Điều hòa nhiệt khí môi trường để sức sống phát triển hài hòa.",
+            "lexiconPageRef": "p101"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": []
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Bù độ ấm khi quá nguội và thêm độ dịu mát khi quá nóng để duy trì sinh lực."
+        },
+        "tamMechanism": "Lắng nghe trạng thái cơ thể và nhịp môi trường để bổ sung yếu tố cân nhiệt kịp thời.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "DUNG_SINH_THE",
+        "archaicArtifactsToReplace": []
+      },
+      "modernDraft": {
+        "contextDomain": "suc_khoe_nhip_song",
+        "modernExplanation": "Sức khỏe bền cần lưu ý giữ nhịp nóng–nguội hài hòa: giai đoạn trì trệ cần vận động khơi ấm, giai đoạn quá tải cần chủ động hạ nhiệt và nghỉ phục hồi sâu.",
+        "modernMetaphor": "Ngôi nhà thông gió tốt tự ấm áp vào mùa đông và thoáng mát khi nắng gắt.",
+        "modernExample": "Người làm việc trí óc cường độ cao kết hợp chạy bộ nhẹ buổi sáng để khởi động năng lượng và tập thở chậm buổi tối trước khi ngủ giúp ổn định nhịp sinh học."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "anthropic",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        },
+        "notebookRef": "https://notebook.google.com/notebook/2aa711e8-7f3e-46f1-a979-bed3d3b4bea0"
+      }
+    },
+    {
+      "id": "card-10-chien-cuc-tang-nen",
+      "group": "co_kim_doi_song",
+      "sourceQuote": "Thiên chiến còn có thể, Địa chiến gấp như hỏa",
+      "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p165:1713-1758",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "chien-cuc",
+        "hinh-hao"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:doc_gg:trich-thien-tuy:p165:1713-1758",
+        "atomIds": [
+          110
+        ],
+        "glosses": [
+          {
+            "term": "戰局 (Chiến cục)",
+            "classicalSense": "Va chạm ở tầng gốc rễ nghiêm trọng gấp bội va chạm ở tầng bề mặt.",
+            "lexiconPageRef": "p165"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "branch_clash_active == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "XUNG_KICH",
+          "description": "Xung đột chạm vào hạ tầng cốt lõi đòi hỏi hòa giải hoặc tái thiết ngay trước khi lan rộng."
+        },
+        "tamMechanism": "Ưu tiên hạ nhiệt xung đột tầng nền và giữ đối thoại minh bạch thay vì chỉ sửa lời nói bên ngoài.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "DUNG_KHAC_THE",
+        "archaicArtifactsToReplace": []
+      },
+      "modernDraft": {
+        "contextDomain": "cong_viec_quan_tri",
+        "modernExplanation": "Tranh luận khác quan điểm dễ tháo gỡ, nhưng khi hai bộ phận va chạm trực tiếp về quyền hạn hoặc hạ tầng cốt lõi thì cần chủ động dừng lại điều chỉnh ngay để tránh sứt mẻ lớn.",
+        "modernMetaphor": "Cành lá rung khi có gió không đáng ngại, nhưng vết nứt ở móng nhà phải được gia cố khẩn cấp.",
+        "modernExample": "Hai đồng sáng lập năm 2026 chủ động tạm dừng mở rộng chiến dịch mới trong 2 tuần để làm rõ lại ranh giới quyết định và quy trình ngân sách khi phát hiện xung đột lặp lại ở tầng vận hành."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "anthropic",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        },
+        "notebookRef": "https://notebook.google.com/notebook/2aa711e8-7f3e-46f1-a979-bed3d3b4bea0"
+      }
+    },
+    {
+      "id": "card-11-tue-van-bien-moi-truong",
+      "group": "co_kim_doi_song",
+      "sourceQuote": "Hưu tù trói ở vận, nhất là trói ở tuế, xung chiến là ai hàng, hòa thuận là ai hợp",
+      "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p196:2222-2303",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "tue-van",
+        "huu-tu",
+        "tien-thoai"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:doc_gg:trich-thien-tuy:p196:2222-2303",
+        "atomIds": [
+          111
+        ],
+        "glosses": [
+          {
+            "term": "歲運 (Tuế vận)",
+            "classicalSense": "Biến môi trường theo năm và giai đoạn kích hoạt hoặc làm dịu cấu trúc gốc.",
+            "lexiconPageRef": "p196"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": []
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Cấu trúc nội tại gặp chu kỳ thời gian tạo ra các cửa sổ phòng thủ hay mở rộng khác nhau."
+        },
+        "tamMechanism": "Đọc đúng pha chu kỳ để chủ động phân bổ rủi ro và chuẩn bị phương án thích ứng linh hoạt.",
+        "polarity": "HAI_MAT",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": []
+      },
+      "modernDraft": {
+        "contextDomain": "khoi_nghiep_tai_chinh",
+        "modernExplanation": "Cùng một mô hình kinh doanh đặt ở giai đoạn thị trường mở rộng sẽ cho kết quả khác hẳn khi bước vào chu kỳ thắt chặt vốn; quản trị dòng tiền theo chu kỳ giúp sống khỏe qua cả hai pha.",
+        "modernMetaphor": "Người lái tàu biển kiểm tra mùa gió và dòng chảy để chỉnh buồm trước khi rời bến dài ngày.",
+        "modernExample": "Một doanh nghiệp xuất nhập khẩu năm 2026 giữ quỹ dự phòng 9 tháng chi phí trong giai đoạn lãi suất còn biến động và chỉ tăng quy mô hàng tồn kho khi đơn hàng đã khóa chắc hợp đồng."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "anthropic",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        },
+        "notebookRef": "https://notebook.google.com/notebook/2aa711e8-7f3e-46f1-a979-bed3d3b4bea0"
+      }
+    },
+    {
+      "id": "card-12-huu-tinh-hon-nhan",
+      "group": "co_kim_doi_song",
+      "sourceQuote": "ngũ hành sinh hóa hữu tình",
+      "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p9:386-412",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "huu-tinh",
+        "thong-quan"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:doc_gg:trich-thien-tuy:p9:386-412",
+        "atomIds": [
+          112
+        ],
+        "glosses": [
+          {
+            "term": "有情 (Hữu tình)",
+            "classicalSense": "Mạch sinh trợ liên tục và đứng đúng vị trí hỗ trợ lẫn nhau.",
+            "lexiconPageRef": "p9"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": []
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Cấu trúc gắn kết nhịp nhàng giúp năng lượng chuyển tiếp mượt qua từng mắt xích."
+        },
+        "tamMechanism": "Thiết lập thói quen giao tiếp nối mạch và hỗ trợ đúng chỗ thay vì để xung đột kéo dài.",
+        "polarity": "THUAN",
+        "theDungRelation": "TY_HOA",
+        "archaicArtifactsToReplace": []
+      },
+      "modernDraft": {
+        "contextDomain": "hon_nhan_gia_dinh_hien_dai",
+        "modernExplanation": "Không khí gia đình ấm áp bền vững không đến từ những lời hứa lớn lao mà nhờ cách từng thành viên đặt mình vào vị trí lắng nghe và tiếp sức đúng lúc cho người kia.",
+        "modernMetaphor": "Các bánh răng ăn khớp khẽ khàng giúp chiếc đồng hồ chạy đều suốt nhiều năm mà không phát ra tiếng kẹt.",
+        "modernExample": "Mỗi tối chủ nhật, một gia đình năm 2026 dành 30 phút chia sẻ lịch làm việc tuần mới để chủ động đỡ đần việc nhà cho nhau trong những ngày một bên phải tăng ca."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "anthropic",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        },
+        "notebookRef": "https://notebook.google.com/notebook/2aa711e8-7f3e-46f1-a979-bed3d3b4bea0"
+      }
+    }
+  ]
+}

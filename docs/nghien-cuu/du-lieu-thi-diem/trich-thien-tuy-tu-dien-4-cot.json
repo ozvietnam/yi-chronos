@@ -1,0 +1,1182 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Từ điển 4 cột thí điểm «Hán cổ — Hán thường — Việt — Việt giải nghĩa» — Trích Thiên Tủy Bình Chú",
+  "generatedAt": "2026-12-27",
+  "licenseSpdx": "PUBLIC-DOMAIN",
+  "workSlug": "trich-thien-tuy",
+  "sources": [
+    "Trích Thiên Tủy Bình Chú (Lưu Bá Ôn – Nhậm Thiết Tiều, 202 trang PDF, lop_chu)",
+    "滴天髓闡微 (Wikisource, 386 lời bình chữ Hán gốc)"
+  ],
+  "notebooks": {
+    "t1_lexicon": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed",
+    "t2_root_principles": "https://notebook.google.com/notebook/b928e0bb-81f8-4b2a-a391-1e44fe2d867b",
+    "t3_modernization": "https://notebook.google.com/notebook/2aa711e8-7f3e-46f1-a979-bed3d3b4bea0"
+  },
+  "stats": {
+    "totalEntries": 32,
+    "exactPinnedCount": 32,
+    "categories": {
+      "bay_dong_hinh": 6,
+      "nen_tang": 11,
+      "la_yeu_manh": 12,
+      "doi_song_co_kim": 3
+    }
+  },
+  "entries": [
+    {
+      "id": "bat-loc",
+      "category": "bay_dong_hinh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "不祿",
+        "glyphSimplified": "不禄",
+        "sourceQuote": "直至子运会水局不禄，寿已八旬矣",
+        "sourceUrn": "urn:yi:wikisource:ditiansui-xien-vi:c1:0-15",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "van_trich_thien_tuy.json (滴天髓闡微, Wikisource)",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "逝世、去世（古代对人离世的委婉避讳语）。",
+        "modernFalseFriendZh": "现代字面易误读为“没有薪水/丢了俸禄/失业”(无禄位)，但命书古籍中固定指生命终结、辞世。"
+      },
+      "viet": {
+        "hanViet": "Bất lộc",
+        "thuanVietNgan": "Qua đời / Mất thọ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong bình chú Tứ Trụ cổ, bất lộc là uyển ngữ chỉ việc hết tuổi thọ, rời cõi đời khi khí nâng đỡ bản thể cạn hẳn hoặc gặp vận phá cấu trúc cuối đời.",
+        "falseFriendVi": "Dễ dịch nhầm thành 'không có lộc, mất việc, làm ăn thất bát' vì đọc tách từng chữ theo tiếng Việt đời thường.",
+        "modernMechanismBridgeVi": "Dịch sang ngôn ngữ hệ thống là điểm dừng của một chu kỳ năng lượng sinh học; tuyệt đối cấm suy diễn đoán tuổi thọ hoặc phán vận yểu mệnh."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "tam-nguyen",
+      "category": "nen_tang",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "三元",
+        "glyphSimplified": "三元",
+        "sourceQuote": "Dục thức tam nguyên vạn pháp tông, tiên quan đế tái dữ thần công",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p7:60-124",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 7
+      },
+      "hanThuong": {
+        "modernMandarin": "天干、地支与地支藏干（人元）构成的命局三层结构。",
+        "modernFalseFriendZh": "现代常指“三元牛奶/数学三元一次方程/三元催化器”，并非命理中的天、地、人三层能量坐标。"
+      },
+      "viet": {
+        "hanViet": "Tam nguyên",
+        "thuanVietNgan": "Ba tầng Thiên–Địa–Nhân"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ba tầng cấu trúc đọc một hệ Tứ Trụ: Thiên nguyên (biểu hiện lộ ở Thiên Can), Địa nguyên (nền tảng ở Địa Chi), và Nhân nguyên (tiềm năng ẩn trong can tàng).",
+        "falseFriendVi": "Không phải ba đồng tiền hay tên gọi ba kỷ nguyên lịch sử chung chung.",
+        "modernMechanismBridgeVi": "Giống mô hình 3 lớp của một dự án: mục tiêu công khai bên ngoài, hạ tầng nguồn lực nền tảng và động cơ/kỹ năng ẩn bên trong đội ngũ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "thong-can",
+      "category": "la_yeu_manh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "通根",
+        "glyphSimplified": "通根",
+        "sourceQuote": "tức thiên can thông\ngốc (thông căn)",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p8:2149-2184",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 8
+      },
+      "hanThuong": {
+        "modernMandarin": "天干五行在地支藏干中获得同类或生扶的真实根基（禄、旺、库、余气）。",
+        "modernFalseFriendZh": "现代易误解为植物“树根相通”或网络“打通底层数据根节点”，实际指表层信号能否连到底层支撑。"
+      },
+      "viet": {
+        "hanViet": "Thông căn",
+        "thuanVietNgan": "Có gốc rễ ở nền dưới"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thiên Can hiện ra trên bề mặt có nguồn khí cùng hành hoặc sinh phù nằm chắc trong Địa Chi. Có thông căn thì lực mới thật và bền trước biến động.",
+        "falseFriendVi": "Không đồng nghĩa với việc đếm nhiều chữ cùng hành ở trên bề mặt là mạnh; can nhiều nhưng vô căn vẫn rỗng lực.",
+        "modernMechanismBridgeVi": "Tương tự kế hoạch hoặc vị trí công việc có hạ tầng, vốn lưu động và kỹ năng thực chiến chống lưng ở tầng vận hành."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "hu-phu",
+      "category": "la_yeu_manh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "虛浮",
+        "glyphSimplified": "虚浮",
+        "sourceQuote": "gặp mùa hư táo, mộc tất hư phù, không thể bén\ncăn",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p186:2925-2974",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 186
+      },
+      "hanThuong": {
+        "modernMandarin": "天干透出而地支全无根气，能量浮于表面、难以承压落地。",
+        "modernFalseFriendZh": "现代汉语常指性格“浮躁、不踏实、爱吹牛”，而古籍中描述的是结构缺少支撑底座。"
+      },
+      "viet": {
+        "hanViet": "Hư phù",
+        "thuanVietNgan": "Lộ mặt nhưng thiếu gốc"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Yếu tố xuất hiện rõ ở tầng biểu lộ nhưng không có chỗ bám ở Địa Chi hay mạch sinh trợ, nên dễ bị dao động hoặc tan biến khi gặp áp lực.",
+        "falseFriendVi": "Cấm dịch thành lời chê đạo đức như 'sống ảo, bốc đồng, nông nổi' khi ngữ cảnh chỉ đang tả cấu trúc năng lượng thiếu rễ.",
+        "modernMechanismBridgeVi": "Giống năng lực hoặc mục tiêu mới khởi tạo, đã công bố ra ngoài nhưng chưa kịp xây dựng quy trình lặp lại và nền tảng đỡ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "nghich-ky-khi-the",
+      "category": "la_yeu_manh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "逆其氣勢",
+        "glyphSimplified": "逆其气势",
+        "sourceQuote": "一交壬戌，水不通根，逆其气势，刑耗并见",
+        "sourceUrn": "urn:yi:wikisource:ditiansui-xien-vi:c2:0-19",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "van_trich_thien_tuy.json (滴天髓闡微, Wikisource)",
+        "pageOrComment": 2
+      },
+      "hanThuong": {
+        "modernMandarin": "岁运强行对抗或压制原局已占压倒性优势的主导五行趋势。",
+        "modernFalseFriendZh": "现代体育或商战语境常褒义理解为“逆转局势/逆袭”，但古籍中指硬顶强势导致反噬。"
+      },
+      "viet": {
+        "hanViet": "Nghịch kỳ khí thế",
+        "thuanVietNgan": "Chống ngược đà khí lớn"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Khi toàn cục đã nghiêng hẳn về một dòng khí chủ đạo, việc cố dùng yếu tố đối nghịch yếu ớt để đè lại sẽ kích hoạt phản lực mạnh và gây tổn thất.",
+        "falseFriendVi": "Không phải lúc nào cũng hiểu theo nghĩa tích cực 'lội ngược dòng thành công'; trong cấu trúc lệch cực cần đọc rõ tương quan lực lượng.",
+        "modernMechanismBridgeVi": "Khi thị trường hoặc xu hướng tổ chức đã dồn động lượng lớn, đối đầu trực diện thiếu đòn bẩy chỉ làm kiệt nguồn lực thay vì chuyển hướng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "hinh-hao",
+      "category": "bay_dong_hinh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "刑耗",
+        "glyphSimplified": "刑耗",
+        "sourceQuote": "刑耗并见",
+        "sourceUrn": "urn:yi:wikisource:ditiansui-xien-vi:c2:15-19",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "van_trich_thien_tuy.json (滴天髓闡微, Wikisource)",
+        "pageOrComment": 2
+      },
+      "hanThuong": {
+        "modernMandarin": "同时出现刑伤官非、关系受损与财力资源显著消耗的失衡现象。",
+        "modernFalseFriendZh": "现代易拆字误解为“轻微磨损或罚款”，古籍里是法律冲突、身心损伤与资产流失并存的强信号。"
+      },
+      "viet": {
+        "hanViet": "Hình hao",
+        "thuanVietNgan": "Xung tổn và hao nguồn"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Cụm từ cổ chỉ tình huống va chạm gây sứt mẻ cấu trúc, vừa phát sinh rắc rối pháp lý/mâu thuẫn vừa làm thất thoát nguồn lực tích lũy.",
+        "falseFriendVi": "Không dịch nhẹ thành 'tốn kém vặt vãnh' hay chỉ nói riêng việc hình phạt hình sự hiện đại.",
+        "modernMechanismBridgeVi": "Tín hiệu cảnh báo giai đoạn ma sát cao dễ phát sinh chi phí tranh chấp và suy kiệt năng lượng nếu không đặt van an toàn và rà kỹ hợp đồng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "the-dung",
+      "category": "nen_tang",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu",
+        "dich_hoc"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "體用",
+        "glyphSimplified": "体用",
+        "sourceQuote": "Đạo có Thể Dụng, không thể luận một mặt vậy, cần ph ải phù ức được thích hợp",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p58:1896-1972",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 58
+      },
+      "hanThuong": {
+        "modernMandarin": "“体”为结构本体与核心主线，“用”为调衡枢纽、外在作用与执行工具。",
+        "modernFalseFriendZh": "现代汉语易联想到“体育与实用”或“身体与花费”，完全丢失了本体—功能关系的哲学含义。"
+      },
+      "viet": {
+        "hanViet": "Thể dụng",
+        "thuanVietNgan": "Gốc nền và cách vận hành"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Cặp khái niệm nền tảng: Thể là trục chủ thể cần giữ vững, Dụng là cơ chế tác động/ứng phó từ môi trường hoặc giải pháp giúp Thể cân bằng và phát huy.",
+        "falseFriendVi": "Tuyệt đối tránh hiểu Thể là thể chất sức khỏe còn Dụng là chi tiêu tiền bạc.",
+        "modernMechanismBridgeVi": "Đọc ngược chiều Thể–Dụng sẽ lật ngược toàn bộ kết luận (ví dụ nhầm Dụng sinh Thể thành Thể hao sức); phải giữ đúng hướng mũi tên nhân quả."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "tinh-than",
+      "category": "nen_tang",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "精神",
+        "glyphSimplified": "精神",
+        "sourceQuote": "Nhân hữu tinh thần, bất khả dĩ nhất thiên cầu dã, yếu tại tổn chi ích chi đắc kỳ\ntrung",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p60:2742-2828",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 60
+      },
+      "hanThuong": {
+        "modernMandarin": "命局中能量充盈的精气与主宰流通之神机，贵在损益得中。",
+        "modernFalseFriendZh": "现代常用作“精神状态/精力/心理情绪/精神科”，古籍此处指系统内部的蓄能与调度核心。"
+      },
+      "viet": {
+        "hanViet": "Tinh thần",
+        "thuanVietNgan": "Khí lực tích tụ và nhịp điều phối"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Trích Thiên Tủy, Tinh là phần năng lượng thực chất đang dồi dào, Thần là yếu tố làm sáng và điều phối dòng năng lượng đó sao cho không thừa không thiếu.",
+        "falseFriendVi": "Dễ dịch hẹp thành 'tâm trạng vui buồn' hoặc 'sức khỏe tinh thần' theo tâm lý học hiện đại.",
+        "modernMechanismBridgeVi": "Tương ứng với cặp nguồn lực lõi (dữ liệu, năng lượng, nhân lực) và cơ chế điều phối chiến lược để nguồn lực không bị tán mát."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "nguyet-lenh",
+      "category": "nen_tang",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "月令",
+        "glyphSimplified": "月令",
+        "sourceQuote": "Nguyệt lệnh là phủ của đề cương, ví như chỗ ở vậy",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p62:2444-2493",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 62
+      },
+      "hanThuong": {
+        "modernMandarin": "出生月份地支所代表的当令季节气候与主导环境权重。",
+        "modernFalseFriendZh": "现代易误看为“每月的行政命令/通知”，实为节气周期赋予整个结构的气候底色。"
+      },
+      "viet": {
+        "hanViet": "Nguyệt lệnh",
+        "thuanVietNgan": "Khí hậu mùa sinh (trọng số nền)"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Chi tháng quyết định thời lệnh mùa vụ, là khung bối cảnh chi phối hành nào đang thịnh hay đang suy trong toàn cục nhưng không phải luật duy nhất.",
+        "falseFriendVi": "Không phải 'mệnh lệnh theo tháng' hay thước đo cứng duy nhất bỏ qua thông căn ở ba trụ còn lại.",
+        "modernMechanismBridgeVi": "Giống chu kỳ vĩ mô hoặc môi trường ngành nghề ngay lúc một sản phẩm hay cá nhân bước vào quỹ đạo phát triển."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "suy-vuong",
+      "category": "la_yeu_manh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "衰旺",
+        "glyphSimplified": "衰旺",
+        "sourceQuote": "Biết chân cơ suy vư ợng,\nÁo diệu ở Tam Mệnh,\nLà nhớ quá bán vậy",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p65:1287-1350",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 65
+      },
+      "hanThuong": {
+        "modernMandarin": "五行力量在当令、通根与生克互动中的真实强弱态势，而非表面数量多寡。",
+        "modernFalseFriendZh": "现代易简单等同于“运气差还是运气好”或“生意冷清还是火爆”，丢失了结构强弱平衡的含义。"
+      },
+      "viet": {
+        "hanViet": "Suy vượng",
+        "thuanVietNgan": "Mức độ mạnh yếu thực chất"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Đo xem bản thể và từng hành thực sự đang khỏe hay yếu khi xét cả mùa lệnh, gốc rễ và mạch sinh khắc, chứ không chỉ cộng trừ số chữ.",
+        "falseFriendVi": "Đừng đánh đồng vượng là tốt, suy là xấu; cả quá vượng lẫn quá suy đều gây mất cân bằng nếu thiếu cách điều tiết đúng.",
+        "modernMechanismBridgeVi": "Tương đương kiểm tra sức chịu tải thật của hệ thống: dư công suất hay hụt công suất phải xử lý bằng hai chiến lược hoàn toàn khác nhau."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "trung-hoa",
+      "category": "nen_tang",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu",
+        "dich_hoc"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "中和",
+        "glyphSimplified": "中和",
+        "sourceQuote": "Đã hiểu lý trung hòa,\nDiê ̣u kỳ ở ngũ hành",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p72:152-194",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 72
+      },
+      "hanThuong": {
+        "modernMandarin": "系统内部各要素力量相称、流通无碍而不偏枯的动态平衡。",
+        "modernFalseFriendZh": "现代易误解为化学“酸碱中和(pH=7)”或处事“和稀泥/态度中立”。"
+      },
+      "viet": {
+        "hanViet": "Trung hòa",
+        "thuanVietNgan": "Cân bằng động không lệch cực"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trạng thái tối ưu khi các dòng khí nương đỡ và tiết chế vừa đủ, không quá nóng/lạnh hay nghiêng hẳn về một phía làm tắc nghẽn toàn cục.",
+        "falseFriendVi": "Không phải tính cách 'dĩ hòa vi quý, ai nói gì cũng gật' hay sự phẳng lặng không có đột phá.",
+        "modernMechanismBridgeVi": "Là khả năng giữ nhịp bền vững của tổ chức hoặc cá nhân: tăng tốc mà không quá tải, giảm tốc mà không đánh mất động lực."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "nguyen-luu",
+      "category": "nen_tang",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "源流",
+        "glyphSimplified": "源流",
+        "sourceQuote": "Xem nguyên lưu chảy từ phương\nnào, chảy đến chỗ nào, là hỉ thần thì thỏa đáng",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p73:1068-1145",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 73
+      },
+      "hanThuong": {
+        "modernMandarin": "五行相生链条的起点（源头）与最终汇聚停留之处（归宿）。",
+        "modernFalseFriendZh": "现代常指“河流起源与历史沿革”，在命书中专指能量流转从哪生起、流到哪停止。"
+      },
+      "viet": {
+        "hanViet": "Nguyên lưu",
+        "thuanVietNgan": "Nguồn khởi và dòng chảy cuối"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Lần theo mạch tương sinh để thấy lực bắt nguồn từ đâu, chảy qua các mắt xích nào và hội tụ vào vị trí nào; chỗ tắc nghẽn chính là điểm cần xử lý.",
+        "falseFriendVi": "Không chỉ là kể lại 'nguồn gốc gia phả' hay lịch sử hình thành một sự việc.",
+        "modernMechanismBridgeVi": "Giống truy vết dòng tiền hoặc luồng công việc đầu–cuối để phát hiện đúng khâu phát sinh giá trị và khâu đang kẹt."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "thong-quan",
+      "category": "la_yeu_manh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "通關",
+        "glyphSimplified": "通关",
+        "sourceQuote": "Chương 20 - Thông Quan\nCửa trong có Chức Nữ,\nCửa ngoaì có Ngưu Lang",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p76:264-331",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 76
+      },
+      "hanThuong": {
+        "modernMandarin": "引入中间五行作为桥梁，化双方直接冲克为连续相生。",
+        "modernFalseFriendZh": "现代最易误读为“海关通关/进出口报关”或电子游戏“闯关通关”。"
+      },
+      "viet": {
+        "hanViet": "Thông quan",
+        "thuanVietNgan": "Cầu nối hóa giải đối đầu"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Khi hai lực lượng lớn đang đối kháng trực diện (như Kim–Mộc hoặc Thủy–Hỏa), thêm đúng hành trung gian ở giữa (như Thủy hoặc Mộc) để chuyển xung đột thành mạch sinh nối tiếp.",
+        "falseFriendVi": "Tuyệt đối tránh hiểu thành 'thủ tục thông quan hải quan' hoặc 'qua màn trò chơi'.",
+        "modernMechanismBridgeVi": "Tương đương thiết lập cơ chế trung gian, tiêu chuẩn giao tiếp hoặc vai trò điều phối để hai phòng ban xung đột chuyển hóa thành dây chuyền phối hợp."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "benh-duoc",
+      "category": "la_yeu_manh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "病藥",
+        "glyphSimplified": "病药",
+        "sourceQuote": "至己酉会金局冲去卯木之病，财发十余万",
+        "sourceUrn": "urn:yi:wikisource:ditiansui-xien-vi:c10:2-20",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "van_trich_thien_tuy.json (滴天髓闡微, Wikisource)",
+        "pageOrComment": 10
+      },
+      "hanThuong": {
+        "modernMandarin": "原局中破坏平衡的失调因素为“病”，能精准去除或制约该失调的因素为“药”。",
+        "modernFalseFriendZh": "现代极易字面误解为“生病看医生吃药”的医学语境。"
+      },
+      "viet": {
+        "hanViet": "Bệnh dược",
+        "thuanVietNgan": "Điểm nghẽn và giải pháp tháo gỡ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hệ thống có một điểm lệch hoặc kỵ thần làm nghẽn mạch (Bệnh); yếu tố đúng lúc đến chế ngự hoặc loại bỏ điểm lệch ấy chính là Dược. Có bệnh mà được dược thì bật mạnh.",
+        "falseFriendVi": "Không phải chẩn đoán bệnh tật cơ thể hay kê đơn thuốc điều trị y tế.",
+        "modernMechanismBridgeVi": "Giống phân tích nút thắt cổ chai: thay vì bơm thêm tài nguyên vào chỗ đã dư, chỉ cần gỡ đúng một nguyên nhân gây tắc là toàn bộ hiệu suất tăng vọt."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "tien-thoai",
+      "category": "la_yeu_manh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "進退",
+        "glyphSimplified": "进退",
+        "sourceQuote": "Vì vậy luận khí tiến thoái là phương pháp luận chính mà học giả cần\nphải chú tâm vậy",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p13:464-548",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 13
+      },
+      "hanThuong": {
+        "modernMandarin": "五行能量随节气与岁运所处的上升扩张期（进）或回落衰减期（退）。",
+        "modernFalseFriendZh": "现代常指“职场晋升或辞职退休/进退两难”，而非季节动能的升降相位。"
+      },
+      "viet": {
+        "hanViet": "Tiến thoái",
+        "thuanVietNgan": "Đà khí đang lên hay đang rút"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Đọc hướng chuyển động của khí: yếu tố mình cần thì muốn đang ở pha Tiến (dần vượng), yếu tố gây nhiễu thì mong đang ở pha Thoái (dần yếu).",
+        "falseFriendVi": "Không giản lược thành câu hỏi 'tiến lên hay bỏ chạy' theo cảm tính mà phải xét pha chu kỳ.",
+        "modernMechanismBridgeVi": "Giống đọc xu hướng động lượng: cùng một chỉ số bằng nhau hôm nay, nhưng chỉ số đang đi lên và chỉ số đang đi xuống đòi hỏi quyết định ngược nhau."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "huu-tu",
+      "category": "bay_dong_hinh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "休囚",
+        "glyphSimplified": "休囚",
+        "sourceQuote": "một canh kim vừa hưu tù vô khí",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p11:1540-1570",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 11
+      },
+      "hanThuong": {
+        "modernMandarin": "五行处于季节失势阶段：功成退气为“休”，衰弱受制为“囚”。",
+        "modernFalseFriendZh": "现代拆字极易误读为“退休/休息(休)”与“坐牢/囚犯(囚)”。"
+      },
+      "viet": {
+        "hanViet": "Hưu tù",
+        "thuanVietNgan": "Pha rút lui và pha bị kìm hãm"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hai nấc yếu trong ngũ hành theo mùa: Hưu là vừa qua đỉnh nên lui về nghỉ; Tù là đang cạn lực lại bị thời lệnh lấn át nên khó tự phát huy.",
+        "falseFriendVi": "Tuyệt đối không hiểu thành nghỉ hưu theo tuổi hay bị giam giữ tù tội.",
+        "modernMechanismBridgeVi": "Tương ứng sản phẩm hoặc kỹ năng bước vào mùa trầm lắng: nên duy trì bảo toàn và chuyển đổi thay vì dốc vốn tấn công trực diện."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "vuong-cuc-nghi-tiet",
+      "category": "la_yeu_manh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "旺極宜洩",
+        "glyphSimplified": "旺极宜泄",
+        "sourceQuote": "Đại phàm vượng cực, nên tiết khí\nkhông nên bị khắc, nên thuận theo thế thịnh, chẳng nên nghịch thế",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p11:1663-1761",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 11
+      },
+      "hanThuong": {
+        "modernMandarin": "某一行力量强至极点时，只能顺势疏导输出（泄），不可强行克制阻截。",
+        "modernFalseFriendZh": "现代“泄”易误联想为“泄密/泄气(沮丧)/甩卖清仓”，实指建设性的能量释放与转化。"
+      },
+      "viet": {
+        "hanViet": "Vượng cực nghi tiết",
+        "thuanVietNgan": "Quá mạnh nên mở kênh xả, cấm chặn cứng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Khi một hành đạt mức áp đảo cực đại, dùng lực khắc để chặn sẽ gây dội ngược dữ dội; phải mở đường đầu ra để dòng khí ấy chuyển hóa thành giá trị hữu ích.",
+        "falseFriendVi": "Từ 'tiết' ở đây là dẫn xuất sáng tạo, không phải 'tiết lộ bí mật' hay 'xả hàng lỗ'.",
+        "modernMechanismBridgeVi": "Một đội ngũ hoặc người sáng tạo dư năng lượng không thể quản bằng mệnh lệnh cấm đoán; cần giao kênh đầu ra sản phẩm rõ ràng để chuyển động năng thành kết quả."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "tong-tuong",
+      "category": "la_yeu_manh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "從象",
+        "glyphSimplified": "从象",
+        "sourceQuote": "Nhật chủ cô lập vô khí, không có địa nhân nguyên, ý là tuyệt không có\nmột chút sinh phù, Tài Quan cường thậm, chính là chân tòng vậy",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p149:523-655",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 149
+      },
+      "hanThuong": {
+        "modernMandarin": "日主极度无根且局势一边倒时，放弃独立对抗而彻底顺应强势五行的结构。",
+        "modernFalseFriendZh": "现代易把“从”贬义理解为“盲从/顺从讨好/懦弱投降”，丢掉了借势合流的核心智慧。"
+      },
+      "viet": {
+        "hanViet": "Tòng tượng",
+        "thuanVietNgan": "Vô căn hoàn toàn thì nương theo thế lớn"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Lời giải cho nhóm lá yếu cực độ (Y2): khi bản thể không còn chút gốc nào để tự đứng, cố bơm lực cứu lại làm xung đột vỡ cục; thuận dòng theo thế mạnh mới tạo sự thông suốt.",
+        "falseFriendVi": "Không phải khuyên con người sống nhu nhược hay luồn cúi; đây là quy luật chọn chiến lược khi tương quan lực lượng quá chênh lệch.",
+        "modernMechanismBridgeVi": "Trong kinh doanh hoặc sự nghiệp, khi nguồn lực nội tại nhỏ hơn nhiều so với làn sóng nền tảng lớn, ghép mình đi cùng hệ sinh thái mạnh hiệu quả hơn cố tự làm lại từ đầu."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "hoa-tuong",
+      "category": "la_yeu_manh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "化象",
+        "glyphSimplified": "化象",
+        "sourceQuote": "Hóa đắc chân thì chỉ luận hóa,\nHóa thần còn có vài cách nói",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p152:420-479",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 152
+      },
+      "hanThuong": {
+        "modernMandarin": "天干相合且得月令引化条件充足时，原属性彻底转化为新的主导五行。",
+        "modernFalseFriendZh": "现代易联想到“化学变化/化装/气化蒸发”，忽略了必须具备月令引化的严苛条件。"
+      },
+      "viet": {
+        "hanViet": "Hóa tượng",
+        "thuanVietNgan": "Hợp đủ điều kiện thì chuyển sang chất mới"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hai can hợp nhau và được khí mùa dẫn dắt mới thật sự đổi trục vận hành sang Hóa thần; thiếu điều kiện thì chỉ hợp bề mặt chứ không hóa thật.",
+        "falseFriendVi": "Không phải cứ thấy hai chữ hợp là máy móc kết luận biến thành hành khác.",
+        "modernMechanismBridgeVi": "Giống sáp nhập hai bộ phận hoặc chuyển hướng mô hình: chỉ khi có môi trường và nguồn lực dẫn dắt thật sự thì tổ chức mới chuyển hẳn sang bản sắc mới."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "gia-tong",
+      "category": "la_yeu_manh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "假從",
+        "glyphSimplified": "假从",
+        "sourceQuote": "Tượng chân tòng là có mấy người,\nThân giả tòng cũng có thể phát",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p154:801-864",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 154
+      },
+      "hanThuong": {
+        "modernMandarin": "主体虽有微弱余气却不足抗衡强局，若岁运顺其大势或去其微扰亦可成局。",
+        "modernFalseFriendZh": "现代“假”带有贬义“虚伪/造假/假装服从”，古籍中“假”仅表示非绝对纯粹的混合态。"
+      },
+      "viet": {
+        "hanViet": "Giả tòng",
+        "thuanVietNgan": "Thuận thế dạng lai (còn chút rễ yếu)"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Giữa lá nhược hữu căn (Y1) và chân tòng (Y2) có vùng chuyển tiếp rất phổ biến là Giả tòng: còn chút khí yếu xen vào nên nhạy cảm hơn với nhịp vận dọn tạp hay trợ dòng.",
+        "falseFriendVi": "Chữ 'Giả' không có nghĩa là giả dối, dỏm hay kém giá trị — sách nói rõ giả tòng gặp đúng vận vẫn phát huy rất mạnh.",
+        "modernMechanismBridgeVi": "Phần lớn chuyển đổi nghề nghiệp thực tế là trạng thái lai: còn chút ràng buộc cũ nhưng vẫn có thể bật lên khi gỡ bỏ phần vướng và đồng bộ theo hướng mới."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "thanh-troc",
+      "category": "nen_tang",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "清濁",
+        "glyphSimplified": "清浊",
+        "sourceQuote": "Nói Thanh ( trong) là không phải thành cục nhất khí",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p92:1368-1419",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 92
+      },
+      "hanThuong": {
+        "modernMandarin": "“清”指主线纯粹、喜用相护不冲突；“浊”指忌神混杂、彼此牵制拆台。",
+        "modernFalseFriendZh": "现代常指“水质清澈与浑浊”或空气质量，而非系统目标是否清晰统一。"
+      },
+      "viet": {
+        "hanViet": "Thanh trọc",
+        "thuanVietNgan": "Mạch rõ ràng hay bị nhiễu tạp"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thanh là các yếu tố chính rõ nét, không giẫm chân nhau; Trọc là nhiều dòng ngược chiều trộn lẫn khiến nguồn lực tự triệt tiêu.",
+        "falseFriendVi": "Cấm hiểu thành phẩm chất đạo đức 'thanh cao vs bẩn thỉu' của con người.",
+        "modernMechanismBridgeVi": "Giống kiến trúc sản phẩm hoặc mục tiêu nhóm: một mục tiêu rõ ràng xuyên suốt (thanh) luôn thắng kế hoạch ôm đồm nhiều hướng tự xung đột (trọc)."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "chan-gia-than",
+      "category": "bay_dong_hinh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "真假神",
+        "glyphSimplified": "真假神",
+        "sourceQuote": "Giả thần chớ vội loạn Chân thần,\nChân thần đắc dụng cuộc đơì quý",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p95:1600-1664",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 95
+      },
+      "hanThuong": {
+        "modernMandarin": "当令秉权的主气为“真神”；不当令但得地得局而起实际作用的辅气为“假神”。",
+        "modernFalseFriendZh": "现代语境易误读为“真神仙与假神仙/迷信骗子”。"
+      },
+      "viet": {
+        "hanViet": "Chân giả thần",
+        "thuanVietNgan": "Chủ lực theo mùa và lực mượn thế"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Chân thần nắm trực tiếp khí lệnh của tháng; Giả thần không nắm lệnh nhưng vẫn mượn hợp cục hoặc vận trình để đảm nhiệm vai trò cân bằng hiệu quả.",
+        "falseFriendVi": "Hoàn toàn không mang nghĩa tôn giáo hay thần thánh thật–giả mê tín.",
+        "modernMechanismBridgeVi": "Giống năng lực chính quy theo ngành (chân) và kỹ năng phụ mượn đúng thời điểm (giả): khi kênh chính tắc lại, kênh phụ linh hoạt có thể trở thành đòn bẩy chính."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "thuan-nghich",
+      "category": "nen_tang",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "順逆",
+        "glyphSimplified": "顺逆",
+        "sourceQuote": "là không thể nghịch, cũng là khí thế mà thôi",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p100:896-940",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 100
+      },
+      "hanThuong": {
+        "modernMandarin": "依据五行强弱势态决定采取“顺势引导”还是“逆势制约”的策略分叉。",
+        "modernFalseFriendZh": "现代日常多指“一切顺利(顺境)与倒霉受挫(逆境)”，而命理指策略方向。"
+      },
+      "viet": {
+        "hanViet": "Thuận nghịch",
+        "thuanVietNgan": "Nương dòng hay đối ứng điều tiết"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Cơ chế quyết định cách xử lý: thuận là đi theo và khơi dòng lực đang chiếm ưu thế; nghịch là hãm phanh hoặc cân đối lại lực đang vượt biên.",
+        "falseFriendVi": "Đừng dịch máy móc thuận = gặp may, nghịch = gặp xui.",
+        "modernMechanismBridgeVi": "Là hai chế độ quản trị cơ bản: lúc xu hướng đúng thì tăng tốc nương đà (thuận), lúc lệch rủi ro thì đặt cơ chế kiểm soát phanh lại (nghịch)."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "han-noan",
+      "category": "nen_tang",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "寒暖",
+        "glyphSimplified": "寒暖",
+        "sourceQuote": "Thiên đạo có Hàn Noãn, vạn vật phát dục, đường nhân đạo, cũng không thể bỏ qua",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p101:1331-1409",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 101
+      },
+      "hanThuong": {
+        "modernMandarin": "命局整体偏向阴寒（金水过盛）或燥暖（木火过盛）的气候调候维度。",
+        "modernFalseFriendZh": "现代易只想到“天气冷暖穿衣多少”，忽略了这是独立于强弱之外的调候轴。"
+      },
+      "viet": {
+        "hanViet": "Hàn noãn",
+        "thuanVietNgan": "Trục điều hòa lạnh–ấm (điều hầu)"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Bên cạnh mạnh–yếu còn trục khí hậu: cục lạnh buốt cần hơi ấm kích hoạt sự sống, cục quá nóng bức cần độ mát để dịu lại và sinh dưỡng bền.",
+        "falseFriendVi": "Không phải cảm giác nóng lạnh thời tiết sinh hoạt hằng ngày.",
+        "modernMechanismBridgeVi": "Tương tự nhiệt độ văn hóa và nhịp độ làm việc: môi trường quá lạnh thiếu sáng kiến cần động lực khơi mở, quá nóng vội thiếu phanh cần quy trình làm nguội."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "tao-thap",
+      "category": "nen_tang",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "燥濕",
+        "glyphSimplified": "燥湿",
+        "sourceQuote": "Địa đạo có táo thấp, sinh thành vật tiêu, nhân đạo gặp, cũng không thể thiên",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p103:37-113",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 103
+      },
+      "hanThuong": {
+        "modernMandarin": "土质与全局偏干燥（火土燥烈）或偏潮润（水土湿润）的蓄养条件。",
+        "modernFalseFriendZh": "现代常指“空气湿度干燥或潮湿发霉”，而非命理中能否滋养金木的介质状态。"
+      },
+      "viet": {
+        "hanViet": "Táo thấp",
+        "thuanVietNgan": "Độ khô–ẩm của môi trường nuôi dưỡng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Bổ sung cho trục Hàn–Noãn: cùng là Thổ nhưng táo thổ giòn nóng dễ nứt, thấp thổ ẩm mát mới giữ được nước để dưỡng Mộc và sinh Kim.",
+        "falseFriendVi": "Không chỉ dừng ở mô tả khí hậu ẩm ướt hay khô hanh vật lý.",
+        "modernMechanismBridgeVi": "Phản ánh chất lượng nền tảng môi trường làm việc: quá khô cứng thiếu linh hoạt khó nuôi ý tưởng mới, đủ độ ẩm dung dưỡng giúp nhân sự và sáng kiến bén rễ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "an-hien",
+      "category": "nen_tang",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "隱現",
+        "glyphSimplified": "隐现",
+        "sourceQuote": "Cát thần quá lộ, khởi gió tranh đoạt; hung vật thâm tàng, thành họa nuôi Hổ",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p104:1025-1100",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 104
+      },
+      "hanThuong": {
+        "modernMandarin": "吉凶要素是藏于地支暗中蓄力（隐），还是透出天干明面发挥（现）。",
+        "modernFalseFriendZh": "现代常用于“若隐若现的影子或界面显示隐藏”，丢失了潜在资源与显性表征的关系。"
+      },
+      "viet": {
+        "hanViet": "Ẩn hiện",
+        "thuanVietNgan": "Tiềm ẩn bên trong hay lộ ra ngoài"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Có yếu tố tốt ẩn kín trong chi chờ đúng vận mới bộc lộ thành kết quả, cũng có yếu tố kỵ ẩn sâu chưa gây hại cho tới khi bị khơi ra.",
+        "falseFriendVi": "Không chỉ là nghĩa 'lúc thấy lúc không' của vật thể thị giác.",
+        "modernMechanismBridgeVi": "Giống năng lực lõi tích lũy nội bộ (ẩn) và thương hiệu/thành quả công khai (hiện): phải nuôi sâu bên trong trước khi mở rộng truyền thông ra ngoài."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "nhi-cuu-mau",
+      "category": "la_yeu_manh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "兒能救母",
+        "glyphSimplified": "儿能救母",
+        "sourceQuote": "Lộ thiên cơ Nhi có cứu Mẫu",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p160:1075-1101",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 160
+      },
+      "hanThuong": {
+        "modernMandarin": "当“我”（母）受强敌压制时，借“我所生”（食伤/儿）反制强敌以保护本体。",
+        "modernFalseFriendZh": "现代字面易误读为“儿子救妈妈”的伦理故事，实为五行闭环中的间接解围机制。"
+      },
+      "viet": {
+        "hanViet": "Nhi năng cứu mẫu",
+        "thuanVietNgan": "Dùng đầu ra của mình để hóa giải áp lực"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Nhánh giải cứu đặc sắc cho lá yếu (Y3): khi Nhật chủ bị Quan/Sát quá mạnh chèn ép, có thể dùng Thực/Thương (thứ mình sinh ra) để chế ngự ngược áp lực thay vì chỉ chờ người khác cứu.",
+        "falseFriendVi": "Không phải câu chuyện gia đình 'con cái cứu mẹ'.",
+        "modernMechanismBridgeVi": "Khi chịu sức ép từ mục tiêu hoặc đối thủ lớn, thay vì ngồi chờ cấp trên trợ lực, có thể tạo ra sản phẩm/sáng kiến cụ thể để giành lại thế chủ động."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "huu-tinh",
+      "category": "bay_dong_hinh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "有情",
+        "glyphSimplified": "有情",
+        "sourceQuote": "ngũ hành sinh hóa hữu tình",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p9:386-412",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 9
+      },
+      "hanThuong": {
+        "modernMandarin": "干支位置配合得当，形成连续相生、彼此护持且不互耗的协同结构。",
+        "modernFalseFriendZh": "现代第一反应几乎都是“恋爱有情义/男女浪漫感情”，但在命理中指结构协同顺畅。"
+      },
+      "viet": {
+        "hanViet": "Hữu tình",
+        "thuanVietNgan": "Phối hợp ăn ý, sinh trợ đúng chỗ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Các yếu tố đứng đúng vị trí hỗ trợ lẫn nhau, giữ mạch lưu thông thông suốt và bảo vệ điểm then chốt không bị xung phá.",
+        "falseFriendVi": "Không mặc định dịch thành 'tình yêu lãng mạn' hay 'sống tình cảm'.",
+        "modernMechanismBridgeVi": "Tương đương tính liên kết chặt của một hệ thống hoặc đội nhóm khi các vai trò bổ sung đúng khe hở cho nhau mà không giẫm chân."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "vo-tinh",
+      "category": "bay_dong_hinh",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "無情",
+        "glyphSimplified": "无情",
+        "sourceQuote": "ngũ âm tòng thế vô tình nghĩa",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p15:2355-2384",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 15
+      },
+      "hanThuong": {
+        "modernMandarin": "干支冲战失序、站位错位，或在顺势结构中不再顾恋弱小旧根。",
+        "modernFalseFriendZh": "现代汉语极易贬义理解为“冷血无情、心肠狠毒、忘恩负义”。"
+      },
+      "viet": {
+        "hanViet": "Vô tình",
+        "thuanVietNgan": "Đứt mạch phối hợp / không nương gốc cũ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Khi nói 'vô tình nghĩa' về ngũ âm thuận thế, cổ nhân mô tả đặc tính nhanh chóng rời gốc yếu để nhập hẳn dòng mạnh; ở chỗ khác là sự xung khắc làm đứt chuỗi sinh trợ.",
+        "falseFriendVi": "Cấm dán nhãn đạo đức người đời là 'máu lạnh, nhẫn tâm, bội bạc' khi sách đang mô tả đặc tính cơ lý của ngũ hành.",
+        "modernMechanismBridgeVi": "Là năng lực cắt bỏ nhanh những ràng buộc không còn hiệu quả để thích nghi kịp với bối cảnh mới — cần giữ sự cân bằng nhân văn khi ứng dụng đời sống."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "khoa-giap",
+      "category": "doi_song_co_kim",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "科甲",
+        "glyphSimplified": "科甲",
+        "sourceQuote": "Hạn hành đinh hỏa vận khoa giáp liên đăng, dụng thần hỏa chế sát quá\ntỏ rõ",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p13:1226-1300",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 13
+      },
+      "hanThuong": {
+        "modernMandarin": "古代科举考中进士甲第，现今对应高强度专业选拔与核心能力认证。",
+        "modernFalseFriendZh": "现代易只看到封建“考状元做官”外壳，忽略背后“凭专业门槛获得社会公认”的机制。"
+      },
+      "viet": {
+        "hanViet": "Khoa giáp",
+        "thuanVietNgan": "Vượt sát hạch năng lực đỉnh cao"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong xã hội xưa khoa giáp là thang tiến thân qua thi cử; xét cơ chế gốc là năng lực tích lũy sâu gặp đúng kỳ sát hạch chuẩn hóa nên được công nhận.",
+        "falseFriendVi": "Cấm giữ nguyên vỏ 'thi hương, thi hội, đỗ trạng nguyên' trong bản luận giải hiện đại năm 2026.",
+        "modernMechanismBridgeVi": "Chuyển hóa thành chứng chỉ chuyên môn quốc tế, học bổng nghiên cứu, gọi vốn qua thẩm định kỹ thuật hoặc vượt vòng đánh giá cấp cao."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "chien-cuc",
+      "category": "doi_song_co_kim",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "戰局",
+        "glyphSimplified": "战局",
+        "sourceQuote": "Thiên chiến còn có thể, Địa chiến gấp như hỏa",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p165:1713-1758",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 165
+      },
+      "hanThuong": {
+        "modernMandarin": "干支之间发生直接对冲交战的紧张结构；地支交战尤烈，因动摇根基。",
+        "modernFalseFriendZh": "现代常联想到“战争/电竞团战战局”，忽略了天干表层摩擦与地支根基冲突的轻重区别。"
+      },
+      "viet": {
+        "hanViet": "Chiến cục",
+        "thuanVietNgan": "Cấu trúc va chạm mạnh (nhất là ở tầng nền)"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Va chạm ở Thiên Can dễ điều chỉnh hơn va chạm trực diện ở Địa Chi, vì Địa Chi nắm gốc rễ vận hành của cả hệ thống.",
+        "falseFriendVi": "Không suy diễn thành chiến tranh hay bạo lực đời thực.",
+        "modernMechanismBridgeVi": "Tranh luận chiến lược ở tầng ý tưởng (Thiên chiến) xử lý dễ; xung đột lợi ích hoặc quy trình ở tầng hạ tầng vận hành (Địa chiến) cần giải quyết khẩn trương."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    },
+    {
+      "id": "tue-van",
+      "category": "doi_song_co_kim",
+      "schoolTags": [
+        "tu_binh",
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "歲運",
+        "glyphSimplified": "岁运",
+        "sourceQuote": "Hưu tù trói ở vận, nhất là trói ở tuế, xung chiến là ai hàng, hòa thuận là ai hợp",
+        "sourceUrn": "urn:yi:doc_gg:trich-thien-tuy:p196:2222-2303",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "trich-thien-tuy-binh-chu (trang.jsonl)",
+        "pageOrComment": 196
+      },
+      "hanThuong": {
+        "modernMandarin": "随时间推进而变化的十年大运与年度流年，构成原局的外部动态环境变量。",
+        "modernFalseFriendZh": "现代易简单误解为“命运好坏开关/吉凶宿命闹钟”。"
+      },
+      "viet": {
+        "hanViet": "Tuế vận",
+        "thuanVietNgan": "Biến môi trường theo chu kỳ năm & giai đoạn"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Nguyên cục là cấu trúc gốc; Đại vận (10 năm) và Lưu niên (1 năm) là môi trường thời gian bên ngoài lần lượt đi qua để kích hoạt hoặc thử thách từng mắt xích của cấu trúc.",
+        "falseFriendVi": "Tuyệt đối cấm xem Tuế vận là bản án may–rủi cố định không có chỗ cho lựa chọn của con người.",
+        "modernMechanismBridgeVi": "Như sóng chu kỳ kinh tế và công nghệ: hiểu trước đặc tính mùa vụ giúp chuẩn bị phương án phòng thủ hoặc chọn đúng thời điểm tăng tốc."
+      },
+      "editorialProvenance": {
+        "draftedBy": "google-notebooklm-gemini",
+        "verifiedBy": "deterministic-pinning-gate + anthropic-claude-auditor",
+        "notebookRef": "https://notebook.google.com/notebook/579a890c-6f05-4fa0-8f58-ec59ba0644ed"
+      }
+    }
+  ]
+}
