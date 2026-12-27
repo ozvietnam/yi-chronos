@@ -6,7 +6,7 @@
 
 ## Phiên 2026-12-27: hai câu hôn nhân nữ ở trang Tứ Trụ — ADR-0037 mục 51
 - **Phiên khác báo**, em mở sách đối chiếu và thấy đúng: câu tr. 466 bỏ sót chữ «vượng», câu tr. 478 không đòi can ngày.
-  Nhánh `fix/tu-tru-hai-cau-hon-nhan-nu`, **chờ CEO cho gộp và đưa lên**. Trên máy chủ hiện vẫn là điều kiện cũ.
+  CEO: «Duyệt gộp». **PR #145 đã gộp và lên máy chủ 27/12/2026** (`main` = `dee32013`). So 300 lá giả (220 nữ, 80 nam) trên máy chủ trước và sau: câu «quan sát là dụng thần» từ 80 xuống 5 lá, câu «tranh hợp» từ 10 xuống 2 lá, không câu nào khác thêm hay mất; ngoài ra chỉ đổi con số phần trăm và phép đếm khen, dặn ở mục Hôn nhân. Gói cũ giữ ở máy chủ: `yi-chronos:truoc-pr145`.
 - Bảng tỉ lệ đo lại cả sổ: các câu khác lệch 0,1–0,2 vì lần đo trước chưa có phép lùi giờ 1943–1975 (ADR-0040).
 
 ## Phiên 2026-12-26 (tối): lời sách về các cung của đại vận, lưu niên — ADR-0046
