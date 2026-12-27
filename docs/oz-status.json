@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "repo": "yi-chronos",
+  "cluster": "media-factory",
+  "mode": "A",
+  "healthLight": "VANG",
+  "goal": "Nhà xuất bản Đông phương học AI: phục dựng sách cổ có nguồn, chuyển hóa đẳng cấu 4 tầng sang ngôn ngữ & ví dụ hiện đại (đọc đồng dạng, không đoán vận).",
+  "currentMilestone": "Hoàn tất PR #145 (Tứ Trụ), #142–#144 (tìm giờ sinh, hội đồng chữ Hán); vừa nhận thẩm định kiến trúc 4 tầng & Bookflow v3.1 (27/12)",
+  "metrics": [
+    { "label": "Ý đã ghim nguồn", "value": "61.448/72.364", "target": "100% nguyên văn/gắn nhãn" },
+    { "label": "Chú giải ví dụ", "value": "365/72.364 (0,5%)", "target": "100% câu tới khách" },
+    { "label": "Tìm chữ Hán FTS5", "value": "0/150 chunks_v2", "target": "150/150 (GĐ 2)" }
+  ],
+  "todos": [
+    { "title": "Khóa cột license_spdx trong works (chặn CC-BY-NC khỏi bài thu xu)", "priority": "P0", "light": "DO", "status": "CHUA_BAT_DAU", "owner": "yi-chronos", "due": "2027-01-03" },
+    { "title": "Bật chỉ mục CJK Unigram+Bigram cho FTS5 (đóng GĐ 2 ADR-0004)", "priority": "P0", "light": "VANG", "status": "CHUA_BAT_DAU", "owner": "yi-chronos", "due": "2027-01-06" },
+    { "title": "Dựng bảng MechanismIR + ví dụ hiện đại 2026 & thí điểm 14 trang Tinh Hoa", "priority": "P1", "light": "VANG", "status": "CHUA_BAT_DAU", "owner": "yi-chronos", "due": "2027-01-17" },
+    { "title": "Gắn vue-router + CoKimLensCard.vue & thay PyMuPDF bằng pypdfium2/Docling", "priority": "P1", "light": "VANG", "status": "CHUA_BAT_DAU", "owner": "yi-chronos", "due": "2027-01-31" }
+  ],
+  "redDecisions": [
+    { "title": "Gỡ PyMuPDF (AGPL-3.0) & chặn nguồn CC-BY-NC (tu_vi_tianji) khỏi bài thu xu", "reason": "Rủi ro bản quyền trên sản phẩm thương mại", "proposal": "Thay bằng pypdfium2/Docling (MIT) và thêm cột license_spdx", "due": "2027-01-03" }
+  ],
+  "updatedAt": "2026-12-27"
+}
