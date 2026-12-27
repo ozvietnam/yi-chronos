@@ -11,6 +11,7 @@
  *  GET /api/library/restored-books/search?q=...
  */
 import { ref, computed, onMounted, watch, nextTick } from "vue";
+import { chiaChuongSach } from "../../lib/chiaChuongSach.js";
 
 const books = ref([]);
 const categories = ref({});
@@ -26,20 +27,17 @@ const search = ref("");
 const searchHits = ref([]);
 const searchLoading = ref(false);
 
-// Pagination view (split content thành chunks 20K chars để render nhanh)
-const CHUNK_SIZE = 20000;
+// Chia theo Chương/Tiết thật thay cho cắt mù 20.000 ký tự (giữ nguyên câu & bảng biểu)
 const chunkIdx = ref(0);
 const showBookList = ref(true);
 const mainRef = ref(null);
-const totalChunks = computed(() => {
-  if (!bookContent.value?.content_md) return 1;
-  return Math.ceil(bookContent.value.content_md.length / CHUNK_SIZE);
+const sections = computed(() => {
+  if (!bookContent.value?.content_md) return [{ title: "Nội dung", content: "" }];
+  return chiaChuongSach(bookContent.value.content_md);
 });
-const currentChunk = computed(() => {
-  if (!bookContent.value?.content_md) return "";
-  const start = chunkIdx.value * CHUNK_SIZE;
-  return bookContent.value.content_md.slice(start, start + CHUNK_SIZE);
-});
+const totalChunks = computed(() => sections.value.length || 1);
+const currentSection = computed(() => sections.value[chunkIdx.value] || sections.value[0] || { title: "", content: "" });
+const currentChunk = computed(() => currentSection.value.content || "");
 
 async function loadList() {
   loadingList.value = true;
@@ -224,14 +222,18 @@ watch(search, () => {
             <h3>{{ bookContent.title }}</h3>
             <div class="reader-controls" v-if="totalChunks > 1">
               <button @click="prevChunk" :disabled="chunkIdx === 0">← Trước</button>
-              <span>Phần {{ chunkIdx + 1 }} / {{ totalChunks }}</span>
+              <select v-model.number="chunkIdx" class="reader-toc-select" aria-label="Chọn chương mục">
+                <option v-for="(sec, i) in sections" :key="i" :value="i">
+                  {{ i + 1 }}/{{ totalChunks }} · {{ sec.title }}
+                </option>
+              </select>
               <button @click="nextChunk" :disabled="chunkIdx === totalChunks - 1">Sau →</button>
             </div>
           </div>
           <div class="reader-body reading-surface reading-prose" v-html="renderMd(currentChunk)"></div>
           <div class="reader-controls reader-controls-bottom" v-if="totalChunks > 1">
             <button @click="prevChunk" :disabled="chunkIdx === 0">← Trước</button>
-            <span>Phần {{ chunkIdx + 1 }} / {{ totalChunks }}</span>
+            <span>Mục {{ chunkIdx + 1 }} / {{ totalChunks }}</span>
             <button @click="nextChunk" :disabled="chunkIdx === totalChunks - 1">Sau →</button>
           </div>
         </div>
@@ -349,6 +351,17 @@ watch(search, () => {
   min-height: 44px;
 }
 .reader-controls button:disabled { opacity: 0.4; cursor: not-allowed; }
+.reader-toc-select {
+  max-width: min(320px, 60vw);
+  min-height: 44px;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--read-border, rgba(252,211,77,0.3));
+  background: var(--read-bg-soft, rgba(0,0,0,0.25));
+  color: var(--read-text, #e2e8f0);
+  font: inherit;
+  font-size: calc(0.84rem * var(--reading-scale));
+}
 .reader-body {
   font-family: "Be Vietnam Pro", Charter, "Iowan Old Style", Palatino, Georgia, serif;
 }

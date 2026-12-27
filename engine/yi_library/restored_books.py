@@ -74,6 +74,22 @@ BOOK_TITLES = {
     "nhap-mon-chu-dich-du-doan-hoc": "Nhập Môn Chu Dịch Dự Đoán Học",
     "so-tien-dinh-lap-thanh": "Sổ Tiên Định Lập Thành",
     "trung-chau-tu-vi-dau-so-2": "Trung Châu Tử Vi Đẩu Số 2",
+    # 15 mục bổ sung từ kiểm kê thư viện 27/12/2026 (PR #149)
+    "12-con-giap-theo-lich-van-nien": "12 Con Giáp Theo Lịch Vạn Niên",
+    "chon-viec-theo-lich-am": "Chọn Việc Theo Lịch Âm",
+    "dao-tang-tu-vi-dau-so": "Đạo Tạng Tử Vi Đẩu Số",
+    "don-toan-than-dieu": "Độn Toán Thần Diệu",
+    "hoang-cuc-kinh-the-thuong": "Hoàng Cực Kinh Thế (Thượng)",
+    "kinh-dich-tron-bo-ngo-tat-to": "Kinh Dịch Trọn Bộ — Ngô Tất Tố",
+    "lac-thu-cuu-tinh-phong-thuy-nha-o": "Lạc Thư Cửu Tinh — Phong Thủy Nhà Ở",
+    "phong-thuy-tam-quai-trach": "Phong Thủy Tam Quái Trạch",
+    "thiet-ban-than-so": "Thiết Bản Thần Số",
+    "tu-vi-dau-so-toan-thu-viet": "Tử Vi Đẩu Số Toàn Thư (bản Việt)",
+    "tu-vi-nghiem-ly-cu-thien-luong": "Tử Vi Nghiệm Lý — Cụ Thiên Lương",
+    "tu-vi-nghiem-ly-tinh-dien": "Tử Vi Nghiệm Lý Tinh Điển",
+    "balliett-philosophy-of-numbers": "Philosophy of Numbers — Balliett (EN)",
+    "campbell-your-days-are-numbered": "Your Days Are Numbered — Campbell (EN)",
+    "cheiro-book-of-numbers": "Book of Numbers — Cheiro (EN)",
 }
 
 # Categories — for grouping in UI
@@ -112,7 +128,45 @@ BOOK_CATEGORIES = {
     "ly-thuyet-tuong-so-hoang-tuan": "Dịch Số",
     "ki-mon-don-giap": "Chuyên Đề",
     "so-tien-dinh-lap-thanh": "Lịch — Phong Thuỷ",
+    # 15 mục bổ sung từ kiểm kê thư viện 27/12/2026 (PR #149)
+    "12-con-giap-theo-lich-van-nien": "Lịch — Phong Thuỷ",
+    "chon-viec-theo-lich-am": "Lịch — Phong Thuỷ",
+    "lac-thu-cuu-tinh-phong-thuy-nha-o": "Lịch — Phong Thuỷ",
+    "phong-thuy-tam-quai-trach": "Lịch — Phong Thuỷ",
+    "dao-tang-tu-vi-dau-so": "Tử Vi Đẩu Số",
+    "tu-vi-dau-so-toan-thu-viet": "Tử Vi Đẩu Số",
+    "tu-vi-nghiem-ly-cu-thien-luong": "Tử Vi Đẩu Số",
+    "tu-vi-nghiem-ly-tinh-dien": "Tử Vi Đẩu Số",
+    "kinh-dich-tron-bo-ngo-tat-to": "Chu Dịch — Dự Đoán",
+    "hoang-cuc-kinh-the-thuong": "Dịch Số",
+    "thiet-ban-than-so": "Dịch Số",
+    "don-toan-than-dieu": "Chuyên Đề",
+    "balliett-philosophy-of-numbers": "Tham khảo ngoài môn",
+    "campbell-your-days-are-numbered": "Tham khảo ngoài môn",
+    "cheiro-book-of-numbers": "Tham khảo ngoài môn",
 }
+
+_CATEGORY_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("Tử Vi Đẩu Số", ("tu-vi", "ziwei", "trung-chau", "dau-so")),
+    ("Tứ Trụ — Bát Tự", ("tu-tru", "bat-tu", "tu-binh", "trich-thien-tuy", "can-chi", "ha-lac")),
+    ("Bốc Phệ", ("boc-phe", "tang-san", "luc-hao", "khong-minh", "384-que")),
+    ("Chu Dịch — Dự Đoán", ("chu-dich", "kinh-dich", "bat-quai", "dich-hoc", "ha-do")),
+    ("Dịch Số", ("hoang-cuc", "thiet-ban", "tuong-so", "dich-so")),
+    ("Lịch — Phong Thuỷ", ("lich", "phong-thuy", "cuu-tinh", "quai-trach", "con-giap", "lap-thanh")),
+    ("Kinh Điển", ("tu-thu", "am-duong", "ngu-hanh")),
+    ("Tham khảo ngoài môn", ("numbers", "numerology", "cheiro", "balliett", "campbell")),
+)
+
+
+def resolve_category(book_id: str) -> str:
+    """Ưu tiên bảng tường minh BOOK_CATEGORIES, sau đó suy theo từ khóa slug để tránh rơi 'Khác'."""
+    if book_id in BOOK_CATEGORIES:
+        return BOOK_CATEGORIES[book_id]
+    slug = book_id.lower().replace("_", "-")
+    for cat, words in _CATEGORY_KEYWORDS:
+        if any(w in slug for w in words):
+            return cat
+    return "Chuyên Đề"
 
 
 def _slug_to_title(slug: str) -> str:
@@ -176,12 +230,13 @@ def list_books() -> list[dict[str, Any]]:
         books.append({
             "book_id": bid,
             "title": BOOK_TITLES.get(bid) or _slug_to_title(bid),
-            "category": BOOK_CATEGORIES.get(bid) or "Khác",
+            "category": resolve_category(bid),
             "source_pdf": manifest.get("source_pdf", ""),
             "extractor": manifest.get("extractor") or ("ocr+gemma" if manifest.get("model") else "markitdown"),
             "model": manifest.get("model", ""),
             "total_pages": pages,
             "chars": chars,
+            "is_reference_stub": resolve_category(bid) == "Tham khảo ngoài môn" and pages <= 3,
             "has_pages_split": (d / "pages").exists(),
             "restored_at": manifest.get("ts") or 0,
         })
@@ -217,7 +272,7 @@ def get_book_content(book_id: str, page: int | None = None) -> dict[str, Any]:
         "status": "ok",
         "book_id": book_id,
         "title": BOOK_TITLES.get(book_id) or _slug_to_title(book_id),
-        "category": BOOK_CATEGORIES.get(book_id) or "Khác",
+        "category": resolve_category(book_id),
         "content_md": content,
         "chars": len(content),
     }
