@@ -153,8 +153,7 @@ onBeforeUnmount(stopPoll);
       <header class="nqr-head">
         <div class="nqr-title">
           <QrCode :size="20" />
-          <h3>Nạp xu nhanh</h3>
-          <span v-if="config?.is_demo" class="nqr-badge-demo">Bản Demo</span>
+          <h3>{{ config?.is_demo ? "Nạp xu nhanh (bản dùng thử)" : "Nạp xu nhanh" }}</h3>
         </div>
         <button type="button" class="nqr-x" aria-label="Đóng" @click="emit('close')">
           <X :size="18" />
@@ -222,8 +221,8 @@ onBeforeUnmount(stopPoll);
 
           <dl class="nqr-info">
             <div><dt>Số tiền</dt><dd class="nqr-num">{{ formatVnd(order.amount_vnd) }} ({{ order.xu_amount }} xu)</dd></div>
-            <div><dt>Ngân hàng</dt><dd>{{ order.bank_code || "—" }}</dd></div>
-            <div><dt>Chủ tài khoản</dt><dd>{{ order.account_name || "—" }}</dd></div>
+            <div><dt>Ngân hàng</dt><dd>{{ order.bank_code || "Chế độ thử" }}</dd></div>
+            <div><dt>Chủ tài khoản</dt><dd>{{ order.account_name || "Chế độ thử" }}</dd></div>
             <div>
               <dt>Nội dung CK</dt>
               <dd class="nqr-copy-row">
@@ -264,33 +263,31 @@ onBeforeUnmount(stopPoll);
 }
 .nqr-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .nqr-title { display: flex; align-items: center; gap: 8px; color: var(--read-heading); }
-.nqr-title h3 { margin: 0; font-size: 1.08rem; }
-.nqr-badge-demo {
-  font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
-  border: 1px solid var(--accent-gold); color: var(--read-heading); background: var(--read-cite-bg);
-}
+.nqr-title h3 { margin: 0; font-family: var(--font-display); font-size: 1.125rem; }
 .nqr-x {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 40px; min-height: 40px; border: 0; border-radius: 8px;
   background: transparent; color: var(--read-text-dim); cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .nqr-x:hover { background: var(--read-bg-soft); }
-.nqr-state, .nqr-sub, .nqr-wait { margin: 0; font-size: 0.92rem; color: var(--read-text-dim); line-height: 1.5; }
+.nqr-state, .nqr-sub, .nqr-wait { margin: 0; font-size: 1rem; color: var(--read-text-dim); line-height: 1.5; }
 .nqr-pkgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .nqr-pkg {
   display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
-  min-height: 82px; padding: 12px; text-align: left; border-radius: 10px;
+  min-height: 86px; padding: 12px; text-align: left; border-radius: 10px;
   border: 1px solid var(--read-border); background: var(--read-bg-soft); color: var(--read-text);
   font: inherit; cursor: pointer;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .nqr-pkg.on { border-color: var(--accent-gold); background: var(--read-cite-bg); box-shadow: 0 0 0 1px var(--accent-gold); }
-.nqr-pkg-xu { font-size: 1.12rem; font-weight: 700; color: var(--read-heading); font-variant-numeric: tabular-nums; }
-.nqr-pkg-vnd { font-size: 0.92rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.nqr-pkg small { font-size: 0.78rem; color: var(--read-text-dim); line-height: 1.3; }
+.nqr-pkg-xu { font-size: 1.125rem; font-weight: 700; color: var(--read-heading); font-variant-numeric: tabular-nums; }
+.nqr-pkg-vnd { font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.nqr-pkg small { font-size: 0.875rem; color: var(--read-text-dim); line-height: 1.35; }
 .nqr-demo-note {
   display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 10px 12px;
-  border-radius: 8px; background: var(--read-bg-soft); border: 1px dashed var(--read-rule);
-  font-size: 0.85rem; color: var(--read-text-dim); line-height: 1.45;
+  border-left: 2px solid var(--read-rule);
+  font-size: 0.875rem; color: var(--read-text-dim); line-height: 1.5;
 }
 .nqr-demo-ic { flex: none; margin-top: 2px; }
 .nqr-order { display: flex; flex-direction: column; gap: 12px; }
@@ -298,36 +295,43 @@ onBeforeUnmount(stopPoll);
 .nqr-qr-box img { width: 220px; height: auto; max-width: 100%; display: block; }
 .nqr-qr-demo {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  padding: 20px; border-radius: 10px; border: 2px dashed var(--read-rule);
+  padding: 20px; border-radius: 10px; border: 1px dashed var(--read-rule);
   background: var(--read-bg-soft); color: var(--read-heading); font-weight: 700; font-variant-numeric: tabular-nums;
 }
-.nqr-info { margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; }
+.nqr-info { margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.875rem; }
 .nqr-info div { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--read-border); }
 .nqr-info dt { color: var(--read-text-dim); }
 .nqr-info dd { margin: 0; text-align: right; color: var(--read-text); font-weight: 600; }
 .nqr-num { font-variant-numeric: tabular-nums; color: var(--read-heading); }
 .nqr-copy-row { display: inline-flex; align-items: center; gap: 6px; }
-.nqr-copy-row code { padding: 2px 6px; border-radius: 5px; background: var(--read-bg-soft); font-size: 0.88rem; }
+.nqr-copy-row code { padding: 2px 6px; border-radius: 5px; background: var(--read-bg-soft); font-size: 0.875rem; }
 .nqr-copy-btn {
-  display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 2px 8px;
-  border: 1px solid var(--read-border); border-radius: 6px; background: transparent; color: var(--read-link); cursor: pointer; font-size: 0.8rem;
+  display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 10px;
+  border: 1px solid var(--read-border); border-radius: 6px; background: transparent; color: var(--read-link); cursor: pointer; font-size: 0.875rem;
 }
 .nqr-btn-primary {
   width: 100%; min-height: 46px; padding: 10px 16px; border: 0; border-radius: 10px;
   background: var(--accent-gold); color: var(--bg-app); font: inherit; font-weight: 700; cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+.nqr-btn-primary:hover:not(:disabled) { background: var(--accent-gold-soft); }
 .nqr-btn-primary:disabled { opacity: 0.6; cursor: wait; }
 .nqr-btn-ghost {
   width: 100%; min-height: 42px; padding: 8px 14px; border: 1px solid var(--read-border);
   border-radius: 10px; background: transparent; color: var(--read-text); font: inherit; cursor: pointer;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.nqr-err { margin: 0; color: var(--accent-red); font-size: 0.88rem; }
+.nqr-btn-ghost:hover { border-color: var(--read-rule); }
+.nqr-err { margin: 0; color: var(--accent-red); font-size: 0.875rem; }
 .nqr-paid { text-align: center; padding: 16px 8px; }
 .nqr-paid-icon {
   width: 52px; height: 52px; border-radius: 999px; margin: 0 auto 10px;
   display: flex; align-items: center; justify-content: center;
   background: rgba(34, 197, 94, 0.16); color: #22c55e;
 }
-.nqr-paid h4 { margin: 0 0 6px; color: var(--read-heading); }
-.nqr-paid p { margin: 0; font-size: 0.92rem; color: var(--read-text-dim); }
+.nqr-paid h4 { margin: 0 0 6px; font-family: var(--font-display); font-size: 1.125rem; color: var(--read-heading); }
+.nqr-paid p { margin: 0; font-size: 1rem; color: var(--read-text-dim); }
+@media (prefers-reduced-motion: reduce) {
+  .nqr-x, .nqr-pkg, .nqr-btn-primary, .nqr-btn-ghost { transition: none; }
+}
 </style>

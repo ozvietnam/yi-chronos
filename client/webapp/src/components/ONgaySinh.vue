@@ -157,26 +157,28 @@ const ngayMax = computed(() => (loaiLich.value === "lunar" ? 30 : 31));
 
 <template>
   <div class="ons-wrap">
-    <div class="ons-lich" role="radiogroup" aria-label="Loại lịch ngày sinh">
-      <label :class="{ on: loaiLich === 'solar' }">
-        <input v-model="loaiLich" type="radio" value="solar" />
-        Dương lịch
-      </label>
-      <label :class="{ on: loaiLich === 'lunar' }">
-        <input v-model="loaiLich" type="radio" value="lunar" />
-        Âm lịch
-      </label>
+    <div class="ons-lich-row">
+      <div class="ons-seg" role="radiogroup" aria-label="Loại lịch ngày sinh">
+        <label :class="{ on: loaiLich === 'solar' }">
+          <input v-model="loaiLich" type="radio" value="solar" />
+          <span>Dương lịch</span>
+        </label>
+        <label :class="{ on: loaiLich === 'lunar' }">
+          <input v-model="loaiLich" type="radio" value="lunar" />
+          <span>Âm lịch</span>
+        </label>
+      </div>
       <label v-if="coThangNhuan" class="ons-nhuan">
         <input v-model="o.nhuan" type="checkbox" />
-        Tháng {{ o.m }} nhuận
+        <span>Tháng {{ o.m }} nhuận</span>
       </label>
     </div>
 
     <div class="ons">
-      <label>Ngày<select v-model="o.d" aria-label="Ngày sinh"><option value="" disabled>–</option><option v-for="n in ngayMax" :key="n" :value="String(n)">{{ n }}</option></select></label>
-      <label>Tháng<select v-model="o.m" aria-label="Tháng sinh"><option value="" disabled>–</option><option v-for="n in 12" :key="n" :value="String(n)">{{ n }}</option></select></label>
+      <label>Ngày<select v-model="o.d" aria-label="Ngày sinh"><option value="" disabled>Chọn</option><option v-for="n in ngayMax" :key="n" :value="String(n)">{{ n }}</option></select></label>
+      <label>Tháng<select v-model="o.m" aria-label="Tháng sinh"><option value="" disabled>Chọn</option><option v-for="n in 12" :key="n" :value="String(n)">{{ n }}</option></select></label>
       <label>Năm<input v-model.trim="o.y" type="text" inputmode="numeric" maxlength="4" placeholder="1990" aria-label="Năm sinh" /></label>
-      <label>Giờ<select v-model="o.h" aria-label="Giờ sinh"><option value="" disabled>–</option><option v-for="n in 24" :key="n" :value="String(n - 1)">{{ n - 1 }} giờ ({{ CANH_GIO[n - 1] }})</option></select></label>
+      <label class="ons-gio">Giờ<select v-model="o.h" aria-label="Giờ sinh"><option value="" disabled>Chọn</option><option v-for="n in 24" :key="n" :value="String(n - 1)">{{ n - 1 }} giờ ({{ CANH_GIO[n - 1] }})</option></select></label>
       <label>Phút<select v-model="o.p" aria-label="Phút sinh"><option v-for="n in [...phutLe, ...Array.from({ length: 12 }, (_, i) => i * 5)]" :key="n" :value="String(n)">{{ hai(n) }}</option></select></label>
     </div>
 
@@ -189,24 +191,143 @@ const ngayMax = computed(() => (loaiLich.value === "lunar" ? 30 : 31));
 </template>
 
 <style scoped>
-.ons-wrap { display: flex; flex-direction: column; gap: 10px; }
-.ons-lich { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.ons-lich label {
-  display: inline-flex; align-items: center; gap: 7px;
-  min-height: 40px; padding: 0 14px;
-  border: 1px solid var(--read-border); border-radius: 8px;
-  font-size: 0.92rem; color: var(--read-text-dim); cursor: pointer;
-  background: var(--read-bg-soft); box-sizing: border-box;
+.ons-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
-.ons-lich label.on { border-color: var(--read-rule); background: var(--read-cite-bg); color: var(--read-heading); font-weight: 600; }
-.ons-lich label.ons-nhuan { background: transparent; border-style: dashed; color: var(--read-text); }
-.ons-lich input { width: auto; min-height: 0; margin: 0; accent-color: var(--read-rule); }
-.ons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.ons label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; color: var(--read-text-dim); min-width: 0; }
-.ons select, .ons input { width: 100%; min-height: 46px; margin: 0; padding: 8px 10px; font-size: 16px; font-family: inherit;
-  color: var(--read-text); background: var(--read-bg-soft); border: 1px solid var(--read-border); border-radius: 8px; font-variant-numeric: tabular-nums; }
-.ons-info { margin: 0; font-size: 0.88rem; color: var(--read-text-dim); }
-.ons-info.ok { color: var(--read-heading); }
-.ons-info.err { color: var(--accent-red); }
-@media (min-width: 760px) { .ons { grid-template-columns: repeat(5, 1fr); } }
+.ons-lich-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.ons-seg {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(112px, 1fr));
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--read-surface);
+}
+.ons-seg label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--read-text-dim);
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ons-seg label + label {
+  border-left: 1px solid var(--read-border);
+}
+.ons-seg label.on {
+  background: var(--read-cite-bg);
+  color: var(--read-heading);
+  font-weight: 600;
+}
+.ons-seg label span,
+.ons-nhuan span {
+  display: inline;
+  font-size: 0.875rem;
+  font-weight: inherit;
+  text-transform: none;
+  letter-spacing: 0;
+  color: inherit;
+}
+.ons-seg input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+.ons-seg label:focus-within {
+  box-shadow: inset 0 0 0 2px var(--read-rule);
+}
+.ons-nhuan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  font-size: 0.875rem;
+  color: var(--read-heading);
+  cursor: pointer;
+}
+.ons-nhuan input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--read-rule);
+}
+.ons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.ons label.ons-gio {
+  grid-column: span 2;
+}
+.ons label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--read-text-dim);
+  min-width: 0;
+}
+.ons select,
+.ons input {
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--read-text);
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ons select:focus,
+.ons input:focus {
+  outline: none;
+  border-color: var(--read-rule);
+}
+.ons-info {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--read-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+.ons-info.ok {
+  color: var(--read-heading);
+}
+.ons-info.err {
+  color: var(--accent-red);
+}
+@media (min-width: 760px) {
+  .ons {
+    grid-template-columns: 0.9fr 0.9fr 1fr 1.35fr 0.85fr;
+  }
+  .ons label.ons-gio {
+    grid-column: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ons-seg label,
+  .ons select,
+  .ons input {
+    transition: none;
+  }
+}
 </style>

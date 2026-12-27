@@ -112,3 +112,22 @@ def test_uu_tien_y_dong_dang_va_thay_thuat_ngu():
     assert "tam phương tứ chính" not in " ".join(the_menh["tom_tat"]).lower()
     assert "đại gia" not in " ".join(the_menh["tom_tat"]).lower()
     assert "Toàn Thư, tr. 24" in the_menh["nguon"]
+
+
+def test_suy_ten_cuc_va_truc_8_chang_dai_van():
+    la_so = _la_so_input("1990-03-14T08:30", "nữ")
+    la_so["cuc_name"] = ""
+    la_so["cuc"] = "tho_ngu_cuc"
+    la_so["dai_van_list"] = [
+        {"cycle_index": i + 1, "start_age": 5 + i * 10, "end_age": 14 + i * 10, "chi": _IDX_TO_CHI[i], "fn": fn}
+        for i, fn in enumerate(["menh", "phu_mau", "phuc_duc", "dien_trach", "quan_loc", "no_boc", "thien_di", "tat_ach"])
+    ]
+    la_so["dai_van_hien_tai"] = {"start_age": 35, "end_age": 44, "age_mu": 37, "fn": "dien_trach"}
+    tt = dung_tom_tat(la_so, [])
+    assert tt["cuc"] == "Thổ Ngũ Cục"
+    assert len(tt["cac_chang_dai_van"]) == 8
+    dang_di = [c for c in tt["cac_chang_dai_van"] if c["dang_di"]]
+    assert len(dang_di) == 1
+    assert dang_di[0]["khoang_tuoi"] == "35–44"
+    assert dang_di[0]["nhan_ngan"] == "Nhà cửa"
+    assert "—" not in tt["loi_nhac"]

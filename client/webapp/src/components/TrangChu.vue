@@ -132,14 +132,21 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 <template>
   <div class="tc reading-surface">
     <section v-if="hienO" class="tc-o">
-      <h2>Xem lá số của bạn</h2>
-      <p>Nhập ngày giờ sinh (Dương hoặc Âm lịch), xem ngay 4 điểm chính về bạn bằng lời dễ hiểu. Không cần đăng ký.</p>
-      <form novalidate @submit.prevent="xem">
+      <div class="tc-intro">
+        <h2 class="tc-title">Xem lá số của bạn</h2>
+        <p class="tc-lead">Nhập ngày giờ sinh Dương hoặc Âm lịch để đọc ngay 4 điểm cốt lõi về bạn, đối chiếu thẳng từ sách cổ.</p>
+      </div>
+      <form class="tc-form" novalidate @submit.prevent="xem">
         <div class="tc-hang">
           <label class="tc-ten">Họ và tên<input v-model="nhap.ten" type="text" maxlength="60" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Lan" /></label>
-          <fieldset>
+          <fieldset class="tc-seg-group">
             <legend>Giới tính</legend>
-            <label v-for="g in ['nam', 'nữ']" :key="g" :class="{ on: nhap.gioi === g }"><input v-model="nhap.gioi" type="radio" name="gioi" :value="g" />{{ g === "nam" ? "Nam" : "Nữ" }}</label>
+            <div class="tc-seg">
+              <label v-for="g in ['nam', 'nữ']" :key="g" :class="{ on: nhap.gioi === g }">
+                <input v-model="nhap.gioi" type="radio" name="gioi" :value="g" />
+                <span>{{ g === "nam" ? "Nam" : "Nữ" }}</span>
+              </label>
+            </div>
           </fieldset>
         </div>
         <p class="tc-nhan">Ngày giờ sinh</p>
@@ -149,8 +156,8 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
         <p v-if="baoLoi" role="alert" class="tc-loi">{{ baoLoi }}</p>
         <div class="tc-nut">
           <button type="submit" class="chinh">Xem lá số</button>
-          <button v-if="nhapLai" type="button" @click="nhapLai = false">Thôi</button>
-          <button type="button" class="link" @click="viecNhanh?.openTask('quiz', { ngay: ngayDangGo, gioi: nhap.gioi })">Không nhớ giờ sinh?</button>
+          <button v-if="nhapLai" type="button" class="tc-thoi" @click="nhapLai = false">Thôi</button>
+          <button type="button" class="link tc-link-right" @click="viecNhanh?.openTask('quiz', { ngay: ngayDangGo, gioi: nhap.gioi })">Không nhớ giờ sinh?</button>
         </div>
         <p v-if="!isAuthenticated" class="tc-phu">Ngày sinh được gửi lên máy chủ để tính rồi thôi, không lưu lại. Hồ sơ chỉ nằm trên máy của bạn.</p>
       </form>
@@ -158,9 +165,9 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 
     <div v-else ref="oKetQua" class="tc-kq">
       <div class="tc-dau">
-        <h2>Lá số của {{ personLabel(activePerson) }}</h2>
+        <h2 class="tc-kq-title">Lá số của {{ personLabel(activePerson) }}</h2>
         <ActivePersonBar v-if="isAuthenticated" />
-        <button v-else type="button" @click="nhapLai = true">Xem ngày sinh khác</button>
+        <button v-else type="button" class="tc-doi-ngay" @click="nhapLai = true">Xem ngày sinh khác</button>
         <GioDongHo v-if="!isAuthenticated" :sinh="activePerson?.birth_datetime_local || ''" />
       </div>
       <p v-if="dangTai" class="tc-cho" role="status">Đang xếp sao và mở sách, chừng vài giây…</p>
@@ -198,33 +205,295 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 </template>
 
 <style scoped>
-.tc { display: flex; flex-direction: column; gap: 24px; max-width: 900px; margin: 0 auto; background: none; line-height: 1.65; }
-.tc h2, .tc h3 { margin: 0 0 6px; color: var(--read-heading); }
-.tc-o, .tc-chuyen, .tc-tiep { padding: 20px; border: 1px solid var(--read-border); border-radius: 12px; background: var(--read-surface); color: var(--read-text); }
-.tc-o { border-color: var(--read-rule); }
-.tc-hang { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 14px; }
-.tc-ten { flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; color: var(--read-text-dim); }
-.tc-ten input { min-height: 46px; margin: 0; padding: 8px 12px; font: inherit; font-size: 16px; color: var(--read-text); background: var(--read-bg-soft); border: 1px solid var(--read-border); border-radius: 8px; }
-.tc fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
-.tc legend { font-size: 0.9rem; color: var(--read-text-dim); padding: 0 0 4px; }
-.tc fieldset label { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 1px solid var(--read-border); border-radius: 8px; cursor: pointer; box-sizing: border-box; }
-.tc fieldset label.on { border-color: var(--read-rule); background: var(--read-cite-bg); color: var(--read-heading); }
-.tc fieldset input { width: auto; min-height: 0; margin: 0; accent-color: var(--read-rule); }
-.tc-nhan { margin: 14px 0 6px; font-weight: 600; }
-.tc-nut { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-.tc-nut button, .tc-dau button, .tc-tiep button, .tc-loi button { min-height: 46px; padding: 10px 18px; border: 1px solid var(--read-border); border-radius: 8px; background: transparent; color: var(--read-text); font: inherit; cursor: pointer; }
-.tc button.chinh { background: var(--accent-gold); border-color: var(--accent-gold); color: var(--bg-app); font-weight: 700; }
-.tc button.link { border-color: transparent; color: var(--read-link); text-decoration: underline; }
-.tc-phu { margin: 12px 0 0; font-size: 0.9rem; color: var(--read-text-dim); }
-.tc-loi { color: var(--accent-red); }
-.tc-kq { display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 70px; }
-.tc-dau { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-.tc-chuyen :deep(p) { white-space: pre-line; }
-.tc-chuyen :deep(li) { margin-left: 18px; }
-.tc-kq :deep(.mhc) { margin: 0; }
-.tc-kq :deep(.mhc-cung) { scroll-margin-top: 70px; }
-.tc-hoc-thuat { border: 1px solid var(--read-border); border-radius: 12px; background: var(--read-surface); }
-.tc-hoc-thuat > summary { cursor: pointer; padding: 14px 18px; font-weight: 600; color: var(--read-heading); }
-.tc-hoc-thuat-than { display: flex; flex-direction: column; gap: 18px; padding: 0 16px 18px; }
-@media (max-width: 560px) { .tc-o, .tc-chuyen, .tc-tiep { padding: 16px; } .tc-nut .chinh { flex: 1 1 100%; } }
+.tc {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 920px;
+  margin: 0 auto;
+  background: none;
+  line-height: 1.65;
+  color: var(--read-text);
+}
+.tc-o {
+  padding: 8px 0 24px;
+  border-bottom: 1px solid var(--read-border);
+  background: transparent;
+}
+.tc-intro {
+  margin-bottom: 24px;
+  max-width: 60ch;
+}
+.tc-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--read-heading);
+}
+.tc-lead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--read-text-dim);
+}
+.tc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.tc-hang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 20px;
+}
+.tc-ten {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--read-text-dim);
+}
+.tc-ten input {
+  min-height: 46px;
+  margin: 0;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--read-text);
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tc-ten input:focus {
+  outline: none;
+  border-color: var(--read-rule);
+}
+.tc-seg-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.tc-seg-group legend {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--read-text-dim);
+  padding: 0 0 6px;
+}
+.tc-seg {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(84px, 1fr));
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--read-surface);
+}
+.tc-seg label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--read-text-dim);
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tc-seg label + label {
+  border-left: 1px solid var(--read-border);
+}
+.tc-seg label.on {
+  background: var(--read-cite-bg);
+  color: var(--read-heading);
+  font-weight: 600;
+}
+.tc-seg label span {
+  display: inline;
+  font-size: 0.9375rem;
+  font-weight: inherit;
+  text-transform: none;
+  letter-spacing: 0;
+  color: inherit;
+}
+.tc-seg input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+.tc-seg label:focus-within {
+  box-shadow: inset 0 0 0 2px var(--read-rule);
+}
+.tc-nhan {
+  margin: 2px 0 -8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--read-text-dim);
+}
+.tc-nut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 4px;
+}
+.tc-nut button,
+.tc-dau button,
+.tc-loi button {
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--read-text);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tc button.chinh {
+  min-width: 180px;
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: var(--bg-app);
+  font-weight: 700;
+}
+.tc button.chinh:hover {
+  background: var(--accent-gold-soft);
+  border-color: var(--accent-gold-soft);
+  transform: translateY(-1px);
+}
+.tc button.link {
+  border-color: transparent;
+  padding-inline: 4px;
+  color: var(--read-link);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tc-link-right {
+  margin-left: auto;
+}
+.tc-doi-ngay {
+  font-size: 0.875rem;
+  min-height: 40px;
+  padding: 8px 14px;
+}
+.tc-phu {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--read-text-dim);
+}
+.tc-cho {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--read-text-dim);
+}
+.tc-loi {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--accent-red);
+}
+.tc-kq {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  scroll-margin-top: 70px;
+}
+.tc-dau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--read-border);
+}
+.tc-kq-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--read-heading);
+}
+.tc-chuyen {
+  padding: 20px 0;
+  border-top: 1px solid var(--read-border);
+  color: var(--read-text);
+  max-width: 65ch;
+}
+.tc-chuyen :deep(p) {
+  white-space: pre-line;
+  font-size: 1rem;
+}
+.tc-chuyen :deep(li) {
+  margin-left: 18px;
+  font-size: 1rem;
+}
+.tc-kq :deep(.mhc) {
+  margin: 0;
+}
+.tc-kq :deep(.mhc-cung) {
+  scroll-margin-top: 70px;
+}
+.tc-hoc-thuat {
+  border-top: 1px solid var(--read-border);
+  border-bottom: 1px solid var(--read-border);
+  background: transparent;
+}
+.tc-hoc-thuat > summary {
+  cursor: pointer;
+  padding: 16px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--read-heading);
+}
+.tc-hoc-thuat-than {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 4px 0 20px;
+}
+@media (max-width: 560px) {
+  .tc-seg {
+    display: grid;
+    width: 100%;
+  }
+  .tc-seg-group {
+    flex: 1 1 100%;
+  }
+  .tc-nut .chinh {
+    flex: 1 1 100%;
+  }
+  .tc-link-right {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tc-ten input,
+  .tc-seg label,
+  .tc-nut button,
+  .tc-dau button {
+    transition: none;
+  }
+  .tc button.chinh:hover {
+    transform: none;
+  }
+}
 </style>

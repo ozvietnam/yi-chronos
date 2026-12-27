@@ -4,7 +4,7 @@
 > Bản đồ dựng lần đầu 2026-12-05 — phần "Đã xong" chỉ ghi các mốc lớn gần đây; lịch sử dài hơn ở `CLAUDE.md`
 > (mục "Project history") và `docs/HANH-TRINH-NHAP-DAO.md`.
 
-**Cập nhật lần cuối:** 2026-12-27 bởi Gemini Carbon (hành trình khách hàng 3 nấc Free → 19 xu → 99 xu + PDF, nhập Dương/Âm lịch, nạp xu QR Demo: ADR-0047. Trước đó: máy tìm giờ sinh thêm lớp kiểm thứ hai, hội đồng có lưới cho câu bản dịch chữ Hán: ADR-0045...)
+**Cập nhật lần cuối:** 2026-12-27 bởi Gemini Carbon (hành trình khách hàng 3 nấc Free → 19 xu → 99 xu + PDF, nhập Dương/Âm lịch, nạp xu QR Demo: ADR-0047; nâng cấp giao diện biên tập sách Đông phương & 2 biểu đồ SVG trừ giản theo `google-gemini/demolab` v1.3.0; gộp PR #148. Trước đó: ADR-0045...)
 
 ## 🏁 Đích cuối (định nghĩa "về đích")
 1. Mỗi cuốn sách trong kho đi hết bookflow 6 bước và có **bản PDF xuất bản** ghi trong `docs/PUBLISHING-LEDGER.md`.

@@ -1,5 +1,7 @@
 :root {
-  font-family: "Be Vietnam Pro", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Noto Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   color: #e6eef5;
   background: #0a1118;
   font-synthesis: none;
@@ -1439,5 +1441,124 @@ textarea {
   .diag-button {
     min-height: 44px;
     min-width: 44px;
+  }
+}
+
+/* ─── Biên tập sách Đông phương (gemini-frontend-design) cho màn khách ─── */
+.workspace-editorial {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-top: 12px;
+}
+
+.workspace-editorial .topbar-v2 {
+  background: transparent;
+  backdrop-filter: none;
+  border: 0;
+  border-bottom: 1px solid var(--border-soft);
+  border-radius: 0;
+  padding: 10px 0 12px;
+  margin-bottom: 0;
+}
+
+.workspace-editorial .brand-glyph {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid var(--border-accent);
+}
+
+.workspace-editorial .topbar-brand-text h1 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--accent-gold-soft);
+}
+
+.workspace-editorial .topbar-brand-text p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 2px 0 0;
+  line-height: 1.4;
+}
+
+.workspace-editorial .ub-pill {
+  font-size: 0.875rem;
+  padding: 7px 14px;
+  min-height: 40px;
+}
+
+.workspace-editorial .ub-pill.ub-guest {
+  background: transparent;
+  border-color: var(--border-accent);
+  color: var(--accent-gold-soft);
+}
+
+.workspace-editorial .ub-pill.ub-guest:hover {
+  background: rgba(232, 201, 90, 0.12);
+  border-color: var(--accent-gold);
+}
+
+.workspace-editorial .main-tabs {
+  background: transparent;
+  backdrop-filter: none;
+  border: 0;
+  border-bottom: 1px solid var(--border-soft);
+  border-radius: 0;
+  padding: 6px 0;
+  margin: 0 0 28px;
+  gap: 6px;
+}
+
+.workspace-editorial .main-tabs button,
+.workspace-editorial .nav-dd-trigger {
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workspace-editorial .main-tabs button.active {
+  background: transparent;
+  color: var(--accent-gold);
+  border-color: transparent;
+  box-shadow: inset 0 -2px 0 var(--accent-gold);
+  border-radius: 0;
+}
+
+@media (max-width: 980px) {
+  .workspace-editorial {
+    padding-top: 8px;
+  }
+
+  .workspace-editorial .main-tabs {
+    background: var(--bg-app);
+    padding: 6px 14px;
+    margin-inline: -14px;
+    margin-bottom: 18px;
+    width: calc(100% + 28px);
+  }
+}
+
+@media (max-width: 560px) {
+  .workspace-editorial .topbar-brand-text h1 {
+    font-size: 20px;
+  }
+
+  .workspace-editorial .topbar-brand-text p {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-editorial .main-tabs button,
+  .workspace-editorial .nav-dd-trigger {
+    transition: none;
   }
 }

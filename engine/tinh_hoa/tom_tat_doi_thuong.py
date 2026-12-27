@@ -43,6 +43,29 @@ _TU_TIEN_TRI = re.compile(
     re.I,
 )
 
+_TEN_CUC: dict[str, str] = {
+    "thuy_nhi_cuc": "Thủy Nhị Cục",
+    "moc_tam_cuc": "Mộc Tam Cục",
+    "kim_tu_cuc": "Kim Tứ Cục",
+    "tho_ngu_cuc": "Thổ Ngũ Cục",
+    "hoa_luc_cuc": "Hỏa Lục Cục",
+}
+
+_NHAN_NGAN_CUNG: dict[str, str] = {
+    "menh": "Bản thân",
+    "phu_mau": "Học vấn",
+    "phuc_duc": "Nội tâm",
+    "dien_trach": "Nhà cửa",
+    "quan_loc": "Sự nghiệp",
+    "no_boc": "Cộng sự",
+    "thien_di": "Mở mang",
+    "tat_ach": "Thể chất",
+    "tai_bach": "Tài chính",
+    "tu_tuc": "Con cái",
+    "phu_the": "Đôi lứa",
+    "huynh_de": "Anh em",
+}
+
 _TEN_MA_HOA_CUNG: dict[str, str] = {
     "menh": "tính cách và lối sống gốc",
     "phuc_duc": "sự an yên và nếp nghĩ",
@@ -264,10 +287,38 @@ def dung_tom_tat(la_so: dict, muoi_hai: list[dict] | None = None) -> dict:
                       theo_cung, la_so, them_y=them_van),
     ]
 
+    age_mu = dv.get("age_mu")
+    cac_chang_dai_van: list[dict] = []
+    for item in (la_so.get("dai_van_list") or [])[:8]:
+        bat_dau = item.get("start_age")
+        ket_thuc = item.get("end_age")
+        if bat_dau is None or ket_thuc is None:
+            continue
+        ma_cung = item.get("fn") or chi_to_fn.get(item.get("chi")) or "menh"
+        if ma_cung not in _TEN_MA_HOA_CUNG:
+            ma_cung = "menh"
+        dang_di = bool(
+            (age_mu is not None and bat_dau <= age_mu <= ket_thuc)
+            or (dai_van_info and bat_dau == dv.get("start_age") and ket_thuc == dv.get("end_age"))
+        )
+        cac_chang_dai_van.append({
+            "bat_dau": bat_dau,
+            "ket_thuc": ket_thuc,
+            "khoang_tuoi": f"{bat_dau}–{ket_thuc}",
+            "cung": ma_cung,
+            "cung_ten": vi_palace(ma_cung),
+            "nhan_ngan": _NHAN_NGAN_CUNG.get(ma_cung, vi_palace(ma_cung)),
+            "chu_de_doi_song": _TEN_MA_HOA_CUNG.get(ma_cung, ""),
+            "dang_di": dang_di,
+        })
+
+    cuc_ten = str(la_so.get("cuc_name") or "").strip() or _TEN_CUC.get(str(la_so.get("cuc") or "").strip(), "")
+
     return {
         "nam_am": nam_am,
-        "cuc": str(la_so.get("cuc_name") or "").strip(),
+        "cuc": cuc_ten,
         "dai_van": dai_van_info,
+        "cac_chang_dai_van": cac_chang_dai_van,
         "bon_the": bon_the,
-        "loi_nhac": "Bản tóm tắt giúp bạn tự soi cách vận hành điểm mạnh của mình — không phải lời đoán chắc chuyện sẽ tới.",
+        "loi_nhac": "Bản tóm tắt giúp bạn tự soi cách vận hành điểm mạnh của mình, không phải lời đoán chắc chuyện sẽ tới.",
     }

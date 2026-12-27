@@ -1,9 +1,7 @@
 <script setup>
 /**
- * Phễu chuyển đổi 3 nấc (Đợt 3) — ngay dưới 4 thẻ kết quả miễn phí trên Trang đầu:
- *   Nấc 1 (0đ): Đọc thử Phần 1 + Mục lục 10 chương + Hỏi thử câu đang vướng
- *   Nấc 2 (19 xu): Mở nhanh Vận Năm Nay & 12 Tháng Tới (mở ngay tại chỗ, thiếu xu → bật QR Demo/thật)
- *   Nấc 3 (99 xu): Sổ Tay Vận Hành Trọn Đời + Sách PDF lưu giữ
+ * Phễu chuyển đổi 3 nấc (Đợt 3) — biên tập phẳng theo gemini-frontend-design
+ * kèm dải SVG 12 tháng Vận năm nay trừ giản theo research-visuals.
  */
 import { computed, ref } from "vue";
 import { BookOpen, CalendarRange, CheckCircle2, Lock, MessageCircle, Sparkles } from "lucide-vue-next";
@@ -30,16 +28,18 @@ const sauKhiNap = ref(null);
 
 const MUC_LUC = [
   "Tổng quan khí chất và nền tảng gốc",
-  "Cốt cách Mệnh – Thân qua sách cổ",
+  "Cốt cách Mệnh và Thân qua sách cổ",
   "Đường nghề nghiệp và môi trường hợp tính",
   "Cách kiếm, tiêu và giữ tiền",
   "Duyên nợ, gia đạo và người đồng hành",
   "Chỗ dễ vướng nhất cần quan sát sớm",
   "Thân thể và nhịp chăm sóc sức khỏe",
   "Tám chặng Đại vận mười năm",
-  "Chi tiết vận năm nay & năm năm tới",
+  "Chi tiết vận năm nay và năm năm tới",
   "Phác đồ tự soi và lời khép lại",
 ];
+
+const TRONG_TAM_CUNG = new Set(["menh", "quan_loc", "tai_bach", "phu_the", "thien_di"]);
 
 const phanMotDocThu = computed(() => {
   const menh = props.muoiHai.find((c) => c.cung === "menh");
@@ -50,6 +50,19 @@ const phanMotDocThu = computed(() => {
     nguonSach: cau?.nguon?.join(" · ") || "",
     tuSoi: menh?.tu_soi || "",
   };
+});
+
+const daiThangSvg = computed(() => {
+  const ds = Array.isArray(vanNam.value?.muoi_hai_thang) ? vanNam.value.muoi_hai_thang : [];
+  if (!ds.length) return [];
+  const startX = 36;
+  const endX = 684;
+  const step = ds.length > 1 ? (endX - startX) / (ds.length - 1) : 0;
+  return ds.map((th, i) => ({
+    ...th,
+    x: Math.round(startX + i * step),
+    noiBat: TRONG_TAM_CUNG.has(th.cung) || /Mệnh|Quan|Tài/i.test(String(th.cung_ten || "")),
+  }));
 });
 
 function batDocThu() {
@@ -128,7 +141,7 @@ function onNapXong() {
   <section class="pmk" aria-label="Đọc sâu và mở khóa">
     <div class="pmk-teaser">
       <div class="pmk-teaser-head">
-        <div>
+        <div class="pmk-teaser-copy">
           <h3>Sổ Tay Vận Hành Lá Số Của {{ ten }}</h3>
           <p>Xem trước mục lục 10 chương và đọc thử miễn phí Phần 1 từ đúng lá số của bạn.</p>
         </div>
@@ -140,19 +153,19 @@ function onNapXong() {
 
       <div v-if="moDocThu" class="pmk-preview">
         <div class="pmk-sample">
-          <span class="pmk-tag">Phần 1 · Mở miễn phí</span>
+          <p class="pmk-sample-label">Phần 1 mở miễn phí</p>
           <p v-for="(y, i) in phanMotDocThu.yDau" :key="i">{{ y }}</p>
           <blockquote v-if="phanMotDocThu.cauSach" class="pmk-quote">
             «{{ phanMotDocThu.cauSach }}»
-            <cite v-if="phanMotDocThu.nguonSach">— {{ phanMotDocThu.nguonSach }}</cite>
+            <cite v-if="phanMotDocThu.nguonSach">{{ phanMotDocThu.nguonSach }}</cite>
           </blockquote>
           <p v-if="phanMotDocThu.tuSoi" class="pmk-soi"><b>Câu hỏi tự soi:</b> {{ phanMotDocThu.tuSoi }}</p>
         </div>
 
         <ol class="pmk-toc">
           <li v-for="(tenChuong, i) in MUC_LUC" :key="i" :class="{ open: i === 0 }">
-            <CheckCircle2 v-if="i === 0" :size="15" />
-            <Lock v-else :size="14" />
+            <CheckCircle2 v-if="i === 0" :size="15" class="pmk-toc-ic" />
+            <Lock v-else :size="14" class="pmk-toc-ic" />
             <span>{{ tenChuong }}</span>
           </li>
         </ol>
@@ -160,10 +173,9 @@ function onNapXong() {
     </div>
 
     <div class="pmk-tiers">
-      <!-- Nấc 1: Miễn phí -->
       <article class="pmk-tier">
-        <div class="pmk-price">Miễn phí <span>0đ</span></div>
-        <h4>Lưu lá số & Hỏi thử</h4>
+        <div class="pmk-price"><span>Miễn phí</span><strong>0đ</strong></div>
+        <h4>Lưu lá số và hỏi thử</h4>
         <p>Lưu hồ sơ lâu dài, nhận <b>10 lượt hỏi nhanh/ngày</b> và quà điểm danh chào mừng.</p>
         <button type="button" class="pmk-btn-outline" @click="hoiChuyenGia">
           <MessageCircle :size="16" />
@@ -171,22 +183,19 @@ function onNapXong() {
         </button>
       </article>
 
-      <!-- Nấc 2: 19 xu -->
-      <article class="pmk-tier pmk-tier-mid">
-        <div class="pmk-price">Mở nhanh <span>19 xu</span></div>
-        <h4>Vận Năm Nay & 12 Tháng</h4>
-        <p>Bản đồ chi tiết năm nay theo từng tháng âm lịch, kèm điểm cần chú ý và câu sách đối chiếu. Mở 1 lần xem mãi.</p>
+      <article class="pmk-tier">
+        <div class="pmk-price"><span>Mở nhanh</span><strong>19 xu</strong></div>
+        <h4>Vận năm nay 12 tháng</h4>
+        <p>Bản đồ từng tháng âm lịch kèm điểm cần chú ý và câu sách đối chiếu. Mở một lần xem mãi.</p>
         <button type="button" class="pmk-btn-outline" :disabled="dangMoVan" @click="moVanNam">
           <CalendarRange :size="16" />
           {{ dangMoVan ? "Đang mở…" : (vanNam ? "Xem lại Vận năm nay" : "Mở ngay (19 xu)") }}
         </button>
       </article>
 
-      <!-- Nấc 3: 99 xu -->
       <article class="pmk-tier pmk-tier-hot">
-        <span class="pmk-ribbon">Trọn bộ</span>
-        <div class="pmk-price">Sổ Tay Đời Người <span>99 xu</span></div>
-        <h4>10 Chương + Tệp PDF</h4>
+        <div class="pmk-price"><span>Trọn bộ 10 chương</span><strong>99 xu</strong></div>
+        <h4>Sổ tay đời người và PDF</h4>
         <p>Phân tích sâu trọn lá số: bốn trụ, các thế sao, 8 chặng đại vận, 5 năm tới và tải <b>sách PDF</b> mang tên bạn.</p>
         <button type="button" class="pmk-btn-gold" @click="moSoTay99">
           <Sparkles :size="16" />
@@ -200,9 +209,22 @@ function onNapXong() {
     <section v-if="vanNam" class="pmk-vannam" aria-label="Kết quả Vận năm nay">
       <div class="pmk-vn-head">
         <h4>Vận năm {{ vanNam.target_year }} ({{ vanNam.nam_can_chi }})</h4>
-        <span class="pmk-tag">{{ vanNam.cung_nam_ten }}</span>
+        <span class="pmk-vn-cung">{{ vanNam.cung_nam_ten }}</span>
       </div>
       <p class="pmk-vn-intro">{{ vanNam.tong_quan }}</p>
+
+      <div v-if="daiThangSvg.length" class="pmk-vn-svg-wrap">
+        <svg class="pmk-vn-svg" viewBox="0 0 720 68" role="img" aria-label="Dải nhịp mười hai tháng năm nay">
+          <line x1="36" y1="34" x2="684" y2="34" class="pmk-svg-axis" />
+          <g v-for="th in daiThangSvg" :key="th.thang_duong" :class="{ hot: th.noiBat }">
+            <circle v-if="th.noiBat" :cx="th.x" cy="34" r="9" class="pmk-svg-ring" />
+            <circle :cx="th.x" cy="34" :r="th.noiBat ? 4.5 : 3" class="pmk-svg-dot" />
+            <text :x="th.x" y="16" text-anchor="middle" class="pmk-svg-top">T{{ th.thang_duong }}</text>
+            <text :x="th.x" y="58" text-anchor="middle" class="pmk-svg-bot">Âm {{ th.thang_am }}</text>
+          </g>
+        </svg>
+      </div>
+
       <div class="pmk-months">
         <div v-for="th in vanNam.muoi_hai_thang" :key="th.thang_duong" class="pmk-month">
           <div class="pmk-m-top">
@@ -226,75 +248,347 @@ function onNapXong() {
 </template>
 
 <style scoped>
-.pmk { display: flex; flex-direction: column; gap: 16px; }
-.pmk-teaser {
-  padding: 18px; border: 1px solid var(--read-rule); border-radius: 12px;
-  background: var(--read-surface); color: var(--read-text);
+.pmk {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
-.pmk-teaser-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-.pmk-teaser-head h3 { margin: 0 0 4px; color: var(--read-heading); }
-.pmk-teaser-head p { margin: 0; font-size: 0.94rem; color: var(--read-text-dim); }
-.pmk-preview { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--read-border); }
-@media (min-width: 720px) { .pmk-preview { grid-template-columns: 1.3fr 1fr; } }
-.pmk-sample p { margin: 8px 0 0; font-size: 0.94rem; line-height: 1.55; }
-.pmk-tag {
-  display: inline-block; padding: 2px 10px; border-radius: 999px;
-  font-size: 0.78rem; font-weight: 700; color: var(--read-heading);
-  background: var(--read-cite-bg); border: 1px solid var(--read-rule);
+.pmk-teaser {
+  padding: 20px 0 4px;
+  border-top: 1px solid var(--read-border);
+}
+.pmk-teaser-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+.pmk-teaser-copy {
+  max-width: 58ch;
+}
+.pmk-teaser-head h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--read-heading);
+}
+.pmk-teaser-head p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--read-text-dim);
+}
+.pmk-preview {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--read-border);
+}
+@media (min-width: 720px) {
+  .pmk-preview {
+    grid-template-columns: 1.35fr 1fr;
+  }
+}
+.pmk-sample-label {
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--read-heading);
+}
+.pmk-sample p {
+  margin: 8px 0 0;
+  font-size: 1rem;
+  line-height: 1.65;
 }
 .pmk-quote {
-  margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--read-rule);
-  background: var(--read-bg-soft); border-radius: 0 8px 8px 0; font-size: 0.92rem;
+  margin: 12px 0 0;
+  padding: 4px 0 4px 14px;
+  border-left: 2px solid var(--read-rule);
+  font-size: 1rem;
+  font-family: var(--font-display);
+  color: var(--read-text);
 }
-.pmk-quote cite { display: block; margin-top: 4px; font-style: normal; font-size: 0.8rem; color: var(--read-text-dim); }
-.pmk-soi { font-style: italic; color: var(--read-text-dim); }
-.pmk-toc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; }
-.pmk-toc li { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; color: var(--read-text-dim); background: var(--read-bg-soft); }
-.pmk-toc li.open { color: var(--read-heading); font-weight: 600; background: var(--read-cite-bg); }
+.pmk-quote cite {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.875rem;
+  color: var(--read-text-dim);
+}
+.pmk-soi {
+  font-size: 0.875rem;
+  color: var(--read-text-dim);
+}
+.pmk-toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+}
+.pmk-toc li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--read-border);
+  color: var(--read-text-dim);
+}
+.pmk-toc li:last-child {
+  border-bottom: 0;
+}
+.pmk-toc li.open {
+  color: var(--read-heading);
+  font-weight: 600;
+}
+.pmk-toc-ic {
+  flex: none;
+  opacity: 0.85;
+}
 
-.pmk-tiers { display: grid; grid-template-columns: 1fr; gap: 12px; }
-@media (min-width: 720px) { .pmk-tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pmk-tiers {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--read-border);
+  border-bottom: 1px solid var(--read-border);
+}
+@media (min-width: 720px) {
+  .pmk-tiers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 .pmk-tier {
-  position: relative; display: flex; flex-direction: column; gap: 8px;
-  padding: 16px; border: 1px solid var(--read-border); border-radius: 12px;
-  background: var(--read-surface); color: var(--read-text);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--read-border);
+  background: transparent;
+  color: var(--read-text);
 }
-.pmk-tier-hot { border-color: var(--accent-gold); background: var(--read-cite-bg); }
-.pmk-ribbon {
-  position: absolute; top: -10px; right: 12px; padding: 2px 10px; border-radius: 999px;
-  background: var(--accent-gold); color: var(--bg-app); font-size: 0.74rem; font-weight: 700;
+.pmk-tier:last-child {
+  border-bottom: 0;
 }
-.pmk-price { font-size: 0.84rem; color: var(--read-text-dim); display: flex; justify-content: space-between; align-items: baseline; }
-.pmk-price span { font-size: 1.05rem; font-weight: 700; color: var(--read-heading); font-variant-numeric: tabular-nums; }
-.pmk-tier h4 { margin: 0; font-size: 1.02rem; color: var(--read-heading); }
-.pmk-tier p { margin: 0 0 8px; font-size: 0.9rem; color: var(--read-text-dim); line-height: 1.5; flex: 1; }
+@media (min-width: 720px) {
+  .pmk-tier {
+    padding: 22px 20px;
+    border-bottom: 0;
+    border-right: 1px solid var(--read-border);
+  }
+  .pmk-tier:first-child {
+    padding-left: 0;
+  }
+  .pmk-tier:last-child {
+    padding-right: 0;
+    border-right: 0;
+  }
+  .pmk-tier-hot {
+    padding: 22px 20px !important;
+  }
+}
+.pmk-tier-hot {
+  border-top: 2px solid var(--accent-gold);
+  background: var(--read-cite-bg);
+  padding-inline: 16px;
+}
+.pmk-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.875rem;
+  color: var(--read-text-dim);
+}
+.pmk-price strong {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--read-heading);
+  font-variant-numeric: tabular-nums;
+}
+.pmk-tier h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--read-heading);
+}
+.pmk-tier p {
+  margin: 0 0 10px;
+  font-size: 0.875rem;
+  color: var(--read-text-dim);
+  line-height: 1.55;
+  flex: 1;
+}
 
-.pmk-btn-outline, .pmk-btn-gold {
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  min-height: 44px; padding: 9px 14px; border-radius: 8px; font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer;
+.pmk-btn-outline,
+.pmk-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.pmk-btn-outline { border: 1px solid var(--read-border); background: transparent; color: var(--read-text); }
-.pmk-btn-outline:hover { border-color: var(--read-rule); color: var(--read-heading); }
-.pmk-btn-gold { border: 1px solid var(--accent-gold); background: var(--accent-gold); color: var(--bg-app); font-weight: 700; }
-.pmk-btn-outline:disabled, .pmk-btn-gold:disabled { opacity: 0.6; cursor: wait; }
+.pmk-btn-outline {
+  border: 1px solid var(--read-border);
+  background: transparent;
+  color: var(--read-text);
+}
+.pmk-btn-outline:hover {
+  border-color: var(--read-rule);
+  color: var(--read-heading);
+}
+.pmk-btn-gold {
+  border: 1px solid var(--accent-gold);
+  background: var(--accent-gold);
+  color: var(--bg-app);
+  font-weight: 700;
+}
+.pmk-btn-gold:hover {
+  background: var(--accent-gold-soft);
+  border-color: var(--accent-gold-soft);
+}
+.pmk-btn-outline:disabled,
+.pmk-btn-gold:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
 
-.pmk-err { margin: 0; color: var(--accent-red); font-size: 0.92rem; }
+.pmk-err {
+  margin: 0;
+  color: var(--accent-red);
+  font-size: 0.875rem;
+}
 .pmk-vannam {
-  padding: 18px; border: 1px solid var(--read-rule); border-radius: 12px;
-  background: var(--read-surface); color: var(--read-text);
+  padding-top: 12px;
+  border-top: 1px solid var(--read-rule);
+  color: var(--read-text);
 }
-.pmk-vn-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-.pmk-vn-head h4 { margin: 0; color: var(--read-heading); font-size: 1.08rem; }
-.pmk-vn-intro { margin: 0 0 12px; font-size: 0.94rem; color: var(--read-text-dim); }
-.pmk-months { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@media (min-width: 720px) { .pmk-months { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pmk-vn-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.pmk-vn-head h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--read-heading);
+  font-size: 1.125rem;
+}
+.pmk-vn-cung {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--read-link);
+}
+.pmk-vn-intro {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  color: var(--read-text-dim);
+  max-width: 65ch;
+}
+.pmk-vn-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+.pmk-vn-svg {
+  display: block;
+  width: 100%;
+  min-width: 540px;
+  height: auto;
+}
+.pmk-svg-axis {
+  stroke: var(--read-border);
+  stroke-width: 1.5;
+}
+.pmk-svg-dot {
+  fill: var(--read-border);
+  stroke: var(--read-bg);
+  stroke-width: 1.5;
+}
+.pmk-svg-ring {
+  fill: none;
+  stroke: var(--accent-gold);
+  stroke-width: 1.25;
+  opacity: 0.45;
+}
+.pmk-svg-top,
+.pmk-svg-bot {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  fill: var(--read-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+g.hot .pmk-svg-dot {
+  fill: var(--accent-gold);
+}
+g.hot .pmk-svg-top {
+  fill: var(--read-heading);
+  font-weight: 600;
+}
+.pmk-months {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+  border-top: 1px solid var(--read-border);
+}
+@media (min-width: 720px) {
+  .pmk-months {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 .pmk-month {
-  padding: 10px; border: 1px solid var(--read-border); border-radius: 8px;
-  background: var(--read-bg-soft); display: flex; flex-direction: column; gap: 4px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--read-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
-.pmk-m-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.88rem; }
-.pmk-m-top small { color: var(--read-text-faint); font-size: 0.78rem; }
-.pmk-m-cung { font-weight: 700; font-size: 0.9rem; color: var(--read-heading); }
-.pmk-m-sao { margin: 0; font-size: 0.8rem; color: var(--read-text-dim); }
-.pmk-m-tip { margin: 0; font-size: 0.82rem; line-height: 1.4; }
+.pmk-m-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.pmk-m-top small {
+  color: var(--read-text-dim);
+  font-size: 0.875rem;
+}
+.pmk-m-cung {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--read-heading);
+}
+.pmk-m-sao {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--read-text-dim);
+}
+.pmk-m-tip {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pmk-btn-outline,
+  .pmk-btn-gold {
+    transition: none;
+  }
+}
 </style>

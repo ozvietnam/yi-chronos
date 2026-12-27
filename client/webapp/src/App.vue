@@ -505,7 +505,7 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="app-shell">
-    <section class="workspace">
+    <section class="workspace" :class="{ 'workspace-editorial': !isOwner && tabHien !== 'universe' }">
       <header class="topbar-v2">
         <div class="topbar-brand">
           <div class="brand-glyph">
