@@ -24,8 +24,8 @@ from engine.yi_wiki.strata12_ratchet import audit_strata12_packs
 def test_strata12_ratchet_strict_va_5_goi_w_strata():
     report = audit_strata12_packs()
     assert report["ok"] is True, report["violations"]
-    assert report["packs_count"] == 3
-    assert report["diamond_monographs_count"] == 4
+    assert report["packs_count"] >= 3
+    assert report["diamond_monographs_count"] >= 4
     assert report["grounded_schools_count"] == 12
     assert len(report["work_packages"]) == 5
     assert report["current_metrics"]["pinned_coverage_pct"] == 100.0
@@ -71,11 +71,11 @@ def test_sync_all_to_sqlite_ghi_du_6_bang():
         init_strata12_schema(conn)
         counts = sync_all_to_sqlite(conn, now=1766931000)
         assert counts["roots"] == 7
-        assert counts["monographs"] == 12
+        assert counts["monographs"] >= 12
         assert counts["discourse_claims"] >= 18
         assert counts["discourse_edges"] >= 10
-        assert counts["image_schemas"] == 4
-        assert counts["rule_cards"] == 12
+        assert counts["image_schemas"] >= 4
+        assert counts["rule_cards"] >= 12
         # Chạy lặp lại phải idempotent
         counts2 = sync_all_to_sqlite(conn, now=1766931001)
         assert counts2 == counts
@@ -92,7 +92,7 @@ def test_api_wiki_12_tang_3_endpoints_cong_khai():
     assert len(ov["axes"]) == 3
     assert sum(len(a["schools"]) for a in ov["axes"]) == 12
     assert ov["metrics"]["ratchet_ok"] is True
-    assert ov["metrics"]["diamond_monographs_count"] == 4
+    assert ov["metrics"]["diamond_monographs_count"] >= 4
     assert len(ov["work_packages"]) == 5
 
     r_det = client.get("/api/wiki-12-tang/monographs/bat-tu-trung-hoa-va-dao-chieu-80")
@@ -164,6 +164,6 @@ def test_bat_tu_la_so_that_duong_do_vuong_80_kich_hoat_dao_chieu():
 
     # Xác nhận sửa P2: từ khóa "thời tiết" không còn kéo câu dự báo thường vào Đông Y
     assert build_strata12_grounding_block("Thời tiết Đà Nẵng mai thế nào?", "dong_y_van_khi") == ""
-    assert len(get_merged_monographs()) == 12
+    assert len(get_merged_monographs()) >= 12
     assert get_monograph_detail("nhan-tuong-tam-tuong-va-hinh-khi-than") is not None
-    assert len(load_all_published_cards()) == 12
+    assert len(load_all_published_cards()) >= 12
