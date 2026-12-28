@@ -1,7 +1,7 @@
 """TOC detector — Stage 2.1 of Smart Book Onboarding.
 
 3 strategies (priority order):
-    1. PDF bookmarks (fitz.get_toc()) — fastest + most reliable
+    1. PDF bookmarks (pdf_adapter.get_pdf_bookmarks() via pypdf) — fastest + most reliable
     2. Visual scan for TOC pages (vision OCR of "目录"/"Mục lục" page)
        NOT YET IMPLEMENTED — defer to v2
     3. Keyword scan first N pages for chapter markers
@@ -42,26 +42,21 @@ _CHAPTER_PATTERNS = [
 
 
 def detect_toc_via_bookmarks(pdf_path: Path) -> Optional[dict]:
-    """Extract TOC from PDF bookmarks (fitz.get_toc()).
+    """Extract TOC from PDF bookmarks (via permissive pdf_adapter/pypdf).
 
     Returns dict {strategy, chapters[]} or None if no bookmarks found.
     """
-    import fitz
+    from .pdf_adapter import get_pdf_bookmarks, get_pdf_page_count
 
     pdf_path = Path(pdf_path)
-    doc = fitz.open(pdf_path)
-    try:
-        toc = doc.get_toc()
-        total_pages = doc.page_count
-    finally:
-        doc.close()
-
+    toc = get_pdf_bookmarks(pdf_path)
     if not toc:
         return None
+    total_pages = get_pdf_page_count(pdf_path)
 
     chapters = []
     for entry in toc:
-        # fitz toc entry: [level, title, page] (page is 1-indexed)
+        # pdf_adapter bookmark entry: (level, title, page) (page is 1-indexed)
         level, title, page = entry[0], entry[1].strip(), entry[2]
         # Only collect top-level (level=1) chapters for chunking
         if level != 1:
@@ -101,41 +96,36 @@ def detect_toc_via_keywords(
     Limitation: only works if PDF has text layer (not pure scan).
     For scan PDFs, this won't find anything — return None → fallback.
     """
-    import fitz
+    from .pdf_adapter import extract_pdf_page_text, get_pdf_page_count
 
     pdf_path = Path(pdf_path)
-    doc = fitz.open(pdf_path)
-    try:
-        n_scan = min(scan_first_n, doc.page_count)
-        total_pages = doc.page_count
+    total_pages = get_pdf_page_count(pdf_path)
+    n_scan = min(scan_first_n, total_pages)
 
-        found_chapters: list[dict] = []
-        seen_titles: set = set()
+    found_chapters: list[dict] = []
+    seen_titles: set = set()
 
-        for page_idx in range(n_scan):
-            page = doc.load_page(page_idx)
-            text = page.get_text("text") or ""
-            for line in text.splitlines():
-                line = line.strip()
-                if not line or len(line) > 80:
-                    continue
-                for pattern, _kind in _CHAPTER_PATTERNS:
-                    m = pattern.search(line)
-                    if m:
-                        # Use marker prefix + nearby text as title (max 60 chars)
-                        title = line[:60]
-                        if title in seen_titles:
-                            continue
-                        seen_titles.add(title)
-                        found_chapters.append({
-                            "title": title,
-                            "page_start": page_idx + 1,
-                            "page_end": None,
-                            "level": 1,
-                        })
-                        break
-    finally:
-        doc.close()
+    for page_idx in range(n_scan):
+        text = extract_pdf_page_text(pdf_path, page_idx) or ""
+        for line in text.splitlines():
+            line = line.strip()
+            if not line or len(line) > 80:
+                continue
+            for pattern, _kind in _CHAPTER_PATTERNS:
+                m = pattern.search(line)
+                if m:
+                    # Use marker prefix + nearby text as title (max 60 chars)
+                    title = line[:60]
+                    if title in seen_titles:
+                        continue
+                    seen_titles.add(title)
+                    found_chapters.append({
+                        "title": title,
+                        "page_start": page_idx + 1,
+                        "page_end": None,
+                        "level": 1,
+                    })
+                    break
 
     if not found_chapters:
         return None
@@ -172,7 +162,7 @@ def detect_toc_via_visual(pdf_path: Path) -> Optional[dict]:
 def detect_toc(pdf_path: Path) -> dict:
     """Try all strategies in priority order. Always returns a result
     (falls back to single-chapter "whole book" if nothing found)."""
-    import fitz
+    from .pdf_adapter import get_pdf_page_count
 
     pdf_path = Path(pdf_path)
 
@@ -194,9 +184,7 @@ def detect_toc(pdf_path: Path) -> dict:
         return result
 
     # Fallback: single chapter
-    doc = fitz.open(pdf_path)
-    total = doc.page_count
-    doc.close()
+    total = get_pdf_page_count(pdf_path)
     logger.info(f"📖 TOC fallback: single-chapter (no TOC found, {total} pages)")
     return {
         "strategy": "fallback",

@@ -1,6 +1,6 @@
 """Extract page-1 thumbnail + metadata from PDF.
 
-Uses PyMuPDF (fitz) — already installed in main venv.
+Uses permissive `pdf_adapter` (pypdfium2 + pypdf, lazy-imported).
 """
 from __future__ import annotations
 
@@ -22,24 +22,18 @@ def extract_cover(pdf_path: Path, out_path: Path) -> Path:
     Returns path to written file.
     Raises if PDF can't be opened or has 0 pages.
     """
-    import fitz  # PyMuPDF
     from PIL import Image
+
+    from .pdf_adapter import get_pdf_page_count, render_pdf_page_pil
 
     pdf_path = Path(pdf_path)
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    doc = fitz.open(pdf_path)
-    try:
-        if doc.page_count == 0:
-            raise ValueError(f"PDF has 0 pages: {pdf_path}")
-        page = doc.load_page(0)
-        # Render at 2x zoom for crisp thumbnail
-        mat = fitz.Matrix(2.0, 2.0)
-        pix = page.get_pixmap(matrix=mat, alpha=False)
-        img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-    finally:
-        doc.close()
+    if get_pdf_page_count(pdf_path) == 0:
+        raise ValueError(f"PDF has 0 pages: {pdf_path}")
+    # Render at 2x zoom for crisp thumbnail
+    img = render_pdf_page_pil(pdf_path, 0, scale=2.0)
 
     # Resize maintaining aspect ratio, fit within COVER_WIDTH × COVER_HEIGHT
     img.thumbnail((COVER_WIDTH, COVER_HEIGHT), Image.Resampling.LANCZOS)
@@ -53,19 +47,15 @@ def extract_pdf_metadata(pdf_path: Path) -> dict:
 
     Returns dict (all fields may be None except page_count).
     """
-    import fitz
+    from .pdf_adapter import get_pdf_metadata
 
     pdf_path = Path(pdf_path)
-    doc = fitz.open(pdf_path)
-    try:
-        meta = doc.metadata or {}
-        page_count = doc.page_count
-    finally:
-        doc.close()
+    meta = get_pdf_metadata(pdf_path)
+    page_count = meta["page_count"]
 
     # Try to parse year from creationDate (format: "D:20230515120000+00'00'")
     year: Optional[int] = None
-    creation = meta.get("creationDate", "")
+    creation = meta.get("creation_date") or ""
     if creation.startswith("D:") and len(creation) >= 6:
         try:
             year = int(creation[2:6])
@@ -74,8 +64,8 @@ def extract_pdf_metadata(pdf_path: Path) -> dict:
 
     return {
         "page_count": page_count,
-        "title": (meta.get("title") or "").strip() or None,
-        "author": (meta.get("author") or "").strip() or None,
+        "title": meta.get("title"),
+        "author": meta.get("author"),
         "year": year,
         "raw_metadata": meta,
     }

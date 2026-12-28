@@ -6434,15 +6434,18 @@ UPLOAD_TEMP_ROOT = PUBLISHING_PROJECT_ROOT / "tmp_uploads"
 
 
 @app.get("/api/yi-publishing/books")
-def yi_publishing_books() -> dict:
+def yi_publishing_books(hide_test: bool = False) -> dict:
     """List all books from books_store, merged with MinerU output detection.
 
-    Returns enhanced fields: cover_url, progress, stage, active_job_id.
+    Returns enhanced fields: cover_url, progress, stage, active_job_id, is_test_fragment.
+    Set `hide_test=true` to omit obvious smoke-test slices (e.g. `q3-first5`, `q3-pages6-15`).
     For books found in MinerU output but not in books_store, auto-register
     a stub entry (migration backward-compat).
     """
     from engine.yi_publishing.books_store import get_store
+    from engine.yi_publishing.five_layer_page import dich_lai_stats
     from engine.yi_publishing.jobs import get_default_store as get_jobs_store
+    from engine.yi_publishing.semantic_reflow import is_test_fragment_book
 
     store = get_store()
     jobs_store = get_jobs_store()
@@ -6470,6 +6473,9 @@ def yi_publishing_books() -> dict:
 
     books = []
     for b in store.load_books():
+        is_test = is_test_fragment_book(b["book_id"])
+        if hide_test and is_test:
+            continue
         # Build cover URL if cover exists
         cover_url = None
         cp = b.get("cover_path")
@@ -6483,9 +6489,13 @@ def yi_publishing_books() -> dict:
         # Find active job
         active_jobs = jobs_store.list_jobs(active=True, book_id=b["book_id"])
         active_job = active_jobs[0] if active_jobs else None
+        has_dich_lai, dich_lai_pages_count = dich_lai_stats(b["book_id"])
 
         books.append({
             **b,
+            "is_test_fragment": is_test,
+            "has_dich_lai": has_dich_lai,
+            "dich_lai_pages_count": dich_lai_pages_count,
             "cover_url": cover_url,
             "active_job_id": active_job["job_id"] if active_job else None,
             "active_job_progress": active_job["progress"] if active_job else None,
@@ -6678,6 +6688,8 @@ def yi_publishing_page_layout(book_id: str, page_num: int) -> dict:
         }
         enriched_regions.append(region_obj)
 
+    from engine.yi_publishing.five_layer_page import build_five_layer_page
+
     return {
         "status": "ok",
         "book_id": book_id,
@@ -6685,6 +6697,7 @@ def yi_publishing_page_layout(book_id: str, page_num: int) -> dict:
         "page_width": page_size[0] if len(page_size) >= 2 else 595,
         "page_height": page_size[1] if len(page_size) >= 2 else 842,
         "regions": enriched_regions,
+        "five_layer": build_five_layer_page(book_id, page_num, enriched_regions),
     }
 
 
