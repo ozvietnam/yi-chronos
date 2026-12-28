@@ -1,0 +1,955 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "diamond_seeds_upgrade",
+  "work_package_id": "W-STRATA-SEEDS-COMPLETE",
+  "title_vi": "Nâng cấp 7 chuyên khảo hạt giống nền lên chuẩn 12 tầng Kim Cương (92/99 -> 100%)",
+  "monographs": [
+    {
+      "slug": "ha-lac-so-vang-thuan-tri-lai-nghich",
+      "kind": "PRINCIPLE",
+      "school": "ha_lac",
+      "title_vi": "Tổng kết quá khứ đi xuôi, dò biến tương lai truy ngược",
+      "title_zh": "河洛精蘊・數往順知來逆",
+      "cts_urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:13947-13964",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "數往者順，知來者逆，是故易逆數也。",
+      "summary_vi": "Chuỗi đã qua đọc xuôi theo vết lịch sử; rủi ro ở pha đảo chiều phải truy ngược từ hệ quả về tiền đề hiện tại.",
+      "source_note_vi": "Nâng cấp hạt giống nền strata12_seeds.py lên chuẩn 12 tầng Kim Cương (giữ nguyên slug, cts_urn, source_quote_zh và thẻ luật gốc). Chưa có dấu hiệu biến cục — vẫn tổng kết theo chuỗi lịch sử đi xuôi.",
+      "author_context": {
+        "era_vi": "Thời Thanh (Giang Vĩnh biên soạn)",
+        "authors_vi": "Giang Vĩnh — Hà Lạc Tinh Uẩn (dẫn Chu Dịch Hệ Từ)",
+        "foundational_axioms_vi": "Cấu trúc đã qua đi thuận chiều tích lũy; dự báo điểm ngoặt phải suy ngược từ hệ quả về tiền đề.",
+        "polemical_target_vi": "Phản biện lối ngoại suy thẳng quá khứ sang tương lai tại các pha chuyển biến."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "數往者順",
+          "han_thuong": "按时间顺序回溯已发生的事实。",
+          "viet_han_viet": "Số vãng giả thuận",
+          "viet_giai_nghia": "Quá khứ đi xuôi: nhìn lại mạch lịch sử để rõ căn nguyên."
+        },
+        {
+          "han_co": "知來者逆",
+          "han_thuong": "面向未来转折需从条件逆推变化。",
+          "viet_han_viet": "Tri lai giả nghịch",
+          "viet_giai_nghia": "Tương lai truy ngược: dò tiền đề hiện tại thay vì chép lại quá khứ."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "數往者順，知來者逆，是故易逆數也。",
+          "implicit_premise_vi": "Cấu trúc đã qua đi thuận chiều tích lũy; dự báo điểm ngoặt phải suy ngược từ hệ quả về tiền đề.",
+          "modern_meaning_vi": "Chuỗi đã qua đọc xuôi theo vết lịch sử; rủi ro ở pha đảo chiều phải truy ngược từ hệ quả về tiền đề hiện tại."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Trình bày theo kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng (ADR-0002). Chưa có dấu hiệu biến cục — vẫn tổng kết theo chuỗi lịch sử đi xuôi.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-seed-ha-lac-so-vang-thu-q1",
+          "claim_type": "QUESTION",
+          "school": "ha_lac",
+          "statement_vi": "Ý nghĩa nền tảng của 'Tổng kết quá khứ đi xuôi, dò biến tương lai truy ngược' là gì?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-ha-lac-so-vang-thu-c1",
+          "claim_type": "CLAIM",
+          "school": "ha_lac",
+          "statement_vi": "Chuỗi đã qua đọc xuôi theo vết lịch sử; rủi ro ở pha đảo chiều phải truy ngược từ hệ quả về tiền đề hiện tại.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-ha-lac-so-vang-thu-e1",
+          "claim_type": "EVIDENCE",
+          "school": "ha_lac",
+          "statement_vi": "Nguyên văn hạt giống từ Giang Vĩnh — Hà Lạc Tinh Uẩn (dẫn Chu Dịch Hệ Từ).",
+          "source_urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:13947-13964",
+          "source_quote_zh": "數往者順，知來者逆，是故易逆數也。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-ha-lac-so-vang-thu-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "ha_lac",
+          "statement_vi": "Khi xuất hiện biến cố đảo chiều, chỉ chép lại dữ liệu cũ sẽ dẫn tới dự đoán lệch pha.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-seed-ha-lac-so-vang-thu-e1",
+          "to_claim_id": "clm-seed-ha-lac-so-vang-thu-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn hạt giống nền strata12_seeds.py."
+        },
+        {
+          "from_claim_id": "clm-seed-ha-lac-so-vang-thu-rev1",
+          "to_claim_id": "clm-seed-ha-lac-so-vang-thu-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ranh giới cảnh báo áp dụng sai."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "PHASE_WAVE_12",
+        "title_vi": "Tổng kết quá khứ đi xuôi, dò biến tương lai truy ngược",
+        "source_image_vi": "Cấu trúc đã qua đi thuận chiều tích lũy; dự báo điểm ngoặt phải suy ngược từ hệ quả về tiền đề.",
+        "nodes": [
+          {
+            "label_vi": "Số vãng giả thuận",
+            "role": "khái niệm gốc"
+          },
+          {
+            "label_vi": "Tri lai giả nghịch",
+            "role": "trục đối ứng"
+          },
+          {
+            "label_vi": "Ranh giới",
+            "role": "chống lạm dụng"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "quan hệ"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Số vãng giả thuận",
+            "modern": "Quá khứ đi xuôi: nhìn lại mạch lịch sử để rõ căn nguyên."
+          },
+          {
+            "ancient": "Tri lai giả nghịch",
+            "modern": "Tương lai truy ngược: dò tiền đề hiện tại thay vì chép lại quá khứ."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "thiet-ban-phan-biet-vi-va-so",
+      "kind": "CONCEPT",
+      "school": "thiet_ban",
+      "title_vi": "Phân biệt rõ thứ tự vị trí (vị) và trọng số đếm (số)",
+      "title_zh": "河洛精蘊・位與數",
+      "cts_urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:7241-7283",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "CU_DAU_DA_NGHIA"
+      ],
+      "source_quote_zh": "朱子謂其位則太陽一、少陰二、少陽三、太陰四。其數則太陽九、少陰八、少陽七、太陰六。",
+      "summary_vi": "Cột vị trí xếp thứ tự lớp sinh ra; cột số đo cường độ tính toán. Hạt giống nền Hà Lạc cho Thiết Bản (chưa ghép số điều văn chưa đối chiếu bản in).",
+      "source_note_vi": "Nâng cấp hạt giống nền strata12_seeds.py lên chuẩn 12 tầng Kim Cương (giữ nguyên slug, cts_urn, source_quote_zh và thẻ luật gốc). Cần giữ ghi chú trung thực: chưa ghép số điều văn Thiết Bản khi chưa đối chiếu bản in gốc.",
+      "author_context": {
+        "era_vi": "Thời Thanh (Giang Vĩnh dẫn lời Chu Hy)",
+        "authors_vi": "Hà Lạc Tinh Uẩn — hạt giống nền cho Thiết Bản Thần Số",
+        "foundational_axioms_vi": "Phải tách rạch ròi thứ tự vị trí (vị: 1-2-3-4) với cường độ đếm (số: 9-8-7-6).",
+        "polemical_target_vi": "Phản biện việc lẫn lộn số thứ tự lớp sinh với trọng số tính toán hoặc tự gán số điều văn không có bản in."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "位",
+          "han_thuong": "层级序列位置，非权重值。",
+          "viet_han_viet": "Vị",
+          "viet_giai_nghia": "Thứ tự vị trí sinh ra (1, 2, 3, 4), không phải trọng số đo."
+        },
+        {
+          "han_co": "數",
+          "han_thuong": "用于计算的强度或量值。",
+          "viet_han_viet": "Số",
+          "viet_giai_nghia": "Trọng số đếm dùng để tính toán cường độ (9, 8, 7, 6)."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "朱子謂其位則太陽一、少陰二、少陽三、太陰四。其數則太陽九、少陰八、少陽七、太陰六。",
+          "implicit_premise_vi": "Phải tách rạch ròi thứ tự vị trí (vị: 1-2-3-4) với cường độ đếm (số: 9-8-7-6).",
+          "modern_meaning_vi": "Cột vị trí xếp thứ tự lớp sinh ra; cột số đo cường độ tính toán. Hạt giống nền Hà Lạc cho Thiết Bản (chưa ghép số điều văn chưa đối chiếu bản in)."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Trình bày theo kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng (ADR-0002). Cần giữ ghi chú trung thực: chưa ghép số điều văn Thiết Bản khi chưa đối chiếu bản in gốc.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-seed-thiet-ban-phan-bie-q1",
+          "claim_type": "QUESTION",
+          "school": "thiet_ban",
+          "statement_vi": "Ý nghĩa nền tảng của 'Phân biệt rõ thứ tự vị trí (vị) và trọng số đếm (số)' là gì?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-thiet-ban-phan-bie-c1",
+          "claim_type": "CLAIM",
+          "school": "thiet_ban",
+          "statement_vi": "Cột vị trí xếp thứ tự lớp sinh ra; cột số đo cường độ tính toán. Hạt giống nền Hà Lạc cho Thiết Bản (chưa ghép số điều văn chưa đối chiếu bản in).",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-thiet-ban-phan-bie-e1",
+          "claim_type": "EVIDENCE",
+          "school": "thiet_ban",
+          "statement_vi": "Nguyên văn hạt giống từ Hà Lạc Tinh Uẩn — hạt giống nền cho Thiết Bản Thần Số.",
+          "source_urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:7241-7283",
+          "source_quote_zh": "朱子謂其位則太陽一、少陰二、少陽三、太陰四。其數則太陽九、少陰八、少陽七、太陰六。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-thiet-ban-phan-bie-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "thiet_ban",
+          "statement_vi": "Tuyệt đối cấm gộp vị và số hoặc bịa số điều văn không kiểm chứng được bản in gốc.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-seed-thiet-ban-phan-bie-e1",
+          "to_claim_id": "clm-seed-thiet-ban-phan-bie-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn hạt giống nền strata12_seeds.py."
+        },
+        {
+          "from_claim_id": "clm-seed-thiet-ban-phan-bie-rev1",
+          "to_claim_id": "clm-seed-thiet-ban-phan-bie-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ranh giới cảnh báo áp dụng sai."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "CONTAINER_BOUNDARY",
+        "title_vi": "Phân biệt rõ thứ tự vị trí (vị) và trọng số đếm (số)",
+        "source_image_vi": "Phải tách rạch ròi thứ tự vị trí (vị: 1-2-3-4) với cường độ đếm (số: 9-8-7-6).",
+        "nodes": [
+          {
+            "label_vi": "Vị",
+            "role": "khái niệm gốc"
+          },
+          {
+            "label_vi": "Số",
+            "role": "trục đối ứng"
+          },
+          {
+            "label_vi": "Ranh giới",
+            "role": "chống lạm dụng"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "quan hệ"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Vị",
+            "modern": "Thứ tự vị trí sinh ra (1, 2, 3, 4), không phải trọng số đo."
+          },
+          {
+            "ancient": "Số",
+            "modern": "Trọng số đếm dùng để tính toán cường độ (9, 8, 7, 6)."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "chu-dich-cat-hung-trinh-thang",
+      "kind": "PRINCIPLE",
+      "school": "chu_dich",
+      "title_vi": "Cát và hung nằm ở thế giữ chính đạo vững vàng (Trinh thắng)",
+      "title_zh": "周易・繫辭下",
+      "cts_urn": "urn:yi:wikisource:chu-dich-mai-hoa:p9:201-210",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E7%B9%AB%E8%BE%AD%E4%B8%8B",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "TINH_LUOC",
+        "TA_TUONG_NGON_LY"
+      ],
+      "source_quote_zh": "吉凶者，貞勝者也。",
+      "summary_vi": "Thuận hay nghịch không phải may rủi ban phát mà là tương quan được mất; giữ chính đạo và phòng bị ở lúc thịnh mới bền.",
+      "source_note_vi": "Nâng cấp hạt giống nền strata12_seeds.py lên chuẩn 12 tầng Kim Cương (giữ nguyên slug, cts_urn, source_quote_zh và thẻ luật gốc). Nhấn mạnh tính chủ động giữ chính đạo như kinh nghiệm quan sát cổ nhân (ADR-0002).",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc – Tây Hán",
+        "authors_vi": "Chu Dịch — Hệ Từ Hạ",
+        "foundational_axioms_vi": "Cát hung được phân định bởi thế giữ chính đạo bền bỉ chứ không phải may rủi ban phát.",
+        "polemical_target_vi": "Phản biện thái độ phó mặc số phận hoặc chủ quan buông lỏng khi đang ở thế thuận."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "吉凶",
+          "han_thuong": "得失相权的动态结果。",
+          "viet_han_viet": "Cát hung",
+          "viet_giai_nghia": "Tương quan được mất trong hoàn cảnh cụ thể, không phải án lệnh cố định."
+        },
+        {
+          "han_co": "貞勝",
+          "han_thuong": "坚守正道方能稳住局面。",
+          "viet_han_viet": "Trinh thắng",
+          "viet_giai_nghia": "Giữ vững chính đạo và kỷ luật để đi qua biến động bền bỉ."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "吉凶者，貞勝者也。",
+          "implicit_premise_vi": "Cát hung được phân định bởi thế giữ chính đạo bền bỉ chứ không phải may rủi ban phát.",
+          "modern_meaning_vi": "Thuận hay nghịch không phải may rủi ban phát mà là tương quan được mất; giữ chính đạo và phòng bị ở lúc thịnh mới bền."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Nhấn mạnh tính chủ động giữ chính đạo như kinh nghiệm quan sát cổ nhân (ADR-0002).",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-seed-chu-dich-cat-hung--q1",
+          "claim_type": "QUESTION",
+          "school": "chu_dich",
+          "statement_vi": "Ý nghĩa nền tảng của 'Cát và hung nằm ở thế giữ chính đạo vững vàng (Trinh thắng)' là gì?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-chu-dich-cat-hung--c1",
+          "claim_type": "CLAIM",
+          "school": "chu_dich",
+          "statement_vi": "Thuận hay nghịch không phải may rủi ban phát mà là tương quan được mất; giữ chính đạo và phòng bị ở lúc thịnh mới bền.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-chu-dich-cat-hung--e1",
+          "claim_type": "EVIDENCE",
+          "school": "chu_dich",
+          "statement_vi": "Nguyên văn hạt giống từ Chu Dịch — Hệ Từ Hạ.",
+          "source_urn": "urn:yi:wikisource:chu-dich-mai-hoa:p9:201-210",
+          "source_quote_zh": "吉凶者，貞勝者也。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-chu-dich-cat-hung--rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "chu_dich",
+          "statement_vi": "Khi buông lỏng kỷ luật hoặc kiêu mạn ở lúc thuận, thế cát dễ chuyển sang hao tổn.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-seed-chu-dich-cat-hung--e1",
+          "to_claim_id": "clm-seed-chu-dich-cat-hung--c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn hạt giống nền strata12_seeds.py."
+        },
+        {
+          "from_claim_id": "clm-seed-chu-dich-cat-hung--rev1",
+          "to_claim_id": "clm-seed-chu-dich-cat-hung--c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ranh giới cảnh báo áp dụng sai."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "BALANCE_FULCRUM",
+        "title_vi": "Cát và hung nằm ở thế giữ chính đạo vững vàng (Trinh thắng)",
+        "source_image_vi": "Cát hung được phân định bởi thế giữ chính đạo bền bỉ chứ không phải may rủi ban phát.",
+        "nodes": [
+          {
+            "label_vi": "Cát hung",
+            "role": "khái niệm gốc"
+          },
+          {
+            "label_vi": "Trinh thắng",
+            "role": "trục đối ứng"
+          },
+          {
+            "label_vi": "Ranh giới",
+            "role": "chống lạm dụng"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "quan hệ"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Cát hung",
+            "modern": "Tương quan được mất trong hoàn cảnh cụ thể, không phải án lệnh cố định."
+          },
+          {
+            "ancient": "Trinh thắng",
+            "modern": "Giữ vững chính đạo và kỷ luật để đi qua biến động bền bỉ."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ky-mon-an-truc-chi-huy-luc-nghi",
+      "kind": "PRINCIPLE",
+      "school": "ky_mon",
+      "title_vi": "Ẩn trục chỉ huy dưới Lục nghi để giảm xung lực trực diện",
+      "title_zh": "奇門遁甲統宗・遁甲",
+      "cts_urn": "urn:yi:wikisource:ky-mon-don-giap-co:p2:9-44",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E7%B5%B1%E5%AE%97",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "TA_KHAC",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY"
+      ],
+      "source_quote_zh": "遁甲为兵而设，为阴象，为诡道，故取诸遁，谓其遁于六仪之下而不见其形也。",
+      "summary_vi": "Kỳ Môn phối trí theo mô hình ẩn trục trọng yếu trong lớp đệm Lục nghi và bảo vệ bởi Tam kỳ theo thời điểm.",
+      "source_note_vi": "Nâng cấp hạt giống nền strata12_seeds.py lên chuẩn 12 tầng Kim Cương (giữ nguyên slug, cts_urn, source_quote_zh và thẻ luật gốc). Chỉ tham chiếu như mô hình bố trí chiến lược không gian–thời điểm cổ điển (ADR-0002).",
+      "author_context": {
+        "era_vi": "Thời Minh – Thanh (truyền bản Kỳ Môn Độn Giáp Thống Tông)",
+        "authors_vi": "Kỳ Môn Độn Giáp Thống Tông",
+        "foundational_axioms_vi": "Bố trí trọng tâm chỉ huy dưới lớp đệm Lục nghi nhằm tránh va chạm trực diện và giữ linh hoạt.",
+        "polemical_target_vi": "Phản biện lối phô bày toàn bộ nguồn lực cốt lõi ở tuyến đầu thiếu lớp bảo vệ."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "遁甲",
+          "han_thuong": "将核心中枢隐于保护层之下。",
+          "viet_han_viet": "Độn giáp",
+          "viet_giai_nghia": "Giấu trục chủ đạo (Giáp) sau lớp đệm Lục nghi để giảm xung lực trực diện."
+        },
+        {
+          "han_co": "六儀",
+          "han_thuong": "作为掩护与缓冲层的六干配置。",
+          "viet_han_viet": "Lục nghi",
+          "viet_giai_nghia": "Sáu can đóng vai lớp đệm điều phối và che chắn trong bàn Kỳ Môn."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "遁甲为兵而设，为阴象，为诡道，故取诸遁，谓其遁于六仪之下而不见其形也。",
+          "implicit_premise_vi": "Bố trí trọng tâm chỉ huy dưới lớp đệm Lục nghi nhằm tránh va chạm trực diện và giữ linh hoạt.",
+          "modern_meaning_vi": "Kỳ Môn phối trí theo mô hình ẩn trục trọng yếu trong lớp đệm Lục nghi và bảo vệ bởi Tam kỳ theo thời điểm."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Chỉ tham chiếu như mô hình bố trí chiến lược không gian–thời điểm cổ điển (ADR-0002).",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-seed-ky-mon-an-truc-chi-q1",
+          "claim_type": "QUESTION",
+          "school": "ky_mon",
+          "statement_vi": "Ý nghĩa nền tảng của 'Ẩn trục chỉ huy dưới Lục nghi để giảm xung lực trực diện' là gì?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-ky-mon-an-truc-chi-c1",
+          "claim_type": "CLAIM",
+          "school": "ky_mon",
+          "statement_vi": "Kỳ Môn phối trí theo mô hình ẩn trục trọng yếu trong lớp đệm Lục nghi và bảo vệ bởi Tam kỳ theo thời điểm.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-ky-mon-an-truc-chi-e1",
+          "claim_type": "EVIDENCE",
+          "school": "ky_mon",
+          "statement_vi": "Nguyên văn hạt giống từ Kỳ Môn Độn Giáp Thống Tông.",
+          "source_urn": "urn:yi:wikisource:ky-mon-don-giap-co:p2:9-44",
+          "source_quote_zh": "遁甲为兵而设，为阴象，为诡道，故取诸遁，谓其遁于六仪之下而不见其形也。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-ky-mon-an-truc-chi-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "ky_mon",
+          "statement_vi": "Khi lớp đệm bị phá vỡ hoặc lộ trục chỉ huy trực diện, ưu thế bảo toàn suy giảm nhanh.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-seed-ky-mon-an-truc-chi-e1",
+          "to_claim_id": "clm-seed-ky-mon-an-truc-chi-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn hạt giống nền strata12_seeds.py."
+        },
+        {
+          "from_claim_id": "clm-seed-ky-mon-an-truc-chi-rev1",
+          "to_claim_id": "clm-seed-ky-mon-an-truc-chi-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ranh giới cảnh báo áp dụng sai."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "CONTAINER_BOUNDARY",
+        "title_vi": "Ẩn trục chỉ huy dưới Lục nghi để giảm xung lực trực diện",
+        "source_image_vi": "Bố trí trọng tâm chỉ huy dưới lớp đệm Lục nghi nhằm tránh va chạm trực diện và giữ linh hoạt.",
+        "nodes": [
+          {
+            "label_vi": "Độn giáp",
+            "role": "khái niệm gốc"
+          },
+          {
+            "label_vi": "Lục nghi",
+            "role": "trục đối ứng"
+          },
+          {
+            "label_vi": "Ranh giới",
+            "role": "chống lạm dụng"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "quan hệ"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Độn giáp",
+            "modern": "Giấu trục chủ đạo (Giáp) sau lớp đệm Lục nghi để giảm xung lực trực diện."
+          },
+          {
+            "ancient": "Lục nghi",
+            "modern": "Sáu can đóng vai lớp đệm điều phối và che chắn trong bàn Kỳ Môn."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "hoang-cuc-quan-vat-ba-tang",
+      "kind": "PRINCIPLE",
+      "school": "hoang_cuc",
+      "title_vi": "Quan vật ba tầng: không chỉ bằng mắt, mà bằng tâm và bằng lý",
+      "title_zh": "皇極經世・卷十二・觀物",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:6226-6268",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%BA%8C",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "天所以謂之觀物者，非以目觀之也。非觀之以目，而觀之以心也。非觀之以心、而觀之以理也。",
+      "summary_vi": "Đi từ hiện tượng cảm quan lên cơ chế quy luật khách quan để khử thiên kiến cá nhân khi đọc chu kỳ thịnh suy.",
+      "source_note_vi": "Nâng cấp hạt giống nền strata12_seeds.py lên chuẩn 12 tầng Kim Cương (giữ nguyên slug, cts_urn, source_quote_zh và thẻ luật gốc). Khung phương pháp luận chống thiên kiến khi đọc các chu kỳ biến động (ADR-0002).",
+      "author_context": {
+        "era_vi": "Thời Bắc Tống (1011–1077)",
+        "authors_vi": "Thiệu Ung — Hoàng Cực Kinh Thế (quyển 12, Quan Vật)",
+        "foundational_axioms_vi": "Đi từ quan sát bằng mắt lên tâm cảm rồi nâng tới quy luật khách quan (lý) để bớt thiên kiến.",
+        "polemical_target_vi": "Phản biện lối đánh giá chỉ dựa vào cảm giác nhất thời hoặc ấn tượng bề mặt."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "觀物",
+          "han_thuong": "按目、心、理三层递进审视事物。",
+          "viet_han_viet": "Quan vật",
+          "viet_giai_nghia": "Quan sát sự vật ba tầng: dữ kiện mắt thấy, liên hệ tâm nghiệm và cơ chế quy luật."
+        },
+        {
+          "han_co": "以理觀之",
+          "han_thuong": "超越主观好恶的客观规律视角。",
+          "viet_han_viet": "Dĩ lý quan chi",
+          "viet_giai_nghia": "Dùng lý khách quan kiểm chứng lại cả giác quan lẫn cảm xúc chủ quan."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "天所以謂之觀物者，非以目觀之也。非觀之以目，而觀之以心也。非觀之以心、而觀之以理也。",
+          "implicit_premise_vi": "Đi từ quan sát bằng mắt lên tâm cảm rồi nâng tới quy luật khách quan (lý) để bớt thiên kiến.",
+          "modern_meaning_vi": "Đi từ hiện tượng cảm quan lên cơ chế quy luật khách quan để khử thiên kiến cá nhân khi đọc chu kỳ thịnh suy."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Khung phương pháp luận chống thiên kiến khi đọc các chu kỳ biến động (ADR-0002).",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-seed-hoang-cuc-quan-vat-q1",
+          "claim_type": "QUESTION",
+          "school": "hoang_cuc",
+          "statement_vi": "Ý nghĩa nền tảng của 'Quan vật ba tầng: không chỉ bằng mắt, mà bằng tâm và bằng lý' là gì?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-hoang-cuc-quan-vat-c1",
+          "claim_type": "CLAIM",
+          "school": "hoang_cuc",
+          "statement_vi": "Đi từ hiện tượng cảm quan lên cơ chế quy luật khách quan để khử thiên kiến cá nhân khi đọc chu kỳ thịnh suy.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-hoang-cuc-quan-vat-e1",
+          "claim_type": "EVIDENCE",
+          "school": "hoang_cuc",
+          "statement_vi": "Nguyên văn hạt giống từ Thiệu Ung — Hoàng Cực Kinh Thế (quyển 12, Quan Vật).",
+          "source_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:6226-6268",
+          "source_quote_zh": "天所以謂之觀物者，非以目觀之也。非觀之以目，而觀之以心也。非觀之以心、而觀之以理也。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-hoang-cuc-quan-vat-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "hoang_cuc",
+          "statement_vi": "Nếu dừng ở tầng cảm tính hoặc mắt thấy bề nổi thì dễ mắc sai lệch xác nhận.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-seed-hoang-cuc-quan-vat-e1",
+          "to_claim_id": "clm-seed-hoang-cuc-quan-vat-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn hạt giống nền strata12_seeds.py."
+        },
+        {
+          "from_claim_id": "clm-seed-hoang-cuc-quan-vat-rev1",
+          "to_claim_id": "clm-seed-hoang-cuc-quan-vat-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ranh giới cảnh báo áp dụng sai."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Quan vật ba tầng: không chỉ bằng mắt, mà bằng tâm và bằng lý",
+        "source_image_vi": "Đi từ quan sát bằng mắt lên tâm cảm rồi nâng tới quy luật khách quan (lý) để bớt thiên kiến.",
+        "nodes": [
+          {
+            "label_vi": "Quan vật",
+            "role": "khái niệm gốc"
+          },
+          {
+            "label_vi": "Dĩ lý quan chi",
+            "role": "trục đối ứng"
+          },
+          {
+            "label_vi": "Ranh giới",
+            "role": "chống lạm dụng"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "quan hệ"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Quan vật",
+            "modern": "Quan sát sự vật ba tầng: dữ kiện mắt thấy, liên hệ tâm nghiệm và cơ chế quy luật."
+          },
+          {
+            "ancient": "Dĩ lý quan chi",
+            "modern": "Dùng lý khách quan kiểm chứng lại cả giác quan lẫn cảm xúc chủ quan."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "phong-thuy-hinh-the-va-khi",
+      "kind": "PRINCIPLE",
+      "school": "phong_thuy",
+      "title_vi": "Hình thế là dáng dừng đi, khí là động lực tụ tán",
+      "title_zh": "葬書・形勢與氣",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p4:1060-1092",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "地行則氣行，地止則氣止。行與止者，形勢也，所以行之止之者，氣也；",
+      "summary_vi": "Khảo sát không gian phải đi song song thực địa hữu hình (Loan đầu) và chu kỳ luân chuyển (Lý khí).",
+      "source_note_vi": "Nâng cấp hạt giống nền strata12_seeds.py lên chuẩn 12 tầng Kim Cương (giữ nguyên slug, cts_urn, source_quote_zh và thẻ luật gốc). Đọc như kinh nghiệm quan sát môi trường sống của cổ nhân có xác suất đúng/gần đúng (ADR-0002).",
+      "author_context": {
+        "era_vi": "Thời Tấn – Đường (truyền bản Táng Thư quy cho Quách Phác)",
+        "authors_vi": "Quách Phác (truyền bản) — Táng Thư",
+        "foundational_axioms_vi": "Khảo sát không gian song hành giữa dáng địa hình hữu hình (hình thế) và động lực tụ tán (khí).",
+        "polemical_target_vi": "Phản biện lối chỉ xem bề mặt hình khối mà bỏ qua hướng gió, thoát nước và luân chuyển không gian."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "形勢",
+          "han_thuong": "地形走向与停驻的可见形态。",
+          "viet_han_viet": "Hình thế",
+          "viet_giai_nghia": "Dáng đi và dừng hữu hình của địa hình, mặt bằng công trình."
+        },
+        {
+          "han_co": "氣",
+          "han_thuong": "推动聚散流通的环境动力学要素。",
+          "viet_han_viet": "Khí",
+          "viet_giai_nghia": "Dòng luân chuyển gió, nước, ánh sáng và vi khí hậu quanh khu đất."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "地行則氣行，地止則氣止。行與止者，形勢也，所以行之止之者，氣也；",
+          "implicit_premise_vi": "Khảo sát không gian song hành giữa dáng địa hình hữu hình (hình thế) và động lực tụ tán (khí).",
+          "modern_meaning_vi": "Khảo sát không gian phải đi song song thực địa hữu hình (Loan đầu) và chu kỳ luân chuyển (Lý khí)."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Đọc như kinh nghiệm quan sát môi trường sống của cổ nhân có xác suất đúng/gần đúng (ADR-0002).",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-seed-phong-thuy-hinh-th-q1",
+          "claim_type": "QUESTION",
+          "school": "phong_thuy",
+          "statement_vi": "Ý nghĩa nền tảng của 'Hình thế là dáng dừng đi, khí là động lực tụ tán' là gì?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-phong-thuy-hinh-th-c1",
+          "claim_type": "CLAIM",
+          "school": "phong_thuy",
+          "statement_vi": "Khảo sát không gian phải đi song song thực địa hữu hình (Loan đầu) và chu kỳ luân chuyển (Lý khí).",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-phong-thuy-hinh-th-e1",
+          "claim_type": "EVIDENCE",
+          "school": "phong_thuy",
+          "statement_vi": "Nguyên văn hạt giống từ Quách Phác (truyền bản) — Táng Thư.",
+          "source_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p4:1060-1092",
+          "source_quote_zh": "地行則氣行，地止則氣止。行與止者，形勢也，所以行之止之者，氣也；",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-phong-thuy-hinh-th-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "phong_thuy",
+          "statement_vi": "Nếu tách rời hình thế khỏi luồng lưu thông khí thì đánh giá mất tính toàn diện.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-seed-phong-thuy-hinh-th-e1",
+          "to_claim_id": "clm-seed-phong-thuy-hinh-th-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn hạt giống nền strata12_seeds.py."
+        },
+        {
+          "from_claim_id": "clm-seed-phong-thuy-hinh-th-rev1",
+          "to_claim_id": "clm-seed-phong-thuy-hinh-th-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ranh giới cảnh báo áp dụng sai."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "ROOT_BRANCH_FLOW",
+        "title_vi": "Hình thế là dáng dừng đi, khí là động lực tụ tán",
+        "source_image_vi": "Khảo sát không gian song hành giữa dáng địa hình hữu hình (hình thế) và động lực tụ tán (khí).",
+        "nodes": [
+          {
+            "label_vi": "Hình thế",
+            "role": "khái niệm gốc"
+          },
+          {
+            "label_vi": "Khí",
+            "role": "trục đối ứng"
+          },
+          {
+            "label_vi": "Ranh giới",
+            "role": "chống lạm dụng"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "quan hệ"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Hình thế",
+            "modern": "Dáng đi và dừng hữu hình của địa hình, mặt bằng công trình."
+          },
+          {
+            "ancient": "Khí",
+            "modern": "Dòng luân chuyển gió, nước, ánh sáng và vi khí hậu quanh khu đất."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "dong-y-thien-dia-doanh-hu-tieu-tuc",
+      "kind": "CONCEPT",
+      "school": "dong_y_van_khi",
+      "title_vi": "Nhịp vơi đầy theo tiết khí (nền chung cho Ngũ vận Lục khí)",
+      "title_zh": "周易・豐・彖傳",
+      "cts_urn": "urn:yi:wikisource:chu-dich-phong:toan-truyen",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E8%B1%90",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY"
+      ],
+      "source_quote_zh": "天地盈虛，與時消息，而況于人乎？",
+      "summary_vi": "Khung nhận thức nhịp sinh học điều hòa theo mùa tiết (chỉ tham chiếu tự theo dõi sức khỏe, không thay chẩn đoán y khoa; chờ W05 nạp nguyên văn Hoàng Đế Nội Kinh).",
+      "source_note_vi": "Nâng cấp hạt giống nền strata12_seeds.py lên chuẩn 12 tầng Kim Cương (giữ nguyên slug, cts_urn, source_quote_zh và thẻ luật gốc). Hạt giống nền chung; đã bồi đắp trực tiếp 8 quy luật Hoàng Đế Nội Kinh — Tố Vấn từ W05. Không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc – Tây Hán (hạt giống nền chung, đã được W05 bổ sung 8 quy luật Tố Vấn)",
+        "authors_vi": "Chu Dịch — quẻ Phong (Thoán truyện)",
+        "foundational_axioms_vi": "Vạn vật và con người đều chịu nhịp vơi đầy theo mùa tiết; điều độ sinh hoạt nương theo chu kỳ.",
+        "polemical_target_vi": "Phản biện lối giữ nguyên một nhịp gắng sức bất biến quanh năm bỏ qua giới hạn sinh học."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "盈虛",
+          "han_thuong": "盛满与亏缺的周期性变化。",
+          "viet_han_viet": "Doanh hư",
+          "viet_giai_nghia": "Nhịp vơi đầy luân phiên theo mùa, không cực nào đứng yên mãi."
+        },
+        {
+          "han_co": "消息",
+          "han_thuong": "消退与滋长的交替节奏。",
+          "viet_han_viet": "Tiêu tức",
+          "viet_giai_nghia": "Quá trình suy giảm và sinh trưởng xen kẽ trong chu kỳ thời gian."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "天地盈虛，與時消息，而況于人乎？",
+          "implicit_premise_vi": "Vạn vật và con người đều chịu nhịp vơi đầy theo mùa tiết; điều độ sinh hoạt nương theo chu kỳ.",
+          "modern_meaning_vi": "Khung nhận thức nhịp sinh học điều hòa theo mùa tiết (chỉ tham chiếu tự theo dõi sức khỏe, không thay chẩn đoán y khoa; chờ W05 nạp nguyên văn Hoàng Đế Nội Kinh)."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Trình bày theo kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng (ADR-0002). Hạt giống nền chung; đã bồi đắp trực tiếp 8 quy luật Hoàng Đế Nội Kinh — Tố Vấn từ W05. Không thay chẩn đoán y khoa.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-seed-dong-y-thien-dia-d-q1",
+          "claim_type": "QUESTION",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Ý nghĩa nền tảng của 'Nhịp vơi đầy theo tiết khí (nền chung cho Ngũ vận Lục khí)' là gì?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-dong-y-thien-dia-d-c1",
+          "claim_type": "CLAIM",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Khung nhận thức nhịp sinh học điều hòa theo mùa tiết (chỉ tham chiếu tự theo dõi sức khỏe, không thay chẩn đoán y khoa; chờ W05 nạp nguyên văn Hoàng Đế Nội Kinh).",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-dong-y-thien-dia-d-e1",
+          "claim_type": "EVIDENCE",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Nguyên văn hạt giống từ Chu Dịch — quẻ Phong (Thoán truyện).",
+          "source_urn": "urn:yi:wikisource:chu-dich-phong:toan-truyen",
+          "source_quote_zh": "天地盈虛，與時消息，而況于人乎？",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-seed-dong-y-thien-dia-d-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Chống lại nhịp mùa tiết kéo dài dễ dẫn tới suy kiệt nền tảng phục hồi.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-seed-dong-y-thien-dia-d-e1",
+          "to_claim_id": "clm-seed-dong-y-thien-dia-d-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn hạt giống nền strata12_seeds.py."
+        },
+        {
+          "from_claim_id": "clm-seed-dong-y-thien-dia-d-rev1",
+          "to_claim_id": "clm-seed-dong-y-thien-dia-d-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ranh giới cảnh báo áp dụng sai."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "PHASE_WAVE_12",
+        "title_vi": "Nhịp vơi đầy theo tiết khí (nền chung cho Ngũ vận Lục khí)",
+        "source_image_vi": "Vạn vật và con người đều chịu nhịp vơi đầy theo mùa tiết; điều độ sinh hoạt nương theo chu kỳ.",
+        "nodes": [
+          {
+            "label_vi": "Doanh hư",
+            "role": "khái niệm gốc"
+          },
+          {
+            "label_vi": "Tiêu tức",
+            "role": "trục đối ứng"
+          },
+          {
+            "label_vi": "Ranh giới",
+            "role": "chống lạm dụng"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "quan hệ"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Doanh hư",
+            "modern": "Nhịp vơi đầy luân phiên theo mùa, không cực nào đứng yên mãi."
+          },
+          {
+            "ancient": "Tiêu tức",
+            "modern": "Quá trình suy giảm và sinh trưởng xen kẽ trong chu kỳ thời gian."
+          }
+        ]
+      }
+    }
+  ],
+  "rule_cards": []
+}

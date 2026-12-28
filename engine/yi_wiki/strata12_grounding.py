@@ -30,6 +30,12 @@ _EXCLUSIVE_TUVI_MARKERS: tuple[str, ...] = (
 )
 
 SCHOOL_TOPIC_KEYWORDS: dict[str, tuple[str, ...]] = {
+    "tu_vi": (
+        "tử vi", "lá số tử vi", "cung mệnh", "thân cung", "phu thê", "tài bạch",
+        "quan lộc", "tật ách", "điền trạch", "phúc đức", "thiên di", "nô bộc",
+        "cự môn", "hóa kỵ", "hóa lộc", "hóa quyền", "hóa khoa", "tam phương tứ chính",
+        "miếu vượng", "độ sáng sao", "tứ hóa",
+    ),
     "bat_tu": ("bát tự", "tứ trụ", "nhật chủ", "dụng thần", "kỵ thần", "nguyệt lệnh", "thực thần", "thất sát", "tòng cách", "trung hòa", "đại vận", "thập thần"),
     "luc_hao": ("lục hào", "nạp giáp", "dụng thần", "nguyên thần", "kỵ thần", "cừu thần", "thế ứng", "nguyệt kiến", "nhật thần", "tuần không", "hào động"),
     "ky_mon": ("kỳ môn", "độn giáp", "lục nghi", "tam kỳ", "dương độn", "âm độn", "bát môn", "cửu tinh", "tiếp khí", "siêu thần", "cửu cung"),
