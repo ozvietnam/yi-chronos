@@ -1,0 +1,1084 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Vòng thử nghiệm gỡ nghẽn Dịch sách & Thư viện (kinhdich.online — 100% dữ liệu sống Public Domain)",
+  "generatedAt": "2026-12-27",
+  "liveEvidence": {
+    "site": "https://kinhdich.online",
+    "restoredBooksCount": 46,
+    "restoredUncategorizedCount": 13,
+    "publishingBooksCount": 3,
+    "publishingBooksSlugs": [
+      {
+        "id": "q3-first5",
+        "pct": 0,
+        "done": 0,
+        "total": 77
+      },
+      {
+        "id": "tuvidauso-zh",
+        "pct": 100,
+        "done": 7100,
+        "total": 6984
+      },
+      {
+        "id": "q3-pages6-15",
+        "pct": 94.5,
+        "done": 103,
+        "total": 109
+      }
+    ],
+    "liveRawRejectedByNewGate": {
+      "ok": false,
+      "codes": [
+        "TRANSLITERATION_POSING_AS_TRANSLATION"
+      ],
+      "transliterationOverlap": 1
+    }
+  },
+  "page21ReflowComparison": {
+    "beforeRawLinesSample": [
+      {
+        "regionId": "r001",
+        "type": "title",
+        "zh": "重补斗数彀率",
+        "viShownAsMain": "Trùng bổ Đẩu số câu suất",
+        "luanGiai": "Phần bổ sung thêm cho Đẩu Số, ghi lại những cương lĩnh trọng yếu."
+      },
+      {
+        "regionId": "r002",
+        "type": "text",
+        "zh": "诸星吉多，逢凶也吉；诸星恶多，逢吉也凶。星更躔度，数分定",
+        "viShownAsMain": "Chư tinh cát đa, phùng hung dã cát; chư tinh ác đa, phùng cát dã hung. Tinh cánh triền độ, số phân định",
+        "luanGiai": "Các sao cát nhiều, gặp hung cũng thành cát; các sao ác nhiều, gặp cát cũng thành hung. Sao còn tùy chỗ đóng và vận hạn, số được phân định."
+      },
+      {
+        "regionId": "r002",
+        "type": "text",
+        "zh": "局。重在看星，得垣受制，方可论人祸福穷通，大概以身命为祸福",
+        "viShownAsMain": "Cục. Trọng tại khán tinh, đắc viên thọ chế, phương khả luận nhân họa phúc cùng thông, đại khái dĩ thân mệnh vi họa phúc",
+        "luanGiai": "Cục (Ngũ hành cục). Trọng yếu là xem sao có đắc viên hay bị chế phục, mới luận được họa phúc cùng thông của con người. Đại lược lấy Thân và Mệnh làm then chốt cho họa phúc."
+      },
+      {
+        "regionId": "r002",
+        "type": "text",
+        "zh": "之柄，以根源为穷通之机。紫微在命，辅、弼同垣，其贵必矣。财、",
+        "viShownAsMain": "Chi bính, dĩ căn nguyên vi cùng thông chi cơ. Tử Vi tại mệnh, phụ bật đồng viên, kỳ quý tất hĩ. Tài,",
+        "luanGiai": "Lấy căn nguyên (bản mệnh và gia thế) làm cơ sở cho cùng thông. Tử Vi ở Mệnh, Tả Phụ Hữu Bật đồng cung, sự quý hiển tất nhiên. Điền Trạch, Tài Bạch kẹp Mệnh, Thái Dương Thái Âm kẹp Tài Bạch, sự giàu sang nào có nghi ngờ?"
+      },
+      {
+        "regionId": "r003",
+        "type": "title",
+        "zh": "增补太微赋",
+        "viShownAsMain": "Tăng bổ thái vi phú",
+        "luanGiai": "Phần tăng bổ bài phú Thái Vi."
+      },
+      {
+        "regionId": "r004",
+        "type": "text",
+        "zh": "前后两凶神，谓两邻加侮,尚可撑持;同室与谋,最难提防。片",
+        "viShownAsMain": "Tiền hậu lưỡng hung thần, vị lưỡng lân gia vũ, thượng khả tranh trì; đồng thất dữ mưu, tối nan đề phòng. Phiến",
+        "luanGiai": "Trước sau hai hung thần, là hai bên láng giềng lấn áp, còn có thể chống đỡ; cùng nhà mưu tính, mới là khó phòng nhất. Một ngọn lửa đốt Thiên Mã, nhiều Kình Dương đuổi Lộc Tồn, Không Kiếp làm thân thích vô thường, Quyền Lộc hành tung bất định."
+      },
+      {
+        "regionId": "r004",
+        "type": "text",
+        "zh": "火焚天马，重羊逐禄存，劫空亲戚无常，权禄行藏靡定。君子哉魁",
+        "viShownAsMain": "Hỏa phần thiên mã, trùng dương trục lộc tồn, kiếp không thân thích vô thường, quyền lộc hành táng mị định. Quân tử tai khôi",
+        "luanGiai": "Bậc quân tử là Thiên Khôi, Thiên Việt; kẻ tiểu nhân là Kình Dương, Linh Tinh. Hung chẳng hẳn hung, cát chẳng thuần cát. Chủ mạnh khách yếu, có thể bảo toàn không lo; chủ yếu khách mạnh, hung nguy hiện ra ngay."
+      },
+      {
+        "regionId": "r004",
+        "type": "text",
+        "zh": "钺,小人哉羊铃，凶不皆凶，吉无纯吉。主强宾弱，可保无虞；主弱",
+        "viShownAsMain": "Việt, tiểu nhân tai dương linh, hung bất giai hung, cát vô thuần cát. Chủ cường tân nhược, khả bảo vô ngu; chủ nhược",
+        "luanGiai": "Bậc quân tử là Thiên Khôi, Thiên Việt; kẻ tiểu nhân là Kình Dương, Linh Tinh. Hung chẳng hẳn hung, cát chẳng thuần cát. Chủ mạnh khách yếu, có thể bảo toàn không lo; chủ yếu khách mạnh, hung nguy hiện ra ngay."
+      }
+    ],
+    "afterReflowStats": {
+      "inputRegions": 4,
+      "outputPassages": 40,
+      "droppedNoiseCount": 0,
+      "errataAppliedCount": 0
+    },
+    "afterReflowFirst4": [
+      {
+        "passageId": "r001-p01",
+        "regionId": "r001",
+        "type": "title",
+        "hanCoText": "重补斗数彀率",
+        "sourceLineIds": [
+          "r001-l001"
+        ],
+        "appliedErrata": [],
+        "mergedLineCount": 1
+      },
+      {
+        "passageId": "r002-p02",
+        "regionId": "r002",
+        "type": "sentence",
+        "hanCoText": "诸星吉多，逢凶也吉；",
+        "sourceLineIds": [
+          "r002-l001"
+        ],
+        "appliedErrata": [],
+        "mergedLineCount": 1
+      },
+      {
+        "passageId": "r002-p03",
+        "regionId": "r002",
+        "type": "sentence",
+        "hanCoText": "诸星恶多，逢吉也凶。",
+        "sourceLineIds": [
+          "r002-l001"
+        ],
+        "appliedErrata": [],
+        "mergedLineCount": 1
+      },
+      {
+        "passageId": "r002-p04",
+        "regionId": "r002",
+        "type": "sentence",
+        "hanCoText": "星更躔度，数分定局。",
+        "sourceLineIds": [
+          "r002-l001",
+          "r002-l002"
+        ],
+        "appliedErrata": [],
+        "mergedLineCount": 2
+      }
+    ],
+    "droppedNoiseCount": 0
+  },
+  "fiveLayerReaderPilot": [
+    {
+      "passageId": "tvtt-p21-01",
+      "bookTitle": "Tử Vi Đẩu Số Toàn Thư (Trần Đoàn — Quyển 1, tr. 21)",
+      "beforeDefect": "Live site chẻ chữ 定局 thành 2 dòng 'số phân định' / 'Cục.' và dùng phiên âm Hán-Việt làm ô dịch chính.",
+      "sourceLineIds": [
+        "r002-l001"
+      ],
+      "layer1HanCo": "諸星吉多，逢凶也吉；諸星惡多，逢吉也凶。星更躔度，數分定局。",
+      "layer2AmHanViet": "Chư tinh cát đa, phùng hung dã cát; chư tinh ác đa, phùng cát dã hung. Tinh cánh triền độ, số phân định cục.",
+      "layer3DichNghiaVi": "Các yếu tố thuận lợi chiếm đa số thì gặp biến cố nhỏ vẫn đứng vững; các yếu tố gây áp lực dồn quá nhiều thì gặp hỗ trợ lẻ tẻ cũng khó giữ cân bằng. Phải xét thêm vị trí đóng của từng sao trên vòng cung mới định được toàn cục.",
+      "layer4Terms": [
+        {
+          "hanCo": "躔度",
+          "hanThuong": "星体运行的宫位度数 (dễ nhầm: bước chân bình thường)",
+          "viet": "Triền độ",
+          "giaiNghia": "Vị trí và độ lệch vận hành của sao trong cung; quyết định lực phát huy thật sự."
+        },
+        {
+          "hanCo": "定局",
+          "hanThuong": "格局已定 (dễ nhầm: 'đã định số phận bất biến')",
+          "viet": "Định cục",
+          "giaiNghia": "Xác định cấu trúc tổng thể của hệ thống sau khi xét đủ tương quan mạnh–yếu."
+        }
+      ],
+      "layer4QuyLuatNgan": "Đọc theo trọng số toàn cục trước, không kết luận vội chỉ vì nhìn thấy một yếu tố đơn lẻ đẹp hay xấu.",
+      "layer5UngDungHienDai": "Trong quản trị dự án năm 2026: một hợp đồng lớn không cứu nổi quy trình đang rò rỉ khắp nơi, và một trục trặc nhỏ không đánh gục được đội ngũ có nền tảng kỷ luật vững.",
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "transliterationOverlap": 0.075,
+        "autoMatchedLexiconIds": [],
+        "termCount": 1
+      }
+    },
+    {
+      "passageId": "tvtt-p21-02",
+      "bookTitle": "Tử Vi Đẩu Số Toàn Thư (Trần Đoàn — Quyển 1, tr. 21)",
+      "beforeDefect": "Live site chẻ 片火 thành 'Phiến' / 'Hỏa', 魁钺 thành 'khôi' / 'Việt', và dán TRÙNG y hệt lời bình cho 2 dòng liên tiếp.",
+      "sourceLineIds": [
+        "r002-l002",
+        "r002-l003"
+      ],
+      "layer1HanCo": "前後兩凶神，謂兩鄰加侮，尚可撐持；同室與謀，最難提防。君子哉魁鉞，小人哉羊鈴，凶不皆凶，吉無純吉。主強賓弱，可保無虞；主弱賓強，凶危立見。",
+      "layer2AmHanViet": "Tiền hậu lưỡng hung thần, vị lưỡng lân gia vũ, thượng khả tranh trì; đồng thất dữ mưu, tối nan đề phòng. Quân tử tai Khôi Việt, tiểu nhân tai Dương Linh, hung bất giai hung, cát vô thuần cát. Chủ cường tân nhược, khả bảo vô ngu; chủ nhược tân cường, hung nguy lập kiến.",
+      "layer3DichNghiaVi": "Khó khăn từ bên ngoài kẹp vào hai phía còn có thể gồng đỡ; rắc rối âm ỉ ngay từ nội bộ cùng nhà mới khó đề phòng nhất. Khôi Việt tượng trưng cho sự nâng đỡ quang minh, Dương Linh tượng trưng cho va chạm gay gắt — nhưng không có yếu tố nào xấu tuyệt đối hay tốt thuần túy. Trục chính vững hơn ngoại lực thì yên ổn; trục chính yếu mà áp lực ngoài quá mạnh thì rủi ro lộ ra ngay.",
+      "layer4Terms": [
+        {
+          "hanCo": "魁鉞",
+          "hanThuong": "天魁天钺贵人星 (bẫy: dễ hiểu thành binh khí 'rìu lớn')",
+          "viet": "Khôi Việt",
+          "giaiNghia": "Biểu trưng cơ chế kết nối đúng người cố vấn, mở cơ hội kịp lúc."
+        },
+        {
+          "hanCo": "羊鈴",
+          "hanThuong": "擎羊铃星 (bẫy: dễ hiểu thành 'dê và chuông')",
+          "viet": "Dương Linh",
+          "giaiNghia": "Biểu trưng áp lực cọ xát, va chạm tốc độ cao; có thể tạo bứt phá nếu kiểm soát tốt."
+        },
+        {
+          "hanCo": "主強賓弱",
+          "hanThuong": "主体强势、外来干扰较弱 (bẫy: 'chủ nhà bắt nạt khách')",
+          "viet": "Chủ cường tân nhược",
+          "giaiNghia": "Khi năng lực lõi đủ mạnh, biến động bên ngoài chỉ là phép thử nhỏ."
+        }
+      ],
+      "layer4QuyLuatNgan": "Rủi ro từ nội tại nguy hiểm hơn áp lực bên ngoài; mọi yếu tố đều có hai mặt tùy tương quan Chủ (nội lực) và Tân (ngoại cảnh).",
+      "layer5UngDungHienDai": "Với doanh nghiệp hoặc nhóm làm việc: cạnh tranh thị trường có thể ứng phó, nhưng mất đồng thuận ở đội sáng lập mới là điểm gãy lớn nhất; giữ lõi nội lực vững thì dễ đi qua sóng gió.",
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "transliterationOverlap": 0.106,
+        "autoMatchedLexiconIds": [],
+        "termCount": 1
+      }
+    },
+    {
+      "passageId": "ttt-p08-03",
+      "bookTitle": "Trích Thiên Tủy Bình Chú (Chương 3: Nhân Đạo, tr. 8)",
+      "beforeDefect": "Bản restored_books trên live bị OCR gemma-4-e4b làm rụng nửa Mục lục và sai chữ 'Can chỉ', 'Quan Sắt'.",
+      "sourceLineIds": [
+        "lop_chu-p8"
+      ],
+      "layer1HanCo": "戴天覆地人為貴，順則吉兮凶則倍。干多不如根重。",
+      "layer2AmHanViet": "Đới thiên phúc địa nhân vi quý, thuận tắc cát hề hung tắc bội. Càn đa bất như căn trọng.",
+      "layer3DichNghiaVi": "Giữa trời đất, con người quý ở chỗ biết nương đúng quy luật: đi thuận cơ chế thì hiệu quả nhân lên, đi ngược thì va vấp cũng gấp đôi. Biểu hiện dày trên bề mặt vẫn không vững bằng có một gốc rễ chắc ở nền dưới.",
+      "layer4Terms": [],
+      "layer4QuyLuatNgan": "Thông căn là gốc rễ thật; đừng đếm số lượng chữ cùng hành ở trên mặt mà bỏ quên điểm tựa ở Địa Chi.",
+      "layer5UngDungHienDai": "Khi học nghề hay xây sản phẩm năm 2026: một kỹ năng thực chiến làm sâu tới nơi vẫn giá trị hơn hàng chục đầu mục khoe trên hồ sơ mà thiếu nền tảng.",
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "transliterationOverlap": 0.104,
+        "autoMatchedLexiconIds": [],
+        "termCount": 0
+      }
+    },
+    {
+      "passageId": "ttt-p11-04",
+      "bookTitle": "Trích Thiên Tủy Bình Chú (Chương 4–5: Suy Vượng Đảo Chiều, tr. 11)",
+      "beforeDefect": "Sách cũ thường dịch thô hoặc chép máy móc 'mạnh thì ghìm, yếu thì đỡ' gây sai ngược trên lá cực mạnh/cực yếu.",
+      "sourceLineIds": [
+        "lop_chu-p11"
+      ],
+      "layer1HanCo": "大凡旺之極者，宜泄而不宜克，宜順其氣勢，弗悖其性也。",
+      "layer2AmHanViet": "Đại phàm vượng chi cực giả, nghi tiết nhi bất nghi khắc, nghi thuận kỳ khí thế, phất bội kỳ tính dã.",
+      "layer3DichNghiaVi": "Phàm khi một nguồn năng lượng đã lên tới cực mạnh thì nên mở kênh dẫn xuất cho nó tỏa ra giá trị, không nên dùng sức mạnh cưỡng bức để chặn cứng; phải nương theo đà khí chứ đừng đánh ngược lại bản chất của nó.",
+      "layer4Terms": [],
+      "layer4QuyLuatNgan": "Quá mạnh thì dẫn xả (tiết), cấm đè nén cứng — ngược hoàn toàn với công thức cân bằng thông thường.",
+      "layer5UngDungHienDai": "Với nhân sự giàu năng lượng sáng tạo: áp luật cấm đoán cứng nhắc dễ gây phản ứng ngược; giao đúng dự án đầu ra rõ ràng giúp chuyển nhiệt huyết thành kết quả.",
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "transliterationOverlap": 0.149,
+        "autoMatchedLexiconIds": [],
+        "termCount": 0
+      }
+    }
+  ],
+  "trichThienTuyChapterSplit": {
+    "oldBlindChunks20k": 28,
+    "newChapterSectionsCount": 95,
+    "sampleFirst8Chapters": [
+      {
+        "index": 1,
+        "title": "PHẦN I: THÔNG THẦN LUẬN",
+        "startPage": 7,
+        "endPage": 7,
+        "charCount": 23
+      },
+      {
+        "index": 2,
+        "title": "Chương 1: Thiên Đạo",
+        "startPage": 7,
+        "endPage": 7,
+        "charCount": 1909
+      },
+      {
+        "index": 3,
+        "title": "Chương 2 : Địa Đạo",
+        "startPage": 7,
+        "endPage": 8,
+        "charCount": 1786
+      },
+      {
+        "index": 4,
+        "title": "Chương 3 : Nhân Đạo",
+        "startPage": 8,
+        "endPage": 9,
+        "charCount": 3981
+      },
+      {
+        "index": 5,
+        "title": "Chương 4: Tri Mệnh",
+        "startPage": 9,
+        "endPage": 12,
+        "charCount": 8433
+      },
+      {
+        "index": 6,
+        "title": "Chương 5: Lý Khí",
+        "startPage": 12,
+        "endPage": 14,
+        "charCount": 3686
+      },
+      {
+        "index": 7,
+        "title": "Chương 6: Phối Hợp",
+        "startPage": 14,
+        "endPage": 15,
+        "charCount": 3479
+      },
+      {
+        "index": 8,
+        "title": "Chương 7: Thiên Can",
+        "startPage": 15,
+        "endPage": 23,
+        "charCount": 28614
+      }
+    ]
+  },
+  "unifiedLibraryCatalog": {
+    "mainShelf": [
+      {
+        "bookId": "ly-thuyet-tuong-so-hoang-tuan",
+        "titleVi": "Lý Thuyết Tượng Số — Hoàng Tuấn",
+        "subjectId": "ha_lac_hoang_cuc",
+        "subjectLabel": "Hà Lạc, Hoàng Cực & Thiết Bản",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 375,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "tam-thien-dich-so",
+        "titleVi": "Tam Thiên Dịch Số",
+        "subjectId": "ha_lac_hoang_cuc",
+        "subjectLabel": "Hà Lạc, Hoàng Cực & Thiết Bản",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 193,
+        "primaryExtractor": "markitdown",
+        "sourceQualityRank": 2,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "bi-an-cua-bat-quai",
+        "titleVi": "Bí Ẩn Của Bát Quái",
+        "subjectId": "kinh_dich",
+        "subjectLabel": "Kinh Dịch & Triết học",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 941,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "chu-dich-du-doan-cac-vi-du-co-giai-thieu-vi-hoa",
+        "titleVi": "Chu Dịch Dự Đoán Các Ví Dụ Có Giải — Thiệu Vĩ Hoa",
+        "subjectId": "kinh_dich",
+        "subjectLabel": "Kinh Dịch & Triết học",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 360,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "chu-dich-voi-du-doan-hoc",
+        "titleVi": "Chu Dịch với Dự Đoán Học",
+        "subjectId": "kinh_dich",
+        "subjectLabel": "Kinh Dịch & Triết học",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 610,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "dich-hoc-tinh-hoa-nguyen-duy-can",
+        "titleVi": "Dịch Học Tinh Hoa — Nguyễn Duy Cần",
+        "subjectId": "kinh_dich",
+        "subjectLabel": "Kinh Dịch & Triết học",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 183,
+        "primaryExtractor": "markitdown",
+        "sourceQualityRank": 2,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "ha-do-trong-van-minh-dai-viet",
+        "titleVi": "Hà Đồ trong Văn Minh Đại Việt",
+        "subjectId": "kinh_dich",
+        "subjectLabel": "Kinh Dịch & Triết học",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 304,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "hoc-thuyet-am-duong-ngu-hanh-le-van-suu",
+        "titleVi": "Học Thuyết Âm Dương Ngũ Hành — Lê Văn Sửu",
+        "subjectId": "kinh_dich",
+        "subjectLabel": "Kinh Dịch & Triết học",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 161,
+        "primaryExtractor": "tesseract-vie-300dpi",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "kinh-dich-tron-bo-ngo-tat-to",
+        "titleVi": "Kinh Dịch Trọn Bộ — Ngô Tất Tố",
+        "subjectId": "kinh_dich",
+        "subjectLabel": "Kinh Dịch & Triết học",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 659,
+        "primaryExtractor": "markitdown",
+        "sourceQualityRank": 2,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "kinh-dich-va-he-nhi-phan",
+        "titleVi": "Kinh Dịch và Hệ Nhị Phân",
+        "subjectId": "kinh_dich",
+        "subjectLabel": "Kinh Dịch & Triết học",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 842,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "nhap-mon-chu-dich-du-doan-hoc",
+        "titleVi": "Nhập Môn Chu Dịch Dự Đoán Học",
+        "subjectId": "kinh_dich",
+        "subjectLabel": "Kinh Dịch & Triết học",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 257,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "tu-thu-binh-giai",
+        "titleVi": "Tứ Thư Bình Giải",
+        "subjectId": "kinh_dich",
+        "subjectLabel": "Kinh Dịch & Triết học",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 1591,
+        "primaryExtractor": "markitdown",
+        "sourceQualityRank": 2,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "12-con-giap-theo-lich-van-nien",
+        "titleVi": "12 Con Giáp Theo Lịch Vạn Niên",
+        "subjectId": "ky_mon_trach_nhat",
+        "subjectLabel": "Kỳ Môn, Phong Thủy & Lịch Pháp",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 336,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "chon-viec-theo-lich-am",
+        "titleVi": "Chọn Việc Theo Lịch Âm",
+        "subjectId": "ky_mon_trach_nhat",
+        "subjectLabel": "Kỳ Môn, Phong Thủy & Lịch Pháp",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 198,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "chua-benh-theo-chu-dich",
+        "titleVi": "Chữa Bệnh Theo Chu Dịch",
+        "subjectId": "ky_mon_trach_nhat",
+        "subjectLabel": "Kỳ Môn, Phong Thủy & Lịch Pháp",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 219,
+        "primaryExtractor": "markitdown",
+        "sourceQualityRank": 2,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "don-toan-than-dieu",
+        "titleVi": "Độn Toán Thần Diệu",
+        "subjectId": "ky_mon_trach_nhat",
+        "subjectLabel": "Kỳ Môn, Phong Thủy & Lịch Pháp",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 121,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "hoang-lich",
+        "titleVi": "Hoàng Lịch",
+        "subjectId": "ky_mon_trach_nhat",
+        "subjectLabel": "Kỳ Môn, Phong Thủy & Lịch Pháp",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 748,
+        "primaryExtractor": "markitdown",
+        "sourceQualityRank": 2,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "ki-mon-don-giap",
+        "titleVi": "Kỳ Môn Độn Giáp",
+        "subjectId": "ky_mon_trach_nhat",
+        "subjectLabel": "Kỳ Môn, Phong Thủy & Lịch Pháp",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 367,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "lac-thu-cuu-tinh-phong-thuy-nha-o",
+        "titleVi": "Lạc Thư Cửu Tinh — Phong Thủy Nhà Ở",
+        "subjectId": "ky_mon_trach_nhat",
+        "subjectLabel": "Kỳ Môn, Phong Thủy & Lịch Pháp",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 490,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "lien-hoa-don",
+        "titleVi": "Liên Hoa Đốn",
+        "subjectId": "ky_mon_trach_nhat",
+        "subjectLabel": "Kỳ Môn, Phong Thủy & Lịch Pháp",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 65,
+        "primaryExtractor": "markitdown",
+        "sourceQualityRank": 2,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "phong-thuy-tam-quai-trach",
+        "titleVi": "Phong Thủy Tam Quái Trạch",
+        "subjectId": "ky_mon_trach_nhat",
+        "subjectLabel": "Kỳ Môn, Phong Thủy & Lịch Pháp",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 42,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "so-tien-dinh-lap-thanh",
+        "titleVi": "Sổ Tiên Định Lập Thành",
+        "subjectId": "ky_mon_trach_nhat",
+        "subjectLabel": "Kỳ Môn, Phong Thủy & Lịch Pháp",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 184,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "boc-phe-chinh-tong",
+        "titleVi": "Bốc Phệ Chính Tông",
+        "subjectId": "luc_hao_boc_phe",
+        "subjectLabel": "Lục Hào & Bốc Phệ",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 277,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "khong-minh-than-toan-384-que",
+        "titleVi": "Khổng Minh Thần Toán — 384 Quẻ",
+        "subjectId": "luc_hao_boc_phe",
+        "subjectLabel": "Lục Hào & Bốc Phệ",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 225,
+        "primaryExtractor": "markitdown",
+        "sourceQualityRank": 2,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "tang-san-boc-dich",
+        "titleVi": "Tăng San Bốc Dịch",
+        "subjectId": "luc_hao_boc_phe",
+        "subjectLabel": "Lục Hào & Bốc Phệ",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 429,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "bat-tu-ha-lac-va-quy-dao-doi-nguoi",
+        "titleVi": "Bát Tự Hà Lạc và Quỹ Đạo Đời Người",
+        "subjectId": "tu_tru_bat_tu",
+        "subjectLabel": "Tứ Trụ — Bát Tự",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 608,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "can-chi-thong-luan",
+        "titleVi": "Can Chi Thông Luận",
+        "subjectId": "tu_tru_bat_tu",
+        "subjectLabel": "Tứ Trụ — Bát Tự",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 352,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "du-bao-theo-tu-binh",
+        "titleVi": "Dự Báo Theo Tử Bình",
+        "subjectId": "tu_tru_bat_tu",
+        "subjectLabel": "Tứ Trụ — Bát Tự",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 424,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "du-doan-tu-tru-thieu-vy-hoa",
+        "titleVi": "Dự đoán theo Tứ Trụ — Thiệu Vỹ Hoa (bản đẹp)",
+        "subjectId": "tu_tru_bat_tu",
+        "subjectLabel": "Tứ Trụ — Bát Tự",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 681,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "nguyen-ly-chon-ngay-theo-bat-tu-ha-lac",
+        "titleVi": "Nguyên lý chọn ngày theo Bát Tự Hà Lạc",
+        "subjectId": "tu_tru_bat_tu",
+        "subjectLabel": "Tứ Trụ — Bát Tự",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 177,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "thien-nhan-hoc-co-dai-trich-thien-tuy",
+        "titleVi": "Thiên Nhân Học Cổ Đại — Trích Thiên Tủy",
+        "subjectId": "tu_tru_bat_tu",
+        "subjectLabel": "Tứ Trụ — Bát Tự",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 119,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "trich-thien-tuy-lop-chu",
+        "titleVi": "Trích Thiên Tủy Bình Chú — Nhậm Thiết Tiều (Bản lớp chữ sạch)",
+        "subjectId": "tu_tru_bat_tu",
+        "subjectLabel": "Tứ Trụ — Bát Tự",
+        "maturityRung": "NAC_3_CHU_GIAI_4_COT",
+        "maturityLabel": "Đã gắn Từ điển 4 cột & Nguyên lý",
+        "totalPages": 202,
+        "primaryExtractor": "lop_chu",
+        "sourceQualityRank": 3,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "doc_gg"
+      },
+      {
+        "bookId": "tu-xem-van-menh-theo-tu-tru",
+        "titleVi": "Tự xem vận mệnh theo Tứ Trụ",
+        "subjectId": "tu_tru_bat_tu",
+        "subjectLabel": "Tứ Trụ — Bát Tự",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 188,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "dao-tang-tu-vi-dau-so",
+        "titleVi": "Đạo Tạng Tử Vi Đẩu Số",
+        "subjectId": "tu_vi",
+        "subjectLabel": "Tử Vi Đẩu Số",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 49,
+        "primaryExtractor": "markitdown",
+        "sourceQualityRank": 2,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "lap-va-giai-tu-vi",
+        "titleVi": "Lập và Giải Tử Vi",
+        "subjectId": "tu_vi",
+        "subjectLabel": "Tử Vi Đẩu Số",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 81,
+        "primaryExtractor": "markitdown",
+        "sourceQualityRank": 2,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "sach-tu-vi-vo-long",
+        "titleVi": "Sách Tử Vi Vỡ Lòng",
+        "subjectId": "tu_vi",
+        "subjectLabel": "Tử Vi Đẩu Số",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 59,
+        "primaryExtractor": "markitdown",
+        "sourceQualityRank": 2,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "trung-chau-tu-vi-dau-so-2",
+        "titleVi": "Trung Châu Tử Vi Đẩu Số 2",
+        "subjectId": "tu_vi",
+        "subjectLabel": "Tử Vi Đẩu Số",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 900,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "tu-vi-dau-so-toan-thu-vu-tai-luc",
+        "titleVi": "Tử Vi Đẩu Số Toàn Thư — Vũ Tài Lục (OCR)",
+        "subjectId": "tu_vi",
+        "subjectLabel": "Tử Vi Đẩu Số",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 171,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "tuvidauso-zh",
+        "titleVi": "Tử Vi Đẩu Số Toàn Thư (Bản Hán — Trần Đoàn)",
+        "subjectId": "tu_vi",
+        "subjectLabel": "Tử Vi Đẩu Số",
+        "maturityRung": "NAC_4_NOI_MAY_LUAN",
+        "maturityLabel": "Đã nối máy luận giải trực tiếp",
+        "totalPages": 346,
+        "primaryExtractor": "mineru_ocr",
+        "sourceQualityRank": 1,
+        "translationPct": 100,
+        "hasProgressOverflow": true,
+        "wiredAtomCount": 289,
+        "origin": "yi_publishing"
+      },
+      {
+        "bookId": "tu-vi-dau-so-toan-thu-viet",
+        "titleVi": "Tử Vi Đẩu Số Toàn Thư (Bản Việt)",
+        "subjectId": "tu_vi",
+        "subjectLabel": "Tử Vi Đẩu Số",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 107,
+        "primaryExtractor": "markitdown",
+        "sourceQualityRank": 2,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "tu-vi-ham-so",
+        "titleVi": "Tử Vi Hàm Số",
+        "subjectId": "tu_vi",
+        "subjectLabel": "Tử Vi Đẩu Số",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 238,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "tu-vi-nghiem-ly-cu-thien-luong",
+        "titleVi": "Tử Vi Nghiệm Lý — Cụ Thiên Lương",
+        "subjectId": "tu_vi",
+        "subjectLabel": "Tử Vi Đẩu Số",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 74,
+        "primaryExtractor": "markitdown",
+        "sourceQualityRank": 2,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "tu-vi-nghiem-ly-tinh-dien",
+        "titleVi": "Tử Vi Nghiệm Lý — Tinh Điển",
+        "subjectId": "tu_vi",
+        "subjectLabel": "Tử Vi Đẩu Số",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 46,
+        "primaryExtractor": "markitdown",
+        "sourceQualityRank": 2,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "tu-vi-nghiem-ly-toan-thu-thien-luong",
+        "titleVi": "Tử Vi Nghiệm Lý Toàn Thư — Thiên Lương",
+        "subjectId": "tu_vi",
+        "subjectLabel": "Tử Vi Đẩu Số",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 186,
+        "primaryExtractor": "ocr+gemma",
+        "sourceQualityRank": 1,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      }
+    ],
+    "referenceShelf": [
+      {
+        "bookId": "balliett-philosophy-of-numbers",
+        "titleVi": "Tóm tắt: Triết Lý Những Con Số (Balliett)",
+        "subjectId": "ngoai_chuyen_mon",
+        "subjectLabel": "Tài liệu tham khảo ngoài môn",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 1,
+        "primaryExtractor": "markitdown",
+        "sourceQualityRank": 2,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "campbell-your-days-are-numbered",
+        "titleVi": "Tóm tắt: Your Days Are Numbered (Campbell)",
+        "subjectId": "ngoai_chuyen_mon",
+        "subjectLabel": "Tài liệu tham khảo ngoài môn",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 1,
+        "primaryExtractor": "markitdown",
+        "sourceQualityRank": 2,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      },
+      {
+        "bookId": "cheiro-book-of-numbers",
+        "titleVi": "Tóm tắt: Book of Numbers (Cheiro)",
+        "subjectId": "ngoai_chuyen_mon",
+        "subjectLabel": "Tài liệu tham khảo ngoài môn",
+        "maturityRung": "NAC_1_CHU_THO",
+        "maturityLabel": "Chữ thô (chỉ tra cứu nội bộ)",
+        "totalPages": 2,
+        "primaryExtractor": "markitdown",
+        "sourceQualityRank": 2,
+        "translationPct": 0,
+        "hasProgressOverflow": false,
+        "wiredAtomCount": 0,
+        "origin": "restored_books"
+      }
+    ],
+    "hiddenDrafts": [
+      {
+        "bookId": "q3-first5",
+        "titleVi": "q3-first5",
+        "reason": "Mảnh cắt thử nghiệm hoặc bản sao lưu kỹ thuật (không bày lên kệ người đọc)."
+      },
+      {
+        "bookId": "q3-pages6-15",
+        "titleVi": "q3-pages6-15",
+        "reason": "Mảnh cắt thử nghiệm hoặc bản sao lưu kỹ thuật (không bày lên kệ người đọc)."
+      },
+      {
+        "bookId": "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+        "titleVi": "Trích Thiên Tủy Bình Chú — Nhậm Thiết Tiều",
+        "reason": "Đã gộp bản trùng kém chất lượng hơn (ocr+gemma) về nguồn chính trich-thien-tuy-lop-chu (lop_chu)."
+      }
+    ],
+    "stats": {
+      "totalInput": 50,
+      "mainShelfCount": 44,
+      "referenceCount": 3,
+      "hiddenDraftsCount": 3,
+      "progressOverflowFixed": 1,
+      "bySubject": {
+        "kinh_dich": 10,
+        "mai_hoa": 0,
+        "luc_hao_boc_phe": 3,
+        "tu_tru_bat_tu": 8,
+        "tu_vi": 11,
+        "ky_mon_trach_nhat": 10,
+        "ha_lac_hoang_cuc": 2,
+        "ngoai_chuyen_mon": 0
+      },
+      "byRung": {
+        "NAC_1_CHU_THO": 42,
+        "NAC_2_DICH_CHUAN": 0,
+        "NAC_3_CHU_GIAI_4_COT": 1,
+        "NAC_4_NOI_MAY_LUAN": 1
+      }
+    }
+  }
+}
