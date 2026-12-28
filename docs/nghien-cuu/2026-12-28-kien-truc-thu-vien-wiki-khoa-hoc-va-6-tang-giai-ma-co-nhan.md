@@ -1,47 +1,56 @@
-# Kiến trúc Thư viện Wiki Khoa học v2.0: Tháp Đồng Nguyên 12 Tầng (11 Trường Phái) & Đường Ống Thay Lõi Sống (`yi-chronos`)
+# Kiến trúc Thư viện Wiki Khoa học v2.1: Khép Vòng 12 Góc Tham Chiếu (`Nhân Tướng Học`) × Tháp Đồng Nguyên 12 Tầng (`yi-chronos`)
 
-> **Ngày:** 2026-12-28 · **Từ:** La Hán Công Nghệ (`oz-deep-research`) · **Phạm vi:** Tài liệu thiết kế `PUBLIC-SAFE` (100% cổ tịch `PUBLIC-DOMAIN`, không chứa dữ liệu cá nhân, khóa bí mật hay nguồn hạn chế thương mại).
-> **Cơ sở:** Kiểm toán trực tiếp trên `origin/main @ f5017b449`, 3 DB SQLite (`wiki.sqlite3`, `lexicon.sqlite3`, `knowledge_graph.sqlite3`), `engine/ai/expert_context.py`, `engine/luc_hao/jingfang.py`, `docs/design/NGUYEN-LY-GOC-vong-1..8.md`, và bộ kiểm chứng `oz-deep-research#144` (`449/449` test pass).
+> **Ngày:** 2026-12-28 · **Từ:** La Hán Công Nghệ (`oz-deep-research`) · **Phạm vi:** Tài liệu thiết kế `PUBLIC-SAFE` (100% cổ tịch `PUBLIC-DOMAIN`, không chứa dữ liệu cá nhân, sinh trắc khuôn mặt, khóa bí mật hay nguồn hạn chế thương mại).
+> **Cơ sở:** Kiểm toán trực tiếp trên `origin/main @ f5017b449`, 3 DB SQLite (`wiki.sqlite3`, `lexicon.sqlite3`, `knowledge_graph.sqlite3`), `engine/ai/expert_context.py`, `engine/luc_hao/jingfang.py`, `docs/design/NGUYEN-LY-GOC-vong-1..8.md`, probe 5 URL tướng học cổ `zh.wikisource.org`, và bộ kiểm chứng `oz-deep-research#145` (`452/452` test pass, `32/32` test kit).
 
 ---
 
-## 1. Vì sao phải nâng từ 6 tầng lên **Tháp Đồng Nguyên 12 Tầng**?
+## 1. Vì sao phải nâng từ 6 tầng lên **Tháp Đồng Nguyên 12 Tầng × Vòng 12 Góc Tham Chiếu**?
 
 Bản thiết kế 6 tầng đầu tiên đã giải đúng bài toán **đọc sâu 1 câu cổ văn** (khảo chứng → bối cảnh → cách nói → cách nghĩ → hình tượng hóa → Wiki khoa học), nhưng còn thiếu **2 trục sống còn**:
-1. **Liên hệ gốc giữa 11 trường phái (`Nhất Bản Vạn Thù` 一本萬殊):** Các trường phái không phải 11 hòn đảo rời nhau. Nếu không có tầng Gốc Đồng Nguyên & Phép Chiếu Tọa Độ, mỗi cuốn sách vẫn là một tệp Python viết tay riêng lẻ (`toan_thu_q1.py`, `toan_thu_q2.py`, `trung_chau_q1.py`, `mai_hoa_sach.py`).
+1. **Liên hệ gốc giữa 12 trường phái (`Nhất Bản Vạn Thù` 一本萬殊):** Các trường phái không phải 12 hòn đảo rời nhau. Nếu không có tầng Gốc Đồng Nguyên & Phép Chiếu Tọa Độ, mỗi cuốn sách vẫn là một tệp Python viết tay riêng lẻ (`toan_thu_q1.py`, `toan_thu_q2.py`, `trung_chau_q1.py`, `mai_hoa_sach.py`).
 2. **Đường ống thay lõi sống ("Xây tới đâu luận giải tốt lên tới đó"):** Hiện tại trong `engine/ai/expert_context.py`, chỉ có **`4` agent** (`tu_vi`, `chieu_dom`, `hoang_cuc`, `thiet_ban`) được nối kho; **`6` môn (`bat_tu`, `mai_hoa`, `luc_hao`, `ky_mon`, `ha_lac`, `lien_hoa`) đang tắt 100%** vì FTS5 phẳng sợ trộn câu Tử Vi sang quẻ Mai Hoa.
 
 ---
 
-## 2. Cây Phả Hệ Đồng Nguyên & Bảng Đồng Cấu 11 Trường Phái
+## 2. Cây Phả Hệ Đồng Nguyên, Vòng 12 Góc (`3 Trục × 4 Góc`) & Bảng Đồng Cấu 12 Trường Phái
 
-### Phả hệ lịch sử từ Thiên văn/Toán học → 11 môn
+### Phả hệ lịch sử từ Thiên văn/Toán học → 12 môn (3 trục thời gian khép kín)
 ```mermaid
 flowchart TD
   R["Gốc Đo/Tính Được (TIER_A)<br/>Chu kỳ DE440s · Nhị phân Z_2^6 · Ngũ hành Z_5 · Đối xứng D_12 · BCNN(10,12)=60"] --> H["Tiên Tần: Chu Dịch<br/>(64 quẻ · Lập tượng dĩ tận ý)"]
   H --> JF["Tây Hán: Kinh Phòng<br/>(Bát Cung & Nạp Giáp hàn cứng Quẻ ↔ Can Chi ↔ Lục Thân)"]
-  JF --> SY["Bắc Tống: Thiệu Ung & Trần Đoàn<br/>(Tiên Thiên 64 quẻ · Hoàng Cực · Mai Hoa · Nền Tử Vi)"]
-  SY --> MT["Minh – Thanh<br/>(Toàn Thư · Tam Mệnh Thông Hội · Trích Thiên Tủy · Tăng San Bốc Dịch)"]
-  MT --> ML["Mệnh lý (Functor thuận tại mốc sinh t0)<br/>Bát Tự · Tử Vi · Hà Lạc · Thiết Bản"]
-  MT --> CS["Chiêm sự (Functor tại lúc động tq + Ngoại ứng)<br/>Chu Dịch · Mai Hoa · Lục Hào · Kỳ Môn"]
-  MT --> KG["Không gian & Sinh học<br/>Phong Thủy · Đông Y Vận Khí · Hoàng Cực"]
+  JF --> SY["Bắc Tống: Thiệu Ung & Trần Đoàn<br/>(Tiên Thiên 64 quẻ · Hoàng Cực · Mai Hoa · nền Tử Vi & Tâm Tướng Thiên)"]
+  SY --> MT["Kim – Minh – Thanh<br/>(Nhân Luân Đại Thống Phú · Toàn Thư · Tam Mệnh · Trích Thiên Tủy · Băng Giám)"]
+  MT --> ML["Trục 1 · Mệnh lý khởi sinh (t_0)<br/>Bát Tự · Tử Vi · Hà Lạc · Thiết Bản"]
+  MT --> CS["Trục 2 · Chiêm sự biến dịch (t_query)<br/>Chu Dịch · Mai Hoa · Lục Hào · Kỳ Môn"]
+  MT --> KG["Trục 3 · Thực tại hiện trường (t_now)<br/>Hoàng Cực · Phong Thủy · Đông Y · Nhân Tướng Học"]
 ```
 
-### Bảng đồng cấu 5 Quan Hệ Gốc xuyên 11 trường phái (vẫn cô lập bảng tra từng phái theo `Iron Rule #3`)
+### Bảng đồng cấu 5 Quan Hệ Gốc xuyên **12 trường phái** (khóa cô lập từng phái theo `Iron Rule #3`)
 
-| Trường phái | Hệ tọa độ chiếu | `DONG_DANG` | `SINH_TA` | `TA_SINH` | `KHAC_TA` | `TA_KHAC` |
-|---|---|---|---|---|---|---|
-| **Chu Dịch** | 64 quẻ × 6 hào | Tỷ hòa hào vị | Tương ứng thừa | Phát tiết hành | Trở lực nghịch vị | Chế ngự hiểm |
-| **Mai Hoa** | 2 quái Thể–Dụng + Ngoại ứng | Tỷ hòa | Dụng sinh Thể | Thể sinh Dụng | Dụng khắc Thể | Thể khắc Dụng |
-| **Lục Hào** | 6 hào Nạp Giáp quanh Thế–Ứng | Huynh Đệ | Phụ Mẫu | Tử Tôn | Quan Quỷ | Thê Tài |
-| **Hoàng Cực** | Tiên Thiên 64 quẻ × Nguyên-Hội-Vận-Thế | Đồng khí | Thuận trưởng | Dẫn xuất | Tiêu giảm | Điều tiết |
-| **Hà Lạc** | Quẻ Can Chi sinh & Nguyên Đường | Bình hòa hào | Được trợ khí | Phát lộ tài năng | Thử thách rèn lực | Quản trị hoàn cảnh |
-| **Thiết Bản** | Khảo khắc & điều văn bản in gốc | Ứng nhịp bình | Trợ duyên | Xuất lực | Cảnh tỉnh biến | Chủ động hóa |
-| **Bát Tự (Tử Bình)** | 4 trụ quanh Nhật Chủ × Âm/Dương | Tỷ Kiên / Kiếp Tài | Chính / Thiên Ấn | Thực / Thương | Chính Quan / Thất Sát | Chính / Thiên Tài |
-| **Tử Vi Đẩu Số** | 2 vòng cứng 144 khuôn × 12 cung × Tứ Hóa | Đồng khí/Miếu vượng | Tam hợp sinh/Lộc-Khoa | Phát dụng/Quyền | Xung chiếu sát/Kỵ | Đế/Tướng/Ấn chế hóa |
-| **Kỳ Môn** | 9 cung Lạc Thư Hậu Thiên theo khắc | Tỷ hòa cung–môn | Môn/Cung sinh | Sinh xuất hao khí | Bức khắc/Bế tắc | Chế phục nắm thế |
-| **Phong Thủy** | Loan đầu + Lý khí phương vị | Vượng khí đồng cung | Sinh khí bồi đắp | Thoát khí cần tụ | Sát khí xung trực | Chế sát dẫn dòng |
-| **Đông Y Vận Khí** | Ngũ vận Lục khí × 5 Tạng / 6 Phủ | Tạng phủ bình hòa | Mẫu sinh tử | Tử đạo mẫu | Tương thừa/vũ | Tương khắc giữ ngưỡng |
+| Trường phái | Trục | Hệ tọa độ chiếu | `DONG_DANG` | `SINH_TA` | `TA_SINH` | `KHAC_TA` | `TA_KHAC` |
+|---|---|---|---|---|---|---|---|
+| **Chu Dịch** | `t_query` | 64 quẻ × 6 hào | Tỷ hòa hào vị | Tương ứng thừa | Phát tiết hành | Trở lực nghịch vị | Chế ngự hiểm |
+| **Mai Hoa** | `t_query` | 2 quái Thể–Dụng + Ngoại ứng | Tỷ hòa | Dụng sinh Thể | Thể sinh Dụng | Dụng khắc Thể | Thể khắc Dụng |
+| **Lục Hào** | `t_query` | 6 hào Nạp Giáp quanh Thế–Ứng | Huynh Đệ | Phụ Mẫu | Tử Tôn | Quan Quỷ | Thê Tài |
+| **Kỳ Môn** | `t_query` | 9 cung Lạc Thư Hậu Thiên theo khắc | Tỷ hòa cung–môn | Môn/Cung sinh | Sinh xuất hao khí | Bức khắc/Bế tắc | Chế phục nắm thế |
+| **Bát Tự (Tử Bình)** | `t_0` | 4 trụ quanh Nhật Chủ × Âm/Dương | Tỷ Kiên / Kiếp Tài | Chính / Thiên Ấn | Thực / Thương | Chính Quan / Thất Sát | Chính / Thiên Tài |
+| **Tử Vi Đẩu Số** | `t_0` | 2 vòng cứng 144 khuôn × 12 cung × Tứ Hóa | Đồng khí/Miếu vượng | Tam hợp sinh/Lộc-Khoa | Phát dụng/Quyền | Xung chiếu sát/Kỵ | Đế/Tướng/Ấn chế hóa |
+| **Hà Lạc** | `t_0` | Quẻ Can Chi sinh & Nguyên Đường | Bình hòa hào | Được trợ khí | Phát lộ tài năng | Thử thách rèn lực | Quản trị hoàn cảnh |
+| **Thiết Bản** | `t_0` | Khảo khắc & điều văn bản in gốc | Ứng nhịp bình | Trợ duyên | Xuất lực | Cảnh tỉnh biến | Chủ động hóa |
+| **Hoàng Cực** | `t_now` | Tiên Thiên 64 quẻ × Nguyên-Hội-Vận-Thế | Đồng khí | Thuận trưởng | Dẫn xuất | Tiêu giảm | Điều tiết |
+| **Phong Thủy** | `t_now` | Loan đầu + Lý khí phương vị | Vượng khí đồng cung | Sinh khí bồi đắp | Thoát khí cần tụ | Sát khí xung trực | Chế sát dẫn dòng |
+| **Đông Y Vận Khí** | `t_now` | Ngũ vận Lục khí × 5 Tạng / 6 Phủ | Tạng phủ bình hòa | Mẫu sinh tử | Tử đạo mẫu | Tương thừa/vũ | Tương khắc giữ ngưỡng |
+| **Nhân Tướng Học** | `t_now` | Tam Đình × Ngũ Quan × Hình–Khí–Thần–Thanh–Tâm | Hình–Khí–Thần hợp nhất | Tâm dưỡng Thần, Thần định Khí | Thần phát ra Thanh & Ngôn hành | Hình cục đới khắc / Lộ thần tán khí | Thần chế Hình / Tâm chuyển Tướng |
+
+### Tam giác đối chiếu thời gian `t_0 ⟷ t_query ⟷ t_now` & rào chắn phái số 12 (`Nhân Tướng Học`)
+- **Giải đáp câu hỏi *Tam Mệnh Thông Hội* q.6:** *Bát Tự/Tử Vi (`t_0`)* đo bản đồ khởi sinh; *Mai Hoa/Lục Hào (`t_query`)* cắt lát sự việc vừa động; **`Nhân Tướng Học (`t_now`)`** đo biểu hiện sống của con người tại hiện tại (*Hình cốt, Khí sắc, Thần thái ánh mắt, Thanh âm/Ngôn ngữ điều lý, Hành tướng*) — nơi tích lũy cách con người *vận hành* lá số từ `t_0` tới `t_now`.
+- **Liên hệ trực tiếp Tổ Trần Đoàn & cổ tịch `PUBLIC-DOMAIN` đã kiểm `HTTP 200`:**
+  - *Tâm Tướng Thiên* (`心相篇`, `https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87`, `49.445 B`) — câu gốc khớp `Iron Rule #8`: `有心無相，相隨心生；有相無心，相隨心滅`.
+  - *Băng Giám* (`冰鑑`, Tăng Quốc Phiên, `https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91`, `65.857 B`) — 7 thiên thực chứng đặt `Thần` và *điều lý ngôn ngữ* làm trọng tâm.
+  - *Nhân Luân Đại Thống Phú* (`人倫大統賦`, Trương Hành Giản, `https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6`, `66.445 B`) — ngũ hành Hình–Khí–Thần trong *Tứ Khố Toàn Thư* *(cộng đầu sách nội bộ `tu-vi-tuong-phap` trong `books.json`; khóa bẫy 404: 2 đường dẫn trần `麻衣神相` và `神相全編` trả `HTTP 404`)*.
+- **Rào chắn đạo đức & dữ liệu:** Khóa thứ bậc bất biến **`Hình < Khí < Thần < Tâm`** (*Tuân Tử — Phi Tướng Thiên*); tuyệt đối cấm kỳ thị ngoại hình bẩm sinh hay phán sang hèn/thiện ác định mệnh từ nét mặt tĩnh; **cấm lưu trữ ảnh khuôn mặt hay dữ liệu sinh trắc định danh người thật ra kho công khai**.
 
 > **Ranh giới khoa học (`AXIOM_ISOMORPHISM`, `TIER_D`):** Mọi trường phái đều chung Tiên đề *Functor đồng dạng* — bảo toàn **cấu trúc tương ứng**, **không** chứng minh nhân quả định mệnh (*Mệnh là động từ*).
 
@@ -59,7 +68,7 @@ flowchart TD
 | Khối | Tầng | Nhiệm vụ chính | Đầu ra kiểm chứng được |
 |---|---|---|---|
 | **I. Gốc Đồng Nguyên** | 1 | Thiên văn, khí hậu & toán học gốc | `DE440s`, `D_12`, `Z_2^6`, `BCNN(10,12)=60` |
-| | 2 | Đại số vũ trụ luận & Functor đổi hệ tọa độ 11 môn | `NguQuanHe`, `5VectorKhi`, `IsolationRule` |
+| | 2 | Đại số vũ trụ luận & Functor đổi hệ tọa độ 12 môn (3 trục × 4 góc) | `NguQuanHe`, `5VectorKhi`, `IsolationRule` |
 | | 3 | Phả hệ lịch sử, tiên đề tác giả & đối tượng phản biện | `era`, `authorAxioms`, `polemicalTarget` |
 | **II. Giải Mã Cổ Văn** | 4 | Khảo chứng `CTS URN`, dị bản `cú đậu` & từ điển 4 cột | `urn:cts:yi:...`, `punctuation_variants`, `W00..W04` |
 | | 5 | Giải nén **7 thủ pháp cổ văn** | `TINH_LUOC`, `HO_VAN`, `DOI_NGAU_BIEN_PHAP`, `TA_TUONG_NGON_LY`, `CU_DAU_DA_NGHIA`, **`CA_QUYET_KHOA_VAN`**, **`TIEN_HAU_TUONG_PHAN`** |
@@ -205,4 +214,4 @@ CREATE TABLE IF NOT EXISTS compiled_rule_cards (
   3. **Chặng 3 (Lô vàng #1):** Thẻ AST ngưỡng đảo chiều `>= 80%` (*Trích Thiên Tủy*) & Thập Ứng (*Mai Hoa*).
   4. **Chặng 4 (Lô vàng #2):** Thẻ AST Tử Vi 144 khuôn & Lục Hào Nạp Giáp (*Toàn Thư, Trung Châu, Tăng San*).
   5. **Chặng 5:** Mở rộng *Hoàng Cực, Hà Lạc, Thiết Bản, Kỳ Môn*.
-  6. **Chặng 6:** Mở rộng *Phong Thủy, Đông Y Vận Khí* + giao diện `WikiMonographPage.vue` (`cytoscape.js`, `pagefind`, `Typst PDF`).
+  6. **Chặng 6:** Mở rộng *Phong Thủy, Đông Y Vận Khí, Nhân Tướng Học (`t_now`)* + giao diện `WikiMonographPage.vue` (`cytoscape.js`, `pagefind`, `Typst PDF`).
