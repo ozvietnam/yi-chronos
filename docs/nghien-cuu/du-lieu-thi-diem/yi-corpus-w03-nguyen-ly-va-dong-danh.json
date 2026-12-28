@@ -1,0 +1,817 @@
+{
+  "schemaVersion": "1.0.0",
+  "orderId": "ORD-2026-12-28-YI-CORPUS-W03",
+  "generatedAt": "2026-12-28",
+  "licenseSpdx": "PUBLIC-DOMAIN",
+  "stats": {
+    "totalRules": 45,
+    "nguyenVanRules": 45,
+    "homonymBoundaryPairs": 5,
+    "rulesByCluster": {
+      "chu_dich_W03_T2": 15,
+      "ha_lac_W03_T5": 15,
+      "bat_tu_W03_T8": 15
+    }
+  },
+  "rules": [
+    {
+      "id": "rule-tt-01",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Lấy tu thân làm gốc cho mọi cấp độ quản trị",
+      "conditionVi": "Khi muốn cải thiện hiệu quả tập thể, gia đình hoặc mở rộng phạm vi ảnh hưởng.",
+      "outcomeMechanismVi": "Mọi kết quả lớn đều đi theo chuỗi nhân quả từ khảo sát sự thật (Cách vật), hiểu thấu (Trí tri), trung thực với mình (Thành ý), chỉnh tâm rồi mới ổn định được tổ chức.",
+      "exceptionVi": "Nếu người đứng đầu đòi hỏi bên ngoài kỷ luật trong khi nền tảng tự chủ của bản thân lỏng lẻo thì mọi mệnh lệnh đều sớm mất hiệu lực.",
+      "sourceQuote": "自天子以至於庶人，壹是皆以脩身爲本，其本亂而末治者否矣。",
+      "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p1:281-309",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8"
+    },
+    {
+      "id": "rule-tt-02",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Định chuẩn đích trước khi triển khai chi tiết",
+      "conditionVi": "Khi đứng trước nhiều phương án nhiễu loạn hoặc áp lực phải quyết định gấp.",
+      "outcomeMechanismVi": "Chốt rõ chuẩn đích tốt nhất (Chỉ ư chí thiện) sẽ tạo chuỗi ổn định liên tiếp: định hướng, tĩnh tâm, an toàn, cân nhắc sâu rồi mới thu được thành quả bền vững.",
+      "exceptionVi": "Biết điểm dừng không phải ngừng đổi mới; khi bối cảnh thay đổi vẫn phải làm mới tiêu chuẩn theo nhịp nhật tân.",
+      "sourceQuote": "知止而後有定，定而後能静，静而後能安，安而後能慮，慮而後能得。",
+      "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p1:103-134",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8"
+    },
+    {
+      "id": "rule-tt-03",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Cấm tự lừa dối ngay ở nơi không ai giám sát",
+      "conditionVi": "Khi xử lý dữ liệu riêng tư, báo cáo nội bộ hoặc đưa ra quyết định không có người soi kiểm.",
+      "outcomeMechanismVi": "Điều trung thực hay gian dối ở bên trong luôn lộ ra hành vi bên ngoài; giữ đúng chuẩn khi ở một mình là hàng rào tin cậy bền vững nhất.",
+      "exceptionVi": "Chỉ siết kiểm soát bằng công cụ giám sát mà bỏ qua xây dựng tính tự giác sẽ làm phát sinh hành vi đối phó hình thức.",
+      "sourceQuote": "此謂誠於中，形於外，故君子必慎其獨也。",
+      "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p1:424-443",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8"
+    },
+    {
+      "id": "rule-tt-04",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Áp dụng thước đo đối xứng hai chiều khi phân vai",
+      "conditionVi": "Khi ban hành quy chế thưởng phạt hoặc yêu cầu phối hợp giữa cấp trên và cấp dưới.",
+      "outcomeMechanismVi": "Nguyên tắc Kiết củ yêu cầu dùng đúng điều mình không muốn chịu ở vai bên kia làm giới hạn đối xử với mọi hướng quan hệ.",
+      "exceptionVi": "Thước đo đối xứng đòi hỏi công bằng về nguyên tắc chứ không phải cào bằng trách nhiệm hay mức đãi ngộ bất chấp năng lực đóng góp.",
+      "sourceQuote": "所惡於上，毋以使下；所惡於下，毋以事上；所惡於前，毋以先後；所惡於後，毋以從前；所惡於右，毋以交於左；所惡於左，毋以交於右。",
+      "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p1:1475-1537",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8"
+    },
+    {
+      "id": "rule-tt-05",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Giữ thứ tự gốc đức trước ngọn tài và tăng sản giảm hao",
+      "conditionVi": "Khi xây dựng chính sách tài chính, phân bổ nguồn lực hoặc đánh giá hiệu quả dự án.",
+      "outcomeMechanismVi": "Tài lực bền vững đến từ bốn đòn bẩy cân đối: nhiều người tạo giá trị, ít người ăn theo, làm việc nhanh gọn và chi tiêu điềm đạm.",
+      "exceptionVi": "Nếu gom tài sản ngắn hạn bằng cách cắt xén niềm tin và quyền lợi của cộng đồng thì nguồn lực tất suy cạn và quay ngược gây hại.",
+      "sourceQuote": "生財有大道。生之者衆，食之者寡，爲之者疾，用之者舒，則財恒足矣。",
+      "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p1:2056-2088",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8"
+    },
+    {
+      "id": "rule-tt-06",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Điều tiết cảm xúc trước và đúng liều khi hành động",
+      "conditionVi": "Khi tiếp nhận tin xấu, mâu thuẫn nội bộ hoặc áp lực cao dễ kéo lệch phán đoán.",
+      "outcomeMechanismVi": "Giữ tâm nền cân bằng khi cảm xúc chưa bùng phát (Trung) và phát biểu, xử lý đúng liều lượng thực tế (Hòa) tạo ra trật tự bền vững cho cả hệ thống.",
+      "exceptionVi": "Nén cảm xúc cực đoan hay im lặng giả tạo vì sợ mất lòng không phải là trung hòa vì vấn đề vẫn âm ỉ tích tụ.",
+      "sourceQuote": "喜怒哀樂之未發，謂之中；發而皆中節，謂之和。中也者，天下之大本也；和也者，天下之達道也。",
+      "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p2:122-166",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8"
+    },
+    {
+      "id": "rule-tt-07",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Cân bằng động tránh cả hai cực thái quá và bất cập",
+      "conditionVi": "Khi hiệu chỉnh chính sách, tốc độ mở rộng hoặc mức kiểm soát rủi ro.",
+      "outcomeMechanismVi": "Sự lệch hướng thường xảy ra do người giỏi hay đẩy quá tay còn người thiếu kinh nghiệm làm chưa đủ; phải soi cả hai đầu mút rồi chọn điểm giữa sát thời điểm.",
+      "exceptionVi": "Không thể chốt một công thức giữa cố định mãi mãi; mỗi hoàn cảnh mới đòi hỏi hiệu chuẩn lại điểm cân bằng.",
+      "sourceQuote": "道之不行也，我知之矣：知者過之，愚者不及也。",
+      "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p2:250-272",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8"
+    },
+    {
+      "id": "rule-tt-08",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Chuẩn bị phương án trước giúp tránh vấp gãy giữa chừng",
+      "conditionVi": "Trước khi phát biểu quan trọng, ký cam kết hay khởi chạy thay đổi quy mô lớn.",
+      "outcomeMechanismVi": "Dự báo và chuẩn bị trước lời nói, kế hoạch và trình tự hành động giúp giảm hẳn rủi ro tắc nghẽn và sai sót do ứng biến hoảng loạn.",
+      "exceptionVi": "Chuẩn bị trước không có nghĩa đóng cứng kế hoạch; khi dữ liệu thực địa thay đổi vẫn cần điều chỉnh linh hoạt thay vì bảo thủ.",
+      "sourceQuote": "凡事豫則立，不豫則廢。言前定則不跲，事前定則不困，行前定則不疚，道前定則不窮。",
+      "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p2:2517-2556",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8"
+    },
+    {
+      "id": "rule-tt-09",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Hoàn chỉnh vòng lặp học hỏi qua đủ năm bước",
+      "conditionVi": "Khi tiếp thu kiến thức mới, xây dựng năng lực nghề nghiệp hoặc thẩm định một giả thuyết.",
+      "outcomeMechanismVi": "Phải nối liền năm khâu: học rộng, hỏi kỹ, nghĩ cẩn trọng, phân biệt sáng tỏ và làm kiên định thì kỹ năng mới thật sự thấm sâu.",
+      "exceptionVi": "Đứt bất kỳ mắt xích nào cũng làm tri thức méo mó: dừng ở học rộng thành hời hợt, dừng ở nghĩ mà không làm thành lý thuyết suông.",
+      "sourceQuote": "博學之，審問之，慎思之，明辨之，篤行之。",
+      "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p2:2697-2717",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8"
+    },
+    {
+      "id": "rule-tt-10",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Chân thực không ngưng nghỉ tạo ra sức ảnh hưởng lâu dài",
+      "conditionVi": "Khi theo đuổi dự án dài hạn hoặc gây dựng uy tín thương hiệu cá nhân và tổ chức.",
+      "outcomeMechanismVi": "Sự nhất quán liên tục tích tụ theo chuỗi: chân thành bên trong dần thành hình dáng, rõ nét, tỏa sáng, lay động rồi tạo biến chuyển thực sự.",
+      "exceptionVi": "Làm theo phong trào ngắn hạn rồi bỏ dở giữa đường sẽ cắt đứt hiệu ứng tích lũy niềm tin.",
+      "sourceQuote": "曲能有誠，誠則形，形則著，著則明，明則動，動則變，變則化。",
+      "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p2:2926-2955",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8"
+    },
+    {
+      "id": "rule-tt-11",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Hòa hợp cộng tác nhưng phải neo trên kỷ luật quy tắc",
+      "conditionVi": "Khi dung hòa bất đồng trong đội ngũ hoặc đàm phán giữa nhiều bộ phận khác lợi ích.",
+      "outcomeMechanismVi": "Sự phối hợp êm đẹp là nền tốt để công việc trôi chảy, song chỉ thật sự hiệu quả khi có khung quy tắc ràng buộc rõ ranh giới.",
+      "exceptionVi": "Nếu chỉ vì muốn vui vẻ mà bỏ qua tiêu chuẩn an toàn hay nhắm mắt đồng thuận sai phạm thì tập thể càng nhanh sụp đổ.",
+      "sourceQuote": "有所不行，知和而和，不以禮節之，亦不可行也。",
+      "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p3:551-573",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E5%AD%B8%E8%80%8C%E7%AC%AC%E4%B8%80"
+    },
+    {
+      "id": "rule-tt-12",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Rà soát cố định ba trục mỗi ngày để giữ chữ tín",
+      "conditionVi": "Vào cuối mỗi ca làm việc hoặc chu kỳ bàn giao công việc quan trọng.",
+      "outcomeMechanismVi": "Tự kiểm nhanh ba tiêu chí gồm mức tận tâm với việc được giao, độ giữ lời trong hợp tác và mức ôn luyện điều đã tiếp nhận giúp phát hiện lệch hướng từ sớm.",
+      "exceptionVi": "Tự kiểm chỉ có tác dụng khi dẫn tới hành động sửa lỗi cụ thể, không phải thói quen tự trách móc kéo dài.",
+      "sourceQuote": "吾日三省吾身：爲人謀而不忠乎？與朋友交而不信乎？傳不習乎？",
+      "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p3:175-204",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E5%AD%B8%E8%80%8C%E7%AC%AC%E4%B8%80"
+    },
+    {
+      "id": "rule-tt-13",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Cân bằng giữa nạp kiến thức và tư duy độc lập",
+      "conditionVi": "Khi học chuyên môn phức tạp, đọc nghiên cứu mới hoặc dùng công cụ trợ lý thông minh.",
+      "outcomeMechanismVi": "Chỉ nạp thông tin không suy ngẫm sẽ rối mù mất phương hướng; ngược lại chỉ suy diễn chủ quan mà không kiểm chứng từ tài liệu gốc sẽ sinh sai lệch nguy hiểm.",
+      "exceptionVi": "Ngoại lệ là khi thao tác khẩn cấp lặp lại đã được chuẩn hóa tuyệt đối, nhưng sau sự cố vẫn phải quay lại chu trình phản tư.",
+      "sourceQuote": "學而不思則罔，思而不學則殆。",
+      "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p4:554-568",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E7%88%B2%E6%94%BF%E7%AC%AC%E4%BA%8C"
+    },
+    {
+      "id": "rule-tt-14",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Giữ trung thực về ranh giới giữa biết và chưa biết",
+      "conditionVi": "Khi tư vấn chuyên môn, báo cáo kết quả nghiên cứu hoặc trả lời câu hỏi ngoài phạm vi chắc chắn.",
+      "outcomeMechanismVi": "Phân định rành mạch phần đã kiểm chứng và phần còn chưa rõ chính là nền tảng của trí tuệ thực chất và sự tin cậy lâu dài.",
+      "exceptionVi": "Giấu dốt hoặc đoán bừa để giữ thể diện ngắn hạn sẽ phá hủy uy tín ngay khi thực nghiệm bác bỏ.",
+      "sourceQuote": "知之爲知之，不知爲不知，是知也。",
+      "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p4:608-624",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E7%88%B2%E6%94%BF%E7%AC%AC%E4%BA%8C"
+    },
+    {
+      "id": "rule-tt-15",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Xây nền an toàn sinh kế trước khi đòi hỏi kỷ luật cao",
+      "conditionVi": "Khi thiết kế chính sách vận hành, phân bổ quyền lợi nhân sự hoặc ổn định cộng đồng.",
+      "outcomeMechanismVi": "Đa số mọi người cần có nguồn sống và điểm tựa ổn định mới duy trì được tâm thế vững vàng và tuân thủ chuẩn mực dài lâu.",
+      "exceptionVi": "Khi thiếu hẳn điều kiện cơ bản mà lại vội áp dụng chế tài nặng nề thì chỉ tạo sự bất bình và phá vỡ lòng tin chung.",
+      "sourceQuote": "若民，則無恆產，因無恆心。苟無恆心，放辟邪侈，無不為已。",
+      "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p5:2975-3003",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90%2F%E6%A2%81%E6%83%A0%E7%8E%8B%E4%B8%8A"
+    },
+    {
+      "id": "rule-hl-01",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Nhân đôi nhị phân để phủ kín không gian trạng thái",
+      "conditionVi": "Khi cần phân loại bài toán phức tạp thành cấu trúc rõ ràng, dễ kiểm tra.",
+      "outcomeMechanismVi": "Tách dần từng cặp đối lập từ gốc thống nhất qua các bậc một, hai, bốn, tám, mười sáu, ba mươi hai đến sáu mươi tư giúp tránh bỏ sót tổ hợp.",
+      "exceptionVi": "Càng chia sâu càng phải giữ mạch nối về nút gốc; nếu chia vụn mất trục chính thì sẽ sa lầy trong chi tiết.",
+      "sourceQuote": "是故一分為二，二分為四，四分為八，八分為十六，十六分為三十二，三十二分為六十四。",
+      "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:8436-8476",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+    },
+    {
+      "id": "rule-hl-02",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Quan sát ba tầng mắt, tâm và lý để tránh phán vội",
+      "conditionVi": "Khi phân tích biến động thị trường, xung đột con người hoặc dữ liệu mâu thuẫn.",
+      "outcomeMechanismVi": "Nhìn bằng mắt chỉ thấy hiện tượng rời rạc, nhìn bằng tâm dễ dính cảm xúc, chỉ khi soi bằng lý lẽ khách quan mới chạm tới quy luật lặp lại.",
+      "exceptionVi": "Tách khỏi cảm tính không đồng nghĩa bỏ qua dữ liệu thực địa; vẫn cần bắt đầu từ sự thật đo được trước khi suy ra quy luật.",
+      "sourceQuote": "天所以謂之觀物者，非以目觀之也。非觀之以目，而觀之以心也。非觀之以心、而觀之以理也。",
+      "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:6226-6268",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+    },
+    {
+      "id": "rule-hl-03",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Áp dụng phản quan lấy góc nhìn sự vật để khử thiên kiến",
+      "conditionVi": "Khi đánh giá dự án mình tự tay làm hoặc tham gia tranh luận đa chiều.",
+      "outcomeMechanismVi": "Gạt cái tôi quan sát ra ngoài để đứng vào bản chất sự việc giúp thu nhận trọn vẹn góc nhìn từ nhiều phía mà không bị bảo thủ che mờ.",
+      "exceptionVi": "Khách quan không có nghĩa vô trách nhiệm; sau khi tổng hợp đủ góc nhìn vẫn phải có người chịu trách nhiệm ra quyết định.",
+      "sourceQuote": "所以謂之反觀者，不以我觀物也。不以我觀物者，以物觀物之謂也。",
+      "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:6465-6495",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+    },
+    {
+      "id": "rule-hl-04",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Luôn giữ phần dự phòng không dùng trong mọi hệ thống",
+      "conditionVi": "Khi phân bổ ngân sách, công suất hạ tầng kỹ thuật hoặc quỹ thời gian làm việc.",
+      "outcomeMechanismVi": "Trong khung nền bốn phần chỉ đưa ba phần vào vận hành và chừa một phần không dùng để hệ thống còn độ đàn hồi khi gặp cú sốc.",
+      "exceptionVi": "Ép công suất lên mức tối đa nhằm tối ưu ngắn hạn sẽ khiến toàn bộ cấu trúc gãy đổ trước biến động nhỏ nhất.",
+      "sourceQuote": "天之體數四，而用者三，不用者一也。地之體數四，而甩者三，不用者一也。",
+      "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:54-88",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89",
+      "sourceOcrNote": "Nguyên văn zh.wikisource.org in '而甩者三' [sic: OCR sai từ '而用者三']; giữ nguyên văn để khớp SHA/offset gốc."
+    },
+    {
+      "id": "rule-hl-05",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Giữ trục lõi bất biến để tầng ngoài thích ứng an toàn",
+      "conditionVi": "Khi cải tiến sản phẩm, chuyển đổi công nghệ hoặc thay đổi mô hình kinh doanh.",
+      "outcomeMechanismVi": "Chính nhờ một số nguyên tắc nền không thay đổi mà các lớp vận hành bên ngoài mới xoay chuyển linh hoạt mà không tan rã.",
+      "exceptionVi": "Nếu biến mọi quy luật lõi thành tạm bợ hoặc ngược lại khóa cứng cả lớp bề mặt thì hệ thống đều mất sức sống.",
+      "sourceQuote": "故萬物變易，而四者不變也。夫惟不變，是以能變也。",
+      "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:3802-3826",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+    },
+    {
+      "id": "rule-hl-06",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Để động và tĩnh giao thoa tạo chu kỳ bền vững",
+      "conditionVi": "Khi lập nhịp làm việc cho cá nhân hoặc quản lý tiến độ nhóm sáng tạo.",
+      "outcomeMechanismVi": "Động đại diện lực mở rộng triển khai, tĩnh đại diện nền ổn định tích lũy; hai trạng thái phải xen kẽ nhịp nhàng mới giữ được hiệu suất lâu dài.",
+      "exceptionVi": "Chỉ tăng tốc không nghỉ gây kiệt sức; chỉ chuẩn hóa đứng yên khiến hệ thống tụt hậu trước thực tế.",
+      "sourceQuote": "天，生于動者也。地，生于靜者也。一動一靜交，而天地之道盡之矣。",
+      "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p4:177-208",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+    },
+    {
+      "id": "rule-hl-07",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Phối hợp bốn chiến lược kế thừa và đổi mới",
+      "conditionVi": "Khi tiếp quản hệ thống cũ hoặc lập kế hoạch chuyển đổi giữa hai chu kỳ.",
+      "outcomeMechanismVi": "Kết hợp hai trục kế thừa và đổi mới sinh ra bốn lựa chọn rõ ràng: giữ rồi giữ, giữ nền sửa nhánh, đổi lõi giữ nếp và tái thiết toàn diện.",
+      "exceptionVi": "Tái thiết toàn diện chỉ nên áp dụng khi cấu trúc cũ thực sự cạn sức sống vì chi phí chuyển đổi và rủi ro gián đoạn rất lớn.",
+      "sourceQuote": "正命者，因而因者也。受命者，因而革者也。改命者，革而因者也。攝命者，革而革者也。",
+      "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p4:5054-5094",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+    },
+    {
+      "id": "rule-hl-08",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Phải nối kỹ thuật tính toán với nguyên lý gốc",
+      "conditionVi": "Khi dùng mô hình dự báo, chỉ số đo lường hoặc công thức tối ưu hóa tự động.",
+      "outcomeMechanismVi": "Con số và kỹ thuật bắt nguồn từ nguyên lý; nếu chỉ chạy theo mẹo công thức mà rời bỏ quy luật nền thì càng tinh vi càng dễ lệch.",
+      "exceptionVi": "Hiểu sâu nguyên lý nhưng không biết công cụ đo kiểm cũng khó ra kết quả chính xác trong thực tiễn.",
+      "sourceQuote": "天下之數出於理，違乎理則入於術。世人以數而入術，故失於理也。",
+      "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:8325-8355",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+    },
+    {
+      "id": "rule-hl-09",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Định kỳ hiệu chuẩn sai số của mọi hệ đo lường",
+      "conditionVi": "Khi vận hành báo cáo định kỳ, mô hình phân tích hoặc hệ thống lịch trình dài hạn.",
+      "outcomeMechanismVi": "Không một hệ quy tắc tính toán nào tránh khỏi độ lệch tích lũy; phải hiểu rõ quy luật đằng sau mới biết cách hiệu chuẩn kịp thời.",
+      "exceptionVi": "Tin mù vào công thức cũ mà không so chiếu lại với dữ liệu hiện trường sẽ làm sai số phình to âm thầm.",
+      "sourceQuote": "曆不能無差。今之學曆者，但知曆法，不知曆理。",
+      "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:15134-15156",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+    },
+    {
+      "id": "rule-hl-10",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Theo dõi dấu hiệu trọng thực làm hay trọng lời nói",
+      "conditionVi": "Khi đánh giá sức khỏe văn hóa của một đội ngũ, doanh nghiệp hay cộng đồng.",
+      "outcomeMechanismVi": "Tập thể đang đi lên luôn lấy hành động kiểm chứng được làm chuẩn; khi suy giảm lời hoa mỹ và tranh cãi sáo rỗng sẽ chiếm chỗ.",
+      "exceptionVi": "Lời nói rõ ràng vẫn cần thiết để truyền đạt mục tiêu, nhưng phải luôn đi kèm kết quả đo được để không biến thành sáo ngôn.",
+      "sourceQuote": "夫天下將治，則人必尚行也。天下將亂，則人必尚言也。尚行，則篤實之風行焉。",
+      "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:959-995",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+    },
+    {
+      "id": "rule-hl-11",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Tôn trọng đủ bốn pha sinh, trưởng, thu và tàng",
+      "conditionVi": "Khi hoạch định chu kỳ năm, vòng đời sản phẩm hoặc lịch năng lượng đội ngũ.",
+      "outcomeMechanismVi": "Bên cạnh hai pha mở rộng sinh và trưởng, phải dành vị trí ngang bằng cho pha thu hoạch chọn lọc và pha cất giữ bảo trì để nuôi chu kỳ tiếp theo.",
+      "exceptionVi": "Kỳ vọng đường tăng trưởng đi thẳng không có pha chùng lại và tích lũy sẽ nhanh chóng làm cạn kiệt nguồn lực.",
+      "sourceQuote": "春為生物之府， 夏為長物之府，秋為收物之府，冬為藏物之府。",
+      "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p4:2328-2357",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+    },
+    {
+      "id": "rule-hl-12",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Dùng phối hợp bốn tầng dẫn dắt từ văn hóa đến chế tài",
+      "conditionVi": "Khi điều phối tổ chức có nhiều nhóm năng lực và mức tự giác khác nhau.",
+      "outcomeMechanismVi": "Bốn cơ chế dẫn dắt bằng giá trị chung, gương mẫu, chính sách khuyến khích và sức mạnh cạnh tranh có hiệu lực khác nhau tùy độ chín của tập thể.",
+      "exceptionVi": "Dùng chế tài cứng cho đội ngũ tự giác làm giảm sáng tạo, ngược lại chỉ nói đạo lý với hệ thống thiếu chuẩn sẽ gây hỗn loạn.",
+      "sourceQuote": "善化天下者，止于盡道而已。善教天下者，止于盡德而已。善勸天下者，止于盡功而已。善率天下者，止于盡力而已。",
+      "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p4:4559-4611",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+    },
+    {
+      "id": "rule-hl-13",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Đọc đúng độ trễ thời gian khi chuyển đổi văn hóa sâu",
+      "conditionVi": "Khi muốn thay đổi thói quen tập thể, chuẩn mực nghề nghiệp hoặc niềm tin khách hàng.",
+      "outcomeMechanismVi": "Sự biến đổi bền vững cần thời gian thấm qua nhiều vòng lặp nối tiếp nhau chứ không thể ép xong chỉ sau một đợt phát động ngắn.",
+      "exceptionVi": "Thời gian dài chỉ có ý nghĩa khi có người giữ mạch kế tục nhất quán; thiếu kỷ luật duy trì thì mọi công sức đều đứt quãng.",
+      "sourceQuote": "吁，古者謂三十年為一世，豈徒然哉？俟化之必洽，教之必浹，民之情始可一變矣。",
+      "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:3929-3966",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+    },
+    {
+      "id": "rule-hl-14",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Soi khung lớn để chấp nhận giới hạn và đếm chặt phần nhỏ",
+      "conditionVi": "Khi ra quyết định trong môi trường bất định cao có cả biến số đo được lẫn khó lường.",
+      "outcomeMechanismVi": "Ở cấp vĩ mô luôn có vùng chưa nhìn thấy hết nên cần giữ biên an toàn, còn ở cấp tác nghiệp nhỏ phải theo dõi chi tiết đầy đủ.",
+      "exceptionVi": "Dùng sự chính xác của các con số chi tiết để ngộ nhận rằng mình kiểm soát hoàn toàn rủi ro vĩ mô là sai lầm nguy hiểm.",
+      "sourceQuote": "大數不足而小數常盈者，何也？以其大者不可見，而小者可見也。",
+      "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:235-264",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+    },
+    {
+      "id": "rule-hl-15",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Nới rộng thang thời gian để giảm thiên kiến hiện tại",
+      "conditionVi": "Khi đánh giá khủng hoảng ngắn hạn hoặc cân nhắc đánh đổi dài hạn.",
+      "outcomeMechanismVi": "Đứng ở điểm nhìn xa hơn nhìn lại hiện tại như một mốc đã qua giúp phân biệt biến động nhất thời với thay đổi cấu trúc thật.",
+      "exceptionVi": "Không được lấy góc nhìn vĩ mô để biện minh cho sự lơ là trước rủi ro vận hành cấp bách hôm nay.",
+      "sourceQuote": "以今觀今，則謂之今矣。以後觀今，則今亦謂之古矣。",
+      "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p4:4808-4832",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+    },
+    {
+      "id": "rule-bt-01",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Lấy cân bằng lực làm thước đo chính thay vì cực đoan",
+      "conditionVi": "Khi đánh giá một cấu trúc năng lực có điểm quá mạnh hoặc quá yếu.",
+      "outcomeMechanismVi": "Bất kể yếu tố mang tính chủ động hay mềm dẻo đều cần sự bổ trợ và tiết chế để giữ trạng thái cân đối bền vững.",
+      "exceptionVi": "Đẩy một thế mạnh tới mức quá tải không những không tăng hiệu quả mà còn làm suy yếu nền tảng chống đỡ.",
+      "sourceQuote": "要以中和为贵。",
+      "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:4227-4234",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
+    },
+    {
+      "id": "rule-bt-02",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Đọc cấu trúc mười hai cung như vòng lặp sinh trưởng khép kín",
+      "conditionVi": "Khi nhìn các giai đoạn thăng trầm trong vòng đời cá nhân hay sản phẩm.",
+      "outcomeMechanismVi": "Từ khởi sinh, phát triển, đạt đỉnh, chùng xuống đến ủ mầm mới là một vòng tuần hoàn tự nhiên không ngừng.",
+      "exceptionVi": "Cấm diễn giải tên các pha suy giảm như bản án tiêu cực cố định; đó là tín hiệu phải chuyển sang chế độ bảo dưỡng và tích lũy.",
+      "sourceQuote": "循环无端，周而复始，造物大体与人相似，循环十二宫亦若人世轮回也。",
+      "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:8786-8819",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
+    },
+    {
+      "id": "rule-bt-03",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Kiểm chứng sức mạnh thực sự của nền gốc trước khi luận xung",
+      "conditionVi": "Khi gặp hai yếu tố tưởng chừng đối nghịch trực tiếp nhau trong cùng hệ thống.",
+      "outcomeMechanismVi": "Nếu cả hai trụ cùng đứng vững trên chính vị và có chung trục nguyên tắc thì thay vì phá vỡ lẫn nhau chúng có thể giữ thế cân bằng kiên cố.",
+      "exceptionVi": "Ngoại lệ là khi cấu trúc nền rỗng yếu hoặc bị thêm nhiều tác nhân gây xáo trộn ngoài biên.",
+      "sourceQuote": "戊辰、戊戌不为冲，土得正位，干守元会也。",
+      "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p1:13644-13664",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%80"
+    },
+    {
+      "id": "rule-bt-04",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Tam hợp phải đủ cả ba mắt xích sinh, vượng và kho",
+      "conditionVi": "Khi xây dựng chuỗi hợp tác hoặc đánh giá độ hoàn chỉnh của một đội ngũ.",
+      "outcomeMechanismVi": "Chỉ khi đủ ba khâu khởi phát nguồn lực, triển khai đỉnh cao và lưu trữ giữ thành quả thì vòng hiệp đồng mới khép kín và bền chặt.",
+      "exceptionVi": "Thiếu một mắt xích thì không được tính là đủ cục trọn vẹn dù bề ngoài có vẻ gắn kết.",
+      "sourceQuote": "若三字缺一则化不成局，不可以三合化局论。",
+      "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:18378-18398",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
+    },
+    {
+      "id": "rule-bt-05",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Phân biệt rõ thất thoát từ bên ngoài và rò rỉ từ bên trong",
+      "conditionVi": "Khi kiểm toán nguyên nhân sụt giảm nguồn lực, năng suất hay tài chính.",
+      "outcomeMechanismVi": "Kiếp sát cảnh báo lực tranh đoạt từ môi trường bên ngoài, còn vong thần chỉ thẳng sự sơ hở và đánh mất tự thân ở bên trong.",
+      "exceptionVi": "Nếu chỉ đổ lỗi cho thị trường mà không bịt lỗ hổng nội bộ thì tổn thất vẫn tiếp tục lặp lại.",
+      "sourceQuote": "劫者，夺也，自外夺之之谓夺；亡者，失也，自内失之之谓亡。",
+      "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:12722-12751",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
+    },
+    {
+      "id": "rule-bt-06",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Kiểm soát điểm quá đà ngay sau khi đạt đỉnh thành công",
+      "conditionVi": "Khi đội ngũ, doanh thu hoặc quyền hạn vừa chạm ngưỡng cao nhất.",
+      "outcomeMechanismVi": "Đạt tới cực thịnh mà không chủ động hãm nhịp điều tiết thì sức mạnh dư thừa lập tức đảo chiều thành nguy cơ tự gây thương tổn.",
+      "exceptionVi": "Sự mạnh mẽ chưa chạm trần cực đoan lại là lợi thế tích cực để bảo vệ và hoàn thành mục tiêu khó.",
+      "sourceQuote": "禄过则刃生；功成当退不退则过，越其分如羊之在刃，言有伤也。",
+      "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:13326-13356",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
+    },
+    {
+      "id": "rule-bt-07",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Không vội gán nhãn xấu tuyệt đối cho khoảng trống không vong",
+      "conditionVi": "Khi phát hiện một mảng nguồn lực hoặc thông tin đang khuyết vị trí.",
+      "outcomeMechanismVi": "Trong bản chất có khi chỗ trống lại đóng vai trò giảm chấn hoặc tạo khoảng mở cần thiết; phải xét tương tác tổng thể mới biết nên bù hay tận dụng.",
+      "exceptionVi": "Nếu khoảng trống rơi đúng trụ cột quan trọng lại thêm xung phá chồng chất thì vẫn cần cơ chế dự phòng khẩn cấp.",
+      "sourceQuote": "然空而有实，亡而有存，所以未可便为凶论。",
+      "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:13811-13831",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
+    },
+    {
+      "id": "rule-bt-08",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Xét ma sát hình khắc đi kèm điều tiết và cân đối lực",
+      "conditionVi": "Khi thiết kế cơ chế kiểm soát chéo hoặc làm việc với đối tác tính cách gay gắt.",
+      "outcomeMechanismVi": "Áp lực đối kháng nếu cân xứng và có kênh hòa giải rõ ràng sẽ tạo ra kỷ luật sắc bén thay vì phá hủy.",
+      "exceptionVi": "Ngược lại khi lực chênh lệch quá lớn và thiếu điểm tựa trung gian thì ma sát dễ biến thành đổ vỡ.",
+      "sourceQuote": "可见三刑要相等，更带三奇、贵人、天德为吉。",
+      "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:22313-22335",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
+    },
+    {
+      "id": "rule-bt-09",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Coi sự lệch pha của vận trình là bối cảnh tạm thời",
+      "conditionVi": "Khi đối diện giai đoạn khó khăn kéo dài hoặc thắng lợi thuận gió.",
+      "outcomeMechanismVi": "Bối cảnh bên ngoài giống như trạm dừng chân chuyển đổi theo từng chặng nên cần điều chỉnh chiến thuật tương ứng thay vì định danh bản thân cố định.",
+      "exceptionVi": "Không được dùng chu kỳ xấu làm lý do buông xuôi hoặc dùng chu kỳ đẹp làm cớ bỏ quên chuẩn bị dự phòng.",
+      "sourceQuote": "夫运者，人生之传舍。",
+      "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:11365-11375",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
+    },
+    {
+      "id": "rule-bt-10",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Thận trọng với thế cân bằng giữa cấp trên và phản kháng",
+      "conditionVi": "Khi nảy sinh xung đột giữa khung quy chuẩn bên ngoài và sáng kiến từ nội bộ.",
+      "outcomeMechanismVi": "Cấp điều phối chấn chỉnh khâu thực thi theo quy chuẩn thì độ sốc thường nhẹ hơn vì trật tự vẫn còn; ngược lại nội bộ đối đầu trực diện phá chuẩn gây tổn thất nặng.",
+      "exceptionVi": "Quy tắc này không cấm phản biện lành mạnh; phản biện qua kênh hợp lệ giúp sửa sai mà không gây rạn nứt hệ thống.",
+      "sourceQuote": "岁伤日干，有祸必轻",
+      "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:12768-12777",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
+    },
+    {
+      "id": "rule-bt-11",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Coi trọng phương tiện nâng đỡ sau khi đạt kết quả ban đầu",
+      "conditionVi": "Khi thu nhập, uy tín hoặc quy mô công việc vừa tăng lên bậc mới.",
+      "outcomeMechanismVi": "Như người có bổng lộc cần xe chuyên chở, thành quả ban đầu phải đi kèm hệ thống quy trình, công cụ và trợ lực bảo toàn thì mới đi xa an toàn.",
+      "exceptionVi": "Nếu thiếu nền tảng nâng đỡ vững chắc mà cứ gánh thêm trách nhiệm lớn thì dễ rơi vào quá tải và sụp đổ.",
+      "sourceQuote": "舆者，车也，金者，贵之义也，譬之君子居官得禄，须坐车以载之。",
+      "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:2312-2343",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
+    },
+    {
+      "id": "rule-bt-12",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Chăm lo khâu ủ mầm trước ngày ra mắt chính thức",
+      "conditionVi": "Khi chuẩn bị khởi động dự án dài hạn hoặc đào tạo nhân sự nòng cốt.",
+      "outcomeMechanismVi": "Nền móng hình thành trước thời điểm công bố đóng vai trò quyết định độ bền; làm hỏng nền thì thành quả bề mặt sau này cũng khó phát huy.",
+      "exceptionVi": "Chỉ tập trung trau chuốt ngày ra mắt mà bỏ qua khâu chuẩn bị nền sẽ khiến rủi ro âm ỉ bùng phát ngay khi vận hành thật.",
+      "sourceQuote": "殊不思胎月是四柱之根苗，日时虽为紧，若不犯破胎月，",
+      "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:10883-10908",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
+    },
+    {
+      "id": "rule-bt-13",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Phòng tình trạng kìm chế quá tay làm tê liệt động lực",
+      "conditionVi": "Khi đặt ra kiểm soát, chỉ tiêu hoặc quy định giám sát đối với rủi ro cao.",
+      "outcomeMechanismVi": "Kiểm soát vừa đủ sẽ biến năng lượng mạnh thành kết quả sắc bén, nhưng nếu kìm chế chồng chất quá mức thì triệt tiêu hoàn toàn sáng kiến và năng lực hành động.",
+      "exceptionVi": "Cần đo lường đồng thời cả mức độ rủi ro còn lại lẫn sức bật của đội ngũ để giữ đúng liều kiểm soát.",
+      "sourceQuote": "则尽法无民，虽猛如虎狼，亦不能逞其技矣。",
+      "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p4:5962-5982",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%94"
+    },
+    {
+      "id": "rule-bt-14",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Ngăn vòng lặp phân tích quá mức chèn ép đầu ra thực tế",
+      "conditionVi": "Khi một nhóm hoặc cá nhân liên tục nghiên cứu, sửa đi sửa lại mà chậm ra sản phẩm.",
+      "outcomeMechanismVi": "Đầu vào kiến thức và cẩn trọng quá mạnh khi không được điều tiết sẽ chặn đứng dòng sáng tạo tạo ra giá trị hữu hình.",
+      "exceptionVi": "Đặt hạn chót phát hành bản nhỏ kèm tiêu chí nghiệm thu tối thiểu giúp cân bằng giữa độ sâu phân tích và tốc độ đầu ra.",
+      "sourceQuote": "今甲见壬为倒食者，壬旺则克了丙火，丙被克去，不能生土，甲无财矣；",
+      "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p5:23291-23324",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E5%85%AD"
+    },
+    {
+      "id": "rule-bt-15",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Biết phân loại và rút rõ tiềm năng trong kho hỗn hợp",
+      "conditionVi": "Khi tiếp nhận nguồn lực đa dạng, dữ liệu thô hoặc bộ kỹ năng giao thoa.",
+      "outcomeMechanismVi": "Một kho tạp khí chứa nhiều giá trị tiềm ẩn nhưng chỉ phát huy khi được phân loại đúng vai trò và khơi mở ra ngoài thay vì để dồn nén.",
+      "exceptionVi": "Nếu vội gạt bỏ vì thấy rối mắt hoặc mở ồ ạt không chọn lọc thì đều làm thất thoát cơ hội quan trọng.",
+      "sourceQuote": "此格喜透露冲刑，忌压伏，其余喜忌消详，与前正气财官印同。",
+      "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p5:24175-24204",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E5%85%AD"
+    }
+  ],
+  "crossSchoolHomonymMatrix": [
+    {
+      "pairId": "homonym-w03-01-trung-hoa",
+      "titleVi": "Trung Hòa (Tứ Thư Cổ Văn vs Bát Tự Tam Mệnh)",
+      "leftSchool": {
+        "schoolTags": [
+          "chu_dich"
+        ],
+        "lexiconId": "chu-dich-trung-hoa",
+        "glyphTraditional": "中和",
+        "hanViet": "Trung hòa",
+        "sourceQuote": "喜怒哀樂之未發，謂之中；發而皆中節，謂之和。中也者，天下之大本也；和也者，天下之達道也。致中和，天地位焉，萬物育焉。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p2:122-180",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8",
+        "domainMeaningVi": "Trong Trung Dung, trung hòa là kỷ luật nội tâm giữ điểm tựa chưa lệch và điều tiết cảm xúc, hành động ra ngoài đúng mực."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "bat_tu"
+        ],
+        "lexiconId": "bat-tu-trung-hoa",
+        "glyphTraditional": "中和",
+        "hanViet": "Trung hòa",
+        "sourceQuote": "要以中和为贵。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:4227-4234",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C",
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, trung hòa là sự cân bằng trọng số giữa các yếu tố ngũ hành âm dương không để quá vượng hay quá suy."
+      },
+      "boundaryRuleVi": "Cả hai đều dùng cùng mặt chữ nhưng thuộc hai hệ khác nhau: Tứ Thư đo mức tự chủ cảm xúc và biểu đạt của con người; Bát Tự đo độ cân bằng lực giữa các hành tương tác trong lá số.",
+      "forbiddenConfusionVi": "Cấm đồng nhất trung hòa của Trung Dung thành công thức bù trừ ngũ hành hay hiểu lẫn sang dĩ hòa vi quý không có ranh giới."
+    },
+    {
+      "pairId": "homonym-w03-02-thai-cuc",
+      "titleVi": "Thái Cực (Hoàng Cực Kinh Thế vs Tam Mệnh Thông Hội; ghi chú Chu Dịch Hệ Từ nằm ngoài 16 URL W03)",
+      "leftSchool": {
+        "schoolTags": [
+          "ha_lac"
+        ],
+        "lexiconId": "ha-lac-thai-cuc",
+        "glyphTraditional": "太極",
+        "hanViet": "Thái cực",
+        "sourceQuote": "太極既分，兩儀立矣。陽下交於陰，陰上交於陽，四象生矣。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:8356-8383",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89",
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, thái cực là gốc thống nhất sinh chuỗi phân đôi nhị phân hai, bốn, tám, sáu mươi tư."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "bat_tu"
+        ],
+        "lexiconId": "bat-tu-tai-cuc-quy",
+        "glyphTraditional": "太極貴",
+        "hanViet": "Thái cực quý",
+        "sourceQuote": "太极者，太初也，始也，物造于初为太极，成也，收也，",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:10593-10618",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89",
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, thái cực quý chỉ cặp vị trí khởi sinh và quy tụ giúp mỗi hành khép kín đầu cuối trong hệ can chi."
+      },
+      "boundaryRuleVi": "Hoàng Cực dùng thái cực làm trục toán học nhị phân mở không gian trạng thái; Tam Mệnh dùng thái cực quý làm nhãn thần sát chỉ mối quan hệ bắt đầu và kết thúc của từng hành. Lưu ý trung thực: bản Chu Dịch Hệ Từ Thượng (câu khởi sinh lưỡng nghi của Chu Dịch) nằm ngoài khóa 16 URL đợt 3 nên tạm đối chiếu hai nguyên bản đã ghim sống trong đợt 3 và ghi nhận Hệ Từ Thượng cho đợt sau.",
+      "forbiddenConfusionVi": "Cấm gộp định nghĩa thần sát thái cực quý của Bát Tự sang mô hình nhị phân của Hoàng Cực hoặc tự điền câu trích Chu Dịch chưa nằm trong khóa URL đợt này."
+    },
+    {
+      "pairId": "homonym-w03-03-nguyen-hoi",
+      "titleVi": "Nguyên–Hội (Hoàng Cực Kinh Thế vs Tam Mệnh Thông Hội)",
+      "leftSchool": {
+        "schoolTags": [
+          "ha_lac"
+        ],
+        "lexiconId": "ha-lac-nguyen-hoi",
+        "glyphTraditional": "元會運世",
+        "hanViet": "Nguyên hội vận thế",
+        "sourceQuote": "元之元一，元之會十二，元之運三百六十，元之世四千三百二十。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:3090-3119",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C",
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, nguyên và hội là hai bậc cao nhất trong hệ tọa độ thời gian vĩ mô bốn tầng lồng nhau."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "bat_tu"
+        ],
+        "lexiconId": "bat-tu-nguyen-hoi",
+        "glyphTraditional": "元會",
+        "hanViet": "Nguyên hội",
+        "sourceQuote": "戊辰、戊戌不为冲，土得正位，干守元会也。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p1:13644-13664",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%80",
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, nguyên hội chỉ thế thiên can giữ vững vị trí chính trong hai trụ Mậu Thìn và Mậu Tuất không bị phá vỡ bởi xung đối."
+      },
+      "boundaryRuleVi": "Hoàng Cực dùng nguyên hội để đo quy mô chu kỳ lịch sử dài hạn theo cấp số mười hai và ba mươi; Tam Mệnh dùng nguyên hội để mô tả tính ổn định bản vị của cặp trụ can chi cụ thể.",
+      "forbiddenConfusionVi": "Cấm dùng phép tính chu kỳ vĩ mô của Thiệu Ung để giải thích quy tắc xung hợp của trụ Mậu Thìn và Mậu Tuất trong Bát Tự."
+    },
+    {
+      "pairId": "homonym-w03-04-khong-vong",
+      "titleVi": "Không Vong (Tam Mệnh Thông Hội vs Tử Vi Đẩu Số W01)",
+      "leftSchool": {
+        "schoolTags": [
+          "bat_tu"
+        ],
+        "lexiconId": "bat-tu-khong-vong",
+        "glyphTraditional": "空亡",
+        "hanViet": "Không vong",
+        "sourceQuote": "盖有是位而无禄，曰空；有支而无干，曰亡。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:13760-13780",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89",
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, không vong là hai địa chi thiếu thiên can trong tuần giáp, phải xét cả thực hư chứ không mặc định xấu."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "tu_vi"
+        ],
+        "lexiconId": "tu-vi-tuan-khong",
+        "glyphTraditional": "旬空",
+        "hanViet": "Tuần không",
+        "sourceQuote": "安旬中空亡诀",
+        "sourceUrn": "urn:yi:doc_gg:tuvidauso-zh:p12:142-148",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8",
+        "domainMeaningVi": "Trong Tử Vi Đẩu Số (hạt giống W01 đã kiểm chứng), tuần trung không vong được an như sao phụ làm giảm biên độ hoặc làm chậm nhịp lộ sáng của tinh đẩu trong cung.",
+        "preservedFromW01GoldenSeed": true,
+        "w01SourceId": "tu-vi-tuan-khong"
+      },
+      "boundaryRuleVi": "Bát Tự tính không vong trực tiếp trên trụ can chi và xét mối quan hệ trống thực trong tứ trụ; Tử Vi an cặp sao tuần không lên cung số để điều tiết cường độ bộ sao trong cung đó.",
+      "forbiddenConfusionVi": "Cấm sao chép cách luận tuần không của sao Tử Vi sang giải nghĩa can chi không vong của Tam Mệnh hoặc quy chụp cả hai thành mất trắng."
+    },
+    {
+      "pairId": "homonym-w03-05-dich-ma",
+      "titleVi": "Dịch Mã (Tam Mệnh Thông Hội vs nguyên bản Hỏa Châu Lâm rev 2099804)",
+      "leftSchool": {
+        "schoolTags": [
+          "bat_tu"
+        ],
+        "lexiconId": "bat-tu-dich-ma",
+        "glyphTraditional": "驛馬",
+        "hanViet": "Dịch mã",
+        "sourceQuote": "所谓驿马者，乃先天三合数也，先天寅七、午九、戌五，",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:2525-2550",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89",
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, dịch mã rút từ phép đếm cục tam hợp bẩm sinh để chỉ khuynh hướng dịch chuyển dài hạn."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "luc_hao"
+        ],
+        "lexiconId": "luc-hao-dich-ma-hzl-raw-ref",
+        "glyphTraditional": "驛馬",
+        "hanViet": "Dịch mã",
+        "sourceQuote": "卦内驿马旺克门，问出门事。",
+        "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p2:20778-20791",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%81%AB%E7%8F%A0%E6%9E%97",
+        "domainMeaningVi": "Trong nguyên bản Hỏa Châu Lâm (rev 2099804, trang 2 mục liệt kê tín hiệu quẻ — trích trực tiếp từ nguồn gốc W02, không phải mục từ điển 4 cột của gói W02), dịch mã là tín hiệu bên trong quẻ khi hỏi chuyện xuất hành.",
+        "preservedFromW02GoldenSeed": false,
+        "verifiedDirectOnW02SourcePage": true,
+        "w02SourcePage": "hoang-kim-sac-hoa-chau-lam:p2",
+        "w02SourceRevid": 2099804
+      },
+      "boundaryRuleVi": "Bát Tự xác định dịch mã cố định theo tổ hợp tam hợp năm hoặc ngày để đọc xu hướng chuyển dịch dài hạn; Lục Hào xét trạng thái vượng suy và tương tác động của hào dịch mã ngay trong từng quẻ hỏi việc ngắn hạn.",
+      "forbiddenConfusionVi": "Cấm lấy quy luật quẻ xuất hành tức thời của Hỏa Châu Lâm áp đặt thành định mệnh di cư suốt đời trong Bát Tự."
+    }
+  ]
+}

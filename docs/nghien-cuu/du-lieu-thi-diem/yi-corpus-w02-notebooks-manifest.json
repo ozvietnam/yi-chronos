@@ -1,0 +1,598 @@
+{
+  "schemaVersion": "1.0.0",
+  "orderId": "ORD-2026-12-28-YI-CORPUS-W02",
+  "generatedAt": "2026-12-28",
+  "licensePolicy": "PUBLIC-DOMAIN-ONLY",
+  "executionMode": "direct-wikisource-primary-corpus-pinning",
+  "notebookLmUiStatus": "MAC_LIVE_NOTEBOOKS_FROM_PR135_5060_CLI_EXPIRED",
+  "notebookLmUiNote": "3 cluster notebooks W02-N1..N3 verified on Mac M4 via PR #135; Windows 5060 nlm CLI default profile cookie expired so 21/21 primary pages were pinned directly via Wikimedia API.",
+  "wikisourceCanonicalFixes": [
+    {
+      "reported": "周易/恆 (%E6%81%86)",
+      "actual": "周易/恒 (%E6%81%92)",
+      "reason": "Traditional title returned missingtitle (404) on zh.wikisource.org; Simplified 周易/恒 returned rev 10646486 (357 chars / 1007 B). Please patch YI_W02_VERIFIED_URLS in PR #135."
+    },
+    {
+      "reported": "黃金策 (inbox text)",
+      "actual": "黄金策 (%E9%BB%84%E9%87%91%E7%AD%96)",
+      "reason": "Traditional title returned missingtitle (404); Simplified 黄金策 returned rev 2452958 (22686 chars / 65596 B) matching PR #135 URL."
+    }
+  ],
+  "stats": {
+    "totalPreparedNotebooks": 10,
+    "liveNotebookLmUrlsSynced": 3,
+    "verifiedPublicDomainUrls": 21,
+    "totalClassicalCharsPinned": 154998,
+    "zoneBSourcesCount": 0,
+    "zoneCSourcesCount": 0
+  },
+  "notebooks": [
+    {
+      "id": "W02-T1",
+      "title": "[YiChronos W02-T1] KinhDich64Que TuDien 4 Cot",
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E4%B9%BE",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%9D%A4",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%B1%AF",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E9%9C%80",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%B3%B0",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%90%A6"
+      ],
+      "studioPlanned": [
+        "data_table"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/2702ab6f-3b9d-4fd9-86da-69a5d34aa921",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR135"
+    },
+    {
+      "id": "W02-T2",
+      "title": "[YiChronos W02-T2] KinhDich64Que NguyenLy ThoiVi",
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%90%A6",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%BE%A9",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%92%B8",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%81%92",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%97%A2%E6%BF%9F",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%9C%AA%E6%BF%9F",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%B0%8F%E8%B1%A1",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%BD%96",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%A4%A7%E8%B1%A1"
+      ],
+      "studioPlanned": [
+        "mind_map"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/2702ab6f-3b9d-4fd9-86da-69a5d34aa921",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR135"
+    },
+    {
+      "id": "W02-T3",
+      "title": "[YiChronos W02-T3] KinhDich64Que ChuyenHoa 4 Tang",
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E4%B9%BE",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%9D%A4",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%B1%AF",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E9%9C%80",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%B3%B0",
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%90%A6"
+      ],
+      "studioPlanned": [
+        "report"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/2702ab6f-3b9d-4fd9-86da-69a5d34aa921",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR135"
+    },
+    {
+      "id": "W02-T4",
+      "title": "[YiChronos W02-T4] HoangKimSac-HoaChauLam TuDien 4 Cot",
+      "workSlug": "hoang-kim-sac-hoa-chau-lam",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96",
+        "https://zh.wikisource.org/wiki/%E7%81%AB%E7%8F%A0%E6%9E%97",
+        "https://zh.wikisource.org/wiki/%E5%8D%9C%E7%AD%AE%E6%AD%A3%E5%AE%97%EF%BC%88%E6%B2%B3%E6%BD%9E%E6%AD%A6%E5%AD%90%E9%BE%84%E6%A0%A1%E6%9C%AC%EF%BC%89%2F%E5%8D%B7%E5%89%8D"
+      ],
+      "studioPlanned": [
+        "data_table"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/9ad57f56-3b9e-4fa8-be68-019ab4c2a789",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR135"
+    },
+    {
+      "id": "W02-T5",
+      "title": "[YiChronos W02-T5] HoangKimSac-HoaChauLam QuyLuat LucHao",
+      "workSlug": "hoang-kim-sac-hoa-chau-lam",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96",
+        "https://zh.wikisource.org/wiki/%E7%81%AB%E7%8F%A0%E6%9E%97",
+        "https://zh.wikisource.org/wiki/%E5%8D%9C%E7%AD%AE%E6%AD%A3%E5%AE%97%EF%BC%88%E6%B2%B3%E6%BD%9E%E6%AD%A6%E5%AD%90%E9%BE%84%E6%A0%A1%E6%9C%AC%EF%BC%89%2F%E5%8D%B7%E5%89%8D"
+      ],
+      "studioPlanned": [
+        "mind_map"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/9ad57f56-3b9e-4fa8-be68-019ab4c2a789",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR135"
+    },
+    {
+      "id": "W02-T6",
+      "title": "[YiChronos W02-T6] HoangKimSac-HoaChauLam ChuyenHoa 4 Tang",
+      "workSlug": "hoang-kim-sac-hoa-chau-lam",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96",
+        "https://zh.wikisource.org/wiki/%E7%81%AB%E7%8F%A0%E6%9E%97",
+        "https://zh.wikisource.org/wiki/%E5%8D%9C%E7%AD%AE%E6%AD%A3%E5%AE%97%EF%BC%88%E6%B2%B3%E6%BD%9E%E6%AD%A6%E5%AD%90%E9%BE%84%E6%A0%A1%E6%9C%AC%EF%BC%89%2F%E5%8D%B7%E5%89%8D"
+      ],
+      "studioPlanned": [
+        "report"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/9ad57f56-3b9e-4fa8-be68-019ab4c2a789",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR135"
+    },
+    {
+      "id": "W02-T7",
+      "title": "[YiChronos W02-T7] KyMonCoTich TuDien 4 Cot",
+      "workSlug": "ky-mon-don-giap-co",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C",
+        "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E7%B5%B1%E5%AE%97",
+        "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E5%85%83%E9%9D%88%E7%B6%93"
+      ],
+      "studioPlanned": [
+        "data_table"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/f29a1990-f95a-4344-b094-2537c00f4c4b",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR135"
+    },
+    {
+      "id": "W02-T8",
+      "title": "[YiChronos W02-T8] KyMonCoTich CucPhap & NgoaiLe",
+      "workSlug": "ky-mon-don-giap-co",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C",
+        "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E7%B5%B1%E5%AE%97",
+        "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E5%85%83%E9%9D%88%E7%B6%93"
+      ],
+      "studioPlanned": [
+        "mind_map"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/f29a1990-f95a-4344-b094-2537c00f4c4b",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR135"
+    },
+    {
+      "id": "W02-T9",
+      "title": "[YiChronos W02-T9] KyMonCoTich ChuyenHoa 4 Tang",
+      "workSlug": "ky-mon-don-giap-co",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C",
+        "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E7%B5%B1%E5%AE%97",
+        "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E5%85%83%E9%9D%88%E7%B6%93"
+      ],
+      "studioPlanned": [
+        "report"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/f29a1990-f95a-4344-b094-2537c00f4c4b",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR135"
+    },
+    {
+      "id": "W02-T10",
+      "title": "[YiChronos W02-T10] HoiDong DoiChieu DongDanh KinhDich-BocPhe-KyMon",
+      "workSlug": "cross-school-w02",
+      "schoolTags": [
+        "chu_dich",
+        "luc_hao",
+        "ky_mon"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93",
+        "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96",
+        "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C",
+        "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E7%B5%B1%E5%AE%97"
+      ],
+      "studioPlanned": [
+        "mind_map",
+        "report"
+      ],
+      "notebookUrl": null,
+      "uiSyncStatus": "DIRECT_PRIMARY_SYNTHESIS_WINDOWS_5060"
+    }
+  ],
+  "sourcePages": [
+    {
+      "page": 1,
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93",
+      "requestedTitle": "周易",
+      "resolvedTitle": "周易",
+      "revid": 7907208,
+      "charCount": 1681,
+      "utf16Length": 1681,
+      "byteCount": 4055,
+      "sha256": "735beaa9945d5a0644e0075d665106ef75b948a2801bc678ce4c658916b461ff",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 2,
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E4%B9%BE",
+      "requestedTitle": "周易/乾",
+      "resolvedTitle": "周易/乾",
+      "revid": 2404991,
+      "charCount": 1402,
+      "utf16Length": 1402,
+      "byteCount": 4082,
+      "sha256": "029e6eebb4b5a4c05b250e96bc8ea941a125d137c560cb7b369be8bc35df6aa4",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 3,
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%9D%A4",
+      "requestedTitle": "周易/坤",
+      "resolvedTitle": "周易/坤",
+      "revid": 2404999,
+      "charCount": 733,
+      "utf16Length": 733,
+      "byteCount": 2109,
+      "sha256": "7845c14104570963db5b8fa84a3e779e0dc75fcc5cfd31c4770d1eb039a2750e",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 4,
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%B1%AF",
+      "requestedTitle": "周易/屯",
+      "resolvedTitle": "周易/屯",
+      "revid": 10643482,
+      "charCount": 340,
+      "utf16Length": 340,
+      "byteCount": 956,
+      "sha256": "5558a1d5a7eceb9938c0cf56c9006dd1fa639e05298b1e214ec89923a64e609f",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 5,
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E9%9C%80",
+      "requestedTitle": "周易/需",
+      "resolvedTitle": "周易/需",
+      "revid": 10643261,
+      "charCount": 337,
+      "utf16Length": 337,
+      "byteCount": 948,
+      "sha256": "4686c8ee38b9c8d2d5da279ed76b3f056eff27b168b71d76448c7d815cdbdb79",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 6,
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%B3%B0",
+      "requestedTitle": "周易/泰",
+      "resolvedTitle": "周易/泰",
+      "revid": 2106138,
+      "charCount": 385,
+      "utf16Length": 385,
+      "byteCount": 1087,
+      "sha256": "11be1e59d2b83cf05d1d859f52b928c783197a45d25141d46a77176482570f7f",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 7,
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%90%A6",
+      "requestedTitle": "周易/否",
+      "resolvedTitle": "周易/否",
+      "revid": 10645603,
+      "charCount": 325,
+      "utf16Length": 325,
+      "byteCount": 911,
+      "sha256": "076db143460c2340ed5d15b565465a0cd84cad41b4d8fb8c26d4db6ee8fddef2",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 8,
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%BE%A9",
+      "requestedTitle": "周易/復",
+      "resolvedTitle": "周易/復",
+      "revid": 10643037,
+      "charCount": 328,
+      "utf16Length": 328,
+      "byteCount": 921,
+      "sha256": "7296371aa6231b2b9d57a3b17ba34c78041867f17b24c22e6f13bc7bf96d7ff6",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 9,
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%92%B8",
+      "requestedTitle": "周易/咸",
+      "resolvedTitle": "周易/咸",
+      "revid": 10646450,
+      "charCount": 326,
+      "utf16Length": 326,
+      "byteCount": 915,
+      "sha256": "31d0860f412582b98ba392a4cd5ccceb3fabd84a07841a921e8c690f6060f95d",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 10,
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%81%92",
+      "requestedTitle": "周易/恒",
+      "resolvedTitle": "周易/恒",
+      "revid": 10646486,
+      "charCount": 357,
+      "utf16Length": 357,
+      "byteCount": 1007,
+      "sha256": "6a4cf2575e0ee093d0bde5d98ea6d42d7bd4d71bbb7a20a8f8f439b5084ba7d0",
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "note": "PR #135 listed Traditional 周易/恆 (missingtitle/404); live Wikisource page is Simplified 周易/恒"
+    },
+    {
+      "page": 11,
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%97%A2%E6%BF%9F",
+      "requestedTitle": "周易/既濟",
+      "resolvedTitle": "周易/既濟",
+      "revid": 2572417,
+      "charCount": 306,
+      "utf16Length": 306,
+      "byteCount": 854,
+      "sha256": "d4b2f049bbf44211eb7a22fd967a19648c207c0eb83a7920980996fc1209aa09",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 12,
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%9C%AA%E6%BF%9F",
+      "requestedTitle": "周易/未濟",
+      "resolvedTitle": "周易/未濟",
+      "revid": 10647450,
+      "charCount": 313,
+      "utf16Length": 313,
+      "byteCount": 879,
+      "sha256": "d74ef56e12eee8f96ef689a5e258a9a37dfdfd8d4a3163aa758e5d0113820901",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 13,
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%B0%8F%E8%B1%A1",
+      "requestedTitle": "周易/小象",
+      "resolvedTitle": "周易/小象",
+      "revid": 10420459,
+      "charCount": 6918,
+      "utf16Length": 6918,
+      "byteCount": 18960,
+      "sha256": "a52ac01a7334901ec318b51d20d9885a4e030267cb0af7590d862f9c87c08f36",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 14,
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%BD%96",
+      "requestedTitle": "周易/彖",
+      "resolvedTitle": "周易/彖",
+      "revid": 2492524,
+      "charCount": 5325,
+      "utf16Length": 5325,
+      "byteCount": 14969,
+      "sha256": "672e044e6f6b5357ac9b4631ba231730064150dcf4432f6422cd03927eb5c624",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 15,
+      "workSlug": "chu-dich-64-que",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%A4%A7%E8%B1%A1",
+      "requestedTitle": "周易/大象",
+      "resolvedTitle": "周易/大象",
+      "revid": 2611149,
+      "charCount": 1302,
+      "utf16Length": 1302,
+      "byteCount": 3774,
+      "sha256": "603b151e14443a6cb56a691dd0a2e9489ad52dbe59aade8f1d53346e30556c75",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 1,
+      "workSlug": "hoang-kim-sac-hoa-chau-lam",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96",
+      "requestedTitle": "黄金策",
+      "resolvedTitle": "黄金策",
+      "revid": 2452958,
+      "charCount": 22686,
+      "utf16Length": 22686,
+      "byteCount": 65596,
+      "sha256": "f43d77bc920e0f7ccafe6edefd1c8967ef21752353d43ac8ed18ace2408912b4",
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "note": "Inbox message text wrote Traditional 黃金策; live Wikisource page is Simplified 黄金策"
+    },
+    {
+      "page": 2,
+      "workSlug": "hoang-kim-sac-hoa-chau-lam",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E7%81%AB%E7%8F%A0%E6%9E%97",
+      "requestedTitle": "火珠林",
+      "resolvedTitle": "火珠林",
+      "revid": 2099804,
+      "charCount": 23474,
+      "utf16Length": 23474,
+      "byteCount": 67449,
+      "sha256": "a2f64a10b5754cd5507b88680a51eb8fd20fd0d49cfc0dc940de3b5ff10ec1a3",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 3,
+      "workSlug": "hoang-kim-sac-hoa-chau-lam",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%8D%9C%E7%AD%AE%E6%AD%A3%E5%AE%97%EF%BC%88%E6%B2%B3%E6%BD%9E%E6%AD%A6%E5%AD%90%E9%BE%84%E6%A0%A1%E6%9C%AC%EF%BC%89%2F%E5%8D%B7%E5%89%8D",
+      "requestedTitle": "卜筮正宗（河潞武子龄校本）/卷前",
+      "resolvedTitle": "卜筮正宗（河潞武子龄校本）/卷前",
+      "revid": 2395728,
+      "charCount": 586,
+      "utf16Length": 587,
+      "byteCount": 1621,
+      "sha256": "615f1671675439bbaecfc6c59275589ed8b16eb9e494d2754be9646d477229ca",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 1,
+      "workSlug": "ky-mon-don-giap-co",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C",
+      "requestedTitle": "煙波釣叟歌",
+      "resolvedTitle": "煙波釣叟歌",
+      "revid": 1336835,
+      "charCount": 2127,
+      "utf16Length": 2127,
+      "byteCount": 6045,
+      "sha256": "531fc32c8ae61ec7788ac343b155a2ecd164e9df22d36bd5692941f7a87f4c4b",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 2,
+      "workSlug": "ky-mon-don-giap-co",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E7%B5%B1%E5%AE%97",
+      "requestedTitle": "奇門遁甲統宗",
+      "resolvedTitle": "奇門遁甲統宗",
+      "revid": 1378608,
+      "charCount": 47916,
+      "utf16Length": 47916,
+      "byteCount": 140820,
+      "sha256": "ebecac536018a4a32d9def3de9f65633f112e0acfc05cf892a7ded359b4c2cca",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 3,
+      "workSlug": "ky-mon-don-giap-co",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E5%85%83%E9%9D%88%E7%B6%93",
+      "requestedTitle": "奇門遁甲元靈經",
+      "resolvedTitle": "奇門遁甲元靈經",
+      "revid": 8259389,
+      "charCount": 37831,
+      "utf16Length": 37831,
+      "byteCount": 110743,
+      "sha256": "9c1398e840a0e9da235cd7bdb1503b9009c1838e168f18610495339386ef8f85",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    }
+  ],
+  "macLiveNotebooks": [
+    {
+      "id": "W02-N1",
+      "title": "[YiChronos W02-N1] chu-dich-64-que",
+      "notebookUrl": "https://notebook.google.com/notebook/2702ab6f-3b9d-4fd9-86da-69a5d34aa921",
+      "activeSources": 6,
+      "status": "OK",
+      "station": "mac-m4",
+      "verifiedVia": "pr-135:run_workflow:browser:flash"
+    },
+    {
+      "id": "W02-N2",
+      "title": "[YiChronos W02-N2] HoangKimSac-HoaChauLam LucHao",
+      "notebookUrl": "https://notebook.google.com/notebook/9ad57f56-3b9e-4fa8-be68-019ab4c2a789",
+      "activeSources": 3,
+      "status": "OK",
+      "station": "mac-m4",
+      "verifiedVia": "pr-135:browser_subagent:host_facts:final_step_29"
+    },
+    {
+      "id": "W02-N3",
+      "title": "[YiChronos W02-N3] ky-mon-don-giap-co",
+      "notebookUrl": "https://notebook.google.com/notebook/f29a1990-f95a-4344-b094-2537c00f4c4b",
+      "activeSources": 3,
+      "status": "OK",
+      "station": "mac-m4",
+      "verifiedVia": "pr-135:run_workflow:browser:flash"
+    }
+  ]
+}

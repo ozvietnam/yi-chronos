@@ -1,0 +1,3083 @@
+{
+  "schemaVersion": "1.0.0",
+  "orderId": "ORD-2026-12-28-YI-CORPUS-W01",
+  "generatedAt": "2026-12-28",
+  "licenseSpdx": "PUBLIC-DOMAIN",
+  "licensePolicy": "PUBLIC-DOMAIN-ONLY",
+  "stats": {
+    "totalEntries": 90,
+    "nguyenVanCount": 90,
+    "pinnedDirectlyOnWikisource25": 76,
+    "preservedGoldenSeeds": 14,
+    "homonymGroupsCount": 9,
+    "schoolCounts": {
+      "tu_vi": 30,
+      "mai_hoa": 13,
+      "chu_dich": 17,
+      "luc_hao": 18,
+      "bat_tu": 12
+    }
+  },
+  "entries": [
+    {
+      "id": "tu-vi-dac-vien",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "得垣",
+        "glyphSimplified": "得垣",
+        "sourceQuote": "须明其生克之要,必详乎得垣失度之分",
+        "sourceUrn": "urn:yi:doc_gg:tuvidauso-zh:p17:168-185",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "tuvidauso-zh/trang.jsonl (紫微斗數全書)",
+        "pageOrComment": 17
+      },
+      "hanThuong": {
+        "modernMandarin": "星曜落入适宜发挥其功能的宫位（庙旺得位），结构顺畅。",
+        "modernFalseFriendZh": "现代汉语中“得垣”易被字面误解为“得到一堵墙”，实指星曜进入契合的宫位发挥正效应。"
+      },
+      "viet": {
+        "hanViet": "Đắc viên",
+        "thuanVietNgan": "Đúng vị trí phát huy lực"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tử Vi Đẩu Số Toàn Thư, đắc viên là trạng thái sao đóng vào cung vị tương sinh, đúng sở trường để vận hành trơn tru.",
+        "falseFriendVi": "Dễ đọc nhầm theo nghĩa đen thành có tường che hay nhà đất, khác với khái niệm nhập mộ hoặc kho khố của Bát Tự.",
+        "modernMechanismBridgeVi": "Tương ứng với việc đặt đúng người, đúng vai trò trong hệ thống công việc nên năng lực được phát huy tự nhiên."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-che-phuc",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "制伏",
+        "glyphSimplified": "制伏",
+        "sourceQuote": "诸凶在紧要之乡,最宜制伏",
+        "sourceUrn": "urn:yi:doc_gg:tuvidauso-zh:p21:82-94",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "tuvidauso-zh/trang.jsonl (紫微斗數全書)",
+        "pageOrComment": 21
+      },
+      "hanThuong": {
+        "modernMandarin": "通过合理搭配与约束机制，使尖锐、激烈的力量受控而转为可用。",
+        "modernFalseFriendZh": "现代常误解为“暴力压制/彻底消灭”，在斗数里强调的是引导与约束而非消除星曜存在。"
+      },
+      "viet": {
+        "hanViet": "Chế phục",
+        "thuanVietNgan": "Kiểm soát xung lực"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Chế phục chỉ cơ chế giữ các sao xung lực mạnh trong ranh giới an toàn khi đặt vào vị trí cần tính quyết đoán.",
+        "falseFriendVi": "Không nên dịch thô thành đè bẹp hay diệt trừ hoàn toàn; cần phân biệt với hình khắc triệt tiêu trong ngữ cảnh Bát Tự.",
+        "modernMechanismBridgeVi": "Giống như thiết kế van điều áp và quy trình kiểm duyệt giúp biến áp lực cao thành động lực hành động có kỷ luật."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-dao-han",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "倒限",
+        "glyphSimplified": "倒限",
+        "sourceQuote": "若见杀星,倒限最凶,福荫临之,庶几可解",
+        "sourceUrn": "urn:yi:doc_gg:tuvidauso-zh:p21:107-126",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "tuvidauso-zh/trang.jsonl (紫微斗數全書)",
+        "pageOrComment": 21
+      },
+      "hanThuong": {
+        "modernMandarin": "阶段性周期内多重不利因素叠加导致的系统承压与剧烈波动期。",
+        "modernFalseFriendZh": "现代字面易吓人地误读为“寿命终结/大难临头”，实际原书紧接“福荫临之，庶几可解”。"
+      },
+      "viet": {
+        "hanViet": "Đảo hạn",
+        "thuanVietNgan": "Giai đoạn vận hành quá tải"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tử Vi cổ, đảo hạn mô tả giai đoạn nhiều yếu tố căng thẳng cùng dồn về một hạn, vẫn có điểm đệm phúc ấm để hóa giải.",
+        "falseFriendVi": "Tuyệt đối cấm dịch thành tai họa không thể tránh hay điềm gở cố định; khác với cảnh báo suy cạn ngũ hành ở Lục Hào.",
+        "modernMechanismBridgeVi": "Tương tự chu kỳ stress-test khi rủi ro dồn cục bộ, đòi hỏi tăng dự phòng thanh khoản và giảm tải chủ động."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-hoa-ky",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "化忌",
+        "glyphSimplified": "化忌",
+        "sourceQuote": "希夷先生答曰:忌为多管之神",
+        "sourceUrn": "urn:yi:doc_gg:tuvidauso-zh:p40:550-563",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "tuvidauso-zh/trang.jsonl (紫微斗數全書)",
+        "pageOrComment": 40
+      },
+      "hanThuong": {
+        "modernMandarin": "象征过度在意、反复牵挂、资源卡顿或需要重点收束核查的焦点。",
+        "modernFalseFriendZh": "现代字面常误解为“禁忌/厄运降临”，实指心神和注意力过度聚集处（多管之神）。"
+      },
+      "viet": {
+        "hanViet": "Hóa Kỵ",
+        "thuanVietNgan": "Điểm nghẽn cần chú tâm"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Theo Toàn Thư, Hóa Kỵ là dấu hiệu nơi tâm trí dễ vướng bận, soi kỹ hoặc tắc nghẽn nếu thiếu bước thu gọn và kỷ luật.",
+        "falseFriendVi": "Không nhầm với Kỵ Thần trong Lục Hào (vốn là hào ngũ hành trực tiếp khắc Dụng Thần của quẻ sự việc).",
+        "modernMechanismBridgeVi": "Giống điểm nóng trong bảng vận hành cần kiểm toán kỹ thay vì né tránh hoặc mặc định là xấu hoàn toàn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-tuan-khong",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "旬空",
+        "glyphSimplified": "旬空",
+        "sourceQuote": "安旬中空亡诀",
+        "sourceUrn": "urn:yi:doc_gg:tuvidauso-zh:p12:142-148",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "tuvidauso-zh/trang.jsonl (紫微斗數全書)",
+        "pageOrComment": 12
+      },
+      "hanThuong": {
+        "modernMandarin": "斗数排盘中依据六十甲子旬首推算的空位辅助星曜，用来缓冲过满过锐的星气。",
+        "modernFalseFriendZh": "现代易误以为“一无所有/彻底归零”，在紫微中反而常起到减震、放缓与去执的作用。"
+      },
+      "viet": {
+        "hanViet": "Tuần không",
+        "thuanVietNgan": "Trạng thái giảm biên độ trong cung Tử Vi"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tử Vi, an Tuần Trung Không Vong đặt cặp sao phụ tạo khoảng trống giúp hãm bớt xung lực nóng vội hoặc làm chậm nhịp lộ sáng.",
+        "falseFriendVi": "Khác với Tuần Không trong Lục Hào (nơi phải xét chân không hay giả không theo nguyệt kiến, nhật thần và biến hào của quẻ).",
+        "modernMechanismBridgeVi": "Giống như vùng đệm giảm xóc trong kiến trúc phần mềm giúp kìm tốc độ phóng quá đà ở giai đoạn đầu."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-pha-quan",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "破軍",
+        "glyphSimplified": "破军",
+        "sourceQuote": "破軍屬水，北斗第七星也，司夫妻、子息、奴僕之神。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:13495-13519",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "紫微斗数中主变革、破旧立新与大开大合消耗重塑的北斗主星，化气为耗。",
+        "modernFalseFriendZh": "现代易望文生义读成“打败军队/纯破坏”，在斗数里指先拆解旧结构再重建新格局的动能。"
+      },
+      "viet": {
+        "hanViet": "Phá quân",
+        "thuanVietNgan": "Sao chủ cải tổ và phá cũ lập mới"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tử Vi Đẩu Số Toàn Thư, Phá Quân là chủ tinh Bắc Đẩu hóa khí vi hao, biểu trưng xung lực tháo gỡ cấu trúc cũ để tái thiết khi đắc địa.",
+        "falseFriendVi": "Khác với Nguyệt phá của Lục Hào (vốn là hào bị địa chi tháng hiện tại xung trực tiếp gây suy hoặc tán lực trong một quẻ sự việc).",
+        "modernMechanismBridgeVi": "Tương ứng vai trò tái cấu trúc hệ thống hoặc đổi mới sản phẩm đột phá, cần rào quản trị rủi ro để tránh hao phí nguồn lực."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-that-do",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "失度",
+        "glyphSimplified": "失度",
+        "sourceQuote": "須明其生剋之要，必詳乎得垣失度之分。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:1923-1941",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "星曜落入不契合其本性且缺乏助力的宫位状态，难以稳定发挥正常效能。",
+        "modernFalseFriendZh": "现代常误解为“失去风度/举止失礼”，在《太微赋》中专指星曜偏离适宜发挥功能的宫度。"
+      },
+      "viet": {
+        "hanViet": "Thất độ",
+        "thuanVietNgan": "Lệch vị trí phát huy lực"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Thái Vi Phú, thất độ là trạng thái đối lập với đắc viên, khi sao nằm sai môi trường cung vị khiến năng lực suy giảm hoặc vận hành lệch nhịp.",
+        "falseFriendVi": "Không dịch theo nghĩa giao tiếp hiện đại thành mất phong độ hay thất lễ; cũng khác với khái niệm thất lệnh theo mùa sinh trong Bát Tự.",
+        "modernMechanismBridgeVi": "Giống bố trí nhân sự hoặc thành phần kiến trúc vào môi trường không khớp sở trường nên phát sinh ma sát và giảm hiệu suất."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-giap-menh",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "夾命",
+        "glyphSimplified": "夹命",
+        "sourceQuote": "紫微在命輔弼同垣，其貴必矣，財印夾命日月夾財，其富何疑。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:5154-5182",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "位于本宫左右紧邻的两个宫位同时形成夹辅或夹制的邻域结构效应。",
+        "modernFalseFriendZh": "现代字面易误读为“被夹住动弹不得”，其实斗数分六夹吉（夹扶）与三夹凶（夹迫）两类。"
+      },
+      "viet": {
+        "hanViet": "Giáp mệnh",
+        "thuanVietNgan": "Hai cung liền kề kẹp hỗ trợ hoặc tạo áp lực"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Giáp mệnh (giáp cung) mô tả tác động kẹp từ hai cung phụ mẫu và huynh đệ nằm sát hai bên bản cung, tạo vành đai nâng đỡ (lục giáp cát) hoặc gọng kìm áp lực (tam giáp hung).",
+        "falseFriendVi": "Không mặc định chữ giáp là bị kẹt xấu; phải phân biệt rõ lục giáp cát với tam giáp hung và khác với khái niệm giáp cung trong phong thủy địa lý.",
+        "modernMechanismBridgeVi": "Tương ứng môi trường lân cận trực tiếp như đội ngũ sát sườn và mạng lưới hậu thuẫn quyết định biên độ an toàn của trục chính."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-tam-phuong-tu-chinh",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "三方四正",
+        "glyphSimplified": "三方四正",
+        "sourceQuote": "又三方四正皆吉星为上格。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:80720-80732",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "本宫与其三合两宫及正对面迁移宫共同构成的联动评估网络，不可孤立看单宫。",
+        "modernFalseFriendZh": "现代常把“四正”误作四个绝对方位或道德端正，在斗数里专指本宫加三合与对宫四点联动。"
+      },
+      "viet": {
+        "hanViet": "Tam phương tứ chính",
+        "thuanVietNgan": "Mạng bốn cung liên thông của một trục"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Tam phương tứ chính là khung phân tích hệ thống gồm bản cung, hai cung tam hợp (tam phương) và cung xung chiếu đối diện (hợp thành tứ chính), giúp đánh giá tương tác tổng lực.",
+        "falseFriendVi": "Không đọc rời thành bốn hướng địa lý đông tây nam bắc; khác với tứ chính địa chi Tý Ngọ Mão Dậu thuần túy trong Bát Tự hay Kỳ Môn.",
+        "modernMechanismBridgeVi": "Giống kiến trúc đánh giá năng lực tổng hợp qua bốn trụ liên kết gồm năng lực lõi, dòng nguồn lực, bối cảnh triển khai và phản hồi thị trường."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-quyen-loc",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "權祿",
+        "glyphSimplified": "权禄",
+        "sourceQuote": "權祿乃九竅之奇，耗積散平生之福。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:3262-3278",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "化权（掌控执行力）与化禄或禄存（资源收益）协同配合形成的高效能组合。",
+        "modernFalseFriendZh": "现代常把“权禄”狭隘理解为封建官权俸禄，在结构上指主导权与可持续资源流入的配合。"
+      },
+      "viet": {
+        "hanViet": "Quyền lộc",
+        "thuanVietNgan": "Cặp đòn bẩy quyền điều hành và nguồn lực"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Toàn Thư, Quyền Lộc đại diện sự hội tụ giữa năng lực quyết định chủ động (Hóa Quyền) và dòng giá trị tăng trưởng (Hóa Lộc hoặc Lộc Tồn), cần đặt đúng cung vị.",
+        "falseFriendVi": "Không bó hẹp vào chức tước quan trường cổ đại; khác với Chính Quan hay Thực Thần sinh Tài của hệ thập thần trong Bát Tự.",
+        "modernMechanismBridgeVi": "Tương đương việc nắm đồng thời quyền ra quyết định kỹ thuật lẫn ngân sách nguồn lực để biến chiến lược thành tăng trưởng thực tế."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-sat-tinh",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "殺星",
+        "glyphSimplified": "杀星",
+        "sourceQuote": "君子命中亦有羊陀火鈴，小人命內豈無科祿權星。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:5848-5870",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "擎羊、陀罗、火星、铃星等高冲击力星曜的统称，古书多作杀星，今亦作煞星。",
+        "modernFalseFriendZh": "现代常望文生义把“杀星”当成凶杀灾祸符号，实则指高强度张力与锐利执行能量，须看制化。"
+      },
+      "viet": {
+        "hanViet": "Sát tinh",
+        "thuanVietNgan": "Nhóm sao xung lực mạnh cần chế hóa"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Sát tinh (như Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) là nhóm sao tạo biến động mạnh, sắc bén và áp lực cao; Tăng Bổ Thái Vi Phú nhấn mạnh tốt xấu tùy mức đắc địa và chế phục.",
+        "falseFriendVi": "Không đồng nhất sát tinh với điềm xấu cố định hay bạo lực; khác với Thất Sát thập thần ngũ hành khắc Nhật Chủ trong Bát Tự.",
+        "modernMechanismBridgeVi": "Giống động cơ công suất lớn hoặc môi trường cạnh tranh khốc liệt: có hệ thống phanh và kỷ luật thì thành lợi thế bứt phá."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-mieu-vuong",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "廟旺",
+        "glyphSimplified": "庙旺",
+        "sourceQuote": "星臨廟旺，再觀生剋之機。命坐強宮，細察制化之理。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:2092-2116",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "星曜处于最明亮、最契合其特质的高效能宫位等级，但仍须结合生克制化综合判断。",
+        "modernFalseFriendZh": "现代易把“庙旺”误以为寺庙香火旺盛或无条件大吉，实指星曜亮度与适配度处于高位。"
+      },
+      "viet": {
+        "hanViet": "Miếu vượng",
+        "thuanVietNgan": "Trạng thái sao sáng và khớp môi trường cao"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Miếu vượng là hai bậc trạng thái tối ưu của sao khi đóng đúng địa chi hợp bản chất, giúp bộc lộ mặt xây dựng mạnh mẽ nhưng vẫn cần xét sinh khắc chế hóa đi kèm.",
+        "falseFriendVi": "Không liên quan đến đền chùa lễ bái; khác với trạng thái Lâm Quan Đế Vượng trong vòng Trường Sinh ngũ hành của Bát Tự và Lục Hào.",
+        "modernMechanismBridgeVi": "Tương ứng điều kiện vận hành tối ưu khi công cụ, quy trình và thị trường cùng thuận pha, vẫn cần theo dõi chỉ số cảnh báo sớm."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-lac-ham",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "落陷",
+        "glyphSimplified": "落陷",
+        "sourceQuote": "俱要庙旺为吉，落陷聚凶为凶。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:81064-81078",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "星曜落入不适配其发挥的暗弱宫位，正面效能受限且容易放大摩擦与耗损。",
+        "modernFalseFriendZh": "现代常将“落陷”夸张理解为彻底陷落绝境，在斗数机制里提示该节点效率偏低、需要补位。"
+      },
+      "viet": {
+        "hanViet": "Lạc hãm",
+        "thuanVietNgan": "Trạng thái sao tối và bất lợi môi trường"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Lạc hãm chỉ việc sao đóng ở địa chi trái tính chất khiến ưu điểm khó phát lộ, dễ kéo theo trì trệ hoặc nhiễu động nếu không có cát tinh hay hóa cát trợ lực.",
+        "falseFriendVi": "Không dịch thành án phạt bất biến hay tuyệt lộ; cần phân biệt với khái niệm hưu tù tử tuyệt theo tiết lệnh tháng của Lục Hào và Bát Tự.",
+        "modernMechanismBridgeVi": "Giống nút cổ chai hiệu năng trong hệ thống: nhận diện sớm điểm yếu cấu trúc để lắp cơ chế bù tải thay vì ép chạy quá sức."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-thu-menh",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "守命",
+        "glyphSimplified": "守命",
+        "sourceQuote": "日月守命不如照合并明",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:88081-88091",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "主星或辅星直接坐镇本命宫内，构成个体核心行事风格与底色框架。",
+        "modernFalseFriendZh": "现代字面易误解为“死守性命/保守不变”，实指星曜直接进驻命宫成为核心配置。"
+      },
+      "viet": {
+        "hanViet": "Thủ mệnh",
+        "thuanVietNgan": "Sao đóng trực tiếp tại cung Mệnh"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thủ mệnh chỉ trạng thái tinh diệu an trực tiếp tại cung Mệnh làm nền tảng tính cách và xu hướng ứng xử chính; nhiều trường hợp sách cổ chỉ rõ chiếu hợp còn tốt hơn thủ mệnh.",
+        "falseFriendVi": "Không dịch thành bảo vệ tính mạng hay thụ động phòng thủ; khác với khái niệm Trụ Nhật hay Thế hào trong Bát Tự và Lục Hào.",
+        "modernMechanismBridgeVi": "Tương ứng cấu hình mặc định trong nhân hệ thống: xác định phong cách xử lý cốt lõi nhưng vẫn chịu tác động mạnh từ các kết nối ngoại vi."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-cung-chieu",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "拱照",
+        "glyphSimplified": "拱照",
+        "sourceQuote": "若命宫无正曜者，财官二宫有吉星拱照，富贵全美",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:80216-80238",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "三合宫与对宫的星曜从外围向核心宫位汇聚呼应，形成间接支援与塑形效应。",
+        "modernFalseFriendZh": "现代常将“拱照”误读成单纯的礼仪拱手或光照，实为系统外围节点向中心汇流的影响机制。"
+      },
+      "viet": {
+        "hanViet": "Củng chiếu",
+        "thuanVietNgan": "Sao từ tam hợp và đối cung hội lực chiếu về"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Củng chiếu mô tả cơ chế các sao ở cung Tài Bạch, Quan Lộc (tam hợp) và Thiên Di (đối cung) cùng hướng năng lượng về bản cung, đặc biệt quan trọng khi bản cung vô chính diệu.",
+        "falseFriendVi": "Không nhầm với đồng cung (cùng ngồi chung một cung); khác với khái niệm ám hợp hay xung chiếu giữa các hào trong Lục Hào.",
+        "modernMechanismBridgeVi": "Giống lực cộng hưởng từ hệ sinh thái đối tác, khách hàng và đồng nghiệp giúp một đơn vị tinh gọn vẫn vận hành hiệu quả cao."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-thien-di",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "遷移",
+        "glyphSimplified": "迁移",
+        "sourceQuote": "第一先看福德，再三细考迁移，分对宫之体用，定三合之源流。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:18724-18752",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "位于命宫正对面的外部互动宫位，主对外拓展、环境切换、社会呈现与远行协作。",
+        "modernFalseFriendZh": "现代多把“迁移”局限于搬家移居，在斗数里它是命宫的对宫，主一切对外界面与市场场域。"
+      },
+      "viet": {
+        "hanViet": "Thiên di",
+        "thuanVietNgan": "Cung giao tiếp ngoại cảnh và mở rộng biên độ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thiên Di là đối cung trực tiếp của Mệnh cung trong hệ 12 cung, phản ánh khả năng thích nghi môi trường mới, quan hệ xã hội bên ngoài và sức bật khi rời vùng an toàn.",
+        "falseFriendVi": "Không chỉ gói gọn trong việc chuyển nhà hay xuất ngoại; cần phân biệt với khái niệm Dịch Mã đơn lẻ trong Bát Tự.",
+        "modernMechanismBridgeVi": "Tương ứng giao diện đối ngoại của cá nhân hoặc doanh nghiệp khi làm việc với thị trường, khách hàng mới và môi trường liên vùng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-tai-bach",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "財帛",
+        "glyphSimplified": "财帛",
+        "sourceQuote": "武曲北斗第六星，屬金，乃財帛宮主。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:8811-8828",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "十二宫中专司现金流运作方式、价值交换习惯与收支节律的功能宫位。",
+        "modernFalseFriendZh": "现代易把“财帛”直接等同于静态存款多少，实则重点刻画获取与周转资金的行为模式。"
+      },
+      "viet": {
+        "hanViet": "Tài bạch",
+        "thuanVietNgan": "Cung cơ chế tạo dòng tiền và trao đổi giá trị"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Tài Bạch là một trong ba cung trụ tam hợp Mệnh–Tài–Quan, mô tả cách thức kiếm tiền, luân chuyển dòng tiền và mức độ ổn định tài chính khi kết hợp với cung Phúc Đức đối diện.",
+        "falseFriendVi": "Không đọc theo nghĩa cổ thành vải lụa tiền đồng hay số tiền cố định; khác với Tài tinh Chính Tài Thiên Tài theo ngũ hành khắc xuất trong Bát Tự.",
+        "modernMechanismBridgeVi": "Tương đương mô hình dòng tiền vận hành, cơ chế định giá và thói quen phân bổ chi tiêu cần soi song song cùng quỹ dự phòng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-quan-loc",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "官祿",
+        "glyphSimplified": "官禄",
+        "sourceQuote": "紫微原屬土，官祿宮主星，有相為有用，無相為孤君",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:6943-6966",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "十二宫中表征职业角色、组织执行模式、专业赛道与责任承担方式的核心宫位。",
+        "modernFalseFriendZh": "现代常把“官禄”死板对应为体制内当官领俸，实指一切事业岗位与社会分工中的履职机制。"
+      },
+      "viet": {
+        "hanViet": "Quan lộc",
+        "thuanVietNgan": "Cung sự nghiệp, vai trò tổ chức và kỷ luật nghề"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Quan Lộc là cung trọng yếu trong tam hợp sự nghiệp, phản ánh phong cách làm việc, cấu trúc thăng tiến chuyên môn và khả năng phối hợp tổ chức trong mọi lĩnh vực nghề nghiệp.",
+        "falseFriendVi": "Không giới hạn vào làm quan triều đình hay chức vụ hành chính nhà nước; khác với Quan Sát thập thần trong Bát Tự hay hào Quan Quỷ của Lục Hào.",
+        "modernMechanismBridgeVi": "Tương ứng quỹ đạo phát triển nghề nghiệp, phạm vi trách nhiệm quản trị và năng lực vận hành quy trình trong tổ chức hiện đại."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-phuc-duc",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "福德",
+        "glyphSimplified": "福德",
+        "sourceQuote": "四看福德宫权禄劫空庙陷，以福德宫对财帛宫也。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:80095-80117",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "与财帛宫正对的精神底蕴、情绪韧性、休养质量与长期福慧积累宫位。",
+        "modernFalseFriendZh": "现代易把“福德”泛化为抽象运气或迷信福报，在斗数结构中它是财帛对宫，主内心安定与抗压底盘。"
+      },
+      "viet": {
+        "hanViet": "Phúc đức",
+        "thuanVietNgan": "Cung nền tảng tinh thần và sức bền nội tâm"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Phúc Đức đứng ở trục xung chiếu trực tiếp với Tài Bạch, đo độ tĩnh tại nội tâm, khả năng tái tạo năng lượng tinh thần và tầm nhìn dài hạn làm hậu thuẫn cho quyết định tài chính.",
+        "falseFriendVi": "Không đồng nghĩa may rủi ngẫu nhiên hay chỉ nói về tổ tiên; khác với khái niệm Phúc Thần hay Thiên Đức Nguyệt Đức trong Trạch Nhật.",
+        "modernMechanismBridgeVi": "Giống sức khỏe tinh thần và khả năng tự điều chỉnh cảm xúc giúp người làm việc giữ tỉnh táo trước biến động thu nhập hay áp lực dài ngày."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-dien-trach",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "田宅",
+        "glyphSimplified": "田宅",
+        "sourceQuote": "官祿遇紫府，富而且貴。田宅遇破軍，先破後成。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:5004-5026",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "表征固定资产蓄积、居住与工作场所环境、家庭安全基地与资产沉淀能力的宫位。",
+        "modernFalseFriendZh": "现代常把“田宅”局限于农田老宅数量，在现代体系中涵盖不动产配置、库存底座与居家稳定度。"
+      },
+      "viet": {
+        "hanViet": "Điền trạch",
+        "thuanVietNgan": "Cung nền tảng tài sản tích lũy và không gian sống"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Điền Trạch trong Toàn Thư phản ánh năng lực tích tụ tài sản dài hạn, tính ổn định của nơi cư trú và không gian tổ chức gia đình hoặc cơ sở làm việc.",
+        "falseFriendVi": "Không chỉ đếm ruộng đất thời nông nghiệp; cần phân biệt với khái niệm Tài Khố Tứ Mộ trong Bát Tự vốn xét theo địa chi tàng can.",
+        "modernMechanismBridgeVi": "Tương ứng cấu trúc tài sản bền vững, bảng cân đối tích lũy và môi trường sống làm việc an toàn giúp nâng đỡ các chu kỳ đầu tư."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-phu-the",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "夫妻",
+        "glyphSimplified": "夫妻",
+        "sourceQuote": "夫妻亦為強宮，男為諸吉聚，可因妻得貴。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:8008-8027",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "与官禄宫相对的亲密伴侣与长期契约伙伴宫位，反映互动节奏与共同经营模式。",
+        "modernFalseFriendZh": "古书亦称妻妾宫且多带封建语境，现代须剥离男尊女卑外壳，回归双向伴侣协作机制。"
+      },
+      "viet": {
+        "hanViet": "Phu thê",
+        "thuanVietNgan": "Cung quan hệ bạn đời và đồng hành gắn kết"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Cung Phu Thê (sách cổ có chỗ ghi Thê Thiếp) nằm đối diện cung Quan Lộc, phản ánh cách lựa chọn bạn đời, nhịp tương tác cảm xúc và sự phối hợp giữa đời sống gia đình với sự nghiệp.",
+        "falseFriendVi": "Không hiểu theo nếp phong kiến đa thê hay phụ thuộc một chiều; khác với cách chỉ lấy Thê Tài hoặc Quan Quỷ làm dụng thần hôn nhân ở Lục Hào.",
+        "modernMechanismBridgeVi": "Tương ứng cơ chế đồng kiến tạo giữa hai bạn đời bình đẳng về tài chính, phân công gia đình và ranh giới tôn trọng lẫn nhau."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-than-cung",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "身宮",
+        "glyphSimplified": "身宫",
+        "sourceQuote": "立命可知贵贱，安身便晓根基。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:18708-18722",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "依生月顺数生时所安的后天执行落点，常寄于命、迁、官、财、福、夫六宫之一以调节后运。",
+        "modernFalseFriendZh": "现代易把“身宫”误解为单纯指身体健康部位，实指后天实践重心与中晚年路径修正点。"
+      },
+      "viet": {
+        "hanViet": "Thân cung",
+        "thuanVietNgan": "Cung trọng tâm thực hành và điều chỉnh hậu vận"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thân cung được an thuận theo giờ sinh và ký cư vào một trong sáu cung trọng yếu, phối hợp cùng Mệnh cung để giải thích xu hướng chuyển dịch hành động và kết quả qua trải nghiệm thực tế.",
+        "falseFriendVi": "Không nhầm với cung Tật Ách chuyên về cơ thể bệnh lý; khác với khái niệm Nhật Chủ thân vượng thân nhược trong Bát Tự.",
+        "modernMechanismBridgeVi": "Giống năng lực học hỏi và hiệu chỉnh lộ trình qua thực chiến: nơi cá nhân dồn sức rèn luyện trong giai đoạn trưởng thành sẽ định hình thành quả dài hạn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-dai-han",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "大限",
+        "glyphSimplified": "大限",
+        "sourceQuote": "须详大限独守吉凶何如，小限独守吉凶何如，太岁独守吉凶何如。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:82576-82605",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "紫微斗数中每十年切换一次的阶段性背景周期，用以衡量中长期环境顺逆与重心转移。",
+        "modernFalseFriendZh": "现代日常语境常把“大限”误当作生命终点（大限将至），在斗数中只是正常的十年阶段窗口。"
+      },
+      "viet": {
+        "hanViet": "Đại hạn",
+        "thuanVietNgan": "Chu kỳ vận hành mười năm của lá số"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Đại hạn là khung thời gian mười năm luân chuyển qua từng cung trên lá số Tử Vi, phải kết hợp đồng thời với tiểu hạn và lưu niên thái tuế để đo biến thiên điều kiện từng chặng.",
+        "falseFriendVi": "Tuyệt đối không hiểu theo nghĩa đời thường là ngày tàn hay giới hạn tuổi thọ; cũng khác cách tính Đại Vận theo tiết khí khởi vận trong Bát Tự.",
+        "modernMechanismBridgeVi": "Tương đương chu kỳ chiến lược dài hạn mười năm của sự nghiệp hay ngành nghề, đòi hỏi cập nhật mục tiêu khi bước sang pha mới."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-hoa-loc",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "化祿",
+        "glyphSimplified": "化禄",
+        "sourceQuote": "禄为福德之神。守身命官禄之位，科权相逢必作大臣之职。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:16027-16053",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "十干四化之一，代表资源顺流、机会开启、人缘润滑与正向收益潜力的活化状态。",
+        "modernFalseFriendZh": "现代易将“化禄”简单等同于不劳而获的偏财，原书提示仍须避开冲破、空劫与落墓僵滞。"
+      },
+      "viet": {
+        "hanViet": "Hóa lộc",
+        "thuanVietNgan": "Trạng thái kích hoạt dòng cơ hội và nguồn lực"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hóa Lộc là biến hóa theo thiên can năm sinh giúp một chính tinh mở rộng tính lưu thông, thu hút nguồn lực và thuận lợi kết nối khi không bị xung phá hay rơi vào thế bế tắc.",
+        "falseFriendVi": "Không phải món lợi tự nhiên từ trên trời rơi xuống; khác với sao Lộc Tồn cố định theo can và khác với Kiến Lộc trong Bát Tự.",
+        "modernMechanismBridgeVi": "Giống hiệu ứng thông dòng thương mại khi sản phẩm khớp nhu cầu thị trường, vẫn cần giữ kỷ luật biên lợi nhuận để tránh thất thoát."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-hoa-khoa",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "化科",
+        "glyphSimplified": "化科",
+        "sourceQuote": "科星上界应试，主掌文墨之星。守身命权禄相逢宰臣之贵。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:16263-16289",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "十干四化中主声誉信誉、知识认证、系统梳理与理性缓冲解厄的文教转化机制。",
+        "modernFalseFriendZh": "现代常把“化科”窄化为考试及第，在系统层面它涵盖专业口碑、规范化文档与危机化解力。"
+      },
+      "viet": {
+        "hanViet": "Hóa khoa",
+        "thuanVietNgan": "Cơ chế tích lũy uy tín chuyên môn và hóa giải"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hóa Khoa đại diện năng lực học thuật, hệ thống hóa tri thức, xây dựng danh tiếng bền vững và tạo lớp đệm hòa hoãn khi gặp biến cố căng thẳng nếu không bị rơi vào hãm địa.",
+        "falseFriendVi": "Không chỉ là thi cử bảng vàng thời phong kiến; khác với Ấn tinh trong Bát Tự hay hào Phụ Mẫu chỉ văn thư trong Lục Hào.",
+        "modernMechanismBridgeVi": "Tương đương uy tín nghề nghiệp, chứng chỉ chuẩn hóa và quy trình minh bạch giúp chuyên gia giữ vị thế vững vàng ngay cả khi thị trường biến động."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-kinh-duong",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "擎羊",
+        "glyphSimplified": "擎羊",
+        "sourceQuote": "擎羊入庙最利武职，同吉星权贵，陷地平常，虚名而已。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:76703-76728",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "随禄存前一位所安的刚烈助星，化气为刑，入庙主果决担当，落陷易急躁冲突。",
+        "modernFalseFriendZh": "现代字面易望文生义读作“举起绵羊”，实为斗数四杀之一，象征锐利锋芒与高对抗张力。"
+      },
+      "viet": {
+        "hanViet": "Kình dương",
+        "thuanVietNgan": "Sao xung lực sắc bén và tính quyết đoán cao"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Kình Dương luôn đứng trước Lộc Tồn một cung, hóa khí là hình, mang tính thẳng thắn quyết liệt; khi nhập miếu tại tứ mộ thì thành năng lực đột phá, còn lạc hãm dễ gây va chạm.",
+        "falseFriendVi": "Không liên quan đến con cừu theo mặt chữ; tuy cùng nguồn gốc dương nhận nhưng cách an theo Lộc Tồn trong Tử Vi khác hẳn Kiếp Tài Dương Nhận ở Bát Tự.",
+        "modernMechanismBridgeVi": "Giống tính quyết đoán cắt nút thắt trong xử lý khủng hoảng: cần quy tắc ứng xử rõ ràng để sự sắc bén không biến thành xung đột nội bộ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-khong-kiep",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "空劫",
+        "glyphSimplified": "空劫",
+        "sourceQuote": "生逢天空犹如半天折翅，命中遇劫恰如浪里行船。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:19640-19662",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "天空与地劫二星合称，象征跳脱常规、剧烈波动、预期落差与非传统思维倾向。",
+        "modernFalseFriendZh": "现代常将“空劫”吓人地读成劫难破产，在斗数里它同时提示常规路径易断层而宜走研究创新路线。"
+      },
+      "viet": {
+        "hanViet": "Không kiếp",
+        "thuanVietNgan": "Cặp sao biến động phi tuyến và phá vỡ khuôn mẫu"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Không Kiếp (Thiên Không, Địa Kiếp) gây biên độ dao động mạnh, dễ làm hụt kế hoạch đi theo lối mòn tài chính, nhưng trong học thuật sáng tạo lại tạo tư duy khác biệt không gò bó.",
+        "falseFriendVi": "Không dịch thành tai kiếp cố định không lối thoát; khác với Tuần Không theo tuần giáp tý ở Lục Hào và khác với Kiếp Sát trong thần sát Bát Tự.",
+        "modernMechanismBridgeVi": "Giống môi trường biến động phi tuyến trong công nghệ mới: dễ mất nhịp nếu đặt cược toàn bộ vốn vào một lối cũ, nhưng lợi thế khi thử nghiệm ý tưởng đột phá."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-thien-ma",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "天馬",
+        "glyphSimplified": "天马",
+        "sourceQuote": "如与禄存同宫，谓之禄马交驰",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:15896-15909",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "代表移动性、跨区流通、节奏加速与向外开拓动能的动态辅助星曜。",
+        "modernFalseFriendZh": "现代字面易误读为“天马行空不着边际”，在斗数里专指流通速度与跨界迁动能量，须防空亡虚奔。"
+      },
+      "viet": {
+        "hanViet": "Thiên mã",
+        "thuanVietNgan": "Sao động lực luân chuyển và mở rộng không gian"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thiên Mã chủ sự vận động, luân chuyển nguồn lực và dịch chuyển địa bàn; khi kết hợp Lộc Tồn hay Hóa Lộc thành Lộc Mã giao trì sẽ khuếch đại hiệu quả, còn gặp Không Vong dễ chạy nhiều ít kết quả.",
+        "falseFriendVi": "Không chỉ hàm nghĩa mơ mộng viển vông; cách an theo chi năm trong Tử Vi cũng tách biệt với việc xét Dịch Mã theo trụ ngày hoặc trụ năm của Bát Tự.",
+        "modernMechanismBridgeVi": "Tương ứng tốc độ luân chuyển hàng hóa, mở rộng thị trường liên vùng và khả năng chuyển đổi môi trường làm việc linh hoạt có mục tiêu rõ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-loc-ton",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "祿存",
+        "glyphSimplified": "禄存",
+        "sourceQuote": "若独守命而无吉化，乃看财奴耳。逢吉逞其权，遇恶败其迹。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:15547-15574",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "北斗司爵厚重之星，主稳健蓄积与保守防线，且前后必由擎羊陀罗夹护。",
+        "modernFalseFriendZh": "现代易把“禄存”误当作无条件存钱发财，原书直言若孤守无吉化反成守财拘谨之象。"
+      },
+      "viet": {
+        "hanViet": "Lộc tồn",
+        "thuanVietNgan": "Sao tích trữ phòng thủ và giữ nguồn lực ổn định"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Lộc Tồn thuộc Bắc Đẩu, chủ sự thận trọng và tích lũy bền bỉ, luôn đi kèm Kình Dương Đà La kẹp hai bên nên vừa giữ được nguồn lực vừa đòi hỏi mở rộng hợp tác để tránh co cụm.",
+        "falseFriendVi": "Không nhầm với Hóa Lộc trong Tứ Hóa (vốn mang tính lưu thông sinh động hơn); cũng khác với khái niệm Lộc Thần Địa Chi trong Bát Tự.",
+        "modernMechanismBridgeVi": "Giống quỹ dự phòng thanh khoản của doanh nghiệp: bảo vệ an toàn rất tốt nhưng nếu giữ quá chặt không tái đầu tư hợp lý sẽ bỏ lỡ tăng trưởng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-ta-phu-huu-bat",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "輔弼",
+        "glyphSimplified": "辅弼",
+        "sourceQuote": "紫微天府全依輔弼之功，七殺破軍專依羊鈴之虐。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:2160-2182",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "紫微斗數全書/全覽",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "左辅与右弼二吉星合称，主团队协助、制度补位、左右护持与宽厚协调能力。",
+        "modernFalseFriendZh": "现代易把“辅弼”看成封建宰相随从，在系统视角里它指不可或缺的协作网络与中层执行支撑。"
+      },
+      "viet": {
+        "hanViet": "Phụ bật",
+        "thuanVietNgan": "Cặp sao trợ lực đội nhóm và điều phối hệ thống"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Tả Phụ và Hữu Bật là cặp phụ tinh cốt lõi giúp Tử Vi, Thiên Phủ phát huy vai trò lãnh đạo trọn vẹn; thiếu hai sao này chủ tinh dễ rơi vào thế cô quân phải tự gánh mọi khâu.",
+        "falseFriendVi": "Không hiểu theo nghĩa bề tôi phục tùng thời phong kiến; khác với khái niệm Quý Nhân Thiên Ất thuần túy trong Bát Tự hay Lục Hào.",
+        "modernMechanismBridgeVi": "Tương ứng đội ngũ phó tướng, quy trình phối hợp liên phòng ban và hệ thống cộng sự đáng tin cậy giúp lãnh đạo mở rộng quy mô bền vững."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-1-tu-vi-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "mai-hoa-the-dung",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "體用",
+        "glyphSimplified": "体用",
+        "sourceQuote": "体用比和,则百事顺遂",
+        "sourceUrn": "urn:yi:mai_hoa:cau-sach:p286:0-10",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "mai_hoa/cau_sach.json (梅花易數)",
+        "pageOrComment": 286
+      },
+      "hanThuong": {
+        "modernMandarin": "梅花易数中代表自身主体卦（体）与外部事态卦（用）的二元互动关系。",
+        "modernFalseFriendZh": "现代汉语常泛化为“本体与作用/理论与实践”，但在梅花起卦中严格对应上下卦的主客分工。"
+      },
+      "viet": {
+        "hanViet": "Thể dụng",
+        "thuanVietNgan": "Cặp quẻ chủ thể và ngoại cảnh (Mai Hoa)"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Mai Hoa Dịch Số, Thể là quẻ đại diện người hỏi, Dụng là quẻ chỉ hoàn cảnh hoặc đối tượng tương tác trực tiếp với việc đang xét.",
+        "falseFriendVi": "Khác với Thể Dụng trong Bát Tự (vốn chỉ bản thể nhật chủ so với trục điều hậu, thuận nghịch và khí thế của toàn bộ tám chữ).",
+        "modernMechanismBridgeVi": "Là mô hình phân tách biến nội sinh (năng lực mình kiểm soát) với biến ngoại sinh (bối cảnh thị trường/đối tác)."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "mai-hoa-the-sinh-dung",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "體生用",
+        "glyphSimplified": "体生用",
+        "sourceQuote": "体生用,有耗失之患",
+        "sourceUrn": "urn:yi:mai_hoa:cau-sach:p286:0-9",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "mai_hoa/cau_sach.json (梅花易數)",
+        "pageOrComment": 286
+      },
+      "hanThuong": {
+        "modernMandarin": "主体卦五行去生助外部卦，表示自身需要持续输出资源、精力而产生耗散。",
+        "modernFalseFriendZh": "现代字面易误读为“付出越多收获越快”，在梅花机制里先提示的是投入损耗与成本压力。"
+      },
+      "viet": {
+        "hanViet": "Thể sinh dụng",
+        "thuanVietNgan": "Chủ thể tự xuất lực nuôi ngoại cảnh"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thể sinh Dụng cho thấy năng lượng chảy một chiều từ mình ra hoàn cảnh, đòi hỏi quản trị giới hạn để không bị kiệt sức hay thất thoát.",
+        "falseFriendVi": "Không nhầm với chiều Dụng sinh Thể ở Bát Tự hoặc Mai Hoa vốn là trạng thái ngoại cảnh chủ động bồi đắp ngược lại.",
+        "modernMechanismBridgeVi": "Tương đương giai đoạn chi vốn mở rộng hoặc chăm sóc khách hàng dài hạn, bắt buộc đo hoàn vốn để tránh đốt nguồn lực."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-hoi-lan",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "悔吝",
+        "glyphSimplified": "悔吝",
+        "sourceQuote": "吉凶者，失得之象也。悔吝者，憂虞之象也",
+        "sourceUrn": "urn:yi:wikisource:zhouyi-xici-shang:c1:334-353",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "zh.wikisource.org/wiki/周易/繫辭上",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "事情失误前的忧虑警醒（悔）与因小瑕疵而陷入迟疑局促（吝）。",
+        "modernFalseFriendZh": "现代汉语“吝”多指小气抠门，但在《周易》中专指处境窘迫、进退犹豫的小过失。"
+      },
+      "viet": {
+        "hanViet": "Hối lận",
+        "thuanVietNgan": "Tín hiệu cảnh báo trước khi sai lớn"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hệ Từ của Chu Dịch, hối và lận không phải án phạt cố định mà là dấu hiệu lo ngại, vướng vấp nhỏ để người hành động kịp chỉnh hướng.",
+        "falseFriendVi": "Không dịch chữ lận thành keo kiệt; cần phân biệt với khái niệm hung cố định trong các lời đoán đơn giản.",
+        "modernMechanismBridgeVi": "Giống cảnh báo vàng trên bảng giám sát vận hành, nhắc sửa lỗi quy trình sớm trước khi thành sự cố đỏ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-vo-cuu",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "无咎",
+        "glyphSimplified": "无咎",
+        "sourceQuote": "吝者，言乎其小疵也。无咎者，善補過也",
+        "sourceUrn": "urn:yi:wikisource:zhouyi-xici-shang:c1:489-507",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "zh.wikisource.org/wiki/周易/繫辭上",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "并非毫无缺点，而是善于修正偏差、及时补救过失，因此不致酿成大错。",
+        "modernFalseFriendZh": "现代字面常误译为“完美无错/绝对安全”，其实《繫辭》明言“善补过也”。"
+      },
+      "viet": {
+        "hanViet": "Vô cữu",
+        "thuanVietNgan": "Không mang lỗi vì biết sửa sớm"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Chu Dịch định nghĩa vô cữu là không để lại hậu quả đáng trách nhờ nhận ra sai sót kịp thời và chủ động khắc phục.",
+        "falseFriendVi": "Khác với chữ cát (thuận lợi toàn phần), vô cữu nhắc về năng lực sửa sai và kỷ luật kiểm soát rủi ro.",
+        "modernMechanismBridgeVi": "Tương ứng nguyên tắc phục hồi nhanh và ghi nhận hậu kiểm giúp một quyết định chưa hoàn hảo vẫn an toàn dài hạn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "mai-hoa-the-khac-dung",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "體克用",
+        "glyphSimplified": "体克用",
+        "sourceQuote": "體克用，諸事吉；用克體，諸事凶。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:3036-3052",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "梅花易數/卷二",
+        "pageOrComment": 6
+      },
+      "hanThuong": {
+        "modernMandarin": "主体卦五行克制外部事态卦，表示己方占据主导权，经由主动推进可以达成目标。",
+        "modernFalseFriendZh": "现代字面易误解为“压迫伤害他人”，在梅花易数中指主体有能力掌控、驯服并落实所谋之事。"
+      },
+      "viet": {
+        "hanViet": "Thể khắc dụng",
+        "thuanVietNgan": "Chủ thể làm chủ và chế ngự hoàn cảnh"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Mai Hoa Dịch Số, Thể khắc Dụng nghĩa là ngũ hành quẻ bản thể kiểm soát được quẻ sự việc, cho thấy chủ thể đủ năng lực điều phối nhưng thường cần công sức và độ trễ.",
+        "falseFriendVi": "Không nhầm với nghĩa bạo lực hay đối đầu thù địch, và cần phân biệt với khái niệm khắc chế Dụng Thần (vốn là bất lợi) trong Lục Hào.",
+        "modernMechanismBridgeVi": "Tương ứng thế chủ động quản trị dự án: nhóm nắm quyền quyết định và nguồn lực lõi, kết quả đạt được nhờ kỷ luật thực thi bền bỉ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "mai-hoa-dung-khac-the",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "用克體",
+        "glyphSimplified": "用克体",
+        "sourceQuote": "用克體固不宜，體生用亦非利。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:2898-2912",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "梅花易數/卷二",
+        "pageOrComment": 6
+      },
+      "hanThuong": {
+        "modernMandarin": "外部事态卦五行反过来克制主体卦，提示外在阻力强劲、约束沉重或处境被动承压。",
+        "modernFalseFriendZh": "现代易泛化为“工具不好用”，原典专指客体与环境力量压制主体，需先止损防御而非硬碰。"
+      },
+      "viet": {
+        "hanViet": "Dụng khắc thể",
+        "thuanVietNgan": "Ngoại cảnh áp chế chủ thể"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Dụng khắc Thể là trạng thái ngũ hành quẻ ngoại cảnh khắc trực tiếp vào quẻ chủ thể, cảnh báo lực cản lớn từ thị trường, đối tác hoặc điều kiện bên ngoài.",
+        "falseFriendVi": "Khác với tình huống Kỵ Thần khắc Dụng Thần của Lục Hào; trong Mai Hoa, Dụng khắc Thể đánh trực diện vào chủ thể nên tuyệt đối không đảo thành thuận lợi.",
+        "modernMechanismBridgeVi": "Giống giai đoạn môi trường cạnh tranh hoặc quy định pháp lý siết chặt trực diện vào đơn vị vận hành, đòi hỏi phòng thủ và hạ biên độ rủi ro."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "mai-hoa-dung-sinh-the",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "用生體",
+        "glyphSimplified": "用生体",
+        "sourceQuote": "體生用，有耗失之患；用生體，有進益之喜。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:3052-3072",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "梅花易數/卷二",
+        "pageOrComment": 6
+      },
+      "hanThuong": {
+        "modernMandarin": "外部事态卦五行生助主体卦，表示环境资源、合作方或外在契机正向滋养己方。",
+        "modernFalseFriendZh": "现代易望文生义读成“利用别人谋私”，梅花本义指客观条件顺势助力、带来增益与支持。"
+      },
+      "viet": {
+        "hanViet": "Dụng sinh thể",
+        "thuanVietNgan": "Ngoại cảnh bồi đắp và tiếp sức chủ thể"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Mai Hoa Dịch Số, Dụng sinh Thể là chiều ngũ hành từ hoàn cảnh hoặc đối tượng tương tác chảy về nuôi dưỡng quẻ Thể, tạo điều kiện tiến ích thuận nhịp.",
+        "falseFriendVi": "Tuyệt đối không đánh tráo chiều với Thể sinh Dụng (xuất lực hao tổn); phân biệt với khái niệm Nguyên Thần sinh Dụng Thần trong quẻ Lục Hào.",
+        "modernMechanismBridgeVi": "Tương tự hiệu ứng gió thuận từ nhu cầu thị trường hoặc đối tác chiến lược chủ động mang lại nguồn lực giúp đội ngũ tăng trưởng khỏe."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "mai-hoa-ty-hoa",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "比和",
+        "glyphSimplified": "比和",
+        "sourceQuote": "體用比和，則百事順遂。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:3072-3083",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "梅花易數/卷二",
+        "pageOrComment": 6
+      },
+      "hanThuong": {
+        "modernMandarin": "主体卦与外部卦五行相同、气类相合，双方步调一致而少摩擦，易于协作推进。",
+        "modernFalseFriendZh": "现代汉语少用“比和”，易误读为“比较求和/妥协让步”，古义强调同类相协、同步共振。"
+      },
+      "viet": {
+        "hanViet": "Tỷ hòa",
+        "thuanVietNgan": "Chủ thể và hoàn cảnh cùng hành đồng điệu"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Tỷ hòa trong Mai Hoa xảy ra khi quẻ Thể và quẻ Dụng thuộc cùng một ngũ hành, tạo sự đồng pha tự nhiên giúp quá trình phối hợp ít xung đột.",
+        "falseFriendVi": "Không hiểu nhầm thành nhượng bộ thiếu lập trường; phân biệt với Tỷ Hòa ở biến hào Lục Hào (cần xét thêm vượng suy nhật nguyệt và hóa tiến thoái).",
+        "modernMechanismBridgeVi": "Giống sự ăn khớp giữa năng lực đội ngũ với kỳ vọng khách hàng khi cùng chung tiêu chuẩn, giúp rút ngắn thời gian đàm phán và triển khai."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "mai-hoa-ho-quai",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "互卦",
+        "glyphSimplified": "互卦",
+        "sourceQuote": "體卦為主，用卦為事，互卦為事之中間，刻應變卦為事之終。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:2656-2683",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "梅花易數/卷二",
+        "pageOrComment": 6
+      },
+      "hanThuong": {
+        "modernMandarin": "由主卦中间四爻交叠抽出的内嵌卦象，用以观察事情发展中段的演变脉络与隐性变量。",
+        "modernFalseFriendZh": "现代易字面误解为“互相交换的两个卦”，实指由二三四爻与三四五爻重组而成的中间过程卦。"
+      },
+      "viet": {
+        "hanViet": "Hỗ quái",
+        "thuanVietNgan": "Quẻ trung gian phản ánh quá trình diễn biến"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hỗ quái được lập từ bốn hào giữa của quẻ chính (hào 2-3-4 làm hạ hỗ, hào 3-4-5 làm thượng hỗ), dùng đọc diễn biến giữa chừng và phân tách Thể hỗ với Dụng hỗ.",
+        "falseFriendVi": "Không nhầm với việc đổi chỗ thượng hạ quái; khác với cách chỉ đọc trực tiếp hào động biến chi trong hệ thống nạp giáp của Lục Hào.",
+        "modernMechanismBridgeVi": "Tương đương các chỉ số vận hành trung gian (milestone giữa kỳ) cho thấy dự án đang tích tụ thuận lợi hay phát sinh ma sát ngầm trước lúc chốt kết quả."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "mai-hoa-bien-quai",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "變卦",
+        "glyphSimplified": "变卦",
+        "sourceQuote": "變卦克體，事於末後，必有不吉。變生體及比和，則事事臨終有吉利。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p7:1827-1858",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "梅花易數/卷三",
+        "pageOrComment": 7
+      },
+      "hanThuong": {
+        "modernMandarin": "动爻阴阳转换后生成的新卦象，在梅花易数中主看事件收尾阶段的结果与最终走势。",
+        "modernFalseFriendZh": "现代口语“变卦”多贬指“临时反悔失信”，在易学中是中性结构术语，指事态演化的终局形态。"
+      },
+      "viet": {
+        "hanViet": "Biến quái",
+        "thuanVietNgan": "Quẻ kết cục sau khi hào động chuyển trạng thái"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Mai Hoa Dịch Số, Biến quái sinh ra khi đổi âm dương ở hào động, giữ vai trò đo kết quả cuối cùng qua tương quan sinh khắc với quẻ Thể.",
+        "falseFriendVi": "Tuyệt đối không hiểu theo nghĩa khẩu ngữ là lật lọng; phân biệt với quẻ biến trong Lục Hào vốn chủ yếu xem chi biến hồi đầu sinh khắc từng hào động.",
+        "modernMechanismBridgeVi": "Giống mô phỏng kịch bản đầu ra cuối chu kỳ sau khi một biến số trọng yếu thay đổi, giúp kiểm tra xem phương án đầu đẹp có giữ bền đến phút chót không."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "mai-hoa-ngoai-ung",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "外應",
+        "glyphSimplified": "外应",
+        "sourceQuote": "外應者，外卦之應也。占卜之際，偶見外物之來者，即看其物屬何卦。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p7:10326-10357",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "梅花易數/卷三",
+        "pageOrComment": 7
+      },
+      "hanThuong": {
+        "modernMandarin": "起卦或研判当下同步出现的外部环境实景信号，需归类五行后与内卦体用合参。",
+        "modernFalseFriendZh": "现代汉语“外应”常指“里应外合的内线卧底”，梅花易数专指现场客观外象对卦理的佐证。"
+      },
+      "viet": {
+        "hanViet": "Ngoại ứng",
+        "thuanVietNgan": "Tín hiệu thực cảnh bên ngoài đối chiếu quẻ nội"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngoại ứng là sự vật, âm thanh, hướng chuyển động hiện diện thực tế lúc lập quẻ; sách nhấn mạnh phải hợp nội quái với ngoại quái và xét chân sinh chân khắc.",
+        "falseFriendVi": "Không hiểu nhầm thành nội gián hay mê tín dị đoan điềm báo rời rạc; khác với khái niệm hào Ứng đối xứng hào Thế trong quẻ Lục Hào.",
+        "modernMechanismBridgeVi": "Tương ứng việc kiểm chứng mô hình phân tích bằng dữ liệu thực địa hiện trường ngay thời điểm ra quyết định, tránh đóng cửa suy diễn trên giấy."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "mai-hoa-tam-yeu",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "三要",
+        "glyphSimplified": "三要",
+        "sourceQuote": "故三要之妙，在於運耳、目、心三者之虛靈，俾應於事物也",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:8338-8364",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "梅花易數/卷二",
+        "pageOrComment": 6
+      },
+      "hanThuong": {
+        "modernMandarin": "运用耳听、目视、心察三种敏锐而虚静的感知通道，及时捕捉事物的细微变化。",
+        "modernFalseFriendZh": "现代易望文生义理解为“三条硬性规定或三个要点清单”，原典明指耳、目、心三官之灵明。"
+      },
+      "viet": {
+        "hanViet": "Tam yếu",
+        "thuanVietNgan": "Ba kênh cảm nhận tai, mắt và tâm tỉnh táo"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Yếu Linh Ứng Thiên của Mai Hoa, Tam yếu là sự phối hợp giữa nghe (nhĩ), nhìn (mục) và suy xét tĩnh lặng (tâm) để nhận diện tín hiệu khách quan.",
+        "falseFriendVi": "Không nhầm thành ba điều kiện bắt buộc hay tam tài Thiên-Địa-Nhân của Chu Dịch; đây là phương pháp quan sát thực cảnh đặc thù của Mai Hoa.",
+        "modernMechanismBridgeVi": "Giống kỹ năng thu thập tín hiệu đa kênh trong quản trị: nghe phản hồi trực tiếp, quan sát hành vi thực tế và tổng hợp lý tính không thiên kiến."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "mai-hoa-tien-thien",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "先天",
+        "glyphSimplified": "先天",
+        "sourceQuote": "蓋先天者未得卦、先得數，是未有《易》書，先有《易》理",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:1515-1541",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "梅花易數/卷二",
+        "pageOrComment": 6
+      },
+      "hanThuong": {
+        "modernMandarin": "先由时间或数量起数而后成卦的推演路径，重在用八卦数理与体用五行直接定断。",
+        "modernFalseFriendZh": "现代汉语“先天”多指“出生自带的遗传体质”，在梅花起卦法中专指“先得数后成卦”的建模方式。"
+      },
+      "viet": {
+        "hanViet": "Tiên thiên",
+        "thuanVietNgan": "Lối lập quẻ lấy số trước rồi định quẻ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Theo Tiên Thiên Hậu Thiên Luận trong Mai Hoa quyển hai, phép Tiên thiên thu thập con số trước để quy về bát quái (Càn 1 đến Khôn 8) và luận chủ yếu bằng tượng số Thể-Dụng.",
+        "falseFriendVi": "Khác với nghĩa bẩm sinh di truyền trong y học hay mệnh cục gốc Tiên thiên của Tử Vi và Bát Tự; ở Mai Hoa đây là phương thức khởi quẻ theo số.",
+        "modernMechanismBridgeVi": "Tương tự cách tiếp cận định lượng trước (data-first): lấy tham số thời gian, số đếm làm đầu vào cấu trúc hóa bài toán trước khi diễn giải câu chữ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "mai-hoa-hau-thien",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "後天",
+        "glyphSimplified": "后天",
+        "sourceQuote": "後天則以先得卦，必用卦畫，辭後之《易》也。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:1566-1587",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "梅花易數/卷二",
+        "pageOrComment": 6
+      },
+      "hanThuong": {
+        "modernMandarin": "先观察实景物象方位成卦、再结合时辰取动爻并兼看周易卦爻辞的推演路径。",
+        "modernFalseFriendZh": "现代常将“后天”理解为“出生后的努力”或“明天之后的一天”，在梅花中指“先见象得卦后取数”之法。"
+      },
+      "viet": {
+        "hanViet": "Hậu thiên",
+        "thuanVietNgan": "Lối lập quẻ thấy tượng trước rồi ghép giờ lấy hào"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Phép Hậu thiên trong Mai Hoa quan sát trực tiếp sự vật và phương vị để định thượng hạ quái trước, cộng thêm số giờ tìm hào động và kết hợp đọc lời quẻ lời hào Chu Dịch.",
+        "falseFriendVi": "Không nhầm với danh từ chỉ ngày kia hay nỗ lực hậu thiên nói chung; phân biệt với Đại vận hậu thiên trong hệ thống luận vận Bát Tự và Tử Vi.",
+        "modernMechanismBridgeVi": "Tương ứng phương pháp định tính trước (observation-first): đi từ hiện tượng quan sát tại hiện trường, gắn mốc thời gian rồi đối chiếu khung nguyên lý chuẩn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "mai-hoa-dong-hao",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "動爻",
+        "glyphSimplified": "动爻",
+        "sourceQuote": "凡起動爻，以重卦總數除六，以餘數作動爻。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p5:1251-1271",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "梅花易數/卷一",
+        "pageOrComment": 5
+      },
+      "hanThuong": {
+        "modernMandarin": "通过总数除以六取余确定的唯一变动爻位，用来切分体卦与用卦并引出变卦。",
+        "modernFalseFriendZh": "现代易与“震动/活动线条”混淆，在梅花易数中动爻决定哪一单卦为用卦、哪一单卦为体卦。"
+      },
+      "viet": {
+        "hanViet": "Động hào",
+        "thuanVietNgan": "Hào biến đổi dùng tách quẻ Thể và quẻ Dụng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Mai Hoa Dịch Số, lấy tổng số quẻ chia sáu lấy số dư để xác định đúng một hào động: đơn quái không có hào động là Thể, đơn quái chứa hào động là Dụng.",
+        "falseFriendVi": "Khác với hào động trong Lục Hào (nơi một quẻ có thể có từ không đến sáu hào động cùng lúc và xét sinh khắc nạp chi theo từng hào riêng lẻ).",
+        "modernMechanismBridgeVi": "Đóng vai trò biến kích hoạt (trigger variable) giúp tách bạch phần nền ổn định của hệ thống với phân hệ đang chịu biến động mạnh nhất."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-nguyen-hanh-loi-trinh",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "元亨利貞",
+        "glyphSimplified": "元亨利贞",
+        "sourceQuote": "元者，善之長也。亨者，嘉之會也。利者，義之和也。貞者，事之幹也。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p13:58-90",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "周易/文言",
+        "pageOrComment": 13
+      },
+      "hanThuong": {
+        "modernMandarin": "概括事物从良善开创（元）、顺畅汇通（亨）、合义共利（利）到守正固本（贞）的完整周期四德。",
+        "modernFalseFriendZh": "现代常误拆为“货币元与贞洁”，在《周易·文言》中专指开创、通达、适宜与坚正四个演化阶段。"
+      },
+      "viet": {
+        "hanViet": "Nguyên hanh lợi trinh",
+        "thuanVietNgan": "Bốn đức vận hành: khởi đầu, hanh thông, hài hòa, bền chính"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Văn Ngôn giải thích Nguyên là đầu mối điều thiện, Hanh là sự hội tụ tốt đẹp, Lợi là sự hài hòa hợp nghĩa, và Trinh là cột trụ vững chính làm nên việc lớn.",
+        "falseFriendVi": "Tuyệt đối không hiểu chữ Trinh theo nghĩa hẹp phong kiến hay chữ Lợi thành trục lợi vị kỷ; khác với khái niệm tứ hóa hay tứ trụ của các phái mệnh lý sau này.",
+        "modernMechanismBridgeVi": "Tương ứng vòng đời sản phẩm bền vững gồm bốn trụ: định vị giá trị đúng (Nguyên), mở thông kênh kết nối (Hanh), cân bằng lợi ích các bên (Lợi), giữ chuẩn mực dài hạn (Trinh)."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-tiem-long-vat-dung",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "潛龍勿用",
+        "glyphSimplified": "潜龙勿用",
+        "sourceQuote": "潛，之為言也，隱而未見、行而未成，是以君子弗用也。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p13:897-922",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "周易/文言",
+        "pageOrComment": 13
+      },
+      "hanThuong": {
+        "modernMandarin": "处于蓄力初期、条件尚未成熟时应潜心积累、暂不贸然显露与冒进的策略状态。",
+        "modernFalseFriendZh": "现代常误读为“毫无用处的废物”，原意是已有潜能（龙德）但时机未熟，故主动克制暂不施展。"
+      },
+      "viet": {
+        "hanViet": "Tiềm long vật dụng",
+        "thuanVietNgan": "Ẩn lực tích lũy khi thời cơ chưa chín muồi"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hào Sơ Cửu quẻ Càn chỉ giai đoạn năng lực còn đang hình thành và chưa đủ điều kiện bộc lộ, đòi hỏi giữ kỷ luật ẩn mình rèn nền thay vì vội ra mắt.",
+        "falseFriendVi": "Không dịch thành vô dụng hay buông xuôi thụ động; cần phân biệt với trạng thái suy tuyệt hay Tuần Không trong quẻ sự việc Lục Hào.",
+        "modernMechanismBridgeVi": "Giống giai đoạn nghiên cứu phát triển kín (stealth mode) của một sản phẩm công nghệ: hoàn thiện lõi và thử nghiệm nội bộ trước khi công bố rộng rãi."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-khang-long-huu-hoi",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "亢龍有悔",
+        "glyphSimplified": "亢龙有悔",
+        "sourceQuote": "亢，之為言也，知進而不知退、知存而不知亡、知得而不知喪",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p13:1117-1144",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "周易/文言",
+        "pageOrComment": 13
+      },
+      "hanThuong": {
+        "modernMandarin": "居于极高或极盛状态却只知进取不懂回撤，脱离支撑网络而导致系统过热与反噬。",
+        "modernFalseFriendZh": "现代易望文生义当成“必然惨败的诅咒”，《文言》明确指出症结在于“知进而不知退”的失衡。"
+      },
+      "viet": {
+        "hanViet": "Kháng long hữu hối",
+        "thuanVietNgan": "Lên đỉnh quá đà dễ gặp phản lực nếu không biết lùi"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hào Thượng Cửu quẻ Càn cảnh báo điểm cực thịnh thiếu điểm tựa: chỉ biết tiến, giữ, lấy mà quên lui, phòng, nhả thì động tác tiếp theo tất sinh hối tiếc.",
+        "falseFriendVi": "Không hiểu thành án phạt cố định cho người thành công; khác với khái niệm quá vượng cần tiết khí bằng thực thương trong kỹ thuật Bát Tự.",
+        "modernMechanismBridgeVi": "Là cảnh báo giới hạn tăng trưởng nóng trong doanh nghiệp hoặc đầu tư: khi định giá và quy mô chạm đỉnh, chủ động hạ tốc và chia quyền mới giữ được thành quả."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-trung-chinh",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "中正",
+        "glyphSimplified": "中正",
+        "sourceQuote": "大哉，乾乎！剛健中正，純粹精也。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p13:831-847",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "周易/文言",
+        "pageOrComment": 13
+      },
+      "hanThuong": {
+        "modernMandarin": "既处于不偏不倚的居中位置，又符合正当准则与角色本分的平衡状态。",
+        "modernFalseFriendZh": "现代常误等同于“平庸折中或和稀泥”，在《周易》中中正代表刚健有力且校准精准的最高规范。"
+      },
+      "viet": {
+        "hanViet": "Trung chính",
+        "thuanVietNgan": "Giữ vị thế cân bằng và chuẩn mực đúng vị trí"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Chu Dịch, Trung là không thái quá cũng không bất cập (thường gắn hào Hai và hào Năm), Chính là đúng vị trí âm dương vai trò; đạt cả hai gọi là Trung chính.",
+        "falseFriendVi": "Không nhầm với thái độ ba phải thiếu quyết đoán; khác với cách chia cung chính vị hay miếu vượng của các sao trong Tử Vi.",
+        "modernMechanismBridgeVi": "Tương ứng nguyên tắc quản trị cân bằng: ra quyết định cứng rắn trên chuẩn mực minh bạch nhưng giữ biên độ hợp lý, tránh cực đoan hai đầu."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-thoi-trung",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "時中",
+        "glyphSimplified": "时中",
+        "sourceQuote": "蒙，山下有險，險而止，蒙。“蒙亨”，以亨行，時中也。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p11:993-1019",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "周易/彖",
+        "pageOrComment": 11
+      },
+      "hanThuong": {
+        "modernMandarin": "顺应具体时势阶段与对象承受力，动态校准恰到好处的介入时机与尺度。",
+        "modernFalseFriendZh": "现代易拆字误读为“时间正中午”，在《周易·彖传》中专指随时间演进而保持动态适中。"
+      },
+      "viet": {
+        "hanViet": "Thời trung",
+        "thuanVietNgan": "Đúng lúc và vừa độ theo từng giai đoạn"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thoán truyện quẻ Mông dùng Thời trung để chỉ nghệ thuật hành động khớp nhịp: dẫn dắt đúng lúc người học sẵn sàng, không ép sớm cũng không bỏ lỡ thời cơ.",
+        "falseFriendVi": "Không hiểu theo nghĩa đen là giữa giờ hay đúng ngọ; khác với khái niệm chọn giờ hoàng đạo tĩnh của thuật trạch nhật.",
+        "modernMechanismBridgeVi": "Giống chiến lược tung tính năng và huấn luyện nhân sự theo từng nhịp trưởng thành thực tế thay vì áp một khung cố định bất chấp bối cảnh."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-cuong-nhu",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "剛柔",
+        "glyphSimplified": "刚柔",
+        "sourceQuote": "剛柔相推而生變化。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p8:379-388",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "易傳/繫辭上",
+        "pageOrComment": 8
+      },
+      "hanThuong": {
+        "modernMandarin": "坚韧推进之力（刚）与顺承调适之力（柔）相互推移作用，从而驱动系统不断演化。",
+        "modernFalseFriendZh": "现代常把“刚柔”片面道德化为“强硬凶狠与软弱怯懦”，《繫辭》视二者为互补共生的动态两极。"
+      },
+      "viet": {
+        "hanViet": "Cương nhu",
+        "thuanVietNgan": "Hai cực cứng rắn và mềm dẻo đẩy nhau tạo biến hóa"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hệ Từ Thượng định nghĩa Cương (hào dương, chủ động quyết đoán) và Nhu (hào âm, linh hoạt tiếp nhận) luôn tác động qua lại tạo nên mọi chuyển biến của quẻ.",
+        "falseFriendVi": "Không đánh đồng Cương là tốt còn Nhu là yếu kém; khác với tính chất cương tinh sát tinh riêng biệt trên bàn số Tử Vi.",
+        "modernMechanismBridgeVi": "Tương đương việc kết hợp kỷ luật quy trình cứng (hard guardrails) với giao tiếp thích ứng linh hoạt (soft alignment) để tổ chức vận hành bền mà không gãy."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-am-duong",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "陰陽",
+        "glyphSimplified": "阴阳",
+        "sourceQuote": "一陰一陽之謂道：繼之者善也，成之者性也",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p8:807-826",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "易傳/繫辭上",
+        "pageOrComment": 8
+      },
+      "hanThuong": {
+        "modernMandarin": "对立统一、此消彼长且循环转化的两极动力规律，是自然与人事系统运转的底层架构。",
+        "modernFalseFriendZh": "现代口语常把“阴阳”窄化为“怪气讽刺”或“鬼神两界”，《繫辭》本义指万物交替运转的普遍大道。"
+      },
+      "viet": {
+        "hanViet": "Âm dương",
+        "thuanVietNgan": "Hai mặt đối lập bổ trợ luân chuyển tạo quy luật"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Câu Nhất âm nhất dương chi vị Đạo khẳng định bản chất vận động không ngừng giữa hai trạng thái đóng-mở, thu-phát, động-tĩnh làm nền cho toàn bộ Dịch học.",
+        "falseFriendVi": "Tuyệt đối không hiểu theo nghĩa huyền bí âm phủ hay lời nói mỉa mai hiện đại; khác với phép chia can chi âm dương thuần kỹ thuật lập bảng của Bát Tự.",
+        "modernMechanismBridgeVi": "Là tư duy hệ thống về cặp lực đối ứng như tăng trưởng và kiểm soát rủi ro, nạp dữ liệu và sàng lọc, giúp duy trì cân bằng động thay vì chạy một chiều."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-bien-hoa",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "變化",
+        "glyphSimplified": "变化",
+        "sourceQuote": "在天成象，在地成形，變化見矣。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p8:198-213",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "易傳/繫辭上",
+        "pageOrComment": 8
+      },
+      "hanThuong": {
+        "modernMandarin": "由渐进调整（变）累积至质态更新（化）的演进机制，体现事物的进退周期。",
+        "modernFalseFriendZh": "现代日常语“变化”泛指一切不同，在《繫辭》中特指刚柔相推、进退消长的有规律演化。"
+      },
+      "viet": {
+        "hanViet": "Biến hóa",
+        "thuanVietNgan": "Quá trình chuyển trạng thái có quy luật tiến thoái"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hệ Từ nêu biến hóa hiện rõ qua tượng trên trời và hình dưới đất, đồng thời định nghĩa biến hóa là tượng của sự tiến thoái do cương nhu đẩy nhau tạo thành.",
+        "falseFriendVi": "Không hiểu như sự ngẫu nhiên hỗn loạn không căn cứ; phân biệt với khái niệm Tứ Hóa (Hóa Lộc, Quyền, Khoa, Kỵ) đặc thù của Tử Vi Đẩu Số.",
+        "modernMechanismBridgeVi": "Giống cơ chế tiến hóa sản phẩm qua các vòng cải tiến liên tục (iteration) kết hợp bước nhảy tái cấu trúc khi đủ độ chín dữ liệu."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-cat-hung",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "吉凶",
+        "glyphSimplified": "吉凶",
+        "sourceQuote": "吉凶者，言乎其失得也。悔吝者，言乎其小疵也。无咎者，善補過也。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p8:533-564",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "易傳/繫辭上",
+        "pageOrComment": 8
+      },
+      "hanThuong": {
+        "modernMandarin": "衡量行为与时位是否契合所产生的得失结果信号，而非不可更改的宿命标签。",
+        "modernFalseFriendZh": "现代算命话术常把“吉凶”当成注定的好运厄运，《繫辭》明确界定为“失得之象”且“生乎动”。"
+      },
+      "viet": {
+        "hanViet": "Cát hung",
+        "thuanVietNgan": "Dấu hiệu được mất phát sinh từ hành động và thời vị"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Chu Dịch Hệ Từ xem Cát là kết quả thuận hợp khi hành xử đúng thời vị, Hung là tổn thất khi lệch vị hoặc cố chấp, và cả hai đều biến chuyển theo lựa chọn hành động.",
+        "falseFriendVi": "Tuyệt đối không hiểu thành số phận cố định đóng khung; khác với cách gọi sao cát tinh và sát tinh tĩnh theo danh mục trong Tử Vi.",
+        "modernMechanismBridgeVi": "Tương ứng hai đầu phản hồi thực chứng của quyết định quản trị (lợi ích đạt được so với chi phí tổn thất) dùng để hiệu chỉnh hành động tiếp theo."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-tri-ky",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "知幾",
+        "glyphSimplified": "知几",
+        "sourceQuote": "幾者，動之微，吉之先見者也。君子見幾而作，不俟終日。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p9:1587-1613",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "易傳/繫辭下",
+        "pageOrComment": 9
+      },
+      "hanThuong": {
+        "modernMandarin": "在变动刚现微小端倪、趋势尚未完全定型前即能敏锐洞察并果断行动的能力。",
+        "modernFalseFriendZh": "现代简体“几”多表“几个/几乎”，容易漏读古义“幾（细微先兆、关键枢纽）”。"
+      },
+      "viet": {
+        "hanViet": "Tri cơ",
+        "thuanVietNgan": "Nhận ra mầm biến động ngay từ dấu hiệu rất nhỏ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hệ Từ Hạ định nghĩa Cơ (幾) là mầm động rất vi tế, dấu hiệu đi trước của kết quả thuận lợi; người sáng suốt thấy mầm là hành động ngay chứ không chần chừ hết ngày.",
+        "falseFriendVi": "Không nhầm chữ Cơ (mầm biến vi tế) với chữ Kỷ nghĩa là mấy/bao nhiêu trong tiếng Hán giản thể hiện đại, hay sao Thiên Cơ trong Tử Vi.",
+        "modernMechanismBridgeVi": "Giống năng lực đọc chỉ báo dẫn dắt (leading indicators) trong vận hành và đầu tư để xoay trục sớm trước khi số liệu trễ bộc lộ khủng hoảng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-bao-hop-thai-hoa",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "保合太和",
+        "glyphSimplified": "保合太和",
+        "sourceQuote": "乾道變化，各正性命。保合太和，乃利貞。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p11:798-817",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "周易/彖",
+        "pageOrComment": 11
+      },
+      "hanThuong": {
+        "modernMandarin": "在持续变化中保持系统内部多元要素的协调统一与动态平衡，从而稳固长久。",
+        "modernFalseFriendZh": "现代易泛读为“表面一团和气或故宫太和殿地名”，《彖传》指变化之中维系整体生态和谐的能力。"
+      },
+      "viet": {
+        "hanViet": "Bảo hợp thái hòa",
+        "thuanVietNgan": "Giữ trọn sự hòa hợp bền vững giữa lúc biến đổi"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thoán truyện quẻ Càn chỉ ra dù đạo Càn biến hóa không ngừng, mỗi phần tử vẫn đứng đúng bản tính chức năng và giữ được sự gắn kết hài hòa tổng thể thì mới bền chính.",
+        "falseFriendVi": "Không hiểu thành dĩ hòa vi quý né tránh mâu thuẫn thật; khác với khái niệm Tỷ Hòa cùng một ngũ hành giữa hai quẻ trong Mai Hoa.",
+        "modernMechanismBridgeVi": "Tương ứng năng lực giữ gắn kết văn hóa và kiến trúc đồng bộ trong tổ chức tăng trưởng nhanh, nơi mỗi bộ phận mạnh đúng vai nhưng không xé lẻ mục tiêu chung."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-tu-cuong-bat-tuc",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "自強不息",
+        "glyphSimplified": "自强不息",
+        "sourceQuote": "乾：天行健，君子以自強不息。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p12:9-23",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "周易/大象",
+        "pageOrComment": 12
+      },
+      "hanThuong": {
+        "modernMandarin": "效法天道健行不止的节律，持续自我精进、主动迭代而绝不懈怠停滞。",
+        "modernFalseFriendZh": "现代易误解为“透支健康地盲目内卷加班”，《大象》强调的是如天体运行般有节律的持久精进。"
+      },
+      "viet": {
+        "hanViet": "Tự cường bất tức",
+        "thuanVietNgan": "Bền bỉ tự nâng cấp theo nhịp điệu liên tục"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Đại Tượng quẻ Càn rút bài học từ vòng vận hành đều đặn của tự nhiên: con người nuôi nội lực vững vàng và tiến bộ không gián đoạn qua từng chu kỳ.",
+        "falseFriendVi": "Không đánh đồng với làm việc quá sức bất chấp nghỉ ngơi; cần ghép cặp với Hậu Đức Tải Vật của quẻ Khôn để giữ cân bằng bền bỉ.",
+        "modernMechanismBridgeVi": "Là nguyên tắc học tập và cải tiến liên tục theo nhịp chuẩn hằng tuần, tích lũy năng lực lõi bền vững thay vì bùng lên rồi bỏ dở."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-hau-duc-tai-vat",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "厚德載物",
+        "glyphSimplified": "厚德载物",
+        "sourceQuote": "坤：地勢坤，君子以厚德載物。",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p12:25-39",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "周易/大象",
+        "pageOrComment": 12
+      },
+      "hanThuong": {
+        "modernMandarin": "以深厚包容的品格、底蕴与承载力去容纳多样资源与重任，使万物各得其所。",
+        "modernFalseFriendZh": "现代常当成空泛的礼貌题词，原意强调底层承重能力（如大地负载万物）必须匹配所托规模。"
+      },
+      "viet": {
+        "hanViet": "Hậu đức tải vật",
+        "thuanVietNgan": "Bồi đắp nền tảng dày để gánh vác việc lớn"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Đại Tượng quẻ Khôn nêu hình tượng thế đất rộng dày chở đỡ vạn vật: muốn gánh vác hệ thống và trách nhiệm lớn thì đạo đức, quy chuẩn và nội lực nền phải dày tương xứng.",
+        "falseFriendVi": "Không hiểu thành sự cam chịu thụ động hay chiều chuộng vô nguyên tắc; phân biệt với hành Thổ tàng chứa Tứ Mộ trong cấu trúc Bát Tự.",
+        "modernMechanismBridgeVi": "Tương đương việc đầu tư nền hạ tầng, văn hóa tin cậy và năng lực chịu tải đội ngũ đủ sâu trước khi gánh thêm khách hàng và quy mô vốn lớn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-cung-tac-bien",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "窮則變",
+        "glyphSimplified": "穷则变",
+        "sourceQuote": "易窮則變，變則通，通則久",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p9:549-561",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "易傳/繫辭下",
+        "pageOrComment": 9
+      },
+      "hanThuong": {
+        "modernMandarin": "当既有模式走到边界瓶颈时，必须主动革新求变，方能打通梗阻并延续长久生命力。",
+        "modernFalseFriendZh": "现代汉语“穷”多指“贫穷没钱”，古文“穷”意为“走到尽头、遇瓶颈”，与财富多寡无关。"
+      },
+      "viet": {
+        "hanViet": "Cùng tắc biến",
+        "thuanVietNgan": "Chạm ngưỡng giới hạn thì đổi mới để khơi thông"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hệ Từ Hạ đúc kết chuỗi nhân quả Cùng tắc biến, biến tắc thông, thông tắc cửu: khi cách cũ hết dư địa thì chỉ có tái thiết hợp thời mới mở ra lối thông bền vững.",
+        "falseFriendVi": "Tuyệt đối không dịch chữ Cùng thành nghèo túng tiền bạc; khác với trạng thái Suy Tuyệt của hào ngũ hành không có nguồn sinh trong Lục Hào.",
+        "modernMechanismBridgeVi": "Là quy luật đổi mới mô hình sản phẩm và quy trình khi phương pháp cũ chạm trần hiệu suất, giúp tổ chức vượt điểm nghẽn để đi đường dài."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-dong-thanh-tuong-ung",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "同聲相應",
+        "glyphSimplified": "同声相应",
+        "sourceQuote": "同聲相應，同氣相求。水流濕，火就燥",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p13:518-535",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "周易/文言",
+        "pageOrComment": 13
+      },
+      "hanThuong": {
+        "modernMandarin": "频率一致、价值与属性相契的个体或系统会自然共鸣聚拢，形成协同网络。",
+        "modernFalseFriendZh": "现代易字面局限为“声音相似的回音”，《文言》借声气相感说明同类相吸的系统共振机制。"
+      },
+      "viet": {
+        "hanViet": "Đồng thanh tương ứng",
+        "thuanVietNgan": "Cùng tần số và giá trị tự nhiên cộng hưởng gắn kết"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Văn Ngôn hào Cửu Ngũ quẻ Càn dùng hình ảnh nước chảy chỗ ẩm, lửa bén chỗ khô để minh họa quy luật các yếu tố đồng khí chất và mục tiêu tự thu hút, hỗ trợ nhau.",
+        "falseFriendVi": "Không hiểu thành hiệu ứng hùa theo đám đông thiếu phản biện; khác với cơ chế Tam Hợp hay Lục Hợp địa chi thuần quy ước trong Bát Tự và Lục Hào.",
+        "modernMechanismBridgeVi": "Giải thích cơ chế xây dựng hệ sinh thái đối tác và cộng đồng người dùng: thông điệp giá trị rõ ràng sẽ thu hút đúng nhân sự và khách hàng cùng chuẩn mực."
+      },
+      "editorialProvenance": {
+        "draftedBy": "cluster-2-chu-dich-mai-hoa-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-ky-than",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "忌神",
+        "glyphSimplified": "忌神",
+        "sourceQuote": "元神，生用神之神卽爲元神。忌神克用神之爻也",
+        "sourceUrn": "urn:yi:wikisource:zengshan-buyi:c9:166-187",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "zh.wikisource.org/wiki/增刪卜易/9",
+        "pageOrComment": 9
+      },
+      "hanThuong": {
+        "modernMandarin": "六爻占断中五行上直接克制用神之爻，代表阻力、竞争或干扰因素。",
+        "modernFalseFriendZh": "现代易误以为“邪神/仇敌”，其实只是在特定事件框架下与目标形成制衡的力量。"
+      },
+      "viet": {
+        "hanViet": "Kỵ thần",
+        "thuanVietNgan": "Yếu tố cản trở trực tiếp trong quẻ Lục Hào"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, Kỵ thần là hào ngũ hành khắc thẳng vào Dụng thần đang đại diện cho mục tiêu của quẻ sự việc.",
+        "falseFriendVi": "Không nhầm với Hóa Kỵ trong Tử Vi (vốn là trạng thái tứ hóa gắn với sao chủ tinh và cung vị trên lá số cuộc đời).",
+        "modernMechanismBridgeVi": "Đóng vai trò biến cản trở cần lập phương án phòng vệ hoặc tìm cầu nối trung gian (Nguyên thần/thông quan)."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-hoa-khac-mo-tuyet",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "化克",
+        "glyphSimplified": "化克",
+        "sourceQuote": "卦變者：變生、變克、變墓、變絕、比和",
+        "sourceUrn": "urn:yi:wikisource:zengshan-buyi:c24:154-172",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "zh.wikisource.org/wiki/增刪卜易/24",
+        "pageOrComment": 24
+      },
+      "hanThuong": {
+        "modernMandarin": "动爻或变卦在演变后反过来克制原卦原爻，提示方向逆转或后续反噬。",
+        "modernFalseFriendZh": "现代常把“变墓/变绝”读成死局，在系统角度它指条件转变后的收敛、封存或失效。"
+      },
+      "viet": {
+        "hanViet": "Hóa khắc",
+        "thuanVietNgan": "Kết cục biến đổi quay lại cản gốc"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Tăng San Bốc Dịch xếp biến sinh, biến khắc, biến mộ, biến tuyệt để đo xem bước chuyển kế tiếp nâng đỡ hay phản lực với hiện trạng.",
+        "falseFriendVi": "Phân biệt với cơ chế Tứ Khố Mộ trong Bát Tự vốn lưu trữ khí tàng can chờ điều kiện mở khóa chứ không chỉ là thu hẹp.",
+        "modernMechanismBridgeVi": "Là tình huống thay đổi kiến trúc hoặc ký kết mới nhưng điều khoản sau cùng lại quay ngược làm khó chính đội triển khai."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-tuan-khong",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "旬空",
+        "glyphSimplified": "旬空",
+        "sourceQuote": "野鶴曰：旺不爲空，動不爲空，有日建動爻生扶者不爲空",
+        "sourceUrn": "urn:yi:wikisource:zengshan-buyi:c26:296-321",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "zh.wikisource.org/wiki/增刪卜易/26",
+        "pageOrComment": 26
+      },
+      "hanThuong": {
+        "modernMandarin": "六爻中按十天干旬首缺支判断爻位暂虚，须区分旺动之假空与受克之真空。",
+        "modernFalseFriendZh": "现代常一刀切判为“落空失败”，而野鹤老人明确“旺不为空，动不为空”。"
+      },
+      "viet": {
+        "hanViet": "Tuần không",
+        "thuanVietNgan": "Hào tạm rỗng cần xét vượng động (Lục Hào)"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Lục Hào, Tuần Không không mặc định là mất hết; hào vượng hoặc động chỉ tạm chờ thời điểm điền thực mới biểu hiện kết quả.",
+        "falseFriendVi": "Khác với sao Tuần Không trong Tử Vi (chỉ là phụ tinh giảm biên độ cung vị chứ không xét chân/giả không theo nhật nguyệt quẻ).",
+        "modernMechanismBridgeVi": "Giống như đơn hàng hoặc kế hoạch còn ở trạng thái treo tạm thời: có nguồn lực thật sẽ chạy khi tới kỳ mở khóa."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "bat-tu-the-dung",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "體用",
+        "glyphSimplified": "体用",
+        "sourceQuote": "道有體用，不可以一端論也",
+        "sourceUrn": "urn:yi:wikisource:ditiansui:c10:12450-12462",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "zh.wikisource.org/wiki/滴天髓",
+        "pageOrComment": 10
+      },
+      "hanThuong": {
+        "modernMandarin": "八字命理中以日干与全局气象构成为体，以维系平衡流通之机为用的整体观。",
+        "modernFalseFriendZh": "现代易机械等同于单一喜忌字，原典强调“不可以一端论也”，须看全局互动。"
+      },
+      "viet": {
+        "hanViet": "Thể dụng",
+        "thuanVietNgan": "Tương quan bản thể và cơ chế cân bằng (Bát Tự)"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Trích Thiên Tủy của Bát Tự, Thể–Dụng là cách nhìn tổng thể giữa nền năng lượng cốt lõi và yếu tố giúp toàn hệ vận hành thông suốt.",
+        "falseFriendVi": "Khác với cặp quẻ Thể Dụng trong Mai Hoa Dịch Số (vốn tách hai quẻ chủ/khách tĩnh theo thời điểm đặt câu hỏi).",
+        "modernMechanismBridgeVi": "Giống như nhìn song song năng lực lõi của doanh nghiệp với đòn bẩy thị trường để giữ cân bằng bền vững."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "bat-tu-mo-kho",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "四墓",
+        "glyphSimplified": "四墓",
+        "sourceQuote": "辰戌醜未，四墓之局",
+        "sourceUrn": "urn:yi:wikisource:yuanhai-ziping:c1:61410-61419",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "zh.wikisource.org/wiki/淵海子平",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "辰戌丑未四个地支在八字中兼有收藏与蓄势功能，强弱不同表现各异。",
+        "modernFalseFriendZh": "现代字面易望文生义读作“坟墓/衰败”，在子平法中亦指含藏余气的仓库（四库）。"
+      },
+      "viet": {
+        "hanViet": "Tứ mộ",
+        "thuanVietNgan": "Bốn địa chi lưu trữ khí (Bát Tự)"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Uyên Hải Tử Bình, bốn chi Thìn Tuất Sửu Mùi là nơi thu gom và cất giữ năng lượng của ngũ hành chờ thời điểm phù hợp để giải phóng.",
+        "falseFriendVi": "Không nhầm với Nhập mộ hay biến mộ trong Lục Hào (nơi hào bị thu liễm tạm thời làm chậm tác dụng trong phạm vi một quẻ sự việc).",
+        "modernMechanismBridgeVi": "Giống kho đệm dữ liệu hoặc quỹ dự phòng tài chính: tích trữ ổn định trước khi mở van đúng nhịp nhu cầu."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-nhap-mo",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "入墓",
+        "glyphSimplified": "入墓",
+        "sourceQuote": "惟世爻休囚被克﹐而又入墓者﹐是也。墓神破﹐日月動爻沖破﹐亦非眞也。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:41435-41468",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "增刪卜易",
+        "pageOrComment": 15
+      },
+      "hanThuong": {
+        "modernMandarin": "六爻中世爻或用神归入日墓、动墓或化墓而暂受收敛拘滞，旺相或墓被冲破则可出。",
+        "modernFalseFriendZh": "现代易望文生义读成“死亡埋葬”，野鹤在《增删卜易》明辨三墓须看衰旺与冲开。"
+      },
+      "viet": {
+        "hanViet": "Nhập mộ",
+        "thuanVietNgan": "Hào bị thu liễm tạm trong quẻ (Lục Hào)"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, Nhập mộ (nhật mộ, động mộ, hóa mộ) mô tả trạng thái hào Thế hoặc Dụng thần tạm bị bó hẹp, mờ lối hay đình trệ; nếu hào vượng tướng hoặc mộ bị xung phá thì vẫn mở lối thoát ra.",
+        "falseFriendVi": "Khác với Nhập mộ / Mộ khố của Bát Tự (vốn là bốn chi Thìn Tuất Sửu Mùi cất giữ khí tàng can của cả lá số chờ hình xung mở kho chứ không chỉ là trạng thái hào tạm thu liễm trong một quẻ Lục Hào).",
+        "modernMechanismBridgeVi": "Tương tự một đầu việc bị kẹt trong hàng đợi phê duyệt hoặc bế tắc thông tin tạm thời: nếu nội lực vững và có tác nhân mở khóa đúng lúc sẽ chạy tiếp bình thường."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "bat-tu-nhap-mo",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "入墓",
+        "glyphSimplified": "入墓",
+        "sourceQuote": "财星入墓，少许刑冲必发。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:42581-42593",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "淵海子平",
+        "pageOrComment": 25
+      },
+      "hanThuong": {
+        "modernMandarin": "八字中五行十神归藏于辰戌丑未墓库之内蓄积潜势，得适度刑冲钥匙即可开库释放。",
+        "modernFalseFriendZh": "现代常误读为“彻底衰亡终结”，在《渊海子平》中财官入墓库逢少许刑冲反能发用。"
+      },
+      "viet": {
+        "hanViet": "Nhập mộ",
+        "thuanVietNgan": "Khí tàng trữ vào kho tứ mộ (Bát Tự)"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Uyên Hải Tử Bình, Nhập mộ là trạng thái ngũ hành hoặc thập thần (như Tài tinh, Quan tinh) quy tụ cất giữ trong bốn kho Thìn Tuất Sửu Mùi; vượng mà gặp hình xung vừa độ thì mở kho phát huy, suy nhược lại bị đè nén mới bất lợi.",
+        "falseFriendVi": "Khác với Nhập mộ của Lục Hào (nơi chủ yếu xét nhật mộ, động mộ hay hóa mộ làm hào sự việc tạm đình trệ, hôn trầm trong một lần lập quẻ cụ thể).",
+        "modernMechanismBridgeVi": "Giống nguồn lực, vốn dự trữ hoặc tri thức đang đóng gói trong kho lạnh: cần đúng tác nhân kích hoạt vừa độ để giải phóng thành giá trị vận hành."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-nguyet-pha",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "月破",
+        "glyphSimplified": "月破",
+        "sourceQuote": "月建沖爻卽爲月破，乃無用之爻也。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:17497-17513",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "增刪卜易",
+        "pageOrComment": 15
+      },
+      "hanThuong": {
+        "modernMandarin": "六爻中卦爻地支与当月月建正冲导致当月力弱受损，若发动作动或出月填实仍可起用。",
+        "modernFalseFriendZh": "现代常误以为“整月彻底报废不可逆”，野鹤指出动爻与出月实破、逢合皆有救应。"
+      },
+      "viet": {
+        "hanViet": "Nguyệt phá",
+        "thuanVietNgan": "Hào bị Nguyệt kiến xung suy lực"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, Nguyệt phá xảy ra khi hào bị địa chi tháng đương lệnh trực xung nên tạm mất thế trong tháng đó; tuy nhiên nếu hào phát động, được Nhật/động hào sinh trợ hoặc sang tháng mới điền thực, phùng hợp thì vẫn phục hồi tác dụng.",
+        "falseFriendVi": "Khác với sao Phá Quân của Tử Vi (vốn là một chính tinh thuộc nhóm Sát Phá Lang đại diện tinh thần cải tổ, đột phá tại cung vị cố định chứ không phải trạng thái hào bị tháng xung trong Lục Hào).",
+        "modernMechanismBridgeVi": "Giống một hạng mục đi ngược mùa vụ hoặc bối cảnh vĩ mô của quý hiện tại nên lực thực thi giảm tạm thời, cần chờ qua chu kỳ nghịch mùa hoặc có nguồn lực bổ trợ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-the-ung",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "世應",
+        "glyphSimplified": "世应",
+        "sourceQuote": "隔世爻兩位卽是應爻",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:12897-12906",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "增刪卜易",
+        "pageOrComment": 15
+      },
+      "hanThuong": {
+        "modernMandarin": "六爻卦中分别代表占问主体（世爻）与相对客体、对手或外部环境（应爻）的定位坐标。",
+        "modernFalseFriendZh": "现代易泛读成“世代呼应”，在《增删卜易》中严格指相隔两位的自他主客坐标。"
+      },
+      "viet": {
+        "hanViet": "Thế Ứng",
+        "thuanVietNgan": "Cặp hào đại diện chủ thể và đối tác"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, hào Thế đại diện cho bản thân người đặt câu hỏi hoặc đội ngũ chủ trì, còn hào Ứng luôn cách Thế hai vị trí để biểu thị phía đối tác, khách hàng, đối thủ hoặc môi trường tiếp nhận.",
+        "falseFriendVi": "Không nhầm với cặp quẻ Thể Dụng của Mai Hoa Dịch Số (vốn lấy cả đơn quái ba hào làm chủ và khách) hay cung Mệnh và Thiên Di trong Tử Vi.",
+        "modernMechanismBridgeVi": "Là trục phân định rõ ranh giới giữa năng lực nội bộ mình chủ động được với phản hồi từ phía đối tác hay thị trường đối diện."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-dung-than",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "用神",
+        "glyphSimplified": "用神",
+        "sourceQuote": "用神，卽前各類之用神也。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:13774-13786",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "增刪卜易",
+        "pageOrComment": 15
+      },
+      "hanThuong": {
+        "modernMandarin": "六爻中依照所问事项类别选定作为核心观测锚点的六亲爻位（父母、官鬼、妻财、子孙、兄弟）。",
+        "modernFalseFriendZh": "现代常与八字命理里的“喜用神”混为一谈，六爻用神指代具体所占对象而非调候补缺之五行。"
+      },
+      "viet": {
+        "hanViet": "Dụng thần",
+        "thuanVietNgan": "Hào mục tiêu trọng tâm của việc đang xét"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, Dụng thần là hào lục thân được chọn làm tâm điểm đo lường theo đúng tính chất sự việc (như Phụ mẫu cho hồ sơ hợp đồng, Thê tài cho tài chính, Quan quỷ cho quản trị quy chuẩn).",
+        "falseFriendVi": "Khác với Dụng thần của Bát Tự (vốn là ngũ hành then chốt giúp cân bằng khí thế toàn lá số tám chữ chứ không phải hào đại diện trực tiếp cho đối tượng câu hỏi như Lục Hào).",
+        "modernMechanismBridgeVi": "Tương ứng chỉ số mục tiêu trung tâm (KPI lõi) phải chốt rõ ngay từ đầu trước khi đánh giá các yếu tố hỗ trợ hay cản trở xung quanh."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-nguyen-than",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "元神",
+        "glyphSimplified": "元神",
+        "sourceQuote": "元神，生用神之神卽爲元神。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:13786-13799",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "增刪卜易",
+        "pageOrComment": 15
+      },
+      "hanThuong": {
+        "modernMandarin": "六爻中五行上直接生助用神之爻，代表驱动目标达成的外援与供给链条。",
+        "modernFalseFriendZh": "现代常被道教小说影响误读为“灵魂元神”，在六爻中纯指生助用神的五行力量。"
+      },
+      "viet": {
+        "hanViet": "Nguyên thần",
+        "thuanVietNgan": "Hào tiếp sức trực tiếp cho mục tiêu"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, Nguyên thần là hào ngũ hành sinh ra Dụng thần, cung cấp nguồn năng lượng bồi đắp và hóa giải xung lực từ Kỵ thần khi cả hai cùng phát động.",
+        "falseFriendVi": "Không nhầm với khái niệm nguyên thần tâm linh trong đạo học hay Nguyên thần trong Bát Tự vốn đôi khi dùng để chỉ tinh thần gốc của nhật chủ.",
+        "modernMechanismBridgeVi": "Là đòn bẩy cung ứng nguồn lực (nhân sự hỗ trợ, vốn lưu động, công cụ nền) giúp mục tiêu chính giữ đà tăng trưởng và vượt lực cản."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-cuu-than",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "仇神",
+        "glyphSimplified": "仇神",
+        "sourceQuote": "仇神者克元神而生忌神也。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:13808-13820",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "增刪卜易",
+        "pageOrComment": 15
+      },
+      "hanThuong": {
+        "modernMandarin": "六爻中既克制元神又生助忌神之爻，形成间接切断支援并放大阻力的二重杠杆。",
+        "modernFalseFriendZh": "现代易狭义理解为“私人仇家”，实指系统中削弱补给线同时增强摩擦源的间接变量。"
+      },
+      "viet": {
+        "hanViet": "Cừu thần",
+        "thuanVietNgan": "Yếu tố vừa cắt nguồn trợ lực vừa nuôi lực cản"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, Cừu thần không đánh thẳng vào Dụng thần mà tác động hai tầng: vừa khắc triệt Nguyên thần (nguồn nuôi mục tiêu), vừa sinh trợ cho Kỵ thần (nguồn gây cản trở).",
+        "falseFriendVi": "Không nhầm với Kỵ thần (vốn khắc trực tiếp Dụng thần) hay khái niệm kỵ thần/cừu thần chung trong Bát Tự vốn áp lên toàn cục mệnh lý dài hạn.",
+        "modernMechanismBridgeVi": "Tương tự rủi ro chuỗi cung ứng bậc hai: một thay đổi chính sách hay chi phí ngầm vừa làm hụt ngân sách hỗ trợ vừa tiếp sức cho đối thủ cạnh tranh."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-am-dong",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "暗動",
+        "glyphSimplified": "暗动",
+        "sourceQuote": "靜爻旺相日辰沖之爲暗動",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:24830-24841",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "增刪卜易",
+        "pageOrComment": 15
+      },
+      "hanThuong": {
+        "modernMandarin": "六爻中原本安静但自身旺相的爻被日辰相冲而激发出等同明动的实时作用力。",
+        "modernFalseFriendZh": "现代字面易误读为“暗中搞小动作或缓慢延迟”，野鹤强调暗动响应迅速且有喜有忌。"
+      },
+      "viet": {
+        "hanViet": "Ám động",
+        "thuanVietNgan": "Lực tĩnh đang mạnh bị kích hoạt ngầm tức thì"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, tĩnh hào đang vượng tướng khi gặp Nhật thần xung không hề bị phá mà chuyển thành Ám động, tự khởi phát lực sinh hoặc khắc ngay lập tức mà bề mặt tưởng như yên ắng.",
+        "falseFriendVi": "Không nhầm với Nhật phá (cũng bị Nhật thần xung nhưng rơi vào tĩnh hào suy yếu nên tan lực) và khác với khái niệm ám hợp địa chi trong Bát Tự.",
+        "modernMechanismBridgeVi": "Giống một năng lực dự trữ hoặc rủi ro tiềm ẩn đã chín muồi: chỉ cần một biến cố nhỏ trong ngày làm ngòi nổ là lập tức phát tác mạnh."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-nhat-pha",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "日破",
+        "glyphSimplified": "日破",
+        "sourceQuote": "爻之衰而靜者，沖之則爲日破，愈加無用。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:19575-19594",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "增刪卜易",
+        "pageOrComment": 15
+      },
+      "hanThuong": {
+        "modernMandarin": "六爻中处于休囚衰弱状态的静爻遭日辰直冲，导致原有支撑瓦解而丧失功用。",
+        "modernFalseFriendZh": "现代常与“月破”或择日学“岁破/日破大耗”混淆，六爻日破专指衰静之爻受日冲而溃散。"
+      },
+      "viet": {
+        "hanViet": "Nhật phá",
+        "thuanVietNgan": "Hào yếu đang tĩnh bị lực ngày đánh tan"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, khi một tĩnh hào vốn đã hưu tù vô lực lại gặp Nhật thần trực xung, lực xung không thể kích hoạt thành Ám động mà làm vỡ cấu trúc vốn yếu của hào đó thành Nhật phá.",
+        "falseFriendVi": "Phân biệt với Nguyệt phá (bị chi tháng xung trong cả chu kỳ tháng) và khác với thuật ngữ ngày Nhật phá trong Trạch Nhật hay sao Phá Toái trong Tử Vi.",
+        "modernMechanismBridgeVi": "Là bài học quản trị độ bền hệ thống: một bộ phận vốn thiếu nền tảng dự phòng rất dễ gãy đổ ngay khi gặp biến động đột xuất trong ngắn hạn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-phi-phuc-than",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "飛伏神",
+        "glyphSimplified": "飞伏神",
+        "sourceQuote": "伏神有用者有六﹕伏神得日月生者一也﹔伏神旺相者二也﹔伏神得飛神生者三也",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:33767-33802",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "增刪卜易",
+        "pageOrComment": 15
+      },
+      "hanThuong": {
+        "modernMandarin": "用神未现于本卦时，从本宫首卦借出的潜藏爻为伏神，压于其上的本卦对应爻为飞神。",
+        "modernFalseFriendZh": "现代字面易误解为“飞走潜伏逃跑”，实为显性表层条件（飞）与隐性底层资源（伏）的遮蔽关系。"
+      },
+      "viet": {
+        "hanViet": "Phi phục thần",
+        "thuanVietNgan": "Lớp bề mặt che phủ và yếu tố ẩn phía dưới"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, khi Dụng thần không hiện trên sáu hào bản quẻ, Phục thần là yếu tố tiềm ẩn lấy từ quẻ thuần bản cung nằm dưới hào Phi thần; Phục thần vẫn đắc dụng nếu vượng tướng, được Nhật/Nguyệt/Phi thần sinh hoặc khi Phi thần suy/không/bị xung mở lối.",
+        "falseFriendVi": "Không nhầm với thần sát Phi Liêm trong Tử Vi hay Địa chi tàng can trong Bát Tự (vốn là cấu trúc cố định trong chi chứ không lấy theo quẻ thủ bản cung).",
+        "modernMechanismBridgeVi": "Tương ứng năng lực hoặc thông tin chìm chưa hiện trên báo cáo bề mặt: cần kiểm tra lớp quy trình che phía trên đang nâng đỡ hay đè nén nó."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-tien-than",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "進神",
+        "glyphSimplified": "进神",
+        "sourceQuote": "進神由此而進也﹐如春天花木枝繁葉茂。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:35929-35947",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "增刪卜易",
+        "pageOrComment": 15
+      },
+      "hanThuong": {
+        "modernMandarin": "动爻化出同五行顺序递增的地支（如亥化子、寅化卯等），象征趋势持续放大增强。",
+        "modernFalseFriendZh": "现代易一律当成“好事进步”，野鹤明言须分喜忌：用神元神宜化进，忌神化进反增阻力。"
+      },
+      "viet": {
+        "hanViet": "Tiến thần",
+        "thuanVietNgan": "Đà biến đổi tăng dần theo chiều thuận"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, Tiến thần là trạng thái hào động biến sang địa chi kế tiến cùng ngũ hành (như Dần hóa Mão, Thân hóa Dậu), biểu thị động lượng tăng trưởng mở rộng dần theo thời gian như cây mùa xuân.",
+        "falseFriendVi": "Không nhầm với chữ Tiến khí của Bát Tự theo tiết lệnh năm tháng; ngoài ra Tiến thần không mặc định tốt vì Kỵ thần hóa Tiến lại làm rủi ro tăng lên.",
+        "modernMechanismBridgeVi": "Tương tự hiệu ứng lãi kép hoặc đà tăng trưởng hữu cơ: cần phân biệt cái gì đang cộng dồn là tài sản tốt hay là nợ kỹ thuật/chi phí leo thang."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-thoai-than",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "退神",
+        "glyphSimplified": "退神",
+        "sourceQuote": "退神由此而退也﹐如秋天花木漸漸凋零。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:35949-35967",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "增刪卜易",
+        "pageOrComment": 15
+      },
+      "hanThuong": {
+        "modernMandarin": "动爻化出同五行顺序递减的地支（如子化亥、卯化寅等），象征动能逐步收缩减弱。",
+        "modernFalseFriendZh": "现代易机械视为“失败倒退”，实则若忌神或风险因素化退神反而是阻力消退的良机。"
+      },
+      "viet": {
+        "hanViet": "Thoái thần",
+        "thuanVietNgan": "Đà biến đổi thu hẹp giảm dần"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, Thoái thần là trạng thái hào động biến lùi về địa chi trước cùng ngũ hành (như Dậu hóa Thân, Ngọ hóa Tỵ), cho thấy sức mạnh giảm dần theo thời gian; cát hay hung phụ thuộc vào việc đó là Dụng thần hay Kỵ thần.",
+        "falseFriendVi": "Không nhầm với thoái khí theo vận trình mười năm của Bát Tự hay trạng thái đứng yên bất động, bởi Thoái thần đang dịch chuyển giảm đà rõ rệt.",
+        "modernMechanismBridgeVi": "Giống hiện tượng giảm nhiệt nhu cầu hoặc suy yếu của lực cản cạnh tranh: biết sớm giúp rút vốn khỏi nhánh suy thoái và tận dụng lúc áp lực hạ nhiệt."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-phan-ngam",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "反吟",
+        "glyphSimplified": "反吟",
+        "sourceQuote": "反吟有沖有克，爻若受克，得禍不輕。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:27185-27202",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "增刪卜易",
+        "pageOrComment": 15
+      },
+      "hanThuong": {
+        "modernMandarin": "卦变或爻变后与原卦原爻呈对冲逆转关系，呈现反复摇摆、成败交替的高波动结构。",
+        "modernFalseFriendZh": "现代常被泛指为“一律大凶”，《增删卜易》明辨若用神旺相不变冲克虽反复仍可成事。"
+      },
+      "viet": {
+        "hanViet": "Phản ngâm",
+        "thuanVietNgan": "Biến đổi đảo chiều lặp đi lặp lại"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, Phản ngâm xảy ra khi nội quái, ngoại quái hoặc động hào biến ra chi đối xung với gốc, tạo nhịp dao động đảo đi đảo lại; cần đặc biệt cảnh giác khi kèm hồi đầu xung khắc lên Dụng thần.",
+        "falseFriendVi": "Khác với Phản ngâm trong Bát Tự (vốn chỉ sự thiên khắc địa xung giữa đại vận/lưu niên với trụ gốc) và khác với Phản ngâm bàn trận trong Kỳ Môn Độn Giáp.",
+        "modernMechanismBridgeVi": "Giống dự án bị đổi yêu cầu liên tục hoặc quyết định ký rồi lại sửa nhiều vòng: muốn đi tới đích phải khóa tiêu chí cốt lõi để không tự triệt tiêu."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-phuc-ngam",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "伏吟",
+        "glyphSimplified": "伏吟",
+        "sourceQuote": "伏吟之卦，用神旺相，沖開之年月，其志則伸",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:27202-27222",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "增刪卜易",
+        "pageOrComment": 15
+      },
+      "hanThuong": {
+        "modernMandarin": "动变之后地支五行与原位完全重叠不变，呈现迟滞胶着、原地踏步的停顿状态。",
+        "modernFalseFriendZh": "现代字面易误解为“悲泣呻吟之灾”，实指能量锁死停滞，用神旺相逢冲开之期即可伸展。"
+      },
+      "viet": {
+        "hanViet": "Phục ngâm",
+        "thuanVietNgan": "Trạng thái lặp nguyên chỗ gây đình trệ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, Phục ngâm là hiện tượng hào hoặc quẻ biến ra trùng y hệt địa chi cũ, biểu trưng cho tình thế giậm chân tại chỗ, muốn tiến chưa xong muốn lui chưa dứt, cần chờ thời điểm xung khai nếu Dụng thần vượng.",
+        "falseFriendVi": "Khác với Phục ngâm trong Bát Tự (trùng lặp can chi giữa đại vận/lưu niên và tứ trụ) hay Phục ngâm tinh môn của Kỳ Môn Độn Giáp.",
+        "modernMechanismBridgeVi": "Tương tự quy trình vận hành rơi vào điểm nghẽn kéo dài dù đã thử chỉnh sửa: cần một tác nhân ngoại lực hoặc tái thiết kế rõ ràng để phá thế bế tắc."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-luc-xung",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "六沖",
+        "glyphSimplified": "六冲",
+        "sourceQuote": "六合卦變六沖卦者，用神旺者始吉終凶，圖事難成，有始無終也。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:23545-23574",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "增刪卜易",
+        "pageOrComment": 15
+      },
+      "hanThuong": {
+        "modernMandarin": "上下卦六爻地支两两对冲，或由六合变六冲，主快速离散、解体与结构突变。",
+        "modernFalseFriendZh": "现代常盲目视六冲为坏事，实则遇到阻滞、纠纷或亟待脱离的困境时反喜冲散解套。"
+      },
+      "viet": {
+        "hanViet": "Lục xung",
+        "thuanVietNgan": "Cấu trúc đối xung phân tán nhanh"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, Lục xung là cơ chế tương xung phân tán giữa các địa chi (như quẻ bát thuần hoặc Lục hợp biến Lục xung); bất lợi cho việc cần giữ bền lâu nhưng lại có ích khi cần dứt điểm rắc rối hay tháo gỡ ràng buộc.",
+        "falseFriendVi": "Phân biệt với Lục xung địa chi giữa hai trụ trong Bát Tự (vốn tác động lên cung vị suốt đời) và với đối cung xung chiếu của Tử Vi.",
+        "modernMechanismBridgeVi": "Tương ứng động lực giải cấu trúc nhanh: bất lợi cho liên minh cần ổn định dài hạn, nhưng hữu ích khi cần cắt lỗ sớm hoặc giải tán nút thắt tranh chấp."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-luc-hop",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "六合",
+        "glyphSimplified": "六合",
+        "sourceQuote": "爻之合者，靜而逢合，謂之合起。動而逢合，合謂之合絆。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:21314-21340",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "增刪卜易",
+        "pageOrComment": 15
+      },
+      "hanThuong": {
+        "modernMandarin": "子丑、寅亥等六组地支相合关系；静爻逢合得扶起，动爻逢合反受牵绊延迟。",
+        "modernFalseFriendZh": "现代常把“合”一概当成和谐吉利，野鹤特辨“动而逢合谓之合绊”，会锁住行动节奏。"
+      },
+      "viet": {
+        "hanViet": "Lục hợp",
+        "thuanVietNgan": "Cơ chế liên kết nâng đỡ hoặc ràng buộc"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, Lục hợp biểu thị lực gắn kết và kéo dài trạng thái: tĩnh hào gặp hợp thì được kích nâng (hợp khởi), còn động hào gặp hợp lại bị giữ chân chậm triển khai (hợp bán); hợp việc tốt thì bền, hợp việc xấu lại khó dứt.",
+        "falseFriendVi": "Phân biệt với Lục hợp địa chi trong Bát Tự (xét hóa khí và hợp kỵ trên bốn trụ) và Nhị hợp cung vị trong Tử Vi Đẩu Số.",
+        "modernMechanismBridgeVi": "Giống cơ chế ràng buộc hợp đồng hoặc đồng thuận nhóm: giúp vực dậy liên kết đang rời rạc nhưng cũng có thể làm chậm tốc độ xoay trục khi cần linh hoạt."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "bat-tu-chinh-quan",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "正官",
+        "glyphSimplified": "正官",
+        "sourceQuote": "夫正官者，甲见辛之类；乃阴见阳为官，阳见阴为鬼，阴阳配合成其道也。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:10862-10895",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "淵海子平",
+        "pageOrComment": 25
+      },
+      "hanThuong": {
+        "modernMandarin": "八字十神中与日主阴阳相异而克我之五行，象征秩序、规范、责任感与公信框架。",
+        "modernFalseFriendZh": "现代易望文生义等同于“当官做领导”，在子平体系中核心指合度约束与制度信用。"
+      },
+      "viet": {
+        "hanViet": "Chính Quan",
+        "thuanVietNgan": "Lực kỷ luật và chuẩn mực điều tiết"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Uyên Hải Tử Bình, Chính Quan là ngũ hành khắc Nhật chủ theo cặp âm dương hài hòa, đại diện cho kỷ cương, trách nhiệm, quy tắc quản trị và uy tín; cần thanh thuần, thân vượng và có Tài/Ấn hỗ trợ, tránh hình xung hay hỗn tạp với Thất Sát.",
+        "falseFriendVi": "Không nhầm với hào Quan quỷ trong Lục Hào (vốn vừa chỉ công danh vừa chỉ âu lo, trở ngại trong một quẻ cụ thể) hay cung Quan Lộc của Tử Vi.",
+        "modernMechanismBridgeVi": "Tương ứng hệ thống chuẩn mực, quy trình quản trị và uy tín nghề nghiệp giúp năng lực cá nhân đi vào quỹ đạo bền vững và đáng tin cậy."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "bat-tu-that-sat",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "七殺",
+        "glyphSimplified": "七杀",
+        "sourceQuote": "夫七杀者，亦名偏官，喜身旺合杀、喜制伏、喜阳刃；忌身弱、忌见财",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:12767-12798",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "淵海子平",
+        "pageOrComment": 25
+      },
+      "hanThuong": {
+        "modernMandarin": "八字十神中与日主同阴阳而克我之刚猛力量，又称偏官；有制化则为魄力权柄，无制则成重压。",
+        "modernFalseFriendZh": "现代字面常被“杀”字吓成凶煞灾祸，《渊海子平》明言“有制伏则为偏官”，多成大器。"
+      },
+      "viet": {
+        "hanViet": "Thất Sát",
+        "thuanVietNgan": "Áp lực xung kích mạnh cần cơ chế chế ngự"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Uyên Hải Tử Bình, Thất Sát (Thiên Quan) là lực khắc đồng tính trực diện lên Nhật chủ: khi thân đủ mạnh và có Thực Thần chế phục hoặc Ấn Thụ chuyển hóa thì thành bản lĩnh quyết đoán, còn thân yếu vô chế lại thành áp lực quá tải.",
+        "falseFriendVi": "Khác với chính tinh Thất Sát trong Tử Vi Đẩu Số (vốn là một ngôi sao cố định thuộc Nam Đẩu an trên 12 cung địa bàn chứ không phải quan hệ ngũ hành khắc Nhật chủ của Bát Tự).",
+        "modernMechanismBridgeVi": "Giống môi trường cạnh tranh khốc liệt hoặc mục tiêu thử thách cao: có đội ngũ vững và kỷ luật kiểm soát rủi ro thì tạo bước nhảy vọt, thiếu kiểm soát sẽ gây kiệt sức."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "bat-tu-chinh-an",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "正印",
+        "glyphSimplified": "正印",
+        "sourceQuote": "以阳见阴，以阴见阳，谓之正印；阳见阳，阴见阴，谓之偏印。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:13981-14009",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "淵海子平",
+        "pageOrComment": 25
+      },
+      "hanThuong": {
+        "modernMandarin": "八字十神中与日主阴阳相异而生我之五行（印绶），象征知识底蕴、庇护资源与内在恢复力。",
+        "modernFalseFriendZh": "现代易字面误解为“公章官印”，在子平法中首要含义是生养本体的“生气”与学习承载力。"
+      },
+      "viet": {
+        "hanViet": "Chính Ấn",
+        "thuanVietNgan": "Nền tảng tri thức và nguồn bồi đắp bền vững"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Uyên Hải Tử Bình, Chính Ấn (Ấn Thụ) là ngũ hành sinh Nhật chủ theo chiều âm dương điều hòa, biểu thị nguồn dưỡng khí, học vấn, nền tảng bảo trợ và sức chịu tải; hỷ Quan sinh Ấn và kỵ Tài quá vượng khắc phá Ấn.",
+        "falseFriendVi": "Không nhầm với sao Quốc Ấn, Thiên Ấn trong Tử Vi hay hào Phụ mẫu của Lục Hào (vốn đại diện văn thư, mái nhà trong bối cảnh từng quẻ riêng lẻ).",
+        "modernMechanismBridgeVi": "Tương đương nền tảng học thuật, quy chuẩn chuyên môn và hệ thống hỗ trợ hậu cần giúp chủ thể tái tạo năng lượng và nâng đỡ trách nhiệm lớn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "bat-tu-thuc-than",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "食神",
+        "glyphSimplified": "食神",
+        "sourceQuote": "食神者，生我财神之谓也",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:8792-8803",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "淵海子平",
+        "pageOrComment": 25
+      },
+      "hanThuong": {
+        "modernMandarin": "八字十神中与日主同阴阳而我生之五行，代表平顺输出、研发转化能力与生财源头。",
+        "modernFalseFriendZh": "现代常狭义戏称为“爱吃美食之神”，在《渊海子平》里它实为生财与制杀的核心产出引擎。"
+      },
+      "viet": {
+        "hanViet": "Thực Thần",
+        "thuanVietNgan": "Năng lực sáng tạo và sản xuất giá trị bền bỉ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Uyên Hải Tử Bình, Thực Thần là lực do Nhật chủ sinh xuất đồng tính, vừa làm nguồn sinh Tài (tạo giá trị kinh tế) vừa điều tiết chế phục Thất Sát; cần thân có khí và tránh bị Đảo Thực (Kiêu Thần) khắc đoạt.",
+        "falseFriendVi": "Phân biệt với Thương Quan (cũng do Nhật chủ sinh ra nhưng khác âm dương nên sắc bén, phá cách hơn) và khác với hào Tử tôn trong Lục Hào.",
+        "modernMechanismBridgeVi": "Giống năng lực sản xuất sản phẩm chất lượng và nhịp làm việc đều đặn: biến nội lực chuyên môn thành giá trị thực tế và van xả áp lực lành mạnh."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "bat-tu-thuong-quan",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "傷官",
+        "glyphSimplified": "伤官",
+        "sourceQuote": "又云，伤官者，我生彼之谓也；以阳见阴，阴见阳，亦名盗气。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:7453-7481",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "淵海子平",
+        "pageOrComment": 25
+      },
+      "hanThuong": {
+        "modernMandarin": "八字十神中与日主阴阳相异而我生之五行，象征突破常规的锐利才智与强烈表达输出。",
+        "modernFalseFriendZh": "现代一见“伤官”二字便误以为必定克夫丢职，子平法重在配财配印以引泄才华归于正用。"
+      },
+      "viet": {
+        "hanViet": "Thương Quan",
+        "thuanVietNgan": "Sức sáng tạo phá cách và phản biện mạnh"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Uyên Hải Tử Bình, Thương Quan là lực tiết khí khác âm dương từ Nhật chủ, mang năng lực sáng tạo sắc sảo và phản biện mạnh mẽ với khuôn phép Chính Quan; nếu biết dẫn sang Tài (tạo kết quả thực tế) hoặc dùng Ấn điều tiết sẽ phát huy rất cao.",
+        "falseFriendVi": "Phân biệt với Thực Thần (ôn hòa, bền bỉ hơn) và tuyệt đối không hiểu theo lối định kiến phong kiến về hôn nhân hay chức vụ trong Tử Vi hoặc sách bói dân gian.",
+        "modernMechanismBridgeVi": "Tương tự tư duy đột phá trong R&D và khởi nghiệp sáng tạo: cần hướng thẳng vào giá trị người dùng và kỷ luật kiểm chứng để không rơi vào tranh cãi vô ích."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "bat-tu-chinh-tai",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "正財",
+        "glyphSimplified": "正财",
+        "sourceQuote": "何谓之正财？犹如正官之意；是阴见阳财，阳见阴财。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:9346-9370",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "淵海子平",
+        "pageOrComment": 25
+      },
+      "hanThuong": {
+        "modernMandarin": "八字十神中与日主阴阳相异而我克之五行，象征稳健经营、按期积累与可掌控之资源。",
+        "modernFalseFriendZh": "现代常简单等同于“死工资或大富”，子平法强调须与日主强弱匹配，身弱财多反为重负。"
+      },
+      "viet": {
+        "hanViet": "Chính Tài",
+        "thuanVietNgan": "Nguồn lực tích lũy ổn định trong tầm kiểm soát"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Uyên Hải Tử Bình, Chính Tài là ngũ hành chịu Nhật chủ chế ước theo cặp âm dương điều hòa, biểu thị tài nguyên ổn định, kỷ luật tích lũy và khả năng quản trị vật chất; đòi hỏi thân vượng tương xứng mới gánh nổi, kỵ Kiếp Tài tranh đoạt.",
+        "falseFriendVi": "Khác với hào Thê tài trong Lục Hào (chỉ mục tiêu tài vật hoặc bạn đời trong một quẻ sự việc cụ thể) và khác cung Tài Bạch cố định trong Tử Vi.",
+        "modernMechanismBridgeVi": "Giống dòng tiền kinh doanh cốt lõi và tài sản tích lũy bền vững: chỉ sinh hiệu quả khi năng lực quản trị nội bộ theo kịp quy mô nguồn lực."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "bat-tu-thien-tai",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "偏財",
+        "glyphSimplified": "偏财",
+        "sourceQuote": "何谓之偏财？盖阳见阳财，阴见阴财也。然而偏财者，乃众人之财也",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:10489-10519",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "淵海子平",
+        "pageOrComment": 25
+      },
+      "hanThuong": {
+        "modernMandarin": "八字十神中与日主同阴阳而我克之五行，象征流动性强、跨界流通与市场公域之资源。",
+        "modernFalseFriendZh": "现代易误读为“偏门赌博横财”，《渊海子平》本义是“众人之财”，即商业流通与开放机会。"
+      },
+      "viet": {
+        "hanViet": "Thiên Tài",
+        "thuanVietNgan": "Nguồn lực lưu thông mở trên thị trường"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Uyên Hải Tử Bình, Thiên Tài là lực do Nhật chủ chế ước đồng tính, mang đặc trưng của nguồn lực chung lưu chuyển rộng rãi trong giao thương và hợp tác; cần quản trị chặt phân chia lợi ích để tránh Tỷ Kiếp phân đoạt.",
+        "falseFriendVi": "Không nhầm với tiền may rủi phi pháp hay khái niệm Thiên Tài (tài năng thiên bẩm) trong tiếng Việt hiện đại; cũng khác hào Thê tài của Lục Hào.",
+        "modernMechanismBridgeVi": "Tương ứng nguồn vốn đầu tư, dòng doanh thu thương mại mở rộng và cơ hội hợp tác đa bên đòi hỏi cơ chế chia sẻ minh bạch và quản trị rủi ro thanh khoản."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "bat-tu-duong-nhan",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "陽刃",
+        "glyphSimplified": "阳刃",
+        "sourceQuote": "甲丙戊庚壬五阳有刃，乙丁己辛癸五阴无刃，故名阳刃。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:15982-16007",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "淵海子平",
+        "pageOrComment": 25
+      },
+      "hanThuong": {
+        "modernMandarin": "五阳干在禄位前一位所临极旺之气（亦作羊刃），刚烈果决，喜配七杀制衡成威。",
+        "modernFalseFriendZh": "现代常只见“刃”字便恐慌视为血光凶煞，《渊海子平》明言“杀无刃不显，刃无杀不威”。"
+      },
+      "viet": {
+        "hanViet": "Dương Nhận",
+        "thuanVietNgan": "Xung lực cực vượng của dương can cần định hướng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Uyên Hải Tử Bình, Dương Nhận (thường còn viết Dương Nhẫn/Dương Nhận) là vị trí đế vượng ngay trước Lộc của năm dương can Giáp Bính Mậu Canh Nhâm; chứa năng lượng táo bạo rất cao, cần Thất Sát dẫn dắt mới thành thực lực, kỵ hình xung dồn dập.",
+        "falseFriendVi": "Khác với sao Kình Dương trong Tử Vi Đẩu Số (dù cùng gốc chữ Dương Nhận theo can năm nhưng cách an trên 12 cung và luật phối tinh hoàn toàn khác hệ Bát Tự).",
+        "modernMechanismBridgeVi": "Giống động cơ công suất cực đại hoặc tinh thần tiên phong quyết liệt: có hệ phanh và mục tiêu thử thách rõ ràng sẽ tạo đột phá, thiếu kiểm soát dễ va chạm."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "bat-tu-kien-loc",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "建祿",
+        "glyphSimplified": "建禄",
+        "sourceQuote": "建禄生提月，财官喜透天；不宜身再旺，惟喜茂财源。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:58040-58064",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "淵海子平",
+        "pageOrComment": 25
+      },
+      "hanThuong": {
+        "modernMandarin": "日主在月令提纲正好得临官禄位而根基雄厚，核心在于引出财官目标而非继续叠旺自身。",
+        "modernFalseFriendZh": "现代常误以为“带禄字便坐享现成富贵”，古诀恰指明建禄重在自力开拓财官去处。"
+      },
+      "viet": {
+        "hanViet": "Kiến Lộc",
+        "thuanVietNgan": "Thế nền tảng tự thân mạnh ở Nguyệt lệnh"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Uyên Hải Tử Bình, Kiến Lộc là cấu trúc Nhật chủ gặp đúng địa chi lâm quan tại Nguyệt lệnh nên nội lực gốc sẵn có mạnh mẽ; thay vì tích thêm Tỷ Kiếp gây dư thừa, cấu trúc này cần Tài và Quan lộ rõ làm đích triển khai năng lực.",
+        "falseFriendVi": "Khác với sao Lộc Tồn hay Hóa Lộc trong Tử Vi Đẩu Số (vốn là tinh diệu an theo thiên can năm sinh trên 12 cung chứ không phải quan hệ Nhật chủ gặp Lộc tại Nguyệt lệnh của Bát Tự).",
+        "modernMechanismBridgeVi": "Giống doanh nghiệp hoặc chuyên gia có nền tảng kỹ thuật và tự chủ cao: yếu tố quyết định không phải tích trữ thêm nguồn lực thụ động mà là chọn đúng thị trường và chuẩn đầu ra."
+      },
+      "editorialProvenance": {
+        "draftedBy": "w01-cluster-3-tang-san-uyen-hai",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    }
+  ]
+}

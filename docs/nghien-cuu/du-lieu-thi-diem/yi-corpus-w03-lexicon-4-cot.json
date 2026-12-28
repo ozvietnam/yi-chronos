@@ -1,0 +1,3201 @@
+{
+  "schemaVersion": "1.0.0",
+  "orderId": "ORD-2026-12-28-YI-CORPUS-W03",
+  "generatedAt": "2026-12-28",
+  "licenseSpdx": "PUBLIC-DOMAIN",
+  "licensePolicy": "PUBLIC-DOMAIN-ONLY",
+  "stats": {
+    "totalEntries": 90,
+    "nguyenVanCount": 90,
+    "pinnedDirectlyOnWikisource16": 90,
+    "w01W02IdCollisionsCount": 0,
+    "cumulativeUniqueIdsW01W02W03": 270,
+    "homonymGroupsCount": 3,
+    "homonymGuardNote": "1 exact same-glyph internal pair (中和: chu-dich-trung-hoa vs bat-tu-trung-hoa) generates 3 guard buckets (trad/simp/vi); 太極 vs 太極貴 and 元會運世 vs 元會 differ in glyph.",
+    "schoolCounts": {
+      "chu_dich": 30,
+      "ha_lac": 30,
+      "bat_tu": 30
+    },
+    "fts5Checks": {
+      "中和": 2,
+      "太極": 2,
+      "太极": 2,
+      "空亡": 1,
+      "驛馬": 1,
+      "驿马": 1,
+      "Kiết củ": 1,
+      "以物觀物": 1
+    },
+    "isoCheckQueries": {
+      "method": "resolveLexiconForClassicalPassageWithSchool (exact glyph match, NOT SQLite FTS5 OR)",
+      "chu_dich": {
+        "query": "中和 格物 慎其獨",
+        "matchedCount": 3
+      },
+      "ha_lac": {
+        "query": "太極 觀物 消長",
+        "matchedCount": 3
+      },
+      "bat_tu": {
+        "query": "中和 空亡 驛馬 华盖",
+        "matchedCount": 4
+      }
+    }
+  },
+  "entries": [
+    {
+      "id": "chu-dich-minh-duc",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "明德",
+        "glyphSimplified": "明德",
+        "sourceQuote": "大學之道，在明明德，在親民，在止於至善。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p1:83-103",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/大學",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "人内在原本清晰光明的理性与良知。",
+        "modernFalseFriendZh": "现代易把“明德”当成空洞口号，原义是指主动擦亮自身内在判断力与品德底线。"
+      },
+      "viet": {
+        "hanViet": "Minh đức",
+        "thuanVietNgan": "Sáng tỏ năng lực và phẩm chất gốc"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Đại Học, minh đức chỉ phẩm chất sáng suốt sẵn có cần được làm rõ lại bằng học hỏi và tự kiểm điểm.",
+        "falseFriendVi": "Dễ nghe thành khẩu hiệu đạo đức sáo rỗng, bỏ mất động từ đầu mang nghĩa chủ động làm sáng tỏ bản thân.",
+        "modernMechanismBridgeVi": "Tương ứng với việc hiệu chuẩn lại giá trị cốt lõi và nguyên tắc làm việc rõ ràng trước khi điều hành đội nhóm."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-than-dan",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "親民",
+        "glyphSimplified": "亲民",
+        "sourceQuote": "大學之道，在明明德，在親民，在止於至善。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p1:83-103",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/大學",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "贴近并持续更新大众的生活与素养。",
+        "modernFalseFriendZh": "现代常只读为“亲切待人”，礼记古本作“亲民”，程颐与朱熹集注改读“新民”，强调赋能共同体持续成长。"
+      },
+      "viet": {
+        "hanViet": "Thân dân",
+        "thuanVietNgan": "Gần gũi và làm mới cộng đồng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Đại Học, bản cổ Lễ Ký viết thân dân (Vương Dương Minh giữ nguyên chữ này); sau này Trình Di và Chu Hi trong Tứ Thư Chương Cú Tập Chú mới đọc thành tân dân nhằm nhấn mạnh việc làm mới cộng đồng.",
+        "falseFriendVi": "Dễ hiểu hẹp thành thái độ xã giao mềm mỏng, hoặc đảo nhầm thứ tự sử liệu giữa bản cổ thân dân và cách đọc tân dân của Chu Hi.",
+        "modernMechanismBridgeVi": "Khớp với văn hóa sản phẩm lấy người dùng làm trung tâm và giúp khách hàng nâng cao năng lực thực tế."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-chi-u-chi-thien",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "止於至善",
+        "glyphSimplified": "止于至善",
+        "sourceQuote": "知止而後有定，定而後能静，静而後能安，安而後能慮，慮而後能得。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p1:103-134",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/大學",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "确立最高基准后保持安定与深思。",
+        "modernFalseFriendZh": "现代易把“止”误读为停滞不前，实指锚定清晰北极星标准，绝非躺平。"
+      },
+      "viet": {
+        "hanViet": "Chỉ ư chí thiện",
+        "thuanVietNgan": "Neo chuẩn tốt nhất để định tâm"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Đại Học, biết điểm dừng chuẩn xác giúp tâm trí ổn định, bình tĩnh, cân nhắc thấu đáo rồi mới đạt kết quả bền.",
+        "falseFriendVi": "Dễ hiểu nhầm chữ chỉ là dừng lại trì trệ hoặc cầu toàn quá mức; nghĩa gốc là chốt chuẩn đích rõ ràng.",
+        "modernMechanismBridgeVi": "Tương ứng với việc đặt tiêu chuẩn chất lượng rõ ràng trước khi bàn giải pháp kỹ thuật chi tiết."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-cach-vat",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "格物",
+        "glyphSimplified": "格物",
+        "sourceQuote": "欲誠其意者，先致其知。致知在格物。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p1:214-231",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/大學",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "深入考察具体事物的客观结构与规律。",
+        "modernFalseFriendZh": "现代常将“格物”窄化为死记硬背或单纯实验，原义强调直面事实、究清因果。"
+      },
+      "viet": {
+        "hanViet": "Cách vật",
+        "thuanVietNgan": "Khảo sát tận gốc sự việc"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Đại Học, cách vật là bước đầu tiên truy xét trực tiếp hiện tượng và nguyên nhân thực tế trước khi phán đoán.",
+        "falseFriendVi": "Dễ hiểu thành đọc sách trừu tượng hay phê bình cảm tính, bỏ qua kỷ luật kiểm chứng dữ liệu gốc.",
+        "modernMechanismBridgeVi": "Tương ứng với tư duy nguyên lý gốc và kiểm tra thực chứng trước khi ra quyết định sản phẩm."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-tri-tri",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "致知",
+        "glyphSimplified": "致知",
+        "sourceQuote": "物格而後知至，知至而後意誠，意誠而後心正，心正而後身脩，身脩而後家齊，家齊而後國治，國治而後天下平。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p1:231-281",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/大學",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "把对事实的洞察推展到透彻无碍的境地。",
+        "modernFalseFriendZh": "现代常把“致知”混同为“收集更多资讯”，实指贯通因果后的清晰判断。"
+      },
+      "viet": {
+        "hanViet": "Trí tri",
+        "thuanVietNgan": "Đạt tới hiểu biết thấu suốt"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Đại Học, trí tri là kết quả tự nhiên của cách vật: biến quan sát rời rạc thành hiểu biết mạch lạc để ý định không sai lệch.",
+        "falseFriendVi": "Dễ nhầm với việc tích trữ tin tức bề mặt hoặc chạy theo số lượng thông tin mà không lọc được bản chất.",
+        "modernMechanismBridgeVi": "Khớp với quy trình chuyển dữ liệu thô thành chỉ số quyết định đáng tin cậy trước khi hành động."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-thanh-y",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "誠意",
+        "glyphSimplified": "诚意",
+        "sourceQuote": "所謂誠其意者，毋自欺也。如惡惡臭，如好好色，此之謂自謙。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p1:340-368",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/大學",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "动机真实、不自我欺骗的内在一致性。",
+        "modernFalseFriendZh": "现代常把“诚意”当成对外讨好或报价让利，原义核心是不对自己撒谎。"
+      },
+      "viet": {
+        "hanViet": "Thành ý",
+        "thuanVietNgan": "Trung thực tuyệt đối với chính mình"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Đại Học, thành ý trước hết là không tự dối lòng, không tô vẽ khuyết điểm của chính mình khi đứng trước sự thật.",
+        "falseFriendVi": "Dễ hiểu sai thành thái độ chiều chuộng đối tác hay nhượng bộ giá cả để lấy lòng bề ngoài.",
+        "modernMechanismBridgeVi": "Tương ứng với văn hóa báo cáo trung thực rủi ro và số liệu thực nghiệm trong nhóm kỹ thuật."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-than-doc",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "慎其獨",
+        "glyphSimplified": "慎其独",
+        "sourceQuote": "此謂誠於中，形於外，故君子必慎其獨也。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p1:424-443",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/大學",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "在无人监督时依然坚守一致标准。",
+        "modernFalseFriendZh": "现代易把“慎独”误读为孤僻独处或压抑欲望，实指自律不依赖外在摄像头。"
+      },
+      "viet": {
+        "hanViet": "Thận độc",
+        "thuanVietNgan": "Tự giữ kỷ luật khi không ai giám sát"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Đại Học, thận độc đòi hỏi giữ nguyên độ trung thực ngay trong suy nghĩ riêng tư khi không có người kiểm tra bên ngoài.",
+        "falseFriendVi": "Dễ hiểu nhầm thành lối sống khép kín, cô lập bản thân hoặc né tránh tập thể.",
+        "modernMechanismBridgeVi": "Khớp với tính liêm chính dữ liệu và kỷ luật kiểm toán tự giác khi làm việc từ xa."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-nhat-nhat-tan",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "日日新",
+        "glyphSimplified": "日日新",
+        "sourceQuote": "湯之盤銘曰：「苟日新，日日新，又日新。」",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p1:692-712",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/大學",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "持续迭代更新自身认知与习惯的节奏。",
+        "modernFalseFriendZh": "现代常将“创新”理解为推翻重来，原义重在日常微调、持久清零积垢。"
+      },
+      "viet": {
+        "hanViet": "Nhật nhật tân",
+        "thuanVietNgan": "Làm mới liên tục từng ngày"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Đại Học, tinh thần nhật tân lấy hình ảnh rửa mặt mỗi sáng để nhắc con người cải tiến đều đặn chứ không làm một lần rồi bỏ.",
+        "falseFriendVi": "Dễ hiểu nhầm thành thay đổi đột ngột gây xáo trộn hoặc đuổi theo mốt mới thiếu gốc rễ.",
+        "modernMechanismBridgeVi": "Tương ứng với vòng lặp cải tiến nhỏ liên tục mỗi ngày trong quản trị chất lượng hiện đại."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-kiet-cu",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "絜矩",
+        "glyphSimplified": "絜矩",
+        "sourceQuote": "是以君子有絜矩之道也。所惡於上，毋以使下；所惡於下，毋以事上；所惡於前，毋以先後；所惡於後，毋以從前；所惡於右，毋以交於左；所惡於左，毋以交於右。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p1:1464-1537",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/大學",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "以同一把尺子双向衡量己与他人的处境。",
+        "modernFalseFriendZh": "现代罕用“絜矩”一词，易误作机械平均主义，实指对称的换位准则。"
+      },
+      "viet": {
+        "hanViet": "Kiết củ",
+        "thuanVietNgan": "Thước đo đối xứng hai chiều"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Đại Học, kiết củ (cũng có tài liệu phiên âm khiết củ) là dùng chính điều mình không thích khi ở vị trí cấp dưới hay đồng nghiệp làm ranh giới đối xử ngược lại.",
+        "falseFriendVi": "Dễ nhầm với chia đều cào bằng thiếu công bằng; nghĩa gốc là sự nhất quán vai trò và thấu cảm có nguyên tắc.",
+        "modernMechanismBridgeVi": "Tương ứng với thiết kế cơ chế thưởng phạt và phân quyền đối xứng giữa quản lý và đội thực thi."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-ban-mat",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "本末",
+        "glyphSimplified": "本末",
+        "sourceQuote": "物有本末，事有終始，知所先後，則近道矣。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p1:134-154",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/大學",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "分清系统根基与派生结果的优先顺序。",
+        "modernFalseFriendZh": "现代常把“末”当成毫无价值，原义是提醒次序不可倒置，并非否定末端。"
+      },
+      "viet": {
+        "hanViet": "Bản mạt",
+        "thuanVietNgan": "Phân biệt gốc và ngọn để xếp thứ tự"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Đại Học, bản là nền tảng năng lực và đức độ, mạt là thành quả và tài sản phái sinh; đặt đúng thứ tự thì việc mới thông.",
+        "falseFriendVi": "Dễ cực đoan hóa thành xem nhẹ doanh thu hay công cụ; nghĩa gốc là không đảo ngược ưu tiên gốc và ngọn.",
+        "modernMechanismBridgeVi": "Khớp với kỷ luật ưu tiên nền tảng sản phẩm và niềm tin khách hàng trước các chiêu thức tăng trưởng ngắn hạn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-trung-hoa",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "中和",
+        "glyphSimplified": "中和",
+        "sourceQuote": "喜怒哀樂之未發，謂之中；發而皆中節，謂之和。中也者，天下之大本也；和也者，天下之達道也。致中和，天地位焉，萬物育焉。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p2:122-180",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/中庸",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "内在未偏倚的定力与外在发而合节的协调。",
+        "modernFalseFriendZh": "现代易把“中和”误解为和稀泥或化学酸碱抵消；在《中庸》专指内在中心与情绪合度。"
+      },
+      "viet": {
+        "hanViet": "Trung hòa",
+        "thuanVietNgan": "Tâm thế vững và phản ứng đúng mực"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Trung Dung, trung là trạng thái tâm chưa nghiêng lệch trước kích thích, hòa là biểu đạt cảm xúc và hành động đúng nhịp, đúng liều.",
+        "falseFriendVi": "Khác với khái niệm trung hòa cân bằng trọng số ngũ hành trong Bát Tự Tam Mệnh; cũng khác hẳn phản ứng hóa học hay thói dĩ hòa vi quý né tránh mâu thuẫn nguyên tắc.",
+        "modernMechanismBridgeVi": "Tương ứng với năng lực tự điều tiết cảm xúc trước khi phát ngôn và phối hợp nhịp nhàng giữa các phòng ban."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-trung-dung",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "中庸",
+        "glyphSimplified": "中庸",
+        "sourceQuote": "君子中庸，小人反中庸。君子之中庸也，君子而時中；小人之中庸也，小人而無忌憚也。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p2:186-225",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/中庸",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "在日常变动中动态校准到恰当之点。",
+        "modernFalseFriendZh": "现代汉语把“中庸”贬义化为平庸妥协，原义恰恰相反，强调高难度的精准动态平衡。"
+      },
+      "viet": {
+        "hanViet": "Trung dung",
+        "thuanVietNgan": "Cân bằng linh hoạt đúng thời điểm"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Trung Dung, đây là chuẩn đạo đức rất khó giữ bền: không thái quá, không bất cập, luôn điều chỉnh sát thực tiễn từng thời điểm.",
+        "falseFriendVi": "Rất dễ bị hiểu lệch thành sống mờ nhạt, ba phải hoặc thiếu lập trường; sách gốc coi đó là đỉnh cao tự chủ.",
+        "modernMechanismBridgeVi": "Tương ứng với quản trị đánh đổi giữa tốc độ và độ an toàn theo đúng bối cảnh từng giai đoạn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-thien-menh-tinh",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "天命之謂性",
+        "glyphSimplified": "天命之谓性",
+        "sourceQuote": "天命之謂性，率性之謂道，修道之謂教。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p2:49-67",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/中庸",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "天赋潜能、顺势遵循与后天修养的三层递进。",
+        "modernFalseFriendZh": "现代常把“天命”误作宿命定数，在此专指自然赋予的本性与理性潜能。"
+      },
+      "viet": {
+        "hanViet": "Thiên mệnh tính",
+        "thuanVietNgan": "Bản tính tự nhiên cần được rèn giũa"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Trung Dung, mệnh ở đây chỉ năng lực tự nhiên sẵn có, đạo là đi đúng bản tính lành, giáo là rèn luyện để hoàn thiện.",
+        "falseFriendVi": "Dễ hiểu nhầm thành thuyết định mệnh bất biến; thực chất câu văn đặt trọng tâm vào khâu tu dưỡng chủ động.",
+        "modernMechanismBridgeVi": "Khớp với cách nhận diện thế mạnh bẩm sinh rồi xây chương trình luyện tập có kỷ luật thay vì phó mặc may rủi."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-chi-thanh",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "至誠",
+        "glyphSimplified": "至诚",
+        "sourceQuote": "唯天下至誠，爲能盡其性；能盡其性，則能盡人之性；能盡人之性，則能盡物之性；能盡物之性，則可以贊天地之化育；可以贊天地之化育，則可以與天地參矣。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p2:2849-2920",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/中庸",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "极致真实且贯通自我、他人与规律的专注。",
+        "modernFalseFriendZh": "现代常把“至诚”理解成单纯老实人，原义强调持续无息地发掘事物真实潜能。"
+      },
+      "viet": {
+        "hanViet": "Chí thành",
+        "thuanVietNgan": "Chân thực đến tận cùng để hiểu quy luật"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Trung Dung, người chí thành hiểu thấu bản tính mình trước, từ đó thấu cảm người khác và tôn trọng đặc tính sự vật.",
+        "falseFriendVi": "Dễ bị đánh đồng với sự ngây thơ thiếu kỹ năng; nghĩa gốc nhấn độ sắc bén và kiên trì không ngừng nghỉ.",
+        "modernMechanismBridgeVi": "Tương ứng với phong cách lãnh đạo minh bạch, thấu hiểu năng lực từng thành viên và đặc tính thị trường."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-tu-thanh-minh",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "自誠明",
+        "glyphSimplified": "自诚明",
+        "sourceQuote": "自誠明，謂之性。自明誠，謂之教。誠則明矣，明則誠矣。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p2:2822-2848",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/中庸",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "由真实本心走向通明洞察，或由学习通明回归笃实。",
+        "modernFalseFriendZh": "现代常以为天赋与学习对立，原文说明两条路径最终殊途同归。"
+      },
+      "viet": {
+        "hanViet": "Tự thành minh",
+        "thuanVietNgan": "Hai ngả đi đến sự sáng suốt bền vững"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Trung Dung, người thấu suốt tự nhiên đi từ chân thực đến sáng rõ; người học hỏi đi từ hiểu biết rõ ràng đến nhất quán hành động.",
+        "falseFriendVi": "Dễ hiểu lệch thành chỉ có thiên tài mới làm được; thực tế câu sau khẳng định giáo dục bài bản cũng đạt cùng đích.",
+        "modernMechanismBridgeVi": "Tương ứng với hai đường phát triển nhân sự: trực giác nghề dày dặn bổ trợ bằng đào tạo phương pháp chuẩn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-bac-hoc-doc-hanh",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "博學篤行",
+        "glyphSimplified": "博学笃行",
+        "sourceQuote": "博學之，審問之，慎思之，明辨之，篤行之。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p2:2697-2717",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/中庸",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "学习、发问、深思、明辨、实行的五步闭环。",
+        "modernFalseFriendZh": "现代常停留在“博学”而省略“明辨”与“笃行”，缺一环即成纸上谈兵。"
+      },
+      "viet": {
+        "hanViet": "Bác học đốc hành",
+        "thuanVietNgan": "Chu trình năm bước học đi đôi hành"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Trung Dung, muốn nắm vững một lĩnh vực phải qua đủ năm bước liên tiếp từ nạp kiến thức rộng đến thực thi kiên định.",
+        "falseFriendVi": "Dễ đọc thành khẩu hiệu học nhiều biết rộng mà bỏ sót khâu hỏi kỹ, nghĩ sâu, phân biệt đúng sai và làm thật.",
+        "modernMechanismBridgeVi": "Khớp trực tiếp với quy trình kiểm chứng giả thuyết năm bước: khảo cứu, truy vấn, mô hình hóa, phản biện và triển khai."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-du-tac-lap",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "豫則立",
+        "glyphSimplified": "豫则立",
+        "sourceQuote": "凡事豫則立，不豫則廢。言前定則不跲，事前定則不困，行前定則不疚，道前定則不窮。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p2:2517-2556",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/中庸",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "事先做好准备推演就能稳立，仓促则易崩。",
+        "modernFalseFriendZh": "现代常把“豫”混同于“犹豫不决”，此处指提前筹备与方案预演。"
+      },
+      "viet": {
+        "hanViet": "Dự tắc lập",
+        "thuanVietNgan": "Chuẩn bị trước thì đứng vững"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Trung Dung, chữ dự nghĩa là chuẩn bị chu đáo trước khi hành động; định rõ lời nói và phương án giúp tránh vấp ngã và bế tắc.",
+        "falseFriendVi": "Rất dễ nhầm với do dự chần chừ; ở đây ngược lại, nó khuyến khích hoạch định rõ ràng từ sớm.",
+        "modernMechanismBridgeVi": "Tương ứng với việc lập danh sách kiểm tra, kịch bản dự phòng và tiêu chí nghiệm thu trước khi ra mắt sản phẩm."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-to-vi-nhi-hanh",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "素位而行",
+        "glyphSimplified": "素位而行",
+        "sourceQuote": "君子素其位而行，不願乎其外。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p2:1002-1016",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "禮記/中庸",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "立足当前实际处境专注尽责，不盲目攀比。",
+        "modernFalseFriendZh": "现代易误读为安于现状不求上进，实指在当下位置把本职做到极致。"
+      },
+      "viet": {
+        "hanViet": "Tố vị nhi hành",
+        "thuanVietNgan": "Làm trọn vai ở đúng vị trí hiện tại"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Trung Dung, tố vị nhắc người làm việc tập trung hoàn thành tốt trách nhiệm ở hoàn cảnh hiện có trước khi kỳ vọng ngoài phạm vi.",
+        "falseFriendVi": "Dễ hiểu sai thành thái độ an phận thủ thường; nghĩa gốc là bám chặt năng lực và nguồn lực thực đang có.",
+        "modernMechanismBridgeVi": "Khớp với nguyên tắc tập trung giải quyết dứt điểm mục tiêu quý hiện tại thay vì phân tán nguồn lực."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-hoc-nhi-thoi-tap",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "學而時習",
+        "glyphSimplified": "学而时习",
+        "sourceQuote": "學而時習之，不亦說乎？有朋自遠方來，不亦樂乎？",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p3:43-66",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "論語/學而第一",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E5%AD%B8%E8%80%8C%E7%AC%AC%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "按合适时机反复练习与实践所学。",
+        "modernFalseFriendZh": "现代常将“习”仅作考前复习，原义重在实际操练直至熟练内化。"
+      },
+      "viet": {
+        "hanViet": "Học nhi thời tập",
+        "thuanVietNgan": "Học xong phải luyện đúng nhịp thực tế"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Luận Ngữ, chữ tập là thực hành lặp đi lặp lại theo đúng thời điểm, nhờ vậy kiến thức mới chuyển thành niềm vui làm chủ kỹ năng.",
+        "falseFriendVi": "Dễ hiểu hẹp thành học tủ hay nhồi lý thuyết sách vở; thực chất trọng tâm là luyện tập có hồi đáp.",
+        "modernMechanismBridgeVi": "Tương ứng với chu kỳ lặp lại ngắt quãng kết hợp dự án thực hành thật trong đào tạo nghề."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-tam-tinh",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "三省吾身",
+        "glyphSimplified": "三省吾身",
+        "sourceQuote": "吾日三省吾身：爲人謀而不忠乎？與朋友交而不信乎？傳不習乎？",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p3:175-204",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "論語/學而第一",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E5%AD%B8%E8%80%8C%E7%AC%AC%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "每日围绕尽责、守信与复习三项进行复盘。",
+        "modernFalseFriendZh": "现代常以为“三省”仅指反省三次，实指从受托责任、合作信用与练习度三维度检查。"
+      },
+      "viet": {
+        "hanViet": "Tam tỉnh ngô thân",
+        "thuanVietNgan": "Tự rà soát theo ba trục mỗi ngày"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Luận Ngữ, Tăng Tử nêu ba câu hỏi rà soát cố định cuối ngày: hết lòng vì việc người khác giao chưa, giữ chữ tín chưa và đã luyện điều học chưa.",
+        "falseFriendVi": "Dễ hiểu sai thành tự trách móc tiêu cực; thực chất đây là bảng kiểm rà soát hành vi ngắn gọn và khách quan.",
+        "modernMechanismBridgeVi": "Khớp với thói quen tổng kết cuối ngày năm phút theo ba chỉ số chất lượng, cam kết và nâng cấp kỹ năng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-xao-ngon-lenh-sac",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "巧言令色",
+        "glyphSimplified": "巧言令色",
+        "sourceQuote": "巧言令色，鮮矣仁。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p3:155-164",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "論語/學而第一",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E5%AD%B8%E8%80%8C%E7%AC%AC%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "过于修饰辞令与讨好神情往往掩盖真诚。",
+        "modernFalseFriendZh": "现代常以为善沟通即巧言，原文批评的是只重表面包装而空洞失真。"
+      },
+      "viet": {
+        "hanViet": "Xảo ngôn lệnh sắc",
+        "thuanVietNgan": "Lời khéo mặt chiều dễ thiếu chân thành"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Luận Ngữ, câu văn cảnh báo những lời nói quá trau chuốt và nét mặt lấy lòng thường đi kèm sự thiếu trách nhiệm thực chất.",
+        "falseFriendVi": "Không phải khuyên giao tiếp thô lỗ; điều bị phê phán là đánh bóng hình thức để che giấu chất lượng thật.",
+        "modernMechanismBridgeVi": "Tương ứng với cảnh báo tránh báo cáo tô hồng số liệu hay quảng cáo thổi phồng năng lực sản phẩm."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-hoa-vi-quy",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "和爲貴",
+        "glyphSimplified": "和为贵",
+        "sourceQuote": "禮之用，和爲貴；先王之道，斯爲美；小大由之。有所不行，知和而和，不以禮節之，亦不可行也。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p3:529-573",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "論語/學而第一",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E5%AD%B8%E8%80%8C%E7%AC%AC%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "协调虽珍贵，仍须以制度边界加以节制。",
+        "modernFalseFriendZh": "现代常只截前半句当作无原则妥协，漏掉后半句强调必须有礼法边界。"
+      },
+      "viet": {
+        "hanViet": "Hòa vi quý",
+        "thuanVietNgan": "Hòa hợp nhưng phải có kỷ luật giới hạn"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Luận Ngữ, Hữu Tử khẳng định sự hài hòa chỉ có giá trị khi đặt trên nền quy tắc rõ ràng; hòa bằng mọi giá sẽ làm hỏng vận hành.",
+        "falseFriendVi": "Rất dễ bị trích cắt nửa câu thành thói cả nể, bỏ qua quy chuẩn kiểm soát chất lượng.",
+        "modernMechanismBridgeVi": "Khớp với nguyên tắc cộng tác lành mạnh: tôn trọng con người nhưng kiên quyết giữ chuẩn kỹ thuật và quy trình."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-on-co-tri-tan",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "溫故知新",
+        "glyphSimplified": "温故知新",
+        "sourceQuote": "溫故而知新，可以爲師矣。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p4:463-475",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "論語/爲政第二",
+        "pageOrComment": 4,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E7%88%B2%E6%94%BF%E7%AC%AC%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "重温旧有经验并从中提炼出新洞察。",
+        "modernFalseFriendZh": "现代常只作单纯复习旧书，原义在于借旧模型解决新问题并更新认知。"
+      },
+      "viet": {
+        "hanViet": "Ôn cố tri tân",
+        "thuanVietNgan": "Soi lại nền cũ để mở hiểu biết mới"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Luận Ngữ, ôn cố tri tân đòi hỏi nối kinh nghiệm đã kiểm chứng với bối cảnh mới để rút ra phương pháp tiến bộ hơn.",
+        "falseFriendVi": "Dễ hiểu nhầm thành hoài cổ hoặc lặp lại lối mòn cũ nguyên xi mà không sáng tạo.",
+        "modernMechanismBridgeVi": "Tương ứng với việc rà lại kho bài học sự cố cũ trước khi thiết kế giải pháp thế hệ mới."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-quan-tu-bat-khi",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "君子不器",
+        "glyphSimplified": "君子不器",
+        "sourceQuote": "君子不器。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p4:486-491",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "論語/爲政第二",
+        "pageOrComment": 4,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E7%88%B2%E6%94%BF%E7%AC%AC%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "不被固化为单一用途工具的通达能力。",
+        "modernFalseFriendZh": "现代易把“不器”误解为不做实事，实指在专精之上仍保持跨界判断与学习力。"
+      },
+      "viet": {
+        "hanViet": "Quân tử bất khí",
+        "thuanVietNgan": "Không tự bó mình thành một dụng cụ đơn năng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Luận Ngữ, đồ vật chỉ phục vụ một chức năng cố định; người trưởng thành cần tư duy linh hoạt để thích ứng nhiều tình huống mới.",
+        "falseFriendVi": "Dễ hiểu sai thành coi thường chuyên môn sâu; nghĩa gốc là phát triển tư duy gốc rễ vượt khỏi khuôn thao tác máy móc.",
+        "modernMechanismBridgeVi": "Khớp với năng lực chữ T trong thời đại trí tuệ nhân tạo: vững một chuyên môn sâu nhưng làm chủ được nhiều bài toán liên ngành."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-hoc-nhi-bat-tu",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "學而不思",
+        "glyphSimplified": "学而不思",
+        "sourceQuote": "學而不思則罔，思而不學則殆。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p4:554-568",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "論語/爲政第二",
+        "pageOrComment": 4,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E7%88%B2%E6%94%BF%E7%AC%AC%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "输入信息与独立思考必须双轨并进。",
+        "modernFalseFriendZh": "现代常把两者拆开推崇，原文指出偏废任何一端都会陷入盲目或危殆。"
+      },
+      "viet": {
+        "hanViet": "Học nhi bất tư",
+        "thuanVietNgan": "Học mà không nghĩ dễ mù mờ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Luận Ngữ, chỉ nạp kiến thức không suy ngẫm thì rối mù; chỉ tự suy đoán không học hỏi kiểm chứng thì dễ sai lệch nguy hiểm.",
+        "falseFriendVi": "Dễ thiên lệch về phía đọc quá nhiều không tổng hợp hoặc tự tin suy diễn thiếu căn cứ dữ liệu.",
+        "modernMechanismBridgeVi": "Khớp trực tiếp với mô hình học hiện đại: kết hợp đọc tài liệu gốc với tự đặt câu hỏi phản biện và thử nghiệm."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-tri-chi-vi-tri",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "知之為知之",
+        "glyphSimplified": "知之为知之",
+        "sourceQuote": "知之爲知之，不知爲不知，是知也。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p4:608-624",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "論語/爲政第二",
+        "pageOrComment": 4,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E7%88%B2%E6%94%BF%E7%AC%AC%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "明确区分已知与未知的认知边界诚实。",
+        "modernFalseFriendZh": "现代常把“不知”视为无能丢脸，原文恰恰将其定义为真正智慧的起点。"
+      },
+      "viet": {
+        "hanViet": "Tri chi vi tri chi",
+        "thuanVietNgan": "Thừa nhận ranh giới biết và chưa biết"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Luận Ngữ, trí tuệ thật sự nằm ở sự trung thực với ranh giới hiểu biết: biết rõ điều mình chắc chắn và điều cần kiểm chứng thêm.",
+        "falseFriendVi": "Dễ hiểu nhầm thành thái độ khiêm tốn giả tạo hay lảng tránh câu hỏi khó.",
+        "modernMechanismBridgeVi": "Khớp với kỷ luật chống ảo giác của hệ thống hỏi đáp: nói rõ chưa có bằng chứng thay vì bịa câu trả lời."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-chu-nhi-bat-ty",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "周而不比",
+        "glyphSimplified": "周而不比",
+        "sourceQuote": "君子周而不比，小人比而不周。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p4:529-543",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "論語/爲政第二",
+        "pageOrComment": 4,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E7%88%B2%E6%94%BF%E7%AC%AC%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "基于公心广泛协作，而非结党营私。",
+        "modernFalseFriendZh": "现代易将“周”误读为圆滑周旋，“比”误读为比较，原义指公心合作与私派勾结之别。"
+      },
+      "viet": {
+        "hanViet": "Chu nhi bất tỷ",
+        "thuanVietNgan": "Hợp tác vì công việc chứ không kéo bè"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Luận Ngữ, chữ chu chỉ sự bao quát công tâm vì mục tiêu chung; chữ tỷ chỉ sự kết nhóm vì lợi ích riêng hẹp hòi.",
+        "falseFriendVi": "Dễ nhầm nghĩa chữ chu là khéo léo ngoại giao và chữ tỷ là so sánh hơn thua.",
+        "modernMechanismBridgeVi": "Tương ứng với minh bạch phối hợp liên phòng ban dựa trên tiêu chí chung thay vì phe nhóm cục bộ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-nghia-loi",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "義利",
+        "glyphSimplified": "义利",
+        "sourceQuote": "王！何必曰利？亦有仁義而已矣。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p5:114-129",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "孟子/梁惠王上",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90%2F%E6%A2%81%E6%83%A0%E7%8E%8B%E4%B8%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "先校准长期公义准则，再谈合理收益分配。",
+        "modernFalseFriendZh": "现代常误以为孟子反对一切商业盈利，实为反对只顾短期私利而破坏规则。"
+      },
+      "viet": {
+        "hanViet": "Nghĩa lợi",
+        "thuanVietNgan": "Đặt lẽ đúng dài hạn trước lợi ích ngắn hạn"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Mạnh Tử, khi cả cấp trên lẫn cấp dưới đều chạy theo lợi ích riêng ngắn hạn, hệ thống tất rơi vào tranh đoạt và sụp đổ.",
+        "falseFriendVi": "Không phải bài xích tạo ra lợi nhuận hay tài sản; điều bị phản đối là đánh đổi đạo đức và luật chơi để giành lợi trước mắt.",
+        "modernMechanismBridgeVi": "Khớp với quản trị tăng trưởng bền vững: ưu tiên giá trị thực cho khách hàng và uy tín dài hạn hơn doanh thu chớp nhoáng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-suy-an",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "推恩",
+        "glyphSimplified": "推恩",
+        "sourceQuote": "故推恩足以保四海，不推恩無以保妻子。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p5:2384-2402",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "孟子/梁惠王上",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90%2F%E6%A2%81%E6%83%A0%E7%8E%8B%E4%B8%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "把已有的局部善意扩展为系统化制度。",
+        "modernFalseFriendZh": "现代易把“推恩”理解成单靠情感施舍，原义重在把内在同理心转化为可复制规则。"
+      },
+      "viet": {
+        "hanViet": "Suy ân",
+        "thuanVietNgan": "Mở rộng lòng trắc ẩn thành chính sách chung"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Mạnh Tử, suy ân là năng lực nhân rộng sự tử tế từ phạm vi gần ra toàn hệ thống bằng cơ chế hành động cụ thể.",
+        "falseFriendVi": "Dễ hiểu hẹp thành ban ơn cá nhân thất thường; nghĩa gốc nhấn tính nhất quán và mở rộng quy mô.",
+        "modernMechanismBridgeVi": "Tương ứng với việc biến trải nghiệm hỗ trợ tận tâm một khách hàng thành chuẩn dịch vụ tự động phục vụ diện rộng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "chu-dich-hang-san-hang-tam",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "恆產恆心",
+        "glyphSimplified": "恒产恒心",
+        "sourceQuote": "無恆產而有恆心者，惟士為能。若民，則無恆產，因無恆心。",
+        "sourceUrn": "urn:yi:wikisource:tu-thu-co-van:p5:2961-2988",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "孟子/梁惠王上",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90%2F%E6%A2%81%E6%83%A0%E7%8E%8B%E4%B8%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "稳定的物质保障是长期信用与心态安稳的基础。",
+        "modernFalseFriendZh": "现代常误解儒家轻视生计，孟子恰恰直言缺乏基础保障便难言长期操守。"
+      },
+      "viet": {
+        "hanViet": "Hằng sản hằng tâm",
+        "thuanVietNgan": "Có nền sinh kế ổn định mới bền lòng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Mạnh Tử, đa số con người cần nguồn thu và điều kiện sống đủ vững thì mới giữ được tâm thế ngay thẳng và kỷ luật dài hạn.",
+        "falseFriendVi": "Dễ hiểu lệch thành vật chất hóa đạo đức; thực chất Mạnh Tử nhấn trách nhiệm của người quản trị phải xây nền kinh tế lành mạnh.",
+        "modernMechanismBridgeVi": "Khớp với chính sách đãi ngộ rõ ràng và an toàn tài chính đội ngũ trước khi đòi hỏi cam kết sáng tạo dài hạn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-thai-cuc",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "太極",
+        "glyphSimplified": "太极",
+        "sourceQuote": "太極既分，兩儀立矣。陽下交於陰，陰上交於陽，四象生矣。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:8356-8383",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十三",
+        "pageOrComment": 6,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "尚未分化之统一本源，经一分为二展开系统层级。",
+        "modernFalseFriendZh": "现代常把“太极”狭义化为武术操法；在《皇极经世》指衍生阴阳与二进制层级的总根源。"
+      },
+      "viet": {
+        "hanViet": "Thái cực",
+        "thuanVietNgan": "Gốc thống nhất trước khi phân tách cặp đối lập"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, thái cực là trạng thái nguyên nhất; khi phân đôi mới sinh ra hai cực âm dương rồi nhân đôi liên tiếp thành bốn tượng, tám quẻ.",
+        "falseFriendVi": "Dễ hiểu nhầm thành bài tập dưỡng sinh hay vòng tròn phong thủy trang trí; ở đây là khái niệm gốc sinh cấu trúc nhị phân.",
+        "modernMechanismBridgeVi": "Tương ứng với nút gốc của cây phân loại trạng thái nhị phân từ một nguyên lý tổng quát tỏa ra các lớp chi tiết."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-vo-cuc",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "無極",
+        "glyphSimplified": "无极",
+        "sourceQuote": "三十二生六十四為坤，當無極之數也。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:2470-2487",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十三",
+        "pageOrComment": 6,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "演化展开至无穷边界的极限数列概念。",
+        "modernFalseFriendZh": "现代易把“无极”误作虚无飘渺之玄词，邵雍在此将其对应到倍数展开的极值阶段。"
+      },
+      "viet": {
+        "hanViet": "Vô cực",
+        "thuanVietNgan": "Giới hạn vô biên của phép nhân đôi"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong quyển mười ba Hoàng Cực Kinh Thế, vô cực được đặt ngay ở bậc kết thúc dãy tăng trưởng từ một đến sáu mươi tư.",
+        "falseFriendVi": "Dễ đọc thành triết lý hư vô không kiểm chứng; trong văn mạch này nó mô tả độ mở rộng cấp số nhân của mô hình.",
+        "modernMechanismBridgeVi": "Tương ứng với giới hạn mở rộng tổ hợp trạng thái khi số biến nhị phân tăng dần trong mô hình tính toán."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-nhat-phan-vi-nhi",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "一分為二",
+        "glyphSimplified": "一分为二",
+        "sourceQuote": "是故一分為二，二分為四，四分為八，八分為十六，十六分為三十二，三十二分為六十四。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:8436-8476",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十三",
+        "pageOrComment": 6,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "以加倍递进法生成完整状态空间的法则。",
+        "modernFalseFriendZh": "现代汉语常把它用作一般辩证口头禅，原典是严谨的二的幂次展开算法。"
+      },
+      "viet": {
+        "hanViet": "Nhất phân vi nhị",
+        "thuanVietNgan": "Phép chia đôi nhân tầng cấu trúc"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, đây là cơ chế sinh hệ sáu mươi tư trạng thái qua sáu lần phân nhánh nhị phân hoàn toàn đều đặn.",
+        "falseFriendVi": "Dễ nhầm với cách nói chia đôi cảm tính hay triết luận chính trị hiện đại; nghĩa gốc là quy luật đếm lũy thừa của hai.",
+        "modernMechanismBridgeVi": "Khớp trực tiếp với cấu trúc cây nhị phân sáu bit dùng để lập chỉ mục sáu mươi tư cấu hình hệ thống."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-nguyen-hoi",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "元會運世",
+        "glyphSimplified": "元会运世",
+        "sourceQuote": "元之元一，元之會十二，元之運三百六十，元之世四千三百二十。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:3090-3119",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十二",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "以四级嵌套周期刻画宏观到微观时间尺度的坐标。",
+        "modernFalseFriendZh": "现代常误作普通纪年单位或随意占验口诀；邵雍借此建立四层嵌套的历史宏观时间网格。"
+      },
+      "viet": {
+        "hanViet": "Nguyên hội vận thế",
+        "thuanVietNgan": "Bốn tầng chu kỳ thời gian lồng nhau"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, một nguyên gồm mười hai hội, một hội gồm ba mươi vận, một vận gồm mười hai thế; bốn bậc đan xen nhau để định tọa độ chu kỳ.",
+        "falseFriendVi": "Khác với nghĩa chỉ niên hiệu hay cách ghép can chi đơn lẻ trong mệnh lý học; đây là thang đo vĩ mô bốn cấp.",
+        "modernMechanismBridgeVi": "Tương ứng với khung phân tích chu kỳ nhiều khung thời gian: dài hạn, trung hạn, ngắn hạn và nhịp tác nghiệp."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-quan-vat",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "觀物",
+        "glyphSimplified": "观物",
+        "sourceQuote": "天所以謂之觀物者，非以目觀之也。非觀之以目，而觀之以心也。非觀之以心、而觀之以理也。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:6226-6268",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十二",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "超越感官直觉与主观情绪，依据内在规律审视世界。",
+        "modernFalseFriendZh": "现代易把“观物”理解成普通看风景，邵雍明确划分眼观、心观、理观三个认识阶梯。"
+      },
+      "viet": {
+        "hanViet": "Quan vật",
+        "thuanVietNgan": "Quan sát sự vật theo tầng quy luật"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, quan vật không dừng ở nhìn bằng mắt hay suy đoán theo cảm tính mà nâng lên đối chiếu bằng lý lẽ khách quan.",
+        "falseFriendVi": "Dễ nhầm với việc ngắm nhìn bề ngoài hoặc cảm nhận nghệ thuật chủ quan.",
+        "modernMechanismBridgeVi": "Tương ứng với năng lực tách hiện tượng bề mặt khỏi quy luật vận hành cốt lõi khi chẩn đoán hệ thống."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-di-vat-quan-vat",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "以物觀物",
+        "glyphSimplified": "以物观物",
+        "sourceQuote": "所以謂之反觀者，不以我觀物也。不以我觀物者，以物觀物之謂也。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:6465-6495",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十二",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "剔除自我执念与确认偏误，站在客观事实本位观察。",
+        "modernFalseFriendZh": "现代易误读为放弃人类判断力，原义恰恰是消除私见干扰以获得更高精度洞察。"
+      },
+      "viet": {
+        "hanViet": "Dĩ vật quan vật",
+        "thuanVietNgan": "Gạt cái tôi để nhìn theo bản chất sự vật"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, nhìn sự vật bằng chính logic của sự vật giúp người quan sát hòa được nhiều góc nhìn mà không bị cái tôi che khuất.",
+        "falseFriendVi": "Không phải thái độ thờ ơ vô cảm; đây là kỷ luật loại bỏ thiên kiến xác nhận khi phân tích dữ liệu.",
+        "modernMechanismBridgeVi": "Khớp với nguyên tắc phân tích khách quan và kiểm thử mù không bị ảnh hưởng bởi sở thích của người thiết kế."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-phan-quan",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "反觀",
+        "glyphSimplified": "反观",
+        "sourceQuote": "聖人之所以能一萬物之情者，謂其聖人之能反觀也。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:6442-6465",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十二",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "跳出单一立场、逆向自检并整合多维视角的认知动作。",
+        "modernFalseFriendZh": "现代易把“反观”窄化为事后后悔，原义指能放下自我中心作多角度透视。"
+      },
+      "viet": {
+        "hanViet": "Phản quan",
+        "thuanVietNgan": "Đổi góc nhìn ngược để thoát thiên kiến"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, phản quan là bước tự rút mình khỏi góc nhìn cục bộ để thấy tổng thể tình thế của mọi bên liên quan.",
+        "falseFriendVi": "Dễ hiểu nhầm thành tự trách hay quay đầu bi quan; nghĩa gốc là phương pháp phản biện nhận thức cấp cao.",
+        "modernMechanismBridgeVi": "Tương ứng với bước đóng vai phản biện độc lập trước khi chốt quyết định kiến trúc hay đầu tư."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-the-so",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "體數",
+        "glyphSimplified": "体数",
+        "sourceQuote": "體數，何為者也？生物者也。用數，何為者也？運行者也。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:3466-3492",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十三",
+        "pageOrComment": 6,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "定义系统静态容量与结构框架的基础数值。",
+        "modernFalseFriendZh": "现代常把“体数”混同于物体重量或人数，在邵雍体系里它与动态运行之“用数”相对。"
+      },
+      "viet": {
+        "hanViet": "Thể số",
+        "thuanVietNgan": "Con số cấu trúc nền tảng của hệ thống"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, thể số đại diện cho bộ khung tĩnh chẵn đủ bốn phương tám hướng làm nền tảng sinh thành vạn vật.",
+        "falseFriendVi": "Dễ đọc nhầm thành kích thước vật lý hay số lượng thống kê thông thường.",
+        "modernMechanismBridgeVi": "Tương ứng với thông số dung lượng thiết kế hoặc cấu trúc tài nguyên tĩnh trước khi trừ hao phần dự phòng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-dung-so",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "用數",
+        "glyphSimplified": "用数",
+        "sourceQuote": "天之體數四，而用者三，不用者一也。地之體數四，而甩者三，不用者一也。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:54-88",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十三",
+        "pageOrComment": 6,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89",
+        "sourceOcrNote": "Nguyên văn zh.wikisource.org in '而甩者三' [sic: OCR sai từ '而用者三']; giữ nguyên văn để khớp SHA/offset gốc."
+      },
+      "hanThuong": {
+        "modernMandarin": "扣除留白与冗余后实际参与运转的有效参数。",
+        "modernFalseFriendZh": "现代易以为“用数”即全部资源满载运行，原典特强调永远留出一份“不用”之余。"
+      },
+      "viet": {
+        "hanViet": "Dụng số",
+        "thuanVietNgan": "Phần năng lực thực sự đưa vào vận hành"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, trong bốn phần của khung nền chỉ vận dụng ba phần và chừa một phần không dùng để hệ thống giữ độ đàn hồi.",
+        "falseFriendVi": "Dễ hiểu nhầm thành lãng phí công suất; thực chất chính phần dự phòng không dùng giúp hệ không gãy khi có biến động.",
+        "modernMechanismBridgeVi": "Khớp với kỷ luật giữ phần trăm tải dự phòng cho hạ tầng và dòng tiền thay vì chạy kịch trần."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-tieu-truong",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "消長",
+        "glyphSimplified": "消长",
+        "sourceQuote": "時有消長，否泰盡之矣。經有因革，損益盡之矣。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p4:4956-4978",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十一",
+        "pageOrComment": 4,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "势能盛衰交替与周期涨落的规律。",
+        "modernFalseFriendZh": "现代常把“消”当成彻底灭亡，原义指在闭环周期内彼长此消的动态转化。"
+      },
+      "viet": {
+        "hanViet": "Tiêu trưởng",
+        "thuanVietNgan": "Quy luật suy giảm và tăng lên theo chu kỳ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, thời cuộc luôn chuyển động theo hai chiều suy và thịnh như bĩ rồi thái, không bao giờ đứng yên một cực.",
+        "falseFriendVi": "Dễ bi quan hiểu tiêu là chấm dứt vĩnh viễn; nghĩa gốc chỉ pha thu hẹp tất yếu chuẩn bị cho chu kỳ mới.",
+        "modernMechanismBridgeVi": "Tương ứng với biểu đồ chu kỳ ngành và năng lượng cá nhân khi cần nhận diện đúng pha mở rộng hay pha thu gọn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-nhan-cach",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "因革",
+        "glyphSimplified": "因革",
+        "sourceQuote": "正命者，因而因者也。受命者，因而革者也。改命者，革而因者也。攝命者，革而革者也。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p4:5054-5094",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十一",
+        "pageOrComment": 4,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "在继承旧制与推动变革之间做四象限组合决策。",
+        "modernFalseFriendZh": "现代易把改革与继承绝对对立，邵雍给出因与革的四种战略组合矩阵。"
+      },
+      "viet": {
+        "hanViet": "Nhân cách",
+        "thuanVietNgan": "Kế thừa và đổi mới theo bốn tổ hợp"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, nhân là kế thừa phần đang tốt, cách là sửa bỏ phần lỗi thời; phối hợp hai biến này tạo ra bốn chiến lược điều hành.",
+        "falseFriendVi": "Dễ đọc nhầm chữ nhân cách thành phẩm chất đạo đức cá nhân trong tiếng Việt hiện đại.",
+        "modernMechanismBridgeVi": "Khớp trực tiếp với ma trận quyết định nâng cấp hệ thống: giữ lõi ổn định hay tái cấu trúc toàn phần."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-tam-tri",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "三知",
+        "glyphSimplified": "三知",
+        "sourceQuote": "所以謂之理者，窮之而後可知也。所以謂之性者，盡之而後可知也。所以謂之命者，至之而後可知也。此三知者，天下之真知也。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:6290-6347",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十二",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "认识论上穷理、尽性、至命的三层真知。",
+        "modernFalseFriendZh": "现代易把“真知”只限于数据或公式，邵雍把客观规律、内在禀赋与处境边界合为一体。"
+      },
+      "viet": {
+        "hanViet": "Tam tri",
+        "thuanVietNgan": "Ba tầng hiểu biết: quy luật, bản tính và giới hạn"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, hiểu thấu phải qua ba khâu: truy tận lý lẽ khách quan, khai mở hết năng lực vốn có và nhận rõ giới hạn thực tế.",
+        "falseFriendVi": "Dễ nhầm chữ mệnh thành an bài mù quáng; ở đây là mức độ chạm tới giới hạn hệ thống sau khi đã nỗ lực trọn vẹn.",
+        "modernMechanismBridgeVi": "Tương ứng với ba trụ cột ra quyết định chiến lược: nắm dữ liệu thật, hiểu năng lực đội ngũ và biết rõ biên rủi ro."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-dong-tinh",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "動靜",
+        "glyphSimplified": "动静",
+        "sourceQuote": "天，生于動者也。地，生于靜者也。一動一靜交，而天地之道盡之矣。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p4:177-208",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十一",
+        "pageOrComment": 4,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "主动推进与沉淀稳定互为条件的双态结构。",
+        "modernFalseFriendZh": "现代易以为“动”优于“静”，原义强调二者交错互补方成完整系统。"
+      },
+      "viet": {
+        "hanViet": "Động tĩnh",
+        "thuanVietNgan": "Nhịp vận động và tĩnh tại bổ trợ nhau"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, trời đại diện lực chuyển động còn đất đại diện nền ổn định; chỉ khi động và tĩnh giao thoa thì hệ thống mới tồn tại bền.",
+        "falseFriendVi": "Dễ coi tĩnh là trì trệ hoặc động là bận rộn hiệu quả; cả hai đều mất cân bằng khi tách rời nhau.",
+        "modernMechanismBridgeVi": "Khớp với nhịp làm việc hai pha: giai đoạn triển khai tăng tốc xen kẽ giai đoạn chuẩn hóa và nghỉ hồi phục."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-the-dung-hl",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "體用交",
+        "glyphSimplified": "体用交",
+        "sourceQuote": "體無定用，惟變是用。用無定體，惟化是體。體用交而人物之道于是乎備矣。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p4:1316-1350",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十一",
+        "pageOrComment": 4,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "底层结构与外部功用相互转化的动态关系。",
+        "modernFalseFriendZh": "现代常将“体”与“用”切为死板二分，原典指出二者随情境变化互为条件。"
+      },
+      "viet": {
+        "hanViet": "Thể dụng giao",
+        "thuanVietNgan": "Nền cấu trúc và công năng chuyển hóa lẫn nhau"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, một cấu trúc nền không cố định mãi một công dụng mà tùy biến theo thay đổi; công dụng khi lặp lại thành công cũng định hình lại cấu trúc mới.",
+        "falseFriendVi": "Dễ hiểu cứng nhắc như mối quan hệ một chiều cố định trong các công thức ứng dụng sơ cấp.",
+        "modernMechanismBridgeVi": "Tương ứng với kiến trúc mô-đun linh hoạt: nền lõi tái sử dụng cho nhiều kịch bản, phản hồi thực tế quay lại tinh chỉnh lõi."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-tam-tich",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "心跡",
+        "glyphSimplified": "心迹",
+        "sourceQuote": "用也者，心也。體也者，跡也。心跡之間有權存焉者，聖人之事也。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p4:3272-3302",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十一",
+        "pageOrComment": 4,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "内在意图考量与外在留下轨迹之间的权衡。",
+        "modernFalseFriendZh": "现代易只评判结果迹或动机心，邵雍强调二者之间存在审时度势的“权”。"
+      },
+      "viet": {
+        "hanViet": "Tâm tích",
+        "thuanVietNgan": "Cân đối giữa động cơ bên trong và dấu vết bên ngoài"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, tâm là mục tiêu sống động bên trong, tích là hành động và kết quả hiện ra bên ngoài; người khôn ngoan biết cân chỉnh ở khoảng giữa.",
+        "falseFriendVi": "Dễ nhầm thành khái niệm dấu ấn tinh thần mơ hồ hoặc soi xét hình thức tách rời động cơ.",
+        "modernMechanismBridgeVi": "Tương ứng với việc gắn liền tầm nhìn dài hạn với bằng chứng đầu ra kiểm chứng được bằng số liệu."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-huu-vo-chi-cuc",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "有無之極",
+        "glyphSimplified": "有无之极",
+        "sourceQuote": "四者有體也，而其一者無體也，是謂有無之極也。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:32-54",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十三",
+        "pageOrComment": 6,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "显性组件与隐性母体并存的系统边界。",
+        "modernFalseFriendZh": "现代易忽视“无体”的规则空间，只盯着看得见的实体资源。"
+      },
+      "viet": {
+        "hanViet": "Hữu vô chi cực",
+        "thuanVietNgan": "Ranh giới giữa phần hữu hình và nguyên lý vô hình"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, bốn thành phần biểu hiện có hình khối rõ ràng nhưng vẫn xoay quanh một trục nguyên lý vô hình làm gốc.",
+        "falseFriendVi": "Dễ đọc thành ngôn từ siêu hình khó áp dụng; thực chất nói về mối quan hệ giữa sản phẩm hữu hình và kiến trúc nền.",
+        "modernMechanismBridgeVi": "Khớp với thiết kế hệ thống hiện đại: các mô-đun hiển thị đều tuân theo một chuẩn giao thức vô hình thống nhất phía sau."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-thuong-hanh-thuong-ngon",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "尚行尚言",
+        "glyphSimplified": "尚行尚言",
+        "sourceQuote": "夫天下將治，則人必尚行也。天下將亂，則人必尚言也。尚行，則篤實之風行焉。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:959-995",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十二",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "系统健康度可通过重实干还是重空谈来判别。",
+        "modernFalseFriendZh": "现代常以为会说即领先指标，原典直言过度尚言往往是秩序松动的征兆。"
+      },
+      "viet": {
+        "hanViet": "Thượng hành thượng ngôn",
+        "thuanVietNgan": "Trọng thực làm hay trọng lời nói suông"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, khi xã hội đi lên người ta đề cao hành động chắc chắn; khi suy giảm lời hoa mỹ và ngụy biện sẽ lấn át thực chất.",
+        "falseFriendVi": "Không phải phủ nhận truyền thông hay thuyết trình; điều đáng cảnh báo là văn hóa chỉ nói mà không có đầu ra thật.",
+        "modernMechanismBridgeVi": "Tương ứng với chỉ báo sức khỏe tổ chức: đánh giá bằng kết quả nghiệm thu được thay vì mức độ ồn ào trong cuộc họp."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-thuyet-ly-du-thuat",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "理與術",
+        "glyphSimplified": "理与术",
+        "sourceQuote": "天下之數出於理，違乎理則入於術。世人以數而入術，故失於理也。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:8325-8355",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十三",
+        "pageOrComment": 6,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "技术技巧必须服从底层客观原理，否则流于诡术。",
+        "modernFalseFriendZh": "现代易把算法参数本身当作真理，邵雍警告脱离原理的纯技巧只会越走越偏。"
+      },
+      "viet": {
+        "hanViet": "Lý dữ thuật",
+        "thuanVietNgan": "Kỹ thuật rời xa nguyên lý sẽ lệch thành mẹo vặt"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, mọi phép tính đều bắt nguồn từ lý lẽ tự nhiên; nếu chỉ bám con số máy móc mà quên nguyên lý gốc thì sẽ lạc lối.",
+        "falseFriendVi": "Dễ nhầm chữ thuật thành công nghệ hiện đại nói chung; nghĩa ở đây là thủ thuật chắp vá thiếu nền tảng.",
+        "modernMechanismBridgeVi": "Khớp với kỷ luật khoa học dữ liệu: hiểu rõ giả định bài toán trước khi tối ưu mô hình hay tham số."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-vien-so",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "圓數",
+        "glyphSimplified": "圆数",
+        "sourceQuote": "圓數有一，方數有二，奇偶之義也。六即一也。十二即二也。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:4361-4388",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十三",
+        "pageOrComment": 6,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "象征循环运行与动态演进的奇数基模。",
+        "modernFalseFriendZh": "现代易将其混同为平面几何圆周率计算，邵雍借圆象表达天道周流不息。"
+      },
+      "viet": {
+        "hanViet": "Viên số",
+        "thuanVietNgan": "Mô hình số tròn biểu thị vận hành tuần hoàn"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, số tròn lấy một làm gốc và tiến theo bội sáu để mô phỏng các chu kỳ chuyển động lặp lại liên tục.",
+        "falseFriendVi": "Khác với hình học tính chu vi đơn thuần; đây là ký hiệu triết toán cho cấu trúc lặp khép kín.",
+        "modernMechanismBridgeVi": "Tương ứng với thiết kế vòng lặp phản hồi kín chạy theo chu kỳ đều đặn trong hệ thống tự động."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-phuong-so",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "方數",
+        "glyphSimplified": "方数",
+        "sourceQuote": "蓋圓者，《河圖》之數。方者，《洛書》之文。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:4316-4337",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十三",
+        "pageOrComment": 6,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "象征空间结构与层级划分的偶数矩阵。",
+        "modernFalseFriendZh": "现代易误当普通方形面积公式，原义重在刻画稳定边界与位置秩序。"
+      },
+      "viet": {
+        "hanViet": "Phương số",
+        "thuanVietNgan": "Mô hình số vuông biểu thị cấu trúc định vị"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, số vuông đối lập với số tròn: nếu tròn mô tả dòng chảy thời gian thì vuông mô tả khung phân vùng ổn định.",
+        "falseFriendVi": "Dễ hiểu nhầm thành khái niệm bình phương toán học thông thường.",
+        "modernMechanismBridgeVi": "Tương ứng với bảng ma trận phân vùng dữ liệu và ma trận phân quyền tĩnh theo vai trò."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-thi-duc-vien",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "蓍德圓",
+        "glyphSimplified": "蓍德圆",
+        "sourceQuote": "蓍德圓，以況天之數。故七七四十九也。五十者，存一而言之也。卦德方，以況地之數。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:5631-5670",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十三",
+        "pageOrComment": 6,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "动态推演工具保留余数，静态框架保持整洁。",
+        "modernFalseFriendZh": "现代常忽略“存一”背后的留白思想，只关注满格利用率。"
+      },
+      "viet": {
+        "hanViet": "Thi đức viên",
+        "thuanVietNgan": "Công cụ linh hoạt luôn giữ lại một phần dư"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, bốn mươi chín thẻ tính từ năm mươi thể hiện phép ứng biến luôn giữ lại một điểm neo không tiêu hao hết.",
+        "falseFriendVi": "Dễ đọc thành nghi thức bói toán cổ xưa thay vì triết lý chừa biến số dự phòng trong mô hình.",
+        "modernMechanismBridgeVi": "Khớp với việc giữ biên sai số an toàn khi ước lượng tiến độ và tài nguyên dự án."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-nhat-the-tam-thap-nien",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "三十年為一世",
+        "glyphSimplified": "三十年为一世",
+        "sourceQuote": "吁，古者謂三十年為一世，豈徒然哉？俟化之必洽，教之必浹，民之情始可一變矣。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:3929-3966",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十二",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "社会风尚与组织文化的深层更替需要代际时间。",
+        "modernFalseFriendZh": "现代易期待短期运动立刻改掉根深蒂固的文化，邵雍指出文化熟成有物理周期。"
+      },
+      "viet": {
+        "hanViet": "Nhất thế tam thập niên",
+        "thuanVietNgan": "Chuyển hóa văn hóa cần độ trễ thế hệ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, một thế ba mươi năm được nhấn mạnh để nhắc rằng thay đổi nhận thức và tập quán sâu đòi hỏi thời gian đủ dài.",
+        "falseFriendVi": "Không phải lấy cớ chần chừ; đây là phép hiệu chỉnh kỳ vọng thực tế với tốc độ thấm của giáo dục và văn hóa.",
+        "modernMechanismBridgeVi": "Tương ứng với nguyên tắc đo lường cải cách tổ chức theo nhiều quý và nhiều năm thay vì đòi kết quả tức thì."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-hoang-de-vuong-ba",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "皇帝王伯",
+        "glyphSimplified": "皇帝王伯",
+        "sourceQuote": "皇、帝、王、伯者，《易》之體也。虞、夏、商、周者，《書》之體也。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p4:3142-3174",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十一",
+        "pageOrComment": 4,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "四种不同治理机制与激励工具的演进阶梯。",
+        "modernFalseFriendZh": "现代易误读为赞美古帝王，邵雍其实用四阶区分道化、德教、功政与力争。"
+      },
+      "viet": {
+        "hanViet": "Hoàng đế vương bá",
+        "thuanVietNgan": "Bốn nấc cơ chế điều hành từ tự nhiên đến cưỡng chế"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, bốn hình thái biểu thị bốn mức quản trị: dẫn dắt bằng giá trị tự nhiên, bằng gương mẫu đức độ, bằng chính sách công ích hay bằng sức mạnh cạnh tranh.",
+        "falseFriendVi": "Cần gỡ vỏ tôn hiệu quân chủ phong kiến để rút ra đúng bốn phong cách lãnh đạo phổ quát.",
+        "modernMechanismBridgeVi": "Tương ứng với bốn tầng quản trị doanh nghiệp: văn hóa tự giác, chuẩn mực nghề nghiệp, quy trình thưởng phạt và kiểm soát quyền lực."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-thuong-chinh-dao",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "正道",
+        "glyphSimplified": "正道",
+        "sourceQuote": "不曰君君行君事，臣行臣事，父行父事，子行子事，夫行夫事，妻行妻事，君子行君子事，小人行小人事，中國行中國事，夷狄行夷狄事，謂之正道。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:2418-2484",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十二",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "各方清晰履职、不越位失位即系统健康正道。",
+        "modernFalseFriendZh": "现代易把“正道”理解成单一道德说教，原义核心是职责边界清晰与角色对齐。"
+      },
+      "viet": {
+        "hanViet": "Chính đạo",
+        "thuanVietNgan": "Mỗi vai trò làm đúng phần việc của mình"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, trật tự tốt không đến từ khẩu hiệu phe phái mà khi từng vai trò thực hiện trọn vẹn trách nhiệm đúng vị trí.",
+        "falseFriendVi": "Dễ hiểu nhầm thành bảo thủ phân biệt đẳng cấp; nghĩa cốt lõi khi chuyển hóa là tách bạch quyền hạn và trách nhiệm.",
+        "modernMechanismBridgeVi": "Khớp trực tiếp với mô hình phân định rõ trách nhiệm thực thi, duyệt và kiểm toán độc lập trong đội kỹ thuật."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-hoang-cuc-tu-phu",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "四府",
+        "glyphSimplified": "四府",
+        "sourceQuote": "春為生物之府， 夏為長物之府，秋為收物之府，冬為藏物之府。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p4:2328-2357",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十一",
+        "pageOrComment": 4,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "生、长、收、藏四阶段闭合周期模型。",
+        "modernFalseFriendZh": "现代常只追“生”与“长”而轻视“收”与“藏”，造成资源耗竭。"
+      },
+      "viet": {
+        "hanViet": "Tứ phủ",
+        "thuanVietNgan": "Bốn kho giai đoạn: sinh, trưởng, thu, tàng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, mọi sự vật vận hành trọn vẹn qua bốn mùa: khởi tạo, phát triển mạnh, thu hoạch chọn lọc và cất giữ tái tạo.",
+        "falseFriendVi": "Dễ coi thu gọn và tích trữ là thụt lùi; thực tế chúng bảo vệ năng lượng cho chu kỳ kế tiếp.",
+        "modernMechanismBridgeVi": "Tương ứng với vòng đời sản phẩm và chu kỳ quý: thử nghiệm, tăng tốc, chuẩn hóa chốt lời và bảo trì trả nợ kỹ thuật."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-dai-so-bat-tuc",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "大數不足小數盈",
+        "glyphSimplified": "大数不足小数盈",
+        "sourceQuote": "大數不足而小數常盈者，何也？以其大者不可見，而小者可見也。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:235-264",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十三",
+        "pageOrComment": 6,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "宏观边界常有留白不可尽见，微观细节则可穷举计数。",
+        "modernFalseFriendZh": "现代常犯相反错误：企图用微观精确小数去强行掩盖宏观未知。"
+      },
+      "viet": {
+        "hanViet": "Đại số bất túc tiểu số doanh",
+        "thuanVietNgan": "Khung lớn ẩn giới hạn, chi tiết nhỏ dễ dư"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, ở cấp độ vĩ mô luôn tồn tại phần chưa quan sát hết trong khi các đơn vị nhỏ phía dưới hiện rõ và đếm đầy.",
+        "falseFriendVi": "Dễ nhầm chữ đại số với bộ môn đại số toán học hiện đại.",
+        "modernMechanismBridgeVi": "Tương ứng với nguyên tắc hoạch định chiến lược: nắm chặt chỉ số nhỏ đo được nhưng tôn trọng độ bất định vĩ mô."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-tu-tri-tinh",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "性情形體",
+        "glyphSimplified": "性情形体",
+        "sourceQuote": "暑寒晝夜者，變乎性情形體者也。雨風露雷者，化乎走飛草木者也。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:4490-4520",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十二",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "从内在气质到外在形态的四层演化映射。",
+        "modernFalseFriendZh": "现代常把“性情”合为一词谈脾气，原典将其拆为四个递进观测维度。"
+      },
+      "viet": {
+        "hanViet": "Tính tình hình thể",
+        "thuanVietNgan": "Bốn tầng từ bản chất đến biểu hiện vật lý"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, bốn yếu tố đại diện bốn lớp biến đổi do môi trường tác động từ sâu nhất (bản tính) đến dễ thấy nhất (hình dáng, cơ thể).",
+        "falseFriendVi": "Dễ hiểu hẹp thành tính cách nóng nảy hay hiền lành thông thường.",
+        "modernMechanismBridgeVi": "Khớp với khung phân tích bốn tầng: giá trị lõi, phản ứng cảm xúc, hành vi quan sát được và dấu hiệu thể trạng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-lich-phap-lich-ly",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "曆法曆理",
+        "glyphSimplified": "历法历理",
+        "sourceQuote": "曆不能無差。今之學曆者，但知曆法，不知曆理。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:15134-15156",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十三",
+        "pageOrComment": 6,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "操作规则必有误差，须懂底层规律才能校准偏差。",
+        "modernFalseFriendZh": "现代易迷信旧报表公式零误差，忽视定期校准机制。"
+      },
+      "viet": {
+        "hanViet": "Lịch pháp lịch lý",
+        "thuanVietNgan": "Hiểu nguyên lý để tự hiệu chỉnh sai số công cụ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, không một bộ quy tắc tính toán nào tránh khỏi sai số tích lũy; phải hiểu nguyên lý gốc mới sửa đúng lúc.",
+        "falseFriendVi": "Dễ hiểu nhầm thành chuyên môn thiên văn lịch cũ không liên quan đời sống.",
+        "modernMechanismBridgeVi": "Tương ứng với việc định kỳ kiểm chuẩn lại mô hình dự báo thay vì tin mù vào số liệu quá khứ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-bat-bien-nang-bien",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "不變能變",
+        "glyphSimplified": "不变能变",
+        "sourceQuote": "故萬物變易，而四者不變也。夫惟不變，是以能變也。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:3802-3826",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十三",
+        "pageOrComment": 6,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "正因核心锚点稳定不变，外层系统才能安全演化。",
+        "modernFalseFriendZh": "现代常误以为敏捷变革意味着一切皆可随时推翻。"
+      },
+      "viet": {
+        "hanViet": "Bất biến năng biến",
+        "thuanVietNgan": "Nhờ giữ lõi ổn định mới xoay chuyển linh hoạt"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, giữa muôn vàn biến đổi vẫn có bốn trục trụ không đổi; chính sự ổn định của trụ lõi tạo điều kiện cho biến hóa không tan rã.",
+        "falseFriendVi": "Dễ coi chữ bất biến là cứng nhắc bảo thủ; thực chất nó là điều kiện để thay đổi an toàn.",
+        "modernMechanismBridgeVi": "Khớp trực tiếp với kiến trúc phần mềm sạch: giữ hợp đồng giao diện bất biến để thay nóng tầng triển khai bên dưới."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "ha-lac-co-kim-quan",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "古今觀",
+        "glyphSimplified": "古今观",
+        "sourceQuote": "以今觀今，則謂之今矣。以後觀今，則今亦謂之古矣。",
+        "sourceUrn": "urn:yi:wikisource:hoang-cuc-kinh-the:p4:4808-4832",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十一",
+        "pageOrComment": 4,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "时间视角具有相对性，需借长周期校准当下决策。",
+        "modernFalseFriendZh": "现代易陷入近因偏差，把眼下波动误作永恒定局。"
+      },
+      "viet": {
+        "hanViet": "Cổ kim quan",
+        "thuanVietNgan": "Nhìn hiện tại từ góc độ tương lai xa hơn"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hoàng Cực Kinh Thế, khái niệm xưa và nay thay đổi tùy điểm đứng quan sát; lùi lại nhìn hiện tại như lịch sử giúp giảm hoảng loạn ngắn hạn.",
+        "falseFriendVi": "Dễ đọc thành câu văn cảm thán hoài cổ; nghĩa gốc là công cụ điều chỉnh thiên kiến thời điểm.",
+        "modernMechanismBridgeVi": "Tương ứng với tư duy nhìn ngược từ tương lai năm năm để đánh giá mức độ quan trọng thật của một vấn đề hôm nay."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-trung-hoa",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "中和",
+        "glyphSimplified": "中和",
+        "sourceQuote": "要以中和为贵。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:4227-4234",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷二",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "四柱五行力量不过旺、不过衰的动态均衡。",
+        "modernFalseFriendZh": "现代常把命理“中和”与儒家修养“中和”混为一谈，前者重在五行生克配平，后者重在情绪节度。"
+      },
+      "viet": {
+        "hanViet": "Trung hòa",
+        "thuanVietNgan": "Cân bằng lực giữa các hành trong lá số"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, ngũ hành dù thiên dương hay thiên âm đều quý sự nâng đỡ điều tiết để không cực đoan hóa làm suy yếu cấu trúc.",
+        "falseFriendVi": "Khác với khái niệm trung hòa nội tâm trong Trung Dung; ở Bát Tự đây là trạng thái cân đối trọng số giữa các yếu tố tương tác.",
+        "modernMechanismBridgeVi": "Tương ứng với nguyên tắc cân bằng danh mục nguồn lực: không dồn hết sức vào một mũi nhọn gây quá tải đứt gãy."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-nguyen-hoi",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "元會",
+        "glyphSimplified": "元会",
+        "sourceQuote": "戊辰、戊戌不为冲，土得正位，干守元会也。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p1:13644-13664",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷一",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "干支特定组合下守住本位而不以对冲论破的特殊概念。",
+        "modernFalseFriendZh": "现代常把“元会”直接套用邵雍十二万九千六百年之“元会运世”，两者含义与尺度完全不同。"
+      },
+      "viet": {
+        "hanViet": "Nguyên hội",
+        "thuanVietNgan": "Thế đứng vững bản vị trong tổ hợp can chi"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, hai trụ Mậu Thìn và Mậu Tuất giữ chính vị của hành thổ nên thiên can bảo toàn thế hội tụ thay vì coi là xung vỡ đơn thuần.",
+        "falseFriendVi": "Rất dễ nhầm lẫn với hệ đếm chu kỳ lịch sử vĩ mô nguyên hội vận thế trong Hoàng Cực Kinh Thế.",
+        "modernMechanismBridgeVi": "Tương ứng với trường hợp hai bộ phận tưởng đối nghịch nhưng cùng chung nguyên tắc lõi nên tạo thành nền tảng kiên cố."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-tai-cuc-quy",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "太極貴",
+        "glyphSimplified": "太极贵",
+        "sourceQuote": "太极者，太初也，始也，物造于初为太极，成也，收也，",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:10593-10618",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷三",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "干支各归其始与终、闭环相保的神煞象征。",
+        "modernFalseFriendZh": "现代易与《皇极经世》宇宙二进制分化之“太极”混淆；命理太极贵专指五行各有起点与归宿。"
+      },
+      "viet": {
+        "hanViet": "Thái cực quý",
+        "thuanVietNgan": "Biểu tượng khép kín có khởi đầu và nơi quy tụ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, thái cực quý nhấn sự bảo toàn trọn vẹn từ khâu khởi sinh đến khâu thu giữ của từng hành theo vị trí địa chi.",
+        "falseFriendVi": "Khác với khái niệm thái cực sinh lưỡng nghi trong Hoàng Cực Kinh Thế; ở đây là nhãn phân loại tương ứng can và chi.",
+        "modernMechanismBridgeVi": "Tương ứng với tư duy làm việc có đầu có đuôi: mở dự án luôn đi kèm phương án thu hồi và tổng kết rõ ràng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-khong-vong",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "空亡",
+        "glyphSimplified": "空亡",
+        "sourceQuote": "盖有是位而无禄，曰空；有支而无干，曰亡。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:13760-13780",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷三",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "六十甲子旬内十干配十二支所留下的两位空缺。",
+        "modernFalseFriendZh": "现代常把命理“空亡”直接等同紫微斗数星宫或凶兆绝症；原文提醒“空而有实”，不可一律判凶。"
+      },
+      "viet": {
+        "hanViet": "Không vong",
+        "thuanVietNgan": "Hai vị trí chi vắng mặt thiên can trong tuần"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, một tuần có mười can nhưng mười hai chi nên luôn dư hai chi chưa có can ghép; tuy nhiên sách nhấn không hẳn là xấu tuyệt đối.",
+        "falseFriendVi": "Khác với cơ chế sao Tuần Không làm biến tính tinh đẩu trong Tử Vi Đẩu Số; ở Bát Tự phải xét cả sự tương tác thực hay hư.",
+        "modernMechanismBridgeVi": "Tương ứng với khoảng trống nguồn lực định kỳ trong kế hoạch: cần nhận diện đúng chỗ thiếu để bù đắp thay vì hoảng loạn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-dich-ma",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "驛馬",
+        "glyphSimplified": "驿马",
+        "sourceQuote": "所谓驿马者，乃先天三合数也，先天寅七、午九、戌五，",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:2525-2550",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷三",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "由三合局推出的动态迁移与奔走位置参数。",
+        "modernFalseFriendZh": "现代易将命理“驿马”与六爻“占出门卦内驿马”混用，前者看出生三合静态结构，后者看当次问卦动爻与克门。"
+      },
+      "viet": {
+        "hanViet": "Dịch mã",
+        "thuanVietNgan": "Điểm kích hoạt sự di chuyển theo cục tam hợp"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, dịch mã được dựng từ phép tính tổ hợp ba chi để đánh dấu khuynh hướng dịch chuyển, thay đổi môi trường hay đi xa.",
+        "falseFriendVi": "Không phải bảo chứng chắc chắn phải xuất ngoại; khác với hào dịch mã động trong phép gieo quẻ Lục Hào xét việc ngắn hạn.",
+        "modernMechanismBridgeVi": "Tương ứng với tín hiệu chuyển đổi môi trường làm việc, công tác hoặc mở rộng kênh phân phối sang vùng mới."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-nap-am",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "納音",
+        "glyphSimplified": "纳音",
+        "sourceQuote": "纳音之法，同类娶妻，隔八生子，律吕相生之法也。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p1:2489-2512",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷一",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "借古代六十律吕音阶推演六十甲子五行属性的编码。",
+        "modernFalseFriendZh": "现代常把“海中金”“炉中火”字面迷信化，原典明言其法源自音律隔八相生。"
+      },
+      "viet": {
+        "hanViet": "Nạp âm",
+        "thuanVietNgan": "Hệ mã ngũ hành ghép cặp theo quy luật âm luật"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, sáu mươi cặp can chi được gom hai cặp một thành ba mươi lớp nạp âm theo nguyên lý âm luật cổ đại để phân biệt sắc thái tính chất.",
+        "falseFriendVi": "Dễ đọc sai các hình tượng ví von như vàng dưới biển theo nghĩa vật lý đen thay vì mã phân loại tính chất.",
+        "modernMechanismBridgeVi": "Tương ứng với một lớp nhãn phụ mô tả đặc tính mịn hơn của cùng một nhóm dữ liệu tổng quát."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-truong-sinh",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "長生",
+        "glyphSimplified": "长生",
+        "sourceQuote": "五行寄生十二宫：长生、沐浴、冠带、临官、帝旺、衰、",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:8748-8773",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷二",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "描述能量在十二个相位间循环演进的生命周期表。",
+        "modernFalseFriendZh": "现代易望文生义把“死、绝”判为灾难或短寿，实为周期能量低谷与蓄势节点。"
+      },
+      "viet": {
+        "hanViet": "Trường sinh",
+        "thuanVietNgan": "Khởi đầu chu kỳ năng lượng mười hai nấc"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, mười hai cung ký sinh là một vòng khép kín mô phỏng mức sinh trưởng, đạt đỉnh, chùng xuống rồi tái sinh.",
+        "falseFriendVi": "Cấm diễn giải chữ bệnh, tử, tuyệt như chẩn đoán y tế hay tuổi thọ thật; đó chỉ là tên gọi các pha của chu kỳ.",
+        "modernMechanismBridgeVi": "Khớp trực tiếp với đường cong vòng đời sản phẩm và nhịp năng lượng từ khởi sinh, tăng trưởng, bão hòa đến tái cấu trúc."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-luc-hop",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "六合",
+        "glyphSimplified": "六合",
+        "sourceQuote": "夫合者，和也，乃阴阳相和，其气自合。子寅辰午申戌六者为阳，丑卯已未酉亥六者为阴，是以一阴一阳和而谓之合。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:17735-17788",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷二",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C",
+        "sourceOcrNote": "Nguyên văn zh.wikisource.org in '丑卯已未酉亥' [sic: OCR sai từ '巳']; giữ nguyên văn để khớp SHA/offset gốc."
+      },
+      "hanThuong": {
+        "modernMandarin": "十二地支中六组阴阳相配、彼此牵合的关系。",
+        "modernFalseFriendZh": "现代常以为“合”必全吉，不知亦有合绊误事或合化失衡之可能。"
+      },
+      "viet": {
+        "hanViet": "Lục hợp",
+        "thuanVietNgan": "Sáu cặp địa chi âm dương gắn kết với nhau"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, sáu cặp chi âm dương tạo lực hút giữ ổn định, nhưng sách cũng xét kỹ bối cảnh xem sự gắn kết đó có trợ lực hay gây vướng bận.",
+        "falseFriendVi": "Dễ hiểu máy móc rằng hễ có chữ hợp là mọi việc đều suôn sẻ; trong thực tế hợp cũng có thể làm chậm phản ứng.",
+        "modernMechanismBridgeVi": "Tương ứng với liên minh chiến lược: tạo độ bền nhưng cần kiểm tra xem có ràng buộc làm mất tính linh hoạt không."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-tam-hop",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "三合",
+        "glyphSimplified": "三合",
+        "sourceQuote": "若三字缺一则化不成局，不可以三合化局论。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:18378-18398",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷二",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "生、旺、库三位齐备形成完整闭环协同局。",
+        "modernFalseFriendZh": "现代常误以为凑齐二字即完全等同三合局，原典强调三字缺一不可成完整化局。"
+      },
+      "viet": {
+        "hanViet": "Tam hợp",
+        "thuanVietNgan": "Liên kết đủ ba khâu sinh, vượng và kho"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, một cục tam hợp kết nối trọn ba pha khởi phát, đỉnh cao và thu gom tích trữ nên tạo ra sức mạnh hệ thống rất bền.",
+        "falseFriendVi": "Dễ ngộ nhận chỉ cần hai chi bất kỳ là đã đầy đủ lực như cục ba chi hoàn chỉnh.",
+        "modernMechanismBridgeVi": "Khớp với cấu trúc một đội ngũ tròn vai: đủ người mở nguồn, người bứt phá thực thi và người quản lý lưu trữ bảo toàn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-tam-hinh",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "三刑",
+        "glyphSimplified": "三刑",
+        "sourceQuote": "可见三刑要相等，更带三奇、贵人、天德为吉。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:22313-22335",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷二",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "特定三支间的高摩擦约束机制，失衡则伤、制衡可成权。",
+        "modernFalseFriendZh": "现代易见“刑”即恐慌判灾，原文明确指出配比均衡并有助力时反能成就纪律与高度。"
+      },
+      "viet": {
+        "hanViet": "Tam hình",
+        "thuanVietNgan": "Cơ chế ma sát mạnh cần sự cân bằng điều tiết"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, tam hình là tổ hợp tạo áp lực và kiểm soát gay gắt; nếu các lực tương xứng và có yếu tố hòa giải thì lại trở thành tính kỷ luật cao.",
+        "falseFriendVi": "Dễ hiểu cực đoan chữ hình thành tai nạn hoặc lao tù chắc chắn; nghĩa gốc nhấn cường độ ma sát và yêu cầu cân lực.",
+        "modernMechanismBridgeVi": "Tương ứng với cơ chế kiểm soát chéo nội bộ: quá gay gắt sẽ gây tê liệt, nhưng cân đối tốt giúp giữ chuẩn chất lượng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-luc-hai",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "六害",
+        "glyphSimplified": "六害",
+        "sourceQuote": "因昼夜阴阳之气感而六合。因六合而生六害，因六害而忌昼夜阴阳之气。六害者，十二支凌战之辰也。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:19639-19685",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷二",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "由六合关系被冲破所衍生的暗中摩擦与损耗。",
+        "modernFalseFriendZh": "现代常将“害”妖魔化为互相仇恨，实为竞争冲突或期望错位引起的隐性内耗。"
+      },
+      "viet": {
+        "hanViet": "Lục hại",
+        "thuanVietNgan": "Ma sát ngầm phát sinh khi quan hệ hợp bị xen ngang"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, lục hại hình thành từ sự đối chọi làm phá vỡ cặp lục hợp, biểu thị độ hao hụt tinh vi hơn so với xung đột trực diện.",
+        "falseFriendVi": "Dễ gán nhãn mê tín thành xung khắc tuyệt đối giữa người thân thay vì hiểu là điểm nghẽn giao tiếp cần để ý.",
+        "modernMechanismBridgeVi": "Tương ứng với chi phí ma sát ngầm trong phối hợp khi một bên thứ ba làm lệch cam kết đã thỏa thuận."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-hoa-cai",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "華蓋",
+        "glyphSimplified": "华盖",
+        "sourceQuote": "喻如宝盖，天有此星，其形如盖，常覆乎大帝之座，故以三合底处得库谓之华盖。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:19050-19087",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷二",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "居三合墓库位，象征沉潜、独立思辨与艺术研究倾向。",
+        "modernFalseFriendZh": "现代常片面解读为“孤苦无依”，原典同时指出其与印星相配可成学问与专精格局。"
+      },
+      "viet": {
+        "hanViet": "Hoa cái",
+        "thuanVietNgan": "Dấu hiệu ưa tĩnh lặng, nghiên cứu và độc lập"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, hoa cái đặt ở vị trí kho của tam hợp, gợi nhu cầu chiêm nghiệm riêng tư và khuynh hướng chuyên sâu về học thuật hay nghệ thuật.",
+        "falseFriendVi": "Dễ đọc một chiều thành lời nguyền cô độc cả đời, bỏ sót mặt mạnh là chiều sâu tập trung và khả năng tự học.",
+        "modernMechanismBridgeVi": "Tương ứng với mẫu nhân sự chuyên gia độc lập: cần không gian yên tĩnh làm việc sâu hơn là họp nhóm liên tục."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-tuong-tinh",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "將星",
+        "glyphSimplified": "将星",
+        "sourceQuote": "将星者，如将札中军也，故以三合中位谓之将星；",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:19023-19045",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷二",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "三合局中枢旺位，象征统筹与定盘协调力。",
+        "modernFalseFriendZh": "现代易将其夸张为必握兵权，实指处在系统中心承担稳盘与拍板的角色。"
+      },
+      "viet": {
+        "hanViet": "Tướng tinh",
+        "thuanVietNgan": "Điểm trung tâm điều phối của cục tam hợp"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, tướng tinh nằm đúng vị trí trung quân của ba chi hợp lại, đòi hỏi sự đi kèm của nguồn lực phụ trợ thì mới phát huy sức dẫn dắt.",
+        "falseFriendVi": "Cần bỏ nghĩa võ tướng phong kiến; trọng tâm là năng lực đứng mũi chịu sào ở tâm điểm hệ thống.",
+        "modernMechanismBridgeVi": "Tương ứng với vai trò quản lý điều phối dự án giữ nhịp kết nối giữa các nhánh chuyên môn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-ham-tri",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "咸池",
+        "glyphSimplified": "咸池",
+        "sourceQuote": "故五行沐浴之地，名咸池。是取日人之义，万物暗昧之时。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:19380-19407",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷二",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C",
+        "sourceOcrNote": "Nguyên văn zh.wikisource.org in '是取日人之义' [sic: OCR sai từ '日入']; giữ nguyên văn để khớp SHA/offset gốc."
+      },
+      "hanThuong": {
+        "modernMandarin": "十二宫沐浴位，代表敏感、表达魅力与边界考验。",
+        "modernFalseFriendZh": "现代俗称“桃花”常只作贬义绯闻论，忽略其本源是日入能量波动期与人际吸引力。"
+      },
+      "viet": {
+        "hanViet": "Hàm trì",
+        "thuanVietNgan": "Pha nhạy cảm dễ thu hút nhưng cần giữ ranh giới"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, hàm trì ứng với cung mộc dục, khi năng lượng mới ra khỏi điểm sinh còn chưa ổn định nên dễ bị cảm xúc và môi trường cuốn đi.",
+        "falseFriendVi": "Tránh dán nhãn đạo đức chụp mũ; nên hiểu đây là giai đoạn cần kỷ luật ranh giới khi sức hút giao tiếp tăng cao.",
+        "modernMechanismBridgeVi": "Tương ứng với giai đoạn sản phẩm hoặc cá nhân nổi tiếng nhanh, cần quản trị danh tiếng và ranh giới quan hệ chặt chẽ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-thien-at-quy-nhan",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "天乙貴人",
+        "glyphSimplified": "天乙贵人",
+        "sourceQuote": "其神最尊贵，所至之处，一切凶煞隐然而避。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:6194-6215",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷三",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "象征关键时刻获得外部支持、制度缓冲或良师指点。",
+        "modernFalseFriendZh": "现代易把“贵人”理解为坐等别人施舍救命，原义更看重是否身处正道与得力时机。"
+      },
+      "viet": {
+        "hanViet": "Thiên ất quý nhân",
+        "thuanVietNgan": "Điểm tựa hỗ trợ giúp giảm nhẹ rủi ro"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, thiên ất là biểu tượng trợ lực lớn nhất trong các thần sát nhưng vẫn chia ngày đêm và thời điểm phù hợp mới thật sự phát huy.",
+        "falseFriendVi": "Dễ hiểu nhầm thành ỷ lại chờ người giúp thay vì chủ động xây uy tín để thu hút đối tác chất lượng.",
+        "modernMechanismBridgeVi": "Tương ứng với mạng lưới cố vấn uy tín và cơ chế hỗ trợ dự phòng kích hoạt khi gặp sự cố lớn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-thien-duc",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "天德",
+        "glyphSimplified": "天德",
+        "sourceQuote": "夫德者，利物济人、掩凶作善之谓也。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:9356-9373",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷三",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "象征宽厚容错、化解摩擦与修复善意的缓冲机制。",
+        "modernFalseFriendZh": "现代易误以为有“天德”就可肆意冒进，其实它强调以利他守正来消解隐患。"
+      },
+      "viet": {
+        "hanViet": "Thiên đức",
+        "thuanVietNgan": "Lực đệm thiện lành giúp hóa giải xung đột"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, chữ đức trước hết là hành vi có lợi cho người khác và giữ chừng mực để biến tình huống xấu thành ổn thỏa.",
+        "falseFriendVi": "Không phải lá bùa miễn trừ hậu quả cho quyết định liều lĩnh hay thiếu kỷ luật.",
+        "modernMechanismBridgeVi": "Tương ứng với uy tín đạo đức tích lũy lâu năm giúp doanh nghiệp nhận được sự bao dung khi mắc sai sót nhỏ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-nguyet-duc",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "月德",
+        "glyphSimplified": "月德",
+        "sourceQuote": "月德者，乃三合所照之方，日月会合之辰，",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:9531-9550",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷三",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "随季节三合规律出现的正向协调气势。",
+        "modernFalseFriendZh": "现代常将其与神秘护身符等同，原义依托节气三合周期展现明朗协作条件。"
+      },
+      "viet": {
+        "hanViet": "Nguyệt đức",
+        "thuanVietNgan": "Sự trợ lực hài hòa theo mùa của cục tam hợp"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, nguyệt đức bắt nguồn từ phương chiếu của ba chi hợp lại trong tháng, tạo nền thuận lợi cho việc sửa sai và hợp tác.",
+        "falseFriendVi": "Dễ bị đọc theo hướng bùa chú may rủi thay vì nhìn như cấu trúc trợ lực theo chu kỳ tháng.",
+        "modernMechanismBridgeVi": "Tương ứng với thời điểm môi trường ngành và lịch mùa vụ thuận lợi để hàn gắn đối tác hoặc triển khai kế hoạch mới."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-kiep-sat",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "劫煞",
+        "glyphSimplified": "劫煞",
+        "sourceQuote": "劫者，夺也，自外夺之之谓夺；亡者，失也，自内失之之谓亡。劫在五行绝处，亡在五行临官，俱属寅申巳亥。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:12722-12772",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷三",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "对应外部突然冲击与争夺损耗的风险点。",
+        "modernFalseFriendZh": "现代易闻“劫”色变，原书同时列出配官印时的刚直担当之用。"
+      },
+      "viet": {
+        "hanViet": "Kiếp sát",
+        "thuanVietNgan": "Điểm cảnh báo hao hụt do tác động bên ngoài"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, kiếp chỉ sự tổn thất phát sinh từ lực bên ngoài khi một hành rơi vào điểm suy nhất, nên cần phòng bị và ràng buộc rõ ràng.",
+        "falseFriendVi": "Tránh gieo rắc lo âu định mệnh; sách gốc ghi rõ khi đi kèm cấu trúc quản lý tốt lại tạo khí phách quyết đoán.",
+        "modernMechanismBridgeVi": "Tương ứng với rủi ro cạnh tranh bên ngoài, đứt gãy chuỗi cung ứng hoặc mất khách hàng nếu thiếu hàng rào bảo vệ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-vong-than",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "亡神",
+        "glyphSimplified": "亡神",
+        "sourceQuote": "亡者，失也，自内失之之谓亡。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:12736-12751",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷三",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "对应内部疏漏、注意力涣散导致的无形流失。",
+        "modernFalseFriendZh": "现代常误读成死亡兆头，原文严格定义为“由内而失”的损耗机制。"
+      },
+      "viet": {
+        "hanViet": "Vong thần",
+        "thuanVietNgan": "Rủi ro thất thoát phát sinh từ chính bên trong"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, đối lập với kiếp sát đến từ bên ngoài, vong thần chỉ sự mất mát âm thầm xuất phát từ chủ quan hoặc quản lý lỏng lẻo nội bộ.",
+        "falseFriendVi": "Cấm diễn giải chữ vong thành cái chết; nghĩa gốc thuần túy chỉ hiện tượng rò rỉ hoặc sai lầm từ nội tại.",
+        "modernMechanismBridgeVi": "Tương ứng với lãng phí ngân sách nội bộ, bỏ sót đầu việc hoặc mất kiểm soát thông tin từ bên trong tổ chức."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-duong-nhan-sat",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "羊刃",
+        "glyphSimplified": "羊刃",
+        "sourceQuote": "禄过则刃生；功成当退不退则过，越其分如羊之在刃，言有伤也。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:13326-13356",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷三",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "能量越过合理极点后产生的锋利双刃风险。",
+        "modernFalseFriendZh": "现代常把羊刃只看作暴戾凶星，原文精辟点出其本质是“功成当退不退”的过载问题。"
+      },
+      "viet": {
+        "hanViet": "Dương nhẫn sát",
+        "thuanVietNgan": "Sức mạnh quá giới hạn thành con dao hai lưỡi"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, khi đạt tới đỉnh thành công mà không biết tiết chế đúng lúc thì lực mạnh vượt chuẩn hóa thành nguy cơ tự gây thương tích.",
+        "falseFriendVi": "Không phải nhãn số phận hung bạo; sách gốc coi nó là quy luật quá tải khi thiếu điểm dừng.",
+        "modernMechanismBridgeVi": "Tương ứng với đội ngũ hoặc dự án tăng nóng vượt công suất vận hành: nếu không hãm phanh tối ưu dễ gãy đổ chất lượng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-khoi-cuong",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "魁罡",
+        "glyphSimplified": "魁罡",
+        "sourceQuote": "辰为天罡，戌为河魁，乃阴阳绝灭之地，故名。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p5:8643-8665",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷六",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E5%85%AD"
+      },
+      "hanThuong": {
+        "modernMandarin": "象征性格果断刚毅、偏好极简执规且忌讳摇摆冲突。",
+        "modernFalseFriendZh": "现代易把“阴阳绝灭”解读为厄运，原书强调其聪明果决、忌混杂牵绊。"
+      },
+      "viet": {
+        "hanViet": "Khôi cương",
+        "thuanVietNgan": "Khí chất quyết đoán, dứt khoát và giữ kỷ luật cao"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, tổ hợp khôi cương đại diện cho sự quyết liệt rõ ràng; khi gặp thêm quá nhiều lực đối xung hỗn tạp thì dễ sinh va chạm mạnh.",
+        "falseFriendVi": "Dễ hù dọa người đọc bằng cụm chữ cổ âm dương tuyệt diệt thay vì nêu đặc điểm tính cách cứng cỏi và cần môi trường rành mạch.",
+        "modernMechanismBridgeVi": "Tương ứng với nhà điều hành quyết đoán phù hợp tình huống khẩn cấp nhưng cần lắng nghe phản biện mềm dẻo hơn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-co-than",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "孤辰",
+        "glyphSimplified": "孤辰",
+        "sourceQuote": "进前一辰见寅为孤，退后一辰见戌为寡。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:17830-17848",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷三",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "按季节三方推得的独行与独立边界倾向。",
+        "modernFalseFriendZh": "现代常把它用来吓唬婚姻不幸，原书重点在于四季转换节点上的离群气态。"
+      },
+      "viet": {
+        "hanViet": "Cô thần",
+        "thuanVietNgan": "Khuynh hướng tự lập và giữ khoảng cách riêng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, cô thần nằm ở vị trí mở đầu mùa mới bên cạnh ba chi phương mùa, gợi trạng thái ít dựa dẫm và thích tự quyết.",
+        "falseFriendVi": "Cấm dùng từ này để phán đoán đổ vỡ gia đình; nó chỉ nói đến xu hướng cần không gian tự chủ.",
+        "modernMechanismBridgeVi": "Tương ứng với phong cách làm việc thiên về cá nhân tự chủ, cần chủ động lên lịch kết nối đội nhóm để tránh tách rời."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-qua-tu",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "寡宿",
+        "glyphSimplified": "寡宿",
+        "sourceQuote": "皆阴阳支离之神，四时代谢之方。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:17921-17937",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷三",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "季节交替末位，象征收敛情绪与审慎择交。",
+        "modernFalseFriendZh": "现代常误读为注定孤寡终身，实为换季阶段偏向内省与少言的象征。"
+      },
+      "viet": {
+        "hanViet": "Quả tú",
+        "thuanVietNgan": "Pha khép lại mùa cũ thiên về thu mình quan sát"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, quả tú gắn với vị trí khép cuối một mùa khi dòng khí thu gọn lại, đối ứng với cô thần ở đầu mùa.",
+        "falseFriendVi": "Không phải bản án cô đơn suốt đời; chỉ là tín hiệu cần mở lòng trao đổi đúng lúc.",
+        "modernMechanismBridgeVi": "Tương ứng với chu kỳ khép lại dự án để tĩnh tâm nghiệm thu nội bộ trước khi mở sang vòng hợp tác mới."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-hoc-duong",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "學堂",
+        "glyphSimplified": "学堂",
+        "sourceQuote": "夫学堂者，如人读书之在学堂；词馆者，如今官翰林，谓之词馆，取其学业精专，文章出类。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:11007-11049",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷三",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "长生与临官位象征专注精深的学习吸收环境。",
+        "modernFalseFriendZh": "现代易把“学堂”理解为必拿高学历文凭，原义强调学业专精与表达扎实。"
+      },
+      "viet": {
+        "hanViet": "Học đường",
+        "thuanVietNgan": "Vị trí thuận lợi cho tự học và trau dồi chuyên môn"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, học đường gắn với cung trường sinh của hành bản mệnh, chỉ nơi nuôi dưỡng sự tập trung và đào sâu tay nghề.",
+        "falseFriendVi": "Không bảo đảm tự động đỗ đạt nếu không rèn luyện và tránh sao nhãng xung phá.",
+        "modernMechanismBridgeVi": "Tương ứng với môi trường học tập có cố vấn và kỷ luật rèn nghề liên tục giúp nâng cao năng lực lõi."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-kim-du",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "金輿",
+        "glyphSimplified": "金舆",
+        "sourceQuote": "舆者，车也，金者，贵之义也，譬之君子居官得禄，须坐车以载之。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:2312-2343",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷三",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
+      },
+      "hanThuong": {
+        "modernMandarin": "位居禄前二辰，比喻支撑成果稳步前行的载体工具。",
+        "modernFalseFriendZh": "现代常误作必然拥有豪车豪宅，原义强调“得禄之后需要载体承载”。"
+      },
+      "viet": {
+        "hanViet": "Kim dư",
+        "thuanVietNgan": "Phương tiện và nền tảng nâng đỡ thành quả"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, hình ảnh xe vàng đi kèm bổng lộc nhắc rằng sau khi tạo được nguồn lực thì phải có cấu trúc chở giữ thì mới bền vững.",
+        "falseFriendVi": "Đừng hiểu theo nghĩa đen là chắc chắn sở hữu xe sang; cốt lõi là hệ thống nâng đỡ giúp giữ phong độ ôn hòa.",
+        "modernMechanismBridgeVi": "Tương ứng với công cụ tự động hóa và hệ thống vận hành chuẩn giúp mở rộng kết quả mà không kiệt sức."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-thai-nguyen",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "胎元",
+        "glyphSimplified": "胎元",
+        "sourceQuote": "夫胎者，受形之始，故易乾知太始，以形言也；月者，成气之时，故传曰积日以为月，以气言也。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:10827-10871",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷二",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "关注系统正式成形前的孕育准备阶段。",
+        "modernFalseFriendZh": "现代易忽视前置准备周期，只看上线那刻的静态快照。"
+      },
+      "viet": {
+        "hanViet": "Thai nguyên",
+        "thuanVietNgan": "Giai đoạn ủ mầm hình thành trước khi xuất hiện"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, thai nguyên được coi là gốc rễ ban đầu; nếu phần nền này vững thì các bước sau dễ ổn định hơn.",
+        "falseFriendVi": "Không cần thần bí hóa phép tính ngày thụ thai; bài học cốt lõi là nhìn sâu về giai đoạn chuẩn bị trước vạch xuất phát.",
+        "modernMechanismBridgeVi": "Tương ứng với bước khảo sát, thiết kế kiến trúc và kiểm thử mầm trước khi chính thức tung sản phẩm ra thị trường."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-dai-van",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "大運",
+        "glyphSimplified": "大运",
+        "sourceQuote": "夫运者，人生之传舍。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:11365-11375",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷二",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "随时间推移而切换的阶段性外部环境窗口。",
+        "modernFalseFriendZh": "现代常把“走大运”误作天上掉馅饼或永久定局，原书比作人生暂住的驿站。"
+      },
+      "viet": {
+        "hanViet": "Đại vận",
+        "thuanVietNgan": "Chặng môi trường tạm thời kéo dài theo chu kỳ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, vận được ví như nhà trọ bên đường thay đổi mỗi mười năm: quan trọng là sự phù hợp giữa nền gốc và môi trường từng chặng.",
+        "falseFriendVi": "Không đồng nghĩa với trúng số hay định mệnh bất biến; chính vì là nhà trọ nên chặng nào cũng có thể chủ động chuẩn bị trước khi rời đi.",
+        "modernMechanismBridgeVi": "Tương ứng với các giai đoạn thị trường dài hạn đòi hỏi cập nhật chiến lược khớp bối cảnh thay vì giữ mãi công thức cũ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-dao-thuc",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "倒食",
+        "glyphSimplified": "倒食",
+        "sourceQuote": "倒食即偏印之谓，一名吞啖煞，食神最忌见之。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p5:23230-23251",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷六",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E5%85%AD"
+      },
+      "hanThuong": {
+        "modernMandarin": "过度内耗思维压制产出与创造力的失衡关系。",
+        "modernFalseFriendZh": "现代易望文生义以为饮食中毒，实指天印过强反克食神输出渠道。"
+      },
+      "viet": {
+        "hanViet": "Đảo thực",
+        "thuanVietNgan": "Tình trạng suy nghĩ chồng chéo cản trở đầu ra"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, khi yếu tố hấp thu hoặc phân tích quá mạnh lấn át khả năng tạo giá trị trực tiếp thì dòng sáng tạo và tài nguyên bị tắc nghẽn.",
+        "falseFriendVi": "Dễ hiểu nhầm nghĩa đen về chuyện ăn uống; thực chất đây là phép ẩn dụ về mất cân bằng giữa đầu vào và đầu ra.",
+        "modernMechanismBridgeVi": "Tương ứng với chứng tê liệt vì phân tích quá mức: nạp thêm nghiên cứu nhưng không chịu phát hành thành phẩm thật."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-tap-khi",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "雜氣",
+        "glyphSimplified": "杂气",
+        "sourceQuote": "四库各藏三件，乃天地不正之气，故以杂言也。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p5:24133-24154",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷六",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E5%85%AD"
+      },
+      "hanThuong": {
+        "modernMandarin": "四墓库内同时蕴藏多重潜在资源的复合状态。",
+        "modernFalseFriendZh": "现代易把“杂”贬义化为混乱劣质，原典指出其含官财印多重可能，重在疏通显露。"
+      },
+      "viet": {
+        "hanViet": "Tạp khí",
+        "thuanVietNgan": "Kho tổng hợp chứa nhiều tiềm năng chưa phân tách"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, bốn tháng cuối mùa chứa cùng lúc ba luồng khí nên cần chọn lọc yếu tố nào nổi trội để khai thác đúng trọng tâm.",
+        "falseFriendVi": "Khác với nghĩa lộn xộn vô dụng; đây là tập hợp nguồn lực đa dạng đòi hỏi thao tác phân loại rõ ràng.",
+        "modernMechanismBridgeVi": "Tương ứng với dữ liệu thô hoặc bộ kỹ năng đa ngành: cần tách nhãn rõ và kích hoạt đúng mục tiêu mới tạo giá trị."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    },
+    {
+      "id": "bat-tu-vuong-tuong-huu-tu-tu",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "旺相休囚死",
+        "glyphSimplified": "旺相休囚死",
+        "sourceQuote": "盛德乘时曰旺。如春木旺，旺则生火，火乃木之子，子乘父业，故火相；木用水生，生我者父母，今子嗣得时，登高明显赫之地，而生我者当知退矣，故水休。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:8270-8342",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "三命通會/卷二",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "按季节与角色联动衡量五级活跃度状态的动态模型。",
+        "modernFalseFriendZh": "现代易把“休、囚、死”当成永久淘汰，原典将其定义为随季节轮转的退场休整机制。"
+      },
+      "viet": {
+        "hanViet": "Vượng tướng hưu tù tử",
+        "thuanVietNgan": "Năm mức độ mạnh yếu theo đúng thời điểm"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội, khi một yếu tố đang ở đỉnh thời thế thì yếu tố sinh ra nó cần biết lui về nghỉ ngơi, còn yếu tố bị kìm chế thì tạm lắng chờ mùa mới.",
+        "falseFriendVi": "Tránh hiểu chữ hưu hay tử theo nghĩa chấm dứt mãi mãi; đó chỉ là bảng phân bổ mức ưu tiên năng lượng theo chu kỳ.",
+        "modernMechanismBridgeVi": "Khớp với quản trị danh mục sản phẩm theo mùa vụ: đẩy mạnh mảng đúng sóng, cho mảng vừa hoàn thành nhiệm vụ được nghỉ bảo trì."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w03",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W03"
+      }
+    }
+  ]
+}

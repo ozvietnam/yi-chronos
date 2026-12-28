@@ -1,0 +1,802 @@
+{
+  "schemaVersion": "1.0.0",
+  "orderId": "ORD-2026-12-28-YI-CORPUS-W01",
+  "generatedAt": "2026-12-28",
+  "licenseSpdx": "PUBLIC-DOMAIN",
+  "stats": {
+    "totalRules": 45,
+    "nguyenVanRules": 45,
+    "homonymBoundaryPairs": 5,
+    "rulesByCluster": {
+      "tu_vi_W01_T2": 15,
+      "chu_dich_mai_hoa_W01_T5": 15,
+      "tang_san_uyen_hai_W01_T8": 15
+    }
+  },
+  "rules": [
+    {
+      "id": "rule-tu-vi-01",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "titleVi": "Phân định đắc viên và thất độ trước khi luận kết cục",
+      "conditionVi": "Khi đánh giá bất kỳ chính tinh hoặc phụ tinh nào trong mười hai cung trên lá số Tử Vi.",
+      "outcomeMechanismVi": "Sao nhập đúng cung vị tương hợp (đắc viên, nhập miếu) thì phát huy trọn vẹn chức năng vốn có; ngược lại rơi vào cung lệch bản chất (thất độ) thì hiệu lực bị rỗng và phân tán.",
+      "exceptionVi": "Dù sao ở thế thất độ, nếu gặp cát hóa đồng hành hoặc tam phương tứ chính hội nhiều trợ tinh nâng đỡ vẫn có thể bù đắp và đạt mức trung bình khá.",
+      "sourceQuote": "須明其生剋之要，必詳乎得垣失度之分。",
+      "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:1923-1941",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD"
+    },
+    {
+      "id": "rule-tu-vi-02",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "titleVi": "Miếu vượng vẫn phải xét sinh khắc và cơ chế chế hóa",
+      "conditionVi": "Khi sao chủ tọa tại cung miếu vượng hoặc Mệnh đóng ở nhóm cường cung.",
+      "outcomeMechanismVi": "Độ sáng của sao mới là điều kiện nền; kết quả vận hành thực tế còn phụ thuộc quan hệ sinh khắc ngũ hành giữa sao với cung vị và cơ chế tiết chế xung lực.",
+      "exceptionVi": "Nếu sao tuy miếu vượng nhưng bị nhiều sát tinh cùng Hóa Kỵ xung phá trực diện mà thiếu cát tinh hóa giải, cấu trúc vẫn phát sinh biến động lớn.",
+      "sourceQuote": "星臨廟旺，再觀生剋之機。命坐強宮，細察制化之理。",
+      "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:2092-2116",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD"
+    },
+    {
+      "id": "rule-tu-vi-03",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "titleVi": "Chế phục sát tinh ở cung trọng yếu thay vì loại bỏ cực đoan",
+      "conditionVi": "Khi các sao xung lực mạnh xuất hiện tại cung trọng yếu cần tính quyết đoán hoặc đóng trực tiếp tại Mệnh Thân.",
+      "outcomeMechanismVi": "Ở vị trí trọng yếu, sát tinh cần cơ chế chế khắc và dẫn hướng đúng quy chuẩn để chuyển thành sức bật; nếu đóng đơn lẻ thiếu điều phối tại Mệnh Thân dễ sinh cô lập và căng thẳng.",
+      "exceptionVi": "Khi có đế tinh hoặc phúc tinh đủ lực đồng cung hay hội chiếu chế ngự, xung lực của sát tinh được thuần hóa thành khả năng xử lý việc khó.",
+      "sourceQuote": "諸凶在緊要之鄉最宜制克，若在身命之位卻受孤單。",
+      "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:4395-4418",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD"
+    },
+    {
+      "id": "rule-tu-vi-04",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "titleVi": "Đảo hạn gặp sát tinh cần lớp đệm phúc ấm hóa giải",
+      "conditionVi": "Khi đại hạn, tiểu hạn và lưu niên cùng dồn nhiều sát tinh vào điểm vận hành quá tải (đảo hạn).",
+      "outcomeMechanismVi": "Sự chồng lấn rủi ro từ nhiều tầng chu kỳ tạo sức ép cực đại lên hệ thống tài chính, công việc hoặc thể trạng trong cùng một giai đoạn.",
+      "exceptionVi": "Nguyên văn Toàn Thư nêu rõ khi có phúc tinh và ấm tinh trợ lực lâm chiếu, xung kích của đảo hạn vẫn có đường giảm nhẹ và hóa giải chứ không phải ngõ cụt.",
+      "sourceQuote": "若見殺星倒限最凶，福蔭臨之庶幾可解。",
+      "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:4420-4438",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD"
+    },
+    {
+      "id": "rule-tu-vi-05",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "titleVi": "Luận cấu trúc tổng lực theo tam phương tứ chính",
+      "conditionVi": "Khi xác định độ vững của bản cung bằng cách xét đồng thời cung đối diện và hai cung tam hợp.",
+      "outcomeMechanismVi": "Bốn cung liên thông cùng hội tụ cát tinh tạo thành mạng lưới cộng hưởng bền vững; ngược lại nếu tam phương hội quá nhiều sát tinh chĩa về sẽ làm suy yếu độ ổn định của trục chính.",
+      "exceptionVi": "Ngay cả khi bản cung không có chính tinh (vô chính diệu), nếu tam phương tứ chính hội đủ cát tinh sáng rõ thì vẫn tạo thành cục diện vững mạnh.",
+      "sourceQuote": "四正吉星定為貴，三方殺拱少為奇。",
+      "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:4632-4648",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD"
+    },
+    {
+      "id": "rule-tu-vi-06",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "titleVi": "Cơ chế giáp cung phân tách rõ lục giáp cát và tam giáp hung",
+      "conditionVi": "Khi hai cung liền kề bên trái và bên phải kẹp sát cung Mệnh hoặc cung Thân.",
+      "outcomeMechanismVi": "Cặp sao tốt kẹp hai bên (Tử Phủ, Tả Hữu, Xương Khúc, Khôi Việt, Khoa Quyền Lộc, Nhật Nguyệt) tạo vùng đệm bảo vệ; cặp sao khắc nghiệt kẹp hai bên (Không Kiếp, Hỏa Linh, Kình Đà) tạo gọng kìm áp lực.",
+      "exceptionVi": "Hiệu ứng giáp cung không đứng tách rời mà vẫn phụ thuộc vào nội lực chính tinh trong bản cung: bản cung sáng mạnh thì chịu được giáp áp lực tốt hơn.",
+      "sourceQuote": "三夹是劫空火铃羊陀是也。六夹是紫府左右昌曲魁钺科权禄日月是也。",
+      "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:92356-92387",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD"
+    },
+    {
+      "id": "rule-tu-vi-07",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "titleVi": "Nguyên lý chủ mạnh khách yếu và tính không tuyệt đối của cát hung",
+      "conditionVi": "Khi trong cùng một cục diện vừa tồn tại sao thuận lợi vừa có sao tạo trở ngại.",
+      "outcomeMechanismVi": "Không có yếu tố nào xấu hoàn toàn hay tốt tuyệt đối; nếu lực chủ đạo (bản cung và chính tinh) vững hơn yếu tố nhiễu bên ngoài thì hệ thống giữ được an toàn, ngược lại chủ yếu khách mạnh dễ nảy sinh rủi ro.",
+      "exceptionVi": "Ở các chu kỳ vận hạn mạnh nâng đỡ, phần chủ yếu tạm thời vẫn có thể củng cố nội lực và chuyển thế cân bằng.",
+      "sourceQuote": "主強賓弱可保無虞，主弱賓強凶危立見。",
+      "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:5630-5648",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD"
+    },
+    {
+      "id": "rule-tu-vi-08",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "titleVi": "Đế tinh cần phụ tá để tránh trạng thái cô quân",
+      "conditionVi": "Khi Tử Vi đóng tại Mệnh hoặc cung sự nghiệp nhưng thiếu Tả Phụ, Hữu Bật đồng hành hoặc hội chiếu.",
+      "outcomeMechanismVi": "Sao trung tâm dù mạnh về tầm nhìn vẫn cần hệ thống trợ lực tin cậy để triển khai thực tế; thiếu phụ tá khiến chủ tinh rơi vào thế cô độc, tự gánh vác mọi khâu mà hiệu quả bị giới hạn.",
+      "exceptionVi": "Khi tam phương hội đủ Thiên Phủ, Thiên Tướng, Văn Xương, Văn Khúc hoặc Thiên Khôi, Thiên Việt, mức độ cô lập được cải thiện đáng kể.",
+      "sourceQuote": "無輔弼同行則為孤君，雖美玉不足。",
+      "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:6440-6456",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD"
+    },
+    {
+      "id": "rule-tu-vi-09",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "titleVi": "Nhật Nguyệt ưu tiên chiếu hợp và phối hợp với cung đối diện",
+      "conditionVi": "Khi xét cặp Thái Dương và Thái Âm đóng trực tiếp tại bản cung so với thế đối chiếu, tam hợp sáng rõ.",
+      "outcomeMechanismVi": "Thái Dương, Thái Âm ở thế đối chiếu sáng rực giúp cân bằng giữa tính công khai năng động và tính tích lũy sâu lắng tốt hơn trạng thái chen chúc đồng cung dễ lệch sáng.",
+      "exceptionVi": "Ngay cả khi Nhật Nguyệt bị thế phản bối (lệch giờ sáng tối), Toàn Thư lưu ý trường hợp rời quê lập nghiệp hoặc đổi môi trường mới vẫn phát triển tốt, cấm phán máy móc.",
+      "sourceQuote": "日月守不如照合，蔭福聚不怕凶危。",
+      "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:2410-2426",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD"
+    },
+    {
+      "id": "rule-tu-vi-10",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "titleVi": "Mệnh cục và vận hạn tương tác bù trừ lẫn nhau",
+      "conditionVi": "Khi đối chiếu nền tảng bản mệnh với chu kỳ đại hạn, tiểu hạn và các phụ tinh đang vận hành.",
+      "outcomeMechanismVi": "Nền gốc và chu kỳ thời điểm không vận hành độc lập: vận hạn tuy bề ngoài yếu nhưng có phụ tinh sáng vượng trợ lực thì không thật sự suy; nền mệnh gặp thế bất lợi nhưng bước vào cung cát địa vẫn khởi sắc.",
+      "exceptionVi": "Nếu cả nền gốc lẫn chu kỳ vận hạn đều thiếu cát tinh trợ lực và bị sát kỵ chồng lấn thì cần thu gọn quy mô phòng thủ thay vì mạo hiểm mở rộng.",
+      "sourceQuote": "限輔星旺限雖弱而不弱，命臨吉地命雖凶而不凶。",
+      "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:6050-6072",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD"
+    },
+    {
+      "id": "rule-tu-vi-11",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "titleVi": "Lộc phùng xung phá cảnh báo rủi ro ẩn trong thế thuận lợi",
+      "conditionVi": "Khi Lộc Tồn hoặc Hóa Lộc gặp Không Kiếp, Kình Đà xung phá, hoặc Thiên Mã rơi vào vị trí Không Vong.",
+      "outcomeMechanismVi": "Nguồn lực tưởng như dồi dào lại tiềm ẩn lỗ hổng thất thoát (cát xứ tàng hung), còn động lực dịch chuyển thiếu điểm neo giá trị sẽ dẫn tới bận rộn kéo dài nhưng biên tích lũy mỏng.",
+      "exceptionVi": "Nếu chủ động thiết lập kiểm soát dòng tiền, tách quỹ dự phòng và tránh chạy theo dự án dàn trải, mức hao hụt từ thế xung phá sẽ giảm mạnh.",
+      "sourceQuote": "祿逢沖破，吉處藏凶。馬遇空亡，終身奔走。",
+      "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:2048-2068",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD"
+    },
+    {
+      "id": "rule-tu-vi-12",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "titleVi": "Thất Sát hội cát tinh đông đảo có thể chuyển hung thành cát",
+      "conditionVi": "Khi Thất Sát xuất hiện tại Mệnh hoặc vận hạn kèm lưu niên sát tinh trùng phùng.",
+      "outcomeMechanismVi": "Thất Sát vốn mang tính sắc bén và rủi ro đột biến khi đi cùng sát kỵ ở hãm địa, nhưng tuyệt đối không được quy chụp đồng loạt thành xấu vì khi hội nhiều cát tinh sẽ chuyển hóa thành quyền uy giải quyết việc khó.",
+      "exceptionVi": "Khi Thất Sát, Kình Dương, Đà La được Tử Vi, Thiên Tướng và Lộc Tồn tam hợp củng chiếu thì sát khí được thu về kỷ luật và giảm hẳn tác hại.",
+      "sourceQuote": "然七杀逢吉曜众亦转凶化吉，不可一概论凶。",
+      "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:83118-83138",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD"
+    },
+    {
+      "id": "rule-tu-vi-13",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "titleVi": "Không Vong làm suy yếu sao tài lộc nhưng đồng thời triệt tiêu uy lực sát tinh",
+      "conditionVi": "Khi các sao miếu vượng hoặc các sao sát tinh gặp trạng thái Không Vong (Tuần Không, Triệt Không, Thiên Không).",
+      "outcomeMechanismVi": "Không Vong tạo vùng giảm chấn làm hao hụt lực tụ của sao tài sản, nhưng ngược lại khi sát tinh rơi vào Không Vong thì tính công phá hung hãn của sát tinh cũng bị triệt tiêu đáng kể.",
+      "exceptionVi": "Trong các lĩnh vực nghiên cứu học thuật, tư duy phản biện hoặc nghệ thuật sáng tạo, khoảng trống của Không Vong lại mở ra sự linh hoạt vượt khuôn sáo.",
+      "sourceQuote": "星論廟旺最怕空亡，殺落空亡竟無威力。",
+      "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:3242-3260",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD"
+    },
+    {
+      "id": "rule-tu-vi-14",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "titleVi": "Sinh phùng bại địa dễ hư danh và tuyệt xứ phùng sinh tạo điểm bật ngược",
+      "conditionVi": "Khi đối chiếu vị trí cung an Mệnh với chu kỳ ngũ hành nạp âm ở thế bại địa hay tuyệt địa.",
+      "outcomeMechanismVi": "Khởi đầu ở thế thuận nhưng đặt nền trên vùng hao tán dễ tạo thành quả bề nổi khó bền; trái lại ở vị trí tưởng như cạn lực nhưng có nguồn tương sinh tiếp ứng kịp thời sẽ phục hồi bền bỉ.",
+      "exceptionVi": "Nếu bại địa có Lộc Tồn giữ nền hoặc cát tinh vững vàng ổn định dòng tài nguyên, hiện tượng phát mà không tụ sẽ được cải thiện rõ rệt.",
+      "sourceQuote": "生逢敗地，發也虛花。絕處逢生，生花不敗。",
+      "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:2070-2090",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD"
+    },
+    {
+      "id": "rule-tu-vi-15",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "titleVi": "Hành động thiện lành và tự điều chỉnh đạo đức làm đổi chiều vận hạn nặng",
+      "conditionVi": "Khi chu kỳ đại tiểu hạn và lưu niên đi vào vùng cung vị nhiều xung kích bất lợi.",
+      "outcomeMechanismVi": "Toàn Thư dành hẳn thiên Luận Âm Chất Diên Thọ để khẳng định yếu tố nhân sự và phẩm chất hành vi (lợi vật tế nhân, phản thân tu đức) là biến số chủ động giúp vượt qua giai đoạn đảo hạn mà không bị tổn thương nặng.",
+      "exceptionVi": "Ngược lại, dù cục diện ban đầu vững mạnh nhưng hành xử cực đoan, gây tổn hại cho cộng đồng thì vẫn tự làm suy kiệt nền phúc bền vững của chính mình.",
+      "sourceQuote": "阴腾延寿生百福，虽然倒限不遭伤。",
+      "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:82845-82861",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD"
+    },
+    {
+      "id": "rule-dich-01",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "titleVi": "Chiều Dụng sinh Thể (DUNG_SINH_THE): ngoại cảnh bồi đắp chủ thể tạo tiến ích",
+      "conditionVi": "Quẻ Dụng (mang hào động) có ngũ hành tương sinh cho quẻ Thể (chủ thể tĩnh), không bị Hỗ quái hay Biến quái khắc phá ngược.",
+      "outcomeMechanismVi": "Nguồn lực, cơ hội hoặc sự hỗ trợ từ bên ngoài chảy thuận về phía chủ thể, giúp việc triển khai trôi chảy và mang lại phần tăng thêm rõ rệt.",
+      "exceptionVi": "Nếu Biến quái cuối cùng đổi sang khắc Thể hoặc ngoại ứng hiện trường mang lực khắc mạnh (chân khắc), thuận lợi ban đầu sẽ suy giảm về cuối kỳ.",
+      "sourceQuote": "體生用，有耗失之患；用生體，有進益之喜。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:3052-3072",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%BA%8C"
+    },
+    {
+      "id": "rule-dich-02",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "titleVi": "Chiều Thể khắc Dụng (THE_KHAC_DUNG): chủ thể chế ngự việc nhưng cần nhịp trễ",
+      "conditionVi": "Ngũ hành quẻ Thể khắc chế được ngũ hành quẻ Dụng trong thế quẻ Thể không quá suy nhược.",
+      "outcomeMechanismVi": "Chủ thể đủ khả năng làm chủ tình huống và đưa công việc về đích, song phải bỏ công kiểm soát nên tiến độ thường chậm hơn thế Dụng sinh Thể.",
+      "exceptionVi": "Khi quẻ Thể thất lệnh suy yếu nặng còn quẻ Dụng cùng phe Hỗ-Biến quá vượng, lực khắc bị phản ngược khiến chủ thể mệt mỏi mà khó kiểm soát trọn vẹn.",
+      "sourceQuote": "體克用，諸事吉；用克體，諸事凶。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:3036-3052",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%BA%8C"
+    },
+    {
+      "id": "rule-dich-03",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "titleVi": "Thế Thể Dụng Tỷ Hòa (TY_HOA): đồng khí tương hợp giúp trăm việc thuận nhịp",
+      "conditionVi": "Quẻ Thể và quẻ Dụng có cùng ngũ hành, không tạo xung khắc nội bộ giữa chủ thể và bối cảnh công việc.",
+      "outcomeMechanismVi": "Hai bên đồng pha về mục tiêu và cách vận hành, giảm ma sát phối hợp nên quá trình thực hiện diễn ra êm thuận, ít tốn chi phí điều chỉnh.",
+      "exceptionVi": "Nếu cả Thể lẫn Dụng đều rơi vào mùa suy khí và lại bị Biến quái khắc ở chặng cuối, sự hòa hợp ban đầu vẫn thiếu lực đẩy để đi hết đường dài.",
+      "sourceQuote": "體用比和，則百事順遂。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:3072-3083",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%BA%8C"
+    },
+    {
+      "id": "rule-dich-04",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "titleVi": "Chiều Thể sinh Dụng (THE_SINH_DUNG): chủ thể xuất lực nuôi ngoại cảnh gây tiết khí",
+      "conditionVi": "Ngũ hành quẻ Thể sinh ra ngũ hành quẻ Dụng (ví dụ Thể Hỏa gặp Dụng Thổ), dòng năng lượng đi một chiều từ chủ thể ra ngoài.",
+      "outcomeMechanismVi": "Chủ thể phải liên tục chi nguồn lực, công sức hoặc ngân sách để gánh hoàn cảnh, tạo trạng thái tiết khí và nguy cơ hao hụt nếu không đặt giới hạn.",
+      "exceptionVi": "Khi quẻ Thể đắc lệnh cực vượng đồng thời có Hỗ quái hoặc Biến quái sinh bồi trở lại cho Thể, phần chi xuất ban đầu được bù đắp và chuyển thành đầu tư dài hạn.",
+      "sourceQuote": "體生用，為之洩氣，如夏火逢土，亦洩氣。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:2966-2985",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%BA%8C"
+    },
+    {
+      "id": "rule-dich-05",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "titleVi": "Chiều Dụng khắc Thể (DUNG_KHAC_THE): ngoại cảnh áp chế tạo áp lực cản trở trực diện",
+      "conditionVi": "Ngũ hành quẻ Dụng trực tiếp khắc quẻ Thể, nhất là khi phe Dụng nhiều đảng (Hỗ hoặc Biến cùng hành khắc Thể).",
+      "outcomeMechanismVi": "Hoàn cảnh bên ngoài gây lực cản mạnh, quy tắc hoặc đối thủ chèn ép khiến chủ thể ở thế bị động, dễ vấp trở ngại và cần chuyển sang chế độ phòng thủ.",
+      "exceptionVi": "Nếu quẻ Thể đang mùa vượng khí và xuất hiện quẻ sinh Thể ở nội hoặc ngoại ứng làm cầu nối cứu giải, tác động khắc được giảm nhẹ đáng kể.",
+      "sourceQuote": "用克體固不宜，體生用亦非利。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:2898-2912",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%BA%8C"
+    },
+    {
+      "id": "rule-dich-06",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "titleVi": "Phân tầng Bản-Hỗ-Biến: Dụng là tức thì, Hỗ là trung gian, Biến là kết cục",
+      "conditionVi": "Lập đầy đủ chuỗi bốn lớp Thể, Dụng, Hỗ quái (gồm Thể hỗ và Dụng hỗ) và Biến quái khi đọc diễn trình một sự việc.",
+      "outcomeMechanismVi": "Quẻ Dụng phản ánh phản ứng ngay lúc khởi phát, Hỗ quái hé lộ diễn biến và biến số ẩn ở giai đoạn giữa, còn Biến quái cho biết xu hướng kết thúc.",
+      "exceptionVi": "Riêng hai quẻ thuần Càn và thuần Khôn không tách Hỗ theo thông lệ mà lấy Hỗ từ chính Biến quái; ngoài ra Thể hỗ gắn sát chủ thể hơn Dụng hỗ nên ưu tiên xét trước.",
+      "sourceQuote": "故曰用為占之即應，互為中間之應，變為事占之終應。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p7:1669-1693",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%B8%89"
+    },
+    {
+      "id": "rule-dich-07",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "titleVi": "Quy luật đảo chiều ở Biến quái: đầu thuận cuối khắc thì tiên cát hậu hung",
+      "conditionVi": "So sánh tương quan ngũ hành giữa quẻ Thể với quẻ Dụng (chặng đầu) và giữa quẻ Thể với Biến quái (chặng cuối).",
+      "outcomeMechanismVi": "Nếu Dụng sinh hoặc tỷ hòa Thể nhưng Biến quái quay sang khắc Thể thì khởi đầu suôn sẻ nhưng kết thúc bất lợi; ngược lại Dụng khắc mà Biến sinh Thể thì đầu khó sau mở.",
+      "exceptionVi": "Trường hợp Biến quái chỉ khắc nhẹ trên quẻ Thể đang cực vượng và chủ thể chủ động điều chỉnh từ tín hiệu Hỗ quái, rủi ro đoạn kết có thể được khoanh vùng sớm.",
+      "sourceQuote": "故用吉變凶者，先吉後凶；用凶變吉者，先凶後吉。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:3013-3036",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%BA%8C"
+    },
+    {
+      "id": "rule-dich-08",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "titleVi": "Quy luật Suy Vượng theo mùa quái khí và cơ chế sinh Thể cứu giải",
+      "conditionVi": "Đối chiếu ngũ hành quẻ Thể và quẻ khắc Thể với mùa thời lệnh (Xuân Mộc, Hạ Hỏa, Thu Kim, Đông Thủy, Tứ Quý Thổ).",
+      "outcomeMechanismVi": "Quẻ Thể đắc lệnh vượng khí thì đủ sức chịu va đập kể cả khi gặp khắc; ngược lại Thể suy mà quẻ khắc lại vượng thì áp lực bị khuếch đại lên mức cảnh báo cao.",
+      "exceptionVi": "Ngay cả khi quẻ Thể đang mùa suy, nếu nội quái hoặc ngoại ứng có quẻ sinh Thể mạnh nâng đỡ thì tình thế vẫn có điểm tựa hóa giải chứ không rơi vào bế tắc.",
+      "sourceQuote": "凡體卦宜乘旺，克體之卦宜衰。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p7:2393-2407",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%B8%89"
+    },
+    {
+      "id": "rule-dich-09",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "titleVi": "Hợp Nội quái với Ngoại ứng và phân biệt chân sinh chân khắc",
+      "conditionVi": "Kết hợp cấu trúc Thể-Dụng bên trong (Nội quái) với tín hiệu thực cảnh Tam yếu và Thập ứng bên ngoài (Ngoại ứng).",
+      "outcomeMechanismVi": "Cùng một sự vật bên ngoài có thể chuyển chiều tác động tùy hành của quẻ Thể (ví dụ vật kim loại với Thể Mộc là khắc nhưng với Thể Thủy lại là sinh), nên không được tách rời nội ngoại.",
+      "exceptionVi": "Với Ngoại ứng phải phân biệt vật chất thực thụ với hình sắc bề ngoài (ví dụ lửa lò là chân Hỏa khắc Kim, còn màu đỏ chỉ là sắc tượng nên không gây hại sâu).",
+      "sourceQuote": "則內卦不可無外卦，外卦不可無內卦。占卜之精者，無非合內外之道也。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:14571-14603",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%BA%8C"
+    },
+    {
+      "id": "rule-dich-10",
+      "schoolTags": [
+        "mai_hoa",
+        "chu_dich"
+      ],
+      "titleVi": "Nguyên lý Động sinh Cát-Hung-Hối-Lận nối liền Mai Hoa với Chu Dịch",
+      "conditionVi": "Hệ thống xuất hiện điểm kích hoạt (hào động trong nội quái hoặc sự vật chuyển động rõ rệt ngoài hiện trường); không có động thì không khởi luận.",
+      "outcomeMechanismVi": "Cả Chu Dịch Hệ Từ lẫn Mai Hoa quyển ba đều khẳng định cát, hung, hối, lận chỉ nảy sinh từ chuyển động và lựa chọn hành động; tín hiệu tĩnh chưa đủ kết luận.",
+      "exceptionVi": "Ở nơi náo nhiệt nhiều tạp nhiễu, không gom bừa mọi chuyển động làm ứng mà phải dùng tâm tĩnh và lý trí lọc đúng sự kiện liên hệ trực tiếp với vấn đề đang xét.",
+      "sourceQuote": "不動不占，亦不斷。其吉凶悔吝，生乎動也。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p7:2655-2675",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%B8%89"
+    },
+    {
+      "id": "rule-dich-11",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Cát và Hung trong Chu Dịch: thắng bại nằm ở giữ chính đạo (Trinh thắng)",
+      "conditionVi": "Đặt kết quả thuận (Cát) và nghịch (Hung) dưới thước đo Hệ Từ Hạ về sự phù hợp giữa hành vi, vị thế và chuẩn mực bền vững.",
+      "outcomeMechanismVi": "Cát và Hung không phải sự ban phát may rủi mà là biểu hiện của được và mất; chỉ khi giữ sự chính trực vững vàng (Trinh) thì mới trụ vững vượt qua biến động được mất.",
+      "exceptionVi": "Gặp thế đang Cát nhưng sinh tâm kiêu mạn quên phòng bị (như Kháng Long hay Ký Tế mất cảnh giác) thì Cát tự chuyển thành nguy cơ tổn thất.",
+      "sourceQuote": "吉凶者，貞勝者也。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p9:201-210",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E7%B9%AB%E8%BE%AD%E4%B8%8B"
+    },
+    {
+      "id": "rule-dich-12",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Hối và Lận: tín hiệu cảnh báo lo ngại và tì vết nhỏ ở ranh giới chuyển hướng",
+      "conditionVi": "Tình thế xuất hiện cảm giác bất an, tiến thoái vướng vấp hoặc sai lệch nhỏ chưa bùng thành khủng hoảng lớn.",
+      "outcomeMechanismVi": "Hệ Từ phân định Hối là xu hướng tự tỉnh để rời khỏi sai lầm hướng về thuận lợi, còn Lận là sự chần chừ mắc kẹt vào khuyết điểm nhỏ khiến rủi ro lớn dần nếu không sửa.",
+      "exceptionVi": "Biết lo ngại đúng lúc tại ranh giới phân tách nhỏ (Giới) giúp dập sớm sai sót mà không phải trả giá bằng tổn thất nặng.",
+      "sourceQuote": "吉凶者，失得之象也。悔吝者，憂虞之象也。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p8:390-410",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E7%B9%AB%E8%BE%AD%E4%B8%8A"
+    },
+    {
+      "id": "rule-dich-13",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Vô cữu: không mang lỗi nhờ biết tự tỉnh và sửa sai kịp thời",
+      "conditionVi": "Hành động ban đầu có khuyết điểm hoặc đi vào vùng rủi ro nhưng chủ thể nhận diện sai lệch và lập tức kích hoạt cơ chế tự sửa (Hối).",
+      "outcomeMechanismVi": "Chu Dịch khẳng định Vô cữu là khéo bù đắp lỗi lầm; sự rung động tự kiểm điểm (Chấn vô cữu giả tồn hồ hối) giúp khép lại chuỗi sai sót trước khi gây hậu quả.",
+      "exceptionVi": "Nếu che giấu lỗi nhỏ hoặc tự mãn nghĩ mình không bao giờ sai, trạng thái Vô cữu mất hiệu lực và nhanh chóng trượt sang Lận rồi Hung.",
+      "sourceQuote": "憂悔吝者存乎介，震无咎者存乎悔。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p8:590-606",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E7%B9%AB%E8%BE%AD%E4%B8%8A"
+    },
+    {
+      "id": "rule-dich-14",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Quy luật phòng nguy từ lúc yên ổn và hành động ngay khi thấy mầm cơ",
+      "conditionVi": "Hệ thống đang ở trạng thái ổn định, thuận lợi hoặc vừa xuất hiện một dao động vi tế báo hiệu sắp đổi pha.",
+      "outcomeMechanismVi": "An mà không quên nguy, tồn mà không quên vong, trị mà không quên loạn giúp bảo toàn thành quả; đồng thời thấy mầm biến nhỏ (Cơ) là xử lý ngay không đợi trễ.",
+      "exceptionVi": "Phòng ngừa chủ động khác với lo âu tê liệt: cảnh giác phải chuyển hóa thành phương án dự phòng cụ thể thay vì ngừng mọi hoạt động sáng tạo.",
+      "sourceQuote": "君子安而不忘危，存而不忘亡，治而不忘亂",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p9:1455-1474",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E7%B9%AB%E8%BE%AD%E4%B8%8B"
+    },
+    {
+      "id": "rule-dich-15",
+      "schoolTags": [
+        "chu_dich",
+        "mai_hoa"
+      ],
+      "titleVi": "Quy luật Cùng tắc Biến và đối chiếu chuyển pha sang Biến quái Mai Hoa",
+      "conditionVi": "Trạng thái hiện tại đẩy đến giới hạn cực đại, phương pháp cũ hết khả năng thích ứng hoặc xuất hiện hào động làm đổi cấu trúc quẻ.",
+      "outcomeMechanismVi": "Chu Dịch chỉ rõ khi bế tắc chạm đáy thì biến đổi là lối mở duy nhất để khơi thông và kéo dài sự sống hệ thống; đối chiếu với Mai Hoa, đây là cơ chế Biến quái hóa giải thế bất lợi của quẻ gốc.",
+      "exceptionVi": "Đổi mới phải thuận thời và hợp lý (biến thông thú thời); thay đổi tùy tiện khi nền cũ vẫn vận hành tốt lại tạo bất ổn không cần thiết.",
+      "sourceQuote": "易窮則變，變則通，通則久",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-mai-hoa:p9:549-561",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E7%B9%AB%E8%BE%AD%E4%B8%8B"
+    },
+    {
+      "id": "rule-tsuh-01",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Chuỗi tương tác Dụng thần, Nguyên thần, Kỵ thần và Cừu thần",
+      "conditionVi": "Trong một quẻ Lục Hào đã định rõ hào Dụng thần đại diện cho mục tiêu, xét đồng thời các hào phát động mang vai trò Nguyên thần (sinh Dụng), Kỵ thần (khắc Dụng) và Cừu thần (khắc Nguyên sinh Kỵ).",
+      "outcomeMechanismVi": "Khi Nguyên thần vượng tướng phát động hoặc cùng động với Kỵ thần, năng lượng đi theo mạch liên hoàn Kỵ sinh Nguyên rồi Nguyên sinh Dụng giúp chuyển hóa lực cản thành nguồn trợ lực; ngược lại Kỵ thần vượng đi cùng Cừu thần sẽ vừa cản mục tiêu vừa cắt nguồn tiếp ứng.",
+      "exceptionVi": "Nếu bản thân Dụng thần đã vô căn (bị Nguyệt phá lại gặp Nhật thần hay động hào khắc sâu), thì dù Nguyên thần hữu lực cũng khó vực dậy; tương tự Kỵ thần hưu tù, nhập mộ hoặc hóa thoái thì không đủ lực gây hại.",
+      "sourceQuote": "元神，生用神之神卽爲元神。忌神克用神之爻也。仇神者克元神而生忌神也。",
+      "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:13786-13820",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93"
+    },
+    {
+      "id": "rule-tsuh-02",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Phân định Giả Không và Chân Không trong Tuần Không",
+      "conditionVi": "Hào Dụng thần, Thế hào hoặc Nguyên thần rơi vào hai địa chi trống trong tuần Giáp Tý đương thời (Tuần Không / Không Vong).",
+      "outcomeMechanismVi": "Không mặc định Tuần Không là mất trắng: hào đang vượng tướng, đang phát động, được Nhật kiến hay động hào sinh phù, động mà hóa không, hoặc Phục thần đang vượng tướng đều thuộc Giả Không, chỉ tạm chờ tới mốc xuất tuần, xung không hoặc điền thực thì phát huy hiệu lực.",
+      "exceptionVi": "Rơi vào Chân Không hoặc không thật sự khi hào đồng thời bị Nguyệt phá, quẻ tĩnh bất động vô trợ, phản phục bị khắc, hoặc đúng nhóm thất lệnh theo mùa (Xuân Thổ, Hạ Kim, Thu Mộc, Đông Hỏa) không có sinh phù.",
+      "sourceQuote": "旺不爲空，動不爲空，有日建動爻生扶者不爲空，動而化空、伏而旺相皆不爲空。",
+      "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:27788-27824",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93"
+    },
+    {
+      "id": "rule-tsuh-03",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Phân cực Ám Động và Nhật Phá khi Nhật Thần xung tĩnh hào",
+      "conditionVi": "Một hào đang ở trạng thái tĩnh (không phát động trên bản quẻ) bị địa chi của Nhật thần trực xung.",
+      "outcomeMechanismVi": "Cùng một tác động xung từ Nhật thần nhưng tạo hai kết quả trái ngược tùy nội lực hào: tĩnh hào đang vượng tướng bị xung thì kích hoạt thành Ám động (có lực sinh khắc tức thì ngang hào minh động); tĩnh hào đang hưu tù suy yếu bị xung thì vỡ thành Nhật phá, mất khả năng tác dụng.",
+      "exceptionVi": "Ám động có thể lợi hoặc bất lợi tùy hào bị xung là Nguyên thần hay Kỵ thần; hơn nữa tác động của Ám động ứng ngay khi đủ điều kiện chứ không chậm trễ như một số thuyết cũ lầm tưởng.",
+      "sourceQuote": "靜爻旺相日辰沖之爲暗動，靜爻休囚日辰沖之爲破",
+      "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:24830-24852",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93"
+    },
+    {
+      "id": "rule-tsuh-04",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Cơ chế hữu cứu của Nguyệt Phá: xuất nguyệt, thực phá và phùng hợp",
+      "conditionVi": "Hào quan trọng trong quẻ bị Nguyệt kiến (địa chi tháng hiện hành) trực xung rơi vào trạng thái Nguyệt phá.",
+      "outcomeMechanismVi": "Dù tạm suy lực trong phạm vi tháng đương lệnh, hào Nguyệt phá nếu phát động hoặc có nguồn sinh trợ vẫn giữ mầm tác dụng: khi qua tháng mới (xuất nguyệt), gặp ngày/tháng/năm trùng địa chi điền đầy (thực phá) hoặc gặp địa chi tương hợp thì phục hồi năng lực.",
+      "exceptionVi": "Chỉ khi hào Nguyệt phá nằm tĩnh bất động, không có Nhật thần hay động hào sinh trợ, lại thêm bị khắc thương mới rơi vào trạng thái phá hoàn toàn khó cứu.",
+      "sourceQuote": "實破之日則不破﹐合之日則不破﹐近應日遠應年月。",
+      "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:31654-31677",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93"
+    },
+    {
+      "id": "rule-tsuh-05",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Quái biến sinh, khắc, mộ, tuyệt và cảnh báo Hồi Đầu Khắc",
+      "conditionVi": "Động hào làm chuyển hóa cả đơn quái hoặc toàn quẻ sang quẻ biến theo một trong năm quan hệ: biến sinh, biến khắc, biến mộ, biến tuyệt hoặc tỷ hòa.",
+      "outcomeMechanismVi": "Khi quẻ gốc biến sang quẻ khắc ngược lại mình (như Chấn/Tốn Mộc biến Càn/Đoài Kim, hay Ly Hỏa biến Khảm Thủy — gọi là hóa hồi đầu khắc), phản lực cấu trúc đánh thẳng vào gốc rễ kế hoạch nên phải đặt mức cảnh báo rủi ro cao; trái lại biến sinh (như Tốn Mộc biến Khảm Thủy) củng cố nền bền vững.",
+      "exceptionVi": "Dù ở thời điểm lập quẻ có tháng/ngày đương lệnh đang vượng giúp che chở tạm thời, nhưng khi qua thời lệnh đương vượng thì mầm hồi đầu khắc vẫn bộc lộ nếu không sớm điều chỉnh hướng đi.",
+      "sourceQuote": "卦變者：變生、變克、變墓、變絕、比和。予得驗者，凡遇卦化克者，不論用神之衰旺皆以凶推。",
+      "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:25491-25534",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93"
+    },
+    {
+      "id": "rule-tsuh-06",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Động hóa Tiến thần và hóa Thoái thần theo vai trò hỷ kỵ",
+      "conditionVi": "Hào phát động biến sang địa chi cùng ngũ hành theo chiều tăng tiến (Tiến thần: Hợi→Tý, Dần→Mão, Tỵ→Ngọ, Thân→Dậu, Sửu→Thìn, Thìn→Mùi, Mùi→Tuất) hoặc chiều lùi (Thoái thần).",
+      "outcomeMechanismVi": "Tiến thần thể hiện đà tăng trưởng cộng dồn ngày càng mở rộng, còn Thoái thần thể hiện đà suy giảm thu hẹp dần; giá trị lợi hay hại phụ thuộc hoàn toàn vào vai trò của hào đó (Dụng thần và Nguyên thần hợp hóa Tiến; Kỵ thần hợp hóa Thoái để giảm sức cản).",
+      "exceptionVi": "Nếu hào hóa Thoái nhưng cả hào động lẫn hào biến đều đang vượng tướng đương lệnh khi xét việc ngắn hạn cấp bách thì chưa kịp suy thoái ngay, chỉ giảm dần khi chuyển sang chu kỳ dài hạn.",
+      "sourceQuote": "進神退神者﹐爻之動而化也﹐化進化退﹐吉凶禍福有喜忌之分﹐所喜者宜於化進﹐所忌者宜化退神。",
+      "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:35815-35859",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93"
+    },
+    {
+      "id": "rule-tsuh-07",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Phân biệt Phản Ngâm dao động và Phục Ngâm trì trệ nội ngoại",
+      "conditionVi": "Quẻ động biến rơi vào thế Phản ngâm (hào biến đối xung với hào gốc ở nội quái, ngoại quái hoặc toàn quẻ) hay Phục ngâm (hào biến lặp nguyên địa chi cũ).",
+      "outcomeMechanismVi": "Phản ngâm phản ánh biến động đảo chiều liên tục, thành rồi lại chỉnh, đến rồi lại lui (nội quái phản phục là bất ổn nội bộ, ngoại quái phản phục là bất ổn môi trường ngoài); Phục ngâm phản ánh sự đình trệ kéo dài, khó dịch chuyển.",
+      "exceptionVi": "Trong quẻ Phản ngâm, nếu Dụng thần vượng tướng và không bị hóa hồi đầu xung khắc thì dù quá trình phải điều chỉnh nhiều vòng việc vẫn đi tới đích; trong Phục ngâm, Dụng thần vượng sẽ thông suốt vào kỳ gặp xung khai.",
+      "sourceQuote": "內卦反伏，內則不安。外卦反伏，外則不寧。內外反伏者，內外不寧之象也。",
+      "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:26210-26244",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93"
+    },
+    {
+      "id": "rule-tsuh-08",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Sáu điều kiện khai thông Phục thần ẩn dưới Phi thần",
+      "conditionVi": "Dụng thần không xuất hiện trên sáu hào bản quẻ và cũng không trùng với địa chi của Nhật/Nguyệt, buộc phải tra tìm Phục thần ở quẻ thuần bản cung nằm dưới hào Phi thần.",
+      "outcomeMechanismVi": "Phục thần dù ẩn khuất vẫn phát huy đủ hiệu lực khi đạt một trong sáu điều kiện: được Nhật/Nguyệt sinh, tự thân vượng tướng, được Phi thần sinh, được động hào sinh, Nhật/Nguyệt/động hào xung khắc Phi thần mở đường, hoặc Phi thần rơi vào không, phá, hưu tù, mộ, tuyệt.",
+      "exceptionVi": "Phục thần không thể phát lộ khi rơi vào năm thế bế tắc: tự thân hưu tù vô khí, bị Nhật/Nguyệt xung khắc, bị Phi thần vượng tướng áp chế, lâm mộ tuyệt ở Nhật/Nguyệt/Phi thần, hoặc vừa yếu vừa gặp không phá.",
+      "sourceQuote": "伏神有用者有六﹕伏神得日月生者一也﹔伏神旺相者二也﹔伏神得飛神生者三也",
+      "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:33767-33802",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93"
+    },
+    {
+      "id": "rule-tsuh-09",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Lấy Nhật Chủ làm trung tâm, Nguyệt Lệnh làm Đề Cương và chuẩn Trung Hòa",
+      "conditionVi": "Đánh giá cấu trúc tổng thể một lá số Bát Tự qua bốn trụ Năm, Tháng, Ngày, Giờ theo pháp Tử Bình.",
+      "outcomeMechanismVi": "Lấy Nhật can làm bản thể (Năm là gốc, Tháng là đề cương khí lệnh, Ngày là hoa, Giờ là quả phụ tá) và đo độ cân bằng ngũ hành quanh trục Trung Hòa: khí lực hài hòa thì vận hành thông suốt, thái quá hay bất cập lệch hẳn về một phía đều sinh điểm nghẽn và ma sát.",
+      "exceptionVi": "Dù Nguyệt lệnh nắm đề cương nhưng không được xét máy móc một góc mà phải phối hợp toàn cục bốn trụ và đại vận; trong trường hợp khí thế thiên lệch cực độ hoàn toàn vô căn có thể xét sang các cách cục đặc biệt như Tòng cách.",
+      "sourceQuote": "盖人之命，宜得中和之气，太过与不及同；中和之气为福厚，偏党之剋为灾殃。",
+      "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:11098-11133",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3"
+    },
+    {
+      "id": "rule-tsuh-10",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Thực Thần Chế Sát và rủi ro Kiêu Thần đoạt thực",
+      "conditionVi": "Mệnh cục xuất hiện Thất Sát (áp lực khắc chế mạnh) đồng thời có Thực Thần đứng điều tiết và Nhật chủ đủ khí lực gánh vác.",
+      "outcomeMechanismVi": "Thực Thần đóng vai trò van điều áp vừa tiết tú khí của Nhật chủ vừa chế phục tính xung kích của Thất Sát, biến áp lực bên ngoài thành năng lực tổ chức, kỷ luật thực thi và thành quả bền vững.",
+      "exceptionVi": "Cơ chế bị phá vỡ nếu xuất hiện Kiêu Thần (Đảo Thực / Thiên Ấn) khắc đoạt mất Thực Thần khiến van điều tiết đứt gãy; đồng thời nếu Thực Thần quá yếu hoặc bị nhiều lực khắc cũng không đủ sức chế Sát.",
+      "sourceQuote": "食神制杀逢梟，不贫则夭。",
+      "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:40111-40123",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3"
+    },
+    {
+      "id": "rule-tsuh-11",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Thương Quan Kiến Quan và cơ chế hóa giải qua Tài hoặc Ấn",
+      "conditionVi": "Trong mệnh cục hoặc hành vận, Thương Quan (tính sáng tạo phá cách) gặp trực diện Chính Quan (chuẩn mực, quy chế) trên cùng hệ thống.",
+      "outcomeMechanismVi": "Khi Thương Quan đối đầu trực tiếp với Chính Quan không có trung gian dễ phát sinh mâu thuẫn gay gắt giữa cái mới tự do và khuôn phép quản trị; nhưng nếu có Tài tinh đứng giữa (Thương sinh Tài, Tài sinh Quan) thì năng lượng sáng tạo chuyển hóa thành thành quả cụ thể làm hài hòa cả hai cực.",
+      "exceptionVi": "Các ngoại lệ hóa giải gồm: Thương Quan thương tận không còn Quan lộ, gặp Ấn vận chế bớt sắc bén của Thương để bảo vệ Quan, hoặc đặc thù ngũ hành như Kim Thủy Thương Quan lại cần gặp Quan để điều hòa khí lạnh.",
+      "sourceQuote": "如遇伤官者，须见其财为妙；是财能生官也。",
+      "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:7622-7642",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3"
+    },
+    {
+      "id": "rule-tsuh-12",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Tài Đa Thân Nhược: mất cân đối giữa quy mô tài nguyên và sức gánh",
+      "conditionVi": "Tài tinh (Chính Tài / Thiên Tài) xuất hiện dày đặc và vượng mạnh trong khi Nhật chủ suy yếu, thiếu Ấn Thụ hay Tỷ Kiếp nâng đỡ.",
+      "outcomeMechanismVi": "Tạo hiện tượng giàu cơ hội nhưng kiệt nội lực (phú ốc bần nhân): chủ thể đứng trước tài nguyên và trách nhiệm lớn nhưng không đủ sức quản trị, càng cố ôm đồm càng dễ hao hụt sức bền và mất quyền kiểm soát.",
+      "exceptionVi": "Khi hành vận gặp Ấn Thụ hoặc Tỷ Kiếp giúp thân vượng dần lên thì chủ thể đủ sức đảm đương và thu hoạch thành quả từ Tài; nếu Nhật chủ suy cực độ hoàn toàn không còn gốc rễ thì chuyển sang cơ chế thuận theo thế Tài (Tòng Tài).",
+      "sourceQuote": "财多身弱，正为富屋贫人。",
+      "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:26096-26108",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3"
+    },
+    {
+      "id": "rule-tsuh-13",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Quan Ấn Tương Sinh và cảnh báo Tài Tinh Phá Ấn",
+      "conditionVi": "Mệnh cục có Chính Quan đi liền với Ấn Thụ (Chính Ấn), hình thành mạch tuần hoàn Quan sinh Ấn rồi Ấn sinh Thân.",
+      "outcomeMechanismVi": "Trách nhiệm và chuẩn mực (Quan) nuôi dưỡng nền tảng tri thức, uy tín và nguồn hậu thuẫn (Ấn), từ đó bồi đắp ngược lại sức bền cho chủ thể (Thân), tạo độ ổn định dài hạn và sức ảnh hưởng thực chất.",
+      "exceptionVi": "Mạch Quan Ấn sợ nhất gặp Tài tinh quá vượng khắc phá trực tiếp vào Ấn Thụ (tham tài hoại ấn), làm suy yếu nền tảng chuyên môn và tính bền vững vì lợi ích ngắn hạn; cần Tỷ Kiếp che chở hoặc Quan hóa giải lực Tài.",
+      "sourceQuote": "有官无印，即非真官；有印无官，反成其福。",
+      "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:13656-13676",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3"
+    },
+    {
+      "id": "rule-tsuh-14",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Thất Sát cần chế phục vừa độ và kỵ Quan Sát Hỗn Tạp",
+      "conditionVi": "Mệnh cục có Thất Sát hiện rõ cần chế hóa, hoặc có cả Chính Quan lẫn Thất Sát cùng xuất hiện gây nhiễu mục tiêu.",
+      "outcomeMechanismVi": "Thất Sát khi được chế phục vừa mức và đi cùng thân vượng sẽ trở thành bản lĩnh lãnh đạo sắc bén; đồng thời hệ thống cần giữ sự thanh thuần (hoặc thuần Quan hoặc thuần Sát), tránh chồng chéo hai chuẩn đối nghịch.",
+      "exceptionVi": "Tuyệt đối tránh chế phục quá tay (vật cực tắc phản) làm triệt tiêu hoàn toàn ý chí đột phá; khi thân vượng Sát nhẹ có thể ưu tiên kích hoạt thay vì tiếp tục đè nén, còn khi Quan Sát lẫn lộn cần hợp khử bớt một bên để làm rõ trục chính.",
+      "sourceQuote": "七杀却宜制伏，亦不要制之太过；盖物极则反为祸矣！",
+      "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:12892-12916",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3"
+    },
+    {
+      "id": "rule-tsuh-15",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "titleVi": "Kiến Lộc hỷ Tài Quan thấu xuất và Dương Nhận cần Thất Sát định hướng",
+      "conditionVi": "Nhật chủ rơi vào Kiến Lộc ở Nguyệt lệnh hoặc mang Dương Nhận (khí cực vượng của năm dương can).",
+      "outcomeMechanismVi": "Vì nội lực bản thân đã rất mạnh, cấu trúc Kiến Lộc không cần bồi thêm Tỷ Kiếp mà cần Tài tinh hoặc Quan tinh lộ rõ để chuyển hóa năng lượng thành mục tiêu cụ thể; tương tự Dương Nhận cần có Thất Sát chế ước song hành để biến xung lực táo bạo thành kỷ luật hiệu quả.",
+      "exceptionVi": "Dương Nhận kỵ gặp hình xung mạnh với tuế vận hoặc chồng lặp quá dày khi thiếu Sát chế ngự; Kiến Lộc nếu thân quá vượng mà không có Tài/Quan dẫn xuất hoặc bị Sát không chế xung phá thì dễ rơi vào tiêu hao vô hướng.",
+      "sourceQuote": "建禄生提月，财官喜透天；不宜身再旺，惟喜茂财源。",
+      "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:58040-58064",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3"
+    }
+  ],
+  "crossSchoolHomonymMatrix": [
+    {
+      "pairId": "homonym-01-the-dung",
+      "titleVi": "Thể–Dụng (Mai Hoa Dịch Số vs Bát Tự Tử Bình)",
+      "leftSchool": {
+        "schoolTags": [
+          "mai_hoa"
+        ],
+        "lexiconId": "mai-hoa-the-dung",
+        "glyphTraditional": "體用",
+        "hanViet": "Thể dụng",
+        "sourceQuote": "体用比和,则百事顺遂",
+        "sourceUrn": "urn:yi:mai_hoa:cau-sach:p286:0-10",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Mai Hoa Dịch Số, Thể là quẻ đại diện người hỏi, Dụng là quẻ chỉ hoàn cảnh hoặc đối tượng tương tác trực tiếp với việc đang xét."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "bat_tu"
+        ],
+        "lexiconId": "bat-tu-the-dung",
+        "glyphTraditional": "體用",
+        "hanViet": "Thể dụng",
+        "sourceQuote": "道有體用，不可以一端論也",
+        "sourceUrn": "urn:yi:wikisource:ditiansui:c10:12450-12462",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Trích Thiên Tủy của Bát Tự, Thể–Dụng là cách nhìn tổng thể giữa nền năng lượng cốt lõi và yếu tố giúp toàn hệ vận hành thông suốt."
+      },
+      "boundaryRuleVi": "Trong Mai Hoa Dịch Số, Thể là quẻ tĩnh đại diện chủ thể còn Dụng là quẻ động đại diện ngoại cảnh để xét 5 chiều sinh khắc; trong Bát Tự, Thể là khung bản mệnh/Nhật chủ còn Dụng là Dụng thần điều tiết cân bằng toàn cục.",
+      "forbiddenConfusionVi": "Cấm lấy quy tắc Thể sinh Dụng gây hao của Mai Hoa để kết luận ngược Dụng thần của Bát Tự hoặc ngược lại; luôn lọc schoolTag trước khi tiêm chú giải."
+    },
+    {
+      "pairId": "homonym-02-tuan-khong-khong-vong",
+      "titleVi": "Tuần Không / Không Vong (Lục Hào vs Tử Vi Đẩu Số)",
+      "leftSchool": {
+        "schoolTags": [
+          "luc_hao"
+        ],
+        "lexiconId": "luc-hao-tuan-khong",
+        "glyphTraditional": "旬空",
+        "hanViet": "Tuần không",
+        "sourceQuote": "野鶴曰：旺不爲空，動不爲空，有日建動爻生扶者不爲空",
+        "sourceUrn": "urn:yi:wikisource:zengshan-buyi:c26:296-321",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Lục Hào, Tuần Không không mặc định là mất hết; hào vượng hoặc động chỉ tạm chờ thời điểm điền thực mới biểu hiện kết quả."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "tu_vi"
+        ],
+        "lexiconId": "tu-vi-tuan-khong",
+        "glyphTraditional": "旬空",
+        "hanViet": "Tuần không",
+        "sourceQuote": "安旬中空亡诀",
+        "sourceUrn": "urn:yi:doc_gg:tuvidauso-zh:p12:142-148",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Tử Vi, an Tuần Trung Không Vong đặt cặp sao phụ tạo khoảng trống giúp hãm bớt xung lực nóng vội hoặc làm chậm nhịp lộ sáng."
+      },
+      "boundaryRuleVi": "Trong Tăng San Bốc Dịch (Lục Hào), Tuần Không phân biệt chặt chân không với giả không (vượng bất vi không, động bất vi không, xuất tuần thực không); trong Tử Vi Đẩu Số, Tuần Không là sao phụ án ngữ cặp cung điều tiết độ lộ/ẩn của chính tinh.",
+      "forbiddenConfusionVi": "Cấm bê luật xuất tuần điền thực của Lục Hào sang tính hạn lưu niên Tử Vi hoặc coi sao Tuần Không Tử Vi đồng nhất với hào vô khí của Lục Hào."
+    },
+    {
+      "pairId": "homonym-03-hoa-ky-ky-than",
+      "titleVi": "Hóa Kỵ vs Kỵ Thần (Tử Vi Đẩu Số vs Lục Hào)",
+      "leftSchool": {
+        "schoolTags": [
+          "tu_vi"
+        ],
+        "lexiconId": "tu-vi-hoa-ky",
+        "glyphTraditional": "化忌",
+        "hanViet": "Hóa Kỵ",
+        "sourceQuote": "希夷先生答曰:忌为多管之神",
+        "sourceUrn": "urn:yi:doc_gg:tuvidauso-zh:p40:550-563",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Theo Toàn Thư, Hóa Kỵ là dấu hiệu nơi tâm trí dễ vướng bận, soi kỹ hoặc tắc nghẽn nếu thiếu bước thu gọn và kỷ luật."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "luc_hao"
+        ],
+        "lexiconId": "luc-hao-ky-than",
+        "glyphTraditional": "忌神",
+        "hanViet": "Kỵ thần",
+        "sourceQuote": "元神，生用神之神卽爲元神。忌神克用神之爻也",
+        "sourceUrn": "urn:yi:wikisource:zengshan-buyi:c9:166-187",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, Kỵ thần là hào ngũ hành khắc thẳng vào Dụng thần đang đại diện cho mục tiêu của quẻ sự việc."
+      },
+      "boundaryRuleVi": "Trong Tử Vi Đẩu Số, Hóa Kỵ là một trong Tứ Hóa gắn theo Thiên Can năm/cung mang tính thu liễm, đa quản, dễ vướng chấp niệm; trong Tăng San Bốc Dịch, Kỵ Thần là hào trực tiếp khắc Dụng Thần trong một quẻ cụ thể.",
+      "forbiddenConfusionVi": "Cấm dịch Hóa Kỵ thành hào khắc Dụng Thần hoặc gọi Kỵ Thần Lục Hào là Tứ Hóa; phải giữ ranh giới trường phái tu_vi và luc_hao."
+    },
+    {
+      "pairId": "homonym-04-nhap-mo-mo-kho",
+      "titleVi": "Nhập Mộ / Mộ Khố (Lục Hào vs Bát Tự Tử Bình)",
+      "leftSchool": {
+        "schoolTags": [
+          "luc_hao"
+        ],
+        "lexiconId": "luc-hao-nhap-mo",
+        "glyphTraditional": "入墓",
+        "hanViet": "Nhập mộ",
+        "sourceQuote": "惟世爻休囚被克﹐而又入墓者﹐是也。墓神破﹐日月動爻沖破﹐亦非眞也。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:41435-41468",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, Nhập mộ (nhật mộ, động mộ, hóa mộ) mô tả trạng thái hào Thế hoặc Dụng thần tạm bị bó hẹp, mờ lối hay đình trệ; nếu hào vượng tướng hoặc mộ bị xung phá thì vẫn mở lối thoát ra."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "bat_tu"
+        ],
+        "lexiconId": "bat-tu-nhap-mo",
+        "glyphTraditional": "入墓",
+        "hanViet": "Nhập mộ",
+        "sourceQuote": "财星入墓，少许刑冲必发。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p25:42581-42593",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Uyên Hải Tử Bình, Nhập mộ là trạng thái ngũ hành hoặc thập thần (như Tài tinh, Quan tinh) quy tụ cất giữ trong bốn kho Thìn Tuất Sửu Mùi; vượng mà gặp hình xung vừa độ thì mở kho phát huy, suy nhược lại bị đè nén mới bất lợi."
+      },
+      "boundaryRuleVi": "Trong Lục Hào, Nhập Mộ là trạng thái hào động hoặc Dụng Thần tạm bị thu cất vào mộ chi (Thìn Tuất Sửu Mùi) chờ nhật/nguyệt xung khai; trong Bát Tự Uyên Hải Tử Bình, Tứ Mộ/Nhập Mộ là kho khố tàng can cố định trong 4 trụ mang tính tích trữ hoặc khóa lực tùy hỷ kỵ.",
+      "forbiddenConfusionVi": "Cấm đồng nhất hào tạm nhập mộ trong một quẻ sự việc Lục Hào với kho khố Thìn Tuất Sửu Mùi cố định cả lá số Bát Tự."
+    },
+    {
+      "pairId": "homonym-05-nguyet-pha-pha-quan",
+      "titleVi": "Nguyệt Phá vs Phá Quân (Lục Hào vs Tử Vi Đẩu Số)",
+      "leftSchool": {
+        "schoolTags": [
+          "luc_hao"
+        ],
+        "lexiconId": "luc-hao-nguyet-pha",
+        "glyphTraditional": "月破",
+        "hanViet": "Nguyệt phá",
+        "sourceQuote": "月建沖爻卽爲月破，乃無用之爻也。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:17497-17513",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, Nguyệt phá xảy ra khi hào bị địa chi tháng đương lệnh trực xung nên tạm mất thế trong tháng đó; tuy nhiên nếu hào phát động, được Nhật/động hào sinh trợ hoặc sang tháng mới điền thực, phùng hợp thì vẫn phục hồi tác dụng."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "tu_vi"
+        ],
+        "lexiconId": "tu-vi-pha-quan",
+        "glyphTraditional": "破軍",
+        "hanViet": "Phá quân",
+        "sourceQuote": "破軍屬水，北斗第七星也，司夫妻、子息、奴僕之神。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:13495-13519",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Tử Vi Đẩu Số Toàn Thư, Phá Quân là chủ tinh Bắc Đẩu hóa khí vi hao, biểu trưng xung lực tháo gỡ cấu trúc cũ để tái thiết khi đắc địa."
+      },
+      "boundaryRuleVi": "Trong Lục Hào, Nguyệt Phá là trạng thái hào bị địa chi tháng xung phá tạm thời mất lực (vượng/động hoặc xuất nguyệt vẫn có thể hữu dụng); trong Tử Vi Đẩu Số, Phá Quân là chính tinh thuộc Bắc Đẩu chủ đột phá, tái cấu trúc, tiên phá hậu thành.",
+      "forbiddenConfusionVi": "Cấm gán tính cách đột phá của chính tinh Phá Quân sang hào bị Nguyệt Phá hoặc xem cung có Phá Quân như trạng thái hào hỏng vì xung tháng."
+    }
+  ]
+}
