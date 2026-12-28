@@ -17,7 +17,7 @@ from engine.yi_wiki.strata12 import (
     SCHOOL_PROJECTION_REGISTRY,
     route_progressive_reading,
 )
-from engine.yi_wiki.strata12_seeds import GOLDEN_RULE_CARDS
+from engine.yi_wiki.strata12_packs import load_all_published_cards
 
 logger = logging.getLogger("yi.strata12_grounding")
 
@@ -39,7 +39,7 @@ SCHOOL_TOPIC_KEYWORDS: dict[str, tuple[str, ...]] = {
     "thiet_ban": ("thiết bản", "khảo khắc", "điều văn", "bát quái gia tắc", "vị và số", "càn tập"),
     "hoang_cuc": ("hoàng cực", "quan vật", "phản quan", "nguyên hội vận thế", "thịnh suy", "lịch lý"),
     "phong_thuy": ("phong thủy", "loan đầu", "lý khí", "tàng phong", "tụ khí", "địa hình", "mặt bằng", "hình thế", "nhà ở"),
-    "dong_y_van_khi": ("đông y", "vận khí", "ngũ vận", "lục khí", "tạng phủ", "tiết khí", "nhịp sinh học", "âm dương", "thời tiết"),
+    "dong_y_van_khi": ("đông y", "vận khí", "ngũ vận", "lục khí", "tạng phủ", "tiết khí", "nhịp sinh học", "âm dương", "khí hậu mùa"),
     "nhan_tuong_hoc": ("nhân tướng", "tướng học", "tâm tướng", "tam đình", "ngũ quan", "hình khí", "thần khí", "khí sắc", "thanh âm", "ngôn hành", "băng giám", "tâm tướng thiên"),
 }
 
@@ -64,12 +64,23 @@ def _extract_facts_from_chart(school: str, chart_data: Mapping[str, Any] | None)
             if isinstance(nh, Mapping):
                 dg = nh.get("day_master_assessment")
                 if isinstance(dg, Mapping):
+                    dv = dg.get("do_vuong")
+                    if isinstance(dv, Mapping):
+                        ty_le = dv.get("ty_le_phe_minh")
+                        if isinstance(ty_le, (int, float)) and not isinstance(ty_le, bool):
+                            facts["self_party_pct"] = float(ty_le)
                     pct = dg.get("self_party_pct")
-                    if isinstance(pct, (int, float)) and not isinstance(pct, bool):
-                        facts["self_party_pct"] = pct
+                    if "self_party_pct" not in facts and isinstance(pct, (int, float)) and not isinstance(pct, bool):
+                        facts["self_party_pct"] = float(pct)
         pct_top = chart_data.get("self_party_pct")
         if "self_party_pct" not in facts and isinstance(pct_top, (int, float)) and not isinstance(pct_top, bool):
-            facts["self_party_pct"] = pct_top
+            facts["self_party_pct"] = float(pct_top)
+    elif school == "tu_vi":
+        tv = chart_data.get("tu_vi")
+        if isinstance(tv, Mapping) and isinstance(tv.get("hoa_ky_xung"), bool):
+            facts["hoa_ky_xung"] = tv["hoa_ky_xung"]
+            if isinstance(tv.get("co_cat_tinh_giai"), bool):
+                facts["co_cat_tinh_giai"] = tv["co_cat_tinh_giai"]
     elif school == "nhan_tuong_hoc":
         nt = chart_data.get("nhan_tuong_hoc")
         if isinstance(nt, Mapping) and isinstance(nt.get("than_khi_on_dinh"), bool):
@@ -104,7 +115,7 @@ _VI_STOPWORDS: frozenset[str] = frozenset(
         "như", "nên", "về", "hay", "hoặc", "những", "các", "một", "nhiều", "rất",
         "đang", "sẽ", "đã", "được", "bị", "tôi", "bạn", "mình", "anh", "chị", "em",
         "nó", "họ", "ai", "gì", "nào", "đâu", "sao", "thế", "ra", "vào", "lên", "xuống",
-        "có", "không", "ăn", "ở", "đi", "đến", "từ", "để", "vì", "theo", "cần", "nên",
+        "có", "không", "ăn", "ở", "đi", "đến", "từ", "để", "vì", "theo", "cần",
         "xem", "hỏi", "biết", "nói", "làm", "nếu", "cũng", "vẫn", "chỉ", "hơn", "nhất",
         "hôm", "nay", "mai", "qua", "ngon", "tốt", "xấu",
     }
@@ -181,7 +192,7 @@ def build_strata12_grounding_block(
     routed = route_progressive_reading(
         school,
         facts,
-        GOLDEN_RULE_CARDS,
+        load_all_published_cards(school=school),
         is_paid_reading=True,
     )
     lines: list[str] = []

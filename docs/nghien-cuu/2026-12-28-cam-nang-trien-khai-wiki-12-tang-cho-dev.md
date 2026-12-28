@@ -52,32 +52,44 @@ Thay vì tạo thêm `sach_moi_q1.py` với hàng trăm `if/else` và `regex`, m
 | **5** | **Kho `PUBLIC` & bẫy bản quyền / URL `404`** | Lẫn nguồn `CC-BY-NC` (`work_id=18`), `ZONE_B`, sách `local://` chưa rõ quyền, hoặc URL trần `麻衣神相` / `神相全編` (`404`). | Mọi thẻ xuất bản đi qua `is_commercial_clean_license()` fail-closed (`is_paid_reading=True` mặc định); chỉ dùng câu trích đã kiểm sống `zh.wikisource.org` hoặc gói `NGUYEN_VAN` trong `W01..W04`. |
 | **6** | **Ranh giới đạo đức Phái 12 (`nhan_tuong_hoc`)** | Dùng câu phán tĩnh hoặc lưu ảnh/đặc trưng khuôn mặt người thật lên kho công khai. | Khóa thứ bậc **`Hình < Khí < Thần < Tâm`**, luôn phân biệt nguồn *Tuân Tử* (`形不勝心，心不勝術`) với *Băng Giám / Nhân Luân Đại Thống Phú*, cấm kỳ thị ngoại hình bẩm sinh và cấm lưu sinh trắc `PII`. |
 | **7** | **Xung đột `worktree` & thiếu `data/ephemeris` khi chạy cổng offline** | Sửa trực tiếp trên cây làm việc chính có nhánh dev khác, hoặc cổng đỏ 4 test thiên văn do thiếu `de440s.bsp`. | Luôn tạo `git worktree add -b agy/<ten> /tmp/<ten> origin/main`, nối tạm symlink `data/ephemeris` lúc chạy `gate.sh`, rồi **tháo symlink trước khi commit** và dọn `worktree` sau khi đẩy PR. |
+| **8** | **Thêm router API mới quên cập nhật `tests/test_route_inventory.py`** | Cổng `gate.sh` đỏ ở `test_every_endpoint_is_listed` và `test_the_router_list_above_matches_what_main_mounts`. | Đăng ký router vào `_ROUTERS` trong `tests/test_route_inventory.py` rồi chạy `YI_UPDATE_ROUTE_INVENTORY=1 .venv/bin/python3 -m pytest tests/test_route_inventory.py -q` và commit `tests/api_route_inventory.txt` cùng PR. |
 
 ---
 
-## 3. Phân luồng song song Chặng 3–6 (`0` đụng tệp giữa các dev)
+## 3. Long mạch "không đụng tệp" & Phân giao 5 gói `W-STRATA-01..05`
 
-| Chặng | Phạm vi chuyên môn | Tệp sở hữu độc quyền (không chồng nhau) | Điều kiện đóng PR |
+Từ Mũi Khoan Kim Cương (`PR #162`), mọi gói chuyên khảo & thẻ vị từ đặt trong **`engine/yi_wiki/packs/*.json`** — tự động đi vào ảnh Docker qua `COPY engine/ ./engine/`, **không** bị ổ gắn ngoài `/app/data` che khuất và **không** cần sửa tệp Python dùng chung. Bám 3 gói mẫu (`diamond_t0_bat_tu.json`, `diamond_tq_mai_hoa_luc_hao.json`, `diamond_tnow_nhan_tuong_hoc.json`).
+
+| Gói | Phạm vi & quy luật `W01..W04` chờ biên | Tệp sở hữu độc quyền (`0` đụng nhau) | Gợi ý đội nhận |
 |---|---|---|---|
-| **Chặng 3 (Lô vàng #1)** | Bát Tự cực biên `>= 80%` (*Trích Thiên Tủy*) & Thập Ứng (*Mai Hoa*) | `data/strata12/bat_tu_cards.json`, `data/strata12/mai_hoa_cards.json` | AST test + `verify_monotonic_ratchet` xanh |
-| **Chặng 4 (Lô vàng #2)** | Tử Vi 144 khuôn & Lục Hào Nạp Giáp (*Toàn Thư, Trung Châu, Tăng San*) | `data/strata12/tu_vi_cards.json`, `data/strata12/luc_hao_cards.json` | Ghi rõ `replaces_legacy_atom_ids` + `0` rò chéo phái |
-| **Chặng 5** | Hoàng Cực, Hà Lạc, Thiết Bản, Kỳ Môn | `data/strata12/chu_ky_khong_gian_cards.json` | Khóa đúng bản in gốc Thiết Bản (không bịa số) |
-| **Chặng 6 (Data + UI)** | Phong Thủy, Đông Y (`W05` *Nội Kinh* `HTTP 200`), Nhân Tướng Học (`t_now`) & giao diện chuyên khảo | `data/strata12/hien_truong_cards.json`, `client/webapp/src/views/WikiMonographPage.vue` | `vitest` + `npm run build` + `gate.sh` xanh, 0 tím AI, 0 `PII` |
+| **`W-STRATA-01`** | Bát Tự (`22` quy luật + kết quả `yi-bat-tu`, giữ `ADR-0042` `>= 80%`) | `engine/yi_wiki/packs/pack_bat_tu.json` | Nhánh thực chứng `yi-bat-tu` |
+| **`W-STRATA-02`** | Tử Vi (`15` quy luật + kết quả `yi-tu-vi`, 144 khuôn & Tứ Hóa) | `engine/yi_wiki/packs/pack_tu_vi.json` | Nhánh thực chứng `yi-tu-vi` |
+| **`W-STRATA-03`** | Chiêm sự `t_query`: Chu Dịch, Mai Hoa, Lục Hào, Kỳ Môn (`85` quy luật) | `engine/yi_wiki/packs/pack_chiem_su_tq.json` | Đội Dịch học + Đội Thợ `0-Token` |
+| **`W-STRATA-04`** | Mệnh số & Chu kỳ: Hà Lạc, Hoàng Cực, Thiết Bản (`30` quy luật, không bịa số điều văn) | `engine/yi_wiki/packs/pack_menh_so_chu_ky.json` | Đội Cổ số |
+| **`W-STRATA-05`** | Hiện trường `t_now`: Phong Thủy, Đông Y (`W05` *Nội Kinh*), Nhân Tướng (`15` quy luật + tướng cổ `HTTP 200`, `0` `PII`) | `engine/yi_wiki/packs/pack_hien_truong_tnow.json` | Đội Hiện trường & `W05` |
 
 ---
 
-## 4. Lệnh kiểm chứng nhanh trước khi mở PR
+## 4. Lệnh kiểm chứng & giữ đích bắt buộc trước khi mở PR
 
 ```bash
-# 1. Chạy bộ kiểm thử mục tiêu của Tháp 12 Tầng & đóng gói Docker
+# 1. Cổng giữ đích 8 cửa ải (bắt buộc EXIT=0 trước khi La Hán nghiệm thu lên DA_DO)
+.venv/bin/python3 -m engine.yi_wiki.strata12_ratchet --strict
+
+# 2. Kiểm thử mục tiêu của Tháp 12 Tầng, API, lá số thật & đóng gói Docker
 .venv/bin/python3 -m pytest \
+  tests/test_strata12_diamond_api.py \
   tests/test_strata12_wiki.py \
+  tests/test_route_inventory.py \
   tests/test_loi_nhac_len_may_chu.py \
   tests/test_corpus_waves.py \
   tests/test_hoi_dong_ban_han.py \
   tests/test_expert_context.py \
   tests/test_la_cho_sage.py -q
 
-# 2. Chạy trọn cổng CI chính thức (230 tệp, bắt buộc xanh)
+# 3. Kiểm thử & build giao diện web
+cd client/webapp && npx vitest run && npm run build
+
+# 4. Chạy trọn cổng CI chính thức (231 tệp, bắt buộc xanh)
 PYTHON=.venv/bin/python3 bash scripts/ci/gate.sh
 ```

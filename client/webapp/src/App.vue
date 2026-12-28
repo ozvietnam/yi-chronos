@@ -73,6 +73,7 @@ const NhatKyVanPanel = defineAsyncComponent(() => import("./components/wiki/Nhat
 const LuuNguyetTimeline = defineAsyncComponent(() => import("./components/wiki/LuuNguyetTimeline.vue"));
 const RestoredLibrary = defineAsyncComponent(() => import("./components/library/RestoredLibrary.vue"));
 const SachDungToiDau = defineAsyncComponent(() => import("./components/library/SachDungToiDau.vue"));
+const WikiChuyenKhao12Phai = defineAsyncComponent(() => import("./components/wiki/WikiChuyenKhao12Phai.vue"));
 const CrossCastPanel = defineAsyncComponent(() => import("./components/wiki/CrossCastPanel.vue"));
 const PublishingWorkspace = defineAsyncComponent(() => import("./components/publishing/PublishingWorkspace.vue"));
 const LibraryView = defineAsyncComponent(() => import("./components/publishing/LibraryView.vue"));
@@ -1015,9 +1016,9 @@ onBeforeUnmount(() => {
         <ResearchPanel />
       </section>
 
-      <!-- Tab Thư viện: 2 sub-tab SONG SONG — 🔯 Tử Vi (sao/cung/cục) ⟷ 📚 Sách phục chế -->
+      <!-- Tab Thư viện: 3 sub-tab SONG SONG — 🔯 Tử Vi ⟷ 📚 Sách cổ ⟷ 🏛️ Chuyên khảo 12 phái -->
       <section v-else-if="tabHien === 'library'" class="single-column" aria-label="Thư viện">
-        <nav class="tuvi-school-tabs" aria-label="Thư viện: 2 mảng">
+        <nav class="tuvi-school-tabs" aria-label="Thư viện: 3 mảng">
           <button type="button" :class="{ active: libSubTab === 'tu-vi' }" @click="libSubTab = 'tu-vi'">
             <span class="school-mark">🔯</span>
             <span><b>Tử Vi</b><small>sao · cung · cục · Thân-Mệnh · vòng sao</small></span>
@@ -1025,6 +1026,10 @@ onBeforeUnmount(() => {
           <button type="button" :class="{ active: libSubTab === 'sach' }" @click="libSubTab = 'sach'">
             <span class="school-mark">📚</span>
             <span><b>Sách cổ số hóa</b><small>đọc nguyên cuốn · tìm chữ trong toàn bộ kho sách</small></span>
+          </button>
+          <button type="button" :class="{ active: libSubTab === 'chuyen-khao' }" @click="libSubTab = 'chuyen-khao'">
+            <span class="school-mark">🏛️</span>
+            <span><b>Chuyên khảo 12 phái</b><small>gốc đồng nguyên · giải nén chữ cổ · sơ đồ lực · thử đảo chiều</small></span>
           </button>
         </nav>
 
@@ -1048,6 +1053,10 @@ onBeforeUnmount(() => {
           />
           <SachDungToiDau v-if="isOwner && libSubTab === 'sach'" />
           <RestoredLibrary />
+        </div>
+
+        <div v-if="libSubTab === 'chuyen-khao'">
+          <WikiChuyenKhao12Phai />
         </div>
       </section>
 

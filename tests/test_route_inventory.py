@@ -31,6 +31,7 @@ import api.thiet_ban
 import api.topup
 import api.tu_vi_3layer
 import api.tu_vi_routes
+import api.wiki_strata12
 from api.main import app
 
 # Mọi router mà api/main.py gắn bằng `app.include_router(...)`.
@@ -47,6 +48,7 @@ _ROUTERS = {
     "topup": api.topup.router,
     "tu_vi_3layer": api.tu_vi_3layer.router,
     "tu_vi_routes": api.tu_vi_routes.router,
+    "wiki_strata12": api.wiki_strata12.router,
 }
 
 _INVENTORY = Path(__file__).with_name("api_route_inventory.txt")

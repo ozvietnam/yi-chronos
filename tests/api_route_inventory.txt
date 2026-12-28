@@ -337,6 +337,9 @@ POST /api/wallet/redeem
 GET /api/wallet/transactions
 POST /api/webhooks/payos
 POST /api/webhooks/sepay
+GET /api/wiki-12-tang/monographs/{slug}
+GET /api/wiki-12-tang/overview
+POST /api/wiki-12-tang/simulate-route
 GET /api/yi-diep-sequence
 POST /api/yi-hermes/chat
 GET /api/yi-hermes/context/founder
