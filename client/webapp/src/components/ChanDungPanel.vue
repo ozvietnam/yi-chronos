@@ -86,8 +86,8 @@ onMounted(load);
   <div class="chan-dung reading-surface">
     <header class="cd-head">
       <h2>Chân dung: {{ personName }}</h2>
-      <p class="cd-sub">Phản chiếu bạn LÀ AI qua ba lá số, đọc đồng dạng, <b>không phán trước cát hay hung</b>.
-        Mệnh là cách <b>vận hành</b> cái tính trời cho, không phải án định sẵn.</p>
+      <p class="cd-sub">Nhìn lại tính cách và điểm mạnh của bạn qua ba góc nhìn cổ điển, <b>không phán trước tốt xấu</b>.
+        Lá số cho biết nét bẩm sinh, còn cách sống và rèn giũa vẫn nằm ở chính mình.</p>
     </header>
 
     <p v-if="!hasBirth" class="cd-empty">Chọn người có <b>giờ sinh</b> ở tab Hồ sơ để xem chân dung.</p>

@@ -6,6 +6,7 @@
  * Download PDF/DOCX/MD. Share via token. Archive. View stats.
  */
 import { ref, computed, onMounted } from "vue";
+import { isOwner } from "../stores/authStore.js";
 import { relationshipLabel } from "../stores/userDataStore.js";
 
 const data = ref(null);
@@ -53,7 +54,7 @@ async function downloadFile(pubId, fmt) {
   const url = fileURL(pubId, fmt);
   const r = await fetch(url, { credentials: 'include' });
   if (!r.ok) {
-    alert('Download failed: HTTP ' + r.status);
+    alert('Không tải được tệp (mã ' + r.status + ')');
     return;
   }
   const blob = await r.blob();
@@ -76,7 +77,7 @@ async function archive(pubId) {
     method: 'POST', credentials: 'include',
   });
   if (r.ok) loadAll();
-  else alert('Archive failed');
+  else alert('Không lưu trữ được bản này.');
 }
 
 async function openShareModal(pub) {
@@ -107,12 +108,12 @@ async function createShare() {
     lastShareLink.value = fullUrl;
     loadAll();  // refresh shares list
   } else {
-    alert('Share failed: ' + (d.error || '?'));
+    alert('Không tạo được đường dẫn chia sẻ: ' + (d.error || '?'));
   }
 }
 
 async function revokeShare(shareId) {
-  if (!confirm('Hủy share link này?')) return;
+  if (!confirm('Hủy đường dẫn chia sẻ này?')) return;
   await fetch(`/api/user/publications/shares/${shareId}`, {
     method: 'DELETE', credentials: 'include',
   });
@@ -120,7 +121,7 @@ async function revokeShare(shareId) {
 }
 
 function copyLink(url) {
-  navigator.clipboard.writeText(url).then(() => alert('✓ Đã copy link!'));
+  navigator.clipboard.writeText(url).then(() => alert('Đã sao chép đường dẫn!'));
 }
 
 function formatDate(unix) {
@@ -129,8 +130,8 @@ function formatDate(unix) {
 }
 
 function formatBytes(chars) {
-  if (chars > 1000) return `${(chars / 1000).toFixed(1)}k chars`;
-  return `${chars} chars`;
+  if (chars > 1000) return `${(chars / 1000).toFixed(1).replace('.', ',')} nghìn chữ`;
+  return `${chars} chữ`;
 }
 
 const personKeys = computed(() => {
@@ -152,9 +153,9 @@ onMounted(loadAll);
   <section class="pub-panel reading-surface">
     <header class="pub-head">
       <div>
-        <h2>Kết quả đã sinh của tôi</h2>
+        <h2>Các bài luận đã lưu</h2>
         <p class="pub-sub">
-          Tất cả bản đã sinh thành: PDF, Word, Markdown. Tạo liên kết chia sẻ cho người thân.
+          Tải về bản PDF, Word hoặc tạo đường dẫn chia sẻ cho người thân.
         </p>
       </div>
       <button class="pub-refresh" @click="loadAll" :disabled="loading">
@@ -172,8 +173,8 @@ onMounted(loadAll);
         <small>📝 Tổng chữ</small>
         <strong>{{ data.stats.total_chars > 1000 ? (data.stats.total_chars / 1000).toFixed(1) + 'k' : data.stats.total_chars }}</strong>
       </div>
-      <div class="pub-stat-card">
-        <small>💰 Tổng chi phí</small>
+      <div v-if="isOwner" class="pub-stat-card">
+        <small>Tổng chi phí</small>
         <strong>${{ data.stats.total_cost_usd?.toFixed(4) || '0' }}</strong>
       </div>
       <div class="pub-stat-card">
@@ -196,7 +197,7 @@ onMounted(loadAll);
     <p v-if="loading" class="pub-loading">Đang tải...</p>
     <p v-if="error" class="pub-error">⚠ {{ error }}</p>
     <p v-if="!loading && !visiblePublications.length" class="pub-empty">
-      Chưa có bản nào. Hãy mở Tử Vi / CDK panel và bấm "Luận sâu" để sinh thành bản đầu tiên.
+      Chưa có bài nào. Hãy mở mục Sổ tay chuyên sâu hoặc Tử Vi để soạn bài đầu tiên.
     </p>
 
     <!-- Publication cards -->
@@ -207,17 +208,16 @@ onMounted(loadAll);
           <div>
             <h3>{{ pub.title }}</h3>
             <small>
-              👤 {{ relationshipLabel(pub.person_key) }} ·
-              📝 {{ formatBytes(pub.total_chars || 0) }} ·
-              💰 ${{ (pub.cost_usd || 0).toFixed(4) }}
+              {{ relationshipLabel(pub.person_key) }} ·
+              {{ formatBytes(pub.total_chars || 0) }}<template v-if="isOwner"> · ${{ (pub.cost_usd || 0).toFixed(4) }}</template>
             </small>
           </div>
-          <span v-if="pub.pub_type === 'master'" class="pub-master-badge">⭐ MASTER</span>
+          <span v-if="pub.pub_type === 'master'" class="pub-master-badge">BẢN TỔNG HỢP</span>
         </header>
         <div class="pub-meta">
-          <small>📅 {{ formatDate(pub.generated_at) }}</small>
-          <small v-if="pub.provider">🤖 {{ pub.provider }} ({{ pub.model || '?' }})</small>
-          <small v-if="pub.version">🏷 {{ pub.version }}</small>
+          <small>{{ formatDate(pub.generated_at) }}</small>
+          <small v-if="isOwner && pub.provider">{{ pub.provider }} ({{ pub.model || '?' }})</small>
+          <small v-if="pub.version">{{ pub.version }}</small>
         </div>
         <div class="pub-actions">
           <button v-if="pub.formats.pdf" class="pub-btn pub-btn-pdf"
@@ -248,18 +248,18 @@ onMounted(loadAll);
 
     <!-- Active shares -->
     <section v-if="shares.length" class="pub-shares">
-      <h3>🔗 Link đang chia sẻ ({{ shares.length }})</h3>
+      <h3>Đường dẫn đang chia sẻ ({{ shares.length }})</h3>
       <article v-for="s in shares" :key="s.id" class="pub-share-card">
         <div class="pub-share-info">
           <strong>{{ s.pub_title }}</strong>
           <small>{{ relationshipLabel(s.person_key) }} · {{ s.access_count }} lượt xem{{ s.max_accesses ? '/' + s.max_accesses : '' }}</small>
-          <small v-if="s.expires_at">⏰ Hết hạn: {{ formatDate(s.expires_at) }}</small>
-          <small v-if="s.note">💬 {{ s.note }}</small>
+          <small v-if="s.expires_at">Hết hạn: {{ formatDate(s.expires_at) }}</small>
+          <small v-if="s.note">{{ s.note }}</small>
         </div>
         <div class="pub-share-actions">
           <code class="pub-share-link">{{ window.location.origin }}{{ s.share_url }}</code>
-          <button @click="copyLink(window.location.origin + s.share_url)">📋 Copy</button>
-          <button class="danger" @click="revokeShare(s.id)">🗑 Hủy</button>
+          <button @click="copyLink(window.location.origin + s.share_url)">Sao chép</button>
+          <button class="danger" @click="revokeShare(s.id)">Hủy</button>
         </div>
       </article>
     </section>
@@ -269,7 +269,7 @@ onMounted(loadAll);
       <div v-if="showShareModal" class="pub-modal-bg" @click.self="showShareModal = null">
         <div class="pub-modal">
           <button class="pub-modal-close" @click="showShareModal = null">✕</button>
-          <h3>🔗 Chia sẻ: {{ showShareModal.title }}</h3>
+          <h3>Chia sẻ: {{ showShareModal.title }}</h3>
           <label>Hết hạn sau (ngày):
             <input type="number" v-model.number="shareExpiresIn" min="0" placeholder="7 (mặc định)" />
             <small>Để 0 = không hết hạn</small>
@@ -278,13 +278,13 @@ onMounted(loadAll);
             <input type="number" v-model.number="shareMaxAccesses" placeholder="Để trống = không giới hạn" />
           </label>
           <label>Ghi chú (tùy chọn):
-            <input type="text" v-model="shareNote" placeholder="Vd: Chia sẻ cho vợ" />
+            <input type="text" v-model="shareNote" placeholder="Ví dụ: Gửi người thân" />
           </label>
-          <button class="pub-modal-create" @click="createShare">🔗 Tạo link chia sẻ</button>
+          <button class="pub-modal-create" @click="createShare">Tạo đường dẫn chia sẻ</button>
           <div v-if="lastShareLink" class="pub-modal-result">
-            <strong>✓ Link đã tạo:</strong>
+            <strong>Đã tạo đường dẫn:</strong>
             <code>{{ lastShareLink }}</code>
-            <button @click="copyLink(lastShareLink)">📋 Copy</button>
+            <button @click="copyLink(lastShareLink)">Sao chép</button>
           </div>
         </div>
       </div>

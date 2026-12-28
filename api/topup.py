@@ -40,7 +40,7 @@ _GOI_Y_THANG = {
     "Thiên Di": "Cởi mở học hỏi khi ra ngoài, chuẩn bị kỹ trước chuyến đi.",
     "Tật Ách": "Lắng nghe dấu hiệu mệt mỏi của cơ thể, giữ giờ ngủ đều.",
     "Tài Bạch": "Cân đối thu chi và giữ một khoản dự phòng rõ ràng.",
-    "Tử Tức": "Dành thời gian chất lượng cho con nhỏ hoặc dự án tâm huyết.",
+    "Tử Tức": "Dành thời gian gần gũi con cái hoặc chăm chút việc mình gắn bó.",
     "Phu Thê": "Nói thẳng kỳ vọng với người thương bằng thái độ nhẹ nhàng.",
     "Huynh Đệ": "Phối hợp và minh bạch khi cùng làm việc với người ngang vai.",
 }
@@ -290,5 +290,5 @@ def hermes_deep_reading_pdf(http_request: Request, person_key: str = "self") -> 
     return Response(
         content=pdf_bytes,
         media_type="application/pdf",
-        headers={"Content-Disposition": 'attachment; filename="so-tay-van-hanh-la-so.pdf"'},
+        headers={"Content-Disposition": 'attachment; filename="so-tay-luan-giai-la-so.pdf"'},
     )

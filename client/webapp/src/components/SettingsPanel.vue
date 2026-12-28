@@ -189,7 +189,7 @@ onMounted(() => { load(); if (isOwner.value) loadResendStatus(); });
     <header class="page-head">
       <h2>⚙️ Cài đặt</h2>
       <button class="btn-ghost" @click="load" :disabled="loading">
-        {{ loading ? "Đang tải..." : "↻ Refresh" }}
+        {{ loading ? "Đang tải…" : "↻ Làm mới" }}
       </button>
     </header>
 
@@ -231,7 +231,7 @@ onMounted(() => { load(); if (isOwner.value) loadResendStatus(); });
       </form>
 
       <p class="hint">
-        Quản lý người thân / hồ sơ tử vi: chuyển sang tab <b>🌟 Tử Vi Lá Số</b> → dropdown "Phân tích lá số của" hoặc tab <b>Người thân</b>.
+        Quản lý người thân và hồ sơ xem lá số: mở mục <b>Hồ sơ</b> ở thanh điều hướng trên cùng.
       </p>
     </section>
 

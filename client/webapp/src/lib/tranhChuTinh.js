@@ -1,6 +1,6 @@
 /**
- * Bộ tra cứu Họa Đồ Chủ Tinh thuần tĩnh (0 gọi fetch) — dùng tiếng Việt có dấu chuẩn xác
- * để hiển thị ngay tức thì trên Hoành Phi Chủ Tinh, Bình Phong Tứ Bình và Hộp Ngắm Tranh Lớn.
+ * Bộ tra cứu tranh sao thuần tĩnh (không gọi mạng) — lời Việt tự nhiên, dễ hiểu,
+ * dùng ngay trên khung đầu màn kết quả, bốn tấm bình phong và hộp xem tranh lớn.
  */
 
 const WEB = "/oracle-cards/tu-vi/web_ready/";
@@ -23,27 +23,27 @@ export const VO_CHINH_DIEU = taoThe(
   "vo-chinh-dieu",
   "176-vo-chinh-dieu.webp",
   "Vô Chính Diệu",
-  "Cung trống đón sáng · Linh hoạt ứng biến",
-  "Khả năng soi chiếu, thích nghi nhanh và mượn đúng thế mạnh của hoàn cảnh lẫn người đồng hành.",
-  "Dễ bị cuốn theo tiếng nói xung quanh khi chưa neo rõ trục giá trị và nguyên tắc của riêng mình."
+  "Cung không có sao chính · Mềm dẻo theo hoàn cảnh",
+  "Khéo thích nghi, nhìn thấy được thế hay của người xung quanh và dễ hòa nhập ở môi trường mới.",
+  "Dễ nghiêng theo lời người khác khi chưa tự đứng vững trên nguyên tắc của riêng mình."
 );
 
 export const DAI_VAN_KIEM_DO = taoThe(
   "dai-van-kiem-do",
   "10-dai-van-kiem-do.webp",
   "Đại Vận Kiếm Đồ",
-  "Ba cổng thời vận · Thuận nhịp mười năm",
-  "Biết nhìn xa qua từng chặng mười năm, dứt khoát buông việc cũ để dồn lực đúng cánh cửa đang mở.",
-  "Nôn nóng đi ngược mùa vận hoặc giữ chặt cách làm cũ khiến tiêu hao sức lực không cần thiết."
+  "Ba chặng thời vận · Nhịp bước mười năm",
+  "Biết nhìn xa theo từng chặng mười năm, dứt khoát khép việc cũ để dồn sức vào cơ hội trước mắt.",
+  "Nôn nóng đi trước thời điểm hoặc cố giữ nếp cũ khiến dễ hao sức mà chưa ra kết quả."
 );
 
 export const KET_TAM_AN = taoThe(
   "ket-tam-an",
   "11-ket-tam-an.webp",
   "Kết Tâm An",
-  "Tâm định giữa tinh bàn",
-  "Biết gom mọi tinh tú quanh một trục tĩnh tại, nhờ đó nhìn rõ biến động mà không rối nhịp.",
-  "Lo nghĩ tán loạn hoặc đặt nặng lời phán bên ngoài hơn sự tự quan sát bên trong."
+  "Giữ lòng vững giữa vòng sao",
+  "Biết giữ tâm bình tĩnh giữa lúc mọi chuyện xoay vần, nhờ vậy nhìn rõ tình thế mà không vội rối.",
+  "Hay lo nghĩ lan man hoặc để ý lời bàn tán bên ngoài hơn sự tỉnh táo của chính mình."
 );
 
 export const BAN_DO_TRANH_SAO = {
@@ -52,126 +52,126 @@ export const BAN_DO_TRANH_SAO = {
     "tu-vi",
     "04-tu-vi.webp",
     "Tử Vi",
-    "Đế tinh giữa tinh bàn · Chủ quyền và điều phối",
-    "Có tầm nhìn bao quát, trọng phẩm vị, giữ trục cân bằng và dẫn dắt tập thể đi đúng đường.",
-    "Dễ cô độc ở trên cao, ôm đồm kiểm soát hoặc ngại lắng nghe góc nhìn trái chiều.",
+    "Sao đứng đầu · Bao quát và điều phối",
+    "Có tầm nhìn rộng, giữ thể diện, biết cân bằng các bên và đứng mũi chịu sào cho tập thể.",
+    "Dễ thấy cô đơn ở vị trí cao, thích tự mình quyết hết hoặc ngại nghe lời trái tai.",
     true
   ),
   "Thiên Cơ": taoThe(
     "thien-co",
     "47-thien-co.webp",
     "Thiên Cơ",
-    "Trục cơ biến · Trí tuệ mưu lược và xoay chuyển",
-    "Nhạy bén nắm quy luật, giỏi lập phương án, sắp đặt hệ thống và ứng biến linh hoạt trước biến động.",
-    "Suy tính quá nhiều ngã rẽ đến mức chần chừ, khó dừng lại để dứt điểm một lựa chọn.",
+    "Đầu óc linh hoạt · Khéo tính và xoay xở",
+    "Nhạy với thời cuộc, giỏi sắp xếp đường đi nước bước và xử lý nhanh khi tình hình thay đổi.",
+    "Tính toán quá nhiều ngã rẽ nên dễ do dự, khó chốt hẳn một hướng để làm tới cùng.",
     true
   ),
   "Thái Dương": taoThe(
     "thai-duong",
     "06-thai-duong.webp",
     "Thái Dương",
-    "Nhật tinh chiếu sáng · Quang minh và phụng sự",
-    "Cởi mở, hào sảng, giàu trách nhiệm với cộng đồng và tạo được niềm tin nhờ sự minh bạch.",
-    "Lo toan cho người khác quá sức mình, dễ hao tâm vì sĩ diện hoặc quên chăm sóc góc riêng.",
+    "Ánh mặt trời · Quang minh và gánh vác",
+    "Sống thoáng, ngay thẳng, hay lo cho người khác và dễ tạo lòng tin nhờ sự rõ ràng.",
+    "Ôm nhiều việc chung quá sức, dễ mệt vì sĩ diện hoặc quên chăm lo cho riêng mình.",
     true
   ),
   "Vũ Khúc": taoThe(
     "vu-khuc",
     "24-vu-khuc.webp",
     "Vũ Khúc",
-    "Tài tinh cương nghị · Thực thi và kỷ luật",
-    "Quyết đoán, làm việc có nguyên tắc, giỏi gây dựng giá trị thực và giữ vững cam kết dài hạn.",
-    "Dễ khô khan khi trao đổi cảm xúc, quá đặt nặng kết quả nên khó nới lỏng với bản thân và người gần.",
+    "Sao tiền bạc · Cứng cỏi và giữ chữ tín",
+    "Làm việc dứt khoát, coi trọng kết quả thực chất, giỏi gây dựng của ăn của để và rất bền chí.",
+    "Lời ăn tiếng nói dễ thẳng thừng quá mức, nặng chuyện được mất nên khó thả lỏng với người thân.",
     true
   ),
   "Thiên Đồng": taoThe(
     "thien-dong",
     "01-thien-dong.webp",
     "Thiên Đồng",
-    "Phúc tinh hòa khí · Hồi phục và nhân hậu",
-    "Ôn hòa, giàu lòng đồng cảm, có năng lực xoa dịu căng thẳng và tìm thấy niềm vui trong điều giản dị.",
-    "Dễ trì hoãn khi gặp việc khó, ngại đối diện va chạm hoặc chọn vùng an toàn quá lâu.",
+    "Sao phúc lộc · Dễ gần và nhân hậu",
+    "Ôn hòa, hay thương người, giỏi làm dịu chỗ căng thẳng và biết vui với những điều bình dị.",
+    "Dễ lần lữa khi gặp việc khó, ngại va chạm hoặc quen sống yên ổn mà ngại bước ra thử sức.",
     true
   ),
   "Liêm Trinh": taoThe(
     "liem-trinh",
     "48-liem-trinh.webp",
     "Liêm Trinh",
-    "Giữ lửa trong khuôn · Chính trực qua mê lộ",
-    "Có bản lĩnh giữ kỷ cương, phân biệt rõ đúng sai, vừa giàu sức hút vừa giữ được ranh giới tự trọng.",
-    "Dễ tự giam mình trong tiêu chuẩn khắt khe hoặc để cảm xúc dồn nén bộc phát đột ngột.",
+    "Giữ lửa trong khuôn · Thẳng thắn mà tự trọng",
+    "Rạch ròi đúng sai, giữ nề nếp tốt, vừa có duyên thu hút vừa biết giữ ranh giới với người quanh.",
+    "Dễ tự gò mình quá chặt trong những đòi hỏi khắt khe; lúc dồn nén lâu ngày dễ nóng nảy đột ngột.",
     true
   ),
   "Thiên Phủ": taoThe(
     "thien-phu",
     "05-thien-phu.webp",
     "Thiên Phủ",
-    "Kho tinh bảo toàn · Ổn định và tích lũy",
-    "Đềm đạm, đáng tin cậy, giỏi quản trị nguồn lực, che chở tập thể và xây nền móng bền vững.",
-    "Đôi khi quá thận trọng với cái mới, giữ thế thủ chặt nên bỏ lỡ cơ hội bứt phá kịp thời.",
+    "Kho tàng vững chắc · Chín chắn và giữ của",
+    "Điềm đạm, đáng tin, khéo thu vén tiền nong, lo cho gia đình và gây dựng nền móng bền vững.",
+    "Đôi khi quá dè chừng với cái mới, giữ thế phòng thân chặt quá nên lỡ nhịp cơ hội.",
     true
   ),
   "Thái Âm": taoThe(
     "thai-am",
     "07-thai-am.webp",
     "Thái Âm",
-    "Nguyệt tinh tinh tế · Chiều sâu và nuôi dưỡng",
-    "Sâu lắng, giàu trực giác thẩm mỹ, giỏi chăm chút hậu phương và tích tụ bền bỉ theo năm tháng.",
-    "Dễ thu mình suy nghĩ một mình, nhạy cảm quá mức với lời nói và khó buông chuyện cũ.",
+    "Ánh trăng sâu lắng · Tinh tế và biết vun vén",
+    "Sống có chiều sâu, có mắt thẩm mỹ, khéo lo hậu phương và bền bỉ gom góp từng chút một.",
+    "Hay giữ kín tâm sự, dễ chạnh lòng vì câu nói vô tình và khó quên chuyện cũ.",
     true
   ),
   "Tham Lang": taoThe(
     "tham-lang",
     "03-tham-lang.webp",
     "Tham Lang",
-    "Khát vọng sinh trưởng · Khám phá và giao tế",
-    "Đa tài, linh hoạt trong giao tiếp, ham học hỏi trải nghiệm mới và biết biến đam mê thành động lực.",
-    "Dễ phân tán sức lực vào quá nhiều mục tiêu cùng lúc hoặc khó kiềm chế sự háo hức nhất thời.",
+    "Ưa trải nghiệm · Nhanh nhạy và giàu sức hút",
+    "Tháo vát nhiều việc, khéo chuyện trò, thích học hỏi điều mới và giàu sinh khí.",
+    "Dễ ham nhiều thứ cùng lúc khiến sức bị phân tán, khó giữ mình khi quá hào hứng.",
     true
   ),
   "Cự Môn": taoThe(
     "cu-mon",
     "14-cu-mon.webp",
     "Cự Môn",
-    "Ám tinh phân biện · Ngôn từ và truy nguyên",
-    "Tư duy phản biện sắc sảo, nhìn ra kẽ hở người khác bỏ qua, diễn đạt sâu và thẳng thắn.",
-    "Lời nói sắc dễ gây hiểu lầm, hay nghi ngờ động cơ xung quanh nên tự tạo khoảng cách.",
+    "Sắc về lời nói · Thích tìm tới ngọn ngành",
+    "Nhìn ra chỗ chưa ổn mà người khác bỏ sót, ăn nói rõ ràng, giỏi phân tích sâu từng chuyện.",
+    "Lời nói sắc dễ làm mất lòng, hay nghi ngại ý tốt của người quanh nên tự tạo khoảng cách.",
     true
   ),
   "Thiên Tướng": taoThe(
     "thien-tuong",
     "23-thien-tuong.webp",
     "Thiên Tướng",
-    "Ấn tinh hộ trì · Công minh và giữ thể diện",
-    "Chín chắn, trọng chữ tín, giữ thái độ trung dung, giỏi điều hòa các mối quan hệ và nâng đỡ cộng sự.",
-    "Dễ quá bận tâm đến ánh nhìn bên ngoài hoặc chần chừ chọn lập trường khi các bên bất đồng.",
+    "Ấn tín hộ trì · Đàng hoàng và trọng chữ tín",
+    "Chín chắn, giữ lời, cư xử công bằng, giỏi dung hòa đôi bên và nâng đỡ người làm cùng.",
+    "Dễ quá để ý người ngoài nghĩ gì hoặc chần chừ chọn bên khi đôi đường bất đồng.",
     true
   ),
   "Thiên Lương": taoThe(
     "thien-luong",
     "31-thien-luong.webp",
     "Thiên Lương",
-    "Ấm tinh che chở · Chững chạc và nguyên tắc",
-    "Điềm tĩnh, từng trải, thích làm chỗ dựa cho người khác và giải quyết việc khó bằng lý lẽ ôn tồn.",
-    "Dễ mang tâm thế khuyên bảo người khác quá sớm hoặc tự gánh trách nhiệm không thuộc về mình.",
+    "Bóng che chở · Điềm tĩnh và từng trải",
+    "Chững chạc, thích làm chỗ dựa cho người khác và giải quyết việc rối bằng lời lẽ ôn tồn.",
+    "Dễ nói giọng dạy bảo khi người ta chưa cần, hoặc hay ôm phần lo lắng không thuộc về mình.",
     true
   ),
   "Thất Sát": taoThe(
     "that-sat",
     "28-that-sat.webp",
     "Thất Sát",
-    "Tướng tinh tiên phong · Quyết liệt và đột phá",
-    "Mạnh mẽ trước thử thách, dám nhận việc mới, hành động nhanh gọn và rèn bản lĩnh qua va chạm thật.",
-    "Nóng vội tự mình gánh hết, dễ mệt mỏi vì luôn ở tư thế cảnh giác cao hoặc thiếu khoảng nghỉ.",
+    "Khí phách tiên phong · Quyết liệt và mạnh mẽ",
+    "Vững vàng trước thử thách, dám nhận việc mới, làm nhanh gọn và càng qua va chạm càng cứng cáp.",
+    "Nóng vội tự mình gánh hết, luôn căng thẳng đề phòng nên dễ kiệt sức vì thiếu lúc nghỉ.",
     true
   ),
   "Phá Quân": taoThe(
     "pha-quan",
     "16-pha-quan.webp",
     "Phá Quân",
-    "Tiên phong đổi mới · Phá cũ dựng mới",
-    "Dám thay đổi lối mòn, giàu năng lượng sáng tạo và mở đường ở những giai đoạn chuyển mình lớn.",
-    "Dễ đập bỏ khi nền mới chưa kịp dựng vững, hao tổn sức lực do thay đổi quá dồn dập.",
+    "Dám phá lối cũ · Mở đường đổi mới",
+    "Không ngại thay đổi, giàu ý tưởng táo bạo và làm tốt khi cần dựng lại từ đầu.",
+    "Dễ bỏ cái cũ lúc nền mới chưa vững, đổi hướng dồn dập quá nên tốn công tốn của.",
     true
   ),
 
@@ -180,121 +180,121 @@ export const BAN_DO_TRANH_SAO = {
     "loc-ton",
     "02-loc-ton.webp",
     "Lộc Tồn",
-    "Kho lộc tự chủ · Giữ gìn và bền bỉ",
-    "Có ý thức phòng xa, biết tích lũy chắc chắn và tạo cảm giác an tâm về nền tảng vật chất.",
-    "Dễ khép kín trong vùng an toàn, ngại chia sẻ nguồn lực hoặc quá lo lắng khi biến động xảy ra."
+    "Của để dành · Chắc chắn và phòng xa",
+    "Biết lo xa, chịu khó chắt chiu và tạo cảm giác vững chãi về chuyện cơm áo gạo tiền.",
+    "Dễ khép mình quá kỹ, ngại chia sẻ hoặc quá lo âu mỗi khi tiền bạc xê dịch."
   ),
   "Tả Phù": taoThe(
     "ta-phu",
     "151-ta-phu.webp",
     "Tả Phù",
-    "Trợ lực bên cạnh · Đồng hành và kết nối",
-    "Dễ thu hút người cùng chí hướng, làm việc nhóm nhịp nhàng và biết tận dụng sức mạnh tập thể.",
-    "Đôi khi dựa quá nhiều vào sự đồng thuận bên ngoài mà chậm quyết định khi phải đi một mình."
+    "Người trợ lực · Có bạn đồng hành",
+    "Dễ gặp người cùng chí hướng, làm chung với tập thể ăn ý và biết san sẻ công việc.",
+    "Đôi lúc trông chờ quá nhiều vào sự tán đồng của người khác mà chậm tự quyết."
   ),
   "Hữu Bật": taoThe(
     "huu-bat",
     "152-huu-bat.webp",
     "Hữu Bật",
-    "Uyển chuyển trợ thế · Xoay xở và nâng đỡ",
-    "Khéo léo điều phối, nhìn thấy chi tiết phụ giúp tổng thể trơn tru và ứng xử mềm dẻo.",
-    "Dễ phân tâm vì nhiều việc song song hoặc nhận thêm phần việc của người khác."
+    "Khéo xoay xở · Nâng đỡ âm thầm",
+    "Nhìn ra chỗ còn thiếu để bù đắp, thu xếp công việc trôi chảy và ứng xử mềm mỏng.",
+    "Dễ phân tâm vì ôm nhiều việc nhỏ hoặc làm thay luôn phần người khác."
   ),
   "Văn Xương": taoThe(
     "van-xuong",
     "153-van-xuong.webp",
     "Văn Xương",
-    "Văn tinh khuôn phép · Học thuật và mạch lạc",
-    "Sắc nét trong chữ nghĩa, trật tự tư duy rõ ràng, giỏi đúc kết tri thức thành cấu trúc bền vững.",
-    "Dễ cầu toàn về câu chữ, đặt nặng quy chuẩn lý thuyết hơn nhịp linh hoạt của đời sống."
+    "Sáng về chữ nghĩa · Ngăn nắp và mạch lạc",
+    "Sắc sảo chuyện học hành giấy tờ, đầu óc rành mạch, giỏi đúc kết kinh nghiệm thành bài bản.",
+    "Dễ cầu toàn từng câu chữ, quá cứng nhắc theo sách vở mà thiếu độ mềm với đời thực."
   ),
   "Văn Khúc": taoThe(
     "van-khuc",
     "154-van-khuc.webp",
     "Văn Khúc",
-    "Tài hoa mềm dẻo · Biểu đạt và cảm thụ",
-    "Giàu nhạy cảm nghệ thuật, giao tiếp duyên dáng và dễ chạm tới lòng người bằng sự tinh tế.",
-    "Cảm xúc lên xuống theo môi trường, dễ bị cuốn theo sự tán thưởng hoặc phiền lòng vì tiểu tiết."
+    "Khéo ăn nói · Nhạy cảm nghệ thuật",
+    "Ăn nói có duyên, giàu cảm xúc, dễ gây thiện cảm và cảm nhận cái đẹp rất tinh.",
+    "Tâm trạng dễ đổi theo xung quanh, hay bận lòng vì lời khen chê hay chuyện nhỏ."
   ),
   "Thiên Khôi": taoThe(
     "thien-khoi",
     "32-thien-khoi.webp",
     "Thiên Khôi",
-    "Quý nhân dương · Điểm tựa sáng rõ",
-    "Dễ gặp người đi trước mở lời đúng lúc khi bản thân giữ thái độ thẳng thắn và cầu thị.",
-    "Tránh ỷ lại vào sự ưu ái sẵn có mà quên rèn năng lực tự thân vững chắc."
+    "Người nâng đỡ · Chỗ dựa sáng rõ",
+    "Dễ gặp người đi trước chỉ đường đúng lúc khi bản thân sống thẳng và chịu học hỏi.",
+    "Tránh ỷ vào sự giúp đỡ sẵn có mà lơ là việc tự rèn tay nghề cho vững."
   ),
   "Thiên Việt": taoThe(
     "thien-viet",
     "22-thien-viet.webp",
     "Thiên Việt",
-    "Quý nhân âm · Cơ duyên thầm lặng",
-    "Hay nhận được sự hỗ trợ âm thầm ở bước ngoặt quan trọng nhờ đối đãi tử tế và kín kẽ.",
-    "Đừng chờ người khác đoán ý thay mình; hãy nói rõ điều bạn cần."
+    "Cơ duyên thầm lặng · Có người đỡ đúng lúc",
+    "Vào bước ngoặt thường có người lặng lẽ gỡ giúp nhờ cách ăn ở tử tế, kín đáo.",
+    "Đừng ngồi chờ người khác tự hiểu ý mình; lúc cần giúp hãy mở lời rõ ràng."
   ),
   "Thiên Mã": taoThe(
     "thien-ma",
     "50-thien-ma.webp",
     "Thiên Mã",
-    "Dịch mã chuyển động · Mở biên và xê dịch",
-    "Mở mang tốt qua di chuyển, đổi môi trường, kết nối xa và nắm bắt nhịp cơ hội mới.",
-    "Dễ vội vã đổi hướng trước khi kịp gặt quả ở nơi hiện tại."
+    "Ưa xê dịch · Mở đường đi xa",
+    "Gặp nhiều thuận lợi khi đổi chỗ làm, đi công tác xa, giao lưu rộng và đón cơ hội mới.",
+    "Dễ vội chuyển sang việc khác trước khi kịp thu thành quả ở chỗ đang làm."
   ),
   "Đào Hoa": taoThe(
     "dao-hoa",
     "42-dao-hoa.webp",
     "Đào Hoa",
-    "Duyên sắc và thiện cảm · Sức hút tự nhiên",
-    "Tạo được ấn tượng ấm áp, dễ kết nối nhân duyên và làm đẹp không gian sống lẫn công việc.",
-    "Cần giữ ranh giới tỉnh táo trước các mối quan hệ chỉ hào nhoáng bề ngoài."
+    "Có duyên ngầm · Dễ tạo thiện cảm",
+    "Dễ được người khác quý mến ngay lần đầu gặp, khéo chăm chút nhà cửa và công việc cho đẹp mắt.",
+    "Cần tỉnh táo giữ ranh giới trước những mối quan hệ chỉ hào nhoáng bề ngoài."
   ),
   "Hồng Loan": taoThe(
     "hong-loan-thien-hi",
     "18-hong-loan-thien-hi.webp",
     "Hồng Loan",
-    "Tin vui và gắn kết · Nhịp ấm gia đạo",
-    "Khơi gợi sự trân trọng cái đẹp, tình cảm ấm áp và những dịp sum vầy đáng nhớ.",
-    "Tránh kỳ vọng tuyệt đối vào người khác khiến những va chạm nhỏ trở nên nặng nề."
+    "Tin vui gia đạo · Gắn kết lứa đôi",
+    "Yêu thích sự ấm áp, coi trọng tình cảm và dễ gặp những dịp sum họp vui vẻ trong nhà.",
+    "Tránh đặt kỳ vọng quá tròn đầy vào người kia kẻo chuyện nhỏ cũng thành nặng nề."
   ),
   "Kình Dương": taoThe(
     "kinh-duong",
     "149-kinh-duong.webp",
     "Kình Dương",
-    "Mũi nhọn quyết đoán · Dũng khí và sức bật",
-    "Dứt khoát hành động khi người khác còn do dự, có sức bật mạnh trước hoàn cảnh cạnh tranh.",
-    "Dễ nóng nảy cắt đứt quá nhanh, cần học nhịp dừng trước khi phản ứng."
+    "Thẳng như mũi giáo · Dám làm dám chịu",
+    "Dứt khoát hành động khi người khác còn ngại ngần, có sức bật mạnh trước cảnh cạnh tranh.",
+    "Dễ nóng nảy nói lời cắt đứt quá nhanh, nên chậm lại một nhịp trước khi phản ứng."
   ),
   "Đà La": taoThe(
     "da-la",
     "150-da-la.webp",
     "Đà La",
-    "Chậm rãi xoay vòng · Độ lì và chiều sâu",
-    "Bền bỉ nghiền ngẫm, chịu được áp lực dai dẳng và đi sâu đến tận gốc rễ vấn đề.",
-    "Dễ vướng vòng lặp suy nghĩ hoặc dây dưa khó kết thúc một việc đã đến lúc khép."
+    "Chậm mà chắc · Có độ lì và chiều sâu",
+    "Chịu khó nghiền ngẫm kỹ lưỡng, giữ được sức bền khi việc khó và thích làm tới nơi tới chốn.",
+    "Dễ nghĩ quẩn quanh không dứt ra được, hoặc chần chừ khép lại chuyện đã qua."
   ),
   "Linh Tinh": taoThe(
     "linh-tinh",
     "25-linh-tinh.webp",
     "Linh Tinh",
-    "Ngọn lửa thầm · Nhạy bén và bừng sáng",
-    "Phản xạ tinh nhạy, giữ được nội lực tập trung khi theo đuổi mục tiêu dài hạn.",
-    "Dễ bồn chồn bên trong nhưng ít nói ra, nên có khoảng xả căng thẳng đều đặn."
+    "Ngọn lửa âm ỉ · Nhạy bén và bền tâm",
+    "Nhìn nhanh, phản ứng sắc, giữ được sự tập trung sâu khi theo đuổi mục tiêu dài ngày.",
+    "Hay bồn chồn trong lòng nhưng ít nói ra, nên tìm cách nghỉ ngơi cho đầu óc được nhẹ."
   ),
   "Địa Không": taoThe(
     "dia-khong",
     "29-dia-khong.webp",
     "Địa Không",
-    "Khoảng trống sáng tạo · Phá vỡ lối cũ",
-    "Tư duy thoáng rộng, dễ nhìn thấy giải pháp phi truyền thống ngoài khuôn mẫu sẵn có.",
-    "Dễ hụt nhịp với những ràng buộc thực tế như thời gian, ngân sách và tiến độ chi tiết."
+    "Nghĩ khác số đông · Thoát khỏi lối mòn",
+    "Đầu óc khoáng đạt, dễ tìm ra cách làm mới mẻ mà người theo nếp cũ không nghĩ tới.",
+    "Dễ hụt hơi với những việc đòi hỏi bám sát giờ giấc, tiền nong và giấy tờ lặt vặt."
   ),
   "Địa Kiếp": taoThe(
     "dia-kiep",
     "30-dia-kiep.webp",
     "Địa Kiếp",
-    "Va đập thức tỉnh · Bản lĩnh qua đổi thay",
-    "Khi đi qua biến động, biết bỏ bớt phần thừa và trưởng thành sâu sắc hơn nhiều người.",
-    "Dễ quyết định mạnh tay trong lúc cảm xúc cao, nên kiểm lại phương án dự phòng."
+    "Tôi luyện qua va vấp · Chững lại mà sâu hơn",
+    "Đi qua biến động giúp biết buông thứ không cần thiết và chín chắn hơn hẳn.",
+    "Lúc cảm xúc dâng cao dễ quyết quá mạnh tay; nên chừa lại đường lùi an toàn."
   ),
 };
 
@@ -319,7 +319,7 @@ function layChinhTinhTrongCung(cung, boQua = new Set()) {
 }
 
 /**
- * Lấy bức họa Chủ Tinh cung Mệnh để trưng trên Hoành Phi Đôi đầu màn kết quả.
+ * Lấy tranh sao chính cung Mệnh để trưng ngay đầu màn kết quả.
  */
 export function tranhChuTinhMenh(muoiHai) {
   const menh = timCung(muoiHai, "menh");
@@ -351,8 +351,8 @@ export function tranhChuTinhMenh(muoiHai) {
 }
 
 /**
- * Chọn 4 bức tranh không trùng lặp cho 4 tấm Bình Phong Tứ Bình.
- * Tấm thứ IV (nam_nay / giai đoạn hiện tại) ưu tiên Đại Vận Kiếm Đồ khi trùng cung hoặc không có dữ liệu cung.
+ * Chọn 4 bức tranh không trùng nhau cho bốn tấm bình phong kết quả.
+ * Tấm thứ tư ưu tiên Đại Vận Kiếm Đồ khi trùng cung hoặc thiếu dữ liệu cung.
  */
 export function bonTranhBinhPhong(bonThe, muoiHai) {
   const theList = Array.isArray(bonThe) ? bonThe : [];

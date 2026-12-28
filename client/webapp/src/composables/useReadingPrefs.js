@@ -113,7 +113,7 @@ export function useReadingPrefs() {
       return Math.round(scale.value * 100);
     },
     leadingLabel() {
-      return { normal: "Gọn", relaxed: "Thoải", loose: "Rộng" }[leading.value] || leading.value;
+      return { normal: "Gọn", relaxed: "Vừa", loose: "Rộng" }[leading.value] || leading.value;
     },
   };
 }

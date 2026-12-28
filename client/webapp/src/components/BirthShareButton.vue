@@ -53,18 +53,18 @@ function pinToUrl() {
     <button
       class="share-btn"
       type="button"
-      :title="personName ? `Sao chép link chia sẻ chart của ${personName}` : 'Sao chép link chia sẻ'"
+      :title="personName ? `Sao chép đường dẫn chia sẻ lá số của ${personName}` : 'Sao chép đường dẫn chia sẻ'"
       @click="copy"
     >
-      {{ copied ? "✓ Đã sao chép" : "🔗 Sao chép link" }}
+      {{ copied ? "✓ Đã sao chép" : "Chép đường dẫn" }}
     </button>
     <button
       class="share-btn secondary"
       type="button"
-      title="Ghim sinh thần vào URL (refresh giữ nguyên)"
+      title="Ghim ngày sinh lên địa chỉ trang (tải lại vẫn giữ nguyên)"
       @click="pinToUrl"
     >
-      {{ pinned ? "✓ Đã ghim" : "📌 Ghim URL" }}
+      {{ pinned ? "✓ Đã ghim" : "Ghim lên trang" }}
     </button>
   </span>
 </template>

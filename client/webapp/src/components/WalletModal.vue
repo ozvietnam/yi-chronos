@@ -55,7 +55,7 @@ async function claimDaily() {
       claimMsg.value = d.xu ? `🎉 +${d.xu} xu điểm danh!` : "Đã nhận thưởng hôm nay.";
     } else {
       claimMsg.value = d.reason === "already_claimed" || d.already_claimed
-        ? "Hôm nay Anh đã điểm danh rồi — mai quay lại nhé." : (d.reason || "Chưa nhận được, thử lại sau.");
+        ? "Hôm nay bạn đã điểm danh rồi — mai quay lại nhé." : (d.reason || "Chưa nhận được, thử lại sau.");
     }
     await load();  // refresh số dư + lịch sử
   } catch (e) { claimMsg.value = String(e.message || e); }
@@ -67,10 +67,10 @@ function reasonLabel(reason) {
   if (!reason) return "Giao dịch";
   if (reason.startsWith("cross_paradigm")) return "Gieo Duyên";
   if (reason.startsWith("refund")) return "Hoàn xu";
-  if (reason.startsWith("admin:")) return "Điều chỉnh (admin)";
+  if (reason.startsWith("admin:")) return "Điều chỉnh hệ thống";
   if (/daily|bonus|welcome|login/i.test(reason)) return "Điểm danh / thưởng";
-  const M = { hermes_quick: "Hỏi nhanh Hermes", hermes_council: "Hội đồng Hermes",
-    tu_vi_phe_menh_sau: "Đọc sâu lá số", promo: "Mã quà", topup: "Nạp xu" };
+  const M = { hermes_quick: "Hỏi nhanh trợ lý", hermes_council: "Hỏi chuyên gia đa môn",
+    tu_vi_phe_menh_sau: "Đọc sâu lá số", promo: "Mã quà", topup: "Nạp xu", topup_demo: "Nạp thử" };
   return M[reason] || reason;
 }
 function fmtDay(ts, day) {
@@ -106,7 +106,7 @@ onMounted(load);
 
         <!-- Nút nạp xu QR (Demo / SePay / payOS) -->
         <button v-if="wallet.topup_enabled !== false" class="wm-topup" type="button" @click="showTopup = true">
-          Nạp thêm xu (Quét mã QR){{ wallet.topup_mode === 'demo' ? ' · Demo' : '' }}
+          Nạp thêm xu (Quét mã QR){{ wallet.topup_mode === 'demo' ? ' · Dùng thử' : '' }}
         </button>
 
         <!-- Điểm danh — chỉ hiện khi CÒN nhận được (tài khoản cũ hết cửa sổ welcome → ẩn) -->

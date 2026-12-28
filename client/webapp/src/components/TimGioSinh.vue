@@ -129,7 +129,7 @@ function chon(u) {
     <h2>Tìm lại giờ sinh</h2>
 
     <form v-if="buoc === 'nhap'" novalidate @submit.prevent="goi(false)">
-      <p>Cho biết điều bạn còn nhớ. Máy lập lá số Tử Vi cho từng giờ còn ngờ, rồi hỏi mấy câu mà sách dùng để phân biệt các lá ấy.</p>
+      <p>Cho biết điều bạn còn nhớ. Máy lập lá số Tử Vi cho từng giờ còn phân vân, rồi hỏi vài câu mà sách dùng để phân biệt các lá ấy.</p>
       <p class="tgs-nhan">Ngày sinh, theo dương lịch</p>
       <div class="tgs-ngay">
         <label>Ngày<select v-model="o.d" aria-label="Ngày sinh"><option value="" disabled>–</option><option v-for="n in 31" :key="n" :value="String(n)">{{ n }}</option></select></label>

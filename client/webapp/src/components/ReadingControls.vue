@@ -15,14 +15,14 @@ const {
 const open = ref(false);
 
 const THEME_OPTS = [
-  { id: "sepia", label: "Sepia đêm", swatch: "#1d1813", dot: "#d9b977", ink: "#f3e6c8" },
-  { id: "dark", label: "Than dịu", swatch: "#16181c", dot: "#5be5d3", ink: "#e3e6ea" },
+  { id: "sepia", label: "Sơn mài trầm", swatch: "#1d1813", dot: "#d9b977", ink: "#f3e6c8" },
+  { id: "dark", label: "Đêm ngọc bích", swatch: "#16181c", dot: "#5be5d3", ink: "#e3e6ea" },
   { id: "paper", label: "Giấy mềm", swatch: "#f3ead4", dot: "#8a5a22", ink: "#3c3326" },
 ];
 
 const LEADING_OPTS = [
   { id: "normal", label: "Gọn", hint: "1.78" },
-  { id: "relaxed", label: "Thoải", hint: "1.92" },
+  { id: "relaxed", label: "Vừa", hint: "1.92" },
   { id: "loose", label: "Rộng", hint: "2.08" },
 ];
 </script>
@@ -59,7 +59,7 @@ const LEADING_OPTS = [
             class="rc-lead-btn"
             :class="{ active: leading === l.id }"
             @click="setLeading(l.id)"
-            :title="`Line-height ${l.hint}`"
+            :title="`Giãn dòng ${l.hint}`"
           >
             {{ l.label }}
           </button>
@@ -94,7 +94,7 @@ const LEADING_OPTS = [
           <span class="rc-focus-icon">{{ focus ? "◉" : "○" }}</span>
           <span>
             <b>Đọc tập trung</b>
-            <small>Ẩn tác vụ nhanh & đồng hồ phụ</small>
+            <small>Ẩn công cụ phụ cho dễ đọc</small>
           </span>
         </button>
       </div>

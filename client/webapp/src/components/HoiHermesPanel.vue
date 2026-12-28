@@ -79,7 +79,7 @@ async function pollJob(jobId) {
       return;
     }
     if (d.state === "FAILURE") {
-      err.value = "Hội Đồng gặp trục trặc khi luận. Anh thử hỏi lại sau nhé.";
+      err.value = "Hội đồng gặp trục trặc khi luận. Bạn thử hỏi lại sau nhé.";
       loading.value = false; stopTimers();
       try { localStorage.removeItem(LS_KEY); } catch { /* noop */ }
       return;

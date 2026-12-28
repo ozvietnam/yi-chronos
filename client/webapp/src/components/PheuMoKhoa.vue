@@ -154,8 +154,8 @@ function onNapXong() {
         </div>
 
         <div class="pmk-teaser-copy">
-          <p class="pmk-teaser-kicker">ẤN PHẨM IN RIÊNG THEO LÁ SỐ</p>
-          <h3>Sổ Tay Vận Hành Lá Số Của {{ ten }}</h3>
+          <p class="pmk-teaser-kicker">BÀI ĐỌC SÂU &amp; SÁCH LƯU GIỮ RIÊNG</p>
+          <h3>Sổ tay luận giải lá số của {{ ten }}</h3>
           <p>Xem trước mục lục 10 chương và đọc thử miễn phí Phần 1 từ đúng lá số của bạn.</p>
           <ul class="pmk-badges" aria-label="Điểm nổi bật">
             <li>10 chương chuyên sâu</li>
@@ -212,7 +212,7 @@ function onNapXong() {
       </article>
 
       <article class="pmk-tier pmk-tier-hot yi-corners">
-        <span class="pmk-hot-seal">ẤN PHẨM TRỌN ĐỜI</span>
+        <span class="pmk-hot-seal">TRỌN BỘ ĐẦY ĐỦ NHẤT</span>
         <div class="pmk-price"><span>Trọn bộ 10 chương</span><strong>99 xu</strong></div>
         <h4>Sổ tay đời người và PDF</h4>
         <p>Phân tích sâu trọn lá số: bốn trụ, các thế sao, 8 chặng đại vận, 5 năm tới và tải <b>sách PDF</b> mang tên bạn.</p>

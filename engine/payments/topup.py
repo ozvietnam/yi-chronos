@@ -144,9 +144,9 @@ def _build_qr_payload(order_code: str, amount_vnd: int, mode: str) -> dict:
             "transfer_content": order_code,
         }
     return {
-        "bank_code": "DEMO",
-        "account_no": "0000-DEMO-QR",
-        "account_name": "YI-CHRONOS (Ban Demo)",
+        "bank_code": "DÙNG THỬ",
+        "account_no": "0000-THU-NGHIEM",
+        "account_name": "YI-CHRONOS (Bản dùng thử)",
         "qr_url": "",
         "transfer_content": order_code,
     }

@@ -197,7 +197,7 @@ onBeforeUnmount(stopPoll);
         <p v-if="config?.is_demo" class="nqr-demo-note">
           <ShieldCheck :size="16" class="nqr-demo-ic" />
           <span>
-            Đang chạy chế độ <b>Demo</b>: bạn tạo mã QR giả lập và bấm xác nhận thử để trải nghiệm trọn luồng (không trừ tiền thật).
+            Đang chạy chế độ <b>dùng thử</b>: bạn tạo mã minh họa và bấm xác nhận thử để xem trọn quy trình (không trừ tiền thật).
             Khách dùng thử miễn phí 1 lần gói 20 xu.
           </span>
         </p>
@@ -214,9 +214,9 @@ onBeforeUnmount(stopPoll);
           <div v-if="order.qr_url" class="nqr-qr-box">
             <img :src="order.qr_url" :alt="`Mã VietQR thanh toán ${order.amount_vnd} đồng`" />
           </div>
-          <div v-else class="nqr-qr-demo" aria-label="Mã QR minh họa bản Demo">
+          <div v-else class="nqr-qr-demo" aria-label="Mã minh họa bản dùng thử">
             <QrCode :size="88" stroke-width="1.3" />
-            <span>QR DEMO · {{ formatVnd(order.amount_vnd) }}</span>
+            <span>MÃ MINH HỌA · {{ formatVnd(order.amount_vnd) }}</span>
           </div>
 
           <dl class="nqr-info">
@@ -224,7 +224,7 @@ onBeforeUnmount(stopPoll);
             <div><dt>Ngân hàng</dt><dd>{{ order.bank_code || "Chế độ thử" }}</dd></div>
             <div><dt>Chủ tài khoản</dt><dd>{{ order.account_name || "Chế độ thử" }}</dd></div>
             <div>
-              <dt>Nội dung CK</dt>
+              <dt>Nội dung chuyển khoản</dt>
               <dd class="nqr-copy-row">
                 <code>{{ order.transfer_content }}</code>
                 <button type="button" class="nqr-copy-btn" @click="copyNoiDung">
@@ -237,7 +237,7 @@ onBeforeUnmount(stopPoll);
           <p v-if="errorMsg" class="nqr-err" role="alert">{{ errorMsg }}</p>
 
           <button v-if="order.is_demo" type="button" class="nqr-btn-primary" :disabled="busy" @click="xacNhanDemo">
-            {{ busy ? "Đang cộng xu…" : "Giả lập đã quét QR thành công" }}
+            {{ busy ? "Đang cộng xu…" : "Xác nhận thử đã chuyển khoản" }}
           </button>
           <p v-else class="nqr-wait" role="status">
             Đang chờ ngân hàng xác nhận tự động (thường 5–15 giây sau khi quét)…

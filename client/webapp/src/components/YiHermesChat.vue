@@ -35,8 +35,8 @@ const personContext = computed(() => {
 
 const placeholderText = computed(() =>
   turns.value.length === 0
-    ? "Chào em! Hỏi em về tử vi, thuật ngữ, hoặc lá số đang xem..."
-    : "Anh hỏi tiếp..."
+    ? "Bạn muốn hỏi về sao nào, thuật ngữ nào, hay lá số đang mở?"
+    : "Hỏi tiếp..."
 );
 
 async function scrollToBottom() {
@@ -95,10 +95,10 @@ function clearChat() {
 }
 
 const quickPrompts = [
-  { label: "🔎 Giải thích Dụng Thần", text: "Dụng Thần" },
-  { label: "📖 Đọc chart hiện tại", text: "Đọc giúp em chart em đang xem" },
-  { label: "🏛️ 7 trường phái khác nhau thế nào?", text: "Cho em hỏi 7 trường phái Đông Tây khác nhau gì" },
-  { label: "⚖️ Hỏi Hội Đồng", text: "Em muốn hỏi Hội Đồng về quyết định lớn" },
+  { label: "🔎 Giải nghĩa Dụng Thần", text: "Dụng Thần" },
+  { label: "📖 Tóm tắt lá số đang mở", text: "Tóm tắt giúp tôi lá số đang xem" },
+  { label: "🏛️ Các môn xem khác nhau thế nào?", text: "Cho tôi hỏi các môn xem khác nhau gì" },
+  { label: "⚖️ Đặt câu hỏi cho Hội đồng đa môn", text: "Tôi muốn hỏi Hội đồng đa môn về một quyết định lớn" },
 ];
 
 function useQuickPrompt(text) {
@@ -107,13 +107,13 @@ function useQuickPrompt(text) {
 
 function intentBadge(intent) {
   const map = {
-    greeting: { emoji: "👋", label: "chào" },
+    greeting: { emoji: "👋", label: "chào hỏi" },
     glossary_hit: { emoji: "📚", label: "từ điển" },
     question: { emoji: "💭", label: "câu hỏi" },
-    question_fallback: { emoji: "🔄", label: "fallback" },
+    question_fallback: { emoji: "🔄", label: "trả lời nhanh" },
     route_to_council: { emoji: "⚖️", label: "→ hội đồng" },
   };
-  return map[intent] || { emoji: "💬", label: intent };
+  return map[intent] || { emoji: "💬", label: "trả lời" };
 }
 </script>
 
@@ -124,9 +124,9 @@ function intentBadge(intent) {
     class="hermes-fab"
     type="button"
     @click="isOpen = true"
-    title="Hỏi Hermes, trợ lý YI-CHRONOS"
+    title="Trợ lý lá số"
   >
-    <span class="fab-text">Hỏi Hermes</span>
+    <span class="fab-text">Trợ lý lá số</span>
   </button>
 
   <!-- Chat overlay -->
@@ -136,8 +136,8 @@ function intentBadge(intent) {
         <header class="hermes-header">
           <div class="header-title">
             <div>
-              <h3>Hermes</h3>
-              <small>Trợ lý YI-CHRONOS</small>
+              <h3>Trợ lý Cổ Thư</h3>
+              <small>Giải nghĩa sao &amp; lá số đang xem</small>
             </div>
           </div>
           <div class="header-actions">
@@ -154,10 +154,10 @@ function intentBadge(intent) {
           <!-- Welcome / quick prompts when empty -->
           <div v-if="turns.length === 0" class="welcome">
             <p class="welcome-greeting">
-              <b>Chào anh!</b> Em là Hermes — trợ lý hiểu mọi module của YI-CHRONOS.
+              <b>Xin chào!</b> Bạn muốn giải nghĩa ngôi sao nào, hay cần tóm tắt nhanh lá số đang mở?
             </p>
             <p class="welcome-hint">
-              Em có thể: giải thích thuật ngữ tử vi · đọc chart đang xem · gọi Hội Đồng cho câu hỏi quan trọng.
+              Có thể giải thích thuật ngữ sách cổ, tóm tắt lá số đang xem hoặc chuyển câu hỏi quan trọng sang Hội đồng đa môn.
             </p>
             <div class="quick-prompts">
               <button
@@ -179,8 +179,6 @@ function intentBadge(intent) {
                 <span class="intent-badge">
                   {{ intentBadge(t.intent).emoji }} {{ intentBadge(t.intent).label }}
                 </span>
-                <span v-if="t.provider" class="provider-tag">{{ t.provider }}</span>
-                <span v-if="t.tokens_used > 0" class="token-tag">{{ t.tokens_used }}t</span>
               </header>
               <div class="turn-content" v-html="renderMarkdown(t.content)"></div>
               <div v-if="t.suggest_council" class="council-cta">

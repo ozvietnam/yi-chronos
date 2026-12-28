@@ -94,7 +94,7 @@ function pal(h) { return h && h.palace ? h.palace : "—"; }
           Kỵ → {{ data.luu_nien.tu_hoa['Kỵ'] }}.
         </p>
       </div>
-      <p v-else-if="!err" class="ds-hint">Bấm để engine tính 14 chính tinh + ngũ hành + Tứ Hóa + độ sáng — toàn hàm tất định, sai số người bằng 0.</p>
+      <p v-else-if="!err" class="ds-hint">Bấm để hệ thống tính 14 chính tinh + ngũ hành + Tứ Hóa + độ sáng — hoàn toàn theo công thức cố định.</p>
     </section>
 
     <!-- 🧭 Nhịp tháng — la bàn chú-ý -->
@@ -127,7 +127,7 @@ function pal(h) { return h && h.palace ? h.palace : "—"; }
           </div>
         </div>
       </div>
-      <p v-else-if="!rErr" class="ds-hint">12 tháng × 6 năm tới — cung nào sáng Lộc/Kỵ mỗi tháng, engine tính tất định. Dùng như lịch quan-sát: tháng nào nên đặt tâm vào cung nào.</p>
+      <p v-else-if="!rErr" class="ds-hint">12 tháng × 6 năm tới — cung nào có Lộc hay Kỵ mỗi tháng đều do hệ thống tính sẵn. Dùng như lịch theo dõi: tháng nào nên chú tâm vào mảng nào.</p>
     </section>
 
     <!-- Tác phẩm của phái -->

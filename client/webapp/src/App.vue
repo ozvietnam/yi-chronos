@@ -143,7 +143,7 @@ const CAN_TAI_KHOAN = {
   "tu-vi": ["Lá số Tử Vi đầy đủ", "Đủ hơn một trăm sao, mười hai đại vận, và lời luận theo từng chủ đề của đời mình."],
   "bat-tu": ["Bát Tự và Hà Lạc", "Bốn trụ năm, tháng, ngày, giờ, năm hành cân lệch ra sao, và hai quẻ gốc của đời mình."],
   "chan-dung": ["Chân dung", "Gộp ba lá số thành một trang để soi mình là người thế nào."],
-  "hoi-hermes": ["Hỏi Hermes", "Đặt một câu hỏi của bạn. Nhiều trường phái cùng đọc rồi đối chiếu với nhau."],
+  "hoi-hermes": ["Hỏi chuyên gia", "Đặt một câu hỏi của bạn. Nhiều trường phái cùng đọc rồi đối chiếu với nhau."],
   "deep-reading": ["Bài đọc sâu cả lá số", "Bài dài nhiều phần, in nguyên câu sách kèm tên sách và trang."],
   "my-publications": ["Kết quả đã lưu", "Các bài bạn từng xem được giữ ở đây."],
   settings: ["Cài đặt", "Chỉnh cách trang hoạt động cho tài khoản của bạn."],
@@ -175,27 +175,27 @@ const NAV_GROUPS = [
     { id: "profiles", icon: "profiles", label: "Hồ sơ" },
     { id: "my-publications", icon: "my-publications", label: "Kết quả" },
   ] },
-  { label: "Hermes", tabs: [
-    { id: "chan-dung", icon: "chan-dung", label: "Chân Dung" },
-    { id: "hoi-hermes", icon: "hoi-hermes", label: "Hỏi Hermes" },
+  { label: "Luận giải", tabs: [
+    { id: "chan-dung", icon: "chan-dung", label: "Chân dung" },
+    { id: "hoi-hermes", icon: "hoi-hermes", label: "Hỏi chuyên gia" },
   ] },
   { label: "Trường phái", tabs: [
     { id: "universe", icon: "universe", label: "Vũ trụ hiện tại" },
-    { id: "western", icon: "western", label: "Chiêm tinh Tây" },
+    { id: "western", icon: "western", label: "Chiêm tinh phương Tây" },
     { id: "maihoa", icon: "maihoa", label: "Mai Hoa" },
     { id: "luc-hao", icon: "luc-hao", label: "Lục Hào" },
     { id: "lien-hoa", icon: "lien-hoa", label: "Liên Hoa" },
     { id: "bat-tu", icon: "bat-tu", label: "Bát Tự" },
     { id: "tu-vi", icon: "tu-vi", label: "Tử Vi" },
     { id: "ky-mon", icon: "ky-mon", label: "Kỳ Môn" },
-    { id: "pytago", icon: "pytago", label: "Pytago" },
+    { id: "pytago", icon: "pytago", label: "Thần số học" },
     { id: "hoang-cuc", icon: "hoang-cuc", label: "Hoàng Cực" },
   ] },
   { label: "Tổng hợp", tabs: [
     { id: "library", icon: "library", label: "Thư viện" },
-    { id: "gieo-duyen", icon: "gieo-duyen", label: "Gieo Duyên" },
+    { id: "gieo-duyen", icon: "gieo-duyen", label: "Gieo duyên" },
     { id: "family", icon: "family", label: "Gia đạo" },
-    { id: "gps", icon: "gps", label: "GPS" },
+    { id: "gps", icon: "gps", label: "Nhịp giờ trong ngày" },
     { id: "health", icon: "health", label: "Sức khỏe" },
     { id: "settings", icon: "settings", label: "Cài đặt" },
   ] },
@@ -231,15 +231,15 @@ const NAV_KHACH_THEM = { label: "Khám phá thêm", tabs: [
   { id: "lien-hoa", icon: "lien-hoa", label: "Liên Hoa" },
   { id: "ky-mon", icon: "ky-mon", label: "Kỳ Môn" },
   { id: "hoang-cuc", icon: "hoang-cuc", label: "Hoàng Cực" },
-  { id: "western", icon: "western", label: "Chiêm tinh Tây" },
-  { id: "pytago", icon: "pytago", label: "Pytago" },
+  { id: "western", icon: "western", label: "Chiêm tinh phương Tây" },
+  { id: "pytago", icon: "pytago", label: "Thần số học" },
   { id: "universe", icon: "universe", label: "Vũ trụ hiện tại" },
   { id: "profiles", icon: "profiles", label: "Hồ sơ" },
   { id: "my-publications", icon: "my-publications", label: "Kết quả đã lưu" },
   { id: "library", icon: "library", label: "Thư viện sách" },
   { id: "gieo-duyen", icon: "gieo-duyen", label: "Gieo Duyên" },
   { id: "family", icon: "family", label: "Gia đạo" },
-  { id: "gps", icon: "gps", label: "GPS" },
+  { id: "gps", icon: "gps", label: "Nhịp giờ trong ngày" },
   { id: "health", icon: "health", label: "Sức khỏe" },
   { id: "settings", icon: "settings", label: "Cài đặt" },
 ] };
@@ -559,7 +559,7 @@ onBeforeUnmount(() => {
       >
         <span class="url-birth-icon">🔗</span>
         <p>
-          Đã đọc ngày sinh ghi trong link:
+          Đã nhận ngày sinh từ đường dẫn chia sẻ:
           <b>{{ urlBirthBanner.birthDatetimeLocal.slice(0, 10) }}</b>
           lúc <b>{{ urlBirthBanner.birthDatetimeLocal.slice(11, 16) }}</b>
           <span v-if="urlBirthBanner.gender">· {{ urlBirthBanner.gender }}</span>.
@@ -706,50 +706,50 @@ onBeforeUnmount(() => {
         <LuuVanDashboard />
 
         <details>
-          <summary style="cursor: pointer; color: #c4b5fd; padding: 0.4rem 0; font-size: 0.9rem; border-top: 1px solid rgba(196,181,253,0.2); margin-top: 1rem;">
-            📅 Mười hai tháng của ba năm, đặt cạnh nhau
+          <summary style="cursor: pointer; color: var(--read-heading); padding: 0.4rem 0; font-size: 0.9rem; border-top: 1px solid var(--read-border); margin-top: 1rem;">
+            Mười hai tháng của ba năm, đặt cạnh nhau
           </summary>
           <LuuNguyetTimeline />
         </details>
 
         <details>
-          <summary style="cursor: pointer; color: #34d399; padding: 0.4rem 0; font-size: 0.9rem; border-top: 1px solid rgba(52,211,153,0.2); margin-top: 1rem;">
-            📓 Nhật ký: ghi việc đã xảy ra bên cạnh quẻ của ngày ấy
+          <summary style="cursor: pointer; color: var(--read-note-accent); padding: 0.4rem 0; font-size: 0.9rem; border-top: 1px solid var(--read-border); margin-top: 1rem;">
+            Nhật ký: ghi việc đã xảy ra bên cạnh quẻ của ngày ấy
           </summary>
           <NhatKyVanPanel />
         </details>
 
-        <h3 style="color: #fcd34d; font-size: 0.95rem; margin-top: 1.5rem; border-top: 1px solid rgba(252,211,77,0.25); padding-top: 0.75rem;">
-          📜 Tra 64 quẻ Kinh Dịch, có lời Trình Di và Chu Hy
+        <h3 style="color: var(--read-han); font-size: 0.95rem; margin-top: 1.5rem; border-top: 1px solid var(--read-border); padding-top: 0.75rem;">
+          Tra 64 quẻ Kinh Dịch, có lời Trình Di và Chu Hy
         </h3>
         <details>
-          <summary style="cursor: pointer; color: #fcd34d; padding: 0.4rem 0; font-size: 0.85rem;">
+          <summary style="cursor: pointer; color: var(--read-han); padding: 0.4rem 0; font-size: 0.85rem;">
             Bấm để mở bảng 64 quẻ, đọc thẳng một quẻ mà không cần gieo
           </summary>
           <KinhDichBrowser />
         </details>
 
         <details>
-          <summary style="cursor: pointer; color: #a78bfa; padding: 0.4rem 0; font-size: 0.85rem;">
-            🕸️ Các quẻ liên quan với nhau thế nào
+          <summary style="cursor: pointer; color: var(--read-text-soft); padding: 0.4rem 0; font-size: 0.85rem;">
+            Các quẻ liên quan với nhau thế nào
           </summary>
           <KinhDichGraph />
         </details>
 
         <details>
-          <summary style="cursor: pointer; color: #34d399; padding: 0.4rem 0; font-size: 0.85rem;">
-            🎴 Học thuộc lời các hào bằng thẻ ghi nhớ
+          <summary style="cursor: pointer; color: var(--read-note-accent); padding: 0.4rem 0; font-size: 0.85rem;">
+            Học thuộc lời các hào bằng thẻ ghi nhớ
           </summary>
           <HaoSpacedRepetition />
         </details>
 
-        <h3 style="color: #c4b5fd; font-size: 0.9rem; margin-top: 1.5rem; border-top: 1px solid rgba(196,181,253,0.2); padding-top: 0.75rem;">
-          🔗 So các quẻ đã gieo với nhau
+        <h3 style="color: var(--read-heading); font-size: 0.9rem; margin-top: 1.5rem; border-top: 1px solid var(--read-border); padding-top: 0.75rem;">
+          So các quẻ đã gieo với nhau
         </h3>
         <CrossCastPanel />
 
-        <h3 style="color: #94a3b8; font-size: 0.85rem; margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.75rem;">
-          📊 Xem thêm: chuỗi quẻ theo thời gian và quẻ của ngày sinh
+        <h3 style="color: var(--read-text-dim); font-size: 0.85rem; margin-top: 1.5rem; border-top: 1px solid var(--read-border); padding-top: 0.75rem;">
+          Xem thêm: chuỗi quẻ theo thời gian và quẻ của ngày sinh
         </h3>
         <YiTimelineNarrativePanel :now="now" :selected-time-zone="selectedTimeZone" />
         <YiDiepPanel :now="now" :selected-time-zone="selectedTimeZone" />
@@ -974,16 +974,16 @@ onBeforeUnmount(() => {
         />
       </section>
 
-      <!-- Tab 7: GPS hành động — prescriptive layer (EXPERIMENTAL) -->
-      <section v-else-if="tabHien === 'gps'" class="single-column" aria-label="GPS hành động">
+      <!-- Tab 7: Nhịp giờ trong ngày — thử nghiệm -->
+      <section v-else-if="tabHien === 'gps'" class="single-column" aria-label="Nhịp giờ trong ngày">
         <TabIntro
           icon="gps"
-          title="GPS hành động"
-          purpose="Gợi ý việc nên làm theo từng khung giờ của một ngày sắp tới. Gợi ý được khoá lại trước, qua ngày bạn chấm đúng hay sai, nên biết được cách xem này có đáng tin không."
+          title="Nhịp giờ trong ngày"
+          purpose="Gợi ý việc nên làm theo từng khung giờ của một ngày sắp tới. Gợi ý được khóa lại trước, qua ngày bạn chấm đúng hay sai, nên biết được cách xem này có đáng tin không."
           :steps="[
             'Nhập ngày giờ sinh và chọn một ngày sắp tới.',
-            'Bấm Preview để xem gợi ý cho từng khung giờ.',
-            'Muốn kiểm thì bấm Pre-register. Gợi ý bị khoá, sau không sửa được.',
+            'Bấm Xem gợi ý để đọc nhịp từng khung giờ.',
+            'Muốn kiểm chứng thì bấm Khóa dự đoán trước giờ. Gợi ý sẽ bị khóa, sau không sửa được.',
             'Qua ngày ấy, mở lại và chấm đúng, sai, hay một phần.'
           ]"
           warning="Mục này đang thử nghiệm. Chừng ba mươi lượt chấm trở lên thì tỉ lệ đúng mới có ý nghĩa."
@@ -1024,7 +1024,7 @@ onBeforeUnmount(() => {
           </button>
           <button type="button" :class="{ active: libSubTab === 'sach' }" @click="libSubTab = 'sach'">
             <span class="school-mark">📚</span>
-            <span><b>Sách phục chế</b><small>corpus sách Việt Đông phương · search full-text</small></span>
+            <span><b>Sách cổ số hóa</b><small>đọc nguyên cuốn · tìm chữ trong toàn bộ kho sách</small></span>
           </button>
         </nav>
 
@@ -1079,7 +1079,7 @@ onBeforeUnmount(() => {
         <ChanDungPanel @open-product="onOpenProduct" @open-page="onOpenPage" />
       </section>
 
-      <section v-else-if="tabHien === 'hoi-hermes'" class="single-column" aria-label="Hỏi Hermes — Hội Đồng đa trường phái">
+      <section v-else-if="tabHien === 'hoi-hermes'" class="single-column" aria-label="Hỏi chuyên gia — đối chiếu nhiều môn">
         <HoiHermesPanel />
       </section>
 

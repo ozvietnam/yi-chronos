@@ -139,7 +139,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
     <section v-if="hienO" class="tc-o yi-corners">
       <div class="tc-o-main">
         <div class="tc-intro">
-          <p class="tc-eyebrow"><span class="tc-eyebrow-dot" aria-hidden="true"></span>MỆNH BÀN CỔ THƯ · ĐỌC ĐỒNG DẠNG</p>
+          <p class="tc-eyebrow"><span class="tc-eyebrow-dot" aria-hidden="true"></span>LÁ SỐ TỬ VI · ĐỐI CHIẾU SÁCH CỔ</p>
           <h2 class="tc-title">Xem lá số của bạn</h2>
           <span class="tc-rule-double" aria-hidden="true"></span>
           <p class="tc-lead">Nhập ngày giờ sinh Dương hoặc Âm lịch để đọc ngay 4 điểm cốt lõi về bạn, đối chiếu thẳng từ sách cổ.</p>
@@ -167,7 +167,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
             <button v-if="nhapLai" type="button" class="tc-thoi" @click="nhapLai = false">Thôi</button>
             <button type="button" class="link tc-link-right" @click="viecNhanh?.openTask('quiz', { ngay: ngayDangGo, gioi: nhap.gioi })">Không nhớ giờ sinh?</button>
           </div>
-          <p v-if="!isAuthenticated" class="tc-phu">Ngày sinh được gửi lên máy chủ để tính rồi thôi, không lưu lại. Hồ sơ chỉ nằm trên máy của bạn.</p>
+          <p v-if="!isAuthenticated" class="tc-phu">Ngày sinh chỉ dùng để tính lá số ngay lúc này, không lưu lại trên máy chủ.</p>
         </form>
       </div>
 
@@ -193,7 +193,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
             <circle cx="140" cy="44" r="3" fill="var(--read-vermilion)" />
           </svg>
         </div>
-        <figcaption class="tc-mural-cap">Thiên bàn Thập Nhị Cung · Tam phương tứ chính</figcaption>
+        <figcaption class="tc-mural-cap">Vòng mười hai cung · Ba hướng chiếu về Mệnh</figcaption>
       </figure>
     </section>
 
@@ -213,7 +213,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
             loading="eager"
             decoding="async"
           />
-          <span class="tc-portrait-tag">HỌA ĐỒ MỆNH</span>
+          <span class="tc-portrait-tag">SAO CHỦ MỆNH</span>
         </button>
 
         <div class="tc-dau-main">
@@ -226,7 +226,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
                 <text x="20" y="28.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="currentColor">BÀN</text>
               </svg>
               <div>
-                <p class="tc-dau-kicker">BẢN ĐỒ KHÍ CHẤT &amp; ĐẠI VẬN</p>
+                <p class="tc-dau-kicker">CỐT CÁCH &amp; CÁC CHẶNG MƯỜI NĂM</p>
                 <h2 class="tc-kq-title">Lá số của {{ personLabel(activePerson) }}</h2>
               </div>
             </div>
@@ -240,7 +240,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
               <span> — {{ chuTinhMenh.danhHieu }}</span>
             </p>
             <button type="button" class="tc-star-open" @click="tranhDangXem = chuTinhMenh">
-              Ngắm họa đồ &amp; hai mặt sáng tối →
+              Xem tranh lớn &amp; hai mặt thuận – nghịch của sao →
             </button>
           </div>
 

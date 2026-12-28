@@ -131,7 +131,7 @@ const showPw = ref({
 function togglePw(key) { showPw.value[key] = !showPw.value[key]; }
 
 const displayName = computed(() => currentUser.value?.display_name || "Khách");
-const userRole = computed(() => currentUser.value?.role === "owner" ? "Chủ" : "User");
+const userRole = computed(() => currentUser.value?.role === "owner" ? "Chủ trang" : "Thành viên");
 const personLabel = computed(() => {
   const p = currentPerson.value;
   if (!p) return "(chưa chọn hồ sơ)";
@@ -343,7 +343,7 @@ async function submitChangePassword() {
         <button v-if="isOwner" class="ub-item" @click="openSwitchPerson">🔄 Chuyển hồ sơ</button>
         <button class="ub-item" @click="showWallet = true; showMenu = false">🪙 Ví xu của tôi<span v-if="walletBalance !== null" class="ub-item-bal">{{ walletBalance }} xu</span></button>
         <button class="ub-item" @click="showPasswordModal = true; showMenu = false">🔐 Đổi mật khẩu</button>
-        <button v-if="isOwner" class="ub-item" @click="openUsers">👥 Quản lý user</button>
+        <button v-if="isOwner" class="ub-item" @click="openUsers">👥 Quản lý tài khoản</button>
         <button class="ub-item ub-danger" @click="handleLogout">⎋ Đăng xuất</button>
       </div>
     </template>
@@ -443,7 +443,7 @@ async function submitChangePassword() {
       <div class="ub-modal">
         <h3>🔐 Đổi mật khẩu</h3>
         <p v-if="currentUser?.must_change_password" class="ub-warn">
-          ⚠️ Lần đăng nhập đầu — anh phải đổi mật khẩu mặc định.
+          ⚠️ Lần đăng nhập đầu — bạn nên đổi mật khẩu mặc định.
         </p>
         <form @submit.prevent="submitChangePassword">
           <label>Mật khẩu hiện tại

@@ -4,6 +4,15 @@
 
 **Cập nhật lần cuối:** 2026-12-28 bởi Gemini Carbon (Tư lệnh `yi-chronos` — ADR-0047)
 
+## Phiên 2026-12-28 (tối): Rà soát toàn vòng & Trị gốc rễ giọng dịch AI / Việt hóa thuần Việt (`PR #147`)
+- **CEO chỉ đạo:** *"soi từng chữ, từng khung hình, cái nào còn chưa thuần việt, còn dịch kiểu AI thì tìm nguyên nhân gốc rễ và hiệu chỉnh luôn cho anh nhé. rà hết 1 vòng giao diện đi"*.
+- **5 gốc rễ đã trị tận nơi:**
+  1. **Bảng đổi chữ nghề & lỗi OCR máy chủ (`engine/tinh_hoa/loi_de.py`, `doc_cung.py`, `tests/test_tu_vi_muoi_hai_cung.py`):** thêm mẫu ngữ cảnh trước từ đơn (`đều ở chỗ sáng, thuận thế`, `ở chỗ sáng, thuận thế`, `bị hãm tối`, `Khi sao sáng:`, `với nam/nữ giới thường thấy`, `sao chính gắn với`), sửa lỗi quét chữ (`mưa thêm nhà`, `Hỏa Tịnh`, `tịnh hệ`, `Có điểu`, `nhiểu`); sửa câu tự soi cung Quan Lộc (`làm mình quên giờ` → `say mê quên cả thời gian`). Không đổi `van_tay(cau)`.
+  2. **Văn phong dịch máy ở mặt tiền (`tom_tat_doi_thuong.py`, `api/topup.py`, `engine/payments/topup.py`, `tranhChuTinh.js`, `TrangChu.vue`, `HopTranhSao.vue`, `PheuMoKhoa.vue`, `DeepReadingPanel.vue`):** xóa giọng dịch từ tiếng Anh (*vận hành điểm mạnh, dịch chuyển về, thời gian chất lượng, dự án sáng tạo, trục giá trị, quản trị nguồn lực, tư duy phản biện, vùng an toàn*) và bỏ thuật ngữ nội bộ (`ĐỌC ĐỒNG DẠNG`, `BẢN ĐỒ KHÍ CHẤT`, `HỌA ĐỒ MỆNH`).
+  3. **Bìa sách `bich-hoa-dai-van.webp`:** thay bằng tranh cây bút lông vàng mở trang sách cổ cắt từ `153-van-xuong.webp` (`480×520`, `51.4 KB`) — **0 chữ Hán, 0 số tuổi cứng, 0 sắc tím**.
+  4. **Thanh điều hướng, nút đọc, trợ lý nổi, ví xu (`App.vue`, `ReadingControls.vue`, `useReadingPrefs.js`, `SchoolIcon.vue`, `YiHermesChat.vue`, `HoiHermesPanel.vue`, `UserBadge.vue`, `WalletModal.vue`, `NapXuQrModal.vue`, `RedeemCodeWidget.vue`):** bỏ tên Hy Lạp `Hermes`, `GPS`, `Pytago`, `OZFREIGHT`, `Sepia`, `Thoải` (sửa gốc `useReadingPrefs.js` thành `Vừa`), `fallback`, `token`, xưng hô cứng `Anh`; xóa sạch màu tím `#c4b5fd`/`#f0abfc`/`#a5b4fc` trong `SchoolIcon.vue` và inline style tab Mai Hoa (`App.vue`).
+  5. **12 màn khám phá phụ (`MyPublicationsPanel`, `GPSPanel`, `HealthPanel`, `KyMonPanel`, `DangSonPanel`, `SettingsPanel`, `PersonalResonance`, `BirthShareButton`, `ChanDungPanel`, `QuickTasksPanel`, `TimGioSinh`, và 6 màn Chiêm tinh phương Tây):** Việt hóa trọn vẹn tiêu đề/nút/thông báo, ẩn chi phí `$`/tên model với khách thường (`isOwner`), bỏ màu tím `#6366f1` ở `PersonalResonance.vue`. Không chạm 14 tệp thuộc `PR #150/#151/#153`.
+
 ## Phiên 2026-12-28 (cuối chiều): Nâng cấp Tư Duy Hội Họa Đông Phương & Họa Đồ Chủ Tinh (PR #147)
 - **CEO chỉ đạo:** *"Dùng tư duy hội họa nâng cấp mạnh giao diện lên em"*.
 - **Đã chế tác 2 bức họa trang trí bằng `Pillow`** (cắt chuẩn từ kho tranh sơn mài có sẵn trong dự án, `0` phụ thuộc API ngoài): `client/webapp/public/art/bich-hoa-tinh-ban.webp` (`640×800`, `93.8 KB`, tranh Thiên bàn không chữ) và `client/webapp/public/art/bich-hoa-dai-van.webp` (`480×519`, `76.5 KB`, tranh biểu tượng Ba Cổng Đại Vận cắt bỏ tiêu đề và hộp chú thích ngoài).

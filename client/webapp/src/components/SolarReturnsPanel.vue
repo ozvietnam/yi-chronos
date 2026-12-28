@@ -91,7 +91,7 @@ function toggleExpand(age) {
 <template>
   <section class="panel sr-panel">
     <div class="panel-title">
-      <span>Solar Returns — Lá số sinh nhật mỗi năm</span>
+      <span>Lá số sinh nhật hằng năm</span>
       <small>{{ data?.ephemeris_source || "JPL DE440s" }}</small>
     </div>
 

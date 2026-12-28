@@ -102,7 +102,7 @@ function fmtAge(age) {
 <template>
   <section class="panel sa-panel">
     <div class="panel-title">
-      <span>Solar Arc Directions — Mốc biểu tượng theo ~1°/năm</span>
+      <span>Cung dịch chuyển Mặt Trời (~1° mỗi năm)</span>
       <small>kỹ thuật cổ điển</small>
     </div>
 

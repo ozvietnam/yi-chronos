@@ -82,18 +82,18 @@ _TEN_MA_HOA_CUNG: dict[str, str] = {
 }
 
 _GOI_Y_VAN_HANH: dict[str, str] = {
-    "menh": "Tập trung hiểu rõ điểm mạnh của bản thân và điều chỉnh thói quen cốt lõi.",
-    "phuc_duc": "Ưu tiên nuôi dưỡng tinh thần, nghỉ ngơi đủ và gỡ dần những băn khoăn cũ.",
-    "phu_mau": "Dành sự quan tâm cho gia đình gốc, giấy tờ và việc học hỏi nền tảng.",
-    "dien_trach": "Hợp để sắp xếp lại chỗ ở, xây nền tảng ổn định và tính kế hoạch tích lũy dài hạn.",
-    "quan_loc": "Trọng tâm xoay quanh nghề nghiệp, vai trò trách nhiệm và cách làm việc bền vững.",
-    "no_boc": "Chọn lọc người đồng hành kỹ càng, rõ ràng khi hợp tác và giao việc.",
-    "thien_di": "Dễ có dịp đổi môi trường, đi lại hoặc làm việc với người bên ngoài vùng quen.",
-    "tat_ach": "Nhắc mình lắng nghe cơ thể, giữ nhịp sinh hoạt đều đặn và khám định kỳ.",
-    "tai_bach": "Để ý dòng tiền vào ra, đặt nguyên tắc quản lý tài chính rõ ràng trước khi mở rộng.",
-    "tu_tuc": "Dành thời gian cho con cái hoặc các dự án sáng tạo cần chăm bón dài lâu.",
-    "phu_the": "Chú trọng lắng nghe, chia sẻ thẳng thắn kỳ vọng với người thương hoặc đối tác thân thiết.",
-    "huynh_de": "Phối hợp tốt với anh chị em hoặc bạn thân cùng trang lứa, minh bạch khi chung việc.",
+    "menh": "Chặng này hợp để hiểu rõ tính nết của mình và uốn nắn dần những thói quen cũ.",
+    "phuc_duc": "Nên chăm sóc đời sống tinh thần, nghỉ ngơi đủ giấc và gỡ bớt những băn khoăn đeo bám.",
+    "phu_mau": "Dành sự quan tâm cho cha mẹ, chuyện giấy tờ và việc học hỏi căn bản.",
+    "dien_trach": "Hợp để thu xếp lại chỗ ở, lo chốn an cư và tính chuyện tích lũy lâu dài.",
+    "quan_loc": "Trọng tâm nằm ở công việc, vai trò mình gánh vác và đường nghề bền lâu.",
+    "no_boc": "Nên chọn kỹ người đồng hành, rõ ràng ngay từ đầu khi làm ăn hay giao việc.",
+    "thien_di": "Dễ có dịp đổi chỗ ở, đi xa hoặc tiếp xúc nhiều với người ngoài vòng quen thuộc.",
+    "tat_ach": "Nên để ý sức khỏe nhiều hơn, giữ giờ giấc ăn ngủ điều độ và khám định kỳ.",
+    "tai_bach": "Nên nhìn kỹ tiền vào tiền ra, đặt quy tắc chi tiêu chắc chắn trước khi mở rộng việc làm ăn.",
+    "tu_tuc": "Dành thời gian gần gũi, dạy dỗ con cái hoặc gây dựng công việc tâm huyết lâu dài.",
+    "phu_the": "Chú trọng lắng nghe và nói thẳng với người thương những điều mình mong đợi.",
+    "huynh_de": "Phối hợp tốt với anh chị em hoặc bạn thân cùng trang lứa, tiền bạc giấy tờ nên rõ ràng.",
 }
 
 
@@ -171,7 +171,7 @@ def _mo_ta_sao_goc(la_so: dict, ma_cung: str, o_cung: dict | None) -> tuple[list
         # Khi cung trống sao chính, dùng ghi chú trung thực theo tên sao mượn
         ten_muon = ", ".join(o_cung["sao"][:2])
         return [
-            f"Mảng {_TEN_MA_HOA_CUNG.get(ma_cung, 'này')} linh hoạt, dễ chịu ảnh hưởng bởi hoàn cảnh và mượn năng lượng từ nhóm {ten_muon}.",
+            f"Mảng {_TEN_MA_HOA_CUNG.get(ma_cung, 'này')} uyển chuyển theo hoàn cảnh, chịu ảnh hưởng từ cặp sao đối diện là {ten_muon}.",
         ], ["Bản đồ 14 sao gốc (Toàn Thư quyển 1)"]
 
     goc = bang_goc_khi()
@@ -275,7 +275,7 @@ def dung_tom_tat(la_so: dict, muoi_hai: list[dict] | None = None) -> dict:
     them_van = None
     if dai_van_info:
         them_van = (
-            f"Ở chặng {dai_van_info['khoang_tuoi']}, trọng tâm dịch chuyển về {_TEN_MA_HOA_CUNG.get(cung_dv, '')}. "
+            f"Bước vào chặng {dai_van_info['khoang_tuoi']}, chuyện {_TEN_MA_HOA_CUNG.get(cung_dv, '')} nổi lên rõ nhất. "
             f"{dai_van_info['goi_y_van_hanh']}"
         )
 
@@ -283,7 +283,7 @@ def dung_tom_tat(la_so: dict, muoi_hai: list[dict] | None = None) -> dict:
         _dung_mot_the("cot_cach", "Tính cách & Điểm mạnh cốt lõi", "menh", "phuc_duc", theo_cung, la_so),
         _dung_mot_the("viec_tien", "Công việc & Tiền bạc", "quan_loc", "tai_bach", theo_cung, la_so),
         _dung_mot_the("tinh_cam", "Tình cảm & Gia đình", "phu_the", "dien_trach", theo_cung, la_so),
-        _dung_mot_the("nam_nay", "Trọng tâm Giai đoạn hiện tại", cung_dv, "thien_di" if cung_dv != "thien_di" else "phuc_duc",
+        _dung_mot_the("nam_nay", "Trọng tâm chặng mười năm đang đi", cung_dv, "thien_di" if cung_dv != "thien_di" else "phuc_duc",
                       theo_cung, la_so, them_y=them_van),
     ]
 
@@ -320,5 +320,5 @@ def dung_tom_tat(la_so: dict, muoi_hai: list[dict] | None = None) -> dict:
         "dai_van": dai_van_info,
         "cac_chang_dai_van": cac_chang_dai_van,
         "bon_the": bon_the,
-        "loi_nhac": "Bản tóm tắt giúp bạn tự soi cách vận hành điểm mạnh của mình, không phải lời đoán chắc chuyện sẽ tới.",
+        "loi_nhac": "Bốn điểm tóm lược từ sách cổ để bạn hiểu tính mình và tự soi lại hiện tại, không phải lời đoán trước tương lai.",
     }

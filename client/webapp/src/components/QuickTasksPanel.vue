@@ -129,7 +129,7 @@ defineExpose({ openTask });
         <div class="qt-icon"><Clock :size="20" :stroke-width="1.7" /></div>
         <div class="qt-body">
           <h4>Tìm lại giờ sinh</h4>
-          <p>Không chắc giờ sinh? Máy lập lá số cho từng giờ còn ngờ, rồi hỏi mấy câu sách Tử Vi dùng để phân biệt.</p>
+          <p>Không chắc giờ sinh? Máy lập lá số cho từng giờ còn phân vân, rồi hỏi vài câu sách Tử Vi dùng để phân biệt.</p>
           <span class="qt-cta">Bắt đầu →</span>
         </div>
       </div>
@@ -148,7 +148,7 @@ defineExpose({ openTask });
       <div class="qt-card yi-corners lifeoverview" role="button" tabindex="0" @click="openTask('life')" @keydown.enter="openTask('life')">
         <div class="qt-icon"><ScrollText :size="20" :stroke-width="1.7" /></div>
         <div class="qt-body">
-          <h4>Báo cáo Bát Tự, mười mục</h4>
+          <h4>Báo cáo Bát Tự 10 mục</h4>
           <p>Tính cách, công việc, hôn nhân, sức khoẻ theo Bát Tự và Hà Lạc. Miễn phí, <b>in ra giấy hoặc lưu PDF được.</b></p>
           <span class="qt-cta">Lập báo cáo →</span>
         </div>

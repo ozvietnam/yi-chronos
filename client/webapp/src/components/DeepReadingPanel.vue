@@ -107,7 +107,7 @@ async function pollJob(jobId) {
       return;
     }
     if (d.state === "FAILURE") {
-      err.value = "Luận Sâu gặp trục trặc khi luận. Anh thử lại sau nhé (nếu đã trừ xu sẽ được hoàn).";
+      err.value = "Hệ thống gặp trục trặc khi soạn bài. Bạn thử lại sau ít phút nhé (nếu đã trừ xu sẽ được hoàn lại).";
       loading.value = false; stopTimers();
       try { localStorage.removeItem(LS_KEY); } catch { /* noop */ }
       return;
@@ -148,7 +148,7 @@ async function taiPdf() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "so-tay-van-hanh-la-so.pdf";
+    a.download = "so-tay-luan-giai-la-so.pdf";
     document.body.appendChild(a);
     a.click();
     a.remove();

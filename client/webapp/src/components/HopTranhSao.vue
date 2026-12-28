@@ -67,29 +67,29 @@ onBeforeUnmount(() => {
             <p class="hts-eyebrow">
               <span class="hts-dot" aria-hidden="true"></span>
               <span>{{ tranh.cungTen ? `Cung ${tranh.cungTen}` : "Họa đồ tinh bàn" }}</span>
-              <span v-if="tranh.muonSao" class="hts-tag">Mượn đối cung</span>
+              <span v-if="tranh.muonSao" class="hts-tag">Mượn sao cung đối diện</span>
             </p>
             <h3 class="hts-title">{{ tranh.ten }}</h3>
             <p class="hts-sub">{{ tranh.danhHieu }}</p>
 
             <div class="hts-dual">
               <section class="hts-card hts-light">
-                <h4>Khi sáng · Điểm tựa tự nhiên</h4>
+                <h4>Mặt thuận · Điểm mạnh dễ phát huy</h4>
                 <p>{{ tranh.khiSang }}</p>
               </section>
 
               <section class="hts-card hts-shadow">
-                <h4>Khi lệch · Góc cần tự soi</h4>
+                <h4>Mặt cần giữ · Chỗ dễ quá đà</h4>
                 <p>{{ tranh.khiLech }}</p>
               </section>
             </div>
 
             <p v-if="tranh.dsSao?.length" class="hts-stars">
-              <b>Tinh đẩu trong cung:</b> {{ tranh.dsSao.join(" · ") }}
+              <b>Sao đứng trong cung:</b> {{ tranh.dsSao.join(" · ") }}
             </p>
 
             <p class="hts-guard">
-              Sách cổ nêu hai mặt sáng – tối của mỗi tinh đẩu để tự soi mình, không phán số mệnh cố định.
+              Sách cổ luôn ghi cả mặt thuận lẫn mặt dễ vướng của mỗi ngôi sao để người xem tự soi mình, không phán số phận cố định.
             </p>
           </div>
         </div>

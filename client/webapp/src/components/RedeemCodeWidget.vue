@@ -47,7 +47,7 @@ async function redeem() {
   <div class="redeem-widget">
     <div class="rw-head"><b>Nhập mã quà</b> để cộng xu vào tài khoản</div>
     <div class="rw-row">
-      <input v-model="code" placeholder="Nhập mã (vd OZFREIGHT)" class="rw-in"
+      <input v-model="code" placeholder="Nhập mã quà tặng" class="rw-in"
              @keydown.enter.prevent="redeem" />
       <button class="rw-btn" :disabled="busy || !code.trim()" @click="redeem">
         {{ busy ? "…" : "Đổi mã" }}

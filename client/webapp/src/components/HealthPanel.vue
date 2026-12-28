@@ -156,14 +156,13 @@ const sk = computed(() => data.value?.suc_khoe_sau);
 <template>
   <section class="health-panel">
     <header class="hp-header">
-      <h2>🌿 Sức Khỏe Sâu — Bát Tự × Đông Y</h2>
+      <h2>🌿 Sức khỏe theo Bát Tự &amp; Đông y</h2>
       <p class="hp-intro">
-        Đọc cấu trúc thân thể qua paradigm <b>Ngũ hành ↔ Tạng phủ</b> (Hoàng Đế Nội Kinh)
-        + Day Master Bát Tự + Nguyên Lưu khí.
+        Nhìn lại thể trạng theo phép <b>Ngũ hành ứng với tạng phủ</b> (Hoàng Đế Nội Kinh),
+        kết hợp ngày sinh Bát Tự và nhịp khí bốn mùa.
       </p>
       <p class="hp-iron-rule">
-        🪷 <b>Iron Rule:</b> KHÔNG dự đoán "khi nào hồi phục". Chỉ đọc cấu trúc khí
-        + lời khuyên thực tiễn. <em>Đức năng thắng số.</em>
+        <b>Lưu ý:</b> Mục này không đoán ngày khỏi bệnh hay thay lời bác sĩ; chỉ nêu đặc điểm thể trạng và gợi ý giữ gìn sinh hoạt.
       </p>
     </header>
 
@@ -176,10 +175,10 @@ const sk = computed(() => data.value?.suc_khoe_sau);
       </div>
 
       <label class="hp-ct-label">
-        Đang có vấn đề gì với thân thể? <small>(nói thật để em phân tích đúng — em không lưu data)</small>
+        Bạn đang thấy mỏi hay vướng chỗ nào? <small>(không lưu lại trên máy chủ)</small>
       </label>
       <textarea v-model="inputChanThuong" rows="3"
-        placeholder="VD: đứt gân đầu gối, mổ 5 tháng trước, chân yếu..."></textarea>
+        placeholder="VD: đau lưng kéo dài, khó ngủ, tiêu hóa kém..."></textarea>
       <div class="hp-preset">
         <span>Gợi ý:</span>
         <button v-for="p in presetChanThuong" :key="p" type="button"
@@ -188,10 +187,10 @@ const sk = computed(() => data.value?.suc_khoe_sau);
 
       <div class="hp-btn-group">
         <button class="hp-btn" :disabled="loading" @click="analyze">
-          {{ loading ? "⏳ Đang..." : "🌿 Bát Tự × Đông Y (engine cũ)" }}
+          {{ loading ? "Đang xem…" : "Bát Tự & Đông y cơ bản" }}
         </button>
         <button class="hp-btn hp-btn-dy" :disabled="dongYLoading" @click="analyzeDongY">
-          {{ dongYLoading ? "⏳ Đang..." : "☯ Đông Y Chuyên Sâu (4 module)" }}
+          {{ dongYLoading ? "Đang xem…" : "Đông y chuyên sâu" }}
         </button>
         <button class="hp-btn hp-btn-month" :disabled="monthlyLoading" @click="analyzeMonthly">
           {{ monthlyLoading ? "⏳ Đang..." : `📅 Lịch 12 Tháng (${monthlyYear})` }}
