@@ -152,6 +152,19 @@ def test_bo_giai_ast_fail_closed_edge_cases():
     for _ in range(18):
         deep = {"op": "ALL", "args": [deep]}
     assert evaluate_rule_ast(deep, facts) is False
+    # P1 audit fixes: NEQ/IN/NOT/CONTAINS_* fail-closed
+    assert evaluate_rule_ast({"op": "NEQ", "field": "x", "value": 80}, {"x": float("nan")}) is False
+    assert evaluate_rule_ast({"op": "IN", "field": "x", "values": [float("inf")]}, {"x": float("inf")}) is False
+    assert evaluate_rule_ast({"op": "NOT", "arg": {"op": "UNKNOWN_OP"}}, facts) is False
+    assert evaluate_rule_ast({"op": "NOT", "arg": {"op": "GTE", "field": "x", "value": 80}}, {"x": float("nan")}) is False
+    assert evaluate_rule_ast({"op": "CONTAINS_ALL", "field": "tags", "values": [1]}, {"tags": [True]}) is False
+    assert evaluate_rule_ast({"op": "CONTAINS_ANY", "field": "tags", "values": [1]}, {"tags": [{"k": 1}]}) is False
+    assert evaluate_rule_ast({"op": "ALL", "args": [{"op": "EQ", "field": "pct", "value": 82}, {"op": "UNKNOWN_OP"}]}, facts) is False
+    assert evaluate_rule_ast({"op": "NOT", "arg": {"op": "EQ", "field": "pct", "value": 99}}, facts) is True
+    # Không short-circuit che nhánh lỗi hoặc NaN trong IN/CONTAINS_* trước khi NOT lật
+    assert evaluate_rule_ast({"op": "NOT", "arg": {"op": "IN", "field": "pct", "values": [float("nan")]}}, facts) is False
+    assert evaluate_rule_ast({"op": "NOT", "arg": {"op": "CONTAINS_ANY", "field": "tags", "values": [float("nan")]}}, facts) is False
+    assert evaluate_rule_ast({"op": "NOT", "arg": {"op": "ALL", "args": [{"op": "EQ", "field": "pct", "value": 99}, {"op": "UNKNOWN_OP"}]}}, facts) is False
 
 
 def test_bat_tu_dao_chieu_80_va_khong_tu_doi_dung_than():
@@ -245,6 +258,16 @@ def test_render_image_schema_svg_chong_xss_va_khong_tim_ai():
     with pytest.raises(ValueError):
         render_image_schema_svg({"schema_type": "KHONG_HOP_LE"})
     assert len(IMAGE_SCHEMA_TYPES) == 6
+    # P1 audit fix: cắt trước html.escape để XML/SVG luôn hợp lệ dù thực thể nằm ở ranh giới cắt
+    import xml.etree.ElementTree as ET
+    boundary_svg = render_image_schema_svg(
+        {
+            "schema_type": "FORCE_VECTOR_FIELD",
+            "title_vi": "Biên cắt thực thể",
+            "nodes": [{"label_vi": "A" * 16 + "<x>", "role": "B" * 18 + "&y"}],
+        }
+    )
+    ET.fromstring(boundary_svg)
 
 
 def test_expert_context_mo_khoa_8_mon_sach_cjk_va_0_ro_cheo_tu_vi():
@@ -269,6 +292,10 @@ def test_expert_context_mo_khoa_8_mon_sach_cjk_va_0_ro_cheo_tu_vi():
     tuvi_q = "Cự Môn ở cung Phu Thê nói gì về hôn nhân?"
     for other in ("mai_hoa", "luc_hao", "bat_tu", "ky_mon", "phong_thuy", "dong_y_van_khi", "nhan_tuong_hoc"):
         assert X.build_expert_context(tuvi_q, other, limit=3) == "", f"rò câu Tử Vi sang {other}"
+
+    # Câu hỏi lạc đề không khớp từ khóa môn hay chart_data → trả rỗng (P2 audit fix)
+    for other in ("bat_tu", "luc_hao", "ky_mon", "phong_thuy", "nhan_tuong_hoc"):
+        assert X.build_expert_context("Hôm nay ăn phở ở đâu cho ngon?", other, limit=3) == ""
 
     # Bát Tự cực biên >= 80% qua build_expert_context(chart_data=...)
     bt_block = X.build_expert_context(

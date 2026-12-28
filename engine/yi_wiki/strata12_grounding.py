@@ -98,6 +98,35 @@ def _is_cross_school_tuvi_only(question: str, school: str) -> bool:
     return not has_own
 
 
+_VI_STOPWORDS: frozenset[str] = frozenset(
+    {
+        "là", "và", "của", "cho", "với", "trong", "này", "kia", "khi", "thì", "mà",
+        "như", "nên", "về", "hay", "hoặc", "những", "các", "một", "nhiều", "rất",
+        "đang", "sẽ", "đã", "được", "bị", "tôi", "bạn", "mình", "anh", "chị", "em",
+        "nó", "họ", "ai", "gì", "nào", "đâu", "sao", "thế", "ra", "vào", "lên", "xuống",
+        "có", "không", "ăn", "ở", "đi", "đến", "từ", "để", "vì", "theo", "cần", "nên",
+        "xem", "hỏi", "biết", "nói", "làm", "nếu", "cũng", "vẫn", "chỉ", "hơn", "nhất",
+        "hôm", "nay", "mai", "qua", "ngon", "tốt", "xấu",
+    }
+)
+
+
+def _question_matches_school(question: str, school: str, chart_data: Mapping[str, Any] | None) -> bool:
+    q = (question or "").lower()
+    if any(kw in q for kw in SCHOOL_TOPIC_KEYWORDS.get(school, ())):
+        return True
+    if isinstance(chart_data, Mapping):
+        if school in chart_data and chart_data.get(school):
+            return True
+        if school == "bat_tu" and "self_party_pct" in chart_data:
+            return True
+        if school == "nhan_tuong_hoc" and "than_khi_on_dinh" in chart_data:
+            return True
+        if school == "chu_dich" and "kieu_man_mat_phong_bi" in chart_data:
+            return True
+    return False
+
+
 def _load_matching_wave_rules(question: str, school: str, limit: int) -> list[dict[str, Any]]:
     try:
         from engine.yi_lexicon.corpus_waves import load_wave_rules
@@ -106,7 +135,11 @@ def _load_matching_wave_rules(question: str, school: str, limit: int) -> list[di
     except Exception as exc:
         logger.debug("strata12_grounding: không tải được corpus_waves cho %s: %s", school, exc)
         return []
-    q_tokens = {tok for tok in re.findall(r"[^\W\d_]{2,}", (question or "").lower())}
+    q_tokens = {
+        tok
+        for tok in re.findall(r"[^\W\d_]{2,}", (question or "").lower())
+        if tok not in _VI_STOPWORDS
+    }
     if not q_tokens:
         return []
     scored: list[tuple[int, dict[str, Any]]] = []
@@ -115,7 +148,8 @@ def _load_matching_wave_rules(question: str, school: str, limit: int) -> list[di
             str(r.get(k) or "")
             for k in ("titleVi", "conditionVi", "outcomeMechanismVi", "exceptionVi")
         ).lower()
-        score = sum(1 for tok in q_tokens if tok in hay)
+        hay_tokens = set(re.findall(r"[^\W\d_]{2,}", hay))
+        score = len(q_tokens & hay_tokens)
         if score >= 2:
             scored.append((score, r))
     scored.sort(key=lambda item: (-item[0], str(item[1].get("id") or "")))
@@ -131,7 +165,7 @@ def build_strata12_grounding_block(
 ) -> str:
     """Dựng khối căn cứ sách Tháp 12 Tầng sạch chữ Hán thô cho LLM hội đồng.
 
-    Trả `""` khi: câu hỏi rỗng, trường phái không hợp lệ, câu hỏi chỉ nhắc sao/cung Tử Vi
+    Trả `""` khi: câu hỏi rỗng, trường phái không hợp lệ, câu hỏi lạc đề / chỉ nhắc sao/cung Tử Vi
     (ngăn rò chéo phái 100%), hoặc không có thẻ/quy luật sạch phù hợp.
     """
     if not question or not question.strip():
@@ -139,6 +173,8 @@ def build_strata12_grounding_block(
     if school not in SCHOOL_PROJECTION_REGISTRY:
         return ""
     if _is_cross_school_tuvi_only(question, school):
+        return ""
+    if not _question_matches_school(question, school, chart_data):
         return ""
 
     facts = _extract_facts_from_chart(school, chart_data)

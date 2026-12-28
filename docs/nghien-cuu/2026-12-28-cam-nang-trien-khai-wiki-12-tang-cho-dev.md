@@ -70,7 +70,7 @@ Thay vì tạo thêm `sach_moi_q1.py` với hàng trăm `if/else` và `regex`, m
 
 ```bash
 # 1. Chạy bộ kiểm thử mục tiêu của Tháp 12 Tầng & đóng gói Docker
-PYTHON=.venv/bin/python3 "$PYTHON" -m pytest \
+.venv/bin/python3 -m pytest \
   tests/test_strata12_wiki.py \
   tests/test_loi_nhac_len_may_chu.py \
   tests/test_corpus_waves.py \

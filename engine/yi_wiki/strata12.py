@@ -675,35 +675,56 @@ def _lookup_field(facts: Mapping[str, Any], field: Any) -> Any:
     return cur
 
 
-def evaluate_rule_ast(
+def _strict_eq(actual: Any, expected: Any) -> bool | None:
+    """So sánh bằng nghiêm ngặt: tách biệt bool/số và fail-closed (None) với NaN/Inf."""
+    if isinstance(actual, float) and not math.isfinite(actual):
+        return None
+    if isinstance(expected, float) and not math.isfinite(expected):
+        return None
+    if isinstance(actual, bool) != isinstance(expected, bool):
+        return False
+    return actual == expected
+
+
+def _eval_ast(
     ast: Any,
     facts: Mapping[str, Any] | None,
     *,
     depth: int = 0,
     max_depth: int = 16,
-) -> bool:
-    """Bộ giải AST vị từ khai báo (fail-closed: độ sâu âm/vượt trần, toán tử lạ, NaN, bool số đều trả False)."""
+) -> bool | None:
+    """Bộ giải 3 trạng thái: True / False / None (lỗi hoặc vi phạm fail-closed; NOT không lật None thành True)."""
     if depth < 0 or depth > max_depth or not isinstance(ast, Mapping) or not isinstance(facts, Mapping):
-        return False
+        return None
     op = ast.get("op")
     if not isinstance(op, str):
-        return False
+        return None
 
     if op == "ALL":
         args = ast.get("args")
         if not isinstance(args, list) or not args:
-            return False
-        return all(evaluate_rule_ast(sub, facts, depth=depth + 1, max_depth=max_depth) for sub in args)
+            return None
+        results = [_eval_ast(sub, facts, depth=depth + 1, max_depth=max_depth) for sub in args]
+        if any(r is None for r in results):
+            return None
+        return all(r is True for r in results)
     if op == "ANY":
         args = ast.get("args")
         if not isinstance(args, list) or not args:
-            return False
-        return any(evaluate_rule_ast(sub, facts, depth=depth + 1, max_depth=max_depth) for sub in args)
+            return None
+        results = [_eval_ast(sub, facts, depth=depth + 1, max_depth=max_depth) for sub in args]
+        if any(r is None for r in results):
+            return None
+        return any(r is True for r in results)
     if op == "NOT":
         sub = ast.get("arg")
         if not isinstance(sub, Mapping):
-            return False
-        return not evaluate_rule_ast(sub, facts, depth=depth + 1, max_depth=max_depth)
+            return None
+        r = _eval_ast(sub, facts, depth=depth + 1, max_depth=max_depth)
+        return None if r is None else (not r)
+
+    if op not in ("HAS_KEY", "EQ", "NEQ", "IN", "GTE", "LTE", "GT", "LT", "CONTAINS_ALL", "CONTAINS_ANY"):
+        return None
 
     actual = _lookup_field(facts, ast.get("field"))
     if op == "HAS_KEY":
@@ -712,31 +733,23 @@ def evaluate_rule_ast(
         return False
 
     if op == "EQ":
-        expected = ast.get("value")
-        if isinstance(actual, bool) != isinstance(expected, bool):
-            return False
-        if isinstance(actual, float) and not math.isfinite(actual):
-            return False
-        if isinstance(expected, float) and not math.isfinite(expected):
-            return False
-        return actual == expected
+        return _strict_eq(actual, ast.get("value"))
     if op == "NEQ":
-        expected = ast.get("value")
-        if isinstance(actual, bool) != isinstance(expected, bool):
-            return False
-        return actual != expected
+        eq = _strict_eq(actual, ast.get("value"))
+        return None if eq is None else (not eq)
     if op == "IN":
         values = ast.get("values")
         if not isinstance(values, (list, tuple, set, frozenset)) or not values:
-            return False
-        return any(
-            (isinstance(actual, bool) == isinstance(v, bool)) and actual == v
-            for v in values
-        )
+            return None
+        if isinstance(actual, float) and not math.isfinite(actual):
+            return None
+        if any(isinstance(v, float) and not math.isfinite(v) for v in values):
+            return None
+        return any(_strict_eq(actual, v) is True for v in values)
     if op in ("GTE", "LTE", "GT", "LT"):
         expected = ast.get("value")
         if not (_is_finite_number(actual) and _is_finite_number(expected)):
-            return False
+            return None
         if op == "GTE":
             return actual >= expected
         if op == "LTE":
@@ -747,16 +760,33 @@ def evaluate_rule_ast(
     if op == "CONTAINS_ALL":
         values = ast.get("values")
         if not isinstance(actual, (list, tuple, set, frozenset)) or not isinstance(values, (list, tuple)) or not values:
-            return False
-        bag = set(actual)
-        return all(v in bag for v in values)
+            return None
+        if any(isinstance(x, float) and not math.isfinite(x) for x in actual):
+            return None
+        if any(isinstance(v, float) and not math.isfinite(v) for v in values):
+            return None
+        return all(any(_strict_eq(item, v) is True for item in actual) for v in values)
     if op == "CONTAINS_ANY":
         values = ast.get("values")
         if not isinstance(actual, (list, tuple, set, frozenset)) or not isinstance(values, (list, tuple)) or not values:
-            return False
-        bag = set(actual)
-        return any(v in bag for v in values)
-    return False
+            return None
+        if any(isinstance(x, float) and not math.isfinite(x) for x in actual):
+            return None
+        if any(isinstance(v, float) and not math.isfinite(v) for v in values):
+            return None
+        return any(any(_strict_eq(item, v) is True for item in actual) for v in values)
+    return None
+
+
+def evaluate_rule_ast(
+    ast: Any,
+    facts: Mapping[str, Any] | None,
+    *,
+    depth: int = 0,
+    max_depth: int = 16,
+) -> bool:
+    """Bộ giải AST vị từ khai báo (fail-closed: lỗi, độ sâu âm/vượt trần, toán tử lạ, NaN/Inf, bool số đều trả False, kể cả bên trong NOT)."""
+    return _eval_ast(ast, facts, depth=depth, max_depth=max_depth) is True
 
 
 def route_progressive_reading(
@@ -920,8 +950,8 @@ def render_image_schema_svg(spec: Mapping[str, Any]) -> str:
         for i, node in enumerate(nodes):
             cx = 40 + gap * i + gap / 2
             cy = 152 if schema_type != "PHASE_WAVE_12" else (164 - 28 * math.sin((i / max(n - 1, 1)) * math.pi))
-            label = html.escape(str(node.get("label_vi") or f"Nút {i + 1}"), quote=True)
-            role = html.escape(str(node.get("role") or ""), quote=True)
+            label = html.escape(str(node.get("label_vi") or f"Nút {i + 1}")[:18], quote=True)
+            role = html.escape(str(node.get("role") or "")[:20], quote=True)
             fill = lacquer if i == 0 else ("#F3EBDD" if i % 2 else "#EFE4CF")
             text_fill = bg if i == 0 else ink
             if i < n - 1:
@@ -929,9 +959,9 @@ def render_image_schema_svg(spec: Mapping[str, Any]) -> str:
                 ny = 152 if schema_type != "PHASE_WAVE_12" else (164 - 28 * math.sin(((i + 1) / max(n - 1, 1)) * math.pi))
                 parts.append(f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{nx:.1f}" y2="{ny:.1f}" stroke="{lacquer}" stroke-width="1.6" stroke-dasharray="4 3"/>')
             parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="34" fill="{fill}" stroke="{gold}" stroke-width="1.5"/>')
-            parts.append(f'<text x="{cx:.1f}" y="{cy + 4:.1f}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="{text_fill}">{label[:18]}</text>')
+            parts.append(f'<text x="{cx:.1f}" y="{cy + 4:.1f}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="{text_fill}">{label}</text>')
             if role:
-                parts.append(f'<text x="{cx:.1f}" y="{cy + 52:.1f}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="{muted}">{role[:20]}</text>')
+                parts.append(f'<text x="{cx:.1f}" y="{cy + 52:.1f}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="{muted}">{role}</text>')
     else:
         parts.append(f'<text x="320" y="155" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="{muted}">Chưa có nút cấu trúc để vẽ</text>')
 
