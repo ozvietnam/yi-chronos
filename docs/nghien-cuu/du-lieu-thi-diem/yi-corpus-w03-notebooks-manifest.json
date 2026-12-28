@@ -1,0 +1,517 @@
+{
+  "schemaVersion": "1.0.0",
+  "orderId": "ORD-2026-12-28-YI-CORPUS-W03",
+  "generatedAt": "2026-12-28",
+  "licensePolicy": "PUBLIC-DOMAIN-ONLY",
+  "executionMode": "direct-wikisource-primary-corpus-pinning",
+  "notebookLmUiStatus": "MAC_LIVE_NOTEBOOKS_FROM_PR138_5060_CLI_EXPIRED",
+  "notebookLmUiNote": "3 cluster notebooks W03-N1..N3 verified on Mac M4 via PR #138; Windows 5060 nlm CLI default profile cookie expired so 16/16 primary pages were pinned directly via Wikimedia API.",
+  "crossWaveVerificationNotes": [
+    "Pair 2 (Thái Cực): Zhou Yi Xici Shang (繫辭上) lies outside the locked 16 W03 URLs, so W03 pins the two live W03 primary texts (皇極經世/卷十三 cosmology vs 三命通會/卷三 太极贵) and flags 繫辭上 for a future wave.",
+    "Pair 4 (Không Vong): Left side pinned directly on 三命通會/卷三; right side references verified W01 golden seed tu-vi-tuan-khong (urn:yi:doc_gg:tuvidauso-zh:p12:142-148).",
+    "Pair 5 (Dịch Mã): Left side pinned directly on 三命通會/卷三; right side cites the raw primary page 火珠林 (W02 source manifest rev 2099804, urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p2:20778-20791) directly — NOT a W02 lexicon entry.",
+    "Cross-wave homonym queued for W04: 六合 appears across W01 (luc-hao-luc-hop), W02 (luc-hao-luc-hop-hks, ky-mon-luc-hop), and W03 (bat-tu-luc-hop)."
+  ],
+  "stats": {
+    "totalPreparedNotebooks": 10,
+    "liveNotebookLmUrlsSynced": 3,
+    "verifiedPublicDomainUrls": 16,
+    "totalClassicalCharsPinned": 179019,
+    "zoneBSourcesCount": 0,
+    "zoneCSourcesCount": 0
+  },
+  "notebooks": [
+    {
+      "id": "W03-T1",
+      "title": "[YiChronos W03-T1] TuThuCoVan TuDien 4 Cot",
+      "workSlug": "tu-thu-co-van",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8",
+        "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8",
+        "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E5%AD%B8%E8%80%8C%E7%AC%AC%E4%B8%80",
+        "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E7%88%B2%E6%94%BF%E7%AC%AC%E4%BA%8C",
+        "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90%2F%E6%A2%81%E6%83%A0%E7%8E%8B%E4%B8%8A"
+      ],
+      "studioPlanned": [
+        "data_table"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/d699246c-f129-4199-8b73-3d50a05d70b0",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR138"
+    },
+    {
+      "id": "W03-T2",
+      "title": "[YiChronos W03-T2] TuThuCoVan NguyenLy DaoDuc-HeThong",
+      "workSlug": "tu-thu-co-van",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8",
+        "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8",
+        "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E5%AD%B8%E8%80%8C%E7%AC%AC%E4%B8%80",
+        "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E7%88%B2%E6%94%BF%E7%AC%AC%E4%BA%8C",
+        "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90%2F%E6%A2%81%E6%83%A0%E7%8E%8B%E4%B8%8A"
+      ],
+      "studioPlanned": [
+        "mind_map"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/d699246c-f129-4199-8b73-3d50a05d70b0",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR138"
+    },
+    {
+      "id": "W03-T3",
+      "title": "[YiChronos W03-T3] TuThuCoVan ChuyenHoa 4 Tang",
+      "workSlug": "tu-thu-co-van",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8",
+        "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8",
+        "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E5%AD%B8%E8%80%8C%E7%AC%AC%E4%B8%80",
+        "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E7%88%B2%E6%94%BF%E7%AC%AC%E4%BA%8C",
+        "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90%2F%E6%A2%81%E6%83%A0%E7%8E%8B%E4%B8%8A"
+      ],
+      "studioPlanned": [
+        "report"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/d699246c-f129-4199-8b73-3d50a05d70b0",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR138"
+    },
+    {
+      "id": "W03-T4",
+      "title": "[YiChronos W03-T4] HoangCucKinhThe TuDien 4 Cot",
+      "workSlug": "hoang-cuc-kinh-the",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E4%B8%80%E4%B8%8A",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E4%BA%94%E4%B8%8A",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+      ],
+      "studioPlanned": [
+        "data_table"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/c18bb5a0-4df2-482d-87e7-f6d98dff8c5f",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR138"
+    },
+    {
+      "id": "W03-T5",
+      "title": "[YiChronos W03-T5] HoangCucKinhThe NguyenLy ChuKy-QuanVat",
+      "workSlug": "hoang-cuc-kinh-the",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E4%B8%80%E4%B8%8A",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E4%BA%94%E4%B8%8A",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+      ],
+      "studioPlanned": [
+        "mind_map"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/c18bb5a0-4df2-482d-87e7-f6d98dff8c5f",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR138"
+    },
+    {
+      "id": "W03-T6",
+      "title": "[YiChronos W03-T6] HoangCucKinhThe ChuyenHoa 4 Tang",
+      "workSlug": "hoang-cuc-kinh-the",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E4%B8%80%E4%B8%8A",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E4%BA%94%E4%B8%8A",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89"
+      ],
+      "studioPlanned": [
+        "report"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/c18bb5a0-4df2-482d-87e7-f6d98dff8c5f",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR138"
+    },
+    {
+      "id": "W03-T7",
+      "title": "[YiChronos W03-T7] TamMenhThongHoi TuDien 4 Cot",
+      "workSlug": "tam-menh-thong-hoi",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%80",
+        "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C",
+        "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89",
+        "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%94",
+        "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E5%85%AD"
+      ],
+      "studioPlanned": [
+        "data_table"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/70159a31-2b25-4eb7-a63b-388d65f1abf4",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR138"
+    },
+    {
+      "id": "W03-T8",
+      "title": "[YiChronos W03-T8] TamMenhThongHoi QuyLuat ThanSat-ChuKy",
+      "workSlug": "tam-menh-thong-hoi",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%80",
+        "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C",
+        "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89",
+        "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%94",
+        "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E5%85%AD"
+      ],
+      "studioPlanned": [
+        "mind_map"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/70159a31-2b25-4eb7-a63b-388d65f1abf4",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR138"
+    },
+    {
+      "id": "W03-T9",
+      "title": "[YiChronos W03-T9] TamMenhThongHoi ChuyenHoa 4 Tang",
+      "workSlug": "tam-menh-thong-hoi",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%80",
+        "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C",
+        "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89",
+        "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%94",
+        "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E5%85%AD"
+      ],
+      "studioPlanned": [
+        "report"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/70159a31-2b25-4eb7-a63b-388d65f1abf4",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE_PR138"
+    },
+    {
+      "id": "W03-T10",
+      "title": "[YiChronos W03-T10] HoiDong DoiChieu DongDanh TuThu-HoangCuc-TamMenh",
+      "workSlug": "cross-school-w03",
+      "schoolTags": [
+        "chu_dich",
+        "ha_lac",
+        "bat_tu"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8",
+        "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96",
+        "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%80"
+      ],
+      "studioPlanned": [
+        "mind_map",
+        "report"
+      ],
+      "notebookUrl": null,
+      "uiSyncStatus": "DIRECT_PRIMARY_SYNTHESIS_WINDOWS_5060"
+    }
+  ],
+  "sourcePages": [
+    {
+      "page": 1,
+      "workSlug": "tu-thu-co-van",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8",
+      "requestedTitle": "禮記/大學",
+      "resolvedTitle": "禮記/大學",
+      "revid": 14100042,
+      "charCount": 2374,
+      "utf16Length": 2374,
+      "byteCount": 6937,
+      "sha256": "1278e849be51a38f012481b68b937a9467327f3aa6ddd310a59b2254a81dc328",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 2,
+      "workSlug": "tu-thu-co-van",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8",
+      "requestedTitle": "禮記/中庸",
+      "resolvedTitle": "禮記/中庸",
+      "revid": 14100041,
+      "charCount": 4667,
+      "utf16Length": 4667,
+      "byteCount": 13807,
+      "sha256": "8043942e4f5fa13e8d0f296e17196496f676587fae9985e734a9fe90a02c068e",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 3,
+      "workSlug": "tu-thu-co-van",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E5%AD%B8%E8%80%8C%E7%AC%AC%E4%B8%80",
+      "requestedTitle": "論語/學而第一",
+      "resolvedTitle": "論語/學而第一",
+      "revid": 12807585,
+      "charCount": 1121,
+      "utf16Length": 1121,
+      "byteCount": 3123,
+      "sha256": "f65cbb37851300bf488a5e3c15e7e5fc4aec150c60675ab306724bb2cdee440d",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 4,
+      "workSlug": "tu-thu-co-van",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E7%88%B2%E6%94%BF%E7%AC%AC%E4%BA%8C",
+      "requestedTitle": "論語/爲政第二",
+      "resolvedTitle": "論語/爲政第二",
+      "revid": 12969979,
+      "charCount": 1350,
+      "utf16Length": 1350,
+      "byteCount": 3788,
+      "sha256": "38b581eaa68976e62390024e47d2c1f3387d4be752bdea8d5694dbcbde48a9c6",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 5,
+      "workSlug": "tu-thu-co-van",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90%2F%E6%A2%81%E6%83%A0%E7%8E%8B%E4%B8%8A",
+      "requestedTitle": "孟子/梁惠王上",
+      "resolvedTitle": "孟子/梁惠王上",
+      "revid": 2642991,
+      "charCount": 3355,
+      "utf16Length": 3355,
+      "byteCount": 9739,
+      "sha256": "cdd4e7732d3b9c755a487ee4a96c400647b9b4b71e87e5622fbc65d15d567abf",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 1,
+      "workSlug": "hoang-cuc-kinh-the",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96",
+      "requestedTitle": "皇極經世",
+      "resolvedTitle": "皇極經世",
+      "revid": 12759514,
+      "charCount": 1406,
+      "utf16Length": 1406,
+      "byteCount": 4058,
+      "sha256": "d01d8cccb85676c551f1b957354a284a2975c9d504552a923ff87be70c72eecf",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 2,
+      "workSlug": "hoang-cuc-kinh-the",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E4%B8%80%E4%B8%8A",
+      "requestedTitle": "皇極經世/卷一上",
+      "resolvedTitle": "皇極經世/卷一上",
+      "revid": 2355113,
+      "charCount": 8638,
+      "utf16Length": 8638,
+      "byteCount": 23564,
+      "sha256": "df9bb1e6bed571a0d24412c9a1001e57e004459f69231981c6732923b8505b73",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 3,
+      "workSlug": "hoang-cuc-kinh-the",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E4%BA%94%E4%B8%8A",
+      "requestedTitle": "皇極經世/卷五上",
+      "resolvedTitle": "皇極經世/卷五上",
+      "revid": 2376622,
+      "charCount": 6184,
+      "utf16Length": 6184,
+      "byteCount": 15920,
+      "sha256": "633fa3afcf4d5b916681f75bde08c79ebd1ba8edd043a850df8a8303b211d18c",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 4,
+      "workSlug": "hoang-cuc-kinh-the",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
+      "requestedTitle": "皇極經世/卷十一",
+      "resolvedTitle": "皇極經世/卷十一",
+      "revid": 2354833,
+      "charCount": 7689,
+      "utf16Length": 7689,
+      "byteCount": 22909,
+      "sha256": "99c292dd2aa845fb0d71d22aab2122d61dea537ef101a96aae9aa5eb44054959",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 5,
+      "workSlug": "hoang-cuc-kinh-the",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C",
+      "requestedTitle": "皇極經世/卷十二",
+      "resolvedTitle": "皇極經世/卷十二",
+      "revid": 2354834,
+      "charCount": 6788,
+      "utf16Length": 6788,
+      "byteCount": 20228,
+      "sha256": "9190f126f31e2f570e8cb29018c10475837fdc16aaf6e0037849aba4696e6d1e",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 6,
+      "workSlug": "hoang-cuc-kinh-the",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89",
+      "requestedTitle": "皇極經世/卷十三",
+      "resolvedTitle": "皇極經世/卷十三",
+      "revid": 2532632,
+      "charCount": 15335,
+      "utf16Length": 15335,
+      "byteCount": 45621,
+      "sha256": "3344c343133d7d0873086523d1247715dc2243d46d3f423ffcc417eca967aafe",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 1,
+      "workSlug": "tam-menh-thong-hoi",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%80",
+      "requestedTitle": "三命通會/卷一",
+      "resolvedTitle": "三命通會/卷一",
+      "revid": 2271026,
+      "charCount": 27327,
+      "utf16Length": 27327,
+      "byteCount": 79313,
+      "sha256": "b67e06fb27a4324631bc339ee9408b4696003b371ed68630a8983ff093b5427f",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 2,
+      "workSlug": "tam-menh-thong-hoi",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C",
+      "requestedTitle": "三命通會/卷二",
+      "resolvedTitle": "三命通會/卷二",
+      "revid": 2292392,
+      "charCount": 23062,
+      "utf16Length": 23062,
+      "byteCount": 67044,
+      "sha256": "f8acaf6c4bb3b9d9db060b0c88aa42bd1e72f52f2540a65958002a890acb7a4e",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 3,
+      "workSlug": "tam-menh-thong-hoi",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89",
+      "requestedTitle": "三命通會/卷三",
+      "resolvedTitle": "三命通會/卷三",
+      "revid": 2184219,
+      "charCount": 22556,
+      "utf16Length": 22556,
+      "byteCount": 65578,
+      "sha256": "4824b2152d25e80254a00fb476133b2b550a9efa8824aea6f0e32875a40cd5f0",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 4,
+      "workSlug": "tam-menh-thong-hoi",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%94",
+      "requestedTitle": "三命通會/卷五",
+      "resolvedTitle": "三命通會/卷五",
+      "revid": 2706483,
+      "charCount": 10661,
+      "utf16Length": 10661,
+      "byteCount": 30947,
+      "sha256": "a7705980d0135e0be0463160314062c93faa6b2a20dc94fc80743fad24d6fed5",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "page": 5,
+      "workSlug": "tam-menh-thong-hoi",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E5%85%AD",
+      "requestedTitle": "三命通會/卷六",
+      "resolvedTitle": "三命通會/卷六",
+      "revid": 845352,
+      "charCount": 36506,
+      "utf16Length": 36506,
+      "byteCount": 105830,
+      "sha256": "8918d6c1598e25bc84ebf23d1f74ea713a70759476b9b267044979910d34d479",
+      "licenseSpdx": "PUBLIC-DOMAIN"
+    }
+  ],
+  "macLiveNotebooks": [
+    {
+      "id": "W03-N1",
+      "title": "[YiChronos W03-N1] TuThuCoVan 4Cot & 4Tang",
+      "notebookUrl": "https://notebook.google.com/notebook/d699246c-f129-4199-8b73-3d50a05d70b0",
+      "activeSources": 5,
+      "status": "OK",
+      "station": "mac-m4",
+      "verifiedVia": "pr-138:run_workflow:browser:flash"
+    },
+    {
+      "id": "W03-N2",
+      "title": "[YiChronos W03-N2] HoangCucKinhThe ChuKy 4Tang",
+      "notebookUrl": "https://notebook.google.com/notebook/c18bb5a0-4df2-482d-87e7-f6d98dff8c5f",
+      "activeSources": 6,
+      "status": "OK",
+      "station": "mac-m4",
+      "verifiedVia": "pr-138:run_workflow:browser:flash"
+    },
+    {
+      "id": "W03-N3",
+      "title": "[YiChronos W03-N3] TamMenhThongHoi CanChi 4Tang",
+      "notebookUrl": "https://notebook.google.com/notebook/70159a31-2b25-4eb7-a63b-388d65f1abf4",
+      "activeSources": 5,
+      "status": "OK",
+      "station": "mac-m4",
+      "verifiedVia": "pr-138:run_workflow:browser:flash"
+    }
+  ]
+}
