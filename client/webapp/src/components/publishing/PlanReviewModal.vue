@@ -43,7 +43,7 @@ async function loadPlan() {
     const r = await fetch(`/api/yi-publishing/books/${props.book.book_id}/plan`);
     if (!r.ok) {
       const d = await r.json();
-      error.value = d.detail || "Plan chưa có";
+      error.value = d.detail || "Chưa có kế hoạch dịch";
       return;
     }
     const d = await r.json();
@@ -115,7 +115,7 @@ async function submitOcr() {
     );
     const d = await r.json();
     if (!r.ok) {
-      error.value = d.detail || "Submit thất bại";
+      error.value = d.detail || "Gửi yêu cầu thất bại";
       return;
     }
     emit("ocr-submitted", d.job);
@@ -151,15 +151,15 @@ onMounted(loadPlan);
         <div v-else-if="error" class="error-state">
           <p>⚠ {{ error }}</p>
           <p class="hint">
-            Có thể sách chưa được "Lập kế hoạch" — về Library, mở menu ⋯ chọn
-            "📋 Lập kế hoạch dịch" để bắt đầu pipeline (3-5 phút).
+            Có thể sách chưa được lập kế hoạch — về Thư viện, mở menu ⋯ chọn
+            "📋 Lập kế hoạch dịch" để bắt đầu quy trình phân tích (3–5 phút).
           </p>
         </div>
 
         <template v-else-if="plan">
           <!-- Profile section -->
           <section class="plan-section">
-            <h3>🔍 Profile sách (auto-detected)</h3>
+            <h3>🔍 Đặc điểm sách (tự nhận diện)</h3>
             <div class="profile-grid">
               <div class="profile-item">
                 <span class="label">Số cột</span>
@@ -207,13 +207,13 @@ onMounted(loadPlan);
 
             <div class="form-row">
               <label>
-                🐝 Workers song song (1-4)
+                Số luồng chạy song song (1–4)
                 <div class="workers-pills">
                   <button v-for="n in 4" :key="n"
                     type="button"
                     :class="['worker-pill', { active: ocrForm.workers === n }]"
                     @click="ocrForm.workers = n">
-                    {{ n }}{{ n === 1 ? '' : 'x' }}
+                    {{ n }}{{ n === 1 ? '' : '×' }}
                   </button>
                 </div>
               </label>
@@ -225,7 +225,7 @@ onMounted(loadPlan);
                 <span>
                   📐 Bật nhận diện công thức toán
                   <span class="hint-inline">
-                    (Hán cổ multi-col → nên TẮT để tránh nhận nhầm chữ thành LaTeX)
+                    (Sách Hán cổ nhiều cột nên TẮT để tránh nhận nhầm chữ thành ký hiệu toán học)
                   </span>
                 </span>
               </label>
@@ -233,13 +233,13 @@ onMounted(loadPlan);
 
             <div class="eta-box">
               ⏱ Ước tính: <strong>{{ ocrEtaText }}</strong>
-              · Chạy nền, anh có thể đóng tab
+              · Chạy nền, anh có thể đóng thẻ này
             </div>
           </section>
 
           <!-- Translation plan preview -->
           <section v-if="plan.translation_plan_markdown" class="plan-section">
-            <h3>✍️ Kế hoạch dịch ({{ planSummary?.chunks_count || "?" }} chunks)</h3>
+            <h3>✍️ Kế hoạch dịch ({{ planSummary?.chunks_count || "?" }} lô)</h3>
             <pre class="md-preview md-collapsed">{{ plan.translation_plan_markdown }}</pre>
           </section>
 
@@ -256,7 +256,7 @@ onMounted(loadPlan);
                 class="btn-primary"
                 @click="submitOcr"
                 :disabled="submitting">
-          {{ submitting ? "Đang submit..." : "🚀 Bắt đầu OCR (với config này)" }}
+          {{ submitting ? "Đang gửi..." : "🚀 Bắt đầu quét OCR theo cấu hình này" }}
         </button>
       </footer>
     </div>
@@ -266,14 +266,14 @@ onMounted(loadPlan);
 <style scoped>
 .modal-backdrop {
   position: fixed; inset: 0;
-  background: rgba(15, 8, 25, 0.75);
+  background: rgba(14, 10, 7, 0.78);
   display: flex; align-items: center; justify-content: center;
   z-index: 100; padding: 1rem; backdrop-filter: blur(4px);
 }
 
 .modal {
-  background: #1f1530;
-  border: 1px solid rgba(168, 124, 255, 0.3);
+  background: var(--read-surface, #221b14);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.3));
   border-radius: 12px;
   max-width: 720px; width: 100%;
   max-height: 90vh;
@@ -284,26 +284,26 @@ onMounted(loadPlan);
 .modal-header {
   display: flex; align-items: center;
   padding: 1rem 1.5rem;
-  border-bottom: 1px solid rgba(168, 124, 255, 0.18);
+  border-bottom: 1px solid var(--read-border, rgba(201, 161, 74, 0.2));
 }
 
 .modal-header h2 {
   margin: 0; flex: 1;
-  font-size: 1.05rem; color: #f0e6ff;
+  font-size: 1.05rem; color: var(--read-heading, #f3e6c8);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
 .book-title {
-  color: #d8c7ff; font-weight: normal;
+  color: var(--read-han, #d9b977); font-weight: normal;
 }
 
 .close-btn {
   background: transparent; border: none;
-  color: rgba(220, 200, 240, 0.5); font-size: 1.8rem;
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.6)); font-size: 1.8rem;
   cursor: pointer; width: 30px; line-height: 1; padding: 0;
 }
 
-.close-btn:hover { color: white; }
+.close-btn:hover { color: var(--read-heading, #f3e6c8); }
 
 .modal-body {
   padding: 1.2rem 1.5rem;
@@ -314,7 +314,7 @@ onMounted(loadPlan);
 .loading-state, .error-state {
   text-align: center;
   padding: 2.5rem 1rem;
-  color: rgba(220, 200, 240, 0.85);
+  color: var(--read-text, #e9dcc6);
 }
 
 .spinner { font-size: 2.5rem; animation: spin 1.4s linear infinite; display: inline-block; }
@@ -322,20 +322,20 @@ onMounted(loadPlan);
 
 .error-state .hint {
   font-size: 0.82rem;
-  color: rgba(220, 200, 240, 0.55);
+  color: var(--read-text-faint, rgba(233, 220, 198, 0.6));
   margin-top: 1rem;
 }
 
 .plan-section {
   margin-bottom: 1.4rem;
   padding-bottom: 1rem;
-  border-bottom: 1px dashed rgba(168, 124, 255, 0.18);
+  border-bottom: 1px dashed var(--read-border, rgba(201, 161, 74, 0.2));
 }
 
 .plan-section h3 {
   margin: 0 0 0.6rem;
   font-size: 0.95rem;
-  color: #ffd88a;
+  color: var(--accent-gold, #e8c95a);
 }
 
 .profile-grid {
@@ -347,33 +347,33 @@ onMounted(loadPlan);
 .profile-item {
   display: flex; justify-content: space-between;
   padding: 0.4rem 0.8rem;
-  background: rgba(168, 124, 255, 0.06);
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.08));
   border-radius: 6px;
   font-size: 0.88rem;
 }
 
-.profile-item .label { color: rgba(220, 200, 240, 0.7); }
-.profile-item .value { color: #e8d8ff; font-weight: 600; }
+.profile-item .label { color: var(--read-text-dim, rgba(233, 220, 198, 0.72)); }
+.profile-item .value { color: var(--read-heading, #f3e6c8); font-weight: 600; }
 
 .rationale {
   margin-top: 0.7rem;
   padding: 0.6rem 0.9rem;
-  background: rgba(255, 180, 60, 0.1);
-  border-left: 3px solid rgba(255, 180, 60, 0.45);
+  background: rgba(201, 161, 74, 0.1);
+  border-left: 3px solid var(--read-rule, #c9a14a);
   border-radius: 4px;
   font-size: 0.82rem;
-  color: #ffd88a;
+  color: var(--read-han, #d9b977);
   line-height: 1.45;
 }
 
 .md-preview {
-  background: rgba(15, 23, 42, 0.4);
-  border: 1px solid rgba(168, 124, 255, 0.15);
+  background: rgba(14, 10, 7, 0.55);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.18));
   border-radius: 6px;
   padding: 0.8rem;
   font-size: 0.78rem;
   font-family: "JetBrains Mono", "Source Code Pro", monospace;
-  color: rgba(220, 200, 240, 0.85);
+  color: var(--read-text, #e9dcc6);
   max-height: 240px;
   overflow-y: auto;
   white-space: pre-wrap;
@@ -389,15 +389,15 @@ onMounted(loadPlan);
 
 .form-row label {
   display: flex; flex-direction: column;
-  font-size: 0.82rem; color: #d8c7ff;
+  font-size: 0.82rem; color: var(--read-han, #d9b977);
   font-weight: 500; gap: 0.3rem;
 }
 
 .form-row input[type="number"] {
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(168, 124, 255, 0.2);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.24));
   border-radius: 6px;
-  color: white;
+  color: var(--read-text, #e9dcc6);
   padding: 0.5rem 0.7rem;
   font-size: 0.9rem;
 }
@@ -411,13 +411,13 @@ onMounted(loadPlan);
 
 .check-row input[type="checkbox"] {
   width: 16px; height: 16px;
-  accent-color: #a87cff;
+  accent-color: #c9a14a;
 }
 
 .hint-inline {
   display: block;
   font-size: 0.76rem;
-  color: rgba(220, 200, 240, 0.55);
+  color: var(--read-text-faint, rgba(233, 220, 198, 0.55));
   margin-top: 0.2rem;
   font-weight: normal;
 }
@@ -432,8 +432,8 @@ onMounted(loadPlan);
   flex: 1;
   padding: 0.45rem 0;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(168, 124, 255, 0.2);
-  color: #d8c7ff;
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.22));
+  color: var(--read-text, #e9dcc6);
   border-radius: 6px;
   font-weight: 600;
   font-size: 0.85rem;
@@ -441,23 +441,23 @@ onMounted(loadPlan);
 }
 
 .worker-pill.active {
-  background: linear-gradient(135deg, #ffb74d, #ff9800);
-  color: #2a1a05;
+  background: linear-gradient(135deg, #c9a14a, #a67c2e);
+  color: #1c140a;
   border-color: transparent;
 }
 
 .eta-box {
   margin-top: 0.6rem;
   padding: 0.6rem 0.9rem;
-  background: rgba(168, 124, 255, 0.12);
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   border-radius: 6px;
-  color: #e0d3ff;
+  color: var(--read-heading, #f3e6c8);
   font-size: 0.88rem;
 }
 
 .error-msg {
-  color: #ff9aa0;
-  background: rgba(255, 100, 100, 0.1);
+  color: #f09c8d;
+  background: rgba(196, 86, 61, 0.16);
   border-radius: 6px;
   padding: 0.6rem 0.9rem;
   margin-top: 1rem;
@@ -467,16 +467,16 @@ onMounted(loadPlan);
 .modal-footer {
   display: flex; gap: 0.6rem;
   padding: 1rem 1.5rem;
-  border-top: 1px solid rgba(168, 124, 255, 0.18);
-  background: rgba(0, 0, 0, 0.18);
+  border-top: 1px solid var(--read-border, rgba(201, 161, 74, 0.2));
+  background: rgba(0, 0, 0, 0.22);
   justify-content: flex-end;
 }
 
 .btn-primary {
   padding: 0.55rem 1.2rem;
-  background: linear-gradient(135deg, #a87cff, #7d52d8);
-  color: white; border: none;
-  border-radius: 8px; font-weight: 600; font-size: 0.88rem;
+  background: linear-gradient(135deg, #c9a14a, #a67c2e);
+  color: #1c140a; border: none;
+  border-radius: 8px; font-weight: 700; font-size: 0.88rem;
   cursor: pointer;
 }
 
@@ -485,8 +485,8 @@ onMounted(loadPlan);
 .btn-secondary {
   padding: 0.55rem 1rem;
   background: rgba(255, 255, 255, 0.06);
-  color: #d8c7ff;
-  border: 1px solid rgba(168, 124, 255, 0.25);
+  color: var(--read-text, #e9dcc6);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.28));
   border-radius: 8px; font-size: 0.86rem;
   cursor: pointer;
 }

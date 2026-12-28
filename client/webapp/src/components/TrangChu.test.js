@@ -25,10 +25,28 @@ describe("TrangChu", () => {
     Element.prototype.scrollIntoView = vi.fn();
     vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
       goi.push({ url: String(url), body: opt.body });
-      const than = String(url).includes("from-birth")
-        ? (trangThai === 200 ? { muoi_hai_cung: CUNG, lop_1_chuyen_ve_anh: "## Chuyện\n\nBạn sinh năm **Canh Ngọ**", la_so_input: { than_palace: "ti" } } : { detail: "x" })
+      const u = String(url);
+      if (u.includes("calendar-leap-month")) {
+        return { ok: true, status: 200, json: async () => ({ year: 1990, leap_month: null }) };
+      }
+      if (u.includes("calendar-convert")) {
+        return { ok: true, status: 200, json: async () => ({ converted_datetime_local: "1990-10-03T08:00:00+07:00" }) };
+      }
+      const than = u.includes("from-birth")
+        ? (trangThai === 200 ? {
+            muoi_hai_cung: CUNG,
+            lop_1_chuyen_ve_anh: "## Chuyện\n\nBạn sinh năm **Canh Ngọ**",
+            la_so_input: { than_palace: "ti" },
+            tom_tat_doi_thuong: {
+              nam_am: "Canh Ngọ",
+              cuc: "Thổ Ngũ Cục",
+              dai_van: { tuoi_mu: 37, khoang_tuoi: "34–43 tuổi", cung: "menh", cung_ten: "Mệnh", chu_de_doi_song: "tính cách", goi_y_van_hanh: "Tập trung nền tảng." },
+              bon_the: [{ ma: "cot_cach", tieu_de: "Tính cách & Điểm mạnh cốt lõi", cung_goc: "menh", tom_tat: ["Tự lập và sáng rõ."], tu_soi: "?", nguon: ["Toàn Thư"] }],
+              loi_nhac: "Tự soi, không đoán chắc.",
+            },
+          } : { detail: "x" })
         : { status: "guest" };
-      return { ok: !String(url).includes("from-birth") || trangThai === 200, status: trangThai, json: async () => than };
+      return { ok: !u.includes("from-birth") || trangThai === 200, status: trangThai, json: async () => than };
     }));
     host = document.createElement("div"); document.body.appendChild(host);
     const { default: TrangChu } = await import("./TrangChu.vue");
@@ -50,7 +68,19 @@ describe("TrangChu", () => {
     expect(thanGoi("from-birth")[0]).toMatchObject({ birth_datetime_local: "1990-03-14T08:00", gender: "nữ" });
     expect(host.querySelectorAll(".lsl-o")).toHaveLength(2);
     expect(host.textContent).toContain("Canh Ngọ");
-    expect(host.textContent).toContain("Giữ lại lá số này");
+    expect(host.textContent).toContain("Tính cách & Điểm mạnh cốt lõi");
+    expect(host.textContent).toContain("Đọc thử Phần 1");
+  });
+
+  it("chọn Âm lịch → gọi /api/calendar-convert, hiện ngày Dương lịch quy đổi và gửi ngày Dương lịch lên from-birth", async () => {
+    host.querySelector('input[value="lunar"]').click(); await cho();
+    host.querySelector('input[value="nữ"]').click();
+    dat(o("Ngày sinh"), "15"); dat(o("Tháng sinh"), "8"); dat(o("Năm sinh"), "1990"); dat(o("Giờ sinh"), "8");
+    await cho();
+    expect(host.textContent).toContain("03/10/1990");
+    host.querySelector("form").dispatchEvent(new Event("submit", { cancelable: true }));
+    await cho();
+    expect(thanGoi("from-birth")[0]).toMatchObject({ birth_datetime_local: "1990-10-03T08:00", gender: "nữ" });
   });
 
   it("cung mượn sao thì ô ghi trống, không ghi như có sao", async () => {

@@ -35,8 +35,8 @@ const personContext = computed(() => {
 
 const placeholderText = computed(() =>
   turns.value.length === 0
-    ? "Chào em! Hỏi em về tử vi, thuật ngữ, hoặc lá số đang xem..."
-    : "Anh hỏi tiếp..."
+    ? "Bạn muốn hỏi về sao nào, thuật ngữ nào, hay lá số đang mở?"
+    : "Hỏi tiếp..."
 );
 
 async function scrollToBottom() {
@@ -95,10 +95,10 @@ function clearChat() {
 }
 
 const quickPrompts = [
-  { label: "🔎 Giải thích Dụng Thần", text: "Dụng Thần" },
-  { label: "📖 Đọc chart hiện tại", text: "Đọc giúp em chart em đang xem" },
-  { label: "🏛️ 7 trường phái khác nhau thế nào?", text: "Cho em hỏi 7 trường phái Đông Tây khác nhau gì" },
-  { label: "⚖️ Hỏi Hội Đồng", text: "Em muốn hỏi Hội Đồng về quyết định lớn" },
+  { label: "🔎 Giải nghĩa Dụng Thần", text: "Dụng Thần" },
+  { label: "📖 Tóm tắt lá số đang mở", text: "Tóm tắt giúp tôi lá số đang xem" },
+  { label: "🏛️ Các môn xem khác nhau thế nào?", text: "Cho tôi hỏi các môn xem khác nhau gì" },
+  { label: "⚖️ Đặt câu hỏi cho Hội đồng đa môn", text: "Tôi muốn hỏi Hội đồng đa môn về một quyết định lớn" },
 ];
 
 function useQuickPrompt(text) {
@@ -107,13 +107,13 @@ function useQuickPrompt(text) {
 
 function intentBadge(intent) {
   const map = {
-    greeting: { emoji: "👋", label: "chào" },
+    greeting: { emoji: "👋", label: "chào hỏi" },
     glossary_hit: { emoji: "📚", label: "từ điển" },
     question: { emoji: "💭", label: "câu hỏi" },
-    question_fallback: { emoji: "🔄", label: "fallback" },
+    question_fallback: { emoji: "🔄", label: "trả lời nhanh" },
     route_to_council: { emoji: "⚖️", label: "→ hội đồng" },
   };
-  return map[intent] || { emoji: "💬", label: intent };
+  return map[intent] || { emoji: "💬", label: "trả lời" };
 }
 </script>
 
@@ -124,10 +124,9 @@ function intentBadge(intent) {
     class="hermes-fab"
     type="button"
     @click="isOpen = true"
-    title="Chat với Hermes — trợ lý YI-CHRONOS"
+    title="Trợ lý lá số"
   >
-    <span class="fab-icon">💬</span>
-    <span class="fab-text">Hermes</span>
+    <span class="fab-text">Trợ lý lá số</span>
   </button>
 
   <!-- Chat overlay -->
@@ -136,10 +135,9 @@ function intentBadge(intent) {
       <div class="hermes-panel">
         <header class="hermes-header">
           <div class="header-title">
-            <span class="header-icon">💬</span>
             <div>
-              <h3>Hermes</h3>
-              <small>Trợ lý YI-CHRONOS</small>
+              <h3>Trợ lý Cổ Thư</h3>
+              <small>Giải nghĩa sao &amp; lá số đang xem</small>
             </div>
           </div>
           <div class="header-actions">
@@ -156,10 +154,10 @@ function intentBadge(intent) {
           <!-- Welcome / quick prompts when empty -->
           <div v-if="turns.length === 0" class="welcome">
             <p class="welcome-greeting">
-              <b>Chào anh!</b> Em là Hermes — trợ lý hiểu mọi module của YI-CHRONOS.
+              <b>Xin chào!</b> Bạn muốn giải nghĩa ngôi sao nào, hay cần tóm tắt nhanh lá số đang mở?
             </p>
             <p class="welcome-hint">
-              Em có thể: giải thích thuật ngữ tử vi · đọc chart đang xem · gọi Hội Đồng cho câu hỏi quan trọng.
+              Có thể giải thích thuật ngữ sách cổ, tóm tắt lá số đang xem hoặc chuyển câu hỏi quan trọng sang Hội đồng đa môn.
             </p>
             <div class="quick-prompts">
               <button
@@ -181,8 +179,6 @@ function intentBadge(intent) {
                 <span class="intent-badge">
                   {{ intentBadge(t.intent).emoji }} {{ intentBadge(t.intent).label }}
                 </span>
-                <span v-if="t.provider" class="provider-tag">{{ t.provider }}</span>
-                <span v-if="t.tokens_used > 0" class="token-tag">{{ t.tokens_used }}t</span>
               </header>
               <div class="turn-content" v-html="renderMarkdown(t.content)"></div>
               <div v-if="t.suggest_council" class="council-cta">
@@ -258,22 +254,22 @@ export default { methods: { renderMarkdown } };
   display: flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(135deg, #5be5d3, #e8c95a);
-  color: #0a0e14;
-  border: none;
+  background: var(--read-surface);
+  color: var(--read-heading);
+  border: 1px solid var(--read-rule);
   border-radius: 999px;
-  padding: 12px 18px;
-  font-size: 14px;
+  padding: 11px 18px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(91, 229, 211, 0.35);
-  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 .hermes-fab:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(91, 229, 211, 0.45);
+  background: var(--read-cite-bg);
+  border-color: var(--accent-gold);
 }
-.fab-icon { font-size: 18px; }
 
 .hermes-overlay {
   position: fixed;
@@ -289,14 +285,14 @@ export default { methods: { renderMarkdown } };
 .hermes-overlay > * { pointer-events: auto; }
 
 .hermes-panel {
-  background: linear-gradient(180deg, rgba(20, 30, 45, 0.97) 0%, rgba(12, 18, 28, 0.97) 100%);
-  border: 1px solid rgba(91, 229, 211, 0.3);
-  border-radius: 14px;
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
   max-height: 70vh;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(8px);
+  color: var(--read-text);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
   overflow: hidden;
 }
 
@@ -305,24 +301,23 @@ export default { methods: { renderMarkdown } };
   justify-content: space-between;
   align-items: center;
   padding: 12px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(91, 229, 211, 0.05);
+  border-bottom: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
 }
 .header-title { display: flex; align-items: center; gap: 10px; }
-.header-icon { font-size: 22px; }
-.header-title h3 { margin: 0; font-size: 15px; color: var(--accent-teal, #5be5d3); }
-.header-title small { display: block; font-size: 10.5px; color: var(--text-muted, rgba(230, 238, 245, 0.5)); }
+.header-title h3 { margin: 0; font-family: var(--font-display); font-size: 1rem; color: var(--read-heading); }
+.header-title small { display: block; font-size: 0.78rem; color: var(--read-text-dim); }
 .header-actions { display: flex; gap: 4px; }
 .icon-btn {
   background: transparent;
   border: none;
-  color: var(--text-muted, rgba(230, 238, 245, 0.55));
+  color: var(--read-text-dim);
   font-size: 16px;
   cursor: pointer;
   padding: 4px 8px;
   border-radius: 4px;
 }
-.icon-btn:hover { background: rgba(255, 255, 255, 0.06); color: var(--accent-gold, #e8c95a); }
+.icon-btn:hover { background: var(--read-cite-bg); color: var(--read-heading); }
 .icon-btn.close { font-size: 22px; }
 
 .hermes-messages {
@@ -338,28 +333,28 @@ export default { methods: { renderMarkdown } };
 .welcome-greeting {
   margin: 0;
   font-size: 13px;
-  color: var(--text-primary, #e6eef5);
+  color: var(--read-text);
   line-height: 1.5;
 }
-.welcome-greeting b { color: var(--accent-gold-soft, #f5e6b1); }
+.welcome-greeting b { color: var(--read-heading); }
 .welcome-hint {
   margin: 0;
   font-size: 12px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.6));
+  color: var(--read-text-dim);
   line-height: 1.5;
 }
 .quick-prompts { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
 .quick-prompt {
-  background: rgba(91, 229, 211, 0.06);
-  border: 1px solid rgba(91, 229, 211, 0.22);
-  color: var(--accent-teal, #5be5d3);
-  padding: 7px 11px;
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  color: var(--read-heading);
+  padding: 8px 11px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 0.84rem;
   cursor: pointer;
   text-align: left;
 }
-.quick-prompt:hover { background: rgba(91, 229, 211, 0.14); }
+.quick-prompt:hover { background: var(--read-cite-bg); border-color: var(--read-rule); }
 
 .turn { display: flex; }
 .turn[data-role="user"] { justify-content: flex-end; }
@@ -373,15 +368,15 @@ export default { methods: { renderMarkdown } };
   line-height: 1.55;
 }
 .turn[data-role="user"] .turn-bubble {
-  background: linear-gradient(135deg, rgba(232, 201, 90, 0.12), rgba(232, 201, 90, 0.06));
-  border: 1px solid rgba(232, 201, 90, 0.28);
-  color: var(--text-primary, #e6eef5);
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-rule);
+  color: var(--read-text);
   border-top-right-radius: 3px;
 }
 .turn[data-role="hermes"] .turn-bubble {
-  background: rgba(91, 229, 211, 0.05);
-  border: 1px solid rgba(91, 229, 211, 0.18);
-  color: var(--text-secondary, rgba(230, 238, 245, 0.85));
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  color: var(--read-text);
   border-top-left-radius: 3px;
 }
 
@@ -393,15 +388,16 @@ export default { methods: { renderMarkdown } };
   flex-wrap: wrap;
 }
 .intent-badge {
-  background: rgba(91, 229, 211, 0.15);
-  color: var(--accent-teal, #5be5d3);
+  background: var(--read-cite-bg);
+  color: var(--read-heading);
+  border: 1px solid var(--read-border);
   padding: 1px 6px;
   border-radius: 3px;
   font-weight: 700;
 }
 .provider-tag, .token-tag {
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  background: var(--read-bg-soft);
+  color: var(--read-text-dim);
   padding: 1px 5px;
   border-radius: 2px;
   font-family: ui-monospace, monospace;
@@ -410,14 +406,14 @@ export default { methods: { renderMarkdown } };
 .turn-content :deep(p) { margin: 4px 0; }
 .turn-content :deep(p:first-child) { margin-top: 0; }
 .turn-content :deep(p:last-child) { margin-bottom: 0; }
-.turn-content :deep(strong) { color: var(--accent-gold-soft, #f5e6b1); }
-.turn-content :deep(em) { color: var(--accent-teal, #5be5d3); font-style: normal; }
+.turn-content :deep(strong) { color: var(--read-heading); }
+.turn-content :deep(em) { color: var(--read-han); font-style: normal; }
 .turn-content :deep(code) {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--read-bg-soft);
   padding: 1px 5px;
   border-radius: 3px;
   font-size: 12px;
-  color: var(--accent-teal, #5be5d3);
+  color: var(--read-heading);
 }
 .turn-content :deep(ul) {
   margin: 5px 0;
@@ -430,8 +426,8 @@ export default { methods: { renderMarkdown } };
 
 .council-cta { margin-top: 8px; }
 .council-btn {
-  background: linear-gradient(135deg, #e8c95a, #d68a4a);
-  color: #0a0e14;
+  background: var(--read-btn-bg);
+  color: var(--read-btn-fg);
   border: none;
   padding: 6px 12px;
   border-radius: 5px;
@@ -448,7 +444,7 @@ export default { methods: { renderMarkdown } };
 .typing-indicator span {
   width: 6px;
   height: 6px;
-  background: var(--accent-teal, #5be5d3);
+  background: var(--read-rule);
   border-radius: 50%;
   animation: typing-bounce 1.2s infinite;
 }
@@ -462,46 +458,47 @@ export default { methods: { renderMarkdown } };
 .error-msg {
   margin: 0 16px 8px 16px;
   padding: 6px 10px;
-  background: rgba(214, 90, 74, 0.1);
-  color: #f5b08c;
-  border-radius: 4px;
-  font-size: 11.5px;
+  background: var(--read-cite-bg);
+  border-left: 2px solid var(--read-red);
+  color: var(--read-red);
+  border-radius: 0 4px 4px 0;
+  font-size: 12px;
 }
 
 .hermes-input-row {
   display: flex;
   gap: 6px;
   padding: 10px 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
 }
 .hermes-input {
   flex: 1;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--read-bg);
+  border: 1px solid var(--read-border);
   border-radius: 8px;
-  color: var(--text-primary, #e6eef5);
+  color: var(--read-text);
   padding: 8px 10px;
-  font-size: 13px;
+  font-size: 0.875rem;
   resize: none;
   font-family: inherit;
 }
 .hermes-input:focus {
   outline: none;
-  border-color: var(--accent-teal, #5be5d3);
+  border-color: var(--read-rule);
 }
 .send-btn {
-  background: var(--accent-teal, #5be5d3);
-  color: #0a0e14;
+  background: var(--read-btn-bg);
+  color: var(--read-btn-fg);
   border: none;
-  width: 38px;
+  width: 40px;
   border-radius: 8px;
   font-size: 18px;
   font-weight: 700;
   cursor: pointer;
 }
 .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.send-btn:not(:disabled):hover { background: var(--accent-gold, #e8c95a); }
+.send-btn:not(:disabled):hover { opacity: 0.9; }
 
 @media (max-width: 480px) {
   .hermes-overlay {

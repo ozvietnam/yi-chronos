@@ -62,7 +62,14 @@ _BANG = [
     (r"xung chiếu", "chiếu thẳng từ cung đối diện"), (r"đối nhau với", "ở đối diện với"),
     (r"giáp cung", "kẹp hai bên"), (r"giáp mệnh", "kẹp hai bên cung Mệnh"),
     (r"không,? kiếp", "Địa Không, Địa Kiếp"),
-    # sáng tối
+    # sáng tối — đặt các cụm ghép có ngữ cảnh trước chữ đơn lẻ để tránh "ở sáng hay chỗ sáng"
+    (r"(?:tất cả )?đều (?:nhập )?miếu,?\s*vượng\s*(?:hay|hoặc|,)\s*(?:đắc|miếu)\s*địa", "đều ở chỗ sáng, thuận thế"),
+    (r"cũng (?:nhập )?miếu,?\s*vượng\s*(?:hay|hoặc|,)\s*(?:đắc|vượng)\s*địa", "cũng ở chỗ sáng, thuận thế"),
+    (r"ở (?:nhập )?miếu,?\s*vượng\s*(?:hay|hoặc|,)\s*(?:đắc|vượng)\s*địa", "ở chỗ sáng, thuận thế"),
+    (r"cũng (?:nhập )?miếu\s*(?:hay|hoặc|,)\s*(?:đắc|vượng)\s*địa", "cũng ở chỗ sáng"),
+    (r"ở (?:nhập )?miếu\s*(?:hay|hoặc)\s*(?:đắc|vượng)\s*địa", "ở chỗ sáng"),
+    (r"là nhập miếu", "ở thế sáng sủa"),
+    (r"là lạc hãm", "bị hãm tối"),
     (r"nhập miếu", "sáng"), (r"miếu,? vượng(?: địa)?", "sáng"), (r"(?:miếu|vượng|đắc) địa", "chỗ sáng"), (r"hãm địa", "chỗ tối"),
     (r"lạc hãm", "tối"), (r"bình cung", "chỗ không sáng không tối"),
     # loại sao
@@ -76,6 +83,10 @@ _BANG = [
     (r"xu cát t[ịh]?ị hung", "tìm lành tránh dữ"), (r"cát hung", "tốt xấu"), (r"cát (?:lợi|tường)", "tốt lành"), (r"cát", "tốt"),
     (r"tình hình hung", "tình hình xấu"), (r"rất hung", "rất xấu"),
     # lời đoán
+    (r"(?:tổ hợp )?tinh hệ", "nhóm sao"),
+    (r"nam mệnh chủ về", "với nam giới thường thấy"),
+    (r"nữ mệnh chủ về", "với nữ giới thường thấy"),
+    (r"chính tinh chủ về", "sao chính gắn với"),
     (r"không chủ về", "không phải là dấu hiệu"), (r"chủ về", "là dấu hiệu"),
     (r"hình khắc", "xung khắc, chia lìa"), (r"lục thân", "người thân"), (r"nhị phòng (?:hay|hoặc) kế thất", "vợ hai, vợ sau"), (r"nhị phòng|kế thất", "vợ sau"), (r"chính thất", "vợ cả"),
     (r"tổ nghiệp", "cơ nghiệp cha ông"), (r"khuynh bại", "sụp đổ"), (r"hoành phát", "phát nhanh"), (r"hậu bối", "người kế tục"),
@@ -85,9 +96,10 @@ BANG = [(re.compile(rf"(?<!\w)(?:{a})(?!\w)" if not a.startswith("[") and not a.
 CON_NGHE = re.compile(r"(?<!\w)(chủ về|đồng độ|hội hợp|tam hợp|miếu|(?<!k[iì]m )hãm|chính diệu|sát tinh|cát tinh|xung phá|chế hóa|thủ|tọa|diệu|"
                       r"ám củng|tính hệ|nhập hạn)(?!\w)", re.I)
 # Chữ bản in gõ sai, thấy nhiều lần trong kho; nguyên văn mở ra vẫn giữ như bản in.
-IN_SAI = {"Thiên Tường": "Thiên Tướng", "Linh Tỉnh": "Linh Tinh", "Hỏa Tỉnh": "Hỏa Tinh", "Hóa Quyển": "Hóa Quyền",
+IN_SAI = {"Thiên Tường": "Thiên Tướng", "Linh Tỉnh": "Linh Tinh", "Hỏa Tỉnh": "Hỏa Tinh", "Hỏa Tịnh": "Hỏa Tinh", "Hóa Quyển": "Hóa Quyền",
           "Hóa Kị": "Hóa Kỵ", "Hoá Kỵ": "Hóa Kỵ", "Hóa Kỷ": "Hóa Kỵ", "chính điệu": "chính diệu", "đông độ": "đồng độ", "đồng đô": "đồng độ", "đổng độ": "đồng độ", "sát tính": "sát tinh", "cát tính": "cát tinh",
           "Tài Ất giáp ấn": "Tài Ấm giáp ấn", "Tử Vị": "Tử Vi", "Hỏa Tình": "Hỏa Tinh", "Hỏa Tượng": "Hỏa Tinh",
+          "Có điểu": "Có điều", "có điểu": "có điều", "nhiểu": "nhiều",
           "Có nhân nói": "Cổ nhân nói", "đính tới": "dính tới", "tạp điệu": "tạp diệu", "Vương Đình " + "Chỉ": "Vương Đình Chi", "Vương Đình " + "Chị": "Vương Đình Chi"}
 _IN_SAI_RE = re.compile(r"(?<!\w)(" + "|".join(IN_SAI) + r")(?!\w)")
 _TEN = sorted({*STAR_VI.values(), *PALACE_VI.values(), "Tả Phụ", "Nguyệt Đức", "Thiên Nguyệt", "Âm Dương", "Dương Nhận", "Hình Tinh"}, key=len, reverse=True)
@@ -134,12 +146,20 @@ def de_doc(cau: str) -> str:
     chu = " ".join(_nfc(cau).partition("⟪")[0].replace("**", "").split())   # sau ⟪ là bản chép lại để đối chiếu
     chu = re.sub(r"(?<!\w)Kinh Dương(?! Minh)(?!\w)", "Kình Dương", chu)   # "Kinh Dương Minh" là đường kinh trong y học
     chu = re.sub(r"(?<!quấy )(?<!\w)nhiễu(?!\w| loạn)", "nhiều", re.sub(r"(?<!\w)tính thần(?!\w| kinh)", "tinh thần", chu))   # lỗi quét chữ
+    chu = re.sub(r"(?<!cơn )(?<!\w)mưa thêm (?=nhà|đất|ruộng|cửa)", "mua thêm ", chu, flags=re.I)
+    chu = re.sub(
+        r"(?<!\w)(?<![Bb]ản )(?<![Tt]huộc )([Tt])[íị]nh hệ(?!\s+(?:thống|quả|lụy|trọng|số)\b)(?!\w)",
+        lambda m: ("T" if m.group(1) == "T" else "t") + "inh hệ",
+        chu,
+    )
     chu = _mo_ten(_IN_SAI_RE.sub(lambda m: IN_SAI[m.group(1)], chu))
     for r, thay in BANG:
         chu = r.sub(lambda m, t=thay: t[0].upper() + t[1:] if m.group(0)[:1].isupper() and (m.start() == 0 or m.string[:m.start()].rstrip()[-1:] in ".!?") else t, chu)
     chu = re.sub(r"(?<!\w)hội (?=[A-ZĐ]|(?:các |những )?sao )", "gặp ", chu)
     chu = re.sub(r"(?<!\w)là là(?!\w)", "là", re.sub(r"\.\.(?!\.)", ".", re.sub(r"\.{3,}", "…", chu)))
     chu = re.sub(r"cùng chiếu tới (?:hay|hoặc) cùng chiếu tới", "cùng chiếu tới", chu).replace("nghiệp cha ông của cha ông", "nghiệp cha ông")
+    chu = re.sub(r"\bsáng,\s*vượng\s+(?:hay|hoặc)\s+chỗ sáng\b", "đều ở chỗ sáng", chu)
+    chu = re.sub(r"^(?:Miếu|Sáng):\s+(?=Người sinh|Đối với)", "Khi sao sáng: ", chu)
     chu = re.sub(r"\s+([,.;:)])", r"\1", re.sub(r"\s*\[?…\]?\s*", " … ", chu)).strip(" /,;")
     return chu[:1].upper() + chu[1:]
 

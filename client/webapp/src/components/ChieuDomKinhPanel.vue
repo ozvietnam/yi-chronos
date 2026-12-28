@@ -1956,46 +1956,46 @@ Verdict: {{ st.meaning.summary }}</title></text>
   max-width: 1200px;
   margin: 0 auto;
 }
-.cdk-head h2 { color: #c4b5fd; margin: 0 0 6px; font-size: 22px; }
+.cdk-head h2 { color: var(--read-heading, #f3e6c8); margin: 0 0 6px; font-size: 22px; }
 .cdk-sub { font-size: 13px; color: rgba(230, 238, 245, 0.78); line-height: 1.6; margin: 0 0 16px; }
 .cdk-sub b { color: #fcd34d; }
-.cdk-loading { text-align: center; padding: 20px; color: #a78bfa; }
+.cdk-loading { text-align: center; padding: 20px; color: var(--read-han, #d9b977); }
 .cdk-error { color: #f87171; padding: 12px; }
 
 /* 🪞 Luận Nội Tâm — sage Chiếu Đởm Kinh (tông indigo sâu, cảm giác soi tâm hồn) */
 .cdk-noitam {
   margin: 14px 0;
   padding: 14px 16px;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(15, 23, 42, 0.5));
-  border: 1px solid rgba(167, 139, 250, 0.35);
+  background: linear-gradient(135deg, var(--read-cite-bg, rgba(201, 161, 74, 0.12)), rgba(15, 23, 42, 0.5));
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34));
   border-radius: 8px;
 }
 .cdk-noitam-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
-.cdk-noitam-intro b { color: #c4b5fd; font-size: 15px; display: block; margin-bottom: 3px; }
+.cdk-noitam-intro b { color: var(--read-heading, #f3e6c8); font-size: 15px; display: block; margin-bottom: 3px; }
 .cdk-noitam-intro span { font-size: 12.5px; color: rgba(230, 238, 245, 0.7); line-height: 1.55; }
 .cdk-noitam-btn {
   flex-shrink: 0;
   padding: 9px 18px;
-  background: linear-gradient(135deg, #7c3aed, #a78bfa);
-  color: #fff; border: none; border-radius: 8px;
+  background: var(--accent-gold, #e8c95a);
+  color: var(--bg-app, #0a1118); border: none; border-radius: 8px;
   font-size: 14px; font-weight: 600; cursor: pointer;
-  box-shadow: 0 2px 10px rgba(124, 58, 237, 0.35);
+  box-shadow: 0 2px 10px var(--read-border, rgba(201, 161, 74, 0.34));
 }
 .cdk-noitam-btn:disabled { opacity: 0.6; cursor: wait; }
 .cdk-noitam-body {
   margin-top: 12px; padding-top: 12px;
-  border-top: 1px solid rgba(167, 139, 250, 0.2);
+  border-top: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   white-space: pre-wrap; line-height: 1.75; font-size: 14.5px; color: #e6eef5;
 }
 
 .cdk-chart {
   margin: 20px 0;
   padding: 16px;
-  background: linear-gradient(135deg, rgba(167, 139, 250, 0.08), rgba(20, 30, 45, 0.4));
-  border: 1px solid rgba(167, 139, 250, 0.3);
+  background: linear-gradient(135deg, var(--read-cite-bg, rgba(201, 161, 74, 0.12)), rgba(20, 30, 45, 0.4));
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34));
   border-radius: 8px;
 }
-.cdk-chart h3 { margin: 0 0 10px; color: #c4b5fd; font-size: 16px; }
+.cdk-chart h3 { margin: 0 0 10px; color: var(--read-heading, #f3e6c8); font-size: 16px; }
 .cdk-meta { display: flex; gap: 16px; flex-wrap: wrap; margin: 10px 0; font-size: 13px; }
 .cdk-meta b { color: rgba(230, 238, 245, 0.55); margin-right: 4px; font-weight: 500; }
 .cdk-chart-guide {
@@ -2007,7 +2007,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-chart-guide div {
   padding: 10px 12px;
   background: rgba(2, 6, 23, 0.24);
-  border: 1px solid rgba(167, 139, 250, 0.18);
+  border: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   border-radius: 6px;
 }
 .cdk-chart-guide b {
@@ -2063,7 +2063,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-menh-stars {
   padding: 12px;
-  border: 1px solid rgba(167, 139, 250, 0.24);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34));
   border-radius: 8px;
   background: rgba(2, 6, 23, 0.22);
 }
@@ -2156,7 +2156,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   background:
     radial-gradient(circle at center, rgba(252, 211, 77, 0.05), rgba(2, 6, 23, 0.6) 70%),
     rgba(2, 6, 23, 0.3);
-  border: 1px solid rgba(167, 139, 250, 0.16);
+  border: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   border-radius: 12px;
 }
 .cdk-clock-stage {
@@ -2186,7 +2186,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   align-items: center;
   gap: 5px;
   padding: 5px;
-  border: 1px solid rgba(167, 139, 250, 0.18);
+  border: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   border-radius: 8px;
   background:
     linear-gradient(135deg, rgba(2, 6, 23, 0.52), rgba(15, 23, 42, 0.34)),
@@ -2290,7 +2290,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-clock-ring-outer {
   fill: none;
-  stroke: rgba(167, 139, 250, 0.16);
+  stroke: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   stroke-width: 1;
   stroke-dasharray: 2 4;
 }
@@ -2338,8 +2338,8 @@ Verdict: {{ st.meaning.summary }}</title></text>
   fill: rgba(76, 20, 20, 0.32);
 }
 .cdk-clock-node.tone-am .cdk-clock-node-bg {
-  stroke: rgba(196, 181, 253, 0.55);
-  fill: rgba(46, 30, 76, 0.32);
+  stroke: var(--read-border, rgba(201, 161, 74, 0.34));
+  fill: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
 }
 .cdk-clock-node.tone-duong .cdk-clock-node-bg {
   stroke: rgba(252, 211, 77, 0.6);
@@ -2439,7 +2439,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-clock-legend .tone-xung-chieu .dot { background: transparent; border-color: rgba(248, 113, 113, 0.7); border-style: dashed; }
 .cdk-clock-legend .tone-cat .dot { background: rgba(91, 229, 211, 0.7); }
 .cdk-clock-legend .tone-hung .dot { background: rgba(248, 113, 113, 0.7); }
-.cdk-clock-legend .tone-am .dot { background: rgba(196, 181, 253, 0.7); }
+.cdk-clock-legend .tone-am .dot { background: var(--read-border, rgba(201, 161, 74, 0.34)); }
 .cdk-clock-legend .tone-duong .dot { background: rgba(252, 211, 77, 0.7); }
 
 /* ─── Node hover + selected animation ────────────────────────────── */
@@ -2533,7 +2533,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   font-size: 12px;
   padding: 4px 10px;
   border-radius: 12px;
-  background: rgba(167, 139, 250, 0.16);
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   color: rgba(230, 238, 245, 0.86);
 }
 .cdk-branch-drawer.rel-menh .cdk-drawer-rel {
@@ -2604,9 +2604,9 @@ Verdict: {{ st.meaning.summary }}</title></text>
   padding: 10px;
   min-width: 0;
   background:
-    linear-gradient(135deg, rgba(167, 139, 250, 0.08), rgba(2, 6, 23, 0.42)),
+    linear-gradient(135deg, var(--read-cite-bg, rgba(201, 161, 74, 0.12)), rgba(2, 6, 23, 0.42)),
     rgba(2, 6, 23, 0.4);
-  border: 1px solid rgba(167, 139, 250, 0.18);
+  border: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   border-radius: 8px;
 }
 .cdk-drawer-star-art {
@@ -2687,14 +2687,14 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-drawer-interp p:last-child { margin-bottom: 0; }
 .cdk-drawer-interp strong { color: #fcd34d; }
-.cdk-drawer-interp em { color: #c4b5fd; font-style: italic; }
+.cdk-drawer-interp em { color: var(--read-heading, #f3e6c8); font-style: italic; }
 
 /* ─── Deep interpretation (VIP DeepSeek) ──────────────────────────── */
 .cdk-drawer-deep {
   margin-top: 14px;
   padding: 14px 16px;
   background:
-    linear-gradient(135deg, rgba(252, 211, 77, 0.05) 0%, rgba(167, 139, 250, 0.05) 100%),
+    linear-gradient(135deg, rgba(252, 211, 77, 0.05) 0%, var(--read-cite-bg, rgba(201, 161, 74, 0.12)) 100%),
     rgba(2, 6, 23, 0.4);
   border: 1px solid rgba(252, 211, 77, 0.22);
   border-radius: 10px;
@@ -2724,8 +2724,8 @@ Verdict: {{ st.meaning.summary }}</title></text>
   color: #5be5d3;
 }
 .cdk-vip-badge.is-locked {
-  background: rgba(167, 139, 250, 0.18);
-  color: #c4b5fd;
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  color: var(--read-heading, #f3e6c8);
 }
 .cdk-vip-badge.is-price {
   background: rgba(252, 211, 77, 0.18);
@@ -2759,7 +2759,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   box-shadow: 0 6px 20px rgba(252, 211, 77, 0.45);
 }
 .cdk-deep-btn:disabled {
-  background: rgba(167, 139, 250, 0.18);
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   color: rgba(230, 238, 245, 0.6);
   cursor: not-allowed;
 }
@@ -2810,7 +2810,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   line-height: 1.65;
 }
 .cdk-deep-section strong { color: #fcd34d; }
-.cdk-deep-section em { color: #c4b5fd; }
+.cdk-deep-section em { color: var(--read-heading, #f3e6c8); }
 .cdk-deep-meta {
   display: block;
   margin-top: 8px;
@@ -2822,15 +2822,15 @@ Verdict: {{ st.meaning.summary }}</title></text>
   display: block;
   margin: 10px 0 0;
   padding: 6px 14px;
-  background: rgba(167, 139, 250, 0.15);
-  color: #c4b5fd;
-  border: 1px solid rgba(167, 139, 250, 0.32);
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  color: var(--read-heading, #f3e6c8);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34));
   border-radius: 6px;
   cursor: pointer;
   font-size: 12px;
 }
 .cdk-deep-regen:hover {
-  background: rgba(167, 139, 250, 0.28);
+  background: var(--read-border, rgba(201, 161, 74, 0.34));
 }
 
 /* Bulk CTA */
@@ -2887,17 +2887,17 @@ Verdict: {{ st.meaning.summary }}</title></text>
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 .cdk-cach-card.is-matched.is-ky-cach {
-  border-left-color: #c4b5fd;
+  border-left-color: var(--read-heading, #f3e6c8);
   background:
-    linear-gradient(135deg, rgba(196, 181, 253, 0.08) 0%, rgba(2, 6, 23, 0.4) 100%),
+    linear-gradient(135deg, var(--read-cite-bg, rgba(201, 161, 74, 0.12)) 0%, rgba(2, 6, 23, 0.4) 100%),
     rgba(2, 6, 23, 0.5);
 }
 .cdk-ky-cach-badge {
   display: inline-block;
   padding: 3px 8px;
   margin-left: 8px;
-  background: rgba(196, 181, 253, 0.22);
-  color: #c4b5fd;
+  background: var(--read-border, rgba(201, 161, 74, 0.34));
+  color: var(--read-heading, #f3e6c8);
   border-radius: 11px;
   font-size: 10px;
   font-weight: 700;
@@ -2995,7 +2995,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-nc-art-btn {
   width: 38px; height: 38px;
   padding: 0;
-  border: 1px solid rgba(167, 139, 250, 0.25);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34));
   border-radius: 6px;
   background: rgba(2, 6, 23, 0.55);
   cursor: pointer;
@@ -3063,7 +3063,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-nhapcot-card details summary {
   cursor: pointer;
-  color: rgba(167, 139, 250, 0.85);
+  color: var(--read-han, #d9b977);
 }
 .cdk-nhapcot-card details em {
   display: block;
@@ -3082,9 +3082,9 @@ Verdict: {{ st.meaning.summary }}</title></text>
   margin: 22px 0 14px;
   padding: 16px;
   background:
-    linear-gradient(135deg, rgba(167, 139, 250, 0.05) 0%, rgba(2, 6, 23, 0.4) 100%),
+    linear-gradient(135deg, var(--read-cite-bg, rgba(201, 161, 74, 0.12)) 0%, rgba(2, 6, 23, 0.4) 100%),
     rgba(2, 6, 23, 0.3);
-  border: 1px solid rgba(167, 139, 250, 0.22);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34));
   border-radius: 10px;
 }
 .cdk-dh-head {
@@ -3096,7 +3096,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-dh-head h4 {
   margin: 0;
-  color: #c4b5fd;
+  color: var(--read-heading, #f3e6c8);
   font-size: 15px;
 }
 .cdk-dh-cycles {
@@ -3132,7 +3132,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-dh-idx {
   font-weight: 700;
-  color: rgba(196, 181, 253, 0.85);
+  color: var(--read-han, #d9b977);
   font-size: 11px;
 }
 .cdk-dh-meta {
@@ -3171,7 +3171,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-dh-card {
   padding: 14px 16px;
   background: rgba(2, 6, 23, 0.45);
-  border: 1px solid rgba(167, 139, 250, 0.2);
+  border: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   border-radius: 9px;
 }
 .cdk-dh-card.is-current {
@@ -3236,8 +3236,8 @@ Verdict: {{ st.meaning.summary }}</title></text>
   animation: cdk-clock-pulse 2s ease-in-out infinite;
 }
 @keyframes cdk-clock-pulse {
-  0%, 100% { filter: drop-shadow(0 0 4px rgba(196, 181, 253, 0.5)); }
-  50% { filter: drop-shadow(0 0 14px rgba(196, 181, 253, 0.9)); }
+  0%, 100% { filter: drop-shadow(0 0 4px var(--read-border, rgba(201, 161, 74, 0.34))); }
+  50% { filter: drop-shadow(0 0 14px var(--read-border, rgba(201, 161, 74, 0.34))); }
 }
 
 /* ─── Lưu Niên section ──────────────────────────────────────────────── */
@@ -3301,11 +3301,11 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-ln-thai-tue {
   font-size: 10px;
-  color: rgba(196, 181, 253, 0.85);
+  color: var(--read-han, #d9b977);
   margin-top: 3px;
 }
 .cdk-ln-thai-tue b {
-  color: #c4b5fd;
+  color: var(--read-heading, #f3e6c8);
 }
 .cdk-ln-tag {
   position: absolute;
@@ -3365,7 +3365,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   margin-top: 6px;
 }
 .cdk-branch-detail > summary {
-  color: rgba(167, 139, 250, 0.85);
+  color: var(--read-han, #d9b977);
   font-size: 12px;
   cursor: pointer;
   padding: 6px 0;
@@ -3469,7 +3469,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   gap: 8px;
   padding: 6px 10px;
   background: rgba(0, 0, 0, 0.25);
-  border-left: 2px solid #a78bfa;
+  border-left: 2px solid var(--read-han, #d9b977);
   border-radius: 0 4px 4px 0;
   font-size: 12.5px;
 }
@@ -3503,8 +3503,8 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-paradigm-note {
   font-size: 11.5px; color: rgba(230, 238, 245, 0.6);
   font-style: italic; margin: 10px 0 0;
-  padding: 8px; background: rgba(167, 139, 250, 0.05);
-  border-left: 2px solid #a78bfa;
+  padding: 8px; background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  border-left: 2px solid var(--read-han, #d9b977);
 }
 
 .cdk-section { margin: 24px 0; }
@@ -3561,7 +3561,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   align-items: stretch;
   gap: 12px;
   background: rgba(255, 255, 255, 0.03);
-  border-left: 3px solid #c4b5fd;
+  border-left: 3px solid var(--read-heading, #f3e6c8);
   border-radius: 0 7px 7px 0;
   padding: 10px;
   margin: 8px 0;
@@ -3661,7 +3661,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-cach-card details { margin-top: 8px; font-size: 12px; }
 .cdk-cach-card summary { cursor: pointer; color: rgba(230, 238, 245, 0.55); }
 .cdk-cach-card em { color: #f5e6b1; display: block; margin: 6px 0; font-style: italic; }
-.cdk-paradigm { color: #c4b5fd; font-size: 11.5px; margin: 6px 0; font-style: italic; }
+.cdk-paradigm { color: var(--read-heading, #f3e6c8); font-size: 11.5px; margin: 6px 0; font-style: italic; }
 
 .cdk-intro { font-size: 13px; color: rgba(230, 238, 245, 0.78); margin: 0 0 12px; line-height: 1.55; }
 .cdk-tong-doan-grid {
@@ -3703,11 +3703,11 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-ending {
   margin: 16px 0;
   padding: 16px;
-  background: rgba(167, 139, 250, 0.06);
-  border: 1px solid rgba(167, 139, 250, 0.3);
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34));
   border-radius: 6px;
 }
-.cdk-ending h4 { color: #c4b5fd; margin: 0 0 8px; font-size: 14px; }
+.cdk-ending h4 { color: var(--read-heading, #f3e6c8); margin: 0 0 8px; font-size: 14px; }
 .cdk-ending blockquote {
   font-style: italic; color: #f5e6b1;
   border-left: 3px solid #fcd34d;

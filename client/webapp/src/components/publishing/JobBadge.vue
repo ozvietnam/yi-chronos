@@ -25,11 +25,11 @@ const emit = defineEmits(["toggle", "cancel"]);
 const primaryJob = computed(() => props.activeJobs[0] || null);
 
 const compactText = computed(() => {
-  if (!primaryJob.value) return "Không có job nào đang chạy";
+  if (!primaryJob.value) return "Không có tác vụ nào đang chạy";
   const j = primaryJob.value;
   const cur = j.progress?.current || 0;
   const total = j.progress?.total || 0;
-  const pct = total > 0 ? Math.round((cur / total) * 100) : 0;
+  const pct = total > 0 ? Math.min(100, Math.max(0, Math.round((cur / total) * 100))) : 0;
   return `🔍 ${j.book_id} — ${cur}/${total} (${pct}%)`;
 });
 
@@ -61,7 +61,7 @@ function formatTime(iso) {
 function pctOf(j) {
   const t = j.progress?.total || 0;
   if (t === 0) return 0;
-  return Math.round(((j.progress?.current || 0) / t) * 100);
+  return Math.min(100, Math.max(0, Math.round(((j.progress?.current || 0) / t) * 100)));
 }
 </script>
 
@@ -75,7 +75,7 @@ function pctOf(j) {
 
     <div v-if="expanded" class="badge-panel">
       <div v-if="activeJobs.length === 0" class="empty-active">
-        Không có job nào đang chạy.
+        Không có tác vụ nào đang chạy.
       </div>
       <div v-else class="active-list">
         <h4>🔍 Đang chạy ({{ activeJobs.length }})</h4>
@@ -85,7 +85,7 @@ function pctOf(j) {
             <strong>{{ j.book_id }}</strong>
             <code class="job-id">{{ j.job_id }}</code>
             <button type="button" class="cancel-btn" @click="emit('cancel', j.job_id)">
-              ✕ Huỷ
+              ✕ Hủy
             </button>
           </div>
           <div class="job-bar-row">
@@ -98,9 +98,9 @@ function pctOf(j) {
             </span>
           </div>
           <div class="job-meta">
-            Stage: <em>{{ j.progress?.stage || "—" }}</em>
+            Bước: <em>{{ j.progress?.stage || "—" }}</em>
             <span v-if="j.started_at"> · Bắt đầu {{ formatTime(j.started_at) }}</span>
-            <span v-if="j.eta_seconds != null"> · ETA {{ Math.round(j.eta_seconds / 60) }}p</span>
+            <span v-if="j.eta_seconds != null"> · Dự kiến {{ Math.round(j.eta_seconds / 60) }}p</span>
           </div>
         </div>
       </div>
@@ -179,7 +179,7 @@ function pctOf(j) {
 }
 
 .empty-active {
-  color: rgba(220, 200, 240, 0.5);
+  color: var(--read-text-faint, rgba(233, 220, 198, 0.55));
   font-size: 0.88rem;
   padding: 0.5rem 0;
 }
@@ -205,7 +205,7 @@ function pctOf(j) {
   background: rgba(255, 255, 255, 0.03);
   border-radius: 6px;
   font-size: 0.85rem;
-  color: #e0d3ff;
+  color: var(--read-text, #e9dcc6);
   flex-wrap: wrap;
 }
 
@@ -230,7 +230,7 @@ function pctOf(j) {
 .job-id {
   font-family: monospace;
   font-size: 0.74rem;
-  color: rgba(220, 200, 240, 0.5);
+  color: var(--read-text-faint, rgba(233, 220, 198, 0.55));
   background: rgba(255, 255, 255, 0.04);
   padding: 0.1rem 0.4rem;
   border-radius: 3px;
@@ -238,9 +238,9 @@ function pctOf(j) {
 }
 
 .cancel-btn {
-  background: rgba(255, 100, 100, 0.18);
-  border: 1px solid rgba(255, 100, 100, 0.35);
-  color: #ff9aa0;
+  background: rgba(196, 86, 61, 0.18);
+  border: 1px solid rgba(196, 86, 61, 0.4);
+  color: #f09c8d;
   padding: 0.2rem 0.6rem;
   border-radius: 4px;
   font-size: 0.78rem;
@@ -248,7 +248,7 @@ function pctOf(j) {
 }
 
 .cancel-btn:hover {
-  background: rgba(255, 100, 100, 0.32);
+  background: rgba(196, 86, 61, 0.32);
 }
 
 .job-bar-row {
@@ -275,36 +275,36 @@ function pctOf(j) {
 .job-bar-text {
   font-size: 0.78rem;
   font-variant-numeric: tabular-nums;
-  color: rgba(220, 200, 240, 0.8);
+  color: var(--read-text, #e9dcc6);
 }
 
 .job-meta {
   margin-top: 0.25rem;
   font-size: 0.76rem;
-  color: rgba(220, 200, 240, 0.6);
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.65));
 }
 
 .job-meta em {
-  color: #d8c7ff;
+  color: var(--read-han, #d9b977);
   font-style: normal;
 }
 
 .job-status {
   font-size: 0.78rem;
-  color: rgba(220, 200, 240, 0.65);
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.65));
 }
 
 .job-time {
   margin-left: auto;
   font-variant-numeric: tabular-nums;
   font-size: 0.78rem;
-  color: rgba(220, 200, 240, 0.5);
+  color: var(--read-text-faint, rgba(233, 220, 198, 0.55));
 }
 
 .job-error {
   flex-basis: 100%;
   font-size: 0.75rem;
-  color: #ff9aa0;
+  color: #f09c8d;
   padding-left: 1.5rem;
 }
 </style>

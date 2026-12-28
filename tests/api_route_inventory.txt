@@ -114,6 +114,7 @@ POST /api/bat-tu/tai-van
 POST /api/bat-tu/tong-cach-route
 POST /api/buoc
 POST /api/calendar-convert
+GET /api/calendar-leap-month
 GET /api/chan-dung
 GET /api/chu-de-catalog
 GET /api/chu-de-catalog/{chu_de_id}
@@ -162,7 +163,10 @@ GET /api/hermes/council/job/{job_id}
 POST /api/hermes/deep-reading/enqueue
 GET /api/hermes/deep-reading/job/{job_id}
 GET /api/hermes/deep-reading/latest
+GET /api/hermes/deep-reading/pdf
 GET /api/hermes/sages
+POST /api/hermes/van-nam-nhanh
+GET /api/hermes/van-nam-nhanh/latest
 GET /api/hexagram-auto-audit
 GET /api/hexagram-by-slug/{slug}
 GET /api/hexagram-interpretation-v2/{king_wen_index}
@@ -262,6 +266,10 @@ POST /api/thiet-ban/tien-hau-thien-thu-so
 POST /api/thiet-ban/truoc-sau-que
 GET /api/thiet-ban/verse/{seq_no}
 GET /api/thiet-ban/volume/{tap}
+GET /api/topup/config
+POST /api/topup/orders
+GET /api/topup/orders/{order_code}
+POST /api/topup/orders/{order_code}/demo-confirm
 GET /api/transit-hits
 GET /api/tu-vi/3-layer/chu-de
 POST /api/tu-vi/3-layer/chu-de
@@ -327,6 +335,8 @@ GET /api/wallet
 POST /api/wallet/claim-daily
 POST /api/wallet/redeem
 GET /api/wallet/transactions
+POST /api/webhooks/payos
+POST /api/webhooks/sepay
 GET /api/yi-diep-sequence
 POST /api/yi-hermes/chat
 GET /api/yi-hermes/context/founder

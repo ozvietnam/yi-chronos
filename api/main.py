@@ -74,7 +74,7 @@ from core.hexagram_texts import (
     get_hexagram_text,
     get_source_coverage,
 )
-from core.lunar_calendar import lunar_to_solar, solar_to_lunar
+from core.lunar_calendar import leap_month_of_year, lunar_to_solar, solar_to_lunar
 from core.yi64.derivations.derived_hexagrams import (
     compute_all_derived,
     derived_summary_dict,
@@ -343,6 +343,7 @@ from api.cross_paradigm import router as cross_paradigm_router  # noqa: E402  (#
 from api.tu_vi_routes import router as tu_vi_router  # noqa: E402  (tách domain Tử Vi khỏi main)
 from api.buoc_di import router as buoc_di_router
 from api.gio_sinh import router as gio_sinh_router
+from api.topup import router as topup_router
 app.include_router(auth_router)
 app.include_router(sync_router)
 app.include_router(admin_router)
@@ -354,6 +355,7 @@ app.include_router(cross_paradigm_router)
 app.include_router(tu_vi_router)
 app.include_router(buoc_di_router)
 app.include_router(gio_sinh_router)
+app.include_router(topup_router)
 
 # ⭐ Serve figures from restored books — cho UI hiển thị ảnh minh hoạ
 from fastapi.staticfiles import StaticFiles
@@ -1189,6 +1191,13 @@ def hexagram_auto_audit() -> dict[str, object]:
     return {"status": "ok", "report": report}
 
 
+@app.get("/api/calendar-leap-month")
+def calendar_leap_month(year: int) -> dict[str, int | None]:
+    if year < 1900 or year > 2100:
+        raise HTTPException(status_code=422, detail="Năm phải nằm trong khoảng 1900–2100.")
+    return {"year": year, "leap_month": leap_month_of_year(year)}
+
+
 @app.post("/api/calendar-convert")
 def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
     local_dt = parse_local_datetime(request.datetime_local, request.timezone)
@@ -1217,13 +1226,16 @@ def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
             "ziwei_ruleset_id": ZIWEI_RULESET_ID,
         }
 
-    day, month, year = lunar_to_solar(
-        local_dt.day,
-        local_dt.month,
-        local_dt.year,
-        request.is_leap_month,
-        tz_offset_hours,
-    )
+    try:
+        day, month, year = lunar_to_solar(
+            local_dt.day,
+            local_dt.month,
+            local_dt.year,
+            request.is_leap_month,
+            tz_offset_hours,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     converted = datetime(year, month, day, local_dt.hour, local_dt.minute, local_dt.second, tzinfo=zone)
     return {
         "source_calendar": "lunar",
@@ -3232,11 +3244,15 @@ def wallet_me(http_request: Request) -> dict:
     from api.auth import require_user
     user = require_user(http_request)
     from engine import ratelimit, xu_wallet
+    from engine.payments import topup
     uid = user["user_id"]
     daily = xu_wallet.daily_bonus_peek(uid)
     return {
         "balance": xu_wallet.get_balance(uid),
         "xu_cost": xu_wallet.XU_COST,
+        "xu_packages": xu_wallet.WEB_PACKAGE_XU,
+        "topup_mode": topup.get_mode(),
+        "topup_enabled": topup.get_mode() != "tat",
         "free_quick_remaining": ratelimit.remaining(
             f"quick_free:{uid}", xu_wallet.FREE_QUICK_PER_DAY, 86400),
         "free_quick_per_day": xu_wallet.FREE_QUICK_PER_DAY,

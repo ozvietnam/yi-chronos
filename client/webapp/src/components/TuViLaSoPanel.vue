@@ -174,9 +174,8 @@ function formatSolarDateTime(iso) {
                 title="Năm năm tới, từng năm một">
           📅 Năm năm tới
         </button>
-        <button class="dai-van-btn" type="button" @click="showCompare = true"
-                title="So lá số này với cách xem của Chiếu Đởm Kinh"
-                style="background: linear-gradient(135deg, rgba(252,211,77,0.16), rgba(196,181,253,0.16));">
+        <button class="dai-van-btn dai-van-btn--compare" type="button" @click="showCompare = true"
+                title="So lá số này với cách xem của Chiếu Đởm Kinh">
           ⚖️ So với Chiếu Đởm Kinh
         </button>
       </div>
@@ -374,7 +373,7 @@ function formatSolarDateTime(iso) {
   cursor: pointer;
   font-size: 0.85rem;
   font-family: inherit;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 .cach-cuc-btn:hover {
   background: linear-gradient(135deg, #2563eb, #1e40af);
@@ -398,20 +397,23 @@ function formatSolarDateTime(iso) {
 .vhc-text small { font-size: 0.8rem; color: var(--read-text-muted, #94a3b8); line-height: 1.5; }
 
 .dai-van-btn {
-  background: linear-gradient(135deg, #6d28d9, #4c1d95);
-  color: #c4b5fd;
-  border: 1px solid #7c3aed;
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.14));
+  color: var(--read-heading, #f3e6c8);
+  border: 1px solid var(--read-rule, #c9a14a);
   padding: 0.5rem 0.95rem;
   border-radius: 4px;
   cursor: pointer;
   font-size: 0.85rem;
   font-family: inherit;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.dai-van-btn--compare {
+  background: linear-gradient(135deg, rgba(252, 211, 77, 0.16), var(--read-cite-bg, rgba(201, 161, 74, 0.12)));
 }
 .dai-van-btn:hover {
-  background: linear-gradient(135deg, #7c3aed, #6d28d9);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+  background: var(--accent-gold, #e8c95a);
+  color: var(--bg-app, #0a1118);
+  box-shadow: 0 4px 12px var(--read-border, rgba(201, 161, 74, 0.34));
 }
 
 /* Lưu Niên button */
@@ -424,7 +426,7 @@ function formatSolarDateTime(iso) {
   cursor: pointer;
   font-size: 0.85rem;
   font-family: inherit;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 .luu-nien-btn:hover {
   background: linear-gradient(135deg, #db2777, #be185d);
@@ -435,9 +437,9 @@ function formatSolarDateTime(iso) {
 /* Cổng "Đọc sâu" — mở các khối luận nặng */
 .deep-read-toggle { display: block; width: 100%; margin: 14px 0; padding: 12px; border-radius: 10px;
   font-size: 13.5px; font-weight: 700; cursor: pointer; text-align: center;
-  background: linear-gradient(180deg, rgba(124,58,237,0.12), rgba(20,30,45,0.4));
-  border: 1px solid rgba(167,139,250,0.35); color: #c4b5fd; transition: background 0.15s; }
-.deep-read-toggle:hover { background: rgba(124,58,237,0.2); }
+  background: linear-gradient(180deg, var(--read-cite-bg, rgba(201, 161, 74, 0.12)), rgba(20,30,45,0.4));
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34)); color: var(--read-heading, #f3e6c8); transition: background 0.15s; }
+.deep-read-toggle:hover { background: var(--read-cite-bg, rgba(201, 161, 74, 0.12)); }
 
 /* ── Đại Vận strip ───────────────────────────────────────────────────── */
 .section-h {

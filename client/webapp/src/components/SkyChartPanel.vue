@@ -340,7 +340,7 @@ onMounted(() => {
         <div class="sky-chart-stage">
           <div class="chart-stage-head">
             <div>
-              <span>Chart wheel</span>
+              <span>Bản đồ vòng sao</span>
               <strong>{{ signLabel(sky.sun_sign) }} Sun · {{ signLabel(sky.moon_sign) }} Moon</strong>
             </div>
             <small>{{ sky.timestamp_utc }}</small>

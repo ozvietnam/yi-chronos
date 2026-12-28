@@ -540,3 +540,17 @@ def test_reflow_and_quality_gate_on_pr149_live_fixtures(tmp_path: Path, caplog):
         assert [b["book_id"] for b in filtered.json()["books"]] == ["tuvidauso-zh"]
     finally:
         bs_mod.get_store, jobs_mod.get_default_store, api_main.MINERU_OUTPUT_ROOT = orig_store, orig_jobs, orig_mineru
+
+
+def test_recompute_progress_clamps_overflowing_line_counts(store: BooksStore):
+    """Không để màn hình hiện 7.100/6.984 (>100%) khi file dịch có nhiều line_id hơn middle.json."""
+    store.add_book(book_id="over", title_vi="O", language="zh", page_count=1)
+    _setup_mineru_output(store.project_root, "over", pages=1, lines_per_page=4)
+    _setup_translations(store.project_root, "over", lines_done=7)
+
+    book = store.recompute_progress("over")
+    assert book["progress"]["translation_lines_total"] == 4
+    assert book["progress"]["translation_lines_done"] == 4
+    assert book["progress"]["raw_translation_lines_done"] == 7
+    assert book["progress"]["translation_pct"] == 100.0
+    assert book["stage"] == 6

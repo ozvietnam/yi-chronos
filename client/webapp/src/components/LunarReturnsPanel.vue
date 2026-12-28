@@ -72,7 +72,7 @@ function fmtDateTime(iso) {
 <template>
   <section class="panel lr-panel">
     <div class="panel-title">
-      <span>Lunar Returns — Tháng cá nhân</span>
+      <span>Chu kỳ Mặt Trăng hằng tháng</span>
       <small>chu kỳ ~27 ngày</small>
     </div>
 

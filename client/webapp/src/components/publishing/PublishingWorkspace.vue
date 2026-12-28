@@ -10,6 +10,7 @@
  * Backend: /api/yi-publishing/* — reads MinerU middle.json (lines preserved)
  */
 import { ref, computed, watch, onMounted } from "vue";
+import BanDocSach5Lop from "./BanDocSach5Lop.vue";
 
 const props = defineProps({
   bookId: { type: String, default: null },  // if set, load this book directly
@@ -53,8 +54,8 @@ const termCatchForm = ref({ canonical_vi: "", short_note: "", aliases: "" });
 const termCatchSaving = ref(false);
 const termCatchResult = ref(null);
 
-// View mode: 'editor' | 'compare' | 'auto'
-const viewMode = ref("editor");
+// Chế độ hiển thị: 'five-layer' | 'editor' | 'compare' | 'auto'
+const viewMode = ref("five-layer");
 
 // AUTO batch state
 const autoBatchRunning = ref(false);
@@ -110,7 +111,7 @@ async function runAutoBatch() {
 
 function verdictLabel(v) {
   return (
-    { fit: "✓ Khớp", review: "⚠ Cần soát", mismatch: "✗ Lệch", skip: "— Skip" }[v] ||
+    { fit: "✓ Khớp", review: "⚠ Cần soát", mismatch: "✗ Lệch", skip: "— Bỏ qua" }[v] ||
     v ||
     "?"
   );
@@ -154,15 +155,15 @@ const compareCoveragePct = computed(() => {
 });
 
 const REGION_COLORS = {
-  title: "#dc2626",
-  text: "#2563eb",
-  paragraph: "#2563eb",
-  list: "#0891b2",
-  image: "#16a34a",
-  table: "#7c3aed",
-  page_header: "#94a3b8",
-  page_footer: "#94a3b8",
-  page_number: "#94a3b8",
+  title: "#c44d3b",
+  text: "#2e7d82",
+  paragraph: "#2e7d82",
+  list: "#3d8594",
+  image: "#5a8f69",
+  table: "#b8893e",
+  page_header: "#8b8172",
+  page_footer: "#8b8172",
+  page_number: "#8b8172",
 };
 
 const REGION_LABELS = {
@@ -201,7 +202,7 @@ const imagePath = computed(() => {
 async function loadBooks() {
   loading.value = true;
   try {
-    const d = await (await fetch("/api/yi-publishing/books")).json();
+    const d = await (await fetch("/api/yi-publishing/books?hide_test=true")).json();
     if (d.status === "ok") {
       books.value = d.books;
       if (books.value.length && !selectedBook.value) {
@@ -211,7 +212,7 @@ async function loadBooks() {
       currentBookMeta.value = books.value.find(b => b.book_id === selectedBook.value) || null;
     }
   } catch (e) {
-    error.value = "Load books: " + e.message;
+    error.value = "Lỗi tải danh sách sách: " + e.message;
   } finally {
     loading.value = false;
   }
@@ -242,7 +243,7 @@ async function loadPages() {
       }
     }
   } catch (e) {
-    error.value = "Load pages: " + e.message;
+    error.value = "Lỗi tải danh sách trang: " + e.message;
   }
 }
 
@@ -258,10 +259,10 @@ async function loadLayout() {
     if (d.status === "ok") {
       layout.value = d;
     } else {
-      error.value = d.message || "Load fail";
+      error.value = d.message || "Tải bố cục thất bại";
     }
   } catch (e) {
-    error.value = "Load layout: " + e.message;
+    error.value = "Lỗi tải bố cục trang: " + e.message;
   } finally {
     loading.value = false;
   }
@@ -275,6 +276,28 @@ function selectRegion(idx) {
 function selectLine(rIdx, lIdx) {
   selectedRegionIdx.value = rIdx;
   selectedLineIdx.value = lIdx;
+}
+
+function handleSelectSourceLine(payload) {
+  const regions = layout.value?.regions || [];
+  let rIdx = typeof payload?.regionIdx === "number" ? payload.regionIdx : -1;
+  if (rIdx < 0 || rIdx >= regions.length) {
+    rIdx = regions.findIndex((r) => r?.region_id === payload?.regionId);
+  }
+  if (rIdx < 0) rIdx = 0;
+
+  let lIdx = typeof payload?.lineIdx === "number" ? payload.lineIdx : 0;
+  const lines = regions[rIdx]?.lines || [];
+  if (payload?.sourceLineIds?.length && lines.length) {
+    const firstId = payload.sourceLineIds[0];
+    const found = lines.findIndex((l) => l?.line_id === firstId);
+    if (found >= 0) lIdx = found;
+  }
+  if (lIdx < 0 || lIdx >= lines.length) lIdx = 0;
+
+  selectedRegionIdx.value = rIdx;
+  selectedLineIdx.value = lIdx;
+  viewMode.value = "editor";
 }
 
 function getLineDraft(line) {
@@ -324,10 +347,10 @@ async function saveLine(region, line) {
       lineStatuses.value = { ...lineStatuses.value };
       await loadLayout();
     } else {
-      error.value = "Save: " + (d.message || "fail");
+      error.value = "Lưu thất bại: " + (d.message || "lỗi không xác định");
     }
   } catch (e) {
-    error.value = "Save: " + e.message;
+    error.value = "Lỗi lưu dòng: " + e.message;
   } finally {
     saving.value = false;
   }
@@ -396,7 +419,7 @@ async function saveTermCatch() {
       setTimeout(closeTermCatch, 1500);
     }
   } catch (e) {
-    error.value = "Save term: " + e.message;
+    error.value = "Lỗi lưu thuật ngữ: " + e.message;
   } finally {
     termCatchSaving.value = false;
   }
@@ -433,12 +456,12 @@ async function autoTranslatePage(overwrite = false) {
     const d = await r.json();
     autoTranslateResult.value = d;
     if (d.status === "ok") {
-      await loadLayout();  // reload with new translations
+      await loadLayout();
     } else {
-      error.value = "Auto-translate: " + (d.message || "fail");
+      error.value = "Tự dịch thất bại: " + (d.message || "lỗi không xác định");
     }
   } catch (e) {
-    error.value = "Auto-translate: " + e.message;
+    error.value = "Lỗi tự dịch: " + e.message;
   } finally {
     autoTranslating.value = false;
   }
@@ -499,10 +522,10 @@ async function redrawImage() {
     if (d.status === "ok") {
       await loadRedrawnVersions();
     } else {
-      error.value = "Redraw: " + (d.message || "fail");
+      error.value = "Vẽ lại thất bại: " + (d.message || "lỗi không xác định");
     }
   } catch (e) {
-    error.value = "Redraw: " + e.message;
+    error.value = "Lỗi vẽ lại: " + e.message;
   } finally {
     redrawing.value = false;
   }
@@ -543,7 +566,7 @@ onMounted(async () => {
           📖 <strong>{{ currentBookMeta?.title_vi || selectedBook || "Dịch sách" }}</strong>
           <span v-if="currentBookMeta?.hanzi_title" class="pw-zh">{{ currentBookMeta.hanzi_title }}</span>
           <span v-if="currentBookMeta?.stage_label" class="pw-stage-badge">
-            🏷️ Stage {{ currentBookMeta.stage }}: {{ currentBookMeta.stage_label }}
+            Bước {{ currentBookMeta.stage }}: {{ currentBookMeta.stage_label }}
           </span>
         </h2>
       </div>
@@ -563,27 +586,29 @@ onMounted(async () => {
                   :disabled="selectedPage >= pages.length">→</button>
         </span>
         <span v-if="layout" class="pw-stats">
-          {{ layout.regions?.length || 0 }} regions
-          · {{ layout.regions?.reduce((n, r) => n + (r.lines?.length || 0), 0) || 0 }} lines
+          {{ layout.regions?.length || 0 }} vùng
+          · {{ layout.regions?.reduce((n, r) => n + (r.lines?.length || 0), 0) || 0 }} dòng
         </span>
         <button @click="autoTranslatePage(false)" :disabled="autoTranslating || notYetOcr"
                 class="pw-auto-trans-btn"
-                :title="notYetOcr ? 'Cần OCR trước khi dịch' : 'Tự dịch các dòng chưa có bản Việt (free, DeepSeek)'">
+                :title="notYetOcr ? 'Cần quét OCR trước khi dịch' : 'Tự dịch các dòng chưa có bản Việt'">
           {{ autoTranslating ? "🤖 Đang dịch..." : "🤖 Tự dịch trang" }}
         </button>
-        <span v-if="autoTranslateResult?.status === 'ok'" class="pw-stats" style="color: #34d399;">
+        <span v-if="autoTranslateResult?.status === 'ok'" class="pw-stats" style="color: #8fd1a8;">
           ✓ {{ autoTranslateResult.total_lines_translated }} dòng
           · {{ autoTranslateResult.elapsed_seconds?.toFixed(1) }}s
         </span>
-        <span v-if="loading" class="pw-loading">Loading...</span>
+        <span v-if="loading" class="pw-loading">Đang tải...</span>
         <span v-if="error" class="pw-error">{{ error }}</span>
         <div class="pw-view-toggle">
+          <button :class="{ active: viewMode === 'five-layer' }" @click="viewMode = 'five-layer'"
+                  title="Đọc sách 5 lớp đối chiếu nguyên bản">📖 Đọc 5 lớp</button>
           <button :class="{ active: viewMode === 'editor' }" @click="viewMode = 'editor'"
-                  title="3-pane line editor">✍️ Editor</button>
+                  title="Biên tập từng dòng 3 khung">✍️ Biên tập dòng</button>
           <button :class="{ active: viewMode === 'compare' }" @click="viewMode = 'compare'"
-                  title="Side-by-side book preview">📑 Đối chiếu</button>
+                  title="Đối chiếu trang gốc và bản Việt">📑 Đối chiếu</button>
           <button :class="{ active: viewMode === 'auto' }" @click="viewMode = 'auto'"
-                  title="Auto-batch translate with quality warnings">🤖 Auto</button>
+                  title="Dịch hàng loạt theo trang kèm kiểm tra chất lượng">🤖 Hàng loạt</button>
         </div>
       </div>
     </header>
@@ -591,33 +616,42 @@ onMounted(async () => {
     <!-- Empty state: book has no OCR output yet -->
     <div v-if="notYetOcr" class="pw-empty-ocr">
       <div class="pw-empty-icon">🔍</div>
-      <h3>Sách chưa được scan OCR</h3>
+      <h3>Sách chưa được quét OCR</h3>
       <p>
         Sách <strong>{{ currentBookMeta?.title_vi || selectedBook }}</strong>
         có <strong>{{ currentBookMeta?.page_count || "?" }} trang</strong>
-        nhưng chưa có MinerU OCR output. Workspace cần dữ liệu layout +
-        text để hiển thị regions và bản dịch.
+        nhưng chưa có dữ liệu nhận dạng bố cục. Không gian làm việc cần vùng chữ
+        và văn bản gốc để hiển thị bản đọc 5 lớp và bản dịch.
       </p>
       <p class="pw-empty-help">
-        Quay về <strong>📚 Thư viện</strong>, mở menu <strong>⋯</strong> trên card,
-        chọn <strong>🔍 Đặt scan OCR</strong> để MinerU "bắt khối ảnh"
-        (detect bố cục paragraphs / images / tables) cho từng trang.
+        Quay về <strong>📚 Thư viện</strong>, mở menu <strong>⋯</strong> trên thẻ sách,
+        chọn <strong>🔍 Đặt quét OCR</strong> để nhận diện bố cục đoạn văn, hình minh họa
+        và bảng biểu cho từng trang.
       </p>
       <p class="pw-empty-hint">
         ⏰ Ước tính ~{{ Math.round((currentBookMeta?.page_count || 0) * 1.5 / 60) }}
-        giờ cho {{ currentBookMeta?.page_count || "?" }} trang trên Mac M4 (chạy nền).
+        giờ cho {{ currentBookMeta?.page_count || "?" }} trang (chạy nền).
       </p>
       <button type="button" class="pw-back-btn-large" @click="goBackToLibrary">
-        ← Về Thư viện để đặt scan OCR
+        ← Về Thư viện để đặt quét OCR
       </button>
     </div>
+
+    <BanDocSach5Lop
+      v-else-if="viewMode === 'five-layer'"
+      :layout="layout"
+      :book-id="selectedBook || ''"
+      :page-num="selectedPage"
+      :page-image-url="pageImageUrl"
+      @select-source-line="handleSelectSourceLine"
+    />
 
     <div class="pw-main" v-else-if="viewMode === 'editor'">
       <!-- LEFT: Page image with bbox overlay (regions + lines) -->
       <div class="pw-pane pw-pane-image">
         <div class="pw-image-container" v-if="selectedBook">
           <img :src="pageImageUrl" :key="`${selectedBook}-${selectedPage}`"
-               class="pw-page-image" alt="Page image"/>
+               class="pw-page-image" alt="Ảnh trang gốc"/>
 
           <!-- Region bboxes -->
           <div v-if="layout?.regions" class="pw-overlay-container">
@@ -626,7 +660,7 @@ onMounted(async () => {
                  :class="{ 'selected': idx === selectedRegionIdx }"
                  :style="bboxStyle(r.bbox) + `--c: ${REGION_COLORS[r.type] || '#666'};`"
                  @click="selectRegion(idx)"
-                 :title="`${REGION_LABELS[r.type]} (${r.lines?.length || 0} lines)`">
+                 :title="`${REGION_LABELS[r.type]} (${r.lines?.length || 0} dòng)`">
               <span class="pw-region-label" :style="`background: ${REGION_COLORS[r.type] || '#666'};`">
                 #{{ idx + 1 }} {{ REGION_LABELS[r.type] || r.type }}
               </span>
@@ -638,7 +672,7 @@ onMounted(async () => {
                    :class="{ 'selected': lIdx === selectedLineIdx, 'translated': line.translation }"
                    :style="bboxStyle(line.bbox)"
                    @click.stop="selectLine(selectedRegionIdx, lIdx)"
-                   :title="`Line ${lIdx + 1}`">
+                   :title="`Dòng ${lIdx + 1}`">
               </div>
             </template>
           </div>
@@ -647,7 +681,7 @@ onMounted(async () => {
 
       <!-- MID: Region list with line counts -->
       <div class="pw-pane pw-pane-list">
-        <h3>Regions / Lines</h3>
+        <h3>Vùng chữ & dòng</h3>
         <div class="pw-region-list">
           <div v-for="(r, idx) in layout?.regions || []" :key="idx"
                class="pw-region-card"
@@ -691,22 +725,22 @@ onMounted(async () => {
         </h3>
 
         <div v-if="!selectedRegion" class="pw-empty">
-          Chọn region từ ảnh hoặc danh sách bên cạnh.
+          Chọn một vùng chữ từ ảnh hoặc danh sách bên cạnh.
         </div>
 
         <!-- Image region — show extracted image + AI redraw -->
         <div v-else-if="selectedRegion.type === 'image' && imagePath" class="pw-image-preview">
           <label>Hình gốc tách ra:</label>
-          <img :src="imagePath" alt="Region image" class="pw-region-img"/>
+          <img :src="imagePath" alt="Hình minh họa tách ra" class="pw-region-img"/>
 
           <!-- AI Redraw section -->
           <div class="pw-redraw-section">
-            <label>🎨 Vẽ lại bằng AI (FLUX.1 schnell):</label>
+            <label>🎨 Vẽ lại minh họa (FLUX.1 nhanh):</label>
             <textarea v-model="redrawContext" rows="3"
-                      placeholder="Ngữ cảnh để AI vẽ (lấy tự động từ paragraphs xung quanh)..."
+                      placeholder="Ngữ cảnh để AI vẽ (tự lấy từ đoạn văn xung quanh)..."
                       class="pw-redraw-context"></textarea>
             <input v-model="redrawStyle" type="text"
-                   placeholder="Style: traditional Chinese ink painting, ..."
+                   placeholder="Phong cách: tranh thủy mặc cổ điển, nét rõ..."
                    class="pw-redraw-style"/>
             <button @click="redrawImage" :disabled="redrawing" class="pw-redraw-btn">
               {{ redrawing ? "🎨 Đang vẽ (~2 phút)..." : "🎨 Vẽ lại" }}
@@ -744,7 +778,7 @@ onMounted(async () => {
             </div>
 
             <pre class="pw-source-text" @mouseup="handleTextSelection"
-                 title="Tô chọn chữ Hán để thêm vào Wiki">{{ line.source_text }}</pre>
+                 title="Tô chọn chữ Hán để thêm vào Từ điển thuật ngữ">{{ line.source_text }}</pre>
 
             <textarea
               :value="getLineDraft(line)"
@@ -761,7 +795,7 @@ onMounted(async () => {
                 <option value="pending">⏳ Chờ</option>
                 <option value="auto">🤖 Tự</option>
                 <option value="draft">✏️ Nháp</option>
-                <option value="reviewed">👁 Review</option>
+                <option value="reviewed">👁 Đã soát</option>
                 <option value="approved">✅ Duyệt</option>
               </select>
               <button @click="saveLine(selectedRegion, line)"
@@ -774,7 +808,7 @@ onMounted(async () => {
         </div>
 
         <div v-else class="pw-empty">
-          Region này không có lines (vd: page_header, page_number).
+          Vùng này không có dòng chữ (ví dụ: đầu trang, số trang).
         </div>
       </div>
     </div>
@@ -787,7 +821,7 @@ onMounted(async () => {
         <div class="pw-compare-scan">
           <img v-if="selectedBook" :src="pageImageUrl"
                :key="`cmp-${selectedBook}-${selectedPage}`"
-               class="pw-compare-img" alt="Source page"/>
+               class="pw-compare-img" alt="Trang sách gốc"/>
         </div>
       </div>
 
@@ -868,15 +902,15 @@ onMounted(async () => {
               </div>
             </template>
           </template>
-          <div v-else class="pw-empty">Chưa có layout cho trang này.</div>
+          <div v-else class="pw-empty">Chưa có bố cục trang cho trang này.</div>
         </div>
       </div>
     </div>
 
-    <!-- AUTO MODE: batch translate with quality warnings -->
+    <!-- AUTO MODE: dịch hàng loạt theo trang kèm cảnh báo chất lượng -->
     <div class="pw-auto" v-else-if="viewMode === 'auto'">
       <div class="pw-auto-controls">
-        <h3>🤖 Auto-batch dịch sách</h3>
+        <h3>🤖 Dịch hàng loạt theo trang</h3>
         <div class="pw-auto-form">
           <label>Từ trang <input type="number" v-model.number="autoBatchStart" min="1" /></label>
           <label>Đến trang <input type="number" v-model.number="autoBatchEnd" min="1" /></label>
@@ -887,30 +921,30 @@ onMounted(async () => {
           <label class="pw-auto-check pw-auto-paid"
                  :class="{ 'pw-disabled': !translatorStatus?.paid_fallback_available }"
                  :title="translatorStatus?.paid_fallback_available
-                         ? 'Khi free chain fail → escalate sang DeepSeek paid ($0.27/M in, $1.10/M out)'
-                         : 'Cần add DeepSeek API key vào data/ai_keys.json hoặc tab ⚙️ Cài đặt'">
+                         ? 'Khi chuỗi dịch miễn phí gặp lỗi sẽ chuyển sang DeepSeek trả phí'
+                         : 'Cần thêm khóa DeepSeek vào tệp ai_keys.json hoặc tab Cài đặt'">
             <input type="checkbox" v-model="autoBatchAllowPaid"
                    :disabled="!translatorStatus?.paid_fallback_available" />
-            💰 Cho phép fallback DeepSeek paid
-            <span v-if="!translatorStatus?.paid_fallback_available" class="pw-no-key">(chưa có key)</span>
+            💰 Cho phép dự phòng DeepSeek trả phí
+            <span v-if="!translatorStatus?.paid_fallback_available" class="pw-no-key">(chưa có khóa)</span>
           </label>
           <button @click="runAutoBatch" :disabled="autoBatchRunning || !selectedBook"
                   class="pw-auto-run-btn">
-            {{ autoBatchRunning ? "⏳ Đang chạy..." : "▶ Chạy auto-batch" }}
+            {{ autoBatchRunning ? "⏳ Đang chạy..." : "▶ Chạy dịch hàng loạt" }}
           </button>
         </div>
         <p class="pw-auto-help">
-          ⚙️ Quy tắc <b>FIT</b> (đầu ra khớp nguyên bản): đủ số dòng, không rỗng, không trùng nguồn,
-          không còn ký tự Hán, độ dài hợp lý (0.5x ≤ ratio ≤ 6x), không có lời từ chối của AI.
+          ⚙️ Quy tắc <b>khớp chuẩn</b>: đủ số dòng, không rỗng, không trùng nguồn,
+          không còn ký tự Hán, độ dài hợp lý (0.5x ≤ tỷ lệ ≤ 6x), không có lời từ chối của AI.
         </p>
         <p v-if="translatorStatus" class="pw-auto-providers">
-          🔗 <b>Free chain</b>: {{ translatorStatus.free_chain?.join(" → ") }}
+          🔗 <b>Chuỗi dịch miễn phí</b>: {{ translatorStatus.free_chain?.join(" → ") }}
           <span v-if="translatorStatus.paid_fallback_available">
-            <br/>💰 <b>Paid fallback</b>: deepseek-chat (DeepSeek native) ·
-            <span class="pw-key-ok">✓ Key đã cấu hình</span>
+            <br/>💰 <b>Kênh dự phòng trả phí</b>: deepseek-chat (DeepSeek) ·
+            <span class="pw-key-ok">✓ Đã cấu hình khóa</span>
           </span>
           <span v-else>
-            <br/>⚠️ <span class="pw-key-missing">DeepSeek key chưa cấu hình</span> — thêm vào
+            <br/>⚠️ <span class="pw-key-missing">Chưa cấu hình khóa DeepSeek</span> — thêm vào
             <code>data/ai_keys.json["deepseek"]</code> hoặc qua tab ⚙️ Cài đặt
           </span>
         </p>
@@ -930,7 +964,7 @@ onMounted(async () => {
             </div>
           </div>
           <div class="pw-auto-stat" :class="{ 'pw-stat-good': autoBatchResult.summary.avg_fit_score >= 90 }">
-            <div class="pw-auto-stat-label">Điểm FIT</div>
+            <div class="pw-auto-stat-label">Điểm khớp</div>
             <div class="pw-auto-stat-value">{{ autoBatchResult.summary.avg_fit_score }}%</div>
           </div>
           <div class="pw-auto-stat" :class="{ 'pw-stat-bad': autoBatchResult.summary.total_errors > 0 }">
@@ -946,7 +980,7 @@ onMounted(async () => {
             <div class="pw-auto-stat-value">{{ autoBatchResult.summary.batch_elapsed_seconds }}s</div>
           </div>
           <div class="pw-auto-stat" :class="{ 'pw-stat-warn': autoBatchResult.summary.paid_pages_count > 0 }">
-            <div class="pw-auto-stat-label">Paid pages</div>
+            <div class="pw-auto-stat-label">Trang kênh trả phí</div>
             <div class="pw-auto-stat-value">{{ autoBatchResult.summary.paid_pages_count || 0 }}</div>
           </div>
           <div class="pw-auto-stat" :class="{ 'pw-stat-warn': (autoBatchResult.summary.total_cost_usd || 0) > 0 }">
@@ -962,15 +996,15 @@ onMounted(async () => {
           <thead>
             <tr>
               <th>Trang</th>
-              <th>Verdict</th>
+              <th>Kết quả kiểm</th>
               <th>Dòng</th>
-              <th>FIT</th>
+              <th>Khớp</th>
               <th>Lỗi</th>
-              <th>Warn</th>
+              <th>Cảnh báo</th>
               <th>Thời gian</th>
-              <th>Provider</th>
-              <th>Model</th>
-              <th>Cost</th>
+              <th>Nguồn dịch</th>
+              <th>Mô hình</th>
+              <th>Chi phí</th>
               <th>Vấn đề</th>
             </tr>
           </thead>
@@ -980,7 +1014,7 @@ onMounted(async () => {
               <td>
                 <button class="pw-auto-page-link"
                         @click="viewMode = 'compare'; selectedPage = p.page_num">
-                  p{{ p.page_num }}
+                  tr.{{ p.page_num }}
                 </button>
               </td>
               <td>
@@ -993,8 +1027,8 @@ onMounted(async () => {
               <td>{{ p.warn_count || 0 }}</td>
               <td>{{ p.elapsed_seconds }}s</td>
               <td class="pw-auto-provider">
-                <span v-if="p.provider === 'deepseek-native'" class="pw-prov-paid">💰 paid</span>
-                <span v-else-if="p.provider === 'openrouter'" class="pw-prov-free">free</span>
+                <span v-if="p.provider === 'deepseek-native'" class="pw-prov-paid">💰 trả phí</span>
+                <span v-else-if="p.provider === 'openrouter'" class="pw-prov-free">miễn phí</span>
                 <span v-else>—</span>
               </td>
               <td class="pw-auto-model">{{ p.model_used?.split("/").pop() || "—" }}</td>
@@ -1017,14 +1051,14 @@ onMounted(async () => {
       </div>
 
       <div v-if="autoBatchRunning" class="pw-auto-spinner">
-        Đang xử lý batch... có thể mất {{ Math.round((autoBatchEnd - autoBatchStart + 1) * 8) }}s
+        Đang xử lý hàng loạt... có thể mất {{ Math.round((autoBatchEnd - autoBatchStart + 1) * 8) }}s
       </div>
     </div>
 
     <!-- Term-catch modal -->
     <div v-if="termCatchVisible" class="pw-modal-backdrop" @click.self="closeTermCatch">
       <div class="pw-modal pw-term-modal">
-        <h3>📚 Thêm thuật ngữ vào Wiki</h3>
+        <h3>📚 Thêm thuật ngữ vào Từ điển</h3>
 
         <div class="pw-term-selected">
           <label>Chữ Hán bạn chọn:</label>
@@ -1033,7 +1067,7 @@ onMounted(async () => {
 
         <!-- Existing matches -->
         <div v-if="termCatchLookup?.matches?.length" class="pw-term-existing">
-          <label>⚠ Đã có {{ termCatchLookup.matches.length }} concept tương tự trong Wiki:</label>
+          <label>⚠ Đã có {{ termCatchLookup.matches.length }} mục từ tương tự trong Từ điển:</label>
           <div v-for="m in termCatchLookup.matches.slice(0, 5)" :key="m.concept_id"
                class="pw-term-existing-card">
             <div class="pw-term-existing-head">
@@ -1046,7 +1080,7 @@ onMounted(async () => {
         </div>
 
         <div v-else-if="termCatchLookup" class="pw-term-new">
-          <em>✨ Chưa có trong Wiki — thêm mới:</em>
+          <em>✨ Chưa có trong Từ điển — thêm mới:</em>
         </div>
 
         <!-- Add form -->
@@ -1059,7 +1093,7 @@ onMounted(async () => {
           <textarea v-model="termCatchForm.short_note" rows="2"
                     placeholder="Giải thích 1-2 câu về thuật ngữ..."></textarea>
 
-          <label>Aliases (cách dịch khác, cách viết tắt):</label>
+          <label>Tên gọi khác (cách dịch khác, viết tắt):</label>
           <input v-model="termCatchForm.aliases" type="text"
                  placeholder="vd: Mai Hoa Dịch Số, Mai Hoa Số"/>
         </div>
@@ -1068,10 +1102,10 @@ onMounted(async () => {
         <div v-if="termCatchResult" class="pw-term-result"
              :class="termCatchResult.action === 'created' ? 'success' : 'info'">
           <template v-if="termCatchResult.action === 'created'">
-            ✅ Đã thêm "{{ termCatchResult.canonical_vi }}" (#{{ termCatchResult.concept_id }}) vào Wiki
+            ✅ Đã thêm "{{ termCatchResult.canonical_vi }}" (#{{ termCatchResult.concept_id }}) vào Từ điển
           </template>
           <template v-else-if="termCatchResult.action === 'exists'">
-            ℹ Concept đã tồn tại: #{{ termCatchResult.concept_id }} — {{ termCatchResult.canonical_vi }}
+            ℹ Mục từ đã tồn tại: #{{ termCatchResult.concept_id }} — {{ termCatchResult.canonical_vi }}
           </template>
           <template v-else-if="termCatchResult.status === 'error'">
             ❌ {{ termCatchResult.message }}
@@ -1083,7 +1117,7 @@ onMounted(async () => {
           <button @click="saveTermCatch"
                   :disabled="termCatchSaving || !termCatchForm.canonical_vi.trim()"
                   class="pw-modal-save">
-            {{ termCatchSaving ? "Đang lưu..." : "💾 Lưu vào Wiki" }}
+            {{ termCatchSaving ? "Đang lưu..." : "💾 Lưu vào Từ điển" }}
           </button>
         </div>
       </div>
@@ -1096,22 +1130,23 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   height: 85vh;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: var(--read-bg, #1d1813);
+  color: var(--read-text, #e9dcc6);
   border-radius: 8px;
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.22));
   overflow: hidden;
 }
 
 .pw-header {
-  background: #1e293b;
+  background: var(--read-bg-soft, #241d16);
   padding: 0.8rem 1.2rem;
-  border-bottom: 1px solid #334155;
+  border-bottom: 1px solid var(--read-border, rgba(201, 161, 74, 0.22));
 }
 
 .pw-header h2 {
   margin: 0 0 0.5rem;
   font-size: 1.1rem;
-  color: #f9a8d4;
+  color: var(--read-heading, #f3e6c8);
 }
 
 .pw-title-row {
@@ -1123,26 +1158,26 @@ onMounted(async () => {
 }
 
 .pw-back-btn {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid #475569;
-  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.3));
+  color: var(--read-text, #e9dcc6);
   padding: 0.4rem 0.75rem;
   border-radius: 6px;
   font-size: 0.82rem;
   cursor: pointer;
   font-weight: 500;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .pw-back-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: #64748b;
+  background: rgba(201, 161, 74, 0.14);
+  border-color: var(--read-rule, #c9a14a);
 }
 
 .pw-title {
   margin: 0;
   font-size: 1.05rem;
-  color: #f9a8d4;
+  color: var(--read-heading, #f3e6c8);
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -1151,22 +1186,22 @@ onMounted(async () => {
 
 .pw-title strong {
   font-weight: 600;
-  color: #f0e6ff;
+  color: var(--read-heading, #f3e6c8);
 }
 
 .pw-zh {
   font-family: "Source Han Serif SC", "Songti SC", serif;
   font-weight: normal;
   font-size: 0.92rem;
-  color: rgba(200, 180, 240, 0.75);
+  color: var(--read-han, #d9b977);
 }
 
 .pw-stage-badge {
   font-size: 0.74rem;
   padding: 0.18rem 0.55rem;
   border-radius: 999px;
-  background: rgba(168, 124, 255, 0.2);
-  color: #d8c7ff;
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.16));
+  color: var(--read-han, #d9b977);
   font-weight: 500;
 }
 
@@ -1221,7 +1256,7 @@ onMounted(async () => {
 .pw-pane h3 {
   margin: 0 0 0.6rem;
   font-size: 0.95rem;
-  color: #c084fc;
+  color: var(--read-han, #d9b977);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -1260,7 +1295,7 @@ onMounted(async () => {
   background-color: rgba(102, 102, 102, 0.10);
   pointer-events: all;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 0.15s ease, border-width 0.15s ease, box-shadow 0.15s ease;
   box-sizing: border-box;
 }
 
@@ -1293,7 +1328,7 @@ onMounted(async () => {
   background: rgba(251, 191, 36, 0.10);
   pointer-events: all;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
   box-sizing: border-box;
 }
 
@@ -1328,8 +1363,8 @@ onMounted(async () => {
 }
 
 .pw-region-card.active {
-  border-left-color: #c084fc;
-  background: #2a1b4a;
+  border-left-color: var(--read-rule, #c9a14a);
+  background: rgba(201, 161, 74, 0.12);
 }
 
 .pw-region-head {
@@ -1396,8 +1431,8 @@ onMounted(async () => {
 }
 
 .pw-line-item.active {
-  background: #4c1d95;
-  color: white;
+  background: rgba(201, 161, 74, 0.24);
+  color: var(--read-heading, #f3e6c8);
 }
 
 .pw-line-num {
@@ -1493,8 +1528,8 @@ onMounted(async () => {
 }
 
 .pw-line-edit-num {
-  background: #4c1d95;
-  color: white;
+  background: rgba(201, 161, 74, 0.24);
+  color: var(--read-heading, #f3e6c8);
   padding: 0.1rem 0.45rem;
   border-radius: 3px;
   font-weight: 700;
@@ -1552,13 +1587,13 @@ onMounted(async () => {
 }
 
 .pw-save-btn {
-  background: linear-gradient(135deg, #6b21a8, #9333ea);
-  color: white;
+  background: linear-gradient(135deg, #c9a14a, #a67c2e);
+  color: #1c140a;
   border: none;
   padding: 0.35rem 0.85rem;
   border-radius: 3px;
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -1634,7 +1669,7 @@ onMounted(async () => {
 .pw-redraw-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-  background: linear-gradient(135deg, #6b21a8, #9333ea);
+  background: linear-gradient(135deg, #6b6154, #524a40);
 }
 
 .pw-redrawn-grid {
@@ -1869,7 +1904,7 @@ onMounted(async () => {
   border: none;
   font-size: 0.85rem;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
 }
 
 .pw-modal-cancel {
@@ -1911,22 +1946,22 @@ onMounted(async () => {
 .pw-view-toggle button {
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.72));
   padding: 0.4rem 0.85rem;
   font-size: 0.8rem;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .pw-view-toggle button:hover {
-  background: #334155;
-  color: #e2e8f0;
+  background: rgba(201, 161, 74, 0.14);
+  color: var(--read-heading, #f3e6c8);
 }
 
 .pw-view-toggle button.active {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
-  color: #fff;
-  font-weight: 600;
+  background: linear-gradient(135deg, #c9a14a, #a67c2e);
+  color: #1c140a;
+  font-weight: 700;
 }
 
 /* ============================================================
@@ -2436,12 +2471,12 @@ onMounted(async () => {
   justify-content: center;
   padding: 4rem 2rem;
   text-align: center;
-  background: linear-gradient(180deg, rgba(168, 124, 255, 0.04), rgba(255, 180, 60, 0.06));
-  border: 2px dashed rgba(255, 180, 60, 0.3);
+  background: linear-gradient(180deg, rgba(201, 161, 74, 0.05), rgba(201, 161, 74, 0.1));
+  border: 2px dashed rgba(201, 161, 74, 0.35);
   border-radius: 16px;
   margin: 2rem auto;
   max-width: 720px;
-  color: #e0d3ff;
+  color: var(--read-text, #e9dcc6);
 }
 
 .pw-empty-icon {
@@ -2458,7 +2493,7 @@ onMounted(async () => {
 .pw-empty-ocr h3 {
   margin: 0 0 1rem;
   font-size: 1.4rem;
-  color: #ffd88a;
+  color: var(--accent-gold, #e8c95a);
   font-weight: 600;
 }
 
@@ -2467,39 +2502,39 @@ onMounted(async () => {
   line-height: 1.55;
   margin: 0.5rem 0;
   max-width: 540px;
-  color: rgba(220, 200, 240, 0.85);
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.85));
 }
 
 .pw-empty-ocr strong {
-  color: #f0e6ff;
+  color: var(--read-heading, #f3e6c8);
   font-weight: 600;
 }
 
 .pw-empty-help {
-  background: rgba(168, 124, 255, 0.1);
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.1));
   padding: 0.85rem 1.2rem;
   border-radius: 8px;
-  border-left: 3px solid rgba(168, 124, 255, 0.5);
+  border-left: 3px solid var(--read-rule, #c9a14a);
 }
 
 .pw-empty-hint {
   font-size: 0.85rem !important;
-  color: rgba(220, 200, 240, 0.6) !important;
+  color: var(--read-text-faint, rgba(233, 220, 198, 0.6)) !important;
   font-style: italic;
 }
 
 .pw-back-btn-large {
   margin-top: 1.5rem;
   padding: 0.8rem 1.6rem;
-  background: linear-gradient(135deg, #ffb74d, #ff9800);
-  color: #2a1a05;
+  background: linear-gradient(135deg, #c9a14a, #a67c2e);
+  color: #1c140a;
   border: none;
   border-radius: 10px;
   font-weight: 700;
   font-size: 1rem;
   cursor: pointer;
-  transition: all 0.18s ease;
-  box-shadow: 0 4px 12px rgba(255, 180, 60, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 4px 12px rgba(201, 161, 74, 0.25);
 }
 
 .pw-back-btn-large:hover {

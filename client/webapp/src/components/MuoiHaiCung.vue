@@ -123,38 +123,40 @@ const nhomKhac = c => Object.entries(VI_SAO)
 </script>
 
 <style scoped>
-.mhc { margin: 32px 0; padding: 20px; border-radius: 8px; background: var(--read-surface); border: 1px solid var(--read-border); }
-.mhc h3 { margin: 0 0 4px; color: var(--read-heading); }
-.mhc-dan, .mhc-phu { color: var(--read-text-dim); font-size: 0.92em; }
-.mhc-giup { padding: 10px 12px; border-left: 3px solid var(--read-heading); color: var(--read-text); }
+.mhc { margin: 28px 0; padding: 20px 0 0; border-top: 1px solid var(--read-border); background: transparent; color: var(--read-text); }
+.mhc h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 1.25rem; color: var(--read-heading); }
+.mhc-dan, .mhc-phu { color: var(--read-text-dim); font-size: 0.9375rem; line-height: 1.6; }
+.mhc-giup { padding: 10px 12px; border-left: 2px solid var(--read-heading); color: var(--read-text); background: var(--read-cite-bg); }
 .mhc-giup a { color: var(--read-heading); font-weight: 600; white-space: nowrap; }
-.mhc-cung { border-top: 1px solid var(--read-rule); }
-.mhc-cung > summary { cursor: pointer; padding: 12px 4px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
-.mhc-cung > summary:focus-visible, .mhc-them:focus-visible { outline: 2px solid var(--read-heading); outline-offset: 2px; }
-.mhc-ten { font-weight: 700; color: var(--read-heading); }
+.mhc-cung { border-top: 1px solid var(--read-border); }
+.mhc-cung:last-of-type { border-bottom: 1px solid var(--read-border); }
+.mhc-cung > summary { cursor: pointer; padding: 14px 4px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.mhc-cung > summary:focus-visible, .mhc-them:focus-visible { outline: 2px solid var(--read-rule); outline-offset: 2px; }
+.mhc-ten { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--read-heading); }
 .mhc-noi { flex: 1 1 180px; }
-.mhc-sao { color: var(--read-text-dim); font-size: 0.92em; }
-.mhc-than { padding: 0 4px 16px; max-width: 70ch; }
+.mhc-sao { color: var(--read-text-dim); font-size: 0.9rem; }
+.mhc-than { padding: 0 4px 18px; max-width: 70ch; }
 .mhc-than ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-.mhc-dd { margin: 0 0 18px; padding: 12px 14px; border: 1px solid var(--read-border); border-radius: 6px; }
-.mhc-dd h4 { margin: 0 0 6px; font-size: 0.95em; color: var(--read-heading); }
+.mhc-dd { margin: 0 0 18px; padding: 12px 14px; border-left: 2px solid var(--read-rule); background: var(--read-bg-soft); border-radius: 0 6px 6px 0; }
+.mhc-dd h4 { margin: 0 0 6px; font-family: var(--font-display); font-size: 0.95rem; color: var(--read-heading); }
 .mhc-dd summary { cursor: pointer; padding: 6px 0; }
 .mhc-dd p { margin: 4px 0 8px; padding-left: 16px; font-size: 0.92em; overflow-wrap: anywhere; }
-.mhc-dd .mhc-vs { margin-left: 16px; padding: 6px 10px; background: var(--read-bg-soft); border-radius: 6px; }
-.mhc-goc { margin: 0 0 14px; padding: 8px 14px; border: 1px solid var(--read-border); border-radius: 6px; }
+.mhc-dd .mhc-vs { margin-left: 16px; padding: 6px 10px; background: var(--read-cite-bg); border-radius: 4px; }
+.mhc-goc { margin: 0 0 16px; padding: 6px 0 6px 14px; border-left: 2px solid var(--read-border); }
 .mhc-goc > summary { cursor: pointer; padding: 6px 0; font-weight: 600; color: var(--read-heading); }
 .mhc-goc p { max-width: 70ch; }
 .mhc-phai { color: var(--read-text-dim); font-size: 0.88em; }
 .mhc-khacy { display: block; padding-left: 16px; }
 .mhc-dong { display: block; }
 .mhc-rieng { display: block; font-size: 0.82em; font-weight: 600; color: var(--read-heading); }
-.mhc-nhan { display: inline-block; margin-right: 4px; padding: 0 6px; border: 1px solid var(--read-border); border-radius: 4px; font-size: 0.8em; color: var(--read-text-dim); }
-.mhc-nguon { font-size: 0.85em; color: var(--read-text-dim); margin-top: 2px; }
+.mhc-nhan { display: inline-block; margin-right: 6px; padding: 0 6px; border: 1px solid var(--read-border); border-radius: 4px; font-size: 0.78em; color: var(--read-text-dim); }
+.mhc-nguon { font-size: 0.875rem; color: var(--read-text-dim); margin-top: 2px; }
 .mhc-nguon > summary { cursor: pointer; }
-.mhc-nguon blockquote { margin: 6px 0 0; padding: 8px 12px; background: var(--read-bg-soft); border-radius: 6px; color: var(--read-text); overflow-wrap: anywhere; }
+.mhc-nguon blockquote { margin: 6px 0 0; padding: 8px 12px; background: var(--read-bg-soft); border-left: 2px solid var(--read-cite-accent); border-radius: 0 4px 4px 0; color: var(--read-text); overflow-wrap: anywhere; }
 .mhc-khac { margin-top: 12px; }
 .mhc-khac p { margin: 10px 0 0; }
-.mhc-nhac { background: var(--read-bg-soft); border-radius: 6px; padding: 8px 12px; font-size: 0.92em; }
+.mhc-nhac { background: var(--read-note-bg); border-left: 2px solid var(--read-note-accent); border-radius: 0 4px 4px 0; padding: 8px 12px; font-size: 0.92em; }
 .mhc-them { margin-top: 12px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--read-border); border-radius: 6px; background: transparent; color: var(--read-text); cursor: pointer; }
+.mhc-them:hover { border-color: var(--read-rule); color: var(--read-heading); }
 .mhc-soi { margin: 14px 0 0; font-style: italic; }
 </style>

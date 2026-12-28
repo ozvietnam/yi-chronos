@@ -28,6 +28,7 @@ import api.gio_sinh
 import api.hoang_cuc
 import api.sync
 import api.thiet_ban
+import api.topup
 import api.tu_vi_3layer
 import api.tu_vi_routes
 from api.main import app
@@ -43,6 +44,7 @@ _ROUTERS = {
     "hoang_cuc": api.hoang_cuc.router,
     "sync": api.sync.router,
     "thiet_ban": api.thiet_ban.router,
+    "topup": api.topup.router,
     "tu_vi_3layer": api.tu_vi_3layer.router,
     "tu_vi_routes": api.tu_vi_routes.router,
 }

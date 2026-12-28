@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-28T08:47:30Z",
+  "updatedAt": "2026-12-28T09:50:00Z",
   "licensePolicy": "PUBLIC-DOMAIN-ONLY",
   "maxInFlightWaves": 1,
   "waves": [
@@ -228,8 +228,8 @@
       "targetRules": 45,
       "targetCards": 36,
       "executable": true,
-      "status": "DISPATCHED",
-      "dataPrNumber": null,
+      "status": "DONE",
+      "dataPrNumber": 141,
       "dispatchMessageId": "01a2bbd4-27f6-7642-a54f-910ac49e5c4f",
       "liveNotebooks": [
         {
@@ -270,12 +270,12 @@
           "verifiedVia": "browser_subagent:host_facts:final_step_27"
         }
       ],
-      "completedAt": null,
+      "completedAt": "2026-12-28T09:50:00Z",
       "stats": {
-        "lexicon": 0,
-        "rules": 0,
-        "cards": 0,
-        "homonymPairs": 0
+        "lexicon": 90,
+        "rules": 45,
+        "cards": 36,
+        "homonymPairs": 6
       }
     }
   ],
@@ -569,7 +569,7 @@
       "allowLocalBookUpload": false,
       "allowCanonicalUrlIngest": true,
       "allowNotebookLmIngest": true,
-      "status": "DISPATCHED",
+      "status": "DONE",
       "legalBasis": "Bản Minh An (2014–2018) -> khóa tải PDF cục bộ, thay bằng nguyên bản 玉匣記 (cổ lịch trạch nhật).",
       "canonicalSubstitute": "玉匣記 (zh.wikisource.org)",
       "unlockDate": null
@@ -633,7 +633,7 @@
       "allowLocalBookUpload": false,
       "allowCanonicalUrlIngest": true,
       "allowNotebookLmIngest": true,
-      "status": "DISPATCHED",
+      "status": "DONE",
       "legalBasis": "Bản PDF Việt chưa rõ dịch giả -> khóa tải PDF cục bộ, thay bằng 黃帝宅經, 陽宅闡要, 陽宅指南, 葬書.",
       "canonicalSubstitute": "黃帝宅經, 陽宅闡要, 陽宅指南, 葬書",
       "unlockDate": null
@@ -649,7 +649,7 @@
       "allowLocalBookUpload": false,
       "allowCanonicalUrlIngest": true,
       "allowNotebookLmIngest": true,
-      "status": "DISPATCHED",
+      "status": "DONE",
       "legalBasis": "Bản OCR hiện đại không rõ năm mất tác giả -> khóa tải PDF cục bộ, thay bằng 玉匣記 & cổ tịch lập thành.",
       "canonicalSubstitute": "玉匣記 (zh.wikisource.org)",
       "unlockDate": null
@@ -713,7 +713,7 @@
       "allowLocalBookUpload": false,
       "allowCanonicalUrlIngest": true,
       "allowNotebookLmIngest": true,
-      "status": "DISPATCHED",
+      "status": "DONE",
       "legalBasis": "Bản Xuân Cang hiện đại -> khóa tải PDF cục bộ, thay bằng nguyên bản 河洛精蘊 (Giang Vĩnh, đời Thanh).",
       "canonicalSubstitute": "河洛精蘊 & 皇極經世 (卷十一..十二)",
       "unlockDate": null
@@ -1017,7 +1017,7 @@
       "allowLocalBookUpload": true,
       "allowCanonicalUrlIngest": true,
       "allowNotebookLmIngest": true,
-      "status": "DISPATCHED",
+      "status": "DONE",
       "legalBasis": "L. Dow Balliett (1847–1929), xuất bản 1908 — Public Domain toàn cầu (97 năm sau mất).",
       "canonicalSubstitute": "OpenLibrary OL18052714W + OCR 1917 nội bộ (trên Mac)",
       "unlockDate": null
@@ -1049,7 +1049,7 @@
       "allowLocalBookUpload": false,
       "allowCanonicalUrlIngest": true,
       "allowNotebookLmIngest": true,
-      "status": "DISPATCHED",
+      "status": "DONE",
       "legalBasis": "Tác giả mất 1936 (Public Domain gốc 1926), nhưng file OCR cục bộ có trang tái bản 1959 -> khóa upload file OCR 1959, chỉ đối chiếu phương pháp Chaldean gốc 1926.",
       "canonicalSubstitute": "Tóm tắt phương pháp Chaldean gốc 1926 (khóa file tái bản 1959)",
       "unlockDate": null

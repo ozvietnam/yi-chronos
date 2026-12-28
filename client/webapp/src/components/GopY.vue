@@ -39,14 +39,16 @@ async function gui() {
 </template>
 
 <style scoped>
-.gy { padding: 18px 20px; border: 1px solid var(--read-border); border-radius: 10px; background: var(--read-surface); color: var(--read-text); }
-.gy h3 { margin: 0 0 10px; color: var(--read-heading); }
-.gy-muc { display: flex; flex-wrap: wrap; gap: 8px; }
-.gy button { min-height: 44px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--read-border); background: var(--read-bg-soft); color: var(--read-text); font: inherit; cursor: pointer; }
-.gy button.on, .gy .gy-gui { border-color: var(--read-rule); color: var(--read-heading); font-weight: 600; }
-.gy label { display: block; margin-top: 12px; }
+.gy { padding: 20px 0 6px; border-top: 1px solid var(--read-border); background: transparent; color: var(--read-text); }
+.gy h3 { margin: 0 0 12px; font-family: var(--font-display); font-size: 1.1rem; color: var(--read-heading); }
+.gy-muc { display: inline-flex; flex-wrap: nowrap; border: 1px solid var(--read-border); border-radius: 8px; overflow: hidden; }
+.gy-muc button { min-height: 44px; padding: 8px 16px; border: 0; border-right: 1px solid var(--read-border); border-radius: 0; background: transparent; color: var(--read-text); font: inherit; font-size: 0.9rem; cursor: pointer; }
+.gy-muc button:last-child { border-right: 0; }
+.gy-muc button.on { background: var(--read-cite-bg); color: var(--read-heading); font-weight: 700; }
+.gy .gy-gui { margin-top: 8px; min-height: 44px; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent-gold); background: var(--accent-gold); color: var(--bg-app); font: inherit; font-weight: 700; cursor: pointer; }
+.gy label { display: block; margin-top: 12px; font-size: 0.9rem; color: var(--read-text-dim); }
 .gy textarea { display: block; width: 100%; margin-top: 6px; padding: 10px; font: inherit; font-size: 16px; color: var(--read-text); background: var(--read-bg-soft); border: 1px solid var(--read-border); border-radius: 8px; box-sizing: border-box; }
-.gy-phu { font-size: 0.9rem; color: var(--read-text-dim); }
+.gy-phu { font-size: 0.875rem; color: var(--read-text-dim); }
 .gy-hong { color: var(--accent-red); }
-.gy-xong { margin: 0; }
+.gy-xong { margin: 0; color: var(--read-note-accent); }
 </style>

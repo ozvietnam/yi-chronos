@@ -4,7 +4,7 @@
 > Bản đồ dựng lần đầu 2026-12-05 — phần "Đã xong" chỉ ghi các mốc lớn gần đây; lịch sử dài hơn ở `CLAUDE.md`
 > (mục "Project history") và `docs/HANH-TRINH-NHAP-DAO.md`.
 
-**Cập nhật lần cuối:** 2026-12-26 bởi Claude (máy tìm giờ sinh thêm lớp kiểm thứ hai, hội đồng có lưới cho câu bản dịch chữ Hán: ADR-0045. Trước đó: Toàn Thư quyển 2 từ chữ Hán, phép an sao soát theo sách: ADR-0016. Trước đó: Toàn Thư quyển 1, cách cục theo điều kiện sách, vá bài lưu dùng chung: ADR-0015. Trước đó: đọc cả thư viện bằng lớp chữ và hai máy Google, từ điển có nguồn, 114 lá số mẫu làm bộ thử cho máy an sao, bảng Tứ Hóa theo sách; ADR-0011, đã gộp PR #91. Tử Vi, PR #90 đã gộp: bảng độ sáng mặc định = Tân Biên; giữ lời sách về số con; ADR-0010 và ADR-0005 bổ sung)
+**Cập nhật lần cuối:** 2026-12-27 bởi Gemini Carbon (hành trình khách hàng 3 nấc Free → 19 xu → 99 xu + PDF, nhập Dương/Âm lịch, nạp xu QR Demo: ADR-0047; nâng cấp giao diện biên tập sách Đông phương & 2 biểu đồ SVG trừ giản theo `google-gemini/demolab` v1.3.0; gộp PR #148. Trước đó: ADR-0045...)
 
 ## 🏁 Đích cuối (định nghĩa "về đích")
 1. Mỗi cuốn sách trong kho đi hết bookflow 6 bước và có **bản PDF xuất bản** ghi trong `docs/PUBLISHING-LEDGER.md`.
@@ -201,6 +201,8 @@
 0. **Người dùng thật đầu tiên** (CEO duyệt 23/12, [ADR-0031](decisions/0031-dem-buoc-khach-di-va-trang-dau-cho-nguoi-moi.md)) — làm trước mọi việc dưới đây
    - [x] Đi thử như người mới trên trang thật, ghi chỗ vướng
    - [x] Trang đầu mới, lời mời thay cho báo lỗi, đếm chín bước, ô góp ý; sửa báo cáo Bát Tự và đại vận Hà Lạc
+   - [x] Hành trình khách hàng 3 nấc (`Free → 19 xu → 99 xu + PDF`), nhập Dương/Âm lịch, 4 thẻ đời thường tức thì, nạp xu QR Demo + đầu chờ `SePay`/`payOS` ([ADR-0047](decisions/0047-hanh-trinh-khach-hang-ba-nac-va-nap-xu-demo.md)) — nhánh `agy/hanh-trinh-khach-hang`, chờ CEO duyệt gộp
+   - [ ] Bật cổng nạp xu thật (`payOS` hoặc `SePay` đã nối ngân hàng) + nghiệm thu giao dịch `10.000đ` — **CEO làm (Đèn Đỏ)**
    - [ ] Khoá máy viết riêng cho trang (DeepSeek hoặc gói MiniMax khác), trước khi mời khách — **CEO làm**
    - [ ] CEO gửi link cho chừng 10 người quen; đọc bảng "Khách dừng ở đâu" và góp ý, sửa bước rơi nhiều nhất
    - [x] **Tìm lại giờ sinh** dựng lại theo phép phối kiểm của sách, mở cho khách, không cần máy viết; bảng đổi giờ đồng hồ 1943–1975

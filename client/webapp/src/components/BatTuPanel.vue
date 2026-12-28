@@ -1896,11 +1896,11 @@ function formatSolarDateTime(iso) {
 /* Extreme Pattern (Tòng / Hóa Khí / Five Special) — edge case */
 .lg-extreme {
   border-left: 3px solid #fbbf24 !important;
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(167, 139, 250, 0.06));
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), var(--read-cite-bg, rgba(201, 161, 74, 0.12)));
   position: relative;
 }
 .lg-extreme[data-type="special"] { border-left-color: #fbbf24 !important; }
-.lg-extreme[data-type="hoa"] { border-left-color: #c4b5fd !important; background: linear-gradient(135deg, rgba(167, 139, 250, 0.1), rgba(91, 229, 211, 0.06)); }
+.lg-extreme[data-type="hoa"] { border-left-color: var(--read-heading, #f3e6c8) !important; background: linear-gradient(135deg, var(--read-cite-bg, rgba(201, 161, 74, 0.12)), rgba(91, 229, 211, 0.06)); }
 .lg-extreme[data-type="tong"] { border-left-color: #f8b4d9 !important; background: linear-gradient(135deg, rgba(245, 130, 175, 0.1), rgba(232, 201, 90, 0.06)); }
 
 .lg-extreme-trio {
@@ -1981,7 +1981,7 @@ function formatSolarDateTime(iso) {
 .lg-warn strong { display: block; color: #d65a4a; font-size: 13px; margin-bottom: 3px; }
 .lg-warn p { margin: 0; font-size: 12.5px; }
 
-.lg-thong-quan { border-left-color: rgba(167, 139, 250, 0.5); }
+.lg-thong-quan { border-left-color: var(--read-border, rgba(201, 161, 74, 0.34)); }
 
 .lg-stars {
   list-style: none;
@@ -2070,34 +2070,34 @@ function formatSolarDateTime(iso) {
   gap: 6px;
 }
 .ln-trigger-btn {
-  background: linear-gradient(135deg, rgba(167, 139, 250, 0.18), rgba(94, 234, 212, 0.14));
-  border-color: rgba(167, 139, 250, 0.4);
-  color: #c4b5fd;
+  background: linear-gradient(135deg, var(--read-cite-bg, rgba(201, 161, 74, 0.12)), rgba(94, 234, 212, 0.14));
+  border-color: var(--read-border, rgba(201, 161, 74, 0.34));
+  color: var(--read-heading, #f3e6c8);
   font-weight: 600;
   letter-spacing: 0.2px;
 }
 .ln-trigger-btn:hover:not(:disabled) {
   filter: brightness(1.18);
-  border-color: rgba(167, 139, 250, 0.7);
+  border-color: var(--read-border, rgba(201, 161, 74, 0.34));
 }
 
 .ln-h {
-  color: #c4b5fd;
+  color: var(--read-heading, #f3e6c8);
   font-size: 14px;
-  border-top: 1px dashed rgba(167, 139, 250, 0.3);
+  border-top: 1px dashed var(--read-border, rgba(201, 161, 74, 0.34));
   padding-top: 18px;
   margin-top: 22px;
 }
 .ln-ganzhi {
-  color: #c4b5fd;
-  background: rgba(167, 139, 250, 0.12);
+  color: var(--read-heading, #f3e6c8);
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   padding: 2px 8px;
   border-radius: 3px;
   font-weight: 700;
 }
 
 .ln-overall {
-  border-left-color: rgba(167, 139, 250, 0.55);
+  border-left-color: var(--read-border, rgba(201, 161, 74, 0.34));
 }
 .ln-overall[data-verdict="thuận"] { border-left-color: rgba(90, 176, 122, 0.7); background: rgba(90, 176, 122, 0.06); }
 .ln-overall[data-verdict="thuận nhẹ"] { border-left-color: rgba(90, 176, 122, 0.5); background: rgba(90, 176, 122, 0.04); }
@@ -2136,7 +2136,7 @@ function formatSolarDateTime(iso) {
   background: rgba(255, 255, 255, 0.03);
   padding: 8px 10px;
   border-radius: 4px;
-  border-left: 2px solid rgba(167, 139, 250, 0.35);
+  border-left: 2px solid var(--read-border, rgba(201, 161, 74, 0.34));
 }
 .ln-pillar-cell header {
   display: flex;
@@ -2144,7 +2144,7 @@ function formatSolarDateTime(iso) {
   gap: 6px;
   margin-bottom: 5px;
 }
-.ln-pillar-cell header strong { font-size: 12px; color: #c4b5fd; }
+.ln-pillar-cell header strong { font-size: 12px; color: var(--read-heading, #f3e6c8); }
 .ln-pillar-cell header small { font-size: 10.5px; color: var(--accent-gold-soft, #f5e6b1); font-family: ui-monospace, monospace; }
 .ln-inter-row {
   display: flex;
@@ -2174,7 +2174,7 @@ function formatSolarDateTime(iso) {
 
 .ln-vs-dv { border-left-color: rgba(94, 234, 212, 0.5); }
 
-.ln-luu-nguyet { border-left-color: rgba(167, 139, 250, 0.5); }
+.ln-luu-nguyet { border-left-color: var(--read-border, rgba(201, 161, 74, 0.34)); }
 .ln-month-legend {
   font-size: 11px !important;
   color: var(--text-muted, rgba(230, 238, 245, 0.55));
@@ -2213,7 +2213,7 @@ function formatSolarDateTime(iso) {
   justify-content: space-between;
   gap: 5px;
 }
-.ln-month-cell header strong { font-size: 11px; color: #c4b5fd; }
+.ln-month-cell header strong { font-size: 11px; color: var(--read-heading, #f3e6c8); }
 .ln-month-cell header small { font-size: 9.5px; color: var(--text-muted, rgba(230, 238, 245, 0.5)); font-style: italic; }
 .ln-month-gz {
   font-weight: 700;
@@ -2231,7 +2231,7 @@ function formatSolarDateTime(iso) {
   font-style: italic;
 }
 
-.ln-bo { border-left-color: rgba(167, 139, 250, 0.6); }
+.ln-bo { border-left-color: var(--read-border, rgba(201, 161, 74, 0.34)); }
 
 /* ── Hôn Nhân section ──────────────────────────────────────────────────── */
 .hn-trigger-section, .sn-trigger-section {
@@ -2490,7 +2490,7 @@ function formatSolarDateTime(iso) {
   gap: 6px;
 }
 .hl-trigger-btn {
-  background: linear-gradient(135deg, rgba(244, 114, 182, 0.18), rgba(167, 139, 250, 0.16));
+  background: linear-gradient(135deg, rgba(244, 114, 182, 0.18), var(--read-cite-bg, rgba(201, 161, 74, 0.12)));
   border-color: rgba(244, 114, 182, 0.4);
   color: #f9a8d4;
   font-weight: 600;
@@ -2521,7 +2521,7 @@ function formatSolarDateTime(iso) {
   border-radius: 6px;
   border-left: 3px solid rgba(244, 114, 182, 0.4);
 }
-.hl-quai-cell.hl-tien { border-left-color: rgba(167, 139, 250, 0.55); background: rgba(167, 139, 250, 0.05); }
+.hl-quai-cell.hl-tien { border-left-color: var(--read-border, rgba(201, 161, 74, 0.34)); background: var(--read-cite-bg, rgba(201, 161, 74, 0.12)); }
 .hl-quai-cell.hl-hau { border-left-color: rgba(245, 230, 177, 0.55); background: rgba(245, 230, 177, 0.05); }
 .hl-quai-cell header {
   margin-bottom: 8px;
@@ -2542,7 +2542,7 @@ function formatSolarDateTime(iso) {
   color: var(--accent-gold-soft, #f5e6b1);
   font-family: "Songti SC", "Noto Serif CJK SC", serif;
 }
-.hl-quai-cell.hl-tien header strong { color: #c4b5fd; }
+.hl-quai-cell.hl-tien header strong { color: var(--read-heading, #f3e6c8); }
 .hl-quai-cell header small {
   color: var(--text-muted, rgba(230, 238, 245, 0.5));
   font-size: 11px;
@@ -2577,7 +2577,7 @@ function formatSolarDateTime(iso) {
   font-style: italic;
 }
 
-.hl-compare { border-left-color: rgba(167, 139, 250, 0.55); }
+.hl-compare { border-left-color: var(--read-border, rgba(201, 161, 74, 0.34)); }
 .hl-compare[data-pattern="tỷ hòa"], .hl-compare[data-pattern="Tiên sinh Hậu"] {
   border-left-color: rgba(90, 176, 122, 0.65) !important;
   background: rgba(90, 176, 122, 0.06);
@@ -2630,7 +2630,7 @@ function formatSolarDateTime(iso) {
   font-size: 11.5px;
   border-left: 2px solid transparent;
 }
-.hl-stages li[data-hexagram="tien"] { border-left-color: rgba(167, 139, 250, 0.35); }
+.hl-stages li[data-hexagram="tien"] { border-left-color: var(--read-border, rgba(201, 161, 74, 0.34)); }
 .hl-stages li[data-hexagram="hau"] { border-left-color: rgba(245, 230, 177, 0.35); }
 .hl-stages li.is-nd {
   background: rgba(245, 230, 177, 0.06);

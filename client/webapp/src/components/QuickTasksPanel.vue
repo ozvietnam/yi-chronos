@@ -10,7 +10,7 @@ import { ref, computed, onBeforeUnmount, onMounted, watch } from "vue";
 import { lazyPanel } from "../lib/lazyPanel.js";
 import PersonPicker from "./PersonPicker.vue";
 import { activePerson } from "../stores/userDataStore.js";
-import { CalendarCheck, Clock, HeartHandshake, ScrollText, Flower } from "lucide-vue-next";
+import { CalendarCheck, Clock, HeartHandshake, ScrollText } from "lucide-vue-next";
 // 2 modal chỉ hiện sau khi bấm → tải riêng, không nằm trong chunk đầu.
 const LifeOverviewModal = lazyPanel(() => import("./LifeOverviewModal.vue"));
 const TimGioSinh = lazyPanel(() => import("./TimGioSinh.vue"));
@@ -109,13 +109,14 @@ defineExpose({ openTask });
 <template>
   <div class="quick-tasks">
     <div class="qt-header">
-      <h3 class="qt-h3"><Flower :size="18" :stroke-width="2" color="#e8c95a" /> Bạn đang cần việc gì?</h3>
+      <h3 class="qt-h3">Bạn đang cần việc gì?</h3>
+      <p class="qt-hint">Bốn công cụ tra cứu nhanh, đối chiếu thẳng từ nguyên văn sách cổ.</p>
     </div>
 
     <div class="qt-grid">
       <!-- Card 1: Xem ngày giờ -->
-      <div class="qt-card auspicious" role="button" tabindex="0" @click="openTask('auspicious')" @keydown.enter="openTask('auspicious')">
-        <div class="qt-icon"><CalendarCheck :size="30" :stroke-width="2" color="#fbbf24" /></div>
+      <div class="qt-card yi-corners auspicious" role="button" tabindex="0" @click="openTask('auspicious')" @keydown.enter="openTask('auspicious')">
+        <div class="qt-icon"><CalendarCheck :size="20" :stroke-width="1.7" /></div>
         <div class="qt-body">
           <h4>Xem ngày giờ tốt xấu</h4>
           <p>Chọn ngày cho việc lớn: chuyển nhà, khai trương, cưới hỏi, khởi công.</p>
@@ -124,18 +125,18 @@ defineExpose({ openTask });
       </div>
 
       <!-- Card 2: Tìm lại giờ sinh -->
-      <div class="qt-card quiz" role="button" tabindex="0" @click="openTask('quiz')" @keydown.enter="openTask('quiz')">
-        <div class="qt-icon"><Clock :size="30" :stroke-width="2" color="#a78bfa" /></div>
+      <div class="qt-card yi-corners quiz" role="button" tabindex="0" @click="openTask('quiz')" @keydown.enter="openTask('quiz')">
+        <div class="qt-icon"><Clock :size="20" :stroke-width="1.7" /></div>
         <div class="qt-body">
           <h4>Tìm lại giờ sinh</h4>
-          <p>Không chắc giờ sinh? Máy lập lá số cho từng giờ còn ngờ, rồi hỏi mấy câu sách Tử Vi dùng để phân biệt.</p>
+          <p>Không chắc giờ sinh? Máy lập lá số cho từng giờ còn phân vân, rồi hỏi vài câu sách Tử Vi dùng để phân biệt.</p>
           <span class="qt-cta">Bắt đầu →</span>
         </div>
       </div>
 
       <!-- Card 3: Hợp tuổi hôn nhân -->
-      <div class="qt-card marriage" role="button" tabindex="0" @click="openTask('marriage')" @keydown.enter="openTask('marriage')">
-        <div class="qt-icon"><HeartHandshake :size="30" :stroke-width="2" color="#f472b6" /></div>
+      <div class="qt-card yi-corners marriage" role="button" tabindex="0" @click="openTask('marriage')" @keydown.enter="openTask('marriage')">
+        <div class="qt-icon"><HeartHandshake :size="20" :stroke-width="1.7" /></div>
         <div class="qt-body">
           <h4>Hợp tuổi hôn nhân</h4>
           <p>Hai người bù nhau ở đâu, dễ va nhau ở đâu. Cần tài khoản và hồ sơ của cả hai.</p>
@@ -144,10 +145,10 @@ defineExpose({ openTask });
       </div>
 
       <!-- Card 4: Tổng quan cuộc đời -->
-      <div class="qt-card lifeoverview" role="button" tabindex="0" @click="openTask('life')" @keydown.enter="openTask('life')">
-        <div class="qt-icon"><ScrollText :size="30" :stroke-width="2" color="#34d399" /></div>
+      <div class="qt-card yi-corners lifeoverview" role="button" tabindex="0" @click="openTask('life')" @keydown.enter="openTask('life')">
+        <div class="qt-icon"><ScrollText :size="20" :stroke-width="1.7" /></div>
         <div class="qt-body">
-          <h4>Báo cáo Bát Tự, mười mục</h4>
+          <h4>Báo cáo Bát Tự 10 mục</h4>
           <p>Tính cách, công việc, hôn nhân, sức khoẻ theo Bát Tự và Hà Lạc. Miễn phí, <b>in ra giấy hoặc lưu PDF được.</b></p>
           <span class="qt-cta">Lập báo cáo →</span>
         </div>
@@ -176,7 +177,7 @@ defineExpose({ openTask });
     <div v-if="activeTask === 'marriage'" class="qt-modal" @click.self="closeTask">
       <div class="qt-modal-content">
         <button class="qt-close" @click="closeTask">✕</button>
-        <h2>💕 Hợp tuổi hôn nhân</h2>
+        <h2>Hợp tuổi hôn nhân</h2>
         <p class="qt-modal-hint">
           So ngày sinh hai người theo sách Bát Tự của Thiệu Vĩ Hoa: chỗ nào bù cho nhau, chỗ nào dễ va nhau.
           Đây là để hiểu nhau hơn, không phải lời phán nên hay không nên cưới.
@@ -217,7 +218,7 @@ defineExpose({ openTask });
         <button class="btn-primary" @click="submitMarriage" :disabled="mLoading">
           {{ mLoading ? "Đang xem…" : "Xem hợp tuổi" }}
         </button>
-        <p v-if="mError" class="err">❌ {{ mError }}</p>
+        <p v-if="mError" class="err">{{ mError }}</p>
 
         <!-- Result (deep engine — đọc cấu hình khí, không verdict cứng) -->
         <div v-if="mResult" class="m-result">
@@ -228,31 +229,31 @@ defineExpose({ openTask });
 
           <div class="m-layers">
             <div v-if="mResult.nap_am" class="m-layer">
-              <h5>📿 Nạp âm</h5>
-              <p>{{ mResult.nap_am.a?.name }} ⚭ {{ mResult.nap_am.b?.name }}
-                — {{ mResult.nap_am.relation?.narrative || mResult.nap_am.relation?.type }}</p>
+              <h5>Nạp âm</h5>
+              <p>{{ mResult.nap_am.a?.name }} · {{ mResult.nap_am.b?.name }}
+                : {{ mResult.nap_am.relation?.narrative || mResult.nap_am.relation?.type }}</p>
             </div>
             <div v-if="mResult.day_master_compat" class="m-layer">
-              <h5>🌟 Nhật chủ (Day Master)</h5>
+              <h5>Nhật chủ</h5>
               <p>{{ mResult.day_master_compat.narrative || mResult.day_master_compat.type }}</p>
             </div>
             <div v-if="mResult.cung_phoi" class="m-layer">
-              <h5>🏠 Cung phối (chi ngày)</h5>
-              <p>{{ mResult.cung_phoi.a_chi }} ⚭ {{ mResult.cung_phoi.b_chi }}<span
+              <h5>Cung phối (chi ngày)</h5>
+              <p>{{ mResult.cung_phoi.a_chi }} · {{ mResult.cung_phoi.b_chi }}<span
                 v-for="i in (mResult.cung_phoi.interactions || [])" :key="i.type"> · {{ i.type }}</span></p>
             </div>
             <div v-if="mResult.ngu_hanh_dynamics" class="m-layer">
-              <h5>🌊 Ngũ hành bù trợ</h5>
+              <h5>Ngũ hành bù trợ</h5>
               <p>{{ mResult.ngu_hanh_dynamics.narrative }}</p>
             </div>
             <div v-if="mResult.spouse_check" class="m-layer m-spouse">
-              <h5>💑 Soi Phu/Thê (Tài·Quan theo giới tính)</h5>
+              <h5>Soi Phu/Thê (Tài, Quan theo giới tính)</h5>
               <p>{{ mResult.spouse_check.narrative }}</p>
             </div>
           </div>
 
           <p v-if="mResult.closing" class="m-closing">{{ mResult.closing }}</p>
-          <p v-if="mResult.paradigm_guard" class="m-paradigm">🪷 {{ mResult.paradigm_guard }}</p>
+          <p v-if="mResult.paradigm_guard" class="m-paradigm">{{ mResult.paradigm_guard }}</p>
         </div>
       </div>
     </div>
@@ -260,251 +261,284 @@ defineExpose({ openTask });
 </template>
 
 <style scoped>
-.quick-tasks { margin: 1rem 0 1.5rem; }
+.quick-tasks {
+  margin: 1rem 0 1.5rem;
+  padding-top: 0.5rem;
+}
 
-.qt-header { margin-bottom: 0.7rem; }
-.qt-header h3 { margin: 0 0 0.25rem; color: #fbbf24; font-size: 1rem; }
-.qt-h3 { display: flex; align-items: center; gap: 6px; }
-.qt-hint { margin: 0; font-size: 0.82rem; color: #94a3b8; }
+.qt-header { margin-bottom: 1rem; }
+.qt-header h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--read-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.qt-h3 { display: flex; align-items: center; gap: 8px; }
+.qt-hint { margin: 4px 0 0; font-size: 0.9rem; color: var(--read-text-dim); }
 
 .qt-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
+  gap: 14px;
 }
 @media (max-width: 640px) {
   .qt-grid { grid-template-columns: 1fr; }
 }
 .qt-card {
+  position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 0.85rem;
-  padding: 0.85rem 1rem;
-  background: rgba(15,23,42,0.55);
-  border: 1px solid rgba(167,139,250,0.18);
-  border-radius: 8px;
+  gap: 14px;
+  padding: 20px;
+  background:
+    var(--read-chiaroscuro),
+    linear-gradient(180deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
+  border: 1px solid var(--read-border);
+  border-radius: 16px;
+  box-shadow: var(--read-shadow-card);
   cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition: transform 190ms var(--ease-out-quart),
+              border-color 190ms var(--ease-out-quart),
+              background-color 190ms var(--ease-out-quart);
 }
-.qt-card:hover {
+.qt-card:hover,
+.qt-card:focus-visible {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(167,139,250,0.18);
-  border-color: rgba(251,191,36,0.4);
+  border-color: var(--read-border-strong);
+  outline: none;
 }
-.qt-card.auspicious { border-left: 3px solid #fbbf24; }
-.qt-card.quiz { border-left: 3px solid #a78bfa; }
-.qt-card.marriage { border-left: 3px solid #f472b6; }
-.qt-card.lifeoverview { border-left: 3px solid #34d399; }
-.qt-icon { line-height: 1; flex-shrink: 0; display: flex; align-items: center; }
-.qt-body { flex: 1; }
-.qt-body h4 { margin: 0 0 0.3rem; color: #fef3c7; font-size: 0.95rem; }
-.qt-body p { margin: 0 0 0.4rem; color: #cbd5e1; font-size: 0.8rem; line-height: 1.55; }
-.qt-cta { color: #c4b5fd; font-size: 0.8rem; }
+.qt-card:active {
+  transform: scale(0.99);
+}
+.qt-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(145deg, var(--read-vermilion-soft), var(--read-cite-bg));
+  border: 1px solid var(--read-border-strong);
+  color: var(--read-han);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 220, 0.16);
+}
+.qt-body { flex: 1; min-width: 0; }
+.qt-body h4 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  color: var(--read-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.qt-body p {
+  margin: 0 0 0.65rem;
+  color: var(--read-text-soft);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.qt-cta {
+  display: inline-block;
+  color: var(--read-han);
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: transform 180ms var(--ease-out-quart);
+}
+.qt-card:hover .qt-cta {
+  transform: translateX(4px);
+}
 
 /* Modal */
 .qt-modal {
   position: fixed; inset: 0;
-  background: rgba(0,0,0,0.85);
+  background: rgba(0, 0, 0, 0.72);
   z-index: 1500;
   display: flex; align-items: center; justify-content: center;
-  padding: 2rem;
+  padding: 1.5rem;
   overflow-y: auto;
 }
 .qt-modal-content {
-  background: #0f172a;
-  border: 1px solid rgba(167,139,250,0.4);
-  border-radius: 8px;
-  padding: 1.25rem 1.5rem;
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
+  border-radius: 10px;
+  padding: 1.35rem 1.5rem;
   max-width: 720px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
   position: relative;
-  color: #e2e8f0;
+  color: var(--read-text);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
 }
-/* Hộp đọc: dùng bảng màu đọc để chữ rõ ở cả nền sáng lẫn nền tối. */
 .qt-modal-doc { background: var(--read-bg); color: var(--read-text); border-color: var(--read-border); }
 .qt-modal-doc .qt-close { background: var(--read-bg-soft); color: var(--read-text-dim); min-width: 36px; min-height: 36px; }
 .qt-close {
-  position: absolute; top: 0.6rem; right: 0.8rem;
-  background: rgba(167,139,250,0.2);
-  color: #c4b5fd;
-  border: none; padding: 0.25rem 0.6rem;
-  border-radius: 4px; cursor: pointer; font-size: 0.85rem;
+  position: absolute; top: 0.75rem; right: 0.85rem;
+  background: var(--read-bg-soft);
+  color: var(--read-text-dim);
+  border: 1px solid var(--read-border);
+  min-width: 34px; min-height: 34px;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px; cursor: pointer; font-size: 0.875rem;
 }
-.qt-modal-content h2 { margin: 0 0 0.4rem; color: #fbbf24; }
-.qt-modal-hint { font-size: 0.8rem; color: #94a3b8; margin: 0 0 0.85rem; line-height: 1.55; }
+.qt-close:hover { color: var(--read-heading); border-color: var(--read-rule); }
+.qt-modal-content h2 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  color: var(--read-heading);
+  font-size: 1.35rem;
+}
+.qt-modal-hint { font-size: 0.875rem; color: var(--read-text-dim); margin: 0 0 0.9rem; line-height: 1.55; }
 
 /* Quiz */
 .quiz-q {
   margin-bottom: 0.85rem;
-  padding: 0.6rem 0.85rem;
-  background: rgba(15,23,42,0.5);
+  padding: 0.65rem 0.85rem;
+  background: var(--read-bg-soft);
   border-radius: 4px;
-  border-left: 2px solid #a78bfa;
+  border-left: 2px solid var(--read-rule);
 }
-.q-label { margin: 0 0 0.4rem; color: #fef3c7; font-size: 0.88rem; }
-.q-label b { color: #c4b5fd; }
+.q-label { margin: 0 0 0.4rem; color: var(--read-heading); font-size: 0.9rem; }
+.q-label b { color: var(--read-han); }
 .q-options { display: flex; flex-direction: column; gap: 0.3rem; }
 .q-options label {
   display: flex; align-items: flex-start; gap: 0.4rem;
   padding: 0.3rem 0.4rem;
-  font-size: 0.83rem;
-  color: #cbd5e1;
+  font-size: 0.875rem;
+  color: var(--read-text);
   cursor: pointer;
-  border-radius: 3px;
+  border-radius: 4px;
 }
-.q-options label:hover { background: rgba(167,139,250,0.08); }
+.q-options label:hover { background: var(--read-cite-bg); }
 .quiz-actions { margin-top: 0.85rem; display: flex; gap: 0.5rem; }
 
 /* Quiz result */
 .qr-headline {
   text-align: center;
   padding: 1rem;
-  background: linear-gradient(135deg, rgba(251,191,36,0.1), rgba(167,139,250,0.06));
-  border-radius: 6px;
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
   margin-bottom: 0.85rem;
 }
-.qr-most { font-size: 1.4rem; color: #fbbf24; font-weight: 700; }
-.qr-range { font-size: 0.95rem; color: #c4b5fd; margin: 0.2rem 0; }
-.qr-conf { font-size: 0.85rem; color: #cbd5e1; }
-.qr-trait { font-size: 0.88rem; padding: 0.3rem 0; color: #cbd5e1; line-height: 1.6; }
-.qr-trait b { color: #fbbf24; }
+.qr-most { font-size: 1.4rem; font-family: var(--font-display); color: var(--read-heading); font-weight: 700; }
+.qr-range { font-size: 0.95rem; color: var(--read-han); margin: 0.2rem 0; font-variant-numeric: tabular-nums; }
+.qr-conf { font-size: 0.875rem; color: var(--read-text-dim); }
+.qr-trait { font-size: 0.9rem; padding: 0.3rem 0; color: var(--read-text); line-height: 1.6; }
+.qr-trait b { color: var(--read-heading); }
 .qr-top3 { display: grid; gap: 0.4rem; }
 .qr-top-item {
-  padding: 0.5rem 0.7rem;
-  background: rgba(15,23,42,0.5);
-  border-radius: 4px;
-  font-size: 0.82rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  border-radius: 6px;
+  font-size: 0.875rem;
 }
-.qr-top-item .qr-chi { color: #fef3c7; }
-.qr-top-item .qr-score { color: #c4b5fd; font-size: 0.78rem; }
-.qr-top-item .qr-trait-small { color: #94a3b8; font-size: 0.75rem; font-style: italic; }
+.qr-top-item .qr-chi { color: var(--read-heading); font-weight: 600; }
+.qr-top-item .qr-score { color: var(--read-han); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.qr-top-item .qr-trait-small { color: var(--read-text-dim); font-size: 0.8125rem; font-style: italic; }
 
 /* Marriage form */
 .m-form {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.6rem;
-  margin-bottom: 0.7rem;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 .m-person {
-  background: rgba(15,23,42,0.5);
-  padding: 0.7rem 0.85rem;
-  border-radius: 5px;
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  padding: 0.8rem 0.9rem;
+  border-radius: 8px;
 }
-.m-person h4 { margin: 0 0 0.3rem; color: #c4b5fd; font-size: 0.88rem; }
+.m-person h4 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  color: var(--read-heading);
+  font-size: 0.95rem;
+}
 .m-person input, .m-person select {
   width: 100%;
-  padding: 0.35rem 0.5rem;
-  background: rgba(0,0,0,0.3);
-  border: 1px solid rgba(255,255,255,0.1);
-  color: #e2e8f0;
-  border-radius: 3px;
-  margin-bottom: 0.3rem;
-  font-size: 0.85rem;
+  padding: 0.42rem 0.55rem;
+  background: var(--read-bg);
+  border: 1px solid var(--read-border);
+  color: var(--read-text);
+  border-radius: 6px;
+  margin-bottom: 0.35rem;
+  font-size: 0.875rem;
   box-sizing: border-box;
 }
-.m-row { display: flex; gap: 0.3rem; }
+.m-row { display: flex; gap: 0.35rem; }
 .m-row input, .m-row select { flex: 1; margin-bottom: 0; }
 
 .btn-primary, .btn-secondary {
-  padding: 0.5rem 1rem;
-  border: none; border-radius: 4px; cursor: pointer; font-weight: 600;
-  font-size: 0.88rem;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
 }
-.btn-primary { background: #a78bfa; color: #1e1b4b; }
-.btn-primary:hover { background: #c4b5fd; }
-.btn-secondary { background: rgba(167,139,250,0.2); color: #c4b5fd; }
+.btn-primary {
+  background: var(--accent-gold);
+  border: 1px solid var(--accent-gold);
+  color: var(--bg-app);
+}
+.btn-primary:hover:not(:disabled) { opacity: 0.92; }
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--read-border);
+  color: var(--read-text);
+}
 
-.err { color: #f87171; margin: 0.3rem 0 0; }
+.err { color: var(--accent-red); margin: 0.4rem 0 0; font-size: 0.875rem; }
 
 /* Marriage result */
-.m-result { margin-top: 0.85rem; }
-/* Paradigm-neutral overall (no good/bad coloring — đọc khí, không phán cứng) */
+.m-result { margin-top: 1rem; }
 .m-overall {
-  padding: 0.6rem 0.85rem;
-  background: rgba(167,139,250,0.10);
-  border-left: 3px solid rgba(167,139,250,0.5);
-  border-radius: 4px;
-  margin-bottom: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--read-cite-bg);
+  border-left: 2px solid var(--read-rule);
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 0.7rem;
 }
-.m-overall-label { font-weight: 700; color: #cbb6f5; font-size: 0.9rem; }
+.m-overall-label { font-family: var(--font-display); font-weight: 700; color: var(--read-heading); font-size: 1rem; }
 .m-gender { margin-top: 0.4rem; width: 100%; }
-.m-spouse { border-left-color: #f9a8d4 !important; }
-.m-closing { font-size: 0.83rem; color: #cbd5e1; line-height: 1.6; margin: 0.6rem 0 0.3rem; font-style: italic; }
-.m-paradigm { font-size: 0.75rem; color: #94a3b8; line-height: 1.5; margin: 0.3rem 0 0; }
-.m-summary { font-size: 0.85rem; color: #cbd5e1; padding: 0.3rem 0 0.5rem; line-height: 1.6; }
+.m-spouse { border-left: 2px solid var(--read-rule); }
+.m-closing { font-size: 0.875rem; color: var(--read-text-dim); line-height: 1.6; margin: 0.7rem 0 0.3rem; font-style: italic; }
+.m-paradigm { font-size: 0.8125rem; color: var(--read-text-dim); line-height: 1.5; margin: 0.3rem 0 0; }
+.m-summary { font-size: 0.9rem; color: var(--read-text); padding: 0.3rem 0 0.2rem; line-height: 1.6; }
 
-.m-pillars {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 0.6rem;
-  align-items: center;
-  margin: 0.6rem 0;
+.m-layers { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.65rem 0; }
+.m-layer {
+  background: var(--read-bg-soft);
+  border-bottom: 1px solid var(--read-border);
+  padding: 0.6rem 0.8rem;
+  border-radius: 4px;
 }
-.m-p-cell {
-  background: rgba(15,23,42,0.55);
-  padding: 0.6rem 0.85rem;
-  border-radius: 5px;
-  font-size: 0.8rem;
-  color: #cbd5e1;
-  line-height: 1.6;
-}
-.m-p-cell b { color: #fbbf24; display: block; margin-bottom: 0.3rem; }
-.m-vs { font-size: 1.6rem; color: #f472b6; text-align: center; }
+.m-layer h5 { margin: 0 0 0.25rem; color: var(--read-heading); font-size: 0.9rem; font-family: var(--font-display); }
+.m-layer p { margin: 0; font-size: 0.875rem; color: var(--read-text); line-height: 1.55; }
 
-.m-layers { display: flex; flex-direction: column; gap: 0.4rem; margin: 0.6rem 0; }
-.m-layer { background: rgba(15,23,42,0.45); padding: 0.5rem 0.75rem; border-radius: 4px; }
-.m-layer h5 { margin: 0 0 0.2rem; color: #c4b5fd; font-size: 0.85rem; }
-.m-layer p { margin: 0; font-size: 0.83rem; color: #cbd5e1; line-height: 1.55; }
-
-.m-bless, .m-warn { padding: 0.5rem 0.75rem; border-radius: 4px; margin: 0.4rem 0; }
-.m-bless { background: rgba(52,211,153,0.08); border-left: 2px solid #34d399; }
-.m-warn { background: rgba(248,113,113,0.08); border-left: 2px solid #f87171; }
-.m-bless h5 { color: #6ee7b7; margin: 0 0 0.3rem; font-size: 0.85rem; }
-.m-warn h5 { color: #fca5a5; margin: 0 0 0.3rem; font-size: 0.85rem; }
-.m-bless ul, .m-warn ul { margin: 0; padding-left: 1.2rem; font-size: 0.82rem; line-height: 1.6; }
+.m-bless, .m-warn { padding: 0.55rem 0.8rem; border-radius: 4px; margin: 0.45rem 0; }
+.m-bless { background: var(--read-note-bg); border-left: 2px solid var(--read-note-accent); }
+.m-warn { background: var(--read-cite-bg); border-left: 2px solid var(--accent-red); }
+.m-bless h5 { color: var(--read-note-accent); margin: 0 0 0.3rem; font-size: 0.875rem; }
+.m-warn h5 { color: var(--accent-red); margin: 0 0 0.3rem; font-size: 0.875rem; }
+.m-bless ul, .m-warn ul { margin: 0; padding-left: 1.2rem; font-size: 0.875rem; line-height: 1.6; }
 
 @media (max-width: 640px) {
-  .quick-tasks {
-    margin: 0.75rem 0 1rem;
-  }
-  .qt-header h3 {
-    font-size: 0.92rem;
-  }
-  .qt-hint {
-    font-size: 0.78rem;
-  }
-  .qt-card {
-    padding: 0.75rem 0.85rem;
-  }
-  .qt-body h4 {
-    font-size: 0.9rem;
-  }
-  .qt-body p {
-    font-size: 0.78rem;
-  }
-  .qt-modal {
-    padding: 0.75rem;
-    align-items: flex-end;
-  }
+  .quick-tasks { margin: 1.25rem 0 1rem; padding-top: 1.1rem; }
+  .qt-header h3 { font-size: 1.125rem; }
+  .qt-card { padding: 0.95rem 0.9rem; }
+  .qt-modal { padding: 0.75rem; align-items: flex-end; }
   .qt-modal-content {
-    padding: 1rem 1.1rem;
+    padding: 1.1rem;
     max-height: 92vh;
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
   }
-  .m-form {
-    grid-template-columns: 1fr;
-  }
-  .m-pillars {
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
-  }
-  .m-vs {
-    font-size: 1.2rem;
-    padding: 0.2rem 0;
-  }
+  .m-form { grid-template-columns: 1fr; }
 }
 </style>

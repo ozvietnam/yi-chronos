@@ -151,6 +151,79 @@
         { "loai": "github", "ref": "benbjohnson/litestream" },
         { "loai": "github", "ref": "astral-sh/uv" }
       ]
+    },
+    {
+      "id": "yi-chronos:frontend-design-system",
+      "repo": "yi-chronos",
+      "noiDau": "Mặt đọc khách cũ phẳng, xung đột 2 nền tối, tương phản và phân cấp chữ nổi bật yếu, thiếu nhịp chuyển động.",
+      "nhuCau": "Hệ thống thiết kế giao diện web Sơn Mài & Cổ Thư Đông Phương, tương phản cao, motion choreography và biểu đồ SVG trừ giản (0đ LLM).",
+      "trangThai": "DUNG",
+      "dangDung": "google-gemini/demolab v1.3.0 (Apache-2.0) + design-craft bundle: pbakaus/impeccable (Apache-2.0), Leonxlnx/taste-skill (MIT), emilkowalski/skills (MIT) + Vue 3 CSS tokens (Be Vietnam Pro + Noto Serif)",
+      "adapterFile": "client/webapp/src/styles/main.css",
+      "daBo": [
+        "Thư viện UI nặng qua CDN",
+        "Trang trí eyebrow/badge/pill và thẻ lồng thẻ (card-in-card)",
+        "Mermaid thuần cho biểu đồ trên mặt đọc khách",
+        "Cạo phẳng toàn trang chỉ còn đường kẻ 1px trên nền trong suốt"
+      ],
+      "nguonCanh": [
+        "https://github.com/google-gemini/demolab",
+        "https://github.com/pbakaus/impeccable",
+        "https://github.com/Leonxlnx/taste-skill",
+        "https://github.com/emilkowalski/skills"
+      ],
+      "reviewCycleDays": 60,
+      "lastReviewedAt": "2026-12-28",
+      "xemLaiNgay": "2027-02-26",
+      "dieuKienXemLai": "Khi bộ kỹ năng thiết kế ra bản nâng cấp lớn cho typography, colorize, motion hoặc anti-slop critique",
+      "theoDoi": [
+        { "loai": "github", "ref": "google-gemini/demolab" },
+        { "loai": "github", "ref": "pbakaus/impeccable" },
+        { "loai": "github", "ref": "Leonxlnx/taste-skill" },
+        { "loai": "github", "ref": "emilkowalski/skills" }
+      ]
+    },
+    {
+      "id": "yi-chronos:pdf-book-export",
+      "repo": "yi-chronos",
+      "noiDau": "Sổ tay Vận Hành Lá Số (99 xu) cần xuất tệp PDF thương mại sạch bản quyền không vướng AGPL.",
+      "nhuCau": "Xuất Sổ Tay Vận Hành Lá Số ra sách PDF trên đường web thương mại.",
+      "trangThai": "DUNG",
+      "dangDung": "WeasyPrint (BSD-3-Clause)",
+      "adapterFile": "engine/tu_vi/deep_reading_pdf.py",
+      "daBo": [
+        "PyMuPDF/fitz (AGPL-3.0) trên đường web thương mại"
+      ],
+      "nguonCanh": [
+        "https://github.com/Kozea/WeasyPrint"
+      ],
+      "reviewCycleDays": 60,
+      "lastReviewedAt": "2026-12-27",
+      "xemLaiNgay": "2027-02-25",
+      "dieuKienXemLai": "Khi cần tốc độ render PDF nhanh >= 2x hoặc phát sinh lỗi dấu tiếng Việt",
+      "theoDoi": [
+        { "loai": "github", "ref": "Kozea/WeasyPrint" }
+      ]
+    },
+    {
+      "id": "yi-chronos:topup-payment-gateway",
+      "repo": "yi-chronos",
+      "noiDau": "Cần bản Demo nạp xu QR an toàn trước khi CEO nối khóa SePay hoặc payOS thật.",
+      "nhuCau": "Cổng nạp xu VietQR tự động (hiện chạy Demo, sẵn đầu chờ SePay & payOS).",
+      "trangThai": "DUNG",
+      "dangDung": "YI_TOPUP_MODE=demo + Adapter SePay (Apikey) & payOS (HMAC-SHA256)",
+      "adapterFile": "engine/payments/topup.py",
+      "daBo": [
+        "Ghi cộng xu và cập nhật trạng thái đơn ngoài 1 transaction nguyên tử"
+      ],
+      "nguonCanh": [
+        "https://payos.vn/docs/",
+        "https://docs.sepay.vn/"
+      ],
+      "reviewCycleDays": 60,
+      "lastReviewedAt": "2026-12-27",
+      "xemLaiNgay": "2027-02-25",
+      "dieuKienXemLai": "Khi CEO gắn khóa SePay hoặc payOS thật lên máy chủ sản xuất"
     }
   ]
 }

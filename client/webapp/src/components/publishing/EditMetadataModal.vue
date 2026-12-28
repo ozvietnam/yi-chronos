@@ -62,7 +62,7 @@ function close() {
   <div class="modal-backdrop" @click.self="close">
     <div class="modal" role="dialog" aria-modal="true">
       <header class="modal-header">
-        <h2>✏️ Sửa metadata: <span class="book-id">{{ book.book_id }}</span></h2>
+        <h2>✏️ Sửa thông tin sách: <span class="book-id">{{ book.book_id }}</span></h2>
         <button type="button" class="close-btn" @click="close">×</button>
       </header>
 
@@ -137,13 +137,13 @@ function close() {
 <style scoped>
 .modal-backdrop {
   position: fixed; inset: 0;
-  background: rgba(15, 8, 25, 0.75);
+  background: rgba(14, 10, 7, 0.78);
   display: flex; align-items: center; justify-content: center;
   z-index: 100; padding: 1rem; backdrop-filter: blur(4px);
 }
 .modal {
-  background: #1f1530;
-  border: 1px solid rgba(168, 124, 255, 0.3);
+  background: var(--read-surface, #221b14);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.3));
   border-radius: 12px;
   max-width: 580px; width: 100%;
   display: flex; flex-direction: column;
@@ -152,16 +152,16 @@ function close() {
 .modal-header {
   display: flex; align-items: center;
   padding: 1rem 1.5rem;
-  border-bottom: 1px solid rgba(168, 124, 255, 0.18);
+  border-bottom: 1px solid var(--read-border, rgba(201, 161, 74, 0.2));
 }
-.modal-header h2 { margin: 0; flex: 1; font-size: 1.1rem; color: #f0e6ff; }
+.modal-header h2 { margin: 0; flex: 1; font-size: 1.1rem; color: var(--read-heading, #f3e6c8); }
 .book-id {
   font-family: monospace; font-size: 0.85rem;
-  color: rgba(220, 200, 240, 0.7);
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.7));
 }
 .close-btn {
   background: transparent; border: none;
-  color: rgba(220, 200, 240, 0.5); font-size: 1.8rem;
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.6)); font-size: 1.8rem;
   cursor: pointer; width: 30px; line-height: 1; padding: 0;
 }
 .modal-body { padding: 1.2rem 1.5rem; }
@@ -169,41 +169,41 @@ function close() {
 .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 .form-row label {
   display: flex; flex-direction: column;
-  font-size: 0.82rem; color: #d8c7ff;
+  font-size: 0.82rem; color: var(--read-han, #d9b977);
   font-weight: 500; gap: 0.3rem;
 }
 .form-row input, .form-row select, .form-row textarea {
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(168, 124, 255, 0.2);
-  border-radius: 6px; color: white;
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.24));
+  border-radius: 6px; color: var(--read-text, #e9dcc6);
   padding: 0.5rem 0.7rem; font-size: 0.9rem;
   font-family: inherit;
 }
 .error-msg {
-  color: #ff9aa0; background: rgba(255, 100, 100, 0.1);
+  color: #f09c8d; background: rgba(196, 86, 61, 0.16);
   border-radius: 6px; padding: 0.6rem 0.9rem;
   margin-top: 1rem; font-size: 0.88rem;
 }
 .modal-footer {
   display: flex; gap: 0.6rem;
   padding: 1rem 1.5rem;
-  border-top: 1px solid rgba(168, 124, 255, 0.18);
-  background: rgba(0, 0, 0, 0.18);
+  border-top: 1px solid var(--read-border, rgba(201, 161, 74, 0.2));
+  background: rgba(0, 0, 0, 0.22);
   justify-content: flex-end;
 }
 .btn-primary {
   padding: 0.55rem 1.2rem;
-  background: linear-gradient(135deg, #a87cff, #7d52d8);
-  color: white; border: none;
-  border-radius: 8px; font-weight: 600; font-size: 0.88rem;
+  background: linear-gradient(135deg, #c9a14a, #a67c2e);
+  color: #1c140a; border: none;
+  border-radius: 8px; font-weight: 700; font-size: 0.88rem;
   cursor: pointer;
 }
 .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn-secondary {
   padding: 0.55rem 1rem;
   background: rgba(255, 255, 255, 0.06);
-  color: #d8c7ff;
-  border: 1px solid rgba(168, 124, 255, 0.25);
+  color: var(--read-text, #e9dcc6);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.28));
   border-radius: 8px; font-size: 0.86rem;
   cursor: pointer;
 }

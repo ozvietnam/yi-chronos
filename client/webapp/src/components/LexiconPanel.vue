@@ -168,14 +168,14 @@ function onConceptSelect(c) {
   flex: 0 0 auto;
   min-width: 110px;
   padding: 0.75rem 1rem;
-  background: rgba(99, 102, 241, 0.12);
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   border-radius: 6px;
   text-align: center;
 }
 .stat-value {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #c4b5fd;
+  color: var(--read-heading, #f3e6c8);
 }
 .stat-label {
   font-size: 0.7rem;
@@ -233,16 +233,16 @@ function onConceptSelect(c) {
   border-radius: 4px;
   cursor: pointer;
   font-size: 0.85rem;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 .sub-tabs button:hover {
-  background: rgba(167, 139, 250, 0.08);
-  color: #c4b5fd;
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  color: var(--read-heading, #f3e6c8);
 }
 .sub-tabs button.active {
-  background: rgba(167, 139, 250, 0.15);
-  border-color: rgba(167, 139, 250, 0.3);
-  color: #c4b5fd;
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  border-color: var(--read-border, rgba(201, 161, 74, 0.34));
+  color: var(--read-heading, #f3e6c8);
 }
 
 .browse-view {
@@ -281,14 +281,14 @@ function onConceptSelect(c) {
   background: rgba(15, 23, 42, 0.5);
   border-radius: 6px;
 }
-.reading-detail h4 { color: #c4b5fd; }
+.reading-detail h4 { color: var(--read-heading, #f3e6c8); }
 .reading-detail ul { color: #cbd5e1; line-height: 1.6; }
 .philosophy {
   margin-top: 1rem;
   padding: 0.5rem;
-  background: rgba(167, 139, 250, 0.08);
-  border-left: 3px solid #a78bfa;
-  color: #c4b5fd;
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  border-left: 3px solid var(--read-han, #d9b977);
+  color: var(--read-heading, #f3e6c8);
   font-style: italic;
 }
 

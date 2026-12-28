@@ -105,14 +105,14 @@ async function preRegister() {
           minScore: Number(minScore.value),
         });
     if (result.status === "registered") {
-      registerStatus.value = `✓ Đã pre-register ${result.registered_count} prediction. Hash đã khóa.`;
+      registerStatus.value = `Đã khóa ${result.registered_count} dự đoán trước giờ. Mã đối chiếu đã lưu.`;
       await refreshPredictions(result.profile_hash);
     } else if (result.status === "duplicate") {
-      registerStatus.value = `⚠ ${result.message}`;
+      registerStatus.value = `${result.message}`;
     } else if (result.status === "back_dating_rejected") {
-      registerStatus.value = `❌ ${result.message}`;
+      registerStatus.value = `${result.message}`;
     } else if (result.status === "gps_disabled") {
-      registerStatus.value = `🔒 GPS bị khóa: ${result.message}`;
+      registerStatus.value = `Mục này đang tạm khóa: ${result.message}`;
     } else {
       registerStatus.value = `Trạng thái: ${result.status}`;
     }
@@ -153,7 +153,8 @@ async function submitFeedback(predictionId, responseEnum) {
       confidenceEnum: "medium",
     });
     if (r.status === "stored") {
-      registerStatus.value = `✓ Phản hồi ${responseEnum} đã lưu.`;
+      const N = { matched: "Đúng", partly: "Một phần", false: "Sai", unknown: "Không nhớ" };
+      registerStatus.value = `Đã lưu đánh giá: ${N[responseEnum] || responseEnum}.`;
       const p = predictions.value.find((x) => x.prediction_id === predictionId);
       if (p && gpsDay.value) await refreshPredictions(gpsDay.value.profile_hash);
     } else {
@@ -172,8 +173,8 @@ function isPast(forDate) {
 <template>
   <section class="panel gps-panel">
     <div class="panel-title">
-      <span>GPS hành động</span>
-      <small>Phase 3 · EXPERIMENTAL</small>
+      <span>Nhịp giờ trong ngày</span>
+      <small>Đang thử nghiệm</small>
     </div>
 
     <div v-if="gpsDay && gpsDay.runtime_mode" class="experimental-banner">
@@ -182,34 +183,34 @@ function isPast(forDate) {
     </div>
 
     <p class="g-note">
-      Engine đề xuất hành động cụ thể theo giờ + miền (quyết định / công việc / tài chính / quan hệ / sức khỏe / sáng tạo).
-      Mỗi prediction được hash + lưu <b>immutable</b> — không sửa được sau khi đăng ký.
-      Sau khi ngày trôi qua, anh phản hồi đúng/sai để hệ thống tích lũy độ tin cậy.
+      Gợi ý việc nên làm theo từng khung giờ và từng mảng đời sống (quyết định, công việc, tiền bạc, quan hệ, sức khỏe, sáng tạo).
+      Mỗi gợi ý sau khi khóa sẽ <b>không sửa lại được</b> để đảm bảo đối chiếu trung thực.
+      Qua ngày đó, bạn tự chấm đúng hay sai để đo độ phù hợp thực tế.
     </p>
 
     <ActivePersonBar />
 
     <div class="g-form">
       <label>
-        <span>Ngày mục tiêu</span>
+        <span>Ngày cần xem</span>
         <input v-model="inputTargetDate" type="date" :min="todayStr" />
       </label>
       <label>
-        <span>Min score</span>
+        <span>Ngưỡng điểm tối thiểu</span>
         <input v-model.number="minScore" type="number" min="40" max="95" step="5" />
       </label>
       <button class="apply-btn" @click="computePreview" :disabled="loading">
-        {{ loading ? "..." : "Preview" }}
+        {{ loading ? "Đang tính…" : "Xem gợi ý" }}
       </button>
       <button class="register-btn" @click="preRegister" :disabled="loading || !gpsDay">
-        Pre-register
+        Khóa dự đoán trước giờ
       </button>
     </div>
 
     <div v-if="familyCount > 0" class="family-toggle">
       <label>
         <input type="checkbox" v-model="useFamily" />
-        <span>Family overlay ({{ familyCount }} thành viên) — score blend 70% cá nhân + 30% gia đình</span>
+        <span>Tính thêm ảnh hưởng gia đình ({{ familyCount }} thành viên) — 70% cá nhân + 30% gia đình</span>
       </label>
     </div>
 
@@ -237,7 +238,7 @@ function isPast(forDate) {
       </div>
       <p class="g-summary-text">{{ gpsDay.composed_summary }}</p>
 
-      <h5>Triggers ({{ gpsDay.triggers.length }})</h5>
+      <h5>Các khung giờ đáng lưu ý ({{ gpsDay.triggers.length }})</h5>
       <ul class="trigger-list">
         <li v-for="(t, idx) in gpsDay.triggers" :key="idx"
           :style="{ borderLeftColor: DOMAIN_COLOR[t.domain] }">
@@ -254,35 +255,35 @@ function isPast(forDate) {
               {{ o.member_name }}({{ o.member_year_branch }}) {{ o.interaction }} {{ o.score >= 0 ? '+' : '' }}{{ o.score }}
             </span>
             <span v-if="t.personal_only_score != null && t.personal_only_score !== t.score" class="fam-shift">
-              · cá nhân {{ t.personal_only_score }} → blended {{ t.score }}
+              · cá nhân {{ t.personal_only_score }} → gộp {{ t.score }}
             </span>
           </div>
-          <div class="t-rule">rule: <code>{{ t.rule_id }}</code></div>
+          <div class="t-rule">quy tắc: <code>{{ t.rule_id }}</code></div>
         </li>
       </ul>
     </template>
 
     <template v-if="predictions.length">
-      <h5>Predictions đã pre-register ({{ predictions.length }})</h5>
+      <h5>Các gợi ý đã khóa trước giờ ({{ predictions.length }})</h5>
       <div v-if="accuracy" class="accuracy-block">
-        <strong>Accuracy stats:</strong>
-        đã có feedback: {{ accuracy.total_feedback }} / {{ predictions.length }}
-        · matched: {{ accuracy.matched }}
-        · partly: {{ accuracy.partly }}
-        · false: {{ accuracy.false }}
+        <strong>Thống kê đối chiếu:</strong>
+        đã chấm: {{ accuracy.total_feedback }} / {{ predictions.length }}
+        · đúng: {{ accuracy.matched }}
+        · một phần: {{ accuracy.partly }}
+        · sai: {{ accuracy.false }}
         <span v-if="accuracy.match_rate !== null">
-          · match rate: <b>{{ (accuracy.match_rate * 100).toFixed(0) }}%</b>
+          · tỉ lệ đúng: <b>{{ (accuracy.match_rate * 100).toFixed(0) }}%</b>
         </span>
         <small v-if="accuracy.total_feedback < accuracy.n_required_for_significance">
-          (cần ≥{{ accuracy.n_required_for_significance }} datapoints để có ý nghĩa)
+          (cần ít nhất {{ accuracy.n_required_for_significance }} lượt chấm thì tỉ lệ mới có ý nghĩa)
         </small>
       </div>
 
       <details v-for="[forDate, items] in groupedPredictions" :key="forDate"
         :open="isPast(forDate) && items.some(p => p.status === 'active')">
         <summary>
-          {{ forDate }} <span class="ct">({{ items.length }} prediction)</span>
-          <span v-if="isPast(forDate)" class="past-tag">đã qua — cần feedback</span>
+          {{ forDate }} <span class="ct">({{ items.length }} gợi ý)</span>
+          <span v-if="isPast(forDate)" class="past-tag">đã qua — chờ bạn chấm</span>
         </summary>
         <ul class="pred-list">
           <li v-for="p in items" :key="p.prediction_id"
@@ -291,12 +292,12 @@ function isPast(forDate) {
               <span class="p-hour">{{ p.for_hour_branch }}</span>
               <span class="p-domain" :style="{ color: DOMAIN_COLOR[p.domain] }">{{ p.domain }}</span>
               <span class="p-score">{{ p.score }}</span>
-              <span class="p-status">{{ p.status }}</span>
+              <span class="p-status">{{ p.status === 'feedback_received' ? 'đã chấm' : 'chờ đối chiếu' }}</span>
             </div>
             <div class="p-action">{{ p.action_text }}</div>
             <div class="p-meta">
-              <small>hash: {{ p.payload_hash.slice(0, 12) }}…</small>
-              <small>created: {{ p.created_at_utc.slice(0, 16) }}</small>
+              <small>mã khóa: {{ p.payload_hash.slice(0, 12) }}…</small>
+              <small>tạo lúc: {{ p.created_at_utc.slice(0, 16) }}</small>
             </div>
             <div v-if="isPast(forDate) && p.status === 'active'" class="feedback-buttons">
               <button class="fb-btn matched" @click="submitFeedback(p.prediction_id, 'matched')">Đúng</button>
@@ -326,32 +327,34 @@ function isPast(forDate) {
 .experimental-banner strong { color: #ff9080; }
 
 .g-note {
-  font-size: 0.82rem; color: rgba(255,255,255,0.7);
-  border-left: 2px solid rgba(232,201,90,0.5); padding-left: 10px;
-  margin: 0; line-height: 1.5;
+  font-size: 0.875rem; color: var(--read-text-soft);
+  border-left: 2px solid var(--read-rule); padding-left: 12px;
+  margin: 0; line-height: 1.58;
 }
 
 .g-form {
-  display: grid; grid-template-columns: 1.3fr 1fr 0.6fr auto auto;
+  display: grid; grid-template-columns: 1.3fr 1fr 0.7fr auto auto;
   gap: 8px; align-items: end;
-  background: rgba(255,255,255,0.03); padding: 10px; border-radius: 8px;
+  background: var(--read-surface); border: 1px solid var(--read-border);
+  padding: 12px; border-radius: 10px;
 }
 .g-form label { display: flex; flex-direction: column; gap: 4px;
-  font-size: 0.78rem; color: rgba(255,255,255,0.7); }
+  font-size: 0.82rem; color: var(--read-text-dim); }
 .g-form input {
-  background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15);
-  color: #fff; border-radius: 5px; padding: 6px 8px; font-size: 0.82rem;
+  background: var(--read-bg); border: 1px solid var(--read-border);
+  color: var(--read-heading); border-radius: 6px; padding: 7px 9px; font-size: 0.875rem;
 }
 .apply-btn, .register-btn {
-  padding: 7px 14px; border-radius: 6px;
-  font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  min-height: 38px;
+  padding: 7px 14px; border-radius: 7px;
+  font-size: 0.85rem; font-weight: 700; cursor: pointer;
   border: 1px solid;
 }
 .apply-btn {
-  background: rgba(232,201,90,0.18); border-color: rgba(232,201,90,0.5); color: #e8c95a;
+  background: var(--read-cite-bg); border-color: var(--read-rule); color: var(--read-han);
 }
 .register-btn {
-  background: rgba(214,90,74,0.18); border-color: rgba(214,90,74,0.5); color: #ff9080;
+  background: var(--read-vermilion-soft); border-color: var(--read-vermilion); color: var(--read-vermilion-text);
 }
 .register-btn:disabled, .apply-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 

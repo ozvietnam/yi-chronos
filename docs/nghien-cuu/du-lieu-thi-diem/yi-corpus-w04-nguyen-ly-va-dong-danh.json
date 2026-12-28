@@ -1,0 +1,889 @@
+{
+  "schemaVersion": "1.0.0",
+  "orderId": "ORD-2026-12-28-YI-CORPUS-W04",
+  "generatedAt": "2026-12-28",
+  "licenseSpdx": "PUBLIC-DOMAIN",
+  "stats": {
+    "totalRules": 45,
+    "nguyenVanRules": 45,
+    "homonymBoundaryPairs": 6,
+    "rulesByCluster": {
+      "ha_lac_W04_T2": 15,
+      "phong_thuy_W04_T5": 15,
+      "trach_nhat_W04_T8": 15
+    }
+  },
+  "rules": [
+    {
+      "id": "rule-hl4-01",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Hà đồ lấy đủ mười giữ thế cân bằng hằng số",
+      "conditionVi": "Khi ghép sinh số một đến bốn với thành số sáu đến chín quanh trung tâm năm và mười.",
+      "outcomeMechanismVi": "Hai nhóm chẵn lẻ đạt đủ mười vị trí cân đều nhau ở bốn hướng để duy trì trạng thái nền ổn định.",
+      "exceptionVi": "Chú ý khi tính tổng thực số thì phía chẵn (ba mươi) trội hơn phía lẻ (hai mươi lăm), không đồng nhất cân vị trí với cân tổng lượng.",
+      "sourceQuote": "河圖主全，故極於十，而奇偶之位均。論其實積實，然後\n見其偶贏而奇乏也。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12320-12355",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+    },
+    {
+      "id": "rule-hl4-02",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Lạc thư dừng ở chín tạo lệch nhẹ sinh biến động",
+      "conditionVi": "Khi hệ chuyển sang chế độ lưu hành động với chín vị trí thay vì mười.",
+      "outcomeMechanismVi": "Số lẻ trội hơn số chẵn cả về vị trí lẫn tổng lượng, tạo chênh lệch lực kéo để hệ vận động không đứng im.",
+      "exceptionVi": "Nếu cần bảo toàn khung chuẩn tĩnh thì phải quay lại đối chiếu Hà đồ thay vì ép Lạc thư đứng yên.",
+      "sourceQuote": "洛書主變，故極於九，而其位與實，皆奇贏而偶乏",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12355-12377",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+    },
+    {
+      "id": "rule-hl4-03",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Số trung tâm năm và mười là trục ẩn điều phối ngoại vi",
+      "conditionVi": "Khi đọc sơ đồ mà vị trí giữa bị bỏ trống hoặc chỉ ghi hai số năm, mười.",
+      "outcomeMechanismVi": "Trục ẩn chi phối sự sinh thành của cả tám vị trí xung quanh chứ không phải khoảng rỗng vô nghĩa.",
+      "exceptionVi": "Không được tách rời số ngoại vi khỏi trục trung tâm khi đổi sang mô hình bát quái hoặc cửu cung.",
+      "sourceQuote": "河圖之虛五與十者，太極也。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:8945-8958",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+    },
+    {
+      "id": "rule-hl4-04",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Tổng mọi trục qua trung ngũ Lạc thư hội tụ mười lăm",
+      "conditionVi": "Khi kiểm tra hàng ngang, cột dọc và hai đường chéo đi qua ô số năm của Lạc thư.",
+      "outcomeMechanismVi": "Các trục đối xung tự động bù trừ để đạt cùng tổng mười lăm, bảo đảm cân bằng đa hướng.",
+      "exceptionVi": "Ở Hà đồ quy luật khác: đông nam (ba+hai) và tây bắc (bốn+một) hợp năm còn thành số hợp mười lăm.",
+      "sourceQuote": "書之中五，則縱橫斜角交於五，皆得十五。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:11815-11834",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+    },
+    {
+      "id": "rule-hl4-05",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Sinh số một đến bốn đi qua năm mới thành sáu đến chín",
+      "conditionVi": "Khi một yếu tố khởi phát (một, hai, ba, bốn) nhận thêm nền trung tâm năm.",
+      "outcomeMechanismVi": "Nó kết tinh thành trạng thái biểu hiện đầy đủ (sáu, bảy, tám, chín) gắn sát bên ngoài chính phương vị gốc.",
+      "exceptionVi": "Phải đọc cả lớp trong (sinh số) lẫn lớp ngoài (thành số), tránh chỉ nhìn số lớn bỏ qua mầm gốc.",
+      "sourceQuote": "河圖之一二三四，各居其五像本方之外，而六七八九十\n者各因五而得數，以附於其生數之外。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12192-12234",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+    },
+    {
+      "id": "rule-hl4-06",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Chuỗi nối đuôi tuần hoàn lấy hàng đơn vị bước trước sang bước sau",
+      "conditionVi": "Khi các cặp đối ứng cộng lại vượt mười trong vòng tám vị trí.",
+      "outcomeMechanismVi": "Giá trị dư của bước trước trở thành đầu vào khởi động bước kế tiếp tạo vòng quay khép kín liên tục.",
+      "exceptionVi": "Quy tắc áp dụng cho mạch chuyển hóa liên hoàn; nếu ngắt đoạn kiểm tra từng ô lẻ sẽ mất tính nối tiếp.",
+      "sourceQuote": "首尾相銜者，一六合七而七繼之，七二合九而九繼之，九四合十\n三而三繼之，三八合十一而一繼之。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12054-12099",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+    },
+    {
+      "id": "rule-hl4-07",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Nhiều tuyến cộng trừ đối ứng cùng hội tụ về hằng số bảy",
+      "conditionVi": "Khi kết hợp trung ngũ với các cặp đối xứng trên đồ thư (hai cộng năm, chín trừ hai, bốn cộng ba).",
+      "outcomeMechanismVi": "Hệ duy trì bất biến kiểm chứng là bảy, nối thông cả phép bói cỏ, âm luật và nạp giáp.",
+      "exceptionVi": "Đây là tính chất cấu trúc nội tại của bảng số, không suy thành dự báo may rủi theo số bảy.",
+      "sourceQuote": "暗\n用七數者，西方固七，二合中五為七，二減九亦為七，四合三為七，一減\n八亦為七，一合六又為七。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12112-12159",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+    },
+    {
+      "id": "rule-hl4-08",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Tiên thiên định khung đối xứng, hậu thiên vận hành theo thời gian",
+      "conditionVi": "Khi phân tích song song hai bố cục bát quái.",
+      "outcomeMechanismVi": "Tiên thiên đặt cặp đối cực giữ khung nền (thể); hậu thiên xoay vòng bốn mùa để ứng dụng thực tế (dụng).",
+      "exceptionVi": "Hai lớp không thể bỏ một; lấy riêng một sơ đồ rồi phủ nhận sơ đồ kia đều gây lệch gốc lẫn ngọn.",
+      "sourceQuote": "自“天地定位”，以至“水火不相射”者，先天之\n為體也。自“帝出乎震”，以至“成言乎艮”者，後天之為用也。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:2640-2692",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+    },
+    {
+      "id": "rule-hl4-09",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Phân định rõ thứ tự vị trí (vị) và trọng số thực thi (số)",
+      "conditionVi": "Khi gán mã định danh cho tứ tượng và bát quái.",
+      "outcomeMechanismVi": "Số vị trí dùng để xếp lớp theo trình tự sinh ra, còn số lượng dùng để đo cường độ trong phép tính.",
+      "exceptionVi": "Đánh đồng hai cột này sẽ làm sai lệch hoàn toàn phép ghép giữa hình tượng và số đếm.",
+      "sourceQuote": "朱子謂其位則太陽一、少陰二、少陽三、太陰四。其數則\n太陽九、少陰八、少陽七、太陰六。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:7241-7283",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+    },
+    {
+      "id": "rule-hl4-10",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Tổng kết quá khứ đi xuôi, suy lường tương lai phải truy ngược",
+      "conditionVi": "Khi xem vòng quẻ và dữ liệu chuỗi thời gian.",
+      "outcomeMechanismVi": "Sự kiện đã xảy ra tra xuôi theo vết lịch sử; rủi ro sắp đến phải dò ngược từ kịch bản đích về tiền đề hiện tại.",
+      "exceptionVi": "Không dùng đường ngoại suy thẳng tuột của quá khứ để phán chắc diễn biến ở pha đảo chiều.",
+      "sourceQuote": "數往者順，知來者逆，是故易逆數也。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:13947-13964",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+    },
+    {
+      "id": "rule-hl4-11",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Xếp cặp đảo chiều để giữ ý thức chu kỳ lên xuống",
+      "conditionVi": "Khi sắp xếp thứ tự các trạng thái đối lập liên tiếp nhau.",
+      "outcomeMechanismVi": "Thấy được vòng lặp đi qua lại nhắc người vận hành chuẩn bị sẵn phương án chuyển pha khi đạt cực điểm.",
+      "exceptionVi": "Tránh coi vị trí thuận lợi hiện tại là vĩnh cửu không bao giờ đảo sang chiều ngược.",
+      "sourceQuote": "文王作《易》，以反對為次序，因有反覆往來之義，以明天道有循環，",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:3091-3122",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+    },
+    {
+      "id": "rule-hl4-12",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Thân thể không đóng cứng công dụng, thích ứng theo biến chuyển",
+      "conditionVi": "Khi một nền tảng hay năng lực gặp bối cảnh mới.",
+      "outcomeMechanismVi": "Vai trò được tái định nghĩa theo bài toán đang phát sinh thay vì giữ cố định một công năng cũ.",
+      "exceptionVi": "Linh hoạt vẫn phải dựa trên thực lực gốc (thể) chứ không đánh mất nguyên lý nền.",
+      "sourceQuote": "體無定用，惟變是用。用無定體，惟化是體。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p2:1316-1336",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+    },
+    {
+      "id": "rule-hl4-13",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Vạch rõ biên giới nhận thức, cấm suy đoán điều không thể kiểm chứng",
+      "conditionVi": "Khi đứng trước câu hỏi vượt ngoài dữ liệu và lý lẽ kiểm nghiệm.",
+      "outcomeMechanismVi": "Tự nhận giới hạn giúp tránh sa vào ảo tưởng hiểu biết (vọng tri) và phát ngôn võ đoán (vọng ngôn).",
+      "exceptionVi": "Không đồng nhất sự khiêm tốn tri thức với việc ngừng nghiên cứu những điều còn quan sát được.",
+      "sourceQuote": "以不可得知而知之，是謂妄知也。以不可得言而言之，是謂妄言也。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p2:1849-1879",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+    },
+    {
+      "id": "rule-hl4-14",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Bối cảnh tự co giãn, quy chế phải song hành giữ chuẩn và đổi mới",
+      "conditionVi": "Khi vận hành tổ chức qua các chu kỳ thuận nghịch (bĩ thái).",
+      "outcomeMechanismVi": "Thời thế do khách quan luân chuyển, còn nguyên tắc và cơ chế được điều chỉnh chủ động bằng phép tổn ích.",
+      "exceptionVi": "Sửa đổi quá đà mất gốc là loạn; ôm khư khư quy định cũ khi môi trường đã đổi cũng sinh bế tắc.",
+      "sourceQuote": "時有消長，經有因革。時有消長，否泰盡之矣。經有因革，損益盡之矣。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p2:4946-4978",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+    },
+    {
+      "id": "rule-hl4-15",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "titleVi": "Hệ thống khỏe ưu tiên thực thi, hệ thống suy sa vào lời hay",
+      "conditionVi": "Khi quan sát dấu hiệu sức khỏe của một tập thể hay tổ chức.",
+      "outcomeMechanismVi": "Chuộng hành động thực chất kéo theo kỷ luật và trung thực; chuộng lời hoa mỹ kéo theo khoa trương và tranh đoạt.",
+      "exceptionVi": "Giao tiếp rõ ràng vẫn cần thiết, miễn là phục vụ kết quả thật chứ không thay thế việc làm.",
+      "sourceQuote": "夫天下將治，則人必尚行也。天下將亂，則人必尚言也。尚行，則篤實之風行焉。尚言，則詭譎之風行焉。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p3:959-1006",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+    },
+    {
+      "id": "rule-pt-01",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "titleVi": "Gặp gió mạnh thì tán, gặp giới hạn nước thì tụ",
+      "conditionVi": "Khi chọn vị trí cư trú hoặc không gian sinh hoạt ngoài trời.",
+      "outcomeMechanismVi": "Địa hình che gió kết hợp mặt nước bao quanh giúp vi khí hậu ổn định và dịu mát.",
+      "exceptionVi": "Không bịt kín hoàn toàn đến mức ngột ngạt thiếu đối lưu dưỡng khí sạch.",
+      "sourceQuote": "乘風則散，界水則止諸條，亦多明白簡當。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p4:558-577",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8"
+    },
+    {
+      "id": "rule-pt-02",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "titleVi": "Hình thế là dáng dừng đi hữu hình, khí là động lực tụ tán",
+      "conditionVi": "Khi khảo sát một khu đất hay mặt bằng công trình.",
+      "outcomeMechanismVi": "Cấu trúc vật lý quyết định nơi luồng khí đi qua hay dừng lại, nhưng phải xét song song với lý khí theo thời gian.",
+      "exceptionVi": "Chỉ nhìn hình mà bỏ quy luật chu kỳ hoặc chỉ tính số bỏ thực địa đều khuyết một nửa.",
+      "sourceQuote": "地行則氣行，地止則氣止。行與止者，形勢也，所以行之止之者，氣也；",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p4:1060-1092",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8"
+    },
+    {
+      "id": "rule-pt-03",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "titleVi": "Bố cục không gian lấy cân bằng âm dương làm gốc",
+      "conditionVi": "Khi phân chia hai mươi bốn phương vị và khu chức năng.",
+      "outcomeMechanismVi": "Hai nhóm đối lập bổ trợ lẫn nhau giúp duy trì sự ổn định lâu dài thay vì nghiêng hẳn về một phía.",
+      "exceptionVi": "Nguyên lý đòi hỏi phối hợp nhịp nhàng, không cực đoan loại bỏ hoàn toàn phía đối lập.",
+      "sourceQuote": "阳以亥为首，巳为尾，阴以巳为首，亥为尾。而主於阴阳相得，颇有义理。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p1:195-228",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%AE%85%E7%B6%93"
+    },
+    {
+      "id": "rule-pt-04",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "titleVi": "Khí trong và khí ngoài phải ăn khớp mới tạo không gian lành mạnh",
+      "conditionVi": "Khi kết nối giao thông, hướng gió đường phố bên ngoài với cửa và hành lang bên trong.",
+      "outcomeMechanismVi": "Môi trường ngoài tốt mà lối bố trí trong nghẽn hoặc ngược pha vẫn làm giảm chất lượng sinh hoạt.",
+      "exceptionVi": "Ở khu đất có mặt nước lớn thì xét nạp đối ứng qua mặt thoáng thay vì chỉ tính trong phạm vi tường bao.",
+      "sourceQuote": "宅外之风水为外气，宅内之方隅门路为内气，内外合元，方为吉宅。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:587-617",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81"
+    },
+    {
+      "id": "rule-pt-05",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "titleVi": "Một cửa chính rõ ràng tốt hơn nhiều cửa phụ phân tán",
+      "conditionVi": "Khi thiết kế lối vào và trục lưu thông nội bộ.",
+      "outcomeMechanismVi": "Nhiều cửa mở tùy tiện làm loạn hướng di chuyển và thất thoát ổn định vi khí hậu; một trục chính sạch giữ dòng chảy rõ ràng.",
+      "exceptionVi": "Nếu không gian bắt buộc có cửa thoát hiểm hay cửa phụ, cần phân cấp rõ chức năng để không phá trục chính.",
+      "sourceQuote": "门若开多，必随宅形变气，不若一门得运\n之为美。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:917-940",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81"
+    },
+    {
+      "id": "rule-pt-06",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "titleVi": "Vật thể cao phía gió lùa nên ở gần để chắn gió, phía thoáng nên ở xa",
+      "conditionVi": "Khi đánh giá ảnh hưởng của tòa nhà cao, tháp hoặc hàng cây lớn lân cận.",
+      "outcomeMechanismVi": "Khối cao gần hướng bất lợi giúp cản gió mạnh và dội dòng dịu; khối cao chắn sát hướng đón sáng lại gây bí và tối.",
+      "exceptionVi": "Không kết luận cứng mọi công trình cao xung quanh đều bất lợi nếu chưa kiểm hướng gió và khoảng lùi.",
+      "sourceQuote": "峤在\n煞方，宜近不宜远，近则能回风而反旺气，又能止定煞气，远则变成本宫之煞矣。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:1203-1242",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81"
+    },
+    {
+      "id": "rule-pt-07",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "titleVi": "Ba mặt che chắn kín một mặt mở thoáng giữ tốt sự ổn định",
+      "conditionVi": "Khi lựa chọn hình thái bao che của khu đất hoặc góc làm việc.",
+      "outcomeMechanismVi": "Thế ba kín một mở tạo cảm giác an toàn và tiết kiệm năng lượng ổn định khí hậu; ba hở một kín dễ tán loạn gió và ồn.",
+      "exceptionVi": "Trường hợp thiết kế có hai mặt mở hai mặt kín vẫn khả dụng nếu bố trí vật chắn lọc sáng gió hợp lý.",
+      "sourceQuote": "或在山形一空三闭则吉，三空一闭则凶。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:1341-1359",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81"
+    },
+    {
+      "id": "rule-pt-08",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "titleVi": "Dương trạch ưu tiên dòng khí bề mặt hơn là bám máy móc mạch núi sâu",
+      "conditionVi": "Khi phân tích nhà ở đô thị hoặc văn phòng hiện đại.",
+      "outcomeMechanismVi": "Phải đặt trọng tâm vào độ thoáng, ánh sáng, lối đi và mặt bằng rộng mở quanh công trình.",
+      "exceptionVi": "Nếu địa điểm nằm trên sườn núi thực tế thì kết hợp thêm yếu tố địa chất mà vẫn phải hợp sinh vượng.",
+      "sourceQuote": "总之，阳宅之要，以浮气为重。大致先看气局，不在龙脉",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:1564-1589",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81"
+    },
+    {
+      "id": "rule-pt-09",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "titleVi": "Thay đổi vị trí sinh hoạt theo chu kỳ để thích nghi trong cùng một căn nhà",
+      "conditionVi": "Khi căn nhà có chiều sâu dài với hai đầu chịu điều kiện sáng gió khác nhau.",
+      "outcomeMechanismVi": "Chuyển đổi công năng phòng trước và phòng sau theo mùa hoặc giai đoạn sử dụng giúp tận dụng ưu thế tự nhiên mà không cần sửa lớn.",
+      "exceptionVi": "Cần kiểm tra đủ độ cách âm và riêng tư trước khi đổi công năng phòng.",
+      "sourceQuote": "房居前面兴中上，后面为房利下元；此是移宫灾气法，逐年移住始安然。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p3:1276-1308",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97",
+      "sourceOcrNote": "Nguyên văn zh.wikisource.org in '移宫灾气法' [sic: OCR/khắc sai từ '移宫换气法']."
+    },
+    {
+      "id": "rule-pt-10",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "titleVi": "Chốt hướng nhìn trước cửa bằng việc quan sát trực tiếp ánh sáng và luồng gió",
+      "conditionVi": "Khi hoàn thiện bố trí giếng trời, cửa sổ và sân trong.",
+      "outcomeMechanismVi": "Nơi ánh trời rọi xuống phản ánh chính xác nhất sự dễ chịu hay xung đột của dòng đối lưu trong phòng.",
+      "exceptionVi": "Nên khảo sát qua nhiều khung giờ sáng, trưa, chiều để tránh đánh giá phiến diện.",
+      "sourceQuote": "天光落处看风色，此事精微莫显扬；",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p3:1655-1671",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97"
+    },
+    {
+      "id": "rule-pt-11",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "titleVi": "Ở vùng đồng bằng dựa vào hai dòng nước kẹp bên để đọc thế đất",
+      "conditionVi": "Khi không có đồi núi rõ rệt để phân định ranh giới cao thấp.",
+      "outcomeMechanismVi": "Khu vực được nước ôm vòng hai phía thường giữ được cốt nền ổn định và thoát nước đều.",
+      "exceptionVi": "Dòng nước xả thẳng hoặc quay lưng xa cách lại gây xói mòn và phân tán, không đạt thế ôm.",
+      "sourceQuote": "高山既認星峰起，平地兩傍尋水勢。兩水夾處是真龍，枝葉周回中者是。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:733-765",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93"
+    },
+    {
+      "id": "rule-pt-12",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "titleVi": "Cần nhiều lớp chuyển bậc giảm tốc trước khi dừng ở vị trí cư trú",
+      "conditionVi": "Khi xét chuỗi chuyển tiếp từ trục địa hình lớn vào khu vực lõi nhỏ.",
+      "outcomeMechanismVi": "Bậc chuyển càng rõ (từ lớn sang nhỏ, thô sang tinh) thì năng lượng tác động vào vùng lõi càng êm và ổn định.",
+      "exceptionVi": "Những đoạn eo hẹp đột ngột (quan hiệp) chỉ là đường dẫn qua, không được chọn làm điểm dừng chính.",
+      "sourceQuote": "剝換方知骨氣真，剝換不真皆不是。一剝一換大生小，從大剝小最奇異。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:1859-1891",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93"
+    },
+    {
+      "id": "rule-pt-13",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "titleVi": "Khoảng đệm phía trước phải rộng phẳng và tụ êm, tránh dốc đứng lao thẳng",
+      "conditionVi": "Khi thiết kế sân trước, sảnh đón hoặc tầm nhìn chính.",
+      "outcomeMechanismVi": "Mặt bằng thoáng phẳng giúp điều tiết nhịp người, giảm căng thẳng thị giác và ổn định gió trước khi vào cửa.",
+      "exceptionVi": "Nếu không gian hẹp do quỹ đất đô thị, cần tạo lớp đệm mềm bằng cây xanh thấp và ánh sáng dịu.",
+      "sourceQuote": "真氣聚處看明堂，明堂裏面要平陽。明堂裏面停豬水，第一寬平始為貴。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:7447-7479",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+      "sourceOcrNote": "Nguyên văn zh.wikisource.org in '停豬水' [sic: OCR lệch từ '停瀦水']."
+    },
+    {
+      "id": "rule-pt-14",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "titleVi": "Tách bạch nhiệm vụ của cấu trúc tĩnh và dòng chảy động",
+      "conditionVi": "Khi phân bổ yếu tố nền móng (sơn) và lưu thông (thủy).",
+      "outcomeMechanismVi": "Mỗi lớp chịu một luật vận hành riêng, không lấy yếu tố động thay thế điểm tựa tĩnh.",
+      "exceptionVi": "Trong tình huống chuyển pha cần kết nối hai lớp qua giao diện rõ ràng chứ không xóa nhòa ranh giới.",
+      "sourceQuote": "山管山兮水管水，此是陰陽不待言。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p6:186-202",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F"
+    },
+    {
+      "id": "rule-pt-15",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "titleVi": "Luồng nạp cần mở đón vào trong, luồng xả cần thông thuận ra ngoài",
+      "conditionVi": "Khi quy hoạch hướng cấp nước, đón gió và đường thoát xả.",
+      "outcomeMechanismVi": "Đón đúng luồng tiến giữ ổn định nguồn lực; xả đúng luồng thoái tránh ứ đọng phá vỡ hệ thống.",
+      "exceptionVi": "Chặn đường xả hoặc hút ngược dòng thải đều gây bất ổn giống hệt mất đường nạp.",
+      "sourceQuote": "生入剋入爲進神，生出剋出爲退神。進神宜進家資旺，若還退時家不興。退神宜退亦同旺，若還進時主官刑。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p6:803-851",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F"
+    },
+    {
+      "id": "rule-tn-01",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "titleVi": "Lọc nhịp hành động theo mười hai trực từ Kiến đến Bế",
+      "conditionVi": "Khi lập lịch cho các loại việc khác nhau (khởi động, dọn dẹp, ổn định, sửa chữa, chốt sổ).",
+      "outcomeMechanismVi": "Mỗi nhãn ngày gợi ý một loại hoạt động phù hợp hơn là đánh đồng mọi ngày đều giống nhau.",
+      "exceptionVi": "Chú ý ngày trực Phá hay trực Trừ vẫn thuận lợi cho chữa bệnh hoặc dọn bỏ cái hỏng chứ không cấm toàn bộ.",
+      "sourceQuote": "建宜出行收嫁娶，定直冠帶滿修倉，\n破除療病執宜捕，危本安床開葬良，\n成開作所成交吉，平乃作事總平常。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:39095-39145",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+    },
+    {
+      "id": "rule-tn-02",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "titleVi": "Phân tách nhóm ngày hoàng đạo và hắc đạo kèm ngoại lệ linh hoạt",
+      "conditionVi": "Khi rà soát danh sách mười hai trực để phân nhóm ưu tiên lịch trình.",
+      "outcomeMechanismVi": "Trừ, Nguy, Định, Chấp, Thành, Khai thuộc nhóm thuận mở; Kiến, Mãn, Bình, Thu, Phá, Bế cần dè dặt hơn với việc khởi lớn.",
+      "exceptionVi": "Ngọc Hạp Ký ghi rõ không nên cứng nhắc: khi mọi điều kiện khác đều ổn, có thể dùng biện pháp điều chỉnh tượng trưng để hóa giải.",
+      "sourceQuote": "建滿平收黑，除危定執黃，成開皆可用，閉破不相當。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:39059-39083",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+    },
+    {
+      "id": "rule-tn-03",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "titleVi": "Giảm thay đổi lớn vào tám ngày giáp ranh chuyển mùa tứ ly tứ tuyệt",
+      "conditionVi": "Khi lịch chạm ngày ngay trước bốn mốc phân/chí (xuân phân, thu phân, hạ chí, đông chí) hoặc lập mùa.",
+      "outcomeMechanismVi": "Sự giao cắt thời tiết và độ dài ngày đêm tạo điểm chuyển pha nhạy cảm, thích hợp rà soát hơn là khởi đại sự.",
+      "exceptionVi": "Các việc vận hành thường nhật và chăm sóc định kỳ vẫn diễn ra bình thường.",
+      "sourceQuote": "四離日　春分，秋分，夏至，冬至，俱前一日。\n四絕日　立春，立夏，立秋，立冬，俱前一日。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:27315-27358",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+    },
+    {
+      "id": "rule-tn-04",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "titleVi": "Đánh giá sức mạnh của một ngày phải đặt trên nền mùa của tháng",
+      "conditionVi": "Khi so sánh mức độ thuận lợi giữa các ngày có can chi khác nhau.",
+      "outcomeMechanismVi": "Cùng một can chi nhưng gặp tháng sinh trợ sẽ vững chắc (vượng, tướng), gặp tháng khắc chế sẽ suy yếu (tử, tù).",
+      "exceptionVi": "Riêng ngày Mậu Kỷ khi sửa trung cung hoặc tháng tứ mộ vẫn cần kiêng cẩn hơn quy tắc chung.",
+      "sourceQuote": "日之吉凶，全看衰旺，日之衰旺，全看月令。當令者旺，受生者相，皆大吉。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:50084-50118",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+    },
+    {
+      "id": "rule-tn-05",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "titleVi": "Tránh ngày chính tứ phế khi cả can và chi đều lệch mùa",
+      "conditionVi": "Khi thiên can và địa chi của ngày đều ở trạng thái suy kiệt so với tiết mùa đang trị.",
+      "outcomeMechanismVi": "Thiếu hậu thuẫn đồng thời ở cả tầng trên (can) và tầng nền (chi) khiến sức chịu đựng rủi ro giảm mạnh.",
+      "exceptionVi": "Chỉ dùng để tránh các bước mở rộng đòi hỏi đà lớn; nếu chỉ nghỉ ngơi hoặc bảo dưỡng nhẹ thì ít ảnh hưởng.",
+      "sourceQuote": "正四廢，大凶，謂干支俱無氣也；傍四廢，更凶，或支無氣，或幹無氣也。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:50418-50451",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+    },
+    {
+      "id": "rule-tn-06",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "titleVi": "Tránh xếp việc quan trọng trùng ngày đối xung tháng hoặc năm",
+      "conditionVi": "Khi địa chi ngày đối diện trực tiếp một trăm tám mươi độ với tháng hoặc năm hiện tại.",
+      "outcomeMechanismVi": "Thế xung phá tạo sức căng va chạm cao dễ làm trật tiến độ hoặc nảy sinh tranh chấp.",
+      "exceptionVi": "Cần đánh giá tính chất việc; không xem mọi tương xung đều dẫn đến thảm họa cố định.",
+      "sourceQuote": "衝破者日與月沖，或與歲君沖，皆凶。\n子午相沖，醜未相沖，寅申相沖，卯酉相沖，辰戌相沖，巳亥相沖。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:50350-50398",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+      "sourceOcrNote": "Nguyên văn zh.wikisource.org in '醜未相沖' [sic: chuyển phồn tự động từ '丑' sang '醜']."
+    },
+    {
+      "id": "rule-tn-07",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "titleVi": "Cảnh giác sáu cặp tương xuyên gây ma sát ngầm kéo dài",
+      "conditionVi": "Khi ghép đôi ngày sự kiện với tuổi hoặc mốc thời gian gốc.",
+      "outcomeMechanismVi": "Khác với xung thẳng, tương xuyên mô tả sự chọc lệch nhỏ bên trong làm suy giảm chất lượng phối hợp theo thời gian.",
+      "exceptionVi": "Có thể giảm thiểu bằng giao thức phối hợp minh bạch thay vì hủy bỏ hoàn toàn kế hoạch.",
+      "sourceQuote": "子未相穿，醜午相穿．寅巳相穿，卯辰相穿，申亥相穿，酉戌相穿。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:38305-38335",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+      "sourceOcrNote": "Nguyên văn zh.wikisource.org in '醜午相穿' [sic: chuyển phồn tự động từ '丑' sang '醜']."
+    },
+    {
+      "id": "rule-tn-08",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "titleVi": "Thái tuế xét tổng thể tổ hợp sao phối hợp chứ không kiêng mù quáng",
+      "conditionVi": "Khi phải xử lý hoặc tu sửa tại phương vị trục năm (Thái tuế).",
+      "outcomeMechanismVi": "Nếu xung quanh thoáng sạch và hội nhiều nhãn thuận thì vẫn ổn định; nếu chồng nhiều nhãn bất lợi mới cần dừng hẳn.",
+      "exceptionVi": "Luôn tránh tuyệt đối việc xung trực diện với phương Tuế phá đối diện Thái tuế khi thiếu đệm bảo vệ.",
+      "sourceQuote": "如太歲所坐之位，左右皆空字，下元兇煞，此乃明君賢相，修則納福。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:46000-46031",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+    },
+    {
+      "id": "rule-tn-09",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "titleVi": "Tam sát phát sinh từ ba cung suy kiệt tuyệt, thai, dưỡng của cục tam hợp",
+      "conditionVi": "Khi xác định ba phương vị rủi ro của năm theo bốn cục Thủy, Kim, Hỏa, Mộc.",
+      "outcomeMechanismVi": "Từ điểm trường sinh đếm tới tuyệt, thai, dưỡng lần lượt ra kiếp sát, tai sát và tuế sát để chủ động phòng ngừa.",
+      "exceptionVi": "Trường hợp bất đắc dĩ phải tác động, sách cổ đặt điều kiện chế hóa nghiêm ngặt bằng mùa tương khắc và thời điểm đối trọng.",
+      "sourceQuote": "如三煞之根源，乃四大長生內絕、胎、養三方也。如申年或子辰年，乃申子辰合水。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:46593-46630",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+    },
+    {
+      "id": "rule-tn-10",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "titleVi": "Tại đỉnh đế vượng vẫn phải đề phòng nguy cơ quá nhiệt khi chồng tải",
+      "conditionVi": "Khi tra vòng mười hai trạng thái và gặp cung đế vượng.",
+      "outcomeMechanismVi": "Đế vượng mang cả tín hiệu sung mãn (Kim quỹ) lẫn cảnh báo quá tải bốc cháy (Đả đầu hỏa) nếu cộng thêm sức ép năm.",
+      "exceptionVi": "Biết tiết chế nhịp chạy ở đỉnh cao giúp giữ thành quả bền vững hơn là đẩy hết tốc lực.",
+      "sourceQuote": "帝旺：為金匱，吉。又為打頭火，主火燭，凶。若疊太歲，尤凶，為大煞。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:46809-46842",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+    },
+    {
+      "id": "rule-tn-11",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "titleVi": "Ưu tiên bộ lục đức làm bộ đệm giảm ma sát khi mở lịch thi công",
+      "conditionVi": "Khi chọn ngày sửa chữa hoặc khởi động dự án trên phương vị trống thoáng.",
+      "outcomeMechanismVi": "Ba trụ chính Thiên đức, Nguyệt đức, Tuế đức cộng các nhãn hỗ trợ giúp hạ nhẹ các va chạm phụ.",
+      "exceptionVi": "Nếu phương vị đang bị vướng nặng thì không ỷ lại lục đức mà phải chuyển sang cơ chế sửa ngắn có thời hạn (đại thâu tu).",
+      "sourceQuote": "凡擇修造日期，遇六德皆吉，六德內再遇天恩、月恩、天赦、母倉更吉。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:49378-49410",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+    },
+    {
+      "id": "rule-tn-12",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "titleVi": "Cửa sổ sửa chữa khẩn cấp đại thâu tu bắt buộc đóng trước giờ hoàn vị",
+      "conditionVi": "Khi có sự cố buộc phải tu sửa gấp trong khoảng thời gian bị hạn chế thông thường.",
+      "outcomeMechanismVi": "Tận dụng đúng tám ngày được chỉ định để gom nhân lực xử lý gọn và khóa hoàn tất trước mốc hạn.",
+      "exceptionVi": "Cấm kéo dài dây dưa sang ngoài cửa sổ cho phép kẻo mất ý nghĩa phòng ngừa rủi ro.",
+      "sourceQuote": "凡用偷修，務須還位頭日完工。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:49942-49956",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+    },
+    {
+      "id": "rule-tn-13",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "titleVi": "Mười cặp thập ác đại bại xuất phát từ việc thiếu điểm tựa lộc vị",
+      "conditionVi": "Khi rà soát các ngày can chi mà lộc vị của thiên can rơi đúng vào tuần không.",
+      "outcomeMechanismVi": "Cơ chế không nằm ở đạo đức xấu xa mà ở sự hụt vùng đệm nguồn lực tại chính cặp ngày đó.",
+      "exceptionVi": "Không gán định kiến xấu cho người sinh trùng ngày; chỉ bổ sung dự phòng kỹ khi xử lý tài chính.",
+      "sourceQuote": "何謂十惡大敗？\n乃十幹無祿。如甲辰旬，甲祿在寅，乙祿在卯；甲辰旬，寅卯落空亡",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:21465-21503",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+    },
+    {
+      "id": "rule-tn-14",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "titleVi": "Phối hợp nhân duyên không cầu thập toàn, hài hòa trung bình đã bền vững",
+      "conditionVi": "Khi đối chiếu hai nhóm cung Đông tứ và Tây tứ theo năm sinh.",
+      "outcomeMechanismVi": "Sách nhắc không nên cố chấp cực đoan vào một phép so lẻ mà phải nhìn độ cân bằng tổng thể và hoàn cảnh thực tế.",
+      "exceptionVi": "Các quy tắc kiêng kỵ cổ đều ghi rõ cần châm chước hợp lý chứ không máy móc chia rẽ.",
+      "sourceQuote": "大抵婚姻之事，理無十全，但得中平就是好。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:40776-40796",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+    },
+    {
+      "id": "rule-tn-15",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "titleVi": "Cửu cung tử bạch xoay đều theo chu kỳ năm tháng ngày giờ",
+      "conditionVi": "Khi định vị chỉ số trạng thái bằng ma trận chín cung Lạc thư.",
+      "outcomeMechanismVi": "Mỗi chu kỳ kết thúc lại quay vòng đảo vị trí trung cung, ngăn việc cố định mãi một nhãn đánh giá cũ.",
+      "exceptionVi": "Phải tách đúng pha dương độn (sau đông chí) và âm độn (sau hạ chí) khi tính cấp ngày.",
+      "sourceQuote": "起例：冬至以後為陽，順行九宮；夏至以後為陰，逆行九宮。一白數至九紫，順行，周而復始",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:45066-45107",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+    }
+  ],
+  "crossSchoolHomonymMatrix": [
+    {
+      "pairId": "homonym-w04-01-khi",
+      "titleVi": "Khí (Phong Thủy Táng Thư vs Bát Tự Tam Mệnh Thông Hội)",
+      "leftSchool": {
+        "schoolTags": [
+          "phong_thuy"
+        ],
+        "lexiconId": "phong-thuy-thua-sinh-khi",
+        "glyphTraditional": "生氣",
+        "hanViet": "Sinh khí (phong thủy)",
+        "sourceQuote": "地行則氣行，地止則氣止。行與止者，形勢也，所以行之止之者，氣也；",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p4:1060-1092",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8",
+        "domainMeaningVi": "Trong Táng Thư (Phong Thủy), khí mô tả trạng thái tụ hay tán của môi trường vi khí hậu, gắn chặt với địa hình chắn gió và mặt nước dừng lại."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "bat_tu"
+        ],
+        "lexiconId": "bat-tu-tap-khi",
+        "glyphTraditional": "雜氣",
+        "hanViet": "Tạp khí (bát tự)",
+        "sourceQuote": "四库各藏三件，乃天地不正之气，故以杂言也。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p5:24133-24154",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E5%85%AD",
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội (Bát Tự), khí chỉ thành phần ngũ hành ẩn bên trong bốn địa chi Thìn Tuất Sửu Mùi để xét cường nhược của lá số.",
+        "crossWaveVerifiedRef": {
+          "wave": "W03",
+          "lexiconId": "bat-tu-tap-khi"
+        }
+      },
+      "boundaryRuleVi": "Phong Thủy (phong_thuy) đo khí qua không gian địa hình, gió và nước thực địa; Bát Tự (bat_tu) đo khí qua trọng số can chi tàng ẩn trong bốn trụ thời gian.",
+      "forbiddenConfusionVi": "Cấm đem khái niệm tạp khí hay tàng can trong lá số cá nhân áp sang phân tích thông gió và tụ khí của một mặt bằng kiến trúc."
+    },
+    {
+      "pairId": "homonym-w04-02-menh-cung",
+      "titleVi": "Mệnh Cung (Trạch Nhật Ngọc Hạp Ký vs Tử Vi Đẩu Số Toàn Thư)",
+      "leftSchool": {
+        "schoolTags": [
+          "trach_nhat"
+        ],
+        "lexiconId": "trach-nhat-menh-cung",
+        "glyphTraditional": "命宮",
+        "hanViet": "Mệnh cung (trạch nhật)",
+        "sourceQuote": "合婚之法，先看男女生年命宮，如不知起命宮法，須看《時憲》書末二章，有男兒宮女兒宮。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:40631-40672",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "domainMeaningVi": "Trong Ngọc Hạp Ký (Trạch Nhật), mệnh cung chỉ một mã quẻ duy nhất từ một đến chín tính theo năm sinh để chia nhóm Đông tứ hoặc Tây tứ."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "tu_vi"
+        ],
+        "lexiconId": "tu-vi-cung-chieu",
+        "glyphTraditional": "命宫",
+        "hanViet": "Mệnh cung (tử vi)",
+        "sourceQuote": "若命宫无正曜者，财官二宫有吉星拱照，富贵全美",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:80216-80238",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8%2F%E5%85%A8%E8%A6%BD",
+        "domainMeaningVi": "Trong Tử Vi Đẩu Số Toàn Thư (W01, mục tu-vi-cung-chieu có chứa mệnh cung), mệnh cung là cung gốc an theo tháng và giờ sinh để xét toàn bộ bộ chính phụ tinh chiếu hội.",
+        "crossWaveVerifiedRef": {
+          "wave": "W01",
+          "lexiconId": "tu-vi-cung-chieu"
+        }
+      },
+      "boundaryRuleVi": "Trạch Nhật (trach_nhat) quy đổi mệnh cung thành mã số cửu cung theo năm; Tử Vi (tu_vi) đặt mệnh cung làm tâm xoay mười hai cung địa bàn dựa trên tháng và giờ.",
+      "forbiddenConfusionVi": "Cấm dùng số Đông tứ/Tây tứ của mệnh cung năm sinh để thay thế cách lập cung Mệnh trong lá số Tử Vi Đẩu Số."
+    },
+    {
+      "pairId": "homonym-w04-03-tam-sat",
+      "titleVi": "Tam Sát (Trạch Nhật Ngọc Hạp Ký vs Bát Tự Tam Mệnh Thông Hội)",
+      "leftSchool": {
+        "schoolTags": [
+          "trach_nhat"
+        ],
+        "lexiconId": "trach-nhat-tam-sat",
+        "glyphTraditional": "三煞",
+        "hanViet": "Tam sát (trạch nhật)",
+        "sourceQuote": "劫煞、災煞、歲煞，名為三煞，所占一方，可向不可坐，犯之者凶。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:46116-46146",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "domainMeaningVi": "Trong Ngọc Hạp Ký (Trạch Nhật & Phong Thủy năm), tam sát gồm Kiếp sát, Tai sát, Tuế sát đóng tại ba cung tuyệt, thai, dưỡng của cục tam hợp theo địa chi năm."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "bat_tu"
+        ],
+        "lexiconId": "bat-tu-tam-sat-tm3-raw-ref",
+        "glyphTraditional": "三煞",
+        "hanViet": "Tam sát (bát tự - ám kim)",
+        "sourceQuote": "此三煞乃先天数之四冲也。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p3:16494-16506",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89",
+        "domainMeaningVi": "Trong trang gốc W03 Tam Mệnh Thông Hội quyển ba (mục luận Ám Kim Đích Sát, không phải mục từ điển W03), tam sát chỉ phép tính xung số tiên thiên trên từng trụ tuổi.",
+        "preservedFromW03GoldenSeed": false,
+        "verifiedDirectOnW03SourcePage": true,
+        "w03SourcePage": "tam-menh-thong-hoi:p3",
+        "w03SourceRevid": 2184219
+      },
+      "boundaryRuleVi": "Trạch Nhật xác định tam sát như ba phương vị không gian cần tránh động thổ theo năm; Bát Tự dùng thuật ngữ này trong phép tính xung số tiên thiên của thần sát cá nhân.",
+      "forbiddenConfusionVi": "Cấm gộp quy tắc chọn hướng kiêng kỵ động thổ năm của Ngọc Hạp Ký với phép tính Ám Kim Đích Sát trong Tam Mệnh Thông Hội."
+    },
+    {
+      "pairId": "homonym-w04-04-thai-tue",
+      "titleVi": "Thái Tuế (Trạch Nhật Ngọc Hạp Ký vs Tử Vi Đẩu Số Toàn Thư)",
+      "leftSchool": {
+        "schoolTags": [
+          "trach_nhat"
+        ],
+        "lexiconId": "trach-nhat-thai-tue",
+        "glyphTraditional": "太歲",
+        "hanViet": "Thái tuế (trạch nhật)",
+        "sourceQuote": "太歲坐本年地支，為眾煞之君，可坐不可向。與太歲相沖者，是歲破。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:45902-45933",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "domainMeaningVi": "Trong Ngọc Hạp Ký (Trạch Nhật), Thái tuế là phương vị địa chi của năm hiện hành (đối diện là Tuế phá), quyết định khung nguyên tắc tu sửa không gian."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "tu_vi"
+        ],
+        "lexiconId": "tu-vi-dai-han",
+        "glyphTraditional": "太岁",
+        "hanViet": "Thái tuế (tử vi)",
+        "sourceQuote": "须详大限独守吉凶何如，小限独守吉凶何如，太岁独守吉凶何如。",
+        "sourceUrn": "urn:yi:wikisource:tuvidauso-zh:p1:82576-82605",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8%2F%E5%85%A8%E8%A6%BD",
+        "domainMeaningVi": "Trong Tử Vi Đẩu Số Toàn Thư (W01, mục tu-vi-dai-han có nhắc lưu niên Thái tuế), Thái tuế là lớp cung vận một năm cần xét cùng đại hạn và tiểu hạn.",
+        "crossWaveVerifiedRef": {
+          "wave": "W01",
+          "lexiconId": "tu-vi-dai-han"
+        }
+      },
+      "boundaryRuleVi": "Trạch Nhật gắn Thái tuế với hướng địa bàn không gian khi xây sửa; Tử Vi gắn Thái tuế với trục thời gian lưu niên trên lá số cá nhân.",
+      "forbiddenConfusionVi": "Cấm lấy kết luận cung lưu niên Thái Tuế trong Tử Vi để suy diễn quy tắc hướng ngồi hay động thổ xây nhà."
+    },
+    {
+      "pairId": "homonym-w04-05-sinh-vuong-truong-sinh",
+      "titleVi": "Sinh Vượng / Trường Sinh (Phong Thủy Thanh Nang Tự vs Trạch Nhật Ngọc Hạp Ký & Bát Tự)",
+      "leftSchool": {
+        "schoolTags": [
+          "phong_thuy"
+        ],
+        "lexiconId": "phong-thuy-sinh-vuong",
+        "glyphTraditional": "生旺",
+        "hanViet": "Sinh vượng (phong thủy)",
+        "sourceQuote": "斜正受來陰陽取，氣乘生旺方無煞。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p6:478-494",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F",
+        "domainMeaningVi": "Trong Thanh Nang Tự (Phong Thủy), sinh vượng chỉ trạng thái địa thế và hướng đón khí hợp thời vận để môi trường đạt thế ổn định không bị lệch."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "trach_nhat"
+        ],
+        "lexiconId": "trach-nhat-truong-sinh",
+        "glyphTraditional": "長生",
+        "hanViet": "Trường sinh (trạch nhật)",
+        "sourceQuote": "金局長生從巳起，木局長生自亥起，水局長生臨申數，火局長生由寅行。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:46717-46749",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "domainMeaningVi": "Trong Ngọc Hạp Ký (Trạch Nhật), trường sinh là tọa độ khởi đầu của vòng mười hai trạng thái để suy ra vị trí đế vượng, mộ và tam sát. (Liên thông đối chiếu Bát Tự W03: bat-tu-truong-sinh)."
+      },
+      "boundaryRuleVi": "Phong Thủy dùng sinh vượng để đánh giá tính thuận pha của hình thế và hướng dòng khí; Trạch Nhật và Bát Tự (bat-tu-truong-sinh) dùng vòng mười hai trạng thái để tính mốc địa chi theo cục tam hợp.",
+      "forbiddenConfusionVi": "Cấm hiểu nhãn sinh vượng hay trường sinh theo nghĩa trường thọ sinh học hoặc đồng nhất trực tiếp giữa hai cách định hướng và định thời gian."
+    },
+    {
+      "pairId": "homonym-w04-06-luc-hop",
+      "titleVi": "Lục Hợp (Đối Chiếu Thống Nhất Xuyên W01..W04: Trạch Nhật vs Bát Tự, Lục Hào, Kỳ Môn & Hà Lạc)",
+      "leftSchool": {
+        "schoolTags": [
+          "trach_nhat"
+        ],
+        "lexiconId": "trach-nhat-luc-hop",
+        "glyphTraditional": "六合",
+        "hanViet": "Lục hợp (trạch nhật)",
+        "sourceQuote": "子與醜合，寅與亥合，卯與戌合。辰與酉合, 巳與申合，午與未合。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:38415-38446",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "domainMeaningVi": "Trong Ngọc Hạp Ký (W04 Trạch Nhật), lục hợp là bảng tra sáu cặp địa chi phối hợp dùng nhanh trong chọn ngày và ghép lịch (khác hẳn phép cộng số một cộng sáu bằng bảy trong Hà Lạc Tinh Uẩn)."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "bat_tu"
+        ],
+        "lexiconId": "bat-tu-luc-hop",
+        "glyphTraditional": "六合",
+        "hanViet": "Lục hợp (bát tự W03)",
+        "sourceQuote": "夫合者，和也，乃阴阳相和，其气自合。子寅辰午申戌六者为阳，丑卯已未酉亥六者为阴，是以一阴一阳和而谓之合。",
+        "sourceUrn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:17735-17788",
+        "pinStatus": "NGUYEN_VAN",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C",
+        "domainMeaningVi": "Trong Tam Mệnh Thông Hội (W03 Bát Tự), lục hợp là sự giao hòa khí âm dương giữa các cặp địa chi. Đối chiếu liên đợt: W01 Tăng San Bốc Dịch (luc-hao-luc-hop: tĩnh gặp hợp khởi, động gặp hợp bán); W02 Hoàng Kim Sách (luc-hao-luc-hop-hks: khởi dựng ưa hợp); W02 Kỳ Môn (ky-mon-luc-hop: một thần trong Bát thần đi trước Trực phù ba cung).",
+        "crossWaveVerifiedRef": {
+          "wave": "W03",
+          "lexiconId": "bat-tu-luc-hop"
+        }
+      },
+      "boundaryRuleVi": "Khóa ranh giới thống nhất bốn đợt W01..W04: Trạch Nhật tra cặp lịch tĩnh; Bát Tự xét hòa hợp/hợp hóa trong lá số; Lục Hào phân biệt hợp khởi và hợp bán động tĩnh; Kỳ Môn xem đây là một thực thể Bát thần lưu chuyển; Hà Lạc dùng chữ 'lục hợp' thuần nghĩa phép cộng số một cộng sáu bằng bảy.",
+      "forbiddenConfusionVi": "Cấm đồng nhất cả năm tầng nghĩa (Trạch Nhật, Bát Tự, Lục Hào, Kỳ Môn, số học Hà Lạc) thành một công thức chung duy nhất.",
+      "crossWaveAllFourReferences": {
+        "W01": {
+          "lexiconId": "luc-hao-luc-hop",
+          "urn": "urn:yi:wikisource:tang-san-boc-dich:p15:21314-21340"
+        },
+        "W02_luc_hao": {
+          "lexiconId": "luc-hao-luc-hop-hks",
+          "urn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:4050-4062"
+        },
+        "W02_ky_mon": {
+          "lexiconId": "ky-mon-luc-hop",
+          "urn": "urn:yi:wikisource:ky-mon-don-giap-co:p2:3377-3385"
+        },
+        "W03_bat_tu": {
+          "lexiconId": "bat-tu-luc-hop",
+          "urn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:17735-17788"
+        },
+        "W04_trach_nhat": {
+          "lexiconId": "trach-nhat-luc-hop",
+          "urn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:38415-38446"
+        },
+        "W04_ha_lac_note": "河洛精蘊 contains '一六合七' (literal arithmetic sum 1+6=7), NOT Earthly Branch or Eight-Spirit 六合."
+      }
+    }
+  ]
+}

@@ -125,7 +125,7 @@ function fmtDate(iso) {
 <template>
   <section class="panel pr-panel">
     <div class="panel-title">
-      <span>Tiến triển — Progressed Moon Timeline + lá số tiến triển theo tuổi</span>
+      <span>Nhịp Mặt Trăng tiến triển theo tuổi</span>
       <small>1 ngày = 1 năm</small>
     </div>
 

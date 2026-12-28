@@ -30,11 +30,12 @@ defineProps({
 
 <style scoped>
 .tab-intro {
-  background: linear-gradient(135deg, rgba(232,201,90,0.08), rgba(91,229,211,0.04));
-  border: 1px solid var(--border-accent, rgba(232,201,90,0.25));
-  border-radius: 12px;
-  padding: 16px 18px;
-  margin-bottom: 14px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--read-border);
+  border-radius: 0;
+  padding: 6px 0 16px;
+  margin-bottom: 18px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -44,72 +45,63 @@ defineProps({
 .ti-icon {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--border-accent, rgba(232,201,90,0.35));
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid var(--read-border);
   border-radius: 8px;
-  color: var(--accent-gold, #e8c95a);
-  background: rgba(232,201,90,0.08);
+  color: var(--read-rule);
+  background: transparent;
   line-height: 1;
 }
-.ti-text { flex: 1; }
+.ti-text { flex: 1; min-width: 0; }
 
 .ti-text h2 {
   margin: 0 0 4px 0;
-  font-size: 17px;
-  color: var(--accent-gold-soft, #f5e6b1);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--read-heading);
   font-weight: 700;
-  letter-spacing: 0.3px;
+  letter-spacing: -0.01em;
 }
 
 .ti-text p {
   margin: 0;
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--text-secondary, rgba(230,238,245,0.72));
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--read-text-dim);
+  max-width: 70ch;
 }
 
 .ti-steps {
   margin: 0;
-  padding-left: 22px;
+  padding-left: 20px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  font-size: 12.5px;
-  color: var(--text-secondary, rgba(230,238,245,0.72));
+  gap: 4px;
+  font-size: 0.875rem;
+  color: var(--read-text-dim);
 }
 
-.ti-steps li { line-height: 1.5; }
-.ti-steps li::marker { color: var(--accent-gold, #e8c95a); font-weight: 700; }
+.ti-steps li { line-height: 1.55; }
+.ti-steps li::marker { color: var(--read-rule); font-weight: 700; }
 
 .ti-warning {
   margin: 0;
-  padding: 6px 10px;
-  background: rgba(214,90,74,0.08);
-  border-left: 3px solid rgba(214,90,74,0.5);
-  border-radius: 4px;
-  font-size: 12px;
-  color: rgba(255,144,128,0.92);
+  padding: 8px 12px;
+  background: var(--read-cite-bg);
+  border-left: 2px solid var(--accent-red);
+  border-radius: 0 4px 4px 0;
+  font-size: 0.84rem;
+  color: var(--accent-red);
 }
 
 @media (max-width: 560px) {
-  .tab-intro {
-    padding: 12px 14px;
-    border-radius: 10px;
-  }
-  .ti-head {
-    gap: 10px;
-  }
-  .ti-text h2 {
-    font-size: 15px;
-    line-height: 1.35;
-  }
+  .tab-intro { padding: 4px 0 12px; }
+  .ti-head { gap: 10px; }
+  .ti-text h2 { font-size: 1.1rem; line-height: 1.35; }
   .ti-text p,
-  .ti-steps {
-    font-size: 12px;
-  }
-  .ti-steps {
-    padding-left: 18px;
-  }
+  .ti-steps { font-size: 0.875rem; }
+  .ti-steps { padding-left: 18px; }
 }
 </style>

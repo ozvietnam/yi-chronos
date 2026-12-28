@@ -23,31 +23,51 @@ const books = ref([]);
 const activeJobs = ref([]);
 const allJobs = ref([]);
 const filterStage = ref("all");
+const showTestFragments = ref(false);
 const showAddModal = ref(false);
 const showOcrModal = ref(false);
 const showMetadataModal = ref(false);
 const showPlanModal = ref(false);
 const showJobsPanel = ref(false);
 const selectedBookForModal = ref(null);
-const pendingPlanForBookId = ref(null);   // book waiting for onboarding done
+const pendingPlanForBookId = ref(null);   // sách đang chờ khởi tạo kế hoạch
 const loading = ref(false);
 const error = ref("");
 const coverInputRef = ref(null);
 const coverUploadBookId = ref(null);
 
+const TEST_FRAGMENT_RE =
+  /(?:^test-|[-_]first\d+$|[-_]pages?\d+[-_]\d+$|[-_]sample\d*$|[-_]demo\d*$)/i;
+
+function isTestFragment(book) {
+  return Boolean(
+    book?.is_test_fragment || TEST_FRAGMENT_RE.test(String(book?.book_id || ""))
+  );
+}
+
 let pollHandle = null;
 const POLL_INTERVAL_MS = 5000;
 
+const visibleBooks = computed(() => {
+  if (showTestFragments.value) return books.value;
+  return books.value.filter((b) => !isTestFragment(b));
+});
+
+const hiddenTestCount = computed(() =>
+  books.value.filter((b) => isTestFragment(b)).length
+);
+
 const filteredBooks = computed(() => {
-  if (filterStage.value === "all") return books.value;
-  if (filterStage.value === "active") return books.value.filter((b) => b.active_job_id);
-  return books.value.filter((b) => String(b.stage) === filterStage.value);
+  if (filterStage.value === "all") return visibleBooks.value;
+  if (filterStage.value === "active")
+    return visibleBooks.value.filter((b) => b.active_job_id);
+  return visibleBooks.value.filter((b) => String(b.stage) === filterStage.value);
 });
 
 const stageCounts = computed(() => {
-  const counts = { all: books.value.length, active: 0 };
+  const counts = { all: visibleBooks.value.length, active: 0 };
   for (let i = 1; i <= 6; i++) counts[String(i)] = 0;
-  for (const b of books.value) {
+  for (const b of visibleBooks.value) {
     if (b.active_job_id) counts.active += 1;
     counts[String(b.stage)] = (counts[String(b.stage)] || 0) + 1;
   }
@@ -60,7 +80,8 @@ async function loadBooks() {
   loading.value = true;
   error.value = "";
   try {
-    const r = await fetch("/api/yi-publishing/books");
+    const query = showTestFragments.value ? "?hide_test=false" : "?hide_test=true";
+    const r = await fetch(`/api/yi-publishing/books${query}`);
     const d = await r.json();
     if (d.status === "ok") {
       books.value = d.books || [];
@@ -72,6 +93,11 @@ async function loadBooks() {
   } finally {
     loading.value = false;
   }
+}
+
+async function toggleTestFragments() {
+  showTestFragments.value = !showTestFragments.value;
+  await loadBooks();
 }
 
 async function loadJobs() {
@@ -103,7 +129,7 @@ async function loadJobs() {
           }
           pendingPlanForBookId.value = null;
         } else if (recent && recent.status === "failed") {
-          alert(`Onboarding thất bại cho ${pendingPlanForBookId.value}: ${recent.error || "unknown error"}`);
+          alert(`Khởi tạo sách thất bại cho ${pendingPlanForBookId.value}: ${recent.error || "lỗi không xác định"}`);
           pendingPlanForBookId.value = null;
         }
       }
@@ -181,12 +207,12 @@ async function triggerOnboarding(book) {
   // Else trigger onboard job
   if (!confirm(
     `Lập kế hoạch dịch cho "${book.title_vi}"?\n\n` +
-    `Pipeline sẽ chạy ~3-5 phút:\n` +
-    `1. Render thumbnails + detect page types\n` +
-    `2. Profile sách (cột, mật độ, văn tự)\n` +
-    `3. Spike OCR 3 trang × 2 configs để chọn cấu hình tốt nhất\n` +
-    `4. Detect mục lục + generate plan dịch\n\n` +
-    `Anh có thể đóng tab; em sẽ ping khi xong.`
+    `Quy trình sẽ chạy ~3-5 phút:\n` +
+    `1. Dựng ảnh thu nhỏ và nhận diện loại trang\n` +
+    `2. Phân tích bố cục sách (số cột, mật độ, văn tự)\n` +
+    `3. Quét thử 3 trang với 2 cấu hình để chọn phương án tốt nhất\n` +
+    `4. Nhận diện mục lục và tạo kế hoạch dịch\n\n` +
+    `Anh có thể đóng thẻ này; hệ thống sẽ báo khi hoàn tất.`
   )) return;
 
   try {
@@ -197,7 +223,7 @@ async function triggerOnboarding(book) {
     });
     const d = await r.json();
     if (!r.ok) {
-      alert(`Submit thất bại: ${d.detail || d.message}`);
+      alert(`Gửi yêu cầu thất bại: ${d.detail || d.message}`);
       return;
     }
     pendingPlanForBookId.value = book.book_id;
@@ -238,10 +264,10 @@ async function handleCoverFileChosen(e) {
     });
     const d = await r.json();
     if (d.status === "ok") {
-      // Force reload books to bust cover cache
+      // Tải lại danh sách sách để làm mới ảnh bìa
       await loadBooks();
     } else {
-      alert(`Đổi cover thất bại: ${d.detail || d.message}`);
+      alert(`Đổi ảnh bìa thất bại: ${d.detail || d.message}`);
     }
   } catch (e) {
     alert(`Lỗi mạng: ${e.message}`);
@@ -274,14 +300,14 @@ function onMetadataUpdated() {
 }
 
 async function cancelJob(jobId) {
-  if (!confirm("Huỷ job OCR này? Chunk hiện tại sẽ chạy xong rồi mới dừng.")) return;
+  if (!confirm("Hủy tác vụ quét OCR này? Lô hiện tại sẽ chạy xong rồi mới dừng.")) return;
   try {
     const r = await fetch(`/api/yi-publishing/jobs/${jobId}`, { method: "DELETE" });
     const d = await r.json();
     if (d.status === "ok") {
       await loadJobs();
     } else {
-      alert(`Huỷ thất bại: ${d.detail || d.message}`);
+      alert(`Hủy thất bại: ${d.detail || d.message}`);
     }
   } catch (e) {
     alert(`Lỗi mạng: ${e.message}`);
@@ -313,11 +339,22 @@ onBeforeUnmount(() => {
         <span class="lib-subtitle">
           {{ stageCounts.all }} sách
           <template v-if="stageCounts.active > 0">
-            · {{ stageCounts.active }} đang OCR
+            · {{ stageCounts.active }} đang quét OCR
           </template>
         </span>
       </div>
       <div class="lib-actions">
+        <button
+          type="button"
+          class="btn-toggle-test"
+          :class="{ active: showTestFragments }"
+          @click="toggleTestFragments"
+        >
+          {{ showTestFragments ? "Ẩn mảnh thử nghiệm" : "Hiện mảnh thử nghiệm" }}
+          <span v-if="!showTestFragments && hiddenTestCount > 0" class="filter-count">
+            ({{ hiddenTestCount }})
+          </span>
+        </button>
         <button type="button" class="btn-primary" @click="showAddModal = true">
           ➕ Thêm sách
         </button>
@@ -339,11 +376,11 @@ onBeforeUnmount(() => {
       <button
         v-for="opt in [
           { key: 'all', label: 'Tất cả' },
-          { key: 'active', label: '🔍 Đang OCR' },
-          { key: '1', label: 'Stage 1' },
-          { key: '4', label: 'Stage 4' },
-          { key: '5', label: 'Stage 5' },
-          { key: '6', label: 'Stage 6' },
+          { key: 'active', label: '🔍 Đang quét OCR' },
+          { key: '1', label: 'Bước 1' },
+          { key: '4', label: 'Bước 4' },
+          { key: '5', label: 'Bước 5' },
+          { key: '6', label: 'Bước 6' },
         ]"
         :key="opt.key"
         type="button"
@@ -365,7 +402,7 @@ onBeforeUnmount(() => {
       </button>
     </div>
     <div v-else-if="!filteredBooks.length" class="lib-empty">
-      <p>Không có sách nào ở filter "{{ filterStage }}".</p>
+      <p>Không có sách nào ở mục lọc hiện tại.</p>
     </div>
 
     <!-- Gallery grid -->
@@ -438,22 +475,48 @@ onBeforeUnmount(() => {
 .lib-title-area h1 {
   margin: 0;
   font-size: 1.6rem;
-  color: #f0e6ff;
+  color: var(--read-heading, #f3e6c8);
 }
 
 .lib-subtitle {
-  color: rgba(220, 200, 240, 0.7);
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.72));
   font-size: 0.92rem;
   margin-left: 0.5rem;
 }
 
+.lib-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.btn-toggle-test {
+  padding: 0.56rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.3));
+  background: var(--read-surface, #221b14);
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.78));
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-toggle-test:hover,
+.btn-toggle-test.active {
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.16));
+  border-color: var(--read-rule, #c9a14a);
+  color: var(--read-heading, #f3e6c8);
+}
+
 .btn-primary {
   padding: 0.6rem 1.2rem;
-  background: linear-gradient(135deg, #a87cff, #7d52d8);
-  color: white;
+  background: linear-gradient(135deg, #c9a14a, #a67c2e);
+  color: #1c140a;
   border: none;
   border-radius: 8px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -461,7 +524,7 @@ onBeforeUnmount(() => {
 
 .btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(168, 124, 255, 0.4);
+  box-shadow: 0 6px 16px rgba(201, 161, 74, 0.35);
 }
 
 /* Filter row */
@@ -474,32 +537,33 @@ onBeforeUnmount(() => {
 .filter-chip {
   padding: 0.4rem 0.85rem;
   border-radius: 999px;
-  border: 1px solid rgba(168, 124, 255, 0.25);
-  background: rgba(168, 124, 255, 0.08);
-  color: #d8c7ff;
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.25));
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.08));
+  color: var(--read-text, #e9dcc6);
   font-size: 0.82rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .filter-chip:hover {
-  background: rgba(168, 124, 255, 0.18);
+  background: rgba(201, 161, 74, 0.18);
+  border-color: var(--read-rule, #c9a14a);
 }
 
 .filter-chip.active {
-  background: rgba(168, 124, 255, 0.4);
-  border-color: rgba(168, 124, 255, 0.7);
-  color: white;
+  background: rgba(201, 161, 74, 0.28);
+  border-color: var(--read-rule, #c9a14a);
+  color: var(--read-heading, #f3e6c8);
   font-weight: 600;
 }
 
 .filter-count {
   font-variant-numeric: tabular-nums;
   font-weight: 500;
-  opacity: 0.75;
+  opacity: 0.78;
 }
 
 /* States */
@@ -508,15 +572,15 @@ onBeforeUnmount(() => {
 .lib-empty {
   padding: 2.5rem;
   text-align: center;
-  color: rgba(220, 200, 240, 0.7);
-  background: rgba(168, 124, 255, 0.05);
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.72));
+  background: var(--read-surface, #221b14);
   border-radius: 12px;
-  border: 1px dashed rgba(168, 124, 255, 0.2);
+  border: 1px dashed var(--read-border, rgba(201, 161, 74, 0.28));
 }
 
 .lib-error {
-  color: #ff9aa0;
-  border-color: rgba(255, 100, 100, 0.3);
+  color: #f09c8d;
+  border-color: rgba(196, 86, 61, 0.42);
 }
 
 .lib-empty p {

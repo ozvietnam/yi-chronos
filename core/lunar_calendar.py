@@ -51,12 +51,12 @@ def _new_moon(k: int) -> float:
     mpr = 306.0253 + 385.81691806 * k + 0.0107306 * t2 + 0.00001236 * t3
     f = 21.2964 + 390.67050646 * k - 0.0016528 * t2 - 0.00000239 * t3
     c1 = (0.1734 - 0.000393 * t) * sin(m * dr) + 0.0021 * sin(2 * dr * m)
-    c1 -= 0.4068 * sin(mpr * dr) + 0.0161 * sin(dr * 2 * mpr)
-    c1 -= 0.0004 * sin(dr * 3 * mpr)
-    c1 += 0.0104 * sin(dr * 2 * f) - 0.0051 * sin(dr * (m + mpr))
-    c1 -= 0.0074 * sin(dr * (m - mpr)) + 0.0004 * sin(dr * (2 * f + m))
-    c1 -= 0.0004 * sin(dr * (2 * f - m)) - 0.0006 * sin(dr * (2 * f + mpr))
-    c1 += 0.0010 * sin(dr * (2 * f - mpr)) + 0.0005 * sin(dr * (2 * mpr + m))
+    c1 = c1 - 0.4068 * sin(mpr * dr) + 0.0161 * sin(dr * 2 * mpr)
+    c1 = c1 - 0.0004 * sin(dr * 3 * mpr)
+    c1 = c1 + 0.0104 * sin(dr * 2 * f) - 0.0051 * sin(dr * (m + mpr))
+    c1 = c1 - 0.0074 * sin(dr * (m - mpr)) + 0.0004 * sin(dr * (2 * f + m))
+    c1 = c1 - 0.0004 * sin(dr * (2 * f - m)) - 0.0006 * sin(dr * (2 * f + mpr))
+    c1 = c1 + 0.0010 * sin(dr * (2 * f - mpr)) + 0.0005 * sin(dr * (2 * mpr + m))
     if t < -11:
         deltat = 0.001 + 0.000839 * t + 0.0002261 * t2 - 0.00000845 * t3 - 0.000000081 * t * t3
     else:
@@ -76,7 +76,7 @@ def _sun_longitude(jdn: float) -> float:
     dl += (0.019993 - 0.000101 * t) * sin(dr * 2 * m) + 0.000290 * sin(dr * 3 * m)
     l = l0 + dl
     l *= dr
-    l -= pi * 2 * int(l / (pi * 2))
+    l %= pi * 2
     return l
 
 
@@ -150,7 +150,22 @@ def solar_to_lunar(day: int, month: int, year: int, time_zone: float = 7.0) -> L
     return LunarDate(day=lunar_day, month=lunar_month, year=lunar_year, is_leap=lunar_leap)
 
 
+def leap_month_of_year(year: int, time_zone: float = 7.0) -> int | None:
+    """Trả về tháng nhuận (1..12) của năm âm lịch `year`, hoặc None nếu năm không nhuận."""
+    for m in range(1, 13):
+        try:
+            d, mo, y = lunar_to_solar(1, m, year, is_leap=True, time_zone=time_zone)
+        except ValueError:
+            continue
+        check = solar_to_lunar(d, mo, y, time_zone=time_zone)
+        if check.year == year and check.month == m and check.day == 1 and check.is_leap:
+            return m
+    return None
+
+
 def lunar_to_solar(day: int, month: int, year: int, is_leap: bool = False, time_zone: float = 7.0) -> tuple[int, int, int]:
+    if not (1 <= day <= 30) or not (1 <= month <= 12):
+        raise ValueError("Ngày hoặc tháng âm lịch không hợp lệ.")
     if month < 11:
         a11 = _get_lunar_month11(year - 1, time_zone)
         b11 = _get_lunar_month11(year, time_zone)
@@ -164,11 +179,18 @@ def lunar_to_solar(day: int, month: int, year: int, is_leap: bool = False, time_
     if b11 - a11 > 365:
         leap_off = _get_leap_month_offset(a11, time_zone)
         leap_month = leap_off - 2
-        if leap_month < 0:
+        if leap_month <= 0:
             leap_month += 12
         if is_leap and month != leap_month:
             raise ValueError("Invalid lunar leap month")
         if is_leap or off >= leap_off:
             off += 1
+    elif is_leap:
+        raise ValueError("Invalid lunar leap month")
     month_start = _get_new_moon_day(k + off, time_zone)
-    return _jd_to_date(month_start + day - 1)
+    s_day, s_month, s_year = _jd_to_date(month_start + day - 1)
+    # Xác thực ngược để bắt ca chọn ngày 30 của tháng âm thiếu (chỉ có 29 ngày)
+    check = solar_to_lunar(s_day, s_month, s_year, time_zone=time_zone)
+    if (check.day, check.month, check.year, check.is_leap) != (day, month, year, is_leap):
+        raise ValueError("Ngày âm lịch này không tồn tại trong tháng.")
+    return s_day, s_month, s_year

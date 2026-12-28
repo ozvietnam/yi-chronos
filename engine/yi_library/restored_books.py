@@ -16,10 +16,133 @@ Production VPS: volume mount có thể shadow data/. Fallback embedded_data/rest
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
+from engine.yi_library.unified_catalog import (
+    REFERENCE_SUBJECT_ID,
+    match_lexicon_4cot_for_book,
+    resolve_extractor_rank,
+    resolve_maturity,
+    resolve_subject,
+)
+
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+
+# Ánh xạ tên thư mục lệch giữa `restored_books` và `data/yi_publishing/doc_gg`.
+DOC_GG_ALIASES: dict[str, str] = {
+    "trich-thien-tuy-binh-chu-nham-thiet-tieu": "trich-thien-tuy-binh-chu-full-nham-thiet-tieu",
+}
+
+
+def _resolve_doc_gg_root() -> Path:
+    """Ưu tiên biến môi trường `YI_DOC_GG_ROOT`, mặc định `data/yi_publishing/doc_gg`."""
+    env_root = os.environ.get("YI_DOC_GG_ROOT", "").strip()
+    if env_root:
+        return Path(env_root)
+    return _PROJECT_ROOT / "data" / "yi_publishing" / "doc_gg"
+
+
+def _safe_child_dir(base: Path, name: str) -> Path | None:
+    """Chặn path traversal: chỉ cho phép tên thư mục con trực tiếp hợp lệ nằm trong `base`."""
+    if not isinstance(name, str):
+        return None
+    if not name or name in (".", "..") or "/" in name or "\\" in name or "\x00" in name:
+        return None
+    try:
+        resolved_base = base.resolve()
+        cand = (base / name).resolve()
+        if cand == resolved_base or not cand.is_relative_to(resolved_base):
+            return None
+    except (OSError, ValueError):
+        return None
+    return cand
+
+
+def _find_doc_gg_lop_chu(book_id: str) -> tuple[Path, dict[str, Any]] | None:
+    """Tìm bản lớp chữ sạch (`nguon == 'lop_chu'`) trong `doc_gg` nếu có trên đĩa."""
+    root = _resolve_doc_gg_root()
+    if not root.exists():
+        return None
+    slug = DOC_GG_ALIASES.get(book_id, book_id)
+    cand = _safe_child_dir(root, slug)
+    if cand is None or not cand.is_dir():
+        return None
+    sach_path = cand / "sach.json"
+    trang_path = cand / "trang.jsonl"
+    if not (sach_path.is_file() and trang_path.is_file()):
+        return None
+    try:
+        if trang_path.stat().st_size <= 0:
+            return None
+        meta = json.loads(sach_path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if not isinstance(meta, dict) or meta.get("nguon") != "lop_chu":
+        return None
+    return trang_path, meta
+
+
+def _load_doc_gg_pages(trang_path: Path, *, page: int | None = None) -> tuple[list[tuple[int, str]], bool]:
+    """Đọc các dòng hợp lệ từ `trang.jsonl` của `doc_gg`."""
+    rows: list[tuple[int, str]] = []
+    try:
+        with trang_path.open("r", encoding="utf-8") as fh:
+            for line in fh:
+                raw = line.strip()
+                if not raw:
+                    continue
+                try:
+                    obj = json.loads(raw)
+                except Exception:
+                    continue
+                if not isinstance(obj, dict):
+                    continue
+                pnum = obj.get("trang_pdf")
+                if not (isinstance(pnum, int) and not isinstance(pnum, bool) and pnum >= 1):
+                    continue
+                if page is not None and pnum != page:
+                    continue
+                chu = obj.get("chu")
+                if not isinstance(chu, str):
+                    chu = ""
+                rows.append((pnum, chu))
+    except Exception:
+        return [], False
+    if not rows:
+        return [], False
+    rows.sort(key=lambda pair: pair[0])
+    return rows, True
+
+
+def _render_doc_gg_markdown(rows: list[tuple[int, str]]) -> str:
+    parts: list[str] = []
+    for pnum, chu in rows:
+        body = chu.strip()
+        if body:
+            parts.append(f"<!-- page {pnum} -->\n\n{body}")
+        else:
+            parts.append(f"<!-- page {pnum} -->\n\n<!-- trang trống -->")
+    return "\n\n".join(parts)
+
+
+def _read_manifest(book_dir: Path) -> dict[str, Any]:
+    manifest_path = book_dir / "manifest.json"
+    if not manifest_path.is_file():
+        return {}
+    try:
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _base_extractor(manifest: dict[str, Any]) -> str:
+    raw = manifest.get("extractor")
+    if isinstance(raw, str) and raw.strip():
+        return raw.strip()
+    return "ocr+gemma" if manifest.get("model") else "markitdown"
 
 
 def _resolve_library_root() -> Path:
@@ -74,6 +197,22 @@ BOOK_TITLES = {
     "nhap-mon-chu-dich-du-doan-hoc": "Nhập Môn Chu Dịch Dự Đoán Học",
     "so-tien-dinh-lap-thanh": "Sổ Tiên Định Lập Thành",
     "trung-chau-tu-vi-dau-so-2": "Trung Châu Tử Vi Đẩu Số 2",
+    # 15 mục bổ sung từ kiểm kê thư viện 27/12/2026 (PR #149)
+    "12-con-giap-theo-lich-van-nien": "12 Con Giáp Theo Lịch Vạn Niên",
+    "chon-viec-theo-lich-am": "Chọn Việc Theo Lịch Âm",
+    "dao-tang-tu-vi-dau-so": "Đạo Tạng Tử Vi Đẩu Số",
+    "don-toan-than-dieu": "Độn Toán Thần Diệu",
+    "hoang-cuc-kinh-the-thuong": "Hoàng Cực Kinh Thế (Thượng)",
+    "kinh-dich-tron-bo-ngo-tat-to": "Kinh Dịch Trọn Bộ — Ngô Tất Tố",
+    "lac-thu-cuu-tinh-phong-thuy-nha-o": "Lạc Thư Cửu Tinh — Phong Thủy Nhà Ở",
+    "phong-thuy-tam-quai-trach": "Phong Thủy Tam Quái Trạch",
+    "thiet-ban-than-so": "Thiết Bản Thần Số",
+    "tu-vi-dau-so-toan-thu-viet": "Tử Vi Đẩu Số Toàn Thư (bản Việt)",
+    "tu-vi-nghiem-ly-cu-thien-luong": "Tử Vi Nghiệm Lý — Cụ Thiên Lương",
+    "tu-vi-nghiem-ly-tinh-dien": "Tử Vi Nghiệm Lý Tinh Điển",
+    "balliett-philosophy-of-numbers": "Philosophy of Numbers — Balliett (EN)",
+    "campbell-your-days-are-numbered": "Your Days Are Numbered — Campbell (EN)",
+    "cheiro-book-of-numbers": "Book of Numbers — Cheiro (EN)",
 }
 
 # Categories — for grouping in UI
@@ -112,7 +251,45 @@ BOOK_CATEGORIES = {
     "ly-thuyet-tuong-so-hoang-tuan": "Dịch Số",
     "ki-mon-don-giap": "Chuyên Đề",
     "so-tien-dinh-lap-thanh": "Lịch — Phong Thuỷ",
+    # 15 mục bổ sung từ kiểm kê thư viện 27/12/2026 (PR #149)
+    "12-con-giap-theo-lich-van-nien": "Lịch — Phong Thuỷ",
+    "chon-viec-theo-lich-am": "Lịch — Phong Thuỷ",
+    "lac-thu-cuu-tinh-phong-thuy-nha-o": "Lịch — Phong Thuỷ",
+    "phong-thuy-tam-quai-trach": "Lịch — Phong Thuỷ",
+    "dao-tang-tu-vi-dau-so": "Tử Vi Đẩu Số",
+    "tu-vi-dau-so-toan-thu-viet": "Tử Vi Đẩu Số",
+    "tu-vi-nghiem-ly-cu-thien-luong": "Tử Vi Đẩu Số",
+    "tu-vi-nghiem-ly-tinh-dien": "Tử Vi Đẩu Số",
+    "kinh-dich-tron-bo-ngo-tat-to": "Chu Dịch — Dự Đoán",
+    "hoang-cuc-kinh-the-thuong": "Dịch Số",
+    "thiet-ban-than-so": "Dịch Số",
+    "don-toan-than-dieu": "Chuyên Đề",
+    "balliett-philosophy-of-numbers": "Tham khảo ngoài môn",
+    "campbell-your-days-are-numbered": "Tham khảo ngoài môn",
+    "cheiro-book-of-numbers": "Tham khảo ngoài môn",
 }
+
+_CATEGORY_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("Tử Vi Đẩu Số", ("tu-vi", "ziwei", "trung-chau", "dau-so")),
+    ("Tứ Trụ — Bát Tự", ("tu-tru", "bat-tu", "tu-binh", "trich-thien-tuy", "can-chi", "ha-lac")),
+    ("Bốc Phệ", ("boc-phe", "tang-san", "luc-hao", "khong-minh", "384-que")),
+    ("Chu Dịch — Dự Đoán", ("chu-dich", "kinh-dich", "bat-quai", "dich-hoc", "ha-do")),
+    ("Dịch Số", ("hoang-cuc", "thiet-ban", "tuong-so", "dich-so")),
+    ("Lịch — Phong Thuỷ", ("lich", "phong-thuy", "cuu-tinh", "quai-trach", "con-giap", "lap-thanh")),
+    ("Kinh Điển", ("tu-thu", "am-duong", "ngu-hanh")),
+    ("Tham khảo ngoài môn", ("numbers", "numerology", "cheiro", "balliett", "campbell")),
+)
+
+
+def resolve_category(book_id: str) -> str:
+    """Ưu tiên bảng tường minh BOOK_CATEGORIES, sau đó suy theo từ khóa slug để tránh rơi 'Khác'."""
+    if book_id in BOOK_CATEGORIES:
+        return BOOK_CATEGORIES[book_id]
+    slug = book_id.lower().replace("_", "-")
+    for cat, words in _CATEGORY_KEYWORDS:
+        if any(w in slug for w in words):
+            return cat
+    return "Chuyên Đề"
 
 
 def _slug_to_title(slug: str) -> str:
@@ -162,26 +339,46 @@ def list_books() -> list[dict[str, Any]]:
         if not content.exists():
             continue
         bid = d.name
-        manifest_path = d / "manifest.json"
-        manifest: dict[str, Any] = {}
-        if manifest_path.exists():
-            try:
-                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-            except Exception:
-                manifest = {}
-            if not isinstance(manifest, dict):
-                manifest = {}
+        manifest = _read_manifest(d)
         chars = content.stat().st_size
         pages = _page_count(manifest, chars)
+        extractor = _base_extractor(manifest)
+        quality_rank = resolve_extractor_rank(extractor)
+        upgraded = False
+
+        if quality_rank == 1:
+            doc_gg = _find_doc_gg_lop_chu(bid)
+            if doc_gg is not None:
+                trang_path, dg_meta = doc_gg
+                dg_rows, dg_ok = _load_doc_gg_pages(trang_path)
+                if dg_ok:
+                    extractor = "lop_chu"
+                    quality_rank = 3
+                    upgraded = True
+                    chars = len(_render_doc_gg_markdown(dg_rows))
+                    dg_pages = dg_meta.get("trang")
+                    pages = dg_pages if _is_count(dg_pages) else len(dg_rows)
+
+        subj = resolve_subject(bid)
+        maturity_rung, maturity_label = resolve_maturity(quality_rank)
+        is_ref_stub = subj["subject_id"] == REFERENCE_SUBJECT_ID
+
         books.append({
             "book_id": bid,
             "title": BOOK_TITLES.get(bid) or _slug_to_title(bid),
-            "category": BOOK_CATEGORIES.get(bid) or "Khác",
+            "category": subj["subject_label"],
+            "subject_id": subj["subject_id"],
+            "subject_label": subj["subject_label"],
+            "maturity_rung": maturity_rung,
+            "maturity_label": maturity_label,
             "source_pdf": manifest.get("source_pdf", ""),
-            "extractor": manifest.get("extractor") or ("ocr+gemma" if manifest.get("model") else "markitdown"),
+            "extractor": extractor,
+            "source_quality_rank": quality_rank,
+            "upgraded_from_doc_gg": upgraded,
             "model": manifest.get("model", ""),
             "total_pages": pages,
             "chars": chars,
+            "is_reference_stub": is_ref_stub,
             "has_pages_split": (d / "pages").exists(),
             "restored_at": manifest.get("ts") or 0,
         })
@@ -190,36 +387,104 @@ def list_books() -> list[dict[str, Any]]:
 
 def get_book_content(book_id: str, page: int | None = None) -> dict[str, Any]:
     """Get full content of a book, or just 1 page if specified."""
+    if page is not None and (isinstance(page, bool) or not isinstance(page, int) or page < 1):
+        return {"status": "not_found", "reason": f"Invalid page {page}"}
     root = _resolve_library_root()
-    book_dir = root / book_id
-    if not book_dir.exists():
+    book_dir = _safe_child_dir(root, book_id)
+    if book_dir is None or not book_dir.is_dir():
         return {"status": "not_found", "reason": f"Book {book_id} not in library"}
     content_path = book_dir / "content.md"
     if not content_path.exists():
         return {"status": "not_found", "reason": f"No content.md for {book_id}"}
+
+    manifest = _read_manifest(book_dir)
+    extractor = _base_extractor(manifest)
+    quality_rank = resolve_extractor_rank(extractor)
+    upgraded = False
+    subj = resolve_subject(book_id)
+    title = BOOK_TITLES.get(book_id) or _slug_to_title(book_id)
+
+    # Ưu tiên lớp chữ gốc `doc_gg` (hạng 3) thay cho bản OCR thô (hạng 1) khi có sẵn trên đĩa.
+    if quality_rank == 1:
+        doc_gg = _find_doc_gg_lop_chu(book_id)
+        if doc_gg is not None:
+            trang_path, _ = doc_gg
+            rows, ok = _load_doc_gg_pages(trang_path, page=page)
+            if ok:
+                md = _render_doc_gg_markdown(rows)
+                extractor = "lop_chu"
+                quality_rank = 3
+                upgraded = True
+                maturity_rung, maturity_label = resolve_maturity(quality_rank)
+                lex = match_lexicon_4cot_for_book(book_id, md[:160000])
+                res: dict[str, Any] = {
+                    "status": "ok",
+                    "book_id": book_id,
+                    "title": title,
+                    "category": subj["subject_label"],
+                    "subject_id": subj["subject_id"],
+                    "subject_label": subj["subject_label"],
+                    "maturity_rung": maturity_rung,
+                    "maturity_label": maturity_label,
+                    "extractor": extractor,
+                    "source_quality_rank": quality_rank,
+                    "upgraded_from_doc_gg": upgraded,
+                    "content_md": md,
+                    "chars": len(md),
+                    "lexicon_4cot": lex["terms"],
+                    "homonym_warnings": lex["homonym_warnings"],
+                }
+                if page is not None:
+                    res["page"] = page
+                return res
+
+    maturity_rung, maturity_label = resolve_maturity(quality_rank)
 
     if page:
         # Try per-page file
         pages_dir = book_dir / "pages"
         page_path = pages_dir / f"p{page:04d}.md"
         if page_path.exists():
+            md = page_path.read_text(encoding="utf-8")
+            lex = match_lexicon_4cot_for_book(book_id, md[:160000])
             return {
                 "status": "ok",
                 "book_id": book_id,
-                "title": BOOK_TITLES.get(book_id) or _slug_to_title(book_id),
+                "title": title,
+                "category": subj["subject_label"],
+                "subject_id": subj["subject_id"],
+                "subject_label": subj["subject_label"],
+                "maturity_rung": maturity_rung,
+                "maturity_label": maturity_label,
+                "extractor": extractor,
+                "source_quality_rank": quality_rank,
+                "upgraded_from_doc_gg": upgraded,
                 "page": page,
-                "content_md": page_path.read_text(encoding="utf-8"),
+                "content_md": md,
+                "chars": len(md),
+                "lexicon_4cot": lex["terms"],
+                "homonym_warnings": lex["homonym_warnings"],
             }
         return {"status": "not_found", "reason": f"Page {page} not split for {book_id}"}
 
     content = content_path.read_text(encoding="utf-8")
+    lex = match_lexicon_4cot_for_book(book_id, content[:160000])
     return {
         "status": "ok",
         "book_id": book_id,
-        "title": BOOK_TITLES.get(book_id) or _slug_to_title(book_id),
-        "category": BOOK_CATEGORIES.get(book_id) or "Khác",
+        "title": title,
+        "category": subj["subject_label"],
+        "subject_id": subj["subject_id"],
+        "subject_label": subj["subject_label"],
+        "maturity_rung": maturity_rung,
+        "maturity_label": maturity_label,
+        "extractor": extractor,
+        "source_quality_rank": quality_rank,
+        "upgraded_from_doc_gg": upgraded,
         "content_md": content,
         "chars": len(content),
+        "lexicon_4cot": lex["terms"],
+        "homonym_warnings": lex["homonym_warnings"],
     }
 
 

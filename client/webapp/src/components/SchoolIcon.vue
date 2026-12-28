@@ -68,18 +68,18 @@ const px = computed(() => Number(props.size) || 16);
   vertical-align: -0.18em;
 }
 
-/* màu tông (SVG dùng stroke=currentColor → ăn theo color) */
-.tone-gold { color: #e8c95a; }
-.tone-blue { color: #7dd3fc; }
-.tone-violet { color: #c4b5fd; }
-.tone-teal { color: #5be5d3; }
-.tone-slate { color: #cbd5e1; }
-.tone-green { color: #86efac; }
-.tone-amber { color: #fbbf24; }
-.tone-magenta { color: #f0abfc; }
-.tone-cyan { color: #67e8f9; }
-.tone-sage { color: #bbf7d0; }
-.tone-red { color: #fca5a5; }
-.tone-indigo { color: #a5b4fc; }
-.tone-bronze { color: #d4a574; }
+/* màu tông (SVG dùng stroke=currentColor → ăn theo color, đồng bộ Sơn Mài & Cổ Thư, 0 tím AI) */
+.tone-gold { color: var(--read-han, #e8c95a); }
+.tone-blue { color: var(--read-text-soft, #d9c8ae); }
+.tone-violet { color: var(--read-han, #e2b448); }
+.tone-teal { color: var(--read-note-accent, #7da88d); }
+.tone-slate { color: var(--read-text-dim, #baa78b); }
+.tone-green { color: var(--read-note-accent, #8dba98); }
+.tone-amber { color: var(--read-rule, #d9a441); }
+.tone-magenta { color: var(--read-vermilion-text, #d96b57); }
+.tone-cyan { color: var(--read-note-accent, #7da88d); }
+.tone-sage { color: var(--read-note-accent, #9fd1ab); }
+.tone-red { color: var(--read-vermilion-text, #e06c55); }
+.tone-indigo { color: var(--read-han, #c9a15a); }
+.tone-bronze { color: var(--read-rule, #c79a52); }
 </style>

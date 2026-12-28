@@ -23,7 +23,7 @@ const BAT_TIEN = [
     color: "#fbbf24" },
   { que: "Khôn", hexa: "☷", tien_vi: "Hà Tiên Cô", tien_zh: "何仙姑",
     reason: "Nữ duy nhất Bát Tiên — đúng Khôn âm",
-    color: "#a78bfa" },
+    color: "#d9b977" },
   { que: "Chấn", hexa: "☳", tien_vi: "Tào Quốc Cữu", tien_zh: "曹国舅",
     reason: "Hai vân bản gõ ra tiếng = tiếng sấm",
     color: "#34d399" },
@@ -323,18 +323,18 @@ const originalFigures = () => FIGURES.value.filter(f => !f.curated);
   background: rgba(0,0,0,0.3);
   padding: 0.1rem 0.4rem;
   border-radius: 2px;
-  color: #c4b5fd;
+  color: var(--read-heading, #f3e6c8);
   font-size: 0.95em;
 }
 .subtitle b { color: #cbd5e1; }
 
 section { margin-bottom: 1.8rem; }
 section h3 {
-  color: #c4b5fd;
+  color: var(--read-heading, #f3e6c8);
   font-size: 1rem;
   margin: 0 0 0.5rem;
   padding-bottom: 0.4rem;
-  border-bottom: 1px solid rgba(167,139,250,0.2);
+  border-bottom: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12));
 }
 section h4 { color: #fbbf24; font-size: 0.9rem; margin: 0.7rem 0 0.3rem; }
 
@@ -396,7 +396,7 @@ section h4 { color: #fbbf24; font-size: 0.9rem; margin: 0.7rem 0 0.3rem; }
 
 /* 🎨 Gallery */
 .gallery-block {
-  background: linear-gradient(135deg, rgba(167,139,250,0.06), rgba(251,191,36,0.04));
+  background: linear-gradient(135deg, var(--read-cite-bg, rgba(201, 161, 74, 0.12)), rgba(251,191,36,0.04));
   border-radius: 8px;
   padding: 1rem;
 }
@@ -412,11 +412,11 @@ section h4 { color: #fbbf24; font-size: 0.9rem; margin: 0.7rem 0 0.3rem; }
   overflow: hidden;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
-  border: 1px solid rgba(167,139,250,0.18);
+  border: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12));
 }
 .fig-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(167,139,250,0.25);
+  box-shadow: 0 8px 22px var(--read-border, rgba(201, 161, 74, 0.34));
   border-color: rgba(251,191,36,0.5);
 }
 .fig-card img {
@@ -449,7 +449,7 @@ section h4 { color: #fbbf24; font-size: 0.9rem; margin: 0.7rem 0 0.3rem; }
 .orig-block { margin-top: 0.6rem; }
 .orig-block summary {
   cursor: pointer;
-  color: #c4b5fd;
+  color: var(--read-heading, #f3e6c8);
   font-size: 0.85rem;
   padding: 0.4rem 0;
 }
@@ -518,15 +518,15 @@ section h4 { color: #fbbf24; font-size: 0.9rem; margin: 0.7rem 0 0.3rem; }
   position: absolute;
   top: 1rem;
   right: 1rem;
-  background: rgba(167,139,250,0.2);
-  color: #c4b5fd;
-  border: 1px solid rgba(167,139,250,0.4);
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  color: var(--read-heading, #f3e6c8);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34));
   padding: 0.35rem 0.7rem;
   border-radius: 4px;
   cursor: pointer;
   font-size: 0.78rem;
 }
-.lb-close:hover { background: rgba(167,139,250,0.4); }
+.lb-close:hover { background: var(--read-border, rgba(201, 161, 74, 0.34)); }
 
 /* Bát Tiên grid */
 .tien-grid {
@@ -549,7 +549,7 @@ section h4 { color: #fbbf24; font-size: 0.9rem; margin: 0.7rem 0 0.3rem; }
 .t-hexa { font-size: 1.6rem; line-height: 1; }
 .t-que { font-weight: 600; font-size: 0.95rem; color: #fef3c7; }
 .t-tien { margin: 0.2rem 0; }
-.t-tien b { color: #c4b5fd; }
+.t-tien b { color: var(--read-heading, #f3e6c8); }
 .t-tien .zh { color: #94a3b8; font-size: 0.78em; margin-left: 0.3rem; }
 .t-reason {
   font-size: 0.78rem;
@@ -572,8 +572,8 @@ section h4 { color: #fbbf24; font-size: 0.9rem; margin: 0.7rem 0 0.3rem; }
 .legend-quote {
   margin-top: 0.7rem;
   padding: 0.6rem 0.85rem;
-  background: linear-gradient(135deg, rgba(167,139,250,0.1), rgba(251,191,36,0.06));
-  border-left: 3px solid #a78bfa;
+  background: linear-gradient(135deg, var(--read-cite-bg, rgba(201, 161, 74, 0.12)), rgba(251,191,36,0.06));
+  border-left: 3px solid var(--read-han, #d9b977);
   border-radius: 4px;
   color: #fef3c7;
   font-size: 0.87rem;
@@ -587,7 +587,7 @@ section h4 { color: #fbbf24; font-size: 0.9rem; margin: 0.7rem 0 0.3rem; }
   padding: 0.85rem 1rem;
 }
 .lcq-quote {
-  background: linear-gradient(135deg, rgba(251,191,36,0.12), rgba(167,139,250,0.08));
+  background: linear-gradient(135deg, rgba(251,191,36,0.12), var(--read-cite-bg, rgba(201, 161, 74, 0.12)));
   border-radius: 6px;
   padding: 1rem;
   text-align: center;
@@ -614,7 +614,7 @@ section h4 { color: #fbbf24; font-size: 0.9rem; margin: 0.7rem 0 0.3rem; }
   color: #cbd5e1;
   line-height: 1.65;
 }
-.link-tinh-than b { color: #c4b5fd; }
+.link-tinh-than b { color: var(--read-heading, #f3e6c8); }
 .link-tinh-than ul { margin: 0.3rem 0 0.4rem 1.2rem; }
 .link-tinh-than li { margin: 0.15rem 0; }
 .link-tinh-than i { color: #fef3c7; }
