@@ -35,7 +35,7 @@ const VONG_ORDER = [
   { key: "vong_1_khoi_sinh", color: "#f59e0b", label: "1. Khởi Sinh" },
   { key: "vong_2_luu_nien", color: "#10b981", label: "2. Lưu Niên" },
   { key: "vong_3_luu_nguyet", color: "#3b82f6", label: "3. Lưu Nguyệt" },
-  { key: "vong_4_luu_nhat", color: "#8b5cf6", label: "4. Lưu Nhật" },
+  { key: "vong_4_luu_nhat", color: "#d9b977", label: "4. Lưu Nhật" },
   { key: "vong_5_luu_thoi", color: "#ec4899", label: "5. Lưu Thời" },
   { key: "vong_6_vu_tru", color: "#6b7280", label: "6. Vũ trụ" },
   { key: "vong_7_cong_huong", color: "#dc2626", label: "7. Cộng hưởng" },
@@ -380,8 +380,8 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 }
 .form-label { color: #fcd34d; font-size: 0.85rem; min-width: 130px; font-weight: 600; }
 .form-row input[type=datetime-local] {
-  background: #1e1b4b; color: #e0e7ff;
-  border: 1px solid rgba(196, 181, 253, 0.3);
+  background: var(--bg-app, #0a1118); color: var(--read-text, #e9dcc6);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34));
   padding: 0.3rem 0.5rem; border-radius: 4px; font-size: 0.85rem;
 }
 .form-hint { color: #6b7280; font-size: 0.75rem; font-style: italic; }
@@ -391,11 +391,11 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
   margin: 0.3rem 0; cursor: pointer;
 }
 .btn-load {
-  background: rgba(167, 139, 250, 0.2); border: 1px solid rgba(167, 139, 250, 0.5);
-  color: #c4b5fd; padding: 0.45rem 1rem; border-radius: 5px; cursor: pointer;
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12)); border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34));
+  color: var(--read-heading, #f3e6c8); padding: 0.45rem 1rem; border-radius: 5px; cursor: pointer;
   font-size: 0.88rem; margin-top: 0.4rem;
 }
-.btn-load:hover { background: rgba(167, 139, 250, 0.3); }
+.btn-load:hover { background: var(--read-border, rgba(201, 161, 74, 0.34)); }
 .lvd-error {
   color: #f87171; padding: 0.5rem 0.8rem;
   background: rgba(248, 113, 113, 0.08);
@@ -420,8 +420,8 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 .cal-grid span { color: #94a3b8; margin-right: 0.3rem; }
 .cal-grid b { color: #fbbf24; }
 .cal-grid code {
-  background: rgba(196, 181, 253, 0.12); padding: 1px 4px; border-radius: 3px;
-  color: #c4b5fd; font-size: 0.78rem;
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12)); padding: 1px 4px; border-radius: 3px;
+  color: var(--read-heading, #f3e6c8); font-size: 0.78rem;
 }
 
 .lvd-grid {
@@ -431,12 +431,12 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 }
 .vong-card {
   background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(196, 181, 253, 0.15);
+  border: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   border-top: 3px solid #fbbf24;
   border-radius: 6px;
   padding: 0.6rem 0.7rem;
   display: flex; flex-direction: column; gap: 0.3rem;
-  cursor: pointer; transition: all .15s;
+  cursor: pointer; transition: background-color .15s, border-color .15s, color .15s;
 }
 .vong-card:hover {
   background: rgba(252, 211, 77, 0.04);
@@ -454,8 +454,8 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
   margin-top: 0.2rem;
 }
 .vong-bien-ho code {
-  background: rgba(196, 181, 253, 0.12); padding: 1px 4px; border-radius: 3px;
-  color: #c4b5fd; font-size: 0.7rem;
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12)); padding: 1px 4px; border-radius: 3px;
+  color: var(--read-heading, #f3e6c8); font-size: 0.7rem;
 }
 .vong-paradigm { margin-top: 0.3rem; font-size: 0.78rem; }
 .vong-paradigm summary { color: #94a3b8; cursor: pointer; font-size: 0.75rem; }
@@ -466,7 +466,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 .vong-struct {
   text-align: center; font-size: 0.72rem; color: #6b7280; margin-top: -0.1rem;
 }
-.vn-zh { font-size: 0.85rem; color: #e0e7ff; margin-left: 0.2rem; }
+.vn-zh { font-size: 0.85rem; color: var(--read-han, #d9b977); margin-left: 0.2rem; }
 .vong-luan {
   background: rgba(252, 211, 77, 0.05);
   border-left: 2px solid rgba(252, 211, 77, 0.4);
@@ -478,15 +478,15 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 }
 .vong-han .lbl { color: #fcd34d; margin-right: 0.25rem; }
 .vong-dich { color: #cbd5e1; margin-bottom: 0.3rem; font-size: 0.78rem; }
-.vong-dich i { color: #e0e7ff; font-style: italic; }
+.vong-dich i { color: var(--read-text, #e9dcc6); font-style: italic; }
 .vong-hao {
-  color: #c4b5fd;
-  border-top: 1px dashed rgba(196, 181, 253, 0.2);
+  color: var(--read-heading, #f3e6c8);
+  border-top: 1px dashed var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   padding-top: 0.3rem;
   margin-top: 0.3rem;
   line-height: 1.5;
 }
-.vong-hao .lbl { color: #a78bfa; }
+.vong-hao .lbl { color: var(--read-han, #d9b977); }
 .vong-hao :deep(b) { color: #fbbf24; }
 .vong-hao :deep(i) { color: #fde68a; }
 .vong-tom { margin-top: 0.4rem; }
@@ -498,7 +498,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 /* TỔNG ĐỌC narrative */
 .lvd-tong-doc {
   margin-top: 1.5rem;
-  background: linear-gradient(135deg, rgba(252, 211, 77, 0.06), rgba(167, 139, 250, 0.06));
+  background: linear-gradient(135deg, rgba(252, 211, 77, 0.06), var(--read-cite-bg, rgba(201, 161, 74, 0.12)));
   border: 1px solid rgba(252, 211, 77, 0.25);
   border-radius: 8px;
   padding: 1rem 1.2rem;
@@ -516,7 +516,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 .lvd-tong-doc article :deep(b) { color: #fcd34d; }
 .lvd-tong-doc article :deep(i) { color: #fde68a; }
 .lvd-tong-doc article :deep(code) {
-  background: rgba(196, 181, 253, 0.12); color: #c4b5fd;
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12)); color: var(--read-heading, #f3e6c8);
   padding: 1px 5px; border-radius: 3px; font-size: 0.85rem;
 }
 .lvd-tong-doc article :deep(blockquote) {
@@ -531,13 +531,13 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 .lvd-tong-doc article :deep(li) { margin: 0.2rem 0; }
 
 .lvd-giao-thoa { margin-top: 1.2rem; }
-.lvd-giao-thoa h4 { color: #a78bfa; font-size: 0.95rem; margin: 0 0 0.4rem; }
+.lvd-giao-thoa h4 { color: var(--read-han, #d9b977); font-size: 0.95rem; margin: 0 0 0.4rem; }
 .gt-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
 .gt-table th, .gt-table td {
-  border: 1px solid rgba(196, 181, 253, 0.15);
+  border: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   padding: 0.35rem 0.55rem; text-align: left; vertical-align: top;
 }
-.gt-table th { background: rgba(167, 139, 250, 0.1); color: #c4b5fd; }
+.gt-table th { background: var(--read-cite-bg, rgba(201, 161, 74, 0.12)); color: var(--read-heading, #f3e6c8); }
 .gt-table td { color: #cbd5e1; }
 .gt-table small { color: #6b7280; font-size: 0.72rem; }
 
@@ -551,8 +551,8 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 .lvd-foot i { color: #fde68a; }
 .lvd-foot .src { font-size: 0.7rem; color: #6b7280; margin-top: 0.3rem; }
 .lvd-foot code {
-  background: rgba(196, 181, 253, 0.12); padding: 1px 4px; border-radius: 3px;
-  color: #c4b5fd;
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12)); padding: 1px 4px; border-radius: 3px;
+  color: var(--read-heading, #f3e6c8);
 }
 
 /* V2 — Patterns insight */
@@ -576,24 +576,24 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 /* V1 — LLM section */
 .lvd-llm-section {
   margin-top: 1rem;
-  background: linear-gradient(135deg, rgba(167,139,250,0.06), rgba(252,211,77,0.04));
-  border: 1px solid rgba(167,139,250,0.3);
+  background: linear-gradient(135deg, var(--read-cite-bg, rgba(201, 161, 74, 0.12)), rgba(252,211,77,0.04));
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34));
   border-radius: 8px; padding: 0.8rem 1rem;
 }
 .llm-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-.llm-header h4 { color: #c4b5fd; margin: 0; font-size: 0.95rem; }
+.llm-header h4 { color: var(--read-heading, #f3e6c8); margin: 0; font-size: 0.95rem; }
 .btn-llm {
-  background: rgba(167, 139, 250, 0.25); border: 1px solid rgba(167, 139, 250, 0.55);
-  color: #c4b5fd; padding: 0.45rem 0.95rem; border-radius: 5px; cursor: pointer; font-size: 0.85rem;
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.14)); border: 1px solid var(--read-rule, #c9a14a);
+  color: var(--read-heading, #f3e6c8); padding: 0.45rem 0.95rem; border-radius: 5px; cursor: pointer; font-size: 0.85rem;
 }
-.btn-llm:hover { background: rgba(167, 139, 250, 0.35); }
+.btn-llm:hover { background: var(--accent-gold, #e8c95a); color: var(--bg-app, #0a1118); }
 .btn-llm:disabled { opacity: 0.6; cursor: wait; }
 .llm-result { margin-top: 0.7rem; }
 .llm-meta {
   font-size: 0.74rem; color: #94a3b8; padding: 0.3rem 0.5rem;
   background: rgba(15, 23, 42, 0.4); border-radius: 4px; margin-bottom: 0.5rem;
 }
-.llm-meta b { color: #c4b5fd; }
+.llm-meta b { color: var(--read-heading, #f3e6c8); }
 .llm-narrative :deep(h1), .llm-narrative :deep(h2), .llm-narrative :deep(h3) {
   color: #fbbf24; margin: 0.8rem 0 0.4rem;
 }
@@ -641,14 +641,14 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 .ldr-body :deep(p) { color: #cbd5e1; line-height: 1.6; margin: 0.4rem 0; font-size: 0.88rem; }
 .ldr-body :deep(b) { color: #fcd34d; }
 .ldr-body :deep(i) { color: #fde68a; }
-.ldr-body :deep(code) { background: rgba(196,181,253,0.12); color: #c4b5fd; padding: 1px 5px; border-radius: 3px; font-size: 0.85rem; }
+.ldr-body :deep(code) { background: var(--read-cite-bg, rgba(201, 161, 74, 0.12)); color: var(--read-heading, #f3e6c8); padding: 1px 5px; border-radius: 3px; font-size: 0.85rem; }
 .ldr-body :deep(blockquote) {
   background: rgba(252,211,77,0.06); border-left: 2px solid #fbbf24;
   padding: 0.4rem 0.7rem; margin: 0.5rem 0; color: #fef3c7; font-style: italic;
 }
 .ldr-body :deep(table) { border-collapse: collapse; width: 100%; margin: 0.5rem 0; font-size: 0.82rem; }
 .ldr-body :deep(th), .ldr-body :deep(td) {
-  border: 1px solid rgba(196,181,253,0.15); padding: 0.3rem 0.5rem; text-align: left; vertical-align: top;
+  border: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12)); padding: 0.3rem 0.5rem; text-align: left; vertical-align: top;
 }
 .ldr-body :deep(th) { background: rgba(252,211,77,0.08); color: #fcd34d; }
 .ldr-body :deep(td) { color: #cbd5e1; }

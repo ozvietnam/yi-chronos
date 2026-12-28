@@ -289,12 +289,12 @@ header {
   margin: 0.5rem 0;
 }
 .stat {
-  background: rgba(99, 102, 241, 0.1);
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   padding: 0.4rem;
   border-radius: 4px;
   text-align: center;
 }
-.sv { font-size: 1.1rem; font-weight: 700; color: #c4b5fd; }
+.sv { font-size: 1.1rem; font-weight: 700; color: var(--read-heading, #f3e6c8); }
 .sl { font-size: 0.65rem; color: #94a3b8; text-transform: uppercase; }
 
 .big-bar {
@@ -306,7 +306,7 @@ header {
 }
 .big-bar .fill {
   height: 100%;
-  background: linear-gradient(to right, #818cf8, #c4b5fd);
+  background: linear-gradient(to right, var(--read-rule, #c9a14a), var(--accent-gold, #e8c95a));
   transition: width 0.3s;
 }
 
@@ -331,13 +331,13 @@ header {
 .summary {
   margin-top: 0.5rem;
   padding: 0.5rem;
-  background: rgba(167, 139, 250, 0.08);
-  border-left: 3px solid #a78bfa;
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  border-left: 3px solid var(--read-han, #d9b977);
   border-radius: 3px;
 }
 .sum-label {
   font-size: 0.7rem;
-  color: #a78bfa;
+  color: var(--read-han, #d9b977);
   margin-bottom: 0.2rem;
 }
 .summary p { margin: 0; color: #cbd5e1; line-height: 1.4; }
@@ -377,8 +377,8 @@ header {
 .restore-panel {
   margin-top: 0.75rem;
   padding: 0.6rem 0.7rem;
-  background: rgba(167, 139, 250, 0.06);
-  border: 1px solid rgba(167, 139, 250, 0.15);
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  border: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   border-radius: 5px;
   font-size: 0.8rem;
 }
@@ -388,7 +388,7 @@ header {
   align-items: center;
   margin-bottom: 0.4rem;
 }
-.rp-head strong { color: #c4b5fd; }
+.rp-head strong { color: var(--read-heading, #f3e6c8); }
 .rs-pill { font-size: 0.72rem; }
 .rp-copyright { font-size: 0.75rem; color: #94a3b8; margin-bottom: 0.5rem; }
 .dl-locked { color: #fca5a5; margin-left: 0.4rem; }
@@ -450,11 +450,11 @@ header {
   font-size: 0.85rem;
 }
 .btn-edit {
-  background: rgba(167, 139, 250, 0.15);
-  color: #c4b5fd;
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  color: var(--read-heading, #f3e6c8);
 }
-.btn-edit:hover { background: rgba(167, 139, 250, 0.3); }
-.btn-primary { background: #a78bfa; color: #1e1b4b; font-weight: 600; }
+.btn-edit:hover { background: var(--read-border, rgba(201, 161, 74, 0.34)); }
+.btn-primary { background: var(--accent-gold, #e8c95a); color: var(--bg-app, #0a1118); font-weight: 600; }
 .btn-ghost { background: rgba(100, 116, 139, 0.15); color: #94a3b8; }
 
 .edit-form {
@@ -490,7 +490,7 @@ header {
 .se-label { font-size: 0.75rem; color: #94a3b8; margin-right: 0.3rem; }
 .school-toggle {
   padding: 0.2rem 0.5rem;
-  background: rgba(99, 102, 241, 0.1);
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
   border: 1px solid transparent;
   color: #cbd5e1;
   border-radius: 3px;
@@ -498,8 +498,8 @@ header {
   font-size: 0.72rem;
 }
 .school-toggle.active {
-  background: rgba(167, 139, 250, 0.25);
-  border-color: #a78bfa;
+  background: var(--read-border, rgba(201, 161, 74, 0.34));
+  border-color: var(--read-han, #d9b977);
   color: #f1f5f9;
 }
 .edit-actions { display: flex; gap: 0.4rem; }
