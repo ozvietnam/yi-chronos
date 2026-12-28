@@ -7,9 +7,13 @@
 - `yi-corpus-w*-4-tang-cards.json`: Thẻ chuyển hóa 4 tầng năm 2026.
 
 Bảo đảm ba bất biến:
-1. Khử trùng liên đợt qua `hanCo.w01SourceId` (giữ `aliases` và `waves` để không mất dấu nguồn).
-2. Cô lập theo trường phái (`schoolTags`) khi tra từ đồng danh — không trộn nghĩa giữa các phái (Iron Rule #3).
-3. Phân biệt rõ thẻ đã chấm chéo khác họ mô hình với thẻ còn chờ (`crossFamilyPendingExternalJudge`).
+1. Khử trùng liên đợt qua `hanCo.w01SourceId` CHỈ KHI giao nhau trường phái (`schoolTags`),
+   đồng thời giữ `aliases` và `waves` để không mất dấu nguồn.
+2. Cô lập theo trường phái (`schoolTags`) khi tra từ đồng danh — cấm gộp chéo phái làm trộn
+   nghĩa giữa các trường phái (Iron Rule #3).
+3. Fail-closed khi lọc thẻ đã kiểm chứng chéo khác họ mô hình (`verified_only=True`):
+   thiếu `audit`, `ok != True`, `crossFamilyPendingExternalJudge != False`, hoặc
+   `checks.crossFamilyOk != True` đều bị loại.
 """
 from __future__ import annotations
 
@@ -23,10 +27,17 @@ from typing import Any
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CORPUS_DIR = _REPO_ROOT / "docs" / "nghien-cuu" / "du-lieu-thi-diem"
 _WAVE_RE = re.compile(r"yi-corpus-(w\d+)-", re.IGNORECASE)
+_CORPUS_PATTERNS = (
+    "yi-corpus-w*-lexicon-4-cot.json",
+    "yi-corpus-w*-nguyen-ly-va-dong-danh.json",
+    "yi-corpus-w*-4-tang-cards.json",
+)
 
 
-def _norm(text: str) -> str:
-    return " ".join((text or "").strip().split()).lower()
+def _norm(text: Any) -> str:
+    if not isinstance(text, str):
+        return ""
+    return " ".join(text.strip().split()).lower()
 
 
 def _wave_id(path: Path) -> str:
@@ -38,40 +49,120 @@ def _read_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _clean_str_list(raw: Any) -> list[str]:
+    if not isinstance(raw, list):
+        return []
+    out: list[str] = []
+    for item in raw:
+        if isinstance(item, str):
+            val = item.strip()
+            if val and val not in out:
+                out.append(val)
+    return out
+
+
+def _norm_school_set(raw: Any) -> set[str]:
+    return {_norm(s) for s in _clean_str_list(raw)} - {""}
+
+
+def _side_schools(side: Any) -> set[str]:
+    if isinstance(side, str):
+        n = _norm(side)
+        return {n} if n else set()
+    if isinstance(side, dict):
+        return _norm_school_set(side.get("schoolTags"))
+    return set()
+
+
+def _side_is_nguyen_van(side: Any) -> bool:
+    return isinstance(side, dict) and side.get("pinStatus") == "NGUYEN_VAN"
+
+
+def _is_externally_verified(card: dict[str, Any]) -> bool:
+    """Fail-closed: chỉ chấp nhận thẻ đã vượt kiểm chứng chéo khác họ mô hình."""
+    audit = card.get("audit")
+    if not isinstance(audit, dict):
+        return False
+    if audit.get("ok") is not True:
+        return False
+    if audit.get("crossFamilyPendingExternalJudge") is not False:
+        return False
+    checks = audit.get("checks")
+    if not isinstance(checks, dict) or checks.get("crossFamilyOk") is not True:
+        return False
+    return True
+
+
+def _merge_same_school(canonical: dict[str, Any], incoming: dict[str, Any]) -> None:
+    """Gộp metadata tối thiểu (`aliases`, `waves`, `schoolTags`) khi đã xác nhận cùng trường phái."""
+    aliases = _clean_str_list(canonical.get("aliases"))
+    incoming_id = incoming.get("id")
+    if isinstance(incoming_id, str) and incoming_id.strip():
+        iid = incoming_id.strip()
+        if iid != canonical.get("id") and iid not in aliases:
+            aliases.append(iid)
+    for alias in _clean_str_list(incoming.get("aliases")):
+        if alias != canonical.get("id") and alias not in aliases:
+            aliases.append(alias)
+    canonical["aliases"] = aliases
+
+    waves = _clean_str_list(canonical.get("waves"))
+    incoming_wave = incoming.get("wave")
+    if isinstance(incoming_wave, str) and incoming_wave.strip():
+        w = incoming_wave.strip()
+        if w not in waves:
+            waves.append(w)
+    canonical["waves"] = waves
+
+    schools = _clean_str_list(canonical.get("schoolTags"))
+    for tag in _clean_str_list(incoming.get("schoolTags")):
+        if tag not in schools:
+            schools.append(tag)
+    canonical["schoolTags"] = schools
+
+
 def _dedup_lexicon(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Khử trùng mục từ liên đợt theo `hanCo.w01SourceId` và giữ lại danh sách `aliases`/`waves`."""
-    by_id: dict[str, dict[str, Any]] = {}
+    """Khử trùng mục từ liên đợt theo `hanCo.w01SourceId` hoặc trùng `id` trực tiếp.
+
+    Bất biến Iron Rule #3: chỉ gộp khi hai mục từ có giao nhau `schoolTags`; nếu trỏ chéo
+    trường phái (khác hẳn `schoolTags`) thì giữ tách riêng để tránh trộn nghĩa đồng danh.
+    """
+    by_id: dict[str, list[dict[str, Any]]] = {}
     ordered: list[dict[str, Any]] = []
 
     for raw in entries:
         entry = copy.deepcopy(raw)
-        entry_id = entry.get("id", "")
-        wave = entry.get("wave", "")
-        target_id = (entry.get("hanCo") or {}).get("w01SourceId") or ""
+        entry["schoolTags"] = _clean_str_list(entry.get("schoolTags"))
+        entry["aliases"] = _clean_str_list(entry.get("aliases"))
+        wave = entry.get("wave")
+        entry["waves"] = [wave.strip()] if isinstance(wave, str) and wave.strip() else []
 
+        entry_id = entry.get("id") if isinstance(entry.get("id"), str) else ""
+        entry_id = entry_id.strip()
+        entry_schools = _norm_school_set(entry["schoolTags"])
+        han_co = entry.get("hanCo") if isinstance(entry.get("hanCo"), dict) else {}
+        target_id = han_co.get("w01SourceId") if isinstance(han_co.get("w01SourceId"), str) else ""
+        target_id = target_id.strip()
+
+        merged = False
         if target_id and target_id in by_id:
-            canonical = by_id[target_id]
-            aliases = canonical.setdefault("aliases", [])
-            if entry_id and entry_id not in aliases:
-                aliases.append(entry_id)
-            waves = canonical.setdefault("waves", [])
-            if wave and wave not in waves:
-                waves.append(wave)
-            schools = canonical.setdefault("schoolTags", [])
-            for tag in entry.get("schoolTags") or []:
-                if tag not in schools:
-                    schools.append(tag)
+            for canonical in by_id[target_id]:
+                if entry_schools and (entry_schools & _norm_school_set(canonical.get("schoolTags"))):
+                    _merge_same_school(canonical, entry)
+                    merged = True
+                    break
+        if not merged and entry_id and entry_id in by_id:
+            for canonical in by_id[entry_id]:
+                if entry_schools and (entry_schools & _norm_school_set(canonical.get("schoolTags"))):
+                    _merge_same_school(canonical, entry)
+                    merged = True
+                    break
+
+        if merged:
             continue
 
-        entry.setdefault("aliases", [])
-        entry.setdefault("waves", [wave] if wave else [])
         if entry_id:
-            if entry_id in by_id:
-                canonical = by_id[entry_id]
-                if wave and wave not in canonical["waves"]:
-                    canonical["waves"].append(wave)
-                continue
-            by_id[entry_id] = entry
+            by_id.setdefault(entry_id, []).append(entry)
         ordered.append(entry)
 
     return ordered
@@ -129,8 +220,24 @@ def _load_cards_from_dir(corpus_dir: Path) -> tuple[dict[str, Any], ...]:
     return tuple(items)
 
 
-@lru_cache(maxsize=4)
-def _cached_bundle(corpus_dir_str: str) -> dict[str, tuple[dict[str, Any], ...]]:
+def _dir_signature(corpus_dir: Path) -> tuple[tuple[str, int, int], ...]:
+    seen: dict[str, tuple[str, int, int]] = {}
+    for pattern in _CORPUS_PATTERNS:
+        for path in corpus_dir.glob(pattern):
+            try:
+                st = path.stat()
+            except OSError:
+                continue
+            seen[path.name] = (path.name, st.st_mtime_ns, st.st_size)
+    return tuple(sorted(seen.values()))
+
+
+@lru_cache(maxsize=8)
+def _cached_bundle(
+    corpus_dir_str: str,
+    signature: tuple[tuple[str, int, int], ...],
+) -> dict[str, tuple[dict[str, Any], ...]]:
+    del signature  # dùng để vô hiệu hóa cache khi thêm/sửa tệp trong cùng thư mục
     corpus_dir = Path(corpus_dir_str)
     if not corpus_dir.exists():
         return {"lexicon": (), "rules": (), "homonyms": (), "cards": ()}
@@ -142,9 +249,14 @@ def _cached_bundle(corpus_dir_str: str) -> dict[str, tuple[dict[str, Any], ...]]
     }
 
 
-def _bundle(corpus_dir: Path | None = None) -> dict[str, tuple[dict[str, Any], ...]]:
-    target = (corpus_dir or DEFAULT_CORPUS_DIR).resolve()
-    return _cached_bundle(str(target))
+def _bundle(corpus_dir: Path | str | None = None) -> dict[str, tuple[dict[str, Any], ...]]:
+    target = Path(corpus_dir).resolve() if corpus_dir is not None else DEFAULT_CORPUS_DIR.resolve()
+    if not target.exists():
+        return {"lexicon": (), "rules": (), "homonyms": (), "cards": ()}
+    sig = _dir_signature(target)
+    if not sig:
+        return {"lexicon": (), "rules": (), "homonyms": (), "cards": ()}
+    return _cached_bundle(str(target), sig)
 
 
 def load_wave_lexicon(
@@ -152,26 +264,30 @@ def load_wave_lexicon(
     dedup: bool = True,
     school: str | None = None,
     nguyen_van_only: bool = True,
-    corpus_dir: Path | None = None,
+    corpus_dir: Path | str | None = None,
 ) -> list[dict[str, Any]]:
     """Trả danh sách mục từ Từ điển 4 cột đã nạp qua các đợt `yi-corpus-w*`."""
     entries = [copy.deepcopy(e) for e in _bundle(corpus_dir)["lexicon"]]
     if nguyen_van_only:
-        entries = [e for e in entries if (e.get("hanCo") or {}).get("pinStatus") == "NGUYEN_VAN"]
+        entries = [
+            e
+            for e in entries
+            if isinstance(e.get("hanCo"), dict) and e["hanCo"].get("pinStatus") == "NGUYEN_VAN"
+        ]
     if dedup:
         entries = _dedup_lexicon(entries)
-    if school:
-        target = _norm(school)
-        entries = [e for e in entries if target in {_norm(s) for s in (e.get("schoolTags") or [])}]
+    target = _norm(school)
+    if target:
+        entries = [e for e in entries if target in _norm_school_set(e.get("schoolTags"))]
     return entries
 
 
 def lookup_wave_term(
-    term: str,
+    term: str | None,
     *,
     school: str | None = None,
     dedup: bool = True,
-    corpus_dir: Path | None = None,
+    corpus_dir: Path | str | None = None,
 ) -> list[dict[str, Any]]:
     """Tra cứu theo `id`, `aliases`, `viet.hanViet`, hoặc chữ Hán phồn/giản thể.
 
@@ -182,14 +298,14 @@ def lookup_wave_term(
         return []
     hits: list[dict[str, Any]] = []
     for entry in load_wave_lexicon(dedup=dedup, school=school, corpus_dir=corpus_dir):
-        han_co = entry.get("hanCo") or {}
-        viet = entry.get("viet") or {}
+        han_co = entry.get("hanCo") if isinstance(entry.get("hanCo"), dict) else {}
+        viet = entry.get("viet") if isinstance(entry.get("viet"), dict) else {}
         keys = {
-            _norm(entry.get("id", "")),
-            _norm(viet.get("hanViet", "")),
-            _norm(han_co.get("glyphTraditional", "")),
-            _norm(han_co.get("glyphSimplified", "")),
-            *(_norm(a) for a in (entry.get("aliases") or [])),
+            _norm(entry.get("id")),
+            _norm(viet.get("hanViet")),
+            _norm(han_co.get("glyphTraditional")),
+            _norm(han_co.get("glyphSimplified")),
+            *(_norm(a) for a in _clean_str_list(entry.get("aliases"))),
         }
         keys.discard("")
         if needle in keys:
@@ -201,35 +317,34 @@ def load_wave_rules(
     *,
     school: str | None = None,
     nguyen_van_only: bool = True,
-    corpus_dir: Path | None = None,
+    corpus_dir: Path | str | None = None,
 ) -> list[dict[str, Any]]:
     """Trả danh sách quy luật nhân quả kèm ngoại lệ từ các đợt `yi-corpus-w*`."""
     rules = [copy.deepcopy(r) for r in _bundle(corpus_dir)["rules"]]
     if nguyen_van_only:
         rules = [r for r in rules if r.get("pinStatus") == "NGUYEN_VAN"]
-    if school:
-        target = _norm(school)
-        rules = [r for r in rules if target in {_norm(s) for s in (r.get("schoolTags") or [])}]
+    target = _norm(school)
+    if target:
+        rules = [r for r in rules if target in _norm_school_set(r.get("schoolTags"))]
     return rules
-
-
-def _side_schools(side: Any) -> set[str]:
-    if isinstance(side, str):
-        return {_norm(side)} if side.strip() else set()
-    if isinstance(side, dict):
-        return {_norm(tag) for tag in (side.get("schoolTags") or []) if tag}
-    return set()
 
 
 def load_homonym_matrix(
     *,
     school: str | None = None,
-    corpus_dir: Path | None = None,
+    nguyen_van_only: bool = True,
+    corpus_dir: Path | str | None = None,
 ) -> list[dict[str, Any]]:
     """Trả danh sách cặp phân giới thuật ngữ đồng danh đa phái."""
     pairs = [copy.deepcopy(p) for p in _bundle(corpus_dir)["homonyms"]]
-    if school:
-        target = _norm(school)
+    if nguyen_van_only:
+        pairs = [
+            p
+            for p in pairs
+            if _side_is_nguyen_van(p.get("leftSchool")) and _side_is_nguyen_van(p.get("rightSchool"))
+        ]
+    target = _norm(school)
+    if target:
         pairs = [
             p
             for p in pairs
@@ -243,36 +358,39 @@ def load_wave_cards(
     group: str | None = None,
     verified_only: bool = False,
     nguyen_van_only: bool = True,
-    corpus_dir: Path | None = None,
+    corpus_dir: Path | str | None = None,
 ) -> list[dict[str, Any]]:
-    """Trả danh sách thẻ 4 tầng; `verified_only=True` loại các thẻ còn chờ chấm chéo khác họ."""
+    """Trả danh sách thẻ 4 tầng; `verified_only=True` áp dụng fail-closed."""
     cards = [copy.deepcopy(c) for c in _bundle(corpus_dir)["cards"]]
     if nguyen_van_only:
         cards = [c for c in cards if c.get("pinStatus") == "NGUYEN_VAN"]
-    if group:
-        target = _norm(group)
-        cards = [c for c in cards if _norm(c.get("group", "")) == target]
+    target = _norm(group)
+    if target:
+        cards = [c for c in cards if _norm(c.get("group")) == target]
     if verified_only:
-        cards = [
-            c
-            for c in cards
-            if not (c.get("audit") or {}).get("crossFamilyPendingExternalJudge", False)
-        ]
+        cards = [c for c in cards if _is_externally_verified(c)]
     return cards
 
 
-def wave_summary(*, corpus_dir: Path | None = None) -> dict[str, Any]:
+def wave_summary(*, corpus_dir: Path | str | None = None) -> dict[str, Any]:
     """Thống kê tổng hợp các đợt `yi-corpus-w*` đã có trong thư mục dữ liệu."""
     raw_lex = load_wave_lexicon(dedup=False, nguyen_van_only=False, corpus_dir=corpus_dir)
     dedup_lex = load_wave_lexicon(dedup=True, nguyen_van_only=False, corpus_dir=corpus_dir)
     rules = load_wave_rules(nguyen_van_only=False, corpus_dir=corpus_dir)
-    homonyms = load_homonym_matrix(corpus_dir=corpus_dir)
+    homonyms = load_homonym_matrix(nguyen_van_only=False, corpus_dir=corpus_dir)
     cards = load_wave_cards(nguyen_van_only=False, corpus_dir=corpus_dir)
 
-    waves = sorted({e["wave"] for e in raw_lex if e.get("wave")})
+    waves = sorted(
+        {
+            item["wave"]
+            for collection in (raw_lex, rules, homonyms, cards)
+            for item in collection
+            if item.get("wave")
+        }
+    )
     school_counts: dict[str, int] = {}
     for entry in dedup_lex:
-        for tag in entry.get("schoolTags") or []:
+        for tag in _clean_str_list(entry.get("schoolTags")):
             school_counts[tag] = school_counts.get(tag, 0) + 1
 
     return {
@@ -283,8 +401,6 @@ def wave_summary(*, corpus_dir: Path | None = None) -> dict[str, Any]:
         "rulesCount": len(rules),
         "homonymPairsCount": len(homonyms),
         "cardsCount": len(cards),
-        "cardsVerifiedExternalCount": sum(
-            1 for c in cards if not (c.get("audit") or {}).get("crossFamilyPendingExternalJudge", False)
-        ),
+        "cardsVerifiedExternalCount": sum(1 for c in cards if _is_externally_verified(c)),
         "schoolCounts": dict(sorted(school_counts.items())),
     }
