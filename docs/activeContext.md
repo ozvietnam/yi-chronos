@@ -4,6 +4,14 @@
 
 **Cập nhật lần cuối:** 2026-12-28 bởi Gemini Carbon (Tư lệnh `yi-chronos` — ADR-0047)
 
+## Phiên 2026-12-28 (đêm): Thi công thí điểm Tháp 12 Tầng (Chặng 1–2 + hạt giống 12 phái) & Cẩm nang dev (`ADR-0048`)
+- **Nhánh `agy/wiki-12-tang-pilot-va-cam-nang-dev` (chờ CEO/dev chính duyệt gộp, không tự merge):**
+  1. Vá bẫy đóng gói Docker cho `engine/yi_lexicon/corpus_waves.py` (`PR #156`): mở riêng `docs/nghien-cuu/du-lieu-thi-diem/*.json` trong `.dockerignore`, thêm `COPY ... ./embedded_data/du-lieu-thi-diem/` trong `Dockerfile`, fallback đường dẫn trong `corpus_waves.py`, khóa test ở `tests/test_loi_nhac_len_may_chu.py`.
+  2. Dựng lõi `engine/yi_wiki/strata12.py` (6 bảng SQLite `foreign_keys = ON`, Vòng 12 góc `t_0/t_query/t_now` khép bằng `nhan_tuong_hoc`, AST vị từ fail-closed, cổng bản quyền `PUBLIC-DOMAIN`, Router 3 bậc `1 vào - 1 nghỉ`, `verify_monotonic_ratchet`, SVG Sơn Mài/Giấy Dó chống XSS) + `strata12_seeds.py` (12/12 phái, 100% nguyên văn kiểm chứng).
+  3. Mở khóa căn cứ sách sạch cho 8 môn trong `engine/ai/expert_context.py` qua `strata12_grounding.py` (chặn rò chéo Tử Vi, lọc chữ Hán thô theo `ADR-0044`, giữ `mai_hoa` ngoài `_STRATA12_AGENTS`).
+  4. Ghi [`ADR-0048`](decisions/0048-thap-12-tang-vong-12-goc-va-cam-viet-tay-tung-sach.md) + [Cẩm nang triển khai cho dev](nghien-cuu/2026-12-28-cam-nang-trien-khai-wiki-12-tang-cho-dev.md) (7 bẫy xương máu + bảng chia việc Chặng 3–6 không đụng tệp).
+  5. Thêm `tests/test_strata12_wiki.py` (`0` skip, `:memory:`), cập nhật `tests/gate_files.txt` và `EXPECTED_FILES=230` trong `scripts/ci/gate.sh`.
+
 ## Phiên 2026-12-28 (tối): Rà soát toàn vòng & Trị gốc rễ giọng dịch AI / Việt hóa thuần Việt (`PR #147`)
 - **CEO chỉ đạo:** *"soi từng chữ, từng khung hình, cái nào còn chưa thuần việt, còn dịch kiểu AI thì tìm nguyên nhân gốc rễ và hiệu chỉnh luôn cho anh nhé. rà hết 1 vòng giao diện đi"*.
 - **5 gốc rễ đã trị tận nơi:**

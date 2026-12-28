@@ -18,6 +18,7 @@
 - [x] Tử Vi dùng năm âm lịch, không Lập Xuân (đối chiếu 320/320 lá với engine mở) — 2026-11-06
 - [x] Nạp nguyên văn phái #7 Thiên Kỷ / Nghê Hải Hạ (1.848 trích) — 2026-11-06
 - [x] Hoàng Cực + Thiết Bản vào hệ (engine + UI + LIVE) — 2026-06
+- [ ] **Tháp Đồng Nguyên 12 Tầng × Vòng 12 Góc (Chặng 1–2 thí điểm & Cẩm nang dev, [ADR-0048](decisions/0048-thap-12-tang-vong-12-goc-va-cam-viet-tay-tung-sach.md), [Cẩm nang](nghien-cuu/2026-12-28-cam-nang-trien-khai-wiki-12-tang-cho-dev.md)):** đã dựng 6 bảng SQLite song song (`engine/yi_wiki/strata12.py`), hạt giống 12/12 phái (`strata12_seeds.py`), mở khóa căn cứ sách sạch cho 8 môn (`strata12_grounding.py` + `expert_context.py`, 0 rò Tử Vi, lọc chữ Hán thô), vá đóng gói Docker `W01..W04` (`corpus_waves.py`). Chặng 3–6 tiếp theo chia song song theo tệp JSON từng môn.
 
 ## 🔄 Đang làm — MỐC HIỆN TẠI
 - [ ] **Rà soát và nâng cấp trường phái Tử Vi** (CEO giao 22/12; [báo cáo](design/RA-SOAT-TU-VI-2026-12-22.md),

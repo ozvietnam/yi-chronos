@@ -25,7 +25,18 @@ from pathlib import Path
 from typing import Any
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CORPUS_DIR = _REPO_ROOT / "docs" / "nghien-cuu" / "du-lieu-thi-diem"
+
+
+def _resolve_default_corpus_dir() -> Path:
+    """Ưu tiên đường dẫn kho mã `docs/nghien-cuu/du-lieu-thi-diem`; trong Docker rơi về `embedded_data/du-lieu-thi-diem`."""
+    repo_dir = _REPO_ROOT / "docs" / "nghien-cuu" / "du-lieu-thi-diem"
+    if repo_dir.exists():
+        return repo_dir
+    embedded_dir = _REPO_ROOT / "embedded_data" / "du-lieu-thi-diem"
+    return embedded_dir if embedded_dir.exists() else repo_dir
+
+
+DEFAULT_CORPUS_DIR = _resolve_default_corpus_dir()
 _WAVE_RE = re.compile(r"yi-corpus-(w\d+)-", re.IGNORECASE)
 _CORPUS_PATTERNS = (
     "yi-corpus-w*-lexicon-4-cot.json",
