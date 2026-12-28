@@ -93,3 +93,14 @@ def test_api_lists_the_books_tracked_in_the_repo():
     assert books, "kho mã có sẵn sách phục dựng — danh sách không được rỗng"
     for b in books:
         assert isinstance(b["total_pages"], int) and b["total_pages"] >= 1, b
+        assert b["category"] != "Khác", f"Sách {b['book_id']} vẫn rơi vào 'Khác'"
+        assert b["subject_id"], f"Sách {b['book_id']} thiếu subject_id"
+        assert b["maturity_rung"].startswith("NAC_"), f"Sách {b['book_id']} thiếu maturity_rung"
+        assert b["source_quality_rank"] in (1, 2, 3), b
+
+
+def test_resolve_category_handles_unknown_slug_without_khac():
+    assert restored_books.resolve_category("sach-tu-vi-moi-2026") == "Tử Vi Đẩu Số"
+    assert restored_books.resolve_category("ghi-chep-bat-tu-moi") == "Tứ Trụ — Bát Tự"
+    assert restored_books.resolve_category("chu-dich-giai-ma") == "Chu Dịch — Dự Đoán"
+    assert restored_books.resolve_category("chuyen-de-chua-gan-nhan") == "Chuyên Đề"

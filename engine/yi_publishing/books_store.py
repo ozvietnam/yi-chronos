@@ -412,14 +412,22 @@ class BooksStore:
         )
 
         stage = derive_stage(ocr_pct, translation_pct)
+        clamped_ocr_done = min(ocr_pages_done, ocr_pages_total) if ocr_pages_total else ocr_pages_done
+        clamped_trans_done = (
+            min(translation_lines_done, translation_lines_total)
+            if translation_lines_total
+            else translation_lines_done
+        )
         progress = {
             "ocr_pct": ocr_pct,
             "translation_pct": translation_pct,
-            "ocr_pages_done": ocr_pages_done,
+            "ocr_pages_done": clamped_ocr_done,
             "ocr_pages_total": ocr_pages_total,
-            "translation_lines_done": translation_lines_done,
+            "translation_lines_done": clamped_trans_done,
             "translation_lines_total": translation_lines_total,
         }
+        if translation_lines_total and translation_lines_done > translation_lines_total:
+            progress["raw_translation_lines_done"] = translation_lines_done
 
         return self.update_book(
             book_id,

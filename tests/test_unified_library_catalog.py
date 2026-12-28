@@ -1,0 +1,289 @@
+"""Kiểm thử Danh mục chủ 7 môn × 4 nấc trưởng thành, ưu tiên lớp chữ doc_gg và Từ điển 4 cột."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from api.main import app
+from engine.yi_library import restored_books, unified_catalog
+
+
+def _write_rb_book(root: Path, slug: str, content: str, manifest: dict) -> Path:
+    d = root / slug
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "content.md").write_text(content, encoding="utf-8")
+    (d / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+    return d
+
+
+def _write_doc_gg_book(root: Path, slug: str, nguon: str, pages: list[dict]) -> Path:
+    d = root / slug
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "sach.json").write_text(
+        json.dumps({"nguon": nguon, "trang": len(pages)}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (d / "trang.jsonl").write_text(
+        "\n".join(json.dumps(p, ensure_ascii=False) for p in pages) + "\n",
+        encoding="utf-8",
+    )
+    return d
+
+
+def test_real_catalog_maps_all_books_to_7_subjects_and_separates_3_en_stubs():
+    books = restored_books.list_books()
+    assert books
+    main_subjects = set(unified_catalog.SUBJECT_SHELVES.keys()) - {unified_catalog.REFERENCE_SUBJECT_ID}
+    assert len(main_subjects) == 7
+
+    ref_books = [b for b in books if b["is_reference_stub"]]
+    assert len(ref_books) == 3
+    for rb in ref_books:
+        assert rb["subject_id"] == unified_catalog.REFERENCE_SUBJECT_ID
+
+    for b in books:
+        assert b["category"] != "Khác"
+        assert b["subject_id"] in unified_catalog.SUBJECT_SHELVES
+        assert b["subject_label"] == unified_catalog.SUBJECT_SHELVES[b["subject_id"]]
+        assert b["maturity_rung"] in unified_catalog.MATURITY_RUNGS
+        assert b["maturity_label"] == unified_catalog.MATURITY_RUNGS[b["maturity_rung"]]
+        assert b["source_quality_rank"] in (1, 2, 3)
+
+
+def test_doc_gg_lop_chu_upgrades_ocr_book_and_fixes_can_chi(tmp_path, monkeypatch):
+    rb_root = tmp_path / "restored_books"
+    dg_root = tmp_path / "doc_gg"
+    slug = "trich-thien-tuy-binh-chu-nham-thiet-tieu"
+    dg_slug = "trich-thien-tuy-binh-chu-full-nham-thiet-tieu"
+
+    _write_rb_book(
+        rb_root,
+        slug,
+        "Bản OCR lỗi: Can chỉ thông luận, Dụng thần.",
+        {"extractor": "ocr+gemma", "total_pages": 2},
+    )
+    _write_doc_gg_book(
+        dg_root,
+        dg_slug,
+        "lop_chu",
+        [
+            {"trang_pdf": 1, "chu": "Mục lục Can chi thông luận và Dụng thần.", "nguon": "lop_chu"},
+            {"trang_pdf": 2, "chu": "Trang hai về Thể dụng.", "nguon": "lop_chu"},
+        ],
+    )
+
+    monkeypatch.setattr(restored_books, "_resolve_library_root", lambda: rb_root)
+    monkeypatch.setenv("YI_DOC_GG_ROOT", str(dg_root))
+
+    listed = restored_books.list_books()
+    assert len(listed) == 1
+    assert listed[0]["extractor"] == "lop_chu"
+    assert listed[0]["source_quality_rank"] == 3
+    assert listed[0]["upgraded_from_doc_gg"] is True
+    assert listed[0]["maturity_rung"] == "NAC_2_SACH_CHUONG"
+
+    full = restored_books.get_book_content(slug)
+    assert full["status"] == "ok"
+    assert full["extractor"] == "lop_chu"
+    assert full["source_quality_rank"] == 3
+    assert full["upgraded_from_doc_gg"] is True
+    assert "Can chi" in full["content_md"]
+    assert "Can chỉ" not in full["content_md"]
+    assert "<!-- page 1 -->" in full["content_md"]
+    assert "<!-- page 2 -->" in full["content_md"]
+
+    p2 = restored_books.get_book_content(slug, page=2)
+    assert p2["status"] == "ok"
+    assert p2["page"] == 2
+    assert "Trang hai về Thể dụng." in p2["content_md"]
+    assert "Mục lục" not in p2["content_md"]
+
+
+def test_missing_doc_gg_falls_back_gracefully_to_content_md(tmp_path, monkeypatch):
+    rb_root = tmp_path / "restored_books"
+    missing_dg = tmp_path / "khong-ton-tai"
+    slug = "trich-thien-tuy-binh-chu-nham-thiet-tieu"
+
+    _write_rb_book(
+        rb_root,
+        slug,
+        "Can chỉ còn nguyên khi thiếu doc_gg.",
+        {"extractor": "ocr+gemma", "total_pages": 1},
+    )
+    monkeypatch.setattr(restored_books, "_resolve_library_root", lambda: rb_root)
+    monkeypatch.setenv("YI_DOC_GG_ROOT", str(missing_dg))
+
+    full = restored_books.get_book_content(slug)
+    assert full["status"] == "ok"
+    assert full["extractor"] == "ocr+gemma"
+    assert full["source_quality_rank"] == 1
+    assert full["upgraded_from_doc_gg"] is False
+    assert "Can chỉ" in full["content_md"]
+    assert full["maturity_rung"] == "NAC_1_CHU_THO"
+
+
+def test_lexicon_4cot_loads_360_plus_public_domain_entries_and_isolates_school_tags():
+    entries = unified_catalog.load_lexicon_4cot()
+    assert len(entries) >= 360
+    assert all(e["licenseSpdx"] == "PUBLIC-DOMAIN" for e in entries)
+    assert all(e["pinStatus"] == "NGUYEN_VAN" for e in entries)
+
+    # Khử trùng w01SourceId khi cùng schoolTag (`luc_hao`: luc-hao-phan-ngam-tsbd -> luc-hao-phan-ngam),
+    # nhưng giữ nguyên bản khác trường phái (`ky_mon`: ky-mon-phan-ngam).
+    ids = {e["id"] for e in entries}
+    assert "luc-hao-phan-ngam" in ids
+    assert "luc-hao-phan-ngam-tsbd" not in ids
+    assert "ky-mon-phan-ngam" in ids
+
+    # Sách Tử Vi chỉ được trả mục thuộc `tu_vi`, không lẫn `bat_tu` hay `ky_mon`.
+    tv_match = unified_catalog.match_lexicon_4cot_for_book(
+        "tu-vi-ham-so",
+        "Xem Đắc viên 得垣, Tuần không, Hóa Kỵ, Phục ngâm và Thể dụng.",
+    )
+    assert tv_match["terms"]
+    for t in tv_match["terms"]:
+        assert "tu_vi" in t["schoolTags"], t
+    assert tv_match["homonym_warnings"]
+    for w in tv_match["homonym_warnings"]:
+        assert "tu_vi" in w["currentSchool"]["schoolTags"]
+        assert "tu_vi" not in w["otherSchool"]["schoolTags"]
+
+    # Sách Bát Tự chỉ được trả mục thuộc `bat_tu`/`tu_binh`, không lẫn `tu_vi` hay `mai_hoa`.
+    bt_match = unified_catalog.match_lexicon_4cot_for_book(
+        "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+        "Luận Bất lộc 不祿, Thể dụng 體用 và Nhập mộ.",
+    )
+    assert bt_match["terms"]
+    for t in bt_match["terms"]:
+        assert set(t["schoolTags"]) & {"bat_tu", "tu_binh"}, t
+    assert bt_match["homonym_warnings"]
+    assert all(
+        set(w["currentSchool"]["schoolTags"]) & {"bat_tu", "tu_binh"}
+        for w in bt_match["homonym_warnings"]
+    )
+
+    # Sách tham khảo ngoài môn EN không được nạp thuật ngữ Đông phương.
+    en_match = unified_catalog.match_lexicon_4cot_for_book(
+        "balliett-philosophy-of-numbers",
+        "Thể dụng Tuần không Đắc viên",
+    )
+    assert en_match == {"terms": [], "homonym_warnings": []}
+
+
+def test_w01_source_id_dedup_only_merges_when_school_tags_overlap(tmp_path):
+    w01 = {
+        "entries": [
+            {
+                "id": "shared-term",
+                "schoolTags": ["luc_hao"],
+                "licenseSpdx": "PUBLIC-DOMAIN",
+                "hanCo": {"pinStatus": "NGUYEN_VAN", "glyphTraditional": "伏吟"},
+                "hanThuong": None,
+                "viet": {"hanViet": "Phục ngâm", "thuanVietNgan": "Đứng yên"},
+                "vietGiaiNghia": None,
+            }
+        ]
+    }
+    w02 = {
+        "entries": [
+            {
+                "id": "shared-term-same-school",
+                "schoolTags": ["luc_hao"],
+                "licenseSpdx": "PUBLIC-DOMAIN",
+                "hanCo": {"pinStatus": "NGUYEN_VAN", "w01SourceId": "shared-term", "glyphTraditional": "伏吟"},
+                "viet": {"hanViet": "Phục ngâm"},
+            },
+            {
+                "id": "shared-term-other-school",
+                "schoolTags": ["ky_mon"],
+                "licenseSpdx": "PUBLIC-DOMAIN",
+                "hanCo": {"pinStatus": "NGUYEN_VAN", "w01SourceId": "shared-term", "glyphTraditional": "伏吟"},
+                "viet": {"hanViet": "Phục ngâm"},
+            },
+            {
+                "id": "rejected-non-pd",
+                "schoolTags": ["ky_mon"],
+                "licenseSpdx": "CC-BY-NC",
+                "hanCo": {"pinStatus": "NGUYEN_VAN"},
+            },
+            None,
+        ]
+    }
+    (tmp_path / "yi-corpus-w01-lexicon-4-cot.json").write_text(json.dumps(w01, ensure_ascii=False), encoding="utf-8")
+    (tmp_path / "yi-corpus-w02-lexicon-4-cot.json").write_text(json.dumps(w02, ensure_ascii=False), encoding="utf-8")
+
+    loaded = unified_catalog.load_lexicon_4cot(data_dir=tmp_path)
+    ids = {e["id"] for e in loaded}
+    assert ids == {"shared-term", "shared-term-other-school"}
+
+    # Sửa bản sao trả về không làm bẩn bộ nhớ đệm.
+    loaded[0]["viet"]["hanViet"] = "Bị sửa"
+    reloaded = unified_catalog.load_lexicon_4cot(data_dir=tmp_path)
+    assert reloaded[0]["viet"]["hanViet"] == "Phục ngâm"
+
+
+def test_api_content_exposes_catalog_metadata_and_lexicon():
+    r = TestClient(app).get("/api/library/restored-books/trich-thien-tuy-binh-chu-nham-thiet-tieu/content")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["status"] == "ok"
+    assert body["subject_id"] == "bat_tu"
+    assert body["maturity_rung"] in unified_catalog.MATURITY_RUNGS
+    assert isinstance(body["source_quality_rank"], int)
+    assert isinstance(body["lexicon_4cot"], list)
+    assert isinstance(body["homonym_warnings"], list)
+
+
+def test_path_traversal_and_invalid_page_are_blocked(tmp_path, monkeypatch):
+    rb_root = tmp_path / "restored_books"
+    dg_root = tmp_path / "doc_gg"
+    rb_root.mkdir()
+    dg_root.mkdir()
+    _write_rb_book(tmp_path, "secret-dir", "BI MAT", {"extractor": "markitdown"})
+    _write_doc_gg_book(
+        tmp_path,
+        "dg-outside",
+        "lop_chu",
+        [{"trang_pdf": 1, "chu": "NGOAI VUNG", "nguon": "lop_chu"}],
+    )
+    _write_rb_book(rb_root, "sach-binh-thuong", "Noi dung sach.", {"extractor": "markitdown"})
+
+    monkeypatch.setattr(restored_books, "_resolve_library_root", lambda: rb_root)
+    monkeypatch.setenv("YI_DOC_GG_ROOT", str(dg_root))
+
+    assert restored_books.get_book_content("../secret-dir")["status"] == "not_found"
+    assert restored_books._find_doc_gg_lop_chu("../dg-outside") is None
+    assert restored_books.get_book_content("sach-binh-thuong", page=0)["status"] == "not_found"
+    assert restored_books.get_book_content("sach-binh-thuong", page=-1)["status"] == "not_found"
+    assert restored_books.get_book_content("sach-binh-thuong", page=False)["status"] == "not_found"
+
+
+def test_merged_w01_alias_preserves_inline_homonym_warning():
+    res = unified_catalog.match_lexicon_4cot_for_book("tang-san-boc-dich", "Phản ngâm 反吟")
+    phan_ngam = next((t for t in res["terms"] if t["id"] == "luc-hao-phan-ngam"), None)
+    assert phan_ngam is not None
+    assert "luc-hao-phan-ngam-tsbd" in phan_ngam.get("aliases", [])
+    assert phan_ngam.get("homonymWarning") is not None
+    assert phan_ngam["homonymWarning"]["pairId"] == "homonym-w02-02-phan-ngam"
+
+
+def test_list_books_chars_matches_upgraded_doc_gg_content(tmp_path, monkeypatch):
+    rb_root = tmp_path / "restored_books"
+    dg_root = tmp_path / "doc_gg"
+    slug = "tu-vi-ham-so"
+    _write_rb_book(rb_root, slug, "OCR ngan", {"extractor": "ocr+gemma", "total_pages": 1})
+    _write_doc_gg_book(
+        dg_root,
+        slug,
+        "lop_chu",
+        [{"trang_pdf": 1, "chu": "Lop chu sach dai hon rat nhieu so voi OCR ngan.", "nguon": "lop_chu"}],
+    )
+    monkeypatch.setattr(restored_books, "_resolve_library_root", lambda: rb_root)
+    monkeypatch.setenv("YI_DOC_GG_ROOT", str(dg_root))
+
+    listed = restored_books.list_books()
+    full = restored_books.get_book_content(slug)
+    assert listed[0]["upgraded_from_doc_gg"] is True
+    assert listed[0]["chars"] == full["chars"]

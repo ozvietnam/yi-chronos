@@ -1,0 +1,552 @@
+"""Danh mục chủ 7 môn × 4 nấc trưởng thành và Từ điển cổ thư 4 cột PUBLIC-DOMAIN.
+
+Module này cung cấp lớp phân loại thống nhất cho thư viện sách phục chế (`restored_books.py`):
+- 7 kệ môn chính + 1 nhóm tách riêng `tham_khao_ngoai_mon` (3 bản tóm tắt tiếng Anh)
+- 4 nấc trưởng thành từ chữ thô đến bản dịch/chú chuẩn
+- Xếp hạng chất lượng nguồn: `lop_chu (3) > markitdown (2) > ocr+gemma (1)`
+- Bộ nạp Từ điển cổ thư 4 cột (`NGUYEN_VAN` & `PUBLIC-DOMAIN`), khử trùng `w01SourceId`
+  chỉ khi trùng/giao `schoolTags` (bảo toàn tách bạch đồng danh giữa các trường phái).
+"""
+from __future__ import annotations
+
+import copy
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+DEFAULT_LEXICON_DIR = _PROJECT_ROOT / "docs" / "nghien-cuu" / "du-lieu-thi-diem"
+
+LEXICON_FILENAMES: tuple[str, ...] = (
+    "trich-thien-tuy-tu-dien-4-cot-full.json",
+    "yi-corpus-w01-lexicon-4-cot.json",
+    "yi-corpus-w02-lexicon-4-cot.json",
+    "yi-corpus-w03-lexicon-4-cot.json",
+)
+
+HOMONYM_FILENAMES: tuple[str, ...] = (
+    "yi-corpus-w01-nguyen-ly-va-dong-danh.json",
+    "yi-corpus-w02-nguyen-ly-va-dong-danh.json",
+    "yi-corpus-w03-nguyen-ly-va-dong-danh.json",
+)
+
+REFERENCE_SUBJECT_ID = "tham_khao_ngoai_mon"
+
+SUBJECT_SHELVES: dict[str, str] = {
+    "kinh_dich": "Kinh Dịch & Triết học",
+    "tu_vi": "Tử Vi Đẩu Số",
+    "bat_tu": "Tứ Trụ — Bát Tự",
+    "mai_hoa_luc_hao": "Mai Hoa & Lục Hào",
+    "ky_mon_thai_at": "Kỳ Môn & Độn Toán",
+    "ha_lac_hoang_cuc": "Hà Lạc, Hoàng Cực & Thiết Bản",
+    "lich_phong_thuy": "Lịch Pháp & Phong Thủy",
+    REFERENCE_SUBJECT_ID: "Tham khảo ngoài môn (EN)",
+}
+
+MATURITY_RUNGS: dict[str, str] = {
+    "NAC_1_CHU_THO": "Nấc 1 · Chữ thô",
+    "NAC_2_SACH_CHUONG": "Nấc 2 · Đã tách chương sạch",
+    "NAC_3_DA_TACH_Y": "Nấc 3 · Đã tách ý có nguồn",
+    "NAC_4_XUAT_BAN": "Nấc 4 · Bản dịch/chú chuẩn",
+}
+
+EXTRACTOR_QUALITY_RANKS: dict[str, int] = {
+    "lop_chu": 3,
+    "markitdown": 2,
+    "ocr+gemma": 1,
+}
+
+# Gắn thẻ trường phái được phép tra từ điển 4 cột cho từng kệ môn (cô lập chống trộn nghĩa đồng danh).
+SUBJECT_SCHOOL_TAGS: dict[str, tuple[str, ...]] = {
+    "kinh_dich": ("chu_dich", "dich_hoc"),
+    "tu_vi": ("tu_vi",),
+    "bat_tu": ("bat_tu", "tu_binh"),
+    "mai_hoa_luc_hao": ("mai_hoa", "luc_hao"),
+    "ky_mon_thai_at": ("ky_mon",),
+    "ha_lac_hoang_cuc": ("ha_lac", "dich_hoc"),
+    "lich_phong_thuy": (),
+    REFERENCE_SUBJECT_ID: (),
+}
+
+# Ánh xạ tường minh toàn bộ 48 sách trong thư viện phục chế về 7 môn chính + 1 nhóm EN ngoài môn.
+BOOK_SUBJECT_OVERRIDES: dict[str, str] = {
+    # Kinh Dịch & Triết học (10)
+    "tu-thu-binh-giai": "kinh_dich",
+    "chu-dich-du-doan-cac-vi-du-co-giai-thieu-vi-hoa": "kinh_dich",
+    "chu-dich-voi-du-doan-hoc": "kinh_dich",
+    "dich-hoc-tinh-hoa-nguyen-duy-can": "kinh_dich",
+    "chua-benh-theo-chu-dich": "kinh_dich",
+    "bi-an-cua-bat-quai": "kinh_dich",
+    "hoc-thuyet-am-duong-ngu-hanh-le-van-suu": "kinh_dich",
+    "kinh-dich-va-he-nhi-phan": "kinh_dich",
+    "nhap-mon-chu-dich-du-doan-hoc": "kinh_dich",
+    "kinh-dich-tron-bo-ngo-tat-to": "kinh_dich",
+    # Tử Vi Đẩu Số (10)
+    "sach-tu-vi-vo-long": "tu_vi",
+    "lap-va-giai-tu-vi": "tu_vi",
+    "tu-vi-dau-so-toan-thu-vu-tai-luc": "tu_vi",
+    "tu-vi-nghiem-ly-toan-thu-thien-luong": "tu_vi",
+    "tu-vi-ham-so": "tu_vi",
+    "trung-chau-tu-vi-dau-so-2": "tu_vi",
+    "dao-tang-tu-vi-dau-so": "tu_vi",
+    "tu-vi-dau-so-toan-thu-viet": "tu_vi",
+    "tu-vi-nghiem-ly-cu-thien-luong": "tu_vi",
+    "tu-vi-nghiem-ly-tinh-dien": "tu_vi",
+    # Tứ Trụ — Bát Tự (6)
+    "du-doan-tu-tru-thieu-vy-hoa": "bat_tu",
+    "tu-xem-van-menh-theo-tu-tru": "bat_tu",
+    "du-bao-theo-tu-binh": "bat_tu",
+    "trich-thien-tuy-binh-chu-nham-thiet-tieu": "bat_tu",
+    "thien-nhan-hoc-co-dai-trich-thien-tuy": "bat_tu",
+    "can-chi-thong-luan": "bat_tu",
+    # Mai Hoa & Lục Hào (3)
+    "khong-minh-than-toan-384-que": "mai_hoa_luc_hao",
+    "tang-san-boc-dich": "mai_hoa_luc_hao",
+    "boc-phe-chinh-tong": "mai_hoa_luc_hao",
+    # Kỳ Môn & Độn Toán (3)
+    "ki-mon-don-giap": "ky_mon_thai_at",
+    "lien-hoa-don": "ky_mon_thai_at",
+    "don-toan-than-dieu": "ky_mon_thai_at",
+    # Hà Lạc, Hoàng Cực & Thiết Bản (7)
+    "ha-do-trong-van-minh-dai-viet": "ha_lac_hoang_cuc",
+    "tam-thien-dich-so": "ha_lac_hoang_cuc",
+    "ly-thuyet-tuong-so-hoang-tuan": "ha_lac_hoang_cuc",
+    "hoang-cuc-kinh-the-thuong": "ha_lac_hoang_cuc",
+    "thiet-ban-than-so": "ha_lac_hoang_cuc",
+    "bat-tu-ha-lac-va-quy-dao-doi-nguoi": "ha_lac_hoang_cuc",
+    "nguyen-ly-chon-ngay-theo-bat-tu-ha-lac": "ha_lac_hoang_cuc",
+    # Lịch Pháp & Phong Thủy (6)
+    "hoang-lich": "lich_phong_thuy",
+    "so-tien-dinh-lap-thanh": "lich_phong_thuy",
+    "12-con-giap-theo-lich-van-nien": "lich_phong_thuy",
+    "chon-viec-theo-lich-am": "lich_phong_thuy",
+    "lac-thu-cuu-tinh-phong-thuy-nha-o": "lich_phong_thuy",
+    "phong-thuy-tam-quai-trach": "lich_phong_thuy",
+    # Tham khảo ngoài môn EN (3)
+    "balliett-philosophy-of-numbers": REFERENCE_SUBJECT_ID,
+    "campbell-your-days-are-numbered": REFERENCE_SUBJECT_ID,
+    "cheiro-book-of-numbers": REFERENCE_SUBJECT_ID,
+}
+
+_SUBJECT_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("tu_vi", ("tu-vi", "ziwei", "trung-chau", "dau-so")),
+    ("ha_lac_hoang_cuc", ("ha-lac", "hoang-cuc", "thiet-ban", "tuong-so", "dich-so", "ha-do")),
+    ("bat_tu", ("tu-tru", "bat-tu", "tu-binh", "trich-thien-tuy", "can-chi")),
+    ("mai_hoa_luc_hao", ("mai-hoa", "boc-phe", "tang-san", "luc-hao", "khong-minh", "384-que")),
+    ("ky_mon_thai_at", ("ky-mon", "ki-mon", "thai-at", "don-toan", "don-giap", "lien-hoa-don")),
+    ("lich_phong_thuy", ("lich", "phong-thuy", "cuu-tinh", "quai-trach", "con-giap", "lap-thanh")),
+    (REFERENCE_SUBJECT_ID, ("numbers", "numerology", "cheiro", "balliett", "campbell")),
+    ("kinh_dich", ("chu-dich", "kinh-dich", "bat-quai", "dich-hoc", "tu-thu", "am-duong", "ngu-hanh")),
+)
+
+_MAX_CACHE_ENTRIES = 8
+_LEXICON_CACHE: dict[tuple[str, tuple[tuple[str, int, int], ...]], list[dict[str, Any]]] = {}
+_HOMONYM_CACHE: dict[tuple[str, tuple[tuple[str, int, int], ...]], list[dict[str, Any]]] = {}
+
+
+def _cache_get(cache: dict, key: Any) -> Any:
+    val = cache.get(key)
+    if val is not None:
+        # Đưa khóa mới dùng về cuối để giữ thứ tự LRU đơn giản.
+        cache[key] = cache.pop(key)
+    return val
+
+
+def _cache_set(cache: dict, key: Any, val: Any) -> None:
+    if key in cache:
+        cache.pop(key)
+    elif len(cache) >= _MAX_CACHE_ENTRIES:
+        oldest = next(iter(cache))
+        cache.pop(oldest, None)
+    cache[key] = val
+
+
+def _clean_str(val: Any) -> str:
+    return val.strip() if isinstance(val, str) else ""
+
+
+def _clean_str_list(val: Any) -> list[str]:
+    if not isinstance(val, list):
+        return []
+    out: list[str] = []
+    for item in val:
+        s = _clean_str(item)
+        if s and s not in out:
+            out.append(s)
+    return out
+
+
+def resolve_extractor_rank(extractor: str | None) -> int:
+    """Xếp hạng nguồn trích chữ: lop_chu (3) > markitdown (2) > ocr+gemma (1)."""
+    ext = _clean_str(extractor).lower()
+    if ext in EXTRACTOR_QUALITY_RANKS:
+        return EXTRACTOR_QUALITY_RANKS[ext]
+    if "lop_chu" in ext or "lop-chu" in ext:
+        return 3
+    if "markitdown" in ext:
+        return 2
+    return 1
+
+
+def resolve_subject(book_id: str) -> dict[str, Any]:
+    """Ánh xạ `book_id` về đúng 1 trong 7 kệ môn chính hoặc `tham_khao_ngoai_mon`."""
+    bid = _clean_str(book_id)
+    sid = BOOK_SUBJECT_OVERRIDES.get(bid)
+    if not sid:
+        slug = bid.lower().replace("_", "-")
+        for cand_id, words in _SUBJECT_KEYWORDS:
+            if any(w in slug for w in words):
+                sid = cand_id
+                break
+    if not sid:
+        sid = "kinh_dich"
+    return {
+        "subject_id": sid,
+        "subject_label": SUBJECT_SHELVES[sid],
+        "school_tags": list(SUBJECT_SCHOOL_TAGS.get(sid, ())),
+    }
+
+
+def resolve_maturity(
+    extractor_rank: int,
+    *,
+    has_clean_chapters: bool = False,
+    has_extracted_rules: bool = False,
+    is_published: bool = False,
+) -> tuple[str, str]:
+    """Tính nấc trưởng thành (mã, nhãn tiếng Việt) của một đầu sách."""
+    if is_published:
+        rung = "NAC_4_XUAT_BAN"
+    elif has_extracted_rules:
+        rung = "NAC_3_DA_TACH_Y"
+    elif extractor_rank >= 2 or has_clean_chapters:
+        rung = "NAC_2_SACH_CHUONG"
+    else:
+        rung = "NAC_1_CHU_THO"
+    return rung, MATURITY_RUNGS[rung]
+
+
+def _dir_signature(directory: Path, filenames: tuple[str, ...]) -> tuple[tuple[str, int, int], ...]:
+    sig: list[tuple[str, int, int]] = []
+    for name in filenames:
+        fp = directory / name
+        if fp.is_file():
+            st = fp.stat()
+            sig.append((name, st.st_mtime_ns, st.st_size))
+        else:
+            sig.append((name, -1, -1))
+    return tuple(sig)
+
+
+def _normalize_lexicon_entry(raw: Any, source_file: str) -> dict[str, Any] | None:
+    if not isinstance(raw, dict):
+        return None
+    if _clean_str(raw.get("licenseSpdx")) != "PUBLIC-DOMAIN":
+        return None
+    han_co = raw.get("hanCo")
+    if not isinstance(han_co, dict):
+        return None
+    if _clean_str(han_co.get("pinStatus")) != "NGUYEN_VAN":
+        return None
+
+    eid = _clean_str(raw.get("id"))
+    schools = _clean_str_list(raw.get("schoolTags"))
+    if not eid or not schools:
+        return None
+
+    han_thuong = raw.get("hanThuong") if isinstance(raw.get("hanThuong"), dict) else {}
+    viet = raw.get("viet") if isinstance(raw.get("viet"), dict) else {}
+    giai = raw.get("vietGiaiNghia") if isinstance(raw.get("vietGiaiNghia"), dict) else {}
+
+    return {
+        "id": eid,
+        "w01SourceId": _clean_str(han_co.get("w01SourceId")),
+        "schoolTags": schools,
+        "licenseSpdx": "PUBLIC-DOMAIN",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceFile": source_file,
+        "hanCo": {
+            "glyphTraditional": _clean_str(han_co.get("glyphTraditional")),
+            "glyphSimplified": _clean_str(han_co.get("glyphSimplified")),
+            "sourceQuote": _clean_str(han_co.get("sourceQuote")),
+            "sourceUrn": _clean_str(han_co.get("sourceUrn")),
+            "sourceOrigin": _clean_str(han_co.get("sourceOrigin")),
+            "pageOrComment": han_co.get("pageOrComment"),
+            "primarySourceUrl": _clean_str(han_co.get("primarySourceUrl")),
+        },
+        "hanThuong": {
+            "modernMandarin": _clean_str(han_thuong.get("modernMandarin")),
+            "modernFalseFriendZh": _clean_str(han_thuong.get("modernFalseFriendZh")),
+        },
+        "viet": {
+            "hanViet": _clean_str(viet.get("hanViet")),
+            "thuanVietNgan": _clean_str(viet.get("thuanVietNgan")),
+        },
+        "vietGiaiNghia": {
+            "domainMeaningVi": _clean_str(giai.get("domainMeaningVi")),
+            "falseFriendVi": _clean_str(giai.get("falseFriendVi")),
+            "modernMechanismBridgeVi": _clean_str(giai.get("modernMechanismBridgeVi")),
+        },
+    }
+
+
+def _load_lexicon_cached(data_dir: Path | None = None) -> list[dict[str, Any]]:
+    base = Path(data_dir) if data_dir is not None else DEFAULT_LEXICON_DIR
+    cache_key = (str(base.resolve()), _dir_signature(base, LEXICON_FILENAMES))
+    cached = _cache_get(_LEXICON_CACHE, cache_key)
+    if cached is not None:
+        return cached
+
+    if not base.exists():
+        _cache_set(_LEXICON_CACHE, cache_key, [])
+        return []
+
+    accepted: list[dict[str, Any]] = []
+    # Lập chỉ mục theo id và theo trường phái: CHỈ khử trùng khi giao nhau schoolTags.
+    by_id: dict[str, list[dict[str, Any]]] = {}
+
+    for fname in LEXICON_FILENAMES:
+        fp = base / fname
+        if not fp.is_file():
+            continue
+        try:
+            payload = json.loads(fp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(payload, dict):
+            continue
+        entries = payload.get("entries")
+        if not isinstance(entries, list):
+            continue
+
+        for raw in entries:
+            norm = _normalize_lexicon_entry(raw, fname)
+            if norm is None:
+                continue
+            school_set = set(norm["schoolTags"])
+
+            # Quy tắc khử trùng an toàn đa phái:
+            # 1) Trùng `id` trực tiếp chỉ gộp khi giao nhau `schoolTags`.
+            same_id_existing = by_id.get(norm["id"], [])
+            matched_existing = next(
+                (ex for ex in same_id_existing if school_set & set(ex["schoolTags"])),
+                None,
+            )
+            if matched_existing is not None:
+                continue
+
+            # 2) `w01SourceId` chỉ gộp với mục gốc khi cùng/giao `schoolTags`,
+            # đồng thời lưu `aliases` để liên kết `homonymWarning` inline không bị đứt.
+            w01_ref = norm["w01SourceId"]
+            if w01_ref:
+                ref_existing = by_id.get(w01_ref, [])
+                matched_ref = next(
+                    (ex for ex in ref_existing if school_set & set(ex["schoolTags"])),
+                    None,
+                )
+                if matched_ref is not None:
+                    aliases = matched_ref.setdefault("aliases", [])
+                    if norm["id"] != matched_ref["id"] and norm["id"] not in aliases:
+                        aliases.append(norm["id"])
+                    continue
+
+            norm["aliases"] = []
+            accepted.append(norm)
+            by_id.setdefault(norm["id"], []).append(norm)
+
+    _cache_set(_LEXICON_CACHE, cache_key, accepted)
+    return accepted
+
+
+def load_lexicon_4cot(data_dir: Path | None = None) -> list[dict[str, Any]]:
+    """Nạp toàn bộ Từ điển cổ thư 4 cột PUBLIC-DOMAIN (`NGUYEN_VAN`), trả bản sao an toàn."""
+    return copy.deepcopy(_load_lexicon_cached(data_dir=data_dir))
+
+
+def _normalize_homonym_side(raw: Any) -> dict[str, Any] | None:
+    if not isinstance(raw, dict):
+        return None
+    schools = _clean_str_list(raw.get("schoolTags"))
+    if not schools:
+        return None
+    return {
+        "schoolTags": schools,
+        "lexiconId": _clean_str(raw.get("lexiconId")),
+        "glyphTraditional": _clean_str(raw.get("glyphTraditional")),
+        "hanViet": _clean_str(raw.get("hanViet")),
+        "sourceQuote": _clean_str(raw.get("sourceQuote")),
+        "sourceUrn": _clean_str(raw.get("sourceUrn")),
+        "pinStatus": _clean_str(raw.get("pinStatus")),
+        "domainMeaningVi": _clean_str(raw.get("domainMeaningVi")),
+    }
+
+
+def _load_homonyms_cached(data_dir: Path | None = None) -> list[dict[str, Any]]:
+    base = Path(data_dir) if data_dir is not None else DEFAULT_LEXICON_DIR
+    cache_key = (str(base.resolve()), _dir_signature(base, HOMONYM_FILENAMES))
+    cached = _cache_get(_HOMONYM_CACHE, cache_key)
+    if cached is not None:
+        return cached
+
+    if not base.exists():
+        _cache_set(_HOMONYM_CACHE, cache_key, [])
+        return []
+
+    pairs: list[dict[str, Any]] = []
+    seen_pair_ids: set[str] = set()
+
+    for fname in HOMONYM_FILENAMES:
+        fp = base / fname
+        if not fp.is_file():
+            continue
+        try:
+            payload = json.loads(fp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(payload, dict):
+            continue
+        matrix = payload.get("crossSchoolHomonymMatrix")
+        if not isinstance(matrix, list):
+            continue
+
+        for raw in matrix:
+            if not isinstance(raw, dict):
+                continue
+            pair_id = _clean_str(raw.get("pairId"))
+            if not pair_id or pair_id in seen_pair_ids:
+                continue
+            left = _normalize_homonym_side(raw.get("leftSchool"))
+            right = _normalize_homonym_side(raw.get("rightSchool"))
+            if not left or not right:
+                continue
+            seen_pair_ids.add(pair_id)
+            pairs.append({
+                "pairId": pair_id,
+                "titleVi": _clean_str(raw.get("titleVi")),
+                "leftSchool": left,
+                "rightSchool": right,
+                "boundaryRuleVi": _clean_str(raw.get("boundaryRuleVi")),
+                "forbiddenConfusionVi": _clean_str(raw.get("forbiddenConfusionVi")),
+            })
+
+    _cache_set(_HOMONYM_CACHE, cache_key, pairs)
+    return pairs
+
+
+def load_homonym_matrix(data_dir: Path | None = None) -> list[dict[str, Any]]:
+    """Nạp ma trận phân giới đồng danh đa trường phái, trả bản sao an toàn."""
+    return copy.deepcopy(_load_homonyms_cached(data_dir=data_dir))
+
+
+def _phrase_in_text(phrase: str, text_lower: str) -> bool:
+    p = phrase.strip().lower()
+    if len(p) < 2:
+        return False
+    pattern = r"(?<!\w)" + re.escape(p) + r"(?!\w)"
+    return re.search(pattern, text_lower, flags=re.UNICODE) is not None
+
+
+def _glyph_in_text(glyph: str, text: str) -> bool:
+    g = glyph.strip()
+    return len(g) >= 2 and g in text
+
+
+def match_lexicon_4cot_for_book(
+    book_id: str,
+    text_sample: str,
+    max_terms: int = 24,
+    *,
+    data_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Khớp thuật ngữ Từ điển 4 cột & cảnh báo đồng danh ĐÚNG trường phái của sách."""
+    subject = resolve_subject(book_id)
+    allowed_schools = set(subject["school_tags"])
+    if not allowed_schools or not isinstance(text_sample, str) or not text_sample.strip() or max_terms <= 0:
+        return {"terms": [], "homonym_warnings": []}
+
+    text_lower = text_sample.lower()
+    lexicon = _load_lexicon_cached(data_dir=data_dir)
+    scored: list[tuple[int, int, str, dict[str, Any]]] = []
+
+    for entry in lexicon:
+        entry_schools = set(entry["schoolTags"])
+        if not (entry_schools & allowed_schools):
+            continue
+        score = 0
+        hc = entry["hanCo"]
+        hv = entry["viet"]["hanViet"]
+        if _glyph_in_text(hc["glyphTraditional"], text_sample) or _glyph_in_text(hc["glyphSimplified"], text_sample):
+            score += 3
+        if hv and _phrase_in_text(hv, text_lower):
+            score += 2
+        if score > 0:
+            scored.append((score, len(hv), entry["id"], entry))
+
+    scored.sort(key=lambda item: (-item[0], -item[1], item[2]))
+    selected = [item[3] for item in scored[:max_terms]]
+    selected_ids = {e["id"] for e in selected}
+
+    # Ánh xạ alias đã gộp (`w01SourceId` cùng trường phái) về `id` được giữ lại.
+    alias_to_kept: dict[str, str] = {}
+    for entry in lexicon:
+        if not (set(entry["schoolTags"]) & allowed_schools):
+            continue
+        alias_to_kept[entry["id"]] = entry["id"]
+        for alias_id in entry.get("aliases") or []:
+            alias_to_kept[alias_id] = entry["id"]
+
+    # Gắn phân giới đồng danh theo đúng chiều trường phái của sách hiện tại.
+    homonyms = _load_homonyms_cached(data_dir=data_dir)
+    warnings: list[dict[str, Any]] = []
+    pair_by_lex_id: dict[str, dict[str, Any]] = {}
+
+    for pair in homonyms:
+        left = pair["leftSchool"]
+        right = pair["rightSchool"]
+        left_match = bool(set(left["schoolTags"]) & allowed_schools)
+        right_match = bool(set(right["schoolTags"]) & allowed_schools)
+        if not (left_match or right_match):
+            continue
+
+        cur_side, other_side = (left, right) if left_match else (right, left)
+        kept_lex_id = alias_to_kept.get(cur_side["lexiconId"], cur_side["lexiconId"])
+        hit = (
+            (kept_lex_id and kept_lex_id in selected_ids)
+            or _glyph_in_text(cur_side["glyphTraditional"], text_sample)
+            or (cur_side["hanViet"] and _phrase_in_text(cur_side["hanViet"], text_lower))
+        )
+        if not hit:
+            continue
+
+        warning = {
+            "pairId": pair["pairId"],
+            "titleVi": pair["titleVi"],
+            "boundaryRuleVi": pair["boundaryRuleVi"],
+            "forbiddenConfusionVi": pair["forbiddenConfusionVi"],
+            "currentSchool": copy.deepcopy(cur_side),
+            "otherSchool": copy.deepcopy(other_side),
+        }
+        warnings.append(warning)
+        if kept_lex_id:
+            pair_by_lex_id[kept_lex_id] = warning
+
+    terms_out: list[dict[str, Any]] = []
+    for entry in selected:
+        item = copy.deepcopy(entry)
+        linked = pair_by_lex_id.get(entry["id"])
+        if linked is not None:
+            item["homonymWarning"] = {
+                "pairId": linked["pairId"],
+                "titleVi": linked["titleVi"],
+                "boundaryRuleVi": linked["boundaryRuleVi"],
+                "forbiddenConfusionVi": linked["forbiddenConfusionVi"],
+                "otherSchoolTags": list(linked["otherSchool"]["schoolTags"]),
+                "otherSchoolMeaningVi": linked["otherSchool"]["domainMeaningVi"],
+            }
+        terms_out.append(item)
+
+    return {
+        "terms": terms_out,
+        "homonym_warnings": warnings,
+    }

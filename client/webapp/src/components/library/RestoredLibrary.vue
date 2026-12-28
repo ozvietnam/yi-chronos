@@ -1,9 +1,12 @@
 <script setup>
 /**
- * RestoredLibrary — Thư viện sách Việt đã phục chế (OCR + cleanup).
+ * RestoredLibrary — Thư viện phục chế sách Việt môn Đông phương (7 kệ môn × 4 nấc trưởng thành).
  *
- * Show sidebar danh sách sách (group by category) + main panel render markdown.
- * Search full-text trên toàn bộ corpus.
+ * Hỗ trợ:
+ *  - Lọc theo 7 kệ môn chuẩn và lọc chất lượng nguồn (Tất cả / Lớp chữ sạch)
+ *  - Mặc định ẩn 3 bản tóm tắt tiếng Anh khỏi kệ chính, kèm nút bật "Tham khảo ngoài môn"
+ *  - Chia chương thật theo ranh giới Chương/Tiết (`chiaChuongSach`)
+ *  - Ngăn kéo Từ điển cổ thư 4 cột đã cô lập đúng trường phái (`TuDien4CotDrawer`)
  *
  * Backend:
  *  GET /api/library/restored-books/list
@@ -11,12 +14,29 @@
  *  GET /api/library/restored-books/search?q=...
  */
 import { ref, computed, onMounted, watch, nextTick } from "vue";
+import { chiaChuongSach } from "../../lib/chiaChuongSach.js";
+import TuDien4CotDrawer from "./TuDien4CotDrawer.vue";
+
+const SUBJECT_ORDER = [
+  { id: "kinh_dich", label: "Kinh Dịch & Triết học" },
+  { id: "tu_vi", label: "Tử Vi Đẩu Số" },
+  { id: "bat_tu", label: "Tứ Trụ — Bát Tự" },
+  { id: "mai_hoa_luc_hao", label: "Mai Hoa & Lục Hào" },
+  { id: "ky_mon_thai_at", label: "Kỳ Môn & Độn Toán" },
+  { id: "ha_lac_hoang_cuc", label: "Hà Lạc, Hoàng Cực & Thiết Bản" },
+  { id: "lich_phong_thuy", label: "Lịch Pháp & Phong Thủy" },
+];
+const REFERENCE_SUBJECT_ID = "tham_khao_ngoai_mon";
 
 const books = ref([]);
 const categories = ref({});
 const stats = ref({ total_books: 0, total_pages: 0, total_chars: 0 });
 const loadingList = ref(false);
 const errorList = ref("");
+
+const selectedSubject = ref("all");
+const qualityFilter = ref("all"); // "all" | "clean"
+const showReferenceStubs = ref(false);
 
 const selectedBookId = ref(null);
 const bookContent = ref(null);
@@ -26,20 +46,97 @@ const search = ref("");
 const searchHits = ref([]);
 const searchLoading = ref(false);
 
-// Pagination view (split content thành chunks 20K chars để render nhanh)
-const CHUNK_SIZE = 20000;
+// Chia theo Chương/Tiết thật thay cho cắt mù 20.000 ký tự (giữ nguyên câu & bảng biểu)
 const chunkIdx = ref(0);
 const showBookList = ref(true);
 const mainRef = ref(null);
-const totalChunks = computed(() => {
-  if (!bookContent.value?.content_md) return 1;
-  return Math.ceil(bookContent.value.content_md.length / CHUNK_SIZE);
+const sections = computed(() => {
+  if (!bookContent.value?.content_md) return [{ title: "Nội dung", content: "" }];
+  return chiaChuongSach(bookContent.value.content_md);
 });
-const currentChunk = computed(() => {
-  if (!bookContent.value?.content_md) return "";
-  const start = chunkIdx.value * CHUNK_SIZE;
-  return bookContent.value.content_md.slice(start, start + CHUNK_SIZE);
+const totalChunks = computed(() => sections.value.length || 1);
+const currentSection = computed(() => sections.value[chunkIdx.value] || sections.value[0] || { title: "", content: "" });
+const currentChunk = computed(() => currentSection.value.content || "");
+
+const normalizedBooks = computed(() => {
+  if (books.value.length) return books.value;
+  return Object.values(categories.value || {}).flat();
 });
+
+function isReferenceBook(b) {
+  return Boolean(b?.is_reference_stub) || b?.subject_id === REFERENCE_SUBJECT_ID;
+}
+
+function qualityRank(b) {
+  if (typeof b?.source_quality_rank === "number") return b.source_quality_rank;
+  const ext = String(b?.extractor || "").toLowerCase();
+  if (ext === "lop_chu" || b?.upgraded_from_doc_gg) return 3;
+  if (ext.includes("markitdown")) return 2;
+  return 1;
+}
+
+function sourceBadgeLabel(b) {
+  const rank = qualityRank(b);
+  if (rank >= 3) return "Lớp chữ gốc";
+  if (rank === 2) return "Lớp chữ sạch";
+  return "Bản phục chế";
+}
+
+function sourceBadgeClass(b) {
+  const rank = qualityRank(b);
+  if (rank >= 3) return "badge-lop-chu";
+  if (rank === 2) return "badge-sach";
+  return "badge-phuc-che";
+}
+
+const referenceCount = computed(() => normalizedBooks.value.filter(isReferenceBook).length);
+
+const availableSubjects = computed(() => {
+  const counts = {};
+  for (const b of normalizedBooks.value) {
+    if (isReferenceBook(b)) continue;
+    const sid = b.subject_id || "";
+    if (sid) counts[sid] = (counts[sid] || 0) + 1;
+  }
+  const items = SUBJECT_ORDER.map((s) => ({
+    id: s.id,
+    label: s.label,
+    count: counts[s.id] || 0,
+  })).filter((s) => s.count > 0);
+  // Bổ sung nếu có môn lạ ngoài danh sách chuẩn
+  for (const [sid, count] of Object.entries(counts)) {
+    if (!items.some((i) => i.id === sid)) {
+      const sample = normalizedBooks.value.find((b) => b.subject_id === sid);
+      items.push({ id: sid, label: sample?.subject_label || sample?.category || sid, count });
+    }
+  }
+  return items;
+});
+
+const filteredBooks = computed(() => {
+  return normalizedBooks.value.filter((b) => {
+    const isRef = isReferenceBook(b);
+    if (isRef && !showReferenceStubs.value) return false;
+    if (qualityFilter.value === "clean" && qualityRank(b) < 2) return false;
+    if (selectedSubject.value !== "all") {
+      if (isRef) return false;
+      if (b.subject_id !== selectedSubject.value) return false;
+    }
+    return true;
+  });
+});
+
+const groupedBooks = computed(() => {
+  const groups = {};
+  for (const b of filteredBooks.value) {
+    const label = b.subject_label || b.category || "Kinh Dịch & Triết học";
+    if (!groups[label]) groups[label] = [];
+    groups[label].push(b);
+  }
+  return groups;
+});
+
+const visibleBookCount = computed(() => filteredBooks.value.length);
 
 async function loadList() {
   loadingList.value = true;
@@ -72,10 +169,10 @@ async function openBook(bid) {
     showBookList.value = false;
   }
   try {
-    const r = await fetch(`/api/library/restored-books/${bid}/content`);
+    const r = await fetch(`/api/library/restored-books/${encodeURIComponent(bid)}/content`);
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const d = await r.json();
-    if (d.status !== "ok") throw new Error(d.reason || "Unknown error");
+    if (d.status !== "ok") throw new Error(d.reason || "Không mở được nội dung sách");
     bookContent.value = d;
   } catch (e) {
     errorContent.value = String(e.message || e);
@@ -108,29 +205,23 @@ function fmtChars(n) {
   return String(n);
 }
 
-// Light markdown render — không pull dependency
+// Dựng văn bản định dạng nhẹ, không kéo thêm thư viện ngoài
 function renderMd(text) {
   if (!text) return "";
   let html = text
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-  // Headers (## ###)
   html = html.replace(/^### (.+)$/gm, "<h3>$1</h3>");
   html = html.replace(/^## (.+)$/gm, "<h2>$1</h2>");
   html = html.replace(/^# (.+)$/gm, "<h1>$1</h1>");
-  // Bold / italic
   html = html.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
   html = html.replace(/(?<!\*)\*([^*\n]+?)\*(?!\*)/g, "<i>$1</i>");
-  // Bullet lists
   html = html.replace(/^\* (.+)$/gm, "<li>$1</li>");
   html = html.replace(/(<li>.*?<\/li>(\n<li>.*?<\/li>)+)/gs, "<ul>$1</ul>");
-  // Page comments
   html = html.replace(/&lt;!-- page (\d+) --&gt;/g, '<div class="page-marker">— Trang $1 —</div>');
   html = html.replace(/&lt;!-- trang trống --&gt;/g, '<div class="page-empty">(trang trống)</div>');
-  // Paragraphs (2+ newlines)
   html = html.replace(/\n{2,}/g, "</p><p>");
   html = `<p>${html}</p>`;
-  // Remove empty paragraphs
   html = html.replace(/<p>\s*<\/p>/g, "");
   return html;
 }
@@ -138,7 +229,9 @@ function renderMd(text) {
 function scrollReaderTop() {
   nextTick(() => {
     if (mainRef.value) mainRef.value.scrollTop = 0;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   });
 }
 
@@ -154,7 +247,6 @@ function nextChunk() {
 onMounted(loadList);
 watch(chunkIdx, scrollReaderTop);
 watch(search, () => {
-  // Debounced search
   clearTimeout(window.__libSearchTo);
   window.__libSearchTo = setTimeout(doSearch, 400);
 });
@@ -165,7 +257,7 @@ watch(search, () => {
     <header class="rlib-head">
       <h2>📚 Thư viện phục chế — Sách Việt môn Đông phương</h2>
       <p class="subtitle" v-if="stats.total_books">
-        {{ stats.total_books }} sách · {{ stats.total_pages.toLocaleString() }} trang ·
+        Hiển thị {{ visibleBookCount }} / {{ stats.total_books }} sách · {{ stats.total_pages.toLocaleString("vi-VN") }} trang ·
         {{ fmtChars(stats.total_chars) }} chữ
       </p>
     </header>
@@ -174,7 +266,58 @@ watch(search, () => {
       <input v-model="search" type="search"
              placeholder="Tìm trong toàn bộ thư viện (vd: Thiên Can, Tả Phụ, Dụng Thần, ...)" />
       <span v-if="searchLoading" class="loading">⏳</span>
-      <span v-else-if="searchHits.length">{{ searchHits.length }} hits</span>
+      <span v-else-if="searchHits.length">{{ searchHits.length }} kết quả</span>
+    </div>
+
+    <div class="rlib-filters" aria-label="Bộ lọc thư viện">
+      <div class="rlib-filter-row" role="group" aria-label="Lọc theo 7 kệ môn">
+        <button
+          type="button"
+          class="filter-chip"
+          :aria-pressed="selectedSubject === 'all'"
+          @click="selectedSubject = 'all'"
+        >
+          Tất cả môn
+        </button>
+        <button
+          v-for="s in availableSubjects"
+          :key="s.id"
+          type="button"
+          class="filter-chip"
+          :aria-pressed="selectedSubject === s.id"
+          @click="selectedSubject = s.id"
+        >
+          {{ s.label }} ({{ s.count }})
+        </button>
+      </div>
+
+      <div class="rlib-filter-row" role="group" aria-label="Lọc theo chất lượng nguồn">
+        <button
+          type="button"
+          class="filter-chip"
+          :aria-pressed="qualityFilter === 'all'"
+          @click="qualityFilter = 'all'"
+        >
+          Tất cả nguồn
+        </button>
+        <button
+          type="button"
+          class="filter-chip"
+          :aria-pressed="qualityFilter === 'clean'"
+          @click="qualityFilter = 'clean'"
+        >
+          Lớp chữ sạch
+        </button>
+        <button
+          v-if="referenceCount > 0"
+          type="button"
+          class="filter-chip filter-chip-ref"
+          :aria-pressed="showReferenceStubs"
+          @click="showReferenceStubs = !showReferenceStubs"
+        >
+          {{ showReferenceStubs ? "Ẩn tham khảo ngoài môn" : `Tham khảo ngoài môn (${referenceCount})` }}
+        </button>
+      </div>
     </div>
 
     <div v-if="searchHits.length" class="rlib-search-results">
@@ -186,24 +329,31 @@ watch(search, () => {
     </div>
 
     <div class="rlib-body" :class="{ 'is-reading': selectedBookId && !showBookList }">
-      <!-- Sidebar: books grouped by category -->
+      <!-- Danh mục sách theo kệ môn -->
       <aside v-show="showBookList || !selectedBookId" class="rlib-sidebar">
         <div v-if="loadingList" class="loading-state">Đang tải...</div>
         <div v-if="errorList" class="error">{{ errorList }}</div>
-        <div v-for="(books_in_cat, cat) in categories" :key="cat" class="rlib-cat">
+        <div v-if="!loadingList && !errorList && !visibleBookCount" class="empty-filter">
+          Không có đầu sách khớp bộ lọc hiện tại.
+        </div>
+        <div v-for="(books_in_cat, cat) in groupedBooks" :key="cat" class="rlib-cat">
           <h4>{{ cat }}</h4>
           <ul>
             <li v-for="b in books_in_cat" :key="b.book_id"
                 :class="{ active: selectedBookId === b.book_id }"
                 @click="openBook(b.book_id)">
               <div class="book-title">{{ b.title }}</div>
-              <small>{{ b.total_pages }}p · {{ fmtChars(b.chars) }}c · {{ b.extractor }}</small>
+              <div class="book-meta">
+                <span class="src-badge" :class="sourceBadgeClass(b)">{{ sourceBadgeLabel(b) }}</span>
+                <small>{{ b.total_pages }} tr · {{ fmtChars(b.chars) }} chữ</small>
+              </div>
+              <small v-if="b.maturity_label" class="book-rung">{{ b.maturity_label }}</small>
             </li>
           </ul>
         </div>
       </aside>
 
-      <!-- Main: reader -->
+      <!-- Khung đọc sách -->
       <main ref="mainRef" class="rlib-main reading-pane">
         <div v-if="!selectedBookId" class="empty-state">
           ← Chọn 1 sách bên trái để bắt đầu đọc
@@ -221,17 +371,38 @@ watch(search, () => {
             >
               ← Sách
             </button>
-            <h3>{{ bookContent.title }}</h3>
+            <div class="reader-title-wrap">
+              <h3>{{ bookContent.title }}</h3>
+              <div class="reader-badges">
+                <span class="src-badge" :class="sourceBadgeClass(bookContent)">
+                  {{ sourceBadgeLabel(bookContent) }}
+                </span>
+                <span v-if="bookContent.maturity_label" class="rung-badge">
+                  {{ bookContent.maturity_label }}
+                </span>
+              </div>
+            </div>
             <div class="reader-controls" v-if="totalChunks > 1">
               <button @click="prevChunk" :disabled="chunkIdx === 0">← Trước</button>
-              <span>Phần {{ chunkIdx + 1 }} / {{ totalChunks }}</span>
+              <select v-model.number="chunkIdx" class="reader-toc-select" aria-label="Chọn chương mục">
+                <option v-for="(sec, i) in sections" :key="i" :value="i">
+                  {{ i + 1 }}/{{ totalChunks }} · {{ sec.title }}
+                </option>
+              </select>
               <button @click="nextChunk" :disabled="chunkIdx === totalChunks - 1">Sau →</button>
             </div>
           </div>
+
+          <TuDien4CotDrawer
+            :terms="bookContent.lexicon_4cot || []"
+            :warnings="bookContent.homonym_warnings || []"
+            :subject-label="bookContent.subject_label || bookContent.category || ''"
+          />
+
           <div class="reader-body reading-surface reading-prose" v-html="renderMd(currentChunk)"></div>
           <div class="reader-controls reader-controls-bottom" v-if="totalChunks > 1">
             <button @click="prevChunk" :disabled="chunkIdx === 0">← Trước</button>
-            <span>Phần {{ chunkIdx + 1 }} / {{ totalChunks }}</span>
+            <span>Mục {{ chunkIdx + 1 }} / {{ totalChunks }}</span>
             <button @click="nextChunk" :disabled="chunkIdx === totalChunks - 1">Sau →</button>
           </div>
         </div>
@@ -242,94 +413,193 @@ watch(search, () => {
 
 <style scoped>
 .rlib {
-  background: var(--read-bg, rgba(15, 23, 42, 0.4));
+  background: var(--read-bg, rgba(29, 24, 19, 0.92));
   border-radius: 8px;
   padding: 1rem;
   margin: 0.5rem 0;
-  color: var(--read-text, #e2e8f0);
+  color: var(--read-text, #e9dcc6);
 }
-.rlib-head h2 { margin: 0; color: var(--read-heading, #fcd34d); font-size: calc(1.05rem * var(--reading-scale)); }
-.subtitle { color: var(--read-text-dim, #94a3b8); font-size: calc(0.85rem * var(--reading-scale)); margin: 0.3rem 0 0.7rem; font-style: italic; }
+.rlib-head h2 { margin: 0; color: var(--read-heading, #f3e6c8); font-size: calc(1.05rem * var(--reading-scale)); }
+.subtitle { color: var(--read-text-dim, rgba(233, 220, 198, 0.72)); font-size: calc(0.85rem * var(--reading-scale)); margin: 0.3rem 0 0.7rem; font-style: italic; }
 
 .rlib-search {
-  display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem;
-  background: var(--read-cite-bg, rgba(252, 211, 77, 0.05));
-  border: 1px solid var(--read-border, rgba(252, 211, 77, 0.2));
+  display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.55rem;
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.1));
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.22));
   border-radius: 8px; padding: 0.45rem 0.75rem;
 }
 .rlib-search input {
-  flex: 1; background: transparent; color: var(--read-text, #e0e7ff); border: none; outline: none;
+  flex: 1; background: transparent; color: var(--read-text, #e9dcc6); border: none; outline: none;
   font-size: calc(0.92rem * var(--reading-scale)); padding: 0.35rem; min-height: 40px;
 }
-.rlib-search .loading { color: var(--read-rule, #fcd34d); }
+.rlib-search .loading { color: var(--read-rule, #c9a14a); }
+
+.rlib-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+}
+.rlib-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.filter-chip {
+  background: var(--read-bg-soft, #241d16);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.22));
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.78));
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  font-size: calc(0.79rem * var(--reading-scale));
+  cursor: pointer;
+  min-height: 34px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.filter-chip:hover {
+  border-color: var(--read-rule, #c9a14a);
+  color: var(--read-heading, #f3e6c8);
+}
+.filter-chip[aria-pressed="true"] {
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.18));
+  border-color: var(--read-rule, #c9a14a);
+  color: var(--read-heading, #f3e6c8);
+  font-weight: 600;
+}
+.filter-chip-ref {
+  border-style: dashed;
+}
 
 .rlib-search-results {
-  background: var(--read-bg-soft, rgba(0,0,0,0.3)); border-radius: 8px; padding: 0.5rem;
+  background: var(--read-bg-soft, rgba(36, 29, 22, 0.9)); border-radius: 8px; padding: 0.5rem;
   max-height: 250px; overflow-y: auto; margin-bottom: 0.6rem;
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.22));
   -webkit-overflow-scrolling: touch;
 }
 .search-hit { padding: 0.5rem 0.65rem; cursor: pointer; border-radius: 6px; min-height: 44px; }
-.search-hit:hover { background: var(--read-cite-bg, rgba(252, 211, 77, 0.08)); }
-.hit-book { color: var(--read-heading, #fcd34d); font-weight: 600; font-size: calc(0.85rem * var(--reading-scale)); }
-.hit-book small { color: var(--read-text-dim, #94a3b8); font-weight: 400; }
-.hit-snippet { color: var(--read-text-dim, #cbd5e1); font-size: calc(0.84rem * var(--reading-scale)); line-height: var(--reading-line-height, 1.78); margin-top: 0.2rem; }
+.search-hit:hover { background: var(--read-cite-bg, rgba(201, 161, 74, 0.12)); }
+.hit-book { color: var(--read-heading, #f3e6c8); font-weight: 600; font-size: calc(0.85rem * var(--reading-scale)); }
+.hit-book small { color: var(--read-text-dim, rgba(233, 220, 198, 0.72)); font-weight: 400; }
+.hit-snippet { color: var(--read-text-dim, rgba(233, 220, 198, 0.78)); font-size: calc(0.84rem * var(--reading-scale)); line-height: var(--reading-line-height, 1.78); margin-top: 0.2rem; }
 .hit-snippet :deep(p) { margin: 0.2rem 0; }
 
-.rlib-body { display: grid; grid-template-columns: 280px 1fr; gap: 1rem; min-height: 500px; }
+.rlib-body { display: grid; grid-template-columns: 300px 1fr; gap: 1rem; min-height: 500px; }
 .rlib-body.is-reading { grid-template-columns: 1fr; }
 
 .rlib-sidebar {
-  background: var(--read-bg-soft, rgba(0,0,0,0.25)); border-radius: 8px; padding: 0.5rem;
-  max-height: 70vh; overflow-y: auto; border: 1px solid var(--read-border, transparent);
+  background: var(--read-bg-soft, rgba(36, 29, 22, 0.85)); border-radius: 8px; padding: 0.5rem;
+  max-height: 70vh; overflow-y: auto; border: 1px solid var(--read-border, rgba(201, 161, 74, 0.22));
   -webkit-overflow-scrolling: touch;
 }
-.rlib-cat h4 { margin: 0.5rem 0.3rem 0.3rem; color: var(--read-han, #c4b5fd); font-size: calc(0.8rem * var(--reading-scale)); font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
+.empty-filter {
+  padding: 0.85rem 0.6rem;
+  color: var(--read-text-faint, rgba(233, 220, 198, 0.58));
+  font-size: calc(0.84rem * var(--reading-scale));
+  font-style: italic;
+}
+.rlib-cat h4 {
+  margin: 0.55rem 0.3rem 0.3rem;
+  color: var(--read-han, #d9b977);
+  font-size: calc(0.78rem * var(--reading-scale));
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
 .rlib-cat ul { list-style: none; padding: 0; margin: 0 0 0.5rem; }
 .rlib-cat li {
   padding: 0.45rem 0.55rem; cursor: pointer; border-radius: 6px;
-  margin-bottom: 0.15rem; transition: background 0.15s; min-height: 44px;
+  margin-bottom: 0.18rem; transition: background 0.15s; min-height: 44px;
 }
-.rlib-cat li:hover { background: var(--read-cite-bg, rgba(252, 211, 77, 0.08)); }
-.rlib-cat li.active { background: var(--read-cite-bg, rgba(252, 211, 77, 0.18)); border-left: 3px solid var(--read-rule, #fcd34d); }
-.rlib-cat li .book-title { color: var(--read-heading, #fcd34d); font-size: calc(0.86rem * var(--reading-scale)); line-height: 1.35; }
-.rlib-cat li small { color: var(--read-text-faint, #94a3b8); font-size: calc(0.72rem * var(--reading-scale)); display: block; margin-top: 0.1rem; }
+.rlib-cat li:hover { background: var(--read-cite-bg, rgba(201, 161, 74, 0.1)); }
+.rlib-cat li.active { background: var(--read-cite-bg, rgba(201, 161, 74, 0.18)); border-left: 3px solid var(--read-rule, #c9a14a); }
+.rlib-cat li .book-title { color: var(--read-heading, #f3e6c8); font-size: calc(0.86rem * var(--reading-scale)); line-height: 1.35; }
+.book-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.22rem;
+}
+.rlib-cat li small { color: var(--read-text-faint, rgba(233, 220, 198, 0.6)); font-size: calc(0.72rem * var(--reading-scale)); }
+.book-rung {
+  display: block;
+  margin-top: 0.16rem;
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.68));
+}
+
+.src-badge,
+.rung-badge {
+  display: inline-block;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  font-size: calc(0.69rem * var(--reading-scale));
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.badge-lop-chu {
+  background: var(--read-note-bg, rgba(141, 178, 148, 0.16));
+  border: 1px solid var(--read-note-accent, #a9c8a0);
+  color: var(--read-note-accent, #a9c8a0);
+}
+.badge-sach {
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.16));
+  border: 1px solid var(--read-cite-accent, #d9b977);
+  color: var(--read-han, #d9b977);
+}
+.badge-phuc-che,
+.rung-badge {
+  background: transparent;
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.28));
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.74));
+}
 
 .rlib-main {
-  background: var(--read-surface, rgba(0,0,0,0.25));
+  background: var(--read-surface, #221b14);
   border-radius: 8px;
   padding: 0.85rem 1rem;
   max-height: 70vh;
-  border: 1px solid var(--read-border, transparent);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.22));
 }
 .empty-state {
   display: flex; align-items: center; justify-content: center;
-  height: 200px; color: var(--read-text-faint, #64748b); font-style: italic;
+  height: 200px; color: var(--read-text-faint, rgba(233, 220, 198, 0.55)); font-style: italic;
 }
-.loading-state { color: var(--read-rule, #fcd34d); padding: 1rem; text-align: center; }
+.loading-state { color: var(--read-rule, #c9a14a); padding: 1rem; text-align: center; }
 .error { color: #f87171; padding: 0.5rem; }
 
 .reader-head {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
-  border-bottom: 1px solid var(--read-border, rgba(252,211,77,0.2));
+  border-bottom: 1px solid var(--read-border, rgba(201, 161, 74, 0.22));
   padding-bottom: 0.55rem; margin-bottom: 0.75rem;
   position: sticky; top: 0; z-index: 2;
-  background: var(--read-surface, rgba(0,0,0,0.25));
+  background: var(--read-surface, #221b14);
   padding-top: 0.15rem;
 }
+.reader-title-wrap {
+  flex: 1;
+  min-width: 180px;
+}
+.reader-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
 .reader-back {
-  background: var(--read-cite-bg, rgba(252,211,77,0.12));
-  border: 1px solid var(--read-border, rgba(252,211,77,0.3));
-  color: var(--read-link, #fcd34d);
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.14));
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.28));
+  color: var(--read-link, #e8c95a);
   padding: 0.35rem 0.65rem;
   border-radius: 6px;
   cursor: pointer;
   font-size: calc(0.82rem * var(--reading-scale));
   min-height: 40px;
 }
-.reader-head h3 { margin: 0; color: var(--read-heading, #fcd34d); font-size: calc(1rem * var(--reading-scale)); flex: 1; min-width: 0; }
+.reader-head h3 { margin: 0; color: var(--read-heading, #f3e6c8); font-size: calc(1rem * var(--reading-scale)); }
 .reader-controls {
   display: flex; align-items: center; gap: 0.6rem; margin: 0.55rem 0;
-  font-size: calc(0.85rem * var(--reading-scale)); color: var(--read-text-dim, #cbd5e1); justify-content: center;
+  font-size: calc(0.85rem * var(--reading-scale)); color: var(--read-text-dim, rgba(233, 220, 198, 0.78)); justify-content: center;
   flex-wrap: wrap;
 }
 .reader-controls-bottom {
@@ -339,9 +609,9 @@ watch(search, () => {
   background: linear-gradient(180deg, transparent, var(--read-bg, #1d1813) 28%);
 }
 .reader-controls button {
-  background: var(--read-cite-bg, rgba(252,211,77,0.15));
-  border: 1px solid var(--read-border, rgba(252,211,77,0.3));
-  color: var(--read-link, #fcd34d);
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.15));
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.28));
+  color: var(--read-link, #e8c95a);
   padding: 0.45rem 0.85rem;
   border-radius: 6px;
   cursor: pointer;
@@ -349,22 +619,33 @@ watch(search, () => {
   min-height: 44px;
 }
 .reader-controls button:disabled { opacity: 0.4; cursor: not-allowed; }
+.reader-toc-select {
+  max-width: min(320px, 60vw);
+  min-height: 44px;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.28));
+  background: var(--read-bg-soft, #241d16);
+  color: var(--read-text, #e9dcc6);
+  font: inherit;
+  font-size: calc(0.84rem * var(--reading-scale));
+}
 .reader-body {
   font-family: "Be Vietnam Pro", Charter, "Iowan Old Style", Palatino, Georgia, serif;
 }
-.reader-body :deep(h1) { color: var(--read-heading, #fcd34d); font-size: calc(1.35rem * var(--reading-scale)); margin: 1.1rem 0 0.55rem; }
-.reader-body :deep(h2) { color: var(--read-heading, #fcd34d); font-size: calc(1.12rem * var(--reading-scale)); margin: 0.95rem 0 0.45rem; }
-.reader-body :deep(h3) { color: var(--read-han, #c4b5fd); font-size: calc(1.02rem * var(--reading-scale)); margin: 0.75rem 0 0.35rem; }
-.reader-body :deep(b) { color: var(--read-heading, #fcd34d); }
-.reader-body :deep(i) { color: var(--read-han, #c4b5fd); }
+.reader-body :deep(h1) { color: var(--read-heading, #f3e6c8); font-size: calc(1.35rem * var(--reading-scale)); margin: 1.1rem 0 0.55rem; }
+.reader-body :deep(h2) { color: var(--read-heading, #f3e6c8); font-size: calc(1.12rem * var(--reading-scale)); margin: 0.95rem 0 0.45rem; }
+.reader-body :deep(h3) { color: var(--read-han, #d9b977); font-size: calc(1.02rem * var(--reading-scale)); margin: 0.75rem 0 0.35rem; }
+.reader-body :deep(b) { color: var(--read-heading, #f3e6c8); }
+.reader-body :deep(i) { color: var(--read-han, #d9b977); }
 .reader-body :deep(ul) { padding-left: 1.25rem; }
 .reader-body :deep(li) { margin: 0.3rem 0; }
 .reader-body :deep(.page-marker) {
-  color: var(--read-text-faint, #64748b); font-style: italic; text-align: center;
+  color: var(--read-text-faint, rgba(233, 220, 198, 0.55)); font-style: italic; text-align: center;
   font-size: calc(0.78rem * var(--reading-scale));
-  margin: 1rem 0; padding: 0.25rem; border-top: 1px dashed var(--read-border, rgba(100,116,139,0.3));
+  margin: 1rem 0; padding: 0.25rem; border-top: 1px dashed var(--read-border, rgba(201, 161, 74, 0.28));
 }
-.reader-body :deep(.page-empty) { color: var(--read-text-faint, #64748b); font-style: italic; text-align: center; font-size: calc(0.78rem * var(--reading-scale)); margin: 0.4rem 0; }
+.reader-body :deep(.page-empty) { color: var(--read-text-faint, rgba(233, 220, 198, 0.55)); font-style: italic; text-align: center; font-size: calc(0.78rem * var(--reading-scale)); margin: 0.4rem 0; }
 
 @media (max-width: 800px) {
   .rlib-body { grid-template-columns: 1fr; min-height: auto; }
