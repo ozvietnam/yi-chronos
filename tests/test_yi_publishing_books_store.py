@@ -531,8 +531,10 @@ def test_reflow_and_quality_gate_on_pr149_live_fixtures(tmp_path: Path, caplog):
         client = TestClient(api_main.app)
         all_resp = client.get("/api/yi-publishing/books")
         assert all_resp.status_code == 200
-        by_id = {b["book_id"]: b["is_test_fragment"] for b in all_resp.json()["books"]}
+        rows = all_resp.json()["books"]
+        by_id = {b["book_id"]: b["is_test_fragment"] for b in rows}
         assert by_id == {"tuvidauso-zh": False, "q3-first5": True}
+        assert all("has_dich_lai" in b and "dich_lai_pages_count" in b for b in rows)
         filtered = client.get("/api/yi-publishing/books?hide_test=true")
         assert filtered.status_code == 200
         assert [b["book_id"] for b in filtered.json()["books"]] == ["tuvidauso-zh"]

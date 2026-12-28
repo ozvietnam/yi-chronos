@@ -34,16 +34,10 @@ def render_page_to_image(
     page_num: int,
     dpi: int = 100,
 ) -> Image.Image:
-    """Render 1 PDF page → PIL Image."""
-    import fitz  # PyMuPDF
+    """Render 1 PDF page → PIL Image (1-indexed page_num)."""
+    from .pdf_adapter import render_pdf_page_pil
 
-    doc = fitz.open(str(pdf_path))
-    page = doc[page_num - 1]  # 0-indexed
-    mat = fitz.Matrix(dpi / 72.0, dpi / 72.0)
-    pix = page.get_pixmap(matrix=mat)
-    img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-    doc.close()
-    return img
+    return render_pdf_page_pil(pdf_path, page_num - 1, scale=dpi / 72.0)
 
 
 def draw_overlay(

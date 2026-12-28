@@ -14,7 +14,7 @@ Output structure:
         thumbnails/p0001.jpg ... pNNNN.jpg   (~30KB each, max 200px)
         page_types.json                       (analysis summary)
 
-Performance: ~30s for 600 pages on M4 (single-threaded fitz render).
+Performance: ~30s for 600 pages on M4 (single-threaded pdf_adapter/pypdfium2 render).
 """
 from __future__ import annotations
 
@@ -99,36 +99,35 @@ def render_thumbnails(
 
     Returns list of output paths in page order.
     """
-    import fitz
     from PIL import Image
+
+    from .pdf_adapter import (
+        get_pdf_page_count,
+        get_pdf_page_size,
+        render_pdf_page_pil,
+    )
 
     pdf_path = Path(pdf_path)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    doc = fitz.open(pdf_path)
+    page_count = get_pdf_page_count(pdf_path)
     paths: list[Path] = []
-    try:
-        for i in range(doc.page_count):
-            page_num = i + 1
-            out_path = out_dir / f"p{page_num:04d}.jpg"
-            paths.append(out_path)
+    for i in range(page_count):
+        page_num = i + 1
+        out_path = out_dir / f"p{page_num:04d}.jpg"
+        paths.append(out_path)
 
-            if skip_existing and out_path.exists():
-                continue
+        if skip_existing and out_path.exists():
+            continue
 
-            # Render at low DPI (thumbnail), then resize to max_dim
-            page = doc.load_page(i)
-            # Scale so longest side ≈ 2× max_dim (extra for crispness then downsample)
-            rect = page.rect
-            scale = (2 * max_dim) / max(rect.width, rect.height)
-            mat = fitz.Matrix(scale, scale)
-            pix = page.get_pixmap(matrix=mat, alpha=False)
-            img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-            img.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)
-            img.save(out_path, format="JPEG", quality=jpeg_quality, optimize=True)
-    finally:
-        doc.close()
+        # Scale so longest side ≈ 2× max_dim (extra for crispness then downsample)
+        width, height = get_pdf_page_size(pdf_path, i)
+        longest = max(width, height)
+        scale = (2 * max_dim) / longest if longest > 0 else 1.0
+        img = render_pdf_page_pil(pdf_path, i, scale=scale)
+        img.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)
+        img.save(out_path, format="JPEG", quality=jpeg_quality, optimize=True)
 
     logger.info(f"📸 Rendered {len(paths)} thumbnails to {out_dir}")
     return paths

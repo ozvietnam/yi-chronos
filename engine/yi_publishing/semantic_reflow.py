@@ -158,6 +158,143 @@ def load_errata_jsonl(path: Path) -> list[dict[str, str]]:
     return out
 
 
+def load_sua_han_jsonl(path: Path, *, page_num: int | None = None) -> list[dict[str, Any]]:
+    """Đọc tệp hiệu đính `_sua_han.jsonl` theo định dạng thật `{"trang", "may", "nguoi", "quanh"}`
+    hoặc định dạng rút gọn `{"wrong"/"from", "right"/"to"}`.
+
+    Nếu truyền `page_num`, chỉ trả về các dòng đúng trang đó (hoặc không ghi `trang`).
+    """
+    if not path.exists():
+        return []
+    out: list[dict[str, Any]] = []
+    for lineno, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+        raw = raw.strip()
+        if not raw:
+            continue
+        try:
+            item = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            _log.warning("load_sua_han_jsonl: bỏ qua dòng hỏng %s:%d (%s)", path.name, lineno, exc)
+            continue
+        if not isinstance(item, dict):
+            _log.warning("load_sua_han_jsonl: bỏ qua dòng không phải dict %s:%d", path.name, lineno)
+            continue
+
+        trang_raw = item.get("trang")
+        trang = _safe_int(trang_raw) if trang_raw is not None and str(trang_raw).strip() != "" else None
+        if page_num is not None and trang is not None and trang != page_num:
+            continue
+
+        if "may" in item or "nguoi" in item:
+            wrong = str(item.get("may") or "")
+            right = str(item.get("nguoi") or "")
+            quanh = str(item.get("quanh") or "")
+        else:
+            wrong = str(item.get("wrong") or item.get("from") or "").strip()
+            right = str(item.get("right") or item.get("to") or "").strip()
+            quanh = str(item.get("quanh") or "")
+
+        if wrong == right:
+            continue
+        if not wrong and not (quanh and right and f"[{right}]" in quanh):
+            continue
+        out.append({"trang": trang, "may": wrong, "nguoi": right, "quanh": quanh})
+    return out
+
+
+def _replace_with_context(text: str, entry: dict[str, Any]) -> tuple[str, bool]:
+    """Áp 1 hiệu đính `_sua_han` ưu tiên neo ngữ cảnh `quanh` chứa `[nguoi]` để tránh sửa nhầm ký tự 1 chữ."""
+    wrong = str(entry.get("may") or "")
+    right = str(entry.get("nguoi") or "")
+    quanh = str(entry.get("quanh") or "")
+    if not text or wrong == right:
+        return text, False
+
+    marker = f"[{right}]"
+    if quanh and marker in quanh:
+        before, _, after = quanh.partition(marker)
+        for win in (6, 4, 2):
+            pre = before[-win:] if win <= len(before) else before
+            suf = after[:win] if win <= len(after) else after
+            if not pre and not suf:
+                continue
+            needle = f"{pre}{wrong}{suf}"
+            if needle and needle in text:
+                replacement = f"{pre}{right}{suf}"
+                return text.replace(needle, replacement, 1), True
+
+    # Cấm thay mù khi chuỗi sai rỗng, khi xóa chữ không neo ngữ cảnh, hoặc chỉ có 1 ký tự.
+    if wrong and right and len(wrong) >= 2 and wrong in text:
+        return text.replace(wrong, right, 1), True
+    return text, False
+
+
+def apply_sua_han_corrections(
+    regions: list[dict[str, Any]],
+    errata_entries: list[dict[str, Any]],
+    *,
+    page_num: int | None = None,
+) -> tuple[list[dict[str, Any]], int]:
+    """Áp các bản vá `_sua_han.jsonl` lên bản sao `regions` (không làm bẩn dữ liệu gốc).
+
+    Trả về `(corrected_regions, applied_count)`.
+    """
+    applicable = [
+        e for e in (errata_entries or [])
+        if isinstance(e, dict) and (page_num is None or e.get("trang") is None or _safe_int(e.get("trang")) == page_num)
+    ]
+    if not applicable:
+        return [dict(r) if isinstance(r, dict) else r for r in (regions or [])], 0
+
+    copied: list[dict[str, Any]] = []
+    applied_total = 0
+    remaining = list(applicable)
+
+    for raw in regions or []:
+        if not isinstance(raw, dict):
+            continue
+        reg = dict(raw)
+        if isinstance(raw.get("lines"), list):
+            new_lines = []
+            for line in raw["lines"]:
+                if not isinstance(line, dict):
+                    new_lines.append(line)
+                    continue
+                nl = dict(line)
+                field = "source_text" if "source_text" in nl else ("zh" if "zh" in nl else None)
+                if field and isinstance(nl.get(field), str) and nl[field]:
+                    txt = nl[field]
+                    next_remaining = []
+                    for entry in remaining:
+                        new_txt, hit = _replace_with_context(txt, entry)
+                        if hit:
+                            txt = new_txt
+                            applied_total += 1
+                        else:
+                            next_remaining.append(entry)
+                    remaining = next_remaining
+                    nl[field] = txt
+                new_lines.append(nl)
+            reg["lines"] = new_lines
+        else:
+            field = "source_text" if "source_text" in reg else ("zh" if "zh" in reg else None)
+            if field and isinstance(reg.get(field), str) and reg[field]:
+                txt = reg[field]
+                next_remaining = []
+                for entry in remaining:
+                    new_txt, hit = _replace_with_context(txt, entry)
+                    if hit:
+                        txt = new_txt
+                        applied_total += 1
+                    else:
+                        next_remaining.append(entry)
+                remaining = next_remaining
+                reg[field] = txt
+        copied.append(reg)
+
+    return copied, applied_total
+
+
 def _apply_errata(text: str, errata: list[dict[str, str]]) -> tuple[str, list[dict[str, str]]]:
     applied: list[dict[str, str]] = []
     cur = text

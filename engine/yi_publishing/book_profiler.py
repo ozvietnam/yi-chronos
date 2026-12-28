@@ -339,7 +339,7 @@ def profile_book(
         4. Save book_profile.json
         5. Return profile dict
     """
-    import fitz
+    from .pdf_adapter import render_pdf_page_pil
 
     pdf_path = Path(pdf_path)
     output_root = Path(output_root)
@@ -347,16 +347,11 @@ def profile_book(
 
     # ── Image analysis on first sample page ───
     first_page = sample_pages[0] if sample_pages else 1
-    doc = fitz.open(pdf_path)
-    try:
-        page = doc.load_page(first_page - 1)
-        # 2x DPI render — calibrated for column detection robustness
-        # (3x degrades detection due to smoothing window scaling)
-        pix = page.get_pixmap(matrix=fitz.Matrix(2.0, 2.0), alpha=False)
-        analysis_img = output_root / "_analysis_page.png"
-        pix.save(str(analysis_img))
-    finally:
-        doc.close()
+    # 2x DPI render — calibrated for column detection robustness
+    # (3x degrades detection due to smoothing window scaling)
+    img = render_pdf_page_pil(pdf_path, first_page - 1, scale=2.0)
+    analysis_img = output_root / "_analysis_page.png"
+    img.save(str(analysis_img))
 
     columns = detect_columns(analysis_img)
     density = classify_density(analysis_img)
