@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-28T08:11:30Z",
+  "updatedAt": "2026-12-28T08:47:30Z",
   "licensePolicy": "PUBLIC-DOMAIN-ONLY",
   "maxInFlightWaves": 1,
   "waves": [
@@ -174,8 +174,8 @@
       "targetRules": 45,
       "targetCards": 36,
       "executable": true,
-      "status": "DISPATCHED",
-      "dataPrNumber": null,
+      "status": "DONE",
+      "dataPrNumber": 139,
       "dispatchMessageId": "01a2bbb2-bbd4-72e3-a58e-ed3be60131f1",
       "liveNotebooks": [
         {
@@ -206,12 +206,12 @@
           "verifiedVia": "run_workflow:browser:flash"
         }
       ],
-      "completedAt": null,
+      "completedAt": "2026-12-28T08:47:00Z",
       "stats": {
-        "lexicon": 0,
-        "rules": 0,
-        "cards": 0,
-        "homonymPairs": 0
+        "lexicon": 90,
+        "rules": 45,
+        "cards": 36,
+        "homonymPairs": 5
       }
     },
     {
@@ -228,9 +228,9 @@
       "targetRules": 45,
       "targetCards": 36,
       "executable": true,
-      "status": "QUEUED",
+      "status": "DISPATCHED",
       "dataPrNumber": null,
-      "dispatchMessageId": null,
+      "dispatchMessageId": "01a2bbd4-27f6-7642-a54f-910ac49e5c4f",
       "liveNotebooks": [
         {
           "id": "W04-N1",
@@ -329,7 +329,7 @@
       "allowLocalBookUpload": false,
       "allowCanonicalUrlIngest": true,
       "allowNotebookLmIngest": true,
-      "status": "DISPATCHED",
+      "status": "DONE",
       "legalBasis": "Bản Nguyễn Văn Phận (2012) -> khóa tải PDF cục bộ, thay bằng nguyên bản 皇極經世 (Thiệu Ung, đời Tống).",
       "canonicalSubstitute": "皇極經世 & 皇極經世書 (卷十一..十二)",
       "unlockDate": null
@@ -489,7 +489,7 @@
       "allowLocalBookUpload": false,
       "allowCanonicalUrlIngest": true,
       "allowNotebookLmIngest": true,
-      "status": "DISPATCHED",
+      "status": "DONE",
       "legalBasis": "Bản Lý Minh Tuấn / Hương Trang ghi cấm sao chép -> khóa tuyệt đối PDF cục bộ, chỉ nạp nguyên bản Tứ Thư Hán cổ.",
       "canonicalSubstitute": "禮記/大學, 禮記/中庸, 論語, 孟子",
       "unlockDate": null
@@ -569,7 +569,7 @@
       "allowLocalBookUpload": false,
       "allowCanonicalUrlIngest": true,
       "allowNotebookLmIngest": true,
-      "status": "QUEUED",
+      "status": "DISPATCHED",
       "legalBasis": "Bản Minh An (2014–2018) -> khóa tải PDF cục bộ, thay bằng nguyên bản 玉匣記 (cổ lịch trạch nhật).",
       "canonicalSubstitute": "玉匣記 (zh.wikisource.org)",
       "unlockDate": null
@@ -633,7 +633,7 @@
       "allowLocalBookUpload": false,
       "allowCanonicalUrlIngest": true,
       "allowNotebookLmIngest": true,
-      "status": "QUEUED",
+      "status": "DISPATCHED",
       "legalBasis": "Bản PDF Việt chưa rõ dịch giả -> khóa tải PDF cục bộ, thay bằng 黃帝宅經, 陽宅闡要, 陽宅指南, 葬書.",
       "canonicalSubstitute": "黃帝宅經, 陽宅闡要, 陽宅指南, 葬書",
       "unlockDate": null
@@ -649,7 +649,7 @@
       "allowLocalBookUpload": false,
       "allowCanonicalUrlIngest": true,
       "allowNotebookLmIngest": true,
-      "status": "QUEUED",
+      "status": "DISPATCHED",
       "legalBasis": "Bản OCR hiện đại không rõ năm mất tác giả -> khóa tải PDF cục bộ, thay bằng 玉匣記 & cổ tịch lập thành.",
       "canonicalSubstitute": "玉匣記 (zh.wikisource.org)",
       "unlockDate": null
@@ -713,7 +713,7 @@
       "allowLocalBookUpload": false,
       "allowCanonicalUrlIngest": true,
       "allowNotebookLmIngest": true,
-      "status": "QUEUED",
+      "status": "DISPATCHED",
       "legalBasis": "Bản Xuân Cang hiện đại -> khóa tải PDF cục bộ, thay bằng nguyên bản 河洛精蘊 (Giang Vĩnh, đời Thanh).",
       "canonicalSubstitute": "河洛精蘊 & 皇極經世 (卷十一..十二)",
       "unlockDate": null
@@ -729,7 +729,7 @@
       "allowLocalBookUpload": false,
       "allowCanonicalUrlIngest": true,
       "allowNotebookLmIngest": true,
-      "status": "DISPATCHED",
+      "status": "DONE",
       "legalBasis": "Bản Nguyễn Ngọc Hải (NXB Văn Hóa Thông Tin) -> khóa tải PDF cục bộ, thay bằng 三命通會 (Vạn Dân Anh, đời Minh).",
       "canonicalSubstitute": "三命通會 (卷一, 二, 三, 五, 六)",
       "unlockDate": null
@@ -1017,7 +1017,7 @@
       "allowLocalBookUpload": true,
       "allowCanonicalUrlIngest": true,
       "allowNotebookLmIngest": true,
-      "status": "QUEUED",
+      "status": "DISPATCHED",
       "legalBasis": "L. Dow Balliett (1847–1929), xuất bản 1908 — Public Domain toàn cầu (97 năm sau mất).",
       "canonicalSubstitute": "OpenLibrary OL18052714W + OCR 1917 nội bộ (trên Mac)",
       "unlockDate": null
@@ -1049,7 +1049,7 @@
       "allowLocalBookUpload": false,
       "allowCanonicalUrlIngest": true,
       "allowNotebookLmIngest": true,
-      "status": "QUEUED",
+      "status": "DISPATCHED",
       "legalBasis": "Tác giả mất 1936 (Public Domain gốc 1926), nhưng file OCR cục bộ có trang tái bản 1959 -> khóa upload file OCR 1959, chỉ đối chiếu phương pháp Chaldean gốc 1926.",
       "canonicalSubstitute": "Tóm tắt phương pháp Chaldean gốc 1926 (khóa file tái bản 1959)",
       "unlockDate": null
