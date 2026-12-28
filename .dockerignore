@@ -77,8 +77,15 @@ data/tu_vi/oracle_cards/
 .gitignore
 .dockerignore
 
-# Docs (not needed in runtime image)
+# Docs (not needed in runtime image) — giữ riêng các tệp JSON thí điểm W01..W04 cho corpus_waves
 docs/
+!docs/
+docs/*
+!docs/nghien-cuu/
+docs/nghien-cuu/*
+!docs/nghien-cuu/du-lieu-thi-diem/
+docs/nghien-cuu/du-lieu-thi-diem/*
+!docs/nghien-cuu/du-lieu-thi-diem/*.json
 **/*.md
 !README.md
 # Lời nhắc của sage, trọng tài và trợ lý: mã ĐỌC các tệp này lúc chạy. Thiếu dòng dưới thì máy chủ chạy với lời nhắc rỗng

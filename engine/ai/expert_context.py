@@ -22,6 +22,19 @@ _CORPUS_BY_AGENT = {
     "thiet_ban": "%thiet-ban%",
 }
 
+# Các môn chưa có kệ FTS5 riêng trong wiki.sqlite3 → đọc căn cứ sách sạch qua Tháp 12 Tầng (Chặng 2, ADR-0048).
+# Giữ `mai_hoa` ngoài danh sách này: hội đồng chỉ gieo & đọc Mai Hoa khi khách chủ động chọn môn (ADR-0044).
+_STRATA12_AGENTS = frozenset({
+    "bat_tu",
+    "luc_hao",
+    "ky_mon",
+    "ha_lac",
+    "chu_dich",
+    "phong_thuy",
+    "dong_y_van_khi",
+    "nhan_tuong_hoc",
+})
+
 _WIKI_DB = "data/yi_wiki/wiki.sqlite3"
 
 
@@ -124,15 +137,30 @@ _MIN_COMMENTARY_SLOTS = 2
 _MAX_BLOCK_CHARS = 6000
 
 
-def build_expert_context(question: str, agent_id: str, *, limit: int = 4) -> str:
+def build_expert_context(
+    question: str,
+    agent_id: str,
+    *,
+    limit: int = 4,
+    chart_data: dict | None = None,
+) -> str:
     """Block 'TRI THỨC SÂU TỪ SÁCH' cho 1 sage trả lời câu hỏi này. '' nếu không có gì.
 
     2-pass quota: pass 1 lấy top-k thường; nếu <2 atom trong top mang commentary
     (luận sâu) → pass 2 fetch chủ đích atom-có-commentary và dành 2 slot cuối cho
     chúng — không thì 6.458 luận sâu gần như không bao giờ lọt top-4 (~10% kho).
     """
+    if not question or not question.strip():
+        return ""
+    if agent_id in _STRATA12_AGENTS:
+        try:
+            from engine.yi_wiki.strata12_grounding import build_strata12_grounding_block
+            return build_strata12_grounding_block(question, agent_id, chart_data=chart_data, limit=limit)
+        except Exception as e:
+            logger.info("expert_context strata12 skip (%s): %s", agent_id, str(e)[:80])
+            return ""
     corpus = _CORPUS_BY_AGENT.get(agent_id)
-    if not corpus or not question or not question.strip():
+    if not corpus:
         return ""
     try:
         r = _retriever()

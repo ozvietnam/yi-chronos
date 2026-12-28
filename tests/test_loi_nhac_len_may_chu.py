@@ -60,3 +60,12 @@ def test_bang_vao_duoc_may_chu():
         assert (GOC / "data" / tep).exists() and not _bi_bo(f"data/{tep}")
         thu = tep.split("/")[0]
         assert f"COPY data/{thu}/ ./embedded_data/{thu}/" in docker
+
+
+def test_goi_du_lieu_sach_co_w01_w04_vao_duoc_may_chu():
+    """`corpus_waves.py` đọc gói JSON từ `docs/nghien-cuu/du-lieu-thi-diem/`; thiếu dòng mở trong `.dockerignore` và `COPY` thì lên container rỗng 0 mục."""
+    docker = (GOC / "Dockerfile").read_text(encoding="utf-8")
+    mau = "docs/nghien-cuu/du-lieu-thi-diem/yi-corpus-w01-lexicon-4-cot.json"
+    assert (GOC / mau).exists() and not _bi_bo(mau)
+    assert _bi_bo("docs/roadmap.md") and _bi_bo("docs/nghien-cuu/2026-12-28-cam-nang-trien-khai-wiki-12-tang-cho-dev.md")
+    assert "COPY docs/nghien-cuu/du-lieu-thi-diem/*.json ./embedded_data/du-lieu-thi-diem/" in docker

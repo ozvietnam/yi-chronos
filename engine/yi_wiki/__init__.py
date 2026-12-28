@@ -17,6 +17,26 @@ from engine.yi_wiki.models import (
     ConceptIndex,
 )
 from engine.yi_wiki.store import WikiStore, get_store
+from engine.yi_wiki.strata12 import (
+    COSMOLOGY_ROOT_SEEDS,
+    SCHOOL_PROJECTION_REGISTRY,
+    TWELVE_REFERENCE_ANGLES,
+    evaluate_rule_ast,
+    init_strata12_schema,
+    is_commercial_clean_license,
+    load_published_rule_cards,
+    project_root_relation,
+    render_image_schema_svg,
+    route_progressive_reading,
+    seed_cosmology_roots,
+    verify_monotonic_ratchet,
+)
+from engine.yi_wiki.strata12_grounding import build_strata12_grounding_block
+from engine.yi_wiki.strata12_seeds import (
+    GOLDEN_MONOGRAPHS,
+    GOLDEN_RULE_CARDS,
+    seed_golden_pilot,
+)
 
 __all__ = [
     "Author",
@@ -27,4 +47,20 @@ __all__ = [
     "ConceptIndex",
     "WikiStore",
     "get_store",
+    "COSMOLOGY_ROOT_SEEDS",
+    "SCHOOL_PROJECTION_REGISTRY",
+    "TWELVE_REFERENCE_ANGLES",
+    "GOLDEN_MONOGRAPHS",
+    "GOLDEN_RULE_CARDS",
+    "evaluate_rule_ast",
+    "init_strata12_schema",
+    "is_commercial_clean_license",
+    "load_published_rule_cards",
+    "project_root_relation",
+    "render_image_schema_svg",
+    "route_progressive_reading",
+    "seed_cosmology_roots",
+    "seed_golden_pilot",
+    "verify_monotonic_ratchet",
+    "build_strata12_grounding_block",
 ]

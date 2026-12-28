@@ -107,6 +107,10 @@ COPY data/yi_publishing/q1_tuvi/master/concepts_index.json data/yi_publishing/q1
 RUN mkdir -p ./embedded_data/than_so/master
 COPY data/than_so/master/ ./embedded_data/than_so/master/
 
+# Gói từ điển 4 cột & quy luật nguyên văn W01..W04 (corpus_waves + strata12_grounding đọc lúc chạy)
+RUN mkdir -p ./embedded_data/du-lieu-thi-diem
+COPY docs/nghien-cuu/du-lieu-thi-diem/*.json ./embedded_data/du-lieu-thi-diem/
+
 # Copy Vue dist from stage 1
 COPY --from=webapp-builder /build/dist ./client/webapp/dist
 
