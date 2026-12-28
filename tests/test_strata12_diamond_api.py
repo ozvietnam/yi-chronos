@@ -167,3 +167,31 @@ def test_bat_tu_la_so_that_duong_do_vuong_80_kich_hoat_dao_chieu():
     assert len(get_merged_monographs()) >= 12
     assert get_monograph_detail("nhan-tuong-tam-tuong-va-hinh-khi-than") is not None
     assert len(load_all_published_cards()) >= 12
+
+
+def test_tu_vi_grounding_keyword_va_w05_100_phan_tram_kim_cuong():
+    from engine.yi_wiki.strata12_grounding import build_strata12_grounding_block
+    from engine.yi_wiki.strata12_packs import get_merged_monographs
+    from engine.yi_wiki.strata12_ratchet import audit_strata12_packs
+
+    tv_block = build_strata12_grounding_block("Hóa Kỵ xung cung Phu Thê thì đọc thế nào?", "tu_vi")
+    assert tv_block and "TỬ VI" in tv_block
+    # Không có chữ Hán thô trong khối bơm LLM (ADR-0044)
+    import re
+    assert not re.search(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]", tv_block)
+    # Không rò sang môn khác và không kích hoạt câu hỏi đời thường chứa "độ sáng"
+    assert build_strata12_grounding_block("Hóa Kỵ xung cung Phu Thê thì đọc thế nào?", "dong_y_van_khi") == ""
+    assert build_strata12_grounding_block("Hóa Kỵ xung cung Phu Thê thì đọc thế nào?", "chu_dich") == ""
+    assert build_strata12_grounding_block("Độ sáng màn hình máy tính làm mỏi mắt quá", "tu_vi") == ""
+
+    # Xác nhận W05 đã thay xong anchor tạm Đông Y và 100% chuyên khảo đạt chuẩn 12 tầng Kim Cương
+    monos = get_merged_monographs()
+    report = audit_strata12_packs()
+    assert report["ok"] is True
+    assert report["diamond_monographs_count"] == len(monos)
+    tnow_monos = [m for m in monos if m.get("pack_id") == "pack_hien_truong_tnow"]
+    assert tnow_monos and all(str(m.get("primary_source_url") or "").startswith("https://zh.wikisource.org/") for m in tnow_monos)
+    titles_zh = {m.get("title_zh", "") for m in tnow_monos}
+    assert any("黃帝內經・素問" in t for t in titles_zh)
+    assert any("荀子・非相篇" in t for t in titles_zh)
+    assert any("冰鑑" in t for t in titles_zh)

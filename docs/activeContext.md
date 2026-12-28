@@ -2,7 +2,15 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-28 bởi Gemini Carbon (La Hán Công Nghệ — Mũi Khoan Kim Cương `ADR-0048`)
+**Cập nhật lần cuối:** 2026-12-29 (rạng sáng — hoàn tất `5/5 W-STRATA-01..05`, nạp `W05` *Nội Kinh / Tuân Tử / Băng Giám*, mở khóa `"tu_vi"` grounding & nâng 100% chuyên khảo hạt giống lên Kim Cương 12 tầng)
+
+## Phiên 2026-12-29 (rạng sáng): Bồi đắp `W05` (`t_now`), khóa `"tu_vi"` & 100% Kim Cương (`92/99` → `114/114`)
+- **Đã gộp trước đó trên `origin/main @ c34d30a1` (`DA_DO`, `Ca 289`):** trọn `PR #161`, `#162` và `5/5` gói `W-STRATA-01..05` (`#163..#167`: `packs=8 | diamond=92/99 | cards=182 | schools=12/12`).
+- **Nhánh `agy/w05-tnow-tuvi-99`:**
+  1. Nạp trọn gói `W05` (`oz-notebooklm main@d187cde`, `PUBLIC-DOMAIN`, `HTTP 200` `revid` + `sha256`): thay anchor trống của `dong_y_van_khi` bằng **8** chuyên khảo/thẻ *Hoàng Đế Nội Kinh — Tố Vấn* (quyển 1 & 19) và bổ sung **8** chuyên khảo/thẻ *Tuân Tử — Phi Tướng Thiên* / *Băng Giám* (kèm ghi chú dị bản Ngô Vinh Quang & khóa đạo đức `Hình < Khí < Thần < Tâm`, cấm PII sinh trắc) + **28/28** mục từ điển 4 cột vào `pack_hien_truong_tnow.json` (`0` URL rỗng).
+  2. Nâng cấp **7** chuyên khảo hạt giống nền còn thiếu (`ha_lac`, `thiet_ban`, `chu_dich`, `ky_mon`, `hoang_cuc`, `phong_thuy`, `dong_y_van_khi`) trong `diamond_seeds_upgrade.json` → **`100%` Kim Cương (`diamond == total`)**.
+  3. Bổ sung khóa `"tu_vi"` vào `SCHOOL_TOPIC_KEYWORDS` trong `engine/yi_wiki/strata12_grounding.py` (kèm test xác nhận sạch chữ Hán thô & `0` rò chéo phái).
+  4. Lưu ý vận hành `ADR-0026`: kiểm sống `https://kinhdich.online/api/wiki-12-tang/overview` sau khi kéo ảnh Docker GHCR mới lên máy chủ.
 
 ## Phiên 2026-12-28 (khuya): Mũi Khoan Kim Cương (Lát 2 chạm mắt người đọc) & Phân giao 5 gói `W-STRATA-01..05`
 - **Nhánh `agy/mui-khoan-kim-cuong-wiki-12-tang` (chồng trên `PR #161` `4/4` xanh, chờ CEO/dev chính gộp):**
