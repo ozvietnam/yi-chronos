@@ -1,0 +1,801 @@
+{
+  "schemaVersion": "1.0.0",
+  "orderId": "ORD-2026-12-28-YI-CORPUS-W02",
+  "generatedAt": "2026-12-28",
+  "licenseSpdx": "PUBLIC-DOMAIN",
+  "stats": {
+    "totalRules": 45,
+    "nguyenVanRules": 45,
+    "homonymBoundaryPairs": 5,
+    "rulesByCluster": {
+      "chu_dich_W02_T2": 15,
+      "luc_hao_W02_T5": 15,
+      "ky_mon_W02_T8": 15
+    }
+  },
+  "rules": [
+    {
+      "id": "rule-cd-01",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Bền bỉ trung đạo qua đủ bốn đức Nguyên Hanh Lợi Trinh",
+      "conditionVi": "Khi khởi dựng bất kỳ kế hoạch, tổ chức hay mục tiêu dài hạn nào ở giai đoạn đặt nền.",
+      "outcomeMechanismVi": "Phải nối tiếp đủ bốn khâu: khởi nguồn thiện lành (Nguyên), vận hành thông suốt (Hanh), dung hòa lợi ích chung (Lợi) và kiên định kỷ luật gốc (Trinh) thì kết quả mới trụ vững.",
+      "exceptionVi": "Nếu vọt lên đỉnh cực thịnh mà không chịu tiết chế (Kháng long hữu hối), sự dư đầy sẽ nhanh chóng chuyển thành áp lực suy giảm.",
+      "sourceQuote": "大哉乾元，萬物資始，乃統天。雲行雨施，品物流形，大明終始，六位時成。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p2:144-178",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E4%B9%BE"
+    },
+    {
+      "id": "rule-cd-02",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Nhận diện dấu hiệu tích tụ nhỏ trước khi băng dày",
+      "conditionVi": "Khi phát hiện sai lệch nhỏ hoặc tín hiệu suy giảm đầu tiên xuất hiện ở nền vận hành.",
+      "outcomeMechanismVi": "Xu hướng tiêu cực luôn kết tụ từng lớp từ mầm rất nhỏ; xử lý sớm ngay lúc mới chớm giúp ngăn chặn rủi ro lan thành khủng hoảng toàn cục.",
+      "exceptionVi": "Khi người phụ trách chủ động soi lỗi kịp thời (Bất viễn phục) và gia cố khung chuẩn ngay từ đầu, thiệt hại lớn có thể được hóa giải.",
+      "sourceQuote": "履霜堅冰，陰始凝也。馴致其道，至堅冰也。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p3:293-313",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%9D%A4"
+    },
+    {
+      "id": "rule-cd-03",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Đầu tư dựng khung điều phối ngay từ giai đoạn thảo muội",
+      "conditionVi": "Khi dự án hoặc đội ngũ mới ở giai đoạn hỗn độn ban đầu, quy trình chưa thành hình.",
+      "outcomeMechanismVi": "Chính vì khó khăn đang giao thoa nên bước ưu tiên là dựng khung vai trò, người chịu trách nhiệm chính và cơ chế gỡ rối (Kinh luân) chứ không nóng vội chạy doanh số lớn.",
+      "exceptionVi": "Chậm lại (Bàn hoàn) để khảo sát và giữ trục chính đáng là khôn ngoan, miễn không buông xuôi hoặc tiến sâu vào vùng chưa có chỉ dẫn (Tức lộc vô ngu).",
+      "sourceQuote": "屯，剛柔始交而難生，動乎險中，大亨貞。雷雨之動滿盈，天造草昧，宜建侯而不寧。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p4:197-235",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%B1%AF"
+    },
+    {
+      "id": "rule-cd-04",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Chờ đợi có nội lực và chữ tín khi rủi ro nằm phía trước",
+      "conditionVi": "Khi phía trước còn chướng ngại rõ rệt chưa thể giải quyết tức thì bằng sức ép.",
+      "outcomeMechanismVi": "Giữ vững bản lĩnh cương kiện và sự tin cậy nội bộ giúp tránh lún sâu vào vũng lầy nóng vội; đợi đủ điều kiện rồi mới hành động sẽ vượt chướng ngại an toàn hơn.",
+      "exceptionVi": "Dù ở tình thế bất lợi nhất như người có khách không mời kéo đến, thái độ tôn trọng và tỉnh táo vẫn chuyển kết cục về ổn định.",
+      "sourceQuote": "需，須也，險在前也；剛健而不陷，其義不困窮矣。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p5:155-178",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E9%9C%80"
+    },
+    {
+      "id": "rule-cd-05",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Thông suốt nhờ trao đổi hai chiều giữa trên và dưới",
+      "conditionVi": "Khi đánh giá sức khỏe của một tổ chức hoặc mối quan hệ hợp tác đang mở rộng.",
+      "outcomeMechanismVi": "Thuận lợi bền vững (Thái) xuất hiện khi hai phía lắng nghe, thông tin lưu chuyển không tắc nghẽn và lực tích cực được ưu tiên nuôi dưỡng.",
+      "exceptionVi": "Ngay giữa thời kỳ thịnh vượng vẫn không có đoạn phẳng mãi mãi (Vô bình bất pha); thiếu phòng ngừa thì cuối chu kỳ dễ quay về rạn nứt.",
+      "sourceQuote": "泰，小往大來，吉亨。則是天地交而萬物通也，上下交而其志同也。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p6:210-240",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%B3%B0"
+    },
+    {
+      "id": "rule-cd-06",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Thu gọn phô trương để bảo toàn gốc khi mất kết nối",
+      "conditionVi": "Khi môi trường bên ngoài đóng băng, thông tin trên dưới không còn gặp nhau (Bĩ).",
+      "outcomeMechanismVi": "Tăng cường cam kết ồn ào chỉ làm cạn sức; cách hành xử tối ưu là tiết giảm phô trương, bảo vệ đạo đức nghề nghiệp và giữ an toàn nền tảng chờ chu kỳ mở lại.",
+      "exceptionVi": "Bế tắc không kéo dài vĩnh viễn: khi vượt ngưỡng chịu đựng và chuẩn bị đủ nội lực chấn chỉnh (Khuynh Bĩ), cục diện đảo chiều từ khó sang mở.",
+      "sourceQuote": "天地不交，否；君子以儉德辟難，不可榮以祿。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p7:240-261",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%90%A6"
+    },
+    {
+      "id": "rule-cd-07",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Cơ chế chu kỳ phục hồi sau thoái trào",
+      "conditionVi": "Khi một chu kỳ đi xuống kéo dài vừa xuất hiện tín hiệu hồi sinh đầu tiên ở tầng đáy.",
+      "outcomeMechanismVi": "Mầm phục hồi còn rất mảnh nên cần bảo vệ nhịp ổn định, tạm dừng xáo trộn mạnh bên ngoài (bế quan) để động năng mới đủ sức lớn dần.",
+      "exceptionVi": "Nếu tiếp tục đi theo quán tính sai lầm cũ bất chấp phản hồi (Mê phục), sự phục hồi tự nhiên sẽ bị bỏ lỡ và tổn thất kéo dài.",
+      "sourceQuote": "反復其道，七日來復，天行也。利有攸往，剛長也。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p8:199-222",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%BE%A9"
+    },
+    {
+      "id": "rule-cd-08",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Sửa sai sớm ở bước đầu để tránh hối tiếc nặng",
+      "conditionVi": "Khi phát hiện hành động vừa chệch khỏi mục tiêu chuẩn nhưng hậu quả còn nhỏ.",
+      "outcomeMechanismVi": "Quay về quỹ đạo ngay lập tức (Bất viễn phục) giúp chặn đứng chuỗi lỗi dây chuyền và giữ được niềm tin tập thể với chi phí thấp nhất.",
+      "exceptionVi": "Ngay cả khi đã sai lặp lại nhiều lần (Tần phục), tinh thần tỉnh thức chịu quay đầu vẫn tốt hơn nhiều so với cố chấp bảo vệ cái sai.",
+      "sourceQuote": "不遠復，无祇悔，元吉。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p8:82-93",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%BE%A9"
+    },
+    {
+      "id": "rule-cd-09",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Sức cộng hưởng đến từ sự lắng nghe không định kiến",
+      "conditionVi": "Khi hai cá nhân hoặc bộ phận cần phối hợp sâu trong nhiệm vụ đòi hỏi đồng lòng.",
+      "outcomeMechanismVi": "Tương tác chỉ thực sự hiệu quả khi bên mạnh biết hạ cái tôi xuống và giữ lòng trống mở (Hư thụ nhân) để tiếp nhận phản hồi trung thực từ bên kia.",
+      "exceptionVi": "Nếu chỉ lo tính toán đối phó liên miên (Sung sung vãng lai) hoặc nói khéo thiếu thực chất (Đằng khẩu thuyết), sự cộng hưởng sẽ thu hẹp ngay.",
+      "sourceQuote": "天地感而萬物化生，聖人感人心而天下和平；觀其所感，而天地萬物之情可見矣！",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p9:185-221",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%92%B8"
+    },
+    {
+      "id": "rule-cd-10",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Bền vững dựa trên thay đổi có kỷ luật và không lệch trục",
+      "conditionVi": "Khi xây dựng năng lực hoặc mối quan hệ hướng tới giá trị nhiều năm.",
+      "outcomeMechanismVi": "Lâu bền (Hằng) không phải đứng yên bất động mà là chuyển động tuần hoàn có quy tắc quanh một phương hướng cốt lõi không thay đổi tùy tiện.",
+      "exceptionVi": "Hai cực đoan đều phá hỏng độ bền: đòi kết quả sâu ngay từ đầu (Tuấn Hằng) hoặc xáo trộn chiến lược dồn dập khi đang ở vị thế cao (Chấn Hằng).",
+      "sourceQuote": "天地之道，恆久而不已也。利有攸往，終則有始也。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p10:190-213",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%81%92"
+    },
+    {
+      "id": "rule-cd-11",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Cảnh báo mất kiên nhẫn ở cả vạch xuất phát lẫn đỉnh cao",
+      "conditionVi": "Khi khởi động kế hoạch dài hạn hoặc khi đã đứng ở vị trí điều hành cấp cao.",
+      "outcomeMechanismVi": "Đốt cháy giai đoạn khi móng chưa chắc sẽ sinh thất bại sớm; ngược lại, dao động thay đổi liên tục khi đã giữ vị thế ổn định sẽ làm tan rã mọi thành quả tích tụ.",
+      "exceptionVi": "Chỉ khi giữ được trạng thái lâu dài giữ trung đạo (cửu trung — bền ở trung hòa, hào Cửu Nhị) và phân định rõ trách nhiệm từng vai thì hệ thống mới bền qua nhiều chu kỳ.",
+      "sourceQuote": "浚恆之凶，始求深也。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p10:281-291",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%81%92"
+    },
+    {
+      "id": "rule-cd-12",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Cân bằng vừa thành là lúc dễ sinh rối loạn nhất",
+      "conditionVi": "Khi dự án hoặc tổ chức vừa hoàn tất mục tiêu lớn và đạt trạng thái ổn định (Ký Tế).",
+      "outcomeMechanismVi": "Cảm giác xong việc dễ dẫn tới dừng bảo trì và chủ quan kiểm soát; chính sự dừng lại này tạo ra rối loạn ở giai đoạn hậu vận (Sơ cát chung loạn).",
+      "exceptionVi": "Nếu duy trì thói quen rà soát rủi ro và lập phương án dự phòng ngay khi còn đang thuận lợi (Tư hoạn dự phòng), hệ thống giữ được độ bền.",
+      "sourceQuote": "既濟，亨，小者亨也。利貞，剛柔正而位當也。初吉，柔得中也。終止則亂，其道窮也。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p11:170-209",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%97%A2%E6%BF%9F"
+    },
+    {
+      "id": "rule-cd-13",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Đóng kín vòng lặp ở đoạn nước rút quyết định thành bại",
+      "conditionVi": "Khi tiến độ đã chạm sát mục tiêu cuối cùng nhưng bối cảnh vẫn chưa hoàn toàn ngã ngũ (Vị Tế).",
+      "outcomeMechanismVi": "Thiếu tiết chế và đứt mạch nối ở chặng cuối (Nhu kỳ vĩ, Bất tục chung) sẽ làm mất công sức của cả hành trình dài trước đó.",
+      "exceptionVi": "Dù các vị trí hiện tại chưa hoàn mỹ tuyệt đối, nếu giữ sự tương ứng hài hòa giữa cứng và mềm kèm kỷ luật phân vai rõ thì vẫn có thể về đích.",
+      "sourceQuote": "小狐汔濟，未出中也。濡其尾，无攸利；不續終也。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p12:191-214",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%9C%AA%E6%BF%9F"
+    },
+    {
+      "id": "rule-cd-14",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Phân định rõ bản chất và đúng chỗ khi cục diện chưa chốt",
+      "conditionVi": "Khi đối mặt tình huống đa biến còn mở, nhiều đầu việc đan xen dễ lẫn lộn.",
+      "outcomeMechanismVi": "Thay vì vội vàng mở chiến dịch lớn, cần rà soát rành mạch thuộc tính từng yếu tố và sắp xếp đúng chức năng (Thận biện vật cư phương) để giảm ma sát.",
+      "exceptionVi": "Khép kín công việc bằng kỷ luật tiết chế niềm vui (Bất tri tiết) giúp tránh mắc sai sót pháp lý hay uy tín đúng phút cuối.",
+      "sourceQuote": "火在水上，未濟；君子以慎辨物居方。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p12:229-246",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%9C%AA%E6%BF%9F"
+    },
+    {
+      "id": "rule-cd-15",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "titleVi": "Chọn đúng thời điểm trong từng vị thế hào",
+      "conditionVi": "Khi đánh giá hành động đúng sai của một cá nhân hay nhóm trong quá trình phát triển.",
+      "outcomeMechanismVi": "Cùng một giải pháp nhưng đặt ở vị thế cao hay thấp, thời điểm sớm hay muộn sẽ cho hiệu quả trái ngược; cần kiểm tra thời–vị trước khi áp dụng kinh nghiệm cũ.",
+      "exceptionVi": "Khi vị thế trung chính gặp đúng thời điểm thì nguồn lực nhỏ vẫn tạo kết quả lớn (như Tây lân chi thời hơn Đông lân sát ngưu).",
+      "sourceQuote": "東鄰殺牛，不如西鄰之時也；實受其福，吉大來也。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p11:272-295",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%97%A2%E6%BF%9F"
+    },
+    {
+      "id": "rule-lh-01",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Cân bằng thái quá và bất cập theo một lý nhất quán",
+      "conditionVi": "Khi tổng hợp nhiều tín hiệu mâu thuẫn trong một quẻ lục hào phức tạp.",
+      "outcomeMechanismVi": "Vạn tượng biến hóa đều quy về nguyên tắc điều tiết cực độ: quá vượng thì cần tiết bớt để thành, thiếu hụt thì cần bồi đắp mới thuận.",
+      "exceptionVi": "Không được áp dụng máy móc công thức cứng mà bỏ qua bối cảnh động tĩnh và quan hệ sinh khắc tổng thể.",
+      "sourceQuote": "太過者損之斯成，不及者益之則利。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:486-502",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96"
+    },
+    {
+      "id": "rule-lh-02",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Trục quy chiếu kép Nhật thần và Nguyệt kiến",
+      "conditionVi": "Khi chấm độ mạnh yếu nền tảng và thời điểm phát tác của từng hào trong quẻ.",
+      "outcomeMechanismVi": "Nguyệt kiến giữ vai trò đề cương đánh giá thuận mùa/trái mùa của toàn quẻ; Nhật thần là biến điều khiển tức thời có quyền xung khai chỗ kẹt và chế hào quá mạnh.",
+      "exceptionVi": "Dù Nguyệt kiến rất mạnh, nếu sinh trợ cho yếu tố gây hại (trợ Kỵ) vẫn phải đánh giá là rủi ro tăng chứ không mù quáng coi là tốt.",
+      "sourceQuote": "日辰為六爻之主宰，喜其滅項以安劉。月建乃萬卦之提綱，豈可助桀而為虐。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:548-582",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96"
+    },
+    {
+      "id": "rule-lh-03",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Hào Thế–Ứng đối chiếu rõ phía mình và phía đối tác",
+      "conditionVi": "Khi đánh giá một giao dịch, đàm phán hoặc dự án có hai bên tham gia.",
+      "outcomeMechanismVi": "Thế đại diện nội lực chủ thể, Ứng đại diện ngoại cảnh hoặc đối tác; cả hai tương sinh hòa hợp thì dễ thành, nếu một bên chịu thương tổn hoặc cả hai đều rỗng thì cam kết thiếu độ chắc.",
+      "exceptionVi": "Ngay cả khi hào Ứng động mạnh gây áp lực lên Thế, nếu Dụng thần vượng tướng và có nguyên thần sinh cứu vẫn tìm được điểm cân bằng.",
+      "sourceQuote": "世為己，應為人，大宜契合。動為始，變為終，最怕交爭。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:608-634",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96"
+    },
+    {
+      "id": "rule-lh-04",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Quy tắc động gặp hợp tạm dừng, tĩnh gặp xung khởi phát",
+      "conditionVi": "Khi phân tích tác động của Nhật/Nguyệt hoặc hào hợp/xung lên từng hào cụ thể.",
+      "outcomeMechanismVi": "Hào đang phát động mà gặp hợp sẽ tạm bị buộc chân chậm nhịp (bán trụ); ngược lại hào đang nằm yên nhưng có khí mà gặp xung sẽ được kích hoạt ngầm (ám động).",
+      "exceptionVi": "Hào suy nhược bị xung không tạo ra lực khởi phát mà biến thành phá hỏng (Nhật phá/Nguyệt phá); phải phân biệt vượng suy trước khi xét xung.",
+      "sourceQuote": "動值合而絆住，靜得沖而暗興；",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:781-795",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96"
+    },
+    {
+      "id": "rule-lh-05",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Ngoại lệ của Nhập mộ và Tuần không khi gặp xung hoặc vượng",
+      "conditionVi": "Khi hào Dụng thần hoặc hào Thế rơi vào vị trí Mộ khố hoặc Tuần không.",
+      "outcomeMechanismVi": "Nhập mộ tạm che khuất khả năng tác động nhưng cũng giúp tránh lực khắc trực tiếp từ ngoài; Tuần không nếu đang vượng hoặc có khí vẫn không phải mất trắng.",
+      "exceptionVi": "Chờ thời điểm xung khai mộ hoặc xuất tuần điền thực thì hiệu lực phục hồi; chỉ khi vừa suy yếu vừa bị khắc tuyệt mới khó cứu.",
+      "sourceQuote": "入墓難剋，帶旺匪空。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:796-806",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96"
+    },
+    {
+      "id": "rule-lh-06",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Tham sinh tham hợp làm giảm lực xung khắc trực diện",
+      "conditionVi": "Khi một hào Kỵ thần hoặc hào động vừa có quan hệ khắc hại vừa có quan hệ sinh/hợp với hào khác.",
+      "outcomeMechanismVi": "Xung lực ngũ hành ưu tiên dòng sinh và dòng hợp tự nhiên nên tạm quên bớt việc hình, xung, khắc, hại trực tiếp.",
+      "exceptionVi": "Khi lực hợp hoặc sinh bị biến mất ở chu kỳ ngày tháng khác, mâu thuẫn khắc hại gốc vẫn có thể quay trở lại.",
+      "sourceQuote": "貪生貪合，刑沖剋害皆忘。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:819-831",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96"
+    },
+    {
+      "id": "rule-lh-07",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Độ tin cậy của phục thần dưới phi thần",
+      "conditionVi": "Khi yếu tố cần tìm không xuất hiện trực tiếp trên quẻ chính mà phải soi ở cung gốc (phục tàng).",
+      "outcomeMechanismVi": "Phục thần cần phi thần bên trên sinh trợ, nhường đường hoặc đang rơi vào chỗ trống (không vong) thì mới dễ dẫn xuất ra sử dụng.",
+      "exceptionVi": "Dù phục thần có khí, Hỏa Châu Lâm nhắc rằng lợi thế ẩn tàng chỉ dùng được tạm thời; muốn đi đường dài vẫn cần yếu tố hiện rõ và vượng tướng.",
+      "sourceQuote": "空下伏神易於引拔，制中弱主難以維持。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:914-932",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96"
+    },
+    {
+      "id": "rule-lh-08",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Phân biệt rõ quy chuẩn nhật khắc hào so với hào khắc nhật",
+      "conditionVi": "Khi xảy ra quan hệ khắc chế qua lại giữa Nhật thần (môi trường ngày) và hào động.",
+      "outcomeMechanismVi": "Nhật thần khắc hào thì hào chịu tổn hại thực tế; ngược lại hào khắc ngược lại Nhật thần không làm tổn hại được khung lớn mà chỉ tự tốn sức.",
+      "exceptionVi": "Nếu hào có sự che chở của Nguyệt kiến (lệnh tinh) thì vẫn giữ được sức chống đỡ nhất định trước tác động ngắn hạn của ngày.",
+      "sourceQuote": "日傷爻，真罹其禍；爻傷日，徒受其名。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:933-951",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96"
+    },
+    {
+      "id": "rule-lh-09",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Cảnh giác cơ chế hồi đầu khắc sau bước chuyển biến",
+      "conditionVi": "Khi một hào đang phát động dẫn đến xuất hiện hào biến ở cùng vị trí.",
+      "outcomeMechanismVi": "Nếu hào biến quay ngược lại khắc chính hào gốc (hồi đầu khắc), hành động khởi phát dễ tạo ra hệ quả tự triệt tiêu nguồn lực ban đầu.",
+      "exceptionVi": "Trừ khi có Nhật thần, Nguyệt kiến hoặc hào động khác giải cứu chế ngự hào biến, cần sớm dừng hoặc chỉnh phương án.",
+      "sourceQuote": "戒回頭之剋我，勿反德以扶人。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:1098-1112",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96"
+    },
+    {
+      "id": "rule-lh-10",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Gạt bỏ mê tín thần sát để trở về cốt lõi sinh khắc chế hóa",
+      "conditionVi": "Khi trong quẻ xuất hiện các nhãn gây hoang mang như Bạch Hổ, Huyền Vũ hay Chu Tước.",
+      "outcomeMechanismVi": "Lục thần và thần sát chỉ là lớp nhãn mô tả sắc thái biểu hiện, tuyệt đối không tự quyết định tốt xấu khi tách rời quan hệ ngũ hành sinh khắc.",
+      "exceptionVi": "Thanh Long đi cùng hào hung vẫn bất lợi, Bạch Hổ đi cùng hào lành vẫn đạt việc; Chu Tước phải gặp Huynh đệ mới thành tranh cãi.",
+      "sourceQuote": "虎興而遇吉神，不害其為吉。龍動而逢凶曜，難掩其為凶。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:1575-1601",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96"
+    },
+    {
+      "id": "rule-lh-11",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Ưu tiên đọc độc phát và khoanh trục trước khi đọc loạn động",
+      "conditionVi": "Khi so sánh quẻ chỉ có một hào động với quẻ nhiều hào động cùng lúc.",
+      "outcomeMechanismVi": "Độc phát tập trung toàn bộ lực vào một điểm rõ ràng nên dễ đọc nhịp nhanh chậm; loạn động gây nhiễu tín hiệu buộc phải kiểm tra lại Thế–Ứng và hào vượng nhất.",
+      "exceptionVi": "Nếu hào độc phát đang rơi vào suy yếu hoặc hưu tù thì tốc độ diễn ra chậm lại, không nên vội đoán kết quả tức thì.",
+      "sourceQuote": "独发易取，乱动难寻；",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p2:2147-2157",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%81%AB%E7%8F%A0%E6%9E%97"
+    },
+    {
+      "id": "rule-lh-12",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Luận Dụng thần luôn đi kèm lớp phụ thể nâng đỡ",
+      "conditionVi": "Khi xem việc công (Quan quỷ) hay việc kinh doanh/đời sống (Thê tài) trong Hỏa Châu Lâm.",
+      "outcomeMechanismVi": "Một mục tiêu đơn lẻ không tự đứng vững: việc công cần Phụ mẫu (chứng từ, quy chuẩn) hỗ trợ, việc kinh doanh cần Tử tôn (giá trị tạo mới) bảo vệ.",
+      "exceptionVi": "Nếu nguồn phụ thể bị khắc hoặc rơi vào khoảng trống thì dù mục tiêu chính xuất hiện rõ cũng thiếu sức duy trì bền bỉ.",
+      "sourceQuote": "财官异路，可辨五乡；\n用有辅助，类可忖量。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p2:1909-1930",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%81%AB%E7%8F%A0%E6%9E%97"
+    },
+    {
+      "id": "rule-lh-13",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Lộ rõ thì bền xa, ẩn tàng chỉ dùng ngắn hạn",
+      "conditionVi": "Khi đối chiếu hai phương án: một có điều kiện hiện hữu ngay, một chỉ ở dạng tiềm năng ẩn.",
+      "outcomeMechanismVi": "Yếu tố xuất hiện rõ ràng và vượng tướng đảm bảo khả năng triển khai dài hạn; yếu tố phục tàng dù được ngày tháng đẩy lên cũng chỉ giải quyết tình thế ngắn.",
+      "exceptionVi": "Phục tàng phải nằm đúng dưới hào Thế và được Nhật thần thấu xuất mới đáng tin dùng tạm thời; ở nhánh phụ thì không thể nương tựa.",
+      "sourceQuote": "出现旺相，为久为远；\n伏藏有气，只利暂时。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p2:3172-3193",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%81%AB%E7%8F%A0%E6%9E%97"
+    },
+    {
+      "id": "rule-lh-14",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Khai dựng bền cần lục hợp, không để kẹt vì hợp bán",
+      "conditionVi": "Khi phân biệt bài toán lập nền lâu dài so với bài toán tháo gỡ khó khăn tức thời.",
+      "outcomeMechanismVi": "Khởi dựng tổ chức hay dự án mới ưa cấu trúc lục hợp để kết dính nguồn lực và giữ ổn định; ngược lại giải tỏa bế tắc lại cần lực xung tháo gỡ.",
+      "exceptionVi": "Với việc đang cần phát động nhanh mà gặp hợp giữ chân, phải chờ mốc thời gian xung mở hợp mới hoàn tất được bước thực thi.",
+      "sourceQuote": "要知創業，喜六合之成爻。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:4050-4062",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96"
+    },
+    {
+      "id": "rule-lh-15",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "titleVi": "Tóm lược toán số vẫn phải quy về lý lẽ sinh khắc",
+      "conditionVi": "Khi sử dụng bất kỳ bảng tra cứu, quy tắc số hay khung luận giải cổ điển nào.",
+      "outcomeMechanismVi": "Lời tựa Bốc Phệ Chính Tông khẳng định công cụ số chỉ là phương tiện đo; thiếu sự quán triệt quy luật âm dương biến hóa và sinh khắc thực tế thì số liệu không còn giá trị dẫn đường.",
+      "exceptionVi": "Những lời giải cũ có chỗ chưa rõ phải đối chiếu lại nguyên lý gốc chứ không sao chép mù quáng câu chữ rời rạc.",
+      "sourceQuote": "故是書爲言數之書，而實言理之書也。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p3:437-454",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%8D%9C%E7%AD%AE%E6%AD%A3%E5%AE%97%EF%BC%88%E6%B2%B3%E6%BD%9E%E6%AD%A6%E5%AD%90%E9%BE%84%E6%A0%A1%E6%9C%AC%EF%BC%89%2F%E5%8D%B7%E5%89%8D"
+    },
+    {
+      "id": "rule-km-01",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "titleVi": "Ẩn trục chỉ huy dưới cấu trúc chịu tải để tránh lộ diện",
+      "conditionVi": "Khi thiết kế hệ thống phối trí hoặc kế hoạch đối diện áp lực cạnh tranh trực diện.",
+      "outcomeMechanismVi": "Giáp (trục chính) dễ chịu xung lực trực tiếp nên được ẩn vào Lục nghi và bảo vệ bởi Tam kỳ (Ất hợp bên trong, Bính Đinh điều tiết bên ngoài).",
+      "exceptionVi": "Nếu mất cân đối giữa che giấu và phối hợp (ví dụ rơi vào Cách bột rối trật tự), cơ chế bảo vệ trở nên vô hiệu.",
+      "sourceQuote": "遁甲为兵而设，为阴象，为诡道，故取诸遁，谓其遁于六仪之下而不见其形也。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p2:9-44",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E7%B5%B1%E5%AE%97"
+    },
+    {
+      "id": "rule-km-02",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "titleVi": "Đồng bộ hai chế độ thuận nghịch theo chu kỳ tiết khí",
+      "conditionVi": "Khi lập lịch điều phối vận hành xuyên suốt chu kỳ năm với các pha tăng trưởng và thu gọn.",
+      "outcomeMechanismVi": "Dương độn và Âm độn đảo chiều rải Lục nghi và Tam kỳ quanh hai mốc chí để giữ nhịp mô hình khớp thực tế thay vì áp một chiều cứng nhắc.",
+      "exceptionVi": "Khi lịch phù đầu lệch khỏi tiết khí thực tế phải thực hiện hiệu chỉnh (tiếp khí siêu thần) để ngăn sai số cộng dồn.",
+      "sourceQuote": "五日都來接一元，接氣超神為準則。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:239-255",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C"
+    },
+    {
+      "id": "rule-km-03",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "titleVi": "Tách bạch trung tâm điều phối (Trực phù) và cổng thực thi (Trực sử)",
+      "conditionVi": "Khi theo dõi một khung thời gian triển khai công việc có nhiều bộ phận phối hợp.",
+      "outcomeMechanismVi": "Trực phù định hướng chủ đạo theo sao và can giờ, Trực sử dẫn luồng thi hành thực tế qua cửa; chỉ khi cả hai thông suốt thì ý định mới ra kết quả.",
+      "exceptionVi": "Nguyên lý tĩnh xét phù/sử/thời can, động xét phương hướng thực tế — không được áp rập khuôn khi biến số ngoài đã đổi.",
+      "sourceQuote": "符上之門為直使，十時一易堪憑據。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:290-306",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C"
+    },
+    {
+      "id": "rule-km-04",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "titleVi": "Kiểm soát toàn bàn thay vì chỉ chọn một góc đẹp",
+      "conditionVi": "Khi một cung vị xuất hiện phối hợp rất thuận giữa cửa tốt (Khai/Hưu/Sinh) và Tam kỳ.",
+      "outcomeMechanismVi": "Cái đẹp cục bộ không đủ bảo đảm kết quả nếu các cung liên quan chứa lỗ hổng nặng; phải kiểm tra tổng thể xung quanh trước khi chốt.",
+      "exceptionVi": "Ngay cả khi cả ba yếu tố Kỳ, Môn và Thái âm hiếm hội cùng lúc, có được hai yếu tố sạch không tì vết vẫn đủ tạo thuận lợi.",
+      "sourceQuote": "吉門偶合爾三奇，萬事開三萬事宜。\n更合從旁加檢點，餘宮不可有微疵。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:358-391",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C"
+    },
+    {
+      "id": "rule-km-05",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "titleVi": "Phân biệt phục ngâm trì trệ và phản ngâm đảo chiều gấp",
+      "conditionVi": "Khi sao hoặc cửa trên thiên bàn dừng đúng cung gốc hoặc bay thẳng sang cung đối diện.",
+      "outcomeMechanismVi": "Phục ngâm báo hiệu sự kẹt cứng lặp lại khó tiến mới; phản ngâm báo hiệu dao động đổi chiều mạnh gây mất ổn định nhanh chóng.",
+      "exceptionVi": "Nguyên Linh Kinh nêu rõ vẫn cần xét tính chất phù hợp của từng sao và mục đích cụ thể (như giữ yên thu hồi khác với mở mới) chứ không kết án cào bằng.",
+      "sourceQuote": "就中伏吟最為凶，天蓬加著地天蓬。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:624-640",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C"
+    },
+    {
+      "id": "rule-km-06",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "titleVi": "Phòng ngừa ma sát nội bộ khi gặp lục nghi kích hình",
+      "conditionVi": "Khi cấu trúc nhân sự, công cụ hoặc thời điểm tạo ra thế tự xung đột bên trong (giáp tý mậu ở chấn...).",
+      "outcomeMechanismVi": "Năng lượng nội bộ tự mài mòn lẫn nhau khiến chi phí tăng cao mà tiến độ không nhích lên, dù bên ngoài chưa có đối thủ mạnh.",
+      "exceptionVi": "Nếu kịp thời điều chỉnh vị trí hoặc đổi phương thức sang phối hợp gián tiếp, tổn hao nội bộ có thể được giảm thiểu.",
+      "sourceQuote": "六儀擊刑何太凶，甲子值符愁向東。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:697-713",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C"
+    },
+    {
+      "id": "rule-km-07",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "titleVi": "Tam kỳ nhập mộ làm mờ tạm thời hiệu lực hỗ trợ",
+      "conditionVi": "Khi các biến số điều phối quý (Ất, Bính, Đinh) hoặc can giờ rơi vào cung mộ tương ứng.",
+      "outcomeMechanismVi": "Nguồn lực tốt vẫn tồn tại nhưng bị che kín trong không gian chật hẹp, chưa đủ sức phát sáng dẫn đường nên không nên đặt cược lớn lúc đó.",
+      "exceptionVi": "Nên chờ thời điểm thoát khỏi cung mộ hoặc chuyển sang kênh khác thông thoáng hơn thay vì cố đẩy mạnh.",
+      "sourceQuote": "三奇入墓宜細推，甲日那堪入坤一作「見未」宮。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:731-753",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C"
+    },
+    {
+      "id": "rule-km-08",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "titleVi": "Tạm dừng khởi động khi gặp ngũ bất ngộ thời",
+      "conditionVi": "Khi nhịp thực thi (can giờ) trực tiếp khắc chế trục mục tiêu ngày (can ngày).",
+      "outcomeMechanismVi": "Tín hiệu trên–dưới đánh nhau làm giảm độ sáng suốt và tăng nguy cơ sai sót dây chuyền trong mọi quyết định vội vàng.",
+      "exceptionVi": "Chỉ áp dụng làm cảnh báo cân nhắc tạm hoãn việc quan trọng trong khung giờ xung, không phóng đại thành định mệnh xấu cả đời.",
+      "sourceQuote": "五不遇時龍不精，號為日月損光明。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:822-838",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C"
+    },
+    {
+      "id": "rule-km-09",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "titleVi": "Ưu tiên thế thuận chủ–khách thay vì lao bừa",
+      "conditionVi": "Khi đánh giá nên giữ vai trò chủ động tấn công mở rộng (khách) hay củng cố bảo vệ vị trí sẵn có (chủ).",
+      "outcomeMechanismVi": "Trong cục thuận mở mới thì vai khách lợi thế, trong cục giữ thế thì vai chủ an toàn; chọn ngược vai dễ tự làm hao lực chính mình.",
+      "exceptionVi": "Thống Tông lưu ý ngay cả cách hung cũng phân biệt rõ chủ và khách (ví dụ Long tẩu/Tước đầu ít hại cho phía chủ, Hổ cuồng/Xà kiêu ít hại cho phía khách).",
+      "sourceQuote": "龙走雀投凶矣，为主者不害；虎狂蛇矫凶矣，为客者不害。皆有活诀，不可一例。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p2:1567-1603",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E7%B5%B1%E5%AE%97"
+    },
+    {
+      "id": "rule-km-10",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "titleVi": "Kỹ năng phân tách môn bức so với cung chế môn",
+      "conditionVi": "Khi đối chiếu ngũ hành giữa cửa thực thi (Bát môn) và môi trường chứa đựng (Cung vị).",
+      "outcomeMechanismVi": "Cửa khắc ngược lại nền tảng (Môn bức) gây tổn lực mạnh hơn nhiều so với nền tảng kiểm soát cửa; cách tốt gặp môn bức bị giảm nửa hiệu lực.",
+      "exceptionVi": "Nguyên Linh Kinh chỉ rõ phối cách cát gặp môn khắc cung chỉ còn năm phần lợi, nên phải cân đo độ tương thích trước khi mở rộng tốc độ.",
+      "sourceQuote": "宮制其門不迫門一作「為迫」，門制其宮是迫雄。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:1895-1917",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C"
+    },
+    {
+      "id": "rule-km-11",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "titleVi": "Hiệu lực cửa và sao phụ thuộc tuyệt đối vào mùa vụ vượng suy",
+      "conditionVi": "Khi dựa vào nhãn sao lành (Phụ/Cầm/Tâm) hoặc cửa tốt (Khai/Hưu/Sinh) để ra quyết định.",
+      "outcomeMechanismVi": "Sao tốt gặp đúng mùa tương sinh mới phát huy trọn sức; sao có tính va chạm khi mất khí hỗ trợ (vô khí) lại hạ mức rủi ro về bình thường.",
+      "exceptionVi": "Thống Tông nhắc thêm ngay cả cửa Khai tốt nhưng nếu đặt vào mùa hoặc cung khắc yếu vẫn phải thận trọng vì không còn đắc thời đắc địa.",
+      "sourceQuote": "小凶無氣變為吉，大凶無氣卻平平。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:1618-1634",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C"
+    },
+    {
+      "id": "rule-km-12",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "titleVi": "Không gian đàm phán và tích lũy theo Bát thần (Cửu thiên/Cửu địa/Thái âm/Lục hợp)",
+      "conditionVi": "Khi lựa chọn phong cách triển khai chiến dịch: công khai, kín đáo, thương lượng hay phòng thủ.",
+      "outcomeMechanismVi": "Mở rộng thanh thế hợp Cửu thiên, cắm rễ dài hạn hợp Cửu địa, hoạch định tinh vi hợp Thái âm, thương lượng dung hòa hợp Lục hợp.",
+      "exceptionVi": "Phải kiểm tra có rơi vào hưu tù hoặc sát cục hay không; vị trí đẹp mà chứa nội dung xấu vẫn khuếch đại rủi ro.",
+      "sourceQuote": "九天之上好揚兵，九地潛藏可立營。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:1060-1076",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C"
+    },
+    {
+      "id": "rule-km-13",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "titleVi": "Kiểm tra điều kiện thoát của Thiên võng tứ trương theo cao độ cung",
+      "conditionVi": "Khi mạng lưới ràng buộc siết chặt toàn cục (lục quý lâm bàn).",
+      "outcomeMechanismVi": "Ở cung số thấp (1, 2) vẫn có kẽ mở sát nền; ở cung 8, 9 lưới giăng cao nên vẫn còn khoảng trống đi lại đông tây; chỉ nhóm giữa (3, 4) chịu va chạm trực diện nặng nhất.",
+      "exceptionVi": "Không coi Thiên võng là kết cục bế tắc tuyệt đối mà đo đúng biên độ quy định để chọn đường đi an toàn hợp chuẩn.",
+      "sourceQuote": "天網四張無走路一作「路走」，一二網底有路蹤一作「通」。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:1918-1945",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C"
+    },
+    {
+      "id": "rule-km-14",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "titleVi": "Cảnh giác đảo lộn thứ tự trong Cách bột và Tam trá ngũ giả",
+      "conditionVi": "Khi áp dụng các cấu trúc cách cục nổi tiếng như Long phản thủ, Điểu điệt huyệt hay Tam trá ngũ giả.",
+      "outcomeMechanismVi": "Chỉ cần dính hạ khắc thượng (sao/cửa/nghi phía dưới khắc tầng trên) hoặc Canh làm Trực phù (cách bột) thì hiệu lực tốt đẹp lập tức đảo chiều.",
+      "exceptionVi": "Một điểm khắc có thể làm chậm tiến độ nhưng hai lớp khắc chồng nhau tạo rủi ro cao, buộc phải tạm lùi kiểm tra lại gốc.",
+      "sourceQuote": "如逢庚为值符，则为格勃，格勃又不可用。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p2:1548-1567",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E7%B5%B1%E5%AE%97"
+    },
+    {
+      "id": "rule-km-15",
+      "schoolTags": [
+        "ky_mon"
+      ],
+      "titleVi": "Phân biệt rõ quy chuẩn ứng biến giữa việc khẩn và việc hoãn",
+      "conditionVi": "Khi đứng trước tình thế đòi hỏi phản ứng tức thời so với kế hoạch dài hơi có thời gian chuẩn bị.",
+      "outcomeMechanismVi": "Việc gấp ưu tiên xem trục thần/chỉ huy tức thời để giữ mạch an toàn; việc thong thả ưu tiên chọn cửa thực thi phù hợp để vận hành bền vững.",
+      "exceptionVi": "Nếu chọn sai điểm tựa khi thập can gia phù bị lệch hoặc nhập mộ, việc tưởng thuận lợi vẫn phát sinh trục trặc ngoài ý muốn.",
+      "sourceQuote": "急從神兮緩從門，三五反復天道亨。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:1800-1816",
+      "pinStatus": "NGUYEN_VAN",
+      "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C"
+    }
+  ],
+  "crossSchoolHomonymMatrix": [
+    {
+      "pairId": "homonym-w02-01-phuc-ngam",
+      "titleVi": "Phục Ngâm (Lục Hào Hoàng Kim Sách vs Kỳ Môn Độn Giáp)",
+      "leftSchool": {
+        "schoolTags": [
+          "luc_hao"
+        ],
+        "lexiconId": "luc-hao-phuc-ngam-hks",
+        "glyphTraditional": "伏吟",
+        "hanViet": "Phục ngâm",
+        "sourceQuote": "亂動皆非吉，伏吟亦是凶。",
+        "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:19462-19474",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Hoàng Kim Sách (Lục Hào), phục ngâm mô tả trạng thái quẻ hoặc hào lặp chi không tiến thoát rõ ràng, báo hiệu sự trì trệ, dây dưa và khó dứt điểm."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "ky_mon"
+        ],
+        "lexiconId": "ky-mon-phuc-ngam",
+        "glyphTraditional": "伏吟",
+        "hanViet": "Phục ngâm",
+        "sourceQuote": "就中伏吟最為凶，天蓬加著地天蓬。",
+        "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:624-640",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Yên Ba Điếu Tẩu Ca (Kỳ Môn), phục ngâm là hiện tượng chín sao và tám cửa trên thiên bàn quay về chồng khít đúng vị trí gốc của địa bàn (Thiên Bồng đè Địa Bồng)."
+      },
+      "boundaryRuleVi": "Trong Lục Hào, phục ngâm xét sự trùng lặp địa chi/ngũ hành của nội ngoại quái hoặc động biến trong một quẻ sự việc; trong Kỳ Môn Độn Giáp, phục ngâm là thế thiên bàn và địa bàn trùng khớp vị trí trên chín cung.",
+      "forbiddenConfusionVi": "Cấm đem luật đọc sao/cửa trùng cung của Kỳ Môn sang luận hào phục ngâm Lục Hào hoặc ngược lại; luôn gắn nhãn schoolTag luc_hao hoặc ky_mon khi truy vấn."
+    },
+    {
+      "pairId": "homonym-w02-02-phan-ngam",
+      "titleVi": "Phản Ngâm (Lục Hào vs Kỳ Môn Độn Giáp)",
+      "leftSchool": {
+        "schoolTags": [
+          "luc_hao"
+        ],
+        "lexiconId": "luc-hao-phan-ngam-tsbd",
+        "glyphTraditional": "反吟",
+        "hanViet": "Phản ngâm",
+        "sourceQuote": "反吟有沖有克，爻若受克，得禍不輕。",
+        "sourceUrn": "urn:yi:wikisource:tang-san-boc-dich:p15:27185-27202",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Lục Hào (tham chiếu chuẩn Đợt 1 Tăng San Bốc Dịch), phản ngâm xét sự đối xung giữa quẻ biến và quẻ chính, nhấn mạnh phân biệt xung có khắc hay chỉ xung mà không khắc.",
+        "preservedFromW01GoldenSeed": true
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "ky_mon"
+        ],
+        "lexiconId": "ky-mon-phan-ngam",
+        "glyphTraditional": "反吟",
+        "hanViet": "Phản ngâm",
+        "sourceQuote": "反吟伏吟，知是干殃数集；",
+        "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p2:3455-3467",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Kỳ Môn Độn Giáp Thống Tông viết phản ngâm (Yên Ba Điếu Tẩu Ca và Nguyên Linh Kinh dùng chữ đồng âm khác tự dạng), chỉ thế các sao và cửa bay thẳng sang cung đối diện 180 độ trên chín cung."
+      },
+      "boundaryRuleVi": "Lục Hào phân tách phản ngâm theo đối xung hào và mức chịu khắc trong một quẻ chiêm bốc (ghi rõ nguồn tham chiếu W01 do Hoàng Kim Sách chỉ dùng từ phản phúc); Kỳ Môn xét thế đối cung toàn bàn giữa thiên bàn và địa bàn.",
+      "forbiddenConfusionVi": "Cấm đồng nhất hào biến phản ngâm của Lục Hào với cục sao/cửa đối cung của Kỳ Môn Độn Giáp."
+    },
+    {
+      "pairId": "homonym-w02-03-ung-hao-dinh-ung",
+      "titleVi": "Ứng Hào / Cảm Ứng vs Định Ứng (Chu Dịch vs Lục Hào)",
+      "leftSchool": {
+        "schoolTags": [
+          "chu_dich"
+        ],
+        "lexiconId": "chu-dich-ung-hao",
+        "glyphTraditional": "感應",
+        "hanViet": "Cảm ứng",
+        "sourceQuote": "柔上而剛下，二氣感應以相與",
+        "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p9:152-165",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Chu Dịch quẻ Hàm, cảm ứng/tương ứng là sự thông hiểu, lắng nghe và cộng hưởng nhân văn giữa hai vị trí tương xứng trên dưới."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "luc_hao"
+        ],
+        "lexiconId": "luc-hao-dinh-ung",
+        "glyphTraditional": "應",
+        "hanViet": "Định ứng",
+        "sourceQuote": "世為己，應為人，大宜契合。",
+        "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:608-621",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Hoàng Kim Sách (Lục Hào), Ứng vừa chỉ hào đối diện Thế đại diện đối tác/ngoại cảnh, vừa gắn hệ thống quy tắc định ứng kỳ theo hợp, xung, xuất tuần và nhập mộ."
+      },
+      "boundaryRuleVi": "Chu Dịch (chu_dich) dùng chữ ứng theo nghĩa đạo lý cộng hưởng và tương ứng giữa vị trí âm dương; Lục Hào (luc_hao) dùng chữ ứng như tọa độ hào đối tác và công thức tính mốc thời gian ứng nghiệm.",
+      "forbiddenConfusionVi": "Cấm lấy triết lý cảm ứng quẻ Hàm gán vào luật định ngày giờ xuất tuần/xung khai của hào Ứng trong Lục Hào."
+    },
+    {
+      "pairId": "homonym-w02-04-luc-hop",
+      "titleVi": "Lục Hợp (Lục Hào Hoàng Kim Sách vs Kỳ Môn Độn Giáp)",
+      "leftSchool": {
+        "schoolTags": [
+          "luc_hao"
+        ],
+        "lexiconId": "luc-hao-luc-hop-hks",
+        "glyphTraditional": "六合",
+        "hanViet": "Lục hợp",
+        "sourceQuote": "要知創業，喜六合之成爻。",
+        "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:4050-4062",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Hoàng Kim Sách (Lục Hào), Lục hợp là quan hệ kết nối sáu cặp địa chi giúp ngưng tụ bền vững khi khởi dựng (nhưng có thể làm chậm hào đang động)."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "ky_mon"
+        ],
+        "lexiconId": "ky-mon-luc-hop",
+        "glyphTraditional": "六合",
+        "hanViet": "Lục hợp",
+        "sourceQuote": "六合遁身而谋议。",
+        "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p2:3377-3385",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Kỳ Môn Độn Giáp, Lục hợp là một vị trí thuộc Bát thần luôn đi trước Trực phù ba cung, thuận lợi cho bàn bạc hòa giải và hợp tác kín đáo."
+      },
+      "boundaryRuleVi": "Lục Hào (luc_hao) xác định Lục hợp qua quan hệ địa chi giữa các hào/ngày/tháng; Kỳ Môn (ky_mon) xác định Lục hợp như một thực thể Bát thần di chuyển theo Trực phù trên chín cung.",
+      "forbiddenConfusionVi": "Cấm nhầm thần Lục hợp của Kỳ Môn thành quẻ Lục hợp hoặc cơ chế hợp bán của Lục Hào."
+    },
+    {
+      "pairId": "homonym-w02-05-nhap-mo",
+      "titleVi": "Nhập Mộ (Lục Hào Hoàng Kim Sách vs Kỳ Môn Độn Giáp)",
+      "leftSchool": {
+        "schoolTags": [
+          "luc_hao"
+        ],
+        "lexiconId": "luc-hao-nhap-mo-hks",
+        "glyphTraditional": "入墓",
+        "hanViet": "Nhập mộ",
+        "sourceQuote": "入墓難剋，帶旺匪空。",
+        "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:796-806",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Hoàng Kim Sách (Lục Hào), nhập mộ là trạng thái hào tạm thu cất vào mộ chi nên khó phát lực nhưng cũng tạm tránh được sự khắc hại trực tiếp, chờ ngày/tháng xung khai."
+      },
+      "rightSchool": {
+        "schoolTags": [
+          "ky_mon"
+        ],
+        "lexiconId": "ky-mon-nhap-mo",
+        "glyphTraditional": "入墓",
+        "hanViet": "Nhập mộ",
+        "sourceQuote": "三奇入墓宜細推，甲日那堪入坤一作「見未」宮。",
+        "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:731-753",
+        "pinStatus": "NGUYEN_VAN",
+        "domainMeaningVi": "Trong Yên Ba Điếu Tẩu Ca (Kỳ Môn), nhập mộ xét Tam kỳ lâm cung mộ trên chín cung (Bính vào Tuất, Ất lâm cung 6 Càn, Đinh lâm cung 8 Cấn; riêng Kỳ Môn Độn Giáp Thống Tông ghi Ất lâm cung 2 Khôn, Bính Đinh lâm cung 6)."
+      },
+      "boundaryRuleVi": "Lục Hào (luc_hao) xét hào động/Dụng thần rơi vào mộ chi theo thời điểm nhật/nguyệt/động/biến; Kỳ Môn (ky_mon) xét vị trí không gian–thời gian của Thiên can Tam kỳ hoặc thời can trên Cửu cung.",
+      "forbiddenConfusionVi": "Cấm mang bảng cung mộ Tam kỳ của Kỳ Môn sang chấm mộ khố lục thân trong Lục Hào hoặc gộp chung với kho khố cố định cả đời của Bát Tự."
+    }
+  ]
+}

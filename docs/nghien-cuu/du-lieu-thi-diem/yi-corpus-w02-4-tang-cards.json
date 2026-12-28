@@ -1,0 +1,2355 @@
+{
+  "schemaVersion": "1.0.0",
+  "orderId": "ORD-2026-12-28-YI-CORPUS-W02",
+  "generatedAt": "2026-12-28",
+  "licenseSpdx": "PUBLIC-DOMAIN",
+  "stats": {
+    "totalCards": 36,
+    "exactPinnedCount": 36,
+    "verifiedCount": 36,
+    "crossFamilyPendingExternalJudgeCount": 36,
+    "domainsCovered": {
+      "cong_viec_quan_tri": 6,
+      "khoi_nghiep_tai_chinh": 6,
+      "chuyen_mon_sang_tao": 6,
+      "hon_nhan_gia_dinh_hien_dai": 6,
+      "suc_khoe_nhip_song": 6,
+      "hoc_tap_chuyen_nganh": 6
+    }
+  },
+  "cards": [
+    {
+      "id": "card-cd-01",
+      "group": "chu_dich_w02",
+      "sourceQuote": "屯，剛柔始交而難生，動乎險中，大亨貞。雷雨之動滿盈，天造草昧，宜建侯而不寧。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p4:197-235",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "chu-dich-thao-muoi",
+        "chu-dich-kinh-luan"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:chu-dich-64-que:p4:197-235",
+        "atomIds": [
+          2001
+        ],
+        "glosses": [
+          {
+            "term": "草昧",
+            "classicalSense": "Giai đoạn sơ khai khi hệ thống chưa thành hình.",
+            "lexiconPageRef": "chu-dich-thao-muoi (urn:yi:wikisource:chu-dich-64-que:p4:223-235)"
+          },
+          {
+            "term": "經綸",
+            "classicalSense": "Gỡ rối và sắp xếp khung phân vai nền tảng.",
+            "lexiconPageRef": "chu-dich-kinh-luan (urn:yi:wikisource:chu-dich-64-que:p4:240-251)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "stage == initial_launch",
+            "rules_defined == false",
+            "need_governance == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Các luồng lực mới va chạm trong giai đoạn sơ khai cần khung điều phối giữ nhịp ổn định."
+        },
+        "tamMechanism": "Chủ động thiết lập vai trò rõ ràng, ưu tiên trật tự vận hành trước khi đẩy nhanh quy mô.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "kiến hầu",
+          "lập chư hầu",
+          "vương quyền",
+          "triều đình"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "cong_viec_quan_tri",
+        "modernExplanation": "Ở giai đoạn khởi động, khó khăn phát sinh vì quy trình và phân quyền chưa định hình. Cần thận trọng dựng trụ cột điều phối và cơ chế xử lý sự cố sớm để tránh vận hành hỗn loạn.",
+        "modernMetaphor": "Giống như lắp hệ thống bảng chỉ dẫn và phân làn giao thông ngay trước khi mở đường mới.",
+        "modernExample": "Năm 2026, một xưởng xuất khẩu lập bộ phận mới và dành hai tuần đầu chốt rõ người duyệt chứng từ, quy trình bàn giao và nhật ký kiểm lỗi trước khi nhận lô hàng lớn đầu tiên."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%B1%AF",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-cd-02",
+      "group": "chu_dich_w02",
+      "sourceQuote": "天地不交，否；君子以儉德辟難，不可榮以祿。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p7:240-261",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "chu-dich-kiem-duc-ti-nan",
+        "chu-dich-bi-cuc-thai-lai"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:chu-dich-64-que:p7:240-261",
+        "atomIds": [
+          2002
+        ],
+        "glosses": [
+          {
+            "term": "儉德辟難",
+            "classicalSense": "Thu gọn phô trương để tránh hao tổn trong pha đóng băng.",
+            "lexiconPageRef": "chu-dich-kiem-duc-ti-nan (urn:yi:wikisource:chu-dich-64-que:p7:240-261)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "communication_open == false",
+            "external_friction == high"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Luồng trao đổi đứt mạch khiến mọi cam kết phô trương đều tăng nguy cơ tiêu hao lực."
+        },
+        "tamMechanism": "Chủ động tiết giảm chi phí hình thức, giữ kỷ luật cốt lõi và bảo toàn dự phòng để chờ pha thông suốt.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "bổng lộc triều đình",
+          "làm quan",
+          "vinh hoa phú quý"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "khoi_nghiep_tai_chinh",
+        "modernExplanation": "Khi thị trường đóng băng và kênh kết nối khách hàng chậm lại, cần cẩn trọng cắt giảm mở rộng ồn ào, giữ thanh khoản an toàn và tập trung bảo vệ nhóm khách hàng nền tảng.",
+        "modernMetaphor": "Giống con tàu hạ bớt buồm và giữ vững khoang lái khi đi qua vùng biển ngược gió.",
+        "modernExample": "Năm 2026, một doanh nghiệp thương mại điện tử tạm hoãn chi chiến dịch quảng cáo diện rộng khi chi phí mua khách tăng vọt, dồn lực chăm sóc khách quay lại nên vẫn giữ dòng tiền dương."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%90%A6",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-cd-03",
+      "group": "chu_dich_w02",
+      "sourceQuote": "山上有澤，咸；君子以虛受人。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p9:226-240",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "chu-dich-hu-thu-nhan",
+        "chu-dich-ung-hao"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:chu-dich-64-que:p9:226-240",
+        "atomIds": [
+          2003
+        ],
+        "glosses": [
+          {
+            "term": "虛受人",
+            "classicalSense": "Giữ lòng trống mở, bỏ định kiến để đón phản hồi thật.",
+            "lexiconPageRef": "chu-dich-hu-thu-nhan (urn:yi:wikisource:chu-dich-64-que:p9:226-240)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "open_listening == true",
+            "ego_bias == low"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Sự khiêm tốn tạo khoảng trống thu hút dữ liệu chân thực và kết nối hai chiều."
+        },
+        "tamMechanism": "Chủ động gác lại thành kiến ban đầu để lắng nghe góc nhìn trái chiều trước khi chốt thiết kế.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "cưới vợ",
+          "thủ nữ",
+          "quân tử hành lễ"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "chuyen_mon_sang_tao",
+        "modernExplanation": "Chất lượng sáng tạo và thiết kế tăng mạnh khi người làm chuyên môn giữ tâm thế cởi mở, đón nhận góp ý thực tế thay vì bảo vệ cái tôi cố định từ bản nháp đầu.",
+        "modernMetaphor": "Giống chiếc micro sạch không nhiễu nền giúp thu rõ mọi sắc thái tinh tế từ người dùng.",
+        "modernExample": "Năm 2026, một nhóm thiết kế ứng dụng tổ chức buổi thử nghiệm để người dùng thật thao tác không hướng dẫn và sửa ngay ba điểm gây rối giúp tỷ lệ hoàn thành tác vụ tăng rõ rệt."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%92%B8",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-cd-04",
+      "group": "chu_dich_w02",
+      "sourceQuote": "浚恆之凶，始求深也。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p10:281-291",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "chu-dich-tuan-hang",
+        "chu-dich-cuu-hang"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:chu-dich-64-que:p10:281-291",
+        "atomIds": [
+          2004
+        ],
+        "glosses": [
+          {
+            "term": "浚恆",
+            "classicalSense": "Đòi hỏi kết quả sâu dài ngay khi mới khởi đầu.",
+            "lexiconPageRef": "chu-dich-tuan-hang (urn:yi:wikisource:chu-dich-64-que:p10:281-291)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "relationship_age == early",
+            "expectation_depth == extreme"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "XUNG_KICH",
+          "description": "Ép độ bền tối đa ở giai đoạn chưa đủ tin cậy gây căng thẳng và đứt gãy nhịp phát triển."
+        },
+        "tamMechanism": "Chủ động điều chỉnh kỳ vọng theo từng chặng nhỏ, xây lòng tin tuần tự thay vì ép cam kết nặng quá sớm.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "phu nhân cát",
+          "phu tử hung",
+          "gia pháp phong kiến"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hon_nhan_gia_dinh_hien_dai",
+        "modernExplanation": "Trong đời sống gia đình hiện đại, cần tránh đòi hỏi sự thấu hiểu tuyệt đối ngay từ ngày đầu. Sự gắn bó bền vững được nuôi bằng những thỏa thuận nhỏ và thói quen lắng nghe lặp lại.",
+        "modernMetaphor": "Giống cây non cần tưới đều mỗi ngày chứ không thể kéo ngọn ép cao lên trong một đêm.",
+        "modernExample": "Năm 2026, một cặp vợ chồng trẻ thống nhất họp trò chuyện nhẹ nhàng hai mươi phút mỗi cuối tuần về lịch sinh hoạt và tài chính thay vì áp ngay hàng loạt quy định cứng trong tháng đầu."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%81%92",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-cd-05",
+      "group": "chu_dich_w02",
+      "sourceQuote": "反復其道，七日來復，天行也。利有攸往，剛長也。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p8:199-222",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "chu-dich-that-nhat-lai-phuc",
+        "chu-dich-bat-vien-phuc"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:chu-dich-64-que:p8:199-222",
+        "atomIds": [
+          2005
+        ],
+        "glosses": [
+          {
+            "term": "七日來復",
+            "classicalSense": "Chu kỳ quay lại sau pha nghỉ phục hồi theo nhịp tự nhiên.",
+            "lexiconPageRef": "chu-dich-that-nhat-lai-phuc (urn:yi:wikisource:chu-dich-64-que:p8:199-213)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "recovery_cycle == active",
+            "rest_respected == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Sau giai đoạn giảm tải hợp lý, năng lượng nền tảng tự hồi sinh theo nhịp sinh học."
+        },
+        "tamMechanism": "Tôn trọng chu kỳ nghỉ ngơi và bắt nhịp lại từng bước nhẹ để mầm năng lượng hồi phục bền vững.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "tiên vương bế quan",
+          "thương lữ bất hành",
+          "hậu bất tỉnh phương"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "suc_khoe_nhip_song",
+        "modernExplanation": "Cơ thể và tinh thần không thể chạy hết công suất liên tục; việc chủ động giảm cường độ đúng lúc là điều kiện giúp thể lực hồi phục trọn vẹn cho chặng tiếp theo.",
+        "modernMetaphor": "Giống pin lithium hoạt động bền nhất khi được sạc xả điều độ trong vùng an toàn.",
+        "modernExample": "Năm 2026, sau một dự án kéo dài hai tháng, một kỹ sư chủ động giữ một tuần ngủ đủ giấc, đi bộ nhẹ và cắt thông báo buổi tối để khôi phục sự tập trung trước đợt việc mới."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%BE%A9",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-cd-06",
+      "group": "chu_dich_w02",
+      "sourceQuote": "不遠復，无祇悔，元吉。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p8:82-93",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "chu-dich-bat-vien-phuc",
+        "chu-dich-me-phuc"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:chu-dich-64-que:p8:82-93",
+        "atomIds": [
+          2006
+        ],
+        "glosses": [
+          {
+            "term": "不遠復",
+            "classicalSense": "Nhận lỗi sớm và quay lại chuẩn gốc ngay khi mới chệch.",
+            "lexiconPageRef": "chu-dich-bat-vien-phuc (urn:yi:wikisource:chu-dich-64-que:p8:82-93)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "deviation_detected == early",
+            "corrective_action == immediate"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Phát hiện sai lệch sớm giúp đảo chiều quay về quỹ đạo đúng với chi phí sửa thấp nhất."
+        },
+        "tamMechanism": "Chủ động kiểm tra lại hiểu biết định kỳ và sửa lỗi ngay khi mới phát hiện lỗ hổng kiến thức.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "tu thân cổ lễ",
+          "hành sư",
+          "quốc quân"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hoc_tap_chuyen_nganh",
+        "modernExplanation": "Hiệu quả học tập chuyên sâu tăng vọt khi người học hình thành phản xạ tự kiểm tra ngắn mỗi tuần để vá kịp thời những khái niệm hiểu sai trước khi tích tụ lớn.",
+        "modernMetaphor": "Giống hiệu chỉnh la bàn lệch hai độ ngay đầu chuyến đi để không đi chệch hàng trăm cây số.",
+        "modernExample": "Năm 2026, một sinh viên ôn chứng chỉ phân tích dữ liệu dành mười lăm phút mỗi tối rà lại đúng các câu sai trong ngày, nhờ vậy nắm chắc bản chất thay vì học thuộc vẹt."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E5%BE%A9",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-cd-07",
+      "group": "chu_dich_w02",
+      "sourceQuote": "既濟，亨，小者亨也。利貞，剛柔正而位當也。初吉，柔得中也。終止則亂，其道窮也。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p11:170-209",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "chu-dich-so-cat-chung-loan",
+        "chu-dich-tu-hoan-du-phong"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:chu-dich-64-que:p11:170-209",
+        "atomIds": [
+          2007
+        ],
+        "glosses": [
+          {
+            "term": "初吉終亂",
+            "classicalSense": "Thuận lợi ban đầu nhưng dễ rối khi dừng bảo trì sau khi xong việc.",
+            "lexiconPageRef": "chu-dich-so-cat-chung-loan (urn:yi:wikisource:chu-dich-64-que:p11:55-69)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "milestone_reached == true",
+            "maintenance_stopped == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "PHAT_TAN",
+          "description": "Tâm lý thỏa mãn sau khi đạt đích khiến hệ thống lỏng lẻo và phát sinh lỗi ở khâu sau."
+        },
+        "tamMechanism": "Cần giữ kỷ luật hậu kiểm, lập lịch bảo trì và cảnh báo sớm ngay khi hệ thống vừa chạy ổn định.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "đông lân sát ngưu",
+          "tây lân dược tế",
+          "phạt quỷ phương"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "cong_viec_quan_tri",
+        "modernExplanation": "Dự án vừa bàn giao trơn tru lại chính là lúc dễ phát sinh lỗi nhất nếu đội nhóm bỏ qua khâu theo dõi hậu kỳ. Cần lưu ý duy trì quy trình kiểm tra định kỳ sau phát hành.",
+        "modernMetaphor": "Giống một cây cầu mới khánh thành vẫn cần lịch bảo dưỡng định kỳ để bền vững nhiều thập kỷ.",
+        "modernExample": "Năm 2026, một đội vận hành giữ nguyên lịch kiểm tra chỉ số lỗi và diễn tập sao lưu hàng tuần sau khi ra mắt phiên bản lớn, nhờ đó chặn được một sự cố quá tải ngay từ sớm."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%97%A2%E6%BF%9F",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-cd-08",
+      "group": "chu_dich_w02",
+      "sourceQuote": "无平不陂，无往不復，艱貞无咎。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p6:126-141",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "chu-dich-vo-binh-bat-bi",
+        "chu-dich-so-van-dai-lai"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:chu-dich-64-que:p6:126-141",
+        "atomIds": [
+          2008
+        ],
+        "glosses": [
+          {
+            "term": "无平不陂",
+            "classicalSense": "Không có pha thuận lợi nào bằng phẳng mãi mãi.",
+            "lexiconPageRef": "chu-dich-vo-binh-bat-bi (urn:yi:wikisource:chu-dich-64-que:p6:126-141)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "current_state == prosperous",
+            "cycle_awareness == required"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Chu kỳ luôn chuyển tiếp từ phẳng sang dốc nên cần chuẩn bị đệm an toàn ngay trong lúc thuận."
+        },
+        "tamMechanism": "Giữ tinh thần tỉnh táo, phân bổ lại quỹ dự phòng và tránh đòn bẩy quá mức ở đỉnh thuận lợi.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "đế ất quy muội",
+          "thành phục vu hoàng",
+          "tự ấp cáo mệnh"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "khoi_nghiep_tai_chinh",
+        "modernExplanation": "Trong quản trị tài chính, giai đoạn doanh thu tăng đều không kéo dài vĩnh viễn. Cần cẩn trọng trích lập quỹ dự phòng và rà lại cơ cấu nợ ngay khi dòng tiền đang khỏe.",
+        "modernMetaphor": "Giống người đi đường trường luôn kiểm tra thắng và lốp dự phòng lúc trời còn nắng ráo.",
+        "modernExample": "Năm 2026, một cửa hàng bán lẻ có hai quý tăng trưởng mạnh vẫn tự động trích hai mươi phần trăm lợi nhuận vào quỹ dự trữ sáu tháng vận hành để yên tâm trước biến động giá thuê."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%B3%B0",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-cd-09",
+      "group": "chu_dich_w02",
+      "sourceQuote": "小狐汔濟，濡其尾，无攸利。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p12:56-69",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "chu-dich-nhu-vi",
+        "chu-dich-bat-tuc-chung"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:chu-dich-64-que:p12:56-69",
+        "atomIds": [
+          2009
+        ],
+        "glosses": [
+          {
+            "term": "濡其尾",
+            "classicalSense": "Hụt sức hoặc thiếu cẩn trọng sát vạch đích làm dang dở kết quả.",
+            "lexiconPageRef": "chu-dich-nhu-vi (urn:yi:wikisource:chu-dich-64-que:p12:56-69)"
+          },
+          {
+            "term": "不續終",
+            "classicalSense": "Đứt mạch kết nối trước khi khép kín chu trình.",
+            "lexiconPageRef": "chu-dich-bat-tuc-chung (urn:yi:wikisource:chu-dich-64-que:p12:201-214)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "progress_pct >= 80",
+            "closing_discipline == low"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "PHAT_TAN",
+          "description": "Nôn nóng ở đoạn cuối làm cạn độ chính xác và phá hỏng tính liền mạch của sản phẩm."
+        },
+        "tamMechanism": "Cần điều chỉnh tốc độ, giữ nhịp kiểm tra chất lượng chặt chẽ cho tới khi bàn giao xong hẳn.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "chấn dụng phạt quỷ phương",
+          "thưởng vu đại quốc",
+          "ẩm tửu nho thủ"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "chuyen_mon_sang_tao",
+        "modernExplanation": "Nhiều công trình sáng tạo mất điểm đáng tiếc không phải ở ý tưởng gốc mà ở khâu hoàn thiện cuối cùng bị làm vội. Cần giữ sức bền để đóng kín mọi chi tiết nhỏ trước khi xuất bản.",
+        "modernMetaphor": "Giống vận động viên tiếp sức phải giữ thăng bằng chặt nhất đúng khoảnh khắc trao gậy cuối.",
+        "modernExample": "Năm 2026, một nhóm làm video giáo dục dành riêng hai ngày cuối để soát phụ đề, âm lượng và nguồn trích dẫn thay vì đăng vội ngay khi vừa dựng xong hình ảnh."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%9C%AA%E6%BF%9F",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-cd-10",
+      "group": "chu_dich_w02",
+      "sourceQuote": "包荒。用馮河，不遐遺；朋亡。得尚于中行。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p6:102-122",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "chu-dich-bao-hoang"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:chu-dich-64-que:p6:102-122",
+        "atomIds": [
+          2010
+        ],
+        "glosses": [
+          {
+            "term": "包荒",
+            "classicalSense": "Bao dung khác biệt chưa hoàn hảo nhưng giữ trục trung chính.",
+            "lexiconPageRef": "chu-dich-bao-hoang (urn:yi:wikisource:chu-dich-64-que:p6:102-122)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "group_diversity == high",
+            "shared_values == intact"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Sự bao dung có nguyên tắc gom được các thành viên khác tính cách quanh mục tiêu chung."
+        },
+        "tamMechanism": "Lắng nghe trọn vẹn các phần còn thô của người thân mà không thiên vị hay bỏ mặc thành viên ở xa.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "bằng vong",
+          "trung hành triều chính",
+          "hậu dĩ tài thành"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hon_nhan_gia_dinh_hien_dai",
+        "modernExplanation": "Gia đình hiện đại gồm nhiều thế hệ có thói quen khác nhau sẽ êm ấm hơn khi mỗi người biết bao dung những thiếu sót nhỏ chưa gây hại nhưng vẫn tôn trọng ranh giới chung.",
+        "modernMetaphor": "Giống khu vườn khỏe mạnh cho phép nhiều loài cây cùng sống hài hòa trên cùng một lớp đất tốt.",
+        "modernExample": "Năm 2026, một gia đình ba thế hệ thống nhất lịch sinh hoạt chung vào cuối tuần còn thói quen ăn ngủ cá nhân được tôn trọng, nhờ đó giảm hẳn tranh cãi lặt vặt trong nhà."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%B3%B0",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-cd-11",
+      "group": "chu_dich_w02",
+      "sourceQuote": "飲酒濡首，亦不知節也。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p12:302-313",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "chu-dich-tri-tiet"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:chu-dich-64-que:p12:302-313",
+        "atomIds": [
+          2011
+        ],
+        "glosses": [
+          {
+            "term": "不知節",
+            "classicalSense": "Mất giới hạn và điểm dừng kiểm soát khi đang phấn khởi.",
+            "lexiconPageRef": "chu-dich-tri-tiet (urn:yi:wikisource:chu-dich-64-que:p12:302-313)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "celebration_or_reward == active",
+            "self_restraint == low"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "PHAT_TAN",
+          "description": "Buông lỏng ranh giới sinh hoạt khi đang vui vẻ làm sụt nhanh nền tảng sức khỏe."
+        },
+        "tamMechanism": "Chủ động đặt giới hạn rõ ràng cho thức khuya, ăn uống và kích thích ngay cả trong ngày vui.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "yến tiệc triều đình",
+          "trọng ẩm cổ lễ"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "suc_khoe_nhip_song",
+        "modernExplanation": "Những chuỗi thói quen khỏe mạnh dễ gãy nhất vào đúng dịp lễ hội hoặc lúc ăn mừng thành công. Cần tiết chế và giữ nguyên điểm dừng an toàn cho giấc ngủ và dinh dưỡng.",
+        "modernMetaphor": "Giống hệ thống phanh giúp người lái tận hưởng đường thoáng mà không vượt quá giới hạn an toàn.",
+        "modernExample": "Năm 2026, một quản lý trẻ vẫn giữ nguyên quy tắc về nhà trước mười giờ tối và không uống quá một ly trong các buổi tổng kết quý để sáng hôm sau tỉnh táo tập luyện bình thường."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%9C%AA%E6%BF%9F",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-cd-12",
+      "group": "chu_dich_w02",
+      "sourceQuote": "雷風，恆；君子以立不易方。",
+      "sourceUrn": "urn:yi:wikisource:chu-dich-64-que:p10:267-280",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "chu-dich-lap-bat-dich-phuong",
+        "chu-dich-chan-hang"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:chu-dich-64-que:p10:267-280",
+        "atomIds": [
+          2012
+        ],
+        "glosses": [
+          {
+            "term": "立不易方",
+            "classicalSense": "Kiên định mục tiêu cốt lõi giữa môi trường liên tục đổi mới.",
+            "lexiconPageRef": "chu-dich-lap-bat-dich-phuong (urn:yi:wikisource:chu-dich-64-que:p10:267-280)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "learning_goal == clear",
+            "method_adaptive == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Hướng đi dài hạn bất biến kết hợp công cụ linh hoạt tạo lực tích lũy sâu theo năm tháng."
+        },
+        "tamMechanism": "Giữ vững chuyên môn mũi nhọn trong khi sẵn sàng cập nhật phương pháp học mới cho phù hợp.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "quân tử thủ tiết",
+          "thánh nhân cửu vu kỳ đạo"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hoc_tap_chuyen_nganh",
+        "modernExplanation": "Người học chuyên ngành đi được đường xa khi kiên định mục tiêu năng lực gốc thay vì chạy theo mọi trào lưu ngắn hạn, đồng thời linh hoạt đổi tài liệu và cách thực hành.",
+        "modernMetaphor": "Giống con tàu giữ đúng tọa độ cảng đích dù liên tục chỉnh bánh lái theo hướng sóng từng giờ.",
+        "modernExample": "Năm 2026, một chuyên viên logistics giữ trọn mục tiêu làm chủ phân tích thuế hải quan trong suốt hai năm, chỉ thay công cụ ghi chép và bộ đề luyện tập khi có quy định mới."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E6%81%92",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-lh-01",
+      "group": "luc_hao_w02",
+      "sourceQuote": "独发易取，乱动难寻；",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p2:2147-2157",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "luc-hao-doc-phat",
+        "luc-hao-loan-dong"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p2:2147-2157",
+        "atomIds": [
+          2013
+        ],
+        "glosses": [
+          {
+            "term": "獨發",
+            "classicalSense": "Một điểm kích hoạt chính làm lộ rõ trọng tâm vấn đề.",
+            "lexiconPageRef": "luc-hao-doc-phat (urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p2:2147-2157)"
+          },
+          {
+            "term": "亂動",
+            "classicalSense": "Nhiều biến thay đổi cùng lúc gây nhiễu tín hiệu.",
+            "lexiconPageRef": "luc-hao-loan-dong (urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:19462-19474)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "changing_variables >= 3",
+            "signal_clarity == low"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Tách riêng biến động trọng tâm khỏi nhiễu đồng thời giúp khôi phục khả năng chẩn đoán."
+        },
+        "tamMechanism": "Tạm dừng thay đổi dàn trải và ưu tiên xử lý dứt điểm nút thắt đơn lẻ có trọng số lớn nhất.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "chiêm quẻ",
+          "công đường",
+          "lại mục"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "cong_viec_quan_tri",
+        "modernExplanation": "Khi một quy trình gặp trục trặc vì quá nhiều thay đổi diễn ra đồng thời, nhà quản lý cần tạm dừng thử nghiệm phụ và khoanh đúng một nút thắt chính để đo lường trước khi sửa tiếp.",
+        "modernMetaphor": "Giống kỹ sư âm thanh tắt bớt các kênh nhiễu để nghe chuẩn tiếng của nhạc cụ bị lệch tông.",
+        "modernExample": "Năm 2026, một kho hàng tạm giữ nguyên lịch ca và giao diện đóng gói, chỉ thay thử đúng bước quét mã vạch để xác định chính xác khâu làm chậm thời gian xuất hàng."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%81%AB%E7%8F%A0%E6%9E%97",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-lh-02",
+      "group": "luc_hao_w02",
+      "sourceQuote": "出现旺相，为久为远；\n伏藏有气，只利暂时。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p2:3172-3193",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "luc-hao-xuat-hien-phuc-tang",
+        "luc-hao-phi-tuong"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p2:3172-3193",
+        "atomIds": [
+          2014
+        ],
+        "glosses": [
+          {
+            "term": "出現伏藏",
+            "classicalSense": "Phân biệt nguồn lực lộ rõ bền lâu với lợi thế ẩn tạm thời.",
+            "lexiconPageRef": "luc-hao-xuat-hien-phuc-tang (urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p2:3172-3193)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "resource_visibility == hidden",
+            "horizon == long_term"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Nguồn lực chưa hiện rõ trên bề mặt chỉ đáp ứng ngắn hạn, không đủ gánh cam kết dài."
+        },
+        "tamMechanism": "Chủ động kiểm tra dòng tiền thực thu hiện hữu và tránh ký cam kết dài hạn dựa trên kỳ vọng ẩn.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "cầu tài",
+          "quý nhân cứu tế",
+          "nhật thần thấu xuất"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "khoi_nghiep_tai_chinh",
+        "modernExplanation": "Kế hoạch tài chính bền vững phải đặt trên doanh thu đã ký kết và dòng tiền thật đang hiện diện. Cần cẩn trọng với khoản lợi nhuận dự kiến chưa rõ điều kiện giải ngân để tránh hụt vốn.",
+        "modernMetaphor": "Giống kỹ sư cầu đường chỉ tính sức chịu tải bằng thép đã đổ bê tông chứ không tính thép đang hẹn giao.",
+        "modernExample": "Năm 2026, một công ty khởi nghiệp chỉ mở rộng nhân sự khi hợp đồng gia hạn đã chuyển cọc thật thay vì dựa vào hai biên bản ghi nhớ chưa có ngày thanh toán rõ ràng."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%81%AB%E7%8F%A0%E6%9E%97",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-lh-03",
+      "group": "luc_hao_w02",
+      "sourceQuote": "戒回頭之剋我，勿反德以扶人。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:1098-1112",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "luc-hao-hoi-dau-khac"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:1098-1112",
+        "atomIds": [
+          2015
+        ],
+        "glosses": [
+          {
+            "term": "回頭之剋",
+            "classicalSense": "Hệ quả biến đổi quay ngược lại gây hại cho điểm xuất phát.",
+            "lexiconPageRef": "luc-hao-hoi-dau-khac (urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:1098-1112)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "self_initiated_action == true",
+            "feedback_loop == negative_reverse"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "XUNG_KICH",
+          "description": "Quyết định hấp tấp sinh ra phản lực trực tiếp triệt tiêu chính nguồn lực sáng tạo gốc."
+        },
+        "tamMechanism": "Chủ động chạy thử nghiệm tác dụng phụ ngược trước khi công bố chính sách hoặc thiết kế mới.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "ác diệu",
+          "ân đức cổ lễ",
+          "bốc phệ"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "chuyen_mon_sang_tao",
+        "modernExplanation": "Trong công việc sáng tạo và kỹ thuật, một giải pháp tối ưu cục bộ đôi khi tạo ra nợ kỹ thuật quay lại bóp nghẹt chính người viết. Cần kiểm tra tác động ngược trước khi triển khai rộng.",
+        "modernMetaphor": "Giống chiếc máy nén chạy quá tải sinh nhiệt quay ngược lại làm chảy chính bảng mạch điều khiển.",
+        "modernExample": "Năm 2026, một nhóm sản phẩm đánh giá trước chi phí bảo trì của tính năng tự động hóa phức tạp rồi chọn kiến trúc đơn giản hơn để tránh tự kẹt mình sau vài tháng vận hành."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-lh-04",
+      "group": "luc_hao_w02",
+      "sourceQuote": "世為己，應為人，大宜契合。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:608-621",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "luc-hao-dinh-ung",
+        "luc-hao-luc-hop-hks"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:608-621",
+        "atomIds": [
+          2016
+        ],
+        "glosses": [
+          {
+            "term": "應",
+            "classicalSense": "Phía đối tác hoặc hoàn cảnh đối ứng cần đồng thuận với mình.",
+            "lexiconPageRef": "luc-hao-dinh-ung (urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:608-621)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "two_party_sync == true",
+            "mutual_fit == high"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Sự tương hợp giữa nhu cầu bản thân và nhịp của người đối diện giúp phối hợp ít tốn sức."
+        },
+        "tamMechanism": "Xây dựng cam kết minh bạch hai chiều và kiểm tra mốc xác nhận chung để tránh hiểu lệch.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "hôn thú cổ nghi",
+          "tài lễ",
+          "mai mối"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hon_nhan_gia_dinh_hien_dai",
+        "modernExplanation": "Đời sống hôn nhân hiện đại bền chặt khi hai phía đều rõ mong muốn của chính mình lẫn khả năng đáp ứng của bạn đời, nhờ đó thống nhất được lịch chăm sóc gia đình hợp lý.",
+        "modernMetaphor": "Giống hai bánh răng cùng bước răng khớp nhịp nên quay êm mà không mòn cạnh.",
+        "modernExample": "Năm 2026, hai vợ chồng thống nhất rõ phần việc đưa đón con và ngân sách tiết kiệm chung theo lịch làm việc thực tế mỗi người nên giảm hẳn hiểu lầm khi vào mùa cao điểm."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-lh-05",
+      "group": "luc_hao_w02",
+      "sourceQuote": "子孫發現，當勿藥而自痊；父母交重，縱延醫而難治。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:19475-19499",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "luc-hao-tu-ton-phuc-duc",
+        "luc-hao-van-su-phu-mau"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:19475-19499",
+        "atomIds": [
+          2017
+        ],
+        "glosses": [
+          {
+            "term": "子孫",
+            "classicalSense": "Hào Tử tôn biểu trưng cơ chế tự hồi phục và giải tỏa áp lực tự nhiên.",
+            "lexiconPageRef": "luc-hao-tu-ton-phuc-duc (urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:19475-19499)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "recovery_capacity == active",
+            "over_burden == low"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Năng lượng thư giãn và tự phục hồi được khơi thông giúp hệ thống tự cân bằng lại."
+        },
+        "tamMechanism": "Ưu tiên giảm tải căng thẳng nền, tăng vận động nhẹ và giữ sinh hoạt điều độ để cơ thể tự sửa lỗi.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "quỷ thần",
+          "chiêm bệnh cổ pháp",
+          "bùa thuốc"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "suc_khoe_nhip_song",
+        "modernExplanation": "Khi áp lực tinh thần giảm xuống và cơ chế tự hồi phục được nuôi dưỡng bằng giấc ngủ, dinh dưỡng và vận động hợp lý, sức khỏe nền tảng cải thiện rõ rệt (vẫn luôn theo chỉ dẫn bác sĩ).",
+        "modernMetaphor": "Giống hệ thống tự dọn bộ nhớ định kỳ giúp máy chạy mượt mà không cần khởi động lại liên tục.",
+        "modernExample": "Năm 2026, một nhân viên văn phòng thường mệt mỏi đã cắt bớt việc ngoài giờ, đi bộ ba mươi phút mỗi sáng và khám định kỳ đúng hẹn nên thể lực ổn định trở lại trong ba tháng."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-lh-06",
+      "group": "luc_hao_w02",
+      "sourceQuote": "故是書爲言數之書，而實言理之書也。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p3:437-454",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "luc-hao-linh-tinh",
+        "luc-hao-phu-the"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p3:437-454",
+        "atomIds": [
+          2018
+        ],
+        "glosses": [
+          {
+            "term": "輔體",
+            "classicalSense": "Nguyên lý nền đi kèm công cụ số liệu để không lệch bản chất.",
+            "lexiconPageRef": "luc-hao-phu-the (urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p2:1959-1985)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "numbers_used == true",
+            "first_principles_checked == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Hiểu sâu bản chất lý thuyết giúp sử dụng công cụ định lượng và công thức đúng bối cảnh."
+        },
+        "tamMechanism": "Luôn kiểm chứng giả định gốc phía sau con số trước khi ghi nhớ hoặc áp dụng vào bài toán mới.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "thái bốc",
+          "thái thệ",
+          "lương tri cổ nhân"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hoc_tap_chuyen_nganh",
+        "modernExplanation": "Khi học các bộ môn có nhiều công thức và mô hình số liệu, nắm vững nguyên lý vận hành gốc mới giúp người học biết khi nào mô hình đúng và khi nào cần hiệu chỉnh.",
+        "modernMetaphor": "Giống người hiểu rõ luật vật lý biết cách dùng máy đo ngay cả khi đổi sang loại thiết bị khác.",
+        "modernExample": "Năm 2026, khi học phân tích xác suất bằng công cụ hỗ trợ AI, một học viên luôn tự giải thích lại giả định phân phối dữ liệu bằng lời thường để tránh chọn nhầm mô hình."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%8D%9C%E7%AD%AE%E6%AD%A3%E5%AE%97%EF%BC%88%E6%B2%B3%E6%BD%9E%E6%AD%A6%E5%AD%90%E9%BE%84%E6%A0%A1%E6%9C%AC%EF%BC%89%2F%E5%8D%B7%E5%89%8D",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-lh-07",
+      "group": "luc_hao_w02",
+      "sourceQuote": "虎興而遇吉神，不害其為吉。龍動而逢凶曜，難掩其為凶。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:1575-1601",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "luc-hao-bach-ho-hinh",
+        "luc-hao-chu-tuoc-khau-thiet"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:1575-1601",
+        "atomIds": [
+          2019
+        ],
+        "glosses": [
+          {
+            "term": "虎興",
+            "classicalSense": "Nhãn gấp gáp bề ngoài không tự quyết định tốt xấu khi tách khỏi thực chất.",
+            "lexiconPageRef": "luc-hao-bach-ho-hinh (urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:1575-1601)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "surface_label == scary_or_pretty",
+            "core_substance_checked == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Đánh giá dựa trên dữ liệu thực chất vượt qua định kiến từ nhãn hình thức bên ngoài."
+        },
+        "tamMechanism": "Giữ bình tĩnh kiểm tra cấu trúc sinh khắc thực tế thay vì phản ứng cảm tính theo tên gọi.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "thanh long thần sát",
+          "bạch hổ hung thần"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "cong_viec_quan_tri",
+        "modernExplanation": "Trong quản trị, không nên đánh giá một sáng kiến chỉ qua vỏ bọc hào nhoáng hay lời góp ý gay gắt ban đầu. Chính tác động thực tế lên hiệu suất mới quyết định nên giữ hay bỏ.",
+        "modernMetaphor": "Giống bác sĩ đọc kết quả xét nghiệm cụ thể thay vì chỉ dựa vào dáng vẻ bề ngoài để chẩn đoán.",
+        "modernExample": "Năm 2026, một giám đốc vẫn giữ lại đề xuất cải tổ kho hàng có lời trình bày thẳng thắn, khó nghe vì bảng số liệu chứng minh tiết kiệm được mười tám phần trăm thời gian giao."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-lh-08",
+      "group": "luc_hao_w02",
+      "sourceQuote": "貪生貪合，刑沖剋害皆忘。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:819-831",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "luc-hao-tham-sinh-tham-hop",
+        "luc-hao-luc-hop-hks"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:819-831",
+        "atomIds": [
+          2020
+        ],
+        "glosses": [
+          {
+            "term": "貪生貪合",
+            "classicalSense": "Hướng lực vào lợi ích chung giúp dịu hẳn xung đột trực tiếp.",
+            "lexiconPageRef": "luc-hao-tham-sinh-tham-hop (urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:819-831)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "mutual_benefit_found == true",
+            "direct_conflict == active"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Cơ chế chuyển dòng chú ý sang mục tiêu sinh lợi chung tự nhiên làm lắng va chạm cũ."
+        },
+        "tamMechanism": "Chủ động thiết kế thỏa thuận hợp tác cùng thắng thay vì tốn nguồn lực tranh cãi không lối thoát.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "cừu oán",
+          "ngũ hành thần quái"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "khoi_nghiep_tai_chinh",
+        "modernExplanation": "Trong thương lượng tài chính và đối tác, mở ra một dự án hợp tác có ích cho cả hai bên thường hóa giải căng thẳng nhanh và hiệu quả hơn nhiều so với đối đầu pháp lý kéo dài.",
+        "modernMetaphor": "Giống việc bắc một nhịp cầu chung qua sông giúp hai bờ giao thương thay vì xây tường phòng thủ.",
+        "modernExample": "Năm 2026, hai nhà cung cấp từng tranh chấp phí lưu kho đã chuyển sang ký hợp đồng chia sẻ tuyến xe ghép hàng chung, giảm chi phí cho cả hai bên ngay từ quý sau."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-lh-09",
+      "group": "luc_hao_w02",
+      "sourceQuote": "入墓難剋，帶旺匪空。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:796-806",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "luc-hao-nhap-mo-hks",
+        "luc-hao-mo-trung-nhan"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:796-806",
+        "atomIds": [
+          2021
+        ],
+        "glosses": [
+          {
+            "term": "入墓",
+            "classicalSense": "Tạm ẩn trong vùng an toàn nên khó bị công kích trực tiếp.",
+            "lexiconPageRef": "luc-hao-nhap-mo-hks (urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:796-806)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "entity_in_storage == true",
+            "timing_ready == false"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Trạng thái tạm cất giữ giúp bảo toàn nội lực khi chưa đủ điều kiện đối mặt tác động ngoài."
+        },
+        "tamMechanism": "Chủ động lưu trữ gọn bản thảo hoặc ý tưởng chưa chín và chờ đúng bối cảnh mở khóa thay vì cố phô ra.",
+        "polarity": "HAI_MAT",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "mộ huyệt",
+          "chiêm táng",
+          "âm trạch"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "chuyen_mon_sang_tao",
+        "modernExplanation": "Một ý tưởng sáng tạo chưa gặp đúng công nghệ hay thị trường không nhất thiết phải bỏ đi; cất giữ có tổ chức giúp bảo vệ nó khỏi bị bác bỏ sớm cho tới lúc đủ điều kiện triển khai.",
+        "modernMetaphor": "Giống hạt giống giữ trong kho khô thoáng chờ đúng mùa mưa mới đem ra gieo trồng.",
+        "modernExample": "Năm 2026, một tác giả tạm cất bản thảo sách kỹ thuật chuyên sâu trong sáu tháng để bổ sung case thực tế mới rồi mới xuất bản nên được đón nhận tốt hơn hẳn."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-lh-10",
+      "group": "luc_hao_w02",
+      "sourceQuote": "動值合而絆住，靜得沖而暗興；",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:781-795",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "luc-hao-hop-ban",
+        "luc-hao-huynh-de-tro-tre"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:781-795",
+        "atomIds": [
+          2022
+        ],
+        "glosses": [
+          {
+            "term": "絆住",
+            "classicalSense": "Hành động bị neo giữ bởi ràng buộc nên nhịp bị chững lại.",
+            "lexiconPageRef": "luc-hao-hop-ban (urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:781-795)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "motion_bound == true",
+            "unblocking_needed == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Một thay đổi dù rất muốn chạy nhanh vẫn tạm dừng khi bị buộc vào các cam kết phụ thuộc."
+        },
+        "tamMechanism": "Cần giữ sự kiên nhẫn, rà soát rõ điểm neo đang ràng buộc trong nhà rồi mới tìm cách tháo gỡ từng nút.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "phụ mẫu huynh đệ câu liên"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hon_nhan_gia_dinh_hien_dai",
+        "modernExplanation": "Khi một kế hoạch chung của gia đình như chuyển nhà hay đổi trường cho con bị chững lại, cần kiểm tra xem có cam kết tài chính hay thời gian nào đang buộc chân trước khi trách nhau.",
+        "modernMetaphor": "Giống chiếc thuyền đã nổ máy nhưng chưa nhổ hết dây neo nên không thể rời bến ngay.",
+        "modernExample": "Năm 2026, một gia đình hoãn mua xe mới ba tháng sau khi rà lại thấy lịch trả góp sửa nhà còn vướng; khi chốt xong khoản cũ mọi việc diễn ra nhẹ nhàng và không áp lực."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-lh-11",
+      "group": "luc_hao_w02",
+      "sourceQuote": "最惡者歲君，宜靜不宜動。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:583-595",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "luc-hao-tue-quan",
+        "luc-hao-nguyet-de-cuong"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:583-595",
+        "atomIds": [
+          2023
+        ],
+        "glosses": [
+          {
+            "term": "歲君",
+            "classicalSense": "Chu kỳ vĩ mô cấp năm mang sức chi phối lớn nên cần ổn định thích ứng.",
+            "lexiconPageRef": "luc-hao-tue-quan (urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:583-595)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "macro_cycle_pressure == high",
+            "individual_capacity == modest"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Va chạm cứng với biến số chu kỳ lớn gây hao tổn sức lực vượt mức chịu đựng cá nhân."
+        },
+        "tamMechanism": "Cần tiết chế thay đổi cực đoan, giữ nhịp sinh hoạt đều đặn và bảo toàn năng lượng cốt lõi.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "thái tuế thần sát",
+          "phạm tuế"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "suc_khoe_nhip_song",
+        "modernExplanation": "Vào những năm cơ thể chịu nhiều áp lực công việc hoặc chuyển giao lớn, cần thận trọng tránh ép bản thân vào chế độ ăn kiêng hay tập luyện quá khắc nghiệt để giữ độ bền lâu dài.",
+        "modernMetaphor": "Giống chạy đường đèo sương mù phải giữ tốc độ vừa phải thay vì cố đạp ga vượt dốc.",
+        "modernExample": "Năm 2026, khi lịch công tác dày hơn, một người chạy bộ phong trào chủ động giảm mục tiêu cự ly tuần xuống hai mươi phần trăm nhưng giữ đều bốn buổi để không chấn thương."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-lh-12",
+      "group": "luc_hao_w02",
+      "sourceQuote": "先察用象旺衰，次究忌神動靜。",
+      "sourceUrn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:19293-19307",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "luc-hao-de-tuong-thoi",
+        "luc-hao-chu-tuong"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:19293-19307",
+        "atomIds": [
+          2024
+        ],
+        "glosses": [
+          {
+            "term": "主象",
+            "classicalSense": "Trọng tâm mục tiêu cần đánh giá nền tảng trước.",
+            "lexiconPageRef": "luc-hao-chu-tuong (urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:708-734)"
+          },
+          {
+            "term": "忌神動靜",
+            "classicalSense": "Kiểm tra rủi ro cản trở đang tĩnh hay đang kích hoạt.",
+            "lexiconPageRef": "luc-hao-de-tuong-thoi (urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:19293-19307)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "priority_check == ordered",
+            "risk_state_checked == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Đánh giá có thứ tự từ nội lực lõi đến trạng thái động của rủi ro giúp học tập và xử lý tỉnh táo."
+        },
+        "tamMechanism": "Xác định chắc phần kiến thức trọng tâm trước rồi mới rà các bẫy hay gặp đang thực sự gây sai.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "chiêm thí khoa cử",
+          "độc thư cầu danh"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hoc_tap_chuyen_nganh",
+        "modernExplanation": "Thứ tự ưu tiên khi ôn thi hoặc nghiên cứu sâu là củng cố chắc trục kiến thức cốt lõi trước, sau đó mới phân biệt những dạng lỗi nào đang lặp lại thật sự để tập trung khắc phục.",
+        "modernMetaphor": "Giống kiểm tra kết cấu móng nhà trước rồi mới đo xem vết nứt bề mặt có đang mở rộng hay không.",
+        "modernExample": "Năm 2026, một kỹ sư ôn chứng chỉ bảo mật mạng kiểm tra điểm nền của các chủ đề chính trước, rồi dồn tám mươi phần trăm thời gian sửa đúng hai mảng lỗ hổng lặp lại trong đề thử."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-km-01",
+      "group": "ky_mon_w02",
+      "sourceQuote": "吉門偶合爾三奇，萬事開三萬事宜。\n更合從旁加檢點，餘宮不可有微疵。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:358-391",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ky-mon-bat-mon-khai-huu-sinh",
+        "ky-mon-tam-ky"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:358-391",
+        "atomIds": [
+          2025
+        ],
+        "glosses": [
+          {
+            "term": "三奇",
+            "classicalSense": "Ba yếu tố điều phối hiếm giúp cân bằng cục diện.",
+            "lexiconPageRef": "ky-mon-tam-ky (urn:yi:wikisource:ky-mon-don-giap-co:p1:324-340)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "primary_path == strong",
+            "adjacent_defects == unchecked"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Cơ hội thuận lợi ở trục chính vẫn dễ bị kéo sập bởi một điểm yếu nhỏ nằm sát bên cạnh."
+        },
+        "tamMechanism": "Cần kiểm tra rà soát đồng bộ toàn bộ các bộ phận phụ trợ trước khi bấm nút triển khai diện rộng.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "hành binh bái tướng",
+          "chư hầu"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "cong_viec_quan_tri",
+        "modernExplanation": "Một kế hoạch dù có lãnh đạo giỏi, mục tiêu sáng và ngân sách tốt vẫn cần lưu ý rà soát những lỗ hổng nhỏ ở khâu vận hành phụ trợ như bảo mật, hợp đồng hay đào tạo tuyến đầu.",
+        "modernMetaphor": "Giống con đập bê tông vững chắc vẫn có thể suy yếu chỉ từ một vết rò nhỏ ở cửa xả phụ.",
+        "modernExample": "Năm 2026, trước ngày go-live hệ thống ERP mới, trưởng dự án dành thêm hai ngày kiểm tra cả khâu phân quyền kế toán lẫn đường dẫn sao lưu dự phòng nên ca chuyển đổi diễn ra êm."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-km-02",
+      "group": "ky_mon_w02",
+      "sourceQuote": "宮制其門不迫門一作「為迫」，門制其宮是迫雄。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:1895-1917",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ky-mon-mon-bac"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:1895-1917",
+        "atomIds": [
+          2026
+        ],
+        "glosses": [
+          {
+            "term": "門迫",
+            "classicalSense": "Phương thức thực thi vượt sức chịu tải và khắc ngược nền tảng.",
+            "lexiconPageRef": "ky-mon-mon-bac (urn:yi:wikisource:ky-mon-don-giap-co:p1:1895-1917)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "execution_style == aggressive",
+            "base_capacity == strained"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "XUNG_KICH",
+          "description": "Cách triển khai quá gắt chèn ép nền tảng vận hành khiến hiệu quả thực tế giảm mạnh."
+        },
+        "tamMechanism": "Cần điều chỉnh tốc độ tăng trưởng và chọn chiến thuật tương thích với năng lực vốn hiện có.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "chinh chiến",
+          "cung tường"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "khoi_nghiep_tai_chinh",
+        "modernExplanation": "Mở rộng nóng bằng chính sách quá quyết liệt khi năng lực vốn và đội ngũ chưa đủ chịu tải dễ phản tác dụng. Cần cẩn trọng cân đối tốc độ đầu tư với biên an toàn tài chính thực.",
+        "modernMetaphor": "Giống lắp động cơ xe đua lên khung xe đạp khiến áp lực làm gãy chính trục chịu lực.",
+        "modernExample": "Năm 2026, một xưởng sản xuất từ chối nhận đơn gấp vượt công suất hai ca sau khi tính rõ chi phí tăng ca và tỷ lệ hàng lỗi có thể ăn sạch biên lợi nhuận quý đó."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-km-03",
+      "group": "ky_mon_w02",
+      "sourceQuote": "杜好邀遮及隱形。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:1517-1525",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ky-mon-tu-mon",
+        "ky-mon-thai-am"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:1517-1525",
+        "atomIds": [
+          2027
+        ],
+        "glosses": [
+          {
+            "term": "杜門",
+            "classicalSense": "Cổng đóng kín phù hợp bảo mật và tập trung nghiên cứu sâu.",
+            "lexiconPageRef": "ky-mon-tu-mon (urn:yi:wikisource:ky-mon-don-giap-co:p1:1517-1525)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "task_type == deep_work",
+            "distraction_shield == on"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Thu gọn tiếp xúc bên ngoài tạo vùng tĩnh lặng bảo vệ mạch tư duy và tài sản trí tuệ."
+        },
+        "tamMechanism": "Chủ động đặt ranh giới thông báo và hoàn thiện chắc nguyên mẫu nội bộ trước khi chia sẻ rộng.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "ẩn hình tị nặc",
+          "mai phục quân binh"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "chuyen_mon_sang_tao",
+        "modernExplanation": "Công việc nghiên cứu và sáng tạo sâu cần khoảng lặng đóng kín có chủ đích. Hạn chế gián đoạn bên ngoài giúp chất lượng kiến trúc và ý tưởng chín muồi nhanh hơn.",
+        "modernMetaphor": "Giống phòng thu cách âm giúp loại bỏ tạp âm đường phố để giữ nguyên độ trong của bản ghi.",
+        "modernExample": "Năm 2026, một lập trình viên dành trọn buổi sáng mỗi thứ Ba và thứ Năm tắt hoàn toàn ứng dụng chat để hoàn tất thuật toán cốt lõi sớm hơn hai tuần so với dự kiến."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-km-04",
+      "group": "ky_mon_w02",
+      "sourceQuote": "六合遁身而谋议。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p2:3377-3385",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ky-mon-luc-hop"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ky-mon-don-giap-co:p2:3377-3385",
+        "atomIds": [
+          2028
+        ],
+        "glosses": [
+          {
+            "term": "六合",
+            "classicalSense": "Không gian thương lượng kín đáo giúp dung hòa đa bên.",
+            "lexiconPageRef": "ky-mon-luc-hop (urn:yi:wikisource:ky-mon-don-giap-co:p2:3377-3385)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "conflict_sensitivity == high",
+            "private_dialogue == available"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Bàn bạc bình tĩnh trong không gian riêng tư giúp các bên mở lòng tìm phương án chung."
+        },
+        "tamMechanism": "Lựa chọn đối thoại nhẹ nhàng ngoài tầm áp lực của người ngoài để lắng nghe thật mong muốn mỗi bên.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "mưu nghị binh cơ",
+          "độn thân"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hon_nhan_gia_dinh_hien_dai",
+        "modernExplanation": "Khi trong gia đình xuất hiện khác biệt quan điểm nhạy cảm về tài chính hoặc nuôi dạy con, trao đổi riêng tư chân thành giữa hai người hiệu quả hơn nhiều so với tranh luận trước đông người.",
+        "modernMetaphor": "Giống buổi họp kín hòa giải giúp giảm hẳn áp lực giữ thể diện để hai phía nói thật với nhau.",
+        "modernExample": "Năm 2026, một cặp đôi chọn ngồi nói chuyện riêng tại quán cà phê yên tĩnh cuối tuần về kế hoạch hỗ trợ hai bên gia đình thay vì tranh luận ngay trong bữa cơm đông người."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E7%B5%B1%E5%AE%97",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-km-05",
+      "group": "ky_mon_w02",
+      "sourceQuote": "五不遇時龍不精，號為日月損光明。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:822-838",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ky-mon-ngu-bat-ngo-thoi"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:822-838",
+        "atomIds": [
+          2029
+        ],
+        "glosses": [
+          {
+            "term": "五不遇時",
+            "classicalSense": "Nhịp thực thi hiện tại ngược chiều trục sức khỏe gốc.",
+            "lexiconPageRef": "ky-mon-ngu-bat-ngo-thoi (urn:yi:wikisource:ky-mon-don-giap-co:p1:822-838)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "energy_timing_mismatch == true",
+            "fatigue_signal == high"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "XUNG_KICH",
+          "description": "Cố gắng ép hành động mạnh đúng lúc nhịp sinh học đang nghịch làm suy nhanh sự tỉnh táo."
+        },
+        "tamMechanism": "Tạm dừng các quyết định cường độ cao và ưu tiên nghỉ ngơi ngắn để phục hồi nhịp điều phối.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "long thần",
+          "cát hung định số"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "suc_khoe_nhip_song",
+        "modernExplanation": "Khi cơ thể phát tín hiệu kiệt sức và đầu óc mờ đi, cố gắng thúc ép hiệu suất sẽ chỉ làm sai sót tăng và thời gian hồi phục kéo dài. Cần tạm dừng để lấy lại cân bằng nhịp ngủ.",
+        "modernMetaphor": "Giống không nên sạc nhanh điện thoại khi pin đang quá nóng ngoài nắng gắt.",
+        "modernExample": "Năm 2026, sau chuyến bay đêm lệch múi giờ, một trưởng nhóm chủ động dời lịch họp chốt chiến lược sang chiều hôm sau để đảm bảo cả sức khỏe lẫn sự minh mẫn khi ra quyết định."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-km-06",
+      "group": "ky_mon_w02",
+      "sourceQuote": "五日都來接一元，接氣超神為準則。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:239-255",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ky-mon-sieu-than-tiep-khi"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:239-255",
+        "atomIds": [
+          2030
+        ],
+        "glosses": [
+          {
+            "term": "接氣超神",
+            "classicalSense": "Phép hiệu chỉnh định kỳ chống lệch pha giữa kế hoạch và thực tế.",
+            "lexiconPageRef": "ky-mon-sieu-than-tiep-khi (urn:yi:wikisource:ky-mon-don-giap-co:p1:239-255)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "periodic_sync == enabled",
+            "drift_correction == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Rà soát và căn chỉnh lại lịch học định kỳ giữ tiến độ khớp đúng khả năng hấp thụ thực tế."
+        },
+        "tamMechanism": "Chủ động cập nhật kế hoạch hàng tuần để tránh khoảng lệch tích lũy làm dồn ứ bài vở cuối kỳ.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "đại tế",
+          "trí nhuận cổ lịch"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hoc_tap_chuyen_nganh",
+        "modernExplanation": "Bất kỳ lộ trình học dài hạn nào cũng sẽ phát sinh sai lệch nhỏ giữa lịch dự kiến và sức tiếp thu thực tế. Căn chỉnh định kỳ hàng tuần giúp tiến độ luôn nhẹ nhàng và đúng đích.",
+        "modernMetaphor": "Giống đồng hồ định kỳ đồng bộ lại giờ chuẩn để sai số vài giây không tích thành lệch cả giờ.",
+        "modernExample": "Năm 2026, một học viên ngoại ngữ cuối mỗi Chủ nhật rà lại số bài chưa kịp ôn và đẩy bớt nội dung mới sang tuần sau để giữ vững chất lượng nhớ dài hạn."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-km-07",
+      "group": "ky_mon_w02",
+      "sourceQuote": "遁甲为兵而设，为阴象，为诡道，故取诸遁，谓其遁于六仪之下而不见其形也。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p2:9-44",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ky-mon-don-giap",
+        "ky-mon-luc-nghi"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ky-mon-don-giap-co:p2:9-44",
+        "atomIds": [
+          2031
+        ],
+        "glosses": [
+          {
+            "term": "遁甲",
+            "classicalSense": "Ẩn trục chỉ huy cốt lõi sau các lớp bảo vệ.",
+            "lexiconPageRef": "ky-mon-don-giap (urn:yi:wikisource:ky-mon-don-giap-co:p2:9-44)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "critical_asset == exposed",
+            "layered_defense == needed"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Đặt tài sản cốt lõi sau nhiều lớp chịu tải làm giảm diện tích tiếp xúc với rủi ro trực diện."
+        },
+        "tamMechanism": "Xây dựng kiến trúc phân quyền nhiều tầng và phân tách rõ quyền vận hành với khóa hệ thống gốc.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "quỷ đạo binh pháp",
+          "chiến trường cổ"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "cong_viec_quan_tri",
+        "modernExplanation": "Trong quản trị hệ thống và thông tin nhạy cảm, tài sản quan trọng nhất không bao giờ nên phơi trực diện trước truy cập bên ngoài mà cần đặt sau nhiều lớp bảo vệ và phân quyền rõ.",
+        "modernMetaphor": "Giống đặt két an toàn ở tầng trong cùng phía sau lễ tân, cửa thẻ từ và nhật ký ra vào.",
+        "modernExample": "Năm 2026, một doanh nghiệp logistics tách riêng cổng tiếp nhận yêu cầu khách hàng và khóa truy cập trực tiếp vào cơ sở dữ liệu tài chính gốc nhờ đó chặn được rủi ro rò rỉ nội bộ."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E7%B5%B1%E5%AE%97",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-km-08",
+      "group": "ky_mon_w02",
+      "sourceQuote": "九天之上好揚兵，九地潛藏可立營。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:1060-1076",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ky-mon-cuu-thien-cuu-dia"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:1060-1076",
+        "atomIds": [
+          2032
+        ],
+        "glosses": [
+          {
+            "term": "九天九地",
+            "classicalSense": "Chọn đúng tư thế mở rộng thanh thế hoặc củng cố tích lũy.",
+            "lexiconPageRef": "ky-mon-cuu-thien-cuu-dia (urn:yi:wikisource:ky-mon-don-giap-co:p1:1060-1076)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "capital_strategy == staged",
+            "mode_aligned == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Phân biệt rõ giai đoạn tích lũy nền (Cửu địa) và giai đoạn bung lực (Cửu thiên) giúp phân bổ vốn hiệu quả."
+        },
+        "tamMechanism": "Chủ động giữ vốn kiên nhẫn ở pha chuẩn bị và chỉ bung lực truyền thông khi nền móng đã kiểm chứng.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "dương binh",
+          "lập doanh trại"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "khoi_nghiep_tai_chinh",
+        "modernExplanation": "Tối ưu vốn trong khởi nghiệp nằm ở khả năng đọc đúng giai đoạn: lúc thử nghiệm sản phẩm cần giữ chi phí thấp như Cửu địa, chỉ bung mạnh ngân sách như Cửu thiên khi tỷ lệ giữ chân đã đạt chuẩn.",
+        "modernMetaphor": "Giống xây móng thật sâu trong lòng đất trước rồi mới dựng phần tháp cao vươn lên trời.",
+        "modernExample": "Năm 2026, một thương hiệu đồ uống giữ hai quán thử nghiệm suốt sáu tháng để tối ưu biên lợi nhuận (Cửu địa), sau đó mới mở rộng nhượng quyền đồng loạt tại ba thành phố (Cửu thiên)."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-km-09",
+      "group": "ky_mon_w02",
+      "sourceQuote": "就中伏吟最為凶，天蓬加著地天蓬。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:624-640",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ky-mon-phuc-ngam",
+        "ky-mon-luc-nghi-kich-hinh"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:624-640",
+        "atomIds": [
+          2033
+        ],
+        "glosses": [
+          {
+            "term": "伏吟",
+            "classicalSense": "Lặp lại trạng thái cũ gây trì trệ, khó bứt phá.",
+            "lexiconPageRef": "ky-mon-phuc-ngam (urn:yi:wikisource:ky-mon-don-giap-co:p1:624-640)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "iteration_stalled == true",
+            "pattern_repeating == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Sao chép y nguyên cấu trúc cũ trong bối cảnh mới khiến sáng kiến đứng im tại chỗ."
+        },
+        "tamMechanism": "Chủ động đổi góc tiếp cận hoặc chia nhỏ thử nghiệm để thoát khỏi vòng lặp bế tắc cũ.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "hung túc",
+          "tinh thần quỷ quái"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "chuyen_mon_sang_tao",
+        "modernExplanation": "Khi một nhóm sáng tạo liên tục chỉnh sửa quanh cùng một ý tưởng mà không tạo được bước tiến mới, cần lưu ý phá thế lặp cũ bằng cách thử một khung giải pháp hoàn toàn khác.",
+        "modernMetaphor": "Giống xe bị kẹt bùn càng đạp ga cùng một góc thì càng lún sâu hơn tại đúng chỗ đó.",
+        "modernExample": "Năm 2026, một đội biên tập tạm dừng sửa lặp bản kịch bản thứ năm và đổi hẳn góc kể chuyện sang đối thoại thực tế nên chốt được phiên bản đạt chỉ số giữ chân cao."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-km-10",
+      "group": "ky_mon_w02",
+      "sourceQuote": "龙走雀投凶矣，为主者不害；虎狂蛇矫凶矣，为客者不害。皆有活诀，不可一例。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p2:1567-1603",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ky-mon-cuu-thien-cuu-dia",
+        "ky-mon-duong-don-am-don"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ky-mon-don-giap-co:p2:1567-1603",
+        "atomIds": [
+          2034
+        ],
+        "glosses": [
+          {
+            "term": "为主/为客",
+            "classicalSense": "Phân biệt vị thế chủ (giữ nền sẵn có) và khách (chủ động mở mới) cùng cách đọc linh hoạt (hoạt quyết).",
+            "lexiconPageRef": "ky-mon-cuu-thien-cuu-dia (urn:yi:wikisource:ky-mon-don-giap-co:p1:1060-1076)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "conflict_role_distinguished == true",
+            "dogmatic_rule == avoided"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Không có quy tắc cứng cào bằng; cùng một tình huống nhưng vai chủ động và bị động cho kết quả khác hẳn."
+        },
+        "tamMechanism": "Xác định rõ vị thế bản thân đang giữ vai chủ nhà ổn định hay khách khởi xướng trước khi chọn cách ứng xử.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "chinh phạt binh gia",
+          "bạch hổ tước đầu"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hon_nhan_gia_dinh_hien_dai",
+        "modernExplanation": "Trong sinh hoạt chung, không thể áp dụng một công thức cứng cho mọi gia đình. Khi có bất đồng, cần xét rõ ai đang là người chịu áp lực chính để điều chỉnh cách trò chuyện linh hoạt.",
+        "modernMetaphor": "Giống dùng chìa khóa đúng với ổ cửa chứ không cố mở mọi ổ bằng cùng một thanh sắt.",
+        "modernExample": "Năm 2026, hai vợ chồng ngừng áp dụng lời khuyên cứng nhắc trên mạng xã hội và thống nhất lại phân công theo đúng thời gian rảnh thực tế từng người nên không khí gia đình nhẹ nhàng hơn."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E7%B5%B1%E5%AE%97",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-km-11",
+      "group": "ky_mon_w02",
+      "sourceQuote": "天網四張無走路一作「路走」，一二網底有路蹤一作「通」。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:1918-1945",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ky-mon-thien-vong-tu-truong"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:1918-1945",
+        "atomIds": [
+          2035
+        ],
+        "glosses": [
+          {
+            "term": "天網四張",
+            "classicalSense": "Giới hạn dày đặc vẫn luôn có kẽ an toàn khi giữ nhịp nhỏ sát nền.",
+            "lexiconPageRef": "ky-mon-thien-vong-tu-truong (urn:yi:wikisource:ky-mon-don-giap-co:p1:1918-1945)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "constraints == dense",
+            "safe_margin_exists == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Giữa môi trường nhiều ràng buộc, hành động nhỏ gọn đúng chuẩn vẫn giữ được lối đi bền bỉ."
+        },
+        "tamMechanism": "Chủ động hạ biên độ mục tiêu trong thời gian bận rộn để giữ chuỗi thói quen khỏe không bị đứt hẳn.",
+        "polarity": "HAI_MAT",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "thiên la địa võng",
+          "đào thoát"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "suc_khoe_nhip_song",
+        "modernExplanation": "Ngay cả khi lịch làm việc dày đặc như bị bủa vây, vẫn luôn có khoảng trống nhỏ để duy trì sức khỏe như mười phút giãn cơ, uống đủ nước hay đi ngủ đúng giờ.",
+        "modernMetaphor": "Giống con đường hẹp vẫn đủ chỗ cho người đi gọn gàng chậm rãi vượt qua an toàn.",
+        "modernExample": "Năm 2026, trong tháng cao điểm khóa sổ cuối năm, một kế toán trưởng vẫn giữ thói quen đi bộ mười lăm phút giờ nghỉ trưa thay vì chờ lúc rảnh mới tập lại từ đầu."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-km-12",
+      "group": "ky_mon_w02",
+      "sourceQuote": "小凶無氣變為吉，大凶無氣卻平平。",
+      "sourceUrn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:1618-1634",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ky-mon-thien-bong-tieu-hung",
+        "ky-mon-thien-phu-tam-co"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:1618-1634",
+        "atomIds": [
+          2036
+        ],
+        "glosses": [
+          {
+            "term": "小凶無氣",
+            "classicalSense": "Yếu tố cản trở giảm mạnh tác hại khi không còn điều kiện tiếp sức.",
+            "lexiconPageRef": "ky-mon-thien-bong-tieu-hung (urn:yi:wikisource:ky-mon-don-giap-co:p1:1618-1634)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "weakness_isolated == true",
+            "context_strength == low"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Nhược điểm hay rào cản không mang nhãn vĩnh viễn; khi hiểu đúng bối cảnh và kiểm soát điều kiện kích hoạt thì tác động xấu hạ về mức an toàn."
+        },
+        "tamMechanism": "Tập trung rèn năng lực nền thay vì lo sợ quá mức trước những môn khó hoặc điểm yếu ban đầu.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "đại hung túc",
+          "tướng soái"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hoc_tap_chuyen_nganh",
+        "modernExplanation": "Một học phần từng gây sợ hãi sẽ không còn đáng ngại khi người học bóc tách điều kiện làm nó khó hiểu và củng cố đúng kiến thức nền còn thiếu.",
+        "modernMetaphor": "Giống cơn gió ngược trở nên nhẹ tênh khi bạn thay đổi góc cánh buồm và giảm diện tích cản.",
+        "modernExample": "Năm 2026, một sinh viên từng e ngại môn kinh tế lượng đã dành hai tuần bổ sung đại số cơ bản nên điểm kiểm tra giữa kỳ cải thiện từ mức trung bình lên loại giỏi."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    }
+  ]
+}
