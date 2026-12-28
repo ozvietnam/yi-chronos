@@ -1,0 +1,2516 @@
+{
+  "schemaVersion": "1.0.0",
+  "orderId": "ORD-2026-12-28-YI-CORPUS-W04",
+  "generatedAt": "2026-12-28",
+  "licenseSpdx": "PUBLIC-DOMAIN",
+  "stats": {
+    "totalCards": 36,
+    "exactPinnedCount": 36,
+    "verifiedCount": 36,
+    "crossFamilyPendingExternalJudgeCount": 36,
+    "domainsCovered": {
+      "cong_viec_quan_tri": 6,
+      "khoi_nghiep_tai_chinh": 6,
+      "chuyen_mon_sang_tao": 6,
+      "hon_nhan_gia_dinh_hien_dai": 6,
+      "suc_khoe_nhip_song": 6,
+      "hoc_tap_chuyen_nganh": 6
+    }
+  },
+  "cards": [
+    {
+      "id": "card-hl4-01",
+      "group": "ha_lac_w04",
+      "sourceQuote": "河圖主全，故極於十，而奇偶之位均。論其實積實，然後\n見其偶贏而奇乏也。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12320-12355",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ha-lac-chu-toan-chu-bien",
+        "ha-lac-he-do"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12320-12355",
+        "atomIds": [
+          5001
+        ],
+        "glosses": [
+          {
+            "term": "河圖",
+            "classicalSense": "Sơ đồ hằng số đầy đủ mười vị trí.",
+            "lexiconPageRef": "ha-lac-he-do (urn:yi:wikisource:ha-lac-tinh-uan:p1:9270-9327)"
+          },
+          {
+            "term": "主全",
+            "classicalSense": "Chế độ cân bằng ổn định nền.",
+            "lexiconPageRef": "ha-lac-chu-toan-chu-bien (urn:yi:wikisource:ha-lac-tinh-uan:p1:12320-12377)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "need_baseline_stability == high",
+            "symmetry_vs_sum_checked == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Giữ số lượng vị trí đối xứng giúp kiến trúc cân đều ở khung tổng thể dù trọng số từng nhóm chênh nhẹ."
+        },
+        "tamMechanism": "Tách riêng kiểm tra đủ vị trí với kiểm tra tổng tải trọng thực tế.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "tế tự",
+          "long mã"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "cong_viec_quan_tri",
+        "modernExplanation": "Khi thiết kế cơ cấu vận hành ổn định, cần giữ đủ các vị trí đối trọng nhưng vẫn phải kiểm tra tổng tải thực tế của từng mảng thay vì chỉ đếm đầu người.",
+        "modernMetaphor": "Giống như cân hai mâm có số khay bằng nhau nhưng vẫn phải cân lại khối lượng thực bên trong mỗi khay.",
+        "modernExample": "Năm 2026, một công ty dịch vụ cân đều số nhân sự ở hai phòng vận hành và kiểm soát nhưng vẫn rà riêng tổng khối lượng hồ sơ nên tránh nghẽn cục bộ."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+        "sourceOcrNote": "Nguyên văn zh.wikisource.org in '論其實積實' [sic: lặp chữ '實' trên bản Wikisource].",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-hl4-02",
+      "group": "ha_lac_w04",
+      "sourceQuote": "洛書主變，故極於九，而其位與實，皆奇贏而偶乏",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12355-12377",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ha-lac-chu-toan-chu-bien",
+        "ha-lac-lac-thu"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12355-12377",
+        "atomIds": [
+          5002
+        ],
+        "glosses": [
+          {
+            "term": "洛書",
+            "classicalSense": "Ma trận chín ô cân bằng động.",
+            "lexiconPageRef": "ha-lac-lac-thu (urn:yi:wikisource:ha-lac-tinh-uan:p1:12234-12274)"
+          },
+          {
+            "term": "主變",
+            "classicalSense": "Chế độ lệch nhẹ kích thích vận động.",
+            "lexiconPageRef": "ha-lac-chu-toan-chu-bien (urn:yi:wikisource:ha-lac-tinh-uan:p1:12320-12377)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "need_iteration_speed == high",
+            "small_imbalance_controlled == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Sự chênh lệch có kiểm soát tạo động lực xoay chuyển và phân bổ lại tài nguyên nhanh hơn thế đứng yên."
+        },
+        "tamMechanism": "Chủ động chấp nhận một độ lệch nhỏ để thúc đẩy sáng kiến thay vì cố cầu toàn tuyệt đối.",
+        "polarity": "HAI_MAT",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "thần quy",
+          "hồng phạm"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "khoi_nghiep_tai_chinh",
+        "modernExplanation": "Trong giai đoạn mở rộng sản phẩm mới, phân bổ lệch có kiểm soát sang mũi nhọn tăng trưởng giúp đội ngũ linh hoạt hơn, nhưng cần giữ biên an toàn không để vỡ cân bằng.",
+        "modernMetaphor": "Giống như vận động viên nghiêng trọng tâm nhẹ về phía trước để tăng tốc mà không bị ngã chúi.",
+        "modernExample": "Năm 2026, một startup phân bổ sáu mươi phần trăm ngân sách thử nghiệm cho sản phẩm lõi thay vì chia đều cho năm ý tưởng nên tìm được nguồn thu ổn định sớm hơn."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-hl4-03",
+      "group": "ha_lac_w04",
+      "sourceQuote": "河圖之虛五與十者，太極也。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:8945-8958",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ha-lac-hu-ngu-thap",
+        "ha-lac-trung-ngu"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:8945-8958",
+        "atomIds": [
+          5003
+        ],
+        "glosses": [
+          {
+            "term": "虛五與十",
+            "classicalSense": "Trung tâm ẩn điều phối vòng ngoài.",
+            "lexiconPageRef": "ha-lac-hu-ngu-thap (urn:yi:wikisource:ha-lac-tinh-uan:p1:8945-8958)"
+          },
+          {
+            "term": "中五",
+            "classicalSense": "Trục cân bằng giao điểm.",
+            "lexiconPageRef": "ha-lac-trung-ngu (urn:yi:wikisource:ha-lac-tinh-uan:p1:11815-11834)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "hidden_core_rules_clear == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Quy luật cốt lõi càng gọn gàng ẩn ở nền thì các nhóm bên ngoài càng phối hợp đồng bộ."
+        },
+        "tamMechanism": "Củng cố bộ nguyên tắc điều hành gốc thay vì can thiệp vụn vào từng thao tác biên.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "bốc phệ",
+          "đại diện"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "chuyen_mon_sang_tao",
+        "modernExplanation": "Hệ thống chuyên môn tốt không cần phơi bày hết quy tắc lõi lên bề mặt; điều cần giữ là tầng tiêu chuẩn nền rõ ràng để mọi hạng mục xoay quanh thống nhất.",
+        "modernMetaphor": "Giống như trục quay nằm khuất bên trong nhưng giữ toàn bộ bánh xe chuyển động tròn trịa.",
+        "modernExample": "Năm 2026, một đội thiết kế rút gọn nguyên tắc nền thành một bộ quy chuẩn ẩn trong thư viện thành phần giúp mười hai dự án giao diện vẫn đồng nhất."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-hl4-04",
+      "group": "ha_lac_w04",
+      "sourceQuote": "自“天地定位”，以至“水火不相射”者，先天之\n為體也。自“帝出乎震”，以至“成言乎艮”者，後天之為用也。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:2640-2692",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ha-lac-tien-thien-vi-the",
+        "ha-lac-hau-thien-vi-dung"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:2640-2692",
+        "atomIds": [
+          5004
+        ],
+        "glosses": [
+          {
+            "term": "先天為體",
+            "classicalSense": "Khung đối xứng nguyên lý nền.",
+            "lexiconPageRef": "ha-lac-tien-thien-vi-the (urn:yi:wikisource:ha-lac-tinh-uan:p1:2640-2667)"
+          },
+          {
+            "term": "後天為用",
+            "classicalSense": "Chu kỳ vận hành thực thi.",
+            "lexiconPageRef": "ha-lac-hau-thien-vi-dung (urn:yi:wikisource:ha-lac-tinh-uan:p1:2667-2692)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "core_principles_linked_to_schedule == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Nền nguyên lý đối xứng (thể) và lịch thực thi theo pha (dụng) bổ trợ hai chiều mới khép kín chu kỳ."
+        },
+        "tamMechanism": "Xây rõ giá trị cốt lõi trước rồi mới xếp trình tự hành động theo từng mùa.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "tế thiên",
+          "đế vương"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hon_nhan_gia_dinh_hien_dai",
+        "modernExplanation": "Trong đời sống gia đình hiện đại, hai vợ chồng cần thống nhất khung nguyên tắc đối trọng (thể) trước khi phân công lịch sinh hoạt cụ thể theo từng giai đoạn (dụng).",
+        "modernMetaphor": "Giống như bản thiết kế kết cấu ngôi nhà đi trước lịch trình dọn dẹp theo từng tuần.",
+        "modernExample": "Năm 2026, một cặp vợ chồng chốt ba nguyên tắc chung về tài chính và thời gian nghỉ rồi mới chia lịch chăm con theo học kỳ nên giảm hẳn tranh cãi lặt vặt."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-hl4-05",
+      "group": "ha_lac_w04",
+      "sourceQuote": "首尾相銜者，一六合七而七繼之，七二合九而九繼之，九四合十\n三而三繼之，三八合十一而一繼之。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12054-12099",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ha-lac-thu-vi-tuong-ham",
+        "ha-lac-am-dung-that-so"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12054-12099",
+        "atomIds": [
+          5005
+        ],
+        "glosses": [
+          {
+            "term": "首尾相銜",
+            "classicalSense": "Đầu ra bước trước nối thành đầu vào bước sau.",
+            "lexiconPageRef": "ha-lac-thu-vi-tuong-ham (urn:yi:wikisource:ha-lac-tinh-uan:p1:12054-12099)"
+          },
+          {
+            "term": "暗用七數",
+            "classicalSense": "Hội tụ kiểm chứng quanh hằng số.",
+            "lexiconPageRef": "ha-lac-am-dung-that-so (urn:yi:wikisource:ha-lac-tinh-uan:p1:12112-12159)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "feedback_loop_active == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Vòng lặp phản hồi nối đuôi giúp mỗi chu kỳ tự hiệu chỉnh bằng dữ liệu dư từ chu kỳ liền trước."
+        },
+        "tamMechanism": "Khép kín vòng phản hồi thay vì để kết quả từng đợt rơi vào quên lãng.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "quy tàng",
+          "thẻ cỏ"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "suc_khoe_nhip_song",
+        "modernExplanation": "Sức khỏe nhịp sống bền vững hình thành khi kết quả nghỉ ngơi và tập luyện của tuần trước trở thành mốc điều chỉnh cường độ cho tuần sau thay vì chạy theo cảm hứng rời rạc.",
+        "modernMetaphor": "Giống như đồng hồ vòng lặp liên tục lấy số đo cuối ngày để chỉnh tốc độ sáng hôm sau.",
+        "modernExample": "Năm 2026, một kỹ sư ghi lại chất lượng giấc ngủ và năng lượng cuối tuần để tự điều chỉnh lịch chạy bộ tuần kế tiếp nên duy trì thói quen suốt cả năm."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-hl4-06",
+      "group": "ha_lac_w04",
+      "sourceQuote": "數往者順，知來者逆，是故易逆數也。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:13947-13964",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ha-lac-dich-nghich-so",
+        "ha-lac-phan-doi-thu-tu"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:13947-13964",
+        "atomIds": [
+          5006
+        ],
+        "glosses": [
+          {
+            "term": "易逆數也",
+            "classicalSense": "Truy ngược từ đích tương lai để chuẩn bị hiện tại.",
+            "lexiconPageRef": "ha-lac-dich-nghich-so (urn:yi:wikisource:ha-lac-tinh-uan:p1:13947-13964)"
+          },
+          {
+            "term": "反對為次序",
+            "classicalSense": "Kiểm tra song song chiều xuôi và ngược.",
+            "lexiconPageRef": "ha-lac-phan-doi-thu-tu (urn:yi:wikisource:ha-lac-tinh-uan:p1:3091-3122)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "future_goal_defined == true",
+            "uncertainty == high"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Đảo chiều suy luận từ kết quả cần đạt về các tiền đề bắt buộc giúp phát hiện sớm lỗ hổng chuẩn bị."
+        },
+        "tamMechanism": "Lập kế hoạch ngược cho mục tiêu lớn thay vì chỉ nối dài thói quen quá khứ.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "chiêm bốc",
+          "quái từ"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hoc_tap_chuyen_nganh",
+        "modernExplanation": "Khi học một chuyên ngành khó, cần giữ trình tự xuôi khi ôn bài cũ nhưng phải cẩn trọng bắt đầu ngược từ đầu ra cần đạt để cắt gọn bước thừa khi lập lộ trình kỹ năng mới.",
+        "modernMetaphor": "Giống như đặt đích đến trên bản đồ rồi lần ngược từng ngã rẽ về đúng điểm xuất phát.",
+        "modernExample": "Năm 2026, một sinh viên y khoa xuất phát ngược từ bộ năng lực thực hành lâm sàng cần có để chọn đúng chuỗi bài đọc và bài tập mỗi tuần."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-hl4-07",
+      "group": "ha_lac_w04",
+      "sourceQuote": "朱子謂其位則太陽一、少陰二、少陽三、太陰四。其數則\n太陽九、少陰八、少陽七、太陰六。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:7241-7283",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ha-lac-tu-tuong-vi-so",
+        "ha-lac-sinh-so"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:7241-7283",
+        "atomIds": [
+          5007
+        ],
+        "glosses": [
+          {
+            "term": "位與數",
+            "classicalSense": "Tách thứ tự vị trí khỏi trọng số thực.",
+            "lexiconPageRef": "ha-lac-tu-tuong-vi-so (urn:yi:wikisource:ha-lac-tinh-uan:p1:7241-7283)"
+          },
+          {
+            "term": "生數",
+            "classicalSense": "Biến gốc tầng nền.",
+            "lexiconPageRef": "ha-lac-sinh-so (urn:yi:wikisource:ha-lac-tinh-uan:p1:12192-12234)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "ordinal_vs_weight_separated == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Tách biệt rõ số thứ tự danh mục và trọng số ảnh hưởng giúp đánh giá ưu tiên chính xác."
+        },
+        "tamMechanism": "Không lấy mã thứ tự hay thâm niên làm thước đo thay cho tác động thực tế.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "quân thần",
+          "lễ chế"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "cong_viec_quan_tri",
+        "modernExplanation": "Trong quản trị dự án, thứ tự xuất hiện của yêu cầu không phản ánh mức độ quan trọng; đội ngũ cần giữ kỷ luật tách rõ cột số thứ tự tiếp nhận khỏi cột trọng số tác động trước khi xếp lịch.",
+        "modernMetaphor": "Giống như số ghế trên tàu không cho biết hành khách nào cần hỗ trợ y tế trước.",
+        "modernExample": "Năm 2026, một quản lý sản phẩm tách cột mã yêu cầu khỏi điểm tác động người dùng nên xử lý dứt điểm ba lỗi nặng thay vì làm lần lượt theo ngày gửi."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-hl4-08",
+      "group": "ha_lac_w04",
+      "sourceQuote": "所謂精者，自然流\n出，不假智性安排；所謂蘊者，包蓄無涯，不遺精粕煨燼。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:2887-2922",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ha-lac-hu-tu-ky-ngung",
+        "ha-lac-tham-ngu-thac-tong"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:2887-2922",
+        "atomIds": [
+          5008
+        ],
+        "glosses": [
+          {
+            "term": "精與蘊",
+            "classicalSense": "Tách nhân nguyên lý lõi và lớp ứng dụng mở rộng.",
+            "lexiconPageRef": "ha-lac-hu-tu-ky-ngung (urn:yi:wikisource:ha-lac-tinh-uan:p1:2887-2922)"
+          },
+          {
+            "term": "參伍錯綜",
+            "classicalSense": "Đối chiếu chéo nhiều chiều.",
+            "lexiconPageRef": "ha-lac-tham-ngu-thac-tong (urn:yi:wikisource:ha-lac-tinh-uan:p1:367-392)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "kernel_separated_from_extensions == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Cô đọng phần lõi bất biến trước rồi mới mở rộng ứng dụng sang nhiều bài toán giúp hệ thống không phình loạn."
+        },
+        "tamMechanism": "Ưu tiên độ sạch của tầng nguyên lý lõi trước khi bổ sung tính năng phụ.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "kinh viện",
+          "tự chương"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "khoi_nghiep_tai_chinh",
+        "modernExplanation": "Khi khởi nghiệp, nhà sáng lập cần giữ gọn lõi giá trị giải quyết một vấn đề thật (tinh) trước khi nhân rộng sang các gói dịch vụ phụ trợ (uẩn) nhằm tránh cháy vốn sớm.",
+        "modernMetaphor": "Giống như xây xong nền móng chịu lực đơn giản trước khi trang trí nội thất từng tầng.",
+        "modernExample": "Năm 2026, một xưởng xuất khẩu giữ chuẩn một quy trình báo giá lõi chính xác trước khi mở thêm hai tuyến vận chuyển mới nên kiểm soát chặt biên lợi nhuận."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-hl4-09",
+      "group": "ha_lac_w04",
+      "sourceQuote": "體無定用，惟變是用。用無定體，惟化是體。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p2:1316-1336",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ha-lac-the-vo-dinh-dung",
+        "ha-lac-tam-tu-tu-nguy"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ha-lac-tinh-uan:p2:1316-1336",
+        "atomIds": [
+          5009
+        ],
+        "glosses": [
+          {
+            "term": "體無定用",
+            "classicalSense": "Nền tảng linh hoạt tái phân vai theo bối cảnh.",
+            "lexiconPageRef": "ha-lac-the-vo-dinh-dung (urn:yi:wikisource:ha-lac-tinh-uan:p2:1316-1336)"
+          },
+          {
+            "term": "四時四維",
+            "classicalSense": "Khung bốn mùa và bốn trục.",
+            "lexiconPageRef": "ha-lac-tam-tu-tu-nguy (urn:yi:wikisource:ha-lac-tinh-uan:p2:85-123)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "context_shifted == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Tách công năng khỏi hình thức cố định giúp chuyên môn nhanh chóng chuyển hóa khi công nghệ đổi nhịp."
+        },
+        "tamMechanism": "Giữ năng lực gốc nhưng luôn sẵn sàng tái ghép cách dùng theo bài toán mới.",
+        "polarity": "HAI_MAT",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "đại phu",
+          "sĩ tộc"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "chuyen_mon_sang_tao",
+        "modernExplanation": "Người làm chuyên môn sáng tạo không nên tự đóng khung trong một công cụ duy nhất; giá trị nằm ở khả năng tái ứng dụng tư duy gốc vào định dạng mới khi thị trường thay đổi.",
+        "modernMetaphor": "Giống như một nhạc cụ có thể tham gia dàn nhạc giao hưởng hoặc bản thu tối giản tùy không gian biểu diễn.",
+        "modernExample": "Năm 2026, một biên kịch chuyển bộ kỹ năng cấu trúc nhịp từ video dài sang kịch bản tương tác ngắn mà vẫn giữ nguyên chiều sâu nội dung."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-hl4-10",
+      "group": "ha_lac_w04",
+      "sourceQuote": "謂其能以一心觀萬心，一身觀萬身，一物觀萬物，一世觀萬世者焉。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p2:1574-1604",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ha-lac-di-nhat-tam-quan-van-tam",
+        "ha-lac-tu-phu"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ha-lac-tinh-uan:p2:1574-1604",
+        "atomIds": [
+          5010
+        ],
+        "glosses": [
+          {
+            "term": "以一心觀萬心",
+            "classicalSense": "Hiểu sâu bản chất chung để thấu suốt số đông.",
+            "lexiconPageRef": "ha-lac-di-nhat-tam-quan-van-tam (urn:yi:wikisource:ha-lac-tinh-uan:p2:1574-1604)"
+          },
+          {
+            "term": "四府",
+            "classicalSense": "Chu kỳ bốn kho chức năng.",
+            "lexiconPageRef": "ha-lac-tu-phu (urn:yi:wikisource:ha-lac-tinh-uan:p2:2328-2357)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "empathy_grounded_in_evidence == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Thấu hiểu quy luật tâm lý chung giúp dự đoán phản ứng của người đối diện nhẹ nhàng và ít định kiến hơn."
+        },
+        "tamMechanism": "Lắng nghe từ trải nghiệm chung thay vì phán xét theo góc nhìn hẹp.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "thánh vương",
+          "quân thần"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hon_nhan_gia_dinh_hien_dai",
+        "modernExplanation": "Trong gia đình hiện đại, đặt mình vào nhịp áp lực tương đồng của bạn đời giúp giải tỏa căng thẳng nhanh hơn nhiều so với tranh luận xem ai đúng ai sai từng câu chữ.",
+        "modernMetaphor": "Giống như nhìn qua cùng một chiếc kính cân đối thay vì hai lăng kính lệch tiêu cự.",
+        "modernExample": "Năm 2026, hai vợ chồng thống nhất dành mười lăm phút mỗi tối đổi vai lắng nghe góc nhìn của nhau về việc nhà nên bầu không khí nhẹ nhàng rõ rệt."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-hl4-11",
+      "group": "ha_lac_w04",
+      "sourceQuote": "以不可得知而知之，是謂妄知也。以不可得言而言之，是謂妄言也。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p2:1849-1879",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ha-lac-vong-tri-vong-ngon",
+        "ha-lac-vo-tam-qua"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ha-lac-tinh-uan:p2:1849-1879",
+        "atomIds": [
+          5011
+        ],
+        "glosses": [
+          {
+            "term": "妄知妄言",
+            "classicalSense": "Phán chắc vượt ngoài giới hạn chứng cứ.",
+            "lexiconPageRef": "ha-lac-vong-tri-vong-ngon (urn:yi:wikisource:ha-lac-tinh-uan:p2:1849-1879)"
+          },
+          {
+            "term": "無心過",
+            "classicalSense": "Kiểm soát sai lệch từ động cơ.",
+            "lexiconPageRef": "ha-lac-vo-tam-qua (urn:yi:wikisource:ha-lac-tinh-uan:p3:1204-1224)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "claim_exceeds_evidence == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Dừng khẳng định khi thiếu bằng chứng ngăn chặn quyết định sai lầm dây chuyền và bảo vệ uy tín."
+        },
+        "tamMechanism": "Gắn nhãn rõ điều chưa biết để tránh ảo giác chắc chắn giả tạo.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "quỷ thần",
+          "chiêm nghiệm"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "suc_khoe_nhip_song",
+        "modernExplanation": "Với sức khỏe cá nhân, không nên tự chẩn đoán hay tin theo mẹo truyền miệng thiếu kiểm chứng; kỷ luật tách rõ điều đã đo được và điều chưa biết giúp bảo vệ cơ thể an toàn.",
+        "modernMetaphor": "Giống như đèn báo vùng mờ trên kính lái nhắc giảm tốc thay vì đạp ga đoán đường.",
+        "modernExample": "Năm 2026, khi thấy chỉ số mệt mỏi kéo dài chưa rõ nguyên nhân, một quản lý đặt lịch khám chuyên khoa thay vì tự mua thực phẩm chức năng theo quảng cáo mạng."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-hl4-12",
+      "group": "ha_lac_w04",
+      "sourceQuote": "夫天下將治，則人必尚行也。天下將亂，則人必尚言也。尚行，則篤實之風行焉。尚言，則詭譎之風行焉。",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p3:959-1006",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "ha-lac-thuong-hanh-ngon",
+        "ha-lac-thoi-huu-tieu-truong"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ha-lac-tinh-uan:p3:959-1006",
+        "atomIds": [
+          5012
+        ],
+        "glosses": [
+          {
+            "term": "尚行尚言",
+            "classicalSense": "Ưu tiên thực thi hay sa vào lời hoa mỹ.",
+            "lexiconPageRef": "ha-lac-thuong-hanh-ngon (urn:yi:wikisource:ha-lac-tinh-uan:p3:959-984)"
+          },
+          {
+            "term": "時有消長",
+            "classicalSense": "Chu kỳ lên xuống đòi hỏi chỉnh quy chế.",
+            "lexiconPageRef": "ha-lac-thoi-huu-tieu-truong (urn:yi:wikisource:ha-lac-tinh-uan:p2:4946-4978)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "action_vs_rhetoric_imbalance == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Đánh giá bằng kết quả kiểm chứng thật tạo động lực trung thực, còn chấm điểm bằng lời nói hay đẩy văn hóa sang hình thức."
+        },
+        "tamMechanism": "Đặt tiêu chí chứng minh bằng hành động cụ thể trước mọi lời hứa.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "vương bá",
+          "triều đình"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hoc_tap_chuyen_nganh",
+        "modernExplanation": "Trong học tập chuyên ngành, cần giữ thói quen thực hành giải bài và kiểm chứng sản phẩm thật để tránh sa vào ghi chú đẹp hay thảo luận lý thuyết suông.",
+        "modernMetaphor": "Giống như đánh giá thợ mộc bằng chiếc bàn đứng vững thay vì bài thuyết trình về gỗ.",
+        "modernExample": "Năm 2026, một nhóm học lập trình bắt buộc mỗi thành viên nộp một công cụ chạy thật cuối tuần thay vì chỉ nộp tóm tắt bài giảng."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-pt-01",
+      "group": "phong_thuy_w04",
+      "sourceQuote": "宅外之风水为外气，宅内之方隅门路为内气，内外合元，方为吉宅。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:587-617",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "phong-thuy-noi-khi-ngoai-khi",
+        "phong-thuy-ngu-yeu-cuc"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:587-617",
+        "atomIds": [
+          5013
+        ],
+        "glosses": [
+          {
+            "term": "內氣與外氣",
+            "classicalSense": "Đồng bộ vi khí hậu ngoài và luồng lưu thông trong.",
+            "lexiconPageRef": "phong-thuy-noi-khi-ngoai-khi (urn:yi:wikisource:duong-trach-phong-thuy-co:p2:579-617)"
+          },
+          {
+            "term": "陽宅立局",
+            "classicalSense": "Bố cục tổng thể khu đất.",
+            "lexiconPageRef": "phong-thuy-ngu-yeu-cuc (urn:yi:wikisource:duong-trach-phong-thuy-co:p2:688-709)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "external_and_internal_flow_aligned == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Phối hợp hướng gió, ánh sáng bên ngoài với cách bố trí cửa và lối đi bên trong tạo trải nghiệm thoải mái tự nhiên."
+        },
+        "tamMechanism": "Khảo sát môi trường xung quanh trước rồi mới vẽ sơ đồ nội thất.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "âm trạch",
+          "bát cung thần"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "cong_viec_quan_tri",
+        "modernExplanation": "Khi bố trí văn phòng làm việc, việc đón ánh sáng và giảm ồn từ đường phố bên ngoài cần ăn khớp với vị trí sảnh đón và phòng họp bên trong để toàn đội tập trung bền vững.",
+        "modernMetaphor": "Giống như điều chỉnh cánh buồm nội bộ đúng theo hướng gió thực sự của vùng biển bên ngoài.",
+        "modernExample": "Năm 2026, một công ty chuyển phòng họp kính ra khỏi phía nắng gắt hướng tây và mở dãy bàn chung về phía cây xanh phía đông nên tiết kiệm hẳn chi phí làm mát."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-pt-02",
+      "group": "phong_thuy_w04",
+      "sourceQuote": "门若开多，必随宅形变气，不若一门得运\n之为美。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:917-940",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "phong-thuy-mon-vi-trach-khau",
+        "phong-thuy-trach-hinh-trach-the"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:917-940",
+        "atomIds": [
+          5014
+        ],
+        "glosses": [
+          {
+            "term": "門為宅口",
+            "classicalSense": "Cửa là điểm kiểm soát lưu thông.",
+            "lexiconPageRef": "phong-thuy-mon-vi-trach-khau (urn:yi:wikisource:duong-trach-phong-thuy-co:p2:832-845)"
+          },
+          {
+            "term": "宅形與宅體",
+            "classicalSense": "Quan hệ đặc và rỗng.",
+            "lexiconPageRef": "phong-thuy-trach-hinh-trach-the (urn:yi:wikisource:duong-trach-phong-thuy-co:p2:27-35)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "excess_entry_points == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Quá nhiều lối vào phân tán làm giảm hiệu quả kiểm soát luồng khí, nhiệt, tiếng ồn và an ninh."
+        },
+        "tamMechanism": "Thu gọn điểm tiếp nhận chính rõ ràng để giữ ổn định vận hành.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "phong thần",
+          "trấn trạch"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "khoi_nghiep_tai_chinh",
+        "modernExplanation": "Trong cửa hàng bán lẻ hoặc kho hàng nhỏ, mở quá nhiều cửa giao dịch tùy tiện vừa thất thoát nhiệt điều hòa vừa khó kiểm soát thất thoát; một luồng đón chính mạch lạc giúp tăng hiệu quả.",
+        "modernMetaphor": "Giống như trạm kiểm soát chỉ mở đúng một cổng chính có phân luồng rõ ràng thay vì đục rào bốn phía.",
+        "modernExample": "Năm 2026, một cửa hàng đồ gia dụng gộp ba lối ra vào phụ về một cửa đón chính kèm hành lang trả hàng riêng nên giảm đáng kể nhầm lẫn đơn hàng."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-pt-03",
+      "group": "phong_thuy_w04",
+      "sourceQuote": "峤在\n煞方，宜近不宜远，近则能回风而反旺气，又能止定煞气，远则变成本宫之煞矣。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:1203-1242",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "phong-thuy-kieu-tinh",
+        "phong-thuy-phu-khi"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:1203-1242",
+        "atomIds": [
+          5015
+        ],
+        "glosses": [
+          {
+            "term": "嶠",
+            "classicalSense": "Khối cao chắn gió phản hướng.",
+            "lexiconPageRef": "phong-thuy-kieu-tinh (urn:yi:wikisource:duong-trach-phong-thuy-co:p2:1182-1231)"
+          },
+          {
+            "term": "浮氣",
+            "classicalSense": "Dòng không khí bề mặt.",
+            "lexiconPageRef": "phong-thuy-phu-khi (urn:yi:wikisource:duong-trach-phong-thuy-co:p2:1564-1605)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "wind_exposure_high == true",
+            "tall_buffer_positioned == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Vật cản cao đặt sát phía đón gió mạnh hoặc nguồn ồn sẽ hãm lực xung kích và bảo vệ khoảng sân sau."
+        },
+        "tamMechanism": "Đánh giá khoảng cách vật cản theo hướng gió nắng thực tế thay vì sợ chung mọi khối cao.",
+        "polarity": "HAI_MAT",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "tụ linh",
+          "quỷ khí"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "chuyen_mon_sang_tao",
+        "modernExplanation": "Người làm kiến trúc không nên xem mọi nhà cao tầng hay hàng cây lớn kế bên là bất lợi; nếu đặt đúng hướng gió mùa lạnh hoặc hướng nắng gắt buổi chiều, chúng trở thành lá chắn tiết kiệm năng lượng.",
+        "modernMetaphor": "Giống như đặt tấm chắn gió ngay sát mép bếp ngoài trời thay vì đặt cách xa hàng chục mét.",
+        "modernExample": "Năm 2026, một xưởng thiết kế trồng dải tre và lắp vách tiêu âm sát mép đường lớn nên độ ồn trong studio giảm gần một phần ba."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-pt-04",
+      "group": "phong_thuy_w04",
+      "sourceQuote": "或在山形一空三闭则吉，三空一闭则凶。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:1341-1359",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "phong-thuy-nhat-khong-tam-be",
+        "phong-thuy-son-hoa-huyen-vu"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:1341-1359",
+        "atomIds": [
+          5016
+        ],
+        "glosses": [
+          {
+            "term": "一空三閉",
+            "classicalSense": "Ba mặt che chắn một mặt mở thoáng.",
+            "lexiconPageRef": "phong-thuy-nhat-khong-tam-be (urn:yi:wikisource:duong-trach-phong-thuy-co:p2:1341-1359)"
+          },
+          {
+            "term": "玄武",
+            "classicalSense": "Điểm tựa hậu phương.",
+            "lexiconPageRef": "phong-thuy-son-hoa-huyen-vu (urn:yi:wikisource:duong-trach-phong-thuy-co:p5:1328-1360)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "shelter_vs_openness_balanced == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Sự kết hợp điểm tựa phía sau, che chắn hai bên và tầm nhìn mở phía trước tối ưu cảm giác an toàn tâm lý."
+        },
+        "tamMechanism": "Chừa đủ mặt mở lấy sáng và gió nhưng tránh phơi trống cả ba phía.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "đại quan",
+          "hoàng thành"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hon_nhan_gia_dinh_hien_dai",
+        "modernExplanation": "Trong căn hộ gia đình hiện đại, góc sinh hoạt hoặc bàn học có tường kín nâng đỡ sau lưng, kệ gọn hai bên và mở hướng ra cửa sổ thoáng sáng giúp các thành viên thư giãn dễ hơn.",
+        "modernMetaphor": "Giống như chiếc ghế tựa ôm nhẹ hai bên nhưng mở rộng tầm nhìn về phía trước.",
+        "modernExample": "Năm 2026, một gia đình xoay bàn học con quay lưng về tường vững và hướng ra ban công nhiều ánh sáng nên thời gian con tập trung tự học tăng rõ rệt."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-pt-05",
+      "group": "phong_thuy_w04",
+      "sourceQuote": "房居前面兴中上，后面为房利下元；此是移宫灾气法，逐年移住始安然。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p3:1276-1308",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "phong-thuy-di-cung-dich-khi",
+        "phong-thuy-thien-quang-phong-sac"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p3:1276-1308",
+        "atomIds": [
+          5017
+        ],
+        "glosses": [
+          {
+            "term": "移宮換氣",
+            "classicalSense": "Luân chuyển công năng phòng theo giai đoạn.",
+            "lexiconPageRef": "phong-thuy-di-cung-dich-khi (urn:yi:wikisource:duong-trach-phong-thuy-co:p3:1276-1308)"
+          },
+          {
+            "term": "天光風色",
+            "classicalSense": "Đánh giá nơi ánh trời rọi vào.",
+            "lexiconPageRef": "phong-thuy-thien-quang-phong-sac (urn:yi:wikisource:duong-trach-phong-thuy-co:p3:1655-1671)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "seasonal_light_shift == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Chủ động đổi vị trí sinh hoạt chính theo mùa nóng lạnh và giai đoạn sử dụng tối ưu tiện nghi mà không tốn chi phí phá dỡ."
+        },
+        "tamMechanism": "Dùng giải pháp đổi công năng linh hoạt trước khi tính chuyện chuyển nhà hay sửa lớn.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "trạch thần",
+          "hoàng phong"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "suc_khoe_nhip_song",
+        "modernExplanation": "Để bảo vệ giấc ngủ và nhịp sinh học, có thể luân phiên khu nghỉ ngơi giữa phòng thoáng mát mùa hè và phòng ấm kín gió mùa đông thay vì phụ thuộc hoàn toàn vào điều hòa.",
+        "modernMetaphor": "Giống như thay đổi vị trí ngồi ngoài hiên theo bóng râm của từng mùa trong năm.",
+        "modernExample": "Năm 2026, một người làm việc tại nhà chuyển bàn máy tính sang phòng hướng nam vào mùa đông và phòng hướng bắc mùa hè nên giảm đau mỏi mắt và ngủ sâu hơn."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97",
+        "sourceOcrNote": "Nguyên văn zh.wikisource.org in '移宫灾气法' [sic: OCR/khắc sai từ '移宫换气法'].",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-pt-06",
+      "group": "phong_thuy_w04",
+      "sourceQuote": "天光落处看风色，此事精微莫显扬；",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p3:1655-1671",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "phong-thuy-thien-quang-phong-sac",
+        "phong-thuy-thu-thuy"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p3:1655-1671",
+        "atomIds": [
+          5018
+        ],
+        "glosses": [
+          {
+            "term": "天光風色",
+            "classicalSense": "Quan sát giao điểm ánh sáng và đối lưu.",
+            "lexiconPageRef": "phong-thuy-thien-quang-phong-sac (urn:yi:wikisource:duong-trach-phong-thuy-co:p3:1655-1671)"
+          },
+          {
+            "term": "收水",
+            "classicalSense": "Điều tiết độ ẩm và cảnh quan.",
+            "lexiconPageRef": "phong-thuy-thu-thuy (urn:yi:wikisource:duong-trach-phong-thuy-co:p2:527-546)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "daylight_and_airflow_measured == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Chất lượng ánh sáng tự nhiên và tốc độ gió tại vùng sinh hoạt là thước đo thực chứng trực tiếp nhất của không gian."
+        },
+        "tamMechanism": "Đo trực tiếp độ rọi, độ ẩm và thông gió thay vì suy đoán từ lý thuyết trừu tượng.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "tiên cảnh",
+          "chân quyết"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hoc_tap_chuyen_nganh",
+        "modernExplanation": "Một góc đọc sách hay phòng học đạt chuẩn cần được khảo sát trực tiếp ngay nơi ánh sáng rọi xuống vào nhiều giờ trong ngày để tránh chói màn hình hoặc luồng gió điều hòa phả thẳng vào cổ.",
+        "modernMetaphor": "Giống như kiểm tra chất lượng đất bằng cách sờ trực tiếp độ ẩm chứ không chỉ đọc bản đồ.",
+        "modernExample": "Năm 2026, một thư viện cộng đồng đo lại độ rọi tự nhiên tại từng bàn đọc rồi bổ sung rèm tán sáng giúp người học đọc liên tục hai giờ không mỏi mắt."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-pt-07",
+      "group": "phong_thuy_w04",
+      "sourceQuote": "乘風則散，界水則止諸條，亦多明白簡當。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p4:558-577",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "phong-thuy-thua-phong-gioi-thuy",
+        "phong-thuy-thua-sinh-khi"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p4:558-577",
+        "atomIds": [
+          5019
+        ],
+        "glosses": [
+          {
+            "term": "乘風界水",
+            "classicalSense": "Gió mạnh làm tán khí, mặt nước giúp hãm và giữ.",
+            "lexiconPageRef": "phong-thuy-thua-phong-gioi-thuy (urn:yi:wikisource:duong-trach-phong-thuy-co:p4:532-577)"
+          },
+          {
+            "term": "生氣",
+            "classicalSense": "Vi khí hậu ổn định.",
+            "lexiconPageRef": "phong-thuy-thua-sinh-khi (urn:yi:wikisource:duong-trach-phong-thuy-co:p4:1060-1092)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "microclimate_boundary_needed == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Luồng gió xiết cuốn đi sự ổn định nhiệt ẩm, còn dải đệm mặt nước hoặc cây xanh giúp giữ vi khí hậu dịu lại."
+        },
+        "tamMechanism": "Thiết kế ranh giới cản gió lùa nhưng vẫn đảm bảo trao đổi không khí sạch liên tục.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "âm trạch",
+          "tổ tiên ban phúc"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "cong_viec_quan_tri",
+        "modernExplanation": "Trong khuôn viên văn phòng hoặc khu nghỉ ngoài trời, cần chủ động cân bằng bằng hành lang chắn gió hướng bắc và khoảng cây xanh thấp phía trước để tránh gió lùa gắt.",
+        "modernMetaphor": "Giống như mặt hồ lặng giúp làm chậm và hạ nhiệt cơn gió khô thổi ngang.",
+        "modernExample": "Năm 2026, một khu coworking sân vườn bổ sung hàng cây bụi chắn gió hành lang và bồn nước nhỏ nên nhiệt độ khu ngồi giảm đều ba độ vào buổi trưa."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-pt-08",
+      "group": "phong_thuy_w04",
+      "sourceQuote": "剝換方知骨氣真，剝換不真皆不是。一剝一換大生小，從大剝小最奇異。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:1859-1891",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "phong-thuy-bac-hoan",
+        "phong-thuy-la-thanh"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:1859-1891",
+        "atomIds": [
+          5020
+        ],
+        "glosses": [
+          {
+            "term": "剝換",
+            "classicalSense": "Chuyển bậc từ quy mô lớn xuống tinh gọn.",
+            "lexiconPageRef": "phong-thuy-bac-hoan (urn:yi:wikisource:duong-trach-phong-thuy-co:p5:1859-1891)"
+          },
+          {
+            "term": "羅城",
+            "classicalSense": "Vành đai bảo vệ ngoại vi.",
+            "lexiconPageRef": "phong-thuy-la-thanh (urn:yi:wikisource:duong-trach-phong-thuy-co:p5:781-797)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "scale_transition_needed == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Chuỗi giảm cấp nhiều tầng làm dịu xung lực lớn trước khi chạm vào hệ thống lõi nhạy cảm."
+        },
+        "tamMechanism": "Không đẩy thẳng tải lượng hoặc tiếng ồn cực đại vào sát khu vực xử lý tinh.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "hoàng triều",
+          "đế đô"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "khoi_nghiep_tai_chinh",
+        "modernExplanation": "Một doanh nghiệp mở rộng quy mô cần xây các tầng trung gian (chính sách phân quyền, phòng đệm chăm sóc khách hàng) để chuyển hóa áp lực từ thị trường lớn xuống đội sản xuất gọn nhẹ.",
+        "modernMetaphor": "Giống như hệ thống bậc thang giảm tốc trước khi tàu lớn cặp vào bến gỗ nhỏ.",
+        "modernExample": "Năm 2026, một xưởng thương mại điện tử đặt khâu phân loại đơn hàng làm lớp đệm giữa kênh bán sỉ và đội đóng gói lẻ nên lỗi giao nhầm giảm mạnh."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-pt-09",
+      "group": "phong_thuy_w04",
+      "sourceQuote": "或為關峽似龍形，正身潛在峽中行。時師多向峽中覓，不識真龍斷續情。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:1377-1409",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "phong-thuy-quan-hiep",
+        "phong-thuy-thuy-khau"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:1377-1409",
+        "atomIds": [
+          5021
+        ],
+        "glosses": [
+          {
+            "term": "關峽",
+            "classicalSense": "Eo thắt trung chuyển không phải điểm dừng.",
+            "lexiconPageRef": "phong-thuy-quan-hiep (urn:yi:wikisource:duong-trach-phong-thuy-co:p5:1377-1409)"
+          },
+          {
+            "term": "水口",
+            "classicalSense": "Nút thu hẹp điều tiết lưu lượng.",
+            "lexiconPageRef": "phong-thuy-thuy-khau (urn:yi:wikisource:duong-trach-phong-thuy-co:p5:2082-2130)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "chokepoint_misused_as_workspace == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "XUNG_KICH",
+          "description": "Đặt hoạt động cốt lõi ngay tại cổ chai chịu lưu lượng dồn ép sẽ khiến cả người lẫn luồng đi đều hao tổn."
+        },
+        "tamMechanism": "Phân tách khu trung chuyển khỏi khu cần sự yên tĩnh và độ chính xác cao.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "tầm long",
+          "chân huyệt"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "chuyen_mon_sang_tao",
+        "modernExplanation": "Trong studio thiết kế hay xưởng kỹ thuật, cần cẩn trọng tránh đặt bàn đòi hỏi tập trung sâu ngay tại lối hành lang nối phòng ban; vùng cổ chai chỉ phục vụ lưu thông nhanh.",
+        "modernMetaphor": "Giống như không ai đặt bàn làm việc ngay chính giữa cầu vượt đi bộ giờ cao điểm.",
+        "modernExample": "Năm 2026, một phòng lab phần mềm dời máy chủ ồn và bàn trực khỏi lối nối hai sảnh sang buồng kỹ thuật riêng giúp kỹ sư bớt gián đoạn hơn hẳn."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-pt-10",
+      "group": "phong_thuy_w04",
+      "sourceQuote": "真氣聚處看明堂，明堂裏面要平陽。明堂裏面停豬水，第一寬平始為貴。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:7447-7479",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "phong-thuy-minh-duong",
+        "phong-thuy-binh-duong-long"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:7447-7479",
+        "atomIds": [
+          5022
+        ],
+        "glosses": [
+          {
+            "term": "明堂",
+            "classicalSense": "Khoảng đệm phẳng rộng phía trước.",
+            "lexiconPageRef": "phong-thuy-minh-duong (urn:yi:wikisource:duong-trach-phong-thuy-co:p5:7447-7479)"
+          },
+          {
+            "term": "平洋龍法",
+            "classicalSense": "Đọc dòng nước vùng phẳng.",
+            "lexiconPageRef": "phong-thuy-binh-duong-long (urn:yi:wikisource:duong-trach-phong-thuy-co:p5:733-765)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "entry_buffer_spacious == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Khoảng không đệm rộng phẳng ngay trước cửa đón giảm áp lực trực diện và tạo sự thoải mái chuyển tiếp."
+        },
+        "tamMechanism": "Giữ gọn gàng sảnh trước, không chất đồ bít kín lối đón.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "công khanh",
+          "phủ đệ"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hon_nhan_gia_dinh_hien_dai",
+        "modernExplanation": "Trong tổ ấm đô thị, giữ khoảng đệm thông thoáng ngay sau cửa chính giúp cả nhà có nhịp thở thư giãn khi đi làm về thay vì va ngay vào đống đồ đạc bừa bộn.",
+        "modernMetaphor": "Giống như hành lang nghỉ ngắn giữa ngoài phố đông và phòng khách ấm cúng.",
+        "modernExample": "Năm 2026, một gia đình dọn bỏ tủ lớn che chắn ngay lối vào căn hộ và thay bằng tủ giày thấp gọn giúp cảm giác không gian rộng sáng gấp đôi."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+        "sourceOcrNote": "Nguyên văn zh.wikisource.org in '停豬水' [sic: OCR lệch từ '停瀦水'].",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-pt-11",
+      "group": "phong_thuy_w04",
+      "sourceQuote": "山管山兮水管水，此是陰陽不待言。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p6:186-202",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "phong-thuy-son-quan-son-thuy-quan-thuy",
+        "phong-thuy-tinh-am-tinh-duong"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p6:186-202",
+        "atomIds": [
+          5023
+        ],
+        "glosses": [
+          {
+            "term": "山管山水管水",
+            "classicalSense": "Tách riêng phần tĩnh và phần động.",
+            "lexiconPageRef": "phong-thuy-son-quan-son-thuy-quan-thuy (urn:yi:wikisource:duong-trach-phong-thuy-co:p6:186-202)"
+          },
+          {
+            "term": "淨陰淨陽",
+            "classicalSense": "Nhất quán thuộc tính tại điểm nối lõi.",
+            "lexiconPageRef": "phong-thuy-tinh-am-tinh-duong (urn:yi:wikisource:duong-trach-phong-thuy-co:p6:462-478)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "static_and_dynamic_layers_decoupled == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Mỗi tầng tĩnh (nền tảng) và động (lưu thông) chịu cơ chế quản lý khác nhau nên cần tách rõ khi chẩn đoán lỗi."
+        },
+        "tamMechanism": "Không lấy thay đổi luồng đi tạm thời để che lấp khiếm khuyết kết cấu gốc.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "hình gia",
+          "la kinh"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "suc_khoe_nhip_song",
+        "modernExplanation": "Khi cải thiện sức khỏe giấc ngủ, cần kiểm soát tách riêng yếu tố tĩnh (đệm, ánh sáng, độ ồn phòng ngủ) với yếu tố động (giờ ăn tối, lịch tập luyện) để điều chỉnh đúng chỗ đang trục trặc.",
+        "modernMetaphor": "Giống như tách riêng khung gầm xe ổn định khỏi hệ thống bơm nhiên liệu luân chuyển.",
+        "modernExample": "Năm 2026, một người bị khó ngủ chỉnh lại đồng thời độ tối rèm phòng (tĩnh) và giờ ngừng màn hình (động) nên cải thiện chất lượng giấc ngủ rõ rệt."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-pt-12",
+      "group": "phong_thuy_w04",
+      "sourceQuote": "生入剋入爲進神，生出剋出爲退神。進神宜進家資旺，若還退時家不興。退神宜退亦同旺，若還進時主官刑。",
+      "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p6:803-851",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "phong-thuy-tien-than-thoai-than",
+        "phong-thuy-sinh-vuong"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p6:803-851",
+        "atomIds": [
+          5024
+        ],
+        "glosses": [
+          {
+            "term": "進神與退神",
+            "classicalSense": "Phân biệt luồng nạp vào và luồng xả ra.",
+            "lexiconPageRef": "phong-thuy-tien-than-thoai-than (urn:yi:wikisource:duong-trach-phong-thuy-co:p6:803-851)"
+          },
+          {
+            "term": "生旺",
+            "classicalSense": "Trạng thái hợp pha thời vận.",
+            "lexiconPageRef": "phong-thuy-sinh-vuong (urn:yi:wikisource:duong-trach-phong-thuy-co:p6:478-494)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "intake_and_exhaust_directional == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Đường nạp thông suốt đi cùng đường xả đúng chiều giữ hệ thống cân bằng và không tích tụ độc hại."
+        },
+        "tamMechanism": "Tôn trọng vai trò của luồng thoái và đào thải đúng lúc.",
+        "polarity": "HAI_MAT",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "quan hình",
+          "công khanh"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hoc_tap_chuyen_nganh",
+        "modernExplanation": "Trong học tập nghiên cứu, quá trình tiếp nhận kiến thức mới (nạp) phải đi kèm quá trình tổng kết, sàng lọc bỏ tài liệu lỗi thời (xả) để tư duy luôn thông suốt và sắc bén.",
+        "modernMetaphor": "Giống như căn phòng vừa cần cửa sổ đón khí tươi vừa cần ống xả thoát hơi nóng.",
+        "modernExample": "Năm 2026, một nhóm nghiên cứu định kỳ cuối tháng xóa bỏ các ghi chú trùng lặp và chốt bản tổng hợp ngắn giúp tìm lại tài liệu nhanh gấp ba lần."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-tn-01",
+      "group": "trach_nhat_w04",
+      "sourceQuote": "建宜出行收嫁娶，定直冠帶滿修倉，\n破除療病執宜捕，危本安床開葬良，\n成開作所成交吉，平乃作事總平常。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:39095-39145",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "trach-nhat-thap-nhi-kien-tinh",
+        "trach-nhat-hoang-hac-dao"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:39095-39145",
+        "atomIds": [
+          5025
+        ],
+        "glosses": [
+          {
+            "term": "十二建星",
+            "classicalSense": "Mười hai nhãn nhịp hành động luân phiên.",
+            "lexiconPageRef": "trach-nhat-thap-nhi-kien-tinh (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:47042-47055)"
+          },
+          {
+            "term": "黃黑道",
+            "classicalSense": "Phân nhóm thuận mở và thận trọng.",
+            "lexiconPageRef": "trach-nhat-hoang-hac-dao (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:39059-39083)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "task_type_matched_to_cycle_phase == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Gắn đúng tính chất công việc với đúng pha trong chu kỳ (khởi tạo, dọn dẹp, ổn định, chốt sổ) giảm ma sát chuyển đổi."
+        },
+        "tamMechanism": "Chọn đúng nhịp việc phù hợp thay vì dồn mọi việc nặng vào cùng một ngày.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "quán đái",
+          "táng lễ"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "cong_viec_quan_tri",
+        "modernExplanation": "Trong quản trị nhóm, không nên xếp cùng lúc việc mở dự án mới, dọn lỗi tồn và tổng kết đóng sổ trong một buổi; chia theo nhịp ngày chuyên biệt giúp chất lượng đồng đều hơn.",
+        "modernMetaphor": "Giống như phân lịch tuần rõ ngày gieo hạt, ngày nhổ cỏ và ngày thu hoạch.",
+        "modernExample": "Năm 2026, một đội kỹ thuật chốt thứ hai lập kế hoạch, thứ tư xử lý nợ kỹ thuật và thứ sáu phát hành gọn nên tỷ lệ lỗi quay lại giảm rõ."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-tn-02",
+      "group": "trach_nhat_w04",
+      "sourceQuote": "四離日　春分，秋分，夏至，冬至，俱前一日。\n四絕日　立春，立夏，立秋，立冬，俱前一日。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:27315-27358",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "trach-nhat-tu-ly-tu-tuyet",
+        "trach-nhat-dung-nhat-phap"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:27315-27358",
+        "atomIds": [
+          5026
+        ],
+        "glosses": [
+          {
+            "term": "四離四絕",
+            "classicalSense": "Tám ngày giáp ranh chuyển giao mùa.",
+            "lexiconPageRef": "trach-nhat-tu-ly-tu-tuyet (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:27315-27358)"
+          },
+          {
+            "term": "用日法",
+            "classicalSense": "Đánh giá theo nền mùa.",
+            "lexiconPageRef": "trach-nhat-dung-nhat-phap (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:50084-50118)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "season_transition_boundary == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Mốc giáp ranh hai mùa hay hai quý thường biến động nhiều nên hợp rà soát an toàn hơn là tung thay đổi lớn."
+        },
+        "tamMechanism": "Tạm đóng băng các thay đổi mạo hiểm ngay sát ngày giao kỳ.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "hành quân",
+          "thượng quan"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "khoi_nghiep_tai_chinh",
+        "modernExplanation": "Trước những mốc chuyển quý tài chính hoặc cao điểm đổi mùa kinh doanh, doanh nghiệp cần chủ động cẩn trọng kiểm toán dữ liệu và khóa dự phòng thay vì vội ký gói mở rộng chưa kiểm chứng.",
+        "modernMetaphor": "Giống như giảm tốc nhẹ khi bánh xe đi qua khe nối giữa hai nhịp cầu.",
+        "modernExample": "Năm 2026, một nhà phân phối hàng hóa đặt lịch ngưng cập nhật phần mềm kế toán hai ngày trước kỳ chốt quý nên báo cáo hoàn tất đúng hạn không sai lệch."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-tn-03",
+      "group": "trach_nhat_w04",
+      "sourceQuote": "何謂十惡大敗？\n乃十幹無祿。如甲辰旬，甲祿在寅，乙祿在卯；甲辰旬，寅卯落空亡",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:21465-21503",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "trach-nhat-thap-ac-dai-bai",
+        "trach-nhat-bang-tu-phe"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:21465-21503",
+        "atomIds": [
+          5027
+        ],
+        "glosses": [
+          {
+            "term": "十惡大敗",
+            "classicalSense": "Cặp can chi thiếu vùng đệm lộc vị.",
+            "lexiconPageRef": "trach-nhat-thap-ac-dai-bai (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:21465-21503)"
+          },
+          {
+            "term": "四廢",
+            "classicalSense": "Lệch pha hoàn toàn theo mùa.",
+            "lexiconPageRef": "trach-nhat-bang-tu-phe (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:50418-50451)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "resource_buffer_absent == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "PHAT_TAN",
+          "description": "Thiếu vùng đệm dự phòng khiến ngay cả sai lệch nhỏ cũng khó được đỡ kịp và nhanh chóng khuếch đại."
+        },
+        "tamMechanism": "Phát hiện sớm giai đoạn hụt dự phòng để gia cố trước khi hành động lớn.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "lộc vị hoàng triều",
+          "cát hung bói toán"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "chuyen_mon_sang_tao",
+        "modernExplanation": "Trong công việc chuyên môn sáng tạo hay kỹ thuật, cần lưu ý rủi ro nặng nhất không đến từ ý tưởng táo bạo mà từ việc triển khai khi thiếu phương án dự phòng và nhân lực thay thế.",
+        "modernMetaphor": "Giống như đi leo núi vào hôm dự báo xấu mà trong ba lô thiếu hẳn áo giữ nhiệt dự phòng.",
+        "modernExample": "Năm 2026, một xưởng quay phim luôn chuẩn bị sẵn bộ pin và thẻ nhớ dự phòng trước mỗi buổi bấm máy nên không bị đứt lịch dù thiết bị chính trục trặc."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-tn-04",
+      "group": "trach_nhat_w04",
+      "sourceQuote": "大抵婚姻之事，理無十全，但得中平就是好。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:40776-40796",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "trach-nhat-menh-cung",
+        "trach-nhat-luc-hop"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:40776-40796",
+        "atomIds": [
+          5028
+        ],
+        "glosses": [
+          {
+            "term": "命宮",
+            "classicalSense": "Mã phân nhóm cơ bản theo năm sinh.",
+            "lexiconPageRef": "trach-nhat-menh-cung (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:40631-40672)"
+          },
+          {
+            "term": "六合",
+            "classicalSense": "Sáu cặp địa chi tương phối chọn lịch.",
+            "lexiconPageRef": "trach-nhat-luc-hop (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:38415-38446)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "perfectionism_bias_high == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Loại bỏ kỳ vọng hoàn hảo tuyệt đối giúp hai bên chấp nhận khác biệt nhỏ và xây cơ chế hòa hợp bền lâu."
+        },
+        "tamMechanism": "Hướng tới độ cân bằng trung hòa thực tế thay vì soi lỗi nhỏ để loại bỏ nhau.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "thời hiến thư",
+          "sát thần"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hon_nhan_gia_dinh_hien_dai",
+        "modernExplanation": "Trong hôn nhân và đời sống gia đình hiện đại, không có cặp đôi nào khớp trăm phần trăm mọi thói quen; điều giữ gìn mối quan hệ bền là khả năng trao đổi thẳng và cân bằng ở mức hài hòa.",
+        "modernMetaphor": "Giống như hai mảnh ghép không cần giống hệt hình dạng mà chỉ cần khớp cạnh bền chắc.",
+        "modernExample": "Năm 2026, một đôi bạn trẻ ngừng áp đặt danh sách tiêu chuẩn cứng nhắc mà cùng thử nghiệm nếp sống chung ba tháng nên tự tin bước vào kế hoạch dài hạn."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-tn-05",
+      "group": "trach_nhat_w04",
+      "sourceQuote": "帝旺：為金匱，吉。又為打頭火，主火燭，凶。若疊太歲，尤凶，為大煞。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:46809-46842",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "trach-nhat-de-vuong",
+        "trach-nhat-thai-tue"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:46809-46842",
+        "atomIds": [
+          5029
+        ],
+        "glosses": [
+          {
+            "term": "帝旺",
+            "classicalSense": "Đỉnh chu kỳ vừa sung sức vừa tiềm ẩn quá nhiệt.",
+            "lexiconPageRef": "trach-nhat-de-vuong (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:46809-46842)"
+          },
+          {
+            "term": "太歲",
+            "classicalSense": "Trục năm lịch pháp chủ đạo.",
+            "lexiconPageRef": "trach-nhat-thai-tue (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:45902-45933)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "operating_at_peak_capacity == true",
+            "additional_load_stacked == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "XUNG_KICH",
+          "description": "Khi chạy hết công suất lại chồng thêm sức ép đột biến, hệ thống chuyển rất nhanh từ sung mãn sang quá tải."
+        },
+        "tamMechanism": "Cài sẵn van xả nhiệt và giới hạn tải ở đúng thời điểm năng suất cao nhất.",
+        "polarity": "HAI_MAT",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "hỏa chúc thần sát",
+          "đại sát"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "suc_khoe_nhip_song",
+        "modernExplanation": "Trong chăm sóc sức khỏe cá nhân, giai đoạn cảm thấy sung sức và hưng phấn nhất cũng là lúc dễ lạm dụng cường độ dẫn đến kiệt sức bất ngờ nếu không chủ động giữ nhịp nghỉ.",
+        "modernMetaphor": "Giống như động cơ đạt mã lực tối đa cũng chính là lúc kim nhiệt dễ vượt vạch đỏ nhất.",
+        "modernExample": "Năm 2026, một vận động viên chạy bộ phong trào giữ nguyên ngày nghỉ phục hồi bắt buộc dù đang lập kỷ lục cá nhân nên tránh được chấn thương gối."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-tn-06",
+      "group": "trach_nhat_w04",
+      "sourceQuote": "起例：冬至以後為陽，順行九宮；夏至以後為陰，逆行九宮。一白數至九紫，順行，周而復始",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:45066-45107",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "trach-nhat-tam-nguyen-nien-bach",
+        "trach-nhat-tu-bach-ngu-hanh"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:45066-45107",
+        "atomIds": [
+          5030
+        ],
+        "glosses": [
+          {
+            "term": "三元年白",
+            "classicalSense": "Chu kỳ xoay chín cung theo thời gian.",
+            "lexiconPageRef": "trach-nhat-tam-nguyen-nien-bach (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:44825-44857)"
+          },
+          {
+            "term": "紫白五行",
+            "classicalSense": "Hệ mã màu phân tầng chín ô.",
+            "lexiconPageRef": "trach-nhat-tu-bach-ngu-hanh (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:44639-44689)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "periodic_review_rotation == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Quay vòng bảng đánh giá theo từng kỳ giúp mọi mảng lần lượt được kiểm tra sâu, không bỏ quên vùng khuất."
+        },
+        "tamMechanism": "Phải đặt lịch cập nhật định kỳ thay vì đóng băng một kết quả chấm điểm cũ.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "âm dương độn thần",
+          "phi tinh"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hoc_tap_chuyen_nganh",
+        "modernExplanation": "Trong học tập chuyên ngành dài hơi, quay vòng ôn tập chín chủ đề lõi theo từng chặng ngắn giúp kiến thức không bị mai một và thích nghi tốt với chương trình mới.",
+        "modernMetaphor": "Giống như xoay đèn pin quét đều từng góc trong thư viện theo vòng tròn liên tục.",
+        "modernExample": "Năm 2026, một kỹ sư chia sổ tay ôn luyện thành chín nhóm kỹ năng xoay vòng hàng tháng nên giữ vững năng lực phỏng vấn suốt năm."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-tn-07",
+      "group": "trach_nhat_w04",
+      "sourceQuote": "凡用偷修，務須還位頭日完工。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:49942-49956",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "trach-nhat-dai-thau-tu",
+        "trach-nhat-tam-sat"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:49942-49956",
+        "atomIds": [
+          5031
+        ],
+        "glosses": [
+          {
+            "term": "大偷修",
+            "classicalSense": "Cửa sổ ngắn sửa chữa khẩn cấp.",
+            "lexiconPageRef": "trach-nhat-dai-thau-tu (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:29098-29112)"
+          },
+          {
+            "term": "三煞",
+            "classicalSense": "Ba vùng trũng rủi ro theo năm.",
+            "lexiconPageRef": "trach-nhat-tam-sat (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:46116-46146)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "urgent_repair_needed == true",
+            "timebox_strict == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "KIM_GIU",
+          "description": "Xử lý khẩn cấp chỉ an toàn khi có khung giờ bắt đầu và hạn đóng chặt chẽ để không lan sang thời gian rủi ro."
+        },
+        "tamMechanism": "Khóa chặt thời hạn hoàn thành và nghiệm thu ngay trong cửa sổ bảo trì.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "hung thần triều thiên",
+          "đại sát"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "cong_viec_quan_tri",
+        "modernExplanation": "Khi buộc phải vá sự cố khẩn trong giờ cao điểm, người quản trị phải kiểm soát chặt cửa sổ bảo trì rõ ràng, đủ người trực và quy tắc quay lui để tránh sửa lan man quá hạn.",
+        "modernMetaphor": "Giống như đội cứu hộ sửa đường ray giữa hai chuyến tàu và bắt buộc rời đi trước giờ tàu tới.",
+        "modernExample": "Năm 2026, đội hạ tầng đặt trần hai mươi phút cho mỗi bản vá khẩn cấp và kiểm tra quay lui sẵn sàng nên không phát sinh gián đoạn kéo dài."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-tn-08",
+      "group": "trach_nhat_w04",
+      "sourceQuote": "日之吉凶，全看衰旺，日之衰旺，全看月令。當令者旺，受生者相，皆大吉。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:50084-50118",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "trach-nhat-dung-nhat-phap",
+        "trach-nhat-mau-thuong"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:50084-50118",
+        "atomIds": [
+          5032
+        ],
+        "glosses": [
+          {
+            "term": "用日法",
+            "classicalSense": "Chấm cường độ dựa vào nền tháng.",
+            "lexiconPageRef": "trach-nhat-dung-nhat-phap (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:50084-50118)"
+          },
+          {
+            "term": "母倉",
+            "classicalSense": "Nguồn lực sinh trợ theo mùa.",
+            "lexiconPageRef": "trach-nhat-mau-thuong (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:49817-49840)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "baseline_context_applied == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Giá trị của một tín hiệu chỉ đúng nghĩa khi đặt lên đúng nền chu kỳ và mùa vụ bao quanh nó."
+        },
+        "tamMechanism": "Luôn so sánh cùng kỳ mùa vụ trước khi đưa ra quyết định cắt hay tăng ngân sách.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "hình phạt",
+          "thầy bói"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "khoi_nghiep_tai_chinh",
+        "modernExplanation": "Trong khởi nghiệp và tài chính, doanh thu một tháng đơn lẻ tăng hay giảm chưa nói lên hiệu suất thật nếu tách rời tính mùa vụ của cả ngành.",
+        "modernMetaphor": "Giống như không thể chê cây ăn quả kém hiệu quả chỉ bằng cách đo sản lượng giữa mùa đông.",
+        "modernExample": "Năm 2026, một doanh nghiệp bán lẻ chấm hiệu quả chi nhánh theo mức tăng trưởng cùng kỳ năm trước thay vì so tháng sau lễ với tháng cao điểm."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-tn-09",
+      "group": "trach_nhat_w04",
+      "sourceQuote": "凡擇修造日期，遇六德皆吉，六德內再遇天恩、月恩、天赦、母倉更吉。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:49378-49410",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "trach-nhat-luc-duc",
+        "trach-nhat-thien-duc"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:49378-49410",
+        "atomIds": [
+          5033
+        ],
+        "glosses": [
+          {
+            "term": "六德",
+            "classicalSense": "Sáu tiêu chí thuận lợi giảm xung đột.",
+            "lexiconPageRef": "trach-nhat-luc-duc (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:49483-49507)"
+          },
+          {
+            "term": "天德",
+            "classicalSense": "Mốc điều phối ưu tiên dẫn đầu.",
+            "lexiconPageRef": "trach-nhat-thien-duc (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:49321-49355)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "checklist_gates_green == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "HOI_TU",
+          "description": "Xếp chồng nhiều lớp xác nhận thuận lợi giúp tăng biên an toàn khi triển khai thay đổi quan trọng."
+        },
+        "tamMechanism": "Dùng danh sách nhiều cổng kiểm tra trước khi bật thay đổi ra thực tế.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "tế tự thiên đế",
+          "trấn trạch"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "chuyen_mon_sang_tao",
+        "modernExplanation": "Trước khi phát hành một công cụ chuyên môn hay ấn phẩm lớn ra công chúng, đội sản xuất nên đi qua bộ tiêu chí kiểm tra chất lượng, pháp lý và phản hồi thử nghiệm thay vì dựa vào một dấu hiệu duy nhất.",
+        "modernMetaphor": "Giống như phi công đi hết danh sách kiểm tra sáu mục trước khi đẩy cần tăng lực cất cánh.",
+        "modernExample": "Năm 2026, một studio nội dung áp dụng cổng kiểm duyệt sáu tiêu chí trước giờ đăng bài nên giảm hẳn sai sót phải đính chính."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-tn-10",
+      "group": "trach_nhat_w04",
+      "sourceQuote": "子未相穿，醜午相穿．寅巳相穿，卯辰相穿，申亥相穿，酉戌相穿。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:38305-38335",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "trach-nhat-tuong-xuyen",
+        "trach-nhat-luc-xung"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:38305-38335",
+        "atomIds": [
+          5034
+        ],
+        "glosses": [
+          {
+            "term": "地支相穿",
+            "classicalSense": "Sáu cặp ma sát ngầm cản nhịp phối hợp.",
+            "lexiconPageRef": "trach-nhat-tuong-xuyen (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:38305-38335)"
+          },
+          {
+            "term": "地支六沖",
+            "classicalSense": "Sáu cặp xung đối trực diện.",
+            "lexiconPageRef": "trach-nhat-luc-xung (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:50350-50398)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "subtle_friction_detected == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "XUNG_KICH",
+          "description": "Ma sát nhỏ kéo dài khó nhận ra hơn va chạm trực diện nhưng lại âm thầm làm hao mòn sự gắn kết."
+        },
+        "tamMechanism": "Gỡ sớm các lệch pha nhỏ trước khi tích tụ thành xung đột lớn.",
+        "polarity": "CAN_GIU",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "giá thú cổ lễ",
+          "nhạc mẫu"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hon_nhan_gia_dinh_hien_dai",
+        "modernExplanation": "Trong đời sống gia đình hiện đại, cần chủ động lưu ý và gỡ sớm những hiểu lầm nhỏ lặp đi lặp lại vì chúng âm thầm gây mệt mỏi hơn cả một cuộc tranh luận thẳng thắn giải quyết dứt điểm.",
+        "modernMetaphor": "Giống như hạt cát nhỏ trong giày làm đau chân dần suốt cả chặng đường dài.",
+        "modernExample": "Năm 2026, một gia đình mở buổi trò chuyện mười phút mỗi chủ nhật để nêu ngay các điểm lệch nhỏ trong lịch đón con và chi tiêu nên giữ được không khí nhẹ nhàng."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "sourceOcrNote": "Nguyên văn zh.wikisource.org in '醜午相穿' [sic: chuyển phồn tự động từ '丑' sang '醜'].",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-tn-11",
+      "group": "trach_nhat_w04",
+      "sourceQuote": "天赦吉日　春戊寅，夏甲午，秋戊申，冬甲子。",
+      "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:49795-49816",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "trach-nhat-thien-xa",
+        "trach-nhat-dai-minh-cat-nhat"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:49795-49816",
+        "atomIds": [
+          5035
+        ],
+        "glosses": [
+          {
+            "term": "天赦",
+            "classicalSense": "Bốn mốc khởi lại cố định mỗi mùa.",
+            "lexiconPageRef": "trach-nhat-thien-xa (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:49795-49816)"
+          },
+          {
+            "term": "大明吉日",
+            "classicalSense": "Cửa sổ minh bạch thông suốt.",
+            "lexiconPageRef": "trach-nhat-dai-minh-cat-nhat (urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:28990-29016)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "UNIVERSAL",
+          "predicates": [
+            "quarterly_reset_scheduled == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Đặt sẵn một mốc khởi lại cố định mỗi mùa giúp buông bỏ lỗi cũ và phục hồi nhịp năng lượng mới."
+        },
+        "tamMechanism": "Tận dụng ngày tổng kết mỗi quý để làm mới thói quen mà không tự trách kéo dài.",
+        "polarity": "THUAN",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "hoàng đế xá tội",
+          "đại triều"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "suc_khoe_nhip_song",
+        "modernExplanation": "Đối với sức khỏe tinh thần và nhịp sống, mỗi quý nên có một ngày tự đánh giá công khai: khép lại những kế hoạch quá tải cũ và khởi động lại thói quen ngủ nghỉ vừa sức.",
+        "modernMetaphor": "Giống như nhấn nút làm mới bảng theo dõi đầu mỗi mùa để không vác gánh nặng của quý trước.",
+        "modernExample": "Năm 2026, một nhân viên kinh doanh dành trọn ngày đầu mỗi quý dọn gọn việc tồn, khám sức khỏe định kỳ và lập lại giờ tập luyện."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    },
+    {
+      "id": "card-tn-12",
+      "group": "trach_nhat_w04",
+      "sourceQuote": "音學家之字母清濁，堪輿家之羅經理氣",
+      "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:3340-3357",
+      "pinStatus": "NGUYEN_VAN",
+      "lexiconIds": [
+        "than-so-thanh-am-tu-mau",
+        "than-so-tien-thien-so"
+      ],
+      "mechanismIr": {
+        "urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:3340-3357",
+        "atomIds": [
+          5036
+        ],
+        "glosses": [
+          {
+            "term": "字母清濁",
+            "classicalSense": "Phân loại thanh trọc âm chữ đối chiếu số học Balliett 1908.",
+            "lexiconPageRef": "than-so-thanh-am-tu-mau (urn:yi:wikisource:ha-lac-tinh-uan:p1:3340-3357)"
+          },
+          {
+            "term": "先天八卦數",
+            "classicalSense": "Mã hóa ký hiệu sang số đơn.",
+            "lexiconPageRef": "than-so-tien-thien-so (urn:yi:wikisource:ha-lac-tinh-uan:p1:6484-6515)"
+          }
+        ],
+        "conditionAst": {
+          "scope": "CONDITIONAL",
+          "predicates": [
+            "symbolic_model_used_reflectively == true"
+          ]
+        },
+        "khiMechanism": {
+          "vector": "CHUYEN_HOA",
+          "description": "Hệ quy chiếu ký hiệu sang số đơn (Hà Lạc phương Đông hay Balliett 1908 phương Tây) chỉ có giá trị khi dùng làm lăng kính gợi mở cấu trúc tự phản tư."
+        },
+        "tamMechanism": "Luôn giữ thái độ học thuật phân tích cấu trúc, không biến bảng chữ số thành lời phán số phận.",
+        "polarity": "HAI_MAT",
+        "theDungRelation": "NA",
+        "archaicArtifactsToReplace": [
+          "linh phù",
+          "bùa chú"
+        ]
+      },
+      "modernDraft": {
+        "contextDomain": "hoc_tap_chuyen_nganh",
+        "modernExplanation": "Khi nghiên cứu so sánh lịch sử số học Đông và Tây (từ Hà Lạc đến Balliett 1908 phạm vi công cộng), người học nên bóc tách cơ chế ánh xạ ký hiệu sang nhóm phân loại thay vì tin theo các diễn giải mê tín hiện đại.",
+        "modernMetaphor": "Giống như sử dụng nhãn phân loại thư viện để sắp xếp sách dễ tra chứ không nghĩ số kệ quyết định giá trị cuốn sách.",
+        "modernExample": "Năm 2026, một học viên ngành ngôn ngữ đối chiếu quy luật nhịp âm tiết tên thương hiệu với bảng mã số cổ điển để chọn tên sản phẩm dễ đọc và cân đối."
+      },
+      "audit": {
+        "ok": true,
+        "writerModelFamily": "google",
+        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "crossFamilyPendingExternalJudge": true,
+        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+        "checks": {
+          "licenseOk": true,
+          "irOk": true,
+          "crossFamilyOk": true,
+          "polarityOk": true,
+          "theDungOk": true,
+          "nonFatalisticOk": true,
+          "modernContextOk": true
+        }
+      }
+    }
+  ]
+}
