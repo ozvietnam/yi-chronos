@@ -1,0 +1,1284 @@
+{
+  "schemaVersion": "1.0.0",
+  "orderId": "ORD-2026-12-28-YI-CORPUS-W01",
+  "generatedAt": "2026-12-28",
+  "licensePolicy": "PUBLIC-DOMAIN-ONLY",
+  "stats": {
+    "auditedBooksTotal": 47,
+    "zoneCounts": {
+      "ZONE_B_MODERN_COPYRIGHTED": 27,
+      "ZONE_A_PUBLIC_DOMAIN": 20
+    },
+    "verifiedWikisourceUrls": 25,
+    "tenTabPillars": 9,
+    "synthesisIncluded": true,
+    "homonymSeedCount": 14,
+    "homonymGroupsCount": 6
+  },
+  "libraryCopyrightAudit": [
+    {
+      "bookId": "ly-thuyet-tuong-so-hoang-tuan",
+      "titleVi": "Lý Thuyết Tượng Số — Hoàng Tuấn",
+      "shelf": "mainShelf",
+      "subjectId": "ha_lac_hoang_cuc",
+      "totalPages": 375,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"hoang-tuan\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "tam-thien-dich-so",
+      "titleVi": "Tam Thiên Dịch Số",
+      "shelf": "mainShelf",
+      "subjectId": "ha_lac_hoang_cuc",
+      "totalPages": 193,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"tam-thien-dich-so\")."
+    },
+    {
+      "bookId": "bi-an-cua-bat-quai",
+      "titleVi": "Bí Ẩn Của Bát Quái",
+      "shelf": "mainShelf",
+      "subjectId": "kinh_dich",
+      "totalPages": 941,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"bi-an-cua-bat-quai\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "chu-dich-du-doan-cac-vi-du-co-giai-thieu-vi-hoa",
+      "titleVi": "Chu Dịch Dự Đoán Các Ví Dụ Có Giải — Thiệu Vĩ Hoa",
+      "shelf": "mainShelf",
+      "subjectId": "kinh_dich",
+      "totalPages": 360,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"thieu-vi-hoa\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "chu-dich-voi-du-doan-hoc",
+      "titleVi": "Chu Dịch với Dự Đoán Học",
+      "shelf": "mainShelf",
+      "subjectId": "kinh_dich",
+      "totalPages": 610,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"chu-dich-voi-du-doan\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "dich-hoc-tinh-hoa-nguyen-duy-can",
+      "titleVi": "Dịch Học Tinh Hoa — Nguyễn Duy Cần",
+      "shelf": "mainShelf",
+      "subjectId": "kinh_dich",
+      "totalPages": 183,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"nguyen-duy-can\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "ha-do-trong-van-minh-dai-viet",
+      "titleVi": "Hà Đồ trong Văn Minh Đại Việt",
+      "shelf": "mainShelf",
+      "subjectId": "kinh_dich",
+      "totalPages": 304,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"ha-do-trong-van-minh\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "hoc-thuyet-am-duong-ngu-hanh-le-van-suu",
+      "titleVi": "Học Thuyết Âm Dương Ngũ Hành — Lê Văn Sửu",
+      "shelf": "mainShelf",
+      "subjectId": "kinh_dich",
+      "totalPages": 161,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"le-van-suu\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "kinh-dich-tron-bo-ngo-tat-to",
+      "titleVi": "Kinh Dịch Trọn Bộ — Ngô Tất Tố",
+      "shelf": "mainShelf",
+      "subjectId": "kinh_dich",
+      "totalPages": 659,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"kinh-dich-tron-bo-ngo-tat-to\")."
+    },
+    {
+      "bookId": "kinh-dich-va-he-nhi-phan",
+      "titleVi": "Kinh Dịch và Hệ Nhị Phân",
+      "shelf": "mainShelf",
+      "subjectId": "kinh_dich",
+      "totalPages": 842,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"kinh-dich-va-he-nhi-phan\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "nhap-mon-chu-dich-du-doan-hoc",
+      "titleVi": "Nhập Môn Chu Dịch Dự Đoán Học",
+      "shelf": "mainShelf",
+      "subjectId": "kinh_dich",
+      "totalPages": 257,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"nhap-mon-chu-dich\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "tu-thu-binh-giai",
+      "titleVi": "Tứ Thư Bình Giải",
+      "shelf": "mainShelf",
+      "subjectId": "kinh_dich",
+      "totalPages": 1591,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"tu-thu-binh-giai\")."
+    },
+    {
+      "bookId": "12-con-giap-theo-lich-van-nien",
+      "titleVi": "12 Con Giáp Theo Lịch Vạn Niên",
+      "shelf": "mainShelf",
+      "subjectId": "ky_mon_trach_nhat",
+      "totalPages": 336,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"12-con-giap\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "chon-viec-theo-lich-am",
+      "titleVi": "Chọn Việc Theo Lịch Âm",
+      "shelf": "mainShelf",
+      "subjectId": "ky_mon_trach_nhat",
+      "totalPages": 198,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"chon-viec-theo-lich-am\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "chua-benh-theo-chu-dich",
+      "titleVi": "Chữa Bệnh Theo Chu Dịch",
+      "shelf": "mainShelf",
+      "subjectId": "ky_mon_trach_nhat",
+      "totalPages": 219,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"chua-benh-theo-chu-dich\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "don-toan-than-dieu",
+      "titleVi": "Độn Toán Thần Diệu",
+      "shelf": "mainShelf",
+      "subjectId": "ky_mon_trach_nhat",
+      "totalPages": 121,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"don-toan-than-dieu\")."
+    },
+    {
+      "bookId": "hoang-lich",
+      "titleVi": "Hoàng Lịch",
+      "shelf": "mainShelf",
+      "subjectId": "ky_mon_trach_nhat",
+      "totalPages": 748,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"hoang-lich\")."
+    },
+    {
+      "bookId": "ki-mon-don-giap",
+      "titleVi": "Kỳ Môn Độn Giáp",
+      "shelf": "mainShelf",
+      "subjectId": "ky_mon_trach_nhat",
+      "totalPages": 367,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"ki-mon-don-giap\")."
+    },
+    {
+      "bookId": "lac-thu-cuu-tinh-phong-thuy-nha-o",
+      "titleVi": "Lạc Thư Cửu Tinh — Phong Thủy Nhà Ở",
+      "shelf": "mainShelf",
+      "subjectId": "ky_mon_trach_nhat",
+      "totalPages": 490,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"lac-thu-cuu-tinh\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "lien-hoa-don",
+      "titleVi": "Liên Hoa Đốn",
+      "shelf": "mainShelf",
+      "subjectId": "ky_mon_trach_nhat",
+      "totalPages": 65,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"lien-hoa-don\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "phong-thuy-tam-quai-trach",
+      "titleVi": "Phong Thủy Tam Quái Trạch",
+      "shelf": "mainShelf",
+      "subjectId": "ky_mon_trach_nhat",
+      "totalPages": 42,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"phong-thuy-tam-quai-trach\")."
+    },
+    {
+      "bookId": "so-tien-dinh-lap-thanh",
+      "titleVi": "Sổ Tiên Định Lập Thành",
+      "shelf": "mainShelf",
+      "subjectId": "ky_mon_trach_nhat",
+      "totalPages": 184,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"so-tien-dinh-lap-thanh\")."
+    },
+    {
+      "bookId": "boc-phe-chinh-tong",
+      "titleVi": "Bốc Phệ Chính Tông",
+      "shelf": "mainShelf",
+      "subjectId": "luc_hao_boc_phe",
+      "totalPages": 277,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"boc-phe-chinh-tong\")."
+    },
+    {
+      "bookId": "khong-minh-than-toan-384-que",
+      "titleVi": "Khổng Minh Thần Toán — 384 Quẻ",
+      "shelf": "mainShelf",
+      "subjectId": "luc_hao_boc_phe",
+      "totalPages": 225,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"khong-minh-than-toan\")."
+    },
+    {
+      "bookId": "tang-san-boc-dich",
+      "titleVi": "Tăng San Bốc Dịch",
+      "shelf": "mainShelf",
+      "subjectId": "luc_hao_boc_phe",
+      "totalPages": 429,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"tang-san-boc-dich\")."
+    },
+    {
+      "bookId": "bat-tu-ha-lac-va-quy-dao-doi-nguoi",
+      "titleVi": "Bát Tự Hà Lạc và Quỹ Đạo Đời Người",
+      "shelf": "mainShelf",
+      "subjectId": "tu_tru_bat_tu",
+      "totalPages": 608,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"bat-tu-ha-lac-va-quy-dao-doi-nguoi\")."
+    },
+    {
+      "bookId": "can-chi-thong-luan",
+      "titleVi": "Can Chi Thông Luận",
+      "shelf": "mainShelf",
+      "subjectId": "tu_tru_bat_tu",
+      "totalPages": 352,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"can-chi-thong-luan\")."
+    },
+    {
+      "bookId": "du-bao-theo-tu-binh",
+      "titleVi": "Dự Báo Theo Tử Bình",
+      "shelf": "mainShelf",
+      "subjectId": "tu_tru_bat_tu",
+      "totalPages": 424,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"du-bao-theo-tu-binh\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "du-doan-tu-tru-thieu-vy-hoa",
+      "titleVi": "Dự đoán theo Tứ Trụ — Thiệu Vỹ Hoa (bản đẹp)",
+      "shelf": "mainShelf",
+      "subjectId": "tu_tru_bat_tu",
+      "totalPages": 681,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"thieu-vy-hoa\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "nguyen-ly-chon-ngay-theo-bat-tu-ha-lac",
+      "titleVi": "Nguyên lý chọn ngày theo Bát Tự Hà Lạc",
+      "shelf": "mainShelf",
+      "subjectId": "tu_tru_bat_tu",
+      "totalPages": 177,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Không rõ tình trạng bản quyền — mặc định khóa fail-closed vào ZONE_B_MODERN_COPYRIGHTED."
+    },
+    {
+      "bookId": "thien-nhan-hoc-co-dai-trich-thien-tuy",
+      "titleVi": "Thiên Nhân Học Cổ Đại — Trích Thiên Tủy",
+      "shelf": "mainShelf",
+      "subjectId": "tu_tru_bat_tu",
+      "totalPages": 119,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"trich-thien-tuy\")."
+    },
+    {
+      "bookId": "trich-thien-tuy-lop-chu",
+      "titleVi": "Trích Thiên Tủy Bình Chú — Nhậm Thiết Tiều (Bản lớp chữ sạch)",
+      "shelf": "mainShelf",
+      "subjectId": "tu_tru_bat_tu",
+      "totalPages": 202,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"trich-thien-tuy\")."
+    },
+    {
+      "bookId": "tu-xem-van-menh-theo-tu-tru",
+      "titleVi": "Tự xem vận mệnh theo Tứ Trụ",
+      "shelf": "mainShelf",
+      "subjectId": "tu_tru_bat_tu",
+      "totalPages": 188,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"tu-xem-van-menh\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "dao-tang-tu-vi-dau-so",
+      "titleVi": "Đạo Tạng Tử Vi Đẩu Số",
+      "shelf": "mainShelf",
+      "subjectId": "tu_vi",
+      "totalPages": 49,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Không rõ tình trạng bản quyền — mặc định khóa fail-closed vào ZONE_B_MODERN_COPYRIGHTED."
+    },
+    {
+      "bookId": "lap-va-giai-tu-vi",
+      "titleVi": "Lập và Giải Tử Vi",
+      "shelf": "mainShelf",
+      "subjectId": "tu_vi",
+      "totalPages": 81,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"lap-va-giai-tu-vi\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "sach-tu-vi-vo-long",
+      "titleVi": "Sách Tử Vi Vỡ Lòng",
+      "shelf": "mainShelf",
+      "subjectId": "tu_vi",
+      "totalPages": 59,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"vo-long\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "trung-chau-tu-vi-dau-so-2",
+      "titleVi": "Trung Châu Tử Vi Đẩu Số 2",
+      "shelf": "mainShelf",
+      "subjectId": "tu_vi",
+      "totalPages": 900,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"trung-chau\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "tu-vi-dau-so-toan-thu-vu-tai-luc",
+      "titleVi": "Tử Vi Đẩu Số Toàn Thư — Vũ Tài Lục (OCR)",
+      "shelf": "mainShelf",
+      "subjectId": "tu_vi",
+      "totalPages": 171,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"vu-tai-luc\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "tuvidauso-zh",
+      "titleVi": "Tử Vi Đẩu Số Toàn Thư (Bản Hán — Trần Đoàn)",
+      "shelf": "mainShelf",
+      "subjectId": "tu_vi",
+      "totalPages": 346,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"tuvidauso-zh\")."
+    },
+    {
+      "bookId": "tu-vi-dau-so-toan-thu-viet",
+      "titleVi": "Tử Vi Đẩu Số Toàn Thư (Bản Việt)",
+      "shelf": "mainShelf",
+      "subjectId": "tu_vi",
+      "totalPages": 107,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"tu-vi-dau-so-toan-thu\")."
+    },
+    {
+      "bookId": "tu-vi-ham-so",
+      "titleVi": "Tử Vi Hàm Số",
+      "shelf": "mainShelf",
+      "subjectId": "tu_vi",
+      "totalPages": 238,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"ham-so\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "tu-vi-nghiem-ly-cu-thien-luong",
+      "titleVi": "Tử Vi Nghiệm Lý — Cụ Thiên Lương",
+      "shelf": "mainShelf",
+      "subjectId": "tu_vi",
+      "totalPages": 74,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"thien-luong\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "tu-vi-nghiem-ly-tinh-dien",
+      "titleVi": "Tử Vi Nghiệm Lý — Tinh Điển",
+      "shelf": "mainShelf",
+      "subjectId": "tu_vi",
+      "totalPages": 46,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Không rõ tình trạng bản quyền — mặc định khóa fail-closed vào ZONE_B_MODERN_COPYRIGHTED."
+    },
+    {
+      "bookId": "tu-vi-nghiem-ly-toan-thu-thien-luong",
+      "titleVi": "Tử Vi Nghiệm Lý Toàn Thư — Thiên Lương",
+      "shelf": "mainShelf",
+      "subjectId": "tu_vi",
+      "totalPages": 186,
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "reason": "Khớp dấu ấn tác giả/ấn phẩm hiện đại còn bảo hộ (\"thien-luong\"); cấm tải lên Google NotebookLM."
+    },
+    {
+      "bookId": "balliett-philosophy-of-numbers",
+      "titleVi": "Tóm tắt: Triết Lý Những Con Số (Balliett)",
+      "shelf": "referenceShelf",
+      "subjectId": "ngoai_chuyen_mon",
+      "totalPages": 1,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"balliett-\")."
+    },
+    {
+      "bookId": "campbell-your-days-are-numbered",
+      "titleVi": "Tóm tắt: Your Days Are Numbered (Campbell)",
+      "shelf": "referenceShelf",
+      "subjectId": "ngoai_chuyen_mon",
+      "totalPages": 1,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"campbell-\")."
+    },
+    {
+      "bookId": "cheiro-book-of-numbers",
+      "titleVi": "Tóm tắt: Book of Numbers (Cheiro)",
+      "shelf": "referenceShelf",
+      "subjectId": "ngoai_chuyen_mon",
+      "totalPages": 2,
+      "zone": "ZONE_A_PUBLIC_DOMAIN",
+      "allowNotebookLmIngest": true,
+      "allowPaidProductQuote": true,
+      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"cheiro-\")."
+    }
+  ],
+  "factoryOrder": {
+    "orderId": "ORD-2026-12-28-YI-CORPUS-W01",
+    "mode": "multi-pillar-parallel",
+    "requesterProject": "oz-tech-radar",
+    "targetProject": "yi-chronos",
+    "language": "vi",
+    "licensePolicy": "PUBLIC-DOMAIN-ONLY (chỉ nạp 25 URL zh.wikisource.org HTTP 200; cấm ZONE_B hiện đại và ZONE_C CC-BY-NC)",
+    "anti429Note": "1 tài khoản Google chạy tối đa 5 tab nạp nguồn cùng lúc (2 làn lệch pha: T1..T5 rồi T6..T10).",
+    "pillars": [
+      {
+        "id": "W01-T1",
+        "title": "[YiChronos W01-T1] TuViToanThu TuDien 4 Cot",
+        "workSlug": "tuvidauso-zh",
+        "schoolTags": [
+          "tu_vi"
+        ],
+        "urls": [
+          "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD",
+          "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+          "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C",
+          "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89"
+        ],
+        "searchQueries": [],
+        "questions": [
+          "Rút 30 thuật ngữ cổ dễ dịch sai nhất trong Tử Vi Đẩu Số Toàn Thư theo 4 cột: hanCo (phồn/giản + câu trích nguyên văn + quyển), hanThuong (+ bẫy đồng hình cổ-kim), viet, vietGiaiNghia (+ bẫy hiểu sai). Tiền tố id: tu-vi-. Viết mọi số, mã và trích dẫn bằng chữ thường, TUYỆT ĐỐI KHÔNG dùng công thức toán LaTeX."
+        ],
+        "studio": [
+          "data_table"
+        ]
+      },
+      {
+        "id": "W01-T2",
+        "title": "[YiChronos W01-T2] TuViToanThu NguyenLy & QuyLuat",
+        "workSlug": "tuvidauso-zh",
+        "schoolTags": [
+          "tu_vi"
+        ],
+        "urls": [
+          "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD",
+          "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+          "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C",
+          "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89"
+        ],
+        "searchQueries": [],
+        "questions": [
+          "Rút 15 quy luật nhân quả tổng quát (đắc viên/thất độ, chế phục sát tinh, giáp cung, tam phương tứ chính, đảo hạn) kèm điều kiện ngoại lệ và câu trích nguyên văn + quyển. Viết mọi số, mã và trích dẫn bằng chữ thường, TUYỆT ĐỐI KHÔNG dùng công thức toán LaTeX."
+        ],
+        "studio": [
+          "mind_map"
+        ]
+      },
+      {
+        "id": "W01-T3",
+        "title": "[YiChronos W01-T3] TuViToanThu ChuyenHoa 4 Tang",
+        "workSlug": "tuvidauso-zh",
+        "schoolTags": [
+          "tu_vi"
+        ],
+        "urls": [
+          "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD",
+          "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+          "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C",
+          "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89"
+        ],
+        "searchQueries": [],
+        "questions": [
+          "Chọn 12 mệnh đề mang vỏ phong kiến (công danh, quan lộc, thê thiếp, điền trạch), tách bỏ vỏ cũ, chuyển sang cơ chế hệ thống năm 2026 trên 6 miền đời sống; cấm phán định mệnh tĩnh. Viết mọi số, mã và trích dẫn bằng chữ thường, TUYỆT ĐỐI KHÔNG dùng công thức toán LaTeX."
+        ],
+        "studio": [
+          "report"
+        ]
+      },
+      {
+        "id": "W01-T4",
+        "title": "[YiChronos W01-T4] ChuDichMaiHoa TuDien 4 Cot",
+        "workSlug": "chu-dich-mai-hoa",
+        "schoolTags": [
+          "chu_dich",
+          "mai_hoa"
+        ],
+        "urls": [
+          "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%B8%80",
+          "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%BA%8C",
+          "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%B8%89",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E7%B9%AB%E8%BE%AD%E4%B8%8A",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E7%B9%AB%E8%BE%AD%E4%B8%8B",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E8%AA%AA%E5%8D%A6",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%BD%96",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%A4%A7%E8%B1%A1",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E6%96%87%E8%A8%80",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E9%9B%9C%E5%8D%A6"
+        ],
+        "searchQueries": [],
+        "questions": [
+          "Rút 30 thuật ngữ cốt lõi trong Mai Hoa Dịch Số & Chu Dịch Hệ Từ/Thoán/Tượng theo 4 cột (hanCo, hanThuong + bẫy đồng hình, viet, vietGiaiNghia). Dùng tiền tố chu-dich- hoặc mai-hoa-. Viết mọi số, mã và trích dẫn bằng chữ thường, TUYỆT ĐỐI KHÔNG dùng công thức toán LaTeX."
+        ],
+        "studio": [
+          "data_table"
+        ]
+      },
+      {
+        "id": "W01-T5",
+        "title": "[YiChronos W01-T5] ChuDichMaiHoa TheDung & BienHoa",
+        "workSlug": "chu-dich-mai-hoa",
+        "schoolTags": [
+          "chu_dich",
+          "mai_hoa"
+        ],
+        "urls": [
+          "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%B8%80",
+          "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%BA%8C",
+          "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%B8%89",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E7%B9%AB%E8%BE%AD%E4%B8%8A",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E7%B9%AB%E8%BE%AD%E4%B8%8B",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E8%AA%AA%E5%8D%A6",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%BD%96",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%A4%A7%E8%B1%A1",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E6%96%87%E8%A8%80",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E9%9B%9C%E5%8D%A6"
+        ],
+        "searchQueries": [],
+        "questions": [
+          "Đối chiếu quy luật Thể-Dụng, Hỗ quái, Biến quái trong Mai Hoa với các khái niệm hối, lận, vô cữu, cát, hung trong Chu Dịch Hệ Từ; ghim nguyên văn từng quy luật. Viết mọi số, mã và trích dẫn bằng chữ thường, TUYỆT ĐỐI KHÔNG dùng công thức toán LaTeX."
+        ],
+        "studio": [
+          "mind_map"
+        ]
+      },
+      {
+        "id": "W01-T6",
+        "title": "[YiChronos W01-T6] ChuDichMaiHoa ChuyenHoa 4 Tang",
+        "workSlug": "chu-dich-mai-hoa",
+        "schoolTags": [
+          "chu_dich",
+          "mai_hoa"
+        ],
+        "urls": [
+          "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%B8%80",
+          "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%BA%8C",
+          "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%B8%89",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E7%B9%AB%E8%BE%AD%E4%B8%8A",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E7%B9%AB%E8%BE%AD%E4%B8%8B",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E8%AA%AA%E5%8D%A6",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%BD%96",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E5%A4%A7%E8%B1%A1",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E6%96%87%E8%A8%80",
+          "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93/%E9%9B%9C%E5%8D%A6"
+        ],
+        "searchQueries": [],
+        "questions": [
+          "Chuyển hóa 12 mệnh đề Chu Dịch/Mai Hoa sang ví dụ quản trị, sản phẩm, học tập và gia đình hiện đại năm 2026; giữ đúng chiều sinh khắc Thể-Dụng và cấm đoán vận tĩnh. Viết mọi số, mã và trích dẫn bằng chữ thường, TUYỆT ĐỐI KHÔNG dùng công thức toán LaTeX."
+        ],
+        "studio": [
+          "report"
+        ]
+      },
+      {
+        "id": "W01-T7",
+        "title": "[YiChronos W01-T7] TangSanUyenHai TuDien 4 Cot",
+        "workSlug": "tang-san-boc-dich",
+        "schoolTags": [
+          "luc_hao",
+          "bat_tu"
+        ],
+        "urls": [
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/6",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/7",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/8",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/9",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/10",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/22",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/24",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/25",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/26",
+          "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3"
+        ],
+        "searchQueries": [],
+        "questions": [
+          "Rút 30 thuật ngữ cốt lõi trong Tăng San Bốc Dịch & Uyên Hải Tử Bình theo 4 cột (hanCo, hanThuong + bẫy đồng hình, viet, vietGiaiNghia). Dùng tiền tố luc-hao- hoặc bat-tu-. Viết mọi số, mã và trích dẫn bằng chữ thường, TUYỆT ĐỐI KHÔNG dùng công thức toán LaTeX."
+        ],
+        "studio": [
+          "data_table"
+        ]
+      },
+      {
+        "id": "W01-T8",
+        "title": "[YiChronos W01-T8] TangSanUyenHai LucHao & CachCuc",
+        "workSlug": "tang-san-boc-dich",
+        "schoolTags": [
+          "luc_hao",
+          "bat_tu"
+        ],
+        "urls": [
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/6",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/7",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/8",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/9",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/10",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/22",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/24",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/25",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/26",
+          "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3"
+        ],
+        "searchQueries": [],
+        "questions": [
+          "Bóc quy luật Dụng/Nguyên/Kỵ/Cừu thần, Tuần Không (chân/giả không), Ám động, Quái biến sinh khắc mộ tuyệt trong Tăng San Bốc Dịch; đối chiếu cấu trúc gốc ở Uyên Hải Tử Bình. Viết mọi số, mã và trích dẫn bằng chữ thường, TUYỆT ĐỐI KHÔNG dùng công thức toán LaTeX."
+        ],
+        "studio": [
+          "mind_map"
+        ]
+      },
+      {
+        "id": "W01-T9",
+        "title": "[YiChronos W01-T9] TangSanUyenHai ChuyenHoa 4 Tang",
+        "workSlug": "tang-san-boc-dich",
+        "schoolTags": [
+          "luc_hao",
+          "bat_tu"
+        ],
+        "urls": [
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/6",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/7",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/8",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/9",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/10",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/22",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/24",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/25",
+          "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/26",
+          "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3"
+        ],
+        "searchQueries": [],
+        "questions": [
+          "Chuyển hóa 12 mệnh đề Tăng San Bốc Dịch/Uyên Hải Tử Bình sang ngôn ngữ ra quyết định và quản trị rủi ro năm 2026 trên 6 miền đời sống; giữ nguyên chiều cực tính và cấm tiên tri tĩnh. Viết mọi số, mã và trích dẫn bằng chữ thường, TUYỆT ĐỐI KHÔNG dùng công thức toán LaTeX."
+        ],
+        "studio": [
+          "report"
+        ]
+      }
+    ],
+    "synthesis": {
+      "enabled": true,
+      "title": "[YiChronos W01-T10] HoiDong DoiChieu DongDanh DaPhai",
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD",
+        "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+        "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%B8%80",
+        "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%BA%8C",
+        "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93",
+        "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93/6"
+      ],
+      "questions": [
+        "Lập bảng phân biệt 5 cặp thuật ngữ đồng danh dị nghĩa liên trường phái: Thể-Dụng (Mai Hoa vs Bát Tự), Tuần Không/Không Vong (Lục Hào vs Tử Vi), Hóa Kỵ/Kỵ Thần (Tử Vi vs Lục Hào), Nhập Mộ/Mộ Khố (Lục Hào vs Bát Tự), Nguyệt Phá/Phá Quân (Lục Hào vs Tử Vi); nêu rõ câu trích và cảnh báo cấm dùng lẫn. Viết mọi số, mã và trích dẫn bằng chữ thường, TUYỆT ĐỐI KHÔNG dùng công thức toán LaTeX."
+      ],
+      "studio": [
+        "mind_map",
+        "report"
+      ]
+    },
+    "delivery": {
+      "replyToProject": "oz-tech-radar",
+      "alsoNotifyProject": "yi-chronos",
+      "saveToDeepResearchRepo": true
+    }
+  },
+  "homonymSeeds": [
+    {
+      "id": "tu-vi-dac-vien",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "得垣",
+        "glyphSimplified": "得垣",
+        "sourceQuote": "须明其生克之要,必详乎得垣失度之分",
+        "sourceUrn": "urn:yi:doc_gg:tuvidauso-zh:p17:168-185",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "tuvidauso-zh/trang.jsonl (紫微斗數全書)",
+        "pageOrComment": 17
+      },
+      "hanThuong": {
+        "modernMandarin": "星曜落入适宜发挥其功能的宫位（庙旺得位），结构顺畅。",
+        "modernFalseFriendZh": "现代汉语中“得垣”易被字面误解为“得到一堵墙”，实指星曜进入契合的宫位发挥正效应。"
+      },
+      "viet": {
+        "hanViet": "Đắc viên",
+        "thuanVietNgan": "Đúng vị trí phát huy lực"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tử Vi Đẩu Số Toàn Thư, đắc viên là trạng thái sao đóng vào cung vị tương sinh, đúng sở trường để vận hành trơn tru.",
+        "falseFriendVi": "Dễ đọc nhầm theo nghĩa đen thành có tường che hay nhà đất, khác với khái niệm nhập mộ hoặc kho khố của Bát Tự.",
+        "modernMechanismBridgeVi": "Tương ứng với việc đặt đúng người, đúng vai trò trong hệ thống công việc nên năng lực được phát huy tự nhiên."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-che-phuc",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "制伏",
+        "glyphSimplified": "制伏",
+        "sourceQuote": "诸凶在紧要之乡,最宜制伏",
+        "sourceUrn": "urn:yi:doc_gg:tuvidauso-zh:p21:82-94",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "tuvidauso-zh/trang.jsonl (紫微斗數全書)",
+        "pageOrComment": 21
+      },
+      "hanThuong": {
+        "modernMandarin": "通过合理搭配与约束机制，使尖锐、激烈的力量受控而转为可用。",
+        "modernFalseFriendZh": "现代常误解为“暴力压制/彻底消灭”，在斗数里强调的是引导与约束而非消除星曜存在。"
+      },
+      "viet": {
+        "hanViet": "Chế phục",
+        "thuanVietNgan": "Kiểm soát xung lực"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Chế phục chỉ cơ chế giữ các sao xung lực mạnh trong ranh giới an toàn khi đặt vào vị trí cần tính quyết đoán.",
+        "falseFriendVi": "Không nên dịch thô thành đè bẹp hay diệt trừ hoàn toàn; cần phân biệt với hình khắc triệt tiêu trong ngữ cảnh Bát Tự.",
+        "modernMechanismBridgeVi": "Giống như thiết kế van điều áp và quy trình kiểm duyệt giúp biến áp lực cao thành động lực hành động có kỷ luật."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-dao-han",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "倒限",
+        "glyphSimplified": "倒限",
+        "sourceQuote": "若见杀星,倒限最凶,福荫临之,庶几可解",
+        "sourceUrn": "urn:yi:doc_gg:tuvidauso-zh:p21:107-126",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "tuvidauso-zh/trang.jsonl (紫微斗數全書)",
+        "pageOrComment": 21
+      },
+      "hanThuong": {
+        "modernMandarin": "阶段性周期内多重不利因素叠加导致的系统承压与剧烈波动期。",
+        "modernFalseFriendZh": "现代字面易吓人地误读为“寿命终结/大难临头”，实际原书紧接“福荫临之，庶几可解”。"
+      },
+      "viet": {
+        "hanViet": "Đảo hạn",
+        "thuanVietNgan": "Giai đoạn vận hành quá tải"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tử Vi cổ, đảo hạn mô tả giai đoạn nhiều yếu tố căng thẳng cùng dồn về một hạn, vẫn có điểm đệm phúc ấm để hóa giải.",
+        "falseFriendVi": "Tuyệt đối cấm dịch thành tai họa không thể tránh hay điềm gở cố định; khác với cảnh báo suy cạn ngũ hành ở Lục Hào.",
+        "modernMechanismBridgeVi": "Tương tự chu kỳ stress-test khi rủi ro dồn cục bộ, đòi hỏi tăng dự phòng thanh khoản và giảm tải chủ động."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-hoa-ky",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "化忌",
+        "glyphSimplified": "化忌",
+        "sourceQuote": "希夷先生答曰:忌为多管之神",
+        "sourceUrn": "urn:yi:doc_gg:tuvidauso-zh:p40:550-563",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "tuvidauso-zh/trang.jsonl (紫微斗數全書)",
+        "pageOrComment": 40
+      },
+      "hanThuong": {
+        "modernMandarin": "象征过度在意、反复牵挂、资源卡顿或需要重点收束核查的焦点。",
+        "modernFalseFriendZh": "现代字面常误解为“禁忌/厄运降临”，实指心神和注意力过度聚集处（多管之神）。"
+      },
+      "viet": {
+        "hanViet": "Hóa Kỵ",
+        "thuanVietNgan": "Điểm nghẽn cần chú tâm"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Theo Toàn Thư, Hóa Kỵ là dấu hiệu nơi tâm trí dễ vướng bận, soi kỹ hoặc tắc nghẽn nếu thiếu bước thu gọn và kỷ luật.",
+        "falseFriendVi": "Không nhầm với Kỵ Thần trong Lục Hào (vốn là hào ngũ hành trực tiếp khắc Dụng Thần của quẻ sự việc).",
+        "modernMechanismBridgeVi": "Giống điểm nóng trong bảng vận hành cần kiểm toán kỹ thay vì né tránh hoặc mặc định là xấu hoàn toàn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "tu-vi-tuan-khong",
+      "schoolTags": [
+        "tu_vi"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "旬空",
+        "glyphSimplified": "旬空",
+        "sourceQuote": "安旬中空亡诀",
+        "sourceUrn": "urn:yi:doc_gg:tuvidauso-zh:p12:142-148",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "tuvidauso-zh/trang.jsonl (紫微斗數全書)",
+        "pageOrComment": 12
+      },
+      "hanThuong": {
+        "modernMandarin": "斗数排盘中依据六十甲子旬首推算的空位辅助星曜，用来缓冲过满过锐的星气。",
+        "modernFalseFriendZh": "现代易误以为“一无所有/彻底归零”，在紫微中反而常起到减震、放缓与去执的作用。"
+      },
+      "viet": {
+        "hanViet": "Tuần không",
+        "thuanVietNgan": "Trạng thái giảm biên độ trong cung Tử Vi"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tử Vi, an Tuần Trung Không Vong đặt cặp sao phụ tạo khoảng trống giúp hãm bớt xung lực nóng vội hoặc làm chậm nhịp lộ sáng.",
+        "falseFriendVi": "Khác với Tuần Không trong Lục Hào (nơi phải xét chân không hay giả không theo nguyệt kiến, nhật thần và biến hào của quẻ).",
+        "modernMechanismBridgeVi": "Giống như vùng đệm giảm xóc trong kiến trúc phần mềm giúp kìm tốc độ phóng quá đà ở giai đoạn đầu."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "mai-hoa-the-dung",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "體用",
+        "glyphSimplified": "体用",
+        "sourceQuote": "体用比和,则百事顺遂",
+        "sourceUrn": "urn:yi:mai_hoa:cau-sach:p286:0-10",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "mai_hoa/cau_sach.json (梅花易數)",
+        "pageOrComment": 286
+      },
+      "hanThuong": {
+        "modernMandarin": "梅花易数中代表自身主体卦（体）与外部事态卦（用）的二元互动关系。",
+        "modernFalseFriendZh": "现代汉语常泛化为“本体与作用/理论与实践”，但在梅花起卦中严格对应上下卦的主客分工。"
+      },
+      "viet": {
+        "hanViet": "Thể dụng",
+        "thuanVietNgan": "Cặp quẻ chủ thể và ngoại cảnh (Mai Hoa)"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Mai Hoa Dịch Số, Thể là quẻ đại diện người hỏi, Dụng là quẻ chỉ hoàn cảnh hoặc đối tượng tương tác trực tiếp với việc đang xét.",
+        "falseFriendVi": "Khác với Thể Dụng trong Bát Tự (vốn chỉ bản thể nhật chủ so với trục điều hậu, thuận nghịch và khí thế của toàn bộ tám chữ).",
+        "modernMechanismBridgeVi": "Là mô hình phân tách biến nội sinh (năng lực mình kiểm soát) với biến ngoại sinh (bối cảnh thị trường/đối tác)."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "mai-hoa-the-sinh-dung",
+      "schoolTags": [
+        "mai_hoa"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "體生用",
+        "glyphSimplified": "体生用",
+        "sourceQuote": "体生用,有耗失之患",
+        "sourceUrn": "urn:yi:mai_hoa:cau-sach:p286:0-9",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "mai_hoa/cau_sach.json (梅花易數)",
+        "pageOrComment": 286
+      },
+      "hanThuong": {
+        "modernMandarin": "主体卦五行去生助外部卦，表示自身需要持续输出资源、精力而产生耗散。",
+        "modernFalseFriendZh": "现代字面易误读为“付出越多收获越快”，在梅花机制里先提示的是投入损耗与成本压力。"
+      },
+      "viet": {
+        "hanViet": "Thể sinh dụng",
+        "thuanVietNgan": "Chủ thể tự xuất lực nuôi ngoại cảnh"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thể sinh Dụng cho thấy năng lượng chảy một chiều từ mình ra hoàn cảnh, đòi hỏi quản trị giới hạn để không bị kiệt sức hay thất thoát.",
+        "falseFriendVi": "Không nhầm với chiều Dụng sinh Thể ở Bát Tự hoặc Mai Hoa vốn là trạng thái ngoại cảnh chủ động bồi đắp ngược lại.",
+        "modernMechanismBridgeVi": "Tương đương giai đoạn chi vốn mở rộng hoặc chăm sóc khách hàng dài hạn, bắt buộc đo hoàn vốn để tránh đốt nguồn lực."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-hoi-lan",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "悔吝",
+        "glyphSimplified": "悔吝",
+        "sourceQuote": "吉凶者，失得之象也。悔吝者，憂虞之象也",
+        "sourceUrn": "urn:yi:wikisource:zhouyi-xici-shang:c1:334-353",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "zh.wikisource.org/wiki/周易/繫辭上",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "事情失误前的忧虑警醒（悔）与因小瑕疵而陷入迟疑局促（吝）。",
+        "modernFalseFriendZh": "现代汉语“吝”多指小气抠门，但在《周易》中专指处境窘迫、进退犹豫的小过失。"
+      },
+      "viet": {
+        "hanViet": "Hối lận",
+        "thuanVietNgan": "Tín hiệu cảnh báo trước khi sai lớn"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hệ Từ của Chu Dịch, hối và lận không phải án phạt cố định mà là dấu hiệu lo ngại, vướng vấp nhỏ để người hành động kịp chỉnh hướng.",
+        "falseFriendVi": "Không dịch chữ lận thành keo kiệt; cần phân biệt với khái niệm hung cố định trong các lời đoán đơn giản.",
+        "modernMechanismBridgeVi": "Giống cảnh báo vàng trên bảng giám sát vận hành, nhắc sửa lỗi quy trình sớm trước khi thành sự cố đỏ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "chu-dich-vo-cuu",
+      "schoolTags": [
+        "chu_dich"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "无咎",
+        "glyphSimplified": "无咎",
+        "sourceQuote": "吝者，言乎其小疵也。无咎者，善補過也",
+        "sourceUrn": "urn:yi:wikisource:zhouyi-xici-shang:c1:489-507",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "zh.wikisource.org/wiki/周易/繫辭上",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "并非毫无缺点，而是善于修正偏差、及时补救过失，因此不致酿成大错。",
+        "modernFalseFriendZh": "现代字面常误译为“完美无错/绝对安全”，其实《繫辭》明言“善补过也”。"
+      },
+      "viet": {
+        "hanViet": "Vô cữu",
+        "thuanVietNgan": "Không mang lỗi vì biết sửa sớm"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Chu Dịch định nghĩa vô cữu là không để lại hậu quả đáng trách nhờ nhận ra sai sót kịp thời và chủ động khắc phục.",
+        "falseFriendVi": "Khác với chữ cát (thuận lợi toàn phần), vô cữu nhắc về năng lực sửa sai và kỷ luật kiểm soát rủi ro.",
+        "modernMechanismBridgeVi": "Tương ứng nguyên tắc phục hồi nhanh và ghi nhận hậu kiểm giúp một quyết định chưa hoàn hảo vẫn an toàn dài hạn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-ky-than",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "忌神",
+        "glyphSimplified": "忌神",
+        "sourceQuote": "元神，生用神之神卽爲元神。忌神克用神之爻也",
+        "sourceUrn": "urn:yi:wikisource:zengshan-buyi:c9:166-187",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "zh.wikisource.org/wiki/增刪卜易/9",
+        "pageOrComment": 9
+      },
+      "hanThuong": {
+        "modernMandarin": "六爻占断中五行上直接克制用神之爻，代表阻力、竞争或干扰因素。",
+        "modernFalseFriendZh": "现代易误以为“邪神/仇敌”，其实只是在特定事件框架下与目标形成制衡的力量。"
+      },
+      "viet": {
+        "hanViet": "Kỵ thần",
+        "thuanVietNgan": "Yếu tố cản trở trực tiếp trong quẻ Lục Hào"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Tăng San Bốc Dịch, Kỵ thần là hào ngũ hành khắc thẳng vào Dụng thần đang đại diện cho mục tiêu của quẻ sự việc.",
+        "falseFriendVi": "Không nhầm với Hóa Kỵ trong Tử Vi (vốn là trạng thái tứ hóa gắn với sao chủ tinh và cung vị trên lá số cuộc đời).",
+        "modernMechanismBridgeVi": "Đóng vai trò biến cản trở cần lập phương án phòng vệ hoặc tìm cầu nối trung gian (Nguyên thần/thông quan)."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-hoa-khac-mo-tuyet",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "化克",
+        "glyphSimplified": "化克",
+        "sourceQuote": "卦變者：變生、變克、變墓、變絕、比和",
+        "sourceUrn": "urn:yi:wikisource:zengshan-buyi:c24:154-172",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "zh.wikisource.org/wiki/增刪卜易/24",
+        "pageOrComment": 24
+      },
+      "hanThuong": {
+        "modernMandarin": "动爻或变卦在演变后反过来克制原卦原爻，提示方向逆转或后续反噬。",
+        "modernFalseFriendZh": "现代常把“变墓/变绝”读成死局，在系统角度它指条件转变后的收敛、封存或失效。"
+      },
+      "viet": {
+        "hanViet": "Hóa khắc",
+        "thuanVietNgan": "Kết cục biến đổi quay lại cản gốc"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Tăng San Bốc Dịch xếp biến sinh, biến khắc, biến mộ, biến tuyệt để đo xem bước chuyển kế tiếp nâng đỡ hay phản lực với hiện trạng.",
+        "falseFriendVi": "Phân biệt với cơ chế Tứ Khố Mộ trong Bát Tự vốn lưu trữ khí tàng can chờ điều kiện mở khóa chứ không chỉ là thu hẹp.",
+        "modernMechanismBridgeVi": "Là tình huống thay đổi kiến trúc hoặc ký kết mới nhưng điều khoản sau cùng lại quay ngược làm khó chính đội triển khai."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "luc-hao-tuan-khong",
+      "schoolTags": [
+        "luc_hao"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "旬空",
+        "glyphSimplified": "旬空",
+        "sourceQuote": "野鶴曰：旺不爲空，動不爲空，有日建動爻生扶者不爲空",
+        "sourceUrn": "urn:yi:wikisource:zengshan-buyi:c26:296-321",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "zh.wikisource.org/wiki/增刪卜易/26",
+        "pageOrComment": 26
+      },
+      "hanThuong": {
+        "modernMandarin": "六爻中按十天干旬首缺支判断爻位暂虚，须区分旺动之假空与受克之真空。",
+        "modernFalseFriendZh": "现代常一刀切判为“落空失败”，而野鹤老人明确“旺不为空，动不为空”。"
+      },
+      "viet": {
+        "hanViet": "Tuần không",
+        "thuanVietNgan": "Hào tạm rỗng cần xét vượng động (Lục Hào)"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Lục Hào, Tuần Không không mặc định là mất hết; hào vượng hoặc động chỉ tạm chờ thời điểm điền thực mới biểu hiện kết quả.",
+        "falseFriendVi": "Khác với sao Tuần Không trong Tử Vi (chỉ là phụ tinh giảm biên độ cung vị chứ không xét chân/giả không theo nhật nguyệt quẻ).",
+        "modernMechanismBridgeVi": "Giống như đơn hàng hoặc kế hoạch còn ở trạng thái treo tạm thời: có nguồn lực thật sẽ chạy khi tới kỳ mở khóa."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "bat-tu-the-dung",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "體用",
+        "glyphSimplified": "体用",
+        "sourceQuote": "道有體用，不可以一端論也",
+        "sourceUrn": "urn:yi:wikisource:ditiansui:c10:12450-12462",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "zh.wikisource.org/wiki/滴天髓",
+        "pageOrComment": 10
+      },
+      "hanThuong": {
+        "modernMandarin": "八字命理中以日干与全局气象构成为体，以维系平衡流通之机为用的整体观。",
+        "modernFalseFriendZh": "现代易机械等同于单一喜忌字，原典强调“不可以一端论也”，须看全局互动。"
+      },
+      "viet": {
+        "hanViet": "Thể dụng",
+        "thuanVietNgan": "Tương quan bản thể và cơ chế cân bằng (Bát Tự)"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Trích Thiên Tủy của Bát Tự, Thể–Dụng là cách nhìn tổng thể giữa nền năng lượng cốt lõi và yếu tố giúp toàn hệ vận hành thông suốt.",
+        "falseFriendVi": "Khác với cặp quẻ Thể Dụng trong Mai Hoa Dịch Số (vốn tách hai quẻ chủ/khách tĩnh theo thời điểm đặt câu hỏi).",
+        "modernMechanismBridgeVi": "Giống như nhìn song song năng lực lõi của doanh nghiệp với đòn bẩy thị trường để giữ cân bằng bền vững."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    },
+    {
+      "id": "bat-tu-mo-kho",
+      "schoolTags": [
+        "bat_tu"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "四墓",
+        "glyphSimplified": "四墓",
+        "sourceQuote": "辰戌醜未，四墓之局",
+        "sourceUrn": "urn:yi:wikisource:yuanhai-ziping:c1:61410-61419",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "zh.wikisource.org/wiki/淵海子平",
+        "pageOrComment": 1
+      },
+      "hanThuong": {
+        "modernMandarin": "辰戌丑未四个地支在八字中兼有收藏与蓄势功能，强弱不同表现各异。",
+        "modernFalseFriendZh": "现代字面易望文生义读作“坟墓/衰败”，在子平法中亦指含藏余气的仓库（四库）。"
+      },
+      "viet": {
+        "hanViet": "Tứ mộ",
+        "thuanVietNgan": "Bốn địa chi lưu trữ khí (Bát Tự)"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Uyên Hải Tử Bình, bốn chi Thìn Tuất Sửu Mùi là nơi thu gom và cất giữ năng lượng của ngũ hành chờ thời điểm phù hợp để giải phóng.",
+        "falseFriendVi": "Không nhầm với biến mộ trong Lục Hào (nơi hào bị thu liễm tạm thời làm chậm tác dụng trong phạm vi một quẻ sự việc).",
+        "modernMechanismBridgeVi": "Giống kho đệm dữ liệu hoặc quỹ dự phòng tài chính: tích trữ ổn định trước khi mở van đúng nhịp nhu cầu."
+      },
+      "editorialProvenance": {
+        "draftedBy": "la-han-w01-seed-builder",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W01"
+      }
+    }
+  ]
+}
