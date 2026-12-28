@@ -1,0 +1,203 @@
+import { afterEach, expect, it, vi } from "vitest";
+import { createApp } from "vue";
+import RestoredLibrary from "./RestoredLibrary.vue";
+
+const BOOKS = [
+  {
+    book_id: "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+    title: "Trích Thiên Tủy Bình Chú — Nhậm Thiết Tiều",
+    category: "Tứ Trụ — Bát Tự",
+    subject_id: "bat_tu",
+    subject_label: "Tứ Trụ — Bát Tự",
+    maturity_rung: "NAC_2_SACH_CHUONG",
+    maturity_label: "Nấc 2 · Đã tách chương sạch",
+    extractor: "lop_chu",
+    source_quality_rank: 3,
+    upgraded_from_doc_gg: true,
+    total_pages: 202,
+    chars: 120000,
+    is_reference_stub: false,
+  },
+  {
+    book_id: "tu-vi-ham-so",
+    title: "Tử Vi Hàm Số",
+    category: "Tử Vi Đẩu Số",
+    subject_id: "tu_vi",
+    subject_label: "Tử Vi Đẩu Số",
+    maturity_rung: "NAC_1_CHU_THO",
+    maturity_label: "Nấc 1 · Chữ thô",
+    extractor: "ocr+gemma",
+    source_quality_rank: 1,
+    upgraded_from_doc_gg: false,
+    total_pages: 180,
+    chars: 95000,
+    is_reference_stub: false,
+  },
+  {
+    book_id: "balliett-philosophy-of-numbers",
+    title: "Philosophy of Numbers — Balliett (EN)",
+    category: "Tham khảo ngoài môn (EN)",
+    subject_id: "tham_khao_ngoai_mon",
+    subject_label: "Tham khảo ngoài môn (EN)",
+    maturity_rung: "NAC_2_SACH_CHUONG",
+    maturity_label: "Nấc 2 · Đã tách chương sạch",
+    extractor: "markitdown",
+    source_quality_rank: 2,
+    upgraded_from_doc_gg: false,
+    total_pages: 2,
+    chars: 4000,
+    is_reference_stub: true,
+  },
+];
+
+const BOOK_CONTENT = {
+  status: "ok",
+  book_id: "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+  title: "Trích Thiên Tủy Bình Chú — Nhậm Thiết Tiều",
+  category: "Tứ Trụ — Bát Tự",
+  subject_id: "bat_tu",
+  subject_label: "Tứ Trụ — Bát Tự",
+  maturity_rung: "NAC_2_SACH_CHUONG",
+  maturity_label: "Nấc 2 · Đã tách chương sạch",
+  extractor: "lop_chu",
+  source_quality_rank: 3,
+  upgraded_from_doc_gg: true,
+  content_md: "# Chương 1\n\nNội dung Can chi thông luận.\n\n# Chương 2\n\nNội dung Thể dụng.",
+  chars: 68,
+  lexicon_4cot: [
+    {
+      id: "bat-loc",
+      schoolTags: ["tu_binh", "bat_tu"],
+      hanCo: {
+        glyphTraditional: "不祿",
+        glyphSimplified: "不禄",
+        sourceQuote: "直至子运会水局不禄",
+        sourceOrigin: "Trích Thiên Tủy",
+      },
+      hanThuong: {
+        modernMandarin: "逝世",
+        modernFalseFriendZh: "易误读为没有薪水",
+      },
+      viet: {
+        hanViet: "Bất lộc",
+        thuanVietNgan: "Qua đời / Mất thọ",
+      },
+      vietGiaiNghia: {
+        domainMeaningVi: "Uyển ngữ chỉ việc hết tuổi thọ trong bình chú Tứ Trụ cổ.",
+        falseFriendVi: "Không phải mất lương hay thất nghiệp.",
+        modernMechanismBridgeVi: "Kết thúc chu kỳ vận hạn.",
+      },
+    },
+  ],
+  homonym_warnings: [
+    {
+      pairId: "homonym-01-the-dung",
+      titleVi: "Thể Dụng (Bát Tự vs Mai Hoa)",
+      boundaryRuleVi: "Trong Bát Tự là khí chất gốc và dụng thần điều phối.",
+      forbiddenConfusionVi: "Không trộn với quẻ Thể và quẻ Dụng trong Mai Hoa.",
+      currentSchool: { schoolTags: ["bat_tu"], domainMeaningVi: "Tương quan bản khí và dụng thần." },
+      otherSchool: { schoolTags: ["mai_hoa"], domainMeaningVi: "Quẻ chủ và quẻ biến." },
+    },
+  ],
+};
+
+const flush = () => new Promise((r) => setTimeout(r));
+
+async function mountLibrary() {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url) => {
+      if (String(url).includes("/list")) {
+        return {
+          ok: true,
+          json: async () => ({
+            status: "ok",
+            total_books: BOOKS.length,
+            total_pages: 384,
+            total_chars: 219000,
+            books: BOOKS,
+            categories: {},
+          }),
+        };
+      }
+      if (String(url).includes("/content")) {
+        return { ok: true, json: async () => BOOK_CONTENT };
+      }
+      return { ok: true, json: async () => ({ status: "ok", hits: [] }) };
+    })
+  );
+  const el = document.createElement("div");
+  createApp(RestoredLibrary).mount(el);
+  await flush();
+  await flush();
+  return el;
+}
+
+afterEach(() => vi.unstubAllGlobals());
+
+it("mặc định ẩn bản tham khảo ngoài môn EN và cho phép lọc kệ môn + nguồn sạch", async () => {
+  const el = await mountLibrary();
+  expect(el.textContent).toContain("Trích Thiên Tủy Bình Chú");
+  expect(el.textContent).toContain("Tử Vi Hàm Số");
+  expect(el.textContent).not.toContain("Philosophy of Numbers");
+  expect(el.textContent).toContain("Lớp chữ gốc");
+  expect(el.textContent).toContain("Bản phục chế");
+
+  // Lọc chỉ giữ lớp chữ sạch
+  const cleanBtn = [...el.querySelectorAll(".filter-chip")].find((b) =>
+    b.textContent.includes("Lớp chữ sạch")
+  );
+  cleanBtn.click();
+  await flush();
+  expect(el.textContent).toContain("Trích Thiên Tủy Bình Chú");
+  expect(el.textContent).not.toContain("Tử Vi Hàm Số");
+
+  // Trả về tất cả nguồn rồi bật tham khảo ngoài môn
+  const allSrcBtn = [...el.querySelectorAll(".filter-chip")].find((b) =>
+    b.textContent.includes("Tất cả nguồn")
+  );
+  allSrcBtn.click();
+  await flush();
+  const refBtn = [...el.querySelectorAll(".filter-chip")].find((b) =>
+    b.textContent.includes("Tham khảo ngoài môn (1)")
+  );
+  refBtn.click();
+  await flush();
+  expect(el.textContent).toContain("Philosophy of Numbers");
+});
+
+it("mở sách hiển thị chia chương thật và ngăn kéo từ điển cổ thư 4 cột", async () => {
+  const el = await mountLibrary();
+  const firstBook = el.querySelector(".rlib-cat li");
+  firstBook.click();
+  await flush();
+  await flush();
+
+  // Có mục lục tách theo chương thật
+  const tocOptions = [...el.querySelectorAll(".reader-toc-select option")].map((o) =>
+    o.textContent.trim()
+  );
+  expect(tocOptions).toHaveLength(2);
+  expect(tocOptions[0]).toContain("Chương 1");
+  expect(tocOptions[1]).toContain("Chương 2");
+
+  // Ngăn kéo từ điển 4 cột thu gọn mặc định và đủ 4 cột khi mở
+  const drawer = el.querySelector("details.td4");
+  expect(drawer).toBeTruthy();
+  expect(drawer.hasAttribute("open")).toBe(false);
+  expect(drawer.textContent).toContain("Từ điển cổ thư 4 cột trong sách này");
+  expect(drawer.textContent).toContain("1 mục");
+  expect(drawer.textContent).toContain("1 lưu ý đồng danh");
+
+  drawer.setAttribute("open", "");
+  const headers = [...drawer.querySelectorAll("thead th")].map((th) => th.textContent.trim());
+  expect(headers).toEqual([
+    "Chữ Hán cổ & câu trích gốc",
+    "Hán hiện đại & bẫy dễ nhầm",
+    "Âm Hán-Việt & nghĩa gọn",
+    "Giải nghĩa chuyên môn & phân giới đa phái",
+  ]);
+  expect(drawer.textContent).toContain("Bất lộc");
+  expect(drawer.textContent).toContain("不祿");
+  expect(drawer.textContent).toContain("Thể Dụng (Bát Tự vs Mai Hoa)");
+});
