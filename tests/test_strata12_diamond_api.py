@@ -28,6 +28,9 @@ def test_strata12_ratchet_strict_va_5_goi_w_strata():
     assert report["diamond_monographs_count"] == 4
     assert report["grounded_schools_count"] == 12
     assert len(report["work_packages"]) == 5
+    assert report["current_metrics"]["pinned_coverage_pct"] == 100.0
+    assert report["current_metrics"]["unpinned_leak_pct"] == 0.0
+    assert report["current_metrics"]["cross_school_leak_pct"] == 0.0
     proc = subprocess.run(
         [sys.executable, "-m", "engine.yi_wiki.strata12_ratchet", "--strict"],
         capture_output=True,
@@ -35,6 +38,31 @@ def test_strata12_ratchet_strict_va_5_goi_w_strata():
         check=False,
     )
     assert proc.returncode == 0, proc.stdout + proc.stderr
+
+
+def test_strata12_ratchet_bat_that_the_chua_pin(tmp_path):
+    import json
+    bad = {
+        "pack_id": "bad_pack",
+        "rule_cards": [
+            {
+                "card_id": "bad-unpinned",
+                "monograph_slug": "bat-tu-trung-hoa-va-dao-chieu-80",
+                "school": "bat_tu",
+                "when_ast": {"op": "HAS_KEY", "field": "school_active"},
+                "primary_statement_vi": "bad",
+                "why_root_vi": "bad",
+                "source_license_spdx": "PUBLIC-DOMAIN",
+                "exact_span_verified": False,
+                "status": "published",
+                "demo_scenarios": [],
+            }
+        ],
+    }
+    (tmp_path / "bad.json").write_text(json.dumps(bad), encoding="utf-8")
+    report = audit_strata12_packs(tmp_path)
+    assert report["ok"] is False
+    assert report["current_metrics"]["unpinned_leak_pct"] > 0.0
 
 
 def test_sync_all_to_sqlite_ghi_du_6_bang():

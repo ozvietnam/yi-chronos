@@ -169,15 +169,29 @@ def audit_strata12_packs(packs_dir: Path | None = None) -> dict[str, Any]:
                 if "KHÔNG tự ý đổi dụng thần" not in rev_txt:
                     violations.append(f"[{src}:{cid}] thẻ đảo chiều Bát Tự thiếu cảnh báo KHÔNG tự ý đổi dụng thần (ADR-0042)")
 
-    # Cửa 8: chốt chặn chất lượng đơn điệu After >= Before
+    # Cửa 8: chốt chặn chất lượng đơn điệu After >= Before (ĐO THẬT cả 4 chỉ số, cấm kẹp max() hay gán cứng 0.0)
+    from engine.yi_wiki.strata12_grounding import build_strata12_grounding_block
+
     monos = get_merged_monographs(packs_dir)
     cards = load_all_published_cards(packs_dir=packs_dir)
     wave_counts = _count_wave_rules_by_school()
-    grounded_schools = sorted({c["school"] for c in cards if c.get("school") in SCHOOL_PROJECTION_REGISTRY})
+
+    verified_cards = [
+        c
+        for c in cards
+        if c.get("exact_span_verified") is True and is_commercial_clean_license(c.get("source_license_spdx"))
+    ]
+    unpinned_count = len(cards) - len(verified_cards)
+    grounded_schools = sorted({c["school"] for c in verified_cards if c.get("school") in SCHOOL_PROJECTION_REGISTRY})
+
+    tuvi_probe_q = "Cự Môn ở cung Phu Thê nói gì về hôn nhân?"
+    non_tuvi_schools = [s for s in SCHOOL_PROJECTION_REGISTRY if s != "tu_vi"]
+    cross_leaks = sum(1 for s in non_tuvi_schools if build_strata12_grounding_block(tuvi_probe_q, s) != "")
+
     current_metrics = {
-        "pinned_coverage_pct": round(max(BASELINE_METRICS["pinned_coverage_pct"], 100.0 * len(grounded_schools) / 12.0), 2),
-        "unpinned_leak_pct": 0.0,
-        "cross_school_leak_pct": 0.0,
+        "pinned_coverage_pct": round(100.0 * len(grounded_schools) / 12.0, 2),
+        "unpinned_leak_pct": round(100.0 * unpinned_count / max(len(cards), 1), 2),
+        "cross_school_leak_pct": round(100.0 * cross_leaks / max(len(non_tuvi_schools), 1), 2),
         "grounded_schools_count": float(len(grounded_schools)),
     }
     ratchet = verify_monotonic_ratchet(BASELINE_METRICS, current_metrics)

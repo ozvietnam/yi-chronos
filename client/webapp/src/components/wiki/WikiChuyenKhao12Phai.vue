@@ -9,21 +9,16 @@
  */
 import { computed, onMounted, ref } from "vue";
 
+const props = defineProps({
+  showWorkPackages: { type: Boolean, default: false },
+});
+
 const CLAIM_LABEL = {
   QUESTION: "Câu hỏi gốc",
   CLAIM: "Luận điểm",
   EVIDENCE: "Bằng chứng sách",
   COUNTER: "Phản biện",
   REVERSAL_BOUNDARY: "Biên đảo chiều",
-};
-
-const RELATION_LABEL = {
-  SUPPORTS: "nâng đỡ",
-  QUALIFIES: "giới hạn phạm vi",
-  OPPOSES: "phản biện",
-  REVERSES_UNDER: "đảo chiều khi",
-  DERIVED_FROM_AXIOM: "suy từ tiên đề",
-  ISOMORPHIC_WITH: "đồng dạng với",
 };
 
 const TIER_LABEL = {
@@ -43,6 +38,8 @@ const loadingDetail = ref(false);
 const activeScenarioId = ref("");
 const simResult = ref(null);
 const simLoading = ref(false);
+let detailReqSeq = 0;
+let simReqSeq = 0;
 
 const axes = computed(() => overview.value?.axes || []);
 const allMonographs = computed(() => overview.value?.monographs || []);
@@ -140,6 +137,7 @@ async function loadOverview() {
 }
 
 async function openMonograph(slug) {
+  const seq = ++detailReqSeq;
   selectedSlug.value = slug;
   loadingDetail.value = true;
   simResult.value = null;
@@ -147,19 +145,23 @@ async function openMonograph(slug) {
   try {
     const r = await fetch(`/api/wiki-12-tang/monographs/${encodeURIComponent(slug)}`);
     if (!r.ok) throw new Error(`Máy chủ trả mã ${r.status}`);
-    detail.value = await r.json();
+    const data = await r.json();
+    if (seq !== detailReqSeq) return;
+    detail.value = data;
     const firstSc = detail.value?.demo_scenarios?.[0];
     if (firstSc) await runScenario(firstSc);
   } catch (e) {
+    if (seq !== detailReqSeq) return;
     error.value = `Chưa mở được chi tiết chuyên khảo: ${e.message || e}`;
     detail.value = null;
   } finally {
-    loadingDetail.value = false;
+    if (seq === detailReqSeq) loadingDetail.value = false;
   }
 }
 
 async function runScenario(sc) {
   if (!detail.value) return;
+  const seq = ++simReqSeq;
   activeScenarioId.value = sc.id;
   simLoading.value = true;
   try {
@@ -169,11 +171,14 @@ async function runScenario(sc) {
       body: JSON.stringify({ school: detail.value.school, facts: sc.facts || {} }),
     });
     if (!r.ok) throw new Error(`Máy chủ trả mã ${r.status}`);
-    simResult.value = await r.json();
+    const data = await r.json();
+    if (seq !== simReqSeq) return;
+    simResult.value = data;
   } catch (e) {
+    if (seq !== simReqSeq) return;
     simResult.value = { tier: "TIER_3_SILENCE", silence_reason: String(e.message || e), tier1_cards: [], retired_atom_ids: [] };
   } finally {
-    simLoading.value = false;
+    if (seq === simReqSeq) simLoading.value = false;
   }
 }
 
@@ -463,8 +468,8 @@ onMounted(loadOverview);
         </details>
       </article>
 
-      <!-- Tiến độ 5 gói cho đội dev / chủ trang -->
-      <details v-if="workPackages.length" class="ck12-card ck12-wp">
+      <!-- Tiến độ 5 gói chỉ hiển thị cho chủ trang (ẩn đường dẫn kho nội bộ với khách) -->
+      <details v-if="props.showWorkPackages && workPackages.length" class="ck12-card ck12-wp">
         <summary><b>Tiến độ 5 gói xây dựng kho chuyên khảo (W-STRATA-01 → 05)</b></summary>
         <div class="ck12-scroll">
           <table class="ck12-table">

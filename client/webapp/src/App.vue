@@ -1056,7 +1056,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div v-if="libSubTab === 'chuyen-khao'">
-          <WikiChuyenKhao12Phai />
+          <WikiChuyenKhao12Phai :show-work-packages="isOwner" />
         </div>
       </section>
 

@@ -2,6 +2,9 @@
 """API công khai cho màn Chuyên khảo 12 phái (`Thư viện → Chuyên khảo 12 phái`, 0-LLM, chỉ đọc)."""
 from __future__ import annotations
 
+import copy
+import json
+from functools import lru_cache
 from typing import Any
 
 from fastapi import APIRouter, HTTPException
@@ -27,9 +30,8 @@ class SimulateRouteRequest(BaseModel):
     facts: dict[str, Any] = Field(default_factory=dict)
 
 
-@router.get("/overview")
-def get_wiki_12_tang_overview() -> dict[str, Any]:
-    """Tổng quan Vòng 12 góc, danh sách chuyên khảo 12 tầng & tiến độ 5 gói W-STRATA."""
+@lru_cache(maxsize=1)
+def _build_cached_overview() -> dict[str, Any]:
     axes = [
         {
             "axis_id": axis["axis_id"],
@@ -78,6 +80,12 @@ def get_wiki_12_tang_overview() -> dict[str, Any]:
     }
 
 
+@router.get("/overview")
+def get_wiki_12_tang_overview() -> dict[str, Any]:
+    """Tổng quan Vòng 12 góc, danh sách chuyên khảo 12 tầng & tiến độ 5 gói W-STRATA (đã nhớ đệm)."""
+    return copy.deepcopy(_build_cached_overview())
+
+
 @router.get("/monographs/{slug}")
 def get_wiki_12_tang_monograph(slug: str) -> dict[str, Any]:
     """Chi tiết 12 tầng của 1 chuyên khảo + bảng chiếu đồng nguyên 12 phái."""
@@ -92,6 +100,8 @@ def simulate_wiki_12_tang_route(payload: SimulateRouteRequest) -> dict[str, Any]
     """Chạy thử định tuyến 3 bậc (`1 câu mới vào — 1 câu cũ nghỉ`) với dữ kiện giả lập (0-LLM)."""
     if len(payload.facts) > 24:
         raise HTTPException(status_code=400, detail="Quá nhiều trường dữ kiện (tối đa 24).")
+    if len(json.dumps(payload.facts, ensure_ascii=False, allow_nan=True)) > 4096:
+        raise HTTPException(status_code=400, detail="Dữ kiện giả lập vượt giới hạn kích thước (4 KB).")
     if payload.school not in SCHOOL_PROJECTION_REGISTRY:
         raise HTTPException(status_code=404, detail=f"Trường phái không hợp lệ: {payload.school}")
     cards = load_all_published_cards(school=payload.school)
