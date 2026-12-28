@@ -1,0 +1,3252 @@
+{
+  "schemaVersion": "1.0.0",
+  "orderId": "ORD-2026-12-28-YI-CORPUS-W04",
+  "generatedAt": "2026-12-28",
+  "licenseSpdx": "PUBLIC-DOMAIN",
+  "licensePolicy": "PUBLIC-DOMAIN-ONLY",
+  "stats": {
+    "totalEntries": 90,
+    "nguyenVanCount": 90,
+    "pinnedDirectlyOnWikisource10": 90,
+    "balliett1917BridgedEntries": 6,
+    "prevWavesIdCollisionsCount": 0,
+    "cumulativeUniqueIdsW01ToW04": 360,
+    "homonymGroupsCount": 0,
+    "schoolCounts": {
+      "ha_lac": 30,
+      "phong_thuy": 30,
+      "trach_nhat": 24,
+      "than_so": 6
+    },
+    "fts5Checks": {
+      "河圖": 5,
+      "河图": 3,
+      "明堂": 1,
+      "六合": 3,
+      "太歲": 2,
+      "太岁": 2,
+      "三煞": 1,
+      "Balliett": 6
+    },
+    "isoCheckQueries": {
+      "method": "resolveLexiconForClassicalPassageWithSchool (exact glyph match, NOT SQLite FTS5 OR)",
+      "ha_lac": {
+        "query": "河圖 洛書 中五 體無定用",
+        "matchedCount": 4
+      },
+      "phong_thuy": {
+        "query": "明堂 水口 生旺 一空三閉",
+        "matchedCount": 4
+      },
+      "trach_nhat": {
+        "query": "六合 太歲 三煞 長生",
+        "matchedCount": 4
+      },
+      "than_so": {
+        "query": "九數 字母清濁 先天八卦數",
+        "matchedCount": 3
+      }
+    }
+  },
+  "entries": [
+    {
+      "id": "ha-lac-he-do",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "河圖",
+        "glyphSimplified": "河图",
+        "sourceQuote": "河圖之位，一與六共宗而居乎北，二\n與七為朋而居乎南，三與八同道而居乎東，四與九為友而居乎西，五與\n十相守而居乎中。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:9270-9327",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "以一至十生数成数配四方与中央的原始数理结构图。",
+        "modernFalseFriendZh": "现代常把“河图”泛称为神秘符图，在江永学说中它代表偶成奇生、五方均衡的结构常数模型。"
+      },
+      "viet": {
+        "hanViet": "Hà đồ",
+        "thuanVietNgan": "Sơ đồ cấu trúc hằng số mười vị trí"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Hà Lạc Tinh Uẩn, Hà đồ sắp xếp các cặp sinh thành từ một đến mười quanh trung tâm năm và mười để biểu thị thế cân bằng nền.",
+        "falseFriendVi": "Tránh hiểu thành lá bùa huyền bí hay bản đồ kho báu; cần đọc như sơ đồ phân tầng số lượng và phương vị.",
+        "modernMechanismBridgeVi": "Tương ứng với sơ đồ kiến trúc nền giữ cố định các cặp chỉ số đầu vào và năng lực đối trọng trong hệ thống."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-lac-thu",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "洛書",
+        "glyphSimplified": "洛书",
+        "sourceQuote": "洛書之一三七九，亦各居其五\n像本方之外，而二四六八者，又各因其類以附於奇數之側。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12234-12274",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "以一至九排布九宫、主打变通流转与对角平衡的数阵。",
+        "modernFalseFriendZh": "现代易把“洛书”当成算命方格，原义是奇正偶隅交错运转的动态平衡矩阵。"
+      },
+      "viet": {
+        "hanViet": "Lạc thư",
+        "thuanVietNgan": "Ma trận chín ô cân bằng động"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Lạc thư đặt số lẻ ở bốn hướng chính, số chẵn ở bốn góc và số năm ở giữa để biểu diễn quy luật luân chuyển biến hóa.",
+        "falseFriendVi": "Không đồng nhất với bảng bói toán ngẫu nhiên; Lạc thư thiên về phân bổ luồng vận hành hơn là hằng số tĩnh.",
+        "modernMechanismBridgeVi": "Giống ma trận phân bổ nguồn lực chín ô nơi mọi trục ngang dọc chéo đều giữ cùng một ngưỡng tải cân bằng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-sinh-so",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "生數",
+        "glyphSimplified": "生数",
+        "sourceQuote": "河圖之一二三四，各居其五像本方之外，而六七八九十\n者各因五而得數，以附於其生數之外。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12192-12234",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "处于起点阶段、尚未叠加中数五的一二三四基础数。",
+        "modernFalseFriendZh": "现代字面易误读为“出生数字或生日数字”，在河洛里指构成一切复杂组合的底层基础变量。"
+      },
+      "viet": {
+        "hanViet": "Sinh số",
+        "thuanVietNgan": "Số khởi phát tầng nền"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Sinh số gồm một, hai, ba, bốn đặt ở vòng trong, làm mầm định hướng cho các số hoàn thành ở vòng ngoài.",
+        "falseFriendVi": "Đừng hiểu thành ngày tháng năm sinh cá nhân hay số may rủi; đây là lớp biến số khởi nguồn.",
+        "modernMechanismBridgeVi": "Tương đương các chỉ báo sớm hoặc tham số lõi cấp một trước khi cộng thêm hệ số quy mô của hệ thống."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-thanh-so",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "成數",
+        "glyphSimplified": "成数",
+        "sourceQuote": "以生數統成數而同處",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:11301-11310",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "由基础生数加上中枢数五后形成的六七八九十结果数。",
+        "modernFalseFriendZh": "现代易把“成数”当成成功率百分比，原义指基础变量经中心机制放大后的成形状态。"
+      },
+      "viet": {
+        "hanViet": "Thành số",
+        "thuanVietNgan": "Số hoàn chỉnh tầng biểu hiện"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thành số là kết quả khi sinh số đi qua số năm ở trung tâm để bước sang sáu, bảy, tám, chín, mười.",
+        "falseFriendVi": "Không dịch thành xác suất thành công hay phần trăm hoàn tất đơn giản trong thống kê hiện đại.",
+        "modernMechanismBridgeVi": "Tương ứng với đầu ra hữu hình đã đi qua bộ xử lý trung tâm và thể hiện rõ ở tầng vận hành."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-trung-ngu",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "中五",
+        "glyphSimplified": "中五",
+        "sourceQuote": "書之中五，則縱橫斜角交於五，皆得十五。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:11815-11834",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "处于九宫与河图核心交汇处、维系纵横斜平衡的枢纽数五。",
+        "modernFalseFriendZh": "现代易把“中五”误看作排名第五的普通位置，实则是整个平衡网络的中枢参照点。"
+      },
+      "viet": {
+        "hanViet": "Trung ngũ",
+        "thuanVietNgan": "Trục cân bằng trung tâm"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trong Lạc thư, số năm nằm ở giao điểm mọi hàng ngang, cột dọc và đường chéo khiến tổng mỗi trục đều bằng mười lăm.",
+        "falseFriendVi": "Không xem là con số xếp hạng trung bình hay vị trí vô thưởng vô phạt trong bảng đánh giá.",
+        "modernMechanismBridgeVi": "Giống bộ điều phối trung tâm giữ ổn định cân bằng tải trên mọi tuyến ngang dọc của tổ chức."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-hu-ngu-thap",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "虛五與十",
+        "glyphSimplified": "虚五与十",
+        "sourceQuote": "河圖之虛五與十者，太極也。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:8945-8958",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "将中心五与十留白不显、却实际支配外围八数的隐性总纲。",
+        "modernFalseFriendZh": "现代字面易误为“空无或无效数据”，原义是隐于后台统摄全局的规则中心。"
+      },
+      "viet": {
+        "hanViet": "Hư ngũ dữ thập",
+        "thuanVietNgan": "Trung tâm ẩn điều phối vòng ngoài"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Giang Vĩnh dẫn Khải Mông cho rằng để trống năm và mười ở giữa không phải mất đi mà là giấu trục điều hành gốc ở hậu trường.",
+        "falseFriendVi": "Tránh hiểu nhầm chữ hư thành số không vô nghĩa hay thiếu hụt dữ liệu cần bù đắp ngay.",
+        "modernMechanismBridgeVi": "Tương tự lớp quy tắc điều hành nền không hiện trên giao diện nhưng quyết định toàn bộ biên độ vận hành bên ngoài."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-boi-ngu-vi-thap",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "倍五為十",
+        "glyphSimplified": "倍五为十",
+        "sourceQuote": "示之圖焉，倍五為十而顯其常，又示之書焉，藏十於\n九而通其變。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:2495-2525",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "以两个五成十显露常稳结构，以九宫藏十推动变化。",
+        "modernFalseFriendZh": "现代易把“倍五为十”只当成简单乘法口诀，忽略它对比完整常模与动态缺口的结构含义。"
+      },
+      "viet": {
+        "hanViet": "Bội ngũ vi thập",
+        "thuanVietNgan": "Gấp đôi trục giữ chuẩn thường hằng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Tự tựa Hà Lạc Tinh Uẩn nêu Hà đồ nhân đôi năm thành mười để hiện cấu trúc đầy đủ, còn Lạc thư giấu mười trong chín để mở biến thông.",
+        "falseFriendVi": "Không đọc như phép nhân số học thuần túy tách khỏi sự đối lập giữa chuẩn ổn định và cơ chế biến đổi.",
+        "modernMechanismBridgeVi": "Tương ứng hai bản thiết kế song song: một bản kiểm toán đầy đủ hằng số chuẩn và một bản mở dư địa điều chỉnh linh hoạt."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-chu-toan-chu-bien",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "主全與主變",
+        "glyphSimplified": "主全与主变",
+        "sourceQuote": "河圖主全，故極於十，而奇偶之位均。論其實積實，然後\n見其偶贏而奇乏也。洛書主變，故極於九，而其位與實，皆奇贏而偶乏",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12320-12377",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "河图侧重完整对称，洛书侧重不对称张力以驱动运转。",
+        "modernFalseFriendZh": "现代易将“主全”“主变”简化为好坏对比，实则是稳态完备与动态演化的双模式分工。"
+      },
+      "viet": {
+        "hanViet": "Chủ toàn dữ chủ biến",
+        "thuanVietNgan": "Chế độ toàn vẹn và chế độ biến đổi"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hà đồ lấy đủ mười làm chuẩn nên cân đều chẵn lẻ; Lạc thư dừng ở chín nên lẻ trội hơn chẵn để sinh động lực thay đổi.",
+        "falseFriendVi": "Không gán nhãn đủ mười là luôn tốt còn thiếu mười là khiếm khuyết hay xui rủi.",
+        "modernMechanismBridgeVi": "Phản ánh lựa chọn thiết kế giữa kiến trúc đối xứng bền vững và kiến trúc bất đối xứng nhẹ để khuyến khích đổi mới."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-tien-thien-vi-the",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "先天為體",
+        "glyphSimplified": "先天为体",
+        "sourceQuote": "自“天地定位”，以至“水火不相射”者，先天之\n為體也。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:2640-2667",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "以相对平衡定位为骨架的原始结构本体模型。",
+        "modernFalseFriendZh": "现代常把“先天”当成与生俱来的天赋命运，在这里专指对称配位的基础架构。"
+      },
+      "viet": {
+        "hanViet": "Tiên thiên vi thể",
+        "thuanVietNgan": "Cấu trúc đối xứng làm nền thể"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Bố cục tiên thiên đối xứng từng cặp đối lập (trời đất, núi đầm, sấm gió, nước lửa) tạo nên khung xương nguyên lý trước khi vận hành.",
+        "falseFriendVi": "Tránh đánh đồng với gen di truyền hay số phận cố định không thể đổi thay của cá nhân.",
+        "modernMechanismBridgeVi": "Tương ứng với mô hình kiến trúc chuẩn và bộ nguyên lý đối trọng trước khi gắn vào lịch trình thực tế."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-hau-thien-vi-dung",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "後天為用",
+        "glyphSimplified": "后天为用",
+        "sourceQuote": "自“帝出乎震”，以至“成言乎艮”者，後天之為用也。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:2667-2692",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "顺应四时先后次序展开的实际运行与应用阶段。",
+        "modernFalseFriendZh": "现代易把“后天”仅理解为后期努力，在河洛中专指按时序循环运作的执行模型。"
+      },
+      "viet": {
+        "hanViet": "Hậu thiên vi dụng",
+        "thuanVietNgan": "Cơ chế vận hành theo chu kỳ thực thi"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Bố cục hậu thiên bắt đầu từ Chấn (khởi phát mùa xuân) qua các giai đoạn đến Cấn (khép lại tích lũy) để diễn tả ứng dụng theo thời gian.",
+        "falseFriendVi": "Không chỉ riêng nỗ lực cá nhân sau sinh; phải đặt trong chu kỳ khép kín nối tiếp nhau.",
+        "modernMechanismBridgeVi": "Giống quy trình vận hành chuẩn theo từng pha thời gian từ khởi động, tăng tốc, thu hoạch đến lưu trữ và tái tạo."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-tham-ngu-thac-tong",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "參伍錯綜",
+        "glyphSimplified": "参伍错综",
+        "sourceQuote": "參伍而錯綜複雜，舉天下之事事物物，無不有以要其歸。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:367-392",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "多维交叉比对、互换顺序验证以归结事物核心规律。",
+        "modernFalseFriendZh": "现代看到“错综复杂”常当成混乱无解，原义是主动做交叉校验与多角度核对。"
+      },
+      "viet": {
+        "hanViet": "Tham ngũ thác tông",
+        "thuanVietNgan": "Đối chiếu chéo đa chiều để quy gốc"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Lời tựa Hà Lạc Tinh Uẩn dùng tham ngũ thác tông để chỉ phương pháp xáo trộn, ghép thử và đối chiếu nhiều trục số nhằm tìm quy luật chung.",
+        "falseFriendVi": "Chớ hiểu chữ thác tông phức tạp như tình trạng rối rắm mất kiểm soát của tổ chức.",
+        "modernMechanismBridgeVi": "Tương đương kiểm thử đa biến và đối soát chéo nhiều bảng dữ liệu trước khi chốt nguyên lý hệ thống."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-am-dung-that-so",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "暗用七數",
+        "glyphSimplified": "暗用七数",
+        "sourceQuote": "暗\n用七數者，西方固七，二合中五為七，二減九亦為七，四合三為七，一減\n八亦為七，一合六又為七。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12112-12159",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "多组对称数字经加减中枢运算后反复收敛到常数七。",
+        "modernFalseFriendZh": "现代易把“七”附会为幸运数字，此处指系统内多路径校验皆指向同一差值或和值。"
+      },
+      "viet": {
+        "hanViet": "Ám dụng thất số",
+        "thuanVietNgan": "Hội tụ ngầm về hằng số bảy"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Giang Vĩnh chỉ ra nhiều phép cộng trừ đối ứng quanh trung ngũ đều cho ra số bảy, liên kết cả phép gieo cỏ, âm luật và nạp giáp.",
+        "falseFriendVi": "Không xem số bảy là con số may mắn tâm linh; đây là tính chất bất biến đại số sơ cấp của bảng số.",
+        "modernMechanismBridgeVi": "Giống chỉ số kiểm tra toàn vẹn (checksum) giúp đối chiếu nhiều tuyến tính toán khác nhau phải hội tụ cùng một giá trị."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-thu-vi-tuong-ham",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "首尾相銜",
+        "glyphSimplified": "首尾相衔",
+        "sourceQuote": "首尾相銜者，一六合七而七繼之，七二合九而九繼之，九四合十\n三而三繼之，三八合十一而一繼之。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12054-12099",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "前一步运算的结果尾数直接衔接为下一步的起点输入。",
+        "modernFalseFriendZh": "现代常把“首尾相衔”仅作排成一排的修辞，此处专指带模进位的闭环递推关系。"
+      },
+      "viet": {
+        "hanViet": "Thủ vĩ tương hàm",
+        "thuanVietNgan": "Nối đuôi khép vòng tuần hoàn số"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hà Lạc Tinh Uẩn phát hiện quy tắc nối tiếp lấy hàng đơn vị của tổng trước làm đầu vào cho bước kế tiếp để tám vị trí quay vòng khép kín.",
+        "falseFriendVi": "Đừng hiểu đơn giản là xếp hàng nối đuôi cơ học không có phép toán chuyển tiếp ở giữa.",
+        "modernMechanismBridgeVi": "Tương tự chuỗi phản hồi hồi tiếp lấy đầu ra chu kỳ trước nạp thẳng thành tham số đầu vào của chu kỳ sau."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-ngu-thanh-luc-luat",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "五音六律",
+        "glyphSimplified": "五音六律",
+        "sourceQuote": "天有五音，所以司日。地有六律，所以司辰。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:10287-10307",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "以五声音阶配日度、以六律配时辰的声学与历法对应。",
+        "modernFalseFriendZh": "现代多把“五音六律”当成古风音乐词，在江永体系中它与天地中数五、六及历法周期同源。"
+      },
+      "viet": {
+        "hanViet": "Ngũ âm lục luật",
+        "thuanVietNgan": "Hệ chuẩn năm âm sáu luật gắn lịch pháp"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trích dẫn Lịch Bản Nghị cho thấy năm và sáu làm số trung tâm của trời đất, nối kết hài âm thanh nhạc với chu kỳ đo thời gian.",
+        "falseFriendVi": "Không thu hẹp thành thuật ngữ thanh nhạc thuần túy mà bỏ mất liên hệ toán học về nhịp điều tiết chu kỳ.",
+        "modernMechanismBridgeVi": "Tương đương việc đồng bộ tần suất đo lường và nhịp phối hợp đội nhóm theo cùng một đồng hồ chuẩn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-thien-dia-ngu-thap-ngu",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "五十有五",
+        "glyphSimplified": "五十有五",
+        "sourceQuote": "天數二十有五，地數三\n十，凡天地之數五十有五。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:9179-9202",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "奇数一三五七九之和二十五与偶数二四六八十之和三十构成的总量五十五。",
+        "modernFalseFriendZh": "现代易把“五十五”看作神秘定数，原义是十进制基数全集之和体现奇偶总量结构。"
+      },
+      "viet": {
+        "hanViet": "Ngũ thập hữu ngũ",
+        "thuanVietNgan": "Tổng lượng năm mươi lăm của cặp chẵn lẻ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Tổng năm số lẻ bằng hai mươi lăm, tổng năm số chẵn bằng ba mươi, hợp thành năm mươi lăm làm khung tổng lượng cho các phép biến hóa.",
+        "falseFriendVi": "Không coi năm mươi lăm là chỉ báo cát hung hay số bí mật cá nhân tách khỏi phép cộng chuỗi cơ bản.",
+        "modernMechanismBridgeVi": "Giống bảng đối chiếu tổng ngân sách kiểm tra cân bằng giữa hai nhóm phân bổ trước khi chia chi tiết."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-dich-nghich-so",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "易逆數也",
+        "glyphSimplified": "易逆数也",
+        "sourceQuote": "數往者順，知來者逆，是故易逆數也。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:13947-13964",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "回顾既成事实顺着查，预判未发生演化则需要逆推排布。",
+        "modernFalseFriendZh": "现代易把“逆数”理解为倒着数数字或反着来，原义是以逆向推演检验即将出现的分支。"
+      },
+      "viet": {
+        "hanViet": "Dịch nghịch số dã",
+        "thuanVietNgan": "Đếm ngược để suy lường hướng tới"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thuyết Quái và Thiệu Ung phân biệt rành mạch: tổng kết quá khứ thì xuôi chiều đã sinh, dự phóng tương lai thì phải đi ngược để xét trước.",
+        "falseFriendVi": "Tránh hiểu sai thành hành động cố ý đi ngược lại quy luật hay chống đối hoàn cảnh thực tế.",
+        "modernMechanismBridgeVi": "Tương ứng phương pháp lập kế hoạch ngược từ mục tiêu tương lai về các mốc tiền đề hiện tại."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-thap-luc-ho-quai",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "十六互卦",
+        "glyphSimplified": "十六互卦",
+        "sourceQuote": "《易》中復有《易》，中爻之十六互卦是也；",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:3230-3250",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "从六爻卦内部中间四爻再抽取出嵌套关系的十六种基础互卦。",
+        "modernFalseFriendZh": "现代常忽略互卦只是内部结构视图，误把同一件事情拆成相互矛盾的预测结果。"
+      },
+      "viet": {
+        "hanViet": "Thập lục hỗ quái",
+        "thuanVietNgan": "Mười sáu cấu trúc lồng bên trong"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Giang Vĩnh gọi lớp hào giữa là Dịch nằm trong Dịch vì chúng phơi bày cấu trúc nội tại ẩn phía sau vỏ ngoài của quẻ sáu hào.",
+        "falseFriendVi": "Không xem là mười sáu quẻ riêng rẽ tách rời khỏi mối liên hệ phụ thuộc với cấu trúc ngoài.",
+        "modernMechanismBridgeVi": "Tương tự việc bóc tách các phân hệ ẩn và động cơ trung gian bên dưới lớp báo cáo bề mặt."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-phan-doi-thu-tu",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "反對為次序",
+        "glyphSimplified": "反对为次序",
+        "sourceQuote": "文王作《易》，以反對為次序，因有反覆往來之義，以明天道有循環，",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:3091-3122",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "通过正反倒置成对排列来显现事物往复循环与态势反转。",
+        "modernFalseFriendZh": "现代易把“反对”理解成口头异议或对抗，原义指结构倒转形成的互补配对。"
+      },
+      "viet": {
+        "hanViet": "Phản đối vi thứ tự",
+        "thuanVietNgan": "Sắp xếp cặp đảo chiều để thấy tuần hoàn"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Các quẻ được đặt thành từng cặp lật ngược nhằm nhấn mạnh quy luật chu kỳ đi đến cực điểm sẽ đổi sang trạng thái đối ứng.",
+        "falseFriendVi": "Đừng đọc chữ phản đối như tranh cãi hay biểu tình từ chối trong ngữ cảnh xã hội hiện đại.",
+        "modernMechanismBridgeVi": "Giống kiểm tra song song hai kịch bản xuôi và ngược để chuẩn bị phương án chuyển pha khi chu kỳ đảo chiều."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-nap-giap-tinh-uan",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "納甲",
+        "glyphSimplified": "纳甲",
+        "sourceQuote": "是以蓍用七七，而勾股、聲律、納甲皆以七為\n用也。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12159-12183",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "将天干与八卦对应并结合周期节律进行跨界排布的数理方法。",
+        "modernFalseFriendZh": "现代易把“纳甲”当成纯占卜口诀，在江永眼中它与勾股几何和音律共享同一周期结构。"
+      },
+      "viet": {
+        "hanViet": "Nạp giáp",
+        "thuanVietNgan": "Ánh xạ thiên can vào khung bát quái"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hà Lạc Tinh Uẩn xếp nạp giáp cùng với hình học câu cổ và âm luật vì cùng dựa trên bước nhảy chu kỳ bảy vị trí.",
+        "falseFriendVi": "Không nhầm với tên áo giáp cổ hay xem là công thức tách rời khỏi logic ánh xạ hệ thống.",
+        "modernMechanismBridgeVi": "Tương ứng phép ánh xạ hai hệ tọa độ độc lập (nhãn thời gian và nhãn trạng thái) qua một quy tắc quy đổi chung."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-am-duong-tam-loai",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "陰陽之類有三",
+        "glyphSimplified": "阴阳之类有三",
+        "sourceQuote": "以圖書觀之，陰陽之類有三：一以奇偶分陰陽，天數五地數五是也。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:6705-6735",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "根据观察维度不同，同一组数存在奇偶、生成、纵横三种二分法。",
+        "modernFalseFriendZh": "现代常误以为阴阳只有一种固定标签，忽略分类结果取决于当前采用的坐标系。"
+      },
+      "viet": {
+        "hanViet": "Âm dương chi loại hữu tam",
+        "thuanVietNgan": "Ba trục phân loại nhị nguyên song song"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Giang Vĩnh phân tách rõ: xét chẵn lẻ là một trục, xét sinh số thành số là trục hai, xét ngang dọc là trục ba.",
+        "falseFriendVi": "Cấm cứng nhắc gán một phần tử luôn mang duy nhất một nhãn âm hay dương trên mọi góc phân tích.",
+        "modernMechanismBridgeVi": "Giống phân nhóm khách hàng hay dự án theo ba tiêu chí độc lập để tránh kết luận phiến diện từ một chiều dữ liệu."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-tu-tuong-vi-so",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "位與數",
+        "glyphSimplified": "位与数",
+        "sourceQuote": "朱子謂其位則太陽一、少陰二、少陽三、太陰四。其數則\n太陽九、少陰八、少陽七、太陰六。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:7241-7283",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "区分一个对象所处的序位索引与它在计算中承担的权重实值。",
+        "modernFalseFriendZh": "现代易把排名编号直接当作量化大小，混淆序数位置与基数权重。"
+      },
+      "viet": {
+        "hanViet": "Vị dữ số",
+        "thuanVietNgan": "Tách biệt thứ tự vị trí và giá trị trọng số"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Cùng một thái dương nhưng khi nói thứ tự xuất hiện (vị) thì mang nhãn một, còn khi đo giá trị vận hành (số) thì là chín.",
+        "falseFriendVi": "Tránh đánh đồng số thứ tự danh mục với cường độ ảnh hưởng thực tế của hạng mục đó.",
+        "modernMechanismBridgeVi": "Tương ứng nguyên tắc thiết kế dữ liệu tách khóa định danh (ID/ordinal) khỏi cột trọng số đo lường."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-hu-tu-ky-ngung",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "精與蘊",
+        "glyphSimplified": "精与蕴",
+        "sourceQuote": "所謂精者，自然流\n出，不假智性安排；所謂蘊者，包蓄無涯，不遺精粕煨燼。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:2887-2922",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "核心原生原理称为精，由此推演包容的万象延伸称为蕴。",
+        "modernFalseFriendZh": "现代常将“精”“蕴”连成泛泛赞美词，在江永全书结构里分别对应内篇公理与外篇应用。"
+      },
+      "viet": {
+        "hanViet": "Tinh dữ uẩn",
+        "thuanVietNgan": "Nguyên lý lõi tự nhiên và kho suy diễn mở rộng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Tự tựa chia sách thành chín quyển: phần tinh nắm nguyên lý đồ thư quẻ vạch ngắn gọn, phần uẩn triển khai sang thiên văn, lịch pháp, y học, âm luật.",
+        "falseFriendVi": "Đừng đọc như cặp từ hoa mỹ ca ngợi sách hay mà bỏ qua ranh giới giữa lõi tiên đề và ứng dụng ngoại suy.",
+        "modernMechanismBridgeVi": "Tương ứng cách tách kiến trúc phần mềm thành nhân logic bất biến (core kernel) và tầng mở rộng theo ngành."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-tam-tu-tu-nguy",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "四時四維",
+        "glyphSimplified": "四时四维",
+        "sourceQuote": "天之大，陰陽盡之矣。地之大，剛柔盡之矣。陰陽盡而四時成焉，剛柔盡而四維成焉。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p2:85-123",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十一",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "时间维度的四季与空间维度的四方共同框定宏观系统边界。",
+        "modernFalseFriendZh": "现代易将“四维”误解为物理学四维时空，原义指空间四个斜向基点与秩序维度。"
+      },
+      "viet": {
+        "hanViet": "Tứ thời tứ duy",
+        "thuanVietNgan": "Bốn mùa thời gian và bốn trục không gian"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hoàng Cực Kinh Thế đặt âm dương sinh bốn mùa cho thời gian, cương nhu sinh bốn duy cho không gian để gom quy mô lớn về khung hữu hạn.",
+        "falseFriendVi": "Tránh gán ghép thô thiển với khái niệm không gian bốn chiều trong vật lý tương đối hiện đại.",
+        "modernMechanismBridgeVi": "Giống khung hoạch định chiến lược theo hai trục lớn: nhịp bốn quý trong năm và bốn trụ cột vận hành chủ lực."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-the-vo-dinh-dung",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "體無定用",
+        "glyphSimplified": "体无定用",
+        "sourceQuote": "體無定用，惟變是用。用無定體，惟化是體。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p2:1316-1336",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十一",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "同一载体没有写死的唯一用途，随环境变化呈现不同功能。",
+        "modernFalseFriendZh": "现代常把组织结构或技能当成固定标签，忽略“体”与“用”随情境动态互换。"
+      },
+      "viet": {
+        "hanViet": "Thể vô định dụng",
+        "thuanVietNgan": "Cấu trúc linh hoạt thích ứng theo biến chuyển"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thiệu Ung nhấn mạnh thân thể hay nền tảng không bị trói vào một công dụng cứng, và chức năng cũng không cố định ở một hình thái duy nhất.",
+        "falseFriendVi": "Đừng suy diễn thành tùy tiện không có nguyên tắc; linh hoạt ở đây bám vào quy luật biến hóa thực tế.",
+        "modernMechanismBridgeVi": "Tương tự mô hình đội nhóm đa năng tái cấu trúc vai trò linh hoạt theo từng giai đoạn sản phẩm."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-di-nhat-tam-quan-van-tam",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "以一心觀萬心",
+        "glyphSimplified": "以一心观万心",
+        "sourceQuote": "謂其能以一心觀萬心，一身觀萬身，一物觀萬物，一世觀萬世者焉。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p2:1574-1604",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十一",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "由自身内在秩序出发去通观同类心理、行为与跨时代规律。",
+        "modernFalseFriendZh": "现代易误解为神秘读心术，实指通过理解共性结构推演群体反应。"
+      },
+      "viet": {
+        "hanViet": "Dĩ nhất tâm quan vạn tâm",
+        "thuanVietNgan": "Hiểu sâu một mẫu chuẩn để soi rõ số đông"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thiệu Ung đặt nhận thức người quan sát vào chuẩn mực phổ quát để đọc hiểu các trường hợp khác nhau mà không sa vào tiểu tiết vụn vặt.",
+        "falseFriendVi": "Không phải phép thần giao cách cảm hay đoán ý từng cá nhân không cần dữ liệu kiểm chứng.",
+        "modernMechanismBridgeVi": "Tương ứng năng lực trừu tượng hóa mô hình hành vi người dùng từ một mẫu nghiên cứu cốt lõi sang toàn thị trường."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-vong-tri-vong-ngon",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "妄知妄言",
+        "glyphSimplified": "妄知妄言",
+        "sourceQuote": "以不可得知而知之，是謂妄知也。以不可得言而言之，是謂妄言也。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p2:1849-1879",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十一",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "把超出认知边界、无法验证的事情强行宣称为确定答案。",
+        "modernFalseFriendZh": "现代常以为“妄言”只是说谎，原义包含超出证据范围的武断推测。"
+      },
+      "viet": {
+        "hanViet": "Vọng tri vọng ngôn",
+        "thuanVietNgan": "Nhận biết vội và nói quá giới hạn chứng cứ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Quan Vật Thiên năm mươi hai đặt ranh giới tri thức rõ ràng: điều không thể chứng nghiệm bằng tâm và lý thì không được tự xưng là biết chắc.",
+        "falseFriendVi": "Không chỉ nói dối cố ý; cả việc ngoại suy tự tin quá mức khi thiếu dữ liệu gốc đều là vọng tri.",
+        "modernMechanismBridgeVi": "Chính là kỷ luật chống ảo giác thông tin: luôn gắn nhãn chưa đủ chứng cứ thay vì bịa đặt suy đoán."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-tu-phu",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "四府",
+        "glyphSimplified": "四府",
+        "sourceQuote": "春為生物之府， 夏為長物之府，秋為收物之府，冬為藏物之府。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p2:2328-2357",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十一",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "把生命周期划分为生发、成长、收敛、蓄藏四个功能库。",
+        "modernFalseFriendZh": "现代字面易把“四府”当成四个衙门机构，原义是四季与经典各自承担的四大阶段职能。"
+      },
+      "viet": {
+        "hanViet": "Tứ phủ",
+        "thuanVietNgan": "Bốn kho chức năng sinh, trưởng, thu, tàng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thiệu Ung ví bốn mùa như bốn kho quản trị vòng đời: xuân mở khởi, hạ phát triển, thu gom thành quả, đông cất giữ chuẩn bị mùa sau.",
+        "falseFriendVi": "Không dịch thành bốn cơ quan hành chính phong kiến khi áp vào tư duy hệ thống.",
+        "modernMechanismBridgeVi": "Tương ứng chu kỳ quản trị sản phẩm bốn pha: khám phá, mở rộng, gặt hái và củng cố nền tảng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-thoi-huu-tieu-truong",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "時有消長",
+        "glyphSimplified": "时有消长",
+        "sourceQuote": "時有消長，經有因革。時有消長，否泰盡之矣。經有因革，損益盡之矣。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p2:4946-4978",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十一",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80"
+      },
+      "hanThuong": {
+        "modernMandarin": "大环境随盛衰周期消长，制度规范则通过继承与革新动态调整。",
+        "modernFalseFriendZh": "现代易把“消长”理解为永远退步或永久繁荣，忽略周期交替与制度主动调节。"
+      },
+      "viet": {
+        "hanViet": "Thời hữu tiêu trưởng",
+        "thuanVietNgan": "Chu kỳ lên xuống đòi hỏi kế thừa và đổi mới"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Quyển mười hai tách hai lớp: thời thế tự có lúc co lại lúc nở ra (bĩ thái), còn quy tắc thì phải biết giữ cái đúng và sửa cái lỗi thời (tổn ích).",
+        "falseFriendVi": "Không nên thụ động chờ thời lên mà bỏ qua nhiệm vụ chủ động cải cách quy chế nội bộ.",
+        "modernMechanismBridgeVi": "Giống điều hành doanh nghiệp thích nghi chu kỳ vĩ mô bằng việc linh hoạt giữ cốt lõi và tinh giản quy trình lỗi thời."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-thuong-hanh-ngon",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "尚行尚言",
+        "glyphSimplified": "尚行尚言",
+        "sourceQuote": "夫天下將治，則人必尚行也。天下將亂，則人必尚言也。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p3:959-984",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十二",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "系统向好时重实干笃行，系统失序时则盛行空谈与话术包装。",
+        "modernFalseFriendZh": "现代易把“尚言”误解为重视沟通表达，原义是重虚言夸饰而轻履责实干。"
+      },
+      "viet": {
+        "hanViet": "Thượng hành thượng ngôn",
+        "thuanVietNgan": "Ưu tiên thực thi hay sa vào khẩu hiệu"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thiệu Ung lấy tiêu chí đo lường sức khỏe xã hội: khi tổ chức chuộng làm thật thì nề nếp bền vững; khi chuộng lời hay thì sự giả tạo lan nhanh.",
+        "falseFriendVi": "Không bài xích kỹ năng giao tiếp minh bạch mà chỉ cảnh giác trước tình trạng nói suông không ra kết quả.",
+        "modernMechanismBridgeVi": "Tương ứng nguyên tắc quản trị hướng kết quả thực tế (outcome) thay vì chấm điểm bằng báo cáo tô vẽ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "ha-lac-vo-tam-qua",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "無心過",
+        "glyphSimplified": "无心过",
+        "sourceQuote": "無口過易，無身過難。無身過易，無心過難。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p3:1204-1224",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "皇極經世/卷十二",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+      },
+      "hanThuong": {
+        "modernMandarin": "管控失言容易、约束行为次难，而校正内在动机偏差是最难的一关。",
+        "modernFalseFriendZh": "现代常把“无心过”误读为“无意中犯的小错”，原义恰恰相反，是指内心念头不存偏私失误。"
+      },
+      "viet": {
+        "hanViet": "Vô tâm quá",
+        "thuanVietNgan": "Không để lệch từ tầng động cơ bên trong"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Câu văn phân ba nấc kiểm soát lỗi từ ngoài vào trong: lời nói, hành vi và tầng động cơ sâu kín nơi không ai giám sát.",
+        "falseFriendVi": "Đừng hiểu lầm thành lỗi vô tình; ở đây tâm là chủ thể định hướng nên kiểm soát nó khó nhất.",
+        "modernMechanismBridgeVi": "Tương ứng tầng văn hóa liêm chính và kiểm soát rủi ro đạo đức từ khâu thiết kế quyết định thay vì chỉ sửa lỗi bề mặt."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-nhi-thap-tu-lo",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "二十四路",
+        "glyphSimplified": "二十四路",
+        "sourceQuote": "其法分二十四路考寻休咎，以八卦之位向乾坎艮震及辰为阳，巽离坤兑及戌为阴。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p1:159-195",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "宅經",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%AE%85%E7%B6%93"
+      },
+      "hanThuong": {
+        "modernMandarin": "将宅基地周围方位划分为二十四个扇区来审视环境朝向。",
+        "modernFalseFriendZh": "现代易把“二十四路”当成二十四条真实道路，在《宅经》中是指二十四方位分区。"
+      },
+      "viet": {
+        "hanViet": "Nhị thập tứ lộ",
+        "thuanVietNgan": "Hệ hai mươi bốn phương vị xét hướng nhà"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Lời đề tựa Hoàng Đế Trạch Kinh chia không gian quanh khu đất thành hai mươi bốn cung kết hợp tám quẻ để xét hài hòa âm dương.",
+        "falseFriendVi": "Không hiểu theo nghĩa đen là hai mươi bốn con đường giao thông nối vào một ngôi nhà.",
+        "modernMechanismBridgeVi": "Tương đương việc lập bản đồ phân cung ba trăm sáu mươi độ quanh công trình để phân tích hướng nắng, hướng gió và lối tiếp cận."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-am-duong-tuong-dac",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "陰陽相得",
+        "glyphSimplified": "阴阳相得",
+        "sourceQuote": "阳以亥为首，巳为尾，阴以巳为首，亥为尾。而主於阴阳相得，颇有义理。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p1:195-228",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "宅經",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%AE%85%E7%B6%93"
+      },
+      "hanThuong": {
+        "modernMandarin": "对立两极彼此互补配合、不偏废任何一端的空间均衡原则。",
+        "modernFalseFriendZh": "现代常将其神秘化为玄学口诀，实指开放与围合、动与静、采光与遮荫的平衡。"
+      },
+      "viet": {
+        "hanViet": "Âm dương tương đắc",
+        "thuanVietNgan": "Sự phối hợp cân bằng hai mặt đối lập"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Trạch Kinh không coi âm hay dương đứng riêng là tốt mà đặt trọng tâm ở sự tương hợp giữa hai nửa đối xứng quanh trục nhà.",
+        "falseFriendVi": "Tránh nghĩ âm là xấu dương là tốt; thiếu một trong hai phía đều gây mất ổn định môi trường sống.",
+        "modernMechanismBridgeVi": "Tương ứng nguyên lý công thái học cân bằng khu vực làm việc năng động với khu vực yên tĩnh nghỉ ngơi."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-trach-hinh-trach-the",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "宅形與宅體",
+        "glyphSimplified": "宅形与宅体",
+        "sourceQuote": "阳宅宅形及宅命、",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:27-35",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "陽宅闡要",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81"
+      },
+      "hanThuong": {
+        "modernMandarin": "区分住宅外部轮廓空缺与建筑实体体量的虚实配比关系。",
+        "modernFalseFriendZh": "现代易把“宅体”只看作房子面积大小，忽略实体墙面与开口空旷处互相定义的空间力学。"
+      },
+      "viet": {
+        "hanViet": "Trạch hình dữ trạch thể",
+        "thuanVietNgan": "Cấu trúc khoảng mở và khối đặc công trình"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Dương Trạch Xiển Yếu phân biệt phần rỗng (khoảng trống, sân, cửa) với phần đặc (tường, khối nhà) vì hai phần này đổi chỗ tác động nhau.",
+        "falseFriendVi": "Không chỉ đo mét vuông sàn xây dựng mà bỏ qua tỷ lệ mở thoáng và độ đặc khép kín.",
+        "modernMechanismBridgeVi": "Tương ứng tỷ lệ đặc rỗng (solid-void ratio) trong thiết kế kiến trúc giúp tối ưu thông gió tự nhiên và ánh sáng ban ngày."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-noi-khi-ngoai-khi",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "內氣與外氣",
+        "glyphSimplified": "内气与外气",
+        "sourceQuote": "气，八宫气运也。宅外之风水为外气，宅内之方隅门路为内气，内外合元，方为吉宅。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:579-617",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "陽宅闡要",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81"
+      },
+      "hanThuong": {
+        "modernMandarin": "外部街巷水风环境与内部房间门路动线两套气流系统的耦合。",
+        "modernFalseFriendZh": "现代常误将“气”当成看不见的灵异磁场，在阳宅文献中它高度对应通风、采光与人流动线。"
+      },
+      "viet": {
+        "hanViet": "Nội khí dữ ngoại khí",
+        "thuanVietNgan": "Môi trường bên ngoài và lưu thông bên trong"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ôn Tự Tấn chia rõ khí ngoài là địa hình, đường xá, mặt nước xung quanh; khí trong là bố cục cửa, hành lang, phòng ốc — hai lớp phải khớp nhau.",
+        "falseFriendVi": "Đừng hiểu mơ hồ thành năng lượng huyền bí không đo được bằng cảm biến gió, nhiệt độ hay tiếng ồn.",
+        "modernMechanismBridgeVi": "Tương đương việc thiết kế thông gió tự nhiên và luồng di chuyển bên trong tương thích hoàn toàn với vi khí hậu khu vực bên ngoài."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-ngu-yeu-cuc",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "陽宅立局",
+        "glyphSimplified": "阳宅立局",
+        "sourceQuote": "阳宅立局，须择堂气开舒，水原平衍之地不尽。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:688-709",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "陽宅闡要",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81"
+      },
+      "hanThuong": {
+        "modernMandarin": "先看场地总体开阔舒展度与周边围合条件再定具体朝向布局。",
+        "modernFalseFriendZh": "现代易只纠结室内部摆件而忽视街区总图，原书把“立局”列为五要之首。"
+      },
+      "viet": {
+        "hanViet": "Dương trạch lập cục",
+        "thuanVietNgan": "Bố cục tổng thể địa thế và khoảng thoáng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Yếu tố thứ nhất trong năm yếu tố của Dương Trạch Xiển Yếu là cục — tổng hình khu đất phải rộng mở, bằng phẳng, bao quanh có điểm tựa.",
+        "falseFriendVi": "Tránh sa vào sửa mẹo đồ vật nhỏ trong phòng trong khi bỏ qua quy hoạch tổng thể cả khu đất.",
+        "modernMechanismBridgeVi": "Tương ứng bước khảo sát mặt bằng tổng thể (site analysis) trước khi thiết kế nội thất hay bố trí bàn làm việc."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-mon-vi-trach-khau",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "門為宅口",
+        "glyphSimplified": "门为宅口",
+        "sourceQuote": "二曰门，门为宅口气所从入，",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:832-845",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "陽宅闡要",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81"
+      },
+      "hanThuong": {
+        "modernMandarin": "出入口决定气流、光照与人流进入室内空间的节奏和方向。",
+        "modernFalseFriendZh": "现代易把“宅口”只看作防盗门朝向，忽略门多杂乱反而破坏室内动线与隐私。"
+      },
+      "viet": {
+        "hanViet": "Môn vi trạch khẩu",
+        "thuanVietNgan": "Cổng cửa là điểm nạp dòng lưu thông"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Sách nhấn mạnh mở nhiều cửa phụ tạp nham làm rối dòng lưu thông không bằng một cửa chính hợp lý, dẫn từng lớp vào không gian nghỉ ngơi.",
+        "falseFriendVi": "Không mê tín chọn cửa theo bùa chú; giá trị thực tế nằm ở kiểm soát giao thông, bụi, ồn và gió.",
+        "modernMechanismBridgeVi": "Tương ứng nguyên tắc tối ưu điểm đón khách và kiểm soát luồng khí điều hòa tránh thất thoát năng lượng tại sảnh ra vào."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-kieu-tinh",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "嶠",
+        "glyphSimplified": "峤",
+        "sourceQuote": "四曰峤高山高楼、高塔、高屋高树，为峤不一，峤在\n煞方，宜近不宜远，近则能回风而反旺气，又能止定煞气",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:1182-1231",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "陽宅闡要",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81"
+      },
+      "hanThuong": {
+        "modernMandarin": "住宅周边高于自身的山体、高楼、高塔或大树形成的遮挡与反射体。",
+        "modernFalseFriendZh": "现代易把“高楼遮挡”一律看成坏事，原文指出高体位置恰当时能挡强风、反导气流。"
+      },
+      "viet": {
+        "hanViet": "Kiệu",
+        "thuanVietNgan": "Vật thể cao xung quanh chắn gió và phản hướng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Kiệu là các khối cao như tòa nhà, tháp, cây lớn quanh nhà; nếu đặt phía gió lùa mạnh thì lại che chắn và làm dịu dòng gió xiết.",
+        "falseFriendVi": "Chớ máy móc kết luận mọi nhà cao tầng bên cạnh đều gây hại bất kể khoảng cách và hướng gió chủ đạo.",
+        "modernMechanismBridgeVi": "Tương ứng phân tích hiệu ứng chắn gió, bóng râm và phản xạ nhiệt đô thị (windbreak & urban canyon) quanh công trình."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-nhat-khong-tam-be",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "一空三閉",
+        "glyphSimplified": "一空三闭",
+        "sourceQuote": "或在山形一空三闭则吉，三空一闭则凶。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:1341-1359",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "陽宅闡要",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81"
+      },
+      "hanThuong": {
+        "modernMandarin": "四面围合结构中以三面稳固遮蔽配合一面通风开敞最为聚气。",
+        "modernFalseFriendZh": "现代易把“全透明四面玻璃屋”当成最理想，忽略过度敞开会导致能耗失控与缺乏心理安全感。"
+      },
+      "viet": {
+        "hanViet": "Nhất không tam bế",
+        "thuanVietNgan": "Ba mặt che chắn kín một mặt mở thoáng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Cả Dương Trạch Xiển Yếu và Dương Trạch Chỉ Nam đều khen hình thế ba phía kín đáo bảo vệ, một phía thông thoáng đón sáng thay vì hở cả ba mặt.",
+        "falseFriendVi": "Đừng đánh đồng một không ba bế với bí khí không mở cửa sổ; cần tách ranh giới kín gió với thiếu dưỡng khí.",
+        "modernMechanismBridgeVi": "Tương ứng nguyên lý thiết kế góc làm việc có điểm tựa sau lưng và hai bên gọn gàng, mở rộng tầm nhìn phía trước."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-phu-khi",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "浮氣",
+        "glyphSimplified": "浮气",
+        "sourceQuote": "总之，阳宅之要，以浮气为重。大致先看气局，不在龙脉，其基总宜阔大粗雄，所收只在外气",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:1564-1605",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "陽宅闡要",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81"
+      },
+      "hanThuong": {
+        "modernMandarin": "阳宅主要依赖贴近地表的空气流通与空间开朗氛围，而非深层山脊线。",
+        "modernFalseFriendZh": "现代常把看坟山的“龙脉”硬套到城市住宅，原文明确划界：阳宅重在地表浮气。"
+      },
+      "viet": {
+        "hanViet": "Phù khí",
+        "thuanVietNgan": "Dòng không khí và độ thoáng bề mặt dương trạch"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ôn Tự Tấn dặn rõ nhà ở sống động không cầu long mạch núi sâu kiểu âm trạch mà lấy sự thông thoáng, cân bằng mặt đất làm trọng.",
+        "falseFriendVi": "Phải tránh việc áp nguyên xi lý thuyết địa mạch mộ phần lên căn hộ hay văn phòng đô thị.",
+        "modernMechanismBridgeVi": "Tương ứng ưu tiên chất lượng không khí trong nhà, độ thoáng trần và vi khí hậu mặt bằng hơn các mô hình trừu tượng xa rời."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-thu-thuy",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "收水",
+        "glyphSimplified": "收水",
+        "sourceQuote": "水为引气之元精，须察其来去喜四面兜抱。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:527-546",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "陽宅闡要",
+        "pageOrComment": 2,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81"
+      },
+      "hanThuong": {
+        "modernMandarin": "观测水体汇集与环抱走势，利用水面调节温湿度与视野开阔度。",
+        "modernFalseFriendZh": "现代易将“收水”曲解为摆水缸招财，原文针对的是自然河湖水系与排蓄格局。"
+      },
+      "viet": {
+        "hanViet": "Thu thủy",
+        "thuanVietNgan": "Đón giữ mặt nước vòng cung điều hòa"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Dương Trạch Xiển Yếu xem nước là yếu tố dẫn khí quan trọng ở vùng đồng bằng, ưu tiên dòng nước chảy dịu và ôm vòng thay vì xả thẳng.",
+        "falseFriendVi": "Không thu hẹp khái niệm thành đặt bể cá hay đài phun nước nhỏ với kỳ vọng tự sinh tiền bạc.",
+        "modernMechanismBridgeVi": "Tương ứng giải pháp cảnh quan mặt nước, thoát nước mưa tự nhiên và giữ ẩm hạ nhiệt tại các khu đô thị mật độ cao."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-phu-bat-tinh",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "輔弼",
+        "glyphSimplified": "辅弼",
+        "sourceQuote": "第四要诀辅粥星，他官左右审虚盈；辅若虚时地之煞，弼虚两卦受灾惊。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p3:121-153",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "陽宅指南",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97",
+        "sourceOcrNote": "Nguyên văn zh.wikisource.org in '辅粥星' [sic: OCR lệch từ '辅弼星']; giữ nguyên văn để khớp SHA/offset gốc."
+      },
+      "hanThuong": {
+        "modernMandarin": "建筑主体左右两侧起托护平衡作用的对称配楼或围合要素。",
+        "modernFalseFriendZh": "现代易与紫微命盘辅弼二星混淆，此处专指宅体两侧的实际实体护卫。"
+      },
+      "viet": {
+        "hanViet": "Phụ bật (tại trạch)",
+        "thuanVietNgan": "Cấu trúc nâng đỡ hai bên sườn công trình"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Dương Trạch Chỉ Nam xem độ đầy đặn của hai bên trái phải là thước đo độ vững chắc và ổn định của không gian chính (ghi chú hiệu đính ký tự gốc nằm ở trường ghi chú OCR).",
+        "falseFriendVi": "Không nhầm với cặp sao Phụ Bật trong Tử Vi Đẩu Số vốn nói về cộng sự nhân sự.",
+        "modernMechanismBridgeVi": "Tương ứng thiết kế các khối chức năng phụ trợ cân xứng hai bên giúp giảm gió tạt và tạo cảm giác an toàn tâm lý."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-di-cung-dich-khi",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "移宮換氣",
+        "glyphSimplified": "移宫换气",
+        "sourceQuote": "房居前面兴中上，后面为房利下元；此是移宫灾气法，逐年移住始安然。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p3:1276-1308",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "陽宅指南",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97",
+        "sourceOcrNote": "Nguyên văn zh.wikisource.org in '移宫灾气法' [sic: OCR/khắc sai từ '移宫换气法']; giữ nguyên văn để khớp SHA/offset gốc."
+      },
+      "hanThuong": {
+        "modernMandarin": "随着季节与使用周期主动调整核心活动区位置以适应环境变化。",
+        "modernFalseFriendZh": "现代易误以为搬家换房才能改善居住质量，原书提示在同宅内部灵活切换房间用途即可。 (原文 '灾气' 疑为 '换气/受气' 之误刻)"
+      },
+      "viet": {
+        "hanViet": "Di cung hoán khí",
+        "thuanVietNgan": "Luân chuyển công năng phòng theo mùa và giai đoạn"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Dương Trạch Chỉ Nam chỉ ra cùng một căn nhà dài có thể thay đổi vị trí sinh hoạt giữa phòng trước và phòng sau để thích nghi từng thời kỳ.",
+        "falseFriendVi": "Không cần phá dỡ hay di dời cả căn nhà; việc đổi công năng không gian theo nhu cầu mới mang lại hiệu quả tức thì.",
+        "modernMechanismBridgeVi": "Tương ứng bố trí không gian đa năng (flex space) cho phép đổi phòng họp, góc tập trung hay phòng ngủ theo mùa nắng gió và quy mô nhóm."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-thien-quang-phong-sac",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "天光風色",
+        "glyphSimplified": "天光风色",
+        "sourceQuote": "天光落处看风色，此事精微莫显扬；",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p3:1655-1671",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "陽宅指南",
+        "pageOrComment": 3,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97"
+      },
+      "hanThuong": {
+        "modernMandarin": "从自然采光洒落的庭院或窗前观察空气流动与空间舒适度。",
+        "modernFalseFriendZh": "现代易把“风色”误解为风水好坏的笼统印象，实指光照与通风交汇处的体感微气候。"
+      },
+      "viet": {
+        "hanViet": "Thiên quang phong sắc",
+        "thuanVietNgan": "Quan sát gió và ánh sáng tự nhiên rọi vào"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Tưởng Đại Hồng khuyên người xem nhà phải nhìn thẳng vào nơi ánh sáng trời chiếu xuống để cảm nhận độ dịu hay gắt của dòng khí.",
+        "falseFriendVi": "Đừng đọc thành lời phán trừu tượng không kiểm chứng; ánh sáng và đối lưu hoàn toàn đo đạc được.",
+        "modernMechanismBridgeVi": "Tương ứng khảo sát độ rọi tự nhiên (daylight factor) và hướng đối lưu không khí tại giếng trời và cửa sổ làm việc."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-thua-sinh-khi",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "生氣",
+        "glyphSimplified": "生气",
+        "sourceQuote": "地行則氣行，地止則氣止。行與止者，形勢也，所以行之止之者，氣也；",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p4:1060-1092",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "葬書",
+        "pageOrComment": 4,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "依托地形走势汇聚而不散失的环境微气候与生命力载体。",
+        "modernFalseFriendZh": "现代日常用语中“生气”多指发怒动气，而在《葬书》中专指地形聚拢而成的温润生机。"
+      },
+      "viet": {
+        "hanViet": "Sinh khí (phong thủy)",
+        "thuanVietNgan": "Mạch khí ổn định do địa thế hội tụ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Lời tựa Táng Thư chỉ rõ địa hình là dáng vẻ hữu hình còn khí là trạng thái tụ tán vô hình chi phối sự dừng hay đi của môi trường.",
+        "falseFriendVi": "Tránh nhầm với nghĩa giận dữ trong giao tiếp hiện đại hoặc với khái niệm tạp khí địa chi trong Bát Tự.",
+        "modernMechanismBridgeVi": "Tương ứng phân tích năng lượng môi trường tích cực như thông gió dịu, nhiệt độ ổn định và độ ẩm dễ chịu trong quy hoạch."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-thua-phong-gioi-thuy",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "乘風界水",
+        "glyphSimplified": "乘风界水",
+        "sourceQuote": "然如乘生氣一言，其義頗精。又所云葬者原其起，乘其止，乘風則散，界水則止諸條，亦多明白簡當。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p4:532-577",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "葬書",
+        "pageOrComment": 4,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "强风吹袭使聚集之气消散，遇到水体边界则会自然停留汇聚。",
+        "modernFalseFriendZh": "现代易把这句当作神秘风水咒语，实为最朴素的微气候与防风界限观察。"
+      },
+      "viet": {
+        "hanViet": "Thừa phong giới thủy",
+        "thuanVietNgan": "Gặp gió mạnh thì tản, gặp mặt nước thì tụ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Tứ Khố Toàn Thư đánh giá đoạn văn Táng Thư nói gọn mà xác đáng vì nêu rõ nguyên lý tìm nơi khuất gió và có giới hạn mặt nước.",
+        "falseFriendVi": "Chớ diễn giải thành phép giữ may mắn siêu nhiên; đó là nhận định vật lý cơ bản về tốc độ gió và đối lưu.",
+        "modernMechanismBridgeVi": "Tương ứng việc đặt khu nghỉ ngoài trời sau chắn gió và hướng về hồ nước hoặc dải cây xanh để ổn định khí hậu cục bộ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-hinh-the-ly-khi",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "形勢與理氣",
+        "glyphSimplified": "形势与理气",
+        "sourceQuote": "後世之為其術者分為二宗，一曰宗廟之法。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p4:633-652",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "葬書",
+        "pageOrComment": 4,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8"
+      },
+      "hanThuong": {
+        "modernMandarin": "传统环境学两大分支：重实体地形地貌的形势派与重方位周期计算的理气派。",
+        "modernFalseFriendZh": "现代易将两派混为一谈或彼此否定，忽视实体环境与时序模型本是体用互补。"
+      },
+      "viet": {
+        "hanViet": "Hình thế dữ lý khí",
+        "thuanVietNgan": "Hai trục địa hình thực tế và quy luật thời hướng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Lời tựa Táng Thư phân tách hai trường phái chính: phái Giang Tây xem long huyệt sa thủy hữu hình, phái Tông Miếu tính sao quẻ và thời vận.",
+        "falseFriendVi": "Không tuyệt đối hóa một phái rồi bỏ rơi dữ liệu thực địa hoặc bỏ qua yếu tố thời gian biến đổi.",
+        "modernMechanismBridgeVi": "Tương ứng kết hợp khảo sát hình học công trình thật (BIM/CAD) với mô phỏng tải năng lượng theo mùa trong năm."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-minh-duong",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "明堂",
+        "glyphSimplified": "明堂",
+        "sourceQuote": "真氣聚處看明堂，明堂裏面要平陽。明堂裏面停豬水，第一寬平始為貴。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:7447-7479",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "撼龍經",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+        "sourceOcrNote": "Nguyên văn zh.wikisource.org in '停豬水' [sic: OCR lệch từ '停瀦水' nghĩa là đọng tụ nước]."
+      },
+      "hanThuong": {
+        "modernMandarin": "核心空间正前方开阔平坦、能聚集视野与缓冲人流的过渡广场。",
+        "modernFalseFriendZh": "现代易把“明堂”当成祠堂大厅或玄关小角落，原文要求的是平坦舒展且无急泄冲射的前庭。"
+      },
+      "viet": {
+        "hanViet": "Minh đường",
+        "thuanVietNgan": "Khoảng sân đệm rộng phẳng phía trước"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hám Long Kinh nhấn mạnh phía trước điểm cốt lõi cần mặt bằng rộng, êm và tụ nước vừa phải, kỵ dốc đứng chèn ép hay lao thẳng (ghi chú hiệu đính ký tự gốc nằm ở trường ghi chú OCR).",
+        "falseFriendVi": "Đừng hiểu thành phòng thờ tổ tiên hay cố tạo góc trang trí nhỏ thay thế cho tầm nhìn thoáng thực sự.",
+        "modernMechanismBridgeVi": "Tương ứng khoảng đệm đón tiếp (plaza/lobby buffer) thoáng rộng phía trước tòa nhà hay văn phòng giúp giảm ồn và điều tiết người ra vào."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-thuy-khau",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "水口",
+        "glyphSimplified": "水口",
+        "sourceQuote": "羅星若生羅城口，城口皆為玉筍班。羅城恰似城墻勢，龍在城中聚真氣。羅星借在城闕間，時師喚作水口山。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:2082-2130",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "撼龍經",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93"
+      },
+      "hanThuong": {
+        "modernMandarin": "流域盆地出口处收束气流与水势、防止急泄的咽喉地形。",
+        "modernFalseFriendZh": "现代易把“水口”当成自来水龙头或下水道口，原义是区域地貌的自然收口节点。"
+      },
+      "viet": {
+        "hanViet": "Thủy khẩu",
+        "thuanVietNgan": "Nút thu hẹp khóa dòng ở cửa ra khu vực"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hám Long Kinh mô tả La tinh nằm ở cửa thành như chốt hãm giúp cảnh quan không bị thông tuột và giữ ổn định dòng nước lẫn gió.",
+        "falseFriendVi": "Không đồng nhất với đầu vòi nước sinh hoạt hay miệng cống thoát nước đơn lẻ trong nhà ở hiện đại.",
+        "modernMechanismBridgeVi": "Tương ứng thiết kế cửa ngõ điều tiết lưu lượng và hành lang giảm tốc gió nhằm giữ ổn định nhiệt độ toàn khu."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-la-thanh",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "羅城",
+        "glyphSimplified": "罗城",
+        "sourceQuote": "外山百里作羅城，此是平洋龍局段。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:781-797",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "撼龍經",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93"
+      },
+      "hanThuong": {
+        "modernMandarin": "外围环抱形成屏障与缓冲带的远山或城市街区边界轮廓。",
+        "modernFalseFriendZh": "现代易按字面理解为古代城墙遗址，实指大尺度空间的外层围合体系。"
+      },
+      "viet": {
+        "hanViet": "La thành",
+        "thuanVietNgan": "Vành đai bao bọc tầm xa che chắn vùng lõi"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ở vùng đất phẳng, các dãy núi hay gờ đất vòng xa đóng vai trò như bức tường bảo vệ giúp khu trung tâm không bị phơi trống tứ phía.",
+        "falseFriendVi": "Không phải yêu cầu xây tường rào kín cao bít bùng quanh nhà ở đô thị gây ngột ngạt.",
+        "modernMechanismBridgeVi": "Tương ứng vành đai cây xanh và lớp công trình đệm ngoại vi giảm tiếng ồn và bụi cho khu dân cư trung tâm."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-bac-hoan",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "剝換",
+        "glyphSimplified": "剥换",
+        "sourceQuote": "剝換方知骨氣真，剝換不真皆不是。一剝一換大生小，從大剝小最奇異。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:1859-1891",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "撼龍經",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93"
+      },
+      "hanThuong": {
+        "modernMandarin": "山势或结构逐层退卸粗砺、由大变小转化为精细平稳形态的过程。",
+        "modernFalseFriendZh": "现代易把“剥换”当成剥削调换，在形峦里指由粗糙过渡到精致舒缓的梯度缓冲。"
+      },
+      "viet": {
+        "hanViet": "Bác hoán",
+        "thuanVietNgan": "Chuyển bậc từ thô lớn xuống tinh gọn ổn định"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hám Long Kinh ví sự chuyển tiếp này như ve lột xác: chuỗi biến đổi nhiều tầng giúp làm dịu động năng lớn trước khi dừng ở điểm cư trú.",
+        "falseFriendVi": "Tránh nghĩ theo nghĩa tiêu cực là bóc lột hay thay thế nhân sự thiếu minh bạch.",
+        "modernMechanismBridgeVi": "Tương ứng thiết kế phân cấp độ cao và giao diện chuyển tiếp êm ái giữa trục giao thông tốc độ cao và khu ở yên tĩnh."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-quan-hiep",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "關峽",
+        "glyphSimplified": "关峡",
+        "sourceQuote": "或為關峽似龍形，正身潛在峽中行。時師多向峽中覓，不識真龍斷續情。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:1377-1409",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "撼龍經",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93"
+      },
+      "hanThuong": {
+        "modernMandarin": "两段高大地形之间收束相连、极易被误认为终点实则是通道的窄颈处。",
+        "modernFalseFriendZh": "现代易把过渡节点误当成最终落脚点，忽略窄峡往往承受强风与冲刷压力。"
+      },
+      "viet": {
+        "hanViet": "Quan hiệp",
+        "thuanVietNgan": "Nút thắt chuyển tiếp không phải điểm cư trú"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hám Long Kinh cảnh báo người thiếu kinh nghiệm hay dừng tìm điểm chính ở đoạn eo hẹp nối tiếp, nơi vốn chỉ là cổ nối truyền dẫn.",
+        "falseFriendVi": "Đừng biến khu vực hành lang cổ chai hoặc nút giao thông kẹp hẹp thành chỗ ngồi làm việc lâu dài.",
+        "modernMechanismBridgeVi": "Tương ứng quy tắc phân định rõ vùng trung chuyển (corridor/chokepoint) với vùng tập trung làm việc ổn định."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-khong-vong-long",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "空亡（龍穴）",
+        "glyphSimplified": "空亡（龙穴）",
+        "sourceQuote": "空亡龍上莫尋穴，縱然有穴易歇滅。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:1360-1376",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "撼龍經",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93"
+      },
+      "hanThuong": {
+        "modernMandarin": "四周缺乏呼应遮护、孤立悬浮导致无法蓄聚稳定条件的位置。",
+        "modernFalseFriendZh": "现代易与八字“空亡”或紫微“旬空”混淆，在形峦中专指背靠空洞、四围失护的实体地形。"
+      },
+      "viet": {
+        "hanViet": "Không vong (phong thủy)",
+        "thuanVietNgan": "Vị thế trơ trọi thiếu che chắn hậu phương"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hám Long Kinh giải thích rõ chỗ sau lưng rỗng và bốn phía không quay vào che đỡ sẽ không giữ được trạng thái ổn định lâu dài.",
+        "falseFriendVi": "Cấm gộp chung với hai địa chi khuyết can trong Bát Tự hay sao Tuần Không trong Tử Vi.",
+        "modernMechanismBridgeVi": "Tương ứng vị trí đặt trạm hoặc góc làm việc mất điểm tựa an toàn, chịu gió lùa và tán xạ tập trung cao."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-binh-duong-long",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "平洋龍法",
+        "glyphSimplified": "平洋龙法",
+        "sourceQuote": "高山既認星峰起，平地兩傍尋水勢。兩水夾處是真龍，枝葉周回中者是。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:733-765",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "撼龍經",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93"
+      },
+      "hanThuong": {
+        "modernMandarin": "在平坦区域改以微高程差和水流夹抱来判读空间脉络的方法。",
+        "modernFalseFriendZh": "现代易误以为只有山区才有地形优势，忽略平原微地形与河网才是关键。"
+      },
+      "viet": {
+        "hanViet": "Bình dương long pháp",
+        "thuanVietNgan": "Nhận diện thế đất bằng dòng nước ở đồng bằng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Sách chỉ rõ trên đồng bằng không thấy đỉnh nhọn thì phải dựa vào ranh giới hai dòng nước ôm hai bên để tìm dải đất cao ráo, êm định.",
+        "falseFriendVi": "Không cố áp khuôn núi non hiểm trở lên đô thị đồng bằng nơi mặt nước và cốt cao độ nhỏ giữ vai trò quyết định.",
+        "modernMechanismBridgeVi": "Tương ứng khảo sát vi địa hình và bản đồ thoát nước mưa tại đô thị bằng phẳng trước khi phát triển hạ tầng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-son-hoa-huyen-vu",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "玄武",
+        "glyphSimplified": "玄武",
+        "sourceQuote": "亦有高峰是玄武，玄武落處四獸聚。聚處方為龍聚星，四獸不顧只成空。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:1328-1360",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "撼龍經",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93"
+      },
+      "hanThuong": {
+        "modernMandarin": "核心位置后方的靠山屏障，与其余三侧共同围成稳定盆地。",
+        "modernFalseFriendZh": "现代常将其当作神兽雕像或游戏角色名，原义指后方提供遮挡与依托的地形高点。"
+      },
+      "viet": {
+        "hanViet": "Huyền vũ (hình thế)",
+        "thuanVietNgan": "Điểm tựa hậu phương che chắn phía sau"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hám Long Kinh xếp Huyền vũ là mốc tựa chính ở phía sau; tuy nhiên nếu chỉ có đỉnh sau cao mà bốn phía không phối hợp thì vẫn hóa rỗng.",
+        "falseFriendVi": "Không cần mua tượng rùa rắn đặt trong phòng; ý nghĩa cốt lõi là điểm tựa vật lý và độ che chở phía sau.",
+        "modernMechanismBridgeVi": "Tương ứng nguyên lý tựa lưng vững chắc trong thiết kế bàn làm việc và quy hoạch khu nhà có chắn gió phía sau."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-tham-lang-phong",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "貪狼（山峰）",
+        "glyphSimplified": "贪狼（山峰）",
+        "sourceQuote": "貪狼自有十二樣，尖圓平直小為上。欹斜側巖倒破空，禍福輕重自不同。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:1409-1441",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "撼龍經",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93"
+      },
+      "hanThuong": {
+        "modernMandarin": "端正挺拔、轮廓清秀的山峰形态分类标准之一。",
+        "modernFalseFriendZh": "现代易与紫微主星“贪狼”混淆为欲望桃花，在《撼龙经》中纯粹描写山体几何轮廓。"
+      },
+      "viet": {
+        "hanViet": "Tham lang (sơn hình)",
+        "thuanVietNgan": "Dáng đỉnh cao thanh thoát cân đối"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hám Long Kinh phân biệt năm dáng chuẩn (nhọn, tròn, phẳng, thẳng, nhỏ gọn) đối lập với bảy dáng nghiêng vẹo rạn vỡ của khối núi.",
+        "falseFriendVi": "Cấm trộn lẫn với sao Tham Lang chỉ giao tiếp sáng tạo trong Tử Vi Đẩu Số.",
+        "modernMechanismBridgeVi": "Tương ứng tiêu chí đánh giá độ ổn định kết cấu và tính thẩm mỹ hình khối kiến trúc tránh dáng nghiêng mất trọng tâm."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-cu-mon-phong",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "巨門（山峰）",
+        "glyphSimplified": "巨门（山峰）",
+        "sourceQuote": "巨門尊星性端莊，才離祖宗即高昂。星峰自與眾星別，不尖不圓其體方。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:2259-2291",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "撼龍經",
+        "pageOrComment": 5,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93"
+      },
+      "hanThuong": {
+        "modernMandarin": "方正厚重、庄严稳固的平台状山体形态分类。",
+        "modernFalseFriendZh": "现代易与紫微主星“巨门”混淆为口舌是非，此处专指顶部平正的方形地貌。"
+      },
+      "viet": {
+        "hanViet": "Cự môn (sơn hình)",
+        "thuanVietNgan": "Dáng khối vuông vức điềm đạm chắc chắn"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Sách mô tả Cự môn khác với đỉnh nhọn hay tròn vì thân khối vuông vắn, có các gờ bảo vệ cân xứng xung quanh.",
+        "falseFriendVi": "Không gán ghép nghĩa tranh luận miệng lưỡi của sao Cự Môn trong lá số Tử Vi sang hình học đất đai.",
+        "modernMechanismBridgeVi": "Tương ứng các công trình kiến trúc khối hộp thấp vững chãi chịu gió tốt và tạo nền ổn định lâu dài."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-sinh-vuong",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "生旺",
+        "glyphSimplified": "生旺",
+        "sourceQuote": "斜正受來陰陽取，氣乘生旺方無煞。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p6:478-494",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "青囊序",
+        "pageOrComment": 6,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F"
+      },
+      "hanThuong": {
+        "modernMandarin": "空间布局契合当期主导运势与良好环境条件时所呈现的兴旺稳态。",
+        "modernFalseFriendZh": "现代易把“生旺”当成玄学万能祝福词，在《青囊序》里它强调山向与来气时机相配。"
+      },
+      "viet": {
+        "hanViet": "Sinh vượng (phong thủy)",
+        "thuanVietNgan": "Trạng thái hợp pha thời thế và dòng khí"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thanh Nang Tự yêu cầu khi đón hướng nghiêng hay chính đều phải cân bằng âm dương để dòng khí rơi đúng pha sinh vượng mới tránh lệch lạc.",
+        "falseFriendVi": "Phân biệt với nhãn trường sinh, đế vượng trong vòng mười hai cung địa chi của Bát Tự và Trạch Nhật.",
+        "modernMechanismBridgeVi": "Tương ứng việc đồng bộ kiến trúc công trình với hướng gió mùa chủ đạo và nhu cầu sử dụng thực tế từng giai đoạn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-son-quan-son-thuy-quan-thuy",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "山管山水管水",
+        "glyphSimplified": "山管山水管水",
+        "sourceQuote": "山管山兮水管水，此是陰陽不待言。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p6:186-202",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "青囊序",
+        "pageOrComment": 6,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F"
+      },
+      "hanThuong": {
+        "modernMandarin": "实体结构职能与流动介质职能各司其位、不能互相替代的法则。",
+        "modernFalseFriendZh": "现代易将这句话读作废话同义反复，原义是“静”与“动”两类变量必须分别建模。"
+      },
+      "viet": {
+        "hanViet": "Sơn quản sơn thủy quản thủy",
+        "thuanVietNgan": "Tách riêng biến cấu trúc tĩnh và dòng chảy động"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thanh Nang Tự nhấn mạnh yếu tố núi (tĩnh, nền móng, quy mô nhân sự) và yếu tố nước (động, lưu thông, tài nguyên) vận hành theo hai luật khác nhau.",
+        "falseFriendVi": "Chớ dùng giải pháp động để chữa lỗi kết cấu tĩnh hoặc ngược lại.",
+        "modernMechanismBridgeVi": "Tương ứng nguyên tắc kiến trúc tách rõ phần cứng hạ tầng (ổn định lâu dài) với luồng vận hành dòng tiền và thông tin."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-tien-than-thoai-than",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "進神與退神",
+        "glyphSimplified": "进神与退神",
+        "sourceQuote": "生入剋入爲進神，生出剋出爲退神。進神宜進家資旺，若還退時家不興。退神宜退亦同旺，若還進時主官刑。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p6:803-851",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "青囊序",
+        "pageOrComment": 6,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F"
+      },
+      "hanThuong": {
+        "modernMandarin": "区分向内汇聚型与向外疏导型两类通道，各循其势才顺畅无阻。",
+        "modernFalseFriendZh": "现代易把“进”一概看成好、“退”一概看成坏，原文指出退神顺势而退同样平稳。"
+      },
+      "viet": {
+        "hanViet": "Tiến thần dữ thoái thần",
+        "thuanVietNgan": "Luồng nạp vào và luồng xả ra đúng chiều"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thanh Nang Tự nêu nguyên lý đối xứng: luồng nạp thì nên mở đón vào trong, còn luồng xả thì nên cho thoát thẳng thuận chiều ra ngoài.",
+        "falseFriendVi": "Đừng ám ảnh phải giữ chặt mọi thứ ở lại; tắc nghẽn đường xả cũng gây đổ vỡ như đứt đường nạp.",
+        "modernMechanismBridgeVi": "Tương ứng thiết kế hệ thống cấp thoát nước, thông gió hút xả và quản trị dòng tiền vào ra minh bạch không ứ đọng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "phong-thuy-tinh-am-tinh-duong",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "淨陰淨陽",
+        "glyphSimplified": "净阴净阳",
+        "sourceQuote": "更有淨陰淨陽法，前後八尺不宜雜。",
+        "sourceUrn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p6:462-478",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "青囊序",
+        "pageOrComment": 6,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F"
+      },
+      "hanThuong": {
+        "modernMandarin": "保持同一局部轴线内属性一致、避免互相抵消的杂乱混搭。",
+        "modernFalseFriendZh": "现代易误以为“越纯粹越好”而拒绝多元化，此处仅针对核心接口段的定向一致性。"
+      },
+      "viet": {
+        "hanViet": "Tịnh âm tịnh dương",
+        "thuanVietNgan": "Nhất quán thuộc tính tại trục chuyển tiếp lõi"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Thanh Nang Tự căn dặn đoạn trước sau ngay sát điểm kết nối không nên pha trộn lộn xộn làm nhiễu tín hiệu định hướng.",
+        "falseFriendVi": "Không áp dụng cực đoan ra toàn bộ đời sống để bài xích sự đa dạng phối hợp giữa các bộ phận.",
+        "modernMechanismBridgeVi": "Tương ứng kỷ luật chuẩn hóa giao thức tại điểm nối lõi (clean API/interface boundary) để tránh xung đột định dạng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-luc-hop",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "六合",
+        "glyphSimplified": "六合",
+        "sourceQuote": "子與醜合，寅與亥合，卯與戌合。辰與酉合, 巳與申合，午與未合。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:38415-38446",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "sourceOcrNote": "Nguyên văn zh.wikisource.org in '子與醜合' [sic: lỗi chuyển phồn từ '丑' sang '醜']."
+      },
+      "hanThuong": {
+        "modernMandarin": "十二地支按固定配对组成六组协调关系，在择日与合婚中作参考标签。",
+        "modernFalseFriendZh": "现代易把“六合”与奇门八神“六合”、六爻“合绊”混同，玉匣记里专指六对地支搭配。"
+      },
+      "viet": {
+        "hanViet": "Lục hợp (trạch nhật)",
+        "thuanVietNgan": "Sáu cặp địa chi tương phối chọn lịch"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký liệt kê sáu cặp phối địa chi để tra nhanh mức độ thuận hợp khi định lịch cưới hỏi hoặc phối hợp việc chung (ghi chú hiệu đính ký tự chuyển phồn nằm ở trường ghi chú OCR).",
+        "falseFriendVi": "Cấm trộn lẫn với thần Lục Hợp của Kỳ Môn Độn Giáp hay hiệu ứng hợp khởi/hợp bán trong Lục Hào Tăng San Bốc Dịch.",
+        "modernMechanismBridgeVi": "Tương ứng bảng quy chiếu cặp lịch phối hợp ăn ý nhằm giảm va chạm lịch trình giữa hai bên cộng tác."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-tam-hop",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "三合",
+        "glyphSimplified": "三合",
+        "sourceQuote": "申子辰合水局，巳酉醜合金局。寅午戌合火局，亥卯未合木局。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:38370-38398",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "十二地支隔四位三两成局，构成水金火木四组协同周期。",
+        "modernFalseFriendZh": "现代易将其误解为三人合伙必发，原义是按季节周期归类的三点支撑结构。"
+      },
+      "viet": {
+        "hanViet": "Tam hợp (trạch nhật)",
+        "thuanVietNgan": "Bốn bộ ba địa chi đồng pha theo mùa"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký ghép bốn bộ ba địa chi đại diện bốn trục khởi, vượng, thu của bốn hành để xét tính đồng bộ thời điểm.",
+        "falseFriendVi": "Không suy diễn cứng nhắc ba người sinh đúng tuổi tam hợp sẽ tự động thành công khi thiếu năng lực phối hợp.",
+        "modernMechanismBridgeVi": "Tương ứng nhóm ba mốc rà soát theo quý giữ sự nhất quán nhịp vận hành từ khởi động đến tổng kết."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-luc-xung",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "地支六沖",
+        "glyphSimplified": "地支六冲",
+        "sourceQuote": "衝破者日與月沖，或與歲君沖，皆凶。\n子午相沖，醜未相沖，寅申相沖，卯酉相沖，辰戌相沖，巳亥相沖。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:50350-50398",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "十二地支圆盘上正对一百八十度的六组对立冲突关系。",
+        "modernFalseFriendZh": "现代常把“冲”一概视为大祸临头，在择日中主要提醒避免把高风险变动叠在正对矛盾节点。"
+      },
+      "viet": {
+        "hanViet": "Địa chi lục xung",
+        "thuanVietNgan": "Sáu cặp đối xứng ngược chiều trong lịch can chi"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký xếp sáu cặp đối đỉnh để nhận biết ngày xung tháng hoặc xung năm, vốn biểu thị sức căng thay đổi cao.",
+        "falseFriendVi": "Tránh hoảng sợ vô căn cứ khi gặp ngày xung; cần xét bối cảnh việc cần phá vỡ cũ hay cần giữ ổn định.",
+        "modernMechanismBridgeVi": "Tương ứng nguyên tắc quản trị rủi ro tránh xếp lịch bảo trì lớn trùng ngay ngày cao điểm xung đột tải của hệ thống."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-tuong-xuyen",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "地支相穿",
+        "glyphSimplified": "地支相穿",
+        "sourceQuote": "子未相穿，醜午相穿．寅巳相穿，卯辰相穿，申亥相穿，酉戌相穿。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:38305-38335",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "六合关系被对冲打断后产生的六组暗中磨耗关系（又称六害）。",
+        "modernFalseFriendZh": "现代易与“六冲”混淆为同一种剧烈冲突，其实“相穿”侧重隐蔽摩擦与计划阻滞。"
+      },
+      "viet": {
+        "hanViet": "Địa chi tương xuyên",
+        "thuanVietNgan": "Sáu cặp ma sát ngầm cản nhịp phối hợp"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký ghi sáu cặp tương xuyên (tương hại) để cảnh giác những xung lệch tinh vi dễ làm trật nhịp khi ghép lịch.",
+        "falseFriendVi": "Đừng đọc thành lời nguyền chia lìa tuyệt đối; bản chất mô tả sự lệch pha nhỏ tích tụ nếu không trao đổi trước.",
+        "modernMechanismBridgeVi": "Tương ứng phát hiện sớm điểm lệch quy trình nhỏ giữa các phòng ban trước khi phát triển thành mâu thuẫn lớn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-thap-nhi-kien-tinh",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "十二建星",
+        "glyphSimplified": "十二建星",
+        "sourceQuote": "即建、除、滿至開、閉是也。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:47042-47055",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "建除满平定执破危成收开闭十二日轮转的择日动作分类表。",
+        "modernFalseFriendZh": "现代易以为“十二建星”是天上十二颗星座，实为对应不同动作宜忌的十二阶段日历标签。"
+      },
+      "viet": {
+        "hanViet": "Thập nhị kiến tinh",
+        "thuanVietNgan": "Mười hai nhãn nhịp hành động xoay vòng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký xem mười hai trực từ Kiến đến Bế là đại cương của chọn ngày, phân loại việc gì nên mở, dọn, giữ, sửa hay khép lại.",
+        "falseFriendVi": "Không phải tên các chòm sao thiên văn hay lực siêu nhiên ép buộc kết quả công việc.",
+        "modernMechanismBridgeVi": "Tương ứng khung phân loại nhịp làm việc luân phiên giữa khởi tạo, dọn dẹp lỗi, ổn định, kiểm soát và đóng sổ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-hoang-hac-dao",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "黃黑道",
+        "glyphSimplified": "黄黑道",
+        "sourceQuote": "建滿平收黑，除危定執黃，成開皆可用，閉破不相當。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:39059-39083",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "将十二建日划分为适合推进的黄道组与宜谨慎收敛的黑道组。",
+        "modernFalseFriendZh": "现代常把“黄道吉日”当成万能免死金牌，原文明确指出还需配合具体事项类型（如破除宜疗病）。"
+      },
+      "viet": {
+        "hanViet": "Hoàng hắc đạo",
+        "thuanVietNgan": "Phân nhóm nhịp thuận mở và nhịp thận trọng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký chia mười hai trực thành nhóm hoàng đạo (thuận khởi sự) và hắc đạo (nên làm việc dọn dẹp, phòng thủ hoặc giảm tải).",
+        "falseFriendVi": "Không dùng nhãn ngày tốt để thay thế kế hoạch, hợp đồng hay kiểm định an toàn thực tế.",
+        "modernMechanismBridgeVi": "Tương ứng lịch đèn giao thông vận hành phân biệt ngày triển khai tính năng lớn và ngày dành cho rà soát, vá lỗi."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-tu-ly-tu-tuyet",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "四離四絕",
+        "glyphSimplified": "四离四绝",
+        "sourceQuote": "四離日　春分，秋分，夏至，冬至，俱前一日。\n四絕日　立春，立夏，立秋，立冬，俱前一日。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:27315-27358",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "二分二至与四立八大节气交接前夕的季节转换过渡日。",
+        "modernFalseFriendZh": "现代易按字面恐吓为“离散绝望之日”，原义仅指气候与昼夜节律切换最显著的临界日。"
+      },
+      "viet": {
+        "hanViet": "Tứ ly tứ tuyệt",
+        "thuanVietNgan": "Tám ngày giáp ranh chuyển giao tiết khí"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký đặt ngày trước bốn mốc phân/chí là tứ ly, trước bốn mốc lập mùa là tứ tuyệt để nhắc giảm các quyết định mở màn lớn khi khí hậu đổi pha.",
+        "falseFriendVi": "Tuyệt đối tránh dịch chữ ly/tuyệt thành ly tán hay chết chóc mê tín.",
+        "modernMechanismBridgeVi": "Tương ứng cửa sổ đóng băng thay đổi (change freeze) trước các mốc chuyển quý, quyết toán hoặc giao mùa quan trọng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-thai-tue",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "太歲",
+        "glyphSimplified": "太岁",
+        "sourceQuote": "太歲坐本年地支，為眾煞之君，可坐不可向。與太歲相沖者，是歲破。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:45902-45933",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "标志当年干支主轴与岁破对冲方位的年度基准历法坐标。",
+        "modernFalseFriendZh": "现代易与紫微命盘流年“太岁”星位混淆，玉匣记中强调它在年度空间方位里的主轴地位。"
+      },
+      "viet": {
+        "hanViet": "Thái tuế (trạch nhật)",
+        "thuanVietNgan": "Trục địa chi chủ đạo của năm lịch pháp"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký coi Thái tuế là mốc chủ của năm (đối diện là Tuế phá), khuyên khi tu sửa phải xét tổng thể sao phối hợp chứ không cực đoan kiêng mù.",
+        "falseFriendVi": "Phân biệt rạch ròi với cung lưu niên Thái Tuế trong Tử Vi Đẩu Số vốn xét biến số cá nhân theo năm.",
+        "modernMechanismBridgeVi": "Tương ứng việc khóa chuẩn ưu tiên chiến lược chủ đạo của cả năm để không phân tán nguồn lực ngược chiều."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-tam-sat",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "三煞",
+        "glyphSimplified": "三煞",
+        "sourceQuote": "劫煞、災煞、歲煞，名為三煞，所占一方，可向不可坐，犯之者凶。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:46116-46146",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "由三合局绝胎养三位导出的三个年度忌动方位组合。",
+        "modernFalseFriendZh": "现代易与《三命通会》先天数四冲的“暗金的煞（三煞）”混淆，二者推导规则完全不同。"
+      },
+      "viet": {
+        "hanViet": "Tam sát (trạch nhật)",
+        "thuanVietNgan": "Ba vị trí suy kiệt của cục tam hợp theo năm"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký chứng minh tam sát (kiếp, tai, tuế sát) chính là ba cung tuyệt, thai, dưỡng của vòng trường sinh bốn cục hợp theo địa chi năm.",
+        "falseFriendVi": "Không trộn với khái niệm tam sát tứ xung trong Tam Mệnh Thông Hội hay thần sát tĩnh trong tử vi.",
+        "modernMechanismBridgeVi": "Tương ứng quy tắc đánh dấu ba vùng trũng rủi ro theo từng chu kỳ năm để ưu tiên gia cố thay vì dồn tải quá sức."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-truong-sinh",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "長生",
+        "glyphSimplified": "长生",
+        "sourceQuote": "金局長生從巳起，木局長生自亥起，水局長生臨申數，火局長生由寅行。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:46717-46749",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "四组五行三合局各自启动十二阶段循环的起点地支坐标。",
+        "modernFalseFriendZh": "现代易按字面理解为“长生不老”，此处是循环起算的零点位置。"
+      },
+      "viet": {
+        "hanViet": "Trường sinh (trạch nhật)",
+        "thuanVietNgan": "Điểm khởi phát của vòng mười hai trạng thái"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký dùng bốn điểm trường sinh (kim tại Tỵ, mộc tại Hợi, thủy tại Thân, hỏa tại Dần) để thuận đếm ra các mốc suy vượng và tam sát trong năm.",
+        "falseFriendVi": "Khác với cách dùng sinh vượng hình thế của phong thủy và vòng mười hai cung cá nhân trong Bát Tự.",
+        "modernMechanismBridgeVi": "Tương ứng việc xác lập mốc số không (T0) chuẩn xác cho từng loại chu kỳ dự án khác nhau trước khi lập biểu tiến độ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-menh-cung",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "命宮",
+        "glyphSimplified": "命宫",
+        "sourceQuote": "合婚之法，先看男女生年命宮，如不知起命宮法，須看《時憲》書末二章，有男兒宮女兒宮。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:40631-40672",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "按出生年份归入东四或西四八卦宫位的简易分类编号。",
+        "modernFalseFriendZh": "现代极易与紫微斗数安立的“命宫”混淆，前者只按年支推八卦九宫数，后者结合月与时安十四主星。"
+      },
+      "viet": {
+        "hanViet": "Mệnh cung (trạch nhật)",
+        "thuanVietNgan": "Mã cung quẻ theo năm sinh để phân đông tây"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký dùng mệnh cung năm sinh để chia nhóm Đông tứ hay Tây tứ và chú thích rõ hôn nhân không cầu thập toàn, trung bình hài hòa đã tốt.",
+        "falseFriendVi": "Cấm nhầm với cung Mệnh chứa chính phụ tinh trong Tử Vi Đẩu Số.",
+        "modernMechanismBridgeVi": "Tương ứng mã phân nhóm tương thích cơ bản dùng làm bước sàng lọc ban đầu thay vì phán quyết cuối cùng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-de-vuong",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "帝旺",
+        "glyphSimplified": "帝旺",
+        "sourceQuote": "帝旺：為金匱，吉。又為打頭火，主火燭，凶。若疊太歲，尤凶，為大煞。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:46809-46842",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "十二阶段循环的峰值状态，同时蕴含强盛收益与过热风险。",
+        "modernFalseFriendZh": "现代易把“帝旺”当成绝对无忧的最强好运，原文特意提示峰值叠太岁反而容易失控起火。"
+      },
+      "viet": {
+        "hanViet": "Đế vượng",
+        "thuanVietNgan": "Đỉnh chu kỳ vừa sung sức vừa tiềm ẩn quá tải"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký chỉ rõ tại đỉnh đế vượng vừa có tín hiệu tốt (Kim quỹ) vừa có cảnh báo nóng gắt (Đả đầu hỏa) nếu chồng thêm sức ép.",
+        "falseFriendVi": "Không cho rằng đạt đỉnh tăng trưởng thì có thể bỏ kiểm tra an toàn hay tăng ga vô giới hạn.",
+        "modernMechanismBridgeVi": "Tương ứng giai đoạn hệ thống hoặc doanh nghiệp chạy tối đa công suất: lợi nhuận cao nhưng cũng nhạy cảm nhất với rủi ro quá nhiệt."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-thien-duc",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "天德",
+        "glyphSimplified": "天德",
+        "sourceQuote": "天德是跟天道，月德是三合月旺，歲德是歲君天干，此三德之吉不與別吉相同",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:49321-49355",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "随月令顺行的首要缓冲吉标，在择日体系里列于六德之首。",
+        "modernFalseFriendZh": "现代常将其当作个人道德高尚的评价词，实指历法中随月变化的协调标记。"
+      },
+      "viet": {
+        "hanViet": "Thiên đức",
+        "thuanVietNgan": "Mốc lịch thuận lợi dẫn đầu bộ lục đức"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký giải thích Thiên đức đi theo trục trời, phối hợp cùng Nguyệt đức và Tuế đức làm bộ ba giảm nhẹ va chạm lịch trình.",
+        "falseFriendVi": "Không hiểu theo nghĩa đạo đức cá nhân hay bảo đảm miễn nhiễm với sai sót kỹ thuật.",
+        "modernMechanismBridgeVi": "Tương ứng khung giờ bảo trì hoặc phát hành an toàn ưu tiên khi điều kiện môi trường thuận lợi nhất."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-luc-duc",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "六德",
+        "glyphSimplified": "六德",
+        "sourceQuote": "天德、月德、天恩、月恩、天赦、母倉，僅開列於後。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:49483-49507",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "汇集天德、月德、天恩、月恩、天赦、母仓六项缓冲吉日的总称。",
+        "modernFalseFriendZh": "现代易与儒家礼制“六德”混淆，在《玉匣记》中专指六类择日吉标。"
+      },
+      "viet": {
+        "hanViet": "Lục đức (trạch nhật)",
+        "thuanVietNgan": "Bộ sáu nhãn ngày thuận lợi để giảm xung đột"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký đặt lục đức làm nhóm tiêu chí ưu tiên hàng đầu khi chọn lịch tu sửa vì khả năng cân bằng các xung đột nhỏ.",
+        "falseFriendVi": "Phân biệt với sáu đức tính đạo đức (tri, nhân, thánh, nghĩa, trung, hòa) trong văn hóa Nho gia.",
+        "modernMechanismBridgeVi": "Tương ứng bộ sáu tiêu chí cổng xanh (green-light checklist) cho phép triển khai nâng cấp an toàn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-thien-xa",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "天赦",
+        "glyphSimplified": "天赦",
+        "sourceQuote": "天赦吉日　春戊寅，夏甲午，秋戊申，冬甲子。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:49795-49816",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "每个季节仅有一次的特定干支组合日，传统用作缓和与重置窗口。",
+        "modernFalseFriendZh": "现代易误解为“无论犯什么法都能赦免的日子”，实为季度周期内的特定重置日期标记。"
+      },
+      "viet": {
+        "hanViet": "Thiên xá",
+        "thuanVietNgan": "Bốn mốc ngày khởi lại mỗi mùa trong năm"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký ghi rõ bốn cặp can chi cố định cho xuân, hạ, thu, đông (Mậu Dần, Giáp Ngọ, Mậu Thân, Giáp Tý).",
+        "falseFriendVi": "Không hiểu là miễn trừ trách nhiệm pháp lý hay cho phép bỏ qua nghĩa vụ đã cam kết.",
+        "modernMechanismBridgeVi": "Tương ứng ngày tổng kiểm tra và gỡ nợ kỹ thuật (reset/retrospective day) cố định mỗi quý một lần."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-mau-thuong",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "母倉",
+        "glyphSimplified": "母仓",
+        "sourceQuote": "母倉吉日　春亥子，夏寅卯，秋辰戊醜未，冬申酉。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:49817-49840",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "sourceOcrNote": "Nguyên văn zh.wikisource.org in '秋辰戊醜未' [sic: OCR sai từ '秋辰戌丑未']."
+      },
+      "hanThuong": {
+        "modernMandarin": "五行生旺当令月支的配合日，传统多用于蓄藏与收纳类事务。",
+        "modernFalseFriendZh": "现代易按字面猜成“母亲仓库”，原义指像母体滋养万物一样生助当令季节的地支。 (原文 '辰戊' [sic: '辰戌'])"
+      },
+      "viet": {
+        "hanViet": "Mẫu thương",
+        "thuanVietNgan": "Ngày tương sinh tiếp sức cho mùa hiện hành"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Mỗi mùa có những địa chi sinh cho hành của mùa đó (như thủy sinh mộc vào mùa xuân); tuy nhiên sách cũng lưu ý sinh lại tháng thì không phải thượng cát.",
+        "falseFriendVi": "Không dịch nghĩa đen thành nhà kho vật chất; cần đọc theo quan hệ sinh trợ theo mùa.",
+        "modernMechanismBridgeVi": "Tương ứng chu kỳ bổ sung dự trữ nguyên liệu hoặc vốn lưu động trước mùa cao điểm tiêu thụ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-thap-ac-dai-bai",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "十惡大敗",
+        "glyphSimplified": "十恶大败",
+        "sourceQuote": "何謂十惡大敗？\n乃十幹無祿。如甲辰旬，甲祿在寅，乙祿在卯；甲辰旬，寅卯落空亡",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:21465-21503",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "十组干支因本干禄位落入旬空而得名的历法警戒组合。",
+        "modernFalseFriendZh": "现代按字面误以为“十件大坏事或罪大恶极”，原文实指干支组合缺乏稳固支撑（无禄）。"
+      },
+      "viet": {
+        "hanViet": "Thập ác đại bại",
+        "thuanVietNgan": "Mười cặp can chi thiếu điểm tựa lộc vị"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký giải thích rành mạch nguồn gốc cấu trúc: trong mỗi tuần giáp mười ngày, có những ngày mà vị trí lộc của can rơi đúng vào không vong.",
+        "falseFriendVi": "Tuyệt đối tránh gắn nhãn đạo đức xấu xa hay nguyền rủa người sinh trùng các ngày này.",
+        "modernMechanismBridgeVi": "Tương ứng cảnh báo những giai đoạn thiếu vùng đệm dự phòng ngân sách hoặc nhân sự hỗ trợ."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-bang-tu-phe",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "四廢",
+        "glyphSimplified": "四废",
+        "sourceQuote": "正四廢，大凶，謂干支俱無氣也；傍四廢，更凶，或支無氣，或幹無氣也。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:50418-50451",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "天干地支均处于季节失令衰弱状态的组合日。",
+        "modernFalseFriendZh": "现代易吓唬为“一切作废无法挽回”，原义是季节气候与干支属性严重错位。"
+      },
+      "viet": {
+        "hanViet": "Tứ phế",
+        "thuanVietNgan": "Ngày can chi hoàn toàn lệch pha mùa vụ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký quy định tứ phế là lúc cả thiên can lẫn địa chi đều suy kiệt không được tháng hỗ trợ (như ngày kim vào mùa xuân).",
+        "falseFriendVi": "Không hiểu là dấu chấm hết không thể sửa chữa; chỉ nhắc tránh khởi sự hạng mục cần đà lớn vào thời điểm lệch pha.",
+        "modernMechanismBridgeVi": "Tương ứng tránh tung chiến dịch hoặc thử nghiệm tải lớn ngay thời điểm nguồn lực cả đội đều đang suy giảm nhất."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-dai-minh-cat-nhat",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "大明吉日",
+        "glyphSimplified": "大明吉日",
+        "sourceQuote": "此二十一日，乃天地開通、太陽所照之辰，百事用之大吉。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:28990-29016",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "六十甲子中筛选出的二十一个象征光明通透的通用参考日。",
+        "modernFalseFriendZh": "现代易与“大明朝”混淆，此处指天地明朗、宜于公开透明事务的历法标签。"
+      },
+      "viet": {
+        "hanViet": "Đại minh cát nhật",
+        "thuanVietNgan": "Hai mươi mốt ngày biểu trưng sự sáng tỏ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký chọn ra nhóm hai mươi mốt ngày tượng trưng ánh sáng chiếu rõ để làm lịch dự phòng cho các việc cần sự minh bạch.",
+        "falseFriendVi": "Đừng nhầm với tên triều đại nhà Minh trong lịch sử Trung Hoa.",
+        "modernMechanismBridgeVi": "Tương ứng các cửa sổ họp rà soát công khai và ký kết minh bạch đầy đủ bên liên quan."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-dai-thau-tu",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "大偷修",
+        "glyphSimplified": "大偷修",
+        "sourceQuote": "此八日，凶神朝天，修造大吉。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:29098-29112",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "当常规方位受限时利用特定窗口期集中完成修补作业的权宜机制。",
+        "modernFalseFriendZh": "现代易按字面误读为“偷偷摸摸非法违建”，原义是借间隙窗口快速完工的应急择日法。"
+      },
+      "viet": {
+        "hanViet": "Đại thâu tu",
+        "thuanVietNgan": "Cửa sổ ngắn để sửa chữa khẩn cấp"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký dành riêng mục đại thâu tu tám ngày cùng quy tắc phải hoàn tất trước ngày hạn khi việc sửa chữa không thể chờ đợi dài ngày.",
+        "falseFriendVi": "Không hiểu thành khuyến khích lén lút thi công trái phép bỏ qua giấy phép an toàn.",
+        "modernMechanismBridgeVi": "Tương ứng cửa sổ bảo trì nóng (hotfix/maintenance window) giới hạn thời gian rõ ràng để xử lý sự cố không thể hoãn."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-dung-nhat-phap",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "用日法",
+        "glyphSimplified": "用日法",
+        "sourceQuote": "日之吉凶，全看衰旺，日之衰旺，全看月令。當令者旺，受生者相，皆大吉。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:50084-50118",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "以所属月份的气候主令为基准来评估当日状态强弱的相对法则。",
+        "modernFalseFriendZh": "现代常孤立地看某一天本身好不好，忽略脱离月份背景就失去了评判基准。"
+      },
+      "viet": {
+        "hanViet": "Dụng nhật pháp",
+        "thuanVietNgan": "Đánh giá cường độ ngày dựa vào nền tháng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký chốt quy tắc cốt lõi: sức mạnh của một ngày không cố định mà hoàn toàn tùy thuộc vào sự tương thích với tháng đang diễn ra.",
+        "falseFriendVi": "Không cắt rời một mốc thời gian đơn lẻ khỏi bối cảnh mùa vụ hoặc giai đoạn chu kỳ lớn.",
+        "modernMechanismBridgeVi": "Tương ứng nguyên tắc đánh giá hiệu suất theo chuẩn so sánh cùng kỳ và mùa vụ thay vì đọc con số tuyệt đối rời rạc."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-tue-duc",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "歲德",
+        "glyphSimplified": "岁德",
+        "sourceQuote": "甲、丙、戊、庚、壬為歲德，乙、丁、己、辛、癸為歲德，合皆吉",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:46378-46407",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "依年度天干推定的主协调标签，阳干直取、阴干取合。",
+        "modernFalseFriendZh": "现代易将“岁德”当作一年做的善事总和，原义是岁干对应的年度吉神标签。"
+      },
+      "viet": {
+        "hanViet": "Tuế đức",
+        "thuanVietNgan": "Điểm phối hợp thuận theo thiên can năm"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký phân tách cách lấy Tuế đức theo âm dương thiên can: năm dương đứng trực tiếp, năm âm lấy thông qua cặp hợp ngũ hợp.",
+        "falseFriendVi": "Không phải thang điểm đạo đức cá nhân cộng dồn suốt mười hai tháng.",
+        "modernMechanismBridgeVi": "Tương ứng bộ quy tắc phối hợp chuẩn theo chủ đề ưu tiên từng năm của tổ chức."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-tu-bach-ngu-hanh",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "紫白五行",
+        "glyphSimplified": "紫白五行",
+        "sourceQuote": "一白屬水二黑土，三碧四綠皆為木，\n五皇土星居中央，六白七赤二金居，\n八白陽土九紫火，飛臨中宮挨數數。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:44639-44689",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "sourceOcrNote": "Nguyên văn zh.wikisource.org in '五皇土星' [sic: OCR sai từ '五黃土星']."
+      },
+      "hanThuong": {
+        "modernMandarin": "洛书九宫一至九数字配以颜色与五行的周期轮飞索引系统。",
+        "modernFalseFriendZh": "现代易将紫白九星当作实有色光行星，实为九宫周期轮换的编码体系。"
+      },
+      "viet": {
+        "hanViet": "Tử bạch ngũ hành",
+        "thuanVietNgan": "Hệ mã màu và hành cho chu kỳ chín cung"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký ghép chín số Lạc thư với tên màu sắc và ngũ hành để xoay chuyển đều theo năm, tháng, ngày, giờ (ghi chú hiệu đính ký tự gốc nằm ở trường ghi chú OCR).",
+        "falseFriendVi": "Không xem là chín hành tinh phát sáng thật hay lý do sơn màu tường mê tín theo năm.",
+        "modernMechanismBridgeVi": "Tương ứng bộ mã nhãn màu (color-coded status grid) xoay theo chu kỳ kiểm tra chín khu vực chức năng."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "trach-nhat-tam-nguyen-nien-bach",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "三元年白",
+        "glyphSimplified": "三元年白",
+        "sourceQuote": "上元甲子一白求，中元四綠卻為頭，下元赤七居中位，逆尋年分順宮遊。",
+        "sourceUrn": "urn:yi:wikisource:ngoc-hap-ky-so-hoc:p1:44825-44857",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "玉匣記",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      },
+      "hanThuong": {
+        "modernMandarin": "以三元一百八十年为大循环、逐年入中宫递推九宫位置的算法。",
+        "modernFalseFriendZh": "现代常忽略“三元”是严谨的周期模运算，误把某一年宫位当成永久不变。"
+      },
+      "viet": {
+        "hanViet": "Tam nguyên niên bạch",
+        "thuanVietNgan": "Thuật toán xoay chín cung theo chu kỳ năm"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Ngọc Hạp Ký đặt mốc khởi đầu cho thượng nguyên, trung nguyên, hạ nguyên rồi lùi năm thuận cung để tính vị trí mỗi năm.",
+        "falseFriendVi": "Chớ giữ nguyên một kết quả xếp hạng cũ qua nhiều năm mà không cập nhật pha chu kỳ.",
+        "modernMechanismBridgeVi": "Tương ứng thuật toán quay vòng bảng luân phiên kiểm toán (modulo-9 rotation) theo từng kỳ kế hoạch."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "than-so-tien-thien-so",
+      "schoolTags": [
+        "than_so"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "先天八卦數",
+        "glyphSimplified": "先天八卦数",
+        "sourceQuote": "震居左，則九四三八亦居左。巽坎根坤居右，則二七六一亦居右，適與",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:6484-6515",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+        "sourceOcrNote": "Nguyên văn zh.wikisource.org in '巽坎根坤' [sic: OCR sai từ '巽坎艮坤']."
+      },
+      "hanThuong": {
+        "modernMandarin": "以有限数字映射方位与结构属性的符号编码，可对照西方毕达哥拉斯九数振动说。",
+        "modernFalseFriendZh": "现代易将数字象征等同于命运定数，实为跨文化共通的离散分类编码。"
+      },
+      "viet": {
+        "hanViet": "Tiên thiên bát quái số (đối chiếu Balliett)",
+        "thuanVietNgan": "Mã hóa số đơn đối chiếu Balliett 1908"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hà Lạc Tinh Uẩn gắn tám quẻ với chuỗi số để tra cấu trúc; đối chiếu Balliett 1908/1917 quy chữ cái về chữ số đơn từ một đến chín để phân tích rung động tên gọi (ghi chú hiệu đính ký tự gốc nằm ở trường ghi chú OCR).",
+        "falseFriendVi": "Không xem số đơn là lời phán bất biến định sẵn cuộc đời; cả Đông và Tây đều bắt nguồn từ mô hình phân loại tượng trưng.",
+        "modernMechanismBridgeVi": "Tương ứng cơ chế băm (hash/mapping) ký tự sang mã nhóm đơn giản phục vụ tự phản tư cấu trúc hành vi."
+      },
+      "balliett1917PublicDomainReference": {
+        "workRef": "https://openlibrary.org/works/OL18052714W",
+        "author": "L. Dow Balliett (1847-1929)",
+        "edition": "1908 original / 1917 Fifth Edition (US Public Domain)",
+        "excerpt": "Pythagoras said the Heavens and Earth vibrate to the single numbers or digits of numbers. Each single number from 1 to 9 are digits. 1=a,j,s; 2=b,k,t; 3=c,l,u; 4=d,m,v; 5=e,n,w; 6=f,o,x; 7=g,p,y; 8=h,q,z; 9=i,r. The hidden strength or weakness of names, states, etc., as shown by the vowels, have been evolved through the philosophy of numbers. Free Numbers: 8, 9, 11, 22.",
+        "matchedClause": "Pythagoras said the Heavens and Earth vibrate to the single numbers or digits of numbers. Each single number from 1 to 9 are digits."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "than-so-thien-so-cuu-tu",
+      "schoolTags": [
+        "than_so"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "九數",
+        "glyphSimplified": "九数",
+        "sourceQuote": "數始於一奇，函三為九，極之九九，積而疇之數週。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:1000-1023",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "以一至九构成完整封闭循环的十进制基数集。",
+        "modernFalseFriendZh": "现代流行数字学常把“九”神化为圆满大吉，此处仅指一轮循环上限。"
+      },
+      "viet": {
+        "hanViet": "Cửu số (đối chiếu số học 1-9)",
+        "thuanVietNgan": "Chu kỳ chín chữ số nền tảng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Kim thị tự trong Hà Lạc Tinh Uẩn nêu số khởi từ một và khép vòng ở chín; đối chiếu Balliett 1908/1917 cũng coi chín chữ số đơn từ một đến chín là nền tảng phân loại rung động.",
+        "falseFriendVi": "Tránh coi số chín là bùa hộ mệnh may mắn tuyệt đối hay trộn với tái bản thương mại hiện đại sau 1929.",
+        "modernMechanismBridgeVi": "Tương ứng hệ chỉ mục chín trạng thái nền (modulo-9 scale) giúp thu gọn danh mục lớn về chín nhóm dễ nhớ."
+      },
+      "balliett1917PublicDomainReference": {
+        "workRef": "https://openlibrary.org/works/OL18052714W",
+        "author": "L. Dow Balliett (1847-1929)",
+        "edition": "1908 original / 1917 Fifth Edition (US Public Domain)",
+        "excerpt": "Pythagoras said the Heavens and Earth vibrate to the single numbers or digits of numbers. Each single number from 1 to 9 are digits. 1=a,j,s; 2=b,k,t; 3=c,l,u; 4=d,m,v; 5=e,n,w; 6=f,o,x; 7=g,p,y; 8=h,q,z; 9=i,r. The hidden strength or weakness of names, states, etc., as shown by the vowels, have been evolved through the philosophy of numbers. Free Numbers: 8, 9, 11, 22.",
+        "matchedClause": "1=a,j,s; 2=b,k,t; 3=c,l,u; 4=d,m,v; 5=e,n,w; 6=f,o,x; 7=g,p,y; 8=h,q,z; 9=i,r."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "than-so-thanh-am-tu-mau",
+      "schoolTags": [
+        "than_so"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "字母清濁",
+        "glyphSimplified": "字母清浊",
+        "sourceQuote": "音學家之字母清濁，堪輿家之羅經理氣",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:3340-3357",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "以语音字母清浊特性对照数字结构的古老跨学科思路。",
+        "modernFalseFriendZh": "现代易把名字字母表当成玄学诅咒，忽略其原意是观察发声与符号节奏。"
+      },
+      "viet": {
+        "hanViet": "Tự mẫu thanh trọc (đối chiếu nguyên âm)",
+        "thuanVietNgan": "Đối chiếu âm chữ cái với nhóm số"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Giang Vĩnh nối âm học thanh trọc vào cùng gốc đồ thư; tương ứng trong Balliett 1908/1917 xem xét đặc tính tên gọi qua các nguyên âm.",
+        "falseFriendVi": "Tuyệt đối không dùng tài liệu Cheiro 1959 hay Campbell 1931 (khóa bản quyền trước 2027-01-01) để thay thế.",
+        "modernMechanismBridgeVi": "Tương ứng phương pháp phân tích ngữ âm thương hiệu và cách đặt tên dễ nhớ dựa trên nhịp nguyên âm - phụ âm."
+      },
+      "balliett1917PublicDomainReference": {
+        "workRef": "https://openlibrary.org/works/OL18052714W",
+        "author": "L. Dow Balliett (1847-1929)",
+        "edition": "1908 original / 1917 Fifth Edition (US Public Domain)",
+        "excerpt": "Pythagoras said the Heavens and Earth vibrate to the single numbers or digits of numbers. Each single number from 1 to 9 are digits. 1=a,j,s; 2=b,k,t; 3=c,l,u; 4=d,m,v; 5=e,n,w; 6=f,o,x; 7=g,p,y; 8=h,q,z; 9=i,r. The hidden strength or weakness of names, states, etc., as shown by the vowels, have been evolved through the philosophy of numbers. Free Numbers: 8, 9, 11, 22.",
+        "matchedClause": "The hidden strength or weakness of names, states, etc., as shown by the vowels, have been evolved through the philosophy of numbers."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "than-so-am-luat-rung-dong",
+      "schoolTags": [
+        "than_so"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "天之中數五",
+        "glyphSimplified": "天之中数五",
+        "sourceQuote": "漢《律歷志》云：\n「天之中數五，五為聲。地之中數六，六為律。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:10177-10207",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "以五声六律表达频率与周期共振关系的古典声学数理。",
+        "modernFalseFriendZh": "现代数字学常滥用“振动频率”一词制造伪科学焦虑，原典仅指比例与节奏协调。"
+      },
+      "viet": {
+        "hanViet": "Thiên chi trung số ngũ (đối chiếu rung động)",
+        "thuanVietNgan": "Tỷ lệ hài âm và nhịp cộng hưởng"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hán Luật Lịch Chí ghép năm với âm và sáu với luật; đối chiếu phép ẩn dụ rung động số (vibration) trong hệ Pythagorean của Balliett 1908/1917.",
+        "falseFriendVi": "Tránh biến phép ẩn dụ hài âm văn hóa thành khẳng định vật lý chữa bệnh phản khoa học.",
+        "modernMechanismBridgeVi": "Tương ứng tư duy đồng bộ nhịp họp, chu kỳ báo cáo và nhịp nghỉ ngơi tạo sự cộng hưởng bền vững cho đội ngũ."
+      },
+      "balliett1917PublicDomainReference": {
+        "workRef": "https://openlibrary.org/works/OL18052714W",
+        "author": "L. Dow Balliett (1847-1929)",
+        "edition": "1908 original / 1917 Fifth Edition (US Public Domain)",
+        "excerpt": "Pythagoras said the Heavens and Earth vibrate to the single numbers or digits of numbers. Each single number from 1 to 9 are digits. 1=a,j,s; 2=b,k,t; 3=c,l,u; 4=d,m,v; 5=e,n,w; 6=f,o,x; 7=g,p,y; 8=h,q,z; 9=i,r. The hidden strength or weakness of names, states, etc., as shown by the vowels, have been evolved through the philosophy of numbers. Free Numbers: 8, 9, 11, 22.",
+        "matchedClause": "Pythagoras said the Heavens and Earth vibrate to the single numbers or digits of numbers."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "than-so-chu-so-tu-do",
+      "schoolTags": [
+        "than_so"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "數之用",
+        "glyphSimplified": "数之用",
+        "sourceQuote": "九，所以起因乘歸除之法，故曰數之用。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:11470-11488",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "区分基数运算规则与特殊保留值（如自由数）的应用层面。",
+        "modernFalseFriendZh": "现代易将“自由数/大师数”吹捧为注定伟大，Balliett 1908 仅将其列为特征鲜明的参考分组。"
+      },
+      "viet": {
+        "hanViet": "Số chi dụng (đối chiếu nhóm số tự do)",
+        "thuanVietNgan": "Ứng dụng nhóm số ngoại lệ tám chín mười một hai hai"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hà Lạc Tinh Uẩn nhấn mạnh số chín vận hành quy tắc tính toán linh hoạt; Balliett 1908/1917 ghi nhận riêng nhóm bốn số tự do (tám, chín, mười một, hai mươi hai) khi khảo sát cấu trúc tên gọi.",
+        "falseFriendVi": "Không gắn nhãn người có số ngoại lệ là siêu việt hay miễn trừ rèn luyện kỷ luật cơ bản.",
+        "modernMechanismBridgeVi": "Tương ứng cơ chế xử lý ngoại lệ (special buckets) trong bảng phân nhóm hành vi để không gộp ép các hồ sơ biên vào nhóm thường."
+      },
+      "balliett1917PublicDomainReference": {
+        "workRef": "https://openlibrary.org/works/OL18052714W",
+        "author": "L. Dow Balliett (1847-1929)",
+        "edition": "1908 original / 1917 Fifth Edition (US Public Domain)",
+        "excerpt": "Pythagoras said the Heavens and Earth vibrate to the single numbers or digits of numbers. Each single number from 1 to 9 are digits. 1=a,j,s; 2=b,k,t; 3=c,l,u; 4=d,m,v; 5=e,n,w; 6=f,o,x; 7=g,p,y; 8=h,q,z; 9=i,r. The hidden strength or weakness of names, states, etc., as shown by the vowels, have been evolved through the philosophy of numbers. Free Numbers: 8, 9, 11, 22.",
+        "matchedClause": "Free Numbers: 8, 9, 11, 22."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    },
+    {
+      "id": "than-so-ky-ngau-so",
+      "schoolTags": [
+        "than_so"
+      ],
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "hanCo": {
+        "glyphTraditional": "奇偶生成",
+        "glyphSimplified": "奇偶生成",
+        "sourceQuote": "至於河圖之出，\n然後五十有五之數，奇偶生成，粲然可見。",
+        "sourceUrn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:4621-4648",
+        "pinStatus": "NGUYEN_VAN",
+        "sourceOrigin": "河洛精蘊",
+        "pageOrComment": 1,
+        "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A"
+      },
+      "hanThuong": {
+        "modernMandarin": "将抽象概念归入奇数主动与偶数承接两大阵营以建立可读秩序。",
+        "modernFalseFriendZh": "现代易把奇数偶数的文化联想绝对化为吉凶标准，实为最基础的二元编码。"
+      },
+      "viet": {
+        "hanViet": "Kỳ ngẫu sinh thành (đối chiếu triết học số)",
+        "thuanVietNgan": "Phân cực chẵn lẻ trong hệ thống số cổ"
+      },
+      "vietGiaiNghia": {
+        "domainMeaningVi": "Hà Lạc Tinh Uẩn làm rõ ý nghĩa biểu trưng của hệ chẵn lẻ trong tổng lượng năm mươi lăm; Balliett 1908/1917 cũng vận dụng hệ chữ số đơn để đối chiếu điểm mạnh và điểm cần cân bằng.",
+        "falseFriendVi": "Không đánh giá tốt xấu chỉ dựa vào việc con số chia hết cho hai hay không.",
+        "modernMechanismBridgeVi": "Tương ứng thẻ phân loại nhị phân (binary tag) hỗ trợ lọc nhanh nhóm đặc tính đối trọng trong hệ thống dữ liệu."
+      },
+      "balliett1917PublicDomainReference": {
+        "workRef": "https://openlibrary.org/works/OL18052714W",
+        "author": "L. Dow Balliett (1847-1929)",
+        "edition": "1908 original / 1917 Fifth Edition (US Public Domain)",
+        "excerpt": "Pythagoras said the Heavens and Earth vibrate to the single numbers or digits of numbers. Each single number from 1 to 9 are digits. 1=a,j,s; 2=b,k,t; 3=c,l,u; 4=d,m,v; 5=e,n,w; 6=f,o,x; 7=g,p,y; 8=h,q,z; 9=i,r. The hidden strength or weakness of names, states, etc., as shown by the vowels, have been evolved through the philosophy of numbers. Free Numbers: 8, 9, 11, 22.",
+        "matchedClause": "1=a,j,s; 2=b,k,t; 3=c,l,u; 4=d,m,v; 5=e,n,w; 6=f,o,x; 7=g,p,y; 8=h,q,z; 9=i,r."
+      },
+      "editorialProvenance": {
+        "draftedBy": "oz-notebooklm-5060-w04",
+        "verifiedBy": "deterministic-pinning-gate",
+        "waveId": "ORD-2026-12-28-YI-CORPUS-W04"
+      }
+    }
+  ]
+}

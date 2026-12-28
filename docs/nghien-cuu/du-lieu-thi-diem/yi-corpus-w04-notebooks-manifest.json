@@ -1,0 +1,468 @@
+{
+  "schemaVersion": "1.0.0",
+  "orderId": "ORD-2026-12-28-YI-CORPUS-W04",
+  "generatedAt": "2026-12-28",
+  "licensePolicy": "PUBLIC-DOMAIN-ONLY",
+  "executionMode": "direct-wikisource-primary-corpus-pinning",
+  "notebookLmUiStatus": "MAC_LIVE_NOTEBOOKS_FROM_ORDER_01A2BBD4_5060_CLI_EXPIRED",
+  "notebookLmUiNote": "4 live cluster notebooks W04-N1..N4 created on Mac M4 and supplied via order 01a2bbd4; Windows 5060 nlm CLI cookie expired so 10/10 Wikisource primary pages + OL18052714W metadata + PD Balliett 1917 excerpt were pinned directly.",
+  "excludedCopyrightedOrBlockedSources": [
+    "Alternate non-PD OpenLibrary Cheiro edition (excluded per license policy)",
+    "Blocked internet-archive mirror domains (excluded per license policy)",
+    "Cheiro 1959 reprint OCR file (excluded)",
+    "Florence Campbell 1931 (DEFERRED_UNTIL_2027_01_01)",
+    "Modern Vietnamese translation PDFs (TRACK_A2 locked)"
+  ],
+  "balliett1917PublicDomainExcerpt": {
+    "workSlug": "balliett-1908-1917-pd",
+    "license": "PUBLIC-DOMAIN (US pre-1929 Fifth Edition 1917 / original 1908)",
+    "sourceRef": "https://openlibrary.org/works/OL18052714W",
+    "text": "Pythagoras said the Heavens and Earth vibrate to the single numbers or digits of numbers. Each single number from 1 to 9 are digits. 1=a,j,s; 2=b,k,t; 3=c,l,u; 4=d,m,v; 5=e,n,w; 6=f,o,x; 7=g,p,y; 8=h,q,z; 9=i,r. The hidden strength or weakness of names, states, etc., as shown by the vowels, have been evolved through the philosophy of numbers. Free Numbers: 8, 9, 11, 22.",
+    "charLen": 372,
+    "sha256": "3ff29a3f673da44d215bc2f3cd8fbcc321b0ae8b1082a6872b631a018826177c"
+  },
+  "crossWaveVerificationNotes": [
+    "Pair 1 (Khí): Left pinned on 葬書 (W04); right references verified W03 golden entry bat-tu-tap-khi (urn:yi:wikisource:tam-menh-thong-hoi:p5:24133-24154).",
+    "Pair 2 (Mệnh Cung): Left pinned on 玉匣記 (W04); right references verified W01 entry tu-vi-cung-chieu (contains 命宫, urn:yi:wikisource:tuvidauso-zh:p1:80216-80238).",
+    "Pair 3 (Tam Sát): Left pinned on 玉匣記 (W04); right cites raw primary page 三命通會/卷三 (W03 rev 2184219, urn:yi:wikisource:tam-menh-thong-hoi:p3:16494-16506) directly — NOT a W03 lexicon entry.",
+    "Pair 4 (Thái Tuế): Left pinned on 玉匣記 (W04); right references verified W01 entry tu-vi-dai-han (contains 太岁, urn:yi:wikisource:tuvidauso-zh:p1:82576-82605).",
+    "Pair 5 (Sinh Vượng / Trường Sinh): Both sides pinned on W04 (青囊序 vs 玉匣記) with cross-reference note to W03 bat-tu-truong-sinh.",
+    "Pair 6 (Lục Hợp — unified across W01..W04): W04 玉匣記 vs W03 bat-tu-luc-hop, aggregating W01 luc-hao-luc-hop, W02 luc-hao-luc-hop-hks, W02 ky-mon-luc-hop, and distinguishing 河洛精蘊 '一六合七' literal addition.",
+    "6 than-so-* entries satisfy validateFourColumnLexiconEntry (>= 1 Han glyph) by grounding Han cognates in 河洛精蘊 while preserving the verbatim Balliett 1908/1917 PD excerpt in balliett1917PublicDomainReference."
+  ],
+  "stats": {
+    "totalPreparedNotebooks": 10,
+    "liveNotebookLmUrlsSynced": 4,
+    "verifiedPublicDomainUrls": 11,
+    "wikisourcePagesPinned": 10,
+    "openLibraryWorksPinned": 1,
+    "totalClassicalCharsPinned": 134473,
+    "zoneBSourcesCount": 0,
+    "zoneCSourcesCount": 0
+  },
+  "notebooks": [
+    {
+      "id": "W04-T1",
+      "title": "[YiChronos W04-T1] HaLacTinhUan TuDien 4 Cot",
+      "workSlug": "ha-lac-tinh-uan",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+      ],
+      "studioPlanned": [
+        "data_table"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/aa4bdc3e-f073-4a62-bea3-5def4d75d6a1",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE"
+    },
+    {
+      "id": "W04-T2",
+      "title": "[YiChronos W04-T2] HaLacTinhUan QuyLuat TuongSo",
+      "workSlug": "ha-lac-tinh-uan",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+      ],
+      "studioPlanned": [
+        "mind_map"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/aa4bdc3e-f073-4a62-bea3-5def4d75d6a1",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE"
+    },
+    {
+      "id": "W04-T3",
+      "title": "[YiChronos W04-T3] HaLacTinhUan ChuyenHoa 4 Tang",
+      "workSlug": "ha-lac-tinh-uan",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
+        "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C"
+      ],
+      "studioPlanned": [
+        "report"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/aa4bdc3e-f073-4a62-bea3-5def4d75d6a1",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE"
+    },
+    {
+      "id": "W04-T4",
+      "title": "[YiChronos W04-T4] DuongTrachPhongThuy TuDien 4 Cot",
+      "workSlug": "duong-trach-phong-thuy-co",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E5%AE%85%E7%B6%93",
+        "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
+        "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97",
+        "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8",
+        "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+        "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F"
+      ],
+      "studioPlanned": [
+        "data_table"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/250a9360-bfa8-4db9-9841-df99a31c9b39",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE"
+    },
+    {
+      "id": "W04-T5",
+      "title": "[YiChronos W04-T5] DuongTrachPhongThuy QuyLuat KhongGian",
+      "workSlug": "duong-trach-phong-thuy-co",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E5%AE%85%E7%B6%93",
+        "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
+        "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97",
+        "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8",
+        "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+        "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F"
+      ],
+      "studioPlanned": [
+        "mind_map"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/250a9360-bfa8-4db9-9841-df99a31c9b39",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE"
+    },
+    {
+      "id": "W04-T6",
+      "title": "[YiChronos W04-T6] DuongTrachPhongThuy ChuyenHoa 4 Tang",
+      "workSlug": "duong-trach-phong-thuy-co",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E5%AE%85%E7%B6%93",
+        "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
+        "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97",
+        "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8",
+        "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+        "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F"
+      ],
+      "studioPlanned": [
+        "report"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/250a9360-bfa8-4db9-9841-df99a31c9b39",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE"
+    },
+    {
+      "id": "W04-T7",
+      "title": "[YiChronos W04-T7] NgocHapKy & SoHocCo TuDien 4 Cot",
+      "workSlug": "ngoc-hap-ky-so-hoc",
+      "schoolTags": [
+        "trach_nhat",
+        "than_so"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+        "https://openlibrary.org/works/OL18052714W"
+      ],
+      "studioPlanned": [
+        "data_table"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/f38041fe-7ce4-47df-a502-2a42dd45e90d",
+      "companionNotebookUrl": "https://notebook.google.com/notebook/2db08033-1419-492c-a712-8ba7dac3726d",
+      "notebookPairingNote": "W04-N3 hosts 玉匣記 (1 source); companion notebook W04-N4 hosts Balliett 1908/1917 Public Domain (2 sources).",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE"
+    },
+    {
+      "id": "W04-T8",
+      "title": "[YiChronos W04-T8] NgocHapKy QuyLuat ChuyenHoa LichPhap",
+      "workSlug": "ngoc-hap-ky-so-hoc",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      ],
+      "studioPlanned": [
+        "mind_map"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/f38041fe-7ce4-47df-a502-2a42dd45e90d",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE"
+    },
+    {
+      "id": "W04-T9",
+      "title": "[YiChronos W04-T9] NgocHapKy ChuyenHoa 4 Tang",
+      "workSlug": "ngoc-hap-ky-so-hoc",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      ],
+      "studioPlanned": [
+        "report"
+      ],
+      "notebookUrl": "https://notebook.google.com/notebook/f38041fe-7ce4-47df-a502-2a42dd45e90d",
+      "uiSyncStatus": "MAC_CLUSTER_NOTEBOOK_LIVE"
+    },
+    {
+      "id": "W04-T10",
+      "title": "[YiChronos W04-T10] HoiDong DoiChieu DongDanh HaLac-PhongThuy-TrachNhat",
+      "workSlug": "cross-school-w04",
+      "schoolTags": [
+        "ha_lac",
+        "phong_thuy",
+        "trach_nhat",
+        "bat_tu",
+        "tu_vi",
+        "luc_hao",
+        "ky_mon"
+      ],
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+        "https://zh.wikisource.org/wiki/%E5%AE%85%E7%B6%93",
+        "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8",
+        "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98"
+      ],
+      "studioPlanned": [
+        "mind_map",
+        "report"
+      ],
+      "notebookUrl": null,
+      "uiSyncStatus": "DIRECT_PRIMARY_SYNTHESIS_WINDOWS_5060"
+    }
+  ],
+  "sourcePages": [
+    {
+      "page": 1,
+      "workSlug": "ha-lac-tinh-uan",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+      "requestedTitle": "河洛精蘊",
+      "resolvedTitle": "河洛精蘊",
+      "revid": 10328962,
+      "charCount": 38412,
+      "utf16Length": 38412,
+      "byteCount": 112096,
+      "sha256": "4403768eda61fb4297f46224d31a2b7d023b6fa29f171291c3c5739df2d96d93",
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "sourceKind": "zh-wikisource-raw"
+    },
+    {
+      "page": 2,
+      "workSlug": "ha-lac-tinh-uan",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
+      "requestedTitle": "皇極經世/卷十一",
+      "resolvedTitle": "皇極經世/卷十一",
+      "revid": 2354833,
+      "charCount": 7689,
+      "utf16Length": 7689,
+      "byteCount": 22909,
+      "sha256": "99c292dd2aa845fb0d71d22aab2122d61dea537ef101a96aae9aa5eb44054959",
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "sourceKind": "zh-wikisource-raw"
+    },
+    {
+      "page": 3,
+      "workSlug": "ha-lac-tinh-uan",
+      "schoolTags": [
+        "ha_lac"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C",
+      "requestedTitle": "皇極經世/卷十二",
+      "resolvedTitle": "皇極經世/卷十二",
+      "revid": 2354834,
+      "charCount": 6788,
+      "utf16Length": 6788,
+      "byteCount": 20228,
+      "sha256": "9190f126f31e2f570e8cb29018c10475837fdc16aaf6e0037849aba4696e6d1e",
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "sourceKind": "zh-wikisource-raw"
+    },
+    {
+      "page": 1,
+      "workSlug": "duong-trach-phong-thuy-co",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%85%E7%B6%93",
+      "requestedTitle": "宅經",
+      "resolvedTitle": "宅經",
+      "revid": 115454,
+      "charCount": 392,
+      "utf16Length": 392,
+      "byteCount": 1066,
+      "sha256": "aeac4bc225b7746ebaa0935b7c7497fed8eab63bb96923bad0882f318cdd53ba",
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "sourceKind": "zh-wikisource-raw"
+    },
+    {
+      "page": 2,
+      "workSlug": "duong-trach-phong-thuy-co",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
+      "requestedTitle": "陽宅闡要",
+      "resolvedTitle": "陽宅闡要",
+      "revid": 7911924,
+      "charCount": 2211,
+      "utf16Length": 2212,
+      "byteCount": 6390,
+      "sha256": "2ae0cfc1f5f526205b195b02c07d6c13f609c914b90470a1e2425d91c2d5bf88",
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "sourceKind": "zh-wikisource-raw"
+    },
+    {
+      "page": 3,
+      "workSlug": "duong-trach-phong-thuy-co",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97",
+      "requestedTitle": "陽宅指南",
+      "resolvedTitle": "陽宅指南",
+      "revid": 854463,
+      "charCount": 1790,
+      "utf16Length": 1790,
+      "byteCount": 5166,
+      "sha256": "6c4efdb0347d7b00736e6f6c3f6d26a09c15aa25ed8550ed0662fa2e0c781657",
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "sourceKind": "zh-wikisource-raw"
+    },
+    {
+      "page": 4,
+      "workSlug": "duong-trach-phong-thuy-co",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8",
+      "requestedTitle": "葬書",
+      "resolvedTitle": "葬書",
+      "revid": 5977264,
+      "charCount": 1907,
+      "utf16Length": 1907,
+      "byteCount": 5585,
+      "sha256": "3ba520b8e93e061475616f5baa4805b4b3ef8fd9259f4ed89d4e01f66d021e71",
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "sourceKind": "zh-wikisource-raw"
+    },
+    {
+      "page": 5,
+      "workSlug": "duong-trach-phong-thuy-co",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+      "requestedTitle": "撼龍經",
+      "resolvedTitle": "撼龍經",
+      "revid": 2646322,
+      "charCount": 13395,
+      "utf16Length": 13395,
+      "byteCount": 39973,
+      "sha256": "a6e93081084c0a3af1ad04cd11d9c1bb51b16286ee71d5607f330bd5bc8d8a21",
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "sourceKind": "zh-wikisource-raw"
+    },
+    {
+      "page": 6,
+      "workSlug": "duong-trach-phong-thuy-co",
+      "schoolTags": [
+        "phong_thuy"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F",
+      "requestedTitle": "青囊序",
+      "resolvedTitle": "青囊序",
+      "revid": 1557328,
+      "charCount": 1309,
+      "utf16Length": 1310,
+      "byteCount": 3793,
+      "sha256": "cb1fcf649f4c83b17620620631ecf767f79fd4e59aff5a8af2bee14ccc20fb69",
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "sourceKind": "zh-wikisource-raw"
+    },
+    {
+      "page": 1,
+      "workSlug": "ngoc-hap-ky-so-hoc",
+      "schoolTags": [
+        "trach_nhat"
+      ],
+      "url": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+      "requestedTitle": "玉匣記",
+      "resolvedTitle": "玉匣記",
+      "revid": 2637999,
+      "charCount": 60580,
+      "utf16Length": 60580,
+      "byteCount": 173800,
+      "sha256": "dfabb16267c170b3985190921d09d4d7b00abdf1e2aa3f998a22f5cacf1edd7e",
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "sourceKind": "zh-wikisource-raw"
+    },
+    {
+      "page": 2,
+      "workSlug": "ngoc-hap-ky-so-hoc",
+      "schoolTags": [
+        "than_so"
+      ],
+      "url": "https://openlibrary.org/works/OL18052714W",
+      "apiUrl": "https://openlibrary.org/works/OL18052714W.json",
+      "requestedTitle": "OL18052714W (L. Dow Balliett 1908 — The philosophy of numbers)",
+      "resolvedTitle": "The philosophy of numbers",
+      "revid": 1,
+      "charCount": 579,
+      "utf16Length": 579,
+      "byteCount": 579,
+      "sha256": "83b84c7938b52371fb364a6e1a279761cecf38d5db85c110f01a40090d753233",
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "sourceKind": "openlibrary-metadata"
+    }
+  ],
+  "macLiveNotebooks": [
+    {
+      "id": "W04-N1",
+      "title": "[YiChronos W04-N1] HaLacTinhUan (3 sources)",
+      "notebookUrl": "https://notebook.google.com/notebook/aa4bdc3e-f073-4a62-bea3-5def4d75d6a1",
+      "activeSources": 3,
+      "status": "OK",
+      "station": "mac-m4",
+      "verifiedVia": "order-01a2bbd4:mac-live-notebooks"
+    },
+    {
+      "id": "W04-N2",
+      "title": "[YiChronos W04-N2] DuongTrachPhongThuyCo (6 sources)",
+      "notebookUrl": "https://notebook.google.com/notebook/250a9360-bfa8-4db9-9841-df99a31c9b39",
+      "activeSources": 6,
+      "status": "OK",
+      "station": "mac-m4",
+      "verifiedVia": "order-01a2bbd4:mac-live-notebooks"
+    },
+    {
+      "id": "W04-N3",
+      "title": "[YiChronos W04-N3] NgocHapKy (1 source)",
+      "notebookUrl": "https://notebook.google.com/notebook/f38041fe-7ce4-47df-a502-2a42dd45e90d",
+      "activeSources": 1,
+      "status": "OK",
+      "station": "mac-m4",
+      "verifiedVia": "order-01a2bbd4:mac-live-notebooks"
+    },
+    {
+      "id": "W04-N4",
+      "title": "[YiChronos W04-N4] Balliett 1908/1917 Public Domain (2 sources)",
+      "notebookUrl": "https://notebook.google.com/notebook/2db08033-1419-492c-a712-8ba7dac3726d",
+      "activeSources": 2,
+      "status": "OK",
+      "station": "mac-m4",
+      "verifiedVia": "order-01a2bbd4:mac-live-notebooks"
+    }
+  ]
+}
