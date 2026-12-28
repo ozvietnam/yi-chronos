@@ -31,12 +31,12 @@ const khoi = computed(() => (props.text || "").split(/\n{2,}/).map((x) => x.trim
 </template>
 
 <style scoped>
-.bds { line-height: var(--reading-line-height, 1.78); font-size: calc(1rem * var(--reading-scale, 1)); }
-.bds p { margin: 0 0 .7rem; white-space: pre-wrap; }
+.bds { line-height: var(--reading-line-height, 1.82); font-size: calc(1rem * var(--reading-scale, 1)); color: var(--read-text); }
+.bds p { margin: 0 0 .8rem; white-space: pre-wrap; }
 .bds p:last-child { margin-bottom: 0; }
-.bds-cau { margin: 0 0 .8rem; padding: .5rem .85rem; border-left: 3px solid var(--read-border, #b45309);
-  background: rgba(180, 83, 9, .06); border-radius: 0 6px 6px 0; }
-.bds-cau > span { display: block; }
-.bds-han { opacity: .8; font-size: .92em; }
-.bds-cau cite { display: block; margin-top: .25rem; font-style: normal; font-size: .82em; color: var(--read-muted, #888); }
+.bds-cau { margin: 0 0 .95rem; padding: .65rem 1rem; border-left: 2px solid var(--read-rule);
+  background: var(--read-cite-bg); border-radius: 0 6px 6px 0; font-family: var(--font-display); }
+.bds-cau > span { display: block; color: var(--read-heading); }
+.bds-han { color: var(--read-han); opacity: .9; font-size: .92em; margin-top: .2rem; }
+.bds-cau cite { display: block; margin-top: .35rem; font-family: var(--font-sans); font-style: normal; font-size: .84em; color: var(--read-text-dim); }
 </style>

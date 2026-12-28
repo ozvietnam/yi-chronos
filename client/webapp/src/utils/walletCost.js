@@ -13,3 +13,10 @@ export function deepCostXu(xuCost) {
   if (xuCost && typeof xuCost === "object" && isPrice(xuCost.deep)) return xuCost.deep;
   return null;
 }
+
+export function vanNamCostXu(xuPackages) {
+  if (xuPackages && typeof xuPackages === "object" && typeof xuPackages.van_nam === "number") {
+    return xuPackages.van_nam;
+  }
+  return 19;
+}

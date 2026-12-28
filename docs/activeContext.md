@@ -2,7 +2,61 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-26 bởi Claude (Fable 5.2)
+**Cập nhật lần cuối:** 2026-12-28 bởi Gemini Carbon (Tư lệnh `yi-chronos` — ADR-0047)
+
+## Phiên 2026-12-28 (tối): Rà soát toàn vòng & Trị gốc rễ giọng dịch AI / Việt hóa thuần Việt (`PR #147`)
+- **CEO chỉ đạo:** *"soi từng chữ, từng khung hình, cái nào còn chưa thuần việt, còn dịch kiểu AI thì tìm nguyên nhân gốc rễ và hiệu chỉnh luôn cho anh nhé. rà hết 1 vòng giao diện đi"*.
+- **5 gốc rễ đã trị tận nơi:**
+  1. **Bảng đổi chữ nghề & lỗi OCR máy chủ (`engine/tinh_hoa/loi_de.py`, `doc_cung.py`, `tests/test_tu_vi_muoi_hai_cung.py`):** thêm mẫu ngữ cảnh trước từ đơn (`đều ở chỗ sáng, thuận thế`, `ở chỗ sáng, thuận thế`, `bị hãm tối`, `Khi sao sáng:`, `với nam/nữ giới thường thấy`, `sao chính gắn với`), sửa lỗi quét chữ (`mưa thêm nhà`, `Hỏa Tịnh`, `tịnh hệ`, `Có điểu`, `nhiểu`); sửa câu tự soi cung Quan Lộc (`làm mình quên giờ` → `say mê quên cả thời gian`). Không đổi `van_tay(cau)`.
+  2. **Văn phong dịch máy ở mặt tiền (`tom_tat_doi_thuong.py`, `api/topup.py`, `engine/payments/topup.py`, `tranhChuTinh.js`, `TrangChu.vue`, `HopTranhSao.vue`, `PheuMoKhoa.vue`, `DeepReadingPanel.vue`):** xóa giọng dịch từ tiếng Anh (*vận hành điểm mạnh, dịch chuyển về, thời gian chất lượng, dự án sáng tạo, trục giá trị, quản trị nguồn lực, tư duy phản biện, vùng an toàn*) và bỏ thuật ngữ nội bộ (`ĐỌC ĐỒNG DẠNG`, `BẢN ĐỒ KHÍ CHẤT`, `HỌA ĐỒ MỆNH`).
+  3. **Bìa sách `bich-hoa-dai-van.webp`:** thay bằng tranh cây bút lông vàng mở trang sách cổ cắt từ `153-van-xuong.webp` (`480×520`, `51.4 KB`) — **0 chữ Hán, 0 số tuổi cứng, 0 sắc tím**.
+  4. **Thanh điều hướng, nút đọc, trợ lý nổi, ví xu (`App.vue`, `ReadingControls.vue`, `useReadingPrefs.js`, `SchoolIcon.vue`, `YiHermesChat.vue`, `HoiHermesPanel.vue`, `UserBadge.vue`, `WalletModal.vue`, `NapXuQrModal.vue`, `RedeemCodeWidget.vue`):** bỏ tên Hy Lạp `Hermes`, `GPS`, `Pytago`, `OZFREIGHT`, `Sepia`, `Thoải` (sửa gốc `useReadingPrefs.js` thành `Vừa`), `fallback`, `token`, xưng hô cứng `Anh`; xóa sạch màu tím `#c4b5fd`/`#f0abfc`/`#a5b4fc` trong `SchoolIcon.vue` và inline style tab Mai Hoa (`App.vue`).
+  5. **12 màn khám phá phụ (`MyPublicationsPanel`, `GPSPanel`, `HealthPanel`, `KyMonPanel`, `DangSonPanel`, `SettingsPanel`, `PersonalResonance`, `BirthShareButton`, `ChanDungPanel`, `QuickTasksPanel`, `TimGioSinh`, và 6 màn Chiêm tinh phương Tây):** Việt hóa trọn vẹn tiêu đề/nút/thông báo, ẩn chi phí `$`/tên model với khách thường (`isOwner`), bỏ màu tím `#6366f1` ở `PersonalResonance.vue`. Không chạm 14 tệp thuộc `PR #150/#151/#153`.
+
+## Phiên 2026-12-28 (cuối chiều): Nâng cấp Tư Duy Hội Họa Đông Phương & Họa Đồ Chủ Tinh (PR #147)
+- **CEO chỉ đạo:** *"Dùng tư duy hội họa nâng cấp mạnh giao diện lên em"*.
+- **Đã chế tác 2 bức họa trang trí bằng `Pillow`** (cắt chuẩn từ kho tranh sơn mài có sẵn trong dự án, `0` phụ thuộc API ngoài): `client/webapp/public/art/bich-hoa-tinh-ban.webp` (`640×800`, `93.8 KB`, tranh Thiên bàn không chữ) và `client/webapp/public/art/bich-hoa-dai-van.webp` (`480×519`, `76.5 KB`, tranh biểu tượng Ba Cổng Đại Vận cắt bỏ tiêu đề và hộp chú thích ngoài).
+- **Đã thêm bộ tra cứu & hộp ngắm tranh:**
+  - `client/webapp/src/lib/tranhChuTinh.js` (+ `tranhChuTinh.test.js`): ánh xạ tĩnh đủ **14 Chính Tinh**, 15 phụ tinh và 3 bức biểu tượng (`Vô Chính Diệu`, `Đại Vận Kiếm Đồ`, `Kết Tâm An`) có dấu tiếng Việt chuẩn kèm 2 mặt **Khi sáng / Khi lệch**; đảm bảo 4 tấm bình phong không trùng ảnh.
+  - `client/webapp/src/components/HopTranhSao.vue`: Hộp ngắm tranh lớn (`Lightbox`) qua `<Teleport to="body">`, đóng bằng `Escape`.
+- **Đã tái cấu trúc 6 tệp giao diện theo bố cục hội họa (`main.css`, `TrangChu.vue`, `ONgaySinh.vue`, `BonTheKetQua.vue`, `PheuMoKhoa.vue`, `QuickTasksPanel.vue`):**
+  1. Khung bo-tê bảo tàng `.yi-art-mat`, hoa văn 4 góc cổ thư `.yi-corners`, luồng sáng nến ấm `--read-chiaroscuro` và vân hạt sơn mài/giấy dó SVG nhẹ cho cả 3 chủ đề sáng/tối (giữ bất biến `khungChuaCuaSo.test.js`).
+  2. Màn mở đầu bất đối xứng `1.12fr : 0.88fr` có Bích họa Thiên bàn 12 cung bên phải + ô `Giờ/Phút` thoáng không gãy dòng (`ONgaySinh.vue`).
+  3. Hoành Phi Đôi cá nhân hóa trưng **Họa Đồ Chủ Tinh cung Mệnh** thật (bấm mở ngắm tranh lớn); trên điện thoại `390×844` xếp cân giữa dạng biển bảo tàng không che khuất tranh.
+  4. Bình Phong Tứ Bình đánh số La Mã `I–IV` đính 4 tranh sao thu nhỏ (`Cameo 54×81px`) + trục 8 chặng chuyển sắc vàng kim; Ấn Phẩm Sổ Tay 10 chương trưng bìa sách `bich-hoa-dai-van.webp` + huy hiệu `ẤN PHẨM TRỌN ĐỜI` trên gói `99 xu`.
+- **Kiểm chứng:** `vitest` **39/39 tệp (334/334 ca)**, `gate.sh` **`EXIT=0` (4173 passed, 6 skipped)**, đã tự đọc & tinh chỉnh từ 10 ảnh chụp trình duyệt thật (`1440×900` cả nền tối & `Giấy mềm`, Lightbox, `390×844`). Đã gộp `PR #154` (`docs-only`, `0` PII/secrets).
+
+## Phiên 2026-12-28 (chiều): Nâng cấp năng lực `design-craft` & Thẩm mỹ "Sơn Mài Hắc Kim & Chu Sa" (PR #147)
+- **CEO góp ý thẳng:** *"giao diện quá đơn điệu, hiệu ứng, tương phản, chữ nổi bật đều yếu... tự tìm skill, repo nâng cao kỹ năng thiết kế."*
+- **Đã trang bị bộ kỹ năng mới:** tải & đóng gói plugin `design-craft` (`~/.gemini/config/plugins/design-craft`, `disabled: false`, đủ 3 tệp `LICENSE`) gồm 6 kỹ năng từ `pbakaus/impeccable` (`Apache-2.0`, ★131.8k), `Leonxlnx/taste-skill` (`MIT`, ★134.3k), và `emilkowalski/skills` (`MIT`, ★68.8k); cập nhật sổ radar (`radar-check.mjs`, `docs/tech-radar.json`) và lưu báo cáo `nghien-cuu/design-craft-son-mai-2026-12-28.md` trên `ai-memory`.
+- **Đã nâng cấp 8 tệp giao diện (`index.html`, `main.css`, `TrangChu.vue`, `ONgaySinh.vue`, `BonTheKetQua.vue`, `PheuMoKhoa.vue`, `QuickTasksPanel.vue`, `LaSoLuoi.vue`):**
+  1. Xóa xung đột nền xanh lạnh `#0a1118` vs nâu bùn; chuyển hẳn sang **Sơn Mài Hắc Kim & Chu Sa** 3 tầng bề mặt (`#0d0a08` → `#15110d` → `#1b1510` → `#241c15`), tiêu đề trắng ngà `#fffaf0` (`>16:1`), chữ phụ `#baa78b` (`>7:1`), thêm sắc **Đỏ Chu Sa Ấn Triện** (`#d94832` / `#ff7862` trên nền tối, `#b8321f` / `#9e2615` trên Giấy Dó), mép sáng trên + bóng đổ có hướng.
+  2. Màn mở đầu `TrangChu` thành **Bàn Chiêm Cứu Cổ Thư** có họa tiết SVG Thiên Bàn đồng tâm, đường gạch đôi chu sa–vàng kim, công tắc gạt rãnh sâu, nút vàng ánh kim `:active { scale(0.98) }`, và **Hoành Phi `MỆNH BÀN`** kèm dấu triện vuông Chu Sa.
+  3. `BonTheKetQua`: in đậm trắng ngà vế đầu từng ý (`tachY()`), khung `Tự soi:` có nền lót ấm, trục 8 chặng có đường vàng đã đi qua + tâm Chu Sa nhịp thở `yiPulseHalo`, mở màn lệch nhịp `yiCardIn` (`prefers-reduced-motion`).
+  4. `PheuMoKhoa`: gói tiêu điểm `99 xu` nổi bật bằng sơn mài ánh kim + điểm Chu Sa; `QuickTasksPanel` & `LaSoLuoi` lên thẻ nổi, ô biểu tượng vàng, hover trượt mũi tên.
+
+## Phiên 2026-12-28: Đồng bộ toàn diện 22 tệp giao diện khách hàng & chủ đề Giấy mềm (PR #147)
+- **CEO hỏi:** *"ra soat het giao dien chua em ?"* — xác nhận đợt trước mới làm 5 thành phần nửa trên `Trang đầu`, nay đồng bộ tiếp 17 thành phần khách hàng + `styles/main.css` + `ReadingControls.vue` (đã quét `0` mã tím AI & `0` `transition: all` trên 22 tệp sửa).
+- **Đã sửa:**
+  1. `styles/main.css`: bổ sung `--read-fg`, `--read-text-soft`, `--read-muted`, `--read-accent` cho cả 3 nền (`sepia`, `dark`, `paper`) và đồng bộ toàn bộ khung `.app-shell:has(.workspace-editorial)` sang nền kem ấm khi chọn `Giấy mềm`.
+  2. Nửa dưới `Trang đầu` & công cụ nhanh (`QuickTasksPanel.vue`, `LaSoLuoi.vue`, `MuoiHaiCung.vue`, `GopY.vue`, `ActivePersonBar.vue`, `TimGioSinh.vue`, `wiki/AuspiciousDayPanel.vue`): lưới biên tập 2×2 kẻ chỉ `1px`, bỏ màu cầu vồng/tím AI/emoji tiêu đề, giữ nguyên `Test-Safe DOM`.
+  3. Tài khoản & Ví xu (`MoiDangKy.vue`, `UserBadge.vue`, `OnboardingModal.vue`, `WalletModal.vue`, `RedeemCodeWidget.vue`): bỏ xanh dương `#2563eb`/xám đen `#0f172a`/gradient tím, chuyển sang `var(--read-surface)` + `var(--accent-gold)`.
+  4. Màn mũi nhọn & phụ trợ (`HoiHermesPanel.vue`, `DeepReadingPanel.vue`, `BaiDocSau.vue`, `TabIntro.vue`, `ChanDungPanel.vue`, `MyPublicationsPanel.vue`, `YiHermesChat.vue`, `WikiPopup.vue`, `ReadingControls.vue`): sửa lỗi chữ trắng trên nút `Giấy mềm` trong hộp `A+`, dùng `var(--font-display)` và biến màu `--read-*`.
+- **Còn lại ngoài đợt khách hàng (chuyên sâu/nghiên cứu/quản trị):** `ChieuDomKinhPanel.vue`, `BatTuPanel.vue`, `LuuVanDashboard.vue`, `DoGiaiPanel.vue`, `BookDetail.vue`, `LexiconPanel.vue`, `PheMenhNgan.vue`, `TuViLaSoPanel.vue`...
+- **Trạng thái PR mở:** `PR #147` (đang cập nhật), `PR #150` (CI xanh), `PR #151` (CI xanh). Chưa gộp chờ CEO chốt deploy.
+
+## Phiên 2026-12-27 (tối): Cải tiến hành trình khách hàng Free → Paid & Demo nạp xu — ADR-0047
+- **CEO:** *"người dùng chỉ muốn biết ngay kết quả... cần hành trình đơn giản, hấp dẫn từ free tới muốn trả phí... triển khai demo trước."*
+- **Nhánh `agy/hanh-trinh-khach-hang`**, mở PR chờ CEO duyệt gộp (chưa đẩy lên `main`).
+- **Đã làm:**
+  1. Cửa vào 1 chạm (`ONgaySinh.vue`, `App.vue`): thêm công tắc **Dương / Âm lịch** (tra tháng nhuận + chặn ngày 30 tháng thiếu), giờ sinh kèm canh giờ, thu gọn menu khách thường thành 3 nút + 1 dropdown *Khám phá thêm*.
+  2. Sửa lỗi dịch dấu `_new_moon` và lỗi cắt số âm `int(l / 2pi)` trong `_sun_longitude` của `core/lunar_calendar.py` (khớp lịch âm cả giai đoạn trước và sau năm 2000, sửa cả tháng nhuận `2023` lẫn `29` năm nhuận trước `2000`).
+  3. 4 thẻ kết quả đời thường tức thì (`tom_tat_doi_thuong.py`, `BonTheKetQua.vue`) lên vị trí số 1 (`0đ` LLM), bàn cờ 12 ô và trích dẫn sách thu gọn ngay dưới.
+  4. Phễu 3 nấc (`PheuMoKhoa.vue`): Đọc thử Phần 1 → **Vận năm nay 19 xu** (lưu cache `van_nam_unlocks`) → **Sổ tay 99 xu + nút tải sách PDF (`WeasyPrint`)**.
+  5. Nạp xu QR Demo (`NapXuQrModal.vue`, `api/topup.py`, `engine/payments/topup.py`): mặc định `YI_TOPUP_MODE=demo` (khách thường tối đa 1×20 xu, chủ trang không giới hạn); sẵn đầu chờ webhook `SePay` (`Apikey`) & `payOS` (`HMAC-SHA256`) chống cộng trùng và đối soát lệch tiền.
+  6. **Nâng cấp thiết kế theo `google-gemini/demolab` v1.3.0 (`Apache-2.0`):** cài gói kỹ năng `demolab` (`gemini-frontend-design`, `research-visuals`, `deep-research`, `nano-banana-parallax`) lên Mac M4, đăng ký `yi-chronos` vào `radar-check.mjs` + bổ sung vào `docs/tech-radar.json`; nâng cấp mặt đọc khách theo chuẩn biên tập sách Đông phương (`Noto Serif` + `Be Vietnam Pro`, công tắc gạt liền khối `Nam/Nữ` & `Dương lịch/Âm lịch`, xóa sạch viên thuốc trang trí và hộp lồng hộp, nút `Đăng nhập / Đăng ký` viền vàng dịu, ô `Giờ` `span 2` trên điện thoại `390×844`) và thêm **2 biểu đồ SVG trừ giản (`0đ` LLM)**: **Trục 8 Chặng Đại Vận** (`BonTheKetQua.vue` + `dai_van_list` từ `tu_vi_3layer.py` / `la_so_input_builder.py`) và **Dải nhịp 12 tháng Vận năm nay** (`PheuMoKhoa.vue`).
+  7. **Đã gộp `PR #148`** (`docs-only`: thí điểm Gemini Notebook & Từ điển 4 cột Trích Thiên Tủy) vào `main` sau khi CI 2/2 + Vercel xanh.
+- **Việc kế (Đèn Đỏ khi CEO muốn thu thật):** Gắn biến môi trường `YI_TOPUP_MODE=sepay` (hoặc `payos` — khuyến nghị kênh `payOS` riêng theo chuẩn nội bộ OZ `cong-thanh-toan.md`), thử giao dịch thật `10.000đ`.
 
 ## Phiên 2026-12-27: hai câu hôn nhân nữ ở trang Tứ Trụ — ADR-0037 mục 51
 - **Phiên khác báo**, em mở sách đối chiếu và thấy đúng: câu tr. 466 bỏ sót chữ «vượng», câu tr. 478 không đòi can ngày.

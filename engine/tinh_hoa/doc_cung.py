@@ -24,7 +24,7 @@ CUNG = (
     ("phuc_duc", "nếp nghĩ, sự thảnh thơi, phúc nhà", "Lúc không phải làm gì cho ai, mình thấy yên hay thấy bồn chồn?"),
     ("phu_mau", "cha mẹ, bề trên, giấy tờ học hành", "Điều gì mình vẫn đang làm theo ý cha mẹ mà chưa từng hỏi lại?"),
     ("dien_trach", "nhà cửa, nơi ăn chốn ở", "Nơi mình ở đang giúp mình nghỉ, hay bắt mình phải lo thêm?"),
-    ("quan_loc", "công việc, sự nghiệp", "Phần việc nào làm mình quên giờ, phần nào làm mình mòn đi?"),
+    ("quan_loc", "công việc, sự nghiệp", "Phần việc nào làm mình say mê quên cả thời gian, phần nào khiến mình thấy đuối sức?"),
     ("no_boc", "bạn bè, đồng nghiệp, người giúp việc cho mình", "Mình hay giữ ai lại bên cạnh vì quý, và ai vì ngại nói?"),
     ("thien_di", "việc đi xa, ra ngoài, gặp người lạ", "Ra khỏi chỗ quen, mình là người khác hay vẫn là mình?"),
     ("tat_ach", "thân thể, chỗ nên chăm sóc", "Lần gần nhất mình nghe thân mình báo mệt, mình đã làm gì?"),

@@ -91,7 +91,7 @@ function fmtAge(age) {
 <template>
   <section class="panel ec-panel">
     <div class="panel-title">
-      <span>Eclipse Activations — Nhật/nguyệt thực rơi vào lá số sinh</span>
+      <span>Các kỳ Nhật thực &amp; Nguyệt thực chạm lá số</span>
       <small>{{ data?.eclipses.length || 0 }} kích hoạt</small>
     </div>
 

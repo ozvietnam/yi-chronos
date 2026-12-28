@@ -30,6 +30,12 @@ BUOC = {
     "luu_ho_so": "Lưu ngày sinh vào tài khoản",
     "mo_bai_xu": "Mở trang bài trả xu",
     "nhan_bai_xu": "Nhận bài trả xu",
+    "mo_doc_thu": "Mở đọc thử Phần 1",
+    "mo_van_nam": "Bấm mở Vận năm nay (19 xu)",
+    "nhan_van_nam": "Nhận bài Vận năm nay",
+    "mo_nap_qr": "Mở hộp quét QR nạp xu",
+    "nap_thanh_cong": "Nạp xu thành công",
+    "tai_pdf_99": "Tải PDF Sổ tay 99 xu",
 }
 DANH_GIA = ("de_hieu", "tam_duoc", "kho_hieu")
 _PHIEN = re.compile(r"[a-z0-9]{8,32}")

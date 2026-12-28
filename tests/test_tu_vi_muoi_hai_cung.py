@@ -186,3 +186,18 @@ def test_sua_loi_quet_chu_ma_khong_sua_oan():
     from engine.tinh_hoa.loi_de import de_doc
     assert de_doc("Tử Vị có tính thần trách nhiệm, sinh nhiễu con trai.") == "Tử Vi có tinh thần trách nhiệm, sinh nhiều con trai."
     assert "tính thần kinh" in de_doc("Bệnh thường có tính thần kinh.") and "quấy nhiễu" in de_doc("Hay bị quấy nhiễu.")
+    # Các câu dịch máy/lỗi quét chữ bắt được khi rà trực tiếp giao diện 28/12/2026
+    assert "đều ở chỗ sáng, thuận thế" in de_doc("Mệnh tất cả đều nhập miếu, vượng hay đắc địa.")
+    assert "ở chỗ sáng" in de_doc("Cho nên ở miếu hay đắc địa sẽ bảo đảm tiền bạc dồi dào.")
+    assert "bị hãm tối" in de_doc("Vũ Khúc, Thất Sát ở cung đối diện là lạc hãm.")
+    assert de_doc("Miếu: Người sinh vào ban đêm rất tốt.").startswith("Khi sao sáng: Người sinh")
+    assert "với nam giới thường thấy" in de_doc("nam mệnh chủ về lấy vợ sớm").lower()
+    assert "mua thêm nhà cửa đất đai" in de_doc("có thể mưa thêm nhà cửa đất đai")
+    assert "cơn mưa thêm nặng hạt" in de_doc("cơn mưa thêm nặng hạt").lower()
+    assert "nhóm sao" in de_doc("Tổ hợp tịnh hệ Thiên Đồng, Thiên Lương.").lower()
+    assert "Tính hệ thống" not in de_doc("Có tính hệ thống rõ ràng.")
+    assert "tính hệ thống" in de_doc("Có tính hệ thống rõ ràng.")
+    assert "tính hệ quả" in de_doc("Xem xét tính hệ quả của lựa chọn.")
+    assert "nhóm sao" in de_doc("Tịnh hệ Tử Vi, Phá Quân.").lower()
+    assert "Hỏa Tinh" in de_doc("Thiên Đồng có Hỏa Tịnh ở cùng cung.")
+    assert "Có điều" in de_doc("Có điểu, ở cung Thân.")

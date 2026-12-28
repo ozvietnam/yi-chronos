@@ -176,6 +176,18 @@ def build_la_so_input(ls: dict, gender: str, birth_year: int | None = None,
         "tu_hoa": tu_hoa_summary,
         "tuan_chi": tuan_chi,
         "triet_chi": triet_chi,
+        "cuc_name": ls.get("cuc_name", ""),
         "dai_van_hien_tai": dai_van_hien_tai,
+        "dai_van_list": [
+            {
+                "cycle_index": d.get("cycle_index"),
+                "start_age": d.get("start_age"),
+                "end_age": d.get("end_age"),
+                "chi": IDX_TO_CHI[d["branch_index"] % 12],
+                "fn": idx_to_function.get(d["branch_index"] % 12),
+            }
+            for d in (ls.get("dai_van") or [])[:8]
+            if d.get("branch_index") is not None and d.get("start_age") is not None and d.get("end_age") is not None
+        ],
         "fn_to_chi": {fn: IDX_TO_CHI[idx] for idx, fn in idx_to_function.items()},
     }

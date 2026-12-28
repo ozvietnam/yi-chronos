@@ -79,7 +79,7 @@ async function pollJob(jobId) {
       return;
     }
     if (d.state === "FAILURE") {
-      err.value = "Hội Đồng gặp trục trặc khi luận. Anh thử hỏi lại sau nhé.";
+      err.value = "Hội đồng gặp trục trặc khi luận. Bạn thử hỏi lại sau nhé.";
       loading.value = false; stopTimers();
       try { localStorage.removeItem(LS_KEY); } catch { /* noop */ }
       return;
@@ -106,9 +106,9 @@ onUnmounted(stopTimers);
 </script>
 
 <template>
-  <div class="hoi-hermes">
+  <div class="hoi-hermes reading-surface">
     <header class="hh-head">
-      <h2>⚖️ Hỏi một câu của bạn</h2>
+      <h2>Hỏi một câu của bạn</h2>
       <p class="hh-sub">Nhiều cách xem cùng đọc lá số của <b>{{ personName }}</b> theo câu bạn hỏi, rồi gộp lại thành một
         câu trả lời, có ghi chỗ các cách xem nói khác nhau. Không cần chọn môn, máy tự chọn môn hợp với câu hỏi. Đây là cách soi lại việc, không đoán trước.</p>
     </header>
@@ -167,35 +167,38 @@ onUnmounted(stopTimers);
 </template>
 
 <style scoped>
-.hoi-hermes { max-width: 920px; margin: 0 auto; color: var(--read-fg, inherit); }
-.hh-head h2 { margin-bottom: .2rem; }
-.hh-sub { color: var(--read-muted, #888); font-size: .9rem; line-height: 1.6; }
-.hh-pickers { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .9rem 0; }
-.hh-chip { padding: .35rem .7rem; border: 1px solid var(--read-border, #ccc); background: transparent;
-  border-radius: 20px; cursor: pointer; color: inherit; font-size: .88rem; }
-.hh-chip.on { background: var(--read-accent, #7c3aed); color: #fff; border-color: transparent; }
-.hh-auto { font-size: .82rem; color: var(--read-muted, #888); font-style: italic; }
-.hh-q { width: 100%; font-family: inherit; font-size: 1rem; padding: .6rem; border-radius: 8px;
-  border: 1px solid var(--read-border, #ccc); background: var(--read-bg, #fff); color: inherit; }
-.hh-actions { display: flex; gap: .8rem; align-items: center; margin: .6rem 0; }
-.hh-ask { padding: .6rem 1.2rem; border: none; border-radius: 8px; font-weight: 700; font-size: 1rem;
-  cursor: pointer; background: linear-gradient(135deg, #6d28d9, #a78bfa); color: #fff;
-  box-shadow: 0 2px 10px rgba(109,40,217,.3); }
-.hh-ask:disabled { opacity: .65; cursor: wait; }
-.hh-note { font-size: .82rem; color: var(--read-muted, #888); }
-.hh-err { color: #c2410c; background: rgba(217,119,6,.08); padding: .5rem .7rem; border-radius: 6px; }
-.hh-progress { color: var(--read-muted, #666); background: rgba(124,58,237,.06); border: 1px dashed rgba(124,58,237,.3);
-  padding: .55rem .8rem; border-radius: 8px; font-size: .9rem; line-height: 1.6; }
-.hh-result { margin-top: 1rem; }
-.hh-synth { border: 1px solid var(--read-border, #ddd); border-left: 3px solid #7c3aed;
-  border-radius: 0 8px 8px 0; padding: .8rem 1rem; background: rgba(124,58,237,.05); }
-.hh-synth h3 { margin: 0 0 .5rem; font-size: 1.05rem; display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
-.hh-synth-body { white-space: pre-wrap; line-height: 1.7; font-size: 1rem; }
-.hh-flag { font-size: .75rem; color: #c2410c; font-weight: 500; }
-.hh-cached { font-size: .72rem; color: var(--read-muted, #888); font-weight: 400; }
-.hh-voices { margin-top: 1rem; }
-.hh-voices h4 { margin: 0 0 .5rem; font-size: .92rem; color: var(--read-muted, #888); }
-.hh-voice { border: 1px solid var(--read-border, #e3e3e3); border-radius: 8px; margin-bottom: .5rem; padding: .2rem .6rem; }
-.hh-voice summary { cursor: pointer; padding: .45rem 0; font-weight: 600; font-size: .95rem; }
-.hh-voice-body { white-space: pre-wrap; line-height: 1.65; font-size: .94rem; padding: .2rem 0 .6rem; }
+.hoi-hermes { max-width: 920px; margin: 0 auto; padding: 12px 0 24px; background: transparent; color: var(--read-text); }
+.hh-head h2 { margin: 0 0 .35rem; font-family: var(--font-display); font-size: 1.45rem; color: var(--read-heading); }
+.hh-sub { color: var(--read-text-dim); font-size: .9375rem; line-height: 1.65; max-width: 70ch; }
+.hh-pickers { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin: 1rem 0; }
+.hh-chip { min-height: 36px; padding: .35rem .8rem; border: 1px solid var(--read-border); background: transparent;
+  border-radius: 6px; cursor: pointer; color: var(--read-text); font-size: .875rem; }
+.hh-chip:hover { border-color: var(--read-rule); color: var(--read-heading); }
+.hh-chip.on { background: var(--read-cite-bg); color: var(--read-heading); border-color: var(--read-rule); font-weight: 600; }
+.hh-auto { font-size: .84rem; color: var(--read-text-dim); font-style: italic; }
+.hh-q { width: 100%; font-family: inherit; font-size: 1rem; padding: .7rem .8rem; border-radius: 8px;
+  border: 1px solid var(--read-border); background: var(--read-bg-soft); color: var(--read-text); box-sizing: border-box; }
+.hh-q:focus { outline: none; border-color: var(--read-rule); }
+.hh-actions { display: flex; gap: .8rem; align-items: center; margin: .7rem 0; flex-wrap: wrap; }
+.hh-ask { min-height: 44px; padding: .6rem 1.35rem; border: 1px solid var(--accent-gold); border-radius: 8px; font-weight: 700; font-size: .95rem;
+  cursor: pointer; background: var(--accent-gold); color: var(--bg-app); }
+.hh-ask:hover:not(:disabled) { opacity: .92; }
+.hh-ask:disabled { opacity: .6; cursor: wait; }
+.hh-note { font-size: .875rem; color: var(--read-text-dim); }
+.hh-err { color: var(--accent-red); background: var(--read-cite-bg); border-left: 2px solid var(--accent-red); padding: .55rem .8rem; border-radius: 0 6px 6px 0; }
+.hh-progress { color: var(--read-text-dim); background: var(--read-bg-soft); border-left: 2px solid var(--read-rule);
+  padding: .6rem .85rem; border-radius: 0 6px 6px 0; font-size: .9rem; line-height: 1.6; }
+.hh-result { margin-top: 1.2rem; }
+.hh-synth { border: 0; border-left: 2px solid var(--read-rule);
+  padding: .85rem 0 .85rem 1.1rem; background: var(--read-cite-bg); border-radius: 0 6px 6px 0; }
+.hh-synth h3 { margin: 0 0 .5rem; font-family: var(--font-display); font-size: 1.15rem; color: var(--read-heading); display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.hh-synth-body { white-space: pre-wrap; line-height: 1.75; font-size: 1rem; color: var(--read-text); max-width: 70ch; }
+.hh-flag { font-size: .8rem; color: var(--accent-red); font-weight: 500; }
+.hh-cached { font-size: .78rem; color: var(--read-text-dim); font-weight: 400; }
+.hh-voices { margin-top: 1.2rem; }
+.hh-voices h4 { margin: 0 0 .5rem; font-family: var(--font-display); font-size: 1rem; color: var(--read-heading); }
+.hh-voice { border: 0; border-top: 1px solid var(--read-border); padding: .2rem 0; }
+.hh-voice:last-of-type { border-bottom: 1px solid var(--read-border); }
+.hh-voice summary { cursor: pointer; padding: .55rem 0; font-weight: 600; font-size: .95rem; color: var(--read-heading); }
+.hh-voice-body { white-space: pre-wrap; line-height: 1.7; font-size: .95rem; padding: .2rem 0 .7rem; max-width: 70ch; }
 </style>

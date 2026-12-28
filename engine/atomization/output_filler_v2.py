@@ -501,8 +501,17 @@ def render_3_layer(la_so: dict) -> dict:
         _log.exception("lỗi dựng phần mười hai cung")
         muoi_hai = []
 
+    # 4 thẻ kết quả đời thường tức thì ở đầu trang (0đ LLM, không phá hợp đồng cũ)
+    try:
+        from engine.tinh_hoa.tom_tat_doi_thuong import dung_tom_tat
+        tom_tat = dung_tom_tat(la_so, muoi_hai)
+    except Exception:
+        _log.exception("lỗi dựng 4 thẻ tóm tắt đời thường")
+        tom_tat = None
+
     return {
         "muoi_hai_cung": muoi_hai,
+        "tom_tat_doi_thuong": tom_tat,
         "lop_1_chuyen_ve_anh": lop_1,
         "lop_2_vi_sao": lop_2,
         "lop_3_sach_co": lop_3,

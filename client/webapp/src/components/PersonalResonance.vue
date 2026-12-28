@@ -138,7 +138,7 @@ async function runCompareBasic() {
           <span>Tạo hồ sơ mới</span>
         </button>
       </div>
-      <p class="profile-hint">Đang làm việc dưới hồ sơ đã chọn — lưu trên máy (localStorage), không cần đăng nhập.</p>
+      <p class="profile-hint">Đang dùng hồ sơ đã chọn — lưu sẵn trong trình duyệt trên máy này, không cần đăng nhập.</p>
     </template>
 
     <form class="profile-form" @submit.prevent="submit">
@@ -216,8 +216,8 @@ async function runCompareBasic() {
         <button class="primary-button" type="button" @click="runCalendarConvert">Chuyển đổi</button>
       </div>
       <p v-if="calendarResult" class="calendar-result">
-        {{ calendarResult.source_calendar.toUpperCase() }} ->
-        {{ calendarResult.target_calendar.toUpperCase() }}:
+        {{ calendarResult.source_calendar === 'solar' ? 'Dương lịch' : 'Âm lịch' }} →
+        {{ calendarResult.target_calendar === 'solar' ? 'Dương lịch' : 'Âm lịch' }}:
         <strong>{{ calendarResult.converted_datetime_local }}</strong>
       </p>
     </div>
@@ -229,7 +229,7 @@ async function runCompareBasic() {
       </div>
       <button class="primary-button" type="button" @click="runCompareBasic">Chạy so sánh cơ bản</button>
       <div v-if="compareResult" class="compare-result">
-        <p><strong>Confidence:</strong> {{ Math.round(compareResult.confidence * 100) }}%</p>
+        <p><strong>Mức khớp:</strong> {{ Math.round(compareResult.confidence * 100) }}%</p>
         <ul>
           <li v-for="row in compareResult.checks" :key="row.id">
             [{{ row.status }}] {{ row.label }} - {{ row.detail }}
@@ -275,7 +275,7 @@ async function runCompareBasic() {
   font-size: 0.9rem;
 }
 .outline-button:hover {
-  border-color: var(--accent, #6366f1);
-  background: color-mix(in srgb, var(--accent, #6366f1) 8%, transparent);
+  border-color: var(--read-rule, var(--accent-gold));
+  background: var(--read-cite-bg, rgba(243, 201, 91, 0.1));
 }
 </style>

@@ -251,7 +251,7 @@ const catHungClass = (label) => {
       <p class="km-paradigm">
         <em>Phương vị KMDG là <strong>tương đối, không tuyệt đối</strong> (tùy trung tâm).
         Bàn 9 cung × 8 môn × 9 tinh × 8 thần = bản đồ năng lượng thời-không phản chiếu khoảnh khắc.
-        <strong>ĐỌC ĐỒNG DẠNG, không predict</strong> (Iron Rule #4 + #6).</em>
+        <strong>Đọc thế bàn để soi hoàn cảnh, không đoán trước tương lai</strong>.</em>
       </p>
     </header>
 
@@ -266,24 +266,24 @@ const catHungClass = (label) => {
 
     <!-- 📜 Paradigm banner — LUÔN hiển thị (Iron Rule #4 + #6 enforcement) -->
     <div class="km-paradigm-banner">
-      <strong>📜 Paradigm:</strong>
-      KMDG là <strong>quan-sát đồng dạng</strong> giữa khoảnh khắc + cấu trúc vũ trụ —
-      <em>KHÔNG predict cát hung tuyệt đối</em>. Phương vị tương đối (tùy trung tâm).
-      Một việc bói một lần, không nghi không bói.
+      <strong>Lưu ý:</strong>
+      Kỳ Môn Độn Giáp giúp <strong>quan sát sự tương ứng</strong> giữa thời điểm đang xem và hoàn cảnh thực tế —
+      <em>không đoán trước tốt xấu cố định</em>. Phương vị tương đối (tùy trung tâm).
+      Một việc xem một lần, không băn khoăn không lập bàn.
     </div>
 
     <!-- 📜 Đàm Liên luận lá số sinh — feature CỐT từ deep-read pages 36-50 -->
     <section class="km-personal">
       <div class="km-personal-header">
-        <h3>📜 Đàm Liên luận lá số sinh anh</h3>
+        <h3>Luận lá số sinh theo Đàm Liên</h3>
         <p class="km-personal-sub">
-          Em đã đọc kỹ Đàm Liên Chương I phần IV-V (pages 36-50) + đối chiếu
-          với bàn sinh anh (<span v-if="founderBirth" class="mono">{{ founderBirth.year }}-{{ String(founderBirth.month).padStart(2,'0') }}-{{ String(founderBirth.day).padStart(2,'0') }} {{ String(founderBirth.hour).padStart(2,'0') }}:{{ String(founderBirth.minute).padStart(2,'0') }}</span>).
-          Bấm nút để xem các paradigm TÁC ĐỘNG anh.
+          Đối chiếu sách Đàm Liên Chương I phần IV–V (tr. 36–50)
+          với bàn sinh của bạn (<span v-if="founderBirth" class="mono">{{ founderBirth.year }}-{{ String(founderBirth.month).padStart(2,'0') }}-{{ String(founderBirth.day).padStart(2,'0') }} {{ String(founderBirth.hour).padStart(2,'0') }}:{{ String(founderBirth.minute).padStart(2,'0') }}</span>).
+          Bấm nút để xem các mối liên hệ trong bàn ứng với lá số của bạn.
         </p>
         <button type="button" @click="readPersonalChart" :disabled="personalLoading"
                 class="btn-primary km-personal-btn">
-          {{ personalLoading ? "Đang luận..." : "📖 Đọc lá số anh theo Đàm Liên" }}
+          {{ personalLoading ? "Đang luận…" : "Đọc lá số theo Đàm Liên" }}
         </button>
         <p v-if="personalError" class="km-error">⚠️ {{ personalError }}</p>
       </div>
@@ -299,8 +299,8 @@ const catHungClass = (label) => {
         </div>
 
         <p class="km-personal-count">
-          🎯 <strong>{{ personalInsights.insights.length }} paradigm tác động</strong>
-          em đã identify từ bàn sinh anh:
+          <strong>{{ personalInsights.insights.length }} mối liên hệ trong bàn</strong>
+          được rút ra từ bàn sinh của bạn:
         </p>
 
         <article v-for="(ins, idx) in personalInsights.insights" :key="ins.id"
@@ -340,8 +340,8 @@ const catHungClass = (label) => {
         </article>
 
         <p class="km-personal-footer">
-          <em>📜 Đây là <strong>quan-sát đồng dạng</strong> theo Iron Rule #4 — KHÔNG predict
-          cát hung. Đàm Liên là source canonical em đã chọn. Tradition khác có thể luận khác.</em>
+          <em>Đây là cách <strong>quan sát hoàn cảnh hiện tại</strong> — không đoán trước tương lai
+          cát hung. Phần này dùng sách Đàm Liên làm nguồn chính; các trường phái khác có thể luận khác.</em>
         </p>
       </div>
     </section>
@@ -495,7 +495,7 @@ const catHungClass = (label) => {
         <div class="km-grid">
         <div v-for="cell in cungGrid" :key="cell.cung_vn" class="km-cell" :class="{ 'km-trung': cell.is_trung }">
           <div class="km-cell-header km-cell-clickable" @click="openCungParadigm(cell.cung_vn)"
-               :title="`Click để xem paradigm Kinh Dịch của cung ${cell.cung_vn}`">
+               :title="`Bấm để xem quẻ Kinh Dịch ứng với cung ${cell.cung_vn}`">
             <span class="km-cell-num">{{ cell.lo_thu_num }}</span>
             <span class="km-cell-cung">{{ cell.cung_vn }} {{ cell.cung_zh }}</span>
             <span class="km-cell-dir">{{ cell.direction }}</span>
@@ -597,7 +597,7 @@ const catHungClass = (label) => {
         Bàn Kỳ Môn = bản đồ năng lượng thời-không tại 1 thời điểm cụ thể, gồm:
       </p>
       <ul>
-        <li><strong>9 cung Lạc Thư</strong> — vị trí không gian (Bắc/Đông/...) — <em>click cung trong bàn (📖) để xem paradigm Kinh Dịch</em></li>
+        <li><strong>9 cung Lạc Thư</strong> — vị trí không gian (Bắc/Đông/...) — <em>bấm vào từng cung trong bàn để xem quẻ Kinh Dịch tương ứng</em></li>
         <li><strong>8 môn</strong> (Hưu/Sinh/Thương/Đỗ/Cảnh/Tử/Kinh/Khai) — cánh cửa hành động</li>
         <li><strong>9 tinh</strong> (Thiên Bồng/Nhậm/Xung/Phụ/Cầm/Tâm/Trụ/Anh/Nhuế) — loại khí</li>
         <li><strong>8 thần</strong> (Trị Phù/Đằng Xà/Thái Âm/Lục Hợp/Câu Trần/Chu Tước/Cửu Địa/Cửu Thiên) — thái độ vũ trụ</li>

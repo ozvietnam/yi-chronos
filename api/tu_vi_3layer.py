@@ -289,12 +289,24 @@ async def render_from_birth(birth: BirthInput) -> dict:
         "menh_palace": CHI_VI_TO_CANON.get(ls["menh_branch"], ls["menh_branch"].lower()),
         "than_palace": CHI_VI_TO_CANON.get(ls["than_branch"], ls["than_branch"].lower()),
         "cuc": CUC_NAME_TO_CANON.get(ls.get("cuc_name", ""), "thuy_nhi_cuc"),
+        "cuc_name": ls.get("cuc_name", ""),
         "gender": "M" if birth.gender == "nam" else "F",
         "birth_year": birth_year,  # năm dương lịch — LLM KHÔNG được tự suy (vá bịa 1976)
         "chinh_tinh_per_palace": chinh_tinh_per_palace,
         "phu_tinh_per_palace": phu_tinh_per_palace,
         "tu_hoa": tu_hoa_summary,
         "dai_van_hien_tai": dai_van_hien_tai,
+        "dai_van_list": [
+            {
+                "cycle_index": d.get("cycle_index"),
+                "start_age": d.get("start_age"),
+                "end_age": d.get("end_age"),
+                "chi": IDX_TO_CHI[d["branch_index"] % 12],
+                "fn": idx_to_function.get(d["branch_index"] % 12),
+            }
+            for d in (ls.get("dai_van") or [])[:8]
+            if d.get("branch_index") is not None and d.get("start_age") is not None and d.get("end_age") is not None
+        ],
         "vong_sao_per_palace": vong_sao_per_palace,
         "tuan_chi": tuan_chi,
         "triet_chi": triet_chi,
