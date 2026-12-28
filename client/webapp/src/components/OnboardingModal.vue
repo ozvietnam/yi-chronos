@@ -96,7 +96,7 @@ watch(visible, (v) => { if (v) prefillName(); }, { immediate: true });
     <div v-if="visible" class="ob-backdrop">
       <div class="ob-modal">
         <header>
-          <h2>✨ Chào mừng đến với YI-CHRONOS</h2>
+          <h2>Chào mừng đến với YI-CHRONOS</h2>
           <p>
             Xem lại ngày giờ sinh rồi bấm lưu. Bạn chỉ nhập <b>một lần</b>, các mục đều dùng chung.
           </p>
@@ -144,13 +144,13 @@ watch(visible, (v) => { if (v) prefillName(); }, { immediate: true });
           <div class="ob-actions">
             <button type="button" class="ob-skip" @click="skip">Để sau</button>
             <button type="submit" class="ob-submit" :disabled="busy">
-              {{ busy ? "⏳ Đang lưu..." : "💾 Lưu & bắt đầu" }}
+              {{ busy ? "Đang lưu..." : "Lưu và bắt đầu" }}
             </button>
           </div>
         </form>
 
         <p class="ob-hint">
-          🔒 Thông tin này chỉ mình bạn xem được.
+          Thông tin này chỉ mình bạn xem được.
           Muốn sửa thì vào mục <b>Hồ sơ</b>.
         </p>
       </div>
@@ -161,79 +161,92 @@ watch(visible, (v) => { if (v) prefillName(); }, { immediate: true });
 <style scoped>
 .ob-backdrop {
   position: fixed; inset: 0;
-  background: rgba(0, 0, 0, 0.82);
-  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, 0.76);
   z-index: 3000;
   display: flex; justify-content: center; align-items: center;
   padding: 1rem;
 }
 .ob-modal {
-  background: linear-gradient(135deg, #1e293b, #0f172a);
-  border: 1px solid #f59e0b;
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
   border-radius: 10px;
-  padding: 1.5rem 1.8rem;
+  padding: 1.6rem 1.8rem;
   max-width: 520px; width: 100%;
-  color: #f1f5f9;
-  box-shadow: 0 30px 90px rgba(245, 158, 11, 0.2), 0 30px 90px rgba(0,0,0,0.8);
+  color: var(--read-text);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
   max-height: 92vh; overflow-y: auto;
 }
 .ob-modal header h2 {
-  margin: 0 0 0.5rem; color: #fde68a; font-size: 1.3rem;
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  color: var(--read-heading);
+  font-size: 1.35rem;
 }
 .ob-modal header p {
-  margin: 0 0 1rem; font-size: 0.88rem; color: #cbd5e1; line-height: 1.5;
+  margin: 0 0 1rem; font-size: 0.9rem; color: var(--read-text-dim); line-height: 1.55;
 }
-.ob-form { display: flex; flex-direction: column; gap: 0.7rem; }
+.ob-form { display: flex; flex-direction: column; gap: 0.75rem; }
 .ob-form label {
   display: flex; flex-direction: column; gap: 0.25rem;
-  font-size: 0.85rem; color: #cbd5e1;
+  font-size: 0.875rem; color: var(--read-text-dim);
 }
 .ob-form label > span {
-  font-weight: 600; color: #fde68a; font-size: 0.82rem;
+  font-weight: 600; color: var(--read-heading); font-size: 0.875rem;
+  text-transform: none; letter-spacing: 0;
+}
+.ob-nhan {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  color: var(--read-heading);
+  font-size: 0.875rem;
 }
 .ob-form input, .ob-form select {
-  background: #0f172a; border: 1px solid #334155;
-  border-radius: 4px; padding: 0.5rem 0.65rem;
-  color: #f1f5f9; font-size: 0.92rem;
+  min-height: 42px;
+  background: var(--read-bg-soft); border: 1px solid var(--read-border);
+  border-radius: 6px; padding: 0.5rem 0.65rem;
+  color: var(--read-text); font-size: 0.9375rem;
 }
 .ob-form input:focus, .ob-form select:focus {
-  outline: none; border-color: #f59e0b;
+  outline: none; border-color: var(--read-rule);
 }
 .ob-row {
   display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem;
 }
 
 .ob-error {
-  color: #fca5a5; background: rgba(239,68,68,0.1);
-  padding: 0.45rem 0.6rem; border-radius: 4px;
-  margin: 0; font-size: 0.85rem;
+  color: var(--read-red); background: var(--read-cite-bg);
+  border: 1px solid var(--read-red);
+  padding: 0.45rem 0.65rem; border-radius: 6px;
+  margin: 0; font-size: 0.875rem;
 }
 .ob-success {
-  color: #86efac; background: rgba(16,185,129,0.1);
-  padding: 0.45rem 0.6rem; border-radius: 4px;
-  margin: 0; font-size: 0.85rem;
+  color: var(--read-note-accent); background: var(--read-note-bg);
+  border: 1px solid var(--read-note-accent);
+  padding: 0.45rem 0.65rem; border-radius: 6px;
+  margin: 0; font-size: 0.875rem;
 }
 .ob-actions {
-  display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 0.5rem;
+  display: flex; gap: 0.6rem; justify-content: flex-end; margin-top: 0.5rem;
 }
 .ob-skip {
-  background: transparent; border: 1px solid #475569; color: #94a3b8;
-  padding: 0.5rem 0.9rem; border-radius: 4px; cursor: pointer; font-size: 0.88rem;
+  min-height: 42px;
+  background: transparent; border: 1px solid var(--read-border); color: var(--read-text-dim);
+  padding: 0.5rem 0.95rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem;
 }
-.ob-skip:hover { color: #cbd5e1; border-color: #64748b; }
+.ob-skip:hover { color: var(--read-heading); border-color: var(--read-rule); }
 .ob-submit {
-  background: linear-gradient(135deg, #d97706, #f59e0b); border: none;
-  color: white; padding: 0.5rem 1.1rem; border-radius: 4px;
-  cursor: pointer; font-size: 0.9rem; font-weight: 600;
+  min-height: 42px;
+  background: var(--read-btn-bg); border: 1px solid var(--read-btn-bg);
+  color: var(--read-btn-fg); padding: 0.5rem 1.2rem; border-radius: 6px;
+  cursor: pointer; font-size: 0.9375rem; font-weight: 700;
 }
-.ob-submit:hover:not(:disabled) {
-  background: linear-gradient(135deg, #b45309, #d97706);
-}
+.ob-submit:hover:not(:disabled) { opacity: 0.92; }
 .ob-submit:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .ob-hint {
-  margin: 1rem 0 0; padding-top: 0.7rem; border-top: 1px dashed #334155;
-  font-size: 0.78rem; color: #94a3b8; line-height: 1.5;
+  margin: 1rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--read-border);
+  font-size: 0.84rem; color: var(--read-text-dim); line-height: 1.5;
 }
 
 @media (max-width: 600px) {

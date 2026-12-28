@@ -83,10 +83,10 @@ onMounted(load);
 </script>
 
 <template>
-  <div class="chan-dung">
+  <div class="chan-dung reading-surface">
     <header class="cd-head">
-      <h2>🪞 Chân Dung — {{ personName }}</h2>
-      <p class="cd-sub">Phản chiếu bạn LÀ AI qua ba lá số, đọc đồng dạng — <b>không phán trước cát/hung</b>.
+      <h2>Chân dung: {{ personName }}</h2>
+      <p class="cd-sub">Phản chiếu bạn LÀ AI qua ba lá số, đọc đồng dạng, <b>không phán trước cát hay hung</b>.
         Mệnh là cách <b>vận hành</b> cái tính trời cho, không phải án định sẵn.</p>
     </header>
 
@@ -103,7 +103,7 @@ onMounted(load);
       <!-- ══ 3 TRƯỜNG PHÁI CHÍNH (kết quả cuối) ══ -->
       <!-- 1. Bát Tự -->
       <section class="cd-card cd-cot cd-main">
-        <h3>🎋 Cốt cách <small>— Bát Tự</small></h3>
+        <h3>Cốt cách <small>Bát Tự</small></h3>
         <div class="cd-nhatchu">
           <span class="cd-nc-label">{{ cd.cot_cach.nhat_chu }}</span>
           <span v-if="cd.cot_cach.hinh_anh" class="cd-nc-img">{{ cd.cot_cach.hinh_anh }}</span>
@@ -125,7 +125,7 @@ onMounted(load);
 
       <!-- 2. Tử Vi (chỉ render khi engine trả lá Mệnh — tránh card rỗng treo) -->
       <section v-if="cd.menh && cd.menh.menh_cung" class="cd-card cd-menh cd-main">
-        <h3>🌌 Mệnh <small>— Tử Vi Đẩu Số</small></h3>
+        <h3>Mệnh <small>Tử Vi Đẩu Số</small></h3>
         <div class="cd-menh-top">
           <span class="cd-pill">Mệnh tại <b>{{ cd.menh.menh_cung }}</b></span>
           <span class="cd-pill">{{ cd.menh.cuc }}</span>
@@ -157,7 +157,7 @@ onMounted(load);
 
       <!-- 3. Thần số -->
       <section v-if="cd.than_so && cd.than_so.life_path && cd.than_so.life_path.value" class="cd-card cd-thanso cd-main">
-        <h3>🔢 Thần số học <small>— lăng kính tâm lý phương Tây</small></h3>
+        <h3>Thần số học <small>lăng kính tâm lý phương Tây</small></h3>
         <div class="cd-ts-grid">
           <div v-for="key in TS_KEYS" :key="key" v-show="cd.than_so[key] && cd.than_so[key].value" class="cd-ts-item">
             <span class="cd-ts-label">{{ TS_LABEL[key] }}</span>
@@ -171,7 +171,7 @@ onMounted(load);
 
       <!-- ══ LĂNG KÍNH PHỤ (thu gọn — bấm để mở) ══ -->
       <section class="cd-extra">
-        <p class="cd-extra-h">🔭 Thêm lăng kính <small>(bấm mở từng mục)</small></p>
+        <p class="cd-extra-h">Thêm lăng kính <small>(bấm mở từng mục)</small></p>
 
         <details class="cd-ex" v-if="cd.huong_dan && ((cd.huong_dan.su_nghiep && cd.huong_dan.su_nghiep.length) || (cd.huong_dan.loi_khuyen && cd.huong_dan.loi_khuyen.length))">
           <summary>🧭 Đường đời — gợi mở từ Bát Tự</summary>
@@ -221,7 +221,7 @@ onMounted(load);
 
       <!-- Hành trình -->
       <section v-if="history.length" class="cd-card cd-history">
-        <h3>📜 Hành trình đã hỏi <small>({{ history.length }})</small></h3>
+        <h3>Hành trình đã hỏi <small>({{ history.length }})</small></h3>
         <div v-for="h in history" :key="h.id" class="cd-hrow">
           <span class="cd-hmethod">{{ methodLabel(h.method) }}</span>
           <span class="cd-hq">{{ (h.question || "").slice(0, 70) || "—" }}</span>
@@ -231,7 +231,7 @@ onMounted(load);
 
       <!-- Sản phẩm tốt nhất -->
       <section class="cd-products">
-        <h3>✨ Muốn hiểu sâu hơn?</h3>
+        <h3>Muốn hiểu sâu hơn?</h3>
         <div class="cd-prod-grid">
           <button v-for="p in cd.products" :key="p.key" class="cd-prod" @click="emit('open-product', p.key)">
             <span class="cd-prod-icon">{{ p.icon }}</span>
@@ -256,11 +256,11 @@ onMounted(load);
 .cd-empty, .cd-loading { color: var(--read-muted, #888); }
 .cd-card { border: 1px solid var(--read-border, #ddd); border-radius: 10px; padding: .9rem 1.1rem;
   margin: .9rem 0; background: var(--read-bg, transparent); }
-.cd-card h3 { margin: 0 0 .6rem; font-size: 1.1rem; }
-.cd-card h3 small { color: var(--read-muted, #888); font-weight: 400; font-size: .82rem; }
-.cd-cot { border-left: 3px solid #16a34a; }
-.cd-menh { border-left: 3px solid #7c3aed; }
-.cd-noitam { border-left: 3px solid #0891b2; }
+.cd-card h3 { margin: 0 0 .6rem; font-family: var(--font-display); font-size: 1.2rem; color: var(--read-heading); }
+.cd-card h3 small { color: var(--read-text-dim); font-family: var(--font-sans); font-weight: 400; font-size: .84rem; margin-left: .35rem; }
+.cd-cot { border-left: 2px solid var(--read-note-accent); }
+.cd-menh { border-left: 2px solid var(--read-rule); }
+.cd-noitam { border-left: 2px solid var(--accent-teal); }
 .cd-nhatchu { display: flex; align-items: baseline; gap: .6rem; }
 .cd-nc-label { font-size: 1.4rem; font-weight: 800; }
 .cd-nc-img { color: var(--read-muted, #888); }
@@ -270,16 +270,16 @@ onMounted(load);
   border: 1px solid var(--c); color: var(--c); }
 .cd-note, .cd-fav { font-size: .88rem; color: var(--read-muted, #777); margin: .3rem 0; }
 .cd-menh-top { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .6rem; }
-.cd-pill { padding: .25rem .65rem; border-radius: 20px; font-size: .85rem;
-  background: rgba(124,58,237,.1); border: 1px solid rgba(124,58,237,.25); }
-.cd-sao { line-height: 1.7; margin: .35rem 0; padding-left: .5rem; border-left: 2px solid var(--read-border, #ddd); }
-.cd-sao-muon { font-size: .8rem; color: var(--read-muted, #888); font-style: italic; }
-.cd-vcd-note { font-size: .9rem; line-height: 1.65; margin: .2rem 0 .6rem; padding: .5rem .7rem;
-  border-radius: 6px; background: rgba(124,58,237,.07); color: var(--read-fg, inherit); }
+.cd-pill { padding: .25rem .65rem; border-radius: 6px; font-size: .85rem;
+  background: var(--read-cite-bg); border: 1px solid var(--read-border); color: var(--read-text); }
+.cd-sao { line-height: 1.7; margin: .35rem 0; padding-left: .6rem; border-left: 2px solid var(--read-border); }
+.cd-sao-muon { font-size: .82rem; color: var(--read-text-dim); font-style: italic; }
+.cd-vcd-note { font-size: .9rem; line-height: 1.65; margin: .2rem 0 .6rem; padding: .55rem .75rem;
+  border-radius: 6px; background: var(--read-bg-soft); color: var(--read-text); }
 .cd-tuhoa { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
-.cd-hoa { font-size: .82rem; color: var(--read-muted, #777); }
-.cd-daivan { margin-top: .6rem; font-size: .9rem; padding: .4rem .6rem; border-radius: 6px;
-  background: rgba(124,58,237,.08); }
+.cd-hoa { font-size: .84rem; color: var(--read-text-dim); }
+.cd-daivan { margin-top: .6rem; font-size: .9rem; padding: .45rem .7rem; border-radius: 6px;
+  background: var(--read-cite-bg); font-variant-numeric: tabular-nums; }
 .cd-caccuc { margin-top: .7rem; }
 .cd-cc-label { font-size: .85rem; color: var(--read-muted, #888); margin: 0 0 .3rem; }
 .cd-cc { border: 1px solid var(--read-border, #e3e3e3); border-radius: 8px; margin-bottom: .4rem; padding: .15rem .6rem; }
@@ -328,10 +328,10 @@ onMounted(load);
 .cd-warn-gio { font-size: .88rem; line-height: 1.6; color: #92400e; background: rgba(217,119,6,.1);
   border: 1px solid rgba(217,119,6,.28); border-radius: 8px; padding: .55rem .8rem; margin: 0 0 1rem; }
 .cd-main { box-shadow: 0 2px 12px rgba(0,0,0,.07); }
-.cd-detail { margin-top: .85rem; display: inline-block; cursor: pointer; font-size: .86rem; font-weight: 600;
-  padding: .42rem .85rem; border-radius: 8px; border: 1px solid var(--read-border, #ccc);
-  background: transparent; color: inherit; transition: background .12s, border-color .12s, color .12s; }
-.cd-detail:hover { border-color: #7c3aed; color: #7c3aed; background: rgba(124,58,237,.07); }
+.cd-detail { margin-top: .85rem; display: inline-block; cursor: pointer; font-size: .875rem; font-weight: 600;
+  padding: .45rem .9rem; border-radius: 6px; border: 1px solid var(--read-border);
+  background: transparent; color: var(--read-heading); transition: background-color .15s ease, border-color .15s ease; }
+.cd-detail:hover { border-color: var(--read-rule); background: var(--read-cite-bg); }
 .cd-extra { margin: 1.5rem 0 .6rem; padding-top: .9rem; border-top: 1px dashed var(--read-border, #ddd); }
 .cd-extra-h { font-size: .95rem; font-weight: 700; margin: 0 0 .6rem; color: var(--read-fg, inherit); }
 .cd-extra-h small { font-weight: 400; color: var(--read-muted, #999); font-size: .8rem; }
@@ -342,14 +342,14 @@ onMounted(load);
 .cd-products { margin: 1.2rem 0; }
 .cd-products h3 { margin: 0 0 .7rem; }
 .cd-prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .7rem; }
-.cd-prod { text-align: left; display: flex; flex-direction: column; gap: .3rem; cursor: pointer;
-  border: 1px solid var(--read-border, #ddd); border-radius: 10px; padding: .8rem; background: transparent;
-  color: inherit; transition: transform .12s, box-shadow .12s; }
-.cd-prod:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(124,58,237,.18); border-color: #7c3aed; }
-.cd-prod-icon { font-size: 1.5rem; }
-.cd-prod-ten { font-weight: 700; }
-.cd-prod-mota { font-size: .84rem; color: var(--read-muted, #777); line-height: 1.5; }
-.cd-prod-cta { margin-top: .3rem; font-size: .85rem; font-weight: 600; color: #7c3aed; }
+.cd-prod { text-align: left; display: flex; flex-direction: column; gap: .35rem; cursor: pointer;
+  border: 1px solid var(--read-border); border-radius: 8px; padding: .9rem; background: var(--read-surface);
+  color: var(--read-text); transition: border-color .15s ease, background-color .15s ease; }
+.cd-prod:hover { background: var(--read-cite-bg); border-color: var(--read-rule); }
+.cd-prod-icon { font-size: 1.4rem; }
+.cd-prod-ten { font-family: var(--font-display); font-weight: 700; color: var(--read-heading); }
+.cd-prod-mota { font-size: .875rem; color: var(--read-text-dim); line-height: 1.5; }
+.cd-prod-cta { margin-top: .3rem; font-size: .875rem; font-weight: 600; color: var(--read-link); }
 .cd-paradigm { font-size: .82rem; color: var(--read-muted, #888); font-style: italic;
   border-top: 1px dashed var(--read-border, #ccc); padding-top: .7rem; margin-top: 1rem; line-height: 1.6; }
 </style>

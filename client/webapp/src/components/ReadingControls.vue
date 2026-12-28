@@ -15,9 +15,9 @@ const {
 const open = ref(false);
 
 const THEME_OPTS = [
-  { id: "sepia", label: "Sepia đêm", swatch: "#1d1813", dot: "#d9b977" },
-  { id: "dark", label: "Than dịu", swatch: "#16181c", dot: "#5be5d3" },
-  { id: "paper", label: "Giấy mềm", swatch: "#f3ead4", dot: "#8a5a22" },
+  { id: "sepia", label: "Sepia đêm", swatch: "#1d1813", dot: "#d9b977", ink: "#f3e6c8" },
+  { id: "dark", label: "Than dịu", swatch: "#16181c", dot: "#5be5d3", ink: "#e3e6ea" },
+  { id: "paper", label: "Giấy mềm", swatch: "#f3ead4", dot: "#8a5a22", ink: "#3c3326" },
 ];
 
 const LEADING_OPTS = [
@@ -74,7 +74,7 @@ const LEADING_OPTS = [
             :key="t.id"
             class="rc-theme"
             :class="{ active: theme === t.id }"
-            :style="{ background: t.swatch }"
+            :style="{ background: t.swatch, color: t.ink }"
             @click="setTheme(t.id)"
             :title="t.label"
           >
@@ -114,20 +114,20 @@ const LEADING_OPTS = [
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid var(--border-accent, rgba(232, 201, 90, 0.35));
-  background: var(--bg-card-strong, rgba(28, 42, 56, 0.95));
-  color: var(--accent-gold, #e8c95a);
+  border: 1px solid var(--read-rule);
+  background: var(--read-surface);
+  color: var(--read-heading);
   cursor: pointer;
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.12s, border-color 0.15s, background 0.15s;
+  transition: transform 0.12s, border-color 0.15s, background-color 0.15s;
 }
-.rc-fab:hover { transform: translateY(-1px); border-color: var(--accent-gold, #e8c95a); }
+.rc-fab:hover { transform: translateY(-1px); border-color: var(--read-btn-bg); }
 .rc-fab.active {
-  border-color: var(--accent-teal, #5be5d3);
-  box-shadow: 0 0 0 2px rgba(91, 229, 211, 0.25);
+  border-color: var(--read-rule);
+  box-shadow: 0 0 0 2px var(--read-cite-bg);
 }
 .rc-fab-a { font-size: 19px; font-weight: 700; line-height: 1; }
 .rc-fab-a::after { content: "+"; font-size: 11px; vertical-align: super; opacity: 0.8; }
@@ -137,21 +137,21 @@ const LEADING_OPTS = [
   left: 0;
   bottom: 54px;
   width: 260px;
-  background: var(--bg-card-strong, rgba(28, 42, 56, 0.98));
-  border: 1px solid var(--border-medium, rgba(255, 255, 255, 0.14));
-  border-radius: 12px;
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
+  color: var(--read-text);
+  border-radius: 10px;
   padding: 12px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 .rc-row { display: flex; flex-direction: column; gap: 7px; }
 .rc-cap {
-  font-size: 11px;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--read-text-dim);
 }
 .rc-size { display: flex; align-items: center; gap: 6px; }
 .rc-leading { display: flex; gap: 5px; }
@@ -159,37 +159,37 @@ const LEADING_OPTS = [
   flex: 1;
   min-height: 34px;
   border-radius: 8px;
-  border: 1px solid var(--border-medium, rgba(255, 255, 255, 0.14));
-  background: var(--bg-input, rgba(0, 0, 0, 0.35));
-  color: var(--text-secondary, rgba(230, 238, 245, 0.72));
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  color: var(--read-text-dim);
   cursor: pointer;
   font-size: 12px;
   font-weight: 600;
 }
 .rc-lead-btn.active {
-  border-color: var(--accent-gold, #e8c95a);
-  color: var(--accent-gold, #e8c95a);
-  background: rgba(232, 201, 90, 0.12);
+  border-color: var(--read-rule);
+  color: var(--read-heading);
+  background: var(--read-cite-bg);
 }
 .rc-btn {
   flex: 1;
   height: 34px;
   border-radius: 8px;
-  border: 1px solid var(--border-medium, rgba(255, 255, 255, 0.14));
-  background: var(--bg-input, rgba(0, 0, 0, 0.35));
-  color: var(--text-primary, #e6eef5);
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  color: var(--read-text);
   cursor: pointer;
   font-size: 14px;
 }
 .rc-btn-lg { font-size: 17px; }
-.rc-btn:hover { border-color: var(--accent-gold, #e8c95a); }
+.rc-btn:hover { border-color: var(--read-rule); }
 .rc-val {
   min-width: 54px;
   height: 34px;
   border-radius: 8px;
-  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--read-border);
   background: transparent;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.72));
+  color: var(--read-text-dim);
   cursor: pointer;
   font-size: 12.5px;
 }
@@ -206,8 +206,8 @@ const LEADING_OPTS = [
 }
 .rc-theme:hover { border-color: var(--border-accent, rgba(232, 201, 90, 0.35)); }
 .rc-theme.active { border-color: var(--accent-gold, #e8c95a); border-width: 1.5px; }
-.rc-theme-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15); }
-.rc-theme-lbl { font-size: 13px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.rc-theme-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: 0 0 0 1px rgba(120, 85, 40, 0.35); }
+.rc-theme-lbl { font-size: 0.875rem; font-weight: 600; color: inherit; }
 
 .rc-focus-btn {
   display: flex;
@@ -216,20 +216,20 @@ const LEADING_OPTS = [
   width: 100%;
   padding: 10px 11px;
   border-radius: 8px;
-  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.1));
-  background: rgba(0, 0, 0, 0.2);
-  color: var(--text-secondary, rgba(230, 238, 245, 0.72));
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  color: var(--read-text);
   cursor: pointer;
   text-align: left;
 }
 .rc-focus-btn.on {
-  border-color: var(--accent-teal, #5be5d3);
-  background: rgba(91, 229, 211, 0.1);
-  color: var(--text-primary, #e6eef5);
+  border-color: var(--read-rule);
+  background: var(--read-cite-bg);
+  color: var(--read-heading);
 }
-.rc-focus-icon { font-size: 16px; line-height: 1.2; color: var(--accent-teal, #5be5d3); }
-.rc-focus-btn b { display: block; font-size: 13px; margin-bottom: 2px; }
-.rc-focus-btn small { display: block; font-size: 11px; opacity: 0.75; line-height: 1.35; }
+.rc-focus-icon { font-size: 16px; line-height: 1.2; color: var(--read-rule); }
+.rc-focus-btn b { display: block; font-size: 0.875rem; margin-bottom: 2px; color: var(--read-heading); }
+.rc-focus-btn small { display: block; font-size: 0.78rem; color: var(--read-text-dim); line-height: 1.35; }
 
 @media (max-width: 560px) {
   .rc-root {

@@ -243,16 +243,16 @@ function chon(u) {
 </template>
 
 <style scoped>
-.tgs { padding: 4px 2px 8px; }
-.tgs h2 { margin: 0 0 8px; }
-.tgs h3 { margin: 0 0 6px; }
-.tgs h3 small, .tgs legend small { font-weight: 400; color: var(--read-text-dim); }
-.tgs p { margin: 0 0 10px; }
+.tgs { padding: 4px 2px 8px; color: var(--read-text); }
+.tgs h2 { margin: 0 0 8px; font-family: var(--font-display); color: var(--read-heading); }
+.tgs h3 { margin: 0 0 6px; font-family: var(--font-display); color: var(--read-heading); }
+.tgs h3 small, .tgs legend small { font-weight: 400; color: var(--read-text-dim); font-variant-numeric: tabular-nums; }
+.tgs p { margin: 0 0 10px; line-height: 1.65; }
 .tgs-nhan, .tgs legend { margin: 14px 0 6px; padding: 0; font-weight: 600; color: var(--read-heading); }
 .tgs-ngay { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 6px; }
 .tgs-ngay label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; color: var(--read-text-dim); min-width: 0; }
 .tgs-ngay label.rong { grid-column: 1 / -1; }
-.tgs select, .tgs input[type="text"] { width: 100%; min-height: 46px; margin: 0; padding: 8px 10px; font-size: 16px; font-family: inherit;
+.tgs select, .tgs input[type="text"] { width: 100%; min-height: 46px; margin: 0; padding: 8px 10px; font-size: 16px; font-family: inherit; font-variant-numeric: tabular-nums;
   color: var(--read-text); background: var(--read-bg-soft); border: 1px solid var(--read-border); border-radius: 8px; box-sizing: border-box; }
 .tgs-chon { border: 0; margin: 0 0 4px; padding: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .tgs-chon.ngang { flex-direction: row; flex-wrap: wrap; }
@@ -262,18 +262,18 @@ function chon(u) {
 .tgs-chon input { flex: none; width: auto; min-height: 0; margin: 0; accent-color: var(--read-rule); }
 .tgs-chon.ngang .tgs-phu { flex: 1 1 100%; }
 .tgs-cau { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--read-border); }
-.tgs-them { margin: 18px 0 4px; padding: 10px 14px; border-left: 3px solid var(--read-note-accent); background: var(--read-note-bg); font-size: 0.95rem; }
-.tgs-phu { font-size: 0.9rem; color: var(--read-text-dim); }
+.tgs-them { margin: 18px 0 4px; padding: 10px 14px; border-left: 2px solid var(--read-note-accent); background: var(--read-note-bg); font-size: 0.95rem; }
+.tgs-phu { font-size: 0.875rem; color: var(--read-text-dim); }
 .tgs-loi { color: var(--accent-red); }
-.tgs-ghi, .tgs-gio { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--read-border); border-radius: 8px; background: var(--read-bg-soft); }
-.tgs-ghi { border-left: 3px solid var(--read-note-accent); background: var(--read-note-bg); }
+.tgs-ghi, .tgs-gio { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--read-border); border-radius: 8px; background: var(--read-bg-soft); font-variant-numeric: tabular-nums; }
+.tgs-ghi { border-left: 2px solid var(--read-note-accent); background: var(--read-note-bg); }
 .tgs-uv, .tgs-gio ul, .tgs-phu-gio ul { margin: 0 0 10px; padding-left: 20px; }
 .tgs-gio li.trai { color: var(--read-text-dim); }
-.tgs-tieu-de { font-size: 1.1em; font-weight: 600; color: var(--read-heading); }
+.tgs-tieu-de { font-family: var(--font-display); font-size: 1.15em; font-weight: 700; color: var(--read-heading); }
 .tgs details { margin: 4px 0 10px; }
 .tgs summary { cursor: pointer; color: var(--read-link); min-height: 32px; }
-.tgs blockquote { margin: 6px 0; padding: 6px 12px; border-left: 3px solid var(--read-cite-accent); background: var(--read-cite-bg); }
-.tgs cite { display: block; margin-top: 4px; font-size: 0.88rem; font-style: normal; color: var(--read-text-dim); }
+.tgs blockquote { margin: 6px 0; padding: 8px 12px; border-left: 2px solid var(--read-cite-accent); background: var(--read-cite-bg); }
+.tgs cite { display: block; margin-top: 4px; font-size: 0.875rem; font-style: normal; color: var(--read-text-dim); }
 .tgs-nut { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .tgs button { min-height: 46px; padding: 10px 18px; border: 1px solid var(--read-border); border-radius: 8px; background: transparent;
   color: var(--read-text); font: inherit; cursor: pointer; }

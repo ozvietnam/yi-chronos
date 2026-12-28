@@ -45,7 +45,7 @@ async function redeem() {
 
 <template>
   <div class="redeem-widget">
-    <div class="rw-head">🎟️ <b>Nhập mã quà</b> — tặng xu cho tài khoản</div>
+    <div class="rw-head"><b>Nhập mã quà</b> để cộng xu vào tài khoản</div>
     <div class="rw-row">
       <input v-model="code" placeholder="Nhập mã (vd OZFREIGHT)" class="rw-in"
              @keydown.enter.prevent="redeem" />
@@ -58,16 +58,17 @@ async function redeem() {
 </template>
 
 <style scoped>
-.redeem-widget { border: 1px solid var(--read-border, #e3e3e3); border-radius: 10px;
-  padding: 0.8rem 1rem; margin: 0 0 1rem; background: var(--read-bg-soft, rgba(124,58,237,0.04)); }
-.rw-head { font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--read-fg, inherit); }
+.redeem-widget { border: 1px solid var(--read-border); border-radius: 8px;
+  padding: 0.85rem 1rem; margin: 0 0 1rem; background: var(--read-bg-soft); }
+.rw-head { font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--read-text); }
 .rw-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.rw-in { flex: 1; min-width: 160px; padding: 0.5rem 0.7rem; border-radius: 8px;
-  border: 1px solid var(--read-border, #ccc); background: var(--read-bg, #fff);
-  color: inherit; font-size: 0.95rem; text-transform: uppercase; }
-.rw-btn { padding: 0.5rem 1.1rem; border: none; border-radius: 8px; font-weight: 600;
-  cursor: pointer; background: linear-gradient(135deg, #7c3aed, #a78bfa); color: #fff; }
-.rw-btn:disabled { opacity: 0.6; cursor: wait; }
-.rw-msg { margin: 0.5rem 0 0; font-size: 0.88rem; color: #c2410c; }
-.rw-msg.ok { color: #16a34a; font-weight: 600; }
+.rw-in { flex: 1; min-width: 150px; min-height: 40px; padding: 0.45rem 0.7rem; border-radius: 6px;
+  border: 1px solid var(--read-border); background: var(--read-bg);
+  color: var(--read-text); font-size: 0.9rem; text-transform: uppercase; }
+.rw-btn { min-height: 40px; padding: 0.45rem 1.05rem; border: 1px solid var(--read-rule); border-radius: 6px; font-weight: 600;
+  cursor: pointer; background: transparent; color: var(--read-heading); }
+.rw-btn:hover:not(:disabled) { background: var(--read-cite-bg); }
+.rw-btn:disabled { opacity: 0.55; cursor: wait; }
+.rw-msg { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--accent-red); }
+.rw-msg.ok { color: var(--read-note-accent); font-weight: 600; }
 </style>

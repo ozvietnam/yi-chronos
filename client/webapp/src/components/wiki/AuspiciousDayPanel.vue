@@ -68,7 +68,7 @@ const amLich = (a) => `${a.ngay}/${a.thang}${a.nhuan ? " nhuận" : ""}`;
 <template>
   <div class="ln-panel">
     <header class="ln-dau">
-      <h2>📅 Lịch ngày theo sách: hoàng đạo, hắc đạo, ngày kỵ tuổi</h2>
+      <h2>Lịch ngày theo sách: hoàng đạo, hắc đạo, ngày kỵ tuổi</h2>
       <p class="ln-dan">
         Mục này chép lại điều sách lịch ghi cho từng ngày của một tháng: ngày thuộc thần hoàng đạo hay hắc đạo nào, giờ
         hoàng đạo trong ngày, và những ngày sách dặn tuổi của bạn nên tránh. Máy không chấm điểm, không xếp hạng ngày;
@@ -155,29 +155,31 @@ const amLich = (a) => `${a.ngay}/${a.thang}${a.nhuan ? " nhuận" : ""}`;
 </template>
 
 <style scoped>
-.ln-panel { padding: 0.5rem 0; color: var(--read-text, #e2e8f0); }
-.ln-dau h2 { margin: 0 0 0.4rem; color: var(--read-heading, #fbbf24); font-size: 1.1rem; }
-.ln-dan, .ln-khoi p { font-size: 0.9rem; line-height: 1.65; color: var(--read-text-soft, #cbd5e1); margin: 0 0 0.6rem; }
-.ln-form { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: flex-end; background: var(--read-bg-soft, rgba(15,23,42,0.55)); border: 1px solid var(--read-border, rgba(255,255,255,0.12)); border-radius: 6px; padding: 0.85rem 1rem; margin-bottom: 1rem; }
-.ln-form label { display: flex; flex-direction: column; font-size: 0.8rem; color: var(--read-text-dim, #94a3b8); gap: 0.2rem; }
-.ln-form input, .ln-form select { padding: 0.4rem 0.55rem; background: transparent; border: 1px solid var(--read-border, rgba(255,255,255,0.2)); color: var(--read-text, #e2e8f0); border-radius: 4px; font-size: 0.9rem; }
-.ln-ho-so { flex-basis: 100%; margin: 0; font-size: 0.88rem; color: var(--read-text-soft, #cbd5e1); }
-.ln-nut { padding: 0.5rem 1.1rem; border-radius: 4px; border: 1px solid var(--read-heading, #fbbf24); background: transparent; color: var(--read-heading, #fbbf24); font-weight: 600; cursor: pointer; }
+.ln-panel { padding: 0.5rem 0; color: var(--read-text); }
+.ln-dau h2 { margin: 0 0 0.45rem; font-family: var(--font-display); color: var(--read-heading); font-size: 1.25rem; }
+.ln-dan, .ln-khoi p { font-size: 0.9375rem; line-height: 1.65; color: var(--read-text-soft); margin: 0 0 0.65rem; }
+.ln-form { display: flex; gap: 0.85rem; flex-wrap: wrap; align-items: flex-end; background: var(--read-bg-soft); border: 1px solid var(--read-border); border-radius: 8px; padding: 0.95rem 1rem; margin-bottom: 1.1rem; }
+.ln-form label { display: flex; flex-direction: column; font-size: 0.875rem; color: var(--read-text-dim); gap: 0.25rem; }
+.ln-form input, .ln-form select { min-height: 40px; padding: 0.4rem 0.6rem; background: var(--read-bg); border: 1px solid var(--read-border); color: var(--read-text); border-radius: 6px; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.ln-ho-so { flex-basis: 100%; margin: 0; font-size: 0.9rem; color: var(--read-text-soft); }
+.ln-nut { min-height: 40px; padding: 0.5rem 1.2rem; border-radius: 6px; border: 1px solid var(--accent-gold); background: var(--accent-gold); color: var(--bg-app); font-weight: 700; cursor: pointer; }
 .ln-nut:disabled { opacity: 0.6; cursor: wait; }
-.ln-loi { color: #f87171; font-size: 0.9rem; }
-.ln-khoi { margin-bottom: 1.1rem; }
-.ln-khoi h3 { margin: 0 0 0.4rem; font-size: 1rem; color: var(--read-heading, #fbbf24); }
-.ln-loc { display: flex; gap: 0.4rem; align-items: center; font-size: 0.88rem; margin-bottom: 0.5rem; color: var(--read-text-soft, #cbd5e1); }
-.ln-bang { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-.ln-bang th, .ln-bang td { text-align: left; padding: 0.38rem 0.5rem; border-bottom: 1px solid var(--read-border, rgba(255,255,255,0.1)); vertical-align: top; }
-.ln-bang th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--read-text-dim, #94a3b8); }
+.ln-loi { color: var(--accent-red); font-size: 0.9rem; }
+.ln-khoi { margin-bottom: 1.15rem; }
+.ln-khoi h3 { margin: 0 0 0.45rem; font-family: var(--font-display); font-size: 1.05rem; color: var(--read-heading); }
+.ln-loc { display: flex; gap: 0.45rem; align-items: center; font-size: 0.9rem; margin-bottom: 0.55rem; color: var(--read-text-soft); }
+.ln-loc input { width: auto; min-height: 0; margin: 0; accent-color: var(--read-rule); }
+.ln-bang { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.ln-bang th, .ln-bang td { text-align: left; padding: 0.45rem 0.55rem; border-bottom: 1px solid var(--read-border); vertical-align: top; }
+.ln-bang th { font-size: 0.8125rem; font-weight: 600; color: var(--read-text-dim); }
 .ln-bang tbody tr { cursor: pointer; }
-.ln-bang tr.ln-hoang td:nth-child(4) { color: var(--read-heading, #fbbf24); }
-.ln-bang tr.ln-ky td { background: rgba(248, 113, 113, 0.08); }
-.ln-nhan-ky { display: inline-block; margin-left: 0.35rem; font-size: 0.74rem; font-weight: 600; color: #f87171; }
-.ln-chi-tiet td { background: var(--read-bg-soft, rgba(15,23,42,0.4)); cursor: default; }
-.ln-chi-tiet p { margin: 0.2rem 0; font-size: 0.86rem; }
-.ln-nho { font-size: 0.82rem !important; color: var(--read-text-dim, #94a3b8) !important; }
+.ln-bang tbody tr:hover { background: var(--read-bg-soft); }
+.ln-bang tr.ln-hoang td:nth-child(4) { color: var(--read-heading); font-weight: 600; }
+.ln-bang tr.ln-ky td { background: var(--read-cite-bg); }
+.ln-nhan-ky { display: inline-block; margin-left: 0.35rem; font-size: 0.78rem; font-weight: 600; color: var(--accent-red); }
+.ln-chi-tiet td { background: var(--read-bg-soft); cursor: default; }
+.ln-chi-tiet p { margin: 0.2rem 0; font-size: 0.875rem; }
+.ln-nho { font-size: 0.84rem !important; color: var(--read-text-dim) !important; }
 @media (max-width: 640px) {
   .ln-bang th:nth-child(5), .ln-bang td:nth-child(5) { display: none; }
 }

@@ -85,7 +85,7 @@ onMounted(load);
   <div class="wm-overlay" @click.self="emit('close')">
     <div class="wm-card" role="dialog" aria-label="Ví xu của tôi">
       <div class="wm-head">
-        <h3>🪙 Ví xu của tôi</h3>
+        <h3>Ví xu của tôi</h3>
         <button class="wm-x" @click="emit('close')" aria-label="Đóng">✕</button>
       </div>
 
@@ -112,7 +112,7 @@ onMounted(load);
         <!-- Điểm danh — chỉ hiện khi CÒN nhận được (tài khoản cũ hết cửa sổ welcome → ẩn) -->
         <template v-if="wallet.daily_bonus_available">
           <button class="wm-claim" :disabled="claimBusy" @click="claimDaily">
-            {{ claimBusy ? "…" : `🎁 Điểm danh nhận ${wallet.daily_bonus_xu || ''} xu` }}
+            {{ claimBusy ? "…" : `Điểm danh nhận ${wallet.daily_bonus_xu || ''} xu` }}
           </button>
           <p v-if="wallet.daily_bonus_days_left" class="wm-claim-note">
             Còn {{ wallet.daily_bonus_days_left }} ngày được tặng xu chào mừng.
@@ -149,46 +149,47 @@ onMounted(load);
 <style scoped>
 .wm-overlay { position: fixed; inset: 0; z-index: 1600; display: flex;
   align-items: flex-start; justify-content: center; padding: 6vh 1rem 2rem;
-  background: rgba(0, 0, 0, 0.6); overflow-y: auto; }
-.wm-card { width: 100%; max-width: 440px; border-radius: 14px;
-  border: 1px solid var(--read-border, rgba(255,255,255,0.14));
-  background: var(--read-surface, #171a1f); color: var(--read-text, #e6eef5);
-  box-shadow: 0 24px 60px rgba(0,0,0,0.5); padding: 1.1rem 1.2rem 1.3rem; }
-.wm-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.7rem; }
-.wm-head h3 { margin: 0; font-size: 1.1rem; color: var(--read-heading, inherit); }
-.wm-x { background: none; border: none; color: var(--read-text-faint, #9aa); font-size: 1.1rem;
-  cursor: pointer; padding: 4px 8px; border-radius: 6px; }
-.wm-x:hover { background: rgba(255,255,255,0.08); }
-.wm-loading { text-align: center; color: var(--read-text-faint, #9aa); padding: 1.4rem 0; }
+  background: rgba(0, 0, 0, 0.68); overflow-y: auto; }
+.wm-card { width: 100%; max-width: 440px; border-radius: 10px;
+  border: 1px solid var(--read-border);
+  background: var(--read-surface); color: var(--read-text);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48); padding: 1.25rem 1.35rem 1.4rem; }
+.wm-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; }
+.wm-head h3 { margin: 0; font-family: var(--font-display); font-size: 1.25rem; color: var(--read-heading); }
+.wm-x { background: none; border: 1px solid var(--read-border); color: var(--read-text-dim); font-size: 1rem;
+  cursor: pointer; padding: 4px 10px; border-radius: 6px; min-width: 34px; min-height: 34px; }
+.wm-x:hover { color: var(--read-heading); border-color: var(--read-rule); }
+.wm-loading { text-align: center; color: var(--read-text-dim); padding: 1.4rem 0; font-size: 0.9rem; }
 
-.wm-balance { text-align: center; padding: 0.8rem; border-radius: 12px; margin-bottom: 0.7rem;
-  background: linear-gradient(135deg, rgba(232,201,90,0.16), rgba(124,58,237,0.12));
-  border: 1px solid var(--border-accent, rgba(232,201,90,0.4)); }
-.wm-bal-num { font-size: 2.2rem; font-weight: 700; color: var(--accent-gold, #e8c95a); line-height: 1.1; }
-.wm-bal-lbl { font-size: 0.82rem; color: var(--read-text-faint, #9aa); }
-.wm-free { font-size: 0.85rem; color: var(--read-text-dim, #b8c2cc); margin-bottom: 0.7rem; text-align: center; }
-.wm-hint { color: var(--read-text-faint, #9aa); }
+.wm-balance { text-align: center; padding: 1rem 0.8rem; border-radius: 8px; margin-bottom: 0.85rem;
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border); }
+.wm-bal-num { font-family: var(--font-display); font-size: 2.3rem; font-weight: 700; color: var(--read-heading); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.wm-bal-lbl { font-size: 0.875rem; color: var(--read-text-dim); margin-top: 2px; }
+.wm-free { font-size: 0.875rem; color: var(--read-text-soft); margin-bottom: 0.8rem; text-align: center; font-variant-numeric: tabular-nums; }
+.wm-hint { color: var(--read-text-dim); }
 
-.wm-topup { width: 100%; min-height: 44px; padding: 0.6rem; border: 0; border-radius: 10px; font-weight: 700;
-  font-size: 0.95rem; cursor: pointer; margin-bottom: 0.55rem;
-  background: var(--accent-gold, #e8c95a); color: #2b2b2b; }
-.wm-claim { width: 100%; padding: 0.6rem; border: none; border-radius: 10px; font-weight: 600;
-  font-size: 0.95rem; cursor: pointer; margin-bottom: 0.4rem;
-  background: linear-gradient(135deg, #e8c95a, #d4a017); color: #2b2b2b; }
+.wm-topup { width: 100%; min-height: 44px; padding: 0.6rem; border: 1px solid var(--read-btn-bg); border-radius: 8px; font-weight: 700;
+  font-size: 0.9375rem; cursor: pointer; margin-bottom: 0.55rem;
+  background: var(--read-btn-bg); color: var(--read-btn-fg); }
+.wm-claim { width: 100%; min-height: 44px; padding: 0.6rem; border: 1px solid var(--read-rule); border-radius: 8px; font-weight: 600;
+  font-size: 0.9375rem; cursor: pointer; margin-bottom: 0.45rem;
+  background: transparent; color: var(--read-heading); }
+.wm-claim:hover:not(:disabled) { background: var(--read-cite-bg); }
 .wm-claim:disabled { opacity: 0.6; cursor: wait; }
-.wm-claim-msg { margin: 0 0 0.7rem; font-size: 0.85rem; text-align: center; color: var(--read-text-dim, #b8c2cc); }
-.wm-claim-msg.ok { color: #86efac; font-weight: 600; }
-.wm-claim-note { margin: 0 0 0.7rem; font-size: 0.8rem; text-align: center; color: var(--read-text-faint, #9aa); }
+.wm-claim-msg { margin: 0 0 0.7rem; font-size: 0.875rem; text-align: center; color: var(--read-text-soft); }
+.wm-claim-msg.ok { color: var(--read-note-accent); font-weight: 600; }
+.wm-claim-note { margin: 0 0 0.7rem; font-size: 0.84rem; text-align: center; color: var(--read-text-dim); }
 
-.wm-tx-head { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px;
-  color: var(--read-text-faint, #9aa); margin: 0.6rem 0 0.4rem; font-weight: 700; }
-.wm-tx-empty { font-size: 0.85rem; color: var(--read-text-faint, #9aa); }
+.wm-tx-head { font-family: var(--font-display); font-size: 0.95rem;
+  color: var(--read-heading); margin: 0.75rem 0 0.45rem; font-weight: 700; }
+.wm-tx-empty { font-size: 0.875rem; color: var(--read-text-dim); }
 .wm-tx { list-style: none; margin: 0; padding: 0; max-height: 240px; overflow-y: auto; }
 .wm-tx-row { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center;
-  padding: 0.42rem 0.2rem; border-bottom: 1px solid var(--read-border, rgba(255,255,255,0.07)); font-size: 0.86rem; }
-.wm-tx-reason { color: var(--read-text, #e6eef5); }
-.wm-tx-day { color: var(--read-text-faint, #9aa); font-size: 0.78rem; }
+  padding: 0.5rem 0.2rem; border-bottom: 1px solid var(--read-border); font-size: 0.875rem; }
+.wm-tx-reason { color: var(--read-text); }
+.wm-tx-day { color: var(--read-text-dim); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 .wm-tx-delta { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
-.wm-tx-delta.plus { color: #86efac; }
-.wm-tx-delta.minus { color: #fca5a5; }
+.wm-tx-delta.plus { color: var(--read-green); }
+.wm-tx-delta.minus { color: var(--read-red); }
 </style>

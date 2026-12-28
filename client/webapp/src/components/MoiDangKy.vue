@@ -18,9 +18,56 @@ defineProps({ ten: { type: String, required: true }, gi: { type: String, default
 </template>
 
 <style scoped>
-.mdk { max-width: 640px; margin: 24px auto; padding: 24px; border: 1px solid var(--read-border); border-radius: 12px; background: var(--read-surface); color: var(--read-text); line-height: 1.6; }
-.mdk h2 { margin: 0 0 8px; color: var(--read-heading); }
-.mdk-nut { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-.mdk button { min-height: 46px; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--read-border); background: transparent; color: var(--read-text); font: inherit; cursor: pointer; }
-.mdk .chinh { background: var(--accent-gold); border-color: var(--accent-gold); color: var(--bg-app); font-weight: 700; }
+.mdk {
+  max-width: 640px;
+  margin: 28px auto;
+  padding: 28px 24px;
+  border-top: 2px solid var(--read-rule);
+  border-bottom: 1px solid var(--read-border);
+  background: var(--read-surface);
+  color: var(--read-text);
+  line-height: 1.65;
+}
+.mdk h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--read-heading);
+}
+.mdk p {
+  margin: 0 0 10px;
+  font-size: 0.9375rem;
+  color: var(--read-text-soft);
+}
+.mdk-nut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 20px;
+}
+.mdk button {
+  min-height: 44px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--read-link);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.mdk button:hover { color: var(--read-heading); }
+.mdk .chinh {
+  padding: 10px 22px;
+  background: var(--accent-gold);
+  border: 1px solid var(--accent-gold);
+  color: var(--bg-app);
+  font-weight: 700;
+  text-decoration: none;
+}
+.mdk .chinh:hover { opacity: 0.92; color: var(--bg-app); }
 </style>

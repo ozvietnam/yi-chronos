@@ -172,9 +172,9 @@ onUnmounted(stopTimers);
 </script>
 
 <template>
-  <div class="deep-reading">
+  <div class="deep-reading reading-surface">
     <header class="dr-head">
-      <h2>💎 Bài đọc sâu cả lá số</h2>
+      <h2>Bài đọc sâu cả lá số</h2>
       <p class="dr-sub">Một bài viết riêng cho lá số của <b>{{ personName }}</b>: bốn trụ ngày sinh, các thế sao,
         từng cung chính, tám chặng mười năm và năm năm tới. Bài có câu sách thật, ghi tên sách và số trang, kèm lời giải bằng lời thường.
         Bài để soi mình, <b>không đoán trước</b>. Viết xong thì lưu lại, mở bao nhiêu lần cũng không mất thêm xu.</p>
@@ -220,12 +220,12 @@ onUnmounted(stopTimers);
         <p v-if="!sections.length" class="dr-note">Bài viết ra bị trống. Bạn thử lại giúp.</p>
         <p v-if="result.paradigm_note" class="dr-paradigm">{{ result.paradigm_note }}</p>
         <div v-if="sections.length" class="dr-actions">
-          <p class="dr-note">✅ Bài đã lưu, mở lại <b>không mất xu</b>.</p>
+          <p class="dr-note">Bài đã lưu, mở lại <b>không mất xu</b>.</p>
           <button class="dr-pdf" type="button" :disabled="pdfBusy" @click="taiPdf">
-            {{ pdfBusy ? "Đang tạo PDF…" : "📄 Tải bản Sách PDF lưu giữ" }}
+            {{ pdfBusy ? "Đang tạo PDF…" : "Tải bản sách PDF lưu giữ" }}
           </button>
           <button class="dr-rerun" :disabled="loading" @click="runDeep(true)">
-            🔄 Viết bài mới (99 xu)
+            Viết bài mới (99 xu)
           </button>
         </div>
         <p v-if="pdfErr" class="dr-err" role="alert">{{ pdfErr }}</p>
@@ -241,35 +241,36 @@ onUnmounted(stopTimers);
 </template>
 
 <style scoped>
-.deep-reading { max-width: 920px; margin: 0 auto; color: var(--read-fg, inherit); }
-.dr-head h2 { margin-bottom: .2rem; }
-.dr-sub { color: var(--read-muted, #888); font-size: .9rem; line-height: 1.6; }
-.dr-actions { display: flex; gap: .8rem; align-items: center; margin: 1rem 0 .4rem; flex-wrap: wrap; }
-.dr-run { padding: .65rem 1.3rem; border: none; border-radius: 8px; font-weight: 700; font-size: 1.02rem;
-  cursor: pointer; background: linear-gradient(135deg, #b45309, #f59e0b); color: #fff;
-  box-shadow: 0 2px 10px rgba(180,83,9,.3); }
+.deep-reading { max-width: 920px; margin: 0 auto; padding: 12px 0 24px; background: transparent; color: var(--read-text); }
+.dr-head h2 { margin: 0 0 .35rem; font-family: var(--font-display); font-size: 1.45rem; color: var(--read-heading); }
+.dr-sub { color: var(--read-text-dim); font-size: .9375rem; line-height: 1.65; max-width: 70ch; }
+.dr-actions { display: flex; gap: .8rem; align-items: center; margin: 1.1rem 0 .45rem; flex-wrap: wrap; }
+.dr-run { min-height: 44px; padding: .65rem 1.4rem; border: 1px solid var(--accent-gold); border-radius: 8px; font-weight: 700; font-size: .95rem;
+  cursor: pointer; background: var(--accent-gold); color: var(--bg-app); }
+.dr-run:hover:not(:disabled) { opacity: .92; }
 .dr-run:disabled { opacity: .6; cursor: wait; }
-.dr-rerun { padding: .4rem .9rem; border: 1px solid var(--read-border, #ccc); border-radius: 7px;
-  background: transparent; color: var(--read-muted, #b45309); cursor: pointer; font-size: .9rem; }
+.dr-rerun { min-height: 40px; padding: .45rem .95rem; border: 1px solid var(--read-border); border-radius: 6px;
+  background: transparent; color: var(--read-text-dim); cursor: pointer; font-size: .875rem; }
+.dr-rerun:hover:not(:disabled) { border-color: var(--read-rule); color: var(--read-heading); }
 .dr-rerun:disabled { opacity: .5; cursor: wait; }
-.dr-pdf { padding: .48rem .95rem; border: 1px solid var(--accent-gold, #b45309); border-radius: 7px;
-  background: var(--accent-gold, #b45309); color: var(--bg-app, #111); cursor: pointer; font-weight: 700; font-size: .9rem; min-height: 40px; }
+.dr-pdf { padding: .48rem 1.05rem; border: 1px solid var(--accent-gold); border-radius: 6px;
+  background: var(--accent-gold); color: var(--bg-app); cursor: pointer; font-weight: 700; font-size: .9rem; min-height: 40px; }
 .dr-pdf:disabled { opacity: .6; cursor: wait; }
-.dr-note { font-size: .82rem; color: var(--read-muted, #888); }
-.dr-progress { color: var(--read-muted, #666); background: rgba(245,158,11,.07); border: 1px dashed rgba(180,83,9,.3);
-  padding: .55rem .8rem; border-radius: 8px; font-size: .9rem; line-height: 1.6; margin: .5rem 0; }
-.dr-err { color: var(--read-text, inherit); background: rgba(217,119,6,.08); padding: .5rem .7rem; border-radius: 6px; }
-.dr-result { margin-top: 1.1rem; }
-.dr-sec { border: 1px solid var(--read-border, #ddd); border-left: 3px solid #b45309;
-  border-radius: 0 8px 8px 0; padding: .7rem 1rem; margin-bottom: .7rem; background: var(--read-bg, transparent); }
-.dr-sec h3 { margin: 0 0 .45rem; font-size: 1.05rem; }
-.dr-paradigm { margin-top: .8rem; font-size: calc(0.82rem * var(--reading-scale)); font-style: italic; color: var(--read-muted, #999);
-  line-height: var(--reading-line-height, 1.78); border-top: 1px solid var(--read-border, #eee); padding-top: .6rem; }
+.dr-note { font-size: .875rem; color: var(--read-text-dim); }
+.dr-progress { color: var(--read-text-dim); background: var(--read-bg-soft); border-left: 2px solid var(--read-rule);
+  padding: .6rem .85rem; border-radius: 0 6px 6px 0; font-size: .9rem; line-height: 1.6; margin: .6rem 0; }
+.dr-err { color: var(--read-text); background: var(--read-cite-bg); border-left: 2px solid var(--accent-red); padding: .65rem .85rem; border-radius: 0 6px 6px 0; }
+.dr-result { margin-top: 1.25rem; }
+.dr-sec { border: 0; border-top: 1px solid var(--read-border); padding: 1.35rem 0; margin: 0; background: transparent; }
+.dr-sec:last-of-type { border-bottom: 1px solid var(--read-border); }
+.dr-sec h3 { margin: 0 0 .65rem; font-family: var(--font-display); font-size: 1.2rem; color: var(--read-heading); }
+.dr-paradigm { margin-top: 1rem; font-size: calc(0.875rem * var(--reading-scale)); font-style: italic; color: var(--read-text-dim);
+  line-height: var(--reading-line-height, 1.78); padding-top: .7rem; }
 
 @media (max-width: 560px) {
   .deep-reading { padding-inline: 2px; }
   .dr-run { width: 100%; min-height: 48px; }
-  .dr-sec { padding: 0.85rem 0.9rem; }
-  .dr-sec h3 { font-size: calc(1.02rem * var(--reading-scale)); }
+  .dr-sec { padding: 1rem 0; }
+  .dr-sec h3 { font-size: calc(1.1rem * var(--reading-scale)); }
 }
 </style>

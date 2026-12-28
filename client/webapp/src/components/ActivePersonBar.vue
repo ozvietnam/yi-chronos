@@ -27,7 +27,6 @@ function goProfiles() { window.dispatchEvent(new CustomEvent("yi-nav-tab", { det
 <template>
   <div class="apb">
     <template v-if="hasPerson">
-      <span class="apb-ic">👤</span>
       <span class="apb-name">{{ personLabel(activePerson) }}</span>
       <span class="apb-meta">
         sinh {{ fmtBirth(activePerson.birth_datetime_local) }} <em>dương</em>
@@ -45,40 +44,40 @@ function goProfiles() { window.dispatchEvent(new CustomEvent("yi-nav-tab", { det
         </option>
       </select>
       <button type="button" class="apb-link" @click="goProfiles" title="Thêm / sửa hồ sơ ở tab Hồ sơ">
-        {{ list.length > 1 ? "＋ Hồ sơ" : "Đổi người" }}
+        {{ list.length > 1 ? "+ Hồ sơ" : "Đổi người" }}
       </button>
     </template>
     <GioDongHo v-if="hasPerson" :sinh="activePerson.birth_datetime_local || ''" />
     <template v-else>
-      <span class="apb-ic">👤</span>
       <span class="apb-name">Chưa có hồ sơ</span>
-      <button type="button" class="apb-link" @click="goProfiles">＋ Nhập ngày sinh ở tab Hồ sơ</button>
+      <button type="button" class="apb-link" @click="goProfiles">+ Nhập ngày sinh ở tab Hồ sơ</button>
     </template>
   </div>
 </template>
 
 <style scoped>
 .apb {
-  display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px;
-  padding: 8px 12px; margin-bottom: 12px; border-radius: 10px;
-  border: 1px solid var(--read-border, rgba(230, 238, 245, 0.18));
-  background: var(--read-surface, rgba(255, 255, 255, 0.03));
-  font-size: calc(13px * var(--reading-scale, 1)); line-height: 1.5;
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 10px;
+  padding: 8px 0 10px; margin-bottom: 14px;
+  border: 0;
+  border-bottom: 1px solid var(--read-border);
+  background: transparent;
+  font-size: calc(0.875rem * var(--reading-scale, 1));
+  line-height: 1.5;
+  color: var(--read-text);
 }
-.apb-ic { font-size: 1.05em; }
-.apb-name { font-weight: 600; color: var(--read-text, rgba(230, 238, 245, 0.95)); }
-.apb-meta { color: var(--read-text-faint, rgba(230, 238, 245, 0.6)); font-size: 0.9em; }
-.apb-meta em { font-style: normal; opacity: 0.75; }
+.apb-name { font-family: var(--font-display); font-weight: 700; color: var(--read-heading); }
+.apb-meta { color: var(--read-text-dim); font-size: 0.92em; font-variant-numeric: tabular-nums; }
+.apb-meta em { font-style: normal; opacity: 0.85; }
 .apb-switch {
-  margin-left: auto; padding: 3px 8px; border-radius: 7px;
-  border: 1px solid var(--read-border, rgba(230, 238, 245, 0.25));
-  background: var(--read-bg, transparent); color: var(--read-text, inherit);
-  font-size: 0.9em;
+  margin-left: auto; min-height: 36px; padding: 4px 8px; border-radius: 6px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft); color: var(--read-text);
+  font-size: 0.875rem;
 }
 .apb-link {
   background: none; border: none; cursor: pointer; padding: 2px 4px;
-  color: var(--read-accent, #7ec8e3); font-size: 0.9em; text-decoration: underline;
+  color: var(--read-link); font-size: 0.875rem; font-weight: 600; text-decoration: underline;
 }
 .apb-switch + .apb-link { margin-left: 0; }
-.apb-switch { }
 </style>

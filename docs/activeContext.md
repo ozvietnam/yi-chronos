@@ -2,7 +2,17 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-27 bởi Gemini Carbon (Tư lệnh `yi-chronos` — ADR-0047)
+**Cập nhật lần cuối:** 2026-12-28 bởi Gemini Carbon (Tư lệnh `yi-chronos` — ADR-0047)
+
+## Phiên 2026-12-28: Đồng bộ toàn diện 22 tệp giao diện khách hàng & chủ đề Giấy mềm (PR #147)
+- **CEO hỏi:** *"ra soat het giao dien chua em ?"* — xác nhận đợt trước mới làm 5 thành phần nửa trên `Trang đầu`, nay đồng bộ tiếp 17 thành phần khách hàng + `styles/main.css` + `ReadingControls.vue` (đã quét `0` mã tím AI & `0` `transition: all` trên 22 tệp sửa).
+- **Đã sửa:**
+  1. `styles/main.css`: bổ sung `--read-fg`, `--read-text-soft`, `--read-muted`, `--read-accent` cho cả 3 nền (`sepia`, `dark`, `paper`) và đồng bộ toàn bộ khung `.app-shell:has(.workspace-editorial)` sang nền kem ấm khi chọn `Giấy mềm`.
+  2. Nửa dưới `Trang đầu` & công cụ nhanh (`QuickTasksPanel.vue`, `LaSoLuoi.vue`, `MuoiHaiCung.vue`, `GopY.vue`, `ActivePersonBar.vue`, `TimGioSinh.vue`, `wiki/AuspiciousDayPanel.vue`): lưới biên tập 2×2 kẻ chỉ `1px`, bỏ màu cầu vồng/tím AI/emoji tiêu đề, giữ nguyên `Test-Safe DOM`.
+  3. Tài khoản & Ví xu (`MoiDangKy.vue`, `UserBadge.vue`, `OnboardingModal.vue`, `WalletModal.vue`, `RedeemCodeWidget.vue`): bỏ xanh dương `#2563eb`/xám đen `#0f172a`/gradient tím, chuyển sang `var(--read-surface)` + `var(--accent-gold)`.
+  4. Màn mũi nhọn & phụ trợ (`HoiHermesPanel.vue`, `DeepReadingPanel.vue`, `BaiDocSau.vue`, `TabIntro.vue`, `ChanDungPanel.vue`, `MyPublicationsPanel.vue`, `YiHermesChat.vue`, `WikiPopup.vue`, `ReadingControls.vue`): sửa lỗi chữ trắng trên nút `Giấy mềm` trong hộp `A+`, dùng `var(--font-display)` và biến màu `--read-*`.
+- **Còn lại ngoài đợt khách hàng (chuyên sâu/nghiên cứu/quản trị):** `ChieuDomKinhPanel.vue`, `BatTuPanel.vue`, `LuuVanDashboard.vue`, `DoGiaiPanel.vue`, `BookDetail.vue`, `LexiconPanel.vue`, `PheMenhNgan.vue`, `TuViLaSoPanel.vue`...
+- **Trạng thái PR mở:** `PR #147` (đang cập nhật), `PR #150` (CI xanh), `PR #151` (CI xanh). Chưa gộp chờ CEO chốt deploy.
 
 ## Phiên 2026-12-27 (tối): Cải tiến hành trình khách hàng Free → Paid & Demo nạp xu — ADR-0047
 - **CEO:** *"người dùng chỉ muốn biết ngay kết quả... cần hành trình đơn giản, hấp dẫn từ free tới muốn trả phí... triển khai demo trước."*
