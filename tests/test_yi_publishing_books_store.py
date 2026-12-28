@@ -392,3 +392,149 @@ def test_recompute_progress_production_schema_with_status(store: BooksStore):
 def test_recompute_progress_missing_book_raises(store: BooksStore):
     with pytest.raises(KeyError):
         store.recompute_progress("ghost")
+
+
+# ─── semantic_reflow & 5-layer quality gate (PR #149 live-site fixtures) ──────
+
+
+def test_reflow_and_quality_gate_on_pr149_live_fixtures(tmp_path: Path, caplog):
+    import logging
+    from fastapi.testclient import TestClient
+
+    from api import main as api_main
+    from engine.yi_publishing import books_store as bs_mod
+    from engine.yi_publishing import jobs as jobs_mod
+    from engine.yi_publishing.semantic_reflow import (
+        is_noise_line,
+        is_test_fragment_book,
+        load_errata_jsonl,
+        reflow_ocr_lines_to_passages,
+        select_cleanest_source,
+        source_priority_rank,
+        validate_five_layer_passage,
+    )
+
+    fixture_path = (
+        Path(__file__).resolve().parent.parent
+        / "docs/nghien-cuu/du-lieu-thi-diem/vong-thu-go-nghen-dich-sach-thu-vien.json"
+    )
+    data = json.loads(fixture_path.read_text(encoding="utf-8"))
+    raw_lines = data["page21ReflowComparison"]["beforeRawLinesSample"]
+
+    # 1. Reflow stitches 定局 and 魁钺 across physical MinerU lines and logs malformed JSONL lines
+    errata_file = tmp_path / "_sua_han.jsonl"
+    errata_file.write_text(
+        "{bad json line\n"
+        + json.dumps({"wrong": "行藏靡定", "right": "行藏靡定"}, ensure_ascii=False)
+        + "\n"
+        + json.dumps({"wrong": "重羊逐禄存", "right": "重羊逐祿存"}, ensure_ascii=False)
+        + "\n",
+        encoding="utf-8",
+    )
+    with caplog.at_level(logging.WARNING):
+        errata = load_errata_jsonl(errata_file)
+    assert any("dòng hỏng" in r.message for r in caplog.records)
+    reflowed = reflow_ocr_lines_to_passages(
+        raw_lines
+        + [
+            {"regionId": "r999", "type": "text", "zh": "全套定价：188,00元"},
+            {"type": "text", "zh": "Không đè tiêu đề."},
+        ],
+        errata=errata,
+    )
+    texts = [p["han_co_text"] for p in reflowed["passages"]]
+    assert any("星更躔度，数分定局。" in t for t in texts), texts
+    dinh_cuc = next(p for p in reflowed["passages"] if "数分定局。" in p["han_co_text"])
+    assert len(dinh_cuc["source_line_ids"]) == 2
+    assert any("君子哉魁钺" in t for t in texts), texts
+    assert any("重羊逐祿存" in t for t in texts), texts
+    assert any(p["type"] == "fragment" and p["han_co_text"] == "Không đè tiêu đề." for p in reflowed["passages"])
+    assert reflowed["stats"]["dropped_noise_count"] == 1
+    assert reflowed["stats"]["errata_applied_count"] == 1
+
+    # Empty input is handled safely
+    assert reflow_ocr_lines_to_passages([])["stats"]["output_passages"] == 0
+
+    # 2. Gate blocks live transliteration posing as Vietnamese translation & duplicate commentary
+    bad_live = validate_five_layer_passage({
+        "viShownAsMain": raw_lines[1]["viShownAsMain"],
+        "hanVietRef": raw_lines[1]["viShownAsMain"],
+        "luanGiai": raw_lines[6]["luanGiai"],
+    }, prev_commentary=raw_lines[7]["luanGiai"])
+    assert bad_live["ok"] is False
+    assert "TRANSLITERATION_POSING_AS_TRANSLATION" in bad_live["codes"]
+    assert "DUPLICATE_COMMENTARY" in bad_live["codes"]
+    assert bad_live["transliteration_overlap"] == 1.0
+
+    # Empty translation & fortune-telling in commentary + negated disclaimer check
+    assert "EMPTY_TRANSLATION" in validate_five_layer_passage({})["codes"]
+    assert "FORTUNE_TELLING_TONE" in validate_five_layer_passage({
+        "viShownAsMain": "Phân tích bình thường.",
+        "luanGiai": "Bạn chắc chắn sẽ giàu nứt vách!",
+    })["codes"]
+    assert "FORTUNE_TELLING_TONE" not in validate_five_layer_passage({
+        "viShownAsMain": "Không nên phán kiểu chắc chắn sẽ giàu nứt vách.",
+    })["codes"]
+
+    # 3. Gate approves all 4 verified 5-layer pilot passages from PR #149
+    for p in data["fiveLayerReaderPilot"]:
+        res = validate_five_layer_passage(p)
+        assert res["ok"] is True, (p["passageId"], res)
+        assert res["transliteration_overlap"] < 0.70
+
+    # 4. Noise price precision + linear-time ReDoS guard (40k chars < 200ms)
+    import time as _time
+    assert is_noise_line("188,00元") is True
+    assert is_noise_line("Có 3,50 nguyên nhân dẫn tới sự thay đổi.") is False
+    for bad_input, expected in (
+        ("định giá" + " " * 40000 + "x", False),
+        ("định giá: " + "1" * 40000 + "x", True),
+        ("1" * 40000 + ".00 x", False),
+    ):
+        t0 = _time.perf_counter()
+        assert is_noise_line(bad_input) is expected
+        assert (_time.perf_counter() - t0) < 0.2
+    noise_check = validate_five_layer_passage({"viShownAsMain": "Toàn bộ định giá: 188,00 nguyên"})
+    assert "PRICE_OR_BOILERPLATE_NOISE" in noise_check["codes"]
+    trunc_check = validate_five_layer_passage({"viShownAsMain": "Tử Vi tại mệnh, Tài,"})
+    assert "TRUNCATED_SENTENCE" in trunc_check["codes"]
+
+    # 5. Source priority: lop_chu / text-layer > markitdown > ocr+gemma / tesseract (+ tie-break on "250 trang")
+    assert source_priority_rank("tesseract-vie-300dpi") == 1
+    assert source_priority_rank("text-layer") == 3
+    same_tier = select_cleanest_source([
+        {"id": "short-ocr", "extractor": "ocr", "total_pages": 100},
+        {"id": "long-ocr", "primaryExtractor": "tesseract-vie-300dpi", "total_pages": "250 trang"},
+    ])
+    assert same_tier["id"] == "long-ocr"
+    best = select_cleanest_source([
+        {"id": "gemma-ocr", "primaryExtractor": "tesseract-vie-300dpi", "total_pages": "250 trang", "chars": 600000},
+        {"id": "clean-text", "extractor": "lop_chu", "total_pages": 180, "chars": 400000},
+        {"id": "md", "extractor": "markitdown", "total_pages": 200, "chars": 450000},
+    ])
+    assert best["id"] == "clean-text"
+
+    # 6. Test fragment detection & GET /api/yi-publishing/books?hide_test=true|false
+    assert is_test_fragment_book("q3-first5") is True
+    assert is_test_fragment_book("q3-pages6-15") is True
+    assert is_test_fragment_book("tuvidauso-zh") is False
+
+    test_store = BooksStore(project_root=tmp_path)
+    test_store.add_book(book_id="tuvidauso-zh", title_vi="Tử Vi Toàn Thư", language="zh")
+    test_store.add_book(book_id="q3-first5", title_vi="Mai Hoa thử 5 trang", language="zh")
+    test_jobs = jobs_mod.JobsStore(project_root=tmp_path)
+    orig_store, orig_jobs, orig_mineru = bs_mod.get_store, jobs_mod.get_default_store, api_main.MINERU_OUTPUT_ROOT
+    try:
+        bs_mod.get_store = lambda: test_store
+        jobs_mod.get_default_store = lambda: test_jobs
+        api_main.MINERU_OUTPUT_ROOT = tmp_path / "no_mineru"
+        client = TestClient(api_main.app)
+        all_resp = client.get("/api/yi-publishing/books")
+        assert all_resp.status_code == 200
+        by_id = {b["book_id"]: b["is_test_fragment"] for b in all_resp.json()["books"]}
+        assert by_id == {"tuvidauso-zh": False, "q3-first5": True}
+        filtered = client.get("/api/yi-publishing/books?hide_test=true")
+        assert filtered.status_code == 200
+        assert [b["book_id"] for b in filtered.json()["books"]] == ["tuvidauso-zh"]
+    finally:
+        bs_mod.get_store, jobs_mod.get_default_store, api_main.MINERU_OUTPUT_ROOT = orig_store, orig_jobs, orig_mineru
