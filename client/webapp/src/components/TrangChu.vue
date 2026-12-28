@@ -132,8 +132,26 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 <template>
   <div class="tc reading-surface">
     <section v-if="hienO" class="tc-o">
+      <svg class="tc-watermark" viewBox="0 0 280 280" aria-hidden="true" focusable="false">
+        <circle cx="140" cy="140" r="126" fill="none" stroke="currentColor" stroke-width="1" />
+        <circle cx="140" cy="140" r="96" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 6" />
+        <circle cx="140" cy="140" r="56" fill="none" stroke="currentColor" stroke-width="1" />
+        <circle cx="140" cy="140" r="18" fill="none" stroke="currentColor" stroke-width="1" />
+        <g stroke="currentColor" stroke-width="0.75">
+          <line x1="140" y1="14" x2="140" y2="266" />
+          <line x1="14" y1="140" x2="266" y2="140" />
+          <line x1="51" y1="51" x2="229" y2="229" />
+          <line x1="229" y1="51" x2="51" y2="229" />
+          <line x1="77" y1="31" x2="203" y2="249" />
+          <line x1="203" y1="31" x2="77" y2="249" />
+        </g>
+        <circle cx="140" cy="44" r="3.5" fill="var(--read-vermilion)" />
+        <circle cx="236" cy="140" r="2.5" fill="currentColor" />
+        <circle cx="44" cy="140" r="2.5" fill="currentColor" />
+      </svg>
       <div class="tc-intro">
         <h2 class="tc-title">Xem lá số của bạn</h2>
+        <span class="tc-rule-double" aria-hidden="true"></span>
         <p class="tc-lead">Nhập ngày giờ sinh Dương hoặc Âm lịch để đọc ngay 4 điểm cốt lõi về bạn, đối chiếu thẳng từ sách cổ.</p>
       </div>
       <form class="tc-form" novalidate @submit.prevent="xem">
@@ -165,7 +183,15 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 
     <div v-else ref="oKetQua" class="tc-kq">
       <div class="tc-dau">
-        <h2 class="tc-kq-title">Lá số của {{ personLabel(activePerson) }}</h2>
+        <div class="tc-dau-title-wrap">
+          <svg class="tc-seal" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect x="1.5" y="1.5" width="37" height="37" rx="5" fill="var(--read-vermilion-soft)" stroke="currentColor" stroke-width="1.8" />
+            <rect x="4.5" y="4.5" width="31" height="31" rx="3" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.55" />
+            <text x="20" y="17.8" text-anchor="middle" font-size="8.2" font-weight="800" fill="currentColor">MỆNH</text>
+            <text x="20" y="28.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="currentColor">BÀN</text>
+          </svg>
+          <h2 class="tc-kq-title">Lá số của {{ personLabel(activePerson) }}</h2>
+        </div>
         <ActivePersonBar v-if="isAuthenticated" />
         <button v-else type="button" class="tc-doi-ngay" @click="nhapLai = true">Xem ngày sinh khác</button>
         <GioDongHo v-if="!isAuthenticated" :sinh="activePerson?.birth_datetime_local || ''" />
@@ -209,40 +235,69 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
   display: flex;
   flex-direction: column;
   gap: 28px;
-  max-width: 920px;
+  max-width: 960px;
   margin: 0 auto;
-  background: none;
+  background: transparent;
   line-height: 1.65;
   color: var(--read-text);
 }
 .tc-o {
-  padding: 8px 0 24px;
-  border-bottom: 1px solid var(--read-border);
-  background: transparent;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: 16px;
+  border: 1px solid var(--read-border-strong);
+  background:
+    radial-gradient(ellipse 60% 55% at 96% 12%, var(--read-cite-bg), transparent 70%),
+    linear-gradient(180deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
+  box-shadow: var(--read-shadow-card);
+}
+.tc-watermark {
+  position: absolute;
+  top: -36px;
+  right: -36px;
+  width: 280px;
+  height: 280px;
+  color: var(--read-han);
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 0;
 }
 .tc-intro {
-  margin-bottom: 24px;
-  max-width: 60ch;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 26px;
+  max-width: 58ch;
 }
 .tc-title {
-  margin: 0 0 10px;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.8vw, 2.75rem);
-  font-weight: 700;
+  font-size: clamp(2.15rem, 4.4vw, 3.15rem);
+  font-weight: 800;
   letter-spacing: -0.025em;
-  line-height: 1.1;
+  line-height: 1.08;
   color: var(--read-heading);
+}
+.tc-rule-double {
+  display: block;
+  width: 72px;
+  height: 3px;
+  margin: 14px 0 14px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--read-vermilion) 0%, var(--read-vermilion) 28%, var(--read-han) 28%, var(--read-han) 100%);
 }
 .tc-lead {
   margin: 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--read-text-dim);
+  font-size: 1.02rem;
+  line-height: 1.62;
+  color: var(--read-text-soft);
 }
 .tc-form {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 .tc-hang {
   display: flex;
@@ -256,24 +311,30 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
   flex-direction: column;
   gap: 6px;
   font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--read-text-dim);
+  font-weight: 600;
+  color: var(--read-text-soft);
 }
 .tc-ten input {
-  min-height: 46px;
+  min-height: 48px;
   margin: 0;
-  padding: 10px 14px;
+  padding: 10px 15px;
   font: inherit;
-  font-size: 1rem;
-  color: var(--read-text);
-  background: var(--read-surface);
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--read-heading);
+  background: var(--read-bg);
   border: 1px solid var(--read-border);
-  border-radius: 8px;
-  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 10px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.22);
+  transition: border-color 180ms var(--ease-out-quart), box-shadow 180ms var(--ease-out-quart);
+}
+.tc-ten input::placeholder {
+  color: var(--read-text-faint);
 }
 .tc-ten input:focus {
   outline: none;
   border-color: var(--read-rule);
+  box-shadow: 0 0 0 3px var(--read-cite-bg), inset 0 1px 2px rgba(0, 0, 0, 0.16);
 }
 .tc-seg-group {
   border: 0;
@@ -283,38 +344,47 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 }
 .tc-seg-group legend {
   font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--read-text-dim);
+  font-weight: 600;
+  color: var(--read-text-soft);
   padding: 0 0 6px;
 }
 .tc-seg {
   display: inline-grid;
-  grid-template-columns: repeat(2, minmax(84px, 1fr));
+  grid-template-columns: repeat(2, minmax(92px, 1fr));
+  padding: 3px;
+  gap: 3px;
   border: 1px solid var(--read-border);
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--read-surface);
+  border-radius: 10px;
+  background: var(--read-bg);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.22);
 }
 .tc-seg label {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: 40px;
   padding: 0 18px;
-  font-size: 1rem;
+  border-radius: 7px;
+  font-size: 0.95rem;
   font-weight: 500;
   color: var(--read-text-dim);
   cursor: pointer;
-  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid transparent;
+  transition: background-color 180ms var(--ease-out-quart),
+              color 180ms var(--ease-out-quart),
+              border-color 180ms var(--ease-out-quart),
+              box-shadow 180ms var(--ease-out-quart);
 }
 .tc-seg label + label {
-  border-left: 1px solid var(--read-border);
+  border-left: 1px solid transparent;
 }
 .tc-seg label.on {
-  background: var(--read-cite-bg);
+  background: var(--read-surface-elevated);
+  border-color: var(--read-rule);
   color: var(--read-heading);
-  font-weight: 600;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 246, 220, 0.14), 0 3px 8px rgba(0, 0, 0, 0.28);
 }
 .tc-seg label span {
   display: inline;
@@ -338,60 +408,77 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 .tc-nhan {
   margin: 2px 0 -8px;
   font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--read-text-dim);
+  font-weight: 600;
+  color: var(--read-text-soft);
 }
 .tc-nut {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 16px;
-  margin-top: 4px;
+  gap: 12px 18px;
+  margin-top: 6px;
 }
 .tc-nut button,
 .tc-dau button,
 .tc-loi button {
-  min-height: 46px;
-  padding: 10px 20px;
-  border: 1px solid var(--read-border);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--read-text);
+  min-height: 48px;
+  padding: 11px 22px;
+  border: 1px solid var(--read-border-strong);
+  border-radius: 10px;
+  background: var(--read-surface-elevated);
+  color: var(--read-heading);
   font: inherit;
-  font-size: 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 180ms var(--ease-out-quart),
+              border-color 180ms var(--ease-out-quart),
+              color 180ms var(--ease-out-quart),
+              transform 140ms var(--ease-spring),
+              box-shadow 180ms var(--ease-out-quart);
+}
+.tc-nut button:active,
+.tc-dau button:active {
+  transform: scale(0.98);
 }
 .tc button.chinh {
-  min-width: 180px;
-  background: var(--accent-gold);
-  border-color: var(--accent-gold);
-  color: var(--bg-app);
+  min-width: 204px;
+  min-height: 52px;
+  padding: 12px 30px;
+  background: var(--read-btn-grad);
+  border-color: var(--read-btn-bg);
+  color: var(--read-btn-fg);
   font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+  box-shadow: var(--read-btn-shadow);
 }
 .tc button.chinh:hover {
-  background: var(--accent-gold-soft);
-  border-color: var(--accent-gold-soft);
+  filter: brightness(1.06);
   transform: translateY(-1px);
 }
 .tc button.link {
   border-color: transparent;
+  background: transparent;
   padding-inline: 4px;
   color: var(--read-link);
-  font-size: 0.875rem;
+  font-size: 0.9rem;
+  font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
+  box-shadow: none;
 }
 .tc-link-right {
   margin-left: auto;
 }
 .tc-doi-ngay {
   font-size: 0.875rem;
-  min-height: 40px;
-  padding: 8px 14px;
+  min-height: 42px;
+  padding: 8px 16px;
+}
+.tc-doi-ngay:hover {
+  border-color: var(--read-han);
+  color: var(--read-han);
 }
 .tc-phu {
   margin: 0;
@@ -406,30 +493,48 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 .tc-loi {
   margin: 0;
   font-size: 1rem;
-  color: var(--accent-red);
+  color: var(--read-red);
 }
 .tc-kq {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
   scroll-margin-top: 70px;
 }
 .tc-dau {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 10px 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--read-border);
+  gap: 12px 18px;
+  padding: clamp(18px, 3vw, 24px) clamp(20px, 3vw, 28px);
+  border-radius: 14px;
+  border: 1px solid var(--read-border-strong);
+  background:
+    radial-gradient(ellipse 65% 80% at 0% 0%, var(--read-cite-bg), transparent 65%),
+    linear-gradient(180deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
+  box-shadow: var(--read-shadow-card);
+}
+.tc-dau-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.tc-seal {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  color: var(--read-vermilion-text);
+  font-family: var(--font-display);
 }
 .tc-kq-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
-  font-weight: 700;
+  font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+  font-weight: 800;
   letter-spacing: -0.02em;
-  line-height: 1.15;
+  line-height: 1.12;
   color: var(--read-heading);
 }
 .tc-chuyen {
@@ -453,24 +558,38 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
   scroll-margin-top: 70px;
 }
 .tc-hoc-thuat {
-  border-top: 1px solid var(--read-border);
-  border-bottom: 1px solid var(--read-border);
-  background: transparent;
+  border: 1px solid var(--read-border);
+  border-radius: 14px;
+  background: var(--read-surface);
+  box-shadow: var(--read-shadow-card);
+  padding: 0 22px;
 }
 .tc-hoc-thuat > summary {
   cursor: pointer;
-  padding: 16px 0;
-  font-size: 1rem;
-  font-weight: 600;
+  padding: 18px 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
   color: var(--read-heading);
 }
 .tc-hoc-thuat-than {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding: 4px 0 20px;
+  padding: 4px 0 22px;
 }
 @media (max-width: 560px) {
+  .tc-watermark {
+    width: 190px;
+    height: 190px;
+    top: -42px;
+    right: -46px;
+    opacity: 0.11;
+  }
+  .tc-seal {
+    width: 36px;
+    height: 36px;
+  }
   .tc-seg {
     display: grid;
     width: 100%;
@@ -484,6 +603,9 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
   .tc-link-right {
     margin-left: 0;
   }
+  .tc-hoc-thuat {
+    padding: 0 16px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .tc-ten input,
@@ -492,7 +614,9 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
   .tc-dau button {
     transition: none;
   }
-  .tc button.chinh:hover {
+  .tc button.chinh:hover,
+  .tc-nut button:active,
+  .tc-dau button:active {
     transform: none;
   }
 }

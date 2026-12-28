@@ -27,17 +27,22 @@ const o = computed(() => props.cung.filter((c) => O[c.chi]).map((c) => ({ ...c, 
 </template>
 
 <style scoped>
-.lsl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(92px, auto)); gap: 5px; }
-.lsl-o { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 9px 8px; text-align: left; font: inherit; cursor: pointer;
-  color: var(--read-text); background: var(--read-surface); border: 1px solid var(--read-border); border-radius: 6px; transition: background-color 160ms ease, border-color 160ms ease; }
-.lsl-o:hover, .lsl-o:focus-visible { border-color: var(--read-rule); background: var(--read-bg-soft); outline: none; box-shadow: 0 0 0 1px var(--read-rule); }
-.lsl-o.menh { border-color: var(--read-rule); background: var(--read-cite-bg); }
-.lsl-ten { font-family: var(--font-display); font-size: 0.875rem; font-weight: 700; color: var(--read-heading); line-height: 1.25; }
-.lsl-ten em { font-style: normal; color: var(--read-han); }
-.lsl-sao { display: flex; flex-direction: column; font-size: 0.875rem; line-height: 1.35; }
+.lsl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(96px, auto)); gap: 6px; }
+.lsl-o { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; padding: 10px 9px; text-align: left; font: inherit; cursor: pointer;
+  color: var(--read-text); background: var(--read-bg-soft); border: 1px solid var(--read-border); border-radius: 8px;
+  transition: background-color 160ms var(--ease-out-quart), border-color 160ms var(--ease-out-quart), transform 140ms var(--ease-spring); }
+.lsl-o:hover, .lsl-o:focus-visible { border-color: var(--read-rule); background: var(--read-surface-elevated); outline: none; box-shadow: 0 0 0 1px var(--read-rule); }
+.lsl-o:active { transform: scale(0.98); }
+.lsl-o.menh { border: 1.5px solid var(--read-rule); background: linear-gradient(160deg, var(--read-cite-bg), var(--read-surface-elevated)); box-shadow: inset 3px 0 0 var(--read-vermilion); }
+.lsl-ten { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color: var(--read-heading); line-height: 1.25; }
+.lsl-ten em { font-style: normal; color: var(--read-vermilion-text); }
+.lsl-sao { display: flex; flex-direction: column; font-size: 0.875rem; line-height: 1.38; color: var(--read-text-soft); }
 .lsl-sao i { font-style: normal; color: var(--read-text-faint); }
-.lsl-chi { margin-top: auto; font-size: 0.75rem; color: var(--read-text-dim); font-variant-numeric: tabular-nums; }
-.lsl-giua { grid-row: 2 / 4; grid-column: 2 / 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px; text-align: center; color: var(--read-text-dim); min-width: 0; font-size: 0.875rem; }
-.lsl-giua b { font-family: var(--font-display); font-size: 1.2rem; color: var(--read-heading); overflow-wrap: anywhere; }
-@media (min-width: 760px) { .lsl { grid-template-rows: repeat(4, minmax(108px, auto)); } .lsl-o { padding: 11px; } .lsl-ten { font-size: 0.9375rem; } .lsl-sao { font-size: 0.9375rem; } }
+.lsl-chi { margin-top: auto; font-size: 0.78rem; font-weight: 600; color: var(--read-han); font-variant-numeric: tabular-nums; }
+.lsl-giua { grid-row: 2 / 4; grid-column: 2 / 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 14px; text-align: center;
+  border: 1px solid var(--read-border); border-radius: 10px; background: radial-gradient(circle, var(--read-cite-bg), transparent 72%);
+  color: var(--read-text-dim); min-width: 0; font-size: 0.875rem; }
+.lsl-giua b { font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; color: var(--read-heading); overflow-wrap: anywhere; }
+@media (min-width: 760px) { .lsl { grid-template-rows: repeat(4, minmax(112px, auto)); gap: 8px; } .lsl-o { padding: 12px; } .lsl-ten { font-size: 0.96rem; } .lsl-sao { font-size: 0.9375rem; } }
+@media (prefers-reduced-motion: reduce) { .lsl-o { transition: none; } .lsl-o:active { transform: none; } }
 </style>

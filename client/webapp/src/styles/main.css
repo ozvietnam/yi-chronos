@@ -30,90 +30,114 @@
   --accent-red: #ff9080;
   --accent-green: #9adcb0;
 
-  /* ─── Reading comfort: global text scale + reading-surface tokens ───────
-     Controlled by useReadingPrefs (data-reading attr + --reading-scale on <html>).
-     Default below = "Sepia đêm" (warm dark) — low eye strain for long classical
-     reading. The cosmic app SHELL keeps its own --bg/--text tokens above; only
-     READING panes (.reading-surface) consume the --read-* tokens. */
+  /* ─── Hệ màu & Chuyển động: Sơn Mài Hắc Kim & Chu Sa (3 chủ đề) ──────────
+     Mặc định = "Sepia Sơn Mài": nền sơn mài đen ấm đồng nhất, 3 tầng bề mặt
+     rõ rệt, tiêu đề trắng ngà tương phản cao (>15:1), nhấn vàng kim + chu sa. */
+  --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.23, 1, 0.32, 1);
   --reading-scale: 1;
-  --reading-line-height: 1.92;
-  --read-bg: #1d1813;
-  --read-bg-soft: #241d16;
-  --read-surface: #221b14;
-  --read-text: #e9dcc6;
-  --read-fg: #e9dcc6;
-  --read-text-soft: rgba(233, 220, 198, 0.86);
-  --read-text-dim: rgba(233, 220, 198, 0.72);
-  --read-muted: rgba(233, 220, 198, 0.68);
-  --read-text-faint: rgba(233, 220, 198, 0.5);
-  --read-heading: #f3e6c8;
-  --read-han: #d9b977;
-  --read-rule: #c9a14a;
-  --read-accent: #c9a14a;
-  --read-border: rgba(201, 161, 74, 0.22);
-  --read-link: #e8c95a;
-  --read-cite-bg: rgba(201, 161, 74, 0.10);
-  --read-cite-accent: #d9b977;
-  --read-note-bg: rgba(141, 178, 148, 0.10);
-  --read-note-accent: #a9c8a0;
-  --read-red: #ff9080;
+  --reading-line-height: 1.88;
+  --read-bg: #0d0a08;
+  --read-bg-soft: #15110d;
+  --read-surface: #1b1510;
+  --read-surface-elevated: #241c15;
+  --read-text: #efe5d4;
+  --read-fg: #efe5d4;
+  --read-text-soft: #dfd1ba;
+  --read-text-dim: #baa78b;
+  --read-muted: #baa78b;
+  --read-text-faint: #a18e73;
+  --read-heading: #fffaf0;
+  --read-han: #f3c95b;
+  --read-rule: #e2b448;
+  --read-accent: #f3c95b;
+  --read-vermilion: #d94832;
+  --read-vermilion-text: #ff7862;
+  --read-vermilion-soft: rgba(217, 72, 50, 0.16);
+  --read-border: rgba(243, 201, 91, 0.22);
+  --read-border-strong: rgba(243, 201, 91, 0.46);
+  --read-link: #f3c95b;
+  --read-cite-bg: rgba(243, 201, 91, 0.11);
+  --read-cite-accent: #e2b448;
+  --read-note-bg: rgba(141, 186, 152, 0.12);
+  --read-note-accent: #9fd1ab;
+  --read-red: #ff8e7a;
   --read-green: #9adcb0;
-  --read-btn-bg: #e8c95a;
-  --read-btn-fg: #1d1813;
+  --read-btn-bg: #f0c24b;
+  --read-btn-fg: #140f0a;
+  --read-btn-grad: linear-gradient(180deg, #f8d876 0%, #e4b43e 100%);
+  --read-btn-shadow: 0 8px 22px -4px rgba(240, 194, 75, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  --read-shadow-card: 0 16px 38px -12px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 246, 220, 0.08);
 }
 
-/* Reading theme: Than dịu (dark, matches cosmic shell but softened) */
+/* Reading theme: Than Ngọc Bích */
 [data-reading="dark"] {
-  --read-bg: #16181c;
-  --read-bg-soft: #1b1f27;
-  --read-surface: #1a1d23;
-  --read-text: #e3e6ea;
-  --read-fg: #e3e6ea;
-  --read-text-soft: rgba(227, 230, 234, 0.86);
-  --read-text-dim: rgba(227, 230, 234, 0.72);
-  --read-muted: rgba(227, 230, 234, 0.68);
-  --read-text-faint: rgba(227, 230, 234, 0.5);
-  --read-heading: #f0ead2;
-  --read-han: #e8c95a;
-  --read-rule: #5be5d3;
-  --read-accent: #5be5d3;
-  --read-border: rgba(255, 255, 255, 0.12);
+  --read-bg: #0b0f14;
+  --read-bg-soft: #10161e;
+  --read-surface: #151d28;
+  --read-surface-elevated: #1c2635;
+  --read-text: #e2e8f0;
+  --read-fg: #e2e8f0;
+  --read-text-soft: #cbd5e1;
+  --read-text-dim: #9cb0c4;
+  --read-muted: #9cb0c4;
+  --read-text-faint: #788ea5;
+  --read-heading: #f8fafc;
+  --read-han: #f0c24b;
+  --read-rule: #4fd1c5;
+  --read-accent: #4fd1c5;
+  --read-vermilion: #e05a47;
+  --read-vermilion-text: #ff826d;
+  --read-vermilion-soft: rgba(224, 90, 71, 0.16);
+  --read-border: rgba(148, 163, 184, 0.22);
+  --read-border-strong: rgba(79, 209, 197, 0.46);
   --read-link: #5be5d3;
-  --read-cite-bg: rgba(232, 201, 90, 0.08);
-  --read-cite-accent: #e8c95a;
-  --read-note-bg: rgba(91, 229, 211, 0.08);
+  --read-cite-bg: rgba(79, 209, 197, 0.09);
+  --read-cite-accent: #f0c24b;
+  --read-note-bg: rgba(91, 229, 211, 0.10);
   --read-note-accent: #7eeada;
-  --read-red: #ff9080;
+  --read-red: #ff8e7a;
   --read-green: #9adcb0;
-  --read-btn-bg: #e8c95a;
-  --read-btn-fg: #16181c;
+  --read-btn-bg: #f0c24b;
+  --read-btn-fg: #0f141b;
+  --read-btn-grad: linear-gradient(180deg, #f8d876 0%, #e4b43e 100%);
+  --read-btn-shadow: 0 8px 22px -4px rgba(240, 194, 75, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.40);
+  --read-shadow-card: 0 16px 38px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
-/* Reading theme: Giấy mềm (improved light — NOT pure white/black) */
+/* Reading theme: Giấy Dó Cổ Thư */
 [data-reading="paper"] {
-  --read-bg: #f3ead4;
-  --read-bg-soft: #ece0c4;
-  --read-surface: #f6efdc;
-  --read-text: #3c3326;
-  --read-fg: #3c3326;
-  --read-text-soft: rgba(60, 51, 38, 0.86);
-  --read-text-dim: rgba(60, 51, 38, 0.74);
-  --read-muted: rgba(60, 51, 38, 0.68);
-  --read-text-faint: rgba(60, 51, 38, 0.52);
-  --read-heading: #5a3d1a;
-  --read-han: #7a4f1c;
-  --read-rule: #b07d3a;
-  --read-accent: #8a5a22;
-  --read-border: rgba(120, 85, 40, 0.28);
-  --read-link: #8a5a22;
-  --read-cite-bg: rgba(176, 125, 58, 0.12);
-  --read-cite-accent: #8a5a22;
-  --read-note-bg: rgba(90, 110, 70, 0.14);
-  --read-note-accent: #4d6a3a;
-  --read-red: #9f2d22;
+  --read-bg: #f4ecda;
+  --read-bg-soft: #eae0c9;
+  --read-surface: #fbf7ee;
+  --read-surface-elevated: #fffdf8;
+  --read-text: #362819;
+  --read-fg: #362819;
+  --read-text-soft: #4a3824;
+  --read-text-dim: #695238;
+  --read-muted: #695238;
+  --read-text-faint: #6c553b;
+  --read-heading: #23160a;
+  --read-han: #8a4b14;
+  --read-rule: #9a6520;
+  --read-accent: #8a4b14;
+  --read-vermilion: #b8321f;
+  --read-vermilion-text: #9e2615;
+  --read-vermilion-soft: rgba(184, 50, 31, 0.10);
+  --read-border: rgba(120, 78, 30, 0.24);
+  --read-border-strong: rgba(138, 75, 20, 0.45);
+  --read-link: #8a4b14;
+  --read-cite-bg: rgba(154, 101, 32, 0.10);
+  --read-cite-accent: #9a6520;
+  --read-note-bg: rgba(60, 102, 58, 0.10);
+  --read-note-accent: #326033;
+  --read-red: #a32619;
   --read-green: #24663c;
-  --read-btn-bg: #7a4f1c;
-  --read-btn-fg: #f6efdc;
+  --read-btn-bg: #8a4b14;
+  --read-btn-fg: #fffaf0;
+  --read-btn-grad: linear-gradient(180deg, #9d5a1f 0%, #7d4210 100%);
+  --read-btn-shadow: 0 8px 20px -6px rgba(125, 66, 16, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --read-shadow-card: 0 12px 30px -10px rgba(74, 48, 20, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.78);
 }
 
 /* ─── Reading surface: apply to any long-text reading pane ──────────────── */
@@ -1475,85 +1499,147 @@ textarea {
   padding-top: 12px;
 }
 
+/* ─── Sơn Mài & Cổ Thư Đông Phương (màn khách biên tập) ─── */
+.app-shell:has(.workspace-editorial) {
+  --bg-app: var(--read-bg);
+  --bg-app-gradient:
+    radial-gradient(ellipse 80% 42% at 50% -6%, rgba(243, 201, 91, 0.13), transparent 65%),
+    radial-gradient(circle at 88% 18%, rgba(217, 72, 50, 0.06), transparent 42%),
+    linear-gradient(180deg, #100c09 0%, #0d0a08 55%, #0a0806 100%);
+  --bg-card: var(--read-surface);
+  --bg-card-strong: var(--read-surface-elevated);
+  --bg-input: var(--read-bg);
+  --border-soft: var(--read-border);
+  --border-medium: var(--read-border-strong);
+  --border-accent: var(--read-border-strong);
+  --text-primary: var(--read-text);
+  --text-secondary: var(--read-text-dim);
+  --text-muted: var(--read-text-faint);
+  --accent-gold: var(--read-btn-bg);
+  --accent-gold-soft: var(--read-heading);
+  --accent-red: var(--read-red);
+  --accent-green: var(--read-green);
+  background: var(--bg-app-gradient);
+  color: var(--read-text);
+}
+
+html[data-reading="dark"] .app-shell:has(.workspace-editorial) {
+  --bg-app-gradient:
+    radial-gradient(ellipse 75% 40% at 50% -8%, rgba(79, 209, 197, 0.10), transparent 65%),
+    linear-gradient(180deg, #0d131a 0%, #0b0f14 100%);
+}
+
+.workspace-editorial ::selection {
+  background: rgba(243, 201, 91, 0.30);
+  color: var(--read-heading);
+}
+
 .workspace-editorial .topbar-v2 {
   background: transparent;
   backdrop-filter: none;
   border: 0;
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--read-border);
   border-radius: 0;
-  padding: 10px 0 12px;
+  padding: 14px 0 16px;
   margin-bottom: 0;
 }
 
 .workspace-editorial .brand-glyph {
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  background: transparent;
-  border: 1px solid var(--border-accent);
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, var(--read-vermilion-soft), var(--read-cite-bg));
+  border: 1px solid var(--read-border-strong);
+  color: var(--read-han);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 220, 0.18), 0 6px 16px -6px rgba(0, 0, 0, 0.5);
 }
 
 .workspace-editorial .topbar-brand-text h1 {
   font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  color: var(--accent-gold-soft);
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: var(--read-heading);
 }
 
 .workspace-editorial .topbar-brand-text p {
   font-size: 0.875rem;
-  color: var(--text-secondary);
-  margin: 2px 0 0;
+  color: var(--read-text-dim);
+  margin: 3px 0 0;
   line-height: 1.4;
 }
 
 .workspace-editorial .ub-pill {
   font-size: 0.875rem;
-  padding: 7px 14px;
-  min-height: 40px;
+  font-weight: 600;
+  padding: 8px 16px;
+  min-height: 42px;
+  transition: background-color 180ms var(--ease-out-quart),
+              border-color 180ms var(--ease-out-quart),
+              color 180ms var(--ease-out-quart),
+              transform 140ms var(--ease-spring);
+}
+
+.workspace-editorial .ub-pill:active {
+  transform: scale(0.97);
 }
 
 .workspace-editorial .ub-pill.ub-guest {
-  background: transparent;
-  border-color: var(--border-accent);
-  color: var(--accent-gold-soft);
+  background: var(--read-surface);
+  border: 1px solid var(--read-border-strong);
+  color: var(--read-heading);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 220, 0.10);
 }
 
 .workspace-editorial .ub-pill.ub-guest:hover {
-  background: rgba(232, 201, 90, 0.12);
-  border-color: var(--accent-gold);
+  background: var(--read-surface-elevated);
+  border-color: var(--read-han);
+  color: var(--read-han);
 }
 
 .workspace-editorial .main-tabs {
   background: transparent;
   backdrop-filter: none;
   border: 0;
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--read-border);
   border-radius: 0;
-  padding: 6px 0;
+  padding: 8px 0 0;
   margin: 0 0 28px;
   gap: 6px;
 }
 
 .workspace-editorial .main-tabs button,
 .workspace-editorial .nav-dd-trigger {
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   font-weight: 500;
-  padding: 8px 12px;
-  border-radius: 6px;
-  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 10px 14px 12px;
+  color: var(--read-text-dim);
+  border-radius: 6px 6px 0 0;
+  transition: background-color 180ms var(--ease-out-quart),
+              color 180ms var(--ease-out-quart),
+              border-color 180ms var(--ease-out-quart);
+}
+
+.workspace-editorial .main-tabs button:hover,
+.workspace-editorial .nav-dd-trigger:hover {
+  color: var(--read-heading);
+  background: var(--read-cite-bg);
 }
 
 .workspace-editorial .main-tabs button.active {
-  background: transparent;
-  color: var(--accent-gold);
+  background: linear-gradient(180deg, transparent 0%, var(--read-cite-bg) 100%);
+  color: var(--read-heading);
+  font-weight: 700;
   border-color: transparent;
-  box-shadow: inset 0 -2px 0 var(--accent-gold);
-  border-radius: 0;
+  box-shadow: inset 0 -2.5px 0 var(--read-han);
+  border-radius: 6px 6px 0 0;
+}
+
+.workspace-editorial .reading-surface h1,
+.workspace-editorial .reading-surface h2,
+.workspace-editorial .reading-surface h3 {
+  text-wrap: balance;
 }
 
 @media (max-width: 980px) {
@@ -1562,17 +1648,17 @@ textarea {
   }
 
   .workspace-editorial .main-tabs {
-    background: var(--bg-app);
-    padding: 6px 14px;
+    background: var(--read-bg);
+    padding: 6px 14px 0;
     margin-inline: -14px;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
     width: calc(100% + 28px);
   }
 }
 
 @media (max-width: 560px) {
   .workspace-editorial .topbar-brand-text h1 {
-    font-size: 20px;
+    font-size: 1.35rem;
   }
 
   .workspace-editorial .topbar-brand-text p {
@@ -1580,33 +1666,35 @@ textarea {
   }
 }
 
-/* Đồng bộ chủ đề sáng "Giấy mềm" cho toàn bộ màn biên tập */
+/* Đồng bộ chủ đề sáng "Giấy Dó Cổ Thư" cho toàn bộ màn biên tập */
 html[data-reading="paper"] {
   background: var(--read-bg);
   color: var(--read-text);
 }
 
 html[data-reading="paper"] .app-shell:has(.workspace-editorial) {
-  --bg-app: #f3ead4;
-  --bg-app-gradient: linear-gradient(180deg, #f3ead4 0%, #efe4ca 100%);
-  --bg-card: #f6efdc;
-  --bg-card-strong: #ece0c4;
-  --bg-input: #faf5e8;
-  --bg-rail: #e9dcc0;
-  --border-soft: rgba(120, 85, 40, 0.20);
-  --border-medium: rgba(120, 85, 40, 0.30);
-  --border-accent: rgba(138, 90, 34, 0.45);
-  --text-primary: #3c3326;
-  --text-secondary: rgba(60, 51, 38, 0.80);
-  --text-muted: rgba(60, 51, 38, 0.65);
-  --text-faint: rgba(60, 51, 38, 0.50);
-  --accent-gold: #7a4f1c;
-  --accent-gold-soft: #5a3d1a;
-  --accent-teal: #246f6a;
-  --accent-teal-dim: #1d5753;
-  --accent-red: #9f2d22;
-  --accent-green: #2c6641;
-  background: var(--read-bg);
+  --bg-app: #f4ecda;
+  --bg-app-gradient:
+    radial-gradient(ellipse 80% 45% at 50% -6%, rgba(255, 250, 235, 0.9), transparent 65%),
+    linear-gradient(180deg, #f6efdf 0%, #f1e7d1 100%);
+  --bg-card: #fbf7ee;
+  --bg-card-strong: #fffdf8;
+  --bg-input: #fffdf8;
+  --bg-rail: #e7dac0;
+  --border-soft: rgba(120, 78, 30, 0.20);
+  --border-medium: rgba(120, 78, 30, 0.34);
+  --border-accent: rgba(138, 75, 20, 0.45);
+  --text-primary: #362819;
+  --text-secondary: #5a442d;
+  --text-muted: #695238;
+  --text-faint: #7d6448;
+  --accent-gold: #8a4b14;
+  --accent-gold-soft: #23160a;
+  --accent-teal: #20635e;
+  --accent-teal-dim: #184c48;
+  --accent-red: #a32619;
+  --accent-green: #24663c;
+  background: var(--bg-app-gradient);
   color: var(--read-text);
 }
 
@@ -1628,34 +1716,41 @@ html[data-reading="paper"] .workspace-editorial .nav-dd-trigger {
 html[data-reading="paper"] .workspace-editorial .main-tabs button:hover,
 html[data-reading="paper"] .workspace-editorial .nav-dd-trigger:hover {
   color: var(--read-heading);
-  background: var(--read-bg-soft);
+  background: var(--read-cite-bg);
 }
 
 html[data-reading="paper"] .workspace-editorial .main-tabs button.active {
   color: var(--read-heading);
-  box-shadow: inset 0 -2px 0 var(--read-accent);
-  background: transparent;
+  box-shadow: inset 0 -2.5px 0 var(--read-vermilion);
+  background: linear-gradient(180deg, transparent 0%, var(--read-cite-bg) 100%);
 }
 
 html[data-reading="paper"] .workspace-editorial .ub-pill.ub-guest {
   color: var(--read-heading);
-  border-color: var(--read-rule);
-  background: transparent;
+  border-color: var(--read-border-strong);
+  background: var(--read-surface);
 }
 
 html[data-reading="paper"] .workspace-editorial .ub-pill.ub-guest:hover {
-  background: var(--read-cite-bg);
+  background: var(--read-surface-elevated);
+  border-color: var(--read-accent);
+  color: var(--read-accent);
 }
 
 html[data-reading="paper"] .workspace-editorial .nav-dd-menu {
   background: var(--read-surface);
   border-color: var(--read-border);
   color: var(--read-text);
+  box-shadow: var(--read-shadow-card);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .workspace-editorial .main-tabs button,
-  .workspace-editorial .nav-dd-trigger {
+  .workspace-editorial .nav-dd-trigger,
+  .workspace-editorial .ub-pill {
     transition: none;
+  }
+  .workspace-editorial .ub-pill:active {
+    transform: none;
   }
 }

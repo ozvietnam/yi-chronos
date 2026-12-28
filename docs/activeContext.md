@@ -4,6 +4,15 @@
 
 **Cập nhật lần cuối:** 2026-12-28 bởi Gemini Carbon (Tư lệnh `yi-chronos` — ADR-0047)
 
+## Phiên 2026-12-28 (chiều): Nâng cấp năng lực `design-craft` & Thẩm mỹ "Sơn Mài Hắc Kim & Chu Sa" (PR #147)
+- **CEO góp ý thẳng:** *"giao diện quá đơn điệu, hiệu ứng, tương phản, chữ nổi bật đều yếu... tự tìm skill, repo nâng cao kỹ năng thiết kế."*
+- **Đã trang bị bộ kỹ năng mới:** tải & đóng gói plugin `design-craft` (`~/.gemini/config/plugins/design-craft`, `disabled: false`, đủ 3 tệp `LICENSE`) gồm 6 kỹ năng từ `pbakaus/impeccable` (`Apache-2.0`, ★131.8k), `Leonxlnx/taste-skill` (`MIT`, ★134.3k), và `emilkowalski/skills` (`MIT`, ★68.8k); cập nhật sổ radar (`radar-check.mjs`, `docs/tech-radar.json`) và lưu báo cáo `nghien-cuu/design-craft-son-mai-2026-12-28.md` trên `ai-memory`.
+- **Đã nâng cấp 8 tệp giao diện (`index.html`, `main.css`, `TrangChu.vue`, `ONgaySinh.vue`, `BonTheKetQua.vue`, `PheuMoKhoa.vue`, `QuickTasksPanel.vue`, `LaSoLuoi.vue`):**
+  1. Xóa xung đột nền xanh lạnh `#0a1118` vs nâu bùn; chuyển hẳn sang **Sơn Mài Hắc Kim & Chu Sa** 3 tầng bề mặt (`#0d0a08` → `#15110d` → `#1b1510` → `#241c15`), tiêu đề trắng ngà `#fffaf0` (`>16:1`), chữ phụ `#baa78b` (`>7:1`), thêm sắc **Đỏ Chu Sa Ấn Triện** (`#d94832` / `#ff7862` trên nền tối, `#b8321f` / `#9e2615` trên Giấy Dó), mép sáng trên + bóng đổ có hướng.
+  2. Màn mở đầu `TrangChu` thành **Bàn Chiêm Cứu Cổ Thư** có họa tiết SVG Thiên Bàn đồng tâm, đường gạch đôi chu sa–vàng kim, công tắc gạt rãnh sâu, nút vàng ánh kim `:active { scale(0.98) }`, và **Hoành Phi `MỆNH BÀN`** kèm dấu triện vuông Chu Sa.
+  3. `BonTheKetQua`: in đậm trắng ngà vế đầu từng ý (`tachY()`), khung `Tự soi:` có nền lót ấm, trục 8 chặng có đường vàng đã đi qua + tâm Chu Sa nhịp thở `yiPulseHalo`, mở màn lệch nhịp `yiCardIn` (`prefers-reduced-motion`).
+  4. `PheuMoKhoa`: gói tiêu điểm `99 xu` nổi bật bằng sơn mài ánh kim + điểm Chu Sa; `QuickTasksPanel` & `LaSoLuoi` lên thẻ nổi, ô biểu tượng vàng, hover trượt mũi tên.
+
 ## Phiên 2026-12-28: Đồng bộ toàn diện 22 tệp giao diện khách hàng & chủ đề Giấy mềm (PR #147)
 - **CEO hỏi:** *"ra soat het giao dien chua em ?"* — xác nhận đợt trước mới làm 5 thành phần nửa trên `Trang đầu`, nay đồng bộ tiếp 17 thành phần khách hàng + `styles/main.css` + `ReadingControls.vue` (đã quét `0` mã tím AI & `0` `transition: all` trên 22 tệp sửa).
 - **Đã sửa:**

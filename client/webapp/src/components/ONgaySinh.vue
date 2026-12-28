@@ -204,37 +204,46 @@ const ngayMax = computed(() => (loaiLich.value === "lunar" ? 30 : 31));
 }
 .ons-seg {
   display: inline-grid;
-  grid-template-columns: repeat(2, minmax(112px, 1fr));
+  grid-template-columns: repeat(2, minmax(118px, 1fr));
+  padding: 3px;
+  gap: 3px;
   border: 1px solid var(--read-border);
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--read-surface);
+  border-radius: 10px;
+  background: var(--read-bg);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.22);
 }
 .ons-seg label {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 42px;
+  min-height: 40px;
   padding: 0 16px;
-  font-size: 0.875rem;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--read-text-dim);
   cursor: pointer;
-  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 180ms var(--ease-out-quart),
+              color 180ms var(--ease-out-quart),
+              border-color 180ms var(--ease-out-quart),
+              box-shadow 180ms var(--ease-out-quart);
 }
 .ons-seg label + label {
-  border-left: 1px solid var(--read-border);
+  border-left: 1px solid transparent;
 }
 .ons-seg label.on {
-  background: var(--read-cite-bg);
+  background: var(--read-surface-elevated);
+  border-color: var(--read-rule);
   color: var(--read-heading);
-  font-weight: 600;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 246, 220, 0.14), 0 3px 8px rgba(0, 0, 0, 0.28);
 }
 .ons-seg label span,
 .ons-nhuan span {
   display: inline;
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   font-weight: inherit;
   text-transform: none;
   letter-spacing: 0;
@@ -279,29 +288,32 @@ const ngayMax = computed(() => (loaiLich.value === "lunar" ? 30 : 31));
   flex-direction: column;
   gap: 6px;
   font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--read-text-dim);
+  font-weight: 600;
+  color: var(--read-text-soft);
   min-width: 0;
 }
 .ons select,
 .ons input {
   width: 100%;
-  min-height: 46px;
+  min-height: 48px;
   margin: 0;
   padding: 10px 12px;
-  font-size: 1rem;
+  font-size: 1.04rem;
+  font-weight: 500;
   font-family: inherit;
-  color: var(--read-text);
-  background: var(--read-surface);
+  color: var(--read-heading);
+  background: var(--read-bg);
   border: 1px solid var(--read-border);
-  border-radius: 8px;
+  border-radius: 10px;
   font-variant-numeric: tabular-nums;
-  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.22);
+  transition: border-color 180ms var(--ease-out-quart), box-shadow 180ms var(--ease-out-quart);
 }
 .ons select:focus,
 .ons input:focus {
   outline: none;
   border-color: var(--read-rule);
+  box-shadow: 0 0 0 3px var(--read-cite-bg), inset 0 1px 2px rgba(0, 0, 0, 0.16);
 }
 .ons-info {
   margin: 0;
@@ -313,7 +325,7 @@ const ngayMax = computed(() => (loaiLich.value === "lunar" ? 30 : 31));
   color: var(--read-heading);
 }
 .ons-info.err {
-  color: var(--accent-red);
+  color: var(--read-red);
 }
 @media (min-width: 760px) {
   .ons {

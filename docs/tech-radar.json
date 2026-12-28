@@ -155,25 +155,32 @@
     {
       "id": "yi-chronos:frontend-design-system",
       "repo": "yi-chronos",
-      "noiDau": "Mặt đọc khách cũ chồng nhiều hộp/pill trang trí, thiếu hệ thống chữ biên tập sách Đông phương và biểu đồ nhịp thời gian trừ giản.",
-      "nhuCau": "Hệ thống thiết kế giao diện web biên tập sách Đông phương & biểu đồ SVG trừ giản (0đ LLM).",
+      "noiDau": "Mặt đọc khách cũ phẳng, xung đột 2 nền tối, tương phản và phân cấp chữ nổi bật yếu, thiếu nhịp chuyển động.",
+      "nhuCau": "Hệ thống thiết kế giao diện web Sơn Mài & Cổ Thư Đông Phương, tương phản cao, motion choreography và biểu đồ SVG trừ giản (0đ LLM).",
       "trangThai": "DUNG",
-      "dangDung": "google-gemini/demolab v1.3.0 (Apache-2.0: gemini-frontend-design + research-visuals) + Vue 3 CSS tokens (Be Vietnam Pro + Noto Serif)",
+      "dangDung": "google-gemini/demolab v1.3.0 (Apache-2.0) + design-craft bundle: pbakaus/impeccable (Apache-2.0), Leonxlnx/taste-skill (MIT), emilkowalski/skills (MIT) + Vue 3 CSS tokens (Be Vietnam Pro + Noto Serif)",
       "adapterFile": "client/webapp/src/styles/main.css",
       "daBo": [
         "Thư viện UI nặng qua CDN",
         "Trang trí eyebrow/badge/pill và thẻ lồng thẻ (card-in-card)",
-        "Mermaid thuần cho biểu đồ trên mặt đọc khách"
+        "Mermaid thuần cho biểu đồ trên mặt đọc khách",
+        "Cạo phẳng toàn trang chỉ còn đường kẻ 1px trên nền trong suốt"
       ],
       "nguonCanh": [
-        "https://github.com/google-gemini/demolab"
+        "https://github.com/google-gemini/demolab",
+        "https://github.com/pbakaus/impeccable",
+        "https://github.com/Leonxlnx/taste-skill",
+        "https://github.com/emilkowalski/skills"
       ],
       "reviewCycleDays": 60,
-      "lastReviewedAt": "2026-12-27",
-      "xemLaiNgay": "2027-02-25",
-      "dieuKienXemLai": "Khi google-gemini/demolab ra bản nâng cấp lớn cho gemini-frontend-design hoặc research-visuals",
+      "lastReviewedAt": "2026-12-28",
+      "xemLaiNgay": "2027-02-26",
+      "dieuKienXemLai": "Khi bộ kỹ năng thiết kế ra bản nâng cấp lớn cho typography, colorize, motion hoặc anti-slop critique",
       "theoDoi": [
-        { "loai": "github", "ref": "google-gemini/demolab" }
+        { "loai": "github", "ref": "google-gemini/demolab" },
+        { "loai": "github", "ref": "pbakaus/impeccable" },
+        { "loai": "github", "ref": "Leonxlnx/taste-skill" },
+        { "loai": "github", "ref": "emilkowalski/skills" }
       ]
     },
     {

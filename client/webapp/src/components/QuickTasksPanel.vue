@@ -261,9 +261,8 @@ defineExpose({ openTask });
 
 <style scoped>
 .quick-tasks {
-  margin: 2rem 0 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--read-border);
+  margin: 1rem 0 1.5rem;
+  padding-top: 0.5rem;
 }
 
 .qt-header { margin-bottom: 1rem; }
@@ -271,9 +270,9 @@ defineExpose({ openTask });
   margin: 0;
   font-family: var(--font-display);
   color: var(--read-heading);
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 .qt-h3 { display: flex; align-items: center; gap: 8px; }
 .qt-hint { margin: 0; font-size: 0.875rem; color: var(--read-text-dim); }
@@ -281,8 +280,7 @@ defineExpose({ openTask });
 .qt-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--read-border);
-  border-left: 1px solid var(--read-border);
+  gap: 14px;
 }
 @media (max-width: 640px) {
   .qt-grid { grid-template-columns: 1fr; }
@@ -290,47 +288,61 @@ defineExpose({ openTask });
 .qt-card {
   display: flex;
   align-items: flex-start;
-  gap: 0.9rem;
-  padding: 1.15rem 1.1rem;
-  background: transparent;
-  border: 0;
-  border-right: 1px solid var(--read-border);
-  border-bottom: 1px solid var(--read-border);
+  gap: 14px;
+  padding: 20px;
+  background: linear-gradient(180deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
+  border: 1px solid var(--read-border);
+  border-radius: 14px;
+  box-shadow: var(--read-shadow-card);
   cursor: pointer;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition: transform 190ms var(--ease-out-quart),
+              border-color 190ms var(--ease-out-quart),
+              background-color 190ms var(--ease-out-quart);
 }
 .qt-card:hover,
 .qt-card:focus-visible {
-  background: var(--read-cite-bg);
+  transform: translateY(-2px);
+  border-color: var(--read-border-strong);
   outline: none;
 }
+.qt-card:active {
+  transform: scale(0.99);
+}
 .qt-icon {
-  line-height: 1;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  margin-top: 2px;
-  color: var(--read-rule);
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border-strong);
+  color: var(--read-han);
 }
 .qt-body { flex: 1; min-width: 0; }
 .qt-body h4 {
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.35rem;
   font-family: var(--font-display);
   color: var(--read-heading);
-  font-size: 1.05rem;
+  font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.3;
 }
 .qt-body p {
-  margin: 0 0 0.5rem;
-  color: var(--read-text-dim);
-  font-size: 0.875rem;
+  margin: 0 0 0.65rem;
+  color: var(--read-text-soft);
+  font-size: 0.9rem;
   line-height: 1.55;
 }
 .qt-cta {
-  color: var(--read-link);
+  display: inline-block;
+  color: var(--read-han);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
+  transition: transform 180ms var(--ease-out-quart);
+}
+.qt-card:hover .qt-cta {
+  transform: translateX(4px);
 }
 
 /* Modal */
