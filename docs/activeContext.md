@@ -4,6 +4,19 @@
 
 **Cập nhật lần cuối:** 2026-12-28 bởi Gemini Carbon (Tư lệnh `yi-chronos` — ADR-0047)
 
+## Phiên 2026-12-28 (cuối chiều): Nâng cấp Tư Duy Hội Họa Đông Phương & Họa Đồ Chủ Tinh (PR #147)
+- **CEO chỉ đạo:** *"Dùng tư duy hội họa nâng cấp mạnh giao diện lên em"*.
+- **Đã chế tác 2 bức họa trang trí bằng `Pillow`** (cắt chuẩn từ kho tranh sơn mài có sẵn trong dự án, `0` phụ thuộc API ngoài): `client/webapp/public/art/bich-hoa-tinh-ban.webp` (`640×800`, `93.8 KB`, tranh Thiên bàn không chữ) và `client/webapp/public/art/bich-hoa-dai-van.webp` (`480×519`, `76.5 KB`, tranh biểu tượng Ba Cổng Đại Vận cắt bỏ tiêu đề và hộp chú thích ngoài).
+- **Đã thêm bộ tra cứu & hộp ngắm tranh:**
+  - `client/webapp/src/lib/tranhChuTinh.js` (+ `tranhChuTinh.test.js`): ánh xạ tĩnh đủ **14 Chính Tinh**, 15 phụ tinh và 3 bức biểu tượng (`Vô Chính Diệu`, `Đại Vận Kiếm Đồ`, `Kết Tâm An`) có dấu tiếng Việt chuẩn kèm 2 mặt **Khi sáng / Khi lệch**; đảm bảo 4 tấm bình phong không trùng ảnh.
+  - `client/webapp/src/components/HopTranhSao.vue`: Hộp ngắm tranh lớn (`Lightbox`) qua `<Teleport to="body">`, đóng bằng `Escape`.
+- **Đã tái cấu trúc 6 tệp giao diện theo bố cục hội họa (`main.css`, `TrangChu.vue`, `ONgaySinh.vue`, `BonTheKetQua.vue`, `PheuMoKhoa.vue`, `QuickTasksPanel.vue`):**
+  1. Khung bo-tê bảo tàng `.yi-art-mat`, hoa văn 4 góc cổ thư `.yi-corners`, luồng sáng nến ấm `--read-chiaroscuro` và vân hạt sơn mài/giấy dó SVG nhẹ cho cả 3 chủ đề sáng/tối (giữ bất biến `khungChuaCuaSo.test.js`).
+  2. Màn mở đầu bất đối xứng `1.12fr : 0.88fr` có Bích họa Thiên bàn 12 cung bên phải + ô `Giờ/Phút` thoáng không gãy dòng (`ONgaySinh.vue`).
+  3. Hoành Phi Đôi cá nhân hóa trưng **Họa Đồ Chủ Tinh cung Mệnh** thật (bấm mở ngắm tranh lớn); trên điện thoại `390×844` xếp cân giữa dạng biển bảo tàng không che khuất tranh.
+  4. Bình Phong Tứ Bình đánh số La Mã `I–IV` đính 4 tranh sao thu nhỏ (`Cameo 54×81px`) + trục 8 chặng chuyển sắc vàng kim; Ấn Phẩm Sổ Tay 10 chương trưng bìa sách `bich-hoa-dai-van.webp` + huy hiệu `ẤN PHẨM TRỌN ĐỜI` trên gói `99 xu`.
+- **Kiểm chứng:** `vitest` **39/39 tệp (334/334 ca)**, `gate.sh` **`EXIT=0` (4173 passed, 6 skipped)**, đã tự đọc & tinh chỉnh từ 10 ảnh chụp trình duyệt thật (`1440×900` cả nền tối & `Giấy mềm`, Lightbox, `390×844`). Đã gộp `PR #154` (`docs-only`, `0` PII/secrets).
+
 ## Phiên 2026-12-28 (chiều): Nâng cấp năng lực `design-craft` & Thẩm mỹ "Sơn Mài Hắc Kim & Chu Sa" (PR #147)
 - **CEO góp ý thẳng:** *"giao diện quá đơn điệu, hiệu ứng, tương phản, chữ nổi bật đều yếu... tự tìm skill, repo nâng cao kỹ năng thiết kế."*
 - **Đã trang bị bộ kỹ năng mới:** tải & đóng gói plugin `design-craft` (`~/.gemini/config/plugins/design-craft`, `disabled: false`, đủ 3 tệp `LICENSE`) gồm 6 kỹ năng từ `pbakaus/impeccable` (`Apache-2.0`, ★131.8k), `Leonxlnx/taste-skill` (`MIT`, ★134.3k), và `emilkowalski/skills` (`MIT`, ★68.8k); cập nhật sổ radar (`radar-check.mjs`, `docs/tech-radar.json`) và lưu báo cáo `nghien-cuu/design-craft-son-mai-2026-12-28.md` trên `ai-memory`.

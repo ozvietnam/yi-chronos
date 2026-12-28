@@ -110,12 +110,13 @@ defineExpose({ openTask });
   <div class="quick-tasks">
     <div class="qt-header">
       <h3 class="qt-h3">Bạn đang cần việc gì?</h3>
+      <p class="qt-hint">Bốn công cụ tra cứu nhanh, đối chiếu thẳng từ nguyên văn sách cổ.</p>
     </div>
 
     <div class="qt-grid">
       <!-- Card 1: Xem ngày giờ -->
-      <div class="qt-card auspicious" role="button" tabindex="0" @click="openTask('auspicious')" @keydown.enter="openTask('auspicious')">
-        <div class="qt-icon"><CalendarCheck :size="22" :stroke-width="1.6" /></div>
+      <div class="qt-card yi-corners auspicious" role="button" tabindex="0" @click="openTask('auspicious')" @keydown.enter="openTask('auspicious')">
+        <div class="qt-icon"><CalendarCheck :size="20" :stroke-width="1.7" /></div>
         <div class="qt-body">
           <h4>Xem ngày giờ tốt xấu</h4>
           <p>Chọn ngày cho việc lớn: chuyển nhà, khai trương, cưới hỏi, khởi công.</p>
@@ -124,8 +125,8 @@ defineExpose({ openTask });
       </div>
 
       <!-- Card 2: Tìm lại giờ sinh -->
-      <div class="qt-card quiz" role="button" tabindex="0" @click="openTask('quiz')" @keydown.enter="openTask('quiz')">
-        <div class="qt-icon"><Clock :size="22" :stroke-width="1.6" /></div>
+      <div class="qt-card yi-corners quiz" role="button" tabindex="0" @click="openTask('quiz')" @keydown.enter="openTask('quiz')">
+        <div class="qt-icon"><Clock :size="20" :stroke-width="1.7" /></div>
         <div class="qt-body">
           <h4>Tìm lại giờ sinh</h4>
           <p>Không chắc giờ sinh? Máy lập lá số cho từng giờ còn ngờ, rồi hỏi mấy câu sách Tử Vi dùng để phân biệt.</p>
@@ -134,8 +135,8 @@ defineExpose({ openTask });
       </div>
 
       <!-- Card 3: Hợp tuổi hôn nhân -->
-      <div class="qt-card marriage" role="button" tabindex="0" @click="openTask('marriage')" @keydown.enter="openTask('marriage')">
-        <div class="qt-icon"><HeartHandshake :size="22" :stroke-width="1.6" /></div>
+      <div class="qt-card yi-corners marriage" role="button" tabindex="0" @click="openTask('marriage')" @keydown.enter="openTask('marriage')">
+        <div class="qt-icon"><HeartHandshake :size="20" :stroke-width="1.7" /></div>
         <div class="qt-body">
           <h4>Hợp tuổi hôn nhân</h4>
           <p>Hai người bù nhau ở đâu, dễ va nhau ở đâu. Cần tài khoản và hồ sơ của cả hai.</p>
@@ -144,8 +145,8 @@ defineExpose({ openTask });
       </div>
 
       <!-- Card 4: Tổng quan cuộc đời -->
-      <div class="qt-card lifeoverview" role="button" tabindex="0" @click="openTask('life')" @keydown.enter="openTask('life')">
-        <div class="qt-icon"><ScrollText :size="22" :stroke-width="1.6" /></div>
+      <div class="qt-card yi-corners lifeoverview" role="button" tabindex="0" @click="openTask('life')" @keydown.enter="openTask('life')">
+        <div class="qt-icon"><ScrollText :size="20" :stroke-width="1.7" /></div>
         <div class="qt-body">
           <h4>Báo cáo Bát Tự, mười mục</h4>
           <p>Tính cách, công việc, hôn nhân, sức khoẻ theo Bát Tự và Hà Lạc. Miễn phí, <b>in ra giấy hoặc lưu PDF được.</b></p>
@@ -275,7 +276,7 @@ defineExpose({ openTask });
   letter-spacing: -0.015em;
 }
 .qt-h3 { display: flex; align-items: center; gap: 8px; }
-.qt-hint { margin: 0; font-size: 0.875rem; color: var(--read-text-dim); }
+.qt-hint { margin: 4px 0 0; font-size: 0.9rem; color: var(--read-text-dim); }
 
 .qt-grid {
   display: grid;
@@ -286,13 +287,16 @@ defineExpose({ openTask });
   .qt-grid { grid-template-columns: 1fr; }
 }
 .qt-card {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 14px;
   padding: 20px;
-  background: linear-gradient(180deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
+  background:
+    var(--read-chiaroscuro),
+    linear-gradient(180deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
   border: 1px solid var(--read-border);
-  border-radius: 14px;
+  border-radius: 16px;
   box-shadow: var(--read-shadow-card);
   cursor: pointer;
   transition: transform 190ms var(--ease-out-quart),
@@ -309,15 +313,16 @@ defineExpose({ openTask });
   transform: scale(0.99);
 }
 .qt-icon {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
   border-radius: 10px;
-  background: var(--read-cite-bg);
+  background: linear-gradient(145deg, var(--read-vermilion-soft), var(--read-cite-bg));
   border: 1px solid var(--read-border-strong);
   color: var(--read-han);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 220, 0.16);
 }
 .qt-body { flex: 1; min-width: 0; }
 .qt-body h4 {

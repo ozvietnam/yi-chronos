@@ -295,16 +295,18 @@ const ngayMax = computed(() => (loaiLich.value === "lunar" ? 30 : 31));
 .ons select,
 .ons input {
   width: 100%;
-  min-height: 48px;
+  height: 46px;
+  min-height: 46px;
   margin: 0;
-  padding: 10px 12px;
-  font-size: 1.04rem;
+  padding: 0 12px;
+  font-size: 0.98rem;
   font-weight: 500;
   font-family: inherit;
   color: var(--read-heading);
   background: var(--read-bg);
   border: 1px solid var(--read-border);
   border-radius: 10px;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.22);
   transition: border-color 180ms var(--ease-out-quart), box-shadow 180ms var(--ease-out-quart);
@@ -329,10 +331,10 @@ const ngayMax = computed(() => (loaiLich.value === "lunar" ? 30 : 31));
 }
 @media (min-width: 760px) {
   .ons {
-    grid-template-columns: 0.9fr 0.9fr 1fr 1.35fr 0.85fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .ons label.ons-gio {
-    grid-column: auto;
+    grid-column: span 2;
   }
 }
 @media (prefers-reduced-motion: reduce) {

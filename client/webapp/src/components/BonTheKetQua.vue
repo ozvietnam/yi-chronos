@@ -5,13 +5,18 @@
  */
 import { computed } from "vue";
 import { Briefcase, CalendarClock, ChevronDown, HeartHandshake, Sparkles } from "lucide-vue-next";
+import { bonTranhBinhPhong } from "../lib/tranhChuTinh.js";
 
 const props = defineProps({
   tomTat: { type: Object, required: true },
   ten: { type: String, default: "Bạn" },
   sinh: { type: String, default: "" },
+  muoiHai: { type: Array, default: () => [] },
 });
-const emit = defineEmits(["xem-cung"]);
+const emit = defineEmits(["xem-cung", "xem-tranh"]);
+
+const SO_LA_MA = ["I", "II", "III", "IV"];
+const tranhThe = computed(() => bonTranhBinhPhong(props.tomTat.bon_the, props.muoiHai));
 
 const ICONS = {
   cot_cach: Sparkles,
@@ -66,6 +71,13 @@ function tachY(text) {
           role="img"
           aria-label="Trục các chặng đại vận mười năm"
         >
+          <defs>
+            <linearGradient id="btkGoldAxis" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color: var(--read-rule)" />
+              <stop offset="65%" style="stop-color: var(--read-han)" />
+              <stop offset="100%" style="stop-color: var(--read-vermilion)" />
+            </linearGradient>
+          </defs>
           <line x1="48" y1="46" x2="712" y2="46" class="btk-axis" />
           <line x1="48" y1="46" :x2="activeX" y2="46" class="btk-axis-done" />
           <g v-for="ch in changList" :key="`${ch.bat_dau}-${ch.cung}`" :class="{ active: ch.dang_di, past: ch.x < activeX }">
@@ -79,12 +91,25 @@ function tachY(text) {
     </div>
 
     <div class="btk-grid">
-      <article v-for="(the, i) in tomTat.bon_the" :key="the.ma" class="btk-card" :style="{ '--stagger': `${i * 55}ms` }">
+      <article v-for="(the, i) in tomTat.bon_the" :key="the.ma" class="btk-card yi-corners" :style="{ '--stagger': `${i * 55}ms` }">
+        <span class="btk-roman" aria-hidden="true">{{ SO_LA_MA[i] || (i + 1) }}</span>
         <header class="btk-card-head">
-          <span class="btk-icon-box" aria-hidden="true">
-            <component :is="ICONS[the.ma] || Sparkles" :size="18" :stroke-width="1.8" class="btk-icon" />
-          </span>
-          <h3>{{ the.tieu_de }}</h3>
+          <button
+            v-if="tranhThe[i]"
+            type="button"
+            class="btk-cameo yi-art-mat"
+            :aria-label="`Ngắm họa đồ ${tranhThe[i].ten}`"
+            @click="emit('xem-tranh', tranhThe[i])"
+          >
+            <img :src="tranhThe[i].image" :alt="`Họa đồ ${tranhThe[i].ten}`" loading="lazy" decoding="async" />
+          </button>
+          <div class="btk-head-text">
+            <span class="btk-head-kicker">
+              <component :is="ICONS[the.ma] || Sparkles" :size="14" :stroke-width="1.9" class="btk-icon" />
+              <span>{{ tranhThe[i]?.ten || "Tinh bàn" }}</span>
+            </span>
+            <h3>{{ the.tieu_de }}</h3>
+          </div>
         </header>
 
         <ul class="btk-list">
@@ -129,9 +154,12 @@ function tachY(text) {
   flex-direction: column;
   gap: 8px;
   padding: 20px 24px 18px;
-  border-radius: 14px;
-  border: 1px solid var(--read-border);
-  background: var(--read-surface);
+  border-radius: 16px;
+  border: 1px solid var(--read-border-strong);
+  border-top: 2px solid var(--read-rule);
+  background:
+    var(--read-chiaroscuro),
+    linear-gradient(180deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
   box-shadow: var(--read-shadow-card);
 }
 .btk-meta {
@@ -175,8 +203,9 @@ function tachY(text) {
   stroke-width: 2;
 }
 .btk-axis-done {
-  stroke: var(--read-han);
-  stroke-width: 2.5;
+  stroke: url(#btkGoldAxis);
+  stroke-width: 2.8;
+  stroke-linecap: round;
 }
 .btk-svg-age {
   font-family: var(--font-sans);
@@ -231,13 +260,16 @@ g.active .btk-svg-label {
   }
 }
 .btk-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding: 22px 24px;
-  border-radius: 14px;
+  border-radius: 16px;
   border: 1px solid var(--read-border);
-  background: linear-gradient(180deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
+  background:
+    var(--read-chiaroscuro),
+    linear-gradient(180deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
   box-shadow: var(--read-shadow-card);
   color: var(--read-text);
   animation: yiCardIn 280ms var(--ease-out-quart) both;
@@ -250,26 +282,69 @@ g.active .btk-svg-label {
   transform: translateY(-2px);
   border-color: var(--read-border-strong);
 }
+.btk-roman {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--read-han);
+  opacity: 0.34;
+  pointer-events: none;
+  user-select: none;
+}
 .btk-card-head {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-bottom: 12px;
+  gap: 14px;
+  padding-bottom: 14px;
+  padding-right: 32px;
   border-bottom: 1px solid var(--read-border);
 }
-.btk-icon-box {
-  width: 36px;
-  height: 36px;
+.btk-cameo {
+  width: 54px;
+  height: 81px;
   flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 9px;
-  background: var(--read-cite-bg);
-  border: 1px solid var(--read-border-strong);
+  padding: 3px;
+  border-radius: 8px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 180ms var(--ease-out-quart), border-color 180ms var(--ease-out-quart);
+}
+.btk-cameo:hover,
+.btk-cameo:focus-visible {
+  transform: scale(1.04);
+  border-color: var(--read-han);
+  outline: none;
+}
+.btk-cameo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.btk-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.btk-head-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--read-han);
 }
 .btk-icon {
   color: inherit;
+  flex: none;
 }
 .btk-card-head h3 {
   margin: 0;
@@ -277,7 +352,7 @@ g.active .btk-svg-label {
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--read-heading);
-  line-height: 1.25;
+  line-height: 1.24;
 }
 .btk-list {
   margin: 0;

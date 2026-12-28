@@ -13,11 +13,13 @@ import { ghiBuoc } from "../lib/buoc.js";
 import { gioSinhCho } from "../lib/gioSinhChon.js";
 import { muiCua, muiDangNhap, nhoMui } from "../lib/dongHo.js";
 import { loiDeHieu, moDangKy, sangMuc } from "../lib/loiDeHieu.js";
+import { tranhChuTinhMenh } from "../lib/tranhChuTinh.js";
 import { renderMarkdown } from "../utils/tuviMarkdown.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import BonTheKetQua from "./BonTheKetQua.vue";
 import GioDongHo from "./GioDongHo.vue";
 import GopY from "./GopY.vue";
+import HopTranhSao from "./HopTranhSao.vue";
 import LaSoLuoi from "./LaSoLuoi.vue";
 import MuoiHaiCung from "./MuoiHaiCung.vue";
 import ONgaySinh from "./ONgaySinh.vue";
@@ -36,7 +38,10 @@ const ngayDangGo = ref("");   // ngày đã gõ dù chưa chọn giờ, đưa sa
 const vuaDien = ref("");      // giờ vừa nhận về từ "Tìm lại giờ sinh"
 const oKetQua = ref(null);
 const hopLaSoCo = ref(null);
+const tranhDangXem = ref(null);
 let luot = 0;
+
+const chuTinhMenh = computed(() => tranhChuTinhMenh(ketQua.value?.muoi_hai_cung));
 
 const duHoSo = computed(() => !!activePerson.value?.birth_datetime_local && ["nam", "nữ"].includes(activePerson.value?.gender));
 const hienO = computed(() => nhapLai.value || !duHoSo.value);
@@ -131,70 +136,116 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 
 <template>
   <div class="tc reading-surface">
-    <section v-if="hienO" class="tc-o">
-      <svg class="tc-watermark" viewBox="0 0 280 280" aria-hidden="true" focusable="false">
-        <circle cx="140" cy="140" r="126" fill="none" stroke="currentColor" stroke-width="1" />
-        <circle cx="140" cy="140" r="96" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 6" />
-        <circle cx="140" cy="140" r="56" fill="none" stroke="currentColor" stroke-width="1" />
-        <circle cx="140" cy="140" r="18" fill="none" stroke="currentColor" stroke-width="1" />
-        <g stroke="currentColor" stroke-width="0.75">
-          <line x1="140" y1="14" x2="140" y2="266" />
-          <line x1="14" y1="140" x2="266" y2="140" />
-          <line x1="51" y1="51" x2="229" y2="229" />
-          <line x1="229" y1="51" x2="51" y2="229" />
-          <line x1="77" y1="31" x2="203" y2="249" />
-          <line x1="203" y1="31" x2="77" y2="249" />
-        </g>
-        <circle cx="140" cy="44" r="3.5" fill="var(--read-vermilion)" />
-        <circle cx="236" cy="140" r="2.5" fill="currentColor" />
-        <circle cx="44" cy="140" r="2.5" fill="currentColor" />
-      </svg>
-      <div class="tc-intro">
-        <h2 class="tc-title">Xem lá số của bạn</h2>
-        <span class="tc-rule-double" aria-hidden="true"></span>
-        <p class="tc-lead">Nhập ngày giờ sinh Dương hoặc Âm lịch để đọc ngay 4 điểm cốt lõi về bạn, đối chiếu thẳng từ sách cổ.</p>
+    <section v-if="hienO" class="tc-o yi-corners">
+      <div class="tc-o-main">
+        <div class="tc-intro">
+          <p class="tc-eyebrow"><span class="tc-eyebrow-dot" aria-hidden="true"></span>MỆNH BÀN CỔ THƯ · ĐỌC ĐỒNG DẠNG</p>
+          <h2 class="tc-title">Xem lá số của bạn</h2>
+          <span class="tc-rule-double" aria-hidden="true"></span>
+          <p class="tc-lead">Nhập ngày giờ sinh Dương hoặc Âm lịch để đọc ngay 4 điểm cốt lõi về bạn, đối chiếu thẳng từ sách cổ.</p>
+        </div>
+        <form class="tc-form" novalidate @submit.prevent="xem">
+          <div class="tc-hang">
+            <label class="tc-ten">Họ và tên<input v-model="nhap.ten" type="text" maxlength="60" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Lan" /></label>
+            <fieldset class="tc-seg-group">
+              <legend>Giới tính</legend>
+              <div class="tc-seg">
+                <label v-for="g in ['nam', 'nữ']" :key="g" :class="{ on: nhap.gioi === g }">
+                  <input v-model="nhap.gioi" type="radio" name="gioi" :value="g" />
+                  <span>{{ g === "nam" ? "Nam" : "Nữ" }}</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+          <p class="tc-nhan">Ngày giờ sinh</p>
+          <ONgaySinh v-model="nhap.sinh" @loi="(l) => (loiSinh = l)" @ngay="(n) => (ngayDangGo = n)" />
+          <GioDongHo :sinh="nhap.sinh" chi-nho />
+          <p v-if="vuaDien" class="tc-phu" role="status">Đã điền {{ vuaDien }} theo kết quả tìm giờ sinh. Bấm “Xem lá số” để mở lá số giờ này.</p>
+          <p v-if="baoLoi" role="alert" class="tc-loi">{{ baoLoi }}</p>
+          <div class="tc-nut">
+            <button type="submit" class="chinh">Xem lá số</button>
+            <button v-if="nhapLai" type="button" class="tc-thoi" @click="nhapLai = false">Thôi</button>
+            <button type="button" class="link tc-link-right" @click="viecNhanh?.openTask('quiz', { ngay: ngayDangGo, gioi: nhap.gioi })">Không nhớ giờ sinh?</button>
+          </div>
+          <p v-if="!isAuthenticated" class="tc-phu">Ngày sinh được gửi lên máy chủ để tính rồi thôi, không lưu lại. Hồ sơ chỉ nằm trên máy của bạn.</p>
+        </form>
       </div>
-      <form class="tc-form" novalidate @submit.prevent="xem">
-        <div class="tc-hang">
-          <label class="tc-ten">Họ và tên<input v-model="nhap.ten" type="text" maxlength="60" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Lan" /></label>
-          <fieldset class="tc-seg-group">
-            <legend>Giới tính</legend>
-            <div class="tc-seg">
-              <label v-for="g in ['nam', 'nữ']" :key="g" :class="{ on: nhap.gioi === g }">
-                <input v-model="nhap.gioi" type="radio" name="gioi" :value="g" />
-                <span>{{ g === "nam" ? "Nam" : "Nữ" }}</span>
-              </label>
-            </div>
-          </fieldset>
+
+      <figure class="tc-o-art">
+        <div class="tc-mural-frame yi-art-mat">
+          <img
+            src="/art/bich-hoa-tinh-ban.webp"
+            alt="Bích họa Thiên bàn Thập Nhị Cung"
+            class="tc-mural-img"
+            loading="eager"
+            decoding="async"
+          />
+          <svg class="tc-astrolabe" viewBox="0 0 280 280" aria-hidden="true" focusable="false">
+            <circle cx="140" cy="140" r="126" fill="none" stroke="currentColor" stroke-width="0.9" />
+            <circle cx="140" cy="140" r="96" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 6" />
+            <circle cx="140" cy="140" r="56" fill="none" stroke="currentColor" stroke-width="0.9" />
+            <g stroke="currentColor" stroke-width="0.65" opacity="0.65">
+              <line x1="140" y1="14" x2="140" y2="266" />
+              <line x1="14" y1="140" x2="266" y2="140" />
+              <line x1="51" y1="51" x2="229" y2="229" />
+              <line x1="229" y1="51" x2="51" y2="229" />
+            </g>
+            <circle cx="140" cy="44" r="3" fill="var(--read-vermilion)" />
+          </svg>
         </div>
-        <p class="tc-nhan">Ngày giờ sinh</p>
-        <ONgaySinh v-model="nhap.sinh" @loi="(l) => (loiSinh = l)" @ngay="(n) => (ngayDangGo = n)" />
-        <GioDongHo :sinh="nhap.sinh" chi-nho />
-        <p v-if="vuaDien" class="tc-phu" role="status">Đã điền {{ vuaDien }} theo kết quả tìm giờ sinh. Bấm “Xem lá số” để mở lá số giờ này.</p>
-        <p v-if="baoLoi" role="alert" class="tc-loi">{{ baoLoi }}</p>
-        <div class="tc-nut">
-          <button type="submit" class="chinh">Xem lá số</button>
-          <button v-if="nhapLai" type="button" class="tc-thoi" @click="nhapLai = false">Thôi</button>
-          <button type="button" class="link tc-link-right" @click="viecNhanh?.openTask('quiz', { ngay: ngayDangGo, gioi: nhap.gioi })">Không nhớ giờ sinh?</button>
-        </div>
-        <p v-if="!isAuthenticated" class="tc-phu">Ngày sinh được gửi lên máy chủ để tính rồi thôi, không lưu lại. Hồ sơ chỉ nằm trên máy của bạn.</p>
-      </form>
+        <figcaption class="tc-mural-cap">Thiên bàn Thập Nhị Cung · Tam phương tứ chính</figcaption>
+      </figure>
     </section>
 
     <div v-else ref="oKetQua" class="tc-kq">
-      <div class="tc-dau">
-        <div class="tc-dau-title-wrap">
-          <svg class="tc-seal" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-            <rect x="1.5" y="1.5" width="37" height="37" rx="5" fill="var(--read-vermilion-soft)" stroke="currentColor" stroke-width="1.8" />
-            <rect x="4.5" y="4.5" width="31" height="31" rx="3" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.55" />
-            <text x="20" y="17.8" text-anchor="middle" font-size="8.2" font-weight="800" fill="currentColor">MỆNH</text>
-            <text x="20" y="28.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="currentColor">BÀN</text>
-          </svg>
-          <h2 class="tc-kq-title">Lá số của {{ personLabel(activePerson) }}</h2>
+      <div class="tc-dau yi-corners" :class="{ 'tc-dau-diptych': !!ketQua }">
+        <button
+          v-if="ketQua"
+          type="button"
+          class="tc-portrait-btn yi-art-mat"
+          :aria-label="`Ngắm họa đồ chủ tinh ${chuTinhMenh.ten}`"
+          @click="tranhDangXem = chuTinhMenh"
+        >
+          <img
+            :src="chuTinhMenh.image"
+            :alt="`Họa đồ ${chuTinhMenh.ten}`"
+            class="tc-portrait-img"
+            loading="eager"
+            decoding="async"
+          />
+          <span class="tc-portrait-tag">HỌA ĐỒ MỆNH</span>
+        </button>
+
+        <div class="tc-dau-main">
+          <div class="tc-dau-top">
+            <div class="tc-dau-title-wrap">
+              <svg class="tc-seal" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                <rect x="1.5" y="1.5" width="37" height="37" rx="5" fill="var(--read-vermilion-soft)" stroke="currentColor" stroke-width="1.8" />
+                <rect x="4.5" y="4.5" width="31" height="31" rx="3" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.55" />
+                <text x="20" y="17.8" text-anchor="middle" font-size="8.2" font-weight="800" fill="currentColor">MỆNH</text>
+                <text x="20" y="28.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="currentColor">BÀN</text>
+              </svg>
+              <div>
+                <p class="tc-dau-kicker">BẢN ĐỒ KHÍ CHẤT &amp; ĐẠI VẬN</p>
+                <h2 class="tc-kq-title">Lá số của {{ personLabel(activePerson) }}</h2>
+              </div>
+            </div>
+            <ActivePersonBar v-if="isAuthenticated" />
+            <button v-else type="button" class="tc-doi-ngay" @click="nhapLai = true">Xem ngày sinh khác</button>
+          </div>
+
+          <div v-if="ketQua" class="tc-dau-star">
+            <p class="tc-star-line">
+              <b>Chủ tinh cung Mệnh: {{ chuTinhMenh.phuTinh || chuTinhMenh.ten }}</b>
+              <span> — {{ chuTinhMenh.danhHieu }}</span>
+            </p>
+            <button type="button" class="tc-star-open" @click="tranhDangXem = chuTinhMenh">
+              Ngắm họa đồ &amp; hai mặt sáng tối →
+            </button>
+          </div>
+
+          <GioDongHo v-if="!isAuthenticated" :sinh="activePerson?.birth_datetime_local || ''" />
         </div>
-        <ActivePersonBar v-if="isAuthenticated" />
-        <button v-else type="button" class="tc-doi-ngay" @click="nhapLai = true">Xem ngày sinh khác</button>
-        <GioDongHo v-if="!isAuthenticated" :sinh="activePerson?.birth_datetime_local || ''" />
       </div>
       <p v-if="dangTai" class="tc-cho" role="status">Đang xếp sao và mở sách, chừng vài giây…</p>
       <p v-else-if="hong" role="alert" class="tc-loi">{{ hong }} <button type="button" @click="tai">Thử lại</button></p>
@@ -204,7 +255,9 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           :tom-tat="ketQua.tom_tat_doi_thuong"
           :ten="personLabel(activePerson)"
           :sinh="sinhHien"
+          :muoi-hai="ketQua.muoi_hai_cung"
           @xem-cung="docCung"
+          @xem-tranh="(t) => (tranhDangXem = t)"
         />
 
         <PheuMoKhoa
@@ -226,16 +279,21 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
       </template>
     </div>
 
+    <HopTranhSao :tranh="tranhDangXem" @close="tranhDangXem = null" />
     <QuickTasksPanel ref="viecNhanh" />
   </div>
 </template>
 
 <style scoped>
+@keyframes yiOrbitSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
 .tc {
   display: flex;
   flex-direction: column;
   gap: 28px;
-  max-width: 960px;
+  max-width: 1020px;
   margin: 0 auto;
   background: transparent;
   line-height: 1.65;
@@ -244,38 +302,105 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 .tc-o {
   position: relative;
   overflow: hidden;
-  padding: clamp(24px, 4vw, 40px);
-  border-radius: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.88fr);
+  align-items: stretch;
+  gap: clamp(20px, 2.8vw, 34px);
+  padding: clamp(20px, 2.8vw, 30px) clamp(22px, 3.2vw, 36px);
+  border-radius: 18px;
   border: 1px solid var(--read-border-strong);
   background:
-    radial-gradient(ellipse 60% 55% at 96% 12%, var(--read-cite-bg), transparent 70%),
-    linear-gradient(180deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
+    var(--read-chiaroscuro),
+    radial-gradient(ellipse 65% 60% at 6% 10%, var(--read-vermilion-soft), transparent 62%),
+    linear-gradient(160deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
   box-shadow: var(--read-shadow-card);
 }
-.tc-watermark {
+.tc-o-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.tc-o-art {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+.tc-mural-frame {
+  position: relative;
+  padding: 9px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.tc-mural-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 45%;
+  border-radius: 8px;
+}
+.tc-astrolabe {
   position: absolute;
-  top: -36px;
-  right: -36px;
-  width: 280px;
-  height: 280px;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
   color: var(--read-han);
-  opacity: 0.14;
+  opacity: 0.28;
   pointer-events: none;
-  z-index: 0;
+  animation: yiOrbitSlow 80s linear infinite;
+}
+.tc-mural-cap {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--read-text-dim);
+}
+.tc-eyebrow {
+  margin: 0 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--read-han);
+}
+.tc-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  background: var(--read-vermilion);
+  flex: none;
 }
 .tc-intro {
   position: relative;
   z-index: 1;
-  margin-bottom: 26px;
+  margin-bottom: 16px;
   max-width: 58ch;
+}
+.tc-form {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
 }
 .tc-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 4.4vw, 3.15rem);
+  font-size: clamp(2.15rem, 4.1vw, 3.05rem);
   font-weight: 800;
   letter-spacing: -0.025em;
-  line-height: 1.08;
+  line-height: 1.06;
   color: var(--read-heading);
 }
 .tc-rule-double {
@@ -506,20 +631,86 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 18px;
-  padding: clamp(18px, 3vw, 24px) clamp(20px, 3vw, 28px);
-  border-radius: 14px;
+  gap: 14px 20px;
+  padding: clamp(18px, 3vw, 26px) clamp(20px, 3vw, 28px);
+  border-radius: 16px;
   border: 1px solid var(--read-border-strong);
   background:
-    radial-gradient(ellipse 65% 80% at 0% 0%, var(--read-cite-bg), transparent 65%),
-    linear-gradient(180deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
+    var(--read-chiaroscuro),
+    radial-gradient(ellipse 65% 80% at 0% 0%, var(--read-vermilion-soft), transparent 62%),
+    linear-gradient(160deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
   box-shadow: var(--read-shadow-card);
+}
+.tc-dau-diptych {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 22px 26px;
+}
+.tc-dau button.tc-portrait-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  width: 128px;
+  min-height: 0;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--read-art-mat);
+  border: 1px solid var(--read-border-strong);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 200ms var(--ease-out-quart), border-color 200ms var(--ease-out-quart);
+}
+.tc-dau button.tc-portrait-btn:hover,
+.tc-dau button.tc-portrait-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--read-han);
+  outline: none;
+}
+.tc-portrait-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.tc-portrait-tag {
+  display: block;
+  padding: 2px 4px 1px;
+  color: var(--read-han);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+  white-space: nowrap;
+}
+.tc-dau-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+}
+.tc-dau-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
 }
 .tc-dau-title-wrap {
   display: flex;
   align-items: center;
   gap: 14px;
   min-width: 0;
+}
+.tc-dau-kicker {
+  margin: 0 0 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--read-han);
 }
 .tc-seal {
   width: 40px;
@@ -531,11 +722,47 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 .tc-kq-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+  font-size: clamp(1.8rem, 3.4vw, 2.45rem);
   font-weight: 800;
   letter-spacing: -0.02em;
-  line-height: 1.12;
+  line-height: 1.1;
   color: var(--read-heading);
+}
+.tc-dau-star {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--read-border);
+}
+.tc-star-line {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.tc-star-line b {
+  color: var(--read-heading);
+  font-weight: 700;
+}
+.tc-dau button.tc-star-open {
+  min-height: 36px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--read-han);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tc-dau button.tc-star-open:hover {
+  color: var(--read-heading);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .tc-chuyen {
   padding: 20px 0;
@@ -578,17 +805,66 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
   gap: 20px;
   padding: 4px 0 22px;
 }
+@media (max-width: 859px) {
+  .tc-o {
+    grid-template-columns: 1fr;
+  }
+  .tc-o-art {
+    order: -1;
+  }
+  .tc-mural-img {
+    aspect-ratio: 16 / 9;
+    max-height: 210px;
+    object-position: center 42%;
+  }
+  .tc-astrolabe {
+    display: none;
+  }
+}
 @media (max-width: 560px) {
-  .tc-watermark {
-    width: 190px;
-    height: 190px;
-    top: -42px;
-    right: -46px;
-    opacity: 0.11;
+  .tc-dau-diptych {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .tc-dau button.tc-portrait-btn {
+    width: 128px;
+    padding: 5px;
+    gap: 4px;
+    margin-inline: auto;
+  }
+  .tc-portrait-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    padding: 2px 3px 1px;
+  }
+  .tc-dau-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .tc-dau-title-wrap {
+    justify-content: center;
+  }
+  .tc-dau-top .tc-doi-ngay {
+    width: 100%;
+    text-align: center;
+  }
+  .tc-dau-star {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .tc-dau button.tc-star-open {
+    white-space: normal;
   }
   .tc-seal {
     width: 36px;
     height: 36px;
+  }
+  .tc-kq-title {
+    font-size: 1.6rem;
   }
   .tc-seg {
     display: grid;
@@ -608,15 +884,20 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .tc-astrolabe {
+    animation: none;
+  }
   .tc-ten input,
   .tc-seg label,
   .tc-nut button,
-  .tc-dau button {
+  .tc-dau button,
+  .tc-portrait-btn {
     transition: none;
   }
   .tc button.chinh:hover,
   .tc-nut button:active,
-  .tc-dau button:active {
+  .tc-dau button:active,
+  .tc-portrait-btn:hover {
     transform: none;
   }
 }

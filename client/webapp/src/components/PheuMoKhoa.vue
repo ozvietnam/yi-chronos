@@ -139,13 +139,31 @@ function onNapXong() {
 
 <template>
   <section class="pmk" aria-label="Đọc sâu và mở khóa">
-    <div class="pmk-teaser">
+    <div class="pmk-teaser yi-corners">
       <div class="pmk-teaser-head">
+        <div class="pmk-book-cover yi-art-mat" aria-hidden="true">
+          <img
+            src="/art/bich-hoa-dai-van.webp"
+            alt=""
+            class="pmk-book-img"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="pmk-book-spine"></span>
+          <span class="pmk-book-tag">10 CHƯƠNG</span>
+        </div>
+
         <div class="pmk-teaser-copy">
+          <p class="pmk-teaser-kicker">ẤN PHẨM IN RIÊNG THEO LÁ SỐ</p>
           <h3>Sổ Tay Vận Hành Lá Số Của {{ ten }}</h3>
           <p>Xem trước mục lục 10 chương và đọc thử miễn phí Phần 1 từ đúng lá số của bạn.</p>
+          <ul class="pmk-badges" aria-label="Điểm nổi bật">
+            <li>10 chương chuyên sâu</li>
+            <li>Đối chiếu nguyên văn</li>
+            <li>Xuất sách PDF riêng</li>
+          </ul>
         </div>
-        <button type="button" class="pmk-btn-outline" @click="batDocThu">
+        <button type="button" class="pmk-btn-outline pmk-teaser-cta" @click="batDocThu">
           <BookOpen :size="16" />
           {{ moDocThu ? "Thu gọn bản thử" : "Đọc thử Phần 1" }}
         </button>
@@ -193,7 +211,8 @@ function onNapXong() {
         </button>
       </article>
 
-      <article class="pmk-tier pmk-tier-hot">
+      <article class="pmk-tier pmk-tier-hot yi-corners">
+        <span class="pmk-hot-seal">ẤN PHẨM TRỌN ĐỜI</span>
         <div class="pmk-price"><span>Trọn bộ 10 chương</span><strong>99 xu</strong></div>
         <h4>Sổ tay đời người và PDF</h4>
         <p>Phân tích sâu trọn lá số: bốn trụ, các thế sao, 8 chặng đại vận, 5 năm tới và tải <b>sách PDF</b> mang tên bạn.</p>
@@ -254,35 +273,95 @@ function onNapXong() {
   gap: 20px;
 }
 .pmk-teaser {
-  padding: 20px 24px;
-  border-radius: 14px;
+  padding: 22px 24px;
+  border-radius: 16px;
   border: 1px solid var(--read-border-strong);
   background:
-    radial-gradient(ellipse 60% 80% at 100% 0%, var(--read-cite-bg), transparent 70%),
-    var(--read-surface);
+    var(--read-chiaroscuro),
+    radial-gradient(ellipse 60% 80% at 0% 0%, var(--read-vermilion-soft), transparent 62%),
+    linear-gradient(160deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
   box-shadow: var(--read-shadow-card);
 }
 .pmk-teaser-head {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px 20px;
+  gap: 18px 22px;
+}
+.pmk-book-cover {
+  position: relative;
+  width: 104px;
+  padding: 5px;
+  border-radius: 8px 10px 10px 8px;
+  overflow: hidden;
+  flex: none;
+}
+.pmk-book-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 480 / 519;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.pmk-book-spine {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(243, 201, 91, 0.72), rgba(243, 201, 91, 0.2), rgba(243, 201, 91, 0.72));
+  pointer-events: none;
+}
+.pmk-book-tag {
+  display: block;
+  margin-top: 5px;
+  padding: 1px 2px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--read-han);
 }
 .pmk-teaser-copy {
   max-width: 58ch;
+  min-width: 0;
+}
+.pmk-teaser-kicker {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--read-han);
 }
 .pmk-teaser-head h3 {
   margin: 0 0 6px;
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.28rem;
+  font-weight: 800;
   color: var(--read-heading);
 }
 .pmk-teaser-head p {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   color: var(--read-text-soft);
+}
+.pmk-badges {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pmk-badges li {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border);
+  background: var(--read-cite-bg);
+  color: var(--read-heading);
+  font-size: 0.76rem;
+  font-weight: 600;
 }
 .pmk-preview {
   display: grid;
@@ -370,11 +449,12 @@ function onNapXong() {
   }
 }
 .pmk-tier {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 22px 20px;
-  border-radius: 14px;
+  border-radius: 16px;
   border: 1px solid var(--read-border);
   background: var(--read-surface);
   box-shadow: var(--read-shadow-card);
@@ -388,7 +468,22 @@ function onNapXong() {
 .pmk-tier-hot {
   border: 1.5px solid var(--read-rule);
   background:
-    linear-gradient(165deg, var(--read-cite-bg) 0%, var(--read-surface-elevated) 55%, var(--read-vermilion-soft) 100%);
+    var(--read-chiaroscuro),
+    radial-gradient(ellipse 80% 60% at 50% 0%, var(--read-vermilion-soft), transparent 68%),
+    linear-gradient(168deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
+  box-shadow: var(--read-shadow-card), inset 0 1px 0 rgba(255, 240, 200, 0.18);
+}
+.pmk-hot-seal {
+  align-self: flex-start;
+  padding: 3px 9px;
+  margin-bottom: -4px;
+  border-radius: 4px;
+  border: 1px solid var(--read-vermilion);
+  background: var(--read-vermilion-soft);
+  color: var(--read-vermilion-text);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
 }
 .pmk-price {
   display: flex;
@@ -599,6 +694,18 @@ g.hot .pmk-svg-top {
   font-size: 0.875rem;
   line-height: 1.45;
   color: var(--read-text-soft);
+}
+@media (max-width: 719px) {
+  .pmk-teaser-head {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+  .pmk-book-cover {
+    width: 80px;
+  }
+  .pmk-teaser-cta {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
 }
 @media (max-width: 560px) {
   .pmk-teaser { padding: 18px; }
