@@ -24,22 +24,31 @@ const menuOpen = ref(false);
 const ocrPct = computed(() => {
   if (props.activeJob?.progress) {
     const { current, total } = props.activeJob.progress;
-    return total > 0 ? Math.round((current / total) * 100) : 0;
+    const raw = total > 0 ? Math.round((current / total) * 100) : 0;
+    return Math.min(100, Math.max(0, raw));
   }
-  return props.book.progress?.ocr_pct || 0;
+  return Math.min(100, Math.max(0, Math.round(props.book.progress?.ocr_pct || 0)));
 });
 
 const ocrText = computed(() => {
   if (props.activeJob?.progress) {
     const { current, total } = props.activeJob.progress;
-    return `OCR đang chạy: ${current}/${total}`;
+    return `Đang quét OCR: ${current}/${total}`;
   }
   const done = props.book.progress?.ocr_pages_done || 0;
   const total = props.book.progress?.ocr_pages_total || props.book.page_count || 0;
-  return total > 0 ? `OCR: ${done}/${total} trang` : "OCR: chưa scan";
+  return total > 0 ? `Quét OCR: ${done}/${total} trang` : "Quét OCR: chưa quét";
 });
 
-const transPct = computed(() => props.book.progress?.translation_pct || 0);
+const transPct = computed(() =>
+  Math.min(100, Math.max(0, Math.round(props.book.progress?.translation_pct || 0)))
+);
+
+const hasDichLai = computed(() => Boolean(props.book.has_dich_lai));
+const dichLaiLabel = computed(() => {
+  const count = props.book.dich_lai_pages_count;
+  return count > 0 ? `Đã hiệu đính chữ Hán (${count} trang)` : "Đã hiệu đính chữ Hán";
+});
 
 const transText = computed(() => {
   const done = props.book.progress?.translation_lines_done || 0;
@@ -88,7 +97,7 @@ function toggleMenu(e) {
       </div>
       <div v-if="hasActiveJob" class="cover-overlay">
         <span class="overlay-spinner">🔍</span>
-        <span class="overlay-label">Đang OCR…</span>
+        <span class="overlay-label">Đang quét OCR…</span>
       </div>
     </div>
 
@@ -102,8 +111,13 @@ function toggleMenu(e) {
       </div>
 
       <!-- Stage badge -->
-      <div :class="stageBadgeClass">
-        🏷️ Stage {{ book.stage }}: {{ book.stage_label }}
+      <div class="badge-row">
+        <div :class="stageBadgeClass">
+          Bước {{ book.stage }}: {{ book.stage_label }}
+        </div>
+        <div v-if="hasDichLai" class="dich-lai-badge">
+          {{ dichLaiLabel }}
+        </div>
       </div>
 
       <!-- Progress bars -->
@@ -133,9 +147,9 @@ function toggleMenu(e) {
           type="button"
           class="btn-open"
           @click.stop="handleOpen"
-          :title="book.progress?.ocr_pct > 0 ? 'Mở để dịch' : 'Cần OCR trước'"
+          :title="book.progress?.ocr_pct > 0 ? 'Mở để đọc và dịch' : 'Cần quét OCR trước'"
         >
-          📖 Mở để dịch
+          📖 Mở đọc & dịch
         </button>
         <div class="menu-wrap">
           <button
@@ -144,7 +158,7 @@ function toggleMenu(e) {
             @click="toggleMenu"
             :aria-expanded="menuOpen"
             aria-haspopup="true"
-            title="Thêm hành động"
+            title="Thêm thao tác"
           >
             ⋯
           </button>
@@ -153,18 +167,18 @@ function toggleMenu(e) {
               📋 Lập kế hoạch dịch
             </button>
             <button type="button" @click="handleMenu('ocr', $event)">
-              🔍 Đặt scan OCR (skip plan)
+              🔍 Đặt quét OCR (bỏ qua lập kế hoạch)
             </button>
             <hr />
             <button type="button" @click="handleMenu('cover', $event)">
-              🖼️ Đổi cover
+              🖼️ Đổi ảnh bìa
             </button>
             <button type="button" @click="handleMenu('metadata', $event)">
-              ✏️ Sửa metadata
+              ✏️ Sửa thông tin sách
             </button>
             <hr />
             <button type="button" class="menu-danger" @click="handleMenu('delete', $event)">
-              🗑️ Xoá sách
+              🗑️ Xóa sách
             </button>
           </div>
         </div>
@@ -177,8 +191,8 @@ function toggleMenu(e) {
 .book-card {
   display: flex;
   flex-direction: column;
-  background: var(--card-bg, #1a1226);
-  border: 1px solid var(--card-border, rgba(168, 124, 255, 0.18));
+  background: var(--read-surface, #221b14);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.22));
   border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
@@ -188,18 +202,18 @@ function toggleMenu(e) {
 
 .book-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(168, 124, 255, 0.5);
-  box-shadow: 0 8px 24px rgba(74, 38, 142, 0.35);
+  border-color: var(--read-rule, #c9a14a);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
 }
 
 .book-card.has-job {
-  border-color: rgba(255, 200, 100, 0.5);
+  border-color: rgba(232, 201, 90, 0.6);
   animation: pulse 2.5s ease-in-out infinite;
 }
 
 @keyframes pulse {
-  0%, 100% { box-shadow: 0 4px 12px rgba(255, 200, 100, 0.15); }
-  50% { box-shadow: 0 4px 24px rgba(255, 200, 100, 0.35); }
+  0%, 100% { box-shadow: 0 4px 12px rgba(232, 201, 90, 0.14); }
+  50% { box-shadow: 0 4px 24px rgba(232, 201, 90, 0.3); }
 }
 
 /* Cover */
@@ -207,7 +221,7 @@ function toggleMenu(e) {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
-  background: #15101e;
+  background: #17120e;
   overflow: hidden;
 }
 
@@ -277,20 +291,27 @@ function toggleMenu(e) {
   margin: 0;
   font-size: 0.98rem;
   line-height: 1.3;
-  color: #f5f0ff;
+  color: var(--read-heading, #f3e6c8);
   font-weight: 600;
 }
 
 .card-title-zh {
   font-size: 0.85rem;
-  color: rgba(200, 180, 240, 0.85);
+  color: var(--read-han, #d9b977);
   font-family: "Source Han Serif SC", "Songti SC", serif;
 }
 
 .card-meta {
   font-size: 0.78rem;
-  color: rgba(220, 200, 240, 0.65);
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.72));
   margin-bottom: 0.2rem;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
 }
 
 .stage-badge {
@@ -299,17 +320,29 @@ function toggleMenu(e) {
   font-size: 0.72rem;
   padding: 0.18rem 0.55rem;
   border-radius: 999px;
-  background: rgba(168, 124, 255, 0.18);
-  color: #d8c7ff;
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  color: var(--read-han, #d9b977);
   font-weight: 500;
 }
 
-.stage-badge.stage-1 { background: rgba(120, 120, 120, 0.25); color: #c0c0c0; }
-.stage-badge.stage-2 { background: rgba(80, 140, 220, 0.22); color: #a3c8ff; }
-.stage-badge.stage-3 { background: rgba(100, 180, 200, 0.22); color: #a8e0e8; }
-.stage-badge.stage-4 { background: rgba(255, 180, 60, 0.22); color: #ffd88a; }
-.stage-badge.stage-5 { background: rgba(168, 124, 255, 0.25); color: #e0c8ff; }
-.stage-badge.stage-6 { background: rgba(80, 200, 130, 0.25); color: #9cf0bf; }
+.stage-badge.stage-1 { background: rgba(160, 148, 130, 0.2); color: #d1c4b0; }
+.stage-badge.stage-2 { background: rgba(91, 175, 168, 0.2); color: #a7ddd6; }
+.stage-badge.stage-3 { background: rgba(108, 168, 146, 0.22); color: #b4e0cf; }
+.stage-badge.stage-4 { background: rgba(201, 161, 74, 0.22); color: #f0d38c; }
+.stage-badge.stage-5 { background: rgba(184, 118, 84, 0.24); color: #f0bfa0; }
+.stage-badge.stage-6 { background: rgba(125, 178, 132, 0.24); color: #b8e3bc; }
+
+.dich-lai-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  background: var(--read-note-bg, rgba(141, 178, 148, 0.14));
+  border: 1px solid rgba(169, 200, 160, 0.35);
+  color: var(--read-note-accent, #a9c8a0);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 
 /* Progress */
 .progress-section {
@@ -347,20 +380,20 @@ function toggleMenu(e) {
 }
 
 .progress-bar.progress-trans {
-  background: linear-gradient(90deg, #a87cff, #7d52d8);
+  background: linear-gradient(90deg, #88b594, #5d9471);
 }
 
 .progress-pct {
   font-variant-numeric: tabular-nums;
   font-weight: 600;
-  min-width: 2.5em;
+  min-width: 2.8em;
   text-align: right;
-  color: #e0d3ff;
+  color: var(--read-heading, #f3e6c8);
 }
 
 .progress-label {
   font-size: 0.7rem;
-  color: rgba(200, 180, 240, 0.55);
+  color: var(--read-text-faint, rgba(233, 220, 198, 0.55));
   padding-left: 1.4rem;
   margin-bottom: 0.2rem;
 }
@@ -376,17 +409,18 @@ function toggleMenu(e) {
   flex: 1;
   padding: 0.5rem 0.8rem;
   border-radius: 8px;
-  border: 1px solid rgba(168, 124, 255, 0.5);
-  background: rgba(168, 124, 255, 0.18);
-  color: #e8d8ff;
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.45));
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.14));
+  color: var(--read-heading, #f3e6c8);
   font-weight: 600;
   font-size: 0.85rem;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .btn-open:hover {
-  background: rgba(168, 124, 255, 0.35);
+  background: rgba(201, 161, 74, 0.28);
+  border-color: var(--read-rule, #c9a14a);
 }
 
 .menu-wrap {
@@ -399,7 +433,7 @@ function toggleMenu(e) {
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.06);
-  color: #e8d8ff;
+  color: var(--read-heading, #f3e6c8);
   font-weight: 700;
   cursor: pointer;
   font-size: 1rem;
@@ -413,9 +447,9 @@ function toggleMenu(e) {
   position: absolute;
   right: 0;
   bottom: calc(100% + 6px);
-  min-width: 180px;
-  background: #2a1f3a;
-  border: 1px solid rgba(168, 124, 255, 0.35);
+  min-width: 215px;
+  background: var(--read-bg-soft, #241d16);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.35));
   border-radius: 8px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   z-index: 10;
@@ -427,7 +461,7 @@ function toggleMenu(e) {
 .menu-dropdown button {
   background: transparent;
   border: none;
-  color: #e8d8ff;
+  color: var(--read-text, #e9dcc6);
   text-align: left;
   padding: 0.5rem 0.9rem;
   font-size: 0.83rem;
@@ -435,7 +469,7 @@ function toggleMenu(e) {
 }
 
 .menu-dropdown button:hover {
-  background: rgba(168, 124, 255, 0.2);
+  background: rgba(201, 161, 74, 0.18);
 }
 
 .menu-dropdown hr {
@@ -445,10 +479,10 @@ function toggleMenu(e) {
 }
 
 .menu-dropdown .menu-danger {
-  color: #ff9aa0;
+  color: #f09c8d;
 }
 
 .menu-dropdown .menu-danger:hover {
-  background: rgba(255, 100, 100, 0.18);
+  background: rgba(196, 86, 61, 0.2);
 }
 </style>
