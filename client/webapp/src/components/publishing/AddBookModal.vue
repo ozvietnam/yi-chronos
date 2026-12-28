@@ -49,11 +49,11 @@ function pickFile() {
 async function handleFile(file) {
   if (!file) return;
   if (!file.name.toLowerCase().endsWith(".pdf")) {
-    error.value = "Chỉ chấp nhận file PDF";
+    error.value = "Chỉ chấp nhận tệp PDF";
     return;
   }
   if (file.size > 200 * 1024 * 1024) {
-    error.value = "File > 200 MB";
+    error.value = "Tệp > 200 MB";
     return;
   }
   uploading.value = true;
@@ -67,7 +67,7 @@ async function handleFile(file) {
     });
     const d = await r.json();
     if (!r.ok) {
-      error.value = d.detail || "Upload thất bại";
+      error.value = d.detail || "Tải lên thất bại";
       return;
     }
     tempId.value = d.temp_id;
@@ -126,7 +126,7 @@ async function finalize() {
     });
     const d = await r.json();
     if (!r.ok) {
-      error.value = d.detail || "Finalize thất bại";
+      error.value = d.detail || "Hoàn tất thêm sách thất bại";
       return;
     }
     emit("added", d.book);
@@ -165,8 +165,8 @@ function back() {
       <div class="modal-body">
         <!-- ─── Step 1: Upload ─── -->
         <div v-if="step === 1">
-          <h3>Bước 1: Tải lên file PDF</h3>
-          <p class="step-help">Drag-and-drop hoặc click để chọn file (.pdf, max 200 MB)</p>
+          <h3>Bước 1: Tải lên tệp PDF</h3>
+          <p class="step-help">Kéo thả hoặc nhấn để chọn tệp (.pdf, tối đa 200 MB)</p>
 
           <div
             class="dropzone"
@@ -185,11 +185,11 @@ function back() {
             />
             <div v-if="uploading">
               <div class="spinner">⏳</div>
-              <p>Đang tải lên + extract metadata...</p>
+              <p>Đang tải lên và tách thông tin sách...</p>
             </div>
             <div v-else>
               <div class="dropzone-icon">📄</div>
-              <p>Kéo file PDF vào đây, hoặc <strong>click để chọn</strong></p>
+              <p>Kéo tệp PDF vào đây, hoặc <strong>nhấn để chọn</strong></p>
               <p class="hint">Hỗ trợ PDF Trung văn / Hán Nôm / Việt</p>
             </div>
           </div>
@@ -197,12 +197,12 @@ function back() {
 
         <!-- ─── Step 2: Metadata ─── -->
         <div v-if="step === 2">
-          <h3>Bước 2: Metadata sách</h3>
-          <p class="step-help">Sửa lại nếu cần. Đã auto-fill từ PDF metadata.</p>
+          <h3>Bước 2: Thông tin sách</h3>
+          <p class="step-help">Sửa lại nếu cần. Đã tự điền sẵn từ thông tin tệp PDF.</p>
 
           <div class="form-row preview-row">
             <div class="cover-preview">
-              <img v-if="coverUrl" :src="coverUrl" alt="Cover preview" />
+              <img v-if="coverUrl" :src="coverUrl" alt="Xem trước bìa sách" />
             </div>
             <div class="meta-summary">
               <p><strong>Trang:</strong> {{ suggested?.page_count || "?" }}</p>
@@ -213,7 +213,7 @@ function back() {
 
           <div class="form-row">
             <label>
-              ID sách (slug, dùng làm folder name) *
+              Mã sách (tên thư mục không dấu) *
               <input
                 v-model="form.book_id"
                 type="text"
@@ -274,7 +274,7 @@ function back() {
           <div class="form-row">
             <label>
               Ghi chú
-              <textarea v-model="form.notes" rows="2" placeholder="Source, edition, lý do thêm..."></textarea>
+              <textarea v-model="form.notes" rows="2" placeholder="Nguồn bản in, ấn bản, lý do thêm..."></textarea>
             </label>
           </div>
         </div>
@@ -286,7 +286,7 @@ function back() {
 
           <div class="confirm-grid">
             <div class="cover-preview-large">
-              <img v-if="coverUrl" :src="coverUrl" alt="Cover preview" />
+              <img v-if="coverUrl" :src="coverUrl" alt="Xem trước bìa sách" />
             </div>
             <dl class="confirm-meta">
               <dt>ID sách</dt><dd><code>{{ form.book_id }}</code></dd>
@@ -339,7 +339,7 @@ function back() {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 8, 25, 0.75);
+  background: rgba(14, 10, 7, 0.78);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -349,8 +349,8 @@ function back() {
 }
 
 .modal {
-  background: #1f1530;
-  border: 1px solid rgba(168, 124, 255, 0.3);
+  background: var(--read-surface, #221b14);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.3));
   border-radius: 12px;
   max-width: 720px;
   width: 100%;
@@ -365,7 +365,7 @@ function back() {
   display: flex;
   align-items: center;
   padding: 1rem 1.5rem;
-  border-bottom: 1px solid rgba(168, 124, 255, 0.18);
+  border-bottom: 1px solid var(--read-border, rgba(201, 161, 74, 0.2));
   gap: 1rem;
 }
 
@@ -373,7 +373,7 @@ function back() {
   margin: 0;
   flex: 1;
   font-size: 1.15rem;
-  color: #f0e6ff;
+  color: var(--read-heading, #f3e6c8);
 }
 
 .step-indicator {
@@ -386,26 +386,26 @@ function back() {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(220, 200, 240, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.65));
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.8rem;
   font-weight: 600;
-  border: 1px solid rgba(168, 124, 255, 0.25);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.25));
 }
 
 .step-indicator .active {
-  background: linear-gradient(135deg, #a87cff, #7d52d8);
-  color: white;
+  background: linear-gradient(135deg, #c9a14a, #a67c2e);
+  color: #1c140a;
   border-color: transparent;
 }
 
 .step-indicator .done {
-  background: rgba(80, 200, 130, 0.3);
-  color: #9cf0bf;
-  border-color: rgba(80, 200, 130, 0.5);
+  background: var(--read-note-bg, rgba(141, 178, 148, 0.24));
+  color: var(--read-note-accent, #a9c8a0);
+  border-color: rgba(169, 200, 160, 0.5);
 }
 
 .step-line {
@@ -416,13 +416,13 @@ function back() {
 }
 
 .step-line.done {
-  background: rgba(80, 200, 130, 0.6);
+  background: rgba(169, 200, 160, 0.6);
 }
 
 .close-btn {
   background: transparent;
   border: none;
-  color: rgba(220, 200, 240, 0.5);
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.6));
   font-size: 1.8rem;
   cursor: pointer;
   width: 30px;
@@ -431,7 +431,7 @@ function back() {
 }
 
 .close-btn:hover {
-  color: white;
+  color: var(--read-heading, #f3e6c8);
 }
 
 .modal-body {
@@ -442,30 +442,30 @@ function back() {
 
 .modal-body h3 {
   margin: 0 0 0.4rem;
-  color: #e0d3ff;
+  color: var(--read-heading, #f3e6c8);
   font-size: 1rem;
 }
 
 .step-help {
-  color: rgba(220, 200, 240, 0.7);
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.72));
   font-size: 0.85rem;
   margin: 0 0 1rem;
 }
 
 /* Dropzone */
 .dropzone {
-  border: 2px dashed rgba(168, 124, 255, 0.4);
+  border: 2px dashed rgba(201, 161, 74, 0.4);
   border-radius: 12px;
   padding: 2.5rem 1.5rem;
   text-align: center;
   cursor: pointer;
-  background: rgba(168, 124, 255, 0.04);
-  transition: all 0.15s ease;
+  background: rgba(201, 161, 74, 0.05);
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 }
 
 .dropzone:hover, .dropzone.active {
-  border-color: rgba(168, 124, 255, 0.8);
-  background: rgba(168, 124, 255, 0.12);
+  border-color: var(--read-rule, #c9a14a);
+  background: rgba(201, 161, 74, 0.12);
 }
 
 .dropzone.uploading {
@@ -480,7 +480,7 @@ function back() {
 
 .dropzone .hint {
   font-size: 0.78rem;
-  color: rgba(220, 200, 240, 0.5);
+  color: var(--read-text-faint, rgba(233, 220, 198, 0.55));
   margin-top: 0.4rem;
 }
 
@@ -509,16 +509,16 @@ function back() {
   display: flex;
   flex-direction: column;
   font-size: 0.82rem;
-  color: #d8c7ff;
+  color: var(--read-han, #d9b977);
   font-weight: 500;
   gap: 0.3rem;
 }
 
 .form-row input, .form-row select, .form-row textarea {
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(168, 124, 255, 0.2);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.25));
   border-radius: 6px;
-  color: white;
+  color: var(--read-text, #e9dcc6);
   padding: 0.5rem 0.7rem;
   font-size: 0.9rem;
   font-family: inherit;
@@ -526,14 +526,14 @@ function back() {
 
 .form-row input:focus, .form-row select:focus, .form-row textarea:focus {
   outline: none;
-  border-color: rgba(168, 124, 255, 0.7);
+  border-color: var(--read-rule, #c9a14a);
 }
 
 .preview-row {
   display: grid;
   grid-template-columns: 90px 1fr;
   gap: 1rem;
-  background: rgba(168, 124, 255, 0.06);
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.08));
   padding: 0.7rem;
   border-radius: 8px;
 }
@@ -548,7 +548,7 @@ function back() {
 .meta-summary p {
   margin: 0.1rem 0;
   font-size: 0.83rem;
-  color: rgba(220, 200, 240, 0.85);
+  color: var(--read-text, #e9dcc6);
 }
 
 /* Confirm */
@@ -563,7 +563,7 @@ function back() {
   aspect-ratio: 3/4;
   object-fit: cover;
   border-radius: 6px;
-  border: 1px solid rgba(168, 124, 255, 0.3);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.3));
 }
 
 .confirm-meta {
@@ -574,25 +574,25 @@ function back() {
 }
 
 .confirm-meta dt {
-  color: rgba(220, 200, 240, 0.6);
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.65));
   font-weight: 500;
 }
 
 .confirm-meta dd {
   margin: 0;
-  color: #f0e6ff;
+  color: var(--read-heading, #f3e6c8);
 }
 
 .confirm-meta code {
-  background: rgba(168, 124, 255, 0.18);
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.18));
   padding: 0.1rem 0.4rem;
   border-radius: 3px;
   font-size: 0.85rem;
 }
 
 .error-msg {
-  color: #ff9aa0;
-  background: rgba(255, 100, 100, 0.1);
+  color: #f09c8d;
+  background: rgba(196, 86, 61, 0.16);
   border-radius: 6px;
   padding: 0.6rem 0.9rem;
   margin-top: 1rem;
@@ -605,19 +605,19 @@ function back() {
   align-items: center;
   gap: 0.6rem;
   padding: 1rem 1.5rem;
-  border-top: 1px solid rgba(168, 124, 255, 0.18);
-  background: rgba(0, 0, 0, 0.18);
+  border-top: 1px solid var(--read-border, rgba(201, 161, 74, 0.2));
+  background: rgba(0, 0, 0, 0.22);
 }
 
 .footer-spacer { flex: 1; }
 
 .btn-primary {
   padding: 0.55rem 1.2rem;
-  background: linear-gradient(135deg, #a87cff, #7d52d8);
-  color: white;
+  background: linear-gradient(135deg, #c9a14a, #a67c2e);
+  color: #1c140a;
   border: none;
   border-radius: 8px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.88rem;
   cursor: pointer;
 }
@@ -628,14 +628,14 @@ function back() {
 }
 
 .btn-primary:hover:not(:disabled) {
-  box-shadow: 0 4px 12px rgba(168, 124, 255, 0.4);
+  box-shadow: 0 4px 12px rgba(201, 161, 74, 0.35);
 }
 
 .btn-secondary {
   padding: 0.55rem 1rem;
   background: rgba(255, 255, 255, 0.06);
-  color: #d8c7ff;
-  border: 1px solid rgba(168, 124, 255, 0.25);
+  color: var(--read-text, #e9dcc6);
+  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.28));
   border-radius: 8px;
   font-size: 0.86rem;
   cursor: pointer;
