@@ -2,7 +2,15 @@
 
 > "Bàn giao ca" giữa các phiên. **Cập nhật CUỐI mỗi phiên.**
 
-**Cập nhật lần cuối:** 2026-12-28 bởi Gemini Carbon (Tư lệnh `yi-chronos` — ADR-0047)
+**Cập nhật lần cuối:** 2026-12-28 bởi Gemini Carbon (La Hán Công Nghệ — Mũi Khoan Kim Cương `ADR-0048`)
+
+## Phiên 2026-12-28 (khuya): Mũi Khoan Kim Cương (Lát 2 chạm mắt người đọc) & Phân giao 5 gói `W-STRATA-01..05`
+- **Nhánh `agy/mui-khoan-kim-cuong-wiki-12-tang` (chồng trên `PR #161` `4/4` xanh, chờ CEO/dev chính gộp):**
+  1. Long mạch không đụng tệp `engine/yi_wiki/packs/*.json` (`diamond_t0_bat_tu.json`, `diamond_tq_mai_hoa_luc_hao.json`, `diamond_tnow_nhan_tuong_hoc.json`) + `strata12_packs.py` (ghi đủ 6 bảng SQLite) + cổng giữ đích `strata12_ratchet.py --strict` (8 cửa ải + tiến độ 5 gói `W-STRATA-01..05`).
+  2. Nối lá số Bát Tự thật `do_vuong.ty_le_phe_minh >= 80%` vào `strata12_grounding.py`, `engine/ai/agents.py:150` (`chart_data=chart_data`), và cuối `engine/ai/la_cho_sage._bat_tu`.
+  3. Mở 3 endpoint công khai `api/wiki_strata12.py` (`/api/wiki-12-tang/overview`, `/monographs/{slug}`, `/simulate-route`), cập nhật `tests/test_route_inventory.py` + `tests/api_route_inventory.txt`.
+  4. Dựng màn `client/webapp/src/components/wiki/WikiChuyenKhao12Phai.vue` ngay trong `Thư viện → Chuyên khảo 12 phái` (0 `v-html`, 0 tím AI, 0 `transition: all`) + `WikiChuyenKhao12Phai.test.js`.
+  5. Bổ sung Bẫy 8 & bảng phân công 5 gói `W-STRATA-01..05` vào Cẩm nang dev; thêm `tests/test_strata12_diamond_api.py`, tăng `EXPECTED_FILES=231` trong `scripts/ci/gate.sh`.
 
 ## Phiên 2026-12-28 (đêm): Thi công thí điểm Tháp 12 Tầng (Chặng 1–2 + hạt giống 12 phái) & Cẩm nang dev (`ADR-0048`)
 - **Nhánh `agy/wiki-12-tang-pilot-va-cam-nang-dev` (chờ CEO/dev chính duyệt gộp, không tự merge):**

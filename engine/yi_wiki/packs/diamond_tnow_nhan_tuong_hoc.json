@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "diamond_tnow_nhan_tuong_hoc",
+  "work_package_id": "W-STRATA-05",
+  "axis_id": "TRUC_3_HIEN_TRUONG_TNOW",
+  "title_vi": "Gói Kim Cương Trục t_now — Nhân Tướng Học (Hình < Khí < Thần < Tâm)",
+  "monographs": [
+    {
+      "slug": "nhan-tuong-tam-tuong-va-hinh-khi-than",
+      "kind": "PRINCIPLE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Tâm là gốc của diện mạo: thứ bậc Hình < Khí < Thần < Tâm",
+      "title_zh": "心相篇・冰鑑・荀子非相",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:opening",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "心者貌之根，审心而善恶自见；行者心之发，观行而祸福可知。",
+      "summary_vi": "Đọc tướng tại hiện trường (t_now) phải theo thứ bậc Hình < Khí < Thần < Tâm (tách rõ Tuân Tử: 形不勝心，心不勝術 và Băng Giám: 一身精神，具乎兩目). Cấm kỳ thị ngoại hình bẩm sinh và cấm lưu sinh trắc PII.",
+      "source_note_vi": "Tất cả đều kiểm sống HTTP 200 PUBLIC-DOMAIN trên zh.wikisource.org: Tâm Tướng Thiên (心相篇), Băng Giám (冰鑑), Tuân Tử — Phi Tướng (荀子/非相篇). Hai URL trần 麻衣神相 và 神相全編 trả 404 nên không dùng.",
+      "author_context": {
+        "era_vi": "Tiên Tần → Bắc Tống → Thanh (ghép kiểm chéo 3 tầng tư tưởng)",
+        "authors_vi": "Tuân Tử (Phi Tướng Thiên) · tương truyền Trần Đoàn (Tâm Tướng Thiên) · Tăng Quốc Phiên (Băng Giám)",
+        "foundational_axioms_vi": "Tướng là biểu hiện động ở hiện trường t_now: Hình tướng tĩnh luôn xếp dưới Khí sắc, Thần thái và Tâm hành.",
+        "polemical_target_vi": "Phản biện lối nhìn nét mặt tĩnh rồi gán nhãn sang hèn hay thiện ác cố định — vi phạm cả tư tưởng cổ nhân lẫn đạo đức hiện đại."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "心相",
+          "han_thuong": "內在品格 / 行為表現",
+          "viet_han_viet": "Tâm Tướng",
+          "viet_giai_nghia": "Diện mạo của tâm ý bộc lộ qua lựa chọn, ngôn hành và sự nhất quán lâu dài."
+        },
+        {
+          "han_co": "神骨",
+          "han_thuong": "神態 / 氣節",
+          "viet_han_viet": "Thần Cốt",
+          "viet_giai_nghia": "Điểm tựa ánh mắt và khí tiết ổn định được Băng Giám nhấn mạnh hơn đường nét bề ngoài."
+        },
+        {
+          "han_co": "氣色",
+          "han_thuong": "精神狀態 / 氣息",
+          "viet_han_viet": "Khí Sắc",
+          "viet_giai_nghia": "Trạng thái tinh thần và sinh lực biến đổi theo thời điểm thực tại, không phải đặc điểm bẩm sinh bất biến."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "心者貌之根 / 行者心之发",
+          "implicit_premise_vi": "Xây chuỗi nhân quả một chiều từ gốc ra ngọn: Tâm → Hành → Mạo (không đi ngược định kiến bề ngoài).",
+          "modern_meaning_vi": "Quan sát hành vi thực và sự điều tiết nội tâm đáng tin hơn nhiều so với đoán qua đường nét tĩnh."
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "形不勝心，心不勝術",
+          "implicit_premise_vi": "Trích Tuân Tử (Phi Tướng Thiên) đặt thứ bậc ưu tiên rõ rệt: Hình dưới Tâm, Tâm dưới Phương pháp rèn luyện.",
+          "modern_meaning_vi": "Người có thần khí vững và phương pháp đúng có thể chuyển hóa hạn chế bên ngoài."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm; cấm kỳ thị ngoại hình bẩm sinh, cấm phán định mệnh sang hèn từ nét mặt tĩnh, cấm lưu dữ liệu sinh trắc khuôn mặt (PII).",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-nt-q1",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Có thể căn cứ riêng nét mặt tĩnh để đánh giá bản chất hay vận hạn của một người không?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-c1",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Không. Thứ bậc đọc hiện trường t_now luôn là Hình < Khí < Thần < Tâm.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-e1",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Tâm Tướng Thiên đặt Tâm làm gốc của diện mạo, Hành làm biểu hiện của Tâm; Tuân Tử khẳng định Hình không thắng được Tâm.",
+          "source_urn": "urn:yi:wikisource:tam-tuong-thien:opening",
+          "source_quote_zh": "心者貌之根，审心而善恶自见；行者心之发，观行而祸福可知。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi thần khí ổn định và ngôn hành chính trực (than_khi_on_dinh=true), Thần chế Hình và Tâm chuyển Tướng.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-nt-e1",
+          "to_claim_id": "clm-nt-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Khớp cả hai nguồn cổ tịch Tâm Tướng Thiên và Tuân Tử."
+        },
+        {
+          "from_claim_id": "clm-nt-rev1",
+          "to_claim_id": "clm-nt-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Đảo nhận xét tĩnh khi hiện trường có Thần khí vững."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Tháp 4 bậc quan sát hiện trường t_now",
+        "source_image_vi": "Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành",
+        "nodes": [
+          { "label_vi": "Hình tĩnh", "role": "bậc thấp nhất" },
+          { "label_vi": "Khí sắc", "role": "dao động sinh lực" },
+          { "label_vi": "Thần thái", "role": "độ định ánh mắt" },
+          { "label_vi": "Tâm & Hành", "role": "gốc quyết định" }
+        ],
+        "vectors": [
+          { "from": 3, "to": 2, "label_vi": "Tâm dưỡng Thần" },
+          { "from": 2, "to": 1, "label_vi": "Thần định Khí" },
+          { "from": 1, "to": 0, "label_vi": "Tâm chuyển Tướng" }
+        ],
+        "structural_mappings": [
+          { "ancient": "Hình < Khí < Thần < Tâm", "modern": "Dữ liệu tĩnh < Sinh lực < Sự tự chủ < Hành vi thực tế" }
+        ]
+      },
+      "status": "published"
+    }
+  ],
+  "rule_cards": [
+    {
+      "card_id": "card-nhan-tuong-hinh-khi-than-tam-01",
+      "monograph_slug": "nhan-tuong-tam-tuong-va-hinh-khi-than",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:opening",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": { "op": "HAS_KEY", "field": "school_active" },
+      "unless_reversal_ast": { "op": "EQ", "field": "than_khi_on_dinh", "value": true },
+      "primary_statement_vi": "Đọc tướng hiện trường (t_now) theo thứ bậc Hình < Khí < Thần < Tâm: tâm là gốc của diện mạo, hành vi là biểu hiện của tâm. Không kỳ thị ngoại hình bẩm sinh và không phán định mệnh sang hèn từ nét mặt tĩnh.",
+      "reversed_statement_vi": "Thần khí ổn định và ngôn hành chính trực có thể chế hóa phần lệch của hình tướng bên ngoài (Thần chế Hình, Tâm chuyển Tướng). Luôn xét động thái sống hiện tại, tuyệt đối không gắn nhãn cứng.",
+      "why_root_vi": "Trục Hình là dữ liệu tĩnh bậc thấp nhất; Khí–Thần–Tâm phản ánh trạng thái điều tiết sống động ở hiện trường t_now (tương ứng cấu trúc, không phải định mệnh).",
+      "replaces_legacy_atom_ids": [
+        "legacy-nhantuong-net-tinh-01"
+      ],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "thu-bac-goc",
+          "label_vi": "Quan sát nền (chưa xét độ định Thần khí)",
+          "facts": { "school_active": true, "than_khi_on_dinh": false },
+          "expect_reversed": false
+        },
+        {
+          "id": "than-che-hinh",
+          "label_vi": "Thần khí ổn định, ngôn hành nhất quán",
+          "facts": { "school_active": true, "than_khi_on_dinh": true },
+          "expect_reversed": true
+        }
+      ]
+    }
+  ]
+}

@@ -301,6 +301,24 @@ def _bat_tu(chart: dict, cau_hoi: str) -> str:
     if co := [x for x in dict.fromkeys(thay) if x in nghia]:
         kia = "Nữ" if gioi == "nam" else "Nam"        # "chồng (Nữ)", "vợ chính (Nam)": bỏ phần của giới kia
         dong += ["Nghĩa của các vai:", *(f"- {x}: {re.sub(rf',? ?[^,]*[(]{kia}[)]', '', nghia[x])}" for x in co)]
+    ty_le = ((dg.get("do_vuong") or {}) if isinstance(dg, dict) else {}).get("ty_le_phe_minh")
+    if isinstance(ty_le, (int, float)) and not isinstance(ty_le, bool) and ty_le >= 80.0:
+        try:
+            from engine.yi_wiki.strata12 import route_progressive_reading
+            from engine.yi_wiki.strata12_grounding import _strip_cjk
+            from engine.yi_wiki.strata12_packs import load_all_published_cards
+
+            routed = route_progressive_reading(
+                "bat_tu",
+                {"school_active": True, "self_party_pct": float(ty_le)},
+                load_all_published_cards(school="bat_tu"),
+                is_paid_reading=True,
+            )
+            if routed["tier"] == "TIER_1_12STRATA" and routed["tier1_cards"][0]["is_reversed"]:
+                stmt = _strip_cjk(routed["tier1_cards"][0]["active_statement_vi"])
+                dong.append(f"Lưu ý nguyên lý cực biên (phe mình {ty_le:g}% >= 80%): {stmt}")
+        except Exception as e:
+            logger.debug("la_cho_sage _bat_tu strata12 skip: %s", str(e)[:80])
     return "\n".join(dong)
 
 

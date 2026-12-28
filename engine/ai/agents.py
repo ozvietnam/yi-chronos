@@ -147,7 +147,7 @@ def run_agent(
         try:
             from .expert_context import build_expert_context
             if not du_lieu:                        # có bảng riêng thì câu sách đã nằm trong đó, lọc theo lá; kho này tra theo CÂU HỎI, hay đưa
-                expert_ctx = build_expert_context(question, agent_id)      # câu về sao mà người hỏi không có
+                expert_ctx = build_expert_context(question, agent_id, chart_data=chart_data)      # câu về sao mà người hỏi không có
         except Exception:
             expert_ctx = ""
     user_msg = _user_message_for_agent(

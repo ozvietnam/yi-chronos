@@ -344,6 +344,7 @@ from api.tu_vi_routes import router as tu_vi_router  # noqa: E402  (tách domain
 from api.buoc_di import router as buoc_di_router
 from api.gio_sinh import router as gio_sinh_router
 from api.topup import router as topup_router
+from api.wiki_strata12 import router as wiki_strata12_router
 app.include_router(auth_router)
 app.include_router(sync_router)
 app.include_router(admin_router)
@@ -356,6 +357,7 @@ app.include_router(tu_vi_router)
 app.include_router(buoc_di_router)
 app.include_router(gio_sinh_router)
 app.include_router(topup_router)
+app.include_router(wiki_strata12_router)
 
 # ⭐ Serve figures from restored books — cho UI hiển thị ảnh minh hoạ
 from fastapi.staticfiles import StaticFiles

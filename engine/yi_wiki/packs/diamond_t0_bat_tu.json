@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "diamond_t0_bat_tu",
+  "work_package_id": "W-STRATA-01",
+  "axis_id": "TRUC_1_MENH_LY_T0",
+  "title_vi": "Gói Kim Cương Trục t_0 — Bát Tự (Trung Hòa & Ngưỡng Đảo Chiều 80%)",
+  "monographs": [
+    {
+      "slug": "bat-tu-trung-hoa-va-dao-chieu-80",
+      "kind": "PRINCIPLE",
+      "school": "bat_tu",
+      "title_vi": "Trung Hòa làm chuẩn và ngưỡng đảo chiều thuận thế cực biên",
+      "title_zh": "淵海子平・中和之氣",
+      "cts_urn": "urn:yi:wikisource:tang-san-boc-dich:p25:11098-11133",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "盖人之命，宜得中和之气，太过与不及同；中和之气为福厚，偏党之剋为灾殃。",
+      "summary_vi": "Lá thường lấy cân bằng quanh Nhật Chủ làm gốc; khi phe mình chiếm cực biên từ 80% trở lên thì nêu song song lẽ thuận thế của Nhậm Thiết Tiều (ADR-0042), không tự đổi dụng thần đã tính.",
+      "source_note_vi": "Câu trích nguyên văn từ Uyên Hải Tử Bình (PUBLIC-DOMAIN, đối chiếu gói W01 rule-tsuh-09; giữ nguyên mã offset kế thừa từ W01).",
+      "author_context": {
+        "era_vi": "Tống – Minh – Thanh (phép Tử Bình cổ điển)",
+        "authors_vi": "Từ Tử Bình (đặt nền) · Nhậm Thiết Tiều (chú giải Trích Thiên Tủy)",
+        "foundational_axioms_vi": "Lấy Nhật Can (bản thể ngày sinh) làm trung tâm, Nguyệt Lệnh (tiết khí tháng sinh) làm đề cương đo sức vượng suy của 5 hành.",
+        "polemical_target_vi": "Phản biện lối đoán xưa chỉ nhìn nạp âm năm sinh đơn lẻ, bỏ qua tương quan toàn cục bốn trụ và khí hậu mùa sinh."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "中和",
+          "han_thuong": "平衡 / 適度",
+          "viet_han_viet": "Trung Hòa",
+          "viet_giai_nghia": "Cân bằng động quanh điểm giữa — không nghiêng thái quá cũng không hụt bất cập, giúp các lực sinh khắc điều tiết êm."
+        },
+        {
+          "han_co": "太過",
+          "han_thuong": "過度 / 極強",
+          "viet_han_viet": "Thái Quá",
+          "viet_giai_nghia": "Một phe dồn lực quá mức (thường gặp vùng cực biên từ 80% trở lên), làm phép ghìm cứng thông thường dễ bị phản tác dụng."
+        },
+        {
+          "han_co": "偏黨",
+          "han_thuong": "偏倚 / 結黨",
+          "viet_han_viet": "Thiên Đảng",
+          "viet_giai_nghia": "Lực dồn lệch thành một bè cứng, chèn ép hoặc làm tê liệt khả năng tự điều hòa của phần còn lại."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "太过与不及同",
+          "implicit_premise_vi": "Hai cực ngược nhau (thừa và thiếu) cùng gây mất ổn định như nhau — người xưa nén trọn ý 'biên độ lệch' chỉ bằng 5 chữ.",
+          "modern_meaning_vi": "Quá mạnh hay quá yếu đều tạo điểm nghẽn vận hành; mục tiêu là giữ biên độ điều hòa."
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "中和之气为福厚，偏党之剋为灾殃",
+          "implicit_premise_vi": "Đặt hai cục diện đối xứng để lộ rõ ngưỡng gãy: khi chuyển từ hài hòa sang dồn phe cực đoan, quy luật đổi chiều.",
+          "modern_meaning_vi": "Ở vùng giữa thì bổ khuyết để cân bằng; ở vùng cực biên thì phải xét kỹ xem ghìm còn hiệu quả hay nên thuận thế tiết lực."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Không biến con số phần trăm độ vượng thành lời phán định mệnh giàu nghèo; hai phép (cân bằng vs thuận thế ở ngưỡng >= 80%) phải bày song song để người đọc hiểu rõ giả định.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-bt-q1",
+          "claim_type": "QUESTION",
+          "school": "bat_tu",
+          "statement_vi": "Khi nào thì lá số Bát Tự đọc theo hướng cân bằng Trung Hòa, và khi nào cần xét thêm lẽ thuận thế cực biên?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-bt-c1",
+          "claim_type": "CLAIM",
+          "school": "bat_tu",
+          "statement_vi": "Ở vùng cân bằng động, thiếu gì bù nấy, dư gì tiết nấy để đưa 5 hành về gần Trung Hòa.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-bt-e1",
+          "claim_type": "EVIDENCE",
+          "school": "bat_tu",
+          "statement_vi": "Nguyên văn Uyên Hải Tử Bình nêu rõ: khí Trung Hòa dày phúc, thiên lệch bè đảng sinh va chạm.",
+          "source_urn": "urn:yi:wikisource:tang-san-boc-dich:p25:11098-11133",
+          "source_quote_zh": "盖人之命，宜得中和之气，太过与不及同；中和之气为福厚，偏党之剋为灾殃。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-bt-ctr1",
+          "claim_type": "COUNTER",
+          "school": "bat_tu",
+          "statement_vi": "Nếu áp máy móc quy tắc 'vượng thì ghìm mạnh' lên lá một phe áp đảo tuyệt đối, lực ghìm yếu có nguy cơ phản khắc.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-bt-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "bat_tu",
+          "statement_vi": "Khi phe mình >= 80%: nêu song song lẽ thuận thế của Nhậm Thiết Tiều, KHÔNG tự ý đổi dụng thần đã tính của máy chủ (ADR-0042).",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-bt-e1",
+          "to_claim_id": "clm-bt-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn khẳng định chuẩn Trung Hòa là trục nền."
+        },
+        {
+          "from_claim_id": "clm-bt-c1",
+          "to_claim_id": "clm-bt-q1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Trả lời nhánh đọc thông thường của câu hỏi."
+        },
+        {
+          "from_claim_id": "clm-bt-ctr1",
+          "to_claim_id": "clm-bt-c1",
+          "relation": "OPPOSES",
+          "rationale_vi": "Phản biện việc áp cứng một công thức ở vùng cực biên."
+        },
+        {
+          "from_claim_id": "clm-bt-rev1",
+          "to_claim_id": "clm-bt-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Mở nhánh đọc song song khi phe mình đạt từ 80% trở lên."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "BALANCE_FULCRUM",
+        "title_vi": "Đòn bẩy Trung Hòa & Ngưỡng đảo chiều 80%",
+        "source_image_vi": "Vùng cân bằng động ↔ Điểm gãy cực biên thuận thế",
+        "nodes": [
+          { "label_vi": "Nhật Chủ", "role": "trục quy chiếu" },
+          { "label_vi": "Phe mình < 80%", "role": "bổ / ghìm cân bằng" },
+          { "label_vi": "Ngưỡng 80%", "role": "biên kiểm song song" },
+          { "label_vi": "Thuận thế", "role": "không đổi dụng thần" }
+        ],
+        "vectors": [
+          { "from": 0, "to": 1, "label_vi": "đo độ lệch" },
+          { "from": 1, "to": 2, "label_vi": "dồn cực biên" },
+          { "from": 2, "to": 3, "label_vi": "mở nhánh đảo chiều" }
+        ],
+        "structural_mappings": [
+          { "ancient": "Trung Hòa (中和)", "modern": "Vùng cân bằng động chịu tải tốt" },
+          { "ancient": "Thiên Đảng (偏黨)", "modern": "Tải lệch một phía vượt ngưỡng điều tiết" }
+        ]
+      },
+      "status": "published"
+    }
+  ],
+  "rule_cards": [
+    {
+      "card_id": "card-bat-tu-trung-hoa-01",
+      "monograph_slug": "bat-tu-trung-hoa-va-dao-chieu-80",
+      "school": "bat_tu",
+      "cts_urn": "urn:yi:wikisource:tang-san-boc-dich:p25:11098-11133",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": { "op": "HAS_KEY", "field": "school_active" },
+      "unless_reversal_ast": { "op": "GTE", "field": "self_party_pct", "value": 80 },
+      "primary_statement_vi": "Lá thường lấy cân bằng Trung Hòa quanh Nhật Chủ làm thước đo: khí lực thái quá hay bất cập lệch hẳn đều sinh điểm nghẽn.",
+      "reversed_statement_vi": "Phe mình đạt từ 80% trở lên (cực biên): theo lẽ thuận thế của Nhậm Thiết Tiều có thể xét nương dòng thay vì ghìm cứng. Trình bày song song hai nhà, KHÔNG tự ý đổi dụng thần đã tính (ADR-0042).",
+      "why_root_vi": "Hệ 5 pha Ngũ hành sinh–khắc đạt ổn định quanh cân bằng động; khi một pha áp đảo cực biên, lực ghìm nhỏ có nguy cơ phản khắc.",
+      "replaces_legacy_atom_ids": [
+        "legacy-battu-cuong-nhuoc-01"
+      ],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "can-bang-52",
+          "label_vi": "Lá cân bằng (phe mình 52%)",
+          "facts": { "school_active": true, "self_party_pct": 52 },
+          "expect_reversed": false
+        },
+        {
+          "id": "cuc-bien-85",
+          "label_vi": "Lá cực biên (phe mình 85% — đảo chiều thuận thế)",
+          "facts": { "school_active": true, "self_party_pct": 85 },
+          "expect_reversed": true
+        }
+      ]
+    }
+  ]
+}

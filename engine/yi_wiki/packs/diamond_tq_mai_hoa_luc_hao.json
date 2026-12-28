@@ -1,0 +1,343 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "diamond_tq_mai_hoa_luc_hao",
+  "work_package_id": "W-STRATA-03",
+  "axis_id": "TRUC_2_CHIEM_SU_TQ",
+  "title_vi": "Gói Kim Cương Trục t_query — Mai Hoa & Lục Hào (Thể–Dụng & Chuỗi 4 Vai)",
+  "monographs": [
+    {
+      "slug": "mai-hoa-the-dung-sinh-hao",
+      "kind": "PRINCIPLE",
+      "school": "mai_hoa",
+      "title_vi": "Thể sinh Dụng hao lực, Dụng sinh Thể tiến ích",
+      "title_zh": "梅花易數・卷二・體用",
+      "cts_urn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:3052-3072",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%BA%8C",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "體生用，有耗失之患；用生體，有進益之喜。",
+      "summary_vi": "Quan hệ ngũ hành giữa quẻ Dụng (mang hào động) và quẻ Thể (chủ thể) cho biết dòng lực chảy vào hay tiết ra; vẫn phải đối chiếu tới quẻ Hỗ và quẻ Biến ở cuối.",
+      "source_note_vi": "Nguyên văn Mai Hoa Dịch Số quyển 2 (PUBLIC-DOMAIN, gói W01 rule-dich-01).",
+      "author_context": {
+        "era_vi": "Bắc Tống (truyền bản quy về Thiệu Ung)",
+        "authors_vi": "Thiệu Khang Tiết (học phái Tượng Số)",
+        "foundational_axioms_vi": "Một việc hỏi một lần khi có điểm động (tương ứng khoảnh khắc); đọc đồng dạng giữa Nội quái và Ngoại ứng thay vì bói may rủi cứng.",
+        "polemical_target_vi": "Phản biện lối cộng điểm cát hung cứng nhắc và lối tách rời hoàn cảnh thực tế (Thập Ứng) khỏi quan hệ Thể–Dụng."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "體",
+          "han_thuong": "主體 / 本身",
+          "viet_han_viet": "Thể",
+          "viet_giai_nghia": "Quái tĩnh đại diện cho chủ thể đang hỏi việc, là điểm neo để đo chiều chảy của hoàn cảnh."
+        },
+        {
+          "han_co": "用",
+          "han_thuong": "客體 / 動態",
+          "viet_han_viet": "Dụng",
+          "viet_giai_nghia": "Quái mang hào động biểu thị sự việc và lực tác động từ bên ngoài vào chủ thể."
+        },
+        {
+          "han_co": "耗失",
+          "han_thuong": "消耗 / 流失",
+          "viet_han_viet": "Hao Thất",
+          "viet_giai_nghia": "Năng lượng và nguồn lực của chủ thể phải tiết ra ngoài, dễ mệt sức nếu không có nguồn bồi đắp."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "體生用 / 用生體",
+          "implicit_premise_vi": "Đảo vị trí hai chữ Thể–Dụng đổi hẳn dấu chiều dòng chảy (từ xuất lực sang thu lực).",
+          "modern_meaning_vi": "Không chỉ hỏi 'có tương sinh không', mà phải hỏi 'ai đang sinh cho ai'."
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "耗失之患 / 進益之喜",
+          "implicit_premise_vi": "Nén trọn bài toán ngân sách nguồn lực thành cặp hệ quả đối lập để ghi nhớ tức thời.",
+          "modern_meaning_vi": "Mở đầu thuận chưa chắc kết thúc thuận nếu quẻ Biến ở pha cuối đổi chiều sang khắc Thể."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Không đọc rời Thể–Dụng khỏi lời Kinh Dịch gốc và ngoại ứng hiện trường; hội đồng chỉ gieo Mai Hoa khi khách chủ động chọn môn (ADR-0044).",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-mh-q1",
+          "claim_type": "QUESTION",
+          "school": "mai_hoa",
+          "statement_vi": "Thế Dụng sinh Thể có luôn đảm bảo kết cục thuận từ đầu đến cuối không?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-mh-c1",
+          "claim_type": "CLAIM",
+          "school": "mai_hoa",
+          "statement_vi": "Dụng sinh Thể biểu thị nguồn lực bên ngoài chảy thuận về bồi đắp chủ thể ở pha khởi đầu.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-mh-e1",
+          "claim_type": "EVIDENCE",
+          "school": "mai_hoa",
+          "statement_vi": "Nguyên văn Mai Hoa Dịch Số quyển 2 phân biệt rõ Thể sinh Dụng (hao lực) và Dụng sinh Thể (tiến ích).",
+          "source_urn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:3052-3072",
+          "source_quote_zh": "體生用，有耗失之患；用生體，有進益之喜。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-mh-ctr1",
+          "claim_type": "COUNTER",
+          "school": "mai_hoa",
+          "statement_vi": "Chỉ nhìn riêng quẻ chính sẽ bỏ sót bước chuyển pha ở quẻ Hỗ (giữa kỳ) và quẻ Biến (cuối kỳ).",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-mh-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "mai_hoa",
+          "statement_vi": "Khi quẻ Biến quay lại khắc Thể (bien_khac_the=true), đà thuận ban đầu thu hẹp dần về cuối.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-mh-e1",
+          "to_claim_id": "clm-mh-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Lời sách đặt rõ chiều dòng sinh giữa Dụng và Thể."
+        },
+        {
+          "from_claim_id": "clm-mh-ctr1",
+          "to_claim_id": "clm-mh-c1",
+          "relation": "OPPOSES",
+          "rationale_vi": "Ngăn kết luận vội chỉ từ pha mở đầu."
+        },
+        {
+          "from_claim_id": "clm-mh-rev1",
+          "to_claim_id": "clm-mh-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Kích hoạt cảnh báo đảo pha khi Biến khắc Thể."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "FORCE_VECTOR_FIELD",
+        "title_vi": "Trường lực 3 pha Thể – Dụng – Hỗ – Biến",
+        "source_image_vi": "Khởi đầu (Dụng) → Quá trình (Hỗ) → Kết cục (Biến)",
+        "nodes": [
+          { "label_vi": "Thể", "role": "chủ thể tĩnh" },
+          { "label_vi": "Dụng", "role": "lực khởi đầu" },
+          { "label_vi": "Hỗ", "role": "diễn biến giữa" },
+          { "label_vi": "Biến", "role": "hướng kết cục" }
+        ],
+        "vectors": [
+          { "from": 1, "to": 0, "label_vi": "sinh vào / khắc vào" },
+          { "from": 1, "to": 2, "label_vi": "chuyển tiếp" },
+          { "from": 2, "to": 3, "label_vi": "đảo pha cuối kỳ" }
+        ],
+        "structural_mappings": [
+          { "ancient": "Dụng sinh Thể", "modern": "Dòng lực bên ngoài đổ vào hỗ trợ" },
+          { "ancient": "Biến khắc Thể", "modern": "Hệ quả cuối kỳ quay ngược gây sức ép" }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "luc-hao-nguyen-ky-cuu-than",
+      "kind": "PRINCIPLE",
+      "school": "luc_hao",
+      "title_vi": "Mạch liên hoàn Dụng thần — Nguyên thần — Kỵ thần — Cừu thần",
+      "title_zh": "增刪卜易・元神忌神仇神",
+      "cts_urn": "urn:yi:wikisource:tang-san-boc-dich:p15:13786-13820",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "元神，生用神之神卽爲元神。忌神克用神之爻也。仇神者克元神而生忌神也。",
+      "summary_vi": "Đọc Lục Hào phải xét trọn chuỗi tiếp lực 4 vai thay vì nhìn riêng một hào Dụng thần đứng lẻ.",
+      "source_note_vi": "Nguyên văn Tăng San Bốc Dịch (PUBLIC-DOMAIN, gói W01 rule-tsuh-01).",
+      "author_context": {
+        "era_vi": "Đầu đời Thanh (đúc kết từ thực nghiệm nhiều năm)",
+        "authors_vi": "Dã Hạc Lão Nhân (Tăng San Bốc Dịch)",
+        "foundational_axioms_vi": "Kế thừa Bát Cung & Nạp Giáp của Kinh Phòng (Tây Hán), kiểm chứng lại từng phép cũ bằng ghi chép đối chiếu.",
+        "polemical_target_vi": "Phản biện lối nhớ thuộc lòng lời phú cứng mà bỏ qua tương tác động của chuỗi sinh–khắc đa bước."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "元神",
+          "han_thuong": "支援力量 / 來源",
+          "viet_han_viet": "Nguyên Thần",
+          "viet_giai_nghia": "Hào tương sinh cho Dụng thần — nguồn cấp lực chính nuôi mục tiêu."
+        },
+        {
+          "han_co": "忌神",
+          "han_thuong": "阻力 / 風險",
+          "viet_han_viet": "Kỵ Thần",
+          "viet_giai_nghia": "Hào trực tiếp khắc Dụng thần — trở lực chính chặn mục tiêu."
+        },
+        {
+          "han_co": "仇神",
+          "han_thuong": "切斷補給 / 助敵",
+          "viet_han_viet": "Cừu Thần",
+          "viet_giai_nghia": "Hào đồng thời cắt đứt Nguyên thần và tiếp thêm lực cho Kỵ thần."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "仇神者克元神而生忌神也",
+          "implicit_premise_vi": "Ẩn sau 11 chữ là toàn bộ đồ thị phản hồi 2 chiều của hệ sinh khắc 5 pha.",
+          "modern_meaning_vi": "Rủi ro lớn nhất đôi khi không đánh thẳng vào mục tiêu, mà cắt chuỗi tiếp tế phía sau và nuôi lớn trở lực."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Giữ riêng hệ Lục Thân và Bát Cung của Lục Hào, tuyệt đối không trộn sang cách gieo Mai Hoa.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-lh-q1",
+          "claim_type": "QUESTION",
+          "school": "luc_hao",
+          "statement_vi": "Khi Dụng thần nhìn qua vẫn vững nhưng chuỗi phía sau bị Cừu thần phá thì đọc thế nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-lh-c1",
+          "claim_type": "CLAIM",
+          "school": "luc_hao",
+          "statement_vi": "Phải theo dõi trọn mạch 4 vai Nguyên → Dụng ← Kỵ ← Cừu để thấy rõ nguồn cấp lực.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-lh-e1",
+          "claim_type": "EVIDENCE",
+          "school": "luc_hao",
+          "statement_vi": "Tăng San Bốc Dịch định nghĩa rõ vai trò tiếp lực và triệt lực của Nguyên, Kỵ, Cừu thần.",
+          "source_urn": "urn:yi:wikisource:tang-san-boc-dich:p15:13786-13820",
+          "source_quote_zh": "元神，生用神之神卽爲元神。忌神克用神之爻也。仇神者克元神而生忌神也。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-lh-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "luc_hao",
+          "statement_vi": "Khi Cừu thần phát động (cuu_than_dong=true), trợ lực Nguyên thần đứt mạch và sức ép Kỵ thần tăng kép.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-lh-e1",
+          "to_claim_id": "clm-lh-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Khóa đúng định nghĩa 4 vai theo Tăng San Bốc Dịch."
+        },
+        {
+          "from_claim_id": "clm-lh-rev1",
+          "to_claim_id": "clm-lh-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Cảnh báo đứt chuỗi tiếp tế khi Cừu thần phát động."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "ROOT_BRANCH_FLOW",
+        "title_vi": "Dòng truyền lực 4 vai trong Lục Hào",
+        "source_image_vi": "Nguyên thần → Dụng thần ← Kỵ thần ← Cừu thần",
+        "nodes": [
+          { "label_vi": "Nguyên thần", "role": "cấp lực sinh Dụng" },
+          { "label_vi": "Dụng thần", "role": "mục tiêu chính" },
+          { "label_vi": "Kỵ thần", "role": "lực cản trực diện" },
+          { "label_vi": "Cừu thần", "role": "cắt Nguyên, nuôi Kỵ" }
+        ],
+        "vectors": [
+          { "from": 0, "to": 1, "label_vi": "tương sinh" },
+          { "from": 2, "to": 1, "label_vi": "khắc chế" },
+          { "from": 3, "to": 2, "label_vi": "tiếp sức Kỵ" }
+        ],
+        "structural_mappings": [
+          { "ancient": "Nguyên thần", "modern": "Nguồn lực nuôi sống mục tiêu" },
+          { "ancient": "Cừu thần", "modern": "Điểm gãy gián tiếp cắt nguồn và tăng trở lực" }
+        ]
+      },
+      "status": "published"
+    }
+  ],
+  "rule_cards": [
+    {
+      "card_id": "card-mai-hoa-the-dung-01",
+      "monograph_slug": "mai-hoa-the-dung-sinh-hao",
+      "school": "mai_hoa",
+      "cts_urn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:3052-3072",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": { "op": "HAS_KEY", "field": "school_active" },
+      "unless_reversal_ast": { "op": "EQ", "field": "bien_khac_the", "value": true },
+      "primary_statement_vi": "Dụng sinh Thể là nguồn lực bên ngoài bồi đắp chủ thể; Thể sinh Dụng là chủ thể phải xuất lực tiêu hao. Đọc đồng thời cùng lời quẻ và ngoại ứng.",
+      "reversed_statement_vi": "Tuy khởi đầu Dụng sinh Thể nhưng quẻ Biến cuối kỳ đổi sang khắc Thể hoặc ngoại ứng khắc thật, nên thuận lợi ban đầu sẽ thu hẹp về cuối.",
+      "why_root_vi": "Xét vector lực theo đủ ba pha Thể–Dụng (hiện tại), Hỗ (quá trình) và Biến (kết thúc).",
+      "replaces_legacy_atom_ids": [
+        "legacy-maihoa-dung-sinh-the-01"
+      ],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dung-sinh-the-thuan",
+          "label_vi": "Dụng sinh Thể, Biến không khắc",
+          "facts": { "school_active": true, "bien_khac_the": false },
+          "expect_reversed": false
+        },
+        {
+          "id": "bien-khac-the-dao",
+          "label_vi": "Khởi thuận nhưng Biến quay lại khắc Thể",
+          "facts": { "school_active": true, "bien_khac_the": true },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-luc-hao-chuoi-4-vai-01",
+      "monograph_slug": "luc-hao-nguyen-ky-cuu-than",
+      "school": "luc_hao",
+      "cts_urn": "urn:yi:wikisource:tang-san-boc-dich:p15:13786-13820",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": { "op": "HAS_KEY", "field": "school_active" },
+      "unless_reversal_ast": { "op": "EQ", "field": "cuu_than_dong", "value": true },
+      "primary_statement_vi": "Trong Lục Hào phải xét trọn mạch bốn vai: Dụng thần (mục tiêu), Nguyên thần (sinh Dụng), Kỵ thần (khắc Dụng) và Cừu thần (khắc Nguyên, sinh Kỵ).",
+      "reversed_statement_vi": "Khi Cừu thần phát động cắt nguồn Nguyên thần và tiếp thêm cho Kỵ thần, trợ lực bị đứt mạch — phải phòng điểm nghẽn từ chuỗi cung ứng phía sau.",
+      "why_root_vi": "Tương tác Z_5 không đi trực tiếp một cạnh mà truyền qua chuỗi phản hồi 2–3 bước.",
+      "replaces_legacy_atom_ids": [
+        "legacy-luchao-dung-than-don-01"
+      ],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mach-nguyen-thong",
+          "label_vi": "Cừu thần tĩnh, mạch Nguyên → Dụng thông",
+          "facts": { "school_active": true, "cuu_than_dong": false },
+          "expect_reversed": false
+        },
+        {
+          "id": "cuu-than-phat-dong",
+          "label_vi": "Cừu thần phát động cắt nguồn Nguyên thần",
+          "facts": { "school_active": true, "cuu_than_dong": true },
+          "expect_reversed": true
+        }
+      ]
+    }
+  ]
+}
