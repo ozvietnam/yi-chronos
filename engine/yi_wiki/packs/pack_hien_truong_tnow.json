@@ -1,0 +1,2124 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "pack_hien_truong_tnow",
+  "work_package_id": "W-STRATA-05",
+  "axis_id": "TRUC_3_HIEN_TRUONG_TNOW",
+  "title_vi": "Gói Hiện Trường t_now — Phong Thủy (15 quy luật W04), Đông Y Vận Khí (chờ W05) & Nhân Tướng Học (Hình < Khí < Thần < Tâm)",
+  "monographs": [
+    {
+      "slug": "phong-thuy-trach-kinh-am-duong-tuong-dac",
+      "kind": "PRINCIPLE",
+      "school": "phong_thuy",
+      "title_vi": "Cân bằng âm dương trong bố cục hai mươi bốn phương vị (Trạch Kinh)",
+      "title_zh": "宅經・陰陽相得",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p1:195-228",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%AE%85%E7%B6%93",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "阳以亥为首，巳为尾，阴以巳为首，亥为尾。而主於阴阳相得，颇有义理。",
+      "summary_vi": "Hoàng Đế Trạch Kinh chia không gian quanh khu đất thành hai mươi bốn phương vị và đặt trọng tâm vào sự bổ trợ hài hòa giữa mở–đóng, động–tĩnh, sáng–râm (ADR-0002: kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng).",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN đối chiếu gói W04 (rule-pt-03), PUBLIC-DOMAIN trên zh.wikisource.org (宅經). Trình bày theo ADR-0002 như kinh nghiệm quan sát không gian có xác suất đúng/gần đúng.",
+      "author_context": {
+        "era_vi": "Thời Đường – Ngũ Đại (truyền bản cổ quy về Hoàng Đế Trạch Kinh)",
+        "authors_vi": "Truyền thống Dương trạch cổ điển (Trạch Kinh)",
+        "foundational_axioms_vi": "Hai cực âm và dương không tách rời mà tiếp đầu nối đuôi nhau quanh tâm nhà; mục tiêu là phối hợp cân bằng thay vì bài trừ một phía.",
+        "polemical_target_vi": "Phản biện lối đọc cứng chỉ chuộng một phía sáng hoặc đóng mà phá vỡ sự điều hòa sinh hoạt lâu dài."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "二十四路",
+          "han_thuong": "将宅基地周围方位划分为二十四个扇区来审视环境朝向。",
+          "viet_han_viet": "Nhị thập tứ lộ",
+          "viet_giai_nghia": "Lời đề tựa Hoàng Đế Trạch Kinh chia không gian quanh khu đất thành hai mươi bốn cung kết hợp tám quẻ để xét hài hòa âm dương."
+        },
+        {
+          "han_co": "陰陽相得",
+          "han_thuong": "对立两极彼此互补配合、不偏废任何一端的空间均衡原则。",
+          "viet_han_viet": "Âm dương tương đắc",
+          "viet_giai_nghia": "Trạch Kinh không coi âm hay dương đứng riêng là tốt mà đặt trọng tâm ở sự tương hợp giữa hai nửa đối xứng quanh trục nhà."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "阳以亥为首，巳为尾，阴以巳为首，亥为尾",
+          "implicit_premise_vi": "Hai cực đối xứng khép kín một vòng không gian, đầu của cực này chính là đuôi của cực kia.",
+          "modern_meaning_vi": "Bố cục nhà ở cần phối hợp nhịp nhàng giữa không gian mở–kín, sáng–tối và động–tĩnh để giữ ổn định vi khí hậu."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Chỉ đọc như kinh nghiệm quan sát tổ chức không gian của cổ nhân (ADR-0002), không biến hai mươi bốn phương vị thành lời phán cát hung tuyệt đối.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-w05-pt-tk-q1",
+          "claim_type": "QUESTION",
+          "school": "phong_thuy",
+          "statement_vi": "Trong Trạch Kinh, bố cục khu đất nên thiên hẳn về một phía sáng mở hay cân bằng hai mặt đối lập?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-tk-c1",
+          "claim_type": "CLAIM",
+          "school": "phong_thuy",
+          "statement_vi": "Lấy sự phối hợp bổ trợ giữa hai nhóm phương vị âm và dương làm gốc để giữ ổn định lâu dài.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-tk-e1",
+          "claim_type": "EVIDENCE",
+          "school": "phong_thuy",
+          "statement_vi": "Nguyên văn Trạch Kinh chốt trục ở chỗ âm dương tương đắc.",
+          "source_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p1:195-228",
+          "source_quote_zh": "阳以亥为首，巳为尾，阴以巳为首，亥为尾。而主於阴阳相得，颇有义理。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-tk-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "phong_thuy",
+          "statement_vi": "Nếu cực đoan loại bỏ hoàn toàn một phía (nghieng_cuc_doan_mot_phe=true), sự cân bằng gãy và công năng giảm sút.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-w05-pt-tk-e1",
+          "to_claim_id": "clm-w05-pt-tk-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W04 rule-pt-03."
+        },
+        {
+          "from_claim_id": "clm-w05-pt-tk-rev1",
+          "to_claim_id": "clm-w05-pt-tk-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ cực đoan loại bỏ một cực."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "BALANCE_FULCRUM",
+        "title_vi": "Cân bằng âm dương 24 phương vị",
+        "source_image_vi": "Đầu Hợi – đuôi Tị đối ứng đầu Tị – đuôi Hợi",
+        "nodes": [
+          {
+            "label_vi": "Mở & Sáng",
+            "role": "nửa dương khí"
+          },
+          {
+            "label_vi": "Tâm điều hòa",
+            "role": "âm dương tương đắc"
+          },
+          {
+            "label_vi": "Kín & Râm",
+            "role": "nửa âm khí"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "bổ trợ sáng gió"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label_vi": "giữ yên tĩnh"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Âm dương tương đắc",
+            "modern": "Cân bằng vùng động–tĩnh và sáng–che"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "phong-thuy-duong-trach-xien-yeu-cuc-khi-mon",
+      "kind": "PRINCIPLE",
+      "school": "phong_thuy",
+      "title_vi": "Nội ngoại khí, cửa chính, kiệu chắn, bao che và phù khí (Dương Trạch Xiển Yếu)",
+      "title_zh": "陽宅闡要・氣門嶠浮氣",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:587-617",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "宅外之风水为外气，宅内之方隅门路为内气，内外合元，方为吉宅。",
+      "summary_vi": "Tổng hợp 5 quy luật thực địa Dương Trạch Xiển Yếu (rule-pt-04..08): khớp khí trong–ngoài, một cửa chính rõ ràng, vật thể cao chắn gió ở gần phía lùa, ba mặt che một mặt mở và ưu tiên khí bề mặt ở đô thị (ADR-0002).",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN đối chiếu gói W04 (rule-pt-04 đến rule-pt-08), PUBLIC-DOMAIN trên zh.wikisource.org (陽宅闡要). Giữ giọng kinh nghiệm quan sát có xác suất đúng/gần đúng theo ADR-0002.",
+      "author_context": {
+        "era_vi": "Thời Thanh (hệ thống hóa kinh nghiệm nhà ở dương trạch)",
+        "authors_vi": "Ôn Tự Tấn (Dương Trạch Xiển Yếu)",
+        "foundational_axioms_vi": "Nhà ở thực tế chịu tác động đồng thời từ đường gió nước bên ngoài (ngoại khí) và bố trí cửa–phòng bên trong (nội khí).",
+        "polemical_target_vi": "Phản biện lối áp máy móc quy tắc long mạch núi sâu vào nhà phố đô thị và lối mở cửa tùy tiện phá trục chính."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "內氣與外氣",
+          "han_thuong": "外部街巷水风环境与内部房间门路动线两套气流系统的耦合。",
+          "viet_han_viet": "Nội khí dữ ngoại khí",
+          "viet_giai_nghia": "Ôn Tự Tấn chia rõ khí ngoài là địa hình, đường xá, mặt nước xung quanh; khí trong là bố cục cửa, hành lang, phòng ốc — hai lớp phải khớp nhau."
+        },
+        {
+          "han_co": "門為宅口",
+          "han_thuong": "出入口决定气流、光照与人流进入室内空间的节奏和方向。",
+          "viet_han_viet": "Môn vi trạch khẩu",
+          "viet_giai_nghia": "Sách nhấn mạnh mở nhiều cửa phụ tạp nham làm rối dòng lưu thông không bằng một cửa chính hợp lý, dẫn từng lớp vào không gian nghỉ ngơi."
+        },
+        {
+          "han_co": "嶠",
+          "han_thuong": "住宅周边高于自身的山体、高楼、高塔或大树形成的遮挡与反射体。",
+          "viet_han_viet": "Kiệu",
+          "viet_giai_nghia": "Kiệu là các khối cao như tòa nhà, tháp, cây lớn quanh nhà; nếu đặt phía gió lùa mạnh thì lại che chắn và làm dịu dòng gió xiết."
+        },
+        {
+          "han_co": "一空三閉",
+          "han_thuong": "四面围合结构中以三面稳固遮蔽配合一面通风开敞最为聚气。",
+          "viet_han_viet": "Nhất không tam bế",
+          "viet_giai_nghia": "Cả Dương Trạch Xiển Yếu và Dương Trạch Chỉ Nam đều khen hình thế ba phía kín đáo bảo vệ, một phía thông thoáng đón sáng thay vì hở cả ba mặt."
+        },
+        {
+          "han_co": "浮氣",
+          "han_thuong": "阳宅主要依赖贴近地表的空气流通与空间开朗氛围，而非深层山脊线。",
+          "viet_han_viet": "Phù khí",
+          "viet_giai_nghia": "Ôn Tự Tấn dặn rõ nhà ở sống động không cầu long mạch núi sâu kiểu âm trạch mà lấy sự thông thoáng, cân bằng mặt đất làm trọng."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "宅外之风水为外气，宅内之方隅门路为内气",
+          "implicit_premise_vi": "Phân hai hệ dòng chảy độc lập nhưng bắt buộc ăn khớp ở ngưỡng cửa.",
+          "modern_meaning_vi": "Khảo sát vi khí hậu công trình phải nối liền hướng gió đường phố với trục lưu thông bên trong."
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "一空三闭则吉，三空一闭则凶",
+          "implicit_premise_vi": "Đảo tỉ lệ mặt kín/mở lập tức đảo chiều mức ổn định không gian.",
+          "modern_meaning_vi": "Chỗ ngồi làm việc hay nhà ở có điểm tựa bao che ba phía ổn định hơn hẳn vị trí phơi trống ba phía."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Các nguyên tắc thông gió, chắn gió và bao che là kinh nghiệm quan sát kiến trúc của cổ nhân (ADR-0002), không thay thế kiểm định kỹ thuật xây dựng hay an toàn thoát hiểm.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-w05-pt-xy-q1",
+          "claim_type": "QUESTION",
+          "school": "phong_thuy",
+          "statement_vi": "Đọc nhà ở đô thị nên đặt nặng mạch núi sâu hay ưu tiên khí bề mặt, cửa chính và khối bao che?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-xy-c1",
+          "claim_type": "CLAIM",
+          "school": "phong_thuy",
+          "statement_vi": "Ưu tiên phù khí bề mặt, trục cửa chính rõ ràng, khối cao chắn phía gió lùa và thế ba kín một mở.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-xy-e1",
+          "claim_type": "EVIDENCE",
+          "school": "phong_thuy",
+          "statement_vi": "Dương Trạch Xiển Yếu nêu rõ nội khí và ngoại khí phải hợp nguyên mới lành mạnh.",
+          "source_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:587-617",
+          "source_quote_zh": "宅外之风水为外气，宅内之方隅门路为内气，内外合元，方为吉宅。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-xy-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "phong_thuy",
+          "statement_vi": "Nếu địa điểm nằm trên sườn núi thực tế, có mặt nước lớn, hoặc cần cửa thoát hiểm phân cấp thì phải bổ sung xét thực địa.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-w05-pt-xy-e1",
+          "to_claim_id": "clm-w05-pt-xy-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W04 rule-pt-04..08."
+        },
+        {
+          "from_claim_id": "clm-w05-pt-xy-rev1",
+          "to_claim_id": "clm-w05-pt-xy-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Điều kiện ngoại lệ của rule-pt-04, 05, 08."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "CONTAINER_BOUNDARY",
+        "title_vi": "Khớp nội ngoại khí & Ba kín một mở",
+        "source_image_vi": "Ngoại khí → Cửa chính rõ → Bao che 3 mặt → Phù khí",
+        "nodes": [
+          {
+            "label_vi": "Ngoại khí",
+            "role": "gió nước bên ngoài"
+          },
+          {
+            "label_vi": "Cửa chính",
+            "role": "một trục rõ ràng"
+          },
+          {
+            "label_vi": "Ba kín một mở",
+            "role": "ổn định sinh hoạt"
+          },
+          {
+            "label_vi": "Phù khí",
+            "role": "ưu tiên đô thị"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "nạp qua cửa"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "tụ và lọc gió"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "hợp cục mặt bằng"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Nội khí hợp ngoại khí",
+            "modern": "Đấu nối thông gió ngoài vào hành lang trong"
+          },
+          {
+            "ancient": "Nhất không tam bế",
+            "modern": "Ba mặt tựa vững, một mặt thoáng sáng"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "phong-thuy-duong-trach-chi-nam-di-cung-thien-quang",
+      "kind": "PRINCIPLE",
+      "school": "phong_thuy",
+      "title_vi": "Di cung hoán khí và quan sát thiên quang phong sắc (Dương Trạch Chỉ Nam)",
+      "title_zh": "陽宅指南・移宮與天光風色",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p3:1655-1671",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "TA_SINH",
+      "rhetoric_operators": [
+        "CA_QUYET_KHOA_VAN",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "天光落处看风色，此事精微莫显扬；",
+      "summary_vi": "Dương Trạch Chỉ Nam (rule-pt-09..10) nhấn mạnh thích nghi linh hoạt theo chu kỳ trong cùng căn nhà và kiểm chứng hướng sáng–gió trực tiếp tại giếng trời, cửa sổ qua nhiều khung giờ (ADR-0002).",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN đối chiếu gói W04 (rule-pt-09, rule-pt-10), PUBLIC-DOMAIN trên zh.wikisource.org (陽宅指南). Lưu ý văn bản rule-pt-09: Nguyên văn zh.wikisource.org in '移宫灾气法' [sic: OCR/khắc sai từ '移宫换气法']. Áp dụng giọng ADR-0002.",
+      "author_context": {
+        "era_vi": "Thời Minh – Thanh (thực hành nhà ở có chiều sâu và giếng trời)",
+        "authors_vi": "Tưởng Đại Hồng / truyền bản Dương Trạch Chỉ Nam",
+        "foundational_axioms_vi": "Ánh sáng trời và hướng gió thực tế tại hiện trường là thước đo trực tiếp nhất để điều chỉnh công năng phòng theo mùa.",
+        "polemical_target_vi": "Phản biện thói đóng khung công năng phòng cứng nhắc hoặc đánh giá nhà chỉ qua một thời điểm trong ngày."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "移宮換氣",
+          "han_thuong": "随着季节与使用周期主动调整核心活动区位置以适应环境变化。",
+          "viet_han_viet": "Di cung hoán khí",
+          "viet_giai_nghia": "Dương Trạch Chỉ Nam chỉ ra cùng một căn nhà dài có thể thay đổi vị trí sinh hoạt giữa phòng trước và phòng sau để thích nghi từng thời kỳ."
+        },
+        {
+          "han_co": "天光風色",
+          "han_thuong": "从自然采光洒落的庭院或窗前观察空气流动与空间舒适度。",
+          "viet_han_viet": "Thiên quang phong sắc",
+          "viet_giai_nghia": "Tưởng Đại Hồng khuyên người xem nhà phải nhìn thẳng vào nơi ánh sáng trời chiếu xuống để cảm nhận độ dịu hay gắt của dòng khí."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "天光落处看风色",
+          "implicit_premise_vi": "Nén phép kiểm nghiệm đa yếu tố sáng–gió vào điểm rơi ánh sáng tại sân trong hay cửa sổ.",
+          "modern_meaning_vi": "Phải khảo sát đối lưu và độ chói thực tế ở nhiều khung giờ sáng, trưa, chiều trước khi chốt công năng."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Kinh nghiệm xoay chuyển công năng phòng theo mùa (ADR-0002) cần đi kèm kiểm tra cách âm, riêng tư và điều kiện sử dụng thực tế của gia đình.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-w05-pt-cn-q1",
+          "claim_type": "QUESTION",
+          "school": "phong_thuy",
+          "statement_vi": "Trong căn nhà sâu dài, có nên giữ cứng một công năng phòng quanh năm không?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-cn-c1",
+          "claim_type": "CLAIM",
+          "school": "phong_thuy",
+          "statement_vi": "Nên linh hoạt hoán đổi công năng trước–sau theo mùa và quan sát trực tiếp ánh trời, luồng gió.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-cn-e1",
+          "claim_type": "EVIDENCE",
+          "school": "phong_thuy",
+          "statement_vi": "Dương Trạch Chỉ Nam dạy quan sát hướng gió ngay tại nơi ánh sáng trời rọi xuống.",
+          "source_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p3:1655-1671",
+          "source_quote_zh": "天光落处看风色，此事精微莫显扬；",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-cn-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "phong_thuy",
+          "statement_vi": "Chỉ khảo sát một khung giờ hoặc bỏ qua độ cách âm–riêng tư sẽ dẫn đến bố trí sai lệch.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-w05-pt-cn-e1",
+          "to_claim_id": "clm-w05-pt-cn-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W04 rule-pt-09..10."
+        },
+        {
+          "from_claim_id": "clm-w05-pt-cn-rev1",
+          "to_claim_id": "clm-w05-pt-cn-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Giới hạn khảo sát phiến diện một giờ."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "PHASE_WAVE_12",
+        "title_vi": "Thích nghi phòng theo chu kỳ sáng gió",
+        "source_image_vi": "Sáng – Trưa – Chiều · Đổi công năng trước/sau theo mùa",
+        "nodes": [
+          {
+            "label_vi": "Khảo sát sáng",
+            "role": "ánh nắng hướng đông"
+          },
+          {
+            "label_vi": "Khảo sát trưa",
+            "role": "nhiệt và đối lưu"
+          },
+          {
+            "label_vi": "Khảo sát chiều",
+            "role": "gió đổi hướng"
+          },
+          {
+            "label_vi": "Đổi công năng",
+            "role": "linh hoạt theo mùa"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "đo chênh nhiệt"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "kiểm hướng gió"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "chốt sử dụng"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Thiên quang phong sắc",
+            "modern": "Đo ánh sáng tự nhiên & thông gió đa giờ"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "phong-thuy-tang-thu-thua-phong-gioi-thuy",
+      "kind": "PRINCIPLE",
+      "school": "phong_thuy",
+      "title_vi": "Tàng phong giới thủy và song hành hình thế – khí (Táng Thư)",
+      "title_zh": "葬書・乘風界水",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p4:558-577",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TA_TUONG_NGON_LY"
+      ],
+      "source_quote_zh": "乘風則散，界水則止諸條，亦多明白簡當。",
+      "summary_vi": "Hai nguyên lý nền tảng trong Táng Thư (rule-pt-01..02): gió mạnh thì tán, gặp giới hạn nước thì tụ; hình thế là dáng dừng đi hữu hình còn khí là động lực tụ tán cần xét cùng lý khí theo thời gian (ADR-0002).",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN đối chiếu gói W04 (rule-pt-01, rule-pt-02), PUBLIC-DOMAIN trên zh.wikisource.org (葬書). Khung diễn giải ADR-0002: kinh nghiệm quan sát địa hình có xác suất đúng/gần đúng.",
+      "author_context": {
+        "era_vi": "Đông Tấn (tương truyền Quách Phác, hiệu đính qua nhiều đời)",
+        "authors_vi": "Quách Phác (Táng Thư)",
+        "foundational_axioms_vi": "Nơi có che gió và giới hạn nước điều hòa thường giữ vi khí hậu ổn định hơn vùng trống gió lùa; hình và khí không được tách rời.",
+        "polemical_target_vi": "Phản biện lối chỉ tính số mà bỏ thực địa, hoặc chỉ nhìn hình địa thế mà quên chu kỳ biến động thời gian."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "乘風界水",
+          "han_thuong": "强风吹袭使聚集之气消散，遇到水体边界则会自然停留汇聚。",
+          "viet_han_viet": "Thừa phong giới thủy",
+          "viet_giai_nghia": "Tứ Khố Toàn Thư đánh giá đoạn văn Táng Thư nói gọn mà xác đáng vì nêu rõ nguyên lý tìm nơi khuất gió và có giới hạn mặt nước."
+        },
+        {
+          "han_co": "生氣",
+          "han_thuong": "依托地形走势汇聚而不散失的环境微气候与生命力载体。",
+          "viet_han_viet": "Sinh khí (phong thủy)",
+          "viet_giai_nghia": "Lời tựa Táng Thư chỉ rõ địa hình là dáng vẻ hữu hình còn khí là trạng thái tụ tán vô hình chi phối sự dừng hay đi của môi trường."
+        },
+        {
+          "han_co": "形勢與理氣",
+          "han_thuong": "传统环境学两大分支：重实体地形地貌的形势派与重方位周期计算的理气派。",
+          "viet_han_viet": "Hình thế dữ lý khí",
+          "viet_giai_nghia": "Lời tựa Táng Thư phân tách hai trường phái chính: phái Giang Tây xem long huyệt sa thủy hữu hình, phái Tông Miếu tính sao quẻ và thời vận."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "乘風則散，界水則止",
+          "implicit_premise_vi": "Đặt hai cơ chế vật lý ngược nhau (gió khuếch tán vs mặt nước làm dịu, chặn dòng) song song để xác định vùng vi khí hậu êm.",
+          "modern_meaning_vi": "Cần cân bằng giữa che chắn gió mạnh và giữ đối lưu khí sạch để tránh ngột ngạt."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Diễn giải theo hướng vi khí hậu và quy hoạch không gian dựa trên kinh nghiệm quan sát cổ nhân (ADR-0002); không hứa hẹn phúc lộc siêu hình.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-w05-pt-tt-q1",
+          "claim_type": "QUESTION",
+          "school": "phong_thuy",
+          "statement_vi": "Che gió tuyệt đối có phải là cách tốt nhất để giữ khí ổn định không?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-tt-c1",
+          "claim_type": "CLAIM",
+          "school": "phong_thuy",
+          "statement_vi": "Vị trí có che gió hợp lý kết hợp mặt nước điều hòa giữ vi khí hậu ổn định khi xét song hành cả hình thế lẫn lý khí.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-tt-e1",
+          "claim_type": "EVIDENCE",
+          "school": "phong_thuy",
+          "statement_vi": "Táng Thư nêu rõ gặp gió mạnh thì tán, gặp giới hạn nước thì dừng tụ.",
+          "source_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p4:558-577",
+          "source_quote_zh": "乘風則散，界水則止諸條，亦多明白簡當。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-tt-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "phong_thuy",
+          "statement_vi": "Nếu bịt kín hoàn toàn gây thiếu đối lưu khí sạch (bit_kin_thieu_doi_luu=true) hoặc tách rời hình thế với lý khí thì mất tác dụng lành mạnh.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-w05-pt-tt-e1",
+          "to_claim_id": "clm-w05-pt-tt-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W04 rule-pt-01."
+        },
+        {
+          "from_claim_id": "clm-w05-pt-tt-rev1",
+          "to_claim_id": "clm-w05-pt-tt-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngưỡng nghịch khi quá kín thiếu thông gió."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "FORCE_VECTOR_FIELD",
+        "title_vi": "Tụ tán vi khí hậu: Gió & Nước",
+        "source_image_vi": "Gió mạnh (tán) vs Che chắn + Mặt nước (dừng êm)",
+        "nodes": [
+          {
+            "label_vi": "Gió lùa mạnh",
+            "role": "khuếch tán khí"
+          },
+          {
+            "label_vi": "Vành chắn gió",
+            "role": "giảm xung lực"
+          },
+          {
+            "label_vi": "Vùng tụ êm",
+            "role": "đối lưu vừa đủ"
+          },
+          {
+            "label_vi": "Mặt nước ôm",
+            "role": "điều hòa biên nhiệt"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "cản bớt gió"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "dẫn dòng êm"
+          },
+          {
+            "from": 3,
+            "to": 2,
+            "label_vi": "giới hạn tụ khí"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Thừa phong giới thủy",
+            "modern": "Cân bằng chắn gió và thông khí sạch"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "phong-thuy-ham-long-kinh-binh-duong-bac-hoan",
+      "kind": "PRINCIPLE",
+      "school": "phong_thuy",
+      "title_vi": "Thế đồng bằng, chuyển bậc giảm tốc và minh đường khoan bình (Hám Long Kinh)",
+      "title_zh": "撼龍經・平洋剝換明堂",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:1859-1891",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "TA_KHAC",
+      "rhetoric_operators": [
+        "CA_QUYET_KHOA_VAN",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "剝換方知骨氣真，剝換不真皆不是。一剝一換大生小，從大剝小最奇異。",
+      "summary_vi": "Ba quy luật chuyển bậc địa hình trong Hám Long Kinh (rule-pt-11..13): đồng bằng dựa vào hai dòng nước kẹp bên, cần nhiều bậc giảm tốc trước khi dừng, và sân trước minh đường rộng phẳng tụ êm (ADR-0002).",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN đối chiếu gói W04 (rule-pt-11, rule-pt-12, rule-pt-13), PUBLIC-DOMAIN trên zh.wikisource.org (撼龍經). Lưu ý OCR rule-pt-13: Nguyên văn zh.wikisource.org in '停豬水' [sic: OCR lệch từ '停瀦水']. Giọng diễn giải ADR-0002.",
+      "author_context": {
+        "era_vi": "Cuối thời Đường (truyền bản quy về Dương Quân Tùng)",
+        "authors_vi": "Dương Quân Tùng (Hám Long Kinh)",
+        "foundational_axioms_vi": "Năng lượng địa hình đi từ thô lớn xuống tinh nhỏ cần qua nhiều lớp chuyển bậc đệm trước khi dừng tại khoảng đệm phẳng rộng.",
+        "polemical_target_vi": "Phản biện việc chọn ngay nút thắt eo hẹp hay sườn dốc đổ thẳng làm vị trí cư trú chính."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "平洋龍法",
+          "han_thuong": "在平坦区域改以微高程差和水流夹抱来判读空间脉络的方法。",
+          "viet_han_viet": "Bình dương long pháp",
+          "viet_giai_nghia": "Sách chỉ rõ trên đồng bằng không thấy đỉnh nhọn thì phải dựa vào ranh giới hai dòng nước ôm hai bên để tìm dải đất cao ráo, êm định."
+        },
+        {
+          "han_co": "剝換",
+          "han_thuong": "山势或结构逐层退卸粗砺、由大变小转化为精细平稳形态的过程。",
+          "viet_han_viet": "Bác hoán",
+          "viet_giai_nghia": "Hám Long Kinh ví sự chuyển tiếp này như ve lột xác: chuỗi biến đổi nhiều tầng giúp làm dịu động năng lớn trước khi dừng ở điểm cư trú."
+        },
+        {
+          "han_co": "明堂",
+          "han_thuong": "核心空间正前方开阔平坦、能聚集视野与缓冲人流的过渡广场。",
+          "viet_han_viet": "Minh đường",
+          "viet_giai_nghia": "Hám Long Kinh nhấn mạnh phía trước điểm cốt lõi cần mặt bằng rộng, êm và tụ nước vừa phải, kỵ dốc đứng chèn ép hay lao thẳng (ghi chú hiệu đính ký tự gốc nằm ở trường ghi chú OCR)."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "CA_QUYET_KHOA_VAN",
+          "han_snippet": "一剝一換大生小，從大剝小最奇異",
+          "implicit_premise_vi": "Diễn tả chuỗi phân tầng đa quy mô từ trục lớn tới vùng lõi cư trú để giảm xung lực trực diện.",
+          "modern_meaning_vi": "Quy hoạch đô thị cần khoảng đệm chuyển tiếp từ đại lộ lớn vào khu ở yên tĩnh thay vì đâm thẳng."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Các khái niệm minh đường, bác hoán và bình dương long pháp là kinh nghiệm đọc địa thế của cổ nhân (ADR-0002), không thay khảo sát địa chất – thủy văn kỹ thuật.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-w05-pt-hl-q1",
+          "claim_type": "QUESTION",
+          "school": "phong_thuy",
+          "statement_vi": "Ở vùng đồng bằng không có đồi núi rõ, dựa vào dấu hiệu nào để chọn khoảng đất ổn định?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-hl-c1",
+          "claim_type": "CLAIM",
+          "school": "phong_thuy",
+          "statement_vi": "Dựa vào vùng được hai dòng nước ôm kẹp, có bậc chuyển tiếp giảm tốc và khoảng đệm phía trước rộng phẳng.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-hl-e1",
+          "claim_type": "EVIDENCE",
+          "school": "phong_thuy",
+          "statement_vi": "Hám Long Kinh nhấn mạnh phải qua nhiều lớp bác hoán từ lớn xuống nhỏ.",
+          "source_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:1859-1891",
+          "source_quote_zh": "剝換方知骨氣真，剝換不真皆不是。一剝一換大生小，從大剝小最奇異。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-hl-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "phong_thuy",
+          "statement_vi": "Khi nước xả thẳng gây xói mòn, gặp eo hẹp đột ngột, hoặc quỹ đất đô thị quá hẹp thì cần tạo lớp đệm mềm nhân tạo.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-w05-pt-hl-e1",
+          "to_claim_id": "clm-w05-pt-hl-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W04 rule-pt-11..13."
+        },
+        {
+          "from_claim_id": "clm-w05-pt-hl-rev1",
+          "to_claim_id": "clm-w05-pt-hl-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ dòng xả thẳng và đất đô thị hẹp."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "ROOT_BRANCH_FLOW",
+        "title_vi": "Chuyển bậc giảm tốc tới minh đường",
+        "source_image_vi": "Trục lớn → Bậc chuyển → Lõi dừng → Đệm phẳng",
+        "nodes": [
+          {
+            "label_vi": "Trục địa hình",
+            "role": "quy mô lớn"
+          },
+          {
+            "label_vi": "Bác hoán",
+            "role": "giảm tốc từng lớp"
+          },
+          {
+            "label_vi": "Lõi cư trú",
+            "role": "nước ôm hai bên"
+          },
+          {
+            "label_vi": "Minh đường",
+            "role": "khoảng đệm phẳng"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "chuyển từ thô sang tinh"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "dừng êm"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "mở đệm thoáng"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bác hoán",
+            "modern": "Lớp đệm giảm ồn và giảm tốc giao thông"
+          },
+          {
+            "ancient": "Minh đường khoan bình",
+            "modern": "Sảnh đón hoặc khoảng sân trước thoáng phẳng"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "phong-thuy-thanh-nang-tu-son-thuy-tien-thoai",
+      "kind": "PRINCIPLE",
+      "school": "phong_thuy",
+      "title_vi": "Tách biến tĩnh – động và luồng tiến – thoái (Thanh Nang Tự)",
+      "title_zh": "青囊序・山水與進退神",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p6:186-202",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_SINH",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "CU_DAU_DA_NGHIA"
+      ],
+      "source_quote_zh": "山管山兮水管水，此是陰陽不待言。",
+      "summary_vi": "Hai nguyên lý phân biến rõ ràng trong Thanh Nang Tự (rule-pt-14..15): tách riêng nhiệm vụ cấu trúc tĩnh (sơn) và dòng chảy động (thủy); luồng nạp (tiến thần) mở đón vào, luồng xả (thoái thần) thông thuận ra (ADR-0002).",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN đối chiếu gói W04 (rule-pt-14, rule-pt-15), PUBLIC-DOMAIN trên zh.wikisource.org (青囊序). Khung diễn giải ADR-0002.",
+      "author_context": {
+        "era_vi": "Cuối Đường (Tăng Văn Địch thuật truyền pháp Dương Quân Tùng)",
+        "authors_vi": "Tăng Văn Địch (Thanh Nang Tự)",
+        "foundational_axioms_vi": "Cấu trúc nền móng tĩnh và dòng lưu chuyển động tuân theo hai luật vận hành khác nhau; đầu vào nạp thuận và đầu ra xả thông đều thiết yếu ngang nhau.",
+        "polemical_target_vi": "Phản biện thói đồng nhất máy móc 'tiến là tốt, thoái là xấu' hoặc lấy yếu tố động thay thế điểm tựa tĩnh."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "山管山水管水",
+          "han_thuong": "实体结构职能与流动介质职能各司其位、不能互相替代的法则。",
+          "viet_han_viet": "Sơn quản sơn thủy quản thủy",
+          "viet_giai_nghia": "Thanh Nang Tự nhấn mạnh yếu tố núi (tĩnh, nền móng, quy mô nhân sự) và yếu tố nước (động, lưu thông, tài nguyên) vận hành theo hai luật khác nhau."
+        },
+        {
+          "han_co": "進神與退神",
+          "han_thuong": "区分向内汇聚型与向外疏导型两类通道，各循其势才顺畅无阻。",
+          "viet_han_viet": "Tiến thần dữ thoái thần",
+          "viet_giai_nghia": "Thanh Nang Tự nêu nguyên lý đối xứng: luồng nạp thì nên mở đón vào trong, còn luồng xả thì nên cho thoát thẳng thuận chiều ra ngoài."
+        },
+        {
+          "han_co": "生旺",
+          "han_thuong": "空间布局契合当期主导运势与良好环境条件时所呈现的兴旺稳态。",
+          "viet_han_viet": "Sinh vượng (phong thủy)",
+          "viet_giai_nghia": "Thanh Nang Tự yêu cầu khi đón hướng nghiêng hay chính đều phải cân bằng âm dương để dòng khí rơi đúng pha sinh vượng mới tránh lệch lạc."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "CU_DAU_DA_NGHIA",
+          "han_snippet": "山管山兮水管水",
+          "implicit_premise_vi": "Trông tưởng lặp từ nhưng thực chất tách riêng hai nhóm biến mô hình: tĩnh và động.",
+          "modern_meaning_vi": "Không dùng biện pháp luân chuyển tạm thời để che lấp lỗi kết cấu nền móng hay ngược lại."
+        },
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "退神宜退亦同旺",
+          "implicit_premise_vi": "Đặt đối xứng hai kênh nạp–xả: xả đúng chiều cũng giữ hệ thống ổn định ngang nạp đúng chiều.",
+          "modern_meaning_vi": "Hệ thống cấp–thoát nước hay thông gió bị nghẽn đường ra cũng gây bất ổn hệt như mất đường vào."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Kinh nghiệm phân tách kênh tĩnh–động và nạp–xả của cổ nhân (ADR-0002) cần kiểm tra cùng bản vẽ cấp thoát nước và thông gió thực tế.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-w05-pt-tn-q1",
+          "claim_type": "QUESTION",
+          "school": "phong_thuy",
+          "statement_vi": "Trong thiết kế luồng gió và nước, có phải cứ hướng vào (tiến) luôn tốt hơn hướng ra (thoái) không?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-tn-c1",
+          "claim_type": "CLAIM",
+          "school": "phong_thuy",
+          "statement_vi": "Không. Luồng nạp cần mở vào trong, luồng xả cần thông ra ngoài; cấu trúc tĩnh và dòng động phải tách rõ nhiệm vụ.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-tn-e1",
+          "claim_type": "EVIDENCE",
+          "school": "phong_thuy",
+          "statement_vi": "Thanh Nang Tự phân định rõ sơn quản sơn, thủy quản thủy.",
+          "source_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p6:186-202",
+          "source_quote_zh": "山管山兮水管水，此是陰陽不待言。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-pt-tn-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "phong_thuy",
+          "statement_vi": "Chặn đường xả hoặc hút ngược dòng thải đều gây bất ổn giống hệt mất đường nạp.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-w05-pt-tn-e1",
+          "to_claim_id": "clm-w05-pt-tn-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W04 rule-pt-14..15."
+        },
+        {
+          "from_claim_id": "clm-w05-pt-tn-rev1",
+          "to_claim_id": "clm-w05-pt-tn-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Hỏng chiều luồng thoát xả."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "FORCE_VECTOR_FIELD",
+        "title_vi": "Phân vai Tĩnh/Động & Nạp/Xả",
+        "source_image_vi": "Sơn giữ nền tĩnh · Thủy dẫn nạp thuận – xả thông",
+        "nodes": [
+          {
+            "label_vi": "Cấu trúc tĩnh",
+            "role": "nền móng vững"
+          },
+          {
+            "label_vi": "Luồng nạp vào",
+            "role": "tiến thần mở đón"
+          },
+          {
+            "label_vi": "Luồng xả ra",
+            "role": "thoái thần thông"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 1,
+            "to": 0,
+            "label_vi": "cấp nguồn sạch"
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "label_vi": "xả dòng thải"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Sơn quản sơn",
+            "modern": "Ổn định kết cấu tĩnh và nhân sự"
+          },
+          {
+            "ancient": "Tiến thần / Thoái thần",
+            "modern": "Đường cấp vào & đường thoát ra đúng chiều"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "dong-y-van-khi-nhip-doanh-hu-tieu-tuc-tnow",
+      "kind": "CONCEPT",
+      "school": "dong_y_van_khi",
+      "title_vi": "Nhịp vơi đầy theo tiết khí và khung tự quan sát vận khí (chờ W05 Nội Kinh)",
+      "title_zh": "周易・豐・彖傳",
+      "cts_urn": "urn:yi:wikisource:chu-dich-phong:toan-truyen",
+      "primary_source_url": "",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY"
+      ],
+      "source_quote_zh": "天地盈虛，與時消息，而況于人乎？",
+      "summary_vi": "Khung tham chiếu nhịp sinh học theo mùa tiết ở hiện trường t_now theo kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng (ADR-0002): chỉ dùng tự theo dõi nếp nghỉ–hoạt, tuyệt đối không thay chẩn đoán y khoa.",
+      "source_note_vi": "Chờ W05 bổ sung nguyên văn Hoàng Đế Nội Kinh (Tố Vấn) từ URL đã kiểm HTTP 200 PUBLIC-DOMAIN thay anchor tạm từ Chu Dịch — quẻ Phong (urn:yi:wikisource:chu-dich-phong:toan-truyen, trích nguyên văn từ strata12_seeds.py). Chưa gắn primary_source_url vì hạt giống nền chưa lưu URL đã kiểm sống riêng cho quẻ Phong; tuyệt đối không bịa URL hay chữ Hán.",
+      "author_context": {
+        "era_vi": "Tiên Tần (anchor tạm từ Chu Dịch — quẻ Phong, chờ W05 nối Hoàng Đế Nội Kinh)",
+        "authors_vi": "Kinh văn Chu Dịch (Thoán truyện quẻ Phong — dùng tạm làm nền chu kỳ)",
+        "foundational_axioms_vi": "Ánh sáng, nhiệt độ và độ ẩm dao động theo chu kỳ năm, kéo theo nhịp vơi–đầy trong năng lượng sinh hoạt của con người.",
+        "polemical_target_vi": "Phản biện lối sinh hoạt trái nhịp mùa tiết kéo dài, đồng thời chặn lối biến tri thức vận khí cổ thành chẩn đoán bệnh học."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "盈虛",
+          "han_thuong": "充盈與虧缺 / 盛衰交替",
+          "viet_han_viet": "Doanh Hư",
+          "viet_giai_nghia": "Trạng thái đầy và vơi luân phiên của chu kỳ tự nhiên — dùng như ẩn dụ theo dõi nhịp nghỉ và hoạt."
+        },
+        {
+          "han_co": "消息",
+          "han_thuong": "消長 / 週期轉換",
+          "viet_han_viet": "Tiêu Tức",
+          "viet_giai_nghia": "Sự giảm dần và tăng dần nhịp nhàng theo thời gian, nối liền biến đổi mùa tiết với nếp sinh hoạt."
+        },
+        {
+          "han_co": "與時",
+          "han_thuong": "順應時節 / 隨季節調整",
+          "viet_han_viet": "Dữ Thời",
+          "viet_giai_nghia": "Điều chỉnh nếp ăn ngủ và vận động thuận theo sự đổi pha khí hậu từng tiết khí."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "天地盈虛，與時消息，而況于人乎？",
+          "implicit_premise_vi": "Dùng phép suy diễn từ chu kỳ tự nhiên lớn xuống nhịp sinh học của con người qua câu hỏi tu từ.",
+          "modern_meaning_vi": "Nhịp ngủ, ăn uống và mức gắng sức nên tự theo dõi điều chỉnh theo mùa tiết thay vì ép một cường độ cứng quanh năm."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Chỉ là kinh nghiệm quan sát nhịp mùa của cổ nhân (ADR-0002), KHÔNG thay thế chẩn đoán hay điều trị y khoa hiện đại; chờ W05 bổ sung nguyên văn Hoàng Đế Nội Kinh thay anchor tạm từ Chu Dịch — quẻ Phong.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-w05-dy-q1",
+          "claim_type": "QUESTION",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Có thể dùng khung vận khí cổ để thay thế khám và chẩn đoán y khoa không?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-dy-c1",
+          "claim_type": "CLAIM",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Không. Chỉ dùng làm khung tự quan sát nếp nghỉ–hoạt theo sự vơi đầy của tiết khí (chờ W05 bổ sung Hoàng Đế Nội Kinh).",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-dy-e1",
+          "claim_type": "EVIDENCE",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Anchor tạm từ Chu Dịch — quẻ Phong (strata12_seeds.py) nêu rõ nhịp vơi đầy của trời đất chuyển theo thời gian.",
+          "source_urn": "urn:yi:wikisource:chu-dich-phong:toan-truyen",
+          "source_quote_zh": "天地盈虛，與時消息，而況于人乎？",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-dy-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Khi có dấu hiệu lệch nhịp nghỉ–hoạt rõ hoặc triệu chứng bất thường kéo dài (lech_nhip_nghi_hoat_theo_mua=true), phải ưu tiên kiểm tra y khoa thực chứng.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-w05-dy-e1",
+          "to_claim_id": "clm-w05-dy-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Anchor tạm Chu Dịch — quẻ Phong chờ W05."
+        },
+        {
+          "from_claim_id": "clm-w05-dy-rev1",
+          "to_claim_id": "clm-w05-dy-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ranh giới an toàn sức khỏe khi lệch nhịp."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "PHASE_WAVE_12",
+        "title_vi": "Sóng vơi đầy theo tiết khí (anchor tạm)",
+        "source_image_vi": "Xuân sinh – Hạ trưởng – Thu thu – Đông tàng (chờ W05 Nội Kinh)",
+        "nodes": [
+          {
+            "label_vi": "Tiết khí khởi",
+            "role": "tăng nhịp hoạt động"
+          },
+          {
+            "label_vi": "Điểm doanh",
+            "role": "đỉnh nhiệt và sáng"
+          },
+          {
+            "label_vi": "Điểm tiêu",
+            "role": "giảm dần cường độ"
+          },
+          {
+            "label_vi": "Điểm hư",
+            "role": "ưu tiên phục hồi"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "chuyển lên"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "chuyển giảm"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "nghỉ dưỡng"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Doanh hư tiêu tức",
+            "modern": "Điều tiết nghỉ–hoạt theo chu kỳ mùa"
+          },
+          {
+            "ancient": "Anchor quẻ Phong",
+            "modern": "Chờ W05 nối Hoàng Đế Nội Kinh"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "nhan-tuong-tuan-tu-bang-giam-doi-chieu-tnow",
+      "kind": "SCHOOL_DEBATE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Đối chiếu Tuân Tử (Phi Tướng Thiên) với Tâm Tướng Thiên & Băng Giám",
+      "title_zh": "荀子・非相篇 vs 心相篇・冰鑑",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:opening",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "TA_KHAC",
+      "rhetoric_operators": [
+        "TIEN_HAU_TUONG_PHAN",
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "心者貌之根，审心而善恶自见；行者心之发，观行而祸福可知。",
+      "summary_vi": "Phân biệt rõ ba góc cổ tịch đã kiểm chứng trong diamond_tnow_nhan_tuong_hoc.json: Tuân Tử — Phi Tướng Thiên (形不勝心，心不勝術), Tâm Tướng Thiên (心者貌之根) và Băng Giám (一身精神，具乎兩目). Khóa cứng thứ bậc Hình < Khí < Thần < Tâm theo ADR-0002 (kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng), cấm kỳ thị ngoại hình bẩm sinh và cấm lưu sinh trắc PII.",
+      "source_note_vi": "Chỉ dùng câu trích và URL PUBLIC-DOMAIN đã kiểm chứng trong diamond_tnow_nhan_tuong_hoc.json / strata12_seeds.py (Tâm Tướng Thiên — zh.wikisource.org, trích yếu Tuân Tử — Phi Tướng Thiên và Băng Giám). Không dùng hai URL trần trả 404 (麻衣神相, 神相全編), không lưu ảnh mặt hay sinh trắc PII.",
+      "author_context": {
+        "era_vi": "Tiên Tần → Bắc Tống → Thanh (đối chiếu phản biện giữa ba tầng tư tưởng)",
+        "authors_vi": "Tuân Tử (Phi Tướng Thiên) · tương truyền Trần Đoàn (Tâm Tướng Thiên) · Tăng Quốc Phiên (Băng Giám)",
+        "foundational_axioms_vi": "Đặt thứ bậc quan sát Hình < Khí < Thần < Tâm; tách biệt rõ phái phản đối tướng số tĩnh (Tuân Tử) với phái đọc tâm hành và thần khí (Tâm Tướng Thiên, Băng Giám).",
+        "polemical_target_vi": "Phản biện cả việc xem đường nét tĩnh như số phận cố định lẫn việc lạm dụng công nghệ để thu thập dữ liệu sinh trắc PII."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "非相",
+          "han_thuong": "反對單憑外貌論定 / 批判靜態相術",
+          "viet_han_viet": "Phi Tướng",
+          "viet_giai_nghia": "Lập trường phản biện của Tuân Tử bác bỏ việc căn cứ hình thể tĩnh để đoán thiện ác hay thành bại, đề cao tâm chí và phương pháp rèn luyện."
+        },
+        {
+          "han_co": "心術",
+          "han_thuong": "思維方法 / 行為準則",
+          "viet_han_viet": "Tâm Thuật (Phương pháp)",
+          "viet_giai_nghia": "Trong câu 形不勝心，心不勝術 của Tuân Tử, chữ thuật chỉ phương pháp rèn luyện và đạo lý hành xử đứng trên cả hình thể lẫn cảm tính."
+        },
+        {
+          "han_co": "兩目",
+          "han_thuong": "眼神 / 神態集中處",
+          "viet_han_viet": "Lưỡng Mục (Ánh mắt)",
+          "viet_giai_nghia": "Trong câu 一身精神，具乎兩目 của Băng Giám, điểm tựa là độ định và sinh lực sống động lúc hiện tại — không phải đặc điểm bẩm sinh bất biến."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "形不勝心，心不勝術",
+          "implicit_premise_vi": "Tuân Tử — Phi Tướng Thiên xếp ba tầng tăng tiến: Hình < Tâm < Phương pháp rèn luyện, đối lập với lối chỉ nhìn nét mặt tĩnh.",
+          "modern_meaning_vi": "Năng lực tự chủ và phương pháp hành động có sức chuyển hóa lớn hơn mọi đặc điểm ngoại hình bẩm sinh."
+        },
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "心者貌之根，审心而善恶自见；行者心之发，观行而祸福可知。",
+          "implicit_premise_vi": "Tâm Tướng Thiên đặt quan sát động từ gốc (Tâm → Hành → Mạo), không suy diễn ngược từ ngoại hình.",
+          "modern_meaning_vi": "Kinh nghiệm quan sát cổ nhân (ADR-0002) chỉ có xác suất tham khảo qua ngôn hành lâu dài, cấm gắn nhãn sang hèn cố định."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Khóa cứng thứ bậc Hình < Khí < Thần < Tâm. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng (ADR-0002); cấm kỳ thị ngoại hình bẩm sinh, cấm phán định mệnh sang hèn từ nét mặt tĩnh, và cấm lưu dữ liệu sinh trắc khuôn mặt (PII) dưới mọi hình thức.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-w05-nt-q1",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Lập trường của Tuân Tử — Phi Tướng Thiên khác gì với Tâm Tướng Thiên khi đọc hiện trường t_now?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-nt-c1",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Cả hai đều xếp nét mặt tĩnh ở đáy thứ bậc Hình < Khí < Thần < Tâm; Tuân Tử nhấn phương pháp rèn luyện (thuật), Tâm Tướng Thiên nhấn quan sát tâm hành.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-nt-e1",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Tâm Tướng Thiên đặt tâm là gốc diện mạo và hành vi là biểu hiện của tâm; Băng Giám đặt tinh thần ở ánh mắt động thái.",
+          "source_urn": "urn:yi:wikisource:tam-tuong-thien:opening",
+          "source_quote_zh": "心者貌之根，审心而善恶自见；行者心之发，观行而祸福可知。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-nt-ctr1",
+          "claim_type": "COUNTER",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Tuân Tử cảnh báo nếu tách rời phương pháp rèn luyện thực tế mà chỉ nhìn tướng mặt thì sai lầm và bất công với ngoại hình bẩm sinh.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-w05-nt-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi có phương pháp rèn luyện nhất quán (co_phuong_phap_ren_luyen=true) và thần sắc điềm tĩnh, hành động thực đảo ngược mọi ấn tượng bề ngoài; cấm lưu sinh trắc PII.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-w05-nt-e1",
+          "to_claim_id": "clm-w05-nt-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Khớp nguyên văn Tâm Tướng Thiên đã kiểm chứng."
+        },
+        {
+          "from_claim_id": "clm-w05-nt-ctr1",
+          "to_claim_id": "clm-w05-nt-c1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Phân biệt rõ phản biện của Tuân Tử — Phi Tướng Thiên."
+        },
+        {
+          "from_claim_id": "clm-w05-nt-rev1",
+          "to_claim_id": "clm-w05-nt-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Tâm & Phương pháp chuyển hóa ấn tượng tĩnh."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Đối chiếu Tuân Tử – Tâm Tướng – Băng Giám",
+        "source_image_vi": "Hình < Khí < Thần < Tâm (0 lưu sinh trắc PII)",
+        "nodes": [
+          {
+            "label_vi": "Hình tĩnh",
+            "role": "cấm kỳ thị bẩm sinh"
+          },
+          {
+            "label_vi": "Khí sắc",
+            "role": "sinh lực tạm thời"
+          },
+          {
+            "label_vi": "Thần & Mục",
+            "role": "Băng Giám quan sát"
+          },
+          {
+            "label_vi": "Tâm & Thuật",
+            "role": "Tuân Tử / Tâm Tướng"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 3,
+            "to": 2,
+            "label_vi": "rèn tâm định thần"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label_vi": "thần điều khí sắc"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label_vi": "vượt định kiến hình"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Hình < Khí < Thần < Tâm",
+            "modern": "Đường nét < Sinh lực < Tự chủ < Hành vi & rèn luyện"
+          },
+          {
+            "ancient": "Phi Tướng (Tuân Tử)",
+            "modern": "Chống gán nhãn cố định & cấm lưu PII"
+          }
+        ]
+      },
+      "status": "published"
+    }
+  ],
+  "rule_cards": [
+    {
+      "card_id": "card-pt-w04-01",
+      "monograph_slug": "phong-thuy-tang-thu-thua-phong-gioi-thuy",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p4:558-577",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8",
+      "source_rule_id": "rule-pt-01",
+      "source_quote_zh": "乘風則散，界水則止諸條，亦多明白簡當。",
+      "source_note_vi": "Đối chiếu nguyên văn W04 (rule-pt-01), PUBLIC-DOMAIN trên zh.wikisource.org. Giọng ADR-0002: kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng.",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "bit_kin_thieu_doi_luu",
+        "value": true
+      },
+      "primary_statement_vi": "Gặp gió mạnh thì tán, gặp giới hạn nước thì tụ: Khi chọn vị trí cư trú hoặc không gian sinh hoạt ngoài trời. Địa hình che gió kết hợp mặt nước bao quanh giúp vi khí hậu ổn định và dịu mát. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng, cần đối chiếu điều kiện thực địa hiện tại.",
+      "reversed_statement_vi": "Ngoại lệ / đảo chiều (Gặp gió mạnh thì tán, gặp giới hạn nước thì tụ): Không bịt kín hoàn toàn đến mức ngột ngạt thiếu đối lưu dưỡng khí sạch. Luôn kiểm lại hiện trường thực tế trước khi kết luận cứng.",
+      "why_root_vi": "Quy luật không gian từ rule-pt-01 phản ánh cách cổ nhân mô tả điều kiện biên vật lý, ánh sáng, gió và lưu thông (kinh nghiệm có xác suất đúng/gần đúng, không phải định mệnh).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-01-nen",
+          "label_vi": "Địa hình thoáng có che gió và mặt nước",
+          "facts": {
+            "school_active": true,
+            "bit_kin_thieu_doi_luu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-01-dao",
+          "label_vi": "Tụ êm nhưng bị bịt kín thiếu đối lưu gió sạch",
+          "facts": {
+            "school_active": true,
+            "bit_kin_thieu_doi_luu": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-pt-w04-02",
+      "monograph_slug": "phong-thuy-tang-thu-thua-phong-gioi-thuy",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p4:1060-1092",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8",
+      "source_rule_id": "rule-pt-02",
+      "source_quote_zh": "地行則氣行，地止則氣止。行與止者，形勢也，所以行之止之者，氣也；",
+      "source_note_vi": "Đối chiếu nguyên văn W04 (rule-pt-02), PUBLIC-DOMAIN trên zh.wikisource.org. Giọng ADR-0002: kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng.",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "thieu_xet_ly_khi",
+        "value": true
+      },
+      "primary_statement_vi": "Hình thế là dáng dừng đi hữu hình, khí là động lực tụ tán: Khi khảo sát một khu đất hay mặt bằng công trình. Cấu trúc vật lý quyết định nơi luồng khí đi qua hay dừng lại, nhưng phải xét song song với lý khí theo thời gian. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng, cần đối chiếu điều kiện thực địa hiện tại.",
+      "reversed_statement_vi": "Ngoại lệ / đảo chiều (Hình thế là dáng dừng đi hữu hình, khí là động lực tụ tán): Chỉ nhìn hình mà bỏ quy luật chu kỳ hoặc chỉ tính số bỏ thực địa đều khuyết một nửa. Luôn kiểm lại hiện trường thực tế trước khi kết luận cứng.",
+      "why_root_vi": "Quy luật không gian từ rule-pt-02 phản ánh cách cổ nhân mô tả điều kiện biên vật lý, ánh sáng, gió và lưu thông (kinh nghiệm có xác suất đúng/gần đúng, không phải định mệnh).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-02-nen",
+          "label_vi": "Xét song hành hình thế hữu hình và lý khí",
+          "facts": {
+            "school_active": true,
+            "thieu_xet_ly_khi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-02-dao",
+          "label_vi": "Chỉ nhìn hình thực địa mà bỏ qua chu kỳ lý khí",
+          "facts": {
+            "school_active": true,
+            "thieu_xet_ly_khi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-pt-w04-03",
+      "monograph_slug": "phong-thuy-trach-kinh-am-duong-tuong-dac",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p1:195-228",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%AE%85%E7%B6%93",
+      "source_rule_id": "rule-pt-03",
+      "source_quote_zh": "阳以亥为首，巳为尾，阴以巳为首，亥为尾。而主於阴阳相得，颇有义理。",
+      "source_note_vi": "Đối chiếu nguyên văn W04 (rule-pt-03), PUBLIC-DOMAIN trên zh.wikisource.org. Giọng ADR-0002: kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng.",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "nghieng_cuc_doan_mot_phe",
+        "value": true
+      },
+      "primary_statement_vi": "Bố cục không gian lấy cân bằng âm dương làm gốc: Khi phân chia hai mươi bốn phương vị và khu chức năng. Hai nhóm đối lập bổ trợ lẫn nhau giúp duy trì sự ổn định lâu dài thay vì nghiêng hẳn về một phía. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng, cần đối chiếu điều kiện thực địa hiện tại.",
+      "reversed_statement_vi": "Ngoại lệ / đảo chiều (Bố cục không gian lấy cân bằng âm dương làm gốc): Nguyên lý đòi hỏi phối hợp nhịp nhàng, không cực đoan loại bỏ hoàn toàn phía đối lập. Luôn kiểm lại hiện trường thực tế trước khi kết luận cứng.",
+      "why_root_vi": "Quy luật không gian từ rule-pt-03 phản ánh cách cổ nhân mô tả điều kiện biên vật lý, ánh sáng, gió và lưu thông (kinh nghiệm có xác suất đúng/gần đúng, không phải định mệnh).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-03-nen",
+          "label_vi": "Phối hợp cân bằng hai mặt âm dương",
+          "facts": {
+            "school_active": true,
+            "nghieng_cuc_doan_mot_phe": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-03-dao",
+          "label_vi": "Cực đoan loại bỏ hẳn một phía đối lập",
+          "facts": {
+            "school_active": true,
+            "nghieng_cuc_doan_mot_phe": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-pt-w04-04",
+      "monograph_slug": "phong-thuy-duong-trach-xien-yeu-cuc-khi-mon",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:587-617",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
+      "source_rule_id": "rule-pt-04",
+      "source_quote_zh": "宅外之风水为外气，宅内之方隅门路为内气，内外合元，方为吉宅。",
+      "source_note_vi": "Đối chiếu nguyên văn W04 (rule-pt-04), PUBLIC-DOMAIN trên zh.wikisource.org. Giọng ADR-0002: kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng.",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_mat_nuoc_lon_doi_ung",
+        "value": true
+      },
+      "primary_statement_vi": "Khí trong và khí ngoài phải ăn khớp mới tạo không gian lành mạnh: Khi kết nối giao thông, hướng gió đường phố bên ngoài với cửa và hành lang bên trong. Môi trường ngoài tốt mà lối bố trí trong nghẽn hoặc ngược pha vẫn làm giảm chất lượng sinh hoạt. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng, cần đối chiếu điều kiện thực địa hiện tại.",
+      "reversed_statement_vi": "Ngoại lệ / đảo chiều (Khí trong và khí ngoài phải ăn khớp mới tạo không gian lành mạnh): Ở khu đất có mặt nước lớn thì xét nạp đối ứng qua mặt thoáng thay vì chỉ tính trong phạm vi tường bao. Luôn kiểm lại hiện trường thực tế trước khi kết luận cứng.",
+      "why_root_vi": "Quy luật không gian từ rule-pt-04 phản ánh cách cổ nhân mô tả điều kiện biên vật lý, ánh sáng, gió và lưu thông (kinh nghiệm có xác suất đúng/gần đúng, không phải định mệnh).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-04-nen",
+          "label_vi": "Khớp nối khí ngoài với lối cửa bên trong",
+          "facts": {
+            "school_active": true,
+            "co_mat_nuoc_lon_doi_ung": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-04-dao",
+          "label_vi": "Khu đất có mặt nước lớn cần xét nạp đối ứng",
+          "facts": {
+            "school_active": true,
+            "co_mat_nuoc_lon_doi_ung": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-pt-w04-05",
+      "monograph_slug": "phong-thuy-duong-trach-xien-yeu-cuc-khi-mon",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:917-940",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
+      "source_rule_id": "rule-pt-05",
+      "source_quote_zh": "门若开多，必随宅形变气，不若一门得运\n之为美。",
+      "source_note_vi": "Đối chiếu nguyên văn W04 (rule-pt-05), PUBLIC-DOMAIN trên zh.wikisource.org. Giọng ADR-0002: kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng.",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_cua_thoat_hiem_phan_cap",
+        "value": true
+      },
+      "primary_statement_vi": "Một cửa chính rõ ràng tốt hơn nhiều cửa phụ phân tán: Khi thiết kế lối vào và trục lưu thông nội bộ. Nhiều cửa mở tùy tiện làm loạn hướng di chuyển và thất thoát ổn định vi khí hậu; một trục chính sạch giữ dòng chảy rõ ràng. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng, cần đối chiếu điều kiện thực địa hiện tại.",
+      "reversed_statement_vi": "Ngoại lệ / đảo chiều (Một cửa chính rõ ràng tốt hơn nhiều cửa phụ phân tán): Nếu không gian bắt buộc có cửa thoát hiểm hay cửa phụ, cần phân cấp rõ chức năng để không phá trục chính. Luôn kiểm lại hiện trường thực tế trước khi kết luận cứng.",
+      "why_root_vi": "Quy luật không gian từ rule-pt-05 phản ánh cách cổ nhân mô tả điều kiện biên vật lý, ánh sáng, gió và lưu thông (kinh nghiệm có xác suất đúng/gần đúng, không phải định mệnh).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-05-nen",
+          "label_vi": "Một trục cửa chính rõ ràng, không mở tùy tiện",
+          "facts": {
+            "school_active": true,
+            "co_cua_thoat_hiem_phan_cap": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-05-dao",
+          "label_vi": "Không gian bắt buộc có cửa phụ/thoát hiểm phân cấp",
+          "facts": {
+            "school_active": true,
+            "co_cua_thoat_hiem_phan_cap": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-pt-w04-06",
+      "monograph_slug": "phong-thuy-duong-trach-xien-yeu-cuc-khi-mon",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:1203-1242",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
+      "source_rule_id": "rule-pt-06",
+      "source_quote_zh": "峤在\n煞方，宜近不宜远，近则能回风而反旺气，又能止定煞气，远则变成本宫之煞矣。",
+      "source_note_vi": "Đối chiếu nguyên văn W04 (rule-pt-06), PUBLIC-DOMAIN trên zh.wikisource.org. Giọng ADR-0002: kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng.",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "kieu_chan_huong_don_sang",
+        "value": true
+      },
+      "primary_statement_vi": "Vật thể cao phía gió lùa nên ở gần để chắn gió, phía thoáng nên ở xa: Khi đánh giá ảnh hưởng của tòa nhà cao, tháp hoặc hàng cây lớn lân cận. Khối cao gần hướng bất lợi giúp cản gió mạnh và dội dòng dịu; khối cao chắn sát hướng đón sáng lại gây bí và tối. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng, cần đối chiếu điều kiện thực địa hiện tại.",
+      "reversed_statement_vi": "Ngoại lệ / đảo chiều (Vật thể cao phía gió lùa nên ở gần để chắn gió, phía thoáng nên ở xa): Không kết luận cứng mọi công trình cao xung quanh đều bất lợi nếu chưa kiểm hướng gió và khoảng lùi. Luôn kiểm lại hiện trường thực tế trước khi kết luận cứng.",
+      "why_root_vi": "Quy luật không gian từ rule-pt-06 phản ánh cách cổ nhân mô tả điều kiện biên vật lý, ánh sáng, gió và lưu thông (kinh nghiệm có xác suất đúng/gần đúng, không phải định mệnh).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-06-nen",
+          "label_vi": "Khối cao ở gần hướng gió lùa để cản gió mạnh",
+          "facts": {
+            "school_active": true,
+            "kieu_chan_huong_don_sang": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-06-dao",
+          "label_vi": "Khối cao chắn sát hướng đón sáng gây bí tối",
+          "facts": {
+            "school_active": true,
+            "kieu_chan_huong_don_sang": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-pt-w04-07",
+      "monograph_slug": "phong-thuy-duong-trach-xien-yeu-cuc-khi-mon",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:1341-1359",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
+      "source_rule_id": "rule-pt-07",
+      "source_quote_zh": "或在山形一空三闭则吉，三空一闭则凶。",
+      "source_note_vi": "Đối chiếu nguyên văn W04 (rule-pt-07), PUBLIC-DOMAIN trên zh.wikisource.org. Giọng ADR-0002: kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng.",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "hai_mo_hai_kin_co_loc",
+        "value": true
+      },
+      "primary_statement_vi": "Ba mặt che chắn kín một mặt mở thoáng giữ tốt sự ổn định: Khi lựa chọn hình thái bao che của khu đất hoặc góc làm việc. Thế ba kín một mở tạo cảm giác an toàn và tiết kiệm năng lượng ổn định khí hậu; ba hở một kín dễ tán loạn gió và ồn. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng, cần đối chiếu điều kiện thực địa hiện tại.",
+      "reversed_statement_vi": "Ngoại lệ / đảo chiều (Ba mặt che chắn kín một mặt mở thoáng giữ tốt sự ổn định): Trường hợp thiết kế có hai mặt mở hai mặt kín vẫn khả dụng nếu bố trí vật chắn lọc sáng gió hợp lý. Luôn kiểm lại hiện trường thực tế trước khi kết luận cứng.",
+      "why_root_vi": "Quy luật không gian từ rule-pt-07 phản ánh cách cổ nhân mô tả điều kiện biên vật lý, ánh sáng, gió và lưu thông (kinh nghiệm có xác suất đúng/gần đúng, không phải định mệnh).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-07-nen",
+          "label_vi": "Thế ba mặt che kín, một mặt mở thoáng",
+          "facts": {
+            "school_active": true,
+            "hai_mo_hai_kin_co_loc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-07-dao",
+          "label_vi": "Thiết kế hai mở hai kín kèm vật chắn lọc sáng gió",
+          "facts": {
+            "school_active": true,
+            "hai_mo_hai_kin_co_loc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-pt-w04-08",
+      "monograph_slug": "phong-thuy-duong-trach-xien-yeu-cuc-khi-mon",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p2:1564-1589",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
+      "source_rule_id": "rule-pt-08",
+      "source_quote_zh": "总之，阳宅之要，以浮气为重。大致先看气局，不在龙脉",
+      "source_note_vi": "Đối chiếu nguyên văn W04 (rule-pt-08), PUBLIC-DOMAIN trên zh.wikisource.org. Giọng ADR-0002: kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng.",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dia_diem_suon_nui_thuc",
+        "value": true
+      },
+      "primary_statement_vi": "Dương trạch ưu tiên dòng khí bề mặt hơn là bám máy móc mạch núi sâu: Khi phân tích nhà ở đô thị hoặc văn phòng hiện đại. Phải đặt trọng tâm vào độ thoáng, ánh sáng, lối đi và mặt bằng rộng mở quanh công trình. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng, cần đối chiếu điều kiện thực địa hiện tại.",
+      "reversed_statement_vi": "Ngoại lệ / đảo chiều (Dương trạch ưu tiên dòng khí bề mặt hơn là bám máy móc mạch núi sâu): Nếu địa điểm nằm trên sườn núi thực tế thì kết hợp thêm yếu tố địa chất mà vẫn phải hợp sinh vượng. Luôn kiểm lại hiện trường thực tế trước khi kết luận cứng.",
+      "why_root_vi": "Quy luật không gian từ rule-pt-08 phản ánh cách cổ nhân mô tả điều kiện biên vật lý, ánh sáng, gió và lưu thông (kinh nghiệm có xác suất đúng/gần đúng, không phải định mệnh).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-08-nen",
+          "label_vi": "Nhà phố đô thị ưu tiên phù khí bề mặt",
+          "facts": {
+            "school_active": true,
+            "dia_diem_suon_nui_thuc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-08-dao",
+          "label_vi": "Công trình thực tế nằm trên sườn núi cần kết hợp địa chất",
+          "facts": {
+            "school_active": true,
+            "dia_diem_suon_nui_thuc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-pt-w04-09",
+      "monograph_slug": "phong-thuy-duong-trach-chi-nam-di-cung-thien-quang",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p3:1276-1308",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97",
+      "source_rule_id": "rule-pt-09",
+      "source_quote_zh": "房居前面兴中上，后面为房利下元；此是移宫灾气法，逐年移住始安然。",
+      "source_note_vi": "Đối chiếu nguyên văn W04 (rule-pt-09), PUBLIC-DOMAIN trên zh.wikisource.org. Giọng ADR-0002: kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng. Nguyên văn zh.wikisource.org in '移宫灾气法' [sic: OCR/khắc sai từ '移宫换气法'].",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "TA_SINH",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "thieu_cach_am_rieng_tu",
+        "value": true
+      },
+      "primary_statement_vi": "Thay đổi vị trí sinh hoạt theo chu kỳ để thích nghi trong cùng một căn nhà: Khi căn nhà có chiều sâu dài với hai đầu chịu điều kiện sáng gió khác nhau. Chuyển đổi công năng phòng trước và phòng sau theo mùa hoặc giai đoạn sử dụng giúp tận dụng ưu thế tự nhiên mà không cần sửa lớn. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng, cần đối chiếu điều kiện thực địa hiện tại.",
+      "reversed_statement_vi": "Ngoại lệ / đảo chiều (Thay đổi vị trí sinh hoạt theo chu kỳ để thích nghi trong cùng một căn nhà): Cần kiểm tra đủ độ cách âm và riêng tư trước khi đổi công năng phòng. Luôn kiểm lại hiện trường thực tế trước khi kết luận cứng.",
+      "why_root_vi": "Quy luật không gian từ rule-pt-09 phản ánh cách cổ nhân mô tả điều kiện biên vật lý, ánh sáng, gió và lưu thông (kinh nghiệm có xác suất đúng/gần đúng, không phải định mệnh).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-09-nen",
+          "label_vi": "Chuyển đổi công năng phòng trước–sau theo mùa",
+          "facts": {
+            "school_active": true,
+            "thieu_cach_am_rieng_tu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-09-dao",
+          "label_vi": "Phòng đổi công năng nhưng thiếu cách âm và riêng tư",
+          "facts": {
+            "school_active": true,
+            "thieu_cach_am_rieng_tu": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-pt-w04-10",
+      "monograph_slug": "phong-thuy-duong-trach-chi-nam-di-cung-thien-quang",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p3:1655-1671",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97",
+      "source_rule_id": "rule-pt-10",
+      "source_quote_zh": "天光落处看风色，此事精微莫显扬；",
+      "source_note_vi": "Đối chiếu nguyên văn W04 (rule-pt-10), PUBLIC-DOMAIN trên zh.wikisource.org. Giọng ADR-0002: kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng.",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "chi_khao_sat_mot_khung_gio",
+        "value": true
+      },
+      "primary_statement_vi": "Chốt hướng nhìn trước cửa bằng việc quan sát trực tiếp ánh sáng và luồng gió: Khi hoàn thiện bố trí giếng trời, cửa sổ và sân trong. Nơi ánh trời rọi xuống phản ánh chính xác nhất sự dễ chịu hay xung đột của dòng đối lưu trong phòng. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng, cần đối chiếu điều kiện thực địa hiện tại.",
+      "reversed_statement_vi": "Ngoại lệ / đảo chiều (Chốt hướng nhìn trước cửa bằng việc quan sát trực tiếp ánh sáng và luồng gió): Nên khảo sát qua nhiều khung giờ sáng, trưa, chiều để tránh đánh giá phiến diện. Luôn kiểm lại hiện trường thực tế trước khi kết luận cứng.",
+      "why_root_vi": "Quy luật không gian từ rule-pt-10 phản ánh cách cổ nhân mô tả điều kiện biên vật lý, ánh sáng, gió và lưu thông (kinh nghiệm có xác suất đúng/gần đúng, không phải định mệnh).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-10-nen",
+          "label_vi": "Quan sát thiên quang phong sắc qua nhiều khung giờ",
+          "facts": {
+            "school_active": true,
+            "chi_khao_sat_mot_khung_gio": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-10-dao",
+          "label_vi": "Chỉ quan sát ánh sáng và gió ở một khung giờ duy nhất",
+          "facts": {
+            "school_active": true,
+            "chi_khao_sat_mot_khung_gio": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-pt-w04-11",
+      "monograph_slug": "phong-thuy-ham-long-kinh-binh-duong-bac-hoan",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:733-765",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+      "source_rule_id": "rule-pt-11",
+      "source_quote_zh": "高山既認星峰起，平地兩傍尋水勢。兩水夾處是真龍，枝葉周回中者是。",
+      "source_note_vi": "Đối chiếu nguyên văn W04 (rule-pt-11), PUBLIC-DOMAIN trên zh.wikisource.org. Giọng ADR-0002: kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng.",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dong_nuoc_xa_thang_quay_lung",
+        "value": true
+      },
+      "primary_statement_vi": "Ở vùng đồng bằng dựa vào hai dòng nước kẹp bên để đọc thế đất: Khi không có đồi núi rõ rệt để phân định ranh giới cao thấp. Khu vực được nước ôm vòng hai phía thường giữ được cốt nền ổn định và thoát nước đều. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng, cần đối chiếu điều kiện thực địa hiện tại.",
+      "reversed_statement_vi": "Ngoại lệ / đảo chiều (Ở vùng đồng bằng dựa vào hai dòng nước kẹp bên để đọc thế đất): Dòng nước xả thẳng hoặc quay lưng xa cách lại gây xói mòn và phân tán, không đạt thế ôm. Luôn kiểm lại hiện trường thực tế trước khi kết luận cứng.",
+      "why_root_vi": "Quy luật không gian từ rule-pt-11 phản ánh cách cổ nhân mô tả điều kiện biên vật lý, ánh sáng, gió và lưu thông (kinh nghiệm có xác suất đúng/gần đúng, không phải định mệnh).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-11-nen",
+          "label_vi": "Vùng đồng bằng có hai dòng nước ôm kẹp",
+          "facts": {
+            "school_active": true,
+            "dong_nuoc_xa_thang_quay_lung": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-11-dao",
+          "label_vi": "Dòng nước xả thẳng hoặc quay lưng gây xói mòn",
+          "facts": {
+            "school_active": true,
+            "dong_nuoc_xa_thang_quay_lung": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-pt-w04-12",
+      "monograph_slug": "phong-thuy-ham-long-kinh-binh-duong-bac-hoan",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:1859-1891",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+      "source_rule_id": "rule-pt-12",
+      "source_quote_zh": "剝換方知骨氣真，剝換不真皆不是。一剝一換大生小，從大剝小最奇異。",
+      "source_note_vi": "Đối chiếu nguyên văn W04 (rule-pt-12), PUBLIC-DOMAIN trên zh.wikisource.org. Giọng ADR-0002: kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng.",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "doan_eo_hep_dot_ngot",
+        "value": true
+      },
+      "primary_statement_vi": "Cần nhiều lớp chuyển bậc giảm tốc trước khi dừng ở vị trí cư trú: Khi xét chuỗi chuyển tiếp từ trục địa hình lớn vào khu vực lõi nhỏ. Bậc chuyển càng rõ (từ lớn sang nhỏ, thô sang tinh) thì năng lượng tác động vào vùng lõi càng êm và ổn định. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng, cần đối chiếu điều kiện thực địa hiện tại.",
+      "reversed_statement_vi": "Ngoại lệ / đảo chiều (Cần nhiều lớp chuyển bậc giảm tốc trước khi dừng ở vị trí cư trú): Những đoạn eo hẹp đột ngột (quan hiệp) chỉ là đường dẫn qua, không được chọn làm điểm dừng chính. Luôn kiểm lại hiện trường thực tế trước khi kết luận cứng.",
+      "why_root_vi": "Quy luật không gian từ rule-pt-12 phản ánh cách cổ nhân mô tả điều kiện biên vật lý, ánh sáng, gió và lưu thông (kinh nghiệm có xác suất đúng/gần đúng, không phải định mệnh).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-12-nen",
+          "label_vi": "Qua nhiều bậc bác hoán giảm tốc trước khi dừng",
+          "facts": {
+            "school_active": true,
+            "doan_eo_hep_dot_ngot": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-12-dao",
+          "label_vi": "Đoạn eo hẹp đột ngột chỉ làm đường dẫn qua",
+          "facts": {
+            "school_active": true,
+            "doan_eo_hep_dot_ngot": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-pt-w04-13",
+      "monograph_slug": "phong-thuy-ham-long-kinh-binh-duong-bac-hoan",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p5:7447-7479",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+      "source_rule_id": "rule-pt-13",
+      "source_quote_zh": "真氣聚處看明堂，明堂裏面要平陽。明堂裏面停豬水，第一寬平始為貴。",
+      "source_note_vi": "Đối chiếu nguyên văn W04 (rule-pt-13), PUBLIC-DOMAIN trên zh.wikisource.org. Giọng ADR-0002: kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng. Nguyên văn zh.wikisource.org in '停豬水' [sic: OCR lệch từ '停瀦水'].",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "quy_dat_do_thi_hep",
+        "value": true
+      },
+      "primary_statement_vi": "Khoảng đệm phía trước phải rộng phẳng và tụ êm, tránh dốc đứng lao thẳng: Khi thiết kế sân trước, sảnh đón hoặc tầm nhìn chính. Mặt bằng thoáng phẳng giúp điều tiết nhịp người, giảm căng thẳng thị giác và ổn định gió trước khi vào cửa. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng, cần đối chiếu điều kiện thực địa hiện tại.",
+      "reversed_statement_vi": "Ngoại lệ / đảo chiều (Khoảng đệm phía trước phải rộng phẳng và tụ êm, tránh dốc đứng lao thẳng): Nếu không gian hẹp do quỹ đất đô thị, cần tạo lớp đệm mềm bằng cây xanh thấp và ánh sáng dịu. Luôn kiểm lại hiện trường thực tế trước khi kết luận cứng.",
+      "why_root_vi": "Quy luật không gian từ rule-pt-13 phản ánh cách cổ nhân mô tả điều kiện biên vật lý, ánh sáng, gió và lưu thông (kinh nghiệm có xác suất đúng/gần đúng, không phải định mệnh).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-13-nen",
+          "label_vi": "Minh đường phía trước rộng phẳng tụ êm",
+          "facts": {
+            "school_active": true,
+            "quy_dat_do_thi_hep": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-13-dao",
+          "label_vi": "Quỹ đất đô thị hẹp cần tạo lớp đệm mềm nhân tạo",
+          "facts": {
+            "school_active": true,
+            "quy_dat_do_thi_hep": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-pt-w04-14",
+      "monograph_slug": "phong-thuy-thanh-nang-tu-son-thuy-tien-thoai",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p6:186-202",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F",
+      "source_rule_id": "rule-pt-14",
+      "source_quote_zh": "山管山兮水管水，此是陰陽不待言。",
+      "source_note_vi": "Đối chiếu nguyên văn W04 (rule-pt-14), PUBLIC-DOMAIN trên zh.wikisource.org. Giọng ADR-0002: kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng.",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "chuyen_pha_can_giao_dien",
+        "value": true
+      },
+      "primary_statement_vi": "Tách bạch nhiệm vụ của cấu trúc tĩnh và dòng chảy động: Khi phân bổ yếu tố nền móng (sơn) và lưu thông (thủy). Mỗi lớp chịu một luật vận hành riêng, không lấy yếu tố động thay thế điểm tựa tĩnh. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng, cần đối chiếu điều kiện thực địa hiện tại.",
+      "reversed_statement_vi": "Ngoại lệ / đảo chiều (Tách bạch nhiệm vụ của cấu trúc tĩnh và dòng chảy động): Trong tình huống chuyển pha cần kết nối hai lớp qua giao diện rõ ràng chứ không xóa nhòa ranh giới. Luôn kiểm lại hiện trường thực tế trước khi kết luận cứng.",
+      "why_root_vi": "Quy luật không gian từ rule-pt-14 phản ánh cách cổ nhân mô tả điều kiện biên vật lý, ánh sáng, gió và lưu thông (kinh nghiệm có xác suất đúng/gần đúng, không phải định mệnh).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-14-nen",
+          "label_vi": "Tách riêng biến cấu trúc tĩnh và dòng chảy động",
+          "facts": {
+            "school_active": true,
+            "chuyen_pha_can_giao_dien": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-14-dao",
+          "label_vi": "Tình huống chuyển pha cần giao diện kết nối rõ hai lớp",
+          "facts": {
+            "school_active": true,
+            "chuyen_pha_can_giao_dien": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-pt-w04-15",
+      "monograph_slug": "phong-thuy-thanh-nang-tu-son-thuy-tien-thoai",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:duong-trach-phong-thuy-co:p6:803-851",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F",
+      "source_rule_id": "rule-pt-15",
+      "source_quote_zh": "生入剋入爲進神，生出剋出爲退神。進神宜進家資旺，若還退時家不興。退神宜退亦同旺，若還進時主官刑。",
+      "source_note_vi": "Đối chiếu nguyên văn W04 (rule-pt-15), PUBLIC-DOMAIN trên zh.wikisource.org. Giọng ADR-0002: kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng.",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_SINH",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "chan_duong_xa_hoac_hut_nguoc",
+        "value": true
+      },
+      "primary_statement_vi": "Luồng nạp cần mở đón vào trong, luồng xả cần thông thuận ra ngoài: Khi quy hoạch hướng cấp nước, đón gió và đường thoát xả. Đón đúng luồng tiến giữ ổn định nguồn lực; xả đúng luồng thoái tránh ứ đọng phá vỡ hệ thống. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng, cần đối chiếu điều kiện thực địa hiện tại.",
+      "reversed_statement_vi": "Ngoại lệ / đảo chiều (Luồng nạp cần mở đón vào trong, luồng xả cần thông thuận ra ngoài): Chặn đường xả hoặc hút ngược dòng thải đều gây bất ổn giống hệt mất đường nạp. Luôn kiểm lại hiện trường thực tế trước khi kết luận cứng.",
+      "why_root_vi": "Quy luật không gian từ rule-pt-15 phản ánh cách cổ nhân mô tả điều kiện biên vật lý, ánh sáng, gió và lưu thông (kinh nghiệm có xác suất đúng/gần đúng, không phải định mệnh).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-15-nen",
+          "label_vi": "Luồng nạp mở đón vào, luồng xả thông thuận ra",
+          "facts": {
+            "school_active": true,
+            "chan_duong_xa_hoac_hut_nguoc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-15-dao",
+          "label_vi": "Chặn đường xả hoặc hút ngược dòng thải gây bất ổn",
+          "facts": {
+            "school_active": true,
+            "chan_duong_xa_hoac_hut_nguoc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-dong-y-van-khi-doanh-hu-01",
+      "monograph_slug": "dong-y-van-khi-nhip-doanh-hu-tieu-tuc-tnow",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:chu-dich-phong:toan-truyen",
+      "primary_source_url": "",
+      "source_quote_zh": "天地盈虛，與時消息，而況于人乎？",
+      "source_note_vi": "Chờ W05 bổ sung nguyên văn Hoàng Đế Nội Kinh thay anchor tạm từ Chu Dịch — quẻ Phong (trích strata12_seeds.py). Áp dụng giọng ADR-0002.",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "lech_nhip_nghi_hoat_theo_mua",
+        "value": true
+      },
+      "primary_statement_vi": "Nhịp vơi đầy theo tiết khí dùng làm khung tự quan sát nếp nghỉ–hoạt của cổ nhân có xác suất đúng/gần đúng (ADR-0002); không thay thế chẩn đoán y khoa và hiện chờ W05 bổ sung nguyên văn Hoàng Đế Nội Kinh thay anchor tạm từ Chu Dịch — quẻ Phong.",
+      "reversed_statement_vi": "Khi nếp sinh hoạt lệch rõ so với mùa tiết hoặc xuất hiện triệu chứng bất thường kéo dài, không suy diễn từ vận khí cổ — phải ưu tiên nghỉ ngơi hợp lý và kiểm tra y khoa thực chứng.",
+      "why_root_vi": "Biến thiên ánh sáng, nhiệt độ và độ ẩm theo chu kỳ năm tác động lên nhịp sinh học cơ thể (mới gắn anchor tạm chu kỳ, chờ W05 nạp Tố Vấn).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dy-thuan-nhip",
+          "label_vi": "Theo dõi nếp nghỉ–hoạt thuận theo mùa tiết",
+          "facts": {
+            "school_active": true,
+            "lech_nhip_nghi_hoat_theo_mua": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dy-lech-nhip",
+          "label_vi": "Lệch nhịp rõ hoặc có triệu chứng bất thường kéo dài",
+          "facts": {
+            "school_active": true,
+            "lech_nhip_nghi_hoat_theo_mua": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nhan-tuong-tuan-tu-tam-thuat-01",
+      "monograph_slug": "nhan-tuong-tuan-tu-bang-giam-doi-chieu-tnow",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:opening",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_quote_zh": "心者貌之根，审心而善恶自见；行者心之发，观行而祸福可知。",
+      "source_note_vi": "Đối chiếu Tâm Tướng Thiên và trích yếu Tuân Tử — Phi Tướng Thiên (形不勝心，心不勝術) đã kiểm chứng trong diamond_tnow_nhan_tuong_hoc.json. Giọng ADR-0002; cấm lưu sinh trắc PII.",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_phuong_phap_ren_luyen",
+        "value": true
+      },
+      "primary_statement_vi": "Phân biệt Tuân Tử — Phi Tướng Thiên (hình không thắng tâm, tâm không thắng phương pháp) với Tâm Tướng Thiên (tâm là gốc của diện mạo) trong thứ bậc Hình < Khí < Thần < Tâm. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng (ADR-0002); cấm kỳ thị ngoại hình bẩm sinh và cấm lưu sinh trắc PII.",
+      "reversed_statement_vi": "Khi một người có phương pháp rèn luyện đúng đắn và ngôn hành nhất quán lâu dài, thực tiễn hành động vượt lên mọi nhận xét bề ngoài tĩnh (giữ nguyên thứ bậc Hình < Khí < Thần < Tâm; cấm kỳ thị ngoại hình bẩm sinh và cấm lưu sinh trắc PII).",
+      "why_root_vi": "Khóa ranh giới đạo đức để đọc nhân tướng tại hiện trường t_now dựa trên tâm và hành động thực tế thay vì định kiến hình dáng tĩnh.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "nt-tt-doi-chieu",
+          "label_vi": "Đối chiếu nền giữa Tuân Tử và Tâm Tướng Thiên",
+          "facts": {
+            "school_active": true,
+            "co_phuong_phap_ren_luyen": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "nt-tt-ren-luyen",
+          "label_vi": "Có phương pháp rèn luyện và ngôn hành nhất quán",
+          "facts": {
+            "school_active": true,
+            "co_phuong_phap_ren_luyen": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nhan-tuong-bang-giam-than-muc-02",
+      "monograph_slug": "nhan-tuong-tuan-tu-bang-giam-doi-chieu-tnow",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:opening",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_quote_zh": "心者貌之根，审心而善恶自见；行者心之发，观行而祸福可知。",
+      "source_note_vi": "Phối chiếu Tâm Tướng Thiên và trích yếu Băng Giám (一身精神，具乎兩目) đã kiểm chứng trong diamond_tnow_nhan_tuong_hoc.json. Không dùng URL trần 404 (麻衣神相/神相全編); cấm lưu sinh trắc PII.",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "than_sac_tinh_tai_nhat_quan",
+        "value": true
+      },
+      "primary_statement_vi": "Theo Băng Giám đối chiếu Tâm Tướng Thiên, đọc hiện trường t_now theo thứ bậc Hình < Khí < Thần < Tâm ưu tiên sinh lực và độ tập trung của ánh mắt trong tương tác thực hơn nét mặt tĩnh. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng (ADR-0002); cấm kỳ thị ngoại hình bẩm sinh và cấm lưu sinh trắc PII.",
+      "reversed_statement_vi": "Khi thần sắc điềm tĩnh, tự chủ và nhất quán với hành vi thực tế qua nhiều tình huống, đánh giá phải bám theo phẩm chất sống động hiện tại — không gán nhãn định mệnh từ khoảnh khắc mệt mỏi tạm thời, cấm lưu sinh trắc PII.",
+      "why_root_vi": "Ánh mắt và khí sắc thay đổi theo sức khỏe, giấc ngủ và nội tâm từng lúc; xem như tín hiệu tham khảo có xác suất, không phải đặc điểm sinh trắc cố định.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "nt-bg-nen",
+          "label_vi": "Quan sát nền thần sắc (chưa ổn định qua nhiều lúc)",
+          "facts": {
+            "school_active": true,
+            "than_sac_tinh_tai_nhat_quan": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "nt-bg-tinh-tai",
+          "label_vi": "Thần sắc điềm tĩnh và nhất quán với hành vi thực",
+          "facts": {
+            "school_active": true,
+            "than_sac_tinh_tai_nhat_quan": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    }
+  ]
+}
