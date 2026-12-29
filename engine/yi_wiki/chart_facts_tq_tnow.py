@@ -56,6 +56,7 @@ _ALLOWED_EXACT_BOOLS: dict[str, frozenset[str]] = {
         "ngoai_suy_thang_qua_khu",
         "suy_so_7_thanh_may_rui",
         "tach_ngoai_vi_khoi_trung_tam",
+        "thieu_gio_sinh",
     }),
     "hoang_cuc": frozenset({
         "bien_doi_mat_nguyen_ly_nen",
@@ -68,6 +69,7 @@ _ALLOWED_EXACT_BOOLS: dict[str, frozenset[str]] = {
         "lech_cong_cu_dan_dat",
         "lo_la_rui_ro_cap_bach",
         "mat_mach_nut_goc",
+        "nam_khuyet_1988_2019",
         "ngo_nhan_kiem_soat_vi_mo",
         "ngung_nghien_cuu_vung_quan_sat_duoc",
         "ngung_so_chieu_hien_truong",
@@ -78,7 +80,7 @@ _ALLOWED_EXACT_BOOLS: dict[str, frozenset[str]] = {
         "tri_hoan_quyet_dinh",
         "triet_tieu_giao_tiep_ro_rang",
     }),
-    "thiet_ban": frozenset({"thieu_ban_in_goc"}),
+    "thiet_ban": frozenset({"thieu_ban_in_goc", "lech_so_khac_cha_me"}),
 }
 
 

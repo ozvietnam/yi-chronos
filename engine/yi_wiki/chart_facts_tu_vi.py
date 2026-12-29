@@ -96,6 +96,9 @@ TU_VI_AST_FIELDS: tuple[str, ...] = (
     "co_loc_ton_giu_nen",
     "van_han_bap_benh",
     "chu_dong_tu_dieu_chinh",
+    "dung_phai_sach_viet",
+    "gap_di_ban_dao_cuc",
+    "ky_vong_du_bao_cung",
 )
 
 # Chỉ truyền qua khi caller cung cấp `bool` tường minh (không suy từ lá số sinh).
@@ -104,6 +107,9 @@ USER_CONTEXT_ONLY_FIELDS: frozenset[str] = frozenset(
         "doi_moi_truong_lap_nghiep",
         "kiem_soat_dong_tien",
         "chu_dong_tu_dieu_chinh",
+        "dung_phai_sach_viet",
+        "gap_di_ban_dao_cuc",
+        "ky_vong_du_bao_cung",
     }
 )
 
@@ -140,6 +146,9 @@ TU_VI_FIELD_SOURCE: dict[str, str] = {
     "co_loc_ton_giu_nen": "cast_la_so.sat_tinh(Lộc Tồn) tại TPTC",
     "van_han_bap_benh": "van_han(current_age|active_dai_van_branch_idx|luu_nien_branch_idx)",
     "chu_dong_tu_dieu_chinh": "user_context_only",
+    "dung_phai_sach_viet": "user_context_only",
+    "gap_di_ban_dao_cuc": "user_context_only",
+    "ky_vong_du_bao_cung": "user_context_only",
 }
 
 
