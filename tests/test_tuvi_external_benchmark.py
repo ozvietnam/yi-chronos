@@ -55,10 +55,11 @@ def test_arena_iztro_structural_parity_and_intentional_diffs():
     assert th["trung_chau"]["matched"] == 37
     assert th["thien_luong"]["matched"] == 38
 
-    # Độ sáng 3 sách cổ vs iztro@2.7.1
+    # Độ sáng 3 sách cổ vs iztro@2.7.1 (chuẩn hoá 'bất đắc' = 'bất')
     bm = rep["brightness_matrix"]
     assert bm["tan_bien"]["exact"] == 55 and bm["tan_bien"]["total"] == 168
-    assert bm["toan_thu_zh"]["exact"] == 140 and bm["toan_thu_zh"]["total"] == 161
+    assert bm["toan_thu_zh"]["exact"] == 146 and bm["toan_thu_zh"]["total"] == 161
+    assert bm["toan_thu_zh"]["polarity"] == 152
     assert bm["trung_chau"]["exact"] == 107 and bm["trung_chau"]["total"] == 168
 
     # Lập Xuân ↔ Tết & Nửa sau tháng nhuận
@@ -95,12 +96,33 @@ def test_song_la_gio_ty_va_3_cau_hieu_chuan():
 
     with pytest.raises(ValueError):
         cham_diem_hieu_chuan(["X", "A", "B"])
+    with pytest.raises(ValueError):
+        cham_diem_hieu_chuan("AB")
+
+    # Ca biên tháng nhuận 23:30: giữ nguyên nhãn (nhuận) ở cả Lá A lẫn Lá B
+    leap = dung_song_la_da_ty(birth_datetime_local="2023-04-05T23:30:00", gender="nam", timezone="Asia/Ho_Chi_Minh")
+    assert "nhuận" in leap["la_a"]["ngay_am"] and "nhuận" in leap["la_b"]["ngay_am"]
+    assert "an theo tháng 3" in leap["la_a"]["ngay_am"]
+
+    # Ca biên trùng 14/14: không sinh 3 câu hỏi trùng lặp vô nghĩa
+    same14 = dung_song_la_da_ty(birth_datetime_local="2023-04-19T23:30:00", gender="nam", timezone="Asia/Ho_Chi_Minh")
+    assert same14["khong_can_phan_biet"] is True
+    assert same14["so_sanh"]["chinh_tinh_trung_nhau"] == 14
+    assert same14["cau_hoi_hieu_chuan"] == []
+
+    # Ngoài khung 23h phải có cảnh báo rõ
+    daytime = dung_song_la_da_ty(birth_datetime_local="1988-06-05T10:00:00", gender="nam", timezone="Asia/Ho_Chi_Minh")
+    assert daytime["trong_khung_da_ty"] is False
+    assert daytime["canh_bao_ngoai_khung"]
 
 
 def test_zero_pii_va_khong_tim_ai():
     banned_tokens = ("founder", "thang@", "nguyen van", "192.168.")
+    purple_hexes = ("#6366f1", "#8b5cf6", "#a855f7", "#7c3aed", "#c4b5fd")
     for p in EXCLUSIVE_FILES:
         txt = p.read_text(encoding="utf-8").lower()
-        if p.name != "test_tuvi_external_benchmark.py":
+        if p.name not in ("test_tuvi_external_benchmark.py", "SongLaGioTyCard.test.js"):
             for tok in banned_tokens:
                 assert tok not in txt, f"PII/banned token {tok!r} in {p.name}"
+            for hx in purple_hexes:
+                assert hx not in txt, f"AI purple {hx} in {p.name}"

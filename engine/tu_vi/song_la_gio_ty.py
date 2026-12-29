@@ -189,12 +189,12 @@ def _build_calibration_questions(sum_a: dict, sum_b: dict) -> list[dict]:
                 "cách bạn thực sự xử lý công việc nghiêng về cấu trúc sao của lá nào?"
             ),
             "goi_y_a": (
-                f"Mệnh [{menh_a}] · Quan Lộc [{quan_a}]: "
-                f"{_mo_ta_cung(sum_a['cung_chinh']['Mệnh'])}."
+                f"Mệnh [{menh_a}]: {_mo_ta_cung(sum_a['cung_chinh']['Mệnh'])} · "
+                f"Quan Lộc [{quan_a}]: {_mo_ta_cung(sum_a['cung_chinh']['Quan Lộc'])}."
             ),
             "goi_y_b": (
-                f"Mệnh [{menh_b}] · Quan Lộc [{quan_b}]: "
-                f"{_mo_ta_cung(sum_b['cung_chinh']['Mệnh'])}."
+                f"Mệnh [{menh_b}]: {_mo_ta_cung(sum_b['cung_chinh']['Mệnh'])} · "
+                f"Quan Lộc [{quan_b}]: {_mo_ta_cung(sum_b['cung_chinh']['Quan Lộc'])}."
             ),
             "lua_chon": choices,
             "nhan_kiem_chung": epistemic,
@@ -207,12 +207,12 @@ def _build_calibration_questions(sum_a: dict, sum_b: dict) -> list[dict]:
                 "mô tả trục quan hệ nào sát thực tế quá khứ hơn?"
             ),
             "goi_y_a": (
-                f"Phu Thê [{phu_a}] · Phụ Mẫu [{pm_a}]: "
-                f"{_mo_ta_cung(sum_a['cung_chinh']['Phu Thê'])}."
+                f"Phu Thê [{phu_a}]: {_mo_ta_cung(sum_a['cung_chinh']['Phu Thê'])} · "
+                f"Phụ Mẫu [{pm_a}]: {_mo_ta_cung(sum_a['cung_chinh']['Phụ Mẫu'])}."
             ),
             "goi_y_b": (
-                f"Phu Thê [{phu_b}] · Phụ Mẫu [{pm_b}]: "
-                f"{_mo_ta_cung(sum_b['cung_chinh']['Phu Thê'])}."
+                f"Phu Thê [{phu_b}]: {_mo_ta_cung(sum_b['cung_chinh']['Phu Thê'])} · "
+                f"Phụ Mẫu [{pm_b}]: {_mo_ta_cung(sum_b['cung_chinh']['Phụ Mẫu'])}."
             ),
             "lua_chon": choices,
             "nhan_kiem_chung": epistemic,
@@ -287,7 +287,16 @@ def dung_song_la_da_ty(
         tu_hoa_phai=tu_hoa_phai,
     )
 
-    ngay_a = f"Ngày {la_a_raw['lunar_day']} tháng {la_a_raw['lunar_month']} năm {la_a_raw['year_stem']} {la_a_raw['year_branch']}"
+    tn_a = la_a_raw.get("thang_nhuan")
+    if tn_a:
+        thang_a_txt = (
+            f"tháng {tn_a['thang']} (nhuận)"
+            if tn_a["thang"] == tn_a["an_theo"]
+            else f"tháng {tn_a['thang']} (nhuận, an theo tháng {tn_a['an_theo']})"
+        )
+    else:
+        thang_a_txt = f"tháng {la_a_raw['lunar_month']}"
+    ngay_a = f"Ngày {la_a_raw['lunar_day']} {thang_a_txt} năm {la_a_raw['year_stem']} {la_a_raw['year_branch']}"
     nhuan_tag = " (nhuận)" if lunar_cur.is_leap_month else ""
     ngay_b = f"Ngày {lunar_cur.lunar_day} tháng {lunar_cur.lunar_month}{nhuan_tag} năm {stem_b} {branch_b}"
 
@@ -326,8 +335,24 @@ def dung_song_la_da_ty(
         "doi_cuc_so_voi_a": la_c_raw["cuc"] != la_a_raw["cuc"],
     }
 
+    trong_da_ty = local_dt.hour == 23
+    khong_can_phan_biet = (
+        sum_a["cuc"] == sum_b["cuc"]
+        and sum_a["menh_branch"] == sum_b["menh_branch"]
+        and sum_a["than_branch"] == sum_b["than_branch"]
+        and len(chinh_tinh_lech) == 0
+    )
+    canh_bao_ngoai_khung = (
+        None
+        if trong_da_ty
+        else "Giờ mặt trời thật không nằm trong khung Dạ Tý (23:00–23:59); bản đối chiếu giờ Tý chỉ mang tính tham khảo."
+    )
+    cau_hoi = [] if khong_can_phan_biet else _build_calibration_questions(sum_a, sum_b)
+
     return {
-        "trong_khung_da_ty": local_dt.hour == 23,
+        "trong_khung_da_ty": trong_da_ty,
+        "khong_can_phan_biet": khong_can_phan_biet,
+        "canh_bao_ngoai_khung": canh_bao_ngoai_khung,
         "birth_datetime_local": birth_datetime_local,
         "true_solar_datetime": local_dt.isoformat(timespec="seconds"),
         "timezone": timezone,
@@ -344,17 +369,23 @@ def dung_song_la_da_ty(
             "chinh_tinh_lech": chinh_tinh_lech,
             "cung_chinh_doi_chieu": doi_chieu_cung,
         },
-        "cau_hoi_hieu_chuan": _build_calibration_questions(sum_a, sum_b),
+        "cau_hoi_hieu_chuan": cau_hoi,
         "epistemic_note": (
-            "Người sinh 23:00–23:59 có 2 quy ước lịch pháp đều có tiền lệ cổ thư. "
-            "3 câu hỏi đối chiếu sự kiện quá khứ chỉ hỗ trợ chọn quy ước gần đời thực hơn "
-            "theo kinh nghiệm cổ nhân — không phải phán định số phận hay bảo chứng tuyệt đối."
+            "Hai quy ước ngày âm đều cho cùng Cục, Mệnh, Thân và 14/14 chính tinh — không cần tách câu hỏi hiệu chuẩn."
+            if khong_can_phan_biet
+            else (
+                "Người sinh 23:00–23:59 có 2 quy ước lịch pháp đều có tiền lệ cổ thư. "
+                "3 câu hỏi đối chiếu sự kiện quá khứ chỉ hỗ trợ chọn quy ước gần đời thực hơn "
+                "theo kinh nghiệm cổ nhân — không phải phán định số phận hay bảo chứng tuyệt đối."
+            )
         ),
     }
 
 
 def cham_diem_hieu_chuan(tra_loi: Sequence[str] | Mapping[str, str]) -> dict:
     """Chấm điểm minh bạch từ tối đa 3 câu trả lời hiệu chuẩn (`'A' | 'B' | 'khong_ro'`)."""
+    if isinstance(tra_loi, (str, bytes)):
+        raise ValueError("Phải truyền danh sách hoặc dict câu trả lời, không truyền chuỗi rời.")
     vals = list(tra_loi.values()) if isinstance(tra_loi, Mapping) else list(tra_loi)
     if not vals or len(vals) > 3:
         raise ValueError("Cần từ 1 đến 3 câu trả lời hiệu chuẩn ('A', 'B', hoặc 'khong_ro').")

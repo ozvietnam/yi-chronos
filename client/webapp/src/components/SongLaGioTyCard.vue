@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 
 const props = defineProps({
   songLa: {
@@ -16,6 +16,9 @@ const emit = defineEmits(["select-convention"]);
 
 const answers = ref({});
 const selectedConvention = ref(props.initialConvention || "");
+watch(() => props.initialConvention, (val) => {
+  selectedConvention.value = val || "";
+});
 
 const questions = computed(() => props.songLa?.cau_hoi_hieu_chuan || []);
 const soSanh = computed(() => props.songLa?.so_sanh || {});
@@ -123,19 +126,23 @@ function chooseConvention(conv) {
       </article>
     </div>
 
-    <div v-if="pheC" class="sl-phec">
+    <div v-if="pheC && songLa.trong_khung_da_ty !== false" class="sl-phec">
       <strong>Lưu ý biên giờ Hợi (Phe C):</strong>
       Nếu phần mềm cắt ngày/giờ ở <code>00:00</code> hoặc kinh độ cực Tây đưa giờ mặt trời thật về trước 23:00 →
       <strong>{{ pheC.cuc_name }}</strong>, Mệnh <strong>{{ pheC.menh_branch }}</strong>, Tử Vi tại <strong>{{ pheC.tu_vi_branch }}</strong>
       <span v-if="pheC.doi_cuc_so_voi_a"> (đổi cả Cục so với Lá A)</span>.
     </div>
 
-    <section class="sl-cal" aria-label="Ba câu hỏi hiệu chuẩn quá khứ">
+    <div v-if="songLa.khong_can_phan_biet" class="sl-summary">
+      <strong>Hai lá trùng khớp 14/14 chính tinh:</strong> Không cần tách câu hỏi hiệu chuẩn.
+    </div>
+
+    <section v-else class="sl-cal" aria-label="Ba câu hỏi hiệu chuẩn quá khứ">
       <div class="sl-cal-head">
         <h4>3 câu hỏi hiệu chuẩn sự kiện quá khứ</h4>
         <div class="sl-score" role="status">
-          Lá A: <strong>{{ tally.diemA }}/3</strong> ·
-          Lá B: <strong>{{ tally.diemB }}/3</strong>
+          Lá A: <strong>{{ tally.diemA }}/{{ questions.length || 3 }}</strong> ·
+          Lá B: <strong>{{ tally.diemB }}/{{ questions.length || 3 }}</strong>
           <span v-if="tally.khongRo"> · Chưa rõ: {{ tally.khongRo }}</span>
         </div>
       </div>
