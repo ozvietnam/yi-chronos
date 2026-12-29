@@ -35,6 +35,7 @@ import api.wiki_strata12
 import api.phong_thuy_routes
 import api.nhan_tuong_routes
 import api.thiet_ban_tam_thuc_routes
+import api.trang_hoi_tu_routes
 from api.main import app
 
 # Mọi router mà api/main.py gắn bằng `app.include_router(...)`.
@@ -52,6 +53,7 @@ _ROUTERS = {
     "thiet_ban": api.thiet_ban.router,
     "thiet_ban_tam_thuc_routes": api.thiet_ban_tam_thuc_routes.router,
     "topup": api.topup.router,
+    "trang_hoi_tu_routes": api.trang_hoi_tu_routes.router,
     "tu_vi_3layer": api.tu_vi_3layer.router,
     "tu_vi_routes": api.tu_vi_routes.router,
     "wiki_strata12": api.wiki_strata12.router,

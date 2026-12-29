@@ -199,6 +199,7 @@ tests/test_tinh_duyen.py
 tests/test_tinh_hoa.py
 tests/test_tom_tat_doi_thuong.py
 tests/test_topup_demo_and_webhooks.py
+tests/test_trang_hoi_tu_12_mon.py
 tests/test_transit_timeline.py
 tests/test_trich_lop_chu.py
 tests/test_true_solar_time.py

@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
-"""API router độc lập — Trang Hội Tụ 12 Môn × 3 Trục & Dấu Ấn Ứng Nghiệm.
+"""API router — Trang Hội Tụ 12 Môn × 3 Trục & Dấu Ấn Ứng Nghiệm.
 
-Không sửa `api/main.py` trong nhánh này; để tích hợp chỉ cần `app.include_router(router)`.
-- `POST /api/cross-paradigm/trang-hoi-tu`: 0-LLM, `< 450ms`, đọc theo `optional_caller` (guest xem được,
-  chỉ user đã đăng nhập mới tự nạp `ung_nghiem_saved` từ `convergence_journal` của chính mình).
+- Cầu dao bắt buộc (lệnh CEO 30/12): khóa bởi biến môi trường `YI_TRANG_HOI_TU_API_ENABLED`
+  (mặc định **TẮT** / trả `503` cho tới khi lô chạy trước & phản biện 4 lớp đạt 100% user đã đăng ký).
+- `POST /api/cross-paradigm/trang-hoi-tu`: 0-LLM, ưu tiên trả ngay bản đã lưu sẵn trong
+  `user_publications` (`< 15ms`) cho user đã đăng nhập khi hồ sơ không đổi và đạt `4L_PASS`.
 - `POST /api/cross-paradigm/trang-hoi-tu/ung-nghiem`: bắt buộc `require_caller` (`401` nếu ẩn danh,
   `403` nếu `guest`), lưu `dung | dang_theo_doi | chua_khop` vào bảng riêng tư `convergence_journal`
   của chính `caller['user_id']` (không tin `user_id` từ body).
@@ -12,10 +13,16 @@ Không sửa `api/main.py` trong nhánh này; để tích hợp chỉ cần `app
 from __future__ import annotations
 
 import hashlib
+import json
 import logging
+import os
+import re
+import sqlite3
 import threading
+import time
 import weakref
 from datetime import datetime, timezone as _dt_tz
+from pathlib import Path
 from typing import Any, Literal, Optional
 from uuid import uuid4
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -41,6 +48,115 @@ _VALID_DOMAINS: frozenset[str] = frozenset({
     "suc_khoe",
     "thoi_diem_phuong_vi",
 })
+_PRECOMPUTED_PUB_TYPE = "trang_hoi_tu_v2"
+_SAFE_PK_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+_TRUTHY_FLAGS: frozenset[str] = frozenset({"1", "true", "yes", "on"})
+_GATE_OFF_DETAIL = (
+    "Trang Hội Tụ 12 môn đang hoàn tất đợt kiểm định phản biện trước khi mở chính thức. "
+    "Bạn vẫn có thể xem từng môn ở menu Trường phái."
+)
+
+
+def _is_api_enabled() -> bool:
+    return os.environ.get("YI_TRANG_HOI_TU_API_ENABLED", "0").strip().lower() in _TRUTHY_FLAGS
+
+
+def _require_api_enabled() -> None:
+    if not _is_api_enabled():
+        raise HTTPException(status_code=503, detail=_GATE_OFF_DETAIL)
+
+
+def _try_read_precomputed_cache(
+    *,
+    uid: str,
+    req: "TrangHoiTuRequest",
+    gender_norm: str,
+    tz_info: ZoneInfo,
+) -> Optional[dict[str, Any]]:
+    """Trả ngay bản đã lưu sẵn đạt `4L_PASS` (<15ms) nếu đúng chủ sở hữu và khớp 9 trường `input_digest`."""
+    if not (uid.isascii() and uid.isdigit()):
+        return None
+    if (req.query_topic or "").strip() or req.facing_deg is not None or req.nhan_tuong_profile:
+        return None
+    if req.birth_longitude is not None or req.birth_mien:
+        return None
+    pk = (req.person_key or "").strip()
+    if not _SAFE_PK_RE.fullmatch(pk) or ".." in pk:
+        return None
+
+    from core.chronos import _default_early_zi
+    from engine import publications as pub_mod
+
+    db_path = Path(pub_mod.AUTH_DB)
+    pub_root = Path(pub_mod.PUB_ROOT)
+    if not db_path.exists() or not pub_root.exists():
+        return None
+
+    uid_int = int(uid)
+    birth_norm = req.birth_datetime_local.strip().replace(" ", "T")
+    tz_norm = req.timezone.strip()
+    bp_raw = (req.birth_province or "").strip()
+    bp_hash = hashlib.sha256(bp_raw.encode("utf-8")).hexdigest()[:12] if bp_raw else ""
+    canon_gender = "nữ" if gender_norm in ("nữ", "nu", "female", "f") else "nam"
+    zi_conv = req.zi_convention
+    resolved_zi = ("early" if _default_early_zi() else "late") if zi_conv == "auto" else zi_conv
+    as_of_raw = (req.as_of_datetime_local or "").strip()
+    if as_of_raw:
+        as_of_norm = as_of_raw.replace(" ", "T")
+        if as_of_norm.endswith("Z") or ("+" in as_of_norm[10:]) or ("-" in as_of_norm[10:]):
+            try:
+                as_of_date = datetime.fromisoformat(as_of_norm.replace("Z", "+00:00")).astimezone(tz_info).date().isoformat()
+            except ValueError:
+                as_of_date = as_of_norm[:10]
+        else:
+            as_of_date = as_of_norm[:10]
+    else:
+        as_of_date = datetime.now(tz_info).date().isoformat()
+    expected_digest = hashlib.sha256(
+        f"{uid_int}|{pk}|{birth_norm}|{tz_norm}|{bp_hash}|{canon_gender}|{zi_conv}|{resolved_zi}|{as_of_date}".encode("utf-8")
+    ).hexdigest()[:16]
+
+    try:
+        con = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)
+        try:
+            row = con.execute(
+                "SELECT user_id, notes FROM user_publications "
+                "WHERE user_id=? AND person_key=? AND pub_type=? AND status='active'",
+                (uid_int, pk, _PRECOMPUTED_PUB_TYPE),
+            ).fetchone()
+        finally:
+            con.close()
+        if not row or isinstance(row[0], bool) or int(row[0]) != uid_int or row[1] != "4L_PASS":
+            return None
+        pub_root_resolved = pub_root.resolve()
+        target_dir = (pub_root_resolved / f"u{uid_int}" / pk / _PRECOMPUTED_PUB_TYPE).resolve()
+        if not target_dir.is_relative_to(pub_root_resolved):
+            return None
+        meta_path = (target_dir / "meta.json").resolve()
+        data_path = (target_dir / "data.json").resolve()
+        if not meta_path.is_relative_to(pub_root_resolved) or not data_path.is_relative_to(pub_root_resolved):
+            return None
+        if not meta_path.is_file() or not data_path.is_file():
+            return None
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        raw_meta_uid = meta.get("user_id")
+        if (
+            isinstance(raw_meta_uid, bool)
+            or not isinstance(raw_meta_uid, (int, str))
+            or int(raw_meta_uid) != uid_int
+            or meta.get("person_key") != pk
+            or meta.get("engine_used") != _PRECOMPUTED_PUB_TYPE
+            or meta.get("critique_verdict") != "4L_PASS"
+            or meta.get("input_digest") != expected_digest
+        ):
+            return None
+        cached = json.loads(data_path.read_text(encoding="utf-8"))
+        if not isinstance(cached, dict) or cached.get("schema_version") != "2.0.0":
+            return None
+        return cached
+    except Exception as exc:
+        logger.warning("Bỏ qua cache Trang Hội Tụ cho caller=%s: %s", uid, type(exc).__name__)
+        return None
 
 _journal_meta = MetaData()
 convergence_journal = Table(
@@ -164,24 +280,41 @@ def post_trang_hoi_tu(
     caller: dict = Depends(optional_caller),
 ) -> dict[str, Any]:
     """Dựng Trang Hội Tụ 12 Môn × 3 Trục (schema `v2.0.0`, 0-LLM, Zero-PII)."""
+    t0 = time.perf_counter()
+    _require_api_enabled()
     rate_limit_caller(caller, bucket="trang-hoi-tu", limit=60, window_sec=60)
-    _validate_tz(req.timezone)
+    tz_info = _validate_tz(req.timezone)
     gender_norm = _validate_gender(req.gender)
 
     saved: list[dict[str, Any]] = []
+    authed_uid = ""
     if caller.get("source") in ("session", "service") and str(caller.get("role") or "").lower() != "guest":
         uid = str(caller.get("user_id") or "").strip()
         if not _is_guest_uid(uid):
+            authed_uid = uid
             try:
                 saved = _list_saved(uid, limit=20, person_key=req.person_key)
             except Exception as exc:
                 logger.warning("Không nạp được Dấu Ấn Ứng Nghiệm cho caller=%s: %s", uid, exc)
                 saved = []
 
+    if authed_uid:
+        cached = _try_read_precomputed_cache(
+            uid=authed_uid,
+            req=req,
+            gender_norm=gender_norm,
+            tz_info=tz_info,
+        )
+        if cached is not None:
+            cached["ung_nghiem_saved"] = saved
+            cached["from_precomputed_cache"] = True
+            cached["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
+            return cached
+
     from engine.cross_paradigm.trang_hoi_tu import build_trang_hoi_tu
 
     try:
-        return build_trang_hoi_tu(
+        out = build_trang_hoi_tu(
             birth_datetime_local=req.birth_datetime_local,
             gender=gender_norm,
             timezone=req.timezone,
@@ -197,6 +330,8 @@ def post_trang_hoi_tu(
             ung_nghiem_saved=saved,
             case_label=req.case_label,
         )
+        out["from_precomputed_cache"] = False
+        return out
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
@@ -207,6 +342,7 @@ def post_trang_hoi_tu_ung_nghiem(
     caller: dict = Depends(require_caller),
 ) -> dict[str, Any]:
     """Lưu Dấu Ấn Ứng Nghiệm (`dung | dang_theo_doi | chua_khop`) riêng tư theo caller."""
+    _require_api_enabled()
     uid = _reject_guest(caller)
     rate_limit_caller(caller, bucket="trang-hoi-tu-ung-nghiem", limit=30, window_sec=60)
     if req.domain not in _VALID_DOMAINS:
@@ -250,8 +386,9 @@ def get_trang_hoi_tu_ung_nghiem(
     caller: dict = Depends(require_caller),
 ) -> dict[str, Any]:
     """Liệt kê Dấu Ấn Ứng Nghiệm riêng tư của chính caller."""
+    _require_api_enabled()
     uid = _reject_guest(caller)
     return {"status": "ok", "items": _list_saved(uid, limit=limit, person_key=person_key)}
 
 
-__all__ = ["convergence_journal", "router"]
+__all__ = ["_is_api_enabled", "convergence_journal", "router"]

@@ -478,7 +478,7 @@ def build_trang_hoi_tu(
             "dieu_van_vi": vi_texts,
             "summary_vi": (
                 f"Lưu niên {tuoi_mu} tuổi mụ ({row.get('nam', as_of_dt.year)}): "
-                + (" · ".join(vi_texts[:2]) if vi_texts else f"mã điều văn {clause_ids} chưa có bản dịch trong kho hiện hành.")
+                + (" · ".join(vi_texts[:2]) if vi_texts else f"mã điều văn {clause_ids} chưa có bản dịch trong bộ điển tịch hiện có.")
             ),
         }
 
@@ -944,8 +944,9 @@ def build_trang_hoi_tu(
         if not ok:
             flags_all.extend(fl)
 
+    chuan_birth_key = chuan_birth.replace(" ", "T")[:19]
     snapshot_digest = _hash_short(
-        f"{_hash_short(chuan_birth)}|{selected_zi}|{_hash_short(query_clean)}|"
+        f"{_hash_short(chuan_birth_key)}|{selected_zi}|{_hash_short(query_clean)}|"
         f"{as_of_dt.date().isoformat()}|{','.join(sorted(schools_included))}"
     )
     latency_ms = round((time.perf_counter() - t_start) * 1000.0, 2)

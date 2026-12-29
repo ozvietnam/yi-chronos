@@ -186,6 +186,7 @@ def test_api_routes_auth_guest_isolation(tmp_path, monkeypatch):
     db_file = tmp_path / "journal_test.sqlite3"
     monkeypatch.setenv("DATABASE_URL", f"sqlite:///{db_file}")
     monkeypatch.setenv("YI_SYNC_API_KEY", "test-sync-key-123")
+    monkeypatch.setenv("YI_TRANG_HOI_TU_API_ENABLED", "1")
     from engine.db import get_engine
     get_engine.cache_clear()
 
@@ -375,4 +376,166 @@ def test_as_of_negative_offset_tuoi_mu_and_adr0040_birth_mien():
         assert r_err["errors_by_school"]["hoang_cuc"] == "RuntimeError"
     finally:
         hc_mod.cast_hoang_cuc = orig_hc
+
+
+def test_kill_switch_default_off_and_precomputed_cache_fast_path(tmp_path, monkeypatch):
+    import hashlib
+    import json
+    import sqlite3
+    from engine import publications as pub_mod
+
+    monkeypatch.delenv("YI_TRANG_HOI_TU_API_ENABLED", raising=False)
+    monkeypatch.setenv("YI_SYNC_API_KEY", "test-sync-key-123")
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path / 'journal.sqlite3'}")
+    from engine.db import get_engine
+    get_engine.cache_clear()
+
+    client = TestClient(_make_app())
+    # 1. Mặc định OFF -> cả 3 endpoint trả 503
+    assert client.post("/api/cross-paradigm/trang-hoi-tu", json={"birth_datetime_local": _NORMAL_ISO}).status_code == 503
+    assert client.post(
+        "/api/cross-paradigm/trang-hoi-tu/ung-nghiem",
+        headers={"X-API-Key": "test-sync-key-123", "X-User-Id": "7"},
+        json={"outcome": "dung", "domain": "su_nghiep"},
+    ).status_code == 503
+    assert client.get(
+        "/api/cross-paradigm/trang-hoi-tu/ung-nghiem",
+        headers={"X-API-Key": "test-sync-key-123", "X-User-Id": "7"},
+    ).status_code == 503
+
+    # 2. Bật cờ =1 -> đọc ngay bản lưu sẵn đạt 4L_PASS khớp 9 trường input_digest
+    monkeypatch.setenv("YI_TRANG_HOI_TU_API_ENABLED", "1")
+    auth_db = tmp_path / "users.sqlite3"
+    pub_root = tmp_path / "user_publications"
+    monkeypatch.setattr(pub_mod, "AUTH_DB", auth_db)
+    monkeypatch.setattr(pub_mod, "PUB_ROOT", pub_root)
+
+    con = sqlite3.connect(str(auth_db))
+    con.execute(
+        "CREATE TABLE user_publications ("
+        "user_id INTEGER, person_key TEXT, pub_type TEXT, file_dir TEXT, status TEXT, notes TEXT)"
+    )
+    con.execute(
+        "INSERT INTO user_publications VALUES (7, 'self', 'trang_hoi_tu_v2', 'u7/self/trang_hoi_tu_v2', 'active', '4L_PASS')"
+    )
+    con.commit()
+    con.close()
+
+    uid, pk, birth_dt, tz, bp, gender, zi_c, res_zi, as_of_d = (
+        7, "self", _NORMAL_ISO, "Asia/Ho_Chi_Minh", "Hà Nội", "nam", "early", "early", "2026-12-30",
+    )
+    bp_hash = hashlib.sha256(bp.encode("utf-8")).hexdigest()[:12]
+    digest = hashlib.sha256(
+        f"{uid}|{pk}|{birth_dt}|{tz}|{bp_hash}|{gender}|{zi_c}|{res_zi}|{as_of_d}".encode("utf-8")
+    ).hexdigest()[:16]
+    target_dir = pub_root / "u7" / "self" / "trang_hoi_tu_v2"
+    target_dir.mkdir(parents=True)
+    cached_payload = {
+        "schema_version": "2.0.0",
+        "overview": {"schools_count": 12, "schools_included": [], "concordance_pct": 88.0, "axes_active": ["t_0", "t_now"]},
+        "domains": {},
+        "divergences": [],
+        "actions": [],
+        "auspicious_windows": [],
+        "sentinel_cached": True,
+    }
+    (target_dir / "meta.json").write_text(
+        json.dumps({
+            "user_id": 7,
+            "person_key": "self",
+            "engine_used": "trang_hoi_tu_v2",
+            "critique_verdict": "4L_PASS",
+            "input_digest": digest,
+        }),
+        encoding="utf-8",
+    )
+    (target_dir / "data.json").write_text(json.dumps(cached_payload), encoding="utf-8")
+
+    # Đúng chủ sở hữu + khớp 9 trường (kể cả gender="male" -> chuẩn "nam") -> trả cache ngay (<15ms)
+    r_hit = client.post(
+        "/api/cross-paradigm/trang-hoi-tu",
+        headers={"X-API-Key": "test-sync-key-123", "X-User-Id": "7"},
+        json={
+            "person_key": "self",
+            "birth_datetime_local": birth_dt,
+            "timezone": tz,
+            "birth_province": bp,
+            "gender": "male",
+            "zi_convention": zi_c,
+            "as_of_datetime_local": _AS_OF_ISO,
+        },
+    )
+    assert r_hit.status_code == 200
+    assert r_hit.json()["from_precomputed_cache"] is True
+    assert r_hit.json()["sentinel_cached"] is True
+
+    # Chặn symlink escape & JSON boolean user_id=true
+    outside = tmp_path / "outside.json"
+    outside.write_text(json.dumps(cached_payload), encoding="utf-8")
+    data_link = target_dir / "data.json"
+    data_link.unlink()
+    data_link.symlink_to(outside)
+    r_sym = client.post(
+        "/api/cross-paradigm/trang-hoi-tu",
+        headers={"X-API-Key": "test-sync-key-123", "X-User-Id": "7"},
+        json={
+            "person_key": "self",
+            "birth_datetime_local": birth_dt,
+            "timezone": tz,
+            "birth_province": bp,
+            "gender": "nam",
+            "zi_convention": zi_c,
+            "as_of_datetime_local": _AS_OF_ISO,
+        },
+    )
+    assert r_sym.status_code == 200 and r_sym.json()["from_precomputed_cache"] is False
+    data_link.unlink()
+    data_link.write_text(json.dumps(cached_payload), encoding="utf-8")
+
+    (target_dir / "meta.json").write_text(
+        json.dumps({
+            "user_id": True,
+            "person_key": "self",
+            "engine_used": "trang_hoi_tu_v2",
+            "critique_verdict": "4L_PASS",
+            "input_digest": digest,
+        }),
+        encoding="utf-8",
+    )
+    r_bool = client.post(
+        "/api/cross-paradigm/trang-hoi-tu",
+        headers={"X-API-Key": "test-sync-key-123", "X-User-Id": "7"},
+        json={
+            "person_key": "self",
+            "birth_datetime_local": birth_dt,
+            "timezone": tz,
+            "birth_province": bp,
+            "gender": "nam",
+            "zi_convention": zi_c,
+            "as_of_datetime_local": _AS_OF_ISO,
+        },
+    )
+    assert r_bool.status_code == 200 and r_bool.json()["from_precomputed_cache"] is False
+
+    # User khác (8) hoặc có query_topic -> KHÔNG dùng cache của user 7
+    r_other = client.post(
+        "/api/cross-paradigm/trang-hoi-tu",
+        headers={"X-API-Key": "test-sync-key-123", "X-User-Id": "8"},
+        json={
+            "person_key": "self",
+            "birth_datetime_local": birth_dt,
+            "timezone": tz,
+            "birth_province": bp,
+            "gender": gender,
+            "zi_convention": zi_c,
+            "as_of_datetime_local": _AS_OF_ISO,
+        },
+    )
+    assert r_other.status_code == 200 and r_other.json()["from_precomputed_cache"] is False
+
+    # 3. snapshot_digest khớp tuyệt đối giữa Etc/GMT-8 và Asia/Bangkok (ADR-0040)
+    r_g8 = build_trang_hoi_tu(birth_datetime_local="1970-06-15T07:30:00", timezone="Etc/GMT-8", as_of_datetime_local=_AS_OF_ISO)
+    r_bk = build_trang_hoi_tu(birth_datetime_local="1970-06-15T06:30:00", timezone="Asia/Bangkok", as_of_datetime_local=_AS_OF_ISO)
+    assert r_g8["snapshot_digest"] == r_bk["snapshot_digest"]
+    get_engine.cache_clear()
 
