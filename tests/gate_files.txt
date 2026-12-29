@@ -40,6 +40,9 @@ tests/test_cau_sach.py
 tests/test_celery_tasks.py
 tests/test_cham_cap.py
 tests/test_chan_dung.py
+tests/test_chart_facts_bat_tu.py
+tests/test_chart_facts_tq_tnow.py
+tests/test_chart_facts_tu_vi.py
 tests/test_chi_gio_wiki.py
 tests/test_chieu_dom_sage.py
 tests/test_chronos.py

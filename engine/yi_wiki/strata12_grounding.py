@@ -64,35 +64,17 @@ def _extract_facts_from_chart(school: str, chart_data: Mapping[str, Any] | None)
     if not isinstance(chart_data, Mapping):
         return facts
     if school == "bat_tu":
-        bt = chart_data.get("bat_tu")
-        if isinstance(bt, Mapping):
-            nh = bt.get("ngu_hanh")
-            if isinstance(nh, Mapping):
-                dg = nh.get("day_master_assessment")
-                if isinstance(dg, Mapping):
-                    dv = dg.get("do_vuong")
-                    if isinstance(dv, Mapping):
-                        ty_le = dv.get("ty_le_phe_minh")
-                        if isinstance(ty_le, (int, float)) and not isinstance(ty_le, bool):
-                            facts["self_party_pct"] = float(ty_le)
-                    pct = dg.get("self_party_pct")
-                    if "self_party_pct" not in facts and isinstance(pct, (int, float)) and not isinstance(pct, bool):
-                        facts["self_party_pct"] = float(pct)
-        pct_top = chart_data.get("self_party_pct")
-        if "self_party_pct" not in facts and isinstance(pct_top, (int, float)) and not isinstance(pct_top, bool):
-            facts["self_party_pct"] = float(pct_top)
+        from engine.yi_wiki.chart_facts_bat_tu import extract_bat_tu_facts
+
+        facts.update(extract_bat_tu_facts(chart_data))
     elif school == "tu_vi":
-        tv = chart_data.get("tu_vi")
-        if isinstance(tv, Mapping) and isinstance(tv.get("hoa_ky_xung"), bool):
-            facts["hoa_ky_xung"] = tv["hoa_ky_xung"]
-            if isinstance(tv.get("co_cat_tinh_giai"), bool):
-                facts["co_cat_tinh_giai"] = tv["co_cat_tinh_giai"]
-    elif school == "nhan_tuong_hoc":
-        nt = chart_data.get("nhan_tuong_hoc")
-        if isinstance(nt, Mapping) and isinstance(nt.get("than_khi_on_dinh"), bool):
-            facts["than_khi_on_dinh"] = nt["than_khi_on_dinh"]
-        elif isinstance(chart_data.get("than_khi_on_dinh"), bool):
-            facts["than_khi_on_dinh"] = chart_data["than_khi_on_dinh"]
+        from engine.yi_wiki.chart_facts_tu_vi import extract_tu_vi_facts
+
+        facts.update(extract_tu_vi_facts(chart_data))
+    elif school in ("phong_thuy", "dong_y_van_khi", "nhan_tuong_hoc"):
+        from engine.yi_wiki.chart_facts_tnow import extract_tnow_facts
+
+        facts.update(extract_tnow_facts(school, chart_data))
     elif school in ("chu_dich", "mai_hoa", "luc_hao", "ky_mon", "ha_lac", "hoang_cuc", "thiet_ban"):
         from engine.yi_wiki.chart_facts_tq_tnow import extract_tq_tnow_facts
 

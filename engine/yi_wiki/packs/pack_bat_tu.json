@@ -137,7 +137,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Mệnh cục xuất hiện T"
+            "role": "Thực gặp Thất Sát"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -314,7 +314,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Trong mệnh cục hoặc "
+            "role": "Thương gặp Chính Quan"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -491,7 +491,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Tài tinh (Chính Tài "
+            "role": "Tài dày, nội lực mỏng"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -668,7 +668,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Mệnh cục có Chính Qu"
+            "role": "Quan Ấn cùng hiện diện"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -845,7 +845,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Mệnh cục có Thất Sát"
+            "role": "Có Thất Sát cần chế"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -1022,7 +1022,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Nhật chủ rơi vào Kiế"
+            "role": "Gặp Kiến Lộc, Dương Nhận"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -1199,7 +1199,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Khi đánh giá một cấu"
+            "role": "Cân bằng lực mệnh cục"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -1376,7 +1376,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Khi nhìn các giai đo"
+            "role": "Vòng 12 cung sinh trưởng"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -1553,7 +1553,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Khi gặp hai yếu tố t"
+            "role": "Hai địa chi đối xung 180°"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -1730,7 +1730,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Khi xây dựng chuỗi h"
+            "role": "Đủ ba mắt xích tam hợp"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -1907,7 +1907,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Khi kiểm toán nguyên"
+            "role": "Rà thất thoát ngoại–nội"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -2084,7 +2084,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Khi đội ngũ, doanh t"
+            "role": "Khi lực chạm đỉnh Lộc"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -2261,7 +2261,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Khi phát hiện một mả"
+            "role": "Gặp khoảng Không Vong"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -2438,7 +2438,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Khi thiết kế cơ chế "
+            "role": "Ma sát tam hình, tự hình"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -2615,7 +2615,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Khi đối diện giai đo"
+            "role": "Đọc chặng đại vận tạm"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -2792,7 +2792,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Khi nảy sinh xung độ"
+            "role": "Thái tuế xung Nhật can"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -2969,7 +2969,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Khi thu nhập, uy tín"
+            "role": "Kim Dư nâng đỡ Lộc"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -3146,7 +3146,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Khi chuẩn bị khởi độ"
+            "role": "Khâu ủ mầm Thai Nguyên"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -3323,7 +3323,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Khi đặt ra kiểm soát"
+            "role": "Kiểm soát vừa liều lực"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -3500,7 +3500,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Khi một nhóm hoặc cá"
+            "role": "Phân tích nghẽn đầu ra"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -3677,7 +3677,7 @@
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Khi tiếp nhận nguồn "
+            "role": "Kho tạp khí trụ tháng"
           },
           {
             "label_vi": "Cơ chế chính",
