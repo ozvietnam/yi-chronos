@@ -62,7 +62,7 @@ def test_metadata_covers_all_31_pack_tu_vi_ast_fields():
         walk(card["unless_reversal_ast"])
 
     assert found == set(TU_VI_AST_FIELDS)
-    assert len(TU_VI_AST_FIELDS) == 31
+    assert len(TU_VI_AST_FIELDS) == 34
     assert set(TU_VI_FIELD_SOURCE.keys()) == found
 
 
@@ -177,7 +177,7 @@ def test_van_han_layer_activates_when_age_or_luu_nien_supplied():
 
 def test_integration_with_route_progressive_reading_and_legacy_atom_retirement():
     cards = load_all_published_cards(school="tu_vi")
-    assert len(cards) == 15
+    assert len(cards) == 18
 
     charts = _sample_charts(360)
     reversed_seen: dict[str, int] = {}
@@ -188,7 +188,7 @@ def test_integration_with_route_progressive_reading_and_legacy_atom_retirement()
         facts = extract_tu_vi_facts({"tu_vi": dict(la, current_age=30, luu_nien_branch_idx=la["menh_index"])})
         routed = route_progressive_reading("tu_vi", facts, cards, is_paid_reading=True)
         assert routed["tier"] == "TIER_1_12STRATA"
-        assert len(routed["tier1_cards"]) == 15
+        assert len(routed["tier1_cards"]) == 18
         retired_all.update(routed["retired_atom_ids"])
         for c in routed["tier1_cards"]:
             cid = c["card_id"]
