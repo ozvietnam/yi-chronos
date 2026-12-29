@@ -40,16 +40,81 @@ PARADIGM_GUARD = (
 
 # ─── Can-Chi từ năm ──────────────────────────────────────────────────────────
 
-def year_to_can_chi(year: int) -> tuple[str, str, str]:
-    """Năm dương → (Can, Chi, 'Can Chi'). Mốc: 1984 = Giáp Tý."""
+# ─── Bát Trạch & Chi Tự Hình ─────────────────────────────────────────────────
+
+# 4 chi Tự Hình — gặp chính nó là tự gây cản trở (-2), không phải "đồng chi" (+1).
+_TU_HINH_BRANCHES: frozenset[str] = frozenset({"Thìn", "Ngọ", "Dậu", "Hợi"})
+# Nhị hình vô lễ chi hình (Tý–Mão) — bổ sung ngoài 2 bộ Tam Hình.
+_NHI_HINH_PAIR: frozenset[str] = frozenset({"Tý", "Mão"})
+
+# Xác suất nền cổ điển do Trung Cung (5) dồn cả nam (Khôn 2) và nữ (Cấn 8) sang Tây tứ mệnh.
+_CLASSICAL_GROUP_PRIOR: dict[str, float] = {"tay": 5.0 / 9.0, "dong": 4.0 / 9.0}
+
+
+def effective_can_chi_year(
+    year_or_birth: int | str,
+    birth_datetime_local: str | None = None,
+    timezone: str = "Asia/Ho_Chi_Minh",
+) -> int:
+    """Năm Can-Chi hiệu lực theo tiết **Lập Xuân thiên văn** (kinh độ Mặt Trời 315°).
+
+    Hỗ trợ cả `int` (tương thích ngược) lẫn chuỗi ISO ngày/giờ (`"YYYY-MM-DD"` hoặc
+    `"YYYY-MM-DDTHH:MM"`). Sửa lỗi lệch biên đầu năm dương lịch (01/01–04/02, ~9.48%
+    năm Can-Chi / ~4.76% Nạp Âm / ~4.24% Cung Phi) về đúng 0.00% khi có ngày giờ sinh.
+    """
+    iso: str | None = birth_datetime_local
+    year_int: int
+    if isinstance(year_or_birth, str):
+        raw = year_or_birth.strip()
+        if "-" in raw and len(raw) >= 8:
+            iso = iso or raw
+            year_int = int(raw[:4])
+        else:
+            year_int = int(raw)
+    else:
+        year_int = int(year_or_birth)
+
+    if not iso:
+        return year_int
+    from .tu_tru import extract_tu_tru
+
+    iso_norm = iso.strip()
+    if "T" not in iso_norm:
+        iso_norm = f"{iso_norm}T12:00"
+    tt = extract_tu_tru(iso_norm, timezone)
+    yp = tt["pillars"]["year"]
+    can_idx = HEAVENLY_STEMS.index(yp["stem"])
+    chi_idx = EARTHLY_BRANCHES.index(yp["branch"])
+    cal_year = int(iso_norm[:4])
+    for cand in (cal_year, cal_year - 1, cal_year + 1):
+        if (cand - 4) % 10 == can_idx and (cand - 4) % 12 == chi_idx:
+            return cand
+    return year_int
+
+
+def year_to_can_chi(
+    year_or_birth: int | str,
+    *,
+    birth_datetime_local: str | None = None,
+    timezone: str = "Asia/Ho_Chi_Minh",
+) -> tuple[str, str, str]:
+    """Năm dương hoặc ISO ngày sinh → (Can, Chi, 'Can Chi'). Mốc: 1984 = Giáp Tý (Lập Xuân nếu có ngày sinh)."""
+    year = effective_can_chi_year(year_or_birth, birth_datetime_local, timezone)
     stem = HEAVENLY_STEMS[(year - 4) % 10]
     branch = EARTHLY_BRANCHES[(year - 4) % 12]
     return stem, branch, f"{stem} {branch}"
 
 
-def nap_am_for_year(year: int) -> dict:
-    """Nạp âm trụ Năm → {element, name, can_chi}."""
-    stem, branch, cc = year_to_can_chi(year)
+def nap_am_for_year(
+    year_or_birth: int | str,
+    *,
+    birth_datetime_local: str | None = None,
+    timezone: str = "Asia/Ho_Chi_Minh",
+) -> dict:
+    """Nạp âm trụ Năm (theo Lập Xuân nếu truyền ngày sinh) → {element, name, can_chi}."""
+    stem, branch, cc = year_to_can_chi(
+        year_or_birth, birth_datetime_local=birth_datetime_local, timezone=timezone,
+    )
     return {
         "element": NAP_AM_MAP.get((stem, branch), "unknown"),
         "name": NAP_AM_NAMES.get((stem, branch), "Unknown"),
@@ -88,26 +153,55 @@ def _wrap_1_9(n: int) -> int:
     return n
 
 
-def cung_phi(year: int, gender: str) -> dict:
-    """Cung mệnh Bát Trạch từ năm sinh + giới tính.
+def cung_phi(
+    year_or_birth: int | str,
+    gender: str,
+    *,
+    birth_datetime_local: str | None = None,
+    timezone: str = "Asia/Ho_Chi_Minh",
+    trung_cung_mode: str = "classical",
+) -> dict:
+    """Cung mệnh Bát Trạch từ năm sinh (hoặc ISO ngày sinh theo Lập Xuân) + giới tính.
 
     Công thức cổ điển (Lạc thư), có nhánh thế kỷ:
-      - Nam: TK20 `11 - s` · TK21 `9 - s`  → cung 5 = Khôn(2)
+      - Nam: TK20 `11 - s` · TK21 `9 - s`  → cung 5 = Khôn(2) (55.56% Tây / 44.44% Đông)
       - Nữ:  TK20 `s + 4`  · TK21 `s + 6`  → cung 5 = Cấn(8)
-    với `s` = digit-root của năm. Đã kiểm: 1984/1990/2000 cả nam-nữ.
+    với `s` = digit-root của năm Can-Chi hiệu lực.
+
+    Khi `trung_cung_mode="balanced"`, cung 5 (Trung Cung) chia đối xứng theo cực tính
+    Can năm (năm Dương → Đông: Nam Chấn 3 / Nữ Ly 9; năm Âm → Tây: Nam Khôn 2 / Nữ Cấn 8),
+    cân bằng đúng 50.00% Tây / 50.00% Đông trên chu kỳ 180 năm.
     """
+    year = effective_can_chi_year(year_or_birth, birth_datetime_local, timezone)
     s = _digit_root(year)
     is_female = str(gender).strip().lower() in {"nữ", "nu", "female", "f"}
     if year >= 2000:
-        cung = (s + 6) if is_female else (9 - s)
+        raw_cung = (s + 6) if is_female else (9 - s)
     else:
-        cung = (s + 4) if is_female else (11 - s)
-    cung = _wrap_1_9(cung)
-    if cung == 5:
-        cung = 8 if is_female else 2
+        raw_cung = (s + 4) if is_female else (11 - s)
+    raw_cung = _wrap_1_9(raw_cung)
+    cung = raw_cung
+    is_trung_cung = raw_cung == 5
+    if is_trung_cung:
+        if trung_cung_mode == "balanced":
+            # Cực tính Can năm: năm chẵn dương lịch = Can Dương (Giáp/Bính/Mậu/Canh/Nhâm)
+            is_yang_year = (year % 2) == 0
+            if is_yang_year:
+                cung = 9 if is_female else 3  # Ly / Chấn (Đông Tứ Mệnh)
+            else:
+                cung = 8 if is_female else 2  # Cấn / Khôn (Tây Tứ Mệnh)
+        elif trung_cung_mode == "classical":
+            cung = 8 if is_female else 2
+        else:
+            raise ValueError(f"trung_cung_mode không hợp lệ: {trung_cung_mode!r}")
     quai, element, group = _QUAI_BY_CUNG[cung]
+    prior = 0.5 if trung_cung_mode == "balanced" else _CLASSICAL_GROUP_PRIOR[group]
     return {
         "cung_number": cung,
+        "raw_cung_lac_thu": raw_cung,
+        "is_trung_cung": is_trung_cung,
+        "trung_cung_mode": trung_cung_mode,
+        "group_base_rate": prior,
         "quai": quai,
         "element": element,
         "menh_group": group,
@@ -116,11 +210,49 @@ def cung_phi(year: int, gender: str) -> dict:
     }
 
 
-def profile_derived(year: int, gender: str) -> dict:
-    """G1 — suy diễn hồ sơ tĩnh cụm A: nạp âm + cung mệnh Bát Trạch."""
+def bat_trach_compat_score(
+    group_a: str,
+    group_b: str,
+    *,
+    prior_balanced: bool = True,
+) -> float:
+    """Điểm tương hợp Đông/Tây Tứ Mệnh đã bù tỷ lệ nền (`5/9` Tây vs `4/9` Đông).
+
+    Khi `prior_balanced=True`:
+      - Cùng Tây: `+0.80` (`(1 - 5/9) / (5/9)`)
+      - Cùng Đông: `+1.25` (`(1 - 4/9) / (4/9)`)
+      - Khác nhóm: `-1.00`
+    Nhờ đó kỳ vọng toán học `E[score | tay] = E[score | dong] = 0.0`, triệt tiêu
+    bất đối xứng +56.25% xác suất trùng nhóm của Tây Tứ Mệnh cổ điển.
+    """
+    if group_a not in _CLASSICAL_GROUP_PRIOR or group_b not in _CLASSICAL_GROUP_PRIOR:
+        return 0.0
+    if not prior_balanced:
+        return 1.0 if group_a == group_b else -1.0
+    if group_a == group_b:
+        p = _CLASSICAL_GROUP_PRIOR[group_a]
+        return (1.0 - p) / p
+    return -1.0
+
+
+def profile_derived(
+    year_or_birth: int | str,
+    gender: str,
+    *,
+    birth_datetime_local: str | None = None,
+    timezone: str = "Asia/Ho_Chi_Minh",
+    trung_cung_mode: str = "classical",
+) -> dict:
+    """G1 — suy diễn hồ sơ tĩnh cụm A: nạp âm + cung mệnh Bát Trạch (chuẩn Lập Xuân nếu có ngày sinh)."""
+    has_birth = birth_datetime_local is not None or (
+        isinstance(year_or_birth, str) and "-" in year_or_birth and len(year_or_birth.strip()) >= 8
+    )
+    eff_year = effective_can_chi_year(year_or_birth, birth_datetime_local, timezone)
     return {
-        "nap_am": nap_am_for_year(year),
-        "cung_menh": cung_phi(year, gender),
+        "effective_can_chi_year": eff_year,
+        "lap_xuan_applied": has_birth,
+        "nap_am": nap_am_for_year(eff_year),
+        "cung_menh": cung_phi(eff_year, gender, trung_cung_mode=trung_cung_mode),
         "paradigm_guard": PARADIGM_GUARD,
     }
 
@@ -143,12 +275,17 @@ def _branch_relations(b1: str, b2: str) -> list[dict]:
         out.append({"type": "lục xung", "points": -3, "note": f"{b1}⚔{b2} lục xung"})
     if pair in LUC_HAI:
         out.append({"type": "lục hại", "points": -2, "note": f"{b1}✗{b2} lục hại"})
+    if pair == _NHI_HINH_PAIR:
+        out.append({"type": "tương hình", "points": -2, "note": f"{b1}⚖{b2} tương hình (vô lễ chi hình)"})
     for group in TAM_HINH_GROUPS:
         if b1 in group and b2 in group and b1 != b2:
             out.append({"type": "tương hình", "points": -2, "note": f"{b1}⚖{b2} tương hình"})
             break
     if b1 == b2:
-        out.append({"type": "đồng chi", "points": 1, "note": f"Cùng chi {b1} — đồng khí"})
+        if b1 in _TU_HINH_BRANCHES:
+            out.append({"type": "tự hình", "points": -2, "note": f"{b1}–{b2} tự hình"})
+        else:
+            out.append({"type": "đồng chi", "points": 1, "note": f"Cùng chi {b1} — đồng khí"})
     return out
 
 
@@ -164,7 +301,7 @@ def _nap_am_points(el_a: str, el_b: str) -> tuple[int, str]:
     return 0, rel["narrative"]
 
 
-def _grade(score: int) -> str:
+def _grade(score: float | int) -> str:
     if score >= 5:
         return "Rất hợp"
     if score >= 3:
@@ -176,23 +313,31 @@ def _grade(score: int) -> str:
     return "Thử thách"
 
 
-def _percent_stars(score: int) -> tuple[int, int]:
+def _percent_stars(score: float | int) -> tuple[int, int]:
     """Map điểm thô → phần trăm (5..99) + sao (1..5) cho hiển thị mặt tiền."""
-    percent = max(5, min(99, 50 + score * 8))
+    percent = max(5, min(99, int(round(50 + score * 8))))
     stars = max(1, min(5, round(percent / 20)))
     return percent, stars
 
 
 # ─── G2: tuổi hợp ────────────────────────────────────────────────────────────
 
-def compatible_years(year: int, gender: str | None = None,
-                     span: int = 10, top: int = 6) -> list[dict]:
-    """Năm sinh (can-chi) hợp với user, trong dải ±span, xếp hạng giảm dần."""
-    _, anchor_branch, _ = year_to_can_chi(year)
-    anchor_na = nap_am_for_year(year)["element"]
+def compatible_years(
+    year: int,
+    gender: str | None = None,
+    span: int = 10,
+    top: int = 6,
+    *,
+    birth_datetime_local: str | None = None,
+    timezone: str = "Asia/Ho_Chi_Minh",
+) -> list[dict]:
+    """Năm sinh (can-chi) hợp với user, trong dải ±span, xếp hạng giảm dần (chuẩn Lập Xuân nếu có ngày sinh)."""
+    eff_year = effective_can_chi_year(year, birth_datetime_local, timezone)
+    _, anchor_branch, _ = year_to_can_chi(eff_year)
+    anchor_na = nap_am_for_year(eff_year)["element"]
     items: list[dict] = []
-    for cand in range(year - span, year + span + 1):
-        if cand == year:
+    for cand in range(eff_year - span, eff_year + span + 1):
+        if cand == eff_year:
             continue
         c_stem, c_branch, c_cc = year_to_can_chi(cand)
         rels = _branch_relations(anchor_branch, c_branch)
@@ -205,7 +350,7 @@ def compatible_years(year: int, gender: str | None = None,
         items.append({
             "year": cand,
             "can_chi": c_cc,
-            "age_gap": year - cand,
+            "age_gap": eff_year - cand,
             "score": score,
             "grade": _grade(score),
             "reason": "; ".join(notes) + ".",
@@ -252,53 +397,83 @@ def marriage_years(birth_datetime_local: str, gender: str,
                 notes.append(f"Cung Phối {r['note']}")
             elif r["type"] == "lục xung":
                 notes.append(f"Cung Phối {r['note']} (biến động)")
-        # Tránh xung Thái Tuế (chi năm bản mệnh)
-        if frozenset([year_branch, ln_branch]) in LUC_XUNG:
+        # Đầy đủ quan hệ với Thái Tuế (chi năm bản mệnh): xung/hại/hình/tự hình/phạm/hợp
+        tt_pair = frozenset([year_branch, ln_branch])
+        if tt_pair in LUC_XUNG:
             score -= 3
             notes.append(f"Xung Thái Tuế ({year_branch}⚔{ln_branch}) — nên tránh")
-        elif frozenset([year_branch, ln_branch]) in LUC_HOP:
+        elif tt_pair in LUC_HOP:
             score += 2
             notes.append(f"Hợp Thái Tuế ({year_branch}+{ln_branch})")
+        if tt_pair in LUC_HAI:
+            score -= 2
+            notes.append(f"Hại Thái Tuế ({year_branch}✗{ln_branch})")
+        if year_branch == ln_branch:
+            if year_branch in _TU_HINH_BRANCHES:
+                score -= 2
+                notes.append(f"Tự hình Thái Tuế ({year_branch}–{ln_branch})")
+            else:
+                score -= 1
+                notes.append(f"Trực Thái Tuế ({year_branch}) — biến động năm tuổi")
+        else:
+            if tt_pair == _NHI_HINH_PAIR:
+                score -= 2
+                notes.append(f"Hình Thái Tuế ({year_branch}⚖{ln_branch}, vô lễ chi hình)")
+            else:
+                for grp in TAM_HINH_GROUPS:
+                    if year_branch in grp and ln_branch in grp:
+                        score -= 2
+                        notes.append(f"Hình Thái Tuế ({year_branch}⚖{ln_branch})")
+                        break
         items.append({
             "year": cand,
             "can_chi": ln_cc,
             "score": score,
+            "is_favorable": score > 0,
             "grade": _grade(score),
             "reason": ("; ".join(notes) + "." if notes
                        else "Năm trung hòa, không xung không hợp nổi bật."),
         })
-    # Chọn năm tốt nhất; ổn định thứ tự theo điểm rồi theo năm gần trước.
+    # Trả đủ top `count` năm mà KHÔNG kiểm duyệt bỏ năm <= 0 (khắc phục thiên kiến dương 100%).
     items.sort(key=lambda it: (it["score"], -it["year"]), reverse=True)
-    chosen = [it for it in items if it["score"] > 0][:count]
-    if not chosen:                      # không năm nào dương → trả năm đỡ xung nhất
-        chosen = items[:1]
-    return chosen
+    return items[:max(1, min(count, len(items)))]
 
 
 # ─── G4: compatKey + compat-batch ────────────────────────────────────────────
 
-def compat_key(year: int, day_master: str | None = None) -> dict:
+def compat_key(
+    year_or_birth: int | str,
+    day_master: str | None = None,
+    *,
+    gender: str | None = None,
+    trung_cung_mode: str = "classical",
+    birth_datetime_local: str | None = None,
+    timezone: str = "Asia/Ho_Chi_Minh",
+) -> dict:
     """Khóa chấm điểm rẻ cho 1 người (lưu sẵn vào datingProfiles).
 
-    Tối thiểu = can-chi năm + nạp âm; tùy chọn nhật chủ (Day Master) để chấm
-    sâu hơn (5 hợp can / sinh-khắc). KHÔNG cần giờ sinh.
+    Tối thiểu = can-chi năm + nạp âm (chuẩn Lập Xuân nếu truyền ngày sinh);
+    tùy chọn nhật chủ (Day Master) và giới tính (gắn nhóm Bát Trạch bù tỷ lệ nền).
     """
-    stem, branch, cc = year_to_can_chi(year)
+    eff_year = effective_can_chi_year(year_or_birth, birth_datetime_local, timezone)
+    stem, branch, cc = year_to_can_chi(eff_year)
     key = {
-        "year": year,
+        "year": eff_year,
         "year_can_chi": cc,
         "year_branch": branch,
-        "nap_am_element": nap_am_for_year(year)["element"],
+        "nap_am_element": nap_am_for_year(eff_year)["element"],
     }
     if day_master:
         key["day_master"] = day_master
+    if gender is not None:
+        key["menh_group"] = cung_phi(eff_year, gender, trung_cung_mode=trung_cung_mode)["menh_group"]
     return key
 
 
-def _pair_score(a: dict, b: dict) -> tuple[int, list[str]]:
-    """Điểm + highlight giữa 2 compatKey."""
+def _pair_score(a: dict, b: dict) -> tuple[float, list[str]]:
+    """Điểm + highlight giữa 2 compatKey (giữ số thực để không làm phẳng cân bằng nền Bát Trạch)."""
     notes: list[str] = []
-    score = 0
+    score: float = 0.0
     rels = _branch_relations(a["year_branch"], b["year_branch"])
     score += sum(r["points"] for r in rels)
     notes += [r["note"] for r in rels if r["points"] > 0]
@@ -306,6 +481,13 @@ def _pair_score(a: dict, b: dict) -> tuple[int, list[str]]:
     score += na_pts
     if na_pts > 0:
         notes.append(na_note)
+    # Bát Trạch đã bù tỷ lệ nền (giữ float chính xác: +0.80 Tây, +1.25 Đông, -1.00 lệch → E[S]=0.0)
+    ga, gb = a.get("menh_group"), b.get("menh_group")
+    if ga and gb:
+        bt_pts = bat_trach_compat_score(ga, gb, prior_balanced=True)
+        score += bt_pts
+        if ga == gb:
+            notes.append(f"Bát Trạch cùng nhóm {_GROUP_LABEL[ga]} (bù tỷ lệ nền {bt_pts:+.2f})")
     # Nhật chủ (nếu cả 2 có)
     dm_a, dm_b = a.get("day_master"), b.get("day_master")
     if dm_a and dm_b:
@@ -320,7 +502,7 @@ def _pair_score(a: dict, b: dict) -> tuple[int, list[str]]:
                     notes.append(f"Nhật chủ tương sinh ({ea.title()}–{eb.title()})")
                 elif ELEMENT_CONTROLS.get(ea) == eb or ELEMENT_CONTROLS.get(eb) == ea:
                     score -= 1
-    return score, notes
+    return round(score, 2), notes
 
 
 def compat_batch(anchor: dict, candidates: list[dict]) -> list[dict]:

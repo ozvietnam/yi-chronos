@@ -20,7 +20,10 @@ from .decade_trajectory import build_trajectory
 from .hau_thien import derive_hau_thien
 from .ho_quai import derive_ho_quai
 from .hoa_cong import analyze_hoa_cong_nguyen_khi, mua_theo_tiet_khi
-from .menh_hop_cach import evaluate_menh_hop_cach
+from .menh_hop_cach import (
+    evaluate_menh_hop_cach,
+    verify_tien_thien_parity_invariant,
+)
 from .nguyen_duong import nguyen_duong_line
 from .nien_menh_dac_the import (
     evaluate_dac_the,
@@ -47,13 +50,25 @@ def _safe_call(fn, **kwargs):
         return {"_error": str(e)[:200]}
 
 
-def _compute_menh_hop_cach(birth_dt_str, tu_tru, tien_thien, nd_tien, pools, year_stem, so_tiet_khi) -> dict | None:
+def _compute_menh_hop_cach(
+    birth_dt_str,
+    tu_tru,
+    tien_thien,
+    nd_tien,
+    pools,
+    year_stem,
+    so_tiet_khi,
+    structural_trigrams: list[str] | None = None,
+) -> dict | None:
     """Helper — evaluate Mệnh Hợp Cách 10 tiêu chuẩn."""
     try:
         season = mua_theo_tiet_khi(so_tiet_khi)
-        # Nạp âm: extract from year pillar if available
+        # Nạp âm: lấy từ trụ năm nếu có, nếu thiếu (extract_tu_tru) thì tra NAP_AM_MAP.
         year_pillar = tu_tru["pillars"]["year"]
         nap_am_raw = year_pillar.get("nap_am") or year_pillar.get("element") or ""
+        if not nap_am_raw:
+            from engine.bat_tu.compatibility import NAP_AM_MAP
+            nap_am_raw = NAP_AM_MAP.get((year_pillar["stem"], year_pillar["branch"]), "")
         # Map to one of Kim/Mộc/Thủy/Hỏa/Thổ
         mang = None
         for k in ("Kim", "Mộc", "Thủy", "Hỏa", "Thổ"):
@@ -69,7 +84,7 @@ def _compute_menh_hop_cach(birth_dt_str, tu_tru, tien_thien, nd_tien, pools, yea
             birth_month_amlich = solar_to_lunar(parse_solar_string(birth_dt_str)).lunar_month
         except Exception:
             pass
-        # TC3: lời hào nguyên đường từ seed (None nếu chưa phủ → TC3 tự ghi thiếu)
+        # TC3: lời hào nguyên đường từ seed (None nếu chưa phủ → TC3 giữ 0, tuân thủ quote-or-silence).
         from .loi_hao import get_loi_hao
         loi_hao_nd = get_loi_hao(tien_thien.name_vi, nd_tien)
         result = evaluate_menh_hop_cach(
@@ -85,6 +100,8 @@ def _compute_menh_hop_cach(birth_dt_str, tu_tru, tien_thien, nd_tien, pools, yea
             birth_month_amlich=birth_month_amlich,
             mang_nap_am=mang,
             loi_hao_nd=loi_hao_nd,
+            year_stem=year_stem,
+            structural_trigrams=structural_trigrams,
         )
         return result.to_dict()
     except Exception as e:
@@ -148,6 +165,7 @@ def cast_ha_lac(
     birth_datetime_local: str,
     timezone: str = "Asia/Ho_Chi_Minh",
     gender: str = "nam",
+    birth_hour_known: bool = True,
 ) -> dict:
     """Compute Bát Tự Hà Lạc from a birth datetime."""
     if gender not in ("nam", "nữ"):
@@ -214,8 +232,28 @@ def cast_ha_lac(
                 tuoi_duong=year_stem in ("Giáp", "Bính", "Mậu", "Canh", "Nhâm"), nam_sinh=nam_sinh)
 
     all_notes = list(tien_thien.notes) + nd_tien_notes + hau_notes
+    structural_trigrams = [
+        t
+        for t in (
+            tien_thien.upper_trigram,
+            tien_thien.lower_trigram,
+            hau_thien.upper_trigram,
+            hau_thien.lower_trigram,
+            (ho_tien or {}).get("ngoai_ho_trigram"),
+            (ho_tien or {}).get("noi_ho_trigram"),
+            (ho_hau or {}).get("ngoai_ho_trigram"),
+            (ho_hau or {}).get("noi_ho_trigram"),
+        )
+        if t
+    ]
 
-    return {
+    if not verify_tien_thien_parity_invariant(tien_thien.name_vi, pools.dia_reduced):
+        raise AssertionError(
+            f"Vi phạm bất biến chẵn-lẻ Tiên Thiên Hà Lạc: "
+            f"quai={tien_thien.name_vi!r}, dia_reduced={pools.dia_reduced}"
+        )
+
+    result = {
         "method_id": METHOD_ID,
         "source_ref": SOURCE_REF,
         "birth_datetime_local": birth_datetime_local,
@@ -242,7 +280,14 @@ def cast_ha_lac(
             so_tiet_khi, tu_tru, tien_thien, hau_thien, ho_tien, ho_hau
         ),
         "menh_hop_cach": _compute_menh_hop_cach(
-            lap_la, tu_tru, tien_thien, nd_tien, pools, year_stem, so_tiet_khi
+            lap_la,
+            tu_tru,
+            tien_thien,
+            nd_tien,
+            pools,
+            year_stem,
+            so_tiet_khi,
+            structural_trigrams=structural_trigrams,
         ),
         "thoi_que": describe_thoi_cau_truc(tien_thien.name_vi, hau_thien.name_vi),
         "nien_menh_vs_que_TT": _safe_call(
@@ -269,3 +314,11 @@ def cast_ha_lac(
             "(Xuân Cang, «Tám chữ Hà Lạc», tr. 39)."
         ),
     }
+    if not birth_hour_known:
+        result["birth_hour_known"] = False
+        result["hour_uncertainty_warning"] = (
+            "Chưa xác định giờ sinh: Bát Tự Hà Lạc phụ thuộc trực tiếp vào trụ giờ "
+            "(trên lịch 150 năm, mặc định 12:00 Ngọ làm sai 89.80% quẻ Tiên Thiên và 90.67% quẻ Hậu Thiên). "
+            "Cần tìm lại giờ sinh trước khi đọc quẻ mệnh."
+        )
+    return result

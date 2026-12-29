@@ -37,15 +37,13 @@ from dataclasses import dataclass, asdict
 # TC1 — Tên quẻ tốt / xấu
 # -----------------------------------------------------------------------------
 
-# Nguồn: Xuân Cang p.49 + truyền thống
+# Nguồn: Xuân Cang p.49 + truyền thống (16 quẻ tốt phân biệt; đã bỏ bản trùng lặp "Hàm", "Phong")
 GOOD_NAME_HEXAGRAMS: frozenset[str] = frozenset({
     "Càn", "Khôn",                          # 2 quẻ gốc
     "Hàm", "Thái", "Đại Hữu",               # quẻ "hợp" mẫu
     "Đại Tráng", "Tấn", "Phong", "Phục",   # cát phổ thông
     "Đỉnh", "Tỉnh",                         # ổn định nuôi dưỡng
     "Khiêm",                                # nhún nhường được lòng
-    "Hàm",                                  # cảm ứng giao thoa
-    "Phong",                                # thịnh đại
     "Gia Nhân",                             # gia đạo
     "Tiết",                                 # tiết chế
     "Trung Phu",                            # niềm tin trong lòng
@@ -53,17 +51,40 @@ GOOD_NAME_HEXAGRAMS: frozenset[str] = frozenset({
 })
 
 BAD_NAME_HEXAGRAMS: frozenset[str] = frozenset({
-    "Truân", "Khốn", "Khuê",                # Xuân Cang nêu rõ p.49
+    "Truân", "Khốn", "Khuê",                # Xuân Cang nêu rõ p.49 ("Khuê" bất khả thi ở Tiên Thiên)
     "Bác",                                  # tan rã (trừ ngoại lệ tháng 9 nữ)
     "Bĩ",                                   # bế tắc
     "Cấu",                                  # bị ghét (Hào 1 Âm)
     "Khảm",                                 # tập Khảm — hãm sâu
     "Tốn",                                  # độn (ẩn trốn) — trừ tháng 6
-    "Cách",                                 # cách mạng động loạn
+    "Cách",                                 # cách mạng động loạn (bất khả thi ở Tiên Thiên)
     "Vô Vọng",                              # ngoại lệ TB (Xuân Cang p.49: "không xấu lắm")
     "Quải",                                 # bị ghét hào 6 Âm
     "Đồng Nhân",                            # bị ghét hào 2 Âm (phái phiệt)
 })
+
+# Bất biến toán học chẵn-lẻ Hà Đồ ở quẻ Tiên Thiên:
+# Tổng mọi số chẵn Hà Đồ của 4 Can + 4 Chi (`dia_raw ∈ [8, 68]`) luôn chẵn và
+# `DIA_THRESHOLD = 30` chẵn → `dia_reduced ∈ {1, 2, 3, 4, 6, 8}`, không bao giờ nhận
+# `{5, 7, 9}` → 4 quẻ Tiên Thiên `{Cách, Khuê, Ly, Đoài}` có tần suất chính xác bằng 0
+# trên toàn bộ 518.400 lá Bát Tự.
+PARITY_IMPOSSIBLE_DIA_REDUCED: frozenset[int] = frozenset({5, 7, 9})
+PARITY_IMPOSSIBLE_TIEN_THIEN_HEXAGRAMS: frozenset[str] = frozenset({"Cách", "Khuê", "Ly", "Đoài"})
+
+
+def verify_tien_thien_parity_invariant(
+    quai_name: str,
+    dia_reduced: int | None = None,
+) -> bool:
+    """Kiểm tra bất biến chẵn-lẻ của quẻ Tiên Thiên Hà Lạc.
+
+    Trả `False` nếu quẻ rơi vào `{Cách, Khuê, Ly, Đoài}` hoặc `dia_reduced ∈ {5, 7, 9}`.
+    """
+    if quai_name in PARITY_IMPOSSIBLE_TIEN_THIEN_HEXAGRAMS:
+        return False
+    if dia_reduced is not None and dia_reduced in PARITY_IMPOSSIBLE_DIA_REDUCED:
+        return False
+    return True
 
 
 # -----------------------------------------------------------------------------
@@ -234,10 +255,13 @@ def score_hanh_menh_vs_que(mang: str, upper_trigram: str, lower_trigram: str) ->
 # TC8 — NĐ đáng vị (Dương vị hào dương + 21 hào tốt + 14 hào xấu)
 # -----------------------------------------------------------------------------
 
-# 21 hào đáng vị (Xuân Cang p.57) — partial extract, OCR có nhiễu
+# Đủ 21 hào đáng vị trên 19 quẻ phân biệt — đối chiếu nguyên văn Bảng 17a (Xuân Cang tr. 57)
+# và bảng phụ lục in lại (tr. 599): "Đã thống kê 19 quẻ có 21 hào đáng vị".
+# Đã bổ sung 4 mục rớt OCR trước đây: ("Bĩ", 5), ("Phục", 1), ("Lâm", 4), ("Quải", 2).
 # Format: (quẻ, hào)
 HAO_DANG_VI: frozenset[tuple[str, int]] = frozenset({
     ("Cấu", 5),
+    ("Bĩ", 5),
     ("Tấn", 3),
     ("Tiết", 4),
     ("Ký Tế", 5),
@@ -251,7 +275,10 @@ HAO_DANG_VI: frozenset[tuple[str, int]] = frozenset({
     ("Hoán", 2),
     ("Đồng Nhân", 2),
     ("Khôn", 4),
+    ("Phục", 1),
     ("Lâm", 2),
+    ("Lâm", 4),
+    ("Quải", 2),
     ("Quải", 5),
     ("Kiển", 5),
 })
@@ -331,14 +358,42 @@ QUE_BI_GHET: dict[str, int] = {
 }
 
 
+def score_can_nam_hop_que(
+    year_stem: str | None,
+    upper_trigram: str,
+    lower_trigram: str,
+    structural_trigrams: list[str] | None = None,
+) -> tuple[int, str]:
+    """TC9 — Can năm sinh hợp quẻ (Thiên Nguyên Khí, Xuân Cang tr. 38 & tr. 58).
+
+    Tra quẻ ứng với Can năm qua `CAN_TO_TRIGRAM` (bảng 14b); đạt +1 khi quẻ đó
+    hiện diện trong cấu trúc Hà Lạc (`structural_trigrams`, hoặc 2 quái đơn Tiên Thiên
+    nếu caller không truyền cấu trúc đầy đủ).
+    """
+    if not year_stem:
+        return 0, "Thiếu can năm — chưa xét Thiên Nguyên Khí"
+    from .hoa_cong import CAN_TO_TRIGRAM
+    tnk_tri = CAN_TO_TRIGRAM.get(year_stem)
+    if not tnk_tri:
+        return 0, f"Can năm {year_stem} không có trong CAN_TO_TRIGRAM"
+    pool = structural_trigrams if structural_trigrams is not None else [upper_trigram, lower_trigram]
+    if tnk_tri in pool:
+        return 1, f"Can năm {year_stem} ứng quẻ {tnk_tri} hiện diện trong cấu trúc (Thiên Nguyên Khí)"
+    return 0, f"Can năm {year_stem} ứng quẻ {tnk_tri} không hiện diện trong cấu trúc"
+
+
 def score_quan_chung(source_quai: str, nguyen_duong_line: int) -> tuple[int, str]:
-    """+1 nếu quẻ có quần chúng theo + NĐ trùng hào chủ.
-    -1 nếu quẻ bị ghét."""
+    """TC10 — Quần chúng theo / bị ghét (Xuân Cang tr. 59).
+
+    +1 khi quẻ có quần chúng theo VÀ hào Nguyên Đường trùng hào chủ.
+     0 khi quẻ có quần chúng theo nhưng hào NĐ ≠ hào chủ (hoặc quẻ trung tính).
+    -1 khi quẻ thuộc nhóm bị quần chúng ghét.
+    """
     if source_quai in QUE_QUAN_CHUNG_THEO:
         hao_chu = QUE_QUAN_CHUNG_THEO[source_quai]
         if hao_chu == nguyen_duong_line:
             return 1, f"Quẻ {source_quai} = quần chúng theo + NĐ trùng hào chủ ({hao_chu}) → Mệnh công tác quần chúng tốt"
-        return 1, f"Quẻ {source_quai} = quần chúng theo (NĐ hào {nguyen_duong_line} ≠ hào chủ {hao_chu})"
+        return 0, f"Quẻ {source_quai} thuộc nhóm quần chúng theo nhưng NĐ hào {nguyen_duong_line} ≠ hào chủ {hao_chu}"
     if source_quai in QUE_BI_GHET:
         return -1, f"⚠️ Quẻ {source_quai} = quần chúng ghét"
     return 0, "Quẻ trung tính về quần chúng"
@@ -374,6 +429,8 @@ def evaluate_menh_hop_cach(
     birth_month_amlich: int | None = None,
     mang_nap_am: str | None = None,  # "Kim"|"Mộc"|"Thủy"|"Hỏa"|"Thổ"
     loi_hao_nd: dict | None = None,  # record seed lời hào của (quẻ TT, hào NĐ)
+    year_stem: str | None = None,    # Can năm sinh cho TC9 (Thiên Nguyên Khí)
+    structural_trigrams: list[str] | None = None,
 ) -> MenhHopCachResult:
     """Compute Mệnh Hợp Cách score (0-10).
 
@@ -455,9 +512,10 @@ def evaluate_menh_hop_cach(
     breakdown["tc8_dang_vi"] = {"score": s8, "reason": r8}
     total += s8
 
-    # TC9 — Can năm hợp quẻ + hợp mùa: cần CAN_TO_TRIGRAM lookup (đã có ở hoa_cong.py)
-    # Cross-ref đơn giản: nếu TNK present (đã xét ở hoa_cong) → +1
-    breakdown["tc9_can_nam"] = {"score": 0, "reason": "TODO: cross-ref TNK từ hoa_cong"}
+    # TC9 — Can năm hợp quẻ (Thiên Nguyên Khí)
+    s9, r9 = score_can_nam_hop_que(year_stem, upper_trigram, lower_trigram, structural_trigrams)
+    breakdown["tc9_can_nam"] = {"score": s9, "reason": r9}
+    total += s9
 
     # TC10 — Quần chúng
     s10, r10 = score_quan_chung(source_quai_name, nguyen_duong_line)

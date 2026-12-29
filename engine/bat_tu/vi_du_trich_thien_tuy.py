@@ -196,3 +196,116 @@ LOI_DOI_CHIEU = (
     "hay lấy hành chế ngự nhóm nhiều nhất, Nhậm Thiết Tiều hay lấy hành đang có lực trong lá để khí được thông. Vì vậy phần vượng "
     "nhược đáng tin hơn phần dụng thần; dụng thần nên đọc như một gợi ý."
 )
+
+
+# ─── Sổ đính chính phi phá hủy 19 lá sách cổ (ADR-0002) ──────────────────────
+
+import json as _json
+from functools import lru_cache as _lru_cache
+from pathlib import Path as _Path
+
+DINH_CHINH_19_LA_PATH: _Path = (
+    _Path(__file__).resolve().parents[2] / "data" / "bat_tu" / "dinh_chinh_19_la_co.json"
+)
+_PILLAR_KEYS: tuple[str, ...] = ("year", "month", "day", "hour")
+
+
+@_lru_cache(maxsize=1)
+def tai_dinh_chinh_19_la_co() -> dict:
+    """Nạp sổ đính chính phi phá hủy 19 lá Tứ Trụ in lệch (11 SVH + 8 TTT, ADR-0002)."""
+    return _json.loads(DINH_CHINH_19_LA_PATH.read_text(encoding="utf-8"))
+
+
+def _hop_le_bon_tru(pairs: list[tuple[str, str]]) -> bool:
+    from .constants import EARTHLY_BRANCHES, HEAVENLY_STEMS
+    from .nguyen_ly import can_gio_tu_ngay, can_thang_tu_nam
+
+    if any((HEAVENLY_STEMS.index(s) - EARTHLY_BRANCHES.index(b)) % 2 != 0 for s, b in pairs):
+        return False
+    (ys, _yb), (ms, mb), (ds, _db), (hs, hb) = pairs
+    return ms == can_thang_tu_nam(ys, mb) and hs == can_gio_tu_ngay(ds, hb)
+
+
+def _format_bon_tru(pairs: list[tuple[str, str]]) -> str:
+    return " | ".join(f"{s} {b}" for s, b in pairs)
+
+
+def chan_doan_la_co(bon_tru: str) -> dict:
+    """Kiểm tra tính hợp lệ toán học của 1 lá 4 trụ và tra sổ đính chính 19 lá cổ.
+
+    Rà đủ 3 bất biến:
+      - Chẵn-lẻ 60 Hoa Giáp trên từng trụ
+      - Ngũ Hổ Độn (Can Năm + Chi Tháng → Can Tháng)
+      - Ngũ Thử Độn (Can Ngày + Chi Giờ → Can Giờ)
+    Khi sai, trả danh sách mọi ứng viên sửa `Hamming = 1` thỏa mãn đồng thời 3 bất biến
+    (phi phá hủy — tuyệt đối không ghi đè văn bản gốc).
+    """
+    from .constants import EARTHLY_BRANCHES, HEAVENLY_STEMS
+    from .nguyen_ly import can_gio_tu_ngay, can_thang_tu_nam
+
+    parts = [p.strip() for p in bon_tru.split("|")]
+    if len(parts) != 4:
+        raise ValueError(f"Cần đúng 4 trụ ngăn bằng '|', nhận: {bon_tru!r}")
+    pairs: list[tuple[str, str]] = []
+    for part in parts:
+        toks = part.split()
+        if len(toks) != 2 or toks[0] not in HEAVENLY_STEMS or toks[1] not in EARTHLY_BRANCHES:
+            raise ValueError(f"Trụ không hợp lệ: {part!r}")
+        pairs.append((toks[0], toks[1]))
+
+    normalized = _format_bon_tru(pairs)
+    violations: list[str] = []
+    for idx, (s, b) in enumerate(pairs):
+        if (HEAVENLY_STEMS.index(s) - EARTHLY_BRANCHES.index(b)) % 2 != 0:
+            violations.append(f"60_giap_ty_parity_pillar_{idx}")
+    (ys, _yb), (ms, mb), (ds, _db), (hs, hb) = pairs
+    if ms != can_thang_tu_nam(ys, mb):
+        violations.append("ngu_ho_don_year_to_month")
+    if hs != can_gio_tu_ngay(ds, hb):
+        violations.append("ngu_thu_don_day_to_hour")
+
+    errata_match = None
+    if DINH_CHINH_19_LA_PATH.exists():
+        for rec in tai_dinh_chinh_19_la_co().get("records", []):
+            if rec.get("original_text_preserved") == normalized:
+                errata_match = rec
+                break
+
+    if not violations:
+        return {
+            "valid": True,
+            "normalized_chart": normalized,
+            "violations": [],
+            "hamming1_repair_candidates": [],
+            "errata_record": errata_match,
+        }
+
+    candidates: list[dict] = []
+    for idx in range(4):
+        orig_s, orig_b = pairs[idx]
+        for sc in HEAVENLY_STEMS:
+            if sc != orig_s:
+                trial = list(pairs)
+                trial[idx] = (sc, orig_b)
+                if _hop_le_bon_tru(trial):
+                    candidates.append({
+                        "edit": f"{_PILLAR_KEYS[idx]}_stem:{orig_s}->{sc}",
+                        "repaired_chart": _format_bon_tru(trial),
+                    })
+        for bc in EARTHLY_BRANCHES:
+            if bc != orig_b:
+                trial = list(pairs)
+                trial[idx] = (orig_s, bc)
+                if _hop_le_bon_tru(trial):
+                    candidates.append({
+                        "edit": f"{_PILLAR_KEYS[idx]}_branch:{orig_b}->{bc}",
+                        "repaired_chart": _format_bon_tru(trial),
+                    })
+
+    return {
+        "valid": False,
+        "normalized_chart": normalized,
+        "violations": violations,
+        "hamming1_repair_candidates": candidates,
+        "errata_record": errata_match,
+    }

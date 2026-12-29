@@ -1,0 +1,472 @@
+{
+  "schema_version": "1.0",
+  "adr_ref": "ADR-0002",
+  "non_destructive": true,
+  "description": "So dinh chinh phi pha huy 19 la Tu Tru in lech trong sach co (11 la Thieu Vi Hoa + 8 la Trich Thien Tuy) — giu nguyen van ban goc, dinh kem metadata vi pham toan hoc (60 Hoa Giap / Ngu Ho Don / Ngu Thu Don) va ung vien sua Hamming = 1.",
+  "total_errata": 19,
+  "by_book": {
+    "du-doan-tu-tru-thieu-vy-hoa": 11,
+    "trich-thien-tuy-binh-chu-nham-thiet-tieu": 8
+  },
+  "hamming1_reparable_count": 16,
+  "multi_char_corruption_count": 3,
+  "records": [
+    {
+      "id": "SVH-01",
+      "book_slug": "du-doan-tu-tru-thieu-vy-hoa",
+      "line_in_restored_md": 7330,
+      "original_text_preserved": "Bính Dần | Tân Hợi | Giáp Thân | Kỷ Tỵ",
+      "violations": [
+        "ngu_ho_don_year_to_month"
+      ],
+      "min_hamming_distance": 1,
+      "hamming1_repair_candidates": [
+        {
+          "edit": "year_stem:Bính->Nhâm",
+          "repaired_chart": "Nhâm Dần | Tân Hợi | Giáp Thân | Kỷ Tỵ"
+        },
+        {
+          "edit": "month_stem:Tân->Kỷ",
+          "repaired_chart": "Bính Dần | Kỷ Hợi | Giáp Thân | Kỷ Tỵ"
+        },
+        {
+          "edit": "month_branch:Hợi->Sửu",
+          "repaired_chart": "Bính Dần | Tân Sửu | Giáp Thân | Kỷ Tỵ"
+        },
+        {
+          "edit": "month_branch:Hợi->Mão",
+          "repaired_chart": "Bính Dần | Tân Mão | Giáp Thân | Kỷ Tỵ"
+        }
+      ],
+      "note": "Co ung vien sua 1 ky tu hop le toan hoc (phi pha huy — giu nguyen ban goc)."
+    },
+    {
+      "id": "SVH-02",
+      "book_slug": "du-doan-tu-tru-thieu-vy-hoa",
+      "line_in_restored_md": 11569,
+      "original_text_preserved": "Nhâm Tý | Quý Tỵ | Bính Thân | Ất Mão",
+      "violations": [
+        "ngu_ho_don_year_to_month",
+        "ngu_thu_don_day_to_hour"
+      ],
+      "min_hamming_distance": 2,
+      "hamming1_repair_candidates": [],
+      "note": "Loi da ky tu (>1 chu) — giu nguyen ban goc, can doi chieu ban khac."
+    },
+    {
+      "id": "SVH-03",
+      "book_slug": "du-doan-tu-tru-thieu-vy-hoa",
+      "line_in_restored_md": 15156,
+      "original_text_preserved": "Canh Thìn | Giáp Thân | Ất Tỵ | Canh Thân",
+      "violations": [
+        "ngu_thu_don_day_to_hour"
+      ],
+      "min_hamming_distance": 1,
+      "hamming1_repair_candidates": [
+        {
+          "edit": "day_stem:Ất->Quý",
+          "repaired_chart": "Canh Thìn | Giáp Thân | Quý Tỵ | Canh Thân"
+        },
+        {
+          "edit": "hour_stem:Canh->Giáp",
+          "repaired_chart": "Canh Thìn | Giáp Thân | Ất Tỵ | Giáp Thân"
+        },
+        {
+          "edit": "hour_branch:Thân->Thìn",
+          "repaired_chart": "Canh Thìn | Giáp Thân | Ất Tỵ | Canh Thìn"
+        }
+      ],
+      "note": "Co ung vien sua 1 ky tu hop le toan hoc (phi pha huy — giu nguyen ban goc)."
+    },
+    {
+      "id": "SVH-04",
+      "book_slug": "du-doan-tu-tru-thieu-vy-hoa",
+      "line_in_restored_md": 15769,
+      "original_text_preserved": "Ất Mùi | Ất Mùi | Ất Mão | Kỷ Mão",
+      "violations": [
+        "ngu_ho_don_year_to_month"
+      ],
+      "min_hamming_distance": 1,
+      "hamming1_repair_candidates": [
+        {
+          "edit": "year_stem:Ất->Tân",
+          "repaired_chart": "Tân Mùi | Ất Mùi | Ất Mão | Kỷ Mão"
+        },
+        {
+          "edit": "month_stem:Ất->Quý",
+          "repaired_chart": "Ất Mùi | Quý Mùi | Ất Mão | Kỷ Mão"
+        },
+        {
+          "edit": "month_branch:Mùi->Dậu",
+          "repaired_chart": "Ất Mùi | Ất Dậu | Ất Mão | Kỷ Mão"
+        }
+      ],
+      "note": "Co ung vien sua 1 ky tu hop le toan hoc (phi pha huy — giu nguyen ban goc)."
+    },
+    {
+      "id": "SVH-05",
+      "book_slug": "du-doan-tu-tru-thieu-vy-hoa",
+      "line_in_restored_md": 15821,
+      "original_text_preserved": "Ất Mão | Bính Tý | Đinh Tuất | Canh Thìn",
+      "violations": [
+        "60_giap_ty_parity_pillar_2",
+        "ngu_ho_don_year_to_month",
+        "ngu_thu_don_day_to_hour"
+      ],
+      "min_hamming_distance": 2,
+      "hamming1_repair_candidates": [],
+      "note": "Loi da ky tu (>1 chu) — giu nguyen ban goc, can doi chieu ban khac."
+    },
+    {
+      "id": "SVH-06",
+      "book_slug": "du-doan-tu-tru-thieu-vy-hoa",
+      "line_in_restored_md": 15958,
+      "original_text_preserved": "Kỷ Sửu | Kỷ Tỵ | Tân Hợi | Nhâm Hợi",
+      "violations": [
+        "60_giap_ty_parity_pillar_3",
+        "ngu_thu_don_day_to_hour"
+      ],
+      "min_hamming_distance": 1,
+      "hamming1_repair_candidates": [
+        {
+          "edit": "hour_stem:Nhâm->Kỷ",
+          "repaired_chart": "Kỷ Sửu | Kỷ Tỵ | Tân Hợi | Kỷ Hợi"
+        },
+        {
+          "edit": "hour_branch:Hợi->Thìn",
+          "repaired_chart": "Kỷ Sửu | Kỷ Tỵ | Tân Hợi | Nhâm Thìn"
+        }
+      ],
+      "note": "Co ung vien sua 1 ky tu hop le toan hoc (phi pha huy — giu nguyen ban goc)."
+    },
+    {
+      "id": "SVH-07",
+      "book_slug": "du-doan-tu-tru-thieu-vy-hoa",
+      "line_in_restored_md": 15970,
+      "original_text_preserved": "Quý Mão | Kỷ Mùi | Bính Tỵ | Giáp Ngọ",
+      "violations": [
+        "60_giap_ty_parity_pillar_2"
+      ],
+      "min_hamming_distance": 1,
+      "hamming1_repair_candidates": [
+        {
+          "edit": "day_stem:Bính->Tân",
+          "repaired_chart": "Quý Mão | Kỷ Mùi | Tân Tỵ | Giáp Ngọ"
+        },
+        {
+          "edit": "day_branch:Tỵ->Tý",
+          "repaired_chart": "Quý Mão | Kỷ Mùi | Bính Tý | Giáp Ngọ"
+        },
+        {
+          "edit": "day_branch:Tỵ->Dần",
+          "repaired_chart": "Quý Mão | Kỷ Mùi | Bính Dần | Giáp Ngọ"
+        },
+        {
+          "edit": "day_branch:Tỵ->Thìn",
+          "repaired_chart": "Quý Mão | Kỷ Mùi | Bính Thìn | Giáp Ngọ"
+        },
+        {
+          "edit": "day_branch:Tỵ->Ngọ",
+          "repaired_chart": "Quý Mão | Kỷ Mùi | Bính Ngọ | Giáp Ngọ"
+        },
+        {
+          "edit": "day_branch:Tỵ->Thân",
+          "repaired_chart": "Quý Mão | Kỷ Mùi | Bính Thân | Giáp Ngọ"
+        },
+        {
+          "edit": "day_branch:Tỵ->Tuất",
+          "repaired_chart": "Quý Mão | Kỷ Mùi | Bính Tuất | Giáp Ngọ"
+        }
+      ],
+      "note": "Co ung vien sua 1 ky tu hop le toan hoc (phi pha huy — giu nguyen ban goc)."
+    },
+    {
+      "id": "SVH-08",
+      "book_slug": "du-doan-tu-tru-thieu-vy-hoa",
+      "line_in_restored_md": 16422,
+      "original_text_preserved": "Canh Ngọ | Đinh Tuất | Quý Sửu | Mậu Ngọ",
+      "violations": [
+        "60_giap_ty_parity_pillar_1",
+        "ngu_ho_don_year_to_month"
+      ],
+      "min_hamming_distance": 1,
+      "hamming1_repair_candidates": [
+        {
+          "edit": "month_stem:Đinh->Bính",
+          "repaired_chart": "Canh Ngọ | Bính Tuất | Quý Sửu | Mậu Ngọ"
+        },
+        {
+          "edit": "month_branch:Tuất->Hợi",
+          "repaired_chart": "Canh Ngọ | Đinh Hợi | Quý Sửu | Mậu Ngọ"
+        }
+      ],
+      "note": "Co ung vien sua 1 ky tu hop le toan hoc (phi pha huy — giu nguyen ban goc)."
+    },
+    {
+      "id": "SVH-09",
+      "book_slug": "du-doan-tu-tru-thieu-vy-hoa",
+      "line_in_restored_md": 17148,
+      "original_text_preserved": "Kỷ Dậu | Ất Hợi | Mậu Tuất | Kỷ Mão",
+      "violations": [
+        "ngu_thu_don_day_to_hour"
+      ],
+      "min_hamming_distance": 1,
+      "hamming1_repair_candidates": [
+        {
+          "edit": "day_stem:Mậu->Canh",
+          "repaired_chart": "Kỷ Dậu | Ất Hợi | Canh Tuất | Kỷ Mão"
+        },
+        {
+          "edit": "hour_stem:Kỷ->Ất",
+          "repaired_chart": "Kỷ Dậu | Ất Hợi | Mậu Tuất | Ất Mão"
+        },
+        {
+          "edit": "hour_branch:Mão->Mùi",
+          "repaired_chart": "Kỷ Dậu | Ất Hợi | Mậu Tuất | Kỷ Mùi"
+        }
+      ],
+      "note": "Co ung vien sua 1 ky tu hop le toan hoc (phi pha huy — giu nguyen ban goc)."
+    },
+    {
+      "id": "SVH-10",
+      "book_slug": "du-doan-tu-tru-thieu-vy-hoa",
+      "line_in_restored_md": 17154,
+      "original_text_preserved": "Đinh Tỵ | Nhâm Tỵ | Bính Ngọ | Kỷ Hợi",
+      "violations": [
+        "60_giap_ty_parity_pillar_1",
+        "ngu_ho_don_year_to_month"
+      ],
+      "min_hamming_distance": 1,
+      "hamming1_repair_candidates": [
+        {
+          "edit": "month_stem:Nhâm->Ất",
+          "repaired_chart": "Đinh Tỵ | Ất Tỵ | Bính Ngọ | Kỷ Hợi"
+        },
+        {
+          "edit": "month_branch:Tỵ->Tý",
+          "repaired_chart": "Đinh Tỵ | Nhâm Tý | Bính Ngọ | Kỷ Hợi"
+        },
+        {
+          "edit": "month_branch:Tỵ->Dần",
+          "repaired_chart": "Đinh Tỵ | Nhâm Dần | Bính Ngọ | Kỷ Hợi"
+        }
+      ],
+      "note": "Co ung vien sua 1 ky tu hop le toan hoc (phi pha huy — giu nguyen ban goc)."
+    },
+    {
+      "id": "SVH-11",
+      "book_slug": "du-doan-tu-tru-thieu-vy-hoa",
+      "line_in_restored_md": 17176,
+      "original_text_preserved": "Canh Tuất | Bính Tuất | Ất Dậu | Ất Tỵ",
+      "violations": [
+        "ngu_thu_don_day_to_hour"
+      ],
+      "min_hamming_distance": 1,
+      "hamming1_repair_candidates": [
+        {
+          "edit": "day_stem:Ất->Đinh",
+          "repaired_chart": "Canh Tuất | Bính Tuất | Đinh Dậu | Ất Tỵ"
+        },
+        {
+          "edit": "hour_stem:Ất->Tân",
+          "repaired_chart": "Canh Tuất | Bính Tuất | Ất Dậu | Tân Tỵ"
+        },
+        {
+          "edit": "hour_branch:Tỵ->Dậu",
+          "repaired_chart": "Canh Tuất | Bính Tuất | Ất Dậu | Ất Dậu"
+        }
+      ],
+      "note": "Co ung vien sua 1 ky tu hop le toan hoc (phi pha huy — giu nguyen ban goc)."
+    },
+    {
+      "id": "TTT-01",
+      "book_slug": "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+      "line_in_restored_md": 2448,
+      "original_text_preserved": "Kỷ Tý | Mậu Thìn | Đinh Mão | Bính Dần",
+      "violations": [
+        "60_giap_ty_parity_pillar_0",
+        "ngu_thu_don_day_to_hour"
+      ],
+      "min_hamming_distance": 2,
+      "hamming1_repair_candidates": [],
+      "note": "Loi da ky tu (>1 chu) — giu nguyen ban goc, can doi chieu ban khac."
+    },
+    {
+      "id": "TTT-02",
+      "book_slug": "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+      "line_in_restored_md": 3781,
+      "original_text_preserved": "Giáp Thân | Bính Tỵ | Canh Thìn | Mậu Dần",
+      "violations": [
+        "60_giap_ty_parity_pillar_1",
+        "ngu_ho_don_year_to_month"
+      ],
+      "min_hamming_distance": 1,
+      "hamming1_repair_candidates": [
+        {
+          "edit": "month_stem:Bính->Kỷ",
+          "repaired_chart": "Giáp Thân | Kỷ Tỵ | Canh Thìn | Mậu Dần"
+        },
+        {
+          "edit": "month_branch:Tỵ->Tý",
+          "repaired_chart": "Giáp Thân | Bính Tý | Canh Thìn | Mậu Dần"
+        },
+        {
+          "edit": "month_branch:Tỵ->Dần",
+          "repaired_chart": "Giáp Thân | Bính Dần | Canh Thìn | Mậu Dần"
+        }
+      ],
+      "note": "Co ung vien sua 1 ky tu hop le toan hoc (phi pha huy — giu nguyen ban goc)."
+    },
+    {
+      "id": "TTT-03",
+      "book_slug": "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+      "line_in_restored_md": 3786,
+      "original_text_preserved": "Kỷ Dậu | Bính Tỵ | Canh Thìn | Giáp Thân",
+      "violations": [
+        "60_giap_ty_parity_pillar_1",
+        "ngu_ho_don_year_to_month"
+      ],
+      "min_hamming_distance": 1,
+      "hamming1_repair_candidates": [
+        {
+          "edit": "month_stem:Bính->Kỷ",
+          "repaired_chart": "Kỷ Dậu | Kỷ Tỵ | Canh Thìn | Giáp Thân"
+        },
+        {
+          "edit": "month_branch:Tỵ->Tý",
+          "repaired_chart": "Kỷ Dậu | Bính Tý | Canh Thìn | Giáp Thân"
+        },
+        {
+          "edit": "month_branch:Tỵ->Dần",
+          "repaired_chart": "Kỷ Dậu | Bính Dần | Canh Thìn | Giáp Thân"
+        }
+      ],
+      "note": "Co ung vien sua 1 ky tu hop le toan hoc (phi pha huy — giu nguyen ban goc)."
+    },
+    {
+      "id": "TTT-04",
+      "book_slug": "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+      "line_in_restored_md": 5013,
+      "original_text_preserved": "Ất Hợi | Quý Dậu | Giáp Thìn | Bính Dần",
+      "violations": [
+        "ngu_ho_don_year_to_month"
+      ],
+      "min_hamming_distance": 1,
+      "hamming1_repair_candidates": [
+        {
+          "edit": "year_stem:Ất->Kỷ",
+          "repaired_chart": "Kỷ Hợi | Quý Dậu | Giáp Thìn | Bính Dần"
+        },
+        {
+          "edit": "month_stem:Quý->Ất",
+          "repaired_chart": "Ất Hợi | Ất Dậu | Giáp Thìn | Bính Dần"
+        },
+        {
+          "edit": "month_branch:Dậu->Mùi",
+          "repaired_chart": "Ất Hợi | Quý Mùi | Giáp Thìn | Bính Dần"
+        }
+      ],
+      "note": "Co ung vien sua 1 ky tu hop le toan hoc (phi pha huy — giu nguyen ban goc)."
+    },
+    {
+      "id": "TTT-05",
+      "book_slug": "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+      "line_in_restored_md": 5734,
+      "original_text_preserved": "Đinh Mão | Bính Dần | Tân Hợi | Canh Dần",
+      "violations": [
+        "ngu_ho_don_year_to_month"
+      ],
+      "min_hamming_distance": 1,
+      "hamming1_repair_candidates": [
+        {
+          "edit": "year_stem:Đinh->Kỷ",
+          "repaired_chart": "Kỷ Mão | Bính Dần | Tân Hợi | Canh Dần"
+        },
+        {
+          "edit": "month_stem:Bính->Nhâm",
+          "repaired_chart": "Đinh Mão | Nhâm Dần | Tân Hợi | Canh Dần"
+        },
+        {
+          "edit": "month_branch:Dần->Ngọ",
+          "repaired_chart": "Đinh Mão | Bính Ngọ | Tân Hợi | Canh Dần"
+        }
+      ],
+      "note": "Co ung vien sua 1 ky tu hop le toan hoc (phi pha huy — giu nguyen ban goc)."
+    },
+    {
+      "id": "TTT-06",
+      "book_slug": "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+      "line_in_restored_md": 6251,
+      "original_text_preserved": "Đinh Hợi | Nhâm Dần | Giáp Tuất | Nhâm Dần",
+      "violations": [
+        "ngu_thu_don_day_to_hour"
+      ],
+      "min_hamming_distance": 1,
+      "hamming1_repair_candidates": [
+        {
+          "edit": "day_stem:Giáp->Nhâm",
+          "repaired_chart": "Đinh Hợi | Nhâm Dần | Nhâm Tuất | Nhâm Dần"
+        },
+        {
+          "edit": "hour_stem:Nhâm->Bính",
+          "repaired_chart": "Đinh Hợi | Nhâm Dần | Giáp Tuất | Bính Dần"
+        },
+        {
+          "edit": "hour_branch:Dần->Thân",
+          "repaired_chart": "Đinh Hợi | Nhâm Dần | Giáp Tuất | Nhâm Thân"
+        }
+      ],
+      "note": "Co ung vien sua 1 ky tu hop le toan hoc (phi pha huy — giu nguyen ban goc)."
+    },
+    {
+      "id": "TTT-07",
+      "book_slug": "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+      "line_in_restored_md": 7073,
+      "original_text_preserved": "Mậu Thìn | Ất Mão | Kỷ Mão | Bính Thìn",
+      "violations": [
+        "ngu_thu_don_day_to_hour"
+      ],
+      "min_hamming_distance": 1,
+      "hamming1_repair_candidates": [
+        {
+          "edit": "day_stem:Kỷ->Quý",
+          "repaired_chart": "Mậu Thìn | Ất Mão | Quý Mão | Bính Thìn"
+        },
+        {
+          "edit": "hour_stem:Bính->Mậu",
+          "repaired_chart": "Mậu Thìn | Ất Mão | Kỷ Mão | Mậu Thìn"
+        },
+        {
+          "edit": "hour_branch:Thìn->Dần",
+          "repaired_chart": "Mậu Thìn | Ất Mão | Kỷ Mão | Bính Dần"
+        }
+      ],
+      "note": "Co ung vien sua 1 ky tu hop le toan hoc (phi pha huy — giu nguyen ban goc)."
+    },
+    {
+      "id": "TTT-08",
+      "book_slug": "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+      "line_in_restored_md": 7088,
+      "original_text_preserved": "Nhâm Thìn | Kỷ Dậu | Quý Mão | Kỷ Mão",
+      "violations": [
+        "ngu_thu_don_day_to_hour"
+      ],
+      "min_hamming_distance": 1,
+      "hamming1_repair_candidates": [
+        {
+          "edit": "day_stem:Quý->Ất",
+          "repaired_chart": "Nhâm Thìn | Kỷ Dậu | Ất Mão | Kỷ Mão"
+        },
+        {
+          "edit": "hour_stem:Kỷ->Ất",
+          "repaired_chart": "Nhâm Thìn | Kỷ Dậu | Quý Mão | Ất Mão"
+        },
+        {
+          "edit": "hour_branch:Mão->Mùi",
+          "repaired_chart": "Nhâm Thìn | Kỷ Dậu | Quý Mão | Kỷ Mùi"
+        }
+      ],
+      "note": "Co ung vien sua 1 ky tu hop le toan hoc (phi pha huy — giu nguyen ban goc)."
+    }
+  ]
+}
