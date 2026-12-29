@@ -1,0 +1,472 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Chạy trước 100% lá số user đã đăng ký, phản biện 4 lớp và lưu sẵn vào ngăn riêng từng user.
+
+Đặc điểm an toàn bắt buộc:
+- Không bao giờ sửa/xóa bảng gốc `users` hoặc `user_persons`.
+- Khi bật `--save-publications`, bắt buộc bật kèm `--backup-first` để sao lưu nguyên tử
+  `users.sqlite3` bằng `sqlite3.Connection.backup()` và kiểm `PRAGMA integrity_check`.
+- Lưu tách biệt vào `{pub_root}/u{user_id}/{safe_pk}/trang_hoi_tu_v2/` + ghi `user_publications`
+  và `user_castings` gắn `algo_version` + `verdict` (`4L_PASS` / `4L_FAIL`).
+- Kiểm khóa cô lập Owner-Only (User A tuyệt đối không đọc được ngăn của User B).
+- Báo cáo phản biện tổng hợp đầu ra hoàn toàn ẩn danh (**Zero-PII**).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sqlite3
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Callable, Mapping, Optional
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from engine.cross_paradigm.ban_hoi_tu_1_trang import build_ban_hoi_tu_1_trang
+from engine.cross_paradigm.phan_bien_ket_qua_user import phan_bien_4_lop
+from engine.tu_vi.from_birth import cast_la_so_from_birth, tuoi_mu
+
+PUB_TYPE = "trang_hoi_tu_v2"
+ALGO_VERSION = "trang_hoi_tu_v2_4layer_1.0"
+_SAFE_PK_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+_BIRTH_ISO_RE = re.compile(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2})?$")
+
+
+def sanitize_person_key(person_key: str) -> str:
+    """Chặn path traversal và ký tự nguy hiểm trong `person_key`."""
+    pk = str(person_key or "").strip()
+    if not _SAFE_PK_RE.fullmatch(pk) or ".." in pk:
+        raise ValueError(f"person_key không hợp lệ / không an toàn: {person_key!r}")
+    return pk
+
+
+def _atomic_write_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def atomic_sqlite_backup(db_path: Path, backup_dir: Path) -> Path:
+    """Sao lưu nguyên tử SQLite và kiểm toàn vẹn trước khi ghi."""
+    if not db_path.exists():
+        raise FileNotFoundError(f"Không tìm thấy DB: {db_path}")
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    dst = backup_dir / f"{db_path.stem}.backup_{ts}.sqlite3"
+    src_con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    dst_con = sqlite3.connect(str(dst))
+    try:
+        src_con.backup(dst_con)
+        check = dst_con.execute("PRAGMA integrity_check").fetchone()
+        if not check or check[0] != "ok":
+            raise RuntimeError(f"Bản sao lưu hỏng integrity_check: {check}")
+    finally:
+        dst_con.close()
+        src_con.close()
+    return dst
+
+
+def _is_valid_birth(val: Any) -> bool:
+    if not isinstance(val, str):
+        return False
+    s = val.strip()
+    if not _BIRTH_ISO_RE.match(s):
+        return False
+    try:
+        datetime.fromisoformat(s.replace(" ", "T"))
+        return True
+    except ValueError:
+        return False
+
+
+def _load_active_profiles(db_path: Path) -> tuple[list[dict[str, Any]], int]:
+    """Đọc chỉ-đọc toàn bộ `users.is_suspended=0` × `user_persons` có giờ sinh hợp lệ."""
+    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    con.row_factory = sqlite3.Row
+    try:
+        suspended_skipped = con.execute(
+            "SELECT COUNT(*) FROM user_persons p JOIN users u ON u.user_id = p.user_id "
+            "WHERE COALESCE(u.is_suspended, 0) != 0"
+        ).fetchone()[0]
+        rows = con.execute(
+            """
+            SELECT u.user_id, p.person_key, p.gender, p.birth_datetime_local,
+                   p.timezone, p.birth_place
+            FROM user_persons p
+            JOIN users u ON u.user_id = p.user_id
+            WHERE COALESCE(u.is_suspended, 0) = 0
+            ORDER BY u.user_id ASC, p.id ASC
+            """
+        ).fetchall()
+    finally:
+        con.close()
+
+    valid: list[dict[str, Any]] = []
+    for r in rows:
+        b = (r["birth_datetime_local"] or "").strip()
+        if not _is_valid_birth(b):
+            continue
+        valid.append({
+            "user_id": int(r["user_id"]),
+            "person_key": str(r["person_key"]),
+            "gender": "nữ" if str(r["gender"] or "").strip().lower() in ("nữ", "nu", "female", "f") else "nam",
+            "birth_datetime_local": b.replace(" ", "T"),
+            "timezone": str(r["timezone"] or "Asia/Ho_Chi_Minh").strip() or "Asia/Ho_Chi_Minh",
+            "birth_place": r["birth_place"],
+        })
+    return valid, int(suspended_skipped)
+
+
+def _compute_profile_bundle(
+    profile: Mapping[str, Any],
+    *,
+    case_id: str,
+    as_of: Optional[str],
+    zi_convention: str,
+) -> dict[str, Any]:
+    """Tính kết quả đa phái (tự dùng `trang_hoi_tu.py` nếu có trên nhánh, ngược lại dùng `ban_hoi_tu_1_trang.py`)."""
+    bdt = profile["birth_datetime_local"]
+    tz = profile["timezone"]
+    gender = profile["gender"]
+    from engine.bat_tu import cast_bat_tu
+
+    bat_tu_state = cast_bat_tu(birth_datetime_local=bdt, timezone=tz, gender=gender)
+    la_so = cast_la_so_from_birth(
+        birth_datetime_local=bdt,
+        timezone=tz,
+        gender=gender,
+        early_zi=(False if zi_convention == "late" else True),
+    )
+
+    payload: dict[str, Any]
+    engine_used = "ban_hoi_tu_1_trang"
+    try:
+        from engine.cross_paradigm.trang_hoi_tu import build_trang_hoi_tu  # type: ignore
+
+        payload = build_trang_hoi_tu(
+            case_label=case_id,
+            birth_datetime_local=bdt,
+            gender=gender,
+            timezone=tz,
+            zi_convention=zi_convention,
+        )
+        engine_used = "trang_hoi_tu_v2"
+    except ImportError:
+        payload = build_ban_hoi_tu_1_trang(
+            case_label=case_id,
+            bat_tu_state=bat_tu_state,
+            la_so=la_so,
+        )
+        if "T23:" in bdt:
+            from engine.tu_vi.song_la_gio_ty import dung_song_la_da_ty
+
+            sl = dung_song_la_da_ty(birth_datetime_local=bdt, gender=gender, timezone=tz)
+            payload["active_convention"] = {
+                "is_early_zi_window": True,
+                "requested": zi_convention,
+                "selected": "late" if zi_convention == "late" else "early",
+                "la_a_summary": sl["la_a"]["tu_vi_branch"],
+                "la_b_summary": sl["la_b"]["tu_vi_branch"],
+                "note_vi": "Khung 23:00–23:59 có 2 quy ước ngày âm hợp lệ; đã dựng đối chiếu Song Lá.",
+            }
+
+    payload.setdefault("tuoi_mu", tuoi_mu(bdt, luc_xem=as_of, timezone=tz))
+    return {
+        "case_id": case_id,
+        "user_id": profile["user_id"],
+        "person_key": profile["person_key"],
+        "birth_datetime_local": bdt,
+        "gender": gender,
+        "timezone": tz,
+        "as_of": as_of,
+        "engine_used": engine_used,
+        "tu_vi_state": la_so,
+        "bat_tu_state": bat_tu_state,
+        "payload": payload,
+    }
+
+
+def _render_markdown(payload: Mapping[str, Any], critique: Mapping[str, Any]) -> str:
+    lines = [
+        f"# Trang Hội Tụ ({payload.get('case_label', 'ho_so')})",
+        "",
+        f"- **Phiên bản thuật toán:** `{ALGO_VERSION}`",
+        f"- **Kết luận Phản biện 4 lớp:** `{critique['critique_verdict']}`",
+        f"- **Nguyên tắc:** {payload.get('paradigm_guard', '')}",
+        "",
+        "## 3 Hành động thực tế",
+    ]
+    acts = payload.get("hanh_dong_thuc_te") or payload.get("actions") or []
+    for a in acts:
+        lines.append(f"- **{a.get('so', '?')}. {a.get('can_cu_phai', '')}:** Nên: {a.get('viec_nen_lam', '')} | Tránh: {a.get('viec_nen_tranh', '')}")
+    return "\n".join(lines) + "\n"
+
+
+def _save_user_publication_and_casting(
+    con: sqlite3.Connection,
+    *,
+    pub_root: Path,
+    base_dir_rel_root: Path,
+    record: Mapping[str, Any],
+    critique: Mapping[str, Any],
+) -> dict[str, Any]:
+    uid = int(record["user_id"])
+    safe_pk = sanitize_person_key(record["person_key"])
+    pub_root_resolved = pub_root.resolve()
+    target_dir = (pub_root_resolved / f"u{uid}" / safe_pk / PUB_TYPE).resolve()
+    if not target_dir.is_relative_to(pub_root_resolved):
+        raise PermissionError("Từ chối ghi ngoài thư mục user_publications.")
+
+    data_text = json.dumps(record["payload"], ensure_ascii=False, indent=2)
+    critique_text = json.dumps(critique, ensure_ascii=False, indent=2)
+    md_text = _render_markdown(record["payload"], critique)
+    meta = {
+        "user_id": uid,
+        "person_key": safe_pk,
+        "pub_type": PUB_TYPE,
+        "algo_version": ALGO_VERSION,
+        "engine_used": record["engine_used"],
+        "critique_verdict": critique["critique_verdict"],
+        "generated_at": int(time.time()),
+    }
+    _atomic_write_text(target_dir / "data.json", data_text)
+    _atomic_write_text(target_dir / "critique.json", critique_text)
+    _atomic_write_text(target_dir / "output.md", md_text)
+    _atomic_write_text(target_dir / "meta.json", json.dumps(meta, ensure_ascii=False, indent=2))
+
+    try:
+        file_dir_rel = str(target_dir.relative_to(base_dir_rel_root.resolve()))
+    except ValueError:
+        file_dir_rel = f"data/user_publications/u{uid}/{safe_pk}/{PUB_TYPE}"
+
+    now = int(time.time())
+    formats = json.dumps({"json": "data.json", "md": "output.md", "critique": "critique.json", "meta": "meta.json"})
+    existing = con.execute(
+        "SELECT id FROM user_publications WHERE user_id=? AND person_key=? AND pub_type=?",
+        (uid, safe_pk, PUB_TYPE),
+    ).fetchone()
+    if existing:
+        con.execute(
+            """UPDATE user_publications SET
+               title=?, file_dir=?, formats=?, total_chars=?, cost_usd=0,
+               provider='local_engine', model='0_llm', version=?, generated_at=?, status='active', notes=?
+               WHERE id=?""",
+            ("Trang Hội Tụ đa phái (đã phản biện 4 lớp)", file_dir_rel, formats, len(data_text),
+             ALGO_VERSION, now, critique["critique_verdict"], existing[0]),
+        )
+    else:
+        con.execute(
+            """INSERT INTO user_publications
+               (user_id, person_key, pub_type, title, file_dir, formats,
+                total_chars, cost_usd, provider, model, version, generated_at, status, notes)
+               VALUES (?, ?, ?, ?, ?, ?, ?, 0, 'local_engine', '0_llm', ?, ?, 'active', ?)""",
+            (uid, safe_pk, PUB_TYPE, "Trang Hội Tụ đa phái (đã phản biện 4 lớp)", file_dir_rel,
+             formats, len(data_text), ALGO_VERSION, now, critique["critique_verdict"]),
+        )
+
+    input_digest = hashlib.sha256(f"{uid}|{safe_pk}|{record['birth_datetime_local']}|{record['gender']}".encode("utf-8")).hexdigest()[:16]
+    con.execute(
+        """INSERT INTO user_castings
+           (user_id, method, subject_person_key, question, input_json, result_json,
+            verdict, tags, note, algo_version, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        (
+            uid,
+            PUB_TYPE,
+            safe_pk,
+            "Trang Hội Tụ tổng hợp đa phái",
+            json.dumps({"input_digest": input_digest, "timezone": record["timezone"]}, ensure_ascii=False),
+            data_text,
+            critique["critique_verdict"],
+            "precomputed,trang_hoi_tu,4layer_critique",
+            f"critique_verdict={critique['critique_verdict']}",
+            ALGO_VERSION,
+            now,
+        ),
+    )
+    return {"user_id": uid, "person_key": safe_pk, "file_dir": file_dir_rel, "verdict": critique["critique_verdict"]}
+
+
+def read_owner_publication(
+    db_path: Path,
+    pub_root: Path,
+    *,
+    requester_user_id: int,
+    target_user_id: int,
+    person_key: str,
+    pub_type: str = PUB_TYPE,
+) -> dict[str, Any]:
+    """Đọc ấn phẩm với khóa cô lập Owner-Only nghiêm ngặt."""
+    if int(requester_user_id) != int(target_user_id):
+        raise PermissionError("Owner-Only: user không được phép đọc ngăn dữ liệu của user khác.")
+    safe_pk = sanitize_person_key(person_key)
+    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        row = con.execute(
+            "SELECT user_id, file_dir, notes FROM user_publications "
+            "WHERE user_id=? AND person_key=? AND pub_type=? AND status='active'",
+            (int(target_user_id), safe_pk, pub_type),
+        ).fetchone()
+    finally:
+        con.close()
+    if not row or int(row[0]) != int(requester_user_id):
+        raise PermissionError("Owner-Only: không tìm thấy ấn phẩm thuộc sở hữu tài khoản này.")
+    if f"u{int(requester_user_id)}/{safe_pk}/{pub_type}" not in str(row[1]).replace("\\", "/"):
+        raise PermissionError("Owner-Only: đường dẫn ấn phẩm không khớp namespace sở hữu.")
+    data_path = (pub_root.resolve() / f"u{int(requester_user_id)}" / safe_pk / pub_type / "data.json").resolve()
+    if not data_path.is_relative_to(pub_root.resolve()) or not data_path.exists():
+        raise FileNotFoundError("Không tìm thấy tệp data.json của ấn phẩm.")
+    return json.loads(data_path.read_text(encoding="utf-8"))
+
+
+def verify_owner_isolation(
+    db_path: Path,
+    pub_root: Path,
+    saved: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Kiểm chéo mọi cặp (user_a, user_b): đọc đúng chủ thì đạt, đọc chéo phải ném `PermissionError`."""
+    all_uids = sorted({int(x["user_id"]) for x in saved})
+    owner_ok = 0
+    cross_blocked = 0
+    for item in saved:
+        uid = int(item["user_id"])
+        pk = item["person_key"]
+        read_owner_publication(db_path, pub_root, requester_user_id=uid, target_user_id=uid, person_key=pk)
+        owner_ok += 1
+        for other_uid in all_uids:
+            if other_uid == uid:
+                continue
+            try:
+                read_owner_publication(db_path, pub_root, requester_user_id=other_uid, target_user_id=uid, person_key=pk)
+                raise AssertionError(f"RÒ RỈ CÔ LẬP: u{other_uid} đọc được của u{uid}/{pk}!")
+            except PermissionError:
+                cross_blocked += 1
+    return {"passed": True, "owner_reads_ok": owner_ok, "cross_user_denied": cross_blocked}
+
+
+def run_pipeline(
+    *,
+    db_path: Path,
+    pub_root: Path,
+    backup_dir: Path,
+    report_path: Optional[Path] = None,
+    backup_first: bool = False,
+    save_publications: bool = False,
+    strict_gate: bool = False,
+    as_of: Optional[str] = None,
+    zi_convention: str = "auto",
+    record_transform: Optional[Callable[[list[dict[str, Any]]], list[dict[str, Any]]]] = None,
+    layer4_judge_fn: Optional[Callable[[dict[str, Any]], Mapping[str, Any]]] = None,
+) -> dict[str, Any]:
+    if save_publications and not backup_first:
+        raise RuntimeError("CẤM ghi DB khi chưa bật `--backup-first` (yêu cầu sao lưu nguyên tử trước khi ghi).")
+
+    backup_path: Optional[Path] = None
+    if backup_first:
+        backup_path = atomic_sqlite_backup(db_path, backup_dir)
+
+    profiles, suspended_skipped = _load_active_profiles(db_path)
+    records = [
+        _compute_profile_bundle(p, case_id=f"case_{i + 1:03d}", as_of=as_of, zi_convention=zi_convention)
+        for i, p in enumerate(profiles)
+    ]
+    if record_transform is not None:
+        records = record_transform(records)
+
+    critique_report = phan_bien_4_lop(records, layer4_judge_fn=layer4_judge_fn)
+    crit_by_id = {c["case_id"]: c for c in critique_report["records"]}
+
+    saved: list[dict[str, Any]] = []
+    skipped_failed: list[str] = []
+    if save_publications:
+        con = sqlite3.connect(str(db_path))
+        try:
+            for rec in records:
+                crit = crit_by_id[rec["case_id"]]
+                if strict_gate and crit["verdict"] != "PASS":
+                    skipped_failed.append(rec["case_id"])
+                    continue
+                saved.append(
+                    _save_user_publication_and_casting(
+                        con,
+                        pub_root=pub_root,
+                        base_dir_rel_root=REPO_ROOT,
+                        record=rec,
+                        critique=crit,
+                    )
+                )
+            con.commit()
+        finally:
+            con.close()
+
+    isolation = verify_owner_isolation(db_path, pub_root, saved) if saved else {"passed": True, "owner_reads_ok": 0, "cross_user_denied": 0}
+
+    summary = {
+        "schema_version": "precompute_critique_report_v1",
+        "zero_pii": True,
+        "algo_version": ALGO_VERSION,
+        "backup_created": bool(backup_path),
+        "active_profiles_scanned": len(records),
+        "suspended_persons_skipped": suspended_skipped,
+        "saved_count": len(saved),
+        "skipped_failed_case_ids": skipped_failed,
+        "isolation_check": isolation,
+        "critique": critique_report,
+    }
+    if report_path is not None:
+        _atomic_write_text(report_path, json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
+    return summary
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Chạy trước 100% lá số user đăng ký + phản biện 4 lớp (Zero-PII)")
+    parser.add_argument("--db-path", type=Path, default=REPO_ROOT / "data/yi_users/users.sqlite3")
+    parser.add_argument("--pub-root", type=Path, default=REPO_ROOT / "data/user_publications")
+    parser.add_argument("--backup-dir", type=Path, default=REPO_ROOT / "data/yi_users/backups")
+    parser.add_argument("--report-path", type=Path, default=REPO_ROOT / "data/yi_users/critique_report_anon.json")
+    parser.add_argument("--backup-first", action="store_true")
+    parser.add_argument("--save-publications", action="store_true")
+    parser.add_argument("--strict-gate", action="store_true")
+    parser.add_argument("--as-of", type=str, default=None)
+    parser.add_argument("--zi-convention", type=str, default="auto", choices=("auto", "early", "late"))
+    args = parser.parse_args()
+
+    summary = run_pipeline(
+        db_path=args.db_path,
+        pub_root=args.pub_root,
+        backup_dir=args.backup_dir,
+        report_path=args.report_path,
+        backup_first=args.backup_first,
+        save_publications=args.save_publications,
+        strict_gate=args.strict_gate,
+        as_of=args.as_of,
+        zi_convention=args.zi_convention,
+    )
+    print(json.dumps({
+        "zero_pii": summary["zero_pii"],
+        "algo_version": summary["algo_version"],
+        "backup_created": summary["backup_created"],
+        "active_profiles_scanned": summary["active_profiles_scanned"],
+        "suspended_persons_skipped": summary["suspended_persons_skipped"],
+        "saved_count": summary["saved_count"],
+        "passed_count": summary["critique"]["passed_count"],
+        "failed_count": summary["critique"]["failed_count"],
+        "all_passed": summary["critique"]["all_passed"],
+        "isolation_passed": summary["isolation_check"]["passed"],
+        "max_jaccard": summary["critique"]["layer_summary"]["layer_3_barnum"]["max_jaccard"],
+    }, ensure_ascii=False, indent=2))
+    if args.strict_gate and (not summary["critique"]["all_passed"] or not summary["isolation_check"]["passed"]):
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

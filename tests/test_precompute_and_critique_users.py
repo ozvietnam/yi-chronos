@@ -1,0 +1,252 @@
+# -*- coding: utf-8 -*-
+"""Kiểm thử Hội Đồng Phản Biện 4 Lớp & quy trình chạy trước lá số đa user (Zero-PII)."""
+from __future__ import annotations
+
+import json
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+from engine.cross_paradigm.phan_bien_ket_qua_user import (
+    anonymize_for_layer4,
+    phan_bien_4_lop,
+)
+from scripts.precompute_and_critique_registered_users import (
+    PUB_TYPE,
+    read_owner_publication,
+    run_pipeline,
+    sanitize_person_key,
+)
+
+
+def _seed_fake_db(db_path: Path) -> None:
+    con = sqlite3.connect(str(db_path))
+    con.executescript(
+        """
+        CREATE TABLE users (
+            user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            email TEXT UNIQUE NOT NULL,
+            display_name TEXT NOT NULL,
+            password_hash TEXT NOT NULL,
+            password_salt TEXT NOT NULL,
+            role TEXT NOT NULL DEFAULT 'user',
+            is_suspended INTEGER DEFAULT 0,
+            created_at INTEGER NOT NULL
+        );
+        CREATE TABLE user_persons (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            person_key TEXT NOT NULL,
+            name TEXT NOT NULL,
+            relationship TEXT,
+            gender TEXT,
+            birth_datetime_local TEXT,
+            timezone TEXT DEFAULT 'Asia/Ho_Chi_Minh',
+            birth_place TEXT,
+            created_at INTEGER NOT NULL,
+            UNIQUE(user_id, person_key)
+        );
+        CREATE TABLE user_castings (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            method TEXT NOT NULL,
+            subject_person_key TEXT,
+            question TEXT,
+            input_json TEXT,
+            result_json TEXT NOT NULL,
+            verdict TEXT,
+            tags TEXT,
+            note TEXT,
+            algo_version TEXT,
+            created_at INTEGER NOT NULL
+        );
+        CREATE TABLE user_publications (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            person_key TEXT NOT NULL,
+            pub_type TEXT NOT NULL,
+            title TEXT NOT NULL,
+            file_dir TEXT NOT NULL,
+            formats TEXT NOT NULL DEFAULT '{}',
+            total_chars INTEGER DEFAULT 0,
+            cost_usd REAL DEFAULT 0,
+            provider TEXT,
+            model TEXT,
+            version TEXT,
+            generated_at INTEGER NOT NULL,
+            status TEXT NOT NULL DEFAULT 'active',
+            notes TEXT,
+            UNIQUE(user_id, person_key, pub_type)
+        );
+        """
+    )
+    con.executemany(
+        "INSERT INTO users (user_id, email, display_name, password_hash, password_salt, is_suspended, created_at) VALUES (?,?,?,?,?,?,?)",
+        [
+            (1, "user1@example.test", "Người Mẫu Một", "h1", "s1", 0, 1700000000),
+            (2, "user2@example.test", "Người Mẫu Hai", "h2", "s2", 0, 1700000000),
+            (3, "suspended@example.test", "Tài Khoản Tạm Khóa", "h3", "s3", 1, 1700000000),
+        ],
+    )
+    con.executemany(
+        "INSERT INTO user_persons (user_id, person_key, name, relationship, gender, birth_datetime_local, timezone, birth_place, created_at) VALUES (?,?,?,?,?,?,?,?,?)",
+        [
+            (1, "self", "Mẫu A", "self", "nam", "1988-06-05T23:30:00", "Asia/Ho_Chi_Minh", "Hà Nội", 1700000000),
+            (1, "relative_tet", "Mẫu B", "parent", "nữ", "1990-01-20T10:00:00", "Asia/Ho_Chi_Minh", "Hà Nội", 1700000000),
+            (2, "self", "Mẫu C", "self", "nam", "1970-06-15T07:30:00", "Etc/GMT-8", "Sài Gòn", 1700000000),
+            (2, "partner", "Mẫu D", "spouse", "nữ", "1992-08-15T14:00:00", "Asia/Ho_Chi_Minh", "Đà Nẵng", 1700000000),
+            (2, "missing_dob", "Mẫu Rỗng", "friend", "nam", "", "Asia/Ho_Chi_Minh", "", 1700000000),
+            (3, "self", "Mẫu Khóa", "self", "nam", "1984-05-10T08:00:00", "Asia/Ho_Chi_Minh", "Huế", 1700000000),
+        ],
+    )
+    con.commit()
+    con.close()
+
+
+def test_pipeline_backup_required_and_zero_pii_full_run(tmp_path: Path):
+    db = tmp_path / "users.sqlite3"
+    pub = tmp_path / "pubs"
+    bak = tmp_path / "backups"
+    rep = tmp_path / "report.json"
+    _seed_fake_db(db)
+
+    # Cấm ghi nếu không bật --backup-first
+    with pytest.raises(RuntimeError, match="backup-first"):
+        run_pipeline(db_path=db, pub_root=pub, backup_dir=bak, save_publications=True, backup_first=False)
+
+    # Chạy trọn vẹn với --backup-first --save-publications --strict-gate
+    summary = run_pipeline(
+        db_path=db,
+        pub_root=pub,
+        backup_dir=bak,
+        report_path=rep,
+        backup_first=True,
+        save_publications=True,
+        strict_gate=True,
+        as_of="2026-12-30T10:00:00",
+    )
+    assert summary["backup_created"] is True
+    assert list(bak.glob("*.sqlite3"))
+    assert summary["active_profiles_scanned"] == 4
+    assert summary["suspended_persons_skipped"] == 1
+    assert summary["saved_count"] == 4
+    assert summary["critique"]["all_passed"] is True, json.dumps(summary["critique"], ensure_ascii=False)
+    assert summary["isolation_check"]["passed"] is True
+    assert summary["isolation_check"]["cross_user_denied"] == 4  # u1 <-> u2 trên 4 hồ sơ
+
+    # Xác nhận bảng gốc users & user_persons còn nguyên vẹn 100%
+    con = sqlite3.connect(str(db))
+    assert con.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 3
+    assert con.execute("SELECT COUNT(*) FROM user_persons").fetchone()[0] == 6
+    assert con.execute("SELECT COUNT(*) FROM user_publications WHERE pub_type=?", (PUB_TYPE,)).fetchone()[0] == 4
+    assert con.execute("SELECT COUNT(*) FROM user_publications WHERE user_id=3").fetchone()[0] == 0
+    assert con.execute("SELECT COUNT(*) FROM user_castings WHERE verdict='4L_PASS'").fetchone()[0] == 4
+    con.close()
+
+    # Owner-Only isolation: u1 đọc được của u1, u2 bị chặn đọc của u1
+    own = read_owner_publication(db, pub, requester_user_id=1, target_user_id=1, person_key="self")
+    assert own["zero_pii"] is True
+    with pytest.raises(PermissionError):
+        read_owner_publication(db, pub, requester_user_id=2, target_user_id=1, person_key="self")
+
+    # Báo cáo ẩn danh Zero-PII sạch mọi email/tên/ngày sinh
+    raw_report = rep.read_text(encoding="utf-8")
+    for leak in ("user1@example.test", "user2@example.test", "Người Mẫu Một", "Mẫu A", "1988-06-05", "1970-06-15"):
+        assert leak not in raw_report
+
+    # Chặn path traversal trên person_key
+    with pytest.raises(ValueError):
+        sanitize_person_key("../evil")
+
+
+def test_4_layer_critique_blocks_injected_faults(tmp_path: Path):
+    db = tmp_path / "users.sqlite3"
+    pub = tmp_path / "pubs"
+    bak = tmp_path / "backups"
+    _seed_fake_db(db)
+
+    def inject_faults(recs: list[dict]) -> list[dict]:
+        # case_001: gài lỗi Lớp 1 (sai cung Tử Vi + sai tuổi mụ)
+        p0 = json.loads(json.dumps(recs[0]["payload"]))
+        p0["tuoi_mu"] = 99
+        p0["hanh_dong_thuc_te"][0]["viec_nen_lam"] = "Tử Vi nằm ở cung Mệnh sẽ giúp bạn làm chủ."
+        recs[0]["payload"] = p0
+
+        # case_002: gài lỗi Lớp 2 (dọa bệnh + rò None + snake_case + CJK thô + mâu thuẫn)
+        p1 = json.loads(json.dumps(recs[1]["payload"]))
+        p1["diem_dong_thuan"].append({"chu_de": "Nhịp", "noi_dung": "Cả hai môn đều cần bồi dưỡng giữ sức."})
+        p1["hanh_dong_thuc_te"][0]["viec_nen_lam"] = "Dồn toàn lực tối đa, chắc chắn ung thư và rò raw_snake_key None 命宫吉星."
+        recs[1]["payload"] = p1
+
+        # case_003 & case_004: gài lỗi Lớp 3 (copy nguyên văn Barnum giữa 2 ngày sinh khác nhau)
+        clone = json.loads(json.dumps(recs[2]["payload"]))
+        clone["diem_dong_thuan"] = [
+            {"chu_de": "Tổng quan chung chung", "noi_dung": "Bạn vừa hướng ngoại vừa hướng nội, có tiềm năng lớn nhưng cần kiên nhẫn phát triển từng bước."}
+        ]
+        clone["khac_biet_va_ly_do"] = []
+        clone["hanh_dong_thuc_te"] = [
+            {"so": 1, "can_cu_phai": "Chung", "viec_nen_lam": "Lắng nghe bản thân nhiều hơn mỗi ngày.", "viec_nen_tranh": "Tránh nóng vội quá mức."},
+            {"so": 2, "can_cu_phai": "Chung", "viec_nen_lam": "Cân bằng công việc và gia đình ổn định.", "viec_nen_tranh": "Tránh quá tải lịch trình."},
+            {"so": 3, "can_cu_phai": "Chung", "viec_nen_lam": "Giữ tinh thần lạc quan dài hạn.", "viec_nen_tranh": "Tránh lo nghĩ lan man."},
+        ]
+        recs[2]["payload"] = json.loads(json.dumps(clone))
+        recs[3]["payload"] = json.loads(json.dumps(clone))
+        return recs
+
+    summary = run_pipeline(
+        db_path=db,
+        pub_root=pub,
+        backup_dir=bak,
+        backup_first=True,
+        save_publications=True,
+        strict_gate=True,
+        as_of="2026-12-30T10:00:00",
+        record_transform=inject_faults,
+    )
+    crit = summary["critique"]
+    assert crit["all_passed"] is False
+    assert crit["failed_count"] == 4
+    assert summary["saved_count"] == 0  # --strict-gate chặn lưu toàn bộ bản hỏng
+    r_map = {r["case_id"]: r for r in crit["records"]}
+    assert not r_map["case_001"]["layer_1"]["passed"]
+    assert not r_map["case_002"]["layer_2"]["passed"]
+    codes_2 = {e["code"] for e in r_map["case_002"]["layer_2"]["errors"]}
+    assert {"L2_CONTRADICTION", "L2_SCARE_FATE", "L2_BROKEN_TOKEN", "L2_SNAKE_CASE", "L2_RAW_CJK"}.issubset(codes_2)
+    assert crit["layer_summary"]["layer_3_barnum"]["passed"] is False
+    assert crit["layer_summary"]["layer_3_barnum"]["max_jaccard"] == 1.0
+
+
+def test_layer_4_cross_model_bridge_is_zero_pii():
+    seen_bundles: list[dict] = []
+
+    def fake_judge(bundle: dict) -> dict:
+        seen_bundles.append(bundle)
+        return {"verdict": "PASS", "score": 96, "model_family": "mock-cross-family-0d", "notes": []}
+
+    sample = [{
+        "case_id": "case_001",
+        "email": "secret@example.test",
+        "name": "Nguyen Van Test",
+        "birth_datetime_local": "1988-06-05T23:30:00",
+        "gender": "nam",
+        "payload": {
+            "schema_version": "2.0.0",
+            "overview": {"schools_included": ["Bát Tự", "Tử Vi"], "dominant_tempo_vi": "Liên hệ user secret@example.test ngày 1988-06-05."},
+            "actions": [
+                {"so": 1, "can_cu_phai": "Bát Tự", "viec_nen_lam": "Giữ nhịp ổn định.", "viec_nen_tranh": "Tránh vội vàng."},
+                {"so": 2, "can_cu_phai": "Tử Vi", "viec_nen_lam": "Chia nhỏ mục tiêu.", "viec_nen_tranh": "Tránh ôm đồm."},
+                {"so": 3, "can_cu_phai": "Hiện trường", "viec_nen_lam": "Gọi 0912345678 khi cần hỗ trợ.", "viec_nen_tranh": "Tránh lo quá mức."},
+            ],
+        },
+    }]
+    anon = anonymize_for_layer4(sample[0])
+    assert anon["zero_pii_verified"] is True
+    raw_anon = json.dumps(anon["bundle"], ensure_ascii=False)
+    for forbidden in ("secret@example.test", "Nguyen Van Test", "1988-06-05", "0912345678"):
+        assert forbidden not in raw_anon
+
+    rep = phan_bien_4_lop(sample, layer4_judge_fn=fake_judge)
+    assert rep["layer_summary"]["layer_4_cross_model"]["status"] == "evaluated"
+    assert rep["layer_summary"]["layer_4_cross_model"]["passed"] is True
+    assert len(seen_bundles) == 1
