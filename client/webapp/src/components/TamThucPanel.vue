@@ -238,6 +238,37 @@ async function runThaiAt() {
   padding: 14px;
 }
 .tt-mode-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; font-size: 0.86rem; color: var(--read-text-soft); }
+.tt-mode-row label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+.tt-mode-row input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 0;
+  padding: 0;
+  flex-shrink: 0;
+  margin: 0;
+  border: 1px solid var(--read-border-strong);
+  border-radius: 50%;
+  background: var(--read-bg-soft);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+.tt-mode-row input[type="radio"]:focus-visible {
+  outline: 2px solid var(--read-han);
+  outline-offset: 2px;
+}
+.tt-mode-row input[type="radio"]:checked { border-color: var(--read-han); }
+.tt-mode-row input[type="radio"]:checked::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--read-han);
+}
 .tt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 10px; }
 .tt-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; color: var(--read-text-soft); }
 .tt-field input, .tt-field select {

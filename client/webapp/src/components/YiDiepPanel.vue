@@ -208,7 +208,7 @@ watch(() => diepCount.value, () => load());
 
 .diep-head {
   display: grid;
-  grid-template-columns: 70px 100px 80px 1fr 60px;
+  grid-template-columns: 70px 100px 80px minmax(0, 1fr) 60px;
   gap: 8px; align-items: center;
   font-size: 0.82rem; color: var(--read-text-soft);
 }
@@ -216,9 +216,13 @@ watch(() => diepCount.value, () => load());
 .d-time { color: var(--read-text-dim); font-family: ui-monospace, monospace; font-size: 0.74rem; }
 .d-trigrams { font-weight: 600; }
 .d-trigrams .sep { color: var(--read-text-faint); margin: 0 2px; }
-.d-quai { font-weight: 600; }
+.d-quai { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
 .d-quai small { color: var(--read-text-dim); margin-left: 3px; font-weight: 400; }
-.d-line { color: var(--read-text-dim); font-size: 0.74rem; }
+.d-line { color: var(--read-text-dim); font-size: 0.74rem; white-space: nowrap; }
+@media (max-width: 520px) {
+  .diep-head { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .d-quai { flex-basis: 100%; order: 2; }
+}
 
 .d-detail {
   margin-top: 8px; padding-top: 8px;
