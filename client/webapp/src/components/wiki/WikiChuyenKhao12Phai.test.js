@@ -89,7 +89,7 @@ describe("WikiChuyenKhao12Phai.vue", () => {
   }
 
   it("hiển thị đủ nguyên văn, từ điển 4 cột, sơ đồ SVG và đổi nhánh đảo chiều khi bấm kịch bản 85%", async () => {
-    app = createApp(WikiChuyenKhao12Phai);
+    app = createApp(WikiChuyenKhao12Phai, { showWorkPackages: true });
     app.mount(host);
     await flush();
 
@@ -106,6 +106,37 @@ describe("WikiChuyenKhao12Phai.vue", () => {
 
     expect(host.textContent).toContain("Đã đảo chiều phi tuyến");
     expect(host.textContent).toContain("Phe mình >= 80%: nêu song song hai nhà.");
+  });
+
+  it("ẩn mã quy tắc cũ thô ở Bàn thử nghiệm sống đối với khách đọc thường", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url) => {
+        const u = String(url);
+        if (u.endsWith("/overview")) return { ok: true, json: async () => MOCK_OVERVIEW };
+        if (u.includes("/debate-graph")) return { ok: true, json: async () => ({ claims: [], edges: [], citations: [] }) };
+        if (u.includes("/monographs/")) return { ok: true, json: async () => MOCK_DETAIL };
+        if (u.endsWith("/simulate-route")) {
+          return {
+            ok: true,
+            json: async () => ({
+              tier: "TIER_1_12STRATA",
+              tier1_cards: [{ is_reversed: false, active_statement_vi: "Giữ cân bằng Trung Hòa." }],
+              retired_atom_ids: ["legacy-rule-bt-14", "so_doi_song:mt_thuc_kieu_gio"],
+            }),
+          };
+        }
+        return { ok: false, status: 404 };
+      }),
+    );
+
+    app = createApp(WikiChuyenKhao12Phai, { showWorkPackages: false });
+    app.mount(host);
+    await flush();
+
+    expect(host.textContent).toContain("Đã tự động thay thế 2 quy tắc cũ bằng cấu trúc 12 tầng mới.");
+    expect(host.textContent).not.toContain("legacy-rule-bt-14");
+    expect(host.textContent).not.toContain("so_doi_song:");
   });
 
   it("ẩn mã nội bộ, Việt hóa enum/giấy phép, chống ReDoS, giữ khoảng .. và bọc dòng trên sơ đồ SVG", async () => {
@@ -265,7 +296,7 @@ describe("WikiChuyenKhao12Phai.vue", () => {
       await flush();
 
       const tabBtn = host.querySelector('[data-test="tab-lexicon-search"]');
-      expect(tabBtn.textContent).toContain("Tra cứu từ điển 4 cột (525 mục)");
+      expect(tabBtn.textContent).toContain("Tra cứu từ điển (525 mục)");
       tabBtn.click();
       await flush();
 
@@ -326,7 +357,7 @@ describe("WikiChuyenKhao12Phai.vue", () => {
       await flush();
       expect(host.querySelector('[data-test="lexicon-empty"]')).not.toBeNull();
       expect(host.textContent).toContain("Chưa tìm thấy mục từ phù hợp.");
-      expect(tabBtn.textContent).toContain("Tra cứu từ điển 4 cột (525 mục)");
+      expect(tabBtn.textContent).toContain("Tra cứu từ điển (525 mục)");
 
       // Trạng thái lỗi thuần Việt
       forceEmpty = false;
@@ -412,6 +443,12 @@ describe("WikiChuyenKhao12Phai.vue", () => {
     expect(edgeTitles.some((t) => t.includes("Dẫn chứng nguyên văn"))).toBe(true);
     expect(edgeTitles.some((t) => t.includes("W01"))).toBe(false);
     expect(edgeTitles.some((t) => t.includes("ADR-0002"))).toBe(false);
+
+    // Kiểm tra nhãn cạnh nằm trong layer .ck12-dg-edge-labels sau .ck12-dg-nodes, có <rect> nền
+    const svgEl = graphEl.querySelector("svg.ck12-dg-svg");
+    const layerClasses = [...svgEl.children].map((el) => el.getAttribute("class")).filter(Boolean);
+    expect(layerClasses.indexOf("ck12-dg-edge-labels")).toBeGreaterThan(layerClasses.indexOf("ck12-dg-nodes"));
+    expect(svgEl.querySelectorAll(".ck12-dg-edge-label rect").length).toBeGreaterThanOrEqual(4);
 
     // Kiểm tra phân biệt cạnh tường minh (liền nét) và cạnh suy diễn (nét đứt) — không bị inferred_edges ép cả 4 cạnh thành nét đứt
     const edgePaths = [...graphEl.querySelectorAll("svg.ck12-dg-svg .ck12-dg-edge path")];
