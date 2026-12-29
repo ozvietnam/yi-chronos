@@ -34,6 +34,7 @@ tests/test_batu_process.py
 tests/test_bien_tap.py
 tests/test_buoc_di.py
 tests/test_cach_cuc_sach.py
+tests/test_campbell_1931_gate.py
 tests/test_catalog_sync.py
 tests/test_cau_hoi_router.py
 tests/test_cau_sach.py

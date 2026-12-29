@@ -4,21 +4,28 @@
   "cluster": "media-factory",
   "mode": "A",
   "healthLight": "VANG",
-  "goal": "Nhà xuất bản Đông phương học AI: phục dựng sách cổ có nguồn, chuyển hóa đẳng cấu 4 tầng sang ngôn ngữ & ví dụ hiện đại (đọc đồng dạng, không đoán vận).",
-  "currentMilestone": "Hoàn tất PR #145 (Tứ Trụ), #142–#144 (tìm giờ sinh, hội đồng chữ Hán); vừa nhận thẩm định kiến trúc 4 tầng & Bookflow v3.1 (27/12)",
+  "goal": "NXB Đông phương học AI: phục dựng sách cổ có nguồn, chuyển hóa 4 tầng đẳng cấu (đọc đồng dạng, không đoán vận).",
+  "currentMilestone": "Xong Mốc 1–3 @ efe6c2556 (PR #176–#180): Tháp 12 Tầng W01–W06, PDF cache ấm, ratchet_ok=true.",
   "metrics": [
-    { "label": "Ý đã ghim nguồn", "value": "61.448/72.364", "target": "100% nguyên văn/gắn nhãn" },
-    { "label": "Chú giải ví dụ", "value": "365/72.364 (0,5%)", "target": "100% câu tới khách" },
-    { "label": "Tìm chữ Hán FTS5", "value": "0/150 chunks_v2", "target": "150/150 (GĐ 2)" }
+    {"label": "packs_count", "value": "9", "target": "9"},
+    {"label": "monographs", "value": "135/135", "target": "135/135"},
+    {"label": "cards", "value": "197", "target": ">=197"},
+    {"label": "schools", "value": "12/12", "target": "12/12"},
+    {"label": "lexicon_corpus", "value": "560", "target": "560+"},
+    {"label": "pdf_warm_live_efe6c2556_s", "value": "0.54-0.66", "target": "<1.0"},
+    {"label": "pdf_cold_live_efe6c2556_s", "value": 24.74, "target": "<30.0"},
+    {"label": "ratchet_ok", "value": true, "target": true}
   ],
   "todos": [
-    { "title": "Khóa cột license_spdx trong works (chặn CC-BY-NC khỏi bài thu xu)", "priority": "P0", "light": "DO", "status": "CHUA_BAT_DAU", "owner": "yi-chronos", "due": "2027-01-03" },
-    { "title": "Bật chỉ mục CJK Unigram+Bigram cho FTS5 (đóng GĐ 2 ADR-0004)", "priority": "P0", "light": "VANG", "status": "CHUA_BAT_DAU", "owner": "yi-chronos", "due": "2027-01-06" },
-    { "title": "Dựng bảng MechanismIR + ví dụ hiện đại 2026 & thí điểm 14 trang Tinh Hoa", "priority": "P1", "light": "VANG", "status": "CHUA_BAT_DAU", "owner": "yi-chronos", "due": "2027-01-17" },
-    { "title": "Gắn vue-router + CoKimLensCard.vue & thay PyMuPDF bằng pypdfium2/Docling", "priority": "P1", "light": "VANG", "status": "CHUA_BAT_DAU", "owner": "yi-chronos", "due": "2027-01-31" }
+    {"title": "Cổng Campbell 1931 (2027-01-01, #30)", "priority": "P0", "light": "VANG", "status": "DANG_LAM", "owner": "yi-chronos", "due": "2026-12-31"},
+    {"title": "Dọn falseFriendVi 5 mục corpus_waves", "priority": "P1", "light": "XANH", "status": "DANG_LAM", "owner": "yi-chronos", "due": "2026-12-30"},
+    {"title": "Quan Phù 2 sao, ý 1045654, cau_hop", "priority": "P1", "light": "VANG", "status": "DANG_LAM", "owner": "yi-chronos", "due": "2027-01-05"},
+    {"title": "GĐ2 FTS5 CJK & kiểm chéo 144 thẻ", "priority": "P2", "light": "VANG", "status": "CHUA_BAT_DAU", "owner": "yi-chronos", "due": "2027-01-17"}
   ],
   "redDecisions": [
-    { "title": "Gỡ PyMuPDF (AGPL-3.0) & chặn nguồn CC-BY-NC (tu_vi_tianji) khỏi bài thu xu", "reason": "Rủi ro bản quyền trên sản phẩm thương mại", "proposal": "Thay bằng pypdfium2/Docling (MIT) và thêm cột license_spdx", "due": "2027-01-03" }
+    {"title": "Gỡ PyMuPDF (AGPL-3.0) & chặn CC-BY-NC (tu_vi_tianji)", "reason": "Bản quyền thương mại", "due": "2027-01-03"},
+    {"title": "Bật nạp xu (payOS/SePay), khóa LLM & 26 luật Tân Biên", "reason": "Chờ CEO chốt", "due": "2027-01-05"}
   ],
-  "updatedAt": "2026-12-27"
+  "mainCommit": "efe6c2556",
+  "updatedAt": "2026-12-29"
 }
