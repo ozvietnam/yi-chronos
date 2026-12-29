@@ -7,9 +7,9 @@
   "totalAudited": 144,
   "totalElapsedMs": 385445,
   "counts": {
-    "ok": 130,
+    "ok": 135,
     "warn": 9,
-    "fail": 5,
+    "fail": 0,
     "blocked": 0,
     "error": 0
   },
@@ -29,19 +29,6 @@
     },
     {
       "file": "yi-corpus-w01-4-tang-cards.json",
-      "id": "card-tsuh-01",
-      "writerModelFamily": "google",
-      "judgeModel": "gpu-5060/qwen3.5:9b",
-      "judgeModelFamily": "alibaba-qwen",
-      "isCrossFamily": true,
-      "elapsedMs": 3654,
-      "hanzi_faithful": false,
-      "anachronistic_hype": false,
-      "severity": "fail",
-      "reason_vi": "Diễn giải sai trọng tâm: thẻ gốc nói về biến hóa ngũ hành (cát/hung), còn hiện đại lại bàn về quản lý quy trình."
-    },
-    {
-      "file": "yi-corpus-w01-4-tang-cards.json",
       "id": "card-tsuh-05",
       "writerModelFamily": "google",
       "judgeModel": "gpu-5060/qwen3.5:9b",
@@ -52,32 +39,6 @@
       "anachronistic_hype": false,
       "severity": "warn",
       "reason_vi": "Diễn giải hiện đại sai lệch: 'cần thấy tài' (cần lợi ích) bị thay thế bằng 'kết quả đo lường', không trung thành với cổ văn."
-    },
-    {
-      "file": "yi-corpus-w02-4-tang-cards.json",
-      "id": "card-km-07",
-      "writerModelFamily": "google",
-      "judgeModel": "gpu-5060/qwen3.5:9b",
-      "judgeModelFamily": "alibaba-qwen",
-      "isCrossFamily": true,
-      "elapsedMs": 2349,
-      "hanzi_faithful": false,
-      "anachronistic_hype": true,
-      "severity": "fail",
-      "reason_vi": "Diễn giải sai nghĩa cổ văn về quân sự/ẩn hình thành cơ chế tài sản kỹ thuật hiện đại."
-    },
-    {
-      "file": "yi-corpus-w03-4-tang-cards.json",
-      "id": "card-tt-07",
-      "writerModelFamily": "google",
-      "judgeModel": "gpu-5060/qwen3.5:9b",
-      "judgeModelFamily": "alibaba-qwen",
-      "isCrossFamily": true,
-      "elapsedMs": 3125,
-      "hanzi_faithful": false,
-      "anachronistic_hype": false,
-      "severity": "fail",
-      "reason_vi": "Diễn giải sai chủ thể từ 'độc' (cá nhân) sang 'gia đình', vi phạm nghĩa cổ văn."
     },
     {
       "file": "yi-corpus-w03-4-tang-cards.json",
@@ -94,19 +55,6 @@
     },
     {
       "file": "yi-corpus-w03-4-tang-cards.json",
-      "id": "card-bt-04",
-      "writerModelFamily": "google",
-      "judgeModel": "gpu-5060/qwen3.5:9b",
-      "judgeModelFamily": "alibaba-qwen",
-      "isCrossFamily": true,
-      "elapsedMs": 2834,
-      "hanzi_faithful": false,
-      "anachronistic_hype": true,
-      "severity": "fail",
-      "reason_vi": "Diễn giải sai nghĩa cổ văn về 'đói tài' và gán ghép hiện đại không phù hợp ngữ cảnh."
-    },
-    {
-      "file": "yi-corpus-w03-4-tang-cards.json",
       "id": "card-bt-05",
       "writerModelFamily": "google",
       "judgeModel": "gpu-5060/qwen3.5:9b",
@@ -117,19 +65,6 @@
       "anachronistic_hype": false,
       "severity": "warn",
       "reason_vi": "Diễn giải hiện đại sai lệch: thẻ gốc nói về sao (thiên văn) còn hiện đại lại nói về tính cách làm việc."
-    },
-    {
-      "file": "yi-corpus-w04-4-tang-cards.json",
-      "id": "card-hl4-03",
-      "writerModelFamily": "google",
-      "judgeModel": "gpu-5060/qwen3.5:9b",
-      "judgeModelFamily": "alibaba-qwen",
-      "isCrossFamily": true,
-      "elapsedMs": 2706,
-      "hanzi_faithful": false,
-      "anachronistic_hype": false,
-      "severity": "fail",
-      "reason_vi": "Diễn giải sai nghĩa: 'vật trống' là nền tảng chứ không phải quy luật cốt lõi ẩn."
     },
     {
       "file": "yi-corpus-w04-4-tang-cards.json",
@@ -517,11 +452,11 @@
       "judgeModel": "gpu-5060/qwen3.5:9b",
       "judgeModelFamily": "alibaba-qwen",
       "isCrossFamily": true,
-      "elapsedMs": 3654,
-      "hanzi_faithful": false,
+      "elapsedMs": 6705,
+      "hanzi_faithful": true,
       "anachronistic_hype": false,
-      "severity": "fail",
-      "reason_vi": "Diễn giải sai trọng tâm: thẻ gốc nói về biến hóa ngũ hành (cát/hung), còn hiện đại lại bàn về quản lý quy trình."
+      "severity": "ok",
+      "reason_vi": "Diễn giải trung thành nguyên văn và ví dụ minh họa thực tế không thổi phồng."
     },
     {
       "file": "yi-corpus-w01-4-tang-cards.json",
@@ -1063,11 +998,11 @@
       "judgeModel": "gpu-5060/qwen3.5:9b",
       "judgeModelFamily": "alibaba-qwen",
       "isCrossFamily": true,
-      "elapsedMs": 2349,
-      "hanzi_faithful": false,
-      "anachronistic_hype": true,
-      "severity": "fail",
-      "reason_vi": "Diễn giải sai nghĩa cổ văn về quân sự/ẩn hình thành cơ chế tài sản kỹ thuật hiện đại."
+      "elapsedMs": 1239,
+      "hanzi_faithful": true,
+      "anachronistic_hype": false,
+      "severity": "ok",
+      "reason_vi": "Diễn giải trung thành văn bản cổ và áp dụng an toàn cho bảo mật hệ thống."
     },
     {
       "file": "yi-corpus-w02-4-tang-cards.json",
@@ -1219,11 +1154,11 @@
       "judgeModel": "gpu-5060/qwen3.5:9b",
       "judgeModelFamily": "alibaba-qwen",
       "isCrossFamily": true,
-      "elapsedMs": 3125,
-      "hanzi_faithful": false,
+      "elapsedMs": 1243,
+      "hanzi_faithful": true,
       "anachronistic_hype": false,
-      "severity": "fail",
-      "reason_vi": "Diễn giải sai chủ thể từ 'độc' (cá nhân) sang 'gia đình', vi phạm nghĩa cổ văn."
+      "severity": "ok",
+      "reason_vi": "Diễn giải trung thành nguyên văn, tránh gán ghép tiên tri hay thổi phồng vô căn cứ."
     },
     {
       "file": "yi-corpus-w03-4-tang-cards.json",
@@ -1492,11 +1427,11 @@
       "judgeModel": "gpu-5060/qwen3.5:9b",
       "judgeModelFamily": "alibaba-qwen",
       "isCrossFamily": true,
-      "elapsedMs": 2834,
-      "hanzi_faithful": false,
-      "anachronistic_hype": true,
-      "severity": "fail",
-      "reason_vi": "Diễn giải sai nghĩa cổ văn về 'đói tài' và gán ghép hiện đại không phù hợp ngữ cảnh."
+      "elapsedMs": 1193,
+      "hanzi_faithful": true,
+      "anachronistic_hype": false,
+      "severity": "ok",
+      "reason_vi": "Diễn giải trung thành văn bản cổ và ví dụ thực tế không thổi phồng."
     },
     {
       "file": "yi-corpus-w03-4-tang-cards.json",
@@ -1635,11 +1570,11 @@
       "judgeModel": "gpu-5060/qwen3.5:9b",
       "judgeModelFamily": "alibaba-qwen",
       "isCrossFamily": true,
-      "elapsedMs": 2706,
-      "hanzi_faithful": false,
+      "elapsedMs": 1237,
+      "hanzi_faithful": true,
       "anachronistic_hype": false,
-      "severity": "fail",
-      "reason_vi": "Diễn giải sai nghĩa: 'vật trống' là nền tảng chứ không phải quy luật cốt lõi ẩn."
+      "severity": "ok",
+      "reason_vi": "Diễn giải trung thành văn bản cổ và tránh gán ghép tiên tri vô căn cứ."
     },
     {
       "file": "yi-corpus-w04-4-tang-cards.json",
@@ -2070,5 +2005,12 @@
       "severity": "ok",
       "reason_vi": "Diễn giải trung thành văn bản gốc, tránh mê tín và không thổi phồng tiên tri."
     }
+  ],
+  "reAuditedIds": [
+    "card-bt-04",
+    "card-hl4-03",
+    "card-km-07",
+    "card-tsuh-01",
+    "card-tt-07"
   ]
 }

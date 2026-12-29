@@ -117,8 +117,8 @@ def parse_verdict_json(raw_text: str) -> dict[str, Any]:
     if sev not in ("ok", "warn", "fail"):
         sev = "warn"
     return {
-        "hanzi_faithful": bool(data.get("hanzi_faithful", False)),
-        "anachronistic_hype": bool(data.get("anachronistic_hype", False)),
+        "hanzi_faithful": data.get("hanzi_faithful") is True,
+        "anachronistic_hype": data.get("anachronistic_hype") is True,
         "severity": sev,
         "reason_vi": str(data.get("reason_vi") or "").strip()[:180],
     }
