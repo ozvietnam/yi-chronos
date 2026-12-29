@@ -448,7 +448,7 @@ def _asp9_cha_me(ctx) -> dict:
     cross = _join(cparts)
     return {"lead": lead, "lead_dir": "thuan" if parts else None,
             "cross": cross,
-            "cross_dir": ("thuan" if p72.get("is_cat") else "thuan") if cross else None,
+            "cross_dir": ("thuan" if p72.get("is_cat") else ("cang" if p72.get("detected") else None)) if cross else None,
             "src": ([SRC_TRUNG_CHAU] if cross else [])}
 
 
@@ -610,9 +610,9 @@ def luan_hon_nhan_song_phai(*, bat_tu_state: dict, la_so: dict) -> dict[str, Any
         glob_cross, glob_cross_dir, cross_src0 = _read_dir_src(out_by_school[cross_s], cross_s)
 
         lead_reading = spec_by_school[lead_s][0] or glob_lead
-        lead_dir = spec_by_school[lead_s][1] or glob_lead_dir
+        lead_dir = (spec_by_school[lead_s][1] or glob_lead_dir) if lead_reading else None
         cross_reading = spec_by_school[cross_s][0] or glob_cross
-        cross_dir = spec_by_school[cross_s][1] or glob_cross_dir
+        cross_dir = (spec_by_school[cross_s][1] or glob_cross_dir) if cross_reading else None
 
         ok_l, fl_l = _reframe_check(lead_reading)
         ok_c, fl_c = _reframe_check(cross_reading)
