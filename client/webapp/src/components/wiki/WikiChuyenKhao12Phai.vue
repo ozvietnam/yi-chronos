@@ -163,7 +163,7 @@ const allSchools = computed(() => axes.value.flatMap((a) => (a.schools || []).ma
 const allMonographs = computed(() => overview.value?.monographs || []);
 const workPackages = computed(() => overview.value?.work_packages || []);
 const metrics = computed(() => overview.value?.metrics || null);
-const lexiconTabLabel = computed(() => `Tra cứu từ điển 4 cột (${lexiconTotal.value !== null ? lexiconTotal.value : 525} mục)`);
+const lexiconTabLabel = computed(() => `Tra cứu từ điển (${lexiconTotal.value !== null ? lexiconTotal.value : 560} mục)`);
 
 const visibleSchools = computed(() => {
   if (selectedAxis.value === "ALL") {
@@ -425,7 +425,7 @@ onMounted(loadOverview);
     <p v-else-if="loading" class="ck12-dim">Đang tải chuyên khảo 12 phái…</p>
 
     <template v-else-if="overview">
-      <!-- Chuyển ngăn: Chuyên khảo / Tra cứu từ điển 4 cột -->
+      <!-- Chuyển ngăn: Chuyên khảo / Tra cứu từ điển -->
       <div class="ck12-modes" role="tablist" aria-label="Chế độ xem Viện nghiên cứu">
         <button
           type="button"
@@ -732,7 +732,12 @@ onMounted(loadOverview);
               {{ simResult.tier1_cards[0].active_statement_vi }}
             </p>
             <p v-if="simResult.retired_atom_ids?.length" class="ck12-retired">
-              Câu cũ đã cho nghỉ tự động: <code>{{ simResult.retired_atom_ids.join(", ") }}</code>
+              <template v-if="props.showWorkPackages">
+                Câu cũ đã cho nghỉ tự động: <code>{{ simResult.retired_atom_ids.join(", ") }}</code>
+              </template>
+              <template v-else>
+                Đã tự động thay thế {{ simResult.retired_atom_ids.length }} quy tắc cũ bằng cấu trúc 12 tầng mới.
+              </template>
             </p>
           </div>
         </div>

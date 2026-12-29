@@ -192,10 +192,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="ck12-lx" data-test="wiki-lexicon-search" aria-label="Tra cứu từ điển cổ học 4 cột">
+  <section class="ck12-lx" data-test="wiki-lexicon-search" aria-label="Tra cứu từ điển 4 cột · trường phái &amp; nguồn">
     <div class="ck12-lx-head">
       <div>
-        <h3>Tra cứu từ điển cổ học 4 cột</h3>
+        <h3>Tra cứu từ điển 4 cột · trường phái &amp; nguồn</h3>
         <p class="ck12-lx-sub">
           Tìm theo tiếng Việt có dấu, không dấu hoặc chữ Hán cổ / thường để đối chiếu nhanh giữa 12 trường phái.
         </p>
@@ -272,21 +272,23 @@ onBeforeUnmount(() => {
             <tr>
               <th>Hán cổ</th>
               <th>Hán thường</th>
-              <th>Âm Hán–Việt</th>
-              <th>Giải nghĩa thuần Việt</th>
+              <th class="ck12-lx-col-hv">Âm Hán–Việt</th>
+              <th class="ck12-lx-col-meaning">Giải nghĩa thuần Việt</th>
               <th>Trường phái &amp; nguồn</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="(item, idx) in items" :key="`${item.school || 's'}-${item.han_co || idx}-${offset + idx}`">
-              <td lang="zh-Hant" class="ck12-lx-han">{{ item.han_co || "—" }}</td>
-              <td lang="zh-Hant" class="ck12-lx-han-plain">{{ item.han_thuong || "—" }}</td>
-              <td><b>{{ item.viet_han_viet || "—" }}</b></td>
-              <td>{{ props.formatText(item.viet_giai_nghia || "—") }}</td>
-              <td class="ck12-lx-school-col">
-                <span class="ck12-lx-school-tag">{{ schoolLabelFor(item) }}</span>
-                <span v-if="licenseLabelFor(item)" class="ck12-lx-lic">{{ licenseLabelFor(item) }}</span>
-                <span v-if="wavesTextFor(item)" class="ck12-lx-waves">{{ wavesTextFor(item) }}</span>
+              <td data-label="Hán cổ" lang="zh-Hant" class="ck12-lx-han">{{ item.han_co || "—" }}</td>
+              <td data-label="Hán thường" lang="zh-Hant" class="ck12-lx-han-plain">{{ item.han_thuong || "—" }}</td>
+              <td data-label="Âm Hán–Việt" class="ck12-lx-col-hv"><b>{{ item.viet_han_viet || "—" }}</b></td>
+              <td data-label="Giải nghĩa thuần Việt" class="ck12-lx-col-meaning">{{ props.formatText(item.viet_giai_nghia || "—") }}</td>
+              <td data-label="Trường phái & nguồn" class="ck12-lx-school-col">
+                <div class="ck12-lx-school-meta">
+                  <span class="ck12-lx-school-tag">{{ schoolLabelFor(item) }}</span>
+                  <span v-if="licenseLabelFor(item)" class="ck12-lx-lic">{{ licenseLabelFor(item) }}</span>
+                  <span v-if="wavesTextFor(item)" class="ck12-lx-waves">{{ wavesTextFor(item) }}</span>
+                </div>
               </td>
             </tr>
           </tbody>
@@ -472,10 +474,18 @@ onBeforeUnmount(() => {
 .ck12-lx-han-plain {
   white-space: nowrap;
 }
+.ck12-lx-col-hv {
+  white-space: nowrap;
+}
+.ck12-lx-col-meaning {
+  min-width: 220px;
+}
 .ck12-lx-school-col {
+  min-width: 132px;
+}
+.ck12-lx-school-meta {
   display: grid;
   gap: 3px;
-  min-width: 132px;
 }
 .ck12-lx-school-tag {
   font-size: 0.8rem;
@@ -513,5 +523,54 @@ onBeforeUnmount(() => {
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--read-text-soft, #dfd1ba);
+}
+
+@media (max-width: 640px) {
+  .ck12-lx-scroll {
+    overflow-x: visible;
+  }
+  .ck12-lx-table,
+  .ck12-lx-table tbody {
+    display: grid;
+    gap: 10px;
+  }
+  .ck12-lx-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .ck12-lx-table tbody tr {
+    display: grid;
+    gap: 6px;
+    padding: 12px;
+    border: 1px solid var(--read-border, rgba(243, 201, 91, 0.22));
+    border-radius: 8px;
+    background: var(--read-bg-soft, #15110d);
+  }
+  .ck12-lx-table tbody td {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+    padding: 0;
+    border-top: 0;
+    min-width: 0;
+    white-space: normal;
+    word-break: break-word;
+  }
+  .ck12-lx-table tbody td::before {
+    content: attr(data-label);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--read-text-dim, #baa78b);
+    line-height: 1.45;
+  }
+  .ck12-lx-col-meaning,
+  .ck12-lx-school-col {
+    min-width: 0;
+  }
 }
 </style>

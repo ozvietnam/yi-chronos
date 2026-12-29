@@ -14,7 +14,7 @@
 import { computed, onBeforeUnmount, ref, useId, watch } from "vue";
 
 const AUTHOR_NODE_ID = "__AUTHOR__";
-const SVG_W = 720;
+const SVG_W = 880;
 
 const CLAIM_LABEL = {
   QUESTION: "Câu hỏi gốc",
@@ -135,12 +135,15 @@ const hasContent = computed(() => Boolean(authorNodeData.value || claims.value.l
 
 const authorBox = computed(() => {
   if (!authorNodeData.value) return null;
-  const w = 360;
-  const h = 68;
-  const x = Math.round((SVG_W - w) / 2);
-  const y = 20;
   const authors = cleanText(authorNodeData.value.authors_vi || "Học giả khởi nguồn");
   const era = cleanText(authorNodeData.value.era_vi || "");
+  const titleLines = wrapLines(authors, 46, 2);
+  const subtitleLines = wrapLines(era, 52, 1);
+  const isTwoLineTitle = titleLines.length > 1;
+  const w = 440;
+  const h = isTwoLineTitle ? 88 : 68;
+  const x = Math.round((SVG_W - w) / 2);
+  const y = 20;
   return {
     id: AUTHOR_NODE_ID,
     x,
@@ -149,8 +152,10 @@ const authorBox = computed(() => {
     h,
     cx: Math.round(x + w / 2),
     cy: Math.round(y + h / 2),
-    titleLines: wrapLines(authors, 36, 1),
-    subtitleLines: wrapLines(era, 42, 1),
+    titleLines,
+    subtitleLines,
+    titleY: isTwoLineTitle ? y + 28 : y + 28,
+    subtitleY: isTwoLineTitle ? y + 66 : y + 49,
     authors,
     era,
   };
@@ -160,11 +165,11 @@ const claimBoxes = computed(() => {
   const list = claims.value;
   if (!list.length) return [];
   const cols = list.length <= 1 ? 1 : list.length === 2 ? 2 : 3;
-  const nodeW = cols === 1 ? 300 : cols === 2 ? 260 : 204;
+  const nodeW = cols === 1 ? 320 : cols === 2 ? 260 : 196;
   const nodeH = 74;
-  const gapX = cols === 1 ? 0 : cols === 2 ? 48 : 24;
-  const gapY = 54;
-  const startY = authorBox.value ? 140 : 24;
+  const gapX = cols === 1 ? 0 : cols === 2 ? 124 : 112;
+  const gapY = 66;
+  const startY = authorBox.value ? authorBox.value.y + authorBox.value.h + 64 : 52;
 
   return list.map((c, idx) => {
     const row = Math.floor(idx / cols);
@@ -188,7 +193,7 @@ const claimBoxes = computed(() => {
       cx: Math.round(x + nodeW / 2),
       cy: Math.round(y + nodeH / 2),
       typeLabel,
-      lines: wrapLines(cleanStatement, cols === 1 ? 36 : cols === 2 ? 30 : 24, 2),
+      lines: wrapLines(cleanStatement, cols === 1 ? 38 : cols === 2 ? 30 : 22, 2),
       statement: cleanStatement,
     };
   });
@@ -215,6 +220,11 @@ function resolveNode(id) {
   return nodeLookup.value.get(String(id || "")) || null;
 }
 
+function estimateLabelWidth(text) {
+  const s = String(text || "");
+  return Math.max(44, Math.round(s.length * 6.4 + 14));
+}
+
 function buildEdgePath(a, b) {
   if (a.kind === "author" || a.cy + a.h / 2 < b.cy - b.h / 2) {
     const x1 = a.cx;
@@ -225,7 +235,7 @@ function buildEdgePath(a, b) {
     return {
       d: `M ${x1} ${y1} Q ${Math.round((x1 + x2) / 2)} ${midY} ${x2} ${y2}`,
       lx: Math.round((x1 + x2) / 2),
-      ly: midY - 6,
+      ly: midY,
     };
   }
   if (Math.abs(a.cy - b.cy) < 10) {
@@ -236,11 +246,12 @@ function buildEdgePath(a, b) {
       const y1 = a.y;
       const x2 = b.cx;
       const y2 = b.y - 3;
-      const ctrlY = Math.min(a.y, b.y) - 34;
+      const ctrlY = Math.min(a.y, b.y) - 54;
+      const apexY = Math.round(0.25 * y1 + 0.5 * ctrlY + 0.25 * y2);
       return {
         d: `M ${x1} ${y1} Q ${Math.round((x1 + x2) / 2)} ${ctrlY} ${x2} ${y2}`,
         lx: Math.round((x1 + x2) / 2),
-        ly: ctrlY + 6,
+        ly: apexY,
       };
     }
     const x1 = goingRight ? a.x + a.w : a.x;
@@ -250,7 +261,7 @@ function buildEdgePath(a, b) {
     return {
       d: `M ${x1} ${y1} L ${x2} ${y2}`,
       lx: Math.round((x1 + x2) / 2),
-      ly: y1 - 8,
+      ly: y1 - 12,
     };
   }
   const goingDown = b.cy > a.cy;
@@ -262,7 +273,7 @@ function buildEdgePath(a, b) {
   return {
     d: `M ${x1} ${y1} Q ${Math.round((x1 + x2) / 2)} ${midY} ${x2} ${y2}`,
     lx: Math.round((x1 + x2) / 2),
-    ly: midY - 6,
+    ly: midY,
   };
 }
 
@@ -289,6 +300,7 @@ const edgeItems = computed(() => {
       toLabel: b.kind === "author" ? b.authors : b.typeLabel,
       inferred: isInferred,
       label,
+      labelW: label ? estimateLabelWidth(label) : 0,
       rationale,
       ...geom,
     });
@@ -300,6 +312,7 @@ const edgeItems = computed(() => {
     const showLabel = targets.length <= 2;
     targets.forEach((b, idx) => {
       const geom = buildEdgePath(authorBox.value, b);
+      const label = showLabel ? "Khởi lập luận" : "";
       result.push({
         key: `author-link-${idx}-${b.id}`,
         fromId: AUTHOR_NODE_ID,
@@ -307,7 +320,8 @@ const edgeItems = computed(() => {
         fromLabel: authorBox.value.authors,
         toLabel: b.typeLabel,
         inferred: true,
-        label: showLabel ? "Khởi lập luận" : "",
+        label,
+        labelW: label ? estimateLabelWidth(label) : 0,
         rationale: "",
         ...geom,
       });
@@ -448,127 +462,158 @@ onBeforeUnmount(() => {
             stroke-width="1.25"
           />
 
-          <g v-for="e in edgeItems" :key="e.key" class="ck12-dg-edge">
-            <title v-if="e.rationale">{{ e.label }}: {{ e.rationale }}</title>
-            <path
-              :d="e.d"
-              fill="none"
-              :stroke="e.inferred ? 'var(--read-text-dim, #baa78b)' : 'var(--read-accent, #f3c95b)'"
-              :stroke-width="e.inferred ? '1.6' : '2'"
-              :stroke-dasharray="e.inferred ? '6 4' : null"
-              :marker-end="`url(#${e.inferred ? markerDashedId : markerSolidId})`"
-            />
-            <text
-              v-if="e.label"
-              :x="e.lx"
-              :y="e.ly"
-              text-anchor="middle"
-              font-size="10.5"
-              font-weight="600"
-              :fill="e.inferred ? 'var(--read-text-dim, #baa78b)' : 'var(--read-han, #f3c95b)'"
-            >
-              {{ e.label }}
-            </text>
+          <g class="ck12-dg-edges">
+            <g v-for="e in edgeItems" :key="e.key" class="ck12-dg-edge">
+              <title v-if="e.rationale">{{ e.label }}: {{ e.rationale }}</title>
+              <path
+                :d="e.d"
+                fill="none"
+                :stroke="e.inferred ? 'var(--read-text-dim, #baa78b)' : 'var(--read-accent, #f3c95b)'"
+                :stroke-width="e.inferred ? '1.6' : '2'"
+                :stroke-dasharray="e.inferred ? '6 4' : null"
+                :marker-end="`url(#${e.inferred ? markerDashedId : markerSolidId})`"
+              />
+            </g>
           </g>
 
-          <!-- Nút tác giả ở đỉnh -->
-          <g
-            v-if="authorBox"
-            class="ck12-dg-node"
-            data-test="debate-node-author"
-            role="button"
-            tabindex="0"
-            :aria-pressed="isAuthorSelected ? 'true' : 'false'"
-            :aria-label="`Tác giả: ${authorBox.authors}`"
-            @click="selectNode(AUTHOR_NODE_ID)"
-            @keydown.enter.prevent="selectNode(AUTHOR_NODE_ID)"
-            @keydown.space.prevent="selectNode(AUTHOR_NODE_ID)"
-          >
-            <title>{{ authorBox.authors }}{{ authorBox.era ? ` — ${authorBox.era}` : "" }}</title>
-            <rect
-              :x="authorBox.x"
-              :y="authorBox.y"
-              :width="authorBox.w"
-              :height="authorBox.h"
-              rx="10"
-              fill="#a62b1a"
-              :stroke="isAuthorSelected ? '#fffaf0' : 'var(--read-accent, #f3c95b)'"
-              :stroke-width="isAuthorSelected ? '2.6' : '1.6'"
-            />
-            <text
-              :x="authorBox.cx"
-              :y="authorBox.y + 28"
-              text-anchor="middle"
-              font-size="12.5"
-              font-weight="700"
-              fill="#fffaf0"
+          <g class="ck12-dg-nodes">
+            <!-- Nút tác giả ở đỉnh -->
+            <g
+              v-if="authorBox"
+              class="ck12-dg-node"
+              data-test="debate-node-author"
+              role="button"
+              tabindex="0"
+              :aria-pressed="isAuthorSelected ? 'true' : 'false'"
+              :aria-label="`Tác giả: ${authorBox.authors}`"
+              @click="selectNode(AUTHOR_NODE_ID)"
+              @keydown.enter.prevent="selectNode(AUTHOR_NODE_ID)"
+              @keydown.space.prevent="selectNode(AUTHOR_NODE_ID)"
             >
-              <tspan v-for="(ln, li) in authorBox.titleLines" :key="'au-' + li" :x="authorBox.cx">{{ ln }}</tspan>
-            </text>
-            <text
-              v-if="authorBox.subtitleLines.length"
-              :x="authorBox.cx"
-              :y="authorBox.y + 49"
-              text-anchor="middle"
-              font-size="10.8"
-              fill="#fffaf0"
-              fill-opacity="0.92"
-            >
-              <tspan v-for="(ln, li) in authorBox.subtitleLines" :key="'er-' + li" :x="authorBox.cx">{{ ln }}</tspan>
-            </text>
-          </g>
-
-          <!-- Các nút luận điểm -->
-          <g
-            v-for="n in claimBoxes"
-            :key="n.id"
-            class="ck12-dg-node"
-            :data-test="`debate-node-${n.id}`"
-            role="button"
-            tabindex="0"
-            :aria-pressed="selectedNodeId === n.id ? 'true' : 'false'"
-            :aria-label="`${n.typeLabel}: ${n.statement}`"
-            @click="selectNode(n.id)"
-            @keydown.enter.prevent="selectNode(n.id)"
-            @keydown.space.prevent="selectNode(n.id)"
-          >
-            <title>{{ n.typeLabel }}: {{ n.statement }}</title>
-            <rect
-              :x="n.x"
-              :y="n.y"
-              :width="n.w"
-              :height="n.h"
-              rx="10"
-              fill="var(--read-surface-elevated, #241c15)"
-              :stroke="selectedNodeId === n.id ? 'var(--read-vermilion, #d94832)' : 'var(--read-border-strong, rgba(243, 201, 91, 0.46))'"
-              :stroke-width="selectedNodeId === n.id ? '2.6' : '1.4'"
-            />
-            <text
-              :x="n.cx"
-              :y="n.y + 21"
-              text-anchor="middle"
-              font-size="10.2"
-              font-weight="700"
-              :fill="selectedNodeId === n.id ? 'var(--read-vermilion-text, #ff7862)' : 'var(--read-accent, #f3c95b)'"
-            >
-              {{ n.typeLabel }}
-            </text>
-            <text
-              :x="n.cx"
-              :y="n.y + (n.lines.length > 1 ? 42 : 49)"
-              text-anchor="middle"
-              font-size="11.2"
-              fill="var(--read-heading, #fffaf0)"
-            >
-              <tspan
-                v-for="(ln, li) in n.lines"
-                :key="`${n.id}-l-${li}`"
-                :x="n.cx"
-                :dy="li === 0 ? 0 : 15"
+              <title>{{ authorBox.authors }}{{ authorBox.era ? ` — ${authorBox.era}` : "" }}</title>
+              <rect
+                :x="authorBox.x"
+                :y="authorBox.y"
+                :width="authorBox.w"
+                :height="authorBox.h"
+                rx="10"
+                fill="#a62b1a"
+                :stroke="isAuthorSelected ? '#fffaf0' : 'var(--read-accent, #f3c95b)'"
+                :stroke-width="isAuthorSelected ? '2.6' : '1.6'"
+              />
+              <text
+                :x="authorBox.cx"
+                :y="authorBox.titleY"
+                text-anchor="middle"
+                font-size="12.5"
+                font-weight="700"
+                fill="#fffaf0"
               >
-                {{ ln }}
-              </tspan>
-            </text>
+                <tspan
+                  v-for="(ln, li) in authorBox.titleLines"
+                  :key="'au-' + li"
+                  :x="authorBox.cx"
+                  :dy="li === 0 ? 0 : 16"
+                >
+                  {{ ln }}
+                </tspan>
+              </text>
+              <text
+                v-if="authorBox.subtitleLines.length"
+                :x="authorBox.cx"
+                :y="authorBox.subtitleY"
+                text-anchor="middle"
+                font-size="10.8"
+                fill="#fffaf0"
+                fill-opacity="0.92"
+              >
+                <tspan v-for="(ln, li) in authorBox.subtitleLines" :key="'er-' + li" :x="authorBox.cx">{{ ln }}</tspan>
+              </text>
+            </g>
+
+            <!-- Các nút luận điểm -->
+            <g
+              v-for="n in claimBoxes"
+              :key="n.id"
+              class="ck12-dg-node"
+              :data-test="`debate-node-${n.id}`"
+              role="button"
+              tabindex="0"
+              :aria-pressed="selectedNodeId === n.id ? 'true' : 'false'"
+              :aria-label="`${n.typeLabel}: ${n.statement}`"
+              @click="selectNode(n.id)"
+              @keydown.enter.prevent="selectNode(n.id)"
+              @keydown.space.prevent="selectNode(n.id)"
+            >
+              <title>{{ n.typeLabel }}: {{ n.statement }}</title>
+              <rect
+                :x="n.x"
+                :y="n.y"
+                :width="n.w"
+                :height="n.h"
+                rx="10"
+                fill="var(--read-surface-elevated, #241c15)"
+                :stroke="selectedNodeId === n.id ? 'var(--read-vermilion, #d94832)' : 'var(--read-border-strong, rgba(243, 201, 91, 0.46))'"
+                :stroke-width="selectedNodeId === n.id ? '2.6' : '1.4'"
+              />
+              <text
+                :x="n.cx"
+                :y="n.y + 21"
+                text-anchor="middle"
+                font-size="10.2"
+                font-weight="700"
+                :fill="selectedNodeId === n.id ? 'var(--read-vermilion-text, #ff7862)' : 'var(--read-accent, #f3c95b)'"
+              >
+                {{ n.typeLabel }}
+              </text>
+              <text
+                :x="n.cx"
+                :y="n.y + (n.lines.length > 1 ? 42 : 49)"
+                text-anchor="middle"
+                font-size="11.2"
+                fill="var(--read-heading, #fffaf0)"
+              >
+                <tspan
+                  v-for="(ln, li) in n.lines"
+                  :key="`${n.id}-l-${li}`"
+                  :x="n.cx"
+                  :dy="li === 0 ? 0 : 15"
+                >
+                  {{ ln }}
+                </tspan>
+              </text>
+            </g>
+          </g>
+
+          <!-- Nhãn cạnh vẽ sau nút để không bao giờ bị ô chữ nhật che khuất -->
+          <g class="ck12-dg-edge-labels">
+            <g
+              v-for="e in edgeItems.filter((item) => item.label)"
+              :key="'lbl-' + e.key"
+              class="ck12-dg-edge-label"
+            >
+              <title v-if="e.rationale">{{ e.label }}: {{ e.rationale }}</title>
+              <rect
+                :x="e.lx - e.labelW / 2"
+                :y="e.ly - 10"
+                :width="e.labelW"
+                height="20"
+                rx="5"
+                fill="var(--read-bg-soft, #15110d)"
+                stroke="var(--read-border, rgba(243, 201, 91, 0.22))"
+                stroke-width="1"
+              />
+              <text
+                :x="e.lx"
+                :y="e.ly + 4"
+                text-anchor="middle"
+                font-size="10.5"
+                font-weight="600"
+                :fill="e.inferred ? 'var(--read-text-dim, #baa78b)' : 'var(--read-han, #f3c95b)'"
+              >
+                {{ e.label }}
+              </text>
+            </g>
           </g>
         </svg>
 
@@ -714,9 +759,12 @@ onBeforeUnmount(() => {
 }
 .ck12-dg-svg {
   width: 100%;
-  max-width: 720px;
+  max-width: 880px;
   height: auto;
   display: block;
+}
+.ck12-dg-edge-labels {
+  pointer-events: none;
 }
 .ck12-dg-node {
   cursor: pointer;
@@ -795,6 +843,7 @@ onBeforeUnmount(() => {
 }
 .ck12-dg-rel-list li {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 5px;
   font-size: 0.8rem;
@@ -807,6 +856,8 @@ onBeforeUnmount(() => {
   color: var(--read-accent, #f3c95b);
   font-size: 0.72rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .ck12-dg-rel-kind.inferred {
   border-style: dashed;
