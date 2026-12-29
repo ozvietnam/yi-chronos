@@ -3,7 +3,7 @@
   "pack_id": "pack_hien_truong_tnow",
   "work_package_id": "W-STRATA-05",
   "axis_id": "TRUC_3_HIEN_TRUONG_TNOW",
-  "title_vi": "Gói Hiện Trường t_now — Phong Thủy (W04), Đông Y Nội Kinh (W05, 8 quy luật) & Nhân Tướng Học (W05, 8 quy luật)",
+  "title_vi": "Gói Hiện Trường t_now — Phong Thủy (W04/W06), Đông Y Nội Kinh (W05/W06) & Nhân Tướng Học (W05/W06; 36 từ điển 4 cột & 21 quy luật W06)",
   "monographs": [
     {
       "slug": "phong-thuy-trach-kinh-am-duong-tuong-dac",
@@ -3381,6 +3381,3193 @@
           }
         ]
       }
+    },
+    {
+      "slug": "dong-y-to-van-q20-ngu-van-quyen-hanh",
+      "kind": "PRINCIPLE",
+      "school": "dong_y_van_khi",
+      "title_vi": "Ngũ vận quyền hành — cân bằng động và ngoại lệ thiên địa tứ tắc (Tố Vấn quyển 20)",
+      "title_zh": "黃帝內經・素問・五運權衡",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:2464-2509",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%8D%B7",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_KHAC",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TA_TUONG_NGON_LY"
+      ],
+      "source_quote_zh": "夫五運之政，猶權衡也，高者抑之，下者舉之，化者應之，變者復之，此生長化成收藏之理，氣之常也",
+      "summary_vi": "Hệ thống tự nhiên vận hành như cán cân: kích hoạt phản ứng điều chỉnh bù trừ (vượng quá thì ức lại, thiếu thì nâng lên) để tái lập trạng thái bình hòa. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa ranh giới y khoa (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Hoàng Đế Nội Kinh — Tố Vấn quyển 20 (Khí Giao Biến, Ngũ Thường Chính), revid=2093934, sha256=6937b4063824e573dfb85bbe1f2483df1c843de3137b21912df75f3c699f4615, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[2464, 2509], exceptionCharRange=[2510, 2520]; nhãn PD-old trên zh.wikisource.org).",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc – Tây Hán (bản Tố Vấn cổ lưu truyền)",
+        "authors_vi": "Hoàng Đế Nội Kinh — Tố Vấn quyển 20 (chính văn PD-old trên zh.wikisource.org)",
+        "foundational_axioms_vi": "Hệ sinh thái và nhịp sinh học vận hành theo thế cân bằng động, chu kỳ nền dài hạn và ngưỡng dừng an toàn.",
+        "polemical_target_vi": "Phản biện lối suy diễn biến cố đột ngột thành quy luật cứng và thói can thiệp quá liều làm hại sức nền."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "五運權衡",
+          "han_thuong": "五行之气的调节犹如天平秤杆，过高的抑平，过低的抬升，顺化则呼应，剧变则反制回稳。 现代多把“权衡”仅用于利益计算，原经指动态平衡的负反馈机制。",
+          "viet_han_viet": "Ngũ vận quyền hành",
+          "viet_giai_nghia": "Cơ chế cân bằng động như cán cân: Trong Khí Giao Biến Đại Luận, sự vận hành của năm khí luôn có xu hướng kéo về trung bình khi bị thái quá hay bất cập. (Tránh hiểu lệch: Dễ hiểu lệch thành tính toán hơn thua; bản gốc chỉ quy luật hồi quy cân bằng tự nhiên. Liên hệ hiện đại: Tương đồng nguyên lý điều khiển phản hồi âm trong kỹ thuật hệ thống và tự điều chỉnh tải công việc.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:2464-2494",
+          "source_quote_zh": "夫五運之政，猶權衡也，高者抑之，下者舉之，化者應之，變者復之"
+        },
+        {
+          "han_co": "平氣",
+          "han_thuong": "生发、成长、转化、收敛、收藏五个环节各循其序而不过度压抑，即是平和之气。 并非静止不动或没有波动，而是各阶段皆不互相阻碍失衡。",
+          "viet_han_viet": "Bình khí",
+          "viet_giai_nghia": "Trạng thái hài hòa không giai đoạn nào chèn ép nhau: Ngũ Thường Chính Đại Luận định nghĩa năm trạng thái bình hòa: phu hòa, thăng minh, bị hóa, thẩm bình, tĩnh thuận. (Tránh hiểu lệch: Tránh hiểu nhầm bình khí là trì trệ bằng phẳng tuyệt đối. Liên hệ hiện đại: Tương ứng nhịp làm việc đủ năm pha: khởi tạo, phát triển, chuẩn hóa, gặt hái và nghỉ phục hồi.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:4517-4548",
+          "source_quote_zh": "故生而勿殺，長而勿罰，化而勿制，收而勿害，藏而勿抑，是謂平氣。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "夫五運之政，猶權衡也，高者抑之，下者舉之，化者應之，變者復之，此生長化成收藏之理，氣之常也",
+          "implicit_premise_vi": "Một yếu tố khí hậu hoặc nhịp sinh hoạt bị thái quá hay bất cập rõ rệt",
+          "modern_meaning_vi": "Hệ thống tự nhiên vận hành như cán cân: kích hoạt phản ứng điều chỉnh bù trừ (vượng quá thì ức lại, thiếu thì nâng lên) để tái lập trạng thái bình hòa"
+        },
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "失常，則天地四塞矣。",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ: nếu mất hẳn nhịp điều hòa nền khiến hai vế không còn thắng–bù được, kinh văn gọi là thiên địa tứ tắc (tắc nghẽn toàn cục)."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức y khoa: chỉ là mô hình nhịp sinh học, cân bằng môi trường và dưỡng sinh cổ điển hỗ trợ tự quan sát thói quen; tuyệt đối không thay thế chẩn đoán, xét nghiệm, kê đơn hay phác đồ điều trị y khoa hiện đại.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dy-w06-rule-01-q1",
+          "claim_type": "QUESTION",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Khi một yếu tố khí hậu hoặc nhịp sinh hoạt bị thái quá hay bất cập rõ rệt, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-01-c1",
+          "claim_type": "CLAIM",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Hệ thống tự nhiên vận hành như cán cân: kích hoạt phản ứng điều chỉnh bù trừ (vượng quá thì ức lại, thiếu thì nâng lên) để tái lập trạng thái bình hòa",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-01-e1",
+          "claim_type": "EVIDENCE",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Nguyên văn trích dẫn từ Hoàng Đế Nội Kinh — Tố Vấn quyển 20 (Khí Giao Biến, Ngũ Thường Chính) (revid=2093934, UTF-16 [2464, 2509]).",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:2464-2509",
+          "source_quote_zh": "夫五運之政，猶權衡也，高者抑之，下者舉之，化者應之，變者復之，此生長化成收藏之理，氣之常也",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-01-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Ngoại lệ: nếu mất hẳn nhịp điều hòa nền khiến hai vế không còn thắng–bù được, kinh văn gọi là thiên địa tứ tắc (tắc nghẽn toàn cục).",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:2510-2520",
+          "source_quote_zh": "失常，則天地四塞矣。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dy-w06-rule-01-e1",
+          "to_claim_id": "clm-dy-w06-rule-01-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (dy-w06-rule-01) neo đúng UTF-16 [2464, 2509]."
+        },
+        {
+          "from_claim_id": "clm-dy-w06-rule-01-rev1",
+          "to_claim_id": "clm-dy-w06-rule-01-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (dy-w06-rule-01) neo đúng UTF-16 [2510, 2520]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "BALANCE_FULCRUM",
+        "title_vi": "Cán cân điều chỉnh bù trừ ngũ vận",
+        "source_image_vi": "Một yếu tố khí hậu hoặc nhịp sinh hoạt bị thái quá hay bất cập rõ rệt",
+        "nodes": [
+          {
+            "label_vi": "Thái quá / bất cập",
+            "role": "mất cân bằng"
+          },
+          {
+            "label_vi": "Ức cao nâng thấp",
+            "role": "phản hồi âm"
+          },
+          {
+            "label_vi": "Thiên địa tứ tắc",
+            "role": "ngoại lệ tắc nghẽn"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Một yếu tố khí hậu hoặc nhịp sinh hoạt bị thái quá hay bất cập rõ rệt"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Hệ thống tự nhiên vận hành như cán cân: kích hoạt phản ứng điều chỉnh bù trừ (vượng quá thì ức lại, thiếu thì nâng lên) để tái lập trạng thái bình hòa"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ: nếu mất hẳn nhịp điều hòa nền khiến hai vế không còn thắng–bù được, kinh văn gọi là thiên địa tứ tắc (tắc nghẽn toàn cục)."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "dong-y-to-van-q20-ung-thuong-bat-ung-tot",
+      "kind": "PRINCIPLE",
+      "school": "dong_y_van_khi",
+      "title_vi": "Ứng thường bất ứng tốt — tách chu kỳ nền khỏi biến động đột ngột (Tố Vấn quyển 20)",
+      "title_zh": "黃帝內經・素問・應常不應卒",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:2938-2954",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%8D%B7",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "TIEN_HAU_TUONG_PHAN",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "承天而行之，故無妄動，無不應也。",
+      "summary_vi": "Chấp nhận quy luật phản ánh những chu kỳ đều đặn lâu dài của thời tiết và thời điểm nền. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa ranh giới y khoa (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Hoàng Đế Nội Kinh — Tố Vấn quyển 20 (Khí Giao Biến, Ngũ Thường Chính), revid=2093934, sha256=6937b4063824e573dfb85bbe1f2483df1c843de3137b21912df75f3c699f4615, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[2938, 2954], exceptionCharRange=[2954, 2985]; nhãn PD-old trên zh.wikisource.org).",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc – Tây Hán (bản Tố Vấn cổ lưu truyền)",
+        "authors_vi": "Hoàng Đế Nội Kinh — Tố Vấn quyển 20 (chính văn PD-old trên zh.wikisource.org)",
+        "foundational_axioms_vi": "Hệ sinh thái và nhịp sinh học vận hành theo thế cân bằng động, chu kỳ nền dài hạn và ngưỡng dừng an toàn.",
+        "polemical_target_vi": "Phản biện lối suy diễn biến cố đột ngột thành quy luật cứng và thói can thiệp quá liều làm hại sức nền."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "應常不應卒",
+          "han_thuong": "天象对应的是持久常规的节律，而非偶然突发的局部波动。 易误以为每次突发异常都能找到唯一星象征兆，原文明确区分“常”与“卒”。",
+          "viet_han_viet": "Ứng thường bất ứng tốt",
+          "viet_giai_nghia": "Đáp ứng theo quy luật dài hạn, không suy diễn biến cố đột ngột: Tố Vấn phân biệt rành mạch chu kỳ nền (thường) và nhiễu đột xuất (tốt), chống quy kết vội vàng. (Tránh hiểu lệch: Không được gán mọi sự cố ngắn hạn cho một quy luật vũ trụ cứng nhắc. Liên hệ hiện đại: Giống phân tách tín hiệu xu hướng (signal) khỏi nhiễu ngẫu nhiên (noise) khi theo dõi dữ liệu.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:2938-2979",
+          "source_quote_zh": "承天而行之，故無妄動，無不應也。卒然而動者，氣之交變也，其不應焉。故曰︰應常不應卒"
+        },
+        {
+          "han_co": "化不可代，時不可違",
+          "han_thuong": "自然恢复转化不能强行替代，节律时机不可违逆，须调养等待其自行复原。 现代易急躁追求速效，原文强调阶段性恢复需要时间窗口。",
+          "viet_han_viet": "Hóa bất khả đại, thời bất khả vi",
+          "viet_giai_nghia": "Không đốt cháy giai đoạn phục hồi, tôn trọng nhịp thời gian: Sau biến động dài, dù nút thắt đã thông vẫn cần giai đoạn bồi dưỡng yên tĩnh để cơ thể tự khôi phục. (Tránh hiểu lệch: Không đánh đồng với buông mặc không xử lý nguyên nhân khi cần hỗ trợ chuyên môn. Liên hệ hiện đại: Nguyên lý quản trị hồi phục: tôn trọng thời gian tái tạo thay vì ép tăng tốc ngay sau kiệt sức.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:8865-8887",
+          "source_quote_zh": "故大要曰︰無代化，無違時，必養必和，待其來復"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "承天而行之，故無妄動，無不應也。",
+          "implicit_premise_vi": "Quan sát biến động môi trường theo mùa để đánh giá mức độ phù hợp của thói quen sinh hoạt",
+          "modern_meaning_vi": "Chấp nhận quy luật phản ánh những chu kỳ đều đặn lâu dài của thời tiết và thời điểm nền"
+        },
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "卒然而動者，氣之交變也，其不應焉。故曰︰應常不應卒，此之謂也。",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ: những cú biến động đột ngột nhất thời do giao thoa ngẫu nhiên không bắt buộc ứng vào chu kỳ lớn."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức y khoa: chỉ là mô hình nhịp sinh học, cân bằng môi trường và dưỡng sinh cổ điển hỗ trợ tự quan sát thói quen; tuyệt đối không thay thế chẩn đoán, xét nghiệm, kê đơn hay phác đồ điều trị y khoa hiện đại.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dy-w06-rule-02-q1",
+          "claim_type": "QUESTION",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Khi quan sát biến động môi trường theo mùa để đánh giá mức độ phù hợp của thói quen sinh hoạt, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-02-c1",
+          "claim_type": "CLAIM",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Chấp nhận quy luật phản ánh những chu kỳ đều đặn lâu dài của thời tiết và thời điểm nền",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-02-e1",
+          "claim_type": "EVIDENCE",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Nguyên văn trích dẫn từ Hoàng Đế Nội Kinh — Tố Vấn quyển 20 (Khí Giao Biến, Ngũ Thường Chính) (revid=2093934, UTF-16 [2938, 2954]).",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:2938-2954",
+          "source_quote_zh": "承天而行之，故無妄動，無不應也。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-02-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Ngoại lệ: những cú biến động đột ngột nhất thời do giao thoa ngẫu nhiên không bắt buộc ứng vào chu kỳ lớn.",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:2954-2985",
+          "source_quote_zh": "卒然而動者，氣之交變也，其不應焉。故曰︰應常不應卒，此之謂也。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dy-w06-rule-02-e1",
+          "to_claim_id": "clm-dy-w06-rule-02-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (dy-w06-rule-02) neo đúng UTF-16 [2938, 2954]."
+        },
+        {
+          "from_claim_id": "clm-dy-w06-rule-02-rev1",
+          "to_claim_id": "clm-dy-w06-rule-02-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (dy-w06-rule-02) neo đúng UTF-16 [2954, 2985]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "PHASE_WAVE_12",
+        "title_vi": "Phân tách chu kỳ nền và nhiễu đột xuất",
+        "source_image_vi": "Quan sát biến động môi trường theo mùa để đánh giá mức độ phù hợp của thói quen sinh hoạt",
+        "nodes": [
+          {
+            "label_vi": "Chu kỳ đều đặn",
+            "role": "tín hiệu nền"
+          },
+          {
+            "label_vi": "Theo dõi nhịp mùa",
+            "role": "điều chỉnh thói quen"
+          },
+          {
+            "label_vi": "Giao biến đột ngột",
+            "role": "ngoại lệ nhiễu"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Quan sát biến động môi trường theo mùa để đánh giá mức độ phù hợp của thói quen sinh hoạt"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Chấp nhận quy luật phản ánh những chu kỳ đều đặn lâu dài của thời tiết và thời điểm nền"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ: những cú biến động đột ngột nhất thời do giao thoa ngẫu nhiên không bắt buộc ứng vào chu kỳ lớn."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "dong-y-to-van-q20-dai-doc-tri-benh-nguong-dung",
+      "kind": "PRINCIPLE",
+      "school": "dong_y_van_khi",
+      "title_vi": "Ngưỡng dừng can thiệp — thập khứ kỳ lục đến kỳ cửu (Tố Vấn quyển 20)",
+      "title_zh": "黃帝內經・素問・大毒治病十去其六",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:8655-8715",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%8D%B7",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_KHAC",
+      "rhetoric_operators": [
+        "CA_QUYET_KHOA_VAN",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "大毒治病，十去其六，常毒治病，十去其七，小毒治病，十去其八，無毒治病，十去其九。穀肉果菜，食養盡之，無使過之，傷其正也。",
+      "summary_vi": "Biện pháp càng mạnh càng phải dừng sớm (loại mạnh dừng ở sáu phần, loại thường bảy phần, loại nhẹ tám phần, không độc chín phần) rồi dùng nếp ăn uống lành mạnh để bồi tiếp. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa ranh giới y khoa (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Hoàng Đế Nội Kinh — Tố Vấn quyển 20 (Khí Giao Biến, Ngũ Thường Chính), revid=2093934, sha256=6937b4063824e573dfb85bbe1f2483df1c843de3137b21912df75f3c699f4615, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[8655, 8715], exceptionCharRange=[8715, 8732]; nhãn PD-old trên zh.wikisource.org).",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc – Tây Hán (bản Tố Vấn cổ lưu truyền)",
+        "authors_vi": "Hoàng Đế Nội Kinh — Tố Vấn quyển 20 (chính văn PD-old trên zh.wikisource.org)",
+        "foundational_axioms_vi": "Hệ sinh thái và nhịp sinh học vận hành theo thế cân bằng động, chu kỳ nền dài hạn và ngưỡng dừng an toàn.",
+        "polemical_target_vi": "Phản biện lối suy diễn biến cố đột ngột thành quy luật cứng và thói can thiệp quá liều làm hại sức nền."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "十去其六",
+          "han_thuong": "药性越峻烈越须适可而止，待邪减至相应比例即停攻伐，余者靠饮食调养收尾。 易误读为“必须猛药追到底”，原经重在控制干预副作用、保护正气。",
+          "viet_han_viet": "Thập khứ kỳ lục",
+          "viet_giai_nghia": "Can thiệp mạnh phải dừng đúng ngưỡng để giữ sức nền: Nguyên tắc định lượng ngưỡng dừng: biện pháp càng mạnh càng phải hạ liều sớm rồi chuyển sang bồi dưỡng bằng thực phẩm và nếp sống. (Tránh hiểu lệch: Không phải cứ thấy hiệu quả bước đầu là tăng cường độ kéo dài mãi. Liên hệ hiện đại: Giống chiến lược giảm rủi ro: can thiệp cấp bách chỉ xử lý phần đỉnh rồi chuyển về duy trì bền vững.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:8655-8695",
+          "source_quote_zh": "大毒治病，十去其六，常毒治病，十去其七，小毒治病，十去其八，無毒治病，十去其九。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "CA_QUYET_KHOA_VAN",
+          "han_snippet": "大毒治病，十去其六，常毒治病，十去其七，小毒治病，十去其八，無毒治病，十去其九。穀肉果菜，食養盡之，無使過之，傷其正也。",
+          "implicit_premise_vi": "Áp dụng can thiệp điều chỉnh theo mức độ mạnh nhẹ khác nhau",
+          "modern_meaning_vi": "Biện pháp càng mạnh càng phải dừng sớm (loại mạnh dừng ở sáu phần, loại thường bảy phần, loại nhẹ tám phần, không độc chín phần) rồi dùng nếp ăn uống lành mạnh để bồi tiếp"
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "不盡，行復如法，必先歲氣，無伐天和",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ: nếu chưa giải quyết hết gốc vấn đề thì lặp lại thận trọng theo đúng nguyên tắc, cấm lạm dụng quá tay làm hại sức nền."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức y khoa: chỉ là mô hình nhịp sinh học, cân bằng môi trường và dưỡng sinh cổ điển hỗ trợ tự quan sát thói quen; tuyệt đối không thay thế chẩn đoán, xét nghiệm, kê đơn hay phác đồ điều trị y khoa hiện đại.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dy-w06-rule-03-q1",
+          "claim_type": "QUESTION",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Khi áp dụng can thiệp điều chỉnh theo mức độ mạnh nhẹ khác nhau, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-03-c1",
+          "claim_type": "CLAIM",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Biện pháp càng mạnh càng phải dừng sớm (loại mạnh dừng ở sáu phần, loại thường bảy phần, loại nhẹ tám phần, không độc chín phần) rồi dùng nếp ăn uống lành mạnh để bồi tiếp",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-03-e1",
+          "claim_type": "EVIDENCE",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Nguyên văn trích dẫn từ Hoàng Đế Nội Kinh — Tố Vấn quyển 20 (Khí Giao Biến, Ngũ Thường Chính) (revid=2093934, UTF-16 [8655, 8715]).",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:8655-8715",
+          "source_quote_zh": "大毒治病，十去其六，常毒治病，十去其七，小毒治病，十去其八，無毒治病，十去其九。穀肉果菜，食養盡之，無使過之，傷其正也。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-03-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Ngoại lệ: nếu chưa giải quyết hết gốc vấn đề thì lặp lại thận trọng theo đúng nguyên tắc, cấm lạm dụng quá tay làm hại sức nền.",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:8715-8732",
+          "source_quote_zh": "不盡，行復如法，必先歲氣，無伐天和",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dy-w06-rule-03-e1",
+          "to_claim_id": "clm-dy-w06-rule-03-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (dy-w06-rule-03) neo đúng UTF-16 [8655, 8715]."
+        },
+        {
+          "from_claim_id": "clm-dy-w06-rule-03-rev1",
+          "to_claim_id": "clm-dy-w06-rule-03-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (dy-w06-rule-03) neo đúng UTF-16 [8715, 8732]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "BALANCE_FULCRUM",
+        "title_vi": "Thang ngưỡng dừng bảo vệ sức nền",
+        "source_image_vi": "Áp dụng can thiệp điều chỉnh theo mức độ mạnh nhẹ khác nhau",
+        "nodes": [
+          {
+            "label_vi": "Biện pháp mạnh",
+            "role": "dừng ở sáu phần"
+          },
+          {
+            "label_vi": "Bồi dưỡng nếp ăn",
+            "role": "giữ sức nền"
+          },
+          {
+            "label_vi": "Chưa dứt gốc",
+            "role": "lặp lại thận trọng"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Áp dụng can thiệp điều chỉnh theo mức độ mạnh nhẹ khác nhau"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Biện pháp càng mạnh càng phải dừng sớm (loại mạnh dừng ở sáu phần, loại thường bảy phần, loại nhẹ tám phần, không độc chín phần) rồi dùng nếp ăn uống lành mạnh để bồi tiếp"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ: nếu chưa giải quyết hết gốc vấn đề thì lặp lại thận trọng theo đúng nguyên tắc, cấm lạm dụng quá tay làm hại sức nền."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "dong-y-to-van-q20-dong-khi-va-gia-gia-phan-chi",
+      "kind": "PRINCIPLE",
+      "school": "dong_y_van_khi",
+      "title_vi": "Điều hòa thuận khí và ngoại lệ giả tượng đảo ngược (Tố Vấn quyển 20)",
+      "title_zh": "黃帝內經・素問・同氣與假者反之",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:6772-6811",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%8D%B7",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "氣寒氣涼，治以寒涼，行水漬之。氣溫氣熱，治以溫熱，強其內守。必同其氣，可使平也",
+      "summary_vi": "Xử lý thuận theo tính chất khí tương ứng (lạnh mát thì điều bằng hàn lương kèm ngâm rửa dẫn lưu; ấm nóng thì điều bằng ôn nhiệt giữ vững nội thủ) để kéo về trạng thái bình hòa. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa ranh giới y khoa (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Hoàng Đế Nội Kinh — Tố Vấn quyển 20 (Khí Giao Biến, Ngũ Thường Chính), revid=2093934, sha256=6937b4063824e573dfb85bbe1f2483df1c843de3137b21912df75f3c699f4615, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[6772, 6811], exceptionCharRange=[6812, 6817]; nhãn PD-old trên zh.wikisource.org).",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc – Tây Hán (bản Tố Vấn cổ lưu truyền)",
+        "authors_vi": "Hoàng Đế Nội Kinh — Tố Vấn quyển 20 (chính văn PD-old trên zh.wikisource.org)",
+        "foundational_axioms_vi": "Hệ sinh thái và nhịp sinh học vận hành theo thế cân bằng động, chu kỳ nền dài hạn và ngưỡng dừng an toàn.",
+        "polemical_target_vi": "Phản biện lối suy diễn biến cố đột ngột thành quy luật cứng và thói can thiệp quá liều làm hại sức nền."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "神機與氣立",
+          "han_thuong": "内在自主调适机制称“神机”，与外界环境交互维持称“气立”。 并非神秘玄学名词，而是古代对内稳态与环境交换双系统的概括。",
+          "viet_han_viet": "Thần cơ dữ khí lập",
+          "viet_giai_nghia": "Cơ chế tự điều chỉnh bên trong và trao đổi với bên ngoài: Tố Vấn tách hai gốc duy trì sự sống: động cơ nội tại (thần cơ) và sự nâng đỡ từ môi trường (khí lập). (Tránh hiểu lệch: Cấm hiểu thần cơ theo nghĩa bùa chú hay siêu nhiên. Liên hệ hiện đại: Tương tự tách sức bền nội tại (chất lượng giấc ngủ, nội lực) khỏi yếu tố môi trường (khí hậu, không khí, ánh sáng).)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:8010-8041",
+          "source_quote_zh": "根於中者，命曰神機，神去則機息根於外者，命曰氣立，氣止則化絕。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "氣寒氣涼，治以寒涼，行水漬之。氣溫氣熱，治以溫熱，強其內守。必同其氣，可使平也",
+          "implicit_premise_vi": "Điều chỉnh thể trạng hoặc thói quen sinh hoạt theo khuynh hướng hàn–lương hay ôn–nhiệt rõ rệt",
+          "modern_meaning_vi": "Xử lý thuận theo tính chất khí tương ứng (lạnh mát thì điều bằng hàn lương kèm ngâm rửa dẫn lưu; ấm nóng thì điều bằng ôn nhiệt giữ vững nội thủ) để kéo về trạng thái bình hòa"
+        },
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "假者反之。",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ: gặp trường hợp giả tượng (biểu hiện bề mặt ngược với bản chất thật) thì phải xử lý ngược lại thay vì thuận chiều."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức y khoa: chỉ là mô hình nhịp sinh học, cân bằng môi trường và dưỡng sinh cổ điển hỗ trợ tự quan sát thói quen; tuyệt đối không thay thế chẩn đoán, xét nghiệm, kê đơn hay phác đồ điều trị y khoa hiện đại.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dy-w06-rule-04-q1",
+          "claim_type": "QUESTION",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Khi điều chỉnh thể trạng hoặc thói quen sinh hoạt theo khuynh hướng hàn–lương hay ôn–nhiệt rõ rệt, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-04-c1",
+          "claim_type": "CLAIM",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Xử lý thuận theo tính chất khí tương ứng (lạnh mát thì điều bằng hàn lương kèm ngâm rửa dẫn lưu; ấm nóng thì điều bằng ôn nhiệt giữ vững nội thủ) để kéo về trạng thái bình hòa",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-04-e1",
+          "claim_type": "EVIDENCE",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Nguyên văn trích dẫn từ Hoàng Đế Nội Kinh — Tố Vấn quyển 20 (Khí Giao Biến, Ngũ Thường Chính) (revid=2093934, UTF-16 [6772, 6811]).",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:6772-6811",
+          "source_quote_zh": "氣寒氣涼，治以寒涼，行水漬之。氣溫氣熱，治以溫熱，強其內守。必同其氣，可使平也",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-04-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Ngoại lệ: gặp trường hợp giả tượng (biểu hiện bề mặt ngược với bản chất thật) thì phải xử lý ngược lại thay vì thuận chiều.",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:6812-6817",
+          "source_quote_zh": "假者反之。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dy-w06-rule-04-e1",
+          "to_claim_id": "clm-dy-w06-rule-04-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (dy-w06-rule-04) neo đúng UTF-16 [6772, 6811]."
+        },
+        {
+          "from_claim_id": "clm-dy-w06-rule-04-rev1",
+          "to_claim_id": "clm-dy-w06-rule-04-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (dy-w06-rule-04) neo đúng UTF-16 [6812, 6817]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "FORCE_VECTOR_FIELD",
+        "title_vi": "Trục thuận khí và đảo chiều giả tượng",
+        "source_image_vi": "Điều chỉnh thể trạng hoặc thói quen sinh hoạt theo khuynh hướng hàn–lương hay ôn–nhiệt rõ rệt",
+        "nodes": [
+          {
+            "label_vi": "Hàn lương ôn nhiệt",
+            "role": "xu hướng rõ rệt"
+          },
+          {
+            "label_vi": "Thuận khí điều hòa",
+            "role": "đưa về bình hòa"
+          },
+          {
+            "label_vi": "Giả tượng bề mặt",
+            "role": "ngoại lệ đảo ngược"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Điều chỉnh thể trạng hoặc thói quen sinh hoạt theo khuynh hướng hàn–lương hay ôn–nhiệt rõ rệt"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Xử lý thuận theo tính chất khí tương ứng (lạnh mát thì điều bằng hàn lương kèm ngâm rửa dẫn lưu; ấm nóng thì điều bằng ôn nhiệt giữ vững nội thủ) để kéo về trạng thái bình hòa"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ: gặp trường hợp giả tượng (biểu hiện bề mặt ngược với bản chất thật) thì phải xử lý ngược lại thay vì thuận chiều."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "dong-y-to-van-q21-tu-uy-va-khi-trai-mua",
+      "kind": "PRINCIPLE",
+      "school": "dong_y_van_khi",
+      "title_vi": "Tứ úy tránh chồng cực tính và ngoại lệ thời tiết trái mùa (Tố Vấn quyển 21)",
+      "title_zh": "黃帝內經・素問・司氣四畏",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q21:6001-6040",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%80%E5%8D%B7",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "KHAC_TA",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "司氣以熱，用熱無犯，司氣以寒，用寒無犯，司氣以涼，用涼無犯，司氣以溫，用溫無犯",
+      "summary_vi": "Tránh dồn thêm tác nhân ăn uống hay sinh hoạt cùng cực tính với pha thời tiết chủ đạo (tứ úy). (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa ranh giới y khoa (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Hoàng Đế Nội Kinh — Tố Vấn quyển 21 (Lục Nguyên Chính Kỷ), revid=2093943, sha256=2499f6d0924318619658ca9fc9b6c4ab322c3a75411d19a0b91056fed5d32713, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[6001, 6040], exceptionCharRange=[6086, 6113]; nhãn PD-old trên zh.wikisource.org).",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc – Tây Hán (bản Tố Vấn cổ lưu truyền)",
+        "authors_vi": "Hoàng Đế Nội Kinh — Tố Vấn quyển 21 (chính văn PD-old trên zh.wikisource.org)",
+        "foundational_axioms_vi": "Không chồng thêm tác nhân cùng cực lên pha thời tiết chủ đạo; luôn đối chiếu khí hậu thực địa trước khi linh hoạt điều chỉnh.",
+        "polemical_target_vi": "Phản biện lối áp dụng máy móc theo lịch mà bỏ qua thời tiết thực tế trái mùa."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "四畏",
+          "han_thuong": "在热、寒、凉、温四类主导气运时节，避免盲目叠加同类极端刺激。 不是机械禁用，下文随即补出“天气反时”与“胜其主”两个例外。",
+          "viet_han_viet": "Tứ úy",
+          "viet_giai_nghia": "Bốn kiêng kỵ không chồng thêm tác nhân cùng cực: Lục Nguyên Chính Kỷ Đại Luận nhắc tránh dồn nhiệt vào lúc đã nóng gắt hoặc dồn lạnh vào lúc đã rét đậm. (Tránh hiểu lệch: Không áp dụng cứng nhắc nếu thời tiết thực tế đảo ngược so với lịch. Liên hệ hiện đại: Nguyên tắc tránh khuếch đại quá tải (no positive-feedback piling) trong vận hành và sinh hoạt.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q21:6001-6040",
+          "source_quote_zh": "司氣以熱，用熱無犯，司氣以寒，用寒無犯，司氣以涼，用涼無犯，司氣以溫，用溫無犯"
+        },
+        {
+          "han_co": "鬱極迺發",
+          "han_thuong": "长期被压抑积聚的失衡到达临界点，就会顺着时机集中爆发。 非凭空突降，前面必有“怫之先兆”层层积累。",
+          "viet_han_viet": "Úc cực nãi phát",
+          "viet_giai_nghia": "Dồn nén quá ngưỡng sẽ bùng phát khi gặp thời điểm kích hoạt: Mô tả hiện tượng trễ và ngưỡng bùng phát của năm dạng dồn ứ (thổ, kim, thủy, mộc, hỏa uất). (Tránh hiểu lệch: Không phải mọi sự bùng phát đều xảy ra cùng lúc hay không có dấu hiệu báo trước. Liên hệ hiện đại: Tương ứng tích tụ căng thẳng, nợ kỹ thuật hay áp lực chuỗi cung ứng rồi vỡ tại điểm nút mùa vụ.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q21:8320-8331",
+          "source_quote_zh": "鬱極迺發，待時而作也。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "司氣以熱，用熱無犯，司氣以寒，用寒無犯，司氣以涼，用涼無犯，司氣以溫，用溫無犯",
+          "implicit_premise_vi": "Khi thời tiết và khí hậu đang ở pha chủ đạo nóng, lạnh, mát hoặc ấm rõ rệt",
+          "modern_meaning_vi": "Tránh dồn thêm tác nhân ăn uống hay sinh hoạt cùng cực tính với pha thời tiết chủ đạo (tứ úy)"
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "天氣反時，則可依時，及勝其主則可犯，以平為期，而不可過",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ: khi thời tiết thực tế bất thường trái hẳn mùa lịch hoặc khí khách lấn át khí chủ thì được phép linh hoạt điều chỉnh ngược lại để kéo về cân bằng."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức y khoa: chỉ là mô hình nhịp sinh học, cân bằng môi trường và dưỡng sinh cổ điển hỗ trợ tự quan sát thói quen; tuyệt đối không thay thế chẩn đoán, xét nghiệm, kê đơn hay phác đồ điều trị y khoa hiện đại.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dy-w06-rule-05-q1",
+          "claim_type": "QUESTION",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Khi thời tiết và khí hậu đang ở pha chủ đạo nóng, lạnh, mát hoặc ấm rõ rệt, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-05-c1",
+          "claim_type": "CLAIM",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Tránh dồn thêm tác nhân ăn uống hay sinh hoạt cùng cực tính với pha thời tiết chủ đạo (tứ úy)",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-05-e1",
+          "claim_type": "EVIDENCE",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Nguyên văn trích dẫn từ Hoàng Đế Nội Kinh — Tố Vấn quyển 21 (Lục Nguyên Chính Kỷ) (revid=2093943, UTF-16 [6001, 6040]).",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q21:6001-6040",
+          "source_quote_zh": "司氣以熱，用熱無犯，司氣以寒，用寒無犯，司氣以涼，用涼無犯，司氣以溫，用溫無犯",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-05-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Ngoại lệ: khi thời tiết thực tế bất thường trái hẳn mùa lịch hoặc khí khách lấn át khí chủ thì được phép linh hoạt điều chỉnh ngược lại để kéo về cân bằng.",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q21:6086-6113",
+          "source_quote_zh": "天氣反時，則可依時，及勝其主則可犯，以平為期，而不可過",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dy-w06-rule-05-e1",
+          "to_claim_id": "clm-dy-w06-rule-05-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (dy-w06-rule-05) neo đúng UTF-16 [6001, 6040]."
+        },
+        {
+          "from_claim_id": "clm-dy-w06-rule-05-rev1",
+          "to_claim_id": "clm-dy-w06-rule-05-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (dy-w06-rule-05) neo đúng UTF-16 [6086, 6113]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "PHASE_WAVE_12",
+        "title_vi": "Tránh cộng hưởng quá tải theo pha khí",
+        "source_image_vi": "Khi thời tiết và khí hậu đang ở pha chủ đạo nóng, lạnh, mát hoặc ấm rõ rệt",
+        "nodes": [
+          {
+            "label_vi": "Pha khí chủ đạo",
+            "role": "nóng lạnh mát ấm"
+          },
+          {
+            "label_vi": "Tránh dồn cùng cực",
+            "role": "giữ cân bằng"
+          },
+          {
+            "label_vi": "Thời tiết trái mùa",
+            "role": "ngoại lệ linh hoạt"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Khi thời tiết và khí hậu đang ở pha chủ đạo nóng, lạnh, mát hoặc ấm rõ rệt"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Tránh dồn thêm tác nhân ăn uống hay sinh hoạt cùng cực tính với pha thời tiết chủ đạo (tứ úy)"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ: khi thời tiết thực tế bất thường trái hẳn mùa lịch hoặc khí khách lấn át khí chủ thì được phép linh hoạt điều chỉnh ngược lại để kéo về cân bằng."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "dong-y-to-van-q22-thoi-huu-thuong-vi-khi-vo-tat",
+      "kind": "PRINCIPLE",
+      "school": "dong_y_van_khi",
+      "title_vi": "Thời hữu thường vị, khí vô tất — khung mùa không tất định (Tố Vấn quyển 22)",
+      "title_zh": "黃帝內經・素問・時有常位而氣無必",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q22:4848-4880",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%8C%E5%8D%B7",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "初氣終三氣，天氣主之，勝之常也。四氣盡終氣，地氣主之，復之常也。",
+      "summary_vi": "Thời đoạn diễn ra chu kỳ có khung vị trí tương đối ổn định theo mùa. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa ranh giới y khoa (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Hoàng Đế Nội Kinh — Tố Vấn quyển 22 (Chí Chân Yếu Đại Luận), revid=2093944, sha256=bdf8571ff257d0c30bd8b609c06178b3ecc744c6fc5562d6e2546f5ff35157f4, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[4848, 4880], exceptionCharRange=[4820, 4831]; nhãn PD-old trên zh.wikisource.org).",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc – Tây Hán (bản Tố Vấn cổ lưu truyền)",
+        "authors_vi": "Hoàng Đế Nội Kinh — Tố Vấn quyển 22 (chính văn PD-old trên zh.wikisource.org)",
+        "foundational_axioms_vi": "Vị trí thời đoạn có khung tương đối ổn định nhưng phản hồi thực tế không tất định; mọi kích thích thiên lệch kéo dài đều sinh hệ lụy.",
+        "polemical_target_vi": "Phản biện cách đọc máy móc một chiều và thói quen duy trì kích thích lệch cân bằng kéo dài."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "審察病機",
+          "han_thuong": "先审清引发失衡的核心机理，同时不脱离当下气运环境背景。 不是机械背诵症状清单，而是结合“有者求之，无者求之”做双向核查。",
+          "viet_han_viet": "Thẩm sát bệnh cơ",
+          "viet_giai_nghia": "Soi rõ cơ chế gốc kết hợp bối cảnh hiện thời: Tiền đề của Mười Chín Điều Bệnh Cơ trong Chí Chân Yếu Đại Luận: nắm đúng cơ chế rồi mới xử lý có trọng tâm. (Tránh hiểu lệch: Không suy đoán vội chỉ dựa trên một dấu hiệu đơn lẻ ngoài ngữ cảnh. Liên hệ hiện đại: Giống truy gốc nguyên nhân (root-cause analysis) trước khi vá triệu chứng.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q22:7925-7940",
+          "source_quote_zh": "審察病機，無失氣宜，此之謂也。"
+        },
+        {
+          "han_co": "知標與本",
+          "han_thuong": "分清表象（标）与根源（本）以及顺逆关系，决策才不会迷失。 只盯表象容易“言热未已，寒病复始”，忽视中间转换节点。",
+          "viet_han_viet": "Tri tiêu dữ bản",
+          "viet_giai_nghia": "Phân biệt ngọn (biểu hiện) và gốc (nguyên nhân): Tổng kết mối quan hệ tiêu–bản–trung khí giúp không bị đánh lừa bởi các biểu hiện tương tự nhưng khác nguồn gốc. (Tránh hiểu lệch: Không nên xử lý ngọn khi gốc đang leo thang, cũng không bỏ qua cấp cứu ngọn khi tình thế gấp. Liên hệ hiện đại: Giống phân biệt triệu chứng giao diện với nguyên nhân gốc trong vận hành kỹ thuật.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q22:7038-7058",
+          "source_quote_zh": "知標與本，用之不殆，明知逆順，正行無問。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "初氣終三氣，天氣主之，勝之常也。四氣盡終氣，地氣主之，復之常也。",
+          "implicit_premise_vi": "Nhận định diễn biến thắng–phục qua các nửa đầu và nửa cuối năm",
+          "modern_meaning_vi": "Thời đoạn diễn ra chu kỳ có khung vị trí tương đối ổn định theo mùa"
+        },
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "時有常位，而氣無必也。",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ cốt tử: thời điểm vận hành có khung vị trí nhưng mức độ khí phản hồi không mang tính tất định máy móc."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức y khoa: chỉ là mô hình nhịp sinh học, cân bằng môi trường và dưỡng sinh cổ điển hỗ trợ tự quan sát thói quen; tuyệt đối không thay thế chẩn đoán, xét nghiệm, kê đơn hay phác đồ điều trị y khoa hiện đại.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dy-w06-rule-06-q1",
+          "claim_type": "QUESTION",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Khi nhận định diễn biến thắng–phục qua các nửa đầu và nửa cuối năm, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-06-c1",
+          "claim_type": "CLAIM",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Thời đoạn diễn ra chu kỳ có khung vị trí tương đối ổn định theo mùa",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-06-e1",
+          "claim_type": "EVIDENCE",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Nguyên văn trích dẫn từ Hoàng Đế Nội Kinh — Tố Vấn quyển 22 (Chí Chân Yếu Đại Luận) (revid=2093944, UTF-16 [4848, 4880]).",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q22:4848-4880",
+          "source_quote_zh": "初氣終三氣，天氣主之，勝之常也。四氣盡終氣，地氣主之，復之常也。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-06-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Ngoại lệ cốt tử: thời điểm vận hành có khung vị trí nhưng mức độ khí phản hồi không mang tính tất định máy móc.",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q22:4820-4831",
+          "source_quote_zh": "時有常位，而氣無必也。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dy-w06-rule-06-e1",
+          "to_claim_id": "clm-dy-w06-rule-06-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (dy-w06-rule-06) neo đúng UTF-16 [4848, 4880]."
+        },
+        {
+          "from_claim_id": "clm-dy-w06-rule-06-rev1",
+          "to_claim_id": "clm-dy-w06-rule-06-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (dy-w06-rule-06) neo đúng UTF-16 [4820, 4831]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "PHASE_WAVE_12",
+        "title_vi": "Khung mùa cố định, mức phản hồi mở",
+        "source_image_vi": "Nhận định diễn biến thắng–phục qua các nửa đầu và nửa cuối năm",
+        "nodes": [
+          {
+            "label_vi": "Sơ khí đến tam khí",
+            "role": "thiên khí chủ đạo"
+          },
+          {
+            "label_vi": "Tứ khí đến chung",
+            "role": "địa khí phản hồi"
+          },
+          {
+            "label_vi": "Khí vô tất định",
+            "role": "ngoại lệ cốt tử"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Nhận định diễn biến thắng–phục qua các nửa đầu và nửa cuối năm"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Thời đoạn diễn ra chu kỳ có khung vị trí tương đối ổn định theo mùa"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ cốt tử: thời điểm vận hành có khung vị trí nhưng mức độ khí phản hồi không mang tính tất định máy móc."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "dong-y-to-van-q22-ngu-vi-nhap-vi-khi-tang-nhi-cuu",
+      "kind": "PRINCIPLE",
+      "school": "dong_y_van_khi",
+      "title_vi": "Ngũ vị nhập vị — cảnh báo tích tụ một chiều kéo dài (Tố Vấn quyển 22)",
+      "title_zh": "黃帝內經・素問・五味入胃久而增氣",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q22:9053-9101",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%8C%E5%8D%B7",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "CA_QUYET_KHOA_VAN",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "夫五味入胃，各歸所喜，攻酸先入肝，苦先入心，甘先入脾，辛先入肺，咸先入腎，久而增氣，物化之常也。",
+      "summary_vi": "Mỗi vị quy về một tạng phủ ưu tiên theo quy luật tự nhiên và dần làm tăng khí tính tương ứng. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa ranh giới y khoa (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Hoàng Đế Nội Kinh — Tố Vấn quyển 22 (Chí Chân Yếu Đại Luận), revid=2093944, sha256=bdf8571ff257d0c30bd8b609c06178b3ecc744c6fc5562d6e2546f5ff35157f4, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[9053, 9101], exceptionCharRange=[9101, 9111]; nhãn PD-old trên zh.wikisource.org).",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc – Tây Hán (bản Tố Vấn cổ lưu truyền)",
+        "authors_vi": "Hoàng Đế Nội Kinh — Tố Vấn quyển 22 (chính văn PD-old trên zh.wikisource.org)",
+        "foundational_axioms_vi": "Vị trí thời đoạn có khung tương đối ổn định nhưng phản hồi thực tế không tất định; mọi kích thích thiên lệch kéo dài đều sinh hệ lụy.",
+        "polemical_target_vi": "Phản biện cách đọc máy móc một chiều và thói quen duy trì kích thích lệch cân bằng kéo dài."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "正治與反治",
+          "han_thuong": "一般情况迎其表现纠正（正治），遇假象极盛抗拒时顺其表象引导以求本（反治）。 “反治”并非反向害人，而是针对真假夹杂现象的高阶策略。",
+          "viet_han_viet": "Chính trị dữ phản trị",
+          "viet_giai_nghia": "Xử lý đối nghịch khi rõ bản chất, xử lý thuận thế khi có giả tượng: Nêu khung nhiệt nhân hàn dụng, hàn nhân nhiệt dụng, tắc nhân tắc dụng, thông nhân thông dụng. (Tránh hiểu lệch: Dễ bị hiểu ngược nghĩa thành làm sai quy tắc cơ bản; kinh văn chỉ dùng khi đã phân biệt thật–giả. Liên hệ hiện đại: Trong quản trị hệ thống, khi bề mặt bị tắc do phản ứng quá mức, cần tháo gốc thay vì dội thêm lực ngược chiều.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q22:8548-8568",
+          "source_quote_zh": "逆者正治，從者反治，從少從多，觀其事也。"
+        },
+        {
+          "han_co": "君臣佐使",
+          "han_thuong": "直击主问题的为主药（君），辅佐协同的为臣，引导调和的为使，不是贵贱等级划分。 常被误读为封建等级或药价高低，原文明确否定“非上下三品之谓也”。",
+          "viet_han_viet": "Quân thần tá sứ",
+          "viet_giai_nghia": "Phân vai mục tiêu chính, phần hỗ trợ và phần dẫn truyền: Chí Chân Yếu Đại Luận định nghĩa cấu trúc phối hợp rõ ràng theo chức năng tác động thay vì thứ bậc phẩm cấp. (Tránh hiểu lệch: Không phải thang phân loại tốt–xấu hay sang–hèn. Liên hệ hiện đại: Gần với kiến trúc ưu tiên trong giải quyết vấn đề: một đòn bẩy chính, vài công cụ phụ trợ và lớp điều phối.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q22:9132-9159",
+          "source_quote_zh": "主病之謂君，佐君之謂臣，應臣之謂使，非上下三品之謂也。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "CA_QUYET_KHOA_VAN",
+          "han_snippet": "夫五味入胃，各歸所喜，攻酸先入肝，苦先入心，甘先入脾，辛先入肺，咸先入腎，久而增氣，物化之常也。",
+          "implicit_premise_vi": "Duy trì một vị hay một thói quen kích thích thiên lệch duy nhất kéo dài",
+          "modern_meaning_vi": "Mỗi vị quy về một tạng phủ ưu tiên theo quy luật tự nhiên và dần làm tăng khí tính tương ứng"
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "氣增而久，夭之由也。",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ cảnh báo: nếu tích tụ một chiều quá lâu không luân chuyển cân bằng, chính yếu tố từng nuôi dưỡng sẽ trở thành nguyên nhân làm suy giảm tuổi thọ."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức y khoa: chỉ là mô hình nhịp sinh học, cân bằng môi trường và dưỡng sinh cổ điển hỗ trợ tự quan sát thói quen; tuyệt đối không thay thế chẩn đoán, xét nghiệm, kê đơn hay phác đồ điều trị y khoa hiện đại.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dy-w06-rule-07-q1",
+          "claim_type": "QUESTION",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Khi duy trì một vị hay một thói quen kích thích thiên lệch duy nhất kéo dài, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-07-c1",
+          "claim_type": "CLAIM",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Mỗi vị quy về một tạng phủ ưu tiên theo quy luật tự nhiên và dần làm tăng khí tính tương ứng",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-07-e1",
+          "claim_type": "EVIDENCE",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Nguyên văn trích dẫn từ Hoàng Đế Nội Kinh — Tố Vấn quyển 22 (Chí Chân Yếu Đại Luận) (revid=2093944, UTF-16 [9053, 9101]).",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q22:9053-9101",
+          "source_quote_zh": "夫五味入胃，各歸所喜，攻酸先入肝，苦先入心，甘先入脾，辛先入肺，咸先入腎，久而增氣，物化之常也。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dy-w06-rule-07-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "dong_y_van_khi",
+          "statement_vi": "Ngoại lệ cảnh báo: nếu tích tụ một chiều quá lâu không luân chuyển cân bằng, chính yếu tố từng nuôi dưỡng sẽ trở thành nguyên nhân làm suy giảm tuổi thọ.",
+          "source_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q22:9101-9111",
+          "source_quote_zh": "氣增而久，夭之由也。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dy-w06-rule-07-e1",
+          "to_claim_id": "clm-dy-w06-rule-07-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (dy-w06-rule-07) neo đúng UTF-16 [9053, 9101]."
+        },
+        {
+          "from_claim_id": "clm-dy-w06-rule-07-rev1",
+          "to_claim_id": "clm-dy-w06-rule-07-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (dy-w06-rule-07) neo đúng UTF-16 [9101, 9111]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "ROOT_BRANCH_FLOW",
+        "title_vi": "Luân chuyển ngũ vị chống tích tụ lệch",
+        "source_image_vi": "Duy trì một vị hay một thói quen kích thích thiên lệch duy nhất kéo dài",
+        "nodes": [
+          {
+            "label_vi": "Một vị kéo dài",
+            "role": "kích thích lệch"
+          },
+          {
+            "label_vi": "Tăng khí tương ứng",
+            "role": "tích lũy lâu ngày"
+          },
+          {
+            "label_vi": "Cực đoan hóa hại",
+            "role": "cảnh báo tuổi thọ"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Duy trì một vị hay một thói quen kích thích thiên lệch duy nhất kéo dài"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Mỗi vị quy về một tạng phủ ưu tiên theo quy luật tự nhiên và dần làm tăng khí tính tương ứng"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ cảnh báo: nếu tích tụ một chiều quá lâu không luân chuyển cân bằng, chính yếu tố từng nuôi dưỡng sẽ trở thành nguyên nhân làm suy giảm tuổi thọ."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "phong-thuy-tang-thu-noi-thien-gioi-thuy-dong-bang",
+      "kind": "PRINCIPLE",
+      "school": "phong_thuy",
+      "title_vi": "Khí thừa phong tắc tán, giới thủy tắc chỉ — ngoại lệ đồng bằng (Táng Thư Nội Thiên)",
+      "title_zh": "葬書・內篇・氣乘風則散界水則止",
+      "cts_urn": "urn:yi:wikisource:tang-thu:noi-thien:2516-2530",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%85%A7%E7%AF%87",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "CA_QUYET_KHOA_VAN",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "經曰：氣乘風則散，界水則止。",
+      "summary_vi": "Tìm thế đất có ranh nước điều tiết và che chắn gió lùa phù hợp để giữ vi khí hậu ổn định. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa ranh giới không gian và vi khí hậu (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Táng Thư — Nội Thiên (Quách Phác, Đông Tấn), revid=5945058, sha256=c5d49dee786d38ee0d66cd87e5e530eb806a0c463bcfec68ebfb15c1c447eea8, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[2516, 2530], exceptionCharRange=[2930, 2952]; trang gốc Táng Thư revid=5977264 mang nhãn PD-old; lưu ý kỹ thuật UTF-16-LE vì Nội Thiên có nonBmpCount=2 (U+29C7F tại 1288, U+29CB8 tại 1291; 9795 đơn vị UTF-16 so với 9793 code point)).",
+      "author_context": {
+        "era_vi": "Đời Đông Tấn (276–324, bản trang con chính thức của Táng Thư)",
+        "authors_vi": "Quách Phác (trang gốc revid=5977264 nhãn PD-old; trang con Nội Thiên revid=5945058)",
+        "foundational_axioms_vi": "Khí vi khí hậu tụ khi được chắn gió và điều tiết bằng mặt nước; thế xa và hình gần phải xét đồng bộ, linh hoạt theo nền đất thực.",
+        "polemical_target_vi": "Phản biện thói áp cứng thước số giáo điều (như cửu tinh bạch pháp) hay loại bỏ địa hình đá một cách mù quáng."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "氣乘風則散，界水則止",
+          "han_thuong": "生气遇到强风吹刮会耗散，遇到水流环绕界定则会凝聚停留。 原典落脚在微气候藏风聚气与水系边界，而非摆件招财。",
+          "viet_han_viet": "Khí thừa phong tắc tán, giới thủy tắc chỉ",
+          "viet_giai_nghia": "Dòng khí gặp gió lùa thì tan, gặp mặt nước bao giới thì tụ: Nguyên lý định nghĩa tên gọi phong thủy trong Táng Thư: giữ không gian kín gió vừa phải và có ranh nước điều hòa. (Tránh hiểu lệch: Tránh hiểu lệch thành thần bí hóa hay mua vật phẩm thay cho bố cục thông gió–mặt nước thật. Liên hệ hiện đại: Tương ứng vi khí hậu kiến trúc: chắn gió lùa mạnh, bố trí hồ/cây xanh tạo ẩm và điều tiết luồng khí.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:tang-thu:noi-thien:2516-2530",
+          "source_quote_zh": "經曰：氣乘風則散，界水則止。"
+        },
+        {
+          "han_co": "得水為上，藏風次之",
+          "han_thuong": "环境选址法则中，先看水系边界与涵养条件，其次看避风藏聚之势。 大众常只重视挡风或朝向，忽略水文汇聚才是第一优先级。",
+          "viet_han_viet": "Đắc thủy vi thượng, tàng phong thứ chi",
+          "viet_giai_nghia": "Điều kiện nguồn nước và thoát thủy ưu tiên trước chắn gió: Táng Thư đặt thủy giới ở bậc đầu vì nước quyết định cả sự sống sinh thái lẫn điểm dừng dòng địa hình. (Tránh hiểu lệch: Không đánh đồng với xây ao tù đọng sát móng gây ẩm mốc công trình. Liên hệ hiện đại: Tư duy quy hoạch đô thị: luôn khảo sát thủy văn, thoát lũ và nguồn nước trước khi thiết kế khối chắn gió.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:tang-thu:noi-thien:2831-2846",
+          "source_quote_zh": "風水之法，得水為上，藏風次之。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "CA_QUYET_KHOA_VAN",
+          "han_snippet": "經曰：氣乘風則散，界水則止。",
+          "implicit_premise_vi": "Đánh giá nơi ở hoặc vị trí tụ khí giữa luồng gió và mặt nước",
+          "modern_meaning_vi": "Tìm thế đất có ranh nước điều tiết và che chắn gió lùa phù hợp để giữ vi khí hậu ổn định"
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "平支之地，雖若無蔽，但得橫水攔截，何嫌寬曠。",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ vùng đồng bằng: không bắt buộc phải có núi cao bao quanh kín mít; chỉ cần mặt nước chắn giữ hợp lý thì vùng đất thoáng rộng vẫn tụ được khí."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức không gian: chỉ tham khảo tư duy quan sát địa hình, thông gió, thoát nước, mật độ và cân bằng môi trường sống; tuyệt đối không dùng để mê tín chọn đất định mệnh hay thay thế khảo sát địa chất, thủy văn và tiêu chuẩn xây dựng hiện hành.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-pt-w06-rule-01-q1",
+          "claim_type": "QUESTION",
+          "school": "phong_thuy",
+          "statement_vi": "Khi đánh giá nơi ở hoặc vị trí tụ khí giữa luồng gió và mặt nước, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-01-c1",
+          "claim_type": "CLAIM",
+          "school": "phong_thuy",
+          "statement_vi": "Tìm thế đất có ranh nước điều tiết và che chắn gió lùa phù hợp để giữ vi khí hậu ổn định",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-01-e1",
+          "claim_type": "EVIDENCE",
+          "school": "phong_thuy",
+          "statement_vi": "Nguyên văn trích dẫn từ Táng Thư — Nội Thiên (Quách Phác, Đông Tấn) (revid=5945058, UTF-16 [2516, 2530]).",
+          "source_urn": "urn:yi:wikisource:tang-thu:noi-thien:2516-2530",
+          "source_quote_zh": "經曰：氣乘風則散，界水則止。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-01-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "phong_thuy",
+          "statement_vi": "Ngoại lệ vùng đồng bằng: không bắt buộc phải có núi cao bao quanh kín mít; chỉ cần mặt nước chắn giữ hợp lý thì vùng đất thoáng rộng vẫn tụ được khí.",
+          "source_urn": "urn:yi:wikisource:tang-thu:noi-thien:2930-2952",
+          "source_quote_zh": "平支之地，雖若無蔽，但得橫水攔截，何嫌寬曠。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-pt-w06-rule-01-e1",
+          "to_claim_id": "clm-pt-w06-rule-01-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (pt-w06-rule-01) neo đúng UTF-16 [2516, 2530]."
+        },
+        {
+          "from_claim_id": "clm-pt-w06-rule-01-rev1",
+          "to_claim_id": "clm-pt-w06-rule-01-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (pt-w06-rule-01) neo đúng UTF-16 [2930, 2952]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "CONTAINER_BOUNDARY",
+        "title_vi": "Ranh nước giữ khí và ngoại lệ bình địa",
+        "source_image_vi": "Đánh giá nơi ở hoặc vị trí tụ khí giữa luồng gió và mặt nước",
+        "nodes": [
+          {
+            "label_vi": "Gió lùa tán khí",
+            "role": "hao tán vi khí hậu"
+          },
+          {
+            "label_vi": "Ranh nước dừng giữ",
+            "role": "ổn định môi trường"
+          },
+          {
+            "label_vi": "Đồng bằng khoáng",
+            "role": "ngoại lệ hoành thủy"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Đánh giá nơi ở hoặc vị trí tụ khí giữa luồng gió và mặt nước"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Tìm thế đất có ranh nước điều tiết và che chắn gió lùa phù hợp để giữ vi khí hậu ổn định"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ vùng đồng bằng: không bắt buộc phải có núi cao bao quanh kín mít; chỉ cần mặt nước chắn giữ hợp lý thì vùng đất thoáng rộng vẫn tụ được khí."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "phong-thuy-tang-thu-noi-thien-thien-tham-dac-thua",
+      "kind": "PRINCIPLE",
+      "school": "phong_thuy",
+      "title_vi": "Thiển thâm đắc thừa — bác bỏ thước số cứng cửu tinh (Táng Thư Nội Thiên)",
+      "title_zh": "葬書・內篇・淺深得乘",
+      "cts_urn": "urn:yi:wikisource:tang-thu:noi-thien:3340-3357",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%85%A7%E7%AF%87",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "故藏於涸燥者宜淺，藏於坦夷者宜深。",
+      "summary_vi": "Nơi cao khô ráo cần xử lý nông để đón thoáng, nơi bằng phẳng ẩm sâu cần đặt sâu vững hơn theo đặc điểm nền. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa ranh giới không gian và vi khí hậu (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Táng Thư — Nội Thiên (Quách Phác, Đông Tấn), revid=5945058, sha256=c5d49dee786d38ee0d66cd87e5e530eb806a0c463bcfec68ebfb15c1c447eea8, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[3340, 3357], exceptionCharRange=[3634, 3651]; trang gốc Táng Thư revid=5977264 mang nhãn PD-old; lưu ý kỹ thuật UTF-16-LE vì Nội Thiên có nonBmpCount=2 (U+29C7F tại 1288, U+29CB8 tại 1291; 9795 đơn vị UTF-16 so với 9793 code point)).",
+      "author_context": {
+        "era_vi": "Đời Đông Tấn (276–324, bản trang con chính thức của Táng Thư)",
+        "authors_vi": "Quách Phác (trang gốc revid=5977264 nhãn PD-old; trang con Nội Thiên revid=5945058)",
+        "foundational_axioms_vi": "Khí vi khí hậu tụ khi được chắn gió và điều tiết bằng mặt nước; thế xa và hình gần phải xét đồng bộ, linh hoạt theo nền đất thực.",
+        "polemical_target_vi": "Phản biện thói áp cứng thước số giáo điều (như cửu tinh bạch pháp) hay loại bỏ địa hình đá một cách mù quáng."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "淺深得乘",
+          "han_thuong": "因地制宜掌握埋藏或基础深浅，环境协调自然形成。 反对脱离土质与地势盲套统一尺寸公式。",
+          "viet_han_viet": "Thiển thâm đắc thừa",
+          "viet_giai_nghia": "Nông sâu thích hợp theo nền đất để đạt thế hòa hợp: Táng Thư phân biệt gò cao khô ráo cần nông, đất bằng ẩm sâu cần xử lý nền sâu hơn, tùy địa hình cụ thể. (Tránh hiểu lệch: Cổ chú phê phán việc lấy một công thức số cố định áp đại trà mọi nền đất. Liên hệ hiện đại: Tư duy địa kỹ thuật sơ khai: độ sâu móng phải theo địa tầng thực địa thay vì rập khuôn.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:tang-thu:noi-thien:3485-3498",
+          "source_quote_zh": "經曰：淺深得乘，風水自成。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "故藏於涸燥者宜淺，藏於坦夷者宜深。",
+          "implicit_premise_vi": "Xác định độ nông sâu thích hợp giữa gò đồi khô dốc và vùng đồng bằng ẩm phẳng",
+          "modern_meaning_vi": "Nơi cao khô ráo cần xử lý nông để đón thoáng, nơi bằng phẳng ẩm sâu cần đặt sâu vững hơn theo đặc điểm nền"
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "世俗多用九星白法以定尺寸者，謬也。",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ phản đối giáo điều: cổ chú bác bỏ thẳng việc lấy một thước số cố định (như cửu tinh bạch pháp) áp cứng cho mọi địa hình."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức không gian: chỉ tham khảo tư duy quan sát địa hình, thông gió, thoát nước, mật độ và cân bằng môi trường sống; tuyệt đối không dùng để mê tín chọn đất định mệnh hay thay thế khảo sát địa chất, thủy văn và tiêu chuẩn xây dựng hiện hành.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-pt-w06-rule-02-q1",
+          "claim_type": "QUESTION",
+          "school": "phong_thuy",
+          "statement_vi": "Khi xác định độ nông sâu thích hợp giữa gò đồi khô dốc và vùng đồng bằng ẩm phẳng, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-02-c1",
+          "claim_type": "CLAIM",
+          "school": "phong_thuy",
+          "statement_vi": "Nơi cao khô ráo cần xử lý nông để đón thoáng, nơi bằng phẳng ẩm sâu cần đặt sâu vững hơn theo đặc điểm nền",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-02-e1",
+          "claim_type": "EVIDENCE",
+          "school": "phong_thuy",
+          "statement_vi": "Nguyên văn trích dẫn từ Táng Thư — Nội Thiên (Quách Phác, Đông Tấn) (revid=5945058, UTF-16 [3340, 3357]).",
+          "source_urn": "urn:yi:wikisource:tang-thu:noi-thien:3340-3357",
+          "source_quote_zh": "故藏於涸燥者宜淺，藏於坦夷者宜深。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-02-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "phong_thuy",
+          "statement_vi": "Ngoại lệ phản đối giáo điều: cổ chú bác bỏ thẳng việc lấy một thước số cố định (như cửu tinh bạch pháp) áp cứng cho mọi địa hình.",
+          "source_urn": "urn:yi:wikisource:tang-thu:noi-thien:3634-3651",
+          "source_quote_zh": "世俗多用九星白法以定尺寸者，謬也。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-pt-w06-rule-02-e1",
+          "to_claim_id": "clm-pt-w06-rule-02-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (pt-w06-rule-02) neo đúng UTF-16 [3340, 3357]."
+        },
+        {
+          "from_claim_id": "clm-pt-w06-rule-02-rev1",
+          "to_claim_id": "clm-pt-w06-rule-02-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (pt-w06-rule-02) neo đúng UTF-16 [3634, 3651]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "CONTAINER_BOUNDARY",
+        "title_vi": "Độ nông sâu linh hoạt theo nền đất",
+        "source_image_vi": "Xác định độ nông sâu thích hợp giữa gò đồi khô dốc và vùng đồng bằng ẩm phẳng",
+        "nodes": [
+          {
+            "label_vi": "Gò cao khô ráo",
+            "role": "xử lý nông thoáng"
+          },
+          {
+            "label_vi": "Bằng phẳng ẩm sâu",
+            "role": "đặt sâu vững nền"
+          },
+          {
+            "label_vi": "Thước số cứng",
+            "role": "cổ chú bác bỏ"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Xác định độ nông sâu thích hợp giữa gò đồi khô dốc và vùng đồng bằng ẩm phẳng"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Nơi cao khô ráo cần xử lý nông để đón thoáng, nơi bằng phẳng ẩm sâu cần đặt sâu vững hơn theo đặc điểm nền"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ phản đối giáo điều: cổ chú bác bỏ thẳng việc lấy một thước số cố định (như cửu tinh bạch pháp) áp cứng cho mọi địa hình."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "phong-thuy-tang-thu-noi-thien-the-lai-hinh-chi",
+      "kind": "PRINCIPLE",
+      "school": "phong_thuy",
+      "title_vi": "Thế lai hình chỉ — nghìn thước trăm thước chỉ là ước lệ (Táng Thư Nội Thiên)",
+      "title_zh": "葬書・內篇・勢來形止",
+      "cts_urn": "urn:yi:wikisource:tang-thu:noi-thien:4685-4705",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%85%A7%E7%AF%87",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "勢來形止，是謂全氣，全氣之地，當葬其止。",
+      "summary_vi": "Quan sát liên hoàn cả hướng chuyển động lớn từ xa lẫn điểm dừng hài hòa ở phạm vi gần. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa ranh giới không gian và vi khí hậu (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Táng Thư — Nội Thiên (Quách Phác, Đông Tấn), revid=5945058, sha256=c5d49dee786d38ee0d66cd87e5e530eb806a0c463bcfec68ebfb15c1c447eea8, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[4685, 4705], exceptionCharRange=[4658, 4677]; trang gốc Táng Thư revid=5977264 mang nhãn PD-old; lưu ý kỹ thuật UTF-16-LE vì Nội Thiên có nonBmpCount=2 (U+29C7F tại 1288, U+29CB8 tại 1291; 9795 đơn vị UTF-16 so với 9793 code point)).",
+      "author_context": {
+        "era_vi": "Đời Đông Tấn (276–324, bản trang con chính thức của Táng Thư)",
+        "authors_vi": "Quách Phác (trang gốc revid=5977264 nhãn PD-old; trang con Nội Thiên revid=5945058)",
+        "foundational_axioms_vi": "Khí vi khí hậu tụ khi được chắn gió và điều tiết bằng mặt nước; thế xa và hình gần phải xét đồng bộ, linh hoạt theo nền đất thực.",
+        "polemical_target_vi": "Phản biện thói áp cứng thước số giáo điều (như cửu tinh bạch pháp) hay loại bỏ địa hình đá một cách mù quáng."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "千尺為勢，百尺為形",
+          "han_thuong": "远处宏观来脉格局称“势”，近处局部落点形态称“形”。 并非必须用尺精确量到一千尺或一百尺，古注强调这是远近比例的代称。",
+          "viet_han_viet": "Thiên xích vi thế, bách xích vi hình",
+          "viet_giai_nghia": "Nhìn xa để đọc cục thế lớn, nhìn gần để chốt bố cục chi tiết: Kết hợp hai tầm nhìn vĩ mô–vi mô trước khi ra quyết định định vị không gian. (Tránh hiểu lệch: Không được cứng nhắc quy đổi ra mét cố định để loại bỏ mọi khu đất. Liên hệ hiện đại: Tương tự đọc quy hoạch tổng thể vùng rồi mới đi vào thiết kế mặt bằng lô đất.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:tang-thu:noi-thien:4608-4618",
+          "source_quote_zh": "千尺為勢，百尺為形。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "勢來形止，是謂全氣，全氣之地，當葬其止。",
+          "implicit_premise_vi": "Dùng quy tắc tầm xa nghìn thước để đọc thế và tầm gần trăm thước để định hình",
+          "modern_meaning_vi": "Quan sát liên hoàn cả hướng chuyển động lớn từ xa lẫn điểm dừng hài hòa ở phạm vi gần"
+        },
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "山川形勢豈真有尺度之拘，特言其髣彿耳。",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ giải nghĩa: kích thước nghìn thước và trăm thước chỉ là ước lệ trực quan xa–gần, tuyệt đối không phải giới hạn đo đạc cứng bằng thước."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức không gian: chỉ tham khảo tư duy quan sát địa hình, thông gió, thoát nước, mật độ và cân bằng môi trường sống; tuyệt đối không dùng để mê tín chọn đất định mệnh hay thay thế khảo sát địa chất, thủy văn và tiêu chuẩn xây dựng hiện hành.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-pt-w06-rule-03-q1",
+          "claim_type": "QUESTION",
+          "school": "phong_thuy",
+          "statement_vi": "Khi dùng quy tắc tầm xa nghìn thước để đọc thế và tầm gần trăm thước để định hình, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-03-c1",
+          "claim_type": "CLAIM",
+          "school": "phong_thuy",
+          "statement_vi": "Quan sát liên hoàn cả hướng chuyển động lớn từ xa lẫn điểm dừng hài hòa ở phạm vi gần",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-03-e1",
+          "claim_type": "EVIDENCE",
+          "school": "phong_thuy",
+          "statement_vi": "Nguyên văn trích dẫn từ Táng Thư — Nội Thiên (Quách Phác, Đông Tấn) (revid=5945058, UTF-16 [4685, 4705]).",
+          "source_urn": "urn:yi:wikisource:tang-thu:noi-thien:4685-4705",
+          "source_quote_zh": "勢來形止，是謂全氣，全氣之地，當葬其止。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-03-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "phong_thuy",
+          "statement_vi": "Ngoại lệ giải nghĩa: kích thước nghìn thước và trăm thước chỉ là ước lệ trực quan xa–gần, tuyệt đối không phải giới hạn đo đạc cứng bằng thước.",
+          "source_urn": "urn:yi:wikisource:tang-thu:noi-thien:4658-4677",
+          "source_quote_zh": "山川形勢豈真有尺度之拘，特言其髣彿耳。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-pt-w06-rule-03-e1",
+          "to_claim_id": "clm-pt-w06-rule-03-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (pt-w06-rule-03) neo đúng UTF-16 [4685, 4705]."
+        },
+        {
+          "from_claim_id": "clm-pt-w06-rule-03-rev1",
+          "to_claim_id": "clm-pt-w06-rule-03-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (pt-w06-rule-03) neo đúng UTF-16 [4658, 4677]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "CONTAINER_BOUNDARY",
+        "title_vi": "Đọc liên hoàn tầm xa và điểm dừng gần",
+        "source_image_vi": "Dùng quy tắc tầm xa nghìn thước để đọc thế và tầm gần trăm thước để định hình",
+        "nodes": [
+          {
+            "label_vi": "Thế xa nghìn thước",
+            "role": "hướng chuyển động"
+          },
+          {
+            "label_vi": "Hình gần 100 thước",
+            "role": "điểm dừng tụ khí"
+          },
+          {
+            "label_vi": "Ước lệ trực quan",
+            "role": "cấm đo cứng máy móc"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Dùng quy tắc tầm xa nghìn thước để đọc thế và tầm gần trăm thước để định hình"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Quan sát liên hoàn cả hướng chuyển động lớn từ xa lẫn điểm dừng hài hòa ở phạm vi gần"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ giải nghĩa: kích thước nghìn thước và trăm thước chỉ là ước lệ trực quan xa–gần, tuyệt đối không phải giới hạn đo đạc cứng bằng thước."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "phong-thuy-tang-thu-noi-thien-dong-doan-thach-qua-doc",
+      "kind": "PRINCIPLE",
+      "school": "phong_thuy",
+      "title_vi": "Năm địa hình kiêng kỵ và ngoại lệ đá mịn ẩm tươi (Táng Thư Nội Thiên)",
+      "title_zh": "葬書・內篇・童斷石過獨",
+      "cts_urn": "urn:yi:wikisource:tang-thu:noi-thien:8530-8547",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%85%A7%E7%AF%87",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "KHAC_TA",
+      "rhetoric_operators": [
+        "TINH_LUOC",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "經曰：童斷石過獨，生新凶而消已福。",
+      "summary_vi": "Nguyên tắc chung là tránh nền trơ cằn khô, mạch bị cắt phá, đá dữ nứt vỡ, sườn dốc trôi tuột và vị trí trơ trọi gió lùa. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa ranh giới không gian và vi khí hậu (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Táng Thư — Nội Thiên (Quách Phác, Đông Tấn), revid=5945058, sha256=c5d49dee786d38ee0d66cd87e5e530eb806a0c463bcfec68ebfb15c1c447eea8, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[8530, 8547], exceptionCharRange=[8137, 8167]; trang gốc Táng Thư revid=5977264 mang nhãn PD-old; lưu ý kỹ thuật UTF-16-LE vì Nội Thiên có nonBmpCount=2 (U+29C7F tại 1288, U+29CB8 tại 1291; 9795 đơn vị UTF-16 so với 9793 code point)).",
+      "author_context": {
+        "era_vi": "Đời Đông Tấn (276–324, bản trang con chính thức của Táng Thư)",
+        "authors_vi": "Quách Phác (trang gốc revid=5977264 nhãn PD-old; trang con Nội Thiên revid=5945058)",
+        "foundational_axioms_vi": "Khí vi khí hậu tụ khi được chắn gió và điều tiết bằng mặt nước; thế xa và hình gần phải xét đồng bộ, linh hoạt theo nền đất thực.",
+        "polemical_target_vi": "Phản biện thói áp cứng thước số giáo điều (như cửu tinh bạch pháp) hay loại bỏ địa hình đá một cách mù quáng."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "形止氣蓄",
+          "han_thuong": "地势由动转静、环抱停聚之处，生机与微气候得以蓄养。 并非死水不动或密不透风，而是水流缓曲、地势开阔收敛。",
+          "viet_han_viet": "Hình chỉ khí súc",
+          "viet_giai_nghia": "Địa thế hội tụ thì dòng năng lượng và vi khí hậu được tích giữ: Xuất hiện xuyên suốt cả Thanh Nang Kinh và Táng Thư: điểm dừng hài hòa giữa mạch chuyển động và nơi đón nhận. (Tránh hiểu lệch: Không áp dụng cho vùng trũng ngập úng kín khí. Liên hệ hiện đại: Mô tả các thung lũng hay vịnh đất bằng phẳng được chắn gió vừa đủ, thuận lợi định cư bền vững.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:tang-thu:noi-thien:5458-5476",
+          "source_quote_zh": "經曰：形止氣蓄，化生萬物，為上地也。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "經曰：童斷石過獨，生新凶而消已福。",
+          "implicit_premise_vi": "Rà soát năm loại địa hình bị loại trừ ban đầu (núi trọc, núi đứt, núi đá cứng, núi đi qua không dừng, núi cô độc)",
+          "modern_meaning_vi": "Nguyên tắc chung là tránh nền trơ cằn khô, mạch bị cắt phá, đá dữ nứt vỡ, sườn dốc trôi tuột và vị trí trơ trọi gió lùa"
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "其餘縱使有石，但使體質脆嫩，文理濕潤，顏色鮮明，則無不吉矣。",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ thực địa cho đá: dù địa thế có đá, nhưng nếu thể chất đá giòn mịn, vân ẩm ướt và màu sắc tươi sáng thì cổ chú vẫn xét là lành thay vì loại bỏ mù quáng."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức không gian: chỉ tham khảo tư duy quan sát địa hình, thông gió, thoát nước, mật độ và cân bằng môi trường sống; tuyệt đối không dùng để mê tín chọn đất định mệnh hay thay thế khảo sát địa chất, thủy văn và tiêu chuẩn xây dựng hiện hành.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-pt-w06-rule-04-q1",
+          "claim_type": "QUESTION",
+          "school": "phong_thuy",
+          "statement_vi": "Khi rà soát năm loại địa hình bị loại trừ ban đầu (núi trọc, núi đứt, núi đá cứng, núi đi qua không dừng, núi cô độc), nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-04-c1",
+          "claim_type": "CLAIM",
+          "school": "phong_thuy",
+          "statement_vi": "Nguyên tắc chung là tránh nền trơ cằn khô, mạch bị cắt phá, đá dữ nứt vỡ, sườn dốc trôi tuột và vị trí trơ trọi gió lùa",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-04-e1",
+          "claim_type": "EVIDENCE",
+          "school": "phong_thuy",
+          "statement_vi": "Nguyên văn trích dẫn từ Táng Thư — Nội Thiên (Quách Phác, Đông Tấn) (revid=5945058, UTF-16 [8530, 8547]).",
+          "source_urn": "urn:yi:wikisource:tang-thu:noi-thien:8530-8547",
+          "source_quote_zh": "經曰：童斷石過獨，生新凶而消已福。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-04-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "phong_thuy",
+          "statement_vi": "Ngoại lệ thực địa cho đá: dù địa thế có đá, nhưng nếu thể chất đá giòn mịn, vân ẩm ướt và màu sắc tươi sáng thì cổ chú vẫn xét là lành thay vì loại bỏ mù quáng.",
+          "source_urn": "urn:yi:wikisource:tang-thu:noi-thien:8137-8167",
+          "source_quote_zh": "其餘縱使有石，但使體質脆嫩，文理濕潤，顏色鮮明，則無不吉矣。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-pt-w06-rule-04-e1",
+          "to_claim_id": "clm-pt-w06-rule-04-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (pt-w06-rule-04) neo đúng UTF-16 [8530, 8547]."
+        },
+        {
+          "from_claim_id": "clm-pt-w06-rule-04-rev1",
+          "to_claim_id": "clm-pt-w06-rule-04-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (pt-w06-rule-04) neo đúng UTF-16 [8137, 8167]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "CONTAINER_BOUNDARY",
+        "title_vi": "Bộ lọc năm nền đất và ngoại lệ đá lành",
+        "source_image_vi": "Rà soát năm loại địa hình bị loại trừ ban đầu (núi trọc, núi đứt, núi đá cứng, núi đi qua không dừng, núi cô độc)",
+        "nodes": [
+          {
+            "label_vi": "Năm địa hình xấu",
+            "role": "cằn đứt đá cô"
+          },
+          {
+            "label_vi": "Sàng lọc nền yếu",
+            "role": "tránh gió lùa sạt"
+          },
+          {
+            "label_vi": "Đá giòn mịn ẩm",
+            "role": "ngoại lệ xét lành"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Rà soát năm loại địa hình bị loại trừ ban đầu (núi trọc, núi đứt, núi đá cứng, núi đi qua không dừng, núi cô độc)"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Nguyên tắc chung là tránh nền trơ cằn khô, mạch bị cắt phá, đá dữ nứt vỡ, sườn dốc trôi tuột và vị trí trơ trọi gió lùa"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ thực địa cho đá: dù địa thế có đá, nhưng nếu thể chất đá giòn mịn, vân ẩm ướt và màu sắc tươi sáng thì cổ chú vẫn xét là lành thay vì loại bỏ mù quáng."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "phong-thuy-tang-thu-ngoai-thien-muc-luc-cong-luc",
+      "kind": "PRINCIPLE",
+      "school": "phong_thuy",
+      "title_vi": "Mục lực chi xảo, công lực chi cụ — cải tạo thuận tự nhiên (Táng Thư Ngoại Thiên)",
+      "title_zh": "葬書・外篇・目力與工力",
+      "cts_urn": "urn:yi:wikisource:tang-thu:ngoai-thien:1385-1409",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%A4%96%E7%AF%87",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "TA_SINH",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "目力之巧，工力之具，趨全避闕，增高益下，微妙在智",
+      "summary_vi": "Kết hợp khả năng quan sát tinh tường để chọn phần lành tránh phần khuyết, và giải pháp kỹ thuật hợp lý để tôn chỗ thấp san chỗ bất lợi. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa ranh giới không gian và vi khí hậu (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Táng Thư — Ngoại Thiên (Quách Phác, Đông Tấn), revid=1536603, sha256=32058e587d035ca87fae77bc3a1754e76694539d39525913965f2010d26dbd3b, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[1385, 1409], exceptionCharRange=[1467, 1484]; trang gốc Táng Thư revid=5977264 mang nhãn PD-old; trang con Ngoại Thiên không có ký tự ngoài BMP).",
+      "author_context": {
+        "era_vi": "Đời Đông Tấn (276–324, bản trang con chính thức của Táng Thư)",
+        "authors_vi": "Quách Phác (trang gốc revid=5977264 nhãn PD-old; trang con Ngoại Thiên revid=1536603)",
+        "foundational_axioms_vi": "Quan sát tinh tường kết hợp giải pháp kỹ thuật thuận tự nhiên để bổ khuyết địa hình chưa hoàn hảo.",
+        "polemical_target_vi": "Phản biện cả hai cực đoan: hoặc định mệnh cứng nhắc hoặc can thiệp phản tự nhiên theo công thức cố định."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "土細而堅，潤而不澤",
+          "han_thuong": "优质土壤应当质地细密坚实、微润而不积水渗烂。 重点在土体紧实与含水适中，并非迷信追逐某种奇异颜色。",
+          "viet_han_viet": "Thổ tế nhi kiên, nhuận nhi bất trạch",
+          "viet_giai_nghia": "Đất mịn và chặt, đủ ẩm mà không nhão ướt: Ngoại thiên Táng Thư đánh giá chất lượng nền đất bằng kết cấu cơ lý: mịn chắc, thoát nước tốt, không rời rạc hay sũng nước. (Tránh hiểu lệch: Tránh bỏ qua khảo sát cơ học đất để chỉ nhìn màu đất bên ngoài. Liên hệ hiện đại: Rất gần với tiêu chí đất tốt trong xây dựng cơ bản: độ chặt ổn định, tránh cát rời hay bùn lún.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:tang-thu:ngoai-thien:2341-2363",
+          "source_quote_zh": "夫土欲細而堅，潤而不澤，裁肪切玉，備用五色。"
+        },
+        {
+          "han_co": "四獸方位",
+          "han_thuong": "以穴位自身为参照，用左青龙、右白虎、前朱雀、后玄武命名四周护卫地势。 四个名称只是相对空间坐标标签，并非真实神兽。",
+          "viet_han_viet": "Tứ thú phương vị",
+          "viet_giai_nghia": "Bốn nhãn không gian trái–phải–trước–sau lấy vị trí trung tâm làm gốc: Quy ước phương vị địa hình bốn phía giúp giao tiếp trực quan về thế dựa lưng, mở mặt tiền và che hai bên. (Tránh hiểu lệch: Không phải bốn linh vật tạo phép màu hay bắt buộc tượng đá. Liên hệ hiện đại: Giống hệ tọa độ cục bộ trong thiết kế cảnh quan: phía sau tựa cao, phía trước thoáng rộng, hai bên bao bọc cân đối.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:tang-thu:ngoai-thien:2972-2995",
+          "source_quote_zh": "夫葬以左為青龍，右為白虎，前為朱雀，後為玄武。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "目力之巧，工力之具，趨全避闕，增高益下，微妙在智",
+          "implicit_premise_vi": "Địa hình chưa hoàn hảo tuyệt đối nhưng có khả năng bố trí và cải tạo công năng",
+          "modern_meaning_vi": "Kết hợp khả năng quan sát tinh tường để chọn phần lành tránh phần khuyết, và giải pháp kỹ thuật hợp lý để tôn chỗ thấp san chỗ bất lợi"
+        },
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "千變萬化，本無定方，全在人心目靈巧",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ giới hạn: điều chỉnh vẫn phải thuận theo quy luật tự nhiên và nền đất thật, không có công thức cố định hay can thiệp phản tự nhiên."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức không gian: chỉ tham khảo tư duy quan sát địa hình, thông gió, thoát nước, mật độ và cân bằng môi trường sống; tuyệt đối không dùng để mê tín chọn đất định mệnh hay thay thế khảo sát địa chất, thủy văn và tiêu chuẩn xây dựng hiện hành.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-pt-w06-rule-05-q1",
+          "claim_type": "QUESTION",
+          "school": "phong_thuy",
+          "statement_vi": "Khi địa hình chưa hoàn hảo tuyệt đối nhưng có khả năng bố trí và cải tạo công năng, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-05-c1",
+          "claim_type": "CLAIM",
+          "school": "phong_thuy",
+          "statement_vi": "Kết hợp khả năng quan sát tinh tường để chọn phần lành tránh phần khuyết, và giải pháp kỹ thuật hợp lý để tôn chỗ thấp san chỗ bất lợi",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-05-e1",
+          "claim_type": "EVIDENCE",
+          "school": "phong_thuy",
+          "statement_vi": "Nguyên văn trích dẫn từ Táng Thư — Ngoại Thiên (Quách Phác, Đông Tấn) (revid=1536603, UTF-16 [1385, 1409]).",
+          "source_urn": "urn:yi:wikisource:tang-thu:ngoai-thien:1385-1409",
+          "source_quote_zh": "目力之巧，工力之具，趨全避闕，增高益下，微妙在智",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-05-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "phong_thuy",
+          "statement_vi": "Ngoại lệ giới hạn: điều chỉnh vẫn phải thuận theo quy luật tự nhiên và nền đất thật, không có công thức cố định hay can thiệp phản tự nhiên.",
+          "source_urn": "urn:yi:wikisource:tang-thu:ngoai-thien:1467-1484",
+          "source_quote_zh": "千變萬化，本無定方，全在人心目靈巧",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-pt-w06-rule-05-e1",
+          "to_claim_id": "clm-pt-w06-rule-05-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (pt-w06-rule-05) neo đúng UTF-16 [1385, 1409]."
+        },
+        {
+          "from_claim_id": "clm-pt-w06-rule-05-rev1",
+          "to_claim_id": "clm-pt-w06-rule-05-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (pt-w06-rule-05) neo đúng UTF-16 [1467, 1484]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "ROOT_BRANCH_FLOW",
+        "title_vi": "Quan sát thực địa dẫn lối kỹ thuật",
+        "source_image_vi": "Địa hình chưa hoàn hảo tuyệt đối nhưng có khả năng bố trí và cải tạo công năng",
+        "nodes": [
+          {
+            "label_vi": "Đất chưa hoàn hảo",
+            "role": "có phần khuyết"
+          },
+          {
+            "label_vi": "Nhìn tinh làm khéo",
+            "role": "tôn thấp san lệch"
+          },
+          {
+            "label_vi": "Vô công thức cứng",
+            "role": "thuận quy luật đất"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Địa hình chưa hoàn hảo tuyệt đối nhưng có khả năng bố trí và cải tạo công năng"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Kết hợp khả năng quan sát tinh tường để chọn phần lành tránh phần khuyết, và giải pháp kỹ thuật hợp lý để tôn chỗ thấp san chỗ bất lợi"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ giới hạn: điều chỉnh vẫn phải thuận theo quy luật tự nhiên và nền đất thật, không có công thức cố định hay can thiệp phản tự nhiên."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "phong-thuy-thanh-nang-kinh-am-dung-duong-trieu",
+      "kind": "PRINCIPLE",
+      "school": "phong_thuy",
+      "title_vi": "Âm dụng dương triều — hòa hợp ánh sáng và dòng khí (Thanh Nang Kinh)",
+      "title_zh": "青囊經・陰用陽朝",
+      "cts_urn": "urn:yi:wikisource:thanh-nang-kinh:rev2531400:342-361",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E7%B6%93",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "陰用陽朝，陽用陰應，陰陽相見，福祿永貞",
+      "summary_vi": "Khi hai chiều âm–dương (tĩnh–động, thấp–cao) phối hợp hài hòa thì không gian bền vững và dễ chịu. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa ranh giới không gian và vi khí hậu (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Thanh Nang Kinh (kèm chú giải Tưởng Đại Hồng đời Thanh), revid=2531400, sha256=8621c22f99104225d0828936a71fba76fd2d7318226065812b1e1b7b2feaf748, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[342, 361], exceptionCharRange=[362, 372]; templates=[] (chưa gắn nhãn PD-old trên Wikisource; cả thiên kinh cổ và chú giải Tưởng Đại Hồng đời Thanh đều thuộc phạm vi công cộng PUBLIC-DOMAIN)).",
+      "author_context": {
+        "era_vi": "Kinh cổ truyền tụng đời Hán–Đường, chú giải Tưởng Đại Hồng thời Thanh",
+        "authors_vi": "Thanh Nang Kinh và chú giải Tưởng Đại Hồng (zh.wikisource.org revid=2531400)",
+        "foundational_axioms_vi": "Hình thể vật lý và sự hòa hợp ánh sáng–dòng khí phải tương phối nhịp nhàng để tạo không gian bền vững.",
+        "polemical_target_vi": "Phản biện việc xét rời hình thể khỏi dòng khí hoặc cưỡng ép hai chiều đối nghịch trong bố trí không gian."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "外氣行形，內氣止生",
+          "han_thuong": "外围环境格局引导气的走向，内在空间凝聚承载生机。 不可只重室内布置而忽略周边环境动线与水系边界。",
+          "viet_han_viet": "Ngoại khí hành hình, nội khí chỉ sinh",
+          "viet_giai_nghia": "Khí bên ngoài dẫn theo hình thế, khí bên trong tụ để sinh dưỡng: Hạ quyển Thanh Nang Kinh nối mạch vĩ mô của ngoại cảnh với sức sống micro bên trong lõi kiến trúc. (Tránh hiểu lệch: Không nên tách rời phòng kín khỏi luồng gió, ánh sáng và thoát nước bên ngoài. Liên hệ hiện đại: Tư duy kiến trúc sinh khí hậu: quy hoạch bao quanh quyết định chất lượng môi trường vi mô trong nhà.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:thanh-nang-kinh:rev2531400:515-535",
+          "source_quote_zh": "外氣行形，內氣止生，乘風則散，界水則止。"
+        },
+        {
+          "han_co": "因形察氣",
+          "han_thuong": "气本无形，须借由可见的地形地貌与天象格局来推察。 反对脱离实景凭空杜撰气场，强调从可见形态反推内在动态。",
+          "viet_han_viet": "Nhân hình sát khí",
+          "viet_giai_nghia": "Dựa vào hình thái quan sát được để nhận biết dòng vận động ẩn: Trung quyển Thanh Nang Kinh xác lập phương pháp luận thực chứng: đọc tín hiệu hữu hình để nắm dòng khí vô hình. (Tránh hiểu lệch: Cấm phán đoán cảm tính bỏ qua địa hình thật trước mắt. Liên hệ hiện đại: Tương tự quan sát dòng chảy bề mặt, bóng nắng và hướng gió để đánh giá vi khí hậu thực tế.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:thanh-nang-kinh:rev2531400:240-260",
+          "source_quote_zh": "氣行於地，形麗於天，因形察氣，以立人紀。"
+        },
+        {
+          "han_co": "天依形，地附氣",
+          "han_thuong": "天之运行须依托可见形体而显，地之实体须承接气流运动而生。 并非天与地割裂对立，原文强调形与气互根共生。",
+          "viet_han_viet": "Thiên y hình, địa phụ khí",
+          "viet_giai_nghia": "Khí trời nương vào hình thể, đất đai gắn liền với dòng khí: Khái niệm Hóa Thủy trong Thượng quyển Thanh Nang Kinh: mô hình hệ thống khép kín giữa cấu trúc vật lý và dòng năng lượng. (Tránh hiểu lệch: Không phải giáo điều tách rời hai chiều âm dương thành thiện–ác. Liên hệ hiện đại: Gần với quan hệ tương tác giữa hạ tầng vật lý (vật thể) và luồng lưu thông (nhiệt, gió, ánh sáng).)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:thanh-nang-kinh:rev2531400:177-201",
+          "source_quote_zh": "是故陽本陰，陰育陽，天依形，地附氣，此之謂化始。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "陰用陽朝，陽用陰應，陰陽相見，福祿永貞",
+          "implicit_premise_vi": "Xét mối tương tác giữa địa hình vật lý và sự hòa hợp ánh sáng–dòng khí",
+          "modern_meaning_vi": "Khi hai chiều âm–dương (tĩnh–động, thấp–cao) phối hợp hài hòa thì không gian bền vững và dễ chịu"
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "陰陽相乘，禍咎踵門。",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ cảnh báo: nếu hai chiều đối kháng, cưỡng ép sai thế thì sinh bất ổn và rủi ro vận hành không gian."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức không gian: chỉ tham khảo tư duy quan sát địa hình, thông gió, thoát nước, mật độ và cân bằng môi trường sống; tuyệt đối không dùng để mê tín chọn đất định mệnh hay thay thế khảo sát địa chất, thủy văn và tiêu chuẩn xây dựng hiện hành.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-pt-w06-rule-06-q1",
+          "claim_type": "QUESTION",
+          "school": "phong_thuy",
+          "statement_vi": "Khi xét mối tương tác giữa địa hình vật lý và sự hòa hợp ánh sáng–dòng khí, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-06-c1",
+          "claim_type": "CLAIM",
+          "school": "phong_thuy",
+          "statement_vi": "Khi hai chiều âm–dương (tĩnh–động, thấp–cao) phối hợp hài hòa thì không gian bền vững và dễ chịu",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-06-e1",
+          "claim_type": "EVIDENCE",
+          "school": "phong_thuy",
+          "statement_vi": "Nguyên văn trích dẫn từ Thanh Nang Kinh (kèm chú giải Tưởng Đại Hồng đời Thanh) (revid=2531400, UTF-16 [342, 361]).",
+          "source_urn": "urn:yi:wikisource:thanh-nang-kinh:rev2531400:342-361",
+          "source_quote_zh": "陰用陽朝，陽用陰應，陰陽相見，福祿永貞",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-06-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "phong_thuy",
+          "statement_vi": "Ngoại lệ cảnh báo: nếu hai chiều đối kháng, cưỡng ép sai thế thì sinh bất ổn và rủi ro vận hành không gian.",
+          "source_urn": "urn:yi:wikisource:thanh-nang-kinh:rev2531400:362-372",
+          "source_quote_zh": "陰陽相乘，禍咎踵門。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-pt-w06-rule-06-e1",
+          "to_claim_id": "clm-pt-w06-rule-06-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (pt-w06-rule-06) neo đúng UTF-16 [342, 361]."
+        },
+        {
+          "from_claim_id": "clm-pt-w06-rule-06-rev1",
+          "to_claim_id": "clm-pt-w06-rule-06-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (pt-w06-rule-06) neo đúng UTF-16 [362, 372]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "FORCE_VECTOR_FIELD",
+        "title_vi": "Tương phối hai chiều tĩnh động không gian",
+        "source_image_vi": "Xét mối tương tác giữa địa hình vật lý và sự hòa hợp ánh sáng–dòng khí",
+        "nodes": [
+          {
+            "label_vi": "Địa hình âm tĩnh",
+            "role": "nền thấp che chắn"
+          },
+          {
+            "label_vi": "Ánh sáng dương",
+            "role": "thông gió đón sáng"
+          },
+          {
+            "label_vi": "Cưỡng ép sai thế",
+            "role": "ngoại lệ bất ổn"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Xét mối tương tác giữa địa hình vật lý và sự hòa hợp ánh sáng–dòng khí"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Khi hai chiều âm–dương (tĩnh–động, thấp–cao) phối hợp hài hòa thì không gian bền vững và dễ chịu"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ cảnh báo: nếu hai chiều đối kháng, cưỡng ép sai thế thì sinh bất ổn và rủi ro vận hành không gian."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "phong-thuy-ham-long-kinh-binh-dia-mac-van-tung",
+      "kind": "PRINCIPLE",
+      "school": "phong_thuy",
+      "title_vi": "Bình địa mạc vấn tông — thực địa cao hơn sách vở (Hám Long Kinh)",
+      "title_zh": "撼龍經・平地莫問蹤",
+      "cts_urn": "urn:yi:wikisource:ham-long-kinh:rev2646322:1092-1108",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "CA_QUYET_KHOA_VAN",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "凡到平地莫問蹤，只觀環繞是真龍。",
+      "summary_vi": "Không cố truy vết núi từ xa trên mặt bằng; tập trung quan sát thế bao bọc xung quanh để nhận diện vùng đất hội tụ. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa ranh giới không gian và vi khí hậu (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Hám Long Kinh (Dương Quân Tùng, đời Đường), revid=2646322, sha256=75740e56b64292577950b90fa44e830515e068a846328f59231daf45dcff4da4, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[1092, 1108], exceptionCharRange=[1108, 1124]; nhãn PD-old trên zh.wikisource.org).",
+      "author_context": {
+        "era_vi": "Cuối đời Đường (thế kỷ IX)",
+        "authors_vi": "Dương Quân Tùng — Hám Long Kinh (zh.wikisource.org revid=2646322)",
+        "foundational_axioms_vi": "Vùng đồng bằng xét thế bao bọc xung quanh thay vì truy dấu dãy núi; thực địa luôn cao hơn kinh sách thuộc lòng.",
+        "polemical_target_vi": "Phản biện lối đọc sách giáo điều thiếu năng lực quan sát thực địa."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "剝換",
+          "han_thuong": "山脉在延伸途中由粗粝高峻逐段过渡为柔和秀美，才显露出稳定的脉络特征。 不是表面拆换装饰，指地形梯次过渡衰减的自然演进。",
+          "viet_han_viet": "Bác hoán",
+          "viet_giai_nghia": "Chuyển tiếp tầng bậc từ địa hình thô dốc sang mềm dịu ổn định: Hám Long Kinh dùng phép bác hoán để phân biệt dãy núi chuyển độ dốc mượt mà với vách đá đổ gãy nguy hiểm. (Tránh hiểu lệch: Không nên thần bí hóa thuật ngữ đổi xương lột xác. Liên hệ hiện đại: Trong địa mạo học, vùng chân núi chuyển thoải dần tạo nền đất ổn định và giảm rủi ro sạt lở.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:ham-long-kinh:rev2646322:1888-1904",
+          "source_quote_zh": "剝換方知骨氣真，剝換不真皆不是。"
+        },
+        {
+          "han_co": "高水一寸即是山",
+          "han_thuong": "在平坦地区即便仅高出水面微寸，也会形成分水与引导微径的作用。 不是指平地真有高山，而是提醒在低平区域须敏锐识别微地形高差。",
+          "viet_han_viet": "Cao thủy nhất thốn tức thị sơn",
+          "viet_giai_nghia": "Ở đồng bằng, cao hơn mặt nước một chút đã tạo phân thủy: Bài học quan sát độ cao vi mô vùng bình dương của Dương Quân Tùng: chênh lệch nhỏ quyết định hướng thoát nước. (Tránh hiểu lệch: Không phóng đại cao độ nhỏ thành lá chắn gió mạnh như núi lớn. Liên hệ hiện đại: Nguyên tắc vàng trong thiết kế cao độ san nền và chống ngập úng đô thị đồng bằng.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:ham-long-kinh:rev2646322:932-948",
+          "source_quote_zh": "高水一寸即是山，低水一寸水回環。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "CA_QUYET_KHOA_VAN",
+          "han_snippet": "凡到平地莫問蹤，只觀環繞是真龍。",
+          "implicit_premise_vi": "Khảo sát vùng đất đồng bằng nơi khó thấy dấu vết dãy núi nối dài",
+          "modern_meaning_vi": "Không cố truy vết núi từ xa trên mặt bằng; tập trung quan sát thế bao bọc xung quanh để nhận diện vùng đất hội tụ"
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "念得龍經無眼力，萬卷真藏也是空。",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ tối thượng của Dương Quân Tùng: nếu chỉ thuộc lòng sách kinh điển mà thiếu khả năng quan sát thực địa thì mọi lý thuyết trong kho sách đều vô dụng."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức không gian: chỉ tham khảo tư duy quan sát địa hình, thông gió, thoát nước, mật độ và cân bằng môi trường sống; tuyệt đối không dùng để mê tín chọn đất định mệnh hay thay thế khảo sát địa chất, thủy văn và tiêu chuẩn xây dựng hiện hành.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-pt-w06-rule-07-q1",
+          "claim_type": "QUESTION",
+          "school": "phong_thuy",
+          "statement_vi": "Khi khảo sát vùng đất đồng bằng nơi khó thấy dấu vết dãy núi nối dài, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-07-c1",
+          "claim_type": "CLAIM",
+          "school": "phong_thuy",
+          "statement_vi": "Không cố truy vết núi từ xa trên mặt bằng; tập trung quan sát thế bao bọc xung quanh để nhận diện vùng đất hội tụ",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-07-e1",
+          "claim_type": "EVIDENCE",
+          "school": "phong_thuy",
+          "statement_vi": "Nguyên văn trích dẫn từ Hám Long Kinh (Dương Quân Tùng, đời Đường) (revid=2646322, UTF-16 [1092, 1108]).",
+          "source_urn": "urn:yi:wikisource:ham-long-kinh:rev2646322:1092-1108",
+          "source_quote_zh": "凡到平地莫問蹤，只觀環繞是真龍。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-pt-w06-rule-07-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "phong_thuy",
+          "statement_vi": "Ngoại lệ tối thượng của Dương Quân Tùng: nếu chỉ thuộc lòng sách kinh điển mà thiếu khả năng quan sát thực địa thì mọi lý thuyết trong kho sách đều vô dụng.",
+          "source_urn": "urn:yi:wikisource:ham-long-kinh:rev2646322:1108-1124",
+          "source_quote_zh": "念得龍經無眼力，萬卷真藏也是空。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-pt-w06-rule-07-e1",
+          "to_claim_id": "clm-pt-w06-rule-07-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (pt-w06-rule-07) neo đúng UTF-16 [1092, 1108]."
+        },
+        {
+          "from_claim_id": "clm-pt-w06-rule-07-rev1",
+          "to_claim_id": "clm-pt-w06-rule-07-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (pt-w06-rule-07) neo đúng UTF-16 [1108, 1124]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "FORCE_VECTOR_FIELD",
+        "title_vi": "Nhìn thế bao bọc thay vì thuộc lòng kinh",
+        "source_image_vi": "Khảo sát vùng đất đồng bằng nơi khó thấy dấu vết dãy núi nối dài",
+        "nodes": [
+          {
+            "label_vi": "Vùng đất đồng bằng",
+            "role": "không rõ dãy núi"
+          },
+          {
+            "label_vi": "Quan sát bao bọc",
+            "role": "nhận diện hội tụ"
+          },
+          {
+            "label_vi": "Thiếu mắt thực địa",
+            "role": "vạn quyển cũng không"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Khảo sát vùng đất đồng bằng nơi khó thấy dấu vết dãy núi nối dài"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Không cố truy vết núi từ xa trên mặt bằng; tập trung quan sát thế bao bọc xung quanh để nhận diện vùng đất hội tụ"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ tối thượng của Dương Quân Tùng: nếu chỉ thuộc lòng sách kinh điển mà thiếu khả năng quan sát thực địa thì mọi lý thuyết trong kho sách đều vô dụng."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "nhan-tuong-nhan-luan-nguyen-tu-tam-vi-than-quan",
+      "kind": "PRINCIPLE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Tâm làm chủ thân, chí dẫn khí — khí sắc biến đổi không ngừng (Nhân Luân Nguyên Tự)",
+      "title_zh": "人倫大統賦・原序・心為身之君",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:nguyen-tu:192-223",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8E%9F%E5%BA%8F",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "心爲身之君，志爲氣之帥。心志有動氣必從，氣從則神知，神知則色見",
+      "summary_vi": "Xem xét sự biến động năng lượng theo tâm thế và chí hướng bên trong vì tâm làm chủ thân, chí dẫn dắt khí. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 PII sinh trắc (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Nhân Luân Đại Thống Phú — Nguyên Tự (Trương Hành Giản, đời Kim), revid=2438616, sha256=63dd913679481682d909a8919e31d49dce579e479352f6e2ae09626fcd7714c8, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[192, 223], exceptionCharRange=[233, 262]; mục lục gốc revid=2604929 mang nhãn Kim triều tác phẩm (PUBLIC-DOMAIN); đã lọc sạch định kiến giới phong kiến).",
+      "author_context": {
+        "era_vi": "Đời Kim (chú giải Tiết Diên Niên đời Nguyên 1313)",
+        "authors_vi": "Trương Hành Giản — Nhân Luân Đại Thống Phú (mục lục revid=2604929 nhãn Kim triều tác phẩm; trang con Nguyên Tự revid=2438616)",
+        "foundational_axioms_vi": "Tâm làm chủ thân, chí dẫn dắt khí; khí sắc ẩn hiện biến đổi theo trạng thái tâm lý, đòi hỏi rèn luyện và thận trọng quan sát.",
+        "polemical_target_vi": "Phản biện cách kết luận vội vàng từ biểu hiện nhất thời và loại bỏ triệt để định kiến giới hay đoán mệnh hình thể."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "心為身之君",
+          "han_thuong": "内心是身体的主宰，志向是精气的统帅；心志变动会带动状态、神采与外在神色。 原序已明言气色是内在心志动态外显，而非一成不变的五官宿命。",
+          "viet_han_viet": "Tâm vi thân chi quân",
+          "viet_giai_nghia": "Tâm là chủ thể, chí hướng dẫn dắt năng lượng và thần thái: Lời tựa của Tiết Diên Niên đặt tâm và chí lên đầu chuỗi nhân quả nội tâm → khí → thần → sắc thái. (Tránh hiểu lệch: Cấm đảo ngược thành đánh giá phẩm chất hay số phận từ đường nét bẩm sinh. Liên hệ hiện đại: Tương ứng mô hình tâm–sinh lý: mục tiêu sống rõ ràng và tâm thế ổn định phản ánh qua trạng thái năng lượng hằng ngày.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:nguyen-tu:192-223",
+          "source_quote_zh": "心爲身之君，志爲氣之帥。心志有動氣必從，氣從則神知，神知則色見"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "心爲身之君，志爲氣之帥。心志有動氣必從，氣從則神知，神知則色見",
+          "implicit_premise_vi": "Quan sát trạng thái thần sắc nhất thời của một người khi giao tiếp",
+          "modern_meaning_vi": "Xem xét sự biến động năng lượng theo tâm thế và chí hướng bên trong vì tâm làm chủ thân, chí dẫn dắt khí"
+        },
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "隱現無常。欲別旺相，定休咎，於氣色則見矣，非老於是者不能。",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ nhận thức: biểu hiện khí sắc ẩn hiện biến đổi không ngừng; muốn phân biệt suy thịnh phải có kinh nghiệm sâu, người thiếu từng trải khó đọc chuẩn."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 PII).",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-nt-w06-rule-01-q1",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi quan sát trạng thái thần sắc nhất thời của một người khi giao tiếp, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-01-c1",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Xem xét sự biến động năng lượng theo tâm thế và chí hướng bên trong vì tâm làm chủ thân, chí dẫn dắt khí",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-01-e1",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Nguyên văn trích dẫn từ Nhân Luân Đại Thống Phú — Nguyên Tự (Trương Hành Giản, đời Kim) (revid=2438616, UTF-16 [192, 223]).",
+          "source_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:nguyen-tu:192-223",
+          "source_quote_zh": "心爲身之君，志爲氣之帥。心志有動氣必從，氣從則神知，神知則色見",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-01-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Ngoại lệ nhận thức: biểu hiện khí sắc ẩn hiện biến đổi không ngừng; muốn phân biệt suy thịnh phải có kinh nghiệm sâu, người thiếu từng trải khó đọc chuẩn.",
+          "source_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:nguyen-tu:233-262",
+          "source_quote_zh": "隱現無常。欲別旺相，定休咎，於氣色則見矣，非老於是者不能。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-nt-w06-rule-01-e1",
+          "to_claim_id": "clm-nt-w06-rule-01-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (nt-w06-rule-01) neo đúng UTF-16 [192, 223]."
+        },
+        {
+          "from_claim_id": "clm-nt-w06-rule-01-rev1",
+          "to_claim_id": "clm-nt-w06-rule-01-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (nt-w06-rule-01) neo đúng UTF-16 [233, 262]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "ROOT_BRANCH_FLOW",
+        "title_vi": "Mạch dẫn từ tâm chí sang khí sắc",
+        "source_image_vi": "Quan sát trạng thái thần sắc nhất thời của một người khi giao tiếp",
+        "nodes": [
+          {
+            "label_vi": "Tâm và chí hướng",
+            "role": "trục điều khiển gốc"
+          },
+          {
+            "label_vi": "Khí thần biểu lộ",
+            "role": "động thái nhất thời"
+          },
+          {
+            "label_vi": "Ẩn hiện vô thường",
+            "role": "cấm vội kết luận"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Quan sát trạng thái thần sắc nhất thời của một người khi giao tiếp"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Xem xét sự biến động năng lượng theo tâm thế và chí hướng bên trong vì tâm làm chủ thân, chí dẫn dắt khí"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ nhận thức: biểu hiện khí sắc ẩn hiện biến đổi không ngừng; muốn phân biệt suy thịnh phải có kinh nghiệm sâu, người thiếu từng trải khó đọc chuẩn."
+          }
+        ]
+      },
+      "ethics_hierarchy": "Hinh < Khi < Than < Tam"
+    },
+    {
+      "slug": "nhan-tuong-nhan-luan-quyen-thuong-tu-duc-dich-le",
+      "kind": "PRINCIPLE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Tu đức dịch lệ — hành vi rèn luyện vượt trên vẻ tĩnh (Nhân Luân Quyển Thượng)",
+      "title_zh": "人倫大統賦・卷上・修德惕厲",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-thuong:257-266",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8A",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "如修德惕厲祿永終。",
+      "summary_vi": "Nếu chủ động tu dưỡng đức hạnh, giữ thái độ cẩn trọng tỉnh táo thì giữ được sự bền vững dài lâu. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 PII sinh trắc (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Nhân Luân Đại Thống Phú — Quyển Thượng (Trương Hành Giản, đời Kim), revid=2455912, sha256=a2151aa96906429a87c964697ae5814c1792b7f40dc05f852dc8f5755e2ab22b, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[257, 266], exceptionCharRange=[248, 256]; mục lục gốc revid=2604929 mang nhãn Kim triều tác phẩm (PUBLIC-DOMAIN); đã lọc sạch định kiến giới phong kiến).",
+      "author_context": {
+        "era_vi": "Đời Kim (chú giải Tiết Diên Niên đời Nguyên 1313)",
+        "authors_vi": "Trương Hành Giản — Nhân Luân Đại Thống Phú (mục lục revid=2604929 nhãn Kim triều tác phẩm; trang con Quyển Thượng revid=2455912)",
+        "foundational_axioms_vi": "Đức hạnh và sự tỉnh táo tự rèn luyện quyết định tính bền vững dài hạn hơn mọi yếu tố vẻ ngoài tĩnh.",
+        "polemical_target_vi": "Phản biện tư duy bất biến định mệnh và lọc sạch toàn bộ định kiến giới/ngoại hình phong kiến."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "悔吝生於動作",
+          "han_thuong": "遗憾与失误往往埋藏于起手行动之时，成败关键在于审慎决断。 焦点在人的主动行为与决策质量，而非被动等待命运。",
+          "viet_han_viet": "Hối lận sinh ư động tác",
+          "viet_giai_nghia": "Sai sót bắt nguồn từ hành động khởi đầu, thành bại nằm ở quyết đoán: Ngay đoạn mở đầu quyển thượng Nhân Luân Đại Thống Phú, cổ nhân đã neo thành bại vào hành vi và quyết định thực tế. (Tránh hiểu lệch: Không đổ lỗi hoàn toàn cho tướng mạo hay hoàn cảnh bẩm sinh. Liên hệ hiện đại: Tư duy chịu trách nhiệm cá nhân: kiểm soát bước đầu và chất lượng ra quyết định giảm thiểu rủi ro dài hạn.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-thuong:110-128",
+          "source_quote_zh": "悔吝生於動作之始，成敗在於決斷之中。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "如修德惕厲祿永終。",
+          "implicit_premise_vi": "Đánh giá nền tảng hành xử dài hạn của một người hoặc tự soi bản thân",
+          "modern_meaning_vi": "Nếu chủ động tu dưỡng đức hạnh, giữ thái độ cẩn trọng tỉnh táo thì giữ được sự bền vững dài lâu"
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "若賦性粗惡禍必及",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ ngược chiều: nếu bản tính thô bạo, ác nghiệt thì tai họa tất tìm đến (lưu ý chỉ quy về tính cách–hành vi, không suy từ ngoại hình)."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 PII).",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-nt-w06-rule-02-q1",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi đánh giá nền tảng hành xử dài hạn của một người hoặc tự soi bản thân, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-02-c1",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Nếu chủ động tu dưỡng đức hạnh, giữ thái độ cẩn trọng tỉnh táo thì giữ được sự bền vững dài lâu",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-02-e1",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Nguyên văn trích dẫn từ Nhân Luân Đại Thống Phú — Quyển Thượng (Trương Hành Giản, đời Kim) (revid=2455912, UTF-16 [257, 266]).",
+          "source_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-thuong:257-266",
+          "source_quote_zh": "如修德惕厲祿永終。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-02-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Ngoại lệ ngược chiều: nếu bản tính thô bạo, ác nghiệt thì tai họa tất tìm đến (lưu ý chỉ quy về tính cách–hành vi, không suy từ ngoại hình).",
+          "source_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-thuong:248-256",
+          "source_quote_zh": "若賦性粗惡禍必及",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-nt-w06-rule-02-e1",
+          "to_claim_id": "clm-nt-w06-rule-02-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (nt-w06-rule-02) neo đúng UTF-16 [257, 266]."
+        },
+        {
+          "from_claim_id": "clm-nt-w06-rule-02-rev1",
+          "to_claim_id": "clm-nt-w06-rule-02-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (nt-w06-rule-02) neo đúng UTF-16 [248, 256]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Đối chiếu tu dưỡng bền vững và thô bạo",
+        "source_image_vi": "Đánh giá nền tảng hành xử dài hạn của một người hoặc tự soi bản thân",
+        "nodes": [
+          {
+            "label_vi": "Tự soi hành vi",
+            "role": "nền dài hạn"
+          },
+          {
+            "label_vi": "Tu đức cẩn trọng",
+            "role": "giữ bền vững"
+          },
+          {
+            "label_vi": "Thô bạo ác nghiệt",
+            "role": "rủi ro nhân quả"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Đánh giá nền tảng hành xử dài hạn của một người hoặc tự soi bản thân"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Nếu chủ động tu dưỡng đức hạnh, giữ thái độ cẩn trọng tỉnh táo thì giữ được sự bền vững dài lâu"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ ngược chiều: nếu bản tính thô bạo, ác nghiệt thì tai họa tất tìm đến (lưu ý chỉ quy về tính cách–hành vi, không suy từ ngoại hình)."
+          }
+        ]
+      },
+      "ethics_hierarchy": "Hinh < Khi < Than < Tam"
+    },
+    {
+      "slug": "nhan-tuong-nhan-luan-quyen-ha-hinh-bat-tuc-than-huu-du",
+      "kind": "PRINCIPLE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Hình bất túc nhi thần hữu dư — bác bỏ thiên kiến vóc dáng (Nhân Luân Quyển Hạ)",
+      "title_zh": "人倫大統賦・卷下・形不足而神有餘",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-ha:1765-1778",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8B",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "短小精悍者，形不足而神有餘",
+      "summary_vi": "Ưu tiên nhìn nội lực tinh thần và sự vững vàng bên trong thay vì vóc dáng lớn nhỏ. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 PII sinh trắc (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Nhân Luân Đại Thống Phú — Quyển Hạ (Trương Hành Giản, đời Kim), revid=2514842, sha256=8c4d5b8d6f9219d8400a1ca2e02c5d81b223758d6b7f2dfa1d4f5ad851e35042, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[1765, 1778], exceptionCharRange=[1779, 1793]; mục lục gốc revid=2604929 mang nhãn Kim triều tác phẩm (PUBLIC-DOMAIN); đã lọc sạch định kiến giới và nhãn đẳng cấp phong kiến).",
+      "author_context": {
+        "era_vi": "Đời Kim (chú giải Tiết Diên Niên đời Nguyên 1313)",
+        "authors_vi": "Trương Hành Giản — Nhân Luân Đại Thống Phú (mục lục revid=2604929 nhãn Kim triều tác phẩm; trang con Quyển Hạ revid=2514842)",
+        "foundational_axioms_vi": "Nội lực tinh thần và sự an ổn cảm xúc luôn vượt trên kích thước vóc dáng; loại bỏ hoàn toàn nhãn đẳng cấp phong kiến.",
+        "polemical_target_vi": "Phản biện thiên kiến vóc dáng cao thấp, định kiến giới và lối gán nhãn đẳng cấp cũ."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "形不足而神有餘",
+          "han_thuong": "外在体格虽小却精明稳健，胜过体格高大却缺乏定力与精神。 反证单凭身高体型判断能力强弱毫无根据。",
+          "viet_han_viet": "Hình bất túc nhi thần hữu dư",
+          "viet_giai_nghia": "Thần thái và nội lực quan trọng hơn vóc dáng bên ngoài: Câu tổng kết nổi tiếng trong quyển hạ Nhân Luân Đại Thống Phú: khẳng định trực tiếp thứ bậc Thần vượt Hình. (Tránh hiểu lệch: Không dùng vóc dáng cao hay thấp để thiên vị trong tuyển chọn hay hợp tác. Liên hệ hiện đại: Nhắc giữ tiêu chí đánh giá dựa trên năng lực thực chất và sự bền bỉ, bỏ qua thiên kiến ngoại hình.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-ha:1765-1793",
+          "source_quote_zh": "短小精悍者，形不足而神有餘；長大孱弱者，形有餘而神不足。"
+        },
+        {
+          "han_co": "質以氣充，氣以神育",
+          "han_thuong": "基础体魄靠精气充实，精气靠安定的神思滋养；心神安稳则外在节奏沉着。 侧重内在涵养对状态的影响，而非静止的骨骼形状。",
+          "viet_han_viet": "Chất dĩ khí sung, khí dĩ thần dục",
+          "viet_giai_nghia": "Thể chất nhờ khí nuôi, khí nhờ tâm thần an định mà điều hòa: Diễn giải cơ chế nuôi dưỡng ba tầng chất–khí–thần giúp con người giữ điềm tĩnh trước được mất. (Tránh hiểu lệch: Cấm hiểu lệch thành đo kích thước cơ thể để suy đoán lòng dạ. Liên hệ hiện đại: Khớp nguyên tắc quản trị bản thân: ngủ đủ, rèn thể lực và tĩnh tâm tạo nền tảng ổn định cảm xúc.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-ha:1845-1875",
+          "source_quote_zh": "質以氣而宏充，氣以神而化育。質寬則氣宏而大，神安則氣靜而覆。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "短小精悍者，形不足而神有餘",
+          "implicit_premise_vi": "Đối diện với ấn tượng ban đầu từ chiều cao, vóc dáng hay vẻ ngoài cơ thể",
+          "modern_meaning_vi": "Ưu tiên nhìn nội lực tinh thần và sự vững vàng bên trong thay vì vóc dáng lớn nhỏ"
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "長大孱弱者，形有餘而神不足。",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ phản bác hình thức: người vóc dáng to lớn nhưng thiếu tinh thần và nội lực vẫn suy yếu trước áp lực."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 PII).",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-nt-w06-rule-03-q1",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi đối diện với ấn tượng ban đầu từ chiều cao, vóc dáng hay vẻ ngoài cơ thể, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-03-c1",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Ưu tiên nhìn nội lực tinh thần và sự vững vàng bên trong thay vì vóc dáng lớn nhỏ",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-03-e1",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Nguyên văn trích dẫn từ Nhân Luân Đại Thống Phú — Quyển Hạ (Trương Hành Giản, đời Kim) (revid=2514842, UTF-16 [1765, 1778]).",
+          "source_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-ha:1765-1778",
+          "source_quote_zh": "短小精悍者，形不足而神有餘",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-03-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Ngoại lệ phản bác hình thức: người vóc dáng to lớn nhưng thiếu tinh thần và nội lực vẫn suy yếu trước áp lực.",
+          "source_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-ha:1779-1793",
+          "source_quote_zh": "長大孱弱者，形有餘而神不足。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-nt-w06-rule-03-e1",
+          "to_claim_id": "clm-nt-w06-rule-03-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (nt-w06-rule-03) neo đúng UTF-16 [1765, 1778]."
+        },
+        {
+          "from_claim_id": "clm-nt-w06-rule-03-rev1",
+          "to_claim_id": "clm-nt-w06-rule-03-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (nt-w06-rule-03) neo đúng UTF-16 [1779, 1793]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Soi nội lực tinh thần thay vì vóc dáng",
+        "source_image_vi": "Đối diện với ấn tượng ban đầu từ chiều cao, vóc dáng hay vẻ ngoài cơ thể",
+        "nodes": [
+          {
+            "label_vi": "Ấn tượng vóc dáng",
+            "role": "bề ngoài dễ nhiễu"
+          },
+          {
+            "label_vi": "Nhỏ gọn giàu thần",
+            "role": "nội lực vững vàng"
+          },
+          {
+            "label_vi": "Cao lớn thiếu thần",
+            "role": "bác bỏ hình thức"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Đối diện với ấn tượng ban đầu từ chiều cao, vóc dáng hay vẻ ngoài cơ thể"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Ưu tiên nhìn nội lực tinh thần và sự vững vàng bên trong thay vì vóc dáng lớn nhỏ"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ phản bác hình thức: người vóc dáng to lớn nhưng thiếu tinh thần và nội lực vẫn suy yếu trước áp lực."
+          }
+        ]
+      },
+      "ethics_hierarchy": "Hinh < Khi < Than < Tam"
+    },
+    {
+      "slug": "nhan-tuong-nhan-luan-quyen-ha-than-an-khi-tinh",
+      "kind": "PRINCIPLE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Thần an tắc khí tĩnh — giữ thăng bằng cảm xúc trước khen chê (Nhân Luân Quyển Hạ)",
+      "title_zh": "人倫大統賦・卷下・神安則氣靜",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-ha:1867-1889",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8B",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "神安則氣靜而覆。如是寵辱不足驚，喜怒不足觸。",
+      "summary_vi": "Tâm thần an ổn nuôi dưỡng nhịp khí trầm tĩnh, giúp giữ vững hành động trước áp lực. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 PII sinh trắc (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Nhân Luân Đại Thống Phú — Quyển Hạ (Trương Hành Giản, đời Kim), revid=2514842, sha256=8c4d5b8d6f9219d8400a1ca2e02c5d81b223758d6b7f2dfa1d4f5ad851e35042, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[1867, 1889], exceptionCharRange=[1938, 1947]; mục lục gốc revid=2604929 mang nhãn Kim triều tác phẩm (PUBLIC-DOMAIN); đã lọc sạch định kiến giới và nhãn đẳng cấp phong kiến).",
+      "author_context": {
+        "era_vi": "Đời Kim (chú giải Tiết Diên Niên đời Nguyên 1313)",
+        "authors_vi": "Trương Hành Giản — Nhân Luân Đại Thống Phú (mục lục revid=2604929 nhãn Kim triều tác phẩm; trang con Quyển Hạ revid=2514842)",
+        "foundational_axioms_vi": "Nội lực tinh thần và sự an ổn cảm xúc luôn vượt trên kích thước vóc dáng; loại bỏ hoàn toàn nhãn đẳng cấp phong kiến.",
+        "polemical_target_vi": "Phản biện thiên kiến vóc dáng cao thấp, định kiến giới và lối gán nhãn đẳng cấp cũ."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "柔和剛正",
+          "han_thuong": "温和宽容而不失原则刚直的是君子风范，心胸狭隘、急躁暴躁则难担大任。 衡量标准是情绪调节与原则边界，绝非容貌美丑。",
+          "viet_han_viet": "Nhu hòa cương chính",
+          "viet_giai_nghia": "Bên ngoài ôn hòa, bên trong vững nguyên tắc: Phân tách phẩm chất điều hành qua thái độ xử thế: điềm tĩnh khoan hòa song không ba phải. (Tránh hiểu lệch: Chú ý bỏ yếu tố đẳng cấp phong kiến ở chữ dịch tốt, chỉ giữ bài học cân bằng ôn hòa và bản lĩnh. Liên hệ hiện đại: Năng lực lãnh đạo bền vững: giao tiếp mềm dẻo nhưng giữ vững chuẩn mực minh bạch.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-ha:1929-1947",
+          "source_quote_zh": "柔和剛正之謂君子，狹隘急暴之謂役卒。"
+        },
+        {
+          "han_co": "心宰視聽",
+          "han_thuong": "心智主宰观察倾听与内在整合，统御整体精神与状态。 说明外在所见所闻最终仍由心智判断把关。",
+          "viet_han_viet": "Tâm tể thị thính",
+          "viet_giai_nghia": "Tâm làm chủ việc nhìn, nghe và điều phối năng lượng bên trong: Nhấn mạnh khả năng làm chủ sự chú ý và phản tư nội tâm là trục trung tâm của con người. (Tránh hiểu lệch: Không đồng nghĩa với coi nhẹ giấc ngủ hay sức khỏe cơ thể. Liên hệ hiện đại: Gần với khái niệm kiểm soát nhận thức và tập trung chú ý (executive attention) trong tâm lý học hiện đại.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-ha:1527-1549",
+          "source_quote_zh": "心宰視聽，內主魄魂，帥六腑之氣，統五臟之神。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "神安則氣靜而覆。如是寵辱不足驚，喜怒不足觸。",
+          "implicit_premise_vi": "Quan sát cách giữ thăng bằng cảm xúc khi gặp khen chê hoặc tình huống căng thẳng",
+          "modern_meaning_vi": "Tâm thần an ổn nuôi dưỡng nhịp khí trầm tĩnh, giúp giữ vững hành động trước áp lực"
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "狹隘急暴之謂役卒。",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ khi mất nền nội tâm: nguyên văn gọi người hẹp hòi, nóng nảy là \"dịch tốt\" (ghi chú: loại bỏ nhãn đẳng cấp phong kiến, chỉ giữ cảnh báo tính hẹp hòi nóng nảy làm suy giảm bản lĩnh)."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 PII).",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-nt-w06-rule-04-q1",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi quan sát cách giữ thăng bằng cảm xúc khi gặp khen chê hoặc tình huống căng thẳng, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-04-c1",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Tâm thần an ổn nuôi dưỡng nhịp khí trầm tĩnh, giúp giữ vững hành động trước áp lực",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-04-e1",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Nguyên văn trích dẫn từ Nhân Luân Đại Thống Phú — Quyển Hạ (Trương Hành Giản, đời Kim) (revid=2514842, UTF-16 [1867, 1889]).",
+          "source_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-ha:1867-1889",
+          "source_quote_zh": "神安則氣靜而覆。如是寵辱不足驚，喜怒不足觸。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-04-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Ngoại lệ khi mất nền nội tâm: nguyên văn gọi người hẹp hòi, nóng nảy là \"dịch tốt\" (ghi chú: loại bỏ nhãn đẳng cấp phong kiến, chỉ giữ cảnh báo tính hẹp hòi nóng nảy làm suy giảm bản lĩnh).",
+          "source_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-ha:1938-1947",
+          "source_quote_zh": "狹隘急暴之謂役卒。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-nt-w06-rule-04-e1",
+          "to_claim_id": "clm-nt-w06-rule-04-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (nt-w06-rule-04) neo đúng UTF-16 [1867, 1889]."
+        },
+        {
+          "from_claim_id": "clm-nt-w06-rule-04-rev1",
+          "to_claim_id": "clm-nt-w06-rule-04-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (nt-w06-rule-04) neo đúng UTF-16 [1938, 1947]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Độ tĩnh nội tâm trước biến động áp lực",
+        "source_image_vi": "Quan sát cách giữ thăng bằng cảm xúc khi gặp khen chê hoặc tình huống căng thẳng",
+        "nodes": [
+          {
+            "label_vi": "Khen chê áp lực",
+            "role": "tác nhân thử thách"
+          },
+          {
+            "label_vi": "Thần an khí tĩnh",
+            "role": "giữ vững hành động"
+          },
+          {
+            "label_vi": "Hẹp hòi nóng nảy",
+            "role": "suy giảm bản lĩnh"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Quan sát cách giữ thăng bằng cảm xúc khi gặp khen chê hoặc tình huống căng thẳng"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Tâm thần an ổn nuôi dưỡng nhịp khí trầm tĩnh, giúp giữ vững hành động trước áp lực"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ khi mất nền nội tâm: nguyên văn gọi người hẹp hòi, nóng nảy là \"dịch tốt\" (ghi chú: loại bỏ nhãn đẳng cấp phong kiến, chỉ giữ cảnh báo tính hẹp hòi nóng nảy làm suy giảm bản lĩnh)."
+          }
+        ]
+      },
+      "ethics_hierarchy": "Hinh < Khi < Than < Tam"
+    },
+    {
+      "slug": "nhan-tuong-tam-tuong-thien-cong-quy-nhan-qua-quy-ky",
+      "kind": "PRINCIPLE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Công quy nhân nhi quá quy kỷ — tiêu chí tin cậy hợp tác (Tâm Tướng Thiên)",
+      "title_zh": "心相篇・功歸人而過歸己",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:851-866",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "功归人而过归己，尽堪救患扶灾。",
+      "summary_vi": "Ưu tiên hợp tác với người ghi nhận công lao cho người khác và nhận trách nhiệm sửa lỗi về mình. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 PII sinh trắc (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Tâm Tướng Thiên (truyền tụng gán Trần Hy Di, Bắc Tống), revid=207991, sha256=e07d7adf46ef8022b1c48a0154c4bf384ea62e3208560a0f175a7f05e8345a2c, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[851, 866], exceptionCharRange=[834, 849]; templates=[] (truyền tụng gán Trần Hy Di, niên đại còn tranh luận hậu thế; bản chữ giản thể không kèm chú giải hiện đại có bản quyền; thuộc phạm vi công cộng PUBLIC-DOMAIN; đã loại bỏ triệt để định kiến giới và luận đoán bệnh tật/tai ương định mệnh)).",
+      "author_context": {
+        "era_vi": "Truyền tụng thời Bắc Tống (gán Trần Hy Di, niên đại còn tranh luận hậu thế)",
+        "authors_vi": "Tâm Tướng Thiên (truyền tụng gán Trần Hy Di; bản chữ giản thể trên zh.wikisource.org revid=207991, niên đại còn tranh luận)",
+        "foundational_axioms_vi": "Tâm là gốc của diện mạo, hành vi là bằng chứng thật của tâm; con người có thể tự chuyển hóa rủi ro khi sửa thói quen xấu.",
+        "polemical_target_vi": "Phản biện thuyết bất biến định mệnh theo đường nét bề ngoài; loại bỏ hoàn toàn các đoạn định kiến giới thời phong kiến và lối đổ lỗi dịch bệnh siêu nhiên."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "功歸人而過歸己",
+          "han_thuong": "把功劳归于团队他人、把过失揽在自己身上改进，才是能化解危机之人。 并非无底线背锅，重在承担改进责任而非推诿。",
+          "viet_han_viet": "Công quy nhân nhi quá quy kỷ",
+          "viet_giai_nghia": "Nhường công cho người, nhận trách nhiệm khắc phục về mình: Tiêu chí tin cậy trong hợp tác tập thể, đối lập trực tiếp với thói trách người nặng mà nhẹ tay với mình. (Tránh hiểu lệch: Không phải nhận lỗi giả tạo để che giấu vấn đề cấu trúc. Liên hệ hiện đại: Chuẩn văn hóa làm việc lành mạnh (extreme ownership + blameless postmortem): chia sẻ ghi nhận, chung tay sửa lỗi.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:851-866",
+          "source_quote_zh": "功归人而过归己，尽堪救患扶灾。"
+        },
+        {
+          "han_co": "大才與見才自別",
+          "han_thuong": "真有大才者务实笃行，急于炫耀卖弄才华者浮夸易败。 提醒区分真实交付能力与包装炫技。",
+          "viet_han_viet": "Đại tài dữ kiến tài tự biệt",
+          "viet_giai_nghia": "Tài thực chất khác với tài phô trương: một bền vững, một dễ hỏng: Phân tách người làm việc chắc tay dựa trên kết quả thật với người chỉ muốn gây ấn tượng ngắn hạn. (Tránh hiểu lệch: Không phủ nhận kỹ năng trình bày rõ ràng khi có bằng chứng kèm theo. Liên hệ hiện đại: Tiêu chí tuyển dụng và hợp tác bền vững: trọng sản phẩm kiểm chứng được hơn lời nói hoa mỹ.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:664-686",
+          "source_quote_zh": "大才与见才自别，一则诞而多败，一则实而有成。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "功归人而过归己，尽堪救患扶灾。",
+          "implicit_premise_vi": "Khi đánh giá phẩm chất hợp tác hoặc khả năng đồng hành qua khó khăn",
+          "modern_meaning_vi": "Ưu tiên hợp tác với người ghi nhận công lao cho người khác và nhận trách nhiệm sửa lỗi về mình"
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "责人重而责己轻，弗与同谋共事；",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ cảnh báo: nếu ai luôn đổ lỗi nặng cho người khác nhưng nhẹ tay với sai sót của chính mình thì không nên cùng lập kế hoạch dài hạn."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 PII).",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-nt-w06-rule-05-q1",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi đánh giá phẩm chất hợp tác hoặc khả năng đồng hành qua khó khăn, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-05-c1",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Ưu tiên hợp tác với người ghi nhận công lao cho người khác và nhận trách nhiệm sửa lỗi về mình",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-05-e1",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Nguyên văn trích dẫn từ Tâm Tướng Thiên (truyền tụng gán Trần Hy Di, Bắc Tống) (revid=207991, UTF-16 [851, 866]).",
+          "source_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:851-866",
+          "source_quote_zh": "功归人而过归己，尽堪救患扶灾。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-05-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Ngoại lệ cảnh báo: nếu ai luôn đổ lỗi nặng cho người khác nhưng nhẹ tay với sai sót của chính mình thì không nên cùng lập kế hoạch dài hạn.",
+          "source_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:834-849",
+          "source_quote_zh": "责人重而责己轻，弗与同谋共事；",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-nt-w06-rule-05-e1",
+          "to_claim_id": "clm-nt-w06-rule-05-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (nt-w06-rule-05) neo đúng UTF-16 [851, 866]."
+        },
+        {
+          "from_claim_id": "clm-nt-w06-rule-05-rev1",
+          "to_claim_id": "clm-nt-w06-rule-05-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (nt-w06-rule-05) neo đúng UTF-16 [834, 849]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "BALANCE_FULCRUM",
+        "title_vi": "Phân biệt nhận trách nhiệm và đổ lỗi",
+        "source_image_vi": "Khi đánh giá phẩm chất hợp tác hoặc khả năng đồng hành qua khó khăn",
+        "nodes": [
+          {
+            "label_vi": "Đồng hành sự cố",
+            "role": "phép thử hợp tác"
+          },
+          {
+            "label_vi": "Công người lỗi ta",
+            "role": "nền tin cậy cao"
+          },
+          {
+            "label_vi": "Trách người nặng",
+            "role": "cảnh báo hợp tác"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Khi đánh giá phẩm chất hợp tác hoặc khả năng đồng hành qua khó khăn"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Ưu tiên hợp tác với người ghi nhận công lao cho người khác và nhận trách nhiệm sửa lỗi về mình"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ cảnh báo: nếu ai luôn đổ lỗi nặng cho người khác nhưng nhẹ tay với sai sót của chính mình thì không nên cùng lập kế hoạch dài hạn."
+          }
+        ]
+      },
+      "ethics_hierarchy": "Hinh < Khi < Than < Tam"
+    },
+    {
+      "slug": "nhan-tuong-tam-tuong-thien-phi-dinh-menh-van-mieu",
+      "kind": "PRINCIPLE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Bác bỏ định mệnh đường nét — giữ ranh giới khoa học dịch bệnh (Tâm Tướng Thiên)",
+      "title_zh": "心相篇・豈在紋描",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:1072-1084",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "KHAC_TA",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "饿死岂在纹描，抛衣撒饭；",
+      "summary_vi": "Bác bỏ việc quy cái đói cho đường nét bề ngoài; cổ văn liên hệ trực tiếp với thói quen phung phí vật chất (quăng áo vãi cơm). (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 PII sinh trắc (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Tâm Tướng Thiên (truyền tụng gán Trần Hy Di, Bắc Tống), revid=207991, sha256=e07d7adf46ef8022b1c48a0154c4bf384ea62e3208560a0f175a7f05e8345a2c, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[1072, 1084], exceptionCharRange=[1086, 1098]; templates=[] (truyền tụng gán Trần Hy Di, niên đại còn tranh luận hậu thế; bản chữ giản thể không kèm chú giải hiện đại có bản quyền; thuộc phạm vi công cộng PUBLIC-DOMAIN; đã loại bỏ triệt để định kiến giới và luận đoán bệnh tật/tai ương định mệnh)).",
+      "author_context": {
+        "era_vi": "Truyền tụng thời Bắc Tống (gán Trần Hy Di, niên đại còn tranh luận hậu thế)",
+        "authors_vi": "Tâm Tướng Thiên (truyền tụng gán Trần Hy Di; bản chữ giản thể trên zh.wikisource.org revid=207991, niên đại còn tranh luận)",
+        "foundational_axioms_vi": "Tâm là gốc của diện mạo, hành vi là bằng chứng thật của tâm; con người có thể tự chuyển hóa rủi ro khi sửa thói quen xấu.",
+        "polemical_target_vi": "Phản biện thuyết bất biến định mệnh theo đường nét bề ngoài; loại bỏ hoàn toàn các đoạn định kiến giới thời phong kiến và lối đổ lỗi dịch bệnh siêu nhiên."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "心者貌之根",
+          "han_thuong": "内心是外在气象的根源，审察心术与动念比只看容貌更能辨别善恶。 核心落在“审心”而非“看脸”。",
+          "viet_han_viet": "Tâm giả mạo chi căn",
+          "viet_giai_nghia": "Tâm là gốc của diện mạo và thần thái: Câu mở đầu Tâm Tướng Thiên (gán Trần Hy Di đời Tống): kéo trọng tâm quan sát từ hình tướng về động cơ và đạo đức nội tâm. (Tránh hiểu lệch: Tuyệt đối cấm suy diễn đạo đức ngược lại từ gương mặt hay vết sẹo bẩm sinh. Liên hệ hiện đại: Thái độ sống và chuẩn mực ứng xử lâu dài tự khắc định hình ấn tượng tin cậy nơi người đối diện.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:14-28",
+          "source_quote_zh": "心者貌之根，审心而善恶自见；"
+        },
+        {
+          "han_co": "行者心之發",
+          "han_thuong": "行为是内心的真实表达，观察持续行动就能预判长远结果。 不可凭一时言辞判断，须看长期一致的行为记录。",
+          "viet_han_viet": "Hành giả tâm chi phát",
+          "viet_giai_nghia": "Hành động là biểu hiện thật của tâm, nhìn hành vi rõ hướng đi: Đặt bằng chứng hành vi thực tế làm thước đo kiểm chứng thay cho ấn tượng thoáng qua. (Tránh hiểu lệch: Không phải đoán tương lai thần bí mà đánh giá xác suất hệ quả từ thói quen. Liên hệ hiện đại: Nguyên tắc đánh giá đối tác và tự soi: nhất quán giữa lời nói và việc làm là dữ liệu đáng tin nhất.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:30-44",
+          "source_quote_zh": "行者心之发，观行而祸福可知。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "饿死岂在纹描，抛衣撒饭；",
+          "implicit_premise_vi": "Khi bàn về lời giải thích định mệnh cho cảnh nghèo đói hay thiếu thốn",
+          "modern_meaning_vi": "Bác bỏ việc quy cái đói cho đường nét bề ngoài; cổ văn liên hệ trực tiếp với thói quen phung phí vật chất (quăng áo vãi cơm)"
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "瘟亡不由运数，骂地咒天。",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ phủ định vận số: câu kế tiếp cũng bác bỏ việc đổ dịch bệnh cho vận số mà gắn với thái độ oán trời trách đất (lưu ý ranh giới khoa học: chỉ giữ tinh thần phản bác mê tín định mệnh, không đổ lỗi dịch bệnh y khoa cho lời nói hay nhân quả siêu nhiên)."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 PII).",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-nt-w06-rule-06-q1",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi bàn về lời giải thích định mệnh cho cảnh nghèo đói hay thiếu thốn, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-06-c1",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Bác bỏ việc quy cái đói cho đường nét bề ngoài; cổ văn liên hệ trực tiếp với thói quen phung phí vật chất (quăng áo vãi cơm)",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-06-e1",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Nguyên văn trích dẫn từ Tâm Tướng Thiên (truyền tụng gán Trần Hy Di, Bắc Tống) (revid=207991, UTF-16 [1072, 1084]).",
+          "source_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:1072-1084",
+          "source_quote_zh": "饿死岂在纹描，抛衣撒饭；",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-06-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Ngoại lệ phủ định vận số: câu kế tiếp cũng bác bỏ việc đổ dịch bệnh cho vận số mà gắn với thái độ oán trời trách đất (lưu ý ranh giới khoa học: chỉ giữ tinh thần phản bác mê tín định mệnh, không đổ lỗi dịch bệnh y khoa cho lời nói hay nhân quả siêu nhiên).",
+          "source_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:1086-1098",
+          "source_quote_zh": "瘟亡不由运数，骂地咒天。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-nt-w06-rule-06-e1",
+          "to_claim_id": "clm-nt-w06-rule-06-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (nt-w06-rule-06) neo đúng UTF-16 [1072, 1084]."
+        },
+        {
+          "from_claim_id": "clm-nt-w06-rule-06-rev1",
+          "to_claim_id": "clm-nt-w06-rule-06-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (nt-w06-rule-06) neo đúng UTF-16 [1086, 1098]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Bác bỏ mê tín, tách bạch y khoa dịch tễ",
+        "source_image_vi": "Khi bàn về lời giải thích định mệnh cho cảnh nghèo đói hay thiếu thốn",
+        "nodes": [
+          {
+            "label_vi": "Gán nhãn định mệnh",
+            "role": "ngụy biện đường nét"
+          },
+          {
+            "label_vi": "Thói quen chi tiêu",
+            "role": "hệ quả thực tế"
+          },
+          {
+            "label_vi": "Ranh giới y khoa",
+            "role": "cấm đổ lỗi dịch bệnh"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Khi bàn về lời giải thích định mệnh cho cảnh nghèo đói hay thiếu thốn"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Bác bỏ việc quy cái đói cho đường nét bề ngoài; cổ văn liên hệ trực tiếp với thói quen phung phí vật chất (quăng áo vãi cơm)"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ phủ định vận số: câu kế tiếp cũng bác bỏ việc đổ dịch bệnh cho vận số mà gắn với thái độ oán trời trách đất (lưu ý ranh giới khoa học: chỉ giữ tinh thần phản bác mê tín định mệnh, không đổ lỗi dịch bệnh y khoa cho lời nói hay nhân quả siêu nhiên)."
+          }
+        ]
+      },
+      "ethics_hierarchy": "Hinh < Khi < Than < Tam"
+    },
+    {
+      "slug": "nhan-tuong-tam-tuong-thien-tri-thien-nhi-thu-chuyen-hoa",
+      "kind": "PRINCIPLE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Tri thiện nhi thủ, tri ác phất vi — tự chuyển hóa rủi ro (Tâm Tướng Thiên)",
+      "title_zh": "心相篇・知其善而守之",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:1780-1792",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_SINH",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "知其善而守之，锦上添花；",
+      "summary_vi": "Giữ gìn thói quen tốt đã có để bồi thêm giá trị bền vững theo thời gian. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 PII sinh trắc (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Tâm Tướng Thiên (truyền tụng gán Trần Hy Di, Bắc Tống), revid=207991, sha256=e07d7adf46ef8022b1c48a0154c4bf384ea62e3208560a0f175a7f05e8345a2c, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[1780, 1792], exceptionCharRange=[1794, 1806]; templates=[] (truyền tụng gán Trần Hy Di, niên đại còn tranh luận hậu thế; bản chữ giản thể không kèm chú giải hiện đại có bản quyền; thuộc phạm vi công cộng PUBLIC-DOMAIN; đã loại bỏ triệt để định kiến giới và luận đoán bệnh tật/tai ương định mệnh)).",
+      "author_context": {
+        "era_vi": "Truyền tụng thời Bắc Tống (gán Trần Hy Di, niên đại còn tranh luận hậu thế)",
+        "authors_vi": "Tâm Tướng Thiên (truyền tụng gán Trần Hy Di; bản chữ giản thể trên zh.wikisource.org revid=207991, niên đại còn tranh luận)",
+        "foundational_axioms_vi": "Tâm là gốc của diện mạo, hành vi là bằng chứng thật của tâm; con người có thể tự chuyển hóa rủi ro khi sửa thói quen xấu.",
+        "polemical_target_vi": "Phản biện thuyết bất biến định mệnh theo đường nét bề ngoài; loại bỏ hoàn toàn các đoạn định kiến giới thời phong kiến và lối đổ lỗi dịch bệnh siêu nhiên."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "知足與自滿不同",
+          "han_thuong": "知足是感恩并保持谦逊，自满是骄矜停滞而招致隐患。 两者外表都像“不急躁”，本质一是谦虚内敛、一是自以为是。",
+          "viet_han_viet": "Tri túc dữ tự mãn bất đồng",
+          "viet_giai_nghia": "Biết đủ khác với tự mãn: một bên khiêm tốn, một bên kiêu căng: Cặp đồng danh tâm lý cực sắc: phân biệt an nhiên có kỷ luật với tâm lý ngủ quên trên chiến thắng. (Tránh hiểu lệch: Biết đủ không đồng nghĩa với lười biếng ngừng học hỏi. Liên hệ hiện đại: Quản trị rủi ro bản thân: trân trọng thành quả hiện tại nhưng luôn giữ thái độ cầu thị trước biến động.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:640-662",
+          "source_quote_zh": "知足与自满不同，一则矜而受灾，一则谦而获福；"
+        },
+        {
+          "han_co": "必求自反",
+          "han_thuong": "总爱争高低者根基浅薄，懂得自我反思者积累深厚、路走得远。 并非软弱不敢辩论是非，而是把精力优先投入自我修正。",
+          "viet_han_viet": "Tất cầu tự phản",
+          "viet_giai_nghia": "Luôn biết soi lại chính mình thay vì ham tranh thắng thua: So sánh hai chiến lược tăng trưởng cá nhân: hơn thua miệng lưỡi làm tiêu hao năng lượng, tự phản tỉnh giúp tích lũy nội lực. (Tránh hiểu lệch: Không né tránh phản biện thẳng thắn khi cần bảo vệ sự thật. Liên hệ hiện đại: Nền tảng vòng lặp học hỏi liên tục (feedback loop): tìm điểm mình sửa được trước tiên.)",
+          "source_license_spdx": "PUBLIC-DOMAIN",
+          "source_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:958-972",
+          "source_quote_zh": "必求自反，蓄积厚而事业能伸。"
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "知其善而守之，锦上添花；",
+          "implicit_premise_vi": "Tổng kết sau khi tự soi chiếu ưu điểm và hạn chế hành vi",
+          "modern_meaning_vi": "Giữ gìn thói quen tốt đã có để bồi thêm giá trị bền vững theo thời gian"
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "知其恶而弗为，祸转为福！",
+          "implicit_premise_vi": "Ngoại lệ và ranh giới phản chứng từ nguyên văn gốc.",
+          "modern_meaning_vi": "Ngoại lệ chuyển hóa tự do: nhận ra điều chưa tốt mà kiên quyết ngừng làm thì hoàn toàn có thể đảo ngược rủi ro thành cơ hội tốt — phủ định thuyết bất biến."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 PII).",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-nt-w06-rule-07-q1",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi tổng kết sau khi tự soi chiếu ưu điểm và hạn chế hành vi, nguyên văn cổ thư nêu nguyên tắc nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-07-c1",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Giữ gìn thói quen tốt đã có để bồi thêm giá trị bền vững theo thời gian",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-07-e1",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Nguyên văn trích dẫn từ Tâm Tướng Thiên (truyền tụng gán Trần Hy Di, Bắc Tống) (revid=207991, UTF-16 [1780, 1792]).",
+          "source_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:1780-1792",
+          "source_quote_zh": "知其善而守之，锦上添花；",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-w06-rule-07-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Ngoại lệ chuyển hóa tự do: nhận ra điều chưa tốt mà kiên quyết ngừng làm thì hoàn toàn có thể đảo ngược rủi ro thành cơ hội tốt — phủ định thuyết bất biến.",
+          "source_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:1794-1806",
+          "source_quote_zh": "知其恶而弗为，祸转为福！",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-nt-w06-rule-07-e1",
+          "to_claim_id": "clm-nt-w06-rule-07-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn W06 (nt-w06-rule-07) neo đúng UTF-16 [1780, 1792]."
+        },
+        {
+          "from_claim_id": "clm-nt-w06-rule-07-rev1",
+          "to_claim_id": "clm-nt-w06-rule-07-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ngoại lệ W06 (nt-w06-rule-07) neo đúng UTF-16 [1794, 1806]."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "ROOT_BRANCH_FLOW",
+        "title_vi": "Vòng tự soi chiếu và chuyển hóa hành vi",
+        "source_image_vi": "Tổng kết sau khi tự soi chiếu ưu điểm và hạn chế hành vi",
+        "nodes": [
+          {
+            "label_vi": "Tự soi ưu nhược",
+            "role": "nhận diện rõ ràng"
+          },
+          {
+            "label_vi": "Giữ vững điều tốt",
+            "role": "bồi đắp bền vững"
+          },
+          {
+            "label_vi": "Ngừng làm điều xấu",
+            "role": "chuyển họa sang phúc"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "dẫn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "giới hạn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Bối cảnh",
+            "modern": "Tổng kết sau khi tự soi chiếu ưu điểm và hạn chế hành vi"
+          },
+          {
+            "ancient": "Nguyên tắc",
+            "modern": "Giữ gìn thói quen tốt đã có để bồi thêm giá trị bền vững theo thời gian"
+          },
+          {
+            "ancient": "Ngoại lệ",
+            "modern": "Ngoại lệ chuyển hóa tự do: nhận ra điều chưa tốt mà kiên quyết ngừng làm thì hoàn toàn có thể đảo ngược rủi ro thành cơ hội tốt — phủ định thuyết bất biến."
+          }
+        ]
+      },
+      "ethics_hierarchy": "Hinh < Khi < Than < Tam"
     }
   ],
   "rule_cards": [
