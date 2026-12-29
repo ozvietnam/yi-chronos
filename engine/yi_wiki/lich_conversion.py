@@ -9,7 +9,9 @@ Trong Mai Hoa Lưu Vận:
 """
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
+from typing import Optional
 
 import sxtwl
 
@@ -49,19 +51,22 @@ class LunarDateTime:
     solar_minute: int
 
 
-def solar_to_lunar(s: SolarDateTime) -> LunarDateTime:
+def _default_early_zi() -> bool:
+    """Đọc động `YI_ZI_CONVENTION` ('early' mặc định 23:00→ngày mới | 'late' giữ ngày cũ)."""
+    return os.environ.get("YI_ZI_CONVENTION", "early").lower() != "late"
+
+
+def solar_to_lunar(s: SolarDateTime, early_zi: Optional[bool] = None) -> LunarDateTime:
     """Convert ngày-giờ dương → âm lịch + can chi.
 
-    Quy ước giờ Tý SỚM (23:00-01:00) = GIỜ TÝ của NGÀY ÂM TIẾP THEO (Mai Hoa Khang Tiết).
-    Vd: dương 1988-06-05 23:30 → giờ Tý của ngày âm 1988-06-06 → lunar tháng 4 ngày 22.
-
-    sxtwl tính lunar theo ngày dương đó (chưa qua 23:00 thì cùng ngày).
-    Nếu hour >= 23 → coi như ngày dương kế tiếp.
+    Mặc định tuân `YI_ZI_CONVENTION`: `'early'` (mặc định, 23:00-23:59 sang ngày âm kế tiếp —
+    早子時), `'late'` (giữ ngày âm gốc đến 00:00 — đồng bộ Bát Tự). Cho phép truyền tường minh
+    `early_zi=True/False` khi dựng Song Lá Giờ Dạ Tý.
     """
-    # Sang ngày dương kế tiếp nếu giờ ≥ 23 (đã vào giờ Tý sớm = ngày mới)
     import datetime
     dt = datetime.datetime(s.year, s.month, s.day, s.hour, s.minute)
-    if s.hour >= 23:
+    use_early_zi = _default_early_zi() if early_zi is None else bool(early_zi)
+    if use_early_zi and s.hour >= 23:
         dt = dt + datetime.timedelta(days=1)
 
     day_obj = sxtwl.fromSolar(dt.year, dt.month, dt.day)
