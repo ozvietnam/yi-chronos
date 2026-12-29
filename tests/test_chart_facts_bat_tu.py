@@ -143,3 +143,60 @@ def test_mau_thin_mau_tuat_and_month_vault_edge_cases():
     assert facts["has_tap_khi_vault"] is True
     # Tuất bị Thìn lục xung mở kho => vault_overwhelmed_unfiltered là False
     assert facts["vault_overwhelmed_unfiltered"] is False
+
+
+def test_qa_p1_historical_tz_edge_cases():
+    # 1. 1945-09-10 (tru=0, khac=[2] => vẫn phải bật True)
+    c_1945 = cast_bat_tu(birth_datetime_local="1945-09-10T12:00", gender="nam")
+    assert extract_bat_tu_facts(c_1945)["birth_tz_1943_1975_south_or_shift_2h"] is True
+
+    # 2. Đêm 1942-12-31 23:30 (mốc đầu _MOC lùi -1h => True)
+    c_1942 = cast_bat_tu(birth_datetime_local="1942-12-31T23:30", gender="nam")
+    assert extract_bat_tu_facts(c_1942)["birth_tz_1943_1975_south_or_shift_2h"] is True
+
+    # 3. Chuỗi UTC Z quy đổi đúng sang 1942-12-31 23:30 UTC+7 => True
+    c_1942_utc = dict(c_1942)
+    c_1942_utc["birth_datetime_local"] = "1942-12-31T16:30:00Z"
+    assert extract_bat_tu_facts(c_1942_utc)["birth_tz_1943_1975_south_or_shift_2h"] is True
+
+    # 4. Ngoài VN hoặc Etc/GMT-7 đã xác nhận theo múi thứ 7 => False
+    c_1965_gmt7 = cast_bat_tu(birth_datetime_local="1965-06-15T12:30", timezone="Etc/GMT-7", gender="nam")
+    assert extract_bat_tu_facts(c_1965_gmt7)["birth_tz_1943_1975_south_or_shift_2h"] is False
+
+    c_1965_ny = cast_bat_tu(birth_datetime_local="1965-06-15T12:30", timezone="America/New_York", gender="nam")
+    assert extract_bat_tu_facts(c_1965_ny)["birth_tz_1943_1975_south_or_shift_2h"] is False
+
+    # 5. Caller truyền birth_mien='bac' năm 1965 => False; 'nam' => True
+    c_1965_default = cast_bat_tu(birth_datetime_local="1965-06-15T12:30", gender="nam")
+    assert extract_bat_tu_facts({"bat_tu": c_1965_default, "birth_mien": "bac"})["birth_tz_1943_1975_south_or_shift_2h"] is False
+    assert extract_bat_tu_facts({"bat_tu": c_1965_default, "birth_mien": "nam"})["birth_tz_1943_1975_south_or_shift_2h"] is True
+
+
+def test_qa_p2_non_iterable_guards_and_vong_than_deterministic():
+    malformed = {
+        "tu_tru": {
+            "pillars": {
+                "year": {"stem": "Giáp", "branch": "Tý", "hidden_stems_with_thap_than": 123, "hidden_stems": "Quý"},
+                "month": {"stem": "Bính", "branch": "Thìn", "hidden_stems_with_thap_than": 456, "hidden_stems": 789},
+                "day": {"stem": "Mậu", "branch": "Ngọ", "hidden_stems_with_thap_than": None},
+                "hour": {"stem": "Canh", "branch": "Thân", "hidden_stems_with_thap_than": "abc"},
+            }
+        },
+        "than_sat": 123,
+        "khong_vong": {"chi": 123},
+        "dai_van": {"cycles": "not-a-list"},
+    }
+    facts = extract_bat_tu_facts(malformed)
+    assert facts["loss_audit_signal"] is False
+    assert facts["internal_leak_detected"] is False
+    assert facts["reading_dai_van_context"] is False
+
+    # P3: test xác định internal_leak_detected=True khi có vong_than
+    with_vong_than = dict(malformed)
+    with_vong_than["than_sat"] = [{"ma": "vong_than"}]
+    with_vong_than["dai_van"] = {"cycles": []}
+    f_vt = extract_bat_tu_facts(with_vong_than)
+    assert f_vt["loss_audit_signal"] is True
+    assert f_vt["internal_leak_detected"] is True
+    assert f_vt["reading_dai_van_context"] is False
+

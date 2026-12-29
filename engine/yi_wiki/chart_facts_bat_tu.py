@@ -20,7 +20,14 @@ import math
 from datetime import datetime
 from typing import Any, Mapping
 
-from core.doi_gio import tra as tra_doi_gio
+from core.doi_gio import (
+    _GMT7,
+    MIEN,
+    MUI_CHUNG,
+    mui_theo_mien,
+    o_viet_nam,
+    xet as xet_doi_gio,
+)
 from engine.bat_tu.constants import (
     BRANCH_ELEMENT,
     ELEMENT_CONTROLS,
@@ -93,8 +100,15 @@ BAT_TU_FIELD_MAPPING: tuple[dict[str, str], ...] = (
     {"card_id": "card-bat-tu-tap-khi-kho-hon-hop", "ast_field": "has_tap_khi_vault", "role": "when", "source_path": "tu_tru.pillars.month.branch in {Thìn,Tuất,Sửu,Mùi}", "derivable": "chart"},
     {"card_id": "card-bat-tu-tap-khi-kho-hon-hop", "ast_field": "vault_overwhelmed_unfiltered", "role": "reversal", "source_path": "month vault không có tàng can thấu ra & không bị LUC_XUNG mở kho", "derivable": "chart"},
     {"card_id": "card-bat-tu-thuc-chung-tn1-tn11", "ast_field": "audit_tn1_tn11_context", "role": "when", "source_path": "tu_tru.pillars hợp lệ (cast_bat_tu thật)", "derivable": "chart"},
-    {"card_id": "card-bat-tu-thuc-chung-tn1-tn11", "ast_field": "birth_tz_1943_1975_south_or_shift_2h", "role": "reversal", "source_path": "birth_datetime_local qua core.doi_gio.tra(dt, 'nam') 1943–1975 | caller shift_2h_suspect", "derivable": "chart"},
+    {"card_id": "card-bat-tu-thuc-chung-tn1-tn11", "ast_field": "birth_tz_1943_1975_south_or_shift_2h", "role": "reversal", "source_path": "birth_datetime_local + timezone + caller birth_mien qua core.doi_gio.xet (1942-12-31 23:00–1975-06-13) | caller shift_2h_suspect", "derivable": "chart"},
 )
+
+
+def _as_seq(val: Any) -> tuple[Any, ...]:
+    """Fail-closed sequence guard: chỉ duyệt list/tuple/set/frozenset, chặn int/str/dict."""
+    if isinstance(val, (list, tuple, set, frozenset)):
+        return tuple(val)
+    return ()
 
 
 def _is_finite_number(val: Any) -> bool:
@@ -155,7 +169,7 @@ def _build_tt_counts(bt: Mapping[str, Any], pillars: Mapping[str, Any]) -> tuple
             stt = p.get("stem_thap_than")
             if isinstance(stt, str) and stt:
                 vis_fb[stt] = vis_fb.get(stt, 0) + 1
-        for item in p.get("hidden_stems_with_thap_than") or ():
+        for item in _as_seq(p.get("hidden_stems_with_thap_than")):
             if isinstance(item, Mapping):
                 htt = item.get("thap_than")
                 if isinstance(htt, str) and htt:
@@ -166,25 +180,39 @@ def _build_tt_counts(bt: Mapping[str, Any], pillars: Mapping[str, Any]) -> tuple
 def _parse_birth_dt(raw: Any) -> datetime | None:
     if not isinstance(raw, str) or not raw.strip():
         return None
-    s = raw.strip().replace("Z", "")
-    # Hỗ trợ dạng YYYY-MM-DDTHH:MM(:SS) hoặc YYYY-MM-DD HH:MM
-    s = s.replace(" ", "T")
+    s = raw.strip().replace(" ", "T")
+    if s.endswith(("Z", "z")):
+        s = s[:-1] + "+00:00"
     try:
-        dt = datetime.fromisoformat(s)
-        return dt.replace(tzinfo=None)
+        return datetime.fromisoformat(s)
     except ValueError:
         return None
 
 
-def _check_historical_south_tz_active(birth_raw: Any) -> bool | None:
+def _check_historical_vn_tz_active(
+    birth_raw: Any,
+    tz_raw: Any = None,
+    birth_mien: Any = None,
+) -> bool | None:
+    """Kiểm đồng hồ lịch sử VN (1942-12-31 23:00 → 1975-06-13) qua `core.doi_gio.xet`.
+
+    Lưu ý: `cast_bat_tu` hiện không lưu `birth_mien` trong dict trả về; caller biết
+    miền sinh nên truyền `birth_mien` ('bac' | 'nam') ở top-level `chart_data`.
+    """
+    tz_name = tz_raw.strip() if isinstance(tz_raw, str) and tz_raw.strip() else MUI_CHUNG
+    if not o_viet_nam(tz_name):
+        return False
+
     dt = _parse_birth_dt(birth_raw)
     if dt is None:
         return None
-    if not (1943 <= dt.year <= 1975):
-        return False
+    # Nếu chuỗi mang offset/Z tường minh, quy đổi đúng về giờ UTC+7 trước khi so mốc lịch sử.
+    luc = dt.astimezone(_GMT7).replace(tzinfo=None) if dt.tzinfo is not None else dt
+    mien = birth_mien if birth_mien in MIEN else None
     try:
-        info = tra_doi_gio(dt, "nam")
-        return bool(info.get("tru", 0) != 0)
+        effective_tz = mui_theo_mien(luc, tz_name, mien)
+        info = xet_doi_gio(luc, effective_tz)
+        return bool(info.get("tru", 0) != 0 or info.get("can_hoi") or info.get("khac"))
     except Exception:
         return None
 
@@ -247,7 +275,7 @@ def extract_bat_tu_facts(chart_data: Mapping[str, Any] | None) -> dict[str, Any]
 
     than_sat_mas = {
         str(item["ma"])
-        for item in (bt.get("than_sat") or ())
+        for item in _as_seq(bt.get("than_sat"))
         if isinstance(item, Mapping) and isinstance(item.get("ma"), str)
     }
     cach_cuc = bt.get("cach_cuc") if isinstance(bt.get("cach_cuc"), Mapping) else {}
@@ -346,9 +374,9 @@ def extract_bat_tu_facts(chart_data: Mapping[str, Any] | None) -> dict[str, Any]
         ("kinh_duong" in than_sat_mas) and (ty_le is not None and ty_le >= 65.0)
     )
 
-    # 13. rule-bt-07: Không vong hư thực
+    # 13. rule-bt-07: Không vong hư thực (key_clash kiểm trụ tháng/ngày dính lục xung với bất kỳ trụ nào khác)
     kv_obj = bt.get("khong_vong") if isinstance(bt.get("khong_vong"), Mapping) else {}
-    kv_chi = {str(x) for x in (kv_obj.get("chi") or ()) if isinstance(x, str)}
+    kv_chi = {str(x) for x in _as_seq(kv_obj.get("chi")) if isinstance(x, str)}
     facts["has_khong_vong_marker"] = bool((kv_chi & br_set) or ("khong_vong" in than_sat_mas))
     key_clash = any(
         frozenset((branches[k], branches[j])) in LUC_XUNG
@@ -374,7 +402,7 @@ def extract_bat_tu_facts(chart_data: Mapping[str, Any] | None) -> dict[str, Any]
 
     # 15. rule-bt-09: Đại vận (flag fatalism chỉ nhận từ caller)
     dv_obj = bt.get("dai_van") if isinstance(bt.get("dai_van"), Mapping) else {}
-    facts["reading_dai_van_context"] = bool(dv_obj.get("cycles"))
+    facts["reading_dai_van_context"] = bool(_as_seq(dv_obj.get("cycles")))
     fatalism_flag = _extract_explicit_bool(chart_data, bt, "dai_van_used_as_fatalism")
     if fatalism_flag is not None:
         facts["dai_van_used_as_fatalism"] = fatalism_flag
@@ -422,11 +450,12 @@ def extract_bat_tu_facts(chart_data: Mapping[str, Any] | None) -> dict[str, Any]
     if is_month_vault:
         m_hidden = {
             item["stem"]
-            for item in (pillars["month"].get("hidden_stems_with_thap_than") or ())
+            for item in _as_seq(pillars["month"].get("hidden_stems_with_thap_than"))
             if isinstance(item, Mapping) and isinstance(item.get("stem"), str)
         }
         if not m_hidden:
-            m_hidden = set(pillars["month"].get("hidden_stems") or ())
+            m_hidden = {x for x in _as_seq(pillars["month"].get("hidden_stems")) if isinstance(x, str)}
+        # Không tính stems[2] (Nhật Chủ) vì theo lệ Tử Bình bản thân Nhật Chủ không phải tàng can "thấu ra".
         exposed_other = {stems[0], stems[1], stems[3]}
         vault_thau = bool(m_hidden & exposed_other)
         vault_opened = any(frozenset((m_branch, branches[j])) in LUC_XUNG for j in (0, 2, 3))
@@ -434,13 +463,15 @@ def extract_bat_tu_facts(chart_data: Mapping[str, Any] | None) -> dict[str, Any]
     else:
         facts["vault_overwhelmed_unfiltered"] = False
 
-    # 22. card-bat-tu-thuc-chung-tn1-tn11: Thực chứng TN1–TN11 & múi giờ lịch sử 1943–1975 miền Nam
+    # 22. card-bat-tu-thuc-chung-tn1-tn11: Thực chứng TN1–TN11 & múi giờ lịch sử VN 1942-12-31 23:00 → 1975-06-13
     facts["audit_tn1_tn11_context"] = True
     shift_suspect = _extract_explicit_bool(chart_data, bt, "shift_2h_suspect")
-    tz_south = _check_historical_south_tz_active(bt.get("birth_datetime_local"))
+    caller_mien = chart_data.get("birth_mien") if chart_data.get("birth_mien") in MIEN else bt.get("birth_mien")
+    tz_raw = bt.get("timezone") if isinstance(bt.get("timezone"), str) else chart_data.get("timezone")
+    tz_hist = _check_historical_vn_tz_active(bt.get("birth_datetime_local"), tz_raw, caller_mien)
     if shift_suspect is True:
         facts["birth_tz_1943_1975_south_or_shift_2h"] = True
-    elif tz_south is not None:
-        facts["birth_tz_1943_1975_south_or_shift_2h"] = tz_south
+    elif tz_hist is not None:
+        facts["birth_tz_1943_1975_south_or_shift_2h"] = tz_hist
 
     return facts
