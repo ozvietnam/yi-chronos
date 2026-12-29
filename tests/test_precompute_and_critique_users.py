@@ -147,6 +147,12 @@ def test_pipeline_backup_required_and_zero_pii_full_run(tmp_path: Path):
     # Owner-Only isolation: u1 đọc được của u1, u2 bị chặn đọc của u1
     own = read_owner_publication(db, pub, requester_user_id=1, target_user_id=1, person_key="self")
     assert own["zero_pii"] is True
+    meta = json.loads((pub / "u1" / "self" / PUB_TYPE / "meta.json").read_text(encoding="utf-8"))
+    assert len(meta["input_digest"]) == 16 and meta["zi_convention"] == "auto"
+    con_m = sqlite3.connect(str(db))
+    cast_in = json.loads(con_m.execute("SELECT input_json FROM user_castings WHERE user_id=1 AND subject_person_key='self'").fetchone()[0])
+    con_m.close()
+    assert cast_in["input_digest"] == meta["input_digest"] and cast_in["zi_convention"] == "auto"
     with pytest.raises(PermissionError):
         read_owner_publication(db, pub, requester_user_id=2, target_user_id=1, person_key="self")
 
@@ -270,3 +276,98 @@ def test_layer_1_adr0040_detects_ambiguous_1970_clock_without_region():
         "payload": {},
     })
     assert "L1_ADR0040_AMBIGUOUS" not in {w["code"] for w in resolved["warnings"]}
+
+    saigon = critique_layer_1_math({
+        "birth_datetime_local": "1970-06-15T07:30:00",
+        "timezone": "Asia/Saigon",
+        "gender": "nam",
+        "payload": {},
+    })
+    assert "L1_ADR0040_AMBIGUOUS" in {w["code"] for w in saigon["warnings"]}
+
+
+def test_audit_p1_p2_regressions(tmp_path: Path):
+    from engine.cross_paradigm.phan_bien_ket_qua_user import critique_layer_1_math, critique_layer_2_internal
+    from engine.tu_vi.from_birth import cast_la_so_from_birth
+
+    # 1. Fail-closed khi rỗng
+    assert phan_bien_4_lop([])["all_passed"] is False
+
+    # 2. Bát Tự giả mạo trong khung Dạ Tý 23:30 PHẢI bị chặn (không được bỏ soát!)
+    bad_bt = critique_layer_1_math({
+        "birth_datetime_local": "1988-06-05T23:30:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "gender": "nam",
+        "bat_tu_state": {
+            "tu_tru": {"day_master": {"stem": "Bính"}},
+            "ngu_hanh": {"day_master_assessment": {"ty_le_phe_minh": 1.0}},
+        },
+        "payload": {},
+    })
+    assert bad_bt["passed"] is False
+    assert "L1_BATTU_MISMATCH" in {e["code"] for e in bad_bt["errors"]}
+
+    # 3. Hà Lạc dùng đúng khóa thật từ cast_ha_lac
+    hl_ok = critique_layer_1_math({
+        "birth_datetime_local": "1988-06-05T10:00:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "gender": "nam",
+        "ha_lac_state": {"tien_thien_quai": {"que": "Thuần Càn"}},
+        "payload": {},
+    })
+    assert "L1_HALAC_EMPTY" not in {e["code"] for e in hl_ok["errors"]}
+
+    # 4. Cụm từ hợp lệ "kho hiện hành" trong trang_hoi_tu.py không bị chặn nhầm
+    la = cast_la_so_from_birth(birth_datetime_local="1988-06-05T10:00:00", timezone="Asia/Ho_Chi_Minh", gender="nam")
+    l1_kho = critique_layer_1_math({
+        "birth_datetime_local": "1988-06-05T10:00:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "gender": "nam",
+        "tu_vi_state": la,
+        "payload": {"domains": {"tinh_cam_gia_dao": {"summary_vi": "Mục này chưa có bản dịch trong kho hiện hành."}}},
+    })
+    assert l1_kho["passed"] is True, l1_kho["errors"]
+
+    # 5. anonymize_for_layer4 khử sạch tên tường minh, SĐT có dấu cách và ngày dd/mm/yyyy
+    anon = anonymize_for_layer4({
+        "case_id": "case_x",
+        "name": "Trần Thị Lan",
+        "birth_datetime_local": "1970-06-15T23:30:00",
+        "timezone": "Etc/GMT-8",
+        "gender": "nữ",
+        "payload": {
+            "overview": {"dominant_tempo_vi": "Khách Trần Thị Lan sinh 12/05/1990, gọi 0912 345 678."},
+        },
+    })
+    assert anon["zero_pii_verified"] is True
+    assert anon["bundle"]["is_early_zi"] is False  # 23:30 Etc/GMT-8 => 22:30 giờ mặt trời thật!
+    raw_anon = json.dumps(anon["bundle"], ensure_ascii=False)
+    for leak in ("Trần Thị Lan", "12/05/1990", "0912 345 678"):
+        assert leak not in raw_anon
+
+    # 6. snake_case bên trong ngoặc tròn vẫn bị Lớp 2 bắt
+    l2_paren = critique_layer_2_internal({
+        "payload": {
+            "actions": [
+                {"so": 1, "can_cu_phai": "Chung", "viec_nen_lam": "Ổn định (internal_flag_name).", "viec_nen_tranh": "Tránh vội."},
+                {"so": 2, "can_cu_phai": "Chung", "viec_nen_lam": "Rà soát kỹ.", "viec_nen_tranh": "Tránh bỏ sót."},
+                {"so": 3, "can_cu_phai": "Chung", "viec_nen_lam": "Giữ giấc ngủ.", "viec_nen_tranh": "Tránh quá tải."},
+            ]
+        }
+    })
+    assert "L2_SNAKE_CASE" in {e["code"] for e in l2_paren["errors"]}
+
+    # 7. read_owner_publication chặn file_dir giả mạo hậu tố (_other)
+    db = tmp_path / "users.sqlite3"
+    pub = tmp_path / "pubs"
+    _seed_fake_db(db)
+    con = sqlite3.connect(str(db))
+    con.execute(
+        "INSERT INTO user_publications (user_id, person_key, pub_type, title, file_dir, formats, generated_at, status) "
+        "VALUES (1, 'self', ?, 'Fake', 'data/user_publications/u1/self/trang_hoi_tu_v2_other', '{}', 1700000000, 'active')",
+        (PUB_TYPE,),
+    )
+    con.commit()
+    con.close()
+    with pytest.raises(PermissionError):
+        read_owner_publication(db, pub, requester_user_id=1, target_user_id=1, person_key="self")

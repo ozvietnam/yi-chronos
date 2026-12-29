@@ -4,19 +4,20 @@
 Bốn lớp độc lập (0-LLM mặc định, Zero-PII khi xuất báo cáo hoặc chuyển Lớp 4):
 1. **Lớp 1 — Khớp lá toán học (`lop_1_toan_hoc`):**
    - Nối `engine.tu_vi.soat_bai.tim_loi` soát vị trí sao, độ sáng, Tứ Hóa, Can Chi.
-   - Đối chiếu lại Bát Tự (`cast_bat_tu`), tuổi mụ âm lịch (`tuoi_mu`), biên `ADR-0040` (`1943–1975`),
-     và khung giờ Dạ Tý (`23:00–23:59`, phải khớp `early_zi=True` hoặc `early_zi=False`).
+   - Đối chiếu lại Bát Tự (`cast_bat_tu` kiểm CẢ `early_zi` và `late_zi` trong khung 23h),
+     Tử Vi (`lunar_day`, `cuc`, `menh_index`, `Tử Vi`), tuổi mụ âm lịch (tôn trọng `zi_convention`),
+     biên `ADR-0040` (`1943–1975` & `Asia/Saigon`), và khung `cast_ha_lac` thật.
 2. **Lớp 2 — Nhất quán nội tại & vệ sinh đầu ra (`lop_2_noi_tai`):**
    - Soi mâu thuẫn giữa nhịp đồng thuận và 3 hành động thực tế.
    - Cấm phán định mệnh / dọa bệnh (`engine.hermes_guard.paradigm_violations` + mẫu câu nặng).
-   - Chặn rò `None`, `NaN`, `undefined`, `null`, `snake_case`, và chữ Hán thô không nằm trong ngoặc trích dẫn.
+   - Chặn rò `None`, `NaN`, `undefined`, `null`, `snake_case` (kể cả trong ngoặc), và chữ Hán thô.
 3. **Lớp 3 — Phản biện chéo chống văn mẫu Barnum (`lop_3_chong_barnum`):**
-   - Tính hệ số Jaccard theo cặp giữa mọi hồ sơ KHÁC ngày giờ sinh hoặc giới tính.
+   - Tính hệ số Jaccard theo cặp giữa mọi hồ sơ KHÁC `(giờ mặt trời thật, giới tính)`.
    - Báo lỗi khi văn bản phân tích giống hệt nhau bất thường (`jaccard >= jaccard_fail_threshold`).
 4. **Lớp 4 — Cầu nối chấm độc lập mô hình khác họ (`lop_4_mo_hinh_khac_ho`):**
-   - Khử sạch PII (`email`, `name`, `display_name`, `person_key`, `phone`, `birth_datetime_local`...)
-     trước khi trao cho `judge_fn` (chạy 0đ ngoài luồng khi người gọi truyền vào).
-   - Chế độ ngoại tuyến (`judge_fn=None`) trả `skipped_offline` và vẫn xác nhận `zero_pii_verified=True`.
+   - Khử sạch PII (email, SĐT kể cả có khoảng trắng/dấu gạch, ngày ISO & `dd/mm/yyyy`, và các giá trị
+     PII tường minh trong `record`) trước khi trao cho `judge_fn` (0đ ngoài luồng).
+   - Chế độ ngoại tuyến (`judge_fn=None`) trả `skipped_offline` kèm `zero_pii_verified=True`.
 """
 from __future__ import annotations
 
@@ -26,12 +27,14 @@ from datetime import datetime
 from typing import Any, Callable, Mapping, Optional, Sequence
 
 from engine.cross_paradigm._common import reframe_check
-from engine.tu_vi.from_birth import cast_la_so_from_birth, tuoi_mu
+from engine.tu_vi.from_birth import cast_la_so_from_birth, nam_am_lich
 from engine.tu_vi.soat_bai import DuKien, tim_loi
+from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
 
 _EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-_PHONE_RE = re.compile(r"(?<!\d)(?:\+?84|0)\d{8,10}(?!\d)")
+_PHONE_RE = re.compile(r"(?<!\d)(?:\+?84|0)(?:[\s.-]?\d){8,10}(?!\d)")
 _ISO_DATE_RE = re.compile(r"(?<!\d)(?:19|20)\d{2}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?(?!\d)")
+_VN_DATE_RE = re.compile(r"(?<!\d)\d{1,2}[/-]\d{1,2}[/-](?:19|20)\d{2}(?!\d)")
 _BROKEN_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9_])(?:None|NaN|undefined|null)(?![A-Za-z0-9_])")
 _SNAKE_LEAK_RE = re.compile(r"(?<![A-Za-z0-9_/.-])[a-z]{2,}_[a-z0-9_]{2,}(?![A-Za-z0-9_/.-])")
 _CJK_RUN_RE = re.compile(r"[\u4e00-\u9fff]{2,}")
@@ -47,7 +50,6 @@ _SEVERE_SCARE_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Những từ khóa gợi ý hành động ngược pha với nhịp cần bồi dưỡng / giữ sức.
 _REST_SIGNAL_RE = re.compile(r"cần bồi dưỡng|bồi dưỡng|giữ sức|nghỉ phục hồi|giảm tải|thận trọng", re.IGNORECASE)
 _ALL_IN_ACTION_RE = re.compile(r"dồn toàn lực|tăng tốc tối đa|tất tay|đánh cược lớn|vay mượn mạnh", re.IGNORECASE)
 _CALM_SIGNAL_RE = re.compile(r"cân bằng|ổn định", re.IGNORECASE)
@@ -63,15 +65,41 @@ _BOILERPLATE_PHRASES = (
 )
 
 _ALLOWED_SNAKE_IN_PROSE = frozenset({"t_0", "t_now", "t_query"})
-_ALLOWED_TIMEZONE_DA_NOI = re.compile(r"^Etc/GMT-[78]$")
+_HALAC_REQUIRED_ANY = (
+    "tien_thien_quai", "hau_thien_quai", "ho_quai_tien", "ho_quai_hau", "thoi_que",
+    "tien_thien", "hau_thien", "que_tien_thien", "hexagram", "nguyen_duong",
+)
+_PII_RECORD_FIELDS = ("email", "name", "display_name", "phone", "person_key", "birth_place", "notes", "firebase_uid")
 
 
 def _short_hash(val: str) -> str:
     return hashlib.sha256(val.encode("utf-8")).hexdigest()[:12]
 
 
+def _parse_naive_dt(birth_datetime_local: str) -> datetime:
+    s = str(birth_datetime_local or "").strip().replace(" ", "T").replace("Z", "+00:00")
+    dt = datetime.fromisoformat(s)
+    return dt.replace(tzinfo=None) if dt.tzinfo is not None else dt
+
+
+def _true_solar_dt(birth_datetime_local: str, timezone: str) -> datetime:
+    from core.true_solar_time import gio_mat_troi
+
+    return datetime.fromisoformat(gio_mat_troi(birth_datetime_local, timezone or "Asia/Ho_Chi_Minh"))
+
+
+def _tuoi_mu_with_zi(birth_datetime_local: str, *, as_of: Optional[str], timezone: str, zi_convention: str) -> int:
+    from engine.tu_vi.from_birth import _bay_gio_vn
+
+    luc_xem = as_of or _bay_gio_vn().isoformat(timespec="minutes")
+    tst = _true_solar_dt(birth_datetime_local, timezone)
+    ez = False if zi_convention == "late" else True
+    l_birth = solar_to_lunar(SolarDateTime(tst.year, tst.month, tst.day, tst.hour, tst.minute), early_zi=ez)
+    return nam_am_lich(luc_xem) - l_birth.lunar_year + 1
+
+
 def _extract_readable_segments(payload: Mapping[str, Any]) -> list[tuple[str, str]]:
-    """Thu thập `(path, text)` chỉ từ các trường chữ người đọc thực sự thấy."""
+    """Thu thập `(path, text)` từ toàn bộ trường văn bản người đọc nhìn thấy (v1 + v2)."""
     out: list[tuple[str, str]] = []
 
     def _add(path: str, val: Any) -> None:
@@ -97,11 +125,29 @@ def _extract_readable_segments(payload: Mapping[str, Any]) -> list[tuple[str, st
     ac = payload.get("active_convention")
     if isinstance(ac, Mapping):
         _add("active_convention.note_vi", ac.get("note_vi"))
+        for key in ("la_a_summary", "la_b_summary"):
+            val = ac.get(key)
+            if isinstance(val, str):
+                _add(f"active_convention.{key}", val)
+            elif isinstance(val, Mapping):
+                for sk, sv in val.items():
+                    _add(f"active_convention.{key}.{sk}", sv)
     domains = payload.get("domains")
     if isinstance(domains, Mapping):
         for dk, dv in domains.items():
             if isinstance(dv, Mapping):
                 _add(f"domains.{dk}.summary_vi", dv.get("summary_vi"))
+                for ci, cit in enumerate(dv.get("citations") or []):
+                    if isinstance(cit, Mapping):
+                        _add(f"domains.{dk}.citations[{ci}].statement_vi", cit.get("statement_vi"))
+    school_details = payload.get("school_details")
+    if isinstance(school_details, Mapping):
+        for sk, sv in school_details.items():
+            if isinstance(sv, Mapping):
+                _add(f"school_details.{sk}.summary_vi", sv.get("summary_vi"))
+    for i, win in enumerate(payload.get("auspicious_windows") or []):
+        if isinstance(win, Mapping):
+            _add(f"auspicious_windows[{i}].owner_note", win.get("owner_note"))
     for i, dv in enumerate(payload.get("divergences") or []):
         if isinstance(dv, Mapping):
             for k in ("chu_de", "goc_nhin_a", "goc_nhin_b", "ly_do", "cach_dung"):
@@ -117,7 +163,6 @@ def _extract_readable_segments(payload: Mapping[str, Any]) -> list[tuple[str, st
             _add(f"actions[{i}].viec_nen_lam", act.get("viec_nen_lam"))
             _add(f"actions[{i}].viec_nen_tranh", act.get("viec_nen_tranh"))
 
-    # Ghi chú tùy chọn nếu caller có
     _add("paradigm_guard", payload.get("paradigm_guard"))
     return out
 
@@ -131,73 +176,72 @@ def _get_actions(payload: Mapping[str, Any]) -> list[Mapping[str, Any]]:
     return [x for x in raw if isinstance(x, Mapping)]
 
 
-def _is_in_adr0040_window(birth_datetime_local: str) -> bool:
-    s = str(birth_datetime_local or "").replace(" ", "T")
-    return len(s) >= 10 and "1943" <= s[:4] < "1976"
-
-
 def _strip_quoted(text: str) -> str:
     return _QUOTED_SPAN_RE.sub(" ", text)
 
 
 def critique_layer_1_math(record: Mapping[str, Any]) -> dict[str, Any]:
-    """Lớp 1: kiểm khớp toán học Tử Vi (`soat_bai`), Bát Tự, tuổi mụ, `ADR-0040` và Dạ Tý."""
+    """Lớp 1: kiểm khớp toán học Tử Vi (`soat_bai`), Bát Tự (đủ 2 phe Dạ Tý), tuổi mụ, `ADR-0040` và Hà Lạc."""
     errors: list[dict[str, str]] = []
     warnings: list[dict[str, str]] = []
 
-    birth = str(record.get("birth_datetime_local") or "")
+    birth = str(record.get("birth_datetime_local") or "").strip()
     tz = str(record.get("timezone") or "").strip()
     gender = str(record.get("gender") or "nam")
     as_of = record.get("as_of")
+    zi_conv = str(record.get("zi_convention") or "auto").strip().lower()
     payload = record.get("payload") or {}
     tu_vi = record.get("tu_vi_state")
     bat_tu = record.get("bat_tu_state")
     ha_lac = record.get("ha_lac_state")
 
-    # 1a. Kiểm định giờ mặt trời thật & khung Dạ Tý 23:00–23:59
     eff_tz = tz or "Asia/Ho_Chi_Minh"
     is_early_zi = False
+    naive_birth: Optional[datetime] = None
     if birth:
         try:
-            from core.true_solar_time import gio_mat_troi
-
-            tst_str = gio_mat_troi(birth, eff_tz)
-            is_early_zi = datetime.fromisoformat(tst_str).hour == 23
+            naive_birth = _parse_naive_dt(birth)
+            is_early_zi = _true_solar_dt(birth, eff_tz).hour == 23
         except Exception as exc:
             errors.append({"code": "L1_BIRTH_TIME", "detail": f"Không chuẩn hóa được giờ sinh: {exc.__class__.__name__}"})
 
-    # 1b. ADR-0040 (1943–1975): bắt buộc ghi rõ múi giờ đồng hồ
-    if _is_in_adr0040_window(birth):
-        if not tz:
-            warnings.append({"code": "L1_ADR0040_TZ_MISSING", "detail": "Hồ sơ giai đoạn 1943–1975 thiếu timezone tường minh."})
-        elif tz == "Asia/Ho_Chi_Minh" or _ALLOWED_TIMEZONE_DA_NOI.match(tz):
-            try:
-                from core.doi_gio import xet as xet_doi_gio
+    # 1b. ADR-0040 (1943–1975, gồm cả biên 1942-12-31T23:xx và Asia/Saigon)
+    if naive_birth is not None:
+        from core.doi_gio import nam_co_doi_gio, o_viet_nam, xet as xet_doi_gio
 
-                dg = xet_doi_gio(datetime.fromisoformat(birth.replace(" ", "T")), tz)
-                if dg.get("can_hoi"):
-                    warnings.append({"code": "L1_ADR0040_AMBIGUOUS", "detail": "Mốc 1943–1975 có hai miền khác giờ, cần ghi nhận lựa chọn đồng hồ."})
-            except Exception as exc:
-                warnings.append({"code": "L1_ADR0040_CHECK_ERR", "detail": f"Không kiểm tra được ADR-0040: {exc.__class__.__name__}"})
+        in_window = nam_co_doi_gio(naive_birth.year) or (
+            naive_birth.year == 1942 and naive_birth.month == 12 and naive_birth.day == 31 and naive_birth.hour >= 23
+        )
+        if in_window:
+            if not tz:
+                warnings.append({"code": "L1_ADR0040_TZ_MISSING", "detail": "Hồ sơ giai đoạn 1943–1975 thiếu timezone tường minh."})
+            elif o_viet_nam(tz):
+                try:
+                    dg = xet_doi_gio(naive_birth, tz)
+                    if dg.get("can_hoi"):
+                        warnings.append({"code": "L1_ADR0040_AMBIGUOUS", "detail": "Mốc 1943–1975 có hai miền khác giờ, cần ghi nhận lựa chọn đồng hồ."})
+                except Exception as exc:
+                    warnings.append({"code": "L1_ADR0040_CHECK_ERR", "detail": f"Không kiểm tra được ADR-0040: {exc.__class__.__name__}"})
 
-    # 1c. Tử Vi: khớp ngày âm/Tử Vi theo quy ước Dạ Tý + soát từng câu qua `soat_bai.tim_loi`
+    # 1c. Tử Vi: khớp ngày âm, Cục, Mệnh, vị trí Tử Vi theo early/late + soát từng câu qua `soat_bai.tim_loi`
     if isinstance(tu_vi, Mapping) and tu_vi.get("palaces"):
         if birth:
             try:
-                expected_early = cast_la_so_from_birth(
-                    birth_datetime_local=birth, timezone=eff_tz, gender=gender, early_zi=True
-                )
-                expected_late = cast_la_so_from_birth(
-                    birth_datetime_local=birth, timezone=eff_tz, gender=gender, early_zi=False
-                )
-                got_day = tu_vi.get("lunar_day")
-                got_tv = (tu_vi.get("chinh_tinh") or {}).get("Tử Vi")
-                match_early = got_day == expected_early["lunar_day"] and got_tv == expected_early["chinh_tinh"]["Tử Vi"]
-                match_late = got_day == expected_late["lunar_day"] and got_tv == expected_late["chinh_tinh"]["Tử Vi"]
-                if not (match_early or match_late):
+                exp_e = cast_la_so_from_birth(birth_datetime_local=birth, timezone=eff_tz, gender=gender, early_zi=True)
+                exp_l = cast_la_so_from_birth(birth_datetime_local=birth, timezone=eff_tz, gender=gender, early_zi=False)
+
+                def _matches(exp: Mapping[str, Any]) -> bool:
+                    return (
+                        tu_vi.get("lunar_day") == exp["lunar_day"]
+                        and tu_vi.get("cuc") == exp["cuc"]
+                        and tu_vi.get("menh_index") == exp["menh_index"]
+                        and (tu_vi.get("chinh_tinh") or {}).get("Tử Vi") == exp["chinh_tinh"]["Tử Vi"]
+                    )
+
+                if not (_matches(exp_e) or _matches(exp_l)):
                     errors.append({
                         "code": "L1_TUVI_CHART_MISMATCH",
-                        "detail": "Vị trí Tử Vi hoặc ngày âm lịch không khớp cả quy ước Dạ Tý early lẫn late.",
+                        "detail": "Tử Vi (ngày âm / Cục / Mệnh / sao Tử Vi) không khớp cả quy ước Dạ Tý early lẫn late.",
                     })
                 if is_early_zi and not payload.get("active_convention"):
                     warnings.append({
@@ -207,13 +251,14 @@ def critique_layer_1_math(record: Mapping[str, Any]) -> dict[str, Any]:
             except Exception as exc:
                 errors.append({"code": "L1_TUVI_RECOMPUTE", "detail": f"Lỗi tái kiểm Tử Vi: {exc.__class__.__name__}"})
 
-        # Nối `engine/tu_vi/soat_bai.py` trên toàn bộ câu chữ người đọc
         dk = DuKien(ls=dict(tu_vi))
-        segments = _extract_readable_segments(payload)
-        for path, text in segments:
+        for path, text in _extract_readable_segments(payload):
             if path == "paradigm_guard":
                 continue
             for msg in tim_loi(text, dk):
+                # Tránh báo động giả cụm từ hợp lệ "kho hiện hành" trong `trang_hoi_tu.py`
+                if msg.startswith("lộ chữ của bảng làm việc: kho hiện") and "kho hiện hành" in text.lower():
+                    continue
                 if msg.startswith("chữ gõ hỏng:"):
                     warnings.append({"code": "L1_SPELLING_WARN", "detail": f"{path}: {msg}"})
                 else:
@@ -221,41 +266,58 @@ def critique_layer_1_math(record: Mapping[str, Any]) -> dict[str, Any]:
     elif birth:
         warnings.append({"code": "L1_TUVI_MISSING", "detail": "Thiếu dữ liệu `tu_vi_state` để soát vị trí sao."})
 
-    # 1d. Bát Tự: tái kiểm trụ ngày/nhật chủ và tỷ lệ phe mình
+    # 1d. Bát Tự: kiểm CẢ early_zi và late_zi trong khung 23h (tuyệt đối không bỏ soát!)
     if isinstance(bat_tu, Mapping) and isinstance(bat_tu.get("tu_tru"), Mapping) and birth:
         try:
             from engine.bat_tu import cast_bat_tu
 
-            re_bt = cast_bat_tu(birth_datetime_local=birth, timezone=eff_tz, gender=gender)
-            exp_dm = ((re_bt.get("tu_tru") or {}).get("day_master") or {}).get("stem")
+            convs = ("early_zi", "late_zi") if is_early_zi else (None,)
+            candidates = [
+                cast_bat_tu(birth_datetime_local=birth, timezone=eff_tz, gender=gender, day_pillar_convention=c)
+                for c in convs
+            ]
             got_dm = ((bat_tu.get("tu_tru") or {}).get("day_master") or {}).get("stem")
-            if exp_dm and got_dm and exp_dm != got_dm:
-                # Chấp nhận nếu hồ sơ là Dạ Tý 23h và khác quy ước early/late
-                if not is_early_zi:
-                    errors.append({"code": "L1_BATTU_DM_MISMATCH", "detail": f"Nhật chủ lệch ({got_dm} != {exp_dm})."})
             got_pct = (((bat_tu.get("ngu_hanh") or {}).get("day_master_assessment") or {}).get("ty_le_phe_minh"))
-            exp_pct = (((re_bt.get("ngu_hanh") or {}).get("day_master_assessment") or {}).get("ty_le_phe_minh"))
-            if isinstance(got_pct, (int, float)) and isinstance(exp_pct, (int, float)) and abs(float(got_pct) - float(exp_pct)) > 0.5:
-                if not is_early_zi:
-                    errors.append({"code": "L1_BATTU_PCT_MISMATCH", "detail": f"Tỷ lệ phe mình lệch ({got_pct:.1f}% vs {exp_pct:.1f}%)."})
-        except Exception as exc:
-            warnings.append({"code": "L1_BATTU_RECOMPUTE", "detail": f"Bỏ qua tái kiểm Bát Tự: {exc.__class__.__name__}"})
 
-    # 1e. Tuổi mụ âm lịch (nếu payload ghi rõ `tuoi_mu`)
+            def _bt_ok(cand: Mapping[str, Any]) -> bool:
+                exp_dm = ((cand.get("tu_tru") or {}).get("day_master") or {}).get("stem")
+                exp_pct = (((cand.get("ngu_hanh") or {}).get("day_master_assessment") or {}).get("ty_le_phe_minh"))
+                dm_ok = (not exp_dm or not got_dm or exp_dm == got_dm)
+                pct_ok = (
+                    not isinstance(got_pct, (int, float))
+                    or not isinstance(exp_pct, (int, float))
+                    or abs(float(got_pct) - float(exp_pct)) <= 0.5
+                )
+                return dm_ok and pct_ok
+
+            if not any(_bt_ok(c) for c in candidates):
+                exp0 = candidates[0]
+                exp_dm0 = ((exp0.get("tu_tru") or {}).get("day_master") or {}).get("stem")
+                exp_pct0 = (((exp0.get("ngu_hanh") or {}).get("day_master_assessment") or {}).get("ty_le_phe_minh"))
+                errors.append({
+                    "code": "L1_BATTU_MISMATCH",
+                    "detail": f"Bát Tự lệch cả 2 quy ước (got dm={got_dm}, pct={got_pct}; expected e.g. dm={exp_dm0}, pct={exp_pct0}).",
+                })
+        except Exception as exc:
+            errors.append({"code": "L1_BATTU_RECOMPUTE", "detail": f"Lỗi tái kiểm Bát Tự: {exc.__class__.__name__}"})
+
+    # 1e. Tuổi mụ âm lịch (tôn trọng zi_convention='late' đêm Giao thừa)
     recorded_age = payload.get("tuoi_mu")
     if recorded_age is None and isinstance(record.get("tuoi_mu"), int):
         recorded_age = record.get("tuoi_mu")
     if isinstance(recorded_age, int) and birth:
         try:
-            expected_age = tuoi_mu(birth, luc_xem=as_of, timezone=eff_tz)
-            if recorded_age != expected_age:
-                errors.append({"code": "L1_TUOI_MU", "detail": f"Tuổi mụ lệch ({recorded_age} != {expected_age})."})
+            exp_age_primary = _tuoi_mu_with_zi(birth, as_of=as_of, timezone=eff_tz, zi_convention=zi_conv)
+            exp_age_alt = _tuoi_mu_with_zi(birth, as_of=as_of, timezone=eff_tz, zi_convention=("early" if zi_conv == "late" else "late"))
+            allowed_ages = {exp_age_primary} | ({exp_age_alt} if (is_early_zi and zi_conv == "auto") else set())
+            if recorded_age not in allowed_ages:
+                errors.append({"code": "L1_TUOI_MU", "detail": f"Tuổi mụ lệch ({recorded_age} != {exp_age_primary})."})
         except Exception as exc:
             errors.append({"code": "L1_TUOI_MU_ERR", "detail": f"Lỗi tính tuổi mụ: {exc.__class__.__name__}"})
 
-    # 1f. Hà Lạc (nếu truyền)
+    # 1f. Hà Lạc: khớp schema thật của `engine.ha_lac.cast.cast_ha_lac`
     if isinstance(ha_lac, Mapping) and ha_lac:
-        if not any(ha_lac.get(k) for k in ("tien_thien", "hau_thien", "que_tien_thien", "hexagram", "nguyen_duong")):
+        if not any(ha_lac.get(k) for k in _HALAC_REQUIRED_ANY):
             errors.append({"code": "L1_HALAC_EMPTY", "detail": "Dữ liệu Hà Lạc rỗng thiếu quẻ gốc."})
 
     return {
@@ -284,9 +346,7 @@ def critique_layer_2_internal(record: Mapping[str, Any]) -> dict[str, Any]:
         if p.startswith("diem_dong_thuan") or p == "overview.dominant_tempo_vi"
     ]
     consensus_blob = " ".join(consensus_chunks)
-    actions_blob = " ".join(
-        str(a.get("viec_nen_lam") or "") for a in actions
-    )
+    actions_blob = " ".join(str(a.get("viec_nen_lam") or "") for a in actions)
     if _REST_SIGNAL_RE.search(consensus_blob) and _ALL_IN_ACTION_RE.search(actions_blob):
         errors.append({
             "code": "L2_CONTRADICTION",
@@ -301,21 +361,26 @@ def critique_layer_2_internal(record: Mapping[str, Any]) -> dict[str, Any]:
     for path, text in segments:
         ok, flags = reframe_check(text)
         if not ok:
-            errors.append({"code": "L2_PARADIGM", "detail": f"{path}: vi phạm giọng điệu ({', '.join(flags[:3])})."})
+            # Chặn báo động giả của hermes_guard (thiếu \b): "trọng số đếm" bị bỏ dấu thành "so dem" -> dính "so de"
+            has_real_lottery = bool(re.search(r"số đề|số lô|đánh đề|đánh lô|lô đề|cá độ|cá cược|đánh bạc", text, re.IGNORECASE))
+            filtered = [
+                f for f in flags
+                if not (("so (de|" in f or "so de|" in f) and not has_real_lottery and "số đếm" in text.lower())
+            ]
+            if filtered:
+                errors.append({"code": "L2_PARADIGM", "detail": f"{path}: vi phạm giọng điệu ({', '.join(filtered[:3])})."})
         if _SEVERE_SCARE_RE.search(text):
             errors.append({"code": "L2_SCARE_FATE", "detail": f"{path}: chứa cụm từ dọa bệnh/phán định mệnh cứng."})
-
         if _BROKEN_TOKEN_RE.search(text):
             errors.append({"code": "L2_BROKEN_TOKEN", "detail": f"{path}: rò giá trị None/NaN/undefined/null."})
 
-        # Rò snake_case ra văn bản hiển thị (bỏ qua phần trong backtick/ngoặc dẫn kỹ thuật nhỏ như t_0)
-        for m in _SNAKE_LEAK_RE.finditer(_strip_quoted(text)):
+        # Kiểm snake_case trên toàn văn (kể cả bên trong ngoặc tròn)
+        for m in _SNAKE_LEAK_RE.finditer(text):
             tok = m.group(0)
             if tok not in _ALLOWED_SNAKE_IN_PROSE:
                 errors.append({"code": "L2_SNAKE_CASE", "detail": f"{path}: rò mã snake_case `{tok}`."})
                 break
 
-        # Chữ Hán thô không nằm trong ngoặc tròn/ngoặc trích dẫn sách cổ
         if _CJK_RUN_RE.search(_strip_quoted(text)):
             errors.append({"code": "L2_RAW_CJK", "detail": f"{path}: rò chữ Hán thô chưa dịch/chưa đặt trong ngoặc chú thích."})
 
@@ -346,18 +411,29 @@ def _shingles_for_barnum(payload: Mapping[str, Any]) -> set[str]:
     return {f"{words[i]} {words[i + 1]} {words[i + 2]}" for i in range(len(words) - 2)}
 
 
+def _birth_key_normalized(rec: Mapping[str, Any]) -> tuple[str, str]:
+    bdt = str(rec.get("birth_datetime_local") or "").strip().replace(" ", "T")
+    tz = str(rec.get("timezone") or "Asia/Ho_Chi_Minh").strip()
+    gender = str(rec.get("gender") or "")
+    if not bdt:
+        return ("", gender)
+    try:
+        return (_true_solar_dt(bdt, tz).isoformat(timespec="minutes"), gender)
+    except Exception:
+        return (bdt[:16], gender)
+
+
 def critique_layer_3_barnum(
     records: Sequence[Mapping[str, Any]],
     *,
     fail_threshold: float = 0.85,
     warn_threshold: float = 0.70,
 ) -> dict[str, Any]:
-    """Lớp 3: đo Jaccard theo cặp giữa mọi hồ sơ KHÁC ngày giờ sinh / giới tính."""
+    """Lớp 3: đo Jaccard theo cặp giữa mọi hồ sơ KHÁC `(giờ mặt trời thật, giới tính)`."""
     prepared = []
     for idx, rec in enumerate(records):
         case_id = str(rec.get("case_id") or f"case_{idx + 1:03d}")
-        key = (str(rec.get("birth_datetime_local") or ""), str(rec.get("gender") or ""))
-        prepared.append((case_id, key, _shingles_for_barnum(rec.get("payload") or {})))
+        prepared.append((case_id, _birth_key_normalized(rec), _shingles_for_barnum(rec.get("payload") or {})))
 
     scores: list[float] = []
     flagged_pairs: list[dict[str, Any]] = []
@@ -400,26 +476,43 @@ def critique_layer_3_barnum(
     }
 
 
-def _scrub_pii(text: str) -> str:
-    s = _EMAIL_RE.sub("[EMAIL]", text)
+def _scrub_pii(text: str, explicit_secrets: Sequence[str] = ()) -> str:
+    s = text
+    for sec in explicit_secrets:
+        if sec and len(sec) >= 3:
+            s = re.sub(re.escape(sec), "[REDACTED]", s, flags=re.IGNORECASE)
+    s = _EMAIL_RE.sub("[EMAIL]", s)
     s = _PHONE_RE.sub("[PHONE]", s)
     s = _ISO_DATE_RE.sub("[DATE]", s)
+    s = _VN_DATE_RE.sub("[DATE]", s)
     return s
 
 
 def anonymize_for_layer4(record: Mapping[str, Any]) -> dict[str, Any]:
-    """Khử sạch mọi định danh cá nhân trước khi chuyển sang chấm chéo mô hình khác họ."""
+    """Khử sạch mọi định danh cá nhân (regex + giá trị PII tường minh trong `record`)."""
     payload = record.get("payload") or {}
     case_id = str(record.get("case_id") or "case_anon")
-    birth = str(record.get("birth_datetime_local") or "")
+    birth = str(record.get("birth_datetime_local") or "").strip()
+    tz = str(record.get("timezone") or "Asia/Ho_Chi_Minh").strip()
+    explicit_secrets = [str(record[k]).strip() for k in _PII_RECORD_FIELDS if record.get(k)]
+    if birth:
+        explicit_secrets.append(birth)
+
+    is_early_zi = False
+    if birth:
+        try:
+            is_early_zi = _true_solar_dt(birth, tz).hour == 23
+        except Exception:
+            is_early_zi = False
+
     segs = [
-        {"path": p, "text": _scrub_pii(t)}
+        {"path": p, "text": _scrub_pii(t, explicit_secrets)}
         for p, t in _extract_readable_segments(payload)
     ]
     bundle = {
         "case_id": case_id,
-        "chart_digest": _short_hash(f"{birth}|{record.get('gender', '')}"),
-        "is_early_zi": "T23:" in birth.replace(" ", "T"),
+        "chart_digest": _short_hash(f"{birth}|{tz}|{record.get('gender', '')}"),
+        "is_early_zi": is_early_zi,
         "schema_version": str(payload.get("schema_version") or "unknown"),
         "schools_included": list(
             payload.get("schools_included")
@@ -429,7 +522,11 @@ def anonymize_for_layer4(record: Mapping[str, Any]) -> dict[str, Any]:
         "readable_segments": segs,
     }
     raw = str(bundle)
-    pii_leaks = bool(_EMAIL_RE.search(raw) or _PHONE_RE.search(raw) or _ISO_DATE_RE.search(raw))
+    raw_low = raw.lower()
+    explicit_leak = any(sec.lower() in raw_low for sec in explicit_secrets if len(sec) >= 3)
+    pii_leaks = explicit_leak or bool(
+        _EMAIL_RE.search(raw) or _PHONE_RE.search(raw) or _ISO_DATE_RE.search(raw) or _VN_DATE_RE.search(raw)
+    )
     bundle_sha = hashlib.sha256(repr(sorted(bundle.items())).encode("utf-8")).hexdigest()[:16]
     return {"bundle": bundle, "zero_pii_verified": not pii_leaks, "bundle_sha256": bundle_sha}
 
@@ -507,7 +604,24 @@ def phan_bien_4_lop(
     jaccard_warn_threshold: float = 0.70,
     layer4_judge_fn: Optional[Callable[[dict[str, Any]], Mapping[str, Any]]] = None,
 ) -> dict[str, Any]:
-    """Chạy đầy đủ Hội Đồng Phản Biện 4 Lớp và trả báo cáo tổng hợp Zero-PII."""
+    """Chạy đầy đủ Hội Đồng Phản Biện 4 Lớp và trả báo cáo tổng hợp Zero-PII (fail-closed khi rỗng)."""
+    if not records:
+        return {
+            "schema_version": "critique_4layer_v1",
+            "zero_pii": True,
+            "total_records": 0,
+            "passed_count": 0,
+            "failed_count": 0,
+            "all_passed": False,
+            "layer_summary": {
+                "layer_1_failed": 0,
+                "layer_2_failed": 0,
+                "layer_3_barnum": {"layer": 3, "name": "lop_3_chong_barnum", "passed": False, "status": "empty_input", "pairs_checked": 0, "max_jaccard": 0.0, "flagged_pairs": [], "warned_pairs": [], "failed_case_ids": []},
+                "layer_4_cross_model": {"layer": 4, "name": "lop_4_mo_hinh_khac_ho", "status": "empty_input", "passed": False, "zero_pii_verified": True},
+            },
+            "records": [],
+        }
+
     normalized: list[dict[str, Any]] = []
     for idx, rec in enumerate(records):
         d = dict(rec)

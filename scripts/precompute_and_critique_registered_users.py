@@ -15,11 +15,13 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import inspect
 import json
 import os
 import re
 import sqlite3
 import sys
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
@@ -30,8 +32,8 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from engine.cross_paradigm.ban_hoi_tu_1_trang import build_ban_hoi_tu_1_trang
-from engine.cross_paradigm.phan_bien_ket_qua_user import phan_bien_4_lop
-from engine.tu_vi.from_birth import cast_la_so_from_birth, tuoi_mu
+from engine.cross_paradigm.phan_bien_ket_qua_user import _tuoi_mu_with_zi, phan_bien_4_lop
+from engine.tu_vi.from_birth import cast_la_so_from_birth
 
 PUB_TYPE = "trang_hoi_tu_v2"
 ALGO_VERSION = "trang_hoi_tu_v2_4layer_1.0"
@@ -49,9 +51,16 @@ def sanitize_person_key(person_key: str) -> str:
 
 def _atomic_write_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
-    os.replace(tmp, path)
+    fd, tmp_name = tempfile.mkstemp(dir=str(path.parent), prefix=f".{path.name}.", suffix=".tmp")
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        os.replace(tmp_path, path)
+    except Exception:
+        if tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+        raise
 
 
 def atomic_sqlite_backup(db_path: Path, backup_dir: Path) -> Path:
@@ -59,18 +68,23 @@ def atomic_sqlite_backup(db_path: Path, backup_dir: Path) -> Path:
     if not db_path.exists():
         raise FileNotFoundError(f"Không tìm thấy DB: {db_path}")
     backup_dir.mkdir(parents=True, exist_ok=True)
-    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    dst = backup_dir / f"{db_path.stem}.backup_{ts}.sqlite3"
-    src_con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    dst = backup_dir / f"{db_path.stem}.backup_{ts}_{os.getpid()}.sqlite3"
+    src_uri = f"{db_path.resolve().as_uri()}?mode=ro"
+    src_con = sqlite3.connect(src_uri, uri=True)
     dst_con = sqlite3.connect(str(dst))
+    ok = False
     try:
         src_con.backup(dst_con)
         check = dst_con.execute("PRAGMA integrity_check").fetchone()
         if not check or check[0] != "ok":
             raise RuntimeError(f"Bản sao lưu hỏng integrity_check: {check}")
+        ok = True
     finally:
         dst_con.close()
         src_con.close()
+        if not ok and dst.exists():
+            dst.unlink(missing_ok=True)
     return dst
 
 
@@ -136,9 +150,16 @@ def _compute_profile_bundle(
     bdt = profile["birth_datetime_local"]
     tz = profile["timezone"]
     gender = profile["gender"]
+    from core.true_solar_time import gio_mat_troi
     from engine.bat_tu import cast_bat_tu
 
-    bat_tu_state = cast_bat_tu(birth_datetime_local=bdt, timezone=tz, gender=gender)
+    is_early_zi = datetime.fromisoformat(gio_mat_troi(bdt, tz)).hour == 23
+    bat_tu_state = cast_bat_tu(
+        birth_datetime_local=bdt,
+        timezone=tz,
+        gender=gender,
+        day_pillar_convention=("late_zi" if zi_convention == "late" else "early_zi"),
+    )
     la_so = cast_la_so_from_birth(
         birth_datetime_local=bdt,
         timezone=tz,
@@ -151,13 +172,17 @@ def _compute_profile_bundle(
     try:
         from engine.cross_paradigm.trang_hoi_tu import build_trang_hoi_tu  # type: ignore
 
-        payload = build_trang_hoi_tu(
-            case_label=case_id,
-            birth_datetime_local=bdt,
-            gender=gender,
-            timezone=tz,
-            zi_convention=zi_convention,
-        )
+        kwargs: dict[str, Any] = {
+            "case_label": case_id,
+            "birth_datetime_local": bdt,
+            "gender": gender,
+            "timezone": tz,
+            "zi_convention": zi_convention,
+        }
+        sig = inspect.signature(build_trang_hoi_tu)
+        if as_of and "as_of_datetime_local" in sig.parameters:
+            kwargs["as_of_datetime_local"] = as_of
+        payload = build_trang_hoi_tu(**kwargs)
         engine_used = "trang_hoi_tu_v2"
     except ImportError:
         payload = build_ban_hoi_tu_1_trang(
@@ -165,7 +190,7 @@ def _compute_profile_bundle(
             bat_tu_state=bat_tu_state,
             la_so=la_so,
         )
-        if "T23:" in bdt:
+        if is_early_zi:
             from engine.tu_vi.song_la_gio_ty import dung_song_la_da_ty
 
             sl = dung_song_la_da_ty(birth_datetime_local=bdt, gender=gender, timezone=tz)
@@ -173,12 +198,22 @@ def _compute_profile_bundle(
                 "is_early_zi_window": True,
                 "requested": zi_convention,
                 "selected": "late" if zi_convention == "late" else "early",
-                "la_a_summary": sl["la_a"]["tu_vi_branch"],
-                "la_b_summary": sl["la_b"]["tu_vi_branch"],
+                "la_a_summary": {
+                    "lunar": sl["la_a"]["ngay_am"],
+                    "cuc": sl["la_a"]["cuc_name"],
+                    "menh": sl["la_a"]["menh_branch"],
+                    "tu_vi": sl["la_a"]["tu_vi_branch"],
+                },
+                "la_b_summary": {
+                    "lunar": sl["la_b"]["ngay_am"],
+                    "cuc": sl["la_b"]["cuc_name"],
+                    "menh": sl["la_b"]["menh_branch"],
+                    "tu_vi": sl["la_b"]["tu_vi_branch"],
+                },
                 "note_vi": "Khung 23:00–23:59 có 2 quy ước ngày âm hợp lệ; đã dựng đối chiếu Song Lá.",
             }
 
-    payload.setdefault("tuoi_mu", tuoi_mu(bdt, luc_xem=as_of, timezone=tz))
+    payload.setdefault("tuoi_mu", _tuoi_mu_with_zi(bdt, as_of=as_of, timezone=tz, zi_convention=zi_convention))
     return {
         "case_id": case_id,
         "user_id": profile["user_id"],
@@ -186,6 +221,7 @@ def _compute_profile_bundle(
         "birth_datetime_local": bdt,
         "gender": gender,
         "timezone": tz,
+        "zi_convention": zi_convention,
         "as_of": as_of,
         "engine_used": engine_used,
         "tu_vi_state": la_so,
@@ -225,6 +261,10 @@ def _save_user_publication_and_casting(
     if not target_dir.is_relative_to(pub_root_resolved):
         raise PermissionError("Từ chối ghi ngoài thư mục user_publications.")
 
+    zi_conv = str(record.get("zi_convention") or "auto")
+    input_digest = hashlib.sha256(
+        f"{uid}|{safe_pk}|{record['birth_datetime_local']}|{record['timezone']}|{record['gender']}|{zi_conv}".encode("utf-8")
+    ).hexdigest()[:16]
     data_text = json.dumps(record["payload"], ensure_ascii=False, indent=2)
     critique_text = json.dumps(critique, ensure_ascii=False, indent=2)
     md_text = _render_markdown(record["payload"], critique)
@@ -235,6 +275,8 @@ def _save_user_publication_and_casting(
         "algo_version": ALGO_VERSION,
         "engine_used": record["engine_used"],
         "critique_verdict": critique["critique_verdict"],
+        "input_digest": input_digest,
+        "zi_convention": zi_conv,
         "generated_at": int(time.time()),
     }
     _atomic_write_text(target_dir / "data.json", data_text)
@@ -272,7 +314,6 @@ def _save_user_publication_and_casting(
              formats, len(data_text), ALGO_VERSION, now, critique["critique_verdict"]),
         )
 
-    input_digest = hashlib.sha256(f"{uid}|{safe_pk}|{record['birth_datetime_local']}|{record['gender']}".encode("utf-8")).hexdigest()[:16]
     con.execute(
         """INSERT INTO user_castings
            (user_id, method, subject_person_key, question, input_json, result_json,
@@ -283,7 +324,7 @@ def _save_user_publication_and_casting(
             PUB_TYPE,
             safe_pk,
             "Trang Hội Tụ tổng hợp đa phái",
-            json.dumps({"input_digest": input_digest, "timezone": record["timezone"]}, ensure_ascii=False),
+            json.dumps({"input_digest": input_digest, "timezone": record["timezone"], "zi_convention": zi_conv}, ensure_ascii=False),
             data_text,
             critique["critique_verdict"],
             "precomputed,trang_hoi_tu,4layer_critique",
@@ -308,20 +349,23 @@ def read_owner_publication(
     if int(requester_user_id) != int(target_user_id):
         raise PermissionError("Owner-Only: user không được phép đọc ngăn dữ liệu của user khác.")
     safe_pk = sanitize_person_key(person_key)
-    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    safe_pt = sanitize_person_key(pub_type)
+    con = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)
     try:
         row = con.execute(
             "SELECT user_id, file_dir, notes FROM user_publications "
             "WHERE user_id=? AND person_key=? AND pub_type=? AND status='active'",
-            (int(target_user_id), safe_pk, pub_type),
+            (int(target_user_id), safe_pk, safe_pt),
         ).fetchone()
     finally:
         con.close()
     if not row or int(row[0]) != int(requester_user_id):
         raise PermissionError("Owner-Only: không tìm thấy ấn phẩm thuộc sở hữu tài khoản này.")
-    if f"u{int(requester_user_id)}/{safe_pk}/{pub_type}" not in str(row[1]).replace("\\", "/"):
+    expected_rel = f"u{int(requester_user_id)}/{safe_pk}/{safe_pt}"
+    norm_dir = str(row[1]).replace("\\", "/").rstrip("/")
+    if not (norm_dir == expected_rel or norm_dir.endswith(f"/{expected_rel}")):
         raise PermissionError("Owner-Only: đường dẫn ấn phẩm không khớp namespace sở hữu.")
-    data_path = (pub_root.resolve() / f"u{int(requester_user_id)}" / safe_pk / pub_type / "data.json").resolve()
+    data_path = (pub_root.resolve() / f"u{int(requester_user_id)}" / safe_pk / safe_pt / "data.json").resolve()
     if not data_path.is_relative_to(pub_root.resolve()) or not data_path.exists():
         raise FileNotFoundError("Không tìm thấy tệp data.json của ấn phẩm.")
     return json.loads(data_path.read_text(encoding="utf-8"))
