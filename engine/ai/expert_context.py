@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import logging
 from functools import lru_cache
-from typing import Any, Mapping
 
 logger = logging.getLogger("yi.expert_context")
 
@@ -22,7 +21,8 @@ _CORPUS_BY_AGENT = {
     "thiet_ban": "%thiet-ban%",
 }
 
-# Ánh xạ đủ 12/12 trường phái của Tháp 12 Tầng (`SCHOOL_PROJECTION_REGISTRY`) + bí danh agent hội đồng.
+# Ánh xạ trường phái Tháp 12 Tầng (`SCHOOL_PROJECTION_REGISTRY`) + bí danh agent hội đồng.
+# Tôn trọng ADR-0044 & ADR-0048:24: `mai_hoa` KHÔNG tự động bơm vào hội đồng (chỉ gieo khi khách chủ động chọn môn).
 _STRATA12_SCHOOL_BY_AGENT = {
     "bat_tu": "bat_tu",
     "tu_vi": "tu_vi",
@@ -31,7 +31,6 @@ _STRATA12_SCHOOL_BY_AGENT = {
     "thiet_ban": "thiet_ban",
     "chu_dich": "chu_dich",
     "kinh_dich": "chu_dich",
-    "mai_hoa": "mai_hoa",
     "luc_hao": "luc_hao",
     "ky_mon": "ky_mon",
     "hoang_cuc": "hoang_cuc",
@@ -172,24 +171,20 @@ def build_expert_context(
     """
     if not question or not question.strip():
         return ""
-    blocks: list[str] = []
-
-    strata_school = _STRATA12_SCHOOL_BY_AGENT.get(agent_id)
-    if strata_school:
+    if agent_id in _STRATA12_AGENTS:
         try:
             from engine.yi_wiki.strata12_grounding import build_strata12_grounding_block
-            s12 = build_strata12_grounding_block(
-                question,
-                strata_school,
-                chart_data=chart_data,
-                limit=min(3, max(1, limit)) if agent_id in _CORPUS_BY_AGENT else limit,
-            )
-            if s12:
-                blocks.append(s12)
+            return build_strata12_grounding_block(question, agent_id, chart_data=chart_data, limit=limit)
         except Exception as e:
             logger.info("expert_context strata12 skip (%s): %s", agent_id, str(e)[:80])
+            return ""
 
+    strata_school = _STRATA12_SCHOOL_BY_AGENT.get(agent_id)
     corpus = _CORPUS_BY_AGENT.get(agent_id)
+    if not strata_school and not corpus:
+        return ""
+
+    fts_block = ""
     if corpus:
         try:
             r = _retriever()
@@ -220,7 +215,7 @@ def build_expert_context(
 
                 body = _fmt(atoms, limit)
                 if body:
-                    blocks.append(
+                    fts_block = (
                         "## TRI THỨC SÂU TỪ SÁCH (trích nguyên văn + LUẬN GIẢI SÂU đã thẩm — "
                         "luận BÁM vào đây, DẪN tên cách/sao/nguyên lý cụ thể, vận dụng phần "
                         "'Việt thuần / Nguyên lý / Đối chiếu phái', KHÔNG nói chung chung. "
@@ -231,9 +226,28 @@ def build_expert_context(
         except Exception as e:
             logger.info("expert_context skip (%s): %s", agent_id, str(e)[:80])
 
-    if not blocks:
+    s12_block = ""
+    if strata_school:
+        try:
+            from engine.yi_wiki.strata12_grounding import build_strata12_grounding_block
+            s12_block = build_strata12_grounding_block(
+                question,
+                strata_school,
+                chart_data=chart_data,
+                limit=min(2, max(1, limit)) if fts_block else limit,
+            )
+        except Exception as e:
+            logger.info("expert_context strata12 skip (%s): %s", agent_id, str(e)[:80])
+
+    # Ưu tiên giữ trọn khối FTS5 (đúng ngân sách 6.000 ký tự của 4 môn cũ), chỉ ghép s12 nếu còn chỗ — tránh cắt giữa dòng.
+    if fts_block and s12_block:
+        if len(fts_block) + 2 + len(s12_block) <= _MAX_BLOCK_CHARS:
+            return f"{fts_block}\n\n{s12_block}"
+        return fts_block[:_MAX_BLOCK_CHARS]
+    combined = fts_block or s12_block
+    if not combined:
         return ""
-    combined = "\n\n".join(blocks)
     if len(combined) > _MAX_BLOCK_CHARS:
-        combined = combined[:_MAX_BLOCK_CHARS].rsplit("\n", 1)[0]
+        cut = combined[:_MAX_BLOCK_CHARS]
+        combined = cut.rsplit("\n", 1)[0] if "\n" in cut else cut
     return combined

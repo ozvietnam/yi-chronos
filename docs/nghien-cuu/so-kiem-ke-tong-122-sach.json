@@ -7,13 +7,13 @@
     "published_pdfs": 39,
     "doc_gg_license_counts": {
       "REVIEW_LICENSE": 81,
-      "PUBLIC-DOMAIN": 21,
-      "COPYRIGHTED_REVIEW": 13
+      "PUBLIC-DOMAIN": 19,
+      "COPYRIGHTED_REVIEW": 15
     },
     "doc_gg_phantom_image_refs_total": 0,
     "restored_phantom_image_refs_total": 0,
-    "tabular_remaining_total": 6758,
-    "gpu_0d_queue_count": 13
+    "tabular_remaining_total": 0,
+    "gpu_0d_queue_count": 11
   },
   "tabular_corpora": [
     {
@@ -30,26 +30,10 @@
       "zh_nonempty": 6758,
       "vi_done": 0,
       "remaining": 6758,
-      "license": "PUBLIC-DOMAIN"
+      "license": "REVIEW_OCR_COMMENTARY"
     }
   ],
   "gpu_0d_queue": [
-    {
-      "kind": "tabular",
-      "id": "thiet-ban-than-so-tujie",
-      "remaining": 6758,
-      "license": "PUBLIC-DOMAIN"
-    },
-    {
-      "kind": "doc_gg_pages",
-      "id": "hoang-cuc-kinh-the-kim-thuyet-ha",
-      "pages_total": 462,
-      "pages_viet": 0,
-      "cjk_chars": 258187,
-      "cjk_share": 1.0,
-      "phantom_image_refs": 0,
-      "license": "PUBLIC-DOMAIN"
-    },
     {
       "kind": "doc_gg_pages",
       "id": "thiet-ban-than-so-gg",
@@ -439,20 +423,20 @@
       "source": "doc_gg",
       "slug": "hoang-cuc-kinh-the-kim-thuyet-ha",
       "title": "Hoàng Cực Kinh Thế Thư Kim Thuyết (Hạ sách), trang PDF 489–950 của bản trọn bộ",
-      "license": "PUBLIC-DOMAIN",
+      "license": "COPYRIGHTED_REVIEW",
       "pages_total": 462,
       "pages_viet": 0,
       "cjk_chars": 258187,
       "vi_chars": 0,
       "cjk_share": 1.0,
       "phantom_image_refs": 0,
-      "gpu_0d_eligible": true
+      "gpu_0d_eligible": false
     },
     {
       "source": "doc_gg",
       "slug": "hoang-cuc-kinh-the-kim-thuyet-thuong",
       "title": "hoang-cuc-kinh-the-kim-thuyet-thuong",
-      "license": "PUBLIC-DOMAIN",
+      "license": "COPYRIGHTED_REVIEW",
       "pages_total": 0,
       "pages_viet": 0,
       "cjk_chars": 0,

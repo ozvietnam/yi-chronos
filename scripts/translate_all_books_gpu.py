@@ -69,12 +69,14 @@ def _split_chunks(text: str, max_chars: int = 900) -> list[str]:
 
 
 def _ensure_newline_before_append(path: Path) -> None:
-    if path.exists() and path.stat().st_size > 0:
-        with path.open("rb") as rf:
-            rf.seek(-1, 2)
-            if rf.read(1) != b"\n":
-                with path.open("a", encoding="utf-8") as af:
-                    af.write("\n")
+    if not path.exists() or path.stat().st_size == 0:
+        return
+    with path.open("rb") as rf:
+        rf.seek(-1, 2)
+        last = rf.read(1)
+    if last != b"\n":
+        with path.open("a", encoding="utf-8") as af:
+            af.write("\n")
 
 
 def _load_seen_ids(path: Path, key: str) -> set[Any]:
@@ -105,6 +107,8 @@ def _call_dual_gpu(
     timeout_sec: float,
     retries: int,
 ) -> tuple[str, str, int]:
+    if not models:
+        raise ValueError("Cần ít nhất 1 mô hình GPU.")
     last_err: Exception | None = None
     total_attempts = max(1, retries + 1)
     for attempt in range(total_attempts):
@@ -127,6 +131,28 @@ def _call_dual_gpu(
     raise RuntimeError(f"all_gpu_attempts_failed:{last_err}")
 
 
+def _read_book_title(book_dir: Path) -> str:
+    meta_path = book_dir / "sach.json"
+    if not meta_path.is_file():
+        return ""
+    try:
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        return str(meta.get("title") or meta.get("ten") or meta.get("title_vi") or "")
+    except (json.JSONDecodeError, OSError):
+        return ""
+
+
+def _extract_page_text(rec: dict[str, Any]) -> str:
+    return str(rec.get("text") or rec.get("chu") or rec.get("content") or rec.get("md") or "")
+
+
+def _extract_page_no(rec: dict[str, Any], idx: int) -> Any:
+    for k in ("page", "trang", "trang_pdf"):
+        if rec.get(k) is not None:
+            return rec[k]
+    return idx
+
+
 def translate_doc_gg_book(
     *,
     book_dir: Path,
@@ -140,38 +166,63 @@ def translate_doc_gg_book(
     dry_run: bool = False,
 ) -> dict[str, Any]:
     slug = book_dir.name
-    lic = classify_license(slug)
+    title = _read_book_title(book_dir)
+    lic = classify_license(slug, title)
     if lic != "PUBLIC-DOMAIN":
         raise PermissionError(f"Chặn dịch sách không thuộc PUBLIC-DOMAIN: {slug} ({lic})")
+    if not models:
+        raise ValueError("Cần ít nhất 1 mô hình GPU.")
     pages_path = book_dir / "trang.jsonl"
     if not pages_path.is_file():
         raise FileNotFoundError(f"Không tìm thấy {pages_path}")
 
-    raw_lines = [ln for ln in pages_path.read_text(encoding="utf-8", errors="replace").splitlines() if ln.strip()]
+    parsed_pages: list[tuple[Any, str]] = []
+    seen_input: set[Any] = set()
+    for idx, ln in enumerate(pages_path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        if not ln.strip():
+            continue
+        try:
+            rec = json.loads(ln)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(rec, dict):
+            continue
+        page_no = _extract_page_no(rec, idx)
+        if page_no in seen_input:
+            continue
+        seen_input.add(page_no)
+        txt = _extract_page_text(rec)
+        if _CAMPBELL_RE.search(txt):
+            continue
+        parsed_pages.append((page_no, txt))
+
+    seen = _load_seen_ids(out_jsonl, "page") if resume else set()
+    pending_pages = [(p, t) for p, t in parsed_pages if p not in seen]
+    skipped = len(parsed_pages) - len(pending_pages)
     if limit > 0:
-        raw_lines = raw_lines[:limit]
+        pending_pages = pending_pages[:limit]
 
     if dry_run:
-        phantom_total = sum(strip_phantom_image_refs(str(json.loads(ln).get("text") or json.loads(ln).get("chu") or ""))[1] for ln in raw_lines)
-        return {"slug": slug, "license": lic, "pages_planned": len(raw_lines), "phantom_image_refs_to_strip": phantom_total, "dry_run": True}
+        phantom_total = sum(strip_phantom_image_refs(t)[1] for _, t in pending_pages)
+        return {
+            "slug": slug,
+            "license": lic,
+            "pages_planned": len(pending_pages),
+            "pages_skipped_resume": skipped,
+            "phantom_image_refs_to_strip": phantom_total,
+            "dry_run": True,
+        }
 
     base_url, api_key = load_9router_config()
     out_jsonl.parent.mkdir(parents=True, exist_ok=True)
-    seen = _load_seen_ids(out_jsonl, "page") if resume else set()
     if resume:
         _ensure_newline_before_append(out_jsonl)
 
     mode = "a" if (resume and out_jsonl.exists()) else "w"
-    done = skipped = errors = stripped_total = 0
+    done = errors = stripped_total = 0
     with out_jsonl.open(mode, encoding="utf-8") as fh:
-        for idx, ln in enumerate(raw_lines, 1):
-            rec = json.loads(ln)
-            page_no = rec.get("page") or rec.get("trang") or rec.get("trang_pdf") or idx
+        for idx, (page_no, raw_txt) in enumerate(pending_pages, 1):
             if page_no in seen:
-                skipped += 1
-                continue
-            raw_txt = str(rec.get("text") or rec.get("chu") or rec.get("content") or rec.get("md") or "")
-            if _CAMPBELL_RE.search(raw_txt):
                 continue
             cleaned, n_removed = strip_phantom_image_refs(raw_txt)
             stripped_total += n_removed
@@ -179,6 +230,7 @@ def translate_doc_gg_book(
                 out_rec = {"slug": slug, "page": page_no, "vi": cleaned, "model": "passthrough_no_cjk", "phantom_removed": n_removed}
                 fh.write(json.dumps(out_rec, ensure_ascii=False) + "\n")
                 fh.flush()
+                seen.add(page_no)
                 done += 1
                 continue
 
@@ -222,9 +274,10 @@ def translate_doc_gg_book(
             }
             fh.write(json.dumps(out_rec, ensure_ascii=False) + "\n")
             fh.flush()
+            seen.add(page_no)
             done += 1
             if idx == 1 or idx % 20 == 0:
-                print(f"[pages:{slug}] {idx}/{len(raw_lines)} done={done} skip={skipped} err={errors}", flush=True)
+                print(f"[pages:{slug}] {idx}/{len(pending_pages)} done={done} skip={skipped} err={errors}", flush=True)
 
     return {
         "slug": slug,
@@ -253,6 +306,8 @@ def translate_tabular_corpus(
     lic = classify_license(corpus)
     if lic != "PUBLIC-DOMAIN":
         raise PermissionError(f"Chặn dịch kho không thuộc PUBLIC-DOMAIN: {corpus} ({lic})")
+    if not models:
+        raise ValueError("Cần ít nhất 1 mô hình GPU.")
 
     conn = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)
     try:
@@ -265,23 +320,24 @@ def translate_tabular_corpus(
     finally:
         conn.close()
 
+    seen = _load_seen_ids(out_jsonl, "verse_id") if resume else set()
+    pending_rows = [r for r in rows if r[0] not in seen]
+    skipped = len(rows) - len(pending_rows)
     if limit > 0:
-        rows = rows[:limit]
+        pending_rows = pending_rows[:limit]
     if dry_run:
-        return {"corpus": corpus, "license": lic, "rows_planned": len(rows), "dry_run": True}
+        return {"corpus": corpus, "license": lic, "rows_planned": len(pending_rows), "rows_skipped_resume": skipped, "dry_run": True}
 
     base_url, api_key = load_9router_config()
     out_jsonl.parent.mkdir(parents=True, exist_ok=True)
-    seen = _load_seen_ids(out_jsonl, "verse_id") if resume else set()
     if resume:
         _ensure_newline_before_append(out_jsonl)
 
     mode = "a" if (resume and out_jsonl.exists()) else "w"
-    done = skipped = errors = rejected = 0
+    done = errors = rejected = 0
     with out_jsonl.open(mode, encoding="utf-8") as fh:
-        for idx, (vid, seq_no, vol, zh) in enumerate(rows, 1):
+        for idx, (vid, seq_no, vol, zh) in enumerate(pending_rows, 1):
             if vid in seen:
-                skipped += 1
                 continue
             zh_s = str(zh or "").strip()
             if _CAMPBELL_RE.search(zh_s):

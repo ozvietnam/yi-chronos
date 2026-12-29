@@ -18,10 +18,11 @@ from scripts import translate_all_books_gpu as tr_gpu
 from scripts import yi_library_master_inventory as inv
 
 
-def test_expert_context_covers_all_12_schools_and_blocks_cross_leak():
+def test_expert_context_covers_11_auto_schools_respects_adr0048_mai_hoa_and_blocks_cross_leak():
     mapped = set(expert_context._STRATA12_SCHOOL_BY_AGENT.values())
-    assert set(SCHOOL_PROJECTION_REGISTRY.keys()) == mapped
-    assert len(mapped) == 12
+    assert mapped == (set(SCHOOL_PROJECTION_REGISTRY.keys()) - {"mai_hoa"})
+    assert "mai_hoa" not in expert_context._STRATA12_AGENTS
+    assert expert_context.build_expert_context("Quẻ Mai Hoa xét Thể Dụng và ngoại ứng thế nào?", "mai_hoa") == ""
 
     # Rào chống rò chéo phái: hỏi sao/cung Tử Vi sang Bát Tự / Kỳ Môn / Nhân Tướng Học phải trả rỗng.
     q_tuvi = "Cung Phu Thê có Liêm Trinh Hóa Kỵ ở tam phương tứ chính thì sao?"
@@ -42,6 +43,8 @@ def test_expert_context_covers_all_12_schools_and_blocks_cross_leak():
 def test_inventory_classifies_licenses_strips_phantom_imgs_and_scans_fixture(tmp_path: Path):
     assert inv.classify_license("campbell-your-days-are-numbered") == "LOCKED_CAMPBELL_1931"
     assert inv.classify_license("thiet-ban-than-so-gg") == "PUBLIC-DOMAIN"
+    assert inv.classify_license("hoang-cuc-kinh-the-kim-thuyet-ha") == "COPYRIGHTED_REVIEW"
+    assert inv.classify_license("thiet-ban-than-so-tujie") == "REVIEW_OCR_COMMENTARY"
     assert inv.classify_license("du-doan-tu-tru-thieu-vi-hoa") == "COPYRIGHTED_REVIEW"
     assert inv.classify_license("unknown-slug-abc") == "REVIEW_LICENSE"
 
@@ -102,17 +105,43 @@ def test_translate_all_books_gpu_blocks_campbell_and_non_public_domain(tmp_path:
             dry_run=True,
         )
 
+    # Campbell ẩn trong sach.json (dù tên thư mục trông như PUBLIC-DOMAIN) vẫn phải bị chặn cứng!
+    sneaky = tmp_path / "hoang-cuc-kinh-the-test"
+    sneaky.mkdir()
+    (sneaky / "sach.json").write_text(json.dumps({"title": "Your Days Are Numbered - Campbell"}), encoding="utf-8")
+    with pytest.raises(PermissionError):
+        tr_gpu.translate_doc_gg_book(
+            book_dir=sneaky,
+            out_jsonl=tmp_path / "out_sneaky.jsonl",
+            models=["gpu-5060/qwen3.5:9b"],
+            dry_run=True,
+        )
+
     pd_dir = tmp_path / "thiet-ban-than-so-gg"
     pd_dir.mkdir()
     (pd_dir / "trang.jsonl").write_text(
-        json.dumps({"trang_pdf": 1, "chu": "梅花開早 ![bad](x.png)"}, ensure_ascii=False) + "\n",
+        "\n".join(
+            [
+                json.dumps({"trang_pdf": 0, "chu": "梅花開早 ![bad](x.png)"}, ensure_ascii=False),
+                json.dumps({"trang_pdf": 0, "chu": "trùng trang 0 phải bỏ qua"}, ensure_ascii=False),
+                json.dumps({"trang_pdf": 1, "content": "春風又綠江南岸"}, ensure_ascii=False),
+                json.dumps({"trang_pdf": 2, "chu": "Campbell 1931 leak"}, ensure_ascii=False),
+            ]
+        )
+        + "\n",
         encoding="utf-8",
     )
+    out_res = tmp_path / "out3.jsonl"
+    out_res.write_text(json.dumps({"page": 0, "vi": "Hoa mai nở sớm."}) + "\n", encoding="utf-8")
     dry = tr_gpu.translate_doc_gg_book(
         book_dir=pd_dir,
-        out_jsonl=tmp_path / "out3.jsonl",
+        out_jsonl=out_res,
         models=["gpu-5060/qwen3.5:9b"],
+        limit=1,
+        resume=True,
         dry_run=True,
     )
-    assert dry["dry_run"] is True and dry["pages_planned"] == 1 and dry["phantom_image_refs_to_strip"] == 1
+    assert dry["dry_run"] is True and dry["pages_planned"] == 1 and dry["pages_skipped_resume"] == 1
+    with pytest.raises(ValueError):
+        tr_gpu.translate_doc_gg_book(book_dir=pd_dir, out_jsonl=out_res, models=[], dry_run=True)
     assert tr_gpu._split_chunks("A\n\nB\n\nC", max_chars=3) == ["A", "B", "C"]

@@ -63,6 +63,8 @@ _COPYRIGHT_MODERN_HINTS = (
     "vuong-dinh-chi",
     "nguyen-phat-loc",
     "tu-vi-ham-so",
+    "kim-thuyet",
+    "jinshuo",
 )
 
 
@@ -73,6 +75,8 @@ def classify_license(slug: str, title: str = "") -> str:
     low = slug.lower()
     if any(k in low for k in _COPYRIGHT_MODERN_HINTS):
         return "COPYRIGHTED_REVIEW"
+    if "tujie" in low:
+        return "REVIEW_OCR_COMMENTARY"
     if any(k in low for k in _PUBLIC_DOMAIN_HINTS):
         return "PUBLIC-DOMAIN"
     return "REVIEW_LICENSE"
@@ -296,7 +300,8 @@ def render_markdown(inv: dict[str, Any]) -> str:
         f"- **Tổng quan:** `{c['doc_gg_books']}` bộ `doc_gg` · `{c['restored_books']}` sách `restored_books` · `{c['published_pdfs']}` tệp `PDF` đã xuất bản.",
         f"- **Tham chiếu ảnh ảo cần lột:** `doc_gg = {c['doc_gg_phantom_image_refs_total']}` · `restored_books = {c['restored_phantom_image_refs_total']}`.",
         f"- **Phân loại bản quyền `doc_gg`:** `{json.dumps(c['doc_gg_license_counts'], ensure_ascii=False)}`.",
-        f"- **Tồn dịch `tabular_verses` (`PUBLIC-DOMAIN`):** `{c['tabular_remaining_total']}` dòng.",
+        f"- **Tồn dịch `tabular_verses` (`PUBLIC-DOMAIN`):** `{c['tabular_remaining_total']}` dòng *(lưu ý: `thiet-ban-than-so` đã dịch & nạp đủ `11.238/11.238 = 0` tồn; các kho `-tujie` được xếp `REVIEW_OCR_COMMENTARY` để lọc tiểu sử/OCR trước khi nạp)*.",
+        "- **Ghi chú bản quyền tự động:** `hoang-cuc-kinh-the-kim-thuyet-*` (`今說`, *Hoa Hạ Xuất Bản Xã*) được xếp `COPYRIGHTED_REVIEW` để tránh dịch bình chú hiện đại; các bộ `dao-tang-tu-vi-dau-so-*` & `tu-vi-dau-so-toan-thu-*` (`lop_chu`) đã song ngữ Việt–Hán.",
         "",
         "## Hàng đợi dịch GPU `0đ` (`PUBLIC-DOMAIN`)",
         "",
