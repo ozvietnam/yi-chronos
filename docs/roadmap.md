@@ -2,7 +2,7 @@
 
 > Bản đồ tiến độ gọn (`<= 80` dòng / `<= 8 KB`). Lịch sử chi tiết lưu nguyên văn tại [roadmap-den-2026-12-28.md](lich-su/roadmap-den-2026-12-28.md).
 
-**Cập nhật:** 2026-12-29 · `origin/main @ efe6c2556` (live `kinhdich.online`).
+**Cập nhật:** 2026-12-29 · Đã gộp `#181..#190` (`main @ 2123d3e6c`); PR tích hợp `agy/wire-m5-m6-live` đang đưa trọn M5–M6 lên live.
 
 ## 🏁 Đích cuối
 1. Mỗi cuốn sách đi hết bookflow 6 bước và có bản PDF trong `docs/PUBLISHING-LEDGER.md`.
@@ -10,34 +10,27 @@
 3. `kinhdich.online` chạy ổn định trên máy chủ: cổng xanh mới deploy, có số đo, có cách lùi phiên bản.
 
 ## ✅ Mốc lớn đã xong (gần đây)
-- [x] **Mốc 2+3 & `W06-MOC3` (`#170..#180`, live `efe6c2556`):** nối đủ `12/12` phái `chart_facts_*`, API tìm 4 cột (`total_corpus=560`), sơ đồ tranh biện `392/392` cạnh, xuất PDF có disk-cache dùng chung worker, nâng kho lên **`135/135` Kim Cương**, `197` thẻ.
-- [x] **Tháp Đồng Nguyên 12 Tầng × Vòng 12 Góc (`#161..#168`, `DA_DO`, [ADR-0048](decisions/0048-thap-12-tang-vong-12-goc-va-cam-viet-tay-tung-sach.md)).**
-- [x] **Hành trình khách hàng 3 nấc + Thuần Việt (`#147`, [ADR-0047](decisions/0047-hanh-trinh-khach-hang-ba-nac-va-nap-xu-demo.md)).**
-- [x] **Thư viện, Bàn đọc 5 lớp & bộ nạp `W01..W05` (`#150`, `#151`, `#156`, `#159`, `#168`).**
-- [x] **Tử Vi nền & độ sáng theo sách (`#87..#145`):** năm âm lịch, `khop_la.py`, 12 cung, 134 cách cục Toàn Thư, bảng Tân Biên/Trung Châu, Tứ Trụ hôn nhân nữ (`#145`), tìm giờ sinh lớp 2 (`#142`, `ADR-0045`), lùi giờ 1943–1975 (`#128`, `ADR-0040`).
-- [x] **Bỏ Tailscale khỏi deploy (`ADR-0026`)**, GĐ 1 Ghim nguồn (`#82`), sửa `bien_tap.bo_hoa_la` (`657/6800 → 0/6800`).
+- [x] **Mốc 6A/6B + Mốc 7 Pre-Flight (`#186`):** `adr0002_polyphonic.py` (`135/135` chuyên khảo rõ tác giả & bất đồng), `cjk_search.py` (`raw_text`/`page_start`, chặn Campbell 1931), `export_thiet_ban_gpu_batch.py` (`4.370` dòng, `anomaly: 0`), `funnel_report.py` (`0-PII` *"Khách dừng ở đâu"*), `ONgaySinh.vue` `allowUnknownHour` (`birth_hour_unknown`).
+- [x] **Đăng nhập kiểm sống & đại tu UX 80+ màn sau đăng nhập (`#187`):** diệt `POST /api/yi-hermes/chat` `HTTP 500` (thiếu binary macOS), diệt `GET /api/ai/providers` `HTTP 401` cho user thường, `X-Session-Token` đủ 6 `fetch` ở `MyPublicationsPanel`, nav 3 vai, `DiaBan.vue` Mệnh Bàn Ô Ti Lan + cuộn ngang mobile, `HealthPanel`/`BatTuPanel`/`TuViLaSoPanel` sạch màu tím/xanh dương AI.
+- [x] **Mốc 5 — Mũi A Bát Tự & Hà Lạc (`#188`, `2123d3e6c`):** sửa 5 lỗi toán học (Lập Xuân, 12 canh giờ `khong_gio_sinh.py`, bệnh-thuốc, `21/21` hào đáng vị, sổ đính chính `19` lá cổ `ADR-0002`).
+- [x] **Mốc 5 — Mũi B Tử Vi & Định Giờ Sinh (`#189`):** `hop_hon.py` nối thật `ha_lac` + giảm Dual-Barnum `95,92% → 32,50%`; `ham_so_han.json` đạt `122/122` luật khớp; an Lưu Văn Xương/Khúc & Niên Giải (`ADR-0046`); `tim_gio.py` giảm ECE `0,6232 → 0,1186`.
+- [x] **Kho nghiên cứu 3 viện thực chứng (`#184`, `#185`, `#190`):** Bát Tự (`TN1–TN17`), Tử Vi (`TN1–TN19`), Thiết Bản & Kỳ Môn (`TB1–TB3`, `KM1–KM3`).
+- [x] **Mốc 4 (`#181..#183`):** cổng khóa ngày bản quyền *Campbell 1931* (`locked_clean`), tách `quan_phu`/`quan_phu_bs`, sửa ý `1045654`, chuẩn hóa UI Tống Bản nền.
+- [x] **Mốc 2+3 & `W06-MOC3` (`#170..#180`):** `135/135` Kim Cương, `197` thẻ, `560` từ điển, PDF disk-cache `< 1s`.
 
 ## 🔄 Đang làm — Mốc hiện tại
-- [ ] **Tái kiến tạo giao diện Nho – Đạo – Huyền học phương Đông (`agy/nho-dao-huyen-hoc-ui`):** hợp nhất `:root` cho cả 3 cảnh (`Sơn mài` · `Giấy dó` · `Đài đêm`), mở giao diện Tống bản cho Chủ trang (`isOwner`), diệt lỗi chồng 5 menu điều hướng (`NavDropdown.vue` + `UserBadge.vue`), nâng `LaSoLuoi.vue` thành Bàn cờ Ô Ti Lan, quét sạch màu tím AI / slate / cyan cứng trên các màn chuyên sâu.
-- [ ] **Chất lượng lời luận Tử Vi & Wiki 12 tầng:**
-  - [ ] `"Quan Phù"` hai sao (`官符`/`官府`) + bổ sung hạn Quan Phù vào `ham_so_han.json`.
-  - [ ] Siết lưới `bien_tap.cau_hop` cho câu «Toàn Thư» bản dịch chữ Hán + sửa ý `1045654`.
-  - [ ] An thêm Lưu Xương, Lưu Khúc, Niên Giải; chồng sao lưu đại vận lên năm (`ADR-0046`).
-- [ ] **Nâng cấp kho tri thức (`ADR-0004`):** GĐ 2 Tìm chữ Hán (`chunks_v2`, `passages`, `tabular_verses`); việc GPU `#133/#134` (286 đoạn Tử Vi còn tồn) chờ điều phối `.131`.
-- [ ] **Thiết Bản & Sách xuất bản:** 4.361 câu chưa dịch + bảng tuổi lệch ~1/3; gộp 12 mục trùng danh mục sách; kiểm bản quyền `Campbell 1931` (`#30`).
+- [ ] **Tích hợp M5–M6 lên live (`agy/wire-m5-m6-live`):** nối `POST /api/bat-tu/khong-gio-sinh` (kèm sửa `doi_gio.mui_dung` cho `1960-06-05` `Etc/GMT-7`) & nút `"Không rõ giờ sinh? Xem 12 canh giờ"` trong `BatTuPanel.vue`, gắn `Adr0002PolyphonicCard.vue` vào `WikiChuyenKhao12Phai.vue` & `BatTuPanel.vue`, thêm 2 tệp test M5 (`test_m5_bat_tu_ha_lac_fixes.py`, `test_m5_tu_vi_fixes.py`) vào `tests/gate_files.txt` (`EXPECTED_FILES=238`; giữ riêng `tests/thiet_ban_ky_mon_lab/*` vì `gate.sh` khóa mẫu `tests/test_*.py` và cấm `pytest.skip` khi thiếu `wiki.sqlite3`), dọn 2 liên kết tệp tạm cục bộ trong `#190`, deploy live `https://kinhdich.online` & kiểm sống bằng tài khoản `user`.
 
 ## 🔴 Chờ CEO (Đèn Đỏ)
 - [ ] Bật cổng nạp xu thật (`payOS`/`SePay`) & thử giao dịch `10.000đ`.
 - [ ] Nhập khóa API máy viết riêng (Gemini / DeepSeek / MiniMax) ở Cài đặt.
-- [ ] Chốt xử lý `26` luật `Tân Biên` (`tuan_khong`/`triet_khong` có câu `benh_nang`).
-- [ ] Gửi link cho ~10 người quen đọc bảng "Khách dừng ở đâu".
-- [ ] Quyết định lộ trình hạ tầng Postgres/RLS (`#41`) và chọn sách vẽ hình/tách ý kế tiếp (`#61`).
+- [ ] Chốt xử lý `26` luật `Tân Biên` (`benh_nang`; mặc định đang bật khung hiển thị an toàn ADR-0002 ở `/api/wiki-12-tang/adr0002/tan-bien-guard`).
+- [ ] Gửi link cho ~10 người quen đọc báo cáo `0-PII` `/api/admin/buoc/report`.
+- [ ] Quyết định lộ trình Postgres/RLS (`#41`) và chọn sách kế tiếp (`#61`).
 
-## ⏭️ Sắp tới (theo thứ tự — gồm bàn giao `yi-tu-vi` Đợt 5)
-1. **Rà soát 4 phát hiện Đợt 5 từ `yi-tu-vi`:**
-   - Giải mã `toan_thu_q3:10102` (*Hỏa–Linh đồng cung*: `0/1.440` Trung Châu/Toàn Thư vs `120/1.440 = 8,33%` lối sách Việt/Tân Biên).
-   - Soát `7` luật `0`-hit trong `data/tu_vi/ham_so_han.json` (`30008, 30009, 30046, 30084, 30089, 30094, 30117`).
-   - Giảm Dual Barnum `95,92%` & nối thật điểm `ha_lac` (hiện hằng `50`) trong `engine/tu_vi/hop_hon.py`.
-   - Ghi rõ giới hạn `1,585 bits` của phương pháp đỉnh đầu 3 nhóm trong `engine/gio_sinh/tim_gio.py`.
-2. Triển khai `"Quan Phù"` hai sao, ý `1045654` và `bien_tap.cau_hop`.
-3. Kiểm chéo khác họ mô hình cho 144 thẻ `W01..W04` & dọn `falseFriendVi` chéo đợt (`corpus_waves.py`).
+## ⏭️ Sắp tới (Ưu tiên đợt sau — phát hiện từ `#190` & kiểm toán `#188`)
+1. **2 lỗi P0 trong `engine/ky_mon/` (từ PR `#190` `KM2`):**
+   - `engine/ky_mon/cast.py:227`: `"Phi Điểu Trật Huyệt"` gộp cả 6 Lục Nghi thay vì `丙 + 戊` → phóng đại **`5,93×`** (`53,04%` vs `8,94%` thật, gắn nhầm `"Đại cát"` cho `4.410/10.000` bàn).
+   - `engine/ky_mon/personal_reading.py`: **`10/26` insight bắn cứng `100,0%`** do rò rỉ dữ liệu mẫu `1988`.
+2. **Thiết Bản GPU `0đ`:** chạy lô `scripts/export_thiet_ban_gpu_batch.py` (`4.370` câu chưa dịch, `0` anomaly) trên trạm GPU `0đ`.
+3. **Tinh chỉnh P2 từ kiểm toán `#188`:** `gieo_duyen.py:82` (`"2024-02-04 08:00"` dấu cách & chỉ ngày không gán `T12:00`), `bat_trach_compat_score` cân bằng theo `trung_cung_mode`, `benh_thuoc_detector.py:137` lời gợi ý nhánh `has_thuc_che_sat`, `menh_hop_cach.py:361` đối chiếu Bảng 16; đồng bộ `12` mục trùng nếu còn trên DB VPS; kiểm chéo khác họ mô hình cho 144 thẻ `W01..W04`.

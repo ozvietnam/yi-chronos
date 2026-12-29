@@ -1,6 +1,6 @@
 # Giải Phẫu Thực Chứng Thiết Bản Thần Số (`18.767` Điều Văn, Hàm Nén Thông Tin & Bí Ẩn `"Bảng Tuổi Lệch ~1/3"`)
 
-> **Nguồn số liệu tái lập:** [so-lieu-thiet-ban.json](file:///tmp/yi-wt-mui2-thiet-ban-ky-mon/docs/nghien-cuu-thiet-ban-ky-mon/so-lieu-thiet-ban.json) (`SEED = 20270103`, `MC_PERMS = 20.000`, đọc chỉ-đọc `?mode=ro` trên `data/yi_wiki/wiki.sqlite3`, chạy hết `1,11` giây).  
+> **Nguồn số liệu tái lập:** [so-lieu-thiet-ban.json](so-lieu-thiet-ban.json) (`SEED = 20270103`, `MC_PERMS = 20.000`, đọc chỉ-đọc `?mode=ro` trên `data/yi_wiki/wiki.sqlite3`, chạy hết `1,11` giây).  
 > **Kỷ luật học thuật:** Tuân thủ `ADR-0002` (không sửa sách gốc) và `Iron Rule #4/#6/#8/#9` (đọc đồng dạng, bác bỏ thẳng **BÁC BỎ** khi kiểm định thống kê thất bại).
 
 ---

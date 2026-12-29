@@ -571,4 +571,56 @@ describe("WikiChuyenKhao12Phai.vue", () => {
       URL.revokeObjectURL = origRevokeObjectURL;
     }
   });
+
+  it("gắn Adr0002PolyphonicCard khi chuyên khảo có adr0002_context và giữ sạch màu tím AI", async () => {
+    const detailWithAdr = {
+      ...MOCK_DETAIL,
+      adr0002_context: {
+        policy: "ADR-0002",
+        base_rate: { base_rate_pct: 28.4, band: "thuong_gap", label_vi: "Thường gặp", range_label: "10–35%", guidance_vi: "Đọc song song bối cảnh." },
+        has_divergence: true,
+        da_thanh_truong_phai: [
+          {
+            claim_id: "adr-c1",
+            school: "bat_tu",
+            school_label_vi: "Bát Tự",
+            author_vi: "Nhậm Thiết Tiều",
+            era_vi: "Thanh",
+            statement_vi: "Phân biệt rõ khí thế cực biên.",
+            source_quote_zh: "能知衰旺之真機",
+            source_urn: "trich-thien-tuy:1",
+            diverges: true,
+          },
+        ],
+        author_respect_note_vi: "Tôn trọng bối cảnh lịch sử tác giả.",
+      },
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url) => {
+        const u = String(url);
+        if (u.endsWith("/overview")) return { ok: true, json: async () => MOCK_OVERVIEW };
+        if (u.includes("/debate-graph")) return { ok: true, json: async () => ({ claims: [], edges: [], citations: [] }) };
+        if (u.includes("/monographs/")) return { ok: true, json: async () => detailWithAdr };
+        if (u.endsWith("/simulate-route")) return { ok: true, json: async () => ({ tier: "TIER_1_12STRATA", tier1_cards: [], retired_atom_ids: [] }) };
+        return { ok: false, status: 404 };
+      }),
+    );
+
+    app = createApp(WikiChuyenKhao12Phai);
+    app.mount(host);
+    await flush();
+
+    const adrCard = host.querySelector("section.adr-card");
+    expect(adrCard).not.toBeNull();
+    expect(adrCard.getAttribute("aria-label")).toBe("Đối chiếu trường phái và tỷ lệ nền");
+    expect(adrCard.textContent).toContain("Thường gặp");
+    expect(adrCard.textContent).toContain("28.4%");
+    expect(adrCard.textContent).toContain("Nhậm Thiết Tiều");
+    expect(adrCard.textContent).toContain("能知衰旺之真機");
+
+    const src = readFileSync(join(HERE, "Adr0002PolyphonicCard.vue"), "utf8");
+    expect(src).not.toMatch(/#(?:7b5ea7|8b5cf6|a855f7|9333ea|6366f1|4f46e5|3b82f6|60a5fa)/i);
+    expect(src).not.toContain("transition: all");
+  });
 });

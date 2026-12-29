@@ -337,3 +337,52 @@ def test_dinh_chinh_19_la_co_registry_and_loader():
     # 86 lá chuẩn DUNG_THAN trong vi_du_trich_thien_tuy đều hợp lệ 100%.
     for _page, bt, _el in TTT_DUNG_THAN_86:
         assert chan_doan_la_co(bt)["valid"] is True
+
+
+def test_api_khong_gio_sinh_endpoint_and_validation():
+    """Cổng POST /api/bat-tu/khong-gio-sinh trả 12 canh giờ + Lõi bất biến + entropy, chặn ngày sai."""
+    from fastapi.testclient import TestClient
+    from api.main import app
+
+    client = TestClient(app)
+    res = client.post(
+        "/api/bat-tu/khong-gio-sinh",
+        json={"birth_date": "1990-03-14", "gender": "nam", "include_ha_lac": True},
+    )
+    assert res.status_code == 200, res.text
+    body = res.json()
+    assert body["n_hours_scanned"] == 12
+    assert len(body["hourly_details"]) == 12
+    assert body["invariant_pillars"]["day"]["is_invariant"] is True
+    assert body["dung_than_distribution"]["entropy_bits"] >= 0.0
+    assert "ha_lac_distribution" in body
+    assert "12:00 Ngọ" in body["naive_noon_warning"]
+
+    # Giai đoạn 1943–1975: đồng bộ tuyệt đối `doi_gio.gio_chuan` cho cả Asia/Ho_Chi_Minh, Etc/GMT-7 và Etc/GMT-8.
+    # Mang Chủng 1960 rơi 1960-06-05T23:48+07:00 (= 1960-06-06T00:48+08:00).
+    for tz, d_jie, d_clean in (
+        ("Asia/Ho_Chi_Minh", "1960-06-05", "1960-06-06"),
+        ("Etc/GMT-7", "1960-06-05", "1960-06-06"),
+        ("Etc/GMT-8", "1960-06-06", "1960-06-05"),
+    ):
+        r_jie = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": d_jie, "gender": "nữ", "timezone": tz, "include_ha_lac": False})
+        assert r_jie.status_code == 200, r_jie.text
+        assert r_jie.json()["invariant_pillars"]["month"]["exact_jie_transition_in_day"] is True, (tz, d_jie)
+        assert r_jie.json()["invariant_pillars"]["month"]["is_invariant"] is False, (tz, d_jie)
+
+        r_clean = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": d_clean, "gender": "nữ", "timezone": tz, "include_ha_lac": False})
+        assert r_clean.status_code == 200, r_clean.text
+        assert r_clean.json()["invariant_pillars"]["month"]["exact_jie_transition_in_day"] is False, (tz, d_clean)
+        assert r_clean.json()["invariant_pillars"]["month"]["is_invariant"] is True, (tz, d_clean)
+
+    bad = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "1990/03/14", "gender": "nam"})
+    assert bad.status_code == 400
+    bad_trail = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "1990-03-14abc", "gender": "nam"})
+    assert bad_trail.status_code == 400
+    bad_year_low = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "0001-01-01", "gender": "nam"})
+    assert bad_year_low.status_code == 400
+    bad_year_high = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "9999-12-31", "gender": "nam"})
+    assert bad_year_high.status_code == 400
+    bad_tz = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "1990-03-14", "gender": "nam", "timezone": "Mars/Olympus"})
+    assert bad_tz.status_code == 400
+

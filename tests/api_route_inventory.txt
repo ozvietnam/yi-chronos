@@ -100,6 +100,7 @@ POST /api/bat-tu/compatible-years
 GET /api/bat-tu/glossary
 GET /api/bat-tu/glossary/{key}
 POST /api/bat-tu/hon-nhan
+POST /api/bat-tu/khong-gio-sinh
 POST /api/bat-tu/luan-giai
 POST /api/bat-tu/luan-giai-soi-nhieu-sach
 POST /api/bat-tu/luc-than
