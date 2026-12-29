@@ -20,13 +20,14 @@ import re
 import sqlite3
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "yi_wiki" / "wiki.sqlite3"
 CORPUS = "thiet-ban-than-so"
 
 _AGE_NUM_RE = re.compile(r"\d+")
-_SUSPICIOUS_MARK_RE = re.compile(r"[^\d,\s\-–~/;:.()歲岁虛虚實实上下半初十廿卅元百]")
+_SUSPICIOUS_MARK_RE = re.compile(r"[^\d,，、\s\-–—~/;；:.()（）歲岁虛虚實实上下半初十廿卅元百]")
 _CAMPBELL_RE = re.compile(r"campbell|your[-_ ]days[-_ ]are[-_ ]numbered", re.IGNORECASE)
 
 
@@ -64,7 +65,8 @@ def export_batch(
     if not target_db.is_file():
         raise FileNotFoundError(f"Không tìm thấy tệp SQLite: {target_db}")
 
-    conn = sqlite3.connect(f"file:{target_db.resolve()}?mode=ro", uri=True, timeout=5.0)
+    uri = f"file:{quote(str(target_db.resolve()), safe='/')}?mode=ro"
+    conn = sqlite3.connect(uri, uri=True, timeout=5.0)
     conn.row_factory = sqlite3.Row
     try:
         total_rows = int(
@@ -101,7 +103,10 @@ def export_batch(
 
     for r in rows:
         zh = str(r["zh"] or "").strip()
-        if _CAMPBELL_RE.search(zh):
+        if any(
+            _CAMPBELL_RE.search(str(val or ""))
+            for val in (corpus, r["volume"], r["age_marks_raw"], zh)
+        ):
             continue
         age_check = audit_age_marks(r["age_marks_raw"])
         age_stats[age_check["status"]] += 1

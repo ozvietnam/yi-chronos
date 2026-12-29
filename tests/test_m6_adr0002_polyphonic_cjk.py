@@ -24,10 +24,9 @@ def _make_sample_wiki_db(db_path: Path) -> Path:
         """
         CREATE TABLE passages (
             passage_id INTEGER PRIMARY KEY,
-            book_corpus_id TEXT,
-            page_pdf INTEGER,
-            content TEXT,
-            vi TEXT
+            corpus_id TEXT,
+            page_start INTEGER,
+            raw_text TEXT
         )
         """
     )
@@ -47,10 +46,10 @@ def _make_sample_wiki_db(db_path: Path) -> Path:
         """
     )
     conn.executemany(
-        "INSERT INTO passages (book_corpus_id, page_pdf, content, vi) VALUES (?, ?, ?, ?)",
+        "INSERT INTO passages (corpus_id, page_start, raw_text) VALUES (?, ?, ?)",
         [
-            ("trich-thien-tuy", 12, "用神者，八字之樞紐也。", "Dụng Thần là then chốt của Bát Tự."),
-            ("campbell-your-days-are-numbered", 1, "用神 Campbell blocked quote", "Blocked"),
+            ("trich-thien-tuy", 12, "用神者，八字之樞紐也。"),
+            ("campbell-your-days-are-numbered", 1, "用神 Campbell blocked quote"),
         ],
     )
     conn.executemany(
@@ -60,7 +59,7 @@ def _make_sample_wiki_db(db_path: Path) -> Path:
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         """,
         [
-            ("thiet-ban-than-so", 1001, "子集", 3, "乾坤定矣，用神乃明。", "Càn Khôn đã định.", "15, 25, 35", "vi-tri-2"),
+            ("thiet-ban-than-so", 1001, "子集", 3, "乾坤定矣，用神乃明。", "Càn Khôn đã định.", "15，25，35", "vi-tri-2"),
             ("thiet-ban-than-so", 1002, "子集", 4, "歲逢寅卯，用神得地。", "", "40, 20", "vi-tri-1"),
             ("thiet-ban-than-so", 1003, "子集", 5, "春木向榮，宜順不宜逆。", "   ", "999", "vi-tri-2"),
             ("thiet-ban-than-so", 1004, "子集", 6, "Campbell 1931 leaked", "", "20", "vi-tri-2"),
@@ -81,14 +80,22 @@ def test_adr0002_classify_base_rate_bands():
 
 
 def test_adr0002_polyphonic_extracts_public_domain_voices():
-    res = adr0002_polyphonic.list_polyphonic_topics(limit=10)
+    res = adr0002_polyphonic.list_polyphonic_topics(limit=150)
     assert res["policy"] == "ADR-0002"
     assert res["total"] > 0
+    assert res["total_divergent"] > 50
     first = res["items"][0]
     assert "base_rate" in first
     assert "da_thanh_truong_phai" in first
     assert isinstance(first["da_thanh_truong_phai"], list)
+    authors = [v["author_vi"] for it in res["items"] for v in it["da_thanh_truong_phai"]]
+    assert any(a and a != "Cổ thư khuyết danh" for a in authors)
     assert "campbell" not in json.dumps(res, ensure_ascii=False).lower()
+
+
+def test_export_thiet_ban_audit_accepts_fullwidth_comma():
+    assert tb_export.audit_age_marks("51，52")["status"] == "ok"
+    assert tb_export.audit_age_marks("17，18、20")["status"] == "ok"
 
 
 def test_adr0002_tan_bien_benh_nang_guard_uses_real_file():
@@ -235,3 +242,11 @@ def test_api_routes_m6_and_m7_preflight(tmp_path: Path, monkeypatch):
     assert r_funnel.status_code == 200
     assert r_funnel.json()["policy"] == "0-PII"
     assert r_funnel.json()["tong_luot_mo_trang"] == 10
+
+
+def test_admin_funnel_report_blocks_unauthenticated():
+    app = FastAPI()
+    app.include_router(api_buoc_di.router)
+    client = TestClient(app)
+    r = client.get("/api/admin/buoc/report?so_ngay=30")
+    assert r.status_code in (401, 403)

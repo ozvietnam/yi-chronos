@@ -19,6 +19,7 @@ import sqlite3
 import unicodedata
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from engine.yi_wiki.strata12_research import search_lexicon_4col
 
@@ -34,9 +35,14 @@ _CAMPBELL_RE = re.compile(r"campbell|your[-_ ]days[-_ ]are[-_ ]numbered", re.IGN
 def _open_ro_db(db_path: Path) -> sqlite3.Connection | None:
     if not db_path.is_file():
         return None
-    conn = sqlite3.connect(f"file:{db_path.resolve()}?mode=ro", uri=True, timeout=5.0)
+    uri = f"file:{quote(str(db_path.resolve()), safe='/')}?mode=ro"
+    conn = sqlite3.connect(uri, uri=True, timeout=5.0)
     conn.row_factory = sqlite3.Row
     return conn
+
+
+def _escape_like(value: str) -> str:
+    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 
 def _table_exists(conn: sqlite3.Connection, table_name: str) -> bool:
@@ -65,12 +71,12 @@ def _search_passages(
     if not _table_exists(conn, "passages"):
         return False, []
     cols = _table_columns(conn, "passages")
-    text_col = next((c for c in ("content", "text", "zh", "body") if c in cols), None)
+    text_col = next((c for c in ("raw_text", "content", "text", "zh", "body") if c in cols), None)
     if text_col is None:
         return False, []
     id_col = next((c for c in ("passage_id", "id") if c in cols), "rowid")
     book_col = next((c for c in ("book_corpus_id", "book_id", "corpus_id", "source") if c in cols), None)
-    page_col = next((c for c in ("page_pdf", "page", "page_no") if c in cols), None)
+    page_col = next((c for c in ("page_start", "page_pdf", "page", "page_no") if c in cols), None)
     vi_col = next((c for c in ("vi", "translation_vi", "text_vi") if c in cols), None)
 
     select_parts = [f"{id_col} AS ref_id", f"{text_col} AS text_raw"]
@@ -78,18 +84,18 @@ def _search_passages(
     select_parts.append(f"{page_col} AS page_ref" if page_col else "NULL AS page_ref")
     select_parts.append(f"{vi_col} AS vi_raw" if vi_col else "'' AS vi_raw")
 
-    like = f"%{query}%"
+    like = f"%{_escape_like(query)}%"
     if vi_col and vi_col != text_col:
         sql = (
             f"SELECT {', '.join(select_parts)} FROM passages "
-            f"WHERE {text_col} LIKE ? OR {vi_col} LIKE ? "
+            f"WHERE {text_col} LIKE ? ESCAPE '\\' OR {vi_col} LIKE ? ESCAPE '\\' "
             f"LIMIT ?"
         )
         rows = conn.execute(sql, (like, like, limit * 2)).fetchall()
     else:
         sql = (
             f"SELECT {', '.join(select_parts)} FROM passages "
-            f"WHERE {text_col} LIKE ? "
+            f"WHERE {text_col} LIKE ? ESCAPE '\\' "
             f"LIMIT ?"
         )
         rows = conn.execute(sql, (like, limit * 2)).fetchall()
@@ -129,7 +135,7 @@ def _search_tabular_verses(
         return False, []
     has_cjk = bool(_CJK_RE.search(query))
     has_vi = "vi" in cols
-    like = f"%{query}%"
+    like = f"%{_escape_like(query)}%"
 
     order_col = "seq_no" if "seq_no" in cols else "rowid"
     corpus_expr = "book_corpus_id" if "book_corpus_id" in cols else "''"
@@ -142,14 +148,14 @@ def _search_tabular_verses(
         sql = (
             f"SELECT {corpus_expr} AS book_ref, {seq_expr} AS seq_no, {vol_expr} AS volume, "
             f"{page_expr} AS page_pdf, zh, {vi_expr} AS vi "
-            f"FROM tabular_verses WHERE zh LIKE ? ORDER BY {order_col} LIMIT ?"
+            f"FROM tabular_verses WHERE zh LIKE ? ESCAPE '\\' ORDER BY {order_col} LIMIT ?"
         )
         rows = conn.execute(sql, (like, limit * 2)).fetchall()
     else:
         sql = (
             f"SELECT {corpus_expr} AS book_ref, {seq_expr} AS seq_no, {vol_expr} AS volume, "
             f"{page_expr} AS page_pdf, zh, {vi_expr} AS vi "
-            f"FROM tabular_verses WHERE vi LIKE ? OR zh LIKE ? ORDER BY {order_col} LIMIT ?"
+            f"FROM tabular_verses WHERE vi LIKE ? ESCAPE '\\' OR zh LIKE ? ESCAPE '\\' ORDER BY {order_col} LIMIT ?"
         )
         rows = conn.execute(sql, (like, like, limit * 2)).fetchall()
 

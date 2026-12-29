@@ -10,6 +10,7 @@ Nguyên tắc ADR-0002:
 """
 from __future__ import annotations
 
+import copy
 import json
 import re
 from functools import lru_cache
@@ -53,13 +54,18 @@ ADR0002_AUTHOR_RESPECT_NOTE_VI = (
 # Ngưỡng tỷ lệ nền tham chiếu theo loại cấu trúc / số lượng điều kiện kích hoạt khi chưa có đo trực tiếp.
 _DISCRETE_EDGE_WEIGHTS: Mapping[str, str] = {
     "contradicts": "mau_thuan",
+    "opposes": "phan_bien",
     "refutes": "phan_bien",
     "qualifies": "dieu_kien_hoa",
     "reverses": "dao_chieu",
+    "reverses_under": "dao_chieu_theo_dieu_kien",
     "narrows": "thu_hep",
     "supports": "dong_thuan",
     "extends": "mo_rong",
 }
+_DIVERGENT_RELATIONS = frozenset(
+    {"contradicts", "opposes", "refutes", "reverses", "reverses_under", "qualifies"}
+)
 
 
 def _is_public_domain_record(record: Mapping[str, Any]) -> bool:
@@ -120,7 +126,12 @@ def _estimate_monograph_base_rate_pct(mono: Mapping[str, Any]) -> float | None:
 def _build_polyphonic_voices(mono: Mapping[str, Any]) -> tuple[list[dict[str, Any]], bool]:
     """Rút khung Đối chiếu Đa Thanh (`da_thanh_truong_phai`) từ `discourse_claims`, `discourse_edges` và `author_context`."""
     author_ctx = mono.get("author_context") if isinstance(mono.get("author_context"), Mapping) else {}
-    default_author = str(author_ctx.get("author_vi") or author_ctx.get("author") or "").strip()
+    default_author = str(
+        author_ctx.get("authors_vi")
+        or author_ctx.get("author_vi")
+        or author_ctx.get("author")
+        or ""
+    ).strip()
     default_era = str(author_ctx.get("era_vi") or author_ctx.get("era") or "").strip()
     default_school = str(mono.get("school") or "").strip()
     default_school_label = str(mono.get("school_label_vi") or default_school).strip()
@@ -137,7 +148,7 @@ def _build_polyphonic_voices(mono: Mapping[str, Any]) -> tuple[list[dict[str, An
             cid = str(e.get(key) or "").strip()
             if cid:
                 edge_relations.setdefault(cid, []).append(rel_vi)
-                if rel_raw in ("contradicts", "refutes", "reverses", "qualifies"):
+                if rel_raw in _DIVERGENT_RELATIONS:
                     divergent_ids.add(cid)
 
     voices: list[dict[str, Any]] = []
@@ -152,7 +163,7 @@ def _build_polyphonic_voices(mono: Mapping[str, Any]) -> tuple[list[dict[str, An
                 "claim_id": cid,
                 "school": school,
                 "school_label_vi": default_school_label if school == default_school else school,
-                "author_vi": str(clm.get("author_vi") or default_author or "Cổ thư khuyết danh").strip(),
+                "author_vi": str(clm.get("authors_vi") or clm.get("author_vi") or default_author or "Cổ thư khuyết danh").strip(),
                 "era_vi": str(clm.get("era_vi") or default_era).strip(),
                 "claim_type": str(clm.get("claim_type") or "nhan_dinh").strip(),
                 "statement_vi": str(clm.get("statement_vi") or "").strip(),
@@ -318,4 +329,4 @@ def get_tan_bien_benh_nang_guard(path: Path | None = None) -> dict[str, Any]:
             ),
         }
     st = target.stat()
-    return dict(_load_tan_bien_benh_nang_guard(str(target), st.st_mtime_ns, st.st_size))
+    return copy.deepcopy(_load_tan_bien_benh_nang_guard(str(target), st.st_mtime_ns, st.st_size))

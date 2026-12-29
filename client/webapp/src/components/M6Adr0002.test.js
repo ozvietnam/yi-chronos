@@ -32,6 +32,7 @@ describe("ONgaySinh — chế độ Không rõ giờ sinh (Mốc 6A)", () => {
     const emittedErrors = [];
     app = createApp(ONgaySinh, {
       modelValue: "",
+      allowUnknownHour: true,
       "onUpdate:modelValue": (v) => emittedVals.push(v),
       "onHour-unknown": (f) => emittedFlags.push(f),
       onLoi: (e) => emittedErrors.push(e),
@@ -57,7 +58,7 @@ describe("ONgaySinh — chế độ Không rõ giờ sinh (Mốc 6A)", () => {
 
     expect(emittedFlags.at(-1)).toBe(true);
     expect(emittedErrors.at(-1)).toBe("");
-    expect(emittedVals.at(-1)).toBe("1990-03-14T12:00");
+    expect(emittedVals.at(-1)).toBe("1990-03-14");
     expect(host.querySelector('select[aria-label="Giờ sinh"]').disabled).toBe(true);
   });
 });

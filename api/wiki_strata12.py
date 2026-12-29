@@ -13,7 +13,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
 from engine.yi_wiki.adr0002_polyphonic import (
-    build_adr0002_context_for_monograph,
+    get_monograph_adr0002_context,
     get_tan_bien_benh_nang_guard,
     list_polyphonic_topics,
 )
@@ -102,11 +102,16 @@ def get_wiki_12_tang_overview() -> dict[str, Any]:
 
 @router.get("/monographs/{slug}")
 def get_wiki_12_tang_monograph(slug: str) -> dict[str, Any]:
-    """Chi tiết 12 tầng của 1 chuyên khảo + bảng chiếu đồng nguyên 12 phái + bối cảnh Đa Thanh ADR-0002."""
+    """Chi tiết 12 tầng của 1 chuyên khảo + bảng chiếu đồng nguyên 12 phái + bối cảnh Đa Thanh."""
     detail = get_monograph_detail(slug)
     if detail is None:
         raise HTTPException(status_code=404, detail=f"Không tìm thấy chuyên khảo: {slug}")
-    detail["adr0002_context"] = build_adr0002_context_for_monograph(detail)
+    try:
+        adr_ctx = get_monograph_adr0002_context(slug)
+    except PermissionError:
+        adr_ctx = None
+    if adr_ctx is not None:
+        detail["adr0002_context"] = adr_ctx
     return detail
 
 

@@ -10,6 +10,7 @@ import { computed, reactive, ref, watch } from "vue";
 const props = defineProps({
   modelValue: { type: String, default: "" },
   birthHourUnknown: { type: Boolean, default: false },
+  allowUnknownHour: { type: Boolean, default: false },
 });
 const emit = defineEmits(["update:modelValue", "loi", "ngay", "update:birthHourUnknown", "hour-unknown"]);
 
@@ -144,7 +145,7 @@ const loi = computed(() => {
 
 const giaTri = computed(() => {
   if (loi.value) return "";
-  if (khongRoGio.value) return `${ngayChuan.value}T12:00`;
+  if (khongRoGio.value) return ngayChuan.value; // KHÔNG bịa giờ Ngọ T12:00 — chỉ phát ngày YYYY-MM-DD kèm cờ birth_hour_unknown=true
   return `${ngayChuan.value}T${hai(o.h)}:${hai(o.p)}`;
 });
 
@@ -199,11 +200,11 @@ const ngayMax = computed(() => (loaiLich.value === "lunar" ? 30 : 31));
       <label :class="{ 'ons-disabled': khongRoGio }">Phút<select v-model="o.p" :disabled="khongRoGio" aria-label="Phút sinh"><option v-for="n in [...phutLe, ...Array.from({ length: 12 }, (_, i) => i * 5)]" :key="n" :value="String(n)">{{ hai(n) }}</option></select></label>
     </div>
 
-    <label class="ons-no-hour">
+    <label v-if="allowUnknownHour" class="ons-no-hour">
       <input v-model="khongRoGio" type="checkbox" :aria-checked="khongRoGio" />
       <span>Không rõ giờ sinh (chỉ xem lõi bất biến 12 canh giờ)</span>
     </label>
-    <p v-if="khongRoGio" class="ons-info" role="status">
+    <p v-if="allowUnknownHour && khongRoGio" class="ons-info" role="status">
       Đang bật chế độ <b>không rõ giờ sinh</b>: chỉ giữ các yếu tố bất biến qua 12 canh giờ (năm, tháng, ngày); tránh đọc cứng cung phụ thuộc giờ.
     </p>
 

@@ -30,7 +30,7 @@ const bandClass = computed(() => BAND_CLASS[baseRate.value?.band] || "band-chua"
   <section v-if="context" class="adr-card" :class="{ compact }" aria-label="Đối chiếu Đa Thanh ADR-0002">
     <header class="adr-head">
       <div>
-        <span class="adr-kicker">ADR-0002 · Xác suất &amp; Đa Thanh</span>
+        <span class="adr-kicker">Xác suất &amp; Đối chiếu Đa Thanh</span>
         <h4>Đối chiếu trường phái &amp; tỷ lệ nền</h4>
       </div>
       <div v-if="baseRate" class="adr-rate" :class="bandClass">
