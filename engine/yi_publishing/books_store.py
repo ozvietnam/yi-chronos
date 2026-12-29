@@ -183,6 +183,12 @@ class BooksStore:
             books = [b for b in books if not b.get("deleted")]
         return books
 
+    def deduplicated_report(self, *, include_deleted: bool = False) -> dict[str, Any]:
+        """Trả báo cáo khử trùng tất định danh mục sách (không ghi đè books.json)."""
+        from engine.yi_library.unified_catalog import deduplicate_book_catalog
+
+        return deduplicate_book_catalog(self.load_books(include_deleted=include_deleted))
+
     def get_book(self, book_id: str) -> Optional[dict]:
         """Return single book by id, or None."""
         for b in self.load_books(include_deleted=True):

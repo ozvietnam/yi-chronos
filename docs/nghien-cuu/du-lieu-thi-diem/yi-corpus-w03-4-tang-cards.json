@@ -7,7 +7,7 @@
     "totalCards": 36,
     "exactPinnedCount": 36,
     "verifiedCount": 36,
-    "crossFamilyPendingExternalJudgeCount": 36,
+    "crossFamilyPendingExternalJudgeCount": 4,
     "domainsCovered": {
       "cong_viec_quan_tri": 6,
       "khoi_nghiep_tai_chinh": 6,
@@ -74,8 +74,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8",
         "checks": {
@@ -86,6 +86,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành văn bản cổ, không thổi phồng hay đảo chiều ý nghĩa triết lý gốc."
         }
       }
     },
@@ -145,8 +154,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8",
         "checks": {
@@ -157,6 +166,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành với cổ văn, tránh gán ghép tiên tri hay thổi phồng vô căn cứ."
         }
       }
     },
@@ -216,8 +234,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8",
         "checks": {
@@ -228,6 +246,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành với cổ văn, không thổi phồng hay đảo chiều ý nghĩa."
         }
       }
     },
@@ -287,8 +314,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90%2F%E6%A2%81%E6%83%A0%E7%8E%8B%E4%B8%8A",
         "checks": {
@@ -299,6 +326,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành văn bản cổ và tránh gán ghép tiên tri vô căn cứ."
         }
       }
     },
@@ -357,8 +393,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E7%88%B2%E6%94%BF%E7%AC%AC%E4%BA%8C",
         "checks": {
@@ -369,6 +405,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành với 'không bị giới hạn chức năng', tránh tiên tri thái quá về công nghệ."
         }
       }
     },
@@ -427,8 +472,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E7%88%B2%E6%94%BF%E7%AC%AC%E4%BA%8C",
         "checks": {
@@ -439,6 +484,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành với cổ văn, không thổi phồng hay đảo chiều ý nghĩa."
         }
       }
     },
@@ -509,6 +563,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "fail",
+          "hanziFaithful": false,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải sai chủ thể từ 'độc' (cá nhân) sang 'gia đình', vi phạm nghĩa cổ văn."
         }
       }
     },
@@ -567,8 +630,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90%2F%E6%A2%81%E6%83%A0%E7%8E%8B%E4%B8%8A",
         "checks": {
@@ -579,6 +642,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành với cổ văn về việc mở rộng lòng thương, tránh gán ghép tiên tri."
         }
       }
     },
@@ -637,8 +709,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8",
         "checks": {
@@ -649,6 +721,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành văn bản cổ, tránh gán ghép tiên tri hay thổi phồng vô căn cứ."
         }
       }
     },
@@ -707,8 +788,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8",
         "checks": {
@@ -719,6 +800,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành với ý 'mới mỗi ngày' và ví dụ thực tế không thổi phồng."
         }
       }
     },
@@ -777,8 +867,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E4%B8%AD%E5%BA%B8",
         "checks": {
@@ -789,6 +879,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành văn bản cổ và tránh gán ghép tiên tri vô căn cứ."
         }
       }
     },
@@ -847,8 +946,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E%2F%E7%88%B2%E6%94%BF%E7%AC%AC%E4%BA%8C",
         "checks": {
@@ -859,6 +958,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành văn bản cổ, tránh gán ghép tiên tri hay thổi phồng vô căn cứ."
         }
       }
     },
@@ -917,8 +1025,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89",
         "sourceOcrNote": "Nguyên văn zh.wikisource.org in '而甩者三' [sic: OCR sai từ '而用者三']; giữ nguyên văn để khớp SHA/offset gốc.",
@@ -930,6 +1038,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành với văn bản cổ về nguyên tắc 'chừa một' và tránh thổi phồng tiên tri."
         }
       }
     },
@@ -988,8 +1105,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89",
         "checks": {
@@ -1000,6 +1117,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành với nguyên lý 'bất biến để có thể biến', tránh gán ghép tiên tri."
         }
       }
     },
@@ -1058,8 +1184,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89",
         "checks": {
@@ -1070,6 +1196,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành văn bản cổ về sự che mờ của chi tiết so với vĩ mô mà không thổi phồng."
         }
       }
     },
@@ -1128,8 +1263,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
         "checks": {
@@ -1140,6 +1275,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành với văn bản cổ về bốn mùa sinh trưởng và không thổi phồng tiên tri."
         }
       }
     },
@@ -1198,8 +1342,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C",
         "checks": {
@@ -1210,6 +1354,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành văn bản cổ, không thổi phồng hay đảo chiều ý nghĩa."
         }
       }
     },
@@ -1268,8 +1421,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89",
         "checks": {
@@ -1280,6 +1433,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành với cổ văn, tránh thổi phồng, ví dụ thực tế phù hợp."
         }
       }
     },
@@ -1339,8 +1501,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C",
         "checks": {
@@ -1351,6 +1513,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành với cổ văn, loại bỏ bối cảnh phong kiến mà giữ nguyên ý phân vai rõ ràng."
         }
       }
     },
@@ -1409,8 +1580,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
         "checks": {
@@ -1421,6 +1592,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành văn bản cổ, tránh thổi phồng tiên tri."
         }
       }
     },
@@ -1479,8 +1659,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
         "checks": {
@@ -1491,6 +1671,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành văn bản cổ về động-tĩnh mà không thổi phồng tiên tri hay gán ghép sai lệch."
         }
       }
     },
@@ -1548,8 +1737,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C",
         "checks": {
@@ -1560,6 +1749,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành với cổ văn về biến đổi tự nhiên, tránh tiên tri hay thổi phồng."
         }
       }
     },
@@ -1630,6 +1828,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "warn",
+          "hanziFaithful": false,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải hiện đại bỏ sót 'tính mệnh' và thay đổi cấu trúc ba chiều của nguyên bản."
         }
       }
     },
@@ -1688,8 +1895,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%89",
         "checks": {
@@ -1700,6 +1907,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành văn bản cổ, tránh thổi phồng tiên tri."
         }
       }
     },
@@ -1758,8 +1974,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89",
         "checks": {
@@ -1770,6 +1986,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành văn bản cổ, cảnh báo rủi ro khi vượt quá giới hạn mà không thổi phồng."
         }
       }
     },
@@ -1828,8 +2053,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89",
         "checks": {
@@ -1840,6 +2065,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành văn bản cổ, phân biệt rõ mất do ngoại và nội mà không thổi phồng."
         }
       }
     },
@@ -1898,8 +2132,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89",
         "checks": {
@@ -1910,6 +2144,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành văn bản cổ, không thổi phồng tiên tri hay đảo chiều ý nghĩa."
         }
       }
     },
@@ -1980,6 +2223,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "fail",
+          "hanziFaithful": false,
+          "anachronisticHype": true,
+          "reasonVi": "Diễn giải sai nghĩa cổ văn về 'đói tài' và gán ghép hiện đại không phù hợp ngữ cảnh."
         }
       }
     },
@@ -2050,6 +2302,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "warn",
+          "hanziFaithful": false,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải hiện đại sai lệch: thẻ gốc nói về sao (thiên văn) còn hiện đại lại nói về tính cách làm việc."
         }
       }
     },
@@ -2108,8 +2369,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E5%85%AD",
         "checks": {
@@ -2120,6 +2381,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành văn bản cổ, tránh gán ghép tiên tri vô căn cứ."
         }
       }
     },
@@ -2178,8 +2448,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C",
         "checks": {
@@ -2190,6 +2460,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành với cổ văn về sự hòa hợp tự nhiên, tránh gán ghép tiên tri hay thổi phồng."
         }
       }
     },
@@ -2248,8 +2527,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C",
         "checks": {
@@ -2260,6 +2539,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành với cổ văn về tích tụ mâu thuẫn nhỏ và chủ động đối thoại."
         }
       }
     },
@@ -2318,8 +2606,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C",
         "checks": {
@@ -2330,6 +2618,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành ý nghĩa chu kỳ tự nhiên, tránh gán ghép tiên tri hay thổi phồng vô căn cứ."
         }
       }
     },
@@ -2388,8 +2685,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C",
         "checks": {
@@ -2400,6 +2697,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành với 'trung hòa' cổ văn, tránh thổi phồng tiên tri."
         }
       }
     },
@@ -2458,8 +2764,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89",
         "checks": {
@@ -2470,6 +2776,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành văn bản cổ, tránh gán ghép tiên tri hay thổi phồng vô căn cứ."
         }
       }
     },
@@ -2528,8 +2843,8 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C",
         "checks": {
@@ -2540,6 +2855,15 @@
           "theDungOk": true,
           "nonFatalisticOk": true,
           "modernContextOk": true
+        },
+        "externalCrossFamilyJudge": {
+          "model": "gpu-5060/qwen3.5:9b",
+          "family": "alibaba-qwen",
+          "auditedAt": "2026-12-29",
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành với văn bản cổ và tránh gán ghép tiên tri vô căn cứ."
         }
       }
     }
