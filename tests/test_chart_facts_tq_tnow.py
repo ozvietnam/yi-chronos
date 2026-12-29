@@ -69,7 +69,9 @@ def test_luc_hao_cuu_than_dong_tu_que_that():
     assert f_real["moving_lines_count"] == len(real_lh["moving_lines"])
 
 
-def test_ky_mon_ha_lac_hoang_cuc_thiet_ban_tu_engine_that():
+def test_ky_mon_ha_lac_hoang_cuc_thiet_ban_tu_engine_that(monkeypatch, tmp_path):
+    import sqlite3
+
     km = cast_ky_mon(1990, 3, 14, 8, 30)
     f_km = extract_tq_tnow_facts("ky_mon", {"ky_mon": km})
     assert isinstance(f_km["cuc_so"], int)
@@ -93,16 +95,37 @@ def test_ky_mon_ha_lac_hoang_cuc_thiet_ban_tu_engine_that():
     assert f_hc["the"] == hc["vi_tri"]["the"]["so_toan_nguyen"]
     assert f_hc["has_nam_que"] is True
 
-    tb = lap_thiet_ban_so("1990-03-14T08:30:00", "nam")
-    f_tb = _extract_facts_from_chart("thiet_ban", {"thiet_ban": tb})
-    assert f_tb["tien_thien_menh_so"] == tb["tien_thien_menh_so"]
-    assert isinstance(f_tb["thieu_ban_in_goc"], bool)
+    # (a) Không phụ thuộc DB local/CI bán phần: giả lập thiếu DB -> nhánh đảo chiều thiếu bản in gốc
+    monkeypatch.setattr("engine.thiet_ban.lap_so._DB_PATH", tmp_path / "khong_ton_tai.sqlite3")
+    tb_missing = lap_thiet_ban_so("1990-03-14T08:30:00", "nam")
+    f_tb = _extract_facts_from_chart("thiet_ban", {"thiet_ban": tb_missing})
+    assert f_tb["tien_thien_menh_so"] == tb_missing["tien_thien_menh_so"]
+    assert f_tb["thieu_ban_in_goc"] is True
+    blk_tb = build_strata12_grounding_block("Thiết Bản vị và số thế nào?", "thiet_ban", chart_data={"thiet_ban": tb_missing})
+    assert "Đảo chiều phi tuyến" in blk_tb
+
+    # (b) SQLite tạm có bảng tabular_verses theo đúng số điều văn sinh ra -> dieu_van_found_count >= 1
+    seeded_db = tmp_path / "wiki.sqlite3"
+    seqs = [m["so"] for m in ((tb_missing.get("ban_menh_dieu_van") or {}).get("muc") or []) if m.get("so")]
+    assert seqs, "lap_thiet_ban_so phải trả ít nhất 1 mã điều văn"
+    with sqlite3.connect(seeded_db) as conn:
+        conn.execute(
+            "CREATE TABLE tabular_verses ("
+            "book_corpus_id TEXT, volume TEXT, seq_no INTEGER, zh TEXT, vi TEXT, seq_confidence REAL, age_marks_raw TEXT)"
+        )
+        conn.execute(
+            "INSERT INTO tabular_verses VALUES (?, ?, ?, ?, ?, ?, ?)",
+            ("thiet-ban-than-so", "q1", seqs[0], "一樹殘花", "Một cành hoa còn lại", 1.0, ""),
+        )
+    monkeypatch.setattr("engine.thiet_ban.lap_so._DB_PATH", seeded_db)
+    tb_seeded = lap_thiet_ban_so("1990-03-14T08:30:00", "nam")
+    f_tb_seeded = _extract_facts_from_chart("thiet_ban", {"thiet_ban": tb_seeded})
+    assert f_tb_seeded["dieu_van_found_count"] >= 1
+    assert f_tb_seeded["thieu_ban_in_goc"] is False
+
     # Placeholder/whitespace trong dieu_van vẫn phải coi là thiếu bản in gốc
     f_tb_blank = extract_tq_tnow_facts("thiet_ban", {"thiet_ban": {"ban_menh_dieu_van": {"muc": [{"dieu_van": "   "}, {"dieu_van": "..."}]}}})
     assert f_tb_blank["thieu_ban_in_goc"] is True and f_tb_blank["dieu_van_found_count"] == 0
-    if f_tb["thieu_ban_in_goc"]:
-        blk_tb = build_strata12_grounding_block("Thiết Bản vị và số thế nào?", "thiet_ban", chart_data={"thiet_ban": tb})
-        assert "Đảo chiều phi tuyến" in blk_tb
 
 
 def test_tat_ca_co_ast_pack_tq_va_menh_so_deu_duoc_chap_nhan():
