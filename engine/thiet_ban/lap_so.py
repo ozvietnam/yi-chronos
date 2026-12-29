@@ -50,7 +50,7 @@ def tra_dieu_van(seq_no: int, prefer_tujie: bool = False) -> dict | None:
     Trả thêm `nguon` + `do_tin` (seq_confidence) + `age_marks`."""
     if not _DB_PATH.exists():
         return None
-    c = sqlite3.connect(_DB_PATH)
+    c = sqlite3.connect(f"{_DB_PATH.resolve().as_uri()}?mode=ro", uri=True)
     try:
         for corpus in (_CORPUS_TUJIE if prefer_tujie else _CORPUS_DB):
             row = c.execute(
@@ -61,6 +61,10 @@ def tra_dieu_van(seq_no: int, prefer_tujie: bool = False) -> dict | None:
                 return {"so": row[1], "volume": row[0], "zh": row[2], "vi": row[3],
                         "nguon": "图解" if corpus.endswith("tujie") else "DB-邵乙",
                         "do_tin": row[4], "age_marks": row[5]}
+    except sqlite3.OperationalError as exc:
+        if "no such table" in str(exc).lower():
+            return None
+        raise
     finally:
         c.close()
     return None

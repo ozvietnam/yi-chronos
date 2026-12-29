@@ -142,6 +142,19 @@ def test_thiet_ban_age_mark_alignment_helper():
     assert fn(30, "") is None
 
 
+def test_tra_dieu_van_handles_wiki_db_without_tabular_verses(monkeypatch, tmp_path):
+    """Mô phỏng môi trường CI có wiki.sqlite3 rỗng (chưa có bảng tabular_verses)."""
+    import sqlite3
+
+    empty_db = tmp_path / "wiki_empty.sqlite3"
+    sqlite3.connect(empty_db).close()
+    monkeypatch.setattr(lap_so, "_DB_PATH", empty_db)
+    assert lap_so.tra_dieu_van(1001, prefer_tujie=True) is None
+    res = kao_khac.kao_khac_cha_me("Giáp", "Tý")
+    assert res["cha"]["dieu_van_corpus"] is None
+    assert res["me"]["dieu_van_corpus"] is None
+
+
 # ─── 3. Bát Tự & Hà Lạc: ADR-0040 starting_age, gieo_duyen, bệnh-thuốc, Bảng 16 ───
 
 
