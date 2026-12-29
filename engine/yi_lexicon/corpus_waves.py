@@ -415,3 +415,53 @@ def wave_summary(*, corpus_dir: Path | str | None = None) -> dict[str, Any]:
         "cardsVerifiedExternalCount": sum(1 for c in cards if _is_externally_verified(c)),
         "schoolCounts": dict(sorted(school_counts.items())),
     }
+
+
+def audit_false_friend_duplicates(
+    *,
+    corpus_dir: Path | str | None = None,
+    include_full_ttt: bool = False,
+) -> dict[str, Any]:
+    """Kiểm trùng `vietGiaiNghia.falseFriendVi` (chuẩn hóa chữ thường/khoảng trắng) xuyên các đợt `W00..W06`.
+
+    Trả danh sách nhóm trùng mà không xóa hoặc sửa nguyên văn câu trích chữ Hán gốc.
+    """
+    target = Path(corpus_dir).resolve() if corpus_dir is not None else DEFAULT_CORPUS_DIR.resolve()
+    files = sorted(target.glob("yi-corpus-w*-lexicon-4-cot.json"))
+    if include_full_ttt:
+        full_ttt = target / "trich-thien-tuy-tu-dien-4-cot-full.json"
+        if full_ttt.is_file():
+            files.append(full_ttt)
+
+    seen: dict[str, list[dict[str, str]]] = {}
+    total_checked = 0
+    for path in files:
+        wave = _wave_id(path)
+        data = _read_json(path)
+        for entry in data.get("entries") or []:
+            giai = entry.get("vietGiaiNghia") if isinstance(entry.get("vietGiaiNghia"), dict) else {}
+            ff_norm = _norm(giai.get("falseFriendVi"))
+            if not ff_norm:
+                continue
+            total_checked += 1
+            seen.setdefault(ff_norm, []).append(
+                {
+                    "wave": wave,
+                    "sourceFile": path.name,
+                    "id": str(entry.get("id") or ""),
+                    "schoolTags": ",".join(_clean_str_list(entry.get("schoolTags"))),
+                }
+            )
+
+    duplicates = [
+        {"falseFriendNorm": key, "count": len(items), "occurrences": items}
+        for key, items in sorted(seen.items())
+        if len(items) > 1
+    ]
+    return {
+        "filesScanned": [p.name for p in files],
+        "totalEntriesWithFalseFriend": total_checked,
+        "uniqueFalseFriends": len(seen),
+        "duplicateGroupCount": len(duplicates),
+        "duplicates": duplicates,
+    }

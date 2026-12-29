@@ -23,12 +23,14 @@ LEXICON_FILENAMES: tuple[str, ...] = (
     "yi-corpus-w01-lexicon-4-cot.json",
     "yi-corpus-w02-lexicon-4-cot.json",
     "yi-corpus-w03-lexicon-4-cot.json",
+    "yi-corpus-w04-lexicon-4-cot.json",
 )
 
 HOMONYM_FILENAMES: tuple[str, ...] = (
     "yi-corpus-w01-nguyen-ly-va-dong-danh.json",
     "yi-corpus-w02-nguyen-ly-va-dong-danh.json",
     "yi-corpus-w03-nguyen-ly-va-dong-danh.json",
+    "yi-corpus-w04-nguyen-ly-va-dong-danh.json",
 )
 
 REFERENCE_SUBJECT_ID = "tham_khao_ngoai_mon"
@@ -549,4 +551,96 @@ def match_lexicon_4cot_for_book(
     return {
         "terms": terms_out,
         "homonym_warnings": warnings,
+    }
+
+
+def _norm_catalog_key(val: Any) -> str:
+    if not isinstance(val, str):
+        return ""
+    return " ".join(val.strip().lower().replace("_", "-").split())
+
+
+def _catalog_dedup_key(book: dict[str, Any]) -> str:
+    """Tạo khóa khử trùng tất định: ưu tiên `canonical_slug` → `hanzi_title` → `source_pdf` → `title_vi`/`title`."""
+    for field in ("canonical_slug", "hanzi_title", "title_zh", "source_pdf", "title_vi", "title"):
+        norm = _norm_catalog_key(book.get(field))
+        if norm:
+            return f"{field}:{norm}"
+    return f"book_id:{_norm_catalog_key(book.get('book_id'))}"
+
+
+def _catalog_priority(book: dict[str, Any]) -> tuple[int, int, int, str]:
+    rank = book.get("source_quality_rank")
+    if not isinstance(rank, int):
+        rank = resolve_extractor_rank(book.get("extractor"))
+    chars = int(book.get("chars") or 0)
+    pages = int(book.get("total_pages") or book.get("page_count") or 0)
+    bid = _clean_str(book.get("book_id"))
+    return (rank, chars, pages, bid)
+
+
+def deduplicate_book_catalog(books: list[dict[str, Any]]) -> dict[str, Any]:
+    """Khử trùng tất định danh mục sách mà vẫn giữ nguyên `aliases` & `merged_from` để không gãy đường đọc cũ.
+
+    Ưu tiên giữ bản có chất lượng trích chữ cao nhất (`lop_chu > markitdown > ocr+gemma`),
+    sau đó tới số ký tự / số trang lớn nhất. Không làm thay đổi đầu vào gốc.
+    """
+    groups: dict[str, list[dict[str, Any]]] = {}
+    order: list[str] = []
+
+    for raw in books:
+        if not isinstance(raw, dict):
+            continue
+        item = copy.deepcopy(raw)
+        key = _catalog_dedup_key(item)
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append(item)
+
+    deduped: list[dict[str, Any]] = []
+    merged_groups: list[dict[str, Any]] = []
+    duplicates_removed = 0
+
+    for key in order:
+        bucket = groups[key]
+        if len(bucket) == 1:
+            single = bucket[0]
+            single.setdefault("aliases", [])
+            deduped.append(single)
+            continue
+
+        ranked = sorted(
+            bucket,
+            key=lambda b: (-_catalog_priority(b)[0], -_catalog_priority(b)[1], -_catalog_priority(b)[2], _catalog_priority(b)[3]),
+        )
+        winner = ranked[0]
+        loser_ids: list[str] = []
+        aliases = _clean_str_list(winner.get("aliases"))
+        for loser in ranked[1:]:
+            lid = _clean_str(loser.get("book_id"))
+            if lid and lid != _clean_str(winner.get("book_id")) and lid not in aliases:
+                aliases.append(lid)
+                loser_ids.append(lid)
+            for a in _clean_str_list(loser.get("aliases")):
+                if a != _clean_str(winner.get("book_id")) and a not in aliases:
+                    aliases.append(a)
+        winner["aliases"] = aliases
+        winner["merged_from"] = loser_ids
+        deduped.append(winner)
+        duplicates_removed += len(bucket) - 1
+        merged_groups.append(
+            {
+                "key": key,
+                "kept_book_id": _clean_str(winner.get("book_id")),
+                "merged_book_ids": loser_ids,
+            }
+        )
+
+    return {
+        "books": deduped,
+        "input_count": sum(len(v) for v in groups.values()),
+        "dedup_count": len(deduped),
+        "duplicates_removed": duplicates_removed,
+        "merged_groups": merged_groups,
     }
