@@ -10,16 +10,36 @@ from __future__ import annotations
 
 import logging
 from functools import lru_cache
+from typing import Any, Mapping
 
 logger = logging.getLogger("yi.expert_context")
 
-# Sage → pattern LIKE book_corpus_id. Sage không có tên ở đây thì không tra kho: kho ~90% là Tử Vi, tra không lọc
-# thì người đọc quẻ Mai Hoa nhận câu về sao Tử Vi, Phá Quân (đo 24/12/2026, ADR-0044).
+# Sage → pattern LIKE book_corpus_id (FTS5 wiki.sqlite3). Môn không có kệ FTS5 riêng thì bỏ qua lớp FTS5 (ADR-0044).
 _CORPUS_BY_AGENT = {
     "tu_vi": "%tu%vi%",
     "chieu_dom": "%tu%vi%",      # Bắc phái 18 Phi Tinh = nhánh Tử Vi
     "hoang_cuc": "%hoang-cuc%",
     "thiet_ban": "%thiet-ban%",
+}
+
+# Ánh xạ đủ 12/12 trường phái của Tháp 12 Tầng (`SCHOOL_PROJECTION_REGISTRY`) + bí danh agent hội đồng.
+_STRATA12_SCHOOL_BY_AGENT = {
+    "bat_tu": "bat_tu",
+    "tu_vi": "tu_vi",
+    "chieu_dom": "tu_vi",
+    "ha_lac": "ha_lac",
+    "thiet_ban": "thiet_ban",
+    "chu_dich": "chu_dich",
+    "kinh_dich": "chu_dich",
+    "mai_hoa": "mai_hoa",
+    "luc_hao": "luc_hao",
+    "ky_mon": "ky_mon",
+    "hoang_cuc": "hoang_cuc",
+    "phong_thuy": "phong_thuy",
+    "dong_y_van_khi": "dong_y_van_khi",
+    "dong_y": "dong_y_van_khi",
+    "nhan_tuong_hoc": "nhan_tuong_hoc",
+    "nhan_tuong": "nhan_tuong_hoc",
 }
 
 # Các môn chưa có kệ FTS5 riêng trong wiki.sqlite3 → đọc căn cứ sách sạch qua Tháp 12 Tầng (Chặng 2, ADR-0048).
@@ -146,66 +166,74 @@ def build_expert_context(
 ) -> str:
     """Block 'TRI THỨC SÂU TỪ SÁCH' cho 1 sage trả lời câu hỏi này. '' nếu không có gì.
 
-    2-pass quota: pass 1 lấy top-k thường; nếu <2 atom trong top mang commentary
-    (luận sâu) → pass 2 fetch chủ đích atom-có-commentary và dành 2 slot cuối cho
-    chúng — không thì 6.458 luận sâu gần như không bao giờ lọt top-4 (~10% kho).
+    Kết hợp 2 lớp độc lập, đều cô lập đúng trường phái (`0%` rò chéo, `ADR-0044`):
+    1. Tháp 12 Tầng (`build_strata12_grounding_block` → `route_progressive_reading`) cho đủ 12/12 trường phái.
+    2. Kho FTS5 `wiki.sqlite3` (quota 2-pass giữ slot luận sâu) cho 4 môn có kệ FTS5 riêng.
     """
     if not question or not question.strip():
         return ""
-    if agent_id in _STRATA12_AGENTS:
+    blocks: list[str] = []
+
+    strata_school = _STRATA12_SCHOOL_BY_AGENT.get(agent_id)
+    if strata_school:
         try:
             from engine.yi_wiki.strata12_grounding import build_strata12_grounding_block
-            return build_strata12_grounding_block(question, agent_id, chart_data=chart_data, limit=limit)
+            s12 = build_strata12_grounding_block(
+                question,
+                strata_school,
+                chart_data=chart_data,
+                limit=min(3, max(1, limit)) if agent_id in _CORPUS_BY_AGENT else limit,
+            )
+            if s12:
+                blocks.append(s12)
         except Exception as e:
             logger.info("expert_context strata12 skip (%s): %s", agent_id, str(e)[:80])
-            return ""
+
     corpus = _CORPUS_BY_AGENT.get(agent_id)
-    if not corpus:
+    if corpus:
+        try:
+            r = _retriever()
+            if r is not None:
+                fetch = limit * 3
+                atoms = r.search_atom_hybrid(question, limit=fetch, school=corpus)
+
+                n_comm_top = sum(1 for a in atoms[:limit] if getattr(a, "commentary", None))
+                if n_comm_top < _MIN_COMMENTARY_SLOTS:
+                    try:
+                        extra = r.search_atom_fts(question, limit=_MIN_COMMENTARY_SLOTS * 2,
+                                                  school=corpus, require_commentary=True)
+                        seen_ids = {getattr(a, "atom_id", None) for a in atoms[:limit]}
+                        extra = [a for a in extra if getattr(a, "atom_id", None) not in seen_ids]
+                        if extra:
+                            need = _MIN_COMMENTARY_SLOTS - n_comm_top
+                            atoms = atoms[:max(limit - need, 0)] + extra[:need] + atoms[max(limit - need, 0):]
+                    except Exception:
+                        pass
+
+                if corpus == _CORPUS_BY_AGENT["tu_vi"]:
+                    try:
+                        han = r.tim_ban_han(question)
+                        co = {a.atom_id for a in han}
+                        atoms = han + [a for a in atoms if a.atom_id not in co]
+                    except Exception as e:
+                        logger.info("expert_context: bỏ qua bản chữ Hán: %s", str(e)[:80])
+
+                body = _fmt(atoms, limit)
+                if body:
+                    blocks.append(
+                        "## TRI THỨC SÂU TỪ SÁCH (trích nguyên văn + LUẬN GIẢI SÂU đã thẩm — "
+                        "luận BÁM vào đây, DẪN tên cách/sao/nguyên lý cụ thể, vận dụng phần "
+                        "'Việt thuần / Nguyên lý / Đối chiếu phái', KHÔNG nói chung chung. "
+                        "Dòng '>' = nguyên văn nguồn đã máy kiểm, được trích trong ngoặc kép; "
+                        "dòng '~' = diễn giải, CHỈ được kể lại ý, KHÔNG đặt trong ngoặc kép, "
+                        "KHÔNG gọi là lời sách)\n" + body
+                    )
+        except Exception as e:
+            logger.info("expert_context skip (%s): %s", agent_id, str(e)[:80])
+
+    if not blocks:
         return ""
-    try:
-        r = _retriever()
-        if r is None:
-            return ""
-        fetch = limit * 3   # lấy dư để sau dedup vẫn đủ
-        # P6 (issue #61): hybrid FTS+vector KNN + lan-cạnh thay FTS thuần.
-        # Tự rớt về FTS nếu LM Studio embed không sẵn (prod) → an toàn.
-        atoms = r.search_atom_hybrid(question, limit=fetch, school=corpus)
-
-        # Pass 2 (quota): top-limit hiện tại có mấy atom mang luận sâu?
-        n_comm_top = sum(1 for a in atoms[:limit] if getattr(a, "commentary", None))
-        if n_comm_top < _MIN_COMMENTARY_SLOTS:
-            try:
-                extra = r.search_atom_fts(question, limit=_MIN_COMMENTARY_SLOTS * 2,
-                                          school=corpus, require_commentary=True)
-                seen_ids = {getattr(a, "atom_id", None) for a in atoms[:limit]}
-                extra = [a for a in extra if getattr(a, "atom_id", None) not in seen_ids]
-                if extra:
-                    need = _MIN_COMMENTARY_SLOTS - n_comm_top
-                    # giữ (limit - need) atom liên quan nhất + chèn atom luận sâu vào cuối
-                    atoms = atoms[:max(limit - need, 0)] + extra[:need] + atoms[max(limit - need, 0):]
-            except Exception:
-                pass   # pass 2 best-effort — lỗi thì giữ nguyên pass 1
-
-        # CEO duyệt 23/12/2026: hội đồng ưu tiên bản dịch từ chữ Hán của Toàn Thư. Có đoạn đúng sao, đúng chuyện thì đứng đầu.
-        if corpus == _CORPUS_BY_AGENT["tu_vi"]:
-            try:
-                han = r.tim_ban_han(question)
-                co = {a.atom_id for a in han}
-                atoms = han + [a for a in atoms if a.atom_id not in co]
-            except Exception as e:
-                logger.info("expert_context: bỏ qua bản chữ Hán: %s", str(e)[:80])
-
-        body = _fmt(atoms, limit)
-        if not body:
-            return ""
-        if len(body) > _MAX_BLOCK_CHARS:
-            body = body[:_MAX_BLOCK_CHARS].rsplit("\n", 1)[0]
-        return ("## TRI THỨC SÂU TỪ SÁCH (trích nguyên văn + LUẬN GIẢI SÂU đã thẩm — "
-                "luận BÁM vào đây, DẪN tên cách/sao/nguyên lý cụ thể, vận dụng phần "
-                "'Việt thuần / Nguyên lý / Đối chiếu phái', KHÔNG nói chung chung. "
-                "Dòng '>' = nguyên văn nguồn đã máy kiểm, được trích trong ngoặc kép; "
-                "dòng '~' = diễn giải, CHỈ được kể lại ý, KHÔNG đặt trong ngoặc kép, "
-                "KHÔNG gọi là lời sách)\n" + body)
-    except Exception as e:
-        logger.info("expert_context skip (%s): %s", agent_id, str(e)[:80])
-        return ""
+    combined = "\n\n".join(blocks)
+    if len(combined) > _MAX_BLOCK_CHARS:
+        combined = combined[:_MAX_BLOCK_CHARS].rsplit("\n", 1)[0]
+    return combined

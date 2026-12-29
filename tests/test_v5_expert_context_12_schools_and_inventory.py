@@ -1,0 +1,118 @@
+"""Kiểm thử Đại chiến dịch v5: expert_context 12/12 trường phái, sổ kiểm kê 122 sách & dây chuyền GPU 0đ."""
+from __future__ import annotations
+
+import json
+import sqlite3
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from engine.ai import expert_context
+from engine.yi_wiki.strata12 import SCHOOL_PROJECTION_REGISTRY
+from scripts import translate_all_books_gpu as tr_gpu
+from scripts import yi_library_master_inventory as inv
+
+
+def test_expert_context_covers_all_12_schools_and_blocks_cross_leak():
+    mapped = set(expert_context._STRATA12_SCHOOL_BY_AGENT.values())
+    assert set(SCHOOL_PROJECTION_REGISTRY.keys()) == mapped
+    assert len(mapped) == 12
+
+    # Rào chống rò chéo phái: hỏi sao/cung Tử Vi sang Bát Tự / Kỳ Môn / Nhân Tướng Học phải trả rỗng.
+    q_tuvi = "Cung Phu Thê có Liêm Trinh Hóa Kỵ ở tam phương tứ chính thì sao?"
+    for other in ("bat_tu", "ky_mon", "luc_hao", "ha_lac", "phong_thuy", "dong_y_van_khi", "nhan_tuong_hoc"):
+        assert expert_context.build_expert_context(q_tuvi, other) == "", f"Rò chéo sang {other}"
+
+    # Phản hồi khi gọi với chart_data (hợp đồng agents.py:150) không được gây TypeError.
+    out_bt = expert_context.build_expert_context(
+        "Lá số Bát Tự có Nhật Chủ yếu và Dụng Thần Mộc khi gặp đại vận Kim thì ra sao?",
+        "bat_tu",
+        chart_data={"day_master": "Giáp"},
+    )
+    assert isinstance(out_bt, str)
+    assert expert_context.build_expert_context("", "bat_tu", chart_data={}) == ""
+    assert expert_context.build_expert_context("câu hỏi bất kỳ", "unknown_school") == ""
+
+
+def test_inventory_classifies_licenses_strips_phantom_imgs_and_scans_fixture(tmp_path: Path):
+    assert inv.classify_license("campbell-your-days-are-numbered") == "LOCKED_CAMPBELL_1931"
+    assert inv.classify_license("thiet-ban-than-so-gg") == "PUBLIC-DOMAIN"
+    assert inv.classify_license("du-doan-tu-tru-thieu-vi-hoa") == "COPYRIGHTED_REVIEW"
+    assert inv.classify_license("unknown-slug-abc") == "REVIEW_LICENSE"
+
+    cleaned, n_removed = inv.strip_phantom_image_refs(
+        "Mở đầu ![hình lỗi](images/fake.png) giữ ![web](https://example.com/ok.png) và ![](local.jpg)."
+    )
+    assert n_removed == 2
+    assert "images/fake.png" not in cleaned and "local.jpg" not in cleaned
+    assert "https://example.com/ok.png" in cleaned
+
+    dg = tmp_path / "data" / "yi_publishing" / "doc_gg" / "thiet-ban-than-so-gg"
+    dg.mkdir(parents=True)
+    (dg / "sach.json").write_text(json.dumps({"title": "Thiết Bản Thần Số"}, ensure_ascii=False), encoding="utf-8")
+    (dg / "trang.jsonl").write_text(
+        json.dumps({"trang_pdf": 1, "chu": "乾坤震巽離坎艮兌" * 80 + " ![p](missing.png)"}, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    cb = tmp_path / "data" / "yi_publishing" / "doc_gg" / "campbell-your-days-are-numbered"
+    cb.mkdir(parents=True)
+    (cb / "trang.jsonl").write_text(json.dumps({"trang_pdf": 1, "chu": "Campbell 1931"}, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    db_dir = tmp_path / "data" / "yi_wiki"
+    db_dir.mkdir(parents=True)
+    conn = sqlite3.connect(str(db_dir / "wiki.sqlite3"))
+    conn.execute("CREATE TABLE tabular_verses (book_corpus_id TEXT, zh TEXT, vi TEXT)")
+    conn.execute("INSERT INTO tabular_verses VALUES ('thiet-ban-than-so', '乾', '')")
+    conn.commit()
+    conn.close()
+
+    report = inv.build_inventory(tmp_path)
+    assert report["counts"]["doc_gg_books"] == 2
+    assert report["counts"]["doc_gg_license_counts"]["LOCKED_CAMPBELL_1931"] == 1
+    assert report["counts"]["doc_gg_phantom_image_refs_total"] == 1
+    assert report["counts"]["tabular_remaining_total"] == 1
+    assert all("campbell" not in q["id"] for q in report["gpu_0d_queue"])
+    md = inv.render_markdown(report)
+    assert "LOCKED_CAMPBELL_1931" in md
+
+
+def test_translate_all_books_gpu_blocks_campbell_and_non_public_domain(tmp_path: Path):
+    cb_dir = tmp_path / "campbell-your-days-are-numbered"
+    cb_dir.mkdir()
+    with pytest.raises(PermissionError):
+        tr_gpu.translate_doc_gg_book(
+            book_dir=cb_dir,
+            out_jsonl=tmp_path / "out.jsonl",
+            models=["gpu-5060/qwen3.5:9b"],
+            dry_run=True,
+        )
+
+    mod_dir = tmp_path / "du-doan-tu-tru-thieu-vi-hoa"
+    mod_dir.mkdir()
+    with pytest.raises(PermissionError):
+        tr_gpu.translate_doc_gg_book(
+            book_dir=mod_dir,
+            out_jsonl=tmp_path / "out2.jsonl",
+            models=["gpu-5060/qwen3.5:9b"],
+            dry_run=True,
+        )
+
+    pd_dir = tmp_path / "thiet-ban-than-so-gg"
+    pd_dir.mkdir()
+    (pd_dir / "trang.jsonl").write_text(
+        json.dumps({"trang_pdf": 1, "chu": "梅花開早 ![bad](x.png)"}, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    dry = tr_gpu.translate_doc_gg_book(
+        book_dir=pd_dir,
+        out_jsonl=tmp_path / "out3.jsonl",
+        models=["gpu-5060/qwen3.5:9b"],
+        dry_run=True,
+    )
+    assert dry["dry_run"] is True and dry["pages_planned"] == 1 and dry["phantom_image_refs_to_strip"] == 1
+    assert tr_gpu._split_chunks("A\n\nB\n\nC", max_chars=3) == ["A", "B", "C"]
