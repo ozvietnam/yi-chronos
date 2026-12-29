@@ -12,6 +12,7 @@ import LoiSachList from "./LoiSachList.vue";
 import NguyenLyLa from "./NguyenLyLa.vue";
 import AuspiciousDayPanel from "./wiki/AuspiciousDayPanel.vue";
 import TimGioSinh from "./TimGioSinh.vue";
+import Adr0002PolyphonicCard from "./wiki/Adr0002PolyphonicCard.vue";
 import { useHexagramModal } from "../composables/useHexagramModal";
 import { openConceptPopup } from "../composables/useBatTuConceptPopup.js";
 import { muiCua } from "../lib/dongHo.js";
@@ -24,7 +25,18 @@ const inputTimezone = computed(() => muiCua(inputBirth.value));   // theo hồ s
 const showHourQuiz = ref(false);
 
 const batTuData = ref(null);
+const batTuPolyphonic = ref(null);
 const haLacData = ref(null);
+
+watch(batTuData, async (val) => {
+  if (!val || batTuPolyphonic.value) return;
+  try {
+    const r = await fetch("/api/wiki-12-tang/adr0002/polyphonic?school=bat_tu&only_divergent=true&limit=1");
+    if (!r.ok) return;
+    const d = await r.json();
+    batTuPolyphonic.value = (d.items && d.items[0]) || null;
+  } catch { /* hiển thị đối chiếu bổ sung — lỗi mạng không chặn lá số Bát Tự */ }
+});
 const luanGiaiData = ref(null);
 const luanGiaiLoading = ref(false);
 const luanGiaiError = ref("");
@@ -467,6 +479,7 @@ function formatSolarDateTime(iso) {
           <span class="bs-val">{{ batTuData.tu_tru.solar_term.name_vi }}</span>
         </div>
       </div>
+      <Adr0002PolyphonicCard v-if="batTuPolyphonic" :context="batTuPolyphonic" compact />
 
       <h4 class="section-h">Tứ Trụ — 4 trụ</h4>
       <p v-if="batTuData.nguon_bon_tru" class="ts-nguon">

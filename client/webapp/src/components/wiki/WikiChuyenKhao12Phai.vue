@@ -10,6 +10,7 @@
 import { computed, onMounted, ref } from "vue";
 import WikiDebateGraph from "./WikiDebateGraph.vue";
 import WikiLexiconSearch from "./WikiLexiconSearch.vue";
+import Adr0002PolyphonicCard from "./Adr0002PolyphonicCard.vue";
 
 const props = defineProps({
   showWorkPackages: { type: Boolean, default: false },
@@ -533,6 +534,7 @@ onMounted(loadOverview);
             <span lang="zh-Hant" class="ck12-han">{{ detail.source_quote_zh }}</span>
             <cite>{{ detail.title_zh }}<template v-if="props.showWorkPackages && detail.cts_urn"> — {{ detail.cts_urn }}</template></cite>
           </blockquote>
+          <Adr0002PolyphonicCard v-if="detail.adr0002_context" :context="detail.adr0002_context" compact />
         </div>
 
         <!-- Phần 2: Bối cảnh, Giải nén chữ cổ & Từ điển 4 cột -->
