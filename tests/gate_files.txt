@@ -128,6 +128,7 @@ tests/test_lunar_calendar.py
 tests/test_lunar_leap_month_api.py
 tests/test_lunar_returns.py
 tests/test_luu_nguyet.py
+tests/test_m6_adr0002_polyphonic_cjk.py
 tests/test_mai_hoa_gieo_dung.py
 tests/test_mai_hoa_nntt.py
 tests/test_mai_hoa_theo_sach.py

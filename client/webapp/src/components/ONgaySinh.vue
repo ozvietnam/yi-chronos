@@ -7,10 +7,14 @@
  */
 import { computed, reactive, ref, watch } from "vue";
 
-const props = defineProps({ modelValue: { type: String, default: "" } });
-const emit = defineEmits(["update:modelValue", "loi", "ngay"]);
+const props = defineProps({
+  modelValue: { type: String, default: "" },
+  birthHourUnknown: { type: Boolean, default: false },
+});
+const emit = defineEmits(["update:modelValue", "loi", "ngay", "update:birthHourUnknown", "hour-unknown"]);
 
 const loaiLich = ref("solar"); // 'solar' | 'lunar'
+const khongRoGio = ref(Boolean(props.birthHourUnknown));
 const o = reactive({ d: "", m: "", y: "", h: "", p: "0", nhuan: false });
 const hai = (x) => String(x).padStart(2, "0");
 const NAM_NAY = new Date().getFullYear();
@@ -134,11 +138,24 @@ const loi = computed(() => {
     if (loiQuyDoi.value) return loiQuyDoi.value;
     if (!duongQuyDoi.value) return "Xin kiểm tra lại ngày âm lịch.";
   }
-  if (o.h === "") return "Xin chọn giờ sinh. Lá số Tử Vi cần giờ mới xếp được sao.";
+  if (!khongRoGio.value && o.h === "") return "Xin chọn giờ sinh. Lá số Tử Vi cần giờ mới xếp được sao.";
   return "";
 });
 
-const giaTri = computed(() => (loi.value ? "" : `${ngayChuan.value}T${hai(o.h)}:${hai(o.p)}`));
+const giaTri = computed(() => {
+  if (loi.value) return "";
+  if (khongRoGio.value) return `${ngayChuan.value}T12:00`;
+  return `${ngayChuan.value}T${hai(o.h)}:${hai(o.p)}`;
+});
+
+watch(() => props.birthHourUnknown, (val) => {
+  khongRoGio.value = Boolean(val);
+});
+
+watch(khongRoGio, (val) => {
+  emit("update:birthHourUnknown", val);
+  emit("hour-unknown", val);
+});
 
 watch([giaTri, loi], () => {
   emit("loi", loi.value);
@@ -178,9 +195,17 @@ const ngayMax = computed(() => (loaiLich.value === "lunar" ? 30 : 31));
       <label>Ngày<select v-model="o.d" aria-label="Ngày sinh"><option value="" disabled>Chọn</option><option v-for="n in ngayMax" :key="n" :value="String(n)">{{ n }}</option></select></label>
       <label>Tháng<select v-model="o.m" aria-label="Tháng sinh"><option value="" disabled>Chọn</option><option v-for="n in 12" :key="n" :value="String(n)">{{ n }}</option></select></label>
       <label>Năm<input v-model.trim="o.y" type="text" inputmode="numeric" maxlength="4" placeholder="1990" aria-label="Năm sinh" /></label>
-      <label class="ons-gio">Giờ<select v-model="o.h" aria-label="Giờ sinh"><option value="" disabled>Chọn</option><option v-for="n in 24" :key="n" :value="String(n - 1)">{{ n - 1 }} giờ ({{ CANH_GIO[n - 1] }})</option></select></label>
-      <label>Phút<select v-model="o.p" aria-label="Phút sinh"><option v-for="n in [...phutLe, ...Array.from({ length: 12 }, (_, i) => i * 5)]" :key="n" :value="String(n)">{{ hai(n) }}</option></select></label>
+      <label class="ons-gio" :class="{ 'ons-disabled': khongRoGio }">Giờ<select v-model="o.h" :disabled="khongRoGio" aria-label="Giờ sinh"><option value="" disabled>{{ khongRoGio ? "Không rõ" : "Chọn" }}</option><option v-for="n in 24" :key="n" :value="String(n - 1)">{{ n - 1 }} giờ ({{ CANH_GIO[n - 1] }})</option></select></label>
+      <label :class="{ 'ons-disabled': khongRoGio }">Phút<select v-model="o.p" :disabled="khongRoGio" aria-label="Phút sinh"><option v-for="n in [...phutLe, ...Array.from({ length: 12 }, (_, i) => i * 5)]" :key="n" :value="String(n)">{{ hai(n) }}</option></select></label>
     </div>
+
+    <label class="ons-no-hour">
+      <input v-model="khongRoGio" type="checkbox" :aria-checked="khongRoGio" />
+      <span>Không rõ giờ sinh (chỉ xem lõi bất biến 12 canh giờ)</span>
+    </label>
+    <p v-if="khongRoGio" class="ons-info" role="status">
+      Đang bật chế độ <b>không rõ giờ sinh</b>: chỉ giữ các yếu tố bất biến qua 12 canh giờ (năm, tháng, ngày); tránh đọc cứng cung phụ thuộc giờ.
+    </p>
 
     <p v-if="loaiLich === 'lunar' && dangDoi" class="ons-info" role="status">Đang đổi ngày âm lịch sang dương lịch…</p>
     <p v-else-if="loaiLich === 'lunar' && hienDuongQuyDoi" class="ons-info ok" role="status">
@@ -325,6 +350,24 @@ const ngayMax = computed(() => (loaiLich.value === "lunar" ? 30 : 31));
 }
 .ons-info.err {
   color: var(--read-red);
+}
+.ons-disabled {
+  opacity: 0.6;
+}
+.ons-no-hour {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  font-size: 0.875rem;
+  color: var(--read-text-soft);
+  cursor: pointer;
+}
+.ons-no-hour input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--read-rule);
 }
 @media (min-width: 760px) {
   .ons {
