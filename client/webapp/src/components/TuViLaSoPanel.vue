@@ -429,7 +429,7 @@ function formatSolarDateTime(iso) {
 }
 .luu-nien-btn:hover {
   background: var(--read-vermilion);
-  color: var(--read-btn-fg);
+  color: #fffaf0;
 }
 
 /* Cổng "Đọc sâu" — mở các khối luận nặng */

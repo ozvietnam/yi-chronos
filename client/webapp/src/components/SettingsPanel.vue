@@ -88,6 +88,7 @@ const planTypeOptions = Object.entries(PLAN_TYPE_LABEL).map(([k, v]) => ({
 }));
 
 async function load() {
+  if (!isOwner.value) return;
   loading.value = true;
   error.value = "";
   try {
@@ -171,6 +172,7 @@ const resendTesting = ref(false);
 const resendTestResult = ref(null);
 
 async function loadResendStatus() {
+  if (!isOwner.value) return;
   try {
     const r = await getResendStatus();
     resendConfigured.value = !!r.configured;

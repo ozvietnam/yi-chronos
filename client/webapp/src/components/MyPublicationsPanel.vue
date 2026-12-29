@@ -5,7 +5,7 @@
  * List tất cả bản đã gen (Phê mệnh sâu, CDK 12 cung, Đại Hạn, Lưu Niên, Tổng đoán, Master).
  * Download PDF/DOCX/MD. Share via token. Archive. View stats.
  */
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 import { isOwner, sessionToken } from "../stores/authStore.js";
 import { persons, personLabel, relationshipLabel } from "../stores/userDataStore.js";
 
@@ -187,7 +187,17 @@ const visiblePublications = computed(() => {
     : data.value.publications;
 });
 
-onMounted(loadAll);
+function onEsc(e) {
+  if (e.key === "Escape" && showShareModal.value) showShareModal.value = null;
+}
+
+onMounted(() => {
+  document.addEventListener("keydown", onEsc);
+  loadAll();
+});
+onBeforeUnmount(() => {
+  document.removeEventListener("keydown", onEsc);
+});
 </script>
 
 <template>

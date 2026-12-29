@@ -6,7 +6,7 @@
 import { computed, ref } from "vue";
 import AnhSao from "./AnhSao.vue";
 import {
-  BRANCH_ELEMENT, BRANCH_NAMES, BRANCH_TO_GRID, CHINH_TINH_HANH, ELEMENT_COLOR, HOA_COLOR, HOA_TAT, THIEN_MA_MAP,
+  BRANCH_ELEMENT, BRANCH_NAMES, BRANCH_TO_GRID, CHINH_TINH_HANH, HOA_TAT, THIEN_MA_MAP,
 } from "./hangSo.js";
 import { useTheAnhSao } from "./theAnhSao.js";
 
