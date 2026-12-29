@@ -172,13 +172,13 @@ def critique_layer_1_math(record: Mapping[str, Any]) -> dict[str, Any]:
             warnings.append({"code": "L1_ADR0040_TZ_MISSING", "detail": "Hồ sơ giai đoạn 1943–1975 thiếu timezone tường minh."})
         elif tz == "Asia/Ho_Chi_Minh" or _ALLOWED_TIMEZONE_DA_NOI.match(tz):
             try:
-                from core.doi_gio import hoi_doi_gio
+                from core.doi_gio import xet as xet_doi_gio
 
-                dg = hoi_doi_gio(birth, tz)
+                dg = xet_doi_gio(datetime.fromisoformat(birth.replace(" ", "T")), tz)
                 if dg.get("can_hoi"):
                     warnings.append({"code": "L1_ADR0040_AMBIGUOUS", "detail": "Mốc 1943–1975 có hai miền khác giờ, cần ghi nhận lựa chọn đồng hồ."})
-            except Exception:
-                pass
+            except Exception as exc:
+                warnings.append({"code": "L1_ADR0040_CHECK_ERR", "detail": f"Không kiểm tra được ADR-0040: {exc.__class__.__name__}"})
 
     # 1c. Tử Vi: khớp ngày âm/Tử Vi theo quy ước Dạ Tý + soát từng câu qua `soat_bai.tim_loi`
     if isinstance(tu_vi, Mapping) and tu_vi.get("palaces"):

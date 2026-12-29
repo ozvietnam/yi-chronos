@@ -250,3 +250,23 @@ def test_layer_4_cross_model_bridge_is_zero_pii():
     assert rep["layer_summary"]["layer_4_cross_model"]["status"] == "evaluated"
     assert rep["layer_summary"]["layer_4_cross_model"]["passed"] is True
     assert len(seen_bundles) == 1
+
+
+def test_layer_1_adr0040_detects_ambiguous_1970_clock_without_region():
+    from engine.cross_paradigm.phan_bien_ket_qua_user import critique_layer_1_math
+
+    amb = critique_layer_1_math({
+        "birth_datetime_local": "1970-06-15T07:30:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "gender": "nam",
+        "payload": {},
+    })
+    assert "L1_ADR0040_AMBIGUOUS" in {w["code"] for w in amb["warnings"]}
+
+    resolved = critique_layer_1_math({
+        "birth_datetime_local": "1970-06-15T07:30:00",
+        "timezone": "Etc/GMT-8",
+        "gender": "nam",
+        "payload": {},
+    })
+    assert "L1_ADR0040_AMBIGUOUS" not in {w["code"] for w in resolved["warnings"]}
