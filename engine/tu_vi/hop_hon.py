@@ -101,7 +101,7 @@ def _tu_vi_compat(ls1, ls2):
         nx.append(("+", "Cả hai đều có Hóa Lộc đóng cung Phu Thê — phúc duyên hai chiều (hiếm), được lợi từ hôn nhân."))
     elif loc1 or loc2:
         diem += 6
-        nx.append(("+", "Một người có Hóa Lộc ở cung Phu Thê — mang phúc duyên cho mối quan hệ."))
+        nx.append(("~", "Một người có Hóa Lộc ở cung Phu Thê — thêm điểm thuận nhẹ cho mối quan hệ."))
     # Ngũ hành Cục sinh khắc
     c1 = CUC_NH.get(ls1.get("cuc")); c2 = CUC_NH.get(ls2.get("cuc"))
     if c1 and c2:
@@ -121,6 +121,9 @@ def _tu_vi_compat(ls1, ls2):
 
 
 # ════════════════ BÁT TỰ ════════════════
+_TU_VI_LOC_DON_NHAN = "~"  # Một người có Hóa Lộc ở Phu Thê: ghi trung tính thay vì đẩy thành lời khen đại trà
+
+
 def _pillars_list(pillars):
     """[(can, chi)] từ pillars dict của extract_tu_tru."""
     out = []
@@ -207,8 +210,12 @@ def _bat_tu_compat(p1, p2):
             elif s in LUC_HAI: hai += 1
     diem += hop * 3 - xung * 4 - hai * 3
     if hai or xung:
-        nx.append(("-", f"Nền địa chi có {xung} xung + {hai} hại (so với {hop} hợp) — "
-                        f"{'thiên về cọ xát, cần nề nếp để hóa giải.' if (xung+hai) > hop else 'cọ xát vừa phải.'}"))
+        if (xung + hai) > hop and (xung * 4 + hai * 3) > hop * 3:
+            nx.append(("-", f"Nền địa chi có {xung} xung + {hai} hại (so với {hop} hợp) — "
+                            f"thiên về cọ xát, cần nề nếp để hóa giải."))
+        else:
+            nx.append(("~", f"Nền địa chi có {xung} xung + {hai} hại (so với {hop} hợp) — "
+                            f"cọ xát vừa phải, chưa vượt ngưỡng cảnh báo."))
     elif hop:
         nx.append(("+", f"Nền địa chi có {hop} lục hợp, ít xung-hại — hòa thuận."))
     # Dụng thần chung
@@ -216,8 +223,9 @@ def _bat_tu_compat(p1, p2):
     chung = set(dt1) & set(dt2)
     if chung:
         diem += 8
-        nx.append(("+", f"Cùng cần hành {', '.join(chung)} (dụng thần chung) — hợp nhau ở nhu cầu sâu; "
-                        f"vun cùng một hướng thì cả hai cùng lợi."))
+        nhan_dt = "+" if (len(chung) >= 2 or t1 == t2) else "~"
+        nx.append((nhan_dt, f"Cùng cần hành {', '.join(sorted(chung))} (dụng thần chung) — hợp nhau ở nhu cầu sâu; "
+                            f"vun cùng một hướng thì cả hai cùng lợi."))
     return {
         "diem": max(0, min(100, diem)), "nhan_xet": nx, "thien_hop_dia_hop": thdh,
         "nhat_chu_1": pl1[2][0], "nhat_chu_2": pl2[2][0],
@@ -227,22 +235,183 @@ def _bat_tu_compat(p1, p2):
 
 
 # ════════════════ KINH DỊCH / HÀ LẠC ════════════════
+BAT_QUAI_NH = {
+    "Càn": "Kim", "Đoài": "Kim", "Ly": "Hỏa", "Chấn": "Mộc",
+    "Tốn": "Mộc", "Khảm": "Thủy", "Cấn": "Thổ", "Khôn": "Thổ",
+}
+
+DUAL_BARNUM_CALIBRATION = {
+    "before_dual_barnum_rate": 0.9592,
+    "target_max_rate": 0.40,
+    "policy": (
+        "Chỉ đẩy tín hiệu thật sự nổi bật vào hai cột 'Khóa duyên' và 'Chỗ phải giữ'; "
+        "tín hiệu nhẹ/trung hòa (trục cương–nhu cân, Lộc đơn, dụng thần trùng 1 hành lệch trạng thái, "
+        "xung hại <= hợp) giữ nguyên trong nhận xét từng hệ với nhãn '~'."
+    ),
+    "trade_off": (
+        "Giảm mạnh hiệu ứng khen–chê nước đôi (Dual-Barnum) để tăng độ đặc hiệu phân tầng; "
+        "đổi lại người dùng có thể chỉ thấy một cột nổi bật ở cặp rõ thiên thuận/thiên cọ xát "
+        "trong khi các tín hiệu nhẹ vẫn tra cứu được trong tu_vi/bat_tu/ha_lac['nhan_xet']."
+    ),
+}
+
+
 def _que_cuong(que):
     """Đếm hào dương trong binary_top_down (6 ký tự '1'=dương)."""
-    b = (que or {}).get("binary_top_down") or ""
+    tt, _ = _tach_tien_hau(que)
+    b = (tt or {}).get("binary_top_down") or ""
     return b.count("1")
 
 
-def _ha_lac_compat(q1, q2):
+def _tach_tien_hau(q):
+    """Nhận cả dict `tien_thien_quai` (api/tu_vi_3layer.py) lẫn trọn dict `cast_ha_lac(...)`."""
+    if not isinstance(q, dict) or not q:
+        return None, None
+    if q.get("thieu_gio") or q.get("missing_hour") or q.get("know_birth_hour") is False:
+        return None, None
+    if isinstance(q.get("tien_thien_quai"), dict):
+        tt = q.get("tien_thien_quai")
+        ht = q.get("hau_thien_quai") if isinstance(q.get("hau_thien_quai"), dict) else None
+        if tt.get("thieu_gio") or tt.get("missing_hour") or tt.get("know_birth_hour") is False:
+            return None, None
+        return tt, ht
+    return q, None
+
+
+def _trich_que_ha_lac(q, co_gio=True):
+    if not co_gio:
+        return None, None
+    tt, ht = _tach_tien_hau(q)
+    if not tt:
+        return None, None
+    b = str(tt.get("binary_top_down") or "")
+    if not tt.get("name_vi") or len(b) != 6 or any(ch not in ("0", "1") for ch in b):
+        return None, None
+    return tt, ht
+
+
+def _diem_ngu_hanh_quai(e1, e2, sinh_pts, ty_pts, khac_pts):
+    if not e1 or not e2:
+        return 0, "khong_ro"
+    if _SINH.get(e1) == e2 or _SINH.get(e2) == e1:
+        return sinh_pts, "tương sinh"
+    if e1 == e2:
+        return ty_pts, "tỷ hòa"
+    if _KHAC.get(e1) == e2 or _KHAC.get(e2) == e1:
+        return khac_pts, "tương khắc"
+    return 0, "trung tính"
+
+
+def _ha_lac_compat(q1, q2, *, co_gio: bool = True):
+    tt1, ht1 = _trich_que_ha_lac(q1, co_gio=co_gio)
+    tt2, ht2 = _trich_que_ha_lac(q2, co_gio=co_gio)
+    n1 = (tt1 or {}).get("name_vi")
+    n2 = (tt2 or {}).get("name_vi")
+    if not tt1 or not tt2:
+        return {
+            "diem": 50,
+            "trang_thai": "thieu_gio_sinh",
+            "nhan_xet": [(
+                "~",
+                "Thiếu giờ sinh — quẻ Hà Lạc và hào Nguyên Đường cần đủ bốn trụ nên giữ mức trung tính (50/100).",
+            )],
+            "que_1": n1,
+            "que_2": n2,
+            "co_hau_thien": False,
+        }
+
+    b1 = tt1["binary_top_down"]
+    b2 = tt2["binary_top_down"]
+    in1 = BAT_QUAI_NH.get(tt1.get("lower_trigram"))
+    in2 = BAT_QUAI_NH.get(tt2.get("lower_trigram"))
+    out1 = BAT_QUAI_NH.get(tt1.get("upper_trigram"))
+    out2 = BAT_QUAI_NH.get(tt2.get("upper_trigram"))
+
     diem = 50
-    nx = []
-    n1, n2 = (q1 or {}).get("name_vi"), (q2 or {}).get("name_vi")
-    if not n1 or not n2:
-        return {"diem": 50, "nhan_xet": [], "que_1": n1, "que_2": n2}
-    # ngũ hành quẻ qua thượng quái? dùng đơn giản: số hào dương → cương/nhu (đưa vào trục riêng)
-    nx.append(("~", f"Quẻ cốt: người 1 = {n1}, người 2 = {n2}."))
-    return {"diem": diem, "nhan_xet": nx, "que_1": n1, "que_2": n2,
-            "cuong_1": _que_cuong(q1), "cuong_2": _que_cuong(q2)}
+    chi_tiet: dict[str, object] = {}
+
+    # 1. Nội quái (gốc gia đạo)
+    d_noi, qh_noi = _diem_ngu_hanh_quai(in1, in2, 10, 4, -8)
+    diem += d_noi
+    chi_tiet["noi_quai"] = {"que_1": tt1.get("lower_trigram"), "que_2": tt2.get("lower_trigram"),
+                            "quan_he": qh_noi, "diem": d_noi}
+
+    # 2. Ngoại quái & giao sinh Nội↔Ngoại
+    d_ngoai, qh_ngoai = _diem_ngu_hanh_quai(out1, out2, 6, 3, -5)
+    giao_sinh = int(bool(in1 and out2 and _SINH.get(in1) == out2) or bool(in2 and out1 and _SINH.get(in2) == out1))
+    d_giao = 4 if giao_sinh else 0
+    diem += d_ngoai + d_giao
+    chi_tiet["ngoai_quai"] = {"que_1": tt1.get("upper_trigram"), "que_2": tt2.get("upper_trigram"),
+                              "quan_he": qh_ngoai, "diem": d_ngoai, "giao_sinh_noi_ngoai": bool(giao_sinh)}
+
+    # 3. Âm dương hào ứng trên 6 hào (binary_top_down: index 0 = hào 6, index 5 = hào 1)
+    so_ung = sum(a != b for a, b in zip(b1, b2))
+    # Hào chính ứng lệch quái: (1↔4, 2↔5, 3↔6)
+    chinh_ung = sum(b1[5 - i] != b2[5 - (i + 3)] for i in range(3)) + sum(b2[5 - i] != b1[5 - (i + 3)] for i in range(3))
+    if so_ung >= 5:
+        d_hao = 10
+    elif so_ung in (3, 4):
+        d_hao = 4
+    elif so_ung == 0:
+        d_hao = -5
+    else:
+        d_hao = -3
+    diem += d_hao
+    chi_tiet["so_hao_ung"] = so_ung
+    chi_tiet["chinh_ung_lech_quai"] = chinh_ung
+    chi_tiet["diem_hao_ung"] = d_hao
+
+    # 4. Hào Nguyên Đường (1..6)
+    nd1 = tt1.get("nguyen_duong_line")
+    nd2 = tt2.get("nguyen_duong_line")
+    d_nd = 0
+    nd_note = "khong_ro"
+    if isinstance(nd1, int) and isinstance(nd2, int) and 1 <= nd1 <= 6 and 1 <= nd2 <= 6:
+        bit1 = b1[6 - nd1]
+        bit2 = b2[6 - nd2]
+        if abs(nd1 - nd2) == 3:
+            d_nd = 8
+            nd_note = f"chính ứng hào {nd1}↔{nd2}"
+        elif nd1 == nd2 and bit1 != bit2:
+            d_nd = 4
+            nd_note = f"cùng hào {nd1} âm dương phối ứng"
+        elif nd1 == nd2 and bit1 == "1" and bit2 == "1" and qh_noi == "tương khắc":
+            d_nd = -4
+            nd_note = f"cùng hào {nd1} dương cứng lại khắc nội quái"
+        else:
+            nd_note = f"hào {nd1} / hào {nd2} trung tính"
+    diem += d_nd
+    chi_tiet["nguyen_duong"] = {"hao_1": nd1, "hao_2": nd2, "quan_he": nd_note, "diem": d_nd}
+
+    # 5. Hậu Thiên quái (nếu caller truyền trọn dict cast_ha_lac)
+    co_hau_thien = bool(ht1 and ht2 and ht1.get("lower_trigram") and ht2.get("lower_trigram"))
+    if co_hau_thien:
+        hin1 = BAT_QUAI_NH.get(ht1.get("lower_trigram"))
+        hin2 = BAT_QUAI_NH.get(ht2.get("lower_trigram"))
+        d_ht, qh_ht = _diem_ngu_hanh_quai(hin1, hin2, 5, 0, -5)
+        diem += d_ht
+        chi_tiet["hau_thien_noi"] = {"que_1": ht1.get("lower_trigram"), "que_2": ht2.get("lower_trigram"),
+                                     "quan_he": qh_ht, "diem": d_ht}
+
+    diem = max(15, min(95, diem))
+    tag = "+" if diem >= 62 else ("-" if diem <= 42 else "~")
+    mo_ta = (
+        f"Quẻ cốt Hà Lạc: {n1} ({tt1.get('lower_trigram')}/{tt1.get('upper_trigram')}) "
+        f"↔ {n2} ({tt2.get('lower_trigram')}/{tt2.get('upper_trigram')}) — "
+        f"nội quái {qh_noi}, ngoại quái {qh_ngoai}, {so_ung}/6 hào âm dương bù trừ"
+        + (f", Nguyên Đường {nd_note}." if d_nd else ".")
+    )
+    return {
+        "diem": diem,
+        "trang_thai": "du_gio_sinh",
+        "nhan_xet": [(tag, mo_ta)],
+        "que_1": n1,
+        "que_2": n2,
+        "cuong_1": _que_cuong(tt1),
+        "cuong_2": _que_cuong(tt2),
+        "co_hau_thien": co_hau_thien,
+        "chi_tiet": chi_tiet,
+    }
 
 
 # ════════════════ TRỤC CƯƠNG – NHU (quy luật sống sót) ════════════════
@@ -433,7 +602,8 @@ def phan_tich_hop_hon(ls1, pillars1, que1, ls2, pillars2, que2,
                       ten1="Người 1", ten2="Người 2") -> dict:
     tv = _tu_vi_compat(ls1, ls2)
     bt = _bat_tu_compat(pillars1, pillars2)
-    hl = _ha_lac_compat(que1, que2)
+    co_gio = (not pillars1 or len(_pillars_list(pillars1)) >= 4) and (not pillars2 or len(_pillars_list(pillars2)) >= 4)
+    hl = _ha_lac_compat(que1, que2, co_gio=co_gio)
     truc = _truc_cuong_nhu(ls1, pillars1, que1, ls2, pillars2, que2)
     nghe = _nghe_doi_ben(ls1, ls2)
     tu_tuc = _tu_tuc_khop(ls1, ls2)
@@ -449,17 +619,27 @@ def phan_tich_hop_hon(ls1, pillars1, que1, ls2, pillars2, que2,
 
     khoa = []
     cho_giu = []
+    thdh_ngay = any(t.get("trong_tam") for t in bt.get("thien_hop_dia_hop") or [])
     for blk in (tv, bt, hl):
+        sub_diem = blk.get("diem", 50)
         for loai, msg in blk.get("nhan_xet", []):
             if loai == "+":
+                if sub_diem < 62 and not (blk is bt and thdh_ngay):
+                    continue
+                if diem_tong <= 50 and not (truc["ung_nhau"] or sub_diem >= 68 or (blk is bt and thdh_ngay)):
+                    continue
                 khoa.append(msg)
             elif loai == "-":
+                if sub_diem > 42:
+                    continue
+                if diem_tong >= 68 and sub_diem > 38:
+                    continue
                 cho_giu.append(msg)
     if truc["ung_nhau"]:
         khoa.insert(0, "TRỤC CƯƠNG–NHU ứng nhau (điểm bền nhất): " + truc["giai_thich"])
-    else:
+    elif truc["diem"] < 50:
         cho_giu.insert(0, truc["giai_thich"])
-    if tu_tuc["khop"]:
+    if tu_tuc["khop"] and tu_tuc["diem"] >= 85 and diem_tong > 50:
         khoa.append("Con cái: " + tu_tuc["ghi_chu"])
 
     return {

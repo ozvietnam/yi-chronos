@@ -39,6 +39,42 @@ import unicodedata
 
 KHOP, KHONG_KHOP, TUY_VAN, CHUA_RO = "khop", "khong_khop", "tuy_van", "chua_ro"
 
+DA_THANH_ADR_0002: dict[str, dict] = {
+    "toan_thu_q3:10102": {
+        "mo_ta": "Hỏa Tinh, Linh Tinh đồng cung (Toàn Thư Q3 tr. 128: «加廉、杀、破、铃,孤克»)",
+        "toan_thu_trung_chau": {"so_la_khop": 0, "tong_khuon": 1440, "ty_le": 0.0},
+        "tan_bien_sach_viet": {"so_la_khop": 120, "tong_khuon": 1440, "ty_le": 120 / 1440},
+        "chuan_adr": "ADR-0002",
+    }
+}
+
+
+def kiem_hoa_linh_da_thanh(year_stem: str, year_branch: str, hour_branch: str, gender: str) -> dict:
+    """So sánh đồng cung Hỏa–Linh trên cả 3 lối an (ADR-0002 đa thanh, không gộp hay cắt bỏ phái)."""
+    from engine.tu_vi.hoa_linh_phai import cac_loi
+
+    ds = cac_loi(year_stem, year_branch, hour_branch, gender)
+    theo_phai = {
+        x["ten"]: {
+            "hoa": x["hoa"],
+            "linh": x["linh"],
+            "dong_cung": x["hoa"] == x["linh"],
+            "nguon": x["nguon"],
+            "dang_dung": x["dang_dung"],
+        }
+        for x in ds
+    }
+    return {
+        "ma_tham_chieu": "toan_thu_q3:10102",
+        "chuan_adr": "ADR-0002",
+        "theo_phai": theo_phai,
+        "ty_le_dong_cung_1440": {
+            "Trung Châu": "0/1.440 (0,00%)",
+            "Toàn Thư": "0/1.440 (0,00%)",
+            "Phần lớn sách Việt": "120/1.440 (8,33%)",
+        },
+    }
+
 IDX_TO_CHI = ["ty", "suu", "dan", "mao", "thin", "ti", "ngo", "mui", "than", "dau", "tuat", "hoi"]
 CHI_VN = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
 # Lối viết khác trong sách miền Nam và bản in cũ: Tí = Tý, Tị = Tỵ, Quí = Quý ("Mẹo" xem _MEO_RE).
@@ -472,7 +508,14 @@ def khop(yc: dict, la: dict, sao_chinh: str | None = None, chi_goc: int | None =
             break
         hong = hong or (con if cung_cung else None)
     if hong:
-        return KHONG_KHOP, f"câu nói về {', '.join(dict.fromkeys(_ten(n) for n in hong))} ở cùng cung với {ten_chinh}; trên lá này thì không"
+        hong_ma = {m for n in hong for m in n}
+        ly_do = f"câu nói về {', '.join(dict.fromkeys(_ten(n) for n in hong))} ở cùng cung với {ten_chinh}; trên lá này thì không"
+        if sao_chinh in ("hoa_tinh", "linh_tinh") and (hong_ma & {"hoa_tinh", "linh_tinh"}):
+            ly_do += (
+                " (ADR-0002 đa thanh: theo phép an Trung Châu / Toàn Thư quyển 2 hai sao không đồng cung 0/1.440; "
+                "theo phép đếm ngược chiều của Tân Biên / phần lớn sách Việt thì đồng cung ở 120/1.440 = 8,33% khuôn lá số)"
+            )
+        return KHONG_KHOP, ly_do
 
     rieng = False  # câu nói đúng cấu hình riêng của lá (có sao đi kèm / Hóa mà câu nhắc)
     khac: list[tuple[str, bool]] = []  # (tên để nêu lý do, lá có không)

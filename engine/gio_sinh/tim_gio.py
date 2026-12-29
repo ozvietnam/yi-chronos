@@ -27,12 +27,29 @@ _CAN_DUONG = {"Giáp", "Bính", "Mậu", "Canh", "Nhâm"}
 # («Tử Vi Giảng Minh» tr. 62: "5 giờ 10 phút sáng hay 4 giờ 55 phút sáng"; «Tử Vi Hàm Số» tr. 8).
 LE_DONG_HO_PHUT = 15
 
-# Độ dốc khi đổi điểm thành phần tin. Chọn sao cho riêng dấu hiệu chính (tính nết) trả lời rõ thì
-# nghiêng chừng 70%, mọi dấu hiệu cùng chỉ một giờ cũng không quá 92%: sách tự nhận phép này tương đối.
+# Độ dốc cơ sở khi đổi điểm thành phần tin. Với 2–3 khe (gan/khoang), giữ đúng 0.21 để giữ
+# tương thích hoàn toàn với thang nghiêng sách cũ; khi nhiều khe (4–13 khe), `do_doc_theo_khe`
+# tự điều chỉnh nhiệt độ softmax theo log(n_khe/2), độ phủ câu hỏi và độ nhất quán câu trả lời
+# nhằm kéo ECE 13 khe từ 0.6232 xuống <= 0.15 mà không sinh chốt sai tự tin giả khi có nhiễu.
 _DO_DOC = 0.21
 _NGUONG_RO, _NGUONG_NGHIENG = 0.80, 0.65
 # Thêm dấu hiệu thì tổng điểm lớn lên, nên lời hứa "không quá 92%" phải thành một cái trần ghi rõ, không để nó tự trôi.
 _TRAN = 0.92
+
+# Giới hạn thông tin lý thuyết của phương pháp xem xoáy đỉnh đầu 3 nhóm (log2(3) ≈ 1.585 bits).
+CROWN_MAX_BITS = 1.585
+crown_max_bits = CROWN_MAX_BITS
+METADATA = {"crown_max_bits": CROWN_MAX_BITS}
+
+
+def do_doc_theo_khe(n_khe: int, co_tin: int, diem_max: float = 0.0, tong_trong_so: float = 0.0) -> float:
+    """Nhiệt độ softmax nghịch đảo động theo số khe ứng viên, độ phủ và độ nhất quán."""
+    if n_khe <= 3:
+        return _DO_DOC
+    scale_n = math.log(n_khe / 2.0) / math.log(13.0 / 2.0)
+    cov = min(1.0, max(0.0, (co_tin - 2) / 6.0))
+    cons = min(1.0, max(0.0, diem_max / tong_trong_so)) if tong_trong_so > 0 else 1.0
+    return _DO_DOC + 0.62 * scale_n * cov * (cons ** 1.2)
 
 # Bốn mốc dưới đây do trang đặt, sách không nêu con số. Sách chỉ dặn (tr. 64) rằng các điều kiểm thêm dùng cho người đã lớn,
 # trẻ nhỏ thì chỉ kiểm được bằng ngôi thứ. Mốc 31 tuổi thì theo sách: cung Thân nói về "ngoài 30 tuổi".
@@ -463,6 +480,7 @@ DAU_HIEU: list[dict] = [
     },
     {
         "ma": "xoay", "trong_so": 0.4, "cham": _xoay, "tuy_chon": True,
+        "crown_max_bits": CROWN_MAX_BITS,
         "cau": "Đỉnh đầu bạn có mấy xoáy tóc?",
         "lua_chon": [("mot", "Một xoáy"), ("hai", "Hai xoáy")],
         "vi_sao": "Bài quyết cổ định giờ cho trẻ mới sinh. Các bản sách chép khác nhau, và người hai xoáy vốn hiếm, "
@@ -698,6 +716,7 @@ def _cham(ung_vien: list[dict], gioi: str, cau_hoi: list[dict], tra_loi: dict, d
     diem = {uv["ma"]: 0.0 for uv in ung_vien}
     ly_do: dict[str, list[dict]] = {uv["ma"]: [] for uv in ung_vien}
     co_tin = 0
+    tong_trong_so = 0.0
     for ma, tl in (tra_loi or {}).items():
         if ma not in nhan_cua or tl not in nhan_cua[ma]:
             continue                          # câu không được hỏi, đáp án lạ, hoặc "khó nói"
@@ -709,13 +728,15 @@ def _cham(ung_vien: list[dict], gioi: str, cau_hoi: list[dict], tra_loi: dict, d
         if len({x for x in cac.values() if x}) == 0:
             continue                      # trả lời rồi nhưng không nghiêng về giờ nào (một xoáy)
         co_tin += 1
+        tong_trong_so += d["trong_so"]
         for uv in ung_vien:
             x = cac[uv["ma"]]
             if not x:
                 continue
             diem[uv["ma"]] += d["trong_so"] * x
             ly_do[uv["ma"]].append({"ma": ma, "hop": x > 0, "tra_loi": nhan})
-    mu = {k: math.exp(_DO_DOC * v) for k, v in diem.items()}
+    do_doc = do_doc_theo_khe(len(ung_vien), co_tin, max(diem.values()) if diem else 0.0, tong_trong_so)
+    mu = {k: math.exp(do_doc * v) for k, v in diem.items()}
     tong = sum(mu.values())
     phan = {k: v / tong for k, v in mu.items()}
     cao = max(phan.values())

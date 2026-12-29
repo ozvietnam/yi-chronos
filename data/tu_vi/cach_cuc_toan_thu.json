@@ -156,5 +156,27 @@
   {"ten": "Khô mộc phùng xuân", "cau": "枯木逢春", "trang": 80, "ly_do": "nói về vận hạn"},
   {"ten": "Nhất sinh cô bần", "cau": "一生孤贫", "trang": 79, "ly_do": "«居陷地»: phải chọn bảng độ sáng theo phái, sách không ghi rõ các cung"},
   {"ten": "Quân tử tại dã", "cau": "君子在野", "trang": 79, "ly_do": "«贪刑交会,而吉临陷地»: câu định nghĩa không đủ rõ để máy kiểm"}
- ]
+ ],
+ "da_thanh_adr_0002": {
+  "toan_thu_q3:10102": {
+   "cung": "huynh_de",
+   "sao": ["hoa_tinh", "linh_tinh"],
+   "han": "加廉、杀、破、铃,孤克",
+   "viet": "đơn chiếc, xung khắc",
+   "trang": 128,
+   "toan_thu_trung_chau": {
+    "so_la_khop": 0,
+    "tong_khuon": 1440,
+    "ty_le": 0.0,
+    "nguon": "«Tử Vi Đẩu Số Toàn Thư» quyển 2 trang 69 (chỉ an theo chi năm); «Trung Châu Tam Hợp phái» quyển 1 trang 74 (Hỏa, Linh cùng đếm thuận theo giờ sinh)"
+   },
+   "tan_bien_sach_viet": {
+    "so_la_khop": 120,
+    "tong_khuon": 1440,
+    "ty_le": 0.08333,
+    "nguon": "«Tử Vi Đẩu Số Tân Biên» trang 12, «Tử Vi Thực Hành» trang 25 (Hỏa Tinh, Linh Tinh đếm ngược chiều nhau tùy âm dương nam nữ, đồng cung tại Sửu/Mùi hoặc Mão/Dậu)"
+   },
+   "ket_luan_adr_0002": "ADR-0002 đa thanh: không cắt bỏ trích dẫn Toàn Thư Q3:10102 và không gọi cổ văn sai. Khác biệt 0/1.440 so với 120/1.440 (8,33%) phát sinh từ quy ước chiều đếm Hỏa–Linh của từng phái; cần trình bày song song theo đúng hệ quy chiếu của tác giả."
+  }
+ }
 }
