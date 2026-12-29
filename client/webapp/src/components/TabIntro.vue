@@ -45,13 +45,13 @@ defineProps({
 .ti-icon {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
-  border: 1px solid var(--read-border);
-  border-radius: 8px;
-  color: var(--read-rule);
-  background: transparent;
+  border: 1px solid var(--read-border-strong);
+  border-radius: 5px;
+  color: var(--read-han);
+  background: var(--read-cite-bg);
   line-height: 1;
 }
 .ti-text { flex: 1; min-width: 0; }

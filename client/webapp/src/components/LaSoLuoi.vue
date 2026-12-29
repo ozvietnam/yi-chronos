@@ -19,30 +19,183 @@ const o = computed(() => props.cung.filter((c) => O[c.chi]).map((c) => ({ ...c, 
       <span class="lsl-chi">{{ CHI[c.chi] }}</span>
     </button>
     <div class="lsl-giua">
-      <b>{{ ten }}</b>
-      <span>{{ sinh }}</span>
-      <small>Bấm một ô để đọc</small>
+      <svg class="lsl-giua-bg" viewBox="0 0 240 160" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+        <line x1="0" y1="0" x2="240" y2="160" stroke="currentColor" stroke-width="0.6" />
+        <line x1="240" y1="0" x2="0" y2="160" stroke="currentColor" stroke-width="0.6" />
+        <circle cx="120" cy="80" r="62" fill="none" stroke="currentColor" stroke-width="0.8" />
+        <circle cx="120" cy="80" r="44" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 4" />
+      </svg>
+      <div class="lsl-giua-nd">
+        <b>{{ ten }}</b>
+        <span>{{ sinh }}</span>
+        <small>Bấm một ô để đọc</small>
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-.lsl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(96px, auto)); gap: 6px; }
-.lsl-o { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; padding: 10px 9px; text-align: left; font: inherit; cursor: pointer;
-  color: var(--read-text); background: var(--read-bg-soft); border: 1px solid var(--read-border); border-radius: 8px;
-  transition: background-color 160ms var(--ease-out-quart), border-color 160ms var(--ease-out-quart), transform 140ms var(--ease-spring); }
-.lsl-o:hover, .lsl-o:focus-visible { border-color: var(--read-rule); background: var(--read-surface-elevated); outline: none; box-shadow: 0 0 0 1px var(--read-rule); }
-.lsl-o:active { transform: scale(0.98); }
-.lsl-o.menh { border: 1.5px solid var(--read-rule); background: linear-gradient(160deg, var(--read-cite-bg), var(--read-surface-elevated)); box-shadow: inset 3px 0 0 var(--read-vermilion); }
-.lsl-ten { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color: var(--read-heading); line-height: 1.25; }
-.lsl-ten em { font-style: normal; color: var(--read-vermilion-text); }
-.lsl-sao { display: flex; flex-direction: column; font-size: 0.875rem; line-height: 1.38; color: var(--read-text-soft); }
-.lsl-sao i { font-style: normal; color: var(--read-text-faint); }
-.lsl-chi { margin-top: auto; font-size: 0.78rem; font-weight: 600; color: var(--read-han); font-variant-numeric: tabular-nums; }
-.lsl-giua { grid-row: 2 / 4; grid-column: 2 / 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 14px; text-align: center;
-  border: 1px solid var(--read-border); border-radius: 10px; background: radial-gradient(circle, var(--read-cite-bg), transparent 72%);
-  color: var(--read-text-dim); min-width: 0; font-size: 0.875rem; }
-.lsl-giua b { font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; color: var(--read-heading); overflow-wrap: anywhere; }
-@media (min-width: 760px) { .lsl { grid-template-rows: repeat(4, minmax(112px, auto)); gap: 8px; } .lsl-o { padding: 12px; } .lsl-ten { font-size: 0.96rem; } .lsl-sao { font-size: 0.9375rem; } }
-@media (prefers-reduced-motion: reduce) { .lsl-o { transition: none; } .lsl-o:active { transform: none; } }
+.lsl {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(100px, auto));
+  gap: 1px;
+  padding: 0;
+  background: var(--read-border-strong);
+  border: 1.5px solid var(--read-border-strong);
+  border-radius: 2px;
+  outline: 1px solid var(--read-border-strong);
+  outline-offset: 4px;
+  margin: 5px;
+  box-shadow: var(--read-shadow-card);
+}
+.lsl-o {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+  padding: 11px 10px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  color: var(--read-text);
+  background: var(--read-surface);
+  border: 0;
+  border-radius: 0;
+  transition: background-color 160ms var(--ease-out-quart), box-shadow 160ms var(--ease-out-quart);
+}
+.lsl-o:hover,
+.lsl-o:focus-visible {
+  background: var(--read-surface-elevated);
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--read-rule);
+  z-index: 1;
+}
+.lsl-o.menh {
+  background: linear-gradient(160deg, var(--read-vermilion-soft) 0%, var(--read-cite-bg) 42%, var(--read-surface-elevated) 100%);
+  box-shadow: inset 3px 0 0 var(--read-vermilion);
+}
+.lsl-o.menh::after {
+  content: "命";
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--read-vermilion);
+  border-radius: 2px;
+  background: var(--read-vermilion-soft);
+  color: var(--read-vermilion-text);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+.lsl-o.menh:hover,
+.lsl-o.menh:focus-visible {
+  box-shadow: inset 3px 0 0 var(--read-vermilion), inset 0 0 0 1.5px var(--read-vermilion);
+}
+.lsl-ten {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--read-heading);
+  line-height: 1.25;
+  padding-right: 18px;
+}
+.lsl-ten em {
+  font-style: normal;
+  color: var(--read-vermilion-text);
+}
+.lsl-sao {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+  line-height: 1.38;
+  color: var(--read-text-soft);
+}
+.lsl-sao i {
+  font-style: normal;
+  color: var(--read-text-faint);
+}
+.lsl-chi {
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--read-han);
+  font-variant-numeric: tabular-nums;
+}
+.lsl-giua {
+  position: relative;
+  grid-row: 2 / 4;
+  grid-column: 2 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(circle, var(--read-cite-bg) 0%, var(--read-bg-soft) 72%);
+  color: var(--read-text-dim);
+  min-width: 0;
+  font-size: 0.875rem;
+}
+.lsl-giua-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--read-han);
+  opacity: 0.2;
+  pointer-events: none;
+}
+.lsl-giua-nd {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.lsl-giua b {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--read-heading);
+  overflow-wrap: anywhere;
+}
+.lsl-giua small {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--read-text-dim);
+}
+@media (min-width: 760px) {
+  .lsl {
+    grid-template-rows: repeat(4, minmax(114px, auto));
+  }
+  .lsl-o {
+    padding: 13px 12px;
+  }
+  .lsl-ten {
+    font-size: 0.96rem;
+  }
+  .lsl-sao {
+    font-size: 0.9375rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lsl-o {
+    transition: none;
+  }
+}
 </style>

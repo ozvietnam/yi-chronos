@@ -213,13 +213,13 @@ onMounted(() => { loadStats(); loadBooks(); });
 .av-books { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1rem 0; }
 .av-book { text-align: left; display: flex; flex-direction: column; gap: .15rem; cursor: pointer;
   border: 1px solid var(--read-border, #ccc); border-radius: 10px; padding: .55rem .8rem; background: transparent; color: inherit; }
-.av-book.on { border-color: #7c3aed; background: rgba(124,58,237,.06); }
+.av-book.on { border-color: var(--read-jade); background: var(--read-note-bg); }
 .av-book-ten { font-weight: 600; font-size: .92rem; }
 .av-book-n { font-size: .78rem; color: var(--read-muted, #999); }
 .av-sections { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .av-sec { text-align: left; cursor: pointer; border: 1px solid var(--read-border, #ddd); border-radius: 8px;
   padding: .35rem .6rem; background: transparent; color: inherit; display: flex; flex-direction: column; gap: .1rem; }
-.av-sec.on { border-color: #7c3aed; background: rgba(124,58,237,.06); }
+.av-sec.on { border-color: var(--read-jade); background: var(--read-note-bg); }
 .av-sec.st-verified { border-left: 3px solid #16a34a; }
 .av-sec.st-done { border-left: 3px solid #ca8a04; }
 .av-sec-ten { font-size: .85rem; font-weight: 500; }
@@ -228,12 +228,12 @@ onMounted(() => { loadStats(); loadBooks(); });
 .av-atoms-head h3 { margin: 0; font-size: 1.05rem; }
 .av-toggle { font-size: .85rem; color: var(--read-muted, #888); cursor: pointer; }
 .av-bulk { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; margin-bottom: .6rem;
-  padding: .5rem .8rem; border-radius: 8px; background: rgba(124,58,237,.08); border: 1px solid rgba(124,58,237,.22); font-size: .9rem; }
+  padding: .5rem .8rem; border-radius: 8px; background: var(--read-note-bg); border: 1px solid var(--read-border-strong); font-size: .9rem; }
 .av-bulk button { padding: .35rem .8rem; }
 .av-atom-top { display: flex; align-items: flex-start; gap: .6rem; }
 .av-atom-top .av-atom-q { flex: 1; }
 .av-atom-sel { margin-top: .25rem; width: 18px; height: 18px; cursor: pointer; flex: 0 0 auto; }
-.av-atom.sel { background: rgba(124,58,237,.05); border-color: #7c3aed; }
+.av-atom.sel { background: var(--read-note-bg); border-color: var(--read-jade); }
 .av-atom { border: 1px solid var(--read-border, #ddd); border-radius: 10px; padding: .8rem 1rem; margin-bottom: .7rem;
   background: var(--read-bg, transparent); }
 .av-atom.ok { border-left: 3px solid #16a34a; }

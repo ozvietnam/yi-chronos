@@ -86,7 +86,7 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
 .section-h {
   margin: 14px 0 6px 0;
   font-size: 12px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.55));
+  color: var(--text-muted, var(--read-text-dim));
   text-transform: uppercase;
   letter-spacing: 0.6px;
   font-weight: 700;
@@ -96,13 +96,13 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
 .case-studies-block {
   margin: 20px 0;
   padding: 16px 18px;
-  background: linear-gradient(180deg, rgba(232, 201, 90, 0.05) 0%, rgba(20, 30, 45, 0.3) 100%);
+  background: linear-gradient(180deg, rgba(232, 201, 90, 0.05) 0%, var(--read-bg-soft) 100%);
   border: 1px solid rgba(232, 201, 90, 0.3);
   border-radius: 8px;
 }
 .case-paradigm-tag {
   font-size: 11px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--text-muted, var(--read-text-dim));
   font-style: italic;
   margin-left: 8px;
 }
@@ -119,7 +119,7 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
 .case-warning b { color: #f5e6b1; }
 
 .case-pattern-card {
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--read-overlay-subtle);
   border-radius: 6px;
   padding: 12px 14px;
   margin: 10px 0;
@@ -154,7 +154,7 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
 .badge-ambiguous_warning {
   background: rgba(245, 158, 11, 0.18);
   border: 1px solid rgba(245, 158, 11, 0.4);
-  color: #fcd34d;
+  color: var(--read-han);
 }
 .badge-hung {
   background: rgba(214, 90, 74, 0.18);
@@ -163,14 +163,14 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
 }
 .cpc-score {
   font-size: 11px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--text-muted, var(--read-text-dim));
 }
 
 .cpc-reasons { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
 .cpc-reason {
-  background: rgba(91, 229, 211, 0.08);
-  border: 1px solid rgba(91, 229, 211, 0.25);
-  color: #5be5d3;
+  background: var(--read-note-bg);
+  border: 1px solid var(--read-border-strong);
+  color: var(--read-jade-soft);
   font-size: 10.5px;
   padding: 2px 8px;
   border-radius: 3px;
@@ -182,11 +182,11 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
   background: rgba(0, 0, 0, 0.2);
   border-left: 2px solid var(--accent-gold-soft, #f5e6b1);
   font-size: 12px;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.85));
+  color: var(--text-secondary, var(--read-text-soft));
   border-radius: 0 3px 3px 0;
 }
 .cpc-phrase em { color: #f5e6b1; }
-.cpc-phrase small { display: block; font-size: 10.5px; color: rgba(230, 238, 245, 0.55); margin-top: 3px; }
+.cpc-phrase small { display: block; font-size: 10.5px; color: var(--read-text-dim); margin-top: 3px; }
 
 .cpc-dual-phrase {
   margin: 10px 0;
@@ -201,15 +201,15 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
   line-height: 1.5;
 }
 .cpc-voice small { display: block; font-size: 10px; opacity: 0.75; margin-bottom: 2px; }
-.cpc-voice-tran { background: rgba(91, 229, 211, 0.08); border-left: 2px solid #5be5d3; color: #c9efeb; }
-.cpc-voice-khang-tiet { background: rgba(167, 139, 250, 0.08); border-left: 2px solid #a78bfa; color: #ddd1ff; }
+.cpc-voice-tran { background: var(--read-note-bg); border-left: 2px solid var(--read-jade); color: var(--read-note-accent); }
+.cpc-voice-khang-tiet { background: var(--read-cite-bg); border-left: 2px solid var(--read-rule); color: var(--read-text-soft); }
 .cpc-voice em { font-style: italic; }
 @media (max-width: 720px) { .cpc-dual-phrase { grid-template-columns: 1fr; } }
 
 .cpc-lesson {
   margin: 8px 0;
   font-size: 13px;
-  color: var(--text-primary, #e6eef5);
+  color: var(--read-text);
   line-height: 1.6;
 }
 
@@ -223,24 +223,24 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
   background: rgba(0, 0, 0, 0.25);
   border-radius: 5px;
   padding: 10px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--read-border);
 }
 .figure-card header h6 {
   margin: 0;
   font-size: 13px;
   color: var(--accent-gold-soft, #f5e6b1);
 }
-.figure-card .fc-zh { font-size: 11px; color: rgba(230, 238, 245, 0.5); font-weight: normal; }
-.figure-card .fc-era { display: block; font-size: 10.5px; color: rgba(230, 238, 245, 0.55); margin-top: 2px; }
+.figure-card .fc-zh { font-size: 11px; color: var(--read-text-dim); font-weight: normal; }
+.figure-card .fc-era { display: block; font-size: 10.5px; color: var(--read-text-dim); margin-top: 2px; }
 .figure-card .fc-title {
   margin: 4px 0;
   font-size: 11px;
-  color: var(--accent-teal, #5be5d3);
+  color: var(--accent-teal, var(--read-jade-soft));
 }
 .figure-card .fc-lesson {
   margin: 4px 0 0;
   font-size: 11.5px;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.78));
+  color: var(--text-secondary, var(--read-text-soft));
   line-height: 1.5;
 }
 
@@ -250,33 +250,33 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
   background: rgba(245, 158, 11, 0.1);
   border-left: 2px solid #f59e0b;
   font-size: 11.5px;
-  color: #fcd34d;
+  color: var(--read-han);
   line-height: 1.5;
   border-radius: 0 3px 3px 0;
 }
 
 .cpc-source { margin-top: 8px; font-size: 11px; }
-.cpc-source summary { cursor: pointer; color: rgba(230, 238, 245, 0.55); }
+.cpc-source summary { cursor: pointer; color: var(--read-text-dim); }
 .cpc-source ul { margin: 4px 0 0 16px; padding: 0; }
-.cpc-source li { color: rgba(230, 238, 245, 0.65); margin: 2px 0; }
+.cpc-source li { color: var(--read-text-soft); margin: 2px 0; }
 
 .case-paradigm-note {
   margin: 12px 0 0;
   padding: 8px 12px;
-  background: rgba(167, 139, 250, 0.05);
-  border-left: 2px solid #a78bfa;
+  background: var(--read-cite-bg);
+  border-left: 2px solid var(--read-rule);
   font-size: 12px;
-  color: rgba(230, 238, 245, 0.78);
+  color: var(--read-text-soft);
   line-height: 1.6;
   font-style: italic;
 }
 .case-loading, .case-empty {
   font-size: 12.5px;
-  color: rgba(230, 238, 245, 0.55);
+  color: var(--read-text-dim);
   font-style: italic;
   margin: 12px 0;
   padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--read-overlay-subtle);
   border-radius: 4px;
 }
 </style>

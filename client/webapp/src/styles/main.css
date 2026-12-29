@@ -1,154 +1,192 @@
 :root {
   --font-display: "Noto Serif", Georgia, "Times New Roman", serif;
   --font-sans: "Be Vietnam Pro", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-family: var(--font-sans);
-  color: #e6eef5;
-  background: #0a1118;
-  font-synthesis: none;
-  text-rendering: geometricPrecision;
-
-  /* Theme tokens — dark cosmic / lacquer aesthetic */
-  --bg-app: #0a1118;
-  --bg-app-gradient: radial-gradient(circle at 80% -10%, rgba(232, 201, 90, 0.06), transparent 50%),
-                     radial-gradient(circle at 0% 100%, rgba(74, 176, 194, 0.06), transparent 50%),
-                     linear-gradient(180deg, #0a1118 0%, #0d1620 100%);
-  --bg-card: rgba(20, 30, 40, 0.85);
-  --bg-card-strong: rgba(28, 42, 56, 0.95);
-  --bg-input: rgba(0, 0, 0, 0.35);
-  --bg-rail: #07101a;
-  --border-soft: rgba(255, 255, 255, 0.08);
-  --border-medium: rgba(255, 255, 255, 0.14);
-  --border-accent: rgba(232, 201, 90, 0.35);
-  --text-primary: #e6eef5;
-  --text-secondary: rgba(230, 238, 245, 0.72);
-  --text-muted: rgba(230, 238, 245, 0.5);
-  --text-faint: rgba(230, 238, 245, 0.35);
-  --accent-gold: #e8c95a;
-  --accent-gold-soft: #f5e6b1;
-  --accent-teal: #5be5d3;
-  --accent-teal-dim: #99f6e4;
-  --accent-red: #ff9080;
-  --accent-green: #9adcb0;
-
-  /* ─── Hệ màu & Chuyển động: Sơn Mài Hắc Kim & Chu Sa (3 chủ đề) ──────────
-     Mặc định = "Sepia Sơn Mài": nền sơn mài đen ấm đồng nhất, 3 tầng bề mặt
-     rõ rệt, tiêu đề trắng ngà tương phản cao (>15:1), nhấn vàng kim + chu sa. */
+  /* ─── Hệ màu & Chuyển động: Thư Viện Tống Bản & Sơn Mài Hắc Kim (3 cảnh đọc) ───
+     Mặc định ("sepia" — Sơn Mài Hắc Kim): nền gỗ mun mặc ngọc ấm sâu, 3 tầng
+     sơn mài tách bạch, chữ trắng ngà quyển cổ (>14:1), nhấn Hoàng Kim + Chu Sa + Thanh Ngọc. */
   --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.23, 1, 0.32, 1);
   --reading-scale: 1;
   --reading-line-height: 1.88;
-  --read-bg: #0d0a08;
-  --read-bg-soft: #15110d;
-  --read-surface: #1b1510;
-  --read-surface-elevated: #241c15;
-  --read-text: #efe5d4;
-  --read-fg: #efe5d4;
-  --read-text-soft: #dfd1ba;
-  --read-text-dim: #baa78b;
-  --read-muted: #baa78b;
-  --read-text-faint: #a18e73;
+  --read-bg: #0e0b09;
+  --read-bg-soft: #16110d;
+  --read-surface: #1c1611;
+  --read-surface-elevated: #251d16;
+  --read-text: #f0e6d5;
+  --read-fg: #f0e6d5;
+  --read-text-soft: #e0d2bc;
+  --read-text-dim: #bfa98b;
+  --read-muted: #bfa98b;
+  --read-text-faint: #a48e72;
   --read-heading: #fffaf0;
-  --read-han: #f3c95b;
-  --read-rule: #e2b448;
-  --read-accent: #f3c95b;
-  --read-vermilion: #d94832;
-  --read-vermilion-text: #ff7862;
-  --read-vermilion-soft: rgba(217, 72, 50, 0.16);
-  --read-border: rgba(243, 201, 91, 0.22);
-  --read-border-strong: rgba(243, 201, 91, 0.46);
-  --read-link: #f3c95b;
-  --read-cite-bg: rgba(243, 201, 91, 0.11);
-  --read-cite-accent: #e2b448;
-  --read-note-bg: rgba(141, 186, 152, 0.12);
-  --read-note-accent: #9fd1ab;
-  --read-red: #ff8e7a;
-  --read-green: #9adcb0;
-  --read-btn-bg: #f0c24b;
-  --read-btn-fg: #140f0a;
-  --read-btn-grad: linear-gradient(180deg, #f8d876 0%, #e4b43e 100%);
-  --read-btn-shadow: 0 8px 22px -4px rgba(240, 194, 75, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.42);
-  --read-shadow-card: 0 16px 38px -12px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 246, 220, 0.08);
-  --read-art-mat: #140f0b;
-  --read-art-frame-shadow: 0 22px 46px -14px rgba(0, 0, 0, 0.82), inset 0 0 0 1px rgba(243, 201, 91, 0.38);
-  --read-chiaroscuro: radial-gradient(ellipse 75% 55% at 88% 0%, rgba(243, 201, 91, 0.12), transparent 70%);
-  --read-grain-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
-}
-
-/* Reading theme: Than Ngọc Bích */
-[data-reading="dark"] {
-  --read-bg: #0b0f14;
-  --read-bg-soft: #10161e;
-  --read-surface: #151d28;
-  --read-surface-elevated: #1c2635;
-  --read-text: #e2e8f0;
-  --read-fg: #e2e8f0;
-  --read-text-soft: #cbd5e1;
-  --read-text-dim: #9cb0c4;
-  --read-muted: #9cb0c4;
-  --read-text-faint: #788ea5;
-  --read-heading: #f8fafc;
-  --read-han: #f0c24b;
-  --read-rule: #4fd1c5;
-  --read-accent: #4fd1c5;
-  --read-vermilion: #e05a47;
-  --read-vermilion-text: #ff826d;
-  --read-vermilion-soft: rgba(224, 90, 71, 0.16);
-  --read-border: rgba(148, 163, 184, 0.22);
-  --read-border-strong: rgba(79, 209, 197, 0.46);
-  --read-link: #5be5d3;
-  --read-cite-bg: rgba(79, 209, 197, 0.09);
-  --read-cite-accent: #f0c24b;
-  --read-note-bg: rgba(91, 229, 211, 0.10);
-  --read-note-accent: #7eeada;
-  --read-red: #ff8e7a;
-  --read-green: #9adcb0;
-  --read-btn-bg: #f0c24b;
-  --read-btn-fg: #0f141b;
-  --read-btn-grad: linear-gradient(180deg, #f8d876 0%, #e4b43e 100%);
-  --read-btn-shadow: 0 8px 22px -4px rgba(240, 194, 75, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.40);
-  --read-shadow-card: 0 16px 38px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  --read-art-mat: #0f151d;
-  --read-art-frame-shadow: 0 22px 46px -14px rgba(0, 0, 0, 0.78), inset 0 0 0 1px rgba(79, 209, 197, 0.35);
-  --read-chiaroscuro: radial-gradient(ellipse 75% 55% at 88% 0%, rgba(79, 209, 197, 0.10), transparent 70%);
-}
-
-/* Reading theme: Giấy Dó Cổ Thư */
-[data-reading="paper"] {
-  --read-bg: #f4ecda;
-  --read-bg-soft: #eae0c9;
-  --read-surface: #fbf7ee;
-  --read-surface-elevated: #fffdf8;
-  --read-text: #362819;
-  --read-fg: #362819;
-  --read-text-soft: #4a3824;
-  --read-text-dim: #695238;
-  --read-muted: #695238;
-  --read-text-faint: #6c553b;
-  --read-heading: #23160a;
-  --read-han: #8a4b14;
-  --read-rule: #9a6520;
-  --read-accent: #8a4b14;
+  --read-han: #e8be5a;
+  --read-rule: #d9a944;
+  --read-accent: #e8be5a;
+  --read-jade: #6fa388;
+  --read-jade-soft: #9ecbb3;
   --read-vermilion: #b8321f;
-  --read-vermilion-text: #9e2615;
-  --read-vermilion-soft: rgba(184, 50, 31, 0.10);
-  --read-border: rgba(120, 78, 30, 0.24);
-  --read-border-strong: rgba(138, 75, 20, 0.45);
-  --read-link: #8a4b14;
-  --read-cite-bg: rgba(154, 101, 32, 0.10);
-  --read-cite-accent: #9a6520;
-  --read-note-bg: rgba(60, 102, 58, 0.10);
-  --read-note-accent: #326033;
-  --read-red: #a32619;
-  --read-green: #24663c;
-  --read-btn-bg: #8a4b14;
+  --read-vermilion-text: #f27e68;
+  --read-vermilion-soft: rgba(184, 50, 31, 0.16);
+  --read-overlay-subtle: rgba(232, 190, 90, 0.06);
+  --read-overlay-hover: rgba(232, 190, 90, 0.11);
+  --read-border: rgba(232, 190, 90, 0.21);
+  --read-border-strong: rgba(232, 190, 90, 0.44);
+  --read-link: #e8be5a;
+  --read-cite-bg: rgba(232, 190, 90, 0.10);
+  --read-cite-accent: #d9a944;
+  --read-note-bg: rgba(111, 163, 136, 0.12);
+  --read-note-accent: #9ecbb3;
+  --read-red: #f28470;
+  --read-green: #9ecbb3;
+  --read-btn-bg: #e5b74c;
+  --read-btn-fg: #140f0a;
+  --read-btn-grad: linear-gradient(180deg, #f1cf74 0%, #daa93c 100%);
+  --read-btn-shadow: 0 8px 22px -6px rgba(218, 169, 60, 0.34), inset 0 1px 0 rgba(255, 250, 232, 0.42);
+  --read-shadow-card: 0 14px 34px -12px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 246, 220, 0.07);
+  --read-art-mat: #140f0b;
+  --read-art-frame-shadow: 0 22px 46px -14px rgba(0, 0, 0, 0.80), inset 0 0 0 1px rgba(232, 190, 90, 0.36);
+  --read-chiaroscuro: radial-gradient(ellipse 72% 52% at 88% 0%, rgba(232, 190, 90, 0.10), transparent 70%);
+  --read-grain-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.026'/%3E%3C/svg%3E");
+
+  /* Khoáng sắc Ngũ Hành (màu khoáng vật hội họa Đông phương, không neon) */
+  --hanh-moc: #6ba583;
+  --hanh-hoa: #d9644d;
+  --hanh-tho: #deb04c;
+  --hanh-kim: #d6cbb8;
+  --hanh-thuy: #6fa1b8;
+
+  /* Hợp nhất 100% biến legacy sang hệ chất liệu Đông phương (xóa sổ da xanh xám/cyan) */
+  color: var(--read-text);
+  background: var(--read-bg);
+  --bg-app: var(--read-bg);
+  --bg-app-gradient:
+    var(--read-grain-bg),
+    radial-gradient(ellipse 84% 46% at 52% -8%, rgba(232, 190, 90, 0.13), transparent 64%),
+    radial-gradient(circle at 88% 22%, rgba(184, 50, 31, 0.07), transparent 44%),
+    linear-gradient(180deg, #130e0a 0%, #0e0b09 55%, #0a0806 100%);
+  --bg-card: var(--read-surface);
+  --bg-card-strong: var(--read-surface-elevated);
+  --bg-card-solid: var(--read-surface-elevated);
+  --bg-input: var(--read-bg-soft);
+  --bg-rail: var(--read-bg-soft);
+  --border-soft: var(--read-border);
+  --border-medium: var(--read-border-strong);
+  --border-accent: var(--read-border-strong);
+  --text-primary: var(--read-text);
+  --text-secondary: var(--read-text-soft);
+  --text-muted: var(--read-text-dim);
+  --text-faint: var(--read-text-faint);
+  --accent-gold: var(--read-han);
+  --accent-gold-soft: var(--read-heading);
+  --accent-teal: var(--read-jade);
+  --accent-teal-dim: var(--read-jade-soft);
+  --accent-red: var(--read-vermilion-text);
+  --accent-green: var(--read-note-accent);
+}
+
+/* Cảnh đọc: Đài Quan Tượng Đêm (Huyền Thanh trầm mặc, không neon) */
+[data-reading="dark"] {
+  --read-bg: #0c1215;
+  --read-bg-soft: #11191d;
+  --read-surface: #162026;
+  --read-surface-elevated: #1d2a31;
+  --read-text: #e7ebe8;
+  --read-fg: #e7ebe8;
+  --read-text-soft: #cfd8d4;
+  --read-text-dim: #9db1ab;
+  --read-muted: #9db1ab;
+  --read-text-faint: #7e948f;
+  --read-heading: #f6f8f4;
+  --read-han: #e2b859;
+  --read-rule: #6da89a;
+  --read-accent: #6da89a;
+  --read-jade: #6da89a;
+  --read-jade-soft: #a3d0c4;
+  --read-vermilion: #c94633;
+  --read-vermilion-text: #f08572;
+  --read-vermilion-soft: rgba(201, 70, 51, 0.16);
+  --read-overlay-subtle: rgba(163, 208, 196, 0.06);
+  --read-overlay-hover: rgba(163, 208, 196, 0.11);
+  --read-border: rgba(157, 177, 171, 0.22);
+  --read-border-strong: rgba(109, 168, 154, 0.44);
+  --read-link: #8cc4b6;
+  --read-cite-bg: rgba(109, 168, 154, 0.10);
+  --read-cite-accent: #e2b859;
+  --read-note-bg: rgba(109, 168, 154, 0.11);
+  --read-note-accent: #a3d0c4;
+  --read-red: #f08572;
+  --read-green: #a3d0c4;
+  --read-btn-bg: #e2b859;
+  --read-btn-fg: #0e1416;
+  --read-btn-grad: linear-gradient(180deg, #eed07f 0%, #d4a644 100%);
+  --read-btn-shadow: 0 8px 22px -6px rgba(212, 166, 68, 0.28), inset 0 1px 0 rgba(255, 250, 232, 0.36);
+  --read-shadow-card: 0 14px 34px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --read-art-mat: #10171b;
+  --read-art-frame-shadow: 0 22px 46px -14px rgba(0, 0, 0, 0.78), inset 0 0 0 1px rgba(109, 168, 154, 0.34);
+  --read-chiaroscuro: radial-gradient(ellipse 72% 52% at 88% 0%, rgba(109, 168, 154, 0.10), transparent 70%);
+  --hanh-moc: #6fa889;
+  --hanh-hoa: #dd6f59;
+  --hanh-tho: #dfb456;
+  --hanh-kim: #d4d6d1;
+  --hanh-thuy: #73a6bf;
+  --bg-app-gradient:
+    var(--read-grain-bg),
+    radial-gradient(ellipse 75% 42% at 50% -8%, rgba(109, 168, 154, 0.11), transparent 65%),
+    radial-gradient(circle at 86% 24%, rgba(226, 184, 89, 0.05), transparent 44%),
+    linear-gradient(180deg, #0f161a 0%, #0c1215 100%);
+}
+
+/* Cảnh đọc: Tống Bản Tuyên Chỉ (Giấy dó ngà ấm · mực tàu · ấn chu sa) */
+[data-reading="paper"] {
+  --read-bg: #f3ead6;
+  --read-bg-soft: #e9dec5;
+  --read-surface: #fbf6eb;
+  --read-surface-elevated: #fffdf7;
+  --read-text: #2c2015;
+  --read-fg: #2c2015;
+  --read-text-soft: #433221;
+  --read-text-dim: #614b33;
+  --read-muted: #614b33;
+  --read-text-faint: #6f573d;
+  --read-heading: #1c1209;
+  --read-han: #854612;
+  --read-rule: #96601e;
+  --read-accent: #854612;
+  --read-jade: #245c4c;
+  --read-jade-soft: #1b463a;
+  --read-vermilion: #a62b1a;
+  --read-vermilion-text: #942314;
+  --read-vermilion-soft: rgba(166, 43, 26, 0.10);
+  --read-overlay-subtle: rgba(133, 70, 18, 0.055);
+  --read-overlay-hover: rgba(133, 70, 18, 0.10);
+  --read-border: rgba(114, 74, 28, 0.24);
+  --read-border-strong: rgba(133, 70, 18, 0.46);
+  --read-link: #854612;
+  --read-cite-bg: rgba(150, 96, 30, 0.10);
+  --read-cite-accent: #96601e;
+  --read-note-bg: rgba(36, 92, 76, 0.09);
+  --read-note-accent: #245c4c;
+  --read-red: #9c2415;
+  --read-green: #225a37;
+  --read-btn-bg: #854612;
   --read-btn-fg: #fffaf0;
-  --read-btn-grad: linear-gradient(180deg, #9d5a1f 0%, #7d4210 100%);
-  --read-btn-shadow: 0 8px 20px -6px rgba(125, 66, 16, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  --read-shadow-card: 0 12px 30px -10px rgba(74, 48, 20, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.78);
-  --read-art-mat: #efe4cc;
-  --read-art-frame-shadow: 0 18px 34px -14px rgba(64, 38, 12, 0.34), inset 0 0 0 1px rgba(138, 75, 20, 0.36);
-  --read-chiaroscuro: radial-gradient(ellipse 75% 55% at 88% 0%, rgba(255, 249, 232, 0.85), transparent 70%);
+  --read-btn-grad: linear-gradient(180deg, #98551b 0%, #763c0d 100%);
+  --read-btn-shadow: 0 8px 20px -6px rgba(118, 60, 13, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --read-shadow-card: 0 10px 28px -10px rgba(64, 40, 16, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  --read-art-mat: #ede1c6;
+  --read-art-frame-shadow: 0 16px 32px -14px rgba(58, 34, 10, 0.32), inset 0 0 0 1px rgba(133, 70, 18, 0.36);
+  --read-chiaroscuro: radial-gradient(ellipse 72% 52% at 88% 0%, rgba(255, 249, 232, 0.85), transparent 70%);
   --read-grain-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  --hanh-moc: #2b684b;
+  --hanh-hoa: #a62b1a;
+  --hanh-tho: #8a5a14;
+  --hanh-kim: #5c5245;
+  --hanh-thuy: #235778;
+  --bg-app-gradient:
+    var(--read-grain-bg),
+    radial-gradient(ellipse 80% 45% at 50% -6%, rgba(255, 250, 235, 0.92), transparent 65%),
+    radial-gradient(circle at 86% 20%, rgba(166, 43, 26, 0.05), transparent 46%),
+    linear-gradient(180deg, #f5eee0 0%, #efe4cc 100%);
 }
 
 /* ─── Reading surface: apply to any long-text reading pane ──────────────── */
@@ -309,7 +347,6 @@ textarea {
   border-radius: 12px;
   border: 1px solid var(--border-soft);
   background: var(--bg-card);
-  backdrop-filter: blur(10px);
 }
 
 .topbar-brand {
@@ -350,10 +387,11 @@ textarea {
   height: 42px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
-  background: linear-gradient(135deg, rgba(232, 201, 90, 0.18), rgba(91, 229, 211, 0.08));
-  border: 1px solid var(--border-accent);
-  color: var(--accent-gold);
+  border-radius: 8px;
+  background: var(--read-vermilion-soft);
+  border: 1px solid var(--read-vermilion);
+  color: var(--read-vermilion-text);
+  flex-shrink: 0;
 }
 
 .topbar-clocks {
@@ -372,7 +410,7 @@ textarea {
   padding: 6px 12px;
   border-radius: 8px;
   border: 1px solid var(--border-soft);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--read-bg-soft);
   min-width: 130px;
   min-height: 62px;
 }
@@ -386,10 +424,11 @@ textarea {
 }
 
 .clock-chip strong {
-  font-family: "SFMono-Regular", Consolas, monospace;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 13px;
   color: var(--accent-teal-dim);
-  letter-spacing: 0.3px;
+  letter-spacing: 0.2px;
   overflow-wrap: anywhere;
 }
 
@@ -662,41 +701,45 @@ textarea {
   gap: 10px;
   margin: 10px 0;
   padding: 10px 14px;
-  background: linear-gradient(90deg, rgba(91, 229, 211, 0.07) 0%, rgba(232, 201, 90, 0.04) 100%);
-  border: 1px solid rgba(91, 229, 211, 0.32);
-  border-left: 3px solid var(--accent-teal, #5be5d3);
+  background: var(--read-note-bg);
+  border: 1px solid var(--read-border-strong);
+  border-left: 3px solid var(--read-jade);
   border-radius: 6px;
 }
 .url-birth-icon {
-  font-size: 18px;
-  line-height: 1.2;
-  color: var(--accent-teal, #5be5d3);
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--read-jade);
 }
 .url-birth-banner p {
   margin: 0;
   flex: 1;
   font-size: 13px;
   line-height: 1.55;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.85));
+  color: var(--read-text-soft);
 }
 .url-birth-banner b {
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
 }
 .url-birth-banner em {
-  color: var(--accent-teal, #5be5d3);
+  color: var(--read-jade);
   font-style: normal;
+  font-weight: 600;
 }
 .url-birth-dismiss {
   background: transparent;
   border: none;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--read-text-dim);
   font-size: 22px;
   line-height: 1;
   cursor: pointer;
   padding: 0 6px;
 }
 .url-birth-dismiss:hover {
-  color: var(--accent-gold, #e8c95a);
+  color: var(--read-han);
 }
 
 /* ProfilesPanel — share button in active bar */
@@ -754,15 +797,19 @@ textarea {
   flex: 0 0 40px;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--read-border);
-  border-radius: 7px;
-  background: var(--read-bg-soft);
-  font-size: 20px;
+  border: 1px solid var(--read-border-strong);
+  border-radius: 6px;
+  background: var(--read-vermilion-soft);
+  color: var(--read-vermilion-text);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
 }
 
 .tuvi-school-tabs b {
   display: block;
   overflow-wrap: anywhere;
+  font-family: var(--font-display);
   font-size: 15px;
   line-height: 1.25;
 }
@@ -786,34 +833,39 @@ textarea {
   border: 1px solid var(--border-accent);
   border-radius: 8px;
   padding: 0 14px;
-  background: rgba(232, 201, 90, 0.18);
+  background: var(--read-cite-bg);
   color: var(--accent-gold);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background-color 150ms var(--ease-out-quart), border-color 150ms var(--ease-out-quart);
 }
 
 .refresh-button:hover,
 .primary-button:hover {
-  background: rgba(232, 201, 90, 0.28);
+  background: var(--read-overlay-hover);
 }
 
 .diag-button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
   min-height: 38px;
   border-radius: 8px;
   border: 1px solid var(--border-medium);
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  padding: 0 12px;
+  background: var(--read-surface);
+  color: var(--read-text-dim);
+  padding: 0 10px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 150ms var(--ease-out-quart), color 150ms var(--ease-out-quart), border-color 150ms var(--ease-out-quart);
 }
 
 .diag-button:hover {
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text-primary);
+  background: var(--read-overlay-hover);
+  color: var(--read-heading);
+  border-color: var(--read-han);
 }
 
 .product-grid {
@@ -969,7 +1021,7 @@ textarea {
   min-height: 72px;
   padding: 12px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--read-overlay-subtle);
   border: 1px solid var(--border-soft);
 }
 
@@ -1015,7 +1067,7 @@ label span {
   height: 6px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--read-overlay-subtle);
 }
 
 .bar i {
@@ -1079,13 +1131,13 @@ textarea {
   align-items: center;
   margin-top: 14px;
   padding-top: 14px;
-  border-top: 1px solid #dde8eb;
+  border-top: 1px solid var(--read-border);
 }
 
 .calendar-tool {
   margin-top: 14px;
   padding-top: 14px;
-  border-top: 1px solid #dde8eb;
+  border-top: 1px solid var(--read-border);
 }
 
 .checkbox-row {
@@ -1111,7 +1163,7 @@ textarea {
   border: 1px solid var(--border-soft);
   border-radius: 8px;
   padding: 10px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--read-overlay-subtle);
 }
 
 .compare-result ul {
@@ -1158,7 +1210,7 @@ textarea {
   border: 1px solid var(--border-medium);
   border-radius: 6px;
   padding: 6px 10px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--read-overlay-subtle);
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 600;
@@ -1167,18 +1219,18 @@ textarea {
 .tag-list button,
 .segmented button {
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background-color 150ms var(--ease-out-quart), border-color 150ms var(--ease-out-quart), color 150ms var(--ease-out-quart);
 }
 
 .tag-list button:hover,
 .segmented button:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--read-overlay-hover);
 }
 
 .tag-list button.selected,
 .segmented button.selected {
   border-color: var(--accent-teal);
-  background: rgba(91, 229, 211, 0.15);
+  background: var(--read-note-bg);
   color: var(--accent-teal-dim);
 }
 
@@ -1204,7 +1256,7 @@ textarea {
 .skeleton-block {
   height: 170px;
   border-radius: 8px;
-  background: linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  background: linear-gradient(90deg, var(--read-bg-soft), var(--read-overlay-hover), var(--read-bg-soft));
   background-size: 200% 100%;
   animation: skeletonPulse 1.4s ease-in-out infinite;
 }
@@ -1503,35 +1555,92 @@ textarea {
   }
 }
 
-/* ─── Biên tập sách Đông phương (gemini-frontend-design) cho màn khách ─── */
+/* ─── Biên tập sách Đông phương (Thư Viện Tống Bản) cho mọi màn hình ─── */
 .workspace-editorial {
-  max-width: 1080px;
+  max-width: 1120px;
   margin-inline: auto;
   padding-top: 12px;
 }
 
-/* ─── Sơn Mài & Cổ Thư Đông Phương (màn khách biên tập) ─── */
+/* ─── Văn Vũ Biên Lan (viền kép cổ thư) & Ấn Chương Chu Sa ─── */
+.yi-double-frame {
+  position: relative;
+  border: 1.5px solid var(--read-border-strong);
+  box-shadow: var(--read-shadow-card);
+}
+.yi-double-frame::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: inherit;
+  border: 1px solid var(--read-border);
+  pointer-events: none;
+}
+
+.yi-seal-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+  border: 1.5px solid var(--read-vermilion);
+  background: var(--read-vermilion-soft);
+  color: var(--read-vermilion-text);
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: inset 0 0 0 2px transparent, inset 0 0 0 3px var(--read-vermilion-soft);
+}
+
+/* ─── Bộ chuyển nhanh Tam Cảnh (Sơn mài · Giấy dó · Đài đêm) ─── */
+.theme-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+}
+.theme-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--read-text-dim);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease-out-quart), color 150ms var(--ease-out-quart), border-color 150ms var(--ease-out-quart);
+}
+.theme-seg-btn:hover {
+  color: var(--read-heading);
+  background: var(--read-overlay-hover);
+}
+.theme-seg-btn.active {
+  background: var(--read-surface-elevated);
+  border-color: var(--read-border-strong);
+  color: var(--read-heading);
+  font-weight: 700;
+}
+.theme-seg-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  border: 1px solid rgba(133, 70, 18, 0.45);
+}
+.theme-seg-dot--sepia { background: #251d16; box-shadow: inset 0 0 0 1.5px #e8be5a; }
+.theme-seg-dot--paper { background: #f3ead6; box-shadow: inset 0 0 0 1.5px #a62b1a; }
+.theme-seg-dot--dark { background: #162026; box-shadow: inset 0 0 0 1.5px #6da89a; }
+
+/* ─── Đồng bộ biến cho .app-shell theo 3 cảnh đọc ─── */
 .app-shell:has(.workspace-editorial) {
-  --bg-app: var(--read-bg);
-  --bg-app-gradient:
-    var(--read-grain-bg),
-    radial-gradient(ellipse 84% 46% at 52% -8%, rgba(243, 201, 91, 0.16), transparent 64%),
-    radial-gradient(circle at 86% 22%, rgba(217, 72, 50, 0.08), transparent 44%),
-    radial-gradient(circle at 12% 72%, rgba(243, 201, 91, 0.05), transparent 48%),
-    linear-gradient(180deg, #120d09 0%, #0d0a08 55%, #090705 100%);
-  --bg-card: var(--read-surface);
-  --bg-card-strong: var(--read-surface-elevated);
-  --bg-input: var(--read-bg);
-  --border-soft: var(--read-border);
-  --border-medium: var(--read-border-strong);
-  --border-accent: var(--read-border-strong);
-  --text-primary: var(--read-text);
-  --text-secondary: var(--read-text-dim);
-  --text-muted: var(--read-text-faint);
-  --accent-gold: var(--read-btn-bg);
-  --accent-gold-soft: var(--read-heading);
-  --accent-red: var(--read-red);
-  --accent-green: var(--read-green);
   background-color: var(--read-bg);
   background-image: var(--bg-app-gradient);
   color: var(--read-text);
@@ -1576,11 +1685,9 @@ textarea {
 }
 
 html[data-reading="dark"] .app-shell:has(.workspace-editorial) {
-  --bg-app-gradient:
-    var(--read-grain-bg),
-    radial-gradient(ellipse 75% 40% at 50% -8%, rgba(79, 209, 197, 0.12), transparent 65%),
-    radial-gradient(circle at 86% 24%, rgba(240, 194, 75, 0.05), transparent 44%),
-    linear-gradient(180deg, #0d131a 0%, #0b0f14 100%);
+  background-color: var(--read-bg);
+  background-image: var(--bg-app-gradient);
+  color: var(--read-text);
 }
 
 .workspace-editorial ::selection {
@@ -1590,7 +1697,6 @@ html[data-reading="dark"] .app-shell:has(.workspace-editorial) {
 
 .workspace-editorial .topbar-v2 {
   background: transparent;
-  backdrop-filter: none;
   border: 0;
   border-bottom: 1px solid var(--read-border);
   border-radius: 0;
@@ -1599,13 +1705,13 @@ html[data-reading="dark"] .app-shell:has(.workspace-editorial) {
 }
 
 .workspace-editorial .brand-glyph {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: linear-gradient(145deg, var(--read-vermilion-soft), var(--read-cite-bg));
-  border: 1px solid var(--read-border-strong);
-  color: var(--read-han);
-  box-shadow: inset 0 1px 0 rgba(255, 246, 220, 0.18), 0 6px 16px -6px rgba(0, 0, 0, 0.5);
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  background: var(--read-vermilion-soft);
+  border: 1.5px solid var(--read-vermilion);
+  color: var(--read-vermilion-text);
+  box-shadow: inset 0 0 0 2px transparent, inset 0 0 0 3px var(--read-vermilion-soft);
 }
 
 .workspace-editorial .topbar-brand-text h1 {
@@ -1654,13 +1760,35 @@ html[data-reading="dark"] .app-shell:has(.workspace-editorial) {
 
 .workspace-editorial .main-tabs {
   background: transparent;
-  backdrop-filter: none;
   border: 0;
   border-bottom: 1px solid var(--read-border);
   border-radius: 0;
-  padding: 8px 0 0;
-  margin: 0 0 28px;
-  gap: 6px;
+  padding: 6px 0 0;
+  margin: 0 0 26px;
+  gap: 4px;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+@media (max-width: 980px) {
+  .workspace-editorial .main-tabs {
+    mask-image: linear-gradient(90deg, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent 100%);
+    padding-right: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .theme-seg-lbl {
+    display: none;
+  }
+  .theme-seg-btn {
+    padding: 0 9px;
+    min-height: 36px;
+    min-width: 36px;
+    justify-content: center;
+  }
 }
 
 .workspace-editorial .main-tabs button,
@@ -1727,29 +1855,6 @@ html[data-reading="paper"] {
 }
 
 html[data-reading="paper"] .app-shell:has(.workspace-editorial) {
-  --bg-app: #f4ecda;
-  --bg-app-gradient:
-    var(--read-grain-bg),
-    radial-gradient(ellipse 80% 45% at 50% -6%, rgba(255, 250, 235, 0.94), transparent 65%),
-    radial-gradient(circle at 86% 20%, rgba(184, 132, 62, 0.08), transparent 46%),
-    linear-gradient(180deg, #f6efdf 0%, #f1e7d1 100%);
-  --bg-card: #fbf7ee;
-  --bg-card-strong: #fffdf8;
-  --bg-input: #fffdf8;
-  --bg-rail: #e7dac0;
-  --border-soft: rgba(120, 78, 30, 0.20);
-  --border-medium: rgba(120, 78, 30, 0.34);
-  --border-accent: rgba(138, 75, 20, 0.45);
-  --text-primary: #362819;
-  --text-secondary: #5a442d;
-  --text-muted: #695238;
-  --text-faint: #7d6448;
-  --accent-gold: #8a4b14;
-  --accent-gold-soft: #23160a;
-  --accent-teal: #20635e;
-  --accent-teal-dim: #184c48;
-  --accent-red: #a32619;
-  --accent-green: #24663c;
   background-color: var(--read-bg);
   background-image: var(--bg-app-gradient);
   color: var(--read-text);

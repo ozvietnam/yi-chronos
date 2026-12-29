@@ -4,7 +4,7 @@
  * và biểu đồ trục 8 chặng đại vận SVG trừ giản theo research-visuals (0đ LLM).
  */
 import { computed } from "vue";
-import { Briefcase, CalendarClock, ChevronDown, HeartHandshake, Sparkles } from "lucide-vue-next";
+import { ChevronDown } from "lucide-vue-next";
 import { bonTranhBinhPhong } from "../lib/tranhChuTinh.js";
 
 const props = defineProps({
@@ -15,15 +15,8 @@ const props = defineProps({
 });
 const emit = defineEmits(["xem-cung", "xem-tranh"]);
 
-const SO_LA_MA = ["I", "II", "III", "IV"];
+const AN_TRIEN = ["命", "祿", "緣", "運"];
 const tranhThe = computed(() => bonTranhBinhPhong(props.tomTat.bon_the, props.muoiHai));
-
-const ICONS = {
-  cot_cach: Sparkles,
-  viec_tien: Briefcase,
-  tinh_cam: HeartHandshake,
-  nam_nay: CalendarClock,
-};
 
 const dongThongTin = computed(() => {
   const phan = [];
@@ -92,7 +85,7 @@ function tachY(text) {
 
     <div class="btk-grid">
       <article v-for="(the, i) in tomTat.bon_the" :key="the.ma" class="btk-card yi-corners" :style="{ '--stagger': `${i * 55}ms` }">
-        <span class="btk-roman" aria-hidden="true">{{ SO_LA_MA[i] || (i + 1) }}</span>
+        <span class="btk-seal-char" aria-hidden="true">{{ AN_TRIEN[i] || (i + 1) }}</span>
         <header class="btk-card-head">
           <button
             v-if="tranhThe[i]"
@@ -104,10 +97,6 @@ function tachY(text) {
             <img :src="tranhThe[i].image" :alt="`Họa đồ ${tranhThe[i].ten}`" loading="lazy" decoding="async" />
           </button>
           <div class="btk-head-text">
-            <span class="btk-head-kicker">
-              <component :is="ICONS[the.ma] || Sparkles" :size="14" :stroke-width="1.9" class="btk-icon" />
-              <span>{{ tranhThe[i]?.ten || "Tinh bàn" }}</span>
-            </span>
             <h3>{{ the.tieu_de }}</h3>
           </div>
         </header>
@@ -154,7 +143,7 @@ function tachY(text) {
   flex-direction: column;
   gap: 8px;
   padding: 20px 24px 18px;
-  border-radius: 16px;
+  border-radius: 10px;
   border: 1px solid var(--read-border-strong);
   border-top: 2px solid var(--read-rule);
   background:
@@ -199,12 +188,12 @@ function tachY(text) {
   overflow: visible;
 }
 .btk-axis {
-  stroke: var(--read-border);
-  stroke-width: 2;
+  stroke: var(--read-border-strong);
+  stroke-width: 1.5;
 }
 .btk-axis-done {
   stroke: url(#btkGoldAxis);
-  stroke-width: 2.8;
+  stroke-width: 2.2;
   stroke-linecap: round;
 }
 .btk-svg-age {
@@ -214,35 +203,36 @@ function tachY(text) {
   font-variant-numeric: tabular-nums;
 }
 .btk-svg-label {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: 13px;
-  fill: var(--read-text-dim);
+  fill: var(--read-text-soft);
 }
 .btk-svg-dot {
   fill: var(--read-surface-elevated);
-  stroke: var(--read-border-strong);
-  stroke-width: 2;
+  stroke: var(--read-rule);
+  stroke-width: 1.6;
 }
 g.past .btk-svg-dot {
   fill: var(--read-han);
-  stroke: var(--read-bg);
+  stroke: var(--read-surface);
+  stroke-width: 1.4;
 }
 .btk-svg-halo {
   fill: var(--read-vermilion-soft);
   stroke: var(--read-vermilion);
-  stroke-width: 1.5;
+  stroke-width: 1.4;
   transform-box: fill-box;
   transform-origin: center;
   animation: yiPulseHalo 2.6s ease-in-out infinite;
 }
 g.active .btk-svg-age {
-  fill: var(--read-han);
+  fill: var(--read-vermilion-text);
   font-weight: 700;
 }
 g.active .btk-svg-dot {
   fill: var(--read-vermilion);
-  stroke: var(--read-han);
-  stroke-width: 2.2;
+  stroke: var(--read-surface-elevated);
+  stroke-width: 2;
 }
 g.active .btk-svg-label {
   fill: var(--read-heading);
@@ -264,9 +254,9 @@ g.active .btk-svg-label {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 22px 24px;
-  border-radius: 16px;
-  border: 1px solid var(--read-border);
+  padding: 20px 22px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border-strong);
   background:
     var(--read-chiaroscuro),
     linear-gradient(180deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
@@ -280,18 +270,25 @@ g.active .btk-svg-label {
 }
 .btk-card:hover {
   transform: translateY(-2px);
-  border-color: var(--read-border-strong);
+  border-color: var(--read-rule);
 }
-.btk-roman {
+.btk-seal-char {
   position: absolute;
   top: 14px;
-  right: 18px;
+  right: 16px;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 3px;
+  border: 1px solid var(--read-vermilion);
+  background: var(--read-vermilion-soft);
+  color: var(--read-vermilion-text);
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: 1rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--read-han);
-  opacity: 0.34;
+  opacity: 0.72;
   pointer-events: none;
   user-select: none;
 }
@@ -299,16 +296,16 @@ g.active .btk-svg-label {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding-bottom: 14px;
-  padding-right: 32px;
+  padding-bottom: 13px;
+  padding-right: 40px;
   border-bottom: 1px solid var(--read-border);
 }
 .btk-cameo {
-  width: 54px;
-  height: 81px;
+  width: 50px;
+  height: 75px;
   flex: none;
   padding: 3px;
-  border-radius: 8px;
+  border-radius: 4px;
   cursor: pointer;
   overflow: hidden;
   transition: transform 180ms var(--ease-out-quart), border-color 180ms var(--ease-out-quart);
@@ -324,35 +321,21 @@ g.active .btk-svg-label {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 5px;
+  border-radius: 2px;
 }
 .btk-head-text {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  justify-content: center;
   min-width: 0;
-}
-.btk-head-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--read-han);
-}
-.btk-icon {
-  color: inherit;
-  flex: none;
 }
 .btk-card-head h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.22rem;
   font-weight: 700;
   color: var(--read-heading);
-  line-height: 1.24;
+  line-height: 1.28;
 }
 .btk-list {
   margin: 0;

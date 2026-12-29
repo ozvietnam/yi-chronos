@@ -27,11 +27,11 @@ const SCHOOL_LABEL = {
   universal: "🌐 Phổ thông",
 };
 const SCHOOL_COLOR = {
-  mai_hoa: "#a78bfa",
-  tu_vi: "#60a5fa",
-  bat_tu: "#fbbf24",
-  "mai_hoa+tu_vi": "#c084fc",
-  universal: "#94a3b8",
+  mai_hoa: "var(--read-jade)",
+  tu_vi: "var(--hanh-thuy)",
+  bat_tu: "var(--read-han)",
+  "mai_hoa+tu_vi": "var(--read-vermilion-text)",
+  universal: "var(--read-text-dim)",
 };
 
 async function refresh() {
@@ -228,9 +228,9 @@ onMounted(async () => {
           <span class="filter-label">Trường phái:</span>
           <button v-for="s in allSchools" :key="s"
                   :class="['school-btn', { active: schoolFilter === s }]"
-                  :style="s !== 'all' ? { borderColor: SCHOOL_COLOR[s] || '#94a3b8',
-                                          color: schoolFilter === s ? '#fff' : (SCHOOL_COLOR[s] || '#94a3b8'),
-                                          background: schoolFilter === s ? (SCHOOL_COLOR[s] || '#94a3b8') + '33' : 'transparent' } : {}"
+                  :style="s !== 'all' ? { borderColor: SCHOOL_COLOR[s] || 'var(--read-text-dim)',
+                                          color: schoolFilter === s ? 'var(--read-heading)' : (SCHOOL_COLOR[s] || 'var(--read-text-dim)'),
+                                          background: schoolFilter === s ? `color-mix(in srgb, ${SCHOOL_COLOR[s] || 'var(--read-text-dim)'} 18%, transparent)` : 'transparent' } : {}"
                   @click="schoolFilter = s">
             {{ s === 'all' ? `Tất cả (${concepts.length})` : `${SCHOOL_LABEL[s] || s} (${concepts.filter(c=>(c.school||'universal')===s).length})` }}
           </button>
@@ -247,15 +247,15 @@ onMounted(async () => {
 
       <div class="concept-grid">
         <div v-for="c in filteredConcepts" :key="c.concept_id" class="concept-card"
-             :style="{ borderLeftColor: SCHOOL_COLOR[c.school || 'universal'] || '#a78bfa' }">
+             :style="{ borderLeftColor: SCHOOL_COLOR[c.school || 'universal'] || 'var(--read-jade)' }">
           <div class="concept-head">
             <b>{{ c.canonical_vi }}</b>
             <span v-if="c.canonical_zh" class="zh">{{ c.canonical_zh }}</span>
             <span v-if="c.school && c.school !== 'universal'"
                   class="school-tag"
-                  :style="{ background: (SCHOOL_COLOR[c.school] || '#94a3b8') + '22',
-                             color: SCHOOL_COLOR[c.school] || '#94a3b8',
-                             borderColor: (SCHOOL_COLOR[c.school] || '#94a3b8') + '55' }">
+                  :style="{ background: `color-mix(in srgb, ${SCHOOL_COLOR[c.school] || 'var(--read-text-dim)'} 14%, transparent)`,
+                             color: SCHOOL_COLOR[c.school] || 'var(--read-text-dim)',
+                             borderColor: `color-mix(in srgb, ${SCHOOL_COLOR[c.school] || 'var(--read-text-dim)'} 35%, transparent)` }">
               {{ SCHOOL_LABEL[c.school] || c.school }}
             </span>
             <span v-if="c.category" class="cat-tag">{{ c.category }}</span>
@@ -308,7 +308,7 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  color: #e2e8f0;
+  color: var(--read-text);
 }
 
 .wv-header h2 { margin: 0 0 0.4rem; }
@@ -316,28 +316,28 @@ onMounted(async () => {
   display: flex;
   gap: 1rem;
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: var(--read-text-dim);
   flex-wrap: wrap;
 }
-.wv-stats b { color: #fbbf24; }
+.wv-stats b { color: var(--read-han); }
 
 .wv-tabs {
   display: flex;
   gap: 0.25rem;
   margin: 0.75rem 0;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid var(--read-border);
 }
 .wv-tabs button {
   background: transparent;
-  color: #94a3b8;
+  color: var(--read-text-dim);
   border: none;
   padding: 0.5rem 0.85rem;
   cursor: pointer;
   border-bottom: 2px solid transparent;
 }
 .wv-tabs button.active {
-  color: #fbbf24;
-  border-bottom-color: #fbbf24;
+  color: var(--read-han);
+  border-bottom-color: var(--read-han);
 }
 
 .wv-body {
@@ -357,10 +357,10 @@ onMounted(async () => {
   font-size: 0.78rem;
   margin: 0 0 0.4rem;
   padding-left: 0.5rem;
-  border-left: 3px solid #94a3b8;
+  border-left: 3px solid var(--read-border);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #cbd5e1;
+  color: var(--read-text-soft);
 }
 .tier ul { list-style: none; padding: 0; margin: 0; }
 .tier li {
@@ -372,7 +372,7 @@ onMounted(async () => {
   cursor: pointer;
   font-size: 0.85rem;
 }
-.tier li:hover { background: rgba(167, 139, 250, 0.1); }
+.tier li:hover { background: var(--read-cite-bg); }
 .tier li.selected { background: rgba(251, 191, 36, 0.15); }
 .dot {
   width: 8px; height: 8px;
@@ -380,40 +380,40 @@ onMounted(async () => {
   flex-shrink: 0;
 }
 .name { font-weight: 500; }
-.zh { color: #94a3b8; font-size: 0.85em; margin-left: 0.3rem; }
-.years { color: #64748b; font-size: 0.75rem; margin-left: auto; }
+.zh { color: var(--read-text-dim); font-size: 0.85em; margin-left: 0.3rem; }
+.years { color: var(--read-text-faint); font-size: 0.75rem; margin-left: auto; }
 
 .author-detail {
   overflow-y: auto;
-  background: rgba(15, 23, 42, 0.5);
+  background: var(--read-overlay-subtle);
   border-radius: 6px;
   padding: 1rem;
 }
-.author-detail h2 { margin: 0 0 0.3rem; color: #e2e8f0; }
+.author-detail h2 { margin: 0 0 0.3rem; color: var(--read-text); }
 .author-detail .meta {
   display: flex;
   gap: 0.6rem;
   margin: 0 0 0.6rem;
-  color: #94a3b8;
+  color: var(--read-text-dim);
   font-size: 0.85rem;
   align-items: center;
 }
 .tier-pill {
   padding: 0.15rem 0.5rem;
   border-radius: 3px;
-  color: #0f172a;
+  color: #140f0a;
   font-weight: 600;
   font-size: 0.75rem;
 }
 .bio {
-  color: #cbd5e1;
+  color: var(--read-text-soft);
   font-size: 0.9rem;
   margin: 0 0 1rem;
   line-height: 1.5;
 }
 .author-detail h3 {
   font-size: 0.85rem;
-  color: #fbbf24;
+  color: var(--read-han);
   margin: 0.75rem 0 0.4rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -426,7 +426,7 @@ onMounted(async () => {
 .axiom-list li {
   padding: 0.4rem 0.75rem;
   background: rgba(251, 191, 36, 0.08);
-  border-left: 2px solid #fbbf24;
+  border-left: 2px solid var(--read-han);
   margin-bottom: 0.3rem;
   border-radius: 3px;
   color: #fef3c7;
@@ -434,43 +434,43 @@ onMounted(async () => {
 }
 .work-list li, .method-list li {
   padding: 0.5rem 0.75rem;
-  background: rgba(255,255,255,0.03);
+  background: var(--read-overlay-subtle);
   border-radius: 4px;
   margin-bottom: 0.35rem;
   font-size: 0.88rem;
 }
 .role, .domain {
   font-size: 0.75rem;
-  color: #94a3b8;
+  color: var(--read-text-dim);
   margin-left: 0.3rem;
 }
-.corpus { color: #34d399; font-size: 0.75rem; margin-left: 0.5rem; }
-.missing { color: #f87171; font-size: 0.75rem; margin-left: 0.5rem; }
+.corpus { color: var(--read-green); font-size: 0.75rem; margin-left: 0.5rem; }
+.missing { color: var(--read-red); font-size: 0.75rem; margin-left: 0.5rem; }
 .note {
-  color: #94a3b8;
+  color: var(--read-text-dim);
   font-size: 0.8rem;
   margin-top: 0.2rem;
   font-style: italic;
 }
 .passage-list li {
   padding: 0.6rem 0.75rem;
-  background: rgba(15, 23, 42, 0.6);
+  background: var(--read-overlay-subtle);
   border-radius: 4px;
   margin-bottom: 0.5rem;
 }
-.anchor { font-size: 0.75rem; color: #64748b; margin-bottom: 0.2rem; }
-.topic { color: #cbd5e1; margin-bottom: 0.4rem; }
+.anchor { font-size: 0.75rem; color: var(--read-text-faint); margin-bottom: 0.2rem; }
+.topic { color: var(--read-text-soft); margin-bottom: 0.4rem; }
 pre {
   white-space: pre-wrap;
   font-family: inherit;
   font-size: 0.85rem;
-  color: #e2e8f0;
+  color: var(--read-text);
   background: transparent;
   margin: 0;
 }
 .summary {
   margin-top: 0.4rem;
-  color: #c4b5fd;
+  color: var(--read-jade-soft);
   font-size: 0.82rem;
   font-style: italic;
 }
@@ -481,9 +481,9 @@ pre {
 .filter-input {
   width: 100%;
   padding: 0.5rem 0.75rem;
-  background: rgba(15,23,42,0.6);
-  border: 1px solid rgba(255,255,255,0.15);
-  color: #e2e8f0;
+  background: var(--read-overlay-subtle);
+  border: 1px solid var(--read-border);
+  color: var(--read-text);
   border-radius: 4px;
   margin-bottom: 0.5rem;
   box-sizing: border-box;
@@ -492,44 +492,44 @@ pre {
   display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
   margin-bottom: 0.4rem;
 }
-.filter-label { font-size: 0.7rem; color: #94a3b8; white-space: nowrap; }
+.filter-label { font-size: 0.7rem; color: var(--read-text-dim); white-space: nowrap; }
 .school-btn {
   font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 3px;
-  border: 1px solid rgba(255,255,255,0.2); color: #94a3b8;
+  border: 1px solid rgba(255,255,255,0.2); color: var(--read-text-dim);
   background: transparent; cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
-.school-btn.active { border-color: #a78bfa; color: #a78bfa; background: rgba(167,139,250,0.15); }
+.school-btn.active { border-color: var(--read-rule); color: var(--read-han); background: var(--read-cite-bg); }
 .cat-select {
   font-size: 0.7rem; padding: 0.15rem 0.4rem;
-  background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.15);
-  color: #e2e8f0; border-radius: 3px; cursor: pointer;
+  background: var(--read-overlay-subtle); border: 1px solid var(--read-border-strong);
+  color: var(--read-text); border-radius: 3px; cursor: pointer;
 }
-.result-count { font-size: 0.65rem; color: #64748b; margin-left: auto; }
+.result-count { font-size: 0.65rem; color: var(--read-text-faint); margin-left: auto; }
 .concept-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 0.5rem;
 }
 .concept-card {
-  background: rgba(15,23,42,0.55);
+  background: var(--read-overlay-subtle);
   border-radius: 4px;
   padding: 0.6rem 0.75rem;
-  border-left: 2px solid #a78bfa;
+  border-left: 2px solid var(--read-rule);
 }
 .concept-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.25rem; }
-.concept-head b { color: #e2e8f0; }
+.concept-head b { color: var(--read-text); }
 .school-tag, .cat-tag {
   font-size: 0.6rem; padding: 0.1rem 0.35rem; border-radius: 2px;
   border: 1px solid; white-space: nowrap;
 }
-.cat-tag { background: rgba(100,116,139,0.15); color: #94a3b8; border-color: rgba(100,116,139,0.3); }
-.source { font-size: 0.7rem; color: #64748b; margin-top: 0.3rem; }
+.cat-tag { background: var(--read-overlay-hover); color: var(--read-text-dim); border-color: var(--read-border); }
+.source { font-size: 0.7rem; color: var(--read-text-faint); margin-top: 0.3rem; }
 
 /* Methods grid */
 .wv-methods, .wv-passages { flex: 1; overflow-y: auto; }
 .method-card, .passage-card {
-  background: rgba(15,23,42,0.55);
+  background: var(--read-overlay-subtle);
   padding: 0.75rem;
   border-radius: 4px;
   margin-bottom: 0.5rem;
@@ -538,8 +538,8 @@ pre {
 .domain-pill {
   display: inline-block;
   padding: 0.1rem 0.4rem;
-  background: rgba(167,139,250,0.2);
-  color: #c4b5fd;
+  background: var(--read-cite-bg);
+  color: var(--read-jade-soft);
   border-radius: 3px;
   font-size: 0.7rem;
   margin-left: 0.4rem;
@@ -548,6 +548,6 @@ pre {
 .placeholder {
   padding: 2rem;
   text-align: center;
-  color: #64748b;
+  color: var(--read-text-faint);
 }
 </style>

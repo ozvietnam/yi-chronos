@@ -3,7 +3,7 @@
  * Floating reading-comfort control: text size A− / A+, reading theme,
  * line spacing, and optional focus mode (hide chrome while reading).
  */
-import { ref } from "vue";
+import { onBeforeUnmount, onMounted, ref } from "vue";
 import { useReadingPrefs } from "../composables/useReadingPrefs.js";
 
 const {
@@ -12,12 +12,41 @@ const {
   focus, toggleFocus,
 } = useReadingPrefs();
 
+const instanceId = `rc-${Math.random().toString(36).slice(2, 9)}`;
 const open = ref(false);
+const rootRef = ref(null);
+
+function toggleOpen() {
+  if (open.value) { open.value = false; return; }
+  window.dispatchEvent(new CustomEvent("yi:popover-open", { detail: instanceId }));
+  open.value = true;
+}
+function onOtherPopover(e) {
+  if (e?.detail !== instanceId && open.value) open.value = false;
+}
+function onDocPointer(e) {
+  if (!open.value) return;
+  if (rootRef.value && rootRef.value.contains(e.target)) return;
+  open.value = false;
+}
+function onEsc(e) {
+  if (e.key === "Escape") open.value = false;
+}
+onMounted(() => {
+  window.addEventListener("yi:popover-open", onOtherPopover);
+  document.addEventListener("pointerdown", onDocPointer, true);
+  document.addEventListener("keydown", onEsc);
+});
+onBeforeUnmount(() => {
+  window.removeEventListener("yi:popover-open", onOtherPopover);
+  document.removeEventListener("pointerdown", onDocPointer, true);
+  document.removeEventListener("keydown", onEsc);
+});
 
 const THEME_OPTS = [
-  { id: "sepia", label: "Sơn mài trầm", swatch: "#1d1813", dot: "#d9b977", ink: "#f3e6c8" },
-  { id: "dark", label: "Đêm ngọc bích", swatch: "#16181c", dot: "#5be5d3", ink: "#e3e6ea" },
-  { id: "paper", label: "Giấy mềm", swatch: "#f3ead4", dot: "#8a5a22", ink: "#3c3326" },
+  { id: "sepia", label: "Sơn mài hắc kim", swatch: "#1c1611", dot: "#e8be5a", ink: "#f0e6d5" },
+  { id: "paper", label: "Tống bản giấy dó", swatch: "#f3ead6", dot: "#a62b1a", ink: "#2c2015" },
+  { id: "dark", label: "Đài quan tượng đêm", swatch: "#162026", dot: "#6da89a", ink: "#e7ebe8" },
 ];
 
 const LEADING_OPTS = [
@@ -28,12 +57,12 @@ const LEADING_OPTS = [
 </script>
 
 <template>
-  <div class="rc-root">
+  <div class="rc-root" ref="rootRef">
     <button
       class="rc-fab"
       :class="{ active: open || focus }"
-      :title="'Cỡ chữ & nền đọc'"
-      @click="open = !open"
+      :title="'Cỡ chữ & cảnh đọc'"
+      @click="toggleOpen"
       aria-label="Cỡ chữ và nền đọc"
       :aria-expanded="open"
     >
@@ -108,7 +137,7 @@ const LEADING_OPTS = [
   left: 18px;   /* bên phải là nút Hermes: để chung một góc thì hai nút đè nhau */
   bottom: 18px;
   z-index: 1200;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 .rc-fab {
   width: 44px;
@@ -200,12 +229,12 @@ const LEADING_OPTS = [
   gap: 9px;
   padding: 8px 10px;
   border-radius: 8px;
-  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--read-border);
   cursor: pointer;
-  transition: border-color 0.15s;
+  transition: border-color 150ms var(--ease-out-quart);
 }
-.rc-theme:hover { border-color: var(--border-accent, rgba(232, 201, 90, 0.35)); }
-.rc-theme.active { border-color: var(--accent-gold, #e8c95a); border-width: 1.5px; }
+.rc-theme:hover { border-color: var(--read-border-strong); }
+.rc-theme.active { border-color: var(--read-han); border-width: 1.5px; }
 .rc-theme-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: 0 0 0 1px rgba(120, 85, 40, 0.35); }
 .rc-theme-lbl { font-size: 0.875rem; font-weight: 600; color: inherit; }
 

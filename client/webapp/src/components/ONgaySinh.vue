@@ -207,19 +207,18 @@ const ngayMax = computed(() => (loaiLich.value === "lunar" ? 30 : 31));
   grid-template-columns: repeat(2, minmax(118px, 1fr));
   padding: 3px;
   gap: 3px;
-  border: 1px solid var(--read-border);
-  border-radius: 10px;
-  background: var(--read-bg);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--read-border-strong);
+  border-radius: 6px;
+  background: var(--read-bg-soft);
 }
 .ons-seg label {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: 38px;
   padding: 0 16px;
-  border-radius: 7px;
+  border-radius: 4px;
   border: 1px solid transparent;
   font-size: 0.9rem;
   font-weight: 500;
@@ -227,8 +226,7 @@ const ngayMax = computed(() => (loaiLich.value === "lunar" ? 30 : 31));
   cursor: pointer;
   transition: background-color 180ms var(--ease-out-quart),
               color 180ms var(--ease-out-quart),
-              border-color 180ms var(--ease-out-quart),
-              box-shadow 180ms var(--ease-out-quart);
+              border-color 180ms var(--ease-out-quart);
 }
 .ons-seg label + label {
   border-left: 1px solid transparent;
@@ -238,7 +236,6 @@ const ngayMax = computed(() => (loaiLich.value === "lunar" ? 30 : 31));
   border-color: var(--read-rule);
   color: var(--read-heading);
   font-weight: 700;
-  box-shadow: inset 0 1px 0 rgba(255, 246, 220, 0.14), 0 3px 8px rgba(0, 0, 0, 0.28);
 }
 .ons-seg label span,
 .ons-nhuan span {
@@ -303,19 +300,19 @@ const ngayMax = computed(() => (loaiLich.value === "lunar" ? 30 : 31));
   font-weight: 500;
   font-family: inherit;
   color: var(--read-heading);
-  background: var(--read-bg);
-  border: 1px solid var(--read-border);
-  border-radius: 10px;
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border-strong);
+  border-radius: 6px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.22);
-  transition: border-color 180ms var(--ease-out-quart), box-shadow 180ms var(--ease-out-quart);
+  transition: border-color 180ms var(--ease-out-quart), box-shadow 180ms var(--ease-out-quart), background-color 180ms var(--ease-out-quart);
 }
 .ons select:focus,
 .ons input:focus {
   outline: none;
+  background: var(--read-surface-elevated);
   border-color: var(--read-rule);
-  box-shadow: 0 0 0 3px var(--read-cite-bg), inset 0 1px 2px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 0 0 2.5px var(--read-cite-bg);
 }
 .ons-info {
   margin: 0;

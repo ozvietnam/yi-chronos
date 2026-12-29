@@ -612,17 +612,17 @@ const actionIcon = {
 
   <div v-else class="ap-wrap">
     <header class="ap-head">
-      <h2>👥 Admin Dashboard</h2>
-      <p>Quản lý users · audit log · cấu hình hệ thống</p>
+      <h2>Bảng điều khiển quản trị</h2>
+      <p>Quản lý người dùng · nhật ký kiểm toán · cấu hình hệ thống</p>
     </header>
 
     <nav class="ap-sub-tabs">
-      <button :class="{ active: subTab === 'dashboard' }" @click="subTab = 'dashboard'">📊 Tổng quan</button>
-      <button :class="{ active: subTab === 'users' }" @click="subTab = 'users'">👥 Users</button>
-      <button :class="{ active: subTab === 'audit' }" @click="subTab = 'audit'">📜 Audit log</button>
-      <button :class="{ active: subTab === 'vip' }" @click="subTab = 'vip'">🗄 Gói VIP (lưu trữ)</button>
-      <button :class="{ active: subTab === 'xu' }" @click="subTab = 'xu'">💰 Doanh thu / Xu</button>
-      <button :class="{ active: subTab === 'activity' }" @click="subTab = 'activity'">💬 Hỏi đáp</button>
+      <button :class="{ active: subTab === 'dashboard' }" @click="subTab = 'dashboard'">Tổng quan</button>
+      <button :class="{ active: subTab === 'users' }" @click="subTab = 'users'">Người dùng</button>
+      <button :class="{ active: subTab === 'audit' }" @click="subTab = 'audit'">Nhật ký</button>
+      <button :class="{ active: subTab === 'vip' }" @click="subTab = 'vip'">Gói VIP (lưu trữ)</button>
+      <button :class="{ active: subTab === 'xu' }" @click="subTab = 'xu'">Doanh thu / Xu</button>
+      <button :class="{ active: subTab === 'activity' }" @click="subTab = 'activity'">Hỏi đáp</button>
       <button :class="{ active: subTab === 'buoc' }" @click="subTab = 'buoc'">Khách dừng ở đâu</button>
     </nav>
 
@@ -631,18 +631,18 @@ const actionIcon = {
     <!-- ─── DASHBOARD ─────────────────────────────────────────────────────── -->
     <section v-if="subTab === 'dashboard'" class="ap-section">
       <button class="ap-refresh" @click="loadDashboard" :disabled="dashboardLoading">
-        {{ dashboardLoading ? "⏳" : "🔄" }} Refresh
+        {{ dashboardLoading ? "Đang tải…" : "Làm mới" }}
       </button>
       <p v-if="dashboardError" class="ap-error">{{ dashboardError }}</p>
 
       <div v-if="dashboardData" class="ap-kpi-grid">
-        <div class="ap-kpi"><span class="ap-kpi-v">{{ dashboardData.kpis.total_users }}</span><span class="ap-kpi-l">Users</span></div>
-        <div class="ap-kpi"><span class="ap-kpi-v">{{ dashboardData.kpis.signups_30d }}</span><span class="ap-kpi-l">Signups 30 ngày</span></div>
-        <div class="ap-kpi"><span class="ap-kpi-v">{{ dashboardData.kpis.signups_7d }}</span><span class="ap-kpi-l">Signups 7 ngày</span></div>
-        <div class="ap-kpi"><span class="ap-kpi-v">{{ dashboardData.kpis.active_7d }}</span><span class="ap-kpi-l">Active 7 ngày</span></div>
-        <div class="ap-kpi"><span class="ap-kpi-v">{{ dashboardData.kpis.total_persons }}</span><span class="ap-kpi-l">Persons</span></div>
-        <div class="ap-kpi"><span class="ap-kpi-v">{{ dashboardData.kpis.total_castings }}</span><span class="ap-kpi-l">Castings</span></div>
-        <div class="ap-kpi"><span class="ap-kpi-v">{{ dashboardData.disk_usage_mb }} MB</span><span class="ap-kpi-l">Cache disk</span></div>
+        <div class="ap-kpi"><span class="ap-kpi-v">{{ dashboardData.kpis.total_users }}</span><span class="ap-kpi-l">Người dùng</span></div>
+        <div class="ap-kpi"><span class="ap-kpi-v">{{ dashboardData.kpis.signups_30d }}</span><span class="ap-kpi-l">Đăng ký 30 ngày</span></div>
+        <div class="ap-kpi"><span class="ap-kpi-v">{{ dashboardData.kpis.signups_7d }}</span><span class="ap-kpi-l">Đăng ký 7 ngày</span></div>
+        <div class="ap-kpi"><span class="ap-kpi-v">{{ dashboardData.kpis.active_7d }}</span><span class="ap-kpi-l">Hoạt động 7 ngày</span></div>
+        <div class="ap-kpi"><span class="ap-kpi-v">{{ dashboardData.kpis.total_persons }}</span><span class="ap-kpi-l">Hồ sơ lá số</span></div>
+        <div class="ap-kpi"><span class="ap-kpi-v">{{ dashboardData.kpis.total_castings }}</span><span class="ap-kpi-l">Lượt gieo quẻ</span></div>
+        <div class="ap-kpi"><span class="ap-kpi-v">{{ dashboardData.disk_usage_mb }} MB</span><span class="ap-kpi-l">Bộ nhớ đệm ổ đĩa</span></div>
         <div class="ap-kpi" :class="{ warn: dashboardData.kpis.failed_logins_7d > 5 }">
           <span class="ap-kpi-v">{{ dashboardData.kpis.failed_logins_7d }}</span>
           <span class="ap-kpi-l">Login fail 7 ngày</span>
@@ -663,7 +663,7 @@ const actionIcon = {
         <div v-else>
           <p><b>Tổng: ${{ costsData.total_cost_usd?.toFixed(4) }}</b> · {{ costsData.total_files_scanned }} files</p>
           <table class="ap-table">
-            <thead><tr><th>User</th><th>Cost USD</th><th>Files</th></tr></thead>
+            <thead><tr><th>Người dùng</th><th>Chi phí (USD)</th><th>Tệp</th></tr></thead>
             <tbody>
               <tr v-for="b in costsData.breakdown.slice(0, 10)" :key="b.user_id">
                 <td>{{ b.email }}</td>
@@ -680,7 +680,7 @@ const actionIcon = {
         <svg :width="trendChart.W" :height="trendChart.H" viewBox="0 0 540 70" preserveAspectRatio="none">
           <polyline :points="trendChart.poly" fill="none" stroke="#f59e0b" stroke-width="2" />
           <circle v-for="(p, i) in trendChart.points" :key="i"
-                  :cx="p[0]" :cy="p[1]" r="2.5" fill="#fbbf24">
+                  :cx="p[0]" :cy="p[1]" r="2.5" fill="var(--read-han)">
             <title>{{ p[2].label }}: {{ p[2].count }} signup</title>
           </circle>
         </svg>
@@ -690,7 +690,7 @@ const actionIcon = {
       <div v-if="dashboardData?.top_users?.length" class="ap-card">
         <h3>🏆 Top users by castings</h3>
         <table class="ap-table">
-          <thead><tr><th>Email</th><th>Role</th><th>Castings</th><th>Persons</th><th>Last login</th></tr></thead>
+          <thead><tr><th>Email</th><th>Vai trò</th><th>Lượt gieo</th><th>Hồ sơ</th><th>Đăng nhập gần nhất</th></tr></thead>
           <tbody>
             <tr v-for="u in dashboardData.top_users" :key="u.user_id">
               <td>{{ u.email }}</td>
@@ -711,23 +711,23 @@ const actionIcon = {
                @input="userOffset = 0; loadUsers()" />
         <select v-model="userRoleFilter" @change="userOffset = 0; loadUsers()">
           <option value="">Tất cả vai trò</option>
-          <option value="owner">Owner</option>
-          <option value="user">User</option>
+          <option value="owner">Chủ hệ thống</option>
+          <option value="user">Thành viên</option>
         </select>
         <select v-model="userStatusFilter" @change="userOffset = 0; loadUsers()">
           <option value="">Tất cả trạng thái</option>
-          <option value="active">Active</option>
+          <option value="active">Hoạt động</option>
           <option value="suspended">Đã khoá</option>
-          <option value="inactive_30d">Chưa login > 30d</option>
+          <option value="inactive_30d">Chưa đăng nhập &gt; 30 ngày</option>
         </select>
         <input v-model="userBirthYear" type="number" placeholder="Năm sinh (1990)"
                style="width: 130px" @input="userOffset = 0; loadUsers()" />
         <select v-model="userSort" @change="loadUsers">
           <option value="created_at_desc">Mới nhất</option>
           <option value="created_at_asc">Cũ nhất</option>
-          <option value="last_login_desc">Login gần đây</option>
-          <option value="email_asc">Email A-Z</option>
-          <option value="castings_desc">Nhiều castings</option>
+          <option value="last_login_desc">Đăng nhập gần đây</option>
+          <option value="email_asc">Email A–Z</option>
+          <option value="castings_desc">Nhiều lượt gieo</option>
         </select>
         <button class="ap-btn-ghost" @click="loadUsers">🔄</button>
         <button class="ap-btn-ghost" @click="exportCsv">📥 CSV</button>
@@ -740,7 +740,7 @@ const actionIcon = {
           <option value="clear_cache">🧹 Xoá cache</option>
           <option value="suspend">🚫 Tạm khoá</option>
           <option value="unsuspend">🔓 Mở khoá</option>
-          <option value="reset_password">🔑 Reset password</option>
+          <option value="reset_password">Đặt lại mật khẩu</option>
           <option value="delete">🗑 Xoá vĩnh viễn</option>
         </select>
         <button class="ap-btn-warn" @click="runBulkAction" :disabled="bulkBusy">
@@ -756,8 +756,8 @@ const actionIcon = {
         <thead>
           <tr>
             <th><button class="ap-btn-mini" @click="selectAllVisible" title="Chọn tất cả trang này">☑</button></th>
-            <th>#</th><th>Email</th><th>Tên</th><th>Role</th><th>St</th>
-            <th>Castings</th><th>Persons</th><th>Last login</th><th>Actions</th>
+            <th>#</th><th>Email</th><th>Tên</th><th>Vai trò</th><th>TT</th>
+            <th>Lượt gieo</th><th>Hồ sơ</th><th>Đăng nhập gần nhất</th><th>Thao tác</th>
           </tr>
         </thead>
         <tbody>
@@ -816,24 +816,24 @@ const actionIcon = {
                 <span v-if="userDetail.user.is_suspended" class="ap-status-pill suspended">🚫 Khoá</span>
               </h3>
               <div class="ap-detail-grid">
-                <div><span>User ID</span><b>{{ userDetail.user.user_id }}</b></div>
+                <div><span>Mã người dùng</span><b>{{ userDetail.user.user_id }}</b></div>
                 <div><span>Tên</span><b>{{ userDetail.user.display_name }}</b></div>
-                <div><span>Role</span><b>{{ userDetail.user.role }}</b></div>
+                <div><span>Vai trò</span><b>{{ userDetail.user.role }}</b></div>
                 <div><span>Tạo lúc</span><b>{{ fmtTime(userDetail.user.created_at) }}</b></div>
-                <div><span>Login gần nhất</span><b>{{ fmtRelative(userDetail.user.last_login_at) }}</b></div>
-                <div><span>Phải đổi pwd</span><b>{{ userDetail.user.must_change_password ? 'Có' : 'Không' }}</b></div>
-                <div><span>Cache size</span><b>{{ userDetail.cache_size_mb }} MB</b></div>
-                <div><span>Cost lifetime</span><b>${{ (userDetail.total_cost_usd || 0).toFixed(4) }}</b></div>
-                <div><span>Castings tổng</span><b>{{ userDetail.castings_total }}</b></div>
+                <div><span>Đăng nhập gần nhất</span><b>{{ fmtRelative(userDetail.user.last_login_at) }}</b></div>
+                <div><span>Phải đổi mật khẩu</span><b>{{ userDetail.user.must_change_password ? 'Có' : 'Không' }}</b></div>
+                <div><span>Bộ nhớ đệm</span><b>{{ userDetail.cache_size_mb }} MB</b></div>
+                <div><span>Chi phí tích luỹ</span><b>${{ (userDetail.total_cost_usd || 0).toFixed(4) }}</b></div>
+                <div><span>Tổng lượt gieo</span><b>{{ userDetail.castings_total }}</b></div>
                 <div v-if="userDetail.user.is_suspended" class="ap-suspend-info">
                   <span>Lý do khoá</span><b>{{ userDetail.user.suspend_reason || '—' }}</b>
                 </div>
               </div>
 
               <div class="ap-quick-actions">
-                <button class="ap-btn-warn" @click="rerunPipeline(userDetail.user)">🔁 Chạy lại pipeline</button>
-                <button class="ap-btn-ghost" @click="viewUserPdf(userDetail.user)">📄 Tải PDF</button>
-                <button class="ap-btn-ghost" @click="clearUserCache(userDetail.user)">🧹 Clear cache</button>
+                <button class="ap-btn-warn" @click="rerunPipeline(userDetail.user)">Chạy lại quy trình</button>
+                <button class="ap-btn-ghost" @click="viewUserPdf(userDetail.user)">Tải PDF</button>
+                <button class="ap-btn-ghost" @click="clearUserCache(userDetail.user)">Xoá bộ nhớ đệm</button>
                 <button class="ap-btn-warn" @click="toggleSuspend(userDetail.user)">
                   {{ userDetail.user.is_suspended ? '🔓 Mở khoá' : '🚫 Khoá' }}
                 </button>
@@ -905,7 +905,7 @@ const actionIcon = {
 
       <table class="ap-table">
         <thead>
-          <tr><th></th><th>Time</th><th>Action</th><th>Email</th><th>User ID</th><th>IP</th><th>Details</th></tr>
+          <tr><th></th><th>Thời gian</th><th>Hành động</th><th>Email</th><th>Mã ND</th><th>IP</th><th>Chi tiết</th></tr>
         </thead>
         <tbody>
           <tr v-for="e in auditData.entries" :key="e.id">
@@ -967,10 +967,10 @@ const actionIcon = {
       <table class="ap-table vip-table">
         <thead>
           <tr>
-            <th>User</th>
-            <th>Feature</th>
-            <th>Tier</th>
-            <th>Status</th>
+            <th>Người dùng</th>
+            <th>Tính năng</th>
+            <th>Hạng</th>
+            <th>Trạng thái</th>
             <th>Lượt còn / đã dùng</th>
             <th>Hết hạn</th>
             <th>Cấp lúc</th>
@@ -1213,39 +1213,39 @@ const actionIcon = {
 
 <style scoped>
 .ap-no-access {
-  padding: 3rem; text-align: center; color: #fca5a5;
+  padding: 3rem; text-align: center; color: var(--read-red);
 }
 .ap-wrap {
-  padding: 1rem 1.5rem; color: #e2e8f0;
+  padding: 1rem 1.5rem; color: var(--read-text);
   font-family: "Charter", "Iowan Old Style", Georgia, serif;
 }
-.ap-head h2 { margin: 0 0 0.2rem; color: #fde68a; }
-.ap-head p { margin: 0 0 1rem; color: #94a3b8; font-size: 0.85rem; }
+.ap-head h2 { margin: 0 0 0.2rem; color: var(--read-han); }
+.ap-head p { margin: 0 0 1rem; color: var(--read-text-dim); font-size: 0.85rem; }
 
 .ap-sub-tabs {
-  display: flex; gap: 0; border-bottom: 1px solid #334155; margin-bottom: 1rem;
+  display: flex; gap: 0; border-bottom: 1px solid var(--read-border); margin-bottom: 1rem;
 }
 .ap-sub-tabs button {
-  background: transparent; border: none; color: #94a3b8;
+  background: transparent; border: none; color: var(--read-text-dim);
   padding: 0.6rem 1.2rem; cursor: pointer; font-size: 0.9rem; font-weight: 600;
   border-bottom: 2px solid transparent;
 }
-.ap-sub-tabs button:hover { color: #cbd5e1; }
-.ap-sub-tabs button.active { color: #fde68a; border-bottom-color: #f59e0b; }
+.ap-sub-tabs button:hover { color: var(--read-text-soft); }
+.ap-sub-tabs button.active { color: var(--read-han); border-bottom-color: #f59e0b; }
 
 .ap-section { position: relative; }
 .ap-vip-legacy { margin: 0 0 12px; padding: 9px 12px; border-radius: 8px; line-height: 1.6;
   border: 1px dashed rgba(230,190,120,.45); background: rgba(230,190,120,.08);
-  color: var(--read-text-dim, rgba(230,238,245,.85)); font-size: .9rem; }
+  color: var(--read-text-dim, var(--read-text-soft)); font-size: .9rem; }
 .ap-refresh {
   position: absolute; top: 0; right: 0;
-  background: #334155; border: 1px solid #475569; color: #cbd5e1;
+  background: var(--read-surface-elevated); border: 1px solid var(--read-border); color: var(--read-text-soft);
   padding: 0.3rem 0.6rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem;
 }
 
-.ap-error { color: #fca5a5; padding: 0.5rem; background: rgba(239,68,68,0.1); border-radius: 4px; }
-.ap-loading { padding: 2rem; text-align: center; color: #94a3b8; }
-.ap-meta { color: #64748b; font-size: 0.8rem; margin: 0 0 0.5rem; }
+.ap-error { color: var(--read-red); padding: 0.5rem; background: rgba(239,68,68,0.1); border-radius: 4px; }
+.ap-loading { padding: 2rem; text-align: center; color: var(--read-text-dim); }
+.ap-meta { color: var(--read-text-faint); font-size: 0.8rem; margin: 0 0 0.5rem; }
 
 /* KPI cards */
 .ap-kpi-grid {
@@ -1253,77 +1253,77 @@ const actionIcon = {
   gap: 0.6rem; margin: 1rem 0;
 }
 .ap-kpi {
-  background: linear-gradient(135deg, #1e293b, #0f172a);
-  border: 1px solid #334155; border-radius: 6px;
+  background: linear-gradient(135deg, var(--read-surface), var(--read-bg-soft));
+  border: 1px solid var(--read-border); border-radius: 6px;
   padding: 0.7rem 0.9rem;
   display: flex; flex-direction: column;
 }
 .ap-kpi.warn { border-color: #f59e0b; }
-.ap-kpi-v { font-size: 1.4rem; font-weight: 700; color: #fde68a; }
-.ap-kpi-l { font-size: 0.75rem; color: #94a3b8; margin-top: 0.2rem; }
+.ap-kpi-v { font-size: 1.4rem; font-weight: 700; color: var(--read-han); }
+.ap-kpi-l { font-size: 0.75rem; color: var(--read-text-dim); margin-top: 0.2rem; }
 
 .ap-card {
-  background: #0f172a; border: 1px solid #334155; border-radius: 6px;
+  background: var(--read-bg-soft); border: 1px solid var(--read-border); border-radius: 6px;
   padding: 0.8rem 1rem; margin: 0.8rem 0;
 }
-.ap-card h3 { margin: 0 0 0.5rem; color: #fde68a; font-size: 1rem; }
+.ap-card h3 { margin: 0 0 0.5rem; color: var(--read-han); font-size: 1rem; }
 .ap-card svg { display: block; width: 100%; max-width: 540px; }
-.ap-trend-axis { display: block; color: #64748b; font-size: 0.7rem; margin-top: 0.3rem; }
+.ap-trend-axis { display: block; color: var(--read-text-faint); font-size: 0.7rem; margin-top: 0.3rem; }
 
 /* Table */
 .ap-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-.ap-table th { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid #334155; color: #94a3b8; font-weight: 600; }
-.ap-table td { padding: 0.4rem 0.5rem; border-bottom: 1px solid #1e293b; }
-.ap-table tr:hover { background: rgba(255,255,255,0.02); }
+.ap-table th { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--read-border); color: var(--read-text-dim); font-weight: 600; }
+.ap-table td { padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--read-border-strong); }
+.ap-table tr:hover { background: var(--read-overlay-subtle); }
 .ap-table-clickable tr.selected { background: rgba(245,158,11,0.1); }
-.ap-table tr.must_change td:nth-child(2) { color: #fbbf24; }
-.ap-table small { color: #94a3b8; font-size: 0.75rem; }
-.ap-table a { color: #60a5fa; text-decoration: none; }
+.ap-table tr.must_change td:nth-child(2) { color: var(--read-han); }
+.ap-table small { color: var(--read-text-dim); font-size: 0.75rem; }
+.ap-table a { color: var(--hanh-thuy); text-decoration: none; }
 .ap-table a:hover { text-decoration: underline; }
 .ap-truncate { display: inline-block; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .ap-role-pill {
   padding: 1px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: 600;
-  background: #334155; color: #cbd5e1;
+  background: var(--read-surface-elevated); color: var(--read-text-soft);
 }
 .ap-role-pill.owner { background: linear-gradient(135deg, #d97706, #f59e0b); color: white; }
 
-.ap-flag { color: #fbbf24; margin-left: 0.3rem; }
+.ap-flag { color: var(--read-han); margin-left: 0.3rem; }
 
 /* Toolbar */
 .ap-toolbar {
   display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.6rem;
 }
 .ap-toolbar input, .ap-toolbar select {
-  background: #0f172a; border: 1px solid #334155; color: #f1f5f9;
+  background: var(--read-bg-soft); border: 1px solid var(--read-border); color: var(--read-heading);
   padding: 0.35rem 0.5rem; border-radius: 4px; font-size: 0.85rem;
 }
 .ap-toolbar input { min-width: 200px; }
 .ap-btn-ghost {
-  background: #334155; border: 1px solid #475569; color: #cbd5e1;
+  background: var(--read-surface-elevated); border: 1px solid var(--read-border); color: var(--read-text-soft);
   padding: 0.35rem 0.7rem; border-radius: 4px; cursor: pointer; font-size: 0.82rem;
 }
-.ap-btn-ghost:hover { background: #475569; }
+.ap-btn-ghost:hover { background: var(--read-surface-elevated); }
 
 /* Actions */
 .ap-actions { display: flex; gap: 0.2rem; }
 .ap-btn-sm {
-  background: #334155; border: 1px solid #475569; color: #cbd5e1;
+  background: var(--read-surface-elevated); border: 1px solid var(--read-border); color: var(--read-text-soft);
   width: 26px; height: 26px; border-radius: 4px; cursor: pointer; font-size: 0.85rem;
 }
-.ap-btn-sm:hover { background: #475569; }
+.ap-btn-sm:hover { background: var(--read-surface-elevated); }
 .ap-btn-danger { background: rgba(239,68,68,0.2); border-color: #ef4444; }
 .ap-btn-danger:hover { background: rgba(239,68,68,0.35); }
-.ap-btn-warn { background: rgba(245,158,11,0.2); border-color: #f59e0b; color: #fde68a; }
+.ap-btn-warn { background: rgba(245,158,11,0.2); border-color: #f59e0b; color: var(--read-han); }
 .ap-btn-warn:hover { background: rgba(245,158,11,0.35); }
-.ap-btn-ok { background: rgba(16,185,129,0.2); border-color: #10b981; color: #86efac; }
+.ap-btn-ok { background: rgba(16,185,129,0.2); border-color: #10b981; color: var(--read-green); }
 .ap-btn-ok:hover { background: rgba(16,185,129,0.35); }
 .ap-btn-mini {
-  background: transparent; border: 1px solid #475569; color: #cbd5e1;
+  background: transparent; border: 1px solid var(--read-border); color: var(--read-text-soft);
   width: 22px; height: 22px; border-radius: 3px; cursor: pointer; font-size: 0.7rem;
   padding: 0;
 }
-.ap-btn-mini:hover { background: #475569; }
+.ap-btn-mini:hover { background: var(--read-surface-elevated); }
 
 .ap-bulk-bar {
   display: flex; gap: 0.5rem; align-items: center;
@@ -1331,17 +1331,17 @@ const actionIcon = {
   border: 1px solid rgba(245,158,11,0.4); border-radius: 6px;
   padding: 0.5rem 0.8rem; margin-bottom: 0.6rem;
 }
-.ap-bulk-bar > span { color: #fde68a; font-size: 0.85rem; }
+.ap-bulk-bar > span { color: var(--read-han); font-size: 0.85rem; }
 .ap-bulk-bar select {
-  background: #0f172a; border: 1px solid #475569; color: #f1f5f9;
+  background: var(--read-bg-soft); border: 1px solid var(--read-border); color: var(--read-heading);
   padding: 0.3rem 0.5rem; border-radius: 4px;
 }
 
 .ap-status-pill {
   padding: 1px 6px; border-radius: 10px; font-size: 0.7rem; font-weight: 600;
 }
-.ap-status-pill.active { background: rgba(16,185,129,0.15); color: #86efac; }
-.ap-status-pill.suspended { background: rgba(239,68,68,0.2); color: #fca5a5; }
+.ap-status-pill.active { background: rgba(16,185,129,0.15); color: var(--read-green); }
+.ap-status-pill.suspended { background: rgba(239,68,68,0.2); color: var(--read-red); }
 
 .ap-table tr.suspended td { opacity: 0.55; }
 .ap-table tr.suspended td:nth-child(3) a { text-decoration: line-through; }
@@ -1351,10 +1351,10 @@ const actionIcon = {
 /* Pagination */
 .ap-pagination {
   display: flex; gap: 0.5rem; align-items: center; justify-content: center;
-  margin-top: 1rem; color: #94a3b8; font-size: 0.85rem;
+  margin-top: 1rem; color: var(--read-text-dim); font-size: 0.85rem;
 }
 .ap-pagination button {
-  background: #334155; border: 1px solid #475569; color: #cbd5e1;
+  background: var(--read-surface-elevated); border: 1px solid var(--read-border); color: var(--read-text-soft);
   padding: 0.3rem 0.8rem; border-radius: 4px; cursor: pointer;
 }
 .ap-pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -1365,26 +1365,26 @@ const actionIcon = {
   z-index: 2500; display: flex; justify-content: flex-end;
 }
 .ap-drawer {
-  background: #0f172a; border-left: 2px solid #f59e0b;
+  background: var(--read-bg-soft); border-left: 2px solid #f59e0b;
   width: 100%; max-width: 540px; height: 100vh;
   padding: 1.5rem; overflow-y: auto;
-  position: relative; color: #e2e8f0;
+  position: relative; color: var(--read-text);
   box-shadow: -10px 0 40px rgba(0,0,0,0.6);
 }
 .ap-drawer-close {
   position: absolute; top: 0.7rem; right: 0.8rem;
-  background: rgba(255,255,255,0.1); border: none; color: #cbd5e1;
+  background: var(--read-overlay-hover); border: none; color: var(--read-text-soft);
   width: 32px; height: 32px; border-radius: 4px; cursor: pointer;
 }
-.ap-drawer h3 { margin: 0 0 0.6rem; color: #fde68a; }
-.ap-drawer h4 { margin: 1rem 0 0.4rem; color: #fbbf24; font-size: 0.9rem; }
+.ap-drawer h3 { margin: 0 0 0.6rem; color: var(--read-han); }
+.ap-drawer h4 { margin: 1rem 0 0.4rem; color: var(--read-han); font-size: 0.9rem; }
 .ap-detail-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1rem;
   margin: 0.6rem 0; font-size: 0.85rem;
 }
-.ap-detail-grid > div { padding: 0.2rem 0; border-bottom: 1px solid #1e293b; }
-.ap-detail-grid span { color: #94a3b8; margin-right: 0.5rem; }
-.ap-suspend-info { grid-column: 1 / -1; color: #fca5a5; }
+.ap-detail-grid > div { padding: 0.2rem 0; border-bottom: 1px solid var(--read-border-strong); }
+.ap-detail-grid span { color: var(--read-text-dim); margin-right: 0.5rem; }
+.ap-suspend-info { grid-column: 1 / -1; color: var(--read-red); }
 
 .ap-quick-actions {
   display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0.8rem 0;
@@ -1395,49 +1395,49 @@ const actionIcon = {
   padding: 0.4rem 0.7rem; border-radius: 4px; cursor: pointer; font-size: 0.82rem;
 }
 .ap-xu-adjust { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; margin: 0.5rem 0; }
-.ap-xu-in { padding: 0.4rem 0.6rem; border-radius: 4px; border: 1px solid #334155;
-  background: #0f172a; color: #e2e8f0; font-size: 0.85rem; width: 150px; }
+.ap-xu-in { padding: 0.4rem 0.6rem; border-radius: 4px; border: 1px solid var(--read-border);
+  background: var(--read-bg-soft); color: var(--read-text); font-size: 0.85rem; width: 150px; }
 .ap-xu-reason { flex: 1; min-width: 160px; width: auto; }
-.ap-xu-msg { font-size: 0.82rem; color: #86efac; margin: 0.3rem 0; }
+.ap-xu-msg { font-size: 0.82rem; color: var(--read-green); margin: 0.3rem 0; }
 .ap-xu-ledger { margin: 0.5rem 0; font-size: 0.85rem; }
-.ap-xu-ledger summary { cursor: pointer; color: #94a3b8; }
-.xu-plus { color: #86efac; }
-.xu-minus { color: #fca5a5; }
+.ap-xu-ledger summary { cursor: pointer; color: var(--read-text-dim); }
+.xu-plus { color: var(--read-green); }
+.xu-minus { color: var(--read-red); }
 /* 💰 Dashboard doanh thu */
 .ap-xu-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.7rem; margin: 0.6rem 0 1rem; }
-.ap-xu-card { padding: 0.9rem 1rem; border-radius: 8px; background: #0f172a; border: 1px solid #1e293b; }
+.ap-xu-card { padding: 0.9rem 1rem; border-radius: 8px; background: var(--read-bg-soft); border: 1px solid var(--read-border-strong); }
 .ap-xu-card.revenue { border-color: #f59e0b; background: rgba(245,158,11,0.08); }
-.ap-xu-num { display: block; font-size: 1.5rem; font-weight: 700; color: #f8fafc; }
-.ap-xu-card.revenue .ap-xu-num { color: #fde68a; }
-.ap-xu-lbl { font-size: 0.78rem; color: #94a3b8; }
+.ap-xu-num { display: block; font-size: 1.5rem; font-weight: 700; color: var(--read-heading); }
+.ap-xu-card.revenue .ap-xu-num { color: var(--read-han); }
+.ap-xu-lbl { font-size: 0.78rem; color: var(--read-text-dim); }
 .ap-xu-fees { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 1rem; }
-.ap-fee { font-size: 0.8rem; padding: 0.25rem 0.6rem; border: 1px solid #334155; border-radius: 14px; color: #cbd5e1; }
+.ap-fee { font-size: 0.8rem; padding: 0.25rem 0.6rem; border: 1px solid var(--read-border); border-radius: 14px; color: var(--read-text-soft); }
 .ap-xu-tx { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 0.4rem; }
-.ap-xu-tx th, .ap-xu-tx td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #1e293b; }
-.ap-xu-tx th { color: #94a3b8; font-weight: 500; }
+.ap-xu-tx th, .ap-xu-tx td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--read-border-strong); }
+.ap-xu-tx th { color: var(--read-text-dim); font-weight: 500; }
 .ap-refresh { font-size: 0.75rem; padding: 0.1rem 0.4rem; }
 .ap-promo-create { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.5rem 0; }
-.ap-promo-once { font-size: 0.8rem; color: #cbd5e1; display: flex; align-items: center; gap: 0.25rem; }
+.ap-promo-once { font-size: 0.8rem; color: var(--read-text-soft); display: flex; align-items: center; gap: 0.25rem; }
 .ap-act-bar { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.6rem; }
-.ap-act-note { color: #64748b; font-size: 0.74rem; }
-.ap-act-note code { background: #1e293b; padding: 0.05rem 0.3rem; border-radius: 3px; }
+.ap-act-note { color: var(--read-text-faint); font-size: 0.74rem; }
+.ap-act-note code { background: var(--read-surface); padding: 0.05rem 0.3rem; border-radius: 3px; }
 .ap-act-row { cursor: pointer; }
-.ap-act-row:hover { background: rgba(148,163,184,0.08); }
-.ap-act-detail { background: #0f172a; padding: 0.6rem 0.8rem; font-size: 0.85rem; line-height: 1.6; }
-.ap-act-answer { margin-top: 0.4rem; white-space: pre-wrap; color: #cbd5e1; }
+.ap-act-row:hover { background: var(--read-overlay-hover); }
+.ap-act-detail { background: var(--read-bg-soft); padding: 0.6rem 0.8rem; font-size: 0.85rem; line-height: 1.6; }
+.ap-act-answer { margin-top: 0.4rem; white-space: pre-wrap; color: var(--read-text-soft); }
 .ap-list { list-style: none; padding: 0; margin: 0; }
 .ap-list li {
-  padding: 0.35rem 0.5rem; border-bottom: 1px solid #1e293b;
+  padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--read-border-strong);
   font-size: 0.82rem; display: flex; gap: 0.4rem; align-items: baseline;
 }
-.ap-list li small { color: #94a3b8; }
-.ap-empty { color: #64748b; font-style: italic; }
+.ap-list li small { color: var(--read-text-dim); }
+.ap-empty { color: var(--read-text-faint); font-style: italic; }
 .ap-method {
-  background: rgba(96,165,250,0.15); color: #93c5fd;
+  background: rgba(96,165,250,0.15); color: var(--hanh-thuy);
   padding: 1px 6px; border-radius: 3px; font-size: 0.72rem; font-family: monospace;
 }
 .ap-verdict {
-  background: rgba(245,158,11,0.15); color: #fbbf24;
+  background: rgba(245,158,11,0.15); color: var(--read-han);
   padding: 1px 6px; border-radius: 3px; font-size: 0.72rem;
   margin-left: auto;
 }
@@ -1448,39 +1448,39 @@ const actionIcon = {
   border: 1px solid rgba(251,191,36,0.25);
   border-radius: 6px; padding: 0.8rem 1rem; margin-bottom: 1rem;
 }
-.vip-catalog h4 { margin: 0 0 0.5rem; color: #fde68a; font-size: 0.9rem; }
+.vip-catalog h4 { margin: 0 0 0.5rem; color: var(--read-han); font-size: 0.9rem; }
 .vip-catalog ul { list-style: none; padding: 0; margin: 0; }
 .vip-catalog li { padding: 0.4rem 0; border-bottom: 1px dashed rgba(251,191,36,0.15); }
 .vip-catalog li:last-child { border-bottom: none; }
-.vip-catalog strong { color: #fde68a; }
-.vip-catalog small { color: #94a3b8; }
+.vip-catalog strong { color: var(--read-han); }
+.vip-catalog small { color: var(--read-text-dim); }
 .vip-meta {
   color: #f59e0b; font-size: 0.75rem; font-family: monospace; margin-left: 0.5rem;
 }
 
 .vip-table th, .vip-table td { vertical-align: top; }
-.vip-empty { padding: 2rem; text-align: center; color: #64748b; font-style: italic; }
+.vip-empty { padding: 2rem; text-align: center; color: var(--read-text-faint); font-style: italic; }
 .vip-tier {
-  background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1e293b;
+  background: var(--read-btn-grad); color: var(--read-btn-fg);
   padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700;
   text-transform: uppercase;
 }
 .vip-badge {
   padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 600;
 }
-.vip-badge-on { background: rgba(16,185,129,0.2); color: #6ee7b7; }
-.vip-badge-off { background: rgba(100,116,139,0.2); color: #94a3b8; }
-.vip-badge-expired { background: rgba(239,68,68,0.2); color: #fca5a5; }
+.vip-badge-on { background: rgba(16,185,129,0.2); color: var(--read-green); }
+.vip-badge-off { background: var(--read-overlay-hover); color: var(--read-text-dim); }
+.vip-badge-expired { background: rgba(239,68,68,0.2); color: var(--read-red); }
 .vip-actions { display: flex; gap: 0.3rem; flex-wrap: wrap; }
 .ap-btn-tiny {
-  background: #334155; color: #cbd5e1; border: 1px solid #475569;
+  background: var(--read-surface-elevated); color: var(--read-text-soft); border: 1px solid var(--read-border);
   padding: 0.2rem 0.5rem; border-radius: 3px; cursor: pointer; font-size: 0.75rem;
 }
-.ap-btn-tiny:hover { background: #475569; }
-.ap-btn-danger { color: #fca5a5; border-color: #7f1d1d; }
+.ap-btn-tiny:hover { background: var(--read-surface-elevated); }
+.ap-btn-danger { color: var(--read-red); border-color: #7f1d1d; }
 .ap-btn-danger:hover { background: rgba(239,68,68,0.2); }
 .ap-btn-primary {
-  background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1e293b;
+  background: var(--read-btn-grad); color: var(--read-btn-fg);
   border: none; padding: 0.4rem 0.9rem; border-radius: 4px;
   cursor: pointer; font-weight: 700; font-size: 0.82rem;
 }
@@ -1494,30 +1494,30 @@ const actionIcon = {
   z-index: 9999; padding: 1rem;
 }
 .vip-modal {
-  background: #0f172a; border: 1px solid #f59e0b;
+  background: var(--read-bg-soft); border: 1px solid #f59e0b;
   border-radius: 8px; padding: 1.5rem; width: 100%; max-width: 480px;
   box-shadow: 0 20px 60px rgba(0,0,0,0.5);
 }
-.vip-modal h3 { margin: 0 0 1rem; color: #fde68a; }
+.vip-modal h3 { margin: 0 0 1rem; color: var(--read-han); }
 .vip-form-row {
   display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.9rem;
 }
 .vip-form-row label {
-  color: #94a3b8; font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+  color: var(--read-text-dim); font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
 }
 .vip-form-row input, .vip-form-row select, .vip-form-row textarea {
-  background: #1e293b; border: 1px solid #334155; color: #e2e8f0;
+  background: var(--read-surface); border: 1px solid var(--read-border); color: var(--read-text);
   padding: 0.4rem 0.6rem; border-radius: 4px; font-size: 0.88rem;
   font-family: inherit;
 }
 .vip-form-row input:focus, .vip-form-row select:focus, .vip-form-row textarea:focus {
   outline: none; border-color: #f59e0b;
 }
-.vip-hint { color: #64748b; font-size: 0.7rem; font-style: italic; }
+.vip-hint { color: var(--read-text-faint); font-size: 0.7rem; font-style: italic; }
 .vip-toggle {
   display: flex; align-items: center; gap: 0.5rem;
   flex-direction: row !important;
-  color: #cbd5e1; font-size: 0.88rem; text-transform: none !important;
+  color: var(--read-text-soft); font-size: 0.88rem; text-transform: none !important;
 }
 .vip-toggle input { width: auto; }
 .vip-user-picker input[readonly] {

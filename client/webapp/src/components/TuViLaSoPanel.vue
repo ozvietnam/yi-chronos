@@ -336,27 +336,27 @@ function formatSolarDateTime(iso) {
   gap: 6px;
 }
 .tv-bs-label {
-  color: var(--text-muted, rgba(230, 238, 245, 0.55));
+  color: var(--text-muted, var(--read-text-dim));
   font-weight: 600;
   font-size: 12px;
 }
 .tv-bs-val {
-  color: var(--text-strong, #e6eef5);
+  color: var(--read-heading);
 }
 
 .tvls-form {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: 10px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--read-overlay-subtle);
   padding: 12px;
   border-radius: 8px;
-  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--read-border);
 }
 .tvls-form label { display: flex; flex-direction: column; gap: 4px; }
 .tvls-form span {
   font-size: 11px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.55));
+  color: var(--text-muted, var(--read-text-dim));
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 600;
@@ -366,7 +366,7 @@ function formatSolarDateTime(iso) {
 /* Cách cục button */
 .cach-cuc-btn {
   background: linear-gradient(135deg, #1e3a8a, #1e40af);
-  color: #93c5fd;
+  color: var(--hanh-thuy);
   border: 1px solid #2563eb;
   padding: 0.5rem 0.95rem;
   border-radius: 4px;
@@ -394,10 +394,10 @@ function formatSolarDateTime(iso) {
 .vhc-icon { font-size: 1.9rem; line-height: 1; }
 .vhc-text { display: flex; flex-direction: column; gap: 3px; }
 .vhc-text b { font-size: 1.02rem; color: var(--read-accent, #7ec8e3); }
-.vhc-text small { font-size: 0.8rem; color: var(--read-text-muted, #94a3b8); line-height: 1.5; }
+.vhc-text small { font-size: 0.8rem; color: var(--read-text-dim); line-height: 1.5; }
 
 .dai-van-btn {
-  background: var(--read-cite-bg, rgba(201, 161, 74, 0.14));
+  background: var(--read-cite-bg);
   color: var(--read-heading, #f3e6c8);
   border: 1px solid var(--read-rule, #c9a14a);
   padding: 0.5rem 0.95rem;
@@ -408,11 +408,11 @@ function formatSolarDateTime(iso) {
   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 .dai-van-btn--compare {
-  background: linear-gradient(135deg, rgba(252, 211, 77, 0.16), var(--read-cite-bg, rgba(201, 161, 74, 0.12)));
+  background: linear-gradient(135deg, rgba(252, 211, 77, 0.16), var(--read-cite-bg));
 }
 .dai-van-btn:hover {
   background: var(--accent-gold, #e8c95a);
-  color: var(--bg-app, #0a1118);
+  color: var(--read-btn-fg);
   box-shadow: 0 4px 12px var(--read-border, rgba(201, 161, 74, 0.34));
 }
 
@@ -437,15 +437,15 @@ function formatSolarDateTime(iso) {
 /* Cổng "Đọc sâu" — mở các khối luận nặng */
 .deep-read-toggle { display: block; width: 100%; margin: 14px 0; padding: 12px; border-radius: 10px;
   font-size: 13.5px; font-weight: 700; cursor: pointer; text-align: center;
-  background: linear-gradient(180deg, var(--read-cite-bg, rgba(201, 161, 74, 0.12)), rgba(20,30,45,0.4));
+  background: linear-gradient(180deg, var(--read-cite-bg), var(--read-bg-soft));
   border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34)); color: var(--read-heading, #f3e6c8); transition: background 0.15s; }
-.deep-read-toggle:hover { background: var(--read-cite-bg, rgba(201, 161, 74, 0.12)); }
+.deep-read-toggle:hover { background: var(--read-cite-bg); }
 
 /* ── Đại Vận strip ───────────────────────────────────────────────────── */
 .section-h {
   margin: 14px 0 6px 0;
   font-size: 12px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.55));
+  color: var(--text-muted, var(--read-text-dim));
   text-transform: uppercase;
   letter-spacing: 0.6px;
   font-weight: 700;
@@ -468,8 +468,8 @@ function formatSolarDateTime(iso) {
   padding: 1rem;
 }
 .cc-modal {
-  background: #0f172a;
-  border: 1px solid #334155;
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
   border-radius: 8px;
   max-width: 960px;
   width: 100%;
@@ -480,7 +480,7 @@ function formatSolarDateTime(iso) {
 }
 .cc-modal-close {
   position: absolute; top: 0.6rem; right: 0.8rem;
-  background: rgba(255,255,255,0.1); border: none; color: #cbd5e1;
+  background: var(--read-overlay-hover); border: none; color: var(--read-text-soft);
   width: 32px; height: 32px; border-radius: 4px;
   cursor: pointer; font-size: 1.1rem;
   z-index: 1;

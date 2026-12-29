@@ -1806,7 +1806,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
       <h3>📐 6 Cách cục Chiếu Đởm Kinh — so khớp lá số của Anh</h3>
       <p class="cdk-intro" v-if="cachCucEval">
         💡 Engine đã kiểm tra <b>6 mẫu cách cục</b> trong Q4 với lá số Anh.
-        <b v-if="cachCucEval.matched_count > 0" style="color: #fcd34d;">Trúng {{ cachCucEval.matched_count }} cách.</b>
+        <b v-if="cachCucEval.matched_count > 0" style="color: var(--read-han);">Trúng {{ cachCucEval.matched_count }} cách.</b>
         <span v-else>Không cách nào khớp — lá số Anh không rơi vào các pattern đặc thù này.</span>
       </p>
 
@@ -1871,11 +1871,11 @@ Verdict: {{ st.meaning.summary }}</title></text>
       <p class="cdk-intro">
         💡 <b>Phép tổng đoán 4-chữ</b> cho từng sao. Engine đã match 18 Phi Tinh của lá số Anh
         với verdict Q4 p0297:
-        <b style="color: #5be5d3;">{{ cdkNhapCotPersonalized.hyCount }}/18 đắc hỷ cung</b>
+        <b style="color: var(--read-jade-soft);">{{ cdkNhapCotPersonalized.hyCount }}/18 đắc hỷ cung</b>
         ·
-        <b style="color: #fca5a5;">{{ cdkNhapCotPersonalized.thatViCount }}/18 thất vị</b>
+        <b style="color: var(--read-red);">{{ cdkNhapCotPersonalized.thatViCount }}/18 thất vị</b>
         ·
-        <b style="color: #fcd34d;">3 sao tại Mệnh {{ cdkNhapCotPersonalized.menhBranch }}</b>
+        <b style="color: var(--read-han);">3 sao tại Mệnh {{ cdkNhapCotPersonalized.menhBranch }}</b>
       </p>
       <details>
         <summary>📖 Lời mở quyển (verbatim Q4 p0297 r005-r007)</summary>
@@ -1950,54 +1950,54 @@ Verdict: {{ st.meaning.summary }}</title></text>
 <style scoped>
 .cdk-panel {
   padding: 20px;
-  background: linear-gradient(180deg, rgba(20, 30, 45, 0.95), rgba(15, 23, 42, 0.95));
-  color: #e6eef5;
+  background: linear-gradient(180deg, var(--read-surface-elevated), var(--read-bg-soft));
+  color: var(--read-text);
   border-radius: 10px;
   max-width: 1200px;
   margin: 0 auto;
 }
 .cdk-head h2 { color: var(--read-heading, #f3e6c8); margin: 0 0 6px; font-size: 22px; }
-.cdk-sub { font-size: 13px; color: rgba(230, 238, 245, 0.78); line-height: 1.6; margin: 0 0 16px; }
-.cdk-sub b { color: #fcd34d; }
+.cdk-sub { font-size: 13px; color: var(--read-text-soft); line-height: 1.6; margin: 0 0 16px; }
+.cdk-sub b { color: var(--read-han); }
 .cdk-loading { text-align: center; padding: 20px; color: var(--read-han, #d9b977); }
-.cdk-error { color: #f87171; padding: 12px; }
+.cdk-error { color: var(--read-red); padding: 12px; }
 
 /* 🪞 Luận Nội Tâm — sage Chiếu Đởm Kinh (tông indigo sâu, cảm giác soi tâm hồn) */
 .cdk-noitam {
   margin: 14px 0;
   padding: 14px 16px;
-  background: linear-gradient(135deg, var(--read-cite-bg, rgba(201, 161, 74, 0.12)), rgba(15, 23, 42, 0.5));
+  background: linear-gradient(135deg, var(--read-cite-bg), var(--read-overlay-subtle));
   border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34));
   border-radius: 8px;
 }
 .cdk-noitam-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
 .cdk-noitam-intro b { color: var(--read-heading, #f3e6c8); font-size: 15px; display: block; margin-bottom: 3px; }
-.cdk-noitam-intro span { font-size: 12.5px; color: rgba(230, 238, 245, 0.7); line-height: 1.55; }
+.cdk-noitam-intro span { font-size: 12.5px; color: var(--read-text-soft); line-height: 1.55; }
 .cdk-noitam-btn {
   flex-shrink: 0;
   padding: 9px 18px;
   background: var(--accent-gold, #e8c95a);
-  color: var(--bg-app, #0a1118); border: none; border-radius: 8px;
+  color: var(--read-btn-fg); border: none; border-radius: 8px;
   font-size: 14px; font-weight: 600; cursor: pointer;
   box-shadow: 0 2px 10px var(--read-border, rgba(201, 161, 74, 0.34));
 }
 .cdk-noitam-btn:disabled { opacity: 0.6; cursor: wait; }
 .cdk-noitam-body {
   margin-top: 12px; padding-top: 12px;
-  border-top: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12));
-  white-space: pre-wrap; line-height: 1.75; font-size: 14.5px; color: #e6eef5;
+  border-top: 1px solid var(--read-cite-bg);
+  white-space: pre-wrap; line-height: 1.75; font-size: 14.5px; color: var(--read-text);
 }
 
 .cdk-chart {
   margin: 20px 0;
   padding: 16px;
-  background: linear-gradient(135deg, var(--read-cite-bg, rgba(201, 161, 74, 0.12)), rgba(20, 30, 45, 0.4));
+  background: linear-gradient(135deg, var(--read-cite-bg), var(--read-surface));
   border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34));
   border-radius: 8px;
 }
 .cdk-chart h3 { margin: 0 0 10px; color: var(--read-heading, #f3e6c8); font-size: 16px; }
 .cdk-meta { display: flex; gap: 16px; flex-wrap: wrap; margin: 10px 0; font-size: 13px; }
-.cdk-meta b { color: rgba(230, 238, 245, 0.55); margin-right: 4px; font-weight: 500; }
+.cdk-meta b { color: var(--read-text-dim); margin-right: 4px; font-weight: 500; }
 .cdk-chart-guide {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2007,7 +2007,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-chart-guide div {
   padding: 10px 12px;
   background: rgba(2, 6, 23, 0.24);
-  border: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  border: 1px solid var(--read-cite-bg);
   border-radius: 6px;
 }
 .cdk-chart-guide b {
@@ -2018,7 +2018,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-chart-guide span {
   display: block;
-  color: rgba(230, 238, 245, 0.68);
+  color: var(--read-text-soft);
   font-size: 11.5px;
   line-height: 1.45;
 }
@@ -2039,11 +2039,11 @@ Verdict: {{ st.meaning.summary }}</title></text>
   border: 1px solid rgba(252, 211, 77, 0.46);
   border-radius: 8px;
   background:
-    radial-gradient(circle at center, rgba(252, 211, 77, 0.16), rgba(91, 229, 211, 0.04) 58%, rgba(2, 6, 23, 0.2)),
+    radial-gradient(circle at center, rgba(252, 211, 77, 0.16), var(--read-note-bg) 58%, rgba(2, 6, 23, 0.2)),
     rgba(2, 6, 23, 0.28);
 }
 .cdk-core-label {
-  color: rgba(230, 238, 245, 0.58);
+  color: var(--read-text-dim);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.4px;
@@ -2051,13 +2051,13 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-menh-core strong {
   margin: 8px 0;
-  color: #fcd34d;
+  color: var(--read-han);
   font-size: 56px;
   line-height: 1;
 }
 .cdk-menh-core small {
   max-width: 190px;
-  color: rgba(230, 238, 245, 0.68);
+  color: var(--read-text-soft);
   font-size: 12px;
   line-height: 1.45;
 }
@@ -2078,7 +2078,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   font-weight: 700;
 }
 .cdk-menh-stars > header b {
-  color: #5be5d3;
+  color: var(--read-jade-soft);
   font-size: 12px;
 }
 .cdk-menh-star {
@@ -2086,12 +2086,12 @@ Verdict: {{ st.meaning.summary }}</title></text>
   grid-template-columns: auto minmax(0, 1fr);
   gap: 10px;
   padding: 10px 0;
-  border-top: 1px solid rgba(230, 238, 245, 0.08);
+  border-top: 1px solid var(--read-border);
 }
 .cdk-menh-star:first-of-type { border-top: 0; }
 .cdk-menh-star h4 {
   margin: 0 0 5px;
-  color: #fcd34d;
+  color: var(--read-han);
   font-size: 14px;
 }
 .cdk-menh-star p {
@@ -2102,7 +2102,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-menh-star small {
   display: block;
-  color: rgba(230, 238, 245, 0.74);
+  color: var(--read-text-soft);
   font-size: 12px;
   line-height: 1.45;
 }
@@ -2113,14 +2113,14 @@ Verdict: {{ st.meaning.summary }}</title></text>
   min-height: 20px;
   padding: 2px 7px;
   border-radius: 4px;
-  background: rgba(148, 163, 184, 0.14);
-  color: rgba(230, 238, 245, 0.74);
+  background: var(--read-overlay-hover);
+  color: var(--read-text-soft);
   font-size: 11px;
   font-weight: 600;
 }
 .cdk-status-chip.is-hy {
-  background: rgba(91, 229, 211, 0.14);
-  color: #5be5d3;
+  background: var(--read-note-bg);
+  color: var(--read-jade-soft);
 }
 .cdk-cat-chip {
   background: rgba(252, 211, 77, 0.12);
@@ -2136,12 +2136,12 @@ Verdict: {{ st.meaning.summary }}</title></text>
   gap: 10px;
 }
 .cdk-map-title small {
-  color: rgba(230, 238, 245, 0.64);
+  color: var(--read-text-dim);
   font-size: 12px;
   font-weight: 400;
 }
 .cdk-map-title small b {
-  color: #fcd34d;
+  color: var(--read-han);
   font-weight: 600;
 }
 
@@ -2156,7 +2156,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   background:
     radial-gradient(circle at center, rgba(252, 211, 77, 0.05), rgba(2, 6, 23, 0.6) 70%),
     rgba(2, 6, 23, 0.3);
-  border: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  border: 1px solid var(--read-cite-bg);
   border-radius: 12px;
 }
 .cdk-clock-stage {
@@ -2186,10 +2186,10 @@ Verdict: {{ st.meaning.summary }}</title></text>
   align-items: center;
   gap: 5px;
   padding: 5px;
-  border: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  border: 1px solid var(--read-cite-bg);
   border-radius: 8px;
   background:
-    linear-gradient(135deg, rgba(2, 6, 23, 0.52), rgba(15, 23, 42, 0.34)),
+    linear-gradient(135deg, rgba(2, 6, 23, 0.52), var(--read-overlay-subtle)),
     rgba(2, 6, 23, 0.34);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
   opacity: 0.82;
@@ -2238,7 +2238,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   text-shadow: 0 1px 8px rgba(2, 6, 23, 0.8);
 }
 .cdk-clock-card-group.is-menh .cdk-clock-card-branch {
-  color: #fcd34d;
+  color: var(--read-han);
 }
 .cdk-clock-mini-card {
   position: relative;
@@ -2266,7 +2266,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   padding: 2px 3px;
   border-radius: 4px;
   background: rgba(2, 6, 23, 0.78);
-  color: #fcd34d;
+  color: var(--read-han);
   font-size: 10px;
   font-weight: 700;
   line-height: 1.1;
@@ -2284,19 +2284,19 @@ Verdict: {{ st.meaning.summary }}</title></text>
   height: 28px;
   border-radius: 50%;
   background: rgba(252, 211, 77, 0.16);
-  color: #fcd34d;
+  color: var(--read-han);
   font-size: 12px;
   font-weight: 800;
 }
 .cdk-clock-ring-outer {
   fill: none;
-  stroke: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  stroke: var(--read-cite-bg);
   stroke-width: 1;
   stroke-dasharray: 2 4;
 }
 .cdk-clock-ring-mid {
   fill: none;
-  stroke: rgba(91, 229, 211, 0.14);
+  stroke: var(--read-border-strong);
   stroke-width: 1;
 }
 .cdk-clock-ring-inner {
@@ -2325,12 +2325,12 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-clock-node-bg {
   fill: rgba(2, 6, 23, 0.7);
-  stroke: rgba(230, 238, 245, 0.18);
+  stroke: var(--read-border);
   stroke-width: 1.5;
   transition: stroke 160ms, fill 160ms;
 }
 .cdk-clock-node.tone-cat .cdk-clock-node-bg {
-  stroke: rgba(91, 229, 211, 0.6);
+  stroke: var(--read-jade);
   fill: rgba(15, 76, 70, 0.32);
 }
 .cdk-clock-node.tone-hung .cdk-clock-node-bg {
@@ -2339,14 +2339,14 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-clock-node.tone-am .cdk-clock-node-bg {
   stroke: var(--read-border, rgba(201, 161, 74, 0.34));
-  fill: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  fill: var(--read-cite-bg);
 }
 .cdk-clock-node.tone-duong .cdk-clock-node-bg {
   stroke: rgba(252, 211, 77, 0.6);
   fill: rgba(76, 56, 16, 0.28);
 }
 .cdk-clock-node.tone-menh .cdk-clock-node-bg {
-  stroke: #fcd34d;
+  stroke: var(--read-han);
   stroke-width: 2.5;
   fill: rgba(76, 56, 16, 0.5);
   filter: drop-shadow(0 0 6px rgba(252, 211, 77, 0.6));
@@ -2365,26 +2365,26 @@ Verdict: {{ st.meaning.summary }}</title></text>
   user-select: none;
 }
 .cdk-clock-node.tone-menh .cdk-clock-chi {
-  fill: #fcd34d;
+  fill: var(--read-han);
   font-size: 17px;
 }
 .cdk-clock-menh-tag {
   font-size: 8px;
   font-weight: 700;
-  fill: #fcd34d;
+  fill: var(--read-han);
   letter-spacing: 1px;
 }
 .cdk-clock-star-name {
   font-size: 10px;
-  fill: rgba(230, 238, 245, 0.78);
+  fill: var(--read-overlay-hover);
   user-select: none;
 }
 .cdk-clock-star-name.is-hy {
-  fill: #5be5d3;
+  fill: var(--read-jade);
   font-weight: 600;
 }
 .cdk-clock-node.tone-menh .cdk-clock-star-name {
-  fill: #fcd34d;
+  fill: var(--read-han);
   font-weight: 600;
 }
 
@@ -2394,21 +2394,21 @@ Verdict: {{ st.meaning.summary }}</title></text>
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 2px;
-  fill: rgba(230, 238, 245, 0.58);
+  fill: var(--read-overlay-hover);
 }
 .cdk-clock-core-branch {
   font-size: 36px;
   font-weight: 700;
-  fill: #fcd34d;
+  fill: var(--read-han);
 }
 .cdk-clock-core-stars {
   font-size: 12px;
   font-weight: 600;
-  fill: #5be5d3;
+  fill: var(--read-jade);
 }
 .cdk-clock-core-count {
   font-size: 10px;
-  fill: rgba(230, 238, 245, 0.6);
+  fill: var(--read-overlay-hover);
 }
 
 /* Legend below clock */
@@ -2425,19 +2425,19 @@ Verdict: {{ st.meaning.summary }}</title></text>
   align-items: center;
   gap: 5px;
   font-size: 11px;
-  color: rgba(230, 238, 245, 0.74);
+  color: var(--read-text-soft);
 }
 .cdk-clock-legend .dot {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  border: 1px solid rgba(230, 238, 245, 0.18);
+  border: 1px solid var(--read-border);
   background: rgba(2, 6, 23, 0.5);
 }
-.cdk-clock-legend .tone-menh .dot { background: #fcd34d; border-color: #fcd34d; }
+.cdk-clock-legend .tone-menh .dot { background: var(--read-han); border-color: var(--read-han); }
 .cdk-clock-legend .tone-tam-hop .dot { background: rgba(252, 211, 77, 0.4); border-color: rgba(252, 211, 77, 0.7); border-style: dashed; }
 .cdk-clock-legend .tone-xung-chieu .dot { background: transparent; border-color: rgba(248, 113, 113, 0.7); border-style: dashed; }
-.cdk-clock-legend .tone-cat .dot { background: rgba(91, 229, 211, 0.7); }
+.cdk-clock-legend .tone-cat .dot { background: var(--read-note-bg); }
 .cdk-clock-legend .tone-hung .dot { background: rgba(248, 113, 113, 0.7); }
 .cdk-clock-legend .tone-am .dot { background: var(--read-border, rgba(201, 161, 74, 0.34)); }
 .cdk-clock-legend .tone-duong .dot { background: rgba(252, 211, 77, 0.7); }
@@ -2488,7 +2488,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 .cdk-branch-drawer.rel-menh {
-  border-color: #fcd34d;
+  border-color: var(--read-han);
   box-shadow: 0 0 24px rgba(252, 211, 77, 0.35);
 }
 .cdk-branch-drawer.rel-tam-hop {
@@ -2511,7 +2511,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   gap: 10px;
   margin-bottom: 14px;
   padding-bottom: 10px;
-  border-bottom: 1px solid rgba(230, 238, 245, 0.1);
+  border-bottom: 1px solid var(--read-border);
 }
 .cdk-drawer-title {
   display: flex;
@@ -2521,24 +2521,24 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-drawer-chi {
   font-size: 28px;
   font-weight: 700;
-  color: #fcd34d;
+  color: var(--read-han);
   line-height: 1;
 }
 .cdk-drawer-con-giap {
   font-size: 16px;
-  color: #5be5d3;
+  color: var(--read-jade-soft);
   font-weight: 600;
 }
 .cdk-drawer-rel {
   font-size: 12px;
   padding: 4px 10px;
   border-radius: 12px;
-  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
-  color: rgba(230, 238, 245, 0.86);
+  background: var(--read-cite-bg);
+  color: var(--read-text-soft);
 }
 .cdk-branch-drawer.rel-menh .cdk-drawer-rel {
   background: rgba(252, 211, 77, 0.22);
-  color: #fcd34d;
+  color: var(--read-han);
   font-weight: 600;
 }
 .cdk-branch-drawer.rel-tam-hop .cdk-drawer-rel {
@@ -2547,7 +2547,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-branch-drawer.rel-xung-chieu .cdk-drawer-rel {
   background: rgba(248, 113, 113, 0.18);
-  color: #fca5a5;
+  color: var(--read-red);
 }
 
 .cdk-drawer-grid {
@@ -2559,12 +2559,12 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-drawer-fact {
   padding: 10px 12px;
   background: rgba(2, 6, 23, 0.4);
-  border: 1px solid rgba(230, 238, 245, 0.08);
+  border: 1px solid var(--read-border);
   border-radius: 8px;
 }
 .cdk-drawer-fact small {
   display: block;
-  color: rgba(230, 238, 245, 0.58);
+  color: var(--read-text-dim);
   font-size: 11px;
   margin-bottom: 4px;
   letter-spacing: 0.3px;
@@ -2579,14 +2579,14 @@ Verdict: {{ st.meaning.summary }}</title></text>
   grid-column: 1 / -1;
 }
 .cdk-drawer-meaning b {
-  color: rgba(230, 238, 245, 0.92);
+  color: var(--read-text-soft);
   font-weight: 500;
   font-style: italic;
 }
 
 .cdk-drawer-stars h5 {
   margin: 0 0 10px;
-  color: #fcd34d;
+  color: var(--read-han);
   font-size: 13px;
   font-weight: 700;
 }
@@ -2604,9 +2604,9 @@ Verdict: {{ st.meaning.summary }}</title></text>
   padding: 10px;
   min-width: 0;
   background:
-    linear-gradient(135deg, var(--read-cite-bg, rgba(201, 161, 74, 0.12)), rgba(2, 6, 23, 0.42)),
+    linear-gradient(135deg, var(--read-cite-bg), rgba(2, 6, 23, 0.42)),
     rgba(2, 6, 23, 0.4);
-  border: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  border: 1px solid var(--read-cite-bg);
   border-radius: 8px;
 }
 .cdk-drawer-star-art {
@@ -2643,14 +2643,14 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-drawer-star strong {
   width: 100%;
-  color: #fcd34d;
+  color: var(--read-han);
   font-size: 14px;
   line-height: 1.15;
 }
 .cdk-drawer-star small {
   display: -webkit-box;
   overflow: hidden;
-  color: rgba(230, 238, 245, 0.78);
+  color: var(--read-text-soft);
   font-size: 11.5px;
   line-height: 1.42;
   -webkit-box-orient: vertical;
@@ -2661,7 +2661,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   padding: 10px;
   text-align: center;
   font-size: 12px;
-  color: rgba(230, 238, 245, 0.6);
+  color: var(--read-text-dim);
   font-style: italic;
 }
 
@@ -2669,24 +2669,24 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-drawer-interp {
   margin-top: 14px;
   padding: 14px 16px;
-  background: rgba(91, 229, 211, 0.04);
-  border-left: 3px solid rgba(91, 229, 211, 0.5);
+  background: var(--read-note-bg);
+  border-left: 3px solid var(--read-jade);
   border-radius: 0 8px 8px 0;
 }
 .cdk-drawer-interp h5 {
   margin: 0 0 10px;
-  color: #5be5d3;
+  color: var(--read-jade-soft);
   font-size: 13px;
   font-weight: 700;
 }
 .cdk-drawer-interp p {
   margin: 0 0 10px;
-  color: rgba(230, 238, 245, 0.92);
+  color: var(--read-text-soft);
   font-size: 13px;
   line-height: 1.65;
 }
 .cdk-drawer-interp p:last-child { margin-bottom: 0; }
-.cdk-drawer-interp strong { color: #fcd34d; }
+.cdk-drawer-interp strong { color: var(--read-han); }
 .cdk-drawer-interp em { color: var(--read-heading, #f3e6c8); font-style: italic; }
 
 /* ─── Deep interpretation (VIP DeepSeek) ──────────────────────────── */
@@ -2694,7 +2694,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   margin-top: 14px;
   padding: 14px 16px;
   background:
-    linear-gradient(135deg, rgba(252, 211, 77, 0.05) 0%, var(--read-cite-bg, rgba(201, 161, 74, 0.12)) 100%),
+    linear-gradient(135deg, rgba(252, 211, 77, 0.05) 0%, var(--read-cite-bg) 100%),
     rgba(2, 6, 23, 0.4);
   border: 1px solid rgba(252, 211, 77, 0.22);
   border-radius: 10px;
@@ -2709,7 +2709,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-deep-head h5 {
   margin: 0;
-  color: #fcd34d;
+  color: var(--read-han);
   font-size: 13px;
   font-weight: 700;
 }
@@ -2720,32 +2720,32 @@ Verdict: {{ st.meaning.summary }}</title></text>
   font-weight: 600;
 }
 .cdk-vip-badge.is-ok {
-  background: rgba(91, 229, 211, 0.18);
-  color: #5be5d3;
+  background: var(--read-note-bg);
+  color: var(--read-jade-soft);
 }
 .cdk-vip-badge.is-locked {
-  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  background: var(--read-cite-bg);
   color: var(--read-heading, #f3e6c8);
 }
 .cdk-vip-badge.is-price {
   background: rgba(252, 211, 77, 0.18);
-  color: #fcd34d;
+  color: var(--read-han);
   border: 1px solid rgba(252, 211, 77, 0.45);
 }
 .cdk-cache-note {
   margin: 6px 0;
   font-size: 12px;
-  color: #5be5d3;
+  color: var(--read-jade-soft);
 }
 .cdk-login-note {
   margin: 0 0 8px;
   font-size: 12px;
-  color: #fcd34d;
+  color: var(--read-han);
 }
 .cdk-deep-btn {
   width: 100%;
   padding: 12px 14px;
-  background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
+  background: linear-gradient(135deg, var(--read-han) 0%, #f59e0b 100%);
   color: #1f1306;
   font-weight: 700;
   font-size: 13px;
@@ -2759,8 +2759,8 @@ Verdict: {{ st.meaning.summary }}</title></text>
   box-shadow: 0 6px 20px rgba(252, 211, 77, 0.45);
 }
 .cdk-deep-btn:disabled {
-  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
-  color: rgba(230, 238, 245, 0.6);
+  background: var(--read-cite-bg);
+  color: var(--read-text-dim);
   cursor: not-allowed;
 }
 .cdk-deep-loading {
@@ -2768,14 +2768,14 @@ Verdict: {{ st.meaning.summary }}</title></text>
   align-items: center;
   gap: 10px;
   padding: 12px;
-  color: #fcd34d;
+  color: var(--read-han);
   font-size: 13px;
 }
 .cdk-spinner {
   width: 16px;
   height: 16px;
   border: 2px solid rgba(252, 211, 77, 0.3);
-  border-top-color: #fcd34d;
+  border-top-color: var(--read-han);
   border-radius: 50%;
   animation: cdk-spin 0.8s linear infinite;
 }
@@ -2785,7 +2785,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-deep-error {
   margin: 0;
   padding: 10px;
-  color: #fca5a5;
+  color: var(--read-red);
   background: rgba(248, 113, 113, 0.1);
   border-radius: 6px;
   font-size: 12px;
@@ -2799,30 +2799,30 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-deep-section h6 {
   margin: 0 0 6px;
-  color: #fcd34d;
+  color: var(--read-han);
   font-size: 12px;
   font-weight: 700;
 }
 .cdk-deep-section p {
   margin: 0;
-  color: rgba(230, 238, 245, 0.9);
+  color: var(--read-text-soft);
   font-size: 13px;
   line-height: 1.65;
 }
-.cdk-deep-section strong { color: #fcd34d; }
+.cdk-deep-section strong { color: var(--read-han); }
 .cdk-deep-section em { color: var(--read-heading, #f3e6c8); }
 .cdk-deep-meta {
   display: block;
   margin-top: 8px;
   text-align: right;
-  color: rgba(91, 229, 211, 0.75);
+  color: var(--read-jade-soft);
   font-size: 11px;
 }
 .cdk-deep-regen {
   display: block;
   margin: 10px 0 0;
   padding: 6px 14px;
-  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  background: var(--read-cite-bg);
   color: var(--read-heading, #f3e6c8);
   border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34));
   border-radius: 6px;
@@ -2840,15 +2840,15 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-bulk-explain {
   margin: 0 0 12px;
   padding: 10px 12px;
-  background: rgba(91, 229, 211, 0.06);
-  border-left: 3px solid rgba(91, 229, 211, 0.4);
+  background: var(--read-note-bg);
+  border-left: 3px solid var(--read-jade);
   border-radius: 0 6px 6px 0;
-  color: rgba(230, 238, 245, 0.84);
+  color: var(--read-text-soft);
   font-size: 12.5px;
   line-height: 1.55;
 }
 .cdk-bulk-explain b {
-  color: #5be5d3;
+  color: var(--read-jade-soft);
 }
 .cdk-bulk-btn {
   font-size: 14px;
@@ -2860,9 +2860,9 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-bulk-summary {
   margin-top: 10px;
   padding: 8px 12px;
-  background: rgba(91, 229, 211, 0.1);
+  background: var(--read-note-bg);
   border-radius: 6px;
-  color: #5be5d3;
+  color: var(--read-jade-soft);
   font-size: 12px;
   text-align: center;
 }
@@ -2874,13 +2874,13 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-cach-group h4 {
   margin: 14px 0 10px;
   font-size: 14px;
-  color: #5be5d3;
+  color: var(--read-jade-soft);
 }
 .cdk-cach-group-matched h4 {
-  color: #fcd34d;
+  color: var(--read-han);
 }
 .cdk-cach-card.is-matched {
-  border-left: 3px solid #fcd34d;
+  border-left: 3px solid var(--read-han);
   background:
     linear-gradient(135deg, rgba(252, 211, 77, 0.06) 0%, rgba(2, 6, 23, 0.4) 100%),
     rgba(2, 6, 23, 0.5);
@@ -2889,7 +2889,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-cach-card.is-matched.is-ky-cach {
   border-left-color: var(--read-heading, #f3e6c8);
   background:
-    linear-gradient(135deg, var(--read-cite-bg, rgba(201, 161, 74, 0.12)) 0%, rgba(2, 6, 23, 0.4) 100%),
+    linear-gradient(135deg, var(--read-cite-bg) 0%, rgba(2, 6, 23, 0.4) 100%),
     rgba(2, 6, 23, 0.5);
 }
 .cdk-ky-cach-badge {
@@ -2908,12 +2908,12 @@ Verdict: {{ st.meaning.summary }}</title></text>
   background: rgba(252, 211, 77, 0.08);
   border-left: 2px solid rgba(252, 211, 77, 0.4);
   border-radius: 0 6px 6px 0;
-  color: rgba(230, 238, 245, 0.92);
+  color: var(--read-text-soft);
   font-size: 12.5px;
   margin: 6px 0;
 }
 .cdk-match-reason b {
-  color: #fcd34d;
+  color: var(--read-han);
 }
 .cdk-cach-not-matched {
   margin-top: 10px;
@@ -2921,31 +2921,31 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-cach-not-matched > summary {
   cursor: pointer;
   padding: 8px 12px;
-  color: rgba(230, 238, 245, 0.66);
+  color: var(--read-text-soft);
   font-size: 12.5px;
   background: rgba(2, 6, 23, 0.3);
   border-radius: 6px;
 }
 .cdk-cach-not-matched .cdk-cach-card.is-not-matched {
   opacity: 0.7;
-  border-left: 2px dashed rgba(230, 238, 245, 0.16);
+  border-left: 2px dashed var(--read-border);
 }
 .cdk-not-match-reason {
   margin: 4px 0;
-  color: rgba(230, 238, 245, 0.6);
+  color: var(--read-text-dim);
   font-size: 11.5px;
   font-style: italic;
 }
 
 /* ─── HV tooltip (hover-show glossary) ────────────────────────────── */
 .hv-tooltip {
-  text-decoration: underline dotted rgba(91, 229, 211, 0.55);
+  text-decoration: underline dotted var(--read-jade-soft);
   text-underline-offset: 3px;
   cursor: help;
-  color: #5be5d3;
+  color: var(--read-jade-soft);
 }
 .hv-tooltip:hover {
-  background: rgba(91, 229, 211, 0.12);
+  background: var(--read-note-bg);
   border-radius: 2px;
 }
 
@@ -2959,7 +2959,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-nhapcot-card {
   padding: 12px 14px;
   background: rgba(2, 6, 23, 0.4);
-  border: 1px solid rgba(230, 238, 245, 0.1);
+  border: 1px solid var(--read-border);
   border-radius: 8px;
   transition: transform 160ms, border-color 160ms;
 }
@@ -2968,14 +2968,14 @@ Verdict: {{ st.meaning.summary }}</title></text>
   border-color: rgba(252, 211, 77, 0.32);
 }
 .cdk-nhapcot-card.is-menh {
-  border-color: #fcd34d;
+  border-color: var(--read-han);
   background:
     linear-gradient(135deg, rgba(252, 211, 77, 0.08) 0%, rgba(2, 6, 23, 0.4) 100%),
     rgba(2, 6, 23, 0.5);
   box-shadow: 0 4px 14px rgba(252, 211, 77, 0.18);
 }
 .cdk-nhapcot-card.is-hy {
-  border-left: 3px solid #5be5d3;
+  border-left: 3px solid var(--read-jade);
 }
 .cdk-nhapcot-card.is-that-vi {
   border-left: 3px dashed rgba(248, 113, 113, 0.5);
@@ -3006,12 +3006,12 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-nhapcot-card strong {
   display: block;
-  color: #fcd34d;
+  color: var(--read-han);
   font-size: 14px;
 }
 .cdk-nc-full {
   display: block;
-  color: rgba(230, 238, 245, 0.6);
+  color: var(--read-text-dim);
   font-size: 10.5px;
 }
 .cdk-nc-tags {
@@ -3023,7 +3023,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-nc-menh-badge {
   padding: 2px 6px;
   background: rgba(252, 211, 77, 0.22);
-  color: #fcd34d;
+  color: var(--read-han);
   border-radius: 10px;
   font-size: 10px;
   font-weight: 700;
@@ -3031,14 +3031,14 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-nc-position {
   margin: 6px 0;
   font-size: 12px;
-  color: rgba(230, 238, 245, 0.78);
+  color: var(--read-text-soft);
 }
 .cdk-nc-position b {
-  color: #fcd34d;
+  color: var(--read-han);
 }
 .cdk-nc-hy-note {
   display: block;
-  color: #5be5d3;
+  color: var(--read-jade-soft);
   font-size: 11px;
   margin-top: 2px;
 }
@@ -3051,9 +3051,9 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-nc-verdict {
   margin: 8px 0 4px;
   padding: 8px 10px;
-  background: rgba(91, 229, 211, 0.05);
+  background: var(--read-note-bg);
   border-radius: 6px;
-  color: rgba(230, 238, 245, 0.92);
+  color: var(--read-text-soft);
   font-size: 12.5px;
   line-height: 1.55;
 }
@@ -3068,11 +3068,11 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-nhapcot-card details em {
   display: block;
   margin: 6px 0;
-  color: rgba(230, 238, 245, 0.7);
+  color: var(--read-text-soft);
   font-style: italic;
 }
 .cdk-warning-inline {
-  color: #fca5a5;
+  color: var(--read-red);
   font-size: 11.5px;
   margin: 4px 0;
 }
@@ -3082,7 +3082,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   margin: 22px 0 14px;
   padding: 16px;
   background:
-    linear-gradient(135deg, var(--read-cite-bg, rgba(201, 161, 74, 0.12)) 0%, rgba(2, 6, 23, 0.4) 100%),
+    linear-gradient(135deg, var(--read-cite-bg) 0%, rgba(2, 6, 23, 0.4) 100%),
     rgba(2, 6, 23, 0.3);
   border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34));
   border-radius: 10px;
@@ -3111,12 +3111,12 @@ Verdict: {{ st.meaning.summary }}</title></text>
   gap: 8px;
   padding: 8px 10px;
   background: rgba(2, 6, 23, 0.4);
-  border: 1px solid rgba(230, 238, 245, 0.1);
+  border: 1px solid var(--read-border);
   border-radius: 7px;
   font-size: 12px;
 }
 .cdk-dh-cycle.is-current {
-  border-color: #fcd34d;
+  border-color: var(--read-han);
   background:
     linear-gradient(135deg, rgba(252, 211, 77, 0.12) 0%, rgba(2, 6, 23, 0.4) 100%);
   box-shadow: 0 0 14px rgba(252, 211, 77, 0.3);
@@ -3141,12 +3141,12 @@ Verdict: {{ st.meaning.summary }}</title></text>
   flex-direction: column;
 }
 .cdk-dh-meta strong {
-  color: #fcd34d;
+  color: var(--read-han);
   font-size: 13px;
   line-height: 1.1;
 }
 .cdk-dh-meta small {
-  color: rgba(230, 238, 245, 0.65);
+  color: var(--read-text-soft);
   font-size: 10.5px;
 }
 .cdk-dh-tag {
@@ -3155,7 +3155,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   font-size: 10px;
   font-weight: 700;
   background: rgba(252, 211, 77, 0.22);
-  color: #fcd34d;
+  color: var(--read-han);
 }
 .cdk-dh-tag.is-menh {
   background: rgba(252, 211, 77, 0.1);
@@ -3171,18 +3171,18 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-dh-card {
   padding: 14px 16px;
   background: rgba(2, 6, 23, 0.45);
-  border: 1px solid var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  border: 1px solid var(--read-cite-bg);
   border-radius: 9px;
 }
 .cdk-dh-card.is-current {
-  border-color: #fcd34d;
+  border-color: var(--read-han);
   background:
     linear-gradient(135deg, rgba(252, 211, 77, 0.07) 0%, rgba(2, 6, 23, 0.45) 100%);
   box-shadow: 0 4px 18px rgba(252, 211, 77, 0.18);
 }
 .cdk-dh-card header h5 {
   margin: 0 0 10px;
-  color: #fcd34d;
+  color: var(--read-han);
   font-size: 14px;
   display: flex;
   flex-wrap: wrap;
@@ -3190,13 +3190,13 @@ Verdict: {{ st.meaning.summary }}</title></text>
   gap: 6px;
 }
 .cdk-dh-card header h5 small {
-  color: rgba(230, 238, 245, 0.6);
+  color: var(--read-text-dim);
   font-weight: 400;
   font-size: 12px;
 }
 .cdk-current-badge {
   padding: 3px 8px;
-  background: #fcd34d;
+  background: var(--read-han);
   color: #1f1306;
   border-radius: 10px;
   font-size: 10.5px;
@@ -3205,7 +3205,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-menh-cycle-badge {
   padding: 3px 8px;
   background: rgba(252, 211, 77, 0.18);
-  color: #fcd34d;
+  color: var(--read-han);
   border-radius: 10px;
   font-size: 10.5px;
 }
@@ -3218,14 +3218,14 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-dh-section h6 {
   margin: 0 0 6px;
   font-size: 12px;
-  color: #5be5d3;
+  color: var(--read-jade-soft);
   font-weight: 700;
 }
 .cdk-dh-section p {
   margin: 0;
   font-size: 12.5px;
   line-height: 1.6;
-  color: rgba(230, 238, 245, 0.9);
+  color: var(--read-text-soft);
 }
 .cdk-dh-cta {
   padding: 10px 0;
@@ -3245,13 +3245,13 @@ Verdict: {{ st.meaning.summary }}</title></text>
   margin: 14px 0;
   padding: 16px;
   background:
-    linear-gradient(135deg, rgba(91, 229, 211, 0.05) 0%, rgba(2, 6, 23, 0.4) 100%),
+    linear-gradient(135deg, var(--read-note-bg) 0%, rgba(2, 6, 23, 0.4) 100%),
     rgba(2, 6, 23, 0.3);
-  border: 1px solid rgba(91, 229, 211, 0.22);
+  border: 1px solid var(--read-border-strong);
   border-radius: 10px;
 }
 .cdk-luu-nien-section .cdk-dh-head h4 {
-  color: #5be5d3;
+  color: var(--read-jade-soft);
 }
 .cdk-ln-grid {
   display: grid;
@@ -3262,7 +3262,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-ln-chip {
   padding: 8px 9px;
   background: rgba(2, 6, 23, 0.45);
-  border: 1px solid rgba(230, 238, 245, 0.1);
+  border: 1px solid var(--read-border);
   border-radius: 8px;
   cursor: pointer;
   text-align: center;
@@ -3271,32 +3271,32 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-ln-chip:hover {
   transform: translateY(-2px);
-  border-color: rgba(91, 229, 211, 0.45);
+  border-color: var(--read-jade);
 }
 .cdk-ln-chip.is-current {
-  border-color: #5be5d3;
+  border-color: var(--read-jade);
   background:
-    linear-gradient(135deg, rgba(91, 229, 211, 0.16) 0%, rgba(2, 6, 23, 0.45) 100%);
-  box-shadow: 0 0 12px rgba(91, 229, 211, 0.32);
+    linear-gradient(135deg, var(--read-note-bg) 0%, rgba(2, 6, 23, 0.45) 100%);
+  box-shadow: 0 0 12px var(--read-border-strong);
 }
 .cdk-ln-chip.is-selected {
-  border-color: #fcd34d;
+  border-color: var(--read-han);
   box-shadow: 0 0 14px rgba(252, 211, 77, 0.45);
 }
 .cdk-ln-year {
   font-size: 16px;
   font-weight: 700;
-  color: #fcd34d;
+  color: var(--read-han);
   line-height: 1.1;
 }
 .cdk-ln-can-chi {
   font-size: 11.5px;
-  color: rgba(230, 238, 245, 0.86);
+  color: var(--read-text-soft);
   margin-top: 2px;
 }
 .cdk-ln-age {
   font-size: 10.5px;
-  color: rgba(230, 238, 245, 0.6);
+  color: var(--read-text-dim);
   margin-top: 1px;
 }
 .cdk-ln-thai-tue {
@@ -3312,7 +3312,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   top: -8px;
   right: 4px;
   padding: 1px 6px;
-  background: #5be5d3;
+  background: var(--read-jade);
   color: #0f1a25;
   font-size: 9.5px;
   font-weight: 700;
@@ -3322,7 +3322,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   margin: 14px 0 8px;
   padding: 14px 16px;
   background: rgba(2, 6, 23, 0.55);
-  border: 1px solid rgba(91, 229, 211, 0.32);
+  border: 1px solid var(--read-border-strong);
   border-radius: 10px;
 }
 .cdk-ln-drawer > header {
@@ -3332,18 +3332,18 @@ Verdict: {{ st.meaning.summary }}</title></text>
   gap: 10px;
   margin-bottom: 10px;
   padding-bottom: 8px;
-  border-bottom: 1px solid rgba(230, 238, 245, 0.1);
+  border-bottom: 1px solid var(--read-border);
 }
 .cdk-ln-drawer h5 {
   margin: 0;
-  color: #5be5d3;
+  color: var(--read-jade-soft);
   font-size: 15px;
 }
 .cdk-ln-drawer h5 b {
-  color: #fcd34d;
+  color: var(--read-han);
 }
 .cdk-ln-drawer small {
-  color: rgba(230, 238, 245, 0.6);
+  color: var(--read-text-dim);
   font-size: 12px;
 }
 
@@ -3379,7 +3379,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-branch-cell {
   min-height: 104px;
   padding: 9px;
-  border: 1px solid rgba(230, 238, 245, 0.08);
+  border: 1px solid var(--read-border);
   border-radius: 7px;
   background: rgba(2, 6, 23, 0.22);
 }
@@ -3402,13 +3402,13 @@ Verdict: {{ st.meaning.summary }}</title></text>
   padding: 1px 6px;
   border-radius: 3px;
   background: rgba(252, 211, 77, 0.16);
-  color: #fcd34d;
+  color: var(--read-han);
   font-size: 10.5px;
   font-weight: 700;
 }
 .cdk-branch-cell p {
   margin: 0;
-  color: rgba(230, 238, 245, 0.42);
+  color: var(--read-text-dim);
   font-size: 11.5px;
 }
 .cdk-branch-stars {
@@ -3424,14 +3424,14 @@ Verdict: {{ st.meaning.summary }}</title></text>
   min-height: 28px;
   width: 100%;
   padding: 4px 6px;
-  border: 1px solid rgba(230, 238, 245, 0.08);
+  border: 1px solid var(--read-border);
   border-radius: 4px;
-  background: rgba(15, 23, 42, 0.74);
-  color: rgba(230, 238, 245, 0.82);
+  background: var(--read-bg-soft);
+  color: var(--read-text-soft);
   text-align: left;
 }
 .cdk-branch-star.has-art { cursor: zoom-in; }
-.cdk-branch-star.is-hy { border-color: rgba(91, 229, 211, 0.3); }
+.cdk-branch-star.is-hy { border-color: var(--read-border-strong); }
 .cdk-branch-star img {
   width: 22px;
   aspect-ratio: 2 / 3;
@@ -3447,7 +3447,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   font-weight: 700;
 }
 .cdk-branch-star small {
-  color: #5be5d3;
+  color: var(--read-jade-soft);
   font-size: 10.5px;
 }
 .cdk-raw-stars {
@@ -3455,7 +3455,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-raw-stars summary {
   cursor: pointer;
-  color: rgba(230, 238, 245, 0.58);
+  color: var(--read-text-dim);
   font-size: 12px;
 }
 .cdk-stars-grid {
@@ -3490,20 +3490,20 @@ Verdict: {{ st.meaning.summary }}</title></text>
   object-fit: cover;
 }
 .cdk-star-name { color: #f5e6b1; }
-.cdk-star-branch { color: #5be5d3; font-weight: 600; }
+.cdk-star-branch { color: var(--read-jade-soft); font-weight: 600; }
 .cdk-chart-art-note {
   margin: 8px 0 10px;
-  color: rgba(230, 238, 245, 0.64);
+  color: var(--read-text-dim);
   font-size: 12px;
 }
-.cdk-chart-art-note b { color: #fcd34d; }
+.cdk-chart-art-note b { color: var(--read-han); }
 .cdk-dai-han { margin: 10px 0; font-size: 12px; }
-.cdk-dai-han summary { cursor: pointer; color: #fcd34d; }
+.cdk-dai-han summary { cursor: pointer; color: var(--read-han); }
 .cdk-dai-han ul { margin: 6px 0 0 16px; padding: 0; }
 .cdk-paradigm-note {
-  font-size: 11.5px; color: rgba(230, 238, 245, 0.6);
+  font-size: 11.5px; color: var(--read-text-dim);
   font-style: italic; margin: 10px 0 0;
-  padding: 8px; background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  padding: 8px; background: var(--read-cite-bg);
   border-left: 2px solid var(--read-han, #d9b977);
 }
 
@@ -3522,13 +3522,13 @@ Verdict: {{ st.meaning.summary }}</title></text>
 .cdk-art-status {
   margin: 10px 0 12px;
   padding: 9px 12px;
-  background: rgba(91, 229, 211, 0.08);
-  border-left: 3px solid #5be5d3;
+  background: var(--read-note-bg);
+  border-left: 3px solid var(--read-jade);
   border-radius: 0 4px 4px 0;
-  color: rgba(230, 238, 245, 0.76);
+  color: var(--read-text-soft);
   font-size: 12px;
 }
-.cdk-art-status b { color: #fcd34d; }
+.cdk-art-status b { color: var(--read-han); }
 
 .cdk-tier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 @media (max-width: 768px) {
@@ -3554,13 +3554,13 @@ Verdict: {{ st.meaning.summary }}</title></text>
     gap: 10px;
   }
 }
-.cdk-tier h4 { color: #fcd34d; font-size: 14px; margin: 0 0 10px; }
+.cdk-tier h4 { color: var(--read-han); font-size: 14px; margin: 0 0 10px; }
 .cdk-phi-card {
   display: grid;
   grid-template-columns: minmax(112px, 0.36fr) minmax(0, 1fr);
   align-items: stretch;
   gap: 12px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--read-overlay-subtle);
   border-left: 3px solid var(--read-heading, #f3e6c8);
   border-radius: 0 7px 7px 0;
   padding: 10px;
@@ -3568,7 +3568,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   cursor: pointer;
   transition: background 0.15s;
 }
-.cdk-phi-card:hover { background: rgba(255, 255, 255, 0.06); }
+.cdk-phi-card:hover { background: var(--read-overlay-hover); }
 .cdk-phi-card.active { background: rgba(232, 201, 90, 0.1); }
 .cdk-phi-am { border-left-color: #f9a8d4; }
 .cdk-phi-art {
@@ -3594,11 +3594,11 @@ Verdict: {{ st.meaning.summary }}</title></text>
 }
 .cdk-phi-card header { display: flex; align-items: baseline; gap: 6px; margin-bottom: 2px; }
 .cdk-phi-card strong { color: #f5e6b1; font-size: 16px; }
-.cdk-phi-card header small { color: rgba(230, 238, 245, 0.55); font-size: 11px; }
-.cdk-phi-copy > small { display: block; font-size: 11px; color: rgba(230, 238, 245, 0.6); margin-top: 2px; }
+.cdk-phi-card header small { color: var(--read-text-dim); font-size: 11px; }
+.cdk-phi-copy > small { display: block; font-size: 11px; color: var(--read-text-dim); margin-top: 2px; }
 .cdk-phi-summary {
   margin: 8px 0 0;
-  color: rgba(230, 238, 245, 0.8);
+  color: var(--read-text-soft);
   font-size: 12.5px;
   line-height: 1.48;
 }
@@ -3607,18 +3607,18 @@ Verdict: {{ st.meaning.summary }}</title></text>
   flex-wrap: wrap;
   gap: 4px;
   margin: 8px 0 0;
-  color: rgba(230, 238, 245, 0.6);
+  color: var(--read-text-dim);
   font-size: 11px;
 }
 .cdk-phi-hy b {
-  color: rgba(230, 238, 245, 0.55);
+  color: var(--read-text-dim);
   margin-right: 2px;
 }
 .cdk-phi-hy span {
   padding: 1px 6px;
   border-radius: 3px;
-  background: rgba(91, 229, 211, 0.12);
-  color: #5be5d3;
+  background: var(--read-note-bg);
+  color: var(--read-jade-soft);
 }
 .cdk-phi-category {
   position: absolute;
@@ -3635,89 +3635,89 @@ Verdict: {{ st.meaning.summary }}</title></text>
   grid-column: 1 / -1;
   margin-top: 8px; padding: 8px;
   background: rgba(0, 0, 0, 0.2); border-radius: 4px;
-  font-size: 12px; color: rgba(230, 238, 245, 0.82);
+  font-size: 12px; color: var(--read-text-soft);
 }
 .cdk-phi-detail p { margin: 3px 0; }
-.cdk-phi-detail b { color: #fcd34d; font-weight: 500; }
+.cdk-phi-detail b { color: var(--read-han); font-weight: 500; }
 
 .cdk-cach-card {
-  background: rgba(255, 255, 255, 0.03);
-  border-left: 4px solid #94a3b8;
+  background: var(--read-overlay-subtle);
+  border-left: 4px solid var(--read-border);
   border-radius: 0 6px 6px 0;
   padding: 12px 14px; margin: 8px 0;
 }
 .cdk-cach-cát { border-left-color: #5ab07a; }
 .cdk-cach-hung { border-left-color: #d65a4a; }
-.cdk-cach-kỳ-cách { border-left-color: #fbbf24; }
-.cdk-cach-trung-tính { border-left-color: #94a3b8; }
+.cdk-cach-kỳ-cách { border-left-color: var(--read-han); }
+.cdk-cach-trung-tính { border-left-color: var(--read-border); }
 .cdk-cach-card header { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
 .cdk-cach-card strong { color: #f5e6b1; font-size: 14px; }
-.cdk-zh { color: rgba(230, 238, 245, 0.5); font-size: 12px; }
+.cdk-zh { color: var(--read-text-dim); font-size: 12px; }
 .cdk-polarity-badge {
   font-size: 10.5px; padding: 2px 8px; border-radius: 3px;
-  background: rgba(255, 255, 255, 0.08); color: #cbd5e1;
+  background: var(--read-overlay-hover); color: var(--read-text-soft);
 }
-.cdk-lesson { margin: 6px 0; font-size: 13px; line-height: 1.55; color: rgba(230, 238, 245, 0.88); }
+.cdk-lesson { margin: 6px 0; font-size: 13px; line-height: 1.55; color: var(--read-text-soft); }
 .cdk-cach-card details { margin-top: 8px; font-size: 12px; }
-.cdk-cach-card summary { cursor: pointer; color: rgba(230, 238, 245, 0.55); }
+.cdk-cach-card summary { cursor: pointer; color: var(--read-text-dim); }
 .cdk-cach-card em { color: #f5e6b1; display: block; margin: 6px 0; font-style: italic; }
 .cdk-paradigm { color: var(--read-heading, #f3e6c8); font-size: 11.5px; margin: 6px 0; font-style: italic; }
 
-.cdk-intro { font-size: 13px; color: rgba(230, 238, 245, 0.78); margin: 0 0 12px; line-height: 1.55; }
+.cdk-intro { font-size: 13px; color: var(--read-text-soft); margin: 0 0 12px; line-height: 1.55; }
 .cdk-tong-doan-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 10px;
 }
 .cdk-tong-doan-card {
   padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.03);
-  border-left: 3px solid #5be5d3;
+  background: var(--read-overlay-subtle);
+  border-left: 3px solid var(--read-jade);
   border-radius: 0 4px 4px 0;
   font-size: 12.5px;
 }
 .cdk-tong-cát { border-left-color: #5ab07a; }
 .cdk-tong-hung { border-left-color: #d65a4a; }
 .cdk-tong-âm { border-left-color: #f9a8d4; }
-.cdk-tong-dương { border-left-color: #fcd34d; }
+.cdk-tong-dương { border-left-color: var(--read-han); }
 .cdk-tong-doan-card header { display: flex; justify-content: space-between; margin-bottom: 6px; }
 .cdk-tong-doan-card strong { color: #f5e6b1; font-size: 13px; }
 .cdk-cat-badge {
   font-size: 10px; padding: 1px 6px; border-radius: 3px;
-  background: rgba(255, 255, 255, 0.08); color: #cbd5e1;
+  background: var(--read-overlay-hover); color: var(--read-text-soft);
 }
-.cdk-tong-verdict { margin: 6px 0; line-height: 1.5; color: rgba(230, 238, 245, 0.85); }
+.cdk-tong-verdict { margin: 6px 0; line-height: 1.5; color: var(--read-text-soft); }
 .cdk-hy-cung { font-size: 11px; margin: 6px 0; }
-.cdk-hy-cung b { color: rgba(230, 238, 245, 0.55); margin-right: 4px; }
+.cdk-hy-cung b { color: var(--read-text-dim); margin-right: 4px; }
 .cdk-hy-chip {
   display: inline-block;
   margin-right: 4px;
   padding: 1px 6px;
-  background: rgba(91, 229, 211, 0.12);
+  background: var(--read-note-bg);
   border-radius: 3px;
-  color: #5be5d3;
+  color: var(--read-jade-soft);
 }
-.cdk-tong-doan-card details summary { font-size: 11px; color: rgba(230, 238, 245, 0.5); cursor: pointer; }
+.cdk-tong-doan-card details summary { font-size: 11px; color: var(--read-text-dim); cursor: pointer; }
 .cdk-tong-doan-card em { color: #f5e6b1; display: block; margin: 6px 0; font-style: italic; font-size: 12px; }
 .cdk-warning-inline { color: #f5b08c; margin: 4px 0; font-size: 11px; }
 
 .cdk-ending {
   margin: 16px 0;
   padding: 16px;
-  background: var(--read-cite-bg, rgba(201, 161, 74, 0.12));
+  background: var(--read-cite-bg);
   border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34));
   border-radius: 6px;
 }
 .cdk-ending h4 { color: var(--read-heading, #f3e6c8); margin: 0 0 8px; font-size: 14px; }
 .cdk-ending blockquote {
   font-style: italic; color: #f5e6b1;
-  border-left: 3px solid #fcd34d;
+  border-left: 3px solid var(--read-han);
   padding: 6px 12px; margin: 8px 0;
 }
 .cdk-iron-rule {
   margin: 10px 0 0; padding: 8px 12px;
   background: rgba(232, 201, 90, 0.06);
-  border-left: 2px solid #fcd34d;
-  font-size: 12px; color: rgba(230, 238, 245, 0.85);
+  border-left: 2px solid var(--read-han);
+  font-size: 12px; color: var(--read-text-soft);
 }
 .cdk-art-lightbox {
   position: fixed;
@@ -3734,7 +3734,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
   max-height: 92vh;
   margin: 0;
   padding: 12px;
-  background: #0f172a;
+  background: var(--read-bg-soft);
   border: 1px solid rgba(245, 230, 177, 0.34);
   border-radius: 8px;
   box-shadow: 0 22px 70px rgba(0, 0, 0, 0.5);
@@ -3745,14 +3745,14 @@ Verdict: {{ st.meaning.summary }}</title></text>
   max-height: 78vh;
   object-fit: contain;
   border-radius: 5px;
-  background: #020617;
+  background: var(--read-bg-soft);
 }
 .cdk-art-lightbox figcaption {
   display: flex;
   justify-content: space-between;
   gap: 12px;
   padding-top: 10px;
-  color: rgba(230, 238, 245, 0.72);
+  color: var(--read-text-soft);
   font-size: 12px;
 }
 .cdk-art-lightbox figcaption b { color: #f5e6b1; }
@@ -3762,10 +3762,10 @@ Verdict: {{ st.meaning.summary }}</title></text>
   right: 10px;
   width: 32px;
   height: 32px;
-  border: 1px solid rgba(230, 238, 245, 0.3);
+  border: 1px solid var(--read-border-strong);
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.9);
-  color: #e6eef5;
+  background: var(--read-bg-soft);
+  color: var(--read-text);
   font-size: 22px;
   line-height: 1;
   cursor: pointer;

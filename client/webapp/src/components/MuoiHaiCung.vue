@@ -123,40 +123,255 @@ const nhomKhac = c => Object.entries(VI_SAO)
 </script>
 
 <style scoped>
-.mhc { margin: 28px 0; padding: 20px 0 0; border-top: 1px solid var(--read-border); background: transparent; color: var(--read-text); }
-.mhc h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 1.25rem; color: var(--read-heading); }
-.mhc-dan, .mhc-phu { color: var(--read-text-dim); font-size: 0.9375rem; line-height: 1.6; }
-.mhc-giup { padding: 10px 12px; border-left: 2px solid var(--read-heading); color: var(--read-text); background: var(--read-cite-bg); }
-.mhc-giup a { color: var(--read-heading); font-weight: 600; white-space: nowrap; }
-.mhc-cung { border-top: 1px solid var(--read-border); }
-.mhc-cung:last-of-type { border-bottom: 1px solid var(--read-border); }
-.mhc-cung > summary { cursor: pointer; padding: 14px 4px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
-.mhc-cung > summary:focus-visible, .mhc-them:focus-visible { outline: 2px solid var(--read-rule); outline-offset: 2px; }
-.mhc-ten { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--read-heading); }
-.mhc-noi { flex: 1 1 180px; }
-.mhc-sao { color: var(--read-text-dim); font-size: 0.9rem; }
-.mhc-than { padding: 0 4px 18px; max-width: 70ch; }
-.mhc-than ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-.mhc-dd { margin: 0 0 18px; padding: 12px 14px; border-left: 2px solid var(--read-rule); background: var(--read-bg-soft); border-radius: 0 6px 6px 0; }
-.mhc-dd h4 { margin: 0 0 6px; font-family: var(--font-display); font-size: 0.95rem; color: var(--read-heading); }
-.mhc-dd summary { cursor: pointer; padding: 6px 0; }
-.mhc-dd p { margin: 4px 0 8px; padding-left: 16px; font-size: 0.92em; overflow-wrap: anywhere; }
-.mhc-dd .mhc-vs { margin-left: 16px; padding: 6px 10px; background: var(--read-cite-bg); border-radius: 4px; }
-.mhc-goc { margin: 0 0 16px; padding: 6px 0 6px 14px; border-left: 2px solid var(--read-border); }
-.mhc-goc > summary { cursor: pointer; padding: 6px 0; font-weight: 600; color: var(--read-heading); }
-.mhc-goc p { max-width: 70ch; }
-.mhc-phai { color: var(--read-text-dim); font-size: 0.88em; }
-.mhc-khacy { display: block; padding-left: 16px; }
-.mhc-dong { display: block; }
-.mhc-rieng { display: block; font-size: 0.82em; font-weight: 600; color: var(--read-heading); }
-.mhc-nhan { display: inline-block; margin-right: 6px; padding: 0 6px; border: 1px solid var(--read-border); border-radius: 4px; font-size: 0.78em; color: var(--read-text-dim); }
-.mhc-nguon { font-size: 0.875rem; color: var(--read-text-dim); margin-top: 2px; }
-.mhc-nguon > summary { cursor: pointer; }
-.mhc-nguon blockquote { margin: 6px 0 0; padding: 8px 12px; background: var(--read-bg-soft); border-left: 2px solid var(--read-cite-accent); border-radius: 0 4px 4px 0; color: var(--read-text); overflow-wrap: anywhere; }
-.mhc-khac { margin-top: 12px; }
-.mhc-khac p { margin: 10px 0 0; }
-.mhc-nhac { background: var(--read-note-bg); border-left: 2px solid var(--read-note-accent); border-radius: 0 4px 4px 0; padding: 8px 12px; font-size: 0.92em; }
-.mhc-them { margin-top: 12px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--read-border); border-radius: 6px; background: transparent; color: var(--read-text); cursor: pointer; }
-.mhc-them:hover { border-color: var(--read-rule); color: var(--read-heading); }
-.mhc-soi { margin: 14px 0 0; font-style: italic; }
+.mhc {
+  margin: 28px 0;
+  padding: 22px 0 0;
+  border-top: 1.5px solid var(--read-border-strong);
+  background: transparent;
+  color: var(--read-text);
+}
+.mhc h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--read-heading);
+}
+.mhc-dan,
+.mhc-phu {
+  color: var(--read-text-dim);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.mhc-giup {
+  padding: 10px 14px;
+  border-left: 3px solid var(--read-vermilion);
+  border-radius: 0 4px 4px 0;
+  color: var(--read-heading);
+  background: var(--read-vermilion-soft);
+}
+.mhc-giup a {
+  color: var(--read-vermilion-text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mhc-cung {
+  border-top: 1px solid var(--read-border);
+  transition: background-color 160ms var(--ease-out-quart);
+}
+.mhc-cung:last-of-type {
+  border-bottom: 1px solid var(--read-border);
+}
+.mhc-cung[open] {
+  border-top-color: var(--read-border-strong);
+  background: linear-gradient(180deg, var(--read-overlay-subtle) 0%, transparent 72px);
+}
+.mhc-cung > summary {
+  cursor: pointer;
+  padding: 14px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  border-left: 2.5px solid transparent;
+  transition: background-color 150ms var(--ease-out-quart), border-color 150ms var(--ease-out-quart);
+}
+.mhc-cung > summary:hover {
+  background: var(--read-overlay-subtle);
+}
+.mhc-cung[open] > summary {
+  border-left-color: var(--read-han);
+}
+.mhc-cung > summary:focus-visible,
+.mhc-them:focus-visible {
+  outline: 2px solid var(--read-rule);
+  outline-offset: 2px;
+}
+.mhc-ten {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--read-heading);
+}
+.mhc-noi {
+  flex: 1 1 180px;
+  color: var(--read-text-soft);
+}
+.mhc-sao {
+  color: var(--read-han);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+}
+.mhc-than {
+  padding: 4px 10px 20px 14px;
+  max-width: 70ch;
+}
+.mhc-than ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.mhc-dd {
+  margin: 0 0 18px;
+  padding: 13px 16px;
+  border-top: 1px solid var(--read-border-strong);
+  border-left: 2.5px solid var(--read-rule);
+  background: var(--read-bg-soft);
+  border-radius: 0 4px 4px 0;
+}
+.mhc-dd h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--read-heading);
+}
+.mhc-dd summary {
+  cursor: pointer;
+  padding: 6px 0;
+  color: var(--read-heading);
+}
+.mhc-dd p {
+  margin: 4px 0 8px;
+  padding-left: 16px;
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  color: var(--read-text-soft);
+}
+.mhc-dd .mhc-vs {
+  margin-left: 16px;
+  padding: 7px 11px;
+  background: var(--read-cite-bg);
+  border-left: 2px solid var(--read-cite-accent);
+  border-radius: 0 4px 4px 0;
+  color: var(--read-text);
+}
+.mhc-goc {
+  margin: 0 0 16px;
+  padding: 8px 12px 8px 16px;
+  border-left: 2px solid var(--read-border-strong);
+  background: var(--read-overlay-subtle);
+  border-radius: 0 4px 4px 0;
+}
+.mhc-goc > summary {
+  cursor: pointer;
+  padding: 6px 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--read-heading);
+}
+.mhc-goc p {
+  max-width: 70ch;
+  color: var(--read-text-soft);
+}
+.mhc-phai {
+  color: var(--read-text-dim);
+  font-size: 0.88em;
+}
+.mhc-khacy {
+  display: block;
+  padding-left: 16px;
+  color: var(--read-text-soft);
+}
+.mhc-dong {
+  display: block;
+}
+.mhc-rieng {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.84em;
+  font-weight: 700;
+  color: var(--read-han);
+}
+.mhc-nhan {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 6px;
+  border: 1px solid var(--read-border-strong);
+  border-radius: 3px;
+  background: var(--read-cite-bg);
+  font-size: 0.78em;
+  color: var(--read-text-soft);
+}
+.mhc-nguon {
+  font-size: 0.875rem;
+  color: var(--read-text-dim);
+  margin-top: 4px;
+}
+.mhc-nguon > summary {
+  cursor: pointer;
+}
+.mhc-nguon > summary:hover {
+  color: var(--read-han);
+}
+.mhc-nguon blockquote {
+  margin: 6px 0 0;
+  padding: 10px 14px;
+  background: var(--read-cite-bg);
+  border-top: 1px solid var(--read-border);
+  border-left: 2.5px solid var(--read-cite-accent);
+  border-radius: 0 4px 4px 0;
+  font-family: var(--font-display);
+  color: var(--read-heading);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.mhc-nguon blockquote::before {
+  content: "«";
+  color: var(--read-han);
+  margin-right: 2px;
+}
+.mhc-nguon blockquote::after {
+  content: "»";
+  color: var(--read-han);
+  margin-left: 2px;
+}
+.mhc-khac {
+  margin-top: 12px;
+}
+.mhc-khac p {
+  margin: 10px 0 0;
+  color: var(--read-text-soft);
+}
+.mhc-nhac {
+  background: var(--read-note-bg);
+  border-left: 2.5px solid var(--read-note-accent);
+  border-radius: 0 4px 4px 0;
+  padding: 9px 13px;
+  font-size: 0.92em;
+  color: var(--read-text);
+}
+.mhc-them {
+  margin-top: 14px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--read-border-strong);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--read-heading);
+  cursor: pointer;
+  transition: border-color 150ms var(--ease-out-quart), background-color 150ms var(--ease-out-quart), color 150ms var(--ease-out-quart);
+}
+.mhc-them:hover {
+  border-color: var(--read-rule);
+  background: var(--read-overlay-hover);
+  color: var(--read-han);
+}
+.mhc-soi {
+  margin: 16px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--read-border);
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--read-text-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mhc-cung,
+  .mhc-cung > summary,
+  .mhc-them {
+    transition: none;
+  }
+}
 </style>

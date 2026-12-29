@@ -147,14 +147,14 @@ function finish() {
   z-index: 1000;
 }
 .wizard-modal {
-  background: #1e293b;
+  background: var(--read-surface);
   border-radius: 8px;
   width: 90%;
   max-width: 580px;
   max-height: 85vh;
   overflow-y: auto;
   padding: 1.25rem;
-  color: #cbd5e1;
+  color: var(--read-text-soft);
 }
 header {
   display: flex;
@@ -162,17 +162,17 @@ header {
   align-items: center;
   margin-bottom: 0.75rem;
 }
-header h3 { margin: 0; color: #e2e8f0; }
+header h3 { margin: 0; color: var(--read-text); }
 .close-btn {
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: var(--read-text-dim);
   font-size: 1.2rem;
   cursor: pointer;
 }
 .step { display: flex; flex-direction: column; gap: 0.5rem; }
 .step.centered { align-items: center; text-align: center; padding: 2rem 1rem; }
-.hint { color: #94a3b8; font-size: 0.85rem; margin: 0; }
+.hint { color: var(--read-text-dim); font-size: 0.85rem; margin: 0; }
 .hint code { background: rgba(0,0,0,0.3); padding: 0.1rem 0.3rem; border-radius: 2px; }
 
 label {
@@ -180,14 +180,14 @@ label {
   flex-direction: column;
   gap: 0.2rem;
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: var(--read-text-dim);
 }
 label.cb { flex-direction: row; align-items: center; gap: 0.5rem; }
 input[type="text"], input[type="number"] {
   padding: 0.4rem 0.6rem;
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #e2e8f0;
+  background: var(--read-overlay-subtle);
+  border: 1px solid var(--read-border-strong);
+  color: var(--read-text);
   border-radius: 4px;
   font-size: 0.9rem;
 }
@@ -198,8 +198,8 @@ input[type="text"], input[type="number"] {
   margin-top: 0.5rem;
 }
 .btn-primary {
-  background: #a78bfa;
-  color: #1e1b4b;
+  background: var(--read-han);
+  color: var(--read-btn-fg);
   font-weight: 600;
   border: none;
   padding: 0.45rem 0.95rem;
@@ -207,25 +207,25 @@ input[type="text"], input[type="number"] {
   cursor: pointer;
 }
 .btn-ghost {
-  background: rgba(100, 116, 139, 0.15);
-  color: #94a3b8;
+  background: var(--read-overlay-hover);
+  color: var(--read-text-dim);
   border: none;
   padding: 0.45rem 0.95rem;
   border-radius: 4px;
   cursor: pointer;
 }
-.error { color: #f87171; font-size: 0.85rem; }
+.error { color: var(--read-red); font-size: 0.85rem; }
 .error-block {
   background: rgba(239, 68, 68, 0.1);
-  border-left: 3px solid #f87171;
+  border-left: 3px solid var(--read-red);
   padding: 0.5rem;
   border-radius: 3px;
-  color: #fca5a5;
+  color: var(--read-red);
   margin-bottom: 0.5rem;
   font-size: 0.85rem;
 }
 .success {
-  color: #86efac;
+  color: var(--read-green);
   background: rgba(34, 197, 94, 0.1);
   padding: 0.5rem;
   border-radius: 4px;
@@ -234,8 +234,8 @@ input[type="text"], input[type="number"] {
 .spinner {
   width: 32px;
   height: 32px;
-  border: 3px solid #475569;
-  border-top-color: #a78bfa;
+  border: 3px solid var(--read-border);
+  border-top-color: var(--read-rule);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -245,35 +245,35 @@ input[type="text"], input[type="number"] {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  background: rgba(15, 23, 42, 0.4);
+  background: var(--read-overlay-subtle);
   padding: 0.75rem;
   border-radius: 5px;
   font-size: 0.85rem;
 }
-.prop-grid strong { color: #cbd5e1; }
-.prop-grid em { color: #94a3b8; font-style: italic; font-size: 0.78rem; }
+.prop-grid strong { color: var(--read-text-soft); }
+.prop-grid em { color: var(--read-text-dim); font-style: italic; font-size: 0.78rem; }
 .tier-badge {
   padding: 0.1rem 0.4rem;
   border-radius: 3px;
-  color: #0f172a;
+  color: #140f0a;
   font-weight: 700;
   font-size: 0.72rem;
   margin: 0 0.25rem;
 }
 .chip {
   padding: 0.1rem 0.4rem;
-  background: rgba(99, 102, 241, 0.2);
-  color: #a5b4fc;
+  background: var(--read-note-bg);
+  color: var(--read-jade-soft);
   border-radius: 3px;
   font-size: 0.72rem;
   margin: 0 0.15rem;
 }
 .manifest-tag {
-  color: #86efac;
+  color: var(--read-green);
   font-size: 0.78rem;
   padding: 0.3rem 0.5rem;
   background: rgba(34, 197, 94, 0.08);
   border-radius: 3px;
 }
-ul { margin: 0.2rem 0 0 1.2rem; color: #cbd5e1; }
+ul { margin: 0.2rem 0 0 1.2rem; color: var(--read-text-soft); }
 </style>

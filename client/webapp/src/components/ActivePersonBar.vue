@@ -57,7 +57,7 @@ function goProfiles() { window.dispatchEvent(new CustomEvent("yi-nav-tab", { det
 
 <style scoped>
 .apb {
-  display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 10px;
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 12px;
   padding: 8px 0 10px; margin-bottom: 14px;
   border: 0;
   border-bottom: 1px solid var(--read-border);
@@ -68,16 +68,17 @@ function goProfiles() { window.dispatchEvent(new CustomEvent("yi-nav-tab", { det
 }
 .apb-name { font-family: var(--font-display); font-weight: 700; color: var(--read-heading); }
 .apb-meta { color: var(--read-text-dim); font-size: 0.92em; font-variant-numeric: tabular-nums; }
-.apb-meta em { font-style: normal; opacity: 0.85; }
+.apb-meta em { font-style: normal; opacity: 0.88; }
 .apb-switch {
-  margin-left: auto; min-height: 36px; padding: 4px 8px; border-radius: 6px;
-  border: 1px solid var(--read-border);
-  background: var(--read-bg-soft); color: var(--read-text);
+  margin-left: auto; min-height: 36px; padding: 4px 10px; border-radius: 6px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-surface); color: var(--read-text);
   font-size: 0.875rem;
 }
 .apb-link {
   background: none; border: none; cursor: pointer; padding: 2px 4px;
-  color: var(--read-link); font-size: 0.875rem; font-weight: 600; text-decoration: underline;
+  color: var(--read-link); font-size: 0.875rem; font-weight: 600;
+  text-decoration: underline; text-underline-offset: 3px;
 }
 .apb-switch + .apb-link { margin-left: 0; }
 </style>

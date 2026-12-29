@@ -148,42 +148,42 @@ async function taiThienQuan() {
 .tq-archetype-block {
   margin: 18px 0;
   padding: 14px 16px;
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.06), rgba(20, 30, 45, 0.3));
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.06), var(--read-bg-soft));
   border: 1px solid rgba(251, 191, 36, 0.3);
   border-radius: 8px;
 }
 .tq-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; flex-wrap: wrap; }
-.tq-head h4 { margin: 0; color: #fcd34d; font-size: 14px; }
-.tq-head small { font-size: 11px; color: rgba(230, 238, 245, 0.55); font-style: italic; }
+.tq-head h4 { margin: 0; color: var(--read-han); font-size: 14px; }
+.tq-head small { font-size: 11px; color: var(--read-text-dim); font-style: italic; }
 .tq-cung-name { margin: 8px 0; font-size: 14px; }
-.tq-label { color: rgba(230, 238, 245, 0.55); margin-right: 6px; }
-.tq-cung-name strong { color: #fcd34d; font-size: 16px; }
+.tq-label { color: var(--read-text-dim); margin-right: 6px; }
+.tq-cung-name strong { color: var(--read-han); font-size: 16px; }
 .tq-summary {
   margin: 8px 0;
   padding: 10px 12px;
   background: rgba(251, 191, 36, 0.08);
-  border-left: 3px solid #fbbf24;
+  border-left: 3px solid var(--read-han);
   border-radius: 0 4px 4px 0;
   font-size: 13px;
-  color: var(--text-primary, #e6eef5);
+  color: var(--read-text);
   line-height: 1.6;
 }
 .tq-detail { margin: 8px 0; font-size: 12px; }
-.tq-detail summary { cursor: pointer; color: #fcd34d; font-weight: 500; }
+.tq-detail summary { cursor: pointer; color: var(--read-han); font-weight: 500; }
 .tq-detail ul { margin: 6px 0 0 18px; padding: 0; }
 .tq-detail li {
-  color: var(--text-secondary, rgba(230, 238, 245, 0.82));
+  color: var(--text-secondary, var(--read-text-soft));
   margin: 3px 0;
   line-height: 1.55;
 }
-.tq-detail b { color: rgba(230, 238, 245, 0.55); font-weight: 500; }
+.tq-detail b { color: var(--read-text-dim); font-weight: 500; }
 .tq-iron-rule {
   margin: 10px 0 0;
   padding: 8px 12px;
-  background: rgba(167, 139, 250, 0.06);
-  border-left: 2px solid #a78bfa;
+  background: var(--read-cite-bg);
+  border-left: 2px solid var(--read-rule);
   font-size: 11.5px;
-  color: rgba(230, 238, 245, 0.78);
+  color: var(--read-text-soft);
   line-height: 1.55;
   font-style: italic;
   border-radius: 0 3px 3px 0;
@@ -193,30 +193,30 @@ async function taiThienQuan() {
 .safety-block {
   margin: 18px 0;
   padding: 14px 16px;
-  background: linear-gradient(135deg, rgba(90, 176, 122, 0.05), rgba(20, 30, 45, 0.3));
+  background: linear-gradient(135deg, rgba(90, 176, 122, 0.05), var(--read-bg-soft));
   border: 1px solid rgba(90, 176, 122, 0.3);
   border-radius: 8px;
 }
 .sb-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
 .sb-head h4 { margin: 0; color: #88d39e; font-size: 14px; }
-.sb-head small { font-size: 10.5px; color: rgba(230, 238, 245, 0.5); font-style: italic; }
+.sb-head small { font-size: 10.5px; color: var(--read-text-dim); font-style: italic; }
 .sb-pattern {
   margin: 10px 0;
   padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--read-overlay-subtle);
   border-left: 3px solid #5ab07a;
   border-radius: 0 4px 4px 0;
 }
 .sb-pattern-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
 .sb-pattern-head strong { color: var(--accent-gold-soft, #f5e6b1); font-size: 13px; }
-.sb-pattern-head small { font-size: 10.5px; color: rgba(230, 238, 245, 0.5); }
+.sb-pattern-head small { font-size: 10.5px; color: var(--read-text-dim); }
 .sb-gentle {
   margin: 6px 0;
   padding: 8px 10px;
-  background: rgba(91, 229, 211, 0.05);
-  border-left: 2px solid #5be5d3;
+  background: var(--read-note-bg);
+  border-left: 2px solid var(--read-jade);
   font-size: 12.5px;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.85));
+  color: var(--text-secondary, var(--read-text-soft));
   line-height: 1.55;
   border-radius: 0 3px 3px 0;
 }
@@ -225,7 +225,7 @@ async function taiThienQuan() {
   font-size: 12px;
 }
 .sb-when small, .sb-tips small {
-  color: rgba(230, 238, 245, 0.55);
+  color: var(--read-text-dim);
   font-size: 11px;
 }
 .sb-when ul, .sb-tips ul {
@@ -233,21 +233,21 @@ async function taiThienQuan() {
   padding: 0;
 }
 .sb-when li, .sb-tips li {
-  color: var(--text-secondary, rgba(230, 238, 245, 0.78));
+  color: var(--text-secondary, var(--read-text-soft));
   margin: 2px 0;
   line-height: 1.5;
 }
 .sb-source { margin-top: 6px; font-size: 11px; }
-.sb-source summary { cursor: pointer; color: rgba(230, 238, 245, 0.5); }
+.sb-source summary { cursor: pointer; color: var(--read-text-dim); }
 .sb-source em { color: #f5e6b1; display: block; margin: 4px 0; }
-.sb-source small { color: rgba(230, 238, 245, 0.5); }
+.sb-source small { color: var(--read-text-dim); }
 .sb-paradigm {
   margin: 10px 0 0;
   padding: 8px 12px;
-  background: rgba(167, 139, 250, 0.06);
-  border-left: 2px solid #a78bfa;
+  background: var(--read-cite-bg);
+  border-left: 2px solid var(--read-rule);
   font-size: 11.5px;
-  color: rgba(230, 238, 245, 0.78);
+  color: var(--read-text-soft);
   line-height: 1.55;
   font-style: italic;
   border-radius: 0 3px 3px 0;
@@ -257,13 +257,13 @@ async function taiThienQuan() {
 .chart-strength-block {
   margin: 18px 0;
   padding: 14px 16px;
-  background: linear-gradient(135deg, rgba(91, 229, 211, 0.05), rgba(20, 30, 45, 0.3));
-  border: 1px solid rgba(91, 229, 211, 0.25);
+  background: linear-gradient(135deg, var(--read-note-bg), var(--read-bg-soft));
+  border: 1px solid var(--read-border-strong);
   border-radius: 8px;
 }
 .cs-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
 .cs-head h4 { margin: 0; font-size: 14px; color: var(--accent-gold-soft, #f5e6b1); }
-.cs-source { font-size: 10.5px; color: rgba(230, 238, 245, 0.5); font-style: italic; }
+.cs-source { font-size: 10.5px; color: var(--read-text-dim); font-style: italic; }
 
 .cs-score-row { margin-bottom: 12px; }
 .cs-total {
@@ -274,14 +274,14 @@ async function taiThienQuan() {
   gap: 14px;
 }
 .cs-strong { background: rgba(90, 176, 122, 0.12); border-left: 4px solid #5ab07a; }
-.cs-balanced { background: rgba(148, 163, 184, 0.12); border-left: 4px solid #94a3b8; }
+.cs-balanced { background: var(--read-overlay-subtle); border-left: 4px solid var(--read-border); }
 .cs-weak { background: rgba(214, 90, 74, 0.12); border-left: 4px solid #d65a4a; }
 
 .cs-num { font-size: 24px; font-weight: 700; }
 .cs-strong .cs-num { color: #5ab07a; }
-.cs-balanced .cs-num { color: #cbd5e1; }
+.cs-balanced .cs-num { color: var(--read-text-soft); }
 .cs-weak .cs-num { color: #d65a4a; }
-.cs-verdict { font-size: 13px; color: var(--text-secondary, rgba(230, 238, 245, 0.85)); line-height: 1.5; }
+.cs-verdict { font-size: 13px; color: var(--text-secondary, var(--read-text-soft)); line-height: 1.5; }
 
 .cs-grid {
   display: grid;
@@ -296,7 +296,7 @@ async function taiThienQuan() {
   align-items: center;
   padding: 6px 10px;
   background: rgba(0, 0, 0, 0.18);
-  border-left: 3px solid #94a3b8;
+  border-left: 3px solid var(--read-border);
   border-radius: 0 4px 4px 0;
 }
 .cs-star-name {
@@ -308,7 +308,7 @@ async function taiThienQuan() {
 .cs-star-meta {
   grid-column: 1; grid-row: 2;
   font-size: 10.5px;
-  color: rgba(230, 238, 245, 0.62);
+  color: var(--read-text-dim);
 }
 .cs-star-score {
   grid-column: 2; grid-row: 1 / span 2;
