@@ -2,7 +2,7 @@
 
 > Bản đồ tiến độ gọn (`<= 80` dòng / `<= 8 KB`). Lịch sử chi tiết lưu nguyên văn tại [roadmap-den-2026-12-28.md](lich-su/roadmap-den-2026-12-28.md).
 
-**Cập nhật:** 2026-12-29 · Đã gộp trọn `#203..#209` (`d8544a9ef`, 10 gói 12 tầng / 141+ chuyên khảo, 4 viện mới) & nạp `11.238/11.238` Thiết Bản GPU `0đ`; đang nối cổng `254` tệp + sửa P1-01/P2-02 lên live `https://kinhdich.online`.
+**Cập nhật:** 2026-12-30 · Đã live trọn `v5` (`#203..#213`, `main @ 3799f4504`, `158` chuyên khảo, `609` từ điển, `11.238/11.238` Thiết Bản + `588/588` *Khang Tiết Thuyết Dịch*); đang dựng **Trang Hội Tụ 12 môn** (`agy/trang-hoi-tu-ui` + động cơ `yi-bat-tu`).
 
 ## 🏁 Đích cuối
 1. Mỗi cuốn sách đi hết bookflow 6 bước và có bản PDF trong `docs/PUBLISHING-LEDGER.md`.
@@ -22,10 +22,11 @@
 - [x] **Mốc 2–6 (`#170..#191`):** `135/135` Kim Cương, `197` thẻ, `560` từ điển, PDF disk-cache `0,62s`, `khong-gio-sinh`, đại tu UX Tống Bản (`9/9` ĐẠT).
 
 ## 🔄 Đang làm — Mốc hiện tại
-- [ ] **Tích hợp Đại chiến dịch `v5` (`agy/wire-v5-all-live`, cổng `254` tệp):** đấu `phong_thuy`, `nhan_tuong`, `thiet_ban_tam_thuc`, `BanHoiTuMotTrangCard`, `SongLaGioTyCard`, sửa `core/true_solar_time.py:50` (6 tỉnh chữ `Đ`), vá QA Ca 299 `P1-01` (`HoangCucPanel` tiếng Việt) + `P2-02` (bỏ đường dẫn Mac cứng) → kiểm toán → CI xanh → gộp → deploy live `https://kinhdich.online`.
-- [ ] **Dịch cuốn chiếu cổ tịch GPU `0đ` kép:** đang chạy nền `thiet-ban-than-so-gg` (`588` trang *Trung Châu Cổ Tịch*, `gpu-5060` + `gpu-nha-nhe`, ~60% hoàn tất).
+- [ ] **Trang Hội Tụ 12 môn (lệnh CEO 30/12):** dựng `TrangHoiTuPanel.vue` (vị trí #1 nhóm `Luận giải`, 5 khối + Song Lá Dạ Tý + in PDF 1 trang A4 + Dấu Ấn Ứng Nghiệm) ở `agy/trang-hoi-tu-ui`; đón PR động cơ từ `yi-bat-tu` → kiểm toán `oz-pr-auditor` → nối `api/main.py` & cổng → deploy live `https://kinhdich.online` → **Ca 300**.
 
-## ✅ Đã gộp `v5` (`#203..#209`, `main @ d8544a9ef`)
+## ✅ Đã gộp `v5` & QA Ca 299 (`#203..#213`, `main @ 3799f4504` live)
+- [x] **#210..#213 (`3799f4504` live):** đấu nối 3 router (+17 route), 4 tab mới, sửa 6 tỉnh chữ `Đ`, `P1-01`/`P2-02`, cổng `254` tệp; `SongLaGioTyCard` ép `early_zi=True/False`; `KyMonPanel` theo hồ sơ & Báo cáo Bát Tự 10 mục; thẻ tiếng Việt `ThietBanPanel`, ô chọn tối `16×16`, chống tràn `390px` `YiDiepPanel`, sửa `"quan sát"`.
+- [x] **Dịch cổ tịch GPU `0đ` kép:** `thiet-ban-than-so` `11.238/11.238` live `WAL` + `thiet-ban-than-so-gg` `588/588` trang xuất gitignored.
 - [x] **#203 (`5851ddeba` live):** cổng `245` tệp + `scipy` lazy ở Đợt 6 `yi-tu-vi`.
 - [x] **Thiết Bản GPU `0đ` (`11.238/11.238`, `remaining=0`):** nạp `WAL` cục bộ + VPS live.
 - [x] **#204 (`84480ce48`):** `expert_context` đủ 11 phái tự bơm (`ADR-0048:24`), thẻ Tháp 12 Tầng ở Thư viện, kiểm kê `115` sách (`19 PD / 15 COPYRIGHTED_REVIEW / 81 REVIEW_LICENSE`), dây chuyền GPU `0đ`.

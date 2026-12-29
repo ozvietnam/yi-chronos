@@ -1,0 +1,1250 @@
+<script setup>
+/**
+ * TrangHoiTuPanel — Trang Hội Tụ 12 môn × 3 trục thời gian (vị trí #1 nhóm Luận giải).
+ *
+ * Khớp trực tiếp hợp đồng `v2.0.0` từ `POST /api/cross-paradigm/trang-hoi-tu`
+ * và `POST /api/cross-paradigm/trang-hoi-tu/ung-nghiem` (0-LLM, Zero-PII):
+ *   - 5 khối giao diện chuẩn Sơn Mài Hắc Kim / Giấy Dó / Đài Đêm, 0 tím AI
+ *   - Chống tràn mobile 360–390px, focus-visible rõ ràng, @media print 1 trang A4 sạch
+ *   - Đồng bộ đồng hồ nơi sinh 1943–1975 qua lib/dongHo.js (ADR-0040)
+ */
+import { computed, onMounted, ref, watch } from "vue";
+import {
+  BookOpen,
+  CalendarCheck,
+  CheckCircle2,
+  Compass,
+  Eye,
+  Printer,
+  Scale,
+  Sparkles,
+  XCircle,
+} from "lucide-vue-next";
+import ActivePersonBar from "./ActivePersonBar.vue";
+import GioDongHo from "./GioDongHo.vue";
+import { activePerson, personLabel } from "../stores/userDataStore.js";
+import { isAuthenticated, sessionToken } from "../stores/authStore.js";
+import { muiCua } from "../lib/dongHo.js";
+
+const emit = defineEmits(["open-page"]);
+
+const DOMAIN_ORDER = [
+  "su_nghiep",
+  "tai_chinh",
+  "tinh_cam_gia_dao",
+  "suc_khoe",
+  "thoi_diem_phuong_vi",
+];
+
+const FACET_OPTIONS = [
+  { id: "all", label: "Tất cả 5 mặt" },
+  { id: "su_nghiep", label: "Sự nghiệp" },
+  { id: "tai_chinh", label: "Tài chính" },
+  { id: "tinh_cam_gia_dao", label: "Tình cảm · Gia đạo" },
+  { id: "suc_khoe", label: "Sức khỏe" },
+  { id: "thoi_diem_phuong_vi", label: "Thời điểm · Phương vị" },
+];
+
+const SCHOOL_META = {
+  tu_vi: { label: "Tử Vi", tab: "tu-vi", axis: "t_0" },
+  bat_tu: { label: "Bát Tự", tab: "bat-tu", axis: "t_0" },
+  ha_lac: { label: "Hà Lạc", tab: "bat-tu", axis: "t_0" },
+  thiet_ban: { label: "Thiết Bản", tab: "thiet-ban", axis: "t_0" },
+  than_so: { label: "Thần Số", tab: "pytago", axis: "t_0" },
+  hoang_cuc: { label: "Hoàng Cực", tab: "hoang-cuc", axis: "t_now" },
+  dong_y_van_khi: { label: "Đông Y Vận Khí", tab: "health", axis: "t_now" },
+  phong_thuy: { label: "Phong Thủy & Trạch Nhật", tab: "phong-thuy", axis: "t_now" },
+  nhan_tuong_hoc: { label: "Nhân Tướng Học", tab: "nhan-tuong", axis: "t_now" },
+  ky_mon: { label: "Kỳ Môn", tab: "ky-mon", axis: "t_query" },
+  luc_hao: { label: "Lục Hào", tab: "luc-hao", axis: "t_query" },
+  mai_hoa: { label: "Mai Hoa", tab: "maihoa", axis: "t_query" },
+  dai_luc_nham: { label: "Đại Lục Nhâm", tab: "tam-thuc", axis: "t_query" },
+};
+
+const OUTCOME_LABEL = {
+  dung: "Đúng thực tế",
+  dang_theo_doi: "Đang theo dõi",
+  chua_khop: "Chưa khớp",
+};
+
+const DOMAIN_LABEL = {
+  tong_quan: "Tổng quan",
+  su_nghiep: "Sự nghiệp & định hướng",
+  tai_chinh: "Tài chính & nguồn lực",
+  tinh_cam_gia_dao: "Tình cảm & gia đạo",
+  suc_khoe: "Sức khỏe & nhịp năng lượng",
+  thoi_diem_phuong_vi: "Thời điểm & phương vị",
+};
+
+const TIER_LABEL = {
+  TIER_A: "Bằng chứng thực đo",
+  TIER_B: "Cổ thư đồng thuận",
+  TIER_C: "Quy ước truyền thống",
+  TIER_D: "Tham khảo gợi mở",
+};
+
+const ziConvention = ref("auto");
+const selectedFacet = ref("all");
+const queryTopic = ref("");
+const facingDeg = ref("");
+const loading = ref(false);
+const errorMsg = ref("");
+const report = ref(null);
+const openCitations = ref({});
+const feedbackMap = ref({});
+const feedbackStatus = ref({});
+const savedList = ref([]);
+
+const personKey = computed(() => activePerson.value?.person_key || activePerson.value?.id || "self");
+const personName = computed(() => (activePerson.value ? personLabel(activePerson.value) : "Bản thân"));
+const birthDatetime = computed(() => activePerson.value?.birth_datetime_local || "");
+const timezone = computed(() => {
+  const fromProfile = activePerson.value?.timezone;
+  if (fromProfile && fromProfile !== "Asia/Ho_Chi_Minh") return fromProfile;
+  return muiCua(birthDatetime.value);
+});
+const gender = computed(() => activePerson.value?.gender || "nam");
+const hasBirth = computed(() => Boolean(birthDatetime.value));
+
+const isEarlyZiWindow = computed(() => {
+  if (report.value?.active_convention?.is_early_zi_window != null) {
+    return Boolean(report.value.active_convention.is_early_zi_window);
+  }
+  const m = String(birthDatetime.value).match(/[T ](\d{2}):/);
+  return m ? Number(m[1]) === 23 : false;
+});
+
+const selectedZi = computed(() => {
+  if (ziConvention.value === "early" || ziConvention.value === "late") return ziConvention.value;
+  return report.value?.active_convention?.selected || "early";
+});
+
+const cleanNote = (txt) => String(txt || "").replaceAll("早/晚子", "Tý sớm / Tý muộn");
+
+const includedSchools = computed(() => report.value?.overview?.schools_included || []);
+
+const axesList = computed(() => {
+  const included = new Set(includedSchools.value);
+  const t0Schools = ["bat_tu", "tu_vi", "ha_lac", "thiet_ban", "than_so"];
+  const tqSchools = ["ky_mon", "luc_hao", "mai_hoa", "dai_luc_nham"];
+  const tnBase = ["hoang_cuc", "dong_y_van_khi", "phong_thuy"];
+  const tnSchools = included.has("nhan_tuong_hoc") ? [...tnBase, "nhan_tuong_hoc"] : tnBase;
+
+  const t0Loaded = t0Schools.filter((s) => included.has(s));
+  const tqLoaded = tqSchools.filter((s) => included.has(s));
+  const tnLoaded = tnSchools.filter((s) => included.has(s));
+  const tqActive = (report.value?.overview?.axes_active || []).includes("t_query");
+
+  return [
+    {
+      key: "t_0",
+      code: "t₀",
+      title: "Bản mệnh gốc",
+      subtitle: "Tử Vi · Bát Tự · Hà Lạc · Thiết Bản · Thần Số",
+      countLabel: `${t0Loaded.length}/${t0Schools.length} môn`,
+      pct: Math.round((t0Loaded.length / t0Schools.length) * 100),
+      summary: report.value?.active_convention?.la_a_summary && report.value?.active_convention?.la_b_summary
+        ? "Đang giữ song song cả hai lá giờ Dạ Tý để đối chiếu."
+        : (report.value?.school_details?.bat_tu?.summary_vi || report.value?.school_details?.tu_vi?.summary_vi || ""),
+    },
+    {
+      key: "t_query",
+      code: "t_q",
+      title: "Thời điểm hỏi",
+      subtitle: "Kỳ Môn · Lục Hào · Mai Hoa · Đại Lục Nhâm",
+      countLabel: tqActive ? `${tqLoaded.length}/${tqSchools.length} môn` : "Chưa bật",
+      pct: tqActive ? Math.round((tqLoaded.length / tqSchools.length) * 100) : 0,
+      summary: tqActive
+        ? (report.value?.school_details?.ky_mon?.summary_vi || report.value?.school_details?.luc_hao?.summary_vi || "Đang đối chiếu câu hỏi hiện tại.")
+        : "Nhập câu hỏi quyết định phía trên để mở 4 môn chiêm sự.",
+    },
+    {
+      key: "t_now",
+      code: "t_n",
+      title: "Không gian & Lịch",
+      subtitle: "Hoàng Cực · Đông Y Vận Khí · Phong Thủy · Trạch Nhật",
+      countLabel: `${tnLoaded.length}/${tnSchools.length} môn`,
+      pct: Math.round((tnLoaded.length / tnSchools.length) * 100),
+      summary: report.value?.school_details?.hoang_cuc?.summary_vi
+        || report.value?.school_details?.phong_thuy?.summary_vi
+        || "",
+    },
+  ];
+});
+
+const visibleDomains = computed(() => {
+  const raw = report.value?.domains || {};
+  const list = DOMAIN_ORDER
+    .filter((id) => raw[id])
+    .map((id) => ({ id, ...raw[id] }));
+  if (selectedFacet.value === "all") return list;
+  return list.filter((d) => d.id === selectedFacet.value);
+});
+
+const concordancePct = computed(() => {
+  const v = report.value?.overview?.concordance_pct;
+  return typeof v === "number" && Number.isFinite(v) ? Math.round(v) : null;
+});
+
+function gaugeDash(pct) {
+  const circumference = 2 * Math.PI * 30;
+  const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+  const filled = (clamped / 100) * circumference;
+  return `${filled.toFixed(1)} ${circumference.toFixed(1)}`;
+}
+
+function schoolLabel(id) {
+  return SCHOOL_META[id]?.label || id;
+}
+
+function schoolTab(id) {
+  return SCHOOL_META[id]?.tab || null;
+}
+
+function schoolAxis(id) {
+  return SCHOOL_META[id]?.axis || "t_0";
+}
+
+function tierText(tier) {
+  return TIER_LABEL[tier] || tier || "";
+}
+
+function toggleCitations(domainId) {
+  openCitations.value = {
+    ...openCitations.value,
+    [domainId]: !openCitations.value[domainId],
+  };
+}
+
+function authHeaders() {
+  const h = { "Content-Type": "application/json" };
+  if (sessionToken.value) h["X-Session-Token"] = sessionToken.value;
+  return h;
+}
+
+function jumpToTab(tabId) {
+  if (tabId) emit("open-page", tabId);
+}
+
+function printOnePage() {
+  if (typeof window !== "undefined" && typeof window.print === "function") {
+    window.print();
+  }
+}
+
+let reqSeq = 0;
+async function loadConvergence() {
+  const seq = ++reqSeq;
+  if (!hasBirth.value) {
+    report.value = null;
+    errorMsg.value = "";
+    savedList.value = [];
+    return;
+  }
+  loading.value = true;
+  errorMsg.value = "";
+  const rawDeg = String(facingDeg.value ?? "").trim();
+  const parsedDeg = rawDeg === "" ? null : Number(rawDeg);
+  const validDeg = parsedDeg != null && Number.isFinite(parsedDeg) && parsedDeg >= 0 && parsedDeg < 360
+    ? parsedDeg
+    : null;
+
+  const payload = {
+    birth_datetime_local: birthDatetime.value,
+    gender: gender.value,
+    timezone: timezone.value,
+    display_name: personName.value,
+    zi_convention: ziConvention.value,
+    query_topic: queryTopic.value.trim() || null,
+    facing_deg: validDeg,
+  };
+  if (activePerson.value?.birth_province) payload.birth_province = activePerson.value.birth_province;
+  if (activePerson.value?.birth_mien) payload.birth_mien = activePerson.value.birth_mien;
+  if (activePerson.value?.birth_longitude != null) payload.birth_longitude = Number(activePerson.value.birth_longitude);
+
+  try {
+    const r = await fetch("/api/cross-paradigm/trang-hoi-tu", {
+      method: "POST",
+      headers: authHeaders(),
+      credentials: "include",
+      body: JSON.stringify(payload),
+    });
+    if (seq !== reqSeq) return;
+    if (!r.ok) {
+      const errBody = await r.json().catch(() => ({}));
+      report.value = null;
+      errorMsg.value = errBody.detail || errBody.reason || `Chưa dựng được Trang Hội Tụ (mã ${r.status}).`;
+      return;
+    }
+    const d = await r.json();
+    if (seq !== reqSeq) return;
+    report.value = d;
+    savedList.value = Array.isArray(d.ung_nghiem_saved) ? d.ung_nghiem_saved : [];
+    openCitations.value = {};
+  } catch (e) {
+    if (seq !== reqSeq) return;
+    report.value = null;
+    errorMsg.value = e?.message || "Không kết nối được máy chủ.";
+  } finally {
+    if (seq === reqSeq) loading.value = false;
+  }
+}
+
+async function sendFeedback(domainId, outcome) {
+  feedbackMap.value = { ...feedbackMap.value, [domainId]: outcome };
+  if (!isAuthenticated.value) {
+    feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "login" };
+    return;
+  }
+  feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "saving" };
+  try {
+    const r = await fetch("/api/cross-paradigm/trang-hoi-tu/ung-nghiem", {
+      method: "POST",
+      headers: authHeaders(),
+      credentials: "include",
+      body: JSON.stringify({
+        outcome,
+        domain: domainId,
+        person_key: personKey.value,
+        zi_convention: ziConvention.value,
+        query_topic: queryTopic.value.trim().slice(0, 300),
+        concordance_pct: report.value?.overview?.concordance_pct ?? null,
+        snapshot_digest: report.value?.snapshot_digest || "",
+        note: "",
+      }),
+    });
+    if (r.ok) {
+      const d = await r.json().catch(() => ({}));
+      if (d?.saved) savedList.value = [d.saved, ...savedList.value].slice(0, 12);
+      feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "saved" };
+    } else if (r.status === 401 || r.status === 403) {
+      feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "login" };
+    } else {
+      feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "error" };
+    }
+  } catch {
+    feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "error" };
+  }
+}
+
+function feedbackLabel(state) {
+  if (state === "saving") return "Đang lưu…";
+  if (state === "saved") return "Đã lưu dấu ấn ứng nghiệm";
+  if (state === "login") return "Đăng nhập để lưu dài hạn";
+  if (state === "error") return "Chưa lưu được, thử lại sau";
+  return "";
+}
+
+function formatDateVi(iso) {
+  const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : String(iso || "");
+}
+
+function formatTimestampVi(iso) {
+  const d = formatDateVi(iso);
+  return d || String(iso || "").slice(0, 10);
+}
+
+watch([activePerson, ziConvention], () => {
+  feedbackMap.value = {};
+  feedbackStatus.value = {};
+  if (hasBirth.value) loadConvergence();
+  else report.value = null;
+});
+
+onMounted(() => {
+  if (hasBirth.value) loadConvergence();
+});
+</script>
+
+<template>
+  <article class="ht-shell reading-surface" aria-label="Trang Hội Tụ 12 môn">
+    <!-- ── 1. Thanh đầu: Hồ sơ, Song Lá Dạ Tý, lọc 5 mặt, câu hỏi t_query, In PDF ── -->
+    <header class="ht-head">
+      <div class="ht-title-block">
+        <div class="ht-eyebrow">
+          <span class="ht-seal" aria-hidden="true">會</span>
+          <span>ĐỐI CHIẾU ĐA PHÁI · 3 TRỤC THỜI GIAN</span>
+        </div>
+        <h2 class="ht-title">Trang Hội Tụ 12 Môn</h2>
+        <p class="ht-sub">
+          Hồ sơ đang xem: <strong>{{ personName }}</strong>
+          <span v-if="birthDatetime"> · {{ birthDatetime.replace("T", " ").slice(0, 16) }}</span>
+        </p>
+      </div>
+      <div class="ht-head-actions no-print">
+        <button
+          type="button"
+          class="ht-btn-ghost ht-print-btn"
+          :disabled="!report"
+          @click="printOnePage"
+        >
+          <Printer :size="15" aria-hidden="true" />
+          <span>In / Lưu PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="no-print ht-controls-panel">
+      <ActivePersonBar />
+      <GioDongHo v-if="hasBirth" :sinh="birthDatetime" chi-nho />
+
+      <div class="ht-control-grid">
+        <label class="ht-field ht-field-wide">
+          <span>Câu hỏi quyết định (bật 4 môn chiêm sự trục t<sub>q</sub>)</span>
+          <input
+            v-model="queryTopic"
+            type="text"
+            class="ht-input-question"
+            maxlength="300"
+            placeholder="Ví dụ: Quý tới có nên mở rộng chi nhánh mới không?"
+            @keydown.enter.prevent="loadConvergence"
+          />
+        </label>
+
+        <label class="ht-field">
+          <span>Hướng cửa (0–359°)</span>
+          <input
+            v-model="facingDeg"
+            type="number"
+            min="0"
+            max="359"
+            step="1"
+            class="ht-input-deg"
+            placeholder="vd: 180"
+          />
+        </label>
+
+        <div class="ht-field ht-field-action">
+          <button
+            type="button"
+            class="ht-btn-primary ht-run-btn"
+            :disabled="loading || !hasBirth"
+            @click="loadConvergence"
+          >
+            <Sparkles :size="15" aria-hidden="true" />
+            <span>{{ loading ? "Đang hội tụ…" : "Hội tụ 12 môn" }}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ht-filter-row">
+        <div
+          v-if="isEarlyZiWindow || ziConvention !== 'auto'"
+          class="ht-zi-toggle"
+          role="group"
+          aria-label="Quy ước Song Lá Giờ Dạ Tý 23:00–00:00"
+        >
+          <span class="ht-zi-label">Song Lá Dạ Tý:</span>
+          <button
+            type="button"
+            class="ht-zi-btn"
+            :class="{ active: selectedZi === 'early' }"
+            :aria-pressed="selectedZi === 'early'"
+            @click="ziConvention = 'early'"
+          >
+            Lá A · Sang ngày mới
+          </button>
+          <button
+            type="button"
+            class="ht-zi-btn"
+            :class="{ active: selectedZi === 'late' }"
+            :aria-pressed="selectedZi === 'late'"
+            @click="ziConvention = 'late'"
+          >
+            Lá B · Giữ ngày gốc
+          </button>
+        </div>
+
+        <div class="ht-facet-chips" role="tablist" aria-label="Lọc theo 5 mặt đời sống">
+          <button
+            v-for="opt in FACET_OPTIONS"
+            :key="opt.id"
+            type="button"
+            role="tab"
+            class="ht-facet-chip"
+            :class="{ active: selectedFacet === opt.id }"
+            :aria-selected="selectedFacet === opt.id"
+            @click="selectedFacet = opt.id"
+          >
+            {{ opt.label }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p v-if="!hasBirth" class="ht-empty">
+      Chưa có ngày giờ sinh — hãy chọn hoặc thêm hồ sơ ở mục <strong>Hồ sơ</strong> để dựng Trang Hội Tụ 12 môn.
+    </p>
+    <p v-else-if="errorMsg" class="ht-error" role="alert">{{ errorMsg }}</p>
+    <p v-else-if="loading && !report" class="ht-loading" role="status">
+      Đang đối chiếu liên môn và trích cổ tịch Tháp 12 Tầng…
+    </p>
+
+    <template v-if="report">
+      <p v-if="report.adr0042_note" class="ht-adr-note">{{ report.adr0042_note }}</p>
+      <p v-else-if="isEarlyZiWindow && report.active_convention?.note_vi" class="ht-zi-note">
+        {{ cleanNote(report.active_convention.note_vi) }}
+      </p>
+
+      <!-- ── 2. Thước đo Hội Tụ 3 Trục (SVG nhẹ) + Huy hiệu các môn tham gia ── -->
+      <section class="ht-section ht-axes-section" aria-label="Thước đo Hội Tụ 3 Trục">
+        <div class="ht-section-head">
+          <h3>Thước đo Hội Tụ 3 Trục</h3>
+          <div class="ht-meta-pills">
+            <span v-if="concordancePct != null" class="ht-overall-badge">
+              Đồng thuận: <strong>{{ concordancePct }}%</strong>
+            </span>
+            <span class="ht-overall-badge">
+              <strong>{{ report.overview?.schools_count || 0 }}</strong> môn tham gia
+            </span>
+            <span
+              v-for="el in (report.overview?.resonant_elements || [])"
+              :key="el"
+              class="ht-el-pill"
+            >
+              Hành cộng hưởng: {{ el }}
+            </span>
+          </div>
+        </div>
+
+        <p v-if="report.overview?.dominant_tempo_vi" class="ht-tempo-line">
+          {{ report.overview.dominant_tempo_vi }}
+        </p>
+
+        <div class="ht-axes-grid">
+          <div v-for="ax in axesList" :key="ax.key" class="ht-axis-card">
+            <div class="ht-gauge-wrap">
+              <svg class="ht-gauge" viewBox="0 0 76 76" aria-hidden="true">
+                <circle class="ht-gauge-track" cx="38" cy="38" r="30" />
+                <circle
+                  class="ht-gauge-fill"
+                  :class="`ht-gauge-${ax.key}`"
+                  cx="38"
+                  cy="38"
+                  r="30"
+                  :stroke-dasharray="gaugeDash(ax.pct)"
+                />
+              </svg>
+              <div class="ht-gauge-num">
+                <span class="ht-num">{{ ax.pct }}%</span>
+                <span class="ht-code">{{ ax.code }}</span>
+              </div>
+            </div>
+            <div class="ht-axis-body">
+              <div class="ht-axis-title">{{ ax.title }} <small>{{ ax.countLabel }}</small></div>
+              <p class="ht-axis-sub">{{ ax.subtitle }}</p>
+              <p v-if="ax.summary" class="ht-axis-summary">{{ ax.summary }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div v-if="includedSchools.length" class="ht-schools-bar" aria-label="Các môn tham gia">
+          <button
+            v-for="scId in includedSchools"
+            :key="scId"
+            type="button"
+            class="ht-school-badge"
+            :disabled="!schoolTab(scId)"
+            @click="jumpToTab(schoolTab(scId))"
+          >
+            <span class="ht-school-dot" :class="`dot-${schoolAxis(scId)}`" aria-hidden="true"></span>
+            <span>{{ schoolLabel(scId) }}</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ── 3. Lưới 5 Mặt Đời Sống + trích cổ tịch Tháp 12 Tầng + Dấu Ấn Ứng Nghiệm ── -->
+      <section class="ht-section" aria-label="Năm mặt đời sống">
+        <div class="ht-section-head">
+          <h3>5 Mặt Đời Sống</h3>
+          <span class="ht-count-meta">{{ visibleDomains.length }} / {{ DOMAIN_ORDER.length }} mặt</span>
+        </div>
+
+        <div class="ht-facets-grid">
+          <article
+            v-for="dom in visibleDomains"
+            :key="dom.id"
+            class="ht-facet-card"
+          >
+            <div class="ht-facet-top">
+              <div>
+                <h4>{{ dom.title_vi }}</h4>
+                <span class="ht-facet-axis">
+                  {{ (dom.agreeing_schools || []).map(schoolLabel).join(" · ") || "Tổng hợp nền" }}
+                </span>
+              </div>
+              <button
+                v-if="dom.target_tab"
+                type="button"
+                class="ht-inline-jump no-print"
+                @click="jumpToTab(dom.target_tab)"
+              >
+                Xem sâu →
+              </button>
+            </div>
+
+            <p class="ht-facet-summary">{{ dom.summary_vi }}</p>
+
+            <div v-if="(dom.citations || []).length" class="ht-cite-wrap">
+              <button
+                type="button"
+                class="ht-cite-toggle no-print"
+                :aria-expanded="Boolean(openCitations[dom.id])"
+                @click="toggleCitations(dom.id)"
+              >
+                <BookOpen :size="14" aria-hidden="true" />
+                <span>{{ openCitations[dom.id] ? "Ẩn trích sách cổ" : `Mở câu trích cổ tịch (${dom.citations.length})` }}</span>
+              </button>
+
+              <div v-show="openCitations[dom.id]" class="ht-cite-box">
+                <blockquote
+                  v-for="(c, ci) in dom.citations"
+                  :key="`${dom.id}-c-${c.card_id || ci}`"
+                  class="ht-cite-item"
+                >
+                  <p v-if="c.statement_vi" class="ht-cite-vi">{{ c.statement_vi }}</p>
+                  <footer class="ht-cite-src">
+                    <span>{{ schoolLabel(c.school) }}</span>
+                    <span v-if="c.epistemic_tier"> · {{ tierText(c.epistemic_tier) }}</span>
+                    <span v-if="c.is_reversed"> · góc đảo chiều</span>
+                    <span v-if="c.cts_urn"> · {{ c.cts_urn }}</span>
+                  </footer>
+                </blockquote>
+              </div>
+            </div>
+
+            <!-- 5. Dấu Ấn Ứng Nghiệm 1 chạm -->
+            <div class="ht-feedback-bar no-print" role="group" :aria-label="`Dấu ấn ứng nghiệm cho ${dom.title_vi}`">
+              <span class="ht-fb-label">Ứng nghiệm:</span>
+              <button
+                type="button"
+                class="ht-fb-btn"
+                :class="{ active: feedbackMap[dom.id] === 'dung' }"
+                :aria-pressed="feedbackMap[dom.id] === 'dung'"
+                @click="sendFeedback(dom.id, 'dung')"
+              >
+                <CheckCircle2 :size="13" aria-hidden="true" />
+                <span>Đúng thực tế</span>
+              </button>
+              <button
+                type="button"
+                class="ht-fb-btn"
+                :class="{ active: feedbackMap[dom.id] === 'dang_theo_doi' }"
+                :aria-pressed="feedbackMap[dom.id] === 'dang_theo_doi'"
+                @click="sendFeedback(dom.id, 'dang_theo_doi')"
+              >
+                <Eye :size="13" aria-hidden="true" />
+                <span>Đang theo dõi</span>
+              </button>
+              <button
+                type="button"
+                class="ht-fb-btn"
+                :class="{ active: feedbackMap[dom.id] === 'chua_khop' }"
+                :aria-pressed="feedbackMap[dom.id] === 'chua_khop'"
+                @click="sendFeedback(dom.id, 'chua_khop')"
+              >
+                <XCircle :size="13" aria-hidden="true" />
+                <span>Chưa khớp</span>
+              </button>
+              <span v-if="feedbackStatus[dom.id]" class="ht-fb-status">
+                {{ feedbackLabel(feedbackStatus[dom.id]) }}
+              </span>
+            </div>
+          </article>
+        </div>
+        <p v-if="!visibleDomains.length" class="ht-muted">
+          Chưa có dữ liệu cho mặt đời sống đang chọn.
+        </p>
+      </section>
+
+      <!-- ── 4. Bàn Phân Xử Chỗ Khác Biệt + 3 Đòn Bẩy Hành Động + 3 Ngày Trạch Nhật ── -->
+      <div class="ht-bottom-grid">
+        <section class="ht-section ht-arb-card" aria-label="Bàn Phân Xử Chỗ Khác Biệt">
+          <div class="ht-section-head">
+            <h3><Scale :size="16" aria-hidden="true" /> Bàn Phân Xử Chỗ Khác Biệt</h3>
+          </div>
+          <ul v-if="(report.divergences || []).length" class="ht-arb-list">
+            <li v-for="(it, idx) in report.divergences" :key="`arb-${idx}`" class="ht-arb-item">
+              <div class="ht-arb-topic">
+                <strong>{{ it.chu_de }}</strong>
+              </div>
+              <div class="ht-arb-pair">
+                <span>{{ cleanNote(it.goc_nhin_a) }}</span>
+                <span>{{ cleanNote(it.goc_nhin_b) }}</span>
+              </div>
+              <p v-if="it.ly_do" class="ht-arb-desc">{{ cleanNote(it.ly_do) }}</p>
+              <p v-if="it.cach_dung" class="ht-arb-res"><strong>Cách dùng:</strong> {{ cleanNote(it.cach_dung) }}</p>
+            </li>
+          </ul>
+          <p v-else class="ht-muted">Các môn đang xét không có chỗ lệch đáng kể cần phân xử.</p>
+        </section>
+
+        <section class="ht-section ht-lever-card" aria-label="Ba Đòn Bẩy Hành Động">
+          <div class="ht-section-head">
+            <h3><Compass :size="16" aria-hidden="true" /> 3 Đòn Bẩy Hành Động</h3>
+          </div>
+          <ol v-if="(report.actions || []).length" class="ht-lever-list">
+            <li v-for="lv in report.actions" :key="`lv-${lv.so}`" class="ht-lever-item">
+              <div class="ht-lever-head">
+                <span class="ht-lever-rank">{{ lv.so }}</span>
+                <strong>{{ lv.can_cu_phai }}</strong>
+              </div>
+              <p class="ht-do"><span>Nên làm:</span> {{ lv.viec_nen_lam }}</p>
+              <p class="ht-avoid"><span>Nên tránh:</span> {{ lv.viec_nen_tranh }}</p>
+            </li>
+          </ol>
+          <p v-else class="ht-muted">Chưa có gợi ý hành động cụ thể.</p>
+        </section>
+      </div>
+
+      <section class="ht-section ht-days-section" aria-label="3 Ngày Trạch Nhật Thuận trong 14 ngày tới">
+        <div class="ht-section-head">
+          <h3><CalendarCheck :size="16" aria-hidden="true" /> 3 Ngày Trạch Nhật Thuận (14 ngày tới)</h3>
+        </div>
+        <div v-if="(report.auspicious_windows || []).length" class="ht-days-grid">
+          <article v-for="day in report.auspicious_windows" :key="day.date" class="ht-day-card">
+            <div class="ht-day-top">
+              <strong>{{ formatDateVi(day.date) }}</strong>
+              <span v-if="day.score != null" class="ht-day-score">{{ day.score }}/100</span>
+            </div>
+            <div class="ht-day-cc">
+              {{ day.can_chi_day }}
+              <span v-if="day.lunar_label"> · {{ day.lunar_label }}</span>
+            </div>
+            <p class="ht-day-note">
+              <span v-if="day.truc">Trực {{ day.truc }}</span>
+              <span v-if="day.hoang_hac"> · {{ day.hoang_hac }}</span>
+            </p>
+            <p v-if="day.owner_note" class="ht-day-note">{{ day.owner_note }}</p>
+            <p v-if="(day.flags_ky || []).length" class="ht-day-caveat">
+              Lưu ý: {{ day.flags_ky.join(" · ") }}
+            </p>
+          </article>
+        </div>
+        <p v-else class="ht-muted">Chưa có dữ liệu lịch Trạch Nhật 14 ngày tới.</p>
+      </section>
+
+      <section v-if="savedList.length" class="ht-section ht-history-section no-print" aria-label="Dấu ấn ứng nghiệm đã lưu">
+        <div class="ht-section-head">
+          <h3>Dấu Ấn Ứng Nghiệm đã lưu ({{ savedList.length }})</h3>
+        </div>
+        <ul class="ht-history-list">
+          <li v-for="row in savedList.slice(0, 6)" :key="row.id" class="ht-history-row">
+            <strong>{{ DOMAIN_LABEL[row.domain] || row.domain }}</strong>
+            <span class="ht-history-outcome">{{ OUTCOME_LABEL[row.outcome] || row.outcome }}</span>
+            <small>{{ formatTimestampVi(row.created_at_utc) }}</small>
+          </li>
+        </ul>
+      </section>
+
+      <footer class="ht-guard">
+        {{ report.paradigm_guard || "Đọc đồng dạng 12 môn để đối chiếu cấu trúc — không phán định định mệnh." }}
+      </footer>
+    </template>
+  </article>
+</template>
+
+<style scoped>
+.ht-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--read-text);
+  max-width: 1120px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+.ht-shell :is(button, input):focus-visible {
+  outline: 2px solid var(--read-han);
+  outline-offset: 2px;
+}
+.ht-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--read-border);
+}
+.ht-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--read-han);
+  font-weight: 600;
+}
+.ht-seal {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid var(--read-vermilion);
+  background: var(--read-vermilion-soft);
+  color: var(--read-vermilion-text);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+}
+.ht-title {
+  margin: 4px 0 2px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  color: var(--read-heading);
+  letter-spacing: 0.01em;
+}
+.ht-sub { margin: 0; font-size: 0.88rem; color: var(--read-text-soft); }
+.ht-controls-panel {
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--read-shadow-card);
+}
+.ht-control-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px auto;
+  gap: 10px;
+  align-items: end;
+}
+@media (max-width: 720px) {
+  .ht-control-grid { grid-template-columns: 1fr; }
+}
+.ht-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--read-text-dim);
+  min-width: 0;
+}
+.ht-field input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-bg-soft);
+  color: var(--read-text);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+.ht-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 16px;
+  border: 1px solid var(--read-border-strong);
+  border-radius: 8px;
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ht-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+.ht-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-bg-soft);
+  color: var(--read-text);
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+.ht-btn-ghost:disabled { opacity: 0.5; cursor: not-allowed; }
+.ht-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.ht-zi-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ht-zi-label { font-size: 0.78rem; color: var(--read-han); font-weight: 600; }
+.ht-zi-btn,
+.ht-facet-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  color: var(--read-text-soft);
+  font-size: 0.79rem;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out-quart), border-color 150ms var(--ease-out-quart);
+}
+.ht-zi-btn.active,
+.ht-facet-chip.active {
+  background: var(--read-btn-bg);
+  color: var(--read-btn-fg);
+  border-color: var(--read-border-strong);
+  font-weight: 600;
+}
+.ht-facet-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ht-empty,
+.ht-loading,
+.ht-muted { color: var(--read-text-dim); font-size: 0.9rem; margin: 0; }
+.ht-error {
+  color: var(--read-vermilion-text);
+  background: var(--read-vermilion-soft);
+  border: 1px solid var(--read-vermilion);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0;
+  font-size: 0.88rem;
+}
+.ht-adr-note,
+.ht-zi-note {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-cite-bg);
+  color: var(--read-han);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.ht-section {
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: var(--read-shadow-card);
+  min-width: 0;
+}
+.ht-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.ht-section-head h3 {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--read-heading);
+}
+.ht-meta-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ht-overall-badge,
+.ht-el-pill {
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-cite-bg);
+  color: var(--read-text-soft);
+  font-variant-numeric: tabular-nums;
+}
+.ht-overall-badge strong { color: var(--read-han); }
+.ht-el-pill { border-color: var(--read-jade); color: var(--read-jade-soft); background: var(--read-note-bg); }
+.ht-tempo-line { margin: 0 0 12px; font-size: 0.88rem; color: var(--read-text-soft); line-height: 1.5; }
+.ht-count-meta { font-size: 0.8rem; color: var(--read-text-dim); font-variant-numeric: tabular-nums; }
+.ht-axes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 820px) {
+  .ht-axes-grid { grid-template-columns: 1fr; }
+}
+.ht-axis-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.ht-gauge-wrap { position: relative; width: 72px; height: 72px; flex: 0 0 72px; }
+.ht-gauge { width: 72px; height: 72px; transform: rotate(-90deg); }
+.ht-gauge-track { fill: none; stroke: var(--read-border); stroke-width: 6; }
+.ht-gauge-fill { fill: none; stroke-width: 6; stroke-linecap: round; }
+.ht-gauge-t_0 { stroke: var(--read-han); }
+.ht-gauge-t_query { stroke: var(--read-jade); }
+.ht-gauge-t_now { stroke: var(--read-vermilion-text); }
+.ht-gauge-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+.ht-num { font-size: 0.92rem; font-weight: 700; color: var(--read-heading); }
+.ht-code { font-size: 0.68rem; color: var(--read-text-dim); }
+.ht-axis-body { min-width: 0; }
+.ht-axis-title { font-weight: 700; color: var(--read-heading); font-size: 0.94rem; }
+.ht-axis-title small { font-weight: 500; color: var(--read-han); font-size: 0.76rem; margin-left: 4px; }
+.ht-axis-sub { margin: 2px 0 0; font-size: 0.74rem; color: var(--read-text-dim); }
+.ht-axis-summary { margin: 4px 0 0; font-size: 0.8rem; color: var(--read-text-soft); line-height: 1.4; }
+.ht-schools-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.ht-school-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border);
+  background: var(--read-surface-elevated);
+  color: var(--read-text-soft);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.ht-school-badge:hover:not(:disabled) { border-color: var(--read-han); color: var(--read-heading); }
+.ht-school-badge:disabled { cursor: default; opacity: 0.8; }
+.ht-school-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 7px; }
+.dot-t_0 { background: var(--read-han); }
+.dot-t_query { background: var(--read-jade); }
+.dot-t_now { background: var(--read-vermilion-text); }
+.ht-facets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
+}
+@media (max-width: 420px) {
+  .ht-facets-grid { grid-template-columns: 1fr; }
+}
+.ht-facet-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ht-facet-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.ht-facet-top h4 { margin: 0; font-size: 0.98rem; color: var(--read-heading); }
+.ht-facet-axis { font-size: 0.74rem; color: var(--read-text-dim); }
+.ht-facet-summary { margin: 0; font-size: 0.86rem; color: var(--read-text); line-height: 1.5; }
+.ht-inline-jump {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--read-link);
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ht-cite-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--read-border);
+  background: var(--read-surface-elevated);
+  color: var(--read-han);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.ht-cite-box { margin-top: 6px; display: flex; flex-direction: column; gap: 6px; }
+.ht-cite-item {
+  margin: 0;
+  padding: 7px 10px;
+  border-left: 2px solid var(--read-cite-accent);
+  background: var(--read-cite-bg);
+  border-radius: 0 6px 6px 0;
+}
+.ht-cite-vi { margin: 0; font-size: 0.84rem; color: var(--read-text); line-height: 1.45; }
+.ht-cite-src { margin-top: 3px; font-size: 0.72rem; color: var(--read-text-dim); }
+.ht-feedback-bar {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--read-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.ht-fb-label { font-size: 0.74rem; color: var(--read-text-dim); }
+.ht-fb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border);
+  background: var(--read-surface-elevated);
+  color: var(--read-text-soft);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+.ht-fb-btn.active {
+  background: var(--read-note-bg);
+  border-color: var(--read-jade);
+  color: var(--read-jade-soft);
+  font-weight: 600;
+}
+.ht-fb-status { font-size: 0.72rem; color: var(--read-jade-soft); }
+.ht-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 820px) {
+  .ht-bottom-grid { grid-template-columns: 1fr; }
+}
+.ht-arb-list,
+.ht-lever-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.ht-arb-item,
+.ht-lever-item {
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+}
+.ht-arb-topic { display: flex; justify-content: space-between; gap: 8px; color: var(--read-heading); }
+.ht-arb-desc { margin: 4px 0; color: var(--read-text-dim); font-size: 0.81rem; }
+.ht-arb-pair { display: flex; flex-direction: column; gap: 2px; font-size: 0.82rem; color: var(--read-text-soft); margin: 4px 0; }
+.ht-arb-res { margin: 4px 0 0; color: var(--read-jade-soft); font-size: 0.82rem; }
+.ht-lever-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--read-heading); }
+.ht-lever-rank {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--read-btn-bg);
+  color: var(--read-btn-fg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ht-do,
+.ht-avoid { margin: 4px 0 0; font-size: 0.83rem; color: var(--read-text-soft); }
+.ht-do span { color: var(--read-jade-soft); font-weight: 600; }
+.ht-avoid span { color: var(--read-vermilion-text); font-weight: 600; }
+.ht-days-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 720px) {
+  .ht-days-grid { grid-template-columns: 1fr; }
+}
+.ht-day-card {
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ht-day-top { display: flex; justify-content: space-between; gap: 8px; color: var(--read-heading); font-size: 0.94rem; }
+.ht-day-score { color: var(--read-jade-soft); font-weight: 700; font-size: 0.84rem; }
+.ht-day-cc { font-size: 0.83rem; color: var(--read-han); margin-top: 2px; }
+.ht-day-note { margin: 4px 0 0; font-size: 0.8rem; color: var(--read-text-soft); }
+.ht-day-caveat { margin: 4px 0 0; font-size: 0.76rem; color: var(--read-vermilion-text); }
+.ht-history-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.ht-history-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  font-size: 0.82rem;
+}
+.ht-history-outcome { color: var(--read-jade-soft); font-weight: 600; }
+.ht-history-row small { color: var(--read-text-dim); font-variant-numeric: tabular-nums; }
+.ht-guard {
+  text-align: center;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--read-text-dim);
+  padding: 6px 8px;
+  border-top: 1px dashed var(--read-border);
+}
+
+/* ── Bản in PDF 1 trang A4 sạch ── */
+@media print {
+  .no-print { display: none !important; }
+  .ht-shell {
+    max-width: 100%;
+    gap: 8px;
+    color: #1c1611 !important;
+    background: #ffffff !important;
+    font-size: 10px;
+  }
+  .ht-shell,
+  .ht-title,
+  .ht-section-head h3,
+  .ht-facet-top h4,
+  .ht-axis-title,
+  .ht-num,
+  .ht-cite-vi,
+  .ht-day-top,
+  .ht-day-score,
+  .ht-day-cc,
+  .ht-arb-topic,
+  .ht-arb-res,
+  .ht-lever-head,
+  .ht-do span,
+  .ht-avoid span {
+    color: #1c1611 !important;
+  }
+  .ht-section,
+  .ht-axis-card,
+  .ht-facet-card,
+  .ht-arb-item,
+  .ht-lever-item,
+  .ht-day-card,
+  .ht-cite-item {
+    background: #ffffff !important;
+    color: #1c1611 !important;
+    border-color: #c7bba8 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    padding: 6px 8px !important;
+  }
+  .ht-overall-badge,
+  .ht-el-pill,
+  .ht-lever-rank {
+    background: #ffffff !important;
+    color: #1c1611 !important;
+    border-color: #c7bba8 !important;
+    box-shadow: none !important;
+  }
+  .ht-cite-box { display: block !important; }
+  .ht-axes-grid,
+  .ht-days-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .ht-facets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .ht-bottom-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+</style>
