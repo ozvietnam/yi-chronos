@@ -2211,7 +2211,7 @@
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E5%85%AD",

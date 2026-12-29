@@ -5,7 +5,7 @@
   "judgeModelFamily": "alibaba-qwen",
   "dryRun": false,
   "totalAudited": 144,
-  "totalElapsedMs": 385445,
+  "totalElapsedMs": 382394,
   "counts": {
     "ok": 135,
     "warn": 9,

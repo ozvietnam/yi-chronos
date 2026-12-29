@@ -120,6 +120,9 @@ def test_thiet_ban_export_import_roundtrip_and_guards(tmp_path: Path):
         {"corpus": "thiet-ban-than-so", "verse_id": 4, "seq_no": 1004, "zh": "山水相逢遇貴人", "vi": "<think>lộ suy luận</think> gặp quý nhân"},
         {"corpus": "thiet-ban-than-so", "verse_id": 5, "seq_no": 1005, "zh": "雲開見月照清輝", "vi": "campbell your days are numbered"},
         {"corpus": "thiet-ban-than-so", "verse_id": 5, "seq_no": 9999, "zh": "雲開見月照清輝", "vi": "Mây tan thấy trăng sáng."},
+        {"corpus": "thiet-ban-than-so", "verse_id": 5, "seq_no": 1005.9, "zh": "雲開見月照清輝", "vi": "Mây tan thấy trăng sáng."},
+        {"corpus": "thiet-ban-than-so", "verse_id": 5, "seq_no": True, "zh": "雲開見月照清輝", "vi": "Mây tan thấy trăng sáng."},
+        {"corpus": "thiet-ban-than-so", "verse_id": 5, "seq_no": "1005abc", "zh": "雲開見月照清輝", "vi": "Mây tan thấy trăng sáng."},
         {"corpus": "thiet-ban-than-so", "verse_id": 5, "seq_no": 1005, "zh": "雲開見月照清輝", "vi": "雲開見月照清輝"},
     ]
     translated_path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8")
@@ -127,7 +130,7 @@ def test_thiet_ban_export_import_roundtrip_and_guards(tmp_path: Path):
     dry = imp_tb.import_translations(db_path=db, in_jsonl=translated_path, dry_run=True)
     assert dry["updated"] == 1
     assert dry["skipped_existing"] == 1
-    assert dry["rejected"] == 5
+    assert dry["rejected"] == 8
 
     check_conn = sqlite3.connect(str(db))
     assert check_conn.execute("SELECT vi FROM tabular_verses WHERE verse_id=1").fetchone()[0] == ""
@@ -136,11 +139,11 @@ def test_thiet_ban_export_import_roundtrip_and_guards(tmp_path: Path):
     real = imp_tb.import_translations(db_path=db, in_jsonl=translated_path, dry_run=False, model_label="gpu-5060/qwen3.5:9b")
     assert real["updated"] == 1
     assert real["skipped_existing"] == 1
-    assert real["rejected"] == 5
+    assert real["rejected"] == 8
     assert real["reject_reasons"]["lech_nguyen_van_zh"] == 1
     assert real["reject_reasons"]["ro_prompt_hoac_think"] == 1
     assert real["reject_reasons"]["campbell_1931_blocked"] == 1
-    assert real["reject_reasons"]["lech_seq_no"] == 1
+    assert real["reject_reasons"]["lech_seq_no"] == 4
     assert real["reject_reasons"]["chua_dich_het_han_tu"] == 1
 
     check_conn = sqlite3.connect(str(db))
@@ -160,7 +163,10 @@ def test_audit_w01_w04_parsers_and_campbell_block(tmp_path: Path):
     assert ok is False and reason == "campbell_1931_blocked"
 
     verdict = aud.parse_verdict_json('Kết luận: {"hanzi_faithful": true, "anachronistic_hype": false, "severity": "ok", "reason_vi": "khớp nghĩa"}')
-    assert verdict["severity"] == "ok" and verdict["hanzi_faithful"] is True
+    assert verdict["severity"] == "ok" and verdict["hanzi_faithful"] is True and verdict["anachronistic_hype"] is False
+
+    str_bool = aud.parse_verdict_json('{"hanzi_faithful": "false", "anachronistic_hype": "true", "severity": "ok", "reason_vi": "test"}')
+    assert str_bool["hanzi_faithful"] is False and str_bool["anachronistic_hype"] is True
 
     bad = aud.parse_verdict_json("không phải json")
     assert bad["severity"] == "warn" and bad["hanzi_faithful"] is False

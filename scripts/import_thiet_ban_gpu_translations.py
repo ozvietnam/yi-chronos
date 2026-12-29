@@ -232,13 +232,23 @@ def import_translations(
             if row["book_corpus_id"] != corpus:
                 _reject("sai_corpus_db")
                 continue
-            if rec.get("seq_no") is not None:
-                try:
-                    seq_val = int(rec["seq_no"])
-                except (ValueError, TypeError):
+            seq_raw = rec.get("seq_no")
+            if seq_raw is not None:
+                if isinstance(seq_raw, (bool, float)):
                     _reject("lech_seq_no")
                     continue
-                if isinstance(rec["seq_no"], bool) or seq_val != int(row["seq_no"]):
+                if isinstance(seq_raw, str):
+                    s = seq_raw.strip()
+                    if not s or not s.isdigit():
+                        _reject("lech_seq_no")
+                        continue
+                    seq_val = int(s)
+                elif isinstance(seq_raw, int):
+                    seq_val = seq_raw
+                else:
+                    _reject("lech_seq_no")
+                    continue
+                if seq_val != int(row["seq_no"]):
                     _reject("lech_seq_no")
                     continue
             db_zh = str(row["zh"] or "").strip()
