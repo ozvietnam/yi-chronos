@@ -1,0 +1,23 @@
+{
+  "book_id": "nhan-tuong-bang-giam-tam-tuong-tuan-tu",
+  "title_vi": "Tổng tập Nhân Tướng Cổ Điển (Băng Giám 7 thiên · Tâm Tướng · Tuân Tử Phi Tướng · Nhân Luân Đại Thống Phú)",
+  "title_orig": "冰鑑 · 心相篇 · 荀子非相篇 · 人倫大統賦",
+  "author": "La Tổ Chân Nhân / Tăng Quốc Phiên (tương truyền) · Trần Đoàn (tương truyền) · Tuân Tử · Trương Hành Giản",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh-Hant",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "sources_http_200": [
+    "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+    "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+    "https://zh.wikisource.org/wiki/%E8%8D%80%E5%AD%90/%E9%9D%9E%E7%9B%B8%E7%AF%87",
+    "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8A",
+    "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8B"
+  ],
+  "paradigm": "Hình < Khí < Thần < Tâm · Đọc đồng dạng (Iron Rule #4/#6/#8/#9) · Zero-Storage (0 PII)",
+  "monograph_count": 10,
+  "svg_figures": [
+    "docs/nghien-cuu-nhan-tuong/hinh/tam-dinh-ngu-quan.svg",
+    "docs/nghien-cuu-nhan-tuong/hinh/thap-hinh-khi-than-tam.svg"
+  ]
+}

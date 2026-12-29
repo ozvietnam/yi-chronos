@@ -1,0 +1,283 @@
+# -*- coding: utf-8 -*-
+"""Router độc lập `/api/nhan-tuong/*` cho Viện Nhân Tướng Thực Chứng.
+
+Nguyên tắc vận hành & bảo mật:
+- Thiết kế thành `APIRouter` độc lập để `yi-chronos` gắn vào `api/main.py` chỉ bằng 2 dòng
+  (`from api.nhan_tuong_routes import router as nhan_tuong_router` + `app.include_router(nhan_tuong_router)`).
+- Mở cho khách (stateless, 0-LLM, không ghi DB, không ghi đĩa, không log dữ liệu ảnh/sinh trắc).
+- Mọi endpoint phân tích đều gắn `Cache-Control: no-store`.
+- `/phan-tich-anh` tự tách `multipart/form-data` hoàn toàn trong `bytearray` RAM (KHÔNG dùng
+  `UploadFile` / `SpooledTemporaryFile` của Starlette vì Starlette tự tràn xuống `/tmp` ở > 1 MB!).
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+from fastapi.responses import Response as RawResponse
+from pydantic import BaseModel, Field, ValidationError
+
+from api.service_auth import optional_caller, rate_limit_caller
+from engine.nhan_tuong.adapters import ADAPTER_REGISTRY_META
+from engine.nhan_tuong.cross_ref import ETHICS_AND_LIMITS, build_cross_ref_t0_tnow
+from engine.nhan_tuong.demeanor_channel import analyze_demeanor
+from engine.nhan_tuong.face_channel import FACS_CATALOG, analyze_face
+from engine.nhan_tuong.fingerprint_channel import GALTON_BASELINE_PCT
+from engine.nhan_tuong.palm_channel import CHEIRO_HAND_TYPES
+from engine.nhan_tuong.privacy import MAX_IMAGE_BYTES, PrivacyValidationError, zeroize_buffer
+from engine.nhan_tuong.schemas import DemeanorInput, FaceInput, NhanTuongRequest, T0ProfileRef
+from engine.nhan_tuong.service import phan_tich_nhan_tuong
+
+router = APIRouter(prefix="/api/nhan-tuong", tags=["nhan-tuong"])
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+_PACK_PATH = _REPO_ROOT / "engine" / "yi_wiki" / "packs" / "pack_nhan_tuong_hoc.json"
+_SVG_DIR = _REPO_ROOT / "docs" / "nghien-cuu-nhan-tuong" / "hinh"
+
+_MAX_MULTIPART_BYTES = 3 * MAX_IMAGE_BYTES + 256 * 1024  # 3 ảnh × 5 MB + overhead header/JSON
+_MAX_PAYLOAD_JSON_BYTES = 64 * 1024
+_BOUNDARY_RE = re.compile(r'boundary=(?:"([^"]+)"|([^;\s]+))', re.IGNORECASE)
+_NAME_RE = re.compile(rb'(?:^|[;\s])name="([^"]+)"', re.IGNORECASE)
+_ALLOWED_FILE_FIELDS = frozenset({"face_image", "palm_image", "fingerprint_image"})
+
+_SVG_ALLOWLIST: dict[str, str] = {
+    "tam-dinh": "tam-dinh-ngu-quan.svg",
+    "ban-tay": "long-ban-tay-cheiro.svg",
+    "van-tay": "ba-ho-van-tay-galton.svg",
+    "thap-hinh-khi-than-tam": "thap-hinh-khi-than-tam.svg",
+}
+
+
+class DoiChieuT0Request(BaseModel):
+    t0_profile: T0ProfileRef
+    demeanor: DemeanorInput = Field(default_factory=DemeanorInput)
+    face: FaceInput = Field(default_factory=FaceInput)
+
+
+def _han_muc(caller: dict = Depends(optional_caller)) -> None:
+    rate_limit_caller(caller, bucket="nhan_tuong", limit=90, window_sec=3600)
+
+
+def _han_muc_anh(caller: dict = Depends(optional_caller)) -> None:
+    rate_limit_caller(caller, bucket="nhan_tuong_anh", limit=30, window_sec=3600)
+
+
+def _set_no_store(response: Response) -> None:
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    response.headers["Pragma"] = "no-cache"
+
+
+def _parse_multipart_ram(raw: bytearray, content_type: str) -> tuple[str, dict[str, bytearray]]:
+    """Tách `multipart/form-data` thuần trong RAM (`bytearray`), cấm chạm đĩa hay `SpooledTemporaryFile`."""
+    m = _BOUNDARY_RE.search(content_type or "")
+    if not m:
+        raise PrivacyValidationError("Thiếu boundary trong header multipart/form-data.")
+    boundary_str = m.group(1) or m.group(2)
+    try:
+        boundary = b"--" + boundary_str.encode("latin-1")
+    except UnicodeEncodeError as exc:
+        raise PrivacyValidationError("Header boundary không hợp lệ.") from exc
+
+    payload_json = "{}"
+    files: dict[str, bytearray] = {}
+    segments = raw.split(boundary)
+    for seg in segments[1:]:
+        if seg.startswith(b"--"):
+            break
+        if seg.startswith(b"\r\n"):
+            seg = seg[2:]
+        elif seg.startswith(b"\n"):
+            seg = seg[1:]
+        sep_idx = seg.find(b"\r\n\r\n")
+        sep_len = 4
+        if sep_idx < 0:
+            sep_idx = seg.find(b"\n\n")
+            sep_len = 2
+        if sep_idx < 0:
+            continue
+        header_bytes = seg[:sep_idx]
+        body = seg[sep_idx + sep_len :]
+        if body.endswith(b"\r\n"):
+            body = body[:-2]
+        elif body.endswith(b"\n"):
+            body = body[:-1]
+
+        nm = _NAME_RE.search(header_bytes)
+        if not nm:
+            continue
+        field_name = nm.group(1).decode("utf-8", errors="ignore")
+        if field_name == "payload_json":
+            if len(body) > _MAX_PAYLOAD_JSON_BYTES:
+                raise PrivacyValidationError("payload_json vượt giới hạn kích thước cho phép.")
+            payload_json = body.decode("utf-8", errors="strict")
+        elif field_name in _ALLOWED_FILE_FIELDS:
+            if len(body) > MAX_IMAGE_BYTES:
+                raise PrivacyValidationError(
+                    f"Ảnh {field_name} vượt giới hạn {MAX_IMAGE_BYTES // (1024 * 1024)} MB."
+                )
+            if len(body) > 0:
+                if field_name in files:
+                    zeroize_buffer(files[field_name])
+                files[field_name] = bytearray(body)
+    return payload_json, files
+
+
+@router.get("/meta", dependencies=[Depends(_han_muc)])
+def nhan_tuong_meta() -> dict[str, Any]:
+    """Trả thông tin khung 4 kênh, cảnh báo đạo đức, khóa Zero-Storage và danh mục SVG."""
+    return {
+        "module": "vien-nhan-tuong-thuc-chung",
+        "hierarchy_order": "Hình < Khí < Thần < Tâm",
+        "zero_storage_policy": {
+            "disk_persisted": False,
+            "db_persisted": False,
+            "biometric_vector_persisted": False,
+            "max_image_bytes": MAX_IMAGE_BYTES,
+            "supported_mimes": ["image/jpeg", "image/png", "image/webp"],
+            "default_mode": "svg_no_photo",
+            "multipart_parser": "in_memory_bytearray_zero_spill",
+        },
+        "channels": ["face", "palm", "fingerprint", "demeanor"],
+        "svg_guides": list(_SVG_ALLOWLIST.keys()),
+        "facs_catalog": FACS_CATALOG,
+        "cheiro_hand_types": CHEIRO_HAND_TYPES,
+        "galton_1892_baseline_pct": GALTON_BASELINE_PCT,
+        "adapters": ADAPTER_REGISTRY_META,
+        "ethics_and_limits": list(ETHICS_AND_LIMITS),
+    }
+
+
+@router.get("/svg/{kind}", dependencies=[Depends(_han_muc)])
+def nhan_tuong_svg(kind: str) -> RawResponse:
+    """Trả sơ đồ giải phẫu SVG chuẩn Giấy Dó / Sơn Mài (allowlist chống path traversal)."""
+    fname = _SVG_ALLOWLIST.get(kind)
+    if fname is None:
+        raise HTTPException(status_code=404, detail="Không tìm thấy sơ đồ giải phẫu yêu cầu.")
+    path = _SVG_DIR / fname
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="Tệp sơ đồ chưa sẵn sàng trên máy chủ.")
+    return RawResponse(
+        content=path.read_text(encoding="utf-8"),
+        media_type="image/svg+xml; charset=utf-8",
+        headers={"Cache-Control": "public, max-age=3600"},
+    )
+
+
+@router.get("/sach-12-tang", dependencies=[Depends(_han_muc)])
+def nhan_tuong_sach_12_tang(
+    keyword: str | None = Query(None, max_length=80),
+    offset: int = Query(0, ge=0),
+    limit: int = Query(12, ge=1, le=30),
+) -> dict[str, Any]:
+    """Đọc các chuyên khảo 12 tầng và thẻ vị từ PUBLIC-DOMAIN từ `pack_nhan_tuong_hoc.json`."""
+    if not _PACK_PATH.is_file():
+        raise HTTPException(status_code=404, detail="Chưa tìm thấy gói sách 12 tầng Nhân Tướng.")
+    data = json.loads(_PACK_PATH.read_text(encoding="utf-8"))
+    monos = list(data.get("monographs") or ())
+    cards = list(data.get("rule_cards") or ())
+
+    if keyword and keyword.strip():
+        kw = keyword.strip().lower()
+        monos = [
+            m
+            for m in monos
+            if kw in json.dumps(
+                {
+                    "title_vi": m.get("title_vi"),
+                    "title_zh": m.get("title_zh"),
+                    "summary_vi": m.get("summary_vi"),
+                    "source_quote_zh": m.get("source_quote_zh"),
+                },
+                ensure_ascii=False,
+            ).lower()
+        ]
+        keep_slugs = {m["slug"] for m in monos}
+        cards = [c for c in cards if c.get("monograph_slug") in keep_slugs]
+
+    page = monos[offset : offset + limit]
+    return {
+        "pack_id": data.get("pack_id"),
+        "total_monographs": len(monos),
+        "total_rule_cards": len(cards),
+        "offset": offset,
+        "limit": limit,
+        "monographs": page,
+        "rule_cards": cards,
+    }
+
+
+@router.post("/phan-tich", dependencies=[Depends(_han_muc)])
+def nhan_tuong_phan_tich(req: NhanTuongRequest, response: Response) -> dict[str, Any]:
+    """Phân tích 4 kênh từ dấu hiệu SVG / đặc trưng đã tính ở trình duyệt (0 byte ảnh gửi lên)."""
+    _set_no_store(response)
+    try:
+        report = phan_tich_nhan_tuong(req)
+        return report.model_dump()
+    except PrivacyValidationError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from None
+
+
+@router.post("/phan-tich-anh", dependencies=[Depends(_han_muc_anh)])
+async def nhan_tuong_phan_tich_anh(request: Request, response: Response) -> dict[str, Any]:
+    """Phân tích ảnh RAM tạm (opt-in): tách multipart thuần RAM, hủy byte tức thì (0 tràn `/tmp`)."""
+    _set_no_store(response)
+    content_type = request.headers.get("content-type", "")
+    if "multipart/form-data" not in content_type.lower():
+        raise HTTPException(status_code=400, detail="Yêu cầu multipart/form-data khi gửi ảnh RAM tạm.")
+
+    raw_buf = bytearray()
+    files: dict[str, bytearray] = {}
+    try:
+        cl_header = request.headers.get("content-length")
+        if cl_header:
+            try:
+                if int(cl_header) > _MAX_MULTIPART_BYTES:
+                    raise PrivacyValidationError("Tổng dung lượng tải lên vượt giới hạn an toàn.")
+            except ValueError:
+                pass
+
+        async for chunk in request.stream():
+            if len(raw_buf) + len(chunk) > _MAX_MULTIPART_BYTES:
+                raise PrivacyValidationError("Tổng dung lượng tải lên vượt giới hạn an toàn.")
+            raw_buf.extend(chunk)
+
+        payload_json, files = _parse_multipart_ram(raw_buf, content_type)
+        zeroize_buffer(raw_buf)
+
+        try:
+            raw_payload = json.loads(payload_json or "{}")
+            if not isinstance(raw_payload, dict):
+                raise ValueError("payload_json phải là đối tượng JSON.")
+            req = NhanTuongRequest(**raw_payload)
+        except (json.JSONDecodeError, ValidationError, ValueError, UnicodeDecodeError):
+            raise HTTPException(status_code=422, detail="Dữ liệu payload_json chưa đúng lược đồ cho phép.") from None
+
+        report = phan_tich_nhan_tuong(
+            req,
+            face_image_bytes=files.get("face_image"),
+            palm_image_bytes=files.get("palm_image"),
+            fingerprint_image_bytes=files.get("fingerprint_image"),
+        )
+        return report.model_dump()
+    except PrivacyValidationError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from None
+    finally:
+        zeroize_buffer(raw_buf)
+        for fb in files.values():
+            zeroize_buffer(fb)
+        files.clear()
+
+
+@router.post("/doi-chieu-t0", dependencies=[Depends(_han_muc)])
+def nhan_tuong_doi_chieu_t0(req: DoiChieuT0Request, response: Response) -> dict[str, Any]:
+    """Đối chiếu nhẹ trục t_0 (Tử Vi / Bát Tự) với trạng thái hiện trường t_now."""
+    _set_no_store(response)
+    dm_res = analyze_demeanor(req.demeanor)
+    face_res = analyze_face(req.face, image=None)
+    return {
+        "hierarchy_order": "Hình < Khí < Thần < Tâm",
+        "cross_ref_t0_tnow": build_cross_ref_t0_tnow(req.t0_profile, dm_res, face_res),
+    }
