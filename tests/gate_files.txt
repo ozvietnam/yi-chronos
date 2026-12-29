@@ -158,6 +158,7 @@ tests/test_persons_and_relationships.py
 tests/test_phac_hoa.py
 tests/test_phong_thuy.py
 tests/test_phu_the_signals.py
+tests/test_precompute_and_critique_users.py
 tests/test_privacy_founder_isolation.py
 tests/test_progressions.py
 tests/test_promo_codes.py

@@ -178,26 +178,40 @@ def test_4_layer_critique_blocks_injected_faults(tmp_path: Path):
         # case_001: gài lỗi Lớp 1 (sai cung Tử Vi + sai tuổi mụ)
         p0 = json.loads(json.dumps(recs[0]["payload"]))
         p0["tuoi_mu"] = 99
-        p0["hanh_dong_thuc_te"][0]["viec_nen_lam"] = "Tử Vi nằm ở cung Mệnh sẽ giúp bạn làm chủ."
+        acts_key_0 = "actions" if "actions" in p0 else "hanh_dong_thuc_te"
+        p0[acts_key_0][0]["viec_nen_lam"] = "Tử Vi nằm ở cung Mệnh sẽ giúp bạn làm chủ."
         recs[0]["payload"] = p0
 
         # case_002: gài lỗi Lớp 2 (dọa bệnh + rò None + snake_case + CJK thô + mâu thuẫn)
         p1 = json.loads(json.dumps(recs[1]["payload"]))
-        p1["diem_dong_thuan"].append({"chu_de": "Nhịp", "noi_dung": "Cả hai môn đều cần bồi dưỡng giữ sức."})
-        p1["hanh_dong_thuc_te"][0]["viec_nen_lam"] = "Dồn toàn lực tối đa, chắc chắn ung thư và rò raw_snake_key None 命宫吉星."
+        if "diem_dong_thuan" in p1:
+            p1["diem_dong_thuan"].append({"chu_de": "Nhịp", "noi_dung": "Cả hai môn đều cần bồi dưỡng giữ sức."})
+        else:
+            p1.setdefault("overview", {})["dominant_tempo_vi"] = "Cả hai môn đều cần bồi dưỡng giữ sức."
+        acts_key_1 = "actions" if "actions" in p1 else "hanh_dong_thuc_te"
+        p1[acts_key_1][0]["viec_nen_lam"] = "Dồn toàn lực tối đa, chắc chắn ung thư và rò raw_snake_key None 命宫吉星."
         recs[1]["payload"] = p1
 
         # case_003 & case_004: gài lỗi Lớp 3 (copy nguyên văn Barnum giữa 2 ngày sinh khác nhau)
         clone = json.loads(json.dumps(recs[2]["payload"]))
-        clone["diem_dong_thuan"] = [
-            {"chu_de": "Tổng quan chung chung", "noi_dung": "Bạn vừa hướng ngoại vừa hướng nội, có tiềm năng lớn nhưng cần kiên nhẫn phát triển từng bước."}
-        ]
-        clone["khac_biet_va_ly_do"] = []
-        clone["hanh_dong_thuc_te"] = [
+        barnum_actions = [
             {"so": 1, "can_cu_phai": "Chung", "viec_nen_lam": "Lắng nghe bản thân nhiều hơn mỗi ngày.", "viec_nen_tranh": "Tránh nóng vội quá mức."},
             {"so": 2, "can_cu_phai": "Chung", "viec_nen_lam": "Cân bằng công việc và gia đình ổn định.", "viec_nen_tranh": "Tránh quá tải lịch trình."},
             {"so": 3, "can_cu_phai": "Chung", "viec_nen_lam": "Giữ tinh thần lạc quan dài hạn.", "viec_nen_tranh": "Tránh lo nghĩ lan man."},
         ]
+        if "actions" in clone:
+            clone["overview"]["dominant_tempo_vi"] = "Bạn vừa hướng ngoại vừa hướng nội, có tiềm năng lớn nhưng cần kiên nhẫn phát triển từng bước."
+            clone["divergences"] = []
+            clone["domains"] = {}
+            clone["school_details"] = {}
+            clone["auspicious_windows"] = []
+            clone["actions"] = barnum_actions
+        else:
+            clone["diem_dong_thuan"] = [
+                {"chu_de": "Tổng quan chung chung", "noi_dung": "Bạn vừa hướng ngoại vừa hướng nội, có tiềm năng lớn nhưng cần kiên nhẫn phát triển từng bước."}
+            ]
+            clone["khac_biet_va_ly_do"] = []
+            clone["hanh_dong_thuc_te"] = barnum_actions
         recs[2]["payload"] = json.loads(json.dumps(clone))
         recs[3]["payload"] = json.loads(json.dumps(clone))
         return recs
