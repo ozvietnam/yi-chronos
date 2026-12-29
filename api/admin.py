@@ -17,6 +17,7 @@ import csv
 import io
 import json
 import logging
+import os
 import secrets
 import time
 from pathlib import Path
@@ -34,7 +35,8 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
-CACHE_ROOT = Path("/Users/ozvietnamdesktop/Desktop/yi/data/yi_publishing/analysis_cache")
+_PROJECT_ROOT = Path(os.environ.get("YI_PROJECT_ROOT", Path(__file__).resolve().parents[1]))
+CACHE_ROOT = _PROJECT_ROOT / "data" / "yi_publishing" / "analysis_cache"
 
 
 # ─── helpers ─────────────────────────────────────────────────────────────────

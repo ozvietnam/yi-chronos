@@ -9,7 +9,7 @@ let app, host;
 const SAMPLE_SONG_LA = {
   trong_khung_da_ty: true,
   la_a: {
-    nhan: "Lá A — Sang ngày mới (早子時 · dayDivide: forward)",
+    nhan: "Lá A — Sang ngày mới (đổi ngày từ 23:00)",
     quy_uoc: "sang_ngay_moi",
     ngay_am: "Ngày 22 tháng 4 năm Mậu Thìn",
     cuc_name: "Thổ Ngũ Cục",
@@ -18,7 +18,7 @@ const SAMPLE_SONG_LA = {
     tu_vi_branch: "Mão",
   },
   la_b: {
-    nhan: "Lá B — Giữ ngày gốc (晚子時 · dayDivide: current)",
+    nhan: "Lá B — Giữ ngày gốc (đổi ngày từ 00:00)",
     quy_uoc: "giu_ngay_goc",
     ngay_am: "Ngày 21 tháng 4 năm Mậu Thìn",
     cuc_name: "Thổ Ngũ Cục",

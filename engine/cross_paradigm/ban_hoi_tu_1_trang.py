@@ -141,16 +141,40 @@ def build_ban_hoi_tu_1_trang(
     birth_datetime_local: Optional[str] = None,
     gender: str = "nam",
     timezone: str = "Asia/Ho_Chi_Minh",
+    birth_mien: Optional[str] = None,
+    birth_province: Optional[str] = None,
+    birth_longitude: Optional[float] = None,
 ) -> dict[str, Any]:
     """Dựng Bản Đồ Hội Tụ 1 Trang gồm đúng 3 khối dễ đọc (0-LLM, Zero-PII)."""
     if birth_datetime_local and (bat_tu_state is None or la_so is None):
         from engine.bat_tu import cast_bat_tu
         from engine.tu_vi.from_birth import cast_la_so_from_birth
 
+        resolved_lon = birth_longitude
+        resolved_mien = birth_mien
+        if birth_province:
+            from core.true_solar_time import province_longitude, province_mien
+            if resolved_lon is None:
+                resolved_lon = province_longitude(birth_province)
+            if resolved_mien is None:
+                resolved_mien = province_mien(birth_province)
+
         if bat_tu_state is None:
-            bat_tu_state = cast_bat_tu(birth_datetime_local=birth_datetime_local, timezone=timezone, gender=gender)
+            bat_tu_state = cast_bat_tu(
+                birth_datetime_local=birth_datetime_local,
+                timezone=timezone,
+                gender=gender,
+                birth_mien=resolved_mien,
+                birth_longitude=resolved_lon,
+            )
         if la_so is None:
-            la_so = cast_la_so_from_birth(birth_datetime_local=birth_datetime_local, timezone=timezone, gender=gender)
+            la_so = cast_la_so_from_birth(
+                birth_datetime_local=birth_datetime_local,
+                timezone=timezone,
+                gender=gender,
+                birth_province=birth_province,
+                birth_longitude=resolved_lon,
+            )
 
     bt = _extract_bat_tu_summary(bat_tu_state)
     tv = _extract_tu_vi_summary(la_so)
@@ -235,13 +259,13 @@ def build_ban_hoi_tu_1_trang(
     actions: list[dict[str, Any]] = [
         {
             "so": 1,
-            "can_cu_phai": f"Bát Tự (trục hành {el_primary.capitalize()})",
+            "can_cu_phai": f"Bát Tự (trục hành {el_primary.capitalize()})" if bt else "Cân bằng nhịp sinh hoạt hằng ngày",
             "viec_nen_lam": nen_1,
             "viec_nen_tranh": tranh_1,
         },
         {
             "so": 2,
-            "can_cu_phai": "Tử Vi & Đối chiếu đa phái",
+            "can_cu_phai": "Tử Vi & Đối chiếu đa phái" if tv else "Đối chiếu đa nguồn & kiểm chứng thực tế",
             "viec_nen_lam": (
                 "Chọn 1–2 mục tiêu trọng tâm mỗi quý và theo dõi tiến độ bằng chỉ số thực tế thay vì cảm giác."
                 if not tv or tv["sat_count_at_menh"] == 0

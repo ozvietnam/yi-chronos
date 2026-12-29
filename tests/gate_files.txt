@@ -30,6 +30,7 @@ tests/test_bat_tu_suc_khoe.py
 tests/test_bat_tu_tai_van.py
 tests/test_bat_tu_than_sat_theo_sach.py
 tests/test_bat_tu_vi_du_chon_dung_than.py
+tests/test_battu_external_benchmark.py
 tests/test_batu_process.py
 tests/test_bien_tap.py
 tests/test_buoc_di.py
@@ -148,10 +149,14 @@ tests/test_migrate_helpers.py
 tests/test_minimax_provider.py
 tests/test_narrate_fallback.py
 tests/test_natal_universe.py
+tests/test_nhan_tuong_api.py
+tests/test_nhan_tuong_engine.py
+tests/test_nhan_tuong_pack_12tang.py
 tests/test_per_cung.py
 tests/test_personal_quai.py
 tests/test_persons_and_relationships.py
 tests/test_phac_hoa.py
+tests/test_phong_thuy.py
 tests/test_phu_the_signals.py
 tests/test_privacy_founder_isolation.py
 tests/test_progressions.py
@@ -182,6 +187,7 @@ tests/test_sync_firebase.py
 tests/test_sync_history.py
 tests/test_sync_wallet_deduct.py
 tests/test_system_meta.py
+tests/test_tam_thuc_thiet_ban_strata12.py
 tests/test_temporal_encoder.py
 tests/test_text_layer_classifier.py
 tests/test_thai_do_so_phan.py
@@ -226,8 +232,10 @@ tests/test_tu_vi_toan_thu_q1.py
 tests/test_tu_vi_toan_thu_q2.py
 tests/test_tu_vi_toan_thu_q3.py
 tests/test_tu_vi_trung_chau_q1.py
+tests/test_tuvi_external_benchmark.py
 tests/test_tuvi_process.py
 tests/test_v5_expert_context_12_schools_and_inventory.py
+tests/test_v5_integration_fixes.py
 tests/test_van_han_life_arc.py
 tests/test_van_han_thuong_su.py
 tests/test_van_trong_van.py

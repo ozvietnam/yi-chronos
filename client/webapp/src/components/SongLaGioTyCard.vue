@@ -15,6 +15,9 @@ const props = defineProps({
 const emit = defineEmits(["select-convention"]);
 
 const answers = ref({});
+watch(() => props.songLa, () => {
+  answers.value = {};
+});
 const selectedConvention = ref(props.initialConvention || "");
 watch(() => props.initialConvention, (val) => {
   selectedConvention.value = val || "";

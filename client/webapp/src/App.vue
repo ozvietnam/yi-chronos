@@ -47,6 +47,10 @@ const BatTuPanel = defineAsyncComponent(() => import("./components/BatTuPanel.vu
 const HealthPanel = defineAsyncComponent(() => import("./components/HealthPanel.vue"));
 const KyMonPanel = defineAsyncComponent(() => import("./components/KyMonPanel.vue"));
 const HoangCucPanel = defineAsyncComponent(() => import("./components/HoangCucPanel.vue"));
+const PhongThuyPanel = defineAsyncComponent(() => import("./components/PhongThuyPanel.vue"));
+const NhanTuongPanel = defineAsyncComponent(() => import("./components/NhanTuongPanel.vue"));
+const ThietBanPanel = defineAsyncComponent(() => import("./components/ThietBanPanel.vue"));
+const TamThucPanel = defineAsyncComponent(() => import("./components/TamThucPanel.vue"));
 const ChinhTinhLibraryPanel = defineAsyncComponent(() => import("./components/ChinhTinhLibraryPanel.vue"));
 const NguCucLibraryPanel = defineAsyncComponent(() => import("./components/NguCucLibraryPanel.vue"));
 const ThanMenhLibraryPanel = defineAsyncComponent(() => import("./components/ThanMenhLibraryPanel.vue"));
@@ -192,6 +196,10 @@ const NAV_GROUPS = [
     { id: "ky-mon", icon: "ky-mon", label: "Kỳ Môn" },
     { id: "pytago", icon: "pytago", label: "Thần số học" },
     { id: "hoang-cuc", icon: "hoang-cuc", label: "Hoàng Cực" },
+    { id: "phong-thuy", icon: "phong-thuy", label: "Phong Thủy & Trạch Nhật" },
+    { id: "nhan-tuong", icon: "nhan-tuong", label: "Nhân Tướng Học" },
+    { id: "thiet-ban", icon: "thiet-ban", label: "Thiết Bản Thần Số" },
+    { id: "tam-thuc", icon: "tam-thuc", label: "Tam Thức (Lục Nhâm · Thái Ất)" },
   ] },
   { label: "Tổng hợp", tabs: [
     { id: "library", icon: "library", label: "Thư viện" },
@@ -217,6 +225,10 @@ const NAV_USER_GROUPS = [
     { id: "lien-hoa", icon: "lien-hoa", label: "Liên Hoa" },
     { id: "ky-mon", icon: "ky-mon", label: "Kỳ Môn" },
     { id: "hoang-cuc", icon: "hoang-cuc", label: "Hoàng Cực" },
+    { id: "phong-thuy", icon: "phong-thuy", label: "Phong Thủy & Trạch Nhật" },
+    { id: "nhan-tuong", icon: "nhan-tuong", label: "Nhân Tướng Học" },
+    { id: "thiet-ban", icon: "thiet-ban", label: "Thiết Bản Thần Số" },
+    { id: "tam-thuc", icon: "tam-thuc", label: "Tam Thức (Lục Nhâm · Thái Ất)" },
     { id: "western", icon: "western", label: "Chiêm tinh phương Tây" },
     { id: "pytago", icon: "pytago", label: "Thần số học" },
     { id: "universe", icon: "universe", label: "Vũ trụ hiện tại" },
@@ -264,6 +276,10 @@ const NAV_KHACH_THEM = { label: "Khám phá thêm", tabs: [
   { id: "lien-hoa", icon: "lien-hoa", label: "Liên Hoa" },
   { id: "ky-mon", icon: "ky-mon", label: "Kỳ Môn" },
   { id: "hoang-cuc", icon: "hoang-cuc", label: "Hoàng Cực" },
+  { id: "phong-thuy", icon: "phong-thuy", label: "Phong Thủy & Trạch Nhật" },
+  { id: "nhan-tuong", icon: "nhan-tuong", label: "Nhân Tướng Học" },
+  { id: "thiet-ban", icon: "thiet-ban", label: "Thiết Bản Thần Số" },
+  { id: "tam-thuc", icon: "tam-thuc", label: "Tam Thức (Lục Nhâm · Thái Ất)" },
   { id: "western", icon: "western", label: "Chiêm tinh phương Tây" },
   { id: "pytago", icon: "pytago", label: "Thần số học" },
   { id: "universe", icon: "universe", label: "Vũ trụ hiện tại" },
@@ -994,7 +1010,7 @@ onBeforeUnmount(() => {
         <TabIntro
           icon="hoang-cuc"
           title="Hoàng Cực Kinh Thế"
-          purpose="Thiệu Khang Tiết chia thời gian thành những vòng lớn dài 129.600 năm. Mục này đặt một năm, hay cả đời bạn, vào các vòng ấy, và cho tra 10.907 điều văn của sách Thiết Bản Thần Số."
+          purpose="Thiệu Khang Tiết chia thời gian thành những vòng lớn dài 129.600 năm. Mục này đặt một năm, hay cả đời bạn, vào các vòng ấy, và cho tra 11.238 điều văn Thiết Bản Thần Số đã có bản dịch tiếng Việt."
           :steps="[
             'Nhập năm muốn xem rồi bấm Định vị.',
             'Nhập năm sinh nếu muốn thấy đời mình nằm ở những chặng nào.',
@@ -1003,6 +1019,70 @@ onBeforeUnmount(() => {
           ]"
         />
         <HoangCucPanel />
+      </section>
+
+      <!-- Tab Phong Thủy Dương Trạch & Trạch Nhật -->
+      <section v-else-if="tabHien === 'phong-thuy'" class="single-column" aria-label="Phong Thủy & Trạch Nhật">
+        <TabIntro
+          icon="phong-thuy"
+          title="Phong Thủy Dương Trạch & Trạch Nhật"
+          purpose="Kết hợp vật lý kiến trúc (nắng, gió, độ thông thoáng), la bàn 24 sơn, Lạc Thư Phi Tinh, Bát Trạch và đối chiếu Trạch Nhật từ lịch thiên văn."
+          :steps="[
+            'Nhập hướng cửa, tọa độ và ngày muốn xem.',
+            'So sánh tiêu chí vật lý khí hậu trước khi xét quy ước phương vị truyền thống.',
+            'Đọc chú thích nguồn gốc cho từng chỉ số.'
+          ]"
+          warning="Cung cấp góc nhìn tham khảo không gian sống và nhịp lịch pháp, không khẳng định tốt xấu tuyệt đối."
+        />
+        <PhongThuyPanel />
+      </section>
+
+      <!-- Tab Nhân Tướng Học Thực Chứng (Zero-Storage — không lưu ảnh) -->
+      <section v-else-if="tabHien === 'nhan-tuong'" class="single-column" aria-label="Nhân Tướng Học">
+        <TabIntro
+          icon="nhan-tuong"
+          title="Nhân Tướng Học Thực Chứng"
+          purpose="Phân tích hình thái tham khảo theo cổ tịch (Băng Giám, Tâm Tướng, Cheiro 1897, Galton 1892). Ảnh chỉ xử lý tạm trong bộ nhớ và xóa sạch ngay sau khi trả kết quả."
+          :steps="[
+            'Chọn kênh phân tích (khuôn mặt, lòng bàn tay, vân tay hoặc sách 12 tầng).',
+            'Không lưu ảnh, không lưu đặc trưng sinh trắc học xuống máy chủ.',
+            'Đọc đối chiếu cổ văn và nhãn độ tin cậy khoa học.'
+          ]"
+          warning="Không dùng làm kết luận y khoa, tuyển dụng hay phán đoán số phận."
+        />
+        <NhanTuongPanel />
+      </section>
+
+      <!-- Tab Thiết Bản Thần Số độc lập -->
+      <section v-else-if="tabHien === 'thiet-ban'" class="single-column" aria-label="Thiết Bản Thần Số">
+        <TabIntro
+          icon="thiet-ban"
+          title="Thiết Bản Thần Số"
+          purpose="Tra cứu và lập số Thiết Bản độc lập theo 12.009 điều văn bản chính (đủ 11.238 câu đã dịch tiếng Việt) cùng 6.758 dòng đồ giải, khảo khắc lục thân và Bát Quái gia tắc."
+          :steps="[
+            'Nhập giờ sinh (kèm nơi sinh để hiệu chỉnh đồng hồ lịch sử nếu cần).',
+            'Đối chiếu Khảo Khắc (48 hào hiện + 12 Phục Thần phủ 60/60 trụ năm).',
+            'Tra cứu điều văn kèm nguyên văn Hán cổ để tự đối chứng.'
+          ]"
+          warning="Đọc cấu trúc cổ thư để tham khảo, không phán định định mệnh."
+        />
+        <ThietBanPanel />
+      </section>
+
+      <!-- Tab Tam Thức: Đại Lục Nhâm & Thái Ất Niên Gia -->
+      <section v-else-if="tabHien === 'tam-thuc'" class="single-column" aria-label="Tam Thức">
+        <TabIntro
+          icon="tam-thuc"
+          title="Tam Thức — Đại Lục Nhâm & Thái Ất"
+          purpose="Dựng quẻ Đại Lục Nhâm theo 9 Tông Môn và định vị chu kỳ Thái Ất Niên Gia (360 năm / 72 cục, loại Trung Cung 5)."
+          :steps="[
+            'Chọn thời điểm lập bàn Đại Lục Nhâm hoặc năm xem Thái Ất.',
+            'Xem rõ phương pháp và nhãn chỉ số đại số rút gọn đối với Chủ/Khách Toán.',
+            'Kết hợp đối chiếu cùng Kỳ Môn Độn Giáp để đủ bộ Tam Thức.'
+          ]"
+          warning="Giữ rõ nhãn nguồn cổ tịch và phương pháp tính, không thay thế quyết định thực tế."
+        />
+        <TamThucPanel />
       </section>
 
       <!-- Tab 6: Gia đạo — multi-actor household system -->

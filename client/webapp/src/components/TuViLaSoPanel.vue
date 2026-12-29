@@ -35,6 +35,7 @@ const LuuNienPanel = lazyPanel(() => import("./LuuNienPanel.vue"));
 const VanHanPanel = lazyPanel(() => import("./VanHanPanel.vue"));
 const TuViVsCDKCompare = lazyPanel(() => import("./TuViVsCDKCompare.vue"));
 const TuVi3LayerPanel = lazyPanel(() => import("./TuVi3LayerPanel.vue"));
+const SongLaGioTyCard = lazyPanel(() => import("./SongLaGioTyCard.vue"));
 // Nút "📖 xem sao" → CHUYỂN sang tab Thư viện + mở đúng sao (App xử lý). Hợp nhất
 // 1 nơi tra sao duy nhất (bỏ drawer nhúng cũ — kiến-thức-trên-chart, Anh chốt tách sạch).
 const emit = defineEmits(["open-library-star"]);
@@ -53,6 +54,7 @@ const luuTru = ref(null);
 const hoaLinhCacLoi = ref([]);   // Hỏa Tinh, Linh Tinh đứng ở đâu theo từng sách (lá an theo Trung Châu)
 const thanCu = ref(null);   // Thân cư (đóng cung nào → trọng tâm/hậu vận, grounded có nguồn)
 const cucLuan = ref(null);  // Cục = ngũ hành nền của Mệnh (grounded)
+const songLaDaTy = ref(null); // Song Lá Giờ Dạ Tý (23:00–00:00)
 // Redesign 2026-07-03 (Anh chốt "gọn ngoài, sâu trong"):
 const chartMode = ref("co_ban");   // "co_ban" (gọn: chính tinh+Tứ Hóa) | "nang_cao" (đủ 9 lớp)
 const showDeepRead = ref(false);   // khối luận sâu — mặc định ẩn, bấm "Đọc sâu" mới hiện
@@ -100,6 +102,7 @@ async function castChart(tuyChon) {
     luuTru.value = resp.luu_tru_year || null;
     thanCu.value = resp.than_cu || null;
     cucLuan.value = resp.cuc_luan || null;
+    songLaDaTy.value = resp.song_la_da_ty || null;
 
     // Auto-save to user_castings (silent — only if logged in)
     if (isAuthenticated.value && resp.la_so && tuyChon?.luu !== false) {
@@ -128,6 +131,7 @@ function reset() {
   luuTru.value = null;
   thanCu.value = null;
   cucLuan.value = null;
+  songLaDaTy.value = null;
   errorMsg.value = "";
 }
 
@@ -212,6 +216,12 @@ function formatSolarDateTime(iso) {
       <VanTheoNam :la-so="data" :luu-tru="luuTru" />
 
       <GhiChuLaSo :la-so="data" :ngay-sinh="inputBirth" />
+
+      <SongLaGioTyCard
+        v-if="songLaDaTy"
+        :key="`${inputBirth}:${inputGender}`"
+        :song-la="songLaDaTy"
+      />
 
       <!-- ── 🗓️ VẬN HẠN — CTA nổi bật ngay dưới lá số (mở VanHanPanel: đủ mọi tầng) ── -->
       <!-- 🎯 Đọc theo chủ đề — dời tâm sang cung của việc Anh đang bận tâm (miễn phí) -->

@@ -45,13 +45,14 @@ KHONG_THEO_GIO = {
     "/api/dong-y/ngu-van-luc-khi": "vận khí tính theo năm",
     "/api/thiet-ban/kao-khac": "phép này lấy trụ năm",
     "/api/thiet-ban/thap-nhi-tich": "phép này lấy trụ năm và số tuổi",
+    "/api/phong-thuy/duong-trach": "Bát Trạch Cung Phi tính theo tiết Lập Xuân",
 }
 
 THEM = {
     "relationship": "self", "name": "Thử", "gender": "nam", "gender1": "nam", "gender2": "nữ", "tang": "dai_van", "cycle_index": 3, "want_llm": False,
     "target_year": 2027, "target_month": 3, "start_date": "2027-03-01", "end_date": "2027-03-10", "year": 2027, "include_interpretation": True,
     "chu_de": "su_nghiep", "auto_load_user": False, "now_solar": "2027-03-01 09:00", "span_months": 2, "name_a": "A", "name_b": "B",
-    "from_age": 1, "to_age": 5, "year_chi_list": ["Tý", "Mão"],
+    "from_age": 1, "to_age": 5, "year_chi_list": ["Tý", "Mão"], "facing_deg": 180.0,
 }
 
 

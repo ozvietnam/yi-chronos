@@ -43,7 +43,11 @@ const iconMap = {
   publishing: { comp: BookMarked, tone: "amber" },
   admin: { comp: UserCog, tone: "slate" },
   "admin-hermes": { comp: Shield, tone: "gold" },
-  "atom-verify": { comp: ClipboardCheck, tone: "green" }
+  "atom-verify": { comp: ClipboardCheck, tone: "green" },
+  "phong-thuy": { comp: Compass, tone: "teal" },
+  "nhan-tuong": { comp: ScanFace, tone: "amber" },
+  "thiet-ban": { comp: Calculator, tone: "bronze" },
+  "tam-thuc": { comp: Orbit, tone: "gold" }
 };
 
 const entry = computed(() => iconMap[props.name] || iconMap.hexagram);

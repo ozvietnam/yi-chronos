@@ -41,7 +41,7 @@ defineProps({
       </section>
 
       <section class="ht1-block ht1-block-act">
-        <h3>3. 3 hành động thực tế (nên làm / nên tránh)</h3>
+        <h3>3. Ba hành động thực tế (nên làm / nên tránh)</h3>
         <ol v-if="(data.hanh_dong_thuc_te || []).length">
           <li v-for="act in data.hanh_dong_thuc_te" :key="`act-${act.so}`">
             <div class="ht1-src">{{ act.can_cu_phai }}</div>

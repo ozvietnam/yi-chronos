@@ -6,13 +6,16 @@
  */
 import { kemTuHoaPhai, phaiTuHoa } from "../composables/useTuHoaPhai.js";
 import { ref, computed, watch, onMounted } from "vue";
+import { lazyPanel } from "../lib/lazyPanel.js";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { sessionToken } from "../stores/authStore.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
+const BanHoiTuMotTrangCard = lazyPanel(() => import("./BanHoiTuMotTrangCard.vue"));
 
 const emit = defineEmits(["open-product", "open-page"]);
 
 const cd = ref(null);
+const hoiTu1Trang = ref(null);
 const history = ref([]);
 const loading = ref(false);
 const err = ref("");
@@ -56,19 +59,45 @@ function authHeaders() {
   return h;
 }
 
+let loadSeq = 0;
 async function load() {
-  if (!hasBirth.value) { cd.value = null; return; }
-  loading.value = true; err.value = "";
+  const seq = ++loadSeq;
+  const pk = personKey.value;
+  if (!hasBirth.value) { cd.value = null; hoiTu1Trang.value = null; return; }
+  loading.value = true; err.value = ""; hoiTu1Trang.value = null;
   try {
-    const hoi = new URLSearchParams(kemTuHoaPhai({ person_key: personKey.value }));
+    const hoi = new URLSearchParams(kemTuHoaPhai({ person_key: pk }));
     const r = await fetch(`/api/chan-dung?${hoi}`,
       { headers: authHeaders(), credentials: "include" });
     const d = await r.json();
-    if (!r.ok || d.ok === false) { err.value = d.reason || d.detail || `Lỗi ${r.status}`; cd.value = null; }
-    else cd.value = d;
-  } catch (e) { err.value = String(e.message || e); }
-  finally { loading.value = false; }
-  loadHistory();
+    if (seq !== loadSeq) return;
+    if (!r.ok || d.ok === false) { err.value = d.reason || d.detail || `Lỗi ${r.status}`; cd.value = null; hoiTu1Trang.value = null; }
+    else { cd.value = d; loadHoiTu1Trang(pk, seq); }
+  } catch (e) {
+    if (seq !== loadSeq) return;
+    err.value = String(e.message || e);
+    hoiTu1Trang.value = null;
+  }
+  finally { if (seq === loadSeq) loading.value = false; }
+  if (seq === loadSeq) loadHistory();
+}
+
+async function loadHoiTu1Trang(pk, seq) {
+  try {
+    const r = await fetch("/api/cross-paradigm/hoi-tu-1-trang", {
+      method: "POST",
+      headers: authHeaders(),
+      credentials: "include",
+      body: JSON.stringify({ person_key: pk }),
+    });
+    if (seq !== loadSeq) return;
+    if (!r.ok) { hoiTu1Trang.value = null; return; }
+    const d = await r.json();
+    if (seq !== loadSeq) return;
+    hoiTu1Trang.value = d && d.schools_included ? d : null;
+  } catch {
+    if (seq === loadSeq) hoiTu1Trang.value = null;
+  }
 }
 
 async function loadHistory() {
@@ -101,6 +130,8 @@ onMounted(load);
 
       <!-- Cảnh báo thiếu GIỜ sinh: lá Mệnh đang giả định giờ Tý → có thể sai -->
       <p v-if="cd.gio_sinh_thieu" class="cd-warn-gio">Lưu ý giờ sinh: {{ cd.canh_bao_gio }}</p>
+
+      <BanHoiTuMotTrangCard v-if="hoiTu1Trang" :data="hoiTu1Trang" />
 
       <!-- ══ 3 TRƯỜNG PHÁI CHÍNH (kết quả cuối) ══ -->
       <!-- 1. Bát Tự -->
