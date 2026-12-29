@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import copy
 import json
+import logging
 from functools import lru_cache
 from typing import Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
+from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
 from engine.yi_wiki.strata12 import (
@@ -21,7 +23,13 @@ from engine.yi_wiki.strata12_packs import (
     load_all_published_cards,
 )
 from engine.yi_wiki.strata12_ratchet import audit_strata12_packs
+from engine.yi_wiki.strata12_research import (
+    build_debate_graph,
+    render_monograph_pdf,
+    search_lexicon_4col,
+)
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/wiki-12-tang", tags=["wiki-12-tang"])
 
 
@@ -122,4 +130,53 @@ def simulate_wiki_12_tang_route(payload: SimulateRouteRequest) -> dict[str, Any]
         cards,
         legacy_atoms=legacy_atoms,
         is_paid_reading=True,
+    )
+
+
+@router.get("/lexicon/search")
+def search_wiki_12_tang_lexicon(
+    q: str = Query(default="", max_length=120),
+    school: str = Query(default="", max_length=40),
+    limit: int = 50,
+    offset: int = 0,
+) -> dict[str, Any]:
+    """Tìm kiếm 0-LLM trên toàn bộ từ điển 4 cột `PUBLIC-DOMAIN` (Hán cổ, Hán-Việt có/không dấu, nghĩa Việt)."""
+    return search_lexicon_4col(query=q, school=school, limit=limit, offset=offset)
+
+
+@router.get("/monographs/{slug}/debate-graph")
+def get_wiki_12_tang_debate_graph(slug: str) -> dict[str, Any]:
+    """Đồ thị lập luận tương tác (`discourse_claims × discourse_edges`, `author_context`, trích dẫn gốc)."""
+    try:
+        graph = build_debate_graph(slug)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    if graph is None:
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy chuyên khảo: {slug}")
+    return graph
+
+
+@router.get("/monographs/{slug}/export-pdf")
+def export_wiki_12_tang_monograph_pdf(slug: str) -> Response:
+    """Xuất PDF kiểu sách nghiên cứu Sơn Mài / Giấy Dó cho 1 chuyên khảo `PUBLIC-DOMAIN`."""
+    try:
+        rendered = render_monograph_pdf(slug)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        logger.exception("Lỗi kết xuất PDF chuyên khảo slug=%s", slug)
+        raise HTTPException(
+            status_code=503,
+            detail="Máy chủ tạm thời chưa thể dựng bản PDF chuyên khảo.",
+        ) from exc
+    if rendered is None:
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy chuyên khảo: {slug}")
+    pdf_bytes, filename = rendered
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "X-Content-Type-Options": "nosniff",
+        },
     )
