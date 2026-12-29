@@ -17,6 +17,8 @@ import { ref, computed, onMounted, watch, nextTick } from "vue";
 import { chiaChuongSach } from "../../lib/chiaChuongSach.js";
 import TuDien4CotDrawer from "./TuDien4CotDrawer.vue";
 
+const emit = defineEmits(["open-chuyen-khao"]);
+
 const SUBJECT_ORDER = [
   { id: "kinh_dich", label: "Kinh Dịch & Triết học" },
   { id: "tu_vi", label: "Tử Vi Đẩu Số" },
@@ -260,6 +262,15 @@ watch(search, () => {
         Hiển thị {{ visibleBookCount }} / {{ stats.total_books }} sách · {{ stats.total_pages.toLocaleString("vi-VN") }} trang ·
         {{ fmtChars(stats.total_chars) }} chữ
       </p>
+      <div class="rlib-strata-callout" role="region" aria-label="Khám phá Tháp 12 Tầng">
+        <div class="rlib-strata-copy">
+          <strong>Tháp 12 Tầng · Chuyên khảo 12 phái</strong>
+          <span>Đối chiếu song ngữ Hán–Việt, gốc đồng nguyên, tranh biện trường phái và xuất bản chuyên khảo PDF.</span>
+        </div>
+        <button type="button" class="rlib-strata-btn" @click="emit('open-chuyen-khao')">
+          Mở Tháp 12 Tầng →
+        </button>
+      </div>
     </header>
 
     <div class="rlib-search">
@@ -646,6 +657,46 @@ watch(search, () => {
   margin: 1rem 0; padding: 0.25rem; border-top: 1px dashed var(--read-border, rgba(201, 161, 74, 0.28));
 }
 .reader-body :deep(.page-empty) { color: var(--read-text-faint, rgba(233, 220, 198, 0.55)); font-style: italic; text-align: center; font-size: calc(0.78rem * var(--reading-scale)); margin: 0.4rem 0; }
+
+.rlib-strata-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--read-border-strong, rgba(201, 161, 74, 0.45));
+  border-left: 3px solid var(--read-vermilion, #b83227);
+  border-radius: 6px;
+  background: var(--read-surface-elevated, rgba(25, 22, 18, 0.7));
+}
+.rlib-strata-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  color: var(--read-text-soft, #d7ccb8);
+  font-size: 0.88rem;
+}
+.rlib-strata-copy strong {
+  color: var(--read-heading, #f3e6c8);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 0.96rem;
+}
+.rlib-strata-btn {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--read-border-strong, rgba(201, 161, 74, 0.55));
+  border-radius: 5px;
+  background: var(--read-cite-bg, rgba(201, 161, 74, 0.16));
+  color: var(--read-heading, #f3e6c8);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.rlib-strata-btn:hover {
+  background: var(--read-overlay-hover, rgba(201, 161, 74, 0.28));
+}
 
 @media (max-width: 800px) {
   .rlib-body { grid-template-columns: 1fr; min-height: auto; }

@@ -227,6 +227,7 @@ tests/test_tu_vi_toan_thu_q2.py
 tests/test_tu_vi_toan_thu_q3.py
 tests/test_tu_vi_trung_chau_q1.py
 tests/test_tuvi_process.py
+tests/test_v5_expert_context_12_schools_and_inventory.py
 tests/test_van_han_life_arc.py
 tests/test_van_han_thuong_su.py
 tests/test_van_trong_van.py

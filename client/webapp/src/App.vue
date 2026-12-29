@@ -1114,7 +1114,7 @@ onBeforeUnmount(() => {
             ]"
           />
           <SachDungToiDau v-if="isOwner && libSubTab === 'sach'" />
-          <RestoredLibrary />
+          <RestoredLibrary @open-chuyen-khao="libSubTab = 'chuyen-khao'" />
         </div>
 
         <div v-if="libSubTab === 'chuyen-khao'">
