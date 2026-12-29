@@ -101,6 +101,11 @@ def test_standalone_api_router_endpoints():
 
     bad_empty = client.post("/api/tam-thuc-thiet-ban/dai-luc-nham/lap", json={})
     assert bad_empty.status_code == 400
+    bad_tz = client.post(
+        "/api/tam-thuc-thiet-ban/dai-luc-nham/lap",
+        json={"datetime_local": "2026-12-29T20:00", "timezone": "Invalid/TZ"},
+    )
+    assert bad_tz.status_code in (400, 422)
     bad_stem = client.post(
         "/api/tam-thuc-thiet-ban/dai-luc-nham/lap",
         json={"day_stem": "SaiCan", "day_branch": "Tý", "hour_branch": "Tý", "nguyet_tuong": "Hợi"},

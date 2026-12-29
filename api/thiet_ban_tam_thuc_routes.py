@@ -12,6 +12,7 @@ from __future__ import annotations
 import sqlite3
 from pathlib import Path
 from typing import Optional
+from zoneinfo import ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
@@ -98,7 +99,7 @@ def dai_luc_nham_lap(req: DaiLucNhamReq, caller: dict = Depends(optional_caller)
     if req.datetime_local:
         try:
             res = cast_dai_luc_nham_from_datetime(req.datetime_local, req.timezone)
-        except ValueError as exc:
+        except (ValueError, ZoneInfoNotFoundError) as exc:
             raise HTTPException(status_code=400, detail=str(exc))
         return {"status": "ok", "source": DAI_LUC_NHAM_SOURCE, **res}
 
