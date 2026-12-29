@@ -27,6 +27,114 @@ const TIER_LABEL = {
   TIER_3_SILENCE: "Bậc 3 · Im lặng trung thực",
 };
 
+const ROLE_LABEL = {
+  DONG_DANG: "Đồng dạng",
+  SINH_TA: "Sinh trợ",
+  KHAC_TA: "Khắc chế",
+  TA_SINH: "Sinh xuất",
+  TA_KHAC: "Tiết khắc",
+};
+
+const LICENSE_LABEL = {
+  "PUBLIC-DOMAIN": "Tư liệu công cộng",
+};
+
+const INTERNAL_TOKEN_RE = /\b(?:ADR-\d+|rule-[a-z0-9-]+|W\d{2}|PUBLIC-DOMAIN)\b/i;
+
+function formatRole(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (ROLE_LABEL[s]) return ROLE_LABEL[s];
+  if (/^ADR-\d+$/i.test(s)) return "Nguyên tắc tham chiếu";
+  return formatReaderText(s);
+}
+
+function formatLicense(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  return LICENSE_LABEL[s] || s;
+}
+
+function cleanClauseTokens(text) {
+  return text
+    .replace(/ {2,}/g, " ")
+    .replace(/\bPUBLIC-DOMAIN\b/gi, "tư liệu công cộng")
+    .replace(/ ?& ?Khung ADR-\d+/gi, "")
+    .replace(/ ?& ?ADR-\d+\b/gi, "")
+    .replace(/ theo ADR-\d+/gi, "")
+    .replace(/ADR-\d+:? ?/gi, "")
+    .replace(/bổ sung cho `?rule-[a-z0-9-]+`? mà/gi, (m) => (m[0] === "B" ? "Bổ sung mà" : "bổ sung mà"))
+    .replace(/`?rule-[a-z0-9-]+`?/gi, "")
+    .replace(/gói W\d{2}\b/gi, "")
+    .replace(/trong W\d{2}\.\.W\d{2}/gi, "trong kho tư liệu")
+    .replace(/\bW\d{2}\b/gi, "")
+    .replace(/ {2,}/g, " ")
+    .replace(/ ([:;,.])/g, "$1")
+    .replace(/\( /g, "(")
+    .trim();
+}
+
+function formatReaderText(raw) {
+  const s = String(raw || "").trim();
+  if (!s || props.showWorkPackages) return s;
+
+  // Quét tuyến tính O(n) — không dùng lượng từ \s* chồng lấn (tránh ReDoS) và KHÔNG đụng dấu `..`
+  let out = s.replace(/^W\d{2} · rule-[a-z0-9-]+ · /i, "");
+  out = out.replace(/\([^()]*\)/g, (group) => {
+    const inner = group.slice(1, -1);
+    if (!INTERNAL_TOKEN_RE.test(inner)) return group;
+    const kept = [];
+    for (const part of inner.split(";")) {
+      const p = part.trim();
+      if (!p) continue;
+      if (/chẩn đoán|y khoa|sức khỏe|xác suất|kinh nghiệm|quan sát|tôn trọng tác giả/i.test(p)) {
+        const cleaned = cleanClauseTokens(p).replace(/^[,;:\s]+|[,;:\s]+$/g, "");
+        if (cleaned) kept.push(cleaned);
+      } else if (/kế thừa nguyên văn/i.test(p)) {
+        kept.push("kinh nghiệm cổ nhân mang tính xác suất, tham chiếu đa chiều");
+      } else if (!INTERNAL_TOKEN_RE.test(p)) {
+        kept.push(p);
+      }
+    }
+    if (!kept.length) return "";
+    return `(${kept.join("; ")})`;
+  });
+  out = cleanClauseTokens(out)
+    .replace(/\(\s*\)/g, "")
+    .replace(/ {2,}/g, " ")
+    .replace(/ ([:;,.])/g, "$1")
+    .replace(/\(\s+/g, "(")
+    .replace(/\s+\)/g, ")")
+    .trim();
+  return out || s;
+}
+
+function wrapLines(text, maxChars = 15, maxLines = 2) {
+  const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const lines = [];
+  let current = "";
+  let truncated = false;
+  for (const w of words) {
+    const candidate = current ? `${current} ${w}` : w;
+    if (candidate.length <= maxChars || !current) {
+      current = candidate;
+    } else if (lines.length + 1 < maxLines) {
+      lines.push(current);
+      current = w;
+    } else {
+      truncated = true;
+      break;
+    }
+  }
+  if (current) lines.push(current);
+  if (truncated && lines.length) {
+    const last = lines[lines.length - 1];
+    lines[lines.length - 1] = last.endsWith("…") ? last : `${last}…`;
+  }
+  return lines;
+}
+
 const loading = ref(false);
 const error = ref("");
 const overview = ref(null);
@@ -66,15 +174,27 @@ const schemaNodes = computed(() => {
   const raw = detail.value?.image_schema?.nodes || [];
   const list = raw.slice(0, 6);
   const n = list.length || 1;
-  const gap = 560 / n;
+  const gap = 600 / n;
+  const pillW = Math.min(132, Math.max(92, Math.floor(gap - 14)));
   const isWave = detail.value?.image_schema?.schema_type === "PHASE_WAVE_12";
-  return list.map((node, i) => ({
-    index: i,
-    cx: Math.round(40 + gap * i + gap / 2),
-    cy: isWave ? Math.round(160 - 26 * Math.sin((i / Math.max(n - 1, 1)) * Math.PI)) : 148,
-    label: String(node.label_vi || "").slice(0, 18),
-    role: String(node.role || "").slice(0, 22),
-  }));
+  return list.map((node, i) => {
+    const cleanLabel = formatReaderText(node.label_vi);
+    const labelLines = wrapLines(cleanLabel, n >= 5 ? 12 : 16, 2);
+    const pillH = labelLines.length > 1 ? 58 : 44;
+    const roleText = formatRole(node.role);
+    const roleLines = wrapLines(roleText, n >= 5 ? 14 : 18, 2);
+    return {
+      index: i,
+      cx: Math.round(40 + gap * i + gap / 2),
+      cy: isWave ? Math.round(132 - 24 * Math.sin((i / Math.max(n - 1, 1)) * Math.PI)) : 128,
+      w: pillW,
+      h: pillH,
+      label: cleanLabel,
+      labelLines,
+      role: roleText,
+      roleLines,
+    };
+  });
 });
 
 const schemaEdges = computed(() => {
@@ -93,8 +213,8 @@ const schemaEdges = computed(() => {
           x2: b.cx,
           y2: b.cy,
           mx: Math.round((a.cx + b.cx) / 2),
-          my: Math.round((a.cy + b.cy) / 2 - 12),
-          label: String(v.label_vi || ""),
+          my: Math.round(Math.min(a.cy, b.cy) - Math.max(a.h, b.h) / 2 - 14),
+          label: String(v.label_vi || "").trim(),
         };
       });
   }
@@ -105,7 +225,7 @@ const schemaEdges = computed(() => {
     x2: nodes[i + 1].cx,
     y2: nodes[i + 1].cy,
     mx: Math.round((a.cx + nodes[i + 1].cx) / 2),
-    my: a.cy - 12,
+    my: Math.min(a.cy, nodes[i + 1].cy) - 36,
     label: "",
   }));
 });
@@ -253,7 +373,7 @@ onMounted(loadOverview);
             :class="{ active: m.slug === selectedSlug }"
             @click="openMonograph(m.slug)"
           >
-            <span class="ck12-mono-title">{{ m.title_vi }}</span>
+            <span class="ck12-mono-title">{{ formatReaderText(m.title_vi) }}</span>
             <span class="ck12-mono-meta">
               {{ m.school_label_vi }}
               <b v-if="m.is_diamond_complete" class="ck12-badge-diamond">Đủ 12 tầng</b>
@@ -269,23 +389,23 @@ onMounted(loadOverview);
         <div class="ck12-title-box">
           <div class="ck12-kicker">
             <span>{{ detail.school_label_vi }}</span>
-            <span>· {{ detail.source_license_spdx }}</span>
+            <span>· {{ formatLicense(detail.source_license_spdx) }}</span>
             <span v-if="detail.is_diamond_complete" class="ck12-badge-diamond">Chuẩn Kim Cương 12 tầng</span>
           </div>
-          <h3>{{ detail.title_vi }}</h3>
-          <p class="ck12-summary">{{ detail.summary_vi }}</p>
+          <h3>{{ formatReaderText(detail.title_vi) }}</h3>
+          <p class="ck12-summary">{{ formatReaderText(detail.summary_vi) }}</p>
           <blockquote v-if="detail.source_quote_zh" class="ck12-quote">
             <span lang="zh-Hant" class="ck12-han">{{ detail.source_quote_zh }}</span>
-            <cite>{{ detail.title_zh }} — {{ detail.cts_urn }}</cite>
+            <cite>{{ detail.title_zh }}<template v-if="props.showWorkPackages && detail.cts_urn"> — {{ detail.cts_urn }}</template></cite>
           </blockquote>
         </div>
 
         <!-- Phần 2: Bối cảnh, Giải nén chữ cổ & Từ điển 4 cột -->
         <div v-if="detail.author_context" class="ck12-card">
           <h4>Bối cảnh lịch sử &amp; điều người xưa đang phản biện</h4>
-          <p><b>Thời kỳ &amp; tác giả:</b> {{ detail.author_context.era_vi }} · {{ detail.author_context.authors_vi }}</p>
-          <p><b>Tiên đề đặt nền:</b> {{ detail.author_context.foundational_axioms_vi }}</p>
-          <p><b>Phản biện lối cũ:</b> {{ detail.author_context.polemical_target_vi }}</p>
+          <p><b>Thời kỳ &amp; tác giả:</b> {{ formatReaderText(detail.author_context.era_vi) }} · {{ formatReaderText(detail.author_context.authors_vi) }}</p>
+          <p><b>Tiên đề đặt nền:</b> {{ formatReaderText(detail.author_context.foundational_axioms_vi) }}</p>
+          <p><b>Phản biện lối cũ:</b> {{ formatReaderText(detail.author_context.polemical_target_vi) }}</p>
         </div>
 
         <div v-if="detail.rhetoric_unpacking?.length" class="ck12-card">
@@ -302,8 +422,8 @@ onMounted(loadOverview);
               <tbody>
                 <tr v-for="(r, idx) in detail.rhetoric_unpacking" :key="idx">
                   <td lang="zh-Hant" class="ck12-han">{{ r.han_snippet }}</td>
-                  <td>{{ r.implicit_premise_vi }}</td>
-                  <td>{{ r.modern_meaning_vi }}</td>
+                  <td>{{ formatReaderText(r.implicit_premise_vi) }}</td>
+                  <td>{{ formatReaderText(r.modern_meaning_vi) }}</td>
                 </tr>
               </tbody>
             </table>
@@ -337,14 +457,23 @@ onMounted(loadOverview);
         <!-- Phần 3: Sơ đồ lực SVG trực tiếp (không v-html) & Mạch lập luận -->
         <div v-if="schemaNodes.length" class="ck12-card">
           <h4>{{ detail.image_schema.title_vi }}</h4>
-          <p class="ck12-dim">{{ detail.image_schema.source_image_vi }}</p>
+          <p class="ck12-dim">{{ formatReaderText(detail.image_schema.source_image_vi) }}</p>
           <svg
             class="ck12-svg"
-            viewBox="0 0 640 260"
+            viewBox="0 0 680 264"
             role="img"
             :aria-label="detail.image_schema.title_vi"
           >
-            <rect width="640" height="260" rx="12" fill="#FAF6EE" stroke="#B0893E" stroke-width="1.5" />
+            <rect
+              x="1"
+              y="1"
+              width="678"
+              height="262"
+              rx="12"
+              fill="var(--read-bg-soft, #15110d)"
+              stroke="var(--read-border-strong, rgba(243, 201, 91, 0.46))"
+              stroke-width="1.25"
+            />
             <line
               v-for="e in schemaEdges"
               :key="'e-' + e.key"
@@ -352,9 +481,10 @@ onMounted(loadOverview);
               :y1="e.y1"
               :x2="e.x2"
               :y2="e.y2"
-              stroke="#8C2D19"
+              stroke="var(--read-accent, #f3c95b)"
+              stroke-opacity="0.72"
               stroke-width="1.8"
-              stroke-dasharray="5 3"
+              stroke-dasharray="5 4"
             />
             <text
               v-for="e in schemaEdges.filter((x) => x.label)"
@@ -362,42 +492,60 @@ onMounted(loadOverview);
               :x="e.mx"
               :y="e.my"
               text-anchor="middle"
-              font-size="10"
-              fill="#8C2D19"
+              font-size="11"
+              font-weight="600"
+              fill="var(--read-han, #f3c95b)"
             >
               {{ e.label }}
             </text>
             <g v-for="n in schemaNodes" :key="n.index">
-              <circle
-                :cx="n.cx"
-                :cy="n.cy"
-                r="38"
-                :fill="n.index === 0 ? '#8C2D19' : '#EFE4CF'"
-                stroke="#B0893E"
-                stroke-width="1.5"
+              <title>{{ n.label }}{{ n.role ? ` — ${n.role}` : "" }}</title>
+              <rect
+                :x="n.cx - n.w / 2"
+                :y="n.cy - n.h / 2"
+                :width="n.w"
+                :height="n.h"
+                rx="10"
+                :fill="n.index === 0 ? '#a62b1a' : 'var(--read-surface-elevated, #241c15)'"
+                :stroke="n.index === 0 ? 'var(--read-accent, #f3c95b)' : 'var(--read-border-strong, rgba(243, 201, 91, 0.46))'"
+                stroke-width="1.4"
               />
               <text
                 :x="n.cx"
-                :y="n.cy + 4"
+                :y="n.cy - (n.labelLines.length - 1) * 7 + 4"
                 text-anchor="middle"
-                font-size="11"
+                font-size="11.5"
                 font-weight="600"
-                :fill="n.index === 0 ? '#FAF6EE' : '#1F1A17'"
+                :fill="n.index === 0 ? '#fffaf0' : 'var(--read-heading, #fffaf0)'"
               >
-                {{ n.label }}
+                <tspan
+                  v-for="(ln, li) in n.labelLines"
+                  :key="'l-' + li"
+                  :x="n.cx"
+                  :dy="li === 0 ? 0 : 14"
+                >
+                  {{ ln }}
+                </tspan>
               </text>
               <text
-                v-if="n.role"
+                v-if="n.roleLines.length"
                 :x="n.cx"
-                :y="n.cy + 56"
+                :y="n.cy + n.h / 2 + 19"
                 text-anchor="middle"
-                font-size="10"
-                fill="#6B5E52"
+                font-size="10.5"
+                fill="var(--read-text-dim, #baa78b)"
               >
-                {{ n.role }}
+                <tspan
+                  v-for="(rl, ri) in n.roleLines"
+                  :key="'r-' + ri"
+                  :x="n.cx"
+                  :dy="ri === 0 ? 0 : 14"
+                >
+                  {{ rl }}
+                </tspan>
               </text>
             </g>
-            <text x="620" y="242" text-anchor="end" font-size="10" fill="#6B5E52">
+            <text x="660" y="246" text-anchor="end" font-size="10.5" fill="var(--read-text-faint, #a18e73)">
               Sơ đồ lực thông số hóa · không gọi trí tuệ nhân tạo
             </text>
           </svg>
@@ -408,11 +556,11 @@ onMounted(loadOverview);
           <ul class="ck12-claims">
             <li v-for="c in detail.discourse_claims" :key="c.claim_id" :data-type="c.claim_type">
               <span class="ck12-claim-tag">{{ CLAIM_LABEL[c.claim_type] || c.claim_type }}</span>
-              <span>{{ c.statement_vi }}</span>
+              <span>{{ formatReaderText(c.statement_vi) }}</span>
             </li>
           </ul>
           <p v-if="detail.epistemic_stop_boundary_vi" class="ck12-stop">
-            <b>Điểm dừng trung thực:</b> {{ detail.epistemic_stop_boundary_vi }}
+            <b>Điểm dừng trung thực:</b> {{ formatReaderText(detail.epistemic_stop_boundary_vi) }}
           </p>
         </div>
 
@@ -428,7 +576,7 @@ onMounted(loadOverview);
               :class="{ active: activeScenarioId === sc.id }"
               @click="runScenario(sc)"
             >
-              {{ sc.label_vi }}
+              {{ formatReaderText(sc.label_vi) }}
             </button>
           </div>
           <p v-if="simLoading" class="ck12-dim">Đang kiểm quy tắc…</p>
@@ -499,68 +647,70 @@ onMounted(loadOverview);
 </template>
 
 <style scoped>
-.ck12 { display: grid; gap: 16px; color: var(--read-text, #1f1a17); }
+.ck12 { display: grid; gap: 16px; color: var(--read-text, #efe5d4); }
 .ck12-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-end; }
-.ck12-head h2 { margin: 0 0 4px; color: var(--read-heading, #8c2d19); font-size: 1.25rem; }
-.ck12-sub, .ck12-dim { margin: 0; color: var(--read-text-dim, #6b5e52); font-size: 0.9rem; line-height: 1.5; }
+.ck12-head h2 { margin: 0 0 4px; color: var(--read-heading, #fffaf0); font-size: 1.25rem; }
+.ck12-sub, .ck12-dim { margin: 0; color: var(--read-text-dim, #baa78b); font-size: 0.9rem; line-height: 1.5; }
 .ck12-stats { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.85rem; }
-.ck12-stats span { padding: 4px 10px; border: 1px solid var(--read-border, #d8cab3); border-radius: 6px; background: var(--read-surface, #faf6ee); }
-.ck12-err { color: #8c2d19; font-weight: 600; }
+.ck12-stats span { padding: 4px 10px; border: 1px solid var(--read-border, rgba(243, 201, 91, 0.22)); border-radius: 6px; background: var(--read-surface, #1b1510); color: var(--read-text, #efe5d4); }
+.ck12-err { color: var(--read-vermilion-text, #ff7862); font-weight: 600; }
 
 .ck12-nav { display: grid; gap: 10px; }
 .ck12-axes, .ck12-schools, .ck12-sim-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .ck12-axes button, .ck12-chip {
-  min-height: 36px; padding: 5px 12px; border: 1px solid var(--read-border, #d8cab3);
-  border-radius: 6px; background: var(--read-surface, #faf6ee); color: var(--read-text, #1f1a17);
+  min-height: 36px; padding: 5px 12px; border: 1px solid var(--read-border, rgba(243, 201, 91, 0.22));
+  border-radius: 6px; background: var(--read-surface, #1b1510); color: var(--read-text, #efe5d4);
   cursor: pointer; font-size: 0.86rem; transition: border-color 140ms ease, background-color 140ms ease;
 }
+.ck12-axes button:hover, .ck12-chip:hover { border-color: var(--read-border-strong, rgba(243, 201, 91, 0.46)); }
 .ck12-axes button.active, .ck12-chip.active {
-  border-color: #8c2d19; background: #8c2d19; color: #faf6ee; font-weight: 600;
+  border-color: var(--read-accent, #f3c95b); background: #a62b1a; color: #fffaf0; font-weight: 600;
 }
 
 .ck12-mono-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
 .ck12-mono-item {
   display: grid; gap: 4px; text-align: left; padding: 10px 12px;
-  border: 1px solid var(--read-border, #d8cab3); border-radius: 8px;
-  background: var(--read-surface, #faf6ee); color: var(--read-text, #1f1a17);
-  cursor: pointer; transition: border-color 140ms ease;
+  border: 1px solid var(--read-border, rgba(243, 201, 91, 0.22)); border-radius: 8px;
+  background: var(--read-surface, #1b1510); color: var(--read-text, #efe5d4);
+  cursor: pointer; transition: border-color 140ms ease, background-color 140ms ease;
 }
-.ck12-mono-item.active { border-color: #8c2d19; box-shadow: inset 3px 0 0 #8c2d19; }
-.ck12-mono-title { font-weight: 600; font-size: 0.92rem; line-height: 1.35; }
-.ck12-mono-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.8rem; color: var(--read-text-dim, #6b5e52); }
+.ck12-mono-item:hover { background: var(--read-surface-elevated, #241c15); }
+.ck12-mono-item.active { border-color: var(--read-accent, #f3c95b); box-shadow: inset 3px 0 0 var(--read-accent, #f3c95b); }
+.ck12-mono-title { font-weight: 600; font-size: 0.92rem; line-height: 1.35; color: var(--read-heading, #fffaf0); }
+.ck12-mono-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.8rem; color: var(--read-text-dim, #baa78b); }
 
-.ck12-badge-diamond { padding: 1px 7px; border-radius: 4px; background: #8c2d19; color: #faf6ee; font-size: 0.72rem; font-weight: 600; }
-.ck12-badge-seed { padding: 1px 7px; border-radius: 4px; border: 1px solid #b0893e; color: #7a5c22; font-size: 0.72rem; }
-.ck12-badge-rev { margin-left: 8px; padding: 2px 8px; border-radius: 4px; background: #b0893e; color: #1f1a17; font-size: 0.76rem; font-weight: 700; }
+.ck12-badge-diamond { padding: 1px 7px; border-radius: 4px; background: #a62b1a; color: #fffaf0; font-size: 0.72rem; font-weight: 600; }
+.ck12-badge-seed { padding: 1px 7px; border-radius: 4px; border: 1px solid var(--read-border-strong, rgba(243, 201, 91, 0.46)); color: var(--read-accent, #f3c95b); font-size: 0.72rem; }
+.ck12-badge-rev { margin-left: 8px; padding: 2px 8px; border-radius: 4px; background: var(--read-btn-bg, #f0c24b); color: var(--read-btn-fg, #140f0a); font-size: 0.76rem; font-weight: 700; }
 
 .ck12-body { display: grid; gap: 14px; }
 .ck12-title-box, .ck12-card {
-  padding: 16px; border: 1px solid var(--read-border, #d8cab3); border-radius: 10px;
-  background: var(--read-surface, #faf6ee);
+  padding: 16px; border: 1px solid var(--read-border, rgba(243, 201, 91, 0.22)); border-radius: 10px;
+  background: var(--read-surface, #1b1510);
 }
-.ck12-kicker { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.8rem; color: var(--read-text-dim, #6b5e52); }
-.ck12-title-box h3 { margin: 6px 0; color: var(--read-heading, #8c2d19); font-size: 1.2rem; }
-.ck12-summary { margin: 0 0 10px; line-height: 1.6; }
-.ck12-quote { margin: 10px 0 0; padding: 10px 14px; border-left: 3px solid #b0893e; background: rgba(176, 137, 62, 0.08); }
-.ck12-quote cite { display: block; margin-top: 4px; font-size: 0.78rem; color: var(--read-text-dim, #6b5e52); font-style: normal; }
-.ck12-han { color: var(--read-han, #5c2012); font-size: 1.06em; }
-.ck12-card h4 { margin: 0 0 8px; color: var(--read-heading, #8c2d19); font-size: 1rem; }
-.ck12-card p { margin: 6px 0; line-height: 1.55; }
+.ck12-kicker { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.8rem; color: var(--read-text-dim, #baa78b); }
+.ck12-title-box h3 { margin: 6px 0; color: var(--read-heading, #fffaf0); font-size: 1.2rem; }
+.ck12-summary { margin: 0 0 10px; line-height: 1.6; color: var(--read-text, #efe5d4); }
+.ck12-quote { margin: 10px 0 0; padding: 10px 14px; border-left: 3px solid var(--read-accent, #f3c95b); background: var(--read-cite-bg, rgba(243, 201, 91, 0.11)); }
+.ck12-quote cite { display: block; margin-top: 4px; font-size: 0.78rem; color: var(--read-text-dim, #baa78b); font-style: normal; }
+.ck12-han { color: var(--read-han, #f3c95b); font-size: 1.06em; }
+.ck12-card h4 { margin: 0 0 8px; color: var(--read-accent, #f3c95b); font-size: 1rem; }
+.ck12-card p { margin: 6px 0; line-height: 1.55; color: var(--read-text, #efe5d4); }
 
 .ck12-scroll { overflow-x: auto; }
 .ck12-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-.ck12-table th, .ck12-table td { padding: 8px 10px; border-top: 1px solid var(--read-border, #e5dac5); text-align: left; vertical-align: top; }
-.ck12-table thead th { border-top: 0; color: var(--read-text-dim, #6b5e52); font-weight: 700; }
+.ck12-table th, .ck12-table td { padding: 8px 10px; border-top: 1px solid var(--read-border, rgba(243, 201, 91, 0.22)); text-align: left; vertical-align: top; }
+.ck12-table thead th { border-top: 0; color: var(--read-text-dim, #baa78b); font-weight: 700; }
 
-.ck12-svg { width: 100%; max-width: 680px; height: auto; display: block; margin-top: 8px; }
+.ck12-svg { width: 100%; max-width: 720px; height: auto; display: block; margin-top: 8px; }
 .ck12-claims { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .ck12-claims li { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; line-height: 1.5; }
-.ck12-claim-tag { padding: 2px 7px; border-radius: 4px; border: 1px solid #b0893e; font-size: 0.74rem; font-weight: 600; color: #7a5c22; white-space: nowrap; }
-.ck12-stop { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--read-border, #d8cab3); font-size: 0.88rem; color: var(--read-text-dim, #6b5e52); }
+.ck12-claim-tag { padding: 2px 7px; border-radius: 4px; border: 1px solid var(--read-border-strong, rgba(243, 201, 91, 0.46)); font-size: 0.74rem; font-weight: 600; color: var(--read-accent, #f3c95b); white-space: nowrap; }
+.ck12-stop { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--read-border, rgba(243, 201, 91, 0.22)); font-size: 0.88rem; color: var(--read-text-dim, #baa78b); }
 
-.ck12-sim { border-color: #b0893e; }
-.ck12-sim-out { margin-top: 10px; padding: 12px; border-radius: 8px; background: rgba(140, 45, 25, 0.05); }
+.ck12-sim { border-color: var(--read-border-strong, rgba(243, 201, 91, 0.46)); }
+.ck12-sim-out { margin-top: 10px; padding: 12px; border-radius: 8px; background: var(--read-vermilion-soft, rgba(217, 72, 50, 0.16)); }
 .ck12-sim-tier { margin: 0 0 6px; font-size: 0.9rem; }
-.ck12-retired { margin: 6px 0 0; font-size: 0.82rem; color: var(--read-text-dim, #6b5e52); }
-.ck12-wp-file { display: block; color: var(--read-text-dim, #6b5e52); font-size: 0.76rem; }
+.ck12-retired { margin: 6px 0 0; font-size: 0.82rem; color: var(--read-text-dim, #baa78b); }
+.ck12-wp-file { display: block; color: var(--read-text-dim, #baa78b); font-size: 0.76rem; }
 </style>
