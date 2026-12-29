@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import os
 import re
 import time
 import unicodedata
@@ -40,9 +41,15 @@ logger = logging.getLogger(__name__)
 
 BRANCHES = ("Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi")
 
-CACHE_ROOT = Path("/Users/ozvietnamdesktop/Desktop/yi/data/yi_publishing/analysis_cache")
-PHU_LAYER3_PATH = Path(
-    "/Users/ozvietnamdesktop/Desktop/yi/data/yi_publishing/translations/tuvidauso-zh/_phu_thai_vi_layer3.json"
+_PROJECT_ROOT = Path(os.environ.get("YI_PROJECT_ROOT", Path(__file__).resolve().parents[2]))
+CACHE_ROOT = _PROJECT_ROOT / "data" / "yi_publishing" / "analysis_cache"
+PHU_LAYER3_PATH = (
+    _PROJECT_ROOT
+    / "data"
+    / "yi_publishing"
+    / "translations"
+    / "tuvidauso-zh"
+    / "_phu_thai_vi_layer3.json"
 )
 
 

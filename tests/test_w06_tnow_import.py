@@ -199,10 +199,11 @@ def test_w06_sach_cjk_khong_cat_cut_dao_duc_va_ghi_chu_hoc_thuat():
 
 
 def test_w06_tich_hop_search_lexicon_560_va_ratchet_strict():
-    # 525 mục W00..W05 + 36 mục W06 - 1 mục gộp trùng (剝換 / Bác hoán / phong_thuy) = 560 mục duy nhất
+    # Mốc W06 gốc: 525 mục W00..W05 + 36 mục W06 - 1 mục gộp trùng (剝換) = 560 mục;
+    # cho phép kho mở rộng về sau (>= 560) nhưng phải nhất quán tuyệt đối total == total_corpus == unique.
     res = search_lexicon_4col(limit=100, offset=0)
-    assert res["total_corpus"] == 560
-    assert res["total"] == 560
+    assert res["total_corpus"] >= 560
+    assert res["total"] == res["total_corpus"]
 
     all_keys: dict[tuple[str, str, str], dict] = {}
     for off in range(0, res["total"], 100):
@@ -211,7 +212,7 @@ def test_w06_tich_hop_search_lexicon_560_va_ratchet_strict():
             assert it["source_license_spdx"] == "PUBLIC-DOMAIN"
             key = (it["han_co"].strip(), _fold_vi(it["viet_han_viet"]), _fold_vi(it["school"]))
             all_keys[key] = it
-    assert len(all_keys) == 560
+    assert len(all_keys) == res["total_corpus"]
 
     # Đảm bảo toàn bộ 36 mục từ điển W06 đều tra cứu được qua search_lexicon_4col
     w06_monos = _load_w06_monographs()
@@ -225,11 +226,11 @@ def test_w06_tich_hop_search_lexicon_560_va_ratchet_strict():
     assert "phong-thuy-ham-long-kinh-binh-duong-bac-hoan" in bh["monograph_slugs"]
     assert "phong-thuy-ham-long-kinh-binh-dia-mac-van-tung" in bh["monograph_slugs"]
 
-    # Xác nhận ratchet strict ĐẠT, 135/135 chuyên khảo Kim Cương, giữ nguyên 197 thẻ (0 vỡ PR #175)
+    # Xác nhận ratchet strict ĐẠT, không tụt dưới mốc W06 (135 chuyên khảo / 197 thẻ / 12 phái)
     monos = get_merged_monographs()
     report = audit_strata12_packs()
     assert report["ok"] is True, report["violations"]
-    assert report["monographs_total"] == len(monos) == 135
-    assert report["diamond_monographs_count"] == 135
-    assert report["published_cards_count"] == 197
+    assert report["monographs_total"] == len(monos) >= 135
+    assert report["diamond_monographs_count"] == report["monographs_total"]
+    assert report["published_cards_count"] >= 197
     assert report["grounded_schools_count"] == 12

@@ -20,7 +20,7 @@ from datetime import datetime as _dt
 from typing import Mapping, Optional, Sequence
 
 from engine.tu_vi.an_sao import BRANCHES_TVI, cast_la_so
-from engine.tu_vi.from_birth import cast_la_so_from_birth, nam_can_chi_am_lich, thang_an_sao
+from engine.tu_vi.from_birth import cast_la_so_from_birth, ghi_thang_nhuan, nam_can_chi_am_lich, thang_an_sao
 from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
 
 QUY_UOC_A = "sang_ngay_moi"
@@ -266,14 +266,18 @@ def dung_song_la_da_ty(
     )
     stem_b, branch_b = nam_can_chi_am_lich(lunar_cur.lunar_year)
     month_b = thang_an_sao(lunar_cur.lunar_month, lunar_cur.lunar_day, lunar_cur.is_leap_month)
-    la_b_raw = cast_la_so(
-        lunar_month=month_b,
-        lunar_day=lunar_cur.lunar_day,
-        hour_branch="Tý",
-        year_stem=stem_b,
-        year_branch=branch_b,
-        gender=gender,
-        tu_hoa_phai=tu_hoa_phai,
+    la_b_raw = ghi_thang_nhuan(
+        cast_la_so(
+            lunar_month=month_b,
+            lunar_day=lunar_cur.lunar_day,
+            hour_branch="Tý",
+            year_stem=stem_b,
+            year_branch=branch_b,
+            gender=gender,
+            tu_hoa_phai=tu_hoa_phai,
+        ),
+        lunar_cur.lunar_month,
+        lunar_cur.is_leap_month,
     )
 
     # Phe C (tham chiếu biên giờ Hợi): nếu app cắt ngày/giờ ở 00:00 hoặc kinh độ cực Tây.
@@ -297,20 +301,29 @@ def dung_song_la_da_ty(
     else:
         thang_a_txt = f"tháng {la_a_raw['lunar_month']}"
     ngay_a = f"Ngày {la_a_raw['lunar_day']} {thang_a_txt} năm {la_a_raw['year_stem']} {la_a_raw['year_branch']}"
-    nhuan_tag = " (nhuận)" if lunar_cur.is_leap_month else ""
-    ngay_b = f"Ngày {lunar_cur.lunar_day} tháng {lunar_cur.lunar_month}{nhuan_tag} năm {stem_b} {branch_b}"
+
+    tn_b = la_b_raw.get("thang_nhuan")
+    if tn_b:
+        thang_b_txt = (
+            f"tháng {tn_b['thang']} (nhuận)"
+            if tn_b["thang"] == tn_b["an_theo"]
+            else f"tháng {tn_b['thang']} (nhuận, an theo tháng {tn_b['an_theo']})"
+        )
+    else:
+        thang_b_txt = f"tháng {lunar_cur.lunar_month}"
+    ngay_b = f"Ngày {lunar_cur.lunar_day} {thang_b_txt} năm {stem_b} {branch_b}"
 
     sum_a = _summarize_chart(
         la_a_raw,
         ma="A",
-        nhan="Lá A — Sang ngày mới (早子時 · dayDivide: forward)",
+        nhan="Lá A — Sang ngày mới (đổi ngày từ 23:00)",
         quy_uoc=QUY_UOC_A,
         ngay_am_hien_thi=ngay_a,
     )
     sum_b = _summarize_chart(
         la_b_raw,
         ma="B",
-        nhan="Lá B — Giữ ngày gốc (晚子時 · dayDivide: current)",
+        nhan="Lá B — Giữ ngày gốc (đổi ngày từ 00:00)",
         quy_uoc=QUY_UOC_B,
         ngay_am_hien_thi=ngay_b,
     )

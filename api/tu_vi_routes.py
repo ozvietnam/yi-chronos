@@ -426,6 +426,27 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
     except Exception:
         pass
 
+    # ── Song Lá Giờ Dạ Tý (23:00–00:00): đối chiếu Lá A sang ngày mới vs Lá B giữ ngày gốc ─
+    if request.birth_datetime_local:
+        try:
+            from engine.tu_vi.song_la_gio_ty import dung_song_la_da_ty, la_khung_da_ty
+            if la_khung_da_ty(
+                request.birth_datetime_local,
+                timezone=request.timezone,
+                birth_longitude=request.birth_longitude,
+                birth_province=request.birth_province,
+            ):
+                response["song_la_da_ty"] = dung_song_la_da_ty(
+                    birth_datetime_local=request.birth_datetime_local,
+                    gender=request.gender,
+                    timezone=request.timezone,
+                    birth_longitude=request.birth_longitude,
+                    birth_province=request.birth_province,
+                    tu_hoa_phai=tu_hoa_phai,
+                )
+        except Exception:
+            pass
+
     return response
 
 # ─── Generic Tử Vi Analyzer endpoints ────────────────────────────────────────

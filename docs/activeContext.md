@@ -2,14 +2,14 @@
 
 > "Bàn giao ca" ngắn gọn (`<= 60` dòng / `<= 6 KB`). Lịch sử chi tiết lưu nguyên văn tại [activeContext-den-2026-12-28.md](lich-su/activeContext-den-2026-12-28.md).
 
-**Cập nhật:** 2026-12-29 (khuya) · Đã gộp trọn `#197..#202` (`main @ 4beb2c64`); đang nối cổng `245` tệp lên live `https://kinhdich.online`.
+**Cập nhật:** 2026-12-29 (tối) · Đã gộp trọn Đại chiến dịch `v5` (`#204..#209`, `main @ d8544a9ef`) và nạp `11.238/11.238` Thiết Bản GPU `0đ`; đang hoàn tất PR tích hợp cổng `254` tệp lên live `https://kinhdich.online`.
 
-## Vừa hoàn tất (`oz-pr-auditor` `ĐẠT` & GitHub Actions `CI` 2/2 xanh)
-- **PR `#202` (Đợt 6 `yi-tu-vi` `TN20–TN22`):** `N=600` Wikidata cân bằng kép (`p=1.0`, `0/6` Bonferroni, `MDE=0.5940`), `122/122` luật thỏa, cắt nhánh chết `30094`, sổ `101` dị bản, `Dual Barnum 95,92% → 33,98%`, dọn `cdk_cung_analyzer.py` tuổi mụ & import thừa.
-- **PR `#201` (`326b2953`):** nối `test_c1`, `test_c2`, `test_c3` vào `tests/gate_files.txt` (`244`).
-- **PR `#197..#200` (`e05cc5a2`):** dứt `9` thẻ `warn` (`144/144 ok`, `0` đổi `sourceQuote`), gộp chéo `source_pdf`, sửa mốc `1944` `ADR-0040`, diệt P0 LCG `%2`, `cross_dm` phủ `5` hành, đối xứng `_pair_score` (`0/10.000`).
-- **PR `#196` (`eb5b80cce` live):** nền cổng `241` tệp, kiểm sống `https://kinhdich.online` ĐẠT (`PDF` ấm `0,62s`).
+## Vừa hoàn tất (`oz-pr-auditor` độc lập `ĐẠT` & GitHub Actions `CI` 2/2 xanh)
+- **PR `#204..#209`:** `expert_context` 11 phái tự bơm (`ADR-0048:24`) + Tháp 12 Tầng trong Thư viện + kiểm kê `115` sách; Thiết Bản độc lập (`18.767/120`) + Đại Lục Nhâm (`720/8.640`) + Thái Ất (`360/72`); Phong Thủy & Trạch Nhật (`sxtwl 365/365`); Viện Nhân Tướng Thực Chứng Zero-Storage (`NT-1..NT-3`); đấu trường JPL DE440s + `BanHoiTuMotTrangCard.vue`; đấu trường `iztro@2.7.1` + `SongLaGioTyCard.vue`.
+- **Thiết Bản GPU `0đ`:** `4.370/4.370` đã nạp `WAL` cả cục bộ lẫn VPS live (`remaining=0`).
+- **Kiểm toán độc lập chặn sớm lỗi thật:** bắt & vá dark mode `--read-ink` / nền sáng ở cả `#205/#206/#207`, `ZoneInfoNotFoundError` HTTP 500 ở `#205/#206`, và unzeroized RAM split ở `#207`.
 
 ## Đang hoàn tất
-- **PR `agy/wire-tu-vi-dot6-gate`:** thêm `tests/test_tu_vi_dot_6_wrapper.py` (`EXPECTED_FILES=245`), sửa `CACHE_DIR` `fetch_cohort_600_wikidata.py` sang `tempfile.gettempdir()` → kiểm toán → CI xanh → gộp → GHCR → deploy live `https://kinhdich.online`.
-- **Lô `4.370` Thiết Bản GPU `0đ`:** đang dịch nền (`gpu-5060/qwen3.5:9b`, `--throttle-sec 0.65 --retries 3 --resume`, kiểm định trước khi nạp `WAL`).
+- **PR `agy/wire-v5-all-live`:** nối 3 router (`phong_thuy`, `nhan_tuong`, `thiet_ban_tam_thuc`), 4 tab `App.vue`, `SongLaGioTyCard` vào `TuViLaSoPanel`, `BanHoiTuMotTrangCard` vào `ChanDungPanel`, sửa `core/true_solar_time.py:50` (6 tỉnh `Đ`), vá QA Ca 299 `P1-01` (`HoangCucPanel` tiếng Việt) + `P2-02` (bỏ đường dẫn Mac cứng), cổng `246 → 254` tệp.
+- **Lô dịch dual-GPU `0đ`:** `thiet-ban-than-so-gg` (`588` trang cổ tịch *Trung Châu*, ~60% xong).
+- **Đợt sau:** xử lý nốt QA Ca 299 (`P1-02..P1-04`, `P2-01, P2-03, P2-04, P3-01`).

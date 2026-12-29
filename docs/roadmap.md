@@ -2,7 +2,7 @@
 
 > Bản đồ tiến độ gọn (`<= 80` dòng / `<= 8 KB`). Lịch sử chi tiết lưu nguyên văn tại [roadmap-den-2026-12-28.md](lich-su/roadmap-den-2026-12-28.md).
 
-**Cập nhật:** 2026-12-29 · Đã gộp trọn `#197..#202` (`4beb2c64`, `144/144 ok`, `yi-bat-tu` C1–C3, `yi-tu-vi` Đợt 6 `N=600`); đang nối cổng `245` tệp lên live `https://kinhdich.online`.
+**Cập nhật:** 2026-12-29 · Đã gộp trọn `#203..#209` (`d8544a9ef`, 10 gói 12 tầng / 141+ chuyên khảo, 4 viện mới) & nạp `11.238/11.238` Thiết Bản GPU `0đ`; đang nối cổng `254` tệp + sửa P1-01/P2-02 lên live `https://kinhdich.online`.
 
 ## 🏁 Đích cuối
 1. Mỗi cuốn sách đi hết bookflow 6 bước và có bản PDF trong `docs/PUBLISHING-LEDGER.md`.
@@ -22,15 +22,29 @@
 - [x] **Mốc 2–6 (`#170..#191`):** `135/135` Kim Cương, `197` thẻ, `560` từ điển, PDF disk-cache `0,62s`, `khong-gio-sinh`, đại tu UX Tống Bản (`9/9` ĐẠT).
 
 ## 🔄 Đang làm — Mốc hiện tại
-- [ ] **Nối cổng `245` tệp & deploy live (`agy/wire-tu-vi-dot6-gate`):** thêm wrapper `tests/test_tu_vi_dot_6_wrapper.py` (`EXPECTED_FILES=245`) → kiểm toán → CI xanh → gộp → GHCR → deploy live `https://kinhdich.online`.
-- [ ] **Thiết Bản GPU `0đ` cuốn chiếu:** đang dịch nền `4.370` câu chưa dịch trên `gpu-5060/qwen3.5:9b` (`--throttle-sec 0.65 --retries 3 --resume`, kiểm định trước khi nạp `WAL`).
+- [ ] **Tích hợp Đại chiến dịch `v5` (`agy/wire-v5-all-live`, cổng `254` tệp):** đấu `phong_thuy`, `nhan_tuong`, `thiet_ban_tam_thuc`, `BanHoiTuMotTrangCard`, `SongLaGioTyCard`, sửa `core/true_solar_time.py:50` (6 tỉnh chữ `Đ`), vá QA Ca 299 `P1-01` (`HoangCucPanel` tiếng Việt) + `P2-02` (bỏ đường dẫn Mac cứng) → kiểm toán → CI xanh → gộp → deploy live `https://kinhdich.online`.
+- [ ] **Dịch cuốn chiếu cổ tịch GPU `0đ` kép:** đang chạy nền `thiet-ban-than-so-gg` (`588` trang *Trung Châu Cổ Tịch*, `gpu-5060` + `gpu-nha-nhe`, ~60% hoàn tất).
+
+## ✅ Đã gộp `v5` (`#203..#209`, `main @ d8544a9ef`)
+- [x] **#203 (`5851ddeba` live):** cổng `245` tệp + `scipy` lazy ở Đợt 6 `yi-tu-vi`.
+- [x] **Thiết Bản GPU `0đ` (`11.238/11.238`, `remaining=0`):** nạp `WAL` cục bộ + VPS live.
+- [x] **#204 (`84480ce48`):** `expert_context` đủ 11 phái tự bơm (`ADR-0048:24`), thẻ Tháp 12 Tầng ở Thư viện, kiểm kê `115` sách (`19 PD / 15 COPYRIGHTED_REVIEW / 81 REVIEW_LICENSE`), dây chuyền GPU `0đ`.
+- [x] **#205 (`d8544a9ef`):** Thiết Bản độc lập (`18.767/120`), Đại Lục Nhâm (`720/8.640`, `623` chữ ký), Thái Ất (`360/72`), `pack_tu_vi` `15→18` & `pack_menh_so_chu_ky` `31→34`.
+- [x] **#206 (`898f4bc63`):** Phong Thủy Dương Trạch & Trạch Nhật `sxtwl 365/365` + mở rộng 12 tầng Bát Tự/Chiêm sự (`83` ID duy nhất).
+- [x] **#207 (`baac4fef`):** Viện Nhân Tướng Thực Chứng Zero-Storage (`NT-1..NT-3`, `pack_nhan_tuong_hoc` 12 chuyên khảo/12 thẻ, `Cheiro 1894/1900`, `Galton #36979`).
+- [x] **#208 (`60c77669`):** đấu trường Bát Tự ↔ JPL DE440s (`0,01"` mẫu / `0,094"` cả năm) + `BanHoiTuMotTrangCard.vue`.
+- [x] **#209 (`595117b5`):** đấu trường `iztro@2.7.1` + `SongLaGioTyCard.vue` (`23:00–00:00`).
 
 ## 🔴 Chờ CEO (Đèn Đỏ)
 - [ ] Bật cổng nạp xu thật (`payOS`/`SePay`) & thử giao dịch `10.000đ`.
 - [ ] Nhập khóa API máy viết riêng (Gemini / DeepSeek / MiniMax) ở Cài đặt.
+- [ ] Rà bản quyền `15 COPYRIGHTED_REVIEW` + `81 REVIEW_LICENSE` trong `115` `doc_gg` trước khi dịch thêm.
 - [ ] Chốt xử lý `26` luật `Tân Biên` (`benh_nang`; đang bật khung an toàn ADR-0002).
 - [ ] Gửi link cho ~10 người quen đọc báo cáo `0-PII` `/api/admin/buoc/report`.
 - [ ] Quyết định lộ trình Postgres/RLS (`#41`) và chọn sách kế tiếp (`#61`).
 
-## ⏭️ Sắp tới (P2/P3 nhẹ từ kiểm toán `#197..#202`, không chặn)
-1. **Nhắc P2 nhỏ:** `test_c3` gọi trực tiếp `evaluate_campbell_gate()`; `kiem_chung_chang_2/3.py` bảo vệ ghi đè JSON trước vá; `BatTuPanel.vue:1626` trạng thái khi cân bằng ngũ hành; `unified_catalog.py:648` khóa `merged_groups`.
+## ⏭️ Sắp tới — Hàng đợi QA Ca 299 (đợt kế tiếp sau live `v5`)
+1. **`P1-02`:** Kỳ Môn Đàm Liên đọc đúng giờ sinh `1988-06-05 23:30` thay vì giờ hiện tại `2026-12-29` và sửa chữ `"()"`.
+2. **`P1-03`:** đồng bộ `YI_ZI_CONVENTION=late` xuống `engine/yi_wiki/lich_conversion.py:64` và nối `day_pillar_convention` xuống UI/engine.
+3. **`P1-04`:** cho khách vãng lai xem trước `Chân dung / Tử Vi / Bát Tự` không đụng tường đăng nhập ngay sau Trang đầu.
+4. **`P2-01, P2-03, P2-04, P3-01`:** bỏ lặp đoạn Thiên Cơ & ghi chú mượn đối cung Quan Lộc; sửa tràn ngang Mai Hoa `390px`; phủ `loi_hao` Hà Lạc (`48/1.200`); thống nhất tuổi mụ/tuổi dương & typo `"quan-sát"`.

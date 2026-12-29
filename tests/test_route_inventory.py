@@ -32,6 +32,9 @@ import api.topup
 import api.tu_vi_3layer
 import api.tu_vi_routes
 import api.wiki_strata12
+import api.phong_thuy_routes
+import api.nhan_tuong_routes
+import api.thiet_ban_tam_thuc_routes
 from api.main import app
 
 # Mọi router mà api/main.py gắn bằng `app.include_router(...)`.
@@ -43,8 +46,11 @@ _ROUTERS = {
     "gio_sinh": api.gio_sinh.router,
     "cross_paradigm": api.cross_paradigm.router,
     "hoang_cuc": api.hoang_cuc.router,
+    "nhan_tuong_routes": api.nhan_tuong_routes.router,
+    "phong_thuy_routes": api.phong_thuy_routes.router,
     "sync": api.sync.router,
     "thiet_ban": api.thiet_ban.router,
+    "thiet_ban_tam_thuc_routes": api.thiet_ban_tam_thuc_routes.router,
     "topup": api.topup.router,
     "tu_vi_3layer": api.tu_vi_3layer.router,
     "tu_vi_routes": api.tu_vi_routes.router,

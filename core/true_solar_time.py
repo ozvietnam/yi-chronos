@@ -47,8 +47,11 @@ def _norm(s: str) -> str:
     """Lowercase + strip Vietnamese accents for forgiving province lookup."""
     import unicodedata
 
-    s = unicodedata.normalize("NFD", s or "").encode("ascii", "ignore").decode("ascii")
-    return " ".join(s.lower().replace("đ", "d").split())
+    # Phải đổi đ/Đ trước khi bỏ ký tự ngoài ASCII — nếu không Đà Nẵng, Điện Biên,
+    # Đắk Lắk, Đắk Nông, Đồng Nai, Đồng Tháp bị rụng chữ cái đầu và trả về None.
+    s = (s or "").replace("đ", "d").replace("Đ", "D")
+    s = unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode("ascii")
+    return " ".join(s.lower().split())
 
 
 def province_longitude(province: str | None) -> float | None:

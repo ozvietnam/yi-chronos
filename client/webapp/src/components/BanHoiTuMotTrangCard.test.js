@@ -34,7 +34,7 @@ it("hiển thị đúng 3 khối Hội Tụ 1 Trang (đồng thuận, khác bi�
   expect(host.querySelectorAll(".ht1-block").length).toBe(3);
   expect(host.textContent).toContain("1. Điểm đồng thuận");
   expect(host.textContent).toContain("2. Chỗ khác biệt & lý do");
-  expect(host.textContent).toContain("3. 3 hành động thực tế");
+  expect(host.textContent).toContain("3. Ba hành động thực tế");
   expect(host.querySelectorAll(".ht1-block-act li").length).toBe(3);
   expect(host.textContent).toContain("Không tiên tri định mệnh.");
 });
