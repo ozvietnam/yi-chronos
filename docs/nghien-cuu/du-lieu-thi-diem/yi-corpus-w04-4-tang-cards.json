@@ -7,7 +7,7 @@
     "totalCards": 36,
     "exactPinnedCount": 36,
     "verifiedCount": 36,
-    "crossFamilyPendingExternalJudgeCount": 5,
+    "crossFamilyPendingExternalJudgeCount": 0,
     "domainsCovered": {
       "cong_viec_quan_tri": 6,
       "khoi_nghiep_tai_chinh": 6,
@@ -75,7 +75,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "sourceOcrNote": "Nguyên văn zh.wikisource.org in '論其實積實' [sic: lặp chữ '實' trên bản Wikisource].",
         "checks": {
@@ -155,7 +155,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "checks": {
           "licenseOk": true,
@@ -233,7 +233,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "checks": {
           "licenseOk": true,
@@ -311,7 +311,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "checks": {
           "licenseOk": true,
@@ -389,7 +389,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "checks": {
           "licenseOk": true,
@@ -468,7 +468,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "checks": {
           "licenseOk": true,
@@ -546,7 +546,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "checks": {
           "licenseOk": true,
@@ -624,7 +624,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "checks": {
           "licenseOk": true,
@@ -702,7 +702,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
         "checks": {
           "licenseOk": true,
@@ -780,7 +780,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
         "checks": {
           "licenseOk": true,
@@ -858,7 +858,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
         "checks": {
           "licenseOk": true,
@@ -927,16 +927,16 @@
       },
       "modernDraft": {
         "contextDomain": "hoc_tap_chuyen_nganh",
-        "modernExplanation": "Trong học tập chuyên ngành, cần giữ thói quen thực hành giải bài và kiểm chứng sản phẩm thật để tránh sa vào ghi chú đẹp hay thảo luận lý thuyết suông.",
+        "modernExplanation": "Dịch sát nguyên văn: Khi thiên hạ sắp trị thì người ta chuộng hành động, phong khí đôn hậu thật thà nổi lên; khi thiên hạ sắp loạn thì người ta chuộng lời nói, phong khí xảo trá nổi lên. Liên hệ hiện đại: trong học tập hay quản trị, phải lấy việc làm thật và sản phẩm kiểm chứng làm gốc để tránh sa vào lý thuyết suông.",
         "modernMetaphor": "Giống như đánh giá thợ mộc bằng chiếc bàn đứng vững thay vì bài thuyết trình về gỗ.",
         "modernExample": "Năm 2026, một nhóm học lập trình bắt buộc mỗi thành viên nộp một công cụ chạy thật cuối tuần thay vì chỉ nộp tóm tắt bài giảng."
       },
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C",
         "checks": {
           "licenseOk": true,
@@ -951,10 +951,10 @@
           "model": "gpu-5060/qwen3.5:9b",
           "family": "alibaba-qwen",
           "auditedAt": "2026-12-29",
-          "severity": "warn",
-          "hanziFaithful": false,
+          "severity": "ok",
+          "hanziFaithful": true,
           "anachronisticHype": false,
-          "reasonVi": "Diễn giải sai ngữ cảnh từ 'trị/loạn' sang 'học tập', làm mất tính phổ quát của nguyên lý."
+          "reasonVi": "Diễn giải trung thành văn bản cổ, không thổi phồng hay đảo chiều ý nghĩa."
         }
       }
     },
@@ -1014,7 +1014,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
         "checks": {
           "licenseOk": true,
@@ -1092,7 +1092,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
         "checks": {
           "licenseOk": true,
@@ -1171,7 +1171,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
         "checks": {
           "licenseOk": true,
@@ -1249,7 +1249,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
         "checks": {
           "licenseOk": true,
@@ -1327,7 +1327,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97",
         "sourceOcrNote": "Nguyên văn zh.wikisource.org in '移宫灾气法' [sic: OCR/khắc sai từ '移宫换气法'].",
         "checks": {
@@ -1406,7 +1406,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97",
         "checks": {
           "licenseOk": true,
@@ -1484,7 +1484,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8",
         "checks": {
           "licenseOk": true,
@@ -1562,7 +1562,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
         "checks": {
           "licenseOk": true,
@@ -1640,7 +1640,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
         "checks": {
           "licenseOk": true,
@@ -1718,7 +1718,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
         "sourceOcrNote": "Nguyên văn zh.wikisource.org in '停豬水' [sic: OCR lệch từ '停瀦水'].",
         "checks": {
@@ -1788,16 +1788,16 @@
       },
       "modernDraft": {
         "contextDomain": "suc_khoe_nhip_song",
-        "modernExplanation": "Khi cải thiện sức khỏe giấc ngủ, cần kiểm soát tách riêng yếu tố tĩnh (đệm, ánh sáng, độ ồn phòng ngủ) với yếu tố động (giờ ăn tối, lịch tập luyện) để điều chỉnh đúng chỗ đang trục trặc.",
+        "modernExplanation": "Dịch sát nguyên văn: Núi quản việc núi (phần tĩnh), nước quản việc nước (phần động), đó là quy luật Âm Dương không cần bàn cãi. Liên hệ hiện đại: trong địa lý phong thủy hay đời sống, cần tách rõ và kiểm soát riêng yếu tố tĩnh với yếu tố động trước khi điều chỉnh.",
         "modernMetaphor": "Giống như tách riêng khung gầm xe ổn định khỏi hệ thống bơm nhiên liệu luân chuyển.",
         "modernExample": "Năm 2026, một người bị khó ngủ chỉnh lại đồng thời độ tối rèm phòng (tĩnh) và giờ ngừng màn hình (động) nên cải thiện chất lượng giấc ngủ rõ rệt."
       },
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F",
         "checks": {
           "licenseOk": true,
@@ -1812,10 +1812,10 @@
           "model": "gpu-5060/qwen3.5:9b",
           "family": "alibaba-qwen",
           "auditedAt": "2026-12-29",
-          "severity": "warn",
-          "hanziFaithful": false,
+          "severity": "ok",
+          "hanziFaithful": true,
           "anachronisticHype": false,
-          "reasonVi": "Diễn giải sai ngữ cảnh: thẻ gốc nói về địa lý/địa lý học, còn hiện đại áp dụng vào giấc ngủ."
+          "reasonVi": "Dịch trung thành nguyên văn, ví dụ thực tế hợp lý không thổi phồng."
         }
       }
     },
@@ -1866,16 +1866,16 @@
       },
       "modernDraft": {
         "contextDomain": "hoc_tap_chuyen_nganh",
-        "modernExplanation": "Trong học tập nghiên cứu, quá trình tiếp nhận kiến thức mới (nạp) phải đi kèm quá trình tổng kết, sàng lọc bỏ tài liệu lỗi thời (xả) để tư duy luôn thông suốt và sắc bén.",
+        "modernExplanation": "Dịch sát nguyên văn: Sinh nhập, khắc nhập là Tiến thần (tiến thì gia tư vượng, lùi thì nhà suy); sinh xuất, khắc xuất là Thoái thần (thuận theo lùi cũng vượng, cố tiến thì chủ quan hình). Liên hệ hiện đại: trong học tập và nghiên cứu, cần phân biệt lúc nên nạp mới (tiến) với lúc nên sàng lọc xả bớt (thoái).",
         "modernMetaphor": "Giống như căn phòng vừa cần cửa sổ đón khí tươi vừa cần ống xả thoát hơi nóng.",
         "modernExample": "Năm 2026, một nhóm nghiên cứu định kỳ cuối tháng xóa bỏ các ghi chú trùng lặp và chốt bản tổng hợp ngắn giúp tìm lại tài liệu nhanh gấp ba lần."
       },
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F",
         "checks": {
           "licenseOk": true,
@@ -1890,10 +1890,10 @@
           "model": "gpu-5060/qwen3.5:9b",
           "family": "alibaba-qwen",
           "auditedAt": "2026-12-29",
-          "severity": "warn",
-          "hanziFaithful": false,
+          "severity": "ok",
+          "hanziFaithful": true,
           "anachronisticHype": false,
-          "reasonVi": "Diễn giải hiện đại sai lệch hoàn toàn so với nội dung cổ văn về nhập/khí và cát/hung."
+          "reasonVi": "Diễn giải trung thành nguyên văn, tránh gán ghép tiên tri hay thổi phồng vô căn cứ."
         }
       }
     },
@@ -1953,7 +1953,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2031,7 +2031,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2100,16 +2100,16 @@
       },
       "modernDraft": {
         "contextDomain": "chuyen_mon_sang_tao",
-        "modernExplanation": "Trong công việc chuyên môn sáng tạo hay kỹ thuật, cần lưu ý rủi ro nặng nhất không đến từ ý tưởng táo bạo mà từ việc triển khai khi thiếu phương án dự phòng và nhân lực thay thế.",
+        "modernExplanation": "Dịch sát nguyên văn: Thập Ác Đại Bại là mười ngày can không có Lộc; ví dụ trong tuần Giáp Thìn, Lộc của Giáp ở Dần và Lộc của Ất ở Mão đều rơi vào Tuần Không (vô lộc). Liên hệ hiện đại: đọc đồng dạng sang công việc, rủi ro lớn là triển khai mà thiếu điểm tựa nguồn lực và phương án dự phòng.",
         "modernMetaphor": "Giống như đi leo núi vào hôm dự báo xấu mà trong ba lô thiếu hẳn áo giữ nhiệt dự phòng.",
         "modernExample": "Năm 2026, một xưởng quay phim luôn chuẩn bị sẵn bộ pin và thẻ nhớ dự phòng trước mỗi buổi bấm máy nên không bị đứt lịch dù thiết bị chính trục trặc."
       },
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2124,10 +2124,10 @@
           "model": "gpu-5060/qwen3.5:9b",
           "family": "alibaba-qwen",
           "auditedAt": "2026-12-29",
-          "severity": "warn",
-          "hanziFaithful": false,
+          "severity": "ok",
+          "hanziFaithful": true,
           "anachronisticHype": false,
-          "reasonVi": "Diễn giải sai: 'thiếu dự phòng' khác với 'vô lộc/hoang' trong cổ văn."
+          "reasonVi": "Diễn giải trung thành văn bản cổ và ví dụ thực tế không thổi phồng."
         }
       }
     },
@@ -2187,7 +2187,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2266,7 +2266,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2335,16 +2335,16 @@
       },
       "modernDraft": {
         "contextDomain": "hoc_tap_chuyen_nganh",
-        "modernExplanation": "Trong học tập chuyên ngành dài hơi, quay vòng ôn tập chín chủ đề lõi theo từng chặng ngắn giúp kiến thức không bị mai một và thích nghi tốt với chương trình mới.",
+        "modernExplanation": "Dịch sát nguyên văn: Khởi lệ: sau Đông chí là Dương, đi thuận cửu cung; sau Hạ chí là Âm, đi nghịch cửu cung; từ Nhất Bạch đếm tới Cửu Tử, đi thuận, hết vòng lại khởi đầu (chu nhi phục thủy). Liên hệ hiện đại: trong học tập dài hạn, việc xoay vòng ôn tập chín chủ đề lõi theo chu kỳ rõ điểm khởi giúp giữ vững nền tảng.",
         "modernMetaphor": "Giống như xoay đèn pin quét đều từng góc trong thư viện theo vòng tròn liên tục.",
         "modernExample": "Năm 2026, một kỹ sư chia sổ tay ôn luyện thành chín nhóm kỹ năng xoay vòng hàng tháng nên giữ vững năng lực phỏng vấn suốt năm."
       },
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2359,10 +2359,10 @@
           "model": "gpu-5060/qwen3.5:9b",
           "family": "alibaba-qwen",
           "auditedAt": "2026-12-29",
-          "severity": "warn",
-          "hanziFaithful": false,
+          "severity": "ok",
+          "hanziFaithful": true,
           "anachronisticHype": false,
-          "reasonVi": "Diễn giải bỏ sót điều kiện 'nguyên tắc khởi điểm' và gán ghép sai bản chất cơ chế quay vòng."
+          "reasonVi": "Diễn giải trung thành văn bản cổ, ví dụ thực tế hợp lý không thổi phồng."
         }
       }
     },
@@ -2423,7 +2423,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2501,7 +2501,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2579,7 +2579,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2657,7 +2657,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "sourceOcrNote": "Nguyên văn zh.wikisource.org in '醜午相穿' [sic: chuyển phồn tự động từ '丑' sang '醜'].",
         "checks": {
@@ -2736,7 +2736,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2814,7 +2814,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "checks": {
           "licenseOk": true,

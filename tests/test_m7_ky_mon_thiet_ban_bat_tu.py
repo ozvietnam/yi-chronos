@@ -102,6 +102,15 @@ def test_ky_mon_personal_reading_zero_1988_leak_over_200_charts():
     dv = next(ins for ins in out if ins["id"] == "dai_van_cycle")
     assert "1995" in dv["dam_lien_quote"]
 
+    # Giá trị con không phải dict trong cross_context không được gây AttributeError.
+    out_bad = interpret_personal_chart(
+        sample_state,
+        birth_year=1995,
+        cross_context={"tu_vi": "invalid", "bat_tu": ["bad"], "kinh_dich": 123},
+    )
+    bad_ids = {ins["id"] for ins in out_bad}
+    assert not ({"cross_ref_tu_vi", "cross_ref_bat_tu", "cross_ref_kinh_dich"} & bad_ids)
+
 
 # ─── 2. Thiết Bản: Lập Xuân, kao_khac 60/60 Phục Thần & age_mark_alignment ───
 
@@ -154,6 +163,11 @@ def test_tra_dieu_van_handles_wiki_db_without_tabular_verses(monkeypatch, tmp_pa
     assert res["cha"]["dieu_van_corpus"] is None
     assert res["me"]["dieu_van_corpus"] is None
 
+    from engine.thiet_ban import nguyen_hoi_van_the as nhvt
+    monkeypatch.setattr(lap_so, "tra_dieu_van", lambda so, **kw: {"so": so, "zh": "mock", "vi": "giả", "nguon": "mock"})
+    out_nhvt = nhvt.nguyen_hoi_van_the("1990-06-15T10:00:00")
+    assert out_nhvt["dieu_van_nguyen_hoi"][0]["dieu_van"] == "mock"
+
 
 # ─── 3. Bát Tự & Hà Lạc: ADR-0040 starting_age, gieo_duyen, bệnh-thuốc, Bảng 16 ───
 
@@ -164,10 +178,13 @@ def test_starting_age_uses_doi_gio_adr0040():
     assert "doi_gio.gio_chuan" in src
     assert "doi_gio.mui_dung" in src
 
-    # 1944-06-15 VN chạy sớm 1 giờ: giờ giấy 07:30 == giờ chuẩn 06:30 UTC+7
+    # 1944-06-15 VN chạy sớm 1 giờ; ngoài 1947–1975 doi_gio.mui_dung ép Etc/GMT-7 về Asia/Ho_Chi_Minh nên cả hai đều lùi 1h
     r_giay = starting_age.compute_starting_age(datetime(1944, 6, 15, 7, 30), +1)
-    r_bay = starting_age.compute_starting_age(datetime(1944, 6, 15, 6, 30), +1, timezone="Etc/GMT-7")
-    assert r_giay["starting_age"] == r_bay["starting_age"]
+    r_bay = starting_age.compute_starting_age(datetime(1944, 6, 15, 7, 30), +1, timezone="Etc/GMT-7")
+    r_bkk = starting_age.compute_starting_age(datetime(1944, 6, 15, 6, 30), +1, timezone="Asia/Bangkok")
+    assert r_giay["starting_age"] == r_bay["starting_age"] == r_bkk["starting_age"]
+    assert r_giay["distance_days"] == pytest.approx(r_bay["distance_days"], abs=1e-6)
+    assert r_giay["distance_days"] == pytest.approx(r_bkk["distance_days"], abs=1e-6)
 
 
 def test_gieo_duyen_space_format_lap_xuan_ambiguity_and_trung_cung_mode():

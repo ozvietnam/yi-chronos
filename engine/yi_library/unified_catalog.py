@@ -569,6 +569,20 @@ def _catalog_dedup_key(book: dict[str, Any]) -> str:
     return f"book_id:{_norm_catalog_key(book.get('book_id'))}"
 
 
+def _catalog_match_keys(book: dict[str, Any]) -> list[str]:
+    """Trả các khóa khử trùng hợp lệ (không rỗng) để gộp chéo cả `source_pdf`, `canonical_slug`, `hanzi_title`."""
+    keys: list[str] = []
+    for field in ("canonical_slug", "hanzi_title", "title_zh", "source_pdf", "title_vi", "title"):
+        norm = _norm_catalog_key(book.get(field))
+        if norm:
+            # Gộp chéo các tên sách tiếng Hán giống nhau dù nằm ở `hanzi_title` hay `title_zh`.
+            group_field = "hanzi_title" if field in ("hanzi_title", "title_zh") else field
+            keys.append(f"{group_field}:{norm}")
+    if not keys:
+        keys.append(f"book_id:{_norm_catalog_key(book.get('book_id'))}")
+    return keys
+
+
 def _catalog_priority(book: dict[str, Any]) -> tuple[int, int, int, str]:
     rank = book.get("source_quality_rank")
     if not isinstance(rank, int):
@@ -580,30 +594,63 @@ def _catalog_priority(book: dict[str, Any]) -> tuple[int, int, int, str]:
 
 
 def deduplicate_book_catalog(books: list[dict[str, Any]]) -> dict[str, Any]:
-    """Khử trùng tất định danh mục sách mà vẫn giữ nguyên `aliases` & `merged_from` để không gãy đường đọc cũ.
+    """Khử trùng tất định danh mục sách (kể cả gộp chéo `source_pdf`), giữ nguyên `aliases` & `merged_from`.
 
     Ưu tiên giữ bản có chất lượng trích chữ cao nhất (`lop_chu > markitdown > ocr+gemma`),
     sau đó tới số ký tự / số trang lớn nhất. Không làm thay đổi đầu vào gốc.
     """
-    groups: dict[str, list[dict[str, Any]]] = {}
-    order: list[str] = []
+    items: list[dict[str, Any]] = [copy.deepcopy(raw) for raw in books if isinstance(raw, dict)]
+    n = len(items)
+    parent = list(range(n))
 
-    for raw in books:
-        if not isinstance(raw, dict):
-            continue
-        item = copy.deepcopy(raw)
-        key = _catalog_dedup_key(item)
-        if key not in groups:
-            groups[key] = []
-            order.append(key)
-        groups[key].append(item)
+    def _find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def _union(a: int, b: int) -> None:
+        ra, rb = _find(a), _find(b)
+        if ra != rb:
+            if ra < rb:
+                parent[rb] = ra
+            else:
+                parent[ra] = rb
+
+    seen_strong: dict[str, int] = {}
+    seen_fallback: dict[str, int] = {}
+    for idx, item in enumerate(items):
+        primary_key = _catalog_dedup_key(item)
+        if not primary_key.endswith(":"):
+            if primary_key in seen_fallback:
+                _union(seen_fallback[primary_key], idx)
+            else:
+                seen_fallback[primary_key] = idx
+        for k in _catalog_match_keys(item):
+            if k.endswith(":"):
+                continue
+            if k.startswith(("canonical_slug:", "hanzi_title:", "source_pdf:", "book_id:")):
+                if k in seen_strong:
+                    _union(seen_strong[k], idx)
+                else:
+                    seen_strong[k] = idx
+
+    groups: dict[int, list[dict[str, Any]]] = {}
+    order: list[int] = []
+    for idx, item in enumerate(items):
+        root = _find(idx)
+        if root not in groups:
+            groups[root] = []
+            order.append(root)
+        groups[root].append(item)
 
     deduped: list[dict[str, Any]] = []
     merged_groups: list[dict[str, Any]] = []
     duplicates_removed = 0
 
-    for key in order:
-        bucket = groups[key]
+    for root in order:
+        bucket = groups[root]
+        key = _catalog_dedup_key(bucket[0])
         if len(bucket) == 1:
             single = bucket[0]
             single.setdefault("aliases", [])

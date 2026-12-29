@@ -30,7 +30,7 @@ def test_unified_catalog_loads_w04_and_deduplicates_deterministically(tmp_path: 
         {"book_id": "tv-ocr", "title_vi": "Tử Vi Toàn Thư", "hanzi_title": "紫微斗數全書", "extractor": "ocr+gemma", "chars": 1000},
         {"book_id": "tv-clean", "title_vi": "Tử Vi Toàn Thư", "hanzi_title": "紫微斗數全書", "extractor": "lop_chu", "chars": 8000},
         {"book_id": "bt-dup-1", "title_vi": "Tứ Trụ", "source_pdf": "books/tu-tru.pdf", "extractor": "markitdown", "chars": 5000},
-        {"book_id": "bt-dup-2", "title_vi": "Tứ Trụ Bản Cũ", "source_pdf": "books/tu-tru.pdf", "extractor": "markitdown", "chars": 3000},
+        {"book_id": "bt-dup-2", "title_vi": "Tứ Trụ Bản Cũ", "canonical_slug": "tu-tru-cu", "source_pdf": "books/tu-tru.pdf", "extractor": "markitdown", "chars": 3000},
         {"book_id": "mh-unique", "title_vi": "Mai Hoa", "extractor": "markitdown", "chars": 2000},
     ]
     res = unified_catalog.deduplicate_book_catalog(sample_books)
@@ -41,6 +41,19 @@ def test_unified_catalog_loads_w04_and_deduplicates_deterministically(tmp_path: 
     assert "tv-clean" in by_id and by_id["tv-clean"]["aliases"] == ["tv-ocr"]
     assert "bt-dup-1" in by_id and by_id["bt-dup-1"]["aliases"] == ["bt-dup-2"]
     assert "mh-unique" in by_id
+
+    # Hồi quy P2: b0 có canonical_slug không được chặn b1/b2 cùng fallback title_vi gộp nhau; bản ghi rỗng không gộp chung.
+    edge_books = [
+        {"book_id": "b0", "canonical_slug": "slug-a", "title_vi": "Kinh Dịch"},
+        {"book_id": "b1", "title_vi": "Kinh Dịch", "chars": 500},
+        {"book_id": "b2", "title_vi": "Kinh Dịch", "chars": 900},
+        {"book_id": "", "title_vi": ""},
+        {"book_id": "   ", "title_vi": ""},
+    ]
+    edge_res = unified_catalog.deduplicate_book_catalog(edge_books)
+    assert edge_res["dedup_count"] == 4
+    edge_ids = {b["book_id"]: b for b in edge_res["books"]}
+    assert "b0" in edge_ids and "b2" in edge_ids and edge_ids["b2"]["aliases"] == ["b1"]
 
     store = BooksStore(project_root=tmp_path)
     store.add_book(book_id="a1", title_vi="Trích Thiên Tủy", hanzi_title="滴天髓", page_count=100)

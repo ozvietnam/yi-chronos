@@ -7,7 +7,7 @@
     "totalCards": 36,
     "exactPinnedCount": 36,
     "verifiedCount": 36,
-    "crossFamilyPendingExternalJudgeCount": 2,
+    "crossFamilyPendingExternalJudgeCount": 0,
     "domainsCovered": {
       "cong_viec_quan_tri": 6,
       "khoi_nghiep_tai_chinh": 6,
@@ -971,15 +971,15 @@
       },
       "modernDraft": {
         "contextDomain": "hoc_tap_chuyen_nganh",
-        "modernExplanation": "Học rất nhiều kỹ năng nhưng ít hoàn tất đến mức làm chủ thường bắt nguồn từ tâm lý nóng vội và đổi hướng đột ngột khi gặp đoạn khó; cần kiểm soát lộ trình bằng mục tiêu hoàn thành cụ thể và giữ tinh thần cầu thị thay vì sa vào tranh cãi thủ tục.",
+        "modernExplanation": "Dịch sát nguyên văn: Học nhiều mà ít thành là do Kình Dương gặp Kiếp Sát; tính thích tranh tụng là vì Thái Tuế gặp Quan Phù. Liên hệ hiện đại: tránh ôm đồm nóng vội và sa đà tranh cãi thủ tục; nên khoá từng mục tiêu hoàn thành cụ thể.",
         "modernMetaphor": "Giống người đào mười cái giếng nông cùng lúc rồi bỏ dở giữa chừng thay vì khoan sâu một mạch nước dùng được lâu dài.",
         "modernExample": "Một lập trình viên chuyển ngành năm 2026 từng đăng ký sáu khóa học trực tuyến nhưng không xong khóa nào đã chủ động dừng mua khóa mới, khóa lịch 90 ngày chỉ hoàn thiện duy nhất một dự án thực tế có bài kiểm thử đầy đủ để chứng minh năng lực."
       },
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD",
         "checks": {
           "licenseOk": true,
@@ -994,10 +994,10 @@
           "model": "gpu-5060/qwen3.5:9b",
           "family": "alibaba-qwen",
           "auditedAt": "2026-12-29",
-          "severity": "warn",
-          "hanziFaithful": false,
+          "severity": "ok",
+          "hanziFaithful": true,
           "anachronisticHype": false,
-          "reasonVi": "Diễn giải bỏ mất yếu tố 'Thiên Hình' và 'Quan Phù', chỉ tập trung vào tâm lý cá nhân."
+          "reasonVi": "Dịch trung thành nghĩa cổ văn, không đảo chiều hay thổi phồng vô căn cứ."
         }
       }
     },
@@ -2299,15 +2299,15 @@
       },
       "modernDraft": {
         "contextDomain": "chuyen_mon_sang_tao",
-        "modernExplanation": "Tư duy phản biện mạnh mẽ trong sáng tạo sản phẩm có thể gây xung đột nếu chỉ tập trung phê phán khuôn khổ hiện có, nhưng khi được dẫn thẳng vào kết quả đo lường thực tế cho khách hàng sẽ tự thuyết phục và nâng chuẩn chung của tổ chức.",
+        "modernExplanation": "Dịch sát nguyên văn: Nếu gặp Thương Quan thì cần thấy Tài là tốt, bởi vì Tài có thể sinh Quan. Liên hệ hiện đại: tư duy phản biện sắc bén chỉ thực sự thuyết phục và nâng chuẩn tổ chức khi dẫn ra giá trị và lợi ích thực tế (Tài).",
         "modernMetaphor": "Như bản thiết kế kiến trúc táo bạo đi kèm mô phỏng tối ưu chi phí vận hành rõ ràng, khiến hội đồng thẩm định chuyển từ dè dặt sang ủng hộ.",
         "modernExample": "Kỹ sư sản phẩm năm 2026 không tranh cãi lý thuyết với bộ phận tuân thủ về kiến trúc cũ, mà xây bản thử nghiệm chạy trên nhóm dữ liệu mẫu chứng minh giảm 40 phần trăm lỗi xử lý rồi mới đề xuất cập nhật tiêu chuẩn kỹ thuật."
       },
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3",
         "checks": {
           "licenseOk": true,
@@ -2322,10 +2322,10 @@
           "model": "gpu-5060/qwen3.5:9b",
           "family": "alibaba-qwen",
           "auditedAt": "2026-12-29",
-          "severity": "warn",
-          "hanziFaithful": false,
+          "severity": "ok",
+          "hanziFaithful": true,
           "anachronisticHype": false,
-          "reasonVi": "Diễn giải hiện đại sai lệch: 'cần thấy tài' (cần lợi ích) bị thay thế bằng 'kết quả đo lường', không trung thành với cổ văn."
+          "reasonVi": "Diễn giải trung thành văn bản cổ và tránh gán ghép tiên tri vô căn cứ."
         }
       }
     },

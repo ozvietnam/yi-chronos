@@ -19,8 +19,6 @@ KHÔNG bói; 基本数 chốt cuối qua 考刻 (đối chiếu đời) — base
 """
 from __future__ import annotations
 
-from engine.thiet_ban.lap_so import tra_dieu_van
-
 
 def _dao(n: int) -> int:
     """ĐẢO 十位↔个位 của số 2 chữ. 15→51, 11→11, 10→1."""
@@ -71,6 +69,7 @@ def nguyen_hoi_van_the(birth_dt: str, timezone: str = "Asia/Ho_Chi_Minh") -> dic
     nguyen, hoi, van, the = s["nguyen"], s["hoi"], s["van"], s["the"]
 
     def pack(sos):
+        from engine.thiet_ban.lap_so import tra_dieu_van
         out = []
         for s in sos:
             v = tra_dieu_van(s, prefer_tujie=True) or {}
