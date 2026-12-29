@@ -30,7 +30,7 @@ lối **đọc đồng dạng, không đoán vận** (Iron Rules #4/#6/#8/#9). C
 ### 4) CUỐI phiên — CẬP NHẬT bản đồ (bắt buộc — phần hay bị quên nhất)
 1. `docs/roadmap.md`: tick việc xong, thêm việc mới, dời "mốc hiện tại".
 2. `docs/activeContext.md`: *"phiên này làm gì · dừng ở đâu · việc tiếp theo"*.
-3. Commit trên nhánh + Pull Request. **Mọi đẩy lên `main` đều deploy thật** (trừ docs/, *.md, .gitignore, data/published/).
+3. Commit trên nhánh + Pull Request. **Sau khi gộp `main` và đợi dựng xong image GHCR (`ADR-0026`), BẮT BUỘC đưa thẳng lên máy chủ `kinhdich.online` + kiểm sống (API & trình duyệt) rồi mới báo cáo CEO** — CEO không review code hộ (luật 2026-12-29).
 
 ---
 
