@@ -1,0 +1,357 @@
+{
+  "meta": {
+    "date": "2026-12-29",
+    "scope": [
+      "dai_luc_nham",
+      "thai_at",
+      "thiet_ban"
+    ],
+    "license_spdx": "PUBLIC-DOMAIN"
+  },
+  "dai_luc_nham": {
+    "khoa_720_hoi": {
+      "nguyet_tuong": "Hợi",
+      "total_khoa": 720,
+      "tong_mon_counts": {
+        "Tặc Khắc (Trọng Thẩm)": 218,
+        "Tặc Khắc (Nguyên Thủ)": 119,
+        "Tỷ Dụng": 81,
+        "Thiệp Hại": 76,
+        "Dao Khắc": 72,
+        "Phản Ngâm": 60,
+        "Phục Ngâm": 60,
+        "Mão Tinh": 16,
+        "Biệt Trách": 9,
+        "Bát Chuyên": 9
+      },
+      "tong_mon_distinct": 10,
+      "so_truyen_branch_counts": {
+        "Tý": 66,
+        "Sửu": 54,
+        "Dần": 66,
+        "Mão": 58,
+        "Thìn": 56,
+        "Tỵ": 87,
+        "Ngọ": 59,
+        "Mùi": 46,
+        "Thân": 59,
+        "Dậu": 50,
+        "Tuất": 51,
+        "Hợi": 68
+      },
+      "phuc_ngam_count": 60,
+      "phan_ngam_count": 60
+    },
+    "toan_khong_gian_8640": {
+      "total_charts": 8640,
+      "unique_4khoa_3truyen_patterns": 621,
+      "khoa_space_60x12_offset": 720,
+      "tong_mon_counts": {
+        "Tặc Khắc (Trọng Thẩm)": 2616,
+        "Tặc Khắc (Nguyên Thủ)": 1428,
+        "Tỷ Dụng": 972,
+        "Thiệp Hại": 912,
+        "Dao Khắc": 864,
+        "Phục Ngâm": 720,
+        "Phản Ngâm": 720,
+        "Mão Tinh": 192,
+        "Biệt Trách": 108,
+        "Bát Chuyên": 108
+      },
+      "tong_mon_distinct": 10,
+      "quy_nhan_direction_counts": {
+        "nghịch": 4320,
+        "thuận": 4320
+      }
+    },
+    "sample_2026_12_29_20h": {
+      "inputs": {
+        "day_ganzhi": "Đinh Sửu",
+        "day_stem": "Đinh",
+        "day_branch": "Sửu",
+        "hour_branch": "Tuất",
+        "nguyet_tuong": "Sửu",
+        "nguyet_tuong_name": "Đại Cát (大吉 · Đông Chí)",
+        "is_day": false,
+        "offset_mod12": 3,
+        "datetime_local": "2026-12-29T20:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "solar_longitude_deg": 277.82
+      },
+      "tuan_khong": [
+        "Dậu",
+        "Thân"
+      ],
+      "quy_nhan": {
+        "thien_ban": "Dậu",
+        "dia_ban": "Ngọ",
+        "chieu": "nghịch"
+      },
+      "tong_mon": "Mão Tinh",
+      "tong_mon_trace": "Tứ khóa đủ & vô khắc — Can âm nhìn Dậu dưới Địa bàn.",
+      "tu_khoa": [
+        {
+          "khoa": 1,
+          "nhan": "Thiên/Can (Đinh)",
+          "duoi": "Mùi",
+          "tren": "Tuất",
+          "thien_tuong": "Thiên Hậu",
+          "quan_he": "none"
+        },
+        {
+          "khoa": 2,
+          "nhan": "Can Thượng",
+          "duoi": "Tuất",
+          "tren": "Sửu",
+          "thien_tuong": "Thái Thường",
+          "quan_he": "none"
+        },
+        {
+          "khoa": 3,
+          "nhan": "Chi (Sửu)",
+          "duoi": "Sửu",
+          "tren": "Thìn",
+          "thien_tuong": "Thanh Long",
+          "quan_he": "none"
+        },
+        {
+          "khoa": 4,
+          "nhan": "Chi Thượng",
+          "duoi": "Thìn",
+          "tren": "Mùi",
+          "thien_tuong": "Chu Tước",
+          "quan_he": "none"
+        }
+      ],
+      "tam_truyen": [
+        {
+          "bac": "Sơ Truyền",
+          "chi": "Ngọ",
+          "ngu_hanh": "Hỏa",
+          "luc_than": "Huynh Đệ",
+          "thien_tuong": "Lục Hợp",
+          "is_tuan_khong": false
+        },
+        {
+          "bac": "Trung Truyền",
+          "chi": "Tuất",
+          "ngu_hanh": "Thổ",
+          "luc_than": "Tử Tôn",
+          "thien_tuong": "Thiên Hậu",
+          "is_tuan_khong": false
+        },
+        {
+          "bac": "Mạt Truyền",
+          "chi": "Thìn",
+          "ngu_hanh": "Thổ",
+          "luc_than": "Tử Tôn",
+          "thien_tuong": "Thanh Long",
+          "is_tuan_khong": false
+        }
+      ],
+      "ban_12": [
+        {
+          "dia_ban": "Tý",
+          "dia_zh": "子",
+          "thien_ban": "Mão",
+          "thien_zh": "卯",
+          "thien_tuong": "Thiên Không",
+          "is_tuan_khong": false
+        },
+        {
+          "dia_ban": "Sửu",
+          "dia_zh": "丑",
+          "thien_ban": "Thìn",
+          "thien_zh": "辰",
+          "thien_tuong": "Thanh Long",
+          "is_tuan_khong": false
+        },
+        {
+          "dia_ban": "Dần",
+          "dia_zh": "寅",
+          "thien_ban": "Tỵ",
+          "thien_zh": "巳",
+          "thien_tuong": "Câu Trận",
+          "is_tuan_khong": false
+        },
+        {
+          "dia_ban": "Mão",
+          "dia_zh": "卯",
+          "thien_ban": "Ngọ",
+          "thien_zh": "午",
+          "thien_tuong": "Lục Hợp",
+          "is_tuan_khong": false
+        },
+        {
+          "dia_ban": "Thìn",
+          "dia_zh": "辰",
+          "thien_ban": "Mùi",
+          "thien_zh": "未",
+          "thien_tuong": "Chu Tước",
+          "is_tuan_khong": false
+        },
+        {
+          "dia_ban": "Tỵ",
+          "dia_zh": "巳",
+          "thien_ban": "Thân",
+          "thien_zh": "申",
+          "thien_tuong": "Đằng Xà",
+          "is_tuan_khong": true
+        },
+        {
+          "dia_ban": "Ngọ",
+          "dia_zh": "午",
+          "thien_ban": "Dậu",
+          "thien_zh": "酉",
+          "thien_tuong": "Quý Nhân",
+          "is_tuan_khong": true
+        },
+        {
+          "dia_ban": "Mùi",
+          "dia_zh": "未",
+          "thien_ban": "Tuất",
+          "thien_zh": "戌",
+          "thien_tuong": "Thiên Hậu",
+          "is_tuan_khong": false
+        },
+        {
+          "dia_ban": "Thân",
+          "dia_zh": "申",
+          "thien_ban": "Hợi",
+          "thien_zh": "亥",
+          "thien_tuong": "Thái Âm",
+          "is_tuan_khong": false
+        },
+        {
+          "dia_ban": "Dậu",
+          "dia_zh": "酉",
+          "thien_ban": "Tý",
+          "thien_zh": "子",
+          "thien_tuong": "Huyền Vũ",
+          "is_tuan_khong": false
+        },
+        {
+          "dia_ban": "Tuất",
+          "dia_zh": "戌",
+          "thien_ban": "Sửu",
+          "thien_zh": "丑",
+          "thien_tuong": "Thái Thường",
+          "is_tuan_khong": false
+        },
+        {
+          "dia_ban": "Hợi",
+          "dia_zh": "亥",
+          "thien_ban": "Dần",
+          "thien_zh": "寅",
+          "thien_tuong": "Bạch Hổ",
+          "is_tuan_khong": false
+        }
+      ],
+      "source": {
+        "title_vi": "Lục Nhâm Đại Toàn (六壬大全 — Tứ Khố Toàn Thư)",
+        "license_spdx": "PUBLIC-DOMAIN",
+        "epistemic_note": "Cấu trúc toán học cổ điển mod 12 / mod 60 phục vụ khảo cứu lịch pháp và đối chiếu Tam Thức; không phải công cụ dự báo số phận."
+      }
+    }
+  },
+  "thai_at": {
+    "cycle_360_1864_2223": {
+      "start_year": 1864,
+      "end_year": 2223,
+      "total_years": 360,
+      "distinct_cuc_72": 72,
+      "distinct_hoa_giap_60": 60,
+      "palace_counts_excluding_5": {
+        "1": 45,
+        "2": 45,
+        "3": 45,
+        "4": 45,
+        "6": 45,
+        "7": 45,
+        "8": 45,
+        "9": 45
+      },
+      "center_palace_5_never_visited": true,
+      "balanced_45_years_per_palace": true,
+      "nguyen_5_counts": {
+        "Mậu Tý Nguyên": 72,
+        "Canh Tý Nguyên": 72,
+        "Nhâm Tý Nguyên": 72,
+        "Giáp Tý Nguyên": 72,
+        "Bính Tý Nguyên": 72
+      },
+      "period_72_exact": true,
+      "period_24_exact": true,
+      "period_360_sync_with_60_hoa_giap": true,
+      "chu_toan_min_max": [
+        3,
+        24
+      ],
+      "khach_toan_min_max": [
+        5,
+        20
+      ]
+    },
+    "sample_2026": {
+      "year_ce": 2026,
+      "can_chi_nam": "Bính Ngọ",
+      "tich_nien": 10155943,
+      "don_loai": "Dương Độn (Niên Gia dùng toàn 72 cục Dương Độn; Dương/Âm 2 nửa năm dành cho Nhật/Thời Gia)",
+      "ky_nguyen_360_pos": 343,
+      "nguyen_5": "Nhâm Tý Nguyên",
+      "cuc_72": 55,
+      "cycle_24_pos": 7,
+      "thai_at": {
+        "cung": 3,
+        "nam_trong_cung": 1,
+        "ten": "Cấn (艮)",
+        "huong": "Đông Bắc",
+        "hanh": "Thổ"
+      },
+      "van_xuong": {
+        "than": "Thân",
+        "cung": 7
+      },
+      "ke_than": {
+        "than": "Thân",
+        "cung": 7
+      },
+      "thuy_kich": {
+        "than": "Khôn",
+        "cung": 7
+      },
+      "toan_so": {
+        "chu_toan": 12,
+        "chu_loai": "Đoản toán (nhịp trung bình)",
+        "khach_toan": 11,
+        "khach_loai": "Đoản toán (nhịp trung bình)",
+        "dinh_toan": 23,
+        "tuong_quan": "Chủ > Khách"
+      },
+      "source": {
+        "title_vi": "Thái Ất Kim Kính Thức Kinh (太乙金鏡式經 — Tứ Khố Toàn Thư)",
+        "license_spdx": "PUBLIC-DOMAIN",
+        "epistemic_note": "Phép đếm chu kỳ đồng hồ lịch pháp (mod 24, 72, 360) của cổ nhân dùng khảo cứu Tam Thức; tuyệt đối không phán định cát hung quốc gia hay cá nhân."
+      }
+    }
+  },
+  "thiet_ban": {
+    "khao_khac_60_hoa_giap": {
+      "total": 60,
+      "hien": 48,
+      "phuc_than": 12,
+      "missing": 0,
+      "coverage_pct": 100.0,
+      "so_khac_8x12": 96,
+      "tieu_khac_10x12": 120
+    },
+    "corpus_dieu_van": {
+      "db_present": true,
+      "tong_dieu_van": 18767,
+      "chi_tiet": {
+        "thiet-ban-than-so": 12009,
+        "thiet-ban-than-so-tujie": 6758
+      }
+    }
+  }
+}

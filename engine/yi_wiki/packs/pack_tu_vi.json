@@ -2659,6 +2659,507 @@
         ]
       },
       "status": "published"
+    },
+    {
+      "slug": "tu-vi-hoa-linh-tam-phai-da-thanh",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Ba lối an Hỏa–Linh và cách giải mã câu đồng cung",
+      "title_zh": "紫微斗數全書・火鈴二星異同",
+      "cts_urn": "urn:yi:wikisource:tuvidauso-zh:p2:69",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "KHAC_TA",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "火星鈴星，各家起例不同，順逆數時而異。",
+      "summary_vi": "Đối chiếu 1.440 tổ hợp (năm × giờ × giới): Hỏa Tinh và Linh Tinh đồng cung đạt 0/1.440 ở Trung Châu (đếm thuận) và Toàn Thư Q2 tr.69 (không đếm giờ), nhưng xuất hiện đúng 120/1.440 (8,33%) theo lối đa số sách Việt (đếm ngược chiều). Lệch trạng thái Tham–Hỏa / Tham–Linh đạt 13,15%–28,33% trên 518.400 lá.",
+      "source_note_vi": "Tổng hợp từ data/tu_vi/hoa_linh_phai.py và docs/nghien-cuu-tu-vi/05 (TN17), PUBLIC-DOMAIN, giữ đa thanh theo ADR-0002.",
+      "author_context": {
+        "era_vi": "Minh – hiện đại (đối chiếu Toàn Thư Q2 tr.69, Trung Châu, Tân Biên)",
+        "authors_vi": "Tiền nhân Toàn Thư · Vương Đình Chi · Vân Đằng Thái Thứ Lang",
+        "foundational_axioms_vi": "Không có duy nhất một công thức an Hỏa–Linh chung cho mọi phái.",
+        "polemical_target_vi": "Chặn việc kết luận vội câu toan_thu_q3:10102 là vô lý tuyệt đối khi chưa nêu rõ phái đang dùng."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "火星",
+          "han_thuong": "火曜",
+          "viet_han_viet": "Hỏa Tinh",
+          "viet_giai_nghia": "Một trong hai sát tinh thời gian phụ thuộc chi năm và giờ sinh."
+        },
+        {
+          "han_co": "鈴星",
+          "han_thuong": "鈴曜",
+          "viet_han_viet": "Linh Tinh",
+          "viet_giai_nghia": "Sao đôi với Hỏa Tinh; chiều đếm giờ quyết định có đồng cung được hay không."
+        },
+        {
+          "han_co": "同宮",
+          "han_thuong": "同度",
+          "viet_han_viet": "Đồng cung",
+          "viet_giai_nghia": "Hai sao đứng cùng một cung địa chi trên thiên bàn."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "順逆數時而異",
+          "implicit_premise_vi": "Cùng hai sao nhưng đảo chiều đếm giờ sinh sẽ đổi tập hợp nghiệm.",
+          "modern_meaning_vi": "Phải gắn nhãn phái ngay cạnh mọi nhận định Tham–Hỏa / Hỏa–Linh."
+        },
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "各家起例不同",
+          "implicit_premise_vi": "Khác biệt nằm ở thuật toán an sao, không phải lỗi người đọc.",
+          "modern_meaning_vi": "Kiểm chứng đa thanh trước khi bác bỏ một câu cổ thư."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Ghi rõ phái đang tra (Trung Châu / Toàn Thư / sách Việt) — không trộn lẫn công thức an sao.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tu-vi-hoa-linh-tam-phai-da-thanh-q1",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Vì sao Hỏa Tinh và Linh Tinh đồng cung vừa được coi là bất khả thi vừa xuất hiện trong sách Việt?",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tu-vi-hoa-linh-tam-phai-da-thanh-c1",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Theo lối Trung Châu và Toàn Thư Q2 tr.69, Hỏa–Linh đồng cung bằng 0/1.440; riêng theo lối đếm ngược của đa số sách Việt thì đạt 120/1.440 (8,33%).",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tu-vi-hoa-linh-tam-phai-da-thanh-e1",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Đo kiểm vét cạn 1.440 tổ hợp và 518.400 lá xác nhận tỷ lệ đổi trạng thái Tham–Hỏa/Tham–Linh từ 13,15% đến 28,33%.",
+          "source_urn": "urn:yi:wikisource:tuvidauso-zh:p2:69",
+          "source_quote_zh": "火星鈴星，各家起例不同，順逆數時而異。",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tu-vi-hoa-linh-tam-phai-da-thanh-ctr1",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Cấm kết luận chung rằng câu đồng cung luôn đúng hoặc luôn sai mà không ghi tên phái.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tu-vi-hoa-linh-tam-phai-da-thanh-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Khi chuyển sang hệ sách Việt đếm ngược chiều, trường hợp Hỏa–Linh đồng cung trở nên khả thi (120/1.440).",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tu-vi-hoa-linh-tam-phai-da-thanh-e1",
+          "to_claim_id": "clm-tu-vi-hoa-linh-tam-phai-da-thanh-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Số liệu và văn bản gốc chứng minh trực tiếp."
+        },
+        {
+          "from_claim_id": "clm-tu-vi-hoa-linh-tam-phai-da-thanh-c1",
+          "to_claim_id": "clm-tu-vi-hoa-linh-tam-phai-da-thanh-q1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Xác định đúng phạm vi câu hỏi."
+        },
+        {
+          "from_claim_id": "clm-tu-vi-hoa-linh-tam-phai-da-thanh-ctr1",
+          "to_claim_id": "clm-tu-vi-hoa-linh-tam-phai-da-thanh-c1",
+          "relation": "OPPOSES",
+          "rationale_vi": "Giới hạn diễn giải một chiều."
+        },
+        {
+          "from_claim_id": "clm-tu-vi-hoa-linh-tam-phai-da-thanh-rev1",
+          "to_claim_id": "clm-tu-vi-hoa-linh-tam-phai-da-thanh-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Nêu rõ điều kiện đổi phái hoặc biên dừng."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "BALANCE_FULCRUM",
+        "title_vi": "Đối chiếu 3 lối an Hỏa–Linh (đa thanh ADR-0002)",
+        "source_image_vi": "Toàn Thư ↔ Trung Châu ↔ Sách Việt",
+        "nodes": [
+          {
+            "label_vi": "Trung Châu",
+            "role": "0/1.440"
+          },
+          {
+            "label_vi": "Toàn Thư Q2",
+            "role": "0/1.440"
+          },
+          {
+            "label_vi": "Sách Việt",
+            "role": "120/1.440"
+          },
+          {
+            "label_vi": "Đa Thanh",
+            "role": "ghi rõ phái"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 3,
+            "label_vi": "thuận"
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "label_vi": "không đếm giờ"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "ngược chiều"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-di-ban-dao-cuc-toan-thu",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Kiểm soát 101 dị bản mộc bản và các ca đảo cực cát–hung",
+      "title_zh": "紫微斗數全書・諸吉凶異文",
+      "cts_urn": "urn:yi:wikisource:tuvidauso-zh:p1:24",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "TIEN_HAU_TUONG_PHAN",
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "诸吉合照",
+      "summary_vi": "Đối chiếu 101 dị bản trong Tử Vi Đẩu Số Toàn Thư (28 Q1 + 73 Q2, data/tu_vi/di_ban_toan_thu.json) cho thấy 9 ca đảo cực cát/hung tự động (thêm Q1-13 soát mắt 福德其福稍轻 ↔ 福德其祸稍轻), 7 ca lệch Ngũ hành sao và 15 ca lệch Can–Chi cung vị. Nếu tin mù một bản quét duy nhất, ý nghĩa có thể bị đảo ngược 180 độ.",
+      "source_note_vi": "Trích trực tiếp từ data/tu_vi/di_ban_toan_thu.json và docs/nghien-cuu-tu-vi/so-di-ban-toan-thu-101.json (TN21, PUBLIC-DOMAIN).",
+      "author_context": {
+        "era_vi": "Minh – bản quét nhiều ấn bản Toàn Thư (1-1, 1-2, 2-1, 2-2, 2-3)",
+        "authors_vi": "Hội đồng khảo dị nội bộ yi-tu-vi (đối chiếu liên bản)",
+        "foundational_axioms_vi": "Cổ thư mộc bản luôn có tỷ lệ sai khác khi khắc ván và chép lại.",
+        "polemical_target_vi": "Phê phán thói quen trích đơn bản không đối chiếu khi diễn giải chữ Hán cực ngắn (吉/凶, 福/祸)."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "諸吉",
+          "han_thuong": "諸吉星",
+          "viet_han_viet": "Chư Cát",
+          "viet_giai_nghia": "Các sao cát hội chiếu (bản in khác ghi ngược thành 諸凶)."
+        },
+        {
+          "han_co": "諸凶",
+          "han_thuong": "諸凶星",
+          "viet_han_viet": "Chư Hung",
+          "viet_giai_nghia": "Các sao hung hội chiếu — đảo ngược 180 độ so với 諸吉."
+        },
+        {
+          "han_co": "異文",
+          "han_thuong": " dị bản",
+          "viet_han_viet": "Dị văn",
+          "viet_giai_nghia": "Chỗ khác chữ giữa các bản khắc in cổ thư."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "诸吉合照 ↔ 诸凶合照",
+          "implicit_premise_vi": "Chỉ sai đúng 1 chữ gần nét đã đảo hoàn toàn cực đánh giá.",
+          "modern_meaning_vi": "Luôn lưu song song hai bản khi gặp dị văn đảo cực."
+        },
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "福非轻 ↔ 祸非轻",
+          "implicit_premise_vi": "Chữ 福 và 祸 thường bị nhầm khi khắc gỗ mờ.",
+          "modern_meaning_vi": "Bắt buộc kiểm ngữ cảnh câu trước và sau trước khi kết luận."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Giữ nguyên văn cả hai bản và gắn nhãn can_cu (ban_in_khac hoặc mach_cau); không tự ý đoán bừa chữ mờ.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tu-vi-di-ban-dao-cuc-toan-thu-q1",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Vì sao không nên dựa vào một bản quét Toàn Thư duy nhất để gán nhãn cát hay hung?",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tu-vi-di-ban-dao-cuc-toan-thu-c1",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Trong 101 dị bản đã lập sổ, có 9 ca đảo cực tự động (cùng Q1-13 soát mắt) khiến câu chữ đổi chiều tốt↔xấu hoàn toàn nếu thiếu đối chiếu bản in khác.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tu-vi-di-ban-dao-cuc-toan-thu-e1",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Sổ so-di-ban-toan-thu-101.json ghi đầy đủ 28 Q1 + 73 Q2, gồm 96 ca dựa trên ban_in_khac và 5 ca dựa trên mach_cau.",
+          "source_urn": "urn:yi:wikisource:tuvidauso-zh:p1:24",
+          "source_quote_zh": "诸吉合照",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tu-vi-di-ban-dao-cuc-toan-thu-ctr1",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Không lấy dị văn lỗi in làm bằng chứng phủ nhận toàn bộ hệ thống cổ thư.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tu-vi-di-ban-dao-cuc-toan-thu-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Khi xuất hiện dị văn đảo cực cát/hung chưa đối chiếu đa bản, tạm khóa kết luận một chiều và hiển thị song song hai dị bản.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tu-vi-di-ban-dao-cuc-toan-thu-e1",
+          "to_claim_id": "clm-tu-vi-di-ban-dao-cuc-toan-thu-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Số liệu và văn bản gốc chứng minh trực tiếp."
+        },
+        {
+          "from_claim_id": "clm-tu-vi-di-ban-dao-cuc-toan-thu-c1",
+          "to_claim_id": "clm-tu-vi-di-ban-dao-cuc-toan-thu-q1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Xác định đúng phạm vi câu hỏi."
+        },
+        {
+          "from_claim_id": "clm-tu-vi-di-ban-dao-cuc-toan-thu-ctr1",
+          "to_claim_id": "clm-tu-vi-di-ban-dao-cuc-toan-thu-c1",
+          "relation": "OPPOSES",
+          "rationale_vi": "Giới hạn diễn giải một chiều."
+        },
+        {
+          "from_claim_id": "clm-tu-vi-di-ban-dao-cuc-toan-thu-rev1",
+          "to_claim_id": "clm-tu-vi-di-ban-dao-cuc-toan-thu-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Nêu rõ điều kiện đổi phái hoặc biên dừng."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "CONTAINER_BOUNDARY",
+        "title_vi": "Rào chắn hiệu đính 101 dị bản Toàn Thư",
+        "source_image_vi": "Đơn bản quét ↔ Đa bản đối chiếu",
+        "nodes": [
+          {
+            "label_vi": "Bản quét",
+            "role": "dễ mờ nét"
+          },
+          {
+            "label_vi": "Đối chiếu",
+            "role": "96/101"
+          },
+          {
+            "label_vi": "Đảo cực",
+            "role": "9 + Q1-13"
+          },
+          {
+            "label_vi": "Khóa an toàn",
+            "role": "song song"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "soát bản"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "phát hiện"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "tránh kết luận 1 chiều"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-n600-can-bang-va-khu-barnum",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Kiểm định cỡ mẫu lớn N=600 cân bằng kép và rào chắn Barnum",
+      "title_zh": "紫微斗數・實證校驗",
+      "cts_urn": "urn:yi:wikisource:tuvidauso-zh:p1:1",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "TINH_LUOC",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "推算之理，宜慎核驗。",
+      "summary_vi": "Trên bộ mẫu lịch sử công cộng độc lập N=600 (Wikidata, cân bằng tuyệt đối 5 thời kỳ × 10 Thiên Can năm sinh, p_Fisher=1.0, 566/600 có năm đỉnh thật, MDE=0.5940), 0/6 phép thử vượt Bonferroni (L1=0.51699, L5=0.49918, L6 Song Phái=0.46467). Ảo ảnh AUROC 0.712–0.756 ở mẫu N=100 tan biến hoàn toàn về mức ngẫu nhiên; đồng thời Hợp Hôn đã hạ Dual Barnum từ 95,92% xuống 33,98% và nối điểm Hà Lạc thật (r=0.16979).",
+      "source_note_vi": "Số liệu thực chứng Đợt 6 (docs/nghien-cuu-tu-vi/06, so-lieu-dot-6.json), SEED=20261231, 20.000 hoán vị, tuân thủ ADR-0002.",
+      "author_context": {
+        "era_vi": "Nghiên cứu thực chứng hiện đại (2026)",
+        "authors_vi": "Viện Tử Vi Thực Chứng (yi-tu-vi)",
+        "foundational_axioms_vi": "Một phép kiểm định chỉ có giá trị khi khử sạch biến nhiễu chọn mẫu (thế kỷ, mod 10) và tách bạch cấu trúc khỏi Barnum.",
+        "polemical_target_vi": "Chặn việc phóng đại các chỉ số AUROC giả từ mẫu nhỏ N<=100 hoặc câu khen–chê nước đôi đồng thời."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "核驗",
+          "han_thuong": "實證檢驗",
+          "viet_han_viet": "Hạch Nghiệm",
+          "viet_giai_nghia": "Đối chiếu lại giả thuyết trên mẫu độc lập đã cân bằng biến nhiễu."
+        },
+        {
+          "han_co": "平衡",
+          "han_thuong": "均等抽樣",
+          "viet_han_viet": "Bình Hành",
+          "viet_giai_nghia": "Phân bổ đều cả thời kỳ sinh lẫn 10 Thiên Can năm sinh."
+        },
+        {
+          "han_co": "雙重巴納姆",
+          "han_thuong": "Dual Barnum",
+          "viet_han_viet": "Barnum Đôi",
+          "viet_giai_nghia": "Hiện tượng phát cả lời khen lẫn lời nhắc cho hầu hết cặp ngẫu nhiên."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "宜慎核驗",
+          "implicit_premise_vi": "Thận trọng kiểm chứng quan trọng hơn suy đoán đẹp tai.",
+          "modern_meaning_vi": "Chạy pillar ablation bắt buộc trước khi tin bất kỳ điểm AUROC nào."
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "N=100 (0.712) ↔ N=600 (0.465)",
+          "implicit_premise_vi": "Độ lệch mod 10 ở mẫu nhỏ tạo tín hiệu ảo.",
+          "modern_meaning_vi": "Chỉ khẳng định hiệu ứng khi sống sót qua Bonferroni trên mẫu cân bằng."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Không khẳng định cổ nhân hoàn toàn sai ở vùng tín hiệu siêu nhỏ (<0.55, cần N>=2.119 có giờ sinh hộ tịch); cũng không được quảng bá như tiên tri chính xác.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tu-vi-n600-can-bang-va-khu-barnum-q1",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Khi khử sạch lệch Can năm trên N=600, sức phân loại nghề và năm đỉnh–năm mất của Tử Vi / Song Phái đạt bao nhiêu?",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tu-vi-n600-can-bang-va-khu-barnum-c1",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Đạt 0/6 phép thử qua Bonferroni: L1=0.51699, L5=0.49918, L6=0.46467, YEAR_10=0.47132 (p_Fisher=1.0).",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tu-vi-n600-can-bang-va-khu-barnum-e1",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Kiểm chứng bằng 20.000 hoán vị tự do và khóa tầng era × mod 10 với MDE=0.5940.",
+          "source_urn": "urn:yi:wikisource:tuvidauso-zh:p1:1",
+          "source_quote_zh": "推算之理，宜慎核驗。",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tu-vi-n600-can-bang-va-khu-barnum-ctr1",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Không dùng mẫu N=600 (thiếu giờ sinh ghi chép) để phủ nhận mọi giả thuyết tinh vi phụ thuộc chính xác canh giờ.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tu-vi-n600-can-bang-va-khu-barnum-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Nếu đọc ở chế độ tham khảo tự soi mình (chưa có bằng chứng dự báo >= 0.60), bắt buộc giữ ngôn ngữ kinh nghiệm cổ nhân và hiển thị cảnh báo sai lệch giờ sinh.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tu-vi-n600-can-bang-va-khu-barnum-e1",
+          "to_claim_id": "clm-tu-vi-n600-can-bang-va-khu-barnum-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Số liệu và văn bản gốc chứng minh trực tiếp."
+        },
+        {
+          "from_claim_id": "clm-tu-vi-n600-can-bang-va-khu-barnum-c1",
+          "to_claim_id": "clm-tu-vi-n600-can-bang-va-khu-barnum-q1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Xác định đúng phạm vi câu hỏi."
+        },
+        {
+          "from_claim_id": "clm-tu-vi-n600-can-bang-va-khu-barnum-ctr1",
+          "to_claim_id": "clm-tu-vi-n600-can-bang-va-khu-barnum-c1",
+          "relation": "OPPOSES",
+          "rationale_vi": "Giới hạn diễn giải một chiều."
+        },
+        {
+          "from_claim_id": "clm-tu-vi-n600-can-bang-va-khu-barnum-rev1",
+          "to_claim_id": "clm-tu-vi-n600-can-bang-va-khu-barnum-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Nêu rõ điều kiện đổi phái hoặc biên dừng."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Khử ảo ảnh N=100 sang N=600 cân bằng kép",
+        "source_image_vi": "Mẫu lệch (mod 10) ↔ Mẫu cân bằng (p=1.0)",
+        "nodes": [
+          {
+            "label_vi": "N=100 lệch",
+            "role": "L6=0.712"
+          },
+          {
+            "label_vi": "Khử mod 10",
+            "role": "p_Fisher=1.0"
+          },
+          {
+            "label_vi": "N=600 sạch",
+            "role": "L6=0.465"
+          },
+          {
+            "label_vi": "Barnum đôi",
+            "role": "95.9→34.0%"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "phân rã trụ"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "kiểm định lại"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "chuẩn giao diện"
+          }
+        ]
+      },
+      "status": "published"
     }
   ],
   "rule_cards": [
@@ -3565,6 +4066,144 @@
             "school_active": true,
             "van_han_bap_benh": true,
             "chu_dong_tu_dieu_chinh": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tu-vi-hoa-linh-01",
+      "monograph_slug": "tu-vi-hoa-linh-tam-phai-da-thanh",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:wikisource:tuvidauso-zh:p2:69",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dung_phai_sach_viet",
+        "value": true
+      },
+      "primary_statement_vi": "Theo Trung Châu và Toàn Thư Q2 tr.69, Hỏa–Linh đồng cung đạt 0/1.440 tổ hợp — cần gắn nhãn rõ phái khi gặp câu cổ thư nói đồng cung.",
+      "reversed_statement_vi": "Khi chuyển sang lối an Hỏa–Linh đếm ngược của đa số sách Việt, Hỏa–Linh đồng cung xuất hiện thật ở 120/1.440 tổ hợp (8,33%) — đa thanh theo ADR-0002.",
+      "why_root_vi": "Thuật toán đếm thuận/ngược giờ sinh đổi trực tiếp quan hệ đồng cung giữa hai sao thời gian.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "card-tu-vi-hoa-linh-01-nen",
+          "label_vi": "Xét theo Trung Châu / Toàn Thư Q2",
+          "facts": {
+            "school_active": true,
+            "dung_phai_sach_viet": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "card-tu-vi-hoa-linh-01-dao",
+          "label_vi": "Xét theo đa số sách Việt (đếm ngược)",
+          "facts": {
+            "school_active": true,
+            "dung_phai_sach_viet": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tu-vi-di-ban-01",
+      "monograph_slug": "tu-vi-di-ban-dao-cuc-toan-thu",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:wikisource:tuvidauso-zh:p1:24",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "gap_di_ban_dao_cuc",
+        "value": true
+      },
+      "primary_statement_vi": "Câu cổ thư đã qua đối chiếu nhất quán giữa các ấn bản có thể trích dẫn kèm số trang và nguồn sách gốc.",
+      "reversed_statement_vi": "Khi gặp 1 trong 9 ca đảo cực tự động (cùng Q1-13 soát mắt) giữa các bản mộc bản Toàn Thư, khóa kết luận một chiều và hiển thị song song hai dị bản.",
+      "why_root_vi": "Khác biệt một chữ 吉/凶 hay 福/祸 đảo ngược hoàn toàn hướng diễn giải.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "card-tu-vi-di-ban-01-nen",
+          "label_vi": "Câu không rơi vào dị bản đảo cực",
+          "facts": {
+            "school_active": true,
+            "gap_di_ban_dao_cuc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "card-tu-vi-di-ban-01-dao",
+          "label_vi": "Câu dính dị bản đảo cực cát↔hung",
+          "facts": {
+            "school_active": true,
+            "gap_di_ban_dao_cuc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tu-vi-n600-01",
+      "monograph_slug": "tu-vi-n600-can-bang-va-khu-barnum",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:wikisource:tuvidauso-zh:p1:1",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ky_vong_du_bao_cung",
+        "value": true
+      },
+      "primary_statement_vi": "Đọc lá số theo tinh thần kinh nghiệm cổ nhân giúp tự quan sát khuynh hướng hành vi và giữ biên cảnh báo sai số giờ sinh.",
+      "reversed_statement_vi": "Khi có kỳ vọng dự báo cứng nghề nghiệp hoặc năm biến cố: N=600 cân bằng kép (p_Fisher=1.0) ghi nhận 0/6 phép thử vượt Bonferroni ở ngưỡng AUROC >= 0.60.",
+      "why_root_vi": "Tách bạch giá trị chiêm nghiệm cổ thư khỏi xác suất dự báo đo được trên dữ liệu lịch sử.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "card-tu-vi-n600-01-nen",
+          "label_vi": "Đọc tham khảo tự soi mình",
+          "facts": {
+            "school_active": true,
+            "ky_vong_du_bao_cung": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "card-tu-vi-n600-01-dao",
+          "label_vi": "Đòi khẳng định dự báo chắc chắn",
+          "facts": {
+            "school_active": true,
+            "ky_vong_du_bao_cung": true
           },
           "expect_reversed": true
         }
