@@ -27,6 +27,7 @@ STAR_VI: dict[str, str] = {
     "luu_ha": "Lưu Hà", "nguyet_duc": "Nguyệt Đức", "nguyet_sat": "Nguyệt Sát", "pha_toai": "Phá Toái",
     "phan_an": "Phan An", "phi_liem": "Phi Liêm", "phong_cao": "Phong Cáo", "phuc_binh": "Phục Binh",
     "phuc_duc_sao": "Phúc Đức", "phuong_cac": "Phượng Các", "qua_tu": "Quả Tú", "quan_phu": "Quan Phù",
+    "quan_phu_bs": "Quan Phủ",
     "quoc_an": "Quốc Ấn", "tai_sat": "Tai Sát", "tam_thai": "Tam Thai", "tang_mon": "Tang Môn",
     "tau_thu": "Tấu Thư", "thai_phu": "Thai Phụ", "thai_tue": "Thái Tuế", "thanh_long": "Thanh Long",
     "thien_duc": "Thiên Đức", "thien_giai": "Thiên Giải", "thien_hinh": "Thiên Hình", "thien_hu": "Thiên Hư",

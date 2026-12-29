@@ -68,10 +68,12 @@ def sai_gioi(cau: str, la: dict) -> bool:
     return len(noi) == 1 and la.get("gioi") in ("M", "F") and la["gioi"] not in noi
 
 
-def cau_hop(cau: str, la: dict, *, cung: str, o: int, sao: str | None = None, van: bool = False) -> bool:
+def cau_hop(cau: str, la: dict, *, cung: str, o: int, sao: str | None = None, van: bool = False,
+            ban_han: bool = False, la_so: dict | None = None) -> bool:
     """Câu này có dùng được khi viết về `cung` của lá này không. Chặt hơn `khop_la.khop`: máy viết không tự biết điều kiện nào chưa đạt.
 
     van=True: đang đọc một tầng vận, nên câu nói theo vận cũng nhận.
+    ban_han=True: câu bản dịch chữ Hán của «Toàn Thư» — xét thêm lưới `han_vuong` (dựa câu khác, tên gọi tắt, đủ bộ sao, Hóa, Mệnh/Thân).
     """
     if not cau.strip() or any(r.search(cau) for r in (cau_sach._NANG, NANG_LOI, _LOI_NGUOI_DICH)):
         return False
@@ -89,7 +91,133 @@ def cau_hop(cau: str, la: dict, *, cung: str, o: int, sao: str | None = None, va
         return False
     ma = {vi_star(k): k for k in la["vi_tri"]}.get(sao or "")
     muc = khop_la.khop(khop_la.doc_cau(cau), la, sao_chinh=ma, chi_goc=None if ma else o)[0]
-    return muc == khop_la.KHOP or (van and muc == khop_la.TUY_VAN)
+    if not (muc == khop_la.KHOP or (van and muc == khop_la.TUY_VAN)):
+        return False
+    if ban_han and han_vuong(cau, la_so if la_so is not None else _ls_tu_la(la), o, sao or ""):
+        return False
+    return True
+
+
+# ─── Lưới chặn câu bản dịch chữ Hán («Toàn Thư», ADR-0045) ───────────────────
+# Bản dịch từ chữ Hán gọi tắt tên sao ("Nhật, Nguyệt", "Phù, Bật", "Lộc, Mã"), có dòng chú giải kết bằng "là thế" (是也),
+# có câu cụt đầu nối với câu đứng trước, có câu kể cả một dãy sao phải đủ cả dãy. Trước đây lưới này nằm tạm ở `la_cho_sage._han_vuong`;
+# nay gom về `bien_tap` để `cau_hop(..., ban_han=True)` và hội đồng dùng chung một nguồn.
+_CHI_12 = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
+_BANG_SAO = ("chinh_tinh", "phu_tinh", "sat_tinh", "sao_le", "sao_q2", "thai_tue_belt", "bac_si_belt", "tuong_tinh_belt", "trang_sinh")
+_NGU_HANH = "Kim|Mộc|Thủy|Hỏa|Thổ"
+_HAN_DUA_CAU_KHAC = re.compile(r"là thế(?!\w)|(?<!\w)(?:hai )?[Ss]ao này(?!\w)|(?<!\w)(?:theo|giống|như|nói) trên(?!\w)|cũng vậy")
+_HAN_NOI_TIEP = re.compile(r"\W*(?:Hoặc|Lại|Còn|Nhưng|Cũng|Thêm|Bởi|Nên|Gặp|Hội|Được|Ở|Nếu|Người sinh)(?!\w)")
+_HAN_CHUA_DO = re.compile(r"(?<!\w)(?:giáp|hãm|miếu(?! đường)|vượng|đắc địa|lợi địa|lạc độ|(?:đúng|ngoài) viên|[Vv]iên lệch|hạn|Không Vong|Tuần|Triệt"
+                          r"|đối cung|(?:chiếu|chầu|củng|triều) về|ban ngày|ban đêm|ám tinh|ám diệu|cung Thân)(?!\w)")
+_HAN_PHU_DINH = re.compile(r"(?<!\w)(?:[Kk]hông|[Cc]hẳng|[Cc]hưa|[Cc]hớ|[Đđ]ừng)((?: \w+){1,3})")
+_HAN_SAO_BI_PHU_DINH = re.compile(r"⟦\d+⟧ (?:không|chẳng|chưa|chớ)(?!\w)")
+_HAN_BO_QUA = re.compile(rf"thuộc (?:{_NGU_HANH})(?: (?:{_NGU_HANH}))?|(?:{_NGU_HANH}) (?:chế|khắc|sinh)(?: được)? (?:{_NGU_HANH})|«[^»]*»|[Hh]óa khí"
+                         r"|Nam Bắc Đẩu|Bắc Đẩu|Nam Đẩu|Hi Di|Ngọc Thiềm|Thượng Đế")
+_HAN_BIET_DANH = {"Dương Nhận": "Kình Dương", "Thiên Riêu": "Thiên Diêu", "Thiên Hỷ": "Thiên Hỉ", "Tả Phụ": "Tả Phù"}
+_HAN_TAT_DOI = tuple((re.compile(rf"(?<!\w)(?:{mau})(?!\w)"), du) for mau, du in (
+    ("Nhật,? Nguyệt", ("Thái Dương", "Thái Âm")), ("Xương,? Khúc", ("Văn Xương", "Văn Khúc")), ("Phù,? Bật|Tả,? Hữu", ("Tả Phù", "Hữu Bật")),
+    ("Khôi,? Việt", ("Thiên Khôi", "Thiên Việt")), ("Kình,? Đà|Dương,? Đà", ("Kình Dương", "Đà La")),
+    ("Hỏa,? Linh|Linh,? Hỏa", ("Hỏa Tinh", "Linh Tinh")), ("Không,? Kiếp|Kiếp,? Không", ("Địa Không", "Địa Kiếp")),
+    ("Lộc,? Mã", ("Lộc Tồn", "Thiên Mã")), ("Tử,? Phủ", ("Tử Vi", "Thiên Phủ"))))
+_HAN_TAT_DON = {"Nhật": "Thái Dương", "Nguyệt": "Thái Âm", "Xương": "Văn Xương", "Khôi": "Thiên Khôi", "Việt": "Thiên Việt", "Kình": "Kình Dương",
+                "Đà": "Đà La", "Linh": "Linh Tinh", "Hỏa": "Hỏa Tinh", "Kiếp": "Địa Kiếp", "Mã": "Thiên Mã", "Phủ": "Thiên Phủ",
+                "Tướng": "Thiên Tướng", "Cơ": "Thiên Cơ", "Lương": "Thiên Lương", "Cự": "Cự Môn", "Tham": "Tham Lang", "Liêm": "Liêm Trinh",
+                "Trinh": "Liêm Trinh", "Phá": "Phá Quân", "Tả": "Tả Phù", "Hữu": "Hữu Bật", "Bật": "Hữu Bật", "Vũ": "Vũ Khúc", "Đồng": "Thiên Đồng"}
+_HAN_TAT_DON_RE = re.compile(rf"(?<!\w)(?:{'|'.join(_HAN_TAT_DON)})(?!\w)")
+_HAN_TU_HOA = re.compile(r"(?<!\w)(?:[Hh]óa (Lộc|Quyền|Khoa|Kỵ)|(Quyền|Khoa|Kỵ))(?!\w)")
+_HAN_CHUA_RO = re.compile(r"(?<!\w)(?:Khúc|Lộc|Sát|Hao|Phù|Phụ|Hóa|Hình|Diêu|Riêu|Tử|Đế|Dương|Phu|Thê|Tài|Quan|Phúc|Điền|Nô|Tật|Ách|Huynh|Di)(?!\w)")
+_HAN_LONG = re.compile(r"(?<!\w)(?:gặp|hội|chiếu|củng|xung|thêm|tam phương|tam hợp|ba phương)(?!\w)")
+_HAN_CHUNG = re.compile(r"(?<!\w)(?:cùng|chung|đồng cung|đồng độ)(?!\w)")
+_HAN_SAO_O_CHI = re.compile(rf"⟦(\d+)⟧(?: \w+)? (?:ở|tại|đất|ngôi|cung)(?: cung| đất| ngôi)? (?:{'|'.join(_CHI_12)})(?!\w)")
+_HAN_NOI_MENH = re.compile(r"(?<!\w)[Mm]ệnh(?!\w)")
+_HAN_CA_THAN = re.compile(r"(?<!\w)(?:Thân,? (?:và |hoặc |hay )?[Mm]ệnh|[Mm]ệnh,? (?:và |hoặc |hay )?Thân|(?:an|thủ|tọa) Thân)(?!\w)")
+_HAN_NOI_CHI = re.compile(rf"(?<!\w)(?:{'|'.join(_CHI_12)})(?!\w)")
+_HAN_CAT = ("Tả Phù", "Hữu Bật", "Văn Xương", "Văn Khúc", "Thiên Khôi", "Thiên Việt", "Lộc Tồn")
+_HAN_SAT = ("Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh", "Địa Không", "Địa Kiếp")
+_HAN_NOI_CAT = re.compile(r"(?<!\w)(?:cát (?:tinh|diệu|củng)|(?:hội|gặp|thêm|có) cát)(?!\w)")
+_HAN_NOI_HOA_CAT = re.compile(r"(?<!\w)(?:hóa cát|cát hóa)(?!\w)")
+_HAN_NOI_SAT = re.compile(r"(?<!\w)(?:hung sát|ác sát|sát tinh|sát diệu|hung tinh|ác tinh|(?:thêm|gặp|có|bị|hội|hợp|phạm|thấy) (?:hao, )?sát"
+                          r"|sát (?:chồng chất|đến|xung|xâm))(?!\w)")
+_HAN_KHONG = re.compile(r"(?<!\w)(?:[Kk]hông|[Cc]hẳng|[Cc]hưa|[Cc]hớ|[Đđ]ừng|[Vv]ô)(?: \w+){0,3} $")
+_HAN_KHONG_SAU = re.compile(r"(?: \w+)? (?:không|chẳng|chưa)(?!\w)")
+_TEN_HAN_RIENG = {"ta_phu": "Tả Phù", "thien_hy": "Thiên Hỉ", "thien_rieu": "Thiên Diêu"}
+_HOA_HAN_MAP = {"hoa_loc": "Lộc", "hoa_quyen": "Quyền", "hoa_khoa": "Khoa", "hoa_ky": "Kỵ"}
+
+
+def _ls_tu_la(la: dict) -> dict:
+    """Dựng khung lá tối thiểu từ khuôn `khop_la.la_tu_input` khi người gọi `cau_hop(..., ban_han=True)` không truyền `la_so`.
+
+    Lưu ý: `la_so` thô từ `cast_la_so` còn giữ hai khóa trùng `"Quan Phù"` ở `thai_tue_belt`/`bac_si_belt` nên `han_vuong` đặt `cho["Quan Phù"]=None`
+    khi khác cung; còn khi `la_so=None`, `_ls_tu_la` dùng mã đã tách `quan_phu` (`"Quan Phù"`, 官符) và `quan_phu_bs` (`"Quan Phủ"`, 官府).
+    """
+    sao: dict[str, int] = {}
+    for nguon in (la.get("vi_tri") or {}, la.get("sao_nho") or {}):
+        for ma, vi in nguon.items():
+            if ma in _HOA_HAN_MAP:
+                continue
+            sao[_TEN_HAN_RIENG.get(ma, vi_star(ma))] = vi
+    tu_hoa = {_HOA_HAN_MAP[h]: _TEN_HAN_RIENG.get(s, vi_star(s)) for h, s in (la.get("tu_hoa") or {}).items() if h in _HOA_HAN_MAP}
+    return {"chinh_tinh": sao, "tu_hoa": tu_hoa, "menh_index": la.get("menh"), "than_index": la.get("than")}
+
+
+def han_vuong(cau: str, ls: dict, o: int, sao: str = "") -> str:
+    """Vì sao KHÔNG đưa câu bản dịch chữ Hán này cho sage; rỗng nếu đưa được. `o`: chi của cung đang đọc; `sao`: chính tinh đứng ở cung ấy."""
+    if (re.sub(r"^\W+", "", cau)[:1].islower() or _HAN_NOI_TIEP.match(cau) or _HAN_DUA_CAU_KHAC.search(cau)
+            or (bool(sao) and re.match(rf"\W*(?:Sao )?{re.escape(sao)},? nếu(?!\w)", cau))):
+        return "dựa vào câu khác"
+    if _HAN_CHUA_DO.search(cau):
+        return "điều kiện chưa đo"
+    if any(w[:1].isupper() for m in _HAN_PHU_DINH.finditer(cau) for w in m.group(1).split()):
+        return "phủ định một sao"
+    cho: dict[str, int | None] = {}
+    for k in _BANG_SAO:
+        for ten, vi in (ls.get(k) or {}).items():
+            if " " in ten and "Hao" not in ten:
+                cho[ten] = vi if cho.get(ten, vi) == vi else None
+    ten = sorted(cho, key=len, reverse=True)
+    dau = {t: f"⟦{i}⟧" for i, t in enumerate(ten)}
+    con = _HAN_BO_QUA.sub(" ", cau)
+    ca_than, noi_menh, cung_khac = bool(_HAN_CA_THAN.search(con)), bool(_HAN_NOI_MENH.search(con)), False
+    for t in cau_sach.NGHIA_CUNG:
+        con, n = re.subn(rf"(?<!\w){re.escape(t)}(?!\w)", " ", con)
+        cung_khac = cung_khac or bool(n and t != "Mệnh")
+    for cu, moi in _HAN_BIET_DANH.items():
+        con = con.replace(cu, moi)
+    for t in ten:
+        con = re.sub(rf"(?<!\w){re.escape(t)}(?!\w)", dau[t], con)
+    hoa = {a or b for a, b in _HAN_TU_HOA.findall(con)}
+    con = _HAN_TU_HOA.sub(" ", con)
+    for mau, du in _HAN_TAT_DOI:
+        con = mau.sub(", ".join(dau.get(t, "Sát") for t in du), con)
+    con = _HAN_TAT_DON_RE.sub(lambda m: dau.get(_HAN_TAT_DON[m.group(0)], "Sát"), con)
+    if _HAN_CHUA_RO.search(con):
+        return "tên gọi tắt chưa rõ"
+    if _HAN_SAO_BI_PHU_DINH.search(con):
+        return "phủ định một sao"
+    can = {ten[int(i)] for i in re.findall(r"⟦(\d+)⟧", con)} | ({sao} if sao else set())
+    khac = can - ({sao} if sao else set())
+    if any(ten[int(i)] != sao for i in _HAN_SAO_O_CHI.findall(con)):
+        return "điều kiện chưa đo"
+    menh, than = ls.get("menh_index"), ls.get("than_index")
+    if ca_than or (not noi_menh and (khac or _HAN_NOI_CHI.search(con)) and not cung_khac):
+        if o not in (menh, than):
+            return "câu nói về Mệnh, Thân"
+    elif noi_menh and o != menh:
+        return "câu nói về Mệnh, Thân"
+    bon = {(o + d) % 12 for d in (0, 4, 6, 8)}
+    gan = bon if _HAN_LONG.search(cau) and not _HAN_CHUNG.search(cau) else {o}
+    tu = ls.get("tu_hoa") or {}
+    if any(cho.get(t) not in gan for t in khac) or any(tu.get(h) not in can for h in hoa):
+        return "thiếu sao câu nêu"
+    mang = [tu[h] for h in ("Lộc", "Quyền", "Khoa") if h in tu]
+    for mau, nhom in ((_HAN_NOI_CAT, [t for t in (*_HAN_CAT, *mang) if t not in can]), (_HAN_NOI_HOA_CAT, mang),
+                      (_HAN_NOI_SAT, [t for t in _HAN_SAT if t not in can])):
+        co = any(cho.get(t) in bon for t in nhom)
+        for m in mau.finditer(cau):
+            phu = _HAN_KHONG.search(re.split(r"[,.;:!?]", cau[:m.start()])[-1]) or _HAN_KHONG_SAU.match(cau[m.end():])
+            if co == bool(phu):
+                return "thiếu điều kiện chung"
+    return ""
 
 
 # Câu nói tiếp câu trước: câu trước không hợp lá thì câu này cũng mất chỗ đứng.

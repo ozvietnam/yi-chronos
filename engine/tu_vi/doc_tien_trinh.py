@@ -46,7 +46,9 @@ def _stars_per_cung(la_so: dict) -> dict:
         if isinstance(v, dict):
             for s, i in v.items():
                 if isinstance(i, int) and i in name_by_idx:
-                    out[name_by_idx[i]]["sao"].append(s)
+                    # Vòng Bác Sĩ: sao cuối «Toàn Thư» là Quan Phủ (官府), khác Quan Phù (官符) vòng Thái Tuế.
+                    ten = "Quan Phủ" if f == "bac_si_belt" and s == "Quan Phù" else s
+                    out[name_by_idx[i]]["sao"].append(ten)
     return out
 
 

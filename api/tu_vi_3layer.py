@@ -106,37 +106,7 @@ TU_HOA_TO_CANON = {
     "Lộc": "hoa_loc", "Quyền": "hoa_quyen", "Khoa": "hoa_khoa", "Kỵ": "hoa_ky",
 }
 
-# Vòng sao phụ (Thái Tuế / Tướng Tinh / Bác Sĩ / sao Q2 / sao lẻ) → canonical.
-# Mở khóa match cách cục cần sao vòng (Hổ cư hổ vị, Tứ Linh, Tuấn mã...).
-VONG_VI_TO_CANON = {
-    # Vòng Thái Tuế
-    "Thái Tuế": "thai_tue", "Thiếu Dương": "thieu_duong", "Tang Môn": "tang_mon",
-    "Thiếu Âm": "thieu_am", "Quan Phù": "quan_phu", "Tử Phù": "tu_phu",
-    "Tuế Phá": "tue_pha", "Long Đức": "long_duc", "Bạch Hổ": "bach_ho",
-    "Phúc Đức": "phuc_duc_sao", "Điếu Khách": "dieu_khach", "Trực Phù": "truc_phu",
-    # Vòng Tướng Tinh
-    "Tướng Tinh": "tuong_tinh", "Phan An": "phan_an", "Tuế Dịch": "tue_dich",
-    "Tức Thần": "tuc_than", "Hoa Cái": "hoa_cai", "Kiếp Sát": "kiep_sat",
-    "Tai Sát": "tai_sat", "Thiên Sát": "thien_sat", "Chỉ Bối": "chi_boi",
-    "Hàm Trì": "ham_tri", "Nguyệt Sát": "nguyet_sat", "Vong Thần": "vong_than",
-    # Vòng Bác Sĩ
-    "Bác Sĩ": "bac_si", "Lực Sĩ": "luc_si", "Thanh Long": "thanh_long",
-    "Tiểu Hao": "tieu_hao", "Tướng Quân": "tuong_quan", "Tấu Thư": "tau_thu",
-    "Phi Liêm": "phi_liem", "Hỷ Thần": "hy_than", "Bệnh Phù": "benh_phu",
-    "Đại Hao": "dai_hao", "Phục Binh": "phuc_binh",
-    # Sao Q2 + sao lẻ
-    "Hồng Loan": "hong_loan", "Thiên Hỉ": "thien_hy", "Cô Thần": "co_than",
-    "Quả Tú": "qua_tu", "Tam Thai": "tam_thai", "Bát Tọa": "bat_toa",
-    "Thiên Khốc": "thien_khoc", "Thiên Hư": "thien_hu", "Long Trì": "long_tri",
-    "Phượng Các": "phuong_cac", "Thiên Diêu": "thien_rieu",
-    "Quốc Ấn": "quoc_an", "Đường Phù": "duong_phu", "Phá Toái": "pha_toai",
-    "Lưu Hà": "luu_ha", "Thiên Y": "thien_y", "Thiên Hình": "thien_hinh",
-    "Thiên Đức": "thien_duc", "Nguyệt Đức": "nguyet_duc", "Thiên Giải": "thien_giai",
-    "Giải Thần": "giai_than", "Ân Quang": "an_quang", "Thai Phụ": "thai_phu",
-    "Phong Cáo": "phong_cao", "Thiên Quan": "thien_quan", "Thiên Phúc": "thien_phuc",
-    "Thiên Trù": "thien_tru", "Thiên Không": "thien_khong", "Đại Hao đào hoa": "dai_hao_nien",
-}
-
+# Sao nhỏ không nằm trong `la_so_input_builder.VONG_VI_TO_CANON` nhưng `khop_la` cần vị trí.
 SAO_NHO_THEM = {"Thiên Mã": "thien_ma", "Thiên Thương": "thien_thuong", "Thiên Sứ": "thien_su", "Thiên Tài": "thien_tai",
                 "Thiên Thọ": "thien_tho", "Thiên Quý": "thien_quy"}
 
@@ -238,10 +208,11 @@ async def render_from_birth(birth: BirthInput) -> dict:
 
     # Vòng sao phụ (4 vòng + sao lẻ) → chi map; KHÔNG vào phu_tinh retrieval
     # (giữ scope) — chỉ phục vụ match cách cục có tên.
+    from engine.tu_vi.la_so_input_builder import vong_vi_to_canon
     vong_sao_per_palace: dict[str, list[str]] = {}
     for src_key in ("thai_tue_belt", "tuong_tinh_belt", "bac_si_belt", "sao_q2", "sao_le"):
         for star_vi, idx in (ls.get(src_key) or {}).items():
-            star = VONG_VI_TO_CANON.get(star_vi)
+            star = vong_vi_to_canon(src_key, star_vi)
             if star is None:
                 continue
             chi = IDX_TO_CHI[idx % 12]
@@ -249,7 +220,7 @@ async def render_from_birth(birth: BirthInput) -> dict:
                 vong_sao_per_palace[chi].append(star)
     # Vị trí sao nhỏ cho máy đối chiếu câu sách (khop_la); gồm cả mấy sao không thuộc bảng cách cục ở trên.
     sao_nho = {ma: idx % 12 for k in ("thai_tue_belt", "tuong_tinh_belt", "bac_si_belt", "sao_q2", "sao_le")
-               for ten, idx in (ls.get(k) or {}).items() if (ma := VONG_VI_TO_CANON.get(ten) or SAO_NHO_THEM.get(ten))}
+               for ten, idx in (ls.get(k) or {}).items() if (ma := vong_vi_to_canon(k, ten) or SAO_NHO_THEM.get(ten))}
     tuan_chi = [IDX_TO_CHI[i % 12] for i in (ls.get("tuan") or [])]
     triet_chi = [IDX_TO_CHI[i % 12] for i in (ls.get("triet") or [])]
 

@@ -81,6 +81,7 @@ _SAO_NHO = {
     "Thiên Quan": "thien_quan", "Thiên Thọ": "thien_tho", "Thiên Tài": "thien_tai", "Ân Quang": "an_quang", "Thiên Quý": "thien_quy",
     "Tam Thai": "tam_thai", "Bát Tọa": "bat_toa", "Lưu Hà": "luu_ha", "Thiên Trù": "thien_tru", "Thiên Y": "thien_y",
     "Thiên Giải": "thien_giai", "Quốc Ấn": "quoc_an", "Thiên Thương": "thien_thuong", "Thiên Sứ": "thien_su",
+    "Quan Phù": "quan_phu", "Quan Phủ": "quan_phu_bs",
 }
 _SAO_NHO_RE = re.compile(r"(?<!\w)(" + "|".join(_SAO_NHO) + r")(?!\w)")
 
@@ -385,6 +386,7 @@ def la_tu_input(inp: dict) -> dict:
     tu_hoa = {x.get("hoa"): x.get("star") for x in (inp.get("tu_hoa") or []) if isinstance(x, dict)}
     return {"vi_tri": vi_tri, "gioi": gioi, "can": inp.get("can"), "chi": inp.get("chi"), "tu_hoa": tu_hoa, "sao_nho": inp.get("sao_nho") or {},
             "menh": IDX_TO_CHI.index(inp["menh_palace"]) if inp.get("menh_palace") in IDX_TO_CHI else None,
+            "than": IDX_TO_CHI.index(inp["than_palace"]) if inp.get("than_palace") in IDX_TO_CHI else None,
             "cung": {fn: IDX_TO_CHI.index(c) for fn, c in (inp.get("fn_to_chi") or {}).items() if c in IDX_TO_CHI}}
 
 

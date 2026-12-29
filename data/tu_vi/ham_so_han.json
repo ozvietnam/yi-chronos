@@ -119,6 +119,9 @@
   {"ma": 30116, "sao": "thien_su", "khi": "hoi:thien_co,cu_mon,thien_hinh", "loi": "kiện tụng", "trang": 217},
   {"ma": 30117, "sao": "thien_su", "khi": "hoi:tang_mon,bach_ho", "loi": "có tang", "trang": 217, "nang": "benh_nang"},
   {"ma": 30118, "sao": "thien_su", "khi": "hoimot:kinh_duong,da_la,dia_khong,dia_kiep,hoa_tinh,linh_tinh", "loi": "dữ; có Tử Vi, Thiên Đồng, Thiên Lương thì giải được", "trang": 217, "nang": "benh_nang"},
-  {"ma": 30119, "sao": "thien_su", "khi": "hoi:van_xuong", "loi": "khoa trường thi cử lận đận", "trang": 217}
+  {"ma": 30119, "sao": "thien_su", "khi": "hoi:van_xuong", "loi": "khoa trường thi cử lận đận", "trang": 217},
+  {"ma": 30120, "sao": "quan_phu", "khi": "", "loi": "có kiện tụng, cạnh tranh, cãi vã", "trang": 197},
+  {"ma": 30121, "sao": "quan_phu", "khi": "hoi:thien_khoi,thien_viet", "loi": "thắng cuộc nếu có Khôi Việt", "trang": 197},
+  {"ma": 30122, "sao": "quan_phu", "khi": "co:ts_tuyet", "loi": "thất bại nếu ở cung Tuyệt", "trang": 197}
  ]
 }
