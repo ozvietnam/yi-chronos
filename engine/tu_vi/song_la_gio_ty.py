@@ -250,7 +250,7 @@ def dung_song_la_da_ty(
     """Dựng Song Lá Giờ Dạ Tý (Lá A sang ngày mới vs Lá B giữ ngày gốc) + 3 câu hiệu chuẩn."""
     local_dt = _hour_true_solar(birth_datetime_local, timezone, birth_longitude, birth_province)
 
-    # Lá A: sang ngày mới (mặc định yi-chronos & iztro dayDivide='forward').
+    # Lá A: sang ngày mới (luôn ép early_zi=True bất kể YI_ZI_CONVENTION='late').
     la_a_raw = cast_la_so_from_birth(
         birth_datetime_local=birth_datetime_local,
         timezone=timezone,
@@ -258,11 +258,13 @@ def dung_song_la_da_ty(
         birth_longitude=birth_longitude,
         birth_province=birth_province,
         tu_hoa_phai=tu_hoa_phai,
+        early_zi=True,
     )
 
-    # Lá B: giữ ngày âm lịch gốc của chính ngày local_dt (hour=12 tránh tự động nhảy ngày 23h).
+    # Lá B: giữ ngày âm lịch gốc của chính ngày local_dt (tường minh early_zi=False).
     lunar_cur = solar_to_lunar(
-        SolarDateTime(year=local_dt.year, month=local_dt.month, day=local_dt.day, hour=12, minute=0)
+        SolarDateTime(year=local_dt.year, month=local_dt.month, day=local_dt.day, hour=12, minute=0),
+        early_zi=False,
     )
     stem_b, branch_b = nam_can_chi_am_lich(lunar_cur.lunar_year)
     month_b = thang_an_sao(lunar_cur.lunar_month, lunar_cur.lunar_day, lunar_cur.is_leap_month)

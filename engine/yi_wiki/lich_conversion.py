@@ -53,7 +53,7 @@ class LunarDateTime:
 
 def _default_early_zi() -> bool:
     """Đọc động `YI_ZI_CONVENTION` ('early' mặc định 23:00→ngày mới | 'late' giữ ngày cũ)."""
-    return os.environ.get("YI_ZI_CONVENTION", "early").lower() != "late"
+    return os.environ.get("YI_ZI_CONVENTION", "early").strip().lower() != "late"
 
 
 def solar_to_lunar(s: SolarDateTime, early_zi: Optional[bool] = None) -> LunarDateTime:

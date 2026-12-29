@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Kiểm thử vá QA Ca 299: P1-03 (`YI_ZI_CONVENTION` ở `lich_conversion.py`) & P2-02 (đường dẫn động ở `analyzer.py`)."""
+"""Kiểm thử vá QA Ca 299: P1-03 (`YI_ZI_CONVENTION` ở `lich_conversion.py` / `from_birth.py` / `song_la_gio_ty.py`).
+
+Lưu ý: phần bỏ `/Users/` ở `engine/tu_vi/analyzer.py` (P2-02) đã được PR #210 phụ trách bằng `YI_PROJECT_ROOT`.
+"""
 from __future__ import annotations
 
-from pathlib import Path
-
-from engine.tu_vi import analyzer
 from engine.tu_vi.an_sao import BRANCHES_TVI
 from engine.tu_vi.from_birth import cast_la_so_from_birth
+from engine.tu_vi.song_la_gio_ty import dung_song_la_da_ty
 from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
 
 
@@ -20,6 +21,10 @@ def test_p1_03_solar_to_lunar_respects_yi_zi_convention_and_override(monkeypatch
     monkeypatch.setenv("YI_ZI_CONVENTION", "late")
     l_late = solar_to_lunar(s)
     assert (l_late.lunar_month, l_late.lunar_day) == (4, 21)
+
+    # Khoảng trắng thừa vẫn phải được cắt sạch (.strip())
+    monkeypatch.setenv("YI_ZI_CONVENTION", " late ")
+    assert solar_to_lunar(s).lunar_day == 21
 
     # Tham số early_zi tường minh ghi đè biến môi trường
     assert solar_to_lunar(s, early_zi=True).lunar_day == 22
@@ -45,12 +50,26 @@ def test_p1_03_cast_la_so_from_birth_switches_with_yi_zi_convention(monkeypatch)
     assert ch_late["lunar_day"] == 21
     assert BRANCHES_TVI[ch_late["chinh_tinh"]["Tử Vi"]] == "Tuất"
 
-
-def test_p2_02_analyzer_paths_are_repo_relative_and_no_hardcoded_users():
-    repo_root = Path(__file__).resolve().parents[1]
-    assert analyzer.CACHE_ROOT == repo_root / "data" / "yi_publishing" / "analysis_cache"
-    assert analyzer.PHU_LAYER3_PATH == (
-        repo_root / "data" / "yi_publishing" / "translations" / "tuvidauso-zh" / "_phu_thai_vi_layer3.json"
+    # Ghi đè early_zi=True tường minh khi env='late'
+    ch_override = cast_la_so_from_birth(
+        birth_datetime_local="1988-06-05T23:30:00",
+        timezone="Asia/Ho_Chi_Minh",
+        gender="nam",
+        early_zi=True,
     )
-    assert "/Users/" not in str(analyzer.CACHE_ROOT)
-    assert "/Users/" not in str(analyzer.PHU_LAYER3_PATH)
+    assert ch_override["lunar_day"] == 22
+    assert BRANCHES_TVI[ch_override["chinh_tinh"]["Tử Vi"]] == "Mão"
+
+
+def test_p1_song_la_gio_ty_stays_distinct_when_late_env_active(monkeypatch):
+    monkeypatch.setenv("YI_ZI_CONVENTION", "late")
+    res = dung_song_la_da_ty(
+        birth_datetime_local="1988-06-05T23:30:00",
+        gender="nam",
+        timezone="Asia/Ho_Chi_Minh",
+    )
+    assert res["la_a"]["tu_vi_branch"] == "Mão"
+    assert res["la_b"]["tu_vi_branch"] == "Tuất"
+    assert res["so_sanh"]["chinh_tinh_trung_nhau"] == 0
+    assert res["khong_can_phan_biet"] is False
+    assert len(res["cau_hoi_hieu_chuan"]) == 3

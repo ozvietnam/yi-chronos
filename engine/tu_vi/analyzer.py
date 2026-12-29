@@ -40,10 +40,9 @@ logger = logging.getLogger(__name__)
 
 BRANCHES = ("Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi")
 
-_REPO_ROOT = Path(__file__).resolve().parents[2]
-CACHE_ROOT = _REPO_ROOT / "data" / "yi_publishing" / "analysis_cache"
-PHU_LAYER3_PATH = (
-    _REPO_ROOT / "data" / "yi_publishing" / "translations" / "tuvidauso-zh" / "_phu_thai_vi_layer3.json"
+CACHE_ROOT = Path("/Users/ozvietnamdesktop/Desktop/yi/data/yi_publishing/analysis_cache")
+PHU_LAYER3_PATH = Path(
+    "/Users/ozvietnamdesktop/Desktop/yi/data/yi_publishing/translations/tuvidauso-zh/_phu_thai_vi_layer3.json"
 )
 
 

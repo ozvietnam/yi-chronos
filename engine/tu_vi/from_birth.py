@@ -108,7 +108,8 @@ def cast_la_so_from_birth(*, birth_datetime_local: str,
                           gender: str = "nam",
                           birth_longitude: Optional[float] = None,
                           birth_province: Optional[str] = None,
-                          tu_hoa_phai: Optional[str] = None) -> dict:
+                          tu_hoa_phai: Optional[str] = None,
+                          early_zi: Optional[bool] = None) -> dict:
     """Cast lá số Tử Vi đầy đủ từ giờ sinh dương lịch (đã hiệu chỉnh giờ mặt trời thật).
     Lazy import để tránh chu trình import lúc nạp module."""
     from core.true_solar_time import gio_mat_troi
@@ -119,7 +120,7 @@ def cast_la_so_from_birth(*, birth_datetime_local: str,
     local_dt = _dt.fromisoformat(bdt)
     solar = SolarDateTime(year=local_dt.year, month=local_dt.month, day=local_dt.day,
                           hour=local_dt.hour, minute=local_dt.minute)
-    lunar = solar_to_lunar(solar)                            # xử lý 早子時 (#13)
+    lunar = solar_to_lunar(solar, early_zi=early_zi)         # xử lý 早子時 (#13) / YI_ZI_CONVENTION
     year_stem, year_branch = _nam_can_chi(lunar.lunar_year)  # Tử Vi: can-chi NĂM ÂM LỊCH (mùng 1 Tết)
     la_so = cast_la_so(
         lunar_month=thang_an_sao(lunar.lunar_month, lunar.lunar_day, lunar.is_leap_month),
