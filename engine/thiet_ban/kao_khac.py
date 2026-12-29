@@ -54,18 +54,31 @@ def cast_que_kao_khac(can: str, chi: str) -> tuple[str, int, int]:
     return upper + lower, odd, even
 
 
-def phu_mau_hao(binary: str) -> str | None:
-    """Tìm 父母爻 (hào sinh ra 卦宫) → trả CHI nạp giáp của nó. 2 hào → gần 世爻 hơn."""
+def phu_mau_hao_with_source(binary: str) -> tuple[str | None, str | None]:
+    """Tìm 父母爻 hiện; nếu quẻ thiếu (12/60 trụ năm) thì tra Phục Thần qua `hidden_lines`.
+
+    Trả về `(chi, "hien" | "phuc_than")` (đạt 60/60 = 100% trụ năm).
+    """
     _, _, palace_elem = jf.palace_of(binary)
     najia = jf.najia_of(binary)                       # hào 1..6 (dưới→trên)
     shih = jf.shih_yao_position(binary)
     pm = [(i, chi) for i, (_, chi) in enumerate(najia, 1)
           if jf.luc_than_of(jf.BRANCH_ELEMENT[chi], palace_elem) == "Phụ Mẫu"]
-    if not pm:
-        return None
-    if len(pm) > 1:
-        pm.sort(key=lambda t: abs(t[0] - shih))       # gần 世 nhất
-    return pm[0][1]
+    if pm:
+        if len(pm) > 1:
+            pm.sort(key=lambda t: abs(t[0] - shih))   # gần 世 nhất
+        return pm[0][1], "hien"
+    phuc = [h for h in jf.hidden_lines(binary) if h.luc_than == "Phụ Mẫu"]
+    if phuc:
+        phuc.sort(key=lambda h: abs(h.visible_yao_position - shih))
+        return phuc[0].branch, "phuc_than"
+    return None, None
+
+
+def phu_mau_hao(binary: str) -> str | None:
+    """Tìm 父母爻 (hào sinh ra 卦宫) → trả CHI nạp giáp (ưu tiên hào hiện, dự phòng Phục Thần)."""
+    chi, _src = phu_mau_hao_with_source(binary)
+    return chi
 
 
 def _flu(mat_so: int) -> str | None:
@@ -81,26 +94,33 @@ def _flu(mat_so: int) -> str | None:
     return zh
 
 
+_ADR0002_KHAO_KHAC_NOTE = (
+    "Ghi chú ADR-0002: ở sơ khắc (đơn nhất trụ năm, chưa dò ±khắc), bốn chi "
+    "Dần/Mão/Thân/Dậu thường không xuất hiện từ hào hiện — thuộc bước dò sâu ±khắc."
+)
+
+
 def kao_khac_cha_me(year_can: str, year_chi: str) -> dict:
-    """年柱 → 卦 → 父母爻 → 流度 → DỰ ĐOÁN sinh tiêu cha/mẹ (初刻).
+    """年柱 → 卦 → 父母爻 (hiện hoặc Phục Thần) → 流度 → DỰ ĐOÁN sinh tiêu cha/mẹ (初刻).
 
     Trả lookup cả 乾宫(cha) + 坤宫(mẹ). Sinh tiêu = CHI của 父母爻 (流度[chi]→命(chi)年).
     Đây là KHẮC ĐẦU (初刻); nếu chưa khớp lục thân thật thì cần dò khắc/phân (考刻 sâu)."""
     binary, odd, even = cast_que_kao_khac(year_can, year_chi)
     que = get_hexagram_by_binary(binary).name_vi
-    pm = phu_mau_hao(binary)
+    pm, nguon_pm = phu_mau_hao_with_source(binary)
     if not pm:
-        return {"que": que, "binary": binary, "phu_mau_chi": None,
-                "ghi_chu": "Quẻ năm không có 父母爻 hiện (hiếm) — cần phép khắc khác."}
+        return {"que": que, "binary": binary, "phu_mau_chi": None, "nguon_phu_mau": None,
+                "ghi_chu": "Quẻ năm không có 父母爻 hiện lẫn Phục Thần — cần phép khắc khác."}
     cs, ms = LUU_DO_CAN[pm], LUU_DO_KHON[pm]
     z = ZODIAC_ZH[pm]
     return {
         "que": que, "binary": binary, "tong_le": odd, "tong_chan": even,
-        "phu_mau_chi": pm, "sinh_tieu_du_doan": ZODIAC[pm],
+        "phu_mau_chi": pm, "nguon_phu_mau": nguon_pm, "sinh_tieu_du_doan": ZODIAC[pm],
         "cha": {"cung": "乾宫甲流度", "mat_so": cs, "sinh_tieu": ZODIAC[pm],
                 "dieu_van_chuan": f"父命{z}年生方合。", "dieu_van_corpus": _flu(cs)},
         "me": {"cung": "坤宫甲流度", "mat_so": ms, "sinh_tieu": ZODIAC[pm],
                "dieu_van_chuan": f"母命{z}年生方合。", "dieu_van_corpus": _flu(ms)},
+        "adr_0002_note": _ADR0002_KHAO_KHAC_NOTE,
         "_phap": "乾坤流度数法 (考刻 初刻). 男命khớp 乾(cha) trước, 女命khớp 坤(mẹ) trước. "
                  "Câu CHUẨN tái dựng theo pattern sách (vùng 条文 này thiếu trong scan).",
     }

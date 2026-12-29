@@ -32,7 +32,7 @@ def test_tb_json_integrity_and_historical_safety():
 
 
 def test_tb2_algebraic_compression_reproducible_without_db():
-    """Tái kiểm không cần SQLite: NGU_AM_MAP trùng hàng, basic_so=81, 4 con giáp không bao giờ ra."""
+    """Tái kiểm không cần SQLite: NGU_AM_MAP trùng hàng, basic_so=81, Phục Thần phủ 60/60 (trước vá thiếu 12)."""
     assert lap_so.NGU_AM_MAP[(3, 4)] == lap_so.NGU_AM_MAP[(11, 12)]
 
     all_basic = {
@@ -45,15 +45,28 @@ def test_tb2_algebraic_compression_reproducible_without_db():
     assert len(all_basic) == 81
 
     missing = 0
-    seen_zodiacs = set()
+    hien_count = 0
+    phuc_count = 0
+    mao_phuc_count = 0
+    seen_hien = set()
     for idx in range(60):
         res = kao_khac.kao_khac_cha_me(van_nien.CAN10[idx % 10], van_nien.CHI12[idx % 12])
-        if res.get("phu_mau_chi") is None:
+        pm = res.get("phu_mau_chi")
+        src = res.get("nguon_phu_mau")
+        if pm is None:
             missing += 1
-        else:
-            seen_zodiacs.add(res["phu_mau_chi"])
-    assert missing == 12
-    assert set(van_nien.CHI12) - seen_zodiacs == {"Dần", "Mão", "Thân", "Dậu"}
+        elif src == "hien":
+            hien_count += 1
+            seen_hien.add(pm)
+        elif src == "phuc_than":
+            phuc_count += 1
+            if pm == "Mão":
+                mao_phuc_count += 1
+    assert hien_count == 48
+    assert set(van_nien.CHI12) - seen_hien == {"Dần", "Mão", "Thân", "Dậu"}
+    assert phuc_count == 12
+    assert mao_phuc_count == 3
+    assert missing == 0
 
 
 def test_tb3_age_mismatch_and_null_historical_result():

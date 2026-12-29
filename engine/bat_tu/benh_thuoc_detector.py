@@ -123,6 +123,15 @@ def detect_benh_thuoc(tu_tru: dict) -> BenhThuocResult:
         else:
             thuoc_than = "Chính Ấn (ưu tiên hơn Kiêu Thần)"
             thuoc_pos = "cần vận Ấn (Thủy cho Mộc, Mộc cho Hỏa, ...)"
+        fix_msg = (
+            f"Phát huy năng lực biểu đạt / kỹ năng (Thực Thương hành {thuoc_el.title()}) "
+            "để chế hóa áp lực Quan Sát một cách có kiểm soát."
+            if has_thuc_che_sat
+            else (
+                f"Học vấn / mentor có {thuoc_el.title()} để hóa áp lực Quan Sát. "
+                "KHÔNG đối đầu trực diện."
+            )
+        )
         benh_list.append(BenhThuoc(
             benh_name="Quan Sát vượng + Ấn vô lực",
             benh_severity="nặng" if pressure["quan_sát"] >= 4.0 else "vừa",
@@ -134,10 +143,7 @@ def detect_benh_thuoc(tu_tru: dict) -> BenhThuocResult:
             thuoc_element=thuoc_el,
             thuoc_present=thuoc_present,
             thuoc_position=thuoc_pos,
-            fix_suggestion=(
-                f"Học vấn / mentor có {thuoc_el.title()} để hóa áp lực Quan Sát. "
-                "KHÔNG đối đầu trực diện."
-            ),
+            fix_suggestion=fix_msg,
             trich_sach="Trích Thiên Tủy TH2 (dòng 1683)",
         ))
 

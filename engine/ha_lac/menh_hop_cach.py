@@ -204,6 +204,8 @@ def score_so_am_duong_hop_mua(so_duong: int, so_am: int, season_key: str) -> tup
 # -----------------------------------------------------------------------------
 
 # Mạng → {trigram: rating}  rating ∈ {"tốt", "tb", "xấu"}
+# Nguồn đối chiếu khóa chặt: Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người», Bảng 16 (tr. 55–57).
+MANG_VS_TRIGRAM_SOURCE = "Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người», Bảng 16 (tr. 55–57)"
 MANG_VS_TRIGRAM: dict[str, dict[str, str]] = {
     "Kim": {
         "Càn": "tốt", "Khôn": "tốt", "Đoài": "tốt",        # phú quý / phúc / đắc địa

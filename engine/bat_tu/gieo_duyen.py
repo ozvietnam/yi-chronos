@@ -51,16 +51,33 @@ _NHI_HINH_PAIR: frozenset[str] = frozenset({"Tý", "Mão"})
 _CLASSICAL_GROUP_PRIOR: dict[str, float] = {"tay": 5.0 / 9.0, "dong": 4.0 / 9.0}
 
 
-def effective_can_chi_year(
+def is_lap_xuan_date(date_iso: str, timezone: str = "Asia/Ho_Chi_Minh") -> bool:
+    """Trả True nếu ngày dương lịch `YYYY-MM-DD` chứa thời điểm giao tiết Lập Xuân."""
+    from datetime import datetime as _dt
+    from zoneinfo import ZoneInfo
+    from core import doi_gio
+    from core.tiet_khi import LAP_XUAN, tiet_khi_trong_nam
+
+    day_str = date_iso.strip()[:10]
+    yr = int(day_str[:4])
+    tz_obj = ZoneInfo(doi_gio.mui_dung(_dt.fromisoformat(f"{day_str}T12:00:00"), timezone))
+    for y_check in (yr - 1, yr, yr + 1):
+        for so_tiet, dt_tiet in tiet_khi_trong_nam(y_check):
+            if so_tiet == LAP_XUAN and dt_tiet.astimezone(tz_obj).date().isoformat() == day_str:
+                return True
+    return False
+
+
+def resolve_can_chi_year_info(
     year_or_birth: int | str,
     birth_datetime_local: str | None = None,
     timezone: str = "Asia/Ho_Chi_Minh",
-) -> int:
-    """Năm Can-Chi hiệu lực theo tiết **Lập Xuân thiên văn** (kinh độ Mặt Trời 315°).
+) -> tuple[int, bool]:
+    """Trả `(effective_year, lap_xuan_ambiguous_without_hour)`.
 
-    Hỗ trợ cả `int` (tương thích ngược) lẫn chuỗi ISO ngày/giờ (`"YYYY-MM-DD"` hoặc
-    `"YYYY-MM-DDTHH:MM"`). Sửa lỗi lệch biên đầu năm dương lịch (01/01–04/02, ~9.48%
-    năm Can-Chi / ~4.76% Nạp Âm / ~4.24% Cung Phi) về đúng 0.00% khi có ngày giờ sinh.
+    - Hỗ trợ cả `"YYYY-MM-DD HH:MM"` (dấu cách) lẫn `"YYYY-MM-DDTHH:MM"`.
+    - Khi chỉ có ngày (không giờ): KHÔNG tự gán `T12:00` trên ngày giao tiết Lập Xuân;
+      trả `lap_xuan_ambiguous_without_hour = True` kèm cờ cảnh báo.
     """
     iso: str | None = birth_datetime_local
     year_int: int
@@ -75,12 +92,16 @@ def effective_can_chi_year(
         year_int = int(year_or_birth)
 
     if not iso:
-        return year_int
+        return year_int, False
     from .tu_tru import extract_tu_tru
 
-    iso_norm = iso.strip()
-    if "T" not in iso_norm:
-        iso_norm = f"{iso_norm}T12:00"
+    iso_norm = iso.strip().replace(" ", "T")
+    has_hour = "T" in iso_norm
+    if not has_hour:
+        day_str = iso_norm[:10]
+        if is_lap_xuan_date(day_str, timezone):
+            return int(day_str[:4]) - 1, True
+        iso_norm = f"{day_str}T00:00:00"
     tt = extract_tu_tru(iso_norm, timezone)
     yp = tt["pillars"]["year"]
     can_idx = HEAVENLY_STEMS.index(yp["stem"])
@@ -88,8 +109,21 @@ def effective_can_chi_year(
     cal_year = int(iso_norm[:4])
     for cand in (cal_year, cal_year - 1, cal_year + 1):
         if (cand - 4) % 10 == can_idx and (cand - 4) % 12 == chi_idx:
-            return cand
-    return year_int
+            return cand, False
+    return year_int, False
+
+
+def effective_can_chi_year(
+    year_or_birth: int | str,
+    birth_datetime_local: str | None = None,
+    timezone: str = "Asia/Ho_Chi_Minh",
+) -> int:
+    """Năm Can-Chi hiệu lực theo tiết **Lập Xuân thiên văn** (kinh độ Mặt Trời 315°).
+
+    Hỗ trợ `int`, `"YYYY-MM-DD"`, `"YYYY-MM-DD HH:MM"` và `"YYYY-MM-DDTHH:MM"`.
+    """
+    eff_year, _ambig = resolve_can_chi_year_info(year_or_birth, birth_datetime_local, timezone)
+    return eff_year
 
 
 def year_to_can_chi(
@@ -215,20 +249,21 @@ def bat_trach_compat_score(
     group_b: str,
     *,
     prior_balanced: bool = True,
+    trung_cung_mode: str = "classical",
 ) -> float:
-    """Điểm tương hợp Đông/Tây Tứ Mệnh đã bù tỷ lệ nền (`5/9` Tây vs `4/9` Đông).
+    """Điểm tương hợp Đông/Tây Tứ Mệnh đã bù tỷ lệ nền theo `trung_cung_mode`.
 
-    Khi `prior_balanced=True`:
-      - Cùng Tây: `+0.80` (`(1 - 5/9) / (5/9)`)
-      - Cùng Đông: `+1.25` (`(1 - 4/9) / (4/9)`)
-      - Khác nhóm: `-1.00`
-    Nhờ đó kỳ vọng toán học `E[score | tay] = E[score | dong] = 0.0`, triệt tiêu
-    bất đối xứng +56.25% xác suất trùng nhóm của Tây Tứ Mệnh cổ điển.
+    - `"classical"` (`5/9` Tây vs `4/9` Đông): cùng Tây `+0.80`, cùng Đông `+1.25`, lệch `-1.00`.
+    - `"balanced"` (`0.5` Tây vs `0.5` Đông): cùng nhóm `+1.00`, lệch `-1.00`.
     """
     if group_a not in _CLASSICAL_GROUP_PRIOR or group_b not in _CLASSICAL_GROUP_PRIOR:
         return 0.0
     if not prior_balanced:
         return 1.0 if group_a == group_b else -1.0
+    if trung_cung_mode == "balanced":
+        return 1.0 if group_a == group_b else -1.0
+    if trung_cung_mode != "classical":
+        raise ValueError(f"trung_cung_mode không hợp lệ: {trung_cung_mode!r}")
     if group_a == group_b:
         p = _CLASSICAL_GROUP_PRIOR[group_a]
         return (1.0 - p) / p
@@ -247,10 +282,11 @@ def profile_derived(
     has_birth = birth_datetime_local is not None or (
         isinstance(year_or_birth, str) and "-" in year_or_birth and len(year_or_birth.strip()) >= 8
     )
-    eff_year = effective_can_chi_year(year_or_birth, birth_datetime_local, timezone)
+    eff_year, lap_xuan_ambiguous = resolve_can_chi_year_info(year_or_birth, birth_datetime_local, timezone)
     return {
         "effective_can_chi_year": eff_year,
         "lap_xuan_applied": has_birth,
+        "lap_xuan_ambiguous_without_hour": lap_xuan_ambiguous,
         "nap_am": nap_am_for_year(eff_year),
         "cung_menh": cung_phi(eff_year, gender, trung_cung_mode=trung_cung_mode),
         "paradigm_guard": PARADIGM_GUARD,
@@ -467,6 +503,7 @@ def compat_key(
         key["day_master"] = day_master
     if gender is not None:
         key["menh_group"] = cung_phi(eff_year, gender, trung_cung_mode=trung_cung_mode)["menh_group"]
+        key["trung_cung_mode"] = trung_cung_mode
     return key
 
 
@@ -481,10 +518,11 @@ def _pair_score(a: dict, b: dict) -> tuple[float, list[str]]:
     score += na_pts
     if na_pts > 0:
         notes.append(na_note)
-    # Bát Trạch đã bù tỷ lệ nền (giữ float chính xác: +0.80 Tây, +1.25 Đông, -1.00 lệch → E[S]=0.0)
+    # Bát Trạch đã bù tỷ lệ nền theo đúng `trung_cung_mode`
     ga, gb = a.get("menh_group"), b.get("menh_group")
     if ga and gb:
-        bt_pts = bat_trach_compat_score(ga, gb, prior_balanced=True)
+        mode = a.get("trung_cung_mode") or b.get("trung_cung_mode") or "classical"
+        bt_pts = bat_trach_compat_score(ga, gb, prior_balanced=True, trung_cung_mode=mode)
         score += bt_pts
         if ga == gb:
             notes.append(f"Bát Trạch cùng nhóm {_GROUP_LABEL[ga]} (bù tỷ lệ nền {bt_pts:+.2f})")

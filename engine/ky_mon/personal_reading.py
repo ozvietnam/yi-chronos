@@ -39,11 +39,19 @@ def _lookup_by_cung(items):
     return {c.get("cung_vn", ""): c for c in items or []}
 
 
-def interpret_personal_chart(state: dict) -> list[dict]:
+def interpret_personal_chart(
+    state: dict,
+    *,
+    birth_year: int | None = None,
+    cross_context: dict | None = None,
+) -> list[dict]:
     """Đọc bàn KMDG sinh user theo Đàm Liên, return list of insights.
 
     Args:
         state: ky_mon_state output từ cast()
+        birth_year: tùy chọn năm sinh thật (ưu tiên hơn `state["input"]["year"]`)
+        cross_context: tùy chọn dữ liệu liên môn thật (`tu_vi`, `bat_tu`, `kinh_dich`);
+            mặc định None (không gắn cứng dữ liệu mẫu của bất kỳ cá nhân nào).
 
     Returns:
         List of insight dicts:
@@ -459,8 +467,44 @@ def interpret_personal_chart(state: dict) -> list[dict]:
         ),
     })
 
-    # Lưu ý quote-or-silence: KHÔNG gắn cứng cross-ref Tử Vi / Bát Tự / Kinh Dịch
-    # mẫu riêng của bất kỳ cá nhân nào vào interpret_personal_chart() khi chưa truyền lá số liên môn thật.
+    # Cross-ref liên môn: CHỈ sinh khi caller truyền `cross_context` thật (quote-or-silence).
+    if isinstance(cross_context, dict):
+        if cross_context.get("tu_vi"):
+            tv = cross_context["tu_vi"]
+            insights.append({
+                "id": "cross_ref_tu_vi",
+                "title": "🔮 Đối chiếu liên môn Tử Vi (từ dữ liệu thật truyền vào)",
+                "cung": str(tv.get("cung") or "(liên môn)"),
+                "category": "structural",
+                "dam_lien_quote": "Đối chiếu cấu trúc Tử Vi thật với bàn Kỳ Môn đang xét.",
+                "elements": [(str(k), str(v)) for k, v in tv.items()],
+                "paradigm": "Đọc đồng dạng giữa dữ liệu Tử Vi thật và bàn Kỳ Môn hiện hành.",
+                "life_application": "Chỉ dùng thông tin có trong lá số Tử Vi thật đã lập kèm.",
+            })
+        if cross_context.get("bat_tu"):
+            bt = cross_context["bat_tu"]
+            insights.append({
+                "id": "cross_ref_bat_tu",
+                "title": "💧🌳 Đối chiếu liên môn Bát Tự (từ dữ liệu thật truyền vào)",
+                "cung": str(bt.get("cung") or "(liên môn)"),
+                "category": "structural",
+                "dam_lien_quote": "Đối chiếu hành Dụng/Hỷ/Kỵ thật của Bát Tự với ngũ hành 9 cung Kỳ Môn.",
+                "elements": [(str(k), str(v)) for k, v in bt.items()],
+                "paradigm": "Đọc đồng dạng giữa dữ liệu Bát Tự thật và bàn Kỳ Môn hiện hành.",
+                "life_application": "Chỉ dùng ngũ hành trích từ lá Bát Tự thật đã lập kèm.",
+            })
+        if cross_context.get("kinh_dich"):
+            kd = cross_context["kinh_dich"]
+            insights.append({
+                "id": "cross_ref_kinh_dich",
+                "title": "📿 Đối chiếu liên môn Kinh Dịch (từ dữ liệu thật truyền vào)",
+                "cung": str(kd.get("cung") or "(liên môn)"),
+                "category": "structural",
+                "dam_lien_quote": "Đối chiếu quẻ Kinh Dịch thật với bàn Kỳ Môn đang xét.",
+                "elements": [(str(k), str(v)) for k, v in kd.items()],
+                "paradigm": "Đọc đồng dạng giữa quẻ Kinh Dịch thật và bàn Kỳ Môn hiện hành.",
+                "life_application": "Chỉ dùng lời quẻ từ dữ liệu thật đã lập kèm.",
+            })
 
     # ─── Insight 14: Trung cung Quý-Quý ĐÔI ───
     trung_thien = thien.get("Trung", {})
@@ -603,11 +647,11 @@ def interpret_personal_chart(state: dict) -> list[dict]:
             ),
         })
 
-    # ─── Insight 18: Cycle Đại Vận KMDG (tính từ năm sinh THẬT của lá số, không gán cứng 1988) ───
-    birth_year = (state.get("input") or {}).get("year")
+    # ─── Insight 18: Cycle Đại Vận KMDG (tính động từ năm sinh truyền vào hoặc state) ───
+    eff_birth_year = birth_year if isinstance(birth_year, int) else (state.get("input") or {}).get("year")
     current_year = date.today().year
-    if isinstance(birth_year, int) and 1900 <= birth_year <= current_year:
-        age = current_year - birth_year
+    if isinstance(eff_birth_year, int) and 1900 <= eff_birth_year <= current_year:
+        age = current_year - eff_birth_year
         current_cycle = (age // 9) + 1   # 1-based
         cycle_name_map = {1: "Khảm (Bắc)", 2: "Khôn (Tây Nam)", 3: "Chấn (Đông)",
                           4: "Tốn (Đông Nam)", 5: "Trung", 6: "Càn (Tây Bắc)",
@@ -615,7 +659,7 @@ def interpret_personal_chart(state: dict) -> list[dict]:
         current_cung = cycle_name_map.get(current_cycle % 9 if current_cycle % 9 else 9, "?")
         next_cycle = current_cycle + 1
         next_cung = cycle_name_map.get(next_cycle % 9 if next_cycle % 9 else 9, "?")
-        next_year = birth_year + current_cycle * 9
+        next_year = eff_birth_year + current_cycle * 9
         insights.append({
             "id": "dai_van_cycle",
             "title": f"🔄 Chu kỳ 9 năm Lạc Thư — {age} tuổi ({current_year}), chu kỳ {current_cycle}, cung {current_cung}",
@@ -623,7 +667,7 @@ def interpret_personal_chart(state: dict) -> list[dict]:
             "category": "structural",
             "dam_lien_quote": (
                 "9 năm = 1 chu kỳ tuần hoàn theo Lạc Thư 9 cung (tham khảo lối vận dụng "
-                f"thời gian Đàm Liên Chương II). Với năm sinh {birth_year}, năm {current_year} "
+                f"thời gian Đàm Liên Chương II). Với năm sinh {eff_birth_year}, năm {current_year} "
                 f"ứng tuổi {age}, chu kỳ {current_cycle} tại cung {current_cung}."
             ),
             "elements": [
