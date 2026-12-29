@@ -1,0 +1,127 @@
+"""API router độc lập — Phong Thủy Dương Trạch & Trạch Nhật (`/api/phong-thuy/*`).
+
+Không sửa `api/main.py` trong nhánh này; để tích hợp chỉ cần `app.include_router(router)`.
+Mọi điểm tính toán đều tất định (0-LLM), phân tách rõ `TIER_A_DERIVABLE` (vật lý kiến trúc,
+toán học Lạc Thư, góc 24 sơn) và `TIER_C_HERITAGE_CONSENSUS` (Bát Trạch, Phi Tinh, Trạch Nhật
+*Hiệp Kỷ Biện Phương Thư* — `PUBLIC-DOMAIN`). Mọi ngày giờ nội địa đi qua `core.doi_gio` (`ADR-0040`).
+"""
+from __future__ import annotations
+
+from datetime import date
+from typing import Optional
+
+from fastapi import APIRouter, HTTPException, Query
+from pydantic import BaseModel, Field
+
+router = APIRouter(prefix="/api/phong-thuy", tags=["phong-thuy"])
+
+
+class DuongTrachRequest(BaseModel):
+    facing_deg: float = Field(..., ge=0.0, lt=360.0, description="Góc hướng mặt tiền (Bắc=0°, thuận kim đồng hồ)")
+    birth_year: Optional[int] = Field(default=1988, ge=1900, le=2100)
+    birth_datetime_local: Optional[str] = Field(default=None, description="ISO nếu muốn xét chính xác Lập Xuân")
+    timezone: str = "Asia/Ho_Chi_Minh"
+    gender: str = "nam"
+    survey_year: int = Field(default=2026, ge=1864, le=2100)
+    solar_month_index: int = Field(default=1, ge=1, le=12)
+    lat_deg: float = Field(default=21.03, ge=-60.0, le=60.0)
+    lon_deg: float = Field(default=105.85, ge=-180.0, le=180.0)
+    magnetic_declination_deg: float = Field(default=0.0, ge=-30.0, le=30.0)
+    overhang_ratio: float = Field(default=0.45, ge=0.0, le=3.0)
+    trung_cung_mode: str = "classical"
+
+
+@router.get("/paradigm")
+def phong_thuy_paradigm() -> dict[str, object]:
+    """Khung nhận thức luận & danh mục nguồn PUBLIC-DOMAIN."""
+    from engine.phong_thuy import PARADIGM_GUARD, list_24_son
+
+    return {
+        "status": "ok",
+        "paradigm_guard": PARADIGM_GUARD,
+        "son_24_count": len(list_24_son()),
+        "sources": [
+            {"ten": "Táng Thư & Dương Trạch cổ", "license": "PUBLIC-DOMAIN"},
+            {"ten": "Bát Trạch Minh Cảnh", "license": "PUBLIC-DOMAIN"},
+            {"ten": "Hiệp Kỷ Biện Phương Thư & Ngọc Hạp Ký", "license": "PUBLIC-DOMAIN"},
+            {"ten": "Quỹ đạo Mặt Trời & Gió mùa Việt Nam", "tier": "TIER_A_DERIVABLE"},
+        ],
+    }
+
+
+@router.get("/la-ban")
+def phong_thuy_la_ban(
+    deg: float = Query(..., ge=0.0, lt=360.0),
+    declination: float = Query(0.0, ge=-30.0, le=30.0),
+) -> dict[str, object]:
+    """Tra cứu 24 sơn, Tam Nguyên Long, đối sơn Tọa–Hướng và ranh Không Vong."""
+    from engine.phong_thuy import la_ban_lookup, list_24_son
+
+    return {"status": "ok", **la_ban_lookup(deg, magnetic_declination_deg=declination), "son_24": list_24_son()}
+
+
+@router.get("/phi-tinh")
+def phong_thuy_phi_tinh(
+    year: int = Query(2026, ge=1864, le=2100),
+    solar_month: int = Query(1, ge=1, le=12),
+) -> dict[str, object]:
+    """Bàn Cửu Cung Phi Tinh theo năm & tháng tiết khí trên ma phương Lạc Thư 3×3."""
+    from engine.phong_thuy import phi_tinh_chart
+
+    return {"status": "ok", **phi_tinh_chart(year, solar_month)}
+
+
+@router.post("/duong-trach")
+def phong_thuy_duong_trach(req: DuongTrachRequest) -> dict[str, object]:
+    """Phân tích tổng hợp Dương Trạch: 24 sơn · Bát Trạch · Phi Tinh · Vật lý kiến trúc."""
+    from core.doi_gio import gio_chuan
+    from engine.phong_thuy import analyze_duong_trach
+
+    if req.trung_cung_mode not in ("classical", "balanced"):
+        raise HTTPException(status_code=422, detail="trung_cung_mode phải là 'classical' hoặc 'balanced'")
+    if req.birth_datetime_local:
+        try:
+            year_or_birth: int | str = gio_chuan(req.birth_datetime_local, req.timezone)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+    elif req.birth_year is not None:
+        year_or_birth = req.birth_year
+    else:
+        raise HTTPException(status_code=422, detail="Cần truyền birth_year hoặc birth_datetime_local")
+
+    try:
+        res = analyze_duong_trach(
+            req.facing_deg,
+            year_or_birth=year_or_birth,
+            gender=req.gender,
+            survey_year=req.survey_year,
+            solar_month_index=req.solar_month_index,
+            lat_deg=req.lat_deg,
+            lon_deg=req.lon_deg,
+            magnetic_declination_deg=req.magnetic_declination_deg,
+            overhang_ratio=req.overhang_ratio,
+            trung_cung_mode=req.trung_cung_mode,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return {"status": "ok", **res}
+
+
+@router.get("/trach-nhat")
+def phong_thuy_trach_nhat(
+    start_date: str = Query(default_factory=lambda: date.today().isoformat()),
+    days: int = Query(14, ge=1, le=60),
+    timezone: str = Query("Asia/Ho_Chi_Minh"),
+    birth_year: Optional[int] = Query(None, ge=1900, le=2100),
+) -> dict[str, object]:
+    """Quét bảng Trạch Nhật (*Hiệp Kỷ Biện Phương Thư*) trên lịch thiên văn `sxtwl` (`core.tiet_khi`)."""
+    from engine.phong_thuy import scan_trach_nhat_range
+
+    try:
+        res = scan_trach_nhat_range(start_date, days, timezone=timezone, birth_year=birth_year)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=f"Ngày không hợp lệ: {exc}") from exc
+    return {"status": "ok", **res}
+
+
+__all__ = ["router"]
