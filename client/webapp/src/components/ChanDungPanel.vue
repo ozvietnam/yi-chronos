@@ -133,6 +133,15 @@ onMounted(load);
 
       <BanHoiTuMotTrangCard v-if="hoiTu1Trang" :data="hoiTu1Trang" />
 
+      <div class="cd-hoitu-cta">
+        <p class="cd-hoitu-text">
+          Muốn đối chiếu cả <strong>12 môn</strong> trên 3 trục thời gian (bản mệnh · câu hỏi quyết định · không gian &amp; lịch)?
+        </p>
+        <button type="button" class="cd-detail cd-hoitu-btn" @click="emit('open-page', 'hoi-tu')">
+          Mở Trang Hội Tụ 12 môn →
+        </button>
+      </div>
+
       <!-- ══ 3 TRƯỜNG PHÁI CHÍNH (kết quả cuối) ══ -->
       <!-- 1. Bát Tự -->
       <section class="cd-card cd-cot cd-main">
@@ -365,6 +374,13 @@ onMounted(load);
   padding: .45rem .9rem; border-radius: 6px; border: 1px solid var(--read-border);
   background: transparent; color: var(--read-heading); transition: background-color .15s var(--ease-out-quart), border-color .15s var(--ease-out-quart); }
 .cd-detail:hover { border-color: var(--read-rule); background: var(--read-cite-bg); }
+.cd-hoitu-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem;
+  margin: .9rem 0; padding: .75rem 1rem; border-radius: 10px;
+  border: 1px solid var(--read-border-strong); background: var(--read-cite-bg); }
+.cd-hoitu-text { margin: 0; font-size: .88rem; color: var(--read-text-soft); flex: 1 1 260px; }
+.cd-hoitu-btn { margin-top: 0; background: var(--read-btn-bg); color: var(--read-btn-fg); border-color: var(--read-border-strong); }
+.cd-hoitu-btn:hover { background: var(--read-btn-bg); filter: brightness(1.05); }
+.cd-hoitu-btn:focus-visible { outline: 2px solid var(--read-han); outline-offset: 2px; }
 .cd-extra { margin: 1.5rem 0 .6rem; padding-top: .9rem; border-top: 1px dashed var(--read-border); }
 .cd-extra-h { font-size: .95rem; font-weight: 700; margin: 0 0 .6rem; color: var(--read-heading); }
 .cd-extra-h small { font-weight: 400; color: var(--read-text-faint); font-size: .8rem; }

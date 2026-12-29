@@ -4,7 +4,7 @@ import {
   ClipboardList, Orbit, Sun, Flower2, AlignJustify, Flower, Columns3,
   Sparkles, LayoutGrid, Calculator, Users, Compass, BookA, Clock,
   FileText, ScanFace, Scale, Atom, Library, HeartHandshake, HeartPulse,
-  Settings, FlaskConical, BookOpenText, BookMarked, UserCog, Shield, ClipboardCheck
+  Settings, FlaskConical, BookOpenText, BookMarked, UserCog, Shield, ClipboardCheck, Layers
 } from "lucide-vue-next";
 
 const props = defineProps({
@@ -47,7 +47,8 @@ const iconMap = {
   "phong-thuy": { comp: Compass, tone: "teal" },
   "nhan-tuong": { comp: ScanFace, tone: "amber" },
   "thiet-ban": { comp: Calculator, tone: "bronze" },
-  "tam-thuc": { comp: Orbit, tone: "gold" }
+  "tam-thuc": { comp: Orbit, tone: "gold" },
+  "hoi-tu": { comp: Layers, tone: "gold" }
 };
 
 const entry = computed(() => iconMap[props.name] || iconMap.hexagram);

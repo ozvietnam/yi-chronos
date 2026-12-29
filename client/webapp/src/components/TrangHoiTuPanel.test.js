@@ -1,0 +1,283 @@
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { createApp, nextTick } from "vue";
+
+let app, host, calls;
+const { mockPerson, mockAuth } = vi.hoisted(() => ({
+  mockPerson: { current: null },
+  mockAuth: { current: null },
+}));
+
+const MOCK_REPORT = {
+  schema_version: "2.0.0",
+  case_label: "ho_so_tham_chieu",
+  zero_pii: true,
+  snapshot_digest: "abc123def456",
+  latency_ms: 142.5,
+  adr0042_note: null,
+  active_convention: {
+    is_early_zi_window: true,
+    requested: "auto",
+    selected: "early",
+    la_a_summary: { convention: "early", label: "Lá A" },
+    la_b_summary: { convention: "late", label: "Lá B" },
+    note_vi: "Giờ sinh nằm trong khung Dạ Tý (23:00–23:59).",
+  },
+  overview: {
+    schools_count: 8,
+    schools_included: ["bat_tu", "tu_vi", "ha_lac", "thiet_ban", "than_so", "hoang_cuc", "dong_y_van_khi", "phong_thuy"],
+    concordance_pct: 75.0,
+    dominant_tempo_vi: "Nhịp cân bằng — ưu tiên giữ đà ổn định.",
+    resonant_elements: ["Thủy"],
+    axes_active: ["t_0", "t_now"],
+  },
+  domains: {
+    su_nghiep: {
+      title_vi: "Sự nghiệp & định hướng",
+      target_tab: "bat-tu",
+      agreeing_schools: ["bat_tu", "tu_vi", "hoang_cuc"],
+      summary_vi: "Trụ ngày ổn định, giữ đà dài hạn.",
+      citations: [
+        {
+          card_id: "BT-01",
+          school: "bat_tu",
+          cts_urn: "urn:yi:bat-tu:01",
+          epistemic_tier: "TIER_B",
+          statement_vi: "Giữ gốc vững trước khi phát.",
+          is_reversed: false,
+        },
+      ],
+    },
+    tai_chinh: {
+      title_vi: "Tài chính & nguồn lực",
+      target_tab: "tu-vi",
+      agreeing_schools: ["tu_vi", "ha_lac"],
+      summary_vi: "Cung Tài cân bằng.",
+      citations: [],
+    },
+    tinh_cam_gia_dao: {
+      title_vi: "Tình cảm & gia đạo",
+      target_tab: "gieo-duyen",
+      agreeing_schools: ["tu_vi", "thiet_ban"],
+      summary_vi: "Giao tiếp minh bạch.",
+      citations: [],
+    },
+    suc_khoe: {
+      title_vi: "Sức khỏe & nhịp năng lượng",
+      target_tab: "health",
+      agreeing_schools: ["dong_y_van_khi", "bat_tu"],
+      summary_vi: "Giữ nhịp ngủ đều.",
+      citations: [],
+    },
+    thoi_diem_phuong_vi: {
+      title_vi: "Thời điểm & phương vị",
+      target_tab: "phong-thuy",
+      agreeing_schools: ["phong_thuy"],
+      summary_vi: "Chọn ngày thuận theo lịch.",
+      citations: [],
+    },
+  },
+  divergences: [
+    {
+      chu_de: "Quy ước giờ Dạ Tý (23:00–23:59)",
+      goc_nhin_a: "Lá A: sang ngày mới",
+      goc_nhin_b: "Lá B: giữ ngày gốc",
+      ly_do: "Cổ thư có hai quy ước cắt ngày.",
+      cach_dung: "Đổi qua lại công tắc 早/晚子 để đối chiếu.",
+    },
+  ],
+  actions: [
+    { so: 1, can_cu_phai: "Bát Tự", viec_nen_lam: "Giữ nhịp làm việc sâu.", viec_nen_tranh: "Tránh ôm dồn." },
+    { so: 2, can_cu_phai: "Tử Vi", viec_nen_lam: "Chốt mục tiêu quý.", viec_nen_tranh: "Tránh suy diễn đơn lẻ." },
+    { so: 3, can_cu_phai: "Trạch Nhật", viec_nen_lam: "Ưu tiên ngày thuận.", viec_nen_tranh: "Tránh lo quá mức." },
+  ],
+  auspicious_windows: [
+    { date: "2026-12-31", lunar_label: "23/11 âm", can_chi_day: "Kỷ Mão", truc: "Khai", hoang_hac: "Thiên Đức", flags_ky: [], owner_note: "Hợp tuổi", score: 84 },
+    { date: "2027-01-03", lunar_label: "26/11 âm", can_chi_day: "Nhâm Ngọ", truc: "Thành", hoang_hac: "Ngọc Đường", flags_ky: ["Sát chủ"], owner_note: "", score: 78 },
+    { date: "2027-01-06", lunar_label: "29/11 âm", can_chi_day: "Ất Dậu", truc: "Định", hoang_hac: "Thanh Long", flags_ky: [], owner_note: "", score: 75 },
+  ],
+  ung_nghiem_saved: [],
+  school_details: { bat_tu: { summary_vi: "Phe mình 45%" } },
+  errors_by_school: {},
+  paradigm_guard: "Đọc đồng dạng 12 môn để đối chiếu cấu trúc — không phán định định mệnh.",
+};
+
+vi.mock("../stores/userDataStore.js", async () => {
+  const { computed, ref } = await import("vue");
+  const holder = ref({ person_key: "self", display_name: "Ca 23:30", birth_datetime_local: "1988-06-05T23:30:00", gender: "nam", timezone: "Asia/Ho_Chi_Minh" });
+  mockPerson.current = holder;
+  return {
+    activePerson: holder,
+    persons: computed(() => (holder.value ? [holder.value] : [])),
+    personLabel: (p) => p?.display_name || p?.person_key || "Bản thân",
+  };
+});
+vi.mock("../stores/authStore.js", async () => {
+  const { ref } = await import("vue");
+  const auth = ref(true);
+  mockAuth.current = auth;
+  return {
+    sessionToken: ref("tok-test"),
+    isAuthenticated: auth,
+  };
+});
+vi.mock("./ActivePersonBar.vue", () => ({
+  default: { template: "<div class='mock-person-bar'></div>" },
+}));
+vi.mock("./GioDongHo.vue", () => ({
+  default: { props: ["sinh", "chiNho"], template: "<div class='mock-gio-dong-ho'></div>" },
+}));
+
+const tra = (data, ok = true, status = 200) => Promise.resolve({ ok, status, json: () => Promise.resolve(data) });
+const flush = async () => { for (let i = 0; i < 6; i += 1) { await new Promise((r) => setTimeout(r, 0)); await nextTick(); } };
+
+beforeEach(() => {
+  calls = [];
+  if (mockPerson.current) {
+    mockPerson.current.value = { person_key: "self", display_name: "Ca 23:30", birth_datetime_local: "1988-06-05T23:30:00", gender: "nam", timezone: "Asia/Ho_Chi_Minh" };
+  }
+  if (mockAuth.current) mockAuth.current.value = true;
+  vi.stubGlobal("fetch", vi.fn((url, opts) => {
+    calls.push([String(url), opts?.body ? JSON.parse(opts.body) : null]);
+    if (String(url).includes("/ung-nghiem")) {
+      return tra({ status: "ok", saved: { id: "uj_1", domain: "su_nghiep", outcome: "dung", created_at_utc: "2026-12-30T00:00:00+00:00" } });
+    }
+    return tra(MOCK_REPORT);
+  }));
+});
+
+afterEach(() => {
+  app?.unmount();
+  host?.remove();
+  vi.unstubAllGlobals();
+});
+
+async function mountPanel() {
+  host = document.createElement("div");
+  document.body.appendChild(host);
+  const { default: TrangHoiTuPanel } = await import("./TrangHoiTuPanel.vue");
+  const opened = [];
+  app = createApp(TrangHoiTuPanel, { onOpenPage: (tab) => opened.push(tab) });
+  app.mount(host);
+  await flush();
+  return opened;
+}
+
+it("dựng đủ 5 khối đúng schema v2.0.0: 3 trục SVG, 5 mặt, trích cổ tịch, phân xử/3 đòn bẩy/3 ngày & thuần Việt", async () => {
+  const opened = await mountPanel();
+  expect(host.textContent).toContain("Trang Hội Tụ 12 Môn");
+  expect(host.textContent).toContain("75%");
+  expect(host.textContent).toContain("8 môn tham gia");
+  expect(host.textContent).not.toContain("早/晚子");
+  expect(host.textContent).toContain("Tý sớm / Tý muộn");
+  expect(host.querySelectorAll(".ht-gauge").length).toBe(3);
+  expect(host.querySelectorAll(".ht-facet-card").length).toBe(5);
+  expect(host.querySelectorAll(".ht-lever-item").length).toBe(3);
+  expect(host.querySelectorAll(".ht-day-card").length).toBe(3);
+  expect(host.innerHTML.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+
+  host.querySelector(".ht-cite-toggle").click();
+  await flush();
+  expect(host.textContent).toContain("Giữ gốc vững trước khi phát.");
+
+  host.querySelector(".ht-inline-jump").click();
+  await flush();
+  expect(opened).toContain("bat-tu");
+
+  const src = fs.readFileSync(path.resolve(__dirname, "TrangHoiTuPanel.vue"), "utf8");
+  expect(src).toContain("lib/dongHo.js");
+  expect(src).toContain("@media print");
+  expect(src).not.toMatch(/--read-ink|--read-card-bg|\bv-html\s*=/);
+});
+
+it("chuyển Song Lá Dạ Tý (early <-> late), lọc mặt đời sống và gửi dấu ấn ứng nghiệm 1 chạm", async () => {
+  await mountPanel();
+  const ziBtns = host.querySelectorAll(".ht-zi-btn");
+  expect(ziBtns.length).toBe(2);
+  ziBtns[1].click();
+  await flush();
+  const lateCall = calls.filter(([u]) => u === "/api/cross-paradigm/trang-hoi-tu").at(-1);
+  expect(lateCall?.[1]?.zi_convention).toBe("late");
+
+  const chips = host.querySelectorAll(".ht-facet-chip");
+  chips[1].click();
+  await flush();
+  expect(host.querySelectorAll(".ht-facet-card").length).toBe(1);
+
+  const fbBtns = host.querySelectorAll(".ht-fb-btn");
+  fbBtns[0].click();
+  await flush();
+  const fbCall = calls.find(([u]) => u === "/api/cross-paradigm/trang-hoi-tu/ung-nghiem");
+  expect(fbCall?.[1]?.outcome).toBe("dung");
+  expect(fbCall?.[1]?.domain).toBe("su_nghiep");
+  expect(host.textContent).toContain("Đã lưu dấu ấn ứng nghiệm");
+});
+
+it("reset ziConvention về auto khi đổi hồ sơ 23:30 -> ban ngày và tự tải lại khi đổi múi giờ", async () => {
+  await mountPanel();
+  host.querySelectorAll(".ht-zi-btn")[1].click();
+  await flush();
+  expect(calls.filter(([u]) => u === "/api/cross-paradigm/trang-hoi-tu").at(-1)?.[1]?.zi_convention).toBe("late");
+
+  const prevCount = calls.length;
+  mockPerson.current.value = { person_key: "day1", display_name: "Ca sáng", birth_datetime_local: "1990-05-10T09:30:00", gender: "nữ", timezone: "Asia/Ho_Chi_Minh" };
+  await flush();
+  const afterSwitch = calls.slice(prevCount).filter(([u]) => u === "/api/cross-paradigm/trang-hoi-tu");
+  expect(afterSwitch.length).toBe(1);
+  expect(afterSwitch[0][1].zi_convention).toBe("auto");
+
+  // Đổi timezone (đồng hồ 1943–1975) tự gọi lại API
+  const beforeTz = calls.length;
+  mockPerson.current.value = { ...mockPerson.current.value, timezone: "Etc/GMT-8" };
+  await flush();
+  const afterTz = calls.slice(beforeTz).filter(([u]) => u === "/api/cross-paradigm/trang-hoi-tu");
+  expect(afterTz.length).toBe(1);
+  expect(afterTz[0][1].timezone).toBe("Etc/GMT-8");
+});
+
+it("xử lý chuẩn 503 (cầu dao kiểm định), 422 mảng, cảnh báo hướng cửa và hoàn tác lỗi 403 khi gửi dấu ấn", async () => {
+  // 1) 503 khi cầu dao YI_TRANG_HOI_TU_API_ENABLED đang OFF
+  vi.stubGlobal("fetch", vi.fn(() => tra({ detail: "Đang chạy kiểm định phản biện trước khi mở chính thức." }, false, 503)));
+  await mountPanel();
+  expect(host.querySelector(".ht-pending-gate")).not.toBeNull();
+  expect(host.textContent).toContain("Đang chạy kiểm định phản biện");
+  app.unmount();
+  host.remove();
+
+  // 2) 422 dạng mảng Pydantic
+  vi.stubGlobal("fetch", vi.fn(() => tra({ detail: [{ loc: ["body", "facing_deg"], msg: "phải nhỏ hơn 360" }] }, false, 422)));
+  await mountPanel();
+  expect(host.querySelector(".ht-error").textContent).toContain("facing_deg: phải nhỏ hơn 360");
+  app.unmount();
+  host.remove();
+
+  // 3) Hướng cửa sai + guest không gọi POST /ung-nghiem + 403 rollback class .active
+  mockAuth.current.value = false;
+  vi.stubGlobal("fetch", vi.fn((url, opts) => {
+    calls.push([String(url), opts?.body ? JSON.parse(opts.body) : null]);
+    if (String(url).includes("/ung-nghiem")) return tra({ detail: "Cần đăng nhập" }, false, 403);
+    return tra(MOCK_REPORT);
+  }));
+  await mountPanel();
+  const degInput = host.querySelector(".ht-input-deg");
+  degInput.value = "400";
+  degInput.dispatchEvent(new Event("input"));
+  host.querySelector(".ht-run-btn").click();
+  await flush();
+  expect(host.querySelector(".ht-facing-warn")).not.toBeNull();
+
+  // Guest bấm phản hồi -> không gọi POST
+  const beforeFb = calls.filter(([u]) => u.includes("/ung-nghiem")).length;
+  host.querySelectorAll(".ht-fb-btn")[0].click();
+  await flush();
+  expect(calls.filter(([u]) => u.includes("/ung-nghiem")).length).toBe(beforeFb);
+  expect(host.textContent).toContain("Đăng nhập để lưu dài hạn");
+
+  // Đã đăng nhập nhưng server trả 403 -> hoàn tác trạng thái active
+  mockAuth.current.value = true;
+  host.querySelectorAll(".ht-fb-btn")[0].click();
+  await flush();
+  expect(host.querySelectorAll(".ht-fb-btn")[0].classList.contains("active")).toBe(false);
+  expect(host.textContent).toContain("Đăng nhập để lưu dài hạn");
+});

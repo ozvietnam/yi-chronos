@@ -62,6 +62,7 @@ const ChieuDomKinhPanel = defineAsyncComponent(() => import("./components/ChieuD
 const YiHermesChat = defineAsyncComponent(() => import("./components/YiHermesChat.vue"));
 const HoiHermesPanel = defineAsyncComponent(() => import("./components/HoiHermesPanel.vue"));
 const ChanDungPanel = defineAsyncComponent(() => import("./components/ChanDungPanel.vue"));
+const TrangHoiTuPanel = defineAsyncComponent(() => import("./components/TrangHoiTuPanel.vue"));
 const DeepReadingPanel = defineAsyncComponent(() => import("./components/DeepReadingPanel.vue"));
 const AtomVerifyPanel = defineAsyncComponent(() => import("./components/AtomVerifyPanel.vue"));
 const LexiconPanel = defineAsyncComponent(() => import("./components/LexiconPanel.vue"));
@@ -181,6 +182,7 @@ const NAV_GROUPS = [
     { id: "my-publications", icon: "my-publications", label: "Kết quả" },
   ] },
   { label: "Luận giải", tabs: [
+    { id: "hoi-tu", icon: "hoi-tu", label: "Trang Hội Tụ" },
     { id: "chan-dung", icon: "chan-dung", label: "Chân dung" },
     { id: "hoi-hermes", icon: "hoi-hermes", label: "Hỏi chuyên gia" },
     { id: "deep-reading", icon: "deep-reading", label: "Sổ tay chuyên sâu" },
@@ -212,6 +214,7 @@ const NAV_GROUPS = [
 ];
 const NAV_USER_GROUPS = [
   { label: "Luận giải", tabs: [
+    { id: "hoi-tu", icon: "hoi-tu", label: "Trang Hội Tụ" },
     { id: "chan-dung", icon: "chan-dung", label: "Chân dung" },
     { id: "hoi-hermes", icon: "hoi-hermes", label: "Hỏi chuyên gia" },
     { id: "deep-reading", icon: "deep-reading", label: "Sổ tay chuyên sâu" },
@@ -268,6 +271,7 @@ watch([isOwner, activeMainTab], () => {
 // họ vừa bấm thay vì mục mặc định. Chỉ nhận mục có trên thanh điều hướng của bản đang chạy; mục
 // chỉ-chủ thì chờ tới khi biết chắc là chủ (lớp chặn ở trên sẽ đẩy về trang đầu nếu đặt sớm).
 const NAV_KHACH_THEM = { label: "Khám phá thêm", tabs: [
+  { id: "hoi-tu", icon: "hoi-tu", label: "Trang Hội Tụ" },
   { id: "chan-dung", icon: "chan-dung", label: "Chân Dung" },
   { id: "tu-vi", icon: "tu-vi", label: "Tử Vi đầy đủ" },
   { id: "bat-tu", icon: "bat-tu", label: "Bát Tự" },
@@ -685,7 +689,18 @@ onBeforeUnmount(() => {
       <p v-if="error" class="status-message error">{{ error }}</p>
       <p v-if="feedbackStatus" class="status-message success">{{ feedbackStatus }}</p>
 
-      <TrangChu v-if="tabHien === 'trang-chu'" />
+      <template v-if="tabHien === 'trang-chu'">
+        <div class="hoi-tu-entry-strip">
+          <span class="hoi-tu-entry-copy">
+            Mới: <strong>Trang Hội Tụ 12 Môn</strong> — gom bản mệnh, câu hỏi quyết định và lịch pháp trên 1 trang.
+          </span>
+          <button type="button" class="hoi-tu-entry-btn" @click="onOpenPage('hoi-tu')">
+            <SchoolIcon name="hoi-tu" :size="15" />
+            <span>Mở Trang Hội Tụ →</span>
+          </button>
+        </div>
+        <TrangChu />
+      </template>
       <MoiDangKy v-else-if="tabHien === 'moi-dang-ky'" :key="activeMainTab" :ten="CAN_TAI_KHOAN[activeMainTab][0]" :gi="CAN_TAI_KHOAN[activeMainTab][1]" />
       <p v-else-if="tabHien === 'cho-dang-nhap'" class="status-message" role="status">Đang mở…</p>
 
@@ -1226,6 +1241,10 @@ onBeforeUnmount(() => {
         <AdminPanel />
       </section>
 
+      <section v-else-if="tabHien === 'hoi-tu'" class="single-column" aria-label="Trang Hội Tụ 12 môn">
+        <TrangHoiTuPanel @open-page="onOpenPage" />
+      </section>
+
       <section v-else-if="tabHien === 'chan-dung'" class="single-column" aria-label="Chân Dung khách hàng">
         <ChanDungPanel @open-product="onOpenProduct" @open-page="onOpenPage" />
       </section>
@@ -1268,3 +1287,63 @@ onBeforeUnmount(() => {
     <ReadingControls />
   </main>
 </template>
+
+<style scoped>
+.hoi-tu-entry-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  max-width: 980px;
+  margin: 0 auto 12px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-cite-bg);
+  color: var(--read-text-soft);
+  font-size: 0.875rem;
+}
+.hoi-tu-entry-copy strong { color: var(--read-heading); }
+.hoi-tu-entry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-btn-bg);
+  color: var(--read-btn-fg);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.hoi-tu-entry-btn:hover { filter: brightness(1.05); }
+.hoi-tu-entry-btn:focus-visible { outline: 2px solid var(--read-han); outline-offset: 2px; }
+</style>
+
+<style>
+@media print {
+  body:has(.ht-shell),
+  .app-shell:has(.ht-shell),
+  .app-shell:has(.ht-shell) .workspace,
+  .app-shell:has(.ht-shell) .workspace-editorial {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #1c1611 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+  .app-shell:has(.ht-shell) .topbar-v2,
+  .app-shell:has(.ht-shell) .main-tabs,
+  .app-shell:has(.ht-shell) .url-birth-banner,
+  .app-shell:has(.ht-shell) .hoi-tu-entry-strip,
+  .app-shell:has(.ht-shell) .rc-root,
+  .app-shell:has(.ht-shell) .hermes-fab,
+  .app-shell:has(.ht-shell) .hermes-overlay {
+    display: none !important;
+  }
+}
+</style>
