@@ -1,6 +1,8 @@
 <script setup>
 import { ref, onMounted } from "vue";
+import { muiDangNhap } from "../lib/dongHo.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
+import GioDongHo from "./GioDongHo.vue";
 
 const now = new Date();
 const hai = (n) => String(n ?? "").padStart(2, "0");
@@ -48,7 +50,7 @@ async function runLapSo() {
       body: JSON.stringify({
         birth_datetime_local: birthInput.value,
         gender: gender.value,
-        timezone: "Asia/Ho_Chi_Minh",
+        timezone: muiDangNhap(birthInput.value),
         max_age: 60,
       }),
     });
@@ -73,7 +75,7 @@ async function runKaoKhac() {
         birth_datetime_local: birthInput.value,
         cha_chi: chaChi.value || null,
         me_chi: meChi.value || null,
-        timezone: "Asia/Ho_Chi_Minh",
+        timezone: muiDangNhap(birthInput.value),
       }),
     });
     if (!r.ok) throw new Error(loiDeHieu(r.status, (await r.json().catch(() => ({}))).detail));
@@ -95,7 +97,7 @@ async function runGiaTac() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         birth_datetime_local: birthInput.value,
-        timezone: "Asia/Ho_Chi_Minh",
+        timezone: muiDangNhap(birthInput.value),
       }),
     });
     if (!r.ok) throw new Error(loiDeHieu(r.status, (await r.json().catch(() => ({}))).detail));
@@ -162,7 +164,7 @@ async function runSearch() {
     <div class="tb-stats" v-if="overview">
       <div class="tb-stat-card">
         <span class="tb-stat-label">Điều văn bản chính / tổng kho</span>
-        <strong class="tb-stat-val">{{ overview.total ? `${overview.total} (tổng 18.767)` : (overview.corpus?.tong_dieu_van ?? "18.767") }}</strong>
+        <strong class="tb-stat-val">{{ overview.total ? `${overview.total} (bản chính)` : (overview.corpus?.db_present && overview.corpus?.table_present && overview.corpus?.tong_dieu_van ? overview.corpus.tong_dieu_van : "—") }}</strong>
       </div>
       <div class="tb-stat-card">
         <span class="tb-stat-label">Khung Khảo Khắc</span>
@@ -209,6 +211,8 @@ async function runSearch() {
           </select>
         </label>
       </div>
+
+      <GioDongHo :sinh="birthInput" chi-nho />
 
       <div class="tb-actions">
         <button v-if="activeTab === 'lap-so'" type="button" class="btn-primary tb-run-btn" :disabled="loading" @click="runLapSo">
@@ -279,9 +283,9 @@ async function runSearch() {
 
 <style scoped>
 .tb-panel {
-  background: var(--read-surface, #fbf8f1);
-  color: var(--read-text, #2b241c);
-  border: 1px solid var(--read-border, #d8ccb4);
+  background: var(--read-surface);
+  color: var(--read-text);
+  border: 1px solid var(--read-border);
   border-radius: 12px;
   padding: 18px;
 }
@@ -292,11 +296,12 @@ async function runSearch() {
   gap: 12px;
   margin-bottom: 12px;
 }
-.tb-title { margin: 0 0 4px; font-size: 1.25rem; color: var(--read-ink, #1f2b27); }
-.tb-subtitle { margin: 0; font-size: 0.9rem; color: var(--read-text-soft, #5c5346); }
+.tb-title { margin: 0 0 4px; font-size: 1.25rem; color: var(--read-heading); }
+.tb-subtitle { margin: 0; font-size: 0.9rem; color: var(--read-text-soft); }
 .tb-badge {
-  background: var(--read-note-bg, #e7efe9);
-  color: var(--read-green, #245c44);
+  background: var(--read-note-bg);
+  color: var(--read-green);
+  border: 1px solid var(--read-border);
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 0.78rem;
@@ -304,8 +309,9 @@ async function runSearch() {
   white-space: nowrap;
 }
 .tb-note {
-  background: var(--read-cite-bg, #f3ecdc);
-  border-left: 3px solid var(--read-han, #8b5a2b);
+  background: var(--read-cite-bg);
+  border-left: 3px solid var(--read-cite-accent);
+  color: var(--read-text-soft);
   padding: 8px 12px;
   font-size: 0.85rem;
   margin-bottom: 12px;
@@ -317,82 +323,92 @@ async function runSearch() {
   margin-bottom: 14px;
 }
 .tb-stat-card {
-  background: var(--read-card-bg, #fffdf8);
-  border: 1px solid var(--read-border, #dfd4be);
+  background: var(--read-surface-elevated);
+  border: 1px solid var(--read-border);
   border-radius: 8px;
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
-.tb-stat-label { font-size: 0.78rem; color: var(--read-text-soft, #6a6052); }
-.tb-stat-val { font-size: 1.05rem; color: var(--read-green, #245c44); }
+.tb-stat-label { font-size: 0.78rem; color: var(--read-text-dim); }
+.tb-stat-val { font-size: 1.05rem; color: var(--read-han); }
 .tb-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .tb-tabs button {
-  background: #efe7d6;
-  color: #3a3026;
-  border: 1px solid #d4c6ab;
+  background: var(--read-bg-soft);
+  color: var(--read-text-soft);
+  border: 1px solid var(--read-border);
   border-radius: 8px;
   padding: 6px 12px;
   cursor: pointer;
   font-size: 0.86rem;
 }
+.tb-tabs button:hover {
+  background: var(--read-overlay-hover);
+  color: var(--read-heading);
+}
 .tb-tabs button.active {
-  background: #245c44;
-  color: #fdfbf6;
-  border-color: #245c44;
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg);
+  border-color: var(--read-border-strong);
+  font-weight: 600;
 }
 .tb-form-card {
-  background: #fffdf8;
-  border: 1px solid #dfd4be;
+  background: var(--read-surface-elevated);
+  border: 1px solid var(--read-border);
   border-radius: 8px;
   padding: 12px;
   margin-bottom: 12px;
 }
 .tb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-.tb-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; }
+.tb-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; color: var(--read-text-soft); }
 .tb-field input, .tb-field select {
   padding: 6px 8px;
-  border: 1px solid #c9bba0;
+  border: 1px solid var(--read-border-strong);
   border-radius: 6px;
-  background: #ffffff;
-  color: #2b241c;
+  background: var(--read-bg-soft);
+  color: var(--read-text);
 }
 .tb-inline { display: flex; gap: 6px; }
 .tb-inline input { flex: 1; }
 .tb-actions { margin-top: 10px; }
 .btn-primary {
-  background: #245c44;
-  color: #fffdf8;
-  border: none;
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg);
+  border: 1px solid var(--read-border-strong);
   border-radius: 6px;
   padding: 7px 14px;
+  font-weight: 600;
   cursor: pointer;
 }
 .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 .tb-error {
-  color: #9e2a2b;
-  background: #fbe9e7;
+  color: var(--read-vermilion-text);
+  background: var(--read-vermilion-soft);
+  border: 1px solid var(--read-border);
   padding: 8px 10px;
   border-radius: 6px;
   font-size: 0.86rem;
 }
 .tb-result {
-  background: #fffdf8;
-  border: 1px solid #dfd4be;
+  background: var(--read-surface-elevated);
+  border: 1px solid var(--read-border);
   border-radius: 8px;
   padding: 12px;
   margin-top: 10px;
 }
+.tb-result h3 { margin: 0 0 8px; color: var(--read-heading); }
 .tb-json {
-  background: #f5efe2;
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  color: var(--read-text);
   padding: 10px;
   border-radius: 6px;
   overflow-x: auto;
   font-size: 0.8rem;
   max-height: 260px;
 }
-.tb-zh { font-size: 1.05rem; color: #5c3a1a; }
-.tb-muted { color: #6c6356; font-size: 0.82rem; }
-.tb-list { padding-left: 18px; font-size: 0.88rem; }
+.tb-zh { font-size: 1.05rem; color: var(--read-han); }
+.tb-muted { color: var(--read-text-dim); font-size: 0.82rem; }
+.tb-list { padding-left: 18px; font-size: 0.88rem; color: var(--read-text-soft); }
 </style>

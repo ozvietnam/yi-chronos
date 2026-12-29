@@ -14,7 +14,7 @@
    - Đủ cả **`10` nhánh của `9 Tông Môn`** kinh điển (tách rõ *Trọng Thẩm* và *Nguyên Thủ* trong *Tặc Khắc*):
      - `Tặc Khắc (Trọng Thẩm)`: **`218`** · `Tặc Khắc (Nguyên Thủ)`: **`119`** · `Tỷ Dụng`: **`81`** · `Thiệp Hại`: **`76`** · `Dao Khắc`: **`72`** · `Phục Ngâm`: **`60`** · `Phản Ngâm`: **`60`** · `Mão Tinh`: **`16`** · `Biệt Trách`: **`9`** · `Bát Chuyên`: **`9`** (tổng = **`720`**).
 2. **Phép quét toàn không gian `8.640` bàn (`60` Hoa Giáp × `12` Nguyệt Tướng × `12` giờ):**
-   - **Phát hiện đại số:** dù không gian `(60 × 12 offset)` có `720` khóa danh nghĩa, số chữ ký **`(Tứ Khóa, Tam Truyền)` phân biệt thực sự là `621`** (do đối xứng lặp qua một số cặp Thiên Can ký cung trùng và ngày Bát Chuyên).
+   - **Phát hiện đại số:** dù không gian `(60 × 12 offset)` có `720` khóa danh nghĩa, số chữ ký **`(Tứ Khóa, Tam Truyền)` phân biệt thực sự là `623`** (sau khi vá chiều xét `_thiep_hai_depth` cho `thuong_khac_ha` — `上克下` trên `33/76` ca Thiệp Hại; bản nháp trước đếm sai hướng là `621`).
    - **Đối xứng tuyệt đối chiều xoay `12` Thiên Tướng (`Quý Nhân`):** `thuận = 4.320` (`50,00%`), `nghịch = 4.320` (`50,00%`).
 
 ---
@@ -22,12 +22,14 @@
 ## 2. Thái Ất Thần Số (`engine/tam_thuc/thai_at.py`) — Chu kỳ `72` Cục & `360` Năm
 
 1. **Kiểm chứng trọn 1 Kỷ Nguyên `360` năm (`1864–2223`):**
+   - *Lưu ý mốc khởi:* năm `1864` (Giáp Tý) thuộc **`cuc_72 = 37` (`Mậu Tý Nguyên`)**; mốc khởi **`cuc_72 = 1` (`Giáp Tý Nguyên`)** gần nhất là năm **`2044` (Giáp Tý)**.
    - Số cục duy nhất: **`72 / 72`**.
    - Số Hoa Giáp duy nhất: **`60 / 60`** (`lcm(72, 60) = 360`, đồng bộ `5` Nguyên × `72` năm = `360` năm).
    - Phân bố `8` cung Cửu Cung ngoại vi (bỏ Trung Cung `5`): **mỗi cung đúng `45` năm tuyệt đối** (`1, 2, 3, 4, 6, 7, 8, 9` = `45` mỗi cung; `Trung Cung 5 = 0`).
    - Bất biến chu kỳ: **`period_72_exact = true`**, **`period_24_exact = true`**, **`period_360_sync_with_60_hoa_giap = true`**.
 2. **Mốc mẫu năm `2026` (`Bính Ngọ`):**
    - `Thượng Nguyên Tích Niên = 10.155.943` · `Cục = 55 / 72` (`Nhâm Tý Nguyên`) · `Thái Ất` tại **cung `3` — `Cấn (艮)`** (năm `1/3`) · `Chủ Toán = 12` / `Khách Toán = 11` / `Định Toán = 23`.
+   - **Giới hạn phép toán (`ghi_chu_phap`):** `Chủ Toán / Khách Toán` và `Thủy Kích` hiện tại là **chỉ số đại số rút gọn (chưa phải trọng số cổ điển `無天 / 無地 / 無人`)** của *Kim Kính Thức Kinh*.
 
 ---
 

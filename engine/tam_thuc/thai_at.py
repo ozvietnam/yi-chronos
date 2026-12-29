@@ -67,9 +67,12 @@ _PALACE_TO_RING_IDX = {1: 14, 2: 8, 3: 2, 4: 4, 6: 12, 7: 10, 8: 0, 9: 6}
 
 
 def _tinh_toan_so(tai_yi_palace: int, target_ring_idx: int) -> tuple[int, str]:
-    """Đếm vòng 16 thần từ vị trí Thái Ất tới Văn Xương (Chủ) hoặc Thủy Kích (Khách)."""
+    """Đếm vòng 16 thần từ vị trí Thái Ất tới Văn Xương (Chủ) hoặc Thủy Kích (Khách).
+
+    Lưu ý: đây là **chỉ số đại số rút gọn** (`dist + tai_yi_palace`), chưa cài bộ
+    trọng số cổ điển `無天 / 無地 / 無人` và phép tính Thủy Kích đầy đủ của *Kim Kính Thức Kinh*.
+    """
     start = _PALACE_TO_RING_IDX[tai_yi_palace]
-    # Phép cộng trọng số cung theo vòng (1..9 chuẩn Kim Kính): dùng khoảng cách mod 16 + cung gốc làm chỉ số đại số tái lập
     dist = (target_ring_idx - start) % 16
     so = dist + tai_yi_palace if dist > 0 else 10 + tai_yi_palace
     if so < 10:
@@ -143,13 +146,18 @@ def tinh_thai_at_nien_gia(year_ce: int) -> dict[str, Any]:
             "khach_loai": khach_loai,
             "dinh_toan": dinh_toan,
             "tuong_quan": "Chủ > Khách" if chu_toan > khach_toan else ("Khách > Chủ" if khach_toan > chu_toan else "Chủ = Khách (hòa)"),
+            "ghi_chu_phap": "chỉ số đại số rút gọn (chưa phải trọng số cổ điển 無天/無地/無人)",
         },
         "source": THAI_AT_SOURCE,
     }
 
 
 def audit_thai_at_360_cycle(start_year: int = 1864) -> dict[str, Any]:
-    """Kiểm chứng đại số trọn 1 Kỷ Nguyên 360 năm (`5 × 72 = 360`, đồng bộ `6 × 60` Hoa Giáp)."""
+    """Kiểm chứng đại số trọn 1 Kỷ Nguyên 360 năm (`5 × 72 = 360`, đồng bộ `6 × 60` Hoa Giáp).
+
+    Lưu ý mốc khởi: năm `1864` (Giáp Tý) thuộc `cuc_72 = 37` (`Mậu Tý Nguyên`); mốc khởi
+    `cuc_72 = 1` (`Giáp Tý Nguyên`) gần nhất là năm `2044` (Giáp Tý).
+    """
     cucs = set()
     palaces: Counter[int] = Counter()
     nguyens: Counter[str] = Counter()

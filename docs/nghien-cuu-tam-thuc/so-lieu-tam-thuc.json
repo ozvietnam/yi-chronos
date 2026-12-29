@@ -28,15 +28,15 @@
       "so_truyen_branch_counts": {
         "Tý": 66,
         "Sửu": 54,
-        "Dần": 66,
-        "Mão": 58,
+        "Dần": 70,
+        "Mão": 61,
         "Thìn": 56,
-        "Tỵ": 87,
-        "Ngọ": 59,
+        "Tỵ": 84,
+        "Ngọ": 57,
         "Mùi": 46,
         "Thân": 59,
         "Dậu": 50,
-        "Tuất": 51,
+        "Tuất": 49,
         "Hợi": 68
       },
       "phuc_ngam_count": 60,
@@ -44,7 +44,7 @@
     },
     "toan_khong_gian_8640": {
       "total_charts": 8640,
-      "unique_4khoa_3truyen_patterns": 621,
+      "unique_4khoa_3truyen_patterns": 623,
       "khoa_space_60x12_offset": 720,
       "tong_mon_counts": {
         "Tặc Khắc (Trọng Thẩm)": 2616,
@@ -326,7 +326,8 @@
         "khach_toan": 11,
         "khach_loai": "Đoản toán (nhịp trung bình)",
         "dinh_toan": 23,
-        "tuong_quan": "Chủ > Khách"
+        "tuong_quan": "Chủ > Khách",
+        "ghi_chu_phap": "chỉ số đại số rút gọn (chưa phải trọng số cổ điển 無天/無地/無人)"
       },
       "source": {
         "title_vi": "Thái Ất Kim Kính Thức Kinh (太乙金鏡式經 — Tứ Khố Toàn Thư)",

@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
 import { createApp, nextTick } from "vue";
 
 let app, host, calls;
@@ -9,6 +11,9 @@ beforeEach(() => {
   calls = [];
   vi.stubGlobal("fetch", vi.fn((url, opts) => {
     calls.push([String(url), opts?.body ? JSON.parse(opts.body) : null]);
+    if (String(url).startsWith("/api/gio-sinh/doi-gio")) {
+      return tra({ tru: 0, can_hoi: false, lua_chon: [], khac: [], lap_la: "1970-06-15T07:30" });
+    }
     if (String(url).includes("/dai-luc-nham/lap")) {
       return tra({
         status: "ok",
@@ -28,7 +33,12 @@ beforeEach(() => {
         cuc_72: 55,
         nguyen_5: "Nhâm Tý Nguyên",
         thai_at: { cung: 3, ten: "Cấn (艮)", nam_trong_cung: 1 },
-        toan_so: { chu_toan: 12, khach_toan: 11, tuong_quan: "Chủ > Khách" },
+        toan_so: {
+          chu_toan: 12,
+          khach_toan: 11,
+          tuong_quan: "Chủ > Khách",
+          ghi_chu_phap: "chỉ số đại số rút gọn (chưa phải trọng số cổ điển 無天/無地/無人)",
+        },
       });
     }
     return tra({});
@@ -52,17 +62,27 @@ async function mountPanel() {
   await cho();
 }
 
-it("dựng bàn Đại Lục Nhâm 720 khóa và không chứa tím AI", async () => {
+it("dựng bàn Đại Lục Nhâm 720 khóa kèm đồng hồ nơi sinh, dùng token tối và không chứa tím AI", async () => {
   await mountPanel();
+  const { nhoMui } = await import("../lib/dongHo.js");
+  nhoMui("1970-06-15T07:30", "Etc/GMT-8");
+  const dt = host.querySelector(".tt-dln-dt");
+  dt.value = "1970-06-15T07:30";
+  dt.dispatchEvent(new Event("input"));
+  await cho();
   host.querySelector(".tt-dln-run").click();
   await cho();
-  expect(calls[0][0]).toBe("/api/tam-thuc-thiet-ban/dai-luc-nham/lap");
+  const lapCall = calls.find(([u]) => u === "/api/tam-thuc-thiet-ban/dai-luc-nham/lap");
+  expect(lapCall?.[1]?.timezone).toBe("Etc/GMT-8");
   expect(host.textContent).toContain("Tặc Khắc (Trọng Thẩm)");
   expect(host.textContent).toContain("Sơ Truyền");
   expect(host.innerHTML.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+  const src = fs.readFileSync(path.resolve(__dirname, "TamThucPanel.vue"), "utf8");
+  expect(src).toContain("muiDangNhap");
+  expect(src).not.toMatch(/#fbf8f1|#fffdf8|#f5efe2|#efe7d6|--read-ink|--read-card-bg/);
 });
 
-it("chuyển sang Thái Ất Niên Gia và hiển thị đúng cục 55/72 năm 2026", async () => {
+it("chuyển sang Thái Ất Niên Gia và hiển thị đúng cục 55/72 năm 2026 kèm ghi chú chỉ số rút gọn", async () => {
   await mountPanel();
   host.querySelectorAll(".tt-tabs button")[1].click();
   await cho();
@@ -72,7 +92,9 @@ it("chuyển sang Thái Ất Niên Gia và hiển thị đúng cục 55/72 năm 
   await cho();
   host.querySelector(".tt-ta-run").click();
   await cho();
-  expect(calls[0][1]).toMatchObject({ year_ce: 2026 });
+  const taCall = calls.find(([u]) => u.includes("/thai-at/tinh"));
+  expect(taCall?.[1]).toMatchObject({ year_ce: 2026 });
   expect(host.textContent).toContain("55 / 72");
   expect(host.textContent).toContain("10155943");
+  expect(host.textContent).toContain("chỉ số đại số rút gọn");
 });

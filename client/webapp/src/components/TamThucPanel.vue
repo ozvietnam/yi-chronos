@@ -1,6 +1,8 @@
 <script setup>
 import { ref } from "vue";
+import { muiDangNhap } from "../lib/dongHo.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
+import GioDongHo from "./GioDongHo.vue";
 
 const STEMS = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
 const BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
@@ -27,7 +29,7 @@ async function runDaiLucNham() {
   dlnResult.value = null;
   try {
     const body = modeDln.value === "datetime"
-      ? { datetime_local: dlnDatetime.value, timezone: "Asia/Ho_Chi_Minh" }
+      ? { datetime_local: dlnDatetime.value, timezone: muiDangNhap(dlnDatetime.value) }
       : { day_stem: dayStem.value, day_branch: dayBranch.value, hour_branch: hourBranch.value, nguyet_tuong: nguyetTuong.value };
     const r = await fetch("/api/tam-thuc-thiet-ban/dai-luc-nham/lap", {
       method: "POST",
@@ -97,6 +99,7 @@ async function runThaiAt() {
           <span>Thời điểm chiêm</span>
           <input v-model="dlnDatetime" type="datetime-local" class="tt-dln-dt" />
         </label>
+        <GioDongHo :sinh="dlnDatetime" chi-nho />
       </div>
       <div v-else class="tt-grid">
         <label class="tt-field">
@@ -164,6 +167,9 @@ async function runThaiAt() {
           <div class="tt-chip"><strong>Cung Thái Ất:</strong> {{ thaiAtResult.thai_at.cung }} — {{ thaiAtResult.thai_at.ten }} (năm {{ thaiAtResult.thai_at.nam_trong_cung }}/3)</div>
           <div class="tt-chip"><strong>Chủ Toán / Khách Toán:</strong> {{ thaiAtResult.toan_so.chu_toan }} / {{ thaiAtResult.toan_so.khach_toan }} ({{ thaiAtResult.toan_so.tuong_quan }})</div>
         </div>
+        <p class="tt-muted">
+          Ghi chú phép tính: {{ thaiAtResult.toan_so.ghi_chu_phap || "chỉ số đại số rút gọn (chưa phải trọng số cổ điển 無天/無地/無人)" }}.
+        </p>
       </div>
     </div>
 
@@ -173,9 +179,9 @@ async function runThaiAt() {
 
 <style scoped>
 .tt-panel {
-  background: #fbf8f1;
-  color: #2b241c;
-  border: 1px solid #d8ccb4;
+  background: var(--read-surface);
+  color: var(--read-text);
+  border: 1px solid var(--read-border);
   border-radius: 12px;
   padding: 18px;
 }
@@ -186,11 +192,12 @@ async function runThaiAt() {
   gap: 12px;
   margin-bottom: 12px;
 }
-.tt-title { margin: 0 0 4px; font-size: 1.25rem; color: #1f2b27; }
-.tt-subtitle { margin: 0; font-size: 0.9rem; color: #5c5346; }
+.tt-title { margin: 0 0 4px; font-size: 1.25rem; color: var(--read-heading); }
+.tt-subtitle { margin: 0; font-size: 0.9rem; color: var(--read-text-soft); }
 .tt-badge {
-  background: #e7efe9;
-  color: #245c44;
+  background: var(--read-note-bg);
+  color: var(--read-green);
+  border: 1px solid var(--read-border);
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 0.78rem;
@@ -198,56 +205,77 @@ async function runThaiAt() {
   white-space: nowrap;
 }
 .tt-note {
-  background: #f3ecdc;
-  border-left: 3px solid #8b5a2b;
+  background: var(--read-cite-bg);
+  border-left: 3px solid var(--read-cite-accent);
+  color: var(--read-text-soft);
   padding: 8px 12px;
   font-size: 0.85rem;
   margin-bottom: 12px;
 }
 .tt-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .tt-tabs button {
-  background: #efe7d6;
-  color: #3a3026;
-  border: 1px solid #d4c6ab;
+  background: var(--read-bg-soft);
+  color: var(--read-text-soft);
+  border: 1px solid var(--read-border);
   border-radius: 8px;
   padding: 6px 12px;
   cursor: pointer;
 }
-.tt-tabs button.active { background: #245c44; color: #fdfbf6; border-color: #245c44; }
+.tt-tabs button:hover {
+  background: var(--read-overlay-hover);
+  color: var(--read-heading);
+}
+.tt-tabs button.active {
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg);
+  border-color: var(--read-border-strong);
+  font-weight: 600;
+}
 .tt-card {
-  background: #fffdf8;
-  border: 1px solid #dfd4be;
+  background: var(--read-surface-elevated);
+  border: 1px solid var(--read-border);
   border-radius: 8px;
   padding: 14px;
 }
-.tt-mode-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; font-size: 0.86rem; }
+.tt-mode-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; font-size: 0.86rem; color: var(--read-text-soft); }
 .tt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 10px; }
-.tt-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; }
+.tt-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; color: var(--read-text-soft); }
 .tt-field input, .tt-field select {
   padding: 6px 8px;
-  border: 1px solid #c9bba0;
+  border: 1px solid var(--read-border-strong);
   border-radius: 6px;
-  background: #ffffff;
-  color: #2b241c;
+  background: var(--read-bg-soft);
+  color: var(--read-text);
 }
 .btn-primary {
-  background: #245c44;
-  color: #fffdf8;
-  border: none;
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg);
+  border: 1px solid var(--read-border-strong);
   border-radius: 6px;
   padding: 7px 14px;
+  font-weight: 600;
   cursor: pointer;
 }
 .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-.tt-result { margin-top: 12px; border-top: 1px dashed #d8ccb4; padding-top: 10px; }
-.tt-meta { font-size: 0.9rem; margin: 0 0 8px; }
+.tt-result { margin-top: 12px; border-top: 1px dashed var(--read-border-strong); padding-top: 10px; }
+.tt-result h4 { margin: 8px 0 6px; color: var(--read-heading); }
+.tt-meta { font-size: 0.9rem; margin: 0 0 8px; color: var(--read-text-soft); }
 .tt-chip-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 8px; }
 .tt-chip {
-  background: #f5efe2;
-  border: 1px solid #dfd4be;
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
   border-radius: 6px;
   padding: 8px 10px;
   font-size: 0.84rem;
+  color: var(--read-text);
 }
-.tt-error { color: #9e2a2b; background: #fbe9e7; padding: 8px 10px; border-radius: 6px; font-size: 0.86rem; }
+.tt-muted { color: var(--read-text-dim); font-size: 0.82rem; margin: 4px 0 0; }
+.tt-error {
+  color: var(--read-vermilion-text);
+  background: var(--read-vermilion-soft);
+  border: 1px solid var(--read-border);
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.86rem;
+}
 </style>

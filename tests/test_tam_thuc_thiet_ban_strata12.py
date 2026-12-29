@@ -39,7 +39,7 @@ def test_dai_luc_nham_720_va_8640_invariants():
 
     r8640 = audit_8640_toan_khong_gian()
     assert r8640["total_charts"] == 8640
-    assert r8640["unique_4khoa_3truyen_patterns"] == 621
+    assert r8640["unique_4khoa_3truyen_patterns"] == 623
     assert r8640["quy_nhan_direction_counts"] == {"thuận": 4320, "nghịch": 4320}
 
 
@@ -71,28 +71,55 @@ def test_thai_at_360_cycle_va_nam_2026():
     assert y2026["tich_nien"] == 10_155_943
     assert y2026["cuc_72"] == 55
     assert y2026["thai_at"]["cung"] == 3
+    assert "chỉ số đại số rút gọn" in y2026["toan_so"]["ghi_chu_phap"]
     assert y2026["source"]["license_spdx"] == "PUBLIC-DOMAIN"
+    assert tinh_thai_at_nien_gia(1864)["cuc_72"] == 37
+    assert tinh_thai_at_nien_gia(2044)["cuc_72"] == 1
 
 
 def test_standalone_api_router_endpoints():
     client = _client()
     ov = client.get("/api/tam-thuc-thiet-ban/thiet-ban/overview")
     assert ov.status_code == 200
-    assert ov.json()["khao_khac_frames"]["so_khac_8x12"] == 96
-    assert ov.json()["khao_khac_frames"]["tieu_khac_10x12"] == 120
+    ov_j = ov.json()
+    assert ov_j["khao_khac_frames"]["so_khac_8x12"] == 96
+    assert ov_j["khao_khac_frames"]["tieu_khac_10x12"] == 120
+    assert isinstance(ov_j["corpus"]["db_present"], bool)
+    assert isinstance(ov_j["corpus"]["table_present"], bool)
 
-    kk = client.post("/api/tam-thuc-thiet-ban/thiet-ban/kao-khac", json={"birth_datetime_local": "1984-05-10T08:00"})
-    assert kk.status_code == 200
-    assert kk.json()["phu_mau_chi"] is not None
+    # 3 route Thiết Bản trùng lặp với api/thiet_ban.py đã được gỡ bỏ
+    assert client.post("/api/tam-thuc-thiet-ban/thiet-ban/kao-khac", json={"birth_datetime_local": "1984-05-10T08:00"}).status_code == 404
 
     dln = client.post("/api/tam-thuc-thiet-ban/dai-luc-nham/lap", json={"datetime_local": "2026-12-29T20:00"})
     assert dln.status_code == 200 and len(dln.json()["tam_truyen"]) == 3
 
+    dln_manual = client.post(
+        "/api/tam-thuc-thiet-ban/dai-luc-nham/lap",
+        json={"day_stem": "Giáp", "day_branch": "Tý", "hour_branch": "Tý", "nguyet_tuong": "Hợi"},
+    )
+    assert dln_manual.status_code == 200
+
+    bad_empty = client.post("/api/tam-thuc-thiet-ban/dai-luc-nham/lap", json={})
+    assert bad_empty.status_code == 400
+    bad_stem = client.post(
+        "/api/tam-thuc-thiet-ban/dai-luc-nham/lap",
+        json={"day_stem": "SaiCan", "day_branch": "Tý", "hour_branch": "Tý", "nguyet_tuong": "Hợi"},
+    )
+    assert bad_stem.status_code == 400
+
+    bad_nt = client.get("/api/tam-thuc-thiet-ban/dai-luc-nham/720-summary?nguyet_tuong=Sai")
+    assert bad_nt.status_code == 400
+
     ta = client.post("/api/tam-thuc-thiet-ban/thai-at/tinh", json={"year_ce": 2026})
     assert ta.status_code == 200 and ta.json()["cuc_72"] == 55
+    assert "chỉ số đại số rút gọn" in ta.json()["toan_so"]["ghi_chu_phap"]
 
-    bad = client.post("/api/tam-thuc-thiet-ban/dai-luc-nham/lap", json={})
-    assert bad.status_code == 400
+    ck = client.get("/api/tam-thuc-thiet-ban/thai-at/chu-ky?start_year=1864")
+    assert ck.status_code == 200 and ck.json()["period_360_sync_with_60_hoa_giap"] is True
+
+    # Kiểm chứng rate_limit_caller thật trên /dai-luc-nham/720-summary (limit=12/60s)
+    statuses = [client.get("/api/tam-thuc-thiet-ban/dai-luc-nham/720-summary?nguyet_tuong=Hợi").status_code for _ in range(13)]
+    assert statuses[-1] == 429 and 200 in statuses
 
 
 def test_so_lieu_tam_thuc_va_thiet_ban_18767():

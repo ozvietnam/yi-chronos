@@ -157,8 +157,12 @@ def _tuan_khong(day_stem: str, day_branch: str) -> tuple[str, str]:
     return BRANCHES[(xun_head + 10) % 12], BRANCHES[(xun_head + 11) % 12]
 
 
-def _thiep_hai_depth(dia_start: str, thien_top: str) -> int:
-    """Đếm số lớp chịu khắc/giao từ Địa bàn gốc đến vị trí Thiên bàn (xoay thuận mod 12)."""
+def _thiep_hai_depth(dia_start: str, thien_top: str, mode: str = "ha_tac_thuong") -> int:
+    """Đếm số lớp chịu khắc/giao từ Địa bàn gốc đến vị trí Thiên bàn (xoay thuận mod 12).
+
+    - `ha_tac_thuong` (下賊上): đếm Địa bàn / Can ký cung KHẮC Thượng thần.
+    - `thuong_khac_ha` (上克下): đếm Thượng thần KHẮC Địa bàn / Can ký cung.
+    """
     top_el = BRANCH_EL[thien_top]
     d_idx = BRANCHES.index(dia_start)
     t_idx = BRANCHES.index(thien_top)
@@ -166,21 +170,27 @@ def _thiep_hai_depth(dia_start: str, thien_top: str) -> int:
     depth = 0
     for s in range(steps + 1):
         d_b = BRANCHES[(d_idx + s) % 12]
-        if _CTL[BRANCH_EL[d_b]] == top_el:
-            depth += 1
-        # Kể cả can ký cung tại ô d_b (nếu có)
-        for st, kc in CAN_KY_CUNG.items():
-            if kc == d_b and _CTL[STEM_EL[st]] == top_el:
+        if mode == "thuong_khac_ha":
+            if _CTL[top_el] == BRANCH_EL[d_b]:
                 depth += 1
+            for st, kc in CAN_KY_CUNG.items():
+                if kc == d_b and _CTL[top_el] == STEM_EL[st]:
+                    depth += 1
+        else:
+            if _CTL[BRANCH_EL[d_b]] == top_el:
+                depth += 1
+            for st, kc in CAN_KY_CUNG.items():
+                if kc == d_b and _CTL[STEM_EL[st]] == top_el:
+                    depth += 1
     return depth
 
 
-def _pick_by_thiep_hai(cands: list[tuple[int, str, str]], day_stem: str) -> tuple[str, str]:
+def _pick_by_thiep_hai(cands: list[tuple[int, str, str]], day_stem: str, mode: str = "ha_tac_thuong") -> tuple[str, str]:
     """Chọn ứng viên khi Tỷ Dụng vẫn còn >= 2 (hoặc = 0) theo Thiệp Hại (Mạnh -> Trọng -> Quý)."""
     scored = []
     is_yang = _is_yang_stem(day_stem)
     for k_idx, dia_b, thien_b in cands:
-        depth = _thiep_hai_depth(dia_b, thien_b)
+        depth = _thiep_hai_depth(dia_b, thien_b, mode=mode)
         tier = 2 if dia_b in _MANH else (1 if dia_b in _TRONG else 0)
         # Ưu tiên depth cao nhất; hòa thì Mạnh > Trọng > Quý; hòa nữa Can dương ưu tiên Can (k_idx nhỏ), Can âm ưu tiên Chi (k_idx lớn)
         pref = -k_idx if is_yang else k_idx
@@ -239,7 +249,7 @@ def _solve_tam_truyen(
                     c1 = unique[0][2]
                 else:
                     ty = [t for t in unique if _is_yang_branch(t[2]) == day_yang]
-                    c1 = ty[0][2] if len(ty) == 1 else _pick_by_thiep_hai(ty or unique, day_stem)[0]
+                    c1 = ty[0][2] if len(ty) == 1 else _pick_by_thiep_hai(ty or unique, day_stem, mode=mode)[0]
                 return _chain(c1), "Phản Ngâm", f"Thiên–Địa đối xung, có {mode}."
         # Tỉnh Lan thể (vô khắc)
         c1 = _DICH_MA[day_branch]
@@ -258,13 +268,13 @@ def _solve_tam_truyen(
         if len(ty) == 1:
             c1 = ty[0][2]
             return _chain(c1), "Tỷ Dụng", f"{len(unique)} khóa {mode}, lọc đồng âm dương Can ngày còn {c1}."
-        c1, why = _pick_by_thiep_hai(ty or unique, day_stem)
+        c1, why = _pick_by_thiep_hai(ty or unique, day_stem, mode=mode)
         return _chain(c1), "Thiệp Hại", why
 
     # 4. Dao Khắc (Thượng thần k2, k3, k4 khắc Can trước; rồi Can khắc Thượng thần)
     dao_in = [(k["khoa"], k["duoi"], k["tren"]) for k in tu_khoa[1:] if _CTL[BRANCH_EL[k["tren"]]] == day_el]
     dao_out = [(k["khoa"], k["duoi"], k["tren"]) for k in tu_khoa[1:] if _CTL[day_el] == BRANCH_EL[k["tren"]]]
-    for label_dir, cs in (("Hao Dao", dao_in), ("Đạn Xạ", dao_out)):
+    for label_dir, cs, dao_mode in (("Hao Dao", dao_in, "thuong_khac_ha"), ("Đạn Xạ", dao_out, "ha_tac_thuong")):
         if not cs:
             continue
         unique = list({t[2]: t for t in cs}.values())
@@ -275,7 +285,7 @@ def _solve_tam_truyen(
         if len(ty) == 1:
             c1 = ty[0][2]
             return _chain(c1), "Dao Khắc", f"{label_dir} + Tỷ Dụng chọn {c1}."
-        c1, why = _pick_by_thiep_hai(ty or unique, day_stem)
+        c1, why = _pick_by_thiep_hai(ty or unique, day_stem, mode=dao_mode)
         return _chain(c1), "Dao Khắc", f"{label_dir} + {why}."
 
     # 5. Bát Chuyên (Can ký cung đồng Chi ngày, vô khắc/dao khắc)
