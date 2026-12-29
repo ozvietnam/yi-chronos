@@ -15,7 +15,6 @@ from __future__ import annotations
 from core.hexagram import get_hexagram_by_binary
 from engine.luc_hao import jingfang as jf
 from engine.thiet_ban.bat_quai_lan import HAU_THIEN_TO_BITS
-from engine.thiet_ban.lap_so import tra_dieu_van
 
 # ── 河洛 起卦 (考刻) — 天干配数: 戊1, 乙癸2, 庚3, 辛4, 壬甲6, 丁7, 丙8, 己9 (5寄中) ──
 HALOC_CAN = {"Giáp": 6, "Ất": 2, "Bính": 8, "Đinh": 7, "Mậu": 1,
@@ -83,6 +82,7 @@ def phu_mau_hao(binary: str) -> str | None:
 
 def _flu(mat_so: int) -> str | None:
     """条文 流度 thật từ corpus (nếu SẠCH); None nếu OCR dính prose/code 流度."""
+    from engine.thiet_ban.lap_so import tra_dieu_van
     v = tra_dieu_van(mat_so, prefer_tujie=True) or {}
     zh = v.get("zh")
     if not zh:
@@ -163,6 +163,7 @@ def kao_khac_from_birth(birth_dt: str, cha_chi: str | None = None,
     # 父母生肖化卦取数 (lục thân bổ sung) khi có cả sinh tiêu cha + mẹ
     if cha_chi and me_chi:
         from engine.thiet_ban.bat_quai_gia_tac import phu_mau_sinh_tieu
+        from engine.thiet_ban.lap_so import tra_dieu_van
         q = phu_mau_sinh_tieu(cha_chi, me_chi)
         v = tra_dieu_van(q["so"], prefer_tujie=True) or {}
         out["phu_mau_hoa_que"] = {**q, "dieu_van": v.get("zh"), "vi": v.get("vi"),

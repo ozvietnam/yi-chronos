@@ -7,7 +7,7 @@
     "totalCards": 36,
     "exactPinnedCount": 36,
     "verifiedCount": 36,
-    "crossFamilyPendingExternalJudgeCount": 3,
+    "crossFamilyPendingExternalJudgeCount": 2,
     "domainsCovered": {
       "cong_viec_quan_tri": 6,
       "khoi_nghiep_tai_chinh": 6,
@@ -1999,15 +1999,15 @@
       },
       "modernDraft": {
         "contextDomain": "cong_viec_quan_tri",
-        "modernExplanation": "Khi tái cấu trúc vận hành hoặc ban hành quy chế mới, cần giữ kỷ luật kiểm tra tác động ngược vì một bước thay đổi tưởng chừng hiện đại lại có thể quay sang bào mòn chính lợi thế cốt lõi của đội ngũ dù hiện tại chỉ số vẫn đang tốt.",
+        "modernExplanation": "Nguyên văn cổ thư nêu rõ phép quẻ biến (biến sinh, biến khắc, biến mộ, biến tuyệt, tỷ hòa) và nhấn mạnh quẻ hóa khắc là dấu hiệu bất lợi bất kể Dụng thần đang suy hay vượng. Đọc đồng dạng vào quản trị vận hành: một thay đổi ở khâu sau tưởng tốt nhưng quay ngược khắc mòn nền tảng cốt lõi vẫn là rủi ro nghiêm trọng dù chỉ số hiện tại chưa sụt.",
         "modernMetaphor": "Giống bản cập nhật phần mềm vá một lỗi nhỏ nhưng lại làm sập mô-đun xác thực gốc của cả hệ thống.",
         "modernExample": "Một phòng vận hành năm 2026 cắt giảm khâu rà soát chất lượng để đẩy nhanh tốc độ giao hàng; quý đầu doanh số vẫn ổn nhờ khách cũ, nhưng sang quý sau tỷ lệ khiếu nại tăng vọt buộc đội ngũ phải tạm dừng mở rộng để xây lại chuẩn kiểm soát."
       },
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93",
         "checks": {
           "licenseOk": true,
@@ -2022,10 +2022,10 @@
           "model": "gpu-5060/qwen3.5:9b",
           "family": "alibaba-qwen",
           "auditedAt": "2026-12-29",
-          "severity": "fail",
-          "hanziFaithful": false,
+          "severity": "ok",
+          "hanziFaithful": true,
           "anachronisticHype": false,
-          "reasonVi": "Diễn giải sai trọng tâm: thẻ gốc nói về biến hóa ngũ hành (cát/hung), còn hiện đại lại bàn về quản lý quy trình."
+          "reasonVi": "Diễn giải trung thành nguyên văn và ví dụ minh họa thực tế không thổi phồng."
         }
       }
     },

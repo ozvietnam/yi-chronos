@@ -131,6 +131,9 @@ tests/test_luu_nguyet.py
 tests/test_m5_bat_tu_ha_lac_fixes.py
 tests/test_m5_tu_vi_fixes.py
 tests/test_m6_adr0002_polyphonic_cjk.py
+tests/test_m7_corpus_catalog_and_thiet_ban_import.py
+tests/test_m7_ky_mon_thiet_ban_bat_tu.py
+tests/test_m7_tuoi_mu_adr0040_and_6schools.py
 tests/test_mai_hoa_gieo_dung.py
 tests/test_mai_hoa_nntt.py
 tests/test_mai_hoa_theo_sach.py

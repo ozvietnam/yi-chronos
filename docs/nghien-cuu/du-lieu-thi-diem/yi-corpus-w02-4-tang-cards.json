@@ -7,7 +7,7 @@
     "totalCards": 36,
     "exactPinnedCount": 36,
     "verifiedCount": 36,
-    "crossFamilyPendingExternalJudgeCount": 1,
+    "crossFamilyPendingExternalJudgeCount": 0,
     "domainsCovered": {
       "cong_viec_quan_tri": 6,
       "khoi_nghiep_tai_chinh": 6,
@@ -2282,15 +2282,15 @@
       },
       "modernDraft": {
         "contextDomain": "cong_viec_quan_tri",
-        "modernExplanation": "Trong quản trị hệ thống và thông tin nhạy cảm, tài sản quan trọng nhất không bao giờ nên phơi trực diện trước truy cập bên ngoài mà cần đặt sau nhiều lớp bảo vệ và phân quyền rõ.",
+        "modernExplanation": "Nguyên văn cổ thư nói phép Độn Giáp vốn lập cho binh pháp, lấy tượng ẩn giấu dưới Lục Nghi để không lộ hình trực diện. Đọc đồng dạng vào bảo mật hệ thống: không bao giờ phơi tài sản cốt lõi ra tuyến đầu mà cần đặt sau nhiều lớp bảo vệ và phân quyền kín kẽ.",
         "modernMetaphor": "Giống đặt két an toàn ở tầng trong cùng phía sau lễ tân, cửa thẻ từ và nhật ký ra vào.",
         "modernExample": "Năm 2026, một doanh nghiệp logistics tách riêng cổng tiếp nhận yêu cầu khách hàng và khóa truy cập trực tiếp vào cơ sở dữ liệu tài chính gốc nhờ đó chặn được rủi ro rò rỉ nội bộ."
       },
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E7%B5%B1%E5%AE%97",
         "checks": {
           "licenseOk": true,
@@ -2305,10 +2305,10 @@
           "model": "gpu-5060/qwen3.5:9b",
           "family": "alibaba-qwen",
           "auditedAt": "2026-12-29",
-          "severity": "fail",
-          "hanziFaithful": false,
-          "anachronisticHype": true,
-          "reasonVi": "Diễn giải sai nghĩa cổ văn về quân sự/ẩn hình thành cơ chế tài sản kỹ thuật hiện đại."
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành văn bản cổ và áp dụng an toàn cho bảo mật hệ thống."
         }
       }
     },

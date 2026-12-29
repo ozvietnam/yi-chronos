@@ -206,12 +206,15 @@ def import_translations(
             except json.JSONDecodeError:
                 _reject("json_loi")
                 continue
+            if not isinstance(rec, dict):
+                _reject("json_khong_phai_object")
+                continue
 
             if rec.get("corpus") and rec.get("corpus") != corpus:
                 _reject("sai_corpus")
                 continue
             vid = rec.get("verse_id")
-            if not isinstance(vid, int):
+            if not isinstance(vid, int) or isinstance(vid, bool):
                 _reject("thieu_verse_id")
                 continue
             zh_in = str(rec.get("zh") or "").strip()
@@ -229,9 +232,25 @@ def import_translations(
             if row["book_corpus_id"] != corpus:
                 _reject("sai_corpus_db")
                 continue
-            if rec.get("seq_no") is not None and int(rec["seq_no"]) != int(row["seq_no"]):
-                _reject("lech_seq_no")
-                continue
+            seq_raw = rec.get("seq_no")
+            if seq_raw is not None:
+                if isinstance(seq_raw, (bool, float)):
+                    _reject("lech_seq_no")
+                    continue
+                if isinstance(seq_raw, str):
+                    s = seq_raw.strip()
+                    if not s or not (s.isascii() and s.isdigit()):
+                        _reject("lech_seq_no")
+                        continue
+                    seq_val = int(s)
+                elif isinstance(seq_raw, int):
+                    seq_val = seq_raw
+                else:
+                    _reject("lech_seq_no")
+                    continue
+                if seq_val != int(row["seq_no"]):
+                    _reject("lech_seq_no")
+                    continue
             db_zh = str(row["zh"] or "").strip()
             if zh_in != db_zh:
                 _reject("lech_nguyen_van_zh")

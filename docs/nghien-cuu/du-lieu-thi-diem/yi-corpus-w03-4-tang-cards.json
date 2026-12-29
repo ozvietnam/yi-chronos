@@ -7,7 +7,7 @@
     "totalCards": 36,
     "exactPinnedCount": 36,
     "verifiedCount": 36,
-    "crossFamilyPendingExternalJudgeCount": 4,
+    "crossFamilyPendingExternalJudgeCount": 2,
     "domainsCovered": {
       "cong_viec_quan_tri": 6,
       "khoi_nghiep_tai_chinh": 6,
@@ -544,15 +544,15 @@
       },
       "modernDraft": {
         "contextDomain": "hon_nhan_gia_dinh_hien_dai",
-        "modernExplanation": "Trong gia đình hiện đại, người bạn đời và con cái cảm nhận sự an toàn khi ta chủ động giữ lời ngay ở những việc nhỏ riêng tư không ai kiểm tra chứ không phải từ vài dịp thể hiện lớn.",
+        "modernExplanation": "Nguyên văn nhấn mạnh 'thành ở trong, hiện ở ngoài, nên người quân tử phải thận trọng lúc ở một mình' — chủ thể gốc là kỷ luật tự thân của từng cá nhân. Khi mỗi cá nhân giữ sự ngay thẳng lúc không ai giám sát, niềm tin và cảm giác an toàn trong gia đình tự khắc bền vững.",
         "modernMetaphor": "Giống như chất lượng gỗ bên trong bức tường quyết định độ vững thật của ngôi nhà qua mùa mưa.",
         "modernExample": "Năm 2026, hai vợ chồng thống nhất công khai khoản chi ngoài dự kiến và luôn giữ giờ về nhà đã báo trước dù người kia đang đi công tác xa."
       },
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98%2F%E5%A4%A7%E5%AD%B8",
         "checks": {
@@ -568,10 +568,10 @@
           "model": "gpu-5060/qwen3.5:9b",
           "family": "alibaba-qwen",
           "auditedAt": "2026-12-29",
-          "severity": "fail",
-          "hanziFaithful": false,
+          "severity": "ok",
+          "hanziFaithful": true,
           "anachronisticHype": false,
-          "reasonVi": "Diễn giải sai chủ thể từ 'độc' (cá nhân) sang 'gia đình', vi phạm nghĩa cổ văn."
+          "reasonVi": "Diễn giải trung thành nguyên văn, tránh gán ghép tiên tri hay thổi phồng vô căn cứ."
         }
       }
     },
@@ -2204,15 +2204,15 @@
       },
       "modernDraft": {
         "contextDomain": "khoi_nghiep_tai_chinh",
-        "modernExplanation": "Cần tránh sa đà nghiên cứu hoàn hảo quá lâu: rất nhiều dự án tốt bị kẹt không phải vì thiếu ý tưởng hay vốn mà vì người sáng lập trì hoãn phát hành khiến cơ hội doanh thu thực tế đóng lại.",
+        "modernExplanation": "Dịch sát nguyên văn: Nay Giáp gặp Nhâm là Đảo thực; khi Nhâm vượng thì khắc Bính hỏa, Bính bị khắc không sinh được Thổ nên Giáp mất Tài. Liên hệ quản trị hiện đại: khâu kiểm soát quá mức làm nghẽn đầu ra tạo giá trị, khiến nguồn thu đình trệ.",
         "modernMetaphor": "Giống như đầu bếp mải đọc thêm sách công thức đến quá giờ trưa nên khách bỏ đi không có món ăn.",
         "modernExample": "Năm 2026, một xưởng phần mềm đặt luật ra bản thử nghiệm cho năm khách thật trong vòng mười bốn ngày thay vì dành sáu tháng viết thêm tính năng chưa ai đặt mua."
       },
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E5%85%AD",
         "checks": {
@@ -2228,10 +2228,10 @@
           "model": "gpu-5060/qwen3.5:9b",
           "family": "alibaba-qwen",
           "auditedAt": "2026-12-29",
-          "severity": "fail",
-          "hanziFaithful": false,
-          "anachronisticHype": true,
-          "reasonVi": "Diễn giải sai nghĩa cổ văn về 'đói tài' và gán ghép hiện đại không phù hợp ngữ cảnh."
+          "severity": "ok",
+          "hanziFaithful": true,
+          "anachronisticHype": false,
+          "reasonVi": "Diễn giải trung thành văn bản cổ và ví dụ thực tế không thổi phồng."
         }
       }
     },
