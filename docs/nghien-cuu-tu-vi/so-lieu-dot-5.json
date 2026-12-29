@@ -1,0 +1,563 @@
+{
+  "metadata": {
+    "project": "yi-tu-vi",
+    "wave": 5,
+    "date": "2026-12-29",
+    "seed": 20261231,
+    "mc_perms": 20000,
+    "elapsed_seconds": 10.62
+  },
+  "tn16_tam_vong_and_ham_so": {
+    "tam_vong_lattice": {
+      "equivalence_classes": 17280,
+      "total_chart_space": 518400,
+      "loc_ton_kinh_da_giap_years": 60,
+      "loc_ton_thai_tue_overlap_years": 4,
+      "loc_ton_thai_tue_tptc_years": 16,
+      "than_cu_distribution": {
+        "Mệnh": 86400,
+        "Phu Thê": 86400,
+        "Phúc Đức": 86400,
+        "Quan Lộc": 86400,
+        "Thiên Di": 86400,
+        "Tài Bạch": 86400
+      },
+      "gender_moc_duc_loc_ton_tptc": {
+        "nam_count": 0,
+        "nam_total": 259200,
+        "nu_count": 8640,
+        "nu_total": 259200,
+        "algebraic_reason": "Với Nam, chiều thuận/nghịch Tràng Sinh (Dương Nam thuận, Âm Nam nghịch) kết hợp hàm Nạp Âm Cục(Can, Mệnh) tạo quan hệ đồng dư khóa chéo làm Mệnh == Mộc Dục và Lộc Tồn ∈ Tam Phương Tứ Chính loại trừ nhau tuyệt đối (0/259.200)."
+      },
+      "zero_invariants_count": 16,
+      "zero_invariants": [
+        {
+          "gender": "nam",
+          "trang_sinh_menh": "Dưỡng",
+          "relation": "loc_ton_dong_cung",
+          "hits": 0,
+          "total": 21600
+        },
+        {
+          "gender": "nam",
+          "trang_sinh_menh": "Lâm Quan",
+          "relation": "loc_ton_dong_cung",
+          "hits": 0,
+          "total": 21600
+        },
+        {
+          "gender": "nam",
+          "trang_sinh_menh": "Mộ",
+          "relation": "loc_ton_dong_cung",
+          "hits": 0,
+          "total": 21600
+        },
+        {
+          "gender": "nam",
+          "trang_sinh_menh": "Mộc Dục",
+          "relation": "loc_ton_dong_cung",
+          "hits": 0,
+          "total": 21600
+        },
+        {
+          "gender": "nam",
+          "trang_sinh_menh": "Mộc Dục",
+          "relation": "loc_ton_tptc",
+          "hits": 0,
+          "total": 21600
+        },
+        {
+          "gender": "nam",
+          "trang_sinh_menh": "Thai",
+          "relation": "loc_ton_dong_cung",
+          "hits": 0,
+          "total": 21600
+        },
+        {
+          "gender": "nam",
+          "trang_sinh_menh": "Tử",
+          "relation": "loc_ton_dong_cung",
+          "hits": 0,
+          "total": 21600
+        },
+        {
+          "gender": "nam",
+          "trang_sinh_menh": "Đế Vượng",
+          "relation": "loc_ton_dong_cung",
+          "hits": 0,
+          "total": 21600
+        },
+        {
+          "gender": "nữ",
+          "trang_sinh_menh": "Dưỡng",
+          "relation": "loc_ton_dong_cung",
+          "hits": 0,
+          "total": 21600
+        },
+        {
+          "gender": "nữ",
+          "trang_sinh_menh": "Dưỡng",
+          "relation": "loc_ton_tptc",
+          "hits": 0,
+          "total": 21600
+        },
+        {
+          "gender": "nữ",
+          "trang_sinh_menh": "Mộ",
+          "relation": "loc_ton_dong_cung",
+          "hits": 0,
+          "total": 21600
+        },
+        {
+          "gender": "nữ",
+          "trang_sinh_menh": "Mộc Dục",
+          "relation": "loc_ton_dong_cung",
+          "hits": 0,
+          "total": 21600
+        },
+        {
+          "gender": "nữ",
+          "trang_sinh_menh": "Quan Đới",
+          "relation": "loc_ton_dong_cung",
+          "hits": 0,
+          "total": 21600
+        },
+        {
+          "gender": "nữ",
+          "trang_sinh_menh": "Suy",
+          "relation": "loc_ton_dong_cung",
+          "hits": 0,
+          "total": 21600
+        },
+        {
+          "gender": "nữ",
+          "trang_sinh_menh": "Tuyệt",
+          "relation": "loc_ton_dong_cung",
+          "hits": 0,
+          "total": 21600
+        },
+        {
+          "gender": "nữ",
+          "trang_sinh_menh": "Đế Vượng",
+          "relation": "loc_ton_dong_cung",
+          "hits": 0,
+          "total": 21600
+        }
+      ],
+      "certain_invariants_count": 0,
+      "certain_invariants": []
+    },
+    "bac_tuoi_60": {
+      "counts": {
+        "1": 12,
+        "2": 12,
+        "3": 12,
+        "4": 12,
+        "5": 12
+      },
+      "expected_uniform": 12.0,
+      "chi_square": 0.0,
+      "p_value": 1.0
+    },
+    "tam_hop_loc_60": {
+      "total_pairs": 60,
+      "huong_loc_count": 12,
+      "huong_loc_rate": 0.2
+    },
+    "ham_so_han_audit": {
+      "total_rules": 122,
+      "parse_errors": 0,
+      "distinct_stars": 43,
+      "severity_counts": {
+        "thuong": 77,
+        "benh_nang": 44,
+        "loi_che": 1
+      },
+      "charts_scanned_primary": 360,
+      "charts_scanned_with_extra": 720,
+      "matched_rules": 115,
+      "unsat_rules": 7,
+      "unsat_examples": [
+        {
+          "ma": 30008,
+          "sao": "vu_khuc",
+          "nang": ""
+        },
+        {
+          "ma": 30009,
+          "sao": "vu_khuc",
+          "nang": ""
+        },
+        {
+          "ma": 30046,
+          "sao": "thai_am",
+          "nang": "benh_nang"
+        },
+        {
+          "ma": 30084,
+          "sao": "long_tri",
+          "nang": ""
+        },
+        {
+          "ma": 30089,
+          "sao": "ts_thai",
+          "nang": ""
+        },
+        {
+          "ma": 30094,
+          "sao": "thien_hy",
+          "nang": ""
+        },
+        {
+          "ma": 30117,
+          "sao": "thien_su",
+          "nang": "benh_nang"
+        }
+      ],
+      "match_rate_mean": 0.39497,
+      "match_rate_max": 1.0
+    },
+    "sua_cung_ham_so_summary": {
+      "dong_count": 7,
+      "y_count": 13,
+      "total_corrections": 20,
+      "sample_dong": {
+        "sao": "Hóa Quyền",
+        "de": "Ở DI",
+        "trang": 176,
+        "cung": "Thiên Di",
+        "dich": "Hóa Quyền ở cung Thiên Di: hay giao du chốn quyền quý; có thế lực lớn trong xã hội, được trọng đãi và tín nhiệm; sinh ra gặp thời."
+      }
+    }
+  },
+  "tn17_chieu_dom_hoa_linh_di_ban": {
+    "chieu_dom_vs_toan_thu": {
+      "equivalence_classes_scanned": 17280,
+      "cdk_unique_configs": 1728,
+      "cdk_entropy_bits": 10.75489,
+      "inverted_polarity_note": true,
+      "nmi_menh_score": 0.0067,
+      "nmi_menh_branch_vs_stars": 0.70887,
+      "spearman_rho_menh": -0.00036,
+      "p_perm_spearman": 0.963102,
+      "mc_perms": 20000
+    },
+    "ba_loi_hoa_linh": {
+      "combos_scanned": 1440,
+      "co_located_hoa_linh": {
+        "Trung Châu": 0,
+        "Toàn Thư": 0,
+        "Phần lớn sách Việt": 120
+      },
+      "q3_10102_resolved_by_school_switch": true,
+      "pairwise_exact_match_rate": {
+        "Trung Châu__Toàn Thư": 0.08333,
+        "Trung Châu__Phần lớn sách Việt": 0.16667,
+        "Toàn Thư__Phần lớn sách Việt": 0.08333
+      },
+      "tham_hoa_linh_switch_rate_518k": {
+        "total_charts": 518400,
+        "trung_chau_hit_rate": 0.16667,
+        "trung_chau_vs_viet": 0.13153,
+        "trung_chau_vs_toan_thu": 0.28333
+      }
+    },
+    "di_ban_toan_thu": {
+      "quyen_1_count": 28,
+      "quyen_2_count": 73,
+      "total_count": 101,
+      "categories": {
+        "them_bot_dieu_kien_sao": 17,
+        "chinh_ta_dau_cau_khac": 48,
+        "sai_ngu_hanh_sao": 7,
+        "ten_sao_hoac_chu_tuong_tu": 14,
+        "sai_can_chi_cung_vi": 14,
+        "khuyet_chu_muc_ban": 1
+      },
+      "examples": {
+        "them_bot_dieu_kien_sao": [
+          {
+            "trang_in": 2,
+            "ban_dang_dich": "流年最忌",
+            "ban_in_khac": "遇杀无制,乃流年最忌"
+          },
+          {
+            "trang_in": 6,
+            "ban_dang_dich": "并官禄,以丧乎吉祥",
+            "ban_in_khac": "并流禄,以尽乎吉祥"
+          }
+        ],
+        "chinh_ta_dau_cau_khac": [
+          {
+            "trang_in": 3,
+            "ban_dang_dich": "眼有高低",
+            "ban_in_khac": "限有高低"
+          },
+          {
+            "trang_in": 4,
+            "ban_dang_dich": "以身拿推之",
+            "ban_in_khac": "以身命推之"
+          }
+        ],
+        "sai_ngu_hanh_sao": [
+          {
+            "trang_in": 4,
+            "ban_dang_dich": "廉贞水",
+            "ban_in_khac": "廉贞火"
+          },
+          {
+            "trang_in": 4,
+            "ban_dang_dich": "贪狼火",
+            "ban_in_khac": "贪狼木"
+          }
+        ],
+        "ten_sao_hoac_chu_tuong_tu": [
+          {
+            "trang_in": 12,
+            "ban_dang_dich": "天府、天梁",
+            "ban_in_khac": "天府天相"
+          },
+          {
+            "trang_in": 27,
+            "ban_dang_dich": "劫宜主刀兵",
+            "ban_in_khac": "劫空主刀兵"
+          }
+        ],
+        "sai_can_chi_cung_vi": [
+          {
+            "trang_in": 12,
+            "ban_dang_dich": "喜壬乙生人",
+            "ban_in_khac": "喜壬乙丙生人"
+          },
+          {
+            "trang_in": 19,
+            "ban_dang_dich": "庚癸生人",
+            "ban_in_khac": "甲癸生人"
+          }
+        ],
+        "khuyet_chu_muc_ban": [
+          {
+            "trang_in": 83,
+            "ban_dang_dich": "戌□",
+            "ban_in_khac": "戊己"
+          }
+        ]
+      }
+    }
+  },
+  "tn18_rectification_and_hop_hon": {
+    "rectification_tim_gio": {
+      "n_synthetic_profiles": 200,
+      "prior_entropy_12_bits": 3.58496,
+      "scenario_khong_biet_12": {
+        "oracle": {
+          "mean_questions": 11.97,
+          "mean_posterior_entropy_bits": 3.03163,
+          "top1_acc": 1.0,
+          "top2_acc": 1.0,
+          "confident_rate": 0.0,
+          "false_confident_rate": 0.0
+        },
+        "noisy_20": {
+          "mean_questions": 11.97,
+          "mean_posterior_entropy_bits": 3.20159,
+          "top1_acc": 0.945,
+          "top2_acc": 0.99,
+          "confident_rate": 0.0,
+          "false_confident_rate": 0.0
+        },
+        "random": {
+          "mean_questions": 11.97,
+          "mean_posterior_entropy_bits": 3.55208,
+          "top1_acc": 0.095,
+          "top2_acc": 0.165,
+          "confident_rate": 0.0,
+          "false_confident_rate": 0.0
+        }
+      },
+      "scenario_gan_2": {
+        "oracle": {
+          "mean_questions": 11.46,
+          "mean_posterior_entropy_bits": 0.48543,
+          "top1_acc": 1.0,
+          "top2_acc": 1.0,
+          "confident_rate": 1.0,
+          "false_confident_rate": 0.0
+        },
+        "noisy_20": {
+          "mean_questions": 11.46,
+          "mean_posterior_entropy_bits": 0.67951,
+          "top1_acc": 1.0,
+          "top2_acc": 1.0,
+          "confident_rate": 0.915,
+          "false_confident_rate": 0.0
+        },
+        "random": {
+          "mean_questions": 11.46,
+          "mean_posterior_entropy_bits": 1.16558,
+          "top1_acc": 0.545,
+          "top2_acc": 0.83,
+          "confident_rate": 0.3,
+          "false_confident_rate": 0.105
+        }
+      },
+      "infant_skull_method_2": {
+        "n_groups": 3,
+        "max_bits": 1.58496,
+        "remaining_ambiguity_bits": 2.0,
+        "note": "3 nhóm đỉnh đầu chỉ tách tối đa log2(3)=1.585 bits; còn lại 2.000 bits (4 giờ/nhóm) không phân biệt được."
+      }
+    },
+    "hop_hon_monte_carlo": {
+      "n_pairs": 10000,
+      "mean_score": 58.5126,
+      "std_score": 7.9728,
+      "p10_p50_p90": [
+        48.0,
+        58.0,
+        69.0
+      ],
+      "tier_rates": {
+        "Tương ứng cao — duyên có nhiều chốt khóa": 0.003,
+        "Tương ứng khá — hợp nhiều, vài chỗ cần chăm": 0.3702,
+        "Tương ứng vừa — vừa hợp vừa va, cần nề nếp": 0.5444,
+        "Cần dụng công nhiều — khác biệt lớn, vun đắp bằng ý thức": 0.0824
+      },
+      "dual_barnum_rate": 0.9592,
+      "component_variance_corr": {
+        "truc_cuong_nhu": 0.85802,
+        "tu_vi": 0.33431,
+        "bat_tu": 0.33375,
+        "ha_lac": 0.0,
+        "con_cai": 0.23859
+      },
+      "hour_shift_plus_1_sensitivity": {
+        "n_pairs_tested": 1000,
+        "tier_change_rate": 0.458,
+        "ung_nhau_flip_rate": 0.256
+      }
+    }
+  },
+  "tn19_cross_institute_blind_100": {
+    "cohort_summary": {
+      "n_total": 100,
+      "n_van_nghe": 50,
+      "n_quan_chinh_khoa": 50,
+      "n_with_recorded_hour": 91,
+      "max_death_year": 2014
+    },
+    "bonferroni_m": 6,
+    "bonferroni_alpha": 0.001667,
+    "mc_perms": 20000,
+    "tests_6": {
+      "L1_domain_classic_tu_vi": {
+        "n": 100,
+        "auroc": 0.5166,
+        "p_raw": 0.39153,
+        "p_bonf_6": 1.0,
+        "verdict": "BÁC BỎ"
+      },
+      "L2_recorded_hour_vs_11_wrong": {
+        "n": 91,
+        "mean_delta": -0.49201,
+        "std_delta": 4.50017,
+        "n_positive": 39,
+        "n_negative": 52,
+        "n_zero": 0,
+        "p_one_sided_pos": 0.851707,
+        "p_two_sided": 0.300335,
+        "p_raw": 0.300335,
+        "p_bonf_6": 1.0,
+        "verdict": "BÁC BỎ"
+      },
+      "L3_van_han_trung_chau_peak_vs_adverse": {
+        "n": 91,
+        "mean_delta": -0.07692,
+        "std_delta": 0.9572,
+        "n_positive": 20,
+        "n_negative": 23,
+        "n_zero": 48,
+        "p_one_sided_pos": 0.80916,
+        "p_two_sided": 0.515574,
+        "also_12h_mean": {
+          "n": 100,
+          "mean_delta": -0.0025,
+          "std_delta": 0.69221,
+          "n_positive": 38,
+          "n_negative": 43,
+          "n_zero": 19,
+          "p_one_sided_pos": 0.517224,
+          "p_two_sided": 0.980351
+        },
+        "p_raw": 0.515574,
+        "p_bonf_6": 1.0,
+        "verdict": "BÁC BỎ"
+      },
+      "L4_ham_so_han_119_peak_vs_adverse": {
+        "n": 91,
+        "mean_delta": 0.23077,
+        "std_delta": 4.33032,
+        "n_positive": 45,
+        "n_negative": 36,
+        "n_zero": 10,
+        "p_one_sided_pos": 0.308585,
+        "p_two_sided": 0.622019,
+        "p_raw": 0.622019,
+        "p_bonf_6": 1.0,
+        "verdict": "BÁC BỎ"
+      },
+      "L5_loocv_ridge_tu_vi_25d": {
+        "n": 100,
+        "n_features": 25,
+        "loocv_acc": 0.43,
+        "loocv_auroc": 0.412,
+        "p_raw": 0.79876,
+        "p_bonf_6": 1.0,
+        "verdict": "BÁC BỎ"
+      },
+      "L6_loocv_ridge_song_phai_50d": {
+        "n": 100,
+        "n_features": 50,
+        "loocv_acc": 0.66,
+        "loocv_auroc": 0.712,
+        "p_raw": 0.00205,
+        "p_bonf_6": 0.012299,
+        "verdict": "BÁC BỎ"
+      }
+    },
+    "cross_institute_vs_bat_tu": {
+      "yi_bat_tu_M1_verdict_delta": -0.12292,
+      "yi_bat_tu_M1_p_bonf_6": 0.64587,
+      "yi_bat_tu_M6_ridge_25d_auroc": 0.6212,
+      "yi_bat_tu_M6_p_bonf_6": 0.136793,
+      "yi_tu_vi_L3_van_han_delta_rec": -0.07692,
+      "yi_tu_vi_L5_ridge_25d_auroc": 0.412,
+      "song_phai_L6_ridge_50d_auroc": 0.712,
+      "pillar_ablation_confounder_audit": {
+        "bt_25d_local_proxy_auroc": 0.7556,
+        "year_10_auroc": 0.6908,
+        "month_10_auroc": 0.4588,
+        "day_10_auroc": 0.506,
+        "birth_year_only_auroc": 0.5308,
+        "year_stem_kim_thuy_vs_moc_hoa": {
+          "van_nghe_kim_thuy": 29,
+          "van_nghe_moc_hoa": 7,
+          "quan_chinh_kim_thuy": 19,
+          "quan_chinh_moc_hoa": 20,
+          "fisher_p_two_sided": 0.007521
+        },
+        "note": "Cảnh báo nhiễu chọn mẫu: BT_25D_local (0.7556) và Song Phái 50D (0.7120) chủ yếu khuếch đại độ lệch Can năm (Kim/Thủy vs Mộc/Hỏa, p_Fisher=0.0075) có sẵn trong N=100; trụ Tháng (0.4588) và trụ Ngày (0.5060) đều quanh mức đoán mò 0.50, còn Tử Vi 25D (0.4120) làm pha loãng."
+      }
+    },
+    "statistical_power_adr0002": {
+      "alpha_global": 0.01,
+      "alpha_bonf_6": 0.001667,
+      "mde_auroc_n40_bonf6_80pct": 0.8684,
+      "mde_auroc_n91_bonf6_80pct": 0.7425,
+      "mde_auroc_n100_bonf6_80pct": 0.7313,
+      "required_n_for_auroc_065_80pct": 236,
+      "required_n_for_auroc_060_80pct": 530,
+      "required_n_for_auroc_055_80pct": 2119
+    }
+  }
+}

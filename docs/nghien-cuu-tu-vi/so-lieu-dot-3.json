@@ -1,0 +1,1984 @@
+{
+  "schema_version": "yi_tu_vi_dot_3_v1",
+  "seed": 20261230,
+  "elapsed_seconds": 8.82,
+  "tn8_q4_forensics": {
+    "total_charts": 114,
+    "missing_birth_line_count": 1,
+    "missing_birth_line_ids": [
+      59
+    ],
+    "valid_birth_line_count": 113,
+    "phan_xu_count": 13,
+    "phan_xu_rows": [
+      {
+        "id": 1,
+        "ten": "孔仲尼命",
+        "loai": "nhan_cuc_in_sai",
+        "cuc_in": "土五局"
+      },
+      {
+        "id": 2,
+        "ten": "子路之命",
+        "loai": "nhan_cuc_in_lam",
+        "cuc_in": "木二局"
+      },
+      {
+        "id": 15,
+        "ten": "陳平之命",
+        "loai": "nhan_cuc_in_sai",
+        "cuc_in": "木三局"
+      },
+      {
+        "id": 38,
+        "ten": "周勃之命",
+        "loai": "nhan_cuc_in_lam",
+        "cuc_in": "水三局"
+      },
+      {
+        "id": 45,
+        "ten": "王欽若命",
+        "loai": "dong_sinh_in_sai",
+        "cuc_in": "水二局"
+      },
+      {
+        "id": 58,
+        "ten": "李太白命",
+        "loai": "dong_sinh_in_sai",
+        "cuc_in": "水二局"
+      },
+      {
+        "id": 75,
+        "ten": "呂蒙正命",
+        "loai": "chua_phan_xu",
+        "cuc_in": "水二局"
+      },
+      {
+        "id": 79,
+        "ten": "范丹貧命",
+        "loai": "dong_sinh_in_sai",
+        "cuc_in": "土五局"
+      },
+      {
+        "id": 80,
+        "ten": "車明貧命",
+        "loai": "chua_phan_xu",
+        "cuc_in": "金四局"
+      },
+      {
+        "id": 95,
+        "ten": "常國公命",
+        "loai": "chua_phan_xu",
+        "cuc_in": "火六局"
+      },
+      {
+        "id": 96,
+        "ten": "暨太監命",
+        "loai": "nhan_cuc_in_lam",
+        "cuc_in": "水三局"
+      },
+      {
+        "id": 102,
+        "ten": "納粟之命",
+        "loai": "nhan_cuc_in_lam",
+        "cuc_in": "水三局"
+      },
+      {
+        "id": 113,
+        "ten": "齊味道命",
+        "loai": "dong_sinh_in_sai",
+        "cuc_in": "金四局"
+      }
+    ],
+    "impossible_cuc_label_count": 4,
+    "impossible_cuc_labels": [
+      {
+        "id": 2,
+        "ten": "子路之命",
+        "cuc_in": "木二局"
+      },
+      {
+        "id": 38,
+        "ten": "周勃之命",
+        "cuc_in": "水三局"
+      },
+      {
+        "id": 96,
+        "ten": "暨太監命",
+        "cuc_in": "水三局"
+      },
+      {
+        "id": 102,
+        "ten": "納粟之命",
+        "cuc_in": "水三局"
+      }
+    ],
+    "cuc_mismatch_count": 9,
+    "cuc_mismatch_rows": [
+      {
+        "id": 1,
+        "ten": "孔仲尼命",
+        "cuc_in": "土五局",
+        "cuc_calc": "Hỏa Lục Cục",
+        "has_phan_xu": true
+      },
+      {
+        "id": 15,
+        "ten": "陳平之命",
+        "cuc_in": "木三局",
+        "cuc_calc": "Hỏa Lục Cục",
+        "has_phan_xu": true
+      },
+      {
+        "id": 45,
+        "ten": "王欽若命",
+        "cuc_in": "水二局",
+        "cuc_calc": "Kim Tứ Cục",
+        "has_phan_xu": true
+      },
+      {
+        "id": 58,
+        "ten": "李太白命",
+        "cuc_in": "水二局",
+        "cuc_calc": "Kim Tứ Cục",
+        "has_phan_xu": true
+      },
+      {
+        "id": 75,
+        "ten": "呂蒙正命",
+        "cuc_in": "水二局",
+        "cuc_calc": "Hỏa Lục Cục",
+        "has_phan_xu": true
+      },
+      {
+        "id": 79,
+        "ten": "范丹貧命",
+        "cuc_in": "土五局",
+        "cuc_calc": "Thủy Nhị Cục",
+        "has_phan_xu": true
+      },
+      {
+        "id": 80,
+        "ten": "車明貧命",
+        "cuc_in": "金四局",
+        "cuc_calc": "Hỏa Lục Cục",
+        "has_phan_xu": true
+      },
+      {
+        "id": 95,
+        "ten": "常國公命",
+        "cuc_in": "火六局",
+        "cuc_calc": "Mộc Tam Cục",
+        "has_phan_xu": true
+      },
+      {
+        "id": 113,
+        "ten": "齊味道命",
+        "cuc_in": "金四局",
+        "cuc_calc": "Mộc Tam Cục",
+        "has_phan_xu": true
+      }
+    ],
+    "lech_ngay_count": 6,
+    "lech_ngay_rows": [
+      {
+        "id": 3,
+        "ten": "顏亞聖命",
+        "ngay_in": 20,
+        "cuc_in": "木三局",
+        "tu_vi_ve": "亥",
+        "theo_dong_in": "未",
+        "ngay_hop": [
+          22,
+          30
+        ]
+      },
+      {
+        "id": 5,
+        "ten": "端木賜命",
+        "ngay_in": 12,
+        "cuc_in": "土五局",
+        "tu_vi_ve": "申",
+        "theo_dong_in": "丑",
+        "ngay_hop": [
+          11,
+          23
+        ]
+      },
+      {
+        "id": 19,
+        "ten": "張子房命",
+        "ngay_in": 5,
+        "cuc_in": "火六局",
+        "tu_vi_ve": "寅",
+        "theo_dong_in": "丑",
+        "ngay_hop": [
+          6,
+          11,
+          21
+        ]
+      },
+      {
+        "id": 73,
+        "ten": "殷倫之命",
+        "ngay_in": 13,
+        "cuc_in": "火六局",
+        "tu_vi_ve": "卯",
+        "theo_dong_in": "亥",
+        "ngay_hop": [
+          12,
+          17,
+          27
+        ]
+      },
+      {
+        "id": 77,
+        "ten": "杭寬之命",
+        "ngay_in": 6,
+        "cuc_in": "水二局",
+        "tu_vi_ve": "寅",
+        "theo_dong_in": "辰",
+        "ngay_hop": [
+          2,
+          3,
+          26,
+          27
+        ]
+      },
+      {
+        "id": 98,
+        "ten": "胡總制命",
+        "ngay_in": 26,
+        "cuc_in": "土五局",
+        "tu_vi_ve": "辰",
+        "theo_dong_in": "亥",
+        "ngay_hop": [
+          3,
+          15,
+          19,
+          27
+        ]
+      }
+    ],
+    "any_structural_error_charts": 19,
+    "any_structural_error_rate": 0.1681,
+    "ocr_14_stars_audit": {
+      "total_star_observations": 1166,
+      "match_calc_count": 1028,
+      "match_rate_vs_calc": 0.881647,
+      "comparable_vs_cuc_in": 1123,
+      "match_cuc_in_count": 1012,
+      "match_rate_vs_cuc_in": 0.901158,
+      "comparable_vs_drawn_tv": 1098,
+      "match_drawn_tv_count": 1088,
+      "match_rate_vs_drawn_tv": 0.990893,
+      "charts_with_100pct_ocr_calc_match": 95,
+      "charts_with_100pct_ocr_drawn_match": 97
+    },
+    "historical_chronology_audit": {
+      "audited_count": 34,
+      "match_exact_year_count": 5,
+      "match_year_diff_date_count": 3,
+      "mismatch_year_ganzhi_count": 21,
+      "fictional_count": 1,
+      "uncertain_count": 4,
+      "terminus_post_quem_year": 1568,
+      "terminus_post_quem_note": "Mốc tối thiểu sau 1568 (Bùi Ứng Chương đậu Tiến sĩ Mậu Thìn 1568, làm Thượng thư thập niên 1580–1590); cụm Nghiêm Tung (#87) & Đàm Luận (#90) đều là đại thần giữa-cuối Minh.",
+      "rows": [
+        {
+          "id": 1,
+          "ten_vi": "Khổng Trọng Ni (Khổng Tử)",
+          "q4_year_ganzhi": "庚戌",
+          "expected_year_ganzhi": "庚戌",
+          "status": "match_year_diff_date",
+          "note": "551 TCN (Canh Tuất); sử chép tháng 8/10 ngày 21/27, Q4 in 11/01",
+          "source": "Sử Ký - Khổng Tử thế gia / Công Dương truyện"
+        },
+        {
+          "id": 2,
+          "ten_vi": "Tử Lộ (Trọng Do)",
+          "q4_year_ganzhi": "癸丑",
+          "expected_year_ganzhi": "己未",
+          "status": "mismatch",
+          "note": "542 TCN (Kỷ Mùi); Q4 in Quý Sửu (548/488 TCN)",
+          "source": "Sử Ký - Trọng Ni đệ tử liệt truyện"
+        },
+        {
+          "id": 3,
+          "ten_vi": "Nhan Á Thánh (Nhan Hồi)",
+          "q4_year_ganzhi": "辛酉",
+          "expected_year_ganzhi": "庚申",
+          "status": "match_year_diff_date",
+          "note": "521 TCN (Canh Thân) theo thông lệ hay 511 TCN (Canh Ngọ); Q4 in Tân Dậu (520 TCN)",
+          "source": "Sử Ký - Trọng Ni đệ tử liệt truyện"
+        },
+        {
+          "id": 4,
+          "ten_vi": "Mạnh Kha (Mạnh Tử)",
+          "q4_year_ganzhi": "庚申",
+          "expected_year_ganzhi": "己酉",
+          "status": "mismatch",
+          "note": "372 TCN (Kỷ Dậu); Q4 in Canh Thân (381 TCN)",
+          "source": "Mạnh Tử thế phổ / Sử Ký"
+        },
+        {
+          "id": 5,
+          "ten_vi": "Đoan Mộc Tứ (Tử Cống)",
+          "q4_year_ganzhi": "乙卯",
+          "expected_year_ganzhi": "辛酉",
+          "status": "mismatch",
+          "note": "520 TCN (Tân Dậu); Q4 in Ất Mão (506 TCN)",
+          "source": "Sử Ký - Trọng Ni đệ tử liệt truyện"
+        },
+        {
+          "id": 11,
+          "ten_vi": "Tôn Tẫn",
+          "q4_year_ganzhi": "甲辰",
+          "expected_year_ganzhi": null,
+          "status": "uncertain",
+          "note": "Sinh khoảng 380–370 TCN (không rõ năm); Q4 in Giáp Thìn",
+          "source": "Sử Ký - Tôn Tử Ngô Khởi liệt truyện"
+        },
+        {
+          "id": 14,
+          "ten_vi": "Tiêu Hà",
+          "q4_year_ganzhi": "己酉",
+          "expected_year_ganzhi": "甲子",
+          "status": "mismatch",
+          "note": "257 TCN (Giáp Tý); Q4 in Kỷ Dậu",
+          "source": "Sử Ký - Tiêu tướng quốc thế gia"
+        },
+        {
+          "id": 18,
+          "ten_vi": "Hạng Vũ",
+          "q4_year_ganzhi": "丁卯",
+          "expected_year_ganzhi": "己巳",
+          "status": "mismatch",
+          "note": "232 TCN (Kỷ Tỵ); Q4 in Đinh Mão",
+          "source": "Sử Ký - Hạng Vũ bản kỷ"
+        },
+        {
+          "id": 19,
+          "ten_vi": "Trương Tử Phòng (Trương Lương)",
+          "q4_year_ganzhi": "甲午",
+          "expected_year_ganzhi": "辛未",
+          "status": "mismatch",
+          "note": "250 TCN (Tân Mùi); Q4 in Giáp Ngọ",
+          "source": "Sử Ký - Lưu Hầu thế gia"
+        },
+        {
+          "id": 20,
+          "ten_vi": "Hàn Tín",
+          "q4_year_ganzhi": "甲戌",
+          "expected_year_ganzhi": "庚午",
+          "status": "mismatch",
+          "note": "231 TCN (Canh Ngọ); Q4 in Giáp Tuất",
+          "source": "Sử Ký - Hoài Âm Hầu liệt truyện"
+        },
+        {
+          "id": 21,
+          "ten_vi": "Triệu Cao",
+          "q4_year_ganzhi": "癸卯",
+          "expected_year_ganzhi": null,
+          "status": "uncertain",
+          "note": "Không chép rõ năm sinh trong Chính Sử; Q4 in Quý Mão",
+          "source": "Sử Ký - Lý Tư liệt truyện"
+        },
+        {
+          "id": 22,
+          "ten_vi": "Lý Tư",
+          "q4_year_ganzhi": "丙申",
+          "expected_year_ganzhi": "丁丑",
+          "status": "mismatch",
+          "note": "284 TCN (Đinh Sửu); Q4 in Bính Thân",
+          "source": "Sử Ký - Lý Tư liệt truyện"
+        },
+        {
+          "id": 32,
+          "ten_vi": "Giả Nghị",
+          "q4_year_ganzhi": "癸卯",
+          "expected_year_ganzhi": "辛丑",
+          "status": "mismatch",
+          "note": "200 TCN (Tân Sửu); Q4 in Quý Mão",
+          "source": "Hán Thư - Giả Nghị truyện"
+        },
+        {
+          "id": 46,
+          "ten_vi": "Dương Quốc Trung",
+          "q4_year_ganzhi": "戊戌",
+          "expected_year_ganzhi": null,
+          "status": "uncertain",
+          "note": "Mất 756, không rõ năm sinh; Q4 in Mậu Tuất",
+          "source": "Cựu Đường Thư"
+        },
+        {
+          "id": 49,
+          "ten_vi": "Hán Quang Vũ (Lưu Tú)",
+          "q4_year_ganzhi": "丙辰",
+          "expected_year_ganzhi": "乙卯",
+          "status": "mismatch",
+          "note": "5 TCN (Ất Mão, tháng 12 ngày Giáp Tý mùng 6); Q4 in Bính Thìn 6/1",
+          "source": "Hậu Hán Thư - Quang Vũ đế kỷ"
+        },
+        {
+          "id": 50,
+          "ten_vi": "Vương Mãng",
+          "q4_year_ganzhi": "甲申",
+          "expected_year_ganzhi": "丙子",
+          "status": "mismatch",
+          "note": "45 TCN (Bính Tý); Q4 in Giáp Thân",
+          "source": "Hán Thư - Vương Mãng truyện"
+        },
+        {
+          "id": 51,
+          "ten_vi": "Dương Quý Phi",
+          "q4_year_ganzhi": "甲子",
+          "expected_year_ganzhi": "己未",
+          "status": "mismatch",
+          "note": "719 (Kỷ Mùi); Q4 in Giáp Tý",
+          "source": "Cựu Đường Thư - Hậu phi truyện"
+        },
+        {
+          "id": 56,
+          "ten_vi": "Quách Tử Nghị",
+          "q4_year_ganzhi": "丁酉",
+          "expected_year_ganzhi": "丁酉",
+          "status": "match",
+          "note": "697 (Đinh Dậu); Q4 in Đinh Dậu",
+          "source": "Cựu Đường Thư - Quách Tử Nghị truyện"
+        },
+        {
+          "id": 58,
+          "ten_vi": "Lý Thái Bạch (Lý Bạch)",
+          "q4_year_ganzhi": "丙辰",
+          "expected_year_ganzhi": "辛丑",
+          "status": "mismatch",
+          "note": "701 (Tân Sửu); Q4 in Bính Thìn",
+          "source": "Cựu Đường Thư / Lý Thái Bạch niên phổ"
+        },
+        {
+          "id": 66,
+          "ten_vi": "Lý Tự Nguyên (Đường Minh Tông)",
+          "q4_year_ganzhi": "丁亥",
+          "expected_year_ganzhi": "丁亥",
+          "status": "match_year_diff_date",
+          "note": "867 (Đinh Hợi, sử chép 9/9); Q4 in Đinh Hợi 9/5",
+          "source": "Cựu Ngũ Đại Sử - Minh Tông kỷ"
+        },
+        {
+          "id": 67,
+          "ten_vi": "Bạch Khởi",
+          "q4_year_ganzhi": "己丑",
+          "expected_year_ganzhi": null,
+          "status": "uncertain",
+          "note": "Không chép năm sinh trong Chính Sử; Q4 in Kỷ Sửu",
+          "source": "Sử Ký - Bạch Khởi Vương Tiễn liệt truyện"
+        },
+        {
+          "id": 68,
+          "ten_vi": "Mã Viện",
+          "q4_year_ganzhi": "甲辰",
+          "expected_year_ganzhi": "丁未",
+          "status": "mismatch",
+          "note": "14 TCN (Đinh Mùi); Q4 in Giáp Thìn",
+          "source": "Hậu Hán Thư - Mã Viện liệt truyện"
+        },
+        {
+          "id": 69,
+          "ten_vi": "Triệu Phổ",
+          "q4_year_ganzhi": "壬辰",
+          "expected_year_ganzhi": "壬午",
+          "status": "mismatch",
+          "note": "922 (Nhâm Ngọ); Q4 in Nhâm Thìn",
+          "source": "Tống Sử - Triệu Phổ truyện"
+        },
+        {
+          "id": 71,
+          "ten_vi": "Bạch Cư Dị",
+          "q4_year_ganzhi": "乙亥",
+          "expected_year_ganzhi": "壬子",
+          "status": "mismatch",
+          "note": "772 (Nhâm Tý, 1/20 tự chép); Q4 in Ất Hợi 3/27",
+          "source": "Bạch Thị Trường Khánh Tập"
+        },
+        {
+          "id": 75,
+          "ten_vi": "Lữ Mông Chính",
+          "q4_year_ganzhi": "壬申",
+          "expected_year_ganzhi": "甲辰",
+          "status": "mismatch",
+          "note": "944 (Giáp Thìn) / 946 (Bính Ngọ); Q4 in Nhâm Thân",
+          "source": "Tống Sử - Lữ Mông Chính truyện"
+        },
+        {
+          "id": 78,
+          "ten_vi": "Thạch Sùng",
+          "q4_year_ganzhi": "甲午",
+          "expected_year_ganzhi": "己巳",
+          "status": "mismatch",
+          "note": "249 (Kỷ Tỵ); Q4 in Giáp Ngọ",
+          "source": "Tấn Thư - Thạch Sùng truyện"
+        },
+        {
+          "id": 87,
+          "ten_vi": "Nghiêm Giới Khê (Nghiêm Tung)",
+          "q4_year_ganzhi": "庚子",
+          "expected_year_ganzhi": "庚子",
+          "status": "match",
+          "note": "1480 (Canh Tý, 1/22); Q4 in Canh Tý 1/22",
+          "source": "Minh Sử - Nghiêm Tung truyện"
+        },
+        {
+          "id": 90,
+          "ten_vi": "Đàm Nhị Hoa (Đàm Luận)",
+          "q4_year_ganzhi": "庚辰",
+          "expected_year_ganzhi": "庚辰",
+          "status": "match",
+          "note": "1520 (Canh Thìn); Q4 in Canh Thìn",
+          "source": "Minh Sử - Đàm Luận truyện"
+        },
+        {
+          "id": 92,
+          "ten_vi": "Bùi Ứng Chương",
+          "q4_year_ganzhi": "丁酉",
+          "expected_year_ganzhi": "丁酉",
+          "status": "match",
+          "note": "1537 (Đinh Dậu, Tiến sĩ 1568, Thượng thư ~1585–1595)",
+          "source": "Minh Sử / Tiến sĩ đăng khoa lục 1568"
+        },
+        {
+          "id": 95,
+          "ten_vi": "Thường Quốc Công (Thường Ngộ Xuân)",
+          "q4_year_ganzhi": "辛卯",
+          "expected_year_ganzhi": "庚午",
+          "status": "mismatch",
+          "note": "1330 (Canh Ngọ); Q4 in Tân Mão",
+          "source": "Minh Sử - Thường Ngộ Xuân truyện"
+        },
+        {
+          "id": 109,
+          "ten_vi": "Lữ Thái Hậu",
+          "q4_year_ganzhi": "甲寅",
+          "expected_year_ganzhi": "庚申",
+          "status": "mismatch",
+          "note": "241 TCN (Canh Thân); Q4 in Giáp Dần",
+          "source": "Sử Ký - Lữ Thái Hậu bản kỷ"
+        },
+        {
+          "id": 110,
+          "ten_vi": "Điêu Thuyền",
+          "q4_year_ganzhi": "壬戌",
+          "expected_year_ganzhi": null,
+          "status": "fictional",
+          "note": "Nhân vật hư cấu tiểu thuyết Tam Quốc Diễn Nghĩa (0 có trong Tam Quốc Chí)",
+          "source": "Tam Quốc Chí vs Tam Quốc Diễn Nghĩa"
+        },
+        {
+          "id": 111,
+          "ten_vi": "Khổng Minh (Gia Cát Lượng)",
+          "q4_year_ganzhi": "辛酉",
+          "expected_year_ganzhi": "辛酉",
+          "status": "match",
+          "note": "181 (Tân Dậu); Q4 in Tân Dậu",
+          "source": "Tam Quốc Chí - Gia Cát Lượng truyện"
+        },
+        {
+          "id": 114,
+          "ten_vi": "An Lộc Sơn",
+          "q4_year_ganzhi": "己未",
+          "expected_year_ganzhi": "癸卯",
+          "status": "mismatch",
+          "note": "703 (Quý Mão); Q4 in Kỷ Mùi",
+          "source": "Cựu Đường Thư - An Lộc Sơn truyện"
+        }
+      ]
+    },
+    "monte_carlo_selection_bias": {
+      "n_perm": 20000,
+      "n_noble": 101,
+      "n_poor_early_death": 7,
+      "n_monk_taoist": 5,
+      "population_baseline_n": 4000,
+      "population_net_mean": 2.229,
+      "population_net_sd": 1.8094,
+      "noble_net_mean": 3.0,
+      "noble_cat_mean": 3.1188,
+      "noble_hung_mean": 0.1188,
+      "poor_net_mean": 1.5714,
+      "poor_cat_mean": 1.8571,
+      "poor_hung_mean": 0.2857,
+      "monk_net_mean": 2.8,
+      "noble_vs_population": {
+        "diff_means": 0.771,
+        "null_sd": 0.1811,
+        "z_score": 4.258,
+        "p_perm_one_sided": 0.0001
+      },
+      "noble_vs_poor": {
+        "n_total": 108,
+        "n_pos": 101,
+        "n_neg": 7,
+        "mean_pos": 3.0,
+        "mean_neg": 1.571429,
+        "diff_means": 1.428571,
+        "null_mean": -0.009371,
+        "null_sd": 0.825195,
+        "auroc": 0.675389,
+        "brier_score": 0.279921,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.044648,
+        "p_perm_two_sided": 0.095295,
+        "_raw_rank_sum_total": 5886.0
+      },
+      "mismatch_historical_vs_match_historical": {
+        "n_total": 30,
+        "n_pos": 22,
+        "n_neg": 8,
+        "mean_pos": 3.0,
+        "mean_neg": 2.25,
+        "diff_means": 0.75,
+        "null_mean": 0.002702,
+        "null_sd": 0.822244,
+        "auroc": 0.599432,
+        "brier_score": 0.263908,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.217739,
+        "p_perm_two_sided": 0.420579,
+        "_raw_rank_sum_total": 465.0
+      }
+    }
+  },
+  "tn9_textual_phylogeny": {
+    "dao_tang_1445_vs_toan_thu": {
+      "dao_tang_chars": 163423,
+      "toan_thu_core_14_counts": {
+        "紫微": 27,
+        "天機": 2,
+        "太陽": 3,
+        "武曲": 0,
+        "天同": 0,
+        "廉貞": 0,
+        "天府": 0,
+        "太陰": 3,
+        "貪狼": 0,
+        "巨門": 0,
+        "天相": 0,
+        "天梁": 0,
+        "七殺": 1,
+        "破軍": 1
+      },
+      "zero_count_core_stars": [
+        "武曲",
+        "天同",
+        "廉貞",
+        "天府",
+        "貪狼",
+        "巨門",
+        "天相",
+        "天梁"
+      ],
+      "cdk_star_counts": {
+        "紫微": 27,
+        "天虛": 27,
+        "天貴": 26,
+        "天印": 20,
+        "天壽": 20,
+        "紅鸞": 40,
+        "天庫": 30,
+        "天貫": 7,
+        "文星": 5,
+        "天福": 22,
+        "天祿": 18,
+        "天杖": 27,
+        "天異": 22,
+        "天刃": 24,
+        "天刑": 21,
+        "天哭": 24,
+        "天姚": 20,
+        "天耗/天空": 5
+      },
+      "cdk_present_count": 18,
+      "bazi_term_counts": {
+        "八字": 2,
+        "用神": 1,
+        "日主": 3,
+        "三合": 11,
+        "六合": 2,
+        "長生": 3
+      },
+      "napt_am_cuc_counts": {
+        "水二局": 0,
+        "木三局": 0,
+        "金四局": 0,
+        "土五局": 0,
+        "火六局": 0,
+        "納音": 0,
+        "纳音": 0
+      },
+      "napt_am_cuc_total_count": 0,
+      "tu_hoa_counts": {
+        "化祿": 0,
+        "化禄": 0,
+        "化權": 0,
+        "化权": 0,
+        "化科": 0,
+        "化忌": 0
+      },
+      "tu_hoa_total_count": 0
+    },
+    "information_jump_cdk_vs_toan_thu": {
+      "cdk_unique_configs": 1728,
+      "cdk_entropy_bits": 10.75489,
+      "cdk_max_bits_log2_1728": 10.75489,
+      "toan_thu_unique_configs": 456192,
+      "toan_thu_entropy_bits": 18.72861,
+      "entropy_gain_bits": 7.97372,
+      "resolution_multiplier": 264.0
+    },
+    "tu_hoa_phylogeny": {
+      "full_table_books": 22,
+      "partial_mention_books": 4,
+      "total_books": 26,
+      "complete_10_stem_books": 13,
+      "unanimous_stems": [
+        "Giáp",
+        "Ất",
+        "Bính",
+        "Đinh",
+        "Kỷ",
+        "Quý"
+      ],
+      "divergent_stems": {
+        "Mậu": [
+          {
+            "stars": [
+              "Tham Lang",
+              "Thái Âm",
+              "Hữu Bật",
+              "Thiên Cơ"
+            ],
+            "matches_engine_default": true,
+            "book_count": 19,
+            "books": [
+              "10-v-f8688333",
+              "dau-so-tinh-thanh-phan-1-tap-1",
+              "kham-thien-tu-hoa-so-cap-chien-nguyen",
+              "so-tu-vi-kinh-nghiem-thuong",
+              "so-tu-vi-nghiem-quyen-thuong",
+              "tap-chi-khhb-truoc-1975",
+              "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+              "tu-vi-ao-bi",
+              "tu-vi-dau-so-quyen-thuong-menh-ly",
+              "tu-vi-dau-so-tan-bien-phan-1",
+              "tu-vi-dau-so-tinh-hoa-tap-thanh",
+              "tu-vi-dau-so-toan-thu-2-1",
+              "tu-vi-hoan-toan-khoa-hoc-tap-1",
+              "tu-vi-hoan-toan-khoa-hoc-tap-2",
+              "tu-vi-nghiem-ly-cuthienluong",
+              "tu-vi-nghiem-ly-tinh-dien",
+              "tu-vi-tru-me-tin",
+              "tuvidauso-zh",
+              "tuvidausotoanthu-ban-full-dich"
+            ]
+          },
+          {
+            "stars": [
+              "Tham Lang",
+              "Thái Âm",
+              "Thái Dương",
+              "Thiên Cơ"
+            ],
+            "matches_engine_default": false,
+            "book_count": 1,
+            "books": [
+              "tam-hop-phai-quyen-1"
+            ]
+          }
+        ],
+        "Canh": [
+          {
+            "stars": [
+              "Thái Dương",
+              "Vũ Khúc",
+              "Thái Âm",
+              "Thiên Đồng"
+            ],
+            "matches_engine_default": true,
+            "book_count": 13,
+            "books": [
+              "10-v-f8688333",
+              "dau-so-tinh-thanh-phan-1-tap-1",
+              "kham-thien-tu-hoa-so-cap-chien-nguyen",
+              "so-tu-vi-kinh-nghiem-thuong",
+              "so-tu-vi-nghiem-quyen-thuong",
+              "tap-chi-khhb-truoc-1975",
+              "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+              "tu-vi-dau-so-quyen-thuong-menh-ly",
+              "tu-vi-dau-so-tan-bien-phan-1",
+              "tu-vi-dau-so-toan-thu-2-1",
+              "tu-vi-hoan-toan-khoa-hoc-tap-1",
+              "tu-vi-tru-me-tin",
+              "tuvidausotoanthu-ban-full-dich"
+            ]
+          },
+          {
+            "stars": [
+              "Thái Dương",
+              "Vũ Khúc",
+              "Thiên Đồng",
+              "Thái Âm"
+            ],
+            "matches_engine_default": false,
+            "book_count": 7,
+            "books": [
+              "thiet-ban-than-so-gg",
+              "tu-vi-ao-bi",
+              "tu-vi-nghiem-ly-cuthienluong",
+              "tu-vi-nghiem-ly-tinh-dien",
+              "tu-vi-thuc-hanh",
+              "tu-vi-tru-me-tin",
+              "tuvidauso-zh"
+            ]
+          },
+          {
+            "stars": [
+              "Thái Dương",
+              "Vũ Khúc",
+              "Thiên Phủ",
+              "Thiên Đồng"
+            ],
+            "matches_engine_default": false,
+            "book_count": 1,
+            "books": [
+              "tam-hop-phai-quyen-1"
+            ]
+          }
+        ],
+        "Tân": [
+          {
+            "stars": [
+              "Cự Môn",
+              "Thái Dương",
+              "Văn Khúc",
+              "Văn Xương"
+            ],
+            "matches_engine_default": true,
+            "book_count": 16,
+            "books": [
+              "10-v-f8688333",
+              "dau-so-tinh-thanh-phan-1-tap-1",
+              "kham-thien-tu-hoa-so-cap-chien-nguyen",
+              "tam-hop-phai-quyen-1",
+              "tap-chi-khhb-truoc-1975",
+              "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+              "tu-vi-ao-bi",
+              "tu-vi-dau-so-tinh-hoa-tap-thanh",
+              "tu-vi-dau-so-toan-thu-2-1",
+              "tu-vi-hoan-toan-khoa-hoc-tap-1",
+              "tu-vi-hoan-toan-khoa-hoc-tap-2",
+              "tu-vi-nghiem-ly-cuthienluong",
+              "tu-vi-nghiem-ly-tinh-dien",
+              "tu-vi-tru-me-tin",
+              "tuvidauso-zh",
+              "tuvidausotoanthu-ban-full-dich"
+            ]
+          },
+          {
+            "stars": [
+              "Thiên Cơ",
+              "Thái Dương",
+              "Văn Khúc",
+              "Văn Xương"
+            ],
+            "matches_engine_default": false,
+            "book_count": 2,
+            "books": [
+              "so-tu-vi-kinh-nghiem-thuong",
+              "so-tu-vi-nghiem-quyen-thuong"
+            ]
+          },
+          {
+            "stars": [
+              "Cự Môn",
+              "Thái Dương",
+              "Vũ Khúc",
+              "Văn Xương"
+            ],
+            "matches_engine_default": false,
+            "book_count": 1,
+            "books": [
+              "tu-vi-dau-so-quyen-thuong-menh-ly"
+            ]
+          },
+          {
+            "stars": [
+              "Cự Môn",
+              "Thiên Lương",
+              "Văn Khúc",
+              "Văn Xương"
+            ],
+            "matches_engine_default": false,
+            "book_count": 1,
+            "books": [
+              "tu-vi-dau-so-tan-bien-phan-1"
+            ]
+          }
+        ],
+        "Nhâm": [
+          {
+            "stars": [
+              "Thiên Lương",
+              "Tử Vi",
+              "Tả Phù",
+              "Vũ Khúc"
+            ],
+            "matches_engine_default": true,
+            "book_count": 11,
+            "books": [
+              "10-v-f8688333",
+              "dau-so-tinh-thanh-phan-1-tap-1",
+              "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+              "tu-vi-dau-so-quyen-thuong-menh-ly",
+              "tu-vi-dau-so-tan-bien-phan-1",
+              "tu-vi-dau-so-tinh-hoa-tap-thanh",
+              "tu-vi-hoan-toan-khoa-hoc-tap-1",
+              "tu-vi-hoan-toan-khoa-hoc-tap-2",
+              "tu-vi-nghiem-ly-cuthienluong",
+              "tu-vi-nghiem-ly-tinh-dien",
+              "tu-vi-tru-me-tin"
+            ]
+          },
+          {
+            "stars": [
+              "Thiên Lương",
+              "Tử Vi",
+              "Thiên Phủ",
+              "Vũ Khúc"
+            ],
+            "matches_engine_default": false,
+            "book_count": 10,
+            "books": [
+              "so-tu-vi-kinh-nghiem-thuong",
+              "so-tu-vi-nghiem-quyen-thuong",
+              "tam-hop-phai-quyen-1",
+              "tap-chi-khhb-truoc-1975",
+              "thiet-ban-than-so-gg",
+              "tu-vi-ao-bi",
+              "tu-vi-dau-so-toan-thu-2-1",
+              "tu-vi-thuc-hanh",
+              "tuvidauso-zh",
+              "tuvidausotoanthu-ban-full-dich"
+            ]
+          }
+        ]
+      },
+      "lineage_clusters": [
+        {
+          "book_count": 3,
+          "books": [
+            "10-v-f8688333",
+            "dau-so-tinh-thanh-phan-1-tap-1",
+            "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg"
+          ],
+          "hamming_dist_vs_bang_may": 0,
+          "diffs": []
+        },
+        {
+          "book_count": 3,
+          "books": [
+            "tap-chi-khhb-truoc-1975",
+            "tu-vi-dau-so-toan-thu-2-1",
+            "tuvidausotoanthu-ban-full-dich"
+          ],
+          "hamming_dist_vs_bang_may": 1,
+          "diffs": [
+            "Nhâm:Khoa=Thiên Phủ(chuẩn:Tả Phù)"
+          ]
+        },
+        {
+          "book_count": 3,
+          "books": [
+            "tu-vi-nghiem-ly-cuthienluong",
+            "tu-vi-nghiem-ly-tinh-dien",
+            "tu-vi-tru-me-tin"
+          ],
+          "hamming_dist_vs_bang_may": 2,
+          "diffs": [
+            "Canh:Khoa=Thiên Đồng(chuẩn:Thái Âm)",
+            "Canh:Kỵ=Thái Âm(chuẩn:Thiên Đồng)"
+          ]
+        },
+        {
+          "book_count": 2,
+          "books": [
+            "tu-vi-ao-bi",
+            "tuvidauso-zh"
+          ],
+          "hamming_dist_vs_bang_may": 3,
+          "diffs": [
+            "Canh:Khoa=Thiên Đồng(chuẩn:Thái Âm)",
+            "Canh:Kỵ=Thái Âm(chuẩn:Thiên Đồng)",
+            "Nhâm:Khoa=Thiên Phủ(chuẩn:Tả Phù)"
+          ]
+        },
+        {
+          "book_count": 1,
+          "books": [
+            "tam-hop-phai-quyen-1"
+          ],
+          "hamming_dist_vs_bang_may": 3,
+          "diffs": [
+            "Mậu:Khoa=Thái Dương(chuẩn:Hữu Bật)",
+            "Canh:Khoa=Thiên Phủ(chuẩn:Thái Âm)",
+            "Nhâm:Khoa=Thiên Phủ(chuẩn:Tả Phù)"
+          ]
+        },
+        {
+          "book_count": 1,
+          "books": [
+            "tu-vi-dau-so-tan-bien-phan-1"
+          ],
+          "hamming_dist_vs_bang_may": 1,
+          "diffs": [
+            "Tân:Quyền=Thiên Lương(chuẩn:Thái Dương)"
+          ]
+        }
+      ]
+    },
+    "do_sang_4_book_phylogeny": {
+      "books": {
+        "toan_thu": 162,
+        "trung_chau": 168,
+        "tan_bien": 168,
+        "luan_giai": 147
+      },
+      "pairwise": {
+        "toan_thu__trung_chau": {
+          "common_cells": 162,
+          "exact_matches": 102,
+          "exact_rate": 0.62963,
+          "sang_toi_reversals": 4,
+          "spearman_rho": 0.859
+        },
+        "toan_thu__tan_bien": {
+          "common_cells": 162,
+          "exact_matches": 59,
+          "exact_rate": 0.364198,
+          "sang_toi_reversals": 14,
+          "spearman_rho": 0.6016
+        },
+        "toan_thu__luan_giai": {
+          "common_cells": 141,
+          "exact_matches": 46,
+          "exact_rate": 0.326241,
+          "sang_toi_reversals": 15,
+          "spearman_rho": 0.5363
+        },
+        "trung_chau__tan_bien": {
+          "common_cells": 168,
+          "exact_matches": 61,
+          "exact_rate": 0.363095,
+          "sang_toi_reversals": 11,
+          "spearman_rho": 0.6274
+        },
+        "trung_chau__luan_giai": {
+          "common_cells": 147,
+          "exact_matches": 52,
+          "exact_rate": 0.353741,
+          "sang_toi_reversals": 10,
+          "spearman_rho": 0.6011
+        },
+        "tan_bien__luan_giai": {
+          "common_cells": 147,
+          "exact_matches": 146,
+          "exact_rate": 0.993197,
+          "sang_toi_reversals": 1,
+          "spearman_rho": 0.9769
+        }
+      }
+    }
+  },
+  "tn10_van_han_mechanics": {
+    "periodicity_and_sensitivity": {
+      "dai_van_full_cycle_years": 120,
+      "luu_nien_stem_branch_cycle_years": 60,
+      "luu_nien_palace_cycle_years": 12,
+      "luu_tinh_tu_hoa_cycle_years": 10,
+      "total_space_checked": 518400,
+      "cuc_start_age_distribution": {
+        "2": 103680,
+        "3": 103680,
+        "4": 103680,
+        "5": 103680,
+        "6": 103680
+      },
+      "hour_shift_1h_changes_cuc_rate": 0.5,
+      "hour_shift_1h_changes_dv_age35_palace_rate": 0.9
+    },
+    "parity_check": {
+      "samples_checked": 20,
+      "phi_hoa_mismatches": 0,
+      "thuong_su_mismatches": 0
+    },
+    "temporal_barnum_rates": {
+      "n_charts": 2000,
+      "n_years": 60,
+      "total_person_years": 120000,
+      "charts_with_at_least_1_tu_hoa_rate": 1.0,
+      "song_ky_rate": 0.280225,
+      "loc_ky_xung_rate": 0.407883,
+      "song_loc_rate": 0.280225,
+      "luu_kinh_or_da_hit_rate": 0.26025,
+      "thuong_su_alert_rate": 0.11255,
+      "q3_nam_hung_rate": 0.398708,
+      "q3_nam_cat_rate": 0.210792,
+      "ln_hoa_ky_core_palace_rate": 0.41755,
+      "ln_hoa_loc_core_palace_rate": 0.4164,
+      "any_warning_rate": 0.907267,
+      "any_positive_rate": 0.771425,
+      "simultaneous_warning_and_positive_rate": 0.7177,
+      "decade_any_warning_rate": 1.0,
+      "trung_chau_q2_sample_person_years": 2000,
+      "trung_chau_q2_any_rule_rate": 0.729,
+      "trung_chau_q2_nang_rule_rate": 0.031
+    }
+  },
+  "tn11_w2_07_blind_benchmark": {
+    "in_sample_q4": {
+      "n_total": 113,
+      "n_noble": 101,
+      "n_non_noble": 12,
+      "composite_toan_thu": {
+        "n_total": 113,
+        "n_pos": 101,
+        "n_neg": 12,
+        "mean_pos": 8.199257,
+        "mean_neg": 6.0,
+        "diff_means": 2.199257,
+        "null_mean": 0.01057,
+        "null_sd": 1.26351,
+        "auroc": 0.665429,
+        "brier_score": 0.270909,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.040598,
+        "p_perm_two_sided": 0.079896,
+        "_raw_rank_sum_total": 6441.0
+      },
+      "cach_cuc_net": {
+        "n_total": 113,
+        "n_pos": 101,
+        "n_neg": 12,
+        "mean_pos": 3.0,
+        "mean_neg": 2.083333,
+        "diff_means": 0.916667,
+        "null_mean": -0.009197,
+        "null_sd": 0.644432,
+        "auroc": 0.630776,
+        "brier_score": 0.27891,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.081796,
+        "p_perm_two_sided": 0.168692,
+        "_raw_rank_sum_total": 6441.0
+      },
+      "aux_net": {
+        "n_total": 113,
+        "n_pos": 101,
+        "n_neg": 12,
+        "mean_pos": 2.861386,
+        "mean_neg": 1.166667,
+        "diff_means": 1.694719,
+        "null_mean": -0.004849,
+        "null_sd": 0.719247,
+        "auroc": 0.689356,
+        "brier_score": 0.263672,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.011699,
+        "p_perm_two_sided": 0.019049,
+        "_raw_rank_sum_total": 6441.0
+      }
+    },
+    "out_of_sample_archival_40": {
+      "n_total": 40,
+      "n_pos": 20,
+      "n_neg": 20,
+      "by_brightness_school": {
+        "toan_thu": {
+          "composite": {
+            "n_total": 40,
+            "n_pos": 20,
+            "n_neg": 20,
+            "mean_pos": 5.56875,
+            "mean_neg": 4.275,
+            "diff_means": 1.29375,
+            "null_mean": 0.006402,
+            "null_sd": 1.19219,
+            "auroc": 0.5975,
+            "brier_score": 0.256517,
+            "n_perm": 20000,
+            "p_perm_one_sided": 0.145243,
+            "p_perm_two_sided": 0.288136,
+            "_raw_rank_sum_total": 820.0
+          },
+          "cach_cuc_net": {
+            "n_total": 40,
+            "n_pos": 20,
+            "n_neg": 20,
+            "mean_pos": 2.1,
+            "mean_neg": 1.65,
+            "diff_means": 0.45,
+            "null_mean": 0.00205,
+            "null_sd": 0.565094,
+            "auroc": 0.57,
+            "brier_score": 0.26692,
+            "n_perm": 20000,
+            "p_perm_one_sided": 0.253287,
+            "p_perm_two_sided": 0.502625,
+            "_raw_rank_sum_total": 820.0
+          },
+          "brightness_core": {
+            "n_total": 40,
+            "n_pos": 20,
+            "n_neg": 20,
+            "mean_pos": 3.4375,
+            "mean_neg": 3.15,
+            "diff_means": 0.2875,
+            "null_mean": 0.00554,
+            "null_sd": 1.28374,
+            "auroc": 0.51375,
+            "brier_score": 0.287496,
+            "n_perm": 20000,
+            "p_perm_one_sided": 0.415079,
+            "p_perm_two_sided": 0.830158,
+            "_raw_rank_sum_total": 820.0
+          },
+          "aux_net": {
+            "n_total": 40,
+            "n_pos": 20,
+            "n_neg": 20,
+            "mean_pos": 1.75,
+            "mean_neg": 1.05,
+            "diff_means": 0.7,
+            "null_mean": -0.001895,
+            "null_sd": 0.719199,
+            "auroc": 0.57125,
+            "brier_score": 0.267012,
+            "n_perm": 20000,
+            "p_perm_one_sided": 0.184941,
+            "p_perm_two_sided": 0.373531,
+            "_raw_rank_sum_total": 820.0
+          }
+        },
+        "trung_chau": {
+          "composite": {
+            "n_total": 40,
+            "n_pos": 20,
+            "n_neg": 20,
+            "mean_pos": 5.39375,
+            "mean_neg": 3.40625,
+            "diff_means": 1.9875,
+            "null_mean": 0.006575,
+            "null_sd": 1.244085,
+            "auroc": 0.6525,
+            "brier_score": 0.239448,
+            "n_perm": 20000,
+            "p_perm_one_sided": 0.055697,
+            "p_perm_two_sided": 0.110744,
+            "_raw_rank_sum_total": 820.0
+          },
+          "cach_cuc_net": {
+            "n_total": 40,
+            "n_pos": 20,
+            "n_neg": 20,
+            "mean_pos": 2.1,
+            "mean_neg": 1.65,
+            "diff_means": 0.45,
+            "null_mean": 0.00205,
+            "null_sd": 0.565094,
+            "auroc": 0.57,
+            "brier_score": 0.26692,
+            "n_perm": 20000,
+            "p_perm_one_sided": 0.253287,
+            "p_perm_two_sided": 0.502625,
+            "_raw_rank_sum_total": 820.0
+          },
+          "brightness_core": {
+            "n_total": 40,
+            "n_pos": 20,
+            "n_neg": 20,
+            "mean_pos": 3.0875,
+            "mean_neg": 1.4125,
+            "diff_means": 1.675,
+            "null_mean": 0.005255,
+            "null_sd": 1.369947,
+            "auroc": 0.61875,
+            "brier_score": 0.250734,
+            "n_perm": 20000,
+            "p_perm_one_sided": 0.114944,
+            "p_perm_two_sided": 0.228989,
+            "_raw_rank_sum_total": 820.0
+          },
+          "aux_net": {
+            "n_total": 40,
+            "n_pos": 20,
+            "n_neg": 20,
+            "mean_pos": 1.75,
+            "mean_neg": 1.05,
+            "diff_means": 0.7,
+            "null_mean": -0.001895,
+            "null_sd": 0.719199,
+            "auroc": 0.57125,
+            "brier_score": 0.267012,
+            "n_perm": 20000,
+            "p_perm_one_sided": 0.184941,
+            "p_perm_two_sided": 0.373531,
+            "_raw_rank_sum_total": 820.0
+          }
+        },
+        "tan_bien": {
+          "composite": {
+            "n_total": 40,
+            "n_pos": 20,
+            "n_neg": 20,
+            "mean_pos": 4.525,
+            "mean_neg": 3.5625,
+            "diff_means": 0.9625,
+            "null_mean": 0.006761,
+            "null_sd": 1.477231,
+            "auroc": 0.59,
+            "brier_score": 0.268578,
+            "n_perm": 20000,
+            "p_perm_one_sided": 0.264437,
+            "p_perm_two_sided": 0.525824,
+            "_raw_rank_sum_total": 820.0
+          },
+          "cach_cuc_net": {
+            "n_total": 40,
+            "n_pos": 20,
+            "n_neg": 20,
+            "mean_pos": 2.1,
+            "mean_neg": 1.65,
+            "diff_means": 0.45,
+            "null_mean": 0.00205,
+            "null_sd": 0.565094,
+            "auroc": 0.57,
+            "brier_score": 0.26692,
+            "n_perm": 20000,
+            "p_perm_one_sided": 0.253287,
+            "p_perm_two_sided": 0.502625,
+            "_raw_rank_sum_total": 820.0
+          },
+          "brightness_core": {
+            "n_total": 40,
+            "n_pos": 20,
+            "n_neg": 20,
+            "mean_pos": 1.35,
+            "mean_neg": 1.725,
+            "diff_means": -0.375,
+            "null_mean": 0.02072,
+            "null_sd": 1.97569,
+            "auroc": 0.48375,
+            "brier_score": 0.299999,
+            "n_perm": 20000,
+            "p_perm_one_sided": 0.582171,
+            "p_perm_two_sided": 0.856507,
+            "_raw_rank_sum_total": 820.0
+          },
+          "aux_net": {
+            "n_total": 40,
+            "n_pos": 20,
+            "n_neg": 20,
+            "mean_pos": 1.75,
+            "mean_neg": 1.05,
+            "diff_means": 0.7,
+            "null_mean": -0.001895,
+            "null_sd": 0.719199,
+            "auroc": 0.57125,
+            "brier_score": 0.267012,
+            "n_perm": 20000,
+            "p_perm_one_sided": 0.184941,
+            "p_perm_two_sided": 0.373531,
+            "_raw_rank_sum_total": 820.0
+          }
+        }
+      },
+      "roster": [
+        {
+          "name": "Khang Hy",
+          "solar": "1654-05-04",
+          "hour": "Tỵ",
+          "lunar": "1654-03-18",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Đại Thanh Thực Lục (1654–1722, thọ 68)"
+        },
+        {
+          "name": "Ung Chính",
+          "solar": "1678-12-13",
+          "hour": "Dần",
+          "lunar": "1678-10-30",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Đại Thanh Thực Lục (1678–1735, thọ 57)"
+        },
+        {
+          "name": "Càn Long",
+          "solar": "1711-09-25",
+          "hour": "Tý",
+          "lunar": "1711-08-13",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Đại Thanh Thực Lục (1711–1799, thọ 88)"
+        },
+        {
+          "name": "Gia Khánh",
+          "solar": "1760-11-13",
+          "hour": "Sửu",
+          "lunar": "1760-10-06",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Đại Thanh Thực Lục (1760–1820, thọ 60)"
+        },
+        {
+          "name": "Đạo Quang",
+          "solar": "1782-09-16",
+          "hour": "Dần",
+          "lunar": "1782-08-10",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Đại Thanh Thực Lục (1782–1850, thọ 68)"
+        },
+        {
+          "name": "Từ Hy Thái Hậu",
+          "solar": "1835-11-29",
+          "hour": "Tý",
+          "lunar": "1835-10-10",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Thanh Sử Cảo (1835–1908, thọ 73)"
+        },
+        {
+          "name": "Chu Nguyên Chương",
+          "solar": "1328-10-21",
+          "hour": "Mùi",
+          "lunar": "1328-09-18",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Minh Thực Lục (1328–1398, thọ 70)"
+        },
+        {
+          "name": "Minh Thành Tổ Chu Đệ",
+          "solar": "1360-05-02",
+          "hour": "Tỵ",
+          "lunar": "1360-04-17",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Minh Thực Lục (1360–1424, thọ 64)"
+        },
+        {
+          "name": "Vương Dương Minh",
+          "solar": "1472-10-31",
+          "hour": "Hợi",
+          "lunar": "1472-09-30",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Minh Sử / Niên phổ (1472–1529, thọ 57)"
+        },
+        {
+          "name": "Trương Cư Chính",
+          "solar": "1525-05-26",
+          "hour": "Ngọ",
+          "lunar": "1525-05-05",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Minh Sử (1525–1582, thọ 57)"
+        },
+        {
+          "name": "Tăng Quốc Phiên",
+          "solar": "1811-11-26",
+          "hour": "Hợi",
+          "lunar": "1811-10-11",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Tăng Văn Chính Công Niên Phổ (1811–1872, thọ 61)"
+        },
+        {
+          "name": "Lý Hồng Chương",
+          "solar": "1823-02-15",
+          "hour": "Tỵ",
+          "lunar": "1823-01-05",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Thanh Sử Cảo (1823–1901, thọ 78)"
+        },
+        {
+          "name": "Tả Tông Đường",
+          "solar": "1812-11-10",
+          "hour": "Dần",
+          "lunar": "1812-10-07",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Thanh Sử Cảo (1812–1885, thọ 73)"
+        },
+        {
+          "name": "Tôn Trung Sơn",
+          "solar": "1866-11-12",
+          "hour": "Dần",
+          "lunar": "1866-10-06",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Quốc Phụ Niên Phổ (1866–1925, thọ 59)"
+        },
+        {
+          "name": "Tưởng Giới Thạch",
+          "solar": "1887-10-31",
+          "hour": "Ngọ",
+          "lunar": "1887-09-15",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Hồ sơ Dân Quốc (1887–1975, thọ 88)"
+        },
+        {
+          "name": "Mao Trạch Đông",
+          "solar": "1893-12-26",
+          "hour": "Thìn",
+          "lunar": "1893-11-19",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Mao Trạch Đông Niên Phổ (1893–1976, thọ 83)"
+        },
+        {
+          "name": "Chu Ân Lai",
+          "solar": "1898-03-05",
+          "hour": "Thìn",
+          "lunar": "1898-02-13",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Chu Ân Lai Niên Phổ (1898–1976, thọ 78)"
+        },
+        {
+          "name": "Mai Lan Phương",
+          "solar": "1894-10-22",
+          "hour": "Thìn",
+          "lunar": "1894-09-24",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Mai Lan Phương Truyện (1894–1961, thọ 67)"
+        },
+        {
+          "name": "Trương Học Lương",
+          "solar": "1901-06-03",
+          "hour": "Tý",
+          "lunar": "1901-04-17",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Dân Quốc sử liệu (1901–2001, thọ 100)"
+        },
+        {
+          "name": "Cụ Thiên Lương",
+          "solar": "1910-07-12",
+          "hour": "Mão",
+          "lunar": "1910-06-06",
+          "label": 1,
+          "crisis_year": null,
+          "source": "Tử Vi Nghiệm Lý Toàn Thư (1910–1982, thọ 72)"
+        },
+        {
+          "name": "Thuận Trị",
+          "solar": "1638-03-15",
+          "hour": "Tuất",
+          "lunar": "1638-01-30",
+          "label": 0,
+          "crisis_year": 1661,
+          "source": "Đại Thanh Thực Lục (1638–1661, mất đậu mùa tuổi 23)"
+        },
+        {
+          "name": "Hàm Phong",
+          "solar": "1831-07-17",
+          "hour": "Sửu",
+          "lunar": "1831-06-09",
+          "label": 0,
+          "crisis_year": 1861,
+          "source": "Thanh Sử Cảo (1831–1861, chạy loạn & băng hà tuổi 30)"
+        },
+        {
+          "name": "Đồng Trị",
+          "solar": "1856-04-27",
+          "hour": "Mùi",
+          "lunar": "1856-03-23",
+          "label": 0,
+          "crisis_year": 1875,
+          "source": "Thanh Sử Cảo (1856–1875, chết yểu tuổi 19)"
+        },
+        {
+          "name": "Quang Tự",
+          "solar": "1871-08-14",
+          "hour": "Tý",
+          "lunar": "1871-06-28",
+          "label": 0,
+          "crisis_year": 1908,
+          "source": "Thanh Sử Cảo (1871–1908, giam cầm 1898 & đầu độc 1908)"
+        },
+        {
+          "name": "Phổ Nghi",
+          "solar": "1906-02-07",
+          "hour": "Ngọ",
+          "lunar": "1906-01-14",
+          "label": 0,
+          "crisis_year": 1945,
+          "source": "Tự truyện Nửa Đời Trước (1906–1967, bị bắt giam 1945)"
+        },
+        {
+          "name": "Nhạc Phi",
+          "solar": "1103-03-24",
+          "hour": "Tỵ",
+          "lunar": "1103-02-15",
+          "label": 0,
+          "crisis_year": 1142,
+          "source": "Tống Sử (1103–1142, bị xử tử tuổi 39)"
+        },
+        {
+          "name": "Văn Thiên Tường",
+          "solar": "1236-06-06",
+          "hour": "Tý",
+          "lunar": "1236-05-02",
+          "label": 0,
+          "crisis_year": 1283,
+          "source": "Tống Sử (1236–1283, bị xử tử tuổi 47)"
+        },
+        {
+          "name": "Vu Khiêm",
+          "solar": "1398-05-13",
+          "hour": "Hợi",
+          "lunar": "1398-04-27",
+          "label": 0,
+          "crisis_year": 1457,
+          "source": "Minh Sử (1398–1457, bị xử tử 1457)"
+        },
+        {
+          "name": "Sùng Trinh Chu Do Kiểm",
+          "solar": "1611-02-06",
+          "hour": "Dần",
+          "lunar": "1610-12-24",
+          "label": 0,
+          "crisis_year": 1644,
+          "source": "Minh Sử (1611–1644, treo cổ tự vẫn mất nước tuổi 33)"
+        },
+        {
+          "name": "Viên Thế Khải",
+          "solar": "1859-09-16",
+          "hour": "Mùi",
+          "lunar": "1859-08-20",
+          "label": 0,
+          "crisis_year": 1916,
+          "source": "Dân Quốc sử liệu (1859–1916, sụp đổ đế chế & chết 1916)"
+        },
+        {
+          "name": "Trương Tác Lâm",
+          "solar": "1875-03-19",
+          "hour": "Thìn",
+          "lunar": "1875-02-12",
+          "label": 0,
+          "crisis_year": 1928,
+          "source": "Dân Quốc sử liệu (1875–1928, ám sát nổ tàu 1928)"
+        },
+        {
+          "name": "Tống Giáo Nhân",
+          "solar": "1882-04-05",
+          "hour": "Thìn",
+          "lunar": "1882-02-18",
+          "label": 0,
+          "crisis_year": 1913,
+          "source": "Dân Quốc sử liệu (1882–1913, ám sát tuổi 31)"
+        },
+        {
+          "name": "Liêu Trọng Khải",
+          "solar": "1877-04-23",
+          "hour": "Ngọ",
+          "lunar": "1877-03-10",
+          "label": 0,
+          "crisis_year": 1925,
+          "source": "Dân Quốc sử liệu (1877–1925, ám sát 1925)"
+        },
+        {
+          "name": "Từ Chí Ma",
+          "solar": "1897-01-15",
+          "hour": "Thân",
+          "lunar": "1896-12-13",
+          "label": 0,
+          "crisis_year": 1931,
+          "source": "Dân Quốc sử liệu (1897–1931, rơi máy bay tuổi 34)"
+        },
+        {
+          "name": "Nguyễn Linh Ngọc",
+          "solar": "1910-04-26",
+          "hour": "Tý",
+          "lunar": "1910-03-17",
+          "label": 0,
+          "crisis_year": 1935,
+          "source": "Dân Quốc sử liệu (1910–1935, tự sát tuổi 25)"
+        },
+        {
+          "name": "Cù Thu Bạch",
+          "solar": "1899-01-29",
+          "hour": "Dần",
+          "lunar": "1898-12-18",
+          "label": 0,
+          "crisis_year": 1935,
+          "source": "Dân Quốc sử liệu (1899–1935, xử bắn tuổi 36)"
+        },
+        {
+          "name": "Đới Lạp",
+          "solar": "1897-05-28",
+          "hour": "Tuất",
+          "lunar": "1897-04-27",
+          "label": 0,
+          "crisis_year": 1946,
+          "source": "Dân Quốc sử liệu (1897–1946, rơi máy bay 1946)"
+        },
+        {
+          "name": "Lâm Bưu",
+          "solar": "1907-12-05",
+          "hour": "Thìn",
+          "lunar": "1907-11-01",
+          "label": 0,
+          "crisis_year": 1971,
+          "source": "Sử liệu hiện đại (1907–1971, rơi máy bay 1971)"
+        },
+        {
+          "name": "Đàm Tự Đồng",
+          "solar": "1865-03-10",
+          "hour": "Dần",
+          "lunar": "1865-02-13",
+          "label": 0,
+          "crisis_year": 1898,
+          "source": "Thanh Sử Cảo (1865–1898, xử trảm tuổi 33)"
+        },
+        {
+          "name": "Thu Cẩn",
+          "solar": "1875-11-08",
+          "hour": "Dần",
+          "lunar": "1875-10-11",
+          "label": 0,
+          "crisis_year": 1907,
+          "source": "Thanh Sử Cảo (1875–1907, xử trảm tuổi 32)"
+        }
+      ]
+    },
+    "out_of_sample_ttt_unique_dates": {
+      "n_total": 28,
+      "n_pos": 24,
+      "n_neg": 4,
+      "composite": {
+        "n_total": 28,
+        "n_pos": 24,
+        "n_neg": 4,
+        "mean_pos": 7.369792,
+        "mean_neg": 4.8125,
+        "diff_means": 2.557292,
+        "null_mean": 0.003138,
+        "null_sd": 2.649089,
+        "auroc": 0.65625,
+        "brier_score": 0.270477,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.179641,
+        "p_perm_two_sided": 0.350282,
+        "_raw_rank_sum_total": 406.0
+      },
+      "cach_cuc_net": {
+        "n_total": 28,
+        "n_pos": 24,
+        "n_neg": 4,
+        "mean_pos": 2.541667,
+        "mean_neg": 3.25,
+        "diff_means": -0.708333,
+        "null_mean": 0.015102,
+        "null_sd": 1.137626,
+        "auroc": 0.484375,
+        "brier_score": 0.306679,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.775161,
+        "p_perm_two_sided": 0.620469,
+        "_raw_rank_sum_total": 406.0
+      }
+    },
+    "within_person_crisis_year": {
+      "n_persons": 20,
+      "window_years": 11,
+      "crisis_year_mean_hazard": 1.8,
+      "prev_10y_mean_hazard": 1.925,
+      "diff_crisis_minus_ctrl": -0.125,
+      "null_mean": 1.9153,
+      "null_sd": 0.254,
+      "n_perm": 20000,
+      "p_perm_one_sided": 0.690715,
+      "per_person": [
+        {
+          "name": "Thuận Trị",
+          "crisis_year": 1661,
+          "hazard_crisis_year": 2.0,
+          "hazard_prev_10y_mean": 1.9,
+          "rank_in_11_years": 4
+        },
+        {
+          "name": "Hàm Phong",
+          "crisis_year": 1861,
+          "hazard_crisis_year": 1.5,
+          "hazard_prev_10y_mean": 1.3,
+          "rank_in_11_years": 4
+        },
+        {
+          "name": "Đồng Trị",
+          "crisis_year": 1875,
+          "hazard_crisis_year": 2.5,
+          "hazard_prev_10y_mean": 2.2,
+          "rank_in_11_years": 4
+        },
+        {
+          "name": "Quang Tự",
+          "crisis_year": 1908,
+          "hazard_crisis_year": 0.5,
+          "hazard_prev_10y_mean": 0.85,
+          "rank_in_11_years": 6
+        },
+        {
+          "name": "Phổ Nghi",
+          "crisis_year": 1945,
+          "hazard_crisis_year": 0.0,
+          "hazard_prev_10y_mean": 1.5,
+          "rank_in_11_years": 8
+        },
+        {
+          "name": "Nhạc Phi",
+          "crisis_year": 1142,
+          "hazard_crisis_year": 3.0,
+          "hazard_prev_10y_mean": 1.4,
+          "rank_in_11_years": 2
+        },
+        {
+          "name": "Văn Thiên Tường",
+          "crisis_year": 1283,
+          "hazard_crisis_year": 2.0,
+          "hazard_prev_10y_mean": 2.05,
+          "rank_in_11_years": 5
+        },
+        {
+          "name": "Vu Khiêm",
+          "crisis_year": 1457,
+          "hazard_crisis_year": 1.0,
+          "hazard_prev_10y_mean": 2.15,
+          "rank_in_11_years": 9
+        },
+        {
+          "name": "Sùng Trinh Chu Do Kiểm",
+          "crisis_year": 1644,
+          "hazard_crisis_year": 2.5,
+          "hazard_prev_10y_mean": 1.15,
+          "rank_in_11_years": 1
+        },
+        {
+          "name": "Viên Thế Khải",
+          "crisis_year": 1916,
+          "hazard_crisis_year": 0.5,
+          "hazard_prev_10y_mean": 1.75,
+          "rank_in_11_years": 10
+        },
+        {
+          "name": "Trương Tác Lâm",
+          "crisis_year": 1928,
+          "hazard_crisis_year": 4.0,
+          "hazard_prev_10y_mean": 1.55,
+          "rank_in_11_years": 1
+        },
+        {
+          "name": "Tống Giáo Nhân",
+          "crisis_year": 1913,
+          "hazard_crisis_year": 1.0,
+          "hazard_prev_10y_mean": 1.5,
+          "rank_in_11_years": 6
+        },
+        {
+          "name": "Liêu Trọng Khải",
+          "crisis_year": 1925,
+          "hazard_crisis_year": 2.5,
+          "hazard_prev_10y_mean": 2.3,
+          "rank_in_11_years": 3
+        },
+        {
+          "name": "Từ Chí Ma",
+          "crisis_year": 1931,
+          "hazard_crisis_year": 1.0,
+          "hazard_prev_10y_mean": 1.9,
+          "rank_in_11_years": 9
+        },
+        {
+          "name": "Nguyễn Linh Ngọc",
+          "crisis_year": 1935,
+          "hazard_crisis_year": 4.0,
+          "hazard_prev_10y_mean": 1.95,
+          "rank_in_11_years": 1
+        },
+        {
+          "name": "Cù Thu Bạch",
+          "crisis_year": 1935,
+          "hazard_crisis_year": 2.5,
+          "hazard_prev_10y_mean": 2.7,
+          "rank_in_11_years": 5
+        },
+        {
+          "name": "Đới Lạp",
+          "crisis_year": 1946,
+          "hazard_crisis_year": -0.5,
+          "hazard_prev_10y_mean": 1.65,
+          "rank_in_11_years": 9
+        },
+        {
+          "name": "Lâm Bưu",
+          "crisis_year": 1971,
+          "hazard_crisis_year": 1.5,
+          "hazard_prev_10y_mean": 3.25,
+          "rank_in_11_years": 10
+        },
+        {
+          "name": "Đàm Tự Đồng",
+          "crisis_year": 1898,
+          "hazard_crisis_year": 2.5,
+          "hazard_prev_10y_mean": 2.8,
+          "rank_in_11_years": 5
+        },
+        {
+          "name": "Thu Cẩn",
+          "crisis_year": 1907,
+          "hazard_crisis_year": 2.0,
+          "hazard_prev_10y_mean": 2.65,
+          "rank_in_11_years": 7
+        }
+      ]
+    },
+    "loocv_multifeature_archival": {
+      "n_features": 56,
+      "observed_accuracy": 0.675,
+      "null_mean_accuracy": 0.4894,
+      "null_sd_accuracy": 0.1046,
+      "n_perm": 500,
+      "p_perm_one_sided": 0.051896
+    },
+    "bonferroni_tests_count": 6,
+    "raw_p_values": {
+      "archival_composite_toan_thu": 0.145243,
+      "archival_composite_trung_chau": 0.055697,
+      "archival_composite_tan_bien": 0.264437,
+      "ttt_unique_composite": 0.179641,
+      "within_person_crisis_year": 0.6907154642267886,
+      "loocv_multifeature_archival": 0.05189620758483034
+    },
+    "bonferroni_adjusted_p": {
+      "archival_composite_toan_thu": 0.871458,
+      "archival_composite_trung_chau": 0.334182,
+      "archival_composite_tan_bien": 1.0,
+      "ttt_unique_composite": 1.0,
+      "within_person_crisis_year": 1.0,
+      "loocv_multifeature_archival": 0.311377
+    },
+    "any_out_of_sample_passed_alpha_0_01": false
+  }
+}
