@@ -32,6 +32,5 @@
 - [ ] Gửi link cho ~10 người quen đọc báo cáo `0-PII` `/api/admin/buoc/report`.
 - [ ] Quyết định lộ trình Postgres/RLS (`#41`) và chọn sách kế tiếp (`#61`).
 
-## ⏭️ Sắp tới (P2/P3 nhẹ từ kiểm toán `#197..#200`, không chặn)
-1. **Tử Vi `cdk_cung_analyzer.py:680,829`:** dọn phần tồn và import thừa (`:1007`).
-2. **Nhắc P2 nhỏ:** `test_c3` gọi trực tiếp `evaluate_campbell_gate()`; `kiem_chung_chang_2/3.py` bảo vệ ghi đè JSON trước vá; `BatTuPanel.vue:1626` trạng thái khi cân bằng ngũ hành; `unified_catalog.py:648` khóa `merged_groups`.
+## ⏭️ Sắp tới (P2/P3 nhẹ từ kiểm toán `#197..#202`, không chặn)
+1. **Nhắc P2 nhỏ:** `test_c3` gọi trực tiếp `evaluate_campbell_gate()`; `kiem_chung_chang_2/3.py` bảo vệ ghi đè JSON trước vá; `BatTuPanel.vue:1626` trạng thái khi cân bằng ngũ hành; `unified_catalog.py:648` khóa `merged_groups`.

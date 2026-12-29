@@ -35,7 +35,6 @@ from typing import Any
 
 import numpy as np
 import sxtwl
-from scipy.stats import chisquare, fisher_exact, norm, rankdata
 
 from engine.bat_tu.cast import cast_bat_tu
 from engine.bat_tu.constants import BRANCH_ELEMENT, ELEMENT_CONTROLS, ELEMENT_GENERATES, STEM_ELEMENT
@@ -86,12 +85,14 @@ def _auroc_vec(y_true: np.ndarray, scores: np.ndarray) -> float:
     n_neg = int(np.sum(y == 0))
     if n_pos == 0 or n_neg == 0:
         return 0.5
+    from scipy.stats import rankdata
     ranks = rankdata(s)
     return float((np.sum(ranks[y == 1]) - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg))
 
 
 def _auroc_batch(Y_bin: np.ndarray, S: np.ndarray) -> np.ndarray:
     """Tính AUROC chính xác theo lô cho ma trận `(n, B)` nhãn nhị phân `Y_bin` và điểm `S` (tie average)."""
+    from scipy.stats import rankdata
     n, B = S.shape
     out = np.empty(B, dtype=np.float64)
     for b in range(B):
@@ -291,6 +292,7 @@ def _bat_tu_25d_features_local(ps: dict[str, dict[str, str]]) -> np.ndarray:
 
 
 def _mde_auroc_80pct(n_total: int, alpha_two_sided: float) -> float:
+    from scipy.stats import norm
     n1 = n_total / 2.0
     n0 = n_total / 2.0
     se0 = math.sqrt((n1 + n0 + 1.0) / (12.0 * n1 * n0))
@@ -298,6 +300,7 @@ def _mde_auroc_80pct(n_total: int, alpha_two_sided: float) -> float:
 
 
 def _required_n_for_auroc(target_auroc: float, alpha_two_sided: float, power: float = 0.80) -> int:
+    from scipy.stats import norm
     ratio = (float(norm.ppf(1.0 - alpha_two_sided / 2.0)) + float(norm.ppf(power))) / (target_auroc - 0.5)
     return int(math.ceil((ratio * ratio) / 3.0))
 
@@ -427,6 +430,7 @@ def run_tn20() -> dict[str, Any]:
     alpha_bonf = BONF_ALPHA_GLOBAL / M
 
     # Kiểm định cân bằng mẫu (thế kỷ/thời kỳ sinh + 10 Thiên Can năm sinh mod 10)
+    from scipy.stats import chisquare, fisher_exact
     mod10_vn = [int(sum(1 for p in people if p["domain"] == "van_nghe" and p["year_mod_10"] == m)) for m in range(10)]
     mod10_qc = [int(sum(1 for p in people if p["domain"] == "quan_chinh_khoa" and p["year_mod_10"] == m)) for m in range(10)]
     chi2_m10_vn, p_m10_vn = chisquare(mod10_vn)
