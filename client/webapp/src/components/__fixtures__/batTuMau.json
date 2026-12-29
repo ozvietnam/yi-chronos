@@ -114,8 +114,8 @@
    "source": "Xuân Cang, «Tám chữ Hà Lạc và quỹ đạo đời người», tr. 37–38"
   },
   "menh_hop_cach": {
-   "score": 3,
-   "grade": "trung_binh",
+   "score": 5,
+   "grade": "phu_quy",
    "breakdown": {
     "tc1_ten_que": {
      "score": 0,
@@ -142,23 +142,23 @@
      "reason": "Mùa Đông cần Âm cao Dương thấp — Âm 28, Dương 40"
     },
     "tc7_hanh_menh": {
-     "score": 0,
-     "reason": "Thiếu nạp âm"
+     "score": 1,
+     "reason": "Mạng Thổ gặp Cấn-Đoài = ['tốt', 'tốt'] → thuận"
     },
     "tc8_dang_vi": {
      "score": 1,
      "reason": "Năm dương + NĐ dương = đồng cực (đáng vị)"
     },
     "tc9_can_nam": {
-     "score": 0,
-     "reason": "TODO: cross-ref TNK từ hoa_cong"
+     "score": 1,
+     "reason": "Can năm Canh ứng quẻ Chấn hiện diện trong cấu trúc (Thiên Nguyên Khí)"
     },
     "tc10_quan_chung": {
      "score": 0,
      "reason": "Quẻ trung tính về quần chúng"
     }
    },
-   "verdict": "Đạt 3/10 — Đạt 3-4 tiêu chuẩn đã là quý",
+   "verdict": "Đạt 5/10 — Phú Quý (3-4 đã quý, 5-7 phú quý)",
    "paradigm_guard": "⚠️ Mệnh Hợp Cách = đọc đồng dạng cấu trúc khoảnh khắc sinh, KHÔNG phải predict tĩnh đời người. Iron Rule #4+6."
   },
   "thoi_que": {

@@ -110,8 +110,19 @@ def detect_benh_thuoc(tu_tru: dict) -> BenhThuocResult:
 
     # ─── Bệnh 2: Quan Sát vượng không có Ấn hóa ─────────────────────────
     if pressure.get("quan_sát", 0) >= 3.0 and pressure.get("ấn", 0) < 1.5 and tc_score < 2.0:
-        thuoc_el = rel.get("ấn", "")
-        thuoc_present = False
+        has_thuc_che_sat = pressure.get("thực_thương", 0) >= 1.5
+        has_an_hoa = pressure.get("ấn", 0) >= 0.5
+        thuoc_el = rel.get("thực_thương", "") if has_thuc_che_sat else rel.get("ấn", "")
+        thuoc_present = bool(has_thuc_che_sat or has_an_hoa)
+        if has_thuc_che_sat:
+            thuoc_than = "Thực Thương chế Sát"
+            thuoc_pos = "có Thực Thương chế Sát"
+        elif has_an_hoa:
+            thuoc_than = "Chính Ấn (ưu tiên hơn Kiêu Thần)"
+            thuoc_pos = "có Ấn trợ hóa"
+        else:
+            thuoc_than = "Chính Ấn (ưu tiên hơn Kiêu Thần)"
+            thuoc_pos = "cần vận Ấn (Thủy cho Mộc, Mộc cho Hỏa, ...)"
         benh_list.append(BenhThuoc(
             benh_name="Quan Sát vượng + Ấn vô lực",
             benh_severity="nặng" if pressure["quan_sát"] >= 4.0 else "vừa",
@@ -119,10 +130,10 @@ def detect_benh_thuoc(tu_tru: dict) -> BenhThuocResult:
                 f"Quan Sát áp lực {pressure['quan_sát']:.1f} + Ấn {pressure.get('ấn', 0):.1f} < 1.5. "
                 "Áp lực ngoài lớn không có thần hóa."
             ),
-            thuoc_thần="Chính Ấn (ưu tiên hơn Kiêu Thần)",
+            thuoc_thần=thuoc_than,
             thuoc_element=thuoc_el,
             thuoc_present=thuoc_present,
-            thuoc_position="cần vận Ấn (Thủy cho Mộc, Mộc cho Hỏa, ...)",
+            thuoc_position=thuoc_pos,
             fix_suggestion=(
                 f"Học vấn / mentor có {thuoc_el.title()} để hóa áp lực Quan Sát. "
                 "KHÔNG đối đầu trực diện."
@@ -156,17 +167,19 @@ def detect_benh_thuoc(tu_tru: dict) -> BenhThuocResult:
     if tc_score == 0 and pressure.get("ấn", 0) + pressure.get("tỷ", 0) < 2.0:
         thuoc_el_an = rel.get("ấn", "")
         thuoc_el_ty = rel.get("tỷ", "")
+        support_total = pressure.get("ấn", 0) + pressure.get("tỷ", 0)
+        thuoc_present = support_total >= 1.0
         benh_list.append(BenhThuoc(
             benh_name="Hư Phù (DM không có gốc)",
             benh_severity="nặng",
             benh_evidence=(
-                f"Thông căn score = 0, Ấn+Tỷ tổng {pressure.get('ấn', 0) + pressure.get('tỷ', 0):.1f} < 2.0. "
+                f"Thông căn score = 0, Ấn+Tỷ tổng {support_total:.1f} < 2.0. "
                 "Day Master rỗng, gặp khắc dễ vỡ."
             ),
             thuoc_thần=f"Ấn ({thuoc_el_an}) + Tỷ Kiếp ({thuoc_el_ty})",
             thuoc_element=f"{thuoc_el_an} + {thuoc_el_ty}",
-            thuoc_present=False,
-            thuoc_position="cần vận Ấn-Tỷ bù lại",
+            thuoc_present=thuoc_present,
+            thuoc_position=("có Ấn/Tỷ lộ trợ thân" if thuoc_present else "cần vận Ấn-Tỷ bù lại"),
             fix_suggestion=(
                 "Bồi gốc tinh thần (học vấn) + tìm đồng đạo. "
                 "Không gồng làm việc lớn lúc gốc còn yếu."
@@ -176,9 +189,20 @@ def detect_benh_thuoc(tu_tru: dict) -> BenhThuocResult:
 
     # ─── Bệnh 5: Nguyên Lưu tắc mạch ────────────────────────────────────
     try:
+        from .constants import BRANCH_HIDDEN_STEMS
         from .nguyen_luu_trace import trace_nguyen_luu
         nl = trace_nguyen_luu(tu_tru)
-        if nl.chan_tro_element and len(nl.luu_chain) <= 2:
+        if (
+            nl.chan_tro_element
+            and len(nl.luu_chain) <= 2
+            and not (nl.diem_dich_la_hi_than or nl.diem_dich_la_dm)
+        ):
+            hidden_elements = {
+                STEM_ELEMENT.get(hs, "")
+                for pos in ("year", "month", "day", "hour")
+                for hs in BRANCH_HIDDEN_STEMS.get(pillars.get(pos, {}).get("branch", ""), ())
+            }
+            thuoc_present = nl.chan_tro_element in hidden_elements
             benh_list.append(BenhThuoc(
                 benh_name="Nguyên Lưu tắc mạch",
                 benh_severity="vừa",
@@ -188,8 +212,8 @@ def detect_benh_thuoc(tu_tru: dict) -> BenhThuocResult:
                 ),
                 thuoc_thần=f"Element dẫn mạch: {nl.chan_tro_element.title()}",
                 thuoc_element=nl.chan_tro_element,
-                thuoc_present=False,
-                thuoc_position="cần vận bù",
+                thuoc_present=thuoc_present,
+                thuoc_position=("tàng căn ẩn dẫn mạch" if thuoc_present else "cần vận bù"),
                 fix_suggestion=(
                     f"Tìm môi trường/cơ hội có {nl.chan_tro_element.title()} để dẫn dòng khí "
                     "vượng đi tiếp. Đại vận có thể bù."
