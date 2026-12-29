@@ -16,8 +16,8 @@ const statusMeta = computed(
 const progressColor = computed(() => {
   const p = displayProgress.value;
   if (p >= 80) return "#86efac";
-  if (p >= 30) return "#fbbf24";
-  return "#94a3b8";
+  if (p >= 30) return "var(--read-han)";
+  return "var(--read-text-dim)";
 });
 const schoolChips = computed(() =>
   (props.book.schools_tags || []).map(s => SCHOOL_LABEL[s] || s)
@@ -73,25 +73,25 @@ const progressLabel = computed(() =>
 
 <style scoped>
 .book-card {
-  background: rgba(30, 41, 59, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--read-overlay-subtle);
+  border: 1px solid var(--read-border);
   border-radius: 6px;
   padding: 0.6rem 0.7rem;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 0.15s var(--ease-out-quart), border-color 0.15s var(--ease-out-quart), color 0.15s var(--ease-out-quart), opacity 0.15s var(--ease-out-quart), transform 0.15s var(--ease-out-quart);
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
   min-height: 110px;
 }
 .book-card:hover {
-  background: rgba(167, 139, 250, 0.08);
-  border-color: rgba(167, 139, 250, 0.3);
+  background: var(--read-cite-bg);
+  border-color: var(--read-border-strong);
   transform: translateY(-1px);
 }
 .book-card.selected {
-  background: rgba(167, 139, 250, 0.15);
-  border-color: #a78bfa;
+  background: var(--read-cite-bg);
+  border-color: var(--read-rule);
 }
 .bc-head {
   display: flex;
@@ -102,7 +102,7 @@ const progressLabel = computed(() =>
 .tier-badge {
   padding: 0.1rem 0.4rem;
   border-radius: 3px;
-  color: #0f172a;
+  color: #140f0a;
   font-weight: 700;
   font-size: 0.7rem;
 }
@@ -116,7 +116,7 @@ const progressLabel = computed(() =>
 }
 .bc-body { flex: 1; }
 .title {
-  color: #f1f5f9;
+  color: var(--read-heading);
   font-size: 0.85rem;
   line-height: 1.3;
   font-weight: 500;
@@ -126,7 +126,7 @@ const progressLabel = computed(() =>
   overflow: hidden;
 }
 .author {
-  color: #94a3b8;
+  color: var(--read-text-dim);
   font-size: 0.72rem;
   margin-top: 0.2rem;
   font-style: italic;
@@ -139,15 +139,15 @@ const progressLabel = computed(() =>
 }
 .chip {
   padding: 0.05rem 0.35rem;
-  background: rgba(99, 102, 241, 0.15);
-  color: #a5b4fc;
+  background: var(--read-note-bg);
+  color: var(--read-jade-soft);
   border-radius: 3px;
   font-size: 0.65rem;
 }
 .bc-progress { margin-top: 0.2rem; }
 .bar {
   height: 4px;
-  background: rgba(15, 23, 42, 0.6);
+  background: var(--read-overlay-subtle);
   border-radius: 2px;
   overflow: hidden;
 }
@@ -156,7 +156,7 @@ const progressLabel = computed(() =>
   display: flex;
   justify-content: space-between;
   font-size: 0.65rem;
-  color: #64748b;
+  color: var(--read-text-faint);
   margin-top: 0.25rem;
 }
 </style>

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { BookOpen, House, MessageCircle, RotateCcw } from "lucide-vue-next";
+import { BookOpen, Compass, House, Link2, MessageCircle, RotateCcw, SlidersHorizontal } from "lucide-vue-next";
 import SchoolIcon from "./components/SchoolIcon.vue";
 import NavDropdown from "./components/NavDropdown.vue";
 import UserBadge from "./components/UserBadge.vue";
@@ -201,14 +201,14 @@ const NAV_GROUPS = [
     { id: "settings", icon: "settings", label: "Cài đặt" },
   ] },
 ];
-const NAV_DEV = { label: "Kiến thức · Dev", tabs: [
-  { id: "lexicon", icon: "lexicon", label: "Lexicon" },
-  { id: "research", icon: "research", label: "Research" },
-  { id: "wiki", icon: "wiki", label: "Wiki Tổ sư" },
-  { id: "publishing", icon: "publishing", label: "Dịch sách" },
-  { id: "admin", icon: "admin", label: "Admin" },
-  { id: "admin-hermes", icon: "admin-hermes", label: "Quản trị Hermes" },
-  { id: "atom-verify", icon: "atom-verify", label: "Duyệt Atoms" },
+const NAV_DEV = { label: "Điển tịch · Quản trị", tabs: [
+  { id: "lexicon", icon: "lexicon", label: "Từ điển thuật ngữ" },
+  { id: "research", icon: "research", label: "Khảo cứu chuyên sâu" },
+  { id: "wiki", icon: "wiki", label: "Tàng thư Tổ sư" },
+  { id: "publishing", icon: "publishing", label: "Phục chế & Dịch sách" },
+  { id: "admin", icon: "admin", label: "Quản trị hệ thống" },
+  { id: "admin-hermes", icon: "admin-hermes", label: "Điều phối Hội đồng" },
+  { id: "atom-verify", icon: "atom-verify", label: "Kiểm định mệnh đề" },
 ] };
 
 // 🔒 Chặn user thường lạc vào tab owner-only. Nav đã ẩn nhóm Dev (v-if isOwner);
@@ -455,9 +455,9 @@ async function copyDiagnostics() {
   };
   try {
     await navigator.clipboard.writeText(JSON.stringify(diagnostics, null, 2));
-    feedbackStatus.value = "Đã copy diagnostics vào clipboard.";
+    feedbackStatus.value = "Đã sao chép thông số chẩn đoán.";
   } catch (err) {
-    error.value = "Không thể copy diagnostics. Trình duyệt có thể chặn clipboard.";
+    error.value = "Không thể sao chép thông số chẩn đoán. Trình duyệt có thể đang chặn bộ nhớ tạm.";
   }
 }
 
@@ -466,7 +466,12 @@ function handleLucHaoCastResult(payload) {
   latestLucHaoMeta.value = payload.meta;
 }
 
-const { startReadingPrefs } = useReadingPrefs();
+const { startReadingPrefs, theme: readingTheme, setTheme: setReadingTheme } = useReadingPrefs();
+const TAM_CANH = [
+  { id: "sepia", label: "Sơn mài", title: "Cảnh Sơn Mài Hắc Kim" },
+  { id: "paper", label: "Giấy dó", title: "Cảnh Tống Bản Tuyên Chỉ (Giấy dó)" },
+  { id: "dark", label: "Đài đêm", title: "Cảnh Đài Quan Tượng Đêm" },
+];
 
 // ActivePersonBar "Đổi người / Nhập ở tab Hồ sơ" → chuyển sang tab quản lý hồ sơ.
 function onNavTab(e) {
@@ -506,16 +511,19 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="app-shell">
-    <section class="workspace" :class="{ 'workspace-editorial': !isOwner && tabHien !== 'universe' }">
+    <section class="workspace" :class="{ 'workspace-editorial': tabHien !== 'universe' }">
       <header class="topbar-v2">
         <div class="topbar-brand">
-          <div class="brand-glyph">
-            <SchoolIcon name="chronos" :size="22" />
+          <div class="brand-glyph" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+              <rect x="2" y="2" width="32" height="32" rx="2" stroke="currentColor" stroke-width="1.2" opacity="0.55" />
+              <text x="18" y="24.5" text-anchor="middle" font-family="'Noto Serif', Georgia, serif" font-size="20" font-weight="800" fill="currentColor">易</text>
+            </svg>
           </div>
           <div class="topbar-brand-text">
             <h1>YI-CHRONOS</h1>
             <p>
-              Đọc lá số theo sách cổ, bằng lời thường
+              Điển tịch cổ học &amp; Lá số đối chiếu nguyên văn
               <span v-if="tabHien === 'universe' && rulesetPill" class="ruleset-pill">{{ rulesetPill }}</span>
             </p>
           </div>
@@ -540,13 +548,28 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="topbar-actions">
+          <div class="theme-seg" role="group" aria-label="Chọn cảnh đọc">
+            <button
+              v-for="c in TAM_CANH"
+              :key="c.id"
+              type="button"
+              class="theme-seg-btn"
+              :class="{ active: readingTheme === c.id }"
+              :title="c.title"
+              :aria-pressed="readingTheme === c.id"
+              @click="setReadingTheme(c.id)"
+            >
+              <span class="theme-seg-dot" :class="`theme-seg-dot--${c.id}`" aria-hidden="true"></span>
+              <span class="theme-seg-lbl">{{ c.label }}</span>
+            </button>
+          </div>
           <UserBadge />
           <button v-if="tabHien === 'universe'" class="refresh-button" type="button" @click="loadUniverse" :title="loadingUniverse ? 'Đang tải dữ liệu vũ trụ' : 'Tải lại dữ liệu vũ trụ'">
             <RotateCcw :size="16" :class="{ spinning: loadingUniverse }" />
             <span>{{ loadingUniverse ? "Đang tải" : "Làm mới" }}</span>
           </button>
-          <button v-if="isOwner" class="diag-button" type="button" @click="copyDiagnostics" title="Copy thông tin debug (owner only)">
-            ⚙
+          <button v-if="isOwner" class="diag-button" type="button" @click="copyDiagnostics" title="Sao chép thông số chẩn đoán" aria-label="Sao chép thông số chẩn đoán">
+            <SlidersHorizontal :size="15" />
           </button>
         </div>
       </header>
@@ -558,7 +581,7 @@ onBeforeUnmount(() => {
         role="status"
         aria-live="polite"
       >
-        <span class="url-birth-icon">🔗</span>
+        <span class="url-birth-icon" aria-hidden="true"><Link2 :size="16" /></span>
         <p>
           Đã nhận ngày sinh từ đường dẫn chia sẻ:
           <b>{{ urlBirthBanner.birthDatetimeLocal.slice(0, 10) }}</b>
@@ -817,7 +840,7 @@ onBeforeUnmount(() => {
             :class="{ active: activeTuViSchool === 'bac-phai' }"
             @click="activeTuViSchool = 'bac-phai'"
           >
-            <span class="school-mark">🔮</span>
+            <span class="school-mark" aria-hidden="true">北</span>
             <span>
               <b>Lá số Tử Vi</b>
               <small>Lá số thường gặp nhất, đọc theo mười hai cung</small>
@@ -828,7 +851,7 @@ onBeforeUnmount(() => {
             :class="{ active: activeTuViSchool === 'chieu-dom' }"
             @click="activeTuViSchool = 'chieu-dom'"
           >
-            <span class="school-mark">📜</span>
+            <span class="school-mark" aria-hidden="true">膽</span>
             <span>
               <b>Chiếu Đởm Kinh</b>
               <small>Mười tám sao riêng, soi nội tâm</small>
@@ -839,7 +862,7 @@ onBeforeUnmount(() => {
             :class="{ active: activeTuViSchool === 'dang-son' }"
             @click="activeTuViSchool = 'dang-son'"
           >
-            <span class="school-mark">🔬</span>
+            <span class="school-mark" aria-hidden="true">藤</span>
             <span>
               <b>Đằng Sơn — Khoa Học</b>
               <small>Lá số như một phép tính, có hình bầu trời</small>
@@ -861,7 +884,7 @@ onBeforeUnmount(() => {
           <TuViLaSoPanel @open-library-star="openLibraryStar" />
 
           <!-- Feature flagship cho bạn trẻ: Cung Phu Thê Bắc phái Trung Châu -->
-          <h3 class="schema-divider">💑 Luận Cung Phu Thê — Bắc Phái Trung Châu</h3>
+          <h3 class="schema-divider">Luận Cung Phu Thê — Bắc Phái Trung Châu</h3>
           <CungPhuTheBacPhaiPanel
             :birth-datetime-local="activeBirthDatetime"
             :gender="activePerson?.gender || 'nam'"
@@ -869,16 +892,14 @@ onBeforeUnmount(() => {
             :person-key="activePerson?.person_key || ''"
           />
 
-          <!-- Thư viện 14 chính tinh DỜI sang tab Thư viện (Anh chốt 2026-07-03:
-               lá số chỉ giữ kết quả, kiến thức/ảnh sang thư viện độc lập). -->
+          <!-- Thư viện 14 chính tinh DỜI sang tab Thư viện -->
           <button
             type="button"
-            style="display:block;width:100%;margin-top:14px;padding:12px;border-radius:10px;
-                   font-size:13.5px;font-weight:700;cursor:pointer;color:#b9d3ea;
-                   background:rgba(143,176,208,0.12);border:1px solid rgba(143,176,208,0.35);"
+            class="primary-button"
+            style="width:100%;margin-top:14px;padding:12px;"
             @click="activeMainTab = 'library'"
           >
-            📚 Đọc về từng sao chính trong Thư viện
+            Đọc về từng sao chính trong Thư viện
           </button>
         </template>
 
@@ -1016,25 +1037,25 @@ onBeforeUnmount(() => {
         <ResearchPanel />
       </section>
 
-      <!-- Tab Thư viện: 3 sub-tab SONG SONG — 🔯 Tử Vi ⟷ 📚 Sách cổ ⟷ 🏛️ Chuyên khảo 12 phái -->
+      <!-- Tab Thư viện: 3 mảng SONG SONG -->
       <section v-else-if="tabHien === 'library'" class="single-column" aria-label="Thư viện">
         <nav class="tuvi-school-tabs" aria-label="Thư viện: 3 mảng">
           <button type="button" :class="{ active: libSubTab === 'tu-vi' }" @click="libSubTab = 'tu-vi'">
-            <span class="school-mark">🔯</span>
+            <span class="school-mark" aria-hidden="true">星</span>
             <span><b>Tử Vi</b><small>sao · cung · cục · Thân-Mệnh · vòng sao</small></span>
           </button>
           <button type="button" :class="{ active: libSubTab === 'sach' }" @click="libSubTab = 'sach'">
-            <span class="school-mark">📚</span>
+            <span class="school-mark" aria-hidden="true">典</span>
             <span><b>Sách cổ số hóa</b><small>đọc nguyên cuốn · tìm chữ trong toàn bộ kho sách</small></span>
           </button>
           <button type="button" :class="{ active: libSubTab === 'chuyen-khao' }" @click="libSubTab = 'chuyen-khao'">
-            <span class="school-mark">🏛️</span>
+            <span class="school-mark" aria-hidden="true">考</span>
             <span><b>Chuyên khảo 12 phái</b><small>gốc đồng nguyên · giải nén chữ cổ · sơ đồ lực · thử đảo chiều</small></span>
           </button>
         </nav>
 
         <div v-show="libSubTab === 'tu-vi'">
-          <h3 class="schema-divider">🔯 Thư viện Tử Vi (Bắc Phái) — 14 chính tinh · phụ tinh · Cục · Thân-Mệnh · vòng sao</h3>
+          <h3 class="schema-divider">Thư viện Tử Vi (Bắc Phái) — 14 chính tinh · phụ tinh · Cục · Thân-Mệnh · vòng sao</h3>
           <ChinhTinhLibraryPanel ref="tuviLibRef" />
           <NguCucLibraryPanel />
           <ThanMenhLibraryPanel />

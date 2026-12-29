@@ -22,15 +22,15 @@ const SVG_W = 900;
 const SVG_H = 700;
 
 const groupColor = {
-  "thuong-kinh": "#fbbf24",
-  "ha-kinh": "#c4b5fd",
-  "thuan": "#dc2626",
+  "thuong-kinh": "var(--read-han)",
+  "ha-kinh": "var(--read-jade-soft)",
+  "thuan": "var(--read-vermilion)",
 };
 const edgeColor = {
-  "sequential": "#94a3b8",
-  "pair": "#fbbf24",
-  "thuan": "#dc2626",
-  "crossref": "#a78bfa",
+  "sequential": "var(--read-text-dim)",
+  "pair": "var(--read-han)",
+  "thuan": "var(--read-vermilion)",
+  "crossref": "var(--read-jade)",
 };
 
 const nodes = ref([]);
@@ -189,10 +189,10 @@ onUnmounted(() => {
     <header class="kdg-head">
       <h3>🕸️ Cross-ref Graph — 64 Quẻ + Mạng tâm pháp</h3>
       <div class="legend">
-        <label><input type="checkbox" v-model="showPair" /> <span style="color:#fbbf24">●</span> Cặp đối ngẫu</label>
-        <label><input type="checkbox" v-model="showThuan" /> <span style="color:#dc2626">●</span> 8 Quẻ thuần</label>
-        <label><input type="checkbox" v-model="showCrossref" /> <span style="color:#a78bfa">●</span> Cross-ref</label>
-        <label><input type="checkbox" v-model="showSequential" /> <span style="color:#94a3b8">●</span> Tuần tự 1→64</label>
+        <label><input type="checkbox" v-model="showPair" /> <span style="color:var(--read-han)">●</span> Cặp đối ngẫu</label>
+        <label><input type="checkbox" v-model="showThuan" /> <span style="color:var(--read-vermilion)">●</span> 8 Quẻ thuần</label>
+        <label><input type="checkbox" v-model="showCrossref" /> <span style="color:var(--read-jade)">●</span> Cross-ref</label>
+        <label><input type="checkbox" v-model="showSequential" /> <span style="color:var(--read-text-dim)">●</span> Tuần tự 1→64</label>
       </div>
     </header>
 
@@ -227,7 +227,7 @@ onUnmounted(() => {
                   :fill="groupColor[n.group]"
                   :stroke="(selectedNode?.id === n.id) ? '#fff' : 'none'"
                   stroke-width="2" />
-          <text text-anchor="middle" dy="0.35em" font-size="9" font-weight="bold" fill="#1e1b4b">
+          <text text-anchor="middle" dy="0.35em" font-size="9" font-weight="bold" :fill="n.group === 'thuan' ? '#fffaf0' : 'var(--read-btn-fg)'">
             {{ n.number }}
           </text>
         </g>
@@ -254,7 +254,7 @@ onUnmounted(() => {
 <style scoped>
 .kdg {
   padding: 1rem;
-  background: rgba(15, 23, 42, 0.4);
+  background: var(--read-overlay-subtle);
   border-radius: 8px;
   margin: 0.5rem 0;
 }
@@ -262,14 +262,14 @@ onUnmounted(() => {
   display: flex; justify-content: space-between; align-items: flex-start;
   flex-wrap: wrap; gap: 0.8rem; margin-bottom: 0.6rem;
 }
-.kdg-head h3 { margin: 0; color: #a78bfa; font-size: 1rem; }
+.kdg-head h3 { margin: 0; color: var(--read-han); font-size: 1rem; }
 .legend {
   display: flex; gap: 0.8rem; flex-wrap: wrap;
-  font-size: 0.78rem; color: #cbd5e1;
+  font-size: 0.78rem; color: var(--read-text-soft);
 }
 .legend label { display: flex; gap: 0.25rem; align-items: center; cursor: pointer; }
 .kdg-svg-wrap {
-  background: linear-gradient(135deg, #0f172a, #1e1b4b);
+  background: linear-gradient(135deg, var(--read-bg), var(--read-surface));
   border-radius: 6px;
   overflow: hidden;
 }
@@ -277,9 +277,9 @@ onUnmounted(() => {
 .kdg-node { cursor: pointer; transition: opacity .2s; }
 .kdg-node:hover circle { stroke: rgba(255,255,255,0.5); stroke-width: 2; }
 .kdg-status, .kdg-error {
-  padding: 1rem; text-align: center; color: #94a3b8;
+  padding: 1rem; text-align: center; color: var(--read-text-dim);
 }
-.kdg-error { color: #f87171; }
+.kdg-error { color: var(--read-red); }
 .kdg-info {
   margin-top: 0.5rem;
 }
@@ -290,12 +290,12 @@ onUnmounted(() => {
   display: inline-flex; gap: 0.7rem; align-items: center; flex-wrap: wrap;
   font-size: 0.9rem;
 }
-.kdg-num { color: #fcd34d; font-weight: bold; }
-.kdg-name { color: #fbbf24; font-weight: 600; }
-.kdg-zh { color: #e0e7ff; }
-.kdg-uni { font-size: 1.2rem; color: #c4b5fd; }
-.kdg-grp { color: #94a3b8; font-size: 0.78rem; }
+.kdg-num { color: var(--read-han); font-weight: bold; }
+.kdg-name { color: var(--read-han); font-weight: 600; }
+.kdg-zh { color: var(--read-text); }
+.kdg-uni { font-size: 1.2rem; color: var(--read-jade-soft); }
+.kdg-grp { color: var(--read-text-dim); font-size: 0.78rem; }
 .kdg-foot {
-  margin-top: 0.5rem; font-size: 0.75rem; color: #6b7280;
+  margin-top: 0.5rem; font-size: 0.75rem; color: var(--read-text-faint);
 }
 </style>

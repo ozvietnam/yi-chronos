@@ -20,11 +20,11 @@ const personKey = computed(() => activePerson.value?.person_key || activePerson.
 const personName = computed(() => (activePerson.value ? personLabel(activePerson.value) : (cd.value?.name || "Quý khách")));
 const hasBirth = computed(() => !!activePerson.value?.birth_datetime_local);
 
-const HANH_COLOR = { "Mộc": "#16a34a", "Hoả": "#dc2626", "Thổ": "#ca8a04", "Kim": "#a3a3a3", "Thuỷ": "#2563eb" };
+const HANH_COLOR = { "Mộc": "var(--hanh-moc)", "Hoả": "var(--hanh-hoa)", "Thổ": "var(--hanh-tho)", "Kim": "var(--hanh-kim)", "Thuỷ": "var(--hanh-thuy)" };
 const METHOD_LABEL = {
-  hermes_council: "⚖️ Hội Đồng", hermes_quick: "💭 Hỏi nhanh", mai_hoa: "🌸 Mai Hoa",
-  bat_tu: "🎋 Bát Tự", tu_vi: "🌌 Tử Vi", luc_hao: "☯ Lục Hào", ha_lac: "🔢 Hà Lạc",
-  lien_hoa: "🪷 Liên Hoa", cross_paradigm_couple_sync: "💞 So đôi", cross_paradigm_hon_nhan: "💞 Hôn nhân",
+  hermes_council: "Hội Đồng", hermes_quick: "Hỏi nhanh", mai_hoa: "Mai Hoa",
+  bat_tu: "Bát Tự", tu_vi: "Tử Vi", luc_hao: "Lục Hào", ha_lac: "Hà Lạc",
+  lien_hoa: "Liên Hoa", cross_paradigm_couple_sync: "So đôi", cross_paradigm_hon_nhan: "Hôn nhân",
 };
 function methodLabel(m) { return METHOD_LABEL[m] || m; }
 function fmtDate(ts) { try { return new Date(ts * 1000).toLocaleDateString("vi-VN"); } catch { return ""; } }
@@ -92,13 +92,13 @@ onMounted(load);
 
     <p v-if="!hasBirth" class="cd-empty">Chọn người có <b>giờ sinh</b> ở tab Hồ sơ để xem chân dung.</p>
     <p v-else-if="loading" class="cd-loading">Đang dựng chân dung…</p>
-    <p v-else-if="err" class="cd-err">⚠ {{ err }}</p>
+    <p v-else-if="err" class="cd-err">Lưu ý: {{ err }}</p>
 
     <template v-else-if="cd && cd.ok">
       <p class="cd-intro">Tổng kết từ <b>3 trường phái chính</b> — bấm “Xem chi tiết” để vào trang chuyên gia luận sâu.</p>
 
       <!-- Cảnh báo thiếu GIỜ sinh: lá Mệnh đang giả định giờ Tý → có thể sai -->
-      <p v-if="cd.gio_sinh_thieu" class="cd-warn-gio">⏰ {{ cd.canh_bao_gio }}</p>
+      <p v-if="cd.gio_sinh_thieu" class="cd-warn-gio">Lưu ý giờ sinh: {{ cd.canh_bao_gio }}</p>
 
       <!-- ══ 3 TRƯỜNG PHÁI CHÍNH (kết quả cuối) ══ -->
       <!-- 1. Bát Tự -->
@@ -111,14 +111,14 @@ onMounted(load);
         <p v-if="cd.cot_cach.tinh_cach" class="cd-tinhcach">{{ cd.cot_cach.tinh_cach }}</p>
         <div v-if="cd.cot_cach.ngu_hanh" class="cd-nguhanh">
           <span v-for="(n, h) in cd.cot_cach.ngu_hanh" :key="h" class="cd-hanh"
-            :style="{ '--c': HANH_COLOR[h] || '#888' }">{{ h }} <b>{{ n }}</b></span>
+            :style="{ '--c': HANH_COLOR[h] || 'var(--read-text-dim)' }">{{ h }} <b>{{ n }}</b></span>
         </div>
         <p v-if="cd.cot_cach.thieu_hanh && cd.cot_cach.thieu_hanh.length" class="cd-note">
           Thiếu: <b>{{ cd.cot_cach.thieu_hanh.join(", ") }}</b>
           <span v-if="cd.cot_cach.thua_hanh && cd.cot_cach.thua_hanh.length"> · Thừa: <b>{{ cd.cot_cach.thua_hanh.join(", ") }}</b></span>
         </p>
         <p v-if="cd.cot_cach.favorable && cd.cot_cach.favorable.colors" class="cd-fav">
-          🎨 Hợp: màu {{ cd.cot_cach.favorable.colors }} · hướng {{ cd.cot_cach.favorable.direction }} · số {{ (cd.cot_cach.favorable.numbers || []).join(", ") }}
+          Dụng hỷ: màu {{ cd.cot_cach.favorable.colors }} · hướng {{ cd.cot_cach.favorable.direction }} · số {{ (cd.cot_cach.favorable.numbers || []).join(", ") }}
         </p>
         <button class="cd-detail" @click="emit('open-page', 'bat-tu')">Xem chi tiết ở trang Bát Tự →</button>
       </section>
@@ -140,7 +140,7 @@ onMounted(load);
           <span v-for="(star, hoa) in cd.menh.tu_hoa" :key="hoa" class="cd-hoa">Hóa {{ hoa }}: <b>{{ star }}</b></span>
         </div>
         <p v-if="cd.menh.dai_van_hien_tai" class="cd-daivan">
-          ⏳ Đang ở <b>Đại Vận {{ cd.menh.dai_van_hien_tai.start_age }}–{{ cd.menh.dai_van_hien_tai.end_age }} tuổi</b>
+          Hiện ở <b>Đại Vận {{ cd.menh.dai_van_hien_tai.start_age }}–{{ cd.menh.dai_van_hien_tai.end_age }} tuổi</b>
           — vận cung {{ fnLabel(cd.menh.dai_van_hien_tai.fn) }}
         </p>
         <div v-if="cd.menh.cach_cuc && cd.menh.cach_cuc.length" class="cd-caccuc">
@@ -174,7 +174,7 @@ onMounted(load);
         <p class="cd-extra-h">Thêm lăng kính <small>(bấm mở từng mục)</small></p>
 
         <details class="cd-ex" v-if="cd.huong_dan && ((cd.huong_dan.su_nghiep && cd.huong_dan.su_nghiep.length) || (cd.huong_dan.loi_khuyen && cd.huong_dan.loi_khuyen.length))">
-          <summary>🧭 Đường đời — gợi mở từ Bát Tự</summary>
+          <summary>Đường đời — gợi mở từ Bát Tự</summary>
           <p v-if="cd.huong_dan.su_nghiep && cd.huong_dan.su_nghiep.length" class="cd-hd-row">
             <b>Hướng nghề hợp</b><span v-if="cd.huong_dan.dung_hanh"> (dụng hành {{ cd.huong_dan.dung_hanh }})</span>:
             {{ cd.huong_dan.su_nghiep.join(" · ") }}
@@ -190,7 +190,7 @@ onMounted(load);
         </details>
 
         <details class="cd-ex" v-if="cd.ha_lac && cd.ha_lac.overview">
-          <summary>🔯 Cung đường đời — Hà Lạc Lý Số</summary>
+          <summary>Cung đường đời — Hà Lạc Lý Số</summary>
           <p class="cd-hl-over">{{ stripMd(cd.ha_lac.overview) }}</p>
           <p v-if="cd.ha_lac.tien_thien || cd.ha_lac.hau_thien" class="cd-hl-quai">
             Tiên Thiên: <b>{{ cd.ha_lac.tien_thien }}</b> · Hậu Thiên: <b>{{ cd.ha_lac.hau_thien }}</b></p>
@@ -199,7 +199,7 @@ onMounted(load);
         </details>
 
         <details class="cd-ex" v-if="cd.noi_tam && cd.noi_tam.phi_tinh_tai_menh && cd.noi_tam.phi_tinh_tai_menh.length">
-          <summary>🪞 Nội tâm — Chiếu Đởm Kinh (Bắc phái)</summary>
+          <summary>Nội tâm — Chiếu Đởm Kinh (Bắc phái)</summary>
           <p class="cd-noitam-body">
             Phi tinh tọa mệnh nội tâm (cung <b>{{ cd.noi_tam.menh_cung }}</b><span v-if="cd.noi_tam.cung_polarity"> — {{ cd.noi_tam.cung_polarity }} cung</span>):
             <span v-for="(p, i) in cd.noi_tam.phi_tinh_tai_menh" :key="p.sao">
@@ -209,7 +209,7 @@ onMounted(load);
         </details>
 
         <details class="cd-ex" v-if="cd.duyen && cd.duyen.nua_kia && cd.duyen.nua_kia.chinh_tinh && cd.duyen.nua_kia.chinh_tinh.length">
-          <summary>💞 Đường tình duyên — Tử Vi cung Phu Thê</summary>
+          <summary>Đường tình duyên — Tử Vi cung Phu Thê</summary>
           <p class="cd-dy-row"><b>Nửa kia</b> (chính tinh {{ cd.duyen.nua_kia.chinh_tinh.join(", ") }}):</p>
           <ul class="cd-dy-list"><li v-for="(m, i) in (cd.duyen.nua_kia.mo_ta || [])" :key="i">{{ m }}</li></ul>
           <p v-if="cd.duyen.nua_kia.con_giap_hop" class="cd-dy-row">Con giáp hợp: tam hợp <b>{{ (cd.duyen.nua_kia.con_giap_hop.tam_hop || []).join(", ") }}</b> · lục hợp <b>{{ cd.duyen.nua_kia.con_giap_hop.luc_hop }}</b></p>
@@ -248,27 +248,27 @@ onMounted(load);
 </template>
 
 <style scoped>
-.chan-dung { max-width: 920px; margin: 0 auto; color: var(--read-fg, inherit); }
-.cd-head h2 { margin-bottom: .2rem; }
-.cd-sub { color: var(--read-muted, #888); font-size: .9rem; line-height: 1.6; }
+.chan-dung { max-width: 920px; margin: 0 auto; color: var(--read-text); }
+.cd-head h2 { margin-bottom: .2rem; color: var(--read-heading); }
+.cd-sub { color: var(--read-text-dim); font-size: .9rem; line-height: 1.6; }
 .cd-empty, .cd-loading, .cd-err { padding: .7rem; border-radius: 8px; }
-.cd-err { color: #c2410c; background: rgba(217,119,6,.08); }
-.cd-empty, .cd-loading { color: var(--read-muted, #888); }
-.cd-card { border: 1px solid var(--read-border, #ddd); border-radius: 10px; padding: .9rem 1.1rem;
-  margin: .9rem 0; background: var(--read-bg, transparent); }
+.cd-err { color: var(--read-vermilion-text); background: var(--read-vermilion-soft); border: 1px solid var(--read-border); }
+.cd-empty, .cd-loading { color: var(--read-text-dim); }
+.cd-card { border: 1px solid var(--read-border); border-radius: 10px; padding: .9rem 1.1rem;
+  margin: .9rem 0; background: var(--read-surface); }
 .cd-card h3 { margin: 0 0 .6rem; font-family: var(--font-display); font-size: 1.2rem; color: var(--read-heading); }
 .cd-card h3 small { color: var(--read-text-dim); font-family: var(--font-sans); font-weight: 400; font-size: .84rem; margin-left: .35rem; }
 .cd-cot { border-left: 2px solid var(--read-note-accent); }
 .cd-menh { border-left: 2px solid var(--read-rule); }
-.cd-noitam { border-left: 2px solid var(--accent-teal); }
+.cd-noitam { border-left: 2px solid var(--read-jade); }
 .cd-nhatchu { display: flex; align-items: baseline; gap: .6rem; }
-.cd-nc-label { font-size: 1.4rem; font-weight: 800; }
-.cd-nc-img { color: var(--read-muted, #888); }
-.cd-tinhcach { line-height: 1.7; margin: .5rem 0; }
+.cd-nc-label { font-size: 1.4rem; font-weight: 800; color: var(--read-heading); }
+.cd-nc-img { color: var(--read-text-dim); }
+.cd-tinhcach { line-height: 1.7; margin: .5rem 0; color: var(--read-text-soft); }
 .cd-nguhanh { display: flex; gap: .4rem; flex-wrap: wrap; margin: .5rem 0; }
 .cd-hanh { padding: .2rem .6rem; border-radius: 6px; font-size: .85rem;
-  border: 1px solid var(--c); color: var(--c); }
-.cd-note, .cd-fav { font-size: .88rem; color: var(--read-muted, #777); margin: .3rem 0; }
+  border: 1px solid var(--c); color: var(--c); background: var(--read-bg-soft); }
+.cd-note, .cd-fav { font-size: .88rem; color: var(--read-text-dim); margin: .3rem 0; }
 .cd-menh-top { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .6rem; }
 .cd-pill { padding: .25rem .65rem; border-radius: 6px; font-size: .85rem;
   background: var(--read-cite-bg); border: 1px solid var(--read-border); color: var(--read-text); }
@@ -281,75 +281,75 @@ onMounted(load);
 .cd-daivan { margin-top: .6rem; font-size: .9rem; padding: .45rem .7rem; border-radius: 6px;
   background: var(--read-cite-bg); font-variant-numeric: tabular-nums; }
 .cd-caccuc { margin-top: .7rem; }
-.cd-cc-label { font-size: .85rem; color: var(--read-muted, #888); margin: 0 0 .3rem; }
-.cd-cc { border: 1px solid var(--read-border, #e3e3e3); border-radius: 8px; margin-bottom: .4rem; padding: .15rem .6rem; }
-.cd-cc summary { cursor: pointer; padding: .4rem 0; font-size: .92rem; }
+.cd-cc-label { font-size: .85rem; color: var(--read-text-dim); margin: 0 0 .3rem; }
+.cd-cc { border: 1px solid var(--read-border); border-radius: 8px; margin-bottom: .4rem; padding: .15rem .6rem; background: var(--read-bg-soft); }
+.cd-cc summary { cursor: pointer; padding: .4rem 0; font-size: .92rem; color: var(--read-heading); }
 .cd-cc-loai { font-size: .72rem; padding: 1px 7px; border-radius: 10px; margin-left: .3rem; }
-.cd-cc-loai.hung { background: rgba(217,119,6,.12); color: #c2410c; }
-.cd-cc-loai.cat, .cd-cc-loai.cát { background: rgba(22,163,74,.12); color: #15803d; }
-.cd-cc-dk { font-size: .82rem; color: var(--read-muted, #888); margin: .2rem 0; }
-.cd-cc-nghia { font-size: .88rem; line-height: 1.6; margin: .2rem 0 .5rem; }
-.cd-cc-note { font-size: .75rem; color: var(--read-muted, #999); font-style: italic; }
-.cd-huongdan { border-left: 3px solid #ca8a04; }
+.cd-cc-loai.hung { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
+.cd-cc-loai.cat, .cd-cc-loai.cát { background: var(--read-note-bg); color: var(--read-green); }
+.cd-cc-dk { font-size: .82rem; color: var(--read-text-dim); margin: .2rem 0; }
+.cd-cc-nghia { font-size: .88rem; line-height: 1.6; margin: .2rem 0 .5rem; color: var(--read-text-soft); }
+.cd-cc-note { font-size: .75rem; color: var(--read-text-faint); font-style: italic; }
+.cd-huongdan { border-left: 3px solid var(--hanh-tho); }
 .cd-hd-row { margin: .5rem 0; line-height: 1.6; font-size: .92rem; }
-.cd-hd-sk { margin: .25rem 0; font-size: .88rem; color: var(--read-muted, #777); }
+.cd-hd-sk { margin: .25rem 0; font-size: .88rem; color: var(--read-text-dim); }
 .cd-hd-lk { margin: .3rem 0 0; padding-left: 1.2rem; }
 .cd-hd-lk li { line-height: 1.6; font-size: .9rem; margin: .15rem 0; }
 .cd-noitam-body { line-height: 1.7; }
-.cd-nt-nh { color: var(--read-muted, #888); font-size: .85rem; }
-.cd-nt-pol { margin: .4rem 0; font-size: .88rem; line-height: 1.6; color: var(--read-fg, inherit);
-  padding: .4rem .6rem; border-radius: 6px; background: rgba(8,145,178,.07); }
-.cd-nt-foot { margin: .4rem 0 0; font-size: .8rem; color: var(--read-muted, #999); font-style: italic; }
+.cd-nt-nh { color: var(--read-text-dim); font-size: .85rem; }
+.cd-nt-pol { margin: .4rem 0; font-size: .88rem; line-height: 1.6; color: var(--read-text);
+  padding: .4rem .6rem; border-radius: 6px; background: var(--read-note-bg); }
+.cd-nt-foot { margin: .4rem 0 0; font-size: .8rem; color: var(--read-text-faint); font-style: italic; }
 .cd-hrow { display: flex; gap: .7rem; align-items: baseline; padding: .35rem 0;
-  border-bottom: 1px solid var(--read-border, #eee); font-size: .9rem; }
-.cd-hmethod { white-space: nowrap; }
-.cd-hq { flex: 1; color: var(--read-muted, #777); }
-.cd-hdate { white-space: nowrap; color: var(--read-muted, #999); font-size: .82rem; }
-.cd-halac { border-left: 3px solid #ca8a04; }
+  border-bottom: 1px solid var(--read-border); font-size: .9rem; }
+.cd-hmethod { white-space: nowrap; font-weight: 600; color: var(--read-han); }
+.cd-hq { flex: 1; color: var(--read-text-dim); }
+.cd-hdate { white-space: nowrap; color: var(--read-text-faint); font-size: .82rem; }
+.cd-halac { border-left: 3px solid var(--hanh-tho); }
 .cd-hl-over { line-height: 1.7; }
 .cd-hl-quai { font-size: .9rem; margin: .4rem 0; }
-.cd-hl-stage { font-size: .9rem; color: var(--read-fg, inherit); margin: .4rem 0; padding: .45rem .6rem;
-  background: rgba(202,138,4,.08); border-radius: 6px; line-height: 1.6; }
-.cd-hl-close { font-size: .85rem; font-style: italic; color: var(--read-muted, #888); margin-top: .4rem; }
-.cd-thanso { border-left: 3px solid #d4537e; }
+.cd-hl-stage { font-size: .9rem; color: var(--read-text); margin: .4rem 0; padding: .45rem .6rem;
+  background: var(--read-cite-bg); border-radius: 6px; line-height: 1.6; }
+.cd-hl-close { font-size: .85rem; font-style: italic; color: var(--read-text-dim); margin-top: .4rem; }
+.cd-thanso { border-left: 2px solid var(--read-han); }
 .cd-ts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: .5rem; }
 .cd-ts-item { display: flex; flex-direction: column; gap: .1rem; padding: .4rem .6rem;
-  border: 1px solid var(--read-border, #eee); border-radius: 8px; }
-.cd-ts-label { font-size: .76rem; color: var(--read-muted, #888); }
-.cd-ts-val { font-size: 1.3rem; font-weight: 800; color: #d4537e; }
-.cd-ts-arch { font-size: .82rem; line-height: 1.4; }
-.cd-ts-dd { margin-top: .5rem; font-size: .88rem; line-height: 1.6; color: var(--read-muted, #777); }
-.cd-duyen { border-left: 3px solid #e24b4a; }
+  border: 1px solid var(--read-border); border-radius: 8px; background: var(--read-bg-soft); }
+.cd-ts-label { font-size: .76rem; color: var(--read-text-dim); }
+.cd-ts-val { font-size: 1.3rem; font-weight: 800; color: var(--read-han); }
+.cd-ts-arch { font-size: .82rem; line-height: 1.4; color: var(--read-text-soft); }
+.cd-ts-dd { margin-top: .5rem; font-size: .88rem; line-height: 1.6; color: var(--read-text-dim); }
+.cd-duyen { border-left: 2px solid var(--read-vermilion); }
 .cd-dy-row { margin: .35rem 0; line-height: 1.6; }
 .cd-dy-list { margin: .3rem 0; padding-left: 1.1rem; line-height: 1.65; font-size: .92rem; }
-.cd-dy-note { font-size: .88rem; font-style: italic; color: var(--read-muted, #777); margin-top: .4rem; }
+.cd-dy-note { font-size: .88rem; font-style: italic; color: var(--read-text-dim); margin-top: .4rem; }
 /* Trang Chân Dung = tóm kết quả cuối; 3 trường phái chính nổi + lăng kính phụ thu gọn */
-.cd-intro { font-size: .92rem; color: var(--read-muted, #777); margin: .2rem 0 1rem; line-height: 1.6; }
-.cd-warn-gio { font-size: .88rem; line-height: 1.6; color: #92400e; background: rgba(217,119,6,.1);
-  border: 1px solid rgba(217,119,6,.28); border-radius: 8px; padding: .55rem .8rem; margin: 0 0 1rem; }
-.cd-main { box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+.cd-intro { font-size: .92rem; color: var(--read-text-dim); margin: .2rem 0 1rem; line-height: 1.6; }
+.cd-warn-gio { font-size: .88rem; line-height: 1.6; color: var(--read-han); background: var(--read-cite-bg);
+  border: 1px solid var(--read-border-strong); border-radius: 8px; padding: .55rem .8rem; margin: 0 0 1rem; }
+.cd-main { box-shadow: var(--read-shadow-card); }
 .cd-detail { margin-top: .85rem; display: inline-block; cursor: pointer; font-size: .875rem; font-weight: 600;
   padding: .45rem .9rem; border-radius: 6px; border: 1px solid var(--read-border);
-  background: transparent; color: var(--read-heading); transition: background-color .15s ease, border-color .15s ease; }
+  background: transparent; color: var(--read-heading); transition: background-color .15s var(--ease-out-quart), border-color .15s var(--ease-out-quart); }
 .cd-detail:hover { border-color: var(--read-rule); background: var(--read-cite-bg); }
-.cd-extra { margin: 1.5rem 0 .6rem; padding-top: .9rem; border-top: 1px dashed var(--read-border, #ddd); }
-.cd-extra-h { font-size: .95rem; font-weight: 700; margin: 0 0 .6rem; color: var(--read-fg, inherit); }
-.cd-extra-h small { font-weight: 400; color: var(--read-muted, #999); font-size: .8rem; }
-.cd-ex { border: 1px solid var(--read-border, #e3e3e3); border-radius: 8px; margin-bottom: .45rem;
-  padding: .1rem .85rem; background: var(--read-bg, transparent); }
-.cd-ex > summary { cursor: pointer; padding: .55rem 0; font-size: .94rem; font-weight: 600; }
-.cd-ex[open] > summary { margin-bottom: .35rem; border-bottom: 1px solid var(--read-border, #eee); }
+.cd-extra { margin: 1.5rem 0 .6rem; padding-top: .9rem; border-top: 1px dashed var(--read-border); }
+.cd-extra-h { font-size: .95rem; font-weight: 700; margin: 0 0 .6rem; color: var(--read-heading); }
+.cd-extra-h small { font-weight: 400; color: var(--read-text-faint); font-size: .8rem; }
+.cd-ex { border: 1px solid var(--read-border); border-radius: 8px; margin-bottom: .45rem;
+  padding: .1rem .85rem; background: var(--read-surface); }
+.cd-ex > summary { cursor: pointer; padding: .55rem 0; font-size: .94rem; font-weight: 600; color: var(--read-heading); }
+.cd-ex[open] > summary { margin-bottom: .35rem; border-bottom: 1px solid var(--read-border); }
 .cd-products { margin: 1.2rem 0; }
-.cd-products h3 { margin: 0 0 .7rem; }
+.cd-products h3 { margin: 0 0 .7rem; color: var(--read-heading); }
 .cd-prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .7rem; }
 .cd-prod { text-align: left; display: flex; flex-direction: column; gap: .35rem; cursor: pointer;
   border: 1px solid var(--read-border); border-radius: 8px; padding: .9rem; background: var(--read-surface);
-  color: var(--read-text); transition: border-color .15s ease, background-color .15s ease; }
+  color: var(--read-text); transition: border-color .15s var(--ease-out-quart), background-color .15s var(--ease-out-quart); }
 .cd-prod:hover { background: var(--read-cite-bg); border-color: var(--read-rule); }
 .cd-prod-icon { font-size: 1.4rem; }
 .cd-prod-ten { font-family: var(--font-display); font-weight: 700; color: var(--read-heading); }
 .cd-prod-mota { font-size: .875rem; color: var(--read-text-dim); line-height: 1.5; }
 .cd-prod-cta { margin-top: .3rem; font-size: .875rem; font-weight: 600; color: var(--read-link); }
-.cd-paradigm { font-size: .82rem; color: var(--read-muted, #888); font-style: italic;
-  border-top: 1px dashed var(--read-border, #ccc); padding-top: .7rem; margin-top: 1rem; line-height: 1.6; }
+.cd-paradigm { font-size: .82rem; color: var(--read-text-dim); font-style: italic;
+  border-top: 1px dashed var(--read-border); padding-top: .7rem; margin-top: 1rem; line-height: 1.6; }
 </style>

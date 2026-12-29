@@ -1187,12 +1187,12 @@ const rendered = computed(() => renderMarkdown(manuscript));
 .gd-sub { margin: 4px 0; color: var(--gd-text); font-size: 0.98em; }
 .gd-tag { margin: 8px 0 0; color: var(--gd-text-soft); font-size: 0.84em; font-style: italic; }
 .gd-actions { margin-top: 16px; }
-.gd-pdf-btn { display: inline-block; padding: 10px 22px; border-radius: 24px; background: var(--gd-accent); color: var(--gd-on-accent); text-decoration: none; font-size: 0.92em; transition: all .15s; }
+.gd-pdf-btn { display: inline-block; padding: 10px 22px; border-radius: 24px; background: var(--gd-accent); color: var(--gd-on-accent); text-decoration: none; font-size: 0.92em; transition: background-color .15s var(--ease-out-quart), border-color .15s var(--ease-out-quart), color .15s var(--ease-out-quart), opacity .15s var(--ease-out-quart), transform .15s var(--ease-out-quart); }
 .gd-pdf-btn:hover { background: var(--gd-accent-deep); transform: translateY(-1px); }
 
 /* Chọn chế độ */
 .gd-mode { display: flex; gap: 10px; justify-content: center; margin-bottom: 18px; }
-.gd-mode button { flex: 1; max-width: 260px; padding: 12px; border: 1.5px solid var(--gd-accent-soft); border-radius: 24px; background: transparent; color: var(--gd-accent); font: inherit; font-size: 0.95em; cursor: pointer; transition: all .15s; }
+.gd-mode button { flex: 1; max-width: 260px; padding: 12px; border: 1.5px solid var(--gd-accent-soft); border-radius: 24px; background: transparent; color: var(--gd-accent); font: inherit; font-size: 0.95em; cursor: pointer; transition: background-color .15s var(--ease-out-quart), border-color .15s var(--ease-out-quart), color .15s var(--ease-out-quart), opacity .15s var(--ease-out-quart), transform .15s var(--ease-out-quart); }
 .gd-mode button.on { background: var(--gd-accent); color: var(--gd-on-accent); border-color: var(--gd-accent); }
 .gd-mode button:hover:not(.on) { background: var(--gd-surface-2); }
 
@@ -1214,7 +1214,7 @@ const rendered = computed(() => renderMarkdown(manuscript));
 .gd-card.gd-hit { background: var(--gd-ok-bg); border-color: var(--gd-ok-border); }
 .gd-card.gd-hit h5 { color: var(--gd-ok); }
 /* Lời văn ấm */
-.gd-soft-btn { padding: 9px 18px; border: 1.5px solid var(--gd-accent-soft); border-radius: 20px; background: transparent; color: var(--gd-accent); font: inherit; font-size: 0.9em; cursor: pointer; transition: all .15s; }
+.gd-soft-btn { padding: 9px 18px; border: 1.5px solid var(--gd-accent-soft); border-radius: 20px; background: transparent; color: var(--gd-accent); font: inherit; font-size: 0.9em; cursor: pointer; transition: background-color .15s var(--ease-out-quart), border-color .15s var(--ease-out-quart), color .15s var(--ease-out-quart), opacity .15s var(--ease-out-quart), transform .15s var(--ease-out-quart); }
 .gd-soft-btn:hover { background: var(--gd-accent); color: var(--gd-on-accent); }
 .gd-tho-card { text-align: center; }
 .gd-tho { white-space: pre-wrap; text-align: left; line-height: 1.85; color: var(--read-text,#3a3a38); font-size: 0.95em; margin-top: 8px; }
@@ -1241,7 +1241,7 @@ const rendered = computed(() => renderMarkdown(manuscript));
 .gd-person h4 { margin: 0 0 2px; color: var(--gd-accent-deep); font-size: 0.95em; }
 .gd-in { padding: 8px 10px; border: 1px solid var(--gd-border); border-radius: 8px; font: inherit; font-size: 0.9em; background: var(--gd-input-bg); color: var(--gd-input-text); }
 .gd-heart { display: flex; align-items: center; font-size: 1.6em; }
-.gd-run { display: block; width: 100%; margin-top: 14px; padding: 12px; border: none; border-radius: 24px; background: var(--gd-accent); color: var(--gd-on-accent); font: inherit; font-size: 1em; cursor: pointer; transition: all .15s; }
+.gd-run { display: block; width: 100%; margin-top: 14px; padding: 12px; border: none; border-radius: 24px; background: var(--gd-accent); color: var(--gd-on-accent); font: inherit; font-size: 1em; cursor: pointer; transition: background-color .15s var(--ease-out-quart), border-color .15s var(--ease-out-quart), color .15s var(--ease-out-quart), opacity .15s var(--ease-out-quart), transform .15s var(--ease-out-quart); }
 .gd-run:hover:not(:disabled) { background: var(--gd-accent-deep); }
 .gd-run:disabled { opacity: .5; cursor: not-allowed; }
 .gd-err { color: var(--gd-err); text-align: center; margin-top: 10px; font-size: 0.9em; }

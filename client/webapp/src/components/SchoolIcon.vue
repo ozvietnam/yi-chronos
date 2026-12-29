@@ -68,18 +68,18 @@ const px = computed(() => Number(props.size) || 16);
   vertical-align: -0.18em;
 }
 
-/* màu tông (SVG dùng stroke=currentColor → ăn theo color, đồng bộ Sơn Mài & Cổ Thư, 0 tím AI) */
-.tone-gold { color: var(--read-han, #e8c95a); }
-.tone-blue { color: var(--read-text-soft, #d9c8ae); }
-.tone-violet { color: var(--read-han, #e2b448); }
-.tone-teal { color: var(--read-note-accent, #7da88d); }
-.tone-slate { color: var(--read-text-dim, #baa78b); }
-.tone-green { color: var(--read-note-accent, #8dba98); }
-.tone-amber { color: var(--read-rule, #d9a441); }
-.tone-magenta { color: var(--read-vermilion-text, #d96b57); }
-.tone-cyan { color: var(--read-note-accent, #7da88d); }
-.tone-sage { color: var(--read-note-accent, #9fd1ab); }
-.tone-red { color: var(--read-vermilion-text, #e06c55); }
-.tone-indigo { color: var(--read-han, #c9a15a); }
-.tone-bronze { color: var(--read-rule, #c79a52); }
+/* Khoáng sắc học thuật Đông phương (đồng bộ Sơn Mài · Giấy Dó · Đài Đêm, 0 tím AI, 0 cyan neon) */
+.tone-gold { color: var(--read-han); }
+.tone-blue { color: var(--read-text-soft); }
+.tone-violet { color: var(--read-han); }
+.tone-teal { color: var(--read-jade); }
+.tone-slate { color: var(--read-text-dim); }
+.tone-green { color: var(--read-note-accent); }
+.tone-amber { color: var(--read-rule); }
+.tone-magenta { color: var(--read-vermilion-text); }
+.tone-cyan { color: var(--read-jade); }
+.tone-sage { color: var(--read-note-accent); }
+.tone-red { color: var(--read-vermilion-text); }
+.tone-indigo { color: var(--read-han); }
+.tone-bronze { color: var(--read-rule); }
 </style>

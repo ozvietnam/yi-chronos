@@ -85,9 +85,18 @@ onMounted(() => {
   }
 });
 
-// Menu 👤 (showMenu) trước đây KHÔNG tự ẩn khi bấm ra ngoài — chỉ đóng khi bấm
-// đúng 1 trong các item bên trong. Thêm click-ra-ngoài + Esc, cùng pattern với
-// NavDropdown.vue (menu "Trường phái" đã làm đúng, dùng lại ở đây cho nhất quán).
+const instanceId = `user-badge-${Math.random().toString(36).slice(2, 9)}`;
+function toggleUserMenu() {
+  if (showMenu.value) {
+    showMenu.value = false;
+    return;
+  }
+  window.dispatchEvent(new CustomEvent("yi:popover-open", { detail: instanceId }));
+  showMenu.value = true;
+}
+function onOtherPopoverOpen(e) {
+  if (e?.detail !== instanceId && showMenu.value) showMenu.value = false;
+}
 function onDocClickCloseMenu(e) {
   if (!showMenu.value) return;
   if (rootBadge.value && rootBadge.value.contains(e.target)) return;
@@ -97,11 +106,13 @@ function onEscCloseMenu(e) {
   if (e.key === "Escape") showMenu.value = false;
 }
 onMounted(() => {
-  document.addEventListener("click", onDocClickCloseMenu);
+  window.addEventListener("yi:popover-open", onOtherPopoverOpen);
+  document.addEventListener("pointerdown", onDocClickCloseMenu, true);
   document.addEventListener("keydown", onEscCloseMenu);
 });
 onBeforeUnmount(() => {
-  document.removeEventListener("click", onDocClickCloseMenu);
+  window.removeEventListener("yi:popover-open", onOtherPopoverOpen);
+  document.removeEventListener("pointerdown", onDocClickCloseMenu, true);
   document.removeEventListener("keydown", onEscCloseMenu);
 });
 
@@ -323,14 +334,14 @@ async function submitChangePassword() {
   <div class="user-badge" ref="rootBadge">
     <!-- Logged-in state -->
     <template v-if="isAuthenticated">
-      <button class="ub-pill" @click="showMenu = !showMenu" :title="personLabel">
-        <span class="ub-avatar">👤</span>
+      <button class="ub-pill" @click="toggleUserMenu" :title="personLabel" :aria-expanded="showMenu">
+        <span class="ub-avatar">名</span>
         <span class="ub-name">{{ displayName }}</span>
         <span class="ub-role" :class="{ 'is-owner': isOwner }">{{ userRole }}</span>
-        <span v-if="walletBalance !== null" class="ub-xu" title="Ví xu của tôi">🪙 {{ walletBalance }}</span>
+        <span v-if="walletBalance !== null" class="ub-xu" title="Ví xu của tôi">{{ walletBalance }} xu</span>
         <span class="ub-caret">▾</span>
       </button>
-      <div v-if="showMenu" class="ub-menu" @click.stop>
+      <div v-if="showMenu" class="ub-menu">
         <div class="ub-menu-header">
           <strong>{{ displayName }}</strong>
           <small>{{ currentUser?.email }}</small>
@@ -340,11 +351,11 @@ async function submitChangePassword() {
           <strong>{{ currentPerson.name || currentPerson.full_name }}</strong>
           <small>{{ currentPerson.birth_datetime_local }}</small>
         </div>
-        <button v-if="isOwner" class="ub-item" @click="openSwitchPerson">🔄 Chuyển hồ sơ</button>
-        <button class="ub-item" @click="showWallet = true; showMenu = false">🪙 Ví xu của tôi<span v-if="walletBalance !== null" class="ub-item-bal">{{ walletBalance }} xu</span></button>
-        <button class="ub-item" @click="showPasswordModal = true; showMenu = false">🔐 Đổi mật khẩu</button>
-        <button v-if="isOwner" class="ub-item" @click="openUsers">👥 Quản lý tài khoản</button>
-        <button class="ub-item ub-danger" @click="handleLogout">⎋ Đăng xuất</button>
+        <button v-if="isOwner" class="ub-item" @click="openSwitchPerson">Chuyển hồ sơ</button>
+        <button class="ub-item" @click="showWallet = true; showMenu = false">Ví xu của tôi<span v-if="walletBalance !== null" class="ub-item-bal">{{ walletBalance }} xu</span></button>
+        <button class="ub-item" @click="showPasswordModal = true; showMenu = false">Đổi mật khẩu</button>
+        <button v-if="isOwner" class="ub-item" @click="openUsers">Quản lý tài khoản</button>
+        <button class="ub-item ub-danger" @click="handleLogout">Đăng xuất</button>
       </div>
     </template>
 

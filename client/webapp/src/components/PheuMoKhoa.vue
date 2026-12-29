@@ -139,7 +139,7 @@ function onNapXong() {
 
 <template>
   <section class="pmk" aria-label="Đọc sâu và mở khóa">
-    <div class="pmk-teaser yi-corners">
+    <div class="pmk-teaser yi-double-frame yi-corners">
       <div class="pmk-teaser-head">
         <div class="pmk-book-cover yi-art-mat" aria-hidden="true">
           <img
@@ -150,18 +150,11 @@ function onNapXong() {
             decoding="async"
           />
           <span class="pmk-book-spine"></span>
-          <span class="pmk-book-tag">10 CHƯƠNG</span>
         </div>
 
         <div class="pmk-teaser-copy">
-          <p class="pmk-teaser-kicker">BÀI ĐỌC SÂU &amp; SÁCH LƯU GIỮ RIÊNG</p>
           <h3>Sổ tay luận giải lá số của {{ ten }}</h3>
           <p>Xem trước mục lục 10 chương và đọc thử miễn phí Phần 1 từ đúng lá số của bạn.</p>
-          <ul class="pmk-badges" aria-label="Điểm nổi bật">
-            <li>10 chương chuyên sâu</li>
-            <li>Đối chiếu nguyên văn</li>
-            <li>Xuất sách PDF riêng</li>
-          </ul>
         </div>
         <button type="button" class="pmk-btn-outline pmk-teaser-cta" @click="batDocThu">
           <BookOpen :size="16" />
@@ -212,7 +205,7 @@ function onNapXong() {
       </article>
 
       <article class="pmk-tier pmk-tier-hot yi-corners">
-        <span class="pmk-hot-seal">TRỌN BỘ ĐẦY ĐỦ NHẤT</span>
+        <span class="pmk-hot-seal">Trọn bộ</span>
         <div class="pmk-price"><span>Trọn bộ 10 chương</span><strong>99 xu</strong></div>
         <h4>Sổ tay đời người và PDF</h4>
         <p>Phân tích sâu trọn lá số: bốn trụ, các thế sao, 8 chặng đại vận, 5 năm tới và tải <b>sách PDF</b> mang tên bạn.</p>
@@ -274,13 +267,11 @@ function onNapXong() {
 }
 .pmk-teaser {
   padding: 22px 24px;
-  border-radius: 16px;
-  border: 1px solid var(--read-border-strong);
+  border-radius: 10px;
   background:
     var(--read-chiaroscuro),
     radial-gradient(ellipse 60% 80% at 0% 0%, var(--read-vermilion-soft), transparent 62%),
     linear-gradient(160deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
-  box-shadow: var(--read-shadow-card);
 }
 .pmk-teaser-head {
   display: grid;
@@ -290,9 +281,9 @@ function onNapXong() {
 }
 .pmk-book-cover {
   position: relative;
-  width: 104px;
+  width: 98px;
   padding: 5px;
-  border-radius: 8px 10px 10px 8px;
+  border-radius: 2px 6px 6px 2px;
   overflow: hidden;
   flex: none;
 }
@@ -301,67 +292,59 @@ function onNapXong() {
   width: 100%;
   aspect-ratio: 480 / 519;
   object-fit: cover;
-  border-radius: 5px;
+  border-radius: 1px 3px 3px 1px;
 }
 .pmk-book-spine {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 8px;
-  width: 2px;
-  background: linear-gradient(180deg, rgba(243, 201, 91, 0.72), rgba(243, 201, 91, 0.2), rgba(243, 201, 91, 0.72));
+  top: 5px;
+  bottom: 5px;
+  left: 11px;
+  width: 5px;
+  border-left: 1px solid var(--read-han);
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 12px,
+    var(--read-han) 12px,
+    var(--read-han) 14px,
+    transparent 14px,
+    transparent 24px
+  );
+  opacity: 0.85;
   pointer-events: none;
 }
-.pmk-book-tag {
-  display: block;
-  margin-top: 5px;
-  padding: 1px 2px;
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-align: center;
-  white-space: nowrap;
-  color: var(--read-han);
+.pmk-book-spine::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -7px;
+  width: 6px;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 12px,
+    var(--read-han) 12px,
+    var(--read-han) 13.5px,
+    transparent 13.5px,
+    transparent 24px
+  );
 }
 .pmk-teaser-copy {
   max-width: 58ch;
   min-width: 0;
 }
-.pmk-teaser-kicker {
-  margin: 0 0 4px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--read-han);
-}
 .pmk-teaser-head h3 {
   margin: 0 0 6px;
   font-family: var(--font-display);
-  font-size: 1.28rem;
+  font-size: 1.32rem;
   font-weight: 800;
   color: var(--read-heading);
 }
 .pmk-teaser-head p {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   color: var(--read-text-soft);
-}
-.pmk-badges {
-  list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.pmk-badges li {
-  padding: 3px 9px;
-  border-radius: 999px;
-  border: 1px solid var(--read-border);
-  background: var(--read-cite-bg);
-  color: var(--read-heading);
-  font-size: 0.76rem;
-  font-weight: 600;
 }
 .pmk-preview {
   display: grid;
@@ -453,8 +436,8 @@ function onNapXong() {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 22px 20px;
-  border-radius: 16px;
+  padding: 20px 20px;
+  border-radius: 8px;
   border: 1px solid var(--read-border);
   background: var(--read-surface);
   box-shadow: var(--read-shadow-card);
@@ -471,19 +454,19 @@ function onNapXong() {
     var(--read-chiaroscuro),
     radial-gradient(ellipse 80% 60% at 50% 0%, var(--read-vermilion-soft), transparent 68%),
     linear-gradient(168deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
-  box-shadow: var(--read-shadow-card), inset 0 1px 0 rgba(255, 240, 200, 0.18);
+  box-shadow: var(--read-shadow-card);
 }
 .pmk-hot-seal {
   align-self: flex-start;
-  padding: 3px 9px;
+  padding: 2px 9px;
   margin-bottom: -4px;
-  border-radius: 4px;
+  border-radius: 3px;
   border: 1px solid var(--read-vermilion);
   background: var(--read-vermilion-soft);
   color: var(--read-vermilion-text);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 .pmk-price {
   display: flex;
@@ -533,7 +516,7 @@ function onNapXong() {
   gap: 8px;
   min-height: 46px;
   padding: 10px 18px;
-  border-radius: 9px;
+  border-radius: 6px;
   font: inherit;
   font-size: 0.92rem;
   font-weight: 700;
@@ -579,7 +562,7 @@ function onNapXong() {
 }
 .pmk-vannam {
   padding: 20px 24px;
-  border-radius: 14px;
+  border-radius: 8px;
   border: 1px solid var(--read-border-strong);
   background: var(--read-surface);
   box-shadow: var(--read-shadow-card);

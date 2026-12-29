@@ -956,7 +956,7 @@ h3 {
 
 .confidence-high {
   background: #dcfce7;
-  border-color: #86efac;
+  border-color: var(--read-green);
   color: #166534;
 }
 
@@ -968,14 +968,14 @@ h3 {
 
 .confidence-low {
   background: #fee2e2;
-  border-color: #fca5a5;
+  border-color: var(--read-red);
   color: #991b1b;
 }
 
 .confidence-unknown {
-  background: #e5e7eb;
-  border-color: #d1d5db;
-  color: #374151;
+  background: var(--read-overlay-hover);
+  border-color: var(--read-border);
+  color: var(--read-text-soft);
 }
 @media (max-width: 920px) {
   .result-header,
@@ -1004,20 +1004,20 @@ h3 {
 
 /* ── Tab 4 — 京房 scaffold ─────────────────────────────────────────────── */
 .jingfang-block {
-  background: rgba(91, 229, 211, 0.04);
-  border: 1px solid rgba(91, 229, 211, 0.22);
+  background: var(--read-note-bg);
+  border: 1px solid var(--read-border-strong);
   border-radius: 8px;
   padding: 16px 18px;
 }
 .jingfang-block h3 {
   margin: 0 0 8px 0;
-  color: var(--accent-teal, #5be5d3);
+  color: var(--accent-teal, var(--read-jade-soft));
   font-size: 16px;
 }
 .jingfang-block h4 {
   margin: 18px 0 8px 0;
   font-size: 12px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.55));
+  color: var(--text-muted, var(--read-text-dim));
   text-transform: uppercase;
   letter-spacing: 0.6px;
   font-weight: 700;
@@ -1025,13 +1025,13 @@ h3 {
 .jf-intro {
   font-size: 13px;
   line-height: 1.6;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.78));
+  color: var(--text-secondary, var(--read-text-soft));
   margin: 0 0 12px 0;
-  border-left: 3px solid rgba(91, 229, 211, 0.4);
+  border-left: 3px solid var(--read-jade);
   padding-left: 12px;
 }
 .jf-intro b { color: var(--accent-gold-soft, #f5e6b1); }
-.jf-intro em { color: var(--accent-teal, #5be5d3); font-style: normal; }
+.jf-intro em { color: var(--accent-teal, var(--read-jade-soft)); font-style: normal; }
 
 .jf-summary {
   display: grid;
@@ -1045,7 +1045,7 @@ h3 {
 .jf-cell { display: flex; flex-direction: column; gap: 2px; }
 .jf-cell span {
   font-size: 10px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--text-muted, var(--read-text-dim));
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 600;
@@ -1056,7 +1056,7 @@ h3 {
 }
 .jf-cell small {
   font-size: 11px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.55));
+  color: var(--text-muted, var(--read-text-dim));
 }
 
 .jf-table {
@@ -1068,21 +1068,21 @@ h3 {
   text-align: left;
   padding: 6px 10px;
   font-size: 11px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--text-muted, var(--read-text-dim));
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--read-border);
 }
 .jf-table td {
   padding: 6px 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  color: var(--text-primary, #e6eef5);
+  border-bottom: 1px solid var(--read-border);
+  color: var(--read-text);
 }
 .jf-table tr.jf-shih {
   background: rgba(232, 201, 90, 0.06);
 }
 .jf-table tr.jf-ying {
-  background: rgba(91, 229, 211, 0.05);
+  background: var(--read-note-bg);
 }
 .tag-shih, .tag-ying, .tag-shen {
   display: inline-block;
@@ -1093,15 +1093,15 @@ h3 {
   font-weight: 700;
 }
 .tag-shih { background: rgba(232, 201, 90, 0.18); color: var(--accent-gold, #e8c95a); }
-.tag-ying { background: rgba(91, 229, 211, 0.18); color: var(--accent-teal, #5be5d3); }
+.tag-ying { background: var(--read-note-bg); color: var(--accent-teal, var(--read-jade-soft)); }
 .tag-shen { background: rgba(214, 90, 120, 0.18); color: #d65a78; }
 
 .jf-empty {
   font-size: 12.5px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.55));
+  color: var(--text-muted, var(--read-text-dim));
   font-style: italic;
   padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--read-overlay-subtle);
   border-radius: 4px;
 }
 .jf-fushen { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -1118,24 +1118,24 @@ h3 {
 }
 .jf-fushen-meta {
   font-size: 12px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.6));
+  color: var(--text-muted, var(--read-text-dim));
   font-family: ui-monospace, monospace;
 }
 .jf-fushen-note {
   margin: 4px 0 0 0;
   font-size: 12.5px;
   line-height: 1.5;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.78));
+  color: var(--text-secondary, var(--read-text-soft));
 }
 .jf-fushen-note b { color: var(--accent-gold-soft, #f5e6b1); }
-.jf-fushen-note em { color: var(--accent-teal, #5be5d3); font-style: normal; }
+.jf-fushen-note em { color: var(--accent-teal, var(--read-jade-soft)); font-style: normal; }
 
 /* ── 28-tú card ─────────────────────────────────────────────────────────── */
 .xiu-card {
   margin-top: 14px;
   padding: 12px 14px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
+  background: var(--read-overlay-subtle);
+  border: 1px solid var(--read-border);
   border-left: 3px solid var(--accent-gold, #e8c95a);
   border-radius: 6px;
 }
@@ -1167,11 +1167,11 @@ h3 {
   font-size: 11px;
   padding: 2px 8px;
   border-radius: 3px;
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-secondary, rgba(230, 238, 245, 0.78));
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--read-overlay-subtle);
+  color: var(--text-secondary, var(--read-text-soft));
+  border: 1px solid var(--read-border);
 }
-.xiu-pill.quadrant { background: rgba(91, 229, 211, 0.1); color: var(--accent-teal, #5be5d3); border-color: rgba(91, 229, 211, 0.3); }
+.xiu-pill.quadrant { background: var(--read-note-bg); color: var(--accent-teal, var(--read-jade-soft)); border-color: var(--read-border-strong); }
 .xiu-pill.spirit   { background: rgba(232, 201, 90, 0.1); color: var(--accent-gold, #e8c95a); border-color: rgba(232, 201, 90, 0.3); }
 .xiu-pill.element  { background: rgba(214, 90, 74, 0.08); color: #f5b08c; border-color: rgba(214, 90, 74, 0.25); }
 .xiu-pill.animal   { background: rgba(90, 176, 122, 0.08); color: #88d39e; border-color: rgba(90, 176, 122, 0.25); }
