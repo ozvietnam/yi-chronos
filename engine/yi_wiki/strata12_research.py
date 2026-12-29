@@ -14,8 +14,15 @@ Cung cấp 3 năng lực chỉ-đọc, 100% `PUBLIC-DOMAIN` (fail-closed):
 from __future__ import annotations
 
 import copy
+import errno
+import hashlib
 import html
+import inspect
+import logging
+import os
 import re
+import stat
+import tempfile
 import threading
 import unicodedata
 import xml.etree.ElementTree as ET
@@ -27,15 +34,22 @@ from engine.yi_lexicon.corpus_waves import DEFAULT_CORPUS_DIR, load_wave_lexicon
 from engine.yi_wiki.strata12 import SCHOOL_PROJECTION_REGISTRY
 from engine.yi_wiki.strata12_packs import DEFAULT_PACKS_DIR, get_merged_monographs, get_monograph_detail
 
+logger = logging.getLogger(__name__)
 MAX_QUERY_LEN = 120
 MAX_LIMIT = 100
 MIN_LIMIT = 1
+MAX_DISK_CACHE_FILES = 200
+MAX_DISK_CACHE_BYTES = 160 * 1024 * 1024
+_PDF_TEMPLATE_VERSION = "v1"
 _SAFE_SLUG_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$")
 _CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 _CSS_URL_RE = re.compile(r"url\s*\(([^)]*)\)", re.IGNORECASE)
 _SVG_NS_URI = "http://www.w3.org/2000/svg"
 ET.register_namespace("", _SVG_NS_URI)
-_PDF_RENDER_SEMAPHORE = threading.BoundedSemaphore(2)
+# BoundedSemaphore(1) tuần tự hóa render PDF để bảo vệ singleton FontConfiguration (PangoFcFontMap không thread-safe).
+_PDF_RENDER_SEMAPHORE = threading.BoundedSemaphore(1)
+_PDF_FONT_CONFIG_LOCK = threading.Lock()
+_PDF_FONT_CONFIG: Any | None = None
 _SAFE_SVG_TAGS = frozenset(
     {
         "svg",
@@ -1022,17 +1036,279 @@ def _build_monograph_html(mono: Mapping[str, Any], debate: Mapping[str, Any]) ->
 </html>"""
 
 
-@lru_cache(maxsize=32)
+def _pdf_cache_dir() -> Path:
+    """Thư mục disk cache PDF dùng chung giữa các Gunicorn worker (ngoài repo)."""
+    raw = (os.environ.get("YI_WIKI12_PDF_CACHE_DIR") or "").strip()
+    if raw:
+        return Path(raw)
+    return Path(tempfile.gettempdir()) / "yi_wiki12_pdf_cache"
+
+
+def _pdf_cache_filename(slug: str, packs_sig: tuple[tuple[str, int, int], ...]) -> str:
+    key_payload = f"{_PDF_TEMPLATE_VERSION}:{packs_sig}".encode("utf-8")
+    sig_hash = hashlib.sha256(key_payload).hexdigest()[:16]
+    return f"{slug}-{sig_hash}.pdf"
+
+
+def _is_owned_by_current_user(st: os.stat_result) -> bool:
+    return (not hasattr(os, "geteuid")) or st.st_uid == os.geteuid()
+
+
+def _has_group_or_other_perms(st: os.stat_result) -> bool:
+    return (stat.S_IMODE(st.st_mode) & 0o077) != 0
+
+
+def _is_safe_cache_dir(cache_dir: Path) -> bool:
+    try:
+        st = os.lstat(cache_dir)
+    except FileNotFoundError:
+        return False
+    except OSError as exc:
+        logger.warning("Không thể kiểm tra thư mục PDF disk cache (%s): %s", cache_dir, exc)
+        return False
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
+        logger.warning("Bỏ qua PDF disk cache vì đường dẫn không phải thư mục an toàn: %s", cache_dir)
+        return False
+    if not _is_owned_by_current_user(st):
+        logger.warning("Bỏ qua PDF disk cache vì sai chủ sở hữu thư mục: %s", cache_dir)
+        return False
+    if _has_group_or_other_perms(st):
+        logger.warning("Bỏ qua PDF disk cache vì quyền thư mục mở cho group/other: %s", cache_dir)
+        return False
+    return True
+
+
+def _ensure_pdf_cache_dir(cache_dir: Path) -> bool:
+    try:
+        st = os.lstat(cache_dir)
+    except FileNotFoundError:
+        try:
+            cache_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
+            st = os.lstat(cache_dir)
+        except OSError as exc:
+            logger.warning("Không thể tạo thư mục PDF disk cache (%s): %s", cache_dir, exc)
+            return False
+    except OSError as exc:
+        logger.warning("Không thể truy cập thư mục PDF disk cache (%s): %s", cache_dir, exc)
+        return False
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
+        logger.warning("Bỏ qua PDF disk cache vì đường dẫn không phải thư mục an toàn: %s", cache_dir)
+        return False
+    if not _is_owned_by_current_user(st):
+        logger.warning("Bỏ qua PDF disk cache vì sai chủ sở hữu thư mục: %s", cache_dir)
+        return False
+    if _has_group_or_other_perms(st):
+        try:
+            os.chmod(cache_dir, 0o700)
+        except OSError as exc:
+            logger.warning("Không thể đặt quyền 0700 cho thư mục PDF disk cache (%s): %s", cache_dir, exc)
+            return False
+        try:
+            st = os.lstat(cache_dir)
+        except OSError as exc:
+            logger.warning("Không thể kiểm lại thư mục PDF disk cache (%s): %s", cache_dir, exc)
+            return False
+        if (
+            stat.S_ISLNK(st.st_mode)
+            or not stat.S_ISDIR(st.st_mode)
+            or not _is_owned_by_current_user(st)
+            or _has_group_or_other_perms(st)
+        ):
+            logger.warning("Bỏ qua PDF disk cache vì thư mục không đạt chuẩn chủ sở hữu/quyền 0700: %s", cache_dir)
+            return False
+    return True
+
+
+def _read_pdf_disk_cache(
+    cache_dir: Path,
+    slug: str,
+    packs_sig: tuple[tuple[str, int, int], ...],
+) -> bytes | None:
+    if not _is_safe_slug(slug) or not _is_safe_cache_dir(cache_dir):
+        return None
+    target = cache_dir / _pdf_cache_filename(slug, packs_sig)
+    try:
+        st = os.lstat(target)
+    except OSError:
+        return None
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISREG(st.st_mode):
+        logger.warning("Bỏ qua mục PDF disk cache không phải tệp thường: %s", target.name)
+        return None
+    if not _is_owned_by_current_user(st):
+        logger.warning("Bỏ qua mục PDF disk cache vì sai chủ sở hữu: %s", target.name)
+        return None
+    if st.st_size <= 0 or st.st_size > MAX_DISK_CACHE_BYTES:
+        return None
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    try:
+        fd = os.open(target, flags)
+    except OSError as exc:
+        if exc.errno == errno.ELOOP:
+            logger.warning("Bỏ qua symlink trong PDF disk cache: %s", target.name)
+        return None
+    try:
+        fh = os.fdopen(fd, "rb")
+    except Exception:
+        os.close(fd)
+        raise
+    try:
+        with fh:
+            fst = os.fstat(fh.fileno())
+            if (
+                not stat.S_ISREG(fst.st_mode)
+                or not _is_owned_by_current_user(fst)
+                or fst.st_size <= 0
+                or fst.st_size > MAX_DISK_CACHE_BYTES
+            ):
+                return None
+            data = fh.read(MAX_DISK_CACHE_BYTES + 1)
+    except OSError:
+        return None
+    if not data or len(data) > MAX_DISK_CACHE_BYTES:
+        return None
+    if not data.startswith(b"%PDF-"):
+        logger.warning("Bỏ qua mục PDF disk cache thiếu header %%PDF-: %s", target.name)
+        return None
+    return data
+
+
+def _evict_pdf_disk_cache(cache_dir: Path) -> None:
+    max_files = max(0, int(MAX_DISK_CACHE_FILES))
+    max_bytes = max(0, int(MAX_DISK_CACHE_BYTES))
+    entries: list[tuple[int, int, Path]] = []
+    try:
+        with os.scandir(cache_dir) as it:
+            for entry in it:
+                name = entry.name
+                if name.startswith(".tmp-") or not name.endswith(".pdf"):
+                    continue
+                try:
+                    st = entry.stat(follow_symlinks=False)
+                except OSError:
+                    continue
+                if not stat.S_ISREG(st.st_mode):
+                    continue
+                entries.append((st.st_mtime_ns, st.st_size, Path(entry.path)))
+    except OSError as exc:
+        logger.warning("Không thể quét PDF disk cache để dọn dẹp: %s", exc)
+        return
+
+    remaining_files = len(entries)
+    remaining_bytes = sum(size for _, size, _ in entries)
+    if remaining_files <= max_files and remaining_bytes <= max_bytes:
+        return
+
+    entries.sort(key=lambda item: (item[0], item[2].name))
+    for _, size, path in entries:
+        if remaining_files <= max_files and remaining_bytes <= max_bytes:
+            break
+        try:
+            path.unlink()
+        except FileNotFoundError:
+            remaining_files -= 1
+            remaining_bytes -= size
+        except OSError as exc:
+            logger.warning("Không thể xóa tệp PDF disk cache cũ (%s): %s", path.name, exc)
+        else:
+            remaining_files -= 1
+            remaining_bytes -= size
+
+
+def _write_pdf_disk_cache(
+    cache_dir: Path,
+    slug: str,
+    packs_sig: tuple[tuple[str, int, int], ...],
+    pdf_bytes: bytes,
+) -> None:
+    if not _is_safe_slug(slug) or not pdf_bytes.startswith(b"%PDF-"):
+        return
+    if len(pdf_bytes) > MAX_DISK_CACHE_BYTES:
+        return
+    if not _ensure_pdf_cache_dir(cache_dir):
+        return
+    target = cache_dir / _pdf_cache_filename(slug, packs_sig)
+    tmp_path: str | None = None
+    fd: int | None = None
+    wrote = False
+    try:
+        fd, tmp_path = tempfile.mkstemp(dir=cache_dir, prefix=".tmp-", suffix=".pdf")
+        try:
+            fh = os.fdopen(fd, "wb")
+        except Exception:
+            os.close(fd)
+            fd = None
+            raise
+        fd = None
+        with fh:
+            fh.write(pdf_bytes)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp_path, target)
+        tmp_path = None
+        wrote = True
+    except OSError as exc:
+        logger.warning("Không thể ghi PDF disk cache (%s): %s", target.name, exc)
+    finally:
+        if fd is not None:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        if tmp_path is not None:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+    if wrote:
+        _evict_pdf_disk_cache(cache_dir)
+
+
+def _get_pdf_font_config() -> Any | None:
+    """Khởi tạo lười `FontConfiguration` singleton cấp module (an toàn khi thiếu/không hỗ trợ)."""
+    global _PDF_FONT_CONFIG
+    if _PDF_FONT_CONFIG is not None:
+        return _PDF_FONT_CONFIG
+    with _PDF_FONT_CONFIG_LOCK:
+        if _PDF_FONT_CONFIG is not None:
+            return _PDF_FONT_CONFIG
+        try:
+            from weasyprint.text.fonts import FontConfiguration
+        except (ImportError, OSError, AttributeError):
+            return None
+        try:
+            _PDF_FONT_CONFIG = FontConfiguration()
+        except (OSError, RuntimeError, TypeError, ValueError):
+            return None
+        return _PDF_FONT_CONFIG
+
+
+def _write_pdf_supports_font_config(write_pdf_fn: Any) -> bool:
+    try:
+        sig = inspect.signature(write_pdf_fn)
+    except (TypeError, ValueError):
+        return False
+    return "font_config" in sig.parameters or any(
+        param.kind == inspect.Parameter.VAR_KEYWORD for param in sig.parameters.values()
+    )
+
+
+@lru_cache(maxsize=160)
 def _cached_render_pdf(
     slug: str,
     packs_sig: tuple[tuple[str, int, int], ...],
 ) -> tuple[bytes, str]:
-    del packs_sig
+    if not _is_safe_slug(slug):
+        raise FileNotFoundError(slug)
     mono = get_monograph_detail(slug)
     if mono is None:
         raise FileNotFoundError(slug)
     if not _is_public_domain(mono.get("source_license_spdx")):
         raise PermissionError("Chỉ cho phép xuất PDF đối với chuyên khảo PUBLIC-DOMAIN.")
+
+    cache_dir = _pdf_cache_dir()
+    cached_pdf = _read_pdf_disk_cache(cache_dir, slug, packs_sig)
+    if cached_pdf is not None:
+        return cached_pdf, f"yi-chronos-{slug}.pdf"
 
     debate = _build_debate_graph_from_mono(mono)
     html_doc = _build_monograph_html(mono, debate)
@@ -1044,16 +1320,23 @@ def _cached_render_pdf(
 
     with _PDF_RENDER_SEMAPHORE:
         try:
-            pdf_bytes = weasyprint.HTML(
+            html_obj = weasyprint.HTML(
                 string=html_doc,
                 url_fetcher=_blocked_url_fetcher,
-            ).write_pdf()
+            )
+            font_config = _get_pdf_font_config()
+            if font_config is not None and _write_pdf_supports_font_config(html_obj.write_pdf):
+                pdf_bytes = html_obj.write_pdf(font_config=font_config)
+            else:
+                pdf_bytes = html_obj.write_pdf()
         except (OSError, RuntimeError, ValueError) as exc:
             raise RuntimeError(f"Không thể kết xuất PDF bằng WeasyPrint: {exc}") from exc
 
     if not isinstance(pdf_bytes, (bytes, bytearray)) or not bytes(pdf_bytes).startswith(b"%PDF-"):
         raise RuntimeError("Kết quả xuất PDF không hợp lệ.")
-    return bytes(pdf_bytes), f"yi-chronos-{slug}.pdf"
+    out_bytes = bytes(pdf_bytes)
+    _write_pdf_disk_cache(cache_dir, slug, packs_sig, out_bytes)
+    return out_bytes, f"yi-chronos-{slug}.pdf"
 
 
 def render_monograph_pdf(slug: str) -> tuple[bytes, str] | None:

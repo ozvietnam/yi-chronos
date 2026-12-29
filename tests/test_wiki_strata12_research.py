@@ -3,8 +3,13 @@
 from __future__ import annotations
 
 import builtins
+import errno
+import os
+import stat
 import sys
+import tempfile
 import types
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -12,6 +17,15 @@ from fastapi.testclient import TestClient
 from api.main import app
 from engine.yi_wiki import strata12_research as R
 from engine.yi_wiki.strata12_packs import get_merged_monographs
+
+
+@pytest.fixture(autouse=True)
+def _isolate_pdf_cache(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    """Cô lập disk cache & RAM cache PDF cho mọi test, không bao giờ chạm /tmp thật."""
+    monkeypatch.setenv("YI_WIKI12_PDF_CACHE_DIR", str(tmp_path / "pdf-cache"))
+    R._cached_render_pdf.cache_clear()
+    yield
+    R._cached_render_pdf.cache_clear()
 
 
 def test_search_lexicon_4col_toan_kho_va_khu_trung():
@@ -298,7 +312,9 @@ def test_render_monograph_pdf_xss_ssrf_va_chan_traversal():
     assert R.render_monograph_pdf("khong-ton-tai") is None
 
 
-def test_render_monograph_pdf_va_debate_graph_fail_closed_va_url_fetcher(monkeypatch: pytest.MonkeyPatch):
+def test_render_monograph_pdf_va_debate_graph_fail_closed_va_url_fetcher(
+    monkeypatch: pytest.MonkeyPatch,
+):
     # 1. Thiếu weasyprint (ImportError / OSError) → RuntimeError
     real_import = builtins.__import__
     for err in (ImportError("no weasyprint"), OSError("missing libpango")):
@@ -348,6 +364,237 @@ def test_render_monograph_pdf_va_debate_graph_fail_closed_va_url_fetcher(monkeyp
     with pytest.raises(PermissionError):
         R.build_debate_graph("nc-only-demo")
     R._cached_render_pdf.cache_clear()
+
+
+def test_render_monograph_pdf_disk_cache_hit_invalidation_security_va_eviction(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+):
+    cache_dir = tmp_path / "pdf-disk-cache"
+    monkeypatch.setenv("YI_WIKI12_PDF_CACHE_DIR", str(cache_dir))
+    R._cached_render_pdf.cache_clear()
+
+    slug = "bat-tu-trung-hoa-va-dao-chieu-80"
+    sig_v1 = (("pack-a.json", 100, 50),)
+    sig_v2 = (("pack-a.json", 200, 50),)
+    monkeypatch.setattr(R, "_dir_sig", lambda _dir, _pat: sig_v1)
+
+    render_calls: list[dict] = []
+
+    class _FakeHTML:
+        def __init__(self, *, string, url_fetcher):
+            render_calls.append({"url_fetcher": url_fetcher, "len": len(string)})
+
+        def write_pdf(self, font_config=None):
+            render_calls[-1]["font_config"] = font_config
+            return b"%PDF-1.7\nrender-" + str(len(render_calls)).encode()
+
+    fake_wp = types.SimpleNamespace(HTML=_FakeHTML)
+    monkeypatch.setitem(sys.modules, "weasyprint", fake_wp)
+
+    # 1. Lần 1 (cold): gọi WeasyPrint, tạo thư mục quyền 0700 và ghi file disk cache
+    out1 = R.render_monograph_pdf(slug)
+    assert out1 == (b"%PDF-1.7\nrender-1", f"yi-chronos-{slug}.pdf")
+    assert len(render_calls) == 1
+    assert render_calls[0]["url_fetcher"] is R._blocked_url_fetcher
+    assert stat.S_IMODE(os.lstat(cache_dir).st_mode) == 0o700
+    cache_file_v1 = cache_dir / R._pdf_cache_filename(slug, sig_v1)
+    assert cache_file_v1.is_file()
+    assert not list(cache_dir.glob(".tmp-*"))
+
+    # Xóa RAM cache → lần 2 đọc trúng disk cache, KHÔNG gọi lại weasyprint.HTML
+    R._cached_render_pdf.cache_clear()
+    out2 = R.render_monograph_pdf(slug)
+    assert out2 == out1
+    assert len(render_calls) == 1
+
+    # 2. Đổi packs_sig tự vô hiệu cache cũ và kết xuất bản mới
+    monkeypatch.setattr(R, "_dir_sig", lambda _dir, _pat: sig_v2)
+    R._cached_render_pdf.cache_clear()
+    out3 = R.render_monograph_pdf(slug)
+    assert out3 == (b"%PDF-1.7\nrender-2", f"yi-chronos-{slug}.pdf")
+    assert len(render_calls) == 2
+    assert (cache_dir / R._pdf_cache_filename(slug, sig_v2)).is_file()
+
+    # 3. Chuyên khảo CC-BY-NC-4.0 bị chặn PermissionError TRƯỚC khi chạm disk cache
+    nc_slug = "nc-cached-secret"
+    nc_sig = (("nc.json", 1, 1),)
+    nc_file = cache_dir / R._pdf_cache_filename(nc_slug, nc_sig)
+    nc_file.write_bytes(b"%PDF-1.7\nshould-never-read")
+    read_called = False
+    real_read = R._read_pdf_disk_cache
+
+    def _spy_read(*args, **kwargs):
+        nonlocal read_called
+        read_called = True
+        return real_read(*args, **kwargs)
+
+    fake_nc = {
+        "slug": nc_slug,
+        "school": "bat_tu",
+        "title_vi": "Chuyên khảo NC",
+        "source_license_spdx": "CC-BY-NC-4.0",
+    }
+    with monkeypatch.context() as mp:
+        mp.setattr(R, "_read_pdf_disk_cache", _spy_read)
+        mp.setattr(R, "_dir_sig", lambda _dir, _pat: nc_sig)
+        mp.setattr(R, "get_monograph_detail", lambda s: fake_nc if s == nc_slug else None)
+        R._cached_render_pdf.cache_clear()
+        with pytest.raises(PermissionError):
+            R.render_monograph_pdf(nc_slug)
+    assert read_called is False
+
+    # 4. Symlink tại đường dẫn cache bị bỏ qua an toàn, và symlink tại cache_dir cũng bị bỏ qua
+    sym_sig = (("sym.json", 1, 1),)
+    outside = tmp_path / "outside.pdf"
+    outside.write_bytes(b"%PDF-1.7\noutside-secret")
+    sym_target = cache_dir / R._pdf_cache_filename(slug, sym_sig)
+    sym_target.symlink_to(outside)
+    with monkeypatch.context() as mp:
+        mp.setattr(R, "_dir_sig", lambda _dir, _pat: sym_sig)
+        before_calls = len(render_calls)
+        R._cached_render_pdf.cache_clear()
+        out_sym = R.render_monograph_pdf(slug)
+    assert out_sym is not None and out_sym[0] != b"%PDF-1.7\noutside-secret"
+    assert len(render_calls) == before_calls + 1
+    assert not sym_target.is_symlink()
+
+    link_dir = tmp_path / "link-cache-dir"
+    link_dir.symlink_to(cache_dir)
+    with monkeypatch.context() as mp:
+        mp.setenv("YI_WIKI12_PDF_CACHE_DIR", str(link_dir))
+        before_link_calls = len(render_calls)
+        R._cached_render_pdf.cache_clear()
+        out_link_dir = R.render_monograph_pdf(slug)
+    assert out_link_dir is not None and out_link_dir[0].startswith(b"%PDF-1.7\nrender-")
+    assert len(render_calls) == before_link_calls + 1
+
+    # 5. Lỗi read-only filesystem khi ghi disk cache vẫn trả PDF bình thường
+    ro_dir = tmp_path / "ro-cache-dir"
+
+    def _raise_erofs(*_args, **_kwargs):
+        raise OSError(errno.EROFS, "Read-only file system")
+
+    with monkeypatch.context() as mp:
+        mp.setenv("YI_WIKI12_PDF_CACHE_DIR", str(ro_dir))
+        mp.setattr(R, "_dir_sig", lambda _dir, _pat: (("ro.json", 1, 1),))
+        mp.setattr(tempfile, "mkstemp", _raise_erofs)
+        R._cached_render_pdf.cache_clear()
+        out_ro = R.render_monograph_pdf(slug)
+    assert out_ro is not None and out_ro[0].startswith(b"%PDF-1.7\nrender-")
+
+    # 6. Sai chủ sở hữu (st_uid != euid) hoặc quyền mở 0o755 không chmod được → bỏ qua disk cache an toàn
+    open_dir = tmp_path / "open-cache-dir"
+    open_dir.mkdir(mode=0o755)
+    os.chmod(open_dir, 0o755)
+    assert R._is_safe_cache_dir(open_dir) is False
+    with monkeypatch.context() as mp:
+        mp.setattr(os, "chmod", _raise_erofs)
+        assert R._ensure_pdf_cache_dir(open_dir) is False
+    real_lstat = os.lstat
+
+    def _foreign_lstat(path):
+        st = real_lstat(path)
+        return os.stat_result(
+            (st.st_mode, st.st_ino, st.st_dev, st.st_nlink, st.st_uid + 1, st.st_gid, st.st_size, st.st_atime, st.st_mtime, st.st_ctime)
+        )
+
+    with monkeypatch.context() as mp:
+        mp.setattr(os, "lstat", _foreign_lstat)
+        assert R._is_safe_cache_dir(cache_dir) is False
+        assert R._ensure_pdf_cache_dir(cache_dir) is False
+        assert R._read_pdf_disk_cache(cache_dir, slug, sig_v1) is None
+
+    # 7. Eviction giữ đúng trần MAX_DISK_CACHE_FILES, xóa file cũ nhất theo mtime và giữ nguyên .tmp-*
+    evict_dir = tmp_path / "evict-cache-dir"
+    evict_dir.mkdir(mode=0o700)
+    oldest = evict_dir / "old-1.pdf"
+    mid = evict_dir / "old-2.pdf"
+    newest = evict_dir / "old-3.pdf"
+    inflight_tmp = evict_dir / ".tmp-inflight.pdf"
+    inflight_tmp.write_bytes(b"%PDF-1.7\ntmp")
+    for idx, fpath in enumerate((oldest, mid, newest), start=1):
+        fpath.write_bytes(b"%PDF-1.7\nold")
+        os.utime(fpath, (1000 * idx, 1000 * idx))
+
+    with monkeypatch.context() as mp:
+        mp.setenv("YI_WIKI12_PDF_CACHE_DIR", str(evict_dir))
+        mp.setattr(R, "MAX_DISK_CACHE_FILES", 3)
+        mp.setattr(R, "_dir_sig", lambda _dir, _pat: (("evict.json", 4, 4),))
+        R._cached_render_pdf.cache_clear()
+        out_ev = R.render_monograph_pdf(slug)
+    assert out_ev is not None and out_ev[0].startswith(b"%PDF-")
+    remaining = sorted(p.name for p in evict_dir.glob("*.pdf") if not p.name.startswith(".tmp-"))
+    assert len(remaining) == 3
+    assert "old-1.pdf" not in remaining
+    assert "old-2.pdf" in remaining
+    assert "old-3.pdf" in remaining
+    assert R._pdf_cache_filename(slug, (("evict.json", 4, 4),)) in remaining
+    assert inflight_tmp.is_file()
+
+    # 8. Eviction theo trần MAX_DISK_CACHE_BYTES + không trừ bộ đếm nếu unlink thất bại OSError
+    bytes_dir = tmp_path / "bytes-cache-dir"
+    bytes_dir.mkdir(mode=0o700)
+    b1 = bytes_dir / "b-1.pdf"
+    b2 = bytes_dir / "b-2.pdf"
+    b3 = bytes_dir / "b-3.pdf"
+    for idx, fpath in enumerate((b1, b2, b3), start=1):
+        fpath.write_bytes(b"%PDF-" + b"x" * 95)  # 100 bytes each
+        os.utime(fpath, (2000 * idx, 2000 * idx))
+    real_unlink = Path.unlink
+
+    def _deny_first(self: Path, missing_ok: bool = False):
+        if self.name == "b-1.pdf":
+            raise PermissionError("cannot unlink b-1")
+        return real_unlink(self, missing_ok=missing_ok)
+
+    with monkeypatch.context() as mp:
+        mp.setattr(R, "MAX_DISK_CACHE_FILES", 10)
+        mp.setattr(R, "MAX_DISK_CACHE_BYTES", 150)
+        mp.setattr(Path, "unlink", _deny_first)
+        R._evict_pdf_disk_cache(bytes_dir)
+    # b-1 xóa thất bại nên không bị trừ khỏi remaining_bytes → b-2 và b-3 đều bị dọn để thử giảm về <= 150
+    assert b1.is_file()
+    assert not b2.exists()
+    assert not b3.exists()
+
+    # Khóa _PDF_TEMPLATE_VERSION phải nằm trong hash tên tệp cache
+    with monkeypatch.context() as mp:
+        key_v1 = R._pdf_cache_filename(slug, sig_v1)
+        mp.setattr(R, "_PDF_TEMPLATE_VERSION", "v2")
+        key_v2 = R._pdf_cache_filename(slug, sig_v1)
+    assert key_v1 != key_v2
+
+
+def test_pdf_font_config_singleton_va_fallback(monkeypatch: pytest.MonkeyPatch):
+    # Semaphore render phải tuần tự hóa 1 luồng để bảo vệ singleton FontConfiguration
+    assert R._PDF_RENDER_SEMAPHORE.acquire(blocking=False) is True
+    try:
+        assert R._PDF_RENDER_SEMAPHORE.acquire(blocking=False) is False
+    finally:
+        R._PDF_RENDER_SEMAPHORE.release()
+
+    created: list[object] = []
+
+    class _FakeFontConfig:
+        def __init__(self):
+            created.append(self)
+
+    fake_fonts_mod = types.SimpleNamespace(FontConfiguration=_FakeFontConfig)
+    fake_text_mod = types.SimpleNamespace(fonts=fake_fonts_mod)
+    monkeypatch.setitem(sys.modules, "weasyprint.text", fake_text_mod)
+    monkeypatch.setitem(sys.modules, "weasyprint.text.fonts", fake_fonts_mod)
+    monkeypatch.setattr(R, "_PDF_FONT_CONFIG", None)
+
+    fc1 = R._get_pdf_font_config()
+    fc2 = R._get_pdf_font_config()
+    assert fc1 is not None and fc1 is fc2
+    assert len(created) == 1
+
+    # Graceful fallback khi write_pdf không nhận tham số font_config
+    assert R._write_pdf_supports_font_config(lambda: b"%PDF-") is False
+    assert R._write_pdf_supports_font_config(lambda font_config=None: b"%PDF-") is True
+    assert R._write_pdf_supports_font_config(lambda **kwargs: b"%PDF-") is True
 
 
 def test_api_3_endpoints_moi_va_ma_loi(monkeypatch: pytest.MonkeyPatch):
