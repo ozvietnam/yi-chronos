@@ -3,7 +3,7 @@
   "pack_id": "pack_chiem_su_tq",
   "work_package_id": "W-STRATA-03",
   "axis_id": "TRUC_2_CHIEM_SU_TQ",
-  "title_vi": "Gói Chiêm Sự Trục t_query — Phủ 85/85 quy luật NGUYEN_VAN (Chu Dịch · Mai Hoa · Lục Hào · Kỳ Môn)",
+  "title_vi": "Gói Chiêm Sự Trục t_query — 89 thẻ phủ 83 quy luật NGUYEN_VAN duy nhất + 4 chuyên khảo sâu (16 chuyên khảo)",
   "epistemic_framing_vi": "Toàn bộ nội dung tuân theo chuẩn tham chiếu kinh nghiệm cổ nhân (ADR-0002/ADR-0048): trình bày như quan sát có xác suất đúng hoặc gần đúng, giữ trích dẫn nguyên văn PUBLIC-DOMAIN từ W01..W03, không dùng giọng phán định số phận/tiên tri, và giữ cô lập tuyệt đối từng trường phái.",
   "monographs": [
     {
@@ -2293,6 +2293,698 @@
           {
             "ancient": "Cấp tòng thần / Hoãn tòng môn",
             "modern": "Gấp ưu tiên chỉ huy, chậm ưu tiên quy trình"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "luc-hao-hoang-kim-sac-nhat-nguyet-de-cuong",
+      "kind": "PRINCIPLE",
+      "school": "luc_hao",
+      "title_vi": "Chuyên khảo sâu: Trục quy chiếu kép Nhật thần và Nguyệt kiến",
+      "title_zh": "黃金策・日辰月建總論",
+      "cts_urn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:548-582",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "日辰為六爻之主宰，喜其滅項以安劉。月建乃萬卦之提綱，豈可助桀而為虐。",
+      "summary_vi": "Nguyệt kiến giữ vai trò đề cương đánh giá thuận mùa/trái mùa của toàn quẻ; Nhật thần là biến điều khiển tức thời có quyền xung khai chỗ kẹt và chế hào quá mạnh. (Chuyên khảo sâu 12 tầng mở rộng từ quy luật gốc `rule-lh-02` — W02, PUBLIC-DOMAIN).",
+      "source_note_vi": "Chép nguyên văn từ nguồn PUBLIC-DOMAIN (W02 `rule-lh-02`, giữ nguyên offset CTS URN).",
+      "author_context": {
+        "era_vi": "Minh (phép Kinh Phòng Nạp Giáp)",
+        "authors_vi": "Lưu Bá Ôn (truyền bản Hoàng Kim Sách)",
+        "foundational_axioms_vi": "Khi chấm độ mạnh yếu nền tảng và thời điểm phát tác của từng hào trong quẻ.",
+        "polemical_target_vi": "Chống lối đọc rời rạc từng ký hiệu tách khỏi điều kiện biên và trục quy chiếu gốc."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "日辰",
+          "han_thuong": "當日干支",
+          "viet_han_viet": "Nhật Thần",
+          "viet_giai_nghia": "Can chi ngày gieo quẻ, tác động xung–hợp–sinh–khắc xuyên suốt 6 hào."
+        },
+        {
+          "han_co": "月建",
+          "han_thuong": "節氣月支",
+          "viet_han_viet": "Nguyệt Kiến",
+          "viet_giai_nghia": "Chi tháng theo tiết khí, nắm quyền lực vượng–tướng–hưu–tù–tử."
+        },
+        {
+          "han_co": "提綱",
+          "han_thuong": "總綱",
+          "viet_han_viet": "Đề Cương",
+          "viet_giai_nghia": "Khung tiêu chuẩn nền trước khi cân chi tiết từng hào."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "日辰為六爻之主宰，喜其滅項以安劉。",
+          "implicit_premise_vi": "Cổ văn nén hai vế đối ứng thành một mệnh đề ngắn gọn để dễ nhớ.",
+          "modern_meaning_vi": "Nguyệt kiến giữ vai trò đề cương đánh giá thuận mùa/trái mùa của toàn quẻ; Nhật thần là biến điều khiển tức thời có quyền xung khai chỗ kẹt và chế hào quá mạnh."
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "月建乃萬卦之提綱，豈可助桀而為虐。",
+          "implicit_premise_vi": "Biên ngoại lệ khóa rõ giới hạn áp dụng.",
+          "modern_meaning_vi": "Dù Nguyệt kiến rất mạnh, nếu sinh trợ cho yếu tố gây hại (trợ Kỵ) vẫn phải đánh giá là rủi ro tăng chứ không mù quáng coi là tốt."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Kinh nghiệm quan sát cổ nhân có xác suất tham chiếu (ADR-0002/ADR-0048); giữ cô lập trường phái, không trộn danh pháp môn khác và không phán định định mệnh.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-card-tq-lh-hoang-kim-sac-nhat-nguyet-q1",
+          "claim_type": "QUESTION",
+          "school": "luc_hao",
+          "statement_vi": "Cơ chế và giới hạn của nguyên lý «Trục quy chiếu kép Nhật thần và Nguyệt kiến» là gì?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-card-tq-lh-hoang-kim-sac-nhat-nguyet-c1",
+          "claim_type": "CLAIM",
+          "school": "luc_hao",
+          "statement_vi": "Nguyệt kiến giữ vai trò đề cương đánh giá thuận mùa/trái mùa của toàn quẻ; Nhật thần là biến điều khiển tức thời có quyền xung khai chỗ kẹt và chế hào quá mạnh.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-card-tq-lh-hoang-kim-sac-nhat-nguyet-e1",
+          "claim_type": "EVIDENCE",
+          "school": "luc_hao",
+          "statement_vi": "Trích nguyên văn `rule-lh-02` (W02).",
+          "source_urn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:548-582",
+          "source_quote_zh": "日辰為六爻之主宰，喜其滅項以安劉。月建乃萬卦之提綱，豈可助桀而為虐。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-card-tq-lh-hoang-kim-sac-nhat-nguyet-ctr1",
+          "claim_type": "COUNTER",
+          "school": "luc_hao",
+          "statement_vi": "Áp máy móc bỏ qua bối cảnh thực tế sẽ làm méo kết quả tham chiếu.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-card-tq-lh-hoang-kim-sac-nhat-nguyet-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "luc_hao",
+          "statement_vi": "Dù Nguyệt kiến rất mạnh, nếu sinh trợ cho yếu tố gây hại (trợ Kỵ) vẫn phải đánh giá là rủi ro tăng chứ không mù quáng coi là tốt.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-card-tq-lh-hoang-kim-sac-nhat-nguyet-e1",
+          "to_claim_id": "clm-card-tq-lh-hoang-kim-sac-nhat-nguyet-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn cổ thư nâng đỡ nhận định chính."
+        },
+        {
+          "from_claim_id": "clm-card-tq-lh-hoang-kim-sac-nhat-nguyet-c1",
+          "to_claim_id": "clm-card-tq-lh-hoang-kim-sac-nhat-nguyet-q1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Trả lời nhánh cơ chế chuẩn."
+        },
+        {
+          "from_claim_id": "clm-card-tq-lh-hoang-kim-sac-nhat-nguyet-ctr1",
+          "to_claim_id": "clm-card-tq-lh-hoang-kim-sac-nhat-nguyet-c1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Nhắc giới hạn bối cảnh."
+        },
+        {
+          "from_claim_id": "clm-card-tq-lh-hoang-kim-sac-nhat-nguyet-rev1",
+          "to_claim_id": "clm-card-tq-lh-hoang-kim-sac-nhat-nguyet-c1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Khóa biên ngoại lệ."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "BALANCE_FULCRUM",
+        "title_vi": "Trục kép Nhật Thần – Nguyệt Kiến trong Lục Hào",
+        "source_image_vi": "W02 · rule-lh-02 · PUBLIC-DOMAIN",
+        "nodes": [
+          {
+            "label_vi": "Nguyệt Kiến",
+            "role": "đề cương mùa"
+          },
+          {
+            "label_vi": "Nhật Thần",
+            "role": "chủ tể ngày"
+          },
+          {
+            "label_vi": "Hào Thế/Dụng",
+            "role": "cân vượng suy"
+          },
+          {
+            "label_vi": "Biến / Phục",
+            "role": "xét cực biên"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "chuyển pha"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "chuyển pha"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "chuyển pha"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient_symbol": "日辰",
+            "modern_equivalent": "Can chi ngày gieo quẻ, tác động xung–hợp–sinh–khắc xuyên suốt 6 hào."
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "mai-hoa-dich-so-the-dung-tien-ich-hao-ton",
+      "kind": "PRINCIPLE",
+      "school": "mai_hoa",
+      "title_vi": "Chuyên khảo sâu: Chiều Dụng sinh Thể (DUNG_SINH_THE): ngoại cảnh bồi đắp chủ thể tạo tiến ích",
+      "title_zh": "梅花易數・體用生剋辨",
+      "cts_urn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:3052-3072",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%BA%8C",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "體生用，有耗失之患；用生體，有進益之喜。",
+      "summary_vi": "Nguồn lực, cơ hội hoặc sự hỗ trợ từ bên ngoài chảy thuận về phía chủ thể, giúp việc triển khai trôi chảy và mang lại phần tăng thêm rõ rệt. (Chuyên khảo sâu 12 tầng mở rộng từ quy luật gốc `rule-dich-01` — W01, PUBLIC-DOMAIN).",
+      "source_note_vi": "Chép nguyên văn từ nguồn PUBLIC-DOMAIN (W01 `rule-dich-01`, giữ nguyên offset CTS URN).",
+      "author_context": {
+        "era_vi": "Bắc Tống (truyền bản Thiệu Ung)",
+        "authors_vi": "Thiệu Ung (Mai Hoa Dịch Số)",
+        "foundational_axioms_vi": "Quẻ Dụng (mang hào động) có ngũ hành tương sinh cho quẻ Thể (chủ thể tĩnh), không bị Hỗ quái hay Biến quái khắc phá ngược.",
+        "polemical_target_vi": "Chống lối đọc rời rạc từng ký hiệu tách khỏi điều kiện biên và trục quy chiếu gốc."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "體卦",
+          "han_thuong": "主體",
+          "viet_han_viet": "Thể Quái",
+          "viet_giai_nghia": "Quái không có hào động, đại diện cho chủ thể đang xét."
+        },
+        {
+          "han_co": "用卦",
+          "han_thuong": "客體/環境",
+          "viet_han_viet": "Dụng Quái",
+          "viet_giai_nghia": "Quái có hào động, đại diện cho hoàn cảnh và tác nhân bên ngoài."
+        },
+        {
+          "han_co": "進益",
+          "han_thuong": "增益",
+          "viet_han_viet": "Tiến Ích",
+          "viet_giai_nghia": "Chiều Dụng sinh Thể: bối cảnh ngoài bồi đắp nguồn lực cho chủ thể."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "體生用，有耗失之患；",
+          "implicit_premise_vi": "Cổ văn nén hai vế đối ứng thành một mệnh đề ngắn gọn để dễ nhớ.",
+          "modern_meaning_vi": "Nguồn lực, cơ hội hoặc sự hỗ trợ từ bên ngoài chảy thuận về phía chủ thể, giúp việc triển khai trôi chảy và mang lại phần tăng thêm rõ rệt."
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "用生體，有進益之喜。",
+          "implicit_premise_vi": "Biên ngoại lệ khóa rõ giới hạn áp dụng.",
+          "modern_meaning_vi": "Nếu Biến quái cuối cùng đổi sang khắc Thể hoặc ngoại ứng hiện trường mang lực khắc mạnh (chân khắc), thuận lợi ban đầu sẽ suy giảm về cuối kỳ."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Kinh nghiệm quan sát cổ nhân có xác suất tham chiếu (ADR-0002/ADR-0048); giữ cô lập trường phái, không trộn danh pháp môn khác và không phán định định mệnh.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-card-tq-mh-the-dung-tien-ich-q1",
+          "claim_type": "QUESTION",
+          "school": "mai_hoa",
+          "statement_vi": "Cơ chế và giới hạn của nguyên lý «Chiều Dụng sinh Thể (DUNG_SINH_THE): ngoại cảnh bồi đắp chủ thể tạo tiến ích» là gì?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-card-tq-mh-the-dung-tien-ich-c1",
+          "claim_type": "CLAIM",
+          "school": "mai_hoa",
+          "statement_vi": "Nguồn lực, cơ hội hoặc sự hỗ trợ từ bên ngoài chảy thuận về phía chủ thể, giúp việc triển khai trôi chảy và mang lại phần tăng thêm rõ rệt.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-card-tq-mh-the-dung-tien-ich-e1",
+          "claim_type": "EVIDENCE",
+          "school": "mai_hoa",
+          "statement_vi": "Trích nguyên văn `rule-dich-01` (W01).",
+          "source_urn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:3052-3072",
+          "source_quote_zh": "體生用，有耗失之患；用生體，有進益之喜。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-card-tq-mh-the-dung-tien-ich-ctr1",
+          "claim_type": "COUNTER",
+          "school": "mai_hoa",
+          "statement_vi": "Áp máy móc bỏ qua bối cảnh thực tế sẽ làm méo kết quả tham chiếu.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-card-tq-mh-the-dung-tien-ich-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "mai_hoa",
+          "statement_vi": "Nếu Biến quái cuối cùng đổi sang khắc Thể hoặc ngoại ứng hiện trường mang lực khắc mạnh (chân khắc), thuận lợi ban đầu sẽ suy giảm về cuối kỳ.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-card-tq-mh-the-dung-tien-ich-e1",
+          "to_claim_id": "clm-card-tq-mh-the-dung-tien-ich-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn cổ thư nâng đỡ nhận định chính."
+        },
+        {
+          "from_claim_id": "clm-card-tq-mh-the-dung-tien-ich-c1",
+          "to_claim_id": "clm-card-tq-mh-the-dung-tien-ich-q1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Trả lời nhánh cơ chế chuẩn."
+        },
+        {
+          "from_claim_id": "clm-card-tq-mh-the-dung-tien-ich-ctr1",
+          "to_claim_id": "clm-card-tq-mh-the-dung-tien-ich-c1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Nhắc giới hạn bối cảnh."
+        },
+        {
+          "from_claim_id": "clm-card-tq-mh-the-dung-tien-ich-rev1",
+          "to_claim_id": "clm-card-tq-mh-the-dung-tien-ich-c1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Khóa biên ngoại lệ."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "FORCE_VECTOR_FIELD",
+        "title_vi": "Đồ hình đối xứng Dụng sinh Thể vs Thể sinh Dụng",
+        "source_image_vi": "W01 · rule-dich-01 · PUBLIC-DOMAIN",
+        "nodes": [
+          {
+            "label_vi": "Quái Thể",
+            "role": "chủ thể"
+          },
+          {
+            "label_vi": "Quái Dụng",
+            "role": "ngoại cảnh"
+          },
+          {
+            "label_vi": "Hào động",
+            "role": "điểm chuyển"
+          },
+          {
+            "label_vi": "Quẻ biến",
+            "role": "xu thế sau"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "chuyển pha"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "chuyển pha"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "chuyển pha"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient_symbol": "體卦",
+            "modern_equivalent": "Quái không có hào động, đại diện cho chủ thể đang xét."
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "ky-mon-don-giap-an-truc-luc-nghi-sieu-than",
+      "kind": "PRINCIPLE",
+      "school": "ky_mon",
+      "title_vi": "Chuyên khảo sâu: Ẩn trục chỉ huy dưới cấu trúc chịu tải để tránh lộ diện",
+      "title_zh": "奇門遁甲統宗・隱於六儀",
+      "cts_urn": "urn:yi:wikisource:ky-mon-don-giap-co:p2:9-44",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E7%B5%B1%E5%AE%97",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_KHAC",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "遁甲为兵而设，为阴象，为诡道，故取诸遁，谓其遁于六仪之下而不见其形也。",
+      "summary_vi": "Giáp (trục chính) dễ chịu xung lực trực tiếp nên được ẩn vào Lục nghi và bảo vệ bởi Tam kỳ (Ất hợp bên trong, Bính Đinh điều tiết bên ngoài). (Chuyên khảo sâu 12 tầng mở rộng từ quy luật gốc `rule-km-01` — W02, PUBLIC-DOMAIN).",
+      "source_note_vi": "Chép nguyên văn từ nguồn PUBLIC-DOMAIN (W02 `rule-km-01`, giữ nguyên offset CTS URN).",
+      "author_context": {
+        "era_vi": "Minh – Thanh (Kỳ Môn Chuyển Bàn)",
+        "authors_vi": "Kỳ Môn Độn Giáp Thống Tông",
+        "foundational_axioms_vi": "Khi thiết kế hệ thống phối trí hoặc kế hoạch đối diện áp lực cạnh tranh trực diện.",
+        "polemical_target_vi": "Chống lối đọc rời rạc từng ký hiệu tách khỏi điều kiện biên và trục quy chiếu gốc."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "遁甲",
+          "han_thuong": "隱藏主軸",
+          "viet_han_viet": "Độn Giáp",
+          "viet_giai_nghia": "Ẩn đầu mối Giáp dưới sáu nghi Mậu–Kỷ–Canh–Tân–Nhâm–Quý."
+        },
+        {
+          "han_co": "六儀",
+          "han_thuong": "承載序列",
+          "viet_han_viet": "Lục Nghi",
+          "viet_giai_nghia": "Sáu Thiên Can mang vai trò che chở và dẫn khí trên 9 cung."
+        },
+        {
+          "han_co": "詭道",
+          "han_thuong": "變通策略",
+          "viet_han_viet": "Quỷ Đạo",
+          "viet_giai_nghia": "Tư duy linh hoạt, ẩn thế chủ lực trong hoàn cảnh biến động."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "遁甲为兵而设，为阴象，为诡道，",
+          "implicit_premise_vi": "Cổ văn nén hai vế đối ứng thành một mệnh đề ngắn gọn để dễ nhớ.",
+          "modern_meaning_vi": "Giáp (trục chính) dễ chịu xung lực trực tiếp nên được ẩn vào Lục nghi và bảo vệ bởi Tam kỳ (Ất hợp bên trong, Bính Đinh điều tiết bên ngoài)."
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "谓其遁于六仪之下而不见其形也。",
+          "implicit_premise_vi": "Biên ngoại lệ khóa rõ giới hạn áp dụng.",
+          "modern_meaning_vi": "Nếu mất cân đối giữa che giấu và phối hợp (ví dụ rơi vào Cách bột rối trật tự), cơ chế bảo vệ trở nên vô hiệu."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Kinh nghiệm quan sát cổ nhân có xác suất tham chiếu (ADR-0002/ADR-0048); giữ cô lập trường phái, không trộn danh pháp môn khác và không phán định định mệnh.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-card-tq-km-an-truc-luc-nghi-q1",
+          "claim_type": "QUESTION",
+          "school": "ky_mon",
+          "statement_vi": "Cơ chế và giới hạn của nguyên lý «Ẩn trục chỉ huy dưới cấu trúc chịu tải để tránh lộ diện» là gì?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-card-tq-km-an-truc-luc-nghi-c1",
+          "claim_type": "CLAIM",
+          "school": "ky_mon",
+          "statement_vi": "Giáp (trục chính) dễ chịu xung lực trực tiếp nên được ẩn vào Lục nghi và bảo vệ bởi Tam kỳ (Ất hợp bên trong, Bính Đinh điều tiết bên ngoài).",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-card-tq-km-an-truc-luc-nghi-e1",
+          "claim_type": "EVIDENCE",
+          "school": "ky_mon",
+          "statement_vi": "Trích nguyên văn `rule-km-01` (W02).",
+          "source_urn": "urn:yi:wikisource:ky-mon-don-giap-co:p2:9-44",
+          "source_quote_zh": "遁甲为兵而设，为阴象，为诡道，故取诸遁，谓其遁于六仪之下而不见其形也。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-card-tq-km-an-truc-luc-nghi-ctr1",
+          "claim_type": "COUNTER",
+          "school": "ky_mon",
+          "statement_vi": "Áp máy móc bỏ qua bối cảnh thực tế sẽ làm méo kết quả tham chiếu.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-card-tq-km-an-truc-luc-nghi-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "ky_mon",
+          "statement_vi": "Nếu mất cân đối giữa che giấu và phối hợp (ví dụ rơi vào Cách bột rối trật tự), cơ chế bảo vệ trở nên vô hiệu.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-card-tq-km-an-truc-luc-nghi-e1",
+          "to_claim_id": "clm-card-tq-km-an-truc-luc-nghi-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn cổ thư nâng đỡ nhận định chính."
+        },
+        {
+          "from_claim_id": "clm-card-tq-km-an-truc-luc-nghi-c1",
+          "to_claim_id": "clm-card-tq-km-an-truc-luc-nghi-q1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Trả lời nhánh cơ chế chuẩn."
+        },
+        {
+          "from_claim_id": "clm-card-tq-km-an-truc-luc-nghi-ctr1",
+          "to_claim_id": "clm-card-tq-km-an-truc-luc-nghi-c1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Nhắc giới hạn bối cảnh."
+        },
+        {
+          "from_claim_id": "clm-card-tq-km-an-truc-luc-nghi-rev1",
+          "to_claim_id": "clm-card-tq-km-an-truc-luc-nghi-c1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Khóa biên ngoại lệ."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "CONTAINER_BOUNDARY",
+        "title_vi": "Cấu trúc ẩn trục Giáp dưới Lục Nghi trên Lạc Thư",
+        "source_image_vi": "W02 · rule-km-01 · PUBLIC-DOMAIN",
+        "nodes": [
+          {
+            "label_vi": "Tiết khí",
+            "role": "Định Dương/Âm độn"
+          },
+          {
+            "label_vi": "Tam Nguyên",
+            "role": "Thượng/Trung/Hạ"
+          },
+          {
+            "label_vi": "Lục Nghi",
+            "role": "ẩn Giáp bên dưới"
+          },
+          {
+            "label_vi": "Cửu Cung",
+            "role": "phối Môn/Tinh/Thần"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "chuyển pha"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "chuyển pha"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "chuyển pha"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient_symbol": "遁甲",
+            "modern_equivalent": "Ẩn đầu mối Giáp dưới sáu nghi Mậu–Kỷ–Canh–Tân–Nhâm–Quý."
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "chu-dich-can-que-nguyen-hanh-loi-trinh-luc-vi",
+      "kind": "PRINCIPLE",
+      "school": "chu_dich",
+      "title_vi": "Chuyên khảo sâu: Bền bỉ trung đạo qua đủ bốn đức Nguyên Hanh Lợi Trinh",
+      "title_zh": "周易・乾卦彖傳・六位時成",
+      "cts_urn": "urn:yi:wikisource:chu-dich-64-que:p2:144-178",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E4%B9%BE",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "大哉乾元，萬物資始，乃統天。雲行雨施，品物流形，大明終始，六位時成。",
+      "summary_vi": "Phải nối tiếp đủ bốn khâu: khởi nguồn thiện lành (Nguyên), vận hành thông suốt (Hanh), dung hòa lợi ích chung (Lợi) và kiên định kỷ luật gốc (Trinh) thì kết quả mới trụ vững. (Chuyên khảo sâu 12 tầng mở rộng từ quy luật gốc `rule-cd-01` — W02, PUBLIC-DOMAIN).",
+      "source_note_vi": "Chép nguyên văn từ nguồn PUBLIC-DOMAIN (W02 `rule-cd-01`, giữ nguyên offset CTS URN).",
+      "author_context": {
+        "era_vi": "Chu – Chiến Quốc (Thập Dực)",
+        "authors_vi": "Chu Dịch Thoán Truyện",
+        "foundational_axioms_vi": "Khi khởi dựng bất kỳ kế hoạch, tổ chức hay mục tiêu dài hạn nào ở giai đoạn đặt nền.",
+        "polemical_target_vi": "Chống lối đọc rời rạc từng ký hiệu tách khỏi điều kiện biên và trục quy chiếu gốc."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "乾元",
+          "han_thuong": "創始動力",
+          "viet_han_viet": "Càn Nguyên",
+          "viet_giai_nghia": "Động lực khởi nguyên vận hành trọn chu kỳ."
+        },
+        {
+          "han_co": "終始",
+          "han_thuong": "完整週期",
+          "viet_han_viet": "Chung Thủy",
+          "viet_giai_nghia": "Nắm rõ đầu–cuối để hành động đúng nhịp."
+        },
+        {
+          "han_co": "六位時成",
+          "han_thuong": "依位應時",
+          "viet_han_viet": "Lục Vị Thời Thành",
+          "viet_giai_nghia": "Sáu hào vị hoàn chỉnh lần lượt theo đúng thời điểm."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "大哉乾元，萬物資始，乃統天。",
+          "implicit_premise_vi": "Cổ văn nén hai vế đối ứng thành một mệnh đề ngắn gọn để dễ nhớ.",
+          "modern_meaning_vi": "Phải nối tiếp đủ bốn khâu: khởi nguồn thiện lành (Nguyên), vận hành thông suốt (Hanh), dung hòa lợi ích chung (Lợi) và kiên định kỷ luật gốc (Trinh) thì kết quả mới trụ vững."
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "雲行雨施，品物流形，大明終始，六位時成。",
+          "implicit_premise_vi": "Biên ngoại lệ khóa rõ giới hạn áp dụng.",
+          "modern_meaning_vi": "Nếu vọt lên đỉnh cực thịnh mà không chịu tiết chế (Kháng long hữu hối), sự dư đầy sẽ nhanh chóng chuyển thành áp lực suy giảm."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Kinh nghiệm quan sát cổ nhân có xác suất tham chiếu (ADR-0002/ADR-0048); giữ cô lập trường phái, không trộn danh pháp môn khác và không phán định định mệnh.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-card-tq-cd-nguyen-hanh-loi-trinh-q1",
+          "claim_type": "QUESTION",
+          "school": "chu_dich",
+          "statement_vi": "Cơ chế và giới hạn của nguyên lý «Bền bỉ trung đạo qua đủ bốn đức Nguyên Hanh Lợi Trinh» là gì?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-card-tq-cd-nguyen-hanh-loi-trinh-c1",
+          "claim_type": "CLAIM",
+          "school": "chu_dich",
+          "statement_vi": "Phải nối tiếp đủ bốn khâu: khởi nguồn thiện lành (Nguyên), vận hành thông suốt (Hanh), dung hòa lợi ích chung (Lợi) và kiên định kỷ luật gốc (Trinh) thì kết quả mới trụ vững.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-card-tq-cd-nguyen-hanh-loi-trinh-e1",
+          "claim_type": "EVIDENCE",
+          "school": "chu_dich",
+          "statement_vi": "Trích nguyên văn `rule-cd-01` (W02).",
+          "source_urn": "urn:yi:wikisource:chu-dich-64-que:p2:144-178",
+          "source_quote_zh": "大哉乾元，萬物資始，乃統天。雲行雨施，品物流形，大明終始，六位時成。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-card-tq-cd-nguyen-hanh-loi-trinh-ctr1",
+          "claim_type": "COUNTER",
+          "school": "chu_dich",
+          "statement_vi": "Áp máy móc bỏ qua bối cảnh thực tế sẽ làm méo kết quả tham chiếu.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-card-tq-cd-nguyen-hanh-loi-trinh-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "chu_dich",
+          "statement_vi": "Nếu vọt lên đỉnh cực thịnh mà không chịu tiết chế (Kháng long hữu hối), sự dư đầy sẽ nhanh chóng chuyển thành áp lực suy giảm.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-card-tq-cd-nguyen-hanh-loi-trinh-e1",
+          "to_claim_id": "clm-card-tq-cd-nguyen-hanh-loi-trinh-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn cổ thư nâng đỡ nhận định chính."
+        },
+        {
+          "from_claim_id": "clm-card-tq-cd-nguyen-hanh-loi-trinh-c1",
+          "to_claim_id": "clm-card-tq-cd-nguyen-hanh-loi-trinh-q1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Trả lời nhánh cơ chế chuẩn."
+        },
+        {
+          "from_claim_id": "clm-card-tq-cd-nguyen-hanh-loi-trinh-ctr1",
+          "to_claim_id": "clm-card-tq-cd-nguyen-hanh-loi-trinh-c1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Nhắc giới hạn bối cảnh."
+        },
+        {
+          "from_claim_id": "clm-card-tq-cd-nguyen-hanh-loi-trinh-rev1",
+          "to_claim_id": "clm-card-tq-cd-nguyen-hanh-loi-trinh-c1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Khóa biên ngoại lệ."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "PHASE_WAVE_12",
+        "title_vi": "Chu trình 6 vị thời thành: Nguyên → Hanh → Lợi → Trinh",
+        "source_image_vi": "W02 · rule-cd-01 · PUBLIC-DOMAIN",
+        "nodes": [
+          {
+            "label_vi": "Nguyên",
+            "role": "khởi mầm"
+          },
+          {
+            "label_vi": "Hanh",
+            "role": "thông suốt"
+          },
+          {
+            "label_vi": "Lợi",
+            "role": "hài hòa"
+          },
+          {
+            "label_vi": "Trinh",
+            "role": "bền chính"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "chuyển pha"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "chuyển pha"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "chuyển pha"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient_symbol": "乾元",
+            "modern_equivalent": "Động lực khởi nguyên vận hành trọn chu kỳ."
           }
         ]
       },
@@ -7565,6 +8257,254 @@
             "school_active": true,
             "ap_dung_km_rule_km_15": true,
             "ngoai_le_km_rule_km_15": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tq-lh-hoang-kim-sac-nhat-nguyet",
+      "monograph_slug": "luc-hao-hoang-kim-sac-nhat-nguyet-de-cuong",
+      "school": "luc_hao",
+      "source_rule_id": "rule-lh-02",
+      "source_wave": "W02",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%84%E9%87%91%E7%AD%96",
+      "source_quote_zh": "日辰為六爻之主宰，喜其滅項以安劉。月建乃萬卦之提綱，豈可助桀而為虐。",
+      "cts_urn": "urn:yi:wikisource:hoang-kim-sac-hoa-chau-lam:p1:548-582",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_lh_hoang_kim_sac_nhat_nguyet",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_lh_hoang_kim_sac_nhat_nguyet",
+        "value": true
+      },
+      "primary_statement_vi": "Nguyệt kiến giữ vai trò đề cương đánh giá thuận mùa/trái mùa của toàn quẻ; Nhật thần là biến điều khiển tức thời có quyền xung khai chỗ kẹt và chế hào quá mạnh.",
+      "reversed_statement_vi": "Ngoại lệ biên (rule-lh-02): Dù Nguyệt kiến rất mạnh, nếu sinh trợ cho yếu tố gây hại (trợ Kỵ) vẫn phải đánh giá là rủi ro tăng chứ không mù quáng coi là tốt.",
+      "why_root_vi": "Khi chấm độ mạnh yếu nền tảng và thời điểm phát tác của từng hào trong quẻ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "card-tq-lh-hoang-kim-sac-nhat-nguyet-chuan",
+          "label_vi": "Nhánh chuẩn",
+          "facts": {
+            "school_active": true,
+            "ap_dung_lh_hoang_kim_sac_nhat_nguyet": true,
+            "ngoai_le_lh_hoang_kim_sac_nhat_nguyet": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "card-tq-lh-hoang-kim-sac-nhat-nguyet-dao-chieu",
+          "label_vi": "Chạm biên ngoại lệ",
+          "facts": {
+            "school_active": true,
+            "ap_dung_lh_hoang_kim_sac_nhat_nguyet": true,
+            "ngoai_le_lh_hoang_kim_sac_nhat_nguyet": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tq-mh-the-dung-tien-ich",
+      "monograph_slug": "mai-hoa-dich-so-the-dung-tien-ich-hao-ton",
+      "school": "mai_hoa",
+      "source_rule_id": "rule-dich-01",
+      "source_wave": "W01",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%BA%8C",
+      "source_quote_zh": "體生用，有耗失之患；用生體，有進益之喜。",
+      "cts_urn": "urn:yi:wikisource:chu-dich-mai-hoa:p6:3052-3072",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_mh_the_dung_tien_ich",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_mh_the_dung_tien_ich",
+        "value": true
+      },
+      "primary_statement_vi": "Nguồn lực, cơ hội hoặc sự hỗ trợ từ bên ngoài chảy thuận về phía chủ thể, giúp việc triển khai trôi chảy và mang lại phần tăng thêm rõ rệt.",
+      "reversed_statement_vi": "Ngoại lệ biên (rule-dich-01): Nếu Biến quái cuối cùng đổi sang khắc Thể hoặc ngoại ứng hiện trường mang lực khắc mạnh (chân khắc), thuận lợi ban đầu sẽ suy giảm về cuối kỳ.",
+      "why_root_vi": "Quẻ Dụng (mang hào động) có ngũ hành tương sinh cho quẻ Thể (chủ thể tĩnh), không bị Hỗ quái hay Biến quái khắc phá ngược.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "card-tq-mh-the-dung-tien-ich-chuan",
+          "label_vi": "Nhánh chuẩn",
+          "facts": {
+            "school_active": true,
+            "ap_dung_mh_the_dung_tien_ich": true,
+            "ngoai_le_mh_the_dung_tien_ich": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "card-tq-mh-the-dung-tien-ich-dao-chieu",
+          "label_vi": "Chạm biên ngoại lệ",
+          "facts": {
+            "school_active": true,
+            "ap_dung_mh_the_dung_tien_ich": true,
+            "ngoai_le_mh_the_dung_tien_ich": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tq-km-an-truc-luc-nghi",
+      "monograph_slug": "ky-mon-don-giap-an-truc-luc-nghi-sieu-than",
+      "school": "ky_mon",
+      "source_rule_id": "rule-km-01",
+      "source_wave": "W02",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E7%B5%B1%E5%AE%97",
+      "source_quote_zh": "遁甲为兵而设，为阴象，为诡道，故取诸遁，谓其遁于六仪之下而不见其形也。",
+      "cts_urn": "urn:yi:wikisource:ky-mon-don-giap-co:p2:9-44",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_km_an_truc_luc_nghi",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_km_an_truc_luc_nghi",
+        "value": true
+      },
+      "primary_statement_vi": "Giáp (trục chính) dễ chịu xung lực trực tiếp nên được ẩn vào Lục nghi và bảo vệ bởi Tam kỳ (Ất hợp bên trong, Bính Đinh điều tiết bên ngoài).",
+      "reversed_statement_vi": "Ngoại lệ biên (rule-km-01): Nếu mất cân đối giữa che giấu và phối hợp (ví dụ rơi vào Cách bột rối trật tự), cơ chế bảo vệ trở nên vô hiệu.",
+      "why_root_vi": "Khi thiết kế hệ thống phối trí hoặc kế hoạch đối diện áp lực cạnh tranh trực diện.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "card-tq-km-an-truc-luc-nghi-chuan",
+          "label_vi": "Nhánh chuẩn",
+          "facts": {
+            "school_active": true,
+            "ap_dung_km_an_truc_luc_nghi": true,
+            "ngoai_le_km_an_truc_luc_nghi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "card-tq-km-an-truc-luc-nghi-dao-chieu",
+          "label_vi": "Chạm biên ngoại lệ",
+          "facts": {
+            "school_active": true,
+            "ap_dung_km_an_truc_luc_nghi": true,
+            "ngoai_le_km_an_truc_luc_nghi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tq-cd-nguyen-hanh-loi-trinh",
+      "monograph_slug": "chu-dich-can-que-nguyen-hanh-loi-trinh-luc-vi",
+      "school": "chu_dich",
+      "source_rule_id": "rule-cd-01",
+      "source_wave": "W02",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%2F%E4%B9%BE",
+      "source_quote_zh": "大哉乾元，萬物資始，乃統天。雲行雨施，品物流形，大明終始，六位時成。",
+      "cts_urn": "urn:yi:wikisource:chu-dich-64-que:p2:144-178",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_cd_nguyen_hanh_loi_trinh",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_cd_nguyen_hanh_loi_trinh",
+        "value": true
+      },
+      "primary_statement_vi": "Phải nối tiếp đủ bốn khâu: khởi nguồn thiện lành (Nguyên), vận hành thông suốt (Hanh), dung hòa lợi ích chung (Lợi) và kiên định kỷ luật gốc (Trinh) thì kết quả mới trụ vững.",
+      "reversed_statement_vi": "Ngoại lệ biên (rule-cd-01): Nếu vọt lên đỉnh cực thịnh mà không chịu tiết chế (Kháng long hữu hối), sự dư đầy sẽ nhanh chóng chuyển thành áp lực suy giảm.",
+      "why_root_vi": "Khi khởi dựng bất kỳ kế hoạch, tổ chức hay mục tiêu dài hạn nào ở giai đoạn đặt nền.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "card-tq-cd-nguyen-hanh-loi-trinh-chuan",
+          "label_vi": "Nhánh chuẩn",
+          "facts": {
+            "school_active": true,
+            "ap_dung_cd_nguyen_hanh_loi_trinh": true,
+            "ngoai_le_cd_nguyen_hanh_loi_trinh": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "card-tq-cd-nguyen-hanh-loi-trinh-dao-chieu",
+          "label_vi": "Chạm biên ngoại lệ",
+          "facts": {
+            "school_active": true,
+            "ap_dung_cd_nguyen_hanh_loi_trinh": true,
+            "ngoai_le_cd_nguyen_hanh_loi_trinh": true
           },
           "expect_reversed": true
         }

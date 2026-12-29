@@ -3,7 +3,7 @@
   "pack_id": "pack_bat_tu",
   "work_package_id": "W-STRATA-01",
   "axis_id": "TRUC_1_MENH_LY_T0",
-  "title_vi": "Gói Bát Tự (W-STRATA-01) — 21 Quy luật W01/W03 & Tổng hợp Thực chứng TN1–TN11",
+  "title_vi": "Gói Bát Tự (W-STRATA-01) — Đủ 22/22 Quy luật W01/W03 & Tổng hợp Thực chứng TN1–TN11",
   "monographs": [
     {
       "slug": "bat-tu-thuc-than-che-sat-va-kieu-doat-thuc",
@@ -3898,6 +3898,183 @@
         ]
       },
       "status": "published"
+    },
+    {
+      "slug": "bat-tu-nhat-chu-nguyet-lenh-trung-hoa",
+      "kind": "PRINCIPLE",
+      "school": "bat_tu",
+      "title_vi": "Lấy Nhật Chủ làm trung tâm, Nguyệt Lệnh làm Đề Cương và chuẩn Trung Hòa",
+      "title_zh": "淵海子平・中和之氣與月令提綱",
+      "cts_urn": "urn:yi:wikisource:tang-san-boc-dich:p25:11098-11133",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "盖人之命，宜得中和之气，太过与不及同；中和之气为福厚，偏党之剋为灾殃。",
+      "summary_vi": "Lấy Nhật can làm bản thể (Năm là gốc, Tháng là đề cương khí lệnh, Ngày là hoa, Giờ là quả phụ tá) và đo độ cân bằng ngũ hành quanh trục Trung Hòa: khí lực hài hòa thì vận hành thông suốt, thái quá hay bất cập lệch hẳn về một phía đều sinh điểm nghẽn và ma sát. (Kế thừa nguyên văn W01 `rule-tsuh-09`; tham chiếu kinh nghiệm cổ nhân theo ADR-0002).",
+      "source_note_vi": "Chép nguyên văn từ 淵海子平 (PUBLIC-DOMAIN, gói W01 `rule-tsuh-09`, giữ nguyên offset và CTS URN gốc).",
+      "author_context": {
+        "era_vi": "Tống – Minh (phép Tử Bình cổ điển)",
+        "authors_vi": "Từ Tử Bình · Từ Đại Thăng (soạn Uyên Hải Tử Bình)",
+        "foundational_axioms_vi": "Nguyệt lệnh giữ đề cương mùa sinh, Nhật Chủ làm trục quy chiếu; cân bằng Trung Hòa là chuẩn nền trước khi xét cách cục đặc biệt.",
+        "polemical_target_vi": "Tránh đọc cục bộ một chữ hoặc bỏ qua ngưỡng lật pha cực vượng vô căn."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "中和",
+          "han_thuong": "均衡 / 適度",
+          "viet_han_viet": "Trung Hòa",
+          "viet_giai_nghia": "Trạng thái ngũ hành không thái quá cũng không bất cập quanh điểm cân bằng."
+        },
+        {
+          "han_co": "提綱",
+          "han_thuong": "月令 / 主軸",
+          "viet_han_viet": "Đề Cương",
+          "viet_giai_nghia": "Trụ tháng nắm khí hậu mùa sinh, đóng vai trò hệ quy chiếu năng lượng nền."
+        },
+        {
+          "han_co": "偏黨",
+          "han_thuong": "過度集中",
+          "viet_han_viet": "Thiên Đảng",
+          "viet_giai_nghia": "Lực dồn lệch cực đoan về một phía, tạo ma sát hoặc đòi hỏi xét ngưỡng đảo chiều."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "太过与不及同",
+          "implicit_premise_vi": "Thái quá (dư quá) và bất cập (thiếu quá) đều đặt đối xứng ngoài vùng cân bằng.",
+          "modern_meaning_vi": "Cả hai đầu cực đoan đều làm tăng độ nhạy rủi ro so với cấu trúc điều hòa."
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "中和之气为福厚，偏党之剋为灾殃",
+          "implicit_premise_vi": "Vế sau nêu ngoại lệ thiên lệch mạnh đòi hỏi phân tách rõ chế hóa hay tòng thế.",
+          "modern_meaning_vi": "Dù Nguyệt lệnh nắm đề cương nhưng không được xét máy móc một góc mà phải phối hợp toàn cục bốn trụ và đại vận; trong trường hợp khí thế thiên lệch cực độ hoàn toàn vô căn có thể xét sang các cách cục đặc biệt như Tòng cách."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Là kinh nghiệm cổ nhân có xác suất (ADR-0002); không tự đổi dụng thần đã tính của máy chủ (ADR-0042) và không phán định số phận cứng.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-bt-tsuh-09-q1",
+          "claim_type": "QUESTION",
+          "school": "bat_tu",
+          "statement_vi": "Vì sao phải đặt Nhật Chủ quanh trục Nguyệt Lệnh và chuẩn Trung Hòa trước khi luận cách cục?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-bt-tsuh-09-c1",
+          "claim_type": "CLAIM",
+          "school": "bat_tu",
+          "statement_vi": "Lấy Nhật can làm bản thể (Năm là gốc, Tháng là đề cương khí lệnh, Ngày là hoa, Giờ là quả phụ tá) và đo độ cân bằng ngũ hành quanh trục Trung Hòa: khí lực hài hòa thì vận hành thông suốt, thái quá hay bất cập lệch hẳn về một phía đều sinh điểm nghẽn và ma sát.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-bt-tsuh-09-e1",
+          "claim_type": "EVIDENCE",
+          "school": "bat_tu",
+          "statement_vi": "Nguyên văn Uyên Hải Tử Bình (W01 `rule-tsuh-09`) ghi nhận trực tiếp nguyên lý Trung Hòa.",
+          "source_urn": "urn:yi:wikisource:tang-san-boc-dich:p25:11098-11133",
+          "source_quote_zh": "盖人之命，宜得中和之气，太过与不及同；中和之气为福厚，偏党之剋为灾殃。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-bt-tsuh-09-ctr1",
+          "claim_type": "COUNTER",
+          "school": "bat_tu",
+          "statement_vi": "Đọc cứng Nguyệt lệnh mà tách rời 3 trụ còn lại và đại vận sẽ gây sai lệch.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-bt-tsuh-09-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "bat_tu",
+          "statement_vi": "Dù Nguyệt lệnh nắm đề cương nhưng không được xét máy móc một góc mà phải phối hợp toàn cục bốn trụ và đại vận; trong trường hợp khí thế thiên lệch cực độ hoàn toàn vô căn có thể xét sang các cách cục đặc biệt như Tòng cách. Khi chạm biên cực vượng, KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-bt-tsuh-09-e1",
+          "to_claim_id": "clm-bt-tsuh-09-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Nguyên văn sách cổ nâng đỡ nguyên lý Trung Hòa."
+        },
+        {
+          "from_claim_id": "clm-bt-tsuh-09-c1",
+          "to_claim_id": "clm-bt-tsuh-09-q1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Trả lời nhánh cân bằng thông thường."
+        },
+        {
+          "from_claim_id": "clm-bt-tsuh-09-ctr1",
+          "to_claim_id": "clm-bt-tsuh-09-c1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Rào chắn chống đọc rời rạc từng trụ."
+        },
+        {
+          "from_claim_id": "clm-bt-tsuh-09-rev1",
+          "to_claim_id": "clm-bt-tsuh-09-c1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Đánh dấu vùng đảo chiều cực biên."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "BALANCE_FULCRUM",
+        "title_vi": "Trục Trung Hòa giữa Nguyệt Lệnh và bốn trụ",
+        "source_image_vi": "W01 · rule-tsuh-09 · Cân đòn quanh Nhật Chủ",
+        "nodes": [
+          {
+            "label_vi": "Nguyệt Lệnh",
+            "role": "khí hậu nền"
+          },
+          {
+            "label_vi": "Nhật Chủ",
+            "role": "trục quy chiếu"
+          },
+          {
+            "label_vi": "Trung Hòa",
+            "role": "vùng cân bằng"
+          },
+          {
+            "label_vi": "Thiên Đảng",
+            "role": "xét biên Tòng"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "đặt nền"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "giữ cân"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "kiểm cực biên"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient_symbol": "中和之气",
+            "modern_equivalent": "Vùng cân bằng quanh điểm giữa tránh cực đoan"
+          },
+          {
+            "ancient_symbol": "提纲",
+            "modern_equivalent": "Biến điều kiện mùa sinh / bối cảnh nền"
+          }
+        ]
+      },
+      "status": "published"
     }
   ],
   "rule_cards": [
@@ -3950,7 +4127,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-tsuh-10",
+      "source_wave": "W01",
+      "source_quote_zh": "食神制杀逢梟，不贫则夭。",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3"
     },
     {
       "card_id": "card-bat-tu-thuong-quan-kien-quan-thong-quan",
@@ -4003,7 +4184,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-tsuh-11",
+      "source_wave": "W01",
+      "source_quote_zh": "如遇伤官者，须见其财为妙；是财能生官也。",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3"
     },
     {
       "card_id": "card-bat-tu-tai-da-than-nhuoc",
@@ -4052,7 +4237,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-tsuh-12",
+      "source_wave": "W01",
+      "source_quote_zh": "财多身弱，正为富屋贫人。",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3"
     },
     {
       "card_id": "card-bat-tu-quan-an-tuong-sinh-tai-pha-an",
@@ -4102,7 +4291,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-tsuh-13",
+      "source_wave": "W01",
+      "source_quote_zh": "有官无印，即非真官；有印无官，反成其福。",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3"
     },
     {
       "card_id": "card-bat-tu-that-sat-che-vua-do-quan-sat-hon-tap",
@@ -4153,7 +4346,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-tsuh-14",
+      "source_wave": "W01",
+      "source_quote_zh": "七杀却宜制伏，亦不要制之太过；盖物极则反为祸矣！",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3"
     },
     {
       "card_id": "card-bat-tu-kien-loc-duong-nhan-dinh-huong",
@@ -4203,7 +4400,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-tsuh-15",
+      "source_wave": "W01",
+      "source_quote_zh": "建禄生提月，财官喜透天；不宜身再旺，惟喜茂财源。",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3"
     },
     {
       "card_id": "card-bat-tu-tam-menh-trung-hoa-vi-quy",
@@ -4252,7 +4453,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-bt-01",
+      "source_wave": "W03",
+      "source_quote_zh": "要以中和为贵。",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
     },
     {
       "card_id": "card-bat-tu-vong-12-cung-sinh-truong",
@@ -4301,7 +4506,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-bt-02",
+      "source_wave": "W03",
+      "source_quote_zh": "循环无端，周而复始，造物大体与人相似，循环十二宫亦若人世轮回也。",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
     },
     {
       "card_id": "card-bat-tu-mau-thin-mau-tuat-nguyen-hoi",
@@ -4350,7 +4559,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-bt-03",
+      "source_wave": "W03",
+      "source_quote_zh": "戊辰、戊戌不为冲，土得正位，干守元会也。",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%80"
     },
     {
       "card_id": "card-bat-tu-tam-hop-du-ba-mat-xich",
@@ -4399,7 +4612,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-bt-04",
+      "source_wave": "W03",
+      "source_quote_zh": "若三字缺一则化不成局，不可以三合化局论。",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
     },
     {
       "card_id": "card-bat-tu-kiep-sat-vong-than-ngoai-noi",
@@ -4448,7 +4665,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-bt-05",
+      "source_wave": "W03",
+      "source_quote_zh": "劫者，夺也，自外夺之之谓夺；亡者，失也，自内失之之谓亡。",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
     },
     {
       "card_id": "card-bat-tu-loc-qua-tac-nhan-dinh-cao",
@@ -4497,7 +4718,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-bt-06",
+      "source_wave": "W03",
+      "source_quote_zh": "禄过则刃生；功成当退不退则过，越其分如羊之在刃，言有伤也。",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
     },
     {
       "card_id": "card-bat-tu-khong-vong-hu-thuc",
@@ -4546,7 +4771,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-bt-07",
+      "source_wave": "W03",
+      "source_quote_zh": "然空而有实，亡而有存，所以未可便为凶论。",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
     },
     {
       "card_id": "card-bat-tu-tam-hinh-can-doi-luc",
@@ -4595,7 +4824,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-bt-08",
+      "source_wave": "W03",
+      "source_quote_zh": "可见三刑要相等，更带三奇、贵人、天德为吉。",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
     },
     {
       "card_id": "card-bat-tu-dai-van-tram-dung-chan",
@@ -4644,7 +4877,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-bt-09",
+      "source_wave": "W03",
+      "source_quote_zh": "夫运者，人生之传舍。",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
     },
     {
       "card_id": "card-bat-tu-tue-thuong-nhat-can",
@@ -4693,7 +4930,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-bt-10",
+      "source_wave": "W03",
+      "source_quote_zh": "岁伤日干，有祸必轻",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
     },
     {
       "card_id": "card-bat-tu-kim-du-he-thong-nang-do",
@@ -4742,7 +4983,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-bt-11",
+      "source_wave": "W03",
+      "source_quote_zh": "舆者，车也，金者，贵之义也，譬之君子居官得禄，须坐车以载之。",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%89"
     },
     {
       "card_id": "card-bat-tu-thai-nguyet-can-miao",
@@ -4791,7 +5036,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-bt-12",
+      "source_wave": "W03",
+      "source_quote_zh": "殊不思胎月是四柱之根苗，日时虽为紧，若不犯破胎月，",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
     },
     {
       "card_id": "card-bat-tu-tan-phap-vo-dan-kim-che",
@@ -4840,7 +5089,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-bt-13",
+      "source_wave": "W03",
+      "source_quote_zh": "则尽法无民，虽猛如虎狼，亦不能逞其技矣。",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%94"
     },
     {
       "card_id": "card-bat-tu-dao-thuc-phan-tich-qua-muc",
@@ -4890,7 +5143,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-bt-14",
+      "source_wave": "W03",
+      "source_quote_zh": "今甲见壬为倒食者，壬旺则克了丙火，丙被克去，不能生土，甲无财矣；",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E5%85%AD"
     },
     {
       "card_id": "card-bat-tu-tap-khi-kho-hon-hop",
@@ -4939,7 +5196,11 @@
           },
           "expect_reversed": true
         }
-      ]
+      ],
+      "source_rule_id": "rule-bt-15",
+      "source_wave": "W03",
+      "source_quote_zh": "此格喜透露冲刑，忌压伏，其余喜忌消详，与前正气财官印同。",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E5%85%AD"
     },
     {
       "card_id": "card-bat-tu-thuc-chung-tn1-tn11",
@@ -4985,6 +5246,57 @@
           "facts": {
             "audit_tn1_tn11_context": true,
             "birth_tz_1943_1975_south_or_shift_2h": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bat-tu-nhat-chu-nguyet-lenh-trung-hoa",
+      "monograph_slug": "bat-tu-nhat-chu-nguyet-lenh-trung-hoa",
+      "school": "bat_tu",
+      "source_rule_id": "rule-tsuh-09",
+      "source_wave": "W01",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3",
+      "source_quote_zh": "盖人之命，宜得中和之气，太过与不及同；中和之气为福厚，偏党之剋为灾殃。",
+      "cts_urn": "urn:yi:wikisource:tang-san-boc-dich:p25:11098-11133",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "tmth_balance_check",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "GTE",
+        "field": "self_party_pct",
+        "value": 80
+      },
+      "primary_statement_vi": "Lấy Nhật can làm bản thể (Năm là gốc, Tháng là đề cương khí lệnh, Ngày là hoa, Giờ là quả phụ tá) và đo độ cân bằng ngũ hành quanh trục Trung Hòa: khí lực hài hòa thì vận hành thông suốt, thái quá hay bất cập lệch hẳn về một phía đều sinh điểm nghẽn và ma sát.",
+      "reversed_statement_vi": "Dù Nguyệt lệnh nắm đề cương nhưng không được xét máy móc một góc mà phải phối hợp toàn cục bốn trụ và đại vận; trong trường hợp khí thế thiên lệch cực độ hoàn toàn vô căn có thể xét sang các cách cục đặc biệt như Tòng cách. Khi chạm biên cực vượng (>=80%), nêu song song hai nhà và KHÔNG tự ý đổi dụng thần đã tính của máy chủ (ADR-0042).",
+      "why_root_vi": "Trong hệ 5 pha bảo toàn quanh Nhật Chủ, cả thái quá và bất cập đều làm tăng độ lệch pha; chỉ khi cực đoan hẳn mới xét đổi mô hình.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "rule-tsuh-09-chuan",
+          "label_vi": "Vùng cân bằng (<80%)",
+          "facts": {
+            "tmth_balance_check": true,
+            "self_party_pct": 52
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "rule-tsuh-09-dao-chieu",
+          "label_vi": "Vùng cực vượng (>=80%)",
+          "facts": {
+            "tmth_balance_check": true,
+            "self_party_pct": 85
           },
           "expect_reversed": true
         }

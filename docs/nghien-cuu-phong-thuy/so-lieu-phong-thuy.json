@@ -1,0 +1,154 @@
+{
+  "elapsed_seconds": 0.02,
+  "lo_shu": {
+    "row_sums": [
+      15,
+      15,
+      15
+    ],
+    "col_sums": [
+      15,
+      15,
+      15
+    ],
+    "diag_sums": [
+      15,
+      15
+    ],
+    "magic_constant": 15,
+    "all_equal_15": true,
+    "determinant": 360,
+    "unique_normal_3x3_magic_squares_in_9_factorial": 8,
+    "van_anchors": {
+      "2024": {
+        "van": 9,
+        "nien_tinh": 3
+      },
+      "2025": {
+        "van": 9,
+        "nien_tinh": 2
+      },
+      "2026": {
+        "van": 9,
+        "nien_tinh": 1
+      },
+      "2027": {
+        "van": 9,
+        "nien_tinh": 9
+      }
+    }
+  },
+  "bat_trach_z2_cubed": {
+    "pairs_checked": 64,
+    "symmetry_errors": 0,
+    "all_quai_have_4_cat_4_hung": true,
+    "cat_counts_by_quai": {
+      "Càn": 4,
+      "Khôn": 4,
+      "Khảm": 4,
+      "Ly": 4,
+      "Chấn": 4,
+      "Tốn": 4,
+      "Cấn": 4,
+      "Đoài": 4
+    },
+    "base_rate_cat": 0.5
+  },
+  "la_ban_720_samples": {
+    "total": 720,
+    "counts": {
+      "chinh_huong": 408,
+      "kiem_huong": 256,
+      "dai_khong_vong": 56
+    },
+    "dai_khong_vong_rate": 0.0778,
+    "kiem_huong_rate": 0.3556
+  },
+  "building_physics": {
+    "hanoi_solstices": {
+      "ha_chi": {
+        "day_of_year": 172,
+        "declination_deg": 23.44,
+        "altitude_deg": 87.59,
+        "sun_side": "Bắc"
+      },
+      "dong_chi": {
+        "day_of_year": 355,
+        "declination_deg": -23.44,
+        "altitude_deg": 45.53,
+        "sun_side": "Nam"
+      },
+      "xuan_phan": {
+        "day_of_year": 79,
+        "declination_deg": -0.81,
+        "altitude_deg": 68.16,
+        "sun_side": "Nam"
+      }
+    },
+    "hcm_solstices": {
+      "ha_chi": {
+        "day_of_year": 172,
+        "declination_deg": 23.44,
+        "altitude_deg": 77.38,
+        "sun_side": "Bắc"
+      },
+      "dong_chi": {
+        "day_of_year": 355,
+        "declination_deg": -23.44,
+        "altitude_deg": 55.74,
+        "sun_side": "Nam"
+      }
+    },
+    "hanoi_climate_score_8_dirs": {
+      "0": 41.8,
+      "45": 36.4,
+      "90": 66.6,
+      "135": 90.0,
+      "180": 69.9,
+      "225": 15.4,
+      "270": 6.7,
+      "315": 33.4
+    },
+    "hcm_climate_score_8_dirs": {
+      "0": 52.2,
+      "45": 51.0,
+      "90": 76.9,
+      "135": 90.0,
+      "180": 69.9,
+      "225": 15.4,
+      "270": 6.7,
+      "315": 33.4
+    }
+  },
+  "trach_nhat_2026_365_days": {
+    "days": 365,
+    "hoang_dao_count": 182,
+    "hoang_dao_rate": 0.4986,
+    "any_ky_flag_count": 141,
+    "any_ky_flag_rate": 0.3863,
+    "flag_counts": {
+      "Tam Nương": 75,
+      "Nguyệt Kỵ": 38,
+      "Nguyệt Phá": 29,
+      "Dương Công Kỵ Nhật": 14
+    },
+    "tu_cat_vs_luu_y": {
+      "cat": 183,
+      "luu_y": 182
+    },
+    "truc_counts": {
+      "Bế": 33,
+      "Kiến": 30,
+      "Trừ": 30,
+      "Mãn": 31,
+      "Bình": 31,
+      "Định": 30,
+      "Chấp": 32,
+      "Phá": 29,
+      "Nguy": 30,
+      "Thành": 29,
+      "Thu": 29,
+      "Khai": 31
+    }
+  }
+}
