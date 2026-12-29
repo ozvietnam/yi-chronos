@@ -207,6 +207,7 @@ tests/test_tu_vi_cua_bai_luan.py
 tests/test_tu_vi_danh_muc.py
 tests/test_tu_vi_do_sang_hinh.py
 tests/test_tu_vi_dong_dang.py
+tests/test_tu_vi_dot_6_wrapper.py
 tests/test_tu_vi_goc_khi.py
 tests/test_tu_vi_goc_tu_hoa.py
 tests/test_tu_vi_khop_la.py

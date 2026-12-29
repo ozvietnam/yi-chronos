@@ -3,7 +3,7 @@
 
 Kiến trúc nhanh & bền (không bao giờ hit 429/timeout nặng):
 1. `query.wikidata.org/sparql` lấy pool ứng viên theo từng (nhóm nghề, khoảng thế kỷ) với `wdt:P569`/`wdt:P570`
-   (không dùng `FILTER NOT EXISTS` / subquery nặng trong SPARQL; lưu cache JSON tại `/tmp/wd_pool_cache/`).
+   (không dùng `FILTER NOT EXISTS` / subquery nặng trong SPARQL; lưu cache JSON tại thư mục tạm hệ điều hành).
 2. `www.wikidata.org/w/api.php?action=wbgetentities` (50 Q-ID/lượt, rất nhanh) để xác minh chính xác 100%:
    * `P569` có `precision == 11` & lịch Dương `Q1985727` (Gregorian)
    * `P106` tách bạch tuyệt đối 2 lĩnh vực (`van_nghe` vs `quan_chinh_khoa`)
@@ -18,6 +18,7 @@ Xuất: `docs/nghien-cuu-tu-vi/cohort-lich-su-600-wikidata.json`.
 from __future__ import annotations
 
 import json
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -29,7 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 EXISTING_100 = ROOT / "docs" / "nghien-cuu-tu-vi" / "cohort-lich-su-100-lien-vien.json"
 OUT_JSON = ROOT / "docs" / "nghien-cuu-tu-vi" / "cohort-lich-su-600-wikidata.json"
-CACHE_DIR = Path("/tmp/wd_pool_cache")
+CACHE_DIR = Path(tempfile.gettempdir()) / "wd_pool_cache"
 SPARQL_URL = "https://query.wikidata.org/sparql"
 WB_API_URL = "https://www.wikidata.org/w/api.php"
 UA = "yi-tu-vi-research/1.0 (https://github.com/ozvietnam/yi-chronos; empirical-cohort)"
