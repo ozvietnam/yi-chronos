@@ -153,7 +153,7 @@ function onConceptSelect(c) {
   flex-direction: column;
   height: 100%;
   min-height: 600px;
-  background: rgba(15, 23, 42, 0.3);
+  background: color-mix(in srgb, var(--read-han) 22%, transparent);
   border-radius: 8px;
 }
 
@@ -161,7 +161,7 @@ function onConceptSelect(c) {
   display: flex;
   gap: 1rem;
   padding: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--read-border);
   flex-wrap: wrap;
 }
 .stat-card {
@@ -179,7 +179,7 @@ function onConceptSelect(c) {
 }
 .stat-label {
   font-size: 0.7rem;
-  color: #94a3b8;
+  color: var(--read-link);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-top: 0.2rem;
@@ -189,19 +189,19 @@ function onConceptSelect(c) {
   flex: 1;
   min-width: 240px;
   padding: 0.75rem 1rem;
-  background: rgba(34, 197, 94, 0.08);
+  background: var(--read-note-bg);
   border-radius: 6px;
-  border-left: 3px solid #86efac;
+  border-left: 3px solid var(--read-jade);
 }
 .rc-label {
   font-size: 0.7rem;
-  color: #86efac;
+  color: var(--read-jade-soft);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 .rc-title {
   font-size: 0.95rem;
-  color: #f1f5f9;
+  color: var(--read-heading);
   margin: 0.2rem 0;
   font-weight: 600;
 }
@@ -213,23 +213,23 @@ function onConceptSelect(c) {
 }
 .school-chip {
   padding: 0.1rem 0.4rem;
-  background: rgba(34, 197, 94, 0.15);
-  color: #86efac;
+  background: var(--read-note-bg);
+  color: var(--read-jade-soft);
   border-radius: 3px;
 }
-.book-count { color: #94a3b8; }
+.book-count { color: var(--read-link); }
 
 .sub-tabs {
   display: flex;
   gap: 0.25rem;
   padding: 0.5rem 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--read-border);
 }
 .sub-tabs button {
   padding: 0.4rem 0.85rem;
   background: transparent;
   border: 1px solid transparent;
-  color: #94a3b8;
+  color: var(--read-link);
   border-radius: 4px;
   cursor: pointer;
   font-size: 0.85rem;
@@ -254,7 +254,7 @@ function onConceptSelect(c) {
   overflow: hidden;
 }
 .list-pane {
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid var(--read-border);
   padding: 1rem;
   overflow: hidden;
   display: flex;
@@ -273,16 +273,16 @@ function onConceptSelect(c) {
   padding: 1rem;
   overflow-y: auto;
 }
-.reading-view h3 { color: #e2e8f0; margin-top: 0; }
-.reading-view .hint { color: #94a3b8; font-size: 0.85rem; }
+.reading-view h3 { color: var(--read-text); margin-top: 0; }
+.reading-view .hint { color: var(--read-link); font-size: 0.85rem; }
 .reading-detail {
   margin-top: 1rem;
   padding: 1rem;
-  background: rgba(15, 23, 42, 0.5);
+  background: color-mix(in srgb, var(--read-han) 22%, transparent);
   border-radius: 6px;
 }
 .reading-detail h4 { color: var(--read-heading, #f3e6c8); }
-.reading-detail ul { color: #cbd5e1; line-height: 1.6; }
+.reading-detail ul { color: var(--read-link); line-height: 1.6; }
 .philosophy {
   margin-top: 1rem;
   padding: 0.5rem;
@@ -294,16 +294,16 @@ function onConceptSelect(c) {
 
 .loading, .error {
   padding: 1rem;
-  color: #94a3b8;
+  color: var(--read-link);
 }
-.error { color: #f87171; }
+.error { color: var(--read-vermilion-text); }
 
 @media (max-width: 800px) {
   .browse-view {
     grid-template-columns: 1fr;
   }
   .detail-pane {
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid var(--read-border);
   }
 }
 </style>

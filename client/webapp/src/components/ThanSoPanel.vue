@@ -251,7 +251,7 @@ const ARC = {
         <input v-model="form.name" type="text" placeholder="Nguyễn Văn An" autocomplete="off" />
       </label>
       <label class="ts-field ts-field-wide">
-        <span>Tên đang dùng <em class="ts-opt">tuỳ chọn · Minor</em></span>
+        <span>Tên đang dùng <em class="ts-opt">tùy chọn · tên thường gọi</em></span>
         <input v-model="form.currentName" type="text" placeholder="tên thường gọi (nếu khác)" autocomplete="off" />
       </label>
       <ActivePersonBar />
@@ -259,7 +259,7 @@ const ARC = {
         <span>Thứ tự tên</span>
         <select v-model="form.nameOrder">
           <option value="vn">Việt (Họ…Tên)</option>
-          <option value="western">Western (First…Last)</option>
+          <option value="western">Phương Tây (Tên…Họ)</option>
         </select>
       </label>
       <label class="ts-field">
@@ -916,9 +916,8 @@ const ARC = {
   padding: 1.1rem 1rem 1rem;
   border-radius: 12px;
   border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
-  background:
-    radial-gradient(ellipse 70% 80% at 12% 0%, rgba(232, 201, 90, 0.14), transparent 55%),
-    radial-gradient(ellipse 50% 60% at 100% 100%, rgba(91, 229, 211, 0.08), transparent 50%),
+  background: radial-gradient(ellipse 70% 80% at 12% 0%, var(--read-cite-bg), transparent 55%),
+    radial-gradient(ellipse 50% 60% at 100% 100%, var(--read-note-bg), transparent 50%),
     var(--ts-surface);
   overflow: hidden;
 }
@@ -1000,7 +999,7 @@ const ARC = {
   border-color: var(--border-accent, rgba(232, 201, 90, 0.35));
   box-shadow: 0 0 0 2px rgba(232, 201, 90, 0.12);
 }
-.ts-form select option { background: #0d1620; color: #e6eef5; }
+.ts-form select option { background: var(--read-surface); color: var(--read-text); }
 .ts-actions {
   grid-column: 1 / -1;
   display: flex;
@@ -1019,12 +1018,12 @@ const ARC = {
   transition: background 0.15s, border-color 0.15s, opacity 0.15s;
 }
 .ts-btn-primary {
-  border: 1px solid rgba(232, 201, 90, 0.45);
-  background: linear-gradient(180deg, rgba(232, 201, 90, 0.22), rgba(232, 201, 90, 0.1));
+  border: 1px solid var(--read-border-strong);
+  background: linear-gradient(180deg, var(--read-cite-bg), var(--read-cite-bg));
   color: var(--ts-gold-soft);
 }
 .ts-btn-primary:hover:not(:disabled) {
-  background: linear-gradient(180deg, rgba(232, 201, 90, 0.32), rgba(232, 201, 90, 0.16));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--read-han) 24%, transparent), var(--read-cite-bg));
 }
 .ts-btn-ghost {
   border: 1px solid var(--border-medium, rgba(255, 255, 255, 0.14));
@@ -1043,7 +1042,7 @@ const ARC = {
   padding: 0.55rem 0.75rem;
   border-radius: 6px;
   border-left: 3px solid var(--accent-red, #ff9080);
-  background: rgba(255, 144, 128, 0.08);
+  background: var(--read-vermilion-soft);
   color: var(--accent-red, #ff9080);
   font-size: 0.88rem;
 }
@@ -1081,7 +1080,7 @@ const ARC = {
   padding: 0.7rem 0.85rem;
   border-radius: 8px;
   border-left: 3px solid var(--ts-gold);
-  background: rgba(232, 201, 90, 0.06);
+  background: var(--read-cite-bg);
   font-size: 0.88rem;
   line-height: 1.5;
 }
@@ -1089,7 +1088,7 @@ const ARC = {
 .ts-note ul { margin: 0.4rem 0 0 1.1rem; padding: 0; }
 .ts-note-teal {
   border-left-color: var(--ts-teal);
-  background: rgba(91, 229, 211, 0.06);
+  background: var(--read-note-bg);
 }
 .ts-duality {
   margin-top: 0.45rem !important;
@@ -1106,9 +1105,8 @@ const ARC = {
   align-items: center;
   padding: 1.15rem 1.25rem;
   border-radius: 14px;
-  border: 1px solid rgba(232, 201, 90, 0.35);
-  background:
-    radial-gradient(circle at 8% 50%, rgba(232, 201, 90, 0.18), transparent 45%),
+  border: 1px solid var(--read-border);
+  background: radial-gradient(circle at 8% 50%, var(--read-cite-bg), transparent 45%),
     var(--ts-surface-strong);
   cursor: pointer;
   overflow: hidden;
@@ -1120,7 +1118,7 @@ const ARC = {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 .ts-hero:hover {
-  border-color: rgba(232, 201, 90, 0.55);
+  border-color: var(--read-border-strong);
   box-shadow: 0 0 28px rgba(232, 201, 90, 0.12);
 }
 .ts-hero-glow {
@@ -1128,7 +1126,7 @@ const ARC = {
   inset: -40% -20% auto auto;
   width: 55%;
   height: 140%;
-  background: radial-gradient(circle, rgba(91, 229, 211, 0.08), transparent 70%);
+  background: radial-gradient(circle, var(--read-note-bg), transparent 70%);
   pointer-events: none;
 }
 .ts-hero-num {
@@ -1236,8 +1234,8 @@ const ARC = {
 .ts-card-quiet .ts-num { font-size: 1.35rem; color: var(--ts-teal); }
 .ts-click { cursor: pointer; }
 .ts-card.ts-click:hover {
-  border-color: rgba(232, 201, 90, 0.4);
-  background: rgba(232, 201, 90, 0.06);
+  border-color: var(--read-border-strong);
+  background: var(--read-cite-bg);
   transform: translateY(-2px);
 }
 .ts-num {
@@ -1281,8 +1279,7 @@ const ARC = {
   padding: 0.95rem 1rem;
   border-radius: 12px;
   border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
-  background:
-    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(91, 229, 211, 0.07), transparent 55%),
+  background: radial-gradient(ellipse 80% 60% at 0% 0%, var(--read-note-bg), transparent 55%),
     var(--ts-surface);
 }
 .ts-plain-intro {
@@ -1302,7 +1299,7 @@ const ARC = {
   padding: 0.5rem 0.65rem;
   border-radius: 8px;
   border-left: 3px solid var(--accent-red, #ff9080);
-  background: rgba(255, 144, 128, 0.07);
+  background: var(--read-vermilion-soft);
   font-size: 0.84rem;
   line-height: 1.45;
   color: var(--text-secondary, rgba(230, 238, 245, 0.72));
@@ -1323,8 +1320,8 @@ const ARC = {
   margin-top: 0.85rem;
   padding: 0.7rem 0.8rem;
   border-radius: 8px;
-  border: 1px solid rgba(91, 229, 211, 0.28);
-  background: rgba(91, 229, 211, 0.07);
+  border: 1px solid color-mix(in srgb, var(--read-jade) 34%, transparent);
+  background: var(--read-note-bg);
 }
 .ts-plain-practice-k {
   display: block;
@@ -1346,8 +1343,8 @@ const ARC = {
 .ts-karmic-card {
   padding: 0.85rem 0.95rem;
   border-radius: 10px;
-  border: 1px solid rgba(255, 144, 128, 0.22);
-  background: rgba(255, 144, 128, 0.05);
+  border: 1px solid color-mix(in srgb, var(--read-vermilion) 36%, transparent);
+  background: var(--read-vermilion-soft);
 }
 .ts-karmic-head {
   display: flex;
@@ -1387,7 +1384,7 @@ const ARC = {
   padding: 0.85rem 1rem;
   border-radius: 10px;
   border: 1px solid var(--border-accent, rgba(232, 201, 90, 0.35));
-  background: rgba(232, 201, 90, 0.07);
+  background: var(--read-cite-bg);
 }
 .ts-glossary h4 {
   margin: 0.25rem 0 0.45rem;
@@ -1399,7 +1396,7 @@ const ARC = {
   padding: 0.5rem 0.65rem;
   border-radius: 8px;
   border-left: 3px solid var(--ts-teal);
-  background: rgba(91, 229, 211, 0.06);
+  background: var(--read-note-bg);
   font-size: 0.88rem !important;
   line-height: 1.5 !important;
   color: var(--text-primary, #e6eef5) !important;
@@ -1549,7 +1546,7 @@ const ARC = {
 .ts-tables th,
 .ts-table-full th,
 .ts-compat-result th {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--read-overlay-subtle);
   color: var(--text-muted, rgba(230, 238, 245, 0.55));
   font-weight: 600;
   font-size: 0.72rem;
@@ -1572,10 +1569,10 @@ const ARC = {
   padding: 0.55rem 0.35rem;
   border-radius: 8px;
   border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--read-overlay-subtle);
 }
 .ts-cal-cell.ts-click:hover {
-  border-color: rgba(91, 229, 211, 0.4);
+  border-color: var(--read-jade);
 }
 .ts-cal-label {
   font-size: 0.68rem;
@@ -1611,7 +1608,7 @@ const ARC = {
   padding: 0.4rem 0.55rem;
   border-radius: 6px;
   border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--read-overlay-subtle);
   font-size: 0.82rem;
 }
 .timing-row small {
@@ -1666,16 +1663,16 @@ const ARC = {
   padding: 0.2rem 0.45rem;
   border-radius: 4px;
   font-size: 0.78rem;
-  background: rgba(91, 229, 211, 0.1);
+  background: var(--read-note-bg);
   color: var(--ts-teal);
-  border: 1px solid rgba(91, 229, 211, 0.2);
+  border: 1px solid color-mix(in srgb, var(--read-jade) 34%, transparent);
 }
 .ts-incl-cell.miss {
-  background: rgba(255, 144, 128, 0.08);
+  background: var(--read-vermilion-soft);
   color: var(--accent-red, #ff9080);
-  border-color: rgba(255, 144, 128, 0.2);
+  border-color: color-mix(in srgb, var(--read-vermilion) 36%, transparent);
 }
-.ts-incl-cell.above { font-weight: 700; background: rgba(91, 229, 211, 0.18); }
+.ts-incl-cell.above { font-weight: 700; background: var(--read-note-bg); }
 
 .ts-balliett { margin-top: 0.85rem; padding-top: 0.5rem; border-top: 1px solid var(--border-soft); }
 .ts-balliett-grid p { margin: 0.35rem 0; font-size: 0.86rem; line-height: 1.45; }
@@ -1690,13 +1687,13 @@ const ARC = {
   padding: 0.15rem 0.35rem;
   margin: 0.12rem;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--read-overlay-subtle);
   font-size: 0.85rem;
   border: 1px solid var(--border-soft);
 }
 .ts-letter.vowel {
-  background: rgba(91, 229, 211, 0.12);
-  border-color: rgba(91, 229, 211, 0.25);
+  background: var(--read-note-bg);
+  border-color: color-mix(in srgb, var(--read-jade) 34%, transparent);
   color: var(--ts-teal);
 }
 .ts-parts { margin-top: 0.55rem; font-size: 0.84rem; color: var(--text-secondary); }

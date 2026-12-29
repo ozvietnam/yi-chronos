@@ -147,26 +147,26 @@ async function toggle() {
 .vsl-toggle {
   width: 100%; display: flex; justify-content: space-between; align-items: center;
   gap: 10px; text-align: left; padding: 11px 14px; cursor: pointer;
-  background: var(--read-surface, rgba(255, 255, 255, 0.03));
-  border: 1px solid var(--read-border, rgba(230, 238, 245, 0.15));
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
   border-radius: 10px;
-  color: var(--read-text, rgba(230, 238, 245, 0.92));
+  color: var(--read-text);
   font-size: calc(14px * var(--reading-scale, 1)); font-weight: 600;
 }
-.vsl-toggle small { color: var(--read-text-faint, rgba(230, 238, 245, 0.55)); font-weight: 400; }
+.vsl-toggle small { color: var(--read-text-faint); font-weight: 400; }
 .vsl-body { padding: 12px 4px 4px; }
-.vsl-note, .vsl-error { color: var(--read-text-muted, rgba(230, 238, 245, 0.7)); font-size: calc(13px * var(--reading-scale, 1)); }
-.vsl-error { color: #f5a08c; }
+.vsl-note, .vsl-error { color: var(--read-text-dim); font-size: calc(13px * var(--reading-scale, 1)); }
+.vsl-error { color: var(--read-vermilion-text); }
 .vsl-disclaimer {
   margin: 0 0 10px; font-size: calc(12px * var(--reading-scale, 1)); line-height: 1.6;
-  color: var(--read-text-faint, rgba(230, 238, 245, 0.6)); font-style: italic;
-  border-left: 2px solid var(--read-border, rgba(230, 238, 245, 0.2)); padding-left: 9px;
+  color: var(--read-text-dim); font-style: italic;
+  border-left: 2px solid var(--read-border-strong); padding-left: 9px;
 }
 .vsl-search {
   width: 100%; box-sizing: border-box; padding: 8px 12px; margin-bottom: 10px;
-  background: var(--read-surface, rgba(255, 255, 255, 0.03));
-  border: 1px solid var(--read-border, rgba(230, 238, 245, 0.2)); border-radius: 8px;
-  color: var(--read-text, rgba(230, 238, 245, 0.92));
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border); border-radius: 8px;
+  color: var(--read-text);
   font-size: calc(13px * var(--reading-scale, 1));
 }
 .vsl-grid {
@@ -176,59 +176,59 @@ async function toggle() {
 .vsl-chip {
   display: inline-flex; align-items: baseline; gap: 4px; cursor: pointer;
   padding: 5px 10px; border-radius: 999px;
-  border: 1px solid var(--read-border, rgba(230, 238, 245, 0.2));
-  background: var(--read-surface, rgba(255, 255, 255, 0.02));
-  color: var(--read-text-dim, rgba(230, 238, 245, 0.82));
+  border: 1px solid var(--read-border);
+  background: var(--read-surface);
+  color: var(--read-text-soft);
   font-size: calc(12px * var(--reading-scale, 1));
 }
-.vsl-chip small { color: var(--read-text-faint, rgba(230, 238, 245, 0.45)); font-size: calc(10px * var(--reading-scale, 1)); }
+.vsl-chip small { color: var(--read-text-faint); font-size: calc(10px * var(--reading-scale, 1)); }
 .vsl-chip.active {
-  border-color: var(--read-accent, #7ec8e3); color: var(--read-accent, #7ec8e3);
-  background: var(--read-accent-bg, rgba(126, 200, 227, 0.12));
+  border-color: var(--read-rule); color: var(--read-han);
+  background: var(--read-cite-bg);
 }
 .vsl-detail {
-  border: 1px solid var(--read-border, rgba(230, 238, 245, 0.16));
+  border: 1px solid var(--read-border);
   border-radius: 10px; padding: 12px 14px;
-  background: var(--read-surface, rgba(255, 255, 255, 0.02));
+  background: var(--read-surface);
 }
 .vsl-detail h5 {
   margin: 0 0 10px; font-size: calc(15px * var(--reading-scale, 1)); font-weight: 700;
-  color: var(--read-text, rgba(230, 238, 245, 0.95)); display: flex; align-items: baseline; gap: 8px;
+  color: var(--read-heading); display: flex; align-items: baseline; gap: 8px;
 }
-.vsl-zh { color: var(--read-han, #e8c95a); font-weight: 500; font-size: calc(13px * var(--reading-scale, 1)); }
+.vsl-zh { color: var(--read-han); font-weight: 500; font-size: calc(13px * var(--reading-scale, 1)); }
 .vsl-detail h5 small {
   margin-left: auto; font-weight: 400;
-  font-size: calc(11px * var(--reading-scale, 1)); color: var(--read-text-faint, rgba(230, 238, 245, 0.5));
+  font-size: calc(11px * var(--reading-scale, 1)); color: var(--read-text-faint);
 }
 .vsl-sub {
   margin: 14px 0 4px; font-size: calc(11px * var(--reading-scale, 1)); font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.04em;
-  color: var(--read-accent, #7ec8e3);
+  color: var(--read-han);
 }
 .vsl-sub:first-of-type { margin-top: 0; }
 .vsl-cung-tag {
   display: inline-block; margin-right: 7px; padding: 1px 8px; border-radius: 999px;
   font-size: calc(10px * var(--reading-scale, 1)); font-weight: 600;
-  background: var(--read-accent-bg, rgba(126, 200, 227, 0.15));
-  color: var(--read-accent, #7ec8e3); vertical-align: middle;
+  background: var(--read-cite-bg);
+  color: var(--read-han); vertical-align: middle;
 }
 .vsl-item {
-  padding: 9px 0; border-top: 1px solid var(--read-border, rgba(230, 238, 245, 0.1));
+  padding: 9px 0; border-top: 1px solid var(--read-border);
 }
 .vsl-item:first-of-type { border-top: none; }
 .vsl-dich {
   margin: 0; font-size: calc(13px * var(--reading-scale, 1)); line-height: 1.65;
-  color: var(--read-text, rgba(230, 238, 245, 0.88));
+  color: var(--read-text);
 }
 .vsl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 5px; }
-.vsl-src { font-size: calc(11px * var(--reading-scale, 1)); color: var(--read-text-faint, rgba(230, 238, 245, 0.55)); }
+.vsl-src { font-size: calc(11px * var(--reading-scale, 1)); color: var(--read-text-dim); }
 .vsl-quote > summary {
   cursor: pointer; font-size: calc(11px * var(--reading-scale, 1));
-  color: var(--read-accent, #7ec8e3);
+  color: var(--read-link);
 }
 .vsl-quote p {
   margin: 5px 0 0; font-size: calc(12px * var(--reading-scale, 1)); line-height: 1.6;
-  color: var(--read-text-dim, rgba(230, 238, 245, 0.72));
-  padding-left: 9px; border-left: 2px solid var(--read-rule, rgba(232, 201, 90, 0.35));
+  color: var(--read-text-soft);
+  padding-left: 9px; border-left: 2px solid var(--read-rule);
 }
 </style>

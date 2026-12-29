@@ -1170,7 +1170,7 @@ onMounted(async () => {
 }
 
 .pw-back-btn:hover {
-  background: rgba(201, 161, 74, 0.14);
+  background: var(--read-cite-bg);
   border-color: var(--read-rule, #c9a14a);
 }
 
@@ -1236,7 +1236,7 @@ onMounted(async () => {
 
 .pw-stats { color: var(--read-text-dim); }
 .pw-loading { color: var(--read-han); }
-.pw-error { color: #ef4444; }
+.pw-error { color: var(--read-vermilion-text); }
 
 .pw-main {
   flex: 1;
@@ -1264,7 +1264,7 @@ onMounted(async () => {
 /* LEFT: Image with overlays */
 .pw-pane-image {
   padding: 0.5rem;
-  background: #1a2030;
+  background: var(--read-btn-grad);
 }
 
 .pw-image-container {
@@ -1325,7 +1325,7 @@ onMounted(async () => {
 .pw-line-box {
   position: absolute;
   border: 1px dashed var(--read-han);
-  background: rgba(251, 191, 36, 0.10);
+  background: var(--read-cite-bg);
   pointer-events: all;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -1333,12 +1333,12 @@ onMounted(async () => {
 }
 
 .pw-line-box:hover {
-  background: rgba(251, 191, 36, 0.25);
+  background: color-mix(in srgb, var(--read-han) 24%, transparent);
 }
 
 .pw-line-box.selected {
   border: 2px solid var(--read-han);
-  background: rgba(251, 191, 36, 0.30);
+  background: color-mix(in srgb, var(--read-han) 24%, transparent);
   z-index: 10;
 }
 
@@ -1364,7 +1364,7 @@ onMounted(async () => {
 
 .pw-region-card.active {
   border-left-color: var(--read-rule, #c9a14a);
-  background: rgba(201, 161, 74, 0.12);
+  background: var(--read-cite-bg);
 }
 
 .pw-region-head {
@@ -1431,7 +1431,7 @@ onMounted(async () => {
 }
 
 .pw-line-item.active {
-  background: rgba(201, 161, 74, 0.24);
+  background: var(--read-cite-bg);
   color: var(--read-heading, #f3e6c8);
 }
 
@@ -1528,7 +1528,7 @@ onMounted(async () => {
 }
 
 .pw-line-edit-num {
-  background: rgba(201, 161, 74, 0.24);
+  background: var(--read-cite-bg);
   color: var(--read-heading, #f3e6c8);
   padding: 0.1rem 0.45rem;
   border-radius: 3px;
@@ -1587,8 +1587,8 @@ onMounted(async () => {
 }
 
 .pw-save-btn {
-  background: linear-gradient(135deg, #c9a14a, #a67c2e);
-  color: #1c140a;
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg);
   border: none;
   padding: 0.35rem 0.85rem;
   border-radius: 3px;
@@ -1655,8 +1655,8 @@ onMounted(async () => {
 }
 
 .pw-redraw-btn {
-  background: linear-gradient(135deg, #ea580c, #dc2626);
-  color: white;
+  background: var(--read-vermilion);
+  color: #fffaf0;
   border: none;
   padding: 0.5rem 1.2rem;
   border-radius: 4px;
@@ -1669,7 +1669,7 @@ onMounted(async () => {
 .pw-redraw-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-  background: linear-gradient(135deg, #6b6154, #524a40);
+  background: linear-gradient(135deg, #6b6154, var(--read-surface-elevated));
 }
 
 .pw-redrawn-grid {
@@ -1713,7 +1713,7 @@ onMounted(async () => {
 .pw-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--read-surface);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1818,7 +1818,7 @@ onMounted(async () => {
 
 .pw-term-new {
   background: #064e3b;
-  border: 1px solid #047857;
+  border: 1px solid var(--read-jade);
   border-radius: 4px;
   padding: 0.5rem 0.65rem;
   margin-bottom: 0.85rem;
@@ -1873,19 +1873,19 @@ onMounted(async () => {
 
 .pw-term-result.success {
   background: #064e3b;
-  border: 1px solid #10b981;
+  border: 1px solid var(--read-jade);
   color: var(--read-green);
 }
 
 .pw-term-result.info {
-  background: #1e3a8a;
+  background: var(--read-btn-grad);
   border: 1px solid var(--hanh-thuy);
   color: var(--hanh-thuy);
 }
 
 .pw-term-result.error {
   background: #7f1d1d;
-  border: 1px solid #ef4444;
+  border: 1px solid var(--read-vermilion);
   color: var(--read-red);
 }
 
@@ -1918,7 +1918,7 @@ onMounted(async () => {
 
 .pw-modal-save {
   background: linear-gradient(135deg, #10b981, #059669);
-  color: #fff;
+  color: #fffaf0;
   font-weight: 600;
 }
 
@@ -1954,13 +1954,13 @@ onMounted(async () => {
 }
 
 .pw-view-toggle button:hover {
-  background: rgba(201, 161, 74, 0.14);
+  background: var(--read-cite-bg);
   color: var(--read-heading, #f3e6c8);
 }
 
 .pw-view-toggle button.active {
-  background: linear-gradient(135deg, #c9a14a, #a67c2e);
-  color: #1c140a;
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg);
   font-weight: 700;
 }
 
@@ -2098,7 +2098,7 @@ onMounted(async () => {
 }
 
 .pw-cmp-untranslated {
-  background: rgba(255, 215, 0, 0.15);
+  background: var(--read-cite-bg);
 }
 
 .pw-cmp-figure {
@@ -2110,7 +2110,7 @@ onMounted(async () => {
 .pw-cmp-figure-img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #ccc;
+  border: 1px solid var(--read-border);
   background: #fff;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
 }
@@ -2212,8 +2212,8 @@ onMounted(async () => {
 }
 
 .pw-auto-run-btn {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
-  color: #fff;
+  background: linear-gradient(135deg, var(--read-han), var(--read-han));
+  color: #fffaf0;
   border: none;
   padding: 0.5rem 1rem;
   border-radius: 4px;
@@ -2272,7 +2272,7 @@ onMounted(async () => {
 }
 
 .pw-stat-good {
-  border-color: #10b981;
+  border-color: var(--read-jade);
 }
 
 .pw-stat-good .pw-auto-stat-value {
@@ -2280,7 +2280,7 @@ onMounted(async () => {
 }
 
 .pw-stat-bad {
-  border-color: #ef4444;
+  border-color: var(--read-vermilion);
 }
 
 .pw-stat-bad .pw-auto-stat-value {
@@ -2288,7 +2288,7 @@ onMounted(async () => {
 }
 
 .pw-stat-warn {
-  border-color: #f59e0b;
+  border-color: var(--read-border-strong);
 }
 
 .pw-stat-warn .pw-auto-stat-value {
@@ -2329,15 +2329,15 @@ onMounted(async () => {
 }
 
 .pw-auto-table tr.pw-verdict-fit {
-  background: rgba(16, 185, 129, 0.05);
+  background: var(--read-note-bg);
 }
 
 .pw-auto-table tr.pw-verdict-review {
-  background: rgba(245, 158, 11, 0.05);
+  background: var(--read-cite-bg);
 }
 
 .pw-auto-table tr.pw-verdict-mismatch {
-  background: rgba(239, 68, 68, 0.08);
+  background: var(--read-vermilion-soft);
 }
 
 .pw-auto-table tr.pw-verdict-skip {
@@ -2387,7 +2387,7 @@ onMounted(async () => {
 .pw-auto-msg-err {
   font-size: 0.72rem;
   color: var(--read-red);
-  background: rgba(239, 68, 68, 0.1);
+  background: var(--read-vermilion-soft);
   padding: 0.2rem 0.4rem;
   border-radius: 2px;
   margin-bottom: 0.2rem;
@@ -2433,7 +2433,7 @@ onMounted(async () => {
 
 /* Paid-fallback UI */
 .pw-auto-paid {
-  border: 1px dashed #f59e0b;
+  border: 1px dashed var(--read-border-strong);
   border-radius: 4px;
   padding: 0.2rem 0.5rem;
 }
@@ -2471,8 +2471,8 @@ onMounted(async () => {
   justify-content: center;
   padding: 4rem 2rem;
   text-align: center;
-  background: linear-gradient(180deg, rgba(201, 161, 74, 0.05), rgba(201, 161, 74, 0.1));
-  border: 2px dashed rgba(201, 161, 74, 0.35);
+  background: linear-gradient(180deg, var(--read-cite-bg), var(--read-cite-bg));
+  border: 2px dashed var(--read-border);
   border-radius: 16px;
   margin: 2rem auto;
   max-width: 720px;
@@ -2526,8 +2526,8 @@ onMounted(async () => {
 .pw-back-btn-large {
   margin-top: 1.5rem;
   padding: 0.8rem 1.6rem;
-  background: linear-gradient(135deg, #c9a14a, #a67c2e);
-  color: #1c140a;
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg);
   border: none;
   border-radius: 10px;
   font-weight: 700;
@@ -2562,8 +2562,8 @@ onMounted(async () => {
 }
 
 .pw-prov-paid {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: #fff;
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg);
   padding: 1px 6px;
   border-radius: 3px;
   font-weight: 600;

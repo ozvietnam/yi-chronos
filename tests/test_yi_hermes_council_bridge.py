@@ -229,3 +229,32 @@ def test_api_yi_hermes_chat_routes_deep_question():
     session = load_session(response["council_root_id"])
     if session:
         _archive_session(session)
+
+
+def test_chat_route_to_council_without_hermes_binary_returns_200_suggest_council(monkeypatch, tmp_path):
+    """Trên Docker production không có binary Hermes cục bộ → phải trả 200 suggest_council=True, cấm HTTP 500."""
+    from fastapi.testclient import TestClient
+
+    from api.main import app
+    from engine.ai import kanban_council as kc
+
+    monkeypatch.setattr(kc, "HERMES_BIN", tmp_path / "missing-hermes-bin")
+    client = TestClient(app)
+    r = client.post(
+        "/api/yi-hermes/chat",
+        json={
+            "user_message": "Tóm tắt giúp tôi lá số đang xem",
+            "context": {
+                "active_person_name": "Nguyễn Minh Mẫu",
+                "active_person_birth": "1990-03-14T08:00:00",
+                "user_gender": "nữ",
+            },
+        },
+    )
+    assert r.status_code == 200
+    resp = r.json()["response"]
+    assert resp["intent"] == "route_to_council"
+    assert resp["suggest_council"] is True
+    assert "Nguyễn Minh Mẫu" in resp["content"]
+    assert "/api/ai/council/kanban" not in resp["content"]
+

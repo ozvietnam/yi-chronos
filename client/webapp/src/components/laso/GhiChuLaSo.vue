@@ -148,8 +148,8 @@ async function taiThienQuan() {
 .tq-archetype-block {
   margin: 18px 0;
   padding: 14px 16px;
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.06), var(--read-bg-soft));
-  border: 1px solid rgba(251, 191, 36, 0.3);
+  background: linear-gradient(135deg, var(--read-cite-bg), var(--read-bg-soft));
+  border: 1px solid var(--read-border-strong);
   border-radius: 8px;
 }
 .tq-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; flex-wrap: wrap; }
@@ -161,7 +161,7 @@ async function taiThienQuan() {
 .tq-summary {
   margin: 8px 0;
   padding: 10px 12px;
-  background: rgba(251, 191, 36, 0.08);
+  background: var(--read-cite-bg);
   border-left: 3px solid var(--read-han);
   border-radius: 0 4px 4px 0;
   font-size: 13px;
@@ -193,22 +193,22 @@ async function taiThienQuan() {
 .safety-block {
   margin: 18px 0;
   padding: 14px 16px;
-  background: linear-gradient(135deg, rgba(90, 176, 122, 0.05), var(--read-bg-soft));
-  border: 1px solid rgba(90, 176, 122, 0.3);
+  background: linear-gradient(135deg, var(--read-note-bg), var(--read-bg-soft));
+  border: 1px solid var(--read-border-strong);
   border-radius: 8px;
 }
 .sb-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
-.sb-head h4 { margin: 0; color: #88d39e; font-size: 14px; }
+.sb-head h4 { margin: 0; color: var(--read-green); font-size: 14px; }
 .sb-head small { font-size: 10.5px; color: var(--read-text-dim); font-style: italic; }
 .sb-pattern {
   margin: 10px 0;
   padding: 10px 12px;
   background: var(--read-overlay-subtle);
-  border-left: 3px solid #5ab07a;
+  border-left: 3px solid var(--read-jade);
   border-radius: 0 4px 4px 0;
 }
 .sb-pattern-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-.sb-pattern-head strong { color: var(--accent-gold-soft, #f5e6b1); font-size: 13px; }
+.sb-pattern-head strong { color: var(--read-heading); font-size: 13px; }
 .sb-pattern-head small { font-size: 10.5px; color: var(--read-text-dim); }
 .sb-gentle {
   margin: 6px 0;
@@ -239,7 +239,7 @@ async function taiThienQuan() {
 }
 .sb-source { margin-top: 6px; font-size: 11px; }
 .sb-source summary { cursor: pointer; color: var(--read-text-dim); }
-.sb-source em { color: #f5e6b1; display: block; margin: 4px 0; }
+.sb-source em { color: var(--read-han); display: block; margin: 4px 0; }
 .sb-source small { color: var(--read-text-dim); }
 .sb-paradigm {
   margin: 10px 0 0;
@@ -262,7 +262,7 @@ async function taiThienQuan() {
   border-radius: 8px;
 }
 .cs-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
-.cs-head h4 { margin: 0; font-size: 14px; color: var(--accent-gold-soft, #f5e6b1); }
+.cs-head h4 { margin: 0; font-size: 14px; color: var(--read-heading); }
 .cs-source { font-size: 10.5px; color: var(--read-text-dim); font-style: italic; }
 
 .cs-score-row { margin-bottom: 12px; }
@@ -273,15 +273,15 @@ async function taiThienQuan() {
   align-items: center;
   gap: 14px;
 }
-.cs-strong { background: rgba(90, 176, 122, 0.12); border-left: 4px solid #5ab07a; }
+.cs-strong { background: var(--read-note-bg); border-left: 4px solid var(--read-jade); }
 .cs-balanced { background: var(--read-overlay-subtle); border-left: 4px solid var(--read-border); }
-.cs-weak { background: rgba(214, 90, 74, 0.12); border-left: 4px solid #d65a4a; }
+.cs-weak { background: var(--read-vermilion-soft); border-left: 4px solid var(--read-vermilion); }
 
 .cs-num { font-size: 24px; font-weight: 700; }
-.cs-strong .cs-num { color: #5ab07a; }
+.cs-strong .cs-num { color: var(--read-green); }
 .cs-balanced .cs-num { color: var(--read-text-soft); }
-.cs-weak .cs-num { color: #d65a4a; }
-.cs-verdict { font-size: 13px; color: var(--text-secondary, var(--read-text-soft)); line-height: 1.5; }
+.cs-weak .cs-num { color: var(--read-vermilion-text); }
+.cs-verdict { font-size: 13px; color: var(--read-text-soft); line-height: 1.5; }
 
 .cs-grid {
   display: grid;
@@ -295,14 +295,14 @@ async function taiThienQuan() {
   gap: 2px;
   align-items: center;
   padding: 6px 10px;
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--read-surface);
   border-left: 3px solid var(--read-border);
   border-radius: 0 4px 4px 0;
 }
 .cs-star-name {
   grid-column: 1; grid-row: 1;
   font-size: 12px;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
   font-weight: 600;
 }
 .cs-star-meta {

@@ -60,11 +60,11 @@ const { openSlug, openHexagram, closeHexagram } = useHexagramModal();
 // ── Visual maps ──────────────────────────────────────────────────────────────
 
 const ELEMENT_COLOR = {
-  kim: "#c0a878",
-  hỏa: "#d65a4a",
-  mộc: "#5ab07a",
-  thủy: "#3a6cb0",
-  thổ: "#9a7b4a",
+  kim: "var(--hanh-kim)",
+  hỏa: "var(--hanh-hoa)",
+  mộc: "var(--hanh-moc)",
+  thủy: "var(--hanh-thuy)",
+  thổ: "var(--hanh-tho)",
 };
 
 const ELEMENT_GLYPH = {
@@ -72,17 +72,17 @@ const ELEMENT_GLYPH = {
 };
 
 const THAP_THAN_COLOR = {
-  "Tỷ Kiên":   "#c4c4c4",
-  "Kiếp Tài":  "#9a9a9a",
-  "Thực Thần": "#5ab07a",
+  "Tỷ Kiên":   "var(--read-text-soft)",
+  "Kiếp Tài":  "var(--read-text-dim)",
+  "Thực Thần": "var(--read-green)",
   "Thương Quan": "var(--read-jade-soft)",
-  "Thiên Tài":  "#e8c95a",
-  "Chính Tài":  "#d4af37",
-  "Thất Sát":   "#d65a4a",
-  "Chính Quan": "#5b8ee5",
-  "Thiên Ấn":   "#c25a78",
-  "Chính Ấn":   "#e0a8b8",
-  "Bản thân":   "#f5e6b1",
+  "Thiên Tài":  "var(--read-han)",
+  "Chính Tài":  "var(--read-han)",
+  "Thất Sát":   "var(--read-vermilion-text)",
+  "Chính Quan": "var(--hanh-thuy)",
+  "Thiên Ấn":   "var(--read-vermilion-text)",
+  "Chính Ấn":   "var(--read-heading)",
+  "Bản thân":   "var(--read-heading)",
 };
 
 // ── Actions ──────────────────────────────────────────────────────────────────
@@ -483,19 +483,19 @@ function formatSolarDateTime(iso) {
           </header>
           <div class="pillar-stem-branch">
             <div class="pillar-stem"
-              :style="{ background: ELEMENT_COLOR[p.stem_element] + '22', color: ELEMENT_COLOR[p.stem_element] }">
+              :style="{ background: 'var(--read-overlay-subtle)', color: ELEMENT_COLOR[p.stem_element] }">
               <span class="char">{{ p.stem }}</span>
               <small>{{ ELEMENT_GLYPH[p.stem_element] }} {{ p.stem_element }} ({{ p.stem_polarity }})</small>
             </div>
             <div class="pillar-branch"
-              :style="{ background: ELEMENT_COLOR[p.branch_element] + '15', color: ELEMENT_COLOR[p.branch_element] }">
+              :style="{ background: 'var(--read-bg-soft)', color: ELEMENT_COLOR[p.branch_element] }">
               <span class="char">{{ p.branch }}</span>
               <small>{{ ELEMENT_GLYPH[p.branch_element] }} {{ p.branch_element }}</small>
             </div>
           </div>
           <div class="pillar-thapthan">
             <span class="tt-tag wiki-link"
-              :style="{ borderColor: THAP_THAN_COLOR[p.stem_thap_than] || '#aaa', color: THAP_THAN_COLOR[p.stem_thap_than] || '#aaa' }"
+              :style="{ borderColor: THAP_THAN_COLOR[p.stem_thap_than] || 'var(--read-border-strong)', color: THAP_THAN_COLOR[p.stem_thap_than] || 'var(--read-text-dim)' }"
               @click="openConcept(p.stem_thap_than)"
               :title="`Xem giải nghĩa Thập Thần: ${p.stem_thap_than}`">
               {{ p.stem_thap_than }}
@@ -634,7 +634,7 @@ function formatSolarDateTime(iso) {
       <div class="dung-than-card">
         <div class="dt-trio">
           <div class="dt-cell dt-dung wiki-link"
-            :style="{ background: ELEMENT_COLOR[batTuData.dung_than.dung_than_element] + '15', borderColor: ELEMENT_COLOR[batTuData.dung_than.dung_than_element] }"
+            :style="{ background: 'var(--read-cite-bg)', borderColor: ELEMENT_COLOR[batTuData.dung_than.dung_than_element] }"
             @click="openConcept('Dụng Thần')"
             title="Xem giải nghĩa Dụng Thần">
             <span class="dt-label">★ Dụng thần</span>
@@ -644,7 +644,7 @@ function formatSolarDateTime(iso) {
             <small>{{ batTuData.dung_than.dung_than_role_vi }}</small>
           </div>
           <div class="dt-cell dt-hy wiki-link"
-            :style="{ background: ELEMENT_COLOR[batTuData.dung_than.hy_than_element] + '10', borderColor: ELEMENT_COLOR[batTuData.dung_than.hy_than_element] + '88' }"
+            :style="{ background: 'var(--read-note-bg)', borderColor: ELEMENT_COLOR[batTuData.dung_than.hy_than_element] }"
             @click="openConcept('Hỷ Thần')"
             title="Xem giải nghĩa Hỷ Thần">
             <span class="dt-label">Hỉ thần</span>
@@ -654,11 +654,11 @@ function formatSolarDateTime(iso) {
             <small>{{ batTuData.dung_than.hy_than_role_vi || 'đỡ cho dụng thần' }}</small>
           </div>
           <div class="dt-cell dt-ky wiki-link"
-            :style="{ background: '#d65a4a0a', borderColor: '#d65a4a88' }"
+            :style="{ background: 'var(--read-vermilion-soft)', borderColor: 'var(--read-vermilion)' }"
             @click="openConcept('Kỵ Thần')"
             title="Xem giải nghĩa Kỵ Thần">
             <span class="dt-label">⚠ Kỵ thần</span>
-            <strong style="color: #d65a4a">
+            <strong style="color: var(--read-vermilion-text)">
               {{ ELEMENT_GLYPH[batTuData.dung_than.ky_than_element] }} {{ batTuData.dung_than.ky_than_element }}
             </strong>
             <small>{{ batTuData.dung_than.ky_than_role_vi || 'làm hại dụng thần' }}</small>
@@ -1762,23 +1762,23 @@ function formatSolarDateTime(iso) {
 <style scoped>
 .bt-panel { display: flex; flex-direction: column; gap: 14px; }
 
-.sn-h { color: #f5e6b1; margin-top: 24px; border-top: 1px solid rgba(245,230,177,0.2); padding-top: 16px; }
+.sn-h { color: var(--read-heading); margin-top: 24px; border-top: 1px solid var(--read-border); padding-top: 16px; }
 
 .bt-note {
   font-size: calc(15px * var(--reading-scale));
-  color: var(--text-secondary, var(--read-text-soft));
-  border-left: 3px solid var(--accent-gold, #e8c95a);
+  color: var(--read-text-soft);
+  border-left: 3px solid var(--read-han);
   padding-left: 12px;
   margin: 0;
   line-height: 1.7;
 }
-.bt-note b { color: var(--accent-gold-soft, #f5e6b1); }
+.bt-note b { color: var(--read-heading); }
 
 .bt-paradigm-note {
   font-size: calc(15px * var(--reading-scale));
-  color: var(--text-secondary, var(--read-text-soft));
-  background: rgba(94, 234, 212, 0.06);
-  border-left: 3px solid rgba(94, 234, 212, 0.55);
+  color: var(--read-text-soft);
+  background: var(--read-note-bg);
+  border-left: 3px solid var(--read-jade);
   padding: 10px 14px;
   margin: 0;
   line-height: 1.7;
@@ -1811,21 +1811,21 @@ function formatSolarDateTime(iso) {
   gap: 6px;
 }
 .lg-trigger-btn {
-  background: linear-gradient(135deg, rgba(245, 230, 177, 0.18), rgba(94, 234, 212, 0.14));
-  border-color: rgba(245, 230, 177, 0.4);
-  color: var(--accent-gold-soft, #f5e6b1);
+  background: linear-gradient(135deg, var(--read-cite-bg), var(--read-note-bg));
+  border-color: var(--read-border);
+  color: var(--read-heading);
   font-weight: 600;
   letter-spacing: 0.2px;
 }
 .lg-trigger-btn:hover:not(:disabled) {
   filter: brightness(1.18);
-  border-color: rgba(245, 230, 177, 0.7);
+  border-color: var(--read-border);
 }
 
 .lg-h {
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
   font-size: 14px;
-  border-top: 1px dashed rgba(245, 230, 177, 0.3);
+  border-top: 1px dashed var(--read-border);
   padding-top: 18px;
   margin-top: 22px;
 }
@@ -1833,7 +1833,7 @@ function formatSolarDateTime(iso) {
   font-size: 12px;
   color: var(--read-jade-soft);
   font-style: italic;
-  border-left: 2px solid rgba(94, 234, 212, 0.55);
+  border-left: 2px solid var(--read-jade);
   padding-left: 10px;
   margin: 0 0 14px 0;
   line-height: 1.55;
@@ -1844,24 +1844,24 @@ function formatSolarDateTime(iso) {
   padding: 12px 14px;
   background: var(--read-overlay-subtle);
   border-radius: 6px;
-  border-left: 3px solid rgba(245, 230, 177, 0.28);
+  border-left: 3px solid var(--read-border);
   line-height: 1.65;
   font-size: 13.5px;
 }
 .lg-block p { margin: 6px 0; }
 .lg-block p:first-child { margin-top: 0; }
 .lg-block p:last-child { margin-bottom: 0; }
-.lg-block b { color: var(--accent-gold-soft, #f5e6b1); }
+.lg-block b { color: var(--read-heading); }
 
 .lg-overview {
-  background: rgba(245, 230, 177, 0.06);
-  border-left-color: rgba(245, 230, 177, 0.55);
+  background: var(--read-overlay-subtle);
+  border-left-color: var(--read-border);
 }
 
 .lg-section-title {
   margin: 0 0 8px 0;
   font-size: 13px;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
   font-weight: 700;
   letter-spacing: 0.3px;
 }
@@ -1878,9 +1878,9 @@ function formatSolarDateTime(iso) {
   padding: 3px 10px;
   border-radius: 4px;
 }
-.lg-strength-row[data-tag="strong"] .lg-tag { background: rgba(255, 175, 94, 0.15); color: #ffaf5e; }
+.lg-strength-row[data-tag="strong"] .lg-tag { background: var(--read-cite-bg); color: var(--read-han); }
 .lg-strength-row[data-tag="weak"] .lg-tag { background: var(--read-note-bg); color: var(--read-jade-soft); }
-.lg-strength-row[data-tag="balanced"] .lg-tag { background: rgba(90, 176, 122, 0.15); color: #5ab07a; }
+.lg-strength-row[data-tag="balanced"] .lg-tag { background: var(--read-note-bg); color: var(--read-green); }
 .lg-strength-row small { color: var(--text-muted, var(--read-text-dim)); font-size: 11px; }
 
 .lg-can-bo {
@@ -1890,18 +1890,18 @@ function formatSolarDateTime(iso) {
   font-size: 12.5px;
 }
 
-.lg-cach-cuc { border-left-color: rgba(91, 142, 229, 0.45); }
-.lg-dung-than { border-left-color: rgba(232, 201, 90, 0.55); }
+.lg-cach-cuc { border-left-color: var(--hanh-thuy); }
+.lg-dung-than { border-left-color: var(--read-border-strong); }
 
 /* Extreme Pattern (Tòng / Hóa Khí / Five Special) — edge case */
 .lg-extreme {
   border-left: 3px solid var(--read-han) !important;
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), var(--read-cite-bg));
+  background: var(--read-cite-bg);
   position: relative;
 }
 .lg-extreme[data-type="special"] { border-left-color: var(--read-han) !important; }
-.lg-extreme[data-type="hoa"] { border-left-color: var(--read-heading, #f3e6c8) !important; background: linear-gradient(135deg, var(--read-cite-bg), var(--read-note-bg)); }
-.lg-extreme[data-type="tong"] { border-left-color: #f8b4d9 !important; background: linear-gradient(135deg, rgba(245, 130, 175, 0.1), rgba(232, 201, 90, 0.06)); }
+.lg-extreme[data-type="hoa"] { border-left-color: var(--read-heading) !important; background: linear-gradient(135deg, var(--read-cite-bg), var(--read-note-bg)); }
+.lg-extreme[data-type="tong"] { border-left-color: var(--read-vermilion) !important; background: linear-gradient(135deg, var(--read-vermilion-soft), var(--read-cite-bg)); }
 
 .lg-extreme-trio {
   display: flex;
@@ -1917,7 +1917,7 @@ function formatSolarDateTime(iso) {
 }
 .lg-ext-dung { color: var(--read-han); }
 .lg-ext-hy { color: var(--read-jade-soft); }
-.lg-ext-ky { color: #d65a4a; }
+.lg-ext-ky { color: var(--read-vermilion-text); }
 .lg-ext-conf {
   display: block;
   margin-top: 6px;
@@ -1932,7 +1932,7 @@ function formatSolarDateTime(iso) {
   padding: 9px 11px;
   background: var(--read-overlay-subtle);
   border-radius: 5px;
-  border-left: 2px solid rgba(147, 197, 253, 0.45);
+  border-left: 2px solid var(--hanh-thuy);
 }
 .lg-tt-profile header {
   display: flex;
@@ -1947,41 +1947,41 @@ function formatSolarDateTime(iso) {
 .lg-tt-weight {
   font-size: 10px;
   color: var(--text-muted, var(--read-text-dim));
-  background: rgba(147, 197, 253, 0.12);
+  background: var(--read-overlay-subtle);
   padding: 1px 6px;
   border-radius: 3px;
 }
 .lg-tt-profile p { margin: 4px 0; font-size: 12.5px; }
 .lg-tt-cong-nang {
   font-size: 12px !important;
-  color: var(--text-secondary, var(--read-text-soft));
-  background: rgba(0, 0, 0, 0.15);
+  color: var(--read-text-soft);
+  background: var(--read-bg-soft);
   padding: 6px 8px;
   border-radius: 3px;
   margin-top: 5px !important;
 }
 
-.lg-favorable { border-left-color: rgba(90, 176, 122, 0.5); }
+.lg-favorable { border-left-color: var(--read-jade); }
 .lg-fc {
   margin: 8px 0;
   padding: 8px 10px;
-  background: rgba(90, 176, 122, 0.08);
+  background: var(--read-note-bg);
   border-radius: 4px;
 }
-.lg-fc strong { display: block; color: #5ab07a; font-size: 13px; margin-bottom: 3px; }
+.lg-fc strong { display: block; color: var(--read-green); font-size: 13px; margin-bottom: 3px; }
 .lg-fc p { margin: 0; font-size: 12.5px; }
 
-.lg-warnings { border-left-color: rgba(214, 90, 74, 0.5); }
+.lg-warnings { border-left-color: var(--read-vermilion); }
 .lg-warn {
   margin: 8px 0;
   padding: 8px 10px;
-  background: rgba(214, 90, 74, 0.08);
+  background: var(--read-vermilion-soft);
   border-radius: 4px;
 }
-.lg-warn strong { display: block; color: #d65a4a; font-size: 13px; margin-bottom: 3px; }
+.lg-warn strong { display: block; color: var(--read-vermilion-text); font-size: 13px; margin-bottom: 3px; }
 .lg-warn p { margin: 0; font-size: 12.5px; }
 
-.lg-thong-quan { border-left-color: var(--read-border, rgba(201, 161, 74, 0.34)); }
+.lg-thong-quan { border-left-color: var(--read-border); }
 
 .lg-stars {
   list-style: none;
@@ -2000,14 +2000,14 @@ function formatSolarDateTime(iso) {
   align-items: center;
   gap: 5px;
 }
-.lg-stars li[data-polarity="lành"] { color: #5ab07a; }
-.lg-stars li[data-polarity="dữ"] { color: #d65a4a; }
+.lg-stars li[data-polarity="lành"] { color: var(--read-green); }
+.lg-stars li[data-polarity="dữ"] { color: var(--read-vermilion-text); }
 .lg-stars li[data-polarity="trung tính"] { color: var(--read-text-dim); }
 .lg-stars small { color: var(--text-muted, var(--read-text-dim)); font-size: 10px; }
 
-.lg-dv-current { border-left-color: rgba(232, 201, 90, 0.65); }
+.lg-dv-current { border-left-color: var(--read-border-strong); }
 
-.lg-bo-huong { border-left-color: rgba(94, 234, 212, 0.6); }
+.lg-bo-huong { border-left-color: var(--read-jade); }
 .lg-bo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -2015,17 +2015,17 @@ function formatSolarDateTime(iso) {
   margin-top: 10px;
 }
 .lg-bo-cell {
-  background: rgba(94, 234, 212, 0.06);
+  background: var(--read-note-bg);
   padding: 9px 11px;
   border-radius: 5px;
-  border-left: 2px solid rgba(94, 234, 212, 0.4);
+  border-left: 2px solid var(--read-jade);
 }
 .lg-bo-cell[data-role="dung"] {
-  border-left-color: var(--accent-gold-soft, #f5e6b1);
-  background: rgba(245, 230, 177, 0.06);
+  border-left-color: var(--read-heading);
+  background: var(--read-overlay-subtle);
 }
 .lg-bo-cell header { margin-bottom: 6px; }
-.lg-bo-cell header strong { color: var(--accent-gold-soft, #f5e6b1); font-size: 12.5px; }
+.lg-bo-cell header strong { color: var(--read-heading); font-size: 12.5px; }
 .lg-bo-cell[data-role="hy"] header strong { color: var(--read-jade-soft); }
 .lg-bo-cat {
   display: flex;
@@ -2047,16 +2047,16 @@ function formatSolarDateTime(iso) {
 .lg-bo-tranh {
   margin-top: 10px;
   padding: 7px 10px;
-  background: rgba(214, 90, 74, 0.06);
+  background: var(--read-vermilion-soft);
   border-radius: 4px;
   font-size: 11.5px;
-  border-left: 2px solid rgba(214, 90, 74, 0.4);
+  border-left: 2px solid var(--read-vermilion);
 }
-.lg-bo-tranh strong { color: #d65a4a; }
+.lg-bo-tranh strong { color: var(--read-vermilion-text); }
 
 .lg-closing {
-  background: linear-gradient(180deg, rgba(245, 230, 177, 0.08), var(--read-note-bg));
-  border-left-color: rgba(245, 230, 177, 0.6);
+  background: linear-gradient(180deg, var(--read-cite-bg), var(--read-note-bg));
+  border-left-color: var(--read-border);
   font-style: italic;
   font-size: 13px;
   line-height: 1.7;
@@ -2070,26 +2070,26 @@ function formatSolarDateTime(iso) {
   gap: 6px;
 }
 .ln-trigger-btn {
-  background: linear-gradient(135deg, var(--read-cite-bg), rgba(94, 234, 212, 0.14));
-  border-color: var(--read-border, rgba(201, 161, 74, 0.34));
-  color: var(--read-heading, #f3e6c8);
+  background: linear-gradient(135deg, var(--read-cite-bg), var(--read-note-bg));
+  border-color: var(--read-border);
+  color: var(--read-heading);
   font-weight: 600;
   letter-spacing: 0.2px;
 }
 .ln-trigger-btn:hover:not(:disabled) {
   filter: brightness(1.18);
-  border-color: var(--read-border, rgba(201, 161, 74, 0.34));
+  border-color: var(--read-border);
 }
 
 .ln-h {
-  color: var(--read-heading, #f3e6c8);
+  color: var(--read-heading);
   font-size: 14px;
-  border-top: 1px dashed var(--read-border, rgba(201, 161, 74, 0.34));
+  border-top: 1px dashed var(--read-border);
   padding-top: 18px;
   margin-top: 22px;
 }
 .ln-ganzhi {
-  color: var(--read-heading, #f3e6c8);
+  color: var(--read-heading);
   background: var(--read-cite-bg);
   padding: 2px 8px;
   border-radius: 3px;
@@ -2097,12 +2097,12 @@ function formatSolarDateTime(iso) {
 }
 
 .ln-overall {
-  border-left-color: var(--read-border, rgba(201, 161, 74, 0.34));
+  border-left-color: var(--read-border);
 }
-.ln-overall[data-verdict="thuận"] { border-left-color: rgba(90, 176, 122, 0.7); background: rgba(90, 176, 122, 0.06); }
-.ln-overall[data-verdict="thuận nhẹ"] { border-left-color: rgba(90, 176, 122, 0.5); background: rgba(90, 176, 122, 0.04); }
-.ln-overall[data-verdict="thử thách"] { border-left-color: rgba(214, 90, 74, 0.7); background: rgba(214, 90, 74, 0.06); }
-.ln-overall[data-verdict="hỗn tạp"] { border-left-color: rgba(232, 201, 90, 0.7); background: rgba(232, 201, 90, 0.06); }
+.ln-overall[data-verdict="thuận"] { border-left-color: var(--read-jade); background: var(--read-note-bg); }
+.ln-overall[data-verdict="thuận nhẹ"] { border-left-color: var(--read-jade); background: var(--read-note-bg); }
+.ln-overall[data-verdict="thử thách"] { border-left-color: var(--read-vermilion); background: var(--read-vermilion-soft); }
+.ln-overall[data-verdict="hỗn tạp"] { border-left-color: var(--read-border-strong); background: var(--read-cite-bg); }
 
 .ln-verdict-row {
   display: flex;
@@ -2119,10 +2119,10 @@ function formatSolarDateTime(iso) {
   background: var(--read-overlay-hover);
   letter-spacing: 0.5px;
 }
-.ln-overall[data-verdict="thuận"] .ln-verdict-tag { background: rgba(90, 176, 122, 0.18); color: #5ab07a; }
-.ln-overall[data-verdict="thuận nhẹ"] .ln-verdict-tag { background: rgba(90, 176, 122, 0.12); color: #5ab07a; }
-.ln-overall[data-verdict="thử thách"] .ln-verdict-tag { background: rgba(214, 90, 74, 0.18); color: #d65a4a; }
-.ln-overall[data-verdict="hỗn tạp"] .ln-verdict-tag { background: rgba(232, 201, 90, 0.18); color: #e8c95a; }
+.ln-overall[data-verdict="thuận"] .ln-verdict-tag { background: var(--read-note-bg); color: var(--read-green); }
+.ln-overall[data-verdict="thuận nhẹ"] .ln-verdict-tag { background: var(--read-note-bg); color: var(--read-green); }
+.ln-overall[data-verdict="thử thách"] .ln-verdict-tag { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
+.ln-overall[data-verdict="hỗn tạp"] .ln-verdict-tag { background: var(--read-cite-bg); color: var(--read-han); }
 .ln-overall[data-verdict="trung tính"] .ln-verdict-tag { background: var(--read-overlay-hover); color: var(--read-text-dim); }
 .ln-verdict-row small { color: var(--text-muted, var(--read-text-dim)); font-size: 11.5px; }
 
@@ -2136,7 +2136,7 @@ function formatSolarDateTime(iso) {
   background: var(--read-overlay-subtle);
   padding: 8px 10px;
   border-radius: 4px;
-  border-left: 2px solid var(--read-border, rgba(201, 161, 74, 0.34));
+  border-left: 2px solid var(--read-border);
 }
 .ln-pillar-cell header {
   display: flex;
@@ -2144,8 +2144,8 @@ function formatSolarDateTime(iso) {
   gap: 6px;
   margin-bottom: 5px;
 }
-.ln-pillar-cell header strong { font-size: 12px; color: var(--read-heading, #f3e6c8); }
-.ln-pillar-cell header small { font-size: 10.5px; color: var(--accent-gold-soft, #f5e6b1); font-family: ui-monospace, monospace; }
+.ln-pillar-cell header strong { font-size: 12px; color: var(--read-heading); }
+.ln-pillar-cell header small { font-size: 10.5px; color: var(--read-heading); font-family: ui-monospace, monospace; }
 .ln-inter-row {
   display: flex;
   gap: 5px;
@@ -2158,23 +2158,23 @@ function formatSolarDateTime(iso) {
   color: var(--text-muted, var(--read-text-dim));
   font-size: 10px;
 }
-.ln-inter-row[data-polarity="lành"] span { color: #5ab07a; }
-.ln-inter-row[data-polarity="hung"] span { color: #d65a4a; }
+.ln-inter-row[data-polarity="lành"] span { color: var(--read-green); }
+.ln-inter-row[data-polarity="hung"] span { color: var(--read-vermilion-text); }
 .ln-inter-row[data-polarity="trung"] span { color: var(--read-text-soft); }
 
 .ln-tam-hop {
   margin-top: 10px;
   padding: 8px 10px;
-  background: rgba(232, 201, 90, 0.06);
+  background: var(--read-cite-bg);
   border-radius: 4px;
-  border-left: 2px solid rgba(232, 201, 90, 0.45);
+  border-left: 2px solid var(--read-border-strong);
 }
-.ln-tam-hop h6 { margin: 0 0 4px 0; font-size: 12px; color: var(--accent-gold-soft, #f5e6b1); }
+.ln-tam-hop h6 { margin: 0 0 4px 0; font-size: 12px; color: var(--read-heading); }
 .ln-tam-hop p { margin: 3px 0; font-size: 12px; }
 
-.ln-vs-dv { border-left-color: rgba(94, 234, 212, 0.5); }
+.ln-vs-dv { border-left-color: var(--read-jade); }
 
-.ln-luu-nguyet { border-left-color: var(--read-border, rgba(201, 161, 74, 0.34)); }
+.ln-luu-nguyet { border-left-color: var(--read-border); }
 .ln-month-legend {
   font-size: 11px !important;
   color: var(--text-muted, var(--read-text-dim));
@@ -2196,16 +2196,16 @@ function formatSolarDateTime(iso) {
   gap: 3px;
 }
 .ln-month-cell[data-verdict="thuận"] {
-  border-left-color: rgba(90, 176, 122, 0.65);
-  background: rgba(90, 176, 122, 0.06);
+  border-left-color: var(--read-jade);
+  background: var(--read-note-bg);
 }
 .ln-month-cell[data-verdict="thử thách"] {
-  border-left-color: rgba(214, 90, 74, 0.65);
-  background: rgba(214, 90, 74, 0.05);
+  border-left-color: var(--read-vermilion);
+  background: var(--read-vermilion-soft);
 }
 .ln-month-cell[data-verdict="hỗn tạp"] {
-  border-left-color: rgba(232, 201, 90, 0.55);
-  background: rgba(232, 201, 90, 0.04);
+  border-left-color: var(--read-border-strong);
+  background: var(--read-cite-bg);
 }
 .ln-month-cell header {
   display: flex;
@@ -2213,11 +2213,11 @@ function formatSolarDateTime(iso) {
   justify-content: space-between;
   gap: 5px;
 }
-.ln-month-cell header strong { font-size: 11px; color: var(--read-heading, #f3e6c8); }
+.ln-month-cell header strong { font-size: 11px; color: var(--read-heading); }
 .ln-month-cell header small { font-size: 9.5px; color: var(--text-muted, var(--read-text-dim)); font-style: italic; }
 .ln-month-gz {
   font-weight: 700;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
   font-size: 12px;
   font-family: ui-monospace, monospace;
 }
@@ -2231,7 +2231,7 @@ function formatSolarDateTime(iso) {
   font-style: italic;
 }
 
-.ln-bo { border-left-color: var(--read-border, rgba(201, 161, 74, 0.34)); }
+.ln-bo { border-left-color: var(--read-border); }
 
 /* ── Hôn Nhân section ──────────────────────────────────────────────────── */
 .hn-trigger-section, .sn-trigger-section {
@@ -2241,57 +2241,57 @@ function formatSolarDateTime(iso) {
   gap: 6px;
 }
 .hn-trigger-btn {
-  background: linear-gradient(135deg, rgba(245, 130, 175, 0.18), rgba(232, 201, 90, 0.14));
-  border-color: rgba(245, 130, 175, 0.4);
-  color: #f8b4d9;
+  background: linear-gradient(135deg, var(--read-vermilion-soft), var(--read-cite-bg));
+  border-color: var(--read-vermilion);
+  color: var(--read-vermilion-text);
   font-weight: 600;
   letter-spacing: 0.2px;
 }
 .hn-trigger-btn:hover:not(:disabled) {
   filter: brightness(1.18);
-  border-color: rgba(245, 130, 175, 0.7);
+  border-color: var(--read-vermilion);
 }
 
 .hn-h {
-  color: #f8b4d9;
+  color: var(--read-vermilion-text);
   font-size: 14px;
-  border-top: 1px dashed rgba(245, 130, 175, 0.3);
+  border-top: 1px dashed var(--read-vermilion);
   padding-top: 18px;
   margin-top: 22px;
 }
 
 .hn-overall {
-  border-left-color: rgba(245, 130, 175, 0.55);
+  border-left-color: var(--read-vermilion);
 }
-.hn-overall[data-label="thuận"] { border-left-color: rgba(90, 176, 122, 0.7); background: rgba(90, 176, 122, 0.06); }
-.hn-overall[data-label="trung bình"] { border-left-color: rgba(232, 201, 90, 0.6); background: rgba(232, 201, 90, 0.04); }
-.hn-overall[data-label="thử thách"] { border-left-color: rgba(214, 90, 74, 0.7); background: rgba(214, 90, 74, 0.06); }
+.hn-overall[data-label="thuận"] { border-left-color: var(--read-jade); background: var(--read-note-bg); }
+.hn-overall[data-label="trung bình"] { border-left-color: var(--read-border-strong); background: var(--read-cite-bg); }
+.hn-overall[data-label="thử thách"] { border-left-color: var(--read-vermilion); background: var(--read-vermilion-soft); }
 
 .hn-verdict-row {
   display: flex; align-items: baseline; gap: 10px; margin-bottom: 5px;
 }
 .hn-verdict-tag {
   font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px;
-  background: rgba(245, 130, 175, 0.18); color: #f8b4d9;
+  background: var(--read-vermilion-soft); color: var(--read-vermilion-text);
 }
-.hn-overall[data-label="thuận"] .hn-verdict-tag { background: rgba(90, 176, 122, 0.2); color: #5ab07a; }
-.hn-overall[data-label="thử thách"] .hn-verdict-tag { background: rgba(214, 90, 74, 0.2); color: #d65a4a; }
+.hn-overall[data-label="thuận"] .hn-verdict-tag { background: var(--read-note-bg); color: var(--read-green); }
+.hn-overall[data-label="thử thách"] .hn-verdict-tag { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
 
 .hn-tang-can {
   margin-top: 8px;
   padding: 6px 10px;
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--read-bg-soft);
   border-radius: 3px;
   display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
 }
 .hn-tang-can small { color: var(--text-muted, var(--read-text-dim)); font-size: 11px; }
 .hn-tang-item {
   font-size: 12px;
-  background: rgba(245, 230, 177, 0.08);
+  background: var(--read-overlay-subtle);
   padding: 2px 8px;
   border-radius: 3px;
 }
-.hn-tang-item em { color: var(--accent-gold-soft, #f5e6b1); font-style: normal; font-weight: 600; }
+.hn-tang-item em { color: var(--read-heading); font-style: normal; font-weight: 600; }
 
 .hn-interactions ul, .hn-star-list ul {
   list-style: disc;
@@ -2299,13 +2299,13 @@ function formatSolarDateTime(iso) {
   padding: 0;
   font-size: 12px;
 }
-.hn-interactions li[data-polarity="lành"] { color: #5ab07a; }
-.hn-interactions li[data-polarity="hung"] { color: #d65a4a; }
+.hn-interactions li[data-polarity="lành"] { color: var(--read-green); }
+.hn-interactions li[data-polarity="hung"] { color: var(--read-vermilion-text); }
 
 .hn-dao-hoa {
   margin-top: 8px;
   padding: 6px 10px;
-  background: rgba(245, 130, 175, 0.08);
+  background: var(--read-vermilion-soft);
   border-radius: 4px;
   font-size: 12.5px;
 }
@@ -2318,12 +2318,12 @@ function formatSolarDateTime(iso) {
   font-size: 11.5px;
   display: flex; gap: 5px; align-items: center;
 }
-.hn-stars li[data-polarity="lành"] strong { color: #5ab07a; }
-.hn-stars li[data-polarity="dữ"] strong { color: #d65a4a; }
+.hn-stars li[data-polarity="lành"] strong { color: var(--read-green); }
+.hn-stars li[data-polarity="dữ"] strong { color: var(--read-vermilion-text); }
 .hn-stars li[data-polarity="trung tính"] strong { color: var(--read-text-dim); }
 .hn-stars li span { color: var(--text-muted, var(--read-text-dim)); font-size: 11px; }
 
-.hn-timing { border-left-color: rgba(245, 130, 175, 0.5); }
+.hn-timing { border-left-color: var(--read-vermilion); }
 .hn-fav-cycles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -2331,16 +2331,16 @@ function formatSolarDateTime(iso) {
   margin-top: 8px;
 }
 .hn-cycle-cell {
-  background: rgba(245, 130, 175, 0.06);
+  background: var(--read-vermilion-soft);
   padding: 8px 10px;
   border-radius: 4px;
-  border-left: 2px solid rgba(245, 130, 175, 0.45);
+  border-left: 2px solid var(--read-vermilion);
 }
 .hn-cycle-cell header { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
-.hn-cycle-cell header strong { font-size: 12px; color: #f8b4d9; }
+.hn-cycle-cell header strong { font-size: 12px; color: var(--read-vermilion-text); }
 .hn-cycle-cell header small { font-size: 10.5px; color: var(--text-muted, var(--read-text-dim)); }
 .hn-cycle-cell ul { margin: 0 0 0 16px; padding: 0; font-size: 11px; }
-.hn-cycle-cell li { color: var(--text-secondary, var(--read-text-soft)); margin: 1px 0; }
+.hn-cycle-cell li { color: var(--read-text-soft); margin: 1px 0; }
 
 /* ── Sự Nghiệp section ──────────────────────────────────────────────────── */
 .sn-trigger-btn {
@@ -2375,19 +2375,19 @@ function formatSolarDateTime(iso) {
 .sn-pattern strong { display: block; color: var(--hanh-thuy); font-size: 13px; margin-bottom: 3px; }
 .sn-pattern p { margin: 3px 0; font-size: 12.5px; }
 .sn-hint {
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--read-bg-soft);
   padding: 4px 8px;
   border-radius: 3px;
   font-size: 11.5px !important;
   margin-top: 5px !important;
 }
-.sn-hint em { color: var(--accent-gold-soft, #f5e6b1); }
+.sn-hint em { color: var(--read-heading); }
 
 .sn-styles { list-style: none; padding: 0; margin: 0; }
 .sn-styles li {
   margin: 5px 0;
   padding: 5px 9px;
-  background: rgba(91, 142, 229, 0.06);
+  background: var(--read-overlay-subtle);
   border-radius: 3px;
   font-size: 12.5px;
 }
@@ -2407,10 +2407,10 @@ function formatSolarDateTime(iso) {
   border-left: 2px solid var(--read-jade);
 }
 .sn-rec-cell[data-role="dung"] {
-  border-left-color: var(--accent-gold-soft, #f5e6b1);
-  background: rgba(245, 230, 177, 0.05);
+  border-left-color: var(--read-heading);
+  background: var(--read-overlay-subtle);
 }
-.sn-rec-cell header strong { font-size: 12.5px; color: var(--accent-gold-soft, #f5e6b1); }
+.sn-rec-cell header strong { font-size: 12.5px; color: var(--read-heading); }
 .sn-rec-cell[data-role="hy"] header strong { color: var(--read-jade-soft); }
 .sn-ind {
   margin: 4px 0;
@@ -2430,7 +2430,7 @@ function formatSolarDateTime(iso) {
 .sn-cach-list h6 { margin: 0 0 4px 0; font-size: 11px; color: var(--hanh-thuy); text-transform: uppercase; letter-spacing: 0.5px; }
 .sn-cach-list ul { margin: 0 0 0 18px; padding: 0; font-size: 12px; }
 
-.sn-avoid { border-left-color: rgba(214, 90, 74, 0.5); }
+.sn-avoid { border-left-color: var(--read-vermilion); }
 .sn-avoid-list {
   list-style: none;
   margin: 0;
@@ -2438,11 +2438,11 @@ function formatSolarDateTime(iso) {
   display: flex; flex-wrap: wrap; gap: 6px;
 }
 .sn-avoid-list li {
-  background: rgba(214, 90, 74, 0.08);
+  background: var(--read-vermilion-soft);
   padding: 4px 9px;
   border-radius: 3px;
   font-size: 11.5px;
-  color: #d65a4a;
+  color: var(--read-vermilion-text);
 }
 
 .sn-timing { border-left-color: color-mix(in srgb, var(--hanh-thuy) 50%, transparent); }
@@ -2461,25 +2461,25 @@ function formatSolarDateTime(iso) {
   display: flex; flex-direction: column; gap: 3px;
 }
 .sn-dv-cell[data-verdict="thuận lợi"] {
-  border-left-color: rgba(90, 176, 122, 0.65);
-  background: rgba(90, 176, 122, 0.06);
+  border-left-color: var(--read-jade);
+  background: var(--read-note-bg);
 }
 .sn-dv-cell[data-verdict="thử thách"] {
-  border-left-color: rgba(214, 90, 74, 0.65);
-  background: rgba(214, 90, 74, 0.05);
+  border-left-color: var(--read-vermilion);
+  background: var(--read-vermilion-soft);
 }
 .sn-dv-cell[data-verdict="tích lũy"] {
   border-left-color: var(--read-jade);
   background: var(--read-note-bg);
 }
 .sn-dv-cell[data-verdict="hỗn tạp"] {
-  border-left-color: rgba(232, 201, 90, 0.55);
-  background: rgba(232, 201, 90, 0.04);
+  border-left-color: var(--read-border-strong);
+  background: var(--read-cite-bg);
 }
 .sn-dv-cell header { display: flex; justify-content: space-between; align-items: baseline; }
 .sn-dv-cell header strong { font-size: 11px; color: var(--hanh-thuy); }
 .sn-dv-cell header small { font-size: 9.5px; color: var(--text-muted, var(--read-text-dim)); }
-.sn-dv-gz { font-weight: 700; color: var(--accent-gold-soft, #f5e6b1); font-family: ui-monospace, monospace; font-size: 11.5px; }
+.sn-dv-gz { font-weight: 700; color: var(--read-heading); font-family: ui-monospace, monospace; font-size: 11.5px; }
 .sn-dv-mark { font-size: 10px; color: var(--text-muted, var(--read-text-dim)); font-style: italic; }
 
 /* ── Bát Tự Hà Lạc section ──────────────────────────────────────────────── */
@@ -2490,21 +2490,21 @@ function formatSolarDateTime(iso) {
   gap: 6px;
 }
 .hl-trigger-btn {
-  background: linear-gradient(135deg, rgba(244, 114, 182, 0.18), var(--read-cite-bg));
-  border-color: rgba(244, 114, 182, 0.4);
-  color: #f9a8d4;
+  background: linear-gradient(135deg, var(--read-vermilion-soft), var(--read-cite-bg));
+  border-color: var(--read-vermilion);
+  color: var(--read-vermilion-text);
   font-weight: 600;
   letter-spacing: 0.2px;
 }
 .hl-trigger-btn:hover:not(:disabled) {
   filter: brightness(1.18);
-  border-color: rgba(244, 114, 182, 0.7);
+  border-color: var(--read-vermilion);
 }
 
 .hl-h {
-  color: #f9a8d4;
+  color: var(--read-vermilion-text);
   font-size: 14px;
-  border-top: 1px dashed rgba(244, 114, 182, 0.3);
+  border-top: 1px dashed var(--read-vermilion);
   padding-top: 18px;
   margin-top: 22px;
 }
@@ -2519,10 +2519,10 @@ function formatSolarDateTime(iso) {
   background: var(--read-overlay-subtle);
   padding: 12px 14px;
   border-radius: 6px;
-  border-left: 3px solid rgba(244, 114, 182, 0.4);
+  border-left: 3px solid var(--read-vermilion);
 }
-.hl-quai-cell.hl-tien { border-left-color: var(--read-border, rgba(201, 161, 74, 0.34)); background: var(--read-cite-bg); }
-.hl-quai-cell.hl-hau { border-left-color: rgba(245, 230, 177, 0.55); background: rgba(245, 230, 177, 0.05); }
+.hl-quai-cell.hl-tien { border-left-color: var(--read-border); background: var(--read-cite-bg); }
+.hl-quai-cell.hl-hau { border-left-color: var(--read-border); background: var(--read-overlay-subtle); }
 .hl-quai-cell header {
   margin-bottom: 8px;
   border-bottom: 1px dashed var(--read-border);
@@ -2539,10 +2539,10 @@ function formatSolarDateTime(iso) {
   display: block;
   font-size: 17px;
   font-weight: 700;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
   font-family: "Songti SC", "Noto Serif CJK SC", serif;
 }
-.hl-quai-cell.hl-tien header strong { color: var(--read-heading, #f3e6c8); }
+.hl-quai-cell.hl-tien header strong { color: var(--read-heading); }
 .hl-quai-cell header small {
   color: var(--text-muted, var(--read-text-dim));
   font-size: 11px;
@@ -2556,7 +2556,7 @@ function formatSolarDateTime(iso) {
   margin-bottom: 6px;
 }
 .hl-quai-trigrams .wiki-link {
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
   font-weight: 600;
 }
 .hl-trigram-sep { color: var(--text-muted, var(--read-text-dim)); font-size: 14px; }
@@ -2564,31 +2564,31 @@ function formatSolarDateTime(iso) {
 .hl-nd {
   margin-top: 4px;
   padding: 5px 8px;
-  background: rgba(245, 230, 177, 0.08);
+  background: var(--read-overlay-subtle);
   border-radius: 3px;
   font-size: 11.5px;
 }
-.hl-nd b { color: var(--accent-gold-soft, #f5e6b1); }
+.hl-nd b { color: var(--read-heading); }
 .hl-nd small {
   display: block;
   margin-top: 2px;
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft);
   font-size: 11px;
   font-style: italic;
 }
 
-.hl-compare { border-left-color: var(--read-border, rgba(201, 161, 74, 0.34)); }
+.hl-compare { border-left-color: var(--read-border); }
 .hl-compare[data-pattern="tỷ hòa"], .hl-compare[data-pattern="Tiên sinh Hậu"] {
-  border-left-color: rgba(90, 176, 122, 0.65) !important;
-  background: rgba(90, 176, 122, 0.06);
+  border-left-color: var(--read-jade) !important;
+  background: var(--read-note-bg);
 }
 .hl-compare[data-pattern*="khắc"] {
-  border-left-color: rgba(214, 90, 74, 0.6) !important;
-  background: rgba(214, 90, 74, 0.05);
+  border-left-color: var(--read-vermilion) !important;
+  background: var(--read-vermilion-soft);
 }
 .hl-compare[data-pattern="trùng lặp"] {
-  border-left-color: rgba(232, 201, 90, 0.6) !important;
-  background: rgba(232, 201, 90, 0.05);
+  border-left-color: var(--read-border-strong) !important;
+  background: var(--read-cite-bg);
 }
 .hl-pattern-tag {
   display: inline-block;
@@ -2601,15 +2601,15 @@ function formatSolarDateTime(iso) {
   margin-bottom: 6px;
 }
 
-.hl-trajectory { border-left-color: rgba(244, 114, 182, 0.5); }
+.hl-trajectory { border-left-color: var(--read-vermilion); }
 .hl-current-line {
-  background: rgba(245, 230, 177, 0.12);
+  background: var(--read-overlay-subtle);
   padding: 8px 10px;
   border-radius: 4px;
-  border-left: 2px solid rgba(245, 230, 177, 0.6);
+  border-left: 2px solid var(--read-border);
   margin: 8px 0 !important;
 }
-.hl-current-line b { color: var(--accent-gold-soft, #f5e6b1); }
+.hl-current-line b { color: var(--read-heading); }
 
 .hl-stages {
   list-style: none;
@@ -2630,25 +2630,25 @@ function formatSolarDateTime(iso) {
   font-size: 11.5px;
   border-left: 2px solid transparent;
 }
-.hl-stages li[data-hexagram="tien"] { border-left-color: var(--read-border, rgba(201, 161, 74, 0.34)); }
-.hl-stages li[data-hexagram="hau"] { border-left-color: rgba(245, 230, 177, 0.35); }
+.hl-stages li[data-hexagram="tien"] { border-left-color: var(--read-border); }
+.hl-stages li[data-hexagram="hau"] { border-left-color: var(--read-border); }
 .hl-stages li.is-nd {
-  background: rgba(245, 230, 177, 0.06);
-  border-left-color: rgba(245, 230, 177, 0.7) !important;
+  background: var(--read-overlay-subtle);
+  border-left-color: var(--read-border) !important;
 }
 .hl-stages li.is-current {
-  background: rgba(244, 114, 182, 0.12);
-  border-left-color: rgba(244, 114, 182, 0.8) !important;
-  border: 1px solid rgba(244, 114, 182, 0.4);
+  background: var(--read-vermilion-soft);
+  border-left-color: var(--read-vermilion) !important;
+  border: 1px solid var(--read-vermilion);
 }
 .hl-stage-marker {
   text-align: center;
   font-size: 13px;
 }
-.hl-stages li.is-nd .hl-stage-marker { color: var(--accent-gold-soft, #f5e6b1); }
-.hl-stages li.is-current .hl-stage-marker { color: #f9a8d4; }
+.hl-stages li.is-nd .hl-stage-marker { color: var(--read-heading); }
+.hl-stages li.is-current .hl-stage-marker { color: var(--read-vermilion-text); }
 .hl-stage-meta {
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft);
   font-family: ui-monospace, monospace;
   font-size: 10.5px;
 }
@@ -2657,7 +2657,7 @@ function formatSolarDateTime(iso) {
   font-size: 11px;
 }
 
-.hl-bo { border-left-color: rgba(244, 114, 182, 0.6); }
+.hl-bo { border-left-color: var(--read-vermilion); }
 
 /* ── Tài Vận section ──────────────────────────────────────────────────── */
 .tv-trigger-section {
@@ -2667,28 +2667,29 @@ function formatSolarDateTime(iso) {
   gap: 6px;
 }
 .tv-trigger-btn {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(232, 201, 90, 0.16));
-  border-color: rgba(245, 158, 11, 0.4);
-  color: var(--read-han);
+  background: var(--read-btn-grad);
+  border: 1px solid var(--read-rule);
+  color: var(--read-btn-fg);
   font-weight: 600;
   letter-spacing: 0.2px;
+  box-shadow: var(--read-btn-shadow);
 }
 .tv-trigger-btn:hover:not(:disabled) {
   filter: brightness(1.18);
-  border-color: rgba(245, 158, 11, 0.7);
+  border-color: var(--read-rule);
 }
 
 .tv-h {
   color: var(--read-han);
   font-size: 14px;
-  border-top: 1px dashed rgba(245, 158, 11, 0.3);
+  border-top: 1px dashed var(--read-rule);
   padding-top: 18px;
   margin-top: 22px;
 }
 
-.tv-balance { border-left-color: rgba(245, 158, 11, 0.55); }
-.tv-balance[data-polarity="lành"] { border-left-color: rgba(90, 176, 122, 0.7); background: rgba(90, 176, 122, 0.06); }
-.tv-balance[data-polarity="cảnh báo cao"] { border-left-color: rgba(214, 90, 74, 0.7); background: rgba(214, 90, 74, 0.06); }
+.tv-balance { border-left-color: var(--read-rule); }
+.tv-balance[data-polarity="lành"] { border-left-color: var(--read-jade); background: var(--read-note-bg); }
+.tv-balance[data-polarity="cảnh báo cao"] { border-left-color: var(--read-vermilion); background: var(--read-vermilion-soft); }
 .tv-balance[data-polarity="trung tính"] { border-left-color: var(--read-border-strong); }
 
 .tv-balance-row {
@@ -2698,8 +2699,8 @@ function formatSolarDateTime(iso) {
   font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 4px;
   background: var(--read-overlay-hover); letter-spacing: 0.4px;
 }
-.tv-balance[data-polarity="lành"] .tv-balance-tag { background: rgba(90, 176, 122, 0.18); color: #5ab07a; }
-.tv-balance[data-polarity="cảnh báo cao"] .tv-balance-tag { background: rgba(214, 90, 74, 0.18); color: #d65a4a; }
+.tv-balance[data-polarity="lành"] .tv-balance-tag { background: var(--read-note-bg); color: var(--read-green); }
+.tv-balance[data-polarity="cảnh báo cao"] .tv-balance-tag { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
 .tv-balance-row small { color: var(--text-muted, var(--read-text-dim)); font-size: 11px; }
 .tv-recommend {
   margin-top: 6px;
@@ -2714,7 +2715,7 @@ function formatSolarDateTime(iso) {
   display: flex; gap: 12px; margin-bottom: 8px; flex-wrap: wrap;
 }
 .tv-map-stat {
-  background: rgba(245, 158, 11, 0.08);
+  background: var(--read-cite-bg);
   padding: 4px 10px;
   border-radius: 4px;
   font-size: 12px;
@@ -2732,16 +2733,16 @@ function formatSolarDateTime(iso) {
   border-radius: 3px;
   background: var(--read-overlay-subtle);
 }
-.tv-positions li[data-type="chinh"] strong { color: #5ab07a; }
+.tv-positions li[data-type="chinh"] strong { color: var(--read-green); }
 .tv-positions li[data-type="thien"] strong { color: var(--read-han); }
-.tv-positions em { color: var(--accent-gold-soft, #f5e6b1); font-style: normal; }
+.tv-positions em { color: var(--read-heading); font-style: normal; }
 
 .tv-source {
   margin: 8px 0;
   padding: 10px 12px;
-  background: rgba(245, 158, 11, 0.05);
+  background: var(--read-cite-bg);
   border-radius: 5px;
-  border-left: 2px solid rgba(245, 158, 11, 0.4);
+  border-left: 2px solid var(--read-rule);
 }
 .tv-source header {
   display: flex; align-items: baseline; gap: 8px; margin-bottom: 5px;
@@ -2749,7 +2750,7 @@ function formatSolarDateTime(iso) {
 }
 .tv-source strong { color: var(--read-han); font-size: 13px; }
 .tv-source small {
-  background: rgba(251, 191, 36, 0.15);
+  background: var(--read-cite-bg);
   color: var(--read-han);
   padding: 1px 7px;
   border-radius: 3px;
@@ -2757,8 +2758,8 @@ function formatSolarDateTime(iso) {
   font-weight: 700;
 }
 .tv-source p { margin: 3px 0; font-size: 12.5px; }
-.tv-source b { color: var(--accent-gold-soft, #f5e6b1); }
-.tv-source-ky b { color: #d65a4a; }
+.tv-source b { color: var(--read-heading); }
+.tv-source-ky b { color: var(--read-vermilion-text); }
 
 .tv-pattern {
   margin: 8px 0;
@@ -2767,12 +2768,12 @@ function formatSolarDateTime(iso) {
   border-left: 2px solid var(--read-border-strong);
 }
 .tv-pattern[data-polarity="positive"] {
-  background: rgba(90, 176, 122, 0.07);
-  border-left-color: rgba(90, 176, 122, 0.55);
+  background: var(--read-note-bg);
+  border-left-color: var(--read-jade);
 }
 .tv-pattern[data-polarity="warning"] {
-  background: rgba(214, 90, 74, 0.07);
-  border-left-color: rgba(214, 90, 74, 0.55);
+  background: var(--read-vermilion-soft);
+  border-left-color: var(--read-vermilion);
 }
 .tv-pattern[data-polarity="neutral"] {
   background: var(--read-overlay-subtle);
@@ -2782,8 +2783,8 @@ function formatSolarDateTime(iso) {
   display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; flex-wrap: wrap;
 }
 .tv-pattern strong { font-size: 13px; }
-.tv-pattern[data-polarity="positive"] strong { color: #5ab07a; }
-.tv-pattern[data-polarity="warning"] strong { color: #d65a4a; }
+.tv-pattern[data-polarity="positive"] strong { color: var(--read-green); }
+.tv-pattern[data-polarity="warning"] strong { color: var(--read-vermilion-text); }
 .tv-pattern[data-polarity="neutral"] strong { color: var(--read-text-dim); }
 .tv-pattern-polarity {
   font-size: 10.5px;
@@ -2794,15 +2795,15 @@ function formatSolarDateTime(iso) {
 }
 .tv-pattern p { margin: 3px 0; font-size: 12.5px; }
 .tv-actionable {
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--read-bg-soft);
   padding: 5px 8px;
   border-radius: 3px;
   font-size: 11.5px !important;
   margin-top: 5px !important;
 }
-.tv-actionable em { color: var(--accent-gold-soft, #f5e6b1); }
+.tv-actionable em { color: var(--read-heading); }
 
-.tv-timing { border-left-color: rgba(245, 158, 11, 0.55); }
+.tv-timing { border-left-color: var(--read-rule); }
 .tv-legend { font-size: 11px !important; color: var(--text-muted, var(--read-text-dim)); margin: 0 0 8px 0 !important; }
 
 .tv-dv-grid {
@@ -2819,30 +2820,30 @@ function formatSolarDateTime(iso) {
   display: flex; flex-direction: column; gap: 3px;
 }
 .tv-dv-cell[data-verdict="tài lộc kích hoạt"] {
-  border-left-color: rgba(245, 158, 11, 0.65);
-  background: rgba(245, 158, 11, 0.08);
+  border-left-color: var(--read-rule);
+  background: var(--read-cite-bg);
 }
 .tv-dv-cell[data-verdict="tài lộc bình"] {
   border-left-color: var(--read-border-strong);
   background: var(--read-overlay-subtle);
 }
 .tv-dv-cell[data-verdict="tài lộc yên"] {
-  border-left-color: rgba(99, 102, 120, 0.4);
-  background: rgba(99, 102, 120, 0.04);
+  border-left-color: var(--read-border-strong);
+  background: var(--read-overlay-subtle);
 }
 .tv-dv-cell header { display: flex; justify-content: space-between; align-items: baseline; }
 .tv-dv-cell header strong { font-size: 11px; color: var(--read-han); }
 .tv-dv-cell header small { font-size: 9.5px; color: var(--text-muted, var(--read-text-dim)); }
-.tv-dv-gz { font-weight: 700; color: var(--accent-gold-soft, #f5e6b1); font-family: ui-monospace, monospace; font-size: 11.5px; }
+.tv-dv-gz { font-weight: 700; color: var(--read-heading); font-family: ui-monospace, monospace; font-size: 11.5px; }
 .tv-dv-verdict { font-size: 10.5px; color: var(--text-muted, var(--read-text-dim)); font-style: italic; }
 .tv-dv-reasons {
   margin: 4px 0 0 14px;
   padding: 0;
   font-size: 10px;
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft);
 }
 
-.tv-strategy { border-left-color: rgba(245, 158, 11, 0.55); }
+.tv-strategy { border-left-color: var(--read-rule); }
 .tv-strategy ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
 .tv-strategy li {
   padding: 5px 10px;
@@ -2851,12 +2852,12 @@ function formatSolarDateTime(iso) {
   background: var(--read-overlay-subtle);
 }
 .tv-strategy li[data-polarity="positive"] {
-  background: rgba(90, 176, 122, 0.08);
-  border-left: 2px solid rgba(90, 176, 122, 0.55);
+  background: var(--read-note-bg);
+  border-left: 2px solid var(--read-jade);
 }
 .tv-strategy li[data-polarity="warning"] {
-  background: rgba(214, 90, 74, 0.08);
-  border-left: 2px solid rgba(214, 90, 74, 0.55);
+  background: var(--read-vermilion-soft);
+  border-left: 2px solid var(--read-vermilion);
 }
 
 /* ── Sức Khỏe section ──────────────────────────────────────────────────── */
@@ -2867,20 +2868,20 @@ function formatSolarDateTime(iso) {
   gap: 6px;
 }
 .sk-trigger-btn {
-  background: linear-gradient(135deg, rgba(244, 114, 182, 0.18), rgba(90, 176, 122, 0.14));
-  border-color: rgba(244, 114, 182, 0.4);
-  color: #f9a8d4;
+  background: linear-gradient(135deg, var(--read-vermilion-soft), var(--read-note-bg));
+  border-color: var(--read-vermilion);
+  color: var(--read-vermilion-text);
   font-weight: 600;
   letter-spacing: 0.2px;
 }
 .sk-trigger-btn:hover:not(:disabled) {
   filter: brightness(1.18);
-  border-color: rgba(244, 114, 182, 0.7);
+  border-color: var(--read-vermilion);
 }
 .sk-h {
-  color: #f9a8d4;
+  color: var(--read-vermilion-text);
   font-size: 14px;
-  border-top: 1px dashed rgba(244, 114, 182, 0.3);
+  border-top: 1px dashed var(--read-vermilion);
   padding-top: 18px;
   margin-top: 22px;
 }
@@ -2892,8 +2893,8 @@ function formatSolarDateTime(iso) {
 .sk-table th {
   text-align: left;
   padding: 4px 6px;
-  background: rgba(244, 114, 182, 0.08);
-  color: #f9a8d4;
+  background: var(--read-vermilion-soft);
+  color: var(--read-vermilion-text);
   font-size: 10.5px;
   text-transform: uppercase;
   letter-spacing: 0.4px;
@@ -2903,31 +2904,31 @@ function formatSolarDateTime(iso) {
   border-bottom: 1px solid var(--read-border);
 }
 .sk-table tr:hover { background: var(--read-overlay-subtle); }
-.sk-constitution { border-left-color: rgba(244, 114, 182, 0.55); }
+.sk-constitution { border-left-color: var(--read-vermilion); }
 .sk-warning {
   margin: 6px 0;
   padding: 7px 9px;
   border-radius: 4px;
 }
 .sk-warning[data-type="excess"] {
-  background: rgba(214, 90, 74, 0.07);
-  border-left: 2px solid rgba(214, 90, 74, 0.55);
+  background: var(--read-vermilion-soft);
+  border-left: 2px solid var(--read-vermilion);
 }
 .sk-warning[data-type="deficient"] {
   background: var(--read-note-bg);
   border-left: 2px solid var(--read-jade);
 }
 .sk-warning header { display: flex; gap: 8px; align-items: baseline; margin-bottom: 3px; }
-.sk-warning[data-type="excess"] strong { color: #d65a4a; font-size: 12.5px; }
+.sk-warning[data-type="excess"] strong { color: var(--read-vermilion-text); font-size: 12.5px; }
 .sk-warning[data-type="deficient"] strong { color: var(--read-jade-soft); font-size: 12.5px; }
 .sk-warning small { color: var(--text-muted, var(--read-text-dim)); font-size: 11px; }
 .sk-warning p { margin: 0; font-size: 12px; }
 
-.sk-dv-warn { border-left-color: rgba(214, 90, 74, 0.5); }
+.sk-dv-warn { border-left-color: var(--read-vermilion); }
 .sk-dv-warn ul { margin: 0; padding: 0 0 0 18px; font-size: 12px; }
-.sk-dv-warn em { color: #d65a4a; font-style: normal; font-weight: 600; }
+.sk-dv-warn em { color: var(--read-vermilion-text); font-style: normal; font-weight: 600; }
 
-.sk-diet { border-left-color: rgba(90, 176, 122, 0.5); }
+.sk-diet { border-left-color: var(--read-jade); }
 .sk-diet-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2935,20 +2936,20 @@ function formatSolarDateTime(iso) {
   margin-top: 8px;
 }
 .sk-diet-cell {
-  background: rgba(90, 176, 122, 0.06);
+  background: var(--read-note-bg);
   padding: 8px 10px;
   border-radius: 4px;
-  border-left: 2px solid rgba(90, 176, 122, 0.4);
+  border-left: 2px solid var(--read-jade);
 }
 .sk-diet-cell[data-role="dung"] {
-  border-left-color: var(--accent-gold-soft, #f5e6b1);
-  background: rgba(245, 230, 177, 0.06);
+  border-left-color: var(--read-heading);
+  background: var(--read-overlay-subtle);
 }
-.sk-diet-cell header strong { font-size: 12px; color: var(--accent-gold-soft, #f5e6b1); }
+.sk-diet-cell header strong { font-size: 12px; color: var(--read-heading); }
 .sk-diet-cell[data-role="hy"] header strong { color: var(--read-jade-soft); }
 .sk-diet-cell small { display: block; font-size: 11px; color: var(--text-muted, var(--read-text-dim)); margin: 3px 0; }
 .sk-diet-cell ul { margin: 4px 0 0 18px; padding: 0; font-size: 11.5px; }
-.sk-diet-avoid { color: #d65a4a !important; }
+.sk-diet-avoid { color: var(--read-vermilion-text) !important; }
 
 .sk-lifestyle { border-left-color: var(--read-jade); }
 
@@ -2977,8 +2978,8 @@ function formatSolarDateTime(iso) {
 .birth-summary {
   margin: 12px 0 4px 0;
   padding: 10px 14px;
-  background: rgba(245, 230, 177, 0.05);
-  border-left: 3px solid var(--accent-gold-soft, #f5e6b1);
+  background: var(--read-overlay-subtle);
+  border-left: 3px solid var(--read-heading);
   border-radius: 4px;
   display: flex;
   flex-direction: column;
@@ -3009,7 +3010,7 @@ function formatSolarDateTime(iso) {
   font-size: 12px;
 }
 .bs-ganzhi {
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
   font-style: italic;
 }
 
@@ -3021,7 +3022,7 @@ function formatSolarDateTime(iso) {
   letter-spacing: 0.6px;
   font-weight: 700;
 }
-.ha-lac-h { color: var(--accent-gold-soft, #f5e6b1); font-size: 14px; }
+.ha-lac-h { color: var(--read-heading); font-size: 14px; }
 
 /* ── Pillars grid ──────────────────────────────────────────────────────── */
 .pillar-grid {
@@ -3039,13 +3040,13 @@ function formatSolarDateTime(iso) {
   gap: 8px;
 }
 .pillar-card.is-day-master {
-  border-color: rgba(232, 201, 90, 0.45);
-  background: rgba(232, 201, 90, 0.06);
-  box-shadow: 0 0 0 1px rgba(232, 201, 90, 0.2);
+  border-color: var(--read-border-strong);
+  background: var(--read-cite-bg);
+  box-shadow: 0 0 0 1px var(--read-border-strong);
 }
 .pillar-head h5 {
   margin: 0; font-size: 14px;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
 }
 .pillar-head small {
   font-size: 11px;
@@ -3083,7 +3084,7 @@ function formatSolarDateTime(iso) {
   list-style: none;
   margin: 0;
   padding: 6px 8px;
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--read-bg-soft);
   border-radius: 3px;
   display: flex;
   flex-direction: column;
@@ -3094,15 +3095,15 @@ function formatSolarDateTime(iso) {
   color: var(--text-muted, var(--read-text-dim));
   line-height: 1.4;
 }
-.pillar-hidden em { color: var(--accent-gold-soft, #f5e6b1); font-style: normal; }
+.pillar-hidden em { color: var(--read-heading); font-style: normal; }
 
 /* ── Day Master card ───────────────────────────────────────────────────── */
 .dm-card {
   display: grid;
   grid-template-columns: 200px 1fr;
   gap: 12px;
-  background: rgba(232, 201, 90, 0.05);
-  border: 1px solid rgba(232, 201, 90, 0.22);
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border-strong);
   border-radius: 7px;
   padding: 12px;
 }
@@ -3115,11 +3116,11 @@ function formatSolarDateTime(iso) {
 }
 .dm-strength strong {
   font-size: 16px;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
 }
-.dm-strength[data-tag="strong"] strong { color: #ffaf5e; }
+.dm-strength[data-tag="strong"] strong { color: var(--read-han); }
 .dm-strength[data-tag="weak"] strong { color: var(--read-jade-soft); }
-.dm-strength[data-tag="balanced"] strong { color: #5ab07a; }
+.dm-strength[data-tag="balanced"] strong { color: var(--read-green); }
 .dm-strength small {
   font-size: 11px;
   color: var(--text-muted, var(--read-text-dim));
@@ -3141,7 +3142,7 @@ function formatSolarDateTime(iso) {
 }
 .dm-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #5ab07a 0%, #e8c95a 100%);
+  background: linear-gradient(90deg, var(--read-green) 0%, var(--read-han) 100%);
   border-radius: 3px;
 }
 .dm-bar-value { text-align: right; font-family: ui-monospace, monospace; color: var(--read-text); }
@@ -3179,7 +3180,7 @@ function formatSolarDateTime(iso) {
 /* ── Hà Lạc section ────────────────────────────────────────────────────── */
 .ha-lac-intro {
   font-size: 13px;
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft);
   font-family: ui-monospace, monospace;
   background: var(--read-note-bg);
   border: 1px solid var(--read-border-strong);
@@ -3201,7 +3202,7 @@ function formatSolarDateTime(iso) {
   border-radius: 7px;
   padding: 12px;
 }
-.halac-quai[data-which="tien"] { border-left: 3px solid var(--accent-gold, #e8c95a); }
+.halac-quai[data-which="tien"] { border-left: 3px solid var(--read-han); }
 .halac-quai[data-which="hau"]  { border-left: 3px solid var(--accent-teal, var(--read-jade)); }
 .halac-quai header h5 {
   margin: 0 0 2px 0;
@@ -3226,7 +3227,7 @@ function formatSolarDateTime(iso) {
 .halac-quai-body > div { flex: 1; display: flex; flex-direction: column; gap: 2px; }
 .halac-quai-body strong {
   font-size: 18px;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
 }
 .halac-quai-body small {
   font-size: 11px;
@@ -3235,13 +3236,13 @@ function formatSolarDateTime(iso) {
 .halac-quai-body p {
   margin: 2px 0;
   font-size: 12px;
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft);
 }
 .nd-tag { color: var(--accent-teal, var(--read-jade-soft)) !important; }
-.nd-tag b { color: var(--accent-gold, #e8c95a); }
+.nd-tag b { color: var(--read-han); }
 .halac-arrow {
   font-size: 28px;
-  color: var(--accent-gold, #e8c95a);
+  color: var(--read-han);
   text-align: center;
 }
 
@@ -3264,11 +3265,11 @@ function formatSolarDateTime(iso) {
   align-items: center;
 }
 .traj-stage.is-nd {
-  background: rgba(232, 201, 90, 0.09);
-  border-color: rgba(232, 201, 90, 0.4);
+  background: var(--read-cite-bg);
+  border-color: var(--read-border-strong);
 }
 .traj-stage.is-hau { border-left: 3px solid var(--accent-teal, var(--read-jade)); }
-.traj-stage.is-tien { border-left: 3px solid var(--accent-gold, #e8c95a); }
+.traj-stage.is-tien { border-left: 3px solid var(--read-han); }
 .traj-age {
   display: flex;
   flex-direction: column;
@@ -3277,7 +3278,7 @@ function formatSolarDateTime(iso) {
 }
 .traj-age strong {
   font-size: 13px;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
 }
 .traj-age small {
   font-size: 10px;
@@ -3296,8 +3297,8 @@ function formatSolarDateTime(iso) {
 .halac-notes-block {
   font-size: 12px;
   color: var(--text-muted, var(--read-text-dim));
-  background: rgba(214, 90, 74, 0.06);
-  border-left: 2px solid #d65a4a;
+  background: var(--read-vermilion-soft);
+  border-left: 2px solid var(--read-vermilion-text);
   padding: 8px 12px;
   border-radius: 0 4px 4px 0;
   display: flex;
@@ -3305,35 +3306,35 @@ function formatSolarDateTime(iso) {
   gap: 4px;
   margin: 0;
 }
-.halac-notes-block b { color: #f5b08c; }
+.halac-notes-block b { color: var(--read-vermilion-text); }
 
 /* ── Thâm Nhuần Hà Lạc (vòng 1-9, Xuân Cang p1-180) ───────────────────── */
 .halac-tham-nhuan {
   margin: 18px 0 24px;
   padding: 14px 16px;
-  background: linear-gradient(135deg, rgba(232, 201, 90, 0.04), var(--read-note-bg));
-  border: 1px solid rgba(232, 201, 90, 0.18);
+  background: linear-gradient(135deg, var(--read-cite-bg), var(--read-note-bg));
+  border: 1px solid var(--read-border-strong);
   border-radius: 8px;
 }
 .tn-h {
-  color: var(--accent-gold, #e8c95a);
+  color: var(--read-han);
   margin-top: 0;
   font-size: 14px;
 }
 .tn-intro {
   font-size: 12px;
   font-style: italic;
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft);
   margin: 0 0 14px;
 }
 .tn-block {
   margin: 10px 0;
   padding: 10px 12px;
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--read-bg-soft);
   border-radius: 6px;
-  border-left: 3px solid rgba(232, 201, 90, 0.4);
+  border-left: 3px solid var(--read-border-strong);
 }
-.tn-block[open] { border-left-color: var(--accent-gold, #e8c95a); }
+.tn-block[open] { border-left-color: var(--read-han); }
 .tn-summary {
   cursor: pointer;
   font-size: 13px;
@@ -3347,7 +3348,7 @@ function formatSolarDateTime(iso) {
 .tn-summary::-webkit-details-marker { display: none; }
 .tn-summary::before {
   content: "▸";
-  color: var(--accent-gold, #e8c95a);
+  color: var(--read-han);
   font-size: 10px;
   transition: transform 0.15s;
 }
@@ -3361,10 +3362,10 @@ function formatSolarDateTime(iso) {
   color: var(--accent-teal, var(--read-jade-soft));
   margin-left: 4px;
 }
-.tn-tag[data-grade="khanh_tuong"] { background: rgba(232, 201, 90, 0.22); color: #f5e6b1; }
+.tn-tag[data-grade="khanh_tuong"] { background: var(--read-cite-bg); color: var(--read-heading); }
 .tn-tag[data-grade="phu_quy"] { background: var(--read-note-bg); color: var(--read-jade-soft); }
-.tn-tag[data-grade="trung_binh"] { background: rgba(245, 176, 140, 0.18); color: #f5b08c; }
-.tn-tag[data-grade="khong_hop_cach"] { background: rgba(255, 100, 100, 0.18); color: #ff8e8e; }
+.tn-tag[data-grade="trung_binh"] { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
+.tn-tag[data-grade="khong_hop_cach"] { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
 .tn-list {
   list-style: none;
   padding: 0;
@@ -3385,11 +3386,11 @@ function formatSolarDateTime(iso) {
   width: 14px;
   font-weight: bold;
 }
-.tn-pos .tn-icon { color: #6dd0a8; }
-.tn-neg .tn-icon { color: #f08585; }
-.tn-neutral .tn-icon { color: rgba(255, 255, 255, 0.35); }
-.tn-pos b { color: #6dd0a8; }
-.tn-neg b { color: #f08585; }
+.tn-pos .tn-icon { color: var(--read-jade-soft); }
+.tn-neg .tn-icon { color: var(--read-vermilion-text); }
+.tn-neutral .tn-icon { color: var(--read-border); }
+.tn-pos b { color: var(--read-jade-soft); }
+.tn-neg b { color: var(--read-vermilion-text); }
 .tn-guard {
   margin-top: 10px;
   font-size: 11px;
@@ -3399,7 +3400,7 @@ function formatSolarDateTime(iso) {
   padding-top: 8px;
 }
 .vn-bang { margin: 8px 0; }
-.vn-nam-nay td { font-weight: 700; background: var(--read-surface-2, var(--read-overlay-hover)); }
+.vn-nam-nay td { font-weight: 700; background: var(--read-overlay-hover)); }
 .lc-cung { margin: 10px 0; padding: 8px 12px; border-left: 2px solid var(--read-border, var(--read-border-strong)); }
 .lc-cung h6 { margin: 0 0 4px; font-size: 14px; }
 .tn-narr { font-size: 13px; line-height: 1.6; color: var(--read-text-soft); margin: 6px 0; }
@@ -3407,7 +3408,7 @@ function formatSolarDateTime(iso) {
 .tn-loi-sach small { font-style: normal; opacity: 0.8; }
 
 .md-h5 {
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
   font-size: 13px;
   margin: 10px 0 6px;
 }
@@ -3430,7 +3431,7 @@ function formatSolarDateTime(iso) {
 .halac-interpretation {
   font-size: 13px;
   font-style: italic;
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft);
   border-left: 2px solid var(--accent-teal, var(--read-jade));
   padding-left: 12px;
   margin: 0;
@@ -3438,27 +3439,27 @@ function formatSolarDateTime(iso) {
 
 /* ── Cách Cục ──────────────────────────────────────────────────────────── */
 .cach-cuc-card {
-  background: rgba(232, 201, 90, 0.04);
-  border: 1px solid rgba(232, 201, 90, 0.2);
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border-strong);
   border-radius: 8px;
   padding: 14px 16px;
 }
-.cach-cuc-card[data-polarity="favorable"] { border-left: 3px solid #5ab07a; }
-.cach-cuc-card[data-polarity="mixed"]     { border-left: 3px solid #c0a878; }
-.cach-cuc-card[data-polarity="challenging"] { border-left: 3px solid #d65a4a; }
-.cach-cuc-card[data-polarity="neutral"]   { border-left: 3px solid #9a9a9a; }
+.cach-cuc-card[data-polarity="favorable"] { border-left: 3px solid var(--read-jade); }
+.cach-cuc-card[data-polarity="mixed"]     { border-left: 3px solid var(--read-rule); }
+.cach-cuc-card[data-polarity="challenging"] { border-left: 3px solid var(--read-vermilion); }
+.cach-cuc-card[data-polarity="neutral"]   { border-left: 3px solid var(--read-text-dim); }
 
 .cach-cuc-card header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  border-bottom: 1px dashed rgba(232, 201, 90, 0.2);
+  border-bottom: 1px dashed var(--read-border-strong);
   padding-bottom: 8px;
   margin-bottom: 10px;
 }
 .cach-cuc-card header h3 {
   margin: 0;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
   font-size: 16px;
 }
 .cc-polarity {
@@ -3466,15 +3467,15 @@ function formatSolarDateTime(iso) {
   padding: 3px 9px;
   border-radius: 3px;
   background: var(--read-overlay-subtle);
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft);
   font-weight: 600;
 }
 .cc-based-on {
   margin: 0 0 8px 0;
   font-size: 12px;
-  color: var(--text-muted, var(--read-text-soft));
+  color: var(--read-text-dim);
 }
-.cc-based-on b { color: var(--accent-gold-soft, #f5e6b1); }
+.cc-based-on b { color: var(--read-heading); }
 .cc-based-on em { color: var(--accent-teal, var(--read-jade-soft)); font-style: normal; }
 .cc-label {
   font-size: 10px;
@@ -3498,12 +3499,12 @@ function formatSolarDateTime(iso) {
 }
 .cc-fav, .cc-ky { padding: 10px 12px; border-radius: 5px; }
 .cc-fav {
-  background: rgba(90, 176, 122, 0.06);
-  border-left: 3px solid #5ab07a;
+  background: var(--read-note-bg);
+  border-left: 3px solid var(--read-jade);
 }
 .cc-ky {
-  background: rgba(214, 90, 74, 0.06);
-  border-left: 3px solid #d65a4a;
+  background: var(--read-vermilion-soft);
+  border-left: 3px solid var(--read-vermilion);
 }
 .cc-fav h6, .cc-ky h6 {
   margin: 0 0 4px 0;
@@ -3511,13 +3512,13 @@ function formatSolarDateTime(iso) {
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
-.cc-fav h6 { color: #88d39e; }
-.cc-ky h6  { color: #f5b08c; }
+.cc-fav h6 { color: var(--read-green); }
+.cc-ky h6  { color: var(--read-vermilion-text); }
 .cc-fav p, .cc-ky p {
   margin: 0;
   font-size: 12.5px;
   line-height: 1.55;
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft);
 }
 .cc-note {
   font-size: 11px;
@@ -3528,8 +3529,8 @@ function formatSolarDateTime(iso) {
 
 /* ── Dụng Thần ─────────────────────────────────────────────────────────── */
 .dung-than-card {
-  background: rgba(232, 201, 90, 0.04);
-  border: 1px solid rgba(232, 201, 90, 0.2);
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border-strong);
   border-radius: 8px;
   padding: 14px;
 }
@@ -3560,7 +3561,7 @@ function formatSolarDateTime(iso) {
 }
 .dt-cell small {
   font-size: 11px;
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft);
 }
 .dt-reason {
   font-size: 13px;
@@ -3601,9 +3602,9 @@ function formatSolarDateTime(iso) {
   flex-direction: column;
   gap: 4px;
 }
-.ts-cell[data-score="high"] { border-left: 3px solid #5ab07a; }
-.ts-cell[data-score="mid"]  { border-left: 3px solid #9a9a9a; }
-.ts-cell[data-score="low"]  { border-left: 3px solid #d65a4a; }
+.ts-cell[data-score="high"] { border-left: 3px solid var(--read-jade); }
+.ts-cell[data-score="mid"]  { border-left: 3px solid var(--read-text-dim); }
+.ts-cell[data-score="low"]  { border-left: 3px solid var(--read-vermilion); }
 .ts-cell header {
   display: flex;
   justify-content: space-between;
@@ -3618,26 +3619,26 @@ function formatSolarDateTime(iso) {
 }
 .ts-cell header small {
   font-size: 14px;
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft);
   font-weight: 600;
 }
 .ts-cell strong {
   font-size: 15px;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
 }
 .ts-score {
   font-size: 12px;
   font-weight: 700;
   font-family: ui-monospace, monospace;
-  color: #d65a4a;
+  color: var(--read-vermilion-text);
 }
-.ts-score[data-positive="true"] { color: #5ab07a; }
+.ts-score[data-positive="true"] { color: var(--read-green); }
 .ts-total {
   margin: 6px 0 0 0;
   font-size: 12px;
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft);
 }
-.ts-total b { color: var(--accent-gold-soft, #f5e6b1); }
+.ts-total b { color: var(--read-heading); }
 
 /* ── Thần Sát ──────────────────────────────────────────────────────────── */
 .ts-empty {
@@ -3665,8 +3666,8 @@ function formatSolarDateTime(iso) {
 .ts-hai-cach {
   margin: 8px 0;
   padding: 8px 10px;
-  border-left: 3px solid var(--read-rule, var(--read-border, #8a7a4a));
-  background: var(--read-surface-2, rgba(184, 134, 11, 0.08));
+  border-left: 3px solid var(--read-rule, var(--read-border, var(--read-text-dim)));
+  background: var(--read-overlay-hover));
   color: var(--read-text, inherit);
   font-size: 12.5px;
   line-height: 1.6;
@@ -3676,7 +3677,7 @@ function formatSolarDateTime(iso) {
 .ts-loi-dan, .ts-khong-vong {
   font-size: 12.5px;
   line-height: 1.55;
-  color: var(--read-text-soft, var(--text-soft, #b9b3a3));
+  color: var(--read-text-soft);
   margin: 0 0 10px;
 }
 .ts-khong-vong { margin-top: 10px; }
@@ -3684,25 +3685,25 @@ function formatSolarDateTime(iso) {
   font-size: 12px;
   line-height: 1.5;
   margin: 4px 0 0;
-  color: var(--read-text-soft, var(--text-soft, #b9b3a3));
+  color: var(--read-text-soft);
 }
 .ts-nguon { font-style: italic; }
 .ts-sach { margin-top: 6px; }
 .lg-loi-dan { font-size: 0.92em; font-style: italic; opacity: 0.85; margin: 2px 0 8px; }
-.dv-buoc { margin: 6px 0 6px 18px; padding: 0; font-size: 0.92em; line-height: 1.55; color: var(--read-fg-soft, inherit); }
+.dv-buoc { margin: 6px 0 6px 18px; padding: 0; font-size: 0.92em; line-height: 1.55; color: var(--read-text-soft); }
 .dv-buoc li { margin-bottom: 4px; }
 .ts-sach summary {
   cursor: pointer;
   font-size: 12px;
   color: var(--accent-teal, var(--read-jade-soft));
 }
-.ts-star[data-polarity="lành"] { border-left: 3px solid #5ab07a; }
-.ts-star[data-polarity="dữ"] { border-left: 3px solid #d65a4a; }
-.ts-star[data-polarity="trung tính"] { border-left: 3px solid #c0a878; }
+.ts-star[data-polarity="lành"] { border-left: 3px solid var(--read-jade); }
+.ts-star[data-polarity="dữ"] { border-left: 3px solid var(--read-vermilion); }
+.ts-star[data-polarity="trung tính"] { border-left: 3px solid var(--read-rule); }
 .ts-star-head { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
 .ts-star-head strong {
   font-size: 13px;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
 }
 .ts-tag {
   background: var(--read-note-bg);
@@ -3729,16 +3730,16 @@ function formatSolarDateTime(iso) {
   margin: 4px 0 0 0;
   font-size: 12px;
   line-height: 1.5;
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft);
 }
 
 /* ── Đại Vận ────────────────────────────────────────────────────────────── */
 .dv-meta {
   font-size: 13px;
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft);
   margin: 0;
 }
-.dv-meta b { color: var(--accent-gold-soft, #f5e6b1); }
+.dv-meta b { color: var(--read-heading); }
 .dv-meta small { color: var(--text-muted, var(--read-text-dim)); }
 .dai-van-list {
   list-style: none;
@@ -3749,8 +3750,8 @@ function formatSolarDateTime(iso) {
   gap: 6px;
 }
 .dv-cycle {
-  background: rgba(232, 201, 90, 0.05);
-  border: 1px solid rgba(232, 201, 90, 0.18);
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border-strong);
   border-radius: 5px;
   padding: 8px 10px;
   display: flex;
@@ -3761,7 +3762,7 @@ function formatSolarDateTime(iso) {
 .dv-age { display: flex; flex-direction: column; align-items: center; min-width: 46px; }
 .dv-age strong {
   font-size: 12px;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
 }
 .dv-age small {
   font-size: 9.5px;
@@ -3776,7 +3777,7 @@ function formatSolarDateTime(iso) {
 }
 .dv-stem {
   font-size: 14px;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
   font-weight: 700;
 }
 .dv-branch {
@@ -3814,7 +3815,7 @@ function formatSolarDateTime(iso) {
 .bt-divider {
   border: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border-color, #ddd), transparent);
+  background: linear-gradient(90deg, transparent, var(--read-border), transparent);
   margin: 1.5rem 0 1rem;
 }
 
@@ -3839,7 +3840,7 @@ function formatSolarDateTime(iso) {
 .bt-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  background: var(--read-bg-soft);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -3857,7 +3858,7 @@ function formatSolarDateTime(iso) {
   border-radius: 10px;
   position: relative;
   border: 1px solid var(--read-border);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 40px var(--read-bg-soft);
 }
 .bt-modal-close {
   position: absolute;

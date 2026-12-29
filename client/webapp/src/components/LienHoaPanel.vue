@@ -421,7 +421,7 @@ const summaryByLucThan = computed(() => {
 }
 
 .apply-btn {
-  background: rgba(232,201,90,0.2); border: 1px solid var(--border-accent, rgba(232,201,90,0.5));
+  background: var(--read-cite-bg); border: 1px solid var(--border-accent, rgba(232,201,90,0.5));
   color: var(--accent-gold, #e8c95a); padding: 9px 18px; border-radius: 7px;
   font-size: 14px; font-weight: 700; cursor: pointer;
 }
@@ -435,7 +435,7 @@ const summaryByLucThan = computed(() => {
 .lh-summary {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 10px;
-  background: rgba(232,201,90,0.06);
+  background: var(--read-cite-bg);
   border: 1px solid var(--border-accent, rgba(232,201,90,0.3));
   padding: 12px; border-radius: 8px;
 }
@@ -474,9 +474,9 @@ h5 {
 .kt-card:hover { background: var(--read-overlay-hover); }
 .kt-card.tien_de {
   border-color: var(--border-accent, rgba(232,201,90,0.35));
-  background: rgba(232,201,90,0.05);
+  background: var(--read-cite-bg);
 }
-.kt-card.expanded { background: rgba(232,201,90,0.05); }
+.kt-card.expanded { background: var(--read-cite-bg); }
 
 .kt-head {
   display: grid; grid-template-columns: 90px 110px 1fr 160px;
@@ -484,7 +484,7 @@ h5 {
 }
 .kt-index { color: var(--accent-gold, #e8c95a); font-weight: 700; font-size: 12px; }
 .kt-coords code {
-  background: rgba(0,0,0,0.3); padding: 1px 6px; border-radius: 3px;
+  background: var(--read-overlay-subtle); padding: 1px 6px; border-radius: 3px;
   font-size: 12px; color: var(--text-secondary, var(--read-text-soft));
 }
 .kt-coords b { color: var(--accent-gold-soft, #f5e6b1); }
@@ -498,7 +498,7 @@ h5 {
 }
 .hex-link:hover {
   color: var(--accent-gold, #e8c95a);
-  border-bottom-color: rgba(232, 201, 90, 0.55);
+  border-bottom-color: var(--read-border-strong);
 }
 .kt-chanh b { color: var(--text-muted, var(--read-text-dim)); font-weight: 500; }
 .kt-chanh small { color: var(--text-muted, var(--read-text-dim)); font-size: 11px; }
@@ -524,7 +524,7 @@ h5 {
 }
 .quai-block.menh {
   border-color: var(--border-accent, rgba(232,201,90,0.35));
-  background: rgba(232,201,90,0.06);
+  background: var(--read-cite-bg);
 }
 .quai-block.clickable { cursor: pointer; transition: background 0.15s, transform 0.12s; }
 .quai-block.clickable:hover {
@@ -533,7 +533,7 @@ h5 {
   transform: translateY(-1px);
 }
 .quai-block.menh.clickable:hover {
-  background: rgba(232, 201, 90, 0.12);
+  background: var(--read-cite-bg);
 }
 .quai-block h6 {
   margin: 0; font-size: 11px;
@@ -604,7 +604,7 @@ h5 {
 }
 
 .synthesis-card {
-  background: linear-gradient(180deg, var(--read-note-bg) 0%, rgba(232, 201, 90, 0.04) 100%);
+  background: linear-gradient(180deg, var(--read-note-bg) 0%, var(--read-cite-bg) 100%);
   border: 1px solid var(--read-border-strong);
   border-radius: 8px;
   padding: 16px 18px;
@@ -662,16 +662,16 @@ h5 {
   border-radius: 8px; padding: 12px;
   display: flex; flex-direction: column; gap: 6px;
 }
-.domain-card[data-domain="marriage"] { border-left: 3px solid #c25a78; }
-.domain-card[data-domain="wealth"]   { border-left: 3px solid #e8c95a; }
-.domain-card[data-domain="house"]    { border-left: 3px solid #9a7b4a; }
-.domain-card[data-domain="health"]   { border-left: 3px solid #5ab07a; }
+.domain-card[data-domain="marriage"] { border-left: 3px solid var(--read-vermilion); }
+.domain-card[data-domain="wealth"]   { border-left: 3px solid var(--read-border-strong); }
+.domain-card[data-domain="house"]    { border-left: 3px solid var(--read-border-strong); }
+.domain-card[data-domain="health"]   { border-left: 3px solid var(--read-jade); }
 .domain-card[data-domain="travel"]   { border-left: 3px solid var(--read-jade); }
-.domain-card[data-domain="life_arc"] { border-left: 3px solid #d68a4a; }
-.domain-card[data-domain="children"] { border-left: 3px solid #f5b08c; }
-.domain-card[data-domain="study"]    { border-left: 3px solid #88d39e; }
-.domain-card[data-domain="lawsuit"]  { border-left: 3px solid #d65a4a; }
-.domain-card[data-domain="career"]   { border-left: 3px solid #5b8ee5; }
+.domain-card[data-domain="life_arc"] { border-left: 3px solid var(--read-border-strong); }
+.domain-card[data-domain="children"] { border-left: 3px solid var(--read-border-strong); }
+.domain-card[data-domain="study"]    { border-left: 3px solid var(--read-jade); }
+.domain-card[data-domain="lawsuit"]  { border-left: 3px solid var(--read-vermilion); }
+.domain-card[data-domain="career"]   { border-left: 3px solid var(--read-border-strong); }
 .domain-head { display: flex; align-items: center; gap: 8px; }
 .domain-icon { font-size: 16px; }
 .domain-head h6 {
@@ -689,7 +689,7 @@ h5 {
 }
 .domain-evidence {
   list-style: none; margin: 4px 0 0 0; padding: 6px 10px;
-  background: rgba(0,0,0,0.18); border-radius: 4px;
+  background: var(--read-overlay-subtle); border-radius: 4px;
   display: flex; flex-direction: column; gap: 2px;
 }
 .domain-evidence li {

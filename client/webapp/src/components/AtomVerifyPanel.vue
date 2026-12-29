@@ -205,11 +205,11 @@ onMounted(() => { loadStats(); loadBooks(); });
 .av-sub { color: var(--read-muted, #888); font-size: .9rem; line-height: 1.6; }
 .av-stats { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; margin-top: .7rem; font-size: .9rem; }
 .av-stat b { font-size: 1.05rem; }
-.av-rej b { color: #c2410c; }
+.av-rej b { color: var(--read-han); }
 .av-mut { color: var(--read-muted, #999); }
 .av-bar { flex: 1; min-width: 120px; height: 8px; border-radius: 4px; background: var(--read-border, #e5e5e5); overflow: hidden; }
 .av-bar-fill { height: 100%; background: linear-gradient(90deg, #16a34a, #65a30d); }
-.av-err { color: #c2410c; background: rgba(217,119,6,.08); padding: .5rem .7rem; border-radius: 6px; }
+.av-err { color: var(--read-han); background: var(--read-cite-bg); padding: .5rem .7rem; border-radius: 6px; }
 .av-books { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1rem 0; }
 .av-book { text-align: left; display: flex; flex-direction: column; gap: .15rem; cursor: pointer;
   border: 1px solid var(--read-border, #ccc); border-radius: 10px; padding: .55rem .8rem; background: transparent; color: inherit; }
@@ -220,8 +220,8 @@ onMounted(() => { loadStats(); loadBooks(); });
 .av-sec { text-align: left; cursor: pointer; border: 1px solid var(--read-border, #ddd); border-radius: 8px;
   padding: .35rem .6rem; background: transparent; color: inherit; display: flex; flex-direction: column; gap: .1rem; }
 .av-sec.on { border-color: var(--read-jade); background: var(--read-note-bg); }
-.av-sec.st-verified { border-left: 3px solid #16a34a; }
-.av-sec.st-done { border-left: 3px solid #ca8a04; }
+.av-sec.st-verified { border-left: 3px solid var(--read-jade); }
+.av-sec.st-done { border-left: 3px solid var(--read-border-strong); }
 .av-sec-ten { font-size: .85rem; font-weight: 500; }
 .av-sec-meta { font-size: .72rem; color: var(--read-muted, #999); }
 .av-atoms-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .5rem; }
@@ -236,12 +236,12 @@ onMounted(() => { loadStats(); loadBooks(); });
 .av-atom.sel { background: var(--read-note-bg); border-color: var(--read-jade); }
 .av-atom { border: 1px solid var(--read-border, #ddd); border-radius: 10px; padding: .8rem 1rem; margin-bottom: .7rem;
   background: var(--read-bg, transparent); }
-.av-atom.ok { border-left: 3px solid #16a34a; }
-.av-atom.no { border-left: 3px solid #c2410c; opacity: .7; }
+.av-atom.ok { border-left: 3px solid var(--read-jade); }
+.av-atom.no { border-left: 3px solid var(--read-border-strong); opacity: .7; }
 .av-atom-q { font-weight: 600; line-height: 1.6; }
 .av-atom-sid { font-size: .78rem; color: var(--read-muted, #888); margin: .25rem 0; }
 .av-atom-src { margin: .5rem 0; padding: .4rem .7rem; border-left: 2px solid var(--read-border, #ccc);
-  font-size: .9rem; line-height: 1.65; color: var(--read-fg, inherit); background: rgba(0,0,0,.02); }
+  font-size: .9rem; line-height: 1.65; color: var(--read-fg, inherit); background: var(--read-overlay-subtle); }
 .av-atom-src cite { display: block; font-size: .76rem; color: var(--read-muted, #999); font-style: normal; margin-top: .2rem; }
 .av-atom-com { margin: .4rem 0; font-size: .88rem; }
 .av-atom-com summary { cursor: pointer; color: var(--read-muted, #888); }
@@ -249,12 +249,12 @@ onMounted(() => { loadStats(); loadBooks(); });
 .av-atom-vd { color: var(--read-muted, #777); font-style: italic; }
 .av-atom-ly { border-left: 2px solid var(--read-accent, #534AB7); padding-left: .55rem; }
 .av-atom-cs { color: var(--read-muted, #777); font-size: .85rem; }
-.av-atom-warn { font-size: .82rem; color: #c2410c; margin: .35rem 0; }
+.av-atom-warn { font-size: .82rem; color: var(--read-han); margin: .35rem 0; }
 .av-atom-acts { display: flex; gap: .5rem; margin-top: .6rem; }
 .av-ok, .av-no, .av-reset { padding: .4rem .9rem; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: .9rem;
   border: 1px solid var(--read-border, #ccc); background: transparent; color: inherit; }
-.av-ok.active { background: #16a34a; color: #fff; border-color: transparent; }
-.av-no.active { background: #c2410c; color: #fff; border-color: transparent; }
-.av-ok:hover { border-color: #16a34a; }
-.av-no:hover { border-color: #c2410c; }
+.av-ok.active { background: #16a34a; color: #fffaf0; border-color: transparent; }
+.av-no.active { background: #c2410c; color: #fffaf0; border-color: transparent; }
+.av-ok:hover { border-color: var(--read-jade); }
+.av-no:hover { border-color: var(--read-border-strong); }
 </style>

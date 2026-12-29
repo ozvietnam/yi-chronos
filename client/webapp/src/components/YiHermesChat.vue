@@ -6,20 +6,54 @@
  * Context-aware: knows active tab + active person.
  */
 
-import { computed, nextTick, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import { yiHermesChat } from "../lib/api";
-import { activePerson } from "../stores/profileStore.js";
+import { activePerson, personLabel } from "../stores/userDataStore.js";
 
 const props = defineProps({
   activeTab: { type: String, default: "" },
 });
+const emit = defineEmits(["navigate"]);
 
+const instanceId = `hermes-chat-${Math.random().toString(36).slice(2, 9)}`;
 const isOpen = ref(false);
 const turns = ref([]);   // {role: 'user'|'hermes', content, intent?, tokens_used?}
 const inputText = ref("");
 const sending = ref(false);
 const errorMsg = ref("");
 const messagesRef = ref(null);
+
+function openChat() {
+  window.dispatchEvent(new CustomEvent("yi:popover-open", { detail: instanceId }));
+  isOpen.value = true;
+}
+function closeChat() {
+  isOpen.value = false;
+}
+function onOtherPopoverOpen(e) {
+  if (e?.detail !== instanceId && isOpen.value) isOpen.value = false;
+}
+function onEsc(e) {
+  if (e.key === "Escape" && isOpen.value) isOpen.value = false;
+}
+function openCouncil() {
+  isOpen.value = false;
+  emit("navigate", "hoi-hermes");
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent("yi-nav-tab", { detail: "hoi-hermes" }));
+  }
+}
+
+onMounted(() => {
+  window.addEventListener("yi:popover-open", onOtherPopoverOpen);
+  document.addEventListener("keydown", onEsc);
+});
+onBeforeUnmount(() => {
+  window.removeEventListener("yi:popover-open", onOtherPopoverOpen);
+  document.removeEventListener("keydown", onEsc);
+});
+
+const activePersonDisplay = computed(() => (activePerson.value ? personLabel(activePerson.value) : ""));
 
 const personContext = computed(() => {
   const p = activePerson.value;
@@ -95,10 +129,10 @@ function clearChat() {
 }
 
 const quickPrompts = [
-  { label: "🔎 Giải nghĩa Dụng Thần", text: "Dụng Thần" },
-  { label: "📖 Tóm tắt lá số đang mở", text: "Tóm tắt giúp tôi lá số đang xem" },
-  { label: "🏛️ Các môn xem khác nhau thế nào?", text: "Cho tôi hỏi các môn xem khác nhau gì" },
-  { label: "⚖️ Đặt câu hỏi cho Hội đồng đa môn", text: "Tôi muốn hỏi Hội đồng đa môn về một quyết định lớn" },
+  { label: "Giải nghĩa Dụng Thần", text: "Dụng Thần" },
+  { label: "Tóm tắt lá số đang mở", text: "Tóm tắt giúp tôi lá số đang xem" },
+  { label: "Các môn xem khác nhau thế nào?", text: "Cho tôi hỏi các môn xem khác nhau gì" },
+  { label: "Đặt câu hỏi cho Hội đồng đa môn", text: "Tôi muốn hỏi Hội đồng đa môn về một quyết định lớn" },
 ];
 
 function useQuickPrompt(text) {
@@ -107,13 +141,13 @@ function useQuickPrompt(text) {
 
 function intentBadge(intent) {
   const map = {
-    greeting: { emoji: "👋", label: "chào hỏi" },
-    glossary_hit: { emoji: "📚", label: "từ điển" },
-    question: { emoji: "💭", label: "câu hỏi" },
-    question_fallback: { emoji: "🔄", label: "trả lời nhanh" },
-    route_to_council: { emoji: "⚖️", label: "→ hội đồng" },
+    greeting: { label: "Chào hỏi" },
+    glossary_hit: { label: "Từ điển" },
+    question: { label: "Câu hỏi" },
+    question_fallback: { label: "Trả lời nhanh" },
+    route_to_council: { label: "Chuyển Hội đồng" },
   };
-  return map[intent] || { emoji: "💬", label: "trả lời" };
+  return map[intent] || { label: "Trả lời" };
 }
 </script>
 
@@ -123,28 +157,31 @@ function intentBadge(intent) {
     v-if="!isOpen"
     class="hermes-fab"
     type="button"
-    @click="isOpen = true"
+    @click="openChat"
     title="Trợ lý lá số"
+    aria-label="Mở Trợ lý Cổ Thư"
   >
+    <span class="fab-seal" aria-hidden="true">問</span>
     <span class="fab-text">Trợ lý lá số</span>
   </button>
 
   <!-- Chat overlay -->
   <Teleport to="body">
     <div v-if="isOpen" class="hermes-overlay">
-      <div class="hermes-panel">
+      <div class="hermes-panel" role="dialog" aria-label="Trợ lý Cổ Thư">
         <header class="hermes-header">
           <div class="header-title">
             <div>
               <h3>Trợ lý Cổ Thư</h3>
-              <small>Giải nghĩa sao &amp; lá số đang xem</small>
+              <small v-if="activePersonDisplay">Đang xem: {{ activePersonDisplay }}</small>
+              <small v-else>Giải nghĩa sao &amp; thuật ngữ sách cổ</small>
             </div>
           </div>
           <div class="header-actions">
-            <button type="button" class="icon-btn" @click="clearChat" title="Xoá lịch sử trong cuộc trò chuyện">
-              🗑
+            <button type="button" class="icon-btn" @click="clearChat" title="Xoá lịch sử trò chuyện" aria-label="Xoá lịch sử trò chuyện">
+              Xoá
             </button>
-            <button type="button" class="icon-btn close" @click="isOpen = false" title="Đóng">
+            <button type="button" class="icon-btn close" @click="closeChat" title="Đóng" aria-label="Đóng">
               ×
             </button>
           </div>
@@ -177,12 +214,12 @@ function intentBadge(intent) {
             <div class="turn-bubble">
               <header v-if="t.role === 'hermes' && t.intent" class="turn-meta">
                 <span class="intent-badge">
-                  {{ intentBadge(t.intent).emoji }} {{ intentBadge(t.intent).label }}
+                  {{ intentBadge(t.intent).label }}
                 </span>
               </header>
               <div class="turn-content" v-html="renderMarkdown(t.content)"></div>
               <div v-if="t.suggest_council" class="council-cta">
-                <button type="button" class="council-btn">⚖️ Gọi Hội Đồng (sắp có)</button>
+                <button type="button" class="council-btn" @click="openCouncil">Mở Hỏi chuyên gia đa môn →</button>
               </div>
             </div>
           </div>
@@ -268,7 +305,14 @@ export default { methods: { renderMarkdown } };
 }
 .hermes-fab:hover {
   background: var(--read-cite-bg);
-  border-color: var(--accent-gold);
+  border-color: var(--read-rule);
+}
+.fab-seal {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--read-han);
+  font-size: 1rem;
+  line-height: 1;
 }
 
 .hermes-overlay {

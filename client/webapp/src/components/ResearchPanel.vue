@@ -283,12 +283,12 @@ onUnmounted(stopPolling);
 <style scoped>
 .research-panel {
   padding: 1rem;
-  color: #e2e8f0;
+  color: var(--read-text);
   max-width: 1100px;
   margin: 0 auto;
 }
-.page-head h2 { color: #c4b5fd; margin: 0 0 0.3rem; }
-.hint { color: #94a3b8; font-size: 0.85rem; margin: 0 0 1rem; }
+.page-head h2 { color: var(--read-link); margin: 0 0 0.3rem; }
+.hint { color: var(--read-link); font-size: 0.85rem; margin: 0 0 1rem; }
 
 .msg {
   padding: 0.4rem 0.7rem;
@@ -296,11 +296,12 @@ onUnmounted(stopPolling);
   margin-bottom: 0.8rem;
   font-size: 0.9rem;
 }
-.msg.ok { background: rgba(34, 197, 94, 0.15); color: #86efac; }
-.msg.error { background: rgba(239, 68, 68, 0.1); color: #fca5a5; }
+.msg.ok { background: var(--read-note-bg); color: var(--read-jade-soft); }
+.msg.error { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
 
 .query-section {
-  background: rgba(15, 23, 42, 0.55);
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
   border-radius: 6px;
   padding: 1rem;
   margin-bottom: 1rem;
@@ -308,9 +309,9 @@ onUnmounted(stopPolling);
 .query-section textarea {
   width: 100%;
   padding: 0.6rem;
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #e2e8f0;
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  color: var(--read-text);
   border-radius: 4px;
   font-size: 0.9rem;
   resize: vertical;
@@ -326,7 +327,7 @@ onUnmounted(stopPolling);
   display: flex;
   flex-direction: column;
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: var(--read-text-dim);
   gap: 0.2rem;
   flex: 1;
   min-width: 180px;
@@ -338,16 +339,16 @@ onUnmounted(stopPolling);
 }
 .form-row select, .form-row input {
   padding: 0.35rem 0.5rem;
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #e2e8f0;
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  color: var(--read-text);
   border-radius: 4px;
   font-size: 0.85rem;
 }
 .btn-primary {
   padding: 0.5rem 1.2rem;
-  background: #a78bfa;
-  color: #1e1b4b;
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg);
   font-weight: 600;
   border: none;
   border-radius: 5px;
@@ -357,9 +358,9 @@ onUnmounted(stopPolling);
 .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
 .btn-small {
   padding: 0.3rem 0.7rem;
-  background: rgba(167, 139, 250, 0.2);
-  color: #c4b5fd;
-  border: none;
+  background: var(--read-cite-bg);
+  color: var(--read-han);
+  border: 1px solid var(--read-border);
   border-radius: 4px;
   cursor: pointer;
   font-size: 0.78rem;
@@ -367,8 +368,8 @@ onUnmounted(stopPolling);
 }
 .btn-tiny {
   padding: 0.15rem 0.5rem;
-  background: rgba(96, 165, 250, 0.15);
-  color: #93c5fd;
+  background: var(--read-note-bg);
+  color: var(--read-jade-soft);
   border: none;
   border-radius: 3px;
   cursor: pointer;
@@ -377,8 +378,8 @@ onUnmounted(stopPolling);
 }
 
 .job-status {
-  background: rgba(96, 165, 250, 0.08);
-  border-left: 3px solid #60a5fa;
+  background: var(--read-note-bg);
+  border-left: 3px solid var(--read-jade);
   border-radius: 4px;
   padding: 0.75rem 1rem;
   margin-bottom: 1rem;
@@ -391,24 +392,26 @@ onUnmounted(stopPolling);
 .status-badge { font-size: 0.85rem; }
 .job-meta { font-size: 0.85rem; }
 .job-meta > div { margin-bottom: 0.2rem; }
-.job-meta strong { color: #94a3b8; }
+.job-meta strong { color: var(--read-text-dim); }
 .progress-log {
   margin-top: 0.5rem;
   font-size: 0.78rem;
 }
-.progress-log summary { cursor: pointer; color: #94a3b8; }
+.progress-log summary { cursor: pointer; color: var(--read-text-dim); }
 .progress-log pre {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
   padding: 0.5rem;
   border-radius: 3px;
   max-height: 200px;
   overflow: auto;
   font-size: 0.72rem;
-  color: #cbd5e1;
+  color: var(--read-text-soft);
 }
 
 .report-section {
-  background: rgba(15, 23, 42, 0.55);
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
   border-radius: 6px;
   padding: 1rem;
   margin-bottom: 1rem;
@@ -419,30 +422,32 @@ onUnmounted(stopPolling);
   align-items: center;
   margin-bottom: 0.5rem;
 }
-.report-section header strong { color: #cbd5e1; }
-.report-meta { color: #94a3b8; font-size: 0.78rem; }
+.report-section header strong { color: var(--read-heading); }
+.report-meta { color: var(--read-text-dim); font-size: 0.78rem; }
 
 .new-tools-callout {
-  background: rgba(251, 191, 36, 0.08);
-  border-left: 3px solid #fbbf24;
+  background: var(--read-cite-bg);
+  border-left: 3px solid var(--read-han);
   padding: 0.5rem 0.7rem;
   border-radius: 3px;
   margin-bottom: 0.75rem;
   font-size: 0.85rem;
 }
-.new-tools-callout strong { color: #fbbf24; }
+.new-tools-callout strong { color: var(--read-han); }
 .tool-chip {
   display: inline-block;
   padding: 0.1rem 0.4rem;
-  background: rgba(251, 191, 36, 0.2);
-  color: #fbbf24;
+  background: var(--read-overlay-hover);
+  color: var(--read-han);
   border-radius: 3px;
   margin: 0 0.15rem;
   font-size: 0.78rem;
 }
 
 .report-content {
-  background: rgba(15, 23, 42, 0.7);
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  color: var(--read-text);
   padding: 1rem 1.25rem;
   border-radius: 4px;
   font-size: 0.9rem;
@@ -451,25 +456,25 @@ onUnmounted(stopPolling);
   overflow-y: auto;
 }
 .report-content :deep(h1), .report-content :deep(h2), .report-content :deep(h3) {
-  color: #c4b5fd;
+  color: var(--read-han);
   margin: 1rem 0 0.4rem;
 }
 .report-content :deep(code) {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--read-cite-bg);
   padding: 0.1rem 0.3rem;
   border-radius: 2px;
   font-size: 0.82rem;
 }
 .report-content :deep(a) {
-  color: #93c5fd;
+  color: var(--read-link);
   text-decoration: underline;
 }
 .report-content :deep(li) {
   margin-left: 1.2rem;
 }
 
-.recent-jobs header { margin-bottom: 0.5rem; color: #cbd5e1; }
-.recent-jobs .empty { color: #64748b; padding: 1rem; text-align: center; }
+.recent-jobs header { margin-bottom: 0.5rem; color: var(--read-text-soft); }
+.recent-jobs .empty { color: var(--read-text-dim); padding: 1rem; text-align: center; }
 .job-list {
   list-style: none;
   padding: 0;
@@ -479,13 +484,14 @@ onUnmounted(stopPolling);
   gap: 0.4rem;
 }
 .job-item {
-  background: rgba(15, 23, 42, 0.4);
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
   border-radius: 4px;
   padding: 0.5rem 0.7rem;
 }
 .job-item.active {
-  background: rgba(167, 139, 250, 0.12);
-  border-left: 3px solid #a78bfa;
+  background: var(--read-cite-bg);
+  border-left: 3px solid var(--read-han);
 }
 .ji-head {
   display: flex;
@@ -493,13 +499,13 @@ onUnmounted(stopPolling);
   align-items: center;
   margin-bottom: 0.2rem;
 }
-.ji-query { color: #f1f5f9; font-size: 0.88rem; flex: 1; }
+.ji-query { color: var(--read-heading); font-size: 0.88rem; flex: 1; }
 .ji-meta {
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: var(--read-text-dim);
   display: flex;
   align-items: center;
   gap: 0.3rem;
 }
-.ji-meta code { background: rgba(0, 0, 0, 0.3); padding: 0.05rem 0.3rem; border-radius: 2px; }
+.ji-meta code { background: var(--read-cite-bg); padding: 0.05rem 0.3rem; border-radius: 2px; }
 </style>

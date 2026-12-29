@@ -175,46 +175,46 @@ function fmtAge(age) {
 <style scoped>
 .sa-panel { display: flex; flex-direction: column; gap: 12px; }
 .sa-note {
-  font-size: 0.82rem; color: rgba(255,255,255,0.7);
-  border-left: 2px solid rgba(232,201,90,0.5); padding-left: 10px;
+  font-size: 0.82rem; color: var(--read-text-dim);
+  border-left: 2px solid var(--read-border-strong); padding-left: 10px;
   margin: 0; line-height: 1.5;
 }
 .sa-form {
   display: grid; grid-template-columns: 1.6fr 1.2fr 0.5fr auto auto;
   gap: 8px; align-items: end;
-  background: rgba(255,255,255,0.03); padding: 10px; border-radius: 8px;
+  background: var(--read-overlay-subtle); padding: 10px; border-radius: 8px;
 }
 .sa-form label { display: flex; flex-direction: column; gap: 4px;
-  font-size: 0.74rem; color: rgba(255,255,255,0.7); }
+  font-size: 0.74rem; color: var(--read-text-dim); }
 .sa-form input {
-  background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15);
-  color: #fff; border-radius: 5px; padding: 5px 7px; font-size: 0.82rem;
+  background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
+  color: var(--read-heading); border-radius: 5px; padding: 5px 7px; font-size: 0.82rem;
 }
 .sa-loc { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 .sa-presets { display: flex; gap: 2px; }
 .preset-btn {
-  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
-  color: rgba(255,255,255,0.85); padding: 5px 7px; border-radius: 4px;
+  background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
+  color: var(--read-text-soft); padding: 5px 7px; border-radius: 4px;
   font-size: 0.72rem; cursor: pointer;
 }
 .apply-btn {
-  background: rgba(232,201,90,0.18); border: 1px solid rgba(232,201,90,0.5);
-  color: #e8c95a; padding: 7px 14px; border-radius: 6px;
+  background: var(--read-cite-bg); border: 1px solid var(--read-border-strong);
+  color: var(--read-han); padding: 7px 14px; border-radius: 6px;
   font-size: 0.82rem; font-weight: 600; cursor: pointer;
 }
 
 .sa-filters { display: flex; gap: 4px; flex-wrap: wrap; }
 .f-btn {
-  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
-  color: rgba(255,255,255,0.8); padding: 4px 10px; border-radius: 5px;
+  background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
+  color: var(--read-text-soft); padding: 4px 10px; border-radius: 5px;
   font-size: 0.78rem; cursor: pointer;
 }
 .f-btn.on {
-  background: rgba(232,201,90,0.15); border-color: rgba(232,201,90,0.5); color: #e8c95a;
+  background: var(--read-cite-bg); border-color: var(--read-border-strong); color: var(--read-han);
 }
 
 .sa-detail {
-  background: rgba(232,201,90,0.06); border: 1px solid rgba(232,201,90,0.25);
+  background: var(--read-cite-bg); border: 1px solid var(--read-border);
   border-radius: 6px; padding: 8px 10px;
   display: flex; flex-direction: column; gap: 3px;
 }
@@ -222,19 +222,19 @@ function fmtAge(age) {
   display: flex; justify-content: space-between; align-items: baseline;
   flex-wrap: wrap; gap: 6px; font-size: 0.86rem;
 }
-.d-date { font-size: 0.74rem; color: rgba(255,255,255,0.6); }
-.d-desc { font-size: 0.78rem; color: rgba(255,255,255,0.85); margin: 0; line-height: 1.4; }
-.d-meta { font-size: 0.74rem; color: rgba(255,255,255,0.6); margin: 0; }
+.d-date { font-size: 0.74rem; color: var(--read-text-dim); }
+.d-desc { font-size: 0.78rem; color: var(--read-text-soft); margin: 0; line-height: 1.4; }
+.d-meta { font-size: 0.74rem; color: var(--read-text-dim); margin: 0; }
 
 .decade-list { display: flex; flex-direction: column; gap: 3px; }
 .decade-list details {
-  background: rgba(255,255,255,0.03); border-radius: 5px; overflow: hidden;
+  background: var(--read-overlay-subtle); border-radius: 5px; overflow: hidden;
 }
 .decade-list summary {
-  padding: 5px 9px; font-size: 0.78rem; color: rgba(255,255,255,0.85);
+  padding: 5px 9px; font-size: 0.78rem; color: var(--read-text-soft);
   cursor: pointer; font-weight: 600;
 }
-.ct { font-weight: 400; color: rgba(255,255,255,0.5); }
+.ct { font-weight: 400; color: var(--read-text-dim); }
 
 .decade-list ul {
   list-style: none; margin: 0; padding: 0 8px 6px 8px;
@@ -244,16 +244,16 @@ function fmtAge(age) {
   display: grid; grid-template-columns: 80px 90px 1fr;
   gap: 8px; align-items: center;
   padding: 3px 6px; font-size: 0.74rem;
-  color: rgba(255,255,255,0.78); border-radius: 4px; cursor: pointer;
+  color: var(--read-text-soft); border-radius: 4px; cursor: pointer;
 }
-.decade-list li:hover { background: rgba(255,255,255,0.05); }
-.decade-list li.major { background: rgba(232,201,90,0.05); }
-.age { color: rgba(255,255,255,0.85); font-weight: 600; }
-.dt { color: rgba(255,255,255,0.5); font-family: ui-monospace, monospace; font-size: 0.7rem; }
-.lb b { color: #e8c95a; font-weight: 600; }
+.decade-list li:hover { background: var(--read-overlay-subtle); }
+.decade-list li.major { background: var(--read-cite-bg); }
+.age { color: var(--read-text-soft); font-weight: 600; }
+.dt { color: var(--read-text-dim); font-family: ui-monospace, monospace; font-size: 0.7rem; }
+.lb b { color: var(--read-han); font-weight: 600; }
 
 .empty-hint {
-  font-size: 0.85rem; color: rgba(255,255,255,0.5);
+  font-size: 0.85rem; color: var(--read-text-dim);
   text-align: center; padding: 24px 0; margin: 0;
 }
 </style>

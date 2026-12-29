@@ -70,7 +70,7 @@ async function submit() {
     // Notify user that auto-pipeline started in background
     if (r?.auto_pipeline_started) {
       // Stay open with success banner for ~3s so user reads the message
-      autoPipelineMsg.value = "✅ Đã lưu hồ sơ. Lá số của bạn đã sẵn sàng.";
+      autoPipelineMsg.value = "Đã lưu hồ sơ. Lá số của bạn đã sẵn sàng.";
       setTimeout(() => { autoPipelineMsg.value = ""; }, 3500);
     }
   } catch (e) {
@@ -108,16 +108,16 @@ watch(visible, (v) => { if (v) prefillName(); }, { immediate: true });
             <input v-model="form.name" type="text" placeholder="Vd: Nguyễn Văn A" />
           </label>
 
-          <label>
-            <span>Giới tính</span>
-            <select v-model="form.gender">
-              <option value="nam">Nam</option>
-              <option value="nữ">Nữ</option>
-            </select>
-          </label>
+          <div class="ob-field">
+            <span class="ob-nhan">Giới tính</span>
+            <div class="ob-seg" role="group" aria-label="Giới tính">
+              <button type="button" :class="{ active: form.gender === 'nam' }" :aria-pressed="form.gender === 'nam'" @click="form.gender = 'nam'">Nam</button>
+              <button type="button" :class="{ active: form.gender === 'nữ' }" :aria-pressed="form.gender === 'nữ'" @click="form.gender = 'nữ'">Nữ</button>
+            </div>
+          </div>
 
           <div>
-            <span class="ob-nhan">Ngày giờ sinh, theo dương lịch</span>
+            <span class="ob-nhan">Ngày giờ sinh (chọn Dương lịch hoặc Âm lịch bên dưới)</span>
             <ONgaySinh v-model="form.sinh" @loi="(l) => (loiSinh = l)" />
             <GioDongHo v-if="form.timezone === MUI_CHUNG" :sinh="form.sinh" chi-nho />
           </div>
@@ -201,6 +201,27 @@ watch(visible, (v) => { if (v) prefillName(); }, { immediate: true });
   color: var(--read-heading);
   font-size: 0.875rem;
 }
+.ob-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.ob-seg button {
+  min-height: 42px;
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  border-radius: 6px;
+  color: var(--read-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out-quart), border-color 140ms var(--ease-out-quart), color 140ms var(--ease-out-quart);
+}
+.ob-seg button.active {
+  background: var(--read-cite-bg);
+  border-color: var(--read-rule);
+  color: var(--read-heading);
+}
 .ob-form input, .ob-form select {
   min-height: 42px;
   background: var(--read-bg-soft); border: 1px solid var(--read-border);
@@ -237,9 +258,10 @@ watch(visible, (v) => { if (v) prefillName(); }, { immediate: true });
 .ob-skip:hover { color: var(--read-heading); border-color: var(--read-rule); }
 .ob-submit {
   min-height: 42px;
-  background: var(--read-btn-bg); border: 1px solid var(--read-btn-bg);
+  background: var(--read-btn-grad); border: 1px solid var(--read-rule);
   color: var(--read-btn-fg); padding: 0.5rem 1.2rem; border-radius: 6px;
   cursor: pointer; font-size: 0.9375rem; font-weight: 700;
+  box-shadow: var(--read-btn-shadow);
 }
 .ob-submit:hover:not(:disabled) { opacity: 0.92; }
 .ob-submit:disabled { opacity: 0.6; cursor: not-allowed; }

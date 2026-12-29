@@ -371,8 +371,8 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
   margin: 0.3rem 0 0.8rem;
 }
 .lvd-form {
-  background: rgba(252, 211, 77, 0.05);
-  border: 1px solid rgba(252, 211, 77, 0.2);
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border);
   border-radius: 6px; padding: 0.6rem 0.9rem; margin-bottom: 1rem;
 }
 .form-row {
@@ -398,7 +398,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 .btn-load:hover { background: var(--read-border, rgba(201, 161, 74, 0.34)); }
 .lvd-error {
   color: var(--read-red); padding: 0.5rem 0.8rem;
-  background: rgba(248, 113, 113, 0.08);
+  background: var(--read-vermilion-soft);
   border-left: 2px solid var(--read-red);
   border-radius: 4px; margin-bottom: 0.5rem;
 }
@@ -408,8 +408,8 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
   display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1rem;
 }
 .cal-card {
-  background: rgba(252, 211, 77, 0.06);
-  border: 1px solid rgba(252, 211, 77, 0.18);
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border);
   border-radius: 5px; padding: 0.5rem 0.7rem;
 }
 .cal-head { color: var(--read-han); font-weight: 600; font-size: 0.85rem; margin-bottom: 0.3rem; }
@@ -439,8 +439,8 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
   cursor: pointer; transition: background-color .15s, border-color .15s, color .15s;
 }
 .vong-card:hover {
-  background: rgba(252, 211, 77, 0.04);
-  border-color: rgba(252, 211, 77, 0.3);
+  background: var(--read-cite-bg);
+  border-color: var(--read-border);
   transform: translateY(-1px);
 }
 .vong-header { display: flex; justify-content: space-between; align-items: baseline; }
@@ -468,8 +468,8 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 }
 .vn-zh { font-size: 0.85rem; color: var(--read-han, #d9b977); margin-left: 0.2rem; }
 .vong-luan {
-  background: rgba(252, 211, 77, 0.05);
-  border-left: 2px solid rgba(252, 211, 77, 0.4);
+  background: var(--read-cite-bg);
+  border-left: 2px solid var(--read-border-strong);
   padding: 0.4rem 0.5rem; margin: 0.4rem 0;
   font-size: 0.78rem; line-height: 1.5;
 }
@@ -498,8 +498,8 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 /* TỔNG ĐỌC narrative */
 .lvd-tong-doc {
   margin-top: 1.5rem;
-  background: linear-gradient(135deg, rgba(252, 211, 77, 0.06), var(--read-cite-bg));
-  border: 1px solid rgba(252, 211, 77, 0.25);
+  background: linear-gradient(135deg, var(--read-cite-bg), var(--read-cite-bg));
+  border: 1px solid var(--read-border);
   border-radius: 8px;
   padding: 1rem 1.2rem;
 }
@@ -508,7 +508,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 }
 .lvd-tong-doc article :deep(h2) {
   color: var(--read-han); font-size: 0.95rem; margin: 1rem 0 0.4rem;
-  border-bottom: 1px solid rgba(252, 211, 77, 0.18); padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--read-border); padding-bottom: 0.2rem;
 }
 .lvd-tong-doc article :deep(p) {
   color: var(--read-text-soft); line-height: 1.65; margin: 0.4rem 0; font-size: 0.88rem;
@@ -520,10 +520,10 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
   padding: 1px 5px; border-radius: 3px; font-size: 0.85rem;
 }
 .lvd-tong-doc article :deep(blockquote) {
-  background: rgba(252, 211, 77, 0.06);
+  background: var(--read-cite-bg);
   border-left: 2px solid var(--read-han);
   padding: 0.4rem 0.7rem; margin: 0.5rem 0;
-  font-style: italic; color: #fef3c7;
+  font-style: italic; color: var(--read-heading);
 }
 .lvd-tong-doc article :deep(ul) {
   padding-left: 1.4rem; line-height: 1.6; color: var(--read-text-soft);
@@ -543,7 +543,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 
 .lvd-foot {
   margin-top: 1rem; padding: 0.6rem 0.8rem;
-  background: rgba(252, 211, 77, 0.05);
+  background: var(--read-cite-bg);
   border-left: 2px solid var(--read-han);
   font-size: 0.78rem; color: var(--read-text-soft); line-height: 1.5;
 }
@@ -558,8 +558,8 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 /* V2 — Patterns insight */
 .lvd-patterns {
   margin-top: 1rem;
-  background: rgba(248, 113, 113, 0.04);
-  border: 1px solid rgba(248, 113, 113, 0.18);
+  background: var(--read-vermilion-soft);
+  border: 1px solid color-mix(in srgb, var(--read-vermilion) 36%, transparent);
   border-radius: 8px; padding: 0.8rem 1rem;
 }
 .lvd-patterns h4 { color: var(--read-red); margin: 0 0 0.5rem; font-size: 0.95rem; }
@@ -567,16 +567,16 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
   padding: 0.5rem 0.7rem; margin-bottom: 0.5rem; border-radius: 5px;
   border-left: 3px solid;
 }
-.pattern-card.sev-high { background: rgba(248, 113, 113, 0.08); border-color: var(--read-red); }
-.pattern-card.sev-medium { background: rgba(251, 191, 36, 0.06); border-color: var(--read-han); }
-.pattern-card.sev-low { background: rgba(52, 211, 153, 0.06); border-color: var(--read-green); }
+.pattern-card.sev-high { background: var(--read-vermilion-soft); border-color: var(--read-red); }
+.pattern-card.sev-medium { background: var(--read-cite-bg); border-color: var(--read-han); }
+.pattern-card.sev-low { background: var(--read-note-bg); border-color: var(--read-green); }
 .p-label { font-weight: 600; color: var(--read-han); font-size: 0.92rem; margin-bottom: 0.2rem; }
 .p-detail { color: var(--read-text-soft); font-size: 0.82rem; line-height: 1.5; }
 
 /* V1 — LLM section */
 .lvd-llm-section {
   margin-top: 1rem;
-  background: linear-gradient(135deg, var(--read-cite-bg), rgba(252,211,77,0.04));
+  background: linear-gradient(135deg, var(--read-cite-bg), var(--read-cite-bg));
   border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34));
   border-radius: 8px; padding: 0.8rem 1rem;
 }
@@ -598,14 +598,14 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
   color: var(--read-han); margin: 0.8rem 0 0.4rem;
 }
 .llm-narrative :deep(h1) { font-size: 1.1rem; }
-.llm-narrative :deep(h2) { font-size: 1rem; border-bottom: 1px solid rgba(252,211,77,0.18); padding-bottom: 0.15rem; }
+.llm-narrative :deep(h2) { font-size: 1rem; border-bottom: 1px solid var(--read-border); padding-bottom: 0.15rem; }
 .llm-narrative :deep(h3) { font-size: 0.92rem; }
 .llm-narrative :deep(p) { color: var(--read-text); line-height: 1.7; margin: 0.5rem 0; font-size: 0.9rem; }
 .llm-narrative :deep(b) { color: var(--read-han); }
 .llm-narrative :deep(i) { color: var(--read-han); font-style: italic; }
 .llm-narrative :deep(blockquote) {
-  background: rgba(252,211,77,0.06); border-left: 2px solid var(--read-han);
-  padding: 0.4rem 0.7rem; margin: 0.5rem 0; font-style: italic; color: #fef3c7;
+  background: var(--read-cite-bg); border-left: 2px solid var(--read-han);
+  padding: 0.4rem 0.7rem; margin: 0.5rem 0; font-style: italic; color: var(--read-heading);
 }
 
 /* V3 — paradigm_rich trong giao thoa */
@@ -625,10 +625,10 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
   display: flex; gap: 0.7rem; align-items: center; flex-shrink: 0;
 }
 .ldr-close {
-  background: rgba(255,255,255,0.18); border: none; color: white;
+  background: var(--read-overlay-hover); border: none; color: white;
   padding: 0.25rem 0.6rem; border-radius: 4px; cursor: pointer; font-weight: bold;
 }
-.ldr-close:hover { background: rgba(255,255,255,0.3); }
+.ldr-close:hover { background: var(--read-surface-elevated); }
 .ldr-title { display: flex; flex-direction: column; line-height: 1.2; }
 .ldr-title small { color: var(--read-han); font-size: 0.72rem; font-style: italic; }
 .ldr-title span { color: var(--read-han); font-weight: 600; }
@@ -636,25 +636,25 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 .ldr-status, .ldr-error { padding: 1rem; text-align: center; color: var(--read-text-dim); }
 .ldr-error { color: var(--read-red); }
 .ldr-body :deep(h1) { font-size: 1.25rem; color: var(--read-han); margin: 0.5rem 0; }
-.ldr-body :deep(h2) { font-size: 1.05rem; color: var(--read-han); margin: 1rem 0 0.4rem; border-bottom: 1px solid rgba(252,211,77,0.18); padding-bottom: 0.2rem; }
+.ldr-body :deep(h2) { font-size: 1.05rem; color: var(--read-han); margin: 1rem 0 0.4rem; border-bottom: 1px solid var(--read-border); padding-bottom: 0.2rem; }
 .ldr-body :deep(h3) { font-size: 0.95rem; color: var(--read-han); margin: 0.7rem 0 0.3rem; }
 .ldr-body :deep(p) { color: var(--read-text-soft); line-height: 1.6; margin: 0.4rem 0; font-size: 0.88rem; }
 .ldr-body :deep(b) { color: var(--read-han); }
 .ldr-body :deep(i) { color: var(--read-han); }
 .ldr-body :deep(code) { background: var(--read-cite-bg); color: var(--read-heading, #f3e6c8); padding: 1px 5px; border-radius: 3px; font-size: 0.85rem; }
 .ldr-body :deep(blockquote) {
-  background: rgba(252,211,77,0.06); border-left: 2px solid var(--read-han);
-  padding: 0.4rem 0.7rem; margin: 0.5rem 0; color: #fef3c7; font-style: italic;
+  background: var(--read-cite-bg); border-left: 2px solid var(--read-han);
+  padding: 0.4rem 0.7rem; margin: 0.5rem 0; color: var(--read-heading); font-style: italic;
 }
 .ldr-body :deep(table) { border-collapse: collapse; width: 100%; margin: 0.5rem 0; font-size: 0.82rem; }
 .ldr-body :deep(th), .ldr-body :deep(td) {
   border: 1px solid var(--read-cite-bg); padding: 0.3rem 0.5rem; text-align: left; vertical-align: top;
 }
-.ldr-body :deep(th) { background: rgba(252,211,77,0.08); color: var(--read-han); }
+.ldr-body :deep(th) { background: var(--read-cite-bg); color: var(--read-han); }
 .ldr-body :deep(td) { color: var(--read-text-soft); }
 .ldr-body :deep(ul) { padding-left: 1.3rem; line-height: 1.55; }
 .ldr-body :deep(li) { color: var(--read-text-soft); margin: 0.2rem 0; }
-.ldr-body :deep(hr) { border: 0; border-top: 1px dashed rgba(252,211,77,0.25); margin: 1rem 0; }
+.ldr-body :deep(hr) { border: 0; border-top: 1px dashed var(--read-border); margin: 1rem 0; }
 
 @media (max-width: 700px) {
   .lvd-calendars { grid-template-columns: 1fr; }

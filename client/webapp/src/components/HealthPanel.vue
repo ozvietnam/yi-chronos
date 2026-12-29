@@ -90,8 +90,8 @@ async function analyzeDongY() {
 
 const ELEMENT_GLYPH = { mộc: "木", hỏa: "火", thổ: "土", kim: "金", thủy: "水" };
 const ELEMENT_COLOR = {
-  mộc: "#5ab07a", hỏa: "#d65a4a", thổ: "#9a7b4a",
-  kim: "#c0a878", thủy: "#3a6cb0",
+  mộc: "var(--hanh-moc)", hỏa: "var(--hanh-hoa)", thổ: "var(--hanh-tho)",
+  kim: "var(--hanh-kim)", thủy: "var(--hanh-thuy)",
 };
 
 const presetChanThuong = [
@@ -193,11 +193,11 @@ const sk = computed(() => data.value?.suc_khoe_sau);
           {{ dongYLoading ? "Đang xem…" : "Đông y chuyên sâu" }}
         </button>
         <button class="hp-btn hp-btn-month" :disabled="monthlyLoading" @click="analyzeMonthly">
-          {{ monthlyLoading ? "⏳ Đang..." : `📅 Lịch 12 Tháng (${monthlyYear})` }}
+          {{ monthlyLoading ? "Đang xem…" : `Lịch 12 tháng (${monthlyYear})` }}
         </button>
         <input type="number" v-model="monthlyYear" min="2020" max="2100" class="hp-year-input" />
         <button class="hp-btn hp-btn-bridge" :disabled="cauNoiLoading" @click="analyzeCauNoi">
-          {{ cauNoiLoading ? "⏳ Đang..." : "🔗 Cầu Nối Hai Mắt" }}
+          {{ cauNoiLoading ? "Đang xem…" : "Cầu nối Đông – Tây" }}
         </button>
       </div>
       <p v-if="errorMsg" class="hp-error">{{ errorMsg }}</p>
@@ -219,7 +219,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
       </header>
 
       <div class="hp-two-eyes">
-        <article class="hp-card" style="border-left-color: #7b5ea7;">
+        <article class="hp-card" style="border-left-color: var(--hanh-thuy);">
           <h3>👁 CÁI GÌ — theo Sao (Tử Vi)</h3>
           <template v-if="cauNoiData.hai_mat.tu_vi_CAI_GI.available">
             <p><b>Cung Tật Ách</b> @{{ cauNoiData.hai_mat.tu_vi_CAI_GI.cung.vi_tri }}
@@ -237,7 +237,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
           <p v-else class="hp-muted">Chưa lập được lá số Tử Vi.</p>
         </article>
 
-        <article class="hp-card" style="border-left-color: #3a8a6a;">
+        <article class="hp-card" style="border-left-color: var(--hanh-moc);">
           <h3>👁 KHI NÀO — theo Khí (Bát Tự)</h3>
           <template v-if="cauNoiData.hai_mat.bat_tu_KHI_NAO.available">
             <p><b>Thể trạng:</b> {{ cauNoiData.hai_mat.bat_tu_KHI_NAO.the_trang.tang_chu }}
@@ -254,7 +254,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
         </article>
       </div>
 
-      <article class="hp-card" style="border-left-color: #d4af37;">
+      <article class="hp-card" style="border-left-color: var(--read-han);">
         <h3>🎯 Ghép lại — tạng gì, vào khi nào</h3>
         <ul>
           <li v-for="(c, i) in cauNoiData.cau_noi" :key="'c' + i" v-html="renderInline(c)"></li>
@@ -271,21 +271,21 @@ const sk = computed(() => data.value?.suc_khoe_sau);
         <p>{{ monthlyData.monthly_view.summary.tong_quat }}</p>
       </header>
 
-      <article class="hp-card" style="border-left-color: #d4af37;">
+      <article class="hp-card" style="border-left-color: var(--read-han);">
         <h3>🎯 Chiến lược cả năm</h3>
         <ul>
           <li v-for="(s, i) in monthlyData.monthly_view.summary.loi_khuyen_chien_luoc" :key="'s'+i">{{ s }}</li>
         </ul>
       </article>
 
-      <article v-if="monthlyData.monthly_view.summary.thang_can_trong.length" class="hp-card" style="border-left-color: #e85a78;">
+      <article v-if="monthlyData.monthly_view.summary.thang_can_trong.length" class="hp-card" style="border-left-color: var(--read-vermilion);">
         <h3>⚠️ Tháng cẩn trọng</h3>
         <ul>
           <li v-for="(t, i) in monthlyData.monthly_view.summary.thang_can_trong" :key="'r'+i">{{ t }}</li>
         </ul>
       </article>
 
-      <article v-if="monthlyData.monthly_view.summary.thang_tot_nhat.length" class="hp-card" style="border-left-color: #5ab07a;">
+      <article v-if="monthlyData.monthly_view.summary.thang_tot_nhat.length" class="hp-card" style="border-left-color: var(--read-jade);">
         <h3>✨ Tháng tốt nhất</h3>
         <ul>
           <li v-for="(t, i) in monthlyData.monthly_view.summary.thang_tot_nhat" :key="'g'+i">{{ t }}</li>
@@ -324,11 +324,11 @@ const sk = computed(() => data.value?.suc_khoe_sau);
     <template v-if="dongYData">
       <header class="hp-dy-header">
         <h3>☯ Đông Y Chuyên Sâu</h3>
-        <p>📚 Source: <em>"Chữa bệnh theo Chu Dịch"</em> (Lý Ngọc Sơn + Lý Kiện Dân) + Hoàng Đế Nội Kinh</p>
+        <p>📚 Nguồn: <em>"Chữa bệnh theo Chu Dịch"</em> (Lý Ngọc Sơn + Lý Kiện Dân) + Hoàng Đế Nội Kinh</p>
       </header>
 
       <!-- 1. Tạng phủ chẩn đoán -->
-      <article class="hp-card hp-dy-card" style="border-left-color: #5ab07a;">
+      <article class="hp-card hp-dy-card" style="border-left-color: var(--hanh-moc);">
         <h3>🩺 Tạng phủ chẩn đoán</h3>
         <div v-if="dongYData.tang_phu_chan_doan.result.primary_que">
           <p><b>Quẻ chính:</b>
@@ -358,7 +358,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
       </article>
 
       <!-- 2. Kinh Lạc -->
-      <article class="hp-card hp-dy-card" style="border-left-color: #5b8ee5;" v-if="dongYData.kinh_lac.result">
+      <article class="hp-card hp-dy-card" style="border-left-color: var(--hanh-thuy);" v-if="dongYData.kinh_lac.result">
         <h3>🌐 Kinh Lạc — {{ dongYData.kinh_lac.result.kinh_chinh }}</h3>
         <p><b>Giờ vượng:</b> {{ dongYData.kinh_lac.result.gio_duong }}
           — đây là giờ khí huyết chảy mạnh, dưỡng tốt nhất</p>
@@ -368,7 +368,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
       </article>
 
       <!-- 3. Âm dương cân bằng -->
-      <article class="hp-card hp-dy-card" style="border-left-color: #d4af37;">
+      <article class="hp-card hp-dy-card" style="border-left-color: var(--hanh-tho);">
         <h3>☯ Âm Dương Cân Bằng</h3>
         <div class="hp-ad-grid">
           <div><small>Âm/Dương</small><strong>{{ dongYData.am_duong.result.am_count }} / {{ dongYData.am_duong.result.duong_count }}</strong>
@@ -388,8 +388,8 @@ const sk = computed(() => data.value?.suc_khoe_sau);
       </article>
 
       <!-- 4. Liệu pháp tượng số -->
-      <article class="hp-card hp-dy-card" style="border-left-color: #c25a78;">
-        <h3>🔢 Liệu Pháp Tượng Số (paradigm cổ độc đáo)</h3>
+      <article class="hp-card hp-dy-card" style="border-left-color: var(--hanh-hoa);">
+        <h3>🔢 Liệu Pháp Tượng Số (phép cổ độc đáo)</h3>
         <div class="hp-ts-primary">
           <span class="hp-ts-number">{{ dongYData.lieu_phap_tuong_so.result.primary_formula.tuong_so }}</span>
           <div>
@@ -425,7 +425,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
         <h3>{{ ELEMENT_GLYPH[sk.day_master_element] }} Tạng phủ bẩm sinh</h3>
         <div class="hp-snapshot-grid">
           <div>
-            <small>Day Master</small>
+            <small>Nhật chủ</small>
             <strong>{{ sk.day_master_element.toUpperCase() }}</strong>
           </div>
           <div>
@@ -449,11 +449,11 @@ const sk = computed(() => data.value?.suc_khoe_sau);
         <p class="hp-ct-input"><em>"{{ sk.chan_thuong_input }}"</em></p>
         <ul v-if="sk.chan_thuong_analysis.matches.length">
           <li v-for="(m, i) in sk.chan_thuong_analysis.matches" :key="i">
-            <strong>{{ m.keyword }}</strong> <span class="hp-tag" :style="{background: ELEMENT_COLOR[m.element.split(' ')[0]] || '#888'}">{{ m.element }}</span>
+            <strong>{{ m.keyword }}</strong> <span class="hp-tag" :style="{background: ELEMENT_COLOR[m.element.split(' ')[0]] || 'var(--read-text-dim)'}">{{ m.element }}</span>
             <p>{{ m.y_nghia }}</p>
           </li>
         </ul>
-        <p v-else class="hp-empty">Engine chưa match keyword — phân tích tổng thể.</p>
+        <p v-else class="hp-empty">Chưa khớp từ khóa — xem phân tích tổng thể bên dưới.</p>
       </article>
 
       <!-- Tạng cần dưỡng -->
@@ -505,7 +505,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
 
       <!-- Full markdown -->
       <details class="hp-md-details">
-        <summary>📜 Xem markdown đầy đủ</summary>
+        <summary>Xem toàn văn ghi chú</summary>
         <div class="hp-md" v-html="renderMd(data.markdown)"></div>
       </details>
     </template>
@@ -515,188 +515,215 @@ const sk = computed(() => data.value?.suc_khoe_sau);
 <style scoped>
 .health-panel {
   display: flex; flex-direction: column; gap: 16px; max-width: 980px; margin: 0 auto;
+  color: var(--read-text);
 }
 .hp-header h2 {
-  color: #5ab07a; margin: 0 0 8px 0;
+  color: var(--hanh-moc); margin: 0 0 8px 0;
   font-size: 24px; font-weight: 600;
 }
-.hp-intro { font-size: 14px; color: rgba(230,238,245,0.85); margin: 0 0 6px 0; }
+.hp-intro { font-size: 14px; color: var(--read-text-soft); margin: 0 0 6px 0; }
 .hp-iron-rule {
-  font-size: 13px; color: rgba(245,230,177,0.85);
-  background: rgba(245,230,177,0.06);
-  padding: 8px 12px; border-left: 3px solid #d4af37;
+  font-size: 13px; color: var(--read-text-soft);
+  background: var(--read-cite-bg);
+  padding: 8px 12px; border-left: 3px solid var(--read-han);
   border-radius: 4px; margin: 0;
 }
 .hp-form {
-  background: rgba(20,20,40,0.4); padding: 16px; border-radius: 8px;
+  background: var(--read-surface); padding: 16px; border-radius: 8px;
+  border: 1px solid var(--read-border);
   display: flex; flex-direction: column; gap: 12px;
 }
 .hp-row { display: flex; gap: 12px; flex-wrap: wrap; }
 .hp-row label, .hp-ct-label {
   display: flex; flex-direction: column; gap: 4px;
   font-size: 13px; flex: 1; min-width: 180px;
-  color: rgba(230,238,245,0.85);
+  color: var(--read-text-soft);
 }
 .hp-row input, .hp-row select, .hp-form textarea {
-  padding: 8px 10px; border: 1px solid rgba(230,238,245,0.2);
-  background: rgba(10,10,25,0.6); color: #e6eef5; border-radius: 4px;
+  padding: 8px 10px; border: 1px solid var(--read-border);
+  background: var(--read-bg-soft); color: var(--read-text); border-radius: 4px;
   font-size: 14px;
 }
 .hp-form textarea { resize: vertical; font-family: inherit; }
-.hp-preset { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 12px; }
+.hp-preset { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--read-text-dim); }
 .hp-preset-btn {
-  background: rgba(90,176,122,0.15); color: #8be0a3;
-  border: 1px solid rgba(90,176,122,0.3); padding: 4px 8px; border-radius: 12px;
+  background: var(--read-note-bg); color: var(--read-jade-soft);
+  border: 1px solid color-mix(in srgb, var(--read-jade) 38%, transparent);
+  padding: 4px 10px; border-radius: 12px;
   font-size: 12px; cursor: pointer;
+  transition: background-color 140ms var(--ease-out-quart), border-color 140ms var(--ease-out-quart);
 }
-.hp-preset-btn:hover { background: rgba(90,176,122,0.3); }
+.hp-preset-btn:hover { background: var(--read-overlay-hover); border-color: var(--read-jade); }
 .hp-btn {
-  background: linear-gradient(135deg, #5ab07a 0%, #3a6cb0 100%);
-  color: white; border: none; padding: 12px 22px; border-radius: 6px;
-  font-weight: 600; cursor: pointer; font-size: 15px;
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg); border: none; padding: 11px 20px; border-radius: 6px;
+  font-weight: 600; cursor: pointer; font-size: 14.5px;
   align-self: flex-start;
+  box-shadow: var(--read-btn-shadow);
+  transition: opacity 140ms var(--ease-out-quart);
 }
+.hp-btn:hover:not(:disabled) { opacity: 0.92; }
 .hp-btn:disabled { opacity: 0.5; cursor: wait; }
-.hp-error { color: #e85a78; font-size: 13px; }
+.hp-error { color: var(--read-vermilion-text); font-size: 13px; }
 
 .hp-card {
-  background: rgba(20,20,40,0.4); padding: 16px 18px; border-radius: 8px;
-  border-left: 3px solid #5ab07a;
+  background: var(--read-surface); padding: 16px 18px; border-radius: 8px;
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--hanh-moc);
+  color: var(--read-text);
 }
-.hp-card h3 { color: #f5e6b1; margin: 0 0 12px 0; font-size: 17px; }
-.hp-card h4 { color: #c0e8d0; margin: 8px 0; font-size: 15px; }
+.hp-card h3 { color: var(--read-heading); margin: 0 0 12px 0; font-size: 17px; }
+.hp-card h4 { color: var(--read-jade-soft); margin: 8px 0; font-size: 15px; }
 .hp-snapshot-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
 }
 .hp-snapshot-grid > div {
-  background: rgba(10,10,25,0.5); padding: 10px; border-radius: 4px;
+  background: var(--read-bg-soft); padding: 10px; border-radius: 6px;
+  border: 1px solid var(--read-border);
   text-align: center;
 }
-.hp-snapshot-grid small { display: block; color: rgba(230,238,245,0.6); font-size: 11px; }
-.hp-snapshot-grid strong { display: block; margin-top: 4px; color: #f5e6b1; font-size: 15px; }
-.hp-snapshot-grid strong[data-strength="yếu"] { color: #e85a78; }
-.hp-snapshot-grid strong[data-strength="vừa"] { color: #e8c95a; }
-.hp-snapshot-grid strong[data-strength="mạnh"] { color: #5ab07a; }
+.hp-snapshot-grid small { display: block; color: var(--read-text-dim); font-size: 11px; }
+.hp-snapshot-grid strong { display: block; margin-top: 4px; color: var(--read-heading); font-size: 15px; }
+.hp-snapshot-grid strong[data-strength="yếu"] { color: var(--hanh-hoa); }
+.hp-snapshot-grid strong[data-strength="vừa"] { color: var(--hanh-tho); }
+.hp-snapshot-grid strong[data-strength="mạnh"] { color: var(--hanh-moc); }
 
-.hp-chan-thuong { border-left-color: #e85a78; }
-.hp-ct-input { font-size: 14px; color: rgba(245,230,177,0.9); }
-.hp-tag { font-size: 11px; padding: 2px 8px; margin: 0 6px; border-radius: 3px; color: white; }
-.hp-empty { font-style: italic; color: rgba(230,238,245,0.6); }
-
-.hp-weakness { border-left-color: #e8c95a; }
-.hp-weakness-item {
-  background: rgba(10,10,25,0.5); padding: 10px 14px; border-radius: 4px;
-  border-left: 2px solid #e8c95a; margin-bottom: 10px;
+.hp-chan-thuong { border-left-color: var(--hanh-hoa); }
+.hp-ct-input { font-size: 14px; color: var(--read-han); }
+.hp-tag {
+  font-size: 11px; padding: 2px 8px; margin: 0 6px; border-radius: 3px;
+  background: var(--read-overlay-hover); color: var(--read-bg); font-weight: 600;
 }
-.hp-reason { font-size: 13px; color: rgba(230,238,245,0.7); margin: 4px 0 8px 0; }
+.hp-empty { font-style: italic; color: var(--read-text-dim); }
+
+.hp-weakness { border-left-color: var(--hanh-tho); }
+.hp-weakness-item {
+  background: var(--read-bg-soft); padding: 10px 14px; border-radius: 4px;
+  border-left: 3px solid var(--hanh-tho); margin-bottom: 10px;
+}
+.hp-reason { font-size: 13px; color: var(--read-text-soft); margin: 4px 0 8px 0; }
 .hp-bieu-hien { padding-left: 18px; }
 .hp-bieu-hien li { font-size: 13px; margin: 2px 0; }
 
 .hp-advice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .hp-col ul { padding-left: 16px; font-size: 13px; }
 .hp-col li { margin-bottom: 4px; line-height: 1.5; }
-.hp-duong h4 { color: #5ab07a; }
-.hp-tranh h4 { color: #e85a78; }
-.hp-vd h4 { color: #3a8eb0; }
+.hp-duong h4 { color: var(--hanh-moc); }
+.hp-tranh h4 { color: var(--hanh-hoa); }
+.hp-vd h4 { color: var(--hanh-thuy); }
 
-.hp-dv { border-left-color: #d4af37; }
+.hp-dv { border-left-color: var(--read-han); }
 .hp-iron-rule-footer {
-  font-size: 13px; color: rgba(245,230,177,0.85);
-  background: rgba(245,230,177,0.06); padding: 10px 14px; border-radius: 4px;
-  border-left: 3px solid #d4af37;
+  font-size: 13px; color: var(--read-text-soft);
+  background: var(--read-cite-bg); padding: 10px 14px; border-radius: 4px;
+  border-left: 3px solid var(--read-han);
 }
 .hp-md-details summary {
-  cursor: pointer; font-weight: 600; color: rgba(245,230,177,0.8);
+  cursor: pointer; font-weight: 600; color: var(--read-han);
   padding: 8px 0;
 }
 .hp-md {
-  margin-top: 8px; padding: 16px; background: rgba(10,10,25,0.6);
+  margin-top: 8px; padding: 16px; background: var(--read-bg-soft);
+  border: 1px solid var(--read-border); color: var(--read-text);
   border-radius: 6px; font-size: 13px; line-height: 1.7;
   max-height: 600px; overflow-y: auto;
 }
-.hp-md :deep(h1) { font-size: 20px; color: #5ab07a; }
-.hp-md :deep(h2) { font-size: 17px; color: #f5e6b1; margin-top: 20px; }
-.hp-md :deep(h3) { font-size: 15px; color: #c0e8d0; }
+.hp-md :deep(h1) { font-size: 20px; color: var(--hanh-moc); }
+.hp-md :deep(h2) { font-size: 17px; color: var(--read-heading); margin-top: 20px; }
+.hp-md :deep(h3) { font-size: 15px; color: var(--read-jade-soft); }
 .hp-md :deep(ul) { padding-left: 20px; }
 
 /* ── Đông Y Full ────────────────────────────────────────────────────── */
-.hp-btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
-.hp-btn-dy { background: linear-gradient(135deg, #c25a78 0%, #d4af37 100%); }
-.hp-dy-header { margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(245,230,177,0.15); }
-.hp-dy-header h3 { color: #d4af37; margin: 0; font-size: 20px; }
-.hp-dy-header p { font-size: 13px; color: rgba(230,238,245,0.7); margin: 4px 0 0 0; }
-.hp-dy-card h3 { color: #f5e6b1; font-size: 16px; }
+.hp-btn-group { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.hp-btn-dy {
+  background: var(--read-surface-elevated);
+  color: var(--read-heading);
+  border: 1px solid var(--hanh-hoa);
+  box-shadow: none;
+}
+.hp-dy-header { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--read-border); }
+.hp-dy-header h3 { color: var(--read-han); margin: 0; font-size: 20px; }
+.hp-dy-header p { font-size: 13px; color: var(--read-text-dim); margin: 4px 0 0 0; }
+.hp-dy-card h3 { color: var(--read-heading); font-size: 16px; }
 .hp-dy-card p { font-size: 13px; margin: 6px 0; }
 .hp-dy-card ul { padding-left: 18px; font-size: 13px; }
-.hp-big-que { font-size: 22px; margin: 0 6px; color: #d4af37; }
+.hp-big-que { font-size: 22px; margin: 0 6px; color: var(--read-han); }
 .hp-ad-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px;
 }
 .hp-ad-grid > div {
-  background: rgba(10,10,25,0.5); padding: 10px; border-radius: 4px; text-align: center;
+  background: var(--read-bg-soft); padding: 10px; border-radius: 4px; text-align: center;
+  border: 1px solid var(--read-border);
 }
-.hp-ad-grid small { display: block; color: rgba(230,238,245,0.6); font-size: 11px; }
-.hp-ad-grid strong { display: block; color: #f5e6b1; font-size: 16px; margin: 4px 0; }
-.hp-ad-grid em { font-size: 12px; color: rgba(245,230,177,0.7); }
+.hp-ad-grid small { display: block; color: var(--read-text-dim); font-size: 11px; }
+.hp-ad-grid strong { display: block; color: var(--read-heading); font-size: 16px; margin: 4px 0; }
+.hp-ad-grid em { font-size: 12px; color: var(--read-text-soft); }
 .hp-ad-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.hp-ad-cols h5 { color: #c0e8d0; font-size: 13px; margin: 4px 0; }
+.hp-ad-cols h5 { color: var(--read-jade-soft); font-size: 13px; margin: 4px 0; }
 .hp-ad-cols ul { font-size: 12px; }
 .hp-ts-primary {
   display: flex; gap: 16px; align-items: center;
-  background: rgba(194,90,120,0.1); padding: 12px; border-radius: 6px; margin: 10px 0;
+  background: var(--read-vermilion-soft); padding: 12px; border-radius: 6px; margin: 10px 0;
 }
 .hp-ts-number {
-  font-size: 36px; font-weight: 700; color: #d4af37; font-family: monospace;
-  background: rgba(212,175,55,0.1); padding: 8px 16px; border-radius: 6px;
-  border: 1px solid #d4af37;
+  font-size: 36px; font-weight: 700; color: var(--read-han); font-family: monospace;
+  background: var(--read-cite-bg); padding: 8px 16px; border-radius: 6px;
+  border: 1px solid var(--read-border-strong);
 }
 .hp-ts-primary > div { flex: 1; }
-.hp-ts-primary > div b { color: #f5e6b1; }
-.hp-ts-primary > div p { font-size: 12px; color: rgba(230,238,245,0.7); margin: 4px 0 0 0; }
-.hp-ts-trich { font-size: 12px; color: rgba(245,230,177,0.7); padding: 6px; border-left: 2px solid #c25a78; }
+.hp-ts-primary > div b { color: var(--read-heading); }
+.hp-ts-primary > div p { font-size: 12px; color: var(--read-text-soft); margin: 4px 0 0 0; }
+.hp-ts-trich { font-size: 12px; color: var(--read-text-soft); padding: 6px 10px; border-left: 2px solid var(--hanh-hoa); }
 .hp-ts-huongdan {
-  background: rgba(10,10,25,0.5); padding: 10px; border-radius: 4px;
-  font-size: 13px; margin: 10px 0;
+  background: var(--read-bg-soft); padding: 10px; border-radius: 4px;
+  border: 1px solid var(--read-border);
+  font-size: 13px; margin: 10px 0; color: var(--read-text);
 }
 .hp-ts-warning {
   font-size: 12px; padding: 8px 12px;
-  background: rgba(232,90,120,0.1); color: #e85a78;
-  border-left: 3px solid #e85a78; border-radius: 4px; margin-top: 10px;
+  background: var(--read-vermilion-soft); color: var(--read-vermilion-text);
+  border-left: 3px solid var(--read-vermilion); border-radius: 4px; margin-top: 10px;
 }
 
 /* ── Lịch 12 Tháng ──────────────────────────────────────────────────── */
-.hp-btn-month { background: linear-gradient(135deg, #d4af37 0%, #5b8ee5 100%); }
+.hp-btn-month {
+  background: var(--read-surface-elevated);
+  color: var(--read-heading);
+  border: 1px solid var(--hanh-thuy);
+  box-shadow: none;
+}
 .hp-year-input {
-  width: 80px; padding: 8px 10px; border: 1px solid rgba(230,238,245,0.2);
-  background: rgba(10,10,25,0.6); color: #e6eef5; border-radius: 4px; font-size: 14px;
+  width: 84px; padding: 8px 10px; border: 1px solid var(--read-border);
+  background: var(--read-bg-soft); color: var(--read-text); border-radius: 4px; font-size: 14px;
 }
 .hp-month-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 10px; margin-top: 12px;
 }
 .hp-month-cell {
-  background: rgba(10,10,25,0.5); padding: 10px 12px; border-radius: 6px;
-  border-left: 3px solid #888; font-size: 12px;
+  background: var(--read-bg-soft); padding: 10px 12px; border-radius: 6px;
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-text-dim); font-size: 12px;
 }
-.hp-month-cell[data-level="🟢"] { border-left-color: #5ab07a; background: rgba(90,176,122,0.08); }
-.hp-month-cell[data-level="🟡"] { border-left-color: #e8c95a; background: rgba(232,201,90,0.08); }
-.hp-month-cell[data-level="🟠"] { border-left-color: #d68f4a; background: rgba(214,143,74,0.08); }
-.hp-month-cell[data-level="🔴"] { border-left-color: #e85a78; background: rgba(232,90,120,0.12); }
+.hp-month-cell[data-level="🟢"] { border-left-color: var(--hanh-moc); background: var(--read-note-bg); }
+.hp-month-cell[data-level="🟡"] { border-left-color: var(--hanh-tho); background: var(--read-cite-bg); }
+.hp-month-cell[data-level="🟠"] { border-left-color: var(--read-han); background: color-mix(in srgb, var(--read-han) 10%, transparent); }
+.hp-month-cell[data-level="🔴"] { border-left-color: var(--hanh-hoa); background: var(--read-vermilion-soft); }
 .hp-month-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
-.hp-month-head strong { color: #f5e6b1; font-size: 14px; }
-.hp-month-head small { color: rgba(230,238,245,0.6); font-size: 11px; }
+.hp-month-head strong { color: var(--read-heading); font-size: 14px; }
+.hp-month-head small { color: var(--read-text-dim); font-size: 11px; }
 .hp-month-lvl { font-size: 16px; }
-.hp-month-can-chi { color: #d4af37; font-size: 13px; margin-bottom: 4px; }
-.hp-month-meaning { color: rgba(230,238,245,0.85); margin-bottom: 4px; font-size: 12px; }
-.hp-month-tang { color: #8be0a3; font-size: 11px; margin-bottom: 2px; }
+.hp-month-can-chi { color: var(--read-han); font-size: 13px; margin-bottom: 4px; }
+.hp-month-meaning { color: var(--read-text); margin-bottom: 4px; font-size: 12px; }
+.hp-month-tang { color: var(--read-jade-soft); font-size: 11px; margin-bottom: 2px; }
 .hp-month-ts { font-size: 11px; }
-.hp-month-ts code { background: rgba(212,175,55,0.15); color: #f5e6b1; padding: 1px 6px; border-radius: 3px; }
+.hp-month-ts code { background: var(--read-cite-bg); color: var(--read-heading); padding: 1px 6px; border-radius: 3px; }
 .hp-month-cross {
-  margin-top: 6px; padding: 6px 8px; background: rgba(232,90,120,0.08);
-  border-left: 2px solid #e85a78; font-size: 11px; color: #f5cbd0;
+  margin-top: 6px; padding: 6px 8px; background: var(--read-vermilion-soft);
+  border-left: 2px solid var(--read-vermilion); font-size: 11px; color: var(--read-vermilion-text);
 }
 .hp-month-detail { margin-top: 6px; font-size: 11px; }
-.hp-month-detail summary { cursor: pointer; color: rgba(245,230,177,0.7); }
+.hp-month-detail summary { cursor: pointer; color: var(--read-han); }
 .hp-month-detail ul { padding-left: 16px; margin: 4px 0; }
 .hp-month-detail li { margin: 2px 0; }
 
@@ -704,10 +731,21 @@ const sk = computed(() => data.value?.suc_khoe_sau);
 .hp-two-eyes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 640px) { .hp-two-eyes { grid-template-columns: 1fr; } }
 .hp-badge { display: inline-block; padding: 3px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; }
-.hp-badge.ok { background: rgba(90,176,122,0.18); color: #8be0a3; border: 1px solid rgba(90,176,122,0.4); }
-.hp-badge.warn { background: rgba(232,180,90,0.18); color: #f0c674; border: 1px solid rgba(232,180,90,0.4); }
-.hp-src { color: rgba(230,238,245,0.5); font-style: italic; }
-.hp-muted { color: rgba(230,238,245,0.5); font-style: italic; }
-.hp-warn-inline { color: #f0a0b0; font-size: 12px; margin-top: 6px; }
-.hp-btn-bridge { background: linear-gradient(135deg, #7b5ea7, #3a8a6a); color: #fff; }
+.hp-badge.ok {
+  background: var(--read-note-bg); color: var(--read-jade-soft);
+  border: 1px solid color-mix(in srgb, var(--read-jade) 42%, transparent);
+}
+.hp-badge.warn {
+  background: var(--read-cite-bg); color: var(--read-han);
+  border: 1px solid var(--read-border-strong);
+}
+.hp-src { color: var(--read-text-dim); font-style: italic; }
+.hp-muted { color: var(--read-text-dim); font-style: italic; }
+.hp-warn-inline { color: var(--read-vermilion-text); font-size: 12px; margin-top: 6px; }
+.hp-btn-bridge {
+  background: var(--read-surface-elevated);
+  color: var(--read-heading);
+  border: 1px solid var(--read-jade);
+  box-shadow: none;
+}
 </style>

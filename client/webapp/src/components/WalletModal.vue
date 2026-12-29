@@ -6,7 +6,7 @@
  * (login, session). Trước đây chỉ AdminPanel có UI xu (quản người khác) — user thường
  * không có chỗ xem ví mình (Anh phát hiện gap 2026-07-02).
  */
-import { computed, ref, onMounted } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { sessionToken } from "../stores/authStore.js";
 import { deepCostXu } from "../utils/walletCost.js";
 import NapXuQrModal from "./NapXuQrModal.vue";
@@ -78,7 +78,18 @@ function fmtDay(ts, day) {
   try { return new Date((ts || 0) * 1000).toLocaleDateString("vi-VN"); } catch { return ""; }
 }
 
-onMounted(load);
+function onEsc(e) {
+  if (e.key === "Escape") emit("close");
+}
+
+onMounted(() => {
+  window.dispatchEvent(new CustomEvent("yi:popover-open", { detail: "wallet-modal" }));
+  document.addEventListener("keydown", onEsc);
+  load();
+});
+onBeforeUnmount(() => {
+  document.removeEventListener("keydown", onEsc);
+});
 </script>
 
 <template>
@@ -169,9 +180,9 @@ onMounted(load);
 .wm-free { font-size: 0.875rem; color: var(--read-text-soft); margin-bottom: 0.8rem; text-align: center; font-variant-numeric: tabular-nums; }
 .wm-hint { color: var(--read-text-dim); }
 
-.wm-topup { width: 100%; min-height: 44px; padding: 0.6rem; border: 1px solid var(--read-btn-bg); border-radius: 8px; font-weight: 700;
+.wm-topup { width: 100%; min-height: 44px; padding: 0.6rem; border: 1px solid var(--read-rule); border-radius: 8px; font-weight: 700;
   font-size: 0.9375rem; cursor: pointer; margin-bottom: 0.55rem;
-  background: var(--read-btn-bg); color: var(--read-btn-fg); }
+  background: var(--read-btn-grad); color: var(--read-btn-fg); box-shadow: var(--read-btn-shadow); }
 .wm-claim { width: 100%; min-height: 44px; padding: 0.6rem; border: 1px solid var(--read-rule); border-radius: 8px; font-weight: 600;
   font-size: 0.9375rem; cursor: pointer; margin-bottom: 0.45rem;
   background: transparent; color: var(--read-heading); }

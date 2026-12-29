@@ -88,16 +88,16 @@ function onTermClick(concept) {
 <style scoped>
 .wt-wrap { display: inline; }
 .wt-term {
-  border-bottom: 1px dotted #60a5fa;
+  border-bottom: 1px dotted var(--read-link);
   cursor: help;
   color: inherit;
-  transition: all 0.12s;
+  transition: background-color 140ms var(--ease-out-quart), border-color 140ms var(--ease-out-quart), color 140ms var(--ease-out-quart);
   padding: 0 1px;
 }
 .wt-term:hover {
-  background: rgba(96, 165, 250, 0.18);
+  background: var(--read-cite-bg);
   border-bottom-style: solid;
-  border-bottom-color: #2563eb;
-  color: #2563eb;
+  border-bottom-color: var(--read-link);
+  color: var(--read-link);
 }
 </style>

@@ -86,7 +86,7 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
 .section-h {
   margin: 14px 0 6px 0;
   font-size: 12px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.6px;
   font-weight: 700;
@@ -96,38 +96,38 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
 .case-studies-block {
   margin: 20px 0;
   padding: 16px 18px;
-  background: linear-gradient(180deg, rgba(232, 201, 90, 0.05) 0%, var(--read-bg-soft) 100%);
-  border: 1px solid rgba(232, 201, 90, 0.3);
+  background: linear-gradient(180deg, var(--read-cite-bg) 0%, var(--read-bg-soft) 100%);
+  border: 1px solid var(--read-border-strong);
   border-radius: 8px;
 }
 .case-paradigm-tag {
   font-size: 11px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   font-style: italic;
   margin-left: 8px;
 }
 .case-warning {
-  background: rgba(214, 90, 74, 0.08);
-  border-left: 3px solid #d65a4a;
+  background: var(--read-vermilion-soft);
+  border-left: 3px solid var(--read-vermilion);
   padding: 8px 12px;
   font-size: 12.5px;
-  color: #f5b08c;
+  color: var(--read-vermilion-text);
   margin: 8px 0 14px;
   line-height: 1.55;
   border-radius: 3px;
 }
-.case-warning b { color: #f5e6b1; }
+.case-warning b { color: var(--read-heading); }
 
 .case-pattern-card {
-  background: var(--read-overlay-subtle);
+  background: var(--read-surface);
   border-radius: 6px;
   padding: 12px 14px;
   margin: 10px 0;
-  border-left: 4px solid var(--accent-gold, #e8c95a);
+  border-left: 4px solid var(--read-rule);
 }
-.cpc-cát { border-left-color: #5ab07a; }
-.cpc-ambiguous_warning { border-left-color: #f59e0b; }
-.cpc-hung { border-left-color: #d65a4a; }
+.cpc-cát { border-left-color: var(--read-jade); }
+.cpc-ambiguous_warning { border-left-color: var(--read-rule); }
+.cpc-hung { border-left-color: var(--read-vermilion); }
 
 .cpc-head {
   display: flex;
@@ -138,7 +138,7 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
   gap: 6px;
 }
 .cpc-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.cpc-title strong { font-size: 14px; color: var(--accent-gold-soft, #f5e6b1); }
+.cpc-title strong { font-size: 14px; color: var(--read-heading); }
 .cpc-badge {
   display: inline-block;
   padding: 2px 8px;
@@ -147,23 +147,23 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
   letter-spacing: 0.03em;
 }
 .badge-cát {
-  background: rgba(90, 176, 122, 0.18);
-  border: 1px solid rgba(90, 176, 122, 0.4);
-  color: #88d39e;
+  background: var(--read-note-bg);
+  border: 1px solid var(--read-jade);
+  color: var(--read-green);
 }
 .badge-ambiguous_warning {
-  background: rgba(245, 158, 11, 0.18);
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border-strong);
   color: var(--read-han);
 }
 .badge-hung {
-  background: rgba(214, 90, 74, 0.18);
-  border: 1px solid rgba(214, 90, 74, 0.4);
-  color: #f5b08c;
+  background: var(--read-vermilion-soft);
+  border: 1px solid var(--read-vermilion);
+  color: var(--read-vermilion-text);
 }
 .cpc-score {
   font-size: 11px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
 }
 
 .cpc-reasons { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
@@ -179,13 +179,13 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
 .cpc-phrase {
   margin: 8px 0;
   padding: 6px 12px;
-  background: rgba(0, 0, 0, 0.2);
-  border-left: 2px solid var(--accent-gold-soft, #f5e6b1);
+  background: var(--read-bg-soft);
+  border-left: 2px solid var(--read-rule);
   font-size: 12px;
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft);
   border-radius: 0 3px 3px 0;
 }
-.cpc-phrase em { color: #f5e6b1; }
+.cpc-phrase em { color: var(--read-han); }
 .cpc-phrase small { display: block; font-size: 10.5px; color: var(--read-text-dim); margin-top: 3px; }
 
 .cpc-dual-phrase {
@@ -200,7 +200,7 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
   font-size: 12px;
   line-height: 1.5;
 }
-.cpc-voice small { display: block; font-size: 10px; opacity: 0.75; margin-bottom: 2px; }
+.cpc-voice small { display: block; font-size: 10px; color: var(--read-text-dim); margin-bottom: 2px; }
 .cpc-voice-tran { background: var(--read-note-bg); border-left: 2px solid var(--read-jade); color: var(--read-note-accent); }
 .cpc-voice-khang-tiet { background: var(--read-cite-bg); border-left: 2px solid var(--read-rule); color: var(--read-text-soft); }
 .cpc-voice em { font-style: italic; }
@@ -220,7 +220,7 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
   margin-top: 10px;
 }
 .figure-card {
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--read-surface-elevated);
   border-radius: 5px;
   padding: 10px 12px;
   border: 1px solid var(--read-border);
@@ -228,27 +228,27 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
 .figure-card header h6 {
   margin: 0;
   font-size: 13px;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
 }
 .figure-card .fc-zh { font-size: 11px; color: var(--read-text-dim); font-weight: normal; }
 .figure-card .fc-era { display: block; font-size: 10.5px; color: var(--read-text-dim); margin-top: 2px; }
 .figure-card .fc-title {
   margin: 4px 0;
   font-size: 11px;
-  color: var(--accent-teal, var(--read-jade-soft));
+  color: var(--read-jade-soft);
 }
 .figure-card .fc-lesson {
   margin: 4px 0 0;
   font-size: 11.5px;
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft);
   line-height: 1.5;
 }
 
 .cpc-warning {
   margin: 10px 0 4px;
   padding: 7px 10px;
-  background: rgba(245, 158, 11, 0.1);
-  border-left: 2px solid #f59e0b;
+  background: var(--read-cite-bg);
+  border-left: 2px solid var(--read-rule);
   font-size: 11.5px;
   color: var(--read-han);
   line-height: 1.5;

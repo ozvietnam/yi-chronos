@@ -102,20 +102,20 @@ header {
   align-items: center;
   margin-bottom: 0.5rem;
 }
-header h3 { margin: 0; color: #e2e8f0; }
+header h3 { margin: 0; color: var(--read-text); }
 .controls { display: flex; gap: 0.5rem; }
 .controls select, .controls button {
   padding: 0.3rem 0.6rem;
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #cbd5e1;
+  background: color-mix(in srgb, var(--read-han) 22%, transparent);
+  border: 1px solid var(--read-border);
+  color: var(--read-link);
   border-radius: 4px;
   cursor: pointer;
 }
-.hint { color: #94a3b8; font-size: 0.85rem; margin: 0 0 1rem; }
-.hint em { color: #a78bfa; font-style: normal; }
-.status { padding: 2rem; text-align: center; color: #94a3b8; }
-.status.error { color: #f87171; }
+.hint { color: var(--read-link); font-size: 0.85rem; margin: 0 0 1rem; }
+.hint em { color: var(--read-link); font-style: normal; }
+.status { padding: 2rem; text-align: center; color: var(--read-link); }
+.status.error { color: var(--read-vermilion-text); }
 
 .items {
   list-style: none;
@@ -128,7 +128,7 @@ header h3 { margin: 0; color: #e2e8f0; }
   gap: 0.75rem;
 }
 .item-card {
-  background: rgba(15, 23, 42, 0.5);
+  background: color-mix(in srgb, var(--read-han) 22%, transparent);
   border-radius: 6px;
   padding: 0.75rem;
 }
@@ -139,8 +139,8 @@ header h3 { margin: 0; color: #e2e8f0; }
 }
 .kind-pill {
   padding: 0.1rem 0.5rem;
-  background: rgba(99, 102, 241, 0.2);
-  color: #a5b4fc;
+  background: var(--read-cite-bg);
+  color: var(--read-link);
   border-radius: 3px;
   font-size: 0.75rem;
 }
@@ -149,28 +149,28 @@ header h3 { margin: 0; color: #e2e8f0; }
   border-radius: 3px;
   font-size: 0.7rem;
 }
-.status-pill.status-auto_accepted { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
-.status-pill.status-approved { background: rgba(34, 197, 94, 0.2); color: #86efac; }
-.status-pill.status-rejected { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
-.conf { color: #94a3b8; font-size: 0.75rem; margin-left: auto; }
+.status-pill.status-auto_accepted { background: var(--read-cite-bg); color: var(--read-han); }
+.status-pill.status-approved { background: var(--read-note-bg); color: var(--read-jade-soft); }
+.status-pill.status-rejected { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
+.conf { color: var(--read-link); font-size: 0.75rem; margin-left: auto; }
 
 .item-body pre {
   margin: 0.5rem 0;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--read-overlay-subtle);
   padding: 0.5rem;
   border-radius: 3px;
   font-size: 0.75rem;
-  color: #cbd5e1;
+  color: var(--read-link);
   overflow: auto;
   max-height: 200px;
 }
 .item-meta {
   font-size: 0.7rem;
-  color: #64748b;
+  color: var(--read-link);
   display: flex;
   gap: 0.5rem;
 }
-.reviewer-note { color: #34d399; }
+.reviewer-note { color: var(--read-jade-soft); }
 
 .actions {
   display: flex;
@@ -180,9 +180,9 @@ header h3 { margin: 0; color: #e2e8f0; }
 .actions input {
   flex: 1;
   padding: 0.3rem 0.5rem;
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #e2e8f0;
+  background: color-mix(in srgb, var(--read-han) 22%, transparent);
+  border: 1px solid var(--read-border);
+  color: var(--read-text);
   border-radius: 4px;
 }
 .actions button {
@@ -193,6 +193,6 @@ header h3 { margin: 0; color: #e2e8f0; }
   font-size: 0.8rem;
 }
 .actions button:disabled { opacity: 0.4; }
-.btn-primary { background: #86efac; color: #064e3b; font-weight: 600; }
-.btn-ghost { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+.btn-primary { background: #86efac; color: var(--read-jade-soft); font-weight: 600; }
+.btn-ghost { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
 </style>

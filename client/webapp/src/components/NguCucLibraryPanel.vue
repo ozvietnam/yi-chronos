@@ -88,20 +88,20 @@ async function toggle() {
 .ncl-toggle {
   width: 100%; display: flex; justify-content: space-between; align-items: center;
   gap: 10px; text-align: left; padding: 11px 14px; cursor: pointer;
-  background: var(--read-surface, rgba(255, 255, 255, 0.03));
-  border: 1px solid var(--read-border, rgba(230, 238, 245, 0.15));
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
   border-radius: 10px;
-  color: var(--read-text, rgba(230, 238, 245, 0.92));
+  color: var(--read-text);
   font-size: calc(14px * var(--reading-scale, 1)); font-weight: 600;
 }
-.ncl-toggle small { color: var(--read-text-faint, rgba(230, 238, 245, 0.55)); font-weight: 400; }
+.ncl-toggle small { color: var(--read-text-faint); font-weight: 400; }
 .ncl-body { padding: 12px 4px 4px; }
-.ncl-note, .ncl-error { color: var(--read-text-muted, rgba(230, 238, 245, 0.7)); font-size: calc(13px * var(--reading-scale, 1)); }
-.ncl-error { color: #f5a08c; }
+.ncl-note, .ncl-error { color: var(--read-text-dim); font-size: calc(13px * var(--reading-scale, 1)); }
+.ncl-error { color: var(--read-vermilion-text); }
 .ncl-vaitro {
-  color: var(--read-text-dim, rgba(230, 238, 245, 0.8));
+  color: var(--read-text-soft);
   font-size: calc(13px * var(--reading-scale, 1)); line-height: 1.65;
-  border-left: 2px solid var(--read-rule, rgba(232, 201, 90, 0.4));
+  border-left: 2px solid var(--read-rule);
   padding-left: 10px; margin: 0 0 14px;
 }
 .ncl-grid {
@@ -109,42 +109,42 @@ async function toggle() {
   gap: 10px;
 }
 .ncl-card {
-  border: 1px solid var(--read-border, rgba(230, 238, 245, 0.16));
+  border: 1px solid var(--read-border);
   border-left-width: 3px;
   border-radius: 9px; padding: 10px 12px;
-  background: var(--read-surface, rgba(255, 255, 255, 0.02));
+  background: var(--read-surface);
 }
-.ncl-card[data-hanh="mộc"] { border-left-color: rgba(90, 176, 122, 0.7); }
-.ncl-card[data-hanh="hỏa"] { border-left-color: rgba(214, 90, 74, 0.7); }
-.ncl-card[data-hanh="thổ"] { border-left-color: rgba(192, 168, 120, 0.75); }
-.ncl-card[data-hanh="kim"] { border-left-color: rgba(220, 220, 230, 0.6); }
-.ncl-card[data-hanh="thủy"] { border-left-color: rgba(110, 160, 220, 0.7); }
+.ncl-card[data-hanh="mộc"] { border-left-color: var(--hanh-moc); }
+.ncl-card[data-hanh="hỏa"] { border-left-color: var(--hanh-hoa); }
+.ncl-card[data-hanh="thổ"] { border-left-color: var(--hanh-tho); }
+.ncl-card[data-hanh="kim"] { border-left-color: var(--hanh-kim); }
+.ncl-card[data-hanh="thủy"] { border-left-color: var(--hanh-thuy); }
 .ncl-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .ncl-card-head h5 {
   margin: 0; font-size: calc(14px * var(--reading-scale, 1)); font-weight: 700;
-  color: var(--read-text, rgba(230, 238, 245, 0.92));
+  color: var(--read-heading);
 }
 .ncl-nature {
   margin: 7px 0 0; font-size: calc(13px * var(--reading-scale, 1)); line-height: 1.6;
-  color: var(--read-text-dim, rgba(230, 238, 245, 0.82));
+  color: var(--read-text-soft);
 }
 .ncl-chuanguon {
   margin: 8px 0 0; font-size: calc(11.5px * var(--reading-scale, 1)); line-height: 1.55;
-  color: var(--read-text-faint, rgba(230, 238, 245, 0.5)); font-style: italic;
+  color: var(--read-text-faint); font-style: italic;
 }
 .ncl-cite {
   margin: 12px 0 0; text-align: right;
   font-size: calc(11.5px * var(--reading-scale, 1));
-  color: var(--read-text-faint, rgba(230, 238, 245, 0.5));
+  color: var(--read-text-faint);
 }
 .nh-badge {
   display: inline-block; padding: 1px 8px; border-radius: 999px;
   font-size: calc(11px * var(--reading-scale, 1)); font-weight: 600;
   border: 1px solid transparent;
 }
-.nh-badge[data-hanh="mộc"] { color: #8fd6a6; border-color: rgba(90, 176, 122, 0.55); }
-.nh-badge[data-hanh="hỏa"] { color: #f5a08c; border-color: rgba(214, 90, 74, 0.55); }
-.nh-badge[data-hanh="thổ"] { color: #d9c08e; border-color: rgba(192, 168, 120, 0.6); }
-.nh-badge[data-hanh="kim"] { color: #e3e6ee; border-color: rgba(220, 220, 230, 0.45); }
-.nh-badge[data-hanh="thủy"] { color: #9cc3f0; border-color: rgba(110, 160, 220, 0.55); }
+.nh-badge[data-hanh="mộc"] { color: var(--hanh-moc); border-color: var(--hanh-moc); }
+.nh-badge[data-hanh="hỏa"] { color: var(--hanh-hoa); border-color: var(--hanh-hoa); }
+.nh-badge[data-hanh="thổ"] { color: var(--hanh-tho); border-color: var(--hanh-tho); }
+.nh-badge[data-hanh="kim"] { color: var(--hanh-kim); border-color: var(--hanh-kim); }
+.nh-badge[data-hanh="thủy"] { color: var(--hanh-thuy); border-color: var(--hanh-thuy); }
 </style>

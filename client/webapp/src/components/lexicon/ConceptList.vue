@@ -104,25 +104,25 @@ function selectConcept(concept) {
   flex: 1;
   padding: 0.5rem 0.75rem;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(15, 23, 42, 0.6);
-  color: #e2e8f0;
+  border: 1px solid var(--read-border);
+  background: color-mix(in srgb, var(--read-han) 22%, transparent);
+  color: var(--read-text);
   font-size: 0.95rem;
 }
 .school-select {
   padding: 0.4rem;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(15, 23, 42, 0.6);
-  color: #cbd5e1;
+  border: 1px solid var(--read-border);
+  background: color-mix(in srgb, var(--read-han) 22%, transparent);
+  color: var(--read-link);
 }
 .status {
   padding: 0.75rem;
-  color: #94a3b8;
+  color: var(--read-link);
   font-size: 0.9rem;
 }
-.status.error { color: #f87171; }
-.status.hint em { color: #a78bfa; font-style: normal; }
+.status.error { color: var(--read-vermilion-text); }
+.status.hint em { color: var(--read-link); font-style: normal; }
 
 .results {
   list-style: none;
@@ -133,12 +133,12 @@ function selectConcept(concept) {
 }
 .results li {
   padding: 0.6rem 0.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--read-border);
   cursor: pointer;
   transition: background 0.15s;
 }
 .results li:hover {
-  background: rgba(167, 139, 250, 0.08);
+  background: var(--read-cite-bg);
 }
 .concept-row {
   display: flex;
@@ -148,14 +148,14 @@ function selectConcept(concept) {
 }
 .concept-row .vi {
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--read-heading);
 }
 .concept-row .zh {
-  color: #fbbf24;
+  color: var(--read-han);
   font-size: 1rem;
 }
 .concept-row .en {
-  color: #94a3b8;
+  color: var(--read-link);
   font-size: 0.85rem;
   font-style: italic;
 }
@@ -164,22 +164,22 @@ function selectConcept(concept) {
   gap: 0.5rem;
   flex-wrap: wrap;
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--read-link);
 }
 .meta .type {
   padding: 0.1rem 0.4rem;
-  background: rgba(99, 102, 241, 0.15);
-  color: #a5b4fc;
+  background: var(--read-cite-bg);
+  color: var(--read-link);
   border-radius: 3px;
 }
 .meta .school-tag {
   padding: 0.1rem 0.4rem;
-  background: rgba(34, 197, 94, 0.12);
-  color: #86efac;
+  background: var(--read-note-bg);
+  color: var(--read-jade-soft);
   border-radius: 3px;
 }
 .meta .source {
-  color: #475569;
+  color: var(--read-link);
   font-family: monospace;
   font-size: 0.7rem;
 }

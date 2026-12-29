@@ -131,42 +131,43 @@ const sao = computed(() => (tam.value?.sao || []).join(", ") || "Vô Chính Di�
 
 <style scoped>
 .cd-panel { margin: 14px 0; padding: 12px 14px; border-radius: 12px;
-  border: 1px solid var(--read-border, rgba(230,238,245,0.18));
-  background: var(--read-surface, rgba(255,255,255,0.02)); }
-.cd-head h4 { margin: 0 0 4px; font-size: calc(15px * var(--reading-scale, 1)); }
+  border: 1px solid var(--read-border);
+  background: var(--read-surface); }
+.cd-head h4 { margin: 0 0 4px; font-size: calc(15px * var(--reading-scale, 1)); color: var(--read-heading); }
 .cd-sub { margin: 0 0 10px; font-size: calc(12.5px * var(--reading-scale, 1)); line-height: 1.6;
-  color: var(--read-text-faint, rgba(230,238,245,0.62)); }
+  color: var(--read-text-dim); }
 .cd-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
 .cd-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; cursor: pointer;
-  border-radius: 999px; border: 1px solid var(--read-border, rgba(230,238,245,0.22));
-  background: transparent; color: var(--read-text-dim, rgba(230,238,245,0.85));
+  border-radius: 999px; border: 1px solid var(--read-border);
+  background: transparent; color: var(--read-text-soft);
   font-size: calc(12.5px * var(--reading-scale, 1)); }
-.cd-chip.on { border-color: var(--read-accent, #7ec8e3); color: var(--read-accent, #7ec8e3);
-  background: rgba(126,200,227,0.08); font-weight: 600; }
+.cd-chip.on { border-color: var(--read-rule); color: var(--read-han);
+  background: var(--read-cite-bg); font-weight: 600; }
 .cd-ic { font-size: 1.05em; }
 .cd-center { margin: 6px 0 10px; font-size: calc(13px * var(--reading-scale, 1)); line-height: 1.6;
-  color: var(--read-text-dim, rgba(230,238,245,0.85)); }
-.cd-center em { font-style: normal; opacity: 0.7; font-size: 0.92em; }
-.cd-p { margin: 0 0 9px; line-height: 1.75; font-size: calc(13.5px * var(--reading-scale, 1)); }
+  color: var(--read-text-soft); }
+.cd-center em { font-style: normal; opacity: 0.78; font-size: 0.92em; }
+.cd-p { margin: 0 0 9px; line-height: 1.75; font-size: calc(13.5px * var(--reading-scale, 1)); color: var(--read-text); }
 .cd-chom { margin-top: 12px; }
 .cd-chom h5 { margin: 0 0 6px; font-size: calc(13px * var(--reading-scale, 1));
-  color: var(--read-text-faint, rgba(230,238,245,0.62)); font-weight: 600; }
+  color: var(--read-text-dim); font-weight: 600; }
 .cd-item { padding: 6px 10px; margin-bottom: 5px; border-radius: 8px;
-  border-left: 3px solid var(--read-border, rgba(230,238,245,0.25));
-  background: var(--read-bg, rgba(255,255,255,0.015));
+  border-left: 3px solid var(--read-border-strong);
+  background: var(--read-bg-soft);
+  color: var(--read-text);
   font-size: calc(12.5px * var(--reading-scale, 1)); line-height: 1.6; }
-.cd-item small { display: block; margin-top: 2px; color: var(--read-text-faint, rgba(230,238,245,0.58)); }
+.cd-item small { display: block; margin-top: 2px; color: var(--read-text-dim); }
 .cd-rel { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px;
-  background: rgba(126,200,227,0.12); color: var(--read-accent, #7ec8e3); font-size: 0.85em; }
+  background: var(--read-cite-bg); color: var(--read-han); font-size: 0.85em; }
 .cd-note, .cd-err, .cd-luuy { font-size: calc(12.5px * var(--reading-scale, 1)); line-height: 1.6; }
-.cd-note { color: var(--read-text-faint, rgba(230,238,245,0.6)); }
-.cd-err { color: #d65a4a; }
+.cd-note { color: var(--read-text-dim); }
+.cd-err { color: var(--read-vermilion-text); }
 .cd-luuy { margin-top: 10px; padding: 7px 10px; border-radius: 8px;
-  background: rgba(214,160,90,0.09); color: var(--read-text-dim, rgba(230,238,245,0.85)); }
+  background: var(--read-cite-bg); color: var(--read-text-soft); }
 .cd-src { margin-top: 12px; font-size: calc(12px * var(--reading-scale, 1)); }
-.cd-src summary { cursor: pointer; color: var(--read-text-faint, rgba(230,238,245,0.6)); }
-.cd-src ul { margin: 8px 0; padding-left: 18px; line-height: 1.65; }
-.cd-src em { opacity: 0.65; }
-.cd-why, .cd-para { line-height: 1.6; color: var(--read-text-faint, rgba(230,238,245,0.62)); }
+.cd-src summary { cursor: pointer; color: var(--read-text-dim); }
+.cd-src ul { margin: 8px 0; padding-left: 18px; line-height: 1.65; color: var(--read-text-soft); }
+.cd-src em { opacity: 0.72; }
+.cd-why, .cd-para { line-height: 1.6; color: var(--read-text-dim); }
 .cd-para { margin-top: 8px; font-style: italic; }
 </style>

@@ -1569,14 +1569,14 @@ watch(
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 600;
-  border: 1px solid rgba(153, 246, 228, 0.36);
-  color: #9af8eb;
-  background: rgba(9, 25, 30, 0.58);
+  border: 1px solid var(--read-border-strong);
+  color: var(--read-text);
+  background: var(--read-surface);
 }
 
 .source-badge.cached {
-  border-color: rgba(251, 191, 36, 0.5);
-  color: #facc7a;
+  border-color: var(--read-han);
+  color: var(--read-han);
 }
 
 .core-overlay {
@@ -1677,9 +1677,9 @@ watch(
 }
 
 .view-controls button {
-  border: 1px solid rgba(153, 246, 228, 0.4);
-  background: rgba(5, 18, 21, 0.72);
-  color: #c5f8f1;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-surface);
+  color: var(--read-text);
   border-radius: 999px;
   padding: 6px 13px;
   font-size: 12.5px;
@@ -1688,8 +1688,9 @@ watch(
 }
 
 .view-controls button.active {
-  background: rgba(15, 118, 110, 0.85);
-  color: #f8fffd;
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg);
+  border-color: var(--read-han);
 }
 
 @media (max-width: 560px) {

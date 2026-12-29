@@ -207,7 +207,7 @@ function toggleMenu(e) {
 }
 
 .book-card.has-job {
-  border-color: rgba(232, 201, 90, 0.6);
+  border-color: var(--read-border-strong);
   animation: pulse 2.5s ease-in-out infinite;
 }
 
@@ -221,7 +221,7 @@ function toggleMenu(e) {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
-  background: #17120e;
+  background: var(--read-surface);
   overflow: hidden;
 }
 
@@ -241,7 +241,7 @@ function toggleMenu(e) {
   height: 100%;
   text-align: center;
   padding: 1rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--read-text-dim);
 }
 
 .placeholder-icon {
@@ -260,8 +260,8 @@ function toggleMenu(e) {
   left: 0;
   right: 0;
   padding: 0.6rem 0.8rem;
-  background: linear-gradient(transparent, rgba(255, 180, 60, 0.95));
-  color: #2a1a05;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--read-han) 24%, transparent));
+  color: var(--read-text);
   font-weight: 600;
   font-size: 0.85rem;
   display: flex;
@@ -325,12 +325,12 @@ function toggleMenu(e) {
   font-weight: 500;
 }
 
-.stage-badge.stage-1 { background: rgba(160, 148, 130, 0.2); color: #d1c4b0; }
-.stage-badge.stage-2 { background: rgba(91, 175, 168, 0.2); color: #a7ddd6; }
-.stage-badge.stage-3 { background: rgba(108, 168, 146, 0.22); color: #b4e0cf; }
-.stage-badge.stage-4 { background: rgba(201, 161, 74, 0.22); color: #f0d38c; }
-.stage-badge.stage-5 { background: rgba(184, 118, 84, 0.24); color: #f0bfa0; }
-.stage-badge.stage-6 { background: rgba(125, 178, 132, 0.24); color: #b8e3bc; }
+.stage-badge.stage-1 { background: rgba(160, 148, 130, 0.2); color: var(--read-text); }
+.stage-badge.stage-2 { background: var(--read-note-bg); color: var(--read-jade-soft); }
+.stage-badge.stage-3 { background: var(--read-note-bg); color: var(--read-jade-soft); }
+.stage-badge.stage-4 { background: var(--read-cite-bg); color: var(--read-han); }
+.stage-badge.stage-5 { background: var(--read-cite-bg); color: var(--read-han); }
+.stage-badge.stage-6 { background: var(--read-note-bg); color: var(--read-jade-soft); }
 
 .dich-lai-badge {
   display: inline-block;
@@ -338,7 +338,7 @@ function toggleMenu(e) {
   padding: 0.16rem 0.52rem;
   border-radius: 999px;
   background: var(--read-note-bg, rgba(141, 178, 148, 0.14));
-  border: 1px solid rgba(169, 200, 160, 0.35);
+  border: 1px solid var(--read-jade);
   color: var(--read-note-accent, #a9c8a0);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -367,14 +367,14 @@ function toggleMenu(e) {
 .progress-bar-wrap {
   flex: 1;
   height: 6px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--read-overlay-hover);
   border-radius: 3px;
   overflow: hidden;
 }
 
 .progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, #ffb74d, #ff9800);
+  background: var(--read-btn-grad);
   border-radius: 3px;
   transition: width 0.4s ease;
 }
@@ -419,7 +419,7 @@ function toggleMenu(e) {
 }
 
 .btn-open:hover {
-  background: rgba(201, 161, 74, 0.28);
+  background: color-mix(in srgb, var(--read-han) 24%, transparent);
   border-color: var(--read-rule, #c9a14a);
 }
 
@@ -431,8 +431,8 @@ function toggleMenu(e) {
   width: 2.2rem;
   padding: 0.5rem 0;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--read-border);
+  background: var(--read-overlay-subtle);
   color: var(--read-heading, #f3e6c8);
   font-weight: 700;
   cursor: pointer;
@@ -440,7 +440,7 @@ function toggleMenu(e) {
 }
 
 .btn-menu:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--read-overlay-hover);
 }
 
 .menu-dropdown {
@@ -469,20 +469,20 @@ function toggleMenu(e) {
 }
 
 .menu-dropdown button:hover {
-  background: rgba(201, 161, 74, 0.18);
+  background: var(--read-cite-bg);
 }
 
 .menu-dropdown hr {
   border: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--read-border);
   margin: 0.25rem 0;
 }
 
 .menu-dropdown .menu-danger {
-  color: #f09c8d;
+  color: var(--read-vermilion-text);
 }
 
 .menu-dropdown .menu-danger:hover {
-  background: rgba(196, 86, 61, 0.2);
+  background: var(--read-vermilion-soft);
 }
 </style>

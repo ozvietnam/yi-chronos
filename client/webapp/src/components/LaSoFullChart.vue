@@ -198,8 +198,8 @@ const meta = computed(() => ({
 
 <style scoped>
 .la-so-chart {
-  font-family: var(--font-family, sans-serif);
-  color: var(--read-text, #e9dcc6);
+  font-family: var(--font-sans);
+  color: var(--read-text);
 }
 
 .chart-grid {
@@ -207,8 +207,8 @@ const meta = computed(() => ({
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(4, minmax(140px, auto));
   gap: 3px;
-  background: var(--read-border, rgba(201, 161, 74, 0.22));
-  border: 1px solid var(--read-rule, #c9a14a);
+  background: var(--read-border);
+  border: 1px solid var(--read-border-strong);
   border-radius: 6px;
   padding: 3px;
   position: relative;
@@ -218,8 +218,8 @@ const meta = computed(() => ({
 .meta-center {
   grid-column: 2 / 4;
   grid-row: 2 / 4;
-  background: linear-gradient(135deg, rgba(217, 185, 119, 0.08) 0%, rgba(201, 161, 74, 0.05) 100%);
-  border: 1px solid var(--read-rule, #c9a14a);
+  background: var(--read-surface-elevated);
+  border: 1px solid var(--read-border-strong);
   border-radius: 4px;
   padding: 14px;
   display: flex;
@@ -229,16 +229,17 @@ const meta = computed(() => ({
 }
 .meta-center h3 {
   margin: 0 0 8px;
-  color: var(--read-han, #d9b977);
+  color: var(--read-han);
   font-size: 1em;
   text-align: center;
 }
-.meta-row strong { color: var(--read-han, #d9b977); margin-right: 6px; }
-.meta-row.triet-row { color: #ff8a8a; }
-.meta-row.tuan-row { color: #ffb88a; }
+.meta-row strong { color: var(--read-han); margin-right: 6px; }
+.meta-row.triet-row { color: var(--read-vermilion-text); }
+.meta-row.tuan-row { color: var(--hanh-hoa); }
 
 .cung-cell {
-  background: var(--read-bg, #1d1813);
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
   border-radius: 3px;
   padding: 6px;
   font-size: 0.78em;
@@ -249,20 +250,20 @@ const meta = computed(() => ({
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(45deg, transparent 48%, rgba(255, 138, 138, 0.18) 48%, rgba(255, 138, 138, 0.18) 52%, transparent 52%);
+  background: linear-gradient(45deg, transparent 48%, var(--read-vermilion-soft) 48%, var(--read-vermilion-soft) 52%, transparent 52%);
   pointer-events: none;
 }
 .cung-cell.is-tuan::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(-45deg, transparent 48%, rgba(255, 184, 138, 0.14) 48%, rgba(255, 184, 138, 0.14) 52%, transparent 52%);
+  background: linear-gradient(-45deg, transparent 48%, var(--read-cite-bg) 48%, var(--read-cite-bg) 52%, transparent 52%);
   pointer-events: none;
 }
 .cung-cell.is-highlight {
-  background: rgba(126, 234, 218, 0.10);
-  border: 1.5px solid #7eeada;
-  box-shadow: 0 0 12px rgba(126, 234, 218, 0.18);
+  background: var(--read-note-bg);
+  border: 1.5px solid var(--read-jade);
+  box-shadow: 0 0 0 1px var(--read-border-strong);
 }
 
 .cung-header {
@@ -271,16 +272,16 @@ const meta = computed(() => ({
   align-items: baseline;
   margin-bottom: 4px;
   padding-bottom: 3px;
-  border-bottom: 1px dashed var(--read-border, rgba(201, 161, 74, 0.22));
+  border-bottom: 1px dashed var(--read-border);
 }
 .cung-header .branch {
   font-weight: 700;
-  color: var(--read-han, #d9b977);
+  color: var(--read-han);
 }
 .cung-header .palace-name {
   font-size: 0.95em;
   font-weight: 600;
-  color: var(--read-heading, #f3e6c8);
+  color: var(--read-heading);
   letter-spacing: 0.5px;
 }
 
@@ -301,42 +302,38 @@ const meta = computed(() => ({
   line-height: 1.35;
 }
 .star.primary {
-  color: #f3e6c8;
+  color: var(--read-heading);
   font-weight: 700;
   font-size: 1.02em;
 }
 .hoa-chip {
-  color: #ffd966;
-  background: rgba(255, 217, 102, 0.10);
+  color: var(--read-han);
+  background: var(--read-cite-bg);
   font-weight: 600;
 }
 .phu-s {
-  color: #7eeada;
+  color: var(--read-jade-soft);
 }
 .sat-s {
-  color: #ff8a8a;
+  color: var(--read-vermilion-text);
 }
 .q2-s {
-  color: #c9a14a;
-  opacity: 0.92;
+  color: var(--read-han);
 }
 .tt-s {
-  color: #b39ddb;
+  color: var(--hanh-thuy);
   font-size: 0.86em;
-  opacity: 0.85;
 }
 .bs-s {
-  color: #90caf9;
+  color: var(--read-jade);
   font-size: 0.86em;
-  opacity: 0.85;
 }
 .tg-s {
-  color: #ce93d8;
+  color: var(--hanh-tho);
   font-size: 0.86em;
-  opacity: 0.82;
 }
 .sl-s {
-  color: var(--read-text-dim, rgba(233, 220, 198, 0.65));
+  color: var(--read-text-dim);
   font-size: 0.82em;
   font-style: italic;
 }
@@ -351,12 +348,12 @@ const meta = computed(() => ({
   border-radius: 2px;
 }
 .triet-marker {
-  background: rgba(255, 138, 138, 0.20);
-  color: #ff8a8a;
+  background: var(--read-vermilion-soft);
+  color: var(--read-vermilion-text);
 }
 .tuan-marker {
-  background: rgba(255, 184, 138, 0.16);
-  color: #ffb88a;
+  background: var(--read-cite-bg);
+  color: var(--hanh-hoa);
   bottom: 22px;
 }
 
@@ -366,10 +363,11 @@ const meta = computed(() => ({
   gap: 12px;
   margin-top: 10px;
   padding: 8px 12px;
-  background: var(--read-surface, #221b14);
-  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.22));
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
   border-radius: 4px;
   font-size: 0.85em;
+  color: var(--read-text-soft);
 }
 .legend-item { display: flex; align-items: center; gap: 5px; }
 .legend-item .dot {
@@ -378,13 +376,13 @@ const meta = computed(() => ({
   height: 10px;
   border-radius: 2px;
 }
-.dot.primary { background: #f3e6c8; }
-.dot.hoa-chip { background: #ffd966; }
-.dot.phu-s { background: #7eeada; }
-.dot.sat-s { background: #ff8a8a; }
-.dot.q2-s { background: #c9a14a; }
-.dot.tt-s { background: #b39ddb; }
-.dot.bs-s { background: #90caf9; }
-.dot.tg-s { background: #ce93d8; }
-.dot.sl-s { background: rgba(233, 220, 198, 0.65); }
+.dot.primary { background: var(--read-heading); }
+.dot.hoa-chip { background: var(--read-han); }
+.dot.phu-s { background: var(--read-jade-soft); }
+.dot.sat-s { background: var(--read-vermilion-text); }
+.dot.q2-s { background: var(--read-rule); }
+.dot.tt-s { background: var(--hanh-thuy); }
+.dot.bs-s { background: var(--read-jade); }
+.dot.tg-s { background: var(--hanh-tho); }
+.dot.sl-s { background: var(--read-text-dim); }
 </style>

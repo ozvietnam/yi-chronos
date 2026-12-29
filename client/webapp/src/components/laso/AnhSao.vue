@@ -17,9 +17,9 @@ defineEmits(["mo"]);
   height: 22px;
   flex: 0 0 16px;
   padding: 0;
-  border: 1px solid rgba(232, 201, 90, 0.34);
+  border: 1px solid var(--read-border-strong);
   border-radius: 3px;
-  background: rgba(3, 7, 18, 0.7);
+  background: var(--read-bg-soft);
   overflow: hidden;
   cursor: zoom-in;
 }
@@ -30,7 +30,7 @@ defineEmits(["mo"]);
   object-fit: cover;
 }
 .star-art-mini:hover {
-  border-color: rgba(232, 201, 90, 0.72);
+  border-color: var(--read-rule);
   transform: translateY(-1px);
 }
 </style>

@@ -312,7 +312,7 @@ function printReport() {
 <style scoped>
 .lo-modal {
   position: fixed; inset: 0;
-  background: rgba(0,0,0,0.85);
+  background: var(--read-surface);
   z-index: 2000;
   display: flex; align-items: flex-start; justify-content: center;
   padding: 2rem 1rem;
@@ -362,7 +362,7 @@ function printReport() {
 }
 .btn-primary { background: var(--read-rule); color: var(--read-bg); }
 .btn-secondary { background: var(--read-cite-bg); color: var(--read-link); }
-.err { color: #f87171; margin: 0.4rem 0 0; }
+.err { color: var(--read-vermilion-text); margin: 0.4rem 0 0; }
 
 /* Toolbar */
 .lo-toolbar {
@@ -469,7 +469,7 @@ function printReport() {
   border-radius: 3px;
   font-size: 9pt;
 }
-.hanh-pill.bad { background: rgba(248,113,113,0.18); color: #f87171; }
+.hanh-pill.bad { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
 
 /* Day master */
 .day-master-box {
@@ -510,8 +510,8 @@ function printReport() {
   gap: 0.5rem;
 }
 .fav-cell { padding: 0.5rem 0.7rem; border-radius: 4px; }
-.fav-cell.good { background: rgba(52,211,153,0.18); border-left: 2px solid #34d399; }
-.fav-cell.bad { background: rgba(248,113,113,0.12); border-left: 2px solid #f87171; }
+.fav-cell.good { background: var(--read-note-bg); border-left: 2px solid var(--read-jade); }
+.fav-cell.bad { background: var(--read-vermilion-soft); border-left: 2px solid var(--read-vermilion); }
 .fav-cell h4 { margin: 0 0 0.3rem; }
 
 /* Advice */

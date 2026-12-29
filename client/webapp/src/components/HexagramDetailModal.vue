@@ -131,7 +131,7 @@ const copied = ref(false);
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(8, 12, 20, 0.78);
+  background: var(--read-surface);
   backdrop-filter: blur(4px);
   z-index: 999;
   display: flex;
@@ -149,7 +149,7 @@ const copied = ref(false);
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  background: linear-gradient(180deg, rgba(20, 30, 45, 0.98) 0%, rgba(12, 18, 28, 0.98) 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--read-han) 22%, transparent) 0%, var(--read-surface) 100%);
   border: 1px solid var(--border-accent, rgba(232, 201, 90, 0.4));
   border-radius: 12px;
   padding: 24px 28px;
@@ -172,14 +172,14 @@ const copied = ref(false);
 .close-btn:hover { color: var(--accent-gold, #e8c95a); }
 
 .status { font-size: 13px; color: var(--text-muted, rgba(230, 238, 245, 0.6)); }
-.status.error { color: #d65a4a; }
+.status.error { color: var(--read-vermilion-text); }
 
 .modal-head {
   display: flex;
   gap: 16px;
   align-items: center;
   margin-bottom: 18px;
-  border-bottom: 1px dashed rgba(232, 201, 90, 0.22);
+  border-bottom: 1px dashed var(--read-border);
   padding-bottom: 16px;
 }
 .modal-head h3 {
@@ -198,21 +198,21 @@ const copied = ref(false);
   flex-wrap: wrap;
 }
 .slug-row code {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--read-overlay-subtle);
   padding: 2px 8px;
   border-radius: 3px;
   color: var(--accent-teal, #5be5d3);
 }
 .copy-btn {
-  background: rgba(91, 229, 211, 0.08);
-  border: 1px solid rgba(91, 229, 211, 0.3);
+  background: var(--read-note-bg);
+  border: 1px solid color-mix(in srgb, var(--read-jade) 34%, transparent);
   color: var(--accent-teal, #5be5d3);
   padding: 4px 10px;
   border-radius: 4px;
   font-size: 11.5px;
   cursor: pointer;
 }
-.copy-btn:hover { background: rgba(91, 229, 211, 0.15); }
+.copy-btn:hover { background: var(--read-note-bg); }
 
 .kw-section { margin-bottom: 16px; }
 .kw-section h6 {
@@ -225,8 +225,8 @@ const copied = ref(false);
 }
 .kw-list { display: flex; gap: 6px; flex-wrap: wrap; }
 .kw-chip {
-  background: rgba(232, 201, 90, 0.1);
-  border: 1px solid rgba(232, 201, 90, 0.3);
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border);
   color: var(--accent-gold-soft, #f5e6b1);
   padding: 4px 10px;
   border-radius: 4px;
@@ -240,14 +240,14 @@ const copied = ref(false);
   gap: 10px;
 }
 .reading-card {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--read-overlay-subtle);
   border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
   border-radius: 6px;
   padding: 12px 14px;
 }
 .reading-card.highlight {
-  background: rgba(232, 201, 90, 0.06);
-  border-color: rgba(232, 201, 90, 0.3);
+  background: var(--read-cite-bg);
+  border-color: var(--read-border);
   grid-column: 1 / -1;
 }
 .reading-card h6 {

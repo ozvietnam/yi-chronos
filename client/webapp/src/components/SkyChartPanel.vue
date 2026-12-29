@@ -497,22 +497,22 @@ onMounted(() => {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--read-border);
   border-radius: 10px;
   padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--read-overlay-subtle);
 }
 
 .sky-toolbar p {
   margin: 0;
   display: grid;
   gap: 3px;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--read-text-soft);
   font-size: 0.85rem;
 }
 
 .sky-toolbar p span {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--read-text-dim);
   font-size: 0.74rem;
 }
 
@@ -525,9 +525,9 @@ onMounted(() => {
 .mode-btn,
 .preset-btn,
 .apply-btn {
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--read-overlay-subtle);
+  color: var(--read-text-soft);
+  border: 1px solid var(--read-border);
   border-radius: 6px;
   padding: 6px 10px;
   font-size: 0.78rem;
@@ -536,21 +536,21 @@ onMounted(() => {
 }
 
 .mode-btn.active {
-  background: rgba(232, 201, 90, 0.15);
-  border-color: rgba(232, 201, 90, 0.5);
-  color: #e8c95a;
+  background: var(--read-cite-bg);
+  border-color: var(--read-border-strong);
+  color: var(--read-han);
 }
 
 .mode-btn:hover,
 .preset-btn:hover,
 .apply-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--read-overlay-hover);
 }
 
 .apply-btn {
-  background: rgba(232, 201, 90, 0.18);
-  border-color: rgba(232, 201, 90, 0.5);
-  color: #e8c95a;
+  background: var(--read-cite-bg);
+  border-color: var(--read-border-strong);
+  color: var(--read-han);
   align-self: flex-start;
   padding: 7px 14px;
   font-weight: 600;
@@ -561,10 +561,10 @@ onMounted(() => {
   grid-template-columns: minmax(220px, 1fr) minmax(240px, 1fr) auto;
   align-items: end;
   gap: 10px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--read-overlay-subtle);
   padding: 12px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--read-border);
 }
 
 .sky-custom-form label {
@@ -572,13 +572,13 @@ onMounted(() => {
   flex-direction: column;
   gap: 4px;
   font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--read-text-dim);
 }
 
 .sky-custom-form input {
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #fff;
+  background: var(--read-overlay-subtle);
+  border: 1px solid var(--read-border);
+  color: var(--read-heading);
   border-radius: 5px;
   padding: 6px 8px;
   font-size: 0.85rem;
@@ -599,7 +599,7 @@ onMounted(() => {
 .sky-hint {
   grid-column: 1 / -1;
   font-size: 0.74rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--read-text-dim);
   margin: 0;
   line-height: 1.4;
 }
@@ -614,16 +614,15 @@ onMounted(() => {
 .sky-chart-stage,
 .sky-inspector,
 .aspect-board {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--read-border);
   border-radius: 12px;
-  background: rgba(4, 13, 18, 0.36);
+  background: var(--read-bg-soft);
 }
 
 .sky-chart-stage {
   padding: 14px;
-  background:
-    radial-gradient(circle at 50% 48%, rgba(91, 229, 211, 0.08), transparent 46%),
-    rgba(4, 13, 18, 0.4);
+  background: radial-gradient(circle at 50% 48%, var(--read-note-bg), transparent 46%),
+    var(--read-bg-soft);
 }
 
 .chart-stage-head {
@@ -640,7 +639,7 @@ onMounted(() => {
 
 .chart-stage-head span,
 .aspect-board header span {
-  color: rgba(255, 255, 255, 0.46);
+  color: var(--read-text-dim);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.55px;
@@ -648,12 +647,12 @@ onMounted(() => {
 }
 
 .chart-stage-head strong {
-  color: #f5e6b1;
+  color: var(--read-han);
   font-size: 1rem;
 }
 
 .chart-stage-head small {
-  color: rgba(255, 255, 255, 0.42);
+  color: var(--read-text-dim);
   font-size: 0.72rem;
   text-align: right;
 }
@@ -663,7 +662,7 @@ onMounted(() => {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   padding: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--read-border);
 }
 
 .summary-cell {
@@ -673,19 +672,19 @@ onMounted(() => {
   min-height: 58px;
   border-radius: 8px;
   padding: 10px;
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--read-overlay-subtle);
 }
 
 .summary-cell span {
   font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .summary-cell strong {
   font-size: 1rem;
-  color: #f5e6b1;
+  color: var(--read-han);
 }
 
 .sky-wheel-wrap {
@@ -700,13 +699,13 @@ onMounted(() => {
 }
 
 .wheel-bg {
-  fill: rgba(255, 255, 255, 0.02);
-  stroke: rgba(255, 255, 255, 0.08);
+  fill: var(--read-text-faint);
+  stroke: var(--read-text-faint);
 }
 
 .aspect-ring {
-  fill: rgba(0, 0, 0, 0.12);
-  stroke: rgba(255, 255, 255, 0.06);
+  fill: var(--read-text-faint);
+  stroke: var(--read-text-faint);
 }
 
 .sign-label {
@@ -715,24 +714,24 @@ onMounted(() => {
 }
 
 .planet-bg {
-  fill: rgba(0, 0, 0, 0.7);
-  stroke: rgba(232, 201, 90, 0.5);
+  fill: var(--read-text-dim);
+  stroke: var(--read-text-dim);
   stroke-width: 0.8;
 }
 
 .planet-glyph {
-  fill: #f5e6b1;
+  fill: var(--read-han);
   font-size: 14px;
   font-weight: 700;
 }
 
 .planet-deg {
-  fill: rgba(255, 255, 255, 0.55);
+  fill: var(--read-text-dim);
   font-size: 8.5px;
 }
 
 .asc-label {
-  fill: #e8c95a;
+  fill: var(--read-han);
   font-size: 9px;
   font-weight: 600;
 }
@@ -743,8 +742,8 @@ onMounted(() => {
   width: 28px;
   height: 28px;
   border-radius: 7px;
-  color: #e8c95a;
-  background: rgba(232, 201, 90, 0.08);
+  color: var(--read-han);
+  background: var(--read-cite-bg);
 }
 
 .planet-list {
@@ -760,11 +759,11 @@ onMounted(() => {
   min-height: 42px;
   padding: 6px 8px;
   border-radius: 8px;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--read-text-soft);
 }
 
 .planet-row:nth-child(odd) {
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--read-overlay-subtle);
 }
 
 .planet-row strong,
@@ -773,18 +772,18 @@ onMounted(() => {
 }
 
 .planet-row em {
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--read-text-dim);
   font-size: 0.8rem;
   font-style: normal;
 }
 
 .planet-row b {
-  color: #99f6e4;
+  color: var(--read-jade-soft);
   text-align: right;
 }
 
 .planet-row small {
-  color: #f5e6b1;
+  color: var(--read-han);
   font-size: 0.72rem;
   text-align: right;
 }
@@ -794,7 +793,7 @@ onMounted(() => {
   justify-content: center;
   gap: 14px;
   margin-top: 10px;
-  color: rgba(255,255,255,0.64);
+  color: var(--read-text-dim);
   font-size: 0.75rem;
 }
 
@@ -812,9 +811,9 @@ onMounted(() => {
 }
 
 .chart-legend .fire { background: #d65a4a; }
-.chart-legend .earth { background: #9a7b4a; }
-.chart-legend .air { background: #4ab0c2; }
-.chart-legend .water { background: #3a6cb0; }
+.chart-legend .earth { background: var(--read-btn-bg); }
+.chart-legend .air { background: var(--read-btn-grad); }
+.chart-legend .water { background: var(--read-btn-grad); }
 
 .aspect-board {
   padding: 14px;
@@ -830,7 +829,7 @@ onMounted(() => {
 
 .aspect-board h4 {
   margin: 0;
-  color: rgba(255,255,255,0.88);
+  color: var(--read-text-soft);
   font-size: 0.88rem;
 }
 
@@ -847,7 +846,7 @@ onMounted(() => {
 }
 
 .aspect-list li {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--read-overlay-subtle);
   border-top: 3px solid;
   padding: 10px;
   border-radius: 8px;
@@ -859,11 +858,11 @@ onMounted(() => {
   gap: 6px;
   flex-wrap: wrap;
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--read-text-soft);
 }
 
 .aspect-type {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--read-overlay-hover);
   padding: 1px 7px;
   border-radius: 3px;
   font-size: 0.72rem;
@@ -873,13 +872,13 @@ onMounted(() => {
 
 .aspect-meta {
   font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--read-text-dim);
   margin-top: 2px;
 }
 
 .aspect-desc {
   font-size: 0.74rem;
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--read-text-dim);
   margin-top: 3px;
   line-height: 1.4;
 }
@@ -955,26 +954,26 @@ onMounted(() => {
 
 .sky-footer {
   font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--read-text-faint);
   margin: 0;
   text-align: right;
 }
 
 .sky-footer code {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--read-overlay-subtle);
   padding: 1px 5px;
   border-radius: 3px;
 }
 
 .empty {
   font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--read-text-dim);
   margin: 0;
 }
 
 .skeleton-block {
   height: 360px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  background: linear-gradient(90deg, var(--read-overlay-subtle), var(--read-overlay-hover), var(--read-overlay-subtle));
   background-size: 200% 100%;
   border-radius: 8px;
   animation: pulse 1.4s ease-in-out infinite;
