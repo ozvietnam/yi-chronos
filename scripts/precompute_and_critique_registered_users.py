@@ -32,8 +32,14 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from engine.cross_paradigm.ban_hoi_tu_1_trang import build_ban_hoi_tu_1_trang
-from engine.cross_paradigm.phan_bien_ket_qua_user import _tuoi_mu_with_zi, phan_bien_4_lop
-from engine.tu_vi.from_birth import cast_la_so_from_birth
+from engine.cross_paradigm.phan_bien_ket_qua_user import (
+    _resolve_place_geo,
+    _resolve_use_early_zi,
+    _short_hash,
+    _tuoi_mu_with_zi,
+    phan_bien_4_lop,
+)
+from engine.tu_vi.from_birth import _bay_gio_vn, cast_la_so_from_birth
 
 PUB_TYPE = "trang_hoi_tu_v2"
 ALGO_VERSION = "trang_hoi_tu_v2_4layer_1.0"
@@ -103,7 +109,7 @@ def _is_valid_birth(val: Any) -> bool:
 
 def _load_active_profiles(db_path: Path) -> tuple[list[dict[str, Any]], int]:
     """Đọc chỉ-đọc toàn bộ `users.is_suspended=0` × `user_persons` có giờ sinh hợp lệ."""
-    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    con = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
     try:
         suspended_skipped = con.execute(
@@ -150,21 +156,37 @@ def _compute_profile_bundle(
     bdt = profile["birth_datetime_local"]
     tz = profile["timezone"]
     gender = profile["gender"]
+    birth_place = str(profile.get("birth_place") or "").strip() or None
+    birth_mien, birth_lon = _resolve_place_geo(birth_place)
+    use_early_zi = _resolve_use_early_zi(zi_convention)
+    resolved_zi = "early" if use_early_zi else "late"
+    as_of_date = (as_of or _bay_gio_vn().isoformat(timespec="minutes"))[:10]
+
     from core.true_solar_time import gio_mat_troi
     from engine.bat_tu import cast_bat_tu
 
-    is_early_zi = datetime.fromisoformat(gio_mat_troi(bdt, tz)).hour == 23
+    is_early_zi = datetime.fromisoformat(
+        gio_mat_troi(
+            bdt, tz,
+            birth_longitude=birth_lon,
+            birth_province=birth_place if (birth_mien or birth_lon is not None) else None,
+        )
+    ).hour == 23
     bat_tu_state = cast_bat_tu(
         birth_datetime_local=bdt,
         timezone=tz,
         gender=gender,
-        day_pillar_convention=("late_zi" if zi_convention == "late" else "early_zi"),
+        birth_mien=birth_mien,
+        birth_longitude=birth_lon,
+        day_pillar_convention=("early_zi" if use_early_zi else "late_zi"),
     )
     la_so = cast_la_so_from_birth(
         birth_datetime_local=bdt,
         timezone=tz,
         gender=gender,
-        early_zi=(False if zi_convention == "late" else True),
+        birth_longitude=birth_lon,
+        birth_province=birth_place if (birth_mien or birth_lon is not None) else None,
+        early_zi=use_early_zi,
     )
 
     payload: dict[str, Any]
@@ -182,6 +204,12 @@ def _compute_profile_bundle(
         sig = inspect.signature(build_trang_hoi_tu)
         if as_of and "as_of_datetime_local" in sig.parameters:
             kwargs["as_of_datetime_local"] = as_of
+        if birth_mien and "birth_mien" in sig.parameters:
+            kwargs["birth_mien"] = birth_mien
+        if birth_lon is not None and "birth_longitude" in sig.parameters:
+            kwargs["birth_longitude"] = birth_lon
+        if birth_place and "birth_province" in sig.parameters and (birth_mien or birth_lon is not None):
+            kwargs["birth_province"] = birth_place
         payload = build_trang_hoi_tu(**kwargs)
         engine_used = "trang_hoi_tu_v2"
     except ImportError:
@@ -193,11 +221,17 @@ def _compute_profile_bundle(
         if is_early_zi:
             from engine.tu_vi.song_la_gio_ty import dung_song_la_da_ty
 
-            sl = dung_song_la_da_ty(birth_datetime_local=bdt, gender=gender, timezone=tz)
+            sl = dung_song_la_da_ty(
+                birth_datetime_local=bdt,
+                gender=gender,
+                timezone=tz,
+                birth_longitude=birth_lon,
+                birth_province=birth_place if (birth_mien or birth_lon is not None) else None,
+            )
             payload["active_convention"] = {
                 "is_early_zi_window": True,
                 "requested": zi_convention,
-                "selected": "late" if zi_convention == "late" else "early",
+                "selected": resolved_zi,
                 "la_a_summary": {
                     "lunar": sl["la_a"]["ngay_am"],
                     "cuc": sl["la_a"]["cuc_name"],
@@ -213,16 +247,22 @@ def _compute_profile_bundle(
                 "note_vi": "Khung 23:00–23:59 có 2 quy ước ngày âm hợp lệ; đã dựng đối chiếu Song Lá.",
             }
 
-    payload.setdefault("tuoi_mu", _tuoi_mu_with_zi(bdt, as_of=as_of, timezone=tz, zi_convention=zi_convention))
+    payload.setdefault(
+        "tuoi_mu",
+        _tuoi_mu_with_zi(bdt, as_of=as_of, timezone=tz, zi_convention=zi_convention, birth_place=birth_place),
+    )
     return {
         "case_id": case_id,
         "user_id": profile["user_id"],
         "person_key": profile["person_key"],
         "birth_datetime_local": bdt,
+        "birth_place": birth_place,
         "gender": gender,
         "timezone": tz,
         "zi_convention": zi_convention,
+        "resolved_zi": resolved_zi,
         "as_of": as_of,
+        "as_of_date": as_of_date,
         "engine_used": engine_used,
         "tu_vi_state": la_so,
         "bat_tu_state": bat_tu_state,
@@ -262,8 +302,11 @@ def _save_user_publication_and_casting(
         raise PermissionError("Từ chối ghi ngoài thư mục user_publications.")
 
     zi_conv = str(record.get("zi_convention") or "auto")
+    resolved_zi = str(record.get("resolved_zi") or ("early" if _resolve_use_early_zi(zi_conv) else "late"))
+    as_of_date = str(record.get("as_of_date") or "")
+    birth_place_hash = _short_hash(str(record["birth_place"]).strip()) if record.get("birth_place") else ""
     input_digest = hashlib.sha256(
-        f"{uid}|{safe_pk}|{record['birth_datetime_local']}|{record['timezone']}|{record['gender']}|{zi_conv}".encode("utf-8")
+        f"{uid}|{safe_pk}|{record['birth_datetime_local']}|{record['timezone']}|{birth_place_hash}|{record['gender']}|{zi_conv}|{resolved_zi}|{as_of_date}".encode("utf-8")
     ).hexdigest()[:16]
     data_text = json.dumps(record["payload"], ensure_ascii=False, indent=2)
     critique_text = json.dumps(critique, ensure_ascii=False, indent=2)
@@ -277,6 +320,9 @@ def _save_user_publication_and_casting(
         "critique_verdict": critique["critique_verdict"],
         "input_digest": input_digest,
         "zi_convention": zi_conv,
+        "resolved_zi": resolved_zi,
+        "as_of_date": as_of_date,
+        "birth_place_hash": birth_place_hash,
         "generated_at": int(time.time()),
     }
     _atomic_write_text(target_dir / "data.json", data_text)
@@ -324,7 +370,14 @@ def _save_user_publication_and_casting(
             PUB_TYPE,
             safe_pk,
             "Trang Hội Tụ tổng hợp đa phái",
-            json.dumps({"input_digest": input_digest, "timezone": record["timezone"], "zi_convention": zi_conv}, ensure_ascii=False),
+            json.dumps({
+                "input_digest": input_digest,
+                "timezone": record["timezone"],
+                "zi_convention": zi_conv,
+                "resolved_zi": resolved_zi,
+                "as_of_date": as_of_date,
+                "birth_place_hash": birth_place_hash,
+            }, ensure_ascii=False),
             data_text,
             critique["critique_verdict"],
             "precomputed,trang_hoi_tu,4layer_critique",

@@ -149,10 +149,12 @@ def test_pipeline_backup_required_and_zero_pii_full_run(tmp_path: Path):
     assert own["zero_pii"] is True
     meta = json.loads((pub / "u1" / "self" / PUB_TYPE / "meta.json").read_text(encoding="utf-8"))
     assert len(meta["input_digest"]) == 16 and meta["zi_convention"] == "auto"
+    assert meta["resolved_zi"] in ("early", "late") and meta["as_of_date"] == "2026-12-30"
+    assert len(meta["birth_place_hash"]) == 12
     con_m = sqlite3.connect(str(db))
     cast_in = json.loads(con_m.execute("SELECT input_json FROM user_castings WHERE user_id=1 AND subject_person_key='self'").fetchone()[0])
     con_m.close()
-    assert cast_in["input_digest"] == meta["input_digest"] and cast_in["zi_convention"] == "auto"
+    assert cast_in["input_digest"] == meta["input_digest"] and cast_in["resolved_zi"] == meta["resolved_zi"]
     with pytest.raises(PermissionError):
         read_owner_publication(db, pub, requester_user_id=2, target_user_id=1, person_key="self")
 
@@ -371,3 +373,120 @@ def test_audit_p1_p2_regressions(tmp_path: Path):
     con.close()
     with pytest.raises(PermissionError):
         read_owner_publication(db, pub, requester_user_id=1, target_user_id=1, person_key="self")
+
+
+def test_audit_round2_adr0042_school_details_birth_place_and_pii_boundaries():
+    from engine.bat_tu import cast_bat_tu
+    from engine.cross_paradigm.phan_bien_ket_qua_user import critique_layer_1_math, critique_layer_2_internal
+    from engine.tu_vi.from_birth import cast_la_so_from_birth
+    from scripts.precompute_and_critique_registered_users import _compute_profile_bundle
+
+    # P1.1: ADR-0042 thiếu adr0042_note ở payload v2 (>= 80% hoặc < 40%) bị chặn
+    bt_ext = cast_bat_tu(birth_datetime_local="1988-06-05T10:00:00", timezone="Asia/Ho_Chi_Minh", gender="nam")
+    fake_ext_bt = json.loads(json.dumps(bt_ext))
+    fake_ext_bt.setdefault("ngu_hanh", {}).setdefault("day_master_assessment", {})["ty_le_phe_minh"] = 85.0
+    # Thử một lá thực sự >= 80% hoặc < 40%: kiểm school_details drift + adr0042_note
+    l1_sd_bad = critique_layer_1_math({
+        "birth_datetime_local": "1988-06-05T10:00:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "gender": "nam",
+        "as_of": "2026-12-30T10:00:00",
+        "tu_vi_state": cast_la_so_from_birth(birth_datetime_local="1988-06-05T10:00:00", timezone="Asia/Ho_Chi_Minh", gender="nam"),
+        "bat_tu_state": bt_ext,
+        "payload": {
+            "schema_version": "2.0.0",
+            "school_details": {
+                "bat_tu": {"day_pillar": "Giáp Tý"},
+                "tu_vi": {"cuc_name": "SAI CỤC"},
+                "thiet_ban": {"tuoi_mu": 999},
+            },
+        },
+    })
+    err_codes = {e["code"] for e in l1_sd_bad["errors"]}
+    assert {"L1_SCHOOL_DETAILS_BATTU", "L1_SCHOOL_DETAILS_TUVI", "L1_SCHOOL_DETAILS_THIET_BAN"}.issubset(err_codes)
+
+    # P1.2: zi_convention tường minh 'late' không chấp nhận bat_tu_state/tu_vi_state kiểu 'early'
+    tv_early = cast_la_so_from_birth(birth_datetime_local="1988-06-05T23:30:00", timezone="Asia/Ho_Chi_Minh", gender="nam", early_zi=True)
+    bt_early = cast_bat_tu(birth_datetime_local="1988-06-05T23:30:00", timezone="Asia/Ho_Chi_Minh", gender="nam", day_pillar_convention="early_zi")
+    l1_zi_mismatch = critique_layer_1_math({
+        "birth_datetime_local": "1988-06-05T23:30:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "gender": "nam",
+        "zi_convention": "late",
+        "tu_vi_state": tv_early,
+        "bat_tu_state": bt_early,
+        "payload": {},
+    })
+    z_codes = {e["code"] for e in l1_zi_mismatch["errors"]}
+    assert {"L1_TUVI_CHART_MISMATCH", "L1_BATTU_MISMATCH"}.issubset(z_codes)
+
+    # P1.1: Kiểm thật lá có ngưỡng ADR-0042 (< 40% hoặc >= 80%) thiếu adr0042_note bị chặn
+    real_42 = cast_bat_tu(birth_datetime_local="1988-06-05T10:00:00", timezone="Asia/Ho_Chi_Minh", gender="nam")
+    pct_real = ((real_42.get("ngu_hanh") or {}).get("day_master_assessment") or {}).get("ty_le_phe_minh")
+    if isinstance(pct_real, (int, float)) and (pct_real >= 80.0 or pct_real < 40.0):
+        l1_42 = critique_layer_1_math({
+            "birth_datetime_local": "1988-06-05T10:00:00",
+            "timezone": "Asia/Ho_Chi_Minh",
+            "gender": "nam",
+            "bat_tu_state": real_42,
+            "payload": {"schema_version": "2.0.0"},
+        })
+        assert "L1_ADR0042_NOTE_MISSING" in {e["code"] for e in l1_42["errors"]}
+
+    # P1.3: birth_place phân biệt miền Bắc (Hà Nội -> Nhâm Thìn) vs miền Nam (Hồ Chí Minh -> Tân Mão)
+    b_hn = _compute_profile_bundle(
+        {"user_id": 1, "person_key": "hn", "gender": "nam", "birth_datetime_local": "1970-06-15T07:30:00", "timezone": "Asia/Ho_Chi_Minh", "birth_place": "Hà Nội"},
+        case_id="hn", as_of="2026-12-30T10:00:00", zi_convention="auto",
+    )
+    b_hcm = _compute_profile_bundle(
+        {"user_id": 1, "person_key": "hcm", "gender": "nam", "birth_datetime_local": "1970-06-15T07:30:00", "timezone": "Asia/Ho_Chi_Minh", "birth_place": "Hồ Chí Minh"},
+        case_id="hcm", as_of="2026-12-30T10:00:00", zi_convention="auto",
+    )
+    hp_hn = b_hn["bat_tu_state"]["tu_tru"]["pillars"]["hour"]
+    hp_hcm = b_hcm["bat_tu_state"]["tu_tru"]["pillars"]["hour"]
+    assert (hp_hn["stem"], hp_hn["branch"]) != (hp_hcm["stem"], hp_hcm["branch"])
+
+    # P2.4: che cụm "kho hiện hành" không cho né "kho hiện tại"; L2 bắt "so de" / "số xổ"
+    l1_evasion = critique_layer_1_math({
+        "birth_datetime_local": "1988-06-05T10:00:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "gender": "nam",
+        "tu_vi_state": cast_la_so_from_birth(birth_datetime_local="1988-06-05T10:00:00", timezone="Asia/Ho_Chi_Minh", gender="nam"),
+        "payload": {"domains": {"a": {"summary_vi": "Trong kho hiện hành và lộ kho hiện tại."}}},
+    })
+    assert "L1_SOAT_BAI" in {e["code"] for e in l1_evasion["errors"]}
+
+    l2_lot = critique_layer_2_internal({
+        "payload": {
+            "actions": [
+                {"so": 1, "can_cu_phai": "A", "viec_nen_lam": "Theo số đếm vẫn tránh so de nhé.", "viec_nen_tranh": "Tránh."},
+                {"so": 2, "can_cu_phai": "B", "viec_nen_lam": "Giữ nhịp.", "viec_nen_tranh": "Tránh."},
+                {"so": 3, "can_cu_phai": "C", "viec_nen_lam": "Ngủ đủ.", "viec_nen_tranh": "Tránh."},
+            ]
+        }
+    })
+    assert "L2_PARADIGM" in {e["code"] for e in l2_lot["errors"]}
+
+    # P2.5: name="Text" không đụng key 'text'; word boundary không cắt "Chính" khi secret="Chi"; bắt ngày "05.06.1988"
+    anon = anonymize_for_layer4({
+        "case_id": "c_edge",
+        "name": "Text",
+        "person_key": "Chi",
+        "birth_datetime_local": "1988-06-05T10:00:00",
+        "gender": "nam",
+        "payload": {"overview": {"dominant_tempo_vi": "Chính sách ngày 05.06.1988."}},
+    })
+    assert anon["zero_pii_verified"] is True
+    out_txt = anon["bundle"]["readable_segments"][0]["text"]
+    assert "Chính sách" in out_txt and "05.06.1988" not in out_txt
+
+    # P3.9: L1_TUOI_MU không rò tuổi thật vào detail
+    l1_age = critique_layer_1_math({
+        "birth_datetime_local": "1988-06-05T10:00:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "gender": "nam",
+        "as_of": "2026-12-30T10:00:00",
+        "payload": {"tuoi_mu": 99},
+    })
+    age_err = [e["detail"] for e in l1_age["errors"] if e["code"] == "L1_TUOI_MU"][0]
+    assert "99" not in age_err and "39" not in age_err
