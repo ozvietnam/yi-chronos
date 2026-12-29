@@ -176,3 +176,18 @@ def test_phan_tich_json_chan_base64_va_landmark_tho():
         files={"face_image": ("ok.png", _png_bytes(), "image/png")},
     )
     assert r3.status_code == 400
+
+    # Chặn dict quá 32 khóa (ngu_quan_notes)
+    r4 = client.post(
+        "/api/nhan-tuong/phan-tich",
+        json={"face": {"ngu_quan_notes": {f"k{i}": "v" for i in range(40)}}},
+    )
+    assert r4.status_code == 400
+
+    # Phân trang sach-12-tang lọc rule_cards khớp đúng page
+    rp = client.get("/api/nhan-tuong/sach-12-tang?offset=0&limit=2")
+    assert rp.status_code == 200
+    pd = rp.json()
+    page_slugs = {m["slug"] for m in pd["monographs"]}
+    assert len(pd["monographs"]) == 2
+    assert all(c["monograph_slug"] in page_slugs for c in pd["rule_cards"])

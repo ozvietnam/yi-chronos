@@ -52,47 +52,53 @@ def _block_orientation_and_coherence(
 ) -> tuple[np.ndarray, np.ndarray]:
     """Tính trường hướng vân (rad trong [-pi/2, pi/2)) và độ đồng hướng (coherence 0..1)."""
     gx, gy = _sobel_gradients(gray)
-    gxx = gx * gx
-    gyy = gy * gy
-    gxy = gx * gy
+    gxx = gyy = gxy = c2 = s2 = pad_c = pad_s = sm_c = sm_s = None
+    try:
+        gxx = gx * gx
+        gyy = gy * gy
+        gxy = gx * gy
 
-    h, w = gray.shape
-    bh = h // block_size
-    bw = w // block_size
-    ori = np.zeros((bh, bw), dtype=np.float64)
-    coh = np.zeros((bh, bw), dtype=np.float64)
+        h, w = gray.shape
+        bh = h // block_size
+        bw = w // block_size
+        ori = np.zeros((bh, bw), dtype=np.float64)
+        coh = np.zeros((bh, bw), dtype=np.float64)
 
-    for i in range(bh):
-        y0, y1 = i * block_size, (i + 1) * block_size
-        for j in range(bw):
-            x0, x1 = j * block_size, (j + 1) * block_size
-            jxx = float(np.sum(gxx[y0:y1, x0:x1]))
-            jyy = float(np.sum(gyy[y0:y1, x0:x1]))
-            jxy = float(np.sum(gxy[y0:y1, x0:x1]))
-            denom = jxx + jyy
-            if denom < 1e-6:
-                continue
-            # Vector pháp tuyến của ridge = hướng gradient; tiếp tuyến ridge = xoay pi/2
-            theta_grad = 0.5 * math.atan2(2.0 * jxy, jxx - jyy)
-            theta_ridge = theta_grad + (math.pi / 2.0)
-            # Chuẩn hóa về [0, pi)
-            theta_ridge = theta_ridge % math.pi
-            ori[i, j] = theta_ridge
-            coh[i, j] = math.sqrt((jxx - jyy) ** 2 + 4.0 * jxy * jxy) / (denom + 1e-9)
+        for i in range(bh):
+            y0, y1 = i * block_size, (i + 1) * block_size
+            for j in range(bw):
+                x0, x1 = j * block_size, (j + 1) * block_size
+                jxx = float(np.sum(gxx[y0:y1, x0:x1]))
+                jyy = float(np.sum(gyy[y0:y1, x0:x1]))
+                jxy = float(np.sum(gxy[y0:y1, x0:x1]))
+                denom = jxx + jyy
+                if denom < 1e-6:
+                    continue
+                # Vector pháp tuyến của ridge = hướng gradient; tiếp tuyến ridge = xoay pi/2
+                theta_grad = 0.5 * math.atan2(2.0 * jxy, jxx - jyy)
+                theta_ridge = theta_grad + (math.pi / 2.0)
+                # Chuẩn hóa về [0, pi)
+                theta_ridge = theta_ridge % math.pi
+                ori[i, j] = theta_ridge
+                coh[i, j] = math.sqrt((jxx - jyy) ** 2 + 4.0 * jxy * jxy) / (denom + 1e-9)
 
-    # Làm mượt trường hướng bằng biểu diễn góc nhân đôi (cos 2θ, sin 2θ)
-    c2 = np.cos(2.0 * ori)
-    s2 = np.sin(2.0 * ori)
-    pad_c = np.pad(c2, ((1, 1), (1, 1)), mode="edge")
-    pad_s = np.pad(s2, ((1, 1), (1, 1)), mode="edge")
-    sm_c = np.zeros_like(c2)
-    sm_s = np.zeros_like(s2)
-    for dy in range(3):
-        for dx in range(3):
-            sm_c += pad_c[dy : dy + bh, dx : dx + bw]
-            sm_s += pad_s[dy : dy + bh, dx : dx + bw]
-    smooth_ori = (0.5 * np.arctan2(sm_s, sm_c)) % math.pi
-    return smooth_ori, coh
+        # Làm mượt trường hướng bằng biểu diễn góc nhân đôi (cos 2θ, sin 2θ)
+        c2 = np.cos(2.0 * ori)
+        s2 = np.sin(2.0 * ori)
+        pad_c = np.pad(c2, ((1, 1), (1, 1)), mode="edge")
+        pad_s = np.pad(s2, ((1, 1), (1, 1)), mode="edge")
+        sm_c = np.zeros_like(c2)
+        sm_s = np.zeros_like(s2)
+        for dy in range(3):
+            for dx in range(3):
+                sm_c += pad_c[dy : dy + bh, dx : dx + bw]
+                sm_s += pad_s[dy : dy + bh, dx : dx + bw]
+        smooth_ori = (0.5 * np.arctan2(sm_s, sm_c)) % math.pi
+        return smooth_ori, coh
+    finally:
+        for buf in (gx, gy, gxx, gyy, gxy, c2, s2, pad_c, pad_s, sm_c, sm_s):
+            if buf is not None:
+                buf.fill(0.0)
 
 
 def _wrap_ridge_diff(a: float, b: float) -> float:

@@ -37,14 +37,21 @@ LINE_LABELS_VI: dict[str, str] = {
 
 
 def _box_mean(gray: np.ndarray, k: int = 15) -> np.ndarray:
-    """Làm mờ trung bình cục bộ bằng tổng tích lũy (thuần NumPy, O(HW))."""
+    """Làm mờ trung bình cục bộ bằng tổng tích lũy (thuần NumPy, O(HW)), tự xóa mảng đệm."""
     pad = k // 2
     padded = np.pad(gray, ((pad, pad), (pad, pad)), mode="edge")
-    cs = np.cumsum(np.cumsum(padded, axis=0), axis=1)
-    cs = np.pad(cs, ((1, 0), (1, 0)), mode="constant", constant_values=0.0)
-    h, w = gray.shape
-    total = cs[k : k + h, k : k + w] - cs[:h, k : k + w] - cs[k : k + h, :w] + cs[:h, :w]
-    return total / float(k * k)
+    cs = None
+    cs_pad = None
+    try:
+        cs = np.cumsum(np.cumsum(padded, axis=0), axis=1)
+        cs_pad = np.pad(cs, ((1, 0), (1, 0)), mode="constant", constant_values=0.0)
+        h, w = gray.shape
+        total = cs_pad[k : k + h, k : k + w] - cs_pad[:h, k : k + w] - cs_pad[k : k + h, :w] + cs_pad[:h, :w]
+        return total / float(k * k)
+    finally:
+        for buf in (padded, cs, cs_pad):
+            if buf is not None:
+                buf.fill(0.0)
 
 
 def _extract_palm_creases_ram(img: Image.Image) -> dict[str, Any]:

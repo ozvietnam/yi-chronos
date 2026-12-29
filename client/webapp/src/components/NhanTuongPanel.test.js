@@ -189,10 +189,12 @@ describe("NhanTuongPanel", () => {
     expect(host.querySelector("[role=alert]").textContent).toContain("Ảnh không hợp lệ.");
   });
 
-  it("mã nguồn component không chứa màu tím AI bị cấm", () => {
+  it("mã nguồn component không chứa màu tím AI bị cấm và dùng đúng token --read-text", () => {
     const src = readFileSync(resolve(process.cwd(), "src/components/NhanTuongPanel.vue"), "utf-8").toLowerCase();
     for (const bad of ["#6366f1", "#8b5cf6", "#a855f7", "#7c3aed", "#c4b5fd"]) {
       expect(src).not.toContain(bad);
     }
+    expect(src).not.toContain("--read-ink");
+    expect(src).toContain("--read-text");
   });
 });

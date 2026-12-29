@@ -11,6 +11,7 @@ Nguyên tắc vận hành & bảo mật:
 """
 from __future__ import annotations
 
+from functools import lru_cache
 import json
 import re
 from pathlib import Path
@@ -76,7 +77,7 @@ def _set_no_store(response: Response) -> None:
 
 
 def _parse_multipart_ram(raw: bytearray, content_type: str) -> tuple[str, dict[str, bytearray]]:
-    """Tách `multipart/form-data` thuần trong RAM (`bytearray`), cấm chạm đĩa hay `SpooledTemporaryFile`."""
+    """Tách `multipart/form-data` bằng con trỏ `raw.find()` + `memoryview` (0 bản sao segment thừa!)."""
     m = _BOUNDARY_RE.search(content_type or "")
     if not m:
         raise PrivacyValidationError("Thiếu boundary trong header multipart/form-data.")
@@ -88,46 +89,67 @@ def _parse_multipart_ram(raw: bytearray, content_type: str) -> tuple[str, dict[s
 
     payload_json = "{}"
     files: dict[str, bytearray] = {}
-    segments = raw.split(boundary)
-    for seg in segments[1:]:
-        if seg.startswith(b"--"):
-            break
-        if seg.startswith(b"\r\n"):
-            seg = seg[2:]
-        elif seg.startswith(b"\n"):
-            seg = seg[1:]
-        sep_idx = seg.find(b"\r\n\r\n")
-        sep_len = 4
-        if sep_idx < 0:
-            sep_idx = seg.find(b"\n\n")
-            sep_len = 2
-        if sep_idx < 0:
-            continue
-        header_bytes = seg[:sep_idx]
-        body = seg[sep_idx + sep_len :]
-        if body.endswith(b"\r\n"):
-            body = body[:-2]
-        elif body.endswith(b"\n"):
-            body = body[:-1]
+    b_len = len(boundary)
+    n = len(raw)
+    pos = raw.find(boundary, 0)
+    if pos < 0:
+        return payload_json, files
 
-        nm = _NAME_RE.search(header_bytes)
-        if not nm:
-            continue
-        field_name = nm.group(1).decode("utf-8", errors="ignore")
-        if field_name == "payload_json":
-            if len(body) > _MAX_PAYLOAD_JSON_BYTES:
-                raise PrivacyValidationError("payload_json vượt giới hạn kích thước cho phép.")
-            payload_json = body.decode("utf-8", errors="strict")
-        elif field_name in _ALLOWED_FILE_FIELDS:
-            if len(body) > MAX_IMAGE_BYTES:
-                raise PrivacyValidationError(
-                    f"Ảnh {field_name} vượt giới hạn {MAX_IMAGE_BYTES // (1024 * 1024)} MB."
-                )
-            if len(body) > 0:
-                if field_name in files:
-                    zeroize_buffer(files[field_name])
-                files[field_name] = bytearray(body)
+    mv = memoryview(raw)
+    try:
+        while pos >= 0:
+            part_start = pos + b_len
+            if part_start + 2 <= n and mv[part_start : part_start + 2].tobytes() == b"--":
+                break
+            if part_start + 2 <= n and mv[part_start : part_start + 2].tobytes() == b"\r\n":
+                part_start += 2
+            elif part_start < n and raw[part_start] == 10:
+                part_start += 1
+
+            next_pos = raw.find(boundary, part_start)
+            if next_pos < 0:
+                break
+            part_end = next_pos
+            if part_end >= 2 and raw[part_end - 2] == 13 and raw[part_end - 1] == 10:
+                part_end -= 2
+            elif part_end >= 1 and raw[part_end - 1] == 10:
+                part_end -= 1
+
+            sep_idx = raw.find(b"\r\n\r\n", part_start, part_end)
+            sep_len = 4
+            if sep_idx < 0:
+                sep_idx = raw.find(b"\n\n", part_start, part_end)
+                sep_len = 2
+            if sep_idx >= 0:
+                header_bytes = bytes(mv[part_start:sep_idx])
+                body_start = sep_idx + sep_len
+                body_len = part_end - body_start
+                nm = _NAME_RE.search(header_bytes)
+                if nm:
+                    field_name = nm.group(1).decode("utf-8", errors="ignore")
+                    if field_name == "payload_json":
+                        if body_len > _MAX_PAYLOAD_JSON_BYTES:
+                            raise PrivacyValidationError("payload_json vượt giới hạn kích thước cho phép.")
+                        payload_json = mv[body_start:part_end].tobytes().decode("utf-8", errors="strict")
+                    elif field_name in _ALLOWED_FILE_FIELDS:
+                        if body_len > MAX_IMAGE_BYTES:
+                            raise PrivacyValidationError(
+                                f"Ảnh {field_name} vượt giới hạn {MAX_IMAGE_BYTES // (1024 * 1024)} MB."
+                            )
+                        if body_len > 0:
+                            if field_name in files:
+                                zeroize_buffer(files[field_name])
+                            files[field_name] = bytearray(mv[body_start:part_end])
+            pos = next_pos
+    finally:
+        mv.release()
     return payload_json, files
+
+
+@lru_cache(maxsize=1)
+def _load_pack_cached(path_str: str, mtime_ns: int) -> dict[str, Any]:
+    del mtime_ns  # dùng để tự vô hiệu cache khi tệp đổi trên đĩa
+    return json.loads(Path(path_str).read_text(encoding="utf-8"))
 
 
 @router.get("/meta", dependencies=[Depends(_han_muc)])
@@ -180,7 +202,7 @@ def nhan_tuong_sach_12_tang(
     """Đọc các chuyên khảo 12 tầng và thẻ vị từ PUBLIC-DOMAIN từ `pack_nhan_tuong_hoc.json`."""
     if not _PACK_PATH.is_file():
         raise HTTPException(status_code=404, detail="Chưa tìm thấy gói sách 12 tầng Nhân Tướng.")
-    data = json.loads(_PACK_PATH.read_text(encoding="utf-8"))
+    data = _load_pack_cached(str(_PACK_PATH), _PACK_PATH.stat().st_mtime_ns)
     monos = list(data.get("monographs") or ())
     cards = list(data.get("rule_cards") or ())
 
@@ -203,6 +225,8 @@ def nhan_tuong_sach_12_tang(
         cards = [c for c in cards if c.get("monograph_slug") in keep_slugs]
 
     page = monos[offset : offset + limit]
+    page_slugs = {m["slug"] for m in page}
+    page_cards = [c for c in cards if c.get("monograph_slug") in page_slugs]
     return {
         "pack_id": data.get("pack_id"),
         "total_monographs": len(monos),
@@ -210,7 +234,7 @@ def nhan_tuong_sach_12_tang(
         "offset": offset,
         "limit": limit,
         "monographs": page,
-        "rule_cards": cards,
+        "rule_cards": page_cards,
     }
 
 

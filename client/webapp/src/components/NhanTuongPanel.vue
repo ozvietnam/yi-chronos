@@ -147,6 +147,7 @@ function onSelectFile(channel, event) {
   if (!file) return;
   if (file.size > 5 * 1024 * 1024) {
     errorMsg.value = "Ảnh vượt quá giới hạn 5 MB. Hãy chọn ảnh gọn hơn hoặc dùng chế độ SVG.";
+    if (event?.target) event.target.value = "";
     return;
   }
   errorMsg.value = "";
@@ -702,9 +703,9 @@ onBeforeUnmount(stopCamera);
 
 <style scoped>
 .nt-shell {
-  background: var(--bg-card, #f5eee0);
-  color: var(--read-ink, #1f1b16);
-  border: 1px solid var(--read-border, #c9b896);
+  background: var(--read-surface, #1c1611);
+  color: var(--read-text, #f0e6d5);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   border-radius: 12px;
   padding: 20px;
   display: flex;
@@ -712,12 +713,12 @@ onBeforeUnmount(stopCamera);
   gap: 16px;
 }
 .nt-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-.nt-title { margin: 0; font-size: 1.25rem; color: var(--accent-gold-soft, #1f1b16); }
-.nt-subtitle { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.85; }
+.nt-title { margin: 0; font-size: 1.25rem; color: var(--read-han, #e8be5a); }
+.nt-subtitle { margin: 4px 0 0; font-size: 0.9rem; color: var(--read-text-soft, #e0d2bc); }
 .nt-lock-badge {
-  background: rgba(47, 111, 104, 0.14);
-  color: var(--accent-teal, #2f6f68);
-  border: 1px solid var(--accent-teal, #2f6f68);
+  background: rgba(111, 163, 136, 0.14);
+  color: var(--read-jade-soft, #9ecbb3);
+  border: 1px solid var(--read-jade, #6fa388);
   padding: 6px 10px;
   border-radius: 8px;
   font-size: 0.8rem;
@@ -725,36 +726,39 @@ onBeforeUnmount(stopCamera);
 }
 .nt-mode-bar, .nt-channel-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
 .nt-tab, .nt-channel-tabs button, .nt-chip, .nt-btn-secondary {
-  background: var(--bg-input, #efe4cc);
-  color: inherit;
-  border: 1px solid var(--read-border, #c9b896);
+  background: var(--read-bg-soft, #16110d);
+  color: var(--read-text, #f0e6d5);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   border-radius: 8px;
   padding: 8px 12px;
   cursor: pointer;
   font-size: 0.88rem;
 }
 .nt-tab.is-active, .nt-channel-tabs button.is-active, .nt-chip.is-selected {
-  background: var(--accent-teal, #2f6f68);
-  color: #fffaf0;
-  border-color: var(--accent-teal, #2f6f68);
+  background: var(--read-btn-bg, #e5b74c);
+  color: var(--read-btn-fg, #140f0a);
+  border-color: var(--read-btn-bg, #e5b74c);
+  font-weight: 600;
 }
 .nt-photo-guide { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 720px) { .nt-photo-guide { grid-template-columns: 1fr; } }
 .nt-frame-box, .nt-upload-card, .nt-panel, .nt-card, .nt-t0-box {
-  background: var(--bg-card-strong, #fbf6ec);
-  border: 1px solid var(--read-border, #c9b896);
+  background: var(--read-surface-elevated, #251d16);
+  color: var(--read-text, #f0e6d5);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   border-radius: 10px;
   padding: 12px;
 }
 .nt-frame-oval {
   min-height: 120px;
-  border: 2px dashed var(--accent-gold, #b08942);
+  border: 2px dashed var(--read-han, #e8be5a);
   border-radius: 999px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   font-size: 0.85rem;
+  color: var(--read-text-soft, #e0d2bc);
   margin-bottom: 10px;
   overflow: hidden;
 }
@@ -767,23 +771,23 @@ onBeforeUnmount(stopCamera);
 .nt-grid-3 label, .nt-finger-cell { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
 .nt-finger-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 8px 0; }
 .nt-chip-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
-.nt-field-label, .nt-hint, .nt-muted { font-size: 0.82rem; opacity: 0.82; }
+.nt-field-label, .nt-hint, .nt-muted { font-size: 0.82rem; color: var(--read-text-dim, #bfa98b); }
 .nt-check-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 0.85rem; }
 .nt-inline-check { display: inline-flex; gap: 8px; align-items: center; font-size: 0.88rem; }
 .nt-t0-fields { margin-top: 10px; }
 .nt-alert-vermilion {
-  background: rgba(201, 70, 51, 0.12);
-  border: 1px solid #c94633;
-  color: #a63423;
+  background: var(--read-vermilion-soft, rgba(184, 50, 31, 0.16));
+  border: 1px solid var(--read-vermilion, #b8321f);
+  color: var(--read-vermilion-text, #f27e68);
   border-radius: 8px;
   padding: 8px 10px;
   font-size: 0.85rem;
 }
-.nt-warn-text { color: #b08942; font-size: 0.84rem; margin: 6px 0 0; }
+.nt-warn-text { color: var(--read-han, #e8be5a); font-size: 0.84rem; margin: 6px 0 0; }
 .nt-submit-row { margin-top: 12px; display: flex; justify-content: flex-end; }
 .nt-btn-primary {
-  background: #c94633;
-  color: #fffaf0;
+  background: var(--read-btn-bg, #e5b74c);
+  color: var(--read-btn-fg, #140f0a);
   border: none;
   border-radius: 8px;
   padding: 10px 18px;
@@ -793,17 +797,18 @@ onBeforeUnmount(stopCamera);
 .nt-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 .nt-result { display: flex; flex-direction: column; gap: 12px; }
 .nt-receipt {
-  background: rgba(47, 111, 104, 0.1);
-  border: 1px solid var(--accent-teal, #2f6f68);
+  background: rgba(111, 163, 136, 0.12);
+  border: 1px solid var(--read-jade, #6fa388);
+  color: var(--read-text, #f0e6d5);
   border-radius: 8px;
   padding: 8px 12px;
   font-size: 0.82rem;
 }
 .nt-result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
-.nt-card h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--accent-teal, #2f6f68); }
-.nt-card-accent { border-color: var(--accent-gold, #b08942); }
+.nt-card h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--read-jade-soft, #9ecbb3); }
+.nt-card-accent { border-color: var(--read-han, #e8be5a); }
 .nt-card-list { margin: 0; padding-left: 18px; font-size: 0.86rem; }
 .nt-file-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.nt-btn-link { background: transparent; border: none; color: #c94633; cursor: pointer; font-size: 0.8rem; padding: 0; text-decoration: underline; }
-.nt-warn-list { margin: 4px 0 6px; padding-left: 18px; font-size: 0.83rem; color: #a63423; }
+.nt-btn-link { background: transparent; border: none; color: var(--read-vermilion-text, #f27e68); cursor: pointer; font-size: 0.8rem; padding: 0; text-decoration: underline; }
+.nt-warn-list { margin: 4px 0 6px; padding-left: 18px; font-size: 0.83rem; color: var(--read-vermilion-text, #f27e68); }
 </style>

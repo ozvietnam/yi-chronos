@@ -27,11 +27,16 @@ _FORBIDDEN_BIOMETRIC_KEYS = frozenset({
 })
 
 
+_MAX_DICT_KEYS = 32
+
+
 def audit_ephemeral_biometric_payload(payload: Any, *, _depth: int = 0) -> None:
     """Chặn tuyệt đối ảnh base64, data URI hoặc mảng tọa độ/vector sinh trắc (478/21 điểm) trong JSON."""
     if _depth > 8:
         raise PrivacyValidationError("Payload lồng nhau vượt độ sâu an toàn.")
     if isinstance(payload, dict):
+        if len(payload) > _MAX_DICT_KEYS:
+            raise PrivacyValidationError(f"Từ chối đối tượng quá nhiều khóa (tối đa {_MAX_DICT_KEYS}).")
         for k, v in payload.items():
             kl = str(k).strip().lower()
             if kl in _FORBIDDEN_BIOMETRIC_KEYS:

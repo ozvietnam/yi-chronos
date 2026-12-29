@@ -22,8 +22,8 @@ class FaceInput(BaseModel):
     trung_dinh_ratio: float | None = Field(None, ge=0.1, le=0.7)
     ha_dinh_ratio: float | None = Field(None, ge=0.1, le=0.7)
     symmetry_score: float | None = Field(None, ge=0.0, le=1.0)
-    # Ngũ quan chọn tay (mô tả trung tính, không nhãn đẹp/xấu)
-    ngu_quan_notes: dict[str, str] = Field(default_factory=dict)
+    # Ngũ quan chọn tay (mô tả trung tính, không nhãn đẹp/xấu; tối đa 32 khóa)
+    ngu_quan_notes: dict[str, str] = Field(default_factory=dict, max_length=32)
     # Biểu cảm FACS (AU1, AU4, AU6, AU12, AU15, AU20)
     facs_aus: list[str] = Field(default_factory=list, max_length=20)
     # Chất lượng hiện trường t_now
