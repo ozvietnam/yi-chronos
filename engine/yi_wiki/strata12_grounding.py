@@ -93,13 +93,10 @@ def _extract_facts_from_chart(school: str, chart_data: Mapping[str, Any] | None)
             facts["than_khi_on_dinh"] = nt["than_khi_on_dinh"]
         elif isinstance(chart_data.get("than_khi_on_dinh"), bool):
             facts["than_khi_on_dinh"] = chart_data["than_khi_on_dinh"]
-    elif school == "luc_hao":
-        lh = chart_data.get("luc_hao")
-        if isinstance(lh, Mapping) and isinstance(lh.get("cuu_than_dong"), bool):
-            facts["cuu_than_dong"] = lh["cuu_than_dong"]
-    elif school == "chu_dich":
-        if isinstance(chart_data.get("kieu_man_mat_phong_bi"), bool):
-            facts["kieu_man_mat_phong_bi"] = chart_data["kieu_man_mat_phong_bi"]
+    elif school in ("chu_dich", "mai_hoa", "luc_hao", "ky_mon", "ha_lac", "hoang_cuc", "thiet_ban"):
+        from engine.yi_wiki.chart_facts_tq_tnow import extract_tq_tnow_facts
+
+        facts.update(extract_tq_tnow_facts(school, chart_data))
     return facts
 
 
