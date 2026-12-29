@@ -72,33 +72,35 @@ def dem_ca_hai_dau(ngay_sinh, ngay_tiet) -> tuple[int, int]:
     return so_ngay, max(1, floor(so_ngay / NGAY_MOT_TUOI + 0.5))
 
 
-def compute_starting_age(birth_dt: datetime, direction: int) -> dict:
+def compute_starting_age(birth_dt: datetime, direction: int, timezone: str | None = None) -> dict:
     """Tuổi khởi đại vận theo phép "ba ngày một tuổi" trên lịch tiết khí thật.
 
     Args:
-        birth_dt: giờ sinh có múi giờ (không có thì coi là giờ Việt Nam).
+        birth_dt: giờ sinh (nếu naive sẽ đi qua `doi_gio.gio_chuan` + `doi_gio.mui_dung`, ADR-0040).
         direction: +1 vận thuận, -1 vận nghịch.
+        timezone: tùy chọn múi giờ khi `birth_dt` chưa gắn `tzinfo`.
 
     Returns: tuổi tròn (1..10), quãng ngày tới tiết, tiết làm mốc, và phép quy đổi kỹ.
     """
+    birth_aware = _aware(birth_dt, timezone)
     if direction > 0:
-        so_tiet, ref = tiet_sau(birth_dt)
-        ref_local = next_tiet_khi_date(birth_dt)
-        delta_seconds = (ref - _aware(birth_dt)).total_seconds()
+        so_tiet, ref = tiet_sau(birth_aware)
+        ref_local = next_tiet_khi_date(birth_aware)
+        delta_seconds = (ref - birth_aware).total_seconds()
     else:
-        so_tiet, ref = tiet_truoc(birth_dt)
-        ref_local = prev_tiet_khi_date(birth_dt)
-        delta_seconds = (_aware(birth_dt) - ref).total_seconds()
+        so_tiet, ref = tiet_truoc(birth_aware)
+        ref_local = prev_tiet_khi_date(birth_aware)
+        delta_seconds = (birth_aware - ref).total_seconds()
 
     distance_days = delta_seconds / 86400
     # Thừa một ngày thì bỏ, thiếu một ngày thì thêm → tuổi gần nhất; sát tiết vẫn tính 1 tuổi.
     age = floor(distance_days / NGAY_MOT_TUOI + 0.5)
     age = max(1, min(10, age))
 
-    so_ngay, tuoi_hai_dau = dem_ca_hai_dau(birth_dt.date(), ref_local.date())
+    so_ngay, tuoi_hai_dau = dem_ca_hai_dau(birth_aware.date(), ref_local.date())
 
     chinh_xac = quy_doi_chinh_xac(distance_days)
-    bat_dau = _cong_thang(birth_dt, chinh_xac["tuoi"] * 12 + chinh_xac["thang"])
+    bat_dau = _cong_thang(birth_aware, chinh_xac["tuoi"] * 12 + chinh_xac["thang"])
     try:
         from datetime import timedelta
         bat_dau = bat_dau + timedelta(days=chinh_xac["ngay"])
@@ -127,8 +129,12 @@ def compute_starting_age(birth_dt: datetime, direction: int) -> dict:
     }
 
 
-def _aware(dt: datetime) -> datetime:
+def _aware(dt: datetime, timezone: str | None = None) -> datetime:
     if dt.tzinfo is not None:
         return dt
     from zoneinfo import ZoneInfo
-    return dt.replace(tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
+    from core import doi_gio
+    chuan = datetime.fromisoformat(doi_gio.gio_chuan(dt.isoformat(), timezone))
+    if chuan.tzinfo is not None:
+        return chuan
+    return chuan.replace(tzinfo=ZoneInfo(doi_gio.mui_dung(chuan, timezone)))

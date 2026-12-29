@@ -109,17 +109,21 @@ def base_que_bat_quai_lan(birth_dt: str, timezone: str = "Asia/Ho_Chi_Minh") -> 
 def roll_bat_quai_lan(birth_dt: str, gender: str = "nam",
                       timezone: str = "Asia/Ho_Chi_Minh") -> dict:
     """Trọn 八卦滚: base (后天 lẻ/chẵn) + 元-năm → roll 8 quẻ. Geometry VALIDATE 8/8 vs 图解."""
+    from core.chronos import gio_lap_la
+    from core.doi_gio import gio_chuan
+    from core.tiet_khi import nam_lap_xuan
     from engine.bat_tu.tu_tru import extract_tu_tru
     from engine.thiet_ban.khoi_so import TAI_HUYEN_CAN, TAI_HUYEN_CHI, CAN
-    p = extract_tu_tru(birth_dt, timezone)["pillars"]
-    base = base_que_bat_quai_lan(birth_dt, timezone)
+    chuan = gio_chuan(birth_dt, timezone)
+    p = extract_tu_tru(chuan, timezone)["pillars"]
+    base = base_que_bat_quai_lan(chuan, timezone)
     yc = p["year"]["stem"]
-    year = int(birth_dt[:4])
+    year = nam_lap_xuan(gio_lap_la(chuan, timezone))
     yang = CAN.index(yc) % 2 == 0   # CAN (khoi_so) là tên Việt; yc cũng Việt
     is_male = gender in ("nam", "男", "M", "m")
     nam_so = nam_so_bql(year, TAI_HUYEN_CAN[yc], TAI_HUYEN_CHI[p["year"]["branch"]], yang, is_male)
     r = roll_8(base["binary"], base["base_seq"], nam_so)
-    return {"base": base, "nguyen": nguyen_cua_nam(year), "nam_so": nam_so, **r,
+    return {"base": base, "birth_year_lap_xuan": year, "nguyen": nguyen_cua_nam(year), "nam_so": nam_so, **r,
             "_thieu_dieu_van": "48 điều văn cần bảng 序/先天/后天数 từng quẻ (密码本) + "
                                "kho 条文 SẠCH (DB ta lệch số vài 集). Hình học 8 quẻ ĐÃ validate."}
 

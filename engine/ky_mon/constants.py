@@ -203,8 +203,8 @@ CACH_CUC_CANON = {
     # ──── CÁT CÁCH ────
     "Thanh Long Hồi Thủ": {
         "zh": "青龍回首", "loai": "đại cát",
-        "tom": "Trăm sự bình an",
-        "dieu_kien": "Thiên Bàn Lục Giáp tại vị trí Trực Phù, Địa Bàn số Bính",
+        "tom": "Trăm sự bình an (còn gọi Thanh Long Phản Thủ)",
+        "dieu_kien": "Thiên Bàn Mậu (Giáp Tý ẩn), Địa Bàn Bính",
         "usage": "Mọi sự đều bình an, tốt cho khởi sự lớn",
         "check": "thanh_long_hoi_thu",
     },

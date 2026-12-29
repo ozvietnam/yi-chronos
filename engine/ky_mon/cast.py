@@ -163,6 +163,11 @@ def cast(
         "ma_tinh": raw.get("馬星", ""),
         "truong_sinh_van": raw.get("長生運", ""),
         "cach_cuc_detected": cach_cuc_detected,
+        "da_thanh_ghi_chu": (
+            f"Đang lập theo phái '{method}'. Đối chiếu ADR-0002 trên 10.000 mốc lịch "
+            "(1900–2049): hai phái 'chabu' (Sách Bổ) và 'zhirun' (Đặt Nhuận) cho cục khác "
+            "nhau ở 39,35% số bàn — cần ghi rõ phái đang dùng khi đọc."
+        ),
         "paradigm_note": (
             "Bàn này là bản đồ năng lượng thời-không tại thời điểm hỏi, "
             "phản chiếu cấu trúc vũ trụ — KHÔNG phải predict cát hung tuyệt đối. "
@@ -228,7 +233,15 @@ def detect_cach_cuc(thien_ban_raw: dict, dia_ban_raw: dict, mon_raw: dict | None
             cc["chi_tiet"] = f"Cung {cung}: Thiên={thien_can} (Bính), Địa={dia_can} (Mậu — ẩn Giáp Tý)"
             matched.append({"name": "Phi Điểu Trật Huyệt", **cc})
 
-        # Thanh Long Hồi Thủ: cần Trực Phù — skip auto-detect, vì cần state nhiều hơn
+        # Thanh Long Hồi Thủ / Phản Thủ (青龍回首/返首): Thiên Bàn Mậu (戊 — Giáp Tý ẩn), Địa Bàn Bính (丙).
+        if thien_can == "戊" and dia_can == "丙":
+            cc = CACH_CUC_CANON["Thanh Long Hồi Thủ"].copy()
+            cc["cung_phat_hien"] = cung
+            cc["chi_tiet"] = (
+                f"Cung {cung}: Thiên={thien_can} (Mậu — ẩn Giáp Tý), Địa={dia_can} "
+                "(Bính — Thanh Long Hồi Thủ / Phản Thủ)"
+            )
+            matched.append({"name": "Thanh Long Hồi Thủ", **cc})
 
         # Thanh Long Đào Tẩu: Thiên Bàn Ất, Địa Bàn Tân
         if thien_can == "乙" and dia_can == "辛":

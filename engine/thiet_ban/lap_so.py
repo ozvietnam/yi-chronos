@@ -229,6 +229,25 @@ _TAM_HOP = {"寅": "寅午戌", "午": "寅午戌", "戌": "寅午戌", "申": "
             "亥": "亥卯未", "卯": "亥卯未", "未": "亥卯未"}
 
 
+def _classify_age_mark_alignment(age: int, age_marks_raw: str | None) -> str | None:
+    """Phân loại độ khớp nhãn tuổi `age_marks_raw` so với tuổi lưu niên (`ADR-0002`).
+
+    Theo kiểm chứng 40.000 lượt lưu niên (PR #190): khớp tuyệt đối `64,60%`,
+    khớp trong biên `±1` tuổi (tuổi mụ / câu song niên) đạt `87,66%`.
+    """
+    if not age_marks_raw:
+        return None
+    import re as _re
+    nums = [int(x) for x in _re.findall(r"\d+", str(age_marks_raw)) if 1 <= int(x) <= 120]
+    if not nums:
+        return None
+    if age in nums:
+        return "exact"
+    if any(abs(n - age) <= 1 for n in nums):
+        return "pm1_tuoi_mu_song_nien"
+    return "divergent"
+
+
 def luu_nien_chain(birth_dt: str, gender: str, max_age: int = 80,
                    timezone: str = "Asia/Ho_Chi_Minh") -> dict:
     """流年条文 TỰ ĐỘNG từng tuổi (letter-walk đầy đủ) — TẤT ĐỊNH theo giờ SINH.
@@ -267,11 +286,14 @@ def luu_nien_chain(birth_dt: str, gender: str, max_age: int = 80,
         letter = letters.get(f"{khac}|{parity}|{sound}|{marker}") if marker else None
         seq = ln_tab.get(f"{letter}|{age}") if letter else None
         v = tra_dieu_van(seq) if seq else None
+        age_marks = (v or {}).get("age_marks")
         rows.append({
             "tuoi": age, "nam_chi": cur_dz, "thanh": sound, "marker": marker,
             "chu_cai": letter, "so": seq,
             "dieu_van": (v or {}).get("zh"), "vi": (v or {}).get("vi"),
-            "age_marks": (v or {}).get("age_marks"), "nguon": (v or {}).get("nguon"),
+            "age_marks": age_marks,
+            "age_mark_alignment": _classify_age_mark_alignment(age, age_marks),
+            "nguon": (v or {}).get("nguon"),
         })
     return {
         "tien_thien_menh_so": cong, "hau_thien_menh_so": pn, "khao_khac": khac,

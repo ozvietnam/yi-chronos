@@ -48,8 +48,10 @@ def year_can_chi(year: int) -> tuple[str, str]:
 
 
 def _basic_from_birth(birth_dt: str, timezone: str):
+    from core.doi_gio import gio_chuan
     from engine.bat_tu.tu_tru import extract_tu_tru
-    p = extract_tu_tru(birth_dt, timezone)["pillars"]
+    chuan = gio_chuan(birth_dt, timezone)
+    p = extract_tu_tru(chuan, timezone)["pillars"]
     base = basic_so(p["month"]["stem"], p["day"]["stem"],
                     p["hour"]["stem"], p["year"]["stem"])
     return base, p
@@ -65,11 +67,13 @@ def dai_van_thu_so(birth_dt: str, gender: str = "nam",
     """大运取数法: 基本数 + mỗi 大运 (干支) → 2 条文/vận (8 đại vận)."""
     from engine.bat_tu.dai_van import compute_dai_van, determine_direction, estimate_starting_age
     from core.chronos import gio_lap_la
+    from core.doi_gio import gio_chuan
     from engine.thiet_ban.lap_so import tra_dieu_van
-    base, p = _basic_from_birth(birth_dt, timezone)
+    chuan = gio_chuan(birth_dt, timezone)
+    base, p = _basic_from_birth(chuan, timezone)
     direction = determine_direction(p["year"]["stem"], gender)
     try:
-        start_age = estimate_starting_age(gio_lap_la(birth_dt, timezone), direction)
+        start_age = estimate_starting_age(gio_lap_la(chuan, timezone), direction)
     except Exception:
         start_age = 3 if direction > 0 else 7
     cycles = compute_dai_van(month_pillar_stem=p["month"]["stem"],
@@ -89,10 +93,14 @@ def dai_van_thu_so(birth_dt: str, gender: str = "nam",
 
 def luu_nien_thu_so(birth_dt: str, from_age: int = 1, to_age: int = 60,
                     timezone: str = "Asia/Ho_Chi_Minh") -> dict:
-    """流年取数法: 基本数 + mỗi năm (干支) → 2 条文/năm (theo tuổi mụ)."""
+    """流年取数法: 基本数 + mỗi năm (干支) → 2 条文/năm (theo tuổi mụ, năm gốc theo Lập Xuân)."""
+    from core.chronos import gio_lap_la
+    from core.doi_gio import gio_chuan
+    from core.tiet_khi import nam_lap_xuan
     from engine.thiet_ban.lap_so import tra_dieu_van
-    base, p = _basic_from_birth(birth_dt, timezone)
-    birth_year = int(birth_dt[:4])
+    chuan = gio_chuan(birth_dt, timezone)
+    base, p = _basic_from_birth(chuan, timezone)
+    birth_year = nam_lap_xuan(gio_lap_la(chuan, timezone))
     tra = lambda s: tra_dieu_van(s, prefer_tujie=True)  # noqa: E731
     rows = []
     for age in range(max(1, from_age), to_age + 1):
@@ -101,5 +109,5 @@ def luu_nien_thu_so(birth_dt: str, from_age: int = 1, to_age: int = 60,
         sos = _van_dieu_van(base, yc, yz)
         rows.append({"tuoi": age, "nam": year, "can_chi": f"{yc}{yz}",
                      "dieu_van": _pack(sos, tra)})
-    return {"basic_so": base, "luu_nien": rows,
+    return {"basic_so": base, "birth_year_lap_xuan": birth_year, "luu_nien": rows,
             "_phap": "流年取数法 — 基本数 + mỗi năm(干支) → 2 条文. Khung NIÊN (THỂ)."}
