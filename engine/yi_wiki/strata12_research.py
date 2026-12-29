@@ -1,0 +1,1077 @@
+# -*- coding: utf-8 -*-
+"""Nghiên cứu chuyên sâu 0-LLM cho Tháp 12 Tầng (Mốc 3 Chặng 6).
+
+Cung cấp 3 năng lực chỉ-đọc, 100% `PUBLIC-DOMAIN` (fail-closed):
+1. `search_lexicon_4col`: gộp & khử trùng toàn bộ từ điển 4 cột từ `corpus_waves` (`W01..W04`)
+   và `lexicon_4col` của `get_merged_monographs()` (`W00..W05`), tìm kiếm tức thì theo chữ Hán
+   (phồn/giản), âm Hán-Việt có/không dấu, nghĩa Việt và lọc trường phái.
+2. `build_debate_graph`: dựng đồ thị mạch lập luận từ `discourse_claims × discourse_edges`,
+   nút bối cảnh học giả (`author_context`) và trích dẫn gốc; nếu chuyên khảo chưa khai cạnh
+   tường minh thì suy tuyến tính an toàn và gắn cờ `inferred: True` (không bịa luận điểm).
+3. `render_monograph_pdf`: xuất PDF kiểu sách nghiên cứu Sơn Mài / Giấy Dó qua WeasyPrint
+   (import lười, thoát HTML 100%, chặn mọi tài nguyên ngoài qua `url_fetcher`).
+"""
+from __future__ import annotations
+
+import copy
+import html
+import re
+import threading
+import unicodedata
+import xml.etree.ElementTree as ET
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Mapping, Sequence
+
+from engine.yi_lexicon.corpus_waves import DEFAULT_CORPUS_DIR, load_wave_lexicon
+from engine.yi_wiki.strata12 import SCHOOL_PROJECTION_REGISTRY
+from engine.yi_wiki.strata12_packs import DEFAULT_PACKS_DIR, get_merged_monographs, get_monograph_detail
+
+MAX_QUERY_LEN = 120
+MAX_LIMIT = 100
+MIN_LIMIT = 1
+_SAFE_SLUG_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$")
+_CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
+_CSS_URL_RE = re.compile(r"url\s*\(([^)]*)\)", re.IGNORECASE)
+_SVG_NS_URI = "http://www.w3.org/2000/svg"
+ET.register_namespace("", _SVG_NS_URI)
+_PDF_RENDER_SEMAPHORE = threading.BoundedSemaphore(2)
+_SAFE_SVG_TAGS = frozenset(
+    {
+        "svg",
+        "g",
+        "rect",
+        "circle",
+        "ellipse",
+        "line",
+        "path",
+        "polyline",
+        "polygon",
+        "text",
+        "tspan",
+        "defs",
+        "marker",
+        "title",
+        "desc",
+    }
+)
+_EXTRA_SCHOOL_LABELS_VI: Mapping[str, str] = {
+    "than_so": "Thần Số (Cổ học số lý)",
+    "trach_nhat": "Trạch Nhật (Chọn ngày)",
+}
+_FONT_SERIF_STACK = (
+    '"Georgia", "Noto Serif", "Times New Roman", "Songti TC", "Songti SC", '
+    '"Noto Serif CJK TC", "Noto Serif CJK SC", "PingFang TC", "Arial Unicode MS", serif'
+)
+_FONT_SANS_STACK = (
+    '"Avenir Next", "Noto Sans", "Helvetica Neue", "Arial", "Heiti TC", '
+    '"PingFang TC", "Noto Sans CJK TC", "Noto Sans CJK SC", "Arial Unicode MS", sans-serif'
+)
+
+
+def _fold_vi(text: Any) -> str:
+    """Chuẩn hóa chữ thường, bỏ dấu tiếng Việt (gồm đ/Đ) và thu gọn khoảng trắng."""
+    if text is None:
+        return ""
+    raw = str(text).strip().lower().replace("đ", "d").replace("Đ", "d")
+    if not raw:
+        return ""
+    decomposed = unicodedata.normalize("NFD", raw)
+    stripped = "".join(ch for ch in decomposed if unicodedata.category(ch) != "Mn")
+    return " ".join(stripped.split())
+
+
+def _norm_lower(text: Any) -> str:
+    if text is None:
+        return ""
+    return " ".join(unicodedata.normalize("NFC", str(text)).strip().lower().split())
+
+
+def _is_public_domain(spdx: Any) -> bool:
+    """Fail-closed: chỉ chấp nhận đúng `PUBLIC-DOMAIN` sạch thương mại."""
+    return isinstance(spdx, str) and spdx.strip().upper() == "PUBLIC-DOMAIN"
+
+
+def _row_license_allowed(row: Mapping[str, Any]) -> bool:
+    """Fail-closed: chỉ kế thừa giấy phép chuyên khảo khi cả hai khóa đều vắng hoặc đều `None`."""
+    present_vals = [
+        row[k] for k in ("source_license_spdx", "licenseSpdx") if k in row and row[k] is not None
+    ]
+    if not present_vals:
+        return True
+    return all(_is_public_domain(v) for v in present_vals)
+
+
+def _is_safe_slug(slug: Any) -> bool:
+    return isinstance(slug, str) and bool(_SAFE_SLUG_RE.fullmatch(slug))
+
+
+def _school_label_vi(school: str) -> str:
+    if school in SCHOOL_PROJECTION_REGISTRY:
+        return str(SCHOOL_PROJECTION_REGISTRY[school]["label_vi"])
+    return _EXTRA_SCHOOL_LABELS_VI.get(school, school)
+
+
+def _esc(val: Any) -> str:
+    return html.escape("" if val is None else str(val), quote=True)
+
+
+def _css_str(val: Any) -> str:
+    """Làm sạch chuỗi trước khi đặt trong `content: "..."` của CSS `@page`."""
+    cleaned = str(val or "").replace("\\", "").replace('"', "").replace("\r", " ").replace("\n", " ")
+    return html.escape(" ".join(cleaned.split())[:80], quote=True)
+
+
+def _safe_http_url_text(url: Any) -> str:
+    """Chỉ giữ URL dạng http(s) để tránh hiển thị scheme nguy hiểm (`javascript:`, `file:`)."""
+    raw = str(url or "").strip()
+    if raw.lower().startswith(("https://", "http://")):
+        return raw
+    return ""
+
+
+def _dir_sig(directory: Path, pattern: str) -> tuple[tuple[str, int, int], ...]:
+    if not directory.exists():
+        return ()
+    rows: list[tuple[str, int, int]] = []
+    for path in sorted(directory.glob(pattern)):
+        try:
+            st = path.stat()
+        except OSError:
+            continue
+        rows.append((path.name, st.st_mtime_ns, st.st_size))
+    return tuple(rows)
+
+
+def _append_unique(target: list[str], value: str) -> None:
+    v = value.strip()
+    if v and v not in target:
+        target.append(v)
+
+
+def _normalize_wave_entry(raw: Mapping[str, Any]) -> list[dict[str, Any]]:
+    lic = raw.get("licenseSpdx")
+    if not _is_public_domain(lic):
+        return []
+    han_co = raw.get("hanCo") if isinstance(raw.get("hanCo"), Mapping) else {}
+    han_thuong = raw.get("hanThuong") if isinstance(raw.get("hanThuong"), Mapping) else {}
+    viet = raw.get("viet") if isinstance(raw.get("viet"), Mapping) else {}
+    viet_giai = raw.get("vietGiaiNghia") if isinstance(raw.get("vietGiaiNghia"), Mapping) else {}
+
+    glyph_trad = str(han_co.get("glyphTraditional") or "").strip()
+    glyph_simp = str(han_co.get("glyphSimplified") or "").strip()
+    primary_glyph = glyph_trad or glyph_simp
+    han_viet = str(viet.get("hanViet") or "").strip()
+    if not primary_glyph and not han_viet:
+        return []
+
+    schools_raw = raw.get("schoolTags")
+    schools = [str(s).strip().lower() for s in (schools_raw or ()) if str(s).strip()]
+    if not schools:
+        schools = ["chung"]
+
+    waves_raw = raw.get("waves")
+    waves = [str(w).strip() for w in (waves_raw or ()) if str(w).strip()]
+    single_wave = str(raw.get("wave") or "").strip()
+    if single_wave and single_wave not in waves:
+        waves.append(single_wave)
+
+    out: list[dict[str, Any]] = []
+    for school in schools:
+        base_id = str(raw.get("id") or f"wave-{school}-{_fold_vi(han_viet)}").strip()
+        out.append(
+            {
+                "id": base_id if len(schools) == 1 else f"{base_id}:{school}",
+                "han_co": primary_glyph,
+                "han_co_gian": glyph_simp or primary_glyph,
+                "han_thuong": str(han_thuong.get("modernMandarin") or "").strip(),
+                "viet_han_viet": han_viet,
+                "thuan_viet_ngan": str(viet.get("thuanVietNgan") or "").strip(),
+                "viet_giai_nghia": str(viet_giai.get("domainMeaningVi") or "").strip(),
+                "false_friend_vi": str(viet_giai.get("falseFriendVi") or "").strip(),
+                "false_friend_zh": str(han_thuong.get("modernFalseFriendZh") or "").strip(),
+                "modern_bridge_vi": str(viet_giai.get("modernMechanismBridgeVi") or "").strip(),
+                "school": school,
+                "school_label_vi": _school_label_vi(school),
+                "source_license_spdx": "PUBLIC-DOMAIN",
+                "source_urn": str(han_co.get("sourceUrn") or "").strip(),
+                "source_quote_zh": str(han_co.get("sourceQuote") or "").strip(),
+                "source_origin": str(han_co.get("sourceOrigin") or "").strip(),
+                "origin_kind": "corpus_wave",
+                "waves": list(waves),
+                "monograph_slugs": [],
+            }
+        )
+    return out
+
+
+def _normalize_mono_rows(mono: Mapping[str, Any]) -> list[dict[str, Any]]:
+    mono_lic = mono.get("source_license_spdx")
+    if not _is_public_domain(mono_lic):
+        return []
+    slug = str(mono.get("slug") or "").strip()
+    school = str(mono.get("school") or "chung").strip().lower() or "chung"
+    title_zh = str(mono.get("title_zh") or "").strip()
+    mono_urn = str(mono.get("cts_urn") or "").strip()
+    mono_quote = str(mono.get("source_quote_zh") or "").strip()
+
+    out: list[dict[str, Any]] = []
+    for idx, row in enumerate(mono.get("lexicon_4col") or ()):
+        if not isinstance(row, Mapping):
+            continue
+        if not _row_license_allowed(row):
+            continue
+        han_co = str(row.get("han_co") or "").strip()
+        han_viet = str(row.get("viet_han_viet") or "").strip()
+        if not han_co and not han_viet:
+            continue
+        out.append(
+            {
+                "id": f"mono:{slug}:{idx}",
+                "han_co": han_co,
+                "han_co_gian": han_co,
+                "han_thuong": str(row.get("han_thuong") or "").strip(),
+                "viet_han_viet": han_viet,
+                "thuan_viet_ngan": "",
+                "viet_giai_nghia": str(row.get("viet_giai_nghia") or "").strip(),
+                "false_friend_vi": "",
+                "false_friend_zh": "",
+                "modern_bridge_vi": "",
+                "school": school,
+                "school_label_vi": _school_label_vi(school),
+                "source_license_spdx": "PUBLIC-DOMAIN",
+                "source_urn": str(row.get("source_urn") or mono_urn).strip(),
+                "source_quote_zh": str(row.get("source_quote_zh") or mono_quote).strip(),
+                "source_origin": title_zh or slug,
+                "origin_kind": "monograph",
+                "waves": [],
+                "monograph_slugs": [slug] if slug else [],
+            }
+        )
+    return out
+
+
+def _merge_lexicon_row(target: dict[str, Any], incoming: dict[str, Any]) -> None:
+    if target["origin_kind"] != incoming["origin_kind"]:
+        target["origin_kind"] = "merged"
+    for w in incoming["waves"]:
+        _append_unique(target["waves"], w)
+    for s in incoming["monograph_slugs"]:
+        _append_unique(target["monograph_slugs"], s)
+    for field in (
+        "han_co_gian",
+        "han_thuong",
+        "thuan_viet_ngan",
+        "viet_giai_nghia",
+        "false_friend_vi",
+        "false_friend_zh",
+        "modern_bridge_vi",
+        "source_urn",
+        "source_quote_zh",
+        "source_origin",
+    ):
+        if not target.get(field) and incoming.get(field):
+            target[field] = incoming[field]
+    # Nếu cả hai đều từ chuyên khảo và bản sau giải nghĩa đầy đủ hơn thì bổ sung
+    if (
+        target["origin_kind"] == "monograph"
+        and len(incoming.get("viet_giai_nghia") or "") > len(target.get("viet_giai_nghia") or "")
+    ):
+        target["viet_giai_nghia"] = incoming["viet_giai_nghia"]
+
+
+def _build_lexicon_index(
+    *,
+    wave_entries: Sequence[Mapping[str, Any]],
+    monographs: Sequence[Mapping[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Gộp, lọc `PUBLIC-DOMAIN` fail-closed và khử trùng theo `(han_co, _fold_vi(han_viet), school)`."""
+    by_key: dict[tuple[str, str, str], dict[str, Any]] = {}
+    ordered: list[dict[str, Any]] = []
+
+    for raw in wave_entries:
+        for row in _normalize_wave_entry(raw):
+            key = (row["han_co"].strip(), _fold_vi(row["viet_han_viet"]), _fold_vi(row["school"]))
+            if key in by_key:
+                _merge_lexicon_row(by_key[key], row)
+            else:
+                by_key[key] = row
+                ordered.append(row)
+
+    for mono in monographs:
+        for row in _normalize_mono_rows(mono):
+            key = (row["han_co"].strip(), _fold_vi(row["viet_han_viet"]), _fold_vi(row["school"]))
+            if key in by_key:
+                _merge_lexicon_row(by_key[key], row)
+            else:
+                by_key[key] = row
+                ordered.append(row)
+
+    school_counts: dict[str, int] = {}
+    for row in ordered:
+        s = row["school"]
+        school_counts[s] = school_counts.get(s, 0) + 1
+
+    schools = [
+        {"id": s, "label_vi": _school_label_vi(s), "count": school_counts[s]}
+        for s in sorted(school_counts.keys())
+    ]
+    return ordered, schools
+
+
+def _precompute_search_fields(entries: list[dict[str, Any]]) -> list[tuple[dict[str, Any], dict[str, str]]]:
+    prepared: list[tuple[dict[str, Any], dict[str, str]]] = []
+    for row in entries:
+        zh_primary = " ".join(x for x in (row["han_co"], row["han_co_gian"]) if x).lower()
+        zh_extra = " ".join(x for x in (row["han_thuong"], row["source_quote_zh"]) if x).lower()
+        hv_norm = _norm_lower(row["viet_han_viet"])
+        hv_fold = _fold_vi(row["viet_han_viet"])
+        tv_fold = _fold_vi(row["thuan_viet_ngan"])
+        meaning_norm = _norm_lower(row["viet_giai_nghia"])
+        meaning_fold = _fold_vi(
+            " ".join(
+                (
+                    row["viet_giai_nghia"],
+                    row["false_friend_vi"],
+                    row["modern_bridge_vi"],
+                    row["source_origin"],
+                    row["school_label_vi"],
+                )
+            )
+        )
+        all_fold = " ".join((hv_fold, tv_fold, meaning_fold))
+        prepared.append(
+            (
+                row,
+                {
+                    "zh_primary": zh_primary,
+                    "zh_extra": zh_extra,
+                    "hv_norm": hv_norm,
+                    "hv_fold": hv_fold,
+                    "tv_fold": tv_fold,
+                    "meaning_norm": meaning_norm,
+                    "meaning_fold": meaning_fold,
+                    "all_fold": all_fold,
+                },
+            )
+        )
+    return prepared
+
+
+@lru_cache(maxsize=4)
+def _cached_default_lexicon_index(
+    corpus_dir_str: str,
+    corpus_sig: tuple[tuple[str, int, int], ...],
+    packs_dir_str: str,
+    packs_sig: tuple[tuple[str, int, int], ...],
+) -> tuple[list[tuple[dict[str, Any], dict[str, str]]], list[dict[str, Any]]]:
+    del corpus_sig, packs_sig
+    wave_entries = load_wave_lexicon(dedup=True, nguyen_van_only=True, corpus_dir=Path(corpus_dir_str))
+    monos = get_merged_monographs(Path(packs_dir_str))
+    entries, schools = _build_lexicon_index(wave_entries=wave_entries, monographs=monos)
+    return _precompute_search_fields(entries), schools
+
+
+def _search_prepared(
+    prepared: Sequence[tuple[dict[str, Any], dict[str, str]]],
+    schools: Sequence[dict[str, Any]],
+    *,
+    query: str = "",
+    school: str = "",
+    limit: int = 50,
+    offset: int = 0,
+) -> dict[str, Any]:
+    clean_q = unicodedata.normalize("NFC", str(query or "")[:MAX_QUERY_LEN]).strip()
+    clean_school = str(school or "").strip().lower()[:40]
+    safe_limit = max(MIN_LIMIT, min(int(limit), MAX_LIMIT))
+    safe_offset = max(0, int(offset))
+
+    q_norm = _norm_lower(clean_q)
+    q_fold = _fold_vi(clean_q)
+    has_cjk = bool(_CJK_RE.search(clean_q))
+    q_tokens = q_fold.split() if (q_fold and not has_cjk) else []
+
+    scored: list[tuple[int, int, dict[str, Any]]] = []
+    for idx, (row, hay) in enumerate(prepared):
+        if clean_school and row["school"] != clean_school:
+            continue
+        if not clean_q:
+            scored.append((0, idx, row))
+            continue
+
+        rank: int | None = None
+        if q_norm == row["han_co"].lower() or q_norm == row["han_co_gian"].lower() or (q_norm and q_norm == hay["hv_norm"]):
+            rank = 0
+        elif q_fold and q_fold == hay["hv_fold"]:
+            rank = 1
+        elif (has_cjk and q_norm in hay["zh_primary"]) or (q_norm and q_norm in hay["hv_norm"]):
+            rank = 2
+        elif (q_fold and q_fold in hay["hv_fold"]) or (q_fold and q_fold in hay["tv_fold"]):
+            rank = 3
+        elif (q_norm and q_norm in hay["zh_extra"]) or (q_norm and q_norm in hay["meaning_norm"]):
+            rank = 4
+        elif q_fold and q_fold in hay["meaning_fold"]:
+            rank = 5
+        elif len(q_tokens) >= 2 and all(tok in hay["all_fold"] for tok in q_tokens):
+            rank = 6
+
+        if rank is not None:
+            scored.append((rank, idx, row))
+
+    scored.sort(key=lambda item: (item[0], item[1]))
+    total = len(scored)
+    page = [copy.deepcopy(item[2]) for item in scored[safe_offset : safe_offset + safe_limit]]
+    return {
+        "query": clean_q,
+        "school": clean_school,
+        "total": total,
+        "total_corpus": len(prepared),
+        "offset": safe_offset,
+        "limit": safe_limit,
+        "items": page,
+        "schools": copy.deepcopy(list(schools)),
+    }
+
+
+def search_lexicon_4col(
+    query: str = "",
+    school: str = "",
+    limit: int = 50,
+    offset: int = 0,
+) -> dict[str, Any]:
+    """Tìm kiếm 0-LLM trên toàn bộ từ điển 4 cột `PUBLIC-DOMAIN` (`corpus_waves` + `W00..W05`)."""
+    corpus_dir = DEFAULT_CORPUS_DIR.resolve()
+    packs_dir = DEFAULT_PACKS_DIR.resolve()
+    prepared, schools = _cached_default_lexicon_index(
+        str(corpus_dir),
+        _dir_sig(corpus_dir, "yi-corpus-w*-lexicon-4-cot.json"),
+        str(packs_dir),
+        _dir_sig(packs_dir, "*.json"),
+    )
+    return _search_prepared(
+        prepared,
+        schools,
+        query=query,
+        school=school,
+        limit=limit,
+        offset=offset,
+    )
+
+
+def _build_debate_graph_from_mono(mono: Mapping[str, Any]) -> dict[str, Any]:
+    slug = str(mono.get("slug") or "")
+    school = str(mono.get("school") or "")
+    epistemic_tier = str(mono.get("epistemic_tier") or "")
+    ctx = mono.get("author_context") if isinstance(mono.get("author_context"), Mapping) else {}
+    author_node = {
+        "id": f"author:{slug}",
+        "node_type": "AUTHOR",
+        "authors_vi": str(ctx.get("authors_vi") or "").strip(),
+        "era_vi": str(ctx.get("era_vi") or "").strip(),
+        "foundational_axioms_vi": str(ctx.get("foundational_axioms_vi") or "").strip(),
+        "polemical_target_vi": str(ctx.get("polemical_target_vi") or "").strip(),
+    }
+
+    citations: list[dict[str, Any]] = []
+    seen_cite_keys: set[tuple[str, str]] = set()
+    title_zh = str(mono.get("title_zh") or "").strip()
+    cts_urn = str(mono.get("cts_urn") or "").strip()
+    source_quote_zh = str(mono.get("source_quote_zh") or "").strip()
+    source_license_spdx = str(mono.get("source_license_spdx") or "").strip()
+    primary_source_url = _safe_http_url_text(mono.get("primary_source_url"))
+    source_note_vi = str(mono.get("source_note_vi") or "").strip()
+
+    if any((title_zh, cts_urn, source_quote_zh, primary_source_url)):
+        citations.append(
+            {
+                "citation_id": f"cite:{slug}:primary",
+                "title_zh": title_zh,
+                "cts_urn": cts_urn,
+                "source_license_spdx": source_license_spdx,
+                "source_quote_zh": source_quote_zh,
+                "primary_source_url": primary_source_url,
+                "source_note_vi": source_note_vi,
+                "kind": "primary",
+            }
+        )
+        seen_cite_keys.add((cts_urn, source_quote_zh))
+
+    claims_out: list[dict[str, Any]] = []
+    claim_ids: set[str] = set()
+    for raw_c in mono.get("discourse_claims") or ():
+        if not isinstance(raw_c, Mapping):
+            continue
+        cid = str(raw_c.get("claim_id") or "").strip()
+        if not cid or cid in claim_ids:
+            continue
+        claim_ids.add(cid)
+        c_urn = str(raw_c.get("source_urn") or "").strip()
+        c_quote = str(raw_c.get("source_quote_zh") or "").strip()
+        claims_out.append(
+            {
+                "claim_id": cid,
+                "claim_type": str(raw_c.get("claim_type") or "CLAIM").strip(),
+                "school": str(raw_c.get("school") or school).strip(),
+                "statement_vi": str(raw_c.get("statement_vi") or "").strip(),
+                "source_urn": c_urn,
+                "source_quote_zh": c_quote,
+                "epistemic_tier": str(raw_c.get("epistemic_tier") or epistemic_tier).strip(),
+            }
+        )
+        if (c_urn or c_quote) and (c_urn, c_quote) not in seen_cite_keys:
+            seen_cite_keys.add((c_urn, c_quote))
+            citations.append(
+                {
+                    "citation_id": f"cite:{slug}:{cid}",
+                    "title_zh": title_zh,
+                    "cts_urn": c_urn,
+                    "source_license_spdx": source_license_spdx,
+                    "source_quote_zh": c_quote,
+                    "primary_source_url": "",
+                    "source_note_vi": "",
+                    "kind": "claim_evidence",
+                }
+            )
+
+    edges_out: list[dict[str, Any]] = []
+    for idx, raw_e in enumerate(mono.get("discourse_edges") or ()):
+        if not isinstance(raw_e, Mapping):
+            continue
+        frm = str(raw_e.get("from_claim_id") or "").strip()
+        to = str(raw_e.get("to_claim_id") or "").strip()
+        if frm not in claim_ids or to not in claim_ids:
+            continue
+        rel = str(raw_e.get("relation") or "SUPPORTS").strip()
+        edges_out.append(
+            {
+                "edge_id": f"edge:{idx}:{frm}->{to}",
+                "from_claim_id": frm,
+                "to_claim_id": to,
+                "relation": rel,
+                "rationale_vi": str(raw_e.get("rationale_vi") or "").strip(),
+                "inferred": False,
+            }
+        )
+
+    inferred_mode = False
+    if not edges_out and len(claims_out) >= 2:
+        inferred_mode = True
+        for idx in range(len(claims_out) - 1):
+            frm = claims_out[idx]["claim_id"]
+            to = claims_out[idx + 1]["claim_id"]
+            edges_out.append(
+                {
+                    "edge_id": f"edge:inferred:{idx}:{frm}->{to}",
+                    "from_claim_id": frm,
+                    "to_claim_id": to,
+                    "relation": "SEQUENCES",
+                    "rationale_vi": (
+                        "Nối tuyến tính theo thứ tự trình bày trong chuyên khảo "
+                        "(chưa khai cạnh tường minh — không tự suy luận thêm luận điểm)."
+                    ),
+                    "inferred": True,
+                }
+            )
+
+    return {
+        "slug": slug,
+        "title_vi": str(mono.get("title_vi") or "").strip(),
+        "title_zh": title_zh,
+        "school": school,
+        "school_label_vi": str(mono.get("school_label_vi") or _school_label_vi(school)).strip(),
+        "axis_id": str(mono.get("axis_id") or "").strip(),
+        "epistemic_tier": epistemic_tier,
+        "epistemic_stop_boundary_vi": str(mono.get("epistemic_stop_boundary_vi") or "").strip(),
+        "source_license_spdx": source_license_spdx,
+        "is_commercial_clean": _is_public_domain(source_license_spdx),
+        "author_node": author_node,
+        "citations": citations,
+        "claims": claims_out,
+        "edges": edges_out,
+        "inferred_edges": inferred_mode,
+        "counts": {
+            "claims": len(claims_out),
+            "edges": len(edges_out),
+            "inferred_edges": sum(1 for e in edges_out if e["inferred"]),
+            "citations": len(citations),
+        },
+    }
+
+
+def build_debate_graph(slug: str) -> dict[str, Any] | None:
+    """Trả đồ thị lập luận tương tác cho 1 chuyên khảo `PUBLIC-DOMAIN`, hoặc `None` nếu slug lạ/không hợp lệ.
+
+    Ném `PermissionError` nếu nguồn không thuộc `PUBLIC-DOMAIN` (fail-closed, đồng bộ với `render_monograph_pdf`).
+    """
+    if not _is_safe_slug(slug):
+        return None
+    mono = get_monograph_detail(slug)
+    if mono is None:
+        return None
+    if not _is_public_domain(mono.get("source_license_spdx")):
+        raise PermissionError("Chỉ cho phép xem đồ thị lập luận đối với chuyên khảo PUBLIC-DOMAIN.")
+    return _build_debate_graph_from_mono(mono)
+
+
+def _sanitize_inline_svg(svg_text: Any) -> str:
+    """Chỉ nhúng SVG nội tuyến đã qua danh sách trắng thẻ XML, không `style`, chỉ `url(#...)` và tuần tự hóa lại."""
+    if not isinstance(svg_text, str):
+        return ""
+    stripped = svg_text.strip()
+    if not stripped or not stripped.startswith("<svg"):
+        return ""
+    low = stripped.lower()
+    if "<script" in low or "foreignobject" in low or "javascript:" in low or "<!" in low:
+        return ""
+    try:
+        root = ET.fromstring(stripped)
+    except ET.ParseError:
+        return ""
+    for elem in root.iter():
+        tag = elem.tag.split("}", 1)[-1].lower() if isinstance(elem.tag, str) else ""
+        if tag not in _SAFE_SVG_TAGS:
+            return ""
+        for attr_name, attr_val in elem.attrib.items():
+            aname = attr_name.split("}", 1)[-1].lower()
+            aval = str(attr_val or "").strip()
+            aval_low = aval.lower()
+            if aname.startswith("on") or aname == "style":
+                return ""
+            if aname in {"href", "src"} and aval and not aval.startswith("#"):
+                return ""
+            if "javascript:" in aval_low or "data:" in aval_low:
+                return ""
+            for match in _CSS_URL_RE.finditer(aval):
+                arg = match.group(1).strip().strip("'\"").strip()
+                if not arg.startswith("#") or len(arg) < 2:
+                    return ""
+    return ET.tostring(root, encoding="unicode")
+
+
+def _blocked_url_fetcher(url: str, *args: Any, **kwargs: Any) -> Any:
+    """Chặn tuyệt đối mọi yêu cầu tải tài nguyên ngoài (chống SSRF / đọc tệp cục bộ)."""
+    del args, kwargs
+    raise ValueError(f"Chặn tải tài nguyên ngoài khi dựng PDF: {url}")
+
+
+def _build_monograph_html(mono: Mapping[str, Any], debate: Mapping[str, Any]) -> str:
+    """Dựng HTML/CSS Sơn Mài – Giấy Dó cho WeasyPrint; mọi trường động đều qua `_esc()`."""
+    title_vi = _esc(mono.get("title_vi"))
+    title_zh = _esc(mono.get("title_zh"))
+    summary_vi = _esc(mono.get("summary_vi"))
+    school_label = _esc(mono.get("school_label_vi") or _school_label_vi(str(mono.get("school") or "")))
+    school_label_css = _css_str(mono.get("school_label_vi") or _school_label_vi(str(mono.get("school") or "")))
+    epistemic_tier = _esc(mono.get("epistemic_tier"))
+    license_spdx = _esc(mono.get("source_license_spdx"))
+    cts_urn = _esc(mono.get("cts_urn"))
+    source_quote_zh = _esc(mono.get("source_quote_zh"))
+    source_note_vi = _esc(mono.get("source_note_vi"))
+    source_url = _esc(_safe_http_url_text(mono.get("primary_source_url")))
+    stop_boundary = _esc(mono.get("epistemic_stop_boundary_vi"))
+
+    author = debate.get("author_node") if isinstance(debate.get("author_node"), Mapping) else {}
+    author_html = ""
+    if any(author.get(k) for k in ("authors_vi", "era_vi", "foundational_axioms_vi", "polemical_target_vi")):
+        author_html = f"""
+        <section class="card">
+          <h2>Bối cảnh học giả &amp; thời kỳ</h2>
+          <table class="meta-table">
+            <tr><th>Tác giả / nguồn</th><td>{_esc(author.get("authors_vi"))}</td></tr>
+            <tr><th>Thời kỳ</th><td>{_esc(author.get("era_vi"))}</td></tr>
+            <tr><th>Tiên đề nền tảng</th><td>{_esc(author.get("foundational_axioms_vi"))}</td></tr>
+            <tr><th>Đối tượng phản biện</th><td>{_esc(author.get("polemical_target_vi"))}</td></tr>
+          </table>
+        </section>
+        """
+
+    safe_svg = _sanitize_inline_svg(mono.get("rendered_svg"))
+    svg_html = (
+        f'<section class="card"><h2>Sơ đồ hình tượng cấu trúc</h2>'
+        f'<div class="svg-wrap">{safe_svg}</div></section>'
+        if safe_svg
+        else ""
+    )
+
+    lex_rows_html = []
+    for row in mono.get("lexicon_4col") or ():
+        if not isinstance(row, Mapping):
+            continue
+        if not _row_license_allowed(row):
+            continue
+        row_urn = _esc(row.get("source_urn"))
+        urn_line = f'<div class="muted tiny">URN: {row_urn}</div>' if row_urn else ""
+        lex_rows_html.append(
+            "<tr>"
+            f'<td class="han">{_esc(row.get("han_co"))}</td>'
+            f'<td class="han-sub">{_esc(row.get("han_thuong"))}</td>'
+            f'<td class="hv">{_esc(row.get("viet_han_viet"))}</td>'
+            f'<td>{_esc(row.get("viet_giai_nghia"))}{urn_line}</td>'
+            "</tr>"
+        )
+    lexicon_section = (
+        "<section><h2>Bảng từ điển 4 cột</h2>"
+        '<table class="lex-table"><thead><tr>'
+        "<th>Hán cổ</th><th>Hán thường</th><th>Hán-Việt</th><th>Giải nghĩa chuyên ngành</th>"
+        f'</tr></thead><tbody>{"".join(lex_rows_html)}</tbody></table></section>'
+        if lex_rows_html
+        else ""
+    )
+
+    rhetoric_items = []
+    for item in mono.get("rhetoric_unpacking") or ():
+        if not isinstance(item, Mapping):
+            continue
+        rhetoric_items.append(
+            '<div class="sub-card">'
+            f'<div class="eyebrow">{_esc(item.get("operator"))}</div>'
+            f'<div class="han-quote">{_esc(item.get("han_snippet"))}</div>'
+            f'<p><strong>Tiền đề ngầm:</strong> {_esc(item.get("implicit_premise_vi"))}</p>'
+            f'<p><strong>Diễn giải hiện đại:</strong> {_esc(item.get("modern_meaning_vi"))}</p>'
+            "</div>"
+        )
+    rhetoric_section = (
+        f'<section><h2>Giải mã tu từ nguyên văn</h2>{"".join(rhetoric_items)}</section>'
+        if rhetoric_items
+        else ""
+    )
+
+    claim_by_id: dict[str, Mapping[str, Any]] = {}
+    claim_items = []
+    for clm in debate.get("claims") or ():
+        if not isinstance(clm, Mapping):
+            continue
+        cid = str(clm.get("claim_id") or "")
+        claim_by_id[cid] = clm
+        c_quote = _esc(clm.get("source_quote_zh"))
+        quote_html = f'<div class="han-quote tiny">{c_quote}</div>' if c_quote else ""
+        claim_items.append(
+            '<li class="claim-item">'
+            f'<span class="badge">{_esc(clm.get("claim_type"))}</span> '
+            f'<span class="muted tiny">[{_esc(cid)}]</span> '
+            f'{_esc(clm.get("statement_vi"))}{quote_html}'
+            "</li>"
+        )
+
+    edge_rows = []
+    for edge in debate.get("edges") or ():
+        if not isinstance(edge, Mapping):
+            continue
+        inferred_tag = ' <span class="badge-soft">suy tuyến tính</span>' if edge.get("inferred") else ""
+        edge_rows.append(
+            "<tr>"
+            f'<td class="mono">{_esc(edge.get("from_claim_id"))}</td>'
+            f'<td><strong>{_esc(edge.get("relation"))}</strong>{inferred_tag}</td>'
+            f'<td class="mono">{_esc(edge.get("to_claim_id"))}</td>'
+            f'<td>{_esc(edge.get("rationale_vi"))}</td>'
+            "</tr>"
+        )
+    debate_section = ""
+    if claim_items or edge_rows:
+        edges_table = (
+            '<table class="edge-table"><thead><tr>'
+            "<th>Từ mệnh đề</th><th>Quan hệ</th><th>Tới mệnh đề</th><th>Lý giải</th>"
+            f'</tr></thead><tbody>{"".join(edge_rows)}</tbody></table>'
+            if edge_rows
+            else ""
+        )
+        debate_section = (
+            "<section><h2>Mạch lập luận &amp; phản biện</h2>"
+            f'<ul class="claim-list">{"".join(claim_items)}</ul>'
+            f"{edges_table}</section>"
+        )
+
+    url_line = f'<div><strong>Liên kết gốc:</strong> {source_url}</div>' if source_url else ""
+    note_line = f'<div><strong>Ghi chú nguồn:</strong> {source_note_vi}</div>' if source_note_vi else ""
+    stop_html = f'<p>{stop_boundary}</p>' if stop_boundary else ""
+
+    return f"""<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>{title_vi}</title>
+<style>
+  @page {{
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+    background: #FAF6EE;
+    @top-left {{
+      content: "YI-CHRONOS · CHUYÊN KHẢO 12 TẦNG";
+      font-family: {_FONT_SANS_STACK};
+      font-size: 7.5pt;
+      letter-spacing: 0.08em;
+      color: #8C2D19;
+    }}
+    @top-right {{
+      content: "{school_label_css}";
+      font-family: {_FONT_SANS_STACK};
+      font-size: 7.5pt;
+      color: #5C4A3D;
+    }}
+    @bottom-left {{
+      content: "PUBLIC-DOMAIN · Dữ liệu kinh nghiệm xác suất";
+      font-family: {_FONT_SANS_STACK};
+      font-size: 7.5pt;
+      color: #6B584A;
+    }}
+    @bottom-right {{
+      content: "Trang " counter(page) " / " counter(pages);
+      font-family: {_FONT_SANS_STACK};
+      font-size: 7.5pt;
+      color: #5C4A3D;
+    }}
+  }}
+  body {{
+    font-family: {_FONT_SERIF_STACK};
+    color: #231B16;
+    background: #FAF6EE;
+    font-size: 10pt;
+    line-height: 1.5;
+    margin: 0;
+  }}
+  .cover {{
+    border-top: 3px solid #8C2D19;
+    border-bottom: 1px solid #C8B69A;
+    padding: 12pt 0 14pt 0;
+    margin-bottom: 14pt;
+  }}
+  .eyebrow {{
+    font-family: {_FONT_SANS_STACK};
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #8C2D19;
+    text-transform: uppercase;
+  }}
+  h1 {{
+    font-size: 18pt;
+    line-height: 1.25;
+    color: #231B16;
+    margin: 6pt 0 4pt 0;
+  }}
+  .title-zh {{
+    font-size: 13pt;
+    color: #5C4A3D;
+    margin-bottom: 6pt;
+  }}
+  .pills {{
+    font-family: {_FONT_SANS_STACK};
+    font-size: 8pt;
+    color: #5C4A3D;
+    margin-bottom: 8pt;
+  }}
+  .pill {{
+    display: inline-block;
+    border: 1px solid #C8B69A;
+    background: #F3ECE0;
+    padding: 1.5pt 6pt;
+    margin-right: 5pt;
+    border-radius: 3pt;
+  }}
+  .summary {{
+    font-size: 10.2pt;
+    color: #3A2E25;
+    margin: 0;
+  }}
+  h2 {{
+    font-family: {_FONT_SANS_STACK};
+    font-size: 11pt;
+    color: #8C2D19;
+    border-bottom: 1px solid #DFD3C0;
+    padding-bottom: 3pt;
+    margin: 14pt 0 7pt 0;
+    page-break-after: avoid;
+  }}
+  .card {{
+    background: #F3ECE0;
+    border: 1px solid #DFD3C0;
+    border-radius: 4pt;
+    padding: 9pt 11pt;
+    margin-bottom: 11pt;
+    page-break-inside: avoid;
+  }}
+  .quote-box {{
+    border-left: 3px solid #8C2D19;
+    background: #F3ECE0;
+    padding: 8pt 12pt;
+    margin: 6pt 0;
+    page-break-inside: avoid;
+  }}
+  .han-quote {{
+    font-size: 11.5pt;
+    color: #231B16;
+    margin-bottom: 4pt;
+  }}
+  .meta-line {{
+    font-family: {_FONT_SANS_STACK};
+    font-size: 8.2pt;
+    color: #5C4A3D;
+    line-height: 1.45;
+  }}
+  table {{
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10pt;
+    font-size: 8.8pt;
+  }}
+  th, td {{
+    border: 1px solid #DFD3C0;
+    padding: 5pt 6pt;
+    vertical-align: top;
+    text-align: left;
+  }}
+  th {{
+    font-family: {_FONT_SANS_STACK};
+    background: #EDE2CF;
+    color: #3A2E25;
+    font-size: 8.2pt;
+  }}
+  .meta-table th {{ width: 26%; }}
+  .lex-table .han {{ width: 13%; font-size: 11pt; font-weight: 700; color: #8C2D19; }}
+  .lex-table .han-sub {{ width: 22%; color: #3A2E25; }}
+  .lex-table .hv {{ width: 16%; font-weight: 700; }}
+  .svg-wrap svg {{ max-width: 100%; height: auto; display: block; margin: 0 auto; }}
+  .sub-card {{
+    border: 1px solid #DFD3C0;
+    background: #FBF8F2;
+    padding: 7pt 9pt;
+    margin-bottom: 7pt;
+    border-radius: 3pt;
+    page-break-inside: avoid;
+  }}
+  .sub-card p {{ margin: 3pt 0; }}
+  .claim-list {{ list-style: none; padding: 0; margin: 0 0 8pt 0; }}
+  .claim-item {{
+    padding: 4pt 0;
+    border-bottom: 1px dotted #DFD3C0;
+    font-size: 9.1pt;
+    page-break-inside: avoid;
+  }}
+  .badge {{
+    font-family: {_FONT_SANS_STACK};
+    font-size: 7.2pt;
+    font-weight: 700;
+    color: #FAF6EE;
+    background: #8C2D19;
+    padding: 1pt 4pt;
+    border-radius: 2pt;
+  }}
+  .badge-soft {{
+    font-family: {_FONT_SANS_STACK};
+    font-size: 7pt;
+    color: #7A5820;
+    background: #EFE4CE;
+    border: 1px solid #D3BA8A;
+    padding: 0.5pt 3.5pt;
+    border-radius: 2pt;
+  }}
+  .muted {{ color: #6B584A; }}
+  .tiny {{ font-size: 7.6pt; }}
+  .mono {{ font-family: monospace; font-size: 7.4pt; word-break: break-all; }}
+  .boundary {{
+    border-left: 3px solid #A17A38;
+    background: #F6EFE2;
+    padding: 8pt 11pt;
+    margin-top: 12pt;
+    font-size: 8.8pt;
+    page-break-inside: avoid;
+  }}
+  .boundary p {{ margin: 3pt 0; }}
+</style>
+</head>
+<body>
+  <header class="cover">
+    <div class="eyebrow">YI-Chronos · Chuyên khảo 12 tầng · {school_label}</div>
+    <h1>{title_vi}</h1>
+    {f'<div class="title-zh">{title_zh}</div>' if title_zh else ''}
+    <div class="pills">
+      <span class="pill">Giấy phép: {license_spdx}</span>
+      <span class="pill">Tầng chứng cứ: {epistemic_tier}</span>
+      <span class="pill">Mệnh đề: {len(debate.get("claims") or ())}</span>
+    </div>
+    <p class="summary">{summary_vi}</p>
+  </header>
+
+  <section>
+    <h2>Trích dẫn nguyên văn &amp; xuất xứ</h2>
+    <div class="quote-box">
+      <div class="han-quote">{source_quote_zh}</div>
+      <div class="meta-line">
+        <div><strong>CTS URN:</strong> {cts_urn}</div>
+        {url_line}
+        {note_line}
+      </div>
+    </div>
+  </section>
+
+  {author_html}
+  {svg_html}
+  {lexicon_section}
+  {rhetoric_section}
+  {debate_section}
+
+  <footer class="boundary">
+    <div class="eyebrow">Điểm dừng trung thực &amp; phạm vi sử dụng</div>
+    {stop_html}
+    <p>
+      Tài liệu xuất từ nguồn <strong>{license_spdx}</strong> thuộc thư viện cổ học YI-Chronos.
+      Nội dung phục vụ đối chiếu văn bản lịch sử và tư duy xác suất theo truyền thống; không
+      phải lời tiên tri tất định và không thay thế tư vấn y khoa, pháp lý hay tài chính.
+    </p>
+  </footer>
+</body>
+</html>"""
+
+
+@lru_cache(maxsize=32)
+def _cached_render_pdf(
+    slug: str,
+    packs_sig: tuple[tuple[str, int, int], ...],
+) -> tuple[bytes, str]:
+    del packs_sig
+    mono = get_monograph_detail(slug)
+    if mono is None:
+        raise FileNotFoundError(slug)
+    if not _is_public_domain(mono.get("source_license_spdx")):
+        raise PermissionError("Chỉ cho phép xuất PDF đối với chuyên khảo PUBLIC-DOMAIN.")
+
+    debate = _build_debate_graph_from_mono(mono)
+    html_doc = _build_monograph_html(mono, debate)
+
+    try:
+        import weasyprint  # import lười: không chặn khởi động API khi thiếu Pango/Cairo
+    except (ImportError, OSError) as exc:
+        raise RuntimeError(f"Thiếu thư viện dựng PDF WeasyPrint trên máy chủ: {exc}") from exc
+
+    with _PDF_RENDER_SEMAPHORE:
+        try:
+            pdf_bytes = weasyprint.HTML(
+                string=html_doc,
+                url_fetcher=_blocked_url_fetcher,
+            ).write_pdf()
+        except (OSError, RuntimeError, ValueError) as exc:
+            raise RuntimeError(f"Không thể kết xuất PDF bằng WeasyPrint: {exc}") from exc
+
+    if not isinstance(pdf_bytes, (bytes, bytearray)) or not bytes(pdf_bytes).startswith(b"%PDF-"):
+        raise RuntimeError("Kết quả xuất PDF không hợp lệ.")
+    return bytes(pdf_bytes), f"yi-chronos-{slug}.pdf"
+
+
+def render_monograph_pdf(slug: str) -> tuple[bytes, str] | None:
+    """Dựng PDF sách nghiên cứu cho 1 chuyên khảo `PUBLIC-DOMAIN`.
+
+    Trả `(pdf_bytes, safe_filename)` hoặc `None` nếu slug lạ / không hợp lệ.
+    Ném `PermissionError` nếu nguồn không thuộc `PUBLIC-DOMAIN`.
+    Ném `RuntimeError` nếu môi trường thiếu thư viện/phông chữ WeasyPrint (để API trả `503`).
+    """
+    if not _is_safe_slug(slug):
+        return None
+    mono = get_monograph_detail(slug)
+    if mono is None:
+        return None
+    if not _is_public_domain(mono.get("source_license_spdx")):
+        raise PermissionError("Chỉ cho phép xuất PDF đối với chuyên khảo PUBLIC-DOMAIN.")
+    packs_dir = DEFAULT_PACKS_DIR.resolve()
+    try:
+        return _cached_render_pdf(slug, _dir_sig(packs_dir, "*.json"))
+    except FileNotFoundError:
+        return None
