@@ -23,7 +23,10 @@ NGUỒN DỮ LIỆU (2 lớp, có kiểm chéo):
 
 ⚠ GIỚI HẠN TRUNG THỰC:
   - 1988-2019: CHƯA có trong nguồn xác → nam_que() trả None (không suy ngoại để bịa).
-  - 2043-2044: nguồn ghi cả hai = 大過 (nghi lỗi bảng, đánh dấu suspect=True).
+  - 2043-2044: nguồn ghi cả hai = 大过 (kiểm chéo Chặng 3 với `khoi_so.year_que_method`:
+    trong toàn dải `2020–2103` (`84` năm), hai hệ trùng đúng `30` năm `2044–2073`;
+    `2043→2044` là bước nhảy `0` duy nhất trong `_BANG_2020` (`2043` bên `khoi_so` là `颐` Di,
+    còn `2044` bắt đầu thế mới `大过` Đại Quá nên hai hệ khớp lại từ `2044–2073`)).
   - Ngoài [304-313] ∪ [2020-2103]: None — cần bảng 经世 gốc (卷1-6) hoặc tái dựng
     thuật toán biến hào (张行成《索隐》/ 祝泌《起数诀》) rồi kiểm khớp 2 lớp trên.
 """

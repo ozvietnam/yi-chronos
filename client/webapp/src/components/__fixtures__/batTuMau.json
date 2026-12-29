@@ -5975,7 +5975,7 @@
  "suc_khoe": {
   "method_id": "bat_tu_suc_khoe_v2",
   "source_ref": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ»: ngũ hành ứng với tạng phủ tr. 27, chương 21 «Bệnh tật, tai hoạ» tr. 557–561.",
-  "paradigm_guard": "Mục này không chẩn bệnh và không đoán sẽ mắc bệnh gì. Máy chỉ ra hành nào trong lá nhiều nhất, ít nhất theo phép chấm điểm của sách, rồi chép câu sách nói hành ấy ứng với tạng phủ nào. Có triệu chứng thì đi khám; lá số không thay cho thầy thuốc.",
+  "paradigm_guard": "Mục này không chẩn bệnh, không tiên lượng bệnh nặng hay tai họa và không đoán sẽ mắc bệnh gì. Máy chỉ nêu hành vượt ngưỡng lệch theo phép chấm điểm của sách (quy ước thực nghiệm >=30% hoặc <=10%, so với mức đều 20%), rồi chép câu sách nói hành ấy ứng với tạng phủ nào. Có triệu chứng thì đi khám bác sĩ chuyên khoa; lá số không thay cho thầy thuốc.",
   "ngu_hanh_table": [
    {
     "element": "mộc",
@@ -6018,6 +6018,12 @@
     "vai": "ít nhất"
    }
   ],
+  "can_bang_ngu_hanh": false,
+  "nguong_quy_uoc": {
+   "qua_vuong_ty_le_tu": 0.3,
+   "qua_suy_ty_le_toi_da": 0.1,
+   "ghi_chu": "Quy ước thực nghiệm của máy (so với mức đều 20%), không phải mốc số trong sách cổ."
+  },
   "imbalance": {
    "excess": [
     "thổ"
@@ -6025,7 +6031,13 @@
    "deficient": [
     "thủy"
    ],
-   "narrative": "Số độ từng hành theo phép chấm điểm (tr. 331–355): mộc 83, hỏa 21, thổ 84, kim 18, thủy 3. Nhiều nhất là thổ, ít nhất là thủy. Sách nói một hành «quá vượng hay quá suy» thì dễ bệnh ở tạng phủ ứng với hành ấy (tr. 27); sách không cho mốc bao nhiêu độ là «quá», nên máy chỉ nêu hai hành đứng đầu và đứng cuối."
+   "excess_vuot_nguong": [
+    "thổ"
+   ],
+   "deficient_duoi_nguong": [
+    "thủy"
+   ],
+   "narrative": "Số độ từng hành theo phép chấm điểm (tr. 331–355): mộc 83, hỏa 21, thổ 84, kim 18, thủy 3. Nhiều nhất là thổ (40%), ít nhất là thủy (1%). Sách nói một hành «quá vượng hay quá suy» thì dễ bệnh ở tạng phủ ứng với hành ấy (tr. 27); sách không cho mốc số cố định, nên máy dùng quy ước thực nghiệm >=30% (quá vượng) và <=10% (quá suy)."
   },
   "tang_phu_warnings": [
    {
