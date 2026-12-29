@@ -1322,3 +1322,28 @@ onBeforeUnmount(() => {
 .hoi-tu-entry-btn:hover { filter: brightness(1.05); }
 .hoi-tu-entry-btn:focus-visible { outline: 2px solid var(--read-han); outline-offset: 2px; }
 </style>
+
+<style>
+@media print {
+  body:has(.ht-shell),
+  .app-shell:has(.ht-shell),
+  .app-shell:has(.ht-shell) .workspace,
+  .app-shell:has(.ht-shell) .workspace-editorial {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #1c1611 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+  .app-shell:has(.ht-shell) .topbar-v2,
+  .app-shell:has(.ht-shell) .main-tabs,
+  .app-shell:has(.ht-shell) .url-birth-banner,
+  .app-shell:has(.ht-shell) .hoi-tu-entry-strip,
+  .app-shell:has(.ht-shell) .rc-root,
+  .app-shell:has(.ht-shell) .hermes-fab,
+  .app-shell:has(.ht-shell) .hermes-overlay {
+    display: none !important;
+  }
+}
+</style>

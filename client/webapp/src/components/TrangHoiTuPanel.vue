@@ -8,7 +8,7 @@
  *   - Chống tràn mobile 360–390px, focus-visible rõ ràng, @media print 1 trang A4 sạch
  *   - Đồng bộ đồng hồ nơi sinh 1943–1975 qua lib/dongHo.js (ADR-0040)
  */
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import {
   BookOpen,
   CalendarCheck,
@@ -21,7 +21,6 @@ import {
   XCircle,
 } from "lucide-vue-next";
 import ActivePersonBar from "./ActivePersonBar.vue";
-import GioDongHo from "./GioDongHo.vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { isAuthenticated, sessionToken } from "../stores/authStore.js";
 import { muiCua } from "../lib/dongHo.js";
@@ -87,12 +86,16 @@ const ziConvention = ref("auto");
 const selectedFacet = ref("all");
 const queryTopic = ref("");
 const facingDeg = ref("");
+const facingWarning = ref("");
 const loading = ref(false);
 const errorMsg = ref("");
+const unavailableMsg = ref("");
 const report = ref(null);
+const lastSnapshot = ref(null);
 const openCitations = ref({});
 const feedbackMap = ref({});
 const feedbackStatus = ref({});
+const feedbackSaving = ref({});
 const savedList = ref([]);
 
 const personKey = computed(() => activePerson.value?.person_key || activePerson.value?.id || "self");
@@ -119,7 +122,25 @@ const selectedZi = computed(() => {
   return report.value?.active_convention?.selected || "early";
 });
 
-const cleanNote = (txt) => String(txt || "").replaceAll("早/晚子", "Tý sớm / Tý muộn");
+const cleanNote = (txt) => String(txt || "")
+  .replace(/早\s*\/\s*晚子/g, "Tý sớm / Tý muộn")
+  .replace(/早子/g, "Tý sớm")
+  .replace(/晚子/g, "Tý muộn");
+
+function formatApiError(errBody, status) {
+  const detail = errBody?.detail;
+  if (typeof detail === "string" && detail.trim()) return cleanNote(detail);
+  if (Array.isArray(detail) && detail.length) {
+    const msgs = detail.map((item) => {
+      if (typeof item === "string") return item;
+      const loc = Array.isArray(item?.loc) ? item.loc.filter((x) => x !== "body").join(".") : "";
+      return loc ? `${loc}: ${item?.msg || "giá trị không hợp lệ"}` : (item?.msg || "giá trị không hợp lệ");
+    });
+    return `Dữ liệu gửi lên chưa hợp lệ (${msgs.join("; ")}).`;
+  }
+  if (typeof errBody?.reason === "string" && errBody.reason.trim()) return cleanNote(errBody.reason);
+  return `Chưa dựng được Trang Hội Tụ (mã ${status}).`;
+}
 
 const includedSchools = computed(() => report.value?.overview?.schools_included || []);
 
@@ -233,29 +254,46 @@ function printOnePage() {
 }
 
 let reqSeq = 0;
+let feedbackRunSeq = 0;
+const feedbackSeq = {};
+
 async function loadConvergence() {
   const seq = ++reqSeq;
   if (!hasBirth.value) {
     report.value = null;
+    lastSnapshot.value = null;
     errorMsg.value = "";
+    unavailableMsg.value = "";
+    facingWarning.value = "";
     savedList.value = [];
     return;
   }
   loading.value = true;
   errorMsg.value = "";
+  unavailableMsg.value = "";
+  facingWarning.value = "";
   const rawDeg = String(facingDeg.value ?? "").trim();
   const parsedDeg = rawDeg === "" ? null : Number(rawDeg);
-  const validDeg = parsedDeg != null && Number.isFinite(parsedDeg) && parsedDeg >= 0 && parsedDeg < 360
-    ? parsedDeg
-    : null;
+  let validDeg = null;
+  if (rawDeg !== "") {
+    if (parsedDeg != null && Number.isFinite(parsedDeg) && parsedDeg >= 0 && parsedDeg < 360) {
+      validDeg = parsedDeg;
+    } else {
+      facingWarning.value = "Hướng cửa hợp lệ từ 0 đến 359°; tạm bỏ qua giá trị vừa nhập.";
+    }
+  }
 
+  const reqTopic = queryTopic.value.trim() || null;
+  const reqZi = ziConvention.value;
+  const reqPersonKey = personKey.value;
   const payload = {
     birth_datetime_local: birthDatetime.value,
     gender: gender.value,
     timezone: timezone.value,
+    // Chỉ dùng tính Thần Số trong bộ nhớ RAM (Zero-PII, máy chủ không ghi tên thật).
     display_name: personName.value,
-    zi_convention: ziConvention.value,
-    query_topic: queryTopic.value.trim() || null,
+    zi_convention: reqZi,
+    query_topic: reqTopic,
     facing_deg: validDeg,
   };
   if (activePerson.value?.birth_province) payload.birth_province = activePerson.value.birth_province;
@@ -270,20 +308,39 @@ async function loadConvergence() {
       body: JSON.stringify(payload),
     });
     if (seq !== reqSeq) return;
+    if (r.status === 503) {
+      const errBody = await r.json().catch(() => ({}));
+      report.value = null;
+      lastSnapshot.value = null;
+      unavailableMsg.value = cleanNote(
+        errBody?.detail
+          || "Trang Hội Tụ 12 môn đang hoàn tất đợt kiểm định phản biện trước khi mở chính thức. Bạn vẫn có thể xem từng môn ở menu Trường phái."
+      );
+      return;
+    }
     if (!r.ok) {
       const errBody = await r.json().catch(() => ({}));
       report.value = null;
-      errorMsg.value = errBody.detail || errBody.reason || `Chưa dựng được Trang Hội Tụ (mã ${r.status}).`;
+      lastSnapshot.value = null;
+      errorMsg.value = formatApiError(errBody, r.status);
       return;
     }
     const d = await r.json();
     if (seq !== reqSeq) return;
     report.value = d;
+    lastSnapshot.value = {
+      person_key: reqPersonKey,
+      zi_convention: reqZi,
+      query_topic: reqTopic || "",
+      concordance_pct: d?.overview?.concordance_pct ?? null,
+      snapshot_digest: d?.snapshot_digest || "",
+    };
     savedList.value = Array.isArray(d.ung_nghiem_saved) ? d.ung_nghiem_saved : [];
     openCitations.value = {};
   } catch (e) {
     if (seq !== reqSeq) return;
     report.value = null;
+    lastSnapshot.value = null;
     errorMsg.value = e?.message || "Không kết nối được máy chủ.";
   } finally {
     if (seq === reqSeq) loading.value = false;
@@ -291,12 +348,26 @@ async function loadConvergence() {
 }
 
 async function sendFeedback(domainId, outcome) {
-  feedbackMap.value = { ...feedbackMap.value, [domainId]: outcome };
+  if (feedbackSaving.value[domainId]) return;
   if (!isAuthenticated.value) {
     feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "login" };
     return;
   }
+  const snap = lastSnapshot.value || {
+    person_key: personKey.value,
+    zi_convention: ziConvention.value,
+    query_topic: "",
+    concordance_pct: report.value?.overview?.concordance_pct ?? null,
+    snapshot_digest: report.value?.snapshot_digest || "",
+  };
+  const snapPerson = snap.person_key;
+  const runId = ++feedbackRunSeq;
+  feedbackSeq[domainId] = runId;
+  const prevOutcome = feedbackMap.value[domainId];
+  feedbackMap.value = { ...feedbackMap.value, [domainId]: outcome };
+  feedbackSaving.value = { ...feedbackSaving.value, [domainId]: true };
   feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "saving" };
+
   try {
     const r = await fetch("/api/cross-paradigm/trang-hoi-tu/ung-nghiem", {
       method: "POST",
@@ -305,25 +376,43 @@ async function sendFeedback(domainId, outcome) {
       body: JSON.stringify({
         outcome,
         domain: domainId,
-        person_key: personKey.value,
-        zi_convention: ziConvention.value,
-        query_topic: queryTopic.value.trim().slice(0, 300),
-        concordance_pct: report.value?.overview?.concordance_pct ?? null,
-        snapshot_digest: report.value?.snapshot_digest || "",
+        person_key: snapPerson,
+        zi_convention: snap.zi_convention,
+        query_topic: String(snap.query_topic || "").slice(0, 300),
+        concordance_pct: snap.concordance_pct,
+        snapshot_digest: snap.snapshot_digest,
         note: "",
       }),
     });
+    if (feedbackSeq[domainId] !== runId || personKey.value !== snapPerson) return;
     if (r.ok) {
       const d = await r.json().catch(() => ({}));
       if (d?.saved) savedList.value = [d.saved, ...savedList.value].slice(0, 12);
       feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "saved" };
     } else if (r.status === 401 || r.status === 403) {
+      const nextMap = { ...feedbackMap.value };
+      if (prevOutcome) nextMap[domainId] = prevOutcome;
+      else delete nextMap[domainId];
+      feedbackMap.value = nextMap;
       feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "login" };
     } else {
+      const nextMap = { ...feedbackMap.value };
+      if (prevOutcome) nextMap[domainId] = prevOutcome;
+      else delete nextMap[domainId];
+      feedbackMap.value = nextMap;
       feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "error" };
     }
   } catch {
+    if (feedbackSeq[domainId] !== runId || personKey.value !== snapPerson) return;
+    const nextMap = { ...feedbackMap.value };
+    if (prevOutcome) nextMap[domainId] = prevOutcome;
+    else delete nextMap[domainId];
+    feedbackMap.value = nextMap;
     feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "error" };
+  } finally {
+    if (feedbackSeq[domainId] === runId) {
+      feedbackSaving.value = { ...feedbackSaving.value, [domainId]: false };
+    }
   }
 }
 
@@ -345,15 +434,45 @@ function formatTimestampVi(iso) {
   return d || String(iso || "").slice(0, 10);
 }
 
-watch([activePerson, ziConvention], () => {
-  feedbackMap.value = {};
-  feedbackStatus.value = {};
+let lastPersonSig = "";
+watch([personKey, birthDatetime, gender, timezone, ziConvention], ([pk, bd, gd]) => {
+  const pSig = `${pk}|${bd}|${gd}`;
+  if (lastPersonSig && pSig !== lastPersonSig) {
+    lastPersonSig = pSig;
+    savedList.value = [];
+    feedbackMap.value = {};
+    feedbackStatus.value = {};
+    feedbackSaving.value = {};
+    feedbackRunSeq += 1;
+    if (ziConvention.value !== "auto") {
+      ziConvention.value = "auto";
+      return;
+    }
+  } else {
+    lastPersonSig = pSig;
+    feedbackMap.value = {};
+    feedbackStatus.value = {};
+    feedbackSaving.value = {};
+    feedbackRunSeq += 1;
+  }
   if (hasBirth.value) loadConvergence();
-  else report.value = null;
+  else {
+    report.value = null;
+    lastSnapshot.value = null;
+    savedList.value = [];
+    unavailableMsg.value = "";
+    errorMsg.value = "";
+  }
 });
 
 onMounted(() => {
+  lastPersonSig = `${personKey.value}|${birthDatetime.value}|${gender.value}`;
   if (hasBirth.value) loadConvergence();
+});
+
+onBeforeUnmount(() => {
+  reqSeq += 1;
+  feedbackRunSeq += 1;
 });
 </script>
 
@@ -387,7 +506,6 @@ onMounted(() => {
 
     <div class="no-print ht-controls-panel">
       <ActivePersonBar />
-      <GioDongHo v-if="hasBirth" :sinh="birthDatetime" chi-nho />
 
       <div class="ht-control-grid">
         <label class="ht-field ht-field-wide">
@@ -456,26 +574,27 @@ onMounted(() => {
           </button>
         </div>
 
-        <div class="ht-facet-chips" role="tablist" aria-label="Lọc theo 5 mặt đời sống">
+        <div class="ht-facet-chips" role="group" aria-label="Lọc theo 5 mặt đời sống">
           <button
             v-for="opt in FACET_OPTIONS"
             :key="opt.id"
             type="button"
-            role="tab"
             class="ht-facet-chip"
             :class="{ active: selectedFacet === opt.id }"
-            :aria-selected="selectedFacet === opt.id"
+            :aria-pressed="selectedFacet === opt.id"
             @click="selectedFacet = opt.id"
           >
             {{ opt.label }}
           </button>
         </div>
       </div>
+      <p v-if="facingWarning" class="ht-facing-warn" role="status">{{ facingWarning }}</p>
     </div>
 
     <p v-if="!hasBirth" class="ht-empty">
       Chưa có ngày giờ sinh — hãy chọn hoặc thêm hồ sơ ở mục <strong>Hồ sơ</strong> để dựng Trang Hội Tụ 12 môn.
     </p>
+    <p v-else-if="unavailableMsg" class="ht-pending-gate" role="status">{{ unavailableMsg }}</p>
     <p v-else-if="errorMsg" class="ht-error" role="alert">{{ errorMsg }}</p>
     <p v-else-if="loading && !report" class="ht-loading" role="status">
       Đang đối chiếu liên môn và trích cổ tịch Tháp 12 Tầng…
@@ -509,7 +628,7 @@ onMounted(() => {
         </div>
 
         <p v-if="report.overview?.dominant_tempo_vi" class="ht-tempo-line">
-          {{ report.overview.dominant_tempo_vi }}
+          {{ cleanNote(report.overview.dominant_tempo_vi) }}
         </p>
 
         <div class="ht-axes-grid">
@@ -584,7 +703,7 @@ onMounted(() => {
               </button>
             </div>
 
-            <p class="ht-facet-summary">{{ dom.summary_vi }}</p>
+            <p class="ht-facet-summary">{{ cleanNote(dom.summary_vi) }}</p>
 
             <div v-if="(dom.citations || []).length" class="ht-cite-wrap">
               <button
@@ -603,7 +722,7 @@ onMounted(() => {
                   :key="`${dom.id}-c-${c.card_id || ci}`"
                   class="ht-cite-item"
                 >
-                  <p v-if="c.statement_vi" class="ht-cite-vi">{{ c.statement_vi }}</p>
+                  <p v-if="c.statement_vi" class="ht-cite-vi">{{ cleanNote(c.statement_vi) }}</p>
                   <footer class="ht-cite-src">
                     <span>{{ schoolLabel(c.school) }}</span>
                     <span v-if="c.epistemic_tier"> · {{ tierText(c.epistemic_tier) }}</span>
@@ -620,6 +739,7 @@ onMounted(() => {
               <button
                 type="button"
                 class="ht-fb-btn"
+                :disabled="Boolean(feedbackSaving[dom.id])"
                 :class="{ active: feedbackMap[dom.id] === 'dung' }"
                 :aria-pressed="feedbackMap[dom.id] === 'dung'"
                 @click="sendFeedback(dom.id, 'dung')"
@@ -630,6 +750,7 @@ onMounted(() => {
               <button
                 type="button"
                 class="ht-fb-btn"
+                :disabled="Boolean(feedbackSaving[dom.id])"
                 :class="{ active: feedbackMap[dom.id] === 'dang_theo_doi' }"
                 :aria-pressed="feedbackMap[dom.id] === 'dang_theo_doi'"
                 @click="sendFeedback(dom.id, 'dang_theo_doi')"
@@ -640,6 +761,7 @@ onMounted(() => {
               <button
                 type="button"
                 class="ht-fb-btn"
+                :disabled="Boolean(feedbackSaving[dom.id])"
                 :class="{ active: feedbackMap[dom.id] === 'chua_khop' }"
                 :aria-pressed="feedbackMap[dom.id] === 'chua_khop'"
                 @click="sendFeedback(dom.id, 'chua_khop')"
@@ -667,7 +789,7 @@ onMounted(() => {
           <ul v-if="(report.divergences || []).length" class="ht-arb-list">
             <li v-for="(it, idx) in report.divergences" :key="`arb-${idx}`" class="ht-arb-item">
               <div class="ht-arb-topic">
-                <strong>{{ it.chu_de }}</strong>
+                <strong>{{ cleanNote(it.chu_de) }}</strong>
               </div>
               <div class="ht-arb-pair">
                 <span>{{ cleanNote(it.goc_nhin_a) }}</span>
@@ -902,6 +1024,21 @@ onMounted(() => {
 .ht-empty,
 .ht-loading,
 .ht-muted { color: var(--read-text-dim); font-size: 0.9rem; margin: 0; }
+.ht-facing-warn {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--read-han);
+}
+.ht-pending-gate {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-cite-bg);
+  color: var(--read-text);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
 .ht-error {
   color: var(--read-vermilion-text);
   background: var(--read-vermilion-soft);
@@ -1108,7 +1245,17 @@ onMounted(() => {
   color: var(--read-jade-soft);
   font-weight: 600;
 }
+.ht-fb-btn:disabled { opacity: 0.6; cursor: wait; }
 .ht-fb-status { font-size: 0.72rem; color: var(--read-jade-soft); }
+@media (max-width: 560px) {
+  .ht-zi-btn,
+  .ht-facet-chip,
+  .ht-fb-btn,
+  .ht-school-badge {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+}
 .ht-bottom-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1242,6 +1389,11 @@ onMounted(() => {
     box-shadow: none !important;
   }
   .ht-cite-box { display: block !important; }
+  .ht-cite-item { margin-bottom: 4px !important; }
+  .ht-gauge-track { stroke: #d8cfc0 !important; }
+  .ht-gauge-t_0 { stroke: #6e4f12 !important; }
+  .ht-gauge-t_query { stroke: #1f5946 !important; }
+  .ht-gauge-t_now { stroke: #8f2516 !important; }
   .ht-axes-grid,
   .ht-days-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   .ht-facets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }

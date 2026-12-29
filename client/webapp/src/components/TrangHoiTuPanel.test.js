@@ -213,3 +213,71 @@ it("chuyển Song Lá Dạ Tý (early <-> late), lọc mặt đời sống và g
   expect(fbCall?.[1]?.domain).toBe("su_nghiep");
   expect(host.textContent).toContain("Đã lưu dấu ấn ứng nghiệm");
 });
+
+it("reset ziConvention về auto khi đổi hồ sơ 23:30 -> ban ngày và tự tải lại khi đổi múi giờ", async () => {
+  await mountPanel();
+  host.querySelectorAll(".ht-zi-btn")[1].click();
+  await flush();
+  expect(calls.filter(([u]) => u === "/api/cross-paradigm/trang-hoi-tu").at(-1)?.[1]?.zi_convention).toBe("late");
+
+  const prevCount = calls.length;
+  mockPerson.current.value = { person_key: "day1", display_name: "Ca sáng", birth_datetime_local: "1990-05-10T09:30:00", gender: "nữ", timezone: "Asia/Ho_Chi_Minh" };
+  await flush();
+  const afterSwitch = calls.slice(prevCount).filter(([u]) => u === "/api/cross-paradigm/trang-hoi-tu");
+  expect(afterSwitch.length).toBe(1);
+  expect(afterSwitch[0][1].zi_convention).toBe("auto");
+
+  // Đổi timezone (đồng hồ 1943–1975) tự gọi lại API
+  const beforeTz = calls.length;
+  mockPerson.current.value = { ...mockPerson.current.value, timezone: "Etc/GMT-8" };
+  await flush();
+  const afterTz = calls.slice(beforeTz).filter(([u]) => u === "/api/cross-paradigm/trang-hoi-tu");
+  expect(afterTz.length).toBe(1);
+  expect(afterTz[0][1].timezone).toBe("Etc/GMT-8");
+});
+
+it("xử lý chuẩn 503 (cầu dao kiểm định), 422 mảng, cảnh báo hướng cửa và hoàn tác lỗi 403 khi gửi dấu ấn", async () => {
+  // 1) 503 khi cầu dao YI_TRANG_HOI_TU_API_ENABLED đang OFF
+  vi.stubGlobal("fetch", vi.fn(() => tra({ detail: "Đang chạy kiểm định phản biện trước khi mở chính thức." }, false, 503)));
+  await mountPanel();
+  expect(host.querySelector(".ht-pending-gate")).not.toBeNull();
+  expect(host.textContent).toContain("Đang chạy kiểm định phản biện");
+  app.unmount();
+  host.remove();
+
+  // 2) 422 dạng mảng Pydantic
+  vi.stubGlobal("fetch", vi.fn(() => tra({ detail: [{ loc: ["body", "facing_deg"], msg: "phải nhỏ hơn 360" }] }, false, 422)));
+  await mountPanel();
+  expect(host.querySelector(".ht-error").textContent).toContain("facing_deg: phải nhỏ hơn 360");
+  app.unmount();
+  host.remove();
+
+  // 3) Hướng cửa sai + guest không gọi POST /ung-nghiem + 403 rollback class .active
+  mockAuth.current.value = false;
+  vi.stubGlobal("fetch", vi.fn((url, opts) => {
+    calls.push([String(url), opts?.body ? JSON.parse(opts.body) : null]);
+    if (String(url).includes("/ung-nghiem")) return tra({ detail: "Cần đăng nhập" }, false, 403);
+    return tra(MOCK_REPORT);
+  }));
+  await mountPanel();
+  const degInput = host.querySelector(".ht-input-deg");
+  degInput.value = "400";
+  degInput.dispatchEvent(new Event("input"));
+  host.querySelector(".ht-run-btn").click();
+  await flush();
+  expect(host.querySelector(".ht-facing-warn")).not.toBeNull();
+
+  // Guest bấm phản hồi -> không gọi POST
+  const beforeFb = calls.filter(([u]) => u.includes("/ung-nghiem")).length;
+  host.querySelectorAll(".ht-fb-btn")[0].click();
+  await flush();
+  expect(calls.filter(([u]) => u.includes("/ung-nghiem")).length).toBe(beforeFb);
+  expect(host.textContent).toContain("Đăng nhập để lưu dài hạn");
+
+  // Đã đăng nhập nhưng server trả 403 -> hoàn tác trạng thái active
+  mockAuth.current.value = true;
+  host.querySelectorAll(".ht-fb-btn")[0].click();
+  await flush();
+  expect(host.querySelectorAll(".ht-fb-btn")[0].classList.contains("active")).toBe(false);
+  expect(host.textContent).toContain("Đăng nhập để lưu dài hạn");
+});

@@ -22,7 +22,7 @@
 - [x] **Mốc 2–6 (`#170..#191`):** `135/135` Kim Cương, `197` thẻ, `560` từ điển, PDF disk-cache `0,62s`, `khong-gio-sinh`, đại tu UX Tống Bản (`9/9` ĐẠT).
 
 ## 🔄 Đang làm — Mốc hiện tại
-- [ ] **Trang Hội Tụ 12 môn (lệnh CEO 30/12):** dựng `TrangHoiTuPanel.vue` (vị trí #1 nhóm `Luận giải`, 5 khối + Song Lá Dạ Tý + in PDF 1 trang A4 + Dấu Ấn Ứng Nghiệm) ở `agy/trang-hoi-tu-ui`; đón PR động cơ từ `yi-bat-tu` → kiểm toán `oz-pr-auditor` → nối `api/main.py` & cổng → deploy live `https://kinhdich.online` → **Ca 300**.
+- [ ] **Trang Hội Tụ 12 môn (lệnh CEO 30/12):** dựng `TrangHoiTuPanel.vue` (`#214`, vị trí #1 nhóm `Luận giải`, 5 khối + Song Lá Dạ Tý + in PDF 1 trang A4 + Dấu Ấn Ứng Nghiệm); đón PR động cơ `yi-bat-tu` + lô chạy trước & phản biện 4 lớp `yi-tu-vi` → khóa cờ **`YI_TRANG_HOI_TU_API_ENABLED` (mặc định OFF)** → sao lưu nóng & chạy `--strict-gate` cho 100% user đã đăng ký → `oz/oz-kiem-dinh` chấm chéo báo cáo ẩn danh → **chỉ bật cờ `=1` khi đạt 100% `GATE_PASSED`** & nghiệm thu **Ca 300**.
 
 ## ✅ Đã gộp `v5` & QA Ca 299 (`#203..#213`, `main @ 3799f4504` live)
 - [x] **#210..#213 (`3799f4504` live):** đấu nối 3 router (+17 route), 4 tab mới, sửa 6 tỉnh chữ `Đ`, `P1-01`/`P2-02`, cổng `254` tệp; `SongLaGioTyCard` ép `early_zi=True/False`; `KyMonPanel` theo hồ sơ & Báo cáo Bát Tự 10 mục; thẻ tiếng Việt `ThietBanPanel`, ô chọn tối `16×16`, chống tràn `390px` `YiDiepPanel`, sửa `"quan sát"`.
