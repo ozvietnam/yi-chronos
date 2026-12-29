@@ -170,6 +170,23 @@ LUC_DAM: dict[str, dict] = {
 }
 
 
+# Thứ tự 6 khí đối ứng theo Tố Vấn (Thiên Nguyên Kỷ Đại Luận):
+# Tý–Ngọ ↔ Mão–Dậu, Sửu–Mùi ↔ Thìn–Tuất, Dần–Thân ↔ Tỵ–Hợi (+3 mod 6; và +6 mod 12 cùng cặp Tư Thiên).
+_YANG_STEMS = {"Giáp", "Bính", "Mậu", "Canh", "Nhâm"}
+_CHI_ORDER = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
+
+
+def phan_loai_van_khi_nam(can_nam: str, chi_nam: str) -> dict:
+    """Tính Thái Quá / Bất Cập theo âm dương Thiên Can và cặp Tư Thiên ↔ Tại Tuyền theo Địa Chi."""
+    thai_qua_bat_cap = "Thái Quá" if can_nam in _YANG_STEMS else ("Bất Cập" if can_nam in NGU_VAN else "")
+    if chi_nam not in _CHI_ORDER:
+        return {"thai_qua_bat_cap": thai_qua_bat_cap, "tu_thien": "", "tai_tuyen": ""}
+    bi = _CHI_ORDER.index(chi_nam)
+    tu_thien = LUC_KHI[chi_nam]["name"]
+    tai_tuyen = LUC_KHI[_CHI_ORDER[(bi + 3) % 12]]["name"]
+    return {"thai_qua_bat_cap": thai_qua_bat_cap, "tu_thien": tu_thien, "tai_tuyen": tai_tuyen}
+
+
 @dataclass
 class NguVanLucKhiResult:
     """Kết quả Vận Khí năm."""
@@ -184,6 +201,9 @@ class NguVanLucKhiResult:
     luc_dam_canh_bao: list[dict] # 6 tà khí cảnh báo theo năm + chân dung sức khỏe
     paradigm_y_nghia: str
     cross_dm_element: str        # Quan hệ Vận-Khí năm với Day Master
+    thai_qua_bat_cap: str = ""   # Thái Quá (can dương) / Bất Cập (can âm)
+    tu_thien: str = ""           # Khí Tư Thiên (nửa đầu năm)
+    tai_tuyen: str = ""          # Khí Tại Tuyền (nửa cuối năm, đối ứng Lục Khí)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -246,6 +266,7 @@ def compute_ngu_van_luc_khi(can_nam: str, chi_nam: str, year: int,
         f"LỤC KHÍ: chi năm {chi_nam} → khí trời = **{luc_khi_name}**."
     )
 
+    vk_meta = phan_loai_van_khi_nam(can_nam, chi_nam)
     return NguVanLucKhiResult(
         year=year,
         can_nam=can_nam,
@@ -257,6 +278,9 @@ def compute_ngu_van_luc_khi(can_nam: str, chi_nam: str, year: int,
         luc_dam_canh_bao=canh_bao,
         paradigm_y_nghia=paradigm,
         cross_dm_element=cross,
+        thai_qua_bat_cap=vk_meta["thai_qua_bat_cap"],
+        tu_thien=vk_meta["tu_thien"],
+        tai_tuyen=vk_meta["tai_tuyen"],
     )
 
 

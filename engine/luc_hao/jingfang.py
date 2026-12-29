@@ -214,31 +214,13 @@ _GENERATES = {"mộc": "hỏa", "hỏa": "thổ", "thổ": "kim", "kim": "thủy
 _CONTROLS = {"mộc": "thổ", "thổ": "thủy", "thủy": "hỏa", "hỏa": "kim", "kim": "mộc"}
 
 
-def luc_than_of(yao_element: str, palace_element: str) -> str:
-    """Return one of {Huynh Đệ, Tử Tôn, Phụ Mẫu, Thê Tài, Quan Quỷ}."""
-    if yao_element == palace_element:
-        return "Huynh Đệ"
-    # NOTE: Lục thân classical comparison is yao vs palace (TA reference = palace).
-    if _GENERATES.get(yao_element) == palace_element:
-        return "Tử Tôn"         # yao 生 palace → yao là con, palace là mẹ (wait check)
-    if _GENERATES.get(palace_element) == yao_element:
-        return "Phụ Mẫu"        # palace 生 yao → palace là mẹ → yao là Phụ Mẫu? wait
-    if _CONTROLS.get(yao_element) == palace_element:
-        return "Thê Tài"        # yao 尅 palace → yao là Thê Tài (vợ - bị TA chinh phục)
-    if _CONTROLS.get(palace_element) == yao_element:
-        return "Quan Quỷ"       # palace 尅 yao
-    raise ValueError(f"Cannot classify lục thân: yao={yao_element}, palace={palace_element}")
-
-
-# Correction: in standard 京房 Lục thân convention with palace = TA reference:
+# Standard 京房 Lục thân convention with palace = TA reference:
 #   - yao 生 palace = "yao nuôi palace" → yao = Phụ Mẫu (parent of palace)
 #   - palace 生 yao = "palace sinh yao" → yao = Tử Tôn (child of palace)
 #   - yao 尅 palace = "yao khắc palace" → yao = Quan Quỷ (oppresses TA)
 #   - palace 尅 yao = "palace khắc yao" → yao = Thê Tài (TA conquers)
-#
-# Fix below — replaces the function with the correct mapping.
 
-def luc_than_of(yao_element: str, palace_element: str) -> str:  # noqa: F811
+def luc_than_of(yao_element: str, palace_element: str) -> str:
     """Classify the yáo's relation to TA (= palace element)."""
     if yao_element == palace_element:
         return "Huynh Đệ"

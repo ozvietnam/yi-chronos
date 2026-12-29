@@ -141,3 +141,24 @@ VOID_BRANCHES_BY_DAY_STEM = {
     "Nhâm": ("Dần", "Mão"),
     "Quý": ("Dần", "Mão"),
 }
+
+_STEM_INDEX = {
+    "Giáp": 0, "Ất": 1, "Bính": 2, "Đinh": 3, "Mậu": 4,
+    "Kỷ": 5, "Canh": 6, "Tân": 7, "Nhâm": 8, "Quý": 9,
+}
+
+
+def void_branches_for_day_pillar(day_stem: str, day_branch: str) -> tuple[str, str]:
+    """Tuần Không (旬空 / 空亡) đúng chuẩn 60 Hoa Giáp theo 6 tuần Giáp.
+
+    Mỗi tuần 10 ngày thiếu đúng 2 Địa Chi: `(chi_dau_tuan + 10) % 12` và `(chi_dau_tuan + 11) % 12`
+    với `chi_dau_tuan = (chi_idx - can_idx) % 12`.
+    (Bảng cũ chỉ tra theo Thiên Can nên chỉ khớp 10/60 ngày và thiếu hẳn Tuần Không Tý–Sửu.)
+    """
+    if day_stem not in _STEM_INDEX or day_branch not in EARTHLY_BRANCHES:
+        return VOID_BRANCHES_BY_DAY_STEM.get(day_stem, ())
+    xun_head_branch = (EARTHLY_BRANCHES.index(day_branch) - _STEM_INDEX[day_stem]) % 12
+    return (
+        EARTHLY_BRANCHES[(xun_head_branch + 10) % 12],
+        EARTHLY_BRANCHES[(xun_head_branch + 11) % 12],
+    )

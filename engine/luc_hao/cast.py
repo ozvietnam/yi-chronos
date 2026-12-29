@@ -19,7 +19,7 @@ from .constants import (
     BRANCH_ELEMENT,
     CLASH_BRANCH,
     TIMING_FUNNEL_MATRIX_V2,
-    VOID_BRANCHES_BY_DAY_STEM,
+    void_branches_for_day_pillar,
 )
 from .jingfang import build_jingfang_scaffold
 from .mai_hoa_env import _mai_hoa_environment
@@ -110,7 +110,7 @@ def cast_luc_hao(
     the_info = next(line for line in lines if line["line_position"] == the_line)
     ung_info = next(line for line in lines if line["line_position"] == ung_line)
 
-    tuan_khong_set = VOID_BRANCHES_BY_DAY_STEM.get(day_stem, ())
+    tuan_khong_set = void_branches_for_day_pillar(day_stem, day_branch)
     for line in lines:
         line["is_tuan_khong"] = line["branch"] in tuan_khong_set
         line["is_month_break"] = CLASH_BRANCH.get(line["branch"]) == month_branch

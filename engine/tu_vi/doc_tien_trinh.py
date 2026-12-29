@@ -139,7 +139,8 @@ def doc_la_so_tien_trinh(birth_datetime_local: str, gender: str,
 
     Trả: {meta, tien_trinh:[phuc_duc, phu_mau, dien_trach, menh], moi_truong_summary, gap_list}
     """
-    by = birth_year or int(birth_datetime_local[:4])
+    _bstr = str(birth_datetime_local).strip()
+    by = birth_year or (int(_bstr) if (len(_bstr) == 4 and _bstr.isdigit()) else from_birth.nam_am_lich(_bstr))
     la = from_birth.cast_la_so_from_birth(birth_datetime_local=birth_datetime_local, gender=gender,
                                           province=province) if province else \
          from_birth.cast_la_so_from_birth(birth_datetime_local=birth_datetime_local, gender=gender)
@@ -206,7 +207,8 @@ def doc_mot_cung(birth_datetime_local: str, gender: str, cung_name: str,
     cung_name: tên cung tiếng Việt (Mệnh, Phúc Đức, Tài Bạch, ...).
     Trả: dict như doc_cung + {ok, meta} | {ok:False, error} nếu cung_name sai.
     """
-    by = birth_year or int(birth_datetime_local[:4])
+    _bstr = str(birth_datetime_local).strip()
+    by = birth_year or (int(_bstr) if (len(_bstr) == 4 and _bstr.isdigit()) else from_birth.nam_am_lich(_bstr))
     la = from_birth.cast_la_so_from_birth(birth_datetime_local=birth_datetime_local,
                                           gender=gender, province=province) if province else \
          from_birth.cast_la_so_from_birth(birth_datetime_local=birth_datetime_local, gender=gender)

@@ -1002,19 +1002,23 @@ QUY TẮC:
 """
 
 
-def _compute_luu_nien_years(person, num_years: int = 10) -> list[dict]:
-    """Compute can-chi + lưu Thái Tuế (cung trên lá số) cho N năm tới."""
-    from core.chronos import calculate_chronos_state
+def _compute_luu_nien_years(person, num_years: int = 10, current_year: int | None = None) -> list[dict]:
+    """Compute can-chi + lưu Thái Tuế (cung trên lá số) cho N năm tới (tuổi mụ âm lịch, không fallback 1988)."""
     from datetime import datetime
-    try:
-        born = datetime.fromisoformat(person.birth_datetime_local)
-        born_year = born.year
-    except Exception:
-        born_year = 1988
-    current_year = datetime.now().year
+    from engine.tu_vi.from_birth import nam_am_lich, nam_am_lich_hien_tai
+
+    bstr = str(getattr(person, "birth_datetime_local", "") or "").strip()
+    tz = getattr(person, "timezone", None)
+    if len(bstr) == 4 and bstr.isdigit():
+        born_year: int | None = int(bstr)
+    elif bstr:
+        born_year = nam_am_lich(bstr, tz)
+    else:
+        born_year = None
+    start_year = int(current_year) if current_year is not None else nam_am_lich_hien_tai()
     years = []
     for offset in range(num_years):
-        year = current_year + offset
+        year = start_year + offset
         # Can-chi của NĂM đó. Trước đây lấy chronos tại 1/1 dương → còn trước Tết nên ra
         # can-chi của năm TRƯỚC (2026 bị ghi Ất Tỵ thay vì Bính Ngọ) → cả 10 năm lệch một năm.
         try:
@@ -1022,7 +1026,7 @@ def _compute_luu_nien_years(person, num_years: int = 10) -> list[dict]:
             can, chi = year_to_ganzhi(year)
         except Exception:
             can, chi = "?", "?"
-        age = year - born_year
+        age = (year - born_year + 1) if born_year is not None else None
         years.append({
             "year": year,
             "can": can,

@@ -69,8 +69,10 @@ def build_personal_vector(profile: BirthProfile) -> dict[str, object]:
 
 
 def generate_milestone_prompts(profile: BirthProfile) -> list[dict[str, object]]:
+    from engine.tu_vi.from_birth import nam_am_lich
     state = calculate_chronos_state(profile.birth_datetime_local, profile.timezone)
-    birth_year = int(profile.birth_datetime_local[:4])
+    _bstr = str(profile.birth_datetime_local).strip()
+    birth_year = int(_bstr) if (len(_bstr) == 4 and _bstr.isdigit()) else nam_am_lich(_bstr, profile.timezone)
     domains = ("sức khỏe", "công việc", "quan hệ")
     labels = {
         "sức khỏe": "sức khỏe / áp lực thân thể",

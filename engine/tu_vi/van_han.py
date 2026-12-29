@@ -847,8 +847,10 @@ def _wire_layers(la_so: dict, birth, blk: dict, tang: str, kw: dict, *, with_rul
     blk["nguyen_cuc_can"] = la_so.get("year_stem")   # can nguyên cục (arc cộng hưởng đại vận)
     if tang in ("luu_nien", "luu_nguyet", "tuan", "luu_nhat"):
         try:
-            byear = int(str(birth)[:4])
-            yr = int(str(blk.get("solar", ""))[:4]) if tang == "luu_nhat" else int(kw.get("year"))
+            from engine.tu_vi.from_birth import nam_am_lich
+            _bstr = str(birth).strip()
+            byear = int(_bstr) if (len(_bstr) == 4 and _bstr.isdigit()) else nam_am_lich(_bstr)
+            yr = nam_am_lich(str(blk.get("solar", ""))) if tang == "luu_nhat" else int(kw.get("year"))
             blk["bao_tram_dai_van"] = _bao_tram_dai_van(la_so, byear, yr)
         except Exception:
             blk["bao_tram_dai_van"] = None
@@ -1146,8 +1148,10 @@ def _nguon_gon(blk: dict, la: dict, la_so: dict) -> str:
 def _luan_llm(blk: dict, la_so: dict, birth: str, gender: str) -> str:
     """Lời giải cho một tầng vận, viết chỉ từ nguồn đã lọc theo lá (ADR-0028)."""
     from engine.tu_vi import bien_tap, khop_la
-    from engine.tu_vi.from_birth import tuoi_mu
+    from engine.tu_vi.from_birth import nam_am_lich, tuoi_mu
     from engine.tu_vi.la_so_input_builder import build_la_so_input
-    la = khop_la.la_tu_input(build_la_so_input(la_so, gender, birth_year=int(birth[:4]), age_mu=tuoi_mu(birth)))
+    _bstr = str(birth).strip()
+    _by = int(_bstr) if (len(_bstr) == 4 and _bstr.isdigit()) else nam_am_lich(_bstr)
+    la = khop_la.la_tu_input(build_la_so_input(la_so, gender, birth_year=_by, age_mu=tuoi_mu(birth)))
     dai = "80–140 chữ, một đoạn" if blk["tang"] in ("tuan", "luu_nhat") else "220–380 chữ, ba đoạn"
     return bien_tap.viet(_nguon_gon(blk, la, la_so), f"{_CAU_DAN[blk['tang']]} Dài {dai}.", max_tokens=2000)

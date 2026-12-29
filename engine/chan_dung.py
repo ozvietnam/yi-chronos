@@ -94,12 +94,13 @@ def _tu_vi_menh(birth_iso: str, gender: str, tz: str, tu_hoa_phai: str | None = 
         # Cách cục NAMED + đại vận HIỆN TẠI (tinh hoa: engine đã tính, surface lên)
         cach_cuc, dai_van = [], None
         try:
-            import datetime
             from engine.tu_vi import cach_cuc_sach
+            from engine.tu_vi.from_birth import nam_am_lich, tuoi_mu
             from engine.tu_vi.la_so_input_builder import build_la_so_input
-            by = int(birth_iso[:4])
-            from engine.tu_vi.from_birth import tuoi_mu
-            lsi = build_la_so_input(ls, gender, birth_year=by, age_mu=tuoi_mu(birth_iso, timezone=tz))
+            _bstr = str(birth_iso).strip()
+            by = int(_bstr) if (len(_bstr) == 4 and _bstr.isdigit()) else nam_am_lich(_bstr, tz)
+            _age_mu = None if (len(_bstr) == 4 and _bstr.isdigit()) else tuoi_mu(_bstr, timezone=tz)
+            lsi = build_la_so_input(ls, gender, birth_year=by, age_mu=_age_mu)
             # điều kiện và lời đều lấy từ chữ Hán Toàn Thư quyển 1; trước đây nghĩa tra theo tên trong bản phiên âm, hay sai
             cach_cuc = [{"ten": k["ten"], "loai": k["loai"], "dieu_kien": k["dieu_kien"], "y_nghia": cach_cuc_sach.loi_doc(k),
                          "do_hiem": cach_cuc_sach.do_hiem(k["tan_suat"])}
@@ -195,10 +196,12 @@ def _duyen(birth_iso: str, gender: str, tz: str, age: int, tu_hoa_phai: str | No
     """Đường tình duyên (Tử Vi) — chân dung nửa kia + xu hướng + cách vận hành. Deterministic."""
     try:
         from engine.tu_vi.duyen import chan_dung_nua_kia, duyen_ca_nhan
-        from engine.tu_vi.from_birth import cast_la_so_from_birth
+        from engine.tu_vi.from_birth import cast_la_so_from_birth, nam_am_lich
         from engine.tu_vi.la_so_input_builder import build_la_so_input
         ls = cast_la_so_from_birth(birth_datetime_local=birth_iso, timezone=tz, gender=gender, tu_hoa_phai=tu_hoa_phai)
-        lsi = build_la_so_input(ls, gender, birth_year=int(birth_iso[:4]))
+        _bstr = str(birth_iso).strip()
+        _by = int(_bstr) if (len(_bstr) == 4 and _bstr.isdigit()) else nam_am_lich(_bstr, tz)
+        lsi = build_la_so_input(ls, gender, birth_year=_by)
         g = "M" if (gender or "nam") in ("nam", "M", "male") else "F"
         nk = chan_dung_nua_kia(lsi)
         ca = duyen_ca_nhan(lsi, age, g)
@@ -304,9 +307,10 @@ def build_chan_dung(person: dict, phai: str | None = None) -> dict:
     tz = (person or {}).get("timezone") or "Asia/Ho_Chi_Minh"
     name = (person or {}).get("name") or "Quý khách"
     gio_thieu = _thieu_gio_sinh(birth)
-    import datetime
     try:
-        age = datetime.datetime.now().year - int(birth[:4]) + 1   # tuổi mụ (cho Hà Lạc + duyên)
+        from engine.tu_vi.from_birth import nam_am_lich_hien_tai, tuoi_mu
+        _bstr = str(birth).strip()
+        age = (nam_am_lich_hien_tai() - int(_bstr) + 1) if (len(_bstr) == 4 and _bstr.isdigit()) else tuoi_mu(_bstr, timezone=tz)
     except Exception:
         age = None
     cot_cach, huong_dan = _bat_tu(birth, gender, name, tz)

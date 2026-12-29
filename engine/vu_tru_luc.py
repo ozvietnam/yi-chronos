@@ -21,6 +21,7 @@ from functools import lru_cache
 from math import cos, radians
 from zoneinfo import ZoneInfo
 
+from core import doi_gio
 from core.chronos import (
     BRANCHES,
     SOLAR_TERMS,
@@ -101,7 +102,7 @@ def _moc_lan(ngay: date, mui_gio: str, lat: float, lon: float) -> tuple[datetime
     from skyfield.api import wgs84
 
     eph, ts = _load_ephemeris()
-    zone = ZoneInfo(mui_gio)
+    zone = ZoneInfo(doi_gio.mui_dung(datetime(ngay.year, ngay.month, ngay.day), mui_gio))
     dau = datetime(ngay.year, ngay.month, ngay.day, tzinfo=zone)
     t0, t1 = ts.from_datetime(dau), ts.from_datetime(dau + timedelta(days=1))
     noi = eph["earth"] + wgs84.latlon(lat, lon)
@@ -156,7 +157,7 @@ def chup(
 
     `thoi_diem` phải có múi giờ; bỏ trống là lúc này. `lat`, `lon` chỉ dùng cho giờ mọc lặn.
     """
-    zone = ZoneInfo(mui_gio)
+    zone = ZoneInfo(doi_gio.mui_dung(thoi_diem, mui_gio) if thoi_diem is not None else doi_gio.mui_hien_tai(mui_gio))
     if thoi_diem is not None and thoi_diem.tzinfo is None:
         raise ValueError("thoi_diem phải có múi giờ")
     luc = (thoi_diem or datetime.now(timezone.utc)).astimezone(zone)
