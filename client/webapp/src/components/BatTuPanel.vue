@@ -12,6 +12,7 @@ import LoiSachList from "./LoiSachList.vue";
 import NguyenLyLa from "./NguyenLyLa.vue";
 import AuspiciousDayPanel from "./wiki/AuspiciousDayPanel.vue";
 import TimGioSinh from "./TimGioSinh.vue";
+import ONgaySinh from "./ONgaySinh.vue";
 import Adr0002PolyphonicCard from "./wiki/Adr0002PolyphonicCard.vue";
 import { useHexagramModal } from "../composables/useHexagramModal";
 import { openConceptPopup } from "../composables/useBatTuConceptPopup.js";
@@ -23,6 +24,56 @@ const inputBirth = ref("");
 const inputGender = ref("nam");
 const inputTimezone = computed(() => muiCua(inputBirth.value));   // theo hồ sơ (ADR-0040)
 const showHourQuiz = ref(false);
+const showNoHourModal = ref(false);
+const noHourDate = ref("");
+const noHourGender = ref("nam");
+const noHourLoading = ref(false);
+const noHourError = ref("");
+const noHourData = ref(null);
+
+function openNoHourModal() {
+  const existing = (inputBirth.value || "").slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(existing)) noHourDate.value = existing;
+  noHourGender.value = inputGender.value || "nam";
+  noHourError.value = "";
+  showNoHourModal.value = true;
+}
+
+function onNoHourDate(isoDate) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(isoDate || "")) noHourDate.value = isoDate;
+}
+
+async function runNoHourScan() {
+  const day = (noHourDate.value || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) {
+    noHourError.value = "Xin nhập ngày sinh hợp lệ (ngày / tháng / năm).";
+    return;
+  }
+  noHourLoading.value = true;
+  noHourError.value = "";
+  try {
+    const r = await fetch("/api/bat-tu/khong-gio-sinh", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        birth_date: day,
+        gender: noHourGender.value,
+        timezone: inputTimezone.value || "Asia/Ho_Chi_Minh",
+        include_ha_lac: true,
+      }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      noHourError.value = d.detail || `Không quét được 12 canh giờ (HTTP ${r.status}).`;
+      return;
+    }
+    noHourData.value = d;
+  } catch (e) {
+    noHourError.value = e?.message || "Lỗi kết nối máy chủ khi quét 12 canh giờ.";
+  } finally {
+    noHourLoading.value = false;
+  }
+}
 
 const batTuData = ref(null);
 const batTuPolyphonic = ref(null);
@@ -438,6 +489,9 @@ function formatSolarDateTime(iso) {
     <div class="bt-hour-uncertain">
       <button class="bt-find-hour" type="button" @click="showHourQuiz = true">
         Không chắc giờ sinh? Tìm lại theo phép của sách
+      </button>
+      <button class="bt-find-hour bt-no-hour-btn" type="button" data-test="btn-khong-ro-gio" @click="openNoHourModal">
+        Không rõ giờ sinh? Xem 12 canh giờ
       </button>
     </div>
 
@@ -1761,6 +1815,92 @@ function formatSolarDateTime(iso) {
       <div class="bt-modal">
         <button class="bt-modal-close" aria-label="Đóng" @click="showHourQuiz = false">✕</button>
         <TimGioSinh :ngay="(inputBirth || '').slice(0, 10)" :gioi="inputGender" @chon="showHourQuiz = false" />
+      </div>
+    </div>
+
+    <!-- Quét 12 canh giờ khi khách không rõ giờ sinh — KHÔNG bịa mặc định 12:00 Ngọ. -->
+    <div v-if="showNoHourModal" class="bt-modal-backdrop" @click.self="showNoHourModal = false">
+      <div class="bt-modal bt-no-hour-modal" role="dialog" aria-modal="true" aria-label="Lõi bất biến 12 canh giờ">
+        <button class="bt-modal-close" aria-label="Đóng" @click="showNoHourModal = false">✕</button>
+        <h4 class="nh-title">Không rõ giờ sinh — Lõi bất biến 12 canh giờ</h4>
+        <p class="nh-desc">
+          Hệ thống quét đủ 12 canh giờ (Tý đến Hợi) của ngày sinh để tách phần chắc chắn đúng và phần biến đổi theo giờ, không tự gán 12:00 Ngọ.
+        </p>
+        <div class="nh-controls">
+          <ONgaySinh
+            v-model="noHourDate"
+            :allowUnknownHour="true"
+            :birthHourUnknown="true"
+            @ngay="onNoHourDate"
+          />
+          <label class="nh-gender">
+            <span>Giới tính</span>
+            <select v-model="noHourGender">
+              <option value="nam">Nam</option>
+              <option value="nữ">Nữ</option>
+            </select>
+          </label>
+          <button class="apply-btn" type="button" data-test="btn-quet-12-canh" :disabled="noHourLoading" @click="runNoHourScan">
+            {{ noHourLoading ? "Đang quét 12 canh…" : "Quét 12 canh giờ" }}
+          </button>
+        </div>
+        <p v-if="noHourError" class="status-message error">{{ noHourError }}</p>
+        <div v-if="noHourData" class="nh-result" data-test="nh-result">
+          <p class="nh-warn" role="note">{{ noHourData.naive_noon_warning }}</p>
+          <div class="nh-grid">
+            <div class="nh-card">
+              <b>Trụ Năm</b>
+              <span>{{ (noHourData.invariant_pillars?.year?.values || []).join(" / ") }}</span>
+              <small v-if="noHourData.invariant_pillars?.year?.lap_xuan_transition_in_day" class="nh-alert">Rơi đúng ngày Lập Xuân</small>
+            </div>
+            <div class="nh-card">
+              <b>Trụ Tháng</b>
+              <span>{{ (noHourData.invariant_pillars?.month?.values || []).join(" / ") }}</span>
+              <small v-if="noHourData.invariant_pillars?.month?.exact_jie_transition_in_day" class="nh-alert">Rơi đúng ngày giao tiết khí</small>
+            </div>
+            <div class="nh-card">
+              <b>Trụ Ngày</b>
+              <span>{{ (noHourData.invariant_pillars?.day?.values || []).join(" / ") }}</span>
+            </div>
+            <div class="nh-card">
+              <b>Dụng thần phổ biến</b>
+              <span>{{ noHourData.dung_than_distribution?.modal_element }} ({{ Math.round((noHourData.dung_than_distribution?.modal_share || 0) * 100) }}%)</span>
+              <small>Độ bất định: {{ noHourData.dung_than_distribution?.entropy_bits }} bit</small>
+            </div>
+            <div class="nh-card">
+              <b>Vượng / Nhược</b>
+              <span>{{ noHourData.vuong_nhuoc_distribution?.modal_tag }} ({{ Math.round((noHourData.vuong_nhuoc_distribution?.modal_share || 0) * 100) }}%)</span>
+              <small>Độ bất định: {{ noHourData.vuong_nhuoc_distribution?.entropy_bits }} bit</small>
+            </div>
+            <div v-if="noHourData.ha_lac_distribution" class="nh-card">
+              <b>Tiên Thiên Hà Lạc</b>
+              <span>{{ noHourData.ha_lac_distribution.tien_thien_quai?.modal_value }} ({{ noHourData.ha_lac_distribution.tien_thien_quai?.n_unique }} quẻ khác nhau)</span>
+              <small>Độ bất định: {{ noHourData.ha_lac_distribution.tien_thien_quai?.entropy_bits }} bit</small>
+            </div>
+          </div>
+          <div class="nh-table-wrap">
+            <table class="nh-table">
+              <thead>
+                <tr>
+                  <th>Canh</th>
+                  <th>Trụ Giờ</th>
+                  <th>Vượng/Nhược</th>
+                  <th>Dụng thần</th>
+                  <th v-if="noHourData.ha_lac_distribution">Tiên Thiên</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in noHourData.hourly_details" :key="row.chi_gio">
+                  <td><b>{{ row.chi_gio }}</b></td>
+                  <td>{{ row.hour_pillar }}</td>
+                  <td>{{ row.strength_tag }}</td>
+                  <td>{{ row.dung_than_element }}</td>
+                  <td v-if="noHourData.ha_lac_distribution">{{ row.tien_thien_quai }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -3835,7 +3975,66 @@ function formatSolarDateTime(iso) {
 /* Find-hour quiz button + modal */
 .bt-hour-uncertain {
   margin: 0.8rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
+.bt-no-hour-btn {
+  border-color: var(--read-border-strong);
+  color: var(--read-text);
+}
+.bt-no-hour-modal {
+  max-width: 780px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  border: 1px solid var(--read-border-strong);
+  border-radius: 10px;
+  padding: 1.2rem;
+  box-shadow: var(--read-shadow-card);
+}
+.nh-title { margin: 0 0 0.4rem; color: var(--read-text); }
+.nh-desc { margin: 0 0 0.8rem; color: var(--read-text-muted); font-size: 0.92rem; line-height: 1.5; }
+.nh-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.7rem; margin-bottom: 0.8rem; }
+.nh-gender { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.86rem; color: var(--read-text-muted); }
+.nh-gender select {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--read-border-strong);
+  border-radius: 6px;
+  background: var(--read-surface);
+  color: var(--read-text);
+}
+.nh-warn {
+  background: var(--read-cite-bg);
+  border-left: 3px solid var(--read-rule);
+  color: var(--read-text);
+  padding: 0.55rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  margin: 0.5rem 0 0.8rem;
+}
+.nh-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+.nh-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
+  border-radius: 6px;
+  color: var(--read-text);
+}
+.nh-card small { color: var(--read-text-muted); font-size: 0.8rem; }
+.nh-card small.nh-alert { color: var(--read-vermilion); font-weight: 600; }
+.nh-table-wrap { overflow-x: auto; }
+.nh-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; color: var(--read-text); }
+.nh-table th, .nh-table td { padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--read-border); text-align: left; }
+.nh-table th { color: var(--read-text-muted); font-weight: 600; }
 .bt-find-hour {
   padding: 0.5rem 1rem;
   background: var(--read-cite-bg);

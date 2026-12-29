@@ -47,6 +47,7 @@ from api.schemas import (
     YiHermesSoulUpdateRequest,
     YiHermesSummaryAddRequest,
     BatTuCastRequest,
+    BatTuKhongGioSinhRequest,
     HaLacCastRequest,
     KyMonCastRequest,
     LienHoaCastRequest,
@@ -2494,6 +2495,23 @@ def bat_tu_phu_uc_route(request: HaLacCastRequest) -> dict[str, object]:
         "phu_uc": result.to_dict(),
         "markdown": render_phu_uc_markdown(result),
     }
+
+
+@app.post("/api/bat-tu/khong-gio-sinh")
+def bat_tu_khong_gio_sinh(request: BatTuKhongGioSinhRequest) -> dict[str, object]:
+    """Quét 12 canh giờ (`Tý..Hợi`) khi khách không rõ giờ sinh — KHÔNG bịa `12:00 Ngọ`."""
+    from engine.bat_tu.khong_gio_sinh import danh_gia_khong_gio_sinh
+
+    try:
+        return danh_gia_khong_gio_sinh(
+            request.birth_date,
+            gender=request.gender,
+            timezone=request.timezone,
+            include_late_ty_2330=request.include_late_ty_2330,
+            include_ha_lac=request.include_ha_lac,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.post("/api/ha-lac/luan-giai-sau")

@@ -87,6 +87,14 @@ class BatTuCastRequest(BaseModel):
     birth_longitude: float | None = None
 
 
+class BatTuKhongGioSinhRequest(BaseModel):
+    birth_date: str
+    gender: Literal["nam", "nữ"] = "nam"
+    timezone: str = "Asia/Ho_Chi_Minh"
+    include_late_ty_2330: bool = False
+    include_ha_lac: bool = True
+
+
 class HaLacCastRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"

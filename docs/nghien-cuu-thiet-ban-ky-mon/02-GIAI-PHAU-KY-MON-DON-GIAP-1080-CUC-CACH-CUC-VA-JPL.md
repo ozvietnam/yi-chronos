@@ -1,6 +1,6 @@
 # Giải Phẫu Thực Chứng Kỳ Môn Độn Giáp (`10.000` Thời Điểm, `JPL DE440s`, 2 Lỗi Nghiêm Trọng Trong Engine & Kiểm Mù `N = 100`)
 
-> **Nguồn số liệu tái lập:** [so-lieu-ky-mon.json](file:///tmp/yi-wt-mui2-thiet-ban-ky-mon/docs/nghien-cuu-thiet-ban-ky-mon/so-lieu-ky-mon.json) (`SEED = 20270104`, `MC_PERMS = 20.000`, chạy `538,0` giây trên lịch `1900–2049`).  
+> **Nguồn số liệu tái lập:** [so-lieu-ky-mon.json](so-lieu-ky-mon.json) (`SEED = 20270104`, `MC_PERMS = 20.000`, chạy `538,0` giây trên lịch `1900–2049`).  
 > **Kỷ luật học thuật:** Tuân thủ `ADR-0002` và `Iron Rule #4/#6/#8/#9` (đọc đồng dạng, bác bỏ thẳng **BÁC BỎ** khi phép thử thất bại).
 
 ---

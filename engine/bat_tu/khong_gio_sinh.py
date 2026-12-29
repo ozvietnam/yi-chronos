@@ -208,11 +208,12 @@ def danh_gia_khong_gio_sinh(
     day_unique = sorted(set(day_vals))
 
     # Kiểm chính xác trọn ngày [00:00:00, 23:59:59] theo múi giờ sinh để không sót tiết khí giao sát biên 00:00–00:30 / 22:00–24:00.
+    from datetime import datetime
     from zoneinfo import ZoneInfo
     from core import doi_gio
     from core.tiet_khi import LAP_XUAN, tiet_khi_trong_nam
 
-    tz_obj = ZoneInfo(doi_gio.mui_hien_tai(timezone))
+    tz_obj = ZoneInfo(doi_gio.mui_dung(datetime.fromisoformat(f"{day_str}T12:00:00"), timezone))
     birth_year_int = int(day_str[:4])
     exact_jie_transition_in_day = False
     exact_lap_xuan_in_day = False

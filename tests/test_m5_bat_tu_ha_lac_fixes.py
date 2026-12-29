@@ -337,3 +337,36 @@ def test_dinh_chinh_19_la_co_registry_and_loader():
     # 86 lá chuẩn DUNG_THAN trong vi_du_trich_thien_tuy đều hợp lệ 100%.
     for _page, bt, _el in TTT_DUNG_THAN_86:
         assert chan_doan_la_co(bt)["valid"] is True
+
+
+def test_api_khong_gio_sinh_endpoint_and_validation():
+    """Cổng POST /api/bat-tu/khong-gio-sinh trả 12 canh giờ + Lõi bất biến + entropy, chặn ngày sai."""
+    from fastapi.testclient import TestClient
+    from api.main import app
+
+    client = TestClient(app)
+    res = client.post(
+        "/api/bat-tu/khong-gio-sinh",
+        json={"birth_date": "1990-03-14", "gender": "nam", "include_ha_lac": True},
+    )
+    assert res.status_code == 200, res.text
+    body = res.json()
+    assert body["n_hours_scanned"] == 12
+    assert len(body["hourly_details"]) == 12
+    assert body["invariant_pillars"]["day"]["is_invariant"] is True
+    assert body["dung_than_distribution"]["entropy_bits"] >= 0.0
+    assert "ha_lac_distribution" in body
+    assert "12:00 Ngọ" in body["naive_noon_warning"]
+
+    # Giai đoạn 1943–1975: Etc/GMT-7 (Hà Nội) ngày 1960-06-05 (Mang Chủng 23:48+07:00) phải bắt đúng giao tiết khí.
+    res_1960 = client.post(
+        "/api/bat-tu/khong-gio-sinh",
+        json={"birth_date": "1960-06-05", "gender": "nữ", "timezone": "Etc/GMT-7", "include_ha_lac": False},
+    )
+    assert res_1960.status_code == 200, res_1960.text
+    assert res_1960.json()["invariant_pillars"]["month"]["exact_jie_transition_in_day"] is True
+    assert res_1960.json()["invariant_pillars"]["month"]["is_invariant"] is False
+
+    bad = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "1990/03/14", "gender": "nam"})
+    assert bad.status_code == 400
+
