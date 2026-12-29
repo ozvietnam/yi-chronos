@@ -673,13 +673,20 @@ def _build_tong_doan_context(person, cdk_chart: dict, cung_summaries: dict, nhap
         lines.append(f"  Vòng {idx} ({s}-{e} tuổi): đại hạn đi qua cung {br} ({info.get('conGiap', '?')}, {info.get('ngu_hanh', '?')}/{info.get('am_duong', '?')})")
         lines.append(f"     Sao tại {br}: {', '.join(stars_at_br) or '(không)'}")
 
-    # Compute current age
-    from datetime import datetime
+    # Compute current age (tuổi mụ âm lịch, đồng bộ from_birth.tuoi_mu)
     try:
-        born = datetime.fromisoformat(person.birth_datetime_local)
-        current_age = datetime.now().year - born.year
-        lines.append("")
-        lines.append(f"  ⏰ Hiện tại Anh ~{current_age} tuổi → đang trong vòng đại hạn nào? (LLM tự xác định)")
+        from engine.tu_vi.from_birth import nam_am_lich_hien_tai, tuoi_mu
+        _bstr = str(getattr(person, "birth_datetime_local", "") or "").strip()
+        _tz = getattr(person, "timezone", None)
+        if len(_bstr) == 4 and _bstr.isdigit():
+            current_age = nam_am_lich_hien_tai() - int(_bstr) + 1
+        elif _bstr:
+            current_age = tuoi_mu(_bstr, timezone=_tz)
+        else:
+            current_age = None
+        if current_age is not None:
+            lines.append("")
+            lines.append(f"  ⏰ Hiện tại Anh ~{current_age} tuổi mụ → đang trong vòng đại hạn nào? (LLM tự xác định)")
     except Exception:
         pass
 
@@ -822,11 +829,17 @@ def _build_dai_han_context(person, cdk_chart: dict, cung_summaries: dict, nhap_c
     menh_idx = BRANCHES_ORDER.index(menh) if menh in BRANCHES_ORDER else -1
     xung_chieu = BRANCHES_ORDER[(menh_idx + 6) % 12] if menh_idx >= 0 else None
 
-    # Current age
-    from datetime import datetime
+    # Current age (tuổi mụ âm lịch, đồng bộ from_birth.tuoi_mu)
     try:
-        born = datetime.fromisoformat(person.birth_datetime_local)
-        current_age = datetime.now().year - born.year
+        from engine.tu_vi.from_birth import nam_am_lich_hien_tai, tuoi_mu
+        _bstr = str(getattr(person, "birth_datetime_local", "") or "").strip()
+        _tz = getattr(person, "timezone", None)
+        if len(_bstr) == 4 and _bstr.isdigit():
+            current_age = nam_am_lich_hien_tai() - int(_bstr) + 1
+        elif _bstr:
+            current_age = tuoi_mu(_bstr, timezone=_tz)
+        else:
+            current_age = "?"
     except Exception:
         current_age = "?"
 
@@ -836,7 +849,7 @@ def _build_dai_han_context(person, cdk_chart: dict, cung_summaries: dict, nhap_c
         f"╠═══════════════════════════════════════════════════════════════╣",
         f"║ Chủ nhân: {person.name}",
         f"║ Sinh: {person.birth_datetime_local} ({person.gender})",
-        f"║ Hiện tại: ~{current_age} tuổi",
+        f"║ Hiện tại: ~{current_age} tuổi mụ",
         f"╚═══════════════════════════════════════════════════════════════╝",
         "",
         f"━━━ THÔNG TIN LÁ SỐ ━━━",
@@ -1004,7 +1017,6 @@ QUY TẮC:
 
 def _compute_luu_nien_years(person, num_years: int = 10, current_year: int | None = None) -> list[dict]:
     """Compute can-chi + lưu Thái Tuế (cung trên lá số) cho N năm tới (tuổi mụ âm lịch, không fallback 1988)."""
-    from datetime import datetime
     from engine.tu_vi.from_birth import nam_am_lich, nam_am_lich_hien_tai
 
     bstr = str(getattr(person, "birth_datetime_local", "") or "").strip()

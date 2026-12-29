@@ -1,0 +1,427 @@
+{
+  "meta": {
+    "wave": 6,
+    "date": "2026-12-29",
+    "seed": 20261231,
+    "mc_perms": 20000,
+    "elapsed_sec": 44.4,
+    "base_sha": "eb5b80cce"
+  },
+  "tn20": {
+    "cohort_summary": {
+      "n_total": 600,
+      "n_van_nghe": 300,
+      "n_quan_chinh_khoa": 300,
+      "n_with_real_peak_year": 566,
+      "disjoint_from_cohort_100": true,
+      "max_death_year": 2020,
+      "birth_year_mean_van_nghe": 1865.53,
+      "birth_year_mean_quan_chinh": 1864.63,
+      "balance_mod10_van_nghe": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "balance_mod10_quan_chinh": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "chi2_mod10_p": {
+        "van_nghe": 1.0,
+        "quan_chinh": 1.0
+      },
+      "balance_era": {
+        "1750-1799": {
+          "van_nghe": 60,
+          "quan_chinh": 60
+        },
+        "1800-1849": {
+          "van_nghe": 60,
+          "quan_chinh": 60
+        },
+        "1850-1899": {
+          "van_nghe": 60,
+          "quan_chinh": 60
+        },
+        "1900-1924": {
+          "van_nghe": 60,
+          "quan_chinh": 60
+        },
+        "1925-1949": {
+          "van_nghe": 60,
+          "quan_chinh": 60
+        }
+      },
+      "chi2_era_p": {
+        "van_nghe": 1.0,
+        "quan_chinh": 1.0
+      },
+      "gender_balance": {
+        "van_nghe": {
+          "nam": 246,
+          "nữ": 54
+        },
+        "quan_chinh_khoa": {
+          "nam": 292,
+          "nữ": 8
+        }
+      }
+    },
+    "bonferroni_m": 6,
+    "bonferroni_alpha": 0.001667,
+    "mc_perms": 20000,
+    "statistical_power_adr0002": {
+      "mde_auroc_n600_bonf6_80pct": 0.594,
+      "mde_auroc_peak_subset_bonf6_80pct": 0.5968,
+      "required_n_for_auroc_060_80pct": 530
+    },
+    "tests_6": {
+      "L1_domain_classic_tu_vi": {
+        "n": 600,
+        "auroc": 0.51699,
+        "p_perm_free": 0.243188,
+        "p_perm_stratified": 0.235488,
+        "p_raw": 0.235488,
+        "p_bonf_6": 1.0,
+        "verdict": "BÁC BỎ"
+      },
+      "L3_van_han_trung_chau_peak_vs_death": {
+        "n": 566,
+        "mean_delta": -0.0162,
+        "std_delta": 0.7019,
+        "n_positive": 228,
+        "n_negative": 227,
+        "n_zero": 111,
+        "p_one_sided_pos": 0.705965,
+        "p_two_sided": 0.59342,
+        "p_raw": 0.59342,
+        "p_bonf_6": 1.0,
+        "verdict": "BÁC BỎ"
+      },
+      "L4_ham_so_han_115_prefix_peak_vs_death": {
+        "n": 566,
+        "mean_delta": -0.23204,
+        "std_delta": 3.1818,
+        "n_positive": 234,
+        "n_negative": 272,
+        "n_zero": 60,
+        "p_one_sided_pos": 0.959152,
+        "p_two_sided": 0.082346,
+        "p_raw": 0.082346,
+        "p_bonf_6": 0.494076,
+        "verdict": "BÁC BỎ"
+      },
+      "L4_ham_so_han_122_fixed_peak_vs_death": {
+        "n": 566,
+        "mean_delta": -0.23314,
+        "std_delta": 3.17494,
+        "n_positive": 235,
+        "n_negative": 272,
+        "n_zero": 59,
+        "p_one_sided_pos": 0.958252,
+        "p_two_sided": 0.083346,
+        "p_raw": 0.083346,
+        "p_bonf_6": 0.500076,
+        "verdict": "BÁC BỎ"
+      },
+      "L5_loocv_ridge_tu_vi_25d": {
+        "n": 600,
+        "n_features": 25,
+        "loocv_acc": 0.5067,
+        "loocv_auroc": 0.49918,
+        "p_perm_free": 0.414329,
+        "p_perm_stratified": 0.328734,
+        "p_raw": 0.328734,
+        "p_bonf_6": 1.0,
+        "verdict": "BÁC BỎ"
+      },
+      "L6_loocv_ridge_song_phai_50d": {
+        "n": 600,
+        "n_features": 50,
+        "loocv_acc": 0.4717,
+        "loocv_auroc": 0.46467,
+        "p_perm_free": 0.80896,
+        "p_perm_stratified": 0.697915,
+        "p_raw": 0.697915,
+        "p_bonf_6": 1.0,
+        "verdict": "BÁC BỎ"
+      }
+    },
+    "pillar_ablation": {
+      "bt_25d_local": {
+        "n": 600,
+        "n_features": 25,
+        "loocv_acc": 0.485,
+        "loocv_auroc": 0.45313,
+        "p_perm_free": 0.866657,
+        "p_perm_stratified": 0.778311
+      },
+      "tv_25d": {
+        "n": 600,
+        "n_features": 25,
+        "loocv_acc": 0.5067,
+        "loocv_auroc": 0.49918,
+        "p_perm_free": 0.414329,
+        "p_perm_stratified": 0.328734
+      },
+      "song_phai_50d": {
+        "n": 600,
+        "n_features": 50,
+        "loocv_acc": 0.4717,
+        "loocv_auroc": 0.46467,
+        "p_perm_free": 0.80896,
+        "p_perm_stratified": 0.697915
+      },
+      "year_10": {
+        "n": 600,
+        "n_features": 10,
+        "loocv_acc": 0.4817,
+        "loocv_auroc": 0.47132,
+        "p_perm_free": 0.513974,
+        "p_perm_stratified": 0.051797
+      },
+      "month_10": {
+        "n": 600,
+        "n_features": 10,
+        "loocv_acc": 0.4717,
+        "loocv_auroc": 0.47684,
+        "p_perm_free": 0.473726,
+        "p_perm_stratified": 0.474376
+      },
+      "day_10": {
+        "n": 600,
+        "n_features": 10,
+        "loocv_acc": 0.5217,
+        "loocv_auroc": 0.41299,
+        "p_perm_free": 0.919754,
+        "p_perm_stratified": 0.912254
+      },
+      "birth_year_only_auroc": 0.50506,
+      "year_stem_kim_thuy_vs_moc_hoa": {
+        "van_nghe_kim_thuy": 119,
+        "van_nghe_moc_hoa": 121,
+        "quan_chinh_kim_thuy": 119,
+        "quan_chinh_moc_hoa": 123,
+        "fisher_p_two_sided": 1.0
+      }
+    }
+  },
+  "tn21": {
+    "ham_so_han_122_audit": {
+      "total_rules": 122,
+      "classes_scanned_day15": 17280,
+      "nonzero_on_day15": 116,
+      "day15_zero_rules_checked_day1_to_30": {
+        "30003": 816,
+        "30011": 1440,
+        "30029": 492,
+        "30055": 0,
+        "30059": 180,
+        "30060": 1440
+      },
+      "rule_30055_exhaustive_720_states": {
+        "states_checked": 720,
+        "hits": 4,
+        "hit_rate_pct": 0.5556,
+        "examples": [
+          {
+            "year_ganzhi": "Đinh Mão",
+            "tu_vi_chi": "Dần",
+            "thai_duong_chi": "Hợi"
+          },
+          {
+            "year_ganzhi": "Đinh Sửu",
+            "tu_vi_chi": "Dần",
+            "thai_duong_chi": "Hợi"
+          },
+          {
+            "year_ganzhi": "Đinh Dậu",
+            "tu_vi_chi": "Dần",
+            "thai_duong_chi": "Hợi"
+          },
+          {
+            "year_ganzhi": "Đinh Tỵ",
+            "tu_vi_chi": "Dần",
+            "thai_duong_chi": "Hợi"
+          }
+        ]
+      },
+      "rule_30094_dead_branch_1_proof_144": {
+        "dead_branch_pruned": "hoi:hong_loan,ta_phu,huu_bat,thien_rieu",
+        "states_checked": 144,
+        "hits": 0,
+        "max_subset_size": 3,
+        "best_partial_case": {
+          "year_branch": "Tý",
+          "lunar_month": 2,
+          "thien_hy_chi": "Dậu",
+          "matched": [
+            "hong_loan",
+            "huu_bat",
+            "ta_phu"
+          ],
+          "missing": [
+            "thien_rieu"
+          ]
+        }
+      },
+      "all_122_satisfiable": true,
+      "seven_target_before_vs_after": [
+        {
+          "ma": 30008,
+          "sao": "vu_khuc",
+          "pre_m5_khi": "hoi:loc_ton,thien_ma,thien_co,thien_hy,hong_loan",
+          "pre_m5_hits_17280": 0,
+          "cur_khi": "hoi:loc_ton,thien_ma;hoi:thien_hy,hong_loan;menh.hoi:thien_co hoimot:thien_hy,hong_loan",
+          "cur_hits_per_branch_17280": [
+            1440,
+            2880,
+            2880
+          ],
+          "cur_total_hits_17280": 7200
+        },
+        {
+          "ma": 30009,
+          "sao": "vu_khuc",
+          "pre_m5_khi": "hoi:cu_mon,hoa_quyen",
+          "pre_m5_hits_17280": 0,
+          "cur_khi": "hoi:hoa_quyen menh.hoi:cu_mon;hoi:hoa_quyen than.hoi:cu_mon",
+          "cur_hits_per_branch_17280": [
+            2016,
+            1728
+          ],
+          "cur_total_hits_17280": 3744
+        },
+        {
+          "ma": 30046,
+          "sao": "thai_am",
+          "pre_m5_khi": "hoi:cu_mon gioi:F",
+          "pre_m5_hits_17280": 0,
+          "cur_khi": "menh.hoi:cu_mon gioi:F;than.hoi:cu_mon gioi:F",
+          "cur_hits_per_branch_17280": [
+            2880,
+            2880
+          ],
+          "cur_total_hits_17280": 5760
+        },
+        {
+          "ma": 30084,
+          "sao": "long_tri",
+          "pre_m5_khi": "hoi:thien_rieu,thien_hy",
+          "pre_m5_hits_17280": 0,
+          "cur_khi": "hoi:thien_rieu hoimot:hy_than,thien_hy",
+          "cur_hits_per_branch_17280": [
+            2304
+          ],
+          "cur_total_hits_17280": 2304
+        },
+        {
+          "ma": 30089,
+          "sao": "ts_thai",
+          "pre_m5_khi": "hoi:ts_moc_duc,long_tri,phuong_cac",
+          "pre_m5_hits_17280": 0,
+          "cur_khi": "hoi:long_tri,phuong_cac;hoimot:long_tri,phuong_cac menh.co:ts_moc_duc",
+          "cur_hits_per_branch_17280": [
+            3744,
+            648
+          ],
+          "cur_total_hits_17280": 4392
+        },
+        {
+          "ma": 30094,
+          "sao": "thien_hy",
+          "pre_m5_khi": "hoi:hong_loan,ta_phu,huu_bat,long_tri,phuong_cac,thien_rieu",
+          "pre_m5_hits_17280": 0,
+          "cur_khi": "hoi:hong_loan,thien_rieu menh.hoimot:long_tri,phuong_cac",
+          "cur_hits_per_branch_17280": [
+            2560
+          ],
+          "cur_total_hits_17280": 2560
+        },
+        {
+          "ma": 30117,
+          "sao": "thien_su",
+          "pre_m5_khi": "hoi:tang_mon,bach_ho",
+          "pre_m5_hits_17280": 2880,
+          "cur_khi": "hoi:tang_mon,bach_ho",
+          "cur_hits_per_branch_17280": [
+            2880
+          ],
+          "cur_total_hits_17280": 2880
+        }
+      ]
+    },
+    "di_ban_toan_thu_101_ledger": {
+      "output_file": "docs/nghien-cuu-tu-vi/so-di-ban-toan-thu-101.json",
+      "total_variants": 101,
+      "quyen_1_count": 28,
+      "quyen_2_count": 73,
+      "source_file": "data/tu_vi/di_ban_toan_thu.json",
+      "category_counts": {
+        "chinh_ta_dau_cau_gan_hinh": 44,
+        "sai_ten_sao": 19,
+        "sai_can_chi_cung_vi": 15,
+        "dao_cuc_cat_hung": 9,
+        "sai_ngu_hanh_sao": 7,
+        "them_bot_dieu_kien_sao": 6,
+        "khuyet_chu_moc_ban": 1
+      },
+      "polarity_reversal_count": 9,
+      "can_cu_counts": {
+        "ban_in_khac": 96,
+        "mach_cau": 5
+      }
+    }
+  },
+  "tn22": {
+    "hop_hon_10000_after_fix": {
+      "n_pairs": 10000,
+      "before_dual_barnum_rate": 0.9592,
+      "after_dual_barnum_count": 3398,
+      "after_dual_barnum_rate": 0.3398,
+      "target_max_rate": 0.4,
+      "diem_tong_mean": 59.344,
+      "diem_tong_std": 7.98,
+      "ha_lac_mean": 55.799,
+      "ha_lac_std": 12.588,
+      "pearson_r_vs_diem_tong": {
+        "truc_cuong_nhu": 0.85073,
+        "tu_vi": 0.34943,
+        "bat_tu": 0.35092,
+        "ha_lac": 0.16979,
+        "con_cai": 0.25898
+      },
+      "tier_distribution_pct": {
+        "Cần dụng công nhiều — khác biệt lớn, vun đắp bằng ý thức": 5.97,
+        "Tương ứng cao — duyên có nhiều chốt khóa": 0.57,
+        "Tương ứng khá — hợp nhiều, vài chỗ cần chăm": 38.9,
+        "Tương ứng vừa — vừa hợp vừa va, cần nề nếp": 54.56
+      },
+      "hour_plus_1_fragility_1000": {
+        "n_pairs": 1000,
+        "tier_change_pct": 46.6,
+        "ung_nhau_flip_pct": 32.9
+      }
+    },
+    "cdk_cung_analyzer_cleanup": {
+      "unused_datetime_import_in_compute_luu_nien_years": false,
+      "solar_year_diff_remaining": false,
+      "pre_tet_1990_01_20_age_38_in_tong_doan_and_dai_han": true
+    }
+  }
+}

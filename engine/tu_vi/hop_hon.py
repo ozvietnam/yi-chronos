@@ -121,7 +121,6 @@ def _tu_vi_compat(ls1, ls2):
 
 
 # ════════════════ BÁT TỰ ════════════════
-_TU_VI_LOC_DON_NHAN = "~"  # Một người có Hóa Lộc ở Phu Thê: ghi trung tính thay vì đẩy thành lời khen đại trà
 
 
 def _pillars_list(pillars):
