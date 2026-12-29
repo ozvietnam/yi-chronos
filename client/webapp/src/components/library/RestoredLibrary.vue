@@ -566,7 +566,7 @@ watch(search, () => {
   height: 200px; color: var(--read-text-faint, rgba(233, 220, 198, 0.55)); font-style: italic;
 }
 .loading-state { color: var(--read-rule, #c9a14a); padding: 1rem; text-align: center; }
-.error { color: #f87171; padding: 0.5rem; }
+.error { color: var(--read-vermilion-text); padding: 0.5rem; }
 
 .reader-head {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;

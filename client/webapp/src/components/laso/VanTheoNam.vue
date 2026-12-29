@@ -2,6 +2,9 @@
 /** Dải đại vận mười năm và bảng lưu sao của năm đang xem. */
 import { HOA_COLOR } from "./hangSo.js";
 
+const HOA_CLASS = { 'Lộc': 'hoa-loc', 'Quyền': 'hoa-quyen', 'Khoa': 'hoa-khoa', 'Kỵ': 'hoa-ky' };
+const hoaClass = (h) => HOA_CLASS[h] || '';
+
 defineProps({ laSo: { type: Object, required: true }, luuTru: { type: Object, default: null } });
 </script>
 
@@ -40,8 +43,8 @@ defineProps({ laSo: { type: Object, required: true }, luuTru: { type: Object, de
       <h6 class="lt-h">Lưu Tứ Hóa — năm {{ luuTru.target_year }}</h6>
       <ul class="lt-hoa-list">
         <li v-for="(star, hoa) in luuTru.luu_tu_hoa" :key="hoa"
-          class="lt-hoa-item" :style="{ borderColor: HOA_COLOR[hoa] }">
-          <span class="lt-hoa-tag" :style="{ background: HOA_COLOR[hoa] + '33', color: HOA_COLOR[hoa] }">
+          class="lt-hoa-item" :class="hoaClass(hoa)">
+          <span class="lt-hoa-tag">
             Lưu {{ hoa }}
           </span>
           <em>{{ star }}</em>
@@ -75,7 +78,7 @@ defineProps({ laSo: { type: Object, required: true }, luuTru: { type: Object, de
 .section-h {
   margin: 14px 0 6px 0;
   font-size: 12px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.55));
+  color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.6px;
   font-weight: 700;
@@ -89,8 +92,8 @@ defineProps({ laSo: { type: Object, required: true }, luuTru: { type: Object, de
   gap: 5px;
 }
 .dv-cell {
-  background: rgba(232, 201, 90, 0.05);
-  border: 1px solid rgba(232, 201, 90, 0.18);
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border);
   border-radius: 4px;
   padding: 6px 8px;
   display: flex;
@@ -100,22 +103,22 @@ defineProps({ laSo: { type: Object, required: true }, luuTru: { type: Object, de
 }
 .dv-cell strong {
   font-size: 10px;
-  color: var(--accent-gold, #e8c95a);
+  color: var(--read-han);
 }
 .dv-branch {
   font-size: 13px;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
   font-weight: 700;
 }
 .dv-cell small {
   font-size: 9.5px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--read-text-dim);
 }
 
 /* ── Lưu Trú Sao card ────────────────────────────────────────────────── */
 .luu-tru-card {
-  background: rgba(91, 229, 211, 0.05);
-  border: 1px solid rgba(91, 229, 211, 0.22);
+  background: var(--read-note-bg);
+  border: 1px solid var(--read-border-strong);
   border-radius: 8px;
   padding: 14px;
 }
@@ -130,28 +133,29 @@ defineProps({ laSo: { type: Object, required: true }, luuTru: { type: Object, de
   flex-direction: column;
   gap: 2px;
   padding: 8px 10px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
   border-radius: 5px;
 }
 .lt-label {
   font-size: 10px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 600;
 }
 .lt-cell strong {
   font-size: 15px;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
 }
 .lt-cell small {
   font-size: 11px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--read-text-dim);
 }
 .lt-h {
   margin: 12px 0 6px 0;
   font-size: 11px;
-  color: var(--accent-teal, #5be5d3);
+  color: var(--read-jade-soft);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 700;
@@ -165,8 +169,8 @@ defineProps({ laSo: { type: Object, required: true }, luuTru: { type: Object, de
   gap: 6px;
 }
 .lt-hoa-item {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid;
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
   border-radius: 4px;
   padding: 5px 9px;
   display: flex;
@@ -174,20 +178,29 @@ defineProps({ laSo: { type: Object, required: true }, luuTru: { type: Object, de
   align-items: center;
   font-size: 12px;
 }
+.lt-hoa-item.hoa-loc { border-color: var(--read-jade); }
+.lt-hoa-item.hoa-loc .lt-hoa-tag { background: var(--read-note-bg); color: var(--read-green); }
+.lt-hoa-item.hoa-quyen { border-color: var(--read-rule); }
+.lt-hoa-item.hoa-quyen .lt-hoa-tag { background: var(--read-cite-bg); color: var(--read-han); }
+.lt-hoa-item.hoa-khoa { border-color: var(--read-jade); }
+.lt-hoa-item.hoa-khoa .lt-hoa-tag { background: var(--read-note-bg); color: var(--read-jade-soft); }
+.lt-hoa-item.hoa-ky { border-color: var(--read-vermilion); }
+.lt-hoa-item.hoa-ky .lt-hoa-tag { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
 .lt-hoa-tag {
   font-size: 10px;
   padding: 1px 6px;
   border-radius: 2px;
   font-weight: 700;
 }
-.lt-hoa-item em { color: var(--text-primary, #e6eef5); font-style: normal; }
+.lt-hoa-item em { color: var(--read-text); font-style: normal; }
 .lt-stars-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 6px;
 }
 .lt-star-cell {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
   border-radius: 4px;
   padding: 5px 9px;
   display: flex;
@@ -195,14 +208,14 @@ defineProps({ laSo: { type: Object, required: true }, luuTru: { type: Object, de
   align-items: baseline;
   font-size: 11.5px;
 }
-.lt-star-cell span { color: var(--text-muted, rgba(230, 238, 245, 0.6)); }
-.lt-star-cell b { color: var(--accent-gold-soft, #f5e6b1); }
+.lt-star-cell span { color: var(--read-text-dim); }
+.lt-star-cell b { color: var(--read-heading); }
 
 /* ── Đại Vận current cycle highlight ─────────────────────────────────── */
 .dv-cell.is-current {
-  background: rgba(91, 229, 211, 0.12);
-  border-color: rgba(91, 229, 211, 0.5);
-  box-shadow: 0 0 0 1px rgba(91, 229, 211, 0.25);
+  background: var(--read-note-bg);
+  border-color: var(--read-jade);
+  box-shadow: 0 0 0 1px var(--read-border-strong);
 }
 
 /* LỚP bung — <details> */

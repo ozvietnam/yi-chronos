@@ -135,9 +135,9 @@ function pctOf(j) {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(255, 180, 60, 0.12);
-  border: 1px solid rgba(255, 180, 60, 0.3);
-  color: #ffd88a;
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border);
+  color: var(--read-han);
   padding: 0.55rem 0.95rem;
   border-radius: 8px;
   font-size: 0.88rem;
@@ -146,7 +146,7 @@ function pctOf(j) {
 }
 
 .badge-compact:hover {
-  background: rgba(255, 180, 60, 0.2);
+  background: var(--read-cite-bg);
 }
 
 .badge-text {
@@ -155,7 +155,7 @@ function pctOf(j) {
 }
 
 .badge-eta {
-  color: rgba(255, 216, 138, 0.7);
+  color: var(--read-text-dim);
   font-size: 0.82rem;
 }
 
@@ -166,8 +166,8 @@ function pctOf(j) {
 
 .badge-panel {
   margin-top: 0.5rem;
-  background: rgba(40, 25, 12, 0.6);
-  border: 1px solid rgba(255, 180, 60, 0.25);
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
   border-radius: 8px;
   padding: 0.85rem 1rem;
 }
@@ -175,7 +175,7 @@ function pctOf(j) {
 .badge-panel h4 {
   margin: 0 0 0.5rem;
   font-size: 0.88rem;
-  color: #ffd88a;
+  color: var(--read-han);
 }
 
 .empty-active {
@@ -194,7 +194,7 @@ function pctOf(j) {
 .recent-list {
   margin-top: 0.85rem;
   padding-top: 0.85rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--read-border);
 }
 
 .job-row {
@@ -202,7 +202,7 @@ function pctOf(j) {
   align-items: center;
   gap: 0.5rem;
   padding: 0.4rem 0.5rem;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--read-overlay-subtle);
   border-radius: 6px;
   font-size: 0.85rem;
   color: var(--read-text, #e9dcc6);
@@ -212,8 +212,8 @@ function pctOf(j) {
 .job-row.job-active {
   flex-direction: column;
   align-items: stretch;
-  background: rgba(255, 180, 60, 0.06);
-  border: 1px solid rgba(255, 180, 60, 0.18);
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border);
   padding: 0.55rem 0.7rem;
 }
 
@@ -224,23 +224,23 @@ function pctOf(j) {
 }
 
 .job-head strong {
-  color: #ffd88a;
+  color: var(--read-han);
 }
 
 .job-id {
   font-family: monospace;
   font-size: 0.74rem;
   color: var(--read-text-faint, rgba(233, 220, 198, 0.55));
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--read-overlay-subtle);
   padding: 0.1rem 0.4rem;
   border-radius: 3px;
   margin-left: auto;
 }
 
 .cancel-btn {
-  background: rgba(196, 86, 61, 0.18);
-  border: 1px solid rgba(196, 86, 61, 0.4);
-  color: #f09c8d;
+  background: var(--read-vermilion-soft);
+  border: 1px solid var(--read-vermilion);
+  color: var(--read-vermilion-text);
   padding: 0.2rem 0.6rem;
   border-radius: 4px;
   font-size: 0.78rem;
@@ -248,7 +248,7 @@ function pctOf(j) {
 }
 
 .cancel-btn:hover {
-  background: rgba(196, 86, 61, 0.32);
+  background: color-mix(in srgb, var(--read-vermilion) 26%, transparent);
 }
 
 .job-bar-row {
@@ -261,14 +261,14 @@ function pctOf(j) {
 .job-bar-wrap {
   flex: 1;
   height: 6px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--read-overlay-hover);
   border-radius: 3px;
   overflow: hidden;
 }
 
 .job-bar {
   height: 100%;
-  background: linear-gradient(90deg, #ffb74d, #ff9800);
+  background: var(--read-btn-grad);
   transition: width 0.4s ease;
 }
 
@@ -304,7 +304,7 @@ function pctOf(j) {
 .job-error {
   flex-basis: 100%;
   font-size: 0.75rem;
-  color: #f09c8d;
+  color: var(--read-vermilion-text);
   padding-left: 1.5rem;
 }
 </style>

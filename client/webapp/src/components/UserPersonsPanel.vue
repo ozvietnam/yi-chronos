@@ -48,11 +48,12 @@ const newDraft = ref({
 
 const editingId = ref(null);
 const editDraft = ref({});
+const confirmDeleteId = ref(null);
 const status = ref({ kind: "", message: "" });
 
 function relationLabel(rel) {
   const r = RELATIONSHIPS.find((x) => x.value === rel);
-  return r ? `${r.emoji} ${r.label}` : rel;
+  return r ? r.label : rel;
 }
 
 function generatePersonKey(name, relationship) {
@@ -123,18 +124,22 @@ async function saveEdit() {
 }
 
 async function confirmDelete(p) {
-  if (!confirm(`Xoá hồ sơ "${p.name}"? Hành động không thể hoàn tác.`)) return;
+  if (confirmDeleteId.value !== p.id) {
+    confirmDeleteId.value = p.id;
+    return;
+  }
+  confirmDeleteId.value = null;
   try {
     await deleteMyPerson(p.id);
-    status.value = { kind: "success", message: `✓ Đã xoá ${p.name}` };
+    status.value = { kind: "success", message: `Đã xoá hồ sơ ${p.name}.` };
   } catch (e) {
     status.value = { kind: "error", message: e.message };
   }
 }
 
-async function setActive(personKey) {
-  setActivePerson(personKey);
-  status.value = { kind: "success", message: `✓ Đã chọn hồ sơ hoạt động: ${personKey}` };
+async function setActive(p) {
+  setActivePerson(p.person_key);
+  status.value = { kind: "success", message: `Đang xem hồ sơ của ${p.name}.` };
 }
 
 onMounted(() => {
@@ -148,21 +153,21 @@ onMounted(() => {
   <div class="upp-wrap">
     <header class="upp-head">
       <div>
-        <h2>👨‍👩‍👧 Hồ sơ cá nhân (server)</h2>
+        <h2>Hồ sơ đã lưu</h2>
         <p>
           <template v-if="isAuthenticated">
-            Đang đăng nhập: <b>{{ currentUser?.display_name }}</b> ({{ currentUser?.email }})
-            · Dữ liệu lưu vĩnh viễn trên server, đồng bộ giữa các thiết bị.
+            Tài khoản: <b>{{ currentUser?.display_name }}</b> ({{ currentUser?.email }})
+            · Đồng bộ tự động giữa các thiết bị.
           </template>
           <template v-else>
-            ⚠️ <b>Chưa đăng nhập</b> — bấm "🔑 Đăng nhập" góc phải trên cùng để dùng tính năng này.
+            <b>Chưa đăng nhập</b> — bấm "Đăng nhập" ở góc phải trên cùng để xem hồ sơ đã lưu.
           </template>
         </p>
       </div>
       <button v-if="isAuthenticated" class="upp-refresh"
               @click="loadMyPersons" :disabled="isSyncing"
-              :title="isSyncing ? 'Đang đồng bộ...' : 'Tải lại từ server'">
-        {{ isSyncing ? "⏳" : "🔄" }} Refresh
+              :title="isSyncing ? 'Đang đồng bộ...' : 'Tải lại từ máy chủ'">
+        {{ isSyncing ? "Đang tải…" : "Tải lại" }}
       </button>
     </header>
 
@@ -174,15 +179,15 @@ onMounted(() => {
     </div>
 
     <div v-if="!isAuthenticated" class="upp-guest">
-      <p>Khi anh đăng nhập, tab này sẽ hiện hồ sơ vợ / con / đồng nghiệp đã lưu.</p>
+      <p>Khi bạn đăng nhập, mục này sẽ hiện hồ sơ người thân đã lưu.</p>
     </div>
 
     <template v-else>
       <!-- Persons list -->
       <section class="upp-persons">
-        <h3>{{ apiPersons.length }} hồ sơ trong namespace</h3>
+        <h3>{{ apiPersons.length }} hồ sơ</h3>
         <p v-if="!apiPersons.length" class="upp-empty">
-          Chưa có hồ sơ nào — thêm bằng form bên dưới.
+          Chưa có hồ sơ nào — thêm bằng mẫu bên dưới.
         </p>
         <div v-for="p in apiPersons" :key="p.id" class="upp-card"
              :class="{ active: apiActivePersonKey === p.person_key }">
@@ -191,23 +196,25 @@ onMounted(() => {
               <div class="upp-name">
                 <span class="upp-rel">{{ relationLabel(p.relationship) }}</span>
                 <strong>{{ p.name }}</strong>
-                <span v-if="apiActivePersonKey === p.person_key" class="upp-active-tag">★ Đang dùng</span>
+                <span v-if="apiActivePersonKey === p.person_key" class="upp-active-tag">Đang xem</span>
               </div>
               <div class="upp-actions">
-                <button @click="setActive(p.person_key)" :disabled="apiActivePersonKey === p.person_key"
-                        :title="apiActivePersonKey === p.person_key ? 'Đang là hồ sơ hoạt động' : 'Chọn làm hồ sơ hoạt động cho panels'">
-                  ★
+                <button @click="setActive(p)" :disabled="apiActivePersonKey === p.person_key"
+                        :title="apiActivePersonKey === p.person_key ? 'Đang xem hồ sơ này' : 'Chọn để xem lá số'">
+                  {{ apiActivePersonKey === p.person_key ? "Đang dùng" : "Chọn" }}
                 </button>
-                <button @click="startEdit(p)" title="Sửa">✏️</button>
-                <button @click="confirmDelete(p)" class="upp-danger" title="Xoá">🗑</button>
+                <button @click="startEdit(p)" title="Sửa">Sửa</button>
+                <button @click="confirmDelete(p)" class="upp-danger" title="Xoá">
+                  {{ confirmDeleteId === p.id ? "Xác nhận xoá" : "Xoá" }}
+                </button>
+                <button v-if="confirmDeleteId === p.id" @click="confirmDeleteId = null">Huỷ</button>
               </div>
             </div>
             <div class="upp-card-body">
               <span><b>Sinh thần:</b> {{ p.birth_datetime_local || `năm ${p.birth_year}` || "—" }}</span>
               <span><b>Giới tính:</b> {{ p.gender || "—" }}</span>
               <span v-if="p.birth_place"><b>Nơi sinh:</b> {{ p.birth_place }}</span>
-              <span><b>Key:</b> <code>{{ p.person_key }}</code></span>
-              <p v-if="p.notes" class="upp-notes">📝 {{ p.notes }}</p>
+              <p v-if="p.notes" class="upp-notes">{{ p.notes }}</p>
             </div>
           </template>
           <template v-else>
@@ -218,7 +225,7 @@ onMounted(() => {
               <label>Quan hệ
                 <select v-model="editDraft.relationship">
                   <option v-for="r in RELATIONSHIPS" :key="r.value" :value="r.value">
-                    {{ r.emoji }} {{ r.label }}
+                    {{ r.label }}
                   </option>
                 </select>
               </label>
@@ -263,10 +270,10 @@ onMounted(() => {
           <label class="upp-full">Tên đầy đủ <span class="req">*</span>
             <input v-model="newDraft.name" type="text" placeholder="vd: Nguyễn Văn A" />
           </label>
-          <label>Quan hệ với anh
+          <label>Quan hệ với bạn
             <select v-model="newDraft.relationship">
               <option v-for="r in RELATIONSHIPS" :key="r.value" :value="r.value">
-                {{ r.emoji }} {{ r.label }}
+                {{ r.label }}
               </option>
             </select>
           </label>
@@ -279,7 +286,7 @@ onMounted(() => {
           <label>Năm sinh
             <input v-model.number="newDraft.birth_year" type="number" min="1900" max="2100" placeholder="1992" />
           </label>
-          <label class="upp-full">Sinh thần đầy đủ (cho engine — datetime-local)
+          <label class="upp-full">Ngày giờ sinh đầy đủ
             <input v-model="newDraft.birth_datetime_local" type="datetime-local" />
           </label>
           <GioDongHo class="upp-full" :sinh="newDraft.birth_datetime_local" chi-nho />
@@ -315,8 +322,8 @@ onMounted(() => {
 .upp-status {
   padding: 0.45rem 0.7rem; border-radius: 4px; margin-bottom: 0.8rem; font-size: 0.85rem;
 }
-.upp-status-success { background: #064e3b; border: 1px solid #10b981; color: #6ee7b7; }
-.upp-status-error { background: #7f1d1d; border: 1px solid #ef4444; color: var(--read-red); }
+.upp-status-success { background: var(--read-note-bg); border: 1px solid var(--read-jade); color: var(--read-green); }
+.upp-status-error { background: var(--read-vermilion-soft); border: 1px solid var(--read-vermilion); color: var(--read-red); }
 
 .upp-guest {
   padding: 1.5rem; background: var(--read-surface); border-radius: 6px; text-align: center; color: var(--read-text-dim);
@@ -344,18 +351,18 @@ onMounted(() => {
 .upp-rel { font-size: 0.78rem; color: var(--read-text-dim); }
 .upp-name strong { color: var(--read-heading); font-size: 1rem; }
 .upp-active-tag {
-  background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
-  padding: 1px 7px; border-radius: 3px; font-size: 0.7rem; font-weight: 600;
+  background: var(--read-btn-bg); color: var(--read-btn-fg);
+  padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; font-weight: 700;
 }
-.upp-actions { display: flex; gap: 0.3rem; }
+.upp-actions { display: flex; gap: 0.35rem; flex-wrap: wrap; }
 .upp-actions button {
   background: transparent; border: 1px solid var(--read-border); color: var(--read-text-soft);
-  width: 28px; height: 28px; border-radius: 4px; cursor: pointer; font-size: 0.85rem;
+  min-height: 30px; padding: 2px 9px; border-radius: 4px; cursor: pointer; font-size: 0.78rem;
 }
-.upp-actions button:hover:not(:disabled) { background: var(--read-surface-elevated); }
-.upp-actions button:disabled { opacity: 0.4; cursor: not-allowed; }
+.upp-actions button:hover:not(:disabled) { background: var(--read-surface-elevated); color: var(--read-heading); }
+.upp-actions button:disabled { opacity: 0.55; cursor: not-allowed; }
 .upp-actions .upp-danger { color: var(--read-red); }
-.upp-actions .upp-danger:hover { background: rgba(239,68,68,0.15); border-color: #ef4444; }
+.upp-actions .upp-danger:hover { background: var(--read-vermilion-soft); border-color: var(--read-vermilion); }
 
 .upp-card-body {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -395,9 +402,11 @@ onMounted(() => {
   font-size: 0.88rem; font-weight: 600;
 }
 .upp-primary {
-  background: linear-gradient(135deg, #10b981, #059669); color: #fff;
+  background: var(--read-btn-grad); color: var(--read-btn-fg);
+  border: 1px solid var(--read-rule);
+  box-shadow: var(--read-btn-shadow);
 }
-.upp-primary:hover { background: linear-gradient(135deg, #34d399, #10b981); }
+.upp-primary:hover { opacity: 0.92; }
 .upp-secondary { background: var(--read-surface-elevated); color: var(--read-text-soft); }
 .upp-secondary:hover { background: var(--read-surface-elevated); }
 </style>

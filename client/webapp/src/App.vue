@@ -179,6 +179,7 @@ const NAV_GROUPS = [
   { label: "Luận giải", tabs: [
     { id: "chan-dung", icon: "chan-dung", label: "Chân dung" },
     { id: "hoi-hermes", icon: "hoi-hermes", label: "Hỏi chuyên gia" },
+    { id: "deep-reading", icon: "deep-reading", label: "Sổ tay chuyên sâu" },
   ] },
   { label: "Trường phái", tabs: [
     { id: "universe", icon: "universe", label: "Vũ trụ hiện tại" },
@@ -198,6 +199,37 @@ const NAV_GROUPS = [
     { id: "family", icon: "family", label: "Gia đạo" },
     { id: "gps", icon: "gps", label: "Nhịp giờ trong ngày" },
     { id: "health", icon: "health", label: "Sức khỏe" },
+    { id: "settings", icon: "settings", label: "Cài đặt" },
+  ] },
+];
+const NAV_USER_GROUPS = [
+  { label: "Luận giải", tabs: [
+    { id: "chan-dung", icon: "chan-dung", label: "Chân dung" },
+    { id: "hoi-hermes", icon: "hoi-hermes", label: "Hỏi chuyên gia" },
+    { id: "deep-reading", icon: "deep-reading", label: "Sổ tay chuyên sâu" },
+    { id: "my-publications", icon: "my-publications", label: "Bài luận đã lưu" },
+  ] },
+  { label: "Môn cổ học", tabs: [
+    { id: "tu-vi", icon: "tu-vi", label: "Tử Vi" },
+    { id: "bat-tu", icon: "bat-tu", label: "Bát Tự & Hà Lạc" },
+    { id: "maihoa", icon: "maihoa", label: "Mai Hoa" },
+    { id: "luc-hao", icon: "luc-hao", label: "Lục Hào" },
+    { id: "lien-hoa", icon: "lien-hoa", label: "Liên Hoa" },
+    { id: "ky-mon", icon: "ky-mon", label: "Kỳ Môn" },
+    { id: "hoang-cuc", icon: "hoang-cuc", label: "Hoàng Cực" },
+    { id: "western", icon: "western", label: "Chiêm tinh phương Tây" },
+    { id: "pytago", icon: "pytago", label: "Thần số học" },
+    { id: "universe", icon: "universe", label: "Vũ trụ hiện tại" },
+  ] },
+  { label: "Thư viện & Đời sống", tabs: [
+    { id: "library", icon: "library", label: "Thư viện sách" },
+    { id: "gieo-duyen", icon: "gieo-duyen", label: "Gieo duyên" },
+    { id: "family", icon: "family", label: "Gia đạo" },
+    { id: "gps", icon: "gps", label: "Nhịp giờ trong ngày" },
+    { id: "health", icon: "health", label: "Sức khỏe" },
+  ] },
+  { label: "Tài khoản", tabs: [
+    { id: "profiles", icon: "profiles", label: "Hồ sơ" },
     { id: "settings", icon: "settings", label: "Cài đặt" },
   ] },
 ];
@@ -596,7 +628,7 @@ onBeforeUnmount(() => {
         <button type="button" class="tab-dau" :class="{ active: activeMainTab === 'trang-chu' }" @click="veTrangDau">
           <House :size="15" /> Trang đầu
         </button>
-        <template v-if="!isOwner">
+        <template v-if="!isAuthenticated">
           <button type="button" class="tab-phu" :class="{ active: activeMainTab === 'hoi-hermes' }" @click="activeMainTab = 'hoi-hermes'">
             <MessageCircle :size="15" /> Hỏi chuyên gia
           </button>
@@ -605,6 +637,15 @@ onBeforeUnmount(() => {
           </button>
           <NavDropdown
             :group="NAV_KHACH_THEM"
+            :active="activeMainTab"
+            @select="activeMainTab = $event"
+          />
+        </template>
+        <template v-else-if="!isOwner">
+          <NavDropdown
+            v-for="g in NAV_USER_GROUPS"
+            :key="g.label"
+            :group="g"
             :active="activeMainTab"
             @select="activeMainTab = $event"
           />
@@ -1135,7 +1176,7 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- Floating Hermes chat — luôn hiện ở góc dưới phải mọi tab -->
-    <YiHermesChat v-if="isAuthenticated" :active-tab="activeMainTab" />
+    <YiHermesChat v-if="isAuthenticated" :active-tab="activeMainTab" @navigate="(tab) => (activeMainTab = tab)" />
 
     <!-- Global wiki popup — hiển thị khi click 1 thuật ngữ Tử Vi trong panel -->
     <WikiPopup />

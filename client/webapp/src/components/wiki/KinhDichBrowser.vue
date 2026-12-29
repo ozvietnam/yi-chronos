@@ -246,7 +246,7 @@ onMounted(loadList);
 }
 .kdb-list-card {
   background: var(--read-surface); border: 1px solid var(--read-border); border-radius: 6px; padding: .6rem .8rem;
-  cursor: pointer; transition: all .15s;
+  cursor: pointer; transition: background-color 150ms var(--ease-out-quart), border-color 150ms var(--ease-out-quart), color 150ms var(--ease-out-quart);
 }
 .kdb-list-card:hover { background: var(--read-bg-soft); border-color: var(--read-rule); }
 .kdb-list-card.active { background: var(--read-bg-soft); border-color: var(--read-rule); box-shadow: inset 3px 0 0 var(--read-rule); }

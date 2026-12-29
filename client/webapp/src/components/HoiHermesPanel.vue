@@ -7,6 +7,7 @@
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { sessionToken } from "../stores/authStore.js";
+import ActivePersonBar from "./ActivePersonBar.vue";
 
 const sages = ref([]);
 const picked = ref(new Set());      // tag sage user chọn; rỗng = auto (Trọng tài tự chọn)
@@ -112,6 +113,7 @@ onUnmounted(stopTimers);
       <p class="hh-sub">Nhiều cách xem cùng đọc lá số của <b>{{ personName }}</b> theo câu bạn hỏi, rồi gộp lại thành một
         câu trả lời, có ghi chỗ các cách xem nói khác nhau. Không cần chọn môn, máy tự chọn môn hợp với câu hỏi. Đây là cách soi lại việc, không đoán trước.</p>
     </header>
+    <ActivePersonBar />
 
     <!-- Chọn sage -->
     <div class="hh-pickers">
@@ -180,8 +182,8 @@ onUnmounted(stopTimers);
   border: 1px solid var(--read-border); background: var(--read-bg-soft); color: var(--read-text); box-sizing: border-box; }
 .hh-q:focus { outline: none; border-color: var(--read-rule); }
 .hh-actions { display: flex; gap: .8rem; align-items: center; margin: .7rem 0; flex-wrap: wrap; }
-.hh-ask { min-height: 44px; padding: .6rem 1.35rem; border: 1px solid var(--accent-gold); border-radius: 8px; font-weight: 700; font-size: .95rem;
-  cursor: pointer; background: var(--accent-gold); color: var(--bg-app); }
+.hh-ask { min-height: 44px; padding: .6rem 1.35rem; border: 1px solid var(--read-rule); border-radius: 8px; font-weight: 700; font-size: .95rem;
+  cursor: pointer; background: var(--read-btn-grad); color: var(--read-btn-fg); box-shadow: var(--read-btn-shadow); }
 .hh-ask:hover:not(:disabled) { opacity: .92; }
 .hh-ask:disabled { opacity: .6; cursor: wait; }
 .hh-note { font-size: .875rem; color: var(--read-text-dim); }

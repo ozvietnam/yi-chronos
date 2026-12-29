@@ -135,31 +135,31 @@ function fmtDateTime(iso) {
 <style scoped>
 .lr-panel { display: flex; flex-direction: column; gap: 12px; }
 .lr-note {
-  font-size: 0.82rem; color: rgba(255,255,255,0.7);
-  border-left: 2px solid rgba(232,201,90,0.5); padding-left: 10px;
+  font-size: 0.82rem; color: var(--read-text-dim);
+  border-left: 2px solid var(--read-border-strong); padding-left: 10px;
   margin: 0; line-height: 1.5;
 }
 .lr-form {
   display: grid; grid-template-columns: 1.6fr 1.2fr 0.6fr auto auto;
   gap: 8px; align-items: end;
-  background: rgba(255,255,255,0.03); padding: 10px; border-radius: 8px;
+  background: var(--read-overlay-subtle); padding: 10px; border-radius: 8px;
 }
 .lr-form label { display: flex; flex-direction: column; gap: 4px;
-  font-size: 0.74rem; color: rgba(255,255,255,0.7); }
+  font-size: 0.74rem; color: var(--read-text-dim); }
 .lr-form input {
-  background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15);
-  color: #fff; border-radius: 5px; padding: 5px 7px; font-size: 0.82rem;
+  background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
+  color: var(--read-heading); border-radius: 5px; padding: 5px 7px; font-size: 0.82rem;
 }
 .lr-loc { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 .lr-presets { display: flex; gap: 2px; }
 .preset-btn {
-  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
-  color: rgba(255,255,255,0.85); padding: 5px 7px; border-radius: 4px;
+  background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
+  color: var(--read-text-soft); padding: 5px 7px; border-radius: 4px;
   font-size: 0.72rem; cursor: pointer;
 }
 .apply-btn {
-  background: rgba(232,201,90,0.18); border: 1px solid rgba(232,201,90,0.5);
-  color: #e8c95a; padding: 7px 14px; border-radius: 6px;
+  background: var(--read-cite-bg); border: 1px solid var(--read-border-strong);
+  color: var(--read-han); padding: 7px 14px; border-radius: 6px;
   font-size: 0.82rem; font-weight: 600; cursor: pointer;
 }
 
@@ -168,28 +168,28 @@ function fmtDateTime(iso) {
   display: flex; flex-direction: column; gap: 4px;
 }
 .lr-list li {
-  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
   border-radius: 6px; padding: 8px 10px; cursor: pointer;
 }
-.lr-list li:hover { background: rgba(255,255,255,0.07); }
-.lr-list li.expanded { background: rgba(232,201,90,0.05); border-color: rgba(232,201,90,0.3); }
+.lr-list li:hover { background: var(--read-overlay-hover); }
+.lr-list li.expanded { background: var(--read-cite-bg); border-color: var(--read-border); }
 
 .head {
   display: flex; justify-content: space-between; align-items: baseline;
   font-size: 0.82rem; gap: 8px;
 }
-.idx { color: #e8c95a; font-weight: 600; }
-.dt { color: rgba(255,255,255,0.85); flex: 1; }
+.idx { color: var(--read-han); font-weight: 600; }
+.dt { color: var(--read-text-soft); flex: 1; }
 .el { font-weight: 600; font-size: 0.78rem; }
 
 .body {
   display: flex; gap: 16px; margin-top: 4px;
-  font-size: 0.78rem; color: rgba(255,255,255,0.78);
+  font-size: 0.78rem; color: var(--read-text-soft);
   flex-wrap: wrap;
 }
-.body b { color: rgba(255,255,255,0.5); font-weight: 400; }
+.body b { color: var(--read-text-dim); font-weight: 400; }
 
-.detail { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.1); }
+.detail { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--read-border); }
 
 .b-list {
   list-style: none; margin: 0; padding: 0;
@@ -201,12 +201,12 @@ function fmtDateTime(iso) {
   font-size: 0.74rem; padding: 1px 4px;
   background: transparent; border: none; cursor: default;
 }
-.bn { color: rgba(255,255,255,0.55); }
+.bn { color: var(--read-text-dim); }
 .bd { font-family: ui-monospace, monospace; font-size: 0.72rem; }
-.retro { color: #e89a8c; font-weight: 700; }
+.retro { color: var(--read-vermilion-text); font-weight: 700; }
 
 .empty-hint {
-  font-size: 0.85rem; color: rgba(255,255,255,0.5);
+  font-size: 0.85rem; color: var(--read-text-dim);
   text-align: center; padding: 24px 0; margin: 0;
 }
 </style>

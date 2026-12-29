@@ -198,7 +198,7 @@ function close() {
 <style scoped>
 .modal-backdrop {
   position: fixed; inset: 0;
-  background: rgba(14, 10, 7, 0.78);
+  background: var(--read-surface);
   display: flex; align-items: center; justify-content: center;
   z-index: 100; padding: 1rem; backdrop-filter: blur(4px);
 }
@@ -256,7 +256,7 @@ function close() {
 }
 
 .form-row input, .form-row select {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--read-overlay-subtle);
   border: 1px solid var(--read-border, rgba(201, 161, 74, 0.24));
   border-radius: 6px;
   color: var(--read-text, #e9dcc6);
@@ -315,7 +315,7 @@ function close() {
 .worker-pill {
   flex: 1;
   padding: 0.55rem 0;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--read-overlay-subtle);
   border: 1px solid var(--read-border, rgba(201, 161, 74, 0.22));
   color: var(--read-text, #e9dcc6);
   border-radius: 6px;
@@ -326,12 +326,12 @@ function close() {
 }
 
 .worker-pill:hover {
-  background: rgba(201, 161, 74, 0.14);
+  background: var(--read-cite-bg);
 }
 
 .worker-pill.active {
-  background: linear-gradient(135deg, #c9a14a, #a67c2e);
-  color: #1c140a;
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg);
   border-color: transparent;
   box-shadow: 0 2px 8px rgba(201, 161, 74, 0.35);
 }
@@ -349,8 +349,8 @@ function close() {
 }
 
 .error-msg {
-  color: #f09c8d;
-  background: rgba(196, 86, 61, 0.16);
+  color: var(--read-vermilion-text);
+  background: var(--read-vermilion-soft);
   border-radius: 6px;
   padding: 0.6rem 0.9rem;
   margin-top: 1rem;
@@ -361,14 +361,14 @@ function close() {
   display: flex; gap: 0.6rem;
   padding: 1rem 1.5rem;
   border-top: 1px solid var(--read-border, rgba(201, 161, 74, 0.2));
-  background: rgba(0, 0, 0, 0.22);
+  background: var(--read-overlay-subtle);
   justify-content: flex-end;
 }
 
 .btn-primary {
   padding: 0.55rem 1.2rem;
-  background: linear-gradient(135deg, #c9a14a, #a67c2e);
-  color: #1c140a; border: none;
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg); border: none;
   border-radius: 8px; font-weight: 700; font-size: 0.88rem;
   cursor: pointer;
 }
@@ -377,7 +377,7 @@ function close() {
 
 .btn-secondary {
   padding: 0.55rem 1rem;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--read-overlay-subtle);
   color: var(--read-text, #e9dcc6);
   border: 1px solid var(--read-border, rgba(201, 161, 74, 0.28));
   border-radius: 8px; font-size: 0.86rem;
@@ -385,6 +385,6 @@ function close() {
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--read-overlay-hover);
 }
 </style>

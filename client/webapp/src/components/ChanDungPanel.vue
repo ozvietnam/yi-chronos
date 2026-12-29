@@ -8,6 +8,7 @@ import { kemTuHoaPhai, phaiTuHoa } from "../composables/useTuHoaPhai.js";
 import { ref, computed, watch, onMounted } from "vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { sessionToken } from "../stores/authStore.js";
+import ActivePersonBar from "./ActivePersonBar.vue";
 
 const emit = defineEmits(["open-product", "open-page"]);
 
@@ -89,6 +90,7 @@ onMounted(load);
       <p class="cd-sub">Nhìn lại tính cách và điểm mạnh của bạn qua ba góc nhìn cổ điển, <b>không phán trước tốt xấu</b>.
         Lá số cho biết nét bẩm sinh, còn cách sống và rèn giũa vẫn nằm ở chính mình.</p>
     </header>
+    <ActivePersonBar />
 
     <p v-if="!hasBirth" class="cd-empty">Chọn người có <b>giờ sinh</b> ở tab Hồ sơ để xem chân dung.</p>
     <p v-else-if="loading" class="cd-loading">Đang dựng chân dung…</p>

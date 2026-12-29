@@ -22,6 +22,11 @@ const cheDo = defineModel("cheDo", { type: String, default: "co_ban" });
 const theDangMo = ref(null);
 const { theCuaSao } = useTheAnhSao();
 
+const HANH_CLASS = { 'Thủy': 'hanh-thuy', 'Mộc': 'hanh-moc', 'Hỏa': 'hanh-hoa', 'Kim': 'hanh-kim', 'Thổ': 'hanh-tho' };
+const HOA_CLASS = { 'Lộc': 'hoa-loc', 'Quyền': 'hoa-quyen', 'Khoa': 'hoa-khoa', 'Kỵ': 'hoa-ky' };
+const hanhClass = (h) => HANH_CLASS[h] || '';
+const hoaClass = (h) => HOA_CLASS[h] || '';
+
 // Đại Vận lookup: branch_index → cycle info {start_age, end_age, cycle_index}
 const dvByBranch = computed(() => {
   const out = {};
@@ -160,6 +165,8 @@ const grid = computed(() => {
     <span class="cmb-hint">{{ cheDo === 'co_ban' ? 'chỉ 14 chính tinh + Tứ Hóa (dễ nhìn)' : 'hiện đủ mọi lớp sao & vận' }}</span>
   </div>
 
+  <p class="laso-scroll-hint">Vuốt ngang để xem đủ 12 cung lá số và tuổi Đại Vận.</p>
+  <div class="laso-scroll-wrap">
   <div class="laso-grid" :class="{ 'mode-co-ban': cheDo === 'co_ban' }">
     <template v-for="(row, r) in grid" :key="r">
       <div
@@ -177,10 +184,7 @@ const grid = computed(() => {
           <!-- Header: element chip · branch — palace name — DV age -->
           <header class="cell-head">
             <div class="cell-head-left">
-              <span class="elem-chip"
-                :style="{ background: ELEMENT_COLOR[BRANCH_ELEMENT[cell.branchIndex]] + '30',
-                          color: ELEMENT_COLOR[BRANCH_ELEMENT[cell.branchIndex]],
-                          borderColor: ELEMENT_COLOR[BRANCH_ELEMENT[cell.branchIndex]] + '60' }">
+              <span class="elem-chip" :class="hanhClass(BRANCH_ELEMENT[cell.branchIndex])">
                 {{ BRANCH_ELEMENT[cell.branchIndex][0] }}
               </span>
               <span class="cell-branch">
@@ -201,13 +205,12 @@ const grid = computed(() => {
           <!-- Chính tinh — lớn, có màu ngũ hành -->
           <ul class="stars chinh">
             <li v-for="s in cell.chinh" :key="s.name" class="star chinh-tinh"
-                :style="{ color: ELEMENT_COLOR[CHINH_TINH_HANH[s.name]] || '#f5e6b1' }">
+                :class="hanhClass(CHINH_TINH_HANH[s.name])">
               <AnhSao :the="theCuaSao(s)" :ten="s.name" @mo="theDangMo = $event" />
               {{ s.name }}
               <span v-if="cheDo === 'nang_cao' && s.ds" class="ds-badge" :style="{ color: s.ds.color, borderColor: s.ds.color }"
                 :title="s.ds.label">{{ s.ds.abbrev }}</span>
-              <span v-if="s.hoa" class="hoa-badge"
-                :style="{ background: HOA_COLOR[s.hoa] + '33', color: HOA_COLOR[s.hoa], borderColor: HOA_COLOR[s.hoa] }">
+              <span v-if="s.hoa" class="hoa-badge" :class="hoaClass(s.hoa)">
                 {{ HOA_TAT[s.hoa] }}
               </span>
             </li>
@@ -218,8 +221,7 @@ const grid = computed(() => {
             <li v-for="s in cell.phu" :key="s.name" class="star phu-tinh">
               <AnhSao :the="theCuaSao(s)" :ten="s.name" @mo="theDangMo = $event" />
               {{ s.name }}
-              <span v-if="s.hoa" class="hoa-badge"
-                :style="{ background: HOA_COLOR[s.hoa] + '33', color: HOA_COLOR[s.hoa] }">
+              <span v-if="s.hoa" class="hoa-badge" :class="hoaClass(s.hoa)">
                 {{ HOA_TAT[s.hoa] }}
               </span>
             </li>
@@ -325,7 +327,7 @@ const grid = computed(() => {
           <div class="center-info center-hoa">
             <div class="ci-hoa-title">Tứ Hóa năm {{ laSo.year_stem }}</div>
             <div class="hoa-line" v-for="(star, hoa) in laSo.tu_hoa" :key="hoa">
-              <span class="hoa-tag" :style="{ background: HOA_COLOR[hoa] + '30', color: HOA_COLOR[hoa], borderColor: HOA_COLOR[hoa] + '60' }">
+              <span class="hoa-tag" :class="hoaClass(hoa)">
                 {{ hoa }}
               </span>
               <em>{{ star }}</em>
@@ -345,6 +347,7 @@ const grid = computed(() => {
         </template>
       </div>
     </template>
+  </div>
   </div>
 
   <Teleport to="body">
@@ -375,35 +378,35 @@ const grid = computed(() => {
 <style scoped>
 /* Chế độ hiển thị địa bàn (Cơ bản gọn / Nâng cao đủ) */
 .chart-mode-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 8px; }
-.cmb-label { font-size: 12px; color: rgba(230,238,245,0.6); font-weight: 600; }
-.cmb-toggle { display: inline-flex; border: 1px solid rgba(232,201,90,0.35); border-radius: 8px; overflow: hidden; }
+.cmb-label { font-size: 12px; color: var(--read-text-dim); font-weight: 600; }
+.cmb-toggle { display: inline-flex; border: 1px solid var(--read-border-strong); border-radius: 8px; overflow: hidden; }
 .cmb-toggle button { padding: 5px 14px; font-size: 12.5px; font-weight: 600; border: none; cursor: pointer;
-  background: transparent; color: rgba(230,238,245,0.55); }
-.cmb-toggle button.on { background: rgba(232,201,90,0.18); color: #e8c95a; }
-.cmb-hint { font-size: 11px; color: rgba(230,238,245,0.4); font-style: italic; }
+  background: transparent; color: var(--read-text-dim); transition: background 0.16s var(--ease-out-quart), color 0.16s var(--ease-out-quart); }
+.cmb-toggle button.on { background: var(--read-cite-bg); color: var(--read-han); }
+.cmb-hint { font-size: 11px; color: var(--read-text-faint); font-style: italic; }
 
-/* Cổng "Đọc sâu" — mở các khối luận nặng */
-
+/* Mệnh Bàn Khắc Gỗ Ô Ti Lan — 4×4 */
 .laso-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(4, minmax(150px, auto));
   gap: 3px;
-  background: rgba(232, 201, 90, 0.06);
-  padding: 4px;
+  background: var(--read-bg-soft);
+  padding: 5px;
   border-radius: 6px;
-  border: 1px solid rgba(232, 201, 90, 0.25);
-  box-shadow: 0 0 0 3px rgba(232, 201, 90, 0.04), inset 0 0 40px rgba(0,0,0,0.3);
+  border: 1px solid var(--read-border-strong);
+  box-shadow: 0 0 0 2px var(--read-overlay-subtle), inset 0 0 0 1px var(--read-border);
 }
 /* Cơ bản: ít sao → ô thấp hơn, địa bàn gọn hơn */
 .laso-grid.mode-co-ban { grid-template-rows: repeat(4, minmax(100px, auto)); }
 
 .laso-cell {
-  background: rgba(12, 18, 28, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
   border-radius: 3px;
   padding: 5px 6px 4px;
   font-size: 11px;
+  color: var(--read-text);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -411,24 +414,42 @@ const grid = computed(() => {
   overflow: hidden;
 }
 .laso-cell.center {
-  background: rgba(20, 28, 42, 0.9);
-  border-color: rgba(232, 201, 90, 0.15);
+  background: var(--read-surface-elevated);
+  border-color: var(--read-border);
 }
 .laso-cell.is-menh {
-  background: rgba(232, 201, 90, 0.09);
-  border-color: rgba(232, 201, 90, 0.55);
-  box-shadow: 0 0 8px rgba(232, 201, 90, 0.15) inset;
+  background: var(--read-cite-bg);
+  border-color: var(--read-rule);
+  box-shadow: 0 0 0 1px var(--read-border-strong) inset;
 }
 .laso-cell.is-than:not(.is-menh) {
-  border-left: 2px solid #d65a78;
+  border-left: 3px solid var(--read-vermilion);
 }
+
+/* ── Khoáng sắc Ngũ Hành & Tứ Hóa ── */
+.hanh-thuy { color: var(--hanh-thuy); }
+.hanh-moc { color: var(--hanh-moc); }
+.hanh-hoa { color: var(--hanh-hoa); }
+.hanh-kim { color: var(--hanh-kim); }
+.hanh-tho { color: var(--hanh-tho); }
+
+.elem-chip.hanh-thuy { color: var(--hanh-thuy); border-color: var(--hanh-thuy); background: var(--read-overlay-subtle); }
+.elem-chip.hanh-moc { color: var(--hanh-moc); border-color: var(--hanh-moc); background: var(--read-note-bg); }
+.elem-chip.hanh-hoa { color: var(--hanh-hoa); border-color: var(--hanh-hoa); background: var(--read-vermilion-soft); }
+.elem-chip.hanh-kim { color: var(--hanh-kim); border-color: var(--read-border-strong); background: var(--read-overlay-subtle); }
+.elem-chip.hanh-tho { color: var(--hanh-tho); border-color: var(--hanh-tho); background: var(--read-cite-bg); }
+
+.hoa-loc { color: var(--read-green); border-color: var(--read-jade); background: var(--read-note-bg); }
+.hoa-quyen { color: var(--read-han); border-color: var(--read-rule); background: var(--read-cite-bg); }
+.hoa-khoa { color: var(--read-jade-soft); border-color: var(--read-jade); background: var(--read-note-bg); }
+.hoa-ky { color: var(--read-vermilion-text); border-color: var(--read-vermilion); background: var(--read-vermilion-soft); }
 
 /* ── Palace cell header ── */
 .cell-head {
   display: flex;
   align-items: center;
   gap: 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid var(--read-border);
   padding-bottom: 4px;
   margin-bottom: 3px;
 }
@@ -438,19 +459,19 @@ const grid = computed(() => {
   font-weight: 800;
   padding: 0 3px;
   border-radius: 2px;
-  border: 1px solid;
+  border: 1px solid var(--read-border);
   line-height: 14px;
   letter-spacing: 0;
 }
 .cell-branch {
   font-size: 9.5px;
-  color: rgba(230, 238, 245, 0.45);
+  color: var(--read-text-dim);
   font-weight: 700;
   letter-spacing: 0.3px;
 }
 /* Can cung (Ngũ Hổ Độn) — "Đinh" trước địa chi → can-chi đầy đủ */
 .cell-can {
-  color: rgba(232, 201, 90, 0.5);
+  color: var(--read-han);
   margin-right: 2px;
   font-weight: 600;
 }
@@ -458,32 +479,32 @@ const grid = computed(() => {
 .ds-badge {
   font-size: 8px;
   font-weight: 800;
-  border: 1px solid;
+  border: 1px solid var(--read-border);
   border-radius: 2px;
   padding: 0 2px;
   margin-left: 2px;
   line-height: 1.35;
   vertical-align: middle;
-  opacity: 0.92;
+  background: var(--read-overlay-subtle);
 }
 .cell-palace {
   flex: 1;
   font-size: 11.5px;
-  color: rgba(245, 230, 177, 0.85);
+  color: var(--read-heading);
   font-weight: 700;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.cell-palace.is-menh-label { color: #e8c95a; font-size: 12px; }
-.cell-palace.is-than-label { color: #f5a5b5; }
+.cell-palace.is-menh-label { color: var(--read-han); font-size: 12px; }
+.cell-palace.is-than-label { color: var(--read-vermilion-text); }
 .dv-age-badge {
   flex-shrink: 0;
   font-size: 10px;
   font-weight: 800;
-  color: rgba(232, 201, 90, 0.6);
-  background: rgba(232, 201, 90, 0.08);
+  color: var(--read-han);
+  background: var(--read-cite-bg);
   border-radius: 2px;
   padding: 0 4px;
   line-height: 16px;
@@ -501,27 +522,27 @@ const grid = computed(() => {
   font-size: 11.5px;
   min-width: 0;
 }
-.chinh-tinh { font-weight: 800; font-size: 12px; line-height: 1.4; }
-.phu-tinh { color: #7dd3fc; font-size: 10.5px; }
+.chinh-tinh { font-weight: 800; font-size: 12px; line-height: 1.4; color: var(--read-heading); }
+.phu-tinh { color: var(--hanh-thuy); font-size: 10.5px; }
 .stars.sat { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 2px; }
 .sat-tinh {
-  color: #fca5a5; font-size: 9.5px;
+  color: var(--read-vermilion-text); font-size: 9.5px;
   padding: 1px 4px; border-radius: 2px;
-  background: rgba(252, 165, 165, 0.10);
+  background: var(--read-vermilion-soft);
 }
 .sat-tinh.loc-ton {
-  color: #86efac; font-weight: 700;
-  background: rgba(134, 239, 172, 0.14);
-  border: 1px solid rgba(134, 239, 172, 0.30);
+  color: var(--read-green); font-weight: 700;
+  background: var(--read-note-bg);
+  border: 1px solid var(--read-jade);
 }
 .sat-tinh.thien-ma {
-  color: #fde68a; font-weight: 600;
-  background: rgba(253, 230, 138, 0.13);
-  border: 1px solid rgba(253, 230, 138, 0.30);
+  color: var(--read-han); font-weight: 600;
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border-strong);
 }
 .stars.q2 {
   margin-top: 3px; padding-top: 3px;
-  border-top: 1px dashed rgba(168, 85, 247, 0.25);
+  border-top: 1px dashed var(--read-border);
   display: flex; flex-wrap: wrap; gap: 2px;
 }
 .q2-tinh {
@@ -529,10 +550,12 @@ const grid = computed(() => {
   font-family: ui-sans-serif, sans-serif;
 }
 .q2-tinh.thai-tue {
-  background: rgba(168, 85, 247, 0.18); color: #c084fc;
+  background: var(--read-cite-bg); color: var(--read-han);
+  border: 1px solid var(--read-border);
 }
 .q2-tinh.phu-q2 {
-  background: rgba(34, 211, 238, 0.15); color: #67e8f9;
+  background: var(--read-note-bg); color: var(--read-jade-soft);
+  border: 1px solid var(--read-border);
 }
 .stars.q3 {
   display: flex;
@@ -544,34 +567,34 @@ const grid = computed(() => {
   font-size: 8.8px;
   padding: 1px 4px;
   border-radius: 2px;
-  color: rgba(230, 238, 245, 0.78);
-  background: rgba(148, 163, 184, 0.11);
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  color: var(--read-text-soft);
+  background: var(--read-overlay-subtle);
+  border: 1px solid var(--read-border);
 }
 .bac-si-tinh {
-  color: #a7f3d0;
-  background: rgba(16, 185, 129, 0.12);
-  border-color: rgba(16, 185, 129, 0.22);
+  color: var(--read-green);
+  background: var(--read-note-bg);
+  border-color: var(--read-jade);
 }
 .tuong-tinh-tinh {
-  color: #fcd34d;
-  background: rgba(245, 158, 11, 0.12);
-  border-color: rgba(245, 158, 11, 0.22);
+  color: var(--read-han);
+  background: var(--read-cite-bg);
+  border-color: var(--read-border-strong);
 }
 .sao-le-tinh {
-  color: #c4b5fd;
-  background: rgba(139, 92, 246, 0.12);
-  border-color: rgba(139, 92, 246, 0.22);
+  color: var(--hanh-thuy);
+  background: var(--read-overlay-subtle);
+  border-color: var(--read-border);
 }
 .sao-le-tinh.group-triet {
-  color: #fecaca;
-  background: rgba(239, 68, 68, 0.14);
-  border-color: rgba(239, 68, 68, 0.28);
+  color: var(--read-vermilion-text);
+  background: var(--read-vermilion-soft);
+  border-color: var(--read-vermilion);
 }
 .sao-le-tinh.group-tuan {
-  color: #fed7aa;
-  background: rgba(249, 115, 22, 0.13);
-  border-color: rgba(249, 115, 22, 0.25);
+  color: var(--hanh-hoa);
+  background: var(--read-cite-bg);
+  border-color: var(--read-border-strong);
 }
 
 .hoa-badge {
@@ -579,7 +602,7 @@ const grid = computed(() => {
   font-size: 8.5px;
   padding: 0 4px;
   border-radius: 2px;
-  border: 1px solid;
+  border: 1px solid var(--read-border);
   font-weight: 700;
 }
 
@@ -599,8 +622,8 @@ const grid = computed(() => {
   padding: 1px 4px;
   border-radius: 2px;
   line-height: 14px;
-  background: rgba(148, 163, 184, 0.12);
-  color: #aab6c4;
+  background: var(--read-overlay-subtle);
+  color: var(--read-text-dim);
 }
 /* Nguyệt vận — tháng lưu nguyệt, đáy phải */
 .nguyetvan-mark {
@@ -609,8 +632,8 @@ const grid = computed(() => {
   padding: 1px 4px;
   border-radius: 2px;
   line-height: 14px;
-  background: rgba(124, 132, 248, 0.14);
-  color: #a5abf5;
+  background: var(--read-overlay-subtle);
+  color: var(--hanh-thuy);
 }
 .menh-mark, .than-mark, .dauquan-mark {
   font-size: 8.5px;
@@ -619,9 +642,9 @@ const grid = computed(() => {
   border-radius: 2px;
   line-height: 14px;
 }
-.menh-mark  { background: rgba(232, 201, 90, 0.2); color: #e8c95a; }
-.than-mark  { background: rgba(214, 90, 120, 0.2); color: #f5a5b5; }
-.dauquan-mark { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; font-family: "Songti SC", serif; }
+.menh-mark  { background: var(--read-cite-bg); color: var(--read-han); }
+.than-mark  { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
+.dauquan-mark { background: var(--read-overlay-subtle); color: var(--hanh-thuy); font-family: "Songti SC", serif; }
 /* Vòng Trường Sinh — đẩy về phải đáy ô (như giáo cụ địa bàn) */
 .trangsinh-mark {
   margin-left: auto;
@@ -630,8 +653,8 @@ const grid = computed(() => {
   padding: 1px 4px;
   border-radius: 2px;
   line-height: 14px;
-  background: rgba(91, 229, 211, 0.14);
-  color: #7fd8cb;
+  background: var(--read-note-bg);
+  color: var(--read-jade-soft);
   white-space: nowrap;
 }
 
@@ -654,14 +677,14 @@ const grid = computed(() => {
 .ct-logo {
   font-size: 22px;
   font-weight: 900;
-  color: #e8c95a;
+  color: var(--read-han);
   font-family: "Songti SC", "SimSun", serif;
   letter-spacing: 2px;
   line-height: 1;
 }
 .ct-sub {
   font-size: 8.5px;
-  color: rgba(245, 230, 177, 0.4);
+  color: var(--read-text-dim);
   letter-spacing: 0.5px;
   text-transform: uppercase;
   margin-bottom: 4px;
@@ -669,11 +692,11 @@ const grid = computed(() => {
 .ct-cuc {
   font-size: 11px;
   font-weight: 700;
-  color: #f5e6b1;
+  color: var(--read-heading);
   padding: 2px 8px;
-  border: 1px solid rgba(232, 201, 90, 0.3);
+  border: 1px solid var(--read-border-strong);
   border-radius: 3px;
-  background: rgba(232, 201, 90, 0.07);
+  background: var(--read-cite-bg);
   margin-bottom: 3px;
 }
 .ct-row {
@@ -683,7 +706,7 @@ const grid = computed(() => {
   gap: 4px;
   justify-content: center;
 }
-.ct-row b { color: #f5e6b1; font-size: 11px; }
+.ct-row b { color: var(--read-heading); font-size: 11px; }
 
 /* TR: birth detail rows */
 .ci-row {
@@ -692,11 +715,11 @@ const grid = computed(() => {
   gap: 5px;
   font-size: 10.5px;
 }
-.ci-row span:last-child { color: #e6eef5; }
+.ci-row span:last-child { color: var(--read-text); }
 
 .ci-label {
   font-size: 8.5px;
-  color: rgba(230, 238, 245, 0.38);
+  color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.4px;
   flex-shrink: 0;
@@ -707,7 +730,7 @@ const grid = computed(() => {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: rgba(230, 238, 245, 0.4);
+  color: var(--read-text-dim);
   margin-bottom: 2px;
 }
 .hoa-line {
@@ -717,14 +740,14 @@ const grid = computed(() => {
   align-items: center;
 }
 .hoa-line em {
-  color: rgba(230, 238, 245, 0.85);
+  color: var(--read-text);
   font-style: normal;
 }
 .hoa-tag {
   font-size: 9px;
   padding: 1px 5px;
   border-radius: 2px;
-  border: 1px solid;
+  border: 1px solid var(--read-border);
   font-weight: 700;
   min-width: 32px;
   text-align: center;
@@ -741,11 +764,11 @@ const grid = computed(() => {
   border-radius: 2px;
 }
 .dv-mini-row.dv-current {
-  background: rgba(232, 201, 90, 0.15);
-  border-left: 2px solid #e8c95a;
+  background: var(--read-cite-bg);
+  border-left: 2px solid var(--read-rule);
 }
-.dv-mini-age { color: rgba(232, 201, 90, 0.7); font-weight: 700; min-width: 20px; }
-.dv-mini-branch { color: #e6eef5; font-weight: 600; }
+.dv-mini-age { color: var(--read-han); font-weight: 700; min-width: 20px; }
+.dv-mini-branch { color: var(--read-text); font-weight: 600; }
 
 /* LỚP bung — <details> */
 
@@ -765,10 +788,10 @@ const grid = computed(() => {
   right: 18px;
   width: 38px;
   height: 38px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--read-border-strong);
   border-radius: 8px;
-  background: rgba(15, 23, 42, 0.88);
-  color: #e5e7eb;
+  background: var(--read-surface-elevated);
+  color: var(--read-heading);
   font-size: 24px;
   cursor: pointer;
 }
@@ -787,32 +810,32 @@ const grid = computed(() => {
   max-height: 92vh;
   object-fit: contain;
   border-radius: 10px;
-  background: #050b12;
+  background: var(--read-bg);
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72);
 }
 .tv-oracle-lightbox figcaption {
   display: grid;
   gap: 10px;
   padding: 18px;
-  border: 1px solid rgba(232, 201, 90, 0.25);
+  border: 1px solid var(--read-border-strong);
   border-radius: 8px;
-  background: rgba(10, 18, 28, 0.86);
+  background: var(--read-surface);
 }
 .tv-oracle-lightbox figcaption strong {
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
   font-size: 24px;
 }
 .tv-oracle-lightbox figcaption span {
-  color: rgba(230, 238, 245, 0.82);
+  color: var(--read-text-soft);
   font-size: 14px;
   line-height: 1.65;
 }
 .tv-oracle-lib-btn {
   display: inline-block; margin-top: 12px; padding: 8px 16px; border-radius: 8px;
   font-size: 13px; font-weight: 600; cursor: pointer;
-  background: rgba(143, 176, 208, 0.14); border: 1px solid rgba(143, 176, 208, 0.4); color: #b9d3ea;
+  background: var(--read-cite-bg); border: 1px solid var(--read-border-strong); color: var(--read-link);
 }
-.tv-oracle-lib-btn:hover { background: rgba(143, 176, 208, 0.24); }
+.tv-oracle-lib-btn:hover { background: var(--read-overlay-hover); }
 
 @media (max-width: 920px) {
   .laso-grid { grid-template-rows: repeat(4, minmax(120px, auto)); }
@@ -833,14 +856,29 @@ const grid = computed(() => {
   }
 }
 
+.laso-scroll-hint { display: none; }
+.laso-scroll-wrap { width: 100%; }
 @media (max-width: 640px) {
-  .laso-grid {
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(4, minmax(85px, auto));
+  .laso-scroll-hint {
+    display: block;
+    margin: 0 0 6px;
+    font-size: 0.8rem;
+    color: var(--read-text-dim);
+    font-style: italic;
   }
-  .star { font-size: 9px; }
-  .cell-palace { font-size: 10px; }
+  .laso-scroll-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+  }
+  .laso-grid {
+    min-width: 640px;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    grid-template-rows: repeat(4, minmax(105px, auto));
+  }
+  .star { font-size: 10.5px; }
+  .cell-palace { font-size: 11px; }
 }
 /* Thân cư — trọng tâm & hậu vận (grounded, có nguồn) */
-.tc-dong { color: #86efac; margin-left: 2px; }
+.tc-dong { color: var(--read-green); margin-left: 2px; }
 </style>

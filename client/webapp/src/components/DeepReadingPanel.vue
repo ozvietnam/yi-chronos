@@ -9,6 +9,7 @@ import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { sessionToken } from "../stores/authStore.js";
 import BaiDocSau from "./BaiDocSau.vue";
 import NapXuQrModal from "./NapXuQrModal.vue";
+import ActivePersonBar from "./ActivePersonBar.vue";
 import { ghiBuoc } from "../lib/buoc.js";
 
 const result = ref(null);
@@ -179,6 +180,7 @@ onUnmounted(stopTimers);
         từng cung chính, tám chặng mười năm và năm năm tới. Bài có câu sách thật, ghi tên sách và số trang, kèm lời giải bằng lời thường.
         Bài để soi mình, <b>không đoán trước</b>. Viết xong thì lưu lại, mở bao nhiêu lần cũng không mất thêm xu.</p>
     </header>
+    <ActivePersonBar />
 
     <div v-if="!(result && result.status === 'done')" class="dr-actions">
       <button class="dr-run" :disabled="loading || !hasBirth" @click="runDeep(false)">
@@ -245,16 +247,16 @@ onUnmounted(stopTimers);
 .dr-head h2 { margin: 0 0 .35rem; font-family: var(--font-display); font-size: 1.45rem; color: var(--read-heading); }
 .dr-sub { color: var(--read-text-dim); font-size: .9375rem; line-height: 1.65; max-width: 70ch; }
 .dr-actions { display: flex; gap: .8rem; align-items: center; margin: 1.1rem 0 .45rem; flex-wrap: wrap; }
-.dr-run { min-height: 44px; padding: .65rem 1.4rem; border: 1px solid var(--accent-gold); border-radius: 8px; font-weight: 700; font-size: .95rem;
-  cursor: pointer; background: var(--accent-gold); color: var(--bg-app); }
+.dr-run { min-height: 44px; padding: .65rem 1.4rem; border: 1px solid var(--read-rule); border-radius: 8px; font-weight: 700; font-size: .95rem;
+  cursor: pointer; background: var(--read-btn-grad); color: var(--read-btn-fg); box-shadow: var(--read-btn-shadow); }
 .dr-run:hover:not(:disabled) { opacity: .92; }
 .dr-run:disabled { opacity: .6; cursor: wait; }
 .dr-rerun { min-height: 40px; padding: .45rem .95rem; border: 1px solid var(--read-border); border-radius: 6px;
   background: transparent; color: var(--read-text-dim); cursor: pointer; font-size: .875rem; }
 .dr-rerun:hover:not(:disabled) { border-color: var(--read-rule); color: var(--read-heading); }
 .dr-rerun:disabled { opacity: .5; cursor: wait; }
-.dr-pdf { padding: .48rem 1.05rem; border: 1px solid var(--accent-gold); border-radius: 6px;
-  background: var(--accent-gold); color: var(--bg-app); cursor: pointer; font-weight: 700; font-size: .9rem; min-height: 40px; }
+.dr-pdf { padding: .48rem 1.05rem; border: 1px solid var(--read-rule); border-radius: 6px;
+  background: var(--read-btn-grad); color: var(--read-btn-fg); box-shadow: var(--read-btn-shadow); cursor: pointer; font-weight: 700; font-size: .9rem; min-height: 40px; }
 .dr-pdf:disabled { opacity: .6; cursor: wait; }
 .dr-note { font-size: .875rem; color: var(--read-text-dim); }
 .dr-progress { color: var(--read-text-dim); background: var(--read-bg-soft); border-left: 2px solid var(--read-rule);

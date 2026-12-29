@@ -13,12 +13,12 @@ const loading = ref(false);
 const err = ref("");
 const year = new Date().getFullYear();
 
-const HANH = { thuy: "#6aa9e6", moc: "#5fc46a", hoa: "#ef7a6a", tho: "#e0b94a", kim: "#aeb4bb" };
-function hcol(s) {
+const HANH_CLS = { thuy: "hanh-thuy", moc: "hanh-moc", hoa: "hanh-hoa", tho: "hanh-tho", kim: "hanh-kim" };
+function hcls(s) {
   const k = { "thủy": "thuy", "mộc": "moc", "hỏa": "hoa", "thổ": "tho", "kim": "kim" }[(s || "").split("/")[0].trim()] || "kim";
-  return HANH[k];
+  return HANH_CLS[k];
 }
-const HOA_COL = { "Lộc": "#5fc46a", "Quyền": "#ef7a6a", "Khoa": "#6aa9e6", "Kỵ": "#9aa6b0" };
+const HOA_CLS = { "Lộc": "hoa-loc", "Quyền": "hoa-quyen", "Khoa": "hoa-khoa", "Kỵ": "hoa-ky" };
 
 async function load() {
   const at = activeBirthDatetime.value;
@@ -80,10 +80,9 @@ function pal(h) { return h && h.palace ? h.palace : "—"; }
           <div v-for="c in data.dia_ban.cung" :key="c.chi" class="ds-cung" :class="{ menh: c.is_menh }">
             <div class="ds-chi">{{ c.chi }}<span v-if="c.is_menh" class="ds-menh">★ Mệnh</span></div>
             <div v-if="!c.chinh_tinh.length" class="ds-empty">vô chính diệu</div>
-            <div v-for="st in c.chinh_tinh" :key="st.name" class="ds-sao"
-                 :style="{ color: hcol(st.ngu_hanh) }">
+            <div v-for="st in c.chinh_tinh" :key="st.name" class="ds-sao" :class="hcls(st.ngu_hanh)">
               <span :class="{ dac: st.do_sang === 'đắc', ham: st.do_sang === 'hãm' }">{{ st.name }}</span>
-              <span v-if="st.hoa" class="ds-hoa" :style="{ background: HOA_COL[st.hoa] }">{{ st.hoa }}</span>
+              <span v-if="st.hoa" class="ds-hoa" :class="HOA_CLS[st.hoa]">{{ st.hoa }}</span>
               <span class="ds-ds">{{ st.do_sang }}</span>
             </div>
           </div>
@@ -106,8 +105,8 @@ function pal(h) { return h && h.palace ? h.palace : "—"; }
         </button>
       </div>
       <p class="ds-paradigm-sm">
-        Mỗi tháng âm, cấu trúc rọi sáng một cung: <b style="color:#5fc46a">Lộc</b> = cửa mở phía ngoài ·
-        <b style="color:#e0884a">Kỵ</b> = nút thắt phía trong. Đây là <i>la bàn chú-ý</i> — tháng này nên
+        Mỗi tháng âm, cấu trúc rọi sáng một cung: <b class="ds-txt-loc">Lộc</b> = cửa mở phía ngoài ·
+        <b class="ds-txt-ky">Kỵ</b> = nút thắt phía trong. Đây là <i>la bàn chú-ý</i> — tháng này nên
         để tâm vào đâu — <b>không phải bói kết cục</b> (soi mịn chỉ dịch tiêu điểm, không co độ bất định).
       </p>
       <p v-if="rErr" class="ds-err">{{ rErr }}</p>
@@ -148,49 +147,61 @@ function pal(h) { return h && h.palace ? h.palace : "—"; }
 </template>
 
 <style scoped>
-.ds { color: #dbe4ea; font-size: 15px; line-height: 1.6; }
-.ds-head h2 { color: #e6c45a; font-size: 22px; margin: .2em 0 .15em; }
-.ds-tag { color: #9aa6b0; margin: 0 0 14px; font-size: 14px; }
-.ds-paradigm { background: #16140c; border: 1px solid #5a4a1e; border-radius: 10px; padding: 13px 16px; margin: 0 0 18px; font-size: 14.5px; color: #e9d9a8; }
-.ds-card { background: #0e141b; border: 1px solid #26323f; border-radius: 12px; padding: 16px 18px; margin: 0 0 16px; }
+.ds { color: var(--read-text); font-size: 15px; line-height: 1.6; }
+.ds-head h2 { color: var(--read-han); font-size: 22px; margin: .2em 0 .15em; }
+.ds-tag { color: var(--read-text-dim); margin: 0 0 14px; font-size: 14px; }
+.ds-paradigm { background: var(--read-cite-bg); border: 1px solid var(--read-border-strong); border-radius: 10px; padding: 13px 16px; margin: 0 0 18px; font-size: 14.5px; color: var(--read-text); }
+.ds-card { background: var(--read-surface); border: 1px solid var(--read-border); border-radius: 12px; padding: 16px 18px; margin: 0 0 16px; }
 .ds-card-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.ds-card h3 { color: #e6c45a; font-size: 16.5px; margin: .1em 0 .5em; }
+.ds-card h3 { color: var(--read-han); font-size: 16.5px; margin: .1em 0 .5em; }
 .ds-card-h h3 { margin: 0; }
-.ds-btn { border: 1px solid rgba(232,168,56,.55); background: rgba(18,14,8,.74); color: #ffd98a; border-radius: 999px; padding: 7px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.ds-btn { border: 1px solid var(--read-border-strong); background: var(--read-cite-bg); color: var(--read-han); border-radius: 999px; padding: 7px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.ds-btn:hover:not(:disabled) { background: var(--read-overlay-hover); }
 .ds-btn:disabled { opacity: .6; cursor: default; }
-.ds-err { color: #ef7a6a; font-size: 13.5px; }
-.ds-hint { color: #8a9aa6; font-size: 13.5px; }
-.ds-meta { color: #c4d0d8; margin: 6px 0 12px; font-size: 14px; }
+.ds-err { color: var(--read-vermilion-text); font-size: 13.5px; }
+.ds-hint { color: var(--read-text-dim); font-size: 13.5px; }
+.ds-meta { color: var(--read-text-soft); margin: 6px 0 12px; font-size: 14px; }
 .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-.ds-cung { background: #0b1016; border: 1px solid #26323f; border-radius: 8px; padding: 8px 10px; }
-.ds-cung.menh { border-color: #e6c45a; box-shadow: 0 0 0 1px rgba(230,196,90,.3); }
-.ds-chi { color: #8a9aa6; font-size: 12.5px; margin-bottom: 4px; display: flex; justify-content: space-between; }
-.ds-menh { color: #e6c45a; font-weight: 700; }
-.ds-empty { color: #5a6670; font-style: italic; font-size: 13px; }
-.ds-sao { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14.5px; margin: 2px 0; }
-.ds-sao .dac { text-shadow: 0 0 8px currentColor; font-size: 15.5px; }
-.ds-sao .ham { opacity: .62; }
-.ds-hoa { color: #0b1016; font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 4px; }
-.ds-ds { color: #6a7680; font-size: 11px; font-style: italic; }
-.ds-luu { background: #0b1016; border: 1px solid #26323f; border-radius: 8px; padding: 10px 12px; margin-top: 12px; font-size: 14px; color: #c4d0d8; }
-.ds-paradigm-sm { color: #c9b98a; font-size: 13.5px; margin: 2px 0 12px; line-height: 1.5; }
+.ds-cung { background: var(--read-bg-soft); border: 1px solid var(--read-border); border-radius: 8px; padding: 8px 10px; }
+.ds-cung.menh { border-color: var(--read-rule); box-shadow: 0 0 0 1px var(--read-border-strong); }
+.ds-chi { color: var(--read-text-dim); font-size: 12.5px; margin-bottom: 4px; display: flex; justify-content: space-between; }
+.ds-menh { color: var(--read-han); font-weight: 700; }
+.ds-empty { color: var(--read-text-faint); font-style: italic; font-size: 13px; }
+.ds-sao { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14.5px; margin: 2px 0; color: var(--read-text); }
+.ds-sao.hanh-thuy { color: var(--hanh-thuy); }
+.ds-sao.hanh-moc { color: var(--hanh-moc); }
+.ds-sao.hanh-hoa { color: var(--hanh-hoa); }
+.ds-sao.hanh-tho { color: var(--hanh-tho); }
+.ds-sao.hanh-kim { color: var(--hanh-kim); }
+.ds-sao .dac { font-size: 15.5px; font-weight: 800; }
+.ds-sao .ham { opacity: .68; }
+.ds-hoa { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--read-border); }
+.ds-hoa.hoa-loc { background: var(--read-note-bg); color: var(--read-green); border-color: var(--read-jade); }
+.ds-hoa.hoa-quyen { background: var(--read-cite-bg); color: var(--read-han); border-color: var(--read-rule); }
+.ds-hoa.hoa-khoa { background: var(--read-note-bg); color: var(--read-jade-soft); border-color: var(--read-jade); }
+.ds-hoa.hoa-ky { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); border-color: var(--read-vermilion); }
+.ds-ds { color: var(--read-text-faint); font-size: 11px; font-style: italic; }
+.ds-luu { background: var(--read-bg-soft); border: 1px solid var(--read-border); border-radius: 8px; padding: 10px 12px; margin-top: 12px; font-size: 14px; color: var(--read-text-soft); }
+.ds-paradigm-sm { color: var(--read-text-soft); font-size: 13.5px; margin: 2px 0 12px; line-height: 1.5; }
+.ds-txt-loc { color: var(--read-green); }
+.ds-txt-ky { color: var(--read-vermilion-text); }
 .ds-years { display: flex; flex-wrap: wrap; gap: 7px; margin: 4px 0 12px; }
-.ds-year { background: #0b1016; border: 1px solid #26323f; color: #c4d0d8; border-radius: 8px; padding: 5px 12px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
-.ds-year small { color: #8a9aa6; font-size: 10px; font-weight: 400; }
-.ds-year.on { border-color: #e6c45a; color: #ffd98a; background: #16140c; }
+.ds-year { background: var(--read-bg-soft); border: 1px solid var(--read-border); color: var(--read-text-soft); border-radius: 8px; padding: 5px 12px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.ds-year small { color: var(--read-text-dim); font-size: 10px; font-weight: 400; }
+.ds-year.on { border-color: var(--read-rule); color: var(--read-han); background: var(--read-cite-bg); }
 .ds-months { display: grid; grid-template-columns: repeat(auto-fill, minmax(134px, 1fr)); gap: 8px; }
-.ds-month { background: #0b1016; border: 1px solid #26323f; border-radius: 8px; padding: 8px 10px; }
-.ds-mhead { color: #c4d0d8; font-size: 13px; font-weight: 700; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: baseline; }
-.ds-mhead span { color: #8a9aa6; font-weight: 400; font-size: 11px; }
+.ds-month { background: var(--read-bg-soft); border: 1px solid var(--read-border); border-radius: 8px; padding: 8px 10px; }
+.ds-mhead { color: var(--read-heading); font-size: 13px; font-weight: 700; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: baseline; }
+.ds-mhead span { color: var(--read-text-dim); font-weight: 400; font-size: 11px; }
 .ds-flow { display: flex; align-items: center; gap: 6px; font-size: 13.5px; margin: 2px 0; }
 .ds-flow .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
-.ds-flow.loc { color: #cfe8c0; } .ds-flow.loc .dot { background: #5fc46a; }
-.ds-flow.ky { color: #e8cdb0; } .ds-flow.ky .dot { background: #e0884a; }
+.ds-flow.loc { color: var(--read-green); } .ds-flow.loc .dot { background: var(--read-jade); }
+.ds-flow.ky { color: var(--read-vermilion-text); } .ds-flow.ky .dot { background: var(--read-vermilion); }
 .ds-works { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.ds-work { display: flex; align-items: center; gap: 12px; text-align: left; text-decoration: none; background: #0b1016; border: 1px solid #26323f; border-radius: 10px; padding: 13px 15px; color: #dbe4ea; cursor: pointer; }
-.ds-work:hover { border-color: #e6c45a; }
+.ds-work { display: flex; align-items: center; gap: 12px; text-align: left; text-decoration: none; background: var(--read-bg-soft); border: 1px solid var(--read-border); border-radius: 10px; padding: 13px 15px; color: var(--read-text); cursor: pointer; }
+.ds-work:hover { border-color: var(--read-rule); background: var(--read-overlay-hover); }
 .ds-work .ds-emoji { font-size: 26px; }
-.ds-work b { display: block; color: #e6c45a; font-size: 14.5px; }
-.ds-work small { color: #8a9aa6; font-size: 12.5px; }
+.ds-work b { display: block; color: var(--read-han); font-size: 14.5px; }
+.ds-work small { color: var(--read-text-dim); font-size: 12.5px; }
 @media (max-width: 620px) { .ds-works { grid-template-columns: 1fr; } }
 </style>

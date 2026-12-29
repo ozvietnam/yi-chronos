@@ -344,9 +344,24 @@ class HermesChat:
         - If not → reply asking for birth data + offer to use placeholder.
         """
         from engine.ai.kanban_council import (
-            consult, save_session, select_sages,
+            HERMES_BIN, consult, save_session, select_sages,
         )
         from engine.ai.precast import precast_for_sages
+
+        if not HERMES_BIN.exists():
+            ten = f" của **{ctx.active_person_name}**" if ctx.active_person_name else ""
+            return {
+                "intent": "route_to_council",
+                "content": (
+                    f"Câu hỏi này cần nhiều trường phái cùng đối chiếu trên lá số{ten}. "
+                    "Hãy bấm nút bên dưới để mở trang **Hỏi chuyên gia đa môn** — "
+                    "hệ thống sẽ đọc đầy đủ các góc nhìn và ghi rõ chỗ các môn nói khác nhau."
+                ),
+                "provider": "local",
+                "model": "web-council-redirect",
+                "tokens_used": 0,
+                "suggest_council": True,
+            }
 
         sages = select_sages(user_message)
         birth = self._extract_birth_from_context(ctx)
@@ -355,17 +370,31 @@ class HermesChat:
         if birth:
             precast = precast_for_sages(sages, birth=birth)
 
-        session = consult(
-            question=user_message,
-            sages=sages,
-            precast_data=precast,
-            chart_context={
-                "active_person": ctx.active_person_name,
-                "active_tab": ctx.active_tab,
-            },
-            soul_key=ctx.soul_key,
-        )
-        save_session(session)
+        try:
+            session = consult(
+                question=user_message,
+                sages=sages,
+                precast_data=precast,
+                chart_context={
+                    "active_person": ctx.active_person_name,
+                    "active_tab": ctx.active_tab,
+                },
+                soul_key=ctx.soul_key,
+            )
+            save_session(session)
+        except (FileNotFoundError, OSError):
+            logger.warning("Không gọi được tiến trình Hermes kanban; chuyển hướng Hỏi chuyên gia web.")
+            return {
+                "intent": "route_to_council",
+                "content": (
+                    "Câu hỏi này nên được đối chiếu nhiều trường phái tại trang **Hỏi chuyên gia đa môn**. "
+                    "Hãy bấm nút bên dưới để gửi trực tiếp trên lá số đang xem."
+                ),
+                "provider": "local",
+                "model": "web-council-redirect",
+                "tokens_used": 0,
+                "suggest_council": True,
+            }
 
         # Build user-facing reply
         sage_list = ", ".join(sages)

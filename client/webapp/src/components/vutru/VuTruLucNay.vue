@@ -465,9 +465,8 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   border: 1px solid var(--border-accent);
   border-radius: 16px;
   padding: 26px 28px 22px;
-  background:
-    radial-gradient(circle at 88% 0%, rgba(232, 201, 90, 0.13), transparent 52%),
-    radial-gradient(circle at 0% 100%, rgba(91, 229, 211, 0.08), transparent 46%),
+  background: radial-gradient(circle at 88% 0%, var(--read-cite-bg), transparent 52%),
+    radial-gradient(circle at 0% 100%, var(--read-note-bg), transparent 46%),
     var(--bg-card);
 }
 .nhan-nho {
@@ -494,7 +493,7 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   max-width: 70ch;
   padding: 9px 13px;
   border-left: 3px solid var(--accent-teal);
-  background: rgba(91, 229, 211, 0.07);
+  background: var(--read-note-bg);
   border-radius: 0 8px 8px 0;
   color: var(--text-secondary);
   font-size: 0.9rem;
@@ -511,7 +510,7 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   border-left: 3px solid var(--mau);
   border-radius: 10px;
   padding: 11px 14px;
-  background: rgba(0, 0, 0, 0.22);
+  background: var(--read-overlay-subtle);
 }
 .hom-nay dt {
   font-size: 0.74rem;
@@ -569,7 +568,7 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   border-top: 3px solid var(--mau);
   border-radius: 12px;
   padding: 14px 16px 16px;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--read-overlay-subtle);
   min-width: 0;
 }
 .vong-the header {
@@ -633,7 +632,7 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   border: 1px solid var(--border-soft);
   border-radius: 12px;
   padding: 16px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--mau) 11%, transparent), transparent 62%), rgba(0, 0, 0, 0.2);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--mau) 11%, transparent), transparent 62%), var(--read-overlay-subtle);
   min-width: 0;
 }
 .tru-ten {
@@ -701,7 +700,7 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   padding: 14px 18px;
   border-radius: 12px;
   border: 1px dashed var(--border-accent);
-  background: rgba(232, 201, 90, 0.06);
+  background: var(--read-cite-bg);
   color: var(--accent-gold-soft);
   font-size: 1.02rem;
   line-height: 1.6;
@@ -718,7 +717,7 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   gap: 0;
   padding: 6px 0;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.22);
+  background: var(--read-overlay-subtle);
   overflow: hidden;
 }
 .duong-cong {
@@ -728,11 +727,11 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   height: 100%;
 }
 .duong-cong polygon {
-  fill: rgba(232, 201, 90, 0.07);
+  fill: var(--read-text-faint);
 }
 .duong-cong polyline {
   fill: none;
-  stroke: rgba(232, 201, 90, 0.45);
+  stroke: var(--read-text-dim);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
@@ -746,13 +745,13 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: rgba(230, 238, 245, 0.62);
+  color: var(--read-text-dim);
   cursor: pointer;
   font: inherit;
   min-width: 0;
 }
 .que-cot:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--read-overlay-subtle);
 }
 .que-cot b {
   font-size: 0.86rem;
@@ -771,7 +770,7 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   color: var(--accent-gold-soft);
 }
 .que-cot.dang-xem {
-  background: rgba(232, 201, 90, 0.13);
+  background: var(--read-cite-bg);
   box-shadow: inset 0 0 0 1px var(--border-accent);
 }
 .que-cot:focus-visible {
@@ -814,7 +813,7 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   border: 1px solid var(--border-soft);
   border-radius: 12px;
   padding: 16px 18px;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--read-overlay-subtle);
   min-width: 0;
 }
 .mon h4 {
@@ -835,7 +834,7 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
 .mon .mon-so {
   padding: 8px 11px;
   border-radius: 8px;
-  background: rgba(91, 229, 211, 0.08);
+  background: var(--read-note-bg);
   color: var(--accent-teal-dim);
   font-size: 0.92rem;
 }
@@ -884,11 +883,11 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
 button.nut-chinh {
   border-color: var(--accent-gold);
   background: var(--accent-gold);
-  color: #1a1407;
+  color: var(--read-btn-fg);
   font-weight: 700;
 }
 button.nut-chinh:hover {
-  color: #1a1407;
+  color: var(--read-text);
   filter: brightness(1.08);
 }
 
@@ -921,7 +920,7 @@ button.nut-chinh:hover {
   align-items: center;
 }
 .ss-dau {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--read-overlay-subtle);
   color: var(--text-muted);
   font-size: 0.76rem;
   letter-spacing: 0.06em;
@@ -948,12 +947,12 @@ button.nut-chinh:hover {
   margin-right: 5px;
 }
 .trang-nho circle {
-  fill: #18222e;
-  stroke: rgba(185, 205, 240, 0.35);
+  fill: var(--read-link);
+  stroke: var(--read-link);
   stroke-width: 0.8;
 }
 .trang-nho path {
-  fill: #eef2fb;
+  fill: var(--read-text);
 }
 .dieu-do {
   margin: 16px 0 0;
@@ -994,7 +993,7 @@ button.nut-chinh:hover {
   border: 1px solid var(--border-soft);
   border-radius: 12px;
   padding: 14px 16px;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--read-overlay-subtle);
 }
 .hanh-tinh h4 {
   margin: 0 0 8px;

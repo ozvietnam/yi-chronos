@@ -131,40 +131,40 @@ watch(() => useCustom.value, () => load());
 <style scoped>
 .narrative-panel { display: flex; flex-direction: column; gap: 12px; }
 .n-note {
-  font-size: 0.82rem; color: rgba(255,255,255,0.7);
-  border-left: 2px solid rgba(232,201,90,0.5); padding-left: 10px;
+  font-size: 0.82rem; color: var(--read-text-dim);
+  border-left: 2px solid var(--read-border-strong); padding-left: 10px;
   margin: 0; line-height: 1.5;
 }
 .n-form {
   display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
-  background: rgba(255,255,255,0.03); padding: 10px; border-radius: 8px;
+  background: var(--read-overlay-subtle); padding: 10px; border-radius: 8px;
   font-size: 0.8rem;
 }
-.checkbox { display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.8); }
+.checkbox { display: flex; align-items: center; gap: 6px; color: var(--read-text-soft); }
 .n-form input[type="datetime-local"] {
-  background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15);
-  color: #fff; border-radius: 5px; padding: 5px 8px; font-size: 0.82rem;
+  background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
+  color: var(--read-heading); border-radius: 5px; padding: 5px 8px; font-size: 0.82rem;
 }
 .apply-btn {
-  background: rgba(232,201,90,0.18); border: 1px solid rgba(232,201,90,0.5);
-  color: #e8c95a; padding: 6px 14px; border-radius: 6px;
+  background: var(--read-cite-bg); border: 1px solid var(--read-border-strong);
+  color: var(--read-han); padding: 6px 14px; border-radius: 6px;
   font-size: 0.82rem; font-weight: 600; cursor: pointer;
 }
 .apply-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .n-meta {
   display: flex; flex-wrap: wrap; gap: 12px;
-  font-size: 0.78rem; color: rgba(255,255,255,0.85);
-  background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 6px;
+  font-size: 0.78rem; color: var(--read-text-soft);
+  background: var(--read-overlay-subtle); padding: 8px 10px; border-radius: 6px;
 }
-.n-meta b { color: rgba(255,255,255,0.55); font-weight: 500; }
+.n-meta b { color: var(--read-text-dim); font-weight: 500; }
 
 .derivation-line {
-  font-size: 0.78rem; color: rgba(255,255,255,0.7);
-  background: rgba(232,201,90,0.05); border: 1px dashed rgba(232,201,90,0.25);
+  font-size: 0.78rem; color: var(--read-text-dim);
+  background: var(--read-cite-bg); border: 1px dashed var(--read-border);
   border-radius: 6px; padding: 8px 10px; line-height: 1.5;
 }
-.derivation-line b { color: #f5e6b1; }
+.derivation-line b { color: var(--read-han); }
 
 .segments {
   list-style: none; margin: 0; padding: 0;
@@ -172,7 +172,7 @@ watch(() => useCustom.value, () => load());
   counter-reset: seg;
 }
 .segments li {
-  background: rgba(255,255,255,0.03);
+  background: var(--read-overlay-subtle);
   border-left: 3px solid;
   border-radius: 0 6px 6px 0;
   padding: 8px 12px;
@@ -183,37 +183,37 @@ watch(() => useCustom.value, () => load());
 .seg-step {
   display: inline-flex; align-items: center; justify-content: center;
   width: 22px; height: 22px; border-radius: 50%;
-  background: rgba(255,255,255,0.06);
-  color: rgba(255,255,255,0.7); font-size: 0.74rem; font-weight: 700;
+  background: var(--read-overlay-subtle);
+  color: var(--read-text-dim); font-size: 0.74rem; font-weight: 700;
 }
 .seg-role {
   font-weight: 600; font-size: 0.82rem;
   text-transform: uppercase; letter-spacing: 0.4px;
 }
 .seg-name {
-  color: rgba(255,255,255,0.95); font-size: 0.92rem; font-weight: 600;
+  color: var(--read-text-soft); font-size: 0.92rem; font-weight: 600;
 }
-.seg-name small { color: rgba(255,255,255,0.45); font-weight: 400; margin-left: 4px; }
+.seg-name small { color: var(--read-text-dim); font-weight: 400; margin-left: 4px; }
 
 .seg-desc {
-  font-size: 0.76rem; color: rgba(255,255,255,0.6);
+  font-size: 0.76rem; color: var(--read-text-dim);
   margin-top: 3px; line-height: 1.4;
 }
 .seg-state {
-  font-size: 0.84rem; color: #f5e6b1; margin-top: 4px;
+  font-size: 0.84rem; color: var(--read-han); margin-top: 4px;
   font-style: italic;
 }
 
 .composed-block {
-  background: rgba(232,201,90,0.06); border: 1px solid rgba(232,201,90,0.25);
+  background: var(--read-cite-bg); border: 1px solid var(--read-border);
   border-radius: 8px; padding: 10px 12px;
 }
 .composed-block h5 {
   margin: 0 0 6px 0; font-size: 0.78rem;
-  color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.5px;
+  color: var(--read-text-dim); text-transform: uppercase; letter-spacing: 0.5px;
 }
 .composed-block p {
-  margin: 0; font-size: 0.86rem; color: rgba(255,255,255,0.92);
+  margin: 0; font-size: 0.86rem; color: var(--read-text-soft);
   line-height: 1.6;
 }
 

@@ -704,18 +704,18 @@ h3 {
 }
 .ok-msg {
   margin: 8px 0 0;
-  color: #166534;
+  color: var(--read-jade-soft);
   background: #dcfce7;
-  border: 1px solid #bbf7d0;
+  border: 1px solid var(--read-jade);
   border-radius: 8px;
   padding: 8px;
   font-size: 12px;
 }
 .err-msg {
   margin: 8px 0 0;
-  color: #7f1d1d;
+  color: var(--read-vermilion-text);
   background: #fee2e2;
-  border: 1px solid #fecaca;
+  border: 1px solid var(--read-vermilion);
   border-radius: 8px;
   padding: 8px;
   font-size: 12px;
@@ -957,19 +957,19 @@ h3 {
 .confidence-high {
   background: #dcfce7;
   border-color: var(--read-green);
-  color: #166534;
+  color: var(--read-jade-soft);
 }
 
 .confidence-medium {
   background: #fef9c3;
-  border-color: #fde047;
-  color: #854d0e;
+  border-color: var(--read-border-strong);
+  color: var(--read-han);
 }
 
 .confidence-low {
   background: #fee2e2;
   border-color: var(--read-red);
-  color: #991b1b;
+  color: var(--read-vermilion-text);
 }
 
 .confidence-unknown {
@@ -1038,8 +1038,8 @@ h3 {
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 10px;
   padding: 10px;
-  background: rgba(232, 201, 90, 0.06);
-  border: 1px solid rgba(232, 201, 90, 0.22);
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border);
   border-radius: 6px;
 }
 .jf-cell { display: flex; flex-direction: column; gap: 2px; }
@@ -1079,7 +1079,7 @@ h3 {
   color: var(--read-text);
 }
 .jf-table tr.jf-shih {
-  background: rgba(232, 201, 90, 0.06);
+  background: var(--read-cite-bg);
 }
 .jf-table tr.jf-ying {
   background: var(--read-note-bg);
@@ -1092,9 +1092,9 @@ h3 {
   margin-right: 4px;
   font-weight: 700;
 }
-.tag-shih { background: rgba(232, 201, 90, 0.18); color: var(--accent-gold, #e8c95a); }
+.tag-shih { background: var(--read-cite-bg); color: var(--accent-gold, #e8c95a); }
 .tag-ying { background: var(--read-note-bg); color: var(--accent-teal, var(--read-jade-soft)); }
-.tag-shen { background: rgba(214, 90, 120, 0.18); color: #d65a78; }
+.tag-shen { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
 
 .jf-empty {
   font-size: 12.5px;
@@ -1106,15 +1106,15 @@ h3 {
 }
 .jf-fushen { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .jf-fushen-card {
-  background: rgba(214, 90, 74, 0.06);
-  border-left: 3px solid #d65a4a;
+  background: var(--read-vermilion-soft);
+  border-left: 3px solid var(--read-vermilion);
   border-radius: 0 6px 6px 0;
   padding: 10px 12px;
 }
 .jf-fushen-head { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
 .jf-fushen-head strong {
   font-size: 14px;
-  color: #f5b08c;
+  color: var(--read-han);
 }
 .jf-fushen-meta {
   font-size: 12px;
@@ -1139,10 +1139,10 @@ h3 {
   border-left: 3px solid var(--accent-gold, #e8c95a);
   border-radius: 6px;
 }
-.xiu-card[data-quadrant="Đông"] { border-left-color: #5ab07a; }
-.xiu-card[data-quadrant="Bắc"]  { border-left-color: #5b8ee5; }
-.xiu-card[data-quadrant="Tây"]  { border-left-color: #c0a878; }
-.xiu-card[data-quadrant="Nam"]  { border-left-color: #d65a4a; }
+.xiu-card[data-quadrant="Đông"] { border-left-color: var(--read-jade); }
+.xiu-card[data-quadrant="Bắc"]  { border-left-color: var(--read-border-strong); }
+.xiu-card[data-quadrant="Tây"]  { border-left-color: var(--read-border-strong); }
+.xiu-card[data-quadrant="Nam"]  { border-left-color: var(--read-vermilion); }
 
 .xiu-head { display: flex; gap: 14px; align-items: center; }
 .xiu-glyph {
@@ -1172,7 +1172,7 @@ h3 {
   border: 1px solid var(--read-border);
 }
 .xiu-pill.quadrant { background: var(--read-note-bg); color: var(--accent-teal, var(--read-jade-soft)); border-color: var(--read-border-strong); }
-.xiu-pill.spirit   { background: rgba(232, 201, 90, 0.1); color: var(--accent-gold, #e8c95a); border-color: rgba(232, 201, 90, 0.3); }
-.xiu-pill.element  { background: rgba(214, 90, 74, 0.08); color: #f5b08c; border-color: rgba(214, 90, 74, 0.25); }
-.xiu-pill.animal   { background: rgba(90, 176, 122, 0.08); color: #88d39e; border-color: rgba(90, 176, 122, 0.25); }
+.xiu-pill.spirit   { background: var(--read-cite-bg); color: var(--accent-gold, #e8c95a); border-color: var(--read-border); }
+.xiu-pill.element  { background: var(--read-vermilion-soft); color: var(--read-han); border-color: color-mix(in srgb, var(--read-vermilion) 36%, transparent); }
+.xiu-pill.animal   { background: var(--read-note-bg); color: var(--read-jade-soft); border-color: color-mix(in srgb, var(--read-jade) 34%, transparent); }
 </style>

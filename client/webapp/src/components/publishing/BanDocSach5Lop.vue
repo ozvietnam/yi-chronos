@@ -655,11 +655,11 @@ function onSelectSource(passage) {
 }
 
 .b5-stat-warn {
-  color: #e8a088;
+  color: var(--read-vermilion-text);
 }
 
 .b5-stat-warn strong {
-  color: #f08e72;
+  color: var(--read-vermilion-text);
 }
 
 .b5-stat-han strong {
@@ -802,7 +802,7 @@ function onSelectSource(passage) {
 }
 
 .b5-card.warn {
-  border-left: 3px solid #c4563d;
+  border-left: 3px solid var(--read-vermilion);
 }
 
 .b5-card-head {
@@ -811,7 +811,7 @@ function onSelectSource(passage) {
   align-items: center;
   gap: 0.5rem;
   padding-bottom: 0.45rem;
-  border-bottom: 1px solid rgba(201, 161, 74, 0.14);
+  border-bottom: 1px solid var(--read-border);
 }
 
 .b5-idx {
@@ -830,19 +830,19 @@ function onSelectSource(passage) {
 
 .b5-chip-clean {
   background: var(--read-note-bg, rgba(141, 178, 148, 0.12));
-  border-color: rgba(169, 200, 160, 0.35);
+  border-color: var(--read-jade);
   color: var(--read-note-accent, #a9c8a0);
 }
 
 .b5-chip-warn {
-  background: rgba(196, 86, 61, 0.15);
-  border-color: rgba(196, 86, 61, 0.42);
-  color: #f0a18c;
+  background: var(--read-vermilion-soft);
+  border-color: var(--read-vermilion);
+  color: var(--read-vermilion-text);
 }
 
 .b5-chip-muted {
-  background: rgba(233, 220, 198, 0.08);
-  border-color: rgba(233, 220, 198, 0.18);
+  background: var(--read-overlay-hover);
+  border-color: var(--read-border);
   color: var(--read-text-dim, rgba(233, 220, 198, 0.72));
 }
 
@@ -864,7 +864,7 @@ function onSelectSource(passage) {
 }
 
 .b5-jump-btn:hover {
-  background: rgba(201, 161, 74, 0.22);
+  background: var(--read-cite-bg);
   border-color: var(--read-rule, #c9a14a);
 }
 
@@ -922,9 +922,9 @@ function onSelectSource(passage) {
   align-self: flex-start;
   padding: 0.3rem 0.65rem;
   border-radius: 6px;
-  border: 1px solid rgba(196, 86, 61, 0.45);
-  background: rgba(196, 86, 61, 0.14);
-  color: #f3a995;
+  border: 1px solid var(--read-vermilion);
+  background: var(--read-vermilion-soft);
+  color: var(--read-vermilion-text);
   font-size: 0.79rem;
   font-weight: 600;
 }
@@ -935,7 +935,7 @@ function onSelectSource(passage) {
   align-self: flex-start;
   padding: 0.26rem 0.6rem;
   border-radius: 6px;
-  border: 1px dashed rgba(201, 161, 74, 0.45);
+  border: 1px dashed var(--read-border-strong);
   background: var(--read-cite-bg, rgba(201, 161, 74, 0.08));
   color: var(--read-text-dim, rgba(233, 220, 198, 0.78));
   font-size: 0.82rem;
@@ -945,7 +945,7 @@ function onSelectSource(passage) {
 .b5-overlap {
   padding: 0.06rem 0.4rem;
   border-radius: 4px;
-  background: rgba(196, 86, 61, 0.24);
+  background: var(--read-vermilion-soft);
   font-size: 0.72rem;
 }
 
@@ -974,7 +974,7 @@ function onSelectSource(passage) {
 
 .b5-term-table td {
   padding: 0.42rem 0.6rem;
-  border-bottom: 1px solid rgba(201, 161, 74, 0.12);
+  border-bottom: 1px solid var(--read-border);
   vertical-align: top;
   line-height: 1.5;
 }
@@ -1065,29 +1065,29 @@ function onSelectSource(passage) {
 <style>
 [data-reading="paper"] .b5-root .b5-stat-warn,
 [data-reading="paper"] .b5-root .b5-stat-warn strong {
-  color: #8f2d1b;
+  color: var(--read-vermilion-text);
 }
 
 [data-reading="paper"] .b5-root .b5-chip-warn {
   background: #fbf0ec;
-  border-color: #c4624c;
-  color: #8f2d1b;
+  border-color: var(--read-vermilion);
+  color: var(--read-vermilion-text);
 }
 
 [data-reading="paper"] .b5-root .b5-translit-alert {
   background: #fbf0ec;
-  border-color: #c4624c;
-  color: #8f2d1b;
+  border-color: var(--read-vermilion);
+  color: var(--read-vermilion-text);
 }
 
 [data-reading="paper"] .b5-root .b5-overlap {
-  background: rgba(196, 98, 76, 0.16);
-  color: #702112;
+  background: var(--read-vermilion-soft);
+  color: var(--read-vermilion-text);
 }
 
 [data-reading="paper"] .b5-root .b5-repeat-note {
   background: #faf3e5;
-  border-color: #b07d3a;
-  color: #6b4319;
+  border-color: var(--read-border-strong);
+  color: var(--read-han);
 }
 </style>

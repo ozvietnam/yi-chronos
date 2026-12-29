@@ -290,8 +290,8 @@ function fmtAge(age) {
 
 .timeline-note {
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.7);
-  border-left: 2px solid rgba(232, 201, 90, 0.5);
+  color: var(--read-text-dim);
+  border-left: 2px solid var(--read-border-strong);
   padding-left: 10px;
   line-height: 1.5;
   margin: 0;
@@ -302,7 +302,7 @@ function fmtAge(age) {
   grid-template-columns: 2fr 1fr auto;
   gap: 8px;
   align-items: end;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--read-overlay-subtle);
   padding: 10px;
   border-radius: 8px;
 }
@@ -312,22 +312,22 @@ function fmtAge(age) {
   flex-direction: column;
   gap: 4px;
   font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--read-text-dim);
 }
 
 .timeline-form input {
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #fff;
+  background: var(--read-overlay-subtle);
+  border: 1px solid var(--read-border);
+  color: var(--read-heading);
   border-radius: 5px;
   padding: 6px 8px;
   font-size: 0.85rem;
 }
 
 .apply-btn {
-  background: rgba(232, 201, 90, 0.18);
-  border: 1px solid rgba(232, 201, 90, 0.5);
-  color: #e8c95a;
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border-strong);
+  color: var(--read-han);
   padding: 8px 16px;
   border-radius: 6px;
   font-size: 0.85rem;
@@ -336,7 +336,7 @@ function fmtAge(age) {
 }
 
 .apply-btn:hover:not(:disabled) {
-  background: rgba(232, 201, 90, 0.28);
+  background: color-mix(in srgb, var(--read-han) 24%, transparent);
 }
 
 .apply-btn:disabled {
@@ -353,13 +353,13 @@ function fmtAge(age) {
 
 .ctrl-label {
   font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--read-text-dim);
 }
 
 .filter-btn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.8);
+  background: var(--read-overlay-subtle);
+  border: 1px solid var(--read-border);
+  color: var(--read-text-soft);
   padding: 4px 10px;
   border-radius: 5px;
   font-size: 0.78rem;
@@ -367,9 +367,9 @@ function fmtAge(age) {
 }
 
 .filter-btn.active {
-  background: rgba(232, 201, 90, 0.15);
-  border-color: rgba(232, 201, 90, 0.5);
-  color: #e8c95a;
+  background: var(--read-cite-bg);
+  border-color: var(--read-border-strong);
+  color: var(--read-han);
 }
 
 .legend {
@@ -377,7 +377,7 @@ function fmtAge(age) {
   gap: 12px;
   flex-wrap: wrap;
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--read-text-dim);
 }
 
 .legend-item {
@@ -394,7 +394,7 @@ function fmtAge(age) {
 }
 
 .timeline-svg-wrap {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--read-overlay-subtle);
   border-radius: 8px;
   padding: 6px;
   overflow-x: auto;
@@ -407,28 +407,28 @@ function fmtAge(age) {
 }
 
 .axis-line {
-  stroke: rgba(255, 255, 255, 0.25);
+  stroke: var(--read-text-faint);
   stroke-width: 1;
 }
 
 .tick {
-  stroke: rgba(255, 255, 255, 0.35);
+  stroke: var(--read-text-faint);
   stroke-width: 1;
 }
 
 .tick-label {
-  fill: rgba(255, 255, 255, 0.5);
+  fill: var(--read-text-dim);
   font-size: 10px;
 }
 
 .today-line {
-  stroke: rgba(232, 201, 90, 0.5);
+  stroke: var(--read-text-dim);
   stroke-width: 1;
   stroke-dasharray: 3 3;
 }
 
 .today-label {
-  fill: #e8c95a;
+  fill: var(--read-han);
   font-size: 10px;
   font-weight: 600;
 }
@@ -453,8 +453,8 @@ function fmtAge(age) {
 }
 
 .selected-detail {
-  background: rgba(232, 201, 90, 0.06);
-  border: 1px solid rgba(232, 201, 90, 0.25);
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border);
   border-radius: 8px;
   padding: 10px 12px;
   display: flex;
@@ -473,19 +473,19 @@ function fmtAge(age) {
 
 .detail-date {
   font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--read-text-dim);
 }
 
 .detail-desc {
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--read-text-soft);
   margin: 0;
   line-height: 1.5;
 }
 
 .detail-meta {
   font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--read-text-dim);
   margin: 0;
 }
 
@@ -496,7 +496,7 @@ function fmtAge(age) {
 }
 
 .decade-list details {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--read-overlay-subtle);
   border-radius: 5px;
   overflow: hidden;
 }
@@ -504,14 +504,14 @@ function fmtAge(age) {
 .decade-list summary {
   padding: 6px 10px;
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--read-text-soft);
   cursor: pointer;
   font-weight: 600;
 }
 
 .decade-list summary .count {
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--read-text-dim);
 }
 
 .decade-list ul {
@@ -530,17 +530,17 @@ function fmtAge(age) {
   align-items: center;
   padding: 4px 6px;
   font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--read-text-soft);
   border-radius: 4px;
   cursor: pointer;
 }
 
 .decade-list li:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--read-overlay-subtle);
 }
 
 .decade-list li.major {
-  background: rgba(232, 201, 90, 0.06);
+  background: var(--read-cite-bg);
 }
 
 .li-glyph {
@@ -549,23 +549,23 @@ function fmtAge(age) {
 }
 
 .li-age {
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--read-text-soft);
   font-weight: 600;
 }
 
 .li-date {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--read-text-dim);
   font-family: ui-monospace, monospace;
   font-size: 0.72rem;
 }
 
 .li-label {
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--read-text-dim);
 }
 
 .empty-hint {
   font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--read-text-dim);
   text-align: center;
   padding: 30px 0;
   margin: 0;

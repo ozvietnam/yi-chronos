@@ -339,7 +339,7 @@ function back() {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(14, 10, 7, 0.78);
+  background: var(--read-surface);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -386,7 +386,7 @@ function back() {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--read-overlay-hover);
   color: var(--read-text-dim, rgba(233, 220, 198, 0.65));
   display: flex;
   align-items: center;
@@ -397,26 +397,26 @@ function back() {
 }
 
 .step-indicator .active {
-  background: linear-gradient(135deg, #c9a14a, #a67c2e);
-  color: #1c140a;
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg);
   border-color: transparent;
 }
 
 .step-indicator .done {
   background: var(--read-note-bg, rgba(141, 178, 148, 0.24));
   color: var(--read-note-accent, #a9c8a0);
-  border-color: rgba(169, 200, 160, 0.5);
+  border-color: var(--read-jade);
 }
 
 .step-line {
   width: 24px;
   height: 2px;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--read-overlay-hover);
   border-radius: 1px;
 }
 
 .step-line.done {
-  background: rgba(169, 200, 160, 0.6);
+  background: color-mix(in srgb, var(--read-jade) 24%, transparent);
 }
 
 .close-btn {
@@ -454,18 +454,18 @@ function back() {
 
 /* Dropzone */
 .dropzone {
-  border: 2px dashed rgba(201, 161, 74, 0.4);
+  border: 2px dashed var(--read-border-strong);
   border-radius: 12px;
   padding: 2.5rem 1.5rem;
   text-align: center;
   cursor: pointer;
-  background: rgba(201, 161, 74, 0.05);
+  background: var(--read-cite-bg);
   transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 }
 
 .dropzone:hover, .dropzone.active {
   border-color: var(--read-rule, #c9a14a);
-  background: rgba(201, 161, 74, 0.12);
+  background: var(--read-cite-bg);
 }
 
 .dropzone.uploading {
@@ -515,7 +515,7 @@ function back() {
 }
 
 .form-row input, .form-row select, .form-row textarea {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--read-overlay-subtle);
   border: 1px solid var(--read-border, rgba(201, 161, 74, 0.25));
   border-radius: 6px;
   color: var(--read-text, #e9dcc6);
@@ -591,8 +591,8 @@ function back() {
 }
 
 .error-msg {
-  color: #f09c8d;
-  background: rgba(196, 86, 61, 0.16);
+  color: var(--read-vermilion-text);
+  background: var(--read-vermilion-soft);
   border-radius: 6px;
   padding: 0.6rem 0.9rem;
   margin-top: 1rem;
@@ -606,15 +606,15 @@ function back() {
   gap: 0.6rem;
   padding: 1rem 1.5rem;
   border-top: 1px solid var(--read-border, rgba(201, 161, 74, 0.2));
-  background: rgba(0, 0, 0, 0.22);
+  background: var(--read-overlay-subtle);
 }
 
 .footer-spacer { flex: 1; }
 
 .btn-primary {
   padding: 0.55rem 1.2rem;
-  background: linear-gradient(135deg, #c9a14a, #a67c2e);
-  color: #1c140a;
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg);
   border: none;
   border-radius: 8px;
   font-weight: 700;
@@ -633,7 +633,7 @@ function back() {
 
 .btn-secondary {
   padding: 0.55rem 1rem;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--read-overlay-subtle);
   color: var(--read-text, #e9dcc6);
   border: 1px solid var(--read-border, rgba(201, 161, 74, 0.28));
   border-radius: 8px;
@@ -642,7 +642,7 @@ function back() {
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--read-overlay-hover);
 }
 
 .btn-secondary:disabled {

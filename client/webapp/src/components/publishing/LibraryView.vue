@@ -512,8 +512,8 @@ onBeforeUnmount(() => {
 
 .btn-primary {
   padding: 0.6rem 1.2rem;
-  background: linear-gradient(135deg, #c9a14a, #a67c2e);
-  color: #1c140a;
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg);
   border: none;
   border-radius: 8px;
   font-weight: 700;
@@ -549,12 +549,12 @@ onBeforeUnmount(() => {
 }
 
 .filter-chip:hover {
-  background: rgba(201, 161, 74, 0.18);
+  background: var(--read-cite-bg);
   border-color: var(--read-rule, #c9a14a);
 }
 
 .filter-chip.active {
-  background: rgba(201, 161, 74, 0.28);
+  background: color-mix(in srgb, var(--read-han) 24%, transparent);
   border-color: var(--read-rule, #c9a14a);
   color: var(--read-heading, #f3e6c8);
   font-weight: 600;
@@ -579,8 +579,8 @@ onBeforeUnmount(() => {
 }
 
 .lib-error {
-  color: #f09c8d;
-  border-color: rgba(196, 86, 61, 0.42);
+  color: var(--read-vermilion-text);
+  border-color: var(--read-vermilion);
 }
 
 .lib-empty p {

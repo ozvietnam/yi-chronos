@@ -163,37 +163,37 @@ function fmtAge(age) {
 <style scoped>
 .ec-panel { display: flex; flex-direction: column; gap: 12px; }
 .ec-note {
-  font-size: 0.82rem; color: rgba(255,255,255,0.7);
-  border-left: 2px solid rgba(232,201,90,0.5); padding-left: 10px;
+  font-size: 0.82rem; color: var(--read-text-dim);
+  border-left: 2px solid var(--read-border-strong); padding-left: 10px;
   margin: 0; line-height: 1.5;
 }
 .ec-form {
   display: grid; grid-template-columns: 1.6fr 1.2fr 0.5fr auto auto;
   gap: 8px; align-items: end;
-  background: rgba(255,255,255,0.03); padding: 10px; border-radius: 8px;
+  background: var(--read-overlay-subtle); padding: 10px; border-radius: 8px;
 }
 .ec-form label { display: flex; flex-direction: column; gap: 4px;
-  font-size: 0.74rem; color: rgba(255,255,255,0.7); }
+  font-size: 0.74rem; color: var(--read-text-dim); }
 .ec-form input {
-  background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15);
-  color: #fff; border-radius: 5px; padding: 5px 7px; font-size: 0.82rem;
+  background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
+  color: var(--read-heading); border-radius: 5px; padding: 5px 7px; font-size: 0.82rem;
 }
 .ec-loc { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 .ec-presets { display: flex; gap: 2px; }
 .preset-btn {
-  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
-  color: rgba(255,255,255,0.85); padding: 5px 7px; border-radius: 4px;
+  background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
+  color: var(--read-text-soft); padding: 5px 7px; border-radius: 4px;
   font-size: 0.72rem; cursor: pointer;
 }
 .apply-btn {
-  background: rgba(232,201,90,0.18); border: 1px solid rgba(232,201,90,0.5);
-  color: #e8c95a; padding: 7px 14px; border-radius: 6px;
+  background: var(--read-cite-bg); border: 1px solid var(--read-border-strong);
+  color: var(--read-han); padding: 7px 14px; border-radius: 6px;
   font-size: 0.82rem; font-weight: 600; cursor: pointer;
 }
 
 .ec-toggle label {
   display: flex; align-items: center; gap: 6px;
-  font-size: 0.78rem; color: rgba(255,255,255,0.7); cursor: pointer;
+  font-size: 0.78rem; color: var(--read-text-dim); cursor: pointer;
 }
 
 .ec-list {
@@ -202,41 +202,41 @@ function fmtAge(age) {
 }
 
 .ec-row {
-  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
   border-radius: 6px; padding: 8px 10px;
 }
-.ec-row.imp-major { border-color: rgba(232,201,90,0.4); background: rgba(232,201,90,0.05); }
+.ec-row.imp-major { border-color: var(--read-border-strong); background: var(--read-cite-bg); }
 .ec-row.now { box-shadow: 0 0 0 1px rgba(232,201,90,0.6); }
 
 .head {
   display: flex; gap: 10px; align-items: baseline;
   font-size: 0.82rem; flex-wrap: wrap;
 }
-.age { color: #e8c95a; font-weight: 600; min-width: 70px; }
-.dt { color: rgba(255,255,255,0.6); font-family: ui-monospace, monospace; font-size: 0.74rem; }
+.age { color: var(--read-han); font-weight: 600; min-width: 70px; }
+.dt { color: var(--read-text-dim); font-family: ui-monospace, monospace; font-size: 0.74rem; }
 .type {
   font-size: 0.78rem; padding: 1px 6px; border-radius: 3px;
-  background: rgba(255,255,255,0.06);
+  background: var(--read-overlay-subtle);
 }
-.type.solar { color: #e8c95a; }
-.type.lunar { color: #b8c4e0; }
+.type.solar { color: var(--read-han); }
+.type.lunar { color: var(--read-link); }
 
-.loc { font-size: 0.78rem; color: rgba(255,255,255,0.78); margin-top: 3px; }
+.loc { font-size: 0.78rem; color: var(--read-text-soft); margin-top: 3px; }
 
 .acts {
   display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px;
   font-size: 0.74rem; align-items: center;
 }
-.lbl { color: rgba(255,255,255,0.5); }
+.lbl { color: var(--read-text-dim); }
 .act-tag {
   padding: 1px 7px; border-radius: 3px; font-size: 0.72rem;
-  background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.8);
+  background: var(--read-overlay-subtle); color: var(--read-text-soft);
 }
-.act-tag.imp-major { background: rgba(232,201,90,0.18); color: #f5e6b1; font-weight: 600; }
-.act-tag.imp-medium { background: rgba(74,176,194,0.15); color: #9adfe5; }
+.act-tag.imp-major { background: var(--read-cite-bg); color: var(--read-han); font-weight: 600; }
+.act-tag.imp-medium { background: var(--read-cite-bg); color: var(--read-jade-soft); }
 
 .empty-hint {
-  font-size: 0.85rem; color: rgba(255,255,255,0.5);
+  font-size: 0.85rem; color: var(--read-text-dim);
   text-align: center; padding: 24px 0; margin: 0;
 }
 </style>

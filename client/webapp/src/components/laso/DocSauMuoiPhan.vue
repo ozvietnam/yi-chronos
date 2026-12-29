@@ -140,95 +140,95 @@ async function copyPmsSection(key, content) {
 .phe-menh-sau-block {
   margin: 24px 0;
   padding: 18px 20px;
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(20, 30, 45, 0.5));
-  border: 2px solid rgba(245, 158, 11, 0.4);
+  background: linear-gradient(135deg, var(--read-cite-bg), var(--read-bg-soft));
+  border: 2px solid var(--read-border-strong);
   border-radius: 10px;
   position: relative;
 }
 .phe-menh-sau-block::before {
   content: "✨ SÂU";
   position: absolute; top: -12px; right: 16px;
-  background: linear-gradient(135deg, #f59e0b, #fbbf24);
-  color: #1a1a1a; padding: 2px 10px;
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg); padding: 2px 10px;
   border-radius: 12px; font-size: 11px;
   font-weight: 700; letter-spacing: 0.04em;
 }
 .pms-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-.pms-head h4 { margin: 0; color: #fbbf24; font-size: 15px; }
+.pms-head h4 { margin: 0; color: var(--read-han); font-size: 15px; }
 .pms-status { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .pms-badge {
   padding: 3px 10px; border-radius: 12px;
   font-size: 11px; font-weight: 600;
 }
-.pms-price { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid #f59e0b; }
-.pms-remaining { font-size: 11px; color: rgba(230, 238, 245, 0.7); }
-.pms-cache-note { font-size: 12px; color: #88d39e; margin: 6px 0; }
+.pms-price { background: var(--read-cite-bg); color: var(--read-han); border: 1px solid var(--read-rule); }
+.pms-remaining { font-size: 11px; color: var(--read-text-dim); }
+.pms-cache-note { font-size: 12px; color: var(--read-green); margin: 6px 0; }
 .pms-intro {
-  font-size: 12.5px; color: rgba(230, 238, 245, 0.85);
+  font-size: 12.5px; color: var(--read-text-soft);
   line-height: 1.6; margin: 8px 0;
 }
-.pms-intro b { color: #fbbf24; }
+.pms-intro b { color: var(--read-han); }
 .pms-locked-msg {
-  background: rgba(148, 163, 184, 0.08);
-  border: 1px dashed rgba(148, 163, 184, 0.4);
+  background: var(--read-overlay-subtle);
+  border: 1px dashed var(--read-border-strong);
   border-radius: 6px;
   padding: 14px 16px; margin: 10px 0;
-  font-size: 13px; color: rgba(230, 238, 245, 0.8);
+  font-size: 13px; color: var(--read-text-soft);
 }
-.pms-locked-msg b { color: #fbbf24; }
+.pms-locked-msg b { color: var(--read-han); }
 .pms-actions { display: flex; gap: 8px; margin: 10px 0; }
 .pms-btn {
-  background: linear-gradient(135deg, #d97706, #f59e0b);
-  border: none; color: white;
+  background: var(--read-btn-grad);
+  border: none; color: var(--read-btn-fg);
   padding: 8px 18px; border-radius: 6px;
   font-size: 13px; cursor: pointer; font-weight: 600;
-  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
-  transition: transform 0.15s;
+  box-shadow: var(--read-btn-shadow);
+  transition: transform 0.15s var(--ease-out-quart);
 }
 .pms-btn:hover { transform: translateY(-1px); }
-.pms-regen { background: rgba(245, 158, 11, 0.2); border: 1px solid #f59e0b; color: #fbbf24; box-shadow: none; }
-.pms-loading { font-size: 13px; color: #fbbf24; font-style: italic; padding: 12px; }
-.pms-error { font-size: 12.5px; color: #f5b08c; padding: 10px; background: rgba(214, 90, 74, 0.08); border-radius: 4px; }
+.pms-regen { background: var(--read-cite-bg); border: 1px solid var(--read-rule); color: var(--read-han); box-shadow: none; }
+.pms-loading { font-size: 13px; color: var(--read-han); font-style: italic; padding: 12px; }
+.pms-error { font-size: 12.5px; color: var(--read-vermilion-text); padding: 10px; background: var(--read-vermilion-soft); border-radius: 4px; }
 .pms-content { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
 .pms-section {
   padding: 12px 14px;
-  background: rgba(0, 0, 0, 0.22);
-  border-left: 3px solid #fbbf24;
+  background: var(--read-surface);
+  border-left: 3px solid var(--read-rule);
   border-radius: 0 6px 6px 0;
-  transition: background 0.18s;
+  transition: background 0.18s var(--ease-out-quart);
 }
 .pms-section.pms-collapsed { padding: 8px 14px; }
-.pms-section.pms-collapsed:hover { background: rgba(0, 0, 0, 0.32); }
+.pms-section.pms-collapsed:hover { background: var(--read-overlay-hover); }
 .pms-section-header {
   display: flex; align-items: center; justify-content: space-between;
   cursor: pointer; gap: 12px;
 }
-.pms-section-header h5 { margin: 0; color: #fcd34d; font-size: 13.5px; font-weight: 600; flex: 1; }
+.pms-section-header h5 { margin: 0; color: var(--read-heading); font-size: 13.5px; font-weight: 600; flex: 1; }
 .pms-section-controls { display: flex; align-items: center; gap: 8px; font-size: 11px; }
-.pms-section-len { color: rgba(230, 238, 245, 0.45); font-size: 10.5px; }
+.pms-section-len { color: var(--read-text-faint); font-size: 10.5px; }
 .pms-copy-btn {
-  background: transparent; border: 1px solid rgba(252, 211, 77, 0.3);
-  color: #fbbf24; padding: 1px 6px; border-radius: 3px;
-  cursor: pointer; font-size: 11px; transition: background 0.15s;
+  background: transparent; border: 1px solid var(--read-border);
+  color: var(--read-han); padding: 1px 6px; border-radius: 3px;
+  cursor: pointer; font-size: 11px; transition: background 0.15s var(--ease-out-quart);
 }
-.pms-copy-btn:hover { background: rgba(252, 211, 77, 0.15); }
-.pms-toggle { color: #fbbf24; font-size: 14px; }
+.pms-copy-btn:hover { background: var(--read-overlay-hover); }
+.pms-toggle { color: var(--read-han); font-size: 14px; }
 .pms-section-body {
   margin-top: 10px;
   font-size: 13.5px; line-height: 1.75;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.92));
+  color: var(--read-text);
   font-family: "Charter", "Iowan Old Style", "Times New Roman", Georgia, serif;
 }
 .pms-section-body p {
   margin: 0 0 10px;
 }
-.pms-section-body strong { color: #fde68a; font-weight: 700; }
-.pms-section-body em { color: rgba(252, 211, 77, 0.85); }
+.pms-section-body strong { color: var(--read-heading); font-weight: 700; }
+.pms-section-body em { color: var(--read-han); }
 .pms-paradigm {
   margin: 10px 0 0; padding: 8px 12px;
-  background: rgba(91, 229, 211, 0.06);
-  border-left: 2px solid #5be5d3;
-  font-size: 11.5px; color: rgba(230, 238, 245, 0.78);
+  background: var(--read-note-bg);
+  border-left: 2px solid var(--read-jade);
+  font-size: 11.5px; color: var(--read-text-soft);
   line-height: 1.55; font-style: italic;
   border-radius: 0 3px 3px 0;
 }

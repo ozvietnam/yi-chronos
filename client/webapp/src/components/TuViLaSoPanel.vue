@@ -159,24 +159,24 @@ function formatSolarDateTime(iso) {
         <button class="apply-btn" @click="castChart" :disabled="loading">
           {{ loading ? "Đang xếp sao…" : "Xem lá số" }}
         </button>
-        <button v-if="data" class="secondary-btn" @click="reset" type="button">✕ Xoá</button>
+        <button v-if="data" class="secondary-btn" @click="reset" type="button">Xoá</button>
         <!-- "📜 Phú Thái Vi" (sách học thuyết chung) DỜI khỏi header lá số — mở qua nút
              nối trong bung-cung / Thư viện (Anh chốt: lá số chỉ giữ kết quả). -->
         <button class="cach-cuc-btn" type="button" @click="showCachCuc = true"
                 title="Những cách cục mà lá số này đủ hình, theo Tử Vi Đẩu Số Toàn Thư quyển 1">
-          🪐 Cách cục theo sách
+          Cách cục theo sách
         </button>
         <button class="dai-van-btn" type="button" @click="showDaiVan = true"
                 title="Mười hai chặng của đời, mỗi chặng mười năm">
-          🌗 Các chặng mười năm
+          Các chặng mười năm
         </button>
         <button class="luu-nien-btn" type="button" @click="showLuuNien = true"
                 title="Năm năm tới, từng năm một">
-          📅 Năm năm tới
+          Năm năm tới
         </button>
         <button class="dai-van-btn dai-van-btn--compare" type="button" @click="showCompare = true"
                 title="So lá số này với cách xem của Chiếu Đởm Kinh">
-          ⚖️ So với Chiếu Đởm Kinh
+          So với Chiếu Đởm Kinh
         </button>
       </div>
     </div>
@@ -324,8 +324,8 @@ function formatSolarDateTime(iso) {
   flex-wrap: wrap;
   gap: 16px;
   padding: 10px 14px;
-  background: rgba(245, 230, 177, 0.05);
-  border-left: 3px solid var(--accent-gold-soft, #f5e6b1);
+  background: var(--read-cite-bg);
+  border-left: 3px solid var(--read-rule);
   border-radius: 4px;
   font-size: 13px;
   line-height: 1.5;
@@ -336,7 +336,7 @@ function formatSolarDateTime(iso) {
   gap: 6px;
 }
 .tv-bs-label {
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   font-weight: 600;
   font-size: 12px;
 }
@@ -356,7 +356,7 @@ function formatSolarDateTime(iso) {
 .tvls-form label { display: flex; flex-direction: column; gap: 4px; }
 .tvls-form span {
   font-size: 11px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 600;
@@ -365,20 +365,19 @@ function formatSolarDateTime(iso) {
 
 /* Cách cục button */
 .cach-cuc-btn {
-  background: linear-gradient(135deg, #1e3a8a, #1e40af);
-  color: var(--hanh-thuy);
-  border: 1px solid #2563eb;
+  background: var(--read-note-bg);
+  color: var(--read-jade-soft);
+  border: 1px solid var(--read-jade);
   padding: 0.5rem 0.95rem;
   border-radius: 4px;
   cursor: pointer;
   font-size: 0.85rem;
   font-family: inherit;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  transition: background-color 0.15s var(--ease-out-quart), border-color 0.15s var(--ease-out-quart), color 0.15s var(--ease-out-quart);
 }
 .cach-cuc-btn:hover {
-  background: linear-gradient(135deg, #2563eb, #1e40af);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+  background: var(--read-jade);
+  color: var(--read-btn-fg);
 }
 
 /* Đại Vận button */
@@ -386,66 +385,65 @@ function formatSolarDateTime(iso) {
   display: flex; align-items: center; gap: 14px; width: 100%;
   margin: 16px 0; padding: 14px 18px; cursor: pointer; text-align: left;
   border-radius: 12px;
-  border: 1px solid rgba(126, 200, 227, 0.4);
-  background: linear-gradient(135deg, rgba(126, 200, 227, 0.14), rgba(90, 176, 122, 0.12));
-  transition: transform 0.12s, box-shadow 0.12s;
+  border: 1px solid var(--read-border-strong);
+  background: linear-gradient(135deg, var(--read-cite-bg), var(--read-note-bg));
+  transition: transform 0.12s var(--ease-out-quart), box-shadow 0.12s var(--ease-out-quart), border-color 0.12s var(--ease-out-quart);
 }
-.van-han-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(126, 200, 227, 0.18); border-color: rgba(126, 200, 227, 0.7); }
+.van-han-cta:hover { transform: translateY(-1px); border-color: var(--read-rule); }
 .vhc-icon { font-size: 1.9rem; line-height: 1; }
 .vhc-text { display: flex; flex-direction: column; gap: 3px; }
-.vhc-text b { font-size: 1.02rem; color: var(--read-accent, #7ec8e3); }
+.vhc-text b { font-size: 1.02rem; color: var(--read-han); }
 .vhc-text small { font-size: 0.8rem; color: var(--read-text-dim); line-height: 1.5; }
 
 .dai-van-btn {
   background: var(--read-cite-bg);
-  color: var(--read-heading, #f3e6c8);
-  border: 1px solid var(--read-rule, #c9a14a);
+  color: var(--read-heading);
+  border: 1px solid var(--read-rule);
   padding: 0.5rem 0.95rem;
   border-radius: 4px;
   cursor: pointer;
   font-size: 0.85rem;
   font-family: inherit;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  transition: background-color 0.15s var(--ease-out-quart), border-color 0.15s var(--ease-out-quart), color 0.15s var(--ease-out-quart);
 }
 .dai-van-btn--compare {
-  background: linear-gradient(135deg, rgba(252, 211, 77, 0.16), var(--read-cite-bg));
+  background: linear-gradient(135deg, var(--read-cite-bg), var(--read-overlay-hover));
 }
 .dai-van-btn:hover {
-  background: var(--accent-gold, #e8c95a);
+  background: var(--read-btn-grad);
   color: var(--read-btn-fg);
-  box-shadow: 0 4px 12px var(--read-border, rgba(201, 161, 74, 0.34));
+  box-shadow: var(--read-btn-shadow);
 }
 
 /* Lưu Niên button */
 .luu-nien-btn {
-  background: linear-gradient(135deg, #be185d, #9f1239);
-  color: #fbcfe8;
-  border: 1px solid #db2777;
+  background: var(--read-vermilion-soft);
+  color: var(--read-vermilion-text);
+  border: 1px solid var(--read-vermilion);
   padding: 0.5rem 0.95rem;
   border-radius: 4px;
   cursor: pointer;
   font-size: 0.85rem;
   font-family: inherit;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  transition: background-color 0.15s var(--ease-out-quart), border-color 0.15s var(--ease-out-quart), color 0.15s var(--ease-out-quart);
 }
 .luu-nien-btn:hover {
-  background: linear-gradient(135deg, #db2777, #be185d);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(219, 39, 119, 0.4);
+  background: var(--read-vermilion);
+  color: var(--read-btn-fg);
 }
 
 /* Cổng "Đọc sâu" — mở các khối luận nặng */
 .deep-read-toggle { display: block; width: 100%; margin: 14px 0; padding: 12px; border-radius: 10px;
   font-size: 13.5px; font-weight: 700; cursor: pointer; text-align: center;
   background: linear-gradient(180deg, var(--read-cite-bg), var(--read-bg-soft));
-  border: 1px solid var(--read-border, rgba(201, 161, 74, 0.34)); color: var(--read-heading, #f3e6c8); transition: background 0.15s; }
-.deep-read-toggle:hover { background: var(--read-cite-bg); }
+  border: 1px solid var(--read-border-strong); color: var(--read-heading); transition: background 0.15s var(--ease-out-quart); }
+.deep-read-toggle:hover { background: var(--read-overlay-hover); }
 
 /* ── Đại Vận strip ───────────────────────────────────────────────────── */
 .section-h {
   margin: 14px 0 6px 0;
   font-size: 12px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.6px;
   font-weight: 700;
@@ -485,5 +483,5 @@ function formatSolarDateTime(iso) {
   cursor: pointer; font-size: 1.1rem;
   z-index: 1;
 }
-.cc-modal-close:hover { background: rgba(255,255,255,0.2); }
+.cc-modal-close:hover { background: var(--read-cite-bg); color: var(--read-heading); }
 </style>

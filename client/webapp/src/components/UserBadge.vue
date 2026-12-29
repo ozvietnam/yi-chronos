@@ -143,10 +143,18 @@ function togglePw(key) { showPw.value[key] = !showPw.value[key]; }
 
 const displayName = computed(() => currentUser.value?.display_name || "Khách");
 const userRole = computed(() => currentUser.value?.role === "owner" ? "Chủ trang" : "Thành viên");
+function fmtBirthClean(bd) {
+  if (!bd) return "";
+  const [d, t] = String(bd).split("T");
+  const [y, m, day] = (d || "").split("-");
+  if (!y || !m || !day) return bd;
+  return `${day}/${m}/${y}${t ? " " + t.slice(0, 5) : ""}`;
+}
+
 const personLabel = computed(() => {
   const p = currentPerson.value;
   if (!p) return "(chưa chọn hồ sơ)";
-  return `${p.name || p.full_name || p.person_id} · ${p.birth_datetime_local || ""}`;
+  return `${p.name || p.full_name || p.person_id} · ${fmtBirthClean(p.birth_datetime_local)}`;
 });
 
 async function handleLogin() {
@@ -349,7 +357,7 @@ async function submitChangePassword() {
         <div class="ub-menu-person" v-if="currentPerson">
           <span class="ub-mp-label">Hồ sơ đang dùng:</span>
           <strong>{{ currentPerson.name || currentPerson.full_name }}</strong>
-          <small>{{ currentPerson.birth_datetime_local }}</small>
+          <small>{{ fmtBirthClean(currentPerson.birth_datetime_local) }}</small>
         </div>
         <button v-if="isOwner" class="ub-item" @click="openSwitchPerson">Chuyển hồ sơ</button>
         <button class="ub-item" @click="showWallet = true; showMenu = false">Ví xu của tôi<span v-if="walletBalance !== null" class="ub-item-bal">{{ walletBalance }} xu</span></button>
@@ -524,7 +532,7 @@ async function submitChangePassword() {
       <div class="ub-modal">
         <h3>Chuyển hồ sơ đang dùng</h3>
         <p class="ub-hint">
-          Mặc định là <code>_founder</code> (anh). Nếu xem cho ai khác, chọn hồ sơ tương ứng.
+          Chọn hồ sơ bạn muốn xem lá số.
         </p>
         <ul class="ub-person-list">
           <li v-for="p in accountPersons" :key="p.person_key || p.person_id">
@@ -532,8 +540,8 @@ async function submitChangePassword() {
                     :class="{ active: (p.person_key || p.person_id) === activePersonKey }"
                     @click="pickPerson(p)">
               <strong>{{ p.name || p.person_id }}</strong>
-              <small>{{ p.birth_datetime_local }} · {{ p.gender }}</small>
-              <span v-if="p.relationship === 'self' || p.relationship_to_founder === 'self'" class="ub-tag">Anh</span>
+              <small>{{ fmtBirthClean(p.birth_datetime_local) }} · {{ p.gender }}</small>
+              <span v-if="p.relationship === 'self' || p.relationship_to_founder === 'self'" class="ub-tag">Bản thân</span>
             </button>
           </li>
         </ul>

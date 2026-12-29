@@ -13,6 +13,31 @@ import {
   PROVIDER_DISPLAY
 } from "../composables/useSettings.js";
 import { currentUser, currentPerson, isOwner, isAuthenticated, changePassword, logout } from "../stores/authStore.js";
+import { useReadingPrefs } from "../composables/useReadingPrefs.js";
+
+const {
+  theme: readingTheme,
+  setTheme: setReadingTheme,
+  incScale,
+  decScale,
+  resetScale,
+  scalePct,
+  leading,
+  setLeading,
+  leadingLabel,
+} = useReadingPrefs();
+
+const THEME_OPTIONS = [
+  { id: "sepia", label: "Sơn mài hắc kim", desc: "Nền mun ấm, mực ngà, điểm hoàng kim" },
+  { id: "paper", label: "Giấy dó Tống bản", desc: "Nền ngà sáng, mực tàu, dịu mắt ban ngày" },
+  { id: "dark", label: "Đài quan tượng đêm", desc: "Huyền thanh trầm, êm mắt ban đêm" },
+];
+
+const LEADING_OPTIONS = [
+  { id: "normal", label: "Gọn" },
+  { id: "relaxed", label: "Vừa" },
+  { id: "loose", label: "Rộng" },
+];
 
 // ── Personal section ────────────────────────────────────────────────────────
 const pwForm = ref({ current: "", next: "", confirm: "" });
@@ -181,24 +206,72 @@ async function runResendTest() {
   }
 }
 
-onMounted(() => { load(); if (isOwner.value) loadResendStatus(); });
+onMounted(() => {
+  if (isOwner.value) {
+    load();
+    loadResendStatus();
+  }
+});
 </script>
 
 <template>
   <div class="settings-panel">
     <header class="page-head">
-      <h2>⚙️ Cài đặt</h2>
-      <button class="btn-ghost" @click="load" :disabled="loading">
-        {{ loading ? "Đang tải…" : "↻ Làm mới" }}
+      <h2>Cài đặt</h2>
+      <button v-if="isOwner" class="btn-ghost" @click="load" :disabled="loading">
+        {{ loading ? "Đang tải…" : "Làm mới" }}
       </button>
     </header>
 
     <p v-if="message" class="msg ok">{{ message }}</p>
     <p v-if="error" class="msg error">{{ error }}</p>
 
+    <!-- ───────── Giao diện & Cảnh đọc — ai cũng dùng được ───────── -->
+    <section class="section">
+      <header><h3>Cảnh đọc &amp; cỡ chữ</h3></header>
+      <p class="hint">Tùy chỉnh được lưu ngay trên trình duyệt của bạn.</p>
+      <div class="theme-cards" role="group" aria-label="Chọn cảnh đọc">
+        <button
+          v-for="t in THEME_OPTIONS"
+          :key="t.id"
+          type="button"
+          class="theme-card"
+          :class="{ active: readingTheme === t.id }"
+          :aria-pressed="readingTheme === t.id"
+          @click="setReadingTheme(t.id)"
+        >
+          <strong>{{ t.label }}</strong>
+          <small>{{ t.desc }}</small>
+        </button>
+      </div>
+      <div class="reading-prefs-row">
+        <div class="pref-group">
+          <span class="label">Cỡ chữ</span>
+          <div class="pref-controls">
+            <button type="button" class="btn-ghost-sm" @click="decScale()">A−</button>
+            <button type="button" class="btn-ghost-sm" @click="resetScale()">{{ scalePct() }}%</button>
+            <button type="button" class="btn-ghost-sm" @click="incScale()">A+</button>
+          </div>
+        </div>
+        <div class="pref-group">
+          <span class="label">Khoảng dòng ({{ leadingLabel() }})</span>
+          <div class="pref-controls">
+            <button
+              v-for="l in LEADING_OPTIONS"
+              :key="l.id"
+              type="button"
+              class="btn-ghost-sm"
+              :class="{ active: leading === l.id }"
+              @click="setLeading(l.id)"
+            >{{ l.label }}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ───────── Personal section — ai cũng thấy ───────── -->
     <section v-if="isAuthenticated" class="section">
-      <header><h3>👤 Tài khoản của bạn</h3></header>
+      <header><h3>Tài khoản của bạn</h3></header>
       <div class="account-grid">
         <div><span class="label">Email</span><span>{{ currentUser?.email }}</span></div>
         <div><span class="label">Tên hiển thị</span><span>{{ currentUser?.display_name }}</span></div>
@@ -431,40 +504,86 @@ onMounted(() => { load(); if (isOwner.value) loadResendStatus(); });
   align-items: center;
   margin-bottom: 1rem;
 }
-.page-head h2 { margin: 0; color: var(--read-jade-soft); }
+.page-head h2 { margin: 0; font-family: var(--font-display); color: var(--read-heading); }
+.theme-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
+  color: var(--read-text);
+  cursor: pointer;
+  transition: border-color 150ms var(--ease-out-quart), background-color 150ms var(--ease-out-quart);
+}
+.theme-card strong { font-family: var(--font-display); font-size: 0.95rem; color: var(--read-heading); }
+.theme-card small { font-size: 0.8rem; color: var(--read-text-dim); line-height: 1.4; }
+.theme-card.active {
+  border-color: var(--read-rule);
+  background: var(--read-cite-bg);
+}
+.reading-prefs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.8rem;
+  align-items: center;
+  padding: 0.7rem 0.9rem;
+  background: var(--read-surface);
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+}
+.pref-group { display: flex; align-items: center; gap: 0.65rem; }
+.pref-group .label { font-size: 0.85rem; color: var(--read-text-dim); font-weight: 600; }
+.pref-controls { display: flex; gap: 0.35rem; }
 .btn-ghost {
   padding: 0.4rem 0.85rem;
   background: var(--read-cite-bg);
-  color: var(--read-jade-soft);
+  color: var(--read-heading);
   border: 1px solid var(--read-border-strong);
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 0.85rem;
 }
 .btn-ghost-sm {
-  padding: 0.25rem 0.6rem;
+  min-height: 32px;
+  padding: 0.25rem 0.65rem;
   background: var(--read-overlay-hover);
-  color: var(--read-text-dim);
-  border: none;
-  border-radius: 3px;
+  color: var(--read-text);
+  border: 1px solid var(--read-border);
+  border-radius: 5px;
   cursor: pointer;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.btn-ghost-sm.active {
+  background: var(--read-cite-bg);
+  border-color: var(--read-rule);
+  color: var(--read-heading);
 }
 .btn-primary {
-  padding: 0.4rem 0.85rem;
-  background: var(--read-han);
+  padding: 0.45rem 0.95rem;
+  background: var(--read-btn-grad);
   color: var(--read-btn-fg);
-  font-weight: 600;
-  border: none;
-  border-radius: 4px;
+  font-weight: 700;
+  border: 1px solid var(--read-rule);
+  border-radius: 6px;
   cursor: pointer;
+  box-shadow: var(--read-btn-shadow);
 }
-.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-test {
   padding: 0.35rem 0.8rem;
-  background: rgba(34, 197, 94, 0.15);
+  background: var(--read-note-bg);
   color: var(--read-green);
-  border: 1px solid rgba(34, 197, 94, 0.3);
+  border: 1px solid var(--read-jade);
   border-radius: 4px;
   cursor: pointer;
   font-size: 0.85rem;
@@ -474,11 +593,11 @@ onMounted(() => { load(); if (isOwner.value) loadResendStatus(); });
 .msg {
   margin: 0 0 1rem;
   padding: 0.5rem 0.75rem;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 0.9rem;
 }
-.msg.ok { background: rgba(34, 197, 94, 0.15); color: var(--read-green); }
-.msg.error { background: rgba(239, 68, 68, 0.1); color: var(--read-red); }
+.msg.ok { background: var(--read-note-bg); color: var(--read-green); border-left: 2px solid var(--read-jade); }
+.msg.error { background: var(--read-vermilion-soft); color: var(--read-red); border-left: 2px solid var(--read-vermilion); }
 
 .section { margin-bottom: 2rem; }
 .section header {
@@ -512,7 +631,7 @@ onMounted(() => { load(); if (isOwner.value) loadResendStatus(); });
   border-radius: 4px; padding: 0.45rem 0.6rem;
   color: var(--read-heading); font-size: 0.9rem;
 }
-.pw-form input:focus { outline: none; border-color: #f59e0b; }
+.pw-form input:focus { outline: none; border-color: var(--read-rule); }
 .pw-actions { display: flex; gap: 0.5rem; margin-top: 0.3rem; }
 @media (max-width: 600px) {
   .account-grid { grid-template-columns: 1fr; }
@@ -523,9 +642,9 @@ onMounted(() => { load(); if (isOwner.value) loadResendStatus(); });
   margin: 0 0 1rem;
 }
 .hint code {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--read-bg-soft);
   padding: 0.1rem 0.3rem;
-  border-radius: 2px;
+  border-radius: 3px;
   font-size: 0.78rem;
 }
 
@@ -554,9 +673,9 @@ onMounted(() => { load(); if (isOwner.value) loadResendStatus(); });
 .pc-title { display: flex; align-items: baseline; gap: 0.5rem; }
 .pc-title strong { color: var(--read-heading); font-size: 1rem; }
 .pc-key {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--read-bg-soft);
   padding: 0.1rem 0.4rem;
-  border-radius: 2px;
+  border-radius: 3px;
   color: var(--read-text-dim);
   font-size: 0.75rem;
 }
@@ -566,9 +685,9 @@ onMounted(() => { load(); if (isOwner.value) loadResendStatus(); });
   border-radius: 3px;
   font-size: 0.72rem;
 }
-.badge.ok { background: rgba(34, 197, 94, 0.15); color: var(--read-green); }
+.badge.ok { background: var(--read-note-bg); color: var(--read-green); }
 .badge.off { background: var(--read-overlay-hover); color: var(--read-text-dim); }
-.badge.warn { background: rgba(251, 191, 36, 0.15); color: var(--read-han); }
+.badge.warn { background: var(--read-cite-bg); color: var(--read-han); }
 
 .pc-meta {
   margin-bottom: 0.75rem;
@@ -577,9 +696,9 @@ onMounted(() => { load(); if (isOwner.value) loadResendStatus(); });
 }
 .ml { color: var(--read-text-faint); margin-right: 0.3rem; }
 .pc-meta code {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--read-bg-soft);
   padding: 0.1rem 0.3rem;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 .models-list {
   margin-top: 0.4rem;
@@ -644,13 +763,13 @@ textarea { resize: vertical; min-height: 50px; }
   font-size: 0.82rem;
   min-width: 200px;
 }
-.test-result.tr-ok { background: rgba(34, 197, 94, 0.1); color: var(--read-green); }
-.test-result.tr-error { background: rgba(239, 68, 68, 0.1); color: var(--read-red); }
-.test-result.tr-not_configured { background: rgba(251, 191, 36, 0.1); color: var(--read-han); }
+.test-result.tr-ok { background: var(--read-note-bg); color: var(--read-green); }
+.test-result.tr-error { background: var(--read-vermilion-soft); color: var(--read-red); }
+.test-result.tr-not_configured { background: var(--read-cite-bg); color: var(--read-han); }
 .test-result em { color: var(--read-text-soft); }
 .test-result code {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--read-bg-soft);
   padding: 0.1rem 0.3rem;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 </style>
