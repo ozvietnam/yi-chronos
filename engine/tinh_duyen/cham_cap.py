@@ -521,12 +521,12 @@ def cham_cap_do(
             "điểm riêng làm điều kiện); Iron Rule #3 (kept_all đa phái)"
         )
 
-    # Cờ RANH GIỚI: cấp cao hơn liền kề có tín hiệu (core HOẶC support) nhưng chưa
-    # đủ core để khớp → giáp ranh, sage diễn đạt mềm. Theo _meta: chọn cấp THẤP hơn.
+    # Cờ RANH GIỚI: chỉ gắn khi cấp cao hơn liền kề có tín hiệu CORE thực sự
+    # (tránh thổi phồng 77% lá thành "ranh giới" chỉ vì support[2] Thương Quan 0<TQ<2).
+    # L3 vẫn giữ nhãn ranh giới vì là ngưỡng chuyển giữa rèn được (L1–L3) và cần chọn kỹ (L4–L5).
     ranh_gioi = False
-    if chosen < 5 and (core[chosen + 1] or support[chosen + 1]):
+    if chosen < 5 and core[chosen + 1]:
         ranh_gioi = True
-    # L3 vốn là RANH GIỚI quan trọng nhất của thang (đánh dấu luôn).
     if chosen == 3:
         ranh_gioi = True
 

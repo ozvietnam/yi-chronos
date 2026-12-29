@@ -521,7 +521,14 @@ def _pair_score(a: dict, b: dict) -> tuple[float, list[str]]:
     # Bát Trạch đã bù tỷ lệ nền theo đúng `trung_cung_mode`
     ga, gb = a.get("menh_group"), b.get("menh_group")
     if ga and gb:
-        mode = a.get("trung_cung_mode") or b.get("trung_cung_mode") or "classical"
+        ma, mb = a.get("trung_cung_mode"), b.get("trung_cung_mode")
+        # Đảm bảo tính giao hoán _pair_score(a, b) == _pair_score(b, a) khi trộn mode.
+        if ma == mb and ma:
+            mode = ma
+        elif "classical" in (ma, mb):
+            mode = "classical"
+        else:
+            mode = ma or mb or "classical"
         bt_pts = bat_trach_compat_score(ga, gb, prior_balanced=True, trung_cung_mode=mode)
         score += bt_pts
         if ga == gb:
