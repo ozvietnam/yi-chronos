@@ -189,12 +189,349 @@ describe("WikiChuyenKhao12Phai.vue", () => {
   });
 
   it("tuân thủ vệ sinh giao diện: không v-html, không transition: all, không màu tím AI", () => {
-    const src = readFileSync(join(HERE, "WikiChuyenKhao12Phai.vue"), "utf8");
-    const stripped = src.replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "");
-    expect(stripped).not.toMatch(/\bv-html\s*=/);
-    expect(stripped).not.toMatch(/transition\s*:\s*all/);
-    for (const purple of ["#6366f1", "#8b5cf6", "#a855f7", "#7c3aed", "#c4b5fd"]) {
-      expect(stripped.toLowerCase()).not.toContain(purple);
+    for (const file of ["WikiChuyenKhao12Phai.vue", "WikiLexiconSearch.vue", "WikiDebateGraph.vue"]) {
+      const src = readFileSync(join(HERE, file), "utf8");
+      const stripped = src.replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "");
+      expect(stripped, file).not.toMatch(/\bv-html\s*=/);
+      expect(stripped, file).not.toMatch(/transition\s*:\s*all/);
+      expect(stripped, file).not.toMatch(/\balert\s*\(/);
+      for (const purple of ["#6366f1", "#8b5cf6", "#a855f7", "#7c3aed", "#c4b5fd"]) {
+        expect(stripped.toLowerCase(), `${file}:${purple}`).not.toContain(purple);
+      }
+    }
+  });
+
+  it("tra cứu từ điển 4 cột hỗ trợ debounce 200ms, lọc phái, phân trang, trạng thái rỗng và lỗi", async () => {
+    vi.useFakeTimers();
+    const calls = [];
+    let forceError = false;
+    let forceEmpty = false;
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url) => {
+        const u = String(url);
+        calls.push(u);
+        if (u.endsWith("/overview")) return { ok: true, json: async () => MOCK_OVERVIEW };
+        if (u.includes("/debate-graph")) return { ok: true, json: async () => ({ claims: [], edges: [], citations: [] }) };
+        if (u.includes("/monographs/")) return { ok: true, json: async () => MOCK_DETAIL };
+        if (u.endsWith("/simulate-route")) {
+          return { ok: true, json: async () => ({ tier: "TIER_1_12STRATA", tier1_cards: [], retired_atom_ids: [] }) };
+        }
+        if (u.includes("/lexicon/search")) {
+          if (forceError) return { ok: false, status: 500 };
+          const parsed = new URL(u, "http://localhost");
+          const q = parsed.searchParams.get("q") || "";
+          const offset = Number(parsed.searchParams.get("offset") || 0);
+          if (forceEmpty) {
+            return {
+              ok: true,
+              json: async () => ({ total: 0, total_corpus: 525, offset: 0, limit: 20, items: [], schools: [{ id: "bat_tu", label_vi: "Bát Tự (Tử Bình)", count: 40 }] }),
+            };
+          }
+          return {
+            ok: true,
+            json: async () => ({
+              total: 45,
+              total_corpus: 525,
+              offset,
+              limit: 20,
+              schools: [
+                { id: "bat_tu", label_vi: "Bát Tự (Tử Bình)", count: 40 },
+                { id: "kinh_dich", label_vi: "Kinh Dịch", count: 5 },
+              ],
+              items: [
+                {
+                  han_co: offset >= 20 ? "調候" : "中和",
+                  han_thuong: offset >= 20 ? "调节" : "平衡",
+                  viet_han_viet: offset >= 20 ? "Điều Hậu" : q ? "Trung Hòa (khớp)" : "Trung Hòa",
+                  viet_giai_nghia: "Cân bằng động",
+                  school: "bat_tu",
+                  school_label_vi: "Bát Tự (Tử Bình)",
+                  waves: ["W01", "W02"],
+                  source_license_spdx: "PUBLIC-DOMAIN",
+                },
+              ],
+            }),
+          };
+        }
+        return { ok: false, status: 404 };
+      }),
+    );
+
+    try {
+      app = createApp(WikiChuyenKhao12Phai);
+      app.mount(host);
+      await flush();
+
+      const tabBtn = host.querySelector('[data-test="tab-lexicon-search"]');
+      expect(tabBtn.textContent).toContain("Tra cứu từ điển 4 cột (525 mục)");
+      tabBtn.click();
+      await flush();
+
+      expect(calls.some((u) => u.includes("/lexicon/search?limit=20&offset=0"))).toBe(true);
+      expect(host.textContent).toContain("Trung Hòa");
+      expect(host.textContent).toContain("Tư liệu công cộng");
+      expect(host.textContent).not.toContain("PUBLIC-DOMAIN");
+      expect(host.textContent).not.toContain("W01");
+      expect(host.textContent).toContain("Trang 1 / 3");
+
+      // Debounce 200ms khi gõ từ khóa không dấu + cắt tối đa 120 ký tự
+      const searchCallsBefore = calls.filter((u) => u.includes("/lexicon/search")).length;
+      const input = host.querySelector("#ck12-lx-q");
+      expect(input.getAttribute("maxlength")).toBe("120");
+      input.value = "trung hoa";
+      input.dispatchEvent(new Event("input"));
+      await flush();
+      expect(calls.filter((u) => u.includes("/lexicon/search")).length).toBe(searchCallsBefore);
+
+      await vi.advanceTimersByTimeAsync(210);
+      await flush();
+      expect(calls.at(-1)).toContain("q=trung+hoa");
+      expect(host.textContent).toContain("Trung Hòa (khớp)");
+
+      input.value = "a".repeat(160);
+      input.dispatchEvent(new Event("input"));
+      await vi.advanceTimersByTimeAsync(210);
+      await flush();
+      const sentQ = new URL(calls.at(-1), "http://localhost").searchParams.get("q") || "";
+      expect(sentQ.length).toBe(120);
+
+      // Lọc trường phái
+      const select = host.querySelector("#ck12-lx-school");
+      select.value = "bat_tu";
+      select.dispatchEvent(new Event("change"));
+      await flush();
+      expect(calls.at(-1)).toContain("school=bat_tu");
+      expect(calls.at(-1)).toContain("offset=0");
+
+      // Phân trang Trang sau / Trang trước
+      const nextBtn = [...host.querySelectorAll("button")].find((b) => b.textContent.trim() === "Trang sau");
+      nextBtn.click();
+      await flush();
+      expect(calls.at(-1)).toContain("offset=20");
+      expect(host.textContent).toContain("Điều Hậu");
+      expect(host.textContent).toContain("Trang 2 / 3");
+
+      const prevBtn = [...host.querySelectorAll("button")].find((b) => b.textContent.trim() === "Trang trước");
+      prevBtn.click();
+      await flush();
+      expect(calls.at(-1)).toContain("offset=0");
+
+      // Trạng thái rỗng — nhãn tab vẫn giữ tổng kho 525 mục (dùng total_corpus, không tụt về 0)
+      forceEmpty = true;
+      input.value = "khong-ton-tai";
+      input.dispatchEvent(new Event("input"));
+      await vi.advanceTimersByTimeAsync(210);
+      await flush();
+      expect(host.querySelector('[data-test="lexicon-empty"]')).not.toBeNull();
+      expect(host.textContent).toContain("Chưa tìm thấy mục từ phù hợp.");
+      expect(tabBtn.textContent).toContain("Tra cứu từ điển 4 cột (525 mục)");
+
+      // Trạng thái lỗi thuần Việt
+      forceEmpty = false;
+      forceError = true;
+      const clearBtn = [...host.querySelectorAll("button")].find((b) => b.textContent.trim() === "Xóa");
+      clearBtn.click();
+      await flush();
+      expect(host.querySelector('[role="alert"]').textContent).toContain("Chưa tải được từ điển 4 cột");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("vẽ bản đồ tranh biện SVG đúng schema thật (from_claim_id/to_claim_id/rationale_vi/inferred_edges), đủ nhãn relation và chặn URL xấu", async () => {
+    const mockDebate = {
+      slug: "bat-tu-trung-hoa-va-dao-chieu-80",
+      school: "bat_tu",
+      inferred_edges: 1,
+      author_node: {
+        authors_vi: "Từ Tử Bình",
+        era_vi: "Tống – Minh",
+        foundational_axioms_vi: "Lấy Nhật Can làm trục (ADR-0002).",
+        polemical_target_vi: "Phản biện cách hiểu cứng W01..W05.",
+      },
+      claims: [
+        { claim_id: "c1", claim_type: "CLAIM", statement_vi: "Trục nền là Trung Hòa (rule-bt-01)." },
+        { claim_id: "c2", claim_type: "EVIDENCE", statement_vi: "Chữ cổ chỉ cân bằng động." },
+        { claim_id: "c3", claim_type: "COUNTER", statement_vi: "Tránh hiểu máy móc một chiều." },
+        { claim_id: "c4", claim_type: "REVERSAL_BOUNDARY", statement_vi: "Vượt 80% xét đảo chiều." },
+      ],
+      edges: [
+        { edge_id: "e1", from_claim_id: "c1", to_claim_id: "c2", relation: "SUPPORTS", rationale_vi: "Dẫn chứng nguyên văn (W01..W05).", inferred: false },
+        { edge_id: "e2", from_claim_id: "c2", to_claim_id: "c3", relation: "OPPOSES", rationale_vi: "Chỉ rõ giới hạn lối đọc tuyến tính.", inferred: false },
+        { edge_id: "e3", from_claim_id: "c3", to_claim_id: "c4", relation: "REVERSES_UNDER", rationale_vi: "Chuyển cơ chế tại biên 80% (ADR-0002).", inferred: false },
+        { edge_id: "e4", from_claim_id: "c1", to_claim_id: "c4", relation: "SEQUENCES", rationale_vi: "Suy theo thứ tự mục bài viết.", inferred: true },
+      ],
+      citations: [
+        {
+          title_zh: "淵海子平",
+          cts_urn: "urn:yi:wikisource:yuanhai:1",
+          source_license_spdx: "PUBLIC-DOMAIN",
+          source_quote_zh: "中和為貴",
+          primary_source_url: "https://zh.wikisource.org/wiki/淵海子平",
+          source_note_vi: "Bản PUBLIC-DOMAIN đối chiếu trong W01..W05.",
+        },
+        {
+          title_zh: "邪惡連結",
+          cts_urn: "",
+          source_license_spdx: "PUBLIC-DOMAIN",
+          source_quote_zh: "",
+          primary_source_url: "javascript:alert(1)",
+          source_note_vi: "Kiểm tra chặn liên kết không an toàn.",
+        },
+      ],
+    };
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url) => {
+        const u = String(url);
+        if (u.endsWith("/overview")) return { ok: true, json: async () => MOCK_OVERVIEW };
+        if (u.includes("/debate-graph")) return { ok: true, json: async () => mockDebate };
+        if (u.includes("/monographs/")) return { ok: true, json: async () => MOCK_DETAIL };
+        return { ok: true, json: async () => ({ tier: "TIER_1_12STRATA", tier1_cards: [], retired_atom_ids: [] }) };
+      }),
+    );
+
+    app = createApp(WikiChuyenKhao12Phai);
+    app.mount(host);
+    await flush();
+
+    const graphEl = host.querySelector('[data-test="wiki-debate-graph"]');
+    expect(graphEl).not.toBeNull();
+    expect(graphEl.querySelector("svg.ck12-dg-svg")).not.toBeNull();
+    expect(graphEl.textContent).toContain("Từ Tử Bình");
+    expect(graphEl.textContent).toContain("Hỗ trợ");
+    expect(graphEl.textContent).toContain("Đối lập");
+    expect(graphEl.textContent).toContain("Đảo chiều khi");
+    expect(graphEl.textContent).toContain("Thứ tự lập luận");
+
+    // Kiểm tra rationale_vi xuất hiện trong <title> SVG và detail panel (đã lọc mã nội bộ)
+    const edgeTitles = [...graphEl.querySelectorAll("svg.ck12-dg-svg .ck12-dg-edge title")].map((t) => t.textContent);
+    expect(edgeTitles.some((t) => t.includes("Dẫn chứng nguyên văn"))).toBe(true);
+    expect(edgeTitles.some((t) => t.includes("W01"))).toBe(false);
+    expect(edgeTitles.some((t) => t.includes("ADR-0002"))).toBe(false);
+
+    // Kiểm tra phân biệt cạnh tường minh (liền nét) và cạnh suy diễn (nét đứt) — không bị inferred_edges ép cả 4 cạnh thành nét đứt
+    const edgePaths = [...graphEl.querySelectorAll("svg.ck12-dg-svg .ck12-dg-edge path")];
+    expect(edgePaths.some((p) => !p.getAttribute("stroke-dasharray"))).toBe(true);
+    expect(edgePaths.some((p) => Boolean(p.getAttribute("stroke-dasharray")))).toBe(true);
+
+    // Chặn mã nội bộ & Việt hóa giấy phép & chặn javascript: URL
+    expect(graphEl.textContent).not.toContain("ADR-0002");
+    expect(graphEl.textContent).not.toContain("rule-bt-01");
+    expect(graphEl.textContent).not.toContain("W01");
+    expect(graphEl.textContent).not.toContain("W05");
+    expect(graphEl.textContent).not.toContain("PUBLIC-DOMAIN");
+    expect(graphEl.textContent).not.toContain("urn:yi:wikisource:yuanhai:1");
+    expect(graphEl.textContent).toContain("Tư liệu công cộng");
+
+    const links = [...graphEl.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+    expect(links).toEqual(["https://zh.wikisource.org/wiki/淵海子平"]);
+
+    // Bấm nút tác giả để soi tiên đề và mục tiêu phản biện
+    const authorNode = graphEl.querySelector('[data-test="debate-node-author"]');
+    authorNode.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await flush();
+    const detailPanel = graphEl.querySelector('[data-test="debate-detail-panel"]');
+    expect(detailPanel.textContent).toContain("Lấy Nhật Can làm trục");
+    expect(detailPanel.textContent).toContain("Phản biện cách hiểu cứng kho tư liệu.");
+
+    // Bấm nút luận điểm c4 — hiển thị rationale_vi từ REVERSES_UNDER & SEQUENCES
+    const nodeC4 = graphEl.querySelector('[data-test="debate-node-c4"]');
+    nodeC4.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await flush();
+    const c4PanelText = graphEl.querySelector('[data-test="debate-detail-panel"]').textContent;
+    expect(c4PanelText).toContain("Vượt 80% xét đảo chiều.");
+    expect(c4PanelText).toContain("Chuyển cơ chế tại biên 80%");
+    expect(c4PanelText).toContain("Suy theo thứ tự mục bài viết.");
+  });
+
+  it("xuất PDF chuyên khảo kiểm Content-Type, đọc Content-Disposition an toàn, thu hồi Blob URL và báo lỗi thuần Việt", async () => {
+    let pdfStatus = 200;
+    let pdfContentType = "application/pdf";
+    let pdfDisposition = 'attachment; filename="../custom-monograph (v1).pdf"';
+    const alertSpy = vi.spyOn(window, "alert").mockImplementation(() => {});
+    const createUrlSpy = vi.fn(() => "blob:yi-test-pdf");
+    const revokeUrlSpy = vi.fn();
+    const origCreateObjectURL = URL.createObjectURL;
+    const origRevokeObjectURL = URL.revokeObjectURL;
+    URL.createObjectURL = createUrlSpy;
+    URL.revokeObjectURL = revokeUrlSpy;
+
+    let clickedDownload = "";
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function () {
+      clickedDownload = this.download;
+    });
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url) => {
+        const u = String(url);
+        if (u.endsWith("/overview")) return { ok: true, json: async () => MOCK_OVERVIEW };
+        if (u.includes("/export-pdf")) {
+          if (pdfStatus !== 200) return { ok: false, status: pdfStatus };
+          return {
+            ok: true,
+            headers: new Headers({
+              "content-type": pdfContentType,
+              ...(pdfDisposition ? { "content-disposition": pdfDisposition } : {}),
+            }),
+            blob: async () => new Blob(["%PDF-1.4"], { type: pdfContentType }),
+          };
+        }
+        if (u.includes("/debate-graph")) return { ok: true, json: async () => ({ claims: [], edges: [], citations: [] }) };
+        if (u.includes("/monographs/")) return { ok: true, json: async () => MOCK_DETAIL };
+        return { ok: true, json: async () => ({ tier: "TIER_1_12STRATA", tier1_cards: [], retired_atom_ids: [] }) };
+      }),
+    );
+
+    try {
+      app = createApp(WikiChuyenKhao12Phai);
+      app.mount(host);
+      await flush();
+
+      const pdfBtn = host.querySelector('[data-test="btn-export-pdf"]');
+      expect(pdfBtn.textContent).toContain("Xuất PDF chuyên khảo");
+      pdfBtn.click();
+      await flush();
+
+      expect(createUrlSpy).toHaveBeenCalledTimes(1);
+      expect(clickedDownload).toBe("custom-monograph-v1-.pdf");
+      expect(revokeUrlSpy).toHaveBeenCalledWith("blob:yi-test-pdf");
+      expect(host.querySelector('[data-test="pdf-success"]').textContent).toContain("custom-monograph-v1-.pdf");
+
+      // Không có Content-Disposition thì fallback về yi-chronos-<slug>.pdf
+      pdfDisposition = "";
+      pdfBtn.click();
+      await flush();
+      expect(clickedDownload).toBe("yi-chronos-bat-tu-trung-hoa-va-dao-chieu-80.pdf");
+
+      // Sai Content-Type phải từ chối an toàn
+      pdfContentType = "text/html";
+      pdfBtn.click();
+      await flush();
+      expect(host.querySelector('[data-test="pdf-error"]').textContent).toContain("không đúng định dạng PDF");
+      expect(createUrlSpy).toHaveBeenCalledTimes(2);
+
+      pdfContentType = "application/pdf";
+      for (const [code, phrase] of [
+        [503, "chưa sẵn sàng xuất PDF"],
+        [403, "chưa có quyền xuất PDF"],
+        [404, "Chưa tìm thấy bản PDF"],
+      ]) {
+        pdfStatus = code;
+        pdfBtn.click();
+        await flush();
+        expect(host.querySelector('[data-test="pdf-error"]').textContent).toContain(phrase);
+      }
+      expect(alertSpy).not.toHaveBeenCalled();
+    } finally {
+      clickSpy.mockRestore();
+      alertSpy.mockRestore();
+      URL.createObjectURL = origCreateObjectURL;
+      URL.revokeObjectURL = origRevokeObjectURL;
     }
   });
 });

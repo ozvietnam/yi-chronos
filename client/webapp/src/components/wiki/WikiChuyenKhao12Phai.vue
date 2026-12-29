@@ -8,6 +8,8 @@
  * - KHÔNG `transition: all`, KHÔNG sắc tím AI, KHÔNG `backdrop-filter` trên khung bọc.
  */
 import { computed, onMounted, ref } from "vue";
+import WikiDebateGraph from "./WikiDebateGraph.vue";
+import WikiLexiconSearch from "./WikiLexiconSearch.vue";
 
 const props = defineProps({
   showWorkPackages: { type: Boolean, default: false },
@@ -67,6 +69,7 @@ function cleanClauseTokens(text) {
     .replace(/`?rule-[a-z0-9-]+`?/gi, "")
     .replace(/gói W\d{2}\b/gi, "")
     .replace(/trong W\d{2}\.\.W\d{2}/gi, "trong kho tư liệu")
+    .replace(/\bW\d{2}\.\.W\d{2}\b/gi, "kho tư liệu")
     .replace(/\bW\d{2}\b/gi, "")
     .replace(/ {2,}/g, " ")
     .replace(/ ([:;,.])/g, "$1")
@@ -138,6 +141,8 @@ function wrapLines(text, maxChars = 15, maxLines = 2) {
 const loading = ref(false);
 const error = ref("");
 const overview = ref(null);
+const activeMode = ref("monographs");
+const lexiconTotal = ref(null);
 const selectedAxis = ref("ALL");
 const selectedSchool = ref("ALL");
 const selectedSlug = ref("");
@@ -146,13 +151,19 @@ const loadingDetail = ref(false);
 const activeScenarioId = ref("");
 const simResult = ref(null);
 const simLoading = ref(false);
+const exportingPdf = ref(false);
+const pdfError = ref("");
+const pdfSuccess = ref("");
 let detailReqSeq = 0;
 let simReqSeq = 0;
+let pdfReqSeq = 0;
 
 const axes = computed(() => overview.value?.axes || []);
+const allSchools = computed(() => axes.value.flatMap((a) => (a.schools || []).map((s) => ({ ...s, axis_id: a.axis_id }))));
 const allMonographs = computed(() => overview.value?.monographs || []);
 const workPackages = computed(() => overview.value?.work_packages || []);
 const metrics = computed(() => overview.value?.metrics || null);
+const lexiconTabLabel = computed(() => `Tra cứu từ điển 4 cột (${lexiconTotal.value !== null ? lexiconTotal.value : 525} mục)`);
 
 const visibleSchools = computed(() => {
   if (selectedAxis.value === "ALL") {
@@ -258,10 +269,14 @@ async function loadOverview() {
 
 async function openMonograph(slug) {
   const seq = ++detailReqSeq;
+  pdfReqSeq += 1;
   selectedSlug.value = slug;
   loadingDetail.value = true;
   simResult.value = null;
   activeScenarioId.value = "";
+  exportingPdf.value = false;
+  pdfError.value = "";
+  pdfSuccess.value = "";
   try {
     const r = await fetch(`/api/wiki-12-tang/monographs/${encodeURIComponent(slug)}`);
     if (!r.ok) throw new Error(`Máy chủ trả mã ${r.status}`);
@@ -313,6 +328,80 @@ function selectSchool(schoolId) {
   if (hit && hit.slug !== selectedSlug.value) openMonograph(hit.slug);
 }
 
+function pdfErrorMessage(status) {
+  if (status === 503) return "Máy chủ chưa sẵn sàng xuất PDF. Vui lòng thử lại sau ít phút.";
+  if (status === 403) return "Bạn chưa có quyền xuất PDF cho chuyên khảo này.";
+  if (status === 404) return "Chưa tìm thấy bản PDF cho chuyên khảo này.";
+  return `Chưa xuất được PDF chuyên khảo (mã lỗi ${status}). Vui lòng thử lại sau.`;
+}
+
+function sanitizePdfFilename(raw, fallback) {
+  const cleaned = String(raw || "")
+    .split(/[/\\]/)
+    .pop()
+    .replace(/[^a-zA-Z0-9._-]+/g, "-")
+    .replace(/^[.-]+|[.-]+$/g, "");
+  if (!cleaned) return fallback;
+  return /\.pdf$/i.test(cleaned) ? cleaned : `${cleaned}.pdf`;
+}
+
+function parsePdfFilename(headerVal, fallback) {
+  const h = String(headerVal || "");
+  if (!h) return fallback;
+  const m = h.match(/filename\*?=(?:UTF-8'')?"?([^";\r\n]+)"?/i);
+  if (!m?.[1]) return fallback;
+  let candidate = m[1].trim();
+  try {
+    candidate = decodeURIComponent(candidate);
+  } catch {
+    // Giữ nguyên chuỗi thô nếu mã hóa phần trăm lỗi
+  }
+  return sanitizePdfFilename(candidate, fallback);
+}
+
+async function exportPdf() {
+  const slug = String(detail.value?.slug || selectedSlug.value || "").trim();
+  if (!slug || exportingPdf.value) return;
+  const seq = ++pdfReqSeq;
+  exportingPdf.value = true;
+  pdfError.value = "";
+  pdfSuccess.value = "";
+  let objectUrl = "";
+  let link = null;
+  try {
+    const r = await fetch(`/api/wiki-12-tang/monographs/${encodeURIComponent(slug)}/export-pdf`);
+    if (seq !== pdfReqSeq || slug !== selectedSlug.value) return;
+    if (!r.ok) {
+      pdfError.value = pdfErrorMessage(r.status);
+      return;
+    }
+    const contentType = String(r.headers?.get?.("content-type") || "").toLowerCase();
+    if (!contentType.includes("application/pdf")) {
+      pdfError.value = "Tệp máy chủ trả về không đúng định dạng PDF. Vui lòng thử lại sau.";
+      return;
+    }
+    const blob = await r.blob();
+    if (seq !== pdfReqSeq || slug !== selectedSlug.value) return;
+    const safeSlug = slug.replace(/[^a-z0-9-_]+/gi, "-").replace(/^-+|-+$/g, "") || "chuyen-khao";
+    const fallbackName = `yi-chronos-${safeSlug}.pdf`;
+    const filename = parsePdfFilename(r.headers?.get?.("content-disposition"), fallbackName);
+    objectUrl = URL.createObjectURL(blob);
+    link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    pdfSuccess.value = `Đã tải xuống tệp ${filename}.`;
+  } catch (e) {
+    if (seq !== pdfReqSeq || slug !== selectedSlug.value) return;
+    pdfError.value = `Chưa kết nối được cổng xuất PDF: ${e?.message || e}`;
+  } finally {
+    if (link && link.parentNode) link.parentNode.removeChild(link);
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    if (seq === pdfReqSeq) exportingPdf.value = false;
+  }
+}
+
 onMounted(loadOverview);
 </script>
 
@@ -336,6 +425,39 @@ onMounted(loadOverview);
     <p v-else-if="loading" class="ck12-dim">Đang tải chuyên khảo 12 phái…</p>
 
     <template v-else-if="overview">
+      <!-- Chuyển ngăn: Chuyên khảo / Tra cứu từ điển 4 cột -->
+      <div class="ck12-modes" role="tablist" aria-label="Chế độ xem Viện nghiên cứu">
+        <button
+          type="button"
+          role="tab"
+          :aria-selected="activeMode === 'monographs' ? 'true' : 'false'"
+          :class="{ active: activeMode === 'monographs' }"
+          @click="activeMode = 'monographs'"
+        >
+          Chuyên khảo 12 phái
+        </button>
+        <button
+          type="button"
+          role="tab"
+          data-test="tab-lexicon-search"
+          :aria-selected="activeMode === 'lexicon' ? 'true' : 'false'"
+          :class="{ active: activeMode === 'lexicon' }"
+          @click="activeMode = 'lexicon'"
+        >
+          {{ lexiconTabLabel }}
+        </button>
+      </div>
+
+      <WikiLexiconSearch
+        v-if="activeMode === 'lexicon'"
+        :schools="allSchools"
+        :show-work-packages="props.showWorkPackages"
+        :format-text="formatReaderText"
+        :format-license="formatLicense"
+        @update:total="lexiconTotal = $event"
+      />
+
+      <template v-else>
       <!-- Phần 1: Vòng 12 góc (3 trục × 4 môn) -->
       <div class="ck12-nav">
         <div class="ck12-axes" role="tablist" aria-label="Ba trục thời gian">
@@ -387,11 +509,24 @@ onMounted(loadOverview);
       <div v-if="loadingDetail" class="ck12-dim">Đang mở chuyên khảo…</div>
       <article v-else-if="detail" class="ck12-body">
         <div class="ck12-title-box">
-          <div class="ck12-kicker">
-            <span>{{ detail.school_label_vi }}</span>
-            <span>· {{ formatLicense(detail.source_license_spdx) }}</span>
-            <span v-if="detail.is_diamond_complete" class="ck12-badge-diamond">Chuẩn Kim Cương 12 tầng</span>
+          <div class="ck12-kicker-row">
+            <div class="ck12-kicker">
+              <span>{{ detail.school_label_vi }}</span>
+              <span>· {{ formatLicense(detail.source_license_spdx) }}</span>
+              <span v-if="detail.is_diamond_complete" class="ck12-badge-diamond">Chuẩn Kim Cương 12 tầng</span>
+            </div>
+            <button
+              type="button"
+              class="ck12-pdf-btn"
+              data-test="btn-export-pdf"
+              :disabled="exportingPdf"
+              @click="exportPdf"
+            >
+              {{ exportingPdf ? "Đang xuất PDF…" : "Xuất PDF chuyên khảo" }}
+            </button>
           </div>
+          <p v-if="pdfError" class="ck12-pdf-msg ck12-err" role="alert" data-test="pdf-error">{{ pdfError }}</p>
+          <p v-else-if="pdfSuccess" class="ck12-pdf-msg ck12-ok" role="status" data-test="pdf-success">{{ pdfSuccess }}</p>
           <h3>{{ formatReaderText(detail.title_vi) }}</h3>
           <p class="ck12-summary">{{ formatReaderText(detail.summary_vi) }}</p>
           <blockquote v-if="detail.source_quote_zh" class="ck12-quote">
@@ -564,6 +699,14 @@ onMounted(loadOverview);
           </p>
         </div>
 
+        <WikiDebateGraph
+          v-if="detail.slug"
+          :slug="detail.slug"
+          :show-work-packages="props.showWorkPackages"
+          :format-text="formatReaderText"
+          :format-license="formatLicense"
+        />
+
         <!-- Phần 4: Bàn thử nghiệm sống (1 câu mới vào — 1 câu cũ nghỉ) -->
         <div v-if="detail.demo_scenarios?.length" class="ck12-card ck12-sim" data-test="simulate-box">
           <h4>Bàn thử nghiệm sống: 1 câu mới vào — 1 câu cũ nghỉ</h4>
@@ -642,6 +785,7 @@ onMounted(loadOverview);
           </table>
         </div>
       </details>
+      </template>
     </template>
   </section>
 </template>
@@ -656,16 +800,28 @@ onMounted(loadOverview);
 .ck12-err { color: var(--read-vermilion-text, #ff7862); font-weight: 600; }
 
 .ck12-nav { display: grid; gap: 10px; }
-.ck12-axes, .ck12-schools, .ck12-sim-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-.ck12-axes button, .ck12-chip {
+.ck12-modes, .ck12-axes, .ck12-schools, .ck12-sim-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.ck12-modes button, .ck12-axes button, .ck12-chip {
   min-height: 36px; padding: 5px 12px; border: 1px solid var(--read-border, rgba(243, 201, 91, 0.22));
   border-radius: 6px; background: var(--read-surface, #1b1510); color: var(--read-text, #efe5d4);
   cursor: pointer; font-size: 0.86rem; transition: border-color 140ms ease, background-color 140ms ease;
 }
-.ck12-axes button:hover, .ck12-chip:hover { border-color: var(--read-border-strong, rgba(243, 201, 91, 0.46)); }
-.ck12-axes button.active, .ck12-chip.active {
+.ck12-modes button:hover, .ck12-axes button:hover, .ck12-chip:hover { border-color: var(--read-border-strong, rgba(243, 201, 91, 0.46)); }
+.ck12-modes button.active, .ck12-axes button.active, .ck12-chip.active {
   border-color: var(--read-accent, #f3c95b); background: #a62b1a; color: #fffaf0; font-weight: 600;
 }
+.ck12-kicker-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.ck12-pdf-btn {
+  min-height: 34px; padding: 5px 12px; border: 1px solid var(--read-accent, #f3c95b);
+  border-radius: 6px; background: var(--read-btn-bg, #f0c24b); color: var(--read-btn-fg, #140f0a);
+  cursor: pointer; font-size: 0.82rem; font-weight: 700; white-space: nowrap;
+  transition: opacity 140ms ease, border-color 140ms ease;
+}
+.ck12-pdf-btn:hover:not(:disabled) { opacity: 0.9; }
+.ck12-pdf-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.ck12-pdf-btn:focus-visible, .ck12-modes button:focus-visible { outline: 2px solid var(--read-accent, #f3c95b); outline-offset: 2px; }
+.ck12-pdf-msg { margin: 8px 0 0; font-size: 0.85rem; }
+.ck12-ok { color: var(--read-green, #9adcb0); font-weight: 600; }
 
 .ck12-mono-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
 .ck12-mono-item {
