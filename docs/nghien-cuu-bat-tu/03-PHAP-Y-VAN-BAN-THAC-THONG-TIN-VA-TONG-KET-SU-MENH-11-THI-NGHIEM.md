@@ -1,8 +1,8 @@
 # Báo cáo Đợt 3 & Tổng kết Sứ mệnh 11 Thí nghiệm — Viện Bát Tự Thực Chứng (`yi-bat-tu`)
 
-> **Kính gửi:** Anh Thắng (CEO OZ Việt Nam)  
+> **Kính gửi:** chủ dự án  
 > **Người báo cáo:** Tư lệnh Độc lập `🔥 Viện Bát Tự Thực Chứng` (`yi-bat-tu`, nhánh `agy/vien-bat-tu-thuc-chung`)  
-> **Ngày hoàn tất:** `2026-12-28` · **Nguồn số liệu:** [so-lieu-dot-3.json](file:///Users/ozvietnamdesktop/Desktop/yi-bat-tu/docs/nghien-cuu-bat-tu/so-lieu-dot-3.json) (cùng [so-lieu-dot-1.json](file:///Users/ozvietnamdesktop/Desktop/yi-bat-tu/docs/nghien-cuu-bat-tu/so-lieu-dot-1.json) và [so-lieu-dot-2.json](file:///Users/ozvietnamdesktop/Desktop/yi-bat-tu/docs/nghien-cuu-bat-tu/so-lieu-dot-2.json))  
+> **Ngày hoàn tất:** `2026-12-28` · **Nguồn số liệu:** [so-lieu-dot-3.json](docs/nghien-cuu-bat-tu/so-lieu-dot-3.json) (cùng [so-lieu-dot-1.json](docs/nghien-cuu-bat-tu/so-lieu-dot-1.json) và [so-lieu-dot-2.json](docs/nghien-cuu-bat-tu/so-lieu-dot-2.json))  
 > **Kỷ luật tái lập:** hạt giống (`seed`) = `20261230` · hoán vị `Monte Carlo` (giả lập xáo trộn ngẫu nhiên) = `20.000` lần · mức ý nghĩa toàn cục `Bonferroni` (hiệu chỉnh chống đoán mò khi thử nhiều giả thuyết cùng lúc) `α_global = 0,01` · lịch thiên văn `JPL DE440s (1900–2049)` + `sxtwl (1560–2050)` · thời gian chạy Đợt 3: **`20,49` giây** (`EXIT=0`).
 
 ---
@@ -147,7 +147,7 @@ Mở rộng nguyên vẹn **`40` danh nhân Đợt 2** (giữ nguyên byte-for-b
 
 ---
 
-## Phần 6 · Bảng Tổng kết 3 Cột Toàn Sứ mệnh `TN1–TN11` (Dành cho CEO Anh Thắng)
+## Phần 6 · Bảng Tổng kết 3 Cột Toàn Sứ mệnh `TN1–TN11` (Dành cho chủ dự án)
 
 | [1] Đã chứng minh chắc chắn (Toán học · Thiên văn · Văn bản) | [2] Chưa đủ lực thống kê / Giới hạn dữ liệu mở | [3] Đã **`BÁC BỎ`** thực nghiệm / Ảo giác `Barnum` & Tạo tác |
 | --- | --- | --- |
@@ -159,7 +159,7 @@ Mở rộng nguyên vẹn **`40` danh nhân Đợt 2** (giữ nguyên byte-for-b
 | **`TN9a/b`:** Thác `Shannon` mất **`87,604%`** bit từ `L0 → L4`; `39` Thần sát / `Sổ Đời Sống` tạo chữ ký gần duy nhất (`11,55` bit); `TF-IDF` phân biệt chủ đề `Sổ Đời Sống` rõ (`72,69%` raw / `59,04%` masked). | — | — |
 
 ### Khuyến nghị thực dụng cho `yi-chronos` (`kinhdich.online`)
-1. **Giữ định vị đúng Iron Rules #4/#6/#8/#9 & khung liên viện `ADR-0002` (chỉ đạo CEO Anh Thắng 28/12/2026):** không dùng Bát Tự & Hà Lạc để phán định số phận cứng, mà trình bày như **“kinh nghiệm cổ nhân có xác suất”** — trích dẫn đầy đủ **tác giả, sách, quyển, trang** một cách tôn trọng đối với mọi nhận định chưa chứng minh được là sai.
+1. **Giữ định vị đúng Iron Rules #4/#6/#8/#9 & khung liên viện `ADR-0002 (chỉ đạo 28/12 — Viện Nghiên Cứu)` (chỉ đạo chủ dự án 28/12/2026):** không dùng Bát Tự & Hà Lạc để phán định số phận cứng, mà trình bày như **“kinh nghiệm cổ nhân có xác suất”** — trích dẫn đầy đủ **tác giả, sách, quyển, trang** một cách tôn trọng đối với mọi nhận định chưa chứng minh được là sai.
 2. **Hiển thị minh bạch xác suất nền, lực thống kê & độ bất định:** cạnh mỗi nhãn `Thần sát`, `lay_cung`, `Hà Lạc` và `compatibility.py`, luôn ghi kèm tỷ lệ nền (ví dụ `93,1%` lá có ít nhất 1 trong 3 nhãn khen Hà Lạc; `55,9%` cặp ngẫu nhiên được chấm thuận) và cảnh báo nhảy kết luận khi lệch giờ sinh hoặc đổi trường phái. Đồng thời ghi rõ giới hạn lực thống kê (`statistical power`): ở `N = 100` (`50/50`, `SE0 = 0,0580`, `Bonferroni α = 0,001667` hai phía, lực `80%`), `TN11` đủ bác bỏ tiên tri cứng (**`AUROC ≥ 0,7313`**), còn tín hiệu xác suất vừa phải (`AUROC = 0,55–0,65`) cần **`N ≈ 236–2.119`** (nên không dùng `TN11` để phủ nhận sạch hay cắt bỏ trích dẫn của tiền nhân).
 3. **Sửa lỗi đầu vào trước khi luận:** bắt buộc chuẩn hóa múi giờ lịch sử (`1943–1975` miền Nam UTC+8) và đính chính các dòng lá sai lịch trong kho tài liệu phục dựng (`11` dòng ở SVH, `8` dòng ở TTT).
 

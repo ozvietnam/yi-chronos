@@ -1,9 +1,9 @@
 # BÁO CÁO ĐỢT 4 — KIỂM MÙ `tim_gio.py` & LÕI BẤT BIẾN 12 CANH GIỜ (`TN12–TN13`)
 
 > **Viện nghiên cứu:** `🔥 Viện Bát Tự Thực Chứng · yi-bat-tu`  
-> **Kịch bản tái lập:** [kiem_chung_bat_tu_dot_4.py](file:///Users/ozvietnamdesktop/Desktop/yi-bat-tu/scripts/bat_tu_lab/kiem_chung_bat_tu_dot_4.py) (`SEED = 20261231`, `MC_PERMS = 20_000`, `α_global = 0.01`)  
-> **Dữ liệu nguồn:** [so-lieu-dot-4.json](file:///Users/ozvietnamdesktop/Desktop/yi-bat-tu/docs/nghien-cuu-bat-tu/so-lieu-dot-4.json)  
-> **Khung học thuật:** `ADR-0002` (*"kinh nghiệm cổ nhân có xác suất, trích dẫn đầy đủ và tôn trọng tác giả"*) & `Iron Rules #4/#6/#8/#9` (không phán sinh tử cá nhân; `100%` nhân vật lịch sử đã mất `<= 2015`).
+> **Kịch bản tái lập:** [kiem_chung_bat_tu_dot_4.py](scripts/bat_tu_lab/kiem_chung_bat_tu_dot_4.py) (`SEED = 20261231`, `MC_PERMS = 20_000`, `α_global = 0.01`)  
+> **Dữ liệu nguồn:** [so-lieu-dot-4.json](docs/nghien-cuu-bat-tu/so-lieu-dot-4.json)  
+> **Khung học thuật:** `ADR-0002 (chỉ đạo 28/12 — Viện Nghiên Cứu)` (*"kinh nghiệm cổ nhân có xác suất, trích dẫn đầy đủ và tôn trọng tác giả"*) & `Iron Rules #4/#6/#8/#9` (không phán sinh tử cá nhân; `100%` nhân vật lịch sử đã mất `<= 2015`).
 
 ---
 
@@ -103,7 +103,7 @@ Trong `3.000` ngày lấy mẫu phân tầng trên `150` năm lịch thiên văn
 
 ---
 
-## Kiến nghị 3 cột cho `yi-chronos` (`ADR-0002`)
+## Kiến nghị 3 cột cho `yi-chronos` (`ADR-0002 (chỉ đạo 28/12 — Viện Nghiên Cứu)`)
 
 1. **Đã chứng minh chắc chắn:** Bộ lõi **Lõi Bất Biến 12 Canh Giờ** (`year_pillar`, `month_pillar`, `day_pillar`, `year_nap_am`, `day_nap_am`, `dieu_hau_hanh_dau`, `3` sao Thần sát ngày, `32` câu Sổ Đời Sống) đủ chuẩn hiển thị ở chế độ *"Không nhớ giờ sinh"*. Bát Tự và Hà Lạc **không** cải thiện `tim_gio.py`.
 2. **Giả thuyết mở cần mẫu lớn hơn:** Tín hiệu `luc` (`50.00%` vs `32.64%`, `MC p = 0.02185`) trên `tim_gio.py` cần kiểm trên mẫu hộ tịch `N >= 150`.

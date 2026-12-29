@@ -1,8 +1,8 @@
 # BÁO CÁO ĐỢT 5 — GIẢI PHẪU THỰC CHỨNG `BÁT TỰ HÀ LẠC` & QUỸ ĐẠO `384` HÀO (`TN14–TN15`)
 
 > **Viện nghiên cứu:** `🔥 Viện Bát Tự Thực Chứng · yi-bat-tu`  
-> **Kịch bản tái lập:** [kiem_chung_bat_tu_dot_5.py](file:///Users/ozvietnamdesktop/Desktop/yi-bat-tu/scripts/bat_tu_lab/kiem_chung_bat_tu_dot_5.py) (`SEED = 20270101`, `MC_PERMS = 20_000`, `α_global = 0.01`)  
-> **Dữ liệu nguồn:** [so-lieu-dot-5.json](file:///Users/ozvietnamdesktop/Desktop/yi-bat-tu/docs/nghien-cuu-bat-tu/so-lieu-dot-5.json)  
+> **Kịch bản tái lập:** [kiem_chung_bat_tu_dot_5.py](scripts/bat_tu_lab/kiem_chung_bat_tu_dot_5.py) (`SEED = 20270101`, `MC_PERMS = 20_000`, `α_global = 0.01`)  
+> **Dữ liệu nguồn:** [so-lieu-dot-5.json](docs/nghien-cuu-bat-tu/so-lieu-dot-5.json)  
 > **Khung đạo đức:** Chỉ đối chiếu `100` danh nhân đã mất (`<= 2015`) cùng `3` danh sĩ Việt Nam đã mất trong `danh_si_ha_lac.json` (`tan_da` 1939, `nguyen_hien_le` 1984, `to_hoai` 2014). Tuyệt đối không đưa dữ liệu người đang sống.
 
 ---

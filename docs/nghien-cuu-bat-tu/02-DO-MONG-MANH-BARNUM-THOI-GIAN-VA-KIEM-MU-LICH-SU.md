@@ -1,9 +1,9 @@
 # Báo Cáo Thực Chứng Đợt 2 — Độ Mong Manh Đầu Vào, `Barnum` Thời Gian & Kiểm Định Mù Đôi Lịch Sử (`TN4`–`TN7`)
 
 - **Ngày thực hiện:** `2026-12-28` · **Viện:** `yi-bat-tu` (nhánh `agy/vien-bat-tu-thuc-chung`)
-- **Dữ liệu số gốc (tái lập `EXIT=0`):** [so-lieu-dot-2.json](file:///Users/ozvietnamdesktop/Desktop/yi-bat-tu/docs/nghien-cuu-bat-tu/so-lieu-dot-2.json)
-- **Mã tái lập:** [kiem_chung_bat_tu_dot_2.py](file:///Users/ozvietnamdesktop/Desktop/yi-bat-tu/scripts/bat_tu_lab/kiem_chung_bat_tu_dot_2.py) (`seed = 20261229`, `MC_PERMS = 20.000`, `156,03` giây)
-- **Bộ kiểm chứng chéo:** [test_kiem_chung_bat_tu_dot_2.py](file:///Users/ozvietnamdesktop/Desktop/yi-bat-tu/tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_2.py)
+- **Dữ liệu số gốc (tái lập `EXIT=0`):** [so-lieu-dot-2.json](docs/nghien-cuu-bat-tu/so-lieu-dot-2.json)
+- **Mã tái lập:** [kiem_chung_bat_tu_dot_2.py](scripts/bat_tu_lab/kiem_chung_bat_tu_dot_2.py) (`seed = 20261229`, `MC_PERMS = 20.000`, `156,03` giây)
+- **Bộ kiểm chứng chéo:** [test_kiem_chung_bat_tu_dot_2.py](tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_2.py)
 - **Nguồn thiên văn:** `JPL DE440s` (`1900–2050`); `sxtwl` cho mốc trước `1850` (đã đối chiếu Đợt 1 lệch cực đại `58,55` giây).
 
 ---
@@ -139,7 +139,7 @@ Hệ quả phương pháp luận: tuyệt đối cấm gán bừa `1` ngày Dư�
 
 ---
 
-## Bảng Phân Loại 3 Cột Tổng Hợp (Đợt 1 + Đợt 2) cho CEO Anh Thắng
+## Bảng Phân Loại 3 Cột Tổng Hợp (Đợt 1 + Đợt 2) cho chủ dự án
 
 | [1. Đã chứng minh chắc chắn] | [2. Giả thuyết mở (cần dữ liệu ngoài *Trích Thiên Tủy*)] | [3. Đã bị bác bỏ / Mê lầm / Ngụy khoa học cần bỏ] |
 |---|---|---|

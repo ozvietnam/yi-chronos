@@ -1,9 +1,9 @@
 # Báo Cáo Thực Chứng Đợt 1 — Giải Phẫu Toán Học, Khí Hậu & 3 Phép Thử Bác Bỏ Bát Tự / Tứ Trụ
 
 - **Ngày thực hiện:** `2026-12-28` · **Viện:** `yi-bat-tu` (nhánh `agy/vien-bat-tu-thuc-chung`)
-- **Dữ liệu số gốc (tái lập `EXIT=0`):** [so-lieu-dot-1.json](file:///Users/ozvietnamdesktop/Desktop/yi-bat-tu/docs/nghien-cuu-bat-tu/so-lieu-dot-1.json)
-- **Mã tái lập:** [kiem_chung_bat_tu_dot_1.py](file:///Users/ozvietnamdesktop/Desktop/yi-bat-tu/scripts/bat_tu_lab/kiem_chung_bat_tu_dot_1.py) (`seed = 20261228`, `B = 20.000` lượt hoán vị, `44,23` giây)
-- **Bộ kiểm chứng chéo:** [test_kiem_chung_bat_tu_dot_1.py](file:///Users/ozvietnamdesktop/Desktop/yi-bat-tu/tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_1.py)
+- **Dữ liệu số gốc (tái lập `EXIT=0`):** [so-lieu-dot-1.json](docs/nghien-cuu-bat-tu/so-lieu-dot-1.json)
+- **Mã tái lập:** [kiem_chung_bat_tu_dot_1.py](scripts/bat_tu_lab/kiem_chung_bat_tu_dot_1.py) (`seed = 20261228`, `B = 20.000` lượt hoán vị, `44,23` giây)
+- **Bộ kiểm chứng chéo:** [test_kiem_chung_bat_tu_dot_1.py](tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_1.py)
 - **Quy ước thiên văn:** Lịch thiên văn chuẩn `JPL DE440s` (`data/ephemeris/de440s.bsp`), múi giờ `UTC+7` cố định (bỏ qua đổi đồng hồ lịch sử `1943–1975` để đo thuần cơ học quỹ đạo Mặt Trời–Trái Đất).
 
 ---
@@ -195,9 +195,9 @@ Trên `353` dòng có Địa chi trong mốc vận (và kiểm phụ `283` dòng
 
 ---
 
-## Bảng Phân Loại 3 Cột cho CEO Anh Thắng
+## Bảng Phân Loại 3 Cột cho chủ dự án
 
-| [1. Đã chứng minh chắc chắn] | [2. Giả thuyết mở Đợt 2 (kèm điều kiện bác bỏ `H0`)] | [3. Mê lầm / lỗi ngưỡng hậu nghiệm / ngụy khoa học cần bỏ] |
+| [1. Đã chứng minh chắc chắn] | [2. Giả thuyết mở Đợt 2 (kèm điều kiện bác bỏ `H0`)] | [3. Mê lầm / lỗi ngưỡng hậu nghiệm / lỗi mã / ảo giác tỷ lệ nền] |
 |---|---|---|
 | **Không gian `518.400` bộ** (`18,9837 bit`), khóa bởi `Ngũ Hổ Độn` & `Ngũ Thử Độn` (`4%` của `12.960.000`). | **Đảo chiều cực vượng (`>= 85%`) & `Tòng cách`:** `H0`: độ chính xác ngoài mẫu trên tập lời bình mới (khác *Trích Thiên Tủy*) hoặc dữ liệu độc lập không vượt tỷ lệ nền đoán đại với `p_Bonf < 0,01`. | Lời đồn **`12.960.000` lá Bát Tự** khác nhau (sai `25×`). |
 | **`JPL DE440s` khớp `sxtwl`** (`1.812` tiết, lệch max `58,55` giây); **`Kepler 2`** làm mùa Hạ dài hơn Đông **`5,3669` ngày (`1,06054×`, `p = 3,83e-70`)** và gây lệch `1,06641×` giữa tháng `Ngọ` và `Tý`. | **`Nguyệt lệnh × Xung` & `Lục hợp` (riêng vận đơn chi):** `H0`: sau khi kiểm soát phe vận, cụm lá và kiểm ngoài mẫu `N >= 150` vận `Xung`, tỷ lệ khen không khác vận không chạm (`p_Bonf < 0,01`). | **Lấy mốc cứng `80%` làm chân lý** từ Vòng 8 (hậu nghiệm; `Group CV` dồn `79%–99%` sang **`85%`** và `p_Bonf_4 = 0,024`). |

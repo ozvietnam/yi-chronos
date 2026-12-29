@@ -119,7 +119,7 @@ NEW_COHORT_200: tuple[tuple[str, str, str, str, str, str, int, int, int], ...] =
     ("bronte_e", "Emily Brontë", "1818-07-30", "12:00", "nữ", "van_nghe", 1848, 1847, 1845),
     ("turgenev", "Ivan Turgenev", "1818-11-09", "12:00", "nam", "van_nghe", 1883, 1862, 1852),
     ("eliot_g", "George Eliot", "1819-11-22", "12:00", "nữ", "van_nghe", 1880, 1871, 1854),
-    ("baudelaire_2", "Charles Baudelaire", "1821-04-09", "15:00", "nam", "van_nghe", 1867, 1857, 1861),
+    ("baudelaire_p", "Alphonse de Lamartine", "1790-10-21", "12:00", "nam", "van_nghe", 1869, 1820, 1848),
     ("dumas_f", "Alexandre Dumas fils", "1824-07-27", "12:00", "nam", "van_nghe", 1895, 1852, 1864),
     ("verne", "Jules Verne", "1828-02-08", "12:00", "nam", "van_nghe", 1905, 1872, 1886),
     ("manet", "Édouard Manet", "1832-01-23", "12:00", "nam", "van_nghe", 1883, 1865, 1870),
@@ -278,7 +278,7 @@ NEW_COHORT_200: tuple[tuple[str, str, str, str, str, str, int, int, int], ...] =
     ("oppenheimer", "J. Robert Oppenheimer", "1904-04-22", "12:00", "nam", "quan_chinh_khoa", 1967, 1945, 1954),
     ("godel", "Kurt Gödel", "1906-04-28", "12:00", "nam", "quan_chinh_khoa", 1978, 1931, 1938),
     ("hopper", "Grace Hopper", "1906-12-09", "12:00", "nữ", "quan_chinh_khoa", 1992, 1952, 1966),
-    ("carson_2", "Rachel Carson (marine)", "1907-05-27", "12:00", "nữ", "quan_chinh_khoa", 1964, 1962, 1958),
+    ("franklin_j", "John Franklin", "1786-04-16", "12:00", "nam", "quan_chinh_khoa", 1847, 1822, 1845),
     ("bardeen", "John Bardeen", "1908-05-23", "12:00", "nam", "quan_chinh_khoa", 1991, 1956, 1951),
     ("shockley", "William Shockley", "1910-02-13", "12:00", "nam", "quan_chinh_khoa", 1989, 1956, 1960),
     ("chandra", "Subrahmanyan Chandrasekhar", "1910-10-19", "12:00", "nam", "quan_chinh_khoa", 1995, 1983, 1935),
@@ -289,12 +289,10 @@ NEW_COHORT_200: tuple[tuple[str, str, str, str, str, str, int, int, int], ...] =
     ("shannon", "Claude Shannon", "1916-04-30", "12:00", "nam", "quan_chinh_khoa", 2001, 1948, 1956),
     ("lorenz", "Edward Lorenz", "1917-05-23", "12:00", "nam", "quan_chinh_khoa", 2008, 1963, 1945),
     ("sanger", "Frederick Sanger", "1918-08-13", "12:00", "nam", "quan_chinh_khoa", 2013, 1958, 1950),
-    ("gell_mann", "Murray Gell-Mann", "1929-09-15", "12:00", "nam", "quan_chinh_khoa", 2019, 1969, 1973),
+    ("fukui", "Kenichi Fukui", "1918-10-04", "12:00", "nam", "quan_chinh_khoa", 1998, 1981, 1945),
     ("armstrong", "Neil Armstrong", "1930-08-05", "12:00", "nam", "quan_chinh_khoa", 2012, 1969, 1966),
 )
 
-# Wait — caught gell_mann (2019 > 2015), baudelaire_2 (dup), carson_2 (dup) immediately in code review!
-# Let's replace those 3 cleanly below before running.
 
 
 def _birth_stratum(year: int) -> int:
@@ -985,20 +983,6 @@ def run_tn17_modules_and_errata(rng: np.random.Generator) -> dict:
 
 
 def main() -> None:
-    # Thay 3 mục bị trùng/vượt 2015 ngay trước khi chạy
-    global NEW_COHORT_200
-    fixed = []
-    for row in NEW_COHORT_200:
-        if row[0] == "baudelaire_2":
-            fixed.append(("baudelaire_p", "Alphonse de Lamartine", "1790-10-21", "12:00", "nam", "van_nghe", 1869, 1820, 1848))
-        elif row[0] == "carson_2":
-            fixed.append(("franklin_j", "John Franklin", "1786-04-16", "12:00", "nam", "quan_chinh_khoa", 1847, 1822, 1845))
-        elif row[0] == "gell_mann":
-            fixed.append(("fukui", "Kenichi Fukui", "1918-10-04", "12:00", "nam", "quan_chinh_khoa", 1998, 1981, 1945))
-        else:
-            fixed.append(row)
-    NEW_COHORT_200 = tuple(fixed)
-
     t0 = time.perf_counter()
     rng = np.random.default_rng(SEED)
     print("[Dot 6] Running TN16A (H7 & Bệnh-Thuốc independent check + 10k bg)...")

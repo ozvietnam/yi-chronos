@@ -2,7 +2,7 @@
 
 > **Mục tiêu:** Áp dụng phương pháp khoa học thực chứng vào toàn bộ hệ thống **Bát Tự (Tứ Trụ)**, **Bát Tự Hà Lạc**, **Tìm Giờ Sinh (`tim_gio.py`)**, và các mô-đun đời sống liên quan để tách rạch ròi giữa **quy luật toán học/thiên văn có thật**, **giả thuyết mở chưa đủ dữ liệu**, và **lỗi mã nguồn / ảo giác tỷ lệ nền (`Barnum` — hiệu ứng thấy câu mô tả chung chung cũng tưởng đúng riêng mình)**.
 >
-> **Khung học thuật:** `ADR-0002` (*"kinh nghiệm cổ nhân có xác suất, trích dẫn đầy đủ và tôn trọng tác giả"*) & `Iron Rules #4/#6/#8/#9` (đọc đồng dạng cấu trúc, không đoán định mệnh, không phán sinh tử cá nhân).  
+> **Khung học thuật:** `ADR-0002 (chỉ đạo 28/12 — Viện Nghiên Cứu)` (*"kinh nghiệm cổ nhân có xác suất, trích dẫn đầy đủ và tôn trọng tác giả"*) & `Iron Rules #4/#6/#8/#9` (đọc đồng dạng cấu trúc, không đoán định mệnh, không phán sinh tử cá nhân).  
 > **Kỷ luật dữ liệu:** `100%` danh nhân lịch sử trong mọi thí nghiệm kiểm mù đều **đã mất `<= 2015`** (`N = 36`, `N = 100`, `N = 300`); tuyệt đối không đưa ngày sinh hay lá số người thật đang sống vào kho công khai.
 
 ---
@@ -29,7 +29,7 @@
 
 ---
 
-## 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN17` (`ADR-0002`)
+## 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN17` (`ADR-0002 (chỉ đạo 28/12 — Viện Nghiên Cứu)`)
 
 | 🟢 1. Đã chứng minh chắc chắn | 🟡 2. Giả thuyết mở (cần mẫu lớn hơn) | 🔴 3. Bị bác bỏ / Lỗi mã / Ảo giác tỷ lệ nền (`Barnum`) |
 | :--- | :--- | :--- |

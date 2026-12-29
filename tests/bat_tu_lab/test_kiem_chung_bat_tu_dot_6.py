@@ -67,3 +67,17 @@ def test_tn17_modules_errata_and_report_consistency() -> None:
         "0.66751", "38.67%", "5.27%", "9.48%", "55.83%", "44.17%", "16 / 19",
     ):
         assert token in rep, f"Report 06 missing verified metric {token!r}"
+
+
+def test_cohort_constant_clean_and_no_local_paths():
+    import pathlib, sys
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "scripts" / "bat_tu_lab"))
+    import kiem_chung_bat_tu_dot_6 as dot6
+    assert len(dot6.NEW_COHORT_200) == 200
+    assert all(row[6] <= 2015 for row in dot6.NEW_COHORT_200)
+    ids = [row[0] for row in dot6.NEW_COHORT_200]
+    names = [row[1].lower() for row in dot6.NEW_COHORT_200]
+    assert len(ids) == len(set(ids))
+    assert len(names) == len(set(names))
+    for p in list(pathlib.Path("docs/nghien-cuu-bat-tu").glob("*.md")) + list(pathlib.Path("scripts/bat_tu_lab").glob("*.py")):
+        assert "/Users/" not in p.read_text(encoding="utf-8"), str(p)

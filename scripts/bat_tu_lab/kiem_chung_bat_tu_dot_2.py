@@ -17,7 +17,7 @@ Bốn thí nghiệm tiếp nối Đợt 1 (`scripts/bat_tu_lab/kiem_chung_bat_tu
          `1809-02-12` (Abraham Lincoln & Charles Darwin).
 
 Chạy:
-  cd /Users/ozvietnamdesktop/Desktop/yi-bat-tu
+  cd <repo-root>
   PYTHONPATH=. .venv/bin/python3 scripts/bat_tu_lab/kiem_chung_bat_tu_dot_2.py
 """
 from __future__ import annotations

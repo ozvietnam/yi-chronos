@@ -19,7 +19,7 @@
       (H4) Tương tác Xung / Hợp / Hình / Hại của Địa chi Đại vận với Nguyệt lệnh & Nhật chi
 
 Chạy:
-  cd /Users/ozvietnamdesktop/Desktop/yi-bat-tu
+  cd <repo-root>
   PYTHONPATH=. .venv/bin/python3 scripts/bat_tu_lab/kiem_chung_bat_tu_dot_1.py
 """
 from __future__ import annotations
