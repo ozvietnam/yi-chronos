@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img" aria-label="Giải phẫu Tam Đình &amp; Ngũ Quan (t_now)">
+  <rect x="0" y="0" width="760" height="480" fill="#f5eee0" rx="12"/>
+  <rect x="12" y="12" width="736" height="456" fill="none" stroke="#c9b896" stroke-width="1.5" rx="8"/>
+  <text x="380" y="42" text-anchor="middle" font-family="serif" font-size="20" font-weight="700" fill="#1f1b16">Giải phẫu Tam Đình &amp; Ngũ Quan (t_now)</text>
+  <text x="380" y="64" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#574a3c">Chuẩn đọc đồng dạng: Hình &lt; Khí &lt; Thần &lt; Tâm · Không lưu ảnh/sinh trắc PII</text>
+  <!-- Khuôn mặt trực diện (chuẩn 1,5 m) -->
+  <g transform="translate(80, 92)">
+    <text x="150" y="0" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#2f6f68">Ảnh chân dung chuẩn (~1,5 m) — tỷ lệ ít méo</text>
+    <ellipse cx="150" cy="182" rx="108" ry="142" fill="#fbf6ec" stroke="#1f1b16" stroke-width="2"/>
+    <!-- 2 đường chia Tam Đình -->
+    <line x1="26" y1="40" x2="274" y2="40" stroke="#c94633" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <line x1="26" y1="128" x2="274" y2="128" stroke="#c94633" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <line x1="26" y1="226" x2="274" y2="226" stroke="#c94633" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <line x1="26" y1="324" x2="274" y2="324" stroke="#c94633" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <!-- Trục đối xứng -->
+    <line x1="150" y1="32" x2="150" y2="334" stroke="#b08942" stroke-width="1.2" stroke-dasharray="3,4"/>
+    <!-- Ngũ Quan: Tai (Thái Thính Quan) -->
+    <ellipse cx="38" cy="176" rx="14" ry="42" fill="#f3e7d1" stroke="#1f1b16" stroke-width="1.6"/>
+    <ellipse cx="262" cy="176" rx="14" ry="42" fill="#f3e7d1" stroke="#1f1b16" stroke-width="1.6"/>
+    <!-- Mày (Bảo Thọ Quan) -->
+    <path d="M 80 124 Q 108 110 136 122" fill="none" stroke="#1f1b16" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M 164 122 Q 192 110 220 124" fill="none" stroke="#1f1b16" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Mắt (Giám Sát Quan — Thần mục) -->
+    <path d="M 82 152 Q 108 136 134 152 Q 108 164 82 152 Z" fill="#fffdf8" stroke="#2f6f68" stroke-width="1.8"/>
+    <circle cx="108" cy="150" r="8" fill="#1f1b16"/>
+    <circle cx="111" cy="147" r="2.5" fill="#fffdf8"/>
+    <path d="M 166 152 Q 192 136 218 152 Q 192 164 166 152 Z" fill="#fffdf8" stroke="#2f6f68" stroke-width="1.8"/>
+    <circle cx="192" cy="150" r="8" fill="#1f1b16"/>
+    <circle cx="195" cy="147" r="2.5" fill="#fffdf8"/>
+    <!-- Mũi (Thẩm Biện Quan) -->
+    <path d="M 150 136 L 146 212 Q 150 222 154 212 L 150 136" fill="none" stroke="#1f1b16" stroke-width="1.8"/>
+    <path d="M 131 214 Q 150 229 169 214" fill="none" stroke="#1f1b16" stroke-width="1.8"/>
+    <!-- Miệng (Xuất Nạp Quan) -->
+    <path d="M 112 262 Q 150 248 188 262 Q 150 278 112 262 Z" fill="#f0d7cc" stroke="#c94633" stroke-width="1.8"/>
+    <line x1="112" y1="262" x2="188" y2="262" stroke="#c94633" stroke-width="1.1"/>
+    <!-- Nhãn Tam Đình -->
+    <text x="16" y="88" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="600" fill="#c94633">Thượng Đình</text>
+    <text x="16" y="182" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="600" fill="#c94633">Trung Đình</text>
+    <text x="16" y="280" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="600" fill="#c94633">Hạ Đình</text>
+  </g>
+
+  <!-- Bảng chú giải Ngũ Quan & Cảnh báo Selfie Ward 2018 -->
+  <g transform="translate(410, 96)">
+    <rect x="0" y="0" width="318" height="196" fill="#efe4cc" stroke="#c9b896" stroke-width="1.2" rx="8"/>
+    <text x="16" y="26" font-family="serif" font-size="14" font-weight="700" fill="#1f1b16">Ngũ Quan (五官) — cấu trúc quan sát</text>
+    <text x="16" y="52" font-family="sans-serif" font-size="12" fill="#1f1b16">1. Tai (Thái Thính Quan): thu nhận, lắng nghe</text>
+    <text x="16" y="76" font-family="sans-serif" font-size="12" fill="#1f1b16">2. Mày (Bảo Thọ Quan): khí sắc &amp; đường nét cơ trán</text>
+    <text x="16" y="100" font-family="sans-serif" font-size="12" fill="#2f6f68" font-weight="600">3. Mắt (Giám Sát Quan): trọng tâm Thần (Băng Giám)</text>
+    <text x="16" y="124" font-family="sans-serif" font-size="12" fill="#1f1b16">4. Mũi (Thẩm Biện Quan): trục giữa, dễ méo khi chụp gần</text>
+    <text x="16" y="148" font-family="sans-serif" font-size="12" fill="#1f1b16">5. Miệng (Xuất Nạp Quan): ngôn hành &amp; biểu cảm FACS</text>
+    <text x="16" y="176" font-family="sans-serif" font-size="11" fill="#574a3c">Lưu ý: Băng Giám xếp Thần (ánh mắt) trên Hình tĩnh.</text>
+
+    <rect x="0" y="212" width="318" height="130" fill="#fbf0ec" stroke="#c94633" stroke-width="1.3" rx="8"/>
+    <text x="16" y="236" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#c94633">Cảnh báo méo góc chụp selfie (Ward et al., 2018)</text>
+    <rect x="16" y="252" width="120" height="16" fill="#2f6f68" rx="4"/>
+    <text x="146" y="264" font-family="sans-serif" font-size="11.5" fill="#1f1b16">1,5 m (chuẩn): mũi ~100%</text>
+    <rect x="16" y="278" width="156" height="16" fill="#c94633" rx="4"/>
+    <text x="182" y="290" font-family="sans-serif" font-size="11.5" fill="#1f1b16">30 cm (selfie): rộng +~30%</text>
+    <text x="16" y="318" font-family="sans-serif" font-size="11" fill="#574a3c">JAMA Facial Plastic Surgery 2018: không đo tỷ lệ mũi</text>
+    <text x="16" y="332" font-family="sans-serif" font-size="11" fill="#574a3c">hay khuôn mặt tĩnh từ ảnh chụp cận tay duỗi ~30 cm.</text>
+  </g>
+</svg>

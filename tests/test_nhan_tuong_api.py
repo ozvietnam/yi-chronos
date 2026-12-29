@@ -1,0 +1,193 @@
+# -*- coding: utf-8 -*-
+"""Kiểm thử router độc lập `/api/nhan-tuong/*` (gắn trên FastAPI tách biệt, không chạm `api/main.py`)."""
+from __future__ import annotations
+
+import io
+import json
+
+import numpy as np
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from PIL import Image
+
+from api.nhan_tuong_routes import router as nhan_tuong_router
+
+
+def _make_client() -> TestClient:
+    app = FastAPI()
+    app.include_router(nhan_tuong_router)
+    return TestClient(app)
+
+
+def _png_bytes(size: int = 128) -> bytes:
+    arr = np.full((size, size, 3), [175, 145, 125], dtype=np.uint8)
+    arr[40:60, 40:88] = [60, 50, 45]
+    img = Image.fromarray(arr)
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def _large_png_bytes_over_1mb() -> bytes:
+    rng = np.random.default_rng(42)
+    arr = rng.integers(0, 255, size=(700, 700, 3), dtype=np.uint8)
+    img = Image.fromarray(arr)
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    data = buf.getvalue()
+    assert len(data) > 1_048_576, f"Expected > 1 MB PNG, got {len(data)}"
+    return data
+
+
+def test_meta_svg_va_sach_12_tang():
+    client = _make_client()
+    r = client.get("/api/nhan-tuong/meta")
+    assert r.status_code == 200
+    meta = r.json()
+    assert meta["hierarchy_order"] == "Hình < Khí < Thần < Tâm"
+    assert meta["zero_storage_policy"]["disk_persisted"] is False
+    assert set(meta["svg_guides"]) == {"tam-dinh", "ban-tay", "van-tay", "thap-hinh-khi-than-tam"}
+
+    rs = client.get("/api/nhan-tuong/svg/van-tay")
+    assert rs.status_code == 200
+    assert "image/svg+xml" in rs.headers["content-type"]
+    assert "<svg" in rs.text
+
+    # Chống path traversal
+    assert client.get("/api/nhan-tuong/svg/..%2F..%2Fapi%2Fmain.py").status_code == 404
+    assert client.get("/api/nhan-tuong/svg/khong-ton-tai").status_code == 404
+
+    rb = client.get("/api/nhan-tuong/sach-12-tang?keyword=Galton")
+    assert rb.status_code == 200
+    body = rb.json()
+    assert body["total_monographs"] == 1
+    assert "galton" in body["monographs"][0]["slug"]
+
+
+def test_phan_tich_json_no_store_va_phan_tich_anh_ram():
+    client = _make_client()
+    r = client.post(
+        "/api/nhan-tuong/phan-tich",
+        json={
+            "face": {"camera_distance_cm": 32, "thuong_dinh_ratio": 0.33, "trung_dinh_ratio": 0.34, "ha_dinh_ratio": 0.33},
+            "fingerprint": {"fingers": {"R1": "whorl", "L1": "loop"}, "doi_suy_dien_van_menh": True},
+        },
+    )
+    assert r.status_code == 200
+    assert "no-store" in r.headers.get("cache-control", "")
+    data = r.json()
+    assert data["zero_storage_receipt"]["bytes_received"] == 0
+    assert data["channels"]["face"]["selfie_distortion_warning"]["detected"] is True
+    # Khóa schema thật trả về cho Vue: active_statement_vi (không phải statement_vi)
+    assert len(data["strata12_cards_matched"]) >= 1
+    assert all("active_statement_vi" in c and c["active_statement_vi"] for c in data["strata12_cards_matched"])
+
+    # Multipart upload RAM tạm
+    raw = _png_bytes()
+    ru = client.post(
+        "/api/nhan-tuong/phan-tich-anh",
+        data={"payload_json": json.dumps({"face": {"camera_distance_cm": 150}})},
+        files={"face_image": ("mat.png", raw, "image/png")},
+    )
+    assert ru.status_code == 200
+    assert "no-store" in ru.headers.get("cache-control", "")
+    rc = ru.json()["zero_storage_receipt"]
+    assert rc["bytes_received"] == len(raw)
+    assert rc["bytes_zeroized"] is True
+    assert rc["storage_persisted"] is False
+    assert rc["biometric_vector_persisted"] is False
+
+    # Từ chối tệp giả mạo content-type image/jpeg
+    r_bad = client.post(
+        "/api/nhan-tuong/phan-tich-anh",
+        data={"payload_json": "{}"},
+        files={"face_image": ("fake.jpg", b"hello-not-jpeg", "image/jpeg")},
+    )
+    assert r_bad.status_code == 400
+
+    # Từ chối payload không phải multipart/form-data
+    r_non_mp = client.post(
+        "/api/nhan-tuong/phan-tich-anh",
+        data={"payload_json": "{}"},
+    )
+    assert r_non_mp.status_code == 400
+
+    # Từ chối payload JSON sai định dạng trong multipart
+    r_422 = client.post(
+        "/api/nhan-tuong/phan-tich-anh",
+        data={"payload_json": "{bad json"},
+        files={"face_image": ("ok.png", raw, "image/png")},
+    )
+    assert r_422.status_code == 422
+
+
+def test_upload_anh_lon_hon_1mb_khong_tran_ra_tmp(monkeypatch):
+    import tempfile
+
+    def _forbid_spool(*_args, **_kwargs):
+        raise AssertionError("Cấm dùng SpooledTemporaryFile tràn đĩa /tmp!")
+
+    monkeypatch.setattr(tempfile, "SpooledTemporaryFile", _forbid_spool)
+
+    raw_big = _large_png_bytes_over_1mb()
+    client = _make_client()
+    r = client.post(
+        "/api/nhan-tuong/phan-tich-anh",
+        data={"payload_json": json.dumps({"face": {"camera_distance_cm": 150}})},
+        files={"face_image": ("big.png", raw_big, "image/png")},
+    )
+    assert r.status_code == 200
+    assert "no-store" in r.headers.get("cache-control", "")
+    rc = r.json()["zero_storage_receipt"]
+    assert rc["bytes_received"] == len(raw_big)
+    assert rc["bytes_zeroized"] is True
+    assert rc["storage_persisted"] is False
+
+
+def test_doi_chieu_t0_endpoint():
+    client = _make_client()
+    r = client.post(
+        "/api/nhan-tuong/doi-chieu-t0",
+        json={
+            "t0_profile": {"source_school": "bat_tu", "nhat_chu_hanh": "hỏa", "self_party_pct": 85},
+            "demeanor": {"gio_ngu_dem_qua": 5.0},
+        },
+    )
+    assert r.status_code == 200
+    assert "no-store" in r.headers.get("cache-control", "")
+    assert "ADR-0042" in r.json()["cross_ref_t0_tnow"]["adr0042_guard"]
+
+
+def test_phan_tich_json_chan_base64_va_landmark_tho():
+    client = _make_client()
+    r1 = client.post(
+        "/api/nhan-tuong/phan-tich",
+        json={"face": {"face_landmarks": [[0.5, 0.5]]}},
+    )
+    assert r1.status_code == 400
+    r2 = client.post(
+        "/api/nhan-tuong/phan-tich",
+        json={"face": {"ngu_quan_notes": {"anh": "data:image/jpeg;base64,/9j/4AAQ"}}},
+    )
+    assert r2.status_code == 400
+    r3 = client.post(
+        "/api/nhan-tuong/phan-tich-anh",
+        data={"payload_json": json.dumps({"face": {"embedding": [0.1, 0.2]}})},
+        files={"face_image": ("ok.png", _png_bytes(), "image/png")},
+    )
+    assert r3.status_code == 400
+
+    # Chặn dict quá 32 khóa (ngu_quan_notes)
+    r4 = client.post(
+        "/api/nhan-tuong/phan-tich",
+        json={"face": {"ngu_quan_notes": {f"k{i}": "v" for i in range(40)}}},
+    )
+    assert r4.status_code == 400
+
+    # Phân trang sach-12-tang lọc rule_cards khớp đúng page
+    rp = client.get("/api/nhan-tuong/sach-12-tang?offset=0&limit=2")
+    assert rp.status_code == 200
+    pd = rp.json()
+    page_slugs = {m["slug"] for m in pd["monographs"]}
+    assert len(pd["monographs"]) == 2
+    assert all(c["monograph_slug"] in page_slugs for c in pd["rule_cards"])

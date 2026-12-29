@@ -1,0 +1,273 @@
+{
+  "book_id": "nhan-tuong-tay-phuong-cheiro-galton",
+  "schema": "strata12-v1",
+  "monographs": [
+    {
+      "slug": "nhan-tuong-cheiro-language-of-hand",
+      "kind": "PRINCIPLE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Cheiro (Language of the Hand, 1894/1900): Hình thái tay & 3 đường chỉ tay chính",
+      "title_zh": "西式手相學・Cheiro (1894/1900)",
+      "cts_urn": "urn:yi:archive:cheiroslanguageo00hamo:ch-lines-cheirognomy",
+      "primary_source_url": "https://archive.org/details/cheiroslanguageo00hamo",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "the twin sciences of cheirognomy and cheiromancy. The first deals with the shape of the hand and fingers, and relates to the hereditary influence of character and disposition ; and the second to the lines and markings of the palm, to the events of past, present, and future.",
+      "summary_vi": "Tác phẩm kinh điển phương Tây của Cheiro (bản đầu 1894; bản quét không hạn chế 1900 trên Internet Archive) tách rõ nghiên cứu dáng tay (Cheirognomy) với đường chỉ tay (Cheiromancy: Tâm/Trí/Sinh đạo). Viện Nhân Tướng Thực Chứng khóa thứ bậc Hình < Khí < Thần < Tâm, không lưu ảnh bàn tay PII và KHÔNG dùng chỉ tay đoán tuổi thọ.",
+      "source_note_vi": "HTTP 200 PUBLIC-DOMAIN trên archive.org (cheiroslanguageo00hamo, ấn bản 1900, access-restricted=None). Đọc đối chiếu trực tiếp với cảnh báo Galton 1892 và Hönekopp & Watson 2010.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1894 / 1900)",
+        "authors_vi": "Cheiro (Count Louis Hamon, 1866–1936)",
+        "foundational_axioms_vi": "Hệ thống hóa phương Tây phân tách hình khối bàn tay (7 dáng) và 3 đường gấp chính (Heart, Head, Life).",
+        "polemical_target_vi": "Cách lạm dụng đường Sinh đạo để hù dọa tuổi thọ hay thay thế chẩn đoán y khoa."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "手形學",
+          "han_thuong": "Cheirognomy (dáng tay)",
+          "viet_han_viet": "Thủ hình học (Cheirognomy)",
+          "viet_giai_nghia": "Nhánh xét 7 dáng bàn tay và độ linh hoạt ngón tay."
+        },
+        {
+          "han_co": "掌紋學",
+          "han_thuong": "Cheiromancy (chỉ tay)",
+          "viet_han_viet": "Chưởng văn học (Cheiromancy)",
+          "viet_giai_nghia": "Nhánh xét các đường gấp chính Tâm đạo (Heart), Trí đạo (Head), Sinh đạo (Life)."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "cheirognomy / cheiromancy",
+          "implicit_premise_vi": "Tách riêng phần khung tương đối ổn định và phần nếp gấp cử động.",
+          "modern_meaning_vi": "Dùng như ngôn ngữ tự phản tư biểu tượng; tuyệt đối không dự báo bệnh tật hay tuổi thọ."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và tự quán sát hiện trường (t_now), không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và cấm lưu trữ dữ liệu sinh trắc PII.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-nt-cheiro-language-of-hand-q",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Đường Sinh đạo (Life line) ngắn hay đứt theo Cheiro có chứng minh tuổi thọ ngắn không?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-cheiro-language-of-hand-c",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Không. Các đường chỉ tay là nếp gấp cử động (Galton 1892) và chỉ mang tính biểu tượng tham chiếu — xếp dưới Hình < Khí < Thần < Tâm.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-cheiro-language-of-hand-e",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Cheiro tách 2 nhánh hình thái (cheirognomy) và nếp gấp (cheiromancy); truyền thống hiện đại bác bỏ việc dùng nếp gấp đoán tuổi thọ.",
+          "source_urn": "urn:yi:archive:cheiroslanguageo00hamo:ch-lines-cheirognomy",
+          "source_quote_zh": "the twin sciences of cheirognomy and cheiromancy. The first deals with the shape of the hand and fingers, and relates to the hereditary influence of character and disposition ; and the second to the lines and markings of the palm, to the events of past, present, and future.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-cheiro-language-of-hand-r",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi khách lo lắng vì đường chỉ tay đứt/ngắn (lo_au_chi_tay=true), bắt buộc nêu rõ phản biện Galton 1892 về nếp gấp cơ học.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-nt-cheiro-language-of-hand-e",
+          "to_claim_id": "clm-nt-cheiro-language-of-hand-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Đối chiếu nguyên văn PUBLIC-DOMAIN đã kiểm HTTP 200."
+        },
+        {
+          "from_claim_id": "clm-nt-cheiro-language-of-hand-r",
+          "to_claim_id": "clm-nt-cheiro-language-of-hand-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện hiện trường t_now."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "ROOT_BRANCH_FLOW",
+        "title_vi": "Khung Cheiro: 7 dáng tay & 3 đường chính",
+        "source_image_vi": "Cheirognomy (khung) + Cheiromancy (Tâm · Trí · Sinh)",
+        "nodes": [
+          {
+            "label_vi": "7 dáng bàn tay",
+            "role": "Cheirognomy"
+          },
+          {
+            "label_vi": "3 đường chính",
+            "role": "Tâm · Trí · Sinh"
+          },
+          {
+            "label_vi": "Đối chiếu Galton",
+            "role": "nếp gấp cơ học"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "tách 2 tầng"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label_vi": "giới hạn thực chứng"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Heart / Head / Life",
+            "modern": "Khung tự phản tư cảm xúc, tư duy & sức sống"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "nhan-tuong-galton-finger-prints-1892",
+      "kind": "PRINCIPLE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Francis Galton (Finger Prints, 1892): 3 họ vân tay A/L/W & giới hạn thực chứng",
+      "title_zh": "指紋學・Galton (1892)",
+      "cts_urn": "urn:yi:gutenberg:36979:galton-alw-limits",
+      "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "TINH_LUOC",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "No indications of temperament, character, or ability are to be found in finger marks, so far as I have been able to discover.",
+      "summary_vi": "Tác phẩm nền móng sinh trắc học của Galton (1892, Project Gutenberg #36979) thiết lập 3 họ vân tay chuẩn: Arch (6,5%), Loop (67,5%), Whorl (26,0%) trên N=5.000 ngón — ĐỒNG THỜI bác bỏ rõ ràng mọi suy diễn khí chất/vận mệnh từ vân tay. Tuân thủ nghiêm Hình < Khí < Thần < Tâm và Zero-Storage (cấm lưu sinh trắc PII).",
+      "source_note_vi": "HTTP 200 PUBLIC-DOMAIN trên gutenberg.org/ebooks/36979 (ấn bản 1892, Macmillan). Bậc TIER_B_MEASURED_CORPUS cho số liệu phân bố 5.000 ngón.",
+      "author_context": {
+        "era_vi": "1892 (Anh quốc)",
+        "authors_vi": "Sir Francis Galton",
+        "foundational_axioms_vi": "Hoa vân đầu ngón ổn định suốt đời cho định danh sinh học, nhưng không mã hóa số phận, đạo đức hay chỉ số trí tuệ.",
+        "polemical_target_vi": "Các dịch vụ thương mại 'sinh trắc vân tay đoán thiên tài/nghề nghiệp tuyệt đối' không có kiểm chứng."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "弓形紋",
+          "han_thuong": "Arch (6,5%)",
+          "viet_han_viet": "Vân cung (Arch)",
+          "viet_giai_nghia": "Đường vân đi từ bên này sang bên kia tạo vòm; 0 core, 0 delta (Poincaré ≈ 0°)."
+        },
+        {
+          "han_co": "箕形紋",
+          "han_thuong": "Loop (67,5%)",
+          "viet_han_viet": "Vân móc / Đẩu (Loop)",
+          "viet_giai_nghia": "Họ vân phổ biến nhất; 1 core, 1 delta (Poincaré +180° / −180°)."
+        },
+        {
+          "han_co": "渦形紋",
+          "han_thuong": "Whorl (26,0%)",
+          "viet_han_viet": "Vân xoáy / Loa (Whorl)",
+          "viet_giai_nghia": "Đường vân cuộn khép kín; 1–2 core, 2 delta (Poincaré +360°)."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "No indications of temperament, character, or ability",
+          "implicit_premise_vi": "Chính cha đẻ khoa học vân tay phủ nhận việc đọc tính cách qua hoa tay.",
+          "modern_meaning_vi": "Chỉ phân loại hình thái học A/L/W và so với phân bố gốc Galton, tuyệt đối không phán số mệnh."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và tự quán sát hiện trường (t_now), không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và cấm lưu trữ dữ liệu sinh trắc PII.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-nt-galton-finger-prints-1892-q",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Số lượng hoa tay (Whorl) có chứng minh người thông minh hơn hay có số phận đặc biệt hơn không?",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-nt-galton-finger-prints-1892-c",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Không. Galton (1892) đo N=5.000 ngón xác định rõ vân tay không cho dấu hiệu khí chất hay năng lực — tuân thủ Hình < Khí < Thần < Tâm.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-nt-galton-finger-prints-1892-e",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Nguyên văn Galton 1892: 'No indications of temperament, character, or ability are to be found in finger marks.'",
+          "source_urn": "urn:yi:gutenberg:36979:galton-alw-limits",
+          "source_quote_zh": "No indications of temperament, character, or ability are to be found in finger marks, so far as I have been able to discover.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-nt-galton-finger-prints-1892-r",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi dùng bảng chọn 10 ngón, hệ thống chỉ hiển thị phân bố A/L/W so với chuẩn Galton 6,5% / 67,5% / 26,0% và giữ cảnh báo không lưu PII.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-nt-galton-finger-prints-1892-e",
+          "to_claim_id": "clm-nt-galton-finger-prints-1892-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Đối chiếu nguyên văn PUBLIC-DOMAIN đã kiểm HTTP 200."
+        },
+        {
+          "from_claim_id": "clm-nt-galton-finger-prints-1892-r",
+          "to_claim_id": "clm-nt-galton-finger-prints-1892-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện hiện trường t_now."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "CONTAINER_BOUNDARY",
+        "title_vi": "Phân bố chuẩn 5.000 ngón tay (Galton 1892)",
+        "source_image_vi": "Arch 6,5% · Loop 67,5% · Whorl 26,0%",
+        "nodes": [
+          {
+            "label_vi": "Arch (6,5%)",
+            "role": "0 core · 0 delta"
+          },
+          {
+            "label_vi": "Loop (67,5%)",
+            "role": "1 core · 1 delta"
+          },
+          {
+            "label_vi": "Whorl (26,0%)",
+            "role": "2 delta"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 2,
+            "label_vi": "chỉ số Poincaré tăng dần"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "A/L/W taxonomy",
+            "modern": "Phân loại hình thái — 0 suy diễn định mệnh"
+          }
+        ]
+      },
+      "status": "published"
+    }
+  ]
+}
