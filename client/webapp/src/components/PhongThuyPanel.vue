@@ -34,6 +34,9 @@ const compassAngleStyle = computed(() => ({
   transform: `rotate(${Number(form.value.facing_deg) || 0}deg)`,
 }));
 
+const fmtNum = (val, digits = 1) =>
+  Number(val ?? 0).toFixed(digits).replace(".", ",");
+
 async function runDuongTrach() {
   loading.value = true;
   error.value = "";
@@ -98,6 +101,8 @@ async function runTrachNhat() {
       <div class="pt-tabs" role="tablist">
         <button
           type="button"
+          role="tab"
+          :aria-selected="activeTab === 'duong_trach'"
           class="pt-tab"
           :class="{ active: activeTab === 'duong_trach' }"
           @click="activeTab = 'duong_trach'"
@@ -106,6 +111,8 @@ async function runTrachNhat() {
         </button>
         <button
           type="button"
+          role="tab"
+          :aria-selected="activeTab === 'trach_nhat'"
           class="pt-tab"
           :class="{ active: activeTab === 'trach_nhat' }"
           @click="activeTab = 'trach_nhat'"
@@ -177,14 +184,14 @@ async function runTrachNhat() {
             <h3>La bàn 24 Sơn</h3>
             <div class="pt-compass-wrap">
               <svg viewBox="0 0 120 120" class="pt-compass" aria-label="Kim la bàn phương hướng">
-                <circle cx="60" cy="60" r="52" fill="#faf6ee" stroke="#b0893e" stroke-width="2" />
-                <text x="60" y="18" text-anchor="middle" font-size="9" fill="#8c2d19">Bắc 0°</text>
-                <text x="60" y="110" text-anchor="middle" font-size="9" fill="#6b5e52">Nam 180°</text>
-                <text x="106" y="63" text-anchor="middle" font-size="9" fill="#6b5e52">Đ</text>
-                <text x="14" y="63" text-anchor="middle" font-size="9" fill="#6b5e52">T</text>
+                <circle cx="60" cy="60" r="52" class="pt-compass-ring" />
+                <text x="60" y="18" text-anchor="middle" font-size="9" class="pt-compass-n">Bắc 0°</text>
+                <text x="60" y="110" text-anchor="middle" font-size="9" class="pt-compass-lbl">Nam 180°</text>
+                <text x="106" y="63" text-anchor="middle" font-size="9" class="pt-compass-lbl">Đ</text>
+                <text x="14" y="63" text-anchor="middle" font-size="9" class="pt-compass-lbl">T</text>
                 <g :style="compassAngleStyle" style="transform-origin: 60px 60px">
-                  <polygon points="60,22 55,60 65,60" fill="#8c2d19" />
-                  <polygon points="60,96 55,60 65,60" fill="#b0893e" opacity="0.55" />
+                  <polygon points="60,22 55,60 65,60" class="pt-compass-ptr" />
+                  <polygon points="60,96 55,60 65,60" class="pt-compass-tail" />
                 </g>
               </svg>
             </div>
@@ -194,12 +201,12 @@ async function runTrachNhat() {
 
           <article class="pt-card">
             <h3>Vật lý kiến trúc (TIER_A)</h3>
-            <p class="pt-score">{{ dtResult.vat_ly_kien_truc.metrics.climate_score }} / 100</p>
+            <p class="pt-score">{{ fmtNum(dtResult.vat_ly_kien_truc.metrics.climate_score, 1) }} / 100</p>
             <p><strong>{{ dtResult.vat_ly_kien_truc.metrics.climate_grade }}</strong></p>
             <ul>
-              <li>Tải nhiệt nắng chiều: {{ dtResult.vat_ly_kien_truc.metrics.afternoon_heat_risk }}</li>
-              <li>Đón gió Đông Nam hè: {{ dtResult.vat_ly_kien_truc.metrics.cool_breeze_score }}</li>
-              <li>Tỷ lệ vươn mái gợi ý: {{ dtResult.vat_ly_kien_truc.ideal_summer_overhang_ratio }}</li>
+              <li>Tải nhiệt nắng chiều: {{ fmtNum(dtResult.vat_ly_kien_truc.metrics.afternoon_heat_risk, 1) }}</li>
+              <li>Đón gió Đông Nam hè: {{ fmtNum(dtResult.vat_ly_kien_truc.metrics.cool_breeze_score, 1) }}</li>
+              <li>Tỷ lệ vươn mái gợi ý: {{ fmtNum(dtResult.vat_ly_kien_truc.ideal_summer_overhang_ratio, 2) }}</li>
             </ul>
           </article>
 
@@ -254,8 +261,8 @@ async function runTrachNhat() {
 
       <div v-if="tnResult" class="pt-results">
         <p class="pt-reconcile">
-          Tỷ lệ nền dải {{ tnResult.days }} ngày: Hoàng Đạo {{ (tnResult.hoang_dao_rate * 100).toFixed(1) }}% ·
-          Có cờ kỵ truyền thống {{ (tnResult.flagged_ky_rate * 100).toFixed(1) }}%.
+          Tỷ lệ nền dải {{ tnResult.days }} ngày: Hoàng Đạo {{ fmtNum(tnResult.hoang_dao_rate * 100, 1) }}% ·
+          Có cờ kỵ truyền thống {{ fmtNum(tnResult.flagged_ky_rate * 100, 1) }}%.
         </p>
         <div class="pt-table-wrap">
           <table class="pt-table">
@@ -292,19 +299,19 @@ async function runTrachNhat() {
 
 <style scoped>
 .pt-panel {
-  background: var(--read-bg, #faf6ee);
-  color: var(--read-text, #1f1a17);
-  border: 1px solid var(--read-border, #d8ccb8);
+  background: var(--read-bg, #0e0b09);
+  color: var(--read-text, #f0e6d5);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   border-radius: 12px;
   padding: 16px;
 }
 .pt-header h2 {
   margin: 0 0 6px;
-  color: var(--read-han, #8c2d19);
-  font-family: Georgia, serif;
+  color: var(--read-han, #e8be5a);
+  font-family: var(--font-display, Georgia, serif);
 }
 .pt-sub, .pt-muted {
-  color: var(--read-text-soft, #6b5e52);
+  color: var(--read-text-dim, #bfa98b);
   font-size: 0.9rem;
 }
 .pt-tabs {
@@ -315,14 +322,19 @@ async function runTrachNhat() {
 .pt-tab {
   padding: 6px 14px;
   border-radius: 8px;
-  border: 1px solid var(--read-border, #d8ccb8);
-  background: transparent;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-bg-soft, #16110d);
+  color: var(--read-text-soft, #e0d2bc);
   cursor: pointer;
 }
+.pt-tab:hover {
+  background: var(--read-overlay-hover, rgba(232, 190, 90, 0.11));
+}
 .pt-tab.active {
-  background: #8c2d19;
-  color: #faf6ee;
-  border-color: #8c2d19;
+  background: var(--read-btn-bg, #e5b74c);
+  color: var(--read-btn-fg, #140f0a);
+  border-color: var(--read-rule, #d9a944);
+  font-weight: 600;
 }
 .pt-form-grid {
   display: grid;
@@ -335,29 +347,46 @@ async function runTrachNhat() {
   flex-direction: column;
   gap: 4px;
   font-size: 0.85rem;
+  color: var(--read-text-soft, #e0d2bc);
+}
+.pt-form-grid input,
+.pt-form-grid select {
+  background: var(--read-bg-soft, #16110d);
+  color: var(--read-text, #f0e6d5);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 0.9rem;
 }
 .pt-inline { display: flex; gap: 6px; }
+.pt-inline input { width: 100%; min-width: 0; }
 .pt-btn-primary {
-  background: #8c2d19;
-  color: #faf6ee;
-  border: none;
+  background: var(--read-btn-bg, #e5b74c);
+  color: var(--read-btn-fg, #140f0a);
+  border: 1px solid var(--read-rule, #d9a944);
   border-radius: 8px;
   padding: 8px 16px;
+  font-weight: 600;
   cursor: pointer;
+}
+.pt-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 .pt-error {
   margin-top: 10px;
   padding: 8px 12px;
-  background: #fdf2ee;
-  color: #8c2d19;
-  border: 1px solid #d99b87;
+  background: var(--read-vermilion-soft, rgba(184, 50, 31, 0.16));
+  color: var(--read-vermilion-text, #f27e68);
+  border: 1px solid var(--read-vermilion, #b8321f);
   border-radius: 8px;
 }
 .pt-reconcile {
   margin: 12px 0;
   padding: 10px 12px;
-  border-left: 3px solid #b0893e;
-  background: #f3ecdf;
+  border-left: 3px solid var(--read-rule, #d9a944);
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.10));
+  color: var(--read-text, #f0e6d5);
   border-radius: 4px;
 }
 .pt-grid-3 {
@@ -366,13 +395,23 @@ async function runTrachNhat() {
   gap: 12px;
 }
 .pt-card {
-  border: 1px solid #d8ccb8;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   border-radius: 10px;
   padding: 12px;
-  background: #fffdf8;
+  background: var(--read-surface, #1c1611);
+  color: var(--read-text, #f0e6d5);
+}
+.pt-card h3 {
+  margin: 0 0 8px;
+  color: var(--read-han, #e8be5a);
 }
 .pt-compass { width: 112px; height: 112px; display: block; margin: 0 auto 8px; }
-.pt-score { font-size: 1.5rem; font-weight: 700; color: #2b6b4f; margin: 4px 0; }
+.pt-compass-ring { fill: var(--read-bg-soft, #16110d); stroke: var(--read-rule, #d9a944); stroke-width: 2; }
+.pt-compass-n { fill: var(--read-vermilion-text, #f27e68); font-weight: 700; }
+.pt-compass-lbl { fill: var(--read-text-dim, #bfa98b); }
+.pt-compass-ptr { fill: var(--read-vermilion, #b8321f); }
+.pt-compass-tail { fill: var(--read-han, #e8be5a); opacity: 0.65; }
+.pt-score { font-size: 1.5rem; font-weight: 700; color: var(--read-jade-soft, #9ecbb3); margin: 4px 0; }
 .pt-loshu-wrap { margin-top: 12px; }
 .pt-loshu-grid {
   display: grid;
@@ -380,16 +419,18 @@ async function runTrachNhat() {
   gap: 8px;
 }
 .pt-loshu-cell {
-  border: 1px solid #d8ccb8;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   border-radius: 8px;
   padding: 8px;
-  background: #faf6ee;
+  background: var(--read-bg-soft, #16110d);
+  color: var(--read-text, #f0e6d5);
 }
-.pt-cell-head { font-weight: 600; font-size: 0.85rem; }
-.pt-cell-stars { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.8rem; margin-top: 4px; }
-.pt-cell-flags { margin-top: 4px; font-size: 0.75rem; color: #8c2d19; }
+.pt-cell-head { font-weight: 600; font-size: 0.85rem; color: var(--read-heading, #fffaf0); }
+.pt-cell-stars { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.8rem; margin-top: 4px; color: var(--read-text-soft, #e0d2bc); }
+.pt-cell-flags { margin-top: 4px; font-size: 0.75rem; color: var(--read-vermilion-text, #f27e68); }
 .pt-table-wrap { overflow-x: auto; }
-.pt-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-.pt-table th, .pt-table td { border-bottom: 1px solid #e4dac9; padding: 6px 8px; text-align: left; }
-.pt-good { color: #2b6b4f; font-weight: 600; }
+.pt-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; color: var(--read-text, #f0e6d5); }
+.pt-table th, .pt-table td { border-bottom: 1px solid var(--read-border, rgba(232, 190, 90, 0.21)); padding: 6px 8px; text-align: left; }
+.pt-table th { color: var(--read-han, #e8be5a); }
+.pt-good { color: var(--read-green, #9ecbb3); font-weight: 600; }
 </style>

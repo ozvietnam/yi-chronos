@@ -37,6 +37,16 @@ def test_lo_shu_d4_uniqueness_and_phi_tinh_anchors():
     # Năm Ngọ (2026) tháng Dần (1) khởi 8 Bạch, tháng Mão (2) là 7 Xích
     assert nguyet_tinh_center(2026, 1) == 8
     assert nguyet_tinh_center(2026, 2) == 7
+    try:
+        nguyet_tinh_center(2026, 0)
+        raise AssertionError("phải chặn 0")
+    except ValueError:
+        pass
+    try:
+        nguyet_tinh_center(2026, 13)
+        raise AssertionError("phải chặn 13")
+    except ValueError:
+        pass
     chart = phi_tinh_chart(2026, 1)
     assert len(chart["cells"]) == 9
 
@@ -93,8 +103,13 @@ def test_trach_nhat_cross_verified_anchors_and_solar_terms():
     d_2026 = analyze_trach_nhat_day("2026-01-01", birth_year=1988)
     assert d_2026["can_chi"]["day"] == "Ất Hợi"
     assert d_2026["nhi_thap_bat_tu"]["ten"] == "Tỉnh"
-    assert d_2026["tiet_khi"]["latest"] == "Đại Tuyết"
+    assert d_2026["tiet_khi"]["latest"] == "Đông Chí"
+    assert d_2026["tiet_khi"]["month_start_tiet"] == "Đại Tuyết"
     assert d_2026["owner_compatibility"]["loai"] == "binh_hoa"
+
+    d_after_dong_chi = analyze_trach_nhat_day("2026-12-29")
+    assert d_after_dong_chi["tiet_khi"]["latest"] == "Đông Chí"
+    assert d_after_dong_chi["tiet_khi"]["month_start_tiet"] == "Đại Tuyết"
 
     d_tam_nuong = analyze_trach_nhat_day("2024-02-12")  # mùng 3 Tết Giáp Thìn
     assert "Tam Nương" in d_tam_nuong["flags_ky"]
@@ -124,7 +139,12 @@ def test_standalone_api_router_endpoints():
     # Kiểm biên không hợp lệ
     assert client.post("/api/phong-thuy/duong-trach", json={"facing_deg": 180.0, "trung_cung_mode": "sai"}).status_code == 422
     assert client.post("/api/phong-thuy/duong-trach", json={"facing_deg": 180.0, "birth_year": None}).status_code == 422
+    assert client.post("/api/phong-thuy/duong-trach", json={"facing_deg": 180.0, "timezone": "Invalid/Zone"}).status_code == 422
+    assert client.post("/api/phong-thuy/duong-trach", json={"facing_deg": 180.0, "gender": "invalid"}).status_code == 422
     assert client.get("/api/phong-thuy/trach-nhat?start_date=khong-phai-ngay").status_code == 422
+    assert client.get("/api/phong-thuy/trach-nhat?start_date=2026-12-29xyz").status_code == 422
+    assert client.get("/api/phong-thuy/trach-nhat?start_date=2026-12-29&timezone=Invalid/Zone").status_code == 422
+    assert client.get("/api/phong-thuy/trach-nhat?days=5").status_code == 200
     # Kiểm ADR-0040 qua birth_datetime_local 1970 (lùi giờ VN)
     r_1970 = client.post(
         "/api/phong-thuy/duong-trach",

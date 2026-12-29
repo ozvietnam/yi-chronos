@@ -7,13 +7,34 @@ toán học Lạc Thư, góc 24 sơn) và `TIER_C_HERITAGE_CONSENSUS` (Bát Tr�
 """
 from __future__ import annotations
 
-from datetime import date
+from datetime import datetime
 from typing import Optional
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 
+from api.service_auth import optional_caller, rate_limit_caller
+
 router = APIRouter(prefix="/api/phong-thuy", tags=["phong-thuy"])
+
+_VALID_GENDERS: frozenset[str] = frozenset({"nam", "nữ", "nu", "male", "female", "m", "f"})
+
+
+def _validate_tz(timezone: str) -> ZoneInfo:
+    from core import doi_gio
+
+    try:
+        return ZoneInfo(doi_gio.mui_hien_tai(timezone))
+    except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail=f"Múi giờ không hợp lệ: {timezone!r}") from exc
+
+
+def _validate_gender(gender: str) -> str:
+    norm = str(gender).strip().lower()
+    if norm not in _VALID_GENDERS:
+        raise HTTPException(status_code=422, detail=f"Giới tính không hợp lệ: {gender!r}")
+    return norm
 
 
 class DuongTrachRequest(BaseModel):
@@ -72,11 +93,17 @@ def phong_thuy_phi_tinh(
 
 
 @router.post("/duong-trach")
-def phong_thuy_duong_trach(req: DuongTrachRequest) -> dict[str, object]:
+def phong_thuy_duong_trach(
+    req: DuongTrachRequest,
+    caller: dict = Depends(optional_caller),
+) -> dict[str, object]:
     """Phân tích tổng hợp Dương Trạch: 24 sơn · Bát Trạch · Phi Tinh · Vật lý kiến trúc."""
+    rate_limit_caller(caller, bucket="phong-thuy-duong-trach", limit=60, window_sec=60)
     from core.doi_gio import gio_chuan
     from engine.phong_thuy import analyze_duong_trach
 
+    _validate_tz(req.timezone)
+    gender_norm = _validate_gender(req.gender)
     if req.trung_cung_mode not in ("classical", "balanced"):
         raise HTTPException(status_code=422, detail="trung_cung_mode phải là 'classical' hoặc 'balanced'")
     if req.birth_datetime_local:
@@ -93,7 +120,7 @@ def phong_thuy_duong_trach(req: DuongTrachRequest) -> dict[str, object]:
         res = analyze_duong_trach(
             req.facing_deg,
             year_or_birth=year_or_birth,
-            gender=req.gender,
+            gender=gender_norm,
             survey_year=req.survey_year,
             solar_month_index=req.solar_month_index,
             lat_deg=req.lat_deg,
@@ -109,18 +136,22 @@ def phong_thuy_duong_trach(req: DuongTrachRequest) -> dict[str, object]:
 
 @router.get("/trach-nhat")
 def phong_thuy_trach_nhat(
-    start_date: str = Query(default_factory=lambda: date.today().isoformat()),
+    start_date: Optional[str] = Query(default=None),
     days: int = Query(14, ge=1, le=60),
     timezone: str = Query("Asia/Ho_Chi_Minh"),
     birth_year: Optional[int] = Query(None, ge=1900, le=2100),
+    caller: dict = Depends(optional_caller),
 ) -> dict[str, object]:
     """Quét bảng Trạch Nhật (*Hiệp Kỷ Biện Phương Thư*) trên lịch thiên văn `sxtwl` (`core.tiet_khi`)."""
+    rate_limit_caller(caller, bucket="phong-thuy-trach-nhat", limit=60, window_sec=60)
     from engine.phong_thuy import scan_trach_nhat_range
 
+    tz = _validate_tz(timezone)
+    eff_start = start_date if start_date is not None else datetime.now(tz).date().isoformat()
     try:
-        res = scan_trach_nhat_range(start_date, days, timezone=timezone, birth_year=birth_year)
-    except ValueError as exc:
-        raise HTTPException(status_code=422, detail=f"Ngày không hợp lệ: {exc}") from exc
+        res = scan_trach_nhat_range(eff_start, days, timezone=timezone, birth_year=birth_year)
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail=f"Tham số không hợp lệ: {exc}") from exc
     return {"status": "ok", **res}
 
 

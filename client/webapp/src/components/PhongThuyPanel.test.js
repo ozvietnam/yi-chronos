@@ -68,18 +68,20 @@ it("phân tích Dương Trạch gửi POST và hiển thị đủ 3 tầng + L�
   expect(calls[0][0]).toBe("/api/phong-thuy/duong-trach");
   expect(calls[0][1].facing_deg).toBe(180);
   expect(host.textContent).toContain("ĐỒNG THUẬN TỐT");
-  expect(host.textContent).toContain("72.5 / 100");
+  expect(host.textContent).toContain("72,5 / 100");
   expect(host.querySelectorAll(".pt-loshu-cell").length).toBe(9);
+  expect(host.querySelectorAll('[role="tab"]')[0].getAttribute("aria-selected")).toBe("true");
 });
 
 it("chuyển tab Trạch Nhật Hiệp Kỷ hiển thị bảng ngày và tỷ lệ nền", async () => {
   await mountPanel();
   host.querySelectorAll(".pt-tab")[1].click();
   await flush();
+  expect(host.querySelectorAll('[role="tab"]')[1].getAttribute("aria-selected")).toBe("true");
   host.querySelector(".pt-btn-primary").click();
   await flush();
   expect(calls[0][0]).toContain("/api/phong-thuy/trach-nhat");
-  expect(host.textContent).toContain("50.0%");
+  expect(host.textContent).toContain("50,0%");
   expect(host.textContent).toContain("Thanh Long");
   expect(host.textContent).toContain("Giác Mộc Giao");
 });

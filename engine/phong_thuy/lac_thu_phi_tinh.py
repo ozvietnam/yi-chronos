@@ -130,6 +130,8 @@ def nien_tinh_center(year: int) -> int:
 
 def nguyet_tinh_center(year: int, solar_month_index: int) -> int:
     """Nguyệt tinh nhập Trung Cung. `solar_month_index`: 1=Dần (Lập Xuân) .. 12=Sửu."""
+    if not (1 <= int(solar_month_index) <= 12):
+        raise ValueError(f"solar_month_index phải nằm trong 1..12: {solar_month_index!r}")
     bi = (year - 4) % 12
     yin_star = _MONTH_YIN_CENTER_BY_BRANCH_IDX[bi]
     return ((yin_star - (solar_month_index - 1) - 1) % 9) + 1

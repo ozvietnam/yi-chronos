@@ -398,7 +398,7 @@ def main() -> None:
             pc["monographs"].append(mono)
         if not any(c["card_id"] == card["card_id"] for c in pc["rule_cards"]):
             pc["rule_cards"].append(card)
-    pc["title_vi"] = "Gói Chiêm Sự Trục t_query — Phủ 85/85 quy luật NGUYEN_VAN + 4 chuyên khảo sâu (16 chuyên khảo)"
+    pc["title_vi"] = "Gói Chiêm Sự Trục t_query — 89 thẻ phủ 83 quy luật NGUYEN_VAN duy nhất + 4 chuyên khảo sâu (16 chuyên khảo)"
     PACK_CHIEM_SU.write_text(json.dumps(pc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(f"pack_bat_tu: {len(pb['monographs'])} monos / {len(pb['rule_cards'])} cards")

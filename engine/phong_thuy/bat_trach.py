@@ -81,6 +81,9 @@ def verify_z2_cubed_group() -> dict[str, Any]:
     }
 
 
+_VALID_GENDERS: frozenset[str] = frozenset({"nam", "nữ", "nu", "male", "female", "m", "f"})
+
+
 def evaluate_bat_trach(
     year_or_birth: int | str,
     gender: str,
@@ -89,7 +92,10 @@ def evaluate_bat_trach(
     trung_cung_mode: str = "classical",
 ) -> dict[str, Any]:
     """Đánh giá tương hợp hướng nhà (`facing_deg`) theo Cung Phi Bát Trạch của gia chủ."""
-    cung = cung_phi(year_or_birth, gender, trung_cung_mode=trung_cung_mode)
+    gender_norm = str(gender).strip().lower()
+    if gender_norm not in _VALID_GENDERS:
+        raise ValueError(f"Giới tính không hợp lệ: {gender!r}")
+    cung = cung_phi(year_or_birth, gender_norm, trung_cung_mode=trung_cung_mode)
     facing_quai = quai_from_azimuth(facing_deg)
     star = du_nien_star(cung["quai"], facing_quai)
     all_8 = [du_nien_star(cung["quai"], q) for q in ("Khảm", "Cấn", "Chấn", "Tốn", "Ly", "Khôn", "Đoài", "Càn")]
