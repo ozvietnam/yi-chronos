@@ -163,7 +163,7 @@ const allSchools = computed(() => axes.value.flatMap((a) => (a.schools || []).ma
 const allMonographs = computed(() => overview.value?.monographs || []);
 const workPackages = computed(() => overview.value?.work_packages || []);
 const metrics = computed(() => overview.value?.metrics || null);
-const lexiconTabLabel = computed(() => `Tra cứu từ điển (${lexiconTotal.value !== null ? lexiconTotal.value : 525} mục)`);
+const lexiconTabLabel = computed(() => `Tra cứu từ điển (${lexiconTotal.value !== null ? lexiconTotal.value : 560} mục)`);
 
 const visibleSchools = computed(() => {
   if (selectedAxis.value === "ALL") {

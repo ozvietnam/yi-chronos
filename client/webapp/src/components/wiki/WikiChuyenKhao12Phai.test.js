@@ -257,14 +257,14 @@ describe("WikiChuyenKhao12Phai.vue", () => {
           if (forceEmpty) {
             return {
               ok: true,
-              json: async () => ({ total: 0, total_corpus: 525, offset: 0, limit: 20, items: [], schools: [{ id: "bat_tu", label_vi: "Bát Tự (Tử Bình)", count: 40 }] }),
+              json: async () => ({ total: 0, total_corpus: 560, offset: 0, limit: 20, items: [], schools: [{ id: "bat_tu", label_vi: "Bát Tự (Tử Bình)", count: 40 }] }),
             };
           }
           return {
             ok: true,
             json: async () => ({
               total: 45,
-              total_corpus: 525,
+              total_corpus: 560,
               offset,
               limit: 20,
               schools: [
@@ -296,7 +296,7 @@ describe("WikiChuyenKhao12Phai.vue", () => {
       await flush();
 
       const tabBtn = host.querySelector('[data-test="tab-lexicon-search"]');
-      expect(tabBtn.textContent).toContain("Tra cứu từ điển (525 mục)");
+      expect(tabBtn.textContent).toContain("Tra cứu từ điển (560 mục)");
       tabBtn.click();
       await flush();
 
@@ -349,7 +349,7 @@ describe("WikiChuyenKhao12Phai.vue", () => {
       await flush();
       expect(calls.at(-1)).toContain("offset=0");
 
-      // Trạng thái rỗng — nhãn tab vẫn giữ tổng kho 525 mục (dùng total_corpus, không tụt về 0)
+      // Trạng thái rỗng — nhãn tab vẫn giữ tổng kho 560 mục (dùng total_corpus, không tụt về 0)
       forceEmpty = true;
       input.value = "khong-ton-tai";
       input.dispatchEvent(new Event("input"));
@@ -357,7 +357,7 @@ describe("WikiChuyenKhao12Phai.vue", () => {
       await flush();
       expect(host.querySelector('[data-test="lexicon-empty"]')).not.toBeNull();
       expect(host.textContent).toContain("Chưa tìm thấy mục từ phù hợp.");
-      expect(tabBtn.textContent).toContain("Tra cứu từ điển (525 mục)");
+      expect(tabBtn.textContent).toContain("Tra cứu từ điển (560 mục)");
 
       // Trạng thái lỗi thuần Việt
       forceEmpty = false;
