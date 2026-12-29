@@ -1,0 +1,323 @@
+# -*- coding: utf-8 -*-
+"""Kiểm thử Trang Hội Tụ 12 Môn × 3 Trục (schema `v2.0.0`) & Dấu Ấn Ứng Nghiệm.
+
+Chỉ dùng dữ liệu tổng hợp (`1988-06-05T23:30:00`, `1992-08-18T10:00:00`) — Zero-PII.
+"""
+from __future__ import annotations
+
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+import pytest
+
+from api.trang_hoi_tu_routes import router as trang_hoi_tu_router
+from engine.cross_paradigm.trang_hoi_tu import SCHEMA_VERSION, build_trang_hoi_tu
+
+_DA_TY_ISO = "1988-06-05T23:30:00"
+_NORMAL_ISO = "1992-08-18T10:00:00"
+_AS_OF_ISO = "2026-12-30T10:00:00"
+
+
+def _make_app() -> FastAPI:
+    app = FastAPI()
+    app.include_router(trang_hoi_tu_router)
+    return app
+
+
+def test_schema_v2_completeness_and_latency_warm():
+    # Làm ấm cache thẻ cổ thư trước khi đo độ trễ ổn định (< 450ms)
+    _ = build_trang_hoi_tu(
+        birth_datetime_local=_NORMAL_ISO,
+        gender="nam",
+        as_of_datetime_local=_AS_OF_ISO,
+        query_topic="dinh huong cong viec",
+    )
+    res = build_trang_hoi_tu(
+        birth_datetime_local=_NORMAL_ISO,
+        gender="nam",
+        as_of_datetime_local=_AS_OF_ISO,
+        query_topic="dinh huong cong viec",
+        facing_deg=135.0,
+    )
+    assert res["schema_version"] == SCHEMA_VERSION == "2.0.0"
+    assert res["zero_pii"] is True
+    assert res["latency_ms"] < 450.0, f"Quá ngưỡng 450ms: {res['latency_ms']}ms"
+    assert res["errors_by_school"] == {}
+    assert res["paradigm_ok"] is True, res["paradigm_flags"]
+
+    for key in (
+        "active_convention",
+        "overview",
+        "domains",
+        "divergences",
+        "actions",
+        "auspicious_windows",
+        "ung_nghiem_saved",
+        "paradigm_guard",
+    ):
+        assert key in res
+
+    ac = res["active_convention"]
+    assert ac["is_early_zi_window"] is False
+    assert ac["selected"] in ("early", "late")
+    assert ac["note_vi"]
+
+    ov = res["overview"]
+    assert ov["schools_count"] == 12
+    assert len(ov["schools_included"]) == 12
+    assert ov["axes_active"] == ["t_0", "t_now", "t_query"]
+    assert 0.0 <= ov["concordance_pct"] <= 100.0
+    assert ov["dominant_tempo_vi"]
+    assert isinstance(ov["resonant_elements"], list)
+
+    expected_domains = {"su_nghiep", "tai_chinh", "tinh_cam_gia_dao", "suc_khoe", "thoi_diem_phuong_vi"}
+    assert set(res["domains"].keys()) == expected_domains
+    total_citations = 0
+    for d in res["domains"].values():
+        assert d["agreeing_schools"]
+        assert d["summary_vi"]
+        assert d["target_tab"]
+        assert isinstance(d["citations"], list)
+        total_citations += len(d["citations"])
+    assert total_citations >= 6
+
+    assert len(res["actions"]) == 3
+    assert len(res["auspicious_windows"]) == 3
+
+
+def test_da_ty_1988_boundary_flips_early_vs_late():
+    res_auto = build_trang_hoi_tu(
+        birth_datetime_local=_DA_TY_ISO,
+        gender="nam",
+        as_of_datetime_local=_AS_OF_ISO,
+        zi_convention="auto",
+    )
+    assert res_auto["active_convention"]["is_early_zi_window"] is True
+    assert res_auto["active_convention"]["la_a_summary"] is not None
+    assert res_auto["active_convention"]["la_b_summary"] is not None
+    assert any("Dạ Tý" in d["chu_de"] for d in res_auto["divergences"])
+
+    res_early = build_trang_hoi_tu(
+        birth_datetime_local=_DA_TY_ISO,
+        gender="nam",
+        as_of_datetime_local=_AS_OF_ISO,
+        zi_convention="early",
+    )
+    res_late = build_trang_hoi_tu(
+        birth_datetime_local=_DA_TY_ISO,
+        gender="nam",
+        as_of_datetime_local=_AS_OF_ISO,
+        zi_convention="late",
+    )
+    assert res_early["active_convention"]["selected"] == "early"
+    assert res_late["active_convention"]["selected"] == "late"
+    assert res_early["school_details"]["bat_tu"]["day_pillar"] == "Nhâm Thìn"
+    assert res_late["school_details"]["bat_tu"]["day_pillar"] == "Tân Mão"
+    assert res_early["school_details"]["tu_vi"]["ngay_am"] != res_late["school_details"]["tu_vi"]["ngay_am"]
+
+    with pytest.raises(ValueError, match="zi_convention"):
+        build_trang_hoi_tu(birth_datetime_local=_DA_TY_ISO, zi_convention="sai_quy_uoc")
+
+
+def test_query_topic_toggles_t_query_and_nhan_tuong_optional():
+    no_q = build_trang_hoi_tu(
+        birth_datetime_local=_NORMAL_ISO,
+        gender="nữ",
+        as_of_datetime_local=_AS_OF_ISO,
+        query_topic="",
+    )
+    assert no_q["overview"]["axes_active"] == ["t_0", "t_now"]
+    assert no_q["overview"]["schools_count"] == 8
+    for sc in ("ky_mon", "luc_hao", "mai_hoa", "dai_luc_nham"):
+        assert sc not in no_q["overview"]["schools_included"]
+
+    with_q = build_trang_hoi_tu(
+        birth_datetime_local=_NORMAL_ISO,
+        gender="nữ",
+        as_of_datetime_local=_AS_OF_ISO,
+        query_topic="chuyen doi ke hoach quy 1",
+    )
+    assert with_q["overview"]["axes_active"] == ["t_0", "t_now", "t_query"]
+    assert with_q["overview"]["schools_count"] == 12
+    for sc in ("ky_mon", "luc_hao", "mai_hoa", "dai_luc_nham"):
+        assert sc in with_q["overview"]["schools_included"]
+
+    with_nt = build_trang_hoi_tu(
+        birth_datetime_local=_NORMAL_ISO,
+        gender="nữ",
+        as_of_datetime_local=_AS_OF_ISO,
+        query_topic="chuyen doi ke hoach quy 1",
+        nhan_tuong_profile={"has_balanced_tri_dinh": True},
+    )
+    assert "nhan_tuong_hoc" in with_nt["overview"]["schools_included"]
+    assert with_nt["overview"]["schools_count"] == 13
+
+
+def test_adr0042_extreme_and_fault_isolation(monkeypatch):
+    import engine.bat_tu as bt_mod
+    import engine.hoang_cuc.cast as hc_mod
+
+    orig_bt = bt_mod.cast_bat_tu
+
+    def fake_extreme(**kwargs):
+        out = orig_bt(**kwargs)
+        out["ngu_hanh"]["day_master_assessment"]["ty_le_phe_minh"] = 84.5
+        out["ngu_hanh"]["day_master_assessment"].setdefault("do_vuong", {})["ty_le_phe_minh"] = 84.5
+        return out
+
+    def boom_hoang_cuc(year, with_atoms=False):
+        raise RuntimeError("gia lap loi hoang cuc")
+
+    monkeypatch.setattr(bt_mod, "cast_bat_tu", fake_extreme)
+    monkeypatch.setattr(hc_mod, "cast_hoang_cuc", boom_hoang_cuc)
+
+    res = build_trang_hoi_tu(
+        birth_datetime_local=_NORMAL_ISO,
+        gender="nam",
+        as_of_datetime_local=_AS_OF_ISO,
+    )
+    assert res["adr0042_note"] and "84.5%" in res["adr0042_note"]
+    assert any("ADR-0042" in d["chu_de"] for d in res["divergences"])
+    assert "hoang_cuc" in res["errors_by_school"]
+    assert "bat_tu" in res["overview"]["schools_included"]
+    assert "tu_vi" in res["overview"]["schools_included"]
+
+
+def test_api_routes_auth_guest_isolation(tmp_path, monkeypatch):
+    db_file = tmp_path / "journal_test.sqlite3"
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{db_file}")
+    monkeypatch.setenv("YI_SYNC_API_KEY", "test-sync-key-123")
+    from engine.db import get_engine
+    get_engine.cache_clear()
+
+    client = TestClient(_make_app())
+
+    # 1. Endpoint chính chạy được (200) & chặn tham số sai (422)
+    r_ok = client.post(
+        "/api/cross-paradigm/trang-hoi-tu",
+        json={
+            "birth_datetime_local": _DA_TY_ISO,
+            "gender": "nam",
+            "timezone": "Asia/Ho_Chi_Minh",
+            "zi_convention": "late",
+            "query_topic": "thu nghiem api",
+            "as_of_datetime_local": _AS_OF_ISO,
+        },
+    )
+    assert r_ok.status_code == 200, r_ok.text
+    body = r_ok.json()
+    assert body["schema_version"] == "2.0.0"
+    assert body["school_details"]["bat_tu"]["day_pillar"] == "Tân Mão"
+    assert body["ung_nghiem_saved"] == []
+
+    r_bad_tz = client.post(
+        "/api/cross-paradigm/trang-hoi-tu",
+        json={"birth_datetime_local": _NORMAL_ISO, "timezone": "Mars/Phobos"},
+    )
+    assert r_bad_tz.status_code == 422
+
+    # 2. Dấu Ấn Ứng Nghiệm: chặn ẩn danh (401)
+    r_anon = client.post(
+        "/api/cross-paradigm/trang-hoi-tu/ung-nghiem",
+        json={"outcome": "dung", "domain": "su_nghiep"},
+    )
+    assert r_anon.status_code == 401
+
+    # 3. Chặn guest (403)
+    r_guest = client.post(
+        "/api/cross-paradigm/trang-hoi-tu/ung-nghiem",
+        headers={"X-API-Key": "test-sync-key-123", "X-User-Id": "guest_001"},
+        json={"outcome": "dung", "domain": "su_nghiep"},
+    )
+    assert r_guest.status_code == 403
+
+    # 3b. Caller có tên bắt đầu bằng "guest" (vd gueston_123) không bị chặn nhầm
+    r_not_guest = client.post(
+        "/api/cross-paradigm/trang-hoi-tu/ung-nghiem",
+        headers={"X-API-Key": "test-sync-key-123", "X-User-Id": "gueston_123"},
+        json={"outcome": "dung", "domain": "su_nghiep"},
+    )
+    assert r_not_guest.status_code == 200
+
+    # 4. Caller A lưu thành công 3 trạng thái & caller B không đọc được của A
+    hdr_a = {"X-API-Key": "test-sync-key-123", "X-User-Id": "user_synth_a"}
+    hdr_b = {"X-API-Key": "test-sync-key-123", "X-User-Id": "user_synth_b"}
+    for outcome in ("dung", "dang_theo_doi", "chua_khop"):
+        rs = client.post(
+            "/api/cross-paradigm/trang-hoi-tu/ung-nghiem",
+            headers=hdr_a,
+            json={
+                "outcome": outcome,
+                "domain": "su_nghiep",
+                "zi_convention": "early",
+                "query_topic": "kiem thu",
+                "concordance_pct": 66.7,
+                "snapshot_digest": body["snapshot_digest"],
+                "note": f"ghi chu {outcome}",
+            },
+        )
+        assert rs.status_code == 200, rs.text
+        assert rs.json()["saved"]["user_id"] == "user_synth_a"
+
+    # Chặn outcome sai (422)
+    r_bad_out = client.post(
+        "/api/cross-paradigm/trang-hoi-tu/ung-nghiem",
+        headers=hdr_a,
+        json={"outcome": "khong_hop_le", "domain": "su_nghiep"},
+    )
+    assert r_bad_out.status_code == 422
+
+    list_a = client.get("/api/cross-paradigm/trang-hoi-tu/ung-nghiem", headers=hdr_a)
+    list_b = client.get("/api/cross-paradigm/trang-hoi-tu/ung-nghiem", headers=hdr_b)
+    assert list_a.status_code == 200 and len(list_a.json()["items"]) == 3
+    assert list_b.status_code == 200 and len(list_b.json()["items"]) == 0
+
+    # 5. Hydrate ung_nghiem_saved khi caller A gọi trang-hoi-tu
+    r_hyd = client.post(
+        "/api/cross-paradigm/trang-hoi-tu",
+        headers=hdr_a,
+        json={"birth_datetime_local": _NORMAL_ISO, "as_of_datetime_local": _AS_OF_ISO},
+    )
+    assert r_hyd.status_code == 200
+    assert len(r_hyd.json()["ung_nghiem_saved"]) == 3
+    get_engine.cache_clear()
+
+
+def test_as_of_negative_offset_tuoi_mu_and_adr0040_birth_mien():
+    # 1. Offset âm (-05:00) phải đồng nhất thời điểm UTC với (+00:00)
+    r_neg = build_trang_hoi_tu(
+        birth_datetime_local=_NORMAL_ISO,
+        as_of_datetime_local="2026-12-30T10:00:00-05:00",
+        query_topic="kiem thu offset am",
+    )
+    r_utc = build_trang_hoi_tu(
+        birth_datetime_local=_NORMAL_ISO,
+        as_of_datetime_local="2026-12-30T15:00:00+00:00",
+        query_topic="kiem thu offset am",
+    )
+    assert r_neg["school_details"]["mai_hoa"]["bien_quai"] == r_utc["school_details"]["mai_hoa"]["bien_quai"]
+    assert r_neg["school_details"]["dai_luc_nham"]["so_truyen"] == r_utc["school_details"]["dai_luc_nham"]["so_truyen"]
+
+    # 2. tuoi_mu Thiết Bản đi theo as_of_datetime_local (không kẹt năm máy chủ)
+    r_2027 = build_trang_hoi_tu(
+        birth_datetime_local=_NORMAL_ISO,
+        as_of_datetime_local="2027-05-01T10:00:00",
+    )
+    assert r_2027["school_details"]["thiet_ban"]["year"] == 2027
+    assert r_2027["school_details"]["thiet_ban"]["tuoi_mu"] == 36
+    assert r_2027["overview"]["concordance_denominator"] == len(r_2027["overview"]["concordance_basis_schools"])
+
+    # 3. ADR-0040: birth_province="Hồ Chí Minh" (1970, miền Nam UTC+8) khớp hoàn toàn Etc/GMT-8 trên cả 4 môn t_0
+    r_prov = build_trang_hoi_tu(
+        birth_datetime_local="1970-06-15T07:30:00",
+        timezone="Asia/Ho_Chi_Minh",
+        birth_province="Hồ Chí Minh",
+        as_of_datetime_local=_AS_OF_ISO,
+    )
+    r_gmt8 = build_trang_hoi_tu(
+        birth_datetime_local="1970-06-15T07:30:00",
+        timezone="Etc/GMT-8",
+        as_of_datetime_local=_AS_OF_ISO,
+    )
+    for sc in ("bat_tu", "tu_vi", "ha_lac", "thiet_ban"):
+        assert r_prov["school_details"][sc] == r_gmt8["school_details"][sc], f"Lệch ADR-0040 ở {sc}"
+
