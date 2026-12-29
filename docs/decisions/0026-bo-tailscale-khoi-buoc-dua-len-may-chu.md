@@ -23,5 +23,9 @@ ssh $H 'bash -s' < deploy/verify_health.sh
 
 Lấy ba tệp ở đúng bản `main` đang đưa lên. Trước khi chạy, xem có ai đang đưa lên không: hai lượt chồng nhau sẽ hỏng.
 
+## Bổ sung 2026-12-29 (luật CEO: mọi đầu ra phải lên live trước khi báo cáo)
+- Vì `main` xanh chỉ mới nghĩa là ảnh Docker đã dựng xong trên GHCR, **AI / kỹ sư thực hiện BẮT BUỘC tự chạy bước đưa bản mới lên máy chủ `kinhdich.online` và kiểm sống API + trình duyệt thật trước khi báo cáo hoàn thành cho CEO** (CEO không review code hộ).
+- Trình tự chuẩn: sao lưu nóng SQLite + gắn thẻ ảnh lùi phiên bản (`rollback`), rồi chạy 3 lệnh ở mục trên bằng tệp lấy từ `origin/main`, kiểm `verify_health.sh`, kiểm API và trình duyệt sống trên `https://kinhdich.online`. (Không ghi khóa SSH, địa chỉ máy chủ hay bí mật vào kho công khai.)
+
 ## Để ngỏ
 Giao máy chủ .131 tự làm ba lệnh trên sau mỗi lượt gộp: đã thử, .131 vào thẳng được máy chủ. Cần một khoá mới, chờ CEO đồng ý.
