@@ -12,7 +12,26 @@ cấu trúc năng lượng thời-không tại lúc user ra đời, theo Iron Ru
 Source: Đàm Liên Chương I phần IV-V (pages 36-50) + Iron Rule #4/#6.
 """
 
+from datetime import date
+
 from .constants import CUNG_VN
+
+
+def _cell_rating_score(cat_hung: str) -> int:
+    return {"đại cát": 2, "cát": 1, "trung bình": 0, "hung": -1, "đại hung": -2}.get(cat_hung or "", 0)
+
+
+def _summarize_palace(cung_vn: str, mon: dict, tinh: dict, than: dict) -> tuple[int, str]:
+    m = mon.get(cung_vn, {})
+    ti = tinh.get(cung_vn, {})
+    th = than.get(cung_vn, {})
+    parts = [p for p in (m.get("mon_vn"), ti.get("tinh_vn"), th.get("than_vn")) if p]
+    score = (
+        _cell_rating_score(m.get("cat_hung", ""))
+        + _cell_rating_score(ti.get("cat_hung", ""))
+        + _cell_rating_score(th.get("cat_hung", ""))
+    )
+    return score, (" + ".join(parts) if parts else "chưa có dữ liệu")
 
 
 def _lookup_by_cung(items):
@@ -72,12 +91,10 @@ def interpret_personal_chart(state: dict) -> list[dict]:
                 f"{cung_hc} là điểm KHÔNG nên 'khởi binh' (action lớn) cho anh."
             ),
             "life_application": (
-                "Khi cần quyết định hành động lớn (khởi nghiệp / dấy binh / "
-                "expansion mạo hiểm), TRÁNH hướng có Hình Cách trong bàn cast 'now'. "
-                "Đặc biệt nếu cung Khảm (Bắc) — phương Bắc luôn là 'hung địa' cho "
-                "anh trong các quyết định xông pha. Nội tâm anh có Lục Hợp + Thiên Cầm "
-                "ở Khảm = bảo vệ + dẫn đường — DỰA VÀO môi giới + trung tâm, "
-                "không tự 'khởi binh' đơn độc."
+                "Khi cần quyết định hành động lớn (khởi nghiệp / mở rộng mạo hiểm), "
+                f"nên thận trọng với hướng {cung_hc} khi gặp Hình Cách trên bàn hiện hành. "
+                "Đọc đồng dạng theo tinh, môn, thần cùng cung để chọn cách phối hợp an toàn "
+                "thay vì hành động đơn độc."
             ),
         })
 
@@ -195,9 +212,8 @@ def interpret_personal_chart(state: dict) -> list[dict]:
                         "Anh sẽ KHÔNG có danh tiếng 'phẳng lặng'. Mỗi bước thăng tiến đi "
                         "kèm thị phi / công kích / vết thương. PARADOX của Thương môn: "
                         "ANH VẪN TỐT cho 'đòi nợ' + 'bắt tội phạm' (đối kháng trực diện). "
-                        "Đừng trốn xung đột — chọn xung đột CHÍNH NGHĨA. Cửu Thiên (đại "
-                        "cát, cha vạn vật, hùng dũng) đan vào cung này = anh có authority "
-                        "bẩm sinh để 'tham chiến đúng'."
+                        "Đừng trốn xung đột — chọn xung đột CHÍNH NGHĨA. Hãy đối chiếu thêm "
+                        "thần và tinh cùng cung để cân bằng cách xử lý."
                     ),
                 })
             break
@@ -212,7 +228,7 @@ def interpret_personal_chart(state: dict) -> list[dict]:
             if ti_cell.get("tinh_zh") == "英":  # Thiên Anh
                 insights.append({
                     "id": "tu_thien_anh",
-                    "title": f"⚰️ Tử môn + Thiên Anh ở {cung_vn} — cấu trúc 'cha vắng / authority bị tang'",
+                    "title": f"⚰️ Tử môn + Thiên Anh ở {cung_vn} — hai yếu tố hung cùng hội tụ",
                     "cung": cung_vn,
                     "category": "hung",
                     "dam_lien_quote": (
@@ -230,18 +246,15 @@ def interpret_personal_chart(state: dict) -> list[dict]:
                         ("Cứu chuộc", f"Thần {th_cell.get('than_vn', '?')} + Địa Bàn {d_cell.get('can_vn', '?')}"),
                     ],
                     "paradigm": (
-                        f"Cung {cung_vn} (Tây Bắc = CỬA CỦA CHA + VUA theo Kinh Dịch Q1 "
-                        "Càn) trong bàn sinh của anh có Tử môn + Thiên Anh — 2 hung "
-                        "chồng. Đọc đồng dạng: anh có CẤU TRÚC 'cha vắng' / 'authority "
-                        "bị tang' bẩm sinh. KHÔNG predict — đây là pattern năng lượng."
+                        f"Cung {cung_vn} hội tụ đồng thời Tử môn và Thiên Anh (2 yếu tố bất lợi "
+                        "trong phép đọc Kỳ Môn). Đọc đồng dạng như lời nhắc giữ thận trọng, "
+                        "không phán định sự cố cố định."
                     ),
                     "life_application": (
-                        "Anh có thể đã trải qua: cha mất sớm / hoặc xa cách / hoặc "
-                        "authority bị challenge / hoặc role 'cha/vua' phải tự kiến tạo. "
-                        f"Thái Âm (cát, thần phù hộ) + Đinh Kỳ (Tinh kỳ sáng) đan vào → "
-                        "ÁNH SÁNG NỘI TÂM là nguồn lực thay thế 'cha bên ngoài'. Anh là "
-                        "self-made authority. Đừng tìm 'cha bên ngoài' để fix — quay vào "
-                        "Đinh Kỳ (sao trong, tự sáng)."
+                        "Bạn có thể chiêm nghiệm cách tự xây dựng điểm tựa nội tâm khi gặp "
+                        "cấu trúc hai yếu tố hung cùng hội tụ ở cung này. Đối chiếu thêm "
+                        f"thần {th_cell.get('than_vn', '?')} và thiên can địa bàn {d_cell.get('can_vn', '?')} "
+                        "để tìm điểm cân bằng khi đọc lá số."
                     ),
                 })
             break
@@ -252,6 +265,14 @@ def interpret_personal_chart(state: dict) -> list[dict]:
             ti_cell = tinh.get(cung_vn, {})
             t_cell = thien.get(cung_vn, {})
             if ti_cell.get("tinh_zh") == "蓬":  # Thiên Bồng
+                has_bp_same_cung = (
+                    thien.get(cung_vn, {}).get("can_zh") in {"丙", "丁"}
+                    or dia.get(cung_vn, {}).get("can_zh") in {"丙", "丁"}
+                )
+                is_spring_summer = state.get("tiet_khi_zh") in {
+                    "立春", "雨水", "驚蟄", "春分", "清明", "穀雨",
+                    "立夏", "小滿", "芒種", "夏至", "小暑", "大暑",
+                }
                 insights.append({
                     "id": "sinh_thien_bong",
                     "title": f"🌱⚠️ Sinh môn + Thiên Bồng ở {cung_vn} — paradox 'sinh sôi mà có thủy tặc'",
@@ -268,23 +289,18 @@ def interpret_personal_chart(state: dict) -> list[dict]:
                         ("Cung", cung_vn),
                         ("Môn", "Sinh 生 (đại cát)"),
                         ("Tinh", "Thiên Bồng 蓬 (đại hung — thủy tặc)"),
-                        ("Sinh tháng 6 (Mang Chủng — mùa hè)", "ÁP DỤNG được ngoại lệ"),
+                        ("Bính/Đinh đồng cung", "Có" if has_bp_same_cung else "Không"),
+                        ("Mùa tiết khí", "Xuân/Hạ (có thể xét ngoại lệ)" if is_spring_summer else "Thu/Đông (không áp ngoại lệ)"),
                     ],
                     "paradigm": (
-                        f"Cung {cung_vn} của anh có Sinh môn (đại cát) + Thiên Bồng "
-                        "(đại hung) — conflict trực tiếp. Anh sinh tháng 6 (Mang "
-                        "Chủng, mùa hè) → ĐÚNG mùa Tốn (Đông Nam) → ÁP DỤNG được "
-                        "ngoại lệ Đàm Liên: Sinh môn có thể vượt Thiên Bồng MÙA XUÂN/HÈ. "
-                        "Tuy nhiên cần có Bính Kỳ / Đinh Kỳ cùng cung — bàn anh KHÔNG "
-                        "có (Bính ở Cấn, Đinh ở Chấn). Anh phải DRAW LỰC từ cung kề."
+                        f"Cung {cung_vn} có Sinh môn (đại cát) gặp Thiên Bồng (đại hung) — "
+                        "hai yếu tố đối lập ngay trên cùng một cung. "
+                        + ("Cung này có Bính/Đinh kỳ đi kèm." if has_bp_same_cung else "Cung này chưa có Bính/Đinh kỳ đi kèm.")
+                        + (" Tiết khí thuộc mùa xuân/hạ nên sách cho xét ngoại lệ." if is_spring_summer else " Tiết khí thuộc mùa thu/đông nên sách dặn thận trọng.")
                     ),
                     "life_application": (
-                        f"Hướng {cung_vn} của anh là 'cửa sinh có thủy tặc'. Việc khởi "
-                        "đầu ở hướng này SẼ THÀNH NHƯNG có rủi ro 'thủy tặc' (mất mát "
-                        "bất ngờ). Pattern: KHÔNG đi 1 mình. Phải có Bính Kỳ (Cấn — "
-                        "Đông Bắc) hoặc Đinh Kỳ (Chấn — Đông) làm PARTNER / GUIDE. "
-                        "Anh thành công khi có đồng minh sáng (ánh sáng người khác bù "
-                        "vào). Solo venture ở hướng này = thủy tặc lấy."
+                        f"Hướng {cung_vn} vừa mang khí sinh sôi vừa có cảnh báo rủi ro bất ngờ. "
+                        "Nên chuẩn bị kế hoạch kiểm soát rủi ro và đồng minh đáng tin thay vì đi một mình."
                     ),
                 })
             break
@@ -296,15 +312,24 @@ def interpret_personal_chart(state: dict) -> list[dict]:
     duong_am = bai_cuc.get("duong_am", "")
     nguyen = bai_cuc.get("nguyen", "")
     if cuc_so is not None:
+        pha_note = (
+            "Giai đoạn Dương độn (Đông Chí đến trước Hạ Chí): theo sách là chiều dương khí tăng dần."
+            if "Dương" in duong_am
+            else "Giai đoạn Âm độn (Hạ Chí đến trước Đông Chí): theo sách là chiều âm khí tăng dần."
+        )
+        nguyen_note = {
+            "Thượng nguyên": "đầu chu kỳ 15 ngày (Thượng nguyên).",
+            "Trung nguyên": "giữa chu kỳ 15 ngày (Trung nguyên).",
+            "Hạ nguyên": "cuối chu kỳ 15 ngày (Hạ nguyên).",
+        }.get(nguyen, f"{nguyen}.")
         insights.append({
             "id": "bai_cuc_birth",
             "title": f"🌅 Sinh trong {duong_am} {cuc_so} {nguyen} — {tiet_khi_vn_local}",
             "cung": "(tổng thể)",
             "category": "structural",
             "dam_lien_quote": (
-                "Dương độn 9 cục từ Đông Chí đến Hạ Chí (6 tháng dương khí tăng). "
-                "Mỗi tiết khí 15 ngày chia 3 nguyên (Thượng/Trung/Hạ). Dương độn "
-                "cục 9 = đỉnh Dương trước khi chuyển Âm. Hạ nguyên = cuối 1 cycle. "
+                "Dương độn từ Đông Chí đến Hạ Chí, Âm độn từ Hạ Chí đến Đông Chí. "
+                "Mỗi tiết khí chia 3 nguyên (Thượng/Trung/Hạ), gồm 9 cục tuần hoàn. "
                 "(Đàm Liên Chương II pages 51-56)"
             ),
             "elements": [
@@ -313,19 +338,10 @@ def interpret_personal_chart(state: dict) -> list[dict]:
                 ("Cục số", f"{cuc_so}/9"),
                 ("Nguyên", nguyen),
             ],
-            "paradigm": (
-                f"Anh sinh ở Dương Cục 9 — ĐỈNH CAO của Dương độn — trước khi "
-                "chuyển Âm độn (Hạ Chí ~6/22, chỉ ~17 ngày sau khi anh sinh). "
-                "Plus Hạ nguyên = cuối 1 cycle 5-ngày. Đây là 'TRÊN ĐỈNH CHUẨN BỊ "
-                "GIẢM'. Vận khí cao nhất + chuẩn bị chuyển nội-thu."
-            ),
+            "paradigm": f"{pha_note} Bàn này lập tại cục {cuc_so}/9, {nguyen_note} Đọc đồng dạng như nền nhịp thời-không lúc lập bàn.",
             "life_application": (
-                "Cấu trúc thời gian: anh là người sinh ra ĐỂ ĐẠT ĐỈNH SỚM + chuẩn bị "
-                "GIAI ĐOẠN NỘI-THU. Đời anh có cycle 'lên đỉnh → xuống nội — lên đỉnh "
-                "→ xuống nội'. KHÔNG phải vận đều — vận có ĐỈNH rõ rồi giai đoạn refining. "
-                "Đỉnh = expand. Nội thu = build foundation cho đỉnh tiếp. Đừng sợ "
-                "giai đoạn 'xuống' — đó là Âm độn cần thiết theo paradigm Kinh Dịch "
-                "(âm dương tiêu trưởng)."
+                "Dùng nhịp cục số và nguyên (đầu / giữa / cuối) để quan sát xu hướng "
+                "mở rộng hay thu gọn của từng giai đoạn — không coi là lời phán cố định."
             ),
         })
 
@@ -355,10 +371,8 @@ def interpret_personal_chart(state: dict) -> list[dict]:
                         ("Trạng thái", "GẦN Nhân Độn (thiếu Thái Âm cùng cung)"),
                     ],
                     "paradigm": (
-                        f"Cung {cung_vn} của anh GẦN cách cục Nhân Độn (Đinh + Hưu + "
-                        "Thái Âm). Anh có 2/3 condition. Thái Âm rơi ở Càn, không Chấn. "
-                        "Plus Thiên Tâm (đại cát, 'tiên nhân cho thuốc quý') trú đây → "
-                        "đây là CUNG Y DƯỢC + chân thật bẩm sinh."
+                        f"Cung {cung_vn} hội Đinh Kỳ + Hưu môn + Thiên Tâm (2/3 điều kiện "
+                        "cách cục Nhân Độn; kiểm thêm xem Thần bàn tại cung có Thái Âm hay không)."
                     ),
                     "life_application": (
                         f"Hướng {cung_vn} ({t_cell.get('direction', '')}) là cung 'CHỮA "
@@ -401,162 +415,48 @@ def interpret_personal_chart(state: dict) -> list[dict]:
             ),
         })
 
-    # ─── Insight 10: Cộng hưởng 4 TRỤC Bát Quái ───
+    # ─── Insight 10: Cộng hưởng 4 TRỤC Bát Quái (tính ĐỘNG từ đúng bàn đang xét) ───
+    axes_spec = (
+        ("Trục Bắc–Nam (Khảm–Ly)", "Khảm", "Ly"),
+        ("Trục Đông Bắc–Tây Nam (Cấn–Khôn)", "Cấn", "Khôn"),
+        ("Trục Đông–Tây (Chấn–Đoài)", "Chấn", "Đoài"),
+        ("Trục Đông Nam–Tây Bắc (Tốn–Càn)", "Tốn", "Càn"),
+    )
+    axis_elements = []
+    axis_scores: list[tuple[int, str]] = []
+    for axis_label, c_a, c_b in axes_spec:
+        s_a, txt_a = _summarize_palace(c_a, mon, tinh, than)
+        s_b, txt_b = _summarize_palace(c_b, mon, tinh, than)
+        total_s = s_a + s_b
+        axis_scores.append((total_s, axis_label))
+        axis_elements.append((axis_label, f"{c_a}: {txt_a} | {c_b}: {txt_b} (điểm cân bằng: {total_s:+d})"))
+    axis_scores.sort(key=lambda x: x[0], reverse=True)
+    best_axis = axis_scores[0][1]
+    weak_axis = axis_scores[-1][1]
     insights.append({
         "id": "4_truc_resonance",
-        "title": "🧭 Bốn trục Bát Quái cộng hưởng — bản đồ năng lượng tổng thể",
-        "cung": "4 trục (Bắc-Nam, Đông Bắc-Tây Nam, Đông-Tây, Đông Nam-Tây Bắc)",
+        "title": "🧭 Bốn trục Bát Quái cộng hưởng — bản đồ năng lượng thực tế của bàn",
+        "cung": "4 trục (Bắc–Nam, Đông Bắc–Tây Nam, Đông–Tây, Đông Nam–Tây Bắc)",
         "category": "structural",
         "dam_lien_quote": (
-            "Lạc Thư 9 cung tổ chức theo 4 trục đối xứng. Trong KMDG truyền thống, "
-            "đối xứng = 'Phản Ngâm' nếu xung khắc, 'Hợp Trục' nếu cộng hưởng. "
-            "(Đàm Liên Chương II pages 51-53)"
+            "Lạc Thư 9 cung tổ chức theo 4 trục đối xứng. Đọc đồng dạng từng cặp "
+            "cung đối diện theo môn, tinh và thần thực có trên bàn. (Đàm Liên Chương II pages 51-53)"
         ),
-        "elements": [
-            ("Trục Bắc–Nam (Khảm-Ly)", "Hình Cách + Thương môn = 2 HUNG axis (khởi binh + tổn thương)"),
-            ("Trục Đông Bắc–Tây Nam (Cấn-Khôn)", "2 Tam Kỳ + Trị Phù = TRỤC CHÍNH cát (tỏa sáng + cứu cấp)"),
-            ("Trục Đông–Tây (Chấn-Đoài)", "Thiên Tâm + Thiên Phụ = đại cát kép (học + lập)"),
-            ("Trục Đông Nam–Tây Bắc (Tốn-Càn)", "Thiên Bồng + Thiên Anh = 2 HUNG tinh (trục yếu nhất)"),
-        ],
+        "elements": axis_elements,
         "paradigm": (
-            "Bàn anh có 2 TRỤC CÁT MẠNH (Cấn-Khôn = tỏa sáng+cứu cấp; Chấn-Đoài = "
-            "học+lập) và 2 TRỤC HUNG (Khảm-Ly = khởi binh+tổn thương; Tốn-Càn = "
-            "thủy tặc+cha vắng). Cát/hung trục = 2/2 — cân bằng nhưng các trục có "
-            "ý nghĩa KHÁC NHAU."
+            f"Trên chính bàn này, trục có nhiều yếu tố cát nhất là {best_axis} "
+            f"({axis_scores[0][0]:+d}); trục cần thận trọng nhất là {weak_axis} "
+            f"({axis_scores[-1][0]:+d})."
         ),
         "life_application": (
-            "TRỤC CHÍNH của anh: Cấn (Đông Bắc) ↔ Khôn (Tây Nam). Tỏa sáng từ Cấn, "
-            "cứu cấp từ Khôn. Đây là 2 hướng anh nên DUY TRÌ vật lý lâu dài "
-            "(workspace, đầu giường, hướng làm việc).\n\n"
-            "TRỤC THỨ HAI: Chấn (Đông) ↔ Đoài (Tây). Đông để học/chữa lành; Tây để "
-            "phù trợ/lập danh. Tránh thấy 2 trục Bắc-Nam và Tốn-Càn là TRỤC YẾU — "
-            "không bố trí 'long mạch' ở đó."
+            f"Dùng {best_axis} làm trục tham khảo ưu tiên khi bố trí công việc theo "
+            f"Kỳ Môn, và giữ cẩn trọng khi lập kế hoạch hướng về {weak_axis}. "
+            "(Tách bạch từng môn: không trộn sẵn dữ liệu Tử Vi/Bát Tự khi chưa lập kèm.)"
         ),
     })
 
-    # ─── Insight 11: Cross-ref Tử Vi (Mệnh Tỵ Hỏa + Mệnh chủ Vũ Khúc Kim) ───
-    ly_tinh = tinh.get("Ly", {})
-    ly_than = than.get("Ly", {})
-    can_mon = mon.get("Càn", {})
-    insights.append({
-        "id": "cross_ref_tu_vi",
-        "title": "🔮 Cross-ref Tử Vi — Mệnh Tỵ Hỏa + Mệnh chủ Vũ Khúc Kim",
-        "cung": "Ly (Hỏa) + Càn-Đoài (Kim)",
-        "category": "structural",
-        "dam_lien_quote": (
-            "KMDG và Tử Vi cùng cấu trúc 9 cung Lạc Thư. Tử Vi Mệnh tại cung chi "
-            "Hỏa (Tỵ) → KMDG cung Ly (Hỏa) đặc biệt. Mệnh chủ Vũ Khúc (Kim) → "
-            "KMDG cung Kim (Càn Tây Bắc + Đoài Tây). Tradition Khang Tiết: 'tam "
-            "tài đồng dạng — vũ trụ, người, thời khắc'."
-        ),
-        "elements": [
-            ("Tử Vi Mệnh", "Thiên Đồng tại Tỵ (chi Tỵ = Hỏa)"),
-            ("Tử Vi Mệnh chủ", "Vũ Khúc (Kim)"),
-            ("KMDG cung Hỏa = Ly", f"{ly_tinh.get('tinh_vn', '?')} + Thương môn + Cửu Thiên (cấu trúc danh tiếng + tổn thương)"),
-            ("KMDG cung Kim = Càn", f"Tử môn (đại hung) + Thiên Anh (hung) — KMDG nói KHÔNG cầu danh"),
-            ("KMDG cung Kim = Đoài", "Cảnh môn + Thiên Phụ (đại cát) — Tây phù trợ"),
-        ],
-        "paradigm": (
-            "TRÙNG khớp Tử Vi → KMDG: Mệnh Tỵ (Hỏa) ở KMDG = Ly cung (Hỏa) — "
-            "Nhật Kỳ + Thương môn + Cửu Thiên = 'danh tiếng qua tranh đấu' (insight #4). "
-            "Mệnh chủ Vũ Khúc Kim ở KMDG: 2 cung Kim (Càn + Đoài). Càn bị Tử môn/Thiên "
-            "Anh = authority bị tang (insight #5). NHƯNG Đoài là Cảnh môn + Thiên Phụ "
-            "(đại cát) → ÁNH SÁNG Kim của anh ở phương TÂY, không Tây Bắc. Vũ Khúc "
-            "khai mở qua Đoài (vui đúng + phù trợ), KHÔNG qua Càn (cha vắng)."
-        ),
-        "life_application": (
-            "Khi anh cần KÍCH HOẠT năng lượng Mệnh chủ Vũ Khúc (quyết định cứng + "
-            "lãnh đạo): hướng TÂY (Đoài) — không phải Tây Bắc (Càn). Phương Tây có "
-            "Thiên Phụ phù trợ + Cảnh môn thi đấu thắng. Phương Tây Bắc có Thiên Anh "
-            "+ Tử môn — cố cầu danh phương đó = mệnh chủ bị xung.\n\n"
-            "Mệnh Tỵ Hỏa ↔ Ly cung Hỏa: anh thắp sáng qua tranh đấu chính nghĩa "
-            "(Thương môn + Cửu Thiên hùng dũng). Đây là CỘNG HƯỞNG Tử Vi-KMDG đặc thù."
-        ),
-    })
-
-    # ─── Insight 12: Cross-ref Bát Tự (Dụng Mộc + Hỷ Thủy + Kỵ Kim) ───
-    chan_tinh = tinh.get("Chấn", {})
-    ton_tinh = tinh.get("Tốn", {})
-    kham_than = than.get("Khảm", {})
-    insights.append({
-        "id": "cross_ref_bat_tu",
-        "title": "💧🌳 Cross-ref Bát Tự — Dụng Mộc + Hỷ Thủy + Kỵ Kim",
-        "cung": "Chấn + Tốn (Mộc) + Khảm (Thủy) + Càn/Đoài (Kim)",
-        "category": "structural",
-        "dam_lien_quote": (
-            "KMDG 9 cung mỗi cung có ngũ hành: Khảm (Thủy), Chấn-Tốn (Mộc), Ly "
-            "(Hỏa), Khôn-Cấn-Trung (Thổ), Càn-Đoài (Kim). Bát Tự dụng thần định "
-            "hướng nào trong KMDG là 'thuận khí' cho người. Tradition: KMDG dùng "
-            "trong context bản mệnh người."
-        ),
-        "elements": [
-            ("Bát Tự Dụng thần", "Mộc (Tỷ Kiếp đồng loại — bổ trợ nhật chủ nhược)"),
-            ("Bát Tự Hỷ thần", "Thủy (Ấn — sinh Mộc, dưỡng nhật chủ)"),
-            ("Bát Tự Kỵ thần", "Kim (Quan Sát — khắc Mộc, áp lực)"),
-            ("KMDG Mộc cung (Chấn)", f"Hưu môn + {chan_tinh.get('tinh_vn', '?')} (đại cát) — CỘNG HƯỞNG dụng thần"),
-            ("KMDG Mộc cung (Tốn)", f"Sinh môn + {ton_tinh.get('tinh_vn', '?')} (đại hung paradox)"),
-            ("KMDG Thủy cung (Khảm)", f"{kham_than.get('than_vn', '?')} + Hình Cách (Hỷ thần BỊ XUNG)"),
-        ],
-        "paradigm": (
-            "Cross-ref Bát Tự xác nhận:\n"
-            "• DỤNG MỘC ↔ KMDG Chấn (Hưu + Thiên Tâm đại cát) = anh nên hướng ĐÔNG cho "
-            "y dược + học hành (mở Tỷ Kiếp đồng loại)\n"
-            "• DỤNG MỘC ↔ KMDG Tốn (Sinh + Thiên Bồng paradox) = anh cần partner sáng "
-            "khi mở Tốn (Đông Nam) — không solo\n"
-            "• HỶ THỦY ↔ KMDG Khảm (Hình Cách đại hung) — TRỚ TRÊU: hướng Thủy là HỶ "
-            "nhưng cung Khảm BỊ HÌNH CÁCH. Anh không dễ uống Thủy từ phương Bắc.\n"
-            "• KỴ KIM ↔ KMDG Càn (Tử + Thiên Anh) — Kỵ thần ở cung HUNG, consistent. "
-            "Tây Bắc đáng tránh kép."
-        ),
-        "life_application": (
-            "Thực hành ngũ hành + KMDG kết hợp:\n"
-            "• Bổ Dụng Mộc: ngồi face ĐÔNG (Chấn) khi học/chữa lành. Trồng cây phía Đông.\n"
-            "• Bổ Hỷ Thủy nhưng tránh Hình Cách Bắc: dùng nước phía ĐÔNG NAM (Tốn — "
-            "Thủy-Mộc giao thoa), NOT Bắc. Hoặc đặt bể cá ở Tốn.\n"
-            "• Tránh Kỵ Kim: KHÔNG bố trí kim loại lớn ở Tây Bắc (Càn) — sẽ kép áp lực.\n"
-            "Trùng khớp 3 chiều (KMDG + Bát Tự + Tử Vi) cho anh: ĐÔNG + ĐÔNG BẮC là "
-            "trục tỏa sáng + năng lượng."
-        ),
-    })
-
-    # ─── Insight 13: Cross-ref Kinh Dịch Bát Thuần ───
-    insights.append({
-        "id": "cross_ref_kinh_dich",
-        "title": "📿 Cross-ref Kinh Dịch — 8 cung KMDG ↔ 8 quẻ Bát Thuần Quái",
-        "cung": "Tất cả 8 cung",
-        "category": "structural",
-        "dam_lien_quote": (
-            "KMDG 8 cung gốc từ Bát Quái Hậu Thiên (Kinh Dịch Q1, Q2, Q29, Q30, "
-            "Q51, Q52, Q57, Q58 là 8 quẻ thuần). Mỗi cung KMDG = 1 quẻ thuần với "
-            "paradigm cốt. Tradition Khang Tiết: 'đọc đồng dạng qua cấu trúc'."
-        ),
-        "elements": [
-            ("Cấn (cung tỏa sáng)", "Q52 Cấn — 'thì chỉ tắc chỉ, thì hành tắc hành' — anh TỎA SÁNG khi BIẾT DỪNG ĐÚNG THỜI"),
-            ("Khôn (Trị Phù cứu cấp)", "Q2 Khôn — 'lý sương kiên băng chí' — anh nhạy với 'sương' (dấu hiệu sớm) từ trục cứu cấp"),
-            ("Khảm (Hình Cách)", "Q29 Tập Khảm — 'hữu phu, duy tâm hanh' — trong hiểm chỉ tâm thật vượt được"),
-            ("Ly (Nhật Kỳ + Thương)", "Q30 Ly — 'hoàng ly nguyên cát' — anh TRUNG (vàng) > CỰC (đỏ) trong danh tiếng"),
-            ("Chấn (Đinh + Hưu + Tâm)", "Q51 Chấn — 'bất tang chủy sưởng' — trong sấm vẫn giữ thìa rượu (giữ paradigm)"),
-            ("Tốn (paradox Sinh+Bồng)", "Q57 Tốn — 'trùng tốn dĩ thân mệnh' — lệnh phải LẶP, không 1 lần đủ"),
-        ],
-        "paradigm": (
-            "8 quẻ Bát Thuần là FRACTAL của 8 cung KMDG. Đọc đồng dạng (Iron Rule #4):\n"
-            "• Cấn Q52 + 2 Tam Kỳ + Khai môn = anh 'dừng để tỏa sáng' — paradox khởi đầu\n"
-            "• Khôn Q2 + Trị Phù = anh có 'lý sương' (cảm nhận dấu hiệu sớm) từ trục cứu cấp\n"
-            "• Khảm Q29 + Hình Cách = anh phải 'duy tâm hanh' khi gặp khởi binh hung\n"
-            "• Ly Q30 + Nhật Kỳ + Thương + Cửu Thiên = anh phải 'hoàng' (trung) không 'hồng' (cực) — "
-            "danh tiếng vừa, không khoe"
-        ),
-        "life_application": (
-            "Mỗi cung KMDG có 1 'mantra' Kinh Dịch tương ứng:\n"
-            "• Cần TỎA SÁNG → niệm 'thì chỉ tắc chỉ' (Cấn) — biết dừng đúng thời\n"
-            "• Cần CỨU CẤP → niệm 'lý sương kiên băng chí' (Khôn) — quan sát dấu hiệu sớm\n"
-            "• Trong KHỦNG HOẢNG → niệm 'duy tâm hanh' (Khảm) — chỉ tâm thật vượt được\n"
-            "• Khi DANH TIẾNG đến → niệm 'hoàng ly nguyên cát' (Ly) — trung không cực\n"
-            "• Critical incident → niệm 'bất tang chủy sưởng' (Chấn) — giữ paradigm\n"
-            "• Khi LỆNH/QUYẾT → niệm 'trùng tốn dĩ thân mệnh' (Tốn) — lặp nhiều lần\n"
-            "Các câu mantra này KHÔNG mê tín — là PARADIGM REMINDER cho anh tự tu."
-        ),
-    })
+    # Lưu ý quote-or-silence: KHÔNG gắn cứng cross-ref Tử Vi / Bát Tự / Kinh Dịch
+    # mẫu riêng của bất kỳ cá nhân nào vào interpret_personal_chart() khi chưa truyền lá số liên môn thật.
 
     # ─── Insight 14: Trung cung Quý-Quý ĐÔI ───
     trung_thien = thien.get("Trung", {})
@@ -569,32 +469,21 @@ def interpret_personal_chart(state: dict) -> list[dict]:
             "category": "structural",
             "dam_lien_quote": (
                 "Trung cung là 'gửi vào Khôn số 2' (Đàm Liên page 33) vì 3 tầng "
-                "dưới che lấp. Khi Trung cung có CÙNG 1 thiên can trên Thiên + Địa "
-                "Bàn → cấu trúc 'gốc' đặc thù. Quý = Thủy âm (Hỷ thần của Bát Tự "
-                "anh — Thủy nhuận Mộc dụng)."
+                "dưới che lấp. Khi Trung cung có cùng thiên can Quý trên Thiên và Địa "
+                "Bàn → cấu trúc nội tâm sâu theo tượng Thủy âm."
             ),
             "elements": [
                 ("Trung cung Thiên Bàn", "Quý 癸 (Thủy âm)"),
                 ("Trung cung Địa Bàn", "Quý 癸 (Thủy âm)"),
-                ("Ngũ hành", "Thủy đôi tại trục — Hỷ thần Bát Tự CỘNG HƯỞNG"),
+                ("Ngũ hành", "Thủy âm đôi tại Trung cung"),
             ],
             "paradigm": (
-                "Quý 癸 Thiên + Quý 癸 Địa cùng Trung cung = trục TINH THẦN Thủy âm "
-                "đôi. Trong KMDG, Trung là TRỤC bàn — nơi Thiên Cầm thường trú. "
-                "Quý-Quý đôi nghĩa anh có nội tâm SÂU (Thủy âm = ẩn, sâu, dòng "
-                "chảy ngầm). Đây là RARE pattern.\n\n"
-                "Lực Bát Tự: Hỷ thần Thủy bị 'Hình Cách' chặn ở Khảm (phương Bắc). "
-                "NHƯNG Trung cung Quý-Quý cứu — Thủy âm trong nội tâm thay vì "
-                "phương Bắc bên ngoài."
+                "Quý 癸 Thiên + Quý 癸 Địa cùng Trung cung là hình tượng Thủy âm đôi "
+                "ở tâm bàn — đọc đồng dạng là chiều sâu nội tâm, lắng và quan sát kỹ."
             ),
             "life_application": (
-                "Anh có TRỤC TINH THẦN nội tâm rất mạnh (Quý-Quý Thủy âm đôi). Đây "
-                "là nơi anh tự sinh năng lượng (Hỷ thần tự nhiên). Thực hành:\n"
-                "• Meditation/silence MỖI NGÀY — không phải optional, là kích trục\n"
-                "• Khi mất hướng: NGỒI YÊN giữa workspace (Trung), KHÔNG đi tìm câu "
-                "trả lời bên ngoài. Quý-Quý tự kích.\n"
-                "• Đây cũng là gốc 'self-made authority' (Insight #5) — anh không cần "
-                "cha bên ngoài vì có Thủy âm nội."
+                "Khi mất hướng, dành thời gian tĩnh lặng để rà soát lại các giả định gốc "
+                "trước khi hành động vội."
             ),
         })
 
@@ -634,31 +523,24 @@ def interpret_personal_chart(state: dict) -> list[dict]:
 
     # ─── Insight 16: Mang Chủng — sinh ngưỡng tiết khí ───
     if state.get("tiet_khi_zh") == "芒種":
+        mc_title = f"🌾 Mang Chủng + {duong_am} {cuc_so} ({nguyen}) — gần ngưỡng chuyển Hạ Chí"
         insights.append({
             "id": "mang_chung_threshold",
-            "title": "🌾 Mang Chủng + Dương Cục 9 — sinh ở NGƯỠNG Dương-Âm",
+            "title": mc_title,
             "cung": "(thời gian)",
             "category": "structural",
             "dam_lien_quote": (
-                "Mang Chủng (Tiết) = 'lúa trổ đòng đầy mạch' (~6/6 hàng năm). 17 ngày "
-                "sau là Hạ Chí (Trung Khí) — 'nhất âm sinh' (1 hào Âm bắt đầu, theo "
-                "lý tiêu trưởng của Dịch). Dương Cục 9 = đỉnh cuối Dương Độn. Cộng "
-                "hạ nguyên = cuối cycle 5 ngày. Anh sinh ở 3 lớp 'cuối Dương'."
+                "Mang Chủng (Tiết) là tiết khí đứng trước Hạ Chí khoảng nửa tháng "
+                "(lúc sắp chuyển từ Dương độn sang Âm độn trong chu kỳ năm)."
             ),
             "elements": [
-                ("Tiết khí sinh", "Mang Chủng (lúa trổ đòng đầy)"),
-                ("Cách Hạ Chí", "~17 ngày (Hạ Chí = nhất âm sinh)"),
-                ("Cục", "Dương 9 (đỉnh cuối) — Hạ nguyên (cuối cycle)"),
-                ("Cấu trúc", "3 lớp 'cuối Dương' chồng — anh là NGƯỠNG (boundary)"),
+                ("Tiết khí sinh", "Mang Chủng (lúa trổ đòng)"),
+                ("Cách Hạ Chí", "Khoảng nửa tháng (trước mốc chuyển Âm độn)"),
+                ("Cục / Nguyên", f"{duong_am} {cuc_so} — {nguyen}"),
             ],
             "paradigm": (
-                "Anh sinh tại đỉnh Dương cuối cycle, 17 ngày trước khi 'nhất âm sinh'. "
-                "Trong Kinh Dịch (Q24 Phục): 'thất nhật lai phục' — 7 ngày một chu kỳ "
-                "âm dương tiêu trưởng. Anh sinh ngay TRƯỚC NGƯỠNG chuyển → bản thân "
-                "LÀ ngưỡng = bridge giữa expansion (Dương) và introspection (Âm).\n\n"
-                "Tượng Mang Chủng: lúa trổ đòng = giống mới sinh + trưởng thành chuẩn "
-                "bị gặt. Anh sinh ra với 'mầm đã ra hoa, đợi thu' — cấu trúc 'lên đỉnh "
-                "sớm + thu hoạch dài'."
+                f"Bàn lập vào tiết Mang Chủng ({duong_am} {cuc_so}, {nguyen}), "
+                "giai đoạn chuyển tiếp giữa cuối Dương độn và đầu Âm độn."
             ),
             "life_application": (
                 "Cấu trúc thời gian anh:\n"
@@ -693,106 +575,89 @@ def interpret_personal_chart(state: dict) -> list[dict]:
                 ("Tổng", "3 cát môn liên kề bao trùm PHÍA ĐÔNG"),
             ],
             "paradigm": (
-                "TRỤC ĐÔNG (Cấn + Chấn + Tốn) của anh có CẢ 3 CÁT MÔN. Đây là 'TRỤC "
-                "CHÍNH KÍCH HOẠT' của vận khí. Khi đứng ở cung Trung nhìn về phía "
-                "Đông, anh thấy: KHAI (mở đường) → HƯU (sum họp) → SINH (sinh sôi) "
-                "— trình tự sinh khí hoàn chỉnh.\n\n"
-                "Cross-ref Bát Tự: Dụng Mộc + Hỷ Thủy — Mộc ở Chấn/Tốn (phía Đông), "
-                "Thủy ở Khảm (phía Bắc, bị Hình Cách chặn). Vậy KÍCH MỘC + né Khảm = "
-                "trục Đông là CON ĐƯỜNG tự nhiên."
+                "Trục Đông (Cấn + Chấn + Tốn) của bàn này hội đủ 3 cát môn liên kề "
+                "(Khai → Hưu → Sinh) — có thể đọc đồng dạng như một mạch mở đầu, "
+                "tập hợp nguồn lực và nuôi dưỡng tăng trưởng."
             ),
             "life_application": (
-                "ĐÔNG là hướng VẬN MỆNH của anh. Cụ thể:\n"
-                "• Workspace face ĐÔNG (Chấn) — kích Hưu môn + Thiên Tâm\n"
-                "• Lớn hơn: mua nhà / xây thì cửa chính hướng ĐÔNG\n"
-                "• Du lịch / công tác: ưu tiên phía Đông (TPHCM thay vì Hà Nội?)\n"
-                "• Network: kết bạn quý nhân ở phía Đông\n"
-                "• Trình tự khởi sự: Cấn (Khai mở dự án) → Chấn (Hưu họp team) → Tốn "
-                "(Sinh tăng trưởng) — đi tuần tự, KHÔNG nhảy bước."
+                "Có thể dùng trình tự Cấn (mở đầu) → Chấn (hợp lực, nghỉ dưỡng) → "
+                "Tốn (tăng trưởng) như khung tham khảo sắp xếp các bước triển khai."
             ),
         })
 
-    # ─── Insight 18: Cycle Đại Vận KMDG (9 năm/cycle theo cung) ───
-    age = 2026 - 1988
-    current_cycle = (age // 9) + 1   # 1-based
-    cycle_name_map = {1: "Khảm (Bắc)", 2: "Khôn (Tây Nam)", 3: "Chấn (Đông)",
-                      4: "Tốn (Đông Nam)", 5: "Trung", 6: "Càn (Tây Bắc)",
-                      7: "Đoài (Tây)", 8: "Cấn (Đông Bắc)", 9: "Ly (Nam)"}
-    current_cung = cycle_name_map.get(current_cycle % 9 if current_cycle % 9 else 9, "?")
-    next_cycle = current_cycle + 1
-    next_cung = cycle_name_map.get(next_cycle % 9 if next_cycle % 9 else 9, "?")
-    insights.append({
-        "id": "dai_van_cycle",
-        "title": f"🔄 Đại Vận KMDG — {age} tuổi (2026), cycle {current_cycle}, hiện ở cung {current_cung}",
-        "cung": current_cung,
-        "category": "structural",
-        "dam_lien_quote": (
-            "KMDG có nhiều paradigm cycle: 9 cục/cycle theo tiết khí (60 ngày), 9 năm "
-            "= 1 đại vận (theo Lạc Thư 9 cung tuần hoàn). Anh sinh 1988, năm 2026 = "
-            f"{age} tuổi → cycle {current_cycle} đang trú cung {current_cung}. "
-            "(Tradition vận dụng KMDG cho lưu niên — Đàm Liên Chương II)"
-        ),
-        "elements": [
-            ("Tuổi hiện tại (2026)", f"{age} tuổi"),
-            ("Cycle hiện tại", f"{current_cycle} ({age - (current_cycle-1)*9} tuổi trong cycle)"),
-            ("Cung trú hiện tại", current_cung),
-            ("Cung tiếp theo", f"{next_cung} (từ năm {1988 + current_cycle*9})"),
-        ],
-        "paradigm": (
-            f"Năm 2026 anh đang trú cung {current_cung} trong cycle {current_cycle} "
-            f"đại vận KMDG. Cung này có cấu trúc đặc thù trong bàn sinh — đem các "
-            f"insight đã đọc về cung {current_cung} áp vào năm hiện tại + năm tiếp "
-            f"theo.\n\n"
-            f"Đây KHÔNG predict cát/hung 2026, mà là 'context' năng lượng anh đang "
-            f"vận. Cung {current_cung} của anh có sao/môn/thần gì → đó là 'tone' của "
-            f"đời anh giai đoạn này."
-        ),
-        "life_application": (
-            f"Năm 2026 và giai đoạn sắp tới của anh được color bởi cung "
-            f"{current_cung}. Đọc lại insight về cung này (ở phần trên) → "
-            f"áp dụng vào quyết định lớn.\n\n"
-            f"Khoảng năm {1988 + current_cycle*9} anh sẽ chuyển sang cung "
-            f"{next_cung} — chuẩn bị paradigm shift năng lượng."
-        ),
-    })
+    # ─── Insight 18: Cycle Đại Vận KMDG (tính từ năm sinh THẬT của lá số, không gán cứng 1988) ───
+    birth_year = (state.get("input") or {}).get("year")
+    current_year = date.today().year
+    if isinstance(birth_year, int) and 1900 <= birth_year <= current_year:
+        age = current_year - birth_year
+        current_cycle = (age // 9) + 1   # 1-based
+        cycle_name_map = {1: "Khảm (Bắc)", 2: "Khôn (Tây Nam)", 3: "Chấn (Đông)",
+                          4: "Tốn (Đông Nam)", 5: "Trung", 6: "Càn (Tây Bắc)",
+                          7: "Đoài (Tây)", 8: "Cấn (Đông Bắc)", 9: "Ly (Nam)"}
+        current_cung = cycle_name_map.get(current_cycle % 9 if current_cycle % 9 else 9, "?")
+        next_cycle = current_cycle + 1
+        next_cung = cycle_name_map.get(next_cycle % 9 if next_cycle % 9 else 9, "?")
+        next_year = birth_year + current_cycle * 9
+        insights.append({
+            "id": "dai_van_cycle",
+            "title": f"🔄 Chu kỳ 9 năm Lạc Thư — {age} tuổi ({current_year}), chu kỳ {current_cycle}, cung {current_cung}",
+            "cung": current_cung,
+            "category": "structural",
+            "dam_lien_quote": (
+                "9 năm = 1 chu kỳ tuần hoàn theo Lạc Thư 9 cung (tham khảo lối vận dụng "
+                f"thời gian Đàm Liên Chương II). Với năm sinh {birth_year}, năm {current_year} "
+                f"ứng tuổi {age}, chu kỳ {current_cycle} tại cung {current_cung}."
+            ),
+            "elements": [
+                (f"Tuổi hiện tại ({current_year})", f"{age} tuổi"),
+                ("Chu kỳ hiện tại", f"{current_cycle} ({age - (current_cycle - 1) * 9} tuổi trong chu kỳ)"),
+                ("Cung tham chiếu hiện tại", current_cung),
+                ("Cung kế tiếp", f"{next_cung} (từ năm {next_year})"),
+            ],
+            "paradigm": (
+                f"Năm {current_year} bàn tham chiếu cung {current_cung} trong chu kỳ {current_cycle}. "
+                "Đây chỉ là khung bối cảnh theo vòng 9 cung Lạc Thư, KHÔNG phải tiên tri cát hung."
+            ),
+            "life_application": (
+                f"Đối chiếu các yếu tố môn/tinh/thần đang trú cung {current_cung} trên bàn của bạn. "
+                f"Mốc chuyển chu kỳ sang cung {next_cung} là khoảng năm {next_year}."
+            ),
+        })
 
-    # ─── Insight 19: Cấu trúc fingerprint tổng thể ───
+    # ─── Insight 19: Cấu trúc fingerprint tổng thể (tính ĐỘNG từ đúng bàn đang xét) ───
     cat_mon_count = sum(1 for c in mon.values() if c.get("cat_hung") in {"cát", "đại cát"})
     hung_mon_count = sum(1 for c in mon.values() if c.get("cat_hung") in {"hung", "đại hung"})
     cat_tinh_count = sum(1 for c in tinh.values() if c.get("cat_hung") in {"cát", "đại cát"})
     hung_tinh_count = sum(1 for c in tinh.values() if c.get("cat_hung") in {"hung", "đại hung"})
+    hai_tam_ky_cungs = [ins["cung"] for ins in insights if ins["id"].startswith("hai_tam_ky_")]
+    tri_phu_cung = next((ins["cung"] for ins in insights if ins["id"] == "tri_phu_cung"), "—")
+    cach_cuc_str = ", ".join(sorted({cc.get("name", "?") for cc in state.get("cach_cuc_detected", [])})) or "chưa có cách cục đơn giản"
     insights.append({
         "id": "fingerprint_summary",
-        "title": "🧬 Fingerprint lá số anh — tổng kết cấu trúc",
+        "title": "🧬 Dấu vân tay cấu trúc bàn Kỳ Môn đang xem",
         "cung": "(tổng thể)",
         "category": "structural",
         "dam_lien_quote": (
-            "Mỗi lá số KMDG = 1 'dấu vân tay' năng lượng độc nhất. Trong KMDG truyền "
-            "thống, 4320 bố cục lý thuyết → 1080 thực dụng → 72 canon → 18 cục Địa "
-            "Bàn (Đàm Liên Chương II). Mỗi người sinh có 1 trong ~4320 'snapshot' — "
-            "đọc đồng dạng = quan-sát fingerprint này."
+            "Mỗi bàn Kỳ Môn phản chiếu một tổ hợp riêng của môn, tinh, thần và "
+            "cách cục theo 9 cung Lạc Thư (Đàm Liên Chương II). Đọc đồng dạng dựa "
+            "trên chính cấu trúc bàn này."
         ),
         "elements": [
-            ("Tỉ lệ Môn", f"{cat_mon_count} cát / {hung_mon_count} hung (canonical: 3 cát / 5 hung)"),
-            ("Tỉ lệ Tinh", f"{cat_tinh_count} cát / {hung_tinh_count} hung (canonical: 5 cát / 4 hung)"),
-            ("Tỉ lệ Thần", f"{cat_than_count} cát / {hung_than_count} hung (canonical: 5 cát / 3 hung)"),
-            ("Cách cục detected", ", ".join({cc.get("name", "?") for cc in state.get("cach_cuc_detected", [])}) or "(none)"),
-            ("Tam Kỳ hội tụ", "Cấn (Đông Bắc) — Bính + Ất trùng cung"),
-            ("Tổng paradigm CỐT", "Trục Cấn-Khôn cát + trục Khảm-Càn cảnh báo"),
+            ("Tỉ lệ Môn", f"{cat_mon_count} cát / {hung_mon_count} hung"),
+            ("Tỉ lệ Tinh", f"{cat_tinh_count} cát / {hung_tinh_count} hung"),
+            ("Tỉ lệ Thần", f"{cat_than_count} cát / {hung_than_count} hung"),
+            ("Cách cục phát hiện", cach_cuc_str),
+            ("Cung có Trị Phù", tri_phu_cung),
+            ("Cung hội 2 Tam Kỳ", ", ".join(hai_tam_ky_cungs) if hai_tam_ky_cungs else "không có"),
+            ("Trục cát / trục cần lưu ý", f"{best_axis} / {weak_axis}"),
         ],
         "paradigm": (
-            "Fingerprint anh có 3 trục năng lượng chính:\n"
-            "1. TỎA SÁNG: Cấn (2 Tam Kỳ + Khai) → Ly (Nhật Kỳ + Cửu Thiên)\n"
-            "2. CỨU CẤP: Khôn (Trị Phù) → Trung (Quý-Quý nội tâm)\n"
-            "3. CẢNH BÁO: Khảm (Hình Cách) + Càn (Tử + Anh) = 2 cung HUNG đối nhau"
+            f"Trục nổi trội nhất của bàn này là {best_axis}; trục cần lưu ý nhất là {weak_axis}. "
+            f"Trị Phù trú tại {tri_phu_cung}. Số cách cục ghi nhận: {cach_cuc_str}."
         ),
         "life_application": (
-            "Tổng kết hành động:\n"
-            "• HƯỚNG CHÍNH (luôn ưu tiên): Đông Bắc (Cấn) + Tây Nam (Khôn) + ĐÔNG\n"
-            "• HƯỚNG TRÁNH (cảnh báo): Bắc (Khảm) + Tây Bắc (Càn)\n"
-            "• THỰC HÀNH TRỤC: ngồi face Đông sáng, cầu cứu Tây Nam khi gấp\n"
-            "• PARADIGM MANTRA: 'thì chỉ tắc chỉ' (Cấn) khi cần dừng để tỏa sáng\n"
-            "• TRỤC TINH THẦN: Trung cung Quý-Quý = meditation/silence hàng ngày"
+            f"Khi tra cứu bàn này, ưu tiên đọc kỹ cung Trị Phù ({tri_phu_cung}) và trục {best_axis}, "
+            f"đồng thời kiểm soát rủi ro đối với các yếu tố bất lợi ở trục {weak_axis}."
         ),
     })
 

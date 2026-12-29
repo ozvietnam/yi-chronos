@@ -704,10 +704,44 @@ def test_detect_cach_cuc_returns_list():
     assert isinstance(result, list)
     assert result == []
 
-    # Phi Điểu Trật Huyệt case: Thiên Bính + Địa Mậu (Lục Giáp ẩn)
+    # Phi Điểu Trật Huyệt case: Thiên Bính + Địa Mậu (Giáp Tý ẩn)
     result = detect_cach_cuc({"離": "丙"}, {"離": "戊"})
     names = [cc["name"] for cc in result]
     assert "Phi Điểu Trật Huyệt" in names
+
+    # Hồi quy P0 #190 (KM2): 5 Lục Nghi còn lại KHÔNG phải Phi Điểu Trật Huyệt
+    for wrong_dia in ("己", "庚", "辛", "壬", "癸"):
+        bad = detect_cach_cuc({"離": "丙"}, {"離": wrong_dia})
+        assert "Phi Điểu Trật Huyệt" not in [cc["name"] for cc in bad], wrong_dia
+
+
+def test_personal_reading_no_founder_1988_leak():
+    """Hồi quy P0 #190 (KM2): người sinh ngày khác KHÔNG bị rò rỉ dữ liệu mẫu 1988."""
+    import json
+    from engine.ky_mon import cast, interpret_personal_chart
+
+    forbidden = (
+        "1988", "Thiên Đồng", "Vũ Khúc", "Dụng Mộc", "Hỷ Thủy", "Kỵ Kim",
+        "Hạ Chí ~6/22", "Dương Cục 9 = đỉnh cuối", "Lục Hợp + Thiên Cầm ở Khảm",
+    )
+    for y, m, d, hh, mm in ((1995, 11, 20, 9, 15), (2001, 1, 10, 14, 0), (1979, 8, 18, 6, 40)):
+        state = cast(y, m, d, hh, mm)
+        insights = interpret_personal_chart(state)
+        ids = {ins["id"] for ins in insights}
+        assert "cross_ref_tu_vi" not in ids
+        assert "cross_ref_bat_tu" not in ids
+        assert "cross_ref_kinh_dich" not in ids
+        assert "dai_van_cycle" in ids
+        dv = next(ins for ins in insights if ins["id"] == "dai_van_cycle")
+        assert str(y) in dv["dam_lien_quote"]
+        blob = json.dumps(insights, ensure_ascii=False)
+        for token in forbidden:
+            assert token not in blob, f"Rò rỉ '{token}' ở ngày sinh {y}-{m:02d}-{d:02d}"
+
+    # Không có năm sinh trong state thì bỏ qua dai_van_cycle (không bịa 1988)
+    no_input_state = cast(1995, 11, 20, 9, 15)
+    no_input_state.pop("input", None)
+    assert "dai_van_cycle" not in {ins["id"] for ins in interpret_personal_chart(no_input_state)}
 
 
 def test_theo_3_tranh_5_rule():
