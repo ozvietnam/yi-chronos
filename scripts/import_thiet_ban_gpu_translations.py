@@ -73,6 +73,8 @@ def translate_batch_with_9router(
     out_jsonl: Path,
     model: str = DEFAULT_MODEL,
     limit: int = 120,
+    offset: int = 0,
+    resume: bool = False,
     timeout_sec: float = 30.0,
     max_tokens: int = 140,
     retries: int = 2,
@@ -83,80 +85,103 @@ def translate_batch_with_9router(
 
     base_url, api_key = load_9router_config()
     lines = [ln for ln in batch_jsonl.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    if offset > 0:
+        lines = lines[offset:]
     if limit > 0:
         lines = lines[:limit]
 
     out_jsonl.parent.mkdir(parents=True, exist_ok=True)
+    seen_vids: set[int] = set()
+    if resume and out_jsonl.exists():
+        for prev_ln in out_jsonl.read_text(encoding="utf-8").splitlines():
+            if not prev_ln.strip():
+                continue
+            try:
+                prev_rec = json.loads(prev_ln)
+                if isinstance(prev_rec, dict) and isinstance(prev_rec.get("verse_id"), int) and not isinstance(prev_rec.get("verse_id"), bool):
+                    seen_vids.add(prev_rec["verse_id"])
+            except json.JSONDecodeError:
+                continue
+
     ok_count = 0
+    skipped_resume = 0
     reject_counts: dict[str, int] = {}
     error_count = 0
     total_ms = 0
-    written: list[dict[str, Any]] = []
+    samples: list[dict[str, Any]] = []
 
-    for idx, ln in enumerate(lines, 1):
-        if idx == 1 or idx % 30 == 0:
-            print(f"[translate] {idx}/{len(lines)} (valid={ok_count} err={error_count})", flush=True)
-        rec = json.loads(ln)
-        zh = str(rec.get("zh") or "").strip()
-        if _CAMPBELL_RE.search(json.dumps(rec, ensure_ascii=False)):
-            reject_counts["campbell_1931_blocked"] = reject_counts.get("campbell_1931_blocked", 0) + 1
-            continue
-        vi_out = ""
-        elapsed_ms = 0
-        succeeded = False
-        for attempt in range(max(0, int(retries)) + 1):
-            try:
-                vi_out, elapsed_ms = call_9router_chat(
-                    base_url=base_url,
-                    api_key=api_key,
-                    model=model,
-                    system_prompt=TRANSLATE_SYSTEM_PROMPT,
-                    user_prompt=zh,
-                    max_tokens=max_tokens,
-                    timeout_sec=timeout_sec,
-                )
-                succeeded = True
-                break
-            except Exception:
-                if attempt < retries:
-                    time.sleep(min(2.0, 0.35 * (2 ** attempt)))
-        if not succeeded:
-            error_count += 1
-            continue
-        total_ms += elapsed_ms
-        if throttle_sec > 0:
-            time.sleep(throttle_sec)
+    mode = "a" if (resume and out_jsonl.exists()) else "w"
+    with out_jsonl.open(mode, encoding="utf-8") as fh:
+        for idx, ln in enumerate(lines, 1):
+            if idx == 1 or idx % 30 == 0:
+                print(f"[translate] {idx}/{len(lines)} (valid={ok_count} skip={skipped_resume} err={error_count})", flush=True)
+            rec = json.loads(ln)
+            vid = rec.get("verse_id")
+            if resume and isinstance(vid, int) and not isinstance(vid, bool) and vid in seen_vids:
+                skipped_resume += 1
+                continue
+            zh = str(rec.get("zh") or "").strip()
+            if _CAMPBELL_RE.search(json.dumps(rec, ensure_ascii=False)):
+                reject_counts["campbell_1931_blocked"] = reject_counts.get("campbell_1931_blocked", 0) + 1
+                continue
+            vi_out = ""
+            elapsed_ms = 0
+            succeeded = False
+            for attempt in range(max(0, int(retries)) + 1):
+                try:
+                    vi_out, elapsed_ms = call_9router_chat(
+                        base_url=base_url,
+                        api_key=api_key,
+                        model=model,
+                        system_prompt=TRANSLATE_SYSTEM_PROMPT,
+                        user_prompt=zh,
+                        max_tokens=max_tokens,
+                        timeout_sec=timeout_sec,
+                    )
+                    succeeded = True
+                    break
+                except Exception:
+                    if attempt < retries:
+                        time.sleep(min(2.0, 0.35 * (2 ** attempt)))
+            if not succeeded:
+                error_count += 1
+                continue
+            total_ms += elapsed_ms
+            if throttle_sec > 0:
+                time.sleep(throttle_sec)
 
-        valid, vi_clean, reason = validate_translation_text(vi_out, zh)
-        if not valid:
-            reject_counts[reason] = reject_counts.get(reason, 0) + 1
-            continue
+            valid, vi_clean, reason = validate_translation_text(vi_out, zh)
+            if not valid:
+                reject_counts[reason] = reject_counts.get(reason, 0) + 1
+                continue
 
-        rec_out = {
-            **rec,
-            "vi": vi_clean,
-            "translation_model": model,
-            "translation_tag": f"gpu-0d-verified:{model}:{date.today().isoformat()}",
-            "elapsed_ms": elapsed_ms,
-        }
-        written.append(rec_out)
-        ok_count += 1
-
-    with out_jsonl.open("w", encoding="utf-8") as fh:
-        for row in written:
-            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+            rec_out = {
+                **rec,
+                "vi": vi_clean,
+                "translation_model": model,
+                "translation_tag": f"gpu-0d-verified:{model}:{date.today().isoformat()}",
+                "elapsed_ms": elapsed_ms,
+            }
+            fh.write(json.dumps(rec_out, ensure_ascii=False) + "\n")
+            fh.flush()
+            if len(samples) < 5:
+                samples.append({"seq_no": rec_out["seq_no"], "zh": rec_out["zh"], "vi": rec_out["vi"]})
+            if isinstance(vid, int) and not isinstance(vid, bool):
+                seen_vids.add(vid)
+            ok_count += 1
 
     return {
         "batch_in": str(batch_jsonl),
         "out_jsonl": str(out_jsonl),
         "model": model,
         "attempted": len(lines),
+        "skipped_resume": skipped_resume,
         "translated_valid": ok_count,
         "rejected": reject_counts,
         "errors": error_count,
         "total_elapsed_ms": total_ms,
         "avg_ms": round(total_ms / ok_count, 1) if ok_count else 0.0,
-        "samples": [{"seq_no": r["seq_no"], "zh": r["zh"], "vi": r["vi"]} for r in written[:5]],
+        "samples": samples,
     }
 
 
@@ -297,6 +322,10 @@ def main() -> int:
     parser.add_argument("--corpus", type=str, default=DEFAULT_CORPUS)
     parser.add_argument("--model", type=str, default=DEFAULT_MODEL)
     parser.add_argument("--limit", type=int, default=120)
+    parser.add_argument("--offset", type=int, default=0)
+    parser.add_argument("--retries", type=int, default=2)
+    parser.add_argument("--throttle-sec", type=float, default=0.15)
+    parser.add_argument("--resume", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
@@ -311,6 +340,10 @@ def main() -> int:
             out_jsonl=args.out_jsonl,
             model=args.model,
             limit=args.limit,
+            offset=args.offset,
+            resume=args.resume,
+            retries=args.retries,
+            throttle_sec=args.throttle_sec,
         )
         result["translate"] = t_rep
         in_path = args.out_jsonl

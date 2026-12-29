@@ -30,7 +30,7 @@ def test_unified_catalog_loads_w04_and_deduplicates_deterministically(tmp_path: 
         {"book_id": "tv-ocr", "title_vi": "Tử Vi Toàn Thư", "hanzi_title": "紫微斗數全書", "extractor": "ocr+gemma", "chars": 1000},
         {"book_id": "tv-clean", "title_vi": "Tử Vi Toàn Thư", "hanzi_title": "紫微斗數全書", "extractor": "lop_chu", "chars": 8000},
         {"book_id": "bt-dup-1", "title_vi": "Tứ Trụ", "source_pdf": "books/tu-tru.pdf", "extractor": "markitdown", "chars": 5000},
-        {"book_id": "bt-dup-2", "title_vi": "Tứ Trụ Bản Cũ", "source_pdf": "books/tu-tru.pdf", "extractor": "markitdown", "chars": 3000},
+        {"book_id": "bt-dup-2", "title_vi": "Tứ Trụ Bản Cũ", "canonical_slug": "tu-tru-cu", "source_pdf": "books/tu-tru.pdf", "extractor": "markitdown", "chars": 3000},
         {"book_id": "mh-unique", "title_vi": "Mai Hoa", "extractor": "markitdown", "chars": 2000},
     ]
     res = unified_catalog.deduplicate_book_catalog(sample_books)

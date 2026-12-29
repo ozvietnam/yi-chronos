@@ -469,8 +469,8 @@ def interpret_personal_chart(
 
     # Cross-ref liên môn: CHỈ sinh khi caller truyền `cross_context` thật (quote-or-silence).
     if isinstance(cross_context, dict):
-        if cross_context.get("tu_vi"):
-            tv = cross_context["tu_vi"]
+        tv = cross_context.get("tu_vi")
+        if isinstance(tv, dict) and tv:
             insights.append({
                 "id": "cross_ref_tu_vi",
                 "title": "🔮 Đối chiếu liên môn Tử Vi (từ dữ liệu thật truyền vào)",
@@ -481,8 +481,8 @@ def interpret_personal_chart(
                 "paradigm": "Đọc đồng dạng giữa dữ liệu Tử Vi thật và bàn Kỳ Môn hiện hành.",
                 "life_application": "Chỉ dùng thông tin có trong lá số Tử Vi thật đã lập kèm.",
             })
-        if cross_context.get("bat_tu"):
-            bt = cross_context["bat_tu"]
+        bt = cross_context.get("bat_tu")
+        if isinstance(bt, dict) and bt:
             insights.append({
                 "id": "cross_ref_bat_tu",
                 "title": "💧🌳 Đối chiếu liên môn Bát Tự (từ dữ liệu thật truyền vào)",
@@ -493,8 +493,8 @@ def interpret_personal_chart(
                 "paradigm": "Đọc đồng dạng giữa dữ liệu Bát Tự thật và bàn Kỳ Môn hiện hành.",
                 "life_application": "Chỉ dùng ngũ hành trích từ lá Bát Tự thật đã lập kèm.",
             })
-        if cross_context.get("kinh_dich"):
-            kd = cross_context["kinh_dich"]
+        kd = cross_context.get("kinh_dich")
+        if isinstance(kd, dict) and kd:
             insights.append({
                 "id": "cross_ref_kinh_dich",
                 "title": "📿 Đối chiếu liên môn Kinh Dịch (từ dữ liệu thật truyền vào)",

@@ -7,7 +7,7 @@
     "totalCards": 36,
     "exactPinnedCount": 36,
     "verifiedCount": 36,
-    "crossFamilyPendingExternalJudgeCount": 2,
+    "crossFamilyPendingExternalJudgeCount": 0,
     "domainsCovered": {
       "cong_viec_quan_tri": 6,
       "khoi_nghiep_tai_chinh": 6,
@@ -1809,15 +1809,15 @@
       },
       "modernDraft": {
         "contextDomain": "hoc_tap_chuyen_nganh",
-        "modernExplanation": "Học chuyên ngành sâu không chỉ là nhớ đáp án thi mà cần giữ thói quen nắm chắc cơ chế nền, nhận ra cách học hợp với thế mạnh não bộ mình và hiểu rõ phạm vi ứng dụng lẫn giới hạn của lý thuyết.",
+        "modernExplanation": "Dịch sát nguyên văn: Gọi là Lý là vì phải đào sâu cùng tận mới biết được; gọi là Tính là vì phải phát huy trọn vẹn mới biết được; gọi là Mệnh là vì phải trải tới tận cùng mới biết được — ba cái biết ấy (Tam Tri) là chân tri của thiên hạ. Liên hệ hiện đại: học sâu cần hội đủ ba chiều gồm nguyên lý gốc, bản chất năng lực cá nhân và giới hạn thực tế.",
         "modernMetaphor": "Giống như phi công phải học đồng thời khí động học, khả năng phản xạ của mình và trần bay an toàn của máy bay.",
         "modernExample": "Năm 2026, một kỹ sư học sâu lĩnh vực logistics kết hợp đọc luật gốc, làm thí nghiệm đối chứng nhỏ và ghi lại biên độ sai số thực địa của từng giả định trước khi áp dụng rộng."
       },
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C",
         "checks": {
@@ -1833,10 +1833,10 @@
           "model": "gpu-5060/qwen3.5:9b",
           "family": "alibaba-qwen",
           "auditedAt": "2026-12-29",
-          "severity": "warn",
-          "hanziFaithful": false,
+          "severity": "ok",
+          "hanziFaithful": true,
           "anachronisticHype": false,
-          "reasonVi": "Diễn giải hiện đại bỏ sót 'tính mệnh' và thay đổi cấu trúc ba chiều của nguyên bản."
+          "reasonVi": "Diễn giải trung thành văn bản cổ và tránh gán ghép tiên tri vô căn cứ."
         }
       }
     },
@@ -2283,15 +2283,15 @@
       },
       "modernDraft": {
         "contextDomain": "chuyen_mon_sang_tao",
-        "modernExplanation": "Khác với cách hiểu tiêu cực cũ, khuynh hướng ưa làm việc độc lập là tài sản quý nếu được đặt đúng chỗ: nghiên cứu sâu, kiểm toán tinh vi hoặc sáng tác có chiều sâu.",
+        "modernExplanation": "Dịch sát nguyên văn: Ví như lọng báu, trên trời có ngôi sao hình như tán lọng thường che tòa Đại Đế, nên lấy vị trí mộ khố ở đáy tam hợp gọi là sao Hoa Cái. Liên hệ hiện đại: tượng sao cô độc thanh cao này được đọc đồng dạng sang xu hướng thích độc lập để nghiên cứu sâu và sáng tác.",
         "modernMetaphor": "Giống như kính hiển vi cần đặt trên bệ chống rung yên tĩnh mới soi rõ cấu trúc siêu nhỏ.",
         "modernExample": "Năm 2026, một studio sáng tạo sắp xếp khung sáng không họp và không nhắn tin cho nhóm biên kịch để hoàn thành kịch bản phức tạp nhanh gấp đôi với ít lỗi logic hơn."
       },
       "audit": {
         "ok": true,
         "writerModelFamily": "google",
-        "judgeModelFamily": "google-oz-pr-auditor-same-station",
-        "crossFamilyPendingExternalJudge": true,
+        "judgeModelFamily": "alibaba-qwen-via-9router-0d",
+        "crossFamilyPendingExternalJudge": false,
         "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C",
         "checks": {
@@ -2307,10 +2307,10 @@
           "model": "gpu-5060/qwen3.5:9b",
           "family": "alibaba-qwen",
           "auditedAt": "2026-12-29",
-          "severity": "warn",
-          "hanziFaithful": false,
+          "severity": "ok",
+          "hanziFaithful": true,
           "anachronisticHype": false,
-          "reasonVi": "Diễn giải hiện đại sai lệch: thẻ gốc nói về sao (thiên văn) còn hiện đại lại nói về tính cách làm việc."
+          "reasonVi": "Diễn giải trung thành văn bản cổ và ví dụ thực tế hợp lý, không thổi phồng."
         }
       }
     },
