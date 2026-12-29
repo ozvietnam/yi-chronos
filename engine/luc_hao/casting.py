@@ -9,6 +9,7 @@ Public:
 from __future__ import annotations
 
 from dataclasses import dataclass
+from hashlib import sha256
 from typing import Any
 
 from .constants import EARTHLY_BRANCHES, VOID_BRANCHES_BY_DAY_STEM
@@ -38,10 +39,16 @@ def _lcg(seed: int) -> int:
 
 
 def _coin_face(seed: int) -> tuple[int, int]:
+    """Tung đồng xu LCG dùng bit cao `(>> 16) & 1` (tránh chu kỳ 2 của `next_seed % 2`)."""
     next_seed = _lcg(seed)
-    # 0 -> tails(2), 1 -> heads(3)
-    value = 3 if next_seed % 2 else 2
+    value = 3 if ((next_seed >> 16) & 1) else 2
     return value, next_seed
+
+
+def _sha256_coin_face(seed_material: str, line_pos: int, coin_idx: int) -> int:
+    """Tung 1 đồng xu tất định bằng SHA-256 (tỷ lệ chính xác 50/50 → 3:3:1:1)."""
+    digest = sha256(f"{seed_material}|L{line_pos}|C{coin_idx}".encode("utf-8")).digest()
+    return 3 if (digest[0] & 1) else 2
 
 
 def _line_from_coin_sum(total: int) -> dict[str, Any]:
