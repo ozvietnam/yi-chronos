@@ -74,7 +74,7 @@ def _try_read_precomputed_cache(
     tz_info: ZoneInfo,
 ) -> Optional[dict[str, Any]]:
     """Trả ngay bản đã lưu sẵn đạt `4L_PASS` (<15ms) nếu đúng chủ sở hữu và khớp 9 trường `input_digest`."""
-    if not uid.isdigit():
+    if not (uid.isascii() and uid.isdigit()):
         return None
     if (req.query_topic or "").strip() or req.facing_deg is not None or req.nhan_tuong_profile:
         return None
@@ -97,40 +97,53 @@ def _try_read_precomputed_cache(
     tz_norm = req.timezone.strip()
     bp_raw = (req.birth_province or "").strip()
     bp_hash = hashlib.sha256(bp_raw.encode("utf-8")).hexdigest()[:12] if bp_raw else ""
+    canon_gender = "nữ" if gender_norm in ("nữ", "nu", "female", "f") else "nam"
     zi_conv = req.zi_convention
     resolved_zi = ("early" if _default_early_zi() else "late") if zi_conv == "auto" else zi_conv
     as_of_raw = (req.as_of_datetime_local or "").strip()
     if as_of_raw:
-        as_of_date = as_of_raw.replace(" ", "T")[:10]
+        as_of_norm = as_of_raw.replace(" ", "T")
+        if as_of_norm.endswith("Z") or ("+" in as_of_norm[10:]) or ("-" in as_of_norm[10:]):
+            try:
+                as_of_date = datetime.fromisoformat(as_of_norm.replace("Z", "+00:00")).astimezone(tz_info).date().isoformat()
+            except ValueError:
+                as_of_date = as_of_norm[:10]
+        else:
+            as_of_date = as_of_norm[:10]
     else:
         as_of_date = datetime.now(tz_info).date().isoformat()
     expected_digest = hashlib.sha256(
-        f"{uid_int}|{pk}|{birth_norm}|{tz_norm}|{bp_hash}|{gender_norm}|{zi_conv}|{resolved_zi}|{as_of_date}".encode("utf-8")
+        f"{uid_int}|{pk}|{birth_norm}|{tz_norm}|{bp_hash}|{canon_gender}|{zi_conv}|{resolved_zi}|{as_of_date}".encode("utf-8")
     ).hexdigest()[:16]
 
     try:
         con = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)
         try:
             row = con.execute(
-                "SELECT user_id, file_dir, notes FROM user_publications "
+                "SELECT user_id, notes FROM user_publications "
                 "WHERE user_id=? AND person_key=? AND pub_type=? AND status='active'",
                 (uid_int, pk, _PRECOMPUTED_PUB_TYPE),
             ).fetchone()
         finally:
             con.close()
-        if not row or int(row[0]) != uid_int or row[2] != "4L_PASS":
+        if not row or isinstance(row[0], bool) or int(row[0]) != uid_int or row[1] != "4L_PASS":
             return None
         pub_root_resolved = pub_root.resolve()
         target_dir = (pub_root_resolved / f"u{uid_int}" / pk / _PRECOMPUTED_PUB_TYPE).resolve()
         if not target_dir.is_relative_to(pub_root_resolved):
             return None
-        meta_path = target_dir / "meta.json"
-        data_path = target_dir / "data.json"
+        meta_path = (target_dir / "meta.json").resolve()
+        data_path = (target_dir / "data.json").resolve()
+        if not meta_path.is_relative_to(pub_root_resolved) or not data_path.is_relative_to(pub_root_resolved):
+            return None
         if not meta_path.is_file() or not data_path.is_file():
             return None
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        raw_meta_uid = meta.get("user_id")
         if (
-            int(meta.get("user_id", -1)) != uid_int
+            isinstance(raw_meta_uid, bool)
+            or not isinstance(raw_meta_uid, (int, str))
+            or int(raw_meta_uid) != uid_int
             or meta.get("person_key") != pk
             or meta.get("engine_used") != _PRECOMPUTED_PUB_TYPE
             or meta.get("critique_verdict") != "4L_PASS"

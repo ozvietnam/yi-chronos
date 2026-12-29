@@ -451,7 +451,7 @@ def test_kill_switch_default_off_and_precomputed_cache_fast_path(tmp_path, monke
     )
     (target_dir / "data.json").write_text(json.dumps(cached_payload), encoding="utf-8")
 
-    # Đúng chủ sở hữu + khớp 9 trường -> trả cache ngay (<15ms trên bản ấm)
+    # Đúng chủ sở hữu + khớp 9 trường (kể cả gender="male" -> chuẩn "nam") -> trả cache ngay (<15ms)
     r_hit = client.post(
         "/api/cross-paradigm/trang-hoi-tu",
         headers={"X-API-Key": "test-sync-key-123", "X-User-Id": "7"},
@@ -460,7 +460,7 @@ def test_kill_switch_default_off_and_precomputed_cache_fast_path(tmp_path, monke
             "birth_datetime_local": birth_dt,
             "timezone": tz,
             "birth_province": bp,
-            "gender": gender,
+            "gender": "male",
             "zi_convention": zi_c,
             "as_of_datetime_local": _AS_OF_ISO,
         },
@@ -468,6 +468,54 @@ def test_kill_switch_default_off_and_precomputed_cache_fast_path(tmp_path, monke
     assert r_hit.status_code == 200
     assert r_hit.json()["from_precomputed_cache"] is True
     assert r_hit.json()["sentinel_cached"] is True
+
+    # Chặn symlink escape & JSON boolean user_id=true
+    outside = tmp_path / "outside.json"
+    outside.write_text(json.dumps(cached_payload), encoding="utf-8")
+    data_link = target_dir / "data.json"
+    data_link.unlink()
+    data_link.symlink_to(outside)
+    r_sym = client.post(
+        "/api/cross-paradigm/trang-hoi-tu",
+        headers={"X-API-Key": "test-sync-key-123", "X-User-Id": "7"},
+        json={
+            "person_key": "self",
+            "birth_datetime_local": birth_dt,
+            "timezone": tz,
+            "birth_province": bp,
+            "gender": "nam",
+            "zi_convention": zi_c,
+            "as_of_datetime_local": _AS_OF_ISO,
+        },
+    )
+    assert r_sym.status_code == 200 and r_sym.json()["from_precomputed_cache"] is False
+    data_link.unlink()
+    data_link.write_text(json.dumps(cached_payload), encoding="utf-8")
+
+    (target_dir / "meta.json").write_text(
+        json.dumps({
+            "user_id": True,
+            "person_key": "self",
+            "engine_used": "trang_hoi_tu_v2",
+            "critique_verdict": "4L_PASS",
+            "input_digest": digest,
+        }),
+        encoding="utf-8",
+    )
+    r_bool = client.post(
+        "/api/cross-paradigm/trang-hoi-tu",
+        headers={"X-API-Key": "test-sync-key-123", "X-User-Id": "7"},
+        json={
+            "person_key": "self",
+            "birth_datetime_local": birth_dt,
+            "timezone": tz,
+            "birth_province": bp,
+            "gender": "nam",
+            "zi_convention": zi_c,
+            "as_of_datetime_local": _AS_OF_ISO,
+        },
+    )
+    assert r_bool.status_code == 200 and r_bool.json()["from_precomputed_cache"] is False
 
     # User khác (8) hoặc có query_topic -> KHÔNG dùng cache của user 7
     r_other = client.post(
