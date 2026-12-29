@@ -125,19 +125,73 @@ def chu_cua_sao(sao: list[str], cung_ma: str | None = None) -> list[str]:
     return ra
 
 
+_HOA_SAO_TEN = r"(?:" + "|".join(sorted([*cau_sach._CHINH_TINH_VN, "Văn Xương", "Văn Khúc", "Tả Phù", "Hữu Bật"], key=len, reverse=True)) + r")"
+_HOA_SAO_RE = re.compile(_HOA_SAO_TEN)
+_HOA_TEN = r"([Ll]ộc|[Qq]uyền|[Kk]hoa|[Kk][ỵị])"
+_HOA_KHONG_PHAI_CUA_SAO = re.compile(r"(?<!\w)(?:tứ|gặp|hội|kèm|xung|không|chưa|chẳng|nhờ|bất kể|đồng cung|cùng cung)(?!\w)", re.I)
+_HOA_TRONG_NGOAC = re.compile(rf"({_HOA_SAO_TEN})\s*\(([^()\n]*)\)")
+_HOA_NGOAC_SAO_TU = re.compile(rf"(?:tự\s+)?hóa\s+{_HOA_TEN}\s*\(\s*({_HOA_SAO_TEN})\s*\)", re.I)
+_HOA_DAU_BANG = re.compile(rf"(?<!\w)[Hh]óa\s+{_HOA_TEN}\s*[:=]\s*({_HOA_SAO_TEN})(?!\w)")
+_HOA_NGOAC_SAO_MUI_TEN = re.compile(rf"(?:^|(?<!\w)[-•*])\s*(Lộc|Quyền|Khoa|K[ỵị])\s*\(\s*({_HOA_SAO_TEN})\s*\)\s*(?:→|->|$)")
+_HOA_DONG_TANG = re.compile(
+    rf"^\s*[-•*]?\s*(?:[^:\n]*?:\s*)?(?:sao\s+)?({_HOA_SAO_TEN})\s+"
+    rf"(?:(?:ở|tại)\s+cung\s+[^:(\n—–]+?(?:\s*\(([^()\n]*)\))?|\(cung\s+[^()\n]*?\))\s*[:—–-]\s*([^\n.]*)",
+    re.I,
+)
+_HOA_TANG_VE = re.compile(
+    rf"^\s*(?:(?:năm\s+sinh|nguyên\s+cục|đại\s+vận|lưu\s+niên|lưu\s+nguyệt|lưu\s+nhật|lưu\s+tuần|tầng\s+[\w\s]+?)\s+)?[Hh]óa\s+{_HOA_TEN}\s*$",
+    re.I,
+)
+_HOA_LE = re.compile(rf"(?<!\w)[Hh]óa\s+{_HOA_TEN}(?!\w)")
+
+
+def _chuan_hoa(hoa: str) -> str:
+    h = hoa.lower()
+    return "kỵ" if h.startswith("k") and h != "khoa" else h
+
+
+def _cac_cap_hoa(nguon: str) -> set[tuple[str, str]]:
+    """Rút đúng các cặp (sao, hóa) ghi tường minh trong `nguon`, không ghép bừa theo dòng (tránh 'Quan Lộc', 'Lộc Tồn' hay sao khác cùng dòng)."""
+    cap: set[tuple[str, str]] = set()
+    for m in cau_sach._SAO_HOA.finditer(nguon):
+        cap.add((m.group(1).lower(), _chuan_hoa(m.group(2))))
+    for m in _HOA_TRONG_NGOAC.finditer(nguon):
+        sao = m.group(1).lower()
+        for ve in re.split(r"[;,]", m.group(2)):
+            if _HOA_KHONG_PHAI_CUA_SAO.search(ve) or _HOA_SAO_RE.search(ve):
+                continue
+            for mh in _HOA_LE.finditer(ve):
+                cap.add((sao, _chuan_hoa(mh.group(1))))
+    for m in _HOA_NGOAC_SAO_TU.finditer(nguon):
+        cap.add((m.group(2).lower(), _chuan_hoa(m.group(1))))
+    for m in _HOA_DAU_BANG.finditer(nguon):
+        truoc = nguon[max(0, m.start() - 20):m.start()]
+        if re.search(rf"{_HOA_SAO_TEN}\s*$", truoc):
+            continue
+        cap.add((m.group(2).lower(), _chuan_hoa(m.group(1))))
+    for dong in nguon.split("\n"):
+        if m := _HOA_NGOAC_SAO_MUI_TEN.search(dong):
+            cap.add((m.group(2).lower(), _chuan_hoa(m.group(1))))
+        if m := _HOA_DONG_TANG.match(dong):
+            ngoac_cung = m.group(2) or ""
+            if _HOA_SAO_RE.search(ngoac_cung):
+                continue
+            sao_dau = m.group(1).lower()
+            for ve in re.split(r"[,+;]", m.group(3)):
+                if mv := _HOA_TANG_VE.match(ve):
+                    cap.add((sao_dau, _chuan_hoa(mv.group(1))))
+    return cap
+
+
 def bo_hoa_la(van: str, nguon: str) -> str:
-    """Bỏ câu gán bốn Hóa sai: "Thái Dương hóa Lộc" chỉ giữ khi dữ liệu có một dòng ghi đúng sao ấy với đúng Hóa ấy.
+    """Bỏ câu gán bốn Hóa sai: "Thái Dương hóa Lộc" chỉ giữ khi dữ liệu ghi tường minh đúng sao ấy với đúng Hóa ấy.
 
     Máy viết hay lấy Hóa của năm sinh gán cho năm đang xem (bài thử 23/12: "Năm Bính Ngọ… Thái Dương hóa Lộc", đúng là Thiên Đồng).
     """
-    dong = [d.lower() for d in nguon.split("\n")]
-
-    def co(sao: str, hoa: str) -> bool:
-        h = re.compile(rf"(?<!\w){'k[ỵị]' if hoa.lower().startswith('k') and hoa.lower() != 'khoa' else re.escape(hoa.lower())}(?!\w)")
-        return any(sao.lower() in d and h.search(d) for d in dong)
+    cap = _cac_cap_hoa(nguon)
     ra = []
     for d in van.split("\n"):
-        giu = "".join(c for c in cau_sach._tach_cau(d) if all(co(m.group(1), m.group(2)) for m in cau_sach._SAO_HOA.finditer(c)))
+        giu = "".join(c for c in cau_sach._tach_cau(d) if all((m.group(1).lower(), _chuan_hoa(m.group(2))) in cap for m in cau_sach._SAO_HOA.finditer(c)))
         if giu.strip() or not d.strip():
             ra.append(giu.strip())
     return "\n".join(ra)

@@ -142,6 +142,55 @@ def _cau(van, sao="Tử Vi"):
             "atom_id": 1, "muon": False, "chinh": True, "benh_nang": False}
 
 
+def test_bo_hoa_la_khong_lot_cung_dong_va_van_giu_dung_mau():
+    # Lỗi thật 26/12 & hồi quy kiểm toán 29/12 trên 163k chuỗi DB thật
+    src = (
+        "- Nô Bộc ở Dần: Thái Dương hóa Kỵ, Cự Môn, Lộc Tồn\n"
+        "- Quan Lộc ở Sửu: Vũ Khúc hóa Khoa, Tham Lang\n"
+        "- Mệnh ở Dậu: Liêm Trinh hóa Lộc, Phá Quân hóa Quyền\n"
+        "Thiên Cơ (Miếu; năm sinh hóa Lộc, lưu niên hóa Kỵ)\n"
+        "- Thiên Đồng ở cung Tật Ách: năm sinh hóa Lộc, lưu niên hóa Kỵ.\n"
+        "- Lộc–Kỵ xung: sao Thiên Đồng (cung Phúc Đức) — Nguyên cục hóa Kỵ + Lưu niên hóa Lộc. một tầng cho Lộc.\n"
+        "cung Phúc Đức TỰ HÓA Khoa (Thái Âm)\n"
+        "- Quyền (Tả Phù) → cung Tài Bạch\n"
+        "🎯 Hóa Khoa = Thiên Lương\n"
+        # Các bẫy dữ liệu thật từng lọt ở Vòng 1:
+        "- Thiên Cơ: Thiên Cơ ở cung Phụ Mẫu (cha mẹ): nếu lạc hãm gặp Hóa Kỵ hoặc tứ sát thì có hình khắc.\n"
+        "- Thái Dương ở cung Phu Thê (đồng cung Cự Môn): năm sinh hóa Lộc\n"
+        "Tử Vi (được gọi là Tứ Hóa Lộc)\n"
+        "Cự Môn (kèm Hóa Kỵ)\n"
+        "Vũ Khúc (bất kể là Văn Khúc Hóa Kị)\n"
+        "nếu đối cung Thái Âm Hóa Kỵ: Thiên Đồng ở Dậu\n"
+        "Thiên Đồng hóa Lộc nhập Thái Dương\n"
+        "kiêng kỵ (Thái Dương) | đắc lộc (Thiên Cơ) | Quan  Lộc (Thái Dương) | Tài-Lộc (Thái Dương)"
+    )
+    assert B.bo_hoa_la("Thái Dương hóa Lộc thuận lợi.", src) == ""
+    assert B.bo_hoa_la("Vũ Khúc hóa Lộc tiền về.", src) == ""
+    assert B.bo_hoa_la("Tham Lang hóa Khoa thi đỗ.", src) == ""
+    assert B.bo_hoa_la("Liêm Trinh hóa Quyền cầm quyền.", src) == ""
+    assert B.bo_hoa_la("Cự Môn hóa Lộc có tài.", src) == ""
+    assert B.bo_hoa_la("Tử Vi hóa Lộc.", src) == ""
+    assert B.bo_hoa_la("Cự Môn hóa Kỵ.", src) == ""
+    assert B.bo_hoa_la("Vũ Khúc hóa Kỵ.", src) == ""
+    # Kiểm riêng từng bẫy để không bị lẫn với cặp thật ở các dòng khác của `src`
+    assert B._cac_cap_hoa("- Thiên Cơ: Thiên Cơ ở cung Phụ Mẫu (cha mẹ): nếu lạc hãm gặp Hóa Kỵ hoặc tứ sát thì có hình khắc.") == set()
+    assert B._cac_cap_hoa("- Thái Dương ở cung Phu Thê (đồng cung Cự Môn): năm sinh hóa Lộc") == set()
+    assert B._cac_cap_hoa("nếu đối cung Thái Âm Hóa Kỵ: Thiên Đồng ở Dậu") == {("thái âm", "kỵ")}
+    assert B._cac_cap_hoa("Thiên Đồng hóa Lộc nhập Thái Dương") == {("thiên đồng", "lộc")}
+    assert B._cac_cap_hoa("kiêng kỵ (Thái Dương) | đắc lộc (Thiên Cơ) | Quan  Lộc (Thái Dương) | Tài-Lộc (Thái Dương)") == set()
+    # Đủ các mẫu hợp lệ (kể cả cặp thứ 2 trong ngoặc & trung_phung van_han.py:788)
+    assert B.bo_hoa_la("Thái Dương hóa Kỵ nên thận trọng.", src) != ""
+    assert B.bo_hoa_la("Thiên Cơ hóa Lộc linh hoạt.", src) != ""
+    assert B.bo_hoa_la("Thiên Cơ hóa Kỵ cần chậm lại.", src) != ""
+    assert B.bo_hoa_la("Thiên Đồng hóa Lộc ổn định.", src) != ""
+    assert B.bo_hoa_la("Thiên Đồng hóa Kỵ cần nghỉ.", src) != ""
+    assert B.bo_hoa_la("Thái Âm hóa Khoa dễ học.", src) != ""
+    assert B.bo_hoa_la("Tả Phù hóa Quyền được giúp.", src) != ""
+    assert B.bo_hoa_la("Thiên Lương hóa Khoa sáng rõ.", src) != ""
+    assert B.bo_hoa_la("Văn Khúc hóa Kỵ giữ lời.", src) != ""
+    assert B.bo_hoa_la("Thái Âm hóa Kỵ giữ tâm.", src) != ""
+
+
 def test_luan_cung_nguon_chi_co_cau_hop_la(monkeypatch):
     from engine.tu_vi import deep_cung as D
     from engine.tu_vi import doc_tien_trinh as T

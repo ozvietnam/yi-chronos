@@ -34,7 +34,7 @@ SCHOOL_TOPIC_KEYWORDS: dict[str, tuple[str, ...]] = {
         "tử vi", "lá số tử vi", "cung mệnh", "thân cung", "phu thê", "tài bạch",
         "quan lộc", "tật ách", "điền trạch", "phúc đức", "thiên di", "nô bộc",
         "cự môn", "hóa kỵ", "hóa lộc", "hóa quyền", "hóa khoa", "tam phương tứ chính",
-        "miếu vượng", "độ sáng sao", "tứ hóa",
+        "miếu vượng", "độ sáng của sao", "miếu địa", "vượng địa", "đắc địa", "hãm địa", "tứ hóa",
     ),
     "bat_tu": ("bát tự", "tứ trụ", "nhật chủ", "dụng thần", "kỵ thần", "nguyệt lệnh", "thực thần", "thất sát", "tòng cách", "trung hòa", "đại vận", "thập thần"),
     "luc_hao": ("lục hào", "nạp giáp", "dụng thần", "nguyên thần", "kỵ thần", "cừu thần", "thế ứng", "nguyệt kiến", "nhật thần", "tuần không", "hào động"),
@@ -44,7 +44,7 @@ SCHOOL_TOPIC_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mai_hoa": ("mai hoa", "thể dụng", "ngoại ứng", "thập ứng", "hỗ quái", "biến quái", "chân khắc"),
     "thiet_ban": ("thiết bản", "khảo khắc", "điều văn", "bát quái gia tắc", "vị và số", "càn tập"),
     "hoang_cuc": ("hoàng cực", "quan vật", "phản quan", "nguyên hội vận thế", "thịnh suy", "lịch lý"),
-    "phong_thuy": ("phong thủy", "loan đầu", "lý khí", "tàng phong", "tụ khí", "địa hình", "mặt bằng", "hình thế", "nhà ở"),
+    "phong_thuy": ("phong thủy", "loan đầu", "lý khí", "tàng phong", "tụ khí", "địa hình", "mặt bằng", "hình thế", "nhà ở", "minh đường", "hướng cửa"),
     "dong_y_van_khi": ("đông y", "vận khí", "ngũ vận", "lục khí", "tạng phủ", "tiết khí", "nhịp sinh học", "âm dương", "khí hậu mùa"),
     "nhan_tuong_hoc": ("nhân tướng", "tướng học", "tâm tướng", "tam đình", "ngũ quan", "hình khí", "thần khí", "khí sắc", "thanh âm", "ngôn hành", "băng giám", "tâm tướng thiên"),
 }

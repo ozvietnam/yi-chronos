@@ -179,10 +179,13 @@ def test_tu_vi_grounding_keyword_va_w05_100_phan_tram_kim_cuong():
     # Không có chữ Hán thô trong khối bơm LLM (ADR-0044)
     import re
     assert not re.search(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]", tv_block)
-    # Không rò sang môn khác và không kích hoạt câu hỏi đời thường chứa "độ sáng"
+    # Không rò sang môn khác và không kích hoạt câu hỏi đời thường chứa "độ sáng" / "độ sáng sao"
     assert build_strata12_grounding_block("Hóa Kỵ xung cung Phu Thê thì đọc thế nào?", "dong_y_van_khi") == ""
     assert build_strata12_grounding_block("Hóa Kỵ xung cung Phu Thê thì đọc thế nào?", "chu_dich") == ""
     assert build_strata12_grounding_block("Độ sáng màn hình máy tính làm mỏi mắt quá", "tu_vi") == ""
+    assert build_strata12_grounding_block("Độ sáng sao màn hình và ánh sáng đèn phòng làm mỏi mắt", "tu_vi") == ""
+    assert build_strata12_grounding_block("Vì sao hãm phanh gấp thế?", "tu_vi") == ""
+    assert "PHONG THỦY" in build_strata12_grounding_block("Minh đường và hướng cửa nhà này thoáng không?", "phong_thuy")
 
     # Xác nhận W05 đã thay xong anchor tạm Đông Y và 100% chuyên khảo đạt chuẩn 12 tầng Kim Cương
     monos = get_merged_monographs()
