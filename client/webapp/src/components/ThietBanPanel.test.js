@@ -144,3 +144,45 @@ it("hiển thị Bản Mệnh dạng thẻ tiếng Việt (không đổ JSON th�
   expect(host.querySelector(".tb-dv-vi")?.textContent).toBe("Tính cách sáng suốt.");
   expect(host.querySelector(".tb-raw-toggle")?.hasAttribute("open")).toBe(false);
 });
+
+it("xử lý sạch ban_menh_dieu_van=null, thẻ Cha/Mẹ Khảo Khắc và Bát Quái Gia Tắc", async () => {
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url).startsWith("/api/gio-sinh/doi-gio")) {
+      return tra({ tru: 0, can_hoi: false, lua_chon: [], khac: [], lap_la: "1988-06-05T23:30" });
+    }
+    if (String(url) === "/api/thiet-ban/stats") return tra({ total: 12009 });
+    if (String(url) === "/api/thiet-ban/lap-so") {
+      return tra({ ban_menh: { ban_menh_so: null, ban_menh_dieu_van: null, ghi_chu: "Chưa đủ mật số." } });
+    }
+    if (String(url) === "/api/thiet-ban/kao-khac") {
+      return tra({
+        nam_tru: "Mậu Thìn", que: "Khôn", ket_qua: "khớp",
+        cha: { vi: "Cha sinh năm Tý mới hợp.", dieu_van_chuan: "父命鼠年生方合。", mat_so: 9003 },
+        me: { vi: "Mẹ sinh năm Tý mới hợp.", dieu_van_chuan: "母命鼠年生方合。", mat_so: 9004 },
+      });
+    }
+    if (String(url) === "/api/thiet-ban/bat-quai-gia-tac") {
+      return tra({ quai: [{ tru: "Năm", que: "Càn", so: 1111, vi: "Điều gia tắc.", dieu_van: "原文。" }] });
+    }
+    return tra({});
+  }));
+  await mountPanel();
+  host.querySelector(".tb-run-btn").click();
+  await cho();
+  expect(host.textContent).toContain("Chưa đủ mật số.");
+  expect(host.querySelectorAll(".tb-chip").length).toBe(0);
+
+  host.querySelectorAll(".tb-tabs button")[1].click();
+  await cho();
+  host.querySelector(".tb-run-btn").click();
+  await cho();
+  expect(host.textContent).toContain("Cha sinh năm Tý mới hợp.");
+  expect(host.textContent).toContain("#9003");
+
+  host.querySelectorAll(".tb-tabs button")[2].click();
+  await cho();
+  host.querySelector(".tb-run-btn").click();
+  await cho();
+  expect(host.textContent).toContain("Điều gia tắc.");
+  expect(host.querySelector(".tb-raw-toggle")?.hasAttribute("open")).toBe(false);
+});

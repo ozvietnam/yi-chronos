@@ -221,7 +221,7 @@ watch(() => diepCount.value, () => load());
 .d-line { color: var(--read-text-dim); font-size: 0.74rem; white-space: nowrap; }
 @media (max-width: 520px) {
   .diep-head { display: flex; flex-wrap: wrap; gap: 4px 10px; }
-  .d-quai { flex-basis: 100%; }
+  .d-quai { flex-basis: 100%; order: 2; }
 }
 
 .d-detail {

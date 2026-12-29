@@ -242,9 +242,13 @@ async function runThaiAt() {
 .tt-mode-row input[type="radio"] {
   appearance: none;
   -webkit-appearance: none;
+  box-sizing: border-box;
   width: 16px;
   height: 16px;
   min-width: 16px;
+  min-height: 0;
+  padding: 0;
+  flex-shrink: 0;
   margin: 0;
   border: 1px solid var(--read-border-strong);
   border-radius: 50%;
@@ -252,6 +256,10 @@ async function runThaiAt() {
   display: inline-grid;
   place-content: center;
   cursor: pointer;
+}
+.tt-mode-row input[type="radio"]:focus-visible {
+  outline: 2px solid var(--read-han);
+  outline-offset: 2px;
 }
 .tt-mode-row input[type="radio"]:checked { border-color: var(--read-han); }
 .tt-mode-row input[type="radio"]:checked::after {

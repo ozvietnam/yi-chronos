@@ -814,9 +814,13 @@ onBeforeUnmount(stopCamera);
 .nt-shell input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
+  box-sizing: border-box;
   width: 16px;
   height: 16px;
   min-width: 16px;
+  min-height: 0;
+  padding: 0;
+  flex-shrink: 0;
   margin: 0 6px 0 0;
   border: 1px solid var(--read-border-strong, rgba(232, 190, 90, 0.44));
   border-radius: 4px;
@@ -825,6 +829,10 @@ onBeforeUnmount(stopCamera);
   display: inline-grid;
   place-content: center;
   cursor: pointer;
+}
+.nt-shell input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
 }
 .nt-shell input[type="checkbox"]:checked {
   background: var(--read-han, #e8be5a);

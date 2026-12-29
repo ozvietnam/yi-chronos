@@ -251,13 +251,13 @@ async function runSearch() {
     <div v-if="activeTab === 'lap-so' && lapSo" class="tb-result">
       <h3>Bản Mệnh Thiết Bản</h3>
       <div v-if="lapSo.ban_menh" class="tb-bm-meta">
-        <span v-if="lapSo.ban_menh.tien_thien_menh_so !== undefined" class="tb-chip">
+        <span v-if="lapSo.ban_menh.tien_thien_menh_so != null" class="tb-chip">
           Tiên thiên: <strong>{{ lapSo.ban_menh.tien_thien_menh_so }}</strong>
         </span>
         <span v-if="lapSo.ban_menh.ngu_am" class="tb-chip">
           Ngũ âm: <strong>{{ lapSo.ban_menh.ngu_am }}</strong>
         </span>
-        <span v-if="lapSo.ban_menh.ban_menh_so !== undefined" class="tb-chip">
+        <span v-if="lapSo.ban_menh.ban_menh_so != null" class="tb-chip">
           Bản mệnh số: <strong>{{ lapSo.ban_menh.ban_menh_so }}</strong>
         </span>
         <span v-if="lapSo.ban_menh.thap_nhi_tich_quai" class="tb-chip">
@@ -274,9 +274,10 @@ async function runSearch() {
             <div v-if="m.vi" class="tb-dv-vi">{{ m.vi }}</div>
             <div v-if="m.dieu_van" :class="m.vi ? 'tb-dv-orig' : 'tb-zh'">{{ m.dieu_van }}</div>
           </div>
-          <span v-if="m.so !== undefined" class="tb-dv-num">#{{ m.so }}</span>
+          <span v-if="m.so != null" class="tb-dv-num">#{{ m.so }}</span>
         </div>
       </div>
+      <p v-else-if="lapSo.ban_menh?.ghi_chu" class="tb-muted">{{ lapSo.ban_menh.ghi_chu }}</p>
       <p v-if="lapSo.ban_menh?.paradigm" class="tb-muted">{{ lapSo.ban_menh.paradigm }}</p>
       <details class="tb-raw-toggle">
         <summary>Xem dữ liệu gốc (dành cho đối chiếu kỹ thuật)</summary>
@@ -295,7 +296,7 @@ async function runSearch() {
             <div v-if="kaoKhac.cha.vi" class="tb-dv-vi">{{ kaoKhac.cha.vi }}</div>
             <div v-if="kaoKhac.cha.dieu_van_chuan" :class="kaoKhac.cha.vi ? 'tb-dv-orig' : 'tb-zh'">{{ kaoKhac.cha.dieu_van_chuan }}</div>
           </div>
-          <span v-if="kaoKhac.cha.mat_so !== undefined" class="tb-dv-num">#{{ kaoKhac.cha.mat_so }}</span>
+          <span v-if="kaoKhac.cha.mat_so != null" class="tb-dv-num">#{{ kaoKhac.cha.mat_so }}</span>
         </div>
         <div v-if="kaoKhac.me" class="tb-dv-item">
           <span class="tb-dv-tag">Mẹ</span>
@@ -303,7 +304,7 @@ async function runSearch() {
             <div v-if="kaoKhac.me.vi" class="tb-dv-vi">{{ kaoKhac.me.vi }}</div>
             <div v-if="kaoKhac.me.dieu_van_chuan" :class="kaoKhac.me.vi ? 'tb-dv-orig' : 'tb-zh'">{{ kaoKhac.me.dieu_van_chuan }}</div>
           </div>
-          <span v-if="kaoKhac.me.mat_so !== undefined" class="tb-dv-num">#{{ kaoKhac.me.mat_so }}</span>
+          <span v-if="kaoKhac.me.mat_so != null" class="tb-dv-num">#{{ kaoKhac.me.mat_so }}</span>
         </div>
       </div>
       <p v-if="kaoKhac.adr_0002_note" class="tb-muted">{{ kaoKhac.adr_0002_note }}</p>
@@ -318,7 +319,7 @@ async function runSearch() {
             <div v-if="q.vi" class="tb-dv-vi">{{ q.vi }}</div>
             <div v-if="q.dieu_van" :class="q.vi ? 'tb-dv-orig' : 'tb-zh'">{{ q.dieu_van }}</div>
           </div>
-          <span v-if="q.so !== undefined" class="tb-dv-num">#{{ q.so }}</span>
+          <span v-if="q.so != null" class="tb-dv-num">#{{ q.so }}</span>
         </div>
       </div>
       <details class="tb-raw-toggle">
