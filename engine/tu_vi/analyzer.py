@@ -710,7 +710,9 @@ Mỗi phần 120–220 chữ, chia 2–3 đoạn. Trả về đúng một JSON, 
         from engine.tu_vi.khop_la import la_tu_input
         from engine.tu_vi.la_so_input_builder import build_la_so_input
         sinh = self._sinh
-        return la_tu_input(build_la_so_input(self.la_so, self.person.gender, birth_year=int(sinh[:4]), age_mu=tuoi_mu(sinh)))
+        _sstr = str(sinh).strip()
+        _by = int(_sstr) if (len(_sstr) == 4 and _sstr.isdigit()) else nam_am_lich(_sstr)
+        return la_tu_input(build_la_so_input(self.la_so, self.person.gender, birth_year=_by, age_mu=tuoi_mu(sinh)))
 
     def _bon_tru(self) -> str:
         """Bốn trụ và ngũ hành tính sẵn. Lời nhắc cũ đòi viết phần Bát Tự mà không đưa bảng, nên máy bịa ba trên bốn trụ (thử 23/12)."""

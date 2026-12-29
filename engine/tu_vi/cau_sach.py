@@ -184,8 +184,11 @@ def _tu_cung(cung: dict | None, loc: re.Pattern | None = None, tu_hoa: dict[str,
 def _muoi_hai(la_so: dict, birth: str, gender: str) -> tuple[list[dict], dict]:
     from engine.atomization.output_filler_v2 import render_3_layer
     from engine.tu_vi.cach_cuc_named import cach_theo_sach
+    from engine.tu_vi.from_birth import nam_am_lich
     from engine.tu_vi.la_so_input_builder import build_la_so_input
-    vao = build_la_so_input(la_so, gender, birth_year=int(birth[:4]), age_mu=tuoi_mu(birth))
+    _bstr = str(birth).strip()
+    _by = int(_bstr) if (len(_bstr) == 4 and _bstr.isdigit()) else nam_am_lich(_bstr)
+    vao = build_la_so_input(la_so, gender, birth_year=_by, age_mu=tuoi_mu(birth))
     vao["cach_sach"] = cach_theo_sach(la_so)
     return render_3_layer(vao).get("muoi_hai_cung") or [], vao
 

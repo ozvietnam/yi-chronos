@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "campaign": "moc-7-8-mui-b",
+    "date": "2026-12-29",
+    "schools": [
+      "luc_hao",
+      "mai_hoa",
+      "hoang_cuc",
+      "lien_hoa",
+      "than_so",
+      "dong_y"
+    ]
+  },
+  "luc_hao": {
+    "total_hexagrams": 64,
+    "palace_counts": {
+      "Chấn": 8,
+      "Càn": 8,
+      "Cấn": 8,
+      "Khôn": 8,
+      "Khảm": 8,
+      "Ly": 8,
+      "Tốn": 8,
+      "Đoài": 8
+    },
+    "balanced_8x8_palaces": true,
+    "najia_6_yao_ok": 64,
+    "shih_ying_diff_3_ok": 64,
+    "hidden_lines_complete_5_luc_than": 64,
+    "luc_than_of_def_count": 1,
+    "luc_than_of_lines": [
+      223
+    ],
+    "tuan_khong_60_old_by_stem_only": 10,
+    "tuan_khong_60_fixed_by_xun": 60,
+    "findings": [
+      {
+        "severity": "P0_FIXED",
+        "detail": "Tuần Không trong cast_luc_hao trước bản vá tra theo Thiên Can (10/60 đúng, thiếu Tý–Sửu); đã vá sang void_branches_for_day_pillar() (60/60)."
+      },
+      {
+        "severity": "P1_CLEANED",
+        "detail": "Đã xóa bản định nghĩa trùng `luc_than_of` trong jingfang.py (còn 1 định nghĩa)."
+      },
+      {
+        "severity": "P1_OPEN",
+        "detail": "cast_luc_hao vẫn gán cố định the_line=3, ung_line=6 (phát hiện=True) thay vì lấy từ jingfang_scaffold; giữ nguyên trong PR này để tránh đổi hợp đồng v1."
+      }
+    ]
+  },
+  "mai_hoa": {
+    "the_dung_8x8_total": 64,
+    "the_dung_8x8_antisymmetric_ok": 64,
+    "ho_bien_384_total": 384,
+    "ho_bien_384_cross_engine_ok": 384,
+    "can_khon_borrow_12_ok": 12,
+    "leap_month_2025_07_30_ok": true,
+    "leap_month_sample": {
+      "year_chi": "Tỵ",
+      "month": 6,
+      "day": 6,
+      "hour_chi": "Tỵ",
+      "luc": "2025-07-30T09:00",
+      "nam_am_lich": "Ất Tỵ",
+      "thang_nhuan": true
+    },
+    "findings": []
+  },
+  "hoang_cuc": {
+    "nguyen_start_astro": -67016,
+    "total_years_checked": 129600,
+    "invariant_ok_years": 129600,
+    "distinct_hoi": 12,
+    "distinct_van": 360,
+    "distinct_the": 4320,
+    "anchor_304_ok": true,
+    "outside_nguyen_raises": true,
+    "nam_que_1988_2019_total": 32,
+    "nam_que_1988_2019_none_count": 32,
+    "nam_que_suspect_2043_2044_flagged": true,
+    "findings": [
+      {
+        "severity": "INFO",
+        "detail": "Hệ flat `nam_que.py` đã hạ cấp và giữ đúng biên trung thực 32/32 năm 1988–2019 trả None (không suy ngoại)."
+      }
+    ]
+  },
+  "lien_hoa": {
+    "total_spreads_checked": 128,
+    "deterministic_ok": 128,
+    "ta_element_ok": 128,
+    "luc_than_tagged_ok": 128,
+    "observed_khong_thoi_counts": [
+      5,
+      9,
+      13
+    ],
+    "findings": []
+  },
+  "than_so": {
+    "vn_norm_ok": "3/3",
+    "accent_invariance_ok": "3/3",
+    "master_11_22_33_keep_ok": true,
+    "master_11_22_33_single_digit_ok": true,
+    "pythagorean_26_letters_1_to_9": true,
+    "chaldean_26_letters_1_to_8_no_9": true,
+    "campbell_1931_locked_clean_guard": true,
+    "campbell_1931_long_verbatim_leaks": 0,
+    "findings": []
+  },
+  "dong_y": {
+    "total_hoa_giap": 60,
+    "ngu_van_valid_60": 60,
+    "thai_qua_yang_count": 30,
+    "bat_cap_yin_count": 30,
+    "luc_khi_plus6_mod12_ok": 60,
+    "tu_thien_tai_tuyen_involution_ok": 60,
+    "findings": [
+      {
+        "severity": "P1_FIXED",
+        "detail": "Đã bổ sung phan_loai_van_khi_nam() cùng 3 trường thai_qua_bat_cap, tu_thien, tai_tuyen vào NguVanLucKhiResult (tương thích ngược 100%)."
+      }
+    ]
+  }
+}

@@ -63,10 +63,12 @@ def cho_khoi(la_so: dict, gender: str, birth: str, i: int, tang: str) -> dict[st
     """Phần `loi_sach`, `loi_sach_nang` cho một khối vận hạn: [{sao, loi, nguon}]."""
     from engine.tinh_hoa.trinh_bay import TEN_NGAN
     from engine.tu_vi import toan_thu_q3_sau
-    from engine.tu_vi.from_birth import tuoi_mu
+    from engine.tu_vi.from_birth import nam_am_lich, tuoi_mu
     from engine.tu_vi.la_so_input_builder import build_la_so_input
     from engine.tu_vi.viet_names import vi_star
-    la = La(build_la_so_input(la_so, gender, birth_year=int(birth[:4]), age_mu=tuoi_mu(birth)))
+    _bstr = str(birth).strip()
+    _by = int(_bstr) if (len(_bstr) == 4 and _bstr.isdigit()) else nam_am_lich(_bstr)
+    la = La(build_la_so_input(la_so, gender, birth_year=_by, age_mu=tuoi_mu(birth)))
     ra: dict[str, list[dict]] = {"loi_sach": [], "loi_sach_nang": []}
     loi = cac_loi(la, i)
     if tang == "luu_nien":              # bảng theo chi của năm: nói thẳng về năm ấy nên đứng đầu

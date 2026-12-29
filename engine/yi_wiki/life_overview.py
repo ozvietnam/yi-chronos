@@ -8,7 +8,6 @@ from __future__ import annotations
 
 from datetime import datetime
 from typing import Optional
-from zoneinfo import ZoneInfo
 
 
 STEM_HANH = {"Giáp":"Mộc","Ất":"Mộc","Bính":"Hoả","Đinh":"Hoả",
@@ -94,7 +93,8 @@ _MANH_YEU = {"strong": "đang mạnh", "weak": "đang yếu"}
 
 
 def _nam_nay() -> int:
-    return datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).year
+    from engine.tu_vi.from_birth import nam_am_lich_hien_tai
+    return nam_am_lich_hien_tai()
 
 
 def _gioi(gender: str) -> str:
@@ -182,7 +182,10 @@ def generate_life_overview(
     gender = _gioi(gender)
     timezone = timezone or "Asia/Ho_Chi_Minh"
     bt = cast_bat_tu(birth_datetime_local=birth_iso, timezone=timezone, gender=gender)
-    tuoi = _nam_nay() - int(birth_iso[:4])
+    from engine.tu_vi.from_birth import nam_am_lich
+    _bstr = str(birth_iso).strip()
+    _by = int(_bstr) if (len(_bstr) == 4 and _bstr.isdigit()) else nam_am_lich(_bstr, timezone)
+    tuoi = _nam_nay() - _by + 1
 
     # ─── 1: Bốn trụ ────────────────────────────────────────
     tt = bt["tu_tru"]

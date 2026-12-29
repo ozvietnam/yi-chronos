@@ -59,7 +59,10 @@ def do_nam_svg(birth: str, gender: str, year: int, timezone: str = "Asia/Ho_Chi_
             hoa_at.setdefault(b, []).append((lab, star))
 
     nq = year_que_method(year)
-    birth_year = int(str(birth)[:4]); age = year - birth_year + 1
+    from engine.tu_vi.from_birth import nam_am_lich
+    _bstr = str(birth).strip()
+    birth_year = int(_bstr) if (len(_bstr) == 4 and _bstr.isdigit()) else nam_am_lich(_bstr, timezone)
+    age = year - birth_year + 1
     dv = next((d for d in ls["dai_van"] if d["start_age"] <= age <= d["end_age"]), None)
     dv_branch = dv["branch"] if dv else None
     menh_branch = ls.get("menh_branch") or CHI[ls["menh_index"]]
