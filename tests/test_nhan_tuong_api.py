@@ -156,3 +156,23 @@ def test_doi_chieu_t0_endpoint():
     assert r.status_code == 200
     assert "no-store" in r.headers.get("cache-control", "")
     assert "ADR-0042" in r.json()["cross_ref_t0_tnow"]["adr0042_guard"]
+
+
+def test_phan_tich_json_chan_base64_va_landmark_tho():
+    client = _make_client()
+    r1 = client.post(
+        "/api/nhan-tuong/phan-tich",
+        json={"face": {"face_landmarks": [[0.5, 0.5]]}},
+    )
+    assert r1.status_code == 400
+    r2 = client.post(
+        "/api/nhan-tuong/phan-tich",
+        json={"face": {"ngu_quan_notes": {"anh": "data:image/jpeg;base64,/9j/4AAQ"}}},
+    )
+    assert r2.status_code == 400
+    r3 = client.post(
+        "/api/nhan-tuong/phan-tich-anh",
+        data={"payload_json": json.dumps({"face": {"embedding": [0.1, 0.2]}})},
+        files={"face_image": ("ok.png", _png_bytes(), "image/png")},
+    )
+    assert r3.status_code == 400

@@ -140,6 +140,23 @@ def test_privacy_chan_bom_giai_nen_truoc_khi_goi_load(monkeypatch):
     assert load_called is False, "Không được gọi load() trước khi kiểm w * h!"
 
 
+@pytest.mark.parametrize(
+    "bad_payload",
+    [
+        {"face": {"landmarks": [[0.1, 0.2]] * 5}},
+        {"face": {"image_base64": "abc"}},
+        {"face": {"note": "data:image/png;base64,iVBORw0KGgo="}},
+        {"face": {"pts": [1] * 45}},
+    ],
+    ids=["landmarks_key", "image_base64_key", "data_uri", "large_coord_array"],
+)
+def test_privacy_chan_vector_sinh_trac_va_base64_trong_json(bad_payload):
+    from engine.nhan_tuong.privacy import audit_ephemeral_biometric_payload
+
+    with pytest.raises(PrivacyValidationError):
+        audit_ephemeral_biometric_payload(bad_payload)
+
+
 def test_face_selfie_distortion_va_backlight_warning():
     req = NhanTuongRequest(
         face=FaceInput(

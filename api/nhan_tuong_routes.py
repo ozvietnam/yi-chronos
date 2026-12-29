@@ -27,7 +27,12 @@ from engine.nhan_tuong.demeanor_channel import analyze_demeanor
 from engine.nhan_tuong.face_channel import FACS_CATALOG, analyze_face
 from engine.nhan_tuong.fingerprint_channel import GALTON_BASELINE_PCT
 from engine.nhan_tuong.palm_channel import CHEIRO_HAND_TYPES
-from engine.nhan_tuong.privacy import MAX_IMAGE_BYTES, PrivacyValidationError, zeroize_buffer
+from engine.nhan_tuong.privacy import (
+    MAX_IMAGE_BYTES,
+    PrivacyValidationError,
+    audit_ephemeral_biometric_payload,
+    zeroize_buffer,
+)
 from engine.nhan_tuong.schemas import DemeanorInput, FaceInput, NhanTuongRequest, T0ProfileRef
 from engine.nhan_tuong.service import phan_tich_nhan_tuong
 
@@ -210,9 +215,17 @@ def nhan_tuong_sach_12_tang(
 
 
 @router.post("/phan-tich", dependencies=[Depends(_han_muc)])
-def nhan_tuong_phan_tich(req: NhanTuongRequest, response: Response) -> dict[str, Any]:
-    """Phân tích 4 kênh từ dấu hiệu SVG / đặc trưng đã tính ở trình duyệt (0 byte ảnh gửi lên)."""
+async def nhan_tuong_phan_tich(request: Request, response: Response) -> dict[str, Any]:
+    """Phân tích 4 kênh từ dấu hiệu SVG / đặc trưng rời rạc (chặn ảnh base64 & vector sinh trắc)."""
     _set_no_store(response)
+    try:
+        raw_json = await request.json()
+        audit_ephemeral_biometric_payload(raw_json)
+        req = NhanTuongRequest(**raw_json)
+    except PrivacyValidationError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from None
+    except (ValueError, ValidationError, TypeError):
+        raise HTTPException(status_code=422, detail="Dữ liệu phân tích chưa đúng lược đồ cho phép.") from None
     try:
         report = phan_tich_nhan_tuong(req)
         return report.model_dump()
@@ -251,7 +264,10 @@ async def nhan_tuong_phan_tich_anh(request: Request, response: Response) -> dict
             raw_payload = json.loads(payload_json or "{}")
             if not isinstance(raw_payload, dict):
                 raise ValueError("payload_json phải là đối tượng JSON.")
+            audit_ephemeral_biometric_payload(raw_payload)
             req = NhanTuongRequest(**raw_payload)
+        except PrivacyValidationError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from None
         except (json.JSONDecodeError, ValidationError, ValueError, UnicodeDecodeError):
             raise HTTPException(status_code=422, detail="Dữ liệu payload_json chưa đúng lược đồ cho phép.") from None
 

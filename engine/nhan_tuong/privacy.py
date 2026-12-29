@@ -11,7 +11,7 @@ from __future__ import annotations
 import io
 import warnings
 from contextlib import contextmanager
-from typing import Iterator
+from typing import Any, Iterator
 
 from PIL import Image
 
@@ -19,6 +19,35 @@ MAX_IMAGE_BYTES = 5 * 1024 * 1024  # 5 MB mỗi ảnh
 MAX_IMAGE_PIXELS = 16_000_000      # 16 MP chống decompression bomb
 MIN_IMAGE_DIM = 32
 MAX_WORKING_SIDE = 512
+
+_FORBIDDEN_BIOMETRIC_KEYS = frozenset({
+    "image", "image_base64", "image_data", "data_uri", "raw_image", "photo",
+    "landmarks", "face_landmarks", "hand_landmarks", "mesh", "points_478", "points_21",
+    "embedding", "face_embedding", "descriptor", "faceprint", "voiceprint", "biometric_vector",
+})
+
+
+def audit_ephemeral_biometric_payload(payload: Any, *, _depth: int = 0) -> None:
+    """Chặn tuyệt đối ảnh base64, data URI hoặc mảng tọa độ/vector sinh trắc (478/21 điểm) trong JSON."""
+    if _depth > 8:
+        raise PrivacyValidationError("Payload lồng nhau vượt độ sâu an toàn.")
+    if isinstance(payload, dict):
+        for k, v in payload.items():
+            kl = str(k).strip().lower()
+            if kl in _FORBIDDEN_BIOMETRIC_KEYS:
+                raise PrivacyValidationError(f"Từ chối trường sinh trắc/ảnh thô không được phép: {kl}.")
+            audit_ephemeral_biometric_payload(v, _depth=_depth + 1)
+    elif isinstance(payload, list):
+        if len(payload) > 40:
+            raise PrivacyValidationError("Từ chối mảng dữ liệu lớn bất thường (nghi tọa độ sinh trắc thô).")
+        for item in payload:
+            audit_ephemeral_biometric_payload(item, _depth=_depth + 1)
+    elif isinstance(payload, str):
+        low = payload.lstrip().lower()
+        if low.startswith("data:image/") or low.startswith("data:audio/"):
+            raise PrivacyValidationError("Từ chối data URI ảnh/âm thanh thô trong payload JSON.")
+        if len(payload) > 2000:
+            raise PrivacyValidationError("Chuỗi vượt giới hạn trường đặc trưng rời rạc (chặn ảnh base64).")
 
 
 class PrivacyValidationError(ValueError):

@@ -287,11 +287,42 @@ function buildPayload() {
   };
 }
 
+const FORBIDDEN_BIOMETRIC_KEYS = new Set([
+  "image", "image_base64", "image_data", "data_uri", "raw_image", "photo",
+  "landmarks", "face_landmarks", "hand_landmarks", "mesh", "points_478", "points_21",
+  "embedding", "face_embedding", "descriptor", "faceprint", "voiceprint", "biometric_vector",
+]);
+
+function auditEphemeralBiometricPayload(value, depth = 0) {
+  if (depth > 8) throw new Error("Cấu trúc dữ liệu vượt độ sâu an toàn.");
+  if (Array.isArray(value)) {
+    if (value.length > 40) throw new Error("Chặn mảng tọa độ lớn (không gửi landmark thô lên máy chủ).");
+    for (const item of value) auditEphemeralBiometricPayload(item, depth + 1);
+    return;
+  }
+  if (value && typeof value === "object") {
+    for (const [k, v] of Object.entries(value)) {
+      if (FORBIDDEN_BIOMETRIC_KEYS.has(k.toLowerCase())) {
+        throw new Error(`Chặn trường sinh trắc/ảnh thô: ${k}`);
+      }
+      auditEphemeralBiometricPayload(v, depth + 1);
+    }
+    return;
+  }
+  if (typeof value === "string") {
+    const low = value.trimStart().toLowerCase();
+    if (low.startsWith("data:image/") || low.startsWith("data:audio/") || value.length > 2000) {
+      throw new Error("Chặn ảnh/âm thanh base64 trong payload JSON.");
+    }
+  }
+}
+
 async function submitAnalysis() {
   loading.value = true;
   errorMsg.value = "";
   try {
     const payload = buildPayload();
+    auditEphemeralBiometricPayload(payload);
     let res;
     if (inputMode.value === "photo" && hasAnyPendingFile.value) {
       const fd = new FormData();
