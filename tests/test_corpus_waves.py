@@ -260,3 +260,50 @@ def test_cross_school_dedup_refused_and_null_safe(tmp_path: Path):
     # school="   " bỏ qua lọc sạch thay vì khớp dữ liệu bẩn.
     assert len(load_wave_lexicon(school="   ", corpus_dir=tmp_path)) == 3
     assert [e["id"] for e in load_wave_lexicon(school="luc_hao", corpus_dir=tmp_path)] == ["term-a-cross-school"]
+
+
+def test_cross_wave_false_friend_boundaries_for_five_m4_targets():
+    """Ràng buộc phân giới chéo trường phái cho 玄武, 三合, 天德, bat-tu-luc-hop, bat-tu-truong-sinh."""
+    lex = load_wave_lexicon(dedup=True)
+    by_id = {e["id"]: e for e in lex}
+    pair_ids = {p["pairId"] for p in load_homonym_matrix()}
+
+    expected_refs = {
+        "luc-hao-huyen-vu-cau-tran": ("phong-thuy-son-hoa-huyen-vu",),
+        "phong-thuy-son-hoa-huyen-vu": ("luc-hao-huyen-vu-cau-tran",),
+        "bat-tu-tam-hop": ("trach-nhat-tam-hop",),
+        "trach-nhat-tam-hop": ("bat-tu-tam-hop",),
+        "bat-tu-thien-duc": ("trach-nhat-thien-duc",),
+        "trach-nhat-thien-duc": ("bat-tu-thien-duc",),
+        "bat-tu-luc-hop": (
+            "homonym-w04-06-luc-hop",
+            "luc-hao-luc-hop",
+            "luc-hao-luc-hop-hks",
+            "ky-mon-luc-hop",
+            "trach-nhat-luc-hop",
+        ),
+        "bat-tu-truong-sinh": (
+            "homonym-w04-05-sinh-vuong-truong-sinh",
+            "trach-nhat-truong-sinh",
+            "phong-thuy-sinh-vuong",
+        ),
+    }
+
+    for entry_id, refs in expected_refs.items():
+        assert entry_id in by_id, f"thiếu mục từ {entry_id}"
+        ff = by_id[entry_id]["vietGiaiNghia"]["falseFriendVi"]
+        assert "Phân giới chéo đợt" in ff, f"{entry_id} thiếu chú thích phân giới chéo đợt"
+        for ref in refs:
+            assert ref in ff, f"{entry_id} thiếu liên kết ID nội bộ {ref}"
+            assert ref in by_id or ref in pair_ids, f"liên kết nội bộ gãy: {ref}"
+
+    for glyph in ("玄武", "三合", "天德"):
+        hits = lookup_wave_term(glyph)
+        assert len(hits) >= 2
+        assert all("Phân giới chéo đợt" in h["vietGiaiNghia"]["falseFriendVi"] for h in hits)
+
+    homonyms = {p["pairId"]: p for p in load_homonym_matrix()}
+    assert "Tử Vi" in homonyms["homonym-w04-05-sinh-vuong-truong-sinh"]["boundaryRuleVi"]
+    assert "bat-tu-luc-hop" in homonyms["homonym-w04-06-luc-hop"]["boundaryRuleVi"]
+    assert "Nhị hợp" in homonyms["homonym-w04-06-luc-hop"]["boundaryRuleVi"]
+

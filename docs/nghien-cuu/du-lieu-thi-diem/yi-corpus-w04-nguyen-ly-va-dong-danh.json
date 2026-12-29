@@ -823,7 +823,7 @@
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "domainMeaningVi": "Trong Ngọc Hạp Ký (Trạch Nhật), trường sinh là tọa độ khởi đầu của vòng mười hai trạng thái để suy ra vị trí đế vượng, mộ và tam sát. (Liên thông đối chiếu Bát Tự W03: bat-tu-truong-sinh)."
       },
-      "boundaryRuleVi": "Phong Thủy dùng sinh vượng để đánh giá tính thuận pha của hình thế và hướng dòng khí; Trạch Nhật và Bát Tự (bat-tu-truong-sinh) dùng vòng mười hai trạng thái để tính mốc địa chi theo cục tam hợp.",
+      "boundaryRuleVi": "Phong Thủy dùng sinh vượng để đánh giá tính thuận pha của hình thế và hướng dòng khí; Trạch Nhật và Bát Tự (bat-tu-truong-sinh) dùng vòng mười hai trạng thái để tính mốc địa chi theo cục tam hợp — nhưng Bát Tự xét trên bốn trụ cá nhân, Trạch Nhật tra lịch ngày, không trộn sang cách an sao Tử Vi, Kỳ Môn hay Lục Hào.",
       "forbiddenConfusionVi": "Cấm hiểu nhãn sinh vượng hay trường sinh theo nghĩa trường thọ sinh học hoặc đồng nhất trực tiếp giữa hai cách định hướng và định thời gian."
     },
     {
@@ -859,8 +859,8 @@
           "lexiconId": "bat-tu-luc-hop"
         }
       },
-      "boundaryRuleVi": "Khóa ranh giới thống nhất bốn đợt W01..W04: Trạch Nhật tra cặp lịch tĩnh; Bát Tự xét hòa hợp/hợp hóa trong lá số; Lục Hào phân biệt hợp khởi và hợp bán động tĩnh; Kỳ Môn xem đây là một thực thể Bát thần lưu chuyển; Hà Lạc dùng chữ 'lục hợp' thuần nghĩa phép cộng số một cộng sáu bằng bảy.",
-      "forbiddenConfusionVi": "Cấm đồng nhất cả năm tầng nghĩa (Trạch Nhật, Bát Tự, Lục Hào, Kỳ Môn, số học Hà Lạc) thành một công thức chung duy nhất.",
+      "boundaryRuleVi": "Khóa ranh giới thống nhất bốn đợt W01..W04: Trạch Nhật tra cặp lịch tĩnh; Bát Tự (bat-tu-luc-hop) xét hòa hợp/hợp hóa trong lá số; Lục Hào phân biệt hợp khởi và hợp bán động tĩnh; Kỳ Môn xem đây là một thực thể Bát thần lưu chuyển; Tử Vi dùng thuật ngữ riêng là Nhị hợp cung vị; Hà Lạc dùng chữ 'lục hợp' thuần nghĩa phép cộng số một cộng sáu bằng bảy.",
+      "forbiddenConfusionVi": "Cấm đồng nhất cả sáu tầng nghĩa (Trạch Nhật, Bát Tự, Lục Hào, Kỳ Môn, Tử Vi, số học Hà Lạc) thành một công thức chung duy nhất.",
       "crossWaveAllFourReferences": {
         "W01": {
           "lexiconId": "luc-hao-luc-hop",

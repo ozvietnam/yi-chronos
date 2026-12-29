@@ -6,8 +6,8 @@
   "stats": {
     "auditedBooksTotal": 47,
     "zoneCounts": {
-      "ZONE_B_MODERN_COPYRIGHTED": 27,
-      "ZONE_A_PUBLIC_DOMAIN": 20
+      "ZONE_B_MODERN_COPYRIGHTED": 28,
+      "ZONE_A_PUBLIC_DOMAIN": 19
     },
     "verifiedWikisourceUrls": 25,
     "tenTabPillars": 9,
@@ -517,10 +517,11 @@
       "shelf": "referenceShelf",
       "subjectId": "ngoai_chuyen_mon",
       "totalPages": 1,
-      "zone": "ZONE_A_PUBLIC_DOMAIN",
-      "allowNotebookLmIngest": true,
-      "allowPaidProductQuote": true,
-      "reason": "Cổ tịch/tác phẩm sạch bản quyền (\"campbell-\")."
+      "zone": "ZONE_B_MODERN_COPYRIGHTED",
+      "allowNotebookLmIngest": false,
+      "allowPaidProductQuote": false,
+      "public_domain_after": "2027-01-01",
+      "reason": "Florence Campbell (1931) — tại Mỹ vào Public Domain từ 2027-01-01 (luật 95 năm); khóa trước 2027-01-01, cấm nạp nguyên văn/trích dẫn thương mại."
     },
     {
       "bookId": "cheiro-book-of-numbers",
