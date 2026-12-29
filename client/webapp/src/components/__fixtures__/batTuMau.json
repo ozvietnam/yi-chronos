@@ -2211,7 +2211,8 @@
     "year": 1990,
     "is_leap_month": false,
     "weekday_vi": "Thứ Năm"
-   }
+   },
+   "day_pillar_convention": "sxtwl_zao_zi"
   },
   "thap_than_meanings": {
    "Tỷ Kiên": "Anh em ngang vai, đồng nghiệp, cạnh tranh trực diện",
