@@ -12,6 +12,12 @@ from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
+from engine.yi_wiki.adr0002_polyphonic import (
+    get_monograph_adr0002_context,
+    get_tan_bien_benh_nang_guard,
+    list_polyphonic_topics,
+)
+from engine.yi_wiki.cjk_search import search_cjk_unified
 from engine.yi_wiki.strata12 import (
     SCHOOL_PROJECTION_REGISTRY,
     TWELVE_REFERENCE_ANGLES,
@@ -96,11 +102,43 @@ def get_wiki_12_tang_overview() -> dict[str, Any]:
 
 @router.get("/monographs/{slug}")
 def get_wiki_12_tang_monograph(slug: str) -> dict[str, Any]:
-    """Chi tiết 12 tầng của 1 chuyên khảo + bảng chiếu đồng nguyên 12 phái."""
+    """Chi tiết 12 tầng của 1 chuyên khảo + bảng chiếu đồng nguyên 12 phái + bối cảnh Đa Thanh."""
     detail = get_monograph_detail(slug)
     if detail is None:
         raise HTTPException(status_code=404, detail=f"Không tìm thấy chuyên khảo: {slug}")
+    try:
+        adr_ctx = get_monograph_adr0002_context(slug)
+    except PermissionError:
+        adr_ctx = None
+    if adr_ctx is not None:
+        detail["adr0002_context"] = adr_ctx
     return detail
+
+
+@router.get("/adr0002/polyphonic")
+def get_wiki_12_tang_adr0002_polyphonic(
+    school: str = Query(default="", max_length=40),
+    only_divergent: bool = False,
+    limit: int = 50,
+) -> dict[str, Any]:
+    """Danh sách khung Đối chiếu Đa Thanh & tỷ lệ nền `base_rate_pct` theo ADR-0002 (0-LLM)."""
+    return list_polyphonic_topics(school=school, only_divergent=only_divergent, limit=limit)
+
+
+@router.get("/adr0002/tan-bien-guard")
+def get_wiki_12_tang_tan_bien_guard() -> dict[str, Any]:
+    """Cấu hình hiển thị mặc định an toàn ADR-0002 cho các luật `benh_nang` trong *Tân Biên*."""
+    return get_tan_bien_benh_nang_guard()
+
+
+@router.get("/cjk-search")
+def search_wiki_12_tang_cjk(
+    q: str = Query(default="", max_length=120),
+    school: str = Query(default="", max_length=40),
+    limit: int = 20,
+) -> dict[str, Any]:
+    """Tìm Hán tự GĐ 2 xuyên từ điển 4 cột PUBLIC-DOMAIN, bảng `passages` và `tabular_verses` (0-LLM)."""
+    return search_cjk_unified(query=q, school=school, limit=limit)
 
 
 @router.post("/simulate-route")

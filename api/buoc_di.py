@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 
 from api.auth import rate_limit_ip, require_owner
 from engine import buoc_di, ratelimit
+from engine.yi_wiki.funnel_report import get_funnel_report
 
 logger = logging.getLogger(__name__)
 router = APIRouter(tags=["buoc-di"])
@@ -60,3 +61,10 @@ def gop_y(g: GopYIn, request: Request) -> dict:
 def xem_buoc(request: Request, so_ngay: int = 30) -> dict:
     require_owner(request)
     return buoc_di.tong_ket(so_ngay)
+
+
+@router.get("/api/admin/buoc/report")
+def bao_cao_pheu_khach(request: Request, so_ngay: int = 30) -> dict:
+    """Báo cáo phễu 0-PII 'Khách dừng ở đâu' (`Free -> 19 xu -> 99 xu + PDF`, chỉ Chủ trang)."""
+    require_owner(request)
+    return get_funnel_report(so_ngay)

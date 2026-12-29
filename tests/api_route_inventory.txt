@@ -4,6 +4,7 @@ GET /api/admin/activity
 GET /api/admin/activity/{casting_id}
 GET /api/admin/audit-log
 GET /api/admin/buoc
+GET /api/admin/buoc/report
 GET /api/admin/costs
 GET /api/admin/dashboard
 GET /api/admin/export-csv
@@ -337,6 +338,9 @@ POST /api/wallet/redeem
 GET /api/wallet/transactions
 POST /api/webhooks/payos
 POST /api/webhooks/sepay
+GET /api/wiki-12-tang/adr0002/polyphonic
+GET /api/wiki-12-tang/adr0002/tan-bien-guard
+GET /api/wiki-12-tang/cjk-search
 GET /api/wiki-12-tang/lexicon/search
 GET /api/wiki-12-tang/monographs/{slug}
 GET /api/wiki-12-tang/monographs/{slug}/debate-graph
