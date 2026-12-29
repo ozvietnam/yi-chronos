@@ -74,6 +74,7 @@ def extract_tu_tru(
     birth_datetime_local: str,
     timezone: str = "Asia/Ho_Chi_Minh",
     thoi_diem_giao_tiet=None,
+    day_pillar_convention: str | None = None,
 ) -> dict:
     """Extract Tứ Trụ from a birth datetime string.
 
@@ -82,9 +83,14 @@ def extract_tu_tru(
     `thoi_diem_giao_tiet` (datetime có múi giờ, tuỳ chọn): giờ sinh theo đồng hồ thường, dùng để
     so với giờ giao tiết khi `birth_datetime_local` đã được dời sang giờ mặt trời thật. Giờ
     giao tiết là một thời điểm chung cho cả trái đất, nên không được dời theo kinh độ nơi sinh.
+    `day_pillar_convention` (tuỳ chọn): `'early_zi'` (23:00 sang ngày mới, mặc định), `'late_zi'`
+    hoặc `'midnight'` (23:00–23:59 giữ trụ ngày cũ theo Ngũ Thử Độn của ngày cũ).
     """
     chronos = calculate_chronos_state(
-        birth_datetime_local, timezone, thoi_diem_giao_tiet=thoi_diem_giao_tiet
+        birth_datetime_local,
+        timezone,
+        thoi_diem_giao_tiet=thoi_diem_giao_tiet,
+        day_pillar_convention=day_pillar_convention,
     )
     gz = chronos.ganzhi
 
@@ -107,6 +113,7 @@ def extract_tu_tru(
     return {
         "birth_datetime_local": birth_datetime_local,
         "timezone": timezone,
+        "day_pillar_convention": chronos.day_pillar_convention,
         "ganzhi_raw": {
             "year": gz.year,
             "month": gz.month,

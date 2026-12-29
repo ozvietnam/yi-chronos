@@ -349,9 +349,9 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
         <div v-if="tbLap.ban_menh.ban_menh_dieu_van" class="hc-dv-block">
           <h4>📜 Bản mệnh (cái đã định)</h4>
           <template v-for="(m,i) in tbLap.ban_menh.ban_menh_dieu_van.muc" :key="i">
-            <div v-if="m.dieu_van" class="hc-dv-row">
+            <div v-if="m.vi || m.dieu_van" class="hc-dv-row">
               <span class="hc-dv-muc">{{ m.muc }}</span>
-              <span class="hc-dv-zh">{{ m.dieu_van }}</span>
+              <span class="hc-dv-zh">{{ m.vi || m.dieu_van }}<small v-if="m.vi && m.dieu_van" class="hc-dv-orig"> ({{ m.dieu_van }})</small></span>
               <span class="hc-conf">#{{ m.so }}</span>
             </div>
           </template>
@@ -361,9 +361,9 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
         <div v-if="tbLap.luu_nien && tbLap.luu_nien.luu_nien" class="hc-dv-block">
           <h4>🗓️ Lưu niên từng tuổi <span class="hc-pending">(tất định theo giờ sinh)</span></h4>
           <template v-for="x in tbLap.luu_nien.luu_nien" :key="x.tuoi">
-            <div v-if="x.dieu_van" class="hc-dv-row">
+            <div v-if="x.vi || x.dieu_van" class="hc-dv-row">
               <span class="hc-dv-muc">{{ x.tuoi }} tuổi</span>
-              <span class="hc-dv-zh">{{ x.dieu_van }}</span>
+              <span class="hc-dv-zh">{{ x.vi || x.dieu_van }}<small v-if="x.vi && x.dieu_van" class="hc-dv-orig"> ({{ x.dieu_van }})</small></span>
               <span class="hc-conf">#{{ x.so }}</span>
             </div>
           </template>
@@ -382,7 +382,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           <h4>📜 卦中取数法 <span class="hc-pending">(4 điều, cặp kiểm 4/4)</span></h4>
           <div v-for="(m,i) in tbMulti.quai_trung.dieu_van" :key="'qt'+i" class="hc-dv-row">
             <span class="hc-dv-muc">{{ m.que }} · {{ m.nhan }}</span>
-            <span class="hc-dv-zh">{{ m.dieu_van || "—" }}</span>
+            <span class="hc-dv-zh">{{ m.vi || m.dieu_van || "—" }}<small v-if="m.vi && m.dieu_van" class="hc-dv-orig"> ({{ m.dieu_van }})</small></span>
             <span class="hc-conf">#{{ m.so }}</span>
           </div>
         </div>
@@ -390,56 +390,56 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           <h4>➕ 八卦加则法 <span class="hc-pending">(4 quẻ năm/tháng/ngày/giờ)</span></h4>
           <div v-for="(m,i) in tbMulti.gia_tac.quai" :key="'gt'+i" class="hc-dv-row">
             <span class="hc-dv-muc">{{ m.tru }} · {{ m.que }}</span>
-            <span class="hc-dv-zh">{{ m.dieu_van || "—" }}</span>
+            <span class="hc-dv-zh">{{ m.vi || m.dieu_van || "—" }}<small v-if="m.vi && m.dieu_van" class="hc-dv-orig"> ({{ m.dieu_van }})</small></span>
             <span class="hc-conf">#{{ m.so }}</span>
           </div>
         </div>
         <div v-if="tbMulti.nguyen_hoi" class="hc-dv-block">
           <h4>🌌 元会运世法 <span class="hc-pending">元{{ tbMulti.nguyen_hoi.nguyen_so }} 会{{ tbMulti.nguyen_hoi.hoi_so }} 运{{ tbMulti.nguyen_hoi.van_so }} 世{{ tbMulti.nguyen_hoi.the_so }}</span></h4>
           <div v-for="(m,i) in [...tbMulti.nguyen_hoi.dieu_van_nguyen_hoi, ...tbMulti.nguyen_hoi.dieu_van_van_the]" :key="'nh'+i" class="hc-dv-row">
-            <span class="hc-dv-zh">{{ m.dieu_van || "—" }}</span>
+            <span class="hc-dv-zh">{{ m.vi || m.dieu_van || "—" }}<small v-if="m.vi && m.dieu_van" class="hc-dv-orig"> ({{ m.dieu_van }})</small></span>
             <span class="hc-conf">#{{ m.so }}</span>
           </div>
         </div>
         <div v-if="tbMulti.truoc_sau && tbMulti.truoc_sau.dieu_van_truoc" class="hc-dv-block">
           <h4>🀄 前后卦取数法 <span class="hc-pending">前 {{ tbMulti.truoc_sau.truoc_que }} · 后 {{ tbMulti.truoc_sau.sau_que }}</span></h4>
           <div v-for="(m,i) in [...tbMulti.truoc_sau.dieu_van_truoc, ...tbMulti.truoc_sau.dieu_van_sau]" :key="'ts'+i" class="hc-dv-row">
-            <span class="hc-dv-zh">{{ m.dieu_van || "—" }}</span>
+            <span class="hc-dv-zh">{{ m.vi || m.dieu_van || "—" }}<small v-if="m.vi && m.dieu_van" class="hc-dv-orig"> ({{ m.dieu_van }})</small></span>
             <span class="hc-conf">#{{ m.so }}</span>
           </div>
         </div>
         <div v-if="tbMulti.tien_hau && tbMulti.tien_hau.dieu_van_tien_thien" class="hc-dv-block">
           <h4>☯ 先后天卦八卦加则 <span class="hc-pending">先天 {{ tbMulti.tien_hau.tien_thien_que }} · 后天 {{ tbMulti.tien_hau.hau_thien_que }}</span></h4>
           <div v-for="(m,i) in [...tbMulti.tien_hau.dieu_van_tien_thien, ...tbMulti.tien_hau.dieu_van_hau_thien]" :key="'tht'+i" class="hc-dv-row">
-            <span class="hc-dv-zh">{{ m.dieu_van || "—" }}</span>
+            <span class="hc-dv-zh">{{ m.vi || m.dieu_van || "—" }}<small v-if="m.vi && m.dieu_van" class="hc-dv-orig"> ({{ m.dieu_van }})</small></span>
             <span class="hc-conf">#{{ m.so }}</span>
           </div>
         </div>
         <div v-if="tbMulti.nhat_chu && tbMulti.nhat_chu.dieu_van" class="hc-dv-block">
           <h4>🌅 日主化卦 <span class="hc-pending">{{ tbMulti.nhat_chu.que }}</span></h4>
           <div v-for="(m,i) in tbMulti.nhat_chu.dieu_van" :key="'nc'+i" class="hc-dv-row">
-            <span class="hc-dv-zh">{{ m.dieu_van || "—" }}</span>
+            <span class="hc-dv-zh">{{ m.vi || m.dieu_van || "—" }}<small v-if="m.vi && m.dieu_van" class="hc-dv-orig"> ({{ m.dieu_van }})</small></span>
             <span class="hc-conf">#{{ m.so }}</span>
           </div>
         </div>
         <div v-if="tbMulti.thap_nhi && tbMulti.thap_nhi.so" class="hc-dv-block">
           <h4>🌙 十二辟卦化卦 <span class="hc-pending">月 {{ tbMulti.thap_nhi.nguyet_chi }} → {{ tbMulti.thap_nhi.tich_que }}</span></h4>
           <div class="hc-dv-row">
-            <span class="hc-dv-zh">{{ tbMulti.thap_nhi.dieu_van || "—" }}</span>
+            <span class="hc-dv-zh">{{ tbMulti.thap_nhi.vi || tbMulti.thap_nhi.dieu_van || "—" }}<small v-if="tbMulti.thap_nhi.vi && tbMulti.thap_nhi.dieu_van" class="hc-dv-orig"> ({{ tbMulti.thap_nhi.dieu_van }})</small></span>
             <span class="hc-conf">#{{ tbMulti.thap_nhi.so }}</span>
           </div>
         </div>
         <div v-if="tbMulti.tien_hau_so && tbMulti.tien_hau_so.dieu_van_tien_thien" class="hc-dv-block">
           <h4>🔯 先后天卦取数 (互卦) <span class="hc-pending">先 {{ tbMulti.tien_hau_so.tien_thien_que }} · 后 {{ tbMulti.tien_hau_so.hau_thien_que }}</span></h4>
           <div v-for="(m,i) in [...tbMulti.tien_hau_so.dieu_van_tien_thien, ...tbMulti.tien_hau_so.dieu_van_hau_thien]" :key="'ths'+i" class="hc-dv-row">
-            <span class="hc-dv-zh">{{ m.dieu_van || "—" }}</span>
+            <span class="hc-dv-zh">{{ m.vi || m.dieu_van || "—" }}<small v-if="m.vi && m.dieu_van" class="hc-dv-orig"> ({{ m.dieu_van }})</small></span>
             <span class="hc-conf">#{{ m.so }}</span>
           </div>
         </div>
         <div v-if="tbMulti.luc_hao && tbMulti.luc_hao.dieu_van" class="hc-dv-block">
           <h4>⚊ 六爻干支和数 <span class="hc-pending">先天 {{ tbMulti.luc_hao.tien_thien_que }} · base {{ tbMulti.luc_hao.base }}</span></h4>
           <div v-for="(m,i) in tbMulti.luc_hao.dieu_van" :key="'lh'+i" class="hc-dv-row">
-            <span class="hc-dv-zh">{{ m.dieu_van || "—" }}</span>
+            <span class="hc-dv-zh">{{ m.vi || m.dieu_van || "—" }}<small v-if="m.vi && m.dieu_van" class="hc-dv-orig"> ({{ m.dieu_van }})</small></span>
             <span class="hc-conf">#{{ m.so }}</span>
           </div>
         </div>
@@ -457,11 +457,11 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
       </div>
       <div v-if="tbKaoKhac" class="hc-lapso">
         <div class="hc-bm-head">年柱 <b>{{ tbKaoKhac.nam_tru }}</b> → quẻ <b>{{ tbKaoKhac.que }}</b> · 父母爻 <b>{{ tbKaoKhac.phu_mau_chi }}</b> → dự đoán cha/mẹ tuổi <b>{{ tbKaoKhac.sinh_tieu_du_doan }}</b></div>
-        <div class="hc-dv-row"><span class="hc-dv-muc">CHA (乾宫)</span><span class="hc-dv-zh">{{ tbKaoKhac.cha && tbKaoKhac.cha.dieu_van_chuan }}</span><span class="hc-conf">#{{ tbKaoKhac.cha && tbKaoKhac.cha.mat_so }}</span></div>
-        <div class="hc-dv-row"><span class="hc-dv-muc">MẸ (坤宫)</span><span class="hc-dv-zh">{{ tbKaoKhac.me && tbKaoKhac.me.dieu_van_chuan }}</span><span class="hc-conf">#{{ tbKaoKhac.me && tbKaoKhac.me.mat_so }}</span></div>
+        <div class="hc-dv-row"><span class="hc-dv-muc">CHA (乾宫)</span><span class="hc-dv-zh">{{ tbKaoKhac.cha && (tbKaoKhac.cha.vi || tbKaoKhac.cha.dieu_van_chuan) }}<small v-if="tbKaoKhac.cha && tbKaoKhac.cha.vi && tbKaoKhac.cha.dieu_van_chuan" class="hc-dv-orig"> ({{ tbKaoKhac.cha.dieu_van_chuan }})</small></span><span class="hc-conf">#{{ tbKaoKhac.cha && tbKaoKhac.cha.mat_so }}</span></div>
+        <div class="hc-dv-row"><span class="hc-dv-muc">MẸ (坤宫)</span><span class="hc-dv-zh">{{ tbKaoKhac.me && (tbKaoKhac.me.vi || tbKaoKhac.me.dieu_van_chuan) }}<small v-if="tbKaoKhac.me && tbKaoKhac.me.vi && tbKaoKhac.me.dieu_van_chuan" class="hc-dv-orig"> ({{ tbKaoKhac.me.dieu_van_chuan }})</small></span><span class="hc-conf">#{{ tbKaoKhac.me && tbKaoKhac.me.mat_so }}</span></div>
         <div v-if="tbKaoKhac.phu_mau_hoa_que" class="hc-dv-row">
           <span class="hc-dv-muc">父母生肖化卦</span>
-          <span class="hc-dv-zh">{{ tbKaoKhac.phu_mau_hoa_que.dieu_van || "—" }}</span>
+          <span class="hc-dv-zh">{{ tbKaoKhac.phu_mau_hoa_que.vi || tbKaoKhac.phu_mau_hoa_que.dieu_van || "—" }}<small v-if="tbKaoKhac.phu_mau_hoa_que.vi && tbKaoKhac.phu_mau_hoa_que.dieu_van" class="hc-dv-orig"> ({{ tbKaoKhac.phu_mau_hoa_que.dieu_van }})</small></span>
           <span class="hc-conf">#{{ tbKaoKhac.phu_mau_hoa_que.so }}</span>
         </div>
         <p :class="tbKaoKhac.ket_qua==='khớp' ? 'hc-tb-dao' : 'hc-pending'">{{ tbKaoKhac.ket_qua==='khớp' ? ('✓ ' + (tbKaoKhac.khop||[]).join('; ')) : (tbKaoKhac.ghi_chu || tbKaoKhac.ket_qua) }}</p>
@@ -489,7 +489,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           <template v-for="(v,i) in tbVanNien.dai_van.dai_van" :key="'dv'+i">
             <div v-for="(m,j) in v.dieu_van" :key="'dv'+i+'_'+j" class="hc-dv-row">
               <span class="hc-dv-muc">{{ v.van }} · {{ v.tuoi }}t</span>
-              <span class="hc-dv-zh">{{ m.dieu_van || "—" }}</span>
+              <span class="hc-dv-zh">{{ m.vi || m.dieu_van || "—" }}<small v-if="m.vi && m.dieu_van" class="hc-dv-orig"> ({{ m.dieu_van }})</small></span>
               <span class="hc-conf">#{{ m.so }}</span>
               <div v-if="tbDich[m.so]" class="hc-dv-luan">
                 <div class="hc-dv-vi">{{ tbDich[m.so].dich }}</div>
@@ -503,7 +503,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           <template v-for="(x,i) in tbVanNien.luu_nien.luu_nien" :key="'ln'+i">
             <div v-for="(m,j) in x.dieu_van" :key="'ln'+i+'_'+j" class="hc-dv-row">
               <span class="hc-dv-muc">{{ x.tuoi }}t · {{ x.nam }} {{ x.can_chi }}</span>
-              <span class="hc-dv-zh">{{ m.dieu_van || "—" }}</span>
+              <span class="hc-dv-zh">{{ m.vi || m.dieu_van || "—" }}<small v-if="m.vi && m.dieu_van" class="hc-dv-orig"> ({{ m.dieu_van }})</small></span>
               <span class="hc-conf">#{{ m.so }}</span>
               <div v-if="tbDich[m.so]" class="hc-dv-luan">
                 <div class="hc-dv-vi">{{ tbDich[m.so].dich }}</div>
@@ -615,6 +615,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
 .hc-paradigm { margin-top: 14px; font-size: .82rem; color: var(--read-text-dim); font-style: italic; }
 .hc-verse { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--read-border); border-radius: 10px; background: var(--read-bg-soft); }
 .hc-verse-no { font-weight: 700; color: var(--read-heading); }
+.hc-dv-orig { color: var(--read-text-dim); font-size: 0.85em; }
 .hc-conf { font-size: .7rem; color: var(--read-text-dim); margin-left: 8px; border: 1px solid var(--read-border); border-radius: 6px; padding: 1px 6px; }
 .hc-verse-zh { font-size: 1.05rem; margin-top: 4px; color: var(--read-han); }
 .hc-verse-vi { margin-top: 4px; font-size: .92rem; color: var(--read-text); }

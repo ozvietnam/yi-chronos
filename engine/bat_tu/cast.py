@@ -61,6 +61,7 @@ def cast_bat_tu(
     gender: str = "nam",
     birth_longitude: float | None = None,
     birth_mien: str | None = None,
+    day_pillar_convention: str | None = None,
 ) -> dict:
     """Cast a Bát Tự chart from a birth datetime.
 
@@ -91,7 +92,12 @@ def cast_bat_tu(
         gio_dong_ho = None
     lap_la = adjust_datetime(chuan, birth_longitude)
 
-    base = extract_tu_tru(lap_la, timezone, thoi_diem_giao_tiet=gio_dong_ho)
+    base = extract_tu_tru(
+        lap_la,
+        timezone,
+        thoi_diem_giao_tiet=gio_dong_ho,
+        day_pillar_convention=day_pillar_convention,
+    )
     day_master = base["day_master"]["stem"]
 
     pillars_annotated = _annotate_pillars_with_thap_than(base["pillars"], day_master)
@@ -165,6 +171,7 @@ def cast_bat_tu(
             "day_master": base["day_master"],
             "solar_term": base["solar_term"],
             "lunar": base["lunar"],
+            "day_pillar_convention": base["day_pillar_convention"],
         },
         "thap_than_meanings": THAP_THAN_MEANING,
         "thap_than_family_map": THAP_THAN_FAMILY,

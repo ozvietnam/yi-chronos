@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
 import { isOwner } from "../stores/authStore.js";
+import { activePerson } from "../stores/userDataStore.js";
 import { muiDangNhap } from "../lib/dongHo.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 import GioDongHo from "./GioDongHo.vue";
@@ -35,11 +36,25 @@ const selectedCung = ref(null);
 const showDetailBan = ref(false);
 const showIntroWiki = ref(false);
 
-// 📜 Personal reading state — "Đọc lá số sinh tôi theo Đàm Liên"
+// 📜 Personal reading state — ưu tiên hồ sơ activePerson (khách tự nhập ở Trang đầu), sau đó founderBirth.
 const personalInsights = ref(null);
 const personalLoading = ref(false);
 const personalError = ref("");
 const founderBirth = ref(null);
+
+const personalBirth = computed(() => {
+  const iso = activePerson.value?.birth_datetime_local;
+  if (iso && iso.length >= 16) {
+    const [dPart, tPart] = iso.replace(" ", "T").split("T");
+    if (!tPart) return founderBirth.value;
+    const [year, month, day] = dPart.split("-").map(Number);
+    const [hour, minute] = tPart.slice(0, 5).split(":").map(Number);
+    if ([year, month, day, hour, minute].every((n) => Number.isFinite(n))) {
+      return { year, month, day, hour, minute, timezone: activePerson.value?.timezone };
+    }
+  }
+  return founderBirth.value;
+});
 
 onMounted(async () => {
   try {
@@ -61,7 +76,7 @@ async function readPersonalChart() {
   personalError.value = "";
   personalInsights.value = null;
   try {
-    const birth = founderBirth.value || {
+    const birth = personalBirth.value || {
       year: form.value.year,
       month: form.value.month,
       day: form.value.day,
@@ -74,7 +89,9 @@ async function readPersonalChart() {
       body: JSON.stringify({
         year: birth.year, month: birth.month, day: birth.day,
         hour: birth.hour, minute: birth.minute,
-        timezone: muiDangNhap(chuoiGio(birth)),
+        timezone: birth.timezone && birth.timezone !== "Asia/Ho_Chi_Minh"
+          ? birth.timezone
+          : muiDangNhap(chuoiGio(birth)),
         method: "chabu",
       }),
     });
@@ -278,7 +295,12 @@ const catHungClass = (label) => {
         <h3>Luận lá số sinh theo Đàm Liên</h3>
         <p class="km-personal-sub">
           Đối chiếu sách Đàm Liên Chương I phần IV–V (tr. 36–50)
-          với bàn sinh của bạn (<span v-if="founderBirth" class="mono">{{ founderBirth.year }}-{{ String(founderBirth.month).padStart(2,'0') }}-{{ String(founderBirth.day).padStart(2,'0') }} {{ String(founderBirth.hour).padStart(2,'0') }}:{{ String(founderBirth.minute).padStart(2,'0') }}</span>).
+          <template v-if="personalBirth">
+            với bàn sinh của bạn (<span class="mono">{{ personalBirth.year }}-{{ String(personalBirth.month).padStart(2,'0') }}-{{ String(personalBirth.day).padStart(2,'0') }} {{ String(personalBirth.hour).padStart(2,'0') }}:{{ String(personalBirth.minute).padStart(2,'0') }}</span>).
+          </template>
+          <template v-else>
+            với ngày giờ đang nhập phía trên (chưa có hồ sơ sinh).
+          </template>
           Bấm nút để xem các mối liên hệ trong bàn ứng với lá số của bạn.
         </p>
         <button type="button" @click="readPersonalChart" :disabled="personalLoading"
