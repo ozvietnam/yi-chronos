@@ -239,7 +239,7 @@ def import_translations(
                     continue
                 if isinstance(seq_raw, str):
                     s = seq_raw.strip()
-                    if not s or not s.isdigit():
+                    if not s or not (s.isascii() and s.isdigit()):
                         _reject("lech_seq_no")
                         continue
                     seq_val = int(s)
