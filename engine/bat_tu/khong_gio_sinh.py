@@ -15,7 +15,10 @@ giờ sinh chưa xác định.
 from __future__ import annotations
 
 import math
+import re
 from collections import Counter
+from datetime import datetime
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from .cast import cast_bat_tu
 from .compatibility import NAP_AM_MAP
@@ -94,9 +97,16 @@ def danh_gia_khong_gio_sinh(
     """Quét 12 canh giờ (`Tý..Hợi`) để rút Lõi Bất Biến & phân bố độ bất định."""
     if gender not in ("nam", "nữ"):
         raise ValueError("gender must be 'nam' or 'nữ'")
-    day_str = birth_date_iso.strip()[:10]
-    if len(day_str) != 10 or day_str[4] != "-" or day_str[7] != "-":
+    from core import doi_gio
+
+    day_str = birth_date_iso.strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day_str):
         raise ValueError(f"birth_date_iso phải dạng YYYY-MM-DD, nhận: {birth_date_iso!r}")
+    noon_dt = datetime.fromisoformat(f"{day_str}T12:00:00")
+    try:
+        tz_obj = ZoneInfo(doi_gio.mui_dung(noon_dt, timezone))
+    except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
+        raise ValueError(f"Múi giờ không hợp lệ: {timezone!r}") from exc
 
     slots = list(CANH_GIO_12)
     if include_late_ty_2330:
@@ -208,12 +218,7 @@ def danh_gia_khong_gio_sinh(
     day_unique = sorted(set(day_vals))
 
     # Kiểm chính xác trọn ngày [00:00:00, 23:59:59] theo múi giờ sinh để không sót tiết khí giao sát biên 00:00–00:30 / 22:00–24:00.
-    from datetime import datetime
-    from zoneinfo import ZoneInfo
-    from core import doi_gio
     from core.tiet_khi import LAP_XUAN, tiet_khi_trong_nam
-
-    tz_obj = ZoneInfo(doi_gio.mui_dung(datetime.fromisoformat(f"{day_str}T12:00:00"), timezone))
     birth_year_int = int(day_str[:4])
     exact_jie_transition_in_day = False
     exact_lap_xuan_in_day = False

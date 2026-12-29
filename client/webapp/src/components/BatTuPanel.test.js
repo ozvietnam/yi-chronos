@@ -29,6 +29,19 @@ const DUONG = {
   "/api/bat-tu/suc-khoe": () => ({ suc_khoe: MAU.suc_khoe }),
   "/api/bat-tu/luc-than": () => ({ luc_than: MAU.luc_than }),
   "/api/bat-tu/luan-giai": () => ({ luan_giai: MAU.luan_giai }),
+  "/api/bat-tu/khong-gio-sinh": () => ({
+    n_hours_scanned: 12,
+    naive_noon_warning: "Không tự động gán giờ mặc định 12:00 Ngọ.",
+    invariant_pillars: {
+      year: { values: ["Canh Ngọ"], lap_xuan_transition_in_day: false },
+      month: { values: ["Kỷ Mão"], exact_jie_transition_in_day: false },
+      day: { values: ["Ất Dậu"] },
+    },
+    dung_than_distribution: { modal_element: "Thủy", modal_share: 0.58, entropy_bits: 1.42 },
+    vuong_nhuoc_distribution: { modal_tag: "nhược", modal_share: 0.67, entropy_bits: 0.92 },
+    ha_lac_distribution: { tien_thien_quai: { modal_value: "Thủy Hỏa Ký Tế", n_unique: 5, entropy_bits: 2.1 } },
+    hourly_details: [{ chi_gio: "Tý", hour_pillar: "Bính Tý", strength_tag: "nhược", dung_than_element: "Thủy", tien_thien_quai: "Thủy Hỏa Ký Tế" }],
+  }),
 };
 
 describe("BatTuPanel: năm mục đời sống", () => {
@@ -322,6 +335,22 @@ describe("BatTuPanel: năm mục đời sống", () => {
                       "bat_tu_ha_lac_v1", "Ghi chú thuật toán", "dự phòng"]) {
       expect(chu, cu).not.toContain(cu);
     }
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+
+  it("hộp thoại Không rõ giờ sinh gửi đúng ngày YYYY-MM-DD (không bịa T12:00) và hiện Lõi bất biến + entropy", async () => {
+    await bam('[data-test="btn-khong-ro-gio"]');
+    await bam('[data-test="btn-quet-12-canh"]');
+    const req = goi.find((g) => g.url.endsWith("/api/bat-tu/khong-gio-sinh"));
+    expect(req).toBeTruthy();
+    const payload = JSON.parse(req.body);
+    expect(payload.birth_date).toBe("1990-03-15");
+    expect(payload.timezone).toBe("Asia/Ho_Chi_Minh");
+    const box = host.querySelector('[data-test="nh-result"]');
+    expect(box).not.toBeNull();
+    expect(box.textContent).toContain("Ất Dậu");
+    expect(box.textContent).toContain("1.42 bit");
+    expect(box.textContent).toContain("12:00 Ngọ");
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
 });

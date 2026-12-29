@@ -236,5 +236,3 @@ tests/test_yi_publishing_books_store.py
 tests/test_yi_publishing_jobs.py
 tests/test_yi_publishing_plan_generator.py
 tests/test_yolo_e2e.py
-tests/thiet_ban_ky_mon_lab/test_kiem_chung_ky_mon.py
-tests/thiet_ban_ky_mon_lab/test_kiem_chung_thiet_ban.py

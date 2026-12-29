@@ -19,7 +19,7 @@
 - [x] **Mốc 2+3 & `W06-MOC3` (`#170..#180`):** `135/135` Kim Cương, `197` thẻ, `560` từ điển, PDF disk-cache `< 1s`.
 
 ## 🔄 Đang làm — Mốc hiện tại
-- [ ] **Tích hợp M5–M6 lên live (`agy/wire-m5-m6-live`):** nối `POST /api/bat-tu/khong-gio-sinh` (kèm sửa `doi_gio.mui_dung` cho `1960-06-05` `Etc/GMT-7`) & nút `"Không rõ giờ sinh? Xem 12 canh giờ"` trong `BatTuPanel.vue`, gắn `Adr0002PolyphonicCard.vue` vào `WikiChuyenKhao12Phai.vue` & `BatTuPanel.vue`, thêm 4 tệp test M5+lab vào `tests/gate_files.txt` (`EXPECTED_FILES=240`), dọn 2 liên kết tệp tạm cục bộ trong `#190`, deploy live `https://kinhdich.online` & kiểm sống bằng tài khoản `user`.
+- [ ] **Tích hợp M5–M6 lên live (`agy/wire-m5-m6-live`):** nối `POST /api/bat-tu/khong-gio-sinh` (kèm sửa `doi_gio.mui_dung` cho `1960-06-05` `Etc/GMT-7`) & nút `"Không rõ giờ sinh? Xem 12 canh giờ"` trong `BatTuPanel.vue`, gắn `Adr0002PolyphonicCard.vue` vào `WikiChuyenKhao12Phai.vue` & `BatTuPanel.vue`, thêm 2 tệp test M5 (`test_m5_bat_tu_ha_lac_fixes.py`, `test_m5_tu_vi_fixes.py`) vào `tests/gate_files.txt` (`EXPECTED_FILES=238`; giữ riêng `tests/thiet_ban_ky_mon_lab/*` vì `gate.sh` khóa mẫu `tests/test_*.py` và cấm `pytest.skip` khi thiếu `wiki.sqlite3`), dọn 2 liên kết tệp tạm cục bộ trong `#190`, deploy live `https://kinhdich.online` & kiểm sống bằng tài khoản `user`.
 
 ## 🔴 Chờ CEO (Đèn Đỏ)
 - [ ] Bật cổng nạp xu thật (`payOS`/`SePay`) & thử giao dịch `10.000đ`.

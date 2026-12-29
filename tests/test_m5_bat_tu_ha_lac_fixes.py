@@ -369,4 +369,8 @@ def test_api_khong_gio_sinh_endpoint_and_validation():
 
     bad = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "1990/03/14", "gender": "nam"})
     assert bad.status_code == 400
+    bad_trail = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "1990-03-14abc", "gender": "nam"})
+    assert bad_trail.status_code == 400
+    bad_tz = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "1990-03-14", "gender": "nam", "timezone": "Mars/Olympus"})
+    assert bad_tz.status_code == 400
 

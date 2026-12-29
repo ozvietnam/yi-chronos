@@ -26,6 +26,7 @@ const inputTimezone = computed(() => muiCua(inputBirth.value));   // theo hồ s
 const showHourQuiz = ref(false);
 const showNoHourModal = ref(false);
 const noHourDate = ref("");
+const noHourUnknown = ref(true);
 const noHourGender = ref("nam");
 const noHourLoading = ref(false);
 const noHourError = ref("");
@@ -34,6 +35,7 @@ const noHourData = ref(null);
 function openNoHourModal() {
   const existing = (inputBirth.value || "").slice(0, 10);
   if (/^\d{4}-\d{2}-\d{2}$/.test(existing)) noHourDate.value = existing;
+  noHourUnknown.value = true;
   noHourGender.value = inputGender.value || "nam";
   noHourError.value = "";
   showNoHourModal.value = true;
@@ -58,7 +60,7 @@ async function runNoHourScan() {
       body: JSON.stringify({
         birth_date: day,
         gender: noHourGender.value,
-        timezone: inputTimezone.value || "Asia/Ho_Chi_Minh",
+        timezone: muiCua(day) || "Asia/Ho_Chi_Minh",
         include_ha_lac: true,
       }),
     });
@@ -1830,7 +1832,8 @@ function formatSolarDateTime(iso) {
           <ONgaySinh
             v-model="noHourDate"
             :allowUnknownHour="true"
-            :birthHourUnknown="true"
+            :birthHourUnknown="noHourUnknown"
+            @update:birthHourUnknown="noHourUnknown = $event"
             @ngay="onNoHourDate"
           />
           <label class="nh-gender">
@@ -1844,6 +1847,7 @@ function formatSolarDateTime(iso) {
             {{ noHourLoading ? "Đang quét 12 canh…" : "Quét 12 canh giờ" }}
           </button>
         </div>
+        <p v-if="!noHourUnknown" class="nh-note-sm">Đã chọn giờ cụ thể — hệ thống vẫn quét trọn 12 canh giờ của ngày này để bạn đối chiếu đầy đủ.</p>
         <p v-if="noHourError" class="status-message error">{{ noHourError }}</p>
         <div v-if="noHourData" class="nh-result" data-test="nh-result">
           <p class="nh-warn" role="note">{{ noHourData.naive_noon_warning }}</p>
@@ -3994,9 +3998,9 @@ function formatSolarDateTime(iso) {
   box-shadow: var(--read-shadow-card);
 }
 .nh-title { margin: 0 0 0.4rem; color: var(--read-text); }
-.nh-desc { margin: 0 0 0.8rem; color: var(--read-text-muted); font-size: 0.92rem; line-height: 1.5; }
+.nh-desc { margin: 0 0 0.8rem; color: var(--read-text-dim); font-size: 0.92rem; line-height: 1.5; }
 .nh-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.7rem; margin-bottom: 0.8rem; }
-.nh-gender { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.86rem; color: var(--read-text-muted); }
+.nh-gender { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.86rem; color: var(--read-text-dim); }
 .nh-gender select {
   padding: 0.45rem 0.65rem;
   border: 1px solid var(--read-border-strong);
@@ -4029,12 +4033,13 @@ function formatSolarDateTime(iso) {
   border-radius: 6px;
   color: var(--read-text);
 }
-.nh-card small { color: var(--read-text-muted); font-size: 0.8rem; }
+.nh-card small { color: var(--read-text-dim); font-size: 0.8rem; }
+.nh-note-sm { margin: 0 0 0.6rem; color: var(--read-text-dim); font-size: 0.84rem; }
 .nh-card small.nh-alert { color: var(--read-vermilion); font-weight: 600; }
 .nh-table-wrap { overflow-x: auto; }
 .nh-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; color: var(--read-text); }
 .nh-table th, .nh-table td { padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--read-border); text-align: left; }
-.nh-table th { color: var(--read-text-muted); font-weight: 600; }
+.nh-table th { color: var(--read-text-dim); font-weight: 600; }
 .bt-find-hour {
   padding: 0.5rem 1rem;
   background: var(--read-cite-bg);
