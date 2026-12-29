@@ -39,12 +39,10 @@ def test_km1_astronomy_precision_and_chabu_zhirun_divergence():
     assert km1["end_of_month_hour23_bug"]["failed"] == 0
 
 
-def test_km2_phi_dieu_bug_reproducible_directly():
-    """Tái kiểm trực tiếp lỗi `engine/ky_mon/cast.py:227` (丙 + 壬 bị gắn nhầm Phi Điểu)."""
-    thien = {"坎": "丙"}
-    dia = {"坎": "壬"}
-    matched = km_cast.detect_cach_cuc(thien, dia)
-    assert any(c["name"] == "Phi Điểu Trật Huyệt" for c in matched)
+def test_km2_phi_dieu_bug_fixed_while_history_preserved():
+    """Đã vá lỗi `engine/ky_mon/cast.py:225`: `丙 + 壬` KHÔNG còn gắn nhầm Phi Điểu; `丙 + 戊` vẫn khớp."""
+    assert not any(c["name"] == "Phi Điểu Trật Huyệt" for c in km_cast.detect_cach_cuc({"坎": "丙"}, {"坎": "壬"}))
+    assert any(c["name"] == "Phi Điểu Trật Huyệt" for c in km_cast.detect_cach_cuc({"坎": "丙"}, {"坎": "戊"}))
 
     km2 = _load()["km2_base_rates_and_bugs"]
     pd = km2["phi_dieu_trat_huyet_bug"]

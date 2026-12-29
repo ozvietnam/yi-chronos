@@ -704,10 +704,73 @@ def test_detect_cach_cuc_returns_list():
     assert isinstance(result, list)
     assert result == []
 
-    # Phi Điểu Trật Huyệt case: Thiên Bính + Địa Mậu (Lục Giáp ẩn)
+    # Phi Điểu Trật Huyệt case: Thiên Bính + Địa Mậu (Giáp Tý ẩn)
     result = detect_cach_cuc({"離": "丙"}, {"離": "戊"})
     names = [cc["name"] for cc in result]
     assert "Phi Điểu Trật Huyệt" in names
+
+    # Hồi quy P0 #190 (KM2): 5 Lục Nghi còn lại KHÔNG phải Phi Điểu Trật Huyệt
+    for wrong_dia in ("己", "庚", "辛", "壬", "癸"):
+        bad = detect_cach_cuc({"離": "丙"}, {"離": wrong_dia})
+        assert "Phi Điểu Trật Huyệt" not in [cc["name"] for cc in bad], wrong_dia
+
+
+def test_personal_reading_no_founder_1988_leak():
+    """Hồi quy P0 #190 (KM2): người sinh ngày khác KHÔNG bị rò rỉ dữ liệu mẫu 1988."""
+    import json
+    from engine.ky_mon import cast, interpret_personal_chart
+
+    forbidden = (
+        "1988", "Thiên Đồng", "Vũ Khúc", "Dụng Mộc", "Hỷ Thủy", "Kỵ Kim",
+        "Hạ Chí ~6/22", "Dương Cục 9 = đỉnh cuối", "Lục Hợp + Thiên Cầm ở Khảm",
+    )
+    for y, m, d, hh, mm in ((1995, 11, 20, 9, 15), (2001, 1, 10, 14, 0), (1979, 8, 18, 6, 40)):
+        state = cast(y, m, d, hh, mm)
+        insights = interpret_personal_chart(state)
+        ids = {ins["id"] for ins in insights}
+        assert "cross_ref_tu_vi" not in ids
+        assert "cross_ref_bat_tu" not in ids
+        assert "cross_ref_kinh_dich" not in ids
+        assert "dai_van_cycle" in ids
+        dv = next(ins for ins in insights if ins["id"] == "dai_van_cycle")
+        assert str(y) in dv["dam_lien_quote"]
+        blob = json.dumps(insights, ensure_ascii=False)
+        for token in forbidden:
+            assert token not in blob, f"Rò rỉ '{token}' ở ngày sinh {y}-{m:02d}-{d:02d}"
+
+    # Không có năm sinh trong state thì bỏ qua dai_van_cycle (không bịa 1988)
+    no_input_state = cast(1995, 11, 20, 9, 15)
+    no_input_state.pop("input", None)
+    assert "dai_van_cycle" not in {ins["id"] for ins in interpret_personal_chart(no_input_state)}
+
+    # Hồi quy P1 kiểm toán #192: truc_dong_hop_luc, mang_chung_threshold, dinh_huu_tam phải đọc động
+    st_east = cast(2015, 8, 16, 9, 31)
+    ins_east = {ins["id"]: ins for ins in interpret_personal_chart(st_east)}
+    if "truc_dong_hop_luc" in ins_east:
+        east_blob = json.dumps(ins_east["truc_dong_hop_luc"], ensure_ascii=False)
+        assert "2 Tam Kỳ" not in east_blob
+        assert "Cửu Địa (cát)" not in east_blob
+
+    st_mc = cast(2019, 6, 7, 10, 0)
+    ins_mc = {ins["id"]: ins for ins in interpret_personal_chart(st_mc)}
+    assert "mang_chung_threshold" in ins_mc
+    mc_blob = json.dumps(ins_mc["mang_chung_threshold"], ensure_ascii=False)
+    for bad_mc in ("ĐẠT ĐỈNH SỚM", "expansion-leader", "introspection-builder"):
+        assert bad_mc not in mc_blob
+    if "dinh_huu_tam" in ins_mc:
+        dht = ins_mc["dinh_huu_tam"]
+        assert dht["cung"] != "Chấn"
+        assert "face Đông" not in dht["life_application"]
+
+    # Hồi quy P2 #192: khóa tồn tại nhưng giá trị None + bàn cân bằng 0:0 không crash / không báo sai
+    null_ins = interpret_personal_chart({"cach_cuc_detected": None, "bai_cuc": None})
+    ratio_ins = next(ins for ins in null_ins if ins["id"] == "than_ratio")
+    assert "cân bằng" in ratio_ins["life_application"].lower()
+    assert "NHIỀU cảnh báo hơn" not in ratio_ins["life_application"]
+    null_mc = interpret_personal_chart({"tiet_khi_zh": "芒種", "bai_cuc": {"cuc_so": 5, "duong_am": None}})
+    assert any(ins["id"] == "mang_chung_threshold" for ins in null_mc)
+    empty_mc = next(ins for ins in interpret_personal_chart({"tiet_khi_zh": "芒種", "bai_cuc": None}) if ins["id"] == "mang_chung_threshold")
+    assert "None" not in empty_mc["title"]
 
 
 def test_theo_3_tranh_5_rule():

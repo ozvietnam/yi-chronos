@@ -211,7 +211,7 @@ CACH_CUC_CANON = {
     "Phi Điểu Trật Huyệt": {
         "zh": "飛鳥跌穴", "loai": "đại cát",
         "tom": "Trăm sự thuận lợi",
-        "dieu_kien": "Thiên Bàn số Bính, Địa Bàn Lục Giáp (cùng cung)",
+        "dieu_kien": "Thiên Bàn số Bính, Địa Bàn Mậu (Giáp Tý ẩn, cùng cung)",
         "usage": "Mọi việc dễ thành công",
         "check": "phi_dieu_trat_huyet",
     },

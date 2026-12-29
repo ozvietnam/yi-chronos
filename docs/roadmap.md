@@ -2,7 +2,7 @@
 
 > Bản đồ tiến độ gọn (`<= 80` dòng / `<= 8 KB`). Lịch sử chi tiết lưu nguyên văn tại [roadmap-den-2026-12-28.md](lich-su/roadmap-den-2026-12-28.md).
 
-**Cập nhật:** 2026-12-29 · Đã gộp `#181..#190` (`main @ 2123d3e6c`); PR tích hợp `agy/wire-m5-m6-live` đang đưa trọn M5–M6 lên live.
+**Cập nhật:** 2026-12-29 · Đã live `https://kinhdich.online @ 6e84ba639` (`#181..#191`); đang hoàn tất PR `#192` vá 2 lỗi P0 Kỳ Môn.
 
 ## 🏁 Đích cuối
 1. Mỗi cuốn sách đi hết bookflow 6 bước và có bản PDF trong `docs/PUBLISHING-LEDGER.md`.
@@ -19,7 +19,8 @@
 - [x] **Mốc 2+3 & `W06-MOC3` (`#170..#180`):** `135/135` Kim Cương, `197` thẻ, `560` từ điển, PDF disk-cache `< 1s`.
 
 ## 🔄 Đang làm — Mốc hiện tại
-- [ ] **Tích hợp M5–M6 lên live (`agy/wire-m5-m6-live`):** nối `POST /api/bat-tu/khong-gio-sinh` (kèm sửa `doi_gio.mui_dung` cho `1960-06-05` `Etc/GMT-7`) & nút `"Không rõ giờ sinh? Xem 12 canh giờ"` trong `BatTuPanel.vue`, gắn `Adr0002PolyphonicCard.vue` vào `WikiChuyenKhao12Phai.vue` & `BatTuPanel.vue`, thêm 2 tệp test M5 (`test_m5_bat_tu_ha_lac_fixes.py`, `test_m5_tu_vi_fixes.py`) vào `tests/gate_files.txt` (`EXPECTED_FILES=238`; giữ riêng `tests/thiet_ban_ky_mon_lab/*` vì `gate.sh` khóa mẫu `tests/test_*.py` và cấm `pytest.skip` khi thiếu `wiki.sqlite3`), dọn 2 liên kết tệp tạm cục bộ trong `#190`, deploy live `https://kinhdich.online` & kiểm sống bằng tài khoản `user`.
+- [x] **Tích hợp M5–M6 lên live (`#191`, `6e84ba639`):** đã triển khai live `https://kinhdich.online`, `9/9` luồng UX sau đăng nhập ĐẠT, `0` lỗi `HTTP >= 400`/console.
+- [ ] **Vá 2 lỗi P0 `engine/ky_mon/` (`agy/fix-ky-mon-2-p0`):** sửa `cast.py:225` (*Phi Điểu Trật Huyệt* chỉ khớp `丙 + 戊`) và gỡ rò rỉ dữ liệu mẫu `1988` trong `personal_reading.py` (tính động `4_truc_resonance`, `bai_cuc_birth`, `dai_van_cycle`, `fingerprint_summary`, bỏ `cross_ref_tu_vi`/`bat_tu`/`kinh_dich` tĩnh).
 
 ## 🔴 Chờ CEO (Đèn Đỏ)
 - [ ] Bật cổng nạp xu thật (`payOS`/`SePay`) & thử giao dịch `10.000đ`.

@@ -220,12 +220,12 @@ def detect_cach_cuc(thien_ban_raw: dict, dia_ban_raw: dict, mon_raw: dict | None
         if not thien_can or not dia_can:
             continue
 
-        # Phi Điểu Trật Huyệt: Thiên Bàn Bính, Địa Bàn Lục Giáp (=Mậu ẩn Giáp Tý)
-        # Vì Giáp ẨN, mapping: Mậu=Giáp Tý, Kỷ=Giáp Tuất, etc. Bất kỳ Lục Nghi nào ở Địa Bàn = "Lục Giáp ẩn"
-        if thien_can == "丙" and dia_can in {"戊", "己", "庚", "辛", "壬", "癸"}:
+        # Phi Điểu Trật Huyệt (飛鳥跌穴): Thiên Bàn Bính (丙), Địa Bàn Mậu (戊 — Giáp Tý ẩn).
+        # Không mở rộng sang 5 Lục Nghi còn lại (tránh gắn nhầm "Đại cát" cho Kỷ/庚/辛/壬/癸).
+        if thien_can == "丙" and dia_can == "戊":
             cc = CACH_CUC_CANON["Phi Điểu Trật Huyệt"].copy()
             cc["cung_phat_hien"] = cung
-            cc["chi_tiet"] = f"Cung {cung}: Thiên={thien_can} (Bính), Địa={dia_can} (ẩn Giáp)"
+            cc["chi_tiet"] = f"Cung {cung}: Thiên={thien_can} (Bính), Địa={dia_can} (Mậu — ẩn Giáp Tý)"
             matched.append({"name": "Phi Điểu Trật Huyệt", **cc})
 
         # Thanh Long Hồi Thủ: cần Trực Phù — skip auto-detect, vì cần state nhiều hơn
