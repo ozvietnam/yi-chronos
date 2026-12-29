@@ -182,10 +182,18 @@ def generate_life_overview(
     gender = _gioi(gender)
     timezone = timezone or "Asia/Ho_Chi_Minh"
     bt = cast_bat_tu(birth_datetime_local=birth_iso, timezone=timezone, gender=gender)
+    from zoneinfo import ZoneInfo
+    from core import doi_gio
     from engine.tu_vi.from_birth import nam_am_lich
     _bstr = str(birth_iso).strip()
     _by = int(_bstr) if (len(_bstr) == 4 and _bstr.isdigit()) else nam_am_lich(_bstr, timezone)
     tuoi = _nam_nay() - _by + 1
+    _today = datetime.now(ZoneInfo(doi_gio.mui_hien_tai(timezone))).date()
+    if len(_bstr) == 4 and _bstr.isdigit():
+        tuoi_tay = _today.year - int(_bstr)
+    else:
+        _bdate = datetime.fromisoformat(_bstr.replace("Z", "+00:00").replace(" ", "T")).date()
+        tuoi_tay = _today.year - _bdate.year - ((_today.month, _today.day) < (_bdate.month, _bdate.day))
 
     # ─── 1: Bốn trụ ────────────────────────────────────────
     tt = bt["tu_tru"]
@@ -245,11 +253,14 @@ def generate_life_overview(
     # ─── ASSEMBLE FULL REPORT ──────────────────────────────
     return {
         "meta": {
-            "name": name,
+            "name": (name or "").strip() or "Bạn",
             "gender": gender,
             "birth_iso": birth_iso,
             "report_version": "2.0",
             "tuoi": tuoi,
+            "tuoi_tay": tuoi_tay,
+            "tuoi_note": "Tính theo tuổi ta (năm sinh tính là 1 tuổi), đồng bộ Trang đầu và Hoàng Cực.",
+            "source_ref": bt.get("source_ref", "Thiệu Vĩ Hoa «Dự đoán theo Tứ trụ»"),
         },
         "section_1_tu_tru": {
             "title": "I. Bốn trụ của ngày sinh",
@@ -270,14 +281,19 @@ def generate_life_overview(
         },
         "section_3_dung_than": {
             "title": "III. Hành nên dựa vào",
+            "source_ref": "Thiệu Vĩ Hoa «Dự đoán theo Tứ trụ» (tr. 331–355) & «Cùng Thông Bảo Giám»",
             **dung_than,
         },
         "section_4_dai_van": {
             "title": "IV. Các chặng mười năm",
+            "tuoi": tuoi,
+            "tuoi_tay": tuoi_tay,
+            "source_ref": "Thiệu Vĩ Hoa «Dự đoán theo Tứ trụ» (phép khởi đại vận)",
             "vans": dai_van,
         },
         "section_5_ha_lac": {
             "title": "V. Hai quẻ của đời mình, theo Hà Lạc",
+            "source_ref": "«Tám chữ Hà Lạc» (tr. 40, năm sinh tính là tuổi 1)",
             **ha_lac,
         },
         "section_6_career": {

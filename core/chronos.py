@@ -198,10 +198,25 @@ def estimate_moon_phase(local_dt: datetime) -> MoonPhase:
 # trụ》): "Giờ Tí là ranh giới giữa ngày hôm trước và ngày hôm sau, mà 23 giờ đã là
 # giờ Tí rồi". Corroborated by `bat-tu-ha-lac` + `can-chi-thong-luan`. Configurable
 # via env YI_ZI_CONVENTION = "early" (default, 23:00→next day) | "late" (00:00 boundary).
-_EARLY_ZI = os.environ.get("YI_ZI_CONVENTION", "early").lower() != "late"
+def _default_early_zi() -> bool:
+    return os.environ.get("YI_ZI_CONVENTION", "early").strip().lower() != "late"
 
 
-def _lunar_via_sxtwl(local_dt: datetime, early_zi: bool = _EARLY_ZI) -> tuple[int, int, int, bool]:
+def _resolve_early_zi(day_pillar_convention: str | None) -> bool:
+    if day_pillar_convention is None:
+        return _default_early_zi()
+    conv = str(day_pillar_convention).strip().lower()
+    if conv in ("early_zi", "early", "sxtwl_zao_zi"):
+        return True
+    if conv in ("late_zi", "late", "midnight", "sxtwl_wan_zi"):
+        return False
+    raise ValueError(
+        f"day_pillar_convention không hợp lệ: {day_pillar_convention!r} "
+        "(chỉ nhận 'early_zi', 'late_zi', hoặc 'midnight')"
+    )
+
+
+def _lunar_via_sxtwl(local_dt: datetime, early_zi: bool | None = None) -> tuple[int, int, int, bool]:
     """Lunar (day, month, year, is_leap) via sxtwl — single calendar source (#15).
 
     Unifies the lunar date on sxtwl (same system Tử Vi an-sao + the can-chi pillars
@@ -209,6 +224,8 @@ def _lunar_via_sxtwl(local_dt: datetime, early_zi: bool = _EARLY_ZI) -> tuple[in
     """
     import sxtwl
 
+    if early_zi is None:
+        early_zi = _default_early_zi()
     eff_date = local_dt.date()
     if early_zi and local_dt.hour >= 23:
         eff_date = eff_date + timedelta(days=1)
@@ -229,7 +246,7 @@ def truc_cua_ngay(chi_ngay: int, chi_thang: int) -> str:
     return TRUC_SEQUENCE[(chi_ngay - chi_thang) % len(TRUC_SEQUENCE)]
 
 
-def _chi_thang_cua_ngay_lich(local_dt: datetime, early_zi: bool = _EARLY_ZI) -> int:
+def _chi_thang_cua_ngay_lich(local_dt: datetime, early_zi: bool | None = None) -> int:
     """Chi tháng của cả NGÀY lịch: ngày có tiết đầu tháng thì thuộc tháng mới trọn ngày.
 
     Trực là nhãn của một ngày nên không đổi giữa ngày; trụ tháng của người sinh thì đổi đúng giờ
@@ -237,20 +254,30 @@ def _chi_thang_cua_ngay_lich(local_dt: datetime, early_zi: bool = _EARLY_ZI) -> 
     """
     import sxtwl
 
+    if early_zi is None:
+        early_zi = _default_early_zi()
     ngay = local_dt.date()
     if early_zi and local_dt.hour >= 23:
         ngay = ngay + timedelta(days=1)
     return sxtwl.fromSolar(ngay.year, ngay.month, ngay.day).getMonthGZ().dz
 
 
-def build_almanac(local_dt: datetime, cycle_idx: int, month_idx: int, hour_idx: int) -> AlmanacInfo:
-    l_day, l_month, l_year, l_leap = _lunar_via_sxtwl(local_dt)
+def build_almanac(
+    local_dt: datetime,
+    cycle_idx: int,
+    month_idx: int,
+    hour_idx: int,
+    early_zi: bool | None = None,
+) -> AlmanacInfo:
+    if early_zi is None:
+        early_zi = _default_early_zi()
+    l_day, l_month, l_year, l_leap = _lunar_via_sxtwl(local_dt, early_zi=early_zi)
     weekday_vi = WEEKDAY_VI[local_dt.weekday()]
     return AlmanacInfo(
         lunar_date=f"{l_day:02d}/{l_month:02d}/{l_year}",
         lunar_is_leap_month=l_leap,
         weekday_vi=weekday_vi,
-        truc_of_day=truc_cua_ngay(cycle_idx % 12, _chi_thang_cua_ngay_lich(local_dt)),
+        truc_of_day=truc_cua_ngay(cycle_idx % 12, _chi_thang_cua_ngay_lich(local_dt, early_zi=early_zi)),
     )
 
 
@@ -262,7 +289,7 @@ def _cycle_index_from_gz(tg: int, dz: int) -> int:
 
 def _ganzhi_via_sxtwl(
     local_dt: datetime,
-    early_zi: bool = _EARLY_ZI,
+    early_zi: bool | None = None,
     thoi_diem_giao_tiet: datetime | None = None,
 ) -> tuple[int, int, int, int, int]:
     """Compute (year_idx, month_idx, day_idx, hour_idx, day_stem) as 60-cycle indices.
@@ -282,6 +309,8 @@ def _ganzhi_via_sxtwl(
 
     from core.tiet_khi import can_chi_nam_thang
 
+    if early_zi is None:
+        early_zi = _default_early_zi()
     eff_date = local_dt.date()
     if early_zi and local_dt.hour >= 23:
         eff_date = eff_date + timedelta(days=1)
@@ -304,15 +333,17 @@ def calculate_chronos_state(
     datetime_local: str | None = None,
     timezone_name: str = "Asia/Ho_Chi_Minh",
     thoi_diem_giao_tiet: datetime | None = None,
+    day_pillar_convention: str | None = None,
 ) -> ChronosState:
+    early_zi = _resolve_early_zi(day_pillar_convention)
     dong_ho = parse_local_datetime(datetime_local, timezone_name)   # giờ trên giấy, chỉ để trả lại cho người đọc
     # Từ đây xuống mọi phép tính dùng giờ đã lùi (ADR-0040); người sinh ngoài 1943–1975 thì hai giờ là một.
     local_dt = gio_lap_la(datetime_local, timezone_name) if datetime_local else dong_ho
     moc_tiet = thoi_diem_giao_tiet or local_dt
     # Can-chi (year/month/day/hour): năm, tháng theo đúng giờ giao tiết; ngày theo vòng 60 ngày
-    # của sxtwl; giờ Tý từ 23 giờ tính sang ngày sau.
+    # của sxtwl; quy ước giờ Tý theo `early_zi` (mặc định 23:00 sang ngày mới).
     year_idx, month_idx, cycle_idx, hour_idx, _day_stem = _ganzhi_via_sxtwl(
-        local_dt, thoi_diem_giao_tiet=moc_tiet
+        local_dt, early_zi=early_zi, thoi_diem_giao_tiet=moc_tiet
     )
     # Tiết khí lấy từ sxtwl theo cùng thời điểm với trụ tháng, nên hai thứ không bao giờ lệch nhau.
     truoc, sau = tiet_khi_quanh(moc_tiet)
@@ -336,7 +367,7 @@ def calculate_chronos_state(
             solar_longitude=solar_longitude,
         ),
         moon_phase=estimate_moon_phase(local_dt),
-        almanac=build_almanac(local_dt, cycle_idx, month_idx, hour_idx),
+        almanac=build_almanac(local_dt, cycle_idx, month_idx, hour_idx, early_zi=early_zi),
         cycle_60_idx=cycle_idx,
-        day_pillar_convention="sxtwl_zao_zi" if _EARLY_ZI else "sxtwl_wan_zi",
+        day_pillar_convention="sxtwl_zao_zi" if early_zi else "sxtwl_wan_zi",
     )

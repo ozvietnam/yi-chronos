@@ -19,10 +19,14 @@ const loiSinh = ref("");
 function dienTuHoSo(p) {
   if (!p?.birth_datetime_local) return;
   form.value.sinh = p.birth_datetime_local.slice(0, 16);
-  if (p.name) form.value.name = p.name;
+  form.value.name = (p.name || "").trim() || "Bạn";
   if (p.gender) form.value.gender = gioi(p.gender);
 }
-watch(() => activePerson.value?.person_key || activePerson.value?.id, () => dienTuHoSo(activePerson.value), { immediate: true });
+watch(
+  () => [activePerson.value?.person_key || activePerson.value?.id, activePerson.value?.name, activePerson.value?.birth_datetime_local],
+  () => dienTuHoSo(activePerson.value),
+  { immediate: true },
+);
 
 const report = ref(null);
 const loading = ref(false);
@@ -134,9 +138,10 @@ function printReport() {
             <p class="lo-subtitle">
               Sinh: {{ report.meta.birth_iso.slice(0,10) }} ·
               Giờ: {{ report.meta.birth_iso.slice(11,16) }} ·
-              {{ report.meta.gender === 'nam' ? 'Nam' : 'Nữ' }}
+              {{ report.meta.gender === 'nam' ? 'Nam' : 'Nữ' }}<template v-if="report.meta.tuoi"> · {{ report.meta.tuoi }} tuổi ta ({{ report.meta.tuoi_tay }} tuổi dương)</template>
             </p>
             <p class="lo-school">Theo hai môn Bát Tự và Hà Lạc</p>
+            <p v-if="report.meta.source_ref" class="lo-source">Nguồn: {{ report.meta.source_ref }}</p>
             <p class="lo-disclaimer">
               Bát Tự đọc tám chữ của năm, tháng, ngày, giờ sinh. Hà Lạc đổi tám chữ ấy thành hai quẻ Kinh Dịch.
               Đọc để soi lại mình, không phải lời đoán, cũng không thay bác sĩ hay người tư vấn.
@@ -204,12 +209,16 @@ function printReport() {
           <section class="lo-section">
             <h2>{{ report.section_3_dung_than.title }}</h2>
             <p v-for="c in report.section_3_dung_than.loi" :key="c">{{ c }}</p>
+            <p v-if="report.section_3_dung_than.source_ref" class="lo-source">Nguồn: {{ report.section_3_dung_than.source_ref }}</p>
           </section>
 
           <!-- SECTION 4: Đại Vận -->
           <section class="lo-section">
             <h2>{{ report.section_4_dai_van.title }}</h2>
-            <p>Bát Tự chia đời người thành từng chặng mười năm, mỗi chặng mang một cặp chữ. Sách gọi là đại vận.</p>
+            <p>Bát Tự chia đời người thành từng chặng mười năm, mỗi chặng mang một cặp chữ. Sách gọi là đại vận.
+              <template v-if="report.section_4_dai_van.tuoi"> (Tính theo <b>{{ report.section_4_dai_van.tuoi }} tuổi ta</b>, tương đương {{ report.section_4_dai_van.tuoi_tay }} tuổi dương.)</template>
+            </p>
+            <p v-if="report.section_4_dai_van.source_ref" class="lo-source">Nguồn: {{ report.section_4_dai_van.source_ref }}</p>
             <ul class="chang-list">
               <li v-for="v in report.section_4_dai_van.vans" :key="v.tu" :class="{ dang: v.dang_di }">
                 <b>{{ v.tu }} đến {{ v.den }} tuổi</b> · {{ v.can_chi }}<em v-if="v.dang_di"> · chặng bạn đang đi</em>
@@ -230,6 +239,7 @@ function printReport() {
             <p>Vạch đếm từ dưới lên. Mỗi vạch là một chặng, vạch liền chín năm, vạch đứt sáu năm. Đời bắt đầu từ vạch chủ rồi đi lên.
               <template v-if="hieuVach">Bạn đang ở vạch {{ hieuVach.hao }} của quẻ {{ hieuVach.que }}, từ {{ hieuVach.tu }} đến {{ hieuVach.den }} tuổi.</template>
             </p>
+            <p v-if="report.section_5_ha_lac.source_ref" class="lo-source">Nguồn: {{ report.section_5_ha_lac.source_ref }}</p>
           </section>
 
           <!-- SECTION 6: Sự nghiệp -->
@@ -520,6 +530,7 @@ function printReport() {
   padding: 0.3rem 0;
   line-height: 1.65;
 }
+.lo-source { font-size: 0.82rem; color: var(--read-text-dim); font-style: italic; margin-top: 0.25rem; }
 .lo-footer { text-align: center; font-size: 8pt; color: var(--read-text-faint); padding: 1rem; }
 
 .note { color: var(--read-text-faint); font-style: italic; }

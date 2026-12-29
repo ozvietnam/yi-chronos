@@ -15,6 +15,9 @@ beforeEach(() => {
         lua_chon: [{ nhan: "Miền Nam", timezone: "Etc/GMT-8" }, { nhan: "Miền Bắc", timezone: "Etc/GMT-7" }] });
     }
     if (String(url) === "/api/ky-mon/cast") return tra({ detail: "Ngày giờ không có thật" }, false, 422);
+    if (String(url) === "/api/ky-mon/personal-reading") {
+      return tra({ ky_mon_state: { tu_tru_zh: "戊辰 戊午 壬辰 庚子", tiet_khi_vn: "Mang Chủng", bai_cuc: { duong_am: "Dương", cuc_so: 6, nguyen: "Thượng nguyên" } }, personal_insights: [] });
+    }
     return tra({});
   }));
 });
@@ -58,4 +61,27 @@ it("cách theo khắc nói rõ là chưa có sách", async () => {
   expect(host.textContent).not.toContain("chưa có sách nào");
   await dat(host.querySelector(".km-form-grid select"), "minute", "change");
   expect(host.textContent).toContain("Cách theo khắc chưa có sách nào trong thư viện");
+});
+
+it("Kỳ Môn Đàm Liên dùng hồ sơ sinh activePerson thay vì giờ hiện tại hay ngoặc rỗng ()", async () => {
+  const { ref } = await import("vue");
+  vi.doMock("../stores/userDataStore.js", async (importOriginal) => {
+    const actual = await importOriginal();
+    return {
+      ...actual,
+      activePerson: ref({ person_key: "case_early_zi", birth_datetime_local: "1988-06-05T23:30:00", timezone: "Asia/Ho_Chi_Minh" }),
+      persons: ref([]),
+    };
+  });
+  try {
+    await dung();
+    expect(host.textContent).toContain("1988-06-05 23:30");
+    expect(host.textContent).not.toContain("()");
+    host.querySelector(".km-personal-btn").click();
+    await cho();
+    const call = goi.find(([u]) => u === "/api/ky-mon/personal-reading");
+    expect(call[1]).toMatchObject({ year: 1988, month: 6, day: 5, hour: 23, minute: 30, timezone: "Asia/Ho_Chi_Minh" });
+  } finally {
+    vi.doUnmock("../stores/userDataStore.js");
+  }
 });
