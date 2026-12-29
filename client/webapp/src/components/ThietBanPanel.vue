@@ -250,32 +250,95 @@ async function runSearch() {
 
     <div v-if="activeTab === 'lap-so' && lapSo" class="tb-result">
       <h3>Bản Mệnh Thiết Bản</h3>
-      <pre class="tb-json">{{ JSON.stringify(lapSo.ban_menh, null, 2) }}</pre>
+      <div v-if="lapSo.ban_menh" class="tb-bm-meta">
+        <span v-if="lapSo.ban_menh.tien_thien_menh_so !== undefined" class="tb-chip">
+          Tiên thiên: <strong>{{ lapSo.ban_menh.tien_thien_menh_so }}</strong>
+        </span>
+        <span v-if="lapSo.ban_menh.ngu_am" class="tb-chip">
+          Ngũ âm: <strong>{{ lapSo.ban_menh.ngu_am }}</strong>
+        </span>
+        <span v-if="lapSo.ban_menh.ban_menh_so !== undefined" class="tb-chip">
+          Bản mệnh số: <strong>{{ lapSo.ban_menh.ban_menh_so }}</strong>
+        </span>
+        <span v-if="lapSo.ban_menh.thap_nhi_tich_quai" class="tb-chip">
+          Tích quái: <strong>{{ lapSo.ban_menh.thap_nhi_tich_quai }}</strong>
+        </span>
+        <span v-if="lapSo.ban_menh.khao_khac" class="tb-chip">
+          Khảo khắc: <strong>{{ lapSo.ban_menh.khao_khac }}</strong>
+        </span>
+      </div>
+      <div v-if="lapSo.ban_menh?.ban_menh_dieu_van?.muc?.length" class="tb-dv-list">
+        <div v-for="(m, i) in lapSo.ban_menh.ban_menh_dieu_van.muc" :key="'bm-' + i" class="tb-dv-item">
+          <span class="tb-dv-tag">{{ m.muc }}</span>
+          <div class="tb-dv-body">
+            <div v-if="m.vi" class="tb-dv-vi">{{ m.vi }}</div>
+            <div v-if="m.dieu_van" :class="m.vi ? 'tb-dv-orig' : 'tb-zh'">{{ m.dieu_van }}</div>
+          </div>
+          <span v-if="m.so !== undefined" class="tb-dv-num">#{{ m.so }}</span>
+        </div>
+      </div>
+      <p v-if="lapSo.ban_menh?.paradigm" class="tb-muted">{{ lapSo.ban_menh.paradigm }}</p>
+      <details class="tb-raw-toggle">
+        <summary>Xem dữ liệu gốc (dành cho đối chiếu kỹ thuật)</summary>
+        <pre class="tb-json">{{ JSON.stringify(lapSo.ban_menh, null, 2) }}</pre>
+      </details>
     </div>
 
     <div v-if="activeTab === 'kao-khac' && kaoKhac" class="tb-result">
       <h3>Kết quả Khảo Khắc (考刻)</h3>
       <p><strong>Trụ năm:</strong> {{ kaoKhac.nam_tru }} · <strong>Quẻ:</strong> {{ kaoKhac.que }} · <strong>Trạng thái:</strong> {{ kaoKhac.ket_qua }}</p>
       <p v-if="kaoKhac.sinh_tieu_du_doan"><strong>Hào Phụ Mẫu dự đoán:</strong> {{ kaoKhac.sinh_tieu_du_doan }} ({{ kaoKhac.nguon_phu_mau }})</p>
+      <div v-if="kaoKhac.cha || kaoKhac.me" class="tb-dv-list">
+        <div v-if="kaoKhac.cha" class="tb-dv-item">
+          <span class="tb-dv-tag">Cha</span>
+          <div class="tb-dv-body">
+            <div v-if="kaoKhac.cha.vi" class="tb-dv-vi">{{ kaoKhac.cha.vi }}</div>
+            <div v-if="kaoKhac.cha.dieu_van_chuan" :class="kaoKhac.cha.vi ? 'tb-dv-orig' : 'tb-zh'">{{ kaoKhac.cha.dieu_van_chuan }}</div>
+          </div>
+          <span v-if="kaoKhac.cha.mat_so !== undefined" class="tb-dv-num">#{{ kaoKhac.cha.mat_so }}</span>
+        </div>
+        <div v-if="kaoKhac.me" class="tb-dv-item">
+          <span class="tb-dv-tag">Mẹ</span>
+          <div class="tb-dv-body">
+            <div v-if="kaoKhac.me.vi" class="tb-dv-vi">{{ kaoKhac.me.vi }}</div>
+            <div v-if="kaoKhac.me.dieu_van_chuan" :class="kaoKhac.me.vi ? 'tb-dv-orig' : 'tb-zh'">{{ kaoKhac.me.dieu_van_chuan }}</div>
+          </div>
+          <span v-if="kaoKhac.me.mat_so !== undefined" class="tb-dv-num">#{{ kaoKhac.me.mat_so }}</span>
+        </div>
+      </div>
       <p v-if="kaoKhac.adr_0002_note" class="tb-muted">{{ kaoKhac.adr_0002_note }}</p>
     </div>
 
     <div v-if="activeTab === 'gia-tac' && giaTac" class="tb-result">
       <h3>Kết quả Bát Quái Gia Tắc</h3>
-      <pre class="tb-json">{{ JSON.stringify(giaTac, null, 2) }}</pre>
+      <div v-if="giaTac.quai?.length" class="tb-dv-list">
+        <div v-for="(q, i) in giaTac.quai" :key="'gt-' + i" class="tb-dv-item">
+          <span class="tb-dv-tag">{{ q.tru }} · {{ q.que }}</span>
+          <div class="tb-dv-body">
+            <div v-if="q.vi" class="tb-dv-vi">{{ q.vi }}</div>
+            <div v-if="q.dieu_van" :class="q.vi ? 'tb-dv-orig' : 'tb-zh'">{{ q.dieu_van }}</div>
+          </div>
+          <span v-if="q.so !== undefined" class="tb-dv-num">#{{ q.so }}</span>
+        </div>
+      </div>
+      <details class="tb-raw-toggle">
+        <summary>Xem dữ liệu gốc (dành cho đối chiếu kỹ thuật)</summary>
+        <pre class="tb-json">{{ JSON.stringify(giaTac, null, 2) }}</pre>
+      </details>
     </div>
 
     <div v-if="activeTab === 'tra-cuu' && verseResult" class="tb-result">
       <h3>Điều số {{ verseResult.seq_no }} ({{ verseResult.volume }})</h3>
-      <p class="tb-zh">{{ verseResult.zh }}</p>
-      <p v-if="verseResult.vi">{{ verseResult.vi }}</p>
+      <p v-if="verseResult.vi" class="tb-dv-vi">{{ verseResult.vi }}</p>
+      <p :class="verseResult.vi ? 'tb-dv-orig' : 'tb-zh'">{{ verseResult.zh }}</p>
       <p class="tb-muted">Độ tin đối chiếu: {{ verseResult.do_tin }}</p>
     </div>
 
     <ul v-if="activeTab === 'tra-cuu' && searchResults.length" class="tb-list">
       <li v-for="item in searchResults" :key="item.seq_no">
-        <strong>#{{ item.seq_no }}</strong> ({{ item.volume }}): {{ item.zh }}
-        <span v-if="item.vi" class="tb-muted"> — {{ item.vi }}</span>
+        <strong>#{{ item.seq_no }}</strong> ({{ item.volume }}):
+        <span v-if="item.vi" class="tb-dv-vi">{{ item.vi }}</span>
+        <span :class="item.vi ? 'tb-dv-orig' : 'tb-zh'"> {{ item.zh }}</span>
       </li>
     </ul>
   </section>
@@ -398,6 +461,51 @@ async function runSearch() {
   margin-top: 10px;
 }
 .tb-result h3 { margin: 0 0 8px; color: var(--read-heading); }
+.tb-bm-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.tb-chip {
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  color: var(--read-text-soft);
+}
+.tb-chip strong { color: var(--read-han); }
+.tb-dv-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.tb-dv-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.tb-dv-tag {
+  flex: 0 0 auto;
+  min-width: 72px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--read-han);
+}
+.tb-dv-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.tb-dv-vi { color: var(--read-text); font-size: 0.94rem; line-height: 1.5; }
+.tb-dv-orig { color: var(--read-text-dim); font-size: 0.78rem; line-height: 1.4; }
+.tb-dv-num {
+  flex: 0 0 auto;
+  font-size: 0.74rem;
+  color: var(--read-text-dim);
+  border: 1px solid var(--read-border);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+.tb-raw-toggle { margin-top: 10px; }
+.tb-raw-toggle summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--read-text-dim);
+  user-select: none;
+}
 .tb-json {
   background: var(--read-bg-soft);
   border: 1px solid var(--read-border);
@@ -407,8 +515,9 @@ async function runSearch() {
   overflow-x: auto;
   font-size: 0.8rem;
   max-height: 260px;
+  margin-top: 6px;
 }
-.tb-zh { font-size: 1.05rem; color: var(--read-han); }
+.tb-zh { font-size: 1.02rem; color: var(--read-han); }
 .tb-muted { color: var(--read-text-dim); font-size: 0.82rem; }
-.tb-list { padding-left: 18px; font-size: 0.88rem; color: var(--read-text-soft); }
+.tb-list { padding-left: 18px; font-size: 0.88rem; color: var(--read-text-soft); display: flex; flex-direction: column; gap: 6px; }
 </style>

@@ -115,5 +115,32 @@ it("tra cứu điều văn theo số và kiểm biên số lỗi", async () => {
   host.querySelector(".tb-lookup-btn").click();
   await cho();
   expect(host.textContent).toContain("Điều số 2472");
+  expect(host.textContent).toContain("Điều mẫu");
   expect(host.textContent).toContain("示例条文");
+});
+
+it("hiển thị Bản Mệnh dạng thẻ tiếng Việt (không đổ JSON thô trực tiếp)", async () => {
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url).startsWith("/api/gio-sinh/doi-gio")) {
+      return tra({ tru: 0, can_hoi: false, lua_chon: [], khac: [], lap_la: "1988-06-05T23:30" });
+    }
+    if (String(url) === "/api/thiet-ban/stats") return tra({ total: 12009 });
+    if (String(url) === "/api/thiet-ban/lap-so") {
+      return tra({
+        ban_menh: {
+          tien_thien_menh_so: 1234,
+          ngu_am: "Cung",
+          ban_menh_so: 2472,
+          ban_menh_dieu_van: { muc: [{ muc: "Bản mệnh", so: 2472, vi: "Tính cách sáng suốt.", dieu_van: "聰明。" }] },
+        },
+      });
+    }
+    return tra({});
+  }));
+  await mountPanel();
+  host.querySelector(".tb-run-btn").click();
+  await cho();
+  expect(host.querySelector(".tb-bm-meta")?.textContent).toContain("2472");
+  expect(host.querySelector(".tb-dv-vi")?.textContent).toBe("Tính cách sáng suốt.");
+  expect(host.querySelector(".tb-raw-toggle")?.hasAttribute("open")).toBe(false);
 });

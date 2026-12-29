@@ -372,7 +372,7 @@ const catHungClass = (label) => {
       <h3>An cục</h3>
 
       <label class="km-task-label">
-        <span class="km-task-prompt">⭐ Việc muốn quan-sát:</span>
+        <span class="km-task-prompt">⭐ Việc muốn quan sát:</span>
         <select v-model="form.task" class="km-task-select">
           <option v-for="t in tasks" :key="t.key" :value="t.key">{{ t.label }}</option>
         </select>
@@ -478,7 +478,7 @@ const catHungClass = (label) => {
           · Tứ trụ <span class="mono">{{ state.tu_tru_zh }}</span>
         </p>
         <p class="km-hero-empty">
-          <em>Chọn "Việc muốn quan-sát" ở form phía trên + cast lại để xem 3 hướng tốt nhất / hướng tránh cho việc cụ thể.</em>
+          <em>Chọn "Việc muốn quan sát" ở form phía trên + cast lại để xem 3 hướng tốt nhất / hướng tránh cho việc cụ thể.</em>
         </p>
       </div>
 

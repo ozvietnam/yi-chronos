@@ -811,4 +811,31 @@ onBeforeUnmount(stopCamera);
 .nt-file-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .nt-btn-link { background: transparent; border: none; color: var(--read-vermilion-text, #f27e68); cursor: pointer; font-size: 0.8rem; padding: 0; text-decoration: underline; }
 .nt-warn-list { margin: 4px 0 6px; padding-left: 18px; font-size: 0.83rem; color: var(--read-vermilion-text, #f27e68); }
+.nt-shell input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  margin: 0 6px 0 0;
+  border: 1px solid var(--read-border-strong, rgba(232, 190, 90, 0.44));
+  border-radius: 4px;
+  background: var(--read-bg-soft, #16110d);
+  vertical-align: -3px;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+.nt-shell input[type="checkbox"]:checked {
+  background: var(--read-han, #e8be5a);
+  border-color: var(--read-han, #e8be5a);
+}
+.nt-shell input[type="checkbox"]:checked::after {
+  content: "";
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid var(--read-btn-fg, #140f0a);
+  border-bottom: 2px solid var(--read-btn-fg, #140f0a);
+  transform: rotate(-45deg) translate(1px, -1px);
+}
 </style>
