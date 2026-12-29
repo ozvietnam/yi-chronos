@@ -151,16 +151,20 @@ def build_ban_hoi_tu_1_trang(
         from engine.tu_vi.from_birth import cast_la_so_from_birth
 
         resolved_lon = birth_longitude
-        if resolved_lon is None and birth_province:
-            from core.true_solar_time import province_longitude
-            resolved_lon = province_longitude(birth_province)
+        resolved_mien = birth_mien
+        if birth_province:
+            from core.true_solar_time import province_longitude, province_mien
+            if resolved_lon is None:
+                resolved_lon = province_longitude(birth_province)
+            if resolved_mien is None:
+                resolved_mien = province_mien(birth_province)
 
         if bat_tu_state is None:
             bat_tu_state = cast_bat_tu(
                 birth_datetime_local=birth_datetime_local,
                 timezone=timezone,
                 gender=gender,
-                birth_mien=birth_mien,
+                birth_mien=resolved_mien,
                 birth_longitude=resolved_lon,
             )
         if la_so is None:

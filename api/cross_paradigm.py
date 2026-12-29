@@ -197,6 +197,9 @@ class HoiTuMotTrangRequest(BaseModel):
 def hoi_tu_mot_trang_self(req: HoiTuMotTrangRequest,
                           caller: dict = Depends(require_caller)) -> dict:
     """Bản Đồ Hội Tụ 1 Trang (0-LLM, 0 xu, chỉ đọc hồ sơ của chính người đăng nhập)."""
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    from datetime import datetime as _dt
+    from core import doi_gio
     from engine.cross_paradigm.ban_hoi_tu_1_trang import build_ban_hoi_tu_1_trang
 
     uid = int(caller["user_id"])
@@ -206,9 +209,26 @@ def hoi_tu_mot_trang_self(req: HoiTuMotTrangRequest,
             status.HTTP_422_UNPROCESSABLE_ENTITY,
             "thiếu giờ sinh — cập nhật hồ sơ trước khi dựng Bản Đồ Hội Tụ 1 Trang",
         )
-    return build_ban_hoi_tu_1_trang(
-        case_label=req.person_key,
-        birth_datetime_local=person["birth_datetime_local"],
-        gender=person.get("gender") or "nam",
-        timezone=person.get("timezone") or "Asia/Ho_Chi_Minh",
-    )
+    bdt = str(person["birth_datetime_local"]).strip()
+    tz_name = str(person.get("timezone") or "Asia/Ho_Chi_Minh").strip()
+    raw_gender = str(person.get("gender") or "nam").strip().lower()
+    if raw_gender in ("nam", "male", "m"):
+        gender = "nam"
+    elif raw_gender in ("nữ", "nu", "female", "f"):
+        gender = "nữ"
+    else:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, f"giới tính không hợp lệ: {raw_gender}")
+    try:
+        _dt.fromisoformat(bdt)
+        ZoneInfo(doi_gio.mui_hien_tai(tz_name))
+    except (ValueError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, f"dữ liệu giờ sinh/múi giờ không hợp lệ: {exc}")
+    try:
+        return build_ban_hoi_tu_1_trang(
+            case_label=req.person_key,
+            birth_datetime_local=bdt,
+            gender=gender,
+            timezone=tz_name,
+        )
+    except (ValueError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc))

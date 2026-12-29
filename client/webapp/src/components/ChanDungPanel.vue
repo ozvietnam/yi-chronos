@@ -59,34 +59,44 @@ function authHeaders() {
   return h;
 }
 
+let loadSeq = 0;
 async function load() {
-  if (!hasBirth.value) { cd.value = null; return; }
-  loading.value = true; err.value = "";
+  const seq = ++loadSeq;
+  const pk = personKey.value;
+  if (!hasBirth.value) { cd.value = null; hoiTu1Trang.value = null; return; }
+  loading.value = true; err.value = ""; hoiTu1Trang.value = null;
   try {
-    const hoi = new URLSearchParams(kemTuHoaPhai({ person_key: personKey.value }));
+    const hoi = new URLSearchParams(kemTuHoaPhai({ person_key: pk }));
     const r = await fetch(`/api/chan-dung?${hoi}`,
       { headers: authHeaders(), credentials: "include" });
     const d = await r.json();
+    if (seq !== loadSeq) return;
     if (!r.ok || d.ok === false) { err.value = d.reason || d.detail || `Lỗi ${r.status}`; cd.value = null; hoiTu1Trang.value = null; }
-    else { cd.value = d; loadHoiTu1Trang(); }
-  } catch (e) { err.value = String(e.message || e); }
-  finally { loading.value = false; }
-  loadHistory();
+    else { cd.value = d; loadHoiTu1Trang(pk, seq); }
+  } catch (e) {
+    if (seq !== loadSeq) return;
+    err.value = String(e.message || e);
+    hoiTu1Trang.value = null;
+  }
+  finally { if (seq === loadSeq) loading.value = false; }
+  if (seq === loadSeq) loadHistory();
 }
 
-async function loadHoiTu1Trang() {
+async function loadHoiTu1Trang(pk, seq) {
   try {
     const r = await fetch("/api/cross-paradigm/hoi-tu-1-trang", {
       method: "POST",
       headers: authHeaders(),
       credentials: "include",
-      body: JSON.stringify({ person_key: personKey.value }),
+      body: JSON.stringify({ person_key: pk }),
     });
+    if (seq !== loadSeq) return;
     if (!r.ok) { hoiTu1Trang.value = null; return; }
     const d = await r.json();
+    if (seq !== loadSeq) return;
     hoiTu1Trang.value = d && d.schools_included ? d : null;
   } catch {
-    hoiTu1Trang.value = null;
+    if (seq === loadSeq) hoiTu1Trang.value = null;
   }
 }
 

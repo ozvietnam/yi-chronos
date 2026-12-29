@@ -490,8 +490,22 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
       </div>
       <div v-if="tbKaoKhac" class="hc-lapso">
         <div class="hc-bm-head">年柱 <b>{{ tbKaoKhac.nam_tru }}</b> → quẻ <b>{{ tbKaoKhac.que }}</b> · 父母爻 <b>{{ tbKaoKhac.phu_mau_chi }}</b> → dự đoán cha/mẹ tuổi <b>{{ tbKaoKhac.sinh_tieu_du_doan }}</b></div>
-        <div class="hc-dv-row"><span class="hc-dv-muc">CHA (乾宫)</span><span class="hc-dv-zh">{{ tbKaoKhac.cha && tbKaoKhac.cha.dieu_van_chuan }}</span><span class="hc-conf">#{{ tbKaoKhac.cha && tbKaoKhac.cha.mat_so }}</span></div>
-        <div class="hc-dv-row"><span class="hc-dv-muc">MẸ (坤宫)</span><span class="hc-dv-zh">{{ tbKaoKhac.me && tbKaoKhac.me.dieu_van_chuan }}</span><span class="hc-conf">#{{ tbKaoKhac.me && tbKaoKhac.me.mat_so }}</span></div>
+        <div class="hc-dv-row">
+          <span class="hc-dv-muc">CHA (乾宫)</span>
+          <span class="hc-dv-zh">
+            <span v-if="tbKaoKhac.cha && tbKaoKhac.cha.vi" class="hc-dv-vi">{{ tbKaoKhac.cha.vi }}</span>
+            <span v-if="tbKaoKhac.cha && tbKaoKhac.cha.dieu_van_chuan" :class="tbKaoKhac.cha.vi ? 'hc-dv-orig' : ''">{{ tbKaoKhac.cha.dieu_van_chuan }}</span>
+          </span>
+          <span class="hc-conf">#{{ tbKaoKhac.cha && tbKaoKhac.cha.mat_so }}</span>
+        </div>
+        <div class="hc-dv-row">
+          <span class="hc-dv-muc">MẸ (坤宫)</span>
+          <span class="hc-dv-zh">
+            <span v-if="tbKaoKhac.me && tbKaoKhac.me.vi" class="hc-dv-vi">{{ tbKaoKhac.me.vi }}</span>
+            <span v-if="tbKaoKhac.me && tbKaoKhac.me.dieu_van_chuan" :class="tbKaoKhac.me.vi ? 'hc-dv-orig' : ''">{{ tbKaoKhac.me.dieu_van_chuan }}</span>
+          </span>
+          <span class="hc-conf">#{{ tbKaoKhac.me && tbKaoKhac.me.mat_so }}</span>
+        </div>
         <div v-if="tbKaoKhac.phu_mau_hoa_que" class="hc-dv-row">
           <span class="hc-dv-muc">父母生肖化卦</span>
           <span class="hc-dv-zh">

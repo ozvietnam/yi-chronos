@@ -45,7 +45,7 @@ KHONG_THEO_GIO = {
     "/api/dong-y/ngu-van-luc-khi": "vận khí tính theo năm",
     "/api/thiet-ban/kao-khac": "phép này lấy trụ năm",
     "/api/thiet-ban/thap-nhi-tich": "phép này lấy trụ năm và số tuổi",
-    "/api/phong-thuy/duong-trach": "Bát Trạch Cung Phi tính theo năm âm lịch",
+    "/api/phong-thuy/duong-trach": "Bát Trạch Cung Phi tính theo tiết Lập Xuân",
 }
 
 THEM = {

@@ -65,3 +65,42 @@ def test_ban_hoi_tu_single_school_labels_are_dynamic():
     )
     assert "Bát Tự" not in tv_only["hanh_dong_thuc_te"][0]["can_cu_phai"]
     assert "Tử Vi" in tv_only["hanh_dong_thuc_te"][1]["can_cu_phai"]
+
+
+def test_hoi_tu_1_trang_rejects_bad_person_data_with_422(monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    import api.cross_paradigm as cp
+    from api.service_auth import require_caller
+
+    app = FastAPI()
+    app.include_router(cp.router)
+    app.dependency_overrides[require_caller] = lambda: {"user_id": 1}
+    client = TestClient(app, raise_server_exceptions=False)
+
+    for bad_person in (
+        {"birth_datetime_local": "not-a-date", "gender": "nam", "timezone": "Asia/Ho_Chi_Minh"},
+        {"birth_datetime_local": "1990-06-15T10:00:00", "gender": "invalid", "timezone": "Asia/Ho_Chi_Minh"},
+        {"birth_datetime_local": "1990-06-15T10:00:00", "gender": "nam", "timezone": "Mars/Olympus"},
+    ):
+        monkeypatch.setattr(cp, "_person", lambda uid, pk, p=bad_person: p)
+        resp = client.post("/api/cross-paradigm/hoi-tu-1-trang", json={"person_key": "self"})
+        assert resp.status_code == 422, f"{bad_person} -> {resp.status_code}: {resp.text}"
+
+
+def test_ban_hoi_tu_derives_mien_and_kao_khac_has_vi():
+    from engine.thiet_ban.kao_khac import kao_khac_cha_me
+
+    # Đà Nẵng (miền Nam, 1970-06-15): kiểm không lỗi khi truyền birth_province
+    out = build_ban_hoi_tu_1_trang(
+        birth_datetime_local="1970-06-15T07:30:00",
+        gender="nam",
+        timezone="Etc/GMT-8",
+        birth_province="Đà Nẵng",
+    )
+    assert "Bát Tự" in out["schools_included"] and "Tử Vi" in out["schools_included"]
+
+    kk = kao_khac_cha_me("Mậu", "Thìn")
+    assert kk["cha"]["vi"].startswith("Cha sinh năm ")
+    assert kk["me"]["vi"].startswith("Mẹ sinh năm ")
