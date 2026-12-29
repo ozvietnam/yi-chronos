@@ -124,10 +124,11 @@ def cau_noi_suc_khoe(*, birth_datetime_local: str, gender: str = "nam",
         else:
             cau_noi.append(f"CÁI GÌ (Tử Vi): giữ **{tang}** — {benh}. (Mắt Bát Tự chưa mở "
                            "được để ghép thời điểm.)")
-    # bổ sung: bệnh Bát Tự (tạng thừa) như lớp đối chiếu
+    # bổ sung: hành lệch ngưỡng Bát Tự như lớp đối chiếu (khớp schema kieu/loi_sach của suc_khoe v2)
     for w in (bt.get("tang_thua_thieu") or [])[:2]:
-        cau_noi.append(f"Đối chiếu Bát Tự: {w.get('tang','')} {w.get('polarity','')} — "
-                       f"{w.get('symptoms','')}")
+        kieu = w.get("kieu") or w.get("polarity", "")
+        loi = w.get("loi_sach") or w.get("symptoms", "")
+        cau_noi.append(f"Đối chiếu Bát Tự: {w.get('tang','')} ({kieu}) — {loi}")
 
     return {
         "status": "ok",

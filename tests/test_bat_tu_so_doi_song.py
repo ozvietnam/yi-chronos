@@ -423,7 +423,14 @@ def test_suc_khoe_bang_ngu_hanh_theo_do_va_tang_phu_theo_sach(nhieu_la):
         nhieu, it = sk["imbalance"]["excess"][0], sk["imbalance"]["deficient"][0]
         assert bang[nhieu]["do"] == max(o["do"] for o in bang.values())
         assert bang[it]["do"] == min(o["do"] for o in bang.values())
-        assert [w["element"] for w in sk["tang_phu_warnings"]] == [nhieu, it]
+        tong_do = sum(o["do"] for o in bang.values()) or 1.0
+        exp_warns = []
+        if bang[nhieu]["do"] / tong_do >= 0.30:
+            exp_warns.append(nhieu)
+        if it != nhieu and bang[it]["do"] / tong_do <= 0.10:
+            exp_warns.append(it)
+        assert [w["element"] for w in sk["tang_phu_warnings"]] == exp_warns
+        assert sk["can_bang_ngu_hanh"] == (len(exp_warns) == 0)
         assert all(w["trang"] == 27 and TANG_PHU[w["element"]]["benh"] in w["narrative"] for w in sk["tang_phu_warnings"])
         assert "không thay cho thầy thuốc" in sk["paradigm_guard"]
 

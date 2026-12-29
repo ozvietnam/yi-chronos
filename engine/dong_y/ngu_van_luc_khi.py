@@ -245,13 +245,18 @@ def compute_ngu_van_luc_khi(can_nam: str, chi_nam: str, year: int,
                 "muc_do": "VỪA — khí ngầm năm nay",
             })
 
-    # Cross DM
+    # Cross DM cho đủ 5 hành (giảm tỷ lệ trống 80% → 0% theo ngũ hành sinh/khắc Hoàng Đế Nội Kinh)
     cross = ""
-    if day_master_element:
-        if day_master_element == "mộc":
+    _tc_to_hanh = {"phong": "mộc", "hỏa": "hỏa", "thử": "hỏa", "thấp": "thổ", "táo": "kim", "hàn": "thủy"}
+    _sinh = {"mộc": "hỏa", "hỏa": "thổ", "thổ": "kim", "kim": "thủy", "thủy": "mộc"}
+    _khac = {"mộc": "thổ", "hỏa": "kim", "thổ": "thủy", "kim": "mộc", "thủy": "hỏa"}
+    dm_low = (day_master_element or "").strip().lower()
+    khi_hanh = _tc_to_hanh.get(luc_khi_tc, "")
+    if dm_low in _sinh and khi_hanh:
+        if dm_low == "mộc":
             if luc_khi_tc == "phong":
                 cross = "Khí Phong (gió) năm nay đồng với Mộc Day Master — KHÍ THÔNG, dễ chịu. Nhưng cẩn trọng: PHONG cũng dễ thổi vào cổ vai gáy."
-            elif luc_khi_tc == "hỏa":
+            elif luc_khi_tc in ("hỏa", "thử"):
                 cross = "Khí Hỏa năm nay TIẾT khí Mộc của Anh — cần giảm suy nghĩ căng (đau nửa đầu trái) + tránh tranh luận."
             elif luc_khi_tc == "thấp":
                 cross = "Khí Thấp năm nay làm Mộc Anh khắc Thổ NẶNG HƠN — Tỳ Vị dễ kém, đau khớp nặng nề."
@@ -259,6 +264,16 @@ def compute_ngu_van_luc_khi(can_nam: str, chi_nam: str, year: int,
                 cross = "Khí Táo (Kim) năm nay KHẮC Mộc — cẩn trọng cổ vai gáy + nửa đầu trái + đau khớp gối tăng."
             elif luc_khi_tc == "hàn":
                 cross = "Khí Hàn năm nay sinh Mộc (Thủy → Mộc) — TỐT cho Anh. Nhưng máu chảy chậm có thể tăng nếu giữ ấm không kỹ."
+        elif khi_hanh == dm_low:
+            cross = f"Khí {luc_khi_tc.title()} ({khi_hanh.title()}) đồng hành với Nhật chủ {dm_low.title()} — thuận dòng nhưng tránh quá vượng làm lệch cân bằng."
+        elif _sinh[khi_hanh] == dm_low:
+            cross = f"Khí {luc_khi_tc.title()} ({khi_hanh.title()}) tương sinh cho Nhật chủ {dm_low.title()} — nâng đỡ thể lực nền, vẫn nên giữ ấm/ẩm điều độ theo mùa."
+        elif _sinh[dm_low] == khi_hanh:
+            cross = f"Khí {luc_khi_tc.title()} ({khi_hanh.title()}) tiết khí Nhật chủ {dm_low.title()} — dễ hao năng lượng, ưu tiên nghỉ ngơi và bồi dưỡng đều."
+        elif _khac[dm_low] == khi_hanh:
+            cross = f"Nhật chủ {dm_low.title()} khắc khí {luc_khi_tc.title()} ({khi_hanh.title()}) — chú ý tạng phủ ứng với hành {khi_hanh.title()} khi giao mùa."
+        elif _khac[khi_hanh] == dm_low:
+            cross = f"Khí {luc_khi_tc.title()} ({khi_hanh.title()}) khắc Nhật chủ {dm_low.title()} — tăng cường bảo vệ theo mùa, có triệu chứng cần khám bác sĩ."
 
     paradigm = (
         f"Năm {year} = {can_nam} {chi_nam}. "

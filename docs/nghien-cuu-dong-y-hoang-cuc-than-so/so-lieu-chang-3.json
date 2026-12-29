@@ -1,0 +1,413 @@
+{
+  "elapsed_seconds": 0.2,
+  "dong_y_ngu_van_luc_khi": {
+    "hoa_giap_cycle": 60,
+    "ngu_van_counts": {
+      "Thổ": 12,
+      "Kim": 12,
+      "Thủy": 12,
+      "Mộc": 12,
+      "Hỏa": 12
+    },
+    "luc_khi_counts": {
+      "Thiếu Âm Quân Hỏa": 10,
+      "Thái Âm Thấp Thổ": 10,
+      "Thiếu Dương Tướng Hỏa": 10,
+      "Dương Minh Táo Kim": 10,
+      "Thái Dương Hàn Thủy": 10,
+      "Quyết Âm Phong Mộc": 10
+    },
+    "thai_qua_bat_cap_counts": {
+      "Thái Quá": 30,
+      "Bất Cập": 30
+    },
+    "tu_thien_tai_tuyen_pairs": {
+      "Thiếu Âm Quân Hỏa ↔ Dương Minh Táo Kim": 10,
+      "Thái Âm Thấp Thổ ↔ Thái Dương Hàn Thủy": 10,
+      "Thiếu Dương Tướng Hỏa ↔ Quyết Âm Phong Mộc": 10,
+      "Dương Minh Táo Kim ↔ Thiếu Âm Quân Hỏa": 10,
+      "Thái Dương Hàn Thủy ↔ Thái Âm Thấp Thổ": 10,
+      "Quyết Âm Phong Mộc ↔ Thiếu Dương Tướng Hỏa": 10
+    },
+    "tu_thien_tai_tuyen_involution_errors": [],
+    "cross_dm_empty_by_element": {
+      "mộc": {
+        "empty": 0,
+        "total": 60,
+        "empty_rate": 0.0
+      },
+      "hỏa": {
+        "empty": 60,
+        "total": 60,
+        "empty_rate": 1.0
+      },
+      "thổ": {
+        "empty": 60,
+        "total": 60,
+        "empty_rate": 1.0
+      },
+      "kim": {
+        "empty": 60,
+        "total": 60,
+        "empty_rate": 1.0
+      },
+      "thủy": {
+        "empty": 60,
+        "total": 60,
+        "empty_rate": 1.0
+      }
+    },
+    "cross_dm_overall_empty_rate": 0.8
+  },
+  "bat_tu_suc_khoe": {
+    "n_charts": 200,
+    "live_warning_count_distribution": {
+      "2": 200
+    },
+    "threshold_30_10_breakdown": {
+      "both_excess_and_deficient": 180,
+      "excess_only": 13,
+      "deficient_only": 3,
+      "balanced_zero_warnings": 4,
+      "balanced_rate": 0.02
+    },
+    "balanced_strict_25_15_count": 0,
+    "max_share_range": [
+      0.259,
+      0.848
+    ],
+    "min_share_range": [
+      0.0,
+      0.153
+    ],
+    "sample_balanced_charts": [
+      {
+        "iso": "1967-03-17T10:30:00",
+        "shares": {
+          "mộc": 22.9,
+          "hỏa": 17.6,
+          "thổ": 15.3,
+          "kim": 27.9,
+          "thủy": 16.2
+        }
+      },
+      {
+        "iso": "1978-10-19T16:30:00",
+        "shares": {
+          "mộc": 24.9,
+          "hỏa": 10.9,
+          "thổ": 29.6,
+          "kim": 11.2,
+          "thủy": 23.4
+        }
+      },
+      {
+        "iso": "1980-10-18T22:30:00",
+        "shares": {
+          "mộc": 24.8,
+          "hỏa": 13.6,
+          "thổ": 11.1,
+          "kim": 28.2,
+          "thủy": 22.3
+        }
+      }
+    ],
+    "suc_khoe_warning_keys": [
+      "element",
+      "kieu",
+      "loi_sach",
+      "name",
+      "narrative",
+      "tang",
+      "trang"
+    ],
+    "cau_noi_expected_keys_missing_in_suc_khoe": [
+      "polarity",
+      "symptoms"
+    ]
+  },
+  "hoang_cuc_nam_que_vs_khoi_so": {
+    "range": "2020-2103",
+    "total_years": 84,
+    "suspect_years_declared": [
+      2043,
+      2044
+    ],
+    "agree_count": 30,
+    "agree_span": [
+      2044,
+      2073
+    ],
+    "disagree_count": 54,
+    "flat_c60_step_not_1": [
+      {
+        "from_year": 2043,
+        "to_year": 2044,
+        "from": "大过",
+        "to": "大过",
+        "c60_step": 0
+      }
+    ],
+    "nested_c60_step_not_1": [
+      {
+        "from_year": 2043,
+        "to_year": 2044,
+        "from": "颐",
+        "to": "大过",
+        "c60_step": 30
+      },
+      {
+        "from_year": 2073,
+        "to_year": 2074,
+        "from": "复",
+        "to": "大过",
+        "c60_step": 31
+      }
+    ],
+    "boundary_rows": [
+      {
+        "year": 2040,
+        "khoi_so_han": "比",
+        "khoi_so_viet": "Tỷ",
+        "the_que": "鼎",
+        "nam_trong_the": 27,
+        "flat_han": "大有",
+        "flat_suspect": false,
+        "agree": false
+      },
+      {
+        "year": 2041,
+        "khoi_so_han": "剥",
+        "khoi_so_viet": "Bác",
+        "the_que": "鼎",
+        "nam_trong_the": 28,
+        "flat_han": "夬",
+        "flat_suspect": false,
+        "agree": false
+      },
+      {
+        "year": 2042,
+        "khoi_so_han": "复",
+        "khoi_so_viet": "Phục",
+        "the_que": "鼎",
+        "nam_trong_the": 29,
+        "flat_han": "姤",
+        "flat_suspect": false,
+        "agree": false
+      },
+      {
+        "year": 2043,
+        "khoi_so_han": "颐",
+        "khoi_so_viet": "Di",
+        "the_que": "鼎",
+        "nam_trong_the": 30,
+        "flat_han": "大过",
+        "flat_suspect": true,
+        "agree": false
+      },
+      {
+        "year": 2044,
+        "khoi_so_han": "大过",
+        "khoi_so_viet": "Đại Quá",
+        "the_que": "大过",
+        "nam_trong_the": 1,
+        "flat_han": "大过",
+        "flat_suspect": true,
+        "agree": true
+      },
+      {
+        "year": 2045,
+        "khoi_so_han": "鼎",
+        "khoi_so_viet": "Đỉnh",
+        "the_que": "大过",
+        "nam_trong_the": 2,
+        "flat_han": "鼎",
+        "flat_suspect": false,
+        "agree": true
+      },
+      {
+        "year": 2046,
+        "khoi_so_han": "恒",
+        "khoi_so_viet": "Hằng",
+        "the_que": "大过",
+        "nam_trong_the": 3,
+        "flat_han": "恒",
+        "flat_suspect": false,
+        "agree": true
+      },
+      {
+        "year": 2047,
+        "khoi_so_han": "巽",
+        "khoi_so_viet": "Tốn",
+        "the_que": "大过",
+        "nam_trong_the": 4,
+        "flat_han": "巽",
+        "flat_suspect": false,
+        "agree": true
+      },
+      {
+        "year": 2070,
+        "khoi_so_han": "观",
+        "khoi_so_viet": "Quán",
+        "the_que": "大过",
+        "nam_trong_the": 27,
+        "flat_han": "观",
+        "flat_suspect": false,
+        "agree": true
+      },
+      {
+        "year": 2071,
+        "khoi_so_han": "比",
+        "khoi_so_viet": "Tỷ",
+        "the_que": "大过",
+        "nam_trong_the": 28,
+        "flat_han": "比",
+        "flat_suspect": false,
+        "agree": true
+      },
+      {
+        "year": 2072,
+        "khoi_so_han": "剥",
+        "khoi_so_viet": "Bác",
+        "the_que": "大过",
+        "nam_trong_the": 29,
+        "flat_han": "剥",
+        "flat_suspect": false,
+        "agree": true
+      },
+      {
+        "year": 2073,
+        "khoi_so_han": "复",
+        "khoi_so_viet": "Phục",
+        "the_que": "大过",
+        "nam_trong_the": 30,
+        "flat_han": "复",
+        "flat_suspect": false,
+        "agree": true
+      },
+      {
+        "year": 2074,
+        "khoi_so_han": "大过",
+        "khoi_so_viet": "Đại Quá",
+        "the_que": "大过",
+        "nam_trong_the": 1,
+        "flat_han": "颐",
+        "flat_suspect": false,
+        "agree": false
+      },
+      {
+        "year": 2075,
+        "khoi_so_han": "鼎",
+        "khoi_so_viet": "Đỉnh",
+        "the_que": "大过",
+        "nam_trong_the": 2,
+        "flat_han": "屯",
+        "flat_suspect": false,
+        "agree": false
+      },
+      {
+        "year": 2076,
+        "khoi_so_han": "恒",
+        "khoi_so_viet": "Hằng",
+        "the_que": "大过",
+        "nam_trong_the": 3,
+        "flat_han": "益",
+        "flat_suspect": false,
+        "agree": false
+      }
+    ]
+  },
+  "than_so_method_audit_10000": {
+    "n_dates": 10000,
+    "date_span": [
+      "1900-01-01",
+      "2036-11-18"
+    ],
+    "diverged_any_count": 2112,
+    "diverged_any_rate": 0.2112,
+    "diverged_digit_string_count": 1359,
+    "diverged_digit_string_rate": 0.1359,
+    "diverged_unit_sum_count": 1218,
+    "diverged_unit_sum_rate": 0.1218,
+    "karmic_decoz_count": 2519,
+    "karmic_hidden_by_shortcut_count": 1179,
+    "karmic_hidden_rate_given_decoz_karmic": 0.468,
+    "master_decoz_count": 1015,
+    "master_missed_by_digit_string": 407,
+    "master_missed_by_unit_sum": 641,
+    "life_path_dist_decoz": {
+      "1": 1108,
+      "2": 474,
+      "3": 1111,
+      "4": 790,
+      "5": 1115,
+      "6": 1054,
+      "7": 1114,
+      "8": 1112,
+      "9": 1107,
+      "11": 631,
+      "22": 323,
+      "33": 61
+    },
+    "life_path_dist_digit_string": {
+      "1": 1108,
+      "2": 346,
+      "3": 1111,
+      "4": 697,
+      "5": 1115,
+      "6": 730,
+      "7": 1114,
+      "8": 1112,
+      "9": 1107,
+      "11": 759,
+      "22": 416,
+      "33": 385
+    },
+    "life_path_dist_unit_sum": {
+      "1": 1108,
+      "2": 665,
+      "3": 1111,
+      "4": 602,
+      "5": 1115,
+      "6": 1115,
+      "7": 1114,
+      "8": 1112,
+      "9": 1107,
+      "11": 440,
+      "22": 511
+    },
+    "examples_diverged": [
+      {
+        "date": "1900-03-07",
+        "decoz": 11,
+        "s1_digit": 2,
+        "s2_unit": 11
+      },
+      {
+        "date": "1900-03-27",
+        "decoz": 4,
+        "s1_digit": 22,
+        "s2_unit": 4
+      },
+      {
+        "date": "1900-04-06",
+        "decoz": 11,
+        "s1_digit": 2,
+        "s2_unit": 11
+      },
+      {
+        "date": "1900-04-26",
+        "decoz": 4,
+        "s1_digit": 22,
+        "s2_unit": 4
+      },
+      {
+        "date": "1900-05-16",
+        "decoz": 4,
+        "s1_digit": 22,
+        "s2_unit": 4
+      }
+    ],
+    "campbell_1931_lock_present": true
+  }
+}
