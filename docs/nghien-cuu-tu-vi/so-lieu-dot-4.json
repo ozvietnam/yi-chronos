@@ -1,0 +1,1114 @@
+{
+  "schema_version": "yi_tu_vi_dot_4_v1",
+  "seed": 20261231,
+  "elapsed_seconds": 62.69,
+  "tn12_combinatorial_topology_and_sat": {
+    "topology_14_stars": {
+      "total_cells_12x12": 144,
+      "unique_palace_subsets": 39,
+      "vcd_cells": 24,
+      "solo_cells": 72,
+      "pair_cells": 48,
+      "always_solo_stars": [],
+      "vcd_count_per_chart_dist": {
+        "0": 2,
+        "2": 8,
+        "4": 2
+      },
+      "total_pairs_c14_2": 91,
+      "co_located_pairs": 24,
+      "can_meet_or_aspect_pairs": 35,
+      "never_meet_or_aspect_pairs": 56,
+      "never_meet_examples": [
+        [
+          "Cự Môn",
+          "Liêm Trinh"
+        ],
+        [
+          "Cự Môn",
+          "Phá Quân"
+        ],
+        [
+          "Cự Môn",
+          "Tham Lang"
+        ],
+        [
+          "Cự Môn",
+          "Thiên Lương"
+        ],
+        [
+          "Cự Môn",
+          "Thiên Phủ"
+        ],
+        [
+          "Cự Môn",
+          "Thiên Tướng"
+        ],
+        [
+          "Cự Môn",
+          "Thái Âm"
+        ],
+        [
+          "Cự Môn",
+          "Thất Sát"
+        ],
+        [
+          "Cự Môn",
+          "Tử Vi"
+        ],
+        [
+          "Cự Môn",
+          "Vũ Khúc"
+        ],
+        [
+          "Liêm Trinh",
+          "Thiên Cơ"
+        ],
+        [
+          "Liêm Trinh",
+          "Thiên Lương"
+        ]
+      ],
+      "entropy_given_menh_stars_only_bits": 0.87173,
+      "entropy_given_menh_and_chi_bits": 0
+    },
+    "sat_dilution_and_bo_phu_tinh": {
+      "charts_evaluated": 3600,
+      "palace_instances": 43200,
+      "dong_cung_any_sat_rate": 0.42243,
+      "hoi_chieu_any_sat_rate": 0.87792,
+      "dilution_multiplier": 2.078,
+      "loc_ton_instances": 3600,
+      "loc_ton_implies_kinh_da_giap_rate": 1.0,
+      "bo_phu_tinh_stats": {
+        "ta_huu": {
+          "dong_cung_full": 0.09722,
+          "giap_full": 0.05556,
+          "xung_full": 0.06944,
+          "hoi_full": 0.05556,
+          "any_relation": 0.72222
+        },
+        "xuong_khuc": {
+          "dong_cung_full": 0.09715,
+          "giap_full": 0.05569,
+          "xung_full": 0.06951,
+          "hoi_full": 0.0562,
+          "any_relation": 0.72144
+        },
+        "khoi_viet": {
+          "dong_cung_full": 0.1,
+          "giap_full": 0.03333,
+          "xung_full": 0.06667,
+          "hoi_full": 0.025,
+          "any_relation": 0.775
+        },
+        "kinh_da": {
+          "dong_cung_full": 0.0,
+          "giap_full": 0.08333,
+          "xung_full": 0.16667,
+          "hoi_full": 0.0,
+          "any_relation": 0.75
+        },
+        "hoa_linh": {
+          "dong_cung_full": 0.08333,
+          "giap_full": 0.10417,
+          "xung_full": 0.04167,
+          "hoi_full": 0.02083,
+          "any_relation": 0.75
+        },
+        "khong_kiep": {
+          "dong_cung_full": 0.09678,
+          "giap_full": 0.05491,
+          "xung_full": 0.06988,
+          "hoi_full": 0.0544,
+          "any_relation": 0.72403
+        },
+        "loc_ma": {
+          "dong_cung_full": 0.06667,
+          "giap_full": 0.125,
+          "xung_full": 0.025,
+          "hoi_full": 0.025,
+          "any_relation": 0.75833
+        },
+        "long_phuong": {
+          "dong_cung_full": 0.09722,
+          "giap_full": 0.05556,
+          "xung_full": 0.06944,
+          "hoi_full": 0.05556,
+          "any_relation": 0.72222
+        },
+        "khoc_hu": {
+          "dong_cung_full": 0.09722,
+          "giap_full": 0.05556,
+          "xung_full": 0.06944,
+          "hoi_full": 0.05556,
+          "any_relation": 0.72222
+        },
+        "thai_cao": {
+          "dong_cung_full": 0.16667,
+          "giap_full": 0.0,
+          "xung_full": 0.0,
+          "hoi_full": 0.08333,
+          "any_relation": 0.75
+        },
+        "an_quy": {
+          "dong_cung_full": 0.0,
+          "giap_full": 0.0,
+          "xung_full": 0.0,
+          "hoi_full": 0.0,
+          "any_relation": 0.5
+        },
+        "thai_toa": {
+          "dong_cung_full": 0.09873,
+          "giap_full": 0.05428,
+          "xung_full": 0.06794,
+          "hoi_full": 0.05576,
+          "any_relation": 0.72329
+        },
+        "hong_hy": {
+          "dong_cung_full": 0.16667,
+          "giap_full": 0.0,
+          "xung_full": 0.0,
+          "hoi_full": 0.0,
+          "any_relation": 0.83333
+        },
+        "co_qua": {
+          "dong_cung_full": 0.16667,
+          "giap_full": 0.0,
+          "xung_full": 0.0,
+          "hoi_full": 0.08333,
+          "any_relation": 0.75
+        }
+      }
+    },
+    "rule_satisfiability_audit": {
+      "total_active_rules_checked": 4182,
+      "total_parse_errors": 0,
+      "per_table_summary": {
+        "trung_chau_q1": {
+          "count": 1172,
+          "zero_hit_stage1": 9,
+          "mean_hit_rate": 0.02689,
+          "median_hit_rate": 0.01472,
+          "max_hit_rate": 0.09639,
+          "rare_under_1pct_count": 339
+        },
+        "tan_bien_cung": {
+          "count": 767,
+          "zero_hit_stage1": 26,
+          "mean_hit_rate": 0.02906,
+          "median_hit_rate": 0.01472,
+          "max_hit_rate": 0.09639,
+          "rare_under_1pct_count": 144
+        },
+        "toan_thu_q1": {
+          "count": 289,
+          "zero_hit_stage1": 0,
+          "mean_hit_rate": 0.04283,
+          "median_hit_rate": 0.03083,
+          "max_hit_rate": 0.09056,
+          "rare_under_1pct_count": 62
+        },
+        "toan_thu_q2": {
+          "count": 464,
+          "zero_hit_stage1": 9,
+          "mean_hit_rate": 0.10478,
+          "median_hit_rate": 0.01458,
+          "max_hit_rate": 1.0,
+          "rare_under_1pct_count": 199
+        },
+        "toan_thu_q3": {
+          "count": 1054,
+          "zero_hit_stage1": 11,
+          "mean_hit_rate": 0.03005,
+          "median_hit_rate": 0.01639,
+          "max_hit_rate": 0.09639,
+          "rare_under_1pct_count": 160
+        },
+        "trung_chau_hoa_dieu": {
+          "count": 65,
+          "zero_hit_stage1": 4,
+          "mean_hit_rate": 0.03283,
+          "median_hit_rate": 0.00833,
+          "max_hit_rate": 0.1,
+          "rare_under_1pct_count": 35
+        },
+        "nguyet_do": {
+          "count": 371,
+          "zero_hit_stage1": 0,
+          "mean_hit_rate": 0.10294,
+          "median_hit_rate": 0.07333,
+          "max_hit_rate": 1.0,
+          "rare_under_1pct_count": 34
+        }
+      },
+      "active_zero_hit_candidates_stage1": 59,
+      "active_recovered_sat_stage2": 19,
+      "active_confirmed_unsat_stage2": 40,
+      "active_unsat_engine_alias_count": 26,
+      "active_unsat_astro_count": 14,
+      "confirmed_unsat_active_rules": [
+        {
+          "uid": "tan_bien_cung:20117:116",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "phu_mau"
+          ],
+          "sao": "tuan_khong",
+          "khi": "",
+          "trang": 113,
+          "viet": "Phải nhận định nghịch đảo ảnh hưởng của những sao tọa thủ: tốt hóa xấu, xấu thành tốt, để luận đoán sự giàu nghèo, sang ",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20118:117",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "phu_mau"
+          ],
+          "sao": "triet_khong",
+          "khi": "",
+          "trang": 113,
+          "viet": "Phải nhận định nghịch đảo ảnh hưởng của những sao tọa thủ: tốt hóa xấu, xấu thành tốt, để luận đoán sự giàu nghèo, sang ",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20119:118",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "phu_mau"
+          ],
+          "sao": "tuan_khong",
+          "khi": "",
+          "trang": 113,
+          "viet": "Dù cung Phụ Mẫu tốt hay xấu, cũng sớm khắc một trong hai thân. Nếu không, tất phải sớm xa cách hai thân, hay làm con nuô",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20120:119",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "phu_mau"
+          ],
+          "sao": "triet_khong",
+          "khi": "",
+          "trang": 113,
+          "viet": "Dù cung Phụ Mẫu tốt hay xấu, cũng sớm khắc một trong hai thân. Nếu không, tất phải sớm xa cách hai thân, hay làm con nuô",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20210:209",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "phuc_duc"
+          ],
+          "sao": "tuan_khong",
+          "khi": "",
+          "trang": 123,
+          "viet": "Lập nghiệp ở nơi thật xa quê hương. Càng sớm xa gia đình lại càng khá giả. Họ hàng ly tán.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20211:210",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "phuc_duc"
+          ],
+          "sao": "triet_khong",
+          "khi": "",
+          "trang": 123,
+          "viet": "Lập nghiệp ở nơi thật xa quê hương. Càng sớm xa gia đình lại càng khá giả. Họ hàng ly tán.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20212:211",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "phuc_duc"
+          ],
+          "sao": "tuan_khong",
+          "khi": "",
+          "trang": 123,
+          "viet": "Ngành, trưởng họ lụn bại.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20213:212",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "phuc_duc"
+          ],
+          "sao": "triet_khong",
+          "khi": "",
+          "trang": 123,
+          "viet": "Ngành, trưởng họ lụn bại.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20288:287",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "dien_trach"
+          ],
+          "sao": "tuan_khong",
+          "khi": "",
+          "trang": 142,
+          "viet": "Sao ở cung này đảo lại: tốt hóa xấu, xấu thành tốt.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20289:288",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "dien_trach"
+          ],
+          "sao": "triet_khong",
+          "khi": "",
+          "trang": 142,
+          "viet": "Sao ở cung này đảo lại: tốt hóa xấu, xấu thành tốt.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20290:289",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "dien_trach"
+          ],
+          "sao": "tuan_khong",
+          "khi": "",
+          "trang": 142,
+          "viet": "Không có nhà đất của tổ nghiệp để lại. Nếu may mắn có đôi chút, sau cũng phá tán hết, hay phải lìa bỏ mà không được thừa",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20291:290",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "dien_trach"
+          ],
+          "sao": "triet_khong",
+          "khi": "",
+          "trang": 142,
+          "viet": "Không có nhà đất của tổ nghiệp để lại. Nếu may mắn có đôi chút, sau cũng phá tán hết, hay phải lìa bỏ mà không được thừa",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20468:467",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "thien_di"
+          ],
+          "sao": "tuan_khong",
+          "khi": "",
+          "trang": 169,
+          "viet": "Ra ngoài hay gặp những sự phiền lòng.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20469:468",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "thien_di"
+          ],
+          "sao": "triet_khong",
+          "khi": "",
+          "trang": 169,
+          "viet": "Ra ngoài hay gặp những sự phiền lòng.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20470:469",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "thien_di"
+          ],
+          "sao": "tuan_khong",
+          "khi": "",
+          "trang": 169,
+          "viet": "Lúc chết ở xa nhà.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20471:470",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "thien_di"
+          ],
+          "sao": "triet_khong",
+          "khi": "",
+          "trang": 169,
+          "viet": "Lúc chết ở xa nhà.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20630:629",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "tu_tuc"
+          ],
+          "sao": "tuan_khong",
+          "khi": "",
+          "trang": 196,
+          "viet": "Rất khó nuôi con đầu lòng. Sau này con cái hay xung khắc với cha mẹ, và không thể chung sống cùng một nhà được.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20631:630",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "tu_tuc"
+          ],
+          "sao": "triet_khong",
+          "khi": "",
+          "trang": 196,
+          "viet": "Rất khó nuôi con đầu lòng. Sau này con cái hay xung khắc với cha mẹ, và không thể chung sống cùng một nhà được.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20708:707",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "phu_the"
+          ],
+          "sao": "tuan_khong",
+          "khi": "",
+          "trang": 205,
+          "viet": "Thường ít nhất cũng phải hai ba độ buồn thương chia cách.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20709:708",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "phu_the"
+          ],
+          "sao": "triet_khong",
+          "khi": "",
+          "trang": 205,
+          "viet": "Thường ít nhất cũng phải hai ba độ buồn thương chia cách.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20710:709",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "phu_the"
+          ],
+          "sao": "tuan_khong",
+          "khi": "",
+          "trang": 205,
+          "viet": "Nên muộn lập gia đình hay đi xa mà thành hôn phối, may ra mới tránh được hình khắc.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20711:710",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "phu_the"
+          ],
+          "sao": "triet_khong",
+          "khi": "",
+          "trang": 205,
+          "viet": "Nên muộn lập gia đình hay đi xa mà thành hôn phối, may ra mới tránh được hình khắc.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20764:763",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "huynh_de"
+          ],
+          "sao": "tuan_khong",
+          "khi": "",
+          "trang": 214,
+          "viet": "Trong nhà thiếu hòa khí. Anh chị em không thể sống gần nhau lâu được.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20765:764",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "huynh_de"
+          ],
+          "sao": "triet_khong",
+          "khi": "",
+          "trang": 214,
+          "viet": "Trong nhà thiếu hòa khí. Anh chị em không thể sống gần nhau lâu được.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20766:765",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "huynh_de"
+          ],
+          "sao": "tuan_khong",
+          "khi": "",
+          "trang": 214,
+          "viet": "Anh cả hay chị cả chết non. Nếu không cũng cùng khổ cô đơn: phải làm ăn ở phương xa.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "tan_bien_cung:20767:766",
+          "table": "tan_bien_cung",
+          "cungs": [
+            "huynh_de"
+          ],
+          "sao": "triet_khong",
+          "khi": "",
+          "trang": 214,
+          "viet": "Anh cả hay chị cả chết non. Nếu không cũng cùng khổ cô đơn: phải làm ăn ở phương xa.",
+          "cause": "engine_alias_mismatch"
+        },
+        {
+          "uid": "toan_thu_q2:175:174",
+          "table": "toan_thu_q2",
+          "cungs": [
+            "menh"
+          ],
+          "sao": "pha_quan",
+          "khi": "hoimot:thien_luong,thien_phu",
+          "trang": 108,
+          "viet": "",
+          "cause": "astro_unsat"
+        },
+        {
+          "uid": "toan_thu_q2:270:269",
+          "table": "toan_thu_q2",
+          "cungs": [
+            "menh"
+          ],
+          "sao": "hoa_loc",
+          "khi": "co:thien_dong hoi:thai_duong",
+          "trang": 122,
+          "viet": "",
+          "cause": "astro_unsat"
+        },
+        {
+          "uid": "toan_thu_q3:10018:17",
+          "table": "toan_thu_q3",
+          "cungs": [
+            "huynh_de"
+          ],
+          "sao": "vu_khuc",
+          "khi": "toi:vu_khuc mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+          "trang": 127,
+          "viet": "chỉ một người",
+          "cause": "astro_unsat"
+        },
+        {
+          "uid": "toan_thu_q3:10081:80",
+          "table": "toan_thu_q3",
+          "cungs": [
+            "huynh_de"
+          ],
+          "sao": "van_xuong",
+          "khi": "chi:dan,ngo,tuat mot:dia_khong,dia_kiep",
+          "trang": 128,
+          "viet": "không có anh em",
+          "cause": "astro_unsat"
+        },
+        {
+          "uid": "toan_thu_q3:10082:81",
+          "table": "toan_thu_q3",
+          "cungs": [
+            "huynh_de"
+          ],
+          "sao": "van_khuc",
+          "khi": "chi:ngo,tuat mot:dia_khong,dia_kiep",
+          "trang": 128,
+          "viet": "không có anh em",
+          "cause": "astro_unsat"
+        },
+        {
+          "uid": "toan_thu_q3:10102:101",
+          "table": "toan_thu_q3",
+          "cungs": [
+            "huynh_de"
+          ],
+          "sao": "hoa_tinh",
+          "khi": "co:linh_tinh",
+          "trang": 128,
+          "viet": "đơn chiếc, xung khắc",
+          "cause": "astro_unsat"
+        },
+        {
+          "uid": "toan_thu_q3:10228:227",
+          "table": "toan_thu_q3",
+          "cungs": [
+            "tu_tuc"
+          ],
+          "sao": "thien_co",
+          "khi": "co:thien_luong chi:dan",
+          "trang": 131,
+          "viet": "hai, ba con",
+          "cause": "astro_unsat"
+        },
+        {
+          "uid": "toan_thu_q3:10229:228",
+          "table": "toan_thu_q3",
+          "cungs": [
+            "tu_tuc"
+          ],
+          "sao": "thien_co",
+          "khi": "co:thien_luong chi:than",
+          "trang": 131,
+          "viet": "gái nhiều trai ít, chỉ một con trai",
+          "cause": "astro_unsat"
+        },
+        {
+          "uid": "toan_thu_q3:10341:340",
+          "table": "toan_thu_q3",
+          "cungs": [
+            "tai_bach"
+          ],
+          "sao": "thien_co",
+          "khi": "co:thai_am toi:thien_co",
+          "trang": 133,
+          "viet": "khi được khi mất",
+          "cause": "astro_unsat"
+        },
+        {
+          "uid": "toan_thu_q3:10453:452",
+          "table": "toan_thu_q3",
+          "cungs": [
+            "tat_ach"
+          ],
+          "sao": "vu_khuc",
+          "khi": "toi:vu_khuc mot:kinh_duong,da_la,hoa_tinh,linh_tinh",
+          "trang": 135,
+          "viet": "bệnh ở mắt, tay chân, trĩ, lở ngứa",
+          "cause": "astro_unsat"
+        },
+        {
+          "uid": "toan_thu_q3:10700:699",
+          "table": "toan_thu_q3",
+          "cungs": [
+            "quan_loc"
+          ],
+          "sao": "vu_khuc",
+          "khi": "toi:vu_khuc",
+          "trang": 140,
+          "viet": "ít duyên với công danh",
+          "cause": "astro_unsat"
+        },
+        {
+          "uid": "toan_thu_q3:10793:792",
+          "table": "toan_thu_q3",
+          "cungs": [
+            "dien_trach"
+          ],
+          "sao": "vu_khuc",
+          "khi": "toi:vu_khuc",
+          "trang": 142,
+          "viet": "của cũ mất đi rồi mới gây dựng được",
+          "cause": "astro_unsat"
+        },
+        {
+          "uid": "toan_thu_q3:10921:920",
+          "table": "toan_thu_q3",
+          "cungs": [
+            "phuc_duc"
+          ],
+          "sao": "that_sat",
+          "khi": "toi:that_sat mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+          "trang": 145,
+          "viet": "nhọc lòng nhọc sức",
+          "cause": "astro_unsat"
+        },
+        {
+          "uid": "trung_chau_hoa_dieu:40045:44",
+          "table": "trung_chau_hoa_dieu",
+          "cungs": [
+            "menh",
+            "phu_the",
+            "tu_tuc",
+            "quan_loc",
+            "tai_bach",
+            "thien_di",
+            "phuc_duc",
+            "phu_mau",
+            "dien_trach",
+            "no_boc",
+            "huynh_de",
+            "tat_ach"
+          ],
+          "sao": "thien_phu",
+          "khi": "",
+          "trang": 819,
+          "viet": "Chỉ có một nghĩa: tăng uy tín, như một ngân hàng được người ta tin",
+          "cause": "astro_unsat"
+        }
+      ],
+      "trung_chau_known_unsat_checked": 14,
+      "trung_chau_known_unsat_confirmed_zero": 14
+    }
+  },
+  "tn13_interaction_and_cross_school_consensus": {
+    "nonlinear_polarity_flip": {
+      "toan_thu": {
+        "total_rules_with_dong": 888,
+        "base_rules_with_dong": 301,
+        "combo_rules_with_dong": 587,
+        "new_idea_count": 414,
+        "new_idea_rate": 0.70528,
+        "polarity_flip_count": 111,
+        "polarity_flip_rate": 0.1891
+      },
+      "trung_chau": {
+        "total_rules_with_dong": 872,
+        "base_rules_with_dong": 218,
+        "combo_rules_with_dong": 654,
+        "new_idea_count": 536,
+        "new_idea_rate": 0.81957,
+        "polarity_flip_count": 76,
+        "polarity_flip_rate": 0.11621
+      },
+      "tan_bien": {
+        "total_rules_with_dong": 593,
+        "base_rules_with_dong": 377,
+        "combo_rules_with_dong": 216,
+        "new_idea_count": 116,
+        "new_idea_rate": 0.53704,
+        "polarity_flip_count": 67,
+        "polarity_flip_rate": 0.31019
+      }
+    },
+    "cross_school_consensus": {
+      "charts_evaluated": 3000,
+      "palace_instances": 36000,
+      "pairwise": {
+        "toan_thu__trung_chau": {
+          "comparable_palaces": 26316,
+          "consensus_count": 20388,
+          "consensus_rate": 0.77474,
+          "null_consensus_mean": 0.65685,
+          "consensus_lift_vs_null": 0.11789,
+          "antonym_clash_count": 10305,
+          "antonym_clash_rate": 0.39159,
+          "mean_jaccard": 0.40281,
+          "n_perm": 2000,
+          "p_perm_consensus": 0.0005
+        },
+        "toan_thu__tan_bien": {
+          "comparable_palaces": 23303,
+          "consensus_count": 19210,
+          "consensus_rate": 0.82436,
+          "null_consensus_mean": 0.70873,
+          "consensus_lift_vs_null": 0.11563,
+          "antonym_clash_count": 9541,
+          "antonym_clash_rate": 0.40943,
+          "mean_jaccard": 0.45379,
+          "n_perm": 2000,
+          "p_perm_consensus": 0.0005
+        },
+        "trung_chau__tan_bien": {
+          "comparable_palaces": 22835,
+          "consensus_count": 16450,
+          "consensus_rate": 0.72039,
+          "null_consensus_mean": 0.63257,
+          "consensus_lift_vs_null": 0.08782,
+          "antonym_clash_count": 8479,
+          "antonym_clash_rate": 0.37132,
+          "mean_jaccard": 0.33719,
+          "n_perm": 2000,
+          "p_perm_consensus": 0.0005
+        }
+      }
+    },
+    "intra_palace_self_contradiction": {
+      "per_school_any_clash_rate": {
+        "toan_thu": 0.22122,
+        "trung_chau": 0.16019,
+        "tan_bien": 0.10897
+      },
+      "combined_3_schools_any_clash_count": 15976,
+      "combined_3_schools_any_clash_rate": 0.44378,
+      "by_palace_combined": {
+        "menh": 0.17467,
+        "phu_the": 0.491,
+        "tu_tuc": 0.476,
+        "quan_loc": 0.55533,
+        "tai_bach": 0.29933,
+        "thien_di": 0.176,
+        "phuc_duc": 0.67667,
+        "phu_mau": 0.63467,
+        "dien_trach": 0.71767,
+        "no_boc": 0.67333,
+        "huynh_de": 0.45067
+      }
+    }
+  },
+  "tn14_compositional_semantics_audit": {
+    "goc_khi_audit": {
+      "stars_count": 32,
+      "total_derived": 465,
+      "by_tier": {
+        "suy": 228,
+        "sach": 237
+      },
+      "with_pair_interaction_cap": 49,
+      "with_condition_dk": 93,
+      "via_element_or_dipper": 15,
+      "total_khong_dan": 97,
+      "khong_dan_reasons": {
+        "chua_ro": 35,
+        "nguoc": 32,
+        "so_dem": 19,
+        "di_kem": 11
+      },
+      "derivation_rate": 0.827402
+    },
+    "year_stem_rule_explanation": {
+      "q2_can_rules_checked": 128,
+      "q2_explained_by_vi_nam": 108,
+      "q2_explained_rate": 0.84375,
+      "q3_can_rules_checked": 0,
+      "q3_explained_by_vi_nam": 0,
+      "q3_explained_rate": 0.0
+    },
+    "mutual_information_decomposition": {
+      "total_rule_idea_pairs": 2929,
+      "unique_palace_ideas": 97,
+      "h_idea_bits": 6.11362,
+      "i_idea_palace_bits": 3.51081,
+      "i_idea_palace_star_bits": 4.16674,
+      "i_idea_palace_star_dk_bits": 4.86394,
+      "added_by_star_bits": 0.65593,
+      "added_by_combo_dk_bits": 0.6972,
+      "pct_explained_by_palace_star_dk": 0.79559
+    }
+  },
+  "tn15_w2_07_palace_combo_blind_test": {
+    "in_sample_q4": {
+      "trung_chau_q1": {
+        "n_total": 113,
+        "n_pos": 101,
+        "n_neg": 12,
+        "mean_pos": 1.108911,
+        "mean_neg": 0.6875,
+        "diff_means": 0.421411,
+        "null_mean": 0.000926,
+        "null_sd": 0.527156,
+        "auroc": 0.584983,
+        "brier_score": 0.282215,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.221589,
+        "p_perm_two_sided": 0.431878,
+        "_raw_rank_sum_total": 6441.0
+      },
+      "toan_thu_q123": {
+        "n_total": 113,
+        "n_pos": 101,
+        "n_neg": 12,
+        "mean_pos": 2.408416,
+        "mean_neg": 1.708333,
+        "diff_means": 0.700083,
+        "null_mean": 0.000365,
+        "null_sd": 0.597883,
+        "auroc": 0.536716,
+        "brier_score": 0.280167,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.125794,
+        "p_perm_two_sided": 0.241338,
+        "_raw_rank_sum_total": 6441.0
+      },
+      "tan_bien": {
+        "n_total": 113,
+        "n_pos": 101,
+        "n_neg": 12,
+        "mean_pos": 1.405941,
+        "mean_neg": 1.708333,
+        "diff_means": -0.302393,
+        "null_mean": 0.003064,
+        "null_sd": 0.692011,
+        "auroc": 0.433993,
+        "brier_score": 0.302699,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.681416,
+        "p_perm_two_sided": 0.676216,
+        "_raw_rank_sum_total": 6441.0
+      },
+      "bo_phu_tinh_14": {
+        "n_total": 113,
+        "n_pos": 101,
+        "n_neg": 12,
+        "mean_pos": 1.886139,
+        "mean_neg": 1.6125,
+        "diff_means": 0.273639,
+        "null_mean": -0.004925,
+        "null_sd": 0.632612,
+        "auroc": 0.508251,
+        "brier_score": 0.286852,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.327734,
+        "p_perm_two_sided": 0.665317,
+        "_raw_rank_sum_total": 6441.0
+      },
+      "consensus_3_schools": {
+        "n_total": 113,
+        "n_pos": 101,
+        "n_neg": 12,
+        "mean_pos": 1.839109,
+        "mean_neg": 1.5,
+        "diff_means": 0.339109,
+        "null_mean": 0.00184,
+        "null_sd": 0.582904,
+        "auroc": 0.534653,
+        "brier_score": 0.283908,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.290285,
+        "p_perm_two_sided": 0.565722,
+        "_raw_rank_sum_total": 6441.0
+      }
+    },
+    "out_of_sample_archival_40": {
+      "trung_chau_q1": {
+        "n_total": 40,
+        "n_pos": 20,
+        "n_neg": 20,
+        "mean_pos": 0.5375,
+        "mean_neg": 1.225,
+        "diff_means": -0.6875,
+        "null_mean": 0.006688,
+        "null_sd": 0.502372,
+        "auroc": 0.35375,
+        "brier_score": 0.34004,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.917904,
+        "p_perm_two_sided": 0.182841,
+        "_raw_rank_sum_total": 820.0
+      },
+      "toan_thu_q123": {
+        "n_total": 40,
+        "n_pos": 20,
+        "n_neg": 20,
+        "mean_pos": 1.825,
+        "mean_neg": 1.575,
+        "diff_means": 0.25,
+        "null_mean": 0.00163,
+        "null_sd": 0.617366,
+        "auroc": 0.5325,
+        "brier_score": 0.280961,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.352332,
+        "p_perm_two_sided": 0.704465,
+        "_raw_rank_sum_total": 820.0
+      },
+      "tan_bien": {
+        "n_total": 40,
+        "n_pos": 20,
+        "n_neg": 20,
+        "mean_pos": 1.4,
+        "mean_neg": 1.8875,
+        "diff_means": -0.4875,
+        "null_mean": 0.0018,
+        "null_sd": 0.864634,
+        "auroc": 0.50625,
+        "brier_score": 0.298836,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.712014,
+        "p_perm_two_sided": 0.59257,
+        "_raw_rank_sum_total": 820.0
+      },
+      "bo_phu_tinh_14": {
+        "n_total": 40,
+        "n_pos": 20,
+        "n_neg": 20,
+        "mean_pos": 1.2425,
+        "mean_neg": 0.3525,
+        "diff_means": 0.89,
+        "null_mean": 0.006088,
+        "null_sd": 0.76699,
+        "auroc": 0.58875,
+        "brier_score": 0.257359,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.127494,
+        "p_perm_two_sided": 0.250687,
+        "_raw_rank_sum_total": 820.0
+      },
+      "consensus_3_schools": {
+        "n_total": 40,
+        "n_pos": 20,
+        "n_neg": 20,
+        "mean_pos": 1.8,
+        "mean_neg": 1.675,
+        "diff_means": 0.125,
+        "null_mean": 0.00889,
+        "null_sd": 0.649698,
+        "auroc": 0.52,
+        "brier_score": 0.279843,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.438328,
+        "p_perm_two_sided": 0.868607,
+        "_raw_rank_sum_total": 820.0
+      }
+    },
+    "out_of_sample_ttt_unique_dates": {
+      "n_total": 28,
+      "n_pos": 24,
+      "n_neg": 4,
+      "consensus_3_schools": {
+        "n_total": 28,
+        "n_pos": 24,
+        "n_neg": 4,
+        "mean_pos": 1.53125,
+        "mean_neg": 0.0,
+        "diff_means": 1.53125,
+        "null_mean": 0.003088,
+        "null_sd": 1.132908,
+        "auroc": 0.666667,
+        "brier_score": 0.255979,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.102495,
+        "p_perm_two_sided": 0.188091,
+        "_raw_rank_sum_total": 406.0
+      },
+      "bo_phu_tinh_14": {
+        "n_total": 28,
+        "n_pos": 24,
+        "n_neg": 4,
+        "mean_pos": 2.422917,
+        "mean_neg": 2.45,
+        "diff_means": -0.027083,
+        "null_mean": 0.011573,
+        "null_sd": 1.373547,
+        "auroc": 0.5,
+        "brier_score": 0.2941,
+        "n_perm": 20000,
+        "p_perm_one_sided": 0.513974,
+        "p_perm_two_sided": 0.988651,
+        "_raw_rank_sum_total": 406.0
+      }
+    },
+    "loocv_97_ideas_archival": {
+      "n_features": 97,
+      "active_nonzero_features": 97,
+      "observed_accuracy": 0.4,
+      "null_mean_accuracy": 0.4911,
+      "null_sd_accuracy": 0.1037,
+      "n_perm": 500,
+      "p_perm_one_sided": 0.836327
+    },
+    "bonferroni_tests_count": 7,
+    "raw_p_values": {
+      "archival_trung_chau_q1": 0.917904,
+      "archival_toan_thu_q123": 0.352332,
+      "archival_tan_bien": 0.712014,
+      "archival_bo_phu_tinh_14": 0.127494,
+      "archival_consensus_3_schools": 0.438328,
+      "ttt_unique_consensus_3_schools": 0.102495,
+      "loocv_97_ideas_archival": 0.8363273453093812
+    },
+    "bonferroni_adjusted_p": {
+      "archival_trung_chau_q1": 1.0,
+      "archival_toan_thu_q123": 1.0,
+      "archival_tan_bien": 1.0,
+      "archival_bo_phu_tinh_14": 0.892458,
+      "archival_consensus_3_schools": 1.0,
+      "ttt_unique_consensus_3_schools": 0.717465,
+      "loocv_97_ideas_archival": 1.0
+    },
+    "any_out_of_sample_passed_alpha_0_01": false
+  }
+}
