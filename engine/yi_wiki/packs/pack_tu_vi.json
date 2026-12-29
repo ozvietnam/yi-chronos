@@ -2694,7 +2694,8 @@
       "reversed_statement_vi": "Trường hợp sao ở thế thất độ nhưng có cát hóa đồng hành hoặc tam phương tứ chính nhiều trợ tinh nâng đỡ: cổ thư vẫn ghi nhận khả năng bù đắp lên mức trung bình khá — không đọc một chiều là bất lợi.",
       "why_root_vi": "Độ phân giải 456.192 cấu hình trên vòng 12 địa chi chỉ giữ trọn ý nghĩa khi phân biệt đúng cung vị, bảng độ sáng riêng từng phái và tần suất nền của phép chia Cục.",
       "replaces_legacy_atom_ids": [
-        "legacy-tuvi-dosang-chung-01"
+        "legacy-tuvi-dosang-chung-01",
+        9582
       ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -2753,7 +2754,10 @@
       "primary_statement_vi": "Sao tọa miếu vượng hay Mệnh đóng cường cung mới là điều kiện nền theo kinh nghiệm Toàn Thư (quyển 1); vẫn phải xét sinh khắc ngũ hành và khả năng chế hóa của tổ hợp tam phương (vì 11.6%–31.0% tổ hợp làm đảo chiều nghĩa sao đơn).",
       "reversed_statement_vi": "Tuy sao sáng nhưng bị Hóa Kỵ và nhiều sát tinh xung phá trực diện mà thiếu cát tinh trợ giải, cổ thư lưu ý cấu trúc vẫn biến động mạnh — không đọc một chiều là thuận.",
       "why_root_vi": "Độ sáng chỉ là biên độ nền quy ước theo từng phái; thông tin tổ hợp đi kèm (+0.69720 bits) mới chi phối chiều vận hành trên 12 cung.",
-      "replaces_legacy_atom_ids": [],
+      "replaces_legacy_atom_ids": [
+        9587,
+        9588
+      ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
       "status": "published",
@@ -2811,7 +2815,9 @@
       "primary_statement_vi": "Theo kinh nghiệm Toàn Thư (quyển 1), sát tinh tại Mệnh Thân dễ tăng áp lực cô lập khi đứng lẻ; khi phân tích cần phân biệt rõ sát tinh đồng cung (42.24% cung) với hội chiếu tam phương (87.79% cung — loãng 2.078 lần) và làm rõ nhãn bộ phụ tinh.",
       "reversed_statement_vi": "Khi có đế tinh hoặc phúc tinh đủ lực đồng cung hay hội chiếu chế ngự, xung lực của sát tinh được thuần hóa thành bản lĩnh xử lý việc khó và kỷ luật thực thi.",
       "why_root_vi": "Xung lực mạnh chỉ gây lệch khi thiếu hệ kiểm soát; dưới cơ chế chế hóa đúng chuẩn, nó chuyển từ nhiễu sang động lực.",
-      "replaces_legacy_atom_ids": [],
+      "replaces_legacy_atom_ids": [
+        1085105
+      ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
       "status": "published",
@@ -2869,7 +2875,9 @@
       "primary_statement_vi": "Khi đại hạn, tiểu hạn và lưu niên cùng dồn sát tinh, cổ thư gọi là giai đoạn áp lực cao cần quản trị rủi ro kỹ; lưu ý về xác suất, 71.77% năm đời người đồng thời có cả cờ tốt lẫn cờ xấu (Song Kỵ 28.02%, Lộc–Kỵ xung 40.79%) nên không dùng để dọa định mệnh.",
       "reversed_statement_vi": "Nguyên văn Toàn Thư nêu rõ khi có phúc tinh và ấm tinh trợ lực lâm chiếu, xung kích của giai đoạn đảo hạn vẫn có đường giảm nhẹ và hóa giải — không phải ngõ cụt.",
       "why_root_vi": "Chu kỳ chồng tầng tạo dao động tải định kỳ; có lớp đệm dự phòng và biên độ an toàn sẽ hấp thụ tốt xung kích.",
-      "replaces_legacy_atom_ids": [],
+      "replaces_legacy_atom_ids": [
+        1085103
+      ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
       "status": "published",
@@ -2985,7 +2993,9 @@
       "primary_statement_vi": "Theo Toàn Thư (quyển 1), hai cung kề bên tạo biên giáp cung rõ rệt: 6 cặp cát kẹp (Lục giáp) tạo lớp đệm hỗ trợ, 3 cặp sát kẹp (Tam giáp) tạo gọng kìm áp lực; bất biến hình học là cung có Lộc Tồn luôn bị Kình–Đà kẹp 100%.",
       "reversed_statement_vi": "Dù gặp Tam giáp hung, nếu nội lực chính tinh trong bản cung sáng mạnh và vững vàng thì sức chịu áp lực tốt hơn nhiều — hiệu ứng giáp không thay thế bản cung.",
       "why_root_vi": "Phân cực môi trường lân cận (-1, +1) luôn tương tác với độ vững của nút trung tâm; nội lực đủ mạnh giúp giữ ổn định trước biên ép.",
-      "replaces_legacy_atom_ids": [],
+      "replaces_legacy_atom_ids": [
+        10534
+      ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
       "status": "published",
@@ -3043,7 +3053,11 @@
       "primary_statement_vi": "Toàn Thư (quyển 1) nhấn mạnh không có yếu tố nào cát hay hung tuyệt đối: so sánh lực chủ (bản cung, chính tinh) với lực khách (yếu tố nhiễu) mới rõ thế cân bằng (trong khi 48.70% lá tĩnh vốn có cả cát lẫn hung song hành).",
       "reversed_statement_vi": "Dù nền chủ đang yếu hơn khách, khi bước vào chu kỳ vận hạn có trợ lực mạnh nâng đỡ vẫn là dịp củng cố nội lực và lập lại cán cân chủ–khách.",
       "why_root_vi": "Trong mọi hệ động hai cực, ổn định không đòi vắng nhiễu mà đòi năng lực tự điều chỉnh của lõi mạnh hơn biên độ nhiễu.",
-      "replaces_legacy_atom_ids": [],
+      "replaces_legacy_atom_ids": [
+        1085051,
+        1085052,
+        1086549
+      ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
       "status": "published",
@@ -3101,7 +3115,12 @@
       "primary_statement_vi": "Theo kinh nghiệm Toàn Thư (quyển 1), Tử Vi tại Mệnh hay Quan Lộc dù có tầm nhìn dẫn dắt nhưng nếu thiếu Tả Phù – Hữu Bật đồng hành hoặc hội chiếu thì dễ rơi vào thế Cô Quân, tự gánh vác nhiều khâu.",
       "reversed_statement_vi": "Khi tam phương hội đủ Thiên Phủ, Thiên Tướng, Văn Xương, Văn Khúc hoặc Thiên Khôi, Thiên Việt, mức độ cô lập được cải thiện rõ rệt nhờ lớp trợ lực khác bù vào.",
       "why_root_vi": "Một hạt nhân điều phối không thể tự thay thế toàn bộ các khâu chuyên môn; hệ bền vững luôn cần cấu trúc trợ lực đa tầng.",
-      "replaces_legacy_atom_ids": [],
+      "replaces_legacy_atom_ids": [
+        1085195,
+        1085203,
+        1086464,
+        1086466
+      ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
       "status": "published",
@@ -3159,7 +3178,10 @@
       "primary_statement_vi": "Theo Toàn Thư (quyển 1), Thái Dương (công khai năng động) và Thái Âm (tích lũy sâu lắng) thường điều hòa tốt hơn ở thế chiếu hợp so với chen chúc đồng cung tại Sửu/Mùi (cặp thứ 24 đồng cung toán học).",
       "reversed_statement_vi": "Ngay cả khi Nhật Nguyệt ở thế phản bối (lệch sáng theo bảng quy ước), Toàn Thư lưu ý trường hợp rời quê lập nghiệp hoặc đổi môi trường mới vẫn có thể phát triển tốt — tránh phán máy móc.",
       "why_root_vi": "Cặp nhị nguyên đối cực (Mở/Thu) giữ khoảng cách điều hòa giúp hai chức năng không triệt tiêu lẫn nhau.",
-      "replaces_legacy_atom_ids": [],
+      "replaces_legacy_atom_ids": [
+        9597,
+        9616
+      ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
       "status": "published",
@@ -3217,7 +3239,9 @@
       "primary_statement_vi": "Theo Toàn Thư (quyển 1), Mệnh gốc và chu kỳ vận hạn tương tác bù trừ nhau: hạn yếu nhưng có phụ tinh sáng thì không thật sự suy, nền mệnh nhiều thử thách đi vào cung thuận vẫn khởi sắc (chú ý ±1h sinh đổi cung Đại Vận tuổi 35 ở 90% lá).",
       "reversed_statement_vi": "Khi cả nền gốc lẫn chu kỳ vận đều thiếu cát tinh trợ lực và bị sát kỵ chồng lấn, cổ thư khuyên ưu tiên thu gọn quy mô phòng thủ thay vì mạo hiểm mở rộng.",
       "why_root_vi": "Hiệu năng thực tế là tích tương tác giữa nền tảng nội tại và nhịp chu kỳ môi trường.",
-      "replaces_legacy_atom_ids": [],
+      "replaces_legacy_atom_ids": [
+        1085107
+      ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
       "status": "published",
@@ -3275,7 +3299,9 @@
       "primary_statement_vi": "Theo Toàn Thư (quyển 1), Lộc Tồn hoặc Hóa Lộc gặp xung phá ẩn rủi ro hao tán ngay trong thế thuận lợi, còn Mã gặp Không Vong dễ bận rộn khó tích lũy; lưu ý ghi rõ phái Tứ Hóa (6 can đồng thuận, 4 can phân nhánh Mậu/Canh/Tân/Nhâm) và nền 40.79%/năm Lộc–Kỵ xung.",
       "reversed_statement_vi": "Nếu chủ động thiết lập kỷ luật quản trị dòng tiền, tách quỹ dự phòng và chọn lọc dự án thay vì dàn trải, mức hao hụt từ thế xung phá được giảm đáng kể.",
       "why_root_vi": "Dòng tài nguyên chảy mạnh không có van giữ và rào kiểm soát sẽ tất yếu rò rỉ khi gặp nhiễu xung.",
-      "replaces_legacy_atom_ids": [],
+      "replaces_legacy_atom_ids": [
+        9586
+      ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
       "status": "published",
@@ -3333,7 +3359,9 @@
       "primary_statement_vi": "Thất Sát mang tính quyết liệt và biến động khi gặp sát kỵ thiếu trợ lực; nhưng Toàn Thư (quyển 1) căn dặn tuyệt đối không được quy chụp đồng loạt là xấu.",
       "reversed_statement_vi": "Khi Thất Sát (kể cả đi kèm Kình, Đà) hội đông cát tinh như Tử Vi, Thiên Tướng và Lộc Tồn tam hợp củng chiếu, cổ thư ghi nhận sát khí được thu về kỷ luật và chuyển hóa thành quyền uy giải quyết việc khó.",
       "why_root_vi": "Biên độ lực lớn là trung tính về đạo đức: có cấu trúc dẫn hướng thì thành năng lực đột phá, thiếu kiểm soát mới gây tổn thất.",
-      "replaces_legacy_atom_ids": [],
+      "replaces_legacy_atom_ids": [
+        10100
+      ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
       "status": "published",
@@ -3391,7 +3419,11 @@
       "primary_statement_vi": "Theo Toàn Thư (quyển 1), Không Vong (Tuần, Triệt, Không) đóng vai trò bộ giảm chấn làm suy yếu lực tụ của các sao miếu vượng hay tài lộc khi đứng cùng.",
       "reversed_statement_vi": "Ngược lại, khi sát tinh rơi vào Không Vong thì tính công phá hung hãn bị triệt tiêu đáng kể; trong nghiên cứu học thuật, phản biện hay sáng tạo, khoảng trống này mở ra sự linh hoạt vượt khuôn sáo.",
       "why_root_vi": "Toán tử giảm biên độ (damping) hạ đồng thời cả cực thuận lẫn cực nghịch — dấu có lợi hay bất lợi tùy vào loại tín hiệu đi qua nó.",
-      "replaces_legacy_atom_ids": [],
+      "replaces_legacy_atom_ids": [
+        9583,
+        1085017,
+        1085088
+      ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
       "status": "published",
@@ -3449,7 +3481,9 @@
       "primary_statement_vi": "Theo Toàn Thư (quyển 1), khởi đầu thuận lợi nhưng đặt nền trên vùng hao tán (bại địa) dễ thành quả bề nổi khó bền; trái lại nơi cạn lực có nguồn tương sinh tiếp ứng kịp thời (tuyệt xứ phùng sinh) lại phục hồi bền bỉ.",
       "reversed_statement_vi": "Nếu vùng bại địa có Lộc Tồn giữ nền hoặc cát tinh vững vàng ổn định dòng tài nguyên, hiện tượng phát mà không tụ sẽ được cải thiện rõ rệt.",
       "why_root_vi": "Trên vòng pha 12 trạng thái, đạo hàm (xu hướng chuyển tiếp) quan trọng hơn giá trị tĩnh tức thời.",
-      "replaces_legacy_atom_ids": [],
+      "replaces_legacy_atom_ids": [
+        9587
+      ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
       "status": "published",
@@ -3507,7 +3541,9 @@
       "primary_statement_vi": "Thiên Luận Âm Chất Diên Thọ trong Tử Vi Đẩu Số Toàn Thư (quyển 1) khẳng định hành vi, đạo đức và sự tự điều chỉnh là biến số chủ động quan trọng — lá số chỉ phản chiếu kinh nghiệm cổ nhân có xác suất, không phải bản án số phận.",
       "reversed_statement_vi": "Ngay khi chu kỳ vận đi vào vùng nhiều áp lực bất lợi, sự tự điều chỉnh lành mạnh, lợi vật tế nhân và giữ tâm bình tĩnh vẫn là hướng chủ động giúp đi qua giai đoạn khó bền vững hơn (còn hành xử cực đoan tự làm hao nền phúc dù cục diện ban đầu thuận).",
       "why_root_vi": "Mọi bản đồ biểu tượng đều không khép kín trước hành động có ý thức của người quan sát; biến số chủ động ở hiện tại luôn có trọng số thực.",
-      "replaces_legacy_atom_ids": [],
+      "replaces_legacy_atom_ids": [
+        1086014
+      ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
       "status": "published",
