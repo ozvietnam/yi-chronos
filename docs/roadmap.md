@@ -2,7 +2,7 @@
 
 > Bản đồ tiến độ gọn (`<= 80` dòng / `<= 8 KB`). Lịch sử chi tiết lưu nguyên văn tại [roadmap-den-2026-12-28.md](lich-su/roadmap-den-2026-12-28.md).
 
-**Cập nhật:** 2026-12-29 · Đã gộp `#181..#190` (`main @ 2123d3e6c`); PR tích hợp `agy/wire-m5-m6-live` đang đưa trọn M5–M6 lên live.
+**Cập nhật:** 2026-12-29 · Đã live `https://kinhdich.online @ 6e84ba639` (`#181..#191`); đang hoàn tất PR `#192` vá 2 lỗi P0 Kỳ Môn.
 
 ## 🏁 Đích cuối
 1. Mỗi cuốn sách đi hết bookflow 6 bước và có bản PDF trong `docs/PUBLISHING-LEDGER.md`.

@@ -743,6 +743,35 @@ def test_personal_reading_no_founder_1988_leak():
     no_input_state.pop("input", None)
     assert "dai_van_cycle" not in {ins["id"] for ins in interpret_personal_chart(no_input_state)}
 
+    # Hồi quy P1 kiểm toán #192: truc_dong_hop_luc, mang_chung_threshold, dinh_huu_tam phải đọc động
+    st_east = cast(2015, 8, 16, 9, 31)
+    ins_east = {ins["id"]: ins for ins in interpret_personal_chart(st_east)}
+    if "truc_dong_hop_luc" in ins_east:
+        east_blob = json.dumps(ins_east["truc_dong_hop_luc"], ensure_ascii=False)
+        assert "2 Tam Kỳ" not in east_blob
+        assert "Cửu Địa (cát)" not in east_blob
+
+    st_mc = cast(2019, 6, 7, 10, 0)
+    ins_mc = {ins["id"]: ins for ins in interpret_personal_chart(st_mc)}
+    assert "mang_chung_threshold" in ins_mc
+    mc_blob = json.dumps(ins_mc["mang_chung_threshold"], ensure_ascii=False)
+    for bad_mc in ("ĐẠT ĐỈNH SỚM", "expansion-leader", "introspection-builder"):
+        assert bad_mc not in mc_blob
+    if "dinh_huu_tam" in ins_mc:
+        dht = ins_mc["dinh_huu_tam"]
+        assert dht["cung"] != "Chấn"
+        assert "face Đông" not in dht["life_application"]
+
+    # Hồi quy P2 #192: khóa tồn tại nhưng giá trị None + bàn cân bằng 0:0 không crash / không báo sai
+    null_ins = interpret_personal_chart({"cach_cuc_detected": None, "bai_cuc": None})
+    ratio_ins = next(ins for ins in null_ins if ins["id"] == "than_ratio")
+    assert "cân bằng" in ratio_ins["life_application"].lower()
+    assert "NHIỀU cảnh báo hơn" not in ratio_ins["life_application"]
+    null_mc = interpret_personal_chart({"tiet_khi_zh": "芒種", "bai_cuc": {"cuc_so": 5, "duong_am": None}})
+    assert any(ins["id"] == "mang_chung_threshold" for ins in null_mc)
+    empty_mc = next(ins for ins in interpret_personal_chart({"tiet_khi_zh": "芒種", "bai_cuc": None}) if ins["id"] == "mang_chung_threshold")
+    assert "None" not in empty_mc["title"]
+
 
 def test_theo_3_tranh_5_rule():
     """Quy tắc 'Theo 3 tránh 5' — 3 cát môn + 5 hung môn."""

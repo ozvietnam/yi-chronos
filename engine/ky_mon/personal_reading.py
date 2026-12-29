@@ -65,11 +65,12 @@ def interpret_personal_chart(state: dict) -> list[dict]:
     tinh = _lookup_by_cung(state.get("tinh", []))
     than = _lookup_by_cung(state.get("than", []))
 
-    cach_cuc_names = {cc.get("name") for cc in state.get("cach_cuc_detected", [])}
+    cach_cuc_list = state.get("cach_cuc_detected") or []
+    cach_cuc_names = {cc.get("name") for cc in cach_cuc_list if isinstance(cc, dict)}
 
     # ─── Insight 1: Hình Cách detected (đại hung cách cục) ───
     if "Hình Cách" in cach_cuc_names:
-        hc_cell = next((c for c in state["cach_cuc_detected"] if c["name"] == "Hình Cách"), {})
+        hc_cell = next((c for c in cach_cuc_list if isinstance(c, dict) and c.get("name") == "Hình Cách"), {})
         cung_hc_zh = hc_cell.get("cung_phat_hien", "")
         cung_hc = CUNG_VN.get(cung_hc_zh, cung_hc_zh)  # map zh → vn
         insights.append({
@@ -306,11 +307,11 @@ def interpret_personal_chart(state: dict) -> list[dict]:
             break
 
     # ─── Insight 7: Bài cục + tiết khí (vận khí thời điểm sinh) ───
-    bai_cuc = state.get("bai_cuc", {})
-    tiet_khi_vn_local = state.get("tiet_khi_vn", "")
+    bai_cuc = state.get("bai_cuc") or {}
+    tiet_khi_vn_local = state.get("tiet_khi_vn") or ""
     cuc_so = bai_cuc.get("cuc_so")
-    duong_am = bai_cuc.get("duong_am", "")
-    nguyen = bai_cuc.get("nguyen", "")
+    duong_am = bai_cuc.get("duong_am") or ""
+    nguyen = bai_cuc.get("nguyen") or ""
     if cuc_so is not None:
         pha_note = (
             "Giai đoạn Dương độn (Đông Chí đến trước Hạ Chí): theo sách là chiều dương khí tăng dần."
@@ -351,6 +352,13 @@ def interpret_personal_chart(state: dict) -> list[dict]:
             m_cell = mon.get(cung_vn, {})
             ti_cell = tinh.get(cung_vn, {})
             if m_cell.get("mon_zh") == "休" and ti_cell.get("tinh_zh") == "心":
+                has_thai_am = than.get(cung_vn, {}).get("than_zh") == "陰"
+                nhan_don_state = (
+                    "Đủ bộ Nhân Độn (có Thái Âm cùng cung)"
+                    if has_thai_am
+                    else "Gần Nhân Độn (chưa có Thái Âm cùng cung)"
+                )
+                direction_label = t_cell.get("direction") or cung_vn
                 insights.append({
                     "id": "dinh_huu_tam",
                     "title": f"⭐💊 Tinh kỳ + Hưu môn + Thiên Tâm ở {cung_vn} — y-dược chính nghĩa",
@@ -368,19 +376,15 @@ def interpret_personal_chart(state: dict) -> list[dict]:
                         ("Thiên Bàn", "Đinh 丁 (Tinh kỳ)"),
                         ("Môn", "Hưu 休"),
                         ("Tinh", "Thiên Tâm 心 (đại cát — y dược)"),
-                        ("Trạng thái", "GẦN Nhân Độn (thiếu Thái Âm cùng cung)"),
+                        ("Trạng thái", nhan_don_state),
                     ],
                     "paradigm": (
-                        f"Cung {cung_vn} hội Đinh Kỳ + Hưu môn + Thiên Tâm (2/3 điều kiện "
-                        "cách cục Nhân Độn; kiểm thêm xem Thần bàn tại cung có Thái Âm hay không)."
+                        f"Cung {cung_vn} hội Đinh Kỳ + Hưu môn + Thiên Tâm "
+                        f"({nhan_don_state})."
                     ),
                     "life_application": (
-                        f"Hướng {cung_vn} ({t_cell.get('direction', '')}) là cung 'CHỮA "
-                        "LÀNH' của anh — cả về sức khỏe lẫn tâm. Anh có khả năng "
-                        "'tiên nhân cho thuốc quý' — không phải làm bác sĩ, mà là TRỞ "
-                        "THÀNH NGUỒN CHỮA LÀNH cho người khác (knowledge, wisdom, "
-                        "advisory). Khi mất phương hướng, ngồi yên + face Đông + chân "
-                        "thật = Thiên Tâm tự kích."
+                        f"Hướng {cung_vn} ({direction_label}) mang tượng tĩnh dưỡng và chữa lành "
+                        "cả về thân lẫn tâm theo phép đọc đồng dạng Kỳ Môn."
                     ),
                 })
             break
@@ -508,22 +512,39 @@ def interpret_personal_chart(state: dict) -> list[dict]:
             ("Hung thần tại đâu", ", ".join([f"{c}={t.get('than_vn', '?')}" for c, t in than.items() if t.get("cat_hung") in {"hung", "đại hung"}])),
         ],
         "paradigm": (
-            f"Bàn anh có {cat_than_count} cát thần + {hung_than_count} hung thần trong "
-            f"8 cung. Đây là pattern '{'cát ưu' if cat_than_count > hung_than_count else 'hung ưu' if hung_than_count > cat_than_count else 'cân bằng'}'. "
-            "Cát thần BẢO VỆ + chỉ hướng; hung thần CẢNH BÁO + làm anh tăng strategic alert."
+            f"Bàn có {cat_than_count} cát thần + {hung_than_count} hung thần. "
+            f"Cấu trúc nghiêng về '{'cát ưu' if cat_than_count > hung_than_count else 'hung ưu' if hung_than_count > cat_than_count else 'cân bằng'}'. "
+            "Cát thần chỉ hướng thuận lợi; hung thần nhắc giữ tỉnh táo và phòng ngừa rủi ro."
         ),
         "life_application": (
-            f"Cát/hung thần ratio của anh = {cat_than_count}:{hung_than_count}. "
-            f"Anh có {'NHIỀU bảo vệ' if cat_than_count > hung_than_count else 'NHIỀU cảnh báo'} hơn. "
-            "Trong các quyết định lớn: identify thần ở cung target → cát thần thì DỄ "
-            "đi qua, hung thần phải có strategic alert (Câu Trần = đề phòng đánh bất "
-            "ngờ, Chu Tước = đề phòng mật thám, Đằng Xà = đề phòng ác mộng/lừa)."
+            f"Tỉ lệ cát/hung thần trên bàn là {cat_than_count}:{hung_than_count}. "
+            + (
+                "Bàn nghiêng về bảo hộ hơn cảnh báo."
+                if cat_than_count > hung_than_count
+                else "Bàn nghiêng về cảnh báo hơn bảo hộ."
+                if hung_than_count > cat_than_count
+                else "Số lượng cát thần và hung thần cân bằng."
+            )
+            + " Khi xét từng hướng, đối chiếu đúng thần trú tại cung đó."
         ),
     })
 
     # ─── Insight 16: Mang Chủng — sinh ngưỡng tiết khí ───
     if state.get("tiet_khi_zh") == "芒種":
-        mc_title = f"🌾 Mang Chủng + {duong_am} {cuc_so} ({nguyen}) — gần ngưỡng chuyển Hạ Chí"
+        cuc_desc = f"{duong_am} {cuc_so}".strip() if cuc_so is not None else duong_am
+        if nguyen:
+            cuc_desc = f"{cuc_desc} ({nguyen})" if cuc_desc else nguyen
+        mc_title = (
+            f"🌾 Mang Chủng + {cuc_desc} — gần ngưỡng chuyển Hạ Chí"
+            if cuc_so is not None
+            else "🌾 Mang Chủng — gần ngưỡng chuyển Hạ Chí"
+        )
+        mc_elements = [
+            ("Tiết khí sinh", "Mang Chủng (lúa trổ đòng)"),
+            ("Cách Hạ Chí", "Khoảng nửa tháng (trước mốc chuyển Âm độn)"),
+        ]
+        if cuc_desc:
+            mc_elements.append(("Cục / Nguyên", cuc_desc))
         insights.append({
             "id": "mang_chung_threshold",
             "title": mc_title,
@@ -533,30 +554,28 @@ def interpret_personal_chart(state: dict) -> list[dict]:
                 "Mang Chủng (Tiết) là tiết khí đứng trước Hạ Chí khoảng nửa tháng "
                 "(lúc sắp chuyển từ Dương độn sang Âm độn trong chu kỳ năm)."
             ),
-            "elements": [
-                ("Tiết khí sinh", "Mang Chủng (lúa trổ đòng)"),
-                ("Cách Hạ Chí", "Khoảng nửa tháng (trước mốc chuyển Âm độn)"),
-                ("Cục / Nguyên", f"{duong_am} {cuc_so} — {nguyen}"),
-            ],
+            "elements": mc_elements,
             "paradigm": (
-                f"Bàn lập vào tiết Mang Chủng ({duong_am} {cuc_so}, {nguyen}), "
+                f"Bàn lập vào tiết Mang Chủng{f' ({cuc_desc})' if cuc_desc else ''}, "
                 "giai đoạn chuyển tiếp giữa cuối Dương độn và đầu Âm độn."
             ),
             "life_application": (
-                "Cấu trúc thời gian anh:\n"
-                "• ĐẠT ĐỈNH SỚM (Dương cuối) — anh có expansion energy strong sớm trong đời\n"
-                "• CHUẨN BỊ NỘI THU (sắp nhất âm sinh) — sau đỉnh, phải build foundation\n"
-                "• ANH LÀ BRIDGE giữa 2 phase — vừa expansion-leader, vừa "
-                "introspection-builder\n"
-                "• Đời anh có CYCLE 'lên đỉnh → xuống nội thu → lên đỉnh tiếp', không "
-                "phải tuyến tính. Đừng sợ giai đoạn 'xuống' — đó là Âm Độn cần thiết."
+                "Đọc đồng dạng mốc giao mùa: chú ý chuẩn bị bước chuyển giữa nhịp "
+                "mở rộng và nhịp củng cố nền tảng theo đúng cục số và nguyên trên bàn."
             ),
         })
 
-    # ─── Insight 17: Trục Đông 3 cung Cấn-Chấn-Tốn HỢP LỰC ───
+    # ─── Insight 17: Trục Đông 3 cung Cấn-Chấn-Tốn HỢP LỰC (đọc ĐỘNG từ bàn thật) ───
     if (mon.get("Cấn", {}).get("mon_zh") == "開" and
         mon.get("Chấn", {}).get("mon_zh") == "休" and
         mon.get("Tốn", {}).get("mon_zh") == "生"):
+        def _east_detail(cung_vn: str) -> str:
+            t_c = thien.get(cung_vn, {}).get("can_vn", "")
+            d_c = dia.get(cung_vn, {}).get("can_vn", "")
+            _, summary = _summarize_palace(cung_vn, mon, tinh, than)
+            pair = f" · Thiên {t_c} / Địa {d_c}" if (t_c or d_c) else ""
+            return f"{summary}{pair}"
+
         insights.append({
             "id": "truc_dong_hop_luc",
             "title": "🌅 Trục Đông hợp lực — Khai + Hưu + Sinh (3 cát môn liên kề)",
@@ -564,15 +583,14 @@ def interpret_personal_chart(state: dict) -> list[dict]:
             "category": "đại cát",
             "dam_lien_quote": (
                 "3 cát môn KMDG = Khai (mở đầu), Hưu (sum họp), Sinh (sinh sôi) "
-                "(Đàm Liên page 38). 'Theo 3 tránh 5'. Khi 3 CÁT MÔN cùng đặt 3 cung "
-                "LIÊN KỀ (Cấn-Chấn-Tốn = 3 cung Đông phía), đây là cấu trúc 'TRỤC "
-                "ĐÔNG HỢP LỰC' — hiếm."
+                "(Đàm Liên page 38). Khi cả 3 cát môn nằm liên tiếp ở Cấn–Chấn–Tốn, "
+                "bàn xuất hiện cụm cát môn phía Đông."
             ),
             "elements": [
-                ("Cấn (Đông Bắc)", "Khai môn (đại cát) + 2 Tam Kỳ"),
-                ("Chấn (Đông)", "Hưu môn (cát) + Thiên Tâm (đại cát) + Tinh Kỳ"),
-                ("Tốn (Đông Nam)", "Sinh môn (đại cát) + Cửu Địa (cát)"),
-                ("Tổng", "3 cát môn liên kề bao trùm PHÍA ĐÔNG"),
+                ("Cấn (Đông Bắc)", _east_detail("Cấn")),
+                ("Chấn (Đông)", _east_detail("Chấn")),
+                ("Tốn (Đông Nam)", _east_detail("Tốn")),
+                ("Tổng", "3 cát môn liên kề bao trùm phía Đông"),
             ],
             "paradigm": (
                 "Trục Đông (Cấn + Chấn + Tốn) của bàn này hội đủ 3 cát môn liên kề "
@@ -631,7 +649,7 @@ def interpret_personal_chart(state: dict) -> list[dict]:
     hung_tinh_count = sum(1 for c in tinh.values() if c.get("cat_hung") in {"hung", "đại hung"})
     hai_tam_ky_cungs = [ins["cung"] for ins in insights if ins["id"].startswith("hai_tam_ky_")]
     tri_phu_cung = next((ins["cung"] for ins in insights if ins["id"] == "tri_phu_cung"), "—")
-    cach_cuc_str = ", ".join(sorted({cc.get("name", "?") for cc in state.get("cach_cuc_detected", [])})) or "chưa có cách cục đơn giản"
+    cach_cuc_str = ", ".join(sorted({cc.get("name", "?") for cc in cach_cuc_list if isinstance(cc, dict)})) or "chưa có cách cục đơn giản"
     insights.append({
         "id": "fingerprint_summary",
         "title": "🧬 Dấu vân tay cấu trúc bàn Kỳ Môn đang xem",
