@@ -182,11 +182,18 @@ def generate_life_overview(
     gender = _gioi(gender)
     timezone = timezone or "Asia/Ho_Chi_Minh"
     bt = cast_bat_tu(birth_datetime_local=birth_iso, timezone=timezone, gender=gender)
+    from zoneinfo import ZoneInfo
+    from core import doi_gio
     from engine.tu_vi.from_birth import nam_am_lich
     _bstr = str(birth_iso).strip()
     _by = int(_bstr) if (len(_bstr) == 4 and _bstr.isdigit()) else nam_am_lich(_bstr, timezone)
     tuoi = _nam_nay() - _by + 1
-    tuoi_tay = _nam_nay() - _by
+    _today = datetime.now(ZoneInfo(doi_gio.mui_hien_tai(timezone))).date()
+    if len(_bstr) == 4 and _bstr.isdigit():
+        tuoi_tay = _today.year - int(_bstr)
+    else:
+        _bdate = datetime.fromisoformat(_bstr.replace("Z", "+00:00").replace(" ", "T")).date()
+        tuoi_tay = _today.year - _bdate.year - ((_today.month, _today.day) < (_bdate.month, _bdate.day))
 
     # ─── 1: Bốn trụ ────────────────────────────────────────
     tt = bt["tu_tru"]
