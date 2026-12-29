@@ -63,6 +63,13 @@ VONG_VI_TO_CANON = {
 SAO_NHO_THEM = {"Thiên Thương": "thien_thuong", "Thiên Sứ": "thien_su", "Thiên Tài": "thien_tai", "Thiên Thọ": "thien_tho",
                 "Thiên Quý": "thien_quy"}
 _KHOA_VONG = ("thai_tue_belt", "tuong_tinh_belt", "bac_si_belt", "sao_q2", "sao_le")
+
+
+def vong_vi_to_canon(src_key: str, star_vi: str) -> str | None:
+    """Đổi tên sao vòng sang mã chuẩn; tách Quan Phù vòng Thái Tuế (官符) với Quan Phủ vòng Bác Sĩ (官府)."""
+    if src_key == "bac_si_belt" and star_vi == "Quan Phù":
+        return "quan_phu_bs"
+    return VONG_VI_TO_CANON.get(star_vi)
 _PALACE_NAME_TO_CANON = {
     "Mệnh": "menh", "Huynh Đệ": "huynh_de", "Phu Thê": "phu_the", "Tử Tức": "tu_tuc",
     "Tài Bạch": "tai_bach", "Tật Ách": "tat_ach", "Thiên Di": "thien_di", "Nô Bộc": "no_boc",
@@ -124,7 +131,7 @@ def build_la_so_input(ls: dict, gender: str, birth_year: int | None = None,
     vong_sao_per_palace: dict[str, list[str]] = {}
     for src_key in _KHOA_VONG:
         for star_vi, idx in (ls.get(src_key) or {}).items():
-            star = VONG_VI_TO_CANON.get(star_vi)
+            star = vong_vi_to_canon(src_key, star_vi)
             if star is None:
                 continue
             chi = IDX_TO_CHI[idx % 12]
@@ -167,7 +174,7 @@ def build_la_so_input(ls: dict, gender: str, birth_year: int | None = None,
         "gender": "M" if gender == "nam" else "F",
         "birth_year": birth_year,
         "sao_nho": {ma: idx % 12 for k in _KHOA_VONG for ten, idx in (ls.get(k) or {}).items()
-                    if (ma := VONG_VI_TO_CANON.get(ten) or SAO_NHO_THEM.get(ten))},
+                    if (ma := vong_vi_to_canon(k, ten) or SAO_NHO_THEM.get(ten))},
         "menh_palace": CHI_VI_TO_CANON.get(ls.get("menh_branch", ""), str(ls.get("menh_branch", "")).lower()),
         "than_palace": CHI_VI_TO_CANON.get(ls.get("than_branch", ""), str(ls.get("than_branch", "")).lower()),
         "chinh_tinh_per_palace": chinh_tinh_per_palace,

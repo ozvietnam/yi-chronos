@@ -58,9 +58,30 @@ _COT_CHU = ("question_text", "source_quote", "nguyen_van", "han_viet_explain", "
             "vi_du_doi_song")
 
 
+_SUA_THEO_MA_Y: dict[int, tuple[tuple[str, str], ...]] = {
+    # Ý 1045654 («Trung Châu» Q2 tr. 669): bản trích trong kho ghi nhầm Cự Môn; mục sách gốc là Thiên Đồng - Thái Âm (Tý/Ngọ).
+    1045654: (
+        ("Thiên Đồng, Cự Môn", "Thiên Đồng, Thái Âm"),
+        ("Thiên Đồng và Cự Môn đồng độ ở cung Sửu", "Thiên Đồng và Thái Âm đồng độ ở cung Tý hoặc Ngọ"),
+        ("Thiên Đồng và Cự Môn", "Thiên Đồng và Thái Âm"),
+    ),
+}
+
+
 def sua_chu_in_sai(d: dict) -> dict:
     """Sửa "nhân cung" thành "nhàn cung" trong câu của bản Vũ Tài Lục; câu trích kèm lời ghi chú.
-    Tên cung máy nối sai ở «Tử Vi Hàm Số» thì trả lại đúng chữ trong sách (`sua_cung.py`)."""
+    Tên cung máy nối sai ở «Tử Vi Hàm Số» thì trả lại đúng chữ trong sách (`sua_cung.py`).
+    Ý trích sai tên sao theo mã cụ thể (`_SUA_THEO_MA_Y`) thì trả lại đúng chữ trang sách (kho giữ nguyên)."""
+    if d.get("atom_id") in _SUA_THEO_MA_Y and d.get("book_corpus_id") == "trung-chau-tu-vi-dau-so-2":
+        cap_sua = _SUA_THEO_MA_Y[d["atom_id"]]
+        moi = dict(d)
+        for cot in _COT_CHU:
+            chu = moi.get(cot)
+            if chu:
+                for cu, dung in cap_sua:
+                    chu = chu.replace(cu, dung)
+                moi[cot] = chu
+        return moi
     if d.get("book_corpus_id") == "tu-vi-ham-so":
         from .sua_cung import sua_chu_y
         return {k: sua_chu_y(d["atom_id"], v) if k in _COT_CHU and v else v for k, v in d.items()} if "atom_id" in d else d
