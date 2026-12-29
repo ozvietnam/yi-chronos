@@ -10,10 +10,9 @@ from core.hexagram import apply_moving_lines, get_hexagram_by_binary
 
 from .casting import (
     InteractionSignal,
-    _coin_face,
     _extract_stem_branch,
-    _line_branch,
     _line_from_coin_sum,
+    _sha256_coin_face,
 )
 from .constants import (
     BRANCH_ELEMENT,
@@ -26,7 +25,6 @@ from .mai_hoa_env import _mai_hoa_environment
 from .relations import (
     _detect_hidden_line_candidates,
     _impact_label,
-    _relation,
     _select_dung_than_line,
 )
 from .ruler_profile import _build_ruler_profile
@@ -55,7 +53,6 @@ def cast_luc_hao(
         day_branch = "Tý"
     if not month_branch:
         month_branch = "Tý"
-    day_element = BRANCH_ELEMENT.get(day_branch, "thủy")
     seed_material = (
         f"{chronos.timestamp_utc}|{question_text}|{interaction.hold_duration_ms}|"
         f"{interaction.move_event_count}|{interaction.path_length_px:.2f}|{interaction.release_timestamp_ms}"
@@ -65,20 +62,17 @@ def cast_luc_hao(
     lines = []
     line_bits_bottom_up = []
     moving_lines = []
-    current_seed = seed
     for line_pos in range(1, 7):
         total = 0
         coin_values = []
-        for _ in range(3):
-            coin_value, current_seed = _coin_face(current_seed)
+        for coin_idx in range(3):
+            coin_value = _sha256_coin_face(seed_material, line_pos, coin_idx)
             total += coin_value
             coin_values.append(coin_value)
         decoded = _line_from_coin_sum(total)
         line_bits_bottom_up.append("1" if decoded["polarity"] == "yang" else "0")
         if decoded["moving"]:
             moving_lines.append(line_pos)
-        branch = _line_branch(line_pos, day_branch)
-        element = BRANCH_ELEMENT[branch]
         lines.append(
             {
                 "line_position": line_pos,
@@ -87,9 +81,6 @@ def cast_luc_hao(
                 "symbol": decoded["symbol"],
                 "polarity": decoded["polarity"],
                 "moving": decoded["moving"],
-                "branch": branch,
-                "element": element,
-                "luc_than": _relation(day_element, element),
             }
         )
 
@@ -98,15 +89,19 @@ def cast_luc_hao(
     primary_hex = get_hexagram_by_binary(binary)
     transformed_hex = get_hexagram_by_binary(transformed_binary)
 
-    # 京房 scaffolding: 8 cung classifier + Najia + Lục thân theo cung + 伏神.
-    # NOTE: this is the canonical 京房 layer (cung-element-based) — distinct from
-    # the day-stem-based lục thân in `lines[]` above which serves the 文王 timing layer.
+    # 京房 chuẩn: 8 cung + Nạp Giáp + Lục thân theo hành cung + Thế/Ứng động + Phục Thần.
     primary_jingfang = build_jingfang_scaffold(binary, king_wen_index=primary_hex.king_wen_index)
     transformed_jingfang = build_jingfang_scaffold(transformed_binary, king_wen_index=transformed_hex.king_wen_index)
 
-    # Deterministic baseline: line 3 is The, line 6 is Ung for v1.
-    the_line = 3
-    ung_line = 6
+    for line in lines:
+        jf_line = primary_jingfang.najia_per_yao[line["line_position"] - 1]
+        line["stem"] = jf_line["stem"]
+        line["branch"] = jf_line["branch"]
+        line["element"] = jf_line["element"]
+        line["luc_than"] = jf_line["luc_than"]
+
+    the_line = primary_jingfang.shih_yao_position
+    ung_line = primary_jingfang.ying_yao_position
     the_info = next(line for line in lines if line["line_position"] == the_line)
     ung_info = next(line for line in lines if line["line_position"] == ung_line)
 

@@ -1,0 +1,71 @@
+{
+  "seed_scheme": "SHA-256(seed_material|L{1..6}|C{0..2}) bit 0",
+  "elapsed_seconds": 0.56,
+  "luc_hao": {
+    "n_casts_sim": 25000,
+    "before_legacy_lcg_mod2": {
+      "coin_sum_ratios": {
+        "6": 0.0,
+        "7": 0.5,
+        "8": 0.5,
+        "9": 0.0
+      },
+      "moving_casts_rate": 0.0,
+      "distinct_primary_hexagrams": 2,
+      "distinct_transformed_pairs": 2,
+      "hardcoded_the3_ung6_mismatch_hexagrams": 48,
+      "hardcoded_the3_ung6_mismatch_rate": 0.75
+    },
+    "after_sha256": {
+      "coin_sum_ratios": {
+        "6": 0.12513,
+        "7": 0.37519,
+        "8": 0.37445,
+        "9": 0.12523
+      },
+      "max_ratio_error_vs_3311": 0.00055,
+      "moving_casts_rate": 0.82832,
+      "distinct_primary_hexagrams": 64,
+      "distinct_transformed_pairs": 3219,
+      "lcg_high_bit_coin_sum_ratios": {
+        "6": 0.12637,
+        "7": 0.37508,
+        "8": 0.37261,
+        "9": 0.12593
+      }
+    },
+    "live_cast_check_500": {
+      "n": 500,
+      "distinct_primary_hexagrams": 64,
+      "the_ung_match_jingfang": 500,
+      "najia_luc_than_match_jingfang": 500
+    }
+  },
+  "mai_hoa": {
+    "total_pairs": 64,
+    "relation_counts": {
+      "Ngang nhau": 14,
+      "Dụng khắc Thể": 13,
+      "Thể khắc Dụng": 13,
+      "Thể sinh Dụng": 12,
+      "Dụng sinh Thể": 12
+    },
+    "que_ngang_nhau_count": 14,
+    "bac_ocr_fixed": true
+  },
+  "lien_hoa": {
+    "parity_reachable_inputs": 192,
+    "dot_counts": {
+      "1": 64,
+      "2": 64,
+      "3": 64
+    },
+    "khong_thoi_counts": {
+      "5": 64,
+      "9": 64,
+      "13": 64
+    },
+    "completed_true": 192,
+    "completed_rate": 1.0
+  }
+}

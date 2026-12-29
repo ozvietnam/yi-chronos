@@ -28,7 +28,7 @@ QUE_NGU_HANH = {
 QUE_NGANG_NHAU = [
     "Càn vi Thiên", "Khảm vi Thủy", "Cấn vi Sơn", "Chấn vi Lôi",
     "Tốn vi Phong", "Ly vi Hỏa", "Khôn vi Địa", "Đoài vi Trạch",
-    "Lý", "Quải", "Khiêm", "Bốc", "Hằng", "Ích",
+    "Lý", "Quải", "Khiêm", "Bác", "Hằng", "Ích",
 ]
 
 
