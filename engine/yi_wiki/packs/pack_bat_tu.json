@@ -3924,7 +3924,9 @@
       "reversed_statement_vi": "Xuất hiện Kiêu Thần đoạt Thực hoặc Thực Thần suy yếu làm đứt van chế Sát: đọc theo thế rủi ro quá tải và cần bồi dưỡng lại đầu ra thực tế; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
       "why_root_vi": "Chuỗi 5 pha Ngũ hành sinh–khắc khép kín phụ thuộc mắt xích trung gian; khâu tiết–chế đứt gãy làm lực khắc dội thẳng vào chủ thể.",
       "replaces_legacy_atom_ids": [
-        "legacy-rule-tsuh-10"
+        "legacy-rule-tsuh-10",
+        "so_doi_song:qv_thuc_che_sat",
+        "so_doi_song:tv_thuc_than_kieu"
       ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -3973,7 +3975,11 @@
       "reversed_statement_vi": "Có Tài tinh thông quan (Thương sinh Tài, Tài sinh Quan) hoặc Ấn vận điều tiết thì thế đối đầu dịu lại và chuyển thành giá trị cụ thể; trình bày song song hai góc, KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
       "why_root_vi": "Trong Z_5, hai nút cách nhau bước +2 (khắc) được bắc cầu bằng nút +1 (sinh liên tiếp) giúp lực lưu thông thay vì triệt tiêu nhau.",
       "replaces_legacy_atom_ids": [
-        "legacy-rule-tsuh-11"
+        "legacy-rule-tsuh-11",
+        "so_doi_song:qv_thuong_quan_gap_quan",
+        "so_doi_song:cd_thuong_quan_gap_quan",
+        "so_doi_song:tv_thuong_quan_sinh_tai",
+        "so_doi_song:cd_thuong_quan_gap_tai"
       ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -4071,7 +4077,8 @@
       "reversed_statement_vi": "Khi Tài tinh quá vượng khắc thẳng vào Ấn (tham tài hoại ấn), lợi ích ngắn hạn có nguy cơ bào mòn nền móng chuyên môn; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
       "why_root_vi": "Hai bước +1 liên tiếp (Quan → Ấn → Thân) tạo mạch hồi tiếp ổn định; lực khắc vào nút giữa (Tài → Ấn) bẻ gãy cả chuỗi.",
       "replaces_legacy_atom_ids": [
-        "legacy-rule-tsuh-13"
+        "legacy-rule-tsuh-13",
+        "so_doi_song:tc_thang_quan_an"
       ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -4120,7 +4127,9 @@
       "reversed_statement_vi": "Nếu chế phục quá tay (vật cực tắc phản) hoặc Quan Sát lẫn lộn gây nhiễu chuẩn, cần nêu song song quan điểm *Trích Thiên Tủy* về điều kiện thân vượng; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
       "why_root_vi": "Biên ổn định của lực khắc đòi hỏi tỷ lệ cân xứng; quá liều hoặc đa trục cùng tác động làm nhiễu dao động toàn hệ.",
       "replaces_legacy_atom_ids": [
-        "legacy-rule-tsuh-14"
+        "legacy-rule-tsuh-14",
+        "so_doi_song:mt_sat_thang_che",
+        "so_doi_song:mt_sat_ngay_co_che"
       ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -4169,7 +4178,8 @@
       "reversed_statement_vi": "Khi thiếu Tài/Quan/Sát dẫn hướng hoặc gặp hình xung chồng lặp, xung lực dư dễ chuyển thành tiêu hao vô hướng; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
       "why_root_vi": "Vòng 12 pha của dương can tại đỉnh Lộc–Nhận chứa mật độ năng lượng cao, cần kênh xả vector hướng ngoại.",
       "replaces_legacy_atom_ids": [
-        "legacy-rule-tsuh-15"
+        "legacy-rule-tsuh-15",
+        "so_doi_song:tn_lenh_thang_kien_loc"
       ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -4855,7 +4865,8 @@
       "reversed_statement_vi": "Khi đặt mốc nghiệm thu rõ ràng để giữ nhịp xuất xưởng bản nhỏ, sự cẩn trọng lại phục vụ tốt chất lượng; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
       "why_root_vi": "Trong vòng sinh–khắc 5 pha, dư khâu thu nhận (SINH_TA) có bước +2 khắc thẳng vào khâu xuất lực (TA_SINH).",
       "replaces_legacy_atom_ids": [
-        "legacy-rule-bt-14"
+        "legacy-rule-bt-14",
+        "so_doi_song:mt_thuc_kieu_gio"
       ],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
