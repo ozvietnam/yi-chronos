@@ -1,0 +1,476 @@
+{
+  "meta": {
+    "batch": "dot-5",
+    "experiments": [
+      "TN14",
+      "TN15"
+    ],
+    "seed": 20270101,
+    "mc_perms": 20000,
+    "bonf_global_alpha": 0.01,
+    "elapsed_sec": 7.52
+  },
+  "tn14_ha_lac_anatomy": {
+    "n_charts": 20000,
+    "period": "1900-2049",
+    "tien_raw_stats": {
+      "min": 4,
+      "max": 62,
+      "mean": 28.079,
+      "std": 8.158
+    },
+    "dia_raw_stats": {
+      "min": 10,
+      "max": 68,
+      "mean": 37.848,
+      "std": 8.16
+    },
+    "tien_reduced_rates": {
+      "1": 0.1561,
+      "2": 0.1673,
+      "3": 0.1267,
+      "4": 0.1244,
+      "5": 0.125,
+      "6": 0.0731,
+      "7": 0.0745,
+      "8": 0.0747,
+      "9": 0.0781
+    },
+    "dia_reduced_rates": {
+      "1": 0.094,
+      "2": 0.2437,
+      "3": 0.0627,
+      "4": 0.1988,
+      "5": 0.0,
+      "6": 0.202,
+      "7": 0.0,
+      "8": 0.1988,
+      "9": 0.0
+    },
+    "triggers_so_5_rate": 0.125,
+    "upper_trigram_rates": {
+      "Càn": 0.1379,
+      "Đoài": 0.0481,
+      "Ly": 0.0511,
+      "Chấn": 0.097,
+      "Tốn": 0.1623,
+      "Khảm": 0.126,
+      "Cấn": 0.1682,
+      "Khôn": 0.2093
+    },
+    "lower_trigram_rates": {
+      "Càn": 0.1371,
+      "Đoài": 0.0527,
+      "Ly": 0.0505,
+      "Chấn": 0.0924,
+      "Tốn": 0.1609,
+      "Khảm": 0.1241,
+      "Cấn": 0.1436,
+      "Khôn": 0.2386
+    },
+    "hexagram_64_distribution": {
+      "n_observed_of_64": 60,
+      "missing_hexagrams": [
+        "Cách",
+        "Khuê",
+        "Ly",
+        "Đoài"
+      ],
+      "parity_impossibility_theorem": "dia_raw luôn chẵn và DIA_THRESHOLD=30 chẵn → dia_reduced ∈ {1,2,3,4,6,8} (0% tại {5,7,9}). Quái Địa không bao giờ là Đoài(7) hoặc Ly(9) → 4 quẻ được tạo bởi cặp (Đoài/Ly × Đoài/Ly) có xác suất 0% tuyệt đối.",
+      "entropy_bits": 5.6726,
+      "max_possible_bits": 6.0,
+      "efficiency_ratio": 0.9454,
+      "gini": 0.3582,
+      "min_count": 68,
+      "max_count": 994,
+      "max_over_min_ratio": 14.62,
+      "top5": [
+        {
+          "quai": "Khôn",
+          "count": 994,
+          "pct": 4.97
+        },
+        {
+          "quai": "Bác",
+          "count": 825,
+          "pct": 4.125
+        },
+        {
+          "quai": "Quán",
+          "count": 759,
+          "pct": 3.795
+        },
+        {
+          "quai": "Thăng",
+          "count": 682,
+          "pct": 3.41
+        },
+        {
+          "quai": "Bĩ",
+          "count": 638,
+          "pct": 3.19
+        }
+      ],
+      "bottom5": [
+        {
+          "quai": "Khốn",
+          "count": 92,
+          "pct": 0.46
+        },
+        {
+          "quai": "Phong",
+          "count": 74,
+          "pct": 0.37
+        },
+        {
+          "quai": "Tùy",
+          "count": 73,
+          "pct": 0.365
+        },
+        {
+          "quai": "Quy Muội",
+          "count": 73,
+          "pct": 0.365
+        },
+        {
+          "quai": "Phệ Hạp",
+          "count": 68,
+          "pct": 0.34
+        }
+      ]
+    },
+    "state_384_distribution": {
+      "n_observed_of_384": 360,
+      "n_missing_of_384": 24,
+      "entropy_bits": 8.1779,
+      "max_possible_bits": 8.585,
+      "efficiency_ratio": 0.9526,
+      "gini": 0.4064
+    },
+    "nguyen_duong_line_rates": {
+      "1": 0.1825,
+      "2": 0.1794,
+      "3": 0.1775,
+      "4": 0.1683,
+      "5": 0.1505,
+      "6": 0.1419
+    },
+    "menh_hop_cach_base_rates": {
+      "score_min": -1,
+      "score_max": 6,
+      "score_mean": 2.0395,
+      "score_std": 1.1756,
+      "grades": {
+        "khanh_tuong": 0.0,
+        "phu_quy": 0.0177,
+        "trung_binh": 0.3185,
+        "khong_hop_cach": 0.6637
+      },
+      "tc7_lab_fixed_control": {
+        "tc7_pos_rate_when_fixed": 0.4269,
+        "grades_when_fixed": {
+          "khanh_tuong": 0.0,
+          "phu_quy": 0.0622,
+          "trung_binh": 0.4142,
+          "khong_hop_cach": 0.5235
+        }
+      },
+      "criteria": {
+        "tc10_quan_chung": {
+          "pos_rate": 0.1993,
+          "neg_rate": 0.0397
+        },
+        "tc1_ten_que": {
+          "pos_rate": 0.2359,
+          "neg_rate": 0.0
+        },
+        "tc2_vi_tri_nd": {
+          "pos_rate": 0.3356,
+          "neg_rate": 0.0
+        },
+        "tc3_loi_hao_nd": {
+          "pos_rate": 0.0265,
+          "neg_rate": 0.0
+        },
+        "tc4_nguyet_lenh": {
+          "pos_rate": 0.0197,
+          "neg_rate": 0.0
+        },
+        "tc5_yem_tro": {
+          "pos_rate": 0.5308,
+          "neg_rate": 0.0
+        },
+        "tc6_so_am_duong": {
+          "pos_rate": 0.2238,
+          "neg_rate": 0.0
+        },
+        "tc7_hanh_menh": {
+          "pos_rate": 0.0,
+          "neg_rate": 0.0
+        },
+        "tc8_dang_vi": {
+          "pos_rate": 0.5079,
+          "neg_rate": 0.0
+        },
+        "tc9_can_nam": {
+          "pos_rate": 0.0,
+          "neg_rate": 0.0
+        }
+      }
+    },
+    "hoa_cong_nguyen_khi_rates": {
+      "measured": {
+        "hoa_cong": 0.6219,
+        "thien_nguyen_khi": 0.6001,
+        "dia_nguyen_khi": 0.6153,
+        "ca_hai": 0.3882,
+        "khong_co_gi": 0.079
+      },
+      "declared_in_code": {
+        "hoa_cong": 0.63,
+        "thien_nguyen_khi": 0.59,
+        "dia_nguyen_khi": 0.63,
+        "ca_hai": 0.4,
+        "khong_co_gi": 0.08
+      }
+    },
+    "solstice_boundary_audit": {
+      "n_events_checked": 12,
+      "all_battu_unchanged_across_solstice": false,
+      "pure_can_khon_nd_flip_rate_theory": 0.5,
+      "events": [
+        {
+          "year": 2020,
+          "solstice": "dong_chi",
+          "before_local": "2020-12-21T16:50",
+          "after_local": "2020-12-21T17:25",
+          "battu_4_pillars_identical": false,
+          "actual_tien_thien": "Tiểu Súc",
+          "actual_nd_changed": true,
+          "pure_can_khon_nd_flip_rate": 0.5
+        },
+        {
+          "year": 2020,
+          "solstice": "ha_chi",
+          "before_local": "2020-06-21T04:20",
+          "after_local": "2020-06-21T04:55",
+          "battu_4_pillars_identical": true,
+          "actual_tien_thien": "Thăng",
+          "actual_nd_changed": false,
+          "pure_can_khon_nd_flip_rate": 0.5
+        },
+        {
+          "year": 2021,
+          "solstice": "dong_chi",
+          "before_local": "2021-12-21T22:35",
+          "after_local": "2021-12-21T23:10",
+          "battu_4_pillars_identical": false,
+          "actual_tien_thien": "Di",
+          "actual_nd_changed": true,
+          "pure_can_khon_nd_flip_rate": 0.5
+        },
+        {
+          "year": 2021,
+          "solstice": "ha_chi",
+          "before_local": "2021-06-21T10:20",
+          "after_local": "2021-06-21T10:55",
+          "battu_4_pillars_identical": true,
+          "actual_tien_thien": "Ích",
+          "actual_nd_changed": false,
+          "pure_can_khon_nd_flip_rate": 0.5
+        },
+        {
+          "year": 2022,
+          "solstice": "dong_chi",
+          "before_local": "2022-12-22T04:35",
+          "after_local": "2022-12-22T05:10",
+          "battu_4_pillars_identical": false,
+          "actual_tien_thien": "Đại Hữu",
+          "actual_nd_changed": false,
+          "pure_can_khon_nd_flip_rate": 0.5
+        },
+        {
+          "year": 2022,
+          "solstice": "ha_chi",
+          "before_local": "2022-06-21T15:50",
+          "after_local": "2022-06-21T16:25",
+          "battu_4_pillars_identical": true,
+          "actual_tien_thien": "Kiển",
+          "actual_nd_changed": false,
+          "pure_can_khon_nd_flip_rate": 0.5
+        },
+        {
+          "year": 2023,
+          "solstice": "dong_chi",
+          "before_local": "2023-12-22T10:05",
+          "after_local": "2023-12-22T10:40",
+          "battu_4_pillars_identical": true,
+          "actual_tien_thien": "Di",
+          "actual_nd_changed": false,
+          "pure_can_khon_nd_flip_rate": 0.5
+        },
+        {
+          "year": 2023,
+          "solstice": "ha_chi",
+          "before_local": "2023-06-21T21:35",
+          "after_local": "2023-06-21T22:10",
+          "battu_4_pillars_identical": true,
+          "actual_tien_thien": "Bác",
+          "actual_nd_changed": false,
+          "pure_can_khon_nd_flip_rate": 0.5
+        },
+        {
+          "year": 2024,
+          "solstice": "dong_chi",
+          "before_local": "2024-12-21T16:05",
+          "after_local": "2024-12-21T16:40",
+          "battu_4_pillars_identical": true,
+          "actual_tien_thien": "Quán",
+          "actual_nd_changed": false,
+          "pure_can_khon_nd_flip_rate": 0.5
+        },
+        {
+          "year": 2024,
+          "solstice": "ha_chi",
+          "before_local": "2024-06-21T03:35",
+          "after_local": "2024-06-21T04:10",
+          "battu_4_pillars_identical": true,
+          "actual_tien_thien": "Tỉnh",
+          "actual_nd_changed": false,
+          "pure_can_khon_nd_flip_rate": 0.5
+        },
+        {
+          "year": 2025,
+          "solstice": "dong_chi",
+          "before_local": "2025-12-21T21:50",
+          "after_local": "2025-12-21T22:25",
+          "battu_4_pillars_identical": true,
+          "actual_tien_thien": "Giải",
+          "actual_nd_changed": false,
+          "pure_can_khon_nd_flip_rate": 0.5
+        },
+        {
+          "year": 2025,
+          "solstice": "ha_chi",
+          "before_local": "2025-06-21T09:20",
+          "after_local": "2025-06-21T09:55",
+          "battu_4_pillars_identical": true,
+          "actual_tien_thien": "Gia Nhân",
+          "actual_nd_changed": false,
+          "pure_can_khon_nd_flip_rate": 0.5
+        }
+      ],
+      "pure_can_khon_base_rate": 0.0497
+    },
+    "code_discrepancy_audit": {
+      "tc9_hardcoded_zero": true,
+      "tc7_always_missing_nap_am": true,
+      "tc3_loi_hao_coverage": {
+        "n_hao": 12,
+        "n_quai": 2,
+        "quai_covered": [
+          "Càn",
+          "Khôn"
+        ],
+        "target": 384
+      },
+      "tc3_missing_count": 372,
+      "tc10_docstring_vs_code_bug": true,
+      "tc10_phuc_hao1_score": 1,
+      "tc10_phuc_hao2_score": 1,
+      "hao_dang_vi_count": 17,
+      "hao_dang_vi_claimed_in_comment": 21,
+      "hao_khong_dang_vi_count": 14,
+      "good_name_hex_distinct": 16,
+      "good_name_hex_duplicates_in_literal": [
+        "Hàm",
+        "Phong"
+      ],
+      "bad_name_hex_distinct": 12,
+      "van_nam_cho_sach_lech_note": "Ví dụ ở tr. 45 lấy quẻ năm 1969 của chủ thể Hoàng Hoa Cúc là Sơn Thiên Đại Súc, hào chủ là hào 2. Hình tr. 43 của chính chủ thể ấy (tuổi âm) lại ghi năm 1968 là Đại Súc, năm 1969 là Bí. Máy theo hình tr. 43 và quy tắc tr. 41–42."
+    }
+  },
+  "tn15_ha_lac_falsification_100": {
+    "n_cohort": 100,
+    "all_deceased_le_2015": true,
+    "bonf_m": 5,
+    "bonf_alpha": 0.002,
+    "deceased_danh_si_viet_nam": [
+      {
+        "id": "tan_da",
+        "nam_mat": 1939,
+        "tien_thien": "Mông",
+        "nguyen_duong": 2,
+        "hau_thien": "Khiêm",
+        "menh_hop_cach_score": 2,
+        "menh_hop_cach_grade": "khong_hop_cach"
+      },
+      {
+        "id": "nguyen_hien_le",
+        "nam_mat": 1984,
+        "tien_thien": "Quán",
+        "nguyen_duong": 4,
+        "hau_thien": "Thái",
+        "menh_hop_cach_score": 2,
+        "menh_hop_cach_grade": "khong_hop_cach"
+      },
+      {
+        "id": "to_hoai",
+        "nam_mat": 2014,
+        "tien_thien": "Đại Quá",
+        "nguyen_duong": 6,
+        "hau_thien": "Tiểu Súc",
+        "menh_hop_cach_score": 1,
+        "menh_hop_cach_grade": "khong_hop_cach"
+      }
+    ],
+    "hl1_menh_hop_cach_vs_bg": {
+      "cohort_mean_score": 1.98,
+      "stratified_bg_mean_score": 2.036,
+      "delta": -0.056,
+      "cohort_grades": {
+        "khong_hop_cach": 70,
+        "trung_binh": 29,
+        "phu_quy": 1
+      },
+      "known_hour_n": 91,
+      "known_hour_mean_score": 2.033,
+      "known_hour_ttest_p": 0.98087,
+      "mc_p_two_sided": 0.63782,
+      "verdict": "CHƯA BÁC BỎ H0 (không vượt nền)"
+    },
+    "hl2_van_nam_within_person": {
+      "hex_polarity_mean_diff": 0.1,
+      "hex_polarity_nonzero_n": 54,
+      "hex_polarity_mc_p": 0.30158,
+      "hao_dang_vi_mean_diff": -0.01,
+      "hao_dang_vi_nonzero_n": 14,
+      "hao_dang_vi_mc_p": 1.0,
+      "verdict": "CHƯA BÁC BỎ H0 (nhiễu)"
+    },
+    "hl3_cross_person_swap_100x100": {
+      "diag_mean": 0.1,
+      "off_diag_mean": 0.003,
+      "delta": 0.097,
+      "mc_p_one_sided": 0.0688,
+      "verdict": "CHƯA BÁC BỎ H0 (không tách được)"
+    },
+    "hl4_domain_van_nghe_vs_quan_chinh_khoa": {
+      "van_nghe_mean_mhc": 2.1,
+      "quan_chinh_khoa_mean_mhc": 1.86,
+      "auroc_mhc": 0.553,
+      "auroc_tc10_quan_chung": 0.5348,
+      "auroc_hoa_cong_nguyen_khi": 0.5138,
+      "mc_p_two_sided": 0.36348,
+      "verdict": "CHƯA BÁC BỎ H0 (không phân biệt)"
+    },
+    "hl5_ridge_loocv_m_hl": {
+      "n_active_features": 32,
+      "n_total_features": 35,
+      "lambda": 10.0,
+      "loocv_auroc": 0.496,
+      "mc_p_one_sided": 0.45718,
+      "verdict": "CHƯA BÁC BỎ H0 (không vượt ngẫu nhiên)"
+    }
+  }
+}
