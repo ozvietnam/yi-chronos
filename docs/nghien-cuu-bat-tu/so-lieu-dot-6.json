@@ -1,0 +1,548 @@
+{
+  "meta": {
+    "batch": "dot-6",
+    "experiments": [
+      "TN16A",
+      "TN16B",
+      "TN17"
+    ],
+    "seed": 20270102,
+    "mc_perms": 20000,
+    "bonf_global_alpha": 0.01,
+    "elapsed_sec": 6.82
+  },
+  "tn16a_h7_and_benh_thuoc": {
+    "svh_independent": {
+      "n": 61,
+      "suc_dung_than_mean_pct": 17.608,
+      "suc_dung_than_std_pct": 16.525,
+      "dung_than_thau_rate": 0.4098,
+      "dung_than_co_goc_rate": 0.9016,
+      "benh_thuoc_raw_grades": {
+        "quý": 0.0,
+        "trung_bình": 0.0,
+        "khó_đoán": 0.5082,
+        "rất_hung": 0.4918
+      },
+      "benh_thuoc_lab_fixed_grades": {
+        "quý": 0.0492,
+        "trung_bình": 0.0,
+        "khó_đoán": 0.5082,
+        "rất_hung": 0.4426
+      }
+    },
+    "ttt_reference": {
+      "n": 219,
+      "suc_dung_than_mean_pct": 20.928,
+      "suc_dung_than_std_pct": 21.577,
+      "dung_than_thau_rate": 0.5342,
+      "dung_than_co_goc_rate": 0.9132,
+      "benh_thuoc_raw_grades": {
+        "quý": 0.0,
+        "trung_bình": 0.0,
+        "khó_đoán": 0.4977,
+        "rất_hung": 0.5023
+      },
+      "benh_thuoc_lab_fixed_grades": {
+        "quý": 0.0457,
+        "trung_bình": 0.0,
+        "khó_đoán": 0.4977,
+        "rất_hung": 0.4566
+      }
+    },
+    "background_10k": {
+      "n": 10000,
+      "suc_dung_than_mean_pct": 17.486,
+      "suc_dung_than_std_pct": 15.101,
+      "benh_thuoc_raw_grades": {
+        "quý": 0.0008,
+        "trung_bình": 0.0,
+        "khó_đoán": 0.5444,
+        "rất_hung": 0.4548
+      },
+      "benh_thuoc_lab_fixed_grades": {
+        "quý": 0.0527,
+        "trung_bình": 0.003,
+        "khó_đoán": 0.5444,
+        "rất_hung": 0.3999
+      },
+      "per_benh_stats": {
+        "Nguyên Lưu tắc mạch": {
+          "count": 3867,
+          "rate": 0.3867,
+          "raw_thuoc_present_rate": 0.0
+        },
+        "Hư Phù (DM không có gốc)": {
+          "count": 860,
+          "rate": 0.086,
+          "raw_thuoc_present_rate": 0.0
+        },
+        "Tài nhiều khắc Ấn": {
+          "count": 170,
+          "rate": 0.017,
+          "raw_thuoc_present_rate": 0.4059
+        },
+        "Quan Sát vượng + Ấn vô lực": {
+          "count": 165,
+          "rate": 0.0165,
+          "raw_thuoc_present_rate": 0.0
+        },
+        "Tỷ Kiếp đoạt Tài": {
+          "count": 101,
+          "rate": 0.0101,
+          "raw_thuoc_present_rate": 0.2079
+        }
+      }
+    },
+    "svh_vs_bg_suc_dung_than_mw_p": 0.66751,
+    "hardcoded_false_bug_confirmed": true
+  },
+  "tn16b_n300_blind_test": {
+    "n_total": 300,
+    "n_van_nghe": 150,
+    "n_quan_chinh_khoa": 150,
+    "all_deceased_le_2015": true,
+    "sxtwl_fallback_count": 0,
+    "hl_valid_count": 300,
+    "birth_year_balance": {
+      "van_nghe_mean": 1826.28,
+      "quan_chinh_khoa_mean": 1822.07,
+      "mann_whitney_p": 0.9363,
+      "balanced_p_gt_030": true,
+      "by_stratum": {
+        "<1750": {
+          "van_nghe": 16,
+          "quan_chinh_khoa": 23
+        },
+        "1750-1799": {
+          "van_nghe": 18,
+          "quan_chinh_khoa": 18
+        },
+        "1800-1849": {
+          "van_nghe": 45,
+          "quan_chinh_khoa": 35
+        },
+        "1850-1889": {
+          "van_nghe": 42,
+          "quan_chinh_khoa": 43
+        },
+        "1890-1930": {
+          "van_nghe": 29,
+          "quan_chinh_khoa": 31
+        }
+      }
+    },
+    "power_analysis_adr_0002": {
+      "n_total": 300,
+      "n1": 150,
+      "n2": 150,
+      "se0_auroc": 0.03339,
+      "alpha_per_test_m7": 0.001429,
+      "z_alpha_two_sided": 3.1888,
+      "mde_auroc_80pct_power": 0.6346,
+      "compare_n100_se0": 0.05802,
+      "compare_n100_mde_auroc_80pct": 0.7339,
+      "adr_0002_zone": "Vùng khuynh hướng xác suất vừa (0.60–0.65)"
+    },
+    "bonf_m": 7,
+    "bonf_alpha": 0.001429,
+    "models": {
+      "M1_battu_within_person": {
+        "mean_diff": -0.055,
+        "mc_p_two_sided": 0.39893,
+        "passes_bonf": false
+      },
+      "M2_battu_cross_swap_300x300": {
+        "diag_mean": -0.055,
+        "mc_p_one_sided": 0.75976,
+        "passes_bonf": false
+      },
+      "M3_thuc_thuong_vs_quan_sat": {
+        "auroc": 0.5086,
+        "mc_p_two_sided": 0.84616,
+        "passes_bonf": false
+      },
+      "M4_ha_lac_within_person": {
+        "n_valid": 300,
+        "mean_diff": 0.03,
+        "mc_p_two_sided": 0.63097,
+        "passes_bonf": false
+      },
+      "M5_suc_dung_than_and_benh_thuoc": {
+        "spearman_r_vs_bt_diff": -0.0478,
+        "spearman_p": 0.40904,
+        "auroc_suc_domain": 0.5316,
+        "auroc_benh_thuoc_domain": 0.5833,
+        "passes_bonf": false
+      },
+      "M6_battu_ridge_loocv_26d": {
+        "n_active_features": 26,
+        "lambda": 10.0,
+        "loocv_auroc": 0.5377,
+        "mc_p_free": 0.14759,
+        "mc_p_birth_stratum_restricted": 0.14969,
+        "passes_bonf_free": false,
+        "passes_bonf_stratified": false
+      },
+      "M7_combined_bt_hl_ridge_loocv": {
+        "n_active_features": 49,
+        "lambda": 10.0,
+        "loocv_auroc": 0.5084,
+        "mc_p_free": 0.38133,
+        "mc_p_birth_stratum_restricted": 0.37948,
+        "passes_bonf_free": false,
+        "passes_bonf_stratified": false
+      }
+    }
+  },
+  "tn17_life_modules_and_errata": {
+    "so_doi_song_ty_le_audit": {
+      "total_clauses": 249,
+      "clauses_100pct": [
+        {
+          "code": "hn_nam_chi_ngay",
+          "rates": {
+            "nam": 100.0
+          }
+        }
+      ],
+      "n_clauses_ge_50pct": 2,
+      "clauses_ge_50pct": [
+        {
+          "code": "hn_nam_chi_ngay",
+          "rates": {
+            "nam": 100.0
+          }
+        },
+        {
+          "code": "hn_nam_ngay_khong_tai",
+          "rates": {
+            "nam": 51.9
+          }
+        }
+      ],
+      "n_clauses_lt_1pct": 15,
+      "gender_only_nam": 24,
+      "gender_only_nu": 13
+    },
+    "gieo_duyen_audit": {
+      "lap_xuan_150y": {
+        "years": "1900-2049",
+        "total_jan1_to_feb9_days_checked": 6000,
+        "mismatch_can_chi_days": 5194,
+        "mismatch_can_chi_annual_pct": 9.48,
+        "mismatch_nap_am_annual_pct": 4.76,
+        "mismatch_cung_phi_group_annual_pct": 4.24
+      },
+      "bat_trach_asymmetry": {
+        "tay_tu_menh_count": 134,
+        "dong_tu_menh_count": 106,
+        "tay_share_pct": 55.83,
+        "dong_share_pct": 44.17,
+        "theoretical_tay_share_pct": 55.56,
+        "theoretical_dong_share_pct": 44.44
+      },
+      "positivity_bias_2000_profiles": {
+        "compatible_years_mean_returned": 6.0,
+        "compatible_years_grades": {
+          "Hợp": 7165,
+          "Hòa hợp": 4353,
+          "Rất hợp": 482
+        },
+        "marriage_years_grades": {
+          "Hòa hợp": 2723,
+          "Hợp": 930,
+          "Rất hợp": 77
+        },
+        "marriage_years_any_positive_rate": 1.0
+      }
+    },
+    "suc_khoe_and_hoa_giai_audit": {
+      "suc_khoe_warning_count_distribution_200": {
+        "2": 200
+      },
+      "hoa_giai_tam_sat_branches_locked_per_group": {
+        "thuy_cuc": 3,
+        "hoa_cuc": 3,
+        "kim_cuc": 3,
+        "moc_cuc": 3
+      },
+      "tam_sat_locked_pct_of_12_directions": 25.0
+    },
+    "classical_errata_manifest": {
+      "total_charts_in_manifest": 19,
+      "by_book": {
+        "du-doan-tu-tru-thieu-vy-hoa": 11,
+        "trich-thien-tuy-binh-chu-nham-thiet-tieu": 8
+      },
+      "charts_with_hamming1_repair": 16,
+      "entries": [
+        {
+          "book": "du-doan-tu-tru-thieu-vy-hoa",
+          "line": 7330,
+          "original_chart": "Bính Dần | Tân Hợi | Giáp Thân | Kỷ Tỵ",
+          "violations": [
+            "ngu_ho_don_year_to_month"
+          ],
+          "hamming1_repair_candidates": [
+            "year_stem:Bính->Nhâm",
+            "month_stem:Tân->Kỷ",
+            "month_branch:Hợi->Sửu",
+            "month_branch:Hợi->Mão"
+          ],
+          "n_candidates": 4
+        },
+        {
+          "book": "du-doan-tu-tru-thieu-vy-hoa",
+          "line": 11569,
+          "original_chart": "Nhâm Tý | Quý Tỵ | Bính Thân | Ất Mão",
+          "violations": [
+            "ngu_ho_don_year_to_month",
+            "ngu_thu_don_day_to_hour"
+          ],
+          "hamming1_repair_candidates": [],
+          "n_candidates": 0
+        },
+        {
+          "book": "du-doan-tu-tru-thieu-vy-hoa",
+          "line": 15156,
+          "original_chart": "Canh Thìn | Giáp Thân | Ất Tỵ | Canh Thân",
+          "violations": [
+            "ngu_thu_don_day_to_hour"
+          ],
+          "hamming1_repair_candidates": [
+            "day_stem:Ất->Quý",
+            "hour_stem:Canh->Giáp",
+            "hour_branch:Thân->Thìn"
+          ],
+          "n_candidates": 3
+        },
+        {
+          "book": "du-doan-tu-tru-thieu-vy-hoa",
+          "line": 15769,
+          "original_chart": "Ất Mùi | Ất Mùi | Ất Mão | Kỷ Mão",
+          "violations": [
+            "ngu_ho_don_year_to_month"
+          ],
+          "hamming1_repair_candidates": [
+            "year_stem:Ất->Tân",
+            "month_stem:Ất->Quý",
+            "month_branch:Mùi->Dậu"
+          ],
+          "n_candidates": 3
+        },
+        {
+          "book": "du-doan-tu-tru-thieu-vy-hoa",
+          "line": 15821,
+          "original_chart": "Ất Mão | Bính Tý | Đinh Tuất | Canh Thìn",
+          "violations": [
+            "60_giap_ty_parity_pillar_2",
+            "ngu_ho_don_year_to_month",
+            "ngu_thu_don_day_to_hour"
+          ],
+          "hamming1_repair_candidates": [],
+          "n_candidates": 0
+        },
+        {
+          "book": "du-doan-tu-tru-thieu-vy-hoa",
+          "line": 15958,
+          "original_chart": "Kỷ Sửu | Kỷ Tỵ | Tân Hợi | Nhâm Hợi",
+          "violations": [
+            "60_giap_ty_parity_pillar_3",
+            "ngu_thu_don_day_to_hour"
+          ],
+          "hamming1_repair_candidates": [
+            "hour_stem:Nhâm->Kỷ",
+            "hour_branch:Hợi->Thìn"
+          ],
+          "n_candidates": 2
+        },
+        {
+          "book": "du-doan-tu-tru-thieu-vy-hoa",
+          "line": 15970,
+          "original_chart": "Quý Mão | Kỷ Mùi | Bính Tỵ | Giáp Ngọ",
+          "violations": [
+            "60_giap_ty_parity_pillar_2"
+          ],
+          "hamming1_repair_candidates": [
+            "day_stem:Bính->Tân",
+            "day_branch:Tỵ->Tý",
+            "day_branch:Tỵ->Dần",
+            "day_branch:Tỵ->Thìn",
+            "day_branch:Tỵ->Ngọ",
+            "day_branch:Tỵ->Thân"
+          ],
+          "n_candidates": 7
+        },
+        {
+          "book": "du-doan-tu-tru-thieu-vy-hoa",
+          "line": 16422,
+          "original_chart": "Canh Ngọ | Đinh Tuất | Quý Sửu | Mậu Ngọ",
+          "violations": [
+            "60_giap_ty_parity_pillar_1",
+            "ngu_ho_don_year_to_month"
+          ],
+          "hamming1_repair_candidates": [
+            "month_stem:Đinh->Bính",
+            "month_branch:Tuất->Hợi"
+          ],
+          "n_candidates": 2
+        },
+        {
+          "book": "du-doan-tu-tru-thieu-vy-hoa",
+          "line": 17148,
+          "original_chart": "Kỷ Dậu | Ất Hợi | Mậu Tuất | Kỷ Mão",
+          "violations": [
+            "ngu_thu_don_day_to_hour"
+          ],
+          "hamming1_repair_candidates": [
+            "day_stem:Mậu->Canh",
+            "hour_stem:Kỷ->Ất",
+            "hour_branch:Mão->Mùi"
+          ],
+          "n_candidates": 3
+        },
+        {
+          "book": "du-doan-tu-tru-thieu-vy-hoa",
+          "line": 17154,
+          "original_chart": "Đinh Tỵ | Nhâm Tỵ | Bính Ngọ | Kỷ Hợi",
+          "violations": [
+            "60_giap_ty_parity_pillar_1",
+            "ngu_ho_don_year_to_month"
+          ],
+          "hamming1_repair_candidates": [
+            "month_stem:Nhâm->Ất",
+            "month_branch:Tỵ->Tý",
+            "month_branch:Tỵ->Dần"
+          ],
+          "n_candidates": 3
+        },
+        {
+          "book": "du-doan-tu-tru-thieu-vy-hoa",
+          "line": 17176,
+          "original_chart": "Canh Tuất | Bính Tuất | Ất Dậu | Ất Tỵ",
+          "violations": [
+            "ngu_thu_don_day_to_hour"
+          ],
+          "hamming1_repair_candidates": [
+            "day_stem:Ất->Đinh",
+            "hour_stem:Ất->Tân",
+            "hour_branch:Tỵ->Dậu"
+          ],
+          "n_candidates": 3
+        },
+        {
+          "book": "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+          "line": 2448,
+          "original_chart": "Kỷ Tý | Mậu Thìn | Đinh Mão | Bính Dần",
+          "violations": [
+            "60_giap_ty_parity_pillar_0",
+            "ngu_thu_don_day_to_hour"
+          ],
+          "hamming1_repair_candidates": [],
+          "n_candidates": 0
+        },
+        {
+          "book": "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+          "line": 3781,
+          "original_chart": "Giáp Thân | Bính Tỵ | Canh Thìn | Mậu Dần",
+          "violations": [
+            "60_giap_ty_parity_pillar_1",
+            "ngu_ho_don_year_to_month"
+          ],
+          "hamming1_repair_candidates": [
+            "month_stem:Bính->Kỷ",
+            "month_branch:Tỵ->Tý",
+            "month_branch:Tỵ->Dần"
+          ],
+          "n_candidates": 3
+        },
+        {
+          "book": "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+          "line": 3786,
+          "original_chart": "Kỷ Dậu | Bính Tỵ | Canh Thìn | Giáp Thân",
+          "violations": [
+            "60_giap_ty_parity_pillar_1",
+            "ngu_ho_don_year_to_month"
+          ],
+          "hamming1_repair_candidates": [
+            "month_stem:Bính->Kỷ",
+            "month_branch:Tỵ->Tý",
+            "month_branch:Tỵ->Dần"
+          ],
+          "n_candidates": 3
+        },
+        {
+          "book": "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+          "line": 5013,
+          "original_chart": "Ất Hợi | Quý Dậu | Giáp Thìn | Bính Dần",
+          "violations": [
+            "ngu_ho_don_year_to_month"
+          ],
+          "hamming1_repair_candidates": [
+            "year_stem:Ất->Kỷ",
+            "month_stem:Quý->Ất",
+            "month_branch:Dậu->Mùi"
+          ],
+          "n_candidates": 3
+        },
+        {
+          "book": "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+          "line": 5734,
+          "original_chart": "Đinh Mão | Bính Dần | Tân Hợi | Canh Dần",
+          "violations": [
+            "ngu_ho_don_year_to_month"
+          ],
+          "hamming1_repair_candidates": [
+            "year_stem:Đinh->Kỷ",
+            "month_stem:Bính->Nhâm",
+            "month_branch:Dần->Ngọ"
+          ],
+          "n_candidates": 3
+        },
+        {
+          "book": "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+          "line": 6251,
+          "original_chart": "Đinh Hợi | Nhâm Dần | Giáp Tuất | Nhâm Dần",
+          "violations": [
+            "ngu_thu_don_day_to_hour"
+          ],
+          "hamming1_repair_candidates": [
+            "day_stem:Giáp->Nhâm",
+            "hour_stem:Nhâm->Bính",
+            "hour_branch:Dần->Thân"
+          ],
+          "n_candidates": 3
+        },
+        {
+          "book": "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+          "line": 7073,
+          "original_chart": "Mậu Thìn | Ất Mão | Kỷ Mão | Bính Thìn",
+          "violations": [
+            "ngu_thu_don_day_to_hour"
+          ],
+          "hamming1_repair_candidates": [
+            "day_stem:Kỷ->Quý",
+            "hour_stem:Bính->Mậu",
+            "hour_branch:Thìn->Dần"
+          ],
+          "n_candidates": 3
+        },
+        {
+          "book": "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+          "line": 7088,
+          "original_chart": "Nhâm Thìn | Kỷ Dậu | Quý Mão | Kỷ Mão",
+          "violations": [
+            "ngu_thu_don_day_to_hour"
+          ],
+          "hamming1_repair_candidates": [
+            "day_stem:Quý->Ất",
+            "hour_stem:Kỷ->Ất",
+            "hour_branch:Mão->Mùi"
+          ],
+          "n_candidates": 3
+        }
+      ]
+    }
+  }
+}

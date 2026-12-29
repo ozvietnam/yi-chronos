@@ -1,0 +1,1314 @@
+{
+  "meta": {
+    "batch": "dot-4",
+    "experiments": [
+      "TN12A",
+      "TN12B",
+      "TN12C",
+      "TN13"
+    ],
+    "seed": 20261231,
+    "mc_perms": 20000,
+    "bonf_global_alpha": 0.01,
+    "elapsed_sec": 34.12
+  },
+  "tn12a_oracle_and_noise": {
+    "n_days": 500,
+    "mean_questions_khong": 12.57,
+    "identical_answer_vector_pairs": 488,
+    "total_slot_pairs": 39000,
+    "collision_pair_rate": 0.01251,
+    "days_with_blind_pair": 488,
+    "days_with_blind_pair_rate": 0.976,
+    "engine_thresholds": {
+      "do_doc": 0.21,
+      "tran_max_prob": 0.92,
+      "nguong_ro": 0.8,
+      "nguong_nghieng": 0.65
+    },
+    "oracle_by_prior": {
+      "khong": {
+        "n": 500,
+        "mean_candidates": 13.0,
+        "top1": 0.92,
+        "top2": 1.0,
+        "top3": 1.0,
+        "mrr": 0.96,
+        "brier_top1": 0.4554,
+        "ece_top1": 0.6232,
+        "mean_top1_pred": 0.2968
+      },
+      "luc": {
+        "n": 500,
+        "mean_candidates": 3.16,
+        "top1": 0.92,
+        "top2": 1.0,
+        "top3": 1.0,
+        "mrr": 0.96,
+        "brier_top1": 0.0566,
+        "ece_top1": 0.1175,
+        "mean_top1_pred": 0.8025
+      },
+      "gan": {
+        "n": 500,
+        "mean_candidates": 2.85,
+        "top1": 0.998,
+        "top2": 0.998,
+        "top3": 0.998,
+        "mrr": 0.998,
+        "brier_top1": 0.0191,
+        "ece_top1": 0.1267,
+        "mean_top1_pred": 0.8713
+      }
+    },
+    "noise_curve_khong": {
+      "err_0": {
+        "error_rate_subjective": 0.0,
+        "top1": 0.92,
+        "top2": 1.0,
+        "top3": 1.0,
+        "brier_top1": 0.4554,
+        "ece_top1": 0.6232,
+        "mean_top1_pred": 0.2968,
+        "tiers": {
+          "chua_tach": {
+            "n": 500,
+            "hit_rate": 0.92
+          }
+        },
+        "calibration_bins": [
+          {
+            "bin": "0.2-0.4",
+            "n": 500,
+            "mean_pred": 0.2968,
+            "obs_rate": 0.92
+          }
+        ]
+      },
+      "err_15": {
+        "error_rate_subjective": 0.15,
+        "top1": 0.802,
+        "top2": 0.96,
+        "top3": 0.978,
+        "brier_top1": 0.456,
+        "ece_top1": 0.5595,
+        "mean_top1_pred": 0.2425,
+        "tiers": {
+          "chua_tach": {
+            "n": 500,
+            "hit_rate": 0.802
+          }
+        },
+        "calibration_bins": [
+          {
+            "bin": "0.0-0.2",
+            "n": 118,
+            "mean_pred": 0.1687,
+            "obs_rate": 0.5508
+          },
+          {
+            "bin": "0.2-0.4",
+            "n": 382,
+            "mean_pred": 0.2653,
+            "obs_rate": 0.8796
+          }
+        ]
+      },
+      "err_30": {
+        "error_rate_subjective": 0.3,
+        "top1": 0.562,
+        "top2": 0.758,
+        "top3": 0.842,
+        "brier_top1": 0.3626,
+        "ece_top1": 0.3658,
+        "mean_top1_pred": 0.1962,
+        "tiers": {
+          "chua_tach": {
+            "n": 500,
+            "hit_rate": 0.562
+          }
+        },
+        "calibration_bins": [
+          {
+            "bin": "0.0-0.2",
+            "n": 283,
+            "mean_pred": 0.1585,
+            "obs_rate": 0.4276
+          },
+          {
+            "bin": "0.2-0.4",
+            "n": 217,
+            "mean_pred": 0.2453,
+            "obs_rate": 0.7373
+          }
+        ]
+      },
+      "err_50": {
+        "error_rate_subjective": 0.5,
+        "top1": 0.236,
+        "top2": 0.408,
+        "top3": 0.53,
+        "brier_top1": 0.1788,
+        "ece_top1": 0.0747,
+        "mean_top1_pred": 0.1613,
+        "tiers": {
+          "chua_tach": {
+            "n": 500,
+            "hit_rate": 0.236
+          }
+        },
+        "calibration_bins": [
+          {
+            "bin": "0.0-0.2",
+            "n": 420,
+            "mean_pred": 0.1489,
+            "obs_rate": 0.1952
+          },
+          {
+            "bin": "0.2-0.4",
+            "n": 80,
+            "mean_pred": 0.2267,
+            "obs_rate": 0.45
+          }
+        ]
+      }
+    }
+  },
+  "tn12b_blind_historical_36": {
+    "n_cohort": 36,
+    "all_deceased_le_2015": true,
+    "n_with_ngoi_thu": 36,
+    "by_prior": {
+      "khong": {
+        "n": 36,
+        "mean_candidates": 13.0,
+        "mean_questions_answered": 1.92,
+        "mean_questions_with_signal": 1.86,
+        "slot_top1_hits": 5,
+        "slot_top1_rate": 0.1389,
+        "slot_top1_wilson95": [
+          0.0608,
+          0.2866
+        ],
+        "slot_top2_rate": 0.25,
+        "slot_top3_rate": 0.3333,
+        "branch_top1_hits": 6,
+        "branch_top1_rate": 0.1667,
+        "chance_slot_top1_rate": 0.0769,
+        "chance_branch_top1_rate": 0.0833,
+        "mrr": 0.3103,
+        "mean_log_loss": 2.5166,
+        "uniform_log_loss": 2.5649,
+        "mc_p_top1_vs_chance": 0.13944,
+        "mc_p_mrr_vs_chance": 0.06335,
+        "bonf_alpha_m3": 0.00333,
+        "passes_bonferroni": false,
+        "details_khong": [
+          {
+            "id": "hugo",
+            "death_year": 1885,
+            "true_ma": "1802-02-26T22:00",
+            "pred_top1": "1802-02-26T02:00",
+            "rank": 6,
+            "n_cands": 13,
+            "n_answered": 3,
+            "n_signal": 3,
+            "top1_prob": 0.0936,
+            "branch_hit": false
+          },
+          {
+            "id": "dostoevsky",
+            "death_year": 1881,
+            "true_ma": "1821-11-11T04:00",
+            "pred_top1": "1821-11-11T00:30",
+            "rank": 2,
+            "n_cands": 13,
+            "n_answered": 3,
+            "n_signal": 3,
+            "top1_prob": 0.088,
+            "branch_hit": false
+          },
+          {
+            "id": "tolstoy",
+            "death_year": 1910,
+            "true_ma": "1828-09-09T16:00",
+            "pred_top1": "1828-09-09T02:00",
+            "rank": 11,
+            "n_cands": 13,
+            "n_answered": 1,
+            "n_signal": 1,
+            "top1_prob": 0.0942,
+            "branch_hit": false
+          },
+          {
+            "id": "twain",
+            "death_year": 1910,
+            "true_ma": "1835-11-30T04:00",
+            "pred_top1": "1835-11-30T00:30",
+            "rank": 5,
+            "n_cands": 13,
+            "n_answered": 3,
+            "n_signal": 3,
+            "top1_prob": 0.0949,
+            "branch_hit": false
+          },
+          {
+            "id": "wilde",
+            "death_year": 1900,
+            "true_ma": "1854-10-16T04:00",
+            "pred_top1": "1854-10-16T06:00",
+            "rank": 7,
+            "n_cands": 13,
+            "n_answered": 2,
+            "n_signal": 2,
+            "top1_prob": 0.1002,
+            "branch_hit": false
+          },
+          {
+            "id": "vangogh",
+            "death_year": 1890,
+            "true_ma": "1853-03-30T12:00",
+            "pred_top1": "1853-03-30T00:30",
+            "rank": 2,
+            "n_cands": 13,
+            "n_answered": 1,
+            "n_signal": 1,
+            "top1_prob": 0.1038,
+            "branch_hit": false
+          },
+          {
+            "id": "tagore",
+            "death_year": 1941,
+            "true_ma": "1861-05-07T02:00",
+            "pred_top1": "1861-05-07T02:00",
+            "rank": 1,
+            "n_cands": 13,
+            "n_answered": 1,
+            "n_signal": 1,
+            "top1_prob": 0.0898,
+            "branch_hit": true
+          },
+          {
+            "id": "tan_da",
+            "death_year": 1939,
+            "true_ma": "1889-05-19T00:30",
+            "pred_top1": "1889-05-19T00:30",
+            "rank": 1,
+            "n_cands": 13,
+            "n_answered": 3,
+            "n_signal": 3,
+            "top1_prob": 0.086,
+            "branch_hit": true
+          },
+          {
+            "id": "nguyen_hien_le",
+            "death_year": 1984,
+            "true_ma": "1912-01-08T18:00",
+            "pred_top1": "1912-01-08T02:00",
+            "rank": 3,
+            "n_cands": 13,
+            "n_answered": 2,
+            "n_signal": 2,
+            "top1_prob": 0.0914,
+            "branch_hit": false
+          },
+          {
+            "id": "to_hoai",
+            "death_year": 2014,
+            "true_ma": "1920-09-27T18:00",
+            "pred_top1": "1920-09-27T00:30",
+            "rank": 12,
+            "n_cands": 13,
+            "n_answered": 1,
+            "n_signal": 1,
+            "top1_prob": 0.0913,
+            "branch_hit": false
+          },
+          {
+            "id": "kafka",
+            "death_year": 1924,
+            "true_ma": "1883-07-03T08:00",
+            "pred_top1": "1883-07-03T00:30",
+            "rank": 3,
+            "n_cands": 13,
+            "n_answered": 1,
+            "n_signal": 1,
+            "top1_prob": 0.0913,
+            "branch_hit": false
+          },
+          {
+            "id": "hemingway",
+            "death_year": 1961,
+            "true_ma": "1899-07-21T08:00",
+            "pred_top1": "1899-07-21T06:00",
+            "rank": 11,
+            "n_cands": 13,
+            "n_answered": 3,
+            "n_signal": 3,
+            "top1_prob": 0.0888,
+            "branch_hit": false
+          },
+          {
+            "id": "chaplin",
+            "death_year": 1977,
+            "true_ma": "1889-04-16T20:00",
+            "pred_top1": "1889-04-16T02:00",
+            "rank": 12,
+            "n_cands": 13,
+            "n_answered": 1,
+            "n_signal": 1,
+            "top1_prob": 0.0898,
+            "branch_hit": false
+          },
+          {
+            "id": "kahlo",
+            "death_year": 1954,
+            "true_ma": "1907-07-06T08:00",
+            "pred_top1": "1907-07-06T02:00",
+            "rank": 11,
+            "n_cands": 13,
+            "n_answered": 2,
+            "n_signal": 1,
+            "top1_prob": 0.0809,
+            "branch_hit": false
+          },
+          {
+            "id": "woolf",
+            "death_year": 1941,
+            "true_ma": "1882-01-25T12:00",
+            "pred_top1": "1882-01-25T00:30",
+            "rank": 7,
+            "n_cands": 13,
+            "n_answered": 1,
+            "n_signal": 0,
+            "top1_prob": 0.0769,
+            "branch_hit": false
+          },
+          {
+            "id": "hesse",
+            "death_year": 1962,
+            "true_ma": "1877-07-02T18:00",
+            "pred_top1": "1877-07-02T02:00",
+            "rank": 5,
+            "n_cands": 13,
+            "n_answered": 3,
+            "n_signal": 3,
+            "top1_prob": 0.0979,
+            "branch_hit": false
+          },
+          {
+            "id": "camus",
+            "death_year": 1960,
+            "true_ma": "1913-11-07T02:00",
+            "pred_top1": "1913-11-07T00:30",
+            "rank": 8,
+            "n_cands": 13,
+            "n_answered": 2,
+            "n_signal": 2,
+            "top1_prob": 0.082,
+            "branch_hit": false
+          },
+          {
+            "id": "napoleon",
+            "death_year": 1821,
+            "true_ma": "1769-08-15T12:00",
+            "pred_top1": "1769-08-15T02:00",
+            "rank": 10,
+            "n_cands": 13,
+            "n_answered": 3,
+            "n_signal": 3,
+            "top1_prob": 0.0796,
+            "branch_hit": false
+          },
+          {
+            "id": "lincoln",
+            "death_year": 1865,
+            "true_ma": "1809-02-12T06:00",
+            "pred_top1": "1809-02-12T02:00",
+            "rank": 2,
+            "n_cands": 13,
+            "n_answered": 1,
+            "n_signal": 1,
+            "top1_prob": 0.0942,
+            "branch_hit": false
+          },
+          {
+            "id": "bismarck",
+            "death_year": 1898,
+            "true_ma": "1815-04-01T14:00",
+            "pred_top1": "1815-04-01T06:00",
+            "rank": 2,
+            "n_cands": 13,
+            "n_answered": 3,
+            "n_signal": 3,
+            "top1_prob": 0.0891,
+            "branch_hit": false
+          },
+          {
+            "id": "churchill",
+            "death_year": 1965,
+            "true_ma": "1874-11-30T02:00",
+            "pred_top1": "1874-11-30T00:30",
+            "rank": 11,
+            "n_cands": 13,
+            "n_answered": 2,
+            "n_signal": 2,
+            "top1_prob": 0.094,
+            "branch_hit": false
+          },
+          {
+            "id": "degaulle",
+            "death_year": 1970,
+            "true_ma": "1890-11-22T04:00",
+            "pred_top1": "1890-11-22T06:00",
+            "rank": 7,
+            "n_cands": 13,
+            "n_answered": 2,
+            "n_signal": 2,
+            "top1_prob": 0.0992,
+            "branch_hit": false
+          },
+          {
+            "id": "gandhi",
+            "death_year": 1948,
+            "true_ma": "1869-10-02T08:00",
+            "pred_top1": "1869-10-02T06:00",
+            "rank": 5,
+            "n_cands": 13,
+            "n_answered": 1,
+            "n_signal": 1,
+            "top1_prob": 0.0914,
+            "branch_hit": false
+          },
+          {
+            "id": "fdr",
+            "death_year": 1945,
+            "true_ma": "1882-01-30T20:00",
+            "pred_top1": "1882-01-30T00:30",
+            "rank": 6,
+            "n_cands": 13,
+            "n_answered": 2,
+            "n_signal": 2,
+            "top1_prob": 0.0873,
+            "branch_hit": false
+          },
+          {
+            "id": "einstein",
+            "death_year": 1955,
+            "true_ma": "1879-03-14T12:00",
+            "pred_top1": "1879-03-14T12:00",
+            "rank": 1,
+            "n_cands": 13,
+            "n_answered": 2,
+            "n_signal": 2,
+            "top1_prob": 0.112,
+            "branch_hit": true
+          },
+          {
+            "id": "pasteur",
+            "death_year": 1895,
+            "true_ma": "1822-12-27T02:00",
+            "pred_top1": "1822-12-27T02:00",
+            "rank": 1,
+            "n_cands": 13,
+            "n_answered": 2,
+            "n_signal": 2,
+            "top1_prob": 0.0989,
+            "branch_hit": true
+          },
+          {
+            "id": "turing",
+            "death_year": 1954,
+            "true_ma": "1912-06-23T02:00",
+            "pred_top1": "1912-06-23T02:00",
+            "rank": 1,
+            "n_cands": 13,
+            "n_answered": 2,
+            "n_signal": 2,
+            "top1_prob": 0.0872,
+            "branch_hit": true
+          },
+          {
+            "id": "freud",
+            "death_year": 1939,
+            "true_ma": "1856-05-06T18:00",
+            "pred_top1": "1856-05-06T00:30",
+            "rank": 12,
+            "n_cands": 13,
+            "n_answered": 1,
+            "n_signal": 1,
+            "top1_prob": 0.0913,
+            "branch_hit": false
+          },
+          {
+            "id": "mozart",
+            "death_year": 1791,
+            "true_ma": "1756-01-27T20:00",
+            "pred_top1": "1756-01-27T06:00",
+            "rank": 8,
+            "n_cands": 13,
+            "n_answered": 1,
+            "n_signal": 1,
+            "top1_prob": 0.0914,
+            "branch_hit": false
+          },
+          {
+            "id": "galileo",
+            "death_year": 1642,
+            "true_ma": "1564-02-15T16:00",
+            "pred_top1": "1564-02-15T04:00",
+            "rank": 6,
+            "n_cands": 13,
+            "n_answered": 3,
+            "n_signal": 3,
+            "top1_prob": 0.0951,
+            "branch_hit": false
+          },
+          {
+            "id": "kepler",
+            "death_year": 1630,
+            "true_ma": "1571-12-27T14:00",
+            "pred_top1": "1571-12-27T00:30",
+            "rank": 3,
+            "n_cands": 13,
+            "n_answered": 3,
+            "n_signal": 3,
+            "top1_prob": 0.083,
+            "branch_hit": false
+          },
+          {
+            "id": "baudelaire",
+            "death_year": 1867,
+            "true_ma": "1821-04-09T16:00",
+            "pred_top1": "1821-04-09T00:30",
+            "rank": 5,
+            "n_cands": 13,
+            "n_answered": 1,
+            "n_signal": 1,
+            "top1_prob": 0.0913,
+            "branch_hit": false
+          },
+          {
+            "id": "zola",
+            "death_year": 1902,
+            "true_ma": "1840-04-02T23:30",
+            "pred_top1": "1840-04-02T00:30",
+            "rank": 7,
+            "n_cands": 13,
+            "n_answered": 3,
+            "n_signal": 3,
+            "top1_prob": 0.097,
+            "branch_hit": true
+          },
+          {
+            "id": "proust",
+            "death_year": 1922,
+            "true_ma": "1871-07-10T23:30",
+            "pred_top1": "1871-07-10T04:00",
+            "rank": 7,
+            "n_cands": 13,
+            "n_answered": 2,
+            "n_signal": 2,
+            "top1_prob": 0.093,
+            "branch_hit": false
+          },
+          {
+            "id": "jung",
+            "death_year": 1961,
+            "true_ma": "1875-07-26T20:00",
+            "pred_top1": "1875-07-26T00:30",
+            "rank": 12,
+            "n_cands": 13,
+            "n_answered": 1,
+            "n_signal": 1,
+            "top1_prob": 0.1038,
+            "branch_hit": false
+          },
+          {
+            "id": "kennedy",
+            "death_year": 1963,
+            "true_ma": "1917-05-29T16:00",
+            "pred_top1": "1917-05-29T02:00",
+            "rank": 9,
+            "n_cands": 13,
+            "n_answered": 1,
+            "n_signal": 1,
+            "top1_prob": 0.0857,
+            "branch_hit": false
+          }
+        ]
+      },
+      "luc": {
+        "n": 36,
+        "mean_candidates": 3.08,
+        "mean_questions_answered": 2.14,
+        "mean_questions_with_signal": 2.08,
+        "slot_top1_hits": 18,
+        "slot_top1_rate": 0.5,
+        "slot_top1_wilson95": [
+          0.3447,
+          0.6553
+        ],
+        "slot_top2_rate": 0.6667,
+        "slot_top3_rate": 1.0,
+        "branch_top1_hits": 20,
+        "branch_top1_rate": 0.5556,
+        "chance_slot_top1_rate": 0.3264,
+        "chance_branch_top1_rate": 0.3472,
+        "mrr": 0.6944,
+        "mean_log_loss": 1.0845,
+        "uniform_log_loss": 1.1226,
+        "mc_p_top1_vs_chance": 0.02185,
+        "mc_p_mrr_vs_chance": 0.0304,
+        "bonf_alpha_m3": 0.00333,
+        "passes_bonferroni": false
+      },
+      "gan": {
+        "n": 36,
+        "mean_candidates": 2.22,
+        "mean_questions_answered": 2.17,
+        "mean_questions_with_signal": 2.11,
+        "slot_top1_hits": 20,
+        "slot_top1_rate": 0.5556,
+        "slot_top1_wilson95": [
+          0.3958,
+          0.7046
+        ],
+        "slot_top2_rate": 0.8611,
+        "slot_top3_rate": 1.0,
+        "branch_top1_hits": 20,
+        "branch_top1_rate": 0.5556,
+        "chance_slot_top1_rate": 0.463,
+        "chance_branch_top1_rate": 0.463,
+        "mrr": 0.7546,
+        "mean_log_loss": 0.7573,
+        "uniform_log_loss": 0.7833,
+        "mc_p_top1_vs_chance": 0.16884,
+        "mc_p_mrr_vs_chance": 0.22049,
+        "bonf_alpha_m3": 0.00333,
+        "passes_bonferroni": false
+      }
+    }
+  },
+  "tn12c_multischool_ablation": {
+    "n_cohort": 36,
+    "configs": {
+      "tu_vi_only": {
+        "weights": {
+          "tu_vi": 1.0,
+          "bat_tu": 0.0,
+          "ha_lac": 0.0
+        },
+        "slot_top1_hits": 5,
+        "slot_top1_rate": 0.1389,
+        "slot_top3_rate": 0.3333,
+        "branch_top1_rate": 0.1667,
+        "mrr": 0.3103,
+        "mean_log_loss": 2.5166
+      },
+      "bat_tu_only": {
+        "weights": {
+          "tu_vi": 0.0,
+          "bat_tu": 0.5,
+          "ha_lac": 0.0
+        },
+        "slot_top1_hits": 2,
+        "slot_top1_rate": 0.0556,
+        "slot_top3_rate": 0.1389,
+        "branch_top1_rate": 0.0833,
+        "mrr": 0.194,
+        "mean_log_loss": 2.7258
+      },
+      "ha_lac_only": {
+        "weights": {
+          "tu_vi": 0.0,
+          "bat_tu": 0.0,
+          "ha_lac": 0.5
+        },
+        "slot_top1_hits": 2,
+        "slot_top1_rate": 0.0556,
+        "slot_top3_rate": 0.1944,
+        "branch_top1_rate": 0.0833,
+        "mrr": 0.241,
+        "mean_log_loss": 2.6397
+      },
+      "tu_vi_plus_bat_tu": {
+        "weights": {
+          "tu_vi": 1.0,
+          "bat_tu": 0.35,
+          "ha_lac": 0.0
+        },
+        "slot_top1_hits": 3,
+        "slot_top1_rate": 0.0833,
+        "slot_top3_rate": 0.2778,
+        "branch_top1_rate": 0.0833,
+        "mrr": 0.2615,
+        "mean_log_loss": 2.6123
+      },
+      "tu_vi_plus_ha_lac": {
+        "weights": {
+          "tu_vi": 1.0,
+          "bat_tu": 0.0,
+          "ha_lac": 0.35
+        },
+        "slot_top1_hits": 3,
+        "slot_top1_rate": 0.0833,
+        "slot_top3_rate": 0.3056,
+        "branch_top1_rate": 0.1111,
+        "mrr": 0.2804,
+        "mean_log_loss": 2.5478
+      },
+      "combined_all_3": {
+        "weights": {
+          "tu_vi": 1.0,
+          "bat_tu": 0.25,
+          "ha_lac": 0.25
+        },
+        "slot_top1_hits": 4,
+        "slot_top1_rate": 0.1111,
+        "slot_top3_rate": 0.25,
+        "branch_top1_rate": 0.1667,
+        "mrr": 0.2825,
+        "mean_log_loss": 2.5886
+      }
+    }
+  },
+  "tn13_invariant_core": {
+    "n_dates": 3000,
+    "slots_12_total_charts": 36000,
+    "slots_13_total_charts": 39000,
+    "tiet_khi_transition_days_in_sample": 99,
+    "tiet_khi_transition_day_rate": 0.033,
+    "categorical_layers_12_slots_00_to_22": {
+      "year_pillar": {
+        "exact_day_invariance_rate": 0.995,
+        "modal_hour_agreement": 0.9986,
+        "noon_12_agreement": 0.9986,
+        "noon_12_error_rate": 0.0014,
+        "within_day_entropy_bits": 0.004,
+        "mean_distinct_values_per_day": 1.005
+      },
+      "month_pillar": {
+        "exact_day_invariance_rate": 0.967,
+        "modal_hour_agreement": 0.9909,
+        "noon_12_agreement": 0.9909,
+        "noon_12_error_rate": 0.0091,
+        "within_day_entropy_bits": 0.026,
+        "mean_distinct_values_per_day": 1.033
+      },
+      "day_pillar": {
+        "exact_day_invariance_rate": 0.997,
+        "modal_hour_agreement": 0.9997,
+        "noon_12_agreement": 0.9997,
+        "noon_12_error_rate": 0.0003,
+        "within_day_entropy_bits": 0.0012,
+        "mean_distinct_values_per_day": 1.003
+      },
+      "year_nap_am": {
+        "exact_day_invariance_rate": 0.9973,
+        "modal_hour_agreement": 0.9992,
+        "noon_12_agreement": 0.9992,
+        "noon_12_error_rate": 0.0008,
+        "within_day_entropy_bits": 0.0022,
+        "mean_distinct_values_per_day": 1.003
+      },
+      "day_nap_am": {
+        "exact_day_invariance_rate": 0.9983,
+        "modal_hour_agreement": 0.9999,
+        "noon_12_agreement": 0.9999,
+        "noon_12_error_rate": 0.0001,
+        "within_day_entropy_bits": 0.0007,
+        "mean_distinct_values_per_day": 1.002
+      },
+      "vuong_nhuoc_40": {
+        "exact_day_invariance_rate": 0.3893,
+        "modal_hour_agreement": 0.8378,
+        "noon_12_agreement": 0.7529,
+        "noon_12_error_rate": 0.2471,
+        "within_day_entropy_bits": 0.4632,
+        "mean_distinct_values_per_day": 1.611
+      },
+      "cuc_vuong_80": {
+        "exact_day_invariance_rate": 0.697,
+        "modal_hour_agreement": 0.9349,
+        "noon_12_agreement": 0.9,
+        "noon_12_error_rate": 0.1,
+        "within_day_entropy_bits": 0.2021,
+        "mean_distinct_values_per_day": 1.303
+      },
+      "cach_cuc_chinh": {
+        "exact_day_invariance_rate": 0.5067,
+        "modal_hour_agreement": 0.9313,
+        "noon_12_agreement": 0.8916,
+        "noon_12_error_rate": 0.1084,
+        "within_day_entropy_bits": 0.3023,
+        "mean_distinct_values_per_day": 1.646
+      },
+      "cach_dac_biet": {
+        "exact_day_invariance_rate": 0.615,
+        "modal_hour_agreement": 0.9297,
+        "noon_12_agreement": 0.8905,
+        "noon_12_error_rate": 0.1095,
+        "within_day_entropy_bits": 0.2582,
+        "mean_distinct_values_per_day": 1.468
+      },
+      "dieu_hau_hanh_dau": {
+        "exact_day_invariance_rate": 0.9883,
+        "modal_hour_agreement": 0.997,
+        "noon_12_agreement": 0.997,
+        "noon_12_error_rate": 0.003,
+        "within_day_entropy_bits": 0.0089,
+        "mean_distinct_values_per_day": 1.012
+      },
+      "dung_than_element": {
+        "exact_day_invariance_rate": 0.059,
+        "modal_hour_agreement": 0.6239,
+        "noon_12_agreement": 0.4994,
+        "noon_12_error_rate": 0.5006,
+        "within_day_entropy_bits": 1.2038,
+        "mean_distinct_values_per_day": 2.992
+      },
+      "benh_thuoc_grade": {
+        "exact_day_invariance_rate": 0.1733,
+        "modal_hour_agreement": 0.7393,
+        "noon_12_agreement": 0.6415,
+        "noon_12_error_rate": 0.3585,
+        "within_day_entropy_bits": 0.6992,
+        "mean_distinct_values_per_day": 1.831
+      },
+      "hl_tien_thien": {
+        "exact_day_invariance_rate": 0.0,
+        "modal_hour_agreement": 0.1394,
+        "noon_12_agreement": 0.102,
+        "noon_12_error_rate": 0.898,
+        "within_day_entropy_bits": 3.4159,
+        "mean_distinct_values_per_day": 11.012
+      },
+      "hl_nguyen_duong": {
+        "exact_day_invariance_rate": 0.0,
+        "modal_hour_agreement": 0.3226,
+        "noon_12_agreement": 0.2247,
+        "noon_12_error_rate": 0.7753,
+        "within_day_entropy_bits": 2.2498,
+        "mean_distinct_values_per_day": 5.363
+      },
+      "hl_hau_thien": {
+        "exact_day_invariance_rate": 0.0,
+        "modal_hour_agreement": 0.144,
+        "noon_12_agreement": 0.0933,
+        "noon_12_error_rate": 0.9067,
+        "within_day_entropy_bits": 3.4149,
+        "mean_distinct_values_per_day": 10.996
+      },
+      "hl_menh_hop_cach_grade": {
+        "exact_day_invariance_rate": 0.01,
+        "modal_hour_agreement": 0.6833,
+        "noon_12_agreement": 0.6148,
+        "noon_12_error_rate": 0.3852,
+        "within_day_entropy_bits": 0.9005,
+        "mean_distinct_values_per_day": 2.164
+      }
+    },
+    "categorical_layers_13_slots_incl_2330": {
+      "year_pillar": {
+        "exact_day_invariance_rate": 0.995,
+        "modal_hour_agreement": 0.9986,
+        "noon_12_agreement": 0.9986,
+        "noon_12_error_rate": 0.0014,
+        "within_day_entropy_bits": 0.004,
+        "mean_distinct_values_per_day": 1.005
+      },
+      "month_pillar": {
+        "exact_day_invariance_rate": 0.9663,
+        "modal_hour_agreement": 0.9903,
+        "noon_12_agreement": 0.9903,
+        "noon_12_error_rate": 0.0097,
+        "within_day_entropy_bits": 0.0274,
+        "mean_distinct_values_per_day": 1.034
+      },
+      "day_pillar": {
+        "exact_day_invariance_rate": 0.0147,
+        "modal_hour_agreement": 0.9242,
+        "noon_12_agreement": 0.9242,
+        "noon_12_error_rate": 0.0758,
+        "within_day_entropy_bits": 0.3855,
+        "mean_distinct_values_per_day": 1.985
+      },
+      "year_nap_am": {
+        "exact_day_invariance_rate": 0.9973,
+        "modal_hour_agreement": 0.9992,
+        "noon_12_agreement": 0.9992,
+        "noon_12_error_rate": 0.0008,
+        "within_day_entropy_bits": 0.0022,
+        "mean_distinct_values_per_day": 1.003
+      },
+      "day_nap_am": {
+        "exact_day_invariance_rate": 0.5113,
+        "modal_hour_agreement": 0.9624,
+        "noon_12_agreement": 0.9624,
+        "noon_12_error_rate": 0.0376,
+        "within_day_entropy_bits": 0.1912,
+        "mean_distinct_values_per_day": 1.489
+      },
+      "vuong_nhuoc_40": {
+        "exact_day_invariance_rate": 0.3063,
+        "modal_hour_agreement": 0.8271,
+        "noon_12_agreement": 0.7367,
+        "noon_12_error_rate": 0.2633,
+        "within_day_entropy_bits": 0.5084,
+        "mean_distinct_values_per_day": 1.694
+      },
+      "cuc_vuong_80": {
+        "exact_day_invariance_rate": 0.647,
+        "modal_hour_agreement": 0.9308,
+        "noon_12_agreement": 0.8934,
+        "noon_12_error_rate": 0.1066,
+        "within_day_entropy_bits": 0.2232,
+        "mean_distinct_values_per_day": 1.353
+      },
+      "cach_cuc_chinh": {
+        "exact_day_invariance_rate": 0.0073,
+        "modal_hour_agreement": 0.8614,
+        "noon_12_agreement": 0.8247,
+        "noon_12_error_rate": 0.1753,
+        "within_day_entropy_bits": 0.6565,
+        "mean_distinct_values_per_day": 2.594
+      },
+      "cach_dac_biet": {
+        "exact_day_invariance_rate": 0.5737,
+        "modal_hour_agreement": 0.9269,
+        "noon_12_agreement": 0.8867,
+        "noon_12_error_rate": 0.1133,
+        "within_day_entropy_bits": 0.2799,
+        "mean_distinct_values_per_day": 1.543
+      },
+      "dieu_hau_hanh_dau": {
+        "exact_day_invariance_rate": 0.4327,
+        "modal_hour_agreement": 0.9539,
+        "noon_12_agreement": 0.9538,
+        "noon_12_error_rate": 0.0462,
+        "within_day_entropy_bits": 0.2276,
+        "mean_distinct_values_per_day": 1.571
+      },
+      "dung_than_element": {
+        "exact_day_invariance_rate": 0.035,
+        "modal_hour_agreement": 0.6058,
+        "noon_12_agreement": 0.4826,
+        "noon_12_error_rate": 0.5174,
+        "within_day_entropy_bits": 1.2944,
+        "mean_distinct_values_per_day": 3.253
+      },
+      "benh_thuoc_grade": {
+        "exact_day_invariance_rate": 0.1157,
+        "modal_hour_agreement": 0.7296,
+        "noon_12_agreement": 0.6324,
+        "noon_12_error_rate": 0.3676,
+        "within_day_entropy_bits": 0.734,
+        "mean_distinct_values_per_day": 1.89
+      },
+      "hl_tien_thien": {
+        "exact_day_invariance_rate": 0.0,
+        "modal_hour_agreement": 0.1404,
+        "noon_12_agreement": 0.0955,
+        "noon_12_error_rate": 0.9045,
+        "within_day_entropy_bits": 3.4923,
+        "mean_distinct_values_per_day": 11.69
+      },
+      "hl_nguyen_duong": {
+        "exact_day_invariance_rate": 0.0,
+        "modal_hour_agreement": 0.3199,
+        "noon_12_agreement": 0.2292,
+        "noon_12_error_rate": 0.7708,
+        "within_day_entropy_bits": 2.2682,
+        "mean_distinct_values_per_day": 5.447
+      },
+      "hl_hau_thien": {
+        "exact_day_invariance_rate": 0.0,
+        "modal_hour_agreement": 0.145,
+        "noon_12_agreement": 0.0863,
+        "noon_12_error_rate": 0.9137,
+        "within_day_entropy_bits": 3.4895,
+        "mean_distinct_values_per_day": 11.663
+      },
+      "hl_menh_hop_cach_grade": {
+        "exact_day_invariance_rate": 0.006,
+        "modal_hour_agreement": 0.6796,
+        "noon_12_agreement": 0.6081,
+        "noon_12_error_rate": 0.3919,
+        "within_day_entropy_bits": 0.9139,
+        "mean_distinct_values_per_day": 2.188
+      }
+    },
+    "than_sat_set_12_slots": {
+      "exact_day_invariance_rate": 0.0,
+      "full_day_jaccard_inter_over_union": 0.3122,
+      "noon_12_mean_pairwise_jaccard": 0.6656,
+      "mean_hour_sensitive_items": 19.24
+    },
+    "than_sat_set_13_slots": {
+      "exact_day_invariance_rate": 0.0,
+      "full_day_jaccard_inter_over_union": 0.1995,
+      "noon_12_mean_pairwise_jaccard": 0.6441,
+      "mean_hour_sensitive_items": 22.74
+    },
+    "than_sat_per_star_summary": {
+      "total_stars_observed": 39,
+      "n_bat_bien_gio": 3,
+      "n_ban_nhay": 7,
+      "n_nhay_gio": 29,
+      "stars": {
+        "Đào Hoa": {
+          "days_present": 3000,
+          "present_rate": 1.0,
+          "invariant_when_present_12": 0.2947,
+          "category": "nhay_gio"
+        },
+        "Lộc Thần": {
+          "days_present": 3000,
+          "present_rate": 1.0,
+          "invariant_when_present_12": 0.2137,
+          "category": "nhay_gio"
+        },
+        "Học Đường": {
+          "days_present": 3000,
+          "present_rate": 1.0,
+          "invariant_when_present_12": 0.368,
+          "category": "nhay_gio"
+        },
+        "Dịch Mã": {
+          "days_present": 3000,
+          "present_rate": 1.0,
+          "invariant_when_present_12": 0.2533,
+          "category": "nhay_gio"
+        },
+        "Hoa Cái": {
+          "days_present": 3000,
+          "present_rate": 1.0,
+          "invariant_when_present_12": 0.265,
+          "category": "nhay_gio"
+        },
+        "Kình Dương": {
+          "days_present": 3000,
+          "present_rate": 1.0,
+          "invariant_when_present_12": 0.2347,
+          "category": "nhay_gio"
+        },
+        "Thái Cực Quý Nhân": {
+          "days_present": 3000,
+          "present_rate": 1.0,
+          "invariant_when_present_12": 0.701,
+          "category": "ban_nhay"
+        },
+        "Cô Thần": {
+          "days_present": 3000,
+          "present_rate": 1.0,
+          "invariant_when_present_12": 0.1583,
+          "category": "nhay_gio"
+        },
+        "Văn Xương": {
+          "days_present": 3000,
+          "present_rate": 1.0,
+          "invariant_when_present_12": 0.4163,
+          "category": "nhay_gio"
+        },
+        "Quốc Ấn": {
+          "days_present": 3000,
+          "present_rate": 1.0,
+          "invariant_when_present_12": 0.358,
+          "category": "nhay_gio"
+        },
+        "Kiếp Sát": {
+          "days_present": 3000,
+          "present_rate": 1.0,
+          "invariant_when_present_12": 0.2757,
+          "category": "nhay_gio"
+        },
+        "Thiên Ất Quý Nhân": {
+          "days_present": 3000,
+          "present_rate": 1.0,
+          "invariant_when_present_12": 0.5817,
+          "category": "ban_nhay"
+        },
+        "Phúc Tinh Quý Nhân": {
+          "days_present": 3000,
+          "present_rate": 1.0,
+          "invariant_when_present_12": 0.618,
+          "category": "ban_nhay"
+        },
+        "Tú Quý Nhân": {
+          "days_present": 3000,
+          "present_rate": 1.0,
+          "invariant_when_present_12": 0.542,
+          "category": "ban_nhay"
+        },
+        "Tướng Tinh": {
+          "days_present": 3000,
+          "present_rate": 1.0,
+          "invariant_when_present_12": 0.271,
+          "category": "nhay_gio"
+        },
+        "Không Vong": {
+          "days_present": 3000,
+          "present_rate": 1.0,
+          "invariant_when_present_12": 0.3107,
+          "category": "nhay_gio"
+        },
+        "Quả Tú": {
+          "days_present": 2999,
+          "present_rate": 0.9997,
+          "invariant_when_present_12": 0.1534,
+          "category": "nhay_gio"
+        },
+        "Kim Dư": {
+          "days_present": 2999,
+          "present_rate": 0.9997,
+          "invariant_when_present_12": 0.2111,
+          "category": "nhay_gio"
+        },
+        "Nguyên Thần": {
+          "days_present": 2998,
+          "present_rate": 0.9993,
+          "invariant_when_present_12": 0.1481,
+          "category": "nhay_gio"
+        },
+        "Tai Sát": {
+          "days_present": 2996,
+          "present_rate": 0.9987,
+          "invariant_when_present_12": 0.1482,
+          "category": "nhay_gio"
+        },
+        "Giảo": {
+          "days_present": 2996,
+          "present_rate": 0.9987,
+          "invariant_when_present_12": 0.1649,
+          "category": "nhay_gio"
+        },
+        "Đức Quý Nhân": {
+          "days_present": 2996,
+          "present_rate": 0.9987,
+          "invariant_when_present_12": 0.5487,
+          "category": "ban_nhay"
+        },
+        "Cấu": {
+          "days_present": 2993,
+          "present_rate": 0.9977,
+          "invariant_when_present_12": 0.161,
+          "category": "nhay_gio"
+        },
+        "Nguyệt Đức Quý Nhân": {
+          "days_present": 2991,
+          "present_rate": 0.997,
+          "invariant_when_present_12": 0.2671,
+          "category": "nhay_gio"
+        },
+        "Thiên Đức Quý Nhân": {
+          "days_present": 2990,
+          "present_rate": 0.9967,
+          "invariant_when_present_12": 0.2311,
+          "category": "nhay_gio"
+        },
+        "Thiên Y": {
+          "days_present": 2990,
+          "present_rate": 0.9967,
+          "invariant_when_present_12": 0.1575,
+          "category": "nhay_gio"
+        },
+        "Từ Quán": {
+          "days_present": 1212,
+          "present_rate": 0.404,
+          "invariant_when_present_12": 0.1724,
+          "category": "nhay_gio"
+        },
+        "Địa Võng": {
+          "days_present": 956,
+          "present_rate": 0.3187,
+          "invariant_when_present_12": 0.1213,
+          "category": "nhay_gio"
+        },
+        "Thiên La": {
+          "days_present": 890,
+          "present_rate": 0.2967,
+          "invariant_when_present_12": 0.1326,
+          "category": "nhay_gio"
+        },
+        "Kim Thần": {
+          "days_present": 704,
+          "present_rate": 0.2347,
+          "invariant_when_present_12": 0.206,
+          "category": "nhay_gio"
+        },
+        "Âm Dương Xô Lệch": {
+          "days_present": 592,
+          "present_rate": 0.1973,
+          "invariant_when_present_12": 1.0,
+          "category": "bat_bien_gio"
+        },
+        "Thập Ác Đại Bại": {
+          "days_present": 498,
+          "present_rate": 0.166,
+          "invariant_when_present_12": 0.998,
+          "category": "bat_bien_gio"
+        },
+        "Cô Loan": {
+          "days_present": 251,
+          "present_rate": 0.0837,
+          "invariant_when_present_12": 0.0,
+          "category": "nhay_gio"
+        },
+        "Củng Lộc": {
+          "days_present": 245,
+          "present_rate": 0.0817,
+          "invariant_when_present_12": 0.0,
+          "category": "nhay_gio"
+        },
+        "Khôi Cương": {
+          "days_present": 210,
+          "present_rate": 0.07,
+          "invariant_when_present_12": 1.0,
+          "category": "bat_bien_gio"
+        },
+        "Vong Thần": {
+          "days_present": 158,
+          "present_rate": 0.0527,
+          "invariant_when_present_12": 0.0,
+          "category": "nhay_gio"
+        },
+        "Tứ Phế": {
+          "days_present": 116,
+          "present_rate": 0.0387,
+          "invariant_when_present_12": 0.9655,
+          "category": "ban_nhay"
+        },
+        "Tam Kỳ Quý Nhân": {
+          "days_present": 96,
+          "present_rate": 0.032,
+          "invariant_when_present_12": 0.1562,
+          "category": "nhay_gio"
+        },
+        "Thiên Xá": {
+          "days_present": 54,
+          "present_rate": 0.018,
+          "invariant_when_present_12": 0.9074,
+          "category": "ban_nhay"
+        }
+      }
+    },
+    "so_doi_song_set_12_slots": {
+      "exact_day_invariance_rate": 0.0,
+      "full_day_jaccard_inter_over_union": 0.1636,
+      "noon_12_mean_pairwise_jaccard": 0.4793,
+      "mean_hour_sensitive_items": 71.04
+    },
+    "so_doi_song_set_13_slots": {
+      "exact_day_invariance_rate": 0.0,
+      "full_day_jaccard_inter_over_union": 0.0517,
+      "noon_12_mean_pairwise_jaccard": 0.4538,
+      "mean_hour_sensitive_items": 90.19
+    },
+    "so_doi_song_clauses_summary": {
+      "total_clauses_observed": 249,
+      "n_invariant_ge_99pct": 32,
+      "n_hour_sensitive": 217
+    }
+  }
+}

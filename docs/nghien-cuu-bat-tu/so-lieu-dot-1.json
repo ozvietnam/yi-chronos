@@ -1,0 +1,2477 @@
+{
+  "metadata": {
+    "project": "yi-bat-tu",
+    "report": "01-GIAI-PHAU-TOAN-HOC-KHI-HAU-VA-3-PHEP-THU-BAC-BO.md",
+    "date": "2026-12-28",
+    "seed": 20261228,
+    "mc_perms": 20000,
+    "ephemeris": "data/ephemeris/de440s.bsp (JPL DE440s)",
+    "timezone_convention": "UTC+7 cố định (bỏ qua đổi đồng hồ mùa hè 1943-1975 để đo thuần thiên văn)",
+    "runtime_sec": 44.23
+  },
+  "exp0_ephemeris_validation": {
+    "jpl_vs_sxtwl_1900_2050": {
+      "n_tiet_compared": 1812,
+      "mean_abs_diff_sec": 15.77,
+      "median_abs_diff_sec": 13.76,
+      "p99_abs_diff_sec": 55.24,
+      "max_abs_diff_sec": 58.55,
+      "mean_signed_diff_sec": 2.28,
+      "worst_case": {
+        "year": 2050,
+        "so_tiet_sxtwl": 23,
+        "diff_sec": -58.55,
+        "abs_diff_sec": 58.55
+      }
+    },
+    "day_gz_anchor_check": {
+      "checked_dates": 6,
+      "mismatches": 0
+    }
+  },
+  "exp1_state_space_kepler_base_rate": {
+    "kepler_month_lengths_1900_2049": {
+      "window": "1900-2049",
+      "mean_tropical_year_days": 365.2428,
+      "equal_month_days": 30.4369,
+      "by_month_branch": {
+        "Dần": {
+          "n_months": 150,
+          "mean_days": 29.7564,
+          "std_days": 0.00868,
+          "min_days": 29.74076,
+          "max_days": 29.77237,
+          "mua": "xuân"
+        },
+        "Mão": {
+          "n_months": 150,
+          "mean_days": 30.20851,
+          "std_days": 0.01245,
+          "min_days": 30.18554,
+          "max_days": 30.23158,
+          "mua": "xuân"
+        },
+        "Thìn": {
+          "n_months": 150,
+          "mean_days": 30.72948,
+          "std_days": 0.01307,
+          "min_days": 30.70536,
+          "max_days": 30.7542,
+          "mua": "xuân"
+        },
+        "Tỵ": {
+          "n_months": 150,
+          "mean_days": 31.17936,
+          "std_days": 0.0101,
+          "min_days": 31.16049,
+          "max_days": 31.19866,
+          "mua": "hạ"
+        },
+        "Ngọ": {
+          "n_months": 150,
+          "mean_days": 31.42981,
+          "std_days": 0.00432,
+          "min_days": 31.4202,
+          "max_days": 31.43835,
+          "mua": "hạ"
+        },
+        "Mùi": {
+          "n_months": 150,
+          "mean_days": 31.40625,
+          "std_days": 0.00333,
+          "min_days": 31.39949,
+          "max_days": 31.41348,
+          "mua": "hạ"
+        },
+        "Thân": {
+          "n_months": 150,
+          "mean_days": 31.11566,
+          "std_days": 0.00931,
+          "min_days": 31.10008,
+          "max_days": 31.13353,
+          "mua": "thu"
+        },
+        "Dậu": {
+          "n_months": 150,
+          "mean_days": 30.64401,
+          "std_days": 0.01274,
+          "min_days": 30.62237,
+          "max_days": 30.66634,
+          "mua": "thu"
+        },
+        "Tuất": {
+          "n_months": 150,
+          "mean_days": 30.12479,
+          "std_days": 0.01271,
+          "min_days": 30.1018,
+          "max_days": 30.14819,
+          "mua": "thu"
+        },
+        "Hợi": {
+          "n_months": 150,
+          "mean_days": 29.69619,
+          "std_days": 0.00943,
+          "min_days": 29.67786,
+          "max_days": 29.71406,
+          "mua": "đông"
+        },
+        "Tý": {
+          "n_months": 150,
+          "mean_days": 29.46526,
+          "std_days": 0.00395,
+          "min_days": 29.45662,
+          "max_days": 29.47308,
+          "mua": "đông"
+        },
+        "Sửu": {
+          "n_months": 150,
+          "mean_days": 29.48707,
+          "std_days": 0.00294,
+          "min_days": 29.4804,
+          "max_days": 29.49336,
+          "mua": "đông"
+        }
+      },
+      "season_total_days": {
+        "xuân": 90.6944,
+        "hạ": 94.0154,
+        "thu": 91.8845,
+        "đông": 88.6485
+      },
+      "longest_month": {
+        "chi": "Ngọ",
+        "mean_days": 31.42981
+      },
+      "shortest_month": {
+        "chi": "Tý",
+        "mean_days": 29.46526
+      },
+      "longest_minus_shortest_days": 1.96455,
+      "longest_over_shortest_ratio": 1.06667,
+      "ha_over_dong_days_ratio": 1.06054,
+      "ha_minus_dong_days": 5.3669,
+      "chi2_total_days_vs_equal": 29.93,
+      "p_value_vs_equal": 0.0016240511122107477
+    },
+    "combo_space_120y": {
+      "label": "1900-2019 (120 năm = 2 chu kỳ 60 năm tròn)",
+      "n_days": 43829,
+      "n_canh_gio": 525948,
+      "total_space": 518400,
+      "max_bits_entropy": 18.9837,
+      "observed_unique": 388478,
+      "never_seen_count": 129922,
+      "never_seen_pct": 25.0621,
+      "poisson_uniform_expected_zero": 187952.1,
+      "poisson_uniform_expected_zero_pct": 36.2562,
+      "excess_zero_over_poisson": -58030.1,
+      "count_histogram": {
+        "0": 129922,
+        "1": 251012,
+        "2": 137462,
+        "3": 4,
+        "4": 0,
+        "5_plus": 0
+      },
+      "max_count": 3,
+      "mean_count": 1.01456,
+      "uniformity_chi2": 263454.16,
+      "uniformity_df": 518399,
+      "uniformity_p_value": 1.0,
+      "year_gz_balance": {
+        "min_canh_gio_per_year_gz": 8764,
+        "max_canh_gio_per_year_gz": 8766,
+        "ratio_max_min_year_gz": 1.0002
+      },
+      "month_branch_canh_gio": {
+        "Dần": 42853,
+        "Mão": 43506,
+        "Thìn": 44256,
+        "Tỵ": 44901,
+        "Ngọ": 45263,
+        "Mùi": 45221,
+        "Thân": 44802,
+        "Dậu": 44125,
+        "Tuất": 43370,
+        "Hợi": 42755,
+        "Tý": 42434,
+        "Sửu": 42462
+      },
+      "month_branch_chi2": 287.38,
+      "month_branch_p_value": 3.973223169341668e-55,
+      "mean_days_per_month_debiased": {
+        "Dần": 59.5181,
+        "Mão": 60.425,
+        "Thìn": 61.4667,
+        "Tỵ": 62.3625,
+        "Ngọ": 62.8653,
+        "Mùi": 62.8069,
+        "Thân": 62.225,
+        "Dậu": 61.2847,
+        "Tuất": 60.2361,
+        "Hợi": 59.3819,
+        "Tý": 58.9361,
+        "Sửu": 58.975
+      },
+      "season_canh_gio": {
+        "xuân": 130615,
+        "hạ": 135385,
+        "thu": 132297,
+        "đông": 127651
+      },
+      "ha_over_dong_ratio": 1.06059,
+      "max_over_min_month_debiased_ratio": 1.06667
+    },
+    "combo_space_150y": {
+      "label": "1900-2049 (150 năm tròn)",
+      "n_days": 54787,
+      "n_canh_gio": 657444,
+      "total_space": 518400,
+      "max_bits_entropy": 18.9837,
+      "observed_unique": 450835,
+      "never_seen_count": 67565,
+      "never_seen_pct": 13.0334,
+      "poisson_uniform_expected_zero": 145842.8,
+      "poisson_uniform_expected_zero_pct": 28.1333,
+      "excess_zero_over_poisson": -78277.8,
+      "count_histogram": {
+        "0": 67565,
+        "1": 250169,
+        "2": 194723,
+        "3": 5943,
+        "4": 0,
+        "5_plus": 0
+      },
+      "max_count": 3,
+      "mean_count": 1.268218,
+      "uniformity_chi2": 196154.0,
+      "uniformity_df": 518399,
+      "uniformity_p_value": 1.0,
+      "year_gz_balance": {
+        "min_canh_gio_per_year_gz": 8765,
+        "max_canh_gio_per_year_gz": 13149,
+        "ratio_max_min_year_gz": 1.5002
+      },
+      "month_branch_canh_gio": {
+        "Dần": 53562,
+        "Mão": 54377,
+        "Thìn": 55312,
+        "Tỵ": 56121,
+        "Ngọ": 56575,
+        "Mùi": 56529,
+        "Thân": 56008,
+        "Dậu": 55163,
+        "Tuất": 54221,
+        "Hợi": 53452,
+        "Tý": 53052,
+        "Sửu": 53072
+      },
+      "month_branch_chi2": 358.51,
+      "month_branch_p_value": 3.8316258367648187e-70,
+      "mean_days_per_month_debiased": {
+        "Dần": 74.3917,
+        "Mão": 75.5236,
+        "Thìn": 76.8222,
+        "Tỵ": 77.9458,
+        "Ngọ": 78.5764,
+        "Mùi": 78.5125,
+        "Thân": 77.7889,
+        "Dậu": 76.6153,
+        "Tuất": 75.3069,
+        "Hợi": 74.2389,
+        "Tý": 73.6833,
+        "Sửu": 73.7111
+      },
+      "season_canh_gio": {
+        "xuân": 163251,
+        "hạ": 169225,
+        "thu": 165392,
+        "đông": 159576
+      },
+      "ha_over_dong_ratio": 1.06047,
+      "max_over_min_month_debiased_ratio": 1.06641
+    },
+    "combo_space_151y": {
+      "label": "1900-2050 (151 năm gộp hai đầu)",
+      "n_days": 55152,
+      "n_canh_gio": 661824,
+      "total_space": 518400,
+      "max_bits_entropy": 18.9837,
+      "observed_unique": 452911,
+      "never_seen_count": 65489,
+      "never_seen_pct": 12.6329,
+      "poisson_uniform_expected_zero": 144615.8,
+      "poisson_uniform_expected_zero_pct": 27.8966,
+      "excess_zero_over_poisson": -79126.8,
+      "count_histogram": {
+        "0": 65489,
+        "1": 250138,
+        "2": 196633,
+        "3": 6140,
+        "4": 0,
+        "5_plus": 0
+      },
+      "max_count": 3,
+      "mean_count": 1.276667,
+      "uniformity_chi2": 193473.65,
+      "uniformity_df": 518399,
+      "uniformity_p_value": 1.0,
+      "year_gz_balance": {
+        "min_canh_gio_per_year_gz": 8765,
+        "max_canh_gio_per_year_gz": 13149,
+        "ratio_max_min_year_gz": 1.5002
+      },
+      "month_branch_canh_gio": {
+        "Dần": 53919,
+        "Mão": 54739,
+        "Thìn": 55681,
+        "Tỵ": 56494,
+        "Ngọ": 56953,
+        "Mùi": 56905,
+        "Thân": 56382,
+        "Dậu": 55531,
+        "Tuất": 54583,
+        "Hợi": 53808,
+        "Tý": 53403,
+        "Sửu": 53426
+      },
+      "month_branch_chi2": 361.06,
+      "month_branch_p_value": 1.1068136328464072e-70,
+      "mean_days_per_month_debiased": {
+        "Dần": 74.8875,
+        "Mão": 76.0264,
+        "Thìn": 77.3347,
+        "Tỵ": 78.4639,
+        "Ngọ": 79.1014,
+        "Mùi": 79.0347,
+        "Thân": 78.3083,
+        "Dậu": 77.1264,
+        "Tuất": 75.8097,
+        "Hợi": 74.7333,
+        "Tý": 74.1708,
+        "Sửu": 74.2028
+      },
+      "season_canh_gio": {
+        "xuân": 164339,
+        "hạ": 170352,
+        "thu": 166496,
+        "đông": 160637
+      },
+      "ha_over_dong_ratio": 1.06048,
+      "max_over_min_month_debiased_ratio": 1.06648
+    },
+    "base_rates_1900_2049": {
+      "full_scan_n": 657444,
+      "full_scan_n_ha": 169225,
+      "full_scan_n_dong": 159576,
+      "cach_cuc_pho_thong": {
+        "Chính Quan cách (正官格)": {
+          "count": 73626,
+          "pct": 11.199,
+          "pct_ha": 10.559,
+          "pct_dong": 10.9,
+          "diff_ha_dong_pp": -0.341,
+          "barnum_zone": "10_30"
+        },
+        "Thất Sát cách (七殺格)": {
+          "count": 73414,
+          "pct": 11.167,
+          "pct_ha": 10.516,
+          "pct_dong": 10.868,
+          "diff_ha_dong_pp": -0.351,
+          "barnum_zone": "10_30"
+        },
+        "Chính Tài cách (正財格)": {
+          "count": 68929,
+          "pct": 10.484,
+          "pct_ha": 10.254,
+          "pct_dong": 11.346,
+          "diff_ha_dong_pp": -1.093,
+          "barnum_zone": "10_30"
+        },
+        "Thiên Tài cách (偏財格)": {
+          "count": 68842,
+          "pct": 10.471,
+          "pct_ha": 9.912,
+          "pct_dong": 11.621,
+          "diff_ha_dong_pp": -1.709,
+          "barnum_zone": "10_30"
+        },
+        "Thực Thần cách (食神格)": {
+          "count": 67664,
+          "pct": 10.292,
+          "pct_ha": 9.255,
+          "pct_dong": 9.463,
+          "diff_ha_dong_pp": -0.207,
+          "barnum_zone": "10_30"
+        },
+        "Thương Quan cách (傷官格)": {
+          "count": 67001,
+          "pct": 10.191,
+          "pct_ha": 9.233,
+          "pct_dong": 9.691,
+          "diff_ha_dong_pp": -0.458,
+          "barnum_zone": "10_30"
+        },
+        "Chính Ấn cách (正印格)": {
+          "count": 64064,
+          "pct": 9.744,
+          "pct_ha": 6.637,
+          "pct_dong": 11.399,
+          "diff_ha_dong_pp": -4.762,
+          "barnum_zone": "lt_10"
+        },
+        "Thiên Ấn cách (偏印格)": {
+          "count": 63736,
+          "pct": 9.695,
+          "pct_ha": 7.005,
+          "pct_dong": 11.373,
+          "diff_ha_dong_pp": -4.368,
+          "barnum_zone": "lt_10"
+        },
+        "Kình Dương cách (羊刃格)": {
+          "count": 55098,
+          "pct": 8.381,
+          "pct_ha": 13.317,
+          "pct_dong": 6.667,
+          "diff_ha_dong_pp": 6.65,
+          "barnum_zone": "lt_10"
+        },
+        "Kiến Lộc cách (建祿格)": {
+          "count": 55070,
+          "pct": 8.376,
+          "pct_ha": 13.312,
+          "pct_dong": 6.673,
+          "diff_ha_dong_pp": 6.639,
+          "barnum_zone": "lt_10"
+        }
+      },
+      "cach_cuc_thau_pct": 59.304,
+      "than_sat_count_total": 39,
+      "avg_distinct_than_sat_per_chart_nam": 11.238,
+      "than_sat": {
+        "thien_at": {
+          "ten": "Thiên Ất Quý Nhân",
+          "the": "lành",
+          "trang": "294–296",
+          "count_nam": 460383,
+          "pct_nam": 70.026,
+          "count_nu": 460383,
+          "pct_nu": 70.026,
+          "pct_ha_nam": 72.375,
+          "pct_dong_nam": 72.832,
+          "diff_ha_dong_pp": -0.458,
+          "barnum_zone": "gt_70"
+        },
+        "thai_cuc": {
+          "ten": "Thái Cực Quý Nhân",
+          "the": "lành",
+          "trang": "296–297",
+          "count_nam": 524848,
+          "pct_nam": 79.832,
+          "count_nu": 524848,
+          "pct_nu": 79.832,
+          "pct_ha_nam": 79.879,
+          "pct_dong_nam": 79.748,
+          "diff_ha_dong_pp": 0.131,
+          "barnum_zone": "gt_70"
+        },
+        "thien_duc": {
+          "ten": "Thiên Đức Quý Nhân",
+          "the": "lành",
+          "trang": "297–298",
+          "count_nam": 204327,
+          "pct_nam": 31.079,
+          "count_nu": 204327,
+          "pct_nu": 31.079,
+          "pct_ha_nam": 30.836,
+          "pct_dong_nam": 31.301,
+          "diff_ha_dong_pp": -0.465,
+          "barnum_zone": "30_70"
+        },
+        "nguyet_duc": {
+          "ten": "Nguyệt Đức Quý Nhân",
+          "the": "lành",
+          "trang": "298",
+          "count_nam": 226835,
+          "pct_nam": 34.503,
+          "count_nu": 226835,
+          "pct_nu": 34.503,
+          "pct_ha_nam": 32.426,
+          "pct_dong_nam": 29.677,
+          "diff_ha_dong_pp": 2.749,
+          "barnum_zone": "30_70"
+        },
+        "tam_ky": {
+          "ten": "Tam Kỳ Quý Nhân",
+          "the": "lành",
+          "trang": "299–300",
+          "count_nam": 3795,
+          "pct_nam": 0.577,
+          "count_nu": 3795,
+          "pct_nu": 0.577,
+          "pct_ha_nam": 0.222,
+          "pct_dong_nam": 0.55,
+          "diff_ha_dong_pp": -0.328,
+          "barnum_zone": "lt_10"
+        },
+        "phuc_tinh": {
+          "ten": "Phúc Tinh Quý Nhân",
+          "the": "lành",
+          "trang": "300",
+          "count_nam": 457378,
+          "pct_nam": 69.569,
+          "count_nu": 457378,
+          "pct_nu": 69.569,
+          "pct_ha_nam": 69.961,
+          "pct_dong_nam": 71.762,
+          "diff_ha_dong_pp": -1.801,
+          "barnum_zone": "30_70"
+        },
+        "van_xuong": {
+          "ten": "Văn Xương",
+          "the": "lành",
+          "trang": "300–301",
+          "count_nam": 333286,
+          "pct_nam": 50.694,
+          "count_nu": 333286,
+          "pct_nu": 50.694,
+          "pct_ha_nam": 49.569,
+          "pct_dong_nam": 49.477,
+          "diff_ha_dong_pp": 0.092,
+          "barnum_zone": "30_70"
+        },
+        "khoi_cuong": {
+          "ten": "Khôi Cương",
+          "the": "trung tính",
+          "trang": "301",
+          "count_nam": 43836,
+          "pct_nam": 6.668,
+          "count_nu": 43836,
+          "pct_nu": 6.668,
+          "pct_ha_nam": 6.679,
+          "pct_dong_nam": 6.67,
+          "diff_ha_dong_pp": 0.009,
+          "barnum_zone": "lt_10"
+        },
+        "quoc_an": {
+          "ten": "Quốc Ấn",
+          "the": "lành",
+          "trang": "302",
+          "count_nam": 305713,
+          "pct_nam": 46.5,
+          "count_nu": 305713,
+          "pct_nu": 46.5,
+          "pct_ha_nam": 44.736,
+          "pct_dong_nam": 48.334,
+          "diff_ha_dong_pp": -3.598,
+          "barnum_zone": "30_70"
+        },
+        "hoc_duong": {
+          "ten": "Học Đường",
+          "the": "lành",
+          "trang": "302–303",
+          "count_nam": 298210,
+          "pct_nam": 45.359,
+          "count_nu": 298210,
+          "pct_nu": 45.359,
+          "pct_ha_nam": 43.733,
+          "pct_dong_nam": 43.843,
+          "diff_ha_dong_pp": -0.11,
+          "barnum_zone": "30_70"
+        },
+        "tu_quan": {
+          "ten": "Từ Quán",
+          "the": "lành",
+          "trang": "302–303",
+          "count_nam": 65723,
+          "pct_nam": 9.997,
+          "count_nu": 65723,
+          "pct_nu": 9.997,
+          "pct_ha_nam": 14.61,
+          "pct_dong_nam": 7.064,
+          "diff_ha_dong_pp": 7.546,
+          "barnum_zone": "lt_10"
+        },
+        "duc_quy_nhan": {
+          "ten": "Đức Quý Nhân",
+          "the": "lành",
+          "trang": "303",
+          "count_nam": 434349,
+          "pct_nam": 66.066,
+          "count_nu": 434349,
+          "pct_nu": 66.066,
+          "pct_ha_nam": 57.455,
+          "pct_dong_nam": 66.356,
+          "diff_ha_dong_pp": -8.901,
+          "barnum_zone": "30_70"
+        },
+        "tu_quy_nhan": {
+          "ten": "Tú Quý Nhân",
+          "the": "lành",
+          "trang": "303",
+          "count_nam": 426917,
+          "pct_nam": 64.936,
+          "count_nu": 426917,
+          "pct_nu": 64.936,
+          "pct_ha_nam": 53.095,
+          "pct_dong_nam": 69.763,
+          "diff_ha_dong_pp": -16.668,
+          "barnum_zone": "30_70"
+        },
+        "dich_ma": {
+          "ten": "Dịch Mã",
+          "the": "trung tính",
+          "trang": "303–304",
+          "count_nam": 240289,
+          "pct_nam": 36.549,
+          "count_nu": 240289,
+          "pct_nu": 36.549,
+          "pct_ha_nam": 36.422,
+          "pct_dong_nam": 36.673,
+          "diff_ha_dong_pp": -0.252,
+          "barnum_zone": "30_70"
+        },
+        "hoa_cai": {
+          "ten": "Hoa Cái",
+          "the": "trung tính",
+          "trang": "304–305",
+          "count_nam": 253454,
+          "pct_nam": 38.551,
+          "count_nu": 253454,
+          "pct_nu": 38.551,
+          "pct_ha_nam": 38.565,
+          "pct_dong_nam": 38.468,
+          "diff_ha_dong_pp": 0.097,
+          "barnum_zone": "30_70"
+        },
+        "tuong_tinh": {
+          "ten": "Tướng Tinh",
+          "the": "lành",
+          "trang": "305–306",
+          "count_nam": 253648,
+          "pct_nam": 38.581,
+          "count_nu": 253648,
+          "pct_nu": 38.581,
+          "pct_ha_nam": 38.562,
+          "pct_dong_nam": 38.589,
+          "diff_ha_dong_pp": -0.027,
+          "barnum_zone": "30_70"
+        },
+        "kim_du": {
+          "ten": "Kim Dư",
+          "the": "lành",
+          "trang": "306",
+          "count_nam": 184666,
+          "pct_nam": 28.088,
+          "count_nu": 184666,
+          "pct_nu": 28.088,
+          "pct_ha_nam": 29.432,
+          "pct_dong_nam": 26.673,
+          "diff_ha_dong_pp": 2.759,
+          "barnum_zone": "10_30"
+        },
+        "kim_than": {
+          "ten": "Kim Thần",
+          "the": "trung tính",
+          "trang": "307",
+          "count_nam": 63003,
+          "pct_nam": 9.583,
+          "count_nu": 63003,
+          "pct_nu": 9.583,
+          "pct_ha_nam": 9.562,
+          "pct_dong_nam": 9.567,
+          "diff_ha_dong_pp": -0.005,
+          "barnum_zone": "lt_10"
+        },
+        "thien_y": {
+          "ten": "Thiên Y",
+          "the": "trung tính",
+          "trang": "307–308",
+          "count_nam": 151099,
+          "pct_nam": 22.983,
+          "count_nu": 151099,
+          "pct_nu": 22.983,
+          "pct_ha_nam": 23.081,
+          "pct_dong_nam": 22.916,
+          "diff_ha_dong_pp": 0.165,
+          "barnum_zone": "10_30"
+        },
+        "loc_than": {
+          "ten": "Lộc Thần",
+          "the": "lành",
+          "trang": "308–309",
+          "count_nam": 185003,
+          "pct_nam": 28.14,
+          "count_nu": 185003,
+          "pct_nu": 28.14,
+          "pct_ha_nam": 32.772,
+          "pct_dong_nam": 27.163,
+          "diff_ha_dong_pp": 5.61,
+          "barnum_zone": "10_30"
+        },
+        "cung_loc": {
+          "ten": "Củng Lộc",
+          "the": "lành",
+          "trang": "310",
+          "count_nam": 4565,
+          "pct_nam": 0.694,
+          "count_nu": 4565,
+          "pct_nu": 0.694,
+          "pct_ha_nam": 0.692,
+          "pct_dong_nam": 0.692,
+          "diff_ha_dong_pp": 0.0,
+          "barnum_zone": "lt_10"
+        },
+        "thien_xa": {
+          "ten": "Thiên Xá",
+          "the": "lành",
+          "trang": "311",
+          "count_nam": 10951,
+          "pct_nam": 1.666,
+          "count_nu": 10951,
+          "pct_nu": 1.666,
+          "pct_ha_nam": 1.669,
+          "pct_dong_nam": 1.66,
+          "diff_ha_dong_pp": 0.009,
+          "barnum_zone": "lt_10"
+        },
+        "thien_la": {
+          "ten": "Thiên La",
+          "the": "dữ",
+          "trang": "313–314",
+          "count_nam": 38690,
+          "pct_nam": 5.885,
+          "count_nu": 38690,
+          "pct_nu": 5.885,
+          "pct_ha_nam": 3.726,
+          "pct_dong_nam": 8.175,
+          "diff_ha_dong_pp": -4.448,
+          "barnum_zone": "lt_10"
+        },
+        "dia_vong": {
+          "ten": "Địa Võng",
+          "the": "dữ",
+          "trang": "313–314",
+          "count_nam": 40846,
+          "pct_nam": 6.213,
+          "count_nu": 40846,
+          "pct_nu": 6.213,
+          "pct_ha_nam": 8.43,
+          "pct_dong_nam": 3.877,
+          "diff_ha_dong_pp": 4.553,
+          "barnum_zone": "lt_10"
+        },
+        "kinh_duong": {
+          "ten": "Kình Dương",
+          "the": "dữ",
+          "trang": "315–316",
+          "count_nam": 201975,
+          "pct_nam": 30.721,
+          "count_nu": 201975,
+          "pct_nu": 30.721,
+          "pct_ha_nam": 33.758,
+          "pct_dong_nam": 29.038,
+          "diff_ha_dong_pp": 4.72,
+          "barnum_zone": "30_70"
+        },
+        "kiep_sat": {
+          "ten": "Kiếp Sát",
+          "the": "dữ",
+          "trang": "317",
+          "count_nam": 253007,
+          "pct_nam": 38.483,
+          "count_nu": 253007,
+          "pct_nu": 38.483,
+          "pct_ha_nam": 38.524,
+          "pct_dong_nam": 38.468,
+          "diff_ha_dong_pp": 0.057,
+          "barnum_zone": "30_70"
+        },
+        "tai_sat": {
+          "ten": "Tai Sát",
+          "the": "dữ",
+          "trang": "317–318",
+          "count_nam": 151122,
+          "pct_nam": 22.986,
+          "count_nu": 151122,
+          "pct_nu": 22.986,
+          "pct_ha_nam": 23.107,
+          "pct_dong_nam": 22.875,
+          "diff_ha_dong_pp": 0.232,
+          "barnum_zone": "10_30"
+        },
+        "cau": {
+          "ten": "Cấu",
+          "the": "dữ",
+          "trang": "318",
+          "count_nam": 151007,
+          "pct_nam": 22.969,
+          "count_nu": 151017,
+          "pct_nu": 22.97,
+          "pct_ha_nam": 23.067,
+          "pct_dong_nam": 22.879,
+          "diff_ha_dong_pp": 0.188,
+          "barnum_zone": "10_30"
+        },
+        "giao": {
+          "ten": "Giảo",
+          "the": "dữ",
+          "trang": "318",
+          "count_nam": 151017,
+          "pct_nam": 22.97,
+          "count_nu": 151007,
+          "pct_nu": 22.969,
+          "pct_ha_nam": 22.875,
+          "pct_dong_nam": 23.069,
+          "diff_ha_dong_pp": -0.194,
+          "barnum_zone": "10_30"
+        },
+        "co_than": {
+          "ten": "Cô Thần",
+          "the": "dữ",
+          "trang": "318–319",
+          "count_nam": 151038,
+          "pct_nam": 22.974,
+          "count_nu": 151038,
+          "pct_nu": 22.974,
+          "pct_ha_nam": 23.221,
+          "pct_dong_nam": 22.722,
+          "diff_ha_dong_pp": 0.499,
+          "barnum_zone": "10_30"
+        },
+        "qua_tu": {
+          "ten": "Quả Tú",
+          "the": "dữ",
+          "trang": "318–319",
+          "count_nam": 151015,
+          "pct_nam": 22.97,
+          "count_nu": 151015,
+          "pct_nu": 22.97,
+          "pct_ha_nam": 22.709,
+          "pct_dong_nam": 23.244,
+          "diff_ha_dong_pp": -0.535,
+          "barnum_zone": "10_30"
+        },
+        "vong_than": {
+          "ten": "Vong Thần",
+          "the": "dữ",
+          "trang": "320",
+          "count_nam": 3028,
+          "pct_nam": 0.461,
+          "count_nu": 3028,
+          "pct_nu": 0.461,
+          "pct_ha_nam": 0.46,
+          "pct_dong_nam": 0.459,
+          "diff_ha_dong_pp": 0.002,
+          "barnum_zone": "lt_10"
+        },
+        "nguyen_than": {
+          "ten": "Nguyên Thần",
+          "the": "dữ",
+          "trang": "320–321",
+          "count_nam": 151049,
+          "pct_nam": 22.975,
+          "count_nu": 150990,
+          "pct_nu": 22.966,
+          "pct_ha_nam": 23.068,
+          "pct_dong_nam": 22.881,
+          "diff_ha_dong_pp": 0.187,
+          "barnum_zone": "10_30"
+        },
+        "khong_vong": {
+          "ten": "Không Vong",
+          "the": "trung tính",
+          "trang": "321–323",
+          "count_nam": 276928,
+          "pct_nam": 42.122,
+          "count_nu": 276928,
+          "pct_nu": 42.122,
+          "pct_ha_nam": 42.536,
+          "pct_dong_nam": 42.244,
+          "diff_ha_dong_pp": 0.292,
+          "barnum_zone": "30_70"
+        },
+        "thap_ac_dai_bai": {
+          "ten": "Thập Ác Đại Bại",
+          "the": "dữ",
+          "trang": "323–324",
+          "count_nam": 109572,
+          "pct_nam": 16.666,
+          "count_nu": 109572,
+          "pct_nu": 16.666,
+          "pct_ha_nam": 16.68,
+          "pct_dong_nam": 16.68,
+          "diff_ha_dong_pp": -0.0,
+          "barnum_zone": "10_30"
+        },
+        "dao_hoa": {
+          "ten": "Đào Hoa",
+          "the": "trung tính",
+          "trang": "324–325",
+          "count_nam": 253040,
+          "pct_nam": 38.488,
+          "count_nu": 253040,
+          "pct_nu": 38.488,
+          "pct_ha_nam": 38.62,
+          "pct_dong_nam": 38.382,
+          "diff_ha_dong_pp": 0.237,
+          "barnum_zone": "30_70"
+        },
+        "co_loan": {
+          "ten": "Cô Loan",
+          "the": "dữ",
+          "trang": "325",
+          "count_nam": 19173,
+          "pct_nam": 2.916,
+          "count_nu": 19173,
+          "pct_nu": 2.916,
+          "pct_ha_nam": 2.917,
+          "pct_dong_nam": 2.916,
+          "diff_ha_dong_pp": 0.002,
+          "barnum_zone": "lt_10"
+        },
+        "am_duong_lech": {
+          "ten": "Âm Dương Xô Lệch",
+          "the": "dữ",
+          "trang": "326",
+          "count_nam": 131508,
+          "pct_nam": 20.003,
+          "count_nu": 131508,
+          "pct_nu": 20.003,
+          "pct_ha_nam": 20.001,
+          "pct_dong_nam": 20.031,
+          "diff_ha_dong_pp": -0.031,
+          "barnum_zone": "10_30"
+        },
+        "tu_phe": {
+          "ten": "Tứ Phế",
+          "the": "dữ",
+          "trang": "326",
+          "count_nam": 21936,
+          "pct_nam": 3.337,
+          "count_nu": 21936,
+          "pct_nu": 3.337,
+          "pct_ha_nam": 3.33,
+          "pct_dong_nam": 3.336,
+          "diff_ha_dong_pp": -0.006,
+          "barnum_zone": "lt_10"
+        }
+      },
+      "than_sat_barnum_30_70": [
+        "phuc_tinh",
+        "duc_quy_nhan",
+        "tu_quy_nhan",
+        "van_xuong",
+        "quoc_an",
+        "hoc_duong",
+        "khong_vong",
+        "tuong_tinh",
+        "hoa_cai",
+        "dao_hoa",
+        "kiep_sat",
+        "dich_ma",
+        "nguyet_duc",
+        "thien_duc",
+        "kinh_duong"
+      ],
+      "than_sat_barnum_gt_70": [
+        "thai_cuc",
+        "thien_at"
+      ],
+      "sample_30k_dac_biet_and_vuong": {
+        "n": 30000,
+        "vuong_ge_40_pct": 64.09,
+        "khoang_giua_40_55_pct": 23.95,
+        "cuc_vuong_ge_80_pct": 8.987,
+        "doc_vuong_pct": 0.463,
+        "phe_minh_mean": 49.013,
+        "phe_minh_std": 22.139,
+        "phe_minh_quantiles": {
+          "p5": 13.1,
+          "p10": 19.8,
+          "p25": 32.9,
+          "p50": 49.1,
+          "p75": 65.4,
+          "p80": 69.2,
+          "p85": 73.6,
+          "p90": 78.7,
+          "p95": 85.4
+        },
+        "cach_dac_biet_counts": {
+          "Phổ thông (không đặc biệt)": {
+            "count": 27610,
+            "pct": 92.033
+          },
+          "Cách tòng tài": {
+            "count": 520,
+            "pct": 1.733
+          },
+          "Cách hoá thổ": {
+            "count": 304,
+            "pct": 1.013
+          },
+          "Cách tòng nhi": {
+            "count": 262,
+            "pct": 0.873
+          },
+          "Cách tòng sát": {
+            "count": 217,
+            "pct": 0.723
+          },
+          "Cách hoá kim": {
+            "count": 211,
+            "pct": 0.703
+          },
+          "Cách hoá mộc": {
+            "count": 169,
+            "pct": 0.563
+          },
+          "Cách hoá thủy": {
+            "count": 139,
+            "pct": 0.463
+          },
+          "Cách hoá hỏa": {
+            "count": 125,
+            "pct": 0.417
+          },
+          "Cách nhuận hạ (thủy độc vượng)": {
+            "count": 124,
+            "pct": 0.413
+          },
+          "Cách tòng cách (kim độc vượng)": {
+            "count": 98,
+            "pct": 0.327
+          },
+          "Cách viêm thượng (hỏa độc vượng)": {
+            "count": 78,
+            "pct": 0.26
+          },
+          "Cách khúc trực (mộc độc vượng)": {
+            "count": 74,
+            "pct": 0.247
+          },
+          "Cách gia tường (thổ độc vượng)": {
+            "count": 69,
+            "pct": 0.23
+          }
+        }
+      }
+    }
+  },
+  "exp2_do_vuong_tang_can_three_schools": {
+    "tang_can_tam_menh_match": "12/12",
+    "tang_can_harmonics": {
+      "mộc": {
+        "values_dan_to_suu": [
+          18.0,
+          30.0,
+          9.0,
+          0.0,
+          0.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          9.0,
+          0.0,
+          0.0
+        ],
+        "harmonic_order_1": {
+          "r2": 0.3905,
+          "rmse": 7.1204,
+          "intercept": 5.75,
+          "amp1": 8.0608,
+          "peak_solar_lon_deg": 348.43
+        },
+        "harmonic_order_2": {
+          "r2": 0.6265,
+          "rmse": 5.5745,
+          "intercept": 5.75,
+          "amp1": 8.0608,
+          "peak_solar_lon_deg": 348.43
+        },
+        "step_jump": {
+          "max_jump_deg": 21.0,
+          "between": "Mão->Thìn",
+          "mean_abs_jump": 7.0
+        }
+      },
+      "hỏa": {
+        "values_dan_to_suu": [
+          9.0,
+          0.0,
+          0.0,
+          18.0,
+          21.0,
+          9.0,
+          0.0,
+          0.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "harmonic_order_1": {
+          "r2": 0.4107,
+          "rmse": 5.5886,
+          "intercept": 5.0,
+          "amp1": 6.5981,
+          "peak_solar_lon_deg": 75.82
+        },
+        "harmonic_order_2": {
+          "r2": 0.6253,
+          "rmse": 4.4562,
+          "intercept": 5.0,
+          "amp1": 6.5981,
+          "peak_solar_lon_deg": 75.82
+        },
+        "step_jump": {
+          "max_jump_deg": 18.0,
+          "between": "Thìn->Tỵ",
+          "mean_abs_jump": 5.5
+        }
+      },
+      "thổ": {
+        "values_dan_to_suu": [
+          3.0,
+          0.0,
+          18.0,
+          3.0,
+          9.0,
+          18.0,
+          9.0,
+          0.0,
+          18.0,
+          0.0,
+          0.0,
+          18.0
+        ],
+        "harmonic_order_1": {
+          "r2": 0.0534,
+          "rmse": 7.4733,
+          "intercept": 8.0,
+          "amp1": 2.5098,
+          "peak_solar_lon_deg": 104.21
+        },
+        "harmonic_order_2": {
+          "r2": 0.0724,
+          "rmse": 7.3977,
+          "intercept": 8.0,
+          "amp1": 2.5098,
+          "peak_solar_lon_deg": 104.21
+        },
+        "step_jump": {
+          "max_jump_deg": 18.0,
+          "between": "Mão->Thìn",
+          "mean_abs_jump": 11.5
+        }
+      },
+      "kim": {
+        "values_dan_to_suu": [
+          0.0,
+          0.0,
+          0.0,
+          9.0,
+          0.0,
+          0.0,
+          18.0,
+          30.0,
+          9.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "harmonic_order_1": {
+          "r2": 0.3905,
+          "rmse": 7.1204,
+          "intercept": 5.75,
+          "amp1": 8.0608,
+          "peak_solar_lon_deg": 168.43
+        },
+        "harmonic_order_2": {
+          "r2": 0.6265,
+          "rmse": 5.5745,
+          "intercept": 5.75,
+          "amp1": 8.0608,
+          "peak_solar_lon_deg": 168.43
+        },
+        "step_jump": {
+          "max_jump_deg": 21.0,
+          "between": "Dậu->Tuất",
+          "mean_abs_jump": 7.0
+        }
+      },
+      "thủy": {
+        "values_dan_to_suu": [
+          0.0,
+          0.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0,
+          0.0,
+          0.0,
+          21.0,
+          30.0,
+          9.0
+        ],
+        "harmonic_order_1": {
+          "r2": 0.44,
+          "rmse": 7.0897,
+          "intercept": 5.5,
+          "amp1": 8.8866,
+          "peak_solar_lon_deg": 263.54
+        },
+        "harmonic_order_2": {
+          "r2": 0.7296,
+          "rmse": 4.9259,
+          "intercept": 5.5,
+          "amp1": 8.8866,
+          "peak_solar_lon_deg": 263.54
+        },
+        "step_jump": {
+          "max_jump_deg": 21.0,
+          "between": "Tuất->Hợi",
+          "mean_abs_jump": 6.0
+        }
+      }
+    },
+    "dieu_hau_harmonics": {
+      "mộc": {
+        "prob_by_month_dan_to_suu": [
+          0.1,
+          0.1,
+          0.4,
+          0.2,
+          0.0,
+          0.1,
+          0.1,
+          0.2,
+          0.6,
+          0.3,
+          0.1,
+          0.1
+        ],
+        "harmonic_order_1": {
+          "r2": 0.1006,
+          "rmse": 0.1522,
+          "intercept": 0.1917,
+          "amp1": 0.072,
+          "peak_solar_lon_deg": 221.57
+        },
+        "harmonic_order_2": {
+          "r2": 0.699,
+          "rmse": 0.0881,
+          "intercept": 0.1917,
+          "amp1": 0.072,
+          "peak_solar_lon_deg": 221.57
+        }
+      },
+      "hỏa": {
+        "prob_by_month_dan_to_suu": [
+          0.4,
+          0.3,
+          0.2,
+          0.0,
+          0.0,
+          0.1,
+          0.5,
+          0.3,
+          0.0,
+          0.3,
+          0.7,
+          0.8
+        ],
+        "harmonic_order_1": {
+          "r2": 0.446,
+          "rmse": 0.1898,
+          "intercept": 0.3,
+          "amp1": 0.2408,
+          "peak_solar_lon_deg": 281.44
+        },
+        "harmonic_order_2": {
+          "r2": 0.7216,
+          "rmse": 0.1345,
+          "intercept": 0.3,
+          "amp1": 0.2408,
+          "peak_solar_lon_deg": 281.44
+        }
+      },
+      "thổ": {
+        "prob_by_month_dan_to_suu": [
+          0.2,
+          0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.1,
+          0.0,
+          0.0,
+          0.1,
+          0.1,
+          0.0
+        ],
+        "harmonic_order_1": {
+          "r2": 0.2488,
+          "rmse": 0.0559,
+          "intercept": 0.05,
+          "amp1": 0.0455,
+          "peak_solar_lon_deg": 300.0
+        },
+        "harmonic_order_2": {
+          "r2": 0.3821,
+          "rmse": 0.0507,
+          "intercept": 0.05,
+          "amp1": 0.0455,
+          "peak_solar_lon_deg": 300.0
+        }
+      },
+      "kim": {
+        "prob_by_month_dan_to_suu": [
+          0.2,
+          0.3,
+          0.1,
+          0.1,
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0.2,
+          0.2,
+          0.0,
+          0.0
+        ],
+        "harmonic_order_1": {
+          "r2": 0.0187,
+          "rmse": 0.0854,
+          "intercept": 0.1417,
+          "amp1": 0.0167,
+          "peak_solar_lon_deg": 120.0
+        },
+        "harmonic_order_2": {
+          "r2": 0.4112,
+          "rmse": 0.0661,
+          "intercept": 0.1417,
+          "amp1": 0.0167,
+          "peak_solar_lon_deg": 120.0
+        }
+      },
+      "thủy": {
+        "prob_by_month_dan_to_suu": [
+          0.1,
+          0.2,
+          0.3,
+          0.7,
+          0.9,
+          0.6,
+          0.2,
+          0.3,
+          0.2,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "harmonic_order_1": {
+          "r2": 0.7186,
+          "rmse": 0.1367,
+          "intercept": 0.3167,
+          "amp1": 0.3089,
+          "peak_solar_lon_deg": 91.55
+        },
+        "harmonic_order_2": {
+          "r2": 0.8838,
+          "rmse": 0.0878,
+          "intercept": 0.3167,
+          "amp1": 0.3089,
+          "peak_solar_lon_deg": 91.55
+        }
+      }
+    },
+    "dieu_hau_phase_lag_deg": {
+      "thuy_peak_minus_summer_solstice_90": 1.55,
+      "hoa_peak_minus_winter_solstice_270": 11.44,
+      "note": "Đỉnh bức xạ tại 90°/270°; đỉnh/đáy nhiệt khí quyển Đông Á trễ ~25-35 ngày (~25°-35°)."
+    },
+    "dieu_hau_genealogy_cung_thong": {
+      "n_comparable_cells": 101,
+      "svh_first_in_cung_thong_top3": 96,
+      "pct": 95.05,
+      "mc_perms": 20000,
+      "mc_mean_random_match": 38.22,
+      "mc_max_random_match": 57,
+      "mc_p_value": 5e-05
+    },
+    "do_vuong_360_anatomy": {
+      "sample_n": 20000,
+      "r2_solar_longitude_harmonic_only": 0.0541,
+      "r2_simple_score_1_var": 0.6344,
+      "r2_raw_counts_4_vars": 0.6536,
+      "tho_month_18day_step_jump": {
+        "n_tested": 1000,
+        "mean_abs_jump_pct_pt": 4.685,
+        "max_abs_jump_pct_pt": 80.0,
+        "p95_abs_jump_pct_pt": 10.8,
+        "pct_charts_changing_gt_2pp": 66.5,
+        "pct_charts_changing_gt_5pp": 43.1
+      }
+    },
+    "three_school_agreement_20k": {
+      "n": 20000,
+      "phu_uc_vs_dieu_hau_agree_pct": 26.45,
+      "phu_uc_vs_dieu_hau_direct_conflict_pct": 23.48,
+      "phu_uc_vs_dieu_hau_kappa": 0.080494,
+      "dac_biet_tong_count": 1616,
+      "dac_biet_tong_pct": 8.08,
+      "phu_uc_vs_dac_biet_direct_conflict_within_special_n": 945,
+      "phu_uc_vs_dac_biet_direct_conflict_within_special_pct": 58.48,
+      "phu_uc_vs_dac_biet_diff_dung_within_special_n": 1581,
+      "dieu_hau_vs_dac_biet_direct_conflict_within_special_pct": 43.38,
+      "thong_quan_triggered_n": 7278,
+      "thong_quan_triggered_pct": 36.39,
+      "phu_uc_vs_thong_quan_agree_pct": 67.22,
+      "phu_uc_vs_thong_quan_conflict_within_triggered_pct": 34.25,
+      "all_three_agree_pct": 17.12,
+      "all_three_disagree_pct": 22.29
+    },
+    "labeled_benchmarks": {
+      "svh_40": {
+        "dataset": "Thiệu Vĩ Hoa 40 lá tự luận (tr. 397-431)",
+        "n": 40,
+        "phu_uc_match": 19,
+        "phu_uc_pct": 47.5,
+        "dieu_hau_hanh_dau_match": 22,
+        "dieu_hau_hanh_dau_pct": 55.0,
+        "phu_uc_plus_dac_biet_match": 17,
+        "phu_uc_plus_dac_biet_pct": 42.5,
+        "union_three_match": 31,
+        "union_three_pct": 77.5,
+        "may_goi_ky_trung_sach": 12,
+        "phu_uc_dh_agree": 11,
+        "phu_uc_dh_agree_pct": 27.5,
+        "kappa_phu_uc_vs_gold": 0.169992,
+        "kappa_dieu_hau_vs_gold": 0.35846,
+        "kappa_phu_uc_vs_dieu_hau": 0.078634
+      },
+      "svh_61": {
+        "dataset": "Thiệu Vĩ Hoa 61 lá (40 + ch23 + ch13)",
+        "n": 61,
+        "phu_uc_match": 28,
+        "phu_uc_pct": 45.9,
+        "dieu_hau_hanh_dau_match": 31,
+        "dieu_hau_hanh_dau_pct": 50.82,
+        "phu_uc_plus_dac_biet_match": 25,
+        "phu_uc_plus_dac_biet_pct": 40.98,
+        "union_three_match": 47,
+        "union_three_pct": 77.05,
+        "may_goi_ky_trung_sach": 15,
+        "phu_uc_dh_agree": 15,
+        "phu_uc_dh_agree_pct": 24.59,
+        "kappa_phu_uc_vs_gold": 0.212636,
+        "kappa_dieu_hau_vs_gold": 0.335829,
+        "kappa_phu_uc_vs_dieu_hau": 0.067774
+      },
+      "ttt_86": {
+        "dataset": "Trích Thiên Tủy 86 lá Dụng thần",
+        "n": 86,
+        "phu_uc_match": 33,
+        "phu_uc_pct": 38.37,
+        "dieu_hau_hanh_dau_match": 30,
+        "dieu_hau_hanh_dau_pct": 34.88,
+        "phu_uc_plus_dac_biet_match": 33,
+        "phu_uc_plus_dac_biet_pct": 38.37,
+        "union_three_match": 52,
+        "union_three_pct": 60.47,
+        "may_goi_ky_trung_sach": 18,
+        "phu_uc_dh_agree": 26,
+        "phu_uc_dh_agree_pct": 30.23,
+        "kappa_phu_uc_vs_gold": 0.222052,
+        "kappa_dieu_hau_vs_gold": 0.165772,
+        "kappa_phu_uc_vs_dieu_hau": 0.107112
+      },
+      "ttt_vuong_nhuoc_34": {
+        "n": 34,
+        "match": 32,
+        "pct": 94.12
+      },
+      "ttt_219_unique_charts": {
+        "n": 219,
+        "phu_uc_vs_dieu_hau_agree": 63,
+        "phu_uc_vs_dieu_hau_agree_pct": 28.77,
+        "phu_uc_vs_dieu_hau_direct_conflict": 39,
+        "phu_uc_vs_dieu_hau_direct_conflict_pct": 17.81,
+        "phu_uc_vs_dieu_hau_kappa": 0.106076,
+        "dac_biet_count": 32,
+        "dac_biet_conflict_with_phu_uc": 17
+      }
+    }
+  },
+  "exp3_falsification_mc_cv_386": {
+    "dataset": {
+      "n_comments": 386,
+      "n_unique_charts": 219,
+      "n_good": 200,
+      "n_bad": 186,
+      "majority_baseline_pct": 51.81,
+      "n_with_branch_in_van": 353,
+      "n_single_branch_in_van": 283,
+      "mc_perms": 20000,
+      "bonferroni_alpha_family_4": 0.0025,
+      "bonferroni_alpha_strict_16": 0.000625
+    },
+    "H1_phu_uc_linear": {
+      "threshold_50": {
+        "correct": 201,
+        "n": 386,
+        "pct": 52.07,
+        "ci95": [
+          0.47093,
+          0.570112
+        ],
+        "mc_p_label_perm": 0.273486,
+        "mc_p_chart_phe_perm": 0.338233,
+        "p_bonf_4": 1.0,
+        "p_bonf_16": 1.0
+      },
+      "threshold_40_svh": {
+        "correct": 200,
+        "n": 386,
+        "pct": 51.81,
+        "ci95": [
+          0.468355,
+          0.567557
+        ],
+        "mc_p_label_perm": 0.319634,
+        "p_bonf_16": 1.0
+      },
+      "spearman_phe_minh_vs_good_when_van_minh": {
+        "rho": 0.1021,
+        "p": 0.349452,
+        "n": 86
+      },
+      "spearman_phe_minh_vs_good_when_van_kia": {
+        "rho": -0.0871,
+        "p": 0.214141,
+        "n": 205
+      },
+      "bands": {
+        "0_20": {
+          "n_total_clear_phe": 33,
+          "van_minh_tot": 5,
+          "van_minh_n": 10,
+          "van_minh_pct": 50.0,
+          "van_minh_ci95": [
+            0.236593,
+            0.763407
+          ],
+          "van_kia_tot": 15,
+          "van_kia_n": 23,
+          "van_kia_pct": 65.22,
+          "van_kia_ci95": [
+            0.448903,
+            0.811887
+          ],
+          "diff_minh_minus_kia": -0.1522,
+          "fisher_p_two_sided": 0.461068
+        },
+        "20_40": {
+          "n_total_clear_phe": 63,
+          "van_minh_tot": 12,
+          "van_minh_n": 26,
+          "van_minh_pct": 46.15,
+          "van_minh_ci95": [
+            0.287559,
+            0.645421
+          ],
+          "van_kia_tot": 17,
+          "van_kia_n": 37,
+          "van_kia_pct": 45.95,
+          "van_kia_ci95": [
+            0.310386,
+            0.61616
+          ],
+          "diff_minh_minus_kia": 0.0021,
+          "fisher_p_two_sided": 1.0
+        },
+        "lt_40_all": {
+          "n_total_clear_phe": 96,
+          "van_minh_tot": 17,
+          "van_minh_n": 36,
+          "van_minh_pct": 47.22,
+          "van_minh_ci95": [
+            0.31986,
+            0.629941
+          ],
+          "van_kia_tot": 32,
+          "van_kia_n": 60,
+          "van_kia_pct": 53.33,
+          "van_kia_ci95": [
+            0.408934,
+            0.653721
+          ],
+          "diff_minh_minus_kia": -0.0611,
+          "fisher_p_two_sided": 0.673936
+        },
+        "40_60": {
+          "n_total_clear_phe": 65,
+          "van_minh_tot": 9,
+          "van_minh_n": 20,
+          "van_minh_pct": 45.0,
+          "van_minh_ci95": [
+            0.258198,
+            0.657915
+          ],
+          "van_kia_tot": 28,
+          "van_kia_n": 45,
+          "van_kia_pct": 62.22,
+          "van_kia_ci95": [
+            0.476299,
+            0.748919
+          ],
+          "diff_minh_minus_kia": -0.1722,
+          "fisher_p_two_sided": 0.278313
+        },
+        "60_80": {
+          "n_total_clear_phe": 74,
+          "van_minh_tot": 4,
+          "van_minh_n": 13,
+          "van_minh_pct": 30.77,
+          "van_minh_ci95": [
+            0.126807,
+            0.576307
+          ],
+          "van_kia_tot": 41,
+          "van_kia_n": 61,
+          "van_kia_pct": 67.21,
+          "van_kia_ci95": [
+            0.547218,
+            0.776649
+          ],
+          "diff_minh_minus_kia": -0.3644,
+          "fisher_p_two_sided": 0.025991
+        },
+        "40_80_all": {
+          "n_total_clear_phe": 139,
+          "van_minh_tot": 13,
+          "van_minh_n": 33,
+          "van_minh_pct": 39.39,
+          "van_minh_ci95": [
+            0.246831,
+            0.563166
+          ],
+          "van_kia_tot": 69,
+          "van_kia_n": 106,
+          "van_kia_pct": 65.09,
+          "van_kia_ci95": [
+            0.556366,
+            0.734963
+          ],
+          "diff_minh_minus_kia": -0.257,
+          "fisher_p_two_sided": 0.014248
+        },
+        "80_100": {
+          "n_total_clear_phe": 56,
+          "van_minh_tot": 13,
+          "van_minh_n": 17,
+          "van_minh_pct": 76.47,
+          "van_minh_ci95": [
+            0.527382,
+            0.90445
+          ],
+          "van_kia_tot": 14,
+          "van_kia_n": 39,
+          "van_kia_pct": 35.9,
+          "van_kia_ci95": [
+            0.227421,
+            0.515819
+          ],
+          "diff_minh_minus_kia": 0.4057,
+          "fisher_p_two_sided": 0.008297
+        }
+      },
+      "weak_region_lt_40_diagnosis": {
+        "summary": {
+          "n_total_clear_phe": 96,
+          "van_minh_tot": 17,
+          "van_minh_n": 36,
+          "van_minh_pct": 47.22,
+          "van_minh_ci95": [
+            0.31986,
+            0.629941
+          ],
+          "van_kia_tot": 32,
+          "van_kia_n": 60,
+          "van_kia_pct": 53.33,
+          "van_kia_ci95": [
+            0.408934,
+            0.653721
+          ],
+          "diff_minh_minus_kia": -0.0611,
+          "fisher_p_two_sided": 0.673936
+        },
+        "by_thap_than_vai": {
+          "ti_kiep": {
+            "tot": 9,
+            "n": 19,
+            "pct": 47.37,
+            "ci95": [
+              0.273298,
+              0.682922
+            ]
+          },
+          "thuc_thuong": {
+            "tot": 13,
+            "n": 20,
+            "pct": 65.0,
+            "ci95": [
+              0.432854,
+              0.818808
+            ]
+          },
+          "tai": {
+            "tot": 10,
+            "n": 16,
+            "pct": 62.5,
+            "ci95": [
+              0.38641,
+              0.815188
+            ]
+          },
+          "quan_sat": {
+            "tot": 4,
+            "n": 14,
+            "pct": 28.57,
+            "ci95": [
+              0.117214,
+              0.546491
+            ]
+          },
+          "an": {
+            "tot": 8,
+            "n": 17,
+            "pct": 47.06,
+            "ci95": [
+              0.261651,
+              0.690368
+            ]
+          }
+        },
+        "tong_dac_biet_subset": {
+          "n_total_clear_phe": 24,
+          "van_minh_tot": 2,
+          "van_minh_n": 8,
+          "van_minh_pct": 25.0,
+          "van_minh_ci95": [
+            0.071479,
+            0.590725
+          ],
+          "van_kia_tot": 9,
+          "van_kia_n": 16,
+          "van_kia_pct": 56.25,
+          "van_kia_ci95": [
+            0.331786,
+            0.769013
+          ],
+          "diff_minh_minus_kia": -0.3125,
+          "fisher_p_two_sided": 0.210796
+        },
+        "normal_weak_subset": {
+          "n_total_clear_phe": 72,
+          "van_minh_tot": 15,
+          "van_minh_n": 28,
+          "van_minh_pct": 53.57,
+          "van_minh_ci95": [
+            0.358127,
+            0.704684
+          ],
+          "van_kia_tot": 23,
+          "van_kia_n": 44,
+          "van_kia_pct": 52.27,
+          "van_kia_ci95": [
+            0.379355,
+            0.66245
+          ],
+          "diff_minh_minus_kia": 0.013,
+          "fisher_p_two_sided": 1.0
+        },
+        "mde_80pct_power_alpha05_pp": 29.51
+      },
+      "verdict": "BÁC BỎ"
+    },
+    "H2_extreme_flip_and_oof_cv": {
+      "in_sample_flip_by_threshold": {
+        "55": -0.1258,
+        "60": 0.2833,
+        "65": 0.2873,
+        "70": 0.5224,
+        "75": 0.6627,
+        "80": 0.7341,
+        "85": 0.789,
+        "90": 0.9091
+      },
+      "in_sample_max_6_grid": 0.789,
+      "in_sample_max_8_grid": 0.9091,
+      "mc_p_max_6_grid": 0.00095,
+      "mc_p_max_6_bonf_4": 0.0038,
+      "mc_p_max_6_bonf_16": 0.0152,
+      "mc_p_max_8_grid": 0.0047,
+      "mc_p_max_8_bonf_16": 0.0752,
+      "mc_p_fixed_80": 0.00055,
+      "in_sample_2regime_m80_acc": {
+        "correct": 217,
+        "n": 386,
+        "pct": 56.22,
+        "ci95": [
+          0.512312,
+          0.610815
+        ]
+      },
+      "band_ge_80": {
+        "n_total_clear_phe": 56,
+        "van_minh_tot": 13,
+        "van_minh_n": 17,
+        "van_minh_pct": 76.47,
+        "van_minh_ci95": [
+          0.527382,
+          0.90445
+        ],
+        "van_kia_tot": 14,
+        "van_kia_n": 39,
+        "van_kia_pct": 35.9,
+        "van_kia_ci95": [
+          0.227421,
+          0.515819
+        ],
+        "diff_minh_minus_kia": 0.4057,
+        "fisher_p_two_sided": 0.008297
+      },
+      "group_cv_5fold": {
+        "k_folds": 5,
+        "repeats": 40,
+        "chosen_threshold_counts": {
+          "60": 0,
+          "65": 0,
+          "70": 0,
+          "75": 4,
+          "80": 38,
+          "85": 158
+        },
+        "mean_oof_flip_effect": 0.6948,
+        "oof_flip_effect_p05_p95": [
+          0.6152,
+          0.789
+        ],
+        "mean_oof_acc_2regime_pct": 56.39,
+        "std_oof_acc_2regime_pp": 0.42,
+        "mean_oof_acc_linear_pct": 52.07,
+        "gain_2regime_over_linear_pp": 4.32,
+        "gain_2regime_over_majority_pp": 4.58
+      },
+      "group_cv_10fold": {
+        "k_folds": 10,
+        "repeats": 20,
+        "chosen_threshold_counts": {
+          "60": 0,
+          "65": 0,
+          "70": 0,
+          "75": 0,
+          "80": 29,
+          "85": 171
+        },
+        "mean_oof_flip_effect": 0.6687,
+        "oof_flip_effect_p05_p95": [
+          0.6207,
+          0.7161
+        ],
+        "mean_oof_acc_2regime_pct": 56.26,
+        "std_oof_acc_2regime_pp": 0.4,
+        "mean_oof_acc_linear_pct": 52.07,
+        "gain_2regime_over_linear_pp": 4.18,
+        "gain_2regime_over_majority_pp": 4.44
+      },
+      "group_cv_loco": {
+        "k_folds": 219,
+        "repeats": 1,
+        "chosen_threshold_counts": {
+          "60": 0,
+          "65": 0,
+          "70": 0,
+          "75": 0,
+          "80": 2,
+          "85": 217
+        },
+        "mean_oof_flip_effect": 0.6207,
+        "oof_flip_effect_p05_p95": [
+          0.6207,
+          0.6207
+        ],
+        "mean_oof_acc_2regime_pct": 56.22,
+        "std_oof_acc_2regime_pp": 0.0,
+        "mean_oof_acc_linear_pct": 52.07,
+        "gain_2regime_over_linear_pp": 4.15,
+        "gain_2regime_over_majority_pp": 4.4
+      },
+      "oof_5fold_fixed_perm_test": {
+        "obs_acc_pct": 56.22,
+        "n_perms": 2000,
+        "exceed": 11,
+        "mc_p_value": 0.005997,
+        "p_bonf_4": 0.023988,
+        "p_bonf_16": 0.095952
+      },
+      "cach_dac_biet_engine_subset": {
+        "by_phe": {
+          "n_total_clear_phe": 53,
+          "van_minh_tot": 8,
+          "van_minh_n": 17,
+          "van_minh_pct": 47.06,
+          "van_minh_ci95": [
+            0.261651,
+            0.690368
+          ],
+          "van_kia_tot": 16,
+          "van_kia_n": 36,
+          "van_kia_pct": 44.44,
+          "van_kia_ci95": [
+            0.295413,
+            0.604189
+          ],
+          "diff_minh_minus_kia": 0.0261,
+          "fisher_p_two_sided": 1.0
+        },
+        "van_matches_db_dung": {
+          "tot": 7,
+          "n": 7,
+          "pct": 100.0
+        },
+        "van_opposite_db_dung": {
+          "tot": 23,
+          "n": 57,
+          "pct": 40.35
+        }
+      },
+      "verdict": "GIẢ THUYẾT MỞ (có tín hiệu đảo chiều cấp trong-mẫu ở vùng >=80% nhưng cần kiểm định ngoài mẫu mạnh hơn)"
+    },
+    "H3_dieu_hau_seasonal": {
+      "svh_hanh_dau_match": {
+        "yes_tot": 37,
+        "yes_n": 86,
+        "yes_pct": 43.02,
+        "yes_ci95": [
+          0.330793,
+          0.535638
+        ],
+        "no_tot": 163,
+        "no_n": 300,
+        "no_pct": 54.33,
+        "no_ci95": [
+          0.486774,
+          0.598797
+        ],
+        "diff_yes_minus_no": -0.1131,
+        "fisher_p_two_sided": 0.067571,
+        "mc_p_one_sided_pos": 0.975901,
+        "mc_p_two_sided": 0.067197,
+        "p_bonf_4": 0.268788,
+        "p_bonf_16": 1.0
+      },
+      "cung_thong_top3_match": {
+        "yes_tot": 91,
+        "yes_n": 205,
+        "yes_pct": 44.39,
+        "yes_ci95": [
+          0.377542,
+          0.512327
+        ],
+        "no_tot": 90,
+        "no_n": 148,
+        "no_pct": 60.81,
+        "no_ci95": [
+          0.527678,
+          0.683069
+        ],
+        "diff_yes_minus_no": -0.1642,
+        "fisher_p_two_sided": 0.00255,
+        "mc_p_one_sided_pos": 0.99905,
+        "mc_p_two_sided": 0.00295,
+        "p_bonf_16": 0.0472
+      },
+      "ha_thuy_vs_hoa": {
+        "yes_tot": 11,
+        "yes_n": 36,
+        "yes_pct": 30.56,
+        "yes_ci95": [
+          0.180045,
+          0.468563
+        ],
+        "no_tot": 7,
+        "no_n": 13,
+        "no_pct": 53.85,
+        "no_ci95": [
+          0.291438,
+          0.767939
+        ],
+        "diff_yes_minus_no": -0.2329,
+        "fisher_p_two_sided": 0.183969,
+        "mc_p_one_sided_pos": 0.961902,
+        "mc_p_two_sided": 0.181791,
+        "p_bonf_16": 1.0
+      },
+      "dong_hoa_vs_thuy": {
+        "yes_tot": 8,
+        "yes_n": 26,
+        "yes_pct": 30.77,
+        "yes_ci95": [
+          0.165013,
+          0.499883
+        ],
+        "no_tot": 4,
+        "no_n": 10,
+        "no_pct": 40.0,
+        "no_ci95": [
+          0.16818,
+          0.687326
+        ],
+        "diff_yes_minus_no": -0.0923,
+        "fisher_p_two_sided": 0.700445,
+        "mc_p_one_sided_pos": 0.823559,
+        "mc_p_two_sided": 0.695565,
+        "p_bonf_16": 1.0
+      },
+      "season_combined_favorable_vs_opposite": {
+        "yes_tot": 19,
+        "yes_n": 62,
+        "yes_pct": 30.65,
+        "yes_ci95": [
+          0.205816,
+          0.429672
+        ],
+        "no_tot": 11,
+        "no_n": 23,
+        "no_pct": 47.83,
+        "no_ci95": [
+          0.292372,
+          0.670373
+        ],
+        "diff_yes_minus_no": -0.1718,
+        "fisher_p_two_sided": 0.201129,
+        "mc_p_one_sided_pos": 0.958702,
+        "mc_p_two_sided": 0.19734,
+        "p_bonf_4": 0.78936,
+        "p_bonf_16": 1.0
+      },
+      "spearman_dh_first_weight_vs_good": {
+        "rho": -0.0762,
+        "p": 0.134848
+      },
+      "verdict": "BÁC BỎ"
+    },
+    "H4_chi_interactions_dai_van": {
+      "tests": {
+        "nguyet_lenh_xung": {
+          "all_with_branch": {
+            "yes_tot": 18,
+            "yes_n": 48,
+            "yes_pct": 37.5,
+            "yes_ci95": [
+              0.252153,
+              0.516372
+            ],
+            "no_tot": 168,
+            "no_n": 305,
+            "no_pct": 55.08,
+            "no_ci95": [
+              0.494709,
+              0.605666
+            ],
+            "diff_yes_minus_no": -0.1758,
+            "fisher_p_two_sided": 0.029052,
+            "mc_p_one_sided_pos": 0.9917,
+            "mc_p_two_sided": 0.030248,
+            "p_bonf_8_h4": 0.241984,
+            "p_bonf_16_all": 0.483968
+          },
+          "single_branch_only": {
+            "yes_tot": 6,
+            "yes_n": 33,
+            "yes_pct": 18.18,
+            "yes_ci95": [
+              0.086108,
+              0.343882
+            ],
+            "no_tot": 128,
+            "no_n": 250,
+            "no_pct": 51.2,
+            "no_ci95": [
+              0.450327,
+              0.57331
+            ],
+            "diff_yes_minus_no": -0.3302,
+            "fisher_p_two_sided": 0.000331,
+            "mc_p_one_sided_pos": 0.99995,
+            "mc_p_two_sided": 0.0003
+          }
+        },
+        "nguyet_lenh_hop": {
+          "all_with_branch": {
+            "yes_tot": 31,
+            "yes_n": 44,
+            "yes_pct": 70.45,
+            "yes_ci95": [
+              0.557798,
+              0.818445
+            ],
+            "no_tot": 155,
+            "no_n": 309,
+            "no_pct": 50.16,
+            "no_ci95": [
+              0.446193,
+              0.557004
+            ],
+            "diff_yes_minus_no": 0.2029,
+            "fisher_p_two_sided": 0.014899,
+            "mc_p_one_sided_pos": 0.0078,
+            "mc_p_two_sided": 0.014949,
+            "p_bonf_8_h4": 0.119592,
+            "p_bonf_16_all": 0.239184
+          },
+          "single_branch_only": {
+            "yes_tot": 21,
+            "yes_n": 31,
+            "yes_pct": 67.74,
+            "yes_ci95": [
+              0.50141,
+              0.814306
+            ],
+            "no_tot": 113,
+            "no_n": 252,
+            "no_pct": 44.84,
+            "no_ci95": [
+              0.388241,
+              0.510133
+            ],
+            "diff_yes_minus_no": 0.229,
+            "fisher_p_two_sided": 0.021315,
+            "mc_p_one_sided_pos": 0.012749,
+            "mc_p_two_sided": 0.021449
+          }
+        },
+        "nguyet_lenh_hinh": {
+          "all_with_branch": {
+            "yes_tot": 31,
+            "yes_n": 56,
+            "yes_pct": 55.36,
+            "yes_ci95": [
+              0.424132,
+              0.676133
+            ],
+            "no_tot": 155,
+            "no_n": 297,
+            "no_pct": 52.19,
+            "no_ci95": [
+              0.465159,
+              0.578053
+            ],
+            "diff_yes_minus_no": 0.0317,
+            "fisher_p_two_sided": 0.770673,
+            "mc_p_one_sided_pos": 0.385281,
+            "mc_p_two_sided": 0.769812,
+            "p_bonf_8_h4": 1.0,
+            "p_bonf_16_all": 1.0
+          },
+          "single_branch_only": {
+            "yes_tot": 23,
+            "yes_n": 47,
+            "yes_pct": 48.94,
+            "yes_ci95": [
+              0.352756,
+              0.627575
+            ],
+            "no_tot": 111,
+            "no_n": 236,
+            "no_pct": 47.03,
+            "no_ci95": [
+              0.407645,
+              0.533983
+            ],
+            "diff_yes_minus_no": 0.019,
+            "fisher_p_two_sided": 0.873431,
+            "mc_p_one_sided_pos": 0.476126,
+            "mc_p_two_sided": 0.873156
+          }
+        },
+        "nguyet_lenh_hai": {
+          "all_with_branch": {
+            "yes_tot": 22,
+            "yes_n": 46,
+            "yes_pct": 47.83,
+            "yes_ci95": [
+              0.341247,
+              0.618626
+            ],
+            "no_tot": 164,
+            "no_n": 307,
+            "no_pct": 53.42,
+            "no_ci95": [
+              0.478324,
+              0.589235
+            ],
+            "diff_yes_minus_no": -0.0559,
+            "fisher_p_two_sided": 0.528105,
+            "mc_p_one_sided_pos": 0.80036,
+            "mc_p_two_sided": 0.529374,
+            "p_bonf_8_h4": 1.0,
+            "p_bonf_16_all": 1.0
+          },
+          "single_branch_only": {
+            "yes_tot": 17,
+            "yes_n": 36,
+            "yes_pct": 47.22,
+            "yes_ci95": [
+              0.31986,
+              0.629941
+            ],
+            "no_tot": 117,
+            "no_n": 247,
+            "no_pct": 47.37,
+            "no_ci95": [
+              0.412296,
+              0.535878
+            ],
+            "diff_yes_minus_no": -0.0015,
+            "fisher_p_two_sided": 1.0,
+            "mc_p_one_sided_pos": 0.577071,
+            "mc_p_two_sided": 1.0
+          }
+        },
+        "nhat_chi_xung": {
+          "all_with_branch": {
+            "yes_tot": 19,
+            "yes_n": 44,
+            "yes_pct": 43.18,
+            "yes_ci95": [
+              0.296827,
+              0.577759
+            ],
+            "no_tot": 167,
+            "no_n": 309,
+            "no_pct": 54.05,
+            "no_ci95": [
+              0.48473,
+              0.595183
+            ],
+            "diff_yes_minus_no": -0.1086,
+            "fisher_p_two_sided": 0.198498,
+            "mc_p_one_sided_pos": 0.930803,
+            "mc_p_two_sided": 0.19944,
+            "p_bonf_8_h4": 1.0,
+            "p_bonf_16_all": 1.0
+          },
+          "single_branch_only": {
+            "yes_tot": 11,
+            "yes_n": 32,
+            "yes_pct": 34.38,
+            "yes_ci95": [
+              0.204104,
+              0.516889
+            ],
+            "no_tot": 123,
+            "no_n": 251,
+            "no_pct": 49.0,
+            "no_ci95": [
+              0.428814,
+              0.551566
+            ],
+            "diff_yes_minus_no": -0.1463,
+            "fisher_p_two_sided": 0.135087,
+            "mc_p_one_sided_pos": 0.960502,
+            "mc_p_two_sided": 0.137493
+          }
+        },
+        "nhat_chi_hop": {
+          "all_with_branch": {
+            "yes_tot": 24,
+            "yes_n": 41,
+            "yes_pct": 58.54,
+            "yes_ci95": [
+              0.433671,
+              0.722435
+            ],
+            "no_tot": 162,
+            "no_n": 312,
+            "no_pct": 51.92,
+            "no_ci95": [
+              0.463895,
+              0.574099
+            ],
+            "diff_yes_minus_no": 0.0661,
+            "fisher_p_two_sided": 0.506513,
+            "mc_p_one_sided_pos": 0.260987,
+            "mc_p_two_sided": 0.506425,
+            "p_bonf_8_h4": 1.0,
+            "p_bonf_16_all": 1.0
+          },
+          "single_branch_only": {
+            "yes_tot": 15,
+            "yes_n": 27,
+            "yes_pct": 55.56,
+            "yes_ci95": [
+              0.37313,
+              0.724141
+            ],
+            "no_tot": 119,
+            "no_n": 256,
+            "no_pct": 46.48,
+            "no_ci95": [
+              0.404717,
+              0.52601
+            ],
+            "diff_yes_minus_no": 0.0907,
+            "fisher_p_two_sided": 0.420802,
+            "mc_p_one_sided_pos": 0.239888,
+            "mc_p_two_sided": 0.416229
+          }
+        },
+        "nhat_chi_hinh": {
+          "all_with_branch": {
+            "yes_tot": 33,
+            "yes_n": 50,
+            "yes_pct": 66.0,
+            "yes_ci95": [
+              0.521538,
+              0.775631
+            ],
+            "no_tot": 153,
+            "no_n": 303,
+            "no_pct": 50.5,
+            "no_ci95": [
+              0.448946,
+              0.560831
+            ],
+            "diff_yes_minus_no": 0.155,
+            "fisher_p_two_sided": 0.047278,
+            "mc_p_one_sided_pos": 0.031198,
+            "mc_p_two_sided": 0.050397,
+            "p_bonf_8_h4": 0.403176,
+            "p_bonf_16_all": 0.806352
+          },
+          "single_branch_only": {
+            "yes_tot": 20,
+            "yes_n": 35,
+            "yes_pct": 57.14,
+            "yes_ci95": [
+              0.408574,
+              0.720154
+            ],
+            "no_tot": 114,
+            "no_n": 248,
+            "no_pct": 45.97,
+            "no_ci95": [
+              0.398738,
+              0.521847
+            ],
+            "diff_yes_minus_no": 0.1118,
+            "fisher_p_two_sided": 0.277945,
+            "mc_p_one_sided_pos": 0.139893,
+            "mc_p_two_sided": 0.276286
+          }
+        },
+        "nhat_chi_hai": {
+          "all_with_branch": {
+            "yes_tot": 23,
+            "yes_n": 31,
+            "yes_pct": 74.19,
+            "yes_ci95": [
+              0.567539,
+              0.862983
+            ],
+            "no_tot": 163,
+            "no_n": 322,
+            "no_pct": 50.62,
+            "no_ci95": [
+              0.451853,
+              0.560423
+            ],
+            "diff_yes_minus_no": 0.2357,
+            "fisher_p_two_sided": 0.01391,
+            "mc_p_one_sided_pos": 0.00935,
+            "mc_p_two_sided": 0.014349,
+            "p_bonf_8_h4": 0.114792,
+            "p_bonf_16_all": 0.229584
+          },
+          "single_branch_only": {
+            "yes_tot": 15,
+            "yes_n": 22,
+            "yes_pct": 68.18,
+            "yes_ci95": [
+              0.473186,
+              0.836394
+            ],
+            "no_tot": 119,
+            "no_n": 261,
+            "no_pct": 45.59,
+            "no_ci95": [
+              0.396591,
+              0.516565
+            ],
+            "diff_yes_minus_no": 0.2259,
+            "fisher_p_two_sided": 0.047194,
+            "mc_p_one_sided_pos": 0.034248,
+            "mc_p_two_sided": 0.046998
+          }
+        }
+      },
+      "any_xung_hinh_hai": {
+        "yes_tot": 102,
+        "yes_n": 195,
+        "yes_pct": 52.31,
+        "yes_ci95": [
+          0.453207,
+          0.592055
+        ],
+        "no_tot": 84,
+        "no_n": 158,
+        "no_pct": 53.16,
+        "no_ci95": [
+          0.454013,
+          0.607776
+        ],
+        "diff_yes_minus_no": -0.0086,
+        "fisher_p_two_sided": 0.914783,
+        "mc_p_one_sided_pos": 0.613419,
+        "mc_p_two_sided": 0.910304,
+        "p_bonf_4": 1.0
+      },
+      "any_luc_hop": {
+        "yes_tot": 47,
+        "yes_n": 76,
+        "yes_pct": 61.84,
+        "yes_ci95": [
+          0.506018,
+          0.719429
+        ],
+        "no_tot": 139,
+        "no_n": 277,
+        "no_pct": 50.18,
+        "no_ci95": [
+          0.443303,
+          0.560257
+        ],
+        "diff_yes_minus_no": 0.1166,
+        "fisher_p_two_sided": 0.091437,
+        "mc_p_one_sided_pos": 0.044298,
+        "mc_p_two_sided": 0.089296,
+        "p_bonf_4": 0.357184
+      },
+      "confounder_check_xung_month_rate": {
+        "in_van_phe_minh_pct": 15.07,
+        "in_van_phe_kia_pct": 11.89
+      },
+      "min_raw_p_across_8": 0.014349,
+      "min_bonf_8_across_8": 0.114792,
+      "verdict": "BÁC BỎ"
+    }
+  }
+}

@@ -1,0 +1,662 @@
+{
+  "metadata": {
+    "project": "yi-bat-tu",
+    "report": "02-DO-MONG-MANH-BARNUM-THOI-GIAN-VA-KIEM-MU-LICH-SU.md",
+    "date": "2026-12-28",
+    "seed": 20261229,
+    "mc_perms": 20000,
+    "ephemeris": "JPL DE440s (1900-2050) + sxtwl (trước 1850, đối chiếu Đợt 1 lệch max 58,55s)",
+    "runtime_sec": 156.03
+  },
+  "tn4_input_fragility_and_forensics": {
+    "tn4a_vn_vs_cn_timezone": {
+      "window": "1900-2050",
+      "n_utc_grid_points": 1323648,
+      "same_physical_utc": {
+        "year_pillar_diff_pct": 0.0,
+        "month_pillar_diff_pct": 0.0,
+        "day_pillar_diff_pct": 4.1667,
+        "hour_pillar_diff_pct": 50.0,
+        "any_pillar_diff_pct": 50.0
+      },
+      "same_paper_string_vn_vs_cn": {
+        "year_pillar_diff_pct": 0.0114,
+        "month_pillar_diff_pct": 0.1369,
+        "day_pillar_diff_pct": 0.0,
+        "hour_pillar_diff_pct": 0.0
+      },
+      "core_impact_sample_4k": {
+        "n": 4000,
+        "vuong_nhuoc_flip_pct": 8.8,
+        "cach_cuc_diff_pct": 8.88,
+        "dung_than_phu_uc_diff_pct": 19.57
+      }
+    },
+    "tn4b_vn_dst_and_true_solar_time": {
+      "era_1943_1975": {
+        "window": "1943-1975",
+        "provinces": {
+          "ha_noi": {
+            "lon_e": 105.85,
+            "mien": "bac",
+            "n": 12000,
+            "hour_flip_pct": 19.46,
+            "day_flip_pct": 1.57,
+            "month_flip_pct": 0.03,
+            "any_pillar_flip_pct": 19.47
+          },
+          "dien_bien": {
+            "lon_e": 103.02,
+            "mien": "bac",
+            "n": 12000,
+            "hour_flip_pct": 23.57,
+            "day_flip_pct": 1.91,
+            "month_flip_pct": 0.03,
+            "any_pillar_flip_pct": 23.58
+          },
+          "da_nang": {
+            "lon_e": 108.22,
+            "mien": "nam",
+            "n": 12000,
+            "hour_flip_pct": 34.82,
+            "day_flip_pct": 2.88,
+            "month_flip_pct": 0.12,
+            "any_pillar_flip_pct": 34.87
+          },
+          "tphcm": {
+            "lon_e": 106.7,
+            "mien": "nam",
+            "n": 12000,
+            "hour_flip_pct": 38.23,
+            "day_flip_pct": 3.16,
+            "month_flip_pct": 0.12,
+            "any_pillar_flip_pct": 38.27
+          }
+        },
+        "tphcm_core_impact": {
+          "n": 1500,
+          "vuong_nhuoc_flip_pct": 7.47,
+          "dung_than_flip_pct": 16.8
+        }
+      },
+      "era_1976_2025": {
+        "window": "1976-2025",
+        "provinces": {
+          "ha_noi": {
+            "lon_e": 105.85,
+            "mien": "bac",
+            "n": 12000,
+            "hour_flip_pct": 6.49,
+            "day_flip_pct": 0.5,
+            "month_flip_pct": 0.0,
+            "any_pillar_flip_pct": 6.49
+          },
+          "dien_bien": {
+            "lon_e": 103.02,
+            "mien": "bac",
+            "n": 12000,
+            "hour_flip_pct": 8.88,
+            "day_flip_pct": 0.8,
+            "month_flip_pct": 0.0,
+            "any_pillar_flip_pct": 8.88
+          },
+          "da_nang": {
+            "lon_e": 108.22,
+            "mien": "nam",
+            "n": 12000,
+            "hour_flip_pct": 10.76,
+            "day_flip_pct": 0.91,
+            "month_flip_pct": 0.0,
+            "any_pillar_flip_pct": 10.76
+          },
+          "tphcm": {
+            "lon_e": 106.7,
+            "mien": "nam",
+            "n": 12000,
+            "hour_flip_pct": 7.17,
+            "day_flip_pct": 0.57,
+            "month_flip_pct": 0.0,
+            "any_pillar_flip_pct": 7.17
+          }
+        }
+      }
+    },
+    "tn4c_silent_collapse_and_starting_age": {
+      "n_charts": 1200,
+      "shift_plus_2h": {
+        "day_pillar_flip_pct": 9.75,
+        "vuong_nhuoc_flip_pct": 21.83,
+        "cach_cuc_diff_pct": 19.67,
+        "dung_than_diff_pct": 49.0,
+        "starting_age_diff_pct": 2.75,
+        "dai_van_age35_diff_pct": 0.17,
+        "mean_jaccard_than_sat": 0.6526,
+        "mean_jaccard_so_doi_song": 0.5013,
+        "wrong_chart_mean_so_doi_song_clauses": 28.61,
+        "wrong_chart_mean_than_sat": 11.38
+      },
+      "starting_age_two_methods": {
+        "svh_55_labeled": {
+          "so_la": 55,
+          "tron_gio_trung": 37,
+          "hai_dau_trung": 48,
+          "khac_nhau": 19,
+          "khac_nhau_sach_theo_tron_gio": 4,
+          "khac_nhau_sach_theo_hai_dau": 15
+        },
+        "svh_tron_gio_pct": 67.27,
+        "svh_hai_dau_pct": 87.27,
+        "diff_1yr_on_1200_real_charts_pct": 30.92
+      }
+    },
+    "tn4d_trich_thien_tuy_date_inversion_forensics": {
+      "window_1735_1835": {
+        "window": "1735-1835",
+        "n_days": 36889,
+        "n_unique_3pillar_ymd": 29060,
+        "dup_3pillar_ymd_ge2": 7829,
+        "dup_3pillar_ymd_pct": 26.94,
+        "ttt_219_date_hits_hist": {
+          "0": 44,
+          "1": 103,
+          "2": 72,
+          "3": 0,
+          "4_plus": 0
+        },
+        "ttt_219_multi_hit_pct": 32.88,
+        "ttt_86_date_hits_hist": {
+          "0": 20,
+          "1": 45,
+          "2": 21,
+          "3": 0,
+          "4_plus": 0
+        },
+        "ttt_86_multi_hit_pct": 24.42
+      },
+      "window_1725_1935": {
+        "window": "1725-1935",
+        "n_days": 77065,
+        "n_unique_3pillar_ymd": 42990,
+        "dup_3pillar_ymd_ge2": 32499,
+        "dup_3pillar_ymd_pct": 75.6,
+        "ttt_219_date_hits_hist": {
+          "0": 1,
+          "1": 51,
+          "2": 159,
+          "3": 8,
+          "4_plus": 0
+        },
+        "ttt_219_multi_hit_pct": 76.26,
+        "ttt_86_date_hits_hist": {
+          "0": 0,
+          "1": 26,
+          "2": 60,
+          "3": 0,
+          "4_plus": 0
+        },
+        "ttt_86_multi_hit_pct": 69.77
+      }
+    }
+  },
+  "tn5_barnum_and_svd": {
+    "tn5a_static_barnum_so_doi_song": {
+      "n_charts": 1200,
+      "mean_clauses_chinh": 23.67,
+      "mean_clauses_rong_gt35pct": 5.01,
+      "mean_clauses_total": 28.68,
+      "doc_hai_triggered_pct": 37.75,
+      "mean_extra_clauses_from_doc_hai": 0.89,
+      "dual_valence_global_pct": 100.0,
+      "dual_valence_by_muc_pct": {
+        "hon_nhan": {
+          "charts_with_any_pct": 99.58,
+          "charts_with_both_khen_and_dan_pct": 68.92
+        },
+        "tai_van": {
+          "charts_with_any_pct": 100.0,
+          "charts_with_both_khen_and_dan_pct": 46.5
+        },
+        "quan_van": {
+          "charts_with_any_pct": 55.67,
+          "charts_with_both_khen_and_dan_pct": 6.08
+        },
+        "tinh_cach": {
+          "charts_with_any_pct": 100.0,
+          "charts_with_both_khen_and_dan_pct": 0.0
+        },
+        "benh_tat": {
+          "charts_with_any_pct": 66.67,
+          "charts_with_both_khen_and_dan_pct": 17.92
+        }
+      }
+    },
+    "tn5b_temporal_barnum_120k": {
+      "n_people": 2000,
+      "age_range": "15-74 (60 năm/người)",
+      "total_person_years": 120000,
+      "total_decades": 12000,
+      "verdict_pct": {
+        "thuận": 28.12,
+        "thuận nhẹ": 19.85,
+        "thử thách": 27.98,
+        "hỗn tạp": 8.05,
+        "trung tính": 15.99
+      },
+      "any_nam_han_pct": 48.78,
+      "nam_han_by_code_pct": {
+        "dung_bi_khac": 12.72,
+        "tue_van_cung_gap": 1.68,
+        "van_xung_de_cuong": 4.86,
+        "thien_khac_dia_xung": 3.33,
+        "ban_menh": 8.33,
+        "ngay_xung_khac_nam": 3.33,
+        "giao_van": 20.0,
+        "nhap_mo": 8.33,
+        "phan_phuc_ngam": 5.0
+      },
+      "any_xung_hinh_hai_pct": 67.82,
+      "any_hop_pct": 57.4,
+      "any_bad_warning_pct": 86.23,
+      "any_good_signal_pct": 81.03,
+      "double_signal_year_pct": 68.5,
+      "decade_with_nam_han_pct": 100.0,
+      "decade_with_thu_thach_pct": 98.43,
+      "decade_with_double_signal_pct": 100.0,
+      "doc_hai_person_years": 39420,
+      "doc_hai_verdict_diff_pct": 85.45,
+      "doc_hai_flip_thuan_vs_thu_thach_pct": 25.83
+    },
+    "tn5c_svd_dieu_hau_and_dao_tang_1445": {
+      "dieu_hau_12x5_svd": {
+        "variance_explained_pct": [
+          70.56,
+          20.35,
+          7.02,
+          2.06,
+          0.0
+        ],
+        "rank1_pct": 70.56,
+        "rank2_pct": 90.92,
+        "mc_perms": 20000,
+        "rank1_mc_p": 0.029149,
+        "rank2_mc_p": 0.016099,
+        "v1_loadings": {
+          "kim": -0.1854,
+          "mộc": 0.0689,
+          "thủy": -0.7102,
+          "hỏa": 0.653,
+          "thổ": 0.1736
+        },
+        "v2_loadings": {
+          "kim": 0.0451,
+          "mộc": 0.8278,
+          "thủy": -0.3479,
+          "hỏa": -0.4267,
+          "thổ": -0.0982
+        }
+      },
+      "svh_vs_cung_thong_101_svd": {
+        "n_cells": 101,
+        "svh_var_pct": [
+          39.64,
+          29.95,
+          20.5,
+          9.9,
+          0.0
+        ],
+        "cung_thong_var_pct": [
+          34.53,
+          28.74,
+          20.63,
+          16.1,
+          0.0
+        ],
+        "abs_cos_v1": 0.6314,
+        "abs_cos_v2": 0.681
+      },
+      "dao_tang_1445_bat_tu_terms": {
+        "file_chars": 163423,
+        "term_counts": {
+          "八字": 2,
+          "四柱": 0,
+          "日主": 3,
+          "日干": 0,
+          "月令": 0,
+          "用神": 1,
+          "格局": 9,
+          "正官": 0,
+          "七殺": 1,
+          "偏官": 0,
+          "正財": 0,
+          "偏財": 0,
+          "印綬": 1,
+          "食神": 0,
+          "傷官": 0,
+          "羊刃": 1,
+          "建祿": 0,
+          "調候": 0,
+          "大運": 1,
+          "流年": 17
+        },
+        "nonzero_terms": 9,
+        "total_occurrences": 36
+      }
+    }
+  },
+  "tn6_open_hypotheses_falsification": {
+    "bonferroni_m": 6,
+    "bonferroni_alpha": 0.001667,
+    "H2_cross_author_transfer": {
+      "svh_61": {
+        "dataset": "Thiệu Vĩ Hoa 61 lá",
+        "n": 61,
+        "R0_phu_uc_hit": 28,
+        "R0_pct": 45.9,
+        "R1_plus_dac_biet_hit": 25,
+        "R1_pct": 40.98,
+        "R2_flip85_hit": 26,
+        "R2_pct": 42.62,
+        "ge80_thuan_the": "4/7",
+        "ge85_thuan_the": "3/6",
+        "R2_minus_R0_sign_perm": {
+          "n": 61,
+          "mean_delta": -0.03279,
+          "std_delta": 0.25607,
+          "n_positive": 1,
+          "n_negative": 3,
+          "n_zero": 57,
+          "mc_p_one_sided_pos": 0.935903,
+          "mc_p_two_sided": 0.629069
+        }
+      },
+      "ttt_86": {
+        "dataset": "Trích Thiên Tủy 86 lá",
+        "n": 86,
+        "R0_phu_uc_hit": 33,
+        "R0_pct": 38.37,
+        "R1_plus_dac_biet_hit": 33,
+        "R1_pct": 38.37,
+        "R2_flip85_hit": 31,
+        "R2_pct": 36.05,
+        "ge80_thuan_the": "3/4",
+        "ge85_thuan_the": "2/3",
+        "R2_minus_R0_sign_perm": {
+          "n": 86,
+          "mean_delta": -0.02326,
+          "std_delta": 0.1516,
+          "n_positive": 0,
+          "n_negative": 2,
+          "n_zero": 84,
+          "mc_p_one_sided_pos": 1.0,
+          "mc_p_two_sided": 0.500975
+        }
+      },
+      "loco_logistic_386": {
+        "n_comments": 386,
+        "n_charts": 219,
+        "oof_auroc": 0.541,
+        "n_perms": 1000,
+        "mc_p_one_sided_pos": 0.048951,
+        "p_bonf_6": 0.293706,
+        "verdict": "BÁC BỎ"
+      },
+      "svh61_p_bonf_6": 1.0,
+      "ttt86_p_bonf_6": 1.0
+    },
+    "H4_confounder_dissection": {
+      "nguyet_lenh_xung_single_branch": {
+        "n_subset": 283,
+        "yes": "6/33 (18.18%)",
+        "no": "128/250 (51.2%)",
+        "stratified_obs_minus_exp": -9.794,
+        "adjusted_odds_ratio": 0.24,
+        "mc_p_two_sided": 0.00025,
+        "mc_p_one_sided_neg": 0.0001,
+        "mc_p_one_sided_pos": 1.0,
+        "p_bonf_6": 0.0015,
+        "verdict": "ỦNG HỘ"
+      },
+      "nguyet_lenh_xung_all_353": {
+        "n_subset": 353,
+        "yes": "18/48 (37.5%)",
+        "no": "168/305 (55.08%)",
+        "stratified_obs_minus_exp": -7.075,
+        "adjusted_odds_ratio": 0.518,
+        "mc_p_two_sided": 0.026499,
+        "mc_p_one_sided_neg": 0.018199,
+        "mc_p_one_sided_pos": 0.99215
+      },
+      "nguyet_lenh_hop_single_branch": {
+        "n_subset": 283,
+        "yes": "21/31 (67.74%)",
+        "no": "113/252 (44.84%)",
+        "stratified_obs_minus_exp": 6.958,
+        "adjusted_odds_ratio": 2.385,
+        "mc_p_two_sided": 0.010149,
+        "mc_p_one_sided_neg": 0.998,
+        "mc_p_one_sided_pos": 0.0058
+      },
+      "nhat_chi_hai_all_353": {
+        "n_subset": 353,
+        "yes": "23/31 (74.19%)",
+        "no": "163/322 (50.62%)",
+        "stratified_obs_minus_exp": 6.051,
+        "adjusted_odds_ratio": 2.493,
+        "mc_p_two_sided": 0.022899,
+        "mc_p_one_sided_neg": 0.9951,
+        "mc_p_one_sided_pos": 0.016399
+      }
+    },
+    "H1_routing_12path_audit": {
+      "all_386": {
+        "n": 386,
+        "n_tong_triggered": 38,
+        "accuracy_pct": 54.15,
+        "auroc": 0.5664,
+        "mc_p_one_sided_pos": 0.035548,
+        "p_bonf_6": 0.213288,
+        "verdict": "BÁC BỎ"
+      },
+      "weak_region_lt_40": {
+        "n": 120,
+        "accuracy_pct": 43.33,
+        "auroc": 0.3586,
+        "mc_p_one_sided_pos": 0.966152,
+        "p_bonf_6": 1.0,
+        "verdict": "BÁC BỎ"
+      }
+    },
+    "H3_clean_non_extreme_dieu_hau": {
+      "n_clean": 277,
+      "match_yes": "34/62 (54.84%)",
+      "match_no": "118/215 (54.88%)",
+      "diff_yes_minus_no": -0.0005,
+      "mc_p_one_sided_pos": 0.566222,
+      "mc_p_two_sided": 1.0,
+      "p_bonf_6": 1.0,
+      "verdict": "BÁC BỎ"
+    }
+  },
+  "tn7_historical_blind_w2_07": {
+    "cohort_summary": {
+      "n_total": 40,
+      "n_van_nghe": 20,
+      "n_quan_chinh_khoa": 20,
+      "n_with_recorded_hour": 31,
+      "birth_year_range": "1749-1920",
+      "max_death_year": 2014,
+      "bonferroni_m": 6,
+      "bonferroni_alpha": 0.001667,
+      "n_passed_bonf_001": 0
+    },
+    "tests_6": {
+      "T1_within_person_verdict_40_12h": {
+        "n": 40,
+        "mean_delta": -0.21563,
+        "std_delta": 0.75879,
+        "n_positive": 13,
+        "n_negative": 20,
+        "n_zero": 7,
+        "mc_p_one_sided_pos": 0.959652,
+        "mc_p_two_sided": 0.084146,
+        "p_bonf_6": 1.0
+      },
+      "T2_within_person_nam_han_40_12h": {
+        "n": 40,
+        "mean_delta": -0.25,
+        "std_delta": 1.39111,
+        "n_positive": 12,
+        "n_negative": 21,
+        "n_zero": 7,
+        "mc_p_one_sided_pos": 0.871106,
+        "mc_p_two_sided": 0.262537,
+        "p_bonf_6": 1.0
+      },
+      "T3_recorded_hour_verdict": {
+        "n": 31,
+        "mean_delta": -0.32258,
+        "std_delta": 1.15144,
+        "n_positive": 9,
+        "n_negative": 14,
+        "n_zero": 8,
+        "mc_p_one_sided_pos": 0.945103,
+        "mc_p_two_sided": 0.143543,
+        "n_recorded_hour": 31,
+        "p_bonf_6": 1.0
+      },
+      "T4_cross_person_chart_swap_40": {
+        "obs_mean_diag": -0.21563,
+        "perm_mean": -0.00644,
+        "perm_std": 0.11977,
+        "mc_p_one_sided_pos": 0.960902,
+        "p_bonf_6": 1.0
+      },
+      "T5a_career_hoa_moc_phu_uc": {
+        "van_nghe_mean_hm_pct": 40.0,
+        "quan_chinh_khoa_mean_hm_pct": 51.67,
+        "diff_pp": -11.67,
+        "mc_p_one_sided_pos": 0.870906,
+        "p_bonf_6": 1.0
+      },
+      "T5b_career_hoa_moc_dieu_hau": {
+        "van_nghe_mean_hm_pct": 45.0,
+        "quan_chinh_khoa_mean_hm_pct": 35.0,
+        "diff_pp": 10.0,
+        "mc_p_one_sided_pos": 0.362382,
+        "p_bonf_6": 1.0
+      }
+    },
+    "recorded_hour_nam_han_extra": {
+      "n": 31,
+      "mean_delta": -0.09677,
+      "std_delta": 1.44579,
+      "n_positive": 8,
+      "n_negative": 10,
+      "n_zero": 13,
+      "mc_p_one_sided_pos": 0.692965,
+      "mc_p_two_sided": 0.80356
+    },
+    "historical_twins_1809_02_12": {
+      "figures": [
+        "Abraham Lincoln (peak 1860, adverse 1832)",
+        "Charles Darwin (peak 1859, adverse 1851)"
+      ],
+      "shared_3_pillars_ymd": "Kỷ Tỵ | Bính Dần | Kỷ Mùi",
+      "distinct_dung_than_across_12h": [
+        "kim",
+        "mộc"
+      ],
+      "distinct_cach_cuc_across_12h": [
+        "Chính Quan cách (正官格)",
+        "Chính Ấn cách (正印格)"
+      ],
+      "n_hours_vuong": 12,
+      "by_hour": [
+        {
+          "hour_branch": "Tý",
+          "vuong": true,
+          "phe_minh_pct": 57.3,
+          "cach_cuc": "Chính Quan cách (正官格)",
+          "dung_than": "mộc"
+        },
+        {
+          "hour_branch": "Sửu",
+          "vuong": true,
+          "phe_minh_pct": 69.9,
+          "cach_cuc": "Chính Ấn cách (正印格)",
+          "dung_than": "mộc"
+        },
+        {
+          "hour_branch": "Dần",
+          "vuong": true,
+          "phe_minh_pct": 78.3,
+          "cach_cuc": "Chính Ấn cách (正印格)",
+          "dung_than": "kim"
+        },
+        {
+          "hour_branch": "Mão",
+          "vuong": true,
+          "phe_minh_pct": 73.1,
+          "cach_cuc": "Chính Ấn cách (正印格)",
+          "dung_than": "kim"
+        },
+        {
+          "hour_branch": "Thìn",
+          "vuong": true,
+          "phe_minh_pct": 80.8,
+          "cach_cuc": "Chính Ấn cách (正印格)",
+          "dung_than": "mộc"
+        },
+        {
+          "hour_branch": "Tỵ",
+          "vuong": true,
+          "phe_minh_pct": 82.4,
+          "cach_cuc": "Chính Ấn cách (正印格)",
+          "dung_than": "mộc"
+        },
+        {
+          "hour_branch": "Ngọ",
+          "vuong": true,
+          "phe_minh_pct": 84.0,
+          "cach_cuc": "Chính Ấn cách (正印格)",
+          "dung_than": "kim"
+        },
+        {
+          "hour_branch": "Mùi",
+          "vuong": true,
+          "phe_minh_pct": 72.3,
+          "cach_cuc": "Chính Ấn cách (正印格)",
+          "dung_than": "mộc"
+        },
+        {
+          "hour_branch": "Thân",
+          "vuong": true,
+          "phe_minh_pct": 66.2,
+          "cach_cuc": "Chính Ấn cách (正印格)",
+          "dung_than": "mộc"
+        },
+        {
+          "hour_branch": "Dậu",
+          "vuong": true,
+          "phe_minh_pct": 62.6,
+          "cach_cuc": "Chính Ấn cách (正印格)",
+          "dung_than": "mộc"
+        },
+        {
+          "hour_branch": "Tuất",
+          "vuong": true,
+          "phe_minh_pct": 81.1,
+          "cach_cuc": "Chính Quan cách (正官格)",
+          "dung_than": "mộc"
+        },
+        {
+          "hour_branch": "Hợi",
+          "vuong": true,
+          "phe_minh_pct": 56.9,
+          "cach_cuc": "Chính Ấn cách (正印格)",
+          "dung_than": "mộc"
+        }
+      ]
+    }
+  }
+}
