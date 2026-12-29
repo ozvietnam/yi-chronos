@@ -17,7 +17,7 @@ from __future__ import annotations
 import math
 import re
 from collections import Counter
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from .cast import cast_bat_tu
@@ -86,6 +86,17 @@ def _pillar_nap_am(pillar: dict) -> str:
     return NAP_AM_MAP.get((pillar["stem"], pillar["branch"]), "unknown")
 
 
+def _clock_to_aware(dt_iso: str, tz_str: str) -> datetime:
+    """Quy đổi giờ đồng hồ sang `datetime` có múi giờ khớp tuyệt đối `doi_gio.gio_chuan` (ADR-0040)."""
+    from core import doi_gio
+
+    adj = doi_gio.gio_chuan(dt_iso, tz_str)
+    dt = datetime.fromisoformat(adj.replace("Z", "+00:00"))
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=ZoneInfo(doi_gio.mui_dung(dt, tz_str)))
+    return dt
+
+
 def danh_gia_khong_gio_sinh(
     birth_date_iso: str,
     *,
@@ -97,15 +108,16 @@ def danh_gia_khong_gio_sinh(
     """Quét 12 canh giờ (`Tý..Hợi`) để rút Lõi Bất Biến & phân bố độ bất định."""
     if gender not in ("nam", "nữ"):
         raise ValueError("gender must be 'nam' or 'nữ'")
-    from core import doi_gio
-
     day_str = birth_date_iso.strip()
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day_str):
         raise ValueError(f"birth_date_iso phải dạng YYYY-MM-DD, nhận: {birth_date_iso!r}")
-    noon_dt = datetime.fromisoformat(f"{day_str}T12:00:00")
+    parsed_day = date.fromisoformat(day_str)
+    if parsed_day.year < 2 or parsed_day.year > 9998:
+        raise ValueError(f"Năm sinh ngoài phạm vi hỗ trợ (0002–9998): {parsed_day.year}")
     try:
-        tz_obj = ZoneInfo(doi_gio.mui_dung(noon_dt, timezone))
-    except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
+        day_start = _clock_to_aware(f"{day_str}T00:00:00", timezone)
+        day_end = _clock_to_aware(f"{day_str}T23:59:59", timezone) + timedelta(seconds=1)
+    except (ZoneInfoNotFoundError, ValueError, KeyError, OverflowError) as exc:
         raise ValueError(f"Múi giờ không hợp lệ: {timezone!r}") from exc
 
     slots = list(CANH_GIO_12)
@@ -217,17 +229,20 @@ def danh_gia_khong_gio_sinh(
     month_unique = sorted(set(month_vals))
     day_unique = sorted(set(day_vals))
 
-    # Kiểm chính xác trọn ngày [00:00:00, 23:59:59] theo múi giờ sinh để không sót tiết khí giao sát biên 00:00–00:30 / 22:00–24:00.
+    # Kiểm chính xác trọn ngày [00:00:00, 24:00:00) qua cùng cửa `doi_gio.gio_chuan` với `cast_bat_tu`.
     from core.tiet_khi import LAP_XUAN, tiet_khi_trong_nam
-    birth_year_int = int(day_str[:4])
+    birth_year_int = parsed_day.year
     exact_jie_transition_in_day = False
     exact_lap_xuan_in_day = False
-    for yr_check in (birth_year_int - 1, birth_year_int, birth_year_int + 1):
-        for so_tiet, dt_tiet in tiet_khi_trong_nam(yr_check):
-            if so_tiet % 2 == 1 and dt_tiet.astimezone(tz_obj).date().isoformat() == day_str:
-                exact_jie_transition_in_day = True
-                if so_tiet == LAP_XUAN:
-                    exact_lap_xuan_in_day = True
+    try:
+        for yr_check in (birth_year_int - 1, birth_year_int, birth_year_int + 1):
+            for so_tiet, dt_tiet in tiet_khi_trong_nam(yr_check):
+                if so_tiet % 2 == 1 and day_start <= dt_tiet < day_end:
+                    exact_jie_transition_in_day = True
+                    if so_tiet == LAP_XUAN:
+                        exact_lap_xuan_in_day = True
+    except (ValueError, OverflowError) as exc:
+        raise ValueError(f"Không thể tính tiết khí cho ngày {day_str!r}: {exc}") from exc
 
     result = {
         "birth_date": day_str,

@@ -358,19 +358,31 @@ def test_api_khong_gio_sinh_endpoint_and_validation():
     assert "ha_lac_distribution" in body
     assert "12:00 Ngọ" in body["naive_noon_warning"]
 
-    # Giai đoạn 1943–1975: Etc/GMT-7 (Hà Nội) ngày 1960-06-05 (Mang Chủng 23:48+07:00) phải bắt đúng giao tiết khí.
-    res_1960 = client.post(
-        "/api/bat-tu/khong-gio-sinh",
-        json={"birth_date": "1960-06-05", "gender": "nữ", "timezone": "Etc/GMT-7", "include_ha_lac": False},
-    )
-    assert res_1960.status_code == 200, res_1960.text
-    assert res_1960.json()["invariant_pillars"]["month"]["exact_jie_transition_in_day"] is True
-    assert res_1960.json()["invariant_pillars"]["month"]["is_invariant"] is False
+    # Giai đoạn 1943–1975: đồng bộ tuyệt đối `doi_gio.gio_chuan` cho cả Asia/Ho_Chi_Minh, Etc/GMT-7 và Etc/GMT-8.
+    # Mang Chủng 1960 rơi 1960-06-05T23:48+07:00 (= 1960-06-06T00:48+08:00).
+    for tz, d_jie, d_clean in (
+        ("Asia/Ho_Chi_Minh", "1960-06-05", "1960-06-06"),
+        ("Etc/GMT-7", "1960-06-05", "1960-06-06"),
+        ("Etc/GMT-8", "1960-06-06", "1960-06-05"),
+    ):
+        r_jie = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": d_jie, "gender": "nữ", "timezone": tz, "include_ha_lac": False})
+        assert r_jie.status_code == 200, r_jie.text
+        assert r_jie.json()["invariant_pillars"]["month"]["exact_jie_transition_in_day"] is True, (tz, d_jie)
+        assert r_jie.json()["invariant_pillars"]["month"]["is_invariant"] is False, (tz, d_jie)
+
+        r_clean = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": d_clean, "gender": "nữ", "timezone": tz, "include_ha_lac": False})
+        assert r_clean.status_code == 200, r_clean.text
+        assert r_clean.json()["invariant_pillars"]["month"]["exact_jie_transition_in_day"] is False, (tz, d_clean)
+        assert r_clean.json()["invariant_pillars"]["month"]["is_invariant"] is True, (tz, d_clean)
 
     bad = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "1990/03/14", "gender": "nam"})
     assert bad.status_code == 400
     bad_trail = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "1990-03-14abc", "gender": "nam"})
     assert bad_trail.status_code == 400
+    bad_year_low = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "0001-01-01", "gender": "nam"})
+    assert bad_year_low.status_code == 400
+    bad_year_high = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "9999-12-31", "gender": "nam"})
+    assert bad_year_high.status_code == 400
     bad_tz = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "1990-03-14", "gender": "nam", "timezone": "Mars/Olympus"})
     assert bad_tz.status_code == 400
 

@@ -2510,7 +2510,7 @@ def bat_tu_khong_gio_sinh(request: BatTuKhongGioSinhRequest) -> dict[str, object
             include_late_ty_2330=request.include_late_ty_2330,
             include_ha_lac=request.include_ha_lac,
         )
-    except ValueError as exc:
+    except (ValueError, OverflowError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 

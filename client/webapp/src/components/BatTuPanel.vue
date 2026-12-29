@@ -45,6 +45,10 @@ function onNoHourDate(isoDate) {
   if (/^\d{4}-\d{2}-\d{2}$/.test(isoDate || "")) noHourDate.value = isoDate;
 }
 
+function onNoHourModelUpdate(v) {
+  if (/^\d{4}-\d{2}-\d{2}/.test(v || "")) noHourDate.value = v.slice(0, 10);
+}
+
 async function runNoHourScan() {
   const day = (noHourDate.value || "").slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) {
@@ -1830,9 +1834,10 @@ function formatSolarDateTime(iso) {
         </p>
         <div class="nh-controls">
           <ONgaySinh
-            v-model="noHourDate"
+            :modelValue="noHourDate"
             :allowUnknownHour="true"
             :birthHourUnknown="noHourUnknown"
+            @update:modelValue="onNoHourModelUpdate"
             @update:birthHourUnknown="noHourUnknown = $event"
             @ngay="onNoHourDate"
           />

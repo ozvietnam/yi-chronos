@@ -353,4 +353,19 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(box.textContent).toContain("12:00 Ngọ");
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
+
+  it("bỏ tick Không rõ giờ sinh trước khi chọn giờ không xóa mất ngày đã nhập", async () => {
+    await bam('[data-test="btn-khong-ro-gio"]');
+    const cb = host.querySelector(".bt-no-hour-modal .ons-no-hour input[type='checkbox']");
+    expect(cb).not.toBeNull();
+    cb.checked = false;
+    cb.dispatchEvent(new Event("change"));
+    await cho();
+    expect(host.querySelector(".bt-no-hour-modal .nh-note-sm")?.textContent).toContain("vẫn quét trọn 12 canh giờ");
+    await bam('[data-test="btn-quet-12-canh"]');
+    const req = goi.filter((g) => g.url.endsWith("/api/bat-tu/khong-gio-sinh")).at(-1);
+    expect(req).toBeTruthy();
+    expect(JSON.parse(req.body).birth_date).toBe("1990-03-15");
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
 });
