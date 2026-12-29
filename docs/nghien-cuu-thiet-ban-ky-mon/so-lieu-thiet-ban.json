@@ -1,0 +1,262 @@
+{
+  "seed": 20270103,
+  "mc_perms": 20000,
+  "sqlite_mode": "ro",
+  "elapsed_seconds": 1.11,
+  "tb1_corpus_forensics": {
+    "total_rows": 18767,
+    "db_shao_yi": {
+      "total_rows": 12009,
+      "nonempty_zh": 11238,
+      "empty_zh": 771,
+      "translated_vi": 6868,
+      "untranslated_nonempty_zh": 4370,
+      "roadmap_claimed_untranslated": 4361,
+      "has_age_marks_raw": 4320,
+      "seq_confidence": {
+        "vi-tri-2": 10960,
+        "sach-de-trong": 771,
+        "di-ban": 264,
+        "uncertain-qwen": 8,
+        "vi-tri-1": 5,
+        "mineru-only": 1
+      }
+    },
+    "tujie": {
+      "total_rows": 6758,
+      "nonempty_zh": 6758,
+      "translated_vi": 0,
+      "has_age_marks_raw": 3914,
+      "seq_confidence": {
+        "anchored": 6689,
+        "counted": 69
+      }
+    },
+    "edition_overlap": {
+      "overlap_seq_count": 6419,
+      "exact_normalized_match": 3817,
+      "exact_match_rate": 0.5946,
+      "prefix_or_substring_match": 1470,
+      "divergent_count": 1132,
+      "divergent_rate": 0.1764
+    },
+    "luu_do_9003_10155_cipher_leakage": {
+      "thiet-ban-than-so": {
+        "present": 964,
+        "cipher_only": 0,
+        "cipher_rate": 0.0
+      },
+      "thiet-ban-than-so-tujie": {
+        "present": 669,
+        "cipher_only": 1,
+        "cipher_rate": 0.0015
+      }
+    },
+    "barnum_base_rate_db_shao_yi": {
+      "positive_only": 1520,
+      "positive_only_rate": 0.1353,
+      "negative_only": 1596,
+      "negative_only_rate": 0.142,
+      "mixed_pos_neg": 316,
+      "mixed_rate": 0.0281,
+      "neutral": 7806,
+      "neutral_rate": 0.6946,
+      "family_kinship_mention": 3106,
+      "family_kinship_rate": 0.2764
+    }
+  },
+  "tb2_compression_forensics": {
+    "n_charts_scanned": 10000,
+    "battu_space_bits": 18.9837,
+    "battu_plus_gender_bits": 19.9837,
+    "ngu_am_map_duplicate_row_3_4_eq_11_12": true,
+    "tien_thien_vs_tu_vi_menh": {
+      "direct_checked": 0,
+      "direct_equal": 0,
+      "algebraic_new_info_bits": 0.0
+    },
+    "ban_menh_so_compression": {
+      "theoretical_max_values": 750,
+      "observed_distinct": 750,
+      "observed_min": 181,
+      "observed_max": 930,
+      "entropy_bits": 9.4966,
+      "compression_ratio_vs_battu_gender": 1382.4
+    },
+    "ban_menh_dieu_van_coverage": {
+      "present_count": 10000,
+      "missing_count": 0,
+      "missing_rate": 0.0,
+      "thap_nhi_tich_quai_counts": {
+        "泰": 915,
+        "剥": 903,
+        "否": 889,
+        "夬": 854,
+        "遁": 841,
+        "大壮": 829,
+        "坤": 829,
+        "观": 815,
+        "临": 815,
+        "乾": 792,
+        "姤": 770,
+        "复": 748
+      }
+    },
+    "van_nien_basic_so_compression": {
+      "distinct_stem_digits": 3,
+      "distinct_basic_so": 81,
+      "compression_ratio_vs_518400": 6400.0,
+      "entropy_ceiling_bits": 6.3399
+    },
+    "kao_khac_60_year_pillars": {
+      "missing_phu_mau_hao": 12,
+      "zodiac_counts": {
+        "Hợi": 9,
+        "Thìn": 8,
+        "Ngọ": 7,
+        "Tuất": 7,
+        "Tỵ": 6,
+        "Sửu": 6,
+        "Mùi": 3,
+        "Tý": 2
+      },
+      "uncovered_zodiacs": [
+        "Dần",
+        "Mão",
+        "Thân",
+        "Dậu"
+      ],
+      "input_bits_pair_cha_me": 7.1699,
+      "input_bits_single_zodiac": 3.585,
+      "target_120_khac_bits": 6.9069
+    }
+  },
+  "tb3_age_mismatch_and_historical": {
+    "age_mismatch_500_charts": {
+      "n_charts": 500,
+      "max_age": 80,
+      "total_person_years": 40000,
+      "with_seq": 40000,
+      "with_verse": 39815,
+      "age_marks_raw": {
+        "n_with_mark": 21653,
+        "exact_match": 13988,
+        "exact_match_rate": 0.646,
+        "pm1_match": 18982,
+        "pm1_match_rate": 0.8766,
+        "mismatch_rate_exact": 0.354,
+        "mismatch_rate_pm1": 0.1234,
+        "top_diff_offsets": {
+          "0": 13988,
+          "1": 2817,
+          "-1": 2177,
+          "3": 388,
+          "10": 254,
+          "2": 252,
+          "29": 223,
+          "36": 172,
+          "26": 167,
+          "-9": 139,
+          "-2": 134,
+          "39": 66
+        }
+      },
+      "zh_regex_age": {
+        "n_with_age": 436,
+        "exact_match": 277,
+        "exact_match_rate": 0.6353,
+        "pm1_match": 436,
+        "pm1_match_rate": 1.0,
+        "top_diff_offsets": {
+          "0": 277,
+          "1": 159
+        }
+      },
+      "by_edition": {
+        "DB-邵乙": {
+          "total": 21574,
+          "exact": 13979,
+          "pm1": 18919,
+          "exact_rate": 0.648,
+          "pm1_rate": 0.8769
+        },
+        "图解": {
+          "total": 79,
+          "exact": 9,
+          "pm1": 63,
+          "exact_rate": 0.1139,
+          "pm1_rate": 0.7975
+        }
+      },
+      "by_seq_confidence": {
+        "vi-tri-2": {
+          "total": 21497,
+          "exact": 13927,
+          "pm1": 18867,
+          "exact_rate": 0.6479,
+          "pm1_rate": 0.8777
+        },
+        "anchored": {
+          "total": 79,
+          "exact": 9,
+          "pm1": 63,
+          "exact_rate": 0.1139,
+          "pm1_rate": 0.7975
+        },
+        "vi-tri-1": {
+          "total": 32,
+          "exact": 32,
+          "pm1": 32,
+          "exact_rate": 1.0,
+          "pm1_rate": 1.0
+        },
+        "di-ban": {
+          "total": 45,
+          "exact": 20,
+          "pm1": 20,
+          "exact_rate": 0.4444,
+          "pm1_rate": 0.4444
+        }
+      },
+      "delta_seq_sweep_sample": {
+        "-10": 14,
+        "-9": 31,
+        "-8": 29,
+        "-7": 41,
+        "-6": 16,
+        "-5": 25,
+        "-4": 23,
+        "-3": 21,
+        "-2": 16,
+        "-1": 29,
+        "0": 1369,
+        "1": 21,
+        "2": 15,
+        "3": 10,
+        "4": 22,
+        "5": 27,
+        "6": 4,
+        "7": 29,
+        "8": 42,
+        "9": 6,
+        "10": 11
+      }
+    },
+    "historical_n100_blind_test": {
+      "cohort_size": 100,
+      "used_with_verse": 100,
+      "mc_perms": 20000,
+      "bonferroni_alpha": 0.025,
+      "mean_peak_sentiment": 0.06,
+      "mean_adverse_sentiment": 0.12,
+      "permutation_test": {
+        "n": 100,
+        "mean_diff": -0.06,
+        "sd_diff": 0.9192,
+        "cohens_d": -0.0653,
+        "p_two_sided": 0.589671
+      },
+      "rejected_H0": false
+    }
+  }
+}

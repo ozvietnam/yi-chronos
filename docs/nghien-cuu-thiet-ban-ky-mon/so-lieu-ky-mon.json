@@ -1,0 +1,182 @@
+{
+  "seed": 20270104,
+  "mc_perms": 20000,
+  "elapsed_seconds": 538.0,
+  "km1_space_and_astronomy": {
+    "n_timestamps_scanned": 10000,
+    "cuc_distinct_observed": 48,
+    "cuc_entropy_bits": 5.5024,
+    "cuc_gini": 0.1743,
+    "theoretical_cuc_hour_space": 1080,
+    "cuc_hour_theoretical_bits": 10.0768,
+    "cuc_hour_observed_distinct": 2343,
+    "cuc_hour_entropy_bits": 11.015,
+    "cuc_hour_gini": 0.2777,
+    "chabu_vs_zhirun": {
+      "disagreement_count": 3935,
+      "disagreement_rate": 0.3935,
+      "solstice_window_total": 1666,
+      "solstice_window_diff": 649,
+      "solstice_window_diff_rate": 0.3896
+    },
+    "end_of_month_hour23_bug": {
+      "checked": 5,
+      "failed": 0
+    },
+    "sxtwl_vs_jpl_de440s": {
+      "years_checked": [
+        1900,
+        1925,
+        1950,
+        1975,
+        1990,
+        2000,
+        2010,
+        2024,
+        2040,
+        2049
+      ],
+      "n_solar_terms_checked": 240,
+      "mean_abs_drift_seconds": 18.72,
+      "mean_abs_drift_minutes": 0.312,
+      "max_abs_drift": {
+        "seconds": -57.11,
+        "minutes": -0.952,
+        "year": 2049,
+        "term": "Đông chí"
+      },
+      "within_1_minute_rate": 1.0,
+      "within_5_minutes_rate": 1.0
+    }
+  },
+  "km2_base_rates_and_bugs": {
+    "cach_cuc_board_rates": {
+      "Phi Điểu Trật Huyệt": {
+        "count": 5304,
+        "rate": 0.5304
+      },
+      "Giao Thái": {
+        "count": 1844,
+        "rate": 0.1844
+      },
+      "Hình Cách": {
+        "count": 923,
+        "rate": 0.0923
+      },
+      "Thanh Long Đào Tẩu": {
+        "count": 905,
+        "rate": 0.0905
+      },
+      "Đằng Xà Yêu Dược": {
+        "count": 868,
+        "rate": 0.0868
+      },
+      "Bạch Hổ Xương Cuồng": {
+        "count": 865,
+        "rate": 0.0865
+      },
+      "Chu Tước Đầu Giang": {
+        "count": 818,
+        "rate": 0.0818
+      }
+    },
+    "phi_dieu_trat_huyet_bug": {
+      "bug_board_count": 5304,
+      "bug_board_rate": 0.5304,
+      "true_mau_only_board_count": 894,
+      "true_mau_only_board_rate": 0.0894,
+      "inflation_factor": 5.93,
+      "breakdown_by_dia_can": {
+        "辛": 919,
+        "己": 906,
+        "戊": 894,
+        "癸": 874,
+        "壬": 856,
+        "庚": 855
+      }
+    },
+    "personal_reading_hardcoded_leakage": {
+      "sample_size": 1000,
+      "always_100pct_insights": [
+        "4_truc_resonance",
+        "bai_cuc_birth",
+        "cross_ref_bat_tu",
+        "cross_ref_kinh_dich",
+        "cross_ref_tu_vi",
+        "dai_van_cycle",
+        "fingerprint_summary",
+        "tam_dai_cat_tinh",
+        "than_ratio",
+        "tri_phu_cung"
+      ],
+      "always_100pct_count": 10,
+      "all_insight_rates": {
+        "tri_phu_cung": 1.0,
+        "bai_cuc_birth": 1.0,
+        "tam_dai_cat_tinh": 1.0,
+        "4_truc_resonance": 1.0,
+        "cross_ref_tu_vi": 1.0,
+        "cross_ref_bat_tu": 1.0,
+        "cross_ref_kinh_dich": 1.0,
+        "than_ratio": 1.0,
+        "dai_van_cycle": 1.0,
+        "fingerprint_summary": 1.0,
+        "truc_dong_hop_luc": 0.123,
+        "tu_thien_anh": 0.117,
+        "sinh_thien_bong": 0.117,
+        "nhat_ky_thuong_mon": 0.105,
+        "trung_cung_quy_doi": 0.104,
+        "hai_tam_ky_Khảm": 0.087,
+        "hinh_cach": 0.083,
+        "hai_tam_ky_Khôn": 0.078,
+        "hai_tam_ky_Cấn": 0.075,
+        "hai_tam_ky_Ly": 0.071,
+        "hai_tam_ky_Chấn": 0.062,
+        "hai_tam_ky_Tốn": 0.056,
+        "hai_tam_ky_Càn": 0.055,
+        "hai_tam_ky_Đoài": 0.053,
+        "mang_chung_threshold": 0.043,
+        "dinh_huu_tam": 0.02
+      }
+    }
+  },
+  "km3_historical_n100_blind_test": {
+    "cohort_size": 100,
+    "mc_perms": 20000,
+    "bonferroni_alpha": 0.0125,
+    "tests": {
+      "composite_score": {
+        "n": 100,
+        "mean_diff": -0.25,
+        "sd_diff": 2.4634,
+        "cohens_d": -0.1015,
+        "p_two_sided": 0.335183,
+        "rejected_H0": false
+      },
+      "tri_phu_mon_score": {
+        "n": 100,
+        "mean_diff": -0.19,
+        "sd_diff": 1.6311,
+        "cohens_d": -0.1165,
+        "p_two_sided": 0.272886,
+        "rejected_H0": false
+      },
+      "ky_at_cat_mon": {
+        "n": 100,
+        "mean_diff": 0.09,
+        "sd_diff": 0.9222,
+        "cohens_d": 0.0976,
+        "p_two_sided": 0.380331,
+        "rejected_H0": false
+      },
+      "cach_cuc_clean_score": {
+        "n": 100,
+        "mean_diff": -0.04,
+        "sd_diff": 0.4,
+        "cohens_d": -0.1,
+        "p_two_sided": 0.619019,
+        "rejected_H0": false
+      }
+    }
+  }
+}
