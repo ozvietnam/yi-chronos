@@ -349,6 +349,7 @@ from api.wiki_strata12 import router as wiki_strata12_router
 from api.phong_thuy_routes import router as phong_thuy_router
 from api.nhan_tuong_routes import router as nhan_tuong_router
 from api.thiet_ban_tam_thuc_routes import router as thiet_ban_tam_thuc_router
+from api.trang_hoi_tu_routes import router as trang_hoi_tu_router
 app.include_router(auth_router)
 app.include_router(sync_router)
 app.include_router(admin_router)
@@ -365,6 +366,7 @@ app.include_router(wiki_strata12_router)
 app.include_router(phong_thuy_router)
 app.include_router(nhan_tuong_router)
 app.include_router(thiet_ban_tam_thuc_router)
+app.include_router(trang_hoi_tu_router)
 
 # ⭐ Serve figures from restored books — cho UI hiển thị ảnh minh hoạ
 from fastapi.staticfiles import StaticFiles

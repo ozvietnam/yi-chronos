@@ -92,7 +92,7 @@ def _gon(d) -> str:
     s = json.dumps(d, ensure_ascii=False, sort_keys=True)
     s = re.sub(r"1970-0(?:6-1[456]|2-0[56])[T ]\d\d:\d\d(:\d\d)?([+-]\d\d:\d\d|Z)?", "GIO", s)
     s = re.sub(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?[+-]\d\d:\d\d", lambda m: datetime.fromisoformat(m[0]).astimezone(timezone.utc).isoformat(), s)
-    s = re.sub(r'"(generated_at|started_at|finished_at|elapsed_seconds)": [\d.]+', "LUC", s)   # lúc tạo bài, theo đồng hồ thật
+    s = re.sub(r'"(generated_at|started_at|finished_at|elapsed_seconds|latency_ms)": [\d.]+', "LUC", s)   # lúc tạo bài, theo đồng hồ thật
     s = re.sub(r"p_[0-9a-f]{12}", "MA", s)            # mã câu hỏi rút ngẫu nhiên
     s = re.sub(r'(birth_profile_hash": |profile_hash": )"[^"]*"|user_[0-9a-f]{32}|adhoc_\d+', "MA", s)
     return re.sub(r"Etc/GMT-[78]|Asia/Bangkok", "MUI", s)
@@ -104,6 +104,7 @@ def khach(as_owner, monkeypatch, tmp_path):
     from api.service_auth import optional_caller, require_caller
     from engine.tu_vi import analyzer
     monkeypatch.setattr(analyzer, "CACHE_ROOT", tmp_path)
+    monkeypatch.setenv("YI_TRANG_HOI_TU_API_ENABLED", "1")
     # Kho sách không có ở máy chạy thử: thay phần tra sách bằng cách trả lại y nguyên thứ đem đi tra, so vậy còn chặt hơn.
     from engine.thiet_ban import lap_so
     monkeypatch.setattr(lap_so, "tra_dieu_van", lambda so, **kw: {"so": so, "zh": str(so), "vi": str(so)})

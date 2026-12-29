@@ -302,3 +302,29 @@ CREATE TABLE IF NOT EXISTS llm_spend (
     user_id     TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_llm_spend_day ON llm_spend(day);
+
+-- =====================================================================
+-- Trang Hội Tụ 12 Môn: convergence_journal — Dấu Ấn Ứng Nghiệm riêng tư
+-- (cô lập theo từng user_id bằng RLS, khớp api/trang_hoi_tu_routes.py).
+-- =====================================================================
+CREATE TABLE IF NOT EXISTS convergence_journal (
+    id               TEXT PRIMARY KEY,
+    user_id          TEXT NOT NULL,
+    person_key       TEXT NOT NULL DEFAULT '',
+    outcome          TEXT NOT NULL,
+    domain           TEXT NOT NULL,
+    zi_convention    TEXT NOT NULL DEFAULT 'auto',
+    query_topic_hash TEXT NOT NULL DEFAULT '',
+    concordance_pct  DOUBLE PRECISION,
+    snapshot_digest  TEXT NOT NULL DEFAULT '',
+    note             TEXT NOT NULL DEFAULT '',
+    created_at_utc   TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_convergence_journal_user ON convergence_journal(user_id);
+
+ALTER TABLE convergence_journal ENABLE ROW LEVEL SECURITY;
+ALTER TABLE convergence_journal FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS p_convergence_journal ON convergence_journal;
+CREATE POLICY p_convergence_journal ON convergence_journal
+    USING (app_rls_ok(user_id::text))
+    WITH CHECK (app_rls_ok(user_id::text));
