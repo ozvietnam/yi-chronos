@@ -178,7 +178,7 @@ def test_starting_age_uses_doi_gio_adr0040():
     assert "doi_gio.gio_chuan" in src
     assert "doi_gio.mui_dung" in src
 
-    # 1944-06-15 VN chạy sớm 1 giờ: giờ giấy 07:30 (Asia/Ho_Chi_Minh / Etc/GMT-7) == giờ chuẩn 06:30 (Asia/Bangkok UTC+7)
+    # 1944-06-15 VN chạy sớm 1 giờ; ngoài 1947–1975 doi_gio.mui_dung ép Etc/GMT-7 về Asia/Ho_Chi_Minh nên cả hai đều lùi 1h
     r_giay = starting_age.compute_starting_age(datetime(1944, 6, 15, 7, 30), +1)
     r_bay = starting_age.compute_starting_age(datetime(1944, 6, 15, 7, 30), +1, timezone="Etc/GMT-7")
     r_bkk = starting_age.compute_starting_age(datetime(1944, 6, 15, 6, 30), +1, timezone="Asia/Bangkok")

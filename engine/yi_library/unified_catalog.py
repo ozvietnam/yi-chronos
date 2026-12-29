@@ -617,19 +617,23 @@ def deduplicate_book_catalog(books: list[dict[str, Any]]) -> dict[str, Any]:
             else:
                 parent[ra] = rb
 
-    seen_key: dict[str, int] = {}
+    seen_strong: dict[str, int] = {}
+    seen_fallback: dict[str, int] = {}
     for idx, item in enumerate(items):
-        for k in _catalog_match_keys(item):
-            # Chỉ gộp chéo theo khóa định danh mạnh (`canonical_slug`, `hanzi_title`, `source_pdf`)
-            # hoặc khóa dự phòng khi cùng khớp chính xác.
-            if k in seen_key:
-                prev_idx = seen_key[k]
-                if k.startswith(("canonical_slug:", "hanzi_title:", "source_pdf:", "book_id:")):
-                    _union(prev_idx, idx)
-                elif _catalog_dedup_key(items[prev_idx]) == _catalog_dedup_key(item):
-                    _union(prev_idx, idx)
+        primary_key = _catalog_dedup_key(item)
+        if not primary_key.endswith(":"):
+            if primary_key in seen_fallback:
+                _union(seen_fallback[primary_key], idx)
             else:
-                seen_key[k] = idx
+                seen_fallback[primary_key] = idx
+        for k in _catalog_match_keys(item):
+            if k.endswith(":"):
+                continue
+            if k.startswith(("canonical_slug:", "hanzi_title:", "source_pdf:", "book_id:")):
+                if k in seen_strong:
+                    _union(seen_strong[k], idx)
+                else:
+                    seen_strong[k] = idx
 
     groups: dict[int, list[dict[str, Any]]] = {}
     order: list[int] = []

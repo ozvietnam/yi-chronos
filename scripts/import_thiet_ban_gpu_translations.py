@@ -110,8 +110,17 @@ def translate_batch_with_9router(
     total_ms = 0
     samples: list[dict[str, Any]] = []
 
+    needs_leading_newline = False
+    if resume and out_jsonl.exists() and out_jsonl.stat().st_size > 0:
+        with out_jsonl.open("rb") as rf:
+            rf.seek(-1, 2)
+            needs_leading_newline = rf.read(1) != b"\n"
+
     mode = "a" if (resume and out_jsonl.exists()) else "w"
     with out_jsonl.open(mode, encoding="utf-8") as fh:
+        if needs_leading_newline:
+            fh.write("\n")
+            fh.flush()
         for idx, ln in enumerate(lines, 1):
             if idx == 1 or idx % 30 == 0:
                 print(f"[translate] {idx}/{len(lines)} (valid={ok_count} skip={skipped_resume} err={error_count})", flush=True)

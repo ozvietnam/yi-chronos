@@ -75,7 +75,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "sourceOcrNote": "Nguyên văn zh.wikisource.org in '論其實積實' [sic: lặp chữ '實' trên bản Wikisource].",
         "checks": {
@@ -155,7 +155,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "checks": {
           "licenseOk": true,
@@ -233,7 +233,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "checks": {
           "licenseOk": true,
@@ -311,7 +311,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "checks": {
           "licenseOk": true,
@@ -389,7 +389,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "checks": {
           "licenseOk": true,
@@ -468,7 +468,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "checks": {
           "licenseOk": true,
@@ -546,7 +546,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "checks": {
           "licenseOk": true,
@@ -624,7 +624,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "checks": {
           "licenseOk": true,
@@ -702,7 +702,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
         "checks": {
           "licenseOk": true,
@@ -780,7 +780,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
         "checks": {
           "licenseOk": true,
@@ -858,7 +858,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
         "checks": {
           "licenseOk": true,
@@ -936,7 +936,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C",
         "checks": {
           "licenseOk": true,
@@ -1014,7 +1014,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
         "checks": {
           "licenseOk": true,
@@ -1092,7 +1092,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
         "checks": {
           "licenseOk": true,
@@ -1171,7 +1171,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
         "checks": {
           "licenseOk": true,
@@ -1249,7 +1249,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E9%97%A1%E8%A6%81",
         "checks": {
           "licenseOk": true,
@@ -1327,7 +1327,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97",
         "sourceOcrNote": "Nguyên văn zh.wikisource.org in '移宫灾气法' [sic: OCR/khắc sai từ '移宫换气法'].",
         "checks": {
@@ -1406,7 +1406,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%99%BD%E5%AE%85%E6%8C%87%E5%8D%97",
         "checks": {
           "licenseOk": true,
@@ -1484,7 +1484,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8",
         "checks": {
           "licenseOk": true,
@@ -1562,7 +1562,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
         "checks": {
           "licenseOk": true,
@@ -1640,7 +1640,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
         "checks": {
           "licenseOk": true,
@@ -1718,7 +1718,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
         "sourceOcrNote": "Nguyên văn zh.wikisource.org in '停豬水' [sic: OCR lệch từ '停瀦水'].",
         "checks": {
@@ -1797,7 +1797,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F",
         "checks": {
           "licenseOk": true,
@@ -1875,7 +1875,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E5%BA%8F",
         "checks": {
           "licenseOk": true,
@@ -1953,7 +1953,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2031,7 +2031,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2109,7 +2109,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2187,7 +2187,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2266,7 +2266,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2344,7 +2344,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2423,7 +2423,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2501,7 +2501,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2579,7 +2579,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2657,7 +2657,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "sourceOcrNote": "Nguyên văn zh.wikisource.org in '醜午相穿' [sic: chuyển phồn tự động từ '丑' sang '醜'].",
         "checks": {
@@ -2736,7 +2736,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
         "checks": {
           "licenseOk": true,
@@ -2814,7 +2814,7 @@
         "writerModelFamily": "google",
         "judgeModelFamily": "alibaba-qwen-via-9router-0d",
         "crossFamilyPendingExternalJudge": false,
-        "crossFamilyNote": "checks.crossFamilyOk reflects requireCrossFamilyJudge: false during corpus staging; independent cross-family evaluation is still pending before paid release.",
+        "crossFamilyNote": "Cross-family external judge completed (google -> alibaba-qwen via gpu-5060/qwen3.5:9b 0d): ok, faithful=true, hype=false.",
         "primarySourceUrl": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
         "checks": {
           "licenseOk": true,
