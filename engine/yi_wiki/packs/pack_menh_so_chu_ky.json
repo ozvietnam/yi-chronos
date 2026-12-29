@@ -5349,7 +5349,7 @@
       "school": "thiet_ban",
       "title_vi": "Khảo Khắc 96/120 khắc và phủ đủ 60/60 trụ năm nhờ Phục Thần",
       "title_zh": "鐵板神數・乾坤流度数法",
-      "cts_urn": "urn:yi:tujie:thiet-ban:kao-khac:2184-2197",
+      "cts_urn": "urn:yi:tujie:thiet-ban:kao-khac:9003",
       "primary_source_url": "https://zh.wikisource.org/wiki/%E9%90%B5%E6%9D%BF%E7%A5%9E%E6%95%B8",
       "source_license_spdx": "PUBLIC-DOMAIN",
       "epistemic_tier": "TIER_B_MEASURED_CORPUS",
@@ -5359,9 +5359,9 @@
         "TINH_LUOC",
         "HO_VAN"
       ],
-      "source_quote_zh": "乾坤流度，父命蛇年生方合。",
+      "source_quote_zh": "父命鼠年生方合。",
       "summary_vi": "Kiểm chứng trên 60/60 Hoa Giáp trụ năm: phép Khảo Khắc (Càn Khôn Lưu Độ) tìm được hào Phụ Mẫu đạt 100% (48/60 hào hiện + 12/60 Phục Thần, 0 thiếu). Kho điều văn thực tế tại wiki.sqlite3 đạt 18.767 điều (12.009 bản chính + 6.758 bản đồ giải), khung 96 sơ khắc (8×12) và 120 tiểu khắc (10×12).",
-      "source_note_vi": "Kiểm chứng trực tiếp bằng engine/thiet_ban/kao_khac.py và scripts/tam_thuc_lab/kiem_chung_tam_thuc.py (PUBLIC-DOMAIN).",
+      "source_note_vi": "Trích nguyên văn từ tabular_verses (book_corpus_id=thiet-ban-than-so-tujie, seq_no=9003; đồng dạng seq_no=9303: 父命午年生方合。). Lưu ý mẫu 9253 (父命蛇年生方合。) trong engine/thiet_ban/kao_khac.py là dạng tái dựng do bản quét khuyết trang.",
       "author_context": {
         "era_vi": "Thanh – truyền bản Thiết Bản Thần Số & Đồ Giải",
         "authors_vi": "Cổ pháp Khảo Thời Định Khắc (tái dựng có đối chiếu trong yi-chronos)",
@@ -5391,13 +5391,13 @@
       "rhetoric_unpacking": [
         {
           "operator": "TINH_LUOC",
-          "han_snippet": "乾坤流度",
+          "han_snippet": "父命鼠年生方合。",
           "implicit_premise_vi": "Gói gọn công thức số học cộng đều 50 cho 12 chi.",
           "modern_meaning_vi": "Phép kiểm dễ tái lập bằng hàm đại số xác định."
         },
         {
           "operator": "HO_VAN",
-          "han_snippet": "父命蛇年生方合",
+          "han_snippet": "父命午年生方合。",
           "implicit_premise_vi": "Mẫu đối xứng cho cả cha (Càn) và mẹ (Khôn).",
           "modern_meaning_vi": "Sơ khắc chỉ kiểm bước đầu; sai lệch đòi dò tiếp ±khắc."
         }
@@ -5423,9 +5423,9 @@
           "claim_type": "EVIDENCE",
           "school": "thiet_ban",
           "statement_vi": "Xác minh thực tế qua scripts/tam_thuc_lab/kiem_chung_tam_thuc.py và so-lieu-tam-thuc.json.",
-          "source_urn": "urn:yi:tujie:thiet-ban:kao-khac:2184-2197",
-          "source_quote_zh": "乾坤流度，父命蛇年生方合。",
-          "epistemic_tier": "TIER_A_DERIVABLE"
+          "source_urn": "urn:yi:tujie:thiet-ban:kao-khac:9003",
+          "source_quote_zh": "父命鼠年生方合。",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
         },
         {
           "claim_id": "clm-thiet-ban-khao-khac-phuc-than-60-hoa-giap-ctr1",
@@ -7281,7 +7281,7 @@
       "card_id": "card-tb-khao-khac-01",
       "monograph_slug": "thiet-ban-khao-khac-phuc-than-60-hoa-giap",
       "school": "thiet_ban",
-      "cts_urn": "urn:yi:tujie:thiet-ban:kao-khac:2184-2197",
+      "cts_urn": "urn:yi:tujie:thiet-ban:kao-khac:9003",
       "root_principle_id": "ROOT_D12_MOD60",
       "root_relation": "SINH_TA",
       "khi_vector": "HOI_TU",

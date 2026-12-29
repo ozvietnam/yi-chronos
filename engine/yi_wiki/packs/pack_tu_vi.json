@@ -2666,7 +2666,7 @@
       "school": "tu_vi",
       "title_vi": "Ba lối an Hỏa–Linh và cách giải mã câu đồng cung",
       "title_zh": "紫微斗數全書・火鈴二星異同",
-      "cts_urn": "urn:yi:wikisource:tuvidauso-zh:p2:69",
+      "cts_urn": "urn:yi:wikisource:tuvidauso-zh:p3:128:10102",
       "primary_source_url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8",
       "source_license_spdx": "PUBLIC-DOMAIN",
       "epistemic_tier": "TIER_B_MEASURED_CORPUS",
@@ -2676,9 +2676,9 @@
         "DOI_NGAU_BIEN_PHAP",
         "TINH_LUOC"
       ],
-      "source_quote_zh": "火星鈴星，各家起例不同，順逆數時而異。",
+      "source_quote_zh": "加廉、杀、破、铃,孤克",
       "summary_vi": "Đối chiếu 1.440 tổ hợp (năm × giờ × giới): Hỏa Tinh và Linh Tinh đồng cung đạt 0/1.440 ở Trung Châu (đếm thuận) và Toàn Thư Q2 tr.69 (không đếm giờ), nhưng xuất hiện đúng 120/1.440 (8,33%) theo lối đa số sách Việt (đếm ngược chiều). Lệch trạng thái Tham–Hỏa / Tham–Linh đạt 13,15%–28,33% trên 518.400 lá.",
-      "source_note_vi": "Tổng hợp từ data/tu_vi/hoa_linh_phai.py và docs/nghien-cuu-tu-vi/05 (TN17), PUBLIC-DOMAIN, giữ đa thanh theo ADR-0002.",
+      "source_note_vi": "Trích nguyên văn toan_thu_q3.json (ma=10102, trang in 128) và đối chiếu thuật toán tại engine/tu_vi/hoa_linh_phai.py (TN17, PUBLIC-DOMAIN, giữ đa thanh theo ADR-0002).",
       "author_context": {
         "era_vi": "Minh – hiện đại (đối chiếu Toàn Thư Q2 tr.69, Trung Châu, Tân Biên)",
         "authors_vi": "Tiền nhân Toàn Thư · Vương Đình Chi · Vân Đằng Thái Thứ Lang",
@@ -2708,13 +2708,13 @@
       "rhetoric_unpacking": [
         {
           "operator": "DOI_NGAU_BIEN_PHAP",
-          "han_snippet": "順逆數時而異",
+          "han_snippet": "加廉、杀、破、铃,孤克",
           "implicit_premise_vi": "Cùng hai sao nhưng đảo chiều đếm giờ sinh sẽ đổi tập hợp nghiệm.",
           "modern_meaning_vi": "Phải gắn nhãn phái ngay cạnh mọi nhận định Tham–Hỏa / Hỏa–Linh."
         },
         {
           "operator": "TINH_LUOC",
-          "han_snippet": "各家起例不同",
+          "han_snippet": "火铃",
           "implicit_premise_vi": "Khác biệt nằm ở thuật toán an sao, không phải lỗi người đọc.",
           "modern_meaning_vi": "Kiểm chứng đa thanh trước khi bác bỏ một câu cổ thư."
         }
@@ -2740,9 +2740,9 @@
           "claim_type": "EVIDENCE",
           "school": "tu_vi",
           "statement_vi": "Đo kiểm vét cạn 1.440 tổ hợp và 518.400 lá xác nhận tỷ lệ đổi trạng thái Tham–Hỏa/Tham–Linh từ 13,15% đến 28,33%.",
-          "source_urn": "urn:yi:wikisource:tuvidauso-zh:p2:69",
-          "source_quote_zh": "火星鈴星，各家起例不同，順逆數時而異。",
-          "epistemic_tier": "TIER_A_DERIVABLE"
+          "source_urn": "urn:yi:wikisource:tuvidauso-zh:p3:128:10102",
+          "source_quote_zh": "加廉、杀、破、铃,孤克",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
         },
         {
           "claim_id": "clm-tu-vi-hoa-linh-tam-phai-da-thanh-ctr1",
@@ -3000,7 +3000,7 @@
       "school": "tu_vi",
       "title_vi": "Kiểm định cỡ mẫu lớn N=600 cân bằng kép và rào chắn Barnum",
       "title_zh": "紫微斗數・實證校驗",
-      "cts_urn": "urn:yi:wikisource:tuvidauso-zh:p1:1",
+      "cts_urn": "urn:yi:wikisource:tuvidauso-zh:p1:20",
       "primary_source_url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8",
       "source_license_spdx": "PUBLIC-DOMAIN",
       "epistemic_tier": "TIER_B_MEASURED_CORPUS",
@@ -3010,9 +3010,9 @@
         "TINH_LUOC",
         "TIEN_HAU_TUONG_PHAN"
       ],
-      "source_quote_zh": "推算之理，宜慎核驗。",
+      "source_quote_zh": "以身命推之",
       "summary_vi": "Trên bộ mẫu lịch sử công cộng độc lập N=600 (Wikidata, cân bằng tuyệt đối 5 thời kỳ × 10 Thiên Can năm sinh, p_Fisher=1.0, 566/600 có năm đỉnh thật, MDE=0.5940), 0/6 phép thử vượt Bonferroni (L1=0.51699, L5=0.49918, L6 Song Phái=0.46467). Ảo ảnh AUROC 0.712–0.756 ở mẫu N=100 tan biến hoàn toàn về mức ngẫu nhiên; đồng thời Hợp Hôn đã hạ Dual Barnum từ 95,92% xuống 33,98% và nối điểm Hà Lạc thật (r=0.16979).",
-      "source_note_vi": "Số liệu thực chứng Đợt 6 (docs/nghien-cuu-tu-vi/06, so-lieu-dot-6.json), SEED=20261231, 20.000 hoán vị, tuân thủ ADR-0002.",
+      "source_note_vi": "Câu dẫn nguyên văn từ bản in đối chiếu trong data/tu_vi/di_ban_toan_thu.json (Q1-06, trang in 4, ban_in_khac: 以身命推之); số liệu kiểm định lấy từ docs/nghien-cuu-tu-vi/06 (so-lieu-dot-6.json, SEED=20261231, 20.000 hoán vị).",
       "author_context": {
         "era_vi": "Nghiên cứu thực chứng hiện đại (2026)",
         "authors_vi": "Viện Tử Vi Thực Chứng (yi-tu-vi)",
@@ -3042,7 +3042,7 @@
       "rhetoric_unpacking": [
         {
           "operator": "TINH_LUOC",
-          "han_snippet": "宜慎核驗",
+          "han_snippet": "以身命推之",
           "implicit_premise_vi": "Thận trọng kiểm chứng quan trọng hơn suy đoán đẹp tai.",
           "modern_meaning_vi": "Chạy pillar ablation bắt buộc trước khi tin bất kỳ điểm AUROC nào."
         },
@@ -3074,9 +3074,9 @@
           "claim_type": "EVIDENCE",
           "school": "tu_vi",
           "statement_vi": "Kiểm chứng bằng 20.000 hoán vị tự do và khóa tầng era × mod 10 với MDE=0.5940.",
-          "source_urn": "urn:yi:wikisource:tuvidauso-zh:p1:1",
-          "source_quote_zh": "推算之理，宜慎核驗。",
-          "epistemic_tier": "TIER_A_DERIVABLE"
+          "source_urn": "urn:yi:wikisource:tuvidauso-zh:p1:20",
+          "source_quote_zh": "以身命推之",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
         },
         {
           "claim_id": "clm-tu-vi-n600-can-bang-va-khu-barnum-ctr1",
@@ -4075,7 +4075,7 @@
       "card_id": "card-tu-vi-hoa-linh-01",
       "monograph_slug": "tu-vi-hoa-linh-tam-phai-da-thanh",
       "school": "tu_vi",
-      "cts_urn": "urn:yi:wikisource:tuvidauso-zh:p2:69",
+      "cts_urn": "urn:yi:wikisource:tuvidauso-zh:p3:128:10102",
       "root_principle_id": "ROOT_D12_MOD60",
       "root_relation": "KHAC_TA",
       "khi_vector": "XUNG_KICH",
@@ -4167,7 +4167,7 @@
       "card_id": "card-tu-vi-n600-01",
       "monograph_slug": "tu-vi-n600-can-bang-va-khu-barnum",
       "school": "tu_vi",
-      "cts_urn": "urn:yi:wikisource:tuvidauso-zh:p1:1",
+      "cts_urn": "urn:yi:wikisource:tuvidauso-zh:p1:20",
       "root_principle_id": "AXIOM_ISOMORPHISM",
       "root_relation": "SINH_TA",
       "khi_vector": "HOI_TU",

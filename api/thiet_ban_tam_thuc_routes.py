@@ -61,6 +61,7 @@ def _safe_thiet_ban_counts() -> dict:
     """Đọc số lượng thật từ bảng `tabular_verses` (chế độ chỉ-đọc `?mode=ro`)."""
     if not _WIKI_DB.exists():
         return {"db_present": False, "tong_dieu_van": 0, "chi_tiet_corpus": {}}
+    con = None
     try:
         con = sqlite3.connect(f"file:{_WIKI_DB}?mode=ro", uri=True)
         rows = con.execute(
@@ -68,11 +69,13 @@ def _safe_thiet_ban_counts() -> dict:
             "WHERE book_corpus_id IN ('thiet-ban-than-so', 'thiet-ban-than-so-tujie') "
             "GROUP BY book_corpus_id"
         ).fetchall()
-        con.close()
         detail = {k: int(v) for k, v in rows}
         return {"db_present": True, "tong_dieu_van": sum(detail.values()), "chi_tiet_corpus": detail}
-    except Exception as exc:
-        return {"db_present": False, "tong_dieu_van": 0, "chi_tiet_corpus": {}, "note": str(exc)}
+    except Exception:
+        return {"db_present": False, "tong_dieu_van": 0, "chi_tiet_corpus": {}}
+    finally:
+        if con is not None:
+            con.close()
 
 
 @router.get("/thiet-ban/overview")

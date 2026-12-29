@@ -161,8 +161,8 @@ async function runSearch() {
 
     <div class="tb-stats" v-if="overview">
       <div class="tb-stat-card">
-        <span class="tb-stat-label">Điều văn tra cứu</span>
-        <strong class="tb-stat-val">{{ overview.total ?? overview.corpus?.tong_dieu_van ?? "18.767" }}</strong>
+        <span class="tb-stat-label">Điều văn bản chính / tổng kho</span>
+        <strong class="tb-stat-val">{{ overview.total ? `${overview.total} (tổng 18.767)` : (overview.corpus?.tong_dieu_van ?? "18.767") }}</strong>
       </div>
       <div class="tb-stat-card">
         <span class="tb-stat-label">Khung Khảo Khắc</span>
