@@ -194,9 +194,21 @@ def _run_school(
 ) -> Optional[dict[str, Any]]:
     try:
         return fn()
-    except Exception as exc:  # chịu lỗi từng môn độc lập
-        errors[school_id] = f"{type(exc).__name__}: {exc}"
+    except Exception as exc:  # chịu lỗi từng môn độc lập; không lộ chi tiết nội bộ/đường dẫn ra API
+        logger.warning("Trường phái %s gặp lỗi %s: %s", school_id, type(exc).__name__, exc)
+        errors[school_id] = type(exc).__name__
         return None
+
+
+def _lunar_year_for_convention(dt_iso: str, tz_name: str, *, early_zi: bool) -> int:
+    from core.doi_gio import gio_chuan
+    from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
+
+    d = datetime.fromisoformat(gio_chuan(dt_iso, tz_name))
+    return solar_to_lunar(
+        SolarDateTime(year=d.year, month=d.month, day=d.day, hour=d.hour, minute=d.minute),
+        early_zi=early_zi,
+    ).lunar_year
 
 
 def _hash_short(text: str) -> str:
@@ -261,7 +273,7 @@ def build_trang_hoi_tu(
     direction_schools: list[str] = []
 
     # ── Kiểm tra khung giờ Dạ Tý 23:00–00:00 ──
-    from engine.tu_vi.song_la_gio_ty import dung_song_la_da_ty, la_khung_da_ty
+    from engine.tu_vi.song_la_gio_ty import la_khung_da_ty
 
     try:
         is_early_zi_window = bool(la_khung_da_ty(
@@ -277,7 +289,6 @@ def build_trang_hoi_tu(
     # ── Trục t_0: Bát Tự, Tử Vi, Hà Lạc, Thiết Bản, Thần Số ──
     bt_raw: Optional[dict[str, Any]] = None
     bt_alt_short: Optional[dict[str, Any]] = None
-    song_la_raw: Optional[dict[str, Any]] = None
 
     def _run_bat_tu() -> dict[str, Any]:
         nonlocal bt_raw, bt_alt_short
@@ -309,6 +320,7 @@ def build_trang_hoi_tu(
         pct = short["self_party_pct"]
         is_pct = isinstance(pct, (int, float)) and not isinstance(pct, bool)
         adr0042_active = is_pct and pct >= 80.0
+        adr0042_weak_zone = is_pct and pct < 40.0
         direction = (
             "can_bang"
             if is_pct and 40.0 <= pct <= 55.0
@@ -328,11 +340,12 @@ def build_trang_hoi_tu(
             "climate_element": mua_el,
             "direction": direction,
             "adr0042_extreme": adr0042_active,
+            "adr0042_weak_zone": adr0042_weak_zone,
             "summary_vi": (
                 f"Trụ ngày {short['day_pillar']}, giờ {short['hour_pillar']}, phe mình "
                 f"{pct if pct is not None else '?'}%"
                 + (f", hành điều tiết gợi ý: {dt_el}" if dt_el else "")
-                + (f" (lưu ý ADR-0042 >= 80%)" if adr0042_active else "")
+                + (" (lưu ý ADR-0042 >= 80%)" if adr0042_active else (" (vùng yếu < 40%, đối chiếu song song theo ADR-0042)" if adr0042_weak_zone else ""))
             ),
         }
 
@@ -340,27 +353,41 @@ def build_trang_hoi_tu(
     if bt_sum:
         school_details["bat_tu"] = bt_sum
 
+    la_a_full: Optional[dict[str, Any]] = None
+    la_b_full: Optional[dict[str, Any]] = None
+
     def _run_tu_vi() -> dict[str, Any]:
-        nonlocal song_la_raw
+        nonlocal la_a_full, la_b_full
         from engine.tu_vi.from_birth import cast_la_so_from_birth
         from engine.yi_wiki.chart_facts_tu_vi import extract_tu_vi_facts
 
         if is_early_zi_window:
-            song_la_raw = dung_song_la_da_ty(
+            la_a_full = cast_la_so_from_birth(
                 birth_datetime_local=birth_datetime_local,
-                gender=gender_norm,
                 timezone=tz_birth,
+                gender=gender_norm,
                 birth_longitude=resolved_lon,
                 birth_province=birth_province,
+                early_zi=True,
             )
-        chosen_la = cast_la_so_from_birth(
-            birth_datetime_local=birth_datetime_local,
-            timezone=tz_birth,
-            gender=gender_norm,
-            birth_longitude=resolved_lon,
-            birth_province=birth_province,
-            early_zi=early_zi_flag,
-        )
+            la_b_full = cast_la_so_from_birth(
+                birth_datetime_local=birth_datetime_local,
+                timezone=tz_birth,
+                gender=gender_norm,
+                birth_longitude=resolved_lon,
+                birth_province=birth_province,
+                early_zi=False,
+            )
+            chosen_la = la_a_full if early_zi_flag else la_b_full
+        else:
+            chosen_la = cast_la_so_from_birth(
+                birth_datetime_local=birth_datetime_local,
+                timezone=tz_birth,
+                gender=gender_norm,
+                birth_longitude=resolved_lon,
+                birth_province=birth_province,
+                early_zi=early_zi_flag,
+            )
         short = _summarize_tv_short(chosen_la)
         facts = extract_tu_vi_facts({"tu_vi": chosen_la})
         citations_by_school["tu_vi"] = _pull_citations("tu_vi", facts, limit=2)
@@ -383,14 +410,14 @@ def build_trang_hoi_tu(
     if tv_sum:
         school_details["tu_vi"] = tv_sum
 
-    # Hồ sơ song lá active_convention
+    # Hồ sơ song lá active_convention (dùng lá đầy đủ từ cast_la_so_from_birth để giữ đúng sat_at_menh!)
     la_a_summary: Optional[dict[str, Any]] = None
     la_b_summary: Optional[dict[str, Any]] = None
     if is_early_zi_window:
         bt_a = bt_sum if early_zi_flag else bt_alt_short
         bt_b = bt_alt_short if early_zi_flag else bt_sum
-        tv_a = _summarize_tv_short(song_la_raw["la_a"]) if song_la_raw else None
-        tv_b = _summarize_tv_short(song_la_raw["la_b"]) if song_la_raw else None
+        tv_a = _summarize_tv_short(la_a_full) if la_a_full else None
+        tv_b = _summarize_tv_short(la_b_full) if la_b_full else None
         la_a_summary = {"convention": "early", "label": "Lá A — Sang ngày mới (23:00)", "tu_vi": tv_a, "bat_tu": bt_a}
         la_b_summary = {"convention": "late", "label": "Lá B — Giữ ngày gốc (00:00)", "tu_vi": tv_b, "bat_tu": bt_b}
         conv_note_vi = (
@@ -402,7 +429,7 @@ def build_trang_hoi_tu(
         cur_pair = {
             "convention": selected_zi,
             "label": "Quy ước đang chọn",
-            "tu_vi": {k: tv_sum[k] for k in ("ngay_am", "cuc_name", "menh_branch", "menh_stars")} if tv_sum else None,
+            "tu_vi": {k: tv_sum[k] for k in ("ngay_am", "cuc_name", "menh_branch", "menh_stars", "sat_count_at_menh", "sat_at_menh")} if tv_sum else None,
             "bat_tu": {k: bt_sum[k] for k in ("day_pillar", "hour_pillar", "self_party_pct", "dung_than_element")} if bt_sum else None,
         }
         if early_zi_flag:
@@ -411,7 +438,7 @@ def build_trang_hoi_tu(
             la_b_summary = cur_pair
         conv_note_vi = "Giờ sinh ngoài khung Dạ Tý (23:00–23:59); hai quy ước Tý sớm / Tý muộn cho cùng một lá số."
 
-    lunar_birth_year = nam_am_lich(chuan_birth, tz_birth)
+    lunar_birth_year = _lunar_year_for_convention(chuan_birth, tz_birth, early_zi=early_zi_flag)
     as_of_lunar_year = nam_am_lich(as_of_naive_iso, tz_now_name)
     tuoi_mu = max(1, as_of_lunar_year - lunar_birth_year + 1)
 
@@ -551,9 +578,9 @@ def build_trang_hoi_tu(
         ranked = sorted(
             items,
             key=lambda it: (
+                -len(it.get("flags_ky") or []),
                 int(it.get("summary_score") or 0),
                 1 if (it.get("hoang_hac") or {}).get("is_hoang_dao") else 0,
-                -len(it.get("flags_ky") or []),
             ),
             reverse=True,
         )
@@ -772,6 +799,11 @@ def build_trang_hoi_tu(
             "ly_do": "Vùng cực biên (>= 80%) có độ bất định cao giữa ghìm cứng và nương dòng.",
             "cach_dung": "Đọc song song hai góc nhìn, tự kiểm chứng bằng trải nghiệm thực tế từng chặng đại vận.",
         })
+    elif bt_sum and bt_sum.get("adr0042_weak_zone"):
+        adr0042_note = (
+            f"ADR-0042: Phe mình {bt_sum['self_party_pct']}% (< 40%, vùng lá yếu có độ nhiễu thống kê cao). "
+            "Giữ nguyên dụng thần của máy chủ và đọc song song bối cảnh mùa sinh / đại vận."
+        )
 
     if bt_sum and bt_sum.get("climate_element") and bt_sum.get("dung_than_element") and bt_sum["climate_element"] != bt_sum["dung_than_element"]:
         divergences.append({
@@ -913,7 +945,7 @@ def build_trang_hoi_tu(
             flags_all.extend(fl)
 
     snapshot_digest = _hash_short(
-        f"{_hash_short(birth_datetime_local)}|{selected_zi}|{_hash_short(query_clean)}|"
+        f"{_hash_short(chuan_birth)}|{selected_zi}|{_hash_short(query_clean)}|"
         f"{as_of_dt.date().isoformat()}|{','.join(sorted(schools_included))}"
     )
     latency_ms = round((time.perf_counter() - t_start) * 1000.0, 2)

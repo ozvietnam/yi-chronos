@@ -215,6 +215,12 @@ def test_api_routes_auth_guest_isolation(tmp_path, monkeypatch):
     )
     assert r_bad_tz.status_code == 422
 
+    r_empty_tz = client.post(
+        "/api/cross-paradigm/trang-hoi-tu",
+        json={"birth_datetime_local": _NORMAL_ISO, "timezone": ""},
+    )
+    assert r_empty_tz.status_code == 422
+
     # 2. Dấu Ấn Ứng Nghiệm: chặn ẩn danh (401)
     r_anon = client.post(
         "/api/cross-paradigm/trang-hoi-tu/ung-nghiem",
@@ -222,13 +228,14 @@ def test_api_routes_auth_guest_isolation(tmp_path, monkeypatch):
     )
     assert r_anon.status_code == 401
 
-    # 3. Chặn guest (403)
-    r_guest = client.post(
-        "/api/cross-paradigm/trang-hoi-tu/ung-nghiem",
-        headers={"X-API-Key": "test-sync-key-123", "X-User-Id": "guest_001"},
-        json={"outcome": "dung", "domain": "su_nghiep"},
-    )
-    assert r_guest.status_code == 403
+    # 3. Chặn guest không phân biệt hoa/thường (403)
+    for bad_uid in ("guest_001", "GUEST_001", "Guest", "anon_1"):
+        r_guest = client.post(
+            "/api/cross-paradigm/trang-hoi-tu/ung-nghiem",
+            headers={"X-API-Key": "test-sync-key-123", "X-User-Id": bad_uid},
+            json={"outcome": "dung", "domain": "su_nghiep"},
+        )
+        assert r_guest.status_code == 403, f"Phải chặn {bad_uid} nhưng trả {r_guest.status_code}"
 
     # 3b. Caller có tên bắt đầu bằng "guest" (vd gueston_123) không bị chặn nhầm
     r_not_guest = client.post(
@@ -320,4 +327,52 @@ def test_as_of_negative_offset_tuoi_mu_and_adr0040_birth_mien():
     )
     for sc in ("bat_tu", "tu_vi", "ha_lac", "thiet_ban"):
         assert r_prov["school_details"][sc] == r_gmt8["school_details"][sc], f"Lệch ADR-0040 ở {sc}"
+    assert r_prov["snapshot_digest"] == r_gmt8["snapshot_digest"]
+
+    # 4. P2-3: sat_at_menh trên la_a / la_b ở khung Dạ Tý phải khớp lá đầy đủ (không ép rỗng [])
+    r_sat_e = build_trang_hoi_tu(
+        birth_datetime_local="1995-11-11T23:30:00",
+        gender="nam",
+        zi_convention="early",
+        as_of_datetime_local=_AS_OF_ISO,
+    )
+    assert r_sat_e["active_convention"]["is_early_zi_window"] is True
+    assert r_sat_e["active_convention"]["la_a_summary"]["tu_vi"]["sat_at_menh"] == r_sat_e["school_details"]["tu_vi"]["sat_at_menh"]
+    assert r_sat_e["active_convention"]["la_a_summary"]["tu_vi"]["sat_count_at_menh"] == len(r_sat_e["school_details"]["tu_vi"]["sat_at_menh"])
+
+    # 5. P2-4: Đêm giao thừa Dạ Tý (1970-02-05T23:30 Asia/Bangkok) đổi năm âm lịch theo zi_convention
+    r_ny_e = build_trang_hoi_tu(
+        birth_datetime_local="1970-02-05T23:30:00",
+        timezone="Asia/Bangkok",
+        zi_convention="early",
+        as_of_datetime_local=_AS_OF_ISO,
+    )
+    r_ny_l = build_trang_hoi_tu(
+        birth_datetime_local="1970-02-05T23:30:00",
+        timezone="Asia/Bangkok",
+        zi_convention="late",
+        as_of_datetime_local=_AS_OF_ISO,
+    )
+    assert r_ny_e["school_details"]["thiet_ban"]["tuoi_mu"] == r_ny_l["school_details"]["thiet_ban"]["tuoi_mu"] - 1
+
+    # 6. P3-8 & P3-9: Trạch Nhật ưu tiên ngày không dính cờ kỵ; vùng < 40% (1988-06-05T23:30 early = 37.9%) có ghi chú ADR-0042
+    r_weak = build_trang_hoi_tu(
+        birth_datetime_local=_DA_TY_ISO,
+        zi_convention="early",
+        as_of_datetime_local=_AS_OF_ISO,
+    )
+    assert r_weak["adr0042_note"] and "37.9%" in r_weak["adr0042_note"]
+    assert r_weak["auspicious_windows"][0]["flags_ky"] == []
+
+    # 7. P3-6: errors_by_school chỉ trả tên lớp ngoại lệ, không lộ message nội bộ/đường dẫn
+    import engine.hoang_cuc.cast as hc_mod
+    orig_hc = hc_mod.cast_hoang_cuc
+    try:
+        def secret_boom(*_a, **_kw):
+            raise RuntimeError("/secret/internal/path/boom")
+        hc_mod.cast_hoang_cuc = secret_boom
+        r_err = build_trang_hoi_tu(birth_datetime_local=_NORMAL_ISO, as_of_datetime_local=_AS_OF_ISO)
+        assert r_err["errors_by_school"]["hoang_cuc"] == "RuntimeError"
+    finally:
+        hc_mod.cast_hoang_cuc = orig_hc
 

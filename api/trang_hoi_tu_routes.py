@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import threading
+import weakref
 from datetime import datetime, timezone as _dt_tz
 from typing import Any, Literal, Optional
 from uuid import uuid4
@@ -25,6 +27,8 @@ from sqlalchemy import Column, Float, MetaData, String, Table, Text, desc, inser
 from api.service_auth import optional_caller, rate_limit_caller, require_caller
 
 logger = logging.getLogger(__name__)
+_ensured_lock = threading.Lock()
+_ensured_engines: weakref.WeakSet = weakref.WeakSet()
 
 router = APIRouter(prefix="/api/cross-paradigm", tags=["trang-hoi-tu"])
 
@@ -57,16 +61,25 @@ convergence_journal = Table(
 
 
 def _ensure_journal_table() -> None:
+    """Chạy `create_all` đúng 1 lần trên mỗi engine (prod Postgres nên khai báo DDL + RLS trong `db/postgres/schema.sql`)."""
     from engine.db import get_engine
 
-    _journal_meta.create_all(get_engine())
+    eng = get_engine()
+    if eng in _ensured_engines:
+        return
+    with _ensured_lock:
+        if eng not in _ensured_engines:
+            _journal_meta.create_all(eng)
+            _ensured_engines.add(eng)
 
 
 def _validate_tz(tz_name: str) -> ZoneInfo:
     from core import doi_gio
 
+    if not isinstance(tz_name, str) or not tz_name.strip():
+        raise HTTPException(status_code=422, detail="Múi giờ không được để trống.")
     try:
-        return ZoneInfo(doi_gio.mui_hien_tai(tz_name))
+        return ZoneInfo(doi_gio.mui_hien_tai(tz_name.strip()))
     except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
         raise HTTPException(status_code=422, detail=f"Múi giờ không hợp lệ: {tz_name!r}") from exc
 
@@ -78,14 +91,21 @@ def _validate_gender(gender: str) -> str:
     return norm
 
 
+def _is_guest_uid(uid: str) -> bool:
+    low = uid.lower()
+    return (
+        not low
+        or low == "guest"
+        or low.startswith(("guest_", "guest:", "guest-", "ip:", "anon"))
+    )
+
+
 def _reject_guest(caller: dict) -> str:
     uid = str(caller.get("user_id") or "").strip()
     if (
-        not uid
-        or caller.get("source") in ("anon", "guest")
-        or caller.get("role") == "guest"
-        or uid == "guest"
-        or uid.startswith(("guest_", "guest:", "guest-", "ip:", "anon"))
+        caller.get("source") in ("anon", "guest")
+        or str(caller.get("role") or "").lower() == "guest"
+        or _is_guest_uid(uid)
     ):
         raise HTTPException(
             status_code=403,
@@ -94,17 +114,18 @@ def _reject_guest(caller: dict) -> str:
     return uid
 
 
-def _list_saved(uid: str, limit: int = 20) -> list[dict[str, Any]]:
+def _list_saved(uid: str, limit: int = 20, person_key: str = "") -> list[dict[str, Any]]:
     from engine.db import session_scope
 
     _ensure_journal_table()
     cap = max(1, min(int(limit), 100))
+    pk = (person_key or "").strip()
     with session_scope(uid=uid) as conn:
+        stmt = select(convergence_journal).where(convergence_journal.c.user_id == uid)
+        if pk:
+            stmt = stmt.where(convergence_journal.c.person_key == pk)
         rows = conn.execute(
-            select(convergence_journal)
-            .where(convergence_journal.c.user_id == uid)
-            .order_by(desc(convergence_journal.c.created_at_utc))
-            .limit(cap)
+            stmt.order_by(desc(convergence_journal.c.created_at_utc)).limit(cap)
         ).mappings().all()
     return [dict(r) for r in rows]
 
@@ -113,6 +134,7 @@ class TrangHoiTuRequest(BaseModel):
     birth_datetime_local: str = Field(..., min_length=10, max_length=32)
     gender: str = "nam"
     timezone: str = "Asia/Ho_Chi_Minh"
+    person_key: str = Field(default="", max_length=128)
     birth_longitude: Optional[float] = Field(default=None, ge=-180.0, le=180.0)
     birth_province: Optional[str] = Field(default=None, max_length=80)
     birth_mien: Optional[str] = Field(default=None, max_length=32)
@@ -147,11 +169,11 @@ def post_trang_hoi_tu(
     gender_norm = _validate_gender(req.gender)
 
     saved: list[dict[str, Any]] = []
-    if caller.get("source") in ("session", "service") and caller.get("role") != "guest":
+    if caller.get("source") in ("session", "service") and str(caller.get("role") or "").lower() != "guest":
         uid = str(caller.get("user_id") or "").strip()
-        if uid and uid != "guest" and not uid.startswith(("guest_", "guest:", "guest-", "ip:", "anon")):
+        if not _is_guest_uid(uid):
             try:
-                saved = _list_saved(uid, limit=20)
+                saved = _list_saved(uid, limit=20, person_key=req.person_key)
             except Exception as exc:
                 logger.warning("Không nạp được Dấu Ấn Ứng Nghiệm cho caller=%s: %s", uid, exc)
                 saved = []
@@ -224,11 +246,12 @@ def post_trang_hoi_tu_ung_nghiem(
 @router.get("/trang-hoi-tu/ung-nghiem")
 def get_trang_hoi_tu_ung_nghiem(
     limit: int = Query(default=20, ge=1, le=100),
+    person_key: str = Query(default="", max_length=128),
     caller: dict = Depends(require_caller),
 ) -> dict[str, Any]:
     """Liệt kê Dấu Ấn Ứng Nghiệm riêng tư của chính caller."""
     uid = _reject_guest(caller)
-    return {"status": "ok", "items": _list_saved(uid, limit=limit)}
+    return {"status": "ok", "items": _list_saved(uid, limit=limit, person_key=person_key)}
 
 
 __all__ = ["convergence_journal", "router"]
