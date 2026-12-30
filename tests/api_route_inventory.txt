@@ -217,7 +217,9 @@ POST /api/phong-thuy/duong-trach
 GET /api/phong-thuy/la-ban
 GET /api/phong-thuy/paradigm
 GET /api/phong-thuy/phi-tinh
+GET /api/phong-thuy/tet-xuat-hanh
 GET /api/phong-thuy/trach-nhat
+GET /api/phong-thuy/xong-dat
 GET /api/planet-positions
 GET /api/progressed-chart
 GET /api/progressed-moon-timeline

@@ -13,46 +13,16 @@ from __future__ import annotations
 import math
 from typing import Any
 
-STEMS: tuple[str, ...] = ("Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý")
-BRANCHES: tuple[str, ...] = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
+from engine.bat_tu.compatibility import HOP_CAN, NAP_AM_MAP, NAP_AM_NAMES
+from engine.bat_tu.constants import EARTHLY_BRANCHES, HEAVENLY_STEMS
+from engine.bat_tu.luu_nien import LUC_HAI, LUC_HOP, LUC_XUNG, TAM_HOP
 
-# 30 hành Nạp Âm của 60 Hoa Giáp (mỗi 2 trụ liên tiếp chung 1 Nạp Âm)
-_NAP_AM_30: tuple[tuple[str, str], ...] = (
-    ("Hải Trung Kim", "Kim"), ("Lư Trung Hỏa", "Hỏa"), ("Đại Lâm Mộc", "Mộc"),
-    ("Lộ Bàng Thổ", "Thổ"), ("Kiếm Phong Kim", "Kim"), ("Sơn Đầu Hỏa", "Hỏa"),
-    ("Giản Hạ Thủy", "Thủy"), ("Thành Đầu Thổ", "Thổ"), ("Bạch Lạp Kim", "Kim"),
-    ("Dương Liễu Mộc", "Mộc"), ("Tuyền Trung Thủy", "Thủy"), ("Ốc Thượng Thổ", "Thổ"),
-    ("Tích Lịch Hỏa", "Hỏa"), ("Tùng Bách Mộc", "Mộc"), ("Trường Lưu Thủy", "Thủy"),
-    ("Sa Trung Kim", "Kim"), ("Sơn Hạ Hỏa", "Hỏa"), ("Bình Địa Mộc", "Mộc"),
-    ("Bích Thượng Thổ", "Thổ"), ("Kim Bạch Kim", "Kim"), ("Phúc Đăng Hỏa", "Hỏa"),
-    ("Thiên Hà Thủy", "Thủy"), ("Đại Trạch Thổ", "Thổ"), ("Thoa Xuyến Kim", "Kim"),
-    ("Tang Đố Mộc", "Mộc"), ("Đại Khê Thủy", "Thủy"), ("Sa Trung Thổ", "Thổ"),
-    ("Thiên Thượng Hỏa", "Hỏa"), ("Thạch Lựu Mộc", "Mộc"), ("Đại Hải Thủy", "Thủy"),
-)
+STEMS: tuple[str, ...] = tuple(HEAVENLY_STEMS)
+BRANCHES: tuple[str, ...] = tuple(EARTHLY_BRANCHES)
 
+_EL_TITLE = {"mộc": "Mộc", "hỏa": "Hỏa", "thổ": "Thổ", "kim": "Kim", "thủy": "Thủy"}
 _EL_IDX = {"Mộc": 0, "Hỏa": 1, "Thổ": 2, "Kim": 3, "Thủy": 4}
-_STEM_HOP = frozenset({
-    frozenset({"Giáp", "Kỷ"}), frozenset({"Ất", "Canh"}), frozenset({"Bính", "Tân"}),
-    frozenset({"Đinh", "Nhâm"}), frozenset({"Mậu", "Quý"}),
-})
-_LUC_HOP = frozenset({
-    frozenset({"Tý", "Sửu"}), frozenset({"Dần", "Hợi"}), frozenset({"Mão", "Tuất"}),
-    frozenset({"Thìn", "Dậu"}), frozenset({"Tỵ", "Thân"}), frozenset({"Ngọ", "Mùi"}),
-})
-_LUC_XUNG = frozenset({
-    frozenset({"Tý", "Ngọ"}), frozenset({"Sửu", "Mùi"}), frozenset({"Dần", "Thân"}),
-    frozenset({"Mão", "Dậu"}), frozenset({"Thìn", "Tuất"}), frozenset({"Tỵ", "Hợi"}),
-})
-_LUC_HAI = frozenset({
-    frozenset({"Tý", "Mùi"}), frozenset({"Sửu", "Ngọ"}), frozenset({"Dần", "Tỵ"}),
-    frozenset({"Mão", "Thìn"}), frozenset({"Thân", "Hợi"}), frozenset({"Dậu", "Tuất"}),
-})
-_TAM_HOP_GROUPS: tuple[frozenset[str], ...] = (
-    frozenset({"Thân", "Tý", "Thìn"}),
-    frozenset({"Dần", "Ngọ", "Tuất"}),
-    frozenset({"Hợi", "Mão", "Mùi"}),
-    frozenset({"Tỵ", "Dậu", "Sửu"}),
-)
+_TAM_HOP_GROUPS: tuple[frozenset[str], ...] = tuple(TAM_HOP.values())
 _WILSON_Z = 1.959963984540054
 
 
@@ -65,7 +35,9 @@ def jiazi_info(index: int) -> dict[str, Any]:
     idx = index % 60
     stem = STEMS[idx % 10]
     branch = BRANCHES[idx % 12]
-    nap_am, element = _NAP_AM_30[idx // 2]
+    key = (stem, branch)
+    nap_am = NAP_AM_NAMES[key]
+    element = _EL_TITLE[NAP_AM_MAP[key]]
     return {
         "index": idx,
         "stem": stem,
@@ -81,21 +53,21 @@ def _pair_score(a: dict[str, Any], b: dict[str, Any], prefix: str) -> tuple[int,
     score = 0
     notes: list[str] = []
     # Thiên can ngũ hợp
-    if frozenset({a["stem"], b["stem"]}) in _STEM_HOP:
+    if frozenset({a["stem"], b["stem"]}) in HOP_CAN:
         score += 2
         notes.append(f"Thiên can hợp {prefix} ({b['stem']}–{a['stem']})")
     # Địa chi: lục hợp / tam hợp / lục xung / lục hại
     br_pair = frozenset({a["branch"], b["branch"]})
-    if br_pair in _LUC_HOP:
+    if br_pair in LUC_HOP:
         score += 3
         notes.append(f"Lục hợp {prefix} ({b['branch']}–{a['branch']})")
     elif a["branch"] != b["branch"] and any(br_pair <= g for g in _TAM_HOP_GROUPS):
         score += 2
         notes.append(f"Tam hợp {prefix} ({b['branch']}–{a['branch']})")
-    if br_pair in _LUC_XUNG:
+    if br_pair in LUC_XUNG:
         score -= 4
         notes.append(f"Lục xung {prefix} ({b['branch']}–{a['branch']})")
-    elif br_pair in _LUC_HAI:
+    elif br_pair in LUC_HAI:
         score -= 2
         notes.append(f"Lục hại {prefix} ({b['branch']}–{a['branch']})")
     # Ngũ hành Nạp Âm (b sinh a hoặc đồng hành tốt; b khắc a hoặc a khắc b trừ điểm)
@@ -172,9 +144,13 @@ def recommend_xong_dat_for_host(
     ]
     clean = [c for c in candidates if not c["has_clash"]]
     clean.sort(key=lambda c: (-c["total_score"], -c["score_host"], -c["score_year"], c["guest_year"]))
+    br = audit_xong_dat_base_rates(target_year)
+    nc_pct = f"{br['no_clash']['pct']:.2f}".replace(".", ",")
+    hi_pct = f"{br['bands']['uu_tien_cao']['pct']:.2f}".replace(".", ",")
+    target_cc = jiazi_info(year_to_jiazi_index(target_year))["can_chi"]
     return {
         "target_year": target_year,
-        "target_can_chi": jiazi_info(year_to_jiazi_index(target_year))["can_chi"],
+        "target_can_chi": target_cc,
         "host_year": host_year,
         "host": jiazi_info(year_to_jiazi_index(host_year)),
         "total_evaluated": len(candidates),
@@ -184,7 +160,8 @@ def recommend_xong_dat_for_host(
         "disclaimer_vi": (
             "Gợi ý theo quy ước văn hóa dân gian & Hiệp Kỷ (TIER_C) để tham khảo chọn người vui vẻ, "
             "hòa hợp đầu năm — KHÔNG phải phán định tốt/xấu tuyệt đối. "
-            "Tỷ lệ nền 3.600 cặp (60×60): 84,03% không Lục Xung, 15,22% đạt ưu tiên cao."
+            f"Tỷ lệ nền 3.600 cặp (60×60) năm {target_cc} {target_year}: "
+            f"{nc_pct}% không Lục Xung, {hi_pct}% đạt ưu tiên cao."
         ),
         "license_scope": "PUBLIC-DOMAIN",
     }

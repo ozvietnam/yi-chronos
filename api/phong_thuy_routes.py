@@ -155,4 +155,53 @@ def phong_thuy_trach_nhat(
     return {"status": "ok", **res}
 
 
+@router.get("/tet-xuat-hanh")
+def phong_thuy_tet_xuat_hanh(
+    target_date: str = Query(..., description="Ngày dương lịch YYYY-MM-DD (vd. 2027-02-06)"),
+    purpose: str = Query("xuat_hanh", description="xuat_hanh | khai_truong | mo_hang"),
+    timezone: str = Query("Asia/Ho_Chi_Minh"),
+    birth_year: Optional[int] = Query(None, ge=1900, le=2100),
+    caller: dict = Depends(optional_caller),
+) -> dict[str, object]:
+    """Đánh giá ngày Xuất Hành / Khai Trương / Mở Hàng (gồm Hỷ–Tài Thần & Hạc Thần 60 Hoa Giáp)."""
+    rate_limit_caller(caller, bucket="phong-thuy-tet-xuat-hanh", limit=60, window_sec=60)
+    from engine.phong_thuy.tet_xuat_hanh import evaluate_tet_day
+
+    _validate_tz(timezone)
+    try:
+        res = evaluate_tet_day(target_date, purpose=purpose, timezone=timezone, birth_year=birth_year)
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail=f"Tham số không hợp lệ: {exc}") from exc
+    return {"status": "ok", **res}
+
+
+@router.get("/xong-dat")
+def phong_thuy_xong_dat(
+    host_year: int = Query(..., ge=1900, le=2100, description="Năm sinh âm/dương đại diện gia chủ"),
+    target_year: int = Query(2027, ge=1900, le=2100),
+    min_guest_year: int = Query(1955, ge=1900, le=2100),
+    max_guest_year: int = Query(2010, ge=1900, le=2100),
+    top_k: int = Query(8, ge=0, le=30),
+    include_base_rate: bool = Query(False),
+    caller: dict = Depends(optional_caller),
+) -> dict[str, object]:
+    """Gợi ý tuổi Xông Đất / Mở Hàng đầu xuân không Lục Xung, tùy chọn kèm tỷ lệ nền 3.600 cặp."""
+    rate_limit_caller(caller, bucket="phong-thuy-xong-dat", limit=60, window_sec=60)
+    from engine.phong_thuy.xong_dat import audit_xong_dat_base_rates, recommend_xong_dat_for_host
+
+    try:
+        res = recommend_xong_dat_for_host(
+            host_year,
+            target_year=target_year,
+            min_guest_year=min_guest_year,
+            max_guest_year=max_guest_year,
+            top_k=top_k,
+        )
+        if include_base_rate:
+            res["base_rate_3600"] = audit_xong_dat_base_rates(target_year)
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail=f"Tham số không hợp lệ: {exc}") from exc
+    return {"status": "ok", **res}
+
+
 __all__ = ["router"]
