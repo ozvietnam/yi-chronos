@@ -58,30 +58,11 @@
   /* Hợp nhất 100% biến legacy sang hệ chất liệu Đông phương (xóa sổ da xanh xám/cyan) */
   color: var(--read-text);
   background: var(--read-bg);
-  --bg-app: var(--read-bg);
   --bg-app-gradient:
     var(--read-grain-bg),
     radial-gradient(ellipse 84% 46% at 52% -8%, rgba(232, 190, 90, 0.13), transparent 64%),
     radial-gradient(circle at 88% 22%, rgba(184, 50, 31, 0.07), transparent 44%),
     linear-gradient(180deg, #130e0a 0%, #0e0b09 55%, #0a0806 100%);
-  --bg-card: var(--read-surface);
-  --bg-card-strong: var(--read-surface-elevated);
-  --bg-card-solid: var(--read-surface-elevated);
-  --bg-input: var(--read-bg-soft);
-  --bg-rail: var(--read-bg-soft);
-  --border-soft: var(--read-border);
-  --border-medium: var(--read-border-strong);
-  --border-accent: var(--read-border-strong);
-  --text-primary: var(--read-text);
-  --text-secondary: var(--read-text-soft);
-  --text-muted: var(--read-text-dim);
-  --text-faint: var(--read-text-faint);
-  --accent-gold: var(--read-han);
-  --accent-gold-soft: var(--read-heading);
-  --accent-teal: var(--read-jade);
-  --accent-teal-dim: var(--read-jade-soft);
-  --accent-red: var(--read-vermilion-text);
-  --accent-green: var(--read-note-accent);
 }
 
 /* Cảnh đọc: Đài Quan Tượng Đêm (Huyền Thanh trầm mặc, không neon) */
@@ -187,6 +168,31 @@
     radial-gradient(ellipse 80% 45% at 50% -6%, rgba(255, 250, 235, 0.92), transparent 65%),
     radial-gradient(circle at 86% 20%, rgba(166, 43, 26, 0.05), transparent 46%),
     linear-gradient(180deg, #f5eee0 0%, #efe4cc 100%);
+}
+
+/* Re-bind toàn bộ alias tương thích trên cả 3 cảnh đọc (CSS var() không tự tính lại qua :root) */
+:root,
+[data-reading="dark"],
+[data-reading="paper"] {
+  --bg-app: var(--read-bg);
+  --bg-card: var(--read-surface);
+  --bg-card-strong: var(--read-surface-elevated);
+  --bg-card-solid: var(--read-surface-elevated);
+  --bg-input: var(--read-bg-soft);
+  --bg-rail: var(--read-bg-soft);
+  --border-soft: var(--read-border);
+  --border-medium: var(--read-border-strong);
+  --border-accent: var(--read-border-strong);
+  --text-primary: var(--read-text);
+  --text-secondary: var(--read-text-soft);
+  --text-muted: var(--read-text-dim);
+  --text-faint: var(--read-text-faint);
+  --accent-gold: var(--read-han);
+  --accent-gold-soft: var(--read-heading);
+  --accent-teal: var(--read-jade);
+  --accent-teal-dim: var(--read-jade-soft);
+  --accent-red: var(--read-vermilion-text);
+  --accent-green: var(--read-note-accent);
 }
 
 /* ─── Reading surface: apply to any long-text reading pane ──────────────── */
