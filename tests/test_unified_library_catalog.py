@@ -347,3 +347,18 @@ def test_escape_inline_md_is_linear_on_unclosed_brackets_and_preserves_urls():
     not_table = restored_books._markdown_to_safe_pdf_html("T", "S", "| col |\n--- not a table")
     assert "<table>" not in not_table
 
+
+def test_all_three_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
+    forbidden = ("t_now", "Iron Rule", "Zero-Storage", "PUBLIC-DOMAIN", "ADR-")
+    for slug in (
+        "nhan-tuong-bang-giam-tam-tuong-tuan-tu",
+        "nhan-tuong-tay-phuong-cheiro-galton",
+        "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu",
+    ):
+        body = restored_books.get_book_content(slug)
+        assert body["status"] == "ok"
+        assert body["public_domain"] is True
+        for tok in forbidden:
+            assert tok not in body["content_md"], f"{slug} còn lọt {tok!r}"
+
+

@@ -33,8 +33,8 @@ logger = logging.getLogger(__name__)
 SCHEMA_VERSION = "2.0.0"
 
 PARADIGM_GUARD = (
-    "Trang Hội Tụ 12 môn là bản đồ đồng dạng đa phái để tự soi và chủ động ra quyết định "
-    "(Iron Rule #3/#4/#6/#8, ADR-0002): giữ độc lập từng trường phái, KHÔNG tiên tri định mệnh, "
+    "Trang Hội Tụ 12 môn là bản đồ đồng dạng đa phái để tự soi và chủ động ra quyết định: "
+    "giữ độc lập từng trường phái, KHÔNG tiên tri định mệnh, "
     "KHÔNG thay thế tư vấn y tế, pháp lý hay tài chính chuyên môn."
 )
 
@@ -1083,6 +1083,12 @@ def build_trang_hoi_tu(
             "dominant_tempo_vi": tempo_map[dom_dir],
             "resonant_elements": resonant_elements,
             "axes_active": axes_active,
+            "nhan_tuong_status": "included" if "nhan_tuong_hoc" in school_details else "opt_in_required",
+            "nhan_tuong_note_vi": (
+                None
+                if "nhan_tuong_hoc" in school_details
+                else "Chưa nhập quan sát hiện trường — mở mục Nhân Tướng Học để tự soi thêm (không lưu ảnh hay dữ liệu cá nhân)."
+            ),
         },
         "domains": domains,
         "divergences": divergences,

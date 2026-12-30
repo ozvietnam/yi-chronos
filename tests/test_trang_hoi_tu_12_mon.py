@@ -545,3 +545,21 @@ def test_kill_switch_default_off_and_precomputed_cache_fast_path(tmp_path, monke
     assert r_g8["snapshot_digest"] == r_bk["snapshot_digest"]
     get_engine.cache_clear()
 
+
+def test_paradigm_guard_clean_and_nhan_tuong_opt_in_hint():
+    no_nt = build_trang_hoi_tu(birth_datetime_local="1990-05-15T10:30:00", gender="nam", as_of_datetime_local=_AS_OF_ISO)
+    assert "ADR-" not in no_nt["paradigm_guard"]
+    assert "Iron Rule" not in no_nt["paradigm_guard"]
+    assert no_nt["overview"]["nhan_tuong_status"] == "opt_in_required"
+    assert no_nt["overview"]["nhan_tuong_note_vi"]
+
+    with_nt = build_trang_hoi_tu(
+        birth_datetime_local="1990-05-15T10:30:00",
+        gender="nam",
+        as_of_datetime_local=_AS_OF_ISO,
+        nhan_tuong_profile={"self_reported_state": "on_dinh", "gaze_steadiness": "vung"},
+    )
+    assert with_nt["overview"]["nhan_tuong_status"] == "included"
+    assert with_nt["overview"]["nhan_tuong_note_vi"] is None
+
+
