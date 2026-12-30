@@ -14,8 +14,11 @@ def test_oracle_cards_tu_vi_all_have_vietnamese_diacritics_and_mirror_parity() -
     raw_src = SRC.read_bytes()
     raw_pub = PUB.read_bytes()
     assert raw_src == raw_pub, "Bản public/oracle-cards/tu-vi/cards.json lệch so với data/tu_vi/"
+    text_src = raw_src.decode("utf-8")
+    for bad in ("/Users/", "ozvietnamdesktop", ".codex", "/home/"):
+        assert bad not in text_src, f"Lộ đường dẫn nội bộ {bad!r} trong cards.json"
 
-    data = json.loads(raw_src.decode("utf-8"))
+    data = json.loads(text_src)
     cards = data["cards"]
     assert len(cards) == 99
 
