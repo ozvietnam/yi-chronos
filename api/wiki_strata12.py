@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import logging
 from functools import lru_cache
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
@@ -96,18 +97,49 @@ def _build_cached_overview() -> dict[str, Any]:
     }
 
 
+_STATIC_CATALOG_CACHE_CONTROL = "public, max-age=300, stale-while-revalidate=600"
+
+
+@lru_cache(maxsize=1)
+def _build_cached_overview_bytes() -> tuple[bytes, str]:
+    raw = json.dumps(
+        _build_cached_overview(),
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    etag = f'W/"{hashlib.sha256(raw).hexdigest()[:16]}"'
+    return raw, etag
+
+
+def _etag_matches(if_none_match: str | None, etag: str) -> bool:
+    if not if_none_match:
+        return False
+    tokens = [tok.strip() for tok in if_none_match.split(",")]
+    return "*" in tokens or etag in tokens or etag.removeprefix("W/") in tokens
+
+
 @router.get("/overview")
-def get_wiki_12_tang_overview() -> dict[str, Any]:
-    """Tổng quan Vòng 12 góc, danh sách chuyên khảo 12 tầng & tiến độ 5 gói W-STRATA (đã nhớ đệm)."""
-    return copy.deepcopy(_build_cached_overview())
+def get_wiki_12_tang_overview(request: Request) -> Response:
+    """Tổng quan Vòng 12 góc, danh sách chuyên khảo 12 tầng & tiến độ 5 gói W-STRATA (đã nhớ đệm + ETag)."""
+    raw, etag = _build_cached_overview_bytes()
+    headers = {
+        "Cache-Control": _STATIC_CATALOG_CACHE_CONTROL,
+        "ETag": etag,
+        "Vary": "Accept-Encoding",
+    }
+    if _etag_matches(request.headers.get("if-none-match"), etag):
+        return Response(status_code=304, headers=headers)
+    return Response(content=raw, media_type="application/json", headers=headers)
 
 
 @router.get("/monographs/{slug}")
-def get_wiki_12_tang_monograph(slug: str) -> dict[str, Any]:
+def get_wiki_12_tang_monograph(slug: str, response: Response) -> dict[str, Any]:
     """Chi tiết 12 tầng của 1 chuyên khảo + bảng chiếu đồng nguyên 12 phái + bối cảnh Đa Thanh."""
     detail = get_monograph_detail(slug)
     if detail is None:
         raise HTTPException(status_code=404, detail=f"Không tìm thấy chuyên khảo: {slug}")
+    response.headers["Cache-Control"] = _STATIC_CATALOG_CACHE_CONTROL
+    response.headers["Vary"] = "Accept-Encoding"
     try:
         adr_ctx = get_monograph_adr0002_context(slug)
     except PermissionError:

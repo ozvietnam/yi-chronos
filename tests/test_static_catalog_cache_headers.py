@@ -1,0 +1,61 @@
+# -*- coding: utf-8 -*-
+"""Kiểm tra tiêu đề cache HTTP cho các danh mục tĩnh chỉ đọc (0 dữ liệu người dùng)."""
+from __future__ import annotations
+
+from fastapi.testclient import TestClient
+
+from api.main import app
+
+
+def test_wiki_overview_supports_cache_control_and_etag_304() -> None:
+    client = TestClient(app)
+    r1 = client.get("/api/wiki-12-tang/overview")
+    assert r1.status_code == 200
+    assert r1.headers.get("cache-control") == "public, max-age=300, stale-while-revalidate=600"
+    assert "Accept-Encoding" in (r1.headers.get("vary") or "")
+    etag = r1.headers.get("etag")
+    assert etag and etag.startswith('W/"')
+    data = r1.json()
+    assert data.get("metrics", {}).get("monographs_total", 0) >= 1
+
+    r2 = client.get("/api/wiki-12-tang/overview", headers={"If-None-Match": etag})
+    assert r2.status_code == 304
+    assert r2.content == b""
+    assert r2.headers.get("etag") == etag
+
+    r3 = client.get(
+        "/api/wiki-12-tang/overview",
+        headers={"If-None-Match": f'W/"khac", {etag}'},
+    )
+    assert r3.status_code == 304
+
+
+def test_wiki_monograph_cache_header_only_on_200() -> None:
+    client = TestClient(app)
+    overview = client.get("/api/wiki-12-tang/overview").json()
+    slug = overview["monographs"][0]["slug"]
+
+    ok = client.get(f"/api/wiki-12-tang/monographs/{slug}")
+    assert ok.status_code == 200
+    assert ok.headers.get("cache-control") == "public, max-age=300, stale-while-revalidate=600"
+    assert "Accept-Encoding" in (ok.headers.get("vary") or "")
+
+    miss = client.get("/api/wiki-12-tang/monographs/khong-ton-tai-xyz")
+    assert miss.status_code == 404
+    assert "public" not in (miss.headers.get("cache-control") or "")
+
+
+def test_restored_books_list_has_cache_header_and_private_routes_do_not() -> None:
+    client = TestClient(app)
+    books = client.get("/api/library/restored-books/list")
+    assert books.status_code == 200
+    assert books.headers.get("cache-control") == "public, max-age=300, stale-while-revalidate=600"
+    assert "Accept-Encoding" in (books.headers.get("vary") or "")
+    assert books.json().get("total_books", 0) >= 1
+
+    priv_get = client.get("/api/cross-paradigm/trang-hoi-tu/ung-nghiem")
+    assert priv_get.status_code in (401, 403, 503)
+    assert "public" not in (priv_get.headers.get("cache-control") or "")
+    priv_post = client.post("/api/yi-lexicon/concepts", json={})
+    assert priv_post.status_code == 401
+    assert "public" not in (priv_post.headers.get("cache-control") or "")
