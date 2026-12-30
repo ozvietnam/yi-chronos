@@ -9,12 +9,14 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from engine.tu_vi._data_path import resolve_tu_vi_data
+
 from engine.tu_vi.khop_la import IDX_TO_CHI
 from engine.tu_vi.nguyet_do import La, doc_dieu_kien
 from engine.tu_vi.toan_thu_q3 import TEN_HOA, _bang_rieng, _mo_dau
 from engine.tu_vi.viet_names import vi_star
 
-TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "trung_chau_hoa_dieu.json"
+TEP = resolve_tu_vi_data("trung_chau_hoa_dieu.json")
 CORPUS, PHAI = "tam-hop-phai-quyen-1", "trung_chau"
 
 

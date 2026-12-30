@@ -22,6 +22,8 @@ import json
 import re
 import time
 from pathlib import Path
+
+from engine.tu_vi._data_path import resolve_tu_vi_data
 from typing import Optional
 
 from engine.ai.goi_chuoi import boc_json, goi_chuoi
@@ -111,7 +113,7 @@ def _cdk_engine_cast(person) -> dict:
 
 def _load_nhap_cot() -> dict:
     """Load Nhập Cốt Tiên Kinh verdicts."""
-    p = Path(__file__).resolve().parent.parent.parent / "data/tu_vi/nhap_cot_tien_kinh_tong_doan.json"
+    p = resolve_tu_vi_data("nhap_cot_tien_kinh_tong_doan.json")
     if not p.exists():
         return {"per_star_tong_doan": []}
     with p.open() as f:

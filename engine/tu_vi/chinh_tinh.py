@@ -11,8 +11,10 @@ from dataclasses import asdict, dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
+from engine.tu_vi._data_path import resolve_tu_vi_data
 
-DATA_PATH = Path(__file__).resolve().parent.parent.parent / "data/tu_vi/chinh_tinh.json"
+
+DATA_PATH = resolve_tu_vi_data("chinh_tinh.json")
 
 
 _CORE_FIELDS = {

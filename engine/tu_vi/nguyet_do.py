@@ -19,10 +19,12 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from engine.tu_vi._data_path import resolve_tu_vi_data
+
 from engine.tu_vi.khop_la import _CHINH, IDX_TO_CHI
 from engine.tu_vi.viet_names import vi_chi, vi_star
 
-TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "nguyet_do_dieu_kien.json"
+TEP = resolve_tu_vi_data("nguyet_do_dieu_kien.json")
 PHAI = "nguyet_do_so_menh"
 MUC = {"co", "mot", "khong", "hoi", "hoimot", "khonghoi", "it2", "sang", "sangmot", "toi", "toimot", "hoisang", "chi", "gioi",
        "tai", "than", "vcd", "cochinh", "don", "hai", "luon", "can", "chinam", "ky", "hoa"}

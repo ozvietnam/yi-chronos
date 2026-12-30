@@ -17,6 +17,8 @@ from __future__ import annotations
 import json
 from collections import Counter
 from pathlib import Path
+
+from engine.tu_vi._data_path import resolve_tu_vi_data
 from typing import Any, Optional
 
 from engine.tu_vi.an_sao import BRANCHES_TVI, STEMS_TVI
@@ -85,7 +87,6 @@ SIX_SCHOOLS: tuple[dict[str, Any], ...] = (
     },
 )
 
-DATA_TU_VI_DIR = Path(__file__).resolve().parents[2] / "data" / "tu_vi"
 
 
 _BR_ASCII_TO_VI: dict[str, str] = {
@@ -107,7 +108,7 @@ def _load_brightness_agreement() -> dict[str, Any]:
         ("tan_bien", "do_sang_tan_bien.json"),
         ("trung_chau", "do_sang_trung_chau.json"),
     ):
-        p = DATA_TU_VI_DIR / fn
+        p = resolve_tu_vi_data(fn)
         if not p.is_file():
             continue
         raw = json.loads(p.read_text(encoding="utf-8"))

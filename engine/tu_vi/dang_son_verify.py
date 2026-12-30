@@ -18,7 +18,8 @@ import json
 from itertools import permutations
 from pathlib import Path
 
-_DATA = Path(__file__).resolve().parents[2] / "data" / "tu_vi"
+from engine.tu_vi._data_path import resolve_tu_vi_data
+
 
 # Vòng tương SINH + KHẮC ngũ hành (Đằng Sơn Chương 8 tr.80)
 NGU_HANH_SINH = {"mộc": "hỏa", "hỏa": "thổ", "thổ": "kim", "kim": "thủy", "thủy": "mộc"}
@@ -61,7 +62,7 @@ def _primary_hanh(s: str) -> str:
 
 
 def _load_stars():
-    d = json.loads((_DATA / "chinh_tinh.json").read_text(encoding="utf-8"))
+    d = json.loads(resolve_tu_vi_data("chinh_tinh.json").read_text(encoding="utf-8"))
     out = {}
     for s in d["stars"]:
         sid = s.get("id") or s.get("ten") or s.get("name")
@@ -129,7 +130,7 @@ def _corr(xs, ys):
 
 def verify_brightness():
     """Độ sáng canonical có tương quan với sức Trường Sinh của hành sao tại cung không?"""
-    m = json.loads((_DATA / "mieu_vuong_ham.json").read_text(encoding="utf-8"))
+    m = json.loads(resolve_tu_vi_data("mieu_vuong_ham.json").read_text(encoding="utf-8"))
     scores = {k: v["score"] for k, v in m["levels"].items()}
     table = m["table"]
     xs, ys, mism = [], [], []
@@ -179,7 +180,7 @@ def verify_brightness_relation():
     Lời sách ↔ kết quả máy khép vòng.
     """
     from collections import defaultdict
-    m = json.loads((_DATA / "mieu_vuong_ham.json").read_text(encoding="utf-8"))
+    m = json.loads(resolve_tu_vi_data("mieu_vuong_ham.json").read_text(encoding="utf-8"))
     scores = {k: v["score"] for k, v in m["levels"].items()}
     table = m["table"]
     buck, xs, ys = defaultdict(list), [], []

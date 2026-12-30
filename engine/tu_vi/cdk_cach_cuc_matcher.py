@@ -9,7 +9,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-CACH_CUC_DATA_PATH = Path(__file__).resolve().parent.parent.parent / "data/tu_vi/chieu_dom_kinh_cach_cuc.json"
+from engine.tu_vi._data_path import resolve_tu_vi_data
+
+CACH_CUC_DATA_PATH = resolve_tu_vi_data("chieu_dom_kinh_cach_cuc.json")
 
 
 def _load_cach_cuc_dict() -> dict:
@@ -21,7 +23,7 @@ def _is_star_in_mieu(star: str, branch: str) -> bool:
     """Kiểm tra sao này có đắc miếu/hỷ tại branch không.
     Đơn giản hóa: dùng Nhập Cốt hy_cung mapping.
     """
-    p = Path(__file__).resolve().parent.parent.parent / "data/tu_vi/nhap_cot_tien_kinh_tong_doan.json"
+    p = resolve_tu_vi_data("nhap_cot_tien_kinh_tong_doan.json")
     if not p.exists():
         return False
     with p.open() as f:
