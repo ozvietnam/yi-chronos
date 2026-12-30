@@ -38,6 +38,12 @@ PARADIGM_GUARD = (
     "KHÔNG thay thế tư vấn y tế, pháp lý hay tài chính chuyên môn."
 )
 
+_AXIS_LABELS_VI: dict[str, str] = {
+    "t_0": "Bản đồ gốc lúc sinh",
+    "t_now": "Bối cảnh hiện tại",
+    "t_query": "Câu hỏi đang xét",
+}
+
 DOMAIN_TABS: dict[str, tuple[str, str]] = {
     "su_nghiep": ("Sự nghiệp & định hướng", "bat-tu"),
     "tai_chinh": ("Tài chính & nguồn lực", "tu-vi"),
@@ -484,13 +490,38 @@ def build_trang_hoi_tu(
         direction = "can_boi_duong" if short["sat_count_at_menh"] else "can_bang"
         directions.append(direction)
         direction_schools.append("tu_vi")
+        sat_txt = f", có {short['sat_count_at_menh']} Lục Sát tại Mệnh" if short["sat_count_at_menh"] else ", không có Lục Sát"
+        ctx_parts: list[str] = []
+        if is_early_zi_window:
+            conv_lbl = "chuyển ngày 23:00" if early_zi_flag else "giữ ngày gốc 00:00"
+            if la_a_full and la_b_full:
+                sa = _summarize_tv_short(la_a_full)
+                sb = _summarize_tv_short(la_b_full)
+                diff_note = (
+                    "2 lá đổi cấu trúc Mệnh/chính tinh/Cục"
+                    if (
+                        la_a_full.get("chinh_tinh") != la_b_full.get("chinh_tinh")
+                        or sa["menh_branch"] != sb["menh_branch"]
+                        or sa["cuc_name"] != sb["cuc_name"]
+                    )
+                    else "2 lá cùng chính tinh & Cục (khác ngày âm/phụ tinh)"
+                )
+            else:
+                diff_note = "nên đối chiếu song song hai lá"
+            ctx_parts.append(f"Giờ Dạ Tý 23:00–23:59 (đang xem: {conv_lbl}; {diff_note})")
+        elif short.get("ngay_am"):
+            ctx_parts.append(f"sinh ngày {short['ngay_am']} âm lịch")
+        if isinstance(as_of_dt, datetime):
+            ctx_parts.append(f"mốc soi năm {as_of_dt.year}")
+        ctx_suffix = (" · " + " · ".join(ctx_parts)) if ctx_parts else ""
         return {
             **short,
             "direction": direction,
             "summary_vi": (
                 f"Mệnh ({short['menh_branch'] or '?'}) tọa {', '.join(short['menh_stars']) or 'Vô Chính Diệu'}, "
                 f"{short['cuc_name'] or '?'}"
-                + (f", có {short['sat_count_at_menh']} Lục Sát" if short["sat_count_at_menh"] else ", không có Lục Sát")
+                + sat_txt
+                + ctx_suffix
             ),
         }
 
@@ -1083,6 +1114,7 @@ def build_trang_hoi_tu(
             "dominant_tempo_vi": tempo_map[dom_dir],
             "resonant_elements": resonant_elements,
             "axes_active": axes_active,
+            "axes_active_labels_vi": [_AXIS_LABELS_VI.get(a, a) for a in axes_active],
             "nhan_tuong_status": "included" if "nhan_tuong_hoc" in school_details else "opt_in_required",
             "nhan_tuong_note_vi": (
                 None
