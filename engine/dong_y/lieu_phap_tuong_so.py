@@ -699,10 +699,10 @@ def tim_tuong_so(chan_thuong: str) -> TuongSoResult:
         primary_formula=primary,
         huong_dan_doc=huong_dan,
         iron_rule_warning=(
-            "⚠️ **Paradigm CỔ — KHÔNG thay thế y học hiện đại.** "
-            "Liệu pháp tượng số là CÔNG CỤ THIỀN ĐỊNH — đọc nhẩm để tập trung tâm + "
-            "cộng hưởng paradigm Bát Quái. Vẫn cần đi khám bác sĩ, theo phác đồ. "
-            "Em không khuyến nghị bỏ thuốc Tây hoặc Đông y chính thống."
+            "⚠️ **Phương pháp cổ — không thay thế y học hiện đại.** "
+            "Liệu pháp tượng số là công cụ tập trung hơi thở và tinh thần theo hệ Bát Quái cổ truyền. "
+            "Vẫn cần đi khám bác sĩ, tuân theo phác đồ điều trị; "
+            "không tự ý bỏ thuốc Tây y hoặc Đông y chính thống."
         ),
     )
 
@@ -712,7 +712,7 @@ def render_tuong_so_markdown(result: TuongSoResult) -> str:
         return "_(Chưa tìm thấy công thức phù hợp)_"
 
     lines = [
-        f"## 🔢 Liệu pháp Tượng Số (paradigm cổ độc đáo)\n",
+        f"## 🔢 Liệu pháp Tượng Số (phương pháp cổ)\n",
         f"_Triệu chứng:_ **{result.chan_thuong_input}**\n",
         f"### 🎯 Tượng số ưu tiên: **{result.primary_formula['tuong_so']}**\n",
         f"**Ý nghĩa:** {result.primary_formula['y_nghia']}\n",
@@ -734,7 +734,7 @@ def render_tuong_so_markdown(result: TuongSoResult) -> str:
     for pp in PHUONG_PHAP_LAP_SO:
         lines.append(f"\n**{pp['phuong_phap']}**")
         lines.append(f"- Ví dụ: {pp['vi_du']}")
-        lines.append(f"- Case: _{pp['case']}_")
+        lines.append(f"- Trường hợp: _{pp['case']}_")
 
     # Quy tắc số 0
     lines.append("\n### 🔢 Quy tắc số 0")
