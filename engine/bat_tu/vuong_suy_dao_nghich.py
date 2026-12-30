@@ -238,12 +238,12 @@ def detect_vuong_suy_paradox(day_element: str, element_counts: dict[str, float])
         "paradigm_text": paradox["paradigm"],
         "narrative": (
             f"**Vượng-Suy Điên Đảo (Trích Thiên Tủy Ch.17)** ⚡⚡⚡\n\n"
-            f"Day Master {day_element.title()} đang ở trạng thái **{state_vi}** "
+            f"Nhật chủ {day_element.title()} đang ở trạng thái **{state_vi}** "
             f"({dm_share*100:.0f}% Tứ Trụ).\n\n"
             f"→ Theo Nhậm Thiết Tiều: {paradox['paradigm']}.\n\n"
-            f"**Dụng Thần đề xuất (nghịch logic thông thường)**: **{paradox['suggested_use'].title()}** "
+            f"**Dụng Thần đề xuất (nghịch cách đọc thông thường)**: **{paradox['suggested_use'].title()}** "
             f"({paradox['use_role']}).\n\n"
-            f"⚠️ Đây là 1 trong 20 lý lẽ điên đảo của Trích Thiên Tủy — KHÁC với heuristic vượng-suy "
+            f"⚠️ Đây là 1 trong 20 lý lẽ điên đảo của Trích Thiên Tủy — KHÁC với quy tắc cân bằng vượng-suy "
             f"thông thường. Khi 1 hành đến cực điểm, dụng thần phải đảo ngược."
         ),
         "source": "Trích Thiên Tủy bình chú — Nhậm Thiết Tiều, Chương 17 Suy Vượng, tr.66-67",
