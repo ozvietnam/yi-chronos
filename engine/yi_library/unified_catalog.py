@@ -99,6 +99,7 @@ BOOK_SUBJECT_OVERRIDES: dict[str, str] = {
     "tu-vi-nghiem-ly-tinh-dien": "tu_vi",
     "tu-vi-thuc-chung-tong-hop": "tu_vi",
     "chieu-dom-nhap-cot-q4": "tu_vi",
+    "toan-thu-q4-phu-thi": "tu_vi",
     # Tứ Trụ — Bát Tự (6)
     "du-doan-tu-tru-thieu-vy-hoa": "bat_tu",
     "tu-xem-van-menh-theo-tu-tru": "bat_tu",
