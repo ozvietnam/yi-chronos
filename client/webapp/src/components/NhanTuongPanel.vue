@@ -1439,6 +1439,9 @@ onBeforeUnmount(() => {
         <p v-if="report.portrait_synthesis?.new_year_focus_vi" class="nt-muted">
           {{ report.portrait_synthesis.new_year_focus_vi }}
         </p>
+        <p v-if="report.portrait_synthesis?.active_tiet_khi_khi_sac?.summary_vi" class="nt-muted nt-tiet-khi-line">
+          <strong>Nhịp tiết khí hiện hành:</strong> {{ report.portrait_synthesis.active_tiet_khi_khi_sac.summary_vi }}
+        </p>
         <div v-if="report.portrait_synthesis?.seven_day_plan?.length" class="nt-plan-grid">
           <div v-for="step in report.portrait_synthesis.seven_day_plan" :key="step.slot" class="nt-plan-step">
             <span class="nt-plan-slot">{{ step.slot }}</span>
