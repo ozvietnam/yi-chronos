@@ -200,9 +200,8 @@ def _Q13_dia_khong_at_phuc_or_phu_or_tu(la_so: dict) -> dict[str, Any]:
 _PHUC_DUC_COMBO_WARN = {
     frozenset({"Liêm Trinh", "Thất Sát"}): (
         "⚠ Phúc Đức = Liêm-Thất + Phu Thê tổ hợp Tử-Tham/Vũ-Tham → "
-        "sách Trung Châu §5.3.6: 'mệnh xướng kĩ' (cổ, cảnh báo). "
-        "HIỆN ĐẠI: tâm lý dễ thiên ham muốn vật chất + tình dục lẫn lộn, "
-        "cần kỷ luật bản thân trong hôn nhân"
+        "sách cổ Trung Châu Q2 §5.3.6 có cách diễn đạt khắt khe về thời xưa; "
+        "trong bối cảnh hiện đại chỉ đọc là lời nhắc cân bằng cảm xúc và vật chất, giữ kỷ luật cá nhân"
     ),
     frozenset({"Tử Vi", "Phá Quân"}): (
         "⚠ Phúc Đức = Tử-Phá → tâm bất an, dễ thay đổi quyết định hôn nhân, "
@@ -255,7 +254,7 @@ def _Q15_ta_huu_at_phuc_duc(la_so: dict) -> dict[str, Any]:
             "detected": True,
             "is_cat": False,
             "stars": sorted(pair),
-            "paradigm": f"⚠ {next(iter(pair))} LẺ tại Phúc Đức → sách: cảnh báo tái hôn / người thứ ba xen vào",
+            "paradigm": f"⚠ {next(iter(pair))} LẺ tại Phúc Đức → sách cổ ghi nhận xu hướng biến động tình cảm; nên giữ ranh giới và giao tiếp rõ ràng",
         }
     return {"detected": False, "paradigm": "Không có Tả-Hữu tại Phúc Đức"}
 
@@ -278,7 +277,7 @@ def _Q16_khoi_viet_at_phuc_duc(la_so: dict) -> dict[str, Any]:
             "detected": True,
             "is_cat": False,
             "stars": sorted(pair),
-            "paradigm": f"⚠ {next(iter(pair))} LẺ tại Phúc Đức → cảnh báo: quý nhân lệch, tái hôn / người thứ ba xen",
+            "paradigm": f"⚠ {next(iter(pair))} LẺ tại Phúc Đức → sách cổ ghi nhận trợ lực chưa cân xứng; nên giữ ranh giới và chia sẻ đều hai phía",
         }
     return {"detected": False, "paradigm": "Không có Khôi-Việt tại Phúc Đức"}
 
@@ -608,10 +607,10 @@ def _Q22_sao_doi_cap_3_cung(la_so: dict) -> dict[str, Any]:
         "paradigm": (
             f"📊 Sao đôi (sách Trung Châu p30): {summary_short}. "
             + " · ".join(notes)
-            + f" → Quy tắc: 1 cặp ĐÔI mạnh hơn 3-4 sao LẺ. "
+            + " → Quy tắc: 1 cặp ĐÔI mạnh hơn 3-4 sao LẺ. "
             + (f"Có {total_pairs} cặp ĐÔI = trợ lực + đoàn tụ. "
                if total_pairs > 0 else "")
-            + (f"Có {total_le} sao LẺ = cảnh báo nhẹ tái hôn / người thứ ba / cô độc."
+            + (f"Có {total_le} sao LẺ = lưu ý nhẹ về cảm giác tự gánh hoặc biến động quan hệ, nên giữ giao tiếp rõ ràng."
                if total_le > 0 else "")
         ),
     }

@@ -22,7 +22,7 @@ const MOCK_OVERVIEW = {
     },
   ],
   metrics: { diamond_monographs_count: 4, monographs_total: 12, grounded_schools_count: 12, published_cards_count: 12 },
-  work_packages: [{ id: "W-STRATA-01", title_vi: "Gói Bát Tự", target_file: "engine/yi_wiki/packs/pack_bat_tu.json", diamond_monographs_done: 1, published_cards_done: 1, wave_rules_available: 22 }],
+  work_packages: [{ id: "W-STRATA-01", title_vi: "Gói Bát Tự", diamond_monographs_done: 1, published_cards_done: 1, wave_rules_available: 22 }],
 };
 
 const MOCK_DETAIL = {

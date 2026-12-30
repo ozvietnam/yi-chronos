@@ -94,6 +94,11 @@ def test_api_wiki_12_tang_3_endpoints_cong_khai():
     assert ov["metrics"]["ratchet_ok"] is True
     assert ov["metrics"]["diamond_monographs_count"] >= 4
     assert len(ov["work_packages"]) == 5
+    ov_text = str(ov)
+    for tok in ("owner_hint", "target_file", "Đội Thợ", "yi-bat-tu", "yi-tu-vi", "engine/yi_wiki/packs/"):
+        assert tok not in ov_text, f"overview còn lộ {tok!r}"
+    import re as _re
+    assert not _re.search(r"\bADR-\d+\b", ov_text), "overview còn lộ mã ADR-xxxx"
 
     r_det = client.get("/api/wiki-12-tang/monographs/bat-tu-trung-hoa-va-dao-chieu-80")
     assert r_det.status_code == 200
