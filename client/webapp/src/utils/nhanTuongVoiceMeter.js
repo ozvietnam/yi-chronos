@@ -76,13 +76,17 @@ function estimateWindowPitchAndClarity(samples, start, winLen, sampleRate, scrat
  *
  * @param {Float32Array} samples
  * @param {number} sampleRate
- * @returns {{ suggestedCode: string, f0Hz: number, clarity: number, burstRatePerSec: number, rms: number, summaryVi: string }}
+ * @returns {{ suggestedCode: string, suggestedAmDuAm: string, thanhScore: number, amScore: number, classicalNoteVi: string, f0Hz: number, clarity: number, burstRatePerSec: number, rms: number, summaryVi: string }}
  */
 export function analyzePcmVoiceBuffer(samples, sampleRate = 16000) {
   if (!(samples instanceof Float32Array) || samples.length < 256 || !Number.isFinite(sampleRate) || sampleRate <= 0) {
     if (samples instanceof Float32Array) samples.fill(0);
     return {
       suggestedCode: "chua_ro",
+      suggestedAmDuAm: "chua_ro",
+      thanhScore: 0,
+      amScore: 0,
+      classicalNoteVi: "",
       f0Hz: 0,
       clarity: 0,
       burstRatePerSec: 0,
@@ -96,6 +100,9 @@ export function analyzePcmVoiceBuffer(samples, sampleRate = 16000) {
   let clarity = 0;
   let burstRatePerSec = 0;
   let voicedWindowCount = 0;
+  let voicedFrameCount = 0;
+  let envelopeStability = 0;
+  let offsetDecayScore = -1;
 
   try {
     const n = samples.length;
@@ -108,36 +115,72 @@ export function analyzePcmVoiceBuffer(samples, sampleRate = 16000) {
     }
     rms = Math.sqrt(sumSq / n);
 
-    // 2. Đo nhịp bật âm theo khung 25 ms
+    // 2. Đo nhịp bật âm, độ đều lực phát (Thanh) và độ lắng cuối cụm âm (Âm) theo khung 25 ms
     const frameLen = Math.max(64, Math.floor(sampleRate * 0.025));
     const frameCount = Math.floor(n / frameLen);
     if (frameCount >= 4) {
       const env = new Float32Array(frameCount);
-      let maxEnv = 0;
-      for (let f = 0; f < frameCount; f += 1) {
-        let e = 0;
-        const start = f * frameLen;
-        for (let k = 0; k < frameLen; k += 1) {
-          const v = samples[start + k];
-          e += v * v;
+      try {
+        let maxEnv = 0;
+        for (let f = 0; f < frameCount; f += 1) {
+          let e = 0;
+          const start = f * frameLen;
+          for (let k = 0; k < frameLen; k += 1) {
+            const v = samples[start + k];
+            e += v * v;
+          }
+          const val = Math.sqrt(e / frameLen);
+          env[f] = val;
+          if (val > maxEnv) maxEnv = val;
         }
-        const val = Math.sqrt(e / frameLen);
-        env[f] = val;
-        if (val > maxEnv) maxEnv = val;
-      }
-      const thresh = Math.max(VOICED_RMS_MIN, maxEnv * 0.35);
-      let bursts = 0;
-      let active = false;
-      for (let f = 0; f < frameCount; f += 1) {
-        if (!active && env[f] >= thresh) {
-          bursts += 1;
-          active = true;
-        } else if (active && env[f] < thresh * 0.6) {
-          active = false;
+        const thresh = Math.max(VOICED_RMS_MIN, maxEnv * 0.35);
+        const quietFloor = Math.max(VOICED_RMS_MIN * 0.6, maxEnv * 0.14);
+        let bursts = 0;
+        let active = false;
+        let activeSum = 0;
+        let activeSq = 0;
+        let offsetCount = 0;
+        let smoothOffsetCount = 0;
+
+        for (let f = 0; f < frameCount; f += 1) {
+          const val = env[f];
+          if (val >= thresh) {
+            voicedFrameCount += 1;
+            activeSum += val;
+            activeSq += val * val;
+          }
+          if (!active && val >= thresh) {
+            bursts += 1;
+            active = true;
+          } else if (active && val < thresh * 0.6) {
+            active = false;
+            // Kiểm tra độ lắng cuối cụm âm trong 6 khung tiếp theo (25–150 ms) — "Âm chủ liễm"
+            offsetCount += 1;
+            const prevPeak = f > 0 ? env[f - 1] : val;
+            let settledCleanly = false;
+            for (let d = 0; d <= 6 && f + d < frameCount; d += 1) {
+              if (env[f + d] <= quietFloor) {
+                // Giảm dần về nền êm trong <= 150 ms và không tụt quá gắt về 0 ở mẫu kế ngay tức thì
+                settledCleanly = d >= 1 || prevPeak < maxEnv * 0.5;
+                break;
+              }
+            }
+            if (settledCleanly) smoothOffsetCount += 1;
+          }
         }
+        if (voicedFrameCount >= 2 && activeSum > 0) {
+          const meanAct = activeSum / voicedFrameCount;
+          const variance = Math.max(0, activeSq / voicedFrameCount - meanAct * meanAct);
+          const cv = Math.sqrt(variance) / meanAct;
+          envelopeStability = Math.max(0, Math.min(1, 1 - cv));
+        }
+        if (offsetCount > 0) {
+          offsetDecayScore = smoothOffsetCount / offsetCount;
+        }
+        burstRatePerSec = bursts / durationSec;
+      } finally {
+        env.fill(0);
       }
-      env.fill(0);
-      burstRatePerSec = bursts / durationSec;
     }
 
     // 3. Quét F0 & clarity trên nhiều cửa sổ hữu thanh (64 ms), lấy trung vị
@@ -189,8 +232,36 @@ export function analyzePcmVoiceBuffer(samples, sampleRate = 16000) {
     summaryVi = "Âm sắc trầm, nhịp hơi đều và ổn định.";
   }
 
+  let thanhScore = 0;
+  let amScore = 0;
+  let suggestedAmDuAm = "chua_ro";
+  let classicalNoteVi = "";
+
+  if (rms >= VOICED_RMS_MIN && voicedWindowCount > 0) {
+    thanhScore = Math.round(Math.max(0, Math.min(1, 0.5 * clarity + 0.5 * envelopeStability)) * 100);
+    const decayBase = offsetDecayScore >= 0 ? offsetDecayScore : Math.max(0, Math.min(1, clarity * 0.85));
+    amScore = Math.round(Math.max(0, Math.min(1, 0.6 * decayBase + 0.4 * clarity)) * 100);
+
+    if (voicedFrameCount >= 4 && amScore >= 60 && clarity >= 0.45) {
+      suggestedAmDuAm = "thu_gon_deu";
+      classicalNoteVi =
+        "Đối chiếu Băng Giám (Ch. 6 — Thanh âm): lực phát (Thanh) đều và độ lắng (Âm) gọn gợi nhịp hơi ổn định lúc này — không dùng để đoán vận hạn hay sức khỏe.";
+    } else if (voicedFrameCount >= 2 && (amScore < 45 || thanhScore < 40)) {
+      suggestedAmDuAm = "hut_hoi";
+      classicalNoteVi =
+        "Đối chiếu Băng Giám (Ch. 6 — Thanh âm): lực phát hoặc độ lắng cuối câu còn dao động — thử thả lỏng vai, hít sâu và nói chậm từng cụm.";
+    } else {
+      classicalNoteVi =
+        "Đối chiếu Băng Giám (Ch. 6 — Thanh âm): Thanh là lực mở tiếng, Âm là độ lắng khi ngắt câu — tham chiếu luyện hơi thở tự nhiên.";
+    }
+  }
+
   return {
     suggestedCode,
+    suggestedAmDuAm,
+    thanhScore,
+    amScore,
+    classicalNoteVi,
     f0Hz: Math.round(f0Hz * 10) / 10,
     clarity: Math.round(clarity * 100) / 100,
     burstRatePerSec: Math.round(burstRatePerSec * 100) / 100,

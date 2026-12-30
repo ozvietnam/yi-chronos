@@ -176,4 +176,47 @@ describe("nhanTuongVoiceMeter — đo nhịp giọng 5 giây cục bộ (0 lưu 
       Object.defineProperty(globalThis, "window", { configurable: true, value: origWin });
     }
   });
+
+  it("chấm Thanh (lực phát) và Âm (độ lắng) chuẩn Băng Giám Ch.6 cho câu nói ngắt mượt", () => {
+    const n = Math.floor(SR * 1.6);
+    const pcm = new Float32Array(n);
+    // 2 cụm âm 180 Hz, mỗi cụm 0.45s, giảm dần mượt trong 0.12s (đúng nhịp thu gọn đều)
+    for (const startSec of [0.05, 0.85]) {
+      const start = Math.floor(startSec * SR);
+      const len = Math.floor(0.55 * SR);
+      for (let i = 0; i < len && start + i < n; i += 1) {
+        const t = i / SR;
+        let gain = 1.0;
+        if (t > 0.40) gain = Math.max(0, 1 - (t - 0.40) / 0.15);
+        pcm[start + i] = 0.28 * gain * Math.sin((2 * Math.PI * 180 * i) / SR);
+      }
+    }
+    const res = analyzePcmVoiceBuffer(pcm, SR);
+    expect(res.thanhScore).toBeGreaterThanOrEqual(70);
+    expect(res.amScore).toBeGreaterThanOrEqual(60);
+    expect(res.suggestedAmDuAm).toBe("thu_gon_deu");
+    expect(res.classicalNoteVi).toContain("Băng Giám");
+    expect(res.classicalNoteVi).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-/);
+    expect(pcm.every((v) => v === 0)).toBe(true);
+  });
+
+  it("phát hiện hut_hoi khi tín hiệu nhiễu/chao đảo và đặt 0 cho bộ đệm im lặng", () => {
+    const n = Math.floor(SR * 0.8);
+    const noisy = new Float32Array(n);
+    let seed = 4242;
+    for (let i = 0; i < n; i += 1) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      noisy[i] = ((seed / 0xffffffff) * 2 - 1) * 0.25;
+    }
+    const resNoisy = analyzePcmVoiceBuffer(noisy, SR);
+    expect(resNoisy.suggestedAmDuAm).toBe("hut_hoi");
+    expect(resNoisy.amScore).toBeLessThan(45);
+    expect(noisy.every((v) => v === 0)).toBe(true);
+
+    const silent = new Float32Array(1024);
+    const resSilent = analyzePcmVoiceBuffer(silent, SR);
+    expect(resSilent.thanhScore).toBe(0);
+    expect(resSilent.amScore).toBe(0);
+    expect(resSilent.suggestedAmDuAm).toBe("chua_ro");
+  });
 });
