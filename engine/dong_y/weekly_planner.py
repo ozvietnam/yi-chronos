@@ -182,7 +182,7 @@ def build_weekly_plan(
         elif chi_el == "mộc":
             thuc_an = ["Rau xanh đậm", "Kỷ tử + đậu xanh", "Mộc nhĩ đen"]
         elif chi_el == "hỏa":
-            thuc_an = ["Mướp đắng (giải Hỏa cho Anh)", "Trà sen", "Long nhãn"]
+            thuc_an = ["Mướp đắng (giải Hỏa)", "Trà sen", "Long nhãn"]
         elif chi_el == "thổ":
             thuc_an = ["Gạo lứt + bí đỏ", "Khoai lang", "Mật ong (ít)"]
         elif chi_el == "kim":

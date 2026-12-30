@@ -863,7 +863,7 @@ def build_trang_hoi_tu(
                 (f"Cung {menh_quai} ({group_lbl}{', '.join(cat_dirs)}). " if menh_quai and cat_dirs else "")
                 + f"3 ngày thuận gần nhất: {top_dates or 'chưa đủ dữ liệu'}."
                 + first_detail
-                + (f" Dương Trạch khí hậu {pt_phys_score:.1f}/100 ({pt_bt_group or '?'})." if dt_info else "")
+                + (f" Dương Trạch khí hậu {pt_phys_score:.1f}/100 ({'cát' if pt_bt_group == 'cat' else ('hung' if pt_bt_group == 'hung' else (pt_bt_group or 'chưa rõ'))})." if dt_info else "")
             ),
         }
 
@@ -1068,7 +1068,7 @@ def build_trang_hoi_tu(
         divergences.append({
             "chu_de": "Không gian sống (Vật lý khí hậu ↔ Bát Trạch)",
             "goc_nhin_a": f"Vật lý kiến trúc (đo thực tế): {pt_phys_score:.1f}/100",
-            "goc_nhin_b": f"Bát Trạch (quy ước truyền thống): {pt_bt_group}",
+            "goc_nhin_b": f"Bát Trạch (quy ước truyền thống): {'cát' if pt_bt_group == 'cat' else ('hung' if pt_bt_group == 'hung' else pt_bt_group)}",
             "ly_do": "Ánh sáng/gió đo được khác với quy ước phương vị truyền thống.",
             "cach_dung": "Ưu tiên giải pháp thông gió và che nắng thực đo trước khi bố trí phong thủy biểu trưng.",
         })

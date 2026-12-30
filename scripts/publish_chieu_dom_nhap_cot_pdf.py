@@ -281,7 +281,7 @@ def build_content() -> str:
         "2. **Đọc đúng quy ước âm dương:** Trước khi đối chiếu bất kỳ đoạn trích nào của Chiếu Đởm Kinh, cần nhớ 10 Thiên Can tại đây đảo cực so với phép chính thống.",
         "3. **Giữ tinh thần bất khả chấp nhất:** Chính Nhập Cốt Tiên Kinh khép lại bằng lời dặn không chấp cứng một công thức duy nhất. Cổ thư là kho kinh nghiệm đáng trân trọng, nhưng mọi ứng dụng hiện đại đều phải kiểm chứng minh bạch và tôn trọng quyền tự chủ của con người.",
         "",
-        "Phụ chú bản quyền: Trích dẫn cổ văn lấy từ bản khắc Minh triều Tử Vi Đẩu Số Toàn Thư Quyển 4 thuộc phạm vi công cộng (PUBLIC-DOMAIN). Phần biên khảo, đối chiếu thống kê và diễn giải tiếng Việt được phát hành phục vụ học thuật mở.",
+        "Phụ chú bản quyền: Trích dẫn cổ văn lấy từ bản khắc Minh triều Tử Vi Đẩu Số Toàn Thư Quyển 4 thuộc phạm vi công cộng. Phần biên khảo, đối chiếu thống kê và diễn giải tiếng Việt được phát hành phục vụ học thuật mở.",
         "",
     ]
 

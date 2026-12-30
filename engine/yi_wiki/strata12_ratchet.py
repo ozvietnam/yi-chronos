@@ -56,7 +56,7 @@ WORK_PACKAGES_W_STRATA: tuple[dict[str, Any], ...] = (
     },
     {
         "id": "W-STRATA-03",
-        "title_vi": "Gói Chiêm sự t_query (Chu Dịch, Mai Hoa, Lục Hào, Kỳ Môn)",
+        "title_vi": "Gói Chiêm sự — thời điểm hỏi (Chu Dịch, Mai Hoa, Lục Hào, Kỳ Môn)",
         "target_file": "engine/yi_wiki/packs/pack_chiem_su_tq.json",
         "schools": ("chu_dich", "mai_hoa", "luc_hao", "ky_mon"),
         "owner_hint": "Đội nội dung Dịch học + Đội Thợ 0-Token",
@@ -70,7 +70,7 @@ WORK_PACKAGES_W_STRATA: tuple[dict[str, Any], ...] = (
     },
     {
         "id": "W-STRATA-05",
-        "title_vi": "Gói Hiện trường t_now (Phong Thủy, Đông Y W05 Nội Kinh, Nhân Tướng)",
+        "title_vi": "Gói Hiện trường — thời điểm thực tế (Phong Thủy, Đông Y W05 Nội Kinh, Nhân Tướng)",
         "target_file": "engine/yi_wiki/packs/pack_hien_truong_tnow.json",
         "schools": ("phong_thuy", "dong_y_van_khi", "nhan_tuong_hoc"),
         "owner_hint": "Đội nội dung Hiện trường & W05",

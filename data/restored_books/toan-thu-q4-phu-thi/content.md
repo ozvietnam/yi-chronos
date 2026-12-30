@@ -689,4 +689,4 @@ Phần này bảo lưu nguyên thứ tự trang 287–296 của bản khắc (th
 2. **Tôn trọng chữ khuyết và mẫu ẩn danh:** Chữ mỗ (某) và ô khuyết □ nhắc rằng cổ nhân viết khung ví dụ mở, không phải lời định sẵn cho một cá nhân cụ thể.
 3. **Không trộn hai hệ sao:** Phần tr. 287–296 thuộc hệ 18 Phi Tinh song song, không đem ghép thẳng vào bảng 14 chính tinh Tử Vi.
 
-Phụ chú bản quyền: Trích dẫn cổ văn lấy từ bản khắc Minh triều Tử Vi Đẩu Số Toàn Thư Quyển 4 thuộc phạm vi công cộng (PUBLIC-DOMAIN). Phần biên khảo, lọc trùng, thống kê sắc thái và trình bày tiếng Việt phát hành phục vụ học thuật mở.
+Phụ chú bản quyền: Trích dẫn cổ văn lấy từ bản khắc Minh triều Tử Vi Đẩu Số Toàn Thư Quyển 4 thuộc phạm vi công cộng. Phần biên khảo, lọc trùng, thống kê sắc thái và trình bày tiếng Việt phát hành phục vụ học thuật mở.

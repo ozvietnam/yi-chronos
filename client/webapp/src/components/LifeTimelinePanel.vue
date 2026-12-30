@@ -36,7 +36,7 @@ const ASPECT_VI = {
 };
 
 const ASPECT_DESC = {
-  return: "Hành tinh quay về chính vị trí lúc anh sinh ra. Thường cảm nhận như một chu kỳ khép — mở.",
+  return: "Hành tinh quay về chính vị trí lúc bạn sinh ra. Thường cảm nhận như một chu kỳ khép — mở.",
   square: "Hành tinh tạo góc 90° với vị trí sinh — căng thẳng cấu trúc, đòi hỏi điều chỉnh hướng đi.",
   opposition: "Hành tinh đối diện vị trí sinh — căng thẳng đối lập, thường lộ ra điểm cân bằng cần xử lý."
 };
