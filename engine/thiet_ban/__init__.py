@@ -8,6 +8,6 @@ Design: docs/design/engine-hoang-cuc-thiet-ban-2026-06-10.md
 
 METHOD_ID = "thiet_ban_tra_cuu_v1"
 SOURCE_REF = (
-    "铁板神数 — (Tống) Thiệu Khang Tiết trứ, Trung Châu Cổ Tịch Xuất Bản Xã. "
-    "Bảng tra ensemble 2 nguồn OCR (MinerU model.json × qwen2.5-VL), 2026-06-11."
+    "Thiết Bản Thần Số (鐵板神數) — (Tống) Thiệu Khang Tiết trứ, Trung Châu Cổ Tịch Xuất Bản Xã. "
+    "Bảng tra điều văn đã đối chiếu từ bản in gốc."
 )

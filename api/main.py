@@ -5904,7 +5904,7 @@ def yi_wiki_luu_van_snapshot(req: LuuVanSnapshotRequest, request: Request) -> di
     # Cấp 1: auto-load birth từ user profile (nếu logged in)
     birth: BirthInfo | None = None
     birth_lunar_info = None
-    birth_source = "unknown"
+    birth_source = "Chưa xác định"
 
     if req.auto_load_user:
         # Try get user from session — reuse existing auth logic
@@ -5913,14 +5913,14 @@ def yi_wiki_luu_van_snapshot(req: LuuVanSnapshotRequest, request: Request) -> di
             if user_data and user_data.get("birth_iso"):
                 # Birth ISO format: "1988-06-05T23:30:00"
                 birth, birth_lunar_info = _solar_to_birthinfo(user_data["birth_iso"])
-                birth_source = f"user_profile:{user_data.get('user_id', '?')}"
+                birth_source = "Hồ sơ tài khoản"
         except Exception:
             pass
 
     # Cấp 2: từ solar string
     if birth is None and req.birth_solar:
         birth, birth_lunar_info = _solar_to_birthinfo(doi_gio.gio_chuan(req.birth_solar, req.timezone))
-        birth_source = "solar_input"
+        birth_source = "Ngày giờ dương lịch bạn nhập"
 
     # Cấp 3: lunar trực tiếp (backward compat)
     if birth is None and req.birth_year_chi:
@@ -5930,7 +5930,7 @@ def yi_wiki_luu_van_snapshot(req: LuuVanSnapshotRequest, request: Request) -> di
             lunar_day=req.birth_lunar_day or 1,
             hour_chi=req.birth_hour_chi or "Tý",
         )
-        birth_source = "lunar_input"
+        birth_source = "Ngày giờ âm lịch bạn nhập"
 
     if birth is None:
         raise HTTPException(400, (
@@ -6444,7 +6444,11 @@ def yi_wiki_maihoa_luan_sau(req: MaiHoaLuanSauRequest, caller: dict = Depends(re
         r = call_llm_luan_sau(loi_nhac)
     except Exception as exc:
         raise HTTPException(503, "Máy viết bài đang bận, bạn thử lại sau ít phút.") from exc
-    return {"status": "ok", "narrative": bo_cau_sai_the(bo_ngoac_cau_la(r["narrative"], loi_nhac), bai)}
+    import re as _re
+
+    narrative = bo_cau_sai_the(bo_ngoac_cau_la(r["narrative"], loi_nhac), bai)
+    narrative = _re.sub(r"\*\*([^*]+)\*\*", r"\1", narrative).replace("**", "").strip()
+    return {"status": "ok", "narrative": narrative}
 
 
 class CorrelateCastInput(MaiHoaGieo):

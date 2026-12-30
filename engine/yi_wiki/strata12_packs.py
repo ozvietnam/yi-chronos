@@ -11,6 +11,7 @@ from __future__ import annotations
 import copy
 import json
 import sqlite3
+import threading
 import time
 from pathlib import Path
 from typing import Any
@@ -26,6 +27,42 @@ from engine.yi_wiki.strata12 import (
 from engine.yi_wiki.strata12_seeds import GOLDEN_MONOGRAPHS, GOLDEN_RULE_CARDS
 
 DEFAULT_PACKS_DIR = Path(__file__).resolve().parent / "packs"
+_MERGED_CACHE_LOCK = threading.Lock()
+_MERGED_CACHE: dict[
+    tuple[str, tuple[tuple[str, int, int], ...]],
+    tuple[list[dict[str, Any]], list[dict[str, Any]]],
+] = {}
+_MAX_MERGED_CACHE_ENTRIES = 8
+
+
+def _packs_dir_sig(target: Path) -> tuple[tuple[str, int, int], ...]:
+    if not target.exists():
+        return ()
+    rows: list[tuple[str, int, int]] = []
+    for path in sorted(target.glob("*.json")):
+        try:
+            st = path.stat()
+        except OSError:
+            continue
+        rows.append((path.name, st.st_mtime_ns, st.st_size))
+    return tuple(rows)
+
+
+def _get_merged_cached(
+    packs_dir: Path | None = None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    target = (Path(packs_dir) if packs_dir is not None else DEFAULT_PACKS_DIR).resolve()
+    key = (str(target), _packs_dir_sig(target))
+    with _MERGED_CACHE_LOCK:
+        hit = _MERGED_CACHE.get(key)
+        if hit is not None:
+            return hit
+    built = _merge_monograph_and_cards(target)
+    with _MERGED_CACHE_LOCK:
+        if len(_MERGED_CACHE) >= _MAX_MERGED_CACHE_ENTRIES:
+            _MERGED_CACHE.clear()
+        _MERGED_CACHE[key] = built
+    return built
 
 
 def load_diamond_packs(packs_dir: Path | None = None) -> list[dict[str, Any]]:
@@ -139,18 +176,19 @@ _EXTRA_SCHOOL_LABELS_VI: dict[str, str] = {
 
 def get_merged_monographs(packs_dir: Path | None = None) -> list[dict[str, Any]]:
     """Trả danh sách hợp nhất đủ 12+ chuyên khảo (bản Kim Cương xếp đầu)."""
-    monos, _ = _merge_monograph_and_cards(packs_dir)
-    return monos
+    monos, _ = _get_merged_cached(packs_dir)
+    return copy.deepcopy(monos)
 
 
 def get_monograph_detail(slug: str, packs_dir: Path | None = None) -> dict[str, Any] | None:
     """Trả chi tiết đầy đủ 12 tầng của 1 chuyên khảo kèm bảng chiếu đồng nguyên 12 phái."""
-    monos, _ = _merge_monograph_and_cards(packs_dir)
+    monos, _ = _get_merged_cached(packs_dir)
     for mono in monos:
         if mono.get("slug") == slug:
-            root_rel = mono.get("root_relation") or "DONG_DANG"
-            mono["cross_school_projections"] = project_root_relation(root_rel)
-            return mono
+            out = copy.deepcopy(mono)
+            root_rel = out.get("root_relation") or "DONG_DANG"
+            out["cross_school_projections"] = project_root_relation(root_rel)
+            return out
     return None
 
 
@@ -160,8 +198,8 @@ def load_all_published_cards(
     packs_dir: Path | None = None,
 ) -> list[dict[str, Any]]:
     """Trả toàn bộ thẻ vị từ ở trạng thái `published` (đã hợp nhất hạt giống + gói JSON mới)."""
-    _, cards = _merge_monograph_and_cards(packs_dir)
-    out = [c for c in cards if c.get("status") == "published"]
+    _, cards = _get_merged_cached(packs_dir)
+    out = [copy.deepcopy(c) for c in cards if c.get("status") == "published"]
     if school is not None:
         out = [c for c in out if c.get("school") == school]
     return out

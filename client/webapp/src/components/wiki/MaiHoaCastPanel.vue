@@ -90,11 +90,19 @@ watch([viec, ung, tuThe], async () => {
   }
 });
 
+function lamSachLuanSau(text) {
+  return String(text || "")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*\*/g, "")
+    .trim();
+}
+
 async function docLienMach() {
   baiLoading.value = true;
   baiLoi.value = bai.value = "";
   try {
-    bai.value = (await gui("/api/yi-wiki/maihoa/luan-sau-kinhdich", { ...goi(), luc: kq.value.cast.inputs.luc || luc.value, user_question: cauHoi.value || null })).narrative;
+    const raw = (await gui("/api/yi-wiki/maihoa/luan-sau-kinhdich", { ...goi(), luc: kq.value.cast.inputs.luc || luc.value, user_question: cauHoi.value || null })).narrative;
+    bai.value = lamSachLuanSau(raw);
   } catch (e) {
     baiLoi.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
@@ -231,7 +239,7 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
         <button type="button" class="chinh" :disabled="baiLoading" @click="docLienMach">{{ baiLoading ? "Đang viết, chừng nửa phút…" : "Đọc liền thành một bài" }}</button>
         <p class="phu">Máy nối các câu trên thành một bài theo câu bạn hỏi. Phần này cần đăng nhập.</p>
         <p v-if="baiLoi" class="loi" role="alert">{{ baiLoi }}</p>
-        <div v-if="bai" class="mh-bai">{{ bai }}</div>
+        <div v-if="bai" class="mh-bai">{{ lamSachLuanSau(bai) }}</div>
       </section>
 
       <details>

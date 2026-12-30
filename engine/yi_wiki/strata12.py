@@ -69,17 +69,17 @@ COMMERCIAL_CLEAN_LICENSES: frozenset[str] = frozenset(
 TWELVE_REFERENCE_ANGLES: tuple[dict[str, Any], ...] = (
     {
         "axis_id": "TRUC_1_MENH_LY_T0",
-        "label_vi": "Mệnh lý khởi sinh (t_0 — Bản đồ cấu trúc lúc chào đời)",
+        "label_vi": "Mệnh lý khởi sinh (Bản đồ cấu trúc lúc chào đời)",
         "schools": ("bat_tu", "tu_vi", "ha_lac", "thiet_ban"),
     },
     {
         "axis_id": "TRUC_2_CHIEM_SU_TQ",
-        "label_vi": "Chiêm sự biến dịch (t_query — Cắt lát sự việc lúc vừa động)",
+        "label_vi": "Chiêm sự biến dịch (Cắt lát sự việc lúc vừa động)",
         "schools": ("chu_dich", "mai_hoa", "luc_hao", "ky_mon"),
     },
     {
         "axis_id": "TRUC_3_HIEN_TRUONG_TNOW",
-        "label_vi": "Thực tại hiện trường (t_now — Thiên · Địa · Nội thân · Ngoại tướng đang sống)",
+        "label_vi": "Thực tại hiện trường (Thiên · Địa · Nội thân · Ngoại tướng đang sống)",
         "schools": ("hoang_cuc", "phong_thuy", "dong_y_van_khi", "nhan_tuong_hoc"),
     },
 )
@@ -244,7 +244,7 @@ SCHOOL_PROJECTION_REGISTRY: Mapping[str, dict[str, Any]] = MappingProxyType(
             "label_vi": "Nhân Tướng Học (Hình · Khí · Thần · Thanh · Tâm Tướng)",
             "axis_id": "TRUC_3_HIEN_TRUONG_TNOW",
             "mode": "NHAN_TUONG_HIEN_TRUONG",
-            "coordinate_system": "Tam Đình × Ngũ Quan × Ngũ Hành Hình–Khí–Thần–Thanh–Tâm (tại t_now)",
+            "coordinate_system": "Tam Đình × Ngũ Quan × Ngũ Hành Hình–Khí–Thần–Thanh–Tâm (hiện trường lúc xem)",
             "projections": {
                 "DONG_DANG": "Hình–Khí–Thần hợp nhất",
                 "SINH_TA": "Tâm dưỡng Thần, Thần định Khí",

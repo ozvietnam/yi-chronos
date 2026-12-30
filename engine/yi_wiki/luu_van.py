@@ -512,9 +512,9 @@ Hào động ngày {v4.moving_line}: {_hao_line('vong_4_luu_nhat')}
 """
 
     # Cảnh báo paradigm cuối
-    foot = """## ⚠️ Cảnh báo paradigm
+    foot = """## Lưu ý cách đọc
 
-Iron Rule #4 (Khang Tiết Q3): **Mai Hoa = đọc đồng dạng, KHÔNG predict cát/hung tĩnh.**
+Nguyên tắc đọc đồng dạng (Khang Tiết): **Mai Hoa đọc đồng dạng cấu trúc, không phán đoán cát/hung tĩnh.**
 
 7 vòng trên là **CẤU TRÚC** vũ trụ tại thời điểm — anh là **người đọc**, không phải nhận lệnh.
 
@@ -626,7 +626,7 @@ def quan_sat_luu_van(birth: BirthInfo, now: NowInfo) -> dict:
             "luu_nhat_vs_vu_tru": giao_thoa_2_quẻ(vong_4.chinh_quai, vong_6.chinh_quai),
         },
         "_paradigm_note": (
-            "⚠️ Iron Rule #4: Mai Hoa = đọc đồng dạng, KHÔNG predict cát/hung tĩnh. "
+            "Nguyên tắc đọc đồng dạng: Mai Hoa đọc cấu trúc tại thời điểm, không phán đoán cát/hung tĩnh. "
             "7 vòng quẻ là TƯỢNG CẤU TRÚC tại thời điểm — Anh là người đọc + quyết định, "
             "không phải vũ trụ ra lệnh."
         ),

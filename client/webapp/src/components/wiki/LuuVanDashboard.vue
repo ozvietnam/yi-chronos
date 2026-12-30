@@ -153,6 +153,19 @@ function closeDrawer() {
 // renderMarkdown plain lines could carry javascript: links → XSS #22).
 
 onMounted(loadSnapshot);
+const BIRTH_SOURCE_LABEL = {
+  solar_input: "Ngày giờ dương lịch bạn nhập",
+  lunar_input: "Ngày giờ âm lịch bạn nhập",
+  unknown: "Chưa xác định",
+};
+function formatBirthSource(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (BIRTH_SOURCE_LABEL[s]) return BIRTH_SOURCE_LABEL[s];
+  if (s.startsWith("user_profile:")) return "Hồ sơ tài khoản";
+  return s;
+}
+
 // MỘT NGUỒN: ngày sinh (dương) auto-điền từ hồ sơ tài khoản; đổi profile → force + chạy lại.
 useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 </script>
@@ -348,11 +361,11 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
     <!-- Paradigm footer -->
     <div v-if="snapshot" class="lvd-foot">
       <p>
-        <b>⚠️ Paradigm Tổ sư Khang Tiết</b>: <i>"Quan vật chí huyền chí vi, lý chỉ dị minh"</i> — Trần Đoàn.
+        <b>Nguyên tắc Tổ sư Khang Tiết</b>: <i>"Quan vật chí huyền chí vi, lý chỉ dị minh"</i> — Trần Đoàn.
         {{ snapshot._paradigm_note }}
       </p>
       <p v-if="snapshot.birth_source" class="src">
-        Source sinh thần: <code>{{ snapshot.birth_source }}</code>
+        Nguồn sinh thần: <span>{{ formatBirthSource(snapshot.birth_source) }}</span>
       </p>
     </div>
   </div>
