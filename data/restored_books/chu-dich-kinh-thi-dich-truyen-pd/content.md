@@ -2,18 +2,18 @@
 
 # Kinh Thị Dịch Truyện · Quyển Thượng (Phần 1): Cung Càn Bát Quái (8 Quẻ)
 
-**Tổng cương hệ thống Kinh Phòng:** Nhà dịch học **Kinh Phòng** (đời Tây Hán) hợp nhất Tượng Số Chu Dịch với *Ngũ Hành Nạp Giáp, Bát Cung Thế Ứng, Phi Phục, Kiến Thủy Chung, Ngũ Tinh, Nhị Thập Bát Tú và 24 Tiết Khí* thành 64 quẻ hoàn chỉnh theo trật tự **Bản Cung -> Nhất Thế -> Nhị Thế -> Tam Thế -> Tứ Thế -> Ngũ Thế -> Du Hồn -> Quy Hồn**. *(Cột Tinh — Tú — Khí: ghi số Khí Hậu 28, 36 hoặc 38 đúng theo bản Tứ Khố; dấu "—" là quẻ mà bản Tứ Khố không chép riêng con số này).*
+**Tổng cương hệ thống Kinh Phòng:** Nhà dịch học **Kinh Phòng** (đời Tây Hán) hợp nhất Tượng Số Chu Dịch với *Ngũ Hành Nạp Giáp, Bát Cung Thế Ứng, Phi Phục, Kiến Thủy Chung, Ngũ Tinh, Nhị Thập Bát Tú và 24 Tiết Khí* thành 64 quẻ hoàn chỉnh theo trật tự **Bản Cung -> Nhất Thế -> Nhị Thế -> Tam Thế -> Tứ Thế -> Ngũ Thế -> Du Hồn -> Quy Hồn**. *(Cột Tinh — Tú — Khí: ghi số Khí Hậu 28, 36 hoặc 38 theo đúng nguyên tác bản Tứ Khố; duy quẻ **Thuần Càn** bản gốc không chép con số riêng nên đánh dấu "—").*
 
 | Bậc biến | Quẻ | Tượng | Thế / Ứng | Phi — Phục | Khởi Tích Toán & Kiến | Tinh — Tú — Khí |
 | ---| ---| ---| ---| ---| ---| ---|
 | **Bản Cung** | **Thuần Càn** | Càn trên Càn dưới | Hào 6 (Tông Miếu) / Hào 3 | Cùng Khôn là Phi Phục | Kỷ Tỵ Hỏa -> Mậu Thìn Thổ | Trấn Tinh · Sâm Tú (Nhâm Tuất) · — |
-| **Nhất Thế** | **Thiên Phong Cấu** | Tốn dưới Càn trên | Hào 1 (Nguyên Sĩ) / Hào 4 | Cùng Tốn là Phi Phục | Ất Hợi Thủy -> Bính Tuất Thổ (Canh Ngọ–Ất Hợi) | Thái Bạch · Tỉnh Tú (Tân Sửu) · — |
-| **Nhị Thế** | **Thiên Sơn Độn** | Cấn dưới Càn trên | Hào 2 (Đại Phu) / Hào 5 | Cùng Cấn là Phi Phục | Bính Tý -> Ất Hợi (Kiến Tân Mùi) | Thái Âm · Quỷ Tú (Bính Thìn) · — |
+| **Nhất Thế** | **Thiên Phong Cấu** | Tốn dưới Càn trên | Hào 1 (Nguyên Sĩ) / Hào 4 | Cùng Tốn là Phi Phục | Ất Hợi Thủy -> Bính Tuất Thổ (Canh Ngọ–Ất Hợi) | Thái Bạch · Tỉnh Tú (Tân Sửu) · 36 |
+| **Nhị Thế** | **Thiên Sơn Độn** | Cấn dưới Càn trên | Hào 2 (Đại Phu) / Hào 5 | Cùng Cấn là Phi Phục | Bính Tý -> Ất Hợi (Kiến Tân Mùi) | Thái Âm · Quỷ Tú (Bính Thìn) · 28 |
 | **Tam Thế** | **Thiên Địa Bĩ** | Khôn dưới Càn trên | Hào 3 (Tam Công) / Hào 6 | Cùng Khôn là Phi Phục | Đinh Sửu -> Bính Tý | Tuế Tinh · Liễu Tú (Ất Mão) · 36 |
-| **Tứ Thế** | **Phong Địa Quan** | Khôn dưới Tốn trên | Hào 4 (Chư Hầu) / Hào 1 | Cùng Tốn là Phi Phục | Mậu Dần -> Đinh Sửu | Huỳnh Hoặc · Tinh Tú (Tân Mùi) · — |
-| **Ngũ Thế** | **Sơn Địa Bác** | Khôn dưới Cấn trên | Hào 5 (Chí Tôn) / Hào 2 | Cùng Cấn là Phi Phục | Kỷ Mão Mộc -> Mậu Dần Mộc | Trấn Tinh · Trương Tú (Bính Tý) · — |
-| **Du Hồn** | **Hỏa Địa Tấn** | Khôn dưới Ly trên | Hào 4 (Chư Hầu) / Hào 1 | Cùng Ly là Phi Phục *(nghi là Cấn)* | Giáp Thân Kim -> Quý Mùi Thổ | Thái Bạch · Dực Tú (Kỷ Dậu Kim) · — |
-| **Quy Hồn** | **Hỏa Thiên Đại Hữu** | Càn dưới Ly trên | Hào 3 (Tam Công) / Hào 6 | Cùng Khôn là Phi Phục | Quý Mùi Thổ -> Nhâm Ngọ Hỏa | Thái Âm · Chẩn Tú (Giáp Thìn) · — |
+| **Tứ Thế** | **Phong Địa Quan** | Khôn dưới Tốn trên | Hào 4 (Chư Hầu) / Hào 1 | Cùng Tốn là Phi Phục | Mậu Dần -> Đinh Sửu | Huỳnh Hoặc · Tinh Tú (Tân Mùi) · 28 |
+| **Ngũ Thế** | **Sơn Địa Bác** | Khôn dưới Cấn trên | Hào 5 (Chí Tôn) / Hào 2 | Cùng Cấn là Phi Phục | Kỷ Mão Mộc -> Mậu Dần Mộc | Trấn Tinh · Trương Tú (Bính Tý) · 36 |
+| **Du Hồn** | **Hỏa Địa Tấn** | Khôn dưới Ly trên | Hào 4 (Chư Hầu) / Hào 1 | Cùng Ly là Phi Phục *(nghi là Cấn)* | Giáp Thân Kim -> Quý Mùi Thổ | Thái Bạch · Dực Tú (Kỷ Dậu Kim) · 28 |
+| **Quy Hồn** | **Hỏa Thiên Đại Hữu** | Càn dưới Ly trên | Hào 3 (Tam Công) / Hào 6 | Cùng Khôn là Phi Phục | Quý Mùi Thổ -> Nhâm Ngọ Hỏa | Thái Âm · Chẩn Tú (Giáp Thìn) · 36 |
 
 * **Luận giải cốt lõi Cung Càn:**
   * **Thuần Càn:** Thuần dương hành sự, phối Trời thuộc Kim, phân Giáp-Nhâm vào ngoại nội nhị tượng; định Ngũ Hành Lục Thân chuẩn mẫu cho toàn cung Kim (*Giáp Tý Thủy làm Tử Tôn Phúc Đức, Giáp Dần Mộc làm Thê Tài Bảo Bối, Giáp Thìn Thổ làm Phụ Mẫu, Nhâm Ngọ Hỏa làm Quan Quỷ, Nhâm Thân Kim làm Huynh Đệ*). Tông miếu ở Tuất Hợi, Dương khởi Tý đến Tỵ thì cùng cực chuyển hóa sang Cấu.
@@ -30,7 +30,7 @@ Cung **Chấn** thuộc hành Mộc phương Đông (Trưởng Nam), ứng khí 
 | Bậc biến | Quẻ | Tượng | Thế / Ứng | Phi — Phục | Khởi Tích Toán | Tinh — Tú — Khí |
 | ---| ---| ---| ---| ---| ---| ---|
 | **Bản Cung** | **Thuần Chấn** | Chấn trên Chấn dưới | Hào 6 / Hào 3 | Cùng Tốn là Phi Phục | Tân Tỵ -> Canh Thìn Thổ | Tuế Tinh · Giác Tú (Canh Tuất Thổ) · 36 |
-| **Nhất Thế** | **Lôi Địa Dự** | Khôn dưới Chấn trên | Hào 1 / Hào 4 | Cùng Khôn là Phi Phục | Nhâm Ngọ -> Tân Tỵ | Huỳnh Hoặc · Cang Tú (Ất Mùi Thổ) · — |
+| **Nhất Thế** | **Lôi Địa Dự** | Khôn dưới Chấn trên | Hào 1 / Hào 4 | Cùng Khôn là Phi Phục | Nhâm Ngọ -> Tân Tỵ | Huỳnh Hoặc · Cang Tú (Ất Mùi Thổ) · 28 |
 | **Nhị Thế** | **Lôi Thủy Giải** | Khảm dưới Chấn trên | Hào 2 / Hào 5 | Cùng Khảm là Phi Phục | Quý Mùi -> Nhâm Ngọ | Trấn Tinh · Đê Tú (Mậu Thìn) · 36 |
 | **Tam Thế** | **Lôi Phong Hằng** | Tốn dưới Chấn trên | Hào 3 / Hào 6 | Cùng Tốn là Phi Phục | Giáp Thân -> Quý Mùi | Thái Bạch · Phòng Tú (Tân Dậu) · 38 *(nguyên bản)* |
 | **Tứ Thế** | **Địa Phong Thăng** | Tốn dưới Khôn trên | Hào 4 / Hào 1 | Cùng Khôn là Phi Phục | Ất Dậu -> Giáp Thân | Thái Âm · Tâm Tú (Quý Sửu) · 36 |
@@ -51,7 +51,7 @@ Cung **Khảm** thuộc hành Thủy phương Bắc (Trung Nam), mang dương kh
 
 | Bậc biến | Quẻ | Tượng | Thế / Ứng | Phi — Phục | Khởi Tích Toán | Tinh — Tú — Khí |
 | ---| ---| ---| ---| ---| ---| ---|
-| **Bản Cung** | **Thuần Khảm** | Khảm trên Khảm dưới | Hào 6 / Hào 3 | Cùng Ly là Phi Phục | Quý Mùi -> Nhâm Ngọ | Thái Bạch · Ngưu Tú (Mậu Tý) · — |
+| **Bản Cung** | **Thuần Khảm** | Khảm trên Khảm dưới | Hào 6 / Hào 3 | Cùng Ly là Phi Phục | Quý Mùi -> Nhâm Ngọ | Thái Bạch · Ngưu Tú (Mậu Tý) · 36 |
 | **Nhất Thế** | **Thủy Trạch Tiết** | Đoài dưới Khảm trên | Hào 1 / Hào 4 | Cùng Đoài là Phi Phục | Kỷ Sửu -> Mậu Tý | Thái Âm · Nữ Tú (Đinh Tỵ) · 28 |
 | **Nhị Thế** | **Thủy Lôi Truân** | Chấn dưới Khảm trên | Hào 2 / Hào 5 | Cùng Chấn là Phi Phục | Canh Dần -> Kỷ Sửu | Tuế Tinh · Hư Tú (Canh Dần) · 36 |
 | **Tam Thế** | **Thủy Hỏa Ký Tế** | Ly dưới Khảm trên | Hào 3 / Hào 6 | Cùng Ly là Phi Phục | Tân Mão -> Canh Dần (Bính Tuất thụ khí) | Huỳnh Hoặc · Nguy Tú (Kỷ Hợi) · 28 |
@@ -73,7 +73,7 @@ Cung **Cấn** thuộc hành Thổ phương Đông Bắc (Thiếu Nam — phần
 
 | Bậc biến | Quẻ | Tượng | Thế / Ứng | Phi — Phục | Khởi Tích Toán & Kiến | Tinh — Tú — Khí |
 | ---| ---| ---| ---| ---| ---| ---|
-| **Bản Cung** | **Thuần Cấn** | Cấn trên Cấn dưới | Hào 6 / Hào 3 | Cùng Đoài là Phi Phục | Canh Dần -> Kỷ Sửu | Huỳnh Hoặc · Vị Tú (Bính Dần) · — |
+| **Bản Cung** | **Thuần Cấn** | Cấn trên Cấn dưới | Hào 6 / Hào 3 | Cùng Đoài là Phi Phục | Canh Dần -> Kỷ Sửu | Huỳnh Hoặc · Vị Tú (Bính Dần) · 36 |
 | **Nhất Thế** | **Sơn Hỏa Bí** | Ly dưới Cấn trên | Hào 1 / Hào 4 | Cùng Ly là Phi Phục | Bính Thân -> Ất Mùi (Tân Mão–Bính Thân) | Trấn Tinh · Mão Tú (Kỷ Mão) · 28 |
 | **Nhị Thế** | **Sơn Thiên Đại Súc** | Càn dưới Cấn trên | Hào 2 / Hào 5 | Cùng Càn là Phi Phục | Đinh Dậu -> Bính Thân (Nhâm Thìn–Đinh Dậu) | Thái Bạch · Tất Tú (Giáp Dần) · 28 |
 | **Tam Thế** | **Sơn Trạch Tổn** | Đoài dưới Cấn trên | Hào 3 (Tam Công) / Hào 6 | Cùng Đoài là Phi Phục | Mậu Tuất -> Đinh Dậu (Quý Tỵ–Mậu Tuất) | Thái Âm · Chủy Tú (Đinh Sửu) · 28 |
@@ -218,7 +218,7 @@ Kinh Phòng sắp xếp hai mươi bốn tiết khí ứng vào **Khảm, Tốn,
   * **Long Đức** tháng Mười Một tại Tý ở quẻ **Khảm đi thuận sang trái**; **Hổ Hình** tháng Năm tại Ngọ ở quẻ **Ly đi thuận sang phải**.
   * **Thiên Quan — Địa Quan:** *Giáp, Ất, Canh, Tân* làm Thiên Quan ứng *Thân, Dậu* Địa Quan; *Bính, Đinh, Nhâm, Quý* làm Thiên Quan ứng *Hợi, Tý* Địa Quan; *Mậu, Kỷ, Giáp, Ất* làm Thiên Quan ứng *Dần, Mão* Địa Quan; *Nhâm, Quý, Mậu, Kỷ* làm Thiên Quan ứng *Thìn, Tuất* Địa Quan *(giữ nguyên bản gốc Kinh Phòng)*.
 * **Phép Tính 30 Ngày Một Tháng (Tam Tuần & Nhuận Dư):** Nội tam hào (*Sơ 3 ngày, Nhị 3 ngày, Tam 3 ngày*) thành **9 ngày**, cộng thêm **1 ngày Nhuận Dư** làm đủ một Tuần 10 ngày (*Sơ hào 10 ngày Thượng Tuần, Nhị hào 10 ngày Trung Tuần, Tam hào 10 ngày Hạ Tuần — ba tuần 30 ngày thành 1 tháng, tích tháng thành năm*).
-* **Khởi Sinh — Tử (Mộ) ở Tứ Sinh / Tứ Khố:** *Dần* tàng Hỏa sinh, *Hợi* tàng Mộc sinh, *Tỵ* tàng Kim sinh, *Thân* tàng Thủy sinh; ngược lại *Sửu* là đất Tử (Mộ) của Kim, *Tuất* là đất Tử (Mộ) của Hỏa, *Mùi* là đất Tử (Mộ) của Mộc, *Thìn* là đất Tử (Mộ) của Thủy (Thổ kiêm ở giữa). Khởi vị tích toán của Bát Quái: **Càn tại Tỵ, Khôn tại Hợi, Chấn tại Ngọ, Tốn tại Thìn, Khảm tại Tý, Ly tại Sửu, Cấn tại Dần, Đoài tại Mão** — gặp Vượng cát, Phế hung, Xung phá, Hình bại, Tử nguy, Sinh vinh. Phép chia **120** thành *Thượng 60, Trung 30, Hạ 30* thông suốt số Âm Dương sinh sinh không ngừng (*Khổng An Quốc / Kinh Phòng*).
+* **Khởi Sinh — Tử (Mộ) ở Tứ Sinh / Tứ Khố:** *Dần* tàng Hỏa sinh, *Hợi* tàng Mộc sinh, *Tỵ* tàng Kim sinh, *Thân* tàng Thủy sinh; ngược lại *Sửu* là đất Tử (Mộ) của Kim, *Tuất* là đất Tử (Mộ) của Hỏa, *Mùi* là đất Tử (Mộ) của Mộc, *Thìn* là đất Tử (Mộ) của Thủy (Thổ kiêm ở giữa). Khởi vị tích toán của Bát Quái: **Càn tại Tỵ, Khôn tại Hợi, Chấn tại Ngọ, Tốn tại Thìn, Khảm tại Tý, Ly tại Sửu, Cấn tại Dần, Đoài tại Mão** — gặp Vượng cát, Phế hung, Xung phá, Hình bại, Tử nguy, Sinh vinh. Phép chia **120** thành *Thượng 60, Trung 30, Hạ 30* thông suốt số Âm Dương sinh sinh không ngừng (*Kinh Phòng*).
 
 ---
 

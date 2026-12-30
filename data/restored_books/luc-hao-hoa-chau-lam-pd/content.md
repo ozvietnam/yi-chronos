@@ -304,7 +304,7 @@ Trích trọn vẹn 10 mục phần *Chiếm Pháp Quái Số* (năm Ất Sửu,
   1. *Lai tình:* Quẻ nhiều Phụ Mẫu (Ấn Thụ) -> người đến hỏi **cầu quan** (ứng hào 5 Cửu Ngũ *Phi long tại thiên* hóa *Ly* cát lợi).
   2. *Gia trạch:* Hai tầng Phụ Mẫu gặp Sơ Hạ Thổ Tuyệt -> nhà cũ còn 2–4 gian; hào 3 **Giáp Thìn** rơi Tuần Không (*nhà cũ hư/cháy*); thượng cửu **Nhâm Tuất** Thanh Long là Quỷ Khố tại Tuất bị Thái Tuế Ất Sửu hình phá -> nhà hư hại vì nữ nhân/tiền tài nhưng hào biến Sửu Mùi được Nhật Thần Đinh Mùi sinh phù nên sau lại phục hồi.
   3. *Phu thê:* Dần Mộc động cùng Thân Kim Huynh Đệ động, đầu Hạ Mộc bệnh Kim sinh quay sang khắc Mộc -> số 3 chiết giảm còn 2 người là tốt.
-  4. *Con cái (*Tử*):* Sơ hào Giáp Tý Thủy vào đầu Hạ bị Tuyệt -> chủ một người con cát.
+  4. *Con cái (Tử):* Sơ hào Giáp Tý Thủy vào đầu Hạ bị Tuyệt -> chủ một người con cát.
   5. *Hôn nhân:* Huynh Đệ động khắc Thê Tài, Thê Tài động thương Phụ Mẫu -> bất cát.
   6. *Đại Tiểu Hạn:* Cứ 5 tuổi đi 1 hào từ Thế (Dương thuận Âm nghịch) -> 1–5 tuổi tại Thượng Cửu Thanh Long (mừng có trệ nhỏ), 6–10 tuổi tại Sơ Cửu gặp Phúc Đức (cát), 11–15 tuổi tại Cửu Nhị Giáp Dần Tài động khắc Thế (cực nguy).
   7. *Cầu quan:* Quẻ cát nhưng hào 2 Giáp Dần Tài động hại văn thư, hào 5 Nhâm Thân Huynh động cản trở -> đợi năm Ngọ (Hỏa Quan) hoặc năm Thìn (Thổ Ấn) mới thành.
