@@ -1370,7 +1370,7 @@ def phac_hoa_bridge(
     x_api_key: Optional[str] = Header(None, alias="X-API-Key"),
 ) -> dict:
     """Phác hoạ CHÂN DUNG BIỂU TƯỢNG người phối ngẫu (+ ảnh) — 50 xu. HOÀN xu nếu yêu cầu
-    ảnh mà không tạo được (giữ bản đã lưu). 402 thiếu xu · 404 chưa đồng bộ · 422 thiếu giờ sinh."""
+    ảnh mà không tạo được (có lưu bản đã tính, không trừ trùng). 402 thiếu xu · 404 chưa đồng bộ · 422 thiếu giờ sinh."""
     _require_service_key(x_api_key)
     user_id, person = _synced_person(req.firebase_uid, req.person_key)
     from engine.cross_paradigm import service as cps
