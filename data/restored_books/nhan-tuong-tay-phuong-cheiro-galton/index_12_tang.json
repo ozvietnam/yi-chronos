@@ -140,7 +140,7 @@
       "slug": "nhan-tuong-galton-finger-prints-1892",
       "kind": "PRINCIPLE",
       "school": "nhan_tuong_hoc",
-      "title_vi": "Francis Galton (Finger Prints, 1892): 3 họ vân tay A/L/W & giới hạn thực chứng",
+      "title_vi": "Francis Galton (Finger Prints, 1892): 3 họ vân tay Núi / Móc / Xoáy & giới hạn thực chứng",
       "title_zh": "指紋學・Galton (1892)",
       "cts_urn": "urn:yi:gutenberg:36979:galton-alw-limits",
       "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
@@ -186,7 +186,7 @@
           "operator": "TIEN_HAU_TUONG_PHAN",
           "han_snippet": "No indications of temperament, character, or ability",
           "implicit_premise_vi": "Chính cha đẻ khoa học vân tay phủ nhận việc đọc tính cách qua hoa tay.",
-          "modern_meaning_vi": "Chỉ phân loại hình thái học A/L/W và so với phân bố gốc Galton, tuyệt đối không phán số mệnh."
+          "modern_meaning_vi": "Chỉ phân loại hình thái học Núi / Móc / Xoáy và so với phân bố gốc Galton, tuyệt đối không phán số mệnh."
         }
       ],
       "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và tự quán sát hiện tại, không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu trữ dữ liệu sinh trắc cá nhân.",
@@ -218,7 +218,7 @@
           "claim_id": "clm-nt-galton-finger-prints-1892-r",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Khi dùng bảng chọn 10 ngón, hệ thống chỉ hiển thị phân bố A/L/W so với chuẩn Galton 6,5% / 67,5% / 26,0% và giữ cảnh báo không lưu dữ liệu cá nhân.",
+          "statement_vi": "Khi dùng bảng chọn 10 ngón, hệ thống chỉ hiển thị phân bố Núi / Móc / Xoáy so với chuẩn Galton 6,5% / 67,5% / 26,0% và giữ cảnh báo không lưu dữ liệu cá nhân.",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
         }
       ],
