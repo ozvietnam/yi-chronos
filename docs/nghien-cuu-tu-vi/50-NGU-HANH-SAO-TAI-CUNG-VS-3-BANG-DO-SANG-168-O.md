@@ -39,7 +39,7 @@ Chi tiết số ô `(sáng / tối / trung tính)` theo `5` quan hệ Ngũ Hành
 
 Hàm `sao_tai_cung()` so sánh hành đơn của sao với bảng *Tân Biên* mặc định trên `168` ô:
 - **Gắn cờ `ghi_chu_lech`:** **`45 / 168` ô (`26,79%`)**, gồm **`29` ô `miếu/vượng` nhưng hành nghịch** và **`16` ô `hãm/lạc` nhưng hành thuận**.
-- **Top `5` sao lệch nhiều nhất:** `Thất Sát` (`7`), `Liêm Trinh` (`5`), `Phá Quân` (`5`), `Thiên Cơ` (`5`), `Thiên Lương` (`4`).
+- **Top sao lệch nhiều nhất:** `Thất Sát` (`7`), `Liêm Trinh` (`5`), `Phá Quân` (`5`), `Thiên Cơ` (`5`), `Thiên Lương` (`4`, đồng hạng `Thiên Tướng` `4`).
 
 ---
 
@@ -53,5 +53,5 @@ Hàm `sao_tai_cung()` so sánh hành đơn của sao với bảng *Tân Biên* m
 
 ## 4. Giới hạn phép kiểm
 
-- Kiểm định chỉ xét **hành chính (`hanh_sao`)**, chưa tách riêng hiệu ứng của hành phụ (`hanh_phu`, ví dụ `mộc / thủy`).
-- Phép thử `within-star` là `1` phía theo đúng giả thuyết *thuận/đồng hành → sáng hơn* đã nêu trong `ngu_hanh_nen.py`; nếu dùng `2` phía thì `p` tăng gấp đôi (`0,0122` / `0,0121` — vẫn rất nhỏ nhưng vượt nhẹ `α = 0,008333` sau Bonferroni `6` phép). Do đó kết quả nên được hiểu là **bằng chứng mạnh có hướng (`directional evidence`)**, không phải chứng minh đóng `100%` công thức gốc.
+- Kiểm định chỉ xét **hành chính (`hanh_sao`)**, chưa tách riêng hiệu ứng của hành phụ (`hanh_phu`, ví dụ `mộc / thủy`); bảng *Toàn Thư* từ `nhom_sang()` có điền `7` ô trống từ lời quyển `2` (`loi_quyen_2.bu`).
+- Phép thử `within-star` là `1` phía theo đúng giả thuyết *thuận/đồng hành → sáng hơn* đã nêu trong `ngu_hanh_nen.py`; phép này khóa biên sao nhưng chưa khóa biên địa chi (`14` sao dùng chung `12` cung). Nếu lấy cận trên bảo thủ `2 × p_1` thì `đồng hành` là `0,0122` / `0,0121` và *Toàn Thư* `thuận vs nghịch` là `0,0153` (riêng `b_sinh_a` đứng riêng ở *Tân Biên* giảm về `65,62%`, ngang `a_sinh_b`/`a_khac_b` `66,67%`, củng cố rằng tín hiệu chính nằm ở `đồng hành`). Do đó kết quả nên được hiểu là **bằng chứng mạnh có hướng (`directional evidence`)**, không phải chứng minh đóng `100%` công thức gốc.
