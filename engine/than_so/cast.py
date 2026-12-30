@@ -91,7 +91,7 @@ def cast_than_so(
         "core": core,
         "extended": extended,
         "cycles": cycles,
-        "reading": compose_reading(core, cycles, extended),
+        "reading": compose_reading(core, cycles, extended, system=core_system),
         "deep_reading": compose_deep_reading(
             core,
             extended,

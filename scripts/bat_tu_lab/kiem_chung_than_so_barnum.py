@@ -156,6 +156,54 @@ def run_audit(start_year: int = 1970, years: int = 10) -> dict[str, Any]:
         docs_varied_name_str.append(_token_set(_collect_string_values(rs_var.get("reading") or {})))
     assert sample_lps == list(range(1, 10)), f"Mẫu không phủ đúng LP 1..9: {sample_lps}"
 
+    # Đo trực tiếp độ phân biệt nguyên mẫu 1..9 & đủ 12 số (1..9, 11, 22, 33)
+    from engine.than_so.constants import number_meanings
+    nm_data = number_meanings()
+
+    def _nm_text(num_key: str, fields: tuple[str, ...]) -> str:
+        parts: list[str] = []
+        for f in fields:
+            v = nm_data[num_key].get(f, "")
+            parts.append(" ".join(str(x) for x in v) if isinstance(v, list) else str(v))
+        return " ".join(parts)
+
+    base_fields = ("archetype_vi", "keywords", "strengths", "shadow", "plain_vi", "practice_vi")
+    jac_single_num = _pairwise_jaccard([_token_set(_nm_text(str(i), base_fields)) for i in range(1, 10)])
+    full_fields = base_fields + ("master_note_vi", "dong_dang")
+    jac_all_12 = _pairwise_jaccard([_token_set(_nm_text(str(i), full_fields)) for i in (1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33)])
+
+    # Đo tách theo từng vai trò trên 9 hồ sơ khác nhau (gồm cả bridges, plain_summary, karmic_debts)
+    varied_readings = [
+        cast_than_so(name=synth_names[idx * 11], birth_date=sd, system="pythagorean", include_chaldean=True, target_year=2027, as_of="2027-02-06").get("reading") or {}
+        for idx, sd in enumerate(sample_dates)
+    ]
+    role_matched: dict[str, dict[str, Any]] = {}
+    for rk in ("life_path", "expression", "soul_urge", "personality", "birthday", "maturity"):
+        role_matched[f"core.{rk}"] = _pairwise_jaccard([_token_set(_collect_string_values((rd.get("core") or {}).get(rk))) for rd in varied_readings])
+    for rk in ("attitude", "personal_year", "hidden_passion", "karmic_lessons", "bridges", "plain_summary", "karmic_debts"):
+        role_matched[rk] = _pairwise_jaccard([_token_set(_collect_string_values(rd.get(rk))) for rd in varied_readings])
+    role_matched_mean = round(sum(v["mean"] for v in role_matched.values()) / len(role_matched), 4)
+    # Kỳ vọng trùng tập giá trị 6 số cốt lõi (rút CÓ hoàn lại) trên 9 hồ sơ mẫu
+    core_val_sets = [
+        {int((rd.get("core") or {}).get(k, {}).get("value", 0)) for k in ("life_path", "expression", "soul_urge", "personality", "birthday", "maturity")}
+        for rd in varied_readings
+    ]
+    # Kiểm hệ label cho cả pythagorean lẫn chaldean
+    ch_sample = cast_than_so(name=synth_names[0], birth_date=sample_dates[0], system="chaldean", include_chaldean=False, target_year=2027, as_of="2027-02-06").get("reading") or {}
+    system_labels_ok = (
+        all(rd.get("system") == "pythagorean" and bool(rd.get("system_label_vi")) for rd in varied_readings)
+        and ch_sample.get("system") == "chaldean"
+        and "Chaldean" in str(ch_sample.get("system_label_vi", ""))
+    )
+    # Tính đáy trùng tập giá trị cốt lõi thật trên mẫu 9 hồ sơ
+    val_set_jaccards = [
+        len(core_val_sets[i] & core_val_sets[j]) / len(core_val_sets[i] | core_val_sets[j])
+        for i in range(len(core_val_sets))
+        for j in range(i + 1, len(core_val_sets))
+    ]
+    val_set_jac_mean = round(sum(val_set_jaccards) / len(val_set_jaccards), 4)
+    val_set_jac_max = round(max(val_set_jaccards), 4)
+
     jac_full = _pairwise_jaccard(docs_full)
     jac_str = _pairwise_jaccard(docs_str_only)
     jac_var = _pairwise_jaccard(docs_varied_name_str)
@@ -164,7 +212,7 @@ def run_audit(start_year: int = 1970, years: int = 10) -> dict[str, Any]:
     # Phân tích tỷ lệ lệch Master/Karmic so với ngưỡng phổ biến nền (ADR-0002)
     return {
         "campaign": "TET_2027_DOT_2_THAN_SO_BARNUM",
-        "license_scope": "PUBLIC-DOMAIN (Balliett & Cheiro 1897; chỉ dùng tư liệu hết hạn bản quyền trước 2026)",
+        "license_scope": "PUBLIC-DOMAIN (Balliett ~1908 & Cheiro 1926; công thức Decoz ghi chú riêng)",
         "date_range": [d0.isoformat(), (d1 - timedelta(days=1)).isoformat()],
         "total_dates": total_days,
         "life_path_distribution": {str(k): lp_counts[k] for k in sorted(lp_counts)},
@@ -185,12 +233,27 @@ def run_audit(start_year: int = 1970, years: int = 10) -> dict[str, Any]:
             "string_values_only": jac_str,
             "varied_names_string_values_only": jac_var,
             "per_key_string_values": jac_per_key,
+            "single_number_1_to_9_jaccard": jac_single_num,
+            "single_number_all_12_jaccard": jac_all_12,
+            "sample_core_value_set_jaccard": {
+                "pairs": len(val_set_jaccards),
+                "mean": val_set_jac_mean,
+                "max": val_set_jac_max,
+                "set_sizes": [len(s) for s in core_val_sets],
+            },
+            "role_matched_varied_names": {
+                "mean_across_roles": role_matched_mean,
+                "by_role": role_matched,
+            },
+            "system_label_present": system_labels_ok,
             "warning_gt_0_65": jac_str["mean"] > 0.65,
+            "role_matched_warning_gt_0_65": role_matched_mean > 0.65,
             "root_cause_note_vi": (
-                "Khoá JSON không phải nguyên nhân chính (full JSON và string-values-only gần nhau). "
-                "Độ trùng cao chủ yếu do: (1) tên cố định 'HO SO MAU' giữ nguyên karmic_lessons/hidden_passion/tên, "
-                "(2) khối tĩnh paradigm_note/cycles_hint/karmic_debts, và (3) bag-of-words set Jaccard sụp khi "
-                "các vai trò (life_path, attitude, personal_year, bridges) hoán vị cùng tập văn bản nguyên mẫu."
+                "Đợt 7 đã rút gọn describe_compact() cho karmic_lessons/hidden_passion/bridges, "
+                "lược lặp văn bản thừa ở plain_summary và gắn system_label_vi (Pythagorean vs Chaldean). "
+                "Giữ nguyên cảnh báo warning_gt_0_65=true cho túi từ gộp cố định (0,8525) và bổ sung "
+                "role_matched_warning_gt_0_65 cho trung bình 13 vai trò (gồm cả bridges, plain_summary, karmic_debts). "
+                "6 số cốt lõi rút CÓ hoàn lại nên đáy trùng tập giá trị thực trên mẫu là 0,3345 (max 0,6667)."
             ),
         },
         "epistemic_note_vi": (

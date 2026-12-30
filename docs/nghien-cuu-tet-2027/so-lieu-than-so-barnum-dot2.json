@@ -1,6 +1,6 @@
 {
   "campaign": "TET_2027_DOT_2_THAN_SO_BARNUM",
-  "license_scope": "PUBLIC-DOMAIN (Balliett & Cheiro 1897; chỉ dùng tư liệu hết hạn bản quyền trước 2026)",
+  "license_scope": "PUBLIC-DOMAIN (Balliett ~1908 & Cheiro 1926; công thức Decoz ghi chú riêng)",
   "date_range": [
     "1970-01-01",
     "1979-12-31"
@@ -104,17 +104,17 @@
       9
     ],
     "pairs": 36,
-    "mean": 0.9574,
+    "mean": 0.8645,
     "max": 1.0,
     "string_values_only": {
       "pairs": 36,
-      "mean": 0.9538,
+      "mean": 0.8525,
       "max": 1.0
     },
     "varied_names_string_values_only": {
       "pairs": 36,
-      "mean": 0.7955,
-      "max": 0.9365
+      "mean": 0.663,
+      "max": 0.8496
     },
     "per_key_string_values": {
       "attitude": {
@@ -129,7 +129,7 @@
       },
       "bridges": {
         "pairs": 36,
-        "mean": 0.5934,
+        "mean": 0.6603,
         "max": 1.0
       },
       "core": {
@@ -139,8 +139,8 @@
       },
       "plain_summary": {
         "pairs": 36,
-        "mean": 0.8289,
-        "max": 0.9299
+        "mean": 0.8044,
+        "max": 0.9295
       },
       "karmic_debts": {
         "pairs": 36,
@@ -148,8 +148,106 @@
         "max": 1.0
       }
     },
+    "single_number_1_to_9_jaccard": {
+      "pairs": 36,
+      "mean": 0.1357,
+      "max": 0.1848
+    },
+    "single_number_all_12_jaccard": {
+      "pairs": 66,
+      "mean": 0.128,
+      "max": 0.2083
+    },
+    "sample_core_value_set_jaccard": {
+      "pairs": 36,
+      "mean": 0.3345,
+      "max": 0.6667,
+      "set_sizes": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        4
+      ]
+    },
+    "role_matched_varied_names": {
+      "mean_across_roles": 0.2768,
+      "by_role": {
+        "core.life_path": {
+          "pairs": 36,
+          "mean": 0.1487,
+          "max": 0.1846
+        },
+        "core.expression": {
+          "pairs": 36,
+          "mean": 0.212,
+          "max": 1.0
+        },
+        "core.soul_urge": {
+          "pairs": 36,
+          "mean": 0.2172,
+          "max": 1.0
+        },
+        "core.personality": {
+          "pairs": 36,
+          "mean": 0.234,
+          "max": 1.0
+        },
+        "core.birthday": {
+          "pairs": 36,
+          "mean": 0.1401,
+          "max": 0.1846
+        },
+        "core.maturity": {
+          "pairs": 36,
+          "mean": 0.2122,
+          "max": 1.0
+        },
+        "attitude": {
+          "pairs": 36,
+          "mean": 0.1343,
+          "max": 0.1719
+        },
+        "personal_year": {
+          "pairs": 36,
+          "mean": 0.1343,
+          "max": 0.1719
+        },
+        "hidden_passion": {
+          "pairs": 36,
+          "mean": 0.1963,
+          "max": 1.0
+        },
+        "karmic_lessons": {
+          "pairs": 36,
+          "mean": 0.3625,
+          "max": 0.7778
+        },
+        "bridges": {
+          "pairs": 36,
+          "mean": 0.7593,
+          "max": 1.0
+        },
+        "plain_summary": {
+          "pairs": 36,
+          "mean": 0.5764,
+          "max": 0.7801
+        },
+        "karmic_debts": {
+          "pairs": 36,
+          "mean": 0.271,
+          "max": 0.9512
+        }
+      }
+    },
+    "system_label_present": true,
     "warning_gt_0_65": true,
-    "root_cause_note_vi": "Khoá JSON không phải nguyên nhân chính (full JSON và string-values-only gần nhau). Độ trùng cao chủ yếu do: (1) tên cố định 'HO SO MAU' giữ nguyên karmic_lessons/hidden_passion/tên, (2) khối tĩnh paradigm_note/cycles_hint/karmic_debts, và (3) bag-of-words set Jaccard sụp khi các vai trò (life_path, attitude, personal_year, bridges) hoán vị cùng tập văn bản nguyên mẫu."
+    "role_matched_warning_gt_0_65": false,
+    "root_cause_note_vi": "Đợt 7 đã rút gọn describe_compact() cho karmic_lessons/hidden_passion/bridges, lược lặp văn bản thừa ở plain_summary và gắn system_label_vi (Pythagorean vs Chaldean). Giữ nguyên cảnh báo warning_gt_0_65=true cho túi từ gộp cố định (0,8525) và bổ sung role_matched_warning_gt_0_65 cho trung bình 13 vai trò (gồm cả bridges, plain_summary, karmic_debts). 6 số cốt lõi rút CÓ hoàn lại nên đáy trùng tập giá trị thực trên mẫu là 0,3345 (max 0,6667)."
   },
   "epistemic_note_vi": "Đo thực nghiệm thuần toán (0-LLM, Zero-PII) kiểm tra tuyên bố hiếm gặp của Thần Số Học và độ bất đồng giữa công thức Decoz/shortcut cũng như hệ Pythagorean/Chaldean (TIER_A/TIER_C)."
 }
