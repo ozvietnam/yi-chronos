@@ -7,9 +7,9 @@
       "alpha_180_5": 0.01,
       "alpha_k2_60": 0.000833,
       "alpha_ap_150": 0.000333,
-      "alpha_repl_4": 0.0125
+      "alpha_repl_6": 0.008333
     },
-    "runtime_sec": 10.39
+    "runtime_sec": 10.34
   },
   "five_tables": {
     "TT_Q2": {
@@ -29,8 +29,7 @@
         "pct": 31.58,
         "p_cond_180_raw": 0.157177,
         "p_cond_180_rate": 0.156917,
-        "survives_bonf60_rate": false,
-        "survives_repl4_rate": false
+        "survives_bonf60_rate": false
       },
       "k8_thin_tuat": {
         "match": 15,
@@ -53,8 +52,7 @@
           "pct": 47.62,
           "p_cond_180_raw": 0.00144,
           "p_cond_180_rate": 0.00058,
-          "survives_bonf150_rate": false,
-          "survives_repl4_rate": true
+          "survives_bonf150_rate": false
         },
         "flip": {
           "match": 10,
@@ -62,8 +60,7 @@
           "pct": 47.62,
           "p_cond_180_raw": 0.00132,
           "p_cond_180_rate": 0.00052,
-          "survives_bonf150_rate": false,
-          "survives_repl4_rate": true
+          "survives_bonf150_rate": false
         }
       },
       "liem_trinh_k2": "2/5"
@@ -86,7 +83,7 @@
         "p_cond_180_raw": 0.650007,
         "p_cond_180_rate": 0.388672,
         "survives_bonf60_rate": false,
-        "survives_repl4_rate": false
+        "survives_repl6_rate": false
       },
       "k8_thin_tuat": {
         "match": 16,
@@ -110,7 +107,7 @@
           "p_cond_180_raw": 0.01026,
           "p_cond_180_rate": 0.00974,
           "survives_bonf150_rate": false,
-          "survives_repl4_rate": true
+          "survives_repl6_rate": false
         },
         "flip": {
           "match": 8,
@@ -119,7 +116,7 @@
           "p_cond_180_raw": 0.01024,
           "p_cond_180_rate": 0.00964,
           "survives_bonf150_rate": false,
-          "survives_repl4_rate": true
+          "survives_repl6_rate": false
         }
       },
       "liem_trinh_k2": "1/1"
@@ -141,8 +138,7 @@
         "pct": 23.33,
         "p_cond_180_raw": 0.676266,
         "p_cond_180_rate": 0.676266,
-        "survives_bonf60_rate": false,
-        "survives_repl4_rate": false
+        "survives_bonf60_rate": false
       },
       "k8_thin_tuat": {
         "match": 15,
@@ -165,8 +161,7 @@
           "pct": 50.0,
           "p_cond_180_raw": 0.00026,
           "p_cond_180_rate": 0.00026,
-          "survives_bonf150_rate": true,
-          "survives_repl4_rate": true
+          "survives_bonf150_rate": true
         },
         "flip": {
           "match": 13,
@@ -174,8 +169,7 @@
           "pct": 54.17,
           "p_cond_180_raw": 0.0001,
           "p_cond_180_rate": 0.0001,
-          "survives_bonf150_rate": true,
-          "survives_repl4_rate": true
+          "survives_bonf150_rate": true
         }
       },
       "liem_trinh_k2": "1/5"
@@ -197,8 +191,7 @@
         "pct": 53.33,
         "p_cond_180_raw": 0.00028,
         "p_cond_180_rate": 0.00028,
-        "survives_bonf60_rate": true,
-        "survives_repl4_rate": true
+        "survives_bonf60_rate": true
       },
       "k8_thin_tuat": {
         "match": 31,
@@ -221,8 +214,7 @@
           "pct": 25.0,
           "p_cond_180_raw": 0.244835,
           "p_cond_180_rate": 0.244835,
-          "survives_bonf150_rate": false,
-          "survives_repl4_rate": false
+          "survives_bonf150_rate": false
         },
         "flip": {
           "match": 6,
@@ -230,8 +222,7 @@
           "pct": 25.0,
           "p_cond_180_raw": 0.245095,
           "p_cond_180_rate": 0.245095,
-          "survives_bonf150_rate": false,
-          "survives_repl4_rate": false
+          "survives_bonf150_rate": false
         }
       },
       "liem_trinh_k2": "5/5"
@@ -254,7 +245,7 @@
         "p_cond_180_raw": 0.00034,
         "p_cond_180_rate": 0.00034,
         "survives_bonf60_rate": true,
-        "survives_repl4_rate": true
+        "survives_repl6_rate": true
       },
       "k8_thin_tuat": {
         "match": 28,
@@ -278,7 +269,7 @@
           "p_cond_180_raw": 0.49803,
           "p_cond_180_rate": 0.49803,
           "survives_bonf150_rate": false,
-          "survives_repl4_rate": false
+          "survives_repl6_rate": false
         },
         "flip": {
           "match": 4,
@@ -287,7 +278,7 @@
           "p_cond_180_raw": 0.49943,
           "p_cond_180_rate": 0.49943,
           "survives_bonf150_rate": false,
-          "survives_repl4_rate": false
+          "survives_repl6_rate": false
         }
       },
       "liem_trinh_k2": "5/5"

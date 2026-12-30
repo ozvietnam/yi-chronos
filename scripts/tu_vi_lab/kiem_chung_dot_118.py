@@ -42,7 +42,7 @@ ALPHA_180_5 = 0.05 / 5          # test chính 180° × 5 bảng
 ALPHA_K2_5 = 0.05 / (12 * 5)    # 12 phản xạ × 5 bảng (α₆₀ = 0,000833)
 ALPHA_AP_150 = 0.05 / (15 * 2 * 5)  # 15 cặp trục × 2 chiều × 5 bảng (α₁₅₀ = 0,000333)
 # Targeted 2-table replication family (chỉ kiểm chứng lại TT_Q3 & LGCT cho đúng 2 giả thuyết từ CK 54: k=2, Tứ Mộ)
-ALPHA_REPL_4 = 0.05 / 4
+ALPHA_REPL_6 = 0.05 / 6  # 2 bảng bổ sung (TT_Q3, LGCT) × 3 kiểm định (k=2, Tứ Mộ same, Tứ Mộ flip)
 
 
 def _load_v2(path: Path) -> dict[str, dict[str, str]]:
@@ -228,7 +228,7 @@ def _analyze_5(name: str, tbl: dict[str, dict[str, str]], rng: random.Random) ->
             "p_cond_180_raw": round((ge_k2_raw + 1) / (N_PERM + 1), 6),
             "p_cond_180_rate": round((ge_k2_rate + 1) / (N_PERM + 1), 6),
             "survives_bonf60_rate": (ge_k2_rate + 1) / (N_PERM + 1) < ALPHA_K2_5,
-            "survives_repl4_rate": (ge_k2_rate + 1) / (N_PERM + 1) < ALPHA_REPL_4,
+            **({"survives_repl6_rate": (ge_k2_rate + 1) / (N_PERM + 1) < ALPHA_REPL_6} if name in ("TT_Q3", "LGCT") else {}),
         },
         "k8_thin_tuat": {
             "match": mk8,
@@ -252,7 +252,7 @@ def _analyze_5(name: str, tbl: dict[str, dict[str, str]], rng: random.Random) ->
                 "p_cond_180_raw": round((ge_tms_raw + 1) / (N_PERM + 1), 6),
                 "p_cond_180_rate": round((ge_tms_rate + 1) / (N_PERM + 1), 6),
                 "survives_bonf150_rate": (ge_tms_rate + 1) / (N_PERM + 1) < ALPHA_AP_150,
-                "survives_repl4_rate": (ge_tms_rate + 1) / (N_PERM + 1) < ALPHA_REPL_4,
+                **({"survives_repl6_rate": (ge_tms_rate + 1) / (N_PERM + 1) < ALPHA_REPL_6} if name in ("TT_Q3", "LGCT") else {}),
             },
             "flip": {
                 "match": m_tmf,
@@ -261,7 +261,7 @@ def _analyze_5(name: str, tbl: dict[str, dict[str, str]], rng: random.Random) ->
                 "p_cond_180_raw": round((ge_tmf_raw + 1) / (N_PERM + 1), 6),
                 "p_cond_180_rate": round((ge_tmf_rate + 1) / (N_PERM + 1), 6),
                 "survives_bonf150_rate": (ge_tmf_rate + 1) / (N_PERM + 1) < ALPHA_AP_150,
-                "survives_repl4_rate": (ge_tmf_rate + 1) / (N_PERM + 1) < ALPHA_REPL_4,
+                **({"survives_repl6_rate": (ge_tmf_rate + 1) / (N_PERM + 1) < ALPHA_REPL_6} if name in ("TT_Q3", "LGCT") else {}),
             },
         },
         "liem_trinh_k2": lt_k2,
@@ -278,6 +278,8 @@ def _analyze_aux_tan_bien() -> dict:
     for star in sorted(tb):
         if star in MAIN14:
             continue
+        for c_name, info in tb[star].items():
+            assert info["muc"] == "đắc", f"Phụ tinh {star}@{c_name} có mức khác đắc: {info['muc']}"
         branches = {CHI_MAP[c] for c in tb[star]}
         is_180 = all(CHI[(CHI.index(b) + 6) % 12] in branches for b in branches)
         vn_set = set(tb[star].keys())
@@ -327,7 +329,7 @@ def main() -> None:
                 "alpha_180_5": round(ALPHA_180_5, 6),
                 "alpha_k2_60": round(ALPHA_K2_5, 6),
                 "alpha_ap_150": round(ALPHA_AP_150, 6),
-                "alpha_repl_4": round(ALPHA_REPL_4, 6),
+                "alpha_repl_6": round(ALPHA_REPL_6, 6),
             },
             "runtime_sec": round(time.perf_counter() - t0, 2),
         },
