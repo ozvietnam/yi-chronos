@@ -5385,13 +5385,20 @@ def yi_wiki_glossary_tuvi_full() -> dict:
               -- câu "phú" do máy tự chế, ghi chú còn kèm tên người (ADR-0021)
               AND COALESCE(first_seen_corpus, '') != 'luan-giai-deepseek-v4-pro'
         """).fetchall()
+        from engine.yi_wiki.store import filter_public_concepts
+        raw_rows = [
+            {"canonical_vi": vi, "canonical_zh": zh or "", "short_note": note, "aliases": aliases}
+            for vi, zh, note, aliases in rows
+        ]
         terms = {}
-        for vi, zh, note, aliases in rows:
-            entry = {"note": note, "zh": zh or "", "aliases": []}
+        for item in filter_public_concepts(raw_rows):
+            vi = item["canonical_vi"]
+            aliases = item["aliases"]
+            entry = {"note": item["short_note"], "zh": item["canonical_zh"], "aliases": []}
             if aliases:
                 try:
                     import json as _j
-                    al = _j.loads(aliases) if aliases.startswith("[") else [a.strip() for a in aliases.split(",")]
+                    al = _j.loads(aliases) if isinstance(aliases, str) and aliases.startswith("[") else (aliases if isinstance(aliases, list) else [a.strip() for a in str(aliases).split(",")])
                     entry["aliases"] = [a for a in al if isinstance(a, str) and len(a) >= 2][:5]
                 except Exception:
                     pass
@@ -5414,9 +5421,9 @@ def yi_wiki_search(q: str, limit: int = 20) -> dict:
         return {"status": "ok", "results": [], "passages": [], "count": 0,
                 "message": "query too short (min 2 chars)"}
     try:
-        from engine.yi_wiki.store import get_store
+        from engine.yi_wiki.store import filter_public_concepts, get_store
         store = get_store()
-        concepts = store.search_concepts(q, limit=limit)
+        concepts = filter_public_concepts(store.search_concepts(q, limit=limit))
         # Hybrid (FTS5 + vector RRF) where an embedder is available; FTS5-only otherwise.
         passages = store.search_passages_hybrid(q, limit=6)
     except Exception as e:  # noqa: BLE001
@@ -5526,7 +5533,7 @@ def yi_wiki_list_passages(author_id: int | None = None,
 @app.get("/api/yi-wiki/concepts")
 def yi_wiki_list_concepts() -> dict:
     from engine.yi_wiki import get_store
-    return {"status": "ok", "concepts": get_store().list_concepts()}
+    return {"status": "ok", "concepts": get_store().list_concepts(public_only=True)}
 
 
 @app.get("/api/yi-wiki/case-studies")
@@ -5570,8 +5577,12 @@ def yi_wiki_concept_by_name(name: str, school: str | None = None) -> dict:
             ).fetchone()
     if not row:
         return {"status": "not_found"}
-    d = dict(row)
-    d["aliases"] = _dec(d["aliases"], [])
+    from engine.yi_wiki.store import filter_public_concepts
+    cleaned = filter_public_concepts([dict(row)])
+    if not cleaned:
+        return {"status": "not_found"}
+    d = cleaned[0]
+    d["aliases"] = _dec(d["aliases"], []) if isinstance(d.get("aliases"), str) else (d.get("aliases") or [])
     d["mentioned_in_passages"] = _dec(d["mentioned_in_passages"], [])
     return {"status": "ok", "concept": d}
 
@@ -7239,10 +7250,10 @@ def yi_publishing_wiki_lookup(zh: str = "", vi: str = "") -> dict:
         """, (f"%{vi}%",))
         matches.extend(cur.fetchall())
     con.close()
-    return {
-        "status": "ok",
-        "query": {"zh": zh, "vi": vi},
-        "matches": [
+    from engine.yi_wiki.store import filter_public_concepts
+
+    cleaned_matches = filter_public_concepts(
+        [
             {
                 "concept_id": m[0],
                 "canonical_vi": m[1],
@@ -7251,7 +7262,12 @@ def yi_publishing_wiki_lookup(zh: str = "", vi: str = "") -> dict:
                 "short_note": m[4],
             }
             for m in matches
-        ],
+        ]
+    )
+    return {
+        "status": "ok",
+        "query": {"zh": zh, "vi": vi},
+        "matches": cleaned_matches,
     }
 
 
@@ -7275,13 +7291,18 @@ def yi_publishing_wiki_all_tuvi() -> dict:
     """)
     rows = cur.fetchall()
     con.close()
-    return {
-        "status": "ok",
-        "count": len(rows),
-        "concepts": [
+    from engine.yi_wiki.store import filter_public_concepts
+
+    concepts = filter_public_concepts(
+        [
             {"id": r[0], "vi": r[1], "zh": r[2], "aliases": r[3], "note": r[4]}
             for r in rows
-        ],
+        ]
+    )
+    return {
+        "status": "ok",
+        "count": len(concepts),
+        "concepts": concepts,
     }
 
 
@@ -7308,9 +7329,10 @@ def yi_publishing_wiki_search(q: str = "", limit: int = 20) -> dict:
     """, (like, like, like, q, q, f"{q}%", limit))
     rows = cur.fetchall()
     con.close()
-    return {
-        "status": "ok",
-        "matches": [
+    from engine.yi_wiki.store import filter_public_concepts
+
+    cleaned_matches = filter_public_concepts(
+        [
             {
                 "concept_id": r[0],
                 "canonical_vi": r[1],
@@ -7322,7 +7344,11 @@ def yi_publishing_wiki_search(q: str = "", limit: int = 20) -> dict:
                 "corpora": r[7],
             }
             for r in rows
-        ],
+        ]
+    )
+    return {
+        "status": "ok",
+        "matches": cleaned_matches,
     }
 
 

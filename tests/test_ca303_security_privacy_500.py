@@ -92,6 +92,42 @@ def test_privacy_and_gieo_duyen_copy_clean() -> None:
     assert "YI-Chronos" not in gd
 
 
+def test_qa303d_wiki_concepts_filter_strips_internal_rows_and_notes() -> None:
+    import time
+    from engine.yi_wiki.store import clean_public_concept_note, filter_public_concepts
+
+    sample = [
+        {"id": 9093, "vi": "Iron Rule cross-link — Lam_Ham", "note": "Cross-link Iron Rule project: commit message đẹp"},
+        {"id": 9095, "vi": "Iron Rule cross-link — FOUNDER_Tiet_TT_hao1", "note": "FOUNDER_Tiet_TT_hao1"},
+        {"id": 9159, "vi": "Chủ đề catalog — Vị Tế (quẻ 64)", "first_seen_corpus": "catalog-64", "note": "x"},
+        {"id": 9122, "vi": "Case study — PBC paradigm 'TRÌ CỔ'", "note": "abc"},
+        {"id": 9999, "vi": "Khái niệm rỗng sau lọc", "note": "Cross-link nội bộ"},
+        {
+            "id": 8459,
+            "canonical_vi": "Học Năng",
+            "category": "paradigm",
+            "tags_json": '["ha-lac", "paradigm"]',
+            "aliases": '["Học Năng", "tu-vi-vi-te-paradigm"]',
+            "short_note": "Tác giả Hà Lạc. Là source chính cho engine engine/ha_lac/ trong YI-CHRONOS. Rất hay.",
+        },
+        {"id": 1001, "canonical_vi": "Cung Mệnh", "short_note": "Cung gốc lập lá số (Iron Rule #4)."},
+    ]
+    clean = filter_public_concepts(sample)
+    assert [c.get("canonical_vi") or c.get("vi") for c in clean] == ["Học Năng", "Cung Mệnh"]
+    assert clean[0]["short_note"] == "Tác giả Hà Lạc. Rất hay."
+    assert clean[0]["category"] == "nguyên lý"
+    assert "paradigm" not in clean[0]["tags_json"]
+    assert "paradigm" not in clean[0]["aliases"]
+    assert clean[1]["short_note"] == "Cung gốc lập lá số."
+    assert clean_public_concept_note("Câu sạch ... không bị đổi!") == "Câu sạch ... không bị đổi!"
+    t0 = time.perf_counter()
+    assert clean_public_concept_note("a" * 40000) == "a" * 40000
+    assert (time.perf_counter() - t0) < 0.2
+    blob = str(clean)
+    for bad in ("Iron Rule", "FOUNDER_", "commit message", "engine/", "YI-CHRONOS", "Chủ đề catalog", "cross-link", "paradigm"):
+        assert bad not in blob, bad
+
+
 def test_van_trong_van_and_gps_bad_inputs_return_422() -> None:
     r1 = _CLIENT.get("/api/van-trong-van", params={"birth_datetime_local": "1990-05-15T08:30", "start_date": "not-a-date"})
     assert r1.status_code == 422, r1.text
