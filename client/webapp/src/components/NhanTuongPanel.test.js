@@ -87,7 +87,9 @@ describe("NhanTuongPanel", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url, opts = {}) => {
-        calls.push({ url: String(url), opts });
+        if (String(url).includes("/api/nhan-tuong")) {
+          calls.push({ url: String(url), opts });
+        }
         return { ok: true, status: 200, json: async () => MOCK_REPORT };
       }),
     );
@@ -358,5 +360,75 @@ describe("NhanTuongPanel", () => {
     expect(sent.face.thuong_dinh_ratio).toBeCloseTo(0.25, 2);
     expect(sent.face.trung_dinh_ratio).toBeCloseTo(0.38, 1);
     expect(sent.face.ha_dinh_ratio).toBeCloseTo(0.38, 1);
+  });
+
+  it("chế độ chọn trực quan hiển thị đủ >= 3 sơ đồ SVG tương tác thật cho mặt, bàn tay và vân tay", async () => {
+    await mountPanel();
+    const svgs = host.querySelectorAll("svg.nt-guide-svg");
+    expect(svgs.length).toBeGreaterThanOrEqual(5); // 1 mặt + 1 bàn tay + 3 mẫu vân tay
+    // Đảm bảo có nút chọn nhanh mẫu vân tay bằng 1 chạm
+    btn("(c) Dấu vân tay").click();
+    await flush();
+    const applyWhorl = [...host.querySelectorAll("button")].find((b) => b.textContent.includes("Áp Vân Xoáy"));
+    expect(applyWhorl).toBeTruthy();
+    applyWhorl.click();
+    await flush();
+    expect(host.querySelector('[aria-label="Vân tay Phải · Cái"]').value).toBe("whorl");
+  });
+
+  it("khi gửi ảnh mặt mà chưa kéo thước tay thì gửi null để máy chủ đo thật từ ảnh", async () => {
+    await mountPanel();
+    btn("Tải ảnh / Camera").click();
+    await flush();
+    const fileInput = host.querySelector('[aria-label="Tải ảnh khuôn mặt"]');
+    const fakeFile = new File([new Uint8Array([137, 80, 78, 71])], "face.png", { type: "image/png" });
+    Object.defineProperty(fileInput, "files", { value: [fakeFile], configurable: true });
+    fileInput.dispatchEvent(new Event("change"));
+    await flush();
+
+    host.querySelector("form").dispatchEvent(new Event("submit", { cancelable: true }));
+    await flush();
+    const sent = JSON.parse(calls[0].opts.body.get("payload_json"));
+    expect(sent.face.thuong_dinh_ratio).toBeNull();
+    expect(sent.face.trung_dinh_ratio).toBeNull();
+    expect(sent.face.ha_dinh_ratio).toBeNull();
+  });
+
+  it("kết quả giấu mã kỹ thuật vào ngăn details đóng sẵn và hiển thị Bản đọc 4 tầng", async () => {
+    const richReport = {
+      ...MOCK_REPORT,
+      portrait_synthesis: {
+        headline_vi: "Trọng tâm hiện tại: giữ nhịp nghỉ và quan sát thần thái trước hình tướng",
+        four_layers: [
+          { layer: "Tâm", subtitle_vi: "Nếp sống & kỷ luật", summary_vi: "Hành vi nhất quán là nền tảng." },
+          { layer: "Thần", subtitle_vi: "Ánh mắt & sự định tĩnh", summary_vi: "Tinh thần đang ở mức ổn định." },
+          { layer: "Khí", subtitle_vi: "Khí sắc & thanh âm", summary_vi: "Ưu tiên ngủ đủ để sắc mặt tươi." },
+          { layer: "Hình", subtitle_vi: "Cấu trúc tham chiếu", summary_vi: "Chỉ dùng làm khung đối chiếu." },
+        ],
+        featured_classics: [
+          { title_vi: "Băng Giám · Thần & Cốt", insight_vi: "Đặt độ sáng tinh thần trước hình dáng bề ngoài." },
+        ],
+        seven_day_plan: [
+          { slot: "Sáng", action_vi: "Ngồi thẳng lưng 3 phút hít thở chậm." },
+          { slot: "Trong ngày", action_vi: "Giữ nhịp nói rõ chữ, không vội." },
+          { slot: "Tối", action_vi: "Rời màn hình trước ngủ 30 phút." },
+        ],
+      },
+    };
+    vi.stubGlobal("fetch", vi.fn(async (url, opts = {}) => {
+      calls.push({ url: String(url), opts });
+      return { ok: true, status: 200, json: async () => richReport };
+    }));
+    await mountPanel();
+    host.querySelector("form").dispatchEvent(new Event("submit", { cancelable: true }));
+    await flush();
+
+    expect(host.textContent).toContain("Trọng tâm hiện tại: giữ nhịp nghỉ");
+    expect(host.textContent).toContain("Băng Giám · Thần & Cốt");
+    expect(host.textContent).toContain("Rời màn hình trước ngủ 30 phút.");
+    const techDetails = host.querySelector("details.nt-tech-audit");
+    expect(techDetails).not.toBeNull();
+    expect(techDetails.hasAttribute("open")).toBe(false);
+    expect(techDetails.textContent).toContain("bytes_zeroized=true");
   });
 });

@@ -1,15 +1,18 @@
 <script setup>
 /**
- * NhanTuongPanel.vue — Giao diện Viện Nhân Tướng Thực Chứng (4 kênh, Zero-Storage).
+ * NhanTuongPanel.vue — Viện Nhân Tướng Thực Chứng (Bản sản phẩm thương mại).
  *
- * Nguyên tắc:
- * - Bảng màu Giấy Dó / Sơn Mài Hắc Kim (theo `main.css`), tuyệt đối không dùng tím AI.
- * - Hỗ trợ 2 chế độ: (1) Chọn dấu hiệu SVG không cần ảnh (mặc định, 0 byte ảnh rời máy),
- *   (2) Tải ảnh / Camera kèm khung căn cự ly (~1,5 m) & cảnh báo méo góc selfie (Ward 2018).
- * - Khi xử lý cục bộ/RAM: giải phóng canvas & buffer ngay, không lưu ảnh vào localStorage/DB.
- * - Giữ nghiêm thứ bậc Hình < Khí < Thần < Tâm, không kỳ thị ngoại hình, không chẩn đoán y khoa.
+ * Thiết kế & nguyên tắc:
+ * - Bảng màu Giấy Dó / Sơn Mài Hắc Kim (token `--read-*`), tuyệt đối không dùng tím AI.
+ * - 5 sơ đồ SVG tương tác thật ngay trong màn hình (mặt Tam Đình 4 vạch kéo sống,
+ *   lòng bàn tay 3 đường chỉ chính, 3 mẫu vân tay Núi / Móc / Xoáy kèm chọn nhanh 1 chạm).
+ * - Khi tải ảnh mặt mà chưa kéo thước tay -> gửi `null` cho 3 tỷ lệ để máy chủ tự định vị vùng da mặt.
+ * - Camera kép iOS/Zalo (WebRTC chuẩn iOS + nút Camera gốc hệ điều hành + nén HEIC <= 25 MB trong RAM).
+ * - Kết quả mở đầu bằng Bản đọc chân dung 4 tầng (`Tâm → Thần → Khí → Hình`), điển tịch dịch nghĩa
+ *   và lịch thực hành 7 ngày; toàn bộ thông số kỹ thuật / mã thẻ thu gọn trong `<details class="nt-tech-audit">`.
  */
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from "vue";
+import { activePerson, personLabel } from "../stores/userDataStore.js";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -17,27 +20,33 @@ const props = defineProps({
 });
 
 const FINGER_KEYS = ["L1", "L2", "L3", "L4", "L5", "R1", "R2", "R3", "R4", "R5"];
+const LEFT_FINGERS = ["L1", "L2", "L3", "L4", "L5"];
+const RIGHT_FINGERS = ["R1", "R2", "R3", "R4", "R5"];
 const FINGER_LABELS = {
   L1: "Trái · Cái", L2: "Trái · Trỏ", L3: "Trái · Giữa", L4: "Trái · Áp út", L5: "Trái · Út",
   R1: "Phải · Cái", R2: "Phải · Trỏ", R3: "Phải · Giữa", R4: "Phải · Áp út", R5: "Phải · Út",
 };
+const SHORT_FINGER_LABELS = {
+  L1: "Cái", L2: "Trỏ", L3: "Giữa", L4: "Áp út", L5: "Út",
+  R1: "Cái", R2: "Trỏ", R3: "Giữa", R4: "Áp út", R5: "Út",
+};
 const FACS_OPTIONS = [
-  { code: "AU1", label: "AU1 — Nâng đầu mày" },
-  { code: "AU4", label: "AU4 — Cau mày" },
-  { code: "AU6", label: "AU6 — Cười quanh mắt" },
-  { code: "AU12", label: "AU12 — Kéo khóe miệng" },
-  { code: "AU15", label: "AU15 — Hạ khóe miệng" },
-  { code: "AU20", label: "AU20 — Căng ngang môi" },
+  { code: "AU1", label: "Nhướng đầu mày" },
+  { code: "AU4", label: "Cau mày suy tư" },
+  { code: "AU6", label: "Cười dịu quanh mắt" },
+  { code: "AU12", label: "Mỉm cười nhẹ" },
+  { code: "AU15", label: "Khóe môi chùng xuống" },
+  { code: "AU20", label: "Môi căng ngang" },
 ];
 const HAND_TYPE_OPTIONS = [
   { value: "chua_ro", label: "Chưa chọn" },
-  { value: "elementary", label: "Thực tiễn (Elementary)" },
-  { value: "square", label: "Vuông (Square)" },
-  { value: "spatulate", label: "Mái chèo (Spatulate)" },
-  { value: "philosophic", label: "Triết lý (Philosophic)" },
-  { value: "conic", label: "Thon (Conic)" },
-  { value: "psychic", label: "Mảnh (Psychic)" },
-  { value: "mixed", label: "Hỗn hợp (Mixed)" },
+  { value: "elementary", label: "Thực tiễn (lòng rộng, ngón chắc)" },
+  { value: "square", label: "Vuông vức (trật tự, kiên nhẫn)" },
+  { value: "spatulate", label: "Mái chèo (năng động, khám phá)" },
+  { value: "philosophic", label: "Triết lý (ngón dài rõ khớp)" },
+  { value: "conic", label: "Thon mềm (tinh tế, cảm xúc)" },
+  { value: "psychic", label: "Mảnh thanh (nhạy cảm nghệ thuật)" },
+  { value: "mixed", label: "Hỗn hợp (đa năng, linh hoạt)" },
 ];
 const LINE_OPTIONS = [
   { value: "chua_ro", label: "Chưa chọn" },
@@ -48,57 +57,34 @@ const LINE_OPTIONS = [
   { value: "phan_nhanh", label: "Phân nhánh" },
 ];
 
-const inputMode = ref("svg"); // "svg" | "photo"
-const activeChannel = ref("face"); // "face" | "palm" | "fingerprint" | "demeanor"
-const loading = ref(false);
-const errorMsg = ref("");
-const report = ref(null);
-
 const MAX_RAW_FILE_BYTES = 25 * 1024 * 1024;
 const MAX_UPLOAD_BYTES_FALLBACK = 5 * 1024 * 1024;
 const RESIZE_TRIGGER_BYTES = 900 * 1024;
 const MAX_IMAGE_SIDE_PX = 1024;
 const JPEG_QUALITY = 0.88;
 
+const inputMode = ref("svg"); // "svg" | "photo"
+const activeChannel = ref("face"); // "face" | "palm" | "fingerprint" | "demeanor"
+const loading = ref(false);
+const errorMsg = ref("");
+const report = ref(null);
+const tamDinhTouched = ref(false);
+
 const cameraOpen = ref(false);
 const cameraError = ref("");
-const cameraTarget = ref("face"); // "face" | "palm" | "fingerprint"
-const cameraFacing = ref("user"); // "user" | "environment"
+const cameraTarget = ref("face");
+const cameraFacing = ref("user");
 const countdownSec = ref(0);
 const videoEl = ref(null);
 let activeStream = null;
 let cameraSession = 0;
 let countdownTimer = null;
 
-const fileInputRefs = reactive({
-  face: null,
-  palm: null,
-  fingerprint: null,
-});
-
-const nativeCaptureRefs = reactive({
-  face: null,
-  palm: null,
-  fingerprint: null,
-});
-
-const pendingFiles = reactive({
-  face: null,
-  palm: null,
-  fingerprint: null,
-});
-const pendingNames = reactive({
-  face: "",
-  palm: "",
-  fingerprint: "",
-});
-
-const tamDinhMarks = reactive({
-  hairline: 12,
-  brow: 38,
-  nose: 69,
-  chin: 96,
-});
+const fileInputRefs = reactive({ face: null, palm: null, fingerprint: null });
+const nativeCaptureRefs = reactive({ face: null, palm: null, fingerprint: null });
+const pendingFiles = reactive({ face: null, palm: null, fingerprint: null });
+const pendingNames = reactive({ face: "", palm: "", fingerprint: "" });
+const tamDinhMarks = reactive({ hairline: 12, brow: 38, nose: 69, chin: 96 });
 
 const form = reactive({
   face: {
@@ -152,6 +138,14 @@ const form = reactive({
   },
 });
 
+const currentProfileName = computed(() => {
+  try {
+    return activePerson?.value ? personLabel(activePerson.value) : "";
+  } catch {
+    return "";
+  }
+});
+
 const selfiePreviewWarning = computed(() => {
   const dist = Number(form.face.camera_distance_cm);
   return Number.isFinite(dist) && dist > 0 && dist <= 50;
@@ -159,10 +153,75 @@ const selfiePreviewWarning = computed(() => {
 
 const hasAnyPendingFile = computed(() => Boolean(pendingFiles.face || pendingFiles.palm || pendingFiles.fingerprint));
 
+const sortedMarks = computed(() =>
+  [
+    Number(tamDinhMarks.hairline),
+    Number(tamDinhMarks.brow),
+    Number(tamDinhMarks.nose),
+    Number(tamDinhMarks.chin),
+  ]
+    .map((n) => (Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 0))
+    .sort((a, b) => a - b),
+);
+
+const svgLineY = computed(() => {
+  // Ánh xạ 0..100 vào tọa độ dọc 26..254 của khung SVG khuôn mặt (height 280)
+  const mapY = (v) => Math.round(26 + (v / 100) * 228);
+  return {
+    hairline: mapY(sortedMarks.value[0]),
+    brow: mapY(sortedMarks.value[1]),
+    nose: mapY(sortedMarks.value[2]),
+    chin: mapY(sortedMarks.value[3]),
+  };
+});
+
+const tamDinhPct = computed(() => {
+  const r1 = Number(form.face.thuong_dinh_ratio);
+  const r2 = Number(form.face.trung_dinh_ratio);
+  const r3 = Number(form.face.ha_dinh_ratio);
+  const sum = (Number.isFinite(r1) ? r1 : 0) + (Number.isFinite(r2) ? r2 : 0) + (Number.isFinite(r3) ? r3 : 0);
+  if (sum <= 0) return { thuong: 33, trung: 34, ha: 33 };
+  return {
+    thuong: Math.round((r1 / sum) * 100),
+    trung: Math.round((r2 / sum) * 100),
+    ha: Math.round((r3 / sum) * 100),
+  };
+});
+
+const fingerprintSummary = computed(() => {
+  let arch = 0; let loop = 0; let whorl = 0;
+  for (const k of FINGER_KEYS) {
+    const v = form.fingerprint.fingers[k];
+    if (v === "arch") arch += 1;
+    else if (v === "loop") loop += 1;
+    else if (v === "whorl") whorl += 1;
+  }
+  return { arch, loop, whorl, total: arch + loop + whorl };
+});
+
+function lineStrokeStyle(quality) {
+  if (quality === "dai_ro") return { width: "4", dash: "none", opacity: "1" };
+  if (quality === "dut_quang") return { width: "3", dash: "7 5", opacity: "0.95" };
+  if (quality === "ngan") return { width: "2.6", dash: "none", opacity: "0.75" };
+  if (quality === "phan_nhanh") return { width: "3.4", dash: "none", opacity: "1" };
+  if (quality === "trung_binh") return { width: "3", dash: "none", opacity: "0.9" };
+  return { width: "2.2", dash: "3 4", opacity: "0.45" };
+}
+
 function toggleFacs(code) {
   const idx = form.face.facs_aus.indexOf(code);
   if (idx >= 0) form.face.facs_aus.splice(idx, 1);
   else form.face.facs_aus.push(code);
+}
+
+function applyPatternToUnset(pattern) {
+  const unsetKeys = FINGER_KEYS.filter((k) => !form.fingerprint.fingers[k] || form.fingerprint.fingers[k] === "unknown");
+  const targets = unsetKeys.length > 0 ? unsetKeys : FINGER_KEYS;
+  for (const k of targets) form.fingerprint.fingers[k] = pattern;
+}
+
+function resetFingerprints() {
+  for (const k of FINGER_KEYS) form.fingerprint.fingers[k] = "unknown";
 }
 
 function clampRatio(val) {
@@ -170,18 +229,16 @@ function clampRatio(val) {
 }
 
 function updateTamDinhFromMarks() {
-  const sorted = [
-    Number(tamDinhMarks.hairline),
-    Number(tamDinhMarks.brow),
-    Number(tamDinhMarks.nose),
-    Number(tamDinhMarks.chin),
-  ]
-    .map((n) => (Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 0))
-    .sort((a, b) => a - b);
-  const span = Math.max(1, sorted[3] - sorted[0]);
-  form.face.thuong_dinh_ratio = clampRatio((sorted[1] - sorted[0]) / span);
-  form.face.trung_dinh_ratio = clampRatio((sorted[2] - sorted[1]) / span);
-  form.face.ha_dinh_ratio = clampRatio((sorted[3] - sorted[2]) / span);
+  tamDinhTouched.value = true;
+  const s = sortedMarks.value;
+  const span = Math.max(1, s[3] - s[0]);
+  form.face.thuong_dinh_ratio = clampRatio((s[1] - s[0]) / span);
+  form.face.trung_dinh_ratio = clampRatio((s[2] - s[1]) / span);
+  form.face.ha_dinh_ratio = clampRatio((s[3] - s[2]) / span);
+}
+
+function markTamDinhManual() {
+  tamDinhTouched.value = true;
 }
 
 function zeroizeCanvas(canvas, ctx) {
@@ -257,9 +314,7 @@ async function normalizeImageFileInRam(file, channel) {
     const blob = await canvasToJpegBlob(canvas, JPEG_QUALITY);
     return new File([blob], toJpgFileName(file.name, `upload-${channel}`), { type: "image/jpeg" });
   } catch (err) {
-    if (file.size > MAX_UPLOAD_BYTES_FALLBACK || isHeic) {
-      throw err;
-    }
+    if (file.size > MAX_UPLOAD_BYTES_FALLBACK || isHeic) throw err;
     return file;
   } finally {
     if (bitmap && typeof bitmap.close === "function") {
@@ -281,13 +336,14 @@ async function onSelectFile(channel, event) {
   try {
     const normalized = await normalizeImageFileInRam(file, channel);
     if (normalized.size > MAX_UPLOAD_BYTES_FALLBACK) {
-      errorMsg.value = "Ảnh sau khi nén vẫn lớn hơn 5 MB. Hãy chụp lại qua Camera gốc điện thoại hoặc dùng chế độ SVG.";
+      errorMsg.value = "Ảnh sau khi nén vẫn lớn hơn 5 MB. Hãy chụp lại qua Camera gốc điện thoại hoặc dùng sơ đồ trực quan.";
       if (event?.target) event.target.value = "";
       return;
     }
     pendingFiles[channel] = normalized;
-    const tag = normalized !== file ? "đã thu gọn JPEG" : "RAM tạm";
-    pendingNames[channel] = `${normalized.name} (${Math.max(1, Math.round(normalized.size / 1024))} KB — ${tag})`;
+    if (channel === "face") tamDinhTouched.value = false;
+    const tag = normalized !== file ? "đã thu gọn JPEG" : "xử lý tạm";
+    pendingNames[channel] = `${normalized.name} (${Math.max(1, Math.round(normalized.size / 1024))} KB · ${tag})`;
   } catch {
     errorMsg.value = "Trình duyệt chưa giải mã được định dạng ảnh này (ví dụ HEIC lớn). Hãy bấm Camera gốc điện thoại để chụp ảnh JPEG gọn nhẹ.";
     if (event?.target) event.target.value = "";
@@ -320,9 +376,7 @@ watch(
 watch(activeChannel, (ch) => {
   if (ch === "face" || ch === "palm" || ch === "fingerprint") {
     cameraTarget.value = ch;
-    if (!cameraOpen.value) {
-      cameraFacing.value = ch === "face" ? "user" : "environment";
-    }
+    if (!cameraOpen.value) cameraFacing.value = ch === "face" ? "user" : "environment";
   }
 });
 
@@ -455,7 +509,7 @@ async function captureFromVideo() {
     const blob = await canvasToJpegBlob(canvas, JPEG_QUALITY);
     const file = new File([blob], `camera-${target}.jpg`, { type: "image/jpeg" });
     pendingFiles[target] = file;
-    pendingNames[target] = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB — vừa chụp, RAM tạm)`;
+    pendingNames[target] = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB · vừa chụp)`;
     errorMsg.value = "";
     cameraError.value = "";
   } catch {
@@ -489,6 +543,9 @@ function buildPayload() {
   const d4 = toOptionalNumber(form.palm.digit_4d_length, { min: 0.01, max: 300 });
   const dist = toOptionalNumber(form.face.camera_distance_cm, { min: 5, max: 500 });
 
+  // Khi gửi ảnh mặt mà người dùng CHƯA kéo thước tay -> gửi null để máy chủ tự định vị vùng da mặt
+  const sendManualRatios = !pendingFiles.face || tamDinhTouched.value;
+
   let t0Profile = null;
   if (form.enableT0) {
     const stars = form.t0.menh_chinh_tinh_text
@@ -510,9 +567,9 @@ function buildPayload() {
     face: {
       mode: pendingFiles.face ? "image_ram" : inputMode.value === "photo" ? "client_geometry" : "svg",
       camera_distance_cm: dist,
-      thuong_dinh_ratio: toOptionalNumber(form.face.thuong_dinh_ratio, { min: 0.1, max: 0.7 }),
-      trung_dinh_ratio: toOptionalNumber(form.face.trung_dinh_ratio, { min: 0.1, max: 0.7 }),
-      ha_dinh_ratio: toOptionalNumber(form.face.ha_dinh_ratio, { min: 0.1, max: 0.7 }),
+      thuong_dinh_ratio: sendManualRatios ? toOptionalNumber(form.face.thuong_dinh_ratio, { min: 0.1, max: 0.7 }) : null,
+      trung_dinh_ratio: sendManualRatios ? toOptionalNumber(form.face.trung_dinh_ratio, { min: 0.1, max: 0.7 }) : null,
+      ha_dinh_ratio: sendManualRatios ? toOptionalNumber(form.face.ha_dinh_ratio, { min: 0.1, max: 0.7 }) : null,
       facs_aus: [...form.face.facs_aus],
       anh_sang_kem: form.face.anh_sang_kem,
       thieu_ngu: form.face.thieu_ngu,
@@ -553,7 +610,7 @@ const FORBIDDEN_BIOMETRIC_KEYS = new Set([
 function auditEphemeralBiometricPayload(value, depth = 0) {
   if (depth > 8) throw new Error("Cấu trúc dữ liệu vượt độ sâu an toàn.");
   if (Array.isArray(value)) {
-    if (value.length > 40) throw new Error("Chặn mảng tọa độ lớn (không gửi landmark thô lên máy chủ).");
+    if (value.length > 40) throw new Error("Chặn mảng tọa độ lớn.");
     for (const item of value) auditEphemeralBiometricPayload(item, depth + 1);
     return;
   }
@@ -597,18 +654,34 @@ async function submitAnalysis() {
     }
     const data = await res.json();
     if (!res.ok) {
-      errorMsg.value = data?.detail || "Không thể hoàn tất phân tích Nhân Tướng lúc này.";
+      errorMsg.value = data?.detail || "Không thể hoàn tất luận giải lúc này.";
       return;
     }
     report.value = data;
-    // Hủy tham chiếu tệp ảnh phía trình duyệt ngay sau khi gửi RAM tạm
     clearAllFiles();
   } catch {
-    errorMsg.value = "Lỗi kết nối máy chủ. Chưa có dữ liệu nào được lưu lại.";
+    errorMsg.value = "Lỗi kết nối máy chủ. Chưa có dữ liệu hay ảnh nào được lưu lại.";
   } finally {
     loading.value = false;
   }
 }
+
+const unenteredChannelsNote = computed(() => {
+  if (!report.value) return "";
+  const missing = [];
+  if (report.value.channels?.palm?.hand_type?.code === "chua_ro" && !report.value.channels?.palm?.image_metrics) {
+    missing.push("Bàn tay");
+  }
+  if ((report.value.channels?.fingerprint?.total_classified || 0) === 0) {
+    missing.push("Vân tay");
+  }
+  if (report.value.channels?.demeanor?.thanh_am?.code === "chua_ro") {
+    missing.push("Thanh âm");
+  }
+  return missing.length
+    ? `Chưa nhập thêm: ${missing.join(", ")} — bạn có thể bổ sung bất cứ lúc nào để bản đọc dày hơn.`
+    : "";
+});
 
 onBeforeUnmount(stopCamera);
 </script>
@@ -619,15 +692,16 @@ onBeforeUnmount(stopCamera);
       <div>
         <h2 class="nt-title">Viện Nhân Tướng Thực Chứng</h2>
         <p class="nt-subtitle">
-          Thứ bậc đọc: <strong>Hình &lt; Khí &lt; Thần &lt; Tâm</strong> · Đọc đồng dạng, không đoán vận, không chẩn đoán y khoa.
+          Soi từ gốc tới ngọn: <strong>Hình &lt; Khí &lt; Thần &lt; Tâm</strong> · Đọc để hiểu mình và điều chỉnh nếp sống, không phán số mệnh.
+          <span v-if="currentProfileName" class="nt-profile-pill">Hồ sơ đang mở: {{ currentProfileName }}</span>
         </p>
       </div>
-      <div class="nt-lock-badge" role="note" aria-label="Cam kết bảo mật không lưu trữ">
-        Khóa Zero-Storage · 0 lưu ảnh / 0 PII
+      <div class="nt-lock-badge" role="note" aria-label="Cam kết bảo mật không lưu ảnh">
+        Không lưu ảnh (Khóa Zero-Storage)
       </div>
     </header>
 
-    <div class="nt-mode-bar" role="tablist" aria-label="Chọn chế độ nhập liệu">
+    <div class="nt-mode-bar" role="tablist" aria-label="Chọn cách bắt đầu">
       <button
         type="button"
         role="tab"
@@ -635,7 +709,7 @@ onBeforeUnmount(stopCamera);
         :class="['nt-tab', { 'is-active': inputMode === 'svg' }]"
         @click="inputMode = 'svg'; stopCamera(); clearAllFiles()"
       >
-        Chọn dấu hiệu SVG (không cần ảnh)
+        Chọn trực quan trên sơ đồ SVG
       </button>
       <button
         type="button"
@@ -644,14 +718,15 @@ onBeforeUnmount(stopCamera);
         :class="['nt-tab', { 'is-active': inputMode === 'photo' }]"
         @click="inputMode = 'photo'"
       >
-        Tải ảnh / Camera (RAM tạm, hủy ngay)
+        Tải ảnh / Camera (xóa ngay sau khi đọc)
       </button>
     </div>
 
+    <!-- Khung Camera kép iOS/Zalo & Tải ảnh -->
     <div v-if="inputMode === 'photo'" class="nt-photo-guide">
       <div class="nt-frame-box" aria-label="Khung căn cự ly chuẩn 1,5 mét">
         <div class="nt-frame-oval">
-          <span v-if="!cameraOpen">Khung căn chuẩn ~1,5 m<br />ngang tầm mắt · đủ sáng đều</span>
+          <span v-if="!cameraOpen">Đặt máy ngang tầm mắt, cách ~1,5 m<br />Ánh sáng đều hai bên mặt</span>
           <video v-show="cameraOpen" ref="videoEl" autoplay playsinline webkit-playsinline="true" muted class="nt-video" />
           <span v-if="countdownSec > 0" class="nt-countdown" aria-live="assertive">{{ countdownSec }}</span>
         </div>
@@ -664,18 +739,25 @@ onBeforeUnmount(stopCamera);
             <button type="button" class="nt-btn-secondary" @click="stopCamera">Tắt camera</button>
           </template>
           <label class="nt-dist-label">
-            Kênh chụp
+            Chụp cho
             <select v-model="cameraTarget" aria-label="Chọn kênh đích chụp ảnh">
               <option value="face">Khuôn mặt</option>
               <option value="palm">Bàn tay</option>
               <option value="fingerprint">Vân tay</option>
             </select>
           </label>
+        </div>
+        <div class="nt-preset-row">
+          <button type="button" :class="['nt-chip', { 'is-selected': form.face.camera_distance_cm >= 100 }]" @click="form.face.camera_distance_cm = 150">Nhờ người chụp / ~1,5 m (chuẩn)</button>
+          <button type="button" :class="['nt-chip', { 'is-selected': form.face.camera_distance_cm <= 50 }]" @click="form.face.camera_distance_cm = 30">Tự cầm máy gần (~30 cm)</button>
+        </div>
+        <details class="nt-mini-details">
+          <summary>Tùy chỉnh khoảng cách chính xác (cm)</summary>
           <label class="nt-dist-label">
             Cự ly máy (cm)
             <input v-model.number="form.face.camera_distance_cm" type="number" min="5" max="500" aria-label="Cự ly máy ảnh tính bằng cm" />
           </label>
-        </div>
+        </details>
         <p v-if="cameraError" class="nt-warn-text" role="status">{{ cameraError }}</p>
         <p v-if="selfiePreviewWarning" class="nt-alert-vermilion" role="alert">
           Cảnh báo méo góc selfie (Ward et al., 2018): chụp ở ~30 cm làm mũi cảm nhận rộng hơn ~29–30%. Hệ thống sẽ không dùng tỷ lệ mũi tĩnh.
@@ -699,8 +781,9 @@ onBeforeUnmount(stopCamera);
             <small>{{ pendingNames.face }}</small>
             <button type="button" class="nt-btn-link" @click="clearFile('face')">Bỏ chọn</button>
           </div>
-          <small v-else>Tự thu nhỏ ảnh lớn (≤ 25 MB, HEIC) về JPEG ≤ 1024px trong RAM</small>
+          <small v-else class="nt-muted">Tự thu gọn ảnh iPhone (HEIC ≤ 25 MB), đọc xong xóa ngay.</small>
         </div>
+
         <div class="nt-upload-card">
           <span class="nt-upload-title">(b) Ảnh lòng bàn tay (tùy chọn)</span>
           <div class="nt-upload-actions">
@@ -717,8 +800,9 @@ onBeforeUnmount(stopCamera);
             <small>{{ pendingNames.palm }}</small>
             <button type="button" class="nt-btn-link" @click="clearFile('palm')">Bỏ chọn</button>
           </div>
-          <small v-else>Ưu tiên camera sau, mở phẳng đủ sáng · chỉ đo mật độ nếp gấp cơ học</small>
+          <small v-else class="nt-muted">Mở phẳng bàn tay nơi đủ sáng; ưu tiên camera sau.</small>
         </div>
+
         <div class="nt-upload-card">
           <span class="nt-upload-title">(c) Ảnh cận cảnh 1 đầu vân tay (tùy chọn)</span>
           <div class="nt-upload-actions">
@@ -735,106 +819,230 @@ onBeforeUnmount(stopCamera);
             <small>{{ pendingNames.fingerprint }}</small>
             <button type="button" class="nt-btn-link" @click="clearFile('fingerprint')">Bỏ chọn</button>
           </div>
-          <small v-else>Ưu tiên camera sau lấy nét gần · phân loại A/L/W bằng Poincaré</small>
+          <small v-else class="nt-muted">Phân loại Núi / Móc / Xoáy ngay trong bộ nhớ tạm.</small>
         </div>
       </div>
     </div>
 
     <form class="nt-form" @submit.prevent="submitAnalysis">
-      <nav class="nt-channel-tabs" aria-label="4 kênh quan sát">
+      <nav class="nt-channel-tabs" aria-label="4 phần quan sát">
         <button type="button" :class="{ 'is-active': activeChannel === 'face' }" @click="activeChannel = 'face'">(a) Khuôn mặt &amp; Khí sắc</button>
         <button type="button" :class="{ 'is-active': activeChannel === 'palm' }" @click="activeChannel = 'palm'">(b) Bàn tay &amp; Chỉ tay</button>
         <button type="button" :class="{ 'is-active': activeChannel === 'fingerprint' }" @click="activeChannel = 'fingerprint'">(c) Dấu vân tay</button>
         <button type="button" :class="{ 'is-active': activeChannel === 'demeanor' }" @click="activeChannel = 'demeanor'">(d) Thanh âm &amp; Thần khí</button>
       </nav>
 
-      <!-- Kênh (a) -->
+      <!-- Kênh (a): Sơ đồ SVG Tam Đình tương tác sống -->
       <div v-show="activeChannel === 'face'" class="nt-panel">
-        <div class="nt-grid-3">
-          <label>Thượng Đình <input v-model.number="form.face.thuong_dinh_ratio" type="number" step="0.01" min="0.1" max="0.7" aria-label="Tỷ lệ Thượng Đình" /></label>
-          <label>Trung Đình <input v-model.number="form.face.trung_dinh_ratio" type="number" step="0.01" min="0.1" max="0.7" aria-label="Tỷ lệ Trung Đình" /></label>
-          <label>Hạ Đình <input v-model.number="form.face.ha_dinh_ratio" type="number" step="0.01" min="0.1" max="0.7" aria-label="Tỷ lệ Hạ Đình" /></label>
-        </div>
-        <div class="nt-ruler-box" aria-label="Thước căn 4 vạch Tam Đình cảm ứng">
-          <span class="nt-field-label">Thước căn nhanh 4 mốc Tam Đình trên điện thoại (kéo 4 thanh, tự tính tỷ lệ):</span>
-          <div class="nt-ruler-grid">
-            <label>Chân tóc ({{ tamDinhMarks.hairline }}%) <input v-model.number="tamDinhMarks.hairline" type="range" min="0" max="100" step="1" aria-label="Vạch chân tóc" @input="updateTamDinhFromMarks" /></label>
-            <label>Ấn đường ({{ tamDinhMarks.brow }}%) <input v-model.number="tamDinhMarks.brow" type="range" min="0" max="100" step="1" aria-label="Vạch ấn đường" @input="updateTamDinhFromMarks" /></label>
-            <label>Chân mũi ({{ tamDinhMarks.nose }}%) <input v-model.number="tamDinhMarks.nose" type="range" min="0" max="100" step="1" aria-label="Vạch chân mũi" @input="updateTamDinhFromMarks" /></label>
-            <label>Đỉnh cằm ({{ tamDinhMarks.chin }}%) <input v-model.number="tamDinhMarks.chin" type="range" min="0" max="100" step="1" aria-label="Vạch đỉnh cằm" @input="updateTamDinhFromMarks" /></label>
+        <div class="nt-split-guide">
+          <figure class="nt-svg-card">
+            <svg class="nt-guide-svg" viewBox="0 0 240 280" role="img" aria-label="Sơ đồ khuôn mặt chia 3 phần Tam Đình">
+              <rect x="4" y="4" width="232" height="272" rx="14" class="svg-paper" />
+              <!-- Dáng mặt & Ngũ quan -->
+              <ellipse cx="120" cy="140" rx="68" ry="96" class="svg-face" />
+              <ellipse cx="48" cy="138" rx="8" ry="22" class="svg-face" />
+              <ellipse cx="192" cy="138" rx="8" ry="22" class="svg-face" />
+              <path d="M 80 112 Q 96 102 110 110" class="svg-ink" />
+              <path d="M 130 110 Q 144 102 160 112" class="svg-ink" />
+              <ellipse cx="95" cy="126" rx="10" ry="5" class="svg-eye" />
+              <circle cx="95" cy="126" r="3" class="svg-pupil" />
+              <ellipse cx="145" cy="126" rx="10" ry="5" class="svg-eye" />
+              <circle cx="145" cy="126" r="3" class="svg-pupil" />
+              <path d="M 120 124 L 116 168 Q 120 176 124 168 L 120 124" class="svg-ink-thin" />
+              <path d="M 98 200 Q 120 192 142 200 Q 120 212 98 200 Z" class="svg-mouth" />
+              <!-- 4 đường vạch Tam Đình di chuyển theo thanh kéo -->
+              <line x1="20" :y1="svgLineY.hairline" x2="220" :y2="svgLineY.hairline" class="svg-measure" />
+              <line x1="20" :y1="svgLineY.brow" x2="220" :y2="svgLineY.brow" class="svg-measure" />
+              <line x1="20" :y1="svgLineY.nose" x2="220" :y2="svgLineY.nose" class="svg-measure" />
+              <line x1="20" :y1="svgLineY.chin" x2="220" :y2="svgLineY.chin" class="svg-measure" />
+              <text x="16" :y="(svgLineY.hairline + svgLineY.brow) / 2 + 4" class="svg-lbl">Thượng {{ tamDinhPct.thuong }}%</text>
+              <text x="16" :y="(svgLineY.brow + svgLineY.nose) / 2 + 4" class="svg-lbl">Trung {{ tamDinhPct.trung }}%</text>
+              <text x="16" :y="(svgLineY.nose + svgLineY.chin) / 2 + 4" class="svg-lbl">Hạ {{ tamDinhPct.ha }}%</text>
+            </svg>
+            <figcaption class="nt-hint">Kéo 4 thanh bên cạnh để xem ba phần khuôn mặt cân bằng ra sao.</figcaption>
+          </figure>
+
+          <div class="nt-guide-controls">
+            <div class="nt-ruler-box" aria-label="Thước căn 4 vạch Tam Đình cảm ứng">
+              <span class="nt-field-title">Căn nhanh 4 mốc khuôn mặt</span>
+              <label>Chân tóc ({{ tamDinhMarks.hairline }}%) <input v-model.number="tamDinhMarks.hairline" type="range" min="0" max="100" step="1" aria-label="Vạch chân tóc" @input="updateTamDinhFromMarks" /></label>
+              <label>Ấn đường / giữa hai mày ({{ tamDinhMarks.brow }}%) <input v-model.number="tamDinhMarks.brow" type="range" min="0" max="100" step="1" aria-label="Vạch ấn đường" @input="updateTamDinhFromMarks" /></label>
+              <label>Chân mũi ({{ tamDinhMarks.nose }}%) <input v-model.number="tamDinhMarks.nose" type="range" min="0" max="100" step="1" aria-label="Vạch chân mũi" @input="updateTamDinhFromMarks" /></label>
+              <label>Đỉnh cằm ({{ tamDinhMarks.chin }}%) <input v-model.number="tamDinhMarks.chin" type="range" min="0" max="100" step="1" aria-label="Vạch đỉnh cằm" @input="updateTamDinhFromMarks" /></label>
+            </div>
+
+            <details class="nt-mini-details">
+              <summary>Nhập thông số tỷ lệ chi tiết</summary>
+              <div class="nt-grid-3">
+                <label>Thượng Đình <input v-model.number="form.face.thuong_dinh_ratio" type="number" step="0.01" min="0.1" max="0.7" aria-label="Tỷ lệ Thượng Đình" @input="markTamDinhManual" /></label>
+                <label>Trung Đình <input v-model.number="form.face.trung_dinh_ratio" type="number" step="0.01" min="0.1" max="0.7" aria-label="Tỷ lệ Trung Đình" @input="markTamDinhManual" /></label>
+                <label>Hạ Đình <input v-model.number="form.face.ha_dinh_ratio" type="number" step="0.01" min="0.1" max="0.7" aria-label="Tỷ lệ Hạ Đình" @input="markTamDinhManual" /></label>
+              </div>
+            </details>
+
+            <div class="nt-chip-group">
+              <span class="nt-field-label">Nét biểu cảm trên mặt lúc này:</span>
+              <button
+                v-for="opt in FACS_OPTIONS"
+                :key="opt.code"
+                type="button"
+                :class="['nt-chip', { 'is-selected': form.face.facs_aus.includes(opt.code) }]"
+                @click="toggleFacs(opt.code)"
+              >{{ opt.label }}</button>
+            </div>
+            <div class="nt-check-row">
+              <label><input v-model="form.face.anh_sang_kem" type="checkbox" /> Ánh sáng yếu / ngược sáng</label>
+              <label><input v-model="form.face.thieu_ngu" type="checkbox" /> Đang thiếu ngủ / mệt</label>
+              <label><input v-model="form.face.tu_the_vung" type="checkbox" /> Tư thế ngay ngắn</label>
+            </div>
           </div>
         </div>
-        <div class="nt-chip-group">
-          <span class="nt-field-label">Biểu cảm FACS tại t_now (mô tả cơ mặt, không đoán đạo đức):</span>
-          <button
-            v-for="opt in FACS_OPTIONS"
-            :key="opt.code"
-            type="button"
-            :class="['nt-chip', { 'is-selected': form.face.facs_aus.includes(opt.code) }]"
-            @click="toggleFacs(opt.code)"
-          >{{ opt.label }}</button>
-        </div>
-        <div class="nt-check-row">
-          <label><input v-model="form.face.anh_sang_kem" type="checkbox" /> Ánh sáng yếu / ngược sáng</label>
-          <label><input v-model="form.face.thieu_ngu" type="checkbox" /> Đang thiếu ngủ / mệt</label>
-          <label><input v-model="form.face.tu_the_vung" type="checkbox" /> Tư thế ngay ngắn</label>
-        </div>
       </div>
 
-      <!-- Kênh (b) -->
+      <!-- Kênh (b): Sơ đồ SVG Lòng bàn tay tương tác -->
       <div v-show="activeChannel === 'palm'" class="nt-panel">
-        <div class="nt-grid-3">
-          <label>
-            Bên tay
-            <select v-model="form.palm.hand_side" aria-label="Chọn bên tay">
-              <option value="right">Tay phải (chuẩn 2D:4D)</option>
-              <option value="left">Tay trái</option>
-              <option value="both">Cả hai tay</option>
-            </select>
-          </label>
-          <label>
-            Dáng bàn tay (Cheiro)
-            <select v-model="form.palm.hand_type" aria-label="Dáng bàn tay Cheiro">
-              <option v-for="ht in HAND_TYPE_OPTIONS" :key="ht.value" :value="ht.value">{{ ht.label }}</option>
-            </select>
-          </label>
-          <label>Ngón trỏ 2D (mm) <input v-model="form.palm.digit_2d_length" type="number" step="0.1" placeholder="tuỳ chọn" aria-label="Chiều dài ngón trỏ 2D" /></label>
-          <label>Ngón áp út 4D (mm) <input v-model="form.palm.digit_4d_length" type="number" step="0.1" placeholder="tuỳ chọn" aria-label="Chiều dài ngón áp út 4D" /></label>
-          <label>Tâm đạo <select v-model="form.palm.tam_dao" aria-label="Tâm đạo"><option v-for="o in LINE_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option></select></label>
-          <label>Trí đạo <select v-model="form.palm.tri_dao" aria-label="Trí đạo"><option v-for="o in LINE_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option></select></label>
-          <label>Sinh đạo <select v-model="form.palm.sinh_dao" aria-label="Sinh đạo"><option v-for="o in LINE_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option></select></label>
-        </div>
-        <div class="nt-check-row">
-          <label><input v-model="form.palm.self_measured_2d4d" type="checkbox" /> Tự đo 2D:4D tại nhà (lưu ý sai số ~46%)</label>
-          <label><input v-model="form.palm.lo_au_chi_tay" type="checkbox" /> Tôi đang lo về đường chỉ tay ngắn/đứt</label>
+        <div class="nt-split-guide">
+          <figure class="nt-svg-card">
+            <svg class="nt-guide-svg" viewBox="0 0 240 280" role="img" aria-label="Sơ đồ lòng bàn tay với 3 đường chỉ chính">
+              <rect x="4" y="4" width="232" height="272" rx="14" class="svg-paper" />
+              <path d="M 74 252 L 66 164 C 52 158 34 140 30 118 C 28 104 42 98 50 110 L 66 138 L 72 56 C 72 44 88 44 88 56 L 92 114 L 102 36 C 102 22 120 22 120 36 L 122 110 L 136 44 C 136 30 154 30 154 44 L 152 116 L 166 76 C 170 64 186 68 182 82 L 170 162 L 162 252 Z" class="svg-face" />
+              <!-- Tâm đạo -->
+              <path d="M 168 150 Q 130 142 92 130" class="svg-line-heart" :stroke-width="lineStrokeStyle(form.palm.tam_dao).width" :stroke-dasharray="lineStrokeStyle(form.palm.tam_dao).dash" :opacity="lineStrokeStyle(form.palm.tam_dao).opacity" />
+              <text x="174" y="152" class="svg-lbl-heart">Tâm</text>
+              <!-- Trí đạo -->
+              <path d="M 72 152 Q 118 160 158 182" class="svg-line-head" :stroke-width="lineStrokeStyle(form.palm.tri_dao).width" :stroke-dasharray="lineStrokeStyle(form.palm.tri_dao).dash" :opacity="lineStrokeStyle(form.palm.tri_dao).opacity" />
+              <text x="164" y="186" class="svg-lbl-head">Trí</text>
+              <!-- Sinh đạo -->
+              <path d="M 72 154 Q 112 184 106 244" class="svg-line-life" :stroke-width="lineStrokeStyle(form.palm.sinh_dao).width" :stroke-dasharray="lineStrokeStyle(form.palm.sinh_dao).dash" :opacity="lineStrokeStyle(form.palm.sinh_dao).opacity" />
+              <text x="114" y="242" class="svg-lbl-life">Sinh</text>
+            </svg>
+            <figcaption class="nt-hint">Ba đường chỉ đổi nét ngay khi bạn chọn. Galton (1892): không đo tuổi thọ.</figcaption>
+          </figure>
+
+          <div class="nt-guide-controls">
+            <div class="nt-grid-3">
+              <label>
+                Bên tay
+                <select v-model="form.palm.hand_side" aria-label="Chọn bên tay">
+                  <option value="right">Tay phải (chuẩn)</option>
+                  <option value="left">Tay trái</option>
+                  <option value="both">Cả hai tay</option>
+                </select>
+              </label>
+              <label>
+                Dáng bàn tay
+                <select v-model="form.palm.hand_type" aria-label="Dáng bàn tay Cheiro">
+                  <option v-for="ht in HAND_TYPE_OPTIONS" :key="ht.value" :value="ht.value">{{ ht.label }}</option>
+                </select>
+              </label>
+              <label>Tâm đạo (Tình cảm) <select v-model="form.palm.tam_dao" aria-label="Tâm đạo"><option v-for="o in LINE_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option></select></label>
+              <label>Trí đạo (Suy nghĩ) <select v-model="form.palm.tri_dao" aria-label="Trí đạo"><option v-for="o in LINE_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option></select></label>
+              <label>Sinh đạo (Sinh lực) <select v-model="form.palm.sinh_dao" aria-label="Sinh đạo"><option v-for="o in LINE_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option></select></label>
+            </div>
+            <details class="nt-mini-details">
+              <summary>Đã đo chiều dài ngón tay bằng thước (mm)</summary>
+              <div class="nt-grid-3">
+                <label>Ngón trỏ 2D (mm) <input v-model="form.palm.digit_2d_length" type="number" step="0.1" placeholder="tuỳ chọn" aria-label="Chiều dài ngón trỏ 2D" /></label>
+                <label>Ngón áp út 4D (mm) <input v-model="form.palm.digit_4d_length" type="number" step="0.1" placeholder="tuỳ chọn" aria-label="Chiều dài ngón áp út 4D" /></label>
+              </div>
+              <label class="nt-inline-check"><input v-model="form.palm.self_measured_2d4d" type="checkbox" /> Tự đo tại nhà (lưu ý sai số ~46%)</label>
+            </details>
+            <label class="nt-inline-check">
+              <input v-model="form.palm.lo_au_chi_tay" type="checkbox" /> Tôi đang lo về đường chỉ tay ngắn hoặc đứt quãng
+            </label>
+          </div>
         </div>
       </div>
 
-      <!-- Kênh (c) -->
+      <!-- Kênh (c): 3 sơ đồ SVG mẫu vân tay + chọn nhanh 1 chạm -->
       <div v-show="activeChannel === 'fingerprint'" class="nt-panel">
-        <p class="nt-hint">Bảng chọn 10 ngón theo Galton (1892): Arch (Vân cung 6,5%) · Loop (Vân móc 67,5%) · Whorl (Vân xoáy 26,0%).</p>
-        <div class="nt-finger-grid">
-          <label v-for="k in FINGER_KEYS" :key="k" class="nt-finger-cell">
-            <span>{{ FINGER_LABELS[k] }}</span>
-            <select v-model="form.fingerprint.fingers[k]" :aria-label="`Vân tay ${FINGER_LABELS[k]}`">
-              <option value="unknown">—</option>
-              <option value="arch">Arch (Cung)</option>
-              <option value="loop">Loop (Móc)</option>
-              <option value="whorl">Whorl (Xoáy)</option>
-            </select>
-          </label>
+        <div class="nt-fp-samples">
+          <div class="nt-fp-sample-card">
+            <svg class="nt-guide-svg nt-fp-svg" viewBox="0 0 120 120" role="img" aria-label="Mẫu vân tay Vân Núi (Arch)">
+              <rect x="2" y="2" width="116" height="116" rx="12" class="svg-paper" />
+              <path d="M 18 86 Q 60 72 102 86" class="svg-ink" />
+              <path d="M 18 72 Q 60 44 102 72" class="svg-ink" />
+              <path d="M 22 58 Q 60 22 98 58" class="svg-ink" />
+              <path d="M 32 44 Q 60 18 88 44" class="svg-ink-thin" />
+            </svg>
+            <strong>Vân Núi / Cung (6,5%)</strong>
+            <small>Đường cong vòm, không tâm xoáy.</small>
+            <button type="button" class="nt-chip" @click="applyPatternToUnset('arch')">Áp Vân Núi</button>
+          </div>
+          <div class="nt-fp-sample-card">
+            <svg class="nt-guide-svg nt-fp-svg" viewBox="0 0 120 120" role="img" aria-label="Mẫu vân tay Vân Móc (Loop)">
+              <rect x="2" y="2" width="116" height="116" rx="12" class="svg-paper" />
+              <path d="M 20 84 Q 58 24 88 58 Q 96 72 78 82 Q 58 88 30 90" class="svg-ink" />
+              <path d="M 32 76 Q 58 38 76 62 Q 80 70 68 76 Q 56 80 40 82" class="svg-ink" />
+              <path d="M 44 68 Q 58 50 66 64 Q 66 70 56 72" class="svg-ink-thin" />
+              <path d="M 18 96 Q 60 88 102 96" class="svg-ink-thin" />
+            </svg>
+            <strong>Vân Móc / Đẩu (67,5%)</strong>
+            <small>Uốn quay lại một bên (phổ biến nhất).</small>
+            <button type="button" class="nt-chip" @click="applyPatternToUnset('loop')">Áp Vân Móc</button>
+          </div>
+          <div class="nt-fp-sample-card">
+            <svg class="nt-guide-svg nt-fp-svg" viewBox="0 0 120 120" role="img" aria-label="Mẫu vân tay Vân Xoáy (Whorl)">
+              <rect x="2" y="2" width="116" height="116" rx="12" class="svg-paper" />
+              <ellipse cx="60" cy="60" rx="40" ry="32" class="svg-ink" />
+              <ellipse cx="60" cy="60" rx="28" ry="22" class="svg-ink" />
+              <ellipse cx="60" cy="60" rx="17" ry="13" class="svg-ink" />
+              <ellipse cx="60" cy="60" rx="7" ry="5" class="svg-ink-thin" />
+            </svg>
+            <strong>Vân Xoáy / Hoa tay (26,0%)</strong>
+            <small>Vòng tròn đồng tâm khép kín.</small>
+            <button type="button" class="nt-chip" @click="applyPatternToUnset('whorl')">Áp Vân Xoáy</button>
+          </div>
+        </div>
+
+        <div class="nt-fp-hands">
+          <div class="nt-hand-col">
+            <span class="nt-field-title">Bàn tay Trái</span>
+            <div class="nt-finger-grid">
+              <label v-for="k in LEFT_FINGERS" :key="k" class="nt-finger-cell">
+                <span>{{ SHORT_FINGER_LABELS[k] }}</span>
+                <select v-model="form.fingerprint.fingers[k]" :aria-label="`Vân tay ${FINGER_LABELS[k]}`">
+                  <option value="unknown">—</option>
+                  <option value="arch">Núi (Cung)</option>
+                  <option value="loop">Móc (Đẩu)</option>
+                  <option value="whorl">Xoáy (Hoa tay)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="nt-hand-col">
+            <span class="nt-field-title">Bàn tay Phải</span>
+            <div class="nt-finger-grid">
+              <label v-for="k in RIGHT_FINGERS" :key="k" class="nt-finger-cell">
+                <span>{{ SHORT_FINGER_LABELS[k] }}</span>
+                <select v-model="form.fingerprint.fingers[k]" :aria-label="`Vân tay ${FINGER_LABELS[k]}`">
+                  <option value="unknown">—</option>
+                  <option value="arch">Núi (Cung)</option>
+                  <option value="loop">Móc (Đẩu)</option>
+                  <option value="whorl">Xoáy (Hoa tay)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="nt-fp-footer">
+          <small class="nt-muted">
+            Đã chọn {{ fingerprintSummary.total }}/10 ngón (Núi: {{ fingerprintSummary.arch }} · Móc: {{ fingerprintSummary.loop }} · Xoáy: {{ fingerprintSummary.whorl }}).
+          </small>
+          <button v-if="fingerprintSummary.total > 0" type="button" class="nt-btn-link" @click="resetFingerprints">Đặt lại 10 ngón</button>
         </div>
         <label class="nt-inline-check">
           <input v-model="form.fingerprint.doi_suy_dien_van_menh" type="checkbox" />
-          Kiểm chứng tuyên bố "hoa tay đoán tính cách / vận mệnh"
+          Kiểm chứng lời đồn "hoa tay đoán tính cách / giàu nghèo"
         </label>
       </div>
 
-      <!-- Kênh (d) -->
+      <!-- Kênh (d): Thanh âm, Thần thái & Nếp sống -->
       <div v-show="activeChannel === 'demeanor'" class="nt-panel">
         <div class="nt-grid-3">
           <label>
-            Thanh âm (Băng Giám ch.6)
+            Giọng nói hiện tại
             <select v-model="form.demeanor.thanh_am" aria-label="Thanh âm">
               <option value="chua_ro">Chưa chọn</option>
               <option value="trong_vang">Trong vang, rõ chữ</option>
@@ -845,21 +1053,21 @@ onBeforeUnmount(stopCamera);
             </select>
           </label>
           <label>
-            Tình thái (Băng Giám ch.4)
+            Phong thái giao tiếp
             <select v-model="form.demeanor.tinh_thai" aria-label="Tình thái">
               <option value="chua_ro">Chưa chọn</option>
-              <option value="nhuoc_chan_thanh">Nhược mà chân thành</option>
-              <option value="cuong_boc_truc">Cuồng mà không ồn ào</option>
-              <option value="so_lan_tu_nhien">Sơ lãn mà tự nhiên</option>
-              <option value="chu_toan_vung">Chu toàn mà kiện cử</option>
-              <option value="thoi_thai_cang">Thời thái căng thẳng ngắn hạn</option>
+              <option value="nhuoc_chan_thanh">Mềm mỏng mà chân thành</option>
+              <option value="cuong_boc_truc">Thẳng thắn mà điềm tĩnh</option>
+              <option value="so_lan_tu_nhien">Thư thả, tự nhiên</option>
+              <option value="chu_toan_vung">Chu toàn, chủ động</option>
+              <option value="thoi_thai_cang">Đang căng thẳng ngắn hạn</option>
             </select>
           </label>
           <label>
-            Thần mắt (Băng Giám ch.1)
+            Ánh mắt &amp; sự tập trung
             <select v-model="form.demeanor.than_mat" aria-label="Thần mắt">
               <option value="binh_thuong">Bình thường</option>
-              <option value="dinh_tinh_sang">Định tĩnh, sáng</option>
+              <option value="dinh_tinh_sang">Định tĩnh, sáng rõ</option>
               <option value="met_moi_tam">Mệt mỏi tạm thời</option>
             </select>
           </label>
@@ -875,17 +1083,18 @@ onBeforeUnmount(stopCamera);
           </label>
         </div>
         <div class="nt-check-row">
-          <label><input v-model="form.demeanor.co_ky_luat_chu_mat" type="checkbox" /> Có kỷ luật chu mật</label>
+          <label><input v-model="form.demeanor.co_ky_luat_chu_mat" type="checkbox" /> Giữ nếp kỷ luật đều đặn</label>
           <label><input v-model="form.demeanor.hanh_vi_nhat_quan" type="checkbox" /> Hành vi nhất quán trước sau</label>
           <label><input v-model="form.demeanor.chi_la_thoi_thai" type="checkbox" /> Biểu hiện chỉ là nhất thời</label>
         </div>
       </div>
 
-      <!-- Đối chiếu t_0 (tùy chọn) -->
+      <!-- Đối chiếu cùng lá số ngày sinh (tùy chọn) -->
       <div class="nt-t0-box">
         <label class="nt-inline-check">
           <input v-model="form.enableT0" type="checkbox" />
-          Đính kèm tóm tắt hồ sơ Tử Vi / Bát Tự (t_0) để đối chiếu với hiện trường t_now
+          Đối chiếu thêm với hồ sơ Tử Vi / Bát Tự ngày sinh
+          <span v-if="currentProfileName" class="nt-muted">({{ currentProfileName }})</span>
         </label>
         <div v-if="form.enableT0" class="nt-grid-3 nt-t0-fields">
           <label>
@@ -899,8 +1108,8 @@ onBeforeUnmount(stopCamera);
               <option value="thủy">Thủy</option>
             </select>
           </label>
-          <label>Chính tinh Mệnh (Tử Vi) <input v-model="form.t0.menh_chinh_tinh_text" type="text" placeholder="vd: Tử Vi, Thiên Phủ" aria-label="Chính tinh cung Mệnh" /></label>
-          <label>% phe mình (ADR-0042) <input v-model="form.t0.self_party_pct" type="number" min="0" max="100" placeholder="tuỳ chọn" aria-label="Phần trăm phe mình Bát Tự" /></label>
+          <label>Chính tinh cung Mệnh <input v-model="form.t0.menh_chinh_tinh_text" type="text" placeholder="vd: Tử Vi, Thiên Phủ" aria-label="Chính tinh cung Mệnh" /></label>
+          <label>Tỷ lệ phe mình (%) <input v-model="form.t0.self_party_pct" type="number" min="0" max="100" placeholder="tuỳ chọn" aria-label="Phần trăm phe mình Bát Tự" /></label>
         </div>
       </div>
 
@@ -908,39 +1117,53 @@ onBeforeUnmount(stopCamera);
 
       <div class="nt-submit-row">
         <button type="submit" class="nt-btn-primary" :disabled="loading">
-          {{ loading ? "Đang đối chiếu 4 kênh…" : "Phân tích theo Hình < Khí < Thần < Tâm" }}
+          {{ loading ? "Đang tổng hợp 4 tầng…" : "Phân tích theo Hình < Khí < Thần < Tâm" }}
         </button>
       </div>
     </form>
 
-    <!-- Kết quả -->
+    <!-- Kết quả chuẩn sản phẩm -->
     <article v-if="report" class="nt-result" role="status" aria-live="polite">
-      <div class="nt-receipt">
-        <strong>Biên nhận Zero-Storage:</strong>
-        {{ report.zero_storage_receipt.ephemeral_mode }} ·
-        bytes_received={{ report.zero_storage_receipt.bytes_received }} ·
-        bytes_zeroized={{ report.zero_storage_receipt.bytes_zeroized }} ·
-        storage_persisted={{ report.zero_storage_receipt.storage_persisted }}
+      <div v-if="report.portrait_synthesis?.headline_vi" class="nt-hero-card">
+        <span class="nt-hero-eyebrow">Bản đọc tổng hợp hiện tại</span>
+        <h3 class="nt-hero-headline">{{ report.portrait_synthesis.headline_vi }}</h3>
+        <p v-if="unenteredChannelsNote" class="nt-muted">{{ unenteredChannelsNote }}</p>
       </div>
 
       <p v-if="report.channels.face.selfie_distortion_warning.detected" class="nt-alert-vermilion">
         {{ report.channels.face.selfie_distortion_warning.action_vi }}
       </p>
 
+      <!-- Tháp 4 tầng: Tâm -> Thần -> Khí -> Hình -->
+      <div v-if="report.portrait_synthesis?.four_layers?.length" class="nt-layers-grid">
+        <section v-for="(item, idx) in report.portrait_synthesis.four_layers" :key="item.layer" class="nt-layer-card">
+          <div class="nt-layer-head">
+            <span class="nt-layer-rank">{{ idx + 1 }}</span>
+            <div>
+              <strong>{{ item.layer }}</strong>
+              <small>{{ item.subtitle_vi }}</small>
+            </div>
+          </div>
+          <p>{{ item.summary_vi }}</p>
+        </section>
+      </div>
+
+      <!-- Chi tiết số đo 2x2 gọn gàng -->
       <div class="nt-result-grid">
         <section class="nt-card">
-          <h3>(a) Khuôn mặt &amp; Khí sắc</h3>
+          <h3>(a) Khuôn mặt &amp; Sắc mặt</h3>
           <p v-if="report.channels.face.tam_dinh?.balance_note_vi">{{ report.channels.face.tam_dinh.balance_note_vi }}</p>
           <ul v-if="report.channels.face.image_metrics?.lighting_issues?.length" class="nt-warn-list">
             <li v-for="(li, i) in report.channels.face.image_metrics.lighting_issues" :key="i">{{ li }}</li>
           </ul>
-          <p>{{ report.channels.face.facs_observation.note_vi }}</p>
+          <p class="nt-muted">{{ report.channels.face.facs_observation.note_vi }}</p>
         </section>
         <section class="nt-card">
           <h3>(b) Bàn tay &amp; Chỉ tay</h3>
           <p>{{ report.channels.palm.hand_type.ten }}</p>
+          <p v-if="report.channels.palm.image_metrics?.crease_summary_vi">{{ report.channels.palm.image_metrics.crease_summary_vi }}</p>
           <p v-if="report.channels.palm.ratio_2d4d?.available">
-            2D:4D = <strong>{{ report.channels.palm.ratio_2d4d.ratio }}</strong> — {{ report.channels.palm.ratio_2d4d.band_note_vi }}
+            Tỷ lệ ngón trỏ / áp út = <strong>{{ report.channels.palm.ratio_2d4d.ratio }}</strong> — {{ report.channels.palm.ratio_2d4d.band_note_vi }}
           </p>
           <ul v-if="report.channels.palm.ratio_2d4d?.warnings?.length" class="nt-warn-list">
             <li v-for="(w, i) in report.channels.palm.ratio_2d4d.warnings" :key="i">{{ w }}</li>
@@ -950,9 +1173,9 @@ onBeforeUnmount(stopCamera);
         <section class="nt-card">
           <h3>(c) Dấu vân tay (Galton 1892)</h3>
           <p>
-            Arch: {{ report.channels.fingerprint.distribution_pct.arch }}% (chuẩn 6,5%) ·
-            Loop: {{ report.channels.fingerprint.distribution_pct.loop }}% (chuẩn 67,5%) ·
-            Whorl: {{ report.channels.fingerprint.distribution_pct.whorl }}% (chuẩn 26,0%)
+            Núi: {{ report.channels.fingerprint.distribution_pct.arch }}% (chuẩn 6,5%) ·
+            Móc: {{ report.channels.fingerprint.distribution_pct.loop }}% (chuẩn 67,5%) ·
+            Xoáy: {{ report.channels.fingerprint.distribution_pct.whorl }}% (chuẩn 26,0%)
           </p>
           <p v-if="report.channels.fingerprint.image_classification" class="nt-muted">
             Ảnh cận cảnh: <strong>{{ report.channels.fingerprint.image_classification.label_vi }}</strong>
@@ -961,42 +1184,66 @@ onBeforeUnmount(stopCamera);
           <p class="nt-muted">{{ report.channels.fingerprint.empirical_disclaimer_vi }}</p>
         </section>
         <section class="nt-card">
-          <h3>(d) Thanh âm · Tình thái · Thần khí</h3>
+          <h3>(d) Thanh âm &amp; Thần thái</h3>
           <p>{{ report.channels.demeanor.thanh_am.note_vi }}</p>
           <p>{{ report.channels.demeanor.tinh_thai.note_vi }}</p>
         </section>
       </div>
 
       <section v-if="report.cross_ref_t0_tnow.provided" class="nt-card nt-card-accent">
-        <h3>Đối chiếu t_0 ↔ t_now</h3>
-        <ul>
+        <h3>Đối chiếu cùng lá số ngày sinh</h3>
+        <ul class="nt-card-list">
           <li v-for="(b, idx) in report.cross_ref_t0_tnow.bridges" :key="idx">{{ b }}</li>
         </ul>
         <p v-if="report.cross_ref_t0_tnow.adr0042_guard" class="nt-alert-vermilion">{{ report.cross_ref_t0_tnow.adr0042_guard }}</p>
       </section>
 
-      <section class="nt-card">
-        <h3>Gợi ý thực hành tại t_now (Mệnh là động từ)</h3>
-        <ul>
+      <!-- Điển tịch chọn lọc dễ đọc -->
+      <section v-if="report.portrait_synthesis?.featured_classics?.length" class="nt-card">
+        <h3>Điển tịch cổ học soi chiếu</h3>
+        <div class="nt-classics-grid">
+          <div v-for="(fc, i) in report.portrait_synthesis.featured_classics" :key="i" class="nt-classic-item">
+            <strong>{{ fc.title_vi }}</strong>
+            <p>{{ fc.insight_vi }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lịch tự rèn 7 ngày -->
+      <section class="nt-card nt-card-accent">
+        <h3>Lộ trình tự rèn 7 ngày (Tâm chuyển Tướng)</h3>
+        <div v-if="report.portrait_synthesis?.seven_day_plan?.length" class="nt-plan-grid">
+          <div v-for="step in report.portrait_synthesis.seven_day_plan" :key="step.slot" class="nt-plan-step">
+            <span class="nt-plan-slot">{{ step.slot }}</span>
+            <p>{{ step.action_vi }}</p>
+          </div>
+        </div>
+        <ul v-if="report.practice_suggestions_vi?.length" class="nt-card-list nt-plan-extra">
           <li v-for="(tip, idx) in report.practice_suggestions_vi" :key="idx">{{ tip }}</li>
         </ul>
       </section>
 
-      <section class="nt-card">
-        <h3>Căn cứ 12 tầng áp dụng ({{ report.strata12_cards_matched.length }} thẻ)</h3>
-        <ul class="nt-card-list">
-          <li v-for="c in report.strata12_cards_matched" :key="c.card_id">
-            <strong>{{ c.card_id }}</strong> — {{ c.active_statement_vi }}
-          </li>
-        </ul>
-      </section>
-
-      <section v-if="report.ethics_and_limits?.length" class="nt-card">
-        <h3>Ranh giới đạo đức &amp; khoa học</h3>
-        <ul class="nt-card-list nt-muted">
-          <li v-for="(el, i) in report.ethics_and_limits" :key="i">{{ el }}</li>
-        </ul>
-      </section>
+      <!-- Hồ sơ kỹ thuật & kiểm toán thu gọn mặc định (không làm rối mắt khách) -->
+      <details class="nt-tech-audit">
+        <summary>Hồ sơ kỹ thuật, cam kết bảo mật &amp; căn cứ 12 tầng ({{ report.strata12_cards_matched.length }} thẻ)</summary>
+        <div class="nt-tech-body">
+          <div class="nt-receipt">
+            <strong>Biên nhận Zero-Storage:</strong>
+            {{ report.zero_storage_receipt.ephemeral_mode }} ·
+            bytes_received={{ report.zero_storage_receipt.bytes_received }} ·
+            bytes_zeroized={{ report.zero_storage_receipt.bytes_zeroized }} ·
+            storage_persisted={{ report.zero_storage_receipt.storage_persisted }}
+          </div>
+          <ul class="nt-card-list">
+            <li v-for="c in report.strata12_cards_matched" :key="c.card_id">
+              <strong>{{ c.card_id }}</strong> — {{ c.active_statement_vi }}
+            </li>
+          </ul>
+          <ul v-if="report.ethics_and_limits?.length" class="nt-card-list nt-muted">
+            <li v-for="(el, i) in report.ethics_and_limits" :key="i">{{ el }}</li>
+          </ul>
+        </div>
+      </details>
     </article>
   </section>
 </template>
@@ -1006,15 +1253,23 @@ onBeforeUnmount(stopCamera);
   background: var(--read-surface, #1c1611);
   color: var(--read-text, #f0e6d5);
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
-  border-radius: 12px;
-  padding: 20px;
+  border-radius: 14px;
+  padding: 20px 20px 84px;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 .nt-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-.nt-title { margin: 0; font-size: 1.25rem; color: var(--read-han, #e8be5a); }
-.nt-subtitle { margin: 4px 0 0; font-size: 0.9rem; color: var(--read-text-soft, #e0d2bc); }
+.nt-title { margin: 0; font-size: 1.3rem; color: var(--read-han, #e8be5a); }
+.nt-subtitle { margin: 4px 0 0; font-size: 0.9rem; color: var(--read-text-soft, #e0d2bc); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.nt-profile-pill {
+  background: var(--read-bg-soft, #16110d);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  color: var(--read-han, #e8be5a);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 0.78rem;
+}
 .nt-lock-badge {
   background: rgba(111, 163, 136, 0.14);
   color: var(--read-jade-soft, #9ecbb3);
@@ -1032,7 +1287,7 @@ onBeforeUnmount(stopCamera);
   border-radius: 8px;
   padding: 8px 12px;
   cursor: pointer;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
 }
 .nt-tab.is-active, .nt-channel-tabs button.is-active, .nt-chip.is-selected {
   background: var(--read-btn-bg, #e5b74c);
@@ -1042,26 +1297,27 @@ onBeforeUnmount(stopCamera);
 }
 .nt-photo-guide { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 720px) { .nt-photo-guide { grid-template-columns: 1fr; } }
-.nt-frame-box, .nt-upload-card, .nt-panel, .nt-card, .nt-t0-box {
+.nt-frame-box, .nt-upload-card, .nt-panel, .nt-card, .nt-t0-box, .nt-layer-card, .nt-hero-card {
   background: var(--read-surface-elevated, #251d16);
   color: var(--read-text, #f0e6d5);
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
-  border-radius: 10px;
-  padding: 12px;
+  border-radius: 12px;
+  padding: 14px;
 }
 .nt-frame-oval {
   position: relative;
-  min-height: 140px;
+  min-height: 150px;
   border: 2px dashed var(--read-han, #e8be5a);
-  border-radius: 18px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   color: var(--read-text-soft, #e0d2bc);
   margin-bottom: 10px;
   overflow: hidden;
+  padding: 8px;
 }
 .nt-countdown {
   position: absolute;
@@ -1076,8 +1332,8 @@ onBeforeUnmount(stopCamera);
   font-weight: 700;
 }
 .nt-video { width: 100%; max-height: 220px; object-fit: cover; }
-.nt-frame-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.nt-dist-label { display: inline-flex; align-items: center; gap: 4px; font-size: 0.82rem; color: var(--read-text-soft, #e0d2bc); }
+.nt-frame-controls, .nt-preset-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.nt-dist-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--read-text-soft, #e0d2bc); }
 .nt-dist-label input { width: 68px; }
 .nt-upload-grid { display: flex; flex-direction: column; gap: 8px; }
 .nt-upload-card { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; }
@@ -1087,8 +1343,7 @@ onBeforeUnmount(stopCamera);
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
+  padding: 7px 11px;
   border-radius: 8px;
   cursor: pointer;
   font-size: 0.82rem;
@@ -1114,26 +1369,70 @@ onBeforeUnmount(stopCamera);
   height: 100%;
 }
 .nt-btn-sm { padding: 8px 12px; font-size: 0.85rem; }
+.nt-split-guide { display: grid; grid-template-columns: minmax(210px, 260px) 1fr; gap: 14px; align-items: start; }
+@media (max-width: 720px) { .nt-split-guide { grid-template-columns: 1fr; } }
+.nt-svg-card { margin: 0; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+.nt-guide-svg { width: 100%; max-width: 240px; height: auto; display: block; border-radius: 12px; border: 1px solid var(--read-border, rgba(232, 190, 90, 0.25)); }
+.svg-paper { fill: var(--read-bg-soft, #16110d); }
+.svg-face { fill: var(--read-surface, #1c1611); stroke: var(--read-text-soft, #e0d2bc); stroke-width: 1.6; }
+.svg-ink { fill: none; stroke: var(--read-text, #f0e6d5); stroke-width: 2.2; stroke-linecap: round; }
+.svg-ink-thin { fill: none; stroke: var(--read-text-soft, #e0d2bc); stroke-width: 1.4; stroke-linecap: round; }
+.svg-eye { fill: none; stroke: var(--read-jade-soft, #9ecbb3); stroke-width: 1.6; }
+.svg-pupil { fill: var(--read-han, #e8be5a); }
+.svg-mouth { fill: none; stroke: var(--read-vermilion-text, #f27e68); stroke-width: 1.6; }
+.svg-measure { stroke: var(--read-han, #e8be5a); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.svg-lbl { fill: var(--read-han, #e8be5a); font-size: 9px; font-weight: 600; font-family: sans-serif; }
+.svg-line-heart { fill: none; stroke: var(--read-vermilion-text, #f27e68); stroke-linecap: round; }
+.svg-line-head { fill: none; stroke: var(--read-jade-soft, #9ecbb3); stroke-linecap: round; }
+.svg-line-life { fill: none; stroke: var(--read-han, #e8be5a); stroke-linecap: round; }
+.svg-lbl-heart { fill: var(--read-vermilion-text, #f27e68); font-size: 11px; font-weight: 700; font-family: sans-serif; }
+.svg-lbl-head { fill: var(--read-jade-soft, #9ecbb3); font-size: 11px; font-weight: 700; font-family: sans-serif; }
+.svg-lbl-life { fill: var(--read-han, #e8be5a); font-size: 11px; font-weight: 700; font-family: sans-serif; }
+
+.nt-guide-controls { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.nt-field-title { font-size: 0.86rem; font-weight: 600; color: var(--read-han, #e8be5a); }
 .nt-ruler-box {
-  margin-top: 10px;
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px dashed var(--read-border-strong, rgba(232, 190, 90, 0.44));
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.25));
   background: var(--read-bg-soft, #16110d);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
-.nt-ruler-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
-.nt-ruler-grid label { display: flex; flex-direction: column; gap: 2px; font-size: 0.82rem; color: var(--read-text-soft, #e0d2bc); }
-.nt-ruler-grid input[type="range"] { width: 100%; accent-color: var(--read-han, #e8be5a); }
+.nt-ruler-box label { display: flex; flex-direction: column; gap: 2px; font-size: 0.82rem; color: var(--read-text-soft, #e0d2bc); }
+.nt-ruler-box input[type="range"] { width: 100%; accent-color: var(--read-han, #e8be5a); }
+.nt-mini-details { font-size: 0.82rem; color: var(--read-text-dim, #bfa98b); border-top: 1px dashed var(--read-border, rgba(232, 190, 90, 0.2)); padding-top: 8px; }
+.nt-mini-details summary { cursor: pointer; color: var(--read-text-soft, #e0d2bc); margin-bottom: 6px; }
+
+.nt-fp-samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+@media (max-width: 600px) { .nt-fp-samples { grid-template-columns: 1fr; } }
+.nt-fp-sample-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-bg-soft, #16110d);
+  font-size: 0.82rem;
+}
+.nt-fp-svg { max-width: 104px; }
+.nt-fp-hands { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 720px) { .nt-fp-hands { grid-template-columns: 1fr; } }
+.nt-hand-col { display: flex; flex-direction: column; gap: 6px; }
+.nt-fp-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+
 .nt-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-.nt-grid-3 label, .nt-finger-cell { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
-.nt-finger-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 8px 0; }
-.nt-chip-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
-.nt-field-label, .nt-hint, .nt-muted { font-size: 0.82rem; color: var(--read-text-dim, #bfa98b); }
-.nt-check-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 0.85rem; }
-.nt-inline-check { display: inline-flex; gap: 8px; align-items: center; font-size: 0.88rem; }
+.nt-grid-3 label, .nt-finger-cell { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; }
+.nt-finger-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 520px) { .nt-finger-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.nt-chip-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.nt-field-label, .nt-hint, .nt-muted { font-size: 0.82rem; color: var(--read-text-dim, #bfa98b); margin: 0; }
+.nt-check-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.84rem; }
+.nt-inline-check { display: inline-flex; gap: 8px; align-items: center; font-size: 0.86rem; }
 .nt-t0-fields { margin-top: 10px; }
 .nt-alert-vermilion {
   background: var(--read-vermilion-soft, rgba(184, 50, 31, 0.16));
@@ -1144,30 +1443,70 @@ onBeforeUnmount(stopCamera);
   font-size: 0.85rem;
 }
 .nt-warn-text { color: var(--read-han, #e8be5a); font-size: 0.84rem; margin: 6px 0 0; }
-.nt-submit-row { margin-top: 12px; display: flex; justify-content: flex-end; }
+.nt-submit-row { margin-top: 12px; display: flex; justify-content: flex-end; padding-right: 112px; }
+@media (max-width: 640px) { .nt-submit-row { justify-content: stretch; padding-right: 0; } .nt-submit-row .nt-btn-primary { width: 100%; } }
 .nt-btn-primary {
   background: var(--read-btn-bg, #e5b74c);
   color: var(--read-btn-fg, #140f0a);
   border: none;
-  border-radius: 8px;
-  padding: 10px 18px;
-  font-weight: 600;
+  border-radius: 10px;
+  padding: 11px 20px;
+  font-weight: 700;
   cursor: pointer;
 }
 .nt-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Kết quả chuẩn sản phẩm */
 .nt-result { display: flex; flex-direction: column; gap: 12px; }
+.nt-hero-card { border-color: var(--read-han, #e8be5a); background: var(--read-bg-soft, #16110d); }
+.nt-hero-eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--read-jade-soft, #9ecbb3); font-weight: 600; }
+.nt-hero-headline { margin: 4px 0 6px; font-size: 1.15rem; color: var(--read-han, #e8be5a); line-height: 1.35; }
+.nt-layers-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .nt-layers-grid { grid-template-columns: 1fr; } }
+.nt-layer-card p { margin: 6px 0 0; font-size: 0.88rem; line-height: 1.45; }
+.nt-layer-head { display: flex; align-items: center; gap: 10px; }
+.nt-layer-rank {
+  width: 24px; height: 24px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--read-han, #e8be5a); color: var(--read-btn-fg, #140f0a);
+  font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+}
+.nt-layer-head div { display: flex; flex-direction: column; line-height: 1.2; }
+.nt-layer-head small { font-size: 0.76rem; color: var(--read-text-dim, #bfa98b); }
+.nt-result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .nt-result-grid { grid-template-columns: 1fr; } }
+.nt-card h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--read-jade-soft, #9ecbb3); }
+.nt-card-accent { border-color: var(--read-han, #e8be5a); }
+.nt-card-list { margin: 0; padding-left: 18px; font-size: 0.86rem; line-height: 1.45; }
+.nt-classics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .nt-classics-grid { grid-template-columns: 1fr; } }
+.nt-classic-item { padding: 10px; border-radius: 8px; background: var(--read-bg-soft, #16110d); border: 1px solid var(--read-border, rgba(232, 190, 90, 0.16)); }
+.nt-classic-item strong { font-size: 0.85rem; color: var(--read-han, #e8be5a); }
+.nt-classic-item p { margin: 4px 0 0; font-size: 0.84rem; color: var(--read-text-soft, #e0d2bc); line-height: 1.4; }
+.nt-plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+@media (max-width: 640px) { .nt-plan-grid { grid-template-columns: 1fr; } }
+.nt-plan-step { padding: 10px; border-radius: 8px; background: var(--read-bg-soft, #16110d); border: 1px solid var(--read-border, rgba(232, 190, 90, 0.2)); }
+.nt-plan-slot { font-size: 0.78rem; font-weight: 700; color: var(--read-jade-soft, #9ecbb3); text-transform: uppercase; }
+.nt-plan-step p { margin: 4px 0 0; font-size: 0.84rem; line-height: 1.4; }
+.nt-plan-extra { margin-top: 6px; color: var(--read-text-soft, #e0d2bc); }
+.nt-tech-audit {
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--read-bg-soft, #16110d);
+  font-size: 0.82rem;
+}
+.nt-tech-audit summary { cursor: pointer; color: var(--read-text-dim, #bfa98b); font-weight: 600; }
+.nt-tech-body { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .nt-receipt {
   background: rgba(111, 163, 136, 0.12);
   border: 1px solid var(--read-jade, #6fa388);
   color: var(--read-text, #f0e6d5);
   border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 0.82rem;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  word-break: break-word;
 }
-.nt-result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
-.nt-card h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--read-jade-soft, #9ecbb3); }
-.nt-card-accent { border-color: var(--read-han, #e8be5a); }
-.nt-card-list { margin: 0; padding-left: 18px; font-size: 0.86rem; }
 .nt-file-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .nt-btn-link { background: transparent; border: none; color: var(--read-vermilion-text, #f27e68); cursor: pointer; font-size: 0.8rem; padding: 0; text-decoration: underline; }
 .nt-warn-list { margin: 4px 0 6px; padding-left: 18px; font-size: 0.83rem; color: var(--read-vermilion-text, #f27e68); }

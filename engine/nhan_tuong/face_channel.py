@@ -55,6 +55,7 @@ def _extract_image_metrics(img: Image.Image) -> dict[str, Any]:
     arr = np.asarray(img, dtype=np.float32)
     h, w, _ = arr.shape
     r = g = b = y = cb = cr = roi_y = roi_cb = roi_cr = gy = None
+    skin_mask = border_mask = ys = xs = row_dark = row_edge = profile = None
     try:
         # Chuyển đổi luminance và sắc độ YCbCr chuẩn BT.601
         r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
@@ -62,9 +63,34 @@ def _extract_image_metrics(img: Image.Image) -> dict[str, Any]:
         cb = 128.0 - 0.168736 * r - 0.331264 * g + 0.5 * b
         cr = 128.0 + 0.5 * r - 0.418688 * g - 0.081312 * b
 
-        # Vùng ROI trung tâm khuôn mặt (khớp khung căn trong UI)
-        y0, y1 = int(h * 0.12), int(h * 0.88)
-        x0, x1 = int(w * 0.20), int(w * 0.80)
+        # Tự định vị hộp vùng da mặt theo sắc độ YCbCr (lọc nhiễu biên bằng phân vị 5%–95%)
+        skin_mask = (y >= 40.0) & (cb >= 77.0) & (cb <= 132.0) & (cr >= 130.0) & (cr <= 178.0)
+        skin_coverage = float(np.mean(skin_mask))
+        skin_detected = skin_coverage >= 0.06
+        if skin_detected:
+            ys, xs = np.nonzero(skin_mask)
+            y0 = max(0, int(np.percentile(ys, 5)))
+            y1 = min(h, max(y0 + 16, int(np.percentile(ys, 95))))
+            x0 = max(0, int(np.percentile(xs, 5)))
+            x1 = min(w, max(x0 + 16, int(np.percentile(xs, 95))))
+            roi_mode = "image_ram_skin_roi"
+        else:
+            y0, y1 = int(h * 0.12), int(h * 0.88)
+            x0, x1 = int(w * 0.20), int(w * 0.80)
+            roi_mode = "image_ram_proxy"
+
+        skin_box_height_ratio = round(float(y1 - y0) / max(float(h), 1.0), 3)
+        skin_roi_box = {
+            "x0": x0,
+            "y0": y0,
+            "x1": x1,
+            "y1": y1,
+            "width_ratio": round(float(x1 - x0) / max(float(w), 1.0), 3),
+            "height_ratio": skin_box_height_ratio,
+            "skin_coverage": round(skin_coverage, 3),
+            "detected_by_skin_mask": skin_detected,
+        }
+
         roi_y = y[y0:y1, x0:x1]
         roi_cb = cb[y0:y1, x0:x1]
         roi_cr = cr[y0:y1, x0:x1]
@@ -107,33 +133,56 @@ def _extract_image_metrics(img: Image.Image) -> dict[str, Any]:
         else:
             symmetry = None
 
-        # Ước lượng năng lượng cạnh theo dải Tam Đình (ước lượng khung chuẩn khi không có landmark)
+        # Tìm 2 mốc giải phẫu ngang tự nhiên (dải mày–mắt và dải chân mũi–miệng) trên hộp mặt
         gy = np.abs(np.diff(roi_y, axis=0, prepend=roi_y[:1, :]))
-        t1 = int(rh / 3)
-        t2 = int(2 * rh / 3)
-        e_top = float(np.mean(gy[:t1, :])) + 1e-6
-        e_mid = float(np.mean(gy[t1:t2, :])) + 1e-6
-        e_bot = float(np.mean(gy[t2:, :])) + 1e-6
-        e_sum = e_top + e_mid + e_bot
-        tam_dinh_proxy = {
-            "thuong_dinh": round(e_top / e_sum, 3),
-            "trung_dinh": round(e_mid / e_sum, 3),
-            "ha_dinh": round(e_bot / e_sum, 3),
-            "provenance": "uoc_luong_khung_chuan_khong_landmark",
-        }
+        if rh >= 36:
+            # Mày/mắt/miệng tối hơn da và có biên ngang mạnh hơn nền da phẳng
+            row_dark = 255.0 - np.percentile(roi_y, 25, axis=1)
+            row_edge = np.mean(gy, axis=1)
+            profile = row_dark * 0.55 + row_edge * 1.4
+            b0, b1 = int(rh * 0.20), max(int(rh * 0.20) + 1, int(rh * 0.45))
+            n0, n1 = int(rh * 0.52), max(int(rh * 0.52) + 1, int(rh * 0.78))
+            brow_idx = b0 + int(np.argmax(profile[b0:b1]))
+            nose_idx = n0 + int(np.argmax(profile[n0:n1]))
+            t_raw = max(1, brow_idx)
+            m_raw = max(1, nose_idx - brow_idx)
+            h_raw = max(1, rh - nose_idx)
+            s_raw = float(t_raw + m_raw + h_raw)
+            td_vals = [t_raw / s_raw, m_raw / s_raw, h_raw / s_raw]
+            dev_td = max(abs(v - 1.0 / 3.0) for v in td_vals)
+            tam_dinh_proxy = {
+                "thuong_dinh": round(td_vals[0], 3),
+                "trung_dinh": round(td_vals[1], 3),
+                "ha_dinh": round(td_vals[2], 3),
+                "provenance": roi_mode,
+                "balance_note_vi": (
+                    "Tỷ lệ ba phần khuôn mặt đo sơ bộ từ ảnh khá cân đối quanh mức 1/3–1/3–1/3."
+                    if dev_td <= 0.08
+                    else "Có độ chênh tự nhiên giữa ba phần khuôn mặt (đo sơ bộ từ vùng da mặt — nên kết hợp đối chiếu thần thái)."
+                ),
+            }
+        else:
+            tam_dinh_proxy = {
+                "thuong_dinh": 0.333,
+                "trung_dinh": 0.334,
+                "ha_dinh": 0.333,
+                "provenance": "uoc_luong_khung_chuan_khong_landmark",
+                "balance_note_vi": "Ảnh mặt hơi nhỏ để tách dải mày và chân mũi tự động; dùng khung tham chiếu đều.",
+            }
 
         # Đánh giá khí sắc quang học mô tả (KHÔNG suy đoán bệnh hay vận hạn)
         chroma_std = float(0.5 * (np.std(roi_cb) + np.std(roi_cr)))
         if lighting_issues:
-            khi_sac_note = "Chất lượng ánh sáng chưa đạt để đọc khí sắc quang học; tạm hoãn nhận xét màu sắc t_now (Băng Giám ch.7)."
+            khi_sac_note = "Chất lượng ánh sáng chưa đạt để đọc sắc mặt quang học; tạm hoãn nhận xét màu da hôm nay."
         elif chroma_std < 18:
-            khi_sac_note = "Tông sắc vùng mặt khá đồng đều trong khung hình hiện tại (chỉ phản ánh quang học t_now)."
+            khi_sac_note = "Tông sắc vùng mặt khá đồng đều trong khung hình hiện tại (chịu ảnh hưởng ánh sáng và nghỉ ngơi)."
         else:
-            khi_sac_note = "Sắc độ vùng mặt có chênh sáng–ấm giữa các mảng (dễ chịu tác động của giấc ngủ, nhiệt độ phòng, mỹ phẩm)."
+            khi_sac_note = "Sắc độ vùng mặt có chênh sáng–ấm giữa các mảng (dễ thay đổi theo giấc ngủ, nhiệt độ phòng và ánh đèn)."
 
         return {
             "provenance": "ram_numpy_pillow_ephemeral",
             "frame_size_working": [w, h],
+            "skin_roi_box": skin_roi_box,
             "mean_luminance": round(mean_lum, 1),
             "dynamic_range": round(dyn_range, 1),
             "backlight_delta": round(backlight_delta, 1),
@@ -145,20 +194,37 @@ def _extract_image_metrics(img: Image.Image) -> dict[str, Any]:
             "khi_sac_note_vi": khi_sac_note,
         }
     finally:
-        for buf in (arr, y, cb, cr, gy):
+        for buf in (arr, y, cb, cr, gy, row_dark, row_edge, profile):
             if buf is not None:
                 buf.fill(0.0)
+        for mask_buf in (skin_mask, border_mask):
+            if mask_buf is not None:
+                mask_buf.fill(False)
+        for idx_buf in (ys, xs):
+            if idx_buf is not None:
+                idx_buf.fill(0)
 
 
 def analyze_face(face_in: FaceInput, image: Image.Image | None = None) -> dict[str, Any]:
     """Phân tích kênh (a) Khuôn mặt & Khí sắc theo chuẩn Hình < Khí < Thần < Tâm."""
+    img_metrics = _extract_image_metrics(image) if image is not None else None
+    effective_box_ratio = face_in.face_box_height_ratio
+    if (
+        face_in.camera_distance_cm is None
+        and effective_box_ratio is None
+        and img_metrics is not None
+        and img_metrics["skin_roi_box"]["detected_by_skin_mask"]
+        and img_metrics["skin_roi_box"]["skin_coverage"] >= 0.38
+        and img_metrics["skin_roi_box"]["height_ratio"] >= 0.78
+    ):
+        effective_box_ratio = img_metrics["skin_roi_box"]["height_ratio"]
+
     selfie = _check_selfie_distortion(
         face_in.camera_distance_cm,
         face_in.fov_deg,
-        face_in.face_box_height_ratio,
+        effective_box_ratio,
     )
 
-    img_metrics = _extract_image_metrics(image) if image is not None else None
     anh_sang_kem = bool(face_in.anh_sang_kem or (img_metrics is not None and not img_metrics["lighting_quality_ok"]))
 
     # Tam Đình từ dữ liệu người chọn / trình duyệt (ưu tiên khi không bị méo selfie)
@@ -191,9 +257,11 @@ def analyze_face(face_in: FaceInput, image: Image.Image | None = None) -> dict[s
                 "balance_note_vi": "Tạm không diễn giải tỷ lệ Tam Đình do cảnh báo méo góc selfie (Ward et al., 2018).",
             }
         else:
-            tam_dinh = {"source": "image_ram_proxy", **img_metrics["tam_dinh_proxy"]}
+            proxy = dict(img_metrics["tam_dinh_proxy"])
+            src_name = proxy.pop("provenance", "image_ram_proxy")
+            tam_dinh = {"source": src_name, **proxy}
 
-    # FACS Action Units (mô tả cơ mặt t_now, không đọc tâm hay nói dối)
+    # FACS Action Units (mô tả cơ mặt lúc hiện tại, không đọc tâm hay nói dối)
     aus_valid = []
     for raw in face_in.facs_aus:
         key = raw.strip().upper()
@@ -206,7 +274,7 @@ def analyze_face(face_in: FaceInput, image: Image.Image | None = None) -> dict[s
 
     return {
         "channel": "face_and_khi_sac",
-        "adapter": "numpy-pillow-face-v1" if image is not None else f"mode-{face_in.mode}",
+        "adapter": "numpy-pillow-face-v2" if image is not None else f"mode-{face_in.mode}",
         "tam_dinh": tam_dinh,
         "ngu_quan_notes": face_in.ngu_quan_notes,
         "symmetry_index": symmetry_val,
@@ -218,8 +286,8 @@ def analyze_face(face_in: FaceInput, image: Image.Image | None = None) -> dict[s
         "facs_observation": {
             "action_units": aus_valid,
             "note_vi": (
-                "FACS (Ekman & Friesen, 1978) chỉ mô tả chuyển động cơ mặt tại t_now. "
-                "Tâm Tướng Thiên cũng nhắc rõ '喜怒不形于色... 奸亦有之' nên không suy diễn đạo đức hay phát hiện dối trá từ biểu cảm tĩnh."
+                "Biểu cảm cơ mặt (theo hệ thống FACS của Ekman & Friesen, 1978) chỉ phản ánh trạng thái tại thời điểm chụp. "
+                "Tâm Tướng Thiên nhắc: 'Vui giận không lộ ra sắc mặt... người khéo che cũng có thể giữ vẻ điềm tĩnh', vì vậy không suy diễn đạo đức hay lòng người từ một tấm ảnh."
             ),
         },
         "source_refs": [

@@ -17,7 +17,7 @@ _PACK_PATH = Path(__file__).resolve().parents[1] / "yi_wiki" / "packs" / "pack_n
 _DIAMOND_PATH = Path(__file__).resolve().parents[1] / "yi_wiki" / "packs" / "diamond_tnow_nhan_tuong_hoc.json"
 
 ETHICS_AND_LIMITS: tuple[str, ...] = (
-    "Thứ bậc bắt buộc: Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành (Tuân Tử: 形不勝心，心不勝術).",
+    "Thứ bậc bắt buộc: Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành (Tuân Tử: hình tướng không thắng được tâm, tâm không thắng được phương pháp rèn).",
     "KHÔNG kỳ thị ngoại hình bẩm sinh, KHÔNG chấm điểm đẹp–xấu hay gắn nhãn sang hèn/đạo đức từ ảnh tĩnh.",
     "KHÔNG thay thế chẩn đoán y khoa, KHÔNG dự báo tuổi thọ, bệnh tật hay giàu nghèo (Iron Rule #9).",
     "Khóa Zero-Storage: ảnh/đặc trưng chỉ xử lý tạm trong RAM rồi hủy ngay (0 lưu đĩa/DB, 0 vector sinh trắc PII).",
@@ -112,12 +112,179 @@ def build_practice_suggestions(
     if face["selfie_distortion_warning"]["detected"]:
         tips.append("Nếu muốn kiểm chứng tỷ lệ ảnh trung tính, đặt máy cách ~1,5 m ngang tầm mắt dưới ánh sáng ban ngày đều hai bên.")
     if face["anh_sang_kem"]:
-        tips.append("Tạm gác nhận xét khí sắc quang học; chụp lại dưới ánh sáng tự nhiên không ngược sáng nếu cần tự quan sát.")
+        tips.append("Tạm gác nhận xét sắc mặt quang học; chụp lại dưới ánh sáng tự nhiên không ngược sáng nếu cần tự quan sát.")
     if demeanor["derived_flags"]["thieu_ngu"]:
         tips.append("Ưu tiên bù giấc ngủ (7–8 giờ) trước khi đánh giá độ tỉnh táo của ánh mắt và nhịp giọng.")
     if palm["lo_au_chi_tay"]:
         tips.append("Bỏ lo lắng về đường Sinh đạo ngắn/đứt: đó chỉ là nếp gấp vận động cơ học (Galton 1892), không dự báo tuổi thọ.")
     if fingerprint["doi_suy_dien_van_menh"]:
-        tips.append("Thay vì tìm tính cách trong hoa tay, hãy ghi nhận 3 hành vi nhất quán gần đây của chính mình (*Tâm Tướng Thiên*).")
+        tips.append("Thay vì tìm tính cách trong hoa tay, hãy ghi nhận 3 hành vi nhất quán gần đây của chính mình (Tâm Tướng Thiên).")
     tips.append("Chọn 1 thói quen nhỏ (giấc ngủ, hơi thở chậm, tư thế ngay ngắn, hoặc rèn kỹ năng còn thiếu) thực hành trong 7 ngày — đó chính là 'Tâm chuyển Tướng'.")
     return tips
+
+
+_CLASSIC_FRIENDLY_META: dict[str, tuple[str, str]] = {
+    "card-nhan-tuong-hinh-khi-than-tam-01": ("Nguyên lý cốt lõi · Tứ tầng Nhân Tướng", "Bốn tầng soi người từ gốc tới ngọn: Tâm & nếp sống đứng trên cùng, rồi mới tới Thần thái, Khí sắc và nét mặt tĩnh."),
+    "card-nt-bg-c1-than-cot-01": ("Băng Giám · Chương 1: Thần & Cốt", "Đặt sự sáng rõ của ánh mắt và bản lĩnh vững vàng lên trước từng đường nét rời rạc trên khuôn mặt."),
+    "card-nt-bg-c2-cuong-nhu-01": ("Băng Giám · Chương 2: Cương & Nhu", "Mỗi người có chỗ mạnh và chỗ thiếu; đạo dưỡng người là bồi phần còn thiếu và tiết phần quá mức."),
+    "card-nt-bg-c3-dung-mao-01": ("Băng Giám · Chương 3: Dung mạo & Dáng điệu", "Tư thế đĩnh đạc, gọn gàng nâng hẳn khí thế tổng thể dù vóc dáng cao thấp khác nhau."),
+    "card-nt-bg-c4-tinh-thai-01": ("Băng Giám · Chương 4: Tình thái", "Sự chân thành và vững vàng tạo nên phong thái riêng, không thể phán cả đời chỉ qua một lúc căng thẳng."),
+    "card-nt-bg-c5-tu-mi-01": ("Băng Giám · Chương 5: Tóc & Mày", "Không lấy một nét tóc hay lông mày đơn lẻ để phán xét năng lực hay uy tín thật sự của một người."),
+    "card-nt-bg-c6-thanh-am-01": ("Băng Giám · Chương 6: Thanh âm", "Giọng nói rõ chữ, hơi thở vững và dư âm gọn gàng cho thấy sự tập trung tinh thần tốt hơn vẻ ngoài."),
+    "card-nt-bg-c7-khi-sac-01": ("Băng Giám · Chương 7: Khí sắc", "Sắc mặt thay đổi theo ngày, theo mùa và theo giấc ngủ; tuyệt đối không lấy một tấm ảnh để kết luận dài hạn."),
+    "card-nt-tt-tri-tuc-01": ("Tâm Tướng Thiên · Đọc lòng người", "Biểu cảm bề ngoài ít cảm xúc chưa nói lên thiện hay ác; phải quan sát cách đối nhân xử thế lâu dài."),
+    "card-nt-xunzi-hinh-di-01": ("Tuân Tử · Phi Tướng Thiên", "Khi đặt trọng tâm vào trí tuệ, đạo đức và hành động thực tế, ngoại hình bẩm sinh chỉ là phần phụ."),
+    "card-nt-nldt-tay-am-01": ("Nhân Luân Đại Thống Phú · Bàn tay", "Bàn tay phản ánh thói quen lao động và sự linh hoạt; năng lực thật vẫn luôn nằm ở việc làm cụ thể."),
+    "card-nt-cheiro-chi-tay-01": ("Cheiro · Ngôn ngữ bàn tay", "Ba đường Tâm – Trí – Sinh đạo chỉ là khung biểu trưng văn hóa về tình cảm, suy nghĩ và sinh lực, không đo tuổi thọ."),
+    "card-nt-galton-alw-01": ("Francis Galton (1892) · Phân loại vân tay", "Trên 5.000 mẫu ngón tay, ba họ vân Núi (6,5%), Móc (67,5%), Xoáy (26,0%) không dự báo tính cách hay giàu nghèo."),
+}
+
+
+def build_portrait_synthesis(
+    face: dict[str, Any],
+    palm: dict[str, Any],
+    fingerprint: dict[str, Any],
+    demeanor: dict[str, Any],
+    matched_cards: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Tổng hợp bản đọc chân dung 4 tầng (Tâm → Thần → Khí → Hình) dễ hiểu, xứng tầm sản phẩm."""
+    flags = demeanor["derived_flags"]
+
+    # Tầng Tâm
+    if flags["co_ky_luat_chu_mat"] and flags["hanh_vi_nhat_quan"]:
+        tam_txt = "Bạn đang giữ được kỷ luật và sự nhất quán trước sau — đây là nền tảng cao nhất giúp chuyển hóa khí chất dài hạn."
+    elif flags["co_ky_luat_chu_mat"] or flags["hanh_vi_nhat_quan"]:
+        tam_txt = "Bạn đã có một phần nếp sống đều đặn; chỉ cần củng cố thêm sự bền bỉ trong 7 ngày là thần thái sẽ sáng rõ hơn."
+    else:
+        tam_txt = "Chưa ghi nhận nhiều thói quen kỷ luật tự chọn. Cổ pháp xem Tâm và nếp sống là đòn bẩy mạnh nhất, vượt lên trên mọi nét mặt bẩm sinh."
+
+    # Tầng Thần
+    if flags["than_khi_on_dinh"]:
+        than_txt = "Ánh mắt định tĩnh đi cùng tư thế ngay ngắn cho thấy sức tập trung hiện tại khá vững."
+    elif flags["thieu_ngu"]:
+        than_txt = "Giấc ngủ đêm qua chưa đủ nên ánh mắt dễ mệt nhất thời — tạm gác đánh giá sâu cho đến khi cơ thể hồi sức."
+    elif flags["chi_la_thoi_thai"]:
+        than_txt = "Biểu hiện căng thẳng hiện tại mang tính ngắn hạn, không đại diện cho phong thái ổn định thường ngày."
+    else:
+        than_txt = "Trạng thái tinh thần ở mức cân bằng trung tính; hãy chú ý giữ lưng thẳng và ánh nhìn thư thả khi giao tiếp."
+
+    # Tầng Khí
+    khi_parts: list[str] = []
+    if demeanor["thanh_am"]["code"] != "chua_ro":
+        khi_parts.append(demeanor["thanh_am"]["note_vi"])
+    if face["image_metrics"] is not None:
+        khi_parts.append(face["image_metrics"]["khi_sac_note_vi"])
+    elif face["anh_sang_kem"]:
+        khi_parts.append("Ánh sáng hiện chưa lý tưởng nên chưa nhận xét sắc mặt.")
+    if not khi_parts:
+        khi_parts.append("Sắc mặt và giọng nói biến thiên mỗi ngày theo giấc ngủ và nhịp thở; bổ sung mục Thanh âm để có góc nhìn đầy đủ hơn.")
+    khi_txt = " ".join(khi_parts)
+
+    # Tầng Hình
+    hinh_parts: list[str] = []
+    td = face.get("tam_dinh") or {}
+    if td.get("balance_note_vi"):
+        hinh_parts.append(td["balance_note_vi"])
+    if palm["hand_type"]["code"] != "chua_ro":
+        hinh_parts.append(f"Dáng tay tham chiếu: {palm['hand_type']['ten']}.")
+    if palm["image_metrics"] and palm["image_metrics"].get("crease_summary_vi"):
+        hinh_parts.append(palm["image_metrics"]["crease_summary_vi"])
+    if fingerprint["total_classified"] > 0:
+        dist = fingerprint["distribution_pct"]
+        hinh_parts.append(
+            f"Vân tay đã ghi nhận ({fingerprint['total_classified']} ngón): "
+            f"Núi {dist['arch']}% · Móc {dist['loop']}% · Xoáy {dist['whorl']}%."
+        )
+    if not hinh_parts:
+        hinh_parts.append("Đường nét khuôn mặt, bàn tay và vân tay chỉ đóng vai trò khung tham chiếu phụ, xếp sau Tâm – Thần – Khí.")
+    hinh_txt = " ".join(hinh_parts)
+
+    # Câu chủ đề cá nhân hóa
+    if flags["than_khi_on_dinh"] and flags["hanh_vi_nhat_quan"]:
+        headline = "Nội lực vững vàng: thần thái và nếp sống đang đồng thuận rõ rệt."
+    elif flags["thieu_ngu"]:
+        headline = "Ưu tiên hồi phục giấc ngủ trước khi tự đánh giá khí sắc hay thần thái."
+    elif face["selfie_distortion_warning"]["detected"]:
+        headline = "Đang tạm bỏ qua tỷ lệ mặt cận cảnh (méo góc chụp) — tập trung vào Thần khí và nếp sống."
+    elif palm["lo_au_chi_tay"] or fingerprint["doi_suy_dien_van_menh"]:
+        headline = "Gỡ bỏ lo lắng về chỉ tay và hoa tay: hành vi thực tế mới là thước đo đáng tin nhất."
+    else:
+        headline = "Trọng tâm hôm nay: nuôi Thần qua giấc ngủ, giữ Khí qua hơi thở và lấy hành vi nhất quán làm gốc."
+
+    # Chọn tối đa 4 trích dẫn điển tịch phù hợp nhất (ưu tiên thẻ đảo chiều / kênh đã nhập)
+    priority_ids: list[str] = []
+    if palm["lo_au_chi_tay"]:
+        priority_ids.append("card-nt-cheiro-chi-tay-01")
+    if fingerprint["doi_suy_dien_van_menh"] or fingerprint["total_classified"] > 0:
+        priority_ids.append("card-nt-galton-alw-01")
+    if demeanor["thanh_am"]["code"] != "chua_ro":
+        priority_ids.append("card-nt-bg-c6-thanh-am-01")
+    if flags["thieu_ngu"] or face["anh_sang_kem"]:
+        priority_ids.append("card-nt-bg-c7-khi-sac-01")
+    if face["facs_observation"]["action_units"]:
+        priority_ids.append("card-nt-tt-tri-tuc-01")
+    if palm["hand_type"]["code"] != "chua_ro":
+        priority_ids.append("card-nt-nldt-tay-am-01")
+
+    card_by_id = {c["card_id"]: c for c in matched_cards if c.get("card_id")}
+    chosen_ids: list[str] = []
+    for cid in priority_ids:
+        if cid in card_by_id and cid not in chosen_ids:
+            chosen_ids.append(cid)
+    for c in matched_cards:
+        if c.get("is_reversed") and c["card_id"] not in chosen_ids:
+            chosen_ids.append(c["card_id"])
+    for fallback_id in (
+        "card-nt-bg-c1-than-cot-01",
+        "card-nt-xunzi-hinh-di-01",
+        "card-nhan-tuong-hinh-khi-than-tam-01",
+        "card-nt-bg-c2-cuong-nhu-01",
+    ):
+        if len(chosen_ids) >= 4:
+            break
+        if fallback_id in card_by_id and fallback_id not in chosen_ids:
+            chosen_ids.append(fallback_id)
+
+    featured_classics: list[dict[str, str]] = []
+    for cid in chosen_ids[:4]:
+        meta = _CLASSIC_FRIENDLY_META.get(cid)
+        if meta:
+            featured_classics.append({"title_vi": meta[0], "insight_vi": meta[1]})
+        else:
+            stmt = str(card_by_id[cid].get("active_statement_vi") or "").replace("Iron Rule", "Nguyên tắc đạo đức")
+            featured_classics.append({"title_vi": "Góc nhìn cổ tịch đối chiếu", "insight_vi": stmt})
+
+    seven_day_plan = [
+        {
+            "slot": "Sáng",
+            "action_vi": (
+                "Dành 3 phút ngồi thẳng lưng, mở vai và thở sâu trước khi mở điện thoại để đánh thức thần thái."
+            ),
+        },
+        {
+            "slot": "Trong ngày",
+            "action_vi": (
+                "Chú ý nhịp nói chậm vừa phải, rõ chữ ở cuối câu; khi căng thẳng thì hạ nhẹ vai và thả lỏng cơ giữa hai chân mày."
+            ),
+        },
+        {
+            "slot": "Tối",
+            "action_vi": (
+                "Ngủ đủ 7–8 giờ và ghi nhanh 1 việc mình làm nhất quán trong ngày để bồi dưỡng lớp Tâm chuyển Tướng."
+                if flags["thieu_ngu"]
+                else "Rời màn hình sáng trước giờ ngủ 30 phút và giữ một nhịp nghỉ đều để sắc mặt hôm sau tươi tỉnh hơn."
+            ),
+        },
+    ]
+
+    return {
+        "headline_vi": headline,
+        "four_layers": [
+            {"layer": "Tâm", "subtitle_vi": "Nếp sống & kỷ luật", "summary_vi": tam_txt},
+            {"layer": "Thần", "subtitle_vi": "Ánh mắt & độ định tĩnh", "summary_vi": than_txt},
+            {"layer": "Khí", "subtitle_vi": "Khí sắc & thanh âm", "summary_vi": khi_txt},
+            {"layer": "Hình", "subtitle_vi": "Cấu trúc tham chiếu", "summary_vi": hinh_txt},
+        ],
+        "featured_classics": featured_classics,
+        "seven_day_plan": seven_day_plan,
+    }
