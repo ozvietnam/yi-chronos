@@ -1,0 +1,277 @@
+{
+  "schema": "nt-dot8-eval-n12-v1",
+  "zero_pii": true,
+  "summary": {
+    "n_personas": 12,
+    "n_pairs": 66,
+    "barnum_jaccard_mean": 0.2829,
+    "barnum_jaccard_max": 0.8333,
+    "barnum_target_lt": 0.45,
+    "barnum_pass": true,
+    "latency_p50_ms": 49.74,
+    "latency_p95_ms": 52.4,
+    "latency_max_ms": 828.14,
+    "latency_target_lt_ms": 500.0,
+    "latency_pass": true,
+    "nt_jargon_leaks": 0,
+    "peer_jargon_flagged_cases": {
+      "tu_vi": 0,
+      "bat_tu": 0
+    }
+  },
+  "jargon_leaks_detail": [],
+  "cases": [
+    {
+      "id": "P01",
+      "latency_ms": 828.14,
+      "nt_cards_matched": 20,
+      "nt_summary_vi": "Trạng thái nghỉ ngơi ổn định, thuận lợi để đọc thần thái và khí sắc lúc này; ánh mắt giữ được độ định tĩnh; tư thế ngay ngắn giúp tổng thể đĩnh đạc; giọng đều âm, rõ chữ. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
+      "schools_present": [
+        "bat_tu",
+        "dai_luc_nham",
+        "dong_y_van_khi",
+        "ha_lac",
+        "hoang_cuc",
+        "ky_mon",
+        "luc_hao",
+        "mai_hoa",
+        "nhan_tuong_hoc",
+        "phong_thuy",
+        "than_so",
+        "thiet_ban",
+        "tu_vi"
+      ]
+    },
+    {
+      "id": "P02",
+      "latency_ms": 50.64,
+      "nt_cards_matched": 20,
+      "nt_summary_vi": "Đang thiếu ngủ hoặc mỏi mệt nên chưa dùng sắc diện tạm thời để xét xu hướng dài; khung hình tối, cần cân chỉnh ánh sáng tự nhiên trước khi xem màu da. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
+      "schools_present": [
+        "bat_tu",
+        "dai_luc_nham",
+        "dong_y_van_khi",
+        "ha_lac",
+        "hoang_cuc",
+        "ky_mon",
+        "luc_hao",
+        "mai_hoa",
+        "nhan_tuong_hoc",
+        "phong_thuy",
+        "than_so",
+        "thiet_ban",
+        "tu_vi"
+      ]
+    },
+    {
+      "id": "P03",
+      "latency_ms": 49.97,
+      "nt_cards_matched": 20,
+      "nt_summary_vi": "Tâm trạng đang căng nên ưu tiên thở chậm và thả lỏng nét mặt trước khi đối chiếu; khoảng cách chụp gần (~30 cm) dễ làm biến dạng nhẹ tỷ lệ sống mũi. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
+      "schools_present": [
+        "bat_tu",
+        "dai_luc_nham",
+        "dong_y_van_khi",
+        "ha_lac",
+        "hoang_cuc",
+        "ky_mon",
+        "luc_hao",
+        "mai_hoa",
+        "nhan_tuong_hoc",
+        "phong_thuy",
+        "than_so",
+        "thiet_ban",
+        "tu_vi"
+      ]
+    },
+    {
+      "id": "P04",
+      "latency_ms": 51.77,
+      "nt_cards_matched": 20,
+      "nt_summary_vi": "Tâm trạng đang căng nên ưu tiên thở chậm và thả lỏng nét mặt trước khi đối chiếu; đường chỉ tay không định đoạt tuổi thọ hay biến cố cố định. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
+      "schools_present": [
+        "bat_tu",
+        "dai_luc_nham",
+        "dong_y_van_khi",
+        "ha_lac",
+        "hoang_cuc",
+        "ky_mon",
+        "luc_hao",
+        "mai_hoa",
+        "nhan_tuong_hoc",
+        "phong_thuy",
+        "than_so",
+        "thiet_ban",
+        "tu_vi"
+      ]
+    },
+    {
+      "id": "P05",
+      "latency_ms": 52.4,
+      "nt_cards_matched": 20,
+      "nt_summary_vi": "Ánh mắt giữ được độ định tĩnh; dáng bàn tay thiên về phân tích tỉ mỉ nhưng hành vi thực tế vẫn quyết định chính. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
+      "schools_present": [
+        "bat_tu",
+        "dai_luc_nham",
+        "dong_y_van_khi",
+        "ha_lac",
+        "hoang_cuc",
+        "ky_mon",
+        "luc_hao",
+        "mai_hoa",
+        "nhan_tuong_hoc",
+        "phong_thuy",
+        "than_so",
+        "thiet_ban",
+        "tu_vi"
+      ]
+    },
+    {
+      "id": "P06",
+      "latency_ms": 50.72,
+      "nt_cards_matched": 20,
+      "nt_summary_vi": "Ánh nhìn hơi phân tán, nên nghỉ mắt ngắn; khung hình ngược sáng, cần cân chỉnh ánh sáng tự nhiên trước khi xem màu da. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
+      "schools_present": [
+        "bat_tu",
+        "dai_luc_nham",
+        "dong_y_van_khi",
+        "ha_lac",
+        "hoang_cuc",
+        "ky_mon",
+        "luc_hao",
+        "mai_hoa",
+        "nhan_tuong_hoc",
+        "phong_thuy",
+        "than_so",
+        "thiet_ban",
+        "tu_vi"
+      ]
+    },
+    {
+      "id": "P07",
+      "latency_ms": 46.99,
+      "nt_cards_matched": 20,
+      "nt_summary_vi": "Tư thế ngay ngắn giúp tổng thể đĩnh đạc; giọng đều âm, rõ chữ; khung hình cháy sáng, cần cân chỉnh ánh sáng tự nhiên trước khi xem màu da. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
+      "schools_present": [
+        "bat_tu",
+        "dai_luc_nham",
+        "dong_y_van_khi",
+        "ha_lac",
+        "hoang_cuc",
+        "ky_mon",
+        "luc_hao",
+        "mai_hoa",
+        "nhan_tuong_hoc",
+        "phong_thuy",
+        "than_so",
+        "thiet_ban",
+        "tu_vi"
+      ]
+    },
+    {
+      "id": "P08",
+      "latency_ms": 49.51,
+      "nt_cards_matched": 20,
+      "nt_summary_vi": "Trạng thái nghỉ ngơi ổn định, thuận lợi để đọc thần thái và khí sắc lúc này; khoảng cách chụp gần (~30 cm) dễ làm biến dạng nhẹ tỷ lệ sống mũi; dáng bàn tay thiên về phân tích tỉ mỉ nhưng hành vi thực tế vẫn quyết định chính. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
+      "schools_present": [
+        "bat_tu",
+        "dai_luc_nham",
+        "dong_y_van_khi",
+        "ha_lac",
+        "hoang_cuc",
+        "ky_mon",
+        "luc_hao",
+        "mai_hoa",
+        "nhan_tuong_hoc",
+        "phong_thuy",
+        "than_so",
+        "thiet_ban",
+        "tu_vi"
+      ]
+    },
+    {
+      "id": "P09",
+      "latency_ms": 48.12,
+      "nt_cards_matched": 20,
+      "nt_summary_vi": "Đang thiếu ngủ hoặc mỏi mệt nên chưa dùng sắc diện tạm thời để xét xu hướng dài; ánh nhìn hơi phân tán, nên nghỉ mắt ngắn; khung hình thiếu sáng, cần cân chỉnh ánh sáng tự nhiên trước khi xem màu da. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
+      "schools_present": [
+        "bat_tu",
+        "dai_luc_nham",
+        "dong_y_van_khi",
+        "ha_lac",
+        "hoang_cuc",
+        "ky_mon",
+        "luc_hao",
+        "mai_hoa",
+        "nhan_tuong_hoc",
+        "phong_thuy",
+        "than_so",
+        "thiet_ban",
+        "tu_vi"
+      ]
+    },
+    {
+      "id": "P10",
+      "latency_ms": 48.52,
+      "nt_cards_matched": 20,
+      "nt_summary_vi": "Giọng đều âm, rõ chữ; đường chỉ tay không định đoạt tuổi thọ hay biến cố cố định. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
+      "schools_present": [
+        "bat_tu",
+        "dai_luc_nham",
+        "dong_y_van_khi",
+        "ha_lac",
+        "hoang_cuc",
+        "ky_mon",
+        "luc_hao",
+        "mai_hoa",
+        "nhan_tuong_hoc",
+        "phong_thuy",
+        "than_so",
+        "thiet_ban",
+        "tu_vi"
+      ]
+    },
+    {
+      "id": "P11",
+      "latency_ms": 47.62,
+      "nt_cards_matched": 20,
+      "nt_summary_vi": "Trạng thái nghỉ ngơi ổn định, thuận lợi để đọc thần thái và khí sắc lúc này; khoảng cách chụp gần (~30 cm) dễ làm biến dạng nhẹ tỷ lệ sống mũi; khung hình ngược sáng, cần cân chỉnh ánh sáng tự nhiên trước khi xem màu da. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
+      "schools_present": [
+        "bat_tu",
+        "dai_luc_nham",
+        "dong_y_van_khi",
+        "ha_lac",
+        "hoang_cuc",
+        "ky_mon",
+        "luc_hao",
+        "mai_hoa",
+        "nhan_tuong_hoc",
+        "phong_thuy",
+        "than_so",
+        "thiet_ban",
+        "tu_vi"
+      ]
+    },
+    {
+      "id": "P12",
+      "latency_ms": 47.41,
+      "nt_cards_matched": 20,
+      "nt_summary_vi": "Tâm trạng đang căng nên ưu tiên thở chậm và thả lỏng nét mặt trước khi đối chiếu; tư thế ngay ngắn giúp tổng thể đĩnh đạc; đường chỉ tay không định đoạt tuổi thọ hay biến cố cố định. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
+      "schools_present": [
+        "bat_tu",
+        "dai_luc_nham",
+        "dong_y_van_khi",
+        "ha_lac",
+        "hoang_cuc",
+        "ky_mon",
+        "luc_hao",
+        "mai_hoa",
+        "nhan_tuong_hoc",
+        "phong_thuy",
+        "than_so",
+        "thiet_ban",
+        "tu_vi"
+      ]
+    }
+  ]
+}
