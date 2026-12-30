@@ -1,0 +1,306 @@
+{
+  "dot": 74,
+  "total_charts": 518400,
+  "cross_check": {
+    "random_charts": 300,
+    "rule_checks": 6000,
+    "mismatches": 0
+  },
+  "named_cach_cuc": {
+    "total_in_file": 40,
+    "theo_sach_count": 17,
+    "null_rules": [
+      "loc_trung_diep",
+      "nguong_dien_trieu_dau",
+      "tu_ma"
+    ],
+    "direct_swept_count": 20,
+    "dead_mac_dinh": [],
+    "tu_hoa_varies_count": 2,
+    "patterns": [
+      {
+        "slug": "toai_quan_luong_pha",
+        "ten": "Toái Quân Lưỡng Phá",
+        "loai": "trung_tinh",
+        "counts": {
+          "mac_dinh": 288,
+          "trung_chau": 288,
+          "toan_thu_gian_the": 288
+        },
+        "pct_mac_dinh": 0.0556,
+        "tu_hoa_varies": false
+      },
+      {
+        "slug": "ho_cu_ho_vi",
+        "ten": "Hổ cư hổ vị",
+        "loai": "trung_tinh",
+        "counts": {
+          "mac_dinh": 6600,
+          "trung_chau": 6600,
+          "toan_thu_gian_the": 6600
+        },
+        "pct_mac_dinh": 1.2731,
+        "tu_hoa_varies": false
+      },
+      {
+        "slug": "thien_khuyet",
+        "ten": "Thiên Khuyết",
+        "loai": "cat",
+        "counts": {
+          "mac_dinh": 6912,
+          "trung_chau": 6912,
+          "toan_thu_gian_the": 6912
+        },
+        "pct_mac_dinh": 1.3333,
+        "tu_hoa_varies": false
+      },
+      {
+        "slug": "phu_thi_ma",
+        "ten": "Phù thi mã",
+        "loai": "hung",
+        "counts": {
+          "mac_dinh": 7200,
+          "trung_chau": 7200,
+          "toan_thu_gian_the": 7200
+        },
+        "pct_mac_dinh": 1.3889,
+        "tu_hoa_varies": false
+      },
+      {
+        "slug": "thu_hung_ma",
+        "ten": "Thư hùng mã",
+        "loai": "cat",
+        "counts": {
+          "mac_dinh": 10296,
+          "trung_chau": 10296,
+          "toan_thu_gian_the": 10296
+        },
+        "pct_mac_dinh": 1.9861,
+        "tu_hoa_varies": false
+      },
+      {
+        "slug": "tai_da_co_quan",
+        "ten": "Tại Dã Cô Quân",
+        "loai": "hung",
+        "counts": {
+          "mac_dinh": 11976,
+          "trung_chau": 11976,
+          "toan_thu_gian_the": 11976
+        },
+        "pct_mac_dinh": 2.3102,
+        "tu_hoa_varies": false
+      },
+      {
+        "slug": "mo_trung_thai_toa",
+        "ten": "Mộ Trung Thai Tọa",
+        "loai": "cat",
+        "counts": {
+          "mac_dinh": 13200,
+          "trung_chau": 13200,
+          "toan_thu_gian_the": 13200
+        },
+        "pct_mac_dinh": 2.5463,
+        "tu_hoa_varies": false
+      },
+      {
+        "slug": "chien_ma",
+        "ten": "Chiến mã",
+        "loai": "cat",
+        "counts": {
+          "mac_dinh": 13500,
+          "trung_chau": 13500,
+          "toan_thu_gian_the": 13500
+        },
+        "pct_mac_dinh": 2.6042,
+        "tu_hoa_varies": false
+      },
+      {
+        "slug": "tam_hoa_lien_chau",
+        "ten": "Tam Hóa Liên Châu",
+        "loai": "cat",
+        "counts": {
+          "mac_dinh": 13656,
+          "trung_chau": 12204,
+          "toan_thu_gian_the": 31428
+        },
+        "pct_mac_dinh": 2.6343,
+        "tu_hoa_varies": true
+      },
+      {
+        "slug": "kho_lo",
+        "ten": "Kho lộ (Thiên Phủ)",
+        "loai": "trung_tinh",
+        "counts": {
+          "mac_dinh": 17934,
+          "trung_chau": 17934,
+          "toan_thu_gian_the": 17934
+        },
+        "pct_mac_dinh": 3.4595,
+        "tu_hoa_varies": false
+      },
+      {
+        "slug": "hinh_ky_giap_an",
+        "ten": "Hình kỵ giáp ấn",
+        "loai": "hung",
+        "counts": {
+          "mac_dinh": 18024,
+          "trung_chau": 18024,
+          "toan_thu_gian_the": 14520
+        },
+        "pct_mac_dinh": 3.4769,
+        "tu_hoa_varies": true
+      },
+      {
+        "slug": "kho_trong",
+        "ten": "Kho trống (Thiên Phủ)",
+        "loai": "hung",
+        "counts": {
+          "mac_dinh": 18582,
+          "trung_chau": 18582,
+          "toan_thu_gian_the": 18582
+        },
+        "pct_mac_dinh": 3.5845,
+        "tu_hoa_varies": false
+      },
+      {
+        "slug": "chiet_tuc_ma",
+        "ten": "Chiết Túc mã",
+        "loai": "hung",
+        "counts": {
+          "mac_dinh": 23760,
+          "trung_chau": 23760,
+          "toan_thu_gian_the": 23760
+        },
+        "pct_mac_dinh": 4.5833,
+        "tu_hoa_varies": false
+      },
+      {
+        "slug": "vcd_dac_khong",
+        "ten": "VCD đắc Không",
+        "loai": "cat",
+        "counts": {
+          "mac_dinh": 26544,
+          "trung_chau": 26544,
+          "toan_thu_gian_the": 26544
+        },
+        "pct_mac_dinh": 5.1204,
+        "tu_hoa_varies": false
+      },
+      {
+        "slug": "am_duong_chieu_hu_vo",
+        "ten": "Âm Dương chiếu hư vô",
+        "loai": "cat",
+        "counts": {
+          "mac_dinh": 31104,
+          "trung_chau": 31104,
+          "toan_thu_gian_the": 31104
+        },
+        "pct_mac_dinh": 6.0,
+        "tu_hoa_varies": false
+      },
+      {
+        "slug": "ma_cung_do",
+        "ten": "Mã cùng đồ",
+        "loai": "hung",
+        "counts": {
+          "mac_dinh": 33660,
+          "trung_chau": 33660,
+          "toan_thu_gian_the": 33660
+        },
+        "pct_mac_dinh": 6.4931,
+        "tu_hoa_varies": false
+      },
+      {
+        "slug": "tuan_ma",
+        "ten": "Tuấn mã",
+        "loai": "cat",
+        "counts": {
+          "mac_dinh": 52800,
+          "trung_chau": 52800,
+          "toan_thu_gian_the": 52800
+        },
+        "pct_mac_dinh": 10.1852,
+        "tu_hoa_varies": false
+      },
+      {
+        "slug": "hoa_khong_kim_khong",
+        "ten": "Hỏa Không / Kim Không",
+        "loai": "cat",
+        "counts": {
+          "mac_dinh": 57600,
+          "trung_chau": 57600,
+          "toan_thu_gian_the": 57600
+        },
+        "pct_mac_dinh": 11.1111,
+        "tu_hoa_varies": false
+      },
+      {
+        "slug": "tu_linh",
+        "ten": "Tứ Linh",
+        "loai": "cat",
+        "counts": {
+          "mac_dinh": 86400,
+          "trung_chau": 86400,
+          "toan_thu_gian_the": 86400
+        },
+        "pct_mac_dinh": 16.6667,
+        "tu_hoa_varies": false
+      },
+      {
+        "slug": "tai_am_giap_an",
+        "ten": "Tài ấm giáp ấn",
+        "loai": "cat",
+        "counts": {
+          "mac_dinh": 109152,
+          "trung_chau": 109152,
+          "toan_thu_gian_the": 109152
+        },
+        "pct_mac_dinh": 21.0556,
+        "tu_hoa_varies": false
+      }
+    ]
+  },
+  "cdk_cach_cuc": {
+    "unique_cdk_charts": 17280,
+    "total_charts": 518400,
+    "patterns": [
+      {
+        "id": "than_nich_giang_ho",
+        "name_vi": "Thân nịch giang hồ cách",
+        "so_la": 61800,
+        "pct": 11.9213
+      },
+      {
+        "id": "tu_dau_la_vong",
+        "name_vi": "Tử đầu la võng cách",
+        "so_la": 172800,
+        "pct": 33.3333
+      },
+      {
+        "id": "than_nhap_ban_dan",
+        "name_vi": "Thân nhập bần dân cách",
+        "so_la": 43200,
+        "pct": 8.3333
+      },
+      {
+        "id": "ma_chuc_vi_menh",
+        "name_vi": "Ma chúc vi mệnh cách",
+        "so_la": 43200,
+        "pct": 8.3333
+      },
+      {
+        "id": "menh_toa_phu_mon",
+        "name_vi": "Mệnh tọa phú môn cách",
+        "so_la": 600,
+        "pct": 0.1157
+      },
+      {
+        "id": "xa_nhap_long_cung",
+        "name_vi": "Xà nhập long cung cách",
+        "so_la": 3600,
+        "pct": 0.6944
+      }
+    ]
+  },
+  "elapsed_sec": 28.69
+}
