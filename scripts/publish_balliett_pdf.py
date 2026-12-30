@@ -99,7 +99,8 @@ _INDEX_ENTRIES: tuple[tuple[str, str], ...] = (
 def _strip_ocr_line_refs(ref: str) -> str:
     """Chỉ giữ nhãn chương (vd. Ch.II, Preface), loại bỏ số dòng ~L lệch tệp OCR."""
     parts = [p.strip() for p in ref.split(";")]
-    cleaned = [re.sub(r"\s*~?\s*L\d+(?:-\d+)?", "", p).strip() for p in parts]
+    cleaned = [re.sub(r"\s*\(\s*~?\s*L\d+(?:-\d+)?\s*\)", "", p) for p in parts]
+    cleaned = [re.sub(r"\s*~?\s*L\d+(?:-\d+)?", "", p).strip() for p in cleaned]
     return "; ".join(c for c in cleaned if c)
 
 
@@ -186,7 +187,7 @@ def _build_markdown() -> str:
         colors = ", ".join(item.get("colors_vi") or [])
         parts.append(f"### Số {k}\n")
         parts.append(f"- **Âm / Sắc:** {tones} · {colors}")
-        parts.append(f"- **Hình mẫu:** {item.get('archetype_vi', '')}")
+        parts.append(f"- **Hình mẫu:** {_strip_ocr_line_refs(str(item.get('archetype_vi', '')))}")
         if item.get("cheiro_color_conflict"):
             parts.append(f"- **Khác biệt với hệ Cheiro:** {item['cheiro_color_conflict']}")
         parts.append("")
