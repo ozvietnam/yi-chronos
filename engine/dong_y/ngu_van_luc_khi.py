@@ -264,16 +264,18 @@ def compute_ngu_van_luc_khi(can_nam: str, chi_nam: str, year: int,
                 cross = "Khí Táo (Kim) năm nay thiên khắc hành Mộc — nên chú ý nghỉ ngơi vùng cổ vai gáy, giữ ẩm và giãn cơ nhẹ nhàng."
             elif luc_khi_tc == "hàn":
                 cross = "Khí Hàn (Thủy) năm nay tương sinh cho Nhật chủ Mộc — nâng đỡ thể lực nền, vẫn nên giữ ấm đều tay chân."
-        elif khi_hanh == dm_low:
-            cross = f"Khí {luc_khi_tc.title()} ({khi_hanh.title()}) đồng hành với Nhật chủ {dm_low.title()} — thuận dòng nhưng tránh quá vượng làm lệch cân bằng."
-        elif _sinh[khi_hanh] == dm_low:
-            cross = f"Khí {luc_khi_tc.title()} ({khi_hanh.title()}) tương sinh cho Nhật chủ {dm_low.title()} — nâng đỡ thể lực nền, vẫn nên giữ ấm/ẩm điều độ theo mùa."
-        elif _sinh[dm_low] == khi_hanh:
-            cross = f"Khí {luc_khi_tc.title()} ({khi_hanh.title()}) tiết khí Nhật chủ {dm_low.title()} — dễ hao năng lượng, ưu tiên nghỉ ngơi và bồi dưỡng đều."
-        elif _khac[dm_low] == khi_hanh:
-            cross = f"Nhật chủ {dm_low.title()} khắc khí {luc_khi_tc.title()} ({khi_hanh.title()}) — chú ý tạng phủ ứng với hành {khi_hanh.title()} khi giao mùa."
-        elif _khac[khi_hanh] == dm_low:
-            cross = f"Khí {luc_khi_tc.title()} ({khi_hanh.title()}) khắc Nhật chủ {dm_low.title()} — tăng cường bảo vệ theo mùa, có triệu chứng cần khám bác sĩ."
+        else:
+            khi_label = luc_khi_tc.title() if luc_khi_tc == khi_hanh else f"{luc_khi_tc.title()} ({khi_hanh.title()})"
+            if khi_hanh == dm_low:
+                cross = f"Khí {khi_label} đồng hành với Nhật chủ {dm_low.title()} — thuận dòng nhưng tránh quá vượng làm lệch cân bằng."
+            elif _sinh[khi_hanh] == dm_low:
+                cross = f"Khí {khi_label} tương sinh cho Nhật chủ {dm_low.title()} — nâng đỡ thể lực nền, vẫn nên giữ ấm/ẩm điều độ theo mùa."
+            elif _sinh[dm_low] == khi_hanh:
+                cross = f"Khí {khi_label} tiết khí Nhật chủ {dm_low.title()} — dễ hao năng lượng, ưu tiên nghỉ ngơi và bồi dưỡng đều."
+            elif _khac[dm_low] == khi_hanh:
+                cross = f"Nhật chủ {dm_low.title()} khắc khí {khi_label} — chú ý tạng phủ ứng với hành {khi_hanh.title()} khi giao mùa."
+            elif _khac[khi_hanh] == dm_low:
+                cross = f"Khí {khi_label} khắc Nhật chủ {dm_low.title()} — tăng cường bảo vệ theo mùa, có triệu chứng cần khám bác sĩ."
 
     paradigm = (
         f"Năm {year} = {can_nam} {chi_nam}. "

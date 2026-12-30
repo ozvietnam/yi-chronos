@@ -46,8 +46,6 @@
 
 ---
 
-### 4. Tái lập & Kiểm thử tự động
-
 ## Chuyên khảo 1 — Toán Học, Khí Hậu & 3 Phép Thử Bác Bỏ
 
 - **Ngày thực hiện:** `2026-12-28` · **Viện:** `Viện Bát Tự Thực Chứng`
