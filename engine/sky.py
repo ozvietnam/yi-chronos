@@ -280,9 +280,11 @@ def _ascendant_midheaven(eph, ts, dt_utc: datetime, lat: float, lon: float) -> t
     # Midheaven (MC) ecliptic longitude.
     mc = math.degrees(math.atan2(math.sin(ramc), math.cos(ramc) * math.cos(eps))) % 360.0
 
-    # Ascendant.
-    y = -math.cos(ramc)
-    x = math.sin(ramc) * math.cos(eps) + math.tan(lat_rad) * math.sin(eps)
+    # Ascendant (standard spherical-astronomy formula, eastern horizon rising point):
+    # tan(ASC) = cos(RAMC) / (-(sin(RAMC)*cos(eps) + tan(lat)*sin(eps))).
+    # Previous signs (-cos, +(sin*cos + tan*sin)) returned the Descendant (ASC + 180°).
+    y = math.cos(ramc)
+    x = -(math.sin(ramc) * math.cos(eps) + math.tan(lat_rad) * math.sin(eps))
     asc = math.degrees(math.atan2(y, x)) % 360.0
 
     asc_sign, asc_deg = _longitude_to_sign(asc)

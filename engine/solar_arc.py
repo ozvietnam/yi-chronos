@@ -35,6 +35,9 @@ ASPECTS = (
     ("square", 90.0),
     ("trine", 120.0),
     ("opposition", 180.0),
+    ("trine", 240.0),
+    ("square", 270.0),
+    ("sextile", 300.0),
 )
 HARD_ASPECTS = {"conjunction", "square", "opposition"}
 

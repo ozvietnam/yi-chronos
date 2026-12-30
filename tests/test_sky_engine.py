@@ -136,3 +136,14 @@ def test_to_dict_serializable():
     restored = json.loads(serialized)
     assert restored["sun_sign"] == chart.sun_sign
     assert len(restored["bodies"]) == 10
+
+
+def test_ascendant_matches_eastern_horizon_at_hanoi_equinox():
+    """At equinox sunrise in Hanoi, ASC must be near Sun (~0°); at sunset, near Sun + 180°."""
+    sunrise = calculate_sky_chart(datetime(2027, 3, 20, 22, 59, tzinfo=timezone.utc), lat=21.03, lon=105.85)
+    sun_r = next(b for b in sunrise.bodies if b.name == "sun")
+    assert _angular_separation(sunrise.ascendant.ecliptic_longitude, sun_r.ecliptic_longitude) < 3.0
+
+    sunset = calculate_sky_chart(datetime(2027, 3, 21, 11, 5, tzinfo=timezone.utc), lat=21.03, lon=105.85)
+    sun_s = next(b for b in sunset.bodies if b.name == "sun")
+    assert _angular_separation(sunset.ascendant.ecliptic_longitude, (sun_s.ecliptic_longitude + 180.0) % 360.0) < 3.0

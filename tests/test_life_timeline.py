@@ -93,3 +93,12 @@ def test_span_limits_age_range():
     long_ = compute_life_timeline(birth, span_years=60)
     assert all(m.age_years <= 20.5 for m in short)
     assert max(m.age_years for m in long_) > 20
+
+
+def test_waning_square_270_included(sample_milestones):
+    saturn_waning = [
+        m for m in sample_milestones
+        if m.transit_body == "saturn" and m.aspect_angle == 270.0
+    ]
+    assert len(saturn_waning) >= 1
+    assert 20.0 < saturn_waning[0].age_years < 24.0
