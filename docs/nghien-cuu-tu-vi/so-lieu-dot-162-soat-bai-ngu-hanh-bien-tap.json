@@ -4,10 +4,11 @@
     "in_vi_tri_count": 39,
     "missing_from_vi_tri_count": 22,
     "missing_by_group": {
-      "bac_si_belt": 3,
+      "bac_si_belt": 2,
       "khong_co_trong_cast": 1,
       "sao_le": 15,
       "thai_tue_belt": 2,
+      "thai_tue_belt+bac_si_belt": 1,
       "tuong_tinh_belt": 1
     },
     "missing_stars": [
@@ -29,7 +30,7 @@
       },
       {
         "sao": "Quan Phù",
-        "group": "bac_si_belt"
+        "group": "thai_tue_belt+bac_si_belt"
       },
       {
         "sao": "Quan Phủ",
@@ -106,6 +107,7 @@
         "Quan Phủ"
       ]
     },
+    "sao_khong_dau_len": 60,
     "stem_ordered_pairs_90": {
       "hợp": 10,
       "khắc": 20,

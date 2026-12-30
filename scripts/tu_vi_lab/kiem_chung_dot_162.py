@@ -1,5 +1,5 @@
 """Đợt 162 — Chuyên khảo 69: Kiểm toán hợp đồng & đại số `soat_bai.py` (`vi_tri` vs `_TEN_SAO`,
-va chạm bỏ dấu `_SAO_KHONG_DAU`, `100+144` cặp `_quan_he`, `tieng_viet.txt`), `ngu_hanh_nen.py`
+va chạm bỏ dấu `_SAO_KHONG_DAU`, `90+132` cặp có thứ tự `_quan_he`, `tieng_viet.txt`), `ngu_hanh_nen.py`
 (`quan_he`, `che_hoa`, `sao_tai_cung` 168 ô), và `bien_tap.py` (`NANG_LOI` vs `cross_school._BENH_NANG_RE`).
 
 Thuần toán học / tất định, không dùng dữ liệu đời tư hay đường dẫn cục bộ.
@@ -27,15 +27,18 @@ def audit_soat_bai() -> dict:
         year_stem="Canh", year_branch="Ngọ", gender="nam",
     )
     vt = soat_bai.vi_tri(sample)
-    all_groups = {}
+    all_groups: dict[str, list[str]] = {}
     for g in ("chinh_tinh", "phu_tinh", "sat_tinh", "sao_q2", "sao_le", "thai_tue_belt", "bac_si_belt", "tuong_tinh_belt"):
-        for k, v in (sample.get(g) or {}).items():
-            all_groups[soat_bai._chuan(k)] = g
+        for k in (sample.get(g) or {}):
+            ck = soat_bai._chuan(k)
+            all_groups.setdefault(ck, [])
+            if g not in all_groups[ck]:
+                all_groups[ck].append(g)
 
     ten_sao_unique = sorted({soat_bai._chuan(s) for s in soat_bai._TEN_SAO})
     in_vi_tri = [s for s in ten_sao_unique if s in vt]
     missing_from_vi_tri = [
-        {"sao": s, "group": all_groups.get(s, "khong_co_trong_cast")}
+        {"sao": s, "group": "+".join(all_groups[s]) if s in all_groups else "khong_co_trong_cast"}
         for s in ten_sao_unique if s not in vt
     ]
     missing_by_group = dict(sorted(Counter(x["group"] for x in missing_from_vi_tri).items()))
@@ -80,6 +83,7 @@ def audit_soat_bai() -> dict:
         "missing_by_group": missing_by_group,
         "missing_stars": missing_from_vi_tri,
         "accent_strip_collisions": collisions,
+        "sao_khong_dau_len": len(soat_bai._SAO_KHONG_DAU),
         "stem_ordered_pairs_90": dict(sorted(stem_rel.items())),
         "branch_ordered_pairs_132": dict(sorted(branch_rel.items())),
         "tam_hop_tho_lowercase_caught": lower_caught,

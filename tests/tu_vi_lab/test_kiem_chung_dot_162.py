@@ -9,8 +9,16 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from engine.tu_vi import soat_bai
+
 ROOT = Path(__file__).resolve().parents[2]
 JSON_PATH = ROOT / "docs/nghien-cuu-tu-vi/so-lieu-dot-162-soat-bai-ngu-hanh-bien-tap.json"
+
+
+def test_soat_bai_tam_hop_tho_case_sensitivity_live() -> None:
+    assert any("tam hợp thổ" in e for e in soat_bai.loi_can_chi("Có tam hợp thổ."))
+    assert not any("tam hợp thổ" in e for e in soat_bai.loi_can_chi("Có Tam hợp Thổ."))
+    assert len(soat_bai._SAO_KHONG_DAU) == 60
 
 
 def test_dot162_json_snapshot_invariants() -> None:
@@ -23,6 +31,8 @@ def test_dot162_json_snapshot_invariants() -> None:
     assert sb["in_vi_tri_count"] == 39
     assert sb["missing_from_vi_tri_count"] == 22
     assert sum(sb["missing_by_group"].values()) == 22
+    assert sb["missing_by_group"]["thai_tue_belt+bac_si_belt"] == 1
+    assert sb["sao_khong_dau_len"] == 60
     assert sb["accent_strip_collisions"] == {"quan phu": ["Quan Phù", "Quan Phủ"]}
     assert sb["tam_hop_tho_lowercase_caught"] is True
     assert sb["tam_hop_tho_titlecase_caught"] is False
