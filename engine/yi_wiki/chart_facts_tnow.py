@@ -85,9 +85,36 @@ TNOW_PACK_AST_FLAGS: dict[str, frozenset[str]] = {
     }),
 }
 
-# Cờ bổ sung từ `diamond_tnow_nhan_tuong_hoc.json` (tương thích ngược).
+# Cờ bổ sung từ `diamond_tnow_nhan_tuong_hoc.json` và `pack_w4_rule_cards_full_12_schools.json`.
 TNOW_DIAMOND_EXTRA_FLAGS: dict[str, frozenset[str]] = {
-    "nhan_tuong_hoc": frozenset({"than_khi_on_dinh"}),
+    "dong_y_van_khi": frozenset({
+        "lam_dung_tac_nhan_manh_qua_nguong",
+        "xuat_hien_gia_tuong_dao_nguoc",
+        "thien_dia_tu_tac_mat_nhip_bu",
+        "bien_dong_dot_ngot_ngoai_chu_ky",
+        "thoi_tiet_thuc_te_trai_mua_lich",
+        "tich_tu_mot_chieu_keo_dai",
+        "ap_cung_phan_hoi_khi_co_dinh",
+    }),
+    "nhan_tuong_hoc": frozenset({
+        "than_khi_on_dinh",
+        "chi_xet_khi_sac_thieu_tinh_than_tam",
+        "voc_dang_to_lon_nhung_than_khi_yeu",
+        "mat_nen_noi_tam_nong_nay",
+        "hanh_vi_tho_bao_thieu_can_trong",
+        "do_loi_cho_nguoi_nhe_loi_minh",
+        "do_dich_benh_cho_van_so_ngoai_duong",
+        "nhan_ra_dieu_xau_va_kien_quyet_sua",
+    }),
+    "phong_thuy": frozenset({
+        "thuoc_sach_vo_thieu_khao_sat_thuc_dia",
+        "can_thiep_cuong_ep_trai_tu_nhien",
+        "da_gion_min_am_tuoi_ngoai_le",
+        "dong_bang_co_mat_nuoc_chan_giu",
+        "do_cung_ngan_tram_thuoc_may_moc",
+        "ap_thuoc_cuu_tinh_cung_cho_moi_dia_hinh",
+        "am_duong_doi_khang_sai_the",
+    }),
 }
 
 # Các trường được kiểm bằng `HAS_KEY` trong `when_ast` (giá trị `False` phải vắng mặt để không kích hoạt nhầm).

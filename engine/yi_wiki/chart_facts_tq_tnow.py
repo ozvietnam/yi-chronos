@@ -57,6 +57,10 @@ _ALLOWED_EXACT_BOOLS: dict[str, frozenset[str]] = {
         "suy_so_7_thanh_may_rui",
         "tach_ngoai_vi_khoi_trung_tam",
         "thieu_gio_sinh",
+        "chi_nhin_chinh_quai_bo_ho_quai",
+        "chi_cong_tong_bo_so_hat_chan_le",
+        "suy_giau_ngheo_tu_thien_so",
+        "gan_so_tien_thien_lam_so_may_rui",
     }),
     "hoang_cuc": frozenset({
         "bien_doi_mat_nguyen_ly_nen",
@@ -80,7 +84,23 @@ _ALLOWED_EXACT_BOOLS: dict[str, frozenset[str]] = {
         "tri_hoan_quyet_dinh",
         "triet_tieu_giao_tiep_ro_rang",
     }),
-    "thiet_ban": frozenset({"thieu_ban_in_goc", "lech_so_khac_cha_me"}),
+    "thiet_ban": frozenset({
+        "thieu_ban_in_goc",
+        "lech_so_khac_cha_me",
+        "lech_kiem_chung_luc_than",
+        "thieu_hieu_chinh_mui_gio_mat_troi",
+        "khong_co_chi_muc_ban_in",
+        "dieu_van_gay_hoang_mang_cuc_doan",
+        "trung_ma_luu_nien_chi_xet_don_le",
+        "dung_don_le_ngu_am_suy_tinh_cach",
+        "gan_nhan_xau_cho_phuc_than",
+        "sinh_giap_ranh_lap_xuan_chua_kiem",
+        "gio_sinh_giao_canh_23h",
+        "chua_doi_chieu_di_ban_khac_go",
+        "tron_truc_bac_nam_co_do",
+        "suy_tot_xau_tu_chu_so_duoi",
+        "dung_tong_thai_huyen_bo_khao_khac",
+    }),
 }
 
 

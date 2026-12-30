@@ -145,10 +145,12 @@ def test_tat_ca_co_ast_pack_tq_va_menh_so_deu_duoc_chap_nhan():
         return out
 
     packs_dir = Path(__file__).resolve().parents[1] / "engine" / "yi_wiki" / "packs"
-    for fn in ("pack_chiem_su_tq.json", "pack_menh_so_chu_ky.json"):
+    for fn in ("pack_chiem_su_tq.json", "pack_menh_so_chu_ky.json", "pack_w4_rule_cards_full_12_schools.json"):
         data = json.loads((packs_dir / fn).read_text(encoding="utf-8"))
         for card in data["rule_cards"]:
             sch = card["school"]
+            if sch not in ("chu_dich", "mai_hoa", "luc_hao", "ky_mon", "ha_lac", "hoang_cuc", "thiet_ban"):
+                continue
             for fl in collect(card.get("when_ast")) | collect(card.get("unless_reversal_ast")):
                 got = extract_tq_tnow_facts(sch, {sch: {fl: True}})
                 assert got.get(fl) is True, f"Flag dropped: {fn} {card['card_id']} {sch}.{fl}"

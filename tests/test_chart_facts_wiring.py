@@ -65,6 +65,18 @@ def test_tnow_allowlist_matches_pack_hien_truong_100_pct():
             got = extract_tnow_facts(sch, {sch: {flag: True}})
             assert got.get(flag) is True, f"Flag dropped: {sch}.{flag}"
 
+    # Mọi cờ T_now trong gói bổ sung W4 đều phải được chấp nhận qua TNOW_DIAMOND_EXTRA_FLAGS
+    w4_pack = json.loads((_PACKS_DIR / "pack_w4_rule_cards_full_12_schools.json").read_text(encoding="utf-8"))
+    for card in w4_pack["rule_cards"]:
+        sch = card["school"]
+        if sch not in TNOW_SCHOOLS:
+            continue
+        for flag in _collect_ast_fields(card.get("when_ast")) | _collect_ast_fields(card.get("unless_reversal_ast")):
+            got = extract_tnow_facts(sch, {sch: {flag: True}})
+            assert got.get(flag) is True, f"Flag W4 dropped: {card['card_id']} {sch}.{flag}"
+        for vi_key in ("primary_statement_vi", "reversed_statement_vi", "why_root_vi"):
+            assert not _CJK_RE.search(str(card.get(vi_key) or "")), f"CJK rò tại {card['card_id']}.{vi_key}"
+
 
 def test_tnow_fail_closed_and_no_fabricated_flags():
     for sch in TNOW_SCHOOLS:
