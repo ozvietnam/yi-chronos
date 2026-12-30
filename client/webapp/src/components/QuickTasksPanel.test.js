@@ -69,6 +69,10 @@ it("hiện ghi chú tỷ lệ nền 20.000 cặp nam–nữ trực tiếp trên 
   host.querySelector(".qt-modal .btn-primary").click();
   await flush();
 
+  expect(globalThis.fetch).toHaveBeenCalledWith(
+    "/api/bat-tu/compatibility",
+    expect.objectContaining({ method: "POST" }),
+  );
   expect(host.querySelector(".m-base-rate")?.textContent).toContain("20.000 cặp nam–nữ");
   expect(host.querySelector(".m-base-rate")?.textContent).toContain("26,2% rất thuận");
 });
