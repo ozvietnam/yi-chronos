@@ -1793,7 +1793,7 @@ html[data-reading="dark"] .app-shell:has(.workspace-editorial) {
   }
   .workspace-editorial .ub-pill {
     padding: 6px 10px;
-    min-height: 36px;
+    min-height: 44px;
     font-size: 0.78rem;
     white-space: nowrap;
     max-width: 170px;
