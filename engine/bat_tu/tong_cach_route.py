@@ -48,7 +48,7 @@ PATH_TONG_TAI = {
             "dong": 2474,
             "noi_dung": (
                 "Nhật chủ quá nhược, trong mệnh cục thực tài quan đã vượng. "
-                "Thành cách tòng thủy. Dụng thân mộc, gặp mộc vận (tài vận) thì tốt, "
+                "Thành cách tòng thủy. Dụng thần mộc, gặp mộc vận (tài vận) thì tốt, "
                 "gặp thủy vận (thực thương vận) trung bình, hỏa vận cũng kém; "
                 "gặp thổ kim vận là đại họa."
             ),

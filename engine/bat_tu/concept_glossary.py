@@ -616,7 +616,7 @@ GLOSSARY: dict[str, ConceptDef] = {
                 "dong": 2474,
                 "noi_dung": (
                     "Nhật chủ quá nhược, trong mệnh cục thực tài quan đã vượng. "
-                    "Thành cách tòng thủy (= tòng tài). Dụng thân mộc, gặp mộc vận "
+                    "Thành cách tòng thủy (= tòng tài). Dụng thần mộc, gặp mộc vận "
                     "(tài vận) thì tốt, gặp thủy vận (thực thương vận) trung bình."
                 ),
             },
