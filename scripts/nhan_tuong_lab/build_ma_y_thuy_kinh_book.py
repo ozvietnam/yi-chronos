@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Biên soạn bộ sách cổ thứ 4 PUBLIC-DOMAIN cho kệ `Nhân Tướng Học` trên Thư viện phục chế
-và bổ sung 4 chuyên khảo 12 tầng vào `engine/yi_wiki/packs/pack_nhan_tuong_hoc.json`.
+và bổ sung 7 chuyên khảo 12 tầng vào `engine/yi_wiki/packs/pack_nhan_tuong_hoc.json`.
 
 Nguồn cổ điển hết hạn bản quyền (Public Domain, trước năm 1912):
 - 《麻衣神相》 (Tương Thuyết · Thập Quan · Ngũ Pháp — tuyệt đối KHÔNG dùng bản diễn giải hiện đại)
@@ -25,8 +25,10 @@ PACK_PATH = ROOT / "engine" / "yi_wiki" / "packs" / "pack_nhan_tuong_hoc.json"
 CACHE_DIR = Path("/tmp/nt_mayi_pd")
 
 MAYI_URL = "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md"
+MAYI_001_URL = "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/001%E4%BA%94%E6%B3%95.md"
 SXQB_URL = "https://github.com/youngzs/xuanxue/blob/main/docs/%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96/002%E3%80%8A%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96%E3%80%8B%E5%8D%B7%E4%B8%80.md"
 TQSJ_URL = "https://github.com/youngzs/xuanxue/blob/main/docs/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%89%B4/001%E5%BA%8F.md"
+TQSJ_002_URL = "https://github.com/youngzs/xuanxue/blob/main/docs/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%89%B4/002%E5%8D%B7%E4%B8%80.md"
 THUY_KINH_NLC_URL = (
     "https://commons.wikimedia.org/wiki/"
     "File:NLC416-13jh000627-43059_%E7%A5%9E%E7%9B%B8%E6%B0%B4%E9%8F%A1%E9%9B%86_%E7%AC%AC1%E5%8D%B7.pdf"
@@ -91,7 +93,7 @@ CHAPTERS: list[dict[str, object]] = [
         "title_zh": "麻衣神相・五法",
         "urn": "urn:yi:classic:ma-yi-than-tuong:ngu-phap",
         "src_file": "mayi_001.md",
-        "url": MAYI_URL,
+        "url": MAYI_001_URL,
         "quote": "上相不出此五法，拘於口耳眉额手足背腹之间者， 乃庸相士也。",
         "summary_vi": (
             "Thiên Ngũ Pháp thẳng thắn phê bình lối xem tướng vụn vặt chỉ soi từng nét miệng, tai, tay, chân. "
@@ -165,6 +167,46 @@ CHAPTERS: list[dict[str, object]] = [
             ("水鏡集", "宋明相學古本", "Thủy Kính Tập", "Bản khắc cổ hợp biên Ma Y, hiện lưu trữ bản quét công cộng trên Wikimedia Commons."),
         ],
     },
+    {
+        "num": 7,
+        "slug": "nhan-tuong-mayi-khi-sac-24-tiet",
+        "card_id": "card-nt-mayi-khi-sac-24-01",
+        "title_vi": "Ma Y Thần Tướng — Luận Khí Sắc theo 24 tiết khí",
+        "title_zh": "麻衣神相・論氣色",
+        "urn": "urn:yi:classic:ma-yi-than-tuong:luan-khi-sac-24-tiet",
+        "src_file": "mayi_001.md",
+        "url": MAYI_001_URL,
+        "quote": "气色半月一换，交一节气，子时既变矣。",
+        "summary_vi": (
+            "Ma Y nhắc khí sắc luôn đổi theo nhịp 24 tiết khí nửa tháng một lần chứ không đứng yên cả đời. "
+            "Đây là điểm nối trực tiếp giữa quan sát hiện tại với lịch tiết khí trong Bát Tự và Đông Y vận khí, "
+            "khẳng định không thể lấy một tấm ảnh cũ để đoán xu hướng dài hạn."
+        ),
+        "lexicon": [
+            ("節氣", "四時氣候節點", "Tiết khí", "24 mốc chuyển mùa trong năm âm dương lịch Đông Á."),
+            ("真氣色", "安靜潤澤之色", "Chân khí sắc", "Vẻ tươi tỉnh tự nhiên khi nghỉ ngơi đủ, phân biệt với sắc tạm do ánh đèn."),
+        ],
+    },
+    {
+        "num": 8,
+        "slug": "nhan-tuong-tqsj-khi-hoa-than-dinh",
+        "card_id": "card-nt-tqsj-khi-hoa-01",
+        "title_vi": "Thái Thanh Thần Giám — Khí hòa thần định & tầng ẩn của Thần",
+        "title_zh": "太清神鑑・卷一・氣和神定",
+        "urn": "urn:yi:classic:taiqing-shenjian:j1-khi-hoa-than-dinh",
+        "src_file": "tqsj_002.md",
+        "url": TQSJ_002_URL,
+        "quote": "肉隐骨中骨隐体，色隐神中神隐眸。",
+        "summary_vi": (
+            "Câu thơ cổ khái quát trọn vẹn trật tự sâu dần từ ngoài vào trong: sắc da ẩn trong thần thái, "
+            "thần thái lắng sâu trong ánh mắt. Người giữ được khí hòa, thần định bền bỉ thì phong thái "
+            "ổn định đáng tin hơn vẻ ngoài chớp nhoáng."
+        ),
+        "lexicon": [
+            ("氣和神定", "氣息平和神態穩", "Khí hòa thần định", "Hơi thở điều hòa và tâm trí vững vàng tạo sự tin cậy lâu dài."),
+            ("神隱眸", "精神蘊含於眼", "Thần ẩn mâu", "Nội lực tĩnh tại thể hiện tự nhiên trong ánh mắt điềm đạm."),
+        ],
+    },
 ]
 
 
@@ -228,7 +270,7 @@ def _build_book() -> int:
         "extractor": "lop_chu",
         "public_domain": True,
         "source_license_spdx": "PUBLIC-DOMAIN",
-        "sources_http_200": [MAYI_URL, SXQB_URL, TQSJ_URL, THUY_KINH_NLC_URL, THUY_KINH_COMBO_URL],
+        "sources_http_200": [MAYI_URL, MAYI_001_URL, SXQB_URL, TQSJ_URL, TQSJ_002_URL, THUY_KINH_NLC_URL, THUY_KINH_COMBO_URL],
         "editorial_filter_note": (
             "Chỉ trích nguyên văn cổ bản trước năm 1912; loại bỏ bài tựa/diễn giải hiện đại "
             "(Lý Kiến Quân, mục giải thích mạng), câu phán tuổi thọ/bệnh tật và định kiến giới tính."
