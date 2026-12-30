@@ -13,18 +13,29 @@ from typing import Optional
 
 logger = logging.getLogger(__name__)
 
-DICT_PATH = Path(
-    "/Users/ozvietnamdesktop/Desktop/yi/data/yi_publishing/q1_tuvi/master/concepts_index.json"
-)
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+_DICT_REL = Path("yi_publishing") / "q1_tuvi" / "master" / "concepts_index.json"
+
+
+def _resolve_dict_path() -> Path:
+    candidates = (
+        PROJECT_ROOT / "embedded_data" / _DICT_REL,
+        PROJECT_ROOT / "data" / _DICT_REL,
+    )
+    return next((p for p in candidates if p.is_file()), candidates[-1])
+
+
+DICT_PATH = _resolve_dict_path()
 
 
 @lru_cache(maxsize=1)
 def load_concepts() -> dict[str, dict]:
-    """Load 320 concepts. Lazy + cached."""
-    if not DICT_PATH.exists():
+    """Load concepts dictionary. Lazy + cached."""
+    path = _resolve_dict_path()
+    if not path.is_file():
         return {}
     try:
-        return json.loads(DICT_PATH.read_text())
+        return json.loads(path.read_text(encoding="utf-8"))
     except Exception as e:
         logger.error(f"failed to load concepts: {e}")
         return {}
