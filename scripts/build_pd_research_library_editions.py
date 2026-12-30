@@ -22,6 +22,7 @@ _REL_LINK_RE = re.compile(r"\[([^\]]+)\]\((?!https?://|mailto:|#)([^)]+)\)")
 _DEV_LINE_RE = re.compile(
     r"^\s*(?:-\s+\*\*(?:Nhánh|Mô-đun|Mã nguồn|Kịch bản|Nguồn `PUBLIC-DOMAIN`|Mở rộng nền tỷ lệ|Nhánh gốc|Cách tái lập|Tệp|Vá lỗi)"
     r"|>\s*\*\*(?:Kính gửi|Người báo cáo|Ngày hoàn tất|Kỷ luật tái lập|Người viết|Nhánh):"
+    r"|##\s+4\.\s*Tái lập & Kiểm thử tự động\s*$"
     r"|.*PYTHONPATH=.*|.*pytest\s+tests/|.*không chỉnh sửa\*\*\s*bất kỳ mã nguồn|.*dln-tu-khoa-va-quan-he-chu-khach)"
 )
 _INLINE_CLEAN_RULES: tuple[tuple[re.Pattern[str], str], ...] = (

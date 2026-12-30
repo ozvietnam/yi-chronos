@@ -392,7 +392,8 @@ def critique_layer_1_math(record: Mapping[str, Any]) -> dict[str, Any]:
                 if isinstance(eff_pct, (int, float)) and (float(eff_pct) >= 80.0 or float(eff_pct) < 40.0):
                     is_v2 = str(payload.get("schema_version") or "").startswith("2.") or bool(sd)
                     adr_note_low = str(payload.get("adr0042_note") or "").lower()
-                    has_note = any(tok in adr_note_low for tok in ("adr-0042", "biên cực vượng", "vùng lá yếu"))
+                    dir_tok = "biên cực vượng" if float(eff_pct) >= 80.0 else "vùng lá yếu"
+                    has_note = "adr-0042" in adr_note_low or dir_tok in adr_note_low
                     if is_v2 and not has_note:
                         errors.append({
                             "code": "L1_ADR0042_NOTE_MISSING",
