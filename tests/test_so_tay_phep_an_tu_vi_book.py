@@ -20,7 +20,7 @@ BOOK_DIR = ROOT / "data" / "restored_books" / BOOK_ID
 
 _DEV_LEAK_RE = re.compile(
     r"(?:\b(?:ADR-\d+|PR\s*#|pytest|json|data/tu_vi|engine/|api/|Iron Rule|OZ Việt Nam|Anh Thắng|/goal|t_0|t_now|t_query|Campbell|1931|em ngờ)\b"
-    r"|mười sách khác trong thư viện|máy lấy|chọn được phái|xem bảng đối chiếu|đều từ Toàn Thư"
+    r"|mười sách khác trong thư viện|máy lấy|chọn được phái|xem bảng đối chiếu|đều từ Toàn Thư|Xương/Khúc\.\.\."
     r"|<br\s*/?>|\$\$|\\bmod)",
     re.I,
 )
@@ -52,6 +52,10 @@ def test_so_tay_phep_an_tu_vi_manifest_and_content_clean() -> None:
         "Theo can năm: Giáp→Sửu",
         "Theo chi Mệnh: Tý→Tham Lang",
         "Thứ tự 12 sao: Thái Tuế → Thiếu Dương",
+        "Đối xứng qua trục Dần–Thân so với Tử Vi",
+        "một tuần gồm 10 cặp can–chi trong 60 Hoa Giáp",
+        "để định Đẩu Quân (tháng Giêng của năm hạn)",
+        "Lập 5 sao lưu theo can năm hạn",
         "mục #6, #31, #32, #45, #55",
         "Thấu Thiên",
         "Hỏa Tinh",

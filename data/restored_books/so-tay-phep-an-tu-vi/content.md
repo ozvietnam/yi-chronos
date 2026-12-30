@@ -101,7 +101,7 @@ Mỗi mục trình bày tên sao/cung, quy tắc tính toán, bảng tra công t
 ### 7. Thiên Phủ
 
 - **Phép tính:** Đối với Tử Vi qua trục Dần Thân; chỉ ở Dần và Thân thì hai sao cùng cung.
-- **Bảng tra / công thức:** đối xứng qua trục Dần–Thân so với Tử Vi (cung mốc Thìn).
+- **Bảng tra / công thức:** Đối xứng qua trục Dần–Thân so với Tử Vi (cung mốc Thìn).
 - **Nguồn đối chiếu:** TC (tr. 63), TB (tr. 11), TH (tr. 17)
 
 ### 8. Thiên Cơ
@@ -453,7 +453,7 @@ Mỗi mục trình bày tên sao/cung, quy tắc tính toán, bảng tra công t
 ### 60. Tuần
 
 - **Phép tính:** Hai chi không có can trong tuần giáp chứa năm sinh.
-- **Bảng tra / công thức:** Hai cung địa chi còn dư không nằm trong tuần Giáp hiện tại của năm sinh (tuần 10 ngày/năm trong 60 Hoa Giáp).
+- **Bảng tra / công thức:** Hai cung địa chi còn dư không nằm trong tuần Giáp hiện tại của năm sinh (một tuần gồm 10 cặp can–chi trong 60 Hoa Giáp).
 - **Nguồn đối chiếu:** TT (tr. 74), TC (tr. 76), TB (tr. 21)
 
 ### 61. Thiên Hình
@@ -613,13 +613,14 @@ Mỗi mục trình bày tên sao/cung, quy tắc tính toán, bảng tra công t
 ### 85. Cung tháng trong năm
 
 - **Phép tính:** Tháng Giêng ở Đẩu Quân của năm đang xem, rồi thuận mỗi tháng một cung.
+- **Bảng tra / công thức:** Từ cung chi năm hạn kể tháng Giêng, nghịch tới tháng sinh, tại đó kể giờ Tý rồi thuận tới giờ sinh để định Đẩu Quân (tháng Giêng của năm hạn); sau đó đếm thuận mỗi tháng 1 cung (TT/TC; riêng Tân Biên khởi từ cung Tiểu Hạn).
 - **Nguồn đối chiếu:** TT (tr. 72), TC (tr. 98)
 - **Khác biệt giữa các phái:** TB tr. 28: Khởi từ cung tiểu hạn chứ không từ Thái Tuế, và nêu ba lối để người đọc tự thử.
 
 ### 86. Sao lưu theo năm
 
 - **Phép tính:** Lộc Tồn, Kình Dương, Đà La, Khôi, Việt an như lá gốc, thay can năm sinh bằng can của năm đang xem.
-- **Bảng tra / công thức:** Áp dụng công thức của các sao năm (Thái Tuế, Tang Môn, Bạch Hổ, Lộc Tồn, Kình Dương, Đà La, Thiên Mã, Khôi/Việt, Xương/Khúc...) thay can/chi năm sinh bằng can/chi năm hạn.
+- **Bảng tra / công thức:** Lập 5 sao lưu theo can năm hạn (Lộc Tồn, Kình Dương, Đà La, Thiên Khôi, Thiên Việt) bằng chính bảng tra can năm ở mục #26–#30, thay can năm sinh bằng can năm đang xem.
 - **Nguồn đối chiếu:** TT (tr. 76), TC (tr. 97)
 
 ## Chương 4. Kết luận ngắn gọn cho người tự học

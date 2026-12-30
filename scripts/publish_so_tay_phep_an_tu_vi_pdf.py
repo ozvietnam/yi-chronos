@@ -98,12 +98,12 @@ def _fmt_tinh(tinh: dict | None) -> str:
             "cuc": "Lấy Nạp Âm của (can cung Mệnh, chi cung Mệnh): Thủy nhị cục (2), Mộc tam cục (3), Kim tứ cục (4), Thổ ngũ cục (5), Hỏa lục cục (6).",
             "tu_vi": "Gọi q = ceil(ngày / cục), d = q × cục − ngày; từ cung Dần (vị trí 2) tiến q − 1 bước; nếu d chẵn thì tiến d bước, nếu d lẻ thì lùi d bước.",
             "triet": "Giáp/Kỷ tại Thân–Dậu; Ất/Canh tại Ngọ–Mùi; Bính/Tân tại Thìn–Tỵ; Đinh/Nhâm tại Dần–Mão; Mậu/Quý tại Tý–Sửu.",
-            "tuan": "Hai cung địa chi còn dư không nằm trong tuần Giáp hiện tại của năm sinh (tuần 10 ngày/năm trong 60 Hoa Giáp).",
+            "tuan": "Hai cung địa chi còn dư không nằm trong tuần Giáp hiện tại của năm sinh (một tuần gồm 10 cặp can–chi trong 60 Hoa Giáp).",
             "truong_sinh": "Thủy/Thổ khởi Thân; Mộc khởi Hợi; Kim khởi Tỵ; Hỏa khởi Dần. Dương nam âm nữ thuận, âm nam dương nữ nghịch qua 12 vị trí.",
             "dai_han": "Khởi từ cung Mệnh ở tuổi bằng số Cục, mỗi cung 10 năm; dương nam âm nữ thuận, âm nam dương nữ nghịch.",
             "tieu_han": "Dần/Ngọ/Tuất khởi Thìn; Thân/Tý/Thìn khởi Tuất; Tỵ/Dậu/Sửu khởi Mùi; Hợi/Mão/Mùi khởi Sửu. Nam thuận, nữ nghịch.",
-            "luu_nguyet": "Từ cung Tiểu Hạn (hoặc gốc lưu niên) nghịch theo tháng sinh, thuận tới giờ sinh làm cung tháng Giêng, rồi đếm thuận 12 tháng.",
-            "sao_luu": "Áp dụng công thức của các sao năm (Thái Tuế, Tang Môn, Bạch Hổ, Lộc Tồn, Kình Dương, Đà La, Thiên Mã, Khôi/Việt, Xương/Khúc...) thay can/chi năm sinh bằng can/chi năm hạn.",
+            "cung_thang": "Từ cung chi năm hạn kể tháng Giêng, nghịch tới tháng sinh, tại đó kể giờ Tý rồi thuận tới giờ sinh để định Đẩu Quân (tháng Giêng của năm hạn); sau đó đếm thuận mỗi tháng 1 cung (TT/TC; riêng Tân Biên khởi từ cung Tiểu Hạn).",
+            "sao_luu": "Lập 5 sao lưu theo can năm hạn (Lộc Tồn, Kình Dương, Đà La, Thiên Khôi, Thiên Việt) bằng chính bảng tra can năm ở mục #26–#30, thay can năm sinh bằng can năm đang xem.",
         }
         return rieng_notes.get(tinh["rieng"], "")
 
@@ -133,7 +133,7 @@ def _fmt_tinh(tinh: dict | None) -> str:
         if "sao" in tinh and isinstance(tinh["sao"], dict):
             for sname, mult in tinh["sao"].items():
                 if mult == -1:
-                    steps.append(f"đối xứng qua trục Dần–Thân so với {sname} (cung mốc {tinh['tu']})")
+                    steps.append(f"Đối xứng qua trục Dần–Thân so với {sname} (cung mốc {tinh['tu']})")
                 else:
                     steps.append(f"tính theo vị trí {sname}")
         else:
