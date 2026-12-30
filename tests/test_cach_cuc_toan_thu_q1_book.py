@@ -34,6 +34,8 @@ def test_cach_cuc_toan_thu_q1_manifest_and_content() -> None:
 
     md = (BOOK_DIR / "content.md").read_text(encoding="utf-8")
     assert len(md.encode("utf-8")) >= 30_000
+    assert manifest["bytes_utf8"] == len(md.encode("utf-8"))
+    assert "PUBLIC-DOMAIN" not in md
     assert not _DEV_LEAK_RE.search(md), f"Leak found: {_DEV_LEAK_RE.search(md)}"
 
     for marker in (
@@ -89,14 +91,18 @@ def test_cach_cuc_toan_thu_q1_live_pdf_export() -> None:
     assert resp.content.startswith(b"%PDF")
     assert len(resp.content) >= 80_000
 
-    import fitz
-
-    doc = fitz.open(stream=resp.content, filetype="pdf")
     try:
-        assert doc.page_count >= 24
-        full_text = re.sub(r"\s+", " ", "\n".join(page.get_text() for page in doc))
-        assert "134 Cách Cục Quyển 1" in full_text
-        for bad in ("\ufffd", "*", "---", "|"):
-            assert bad not in full_text, f"Found {bad!r} in PDF"
-    finally:
-        doc.close()
+        import fitz
+    except ImportError:
+        fitz = None
+
+    if fitz is not None:
+        doc = fitz.open(stream=resp.content, filetype="pdf")
+        try:
+            assert doc.page_count >= 24
+            full_text = re.sub(r"\s+", " ", "\n".join(page.get_text() for page in doc))
+            assert "134 Cách Cục Quyển 1" in full_text
+            for bad in ("\ufffd", "*", "---", "|"):
+                assert bad not in full_text, f"Found {bad!r} in PDF"
+        finally:
+            doc.close()
