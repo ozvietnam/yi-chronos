@@ -12,9 +12,12 @@ Iron #9 quote-or-silence: chỉ hiện cái đã duyệt + NGUỒN đích danh. 
 """
 from __future__ import annotations
 
+import re
 import sqlite3
 from functools import lru_cache
 from pathlib import Path
+
+from engine.tu_vi.ngu_uan import sanitize_public_text
 
 _WIKI_DB = "data/yi_wiki/wiki.sqlite3"
 
@@ -62,8 +65,68 @@ def _db() -> "sqlite3.Connection | None":
 
 
 def _words(s: str) -> set:
-    import re
     return set(re.sub(r"[^\w\s]", " ", (s or "").lower()).split())
+
+
+_VONG_SAO_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
+    # An toàn tâm lý P0: giữ nguyên ngữ cảnh sao cổ, không hiển thị phát ngôn tự sát/tự hại (không chạm thuật ngữ 'Tự tử' = con nuôi)
+    (re.compile(r"chủ về nhảy sông tự tử\.\s*\.\.\.\s*Liêm Phá Hỏa Tinh hãm địa vô cát tới cứu gia kị tự sát thân vong\.?", re.I),
+     "sách cổ cảnh báo giai đoạn áp lực tâm lý rất mạnh khi thiếu cát tinh hỗ trợ; cần giữ cân bằng tinh thần và tìm chia sẻ chuyên môn khi cần."),
+    (re.compile(r"\(theo cách cổ có thể chủ tự vẫn/đầu sông\)", re.I),
+     "(theo cách cổ ghi nhận rủi ro áp lực tâm lý nặng; cần lắng nghe, giữ an toàn và tìm hỗ trợ chuyên môn khi cần)"),
+    (re.compile(r"(?<![(;—–,])\s+theo cách cổ có thể chủ tự vẫn/đầu sông", re.I),
+     ", theo cách cổ ghi nhận rủi ro áp lực tâm lý nặng; cần lắng nghe, giữ an toàn và tìm hỗ trợ chuyên môn khi cần"),
+    (re.compile(r"theo cách cổ có thể chủ tự vẫn/đầu sông", re.I),
+     "theo cách cổ ghi nhận rủi ro áp lực tâm lý nặng; cần lắng nghe, giữ an toàn và tìm hỗ trợ chuyên môn khi cần"),
+    (re.compile(r"có ý gieo mình xuống sông\s*\(cảnh báo tự hủy\)", re.I),
+     "dễ rơi vào áp lực tâm lý nặng theo cách ghi cổ điển (cần giữ an toàn tinh thần)"),
+    (re.compile(r"\(gieo mình/chết đuối\)", re.I),
+     "(cách ghi cổ cảnh báo rủi ro nặng, cần giữ an toàn)"),
+    (re.compile(r"\bgieo mình xuống sông\b", re.I),
+     "trải qua biến cố nặng theo điển cổ"),
+    (re.compile(r"\bgieo mình\b", re.I),
+     "áp lực tâm lý rất nặng"),
+    (re.compile(r"\bnguy cơ tự hủy\b", re.I),
+     "áp lực tâm lý rất mạnh (cần chăm sóc tinh thần kịp thời)"),
+    (re.compile(r"\btự hủy\b", re.I),
+     "áp lực tâm lý nặng"),
+    (re.compile(r"\btự hại\b", re.I),
+     "áp lực tâm lý nặng"),
+    (re.compile(r"\bchán sống\b", re.I),
+     "suy giảm động lực sống (cần chia sẻ kịp thời)"),
+    (re.compile(r"hạn chủ đầu sông\b", re.I),
+     "hạn ghi nhận rủi ro áp lực tâm lý nặng theo cách diễn đạt cổ điển (cần giữ an toàn tinh thần)"),
+    (re.compile(r"\bđầu sông\b", re.I), "áp lực tâm lý nặng"),
+    (re.compile(r",?\s*hoặc tự sát\b", re.I),
+     ", hoặc trải qua áp lực tâm lý nặng (cần quan tâm, chia sẻ kịp thời)"),
+    (re.compile(r"nếu hội Tang Môn \+ \(Thiên\) Kỷ thì cảnh báo tự sát\b", re.I),
+     "nếu hội Tang Môn + (Thiên) Kỷ thì sách cổ cảnh báo áp lực tâm lý mạnh (cần chăm sóc tinh thần kịp thời)"),
+    (re.compile(r"Khách Tang Kỷ:\s*Tự sát\.?", re.I),
+     "Khách Tang Kỷ: cảnh báo áp lực tâm lý nặng theo cách ghi cổ điển."),
+    (re.compile(r"\bnhảy sông tự tử\b", re.I), "áp lực tâm lý rất nặng"),
+    (re.compile(r"\btự sát thân vong\b", re.I), "áp lực tâm lý rất nặng"),
+    (re.compile(r"\btự sát\b", re.I), "áp lực tâm lý nặng"),
+    (re.compile(r"\btự vẫn\b", re.I), "áp lực tâm lý nặng"),
+    # Dọn các vết nội bộ đặc thù của bảng sao_noi_dung (trước sanitize_public_text để không cụt 'của.')
+    (re.compile(r"\s+của\s+Iron(?:\s+Rule)?\s*#?\d+\b", re.I), ""),
+    (re.compile(r"(^|[.!?]\s+)Paradigm\b"), r"\1Góc nhìn"),
+    (re.compile(r"\bCross-ref\s+trực tiếp với bản Hán\s+passage\s+\d+\.?", re.I), ""),
+    (re.compile(r"\bpassage\s+\d+\.?", re.I), ""),
+    (re.compile(r"\bengine gọi tắt\b", re.I), "tên gọi tắt"),
+)
+
+
+def _clean_vong_sao_text(text: str) -> str:
+    out = text or ""
+    for pat, repl in _VONG_SAO_REPLACEMENTS:
+        out = pat.sub(repl, out)
+    out = sanitize_public_text(out)
+    # Làm sạch dấu câu sau khi cắt 'Iron Rule #...' hoặc 'Cross-ref...'
+    out = re.sub(r"\(\s*[—–-]\s*theo\s*\.\s*\)", "", out)
+    out = re.sub(r"[—–-]\s*\.\s*$", ".", out)
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    out = re.sub(r"\n{3,}", "\n\n", out)
+    return out.strip()
 
 
 def _dedup_add(bucket: list, seen: list, dich: str, quote: str, book: str, cap: int, *, cung: str | None = None) -> bool:
@@ -74,7 +137,11 @@ def _dedup_add(bucket: list, seen: list, dich: str, quote: str, book: str, cap: 
     if any(len(w & ws) / max(1, min(len(w), len(ws))) > 0.6 for ws in seen):
         return False
     seen.append(w)
-    item = {"dich": dich, "quote_goc": (quote or "").strip(), "nguon": _book_label(book)}
+    item = {
+        "dich": _clean_vong_sao_text(dich),
+        "quote_goc": _clean_vong_sao_text(quote),
+        "nguon": _book_label(book),
+    }
     if cung is not None:
         item["cung"] = cung
     bucket.append(item)
