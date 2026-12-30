@@ -156,31 +156,43 @@ def test_w13_tammenh1012_and_tinhhoc410_markers() -> None:
         "Đàm Oánh",
         "Hỷ Kỵ Thiên",
         "Kế Thiện Thiên",
+        "Minh Thông Phú",
         "Cốt Tủy Ca",
         "Sưu Tủy Ca",
+        "Tiên thiên hà xứ",
+        "Tài Lộc hỷ tương tùy",
         "Ngũ Ngôn Độc Bộ",
     ):
         assert req in tm, req
+    assert "Cửu Đại Phú" not in tm
 
     th = (_ROOT / "data" / "restored_books" / "tu-vi-tinh-hoc-dai-thanh-quyen-4-10-pd" / "content.md").read_text(
         encoding="utf-8"
     )
     for req in (
+        "Tinh Bàn Hoặc Vấn",
         "Quát Thương Quý Tông Thư",
         "Đậu Đào Thị Thập Vấn",
         "Cung Độ Chủ Dụng",
         "Trần Đô Hiến",
         "Trịnh Ấu Học",
-        "Cầm Đường Phái",
-        "Đỗng Vi Bách Lục Hạn",
+        "Tổng Quy Thập Nhị Vị",
+        "Cầm Đường",
+        "Đỗng Vi Đại Hạn Bách Lục",
         "Hoàng Tuyền Hạn",
         "Trúc La Tam Hạn",
         "Tây Thiên Duật Tư Kinh",
+        "Thất tú",
         "Chỉ Kim Hư Thực",
         "Giáo Ngoại Biệt Ý",
-        "Gia Luật Sở Tài Bí Quyết",
+        "Gia Luật Thuần",
+        "Thất Chính Luận",
         "Nhị Bách Tự Chân Kinh",
         "Bộ Thiên Kinh",
-        "Thông Quan",
+        "Gia Bàn Lệ",
+        "Thông Quan Lệ",
+        "Tý ↔ Mão",
     ):
         assert req in th, req
+    assert "Sở Tài" not in th
+    assert "Thất tinh 7 độ" not in th
