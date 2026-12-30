@@ -1,0 +1,140 @@
+{
+  "batch": "dot_134",
+  "monograph": "59-DINH-LY-TACH-CHAN-LE-TOAN-KHONG-VA-SO-DO-3-MO-DUN-GIA-DINH.md",
+  "dang_son_truc_theorem": {
+    "n_month_hour": 144,
+    "n_month_hour_target": 1728,
+    "formulas_ok_of_144": {
+      "dk_dkp_same_parity": 144,
+      "dk_eq_11_minus_h": 144,
+      "dk_minus_xu_eq_1": 144,
+      "dkp_eq_11_plus_h": 144,
+      "dkp_minus_kh_eq_7": 144,
+      "hi_eq_8_plus_m": 144,
+      "hi_minus_ri_eq_8": 144,
+      "hi_ri_same_parity": 144,
+      "huu_eq_11_minus_m": 144,
+      "kh_eq_4_plus_h": 144,
+      "ri_eq_m": 144,
+      "ta_eq_3_plus_m": 144,
+      "ta_huu_same_parity": 144,
+      "xu_eq_10_minus_h": 144,
+      "xu_kh_same_parity": 144
+    },
+    "both_month_tro_and_hoai_tptc": 0,
+    "both_hour_tro_and_hoai_tptc": 0,
+    "max_tro_plus_hoai_tptc": 4,
+    "tro_ge3_with_nonzero_hoai": 0,
+    "hoai_ge3_with_nonzero_tro": 0,
+    "matrix_tro_rows_hoai_cols": [
+      [
+        38,
+        76,
+        170,
+        160,
+        96
+      ],
+      [
+        60,
+        168,
+        172,
+        0,
+        0
+      ],
+      [
+        226,
+        140,
+        186,
+        0,
+        0
+      ],
+      [
+        144,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        92,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "tro_counts": {
+      "0": 540,
+      "1": 400,
+      "2": 552,
+      "3": 144,
+      "4": 92
+    },
+    "hoai_counts": {
+      "0": 560,
+      "1": 384,
+      "2": 528,
+      "3": 160,
+      "4": 96
+    },
+    "tro_eq_hoai": 392,
+    "axis_states": {
+      "lưỡng cực giao": 666,
+      "thiên dương": 522,
+      "thiên âm": 502,
+      "tĩnh": 38
+    }
+  },
+  "family_modules_17280": {
+    "n_charts": 17280,
+    "phu_the_signals": {
+      "dao_hoa_field_total": 1882,
+      "dao_hoa_field_pct": 10.8912,
+      "dao_hoa_field_by_level": {
+        "mạnh": 1122,
+        "vừa": 760
+      },
+      "dao_hoa_raw_snake_case_leaks": 1882,
+      "doc_than_risk_by_level": {
+        "khá rõ — nên cởi mở, chủ động sớm và buông kỳ vọng cứng": 70,
+        "không nổi bật": 7458,
+        "nhẹ — chủ động hơn một chút là ổn": 7522,
+        "rõ — duyên dễ đến muộn, nên chủ động + kiên nhẫn (KHÔNG phải ế)": 2230
+      },
+      "duyen_xa_total": 4080,
+      "duyen_xa_pct": 23.6111,
+      "duyen_xa_breakdown": {
+        "Thiên Mã tọa cung Phu Thê": 1200,
+        "Thiên Mã tọa cung Phu Thê + Thân cư Thiên Di": 240,
+        "Thân cư Thiên Di": 2640
+      }
+    },
+    "tu_tuc_reader": {
+      "nam_dau_star_count": 7,
+      "bac_dau_star_count": 6,
+      "gioi_tinh_con_counts": {
+        "cân bằng (khả năng có đủ cả trai lẫn gái)": 11184,
+        "hơi thiên con gái": 2496,
+        "hơi thiên con trai": 3600
+      },
+      "boy_to_girl_ratio": 1.4423,
+      "so_con_counts": {
+        "nhỉnh hơn trung bình": 3218,
+        "thiên ít / cần vun đắp": 4330,
+        "trung bình (quanh 2)": 9732
+      },
+      "phuc_con_count": 1440,
+      "phuc_con_pct": 8.3333
+    },
+    "gia_dao_nam_sinh_con": {
+      "n_month_hour": 144,
+      "hits_per_12_years": {
+        "4": 144
+      },
+      "hits_per_10_years": {
+        "3": 96,
+        "4": 48
+      }
+    }
+  }
+}

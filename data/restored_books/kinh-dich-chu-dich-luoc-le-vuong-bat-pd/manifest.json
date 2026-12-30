@@ -1,0 +1,20 @@
+{
+  "book_id": "kinh-dich-chu-dich-luoc-le-vuong-bat-pd",
+  "title_vi": "Chu Dịch Lược Lệ — Vương Bật (Bản Chú Giải Hình Thụ Đời Đường · Toàn Tập 7 Thiên)",
+  "title_orig": "周易略例 (唐邢璹註)",
+  "author": "Vương Bật (Ngụy) · Hình Thụ chú (Đường)",
+  "subject_id": "kinh_dich",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E7%95%A5%E4%BE%8B",
+  "pages": 8,
+  "total_pages": 8,
+  "page_range": [
+    1,
+    8
+  ],
+  "bytes_utf8": 29843,
+  "language": "vi",
+  "notes_vi": "Bản phục dựng trọn vẹn bài tựa của Hình Thụ và đủ 7/7 thiên Chu Dịch Lược Lệ của Vương Bật: Minh Thoán (Chí Quả Trị Chúng), Minh Hào Thông Biến, Minh Quái Thích Biến Thông Hào, Minh Tượng (Đắc Ý Vong Tượng), Biện Vị, Lược Lệ Hạ và Quái Lược (11 quẻ mẫu)."
+}
