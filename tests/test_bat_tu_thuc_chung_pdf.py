@@ -19,7 +19,9 @@ _DEV_LEAK_RE = re.compile(
     r"overall\.base_rate_note|hệ thống đối soát\s*→\s*hệ thống đối soát|"
     r"bộ dữ liệu kiểm chứng\s*→\s*bộ dữ liệu kiểm chứng|"
     r"Ma trận\s+ma trận tương hợp|chuẩn\s+chuẩn học thuật trích dẫn|"
-    r"Viện Bát Tự Thực Chứng\s*·\s*Viện Bát Tự Thực Chứng)"
+    r"Viện Bát Tự Thực Chứng\s*·\s*Viện Bát Tự Thực Chứng|"
+    r"zero_pii|zero_llm|Bát Tựthap_than|vat_ly_kien_truc\.py|thap_than\.py|"
+    r"test_kiem_chung_bat_tu_dot_1[01]\.py|kiem_chung_bat_tu_dot_1[01]\.py|\b2 passed\b)"
 )
 
 
@@ -88,5 +90,9 @@ def test_bat_tu_thuc_chung_pdf_v2_quality_and_hygiene() -> None:
     full_text = "\n".join(page.get_text() for page in doc)
     for required in ("Chương 10", "Chương 11", "Lập Xuân", "Cửu Tử", "47,22%", "10,38%"):
         assert required in full_text, f"PDF v3.0 thiếu nội dung mới: {required!r}"
-    for bad in ("ADR-0002", "Iron Rules", "Iron Rule #", "EXIT=0", "Zero-PII", "agy/"):
+    for bad in (
+        "ADR-0002", "Iron Rules", "Iron Rule #", "EXIT=0", "Zero-PII", "agy/",
+        "zero_pii", "zero_llm", "Bát Tựthap_than", "vat_ly_kien_truc.py",
+        "thap_than.py", "test_kiem_chung_bat_tu_dot_11.py", "2 passed",
+    ):
         assert bad not in full_text, f"PDF v3.0 còn rò cụm kỹ thuật: {bad!r}"

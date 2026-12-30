@@ -23,17 +23,17 @@
 
 | Đợt | Thí nghiệm | Báo cáo | Số liệu JSON | Kịch bản tái lập | Kiểm thử (`bộ kiểm thử`) |
 |:--- |:--- |:--- |:--- |:--- |:--- |
-| **Đợt 1** | `TN1–TN3`: Không gian `518.400`, `Kepler`, `Vượng–Suy`, bác bỏ `386` lời bình *TTT* | 01-GIAI-PHAU-TOAN-HOC-KHI-HAU-VA-3-PHEP-THU-BAC-BO.md | bộ số liệu thực chứng | kiem_chung_bat_tu_dot_1.py | test_kiem_chung_bat_tu_dot_1.py |
-| **Đợt 2** | `TN4–TN7`: Độ mong manh đầu vào (`UTC+7/8`), `Barnum` thời gian, `SVD`, kiểm mù `N = 40` | 02-DO-MONG-MANH-BARNUM-THOI-GIAN-VA-KIEM-MU-LICH-SU.md | bộ số liệu thực chứng | kiem_chung_bat_tu_dot_2.py | test_kiem_chung_bat_tu_dot_2.py |
-| **Đợt 3** | `TN8–TN11`: Pháp y `4` sách, thác `Shannon`, `TF-IDF`, `H5–H7`, kiểm mù `N = 100` | 03-PHAP-Y-VAN-BAN-THAC-THONG-TIN-VA-TONG-KET-SU-MENH-11-THI-NGHIEM.md | bộ số liệu thực chứng | kiem_chung_bat_tu_dot_3.py | test_kiem_chung_bat_tu_dot_3.py |
-| **Đợt 4** | `TN12–TN13`: Kiểm mù bộ đối chiếu giờ sinh (`N = 500 Oracle` + `N = 36`) & Lõi bất biến `12` canh (`39.000` lá) | 04-KIEM-MU-TIM-GIO-SINH-VA-LOI-BAT-BIEN-12-CANH.md | bộ số liệu thực chứng | kiem_chung_bat_tu_dot_4.py | test_kiem_chung_bat_tu_dot_4.py |
-| **Đợt 5** | `TN14–TN15`: Giải phẫu `Bát Tự Hà Lạc` (`20.000` lá) & kiểm bác bỏ `N = 100` | 05-GIAI-PHAU-THUC-CHUNG-BAT-TU-HA-LAC-VA-QUY-DAO-384-HAO.md | bộ số liệu thực chứng | kiem_chung_bat_tu_dot_5.py | test_kiem_chung_bat_tu_dot_5.py |
-| **Đợt 6** | `TN16–TN17`: Lực thống kê `N = 300` cân bằng thế kỷ sinh, `Bệnh–Thuốc`, kiểm toán `12` mô-đun & `19` lá cổ | 06-KIEM-CHUNG-LUC-THONG-KE-N300-BENH-THUOC-VA-KIEM-TOAN-12-MO-DUN.md | bộ số liệu thực chứng | kiem_chung_bat_tu_dot_6.py | test_kiem_chung_bat_tu_dot_6.py |
-| **Đợt 7** | `TN18–TN19`: Đo nền chống `Barnum` tương hợp Thần Số (`9^8 = 43.046.721`), Bát Tự `nam–nữ` vs `cùng giới` (`20.000` cặp × 2 seed) & 10 ngày Tết 2027 | 07-DO-NEN-TUONG-HOP-BAT-TU-THAN-SO-VA-TET-2027.md | bộ số liệu thực chứng | kiem_chung_bat_tu_dot_7.py | test_kiem_chung_bat_tu_dot_7.py |
-| **Đợt 8** | `TN20–TN21`: Độ nhạy giờ Dạ Tý `23:00–23:59` (`~60%` lật nhãn tương hợp, `~65%` đổi Dụng thần) & trọn `30` ngày tháng Giêng Đinh Mùi 2027 | 08-DO-NHAY-DA-TY-VA-THANG-GIENG-2027.md | bộ số liệu thực chứng | kiem_chung_bat_tu_dot_8.py | test_kiem_chung_bat_tu_dot_8.py |
-| **Đợt 9** | `TN22–TN23`: Bất đồng hai phái Kỳ Môn (`chabu` vs `zhirun`, `39,5%` lệch cục / `33,1%–33,5%` lật hướng) & ma trận `60` tuổi × `10` ngày đầu Tết 2027 | 09-KY-MON-HAI-PHAI-VA-MA-TRAN-60-TUOI-TET-2027.md | bộ số liệu thực chứng | kiem_chung_bat_tu_dot_9.py | test_kiem_chung_bat_tu_dot_9.py |
-| **Đợt 10** | `TN24–TN26`: Thần Số `2027` (`11/2`, `36.524` ngày), Lập Xuân vs Tết `2020–2030` & `10` Nhật Chủ × `30` ngày Giêng | 10-NAM-2027-THAN-SO-11-LAP-XUAN-VA-10-NHAT-CHU.md | bộ số liệu thực chứng | kiem_chung_bat_tu_dot_10.py | test_kiem_chung_bat_tu_dot_10.py |
-| **Đợt 11** | `TN27–TN29`: Bát Trạch Cung Phi (`1900–2050`), Phi Tinh `2027` (`Cửu Tử` nhập Trung Cung) & tỷ lệ nền `8` hướng chu kỳ `36` năm | 11-BAT-TRACH-PHI-TINH-2027-VA-TY-LE-NEN-8-HUONG.md | bộ số liệu thực chứng | kiem_chung_bat_tu_dot_11.py | test_kiem_chung_bat_tu_dot_11.py |
+| **Đợt 1** | `TN1–TN3`: Không gian `518.400`, `Kepler`, `Vượng–Suy`, bác bỏ `386` lời bình *TTT* | 01-GIAI-PHAU-TOAN-HOC-KHI-HAU-VA-3-PHEP-THU-BAC-BO.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 2** | `TN4–TN7`: Độ mong manh đầu vào (`UTC+7/8`), `Barnum` thời gian, `SVD`, kiểm mù `N = 40` | 02-DO-MONG-MANH-BARNUM-THOI-GIAN-VA-KIEM-MU-LICH-SU.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 3** | `TN8–TN11`: Pháp y `4` sách, thác `Shannon`, `TF-IDF`, `H5–H7`, kiểm mù `N = 100` | 03-PHAP-Y-VAN-BAN-THAC-THONG-TIN-VA-TONG-KET-SU-MENH-11-THI-NGHIEM.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 4** | `TN12–TN13`: Kiểm mù bộ đối chiếu giờ sinh (`N = 500 Oracle` + `N = 36`) & Lõi bất biến `12` canh (`39.000` lá) | 04-KIEM-MU-TIM-GIO-SINH-VA-LOI-BAT-BIEN-12-CANH.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 5** | `TN14–TN15`: Giải phẫu `Bát Tự Hà Lạc` (`20.000` lá) & kiểm bác bỏ `N = 100` | 05-GIAI-PHAU-THUC-CHUNG-BAT-TU-HA-LAC-VA-QUY-DAO-384-HAO.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 6** | `TN16–TN17`: Lực thống kê `N = 300` cân bằng thế kỷ sinh, `Bệnh–Thuốc`, kiểm toán `12` mô-đun & `19` lá cổ | 06-KIEM-CHUNG-LUC-THONG-KE-N300-BENH-THUOC-VA-KIEM-TOAN-12-MO-DUN.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 7** | `TN18–TN19`: Đo nền chống `Barnum` tương hợp Thần Số (`9^8 = 43.046.721`), Bát Tự `nam–nữ` vs `cùng giới` (`20.000` cặp × 2 seed) & 10 ngày Tết 2027 | 07-DO-NEN-TUONG-HOP-BAT-TU-THAN-SO-VA-TET-2027.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 8** | `TN20–TN21`: Độ nhạy giờ Dạ Tý `23:00–23:59` (`~60%` lật nhãn tương hợp, `~65%` đổi Dụng thần) & trọn `30` ngày tháng Giêng Đinh Mùi 2027 | 08-DO-NHAY-DA-TY-VA-THANG-GIENG-2027.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 9** | `TN22–TN23`: Bất đồng hai phái Kỳ Môn (`chabu` vs `zhirun`, `39,5%` lệch cục / `33,1%–33,5%` lật hướng) & ma trận `60` tuổi × `10` ngày đầu Tết 2027 | 09-KY-MON-HAI-PHAI-VA-MA-TRAN-60-TUOI-TET-2027.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 10** | `TN24–TN26`: Thần Số `2027` (`11/2`, `36.524` ngày), Lập Xuân vs Tết `2020–2030` & `10` Nhật Chủ × `30` ngày Giêng | 10-NAM-2027-THAN-SO-11-LAP-XUAN-VA-10-NHAT-CHU.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 11** | `TN27–TN29`: Bát Trạch Cung Phi (`1900–2050`), Phi Tinh `2027` (`Cửu Tử` nhập Trung Cung) & tỷ lệ nền `8` hướng chu kỳ `36` năm | 11-BAT-TRACH-PHI-TINH-2027-VA-TY-LE-NEN-8-HUONG.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 
 ---
 
@@ -1037,7 +1037,7 @@ Quét trọn `60` năm sinh × `10` ngày (`Mùng 1` → `Mùng 10`) × `2` mụ
 
 - **Dữ liệu số:** bộ dữ liệu kiểm chứng (`12.146 B`, tất định khớp từng byte qua 2 lần chạy)
 - **Kiểm thử:** bộ dữ liệu kiểm chứng
-- **Phạm vi:** `0` dữ liệu người thật, `0` mô hình ngôn ngữ trả phí; gọi trực tiếp các mô-đun sống của kho (bộ dữ liệu kiểm chứng, bộ tính tiết khí, bộ dữ liệu kiểm chứng, mô-đun kiểm chứng Bát Tựthap_than.py).
+- **Phạm vi:** `0` dữ liệu người thật, `0` mô hình ngôn ngữ trả phí; gọi trực tiếp các mô-đun sống của kho (bộ tính chu kỳ Thần Số, bộ tính tiết khí, bộ lịch xuất hành Tết, bộ tính Thập Thần).
 
 ---
 
@@ -1110,8 +1110,8 @@ Kết quả: **`χ² = 1,875`**, **`p = 0,7587`** (phép tính chính xác cho `
 ## Chuyên khảo 11 — Bát Trạch Cung Phi, Phi Tinh 2027 & Tỷ Lệ Nền 8 Hướng
 
 > **Số liệu gốc:** bộ số liệu thực chứng (`23.175 B`, SHA-256 `e475c1089bc14476431ae96fb023d5c4133e0745b905297c6259ef47440ecdea`)
-> **Kiểm thử tự động:** test_kiem_chung_bat_tu_dot_11.py (`2 passed`, thành công)
-> **Kỷ luật dữ liệu:** `100%` toán tổ hợp và quy tắc cổ điển phạm vi công cộng (*Bát Trạch Minh Cảnh*, ma phương *Lạc Thư*, *Huyền Không Phi Tinh*). Không chứa dữ liệu cá nhân (`zero_pii: true`), không gọi mô hình ngôn ngữ trả phí (`zero_llm: true`).
+> **Kiểm thử tự động:** đã qua kiểm thử tự động
+> **Kỷ luật dữ liệu:** `100%` toán tổ hợp và quy tắc cổ điển phạm vi công cộng (*Bát Trạch Minh Cảnh*, ma phương *Lạc Thư*, *Huyền Không Phi Tinh*). Không chứa dữ liệu cá nhân, không gọi mô hình ngôn ngữ trả phí.
 
 ---
 
@@ -1174,7 +1174,7 @@ Do `lcm(9, 12) = 36`, toàn bộ tổ hợp *(Niên tinh × Địa chi năm)* l�
 - **Cao nhất:** **`5/8`** hướng bị gắn cờ (**`7/36` năm** = `19,44%`).
 - **Trung bình dài hạn:** **`3,7778/8` (`47,22%`)** hướng luôn mang cờ; trung bình chỉ còn **`4,2222/8` (`52,78%`)** hướng sạch hoàn toàn.
 
-| Năm | Can/Chi | Sao Trung Cung | Hướng có cờ / 8 | Hướng sạch / 8 | Các hướng có cờ |
+| Năm | Địa chi | Sao Trung Cung | Hướng có cờ / 8 | Hướng sạch / 8 | Các hướng có cờ |
 |:---: |:---: |:---: |:---: |:---: |:--- |
 | `2020` | Tý | `7` | `3/8` | `5/8` | Bắc, Nam, Đông |
 | `2021` | Sửu | `6` | `5/8` | `3/8` | Bắc, Tây Nam, Đông, Đông Bắc, Đông Nam |
@@ -1196,4 +1196,4 @@ Do `lcm(9, 12) = 36`, toàn bộ tổ hợp *(Niên tinh × Địa chi năm)* l�
 | 🟢 1. Đã chứng minh chắc chắn | 🟡 2. Giả thuyết mở (cần lưu ý ứng dụng) | 🔴 3. Ngộ nhận / ảo giác tỷ lệ nền cần bỏ |
 |:--- |:--- |:--- |
 | Chỉ có **`8`** ma phương `3×3` tổng `15`; `Du Niên` lập nhóm đối xứng `Z₂³` (`0` lỗi trên `64` cặp, nền **`50%`** Cát) | Có thể hiển thị trực tiếp tỷ lệ nền **`47,22%`** (`3–5/8` hướng luôn mang cờ) cạnh bảng Phi Tinh trên web để tránh gây lo lắng quá mức | Tin rằng «hướng Tây Tứ / Đông Tứ chia đúng `50/50` dân số» (thực tế quy ước Trung Cung `5` khóa cứng **`5/9 = 55,56%`** Tây Tứ) |
-| Năm `2027` (`Cửu Tử` nhập Trung Cung): Đông Tứ còn **`3/4`** hướng *Cát* sạch cờ (`12/16`), Tây Tứ chỉ còn **`1/4`** (`4/16`, duy nhất `Tây Bắc`) | Kiểm tra đối chiếu hướng nắng/gió/nhiệt thực tế (`vat_ly_kien_truc.py`) cho các phòng nằm hướng `Tây`, `Tây Nam`, `Đông Bắc`, `Bắc` | Hoang mang khi thấy hướng *Sinh Khí* của mình dính cờ năm (`4/8 = 50%` Cung Phi đều gặp cảnh này năm `2027`) hoặc tưởng có năm sạch hết `8/8` hướng |
+| Năm `2027` (`Cửu Tử` nhập Trung Cung): Đông Tứ còn **`3/4`** hướng *Cát* sạch cờ (`12/16`), Tây Tứ chỉ còn **`1/4`** (`4/16`, duy nhất `Tây Bắc`) | Kiểm tra đối chiếu hướng nắng/gió/nhiệt thực tế (mô hình vật lý kiến trúc) cho các phòng nằm hướng `Tây`, `Tây Nam`, `Đông Bắc`, `Bắc` | Hoang mang khi thấy hướng *Sinh Khí* của mình dính cờ năm (`4/8 = 50%` Cung Phi đều gặp cảnh này năm `2027`) hoặc tưởng có năm sạch hết `8/8` hướng |
